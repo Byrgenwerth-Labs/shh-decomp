@@ -75,7 +75,7 @@ RND_PROTECTED:
 	void MergeFlags();
 	void CopyFlags(const TRndRenderable* pTemplate);
 	void CopyAndMergeFlags(const TRndRenderable* pTemplate);
-	void SetLightmappedSortFlag() { m_sortFlags += 2; } // FUNCTION: SHH360 0x8285f610 ?SetLightmappedSortFlag@TRndRenderable@@QAAXXZ
+	RND_FORCEINLINE void SetLightmappedSortFlag() { m_sortFlags += 2; } // FUNCTION: SHH360 0x8285f610 ?SetLightmappedSortFlag@TRndRenderable@@QAAXXZ
 	unsigned char GetLightmappedSortFlag() const { return static_cast<unsigned char>(m_sortFlags & 2); } // FUNCTION: SHH360 0x8287ae70 ?GetLightmappedSortFlag@TRndRenderable@@QBAEXZ
 	void ClearLightmappedSortFlag();
 	void SetStaticlyLitSortFlag();

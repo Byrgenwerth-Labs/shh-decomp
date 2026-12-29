@@ -177,7 +177,6 @@ public:
 	void InvalidateStaticCache() { m_previousResolution = 0xff; } // FUNCTION: SHH360 0x82948440 ?InvalidateStaticCache@TRndAtlas@@QAAXXZ
 	void NewFrame() { if (m_weight > -1) m_weight--; m_previousResolution = m_resolution; m_resolution = 0xff; } // FUNCTION: SHH360 0x82934238 ?NewFrame@TRndAtlas@@QAAXXZ
 };
-
 struct TRndProjectorLight;
 struct TRndProjectorRegisteryLink
 {
@@ -191,7 +190,6 @@ struct TRndProjectorRegisteryLink
 		m_pNext = 0;
 	}
 };
-
 struct TRndProjectorLight;
 struct TRndProjectorLightShaderConstants
 {
@@ -209,7 +207,6 @@ struct TRndProjectorLightShaderConstants
 	TVector4 m_shaderLightShadowAttenuationFactors;
 	TRndProjectorLightShaderConstants* m_pNext;
 };
-
 struct TRndSceneLinkPairManager;
 struct TRndSceneLinkManager; enum TRndSceneLinkType;
 struct TRndSector;
@@ -222,6 +219,9 @@ struct TRndLight
 private:
 	bool _AddToRenderList(unsigned int groupBitVector, bool bPersistent);
 protected: friend struct TRndMaterial;
+#ifdef _XBOX
+	friend struct TRndSceneList;
+#endif
 	friend struct TRndRenderable; friend struct TRndShadowMapAgent; friend struct TRndPortalAgent; friend struct TRndKDTreeAgent; friend struct TRndDebug; friend struct TRndSector; friend struct TRndRainSplashAgent; friend struct TRndSortingAgent; friend struct TRndWeatherParticleFog; friend void OutputLightStatistics(TRndLight*, TRndSceneLinkType, TRndSceneLinkManager&);
 	__declspec(align(16)) TIDString m_name;
 	char m_pName[32];

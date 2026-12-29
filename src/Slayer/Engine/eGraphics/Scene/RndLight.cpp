@@ -9,6 +9,9 @@
 #include "../material/RndMaterial.h"
 #include "../Geometry/RndIMM.h"
 #include "../Geometry/RndImm.hpp"
+#ifdef _XBOX
+#include <xtl.h>
+#endif
 unsigned int TRndProjectorLight::s_shaderConstantKey; // GLOBAL: SHH 0x11e0cc10
 static inline TResourceManager* IResourceManager() { return IStandard->base.pIF->pRes; }
 static TRndStructPool<TRndProjectorLight> s_clonedProjectorLights; // GLOBAL: SHH 0x11e0cc14
@@ -29,9 +32,6 @@ enum
 	RND_LIGHT_DEFAULT_AFFECTS = RND_LIGHT_AFFECTSSTATIC | RND_LIGHT_AFFECTSCHARACTERS |
 		RND_LIGHT_AFFECTSPROPS | RND_LIGHT_AFFECTS_PARTICLES
 };
-
-
-
 
 void TRndShadowMapCache::Free(const bool bDeleteTextures) // FUNCTION: SHH 0x110e8a20 // FUNCTION: SHH360 0x82912a78
 {
@@ -637,37 +637,37 @@ void TRndPixelLight::Update() // FUNCTION: SHH 0x110e9f20 // STUB: SHH360 0x8291
 
 
 
-void TRndPixelLight::SyncFromRenderer() // FUNCTION: SHH 0x110ea110 // STUB: SHH360 0x82913668
+void TRndPixelLight::SyncFromRenderer() // FUNCTION: SHH 0x110ea110 // FUNCTION: SHH360 0x82913668
 {
+#ifdef _XBOX
 
-
-
-
-
-
-
-
+	TRndPixelLight* pOriginal = static_cast<TRndPixelLight*>(m_pOwner);
+	if (pOriginal)
+	{
+		pOriginal->m_pCamID = m_pCamID;
+	}
+#endif
 }
 
 
 
-void TRndPixelLight::SyncToRenderer(TRndCameraBase* pOriginalBase) // FUNCTION: SHH 0x110ea120 // STUB: SHH360 0x829159d8
+void TRndPixelLight::SyncToRenderer(TRndCameraBase* pOriginalBase) // FUNCTION: SHH 0x110ea120 // FUNCTION: SHH360 0x829159d8
 {
+#ifdef _XBOX
+
+	TRndPixelLight* pOriginal = static_cast<TRndPixelLight*>(pOriginalBase);
 
 
+	XMemCpy(this, pOriginal, sizeof(TRndPixelLight));
 
 
+	m_frustumHull.InitPlanesAndVertices(6, m_clipPlanes, 0, 0);
+	pOriginal->m_pOwner = this;
+	m_pOwner = pOriginal;
 
 
-
-
-
-
-
-
-
-
-
+	SynchronizeForMultiThreading();
+#endif
 }
 
 
@@ -680,40 +680,40 @@ void TRndPixelLight::SynchronizeForMultiThreading() // FUNCTION: SHH 0x110ea130 
 }
 
 
-TRndLight* TRndPixelLight::CloneAndSynchronize() // FUNCTION: SHH 0x110ea140 // STUB: SHH360 0x82915ac8
+TRndLight* TRndPixelLight::CloneAndSynchronize() // FUNCTION: SHH 0x110ea140 // FUNCTION: SHH360 0x82915ac8
 {
+#ifdef _XBOX
+
+	if (m_pParentSector)
+		return this;
+	TRndPixelLight* pClone = static_cast<TRndPixelLight*>(GetCloneRef());
+
+
+	if (!pClone)
+	{
+		pClone = s_clonedPixelLights.Alloc();
+		pClone->m_flags |= RND_LIGHT_FLAG_CLONE;
+	}
+
+
+
+	pClone->SyncToRenderer(this);
+
+	return pClone;
+#else
 	return this;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#endif
 }
 
 
 
-void TRndPixelLight::MarkForDeletion() // FUNCTION: SHH 0x110ea150 // STUB: SHH360 0x82918e50
+void TRndPixelLight::MarkForDeletion() // FUNCTION: SHH 0x110ea150 // FUNCTION: SHH360 0x82918e50
 {
+#ifdef _XBOX
+	s_deferredLightList.Add(this);
+#else
 	delete this;
-
-
-
-
+#endif
 }
 
 
@@ -1051,69 +1051,69 @@ void TRndProjectorLight::ResetProjectors() // FUNCTION: SHH 0x110eb1f0 // FUNCTI
 
 
 
-void TRndProjectorLight::SyncFromRenderer() // FUNCTION: SHH 0x110eb200 // STUB: SHH360 0x829137c8
+void TRndProjectorLight::SyncFromRenderer() // FUNCTION: SHH 0x110eb200 // FUNCTION: SHH360 0x829137c8
 {
+#ifdef _XBOX
 
+	TRndProjectorLight* pOriginal = static_cast<TRndProjectorLight*>(m_pOwner);
 
-
-
-
-
-
-
-
-
-
-
-
-
+	if (pOriginal)
+	{
+		pOriginal->m_pCamID = m_pCamID;
+		pOriginal->m_clearFrame = m_clearFrame;
+		pOriginal->m_viewport = m_viewport;
+		if (!(m_dependencyFlags & 1))
+			pOriginal->m_projection.m_aspect = m_projection.m_aspect;
+		pOriginal->m_dependencyFlags |= m_dependencyFlags;
+	}
+#endif
 }
 
 
 
-void TRndProjectorLight::SyncToRenderer(TRndCameraBase* pOriginalBase) // FUNCTION: SHH 0x110eb210 // STUB: SHH360 0x829174d8
+void TRndProjectorLight::SyncToRenderer(TRndCameraBase* pOriginalBase) // FUNCTION: SHH 0x110eb210 // FUNCTION: SHH360 0x829174d8
 {
+#ifdef _XBOX
+
+	TRndProjectorLight* pOriginal = static_cast<TRndProjectorLight*>(pOriginalBase);
+	TRndProjectorRegisteryLink registryLink[3];
+	registryLink[0] = m_registryLink[0];
+	registryLink[1] = m_registryLink[1];
+	registryLink[2] = m_registryLink[2];
+
+	TRndShadowMapCache shadowMap = m_shadowMap;
+	TRndAtlas atlas = m_atlas;
+	TRndSceneList* pDynamic = m_pDynamicObjectsVisible;
+	TRndSceneList* pStatic = m_pStaticObjectsVisible;
 
 
+	XMemCpy(this, pOriginal, sizeof(TRndProjectorLight));
 
 
+	m_frustumHull.InitPlanesAndVertices(6, m_clipPlanes, 0, 0);
+	m_frustumHull.m_pVertices = m_frustumPoints;
+	m_frustumHull.m_numVertices = 8;
+	m_bIsDirty = true;
+
+	m_registryLink[0] = registryLink[0];
+	m_registryLink[1] = registryLink[1];
+	m_registryLink[2] = registryLink[2];
+	m_shadowMap = shadowMap;
+	m_atlas = atlas;
+	m_pSubLight[0] = this;
 
 
+	m_pDynamicObjectsVisible = pDynamic;
+	*m_pDynamicObjectsVisible = *pOriginal->m_pDynamicObjectsVisible;
 
+	m_pStaticObjectsVisible = pStatic;
+	*m_pStaticObjectsVisible = *pOriginal->m_pStaticObjectsVisible;
 
+	m_pOwner = pOriginal;
+	pOriginal->m_pOwner = this;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	SynchronizeForMultiThreading();
+#endif
 }
 
 
@@ -1126,29 +1126,29 @@ void TRndProjectorLight::SynchronizeForMultiThreading() // FUNCTION: SHH 0x110eb
 }
 
 
-TRndLight* TRndProjectorLight::CloneAndSynchronize() // FUNCTION: SHH 0x110eb230 // STUB: SHH360 0x82916c38
+TRndLight* TRndProjectorLight::CloneAndSynchronize() // FUNCTION: SHH 0x110eb230 // FUNCTION: SHH360 0x82916c38
 {
+#ifdef _XBOX
+
+	if (m_pParentSector)
+		return this;
+	TRndProjectorLight* pClone = static_cast<TRndProjectorLight*>(GetCloneRef());
+
+
+	if (!pClone)
+	{
+		pClone = s_clonedProjectorLights.Alloc();
+		pClone->m_flags |= RND_LIGHT_FLAG_CLONE;
+	}
+
+
+
+	pClone->SyncToRenderer(this);
+
+	return pClone;
+#else
 	return this;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#endif
 }
 
 
@@ -1498,20 +1498,20 @@ TRndProjectorLightShaderConstants* TRndProjectorLight::GetShaderConstants(bool b
 
 
 
-void TRndProjectorLight::MarkForDeletion() // FUNCTION: SHH 0x110ebda0 // STUB: SHH360 0x82919060
+void TRndProjectorLight::MarkForDeletion() // FUNCTION: SHH 0x110ebda0 // FUNCTION: SHH360 0x82919060
 {
 	TRndShadowMapAgent::UnregisterProjector(this);
+#ifdef _XBOX
+	s_deferredLightList.Add(this);
+#else
 	delete this;
-
-
-
-
+#endif
 
 }
 
 
 
-bool TRndProjectorLight::GenerateVisibleFrustumGeometry(TRndConvexHull& cameraHull, TRndCamera* pEyeCamera, TRndImmStreamAPI* pVtxStream) // FUNCTION: SHH 0x110ebdf0 // STUB: SHH360 0x82913940
+bool TRndProjectorLight::GenerateVisibleFrustumGeometry(TRndConvexHull& cameraHull, TRndCamera* pEyeCamera, TRndImmStreamAPI* pVtxStream) // FUNCTION: SHH 0x110ebdf0 // FUNCTION: SHH360 0x82913940
 {
 	bool bLightIsVisible = false;
 
@@ -1563,12 +1563,15 @@ bool TRndProjectorLight::GenerateVisibleFrustumGeometry(TRndConvexHull& cameraHu
 	for (unsigned int face = 0; face < 6; ++face)
 	{
 		TVector* pLightBox = GetFrustumBox();
+#ifdef _XBOX
+		unsigned int startIndex = face << 2;
+#else
 		unsigned int startIndex = face * 4;
+#endif
 		for (unsigned int vtx = 0; vtx < 4; ++vtx)
 		{
 			pInPoints[vtx] = pLightBox[vtxIndices[startIndex + vtx]];
 		}
-
 		int numOutPoints = cameraHull.TestCoplanarPolygonAndClip(pInPoints, 4, pOutPoints, 0, -1);
 		if (numOutPoints)
 		{
@@ -1582,18 +1585,15 @@ bool TRndProjectorLight::GenerateVisibleFrustumGeometry(TRndConvexHull& cameraHu
 				pVtxStream->SetPosition(pOutPoints[0]);
 				pVtxStream->SetColor(color);
 				pVtxStream->Next();
-
 				pVtxStream->SetPosition(pOutPoints[i]);
 				pVtxStream->SetColor(color);
 				pVtxStream->Next();
-
 				pVtxStream->SetPosition(pOutPoints[i + 1]);
 				pVtxStream->SetColor(color);
 				pVtxStream->Next();
 			}
 		}
 	}
-
 	TRndStackPool::Pop();
 	TRndStackPool::Pop();
 	return bLightIsVisible;

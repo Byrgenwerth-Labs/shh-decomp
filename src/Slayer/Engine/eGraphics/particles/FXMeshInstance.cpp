@@ -1,5 +1,5 @@
 // FXMeshInstance.cpp -- mesh effect instance state and rendering
-// flags-x360: /D RND_HINT_INTERNAL
+// flags-x360: /D RND_HINT_OVERRIDE_INTERNAL
 #include "FXMeshInstance.h"
 #include "FXMeshTemplate.h"
 #include "../Geometry/rndModel.h"

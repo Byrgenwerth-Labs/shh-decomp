@@ -137,7 +137,7 @@ public:
 	const TMatrix4x4& GetViewProjMatrix();
 	const TMatrix4x4& GetTransViewProjMatrix();
 	const TMatrix4x4& GetShaderTextureMatrix();
-	bool GetViewport(TRectangle& vp) { if (!(m_dependencyFlags & 2)) return false; vp = m_viewport; return true; } // FUNCTION: SHH360 0x828f0780 ?GetViewport@TRndCamera@@QAA_NAAUTRectangle@@@Z
+	RND_FORCEINLINE bool GetViewport(TRectangle& vp) { if (!(m_dependencyFlags & 2)) return false; vp = m_viewport; return true; } // FUNCTION: SHH360 0x828f0780 ?GetViewport@TRndCamera@@QAA_NAAUTRectangle@@@Z
 	TRndTexture* GetRenderTarget() { return m_pRenderBuffer; } // FUNCTION: SHH360 0x82877180 ?GetRenderTarget@TRndCamera@@QAAPAUTRndTexture@@XZ
 	float GetDepthBias() const { return m_depthBias; } // FUNCTION: SHH360 0x8290baf0 ?GetDepthBias@TRndCamera@@QBAMXZ
 	float GetSlopeBias() const { return m_slopeBias; } // FUNCTION: SHH360 0x82961888 ?GetSlopeBias@TRndCamera@@QBAMXZ
@@ -187,7 +187,7 @@ inline const TMatrix4& TRndCameraBase::GetViewMatrix() // FUNCTION: SHH360 0x829
 	return m_viewMatrix;
 }
 
-inline const TMatrix4x4& TRndCamera::GetProjMatrix() // FUNCTION: SHH360 0x8292da70 ?GetProjMatrix@TRndCamera@@QAAABUTMatrix4x4@@XZ
+RND_FORCEINLINE const TMatrix4x4& TRndCamera::GetProjMatrix() // FUNCTION: SHH360 0x8292da70 ?GetProjMatrix@TRndCamera@@QAAABUTMatrix4x4@@XZ
 {
 	if (m_bIsDirty)
 	{
@@ -211,7 +211,7 @@ inline void TRndCamera::AddVisualFX(TRndVFX* pFX, const eFXPassType fxPass)
 	m_vfx[fxPass].AddVisualFX(pFX);
 }
 
-inline const TMatrix4x4& TRndCamera::GetViewProjMatrix() // FUNCTION: SHH360 0x82948278 ?GetViewProjMatrix@TRndCamera@@QAAABUTMatrix4x4@@XZ
+RND_FORCEINLINE const TMatrix4x4& TRndCamera::GetViewProjMatrix() // FUNCTION: SHH360 0x82948278 ?GetViewProjMatrix@TRndCamera@@QAAABUTMatrix4x4@@XZ
 {
 	if (m_bIsDirty)
 		Update();

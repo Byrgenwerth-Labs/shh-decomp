@@ -251,7 +251,7 @@ void TRndCameraState::Update() // FUNCTION: SHH 0x11143d00 // FUNCTION: SHH360 0
 }
 
 
-void TRndCameraState::BeginContext(unsigned int defaultClearFlags, bool bEnableAntiAliasing) // FUNCTION: SHH 0x11143ff0 // STUB: SHH360 0x82963518
+void TRndCameraState::BeginContext(unsigned int defaultClearFlags, bool bEnableAntiAliasing) // FUNCTION: SHH 0x11143ff0 // FUNCTION: SHH360 0x82963518
 {
 	if (TRndDisplayManager::DebugRenderModeEnabled(RND_DEBUGMODE_GPUPROFILER))
 		bEnableAntiAliasing = false;
@@ -259,16 +259,16 @@ void TRndCameraState::BeginContext(unsigned int defaultClearFlags, bool bEnableA
 
 	TRndDriver::BeginScene(bEnableAntiAliasing);
 
+#ifdef _XBOX
+	if (bEnableAntiAliasing)
+	{
+		TRndPlatformDriver::Evict(TRndDisplayManager::GetBackBufferRenderTarget(), false, true);
+		TRndPlatformDriver::Evict(TRndDisplayManager::GetDefaultDepthBuffer(), false, true);
 
-
-
-
-
-
-
-
-
-
+		TRndDisplayManager::GetDefaultDepthBuffer()->SetDiscardFlag();
+		TRndDisplayManager::GetBackBufferRenderTarget()->SetDiscardFlag();
+	}
+#endif
 
 
 
@@ -426,21 +426,21 @@ void TRndCameraState::BeginContext(unsigned int defaultClearFlags, bool bEnableA
 		for (unsigned int i = 0; i < 6; i++)
 			TRndDriver::DisableClipPlane(i);
 	}
-
-
-
+#ifdef _XBOX
+	TRndDriver::BeginAntiAliasRendering();
+#endif
 }
 
 
-void TRndCameraState::EndContext() // FUNCTION: SHH 0x11144a90 // STUB: SHH360 0x82961d28
+void TRndCameraState::EndContext() // FUNCTION: SHH 0x11144a90 // FUNCTION: SHH360 0x82961d28
 {
+#ifdef _XBOX
+	TRndDriver::EndAntiAliasRendering();
+#endif
 	TRndDriver::SetStreamSource(0, 0, 0, 0);
 	TRndDriver::SetStreamSource(1, 0, 0, 0);
 	TRndDriver::RenderStates_PopAll();
 	TRndDriver::EndScene();
-
-
-
 
 
 

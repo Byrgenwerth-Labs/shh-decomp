@@ -227,7 +227,7 @@ public:
 	static RND_FORCEINLINE unsigned int DebugRenderModeEnabled(TRndDebugMode mode) { return m_currentDebugRenderMode & mode; } // FUNCTION: SHH360 0x82828030 ?DebugRenderModeEnabled@TRndDisplayManager@@SAIW4TRndDebugMode@@@Z
 	static TRndTexture* GetBackBufferRenderTarget() { return m_pBackBufferRenderTarget; } static TRndTexture* GetDefaultDepthBuffer() { return m_pDefaultDepthBuffer; } static TRndCamera* GetDefault2DCamera() { return &s_default2DCamera; } static TRndCamera* GetDefaultScreenFXCamera() { return &s_defaultScreenFXCamera; }
 	static bool s_overrideSamplerFiltering; static unsigned int s_samplerStateMag; static unsigned int s_samplerStateMin; static unsigned int s_samplerStateMip; static float s_samplerMIPLODBias; static unsigned int s_samplerAnisotropy; static TResource<TRndTexture> m_pBlackCubeMap; static TResource<TRndTexture> m_pUpNormalMap; static TResource<TRndTexture> m_pBlackTexture; static TResource<TRndTexture> m_pWaterDebugTexture; static unsigned short s_currentFrameCount;
-	static void RequestBlurredBackBufferBands() { s_bRequestedBlurredBackBufferBands[0] = true; }
+	static void RequestBlurredBackBufferBands() { s_bRequestedBlurredBackBufferBands[RndThreadIndex()] = true; } // FUNCTION: SHH360 0x82826338
 #ifdef _XBOX
 	static __forceinline TRndTexture* GetBlurredBackBuffer(unsigned int band) { ASSERT(band < RND_MAX_BLURRED_BACKBUFFER_BANDS); ASSERT(s_bBlurredBandsInitialized); return m_pBlurredBackBufferBands[band]; } // FUNCTION: SHH360 0x828ec940
 #else

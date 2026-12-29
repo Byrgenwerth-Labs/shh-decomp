@@ -1,3 +1,4 @@
+// flags-x360: /D RND_HINT_INTERNAL
 // include: c:\slayer\pc\slayer\engine\egraphics
 #include "RndVisualHint_Debug.h"
 #include "../Geometry/RndRenderable.h"
@@ -14,36 +15,35 @@ void TRndVisualHintManager::Init() // FUNCTION: SHH 0x11159f70 // FUNCTION: SHH3
 		s_bIsValid[i] = 0;
 	}
 }
-void TRndVisualHintManager::Clean() // FUNCTION: SHH 0x11159fb0 // STUB: SHH360 0x82973d58
+void TRndVisualHintManager::Clean() // FUNCTION: SHH 0x11159fb0 // FUNCTION: SHH360 0x82973d58
 {
 	int threadIndex = RndThreadIndex();
+#ifdef _XBOX
+	for (TRndVisualHintManagerLink* pLink = s_pTempLink[threadIndex]; pLink; pLink = pLink->m_pNext)
+		pLink->m_pQueue->Clean();
+	s_pTempLink[threadIndex] = 0;
+#else
 	TRndVisualHintManagerLink* pLink = s_pTempLink[RndThreadIndex()];
 	while (pLink)
 	{
 		pLink->m_pQueue->Clean();
 		pLink = pLink->m_pNext;
-// flags-x360: /D RND_HINT_INTERNAL
 	}
-
-
 	s_pTempLink[RndThreadIndex()] = 0;
+#endif
 }
-TRndVisualHintManagerLink* TRndVisualHintManager::s_pTempLink[2];
-unsigned int TRndVisualHintManager::s_bIsValid[2];
 void TRndVisualHintManager::BeginFrame() // FUNCTION: SHH 0x11159ff0 // FUNCTION: SHH360 0x82973e18
 {
 	++s_bIsValid[RndThreadIndex()];
 }
-
-
 void TRndVisualHintManager::EndFrame() // FUNCTION: SHH 0x1115a010 // FUNCTION: SHH360 0x82973e68
 {
 	ASSERTMSG(s_bIsValid[RndThreadIndex()] > 0, "EndFrame() called without BeginFrame()!!");
 
 	--s_bIsValid[RndThreadIndex()];
 }
-
-
+TRndVisualHintManagerLink* TRndVisualHintManager::s_pTempLink[2];
+unsigned int TRndVisualHintManager::s_bIsValid[2];
 TRndVisualHint* TRndVisualHintManager::GetFirstHintOfType(eRndVisualHintType visualHintType, eRndVisualHintLife hintLife) // FUNCTION: SHH 0x1115a0c0 // FUNCTION: SHH360 0x82973f18
 {
 	TRndVisualHint* pHint = GetQueue(hintLife).GetHead();
@@ -95,7 +95,7 @@ void TRndVisualHintManager::CopyTemporaryHints(TRndVisualHint* pSrcHint, const T
 }
 
 
-void TRndVisualHintManager::CopyPersistentHints(TRndVisualHint* pSrcHint, const TRndVisualHint* pParent) // FUNCTION: SHH 0x1115a1e0 // STUB: SHH360 0x82974758
+void TRndVisualHintManager::CopyPersistentHints(TRndVisualHint* pSrcHint, const TRndVisualHint* pParent) // FUNCTION: SHH 0x1115a1e0 // FUNCTION: SHH360 0x82974758
 {
 	TRndVisualHint* pNext = pSrcHint->m_pNext;
 
@@ -132,7 +132,9 @@ void TRndVisualHintManager::CopyPersistentHints(TRndVisualHint* pSrcHint, const 
 	{
 		TRndVisualHintP_WeatherData* pWeatherHint = static_cast<TRndVisualHintP_WeatherData*>(pSrcHint);
 		TRndVisualHintT_WeatherData* pNewWeatherHint = new TRndVisualHintT_WeatherData(pWeatherHint->GetGridCenter(), pWeatherHint->GetOffset());
+#ifndef _XBOX
 		pNewWeatherHint->SetBlockableFlags(pWeatherHint->GetBlockableFlags());
+#endif
 		Add(pNewWeatherHint);
 		break;
 	}
@@ -141,13 +143,32 @@ void TRndVisualHintManager::CopyPersistentHints(TRndVisualHint* pSrcHint, const 
 
 
 
-
-
 }
 
 
-void TRndVisualHintManager::SynchronizeForMultiThreading(TRndVisualHintManager& original) // FUNCTION: SHH 0x1115a510 // STUB: SHH360 0x82974a00
+void TRndVisualHintManager::SynchronizeForMultiThreading(TRndVisualHintManager& original) // FUNCTION: SHH 0x1115a510 // FUNCTION: SHH360 0x82974a00
 {
+#ifdef _XBOX
+	TRndVisualHintQueue* pTmpDestQueue = &m_hintQueue[RND_VISUALHINTLIFE_TEMPORARY];
+
+
+
+	TRndVisualHintQueue* pTmpSrcQueue = &original.m_hintQueue[RND_VISUALHINTLIFE_TEMPORARY];
+	TRndVisualHint* pSrcHint = pTmpSrcQueue->GetHead();
+	const TRndVisualHint* pParent = pTmpSrcQueue->m_pParent;
+
+
+	ASSERTMSG(pTmpDestQueue->m_pNext == pTmpDestQueue->m_pParent, "Why were there temporary visual hints left???");
+
+
+	if (pSrcHint != pParent)
+	{
+
+		CopyTemporaryHints(pSrcHint, pParent);
+
+
+		pTmpSrcQueue->Clean();
+	}
 
 
 
@@ -158,125 +179,107 @@ void TRndVisualHintManager::SynchronizeForMultiThreading(TRndVisualHintManager& 
 
 
 
+	TRndVisualHintQueue* pSrcQueue = &original.m_hintQueue[RND_VISUALHINTLIFE_PERSISTENT];
+	pParent = pSrcQueue->m_pParent;
+	pSrcHint = pSrcQueue->GetHead();
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	if (pSrcHint != pParent)
+	{
+		CopyPersistentHints(pSrcHint, pParent);
+	}
+#endif
 }
 
 
 
-void TRndVisualHintQueue::Remove(eRndVisualHintType hintType) // FUNCTION: SHH 0x1115a520 // STUB: SHH360 0x82974080
+void TRndVisualHintQueue::Remove(eRndVisualHintType hintType) // FUNCTION: SHH 0x1115a520 // FUNCTION: SHH360 0x82974080
 {
+#ifdef _XBOX
+	TRndVisualHint** ppPrev = &m_pNext;
+#else
 	TRndVisualHint* pPrev = this;
+#endif
 	TRndVisualHint* pHint = m_pNext;
 	while (pHint && pHint != m_pParent)
 	{
 		TRndVisualHint* pNext = pHint->m_pNext;
 		if (pHint->GetType() == hintType || hintType == RND_VISUALHINT_NUMTYPES)
 		{
+#ifdef _XBOX
+			*ppPrev = pNext;
+#else
 			pPrev->m_pNext = pNext;
+#endif
 			delete pHint;
 		}
 		else
-		{
+#ifdef _XBOX
+			ppPrev = &pHint->m_pNext;
+#else
 			pPrev = pHint;
-		}
+#endif
 		pHint = pNext;
 	}
-
-
-
-
 }
-
-
-
-void TRndVisualHintQueue::Remove(TRndVisualHint* pDeadHint) // FUNCTION: SHH 0x1115a5c0 // STUB: SHH360 0x82974100
+void TRndVisualHintQueue::Remove(TRndVisualHint* pDeadHint) // FUNCTION: SHH 0x1115a5c0 // FUNCTION: SHH360 0x82974100
 {
+#ifdef _XBOX
+	TRndVisualHint** ppPrev = &m_pNext;
+#else
 	TRndVisualHint* pPrev = this;
+#endif
 	TRndVisualHint* pHint = m_pNext;
 	while (pHint && pHint != m_pParent)
 	{
 		TRndVisualHint* pNext = pHint->m_pNext;
 		if (pHint == pDeadHint)
 		{
+#ifdef _XBOX
+			*ppPrev = pNext;
+#else
 			pPrev->m_pNext = pNext;
+#endif
 			delete pHint;
 		}
 		else
-		{
+#ifdef _XBOX
+			ppPrev = &pHint->m_pNext;
+#else
 			pPrev = pHint;
-		}
+#endif
 		pHint = pNext;
 	}
-
-
-
-
 }
-
-
-
-void TRndVisualHintManager::OnMapUnload() // FUNCTION: SHH 0x1115a650 // STUB: SHH360 0x82974178
+void TRndVisualHintManager::OnMapUnload() // FUNCTION: SHH 0x1115a650 // STUB: SHH360 0x82974178 // The Xbox unlink loop uses a different register pair.
 {
 	TRndVisualHintQueue& queue = m_hintQueue[RND_VISUALHINTLIFE_PERSISTENT];
 	TRndVisualHint* pHint = queue.GetHead();
+#ifdef _XBOX
+	TRndVisualHint** ppPrev = &queue.m_pNext;
+#else
 	TRndVisualHint* pPrev = &queue;
+#endif
 	while (pHint && pHint != queue.m_pParent)
 	{
 		TRndVisualHint* pNext = pHint->m_pNext;
 		if (pHint->GetLifespan() == RND_VISUALHINTLIFE_PERSISTENT && pHint->GetType() != RND_VISUALHINT_NONE && !Mem_DataIsInGlobalHeap(pHint))
 		{
+#ifdef _XBOX
+			*ppPrev = pNext;
+#else
 			pPrev->m_pNext = pNext;
+#endif
 			delete pHint;
 		}
 		else
-		{
+#ifdef _XBOX
+			ppPrev = &pHint->m_pNext;
+#else
 			pPrev = pHint;
-		}
+#endif
 		pHint = pNext;
 	}
-
-
-
-
-
-
-
-
-
-
-
 }
-
-
 
 void TRndRenderable::VisualHint_SetDebugWireFrame(bool w) // FUNCTION: SHH 0x1115a710 // FUNCTION: SHH360 0x82974210
 {
@@ -290,9 +293,6 @@ void TRndRenderable::VisualHint_SetDebugWireFrame(bool w) // FUNCTION: SHH 0x111
 	pHint->SetWireFrame(w);
 
 }
-
-
-
 void TRndRenderable::VisualHint_SetDebugNoTexture(bool t) // FUNCTION: SHH 0x1115a7d0 // FUNCTION: SHH360 0x829742e8
 {
 	TRndVisualHintManager& hintManager = m_visualHints[RndThreadIndex()];

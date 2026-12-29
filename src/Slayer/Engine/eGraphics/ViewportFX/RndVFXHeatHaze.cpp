@@ -197,7 +197,7 @@ void TRndVFXHeatHaze::Release() // FUNCTION: SHH 0x1115faf0 // FUNCTION: SHH360 
 
 
 
-void TRndVFXHeatHaze::PreRenderUpdateState() // FUNCTION: SHH 0x1115fb70 // STUB: SHH360 0x8297dea8
+void TRndVFXHeatHaze::PreRenderUpdateState() // FUNCTION: SHH 0x1115fb70 // FUNCTION: SHH360 0x8297dea8
 {
 	AnimatePerlinParameters(TRndDeviceManager::GetTimeDeltaSecs());
 	TRndDisplayManager::RequestBlurredBackBufferBands();

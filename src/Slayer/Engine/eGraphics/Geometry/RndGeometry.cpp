@@ -235,7 +235,7 @@ void TRndGeometry::LoadBlendShapeData(TArchive& archive) // FUNCTION: SHH 0x1104
 
 
 
-void TRndGeometry::MemoryImagePostLoad() // FUNCTION: SHH 0x110418a0 // STUB: SHH360 0x8285fda0
+void TRndGeometry::MemoryImagePostLoad() // FUNCTION: SHH 0x110418a0 // FUNCTION: SHH360 0x8285fda0
 {
 	m_pVtxFormat = m_pVtxFormat->MemoryImagePostLoad();
 	TRndPrimitiveTypeCrossPlatform ptcp = static_cast<TRndPrimitiveTypeCrossPlatform>(m_primitiveType);

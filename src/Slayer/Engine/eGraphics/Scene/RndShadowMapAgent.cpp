@@ -208,7 +208,7 @@ inline TRectangle* TRndShadowMapCache::GetAtlasArea(eRndShadowMapID id)
 	return m_pAtlasArea[id];
 }
 
-inline void TRndShadowMapCache::CopyBuffer(eRndShadowMapID destID, eRndSurfaceUsage destUsage, TRndShadowMapCache& srcMap, eRndShadowMapID srcID, eRndSurfaceUsage srcUsage, TRectangle* pSrcArea, TRectangle* pDestArea)
+RND_FORCEINLINE void TRndShadowMapCache::CopyBuffer(eRndShadowMapID destID, eRndSurfaceUsage destUsage, TRndShadowMapCache& srcMap, eRndShadowMapID srcID, eRndSurfaceUsage srcUsage, TRectangle* pSrcArea, TRectangle* pDestArea)
 {
 	if (m_pShadowMap[destID] && srcMap.m_pShadowMap[srcID])
 	{
@@ -3409,14 +3409,14 @@ void TRndShadowMapAgent::ProcessPixelLight(TRndLight* pLight) // FUNCTION: SHH 0
 
 
 
-void TRndShadowMapAgent::ProcessProjectorLight(TRndProjectorLight* pProjectorLight) // FUNCTION: SHH 0x11131930 // STUB: SHH360 0x82951770
+void TRndShadowMapAgent::ProcessProjectorLight(TRndProjectorLight* pProjectorLight) // FUNCTION: SHH 0x11131930 // STUB: SHH360 0x82951770 // The Xbox timer calls are three lines later than their PC counterparts.
 {
-
+#ifndef _XBOX
 	if (pProjectorLight->m_pMaterial.IsPtrValid())
 	{
 		CreateTextureFromMaterial(pProjectorLight);
 	}
-
+#endif
 
 
 
@@ -3469,7 +3469,11 @@ void TRndShadowMapAgent::ProcessProjectorLight(TRndProjectorLight* pProjectorLig
 			bJustDynamic = false;
 		}
 
+#ifdef _XBOX
+		pProjectorLight->SetClearFunction(static_cast<unsigned char>(clearFlags), TColor(0, 0, 0, 0), 1.0f, 0);
+#else
 		pProjectorLight->SetClearFunction(static_cast<unsigned char>(clearFlags), TColor(255, 255, 255, 255), 1.0f, 0);
+#endif
 		pProjectorLight->SetRenderTarget(shadowMap.GetBuffer(RND_SHADOWMAP_STATIC));
 
 		if (bJustDynamic)
@@ -3484,10 +3488,6 @@ void TRndShadowMapAgent::ProcessProjectorLight(TRndProjectorLight* pProjectorLig
 			visualHintFlags &= ~RND_LIGHT_FLAG_SM_UPDATESTATIC;
 		}
 		m_sortingAgent.Execute();
-
-
-
-
 
 
 
@@ -3542,30 +3542,34 @@ void TRndShadowMapAgent::ProcessProjectorLight(TRndProjectorLight* pProjectorLig
 
 
 
-
+#ifdef _XBOX
+		pProjectorLight->SetClearFunction(0, TColor(0, 0, 0, 0), 1.0f, 0);
+#else
 		pProjectorLight->SetClearFunction(0x10, TColor(255, 255, 255, 255), 1.0f, 0);
+#endif
 
 
 		shadowMap.GetBuffer(RND_SHADOWMAP_STATIC)->SetDiscardFlag();
 		shadowMap.GetBuffer(RND_SHADOWMAP_DYNAMIC)->SetDiscardFlag();
 
 
+#ifdef _XBOX
+		TRectangle viewport;
 
+		pProjectorLight->GetViewport(viewport);
 
-
-
-
-
-
-
+		TRndProfile::BeginGPUSample("RenderDynamicShadow_GPU");
+		TRndCameraState::SetRenderTarget(NULL, true);
+		shadowMap.CopyBuffer(RND_SHADOWMAP_DYNAMIC, RND_SURFACEUSAGE_RENDERTARGET, shadowMap, RND_SHADOWMAP_STATIC, RND_SURFACEUSAGE_TEXTURE, shadowMap.GetAtlasArea(RND_SHADOWMAP_STATIC), &viewport);
+		TRndProfile::EndGPUSample();
+		TRndMode renderModeOpaque = RND_MODE_SHADOWMAP;
+#else
 		shadowMap.CopyBuffer(RND_SHADOWMAP_DYNAMIC, RND_SURFACEUSAGE_RENDERTARGET, shadowMap, RND_SHADOWMAP_STATIC, RND_SURFACEUSAGE_TEXTURE, shadowMap.GetAtlasArea(RND_SHADOWMAP_STATIC), shadowMap.GetAtlasArea(RND_SHADOWMAP_DYNAMIC));
-
-
 		TRndMode renderModeOpaque = RND_MODE_SHADOWMAP_DYNAMIC;
+#endif
 		TRndMode renderModeTranslucent = RND_MODE_SHADOWMAP_ALPHA_DYNAMIC;
-
 		pProjectorLight->SetRenderTarget(shadowMap.GetBuffer(RND_SHADOWMAP_DYNAMIC));
-
+#ifndef _XBOX
 		TRectangle viewport;
 		TRectangle* pOldViewport = 0;
 		if (shadowMap.GetAtlasArea(RND_SHADOWMAP_DYNAMIC))
@@ -3574,11 +3578,7 @@ void TRndShadowMapAgent::ProcessProjectorLight(TRndProjectorLight* pProjectorLig
 			pProjectorLight->SetViewport(*shadowMap.GetAtlasArea(RND_SHADOWMAP_DYNAMIC));
 			pOldViewport = &viewport;
 		}
-
-
-
-
-
+#endif
 		m_sortingAgent.SetInputList(RND_SORTINPUTLIST_NORMAL0, pProjectorLight->m_pDynamicObjectsVisible);
 		m_sortingAgent.Execute();
 		TRndMaterial::SetSourceShadowmap(shadowMap.GetBuffer(RND_SHADOWMAP_STATIC),
@@ -3596,18 +3596,18 @@ void TRndShadowMapAgent::ProcessProjectorLight(TRndProjectorLight* pProjectorLig
 		RND_POP_TIMER();
 
 		TRndMaterial::SetSourceShadowmap(NULL, NULL, NULL);
+#ifndef _XBOX
 		if (pOldViewport)
 		{
 			pProjectorLight->SetViewport(viewport);
 		}
-
+#endif
 		TRndProfile::BeginGPUSample("RenderDynamicShadow_GPU");
 		shadowMap.CopyBuffer(RND_SHADOWMAP_DYNAMIC, RND_SURFACEUSAGE_TEXTURE, shadowMap, RND_SHADOWMAP_DYNAMIC, RND_SURFACEUSAGE_RENDERTARGET, 0, shadowMap.GetAtlasArea(RND_SHADOWMAP_DYNAMIC));
 		TRndProfile::EndGPUSample();
 
 		visualHintFlags &= ~RND_LIGHT_FLAG_SM_UPDATEDYNAMIC;
 	}
-
 
 
 

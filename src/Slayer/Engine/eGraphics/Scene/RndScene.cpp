@@ -1,4 +1,8 @@
 #include "RndScene.h"
+#ifdef _XBOX
+#include "RndLight.hpp"
+#include "../Geometry/RndIMM.h"
+#endif
 #include "RndCamera.hpp"
 #include "RndAgent.h"
 #include "../Geometry/RndRenderable.h"
@@ -13,9 +17,19 @@
 #include "../system/RndDeviceManager.h"
 #include "../system/RndMemory.h"
 #include "../../../Standard/StdMem_Track.h"
+#ifdef _XBOX
+TRndSceneLink* TRndSceneLinkManager::s_pLink = 0;
+TRndSceneLink** TRndSceneLinkManager::s_ppLink = 0;
+TRndSceneLink** TRndSceneLinkManager::s_ppNextLink = 0;
+TRndLink* TRndLinkManager::s_pLink = 0;
+TRndLink** TRndLinkManager::s_ppLink = 0;
+TRndLink** TRndLinkManager::s_ppNextLink = 0;
+#else
 TRndSceneLink* TRndSceneLinkManager::s_pLink; // GLOBAL: SHH 0x11e0ced0
 TRndSceneLink** TRndSceneLinkManager::s_ppLink; // GLOBAL: SHH 0x11e0ced4
 TRndSceneLink** TRndSceneLinkManager::s_ppNextLink; // GLOBAL: SHH 0x11e0ced8
+TRndLink* TRndLinkManager::s_pLink; TRndLink** TRndLinkManager::s_ppLink; TRndLink** TRndLinkManager::s_ppNextLink;
+#endif
 unsigned short TRndScene::m_numActiveLists; // GLOBAL: SHH 0x11e0ceec
 TRndScene::TRndAgentInput TRndScene::m_agentInput[RND_SCENE_MAX_LISTS]; // GLOBAL: SHH 0x11e0cef0
 short TRndScene::m_debug3DList = -1; // GLOBAL: SHH 0x11900f6c
@@ -26,17 +40,14 @@ TRndCameraCache::TRndCameraCache() // FUNCTION: SHH 0x110f3120 // FUNCTION: SHH3
 	m_pNext = 0;
 	m_complete = false;
 }
-
 TRndCameraCache::~TRndCameraCache() // FUNCTION: SHH 0x110f31d0 // FUNCTION: SHH360 0x8291d0c8
 {
 	m_pCamera = 0;
 	m_pNext = 0;
 	m_complete = false;
 }
-
 unsigned short TRndScene::m_defaultWorldId = 0xFFFF; unsigned short TRndScene::m_defaultUI2DId = 0xFFFF; unsigned short TRndScene::m_defaultUI3DId = 0xFFFF;
 unsigned short TRndScene::m_defaultUI2DPost3DId = 0xFFFF; unsigned short TRndScene::m_defaultScreenFXID = 0xFFFF; unsigned short TRndScene::m_loadingScreenId = 0xFFFF;
-TRndLink* TRndLinkManager::s_pLink; TRndLink** TRndLinkManager::s_ppLink; TRndLink** TRndLinkManager::s_ppNextLink;
 
 TRndScene::TRndAgentInput::TRndAgentInput() // FUNCTION: SHH 0x110f3280 // FUNCTION: SHH360 0x8291e058
 {
@@ -50,12 +61,8 @@ TRndScene::TRndAgentInput::TRndAgentInput() // FUNCTION: SHH 0x110f3280 // FUNCT
 	m_ownerID = RND_INVALID_OWNERID;
 }
 
-
-
 TRndScene::TRndAgentInput::~TRndAgentInput() // FUNCTION: SHH 0x110f3300 // FUNCTION: SHH360 0x8291d100
 { }
-
-
 
 TRndSceneList::TRndSceneList() // FUNCTION: SHH 0x110f3320 // FUNCTION: SHH360 0x8291d128
 {
@@ -68,13 +75,10 @@ TRndSceneList::TRndSceneList() // FUNCTION: SHH 0x110f3320 // FUNCTION: SHH360 0
 	m_persistentLightList.Clear();
 }
 
-
-
 TRndSceneList::~TRndSceneList() // FUNCTION: SHH 0x110f3430 // FUNCTION: SHH360 0x8291bcf0
 {
 
 }
-
 
 void TRndSceneList::Clear() // FUNCTION: SHH 0x110f3450 // FUNCTION: SHH360 0x8291d200
 {
@@ -84,16 +88,12 @@ void TRndSceneList::Clear() // FUNCTION: SHH 0x110f3450 // FUNCTION: SHH360 0x82
 	m_reflectionPlaneList.Clear();
 }
 
-
-
 void TRndSceneLinkManager::Clear() // FUNCTION: SHH 0x110f3490 // FUNCTION: SHH360 0x8291bd00
 {
 
 	m_pHead = 0;
 	m_ppTail = &m_pHead;
 }
-
-
 
 void TRndSceneList::AddCamera(const TRndCamera* pCamera) // FUNCTION: SHH 0x110f34b0 // FUNCTION: SHH360 0x8291bd10
 {
@@ -700,9 +700,7 @@ void TRndScene::SetNumActiveLists(unsigned short numActiveLists) // FUNCTION: SH
 	m_debug2DList = numActiveLists + 1;
 
 
-
 }
-
 
 bool TRndRenderable::RemoveFromAllRenderLists() // FUNCTION: SHH 0x110f4e50 // FUNCTION: SHH360 0x8291d570
 {
@@ -740,203 +738,205 @@ bool TRndRenderable::RemoveFromAllRenderLists() // FUNCTION: SHH 0x110f4e50 // F
 	}
 
 	return bRemovedFromAll;
+}
 
+#ifdef _XBOX
+enum { RND_MAX_SYNCHRONIZE_ELEMENT = 2048 };
+static unsigned int s_numSynchronizeElements = 0;
+static TRndStaticRenderable* s_synchronizeList[RND_MAX_SYNCHRONIZE_ELEMENT];
+#endif
+
+void TRndSceneList::SyncFromRenderer() // FUNCTION: SHH 0x110f4f40 // FUNCTION: SHH360 0x8291cf68
+{
+#ifdef _XBOX
+	TRndSceneLink* pLink = m_cameraList.GetHead();
+	while (pLink)
+	{
+		TRndCamera* pCamera = static_cast<TRndCamera*>(pLink->m_pData);
+		TRndCamera* pOriginal = static_cast<TRndCamera*>(pCamera->GetCloneRef());
+
+
+		if (pOriginal->GetCloneRef())
+		{
+			pCamera->SyncFromRenderer();
+		}
+
+		pLink = pLink->m_pNext;
+	}
+
+	pLink = m_lightList.GetHead();
+
+	while (pLink)
+	{
+		TRndLight* pLight = static_cast<TRndLight*>(pLink->m_pData);
+
+		if (pLight->m_technique == RND_LIGHT_TECHNIQUE_PERPIXEL)
+		{
+			TRndPixelLight* pPixelLight = static_cast<TRndPixelLight*>(pLight);
+			TRndCameraBase* pOriginal = pPixelLight->GetCloneRef();
+
+
+			if (static_cast<TRndPixelLight*>(pOriginal->GetCloneRef()))
+			{
+
+				pPixelLight->SyncFromRenderer();
+			}
+		}
+
+		else if (pLight->m_technique == RND_LIGHT_TECHNIQUE_PROJECTOR)
+		{
+
+			TRndProjectorLight* pProjector = static_cast<TRndProjectorLight*>(pLight);
+
+			TRndCameraBase* pOriginal = pProjector->GetCloneRef();
+
+
+			if (static_cast<TRndProjectorLight*>(pOriginal->GetCloneRef()))
+			{
+
+				pProjector->SyncFromRenderer();
+			}
+		}
+
+
+		pLink = pLink->m_pNext;
+	}
+#endif
+}
+
+
+void TRndSceneList::SyncToRenderer(TRndSceneList& inputList) // FUNCTION: SHH 0x110f4f50 // FUNCTION: SHH360 0x8291d848
+{
+#ifdef _XBOX
+	m_renderableList = inputList.m_renderableList;
+	m_cameraList.Clear();
+	m_lightList.Clear();
+	m_reflectionPlaneList.Clear();
+	m_persistentLightList.Clear();
+
+	*m_renderableList.GetTailRef() = inputList.m_persistentRenderableList.GetHead();
+
+	TRndSceneLink* pLink = inputList.m_cameraList.GetHead();
+
+	while (pLink)
+	{
+		TRndCamera* pCamera = static_cast<TRndCamera*>(pLink->m_pData);
+
+		AddCamera(pCamera->CloneAndSynchronize());
+
+		pLink = pLink->m_pNext;
+	}
+
+
+
+	pLink = inputList.m_lightList.GetHead();
+
+	while (pLink)
+	{
+		TRndLight* pLight = static_cast<TRndLight*>(pLink->m_pData);
+
+
+		AddLight(pLight->CloneAndSynchronize(), RND_SCENELINK_LIGHT);
+
+		pLink = pLink->m_pNext;
+	}
+
+	pLink = inputList.m_persistentLightList.GetHead();
+
+	while (pLink)
+	{
+		TRndLight* pLight = static_cast<TRndLight*>(pLink->m_pData);
+
+
+		AddLight(pLight->CloneAndSynchronize(), RND_SCENELINK_LIGHT);
+
+		pLink = pLink->m_pNext;
+	}
+
+
+
+
+
+	pLink = m_renderableList.GetHead();
+
+	while (pLink)
+	{
+		TRndStaticRenderable* pRenderable = static_cast<TRndStaticRenderable*>(pLink->m_pData);
+
+		if (!pRenderable->m_synchronizeListState)
+		{
+			pRenderable->m_synchronizeListState = 1;
+			pRenderable->m_renderListFlags &= pRenderable->m_persistentListFlags;
+
+
+
+
+
+
+
+			ASSERTMSG(s_numSynchronizeElements < RND_MAX_SYNCHRONIZE_ELEMENT, "Out of synchronize elements! Please increase");
+
+			s_synchronizeList[s_numSynchronizeElements++] = pRenderable;
+
+
+			if (pRenderable->GetRenderableType() == RND_RENDERABLE_INSTANCEDIMMBATCH)
+			{
+
+				TRndImmGeometry* pTemplate = static_cast<TRndInstancedImmGeometry*>(pRenderable)->m_pTemplateGeometry;
+
+
+				if (!pTemplate->m_synchronizeListState)
+				{
+					pTemplate->m_synchronizeListState = 1;
+					pTemplate->m_renderListFlags &= pTemplate->m_persistentListFlags;
+
+
+
+
+					ASSERTMSG(s_numSynchronizeElements < RND_MAX_SYNCHRONIZE_ELEMENT, "Out of synchronize elements! Please increase");
+
+					s_synchronizeList[s_numSynchronizeElements++] = pTemplate;
+				}
+			}
+		}
+
+		pLink = pLink->m_pNext;
+	}
+#endif
 
 
 }
 
 
-void TRndSceneList::SyncFromRenderer() // FUNCTION: SHH 0x110f4f40 // STUB: SHH360 0x8291cf68
+void TRndScene::PreProcessRenderListsForMultiThreading() // FUNCTION: SHH 0x110f4f60 // FUNCTION: SHH360 0x8291db68
 {
+#ifdef _XBOX
+	s_numSynchronizeElements = 0;
 
+	for (unsigned short i = 0; i < m_numActiveLists; ++i)
+	{
+		TRndAgentInput& renderList = m_agentInput[i];
 
 
+		if (renderList.m_ownerID == Threading_GetCurrentThreadId())
+		{
+			renderList.m_bClearZ[RndOutBufferIndex] = renderList.m_bClearZ[0];
+			renderList.m_bEnabled[RndOutBufferIndex] = renderList.m_bEnabled[0];
 
 
+			renderList.m_inputList[RndOutBufferIndex].SyncToRenderer(renderList.m_inputList[0]);
 
 
+			renderList.m_inputList[0].Clear();
+		}
+	}
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-
-void TRndSceneList::SyncToRenderer(TRndSceneList& inputList) // FUNCTION: SHH 0x110f4f50 // STUB: SHH360 0x8291d848
-{
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-
-void TRndScene::PreProcessRenderListsForMultiThreading() // FUNCTION: SHH 0x110f4f60 // STUB: SHH360 0x8291db68
-{
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	for (unsigned int j = 0; j < s_numSynchronizeElements; ++j)
+	{
+		s_synchronizeList[j]->SynchronizeForMultiThreading();
+	}
+#endif
 
 }
 
@@ -971,24 +971,24 @@ void TRndScene::PatchReflectionPlanePointers() // FUNCTION: SHH 0x110f4f70 // FU
 }
 
 
-void TRndScene::PostProcessRenderListsForMultiThreading(unsigned int optionalThreadID) // FUNCTION: SHH 0x110f5020 // STUB: SHH360 0x8291dc60
+void TRndScene::PostProcessRenderListsForMultiThreading(unsigned int optionalThreadID) // FUNCTION: SHH 0x110f5020 // FUNCTION: SHH360 0x8291dc60
 {
+#ifdef _XBOX
+	unsigned int threadID = optionalThreadID ? optionalThreadID : Threading_GetCurrentThreadId();
 
 
+	for (unsigned short i = 0; i < m_numActiveLists; ++i)
+	{
+		TRndAgentInput& renderList = m_agentInput[i];
 
+		if (renderList.m_ownerID == threadID && renderList.m_bEnabled[RndOutBufferIndex])
+		{
+			renderList.m_inputList[RndOutBufferIndex].SyncFromRenderer();
+		}
 
-
-
-
-
-
-
-
-
-
-
-
-
+		renderList.m_inputList[RndOutBufferIndex].Clear();
+	}
+#endif
 
 
 

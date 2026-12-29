@@ -117,7 +117,7 @@ void TRndVolumetric::SynchronizeForMultiThreading() // FUNCTION: SHH 0x110fef00 
 
 
 
-void TRndVolumetric::ConstructIMMGeometry() // FUNCTION: SHH 0x110fef10 // STUB: SHH360 0x82923e28
+void TRndVolumetric::ConstructIMMGeometry() // FUNCTION: SHH 0x110fef10 // FUNCTION: SHH360 0x82923e28
 {
 	if (!s_pVtxFormat)
 	{

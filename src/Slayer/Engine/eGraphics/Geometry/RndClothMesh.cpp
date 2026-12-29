@@ -13,7 +13,7 @@ enum
 	CLOTH_DISABLE_REQUEST = 8
 };
 // GLOBAL: SHH 0x11dfd4f8
-bool TRndClothMeshInterface::m_bGlobalClothEnable[1];
+bool TRndClothMeshInterface::m_bGlobalClothEnable[RND_THREAD_BUFFER_COUNT];
 // GLOBAL: SHH 0x11dfd4fc
 TSList<TRndClothMeshInterface*> TRndClothMeshInterface::m_currentListOfInterfaces;
 // GLOBAL: SHH 0x11dfd504
@@ -97,7 +97,7 @@ void TRndClothMeshInterface::RemoveClothMeshFromList(TRndClothMeshInterface* pCl
 
 
 
-void TRndClothMeshInterface::Init() // FUNCTION: SHH 0x11030ef0 // STUB: SHH360 0x828539e8
+void TRndClothMeshInterface::Init() // FUNCTION: SHH 0x11030ef0 // FUNCTION: SHH360 0x828539e8
 {
 	for (unsigned int i = 0; i < sizeof(m_bGlobalClothEnable) / sizeof(m_bGlobalClothEnable[0]); ++i)
 		m_bGlobalClothEnable[i] = true;
@@ -118,7 +118,7 @@ void TRndClothMeshInterface::Shutdown() // FUNCTION: SHH 0x11030f30 // FUNCTION:
 
 
 
-void TRndClothMeshInterface::OnMapUnload() // FUNCTION: SHH 0x11030f40 // STUB: SHH360 0x8285cce0
+void TRndClothMeshInterface::OnMapUnload() // FUNCTION: SHH 0x11030f40 // FUNCTION: SHH360 0x8285cce0
 {
 	for (unsigned int i = 0; i < sizeof(m_bGlobalClothEnable) / sizeof(m_bGlobalClothEnable[0]); ++i)
 		m_bGlobalClothEnable[i] = true;
@@ -142,9 +142,9 @@ void TRndClothMeshInterface::ClearAllLists() // FUNCTION: SHH 0x11030f80 // FUNC
 
 
 
-void TRndClothMeshInterface::SynchronizeAllForMultithreading() // FUNCTION: SHH 0x11030fa0 // STUB: SHH360 0x82857df8
+void TRndClothMeshInterface::SynchronizeAllForMultithreading() // FUNCTION: SHH 0x11030fa0 // FUNCTION: SHH360 0x82857df8
 {
-	enum { GameBuffer = 0, SimulationBuffer = 0 };
+	enum { GameBuffer = 0, SimulationBuffer = RndOutBufferIndex };
 	// PC shares the enable flag between the game and simulation buffers.
 	m_bGlobalClothEnable[SimulationBuffer] = m_bGlobalClothEnable[GameBuffer];
 
@@ -211,9 +211,9 @@ void TRndClothMeshInterface::SetEnabledAllClothMeshes(bool enable) // FUNCTION: 
 
 
 
-bool TRndClothMeshInterface::GetEnabledAllClothMeshes() // FUNCTION: SHH 0x110311f0 // STUB: SHH360 0x828521e0
+bool TRndClothMeshInterface::GetEnabledAllClothMeshes() // FUNCTION: SHH 0x110311f0 // FUNCTION: SHH360 0x828521e0
 {
-	return m_bGlobalClothEnable[0];
+	return m_bGlobalClothEnable[RndOutBufferIndex];
 }
 
 
@@ -1320,8 +1320,8 @@ void TRndClothMesh::UpdatePreviousPositionsForBindings(TRndClothMeshSkinnedBindi
 	}
 }
 
-static inline void InterpolateBindingsInlined(TRndClothMeshSkinnedBinding* __restrict pBindings, unsigned int numBindings, float lerpAmount);
-void TRndClothMesh::InterpolateBindings(TRndClothMeshSkinnedBinding* pBindings, unsigned int numBindings, float lerpAmount) // FUNCTION: SHH 0x11035d00 // STUB: SHH360 0x82852470
+static RND_FORCEINLINE void InterpolateBindingsInlined(TRndClothMeshSkinnedBinding* __restrict pBindings, unsigned int numBindings, float lerpAmount);
+void TRndClothMesh::InterpolateBindings(TRndClothMeshSkinnedBinding* pBindings, unsigned int numBindings, float lerpAmount) // FUNCTION: SHH 0x11035d00 // FUNCTION: SHH360 0x82852470
 {
 	InterpolateBindingsInlined(pBindings, numBindings, lerpAmount);
 }
@@ -1334,7 +1334,7 @@ void TRndClothMesh::InterpolateBindings(TRndClothMeshSkinnedBinding* pBindings, 
 
 
 
-static inline void InterpolateBindingsInlined(TRndClothMeshSkinnedBinding* __restrict pBindings, unsigned int numBindings, float lerpAmount)
+static RND_FORCEINLINE void InterpolateBindingsInlined(TRndClothMeshSkinnedBinding* __restrict pBindings, unsigned int numBindings, float lerpAmount)
 {
 	for (unsigned int i = 0; i < numBindings; ++i)
 	{
@@ -2196,7 +2196,7 @@ template THashMulti<TRndClothMeshInterface::TRndClothSharedResource>::THashMulti
 
 
 
-void TRndClothMesh::UpdateAllSimulations(TRndClothDeferredJob* pJob) // FUNCTION: SHH 0x11039120 // STUB: SHH360 0x82858a70
+void TRndClothMesh::UpdateAllSimulations(TRndClothDeferredJob* pJob) // FUNCTION: SHH 0x11039120 // FUNCTION: SHH360 0x82858a70
 {
 	while (pJob != NULL)
 	{

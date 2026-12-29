@@ -34,7 +34,7 @@ RND_FORCEINLINE void TRndImmStreamAPI::SetColor(const unsigned int r, const unsi
 
 
 
-inline void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TColor& attribute, unsigned int ordinal) // FUNCTION: SHH 0x101b16a0 // FUNCTION: SHH360 0x822cf918
+RND_FORCEINLINE void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TColor& attribute, unsigned int ordinal) // FUNCTION: SHH 0x101b16a0 // FUNCTION: SHH360 0x822cf918
 {
 	const TRndImmVtxElementData& element = m_format.m_element[usage][ordinal];
 
@@ -50,8 +50,17 @@ inline void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TC
 
 
 
-inline void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TRndColor& attribute, unsigned int ordinal) // FUNCTION: SHH 0x1110be20 // STUB: SHH360 0x82929020
-{	SetAttribute(usage, TColor(static_cast<unsigned char>(attribute.a * 255.0), static_cast<unsigned char>(attribute.r * 255.0), static_cast<unsigned char>(attribute.g * 255.0), static_cast<unsigned char>(attribute.b * 255.0)), ordinal);
+RND_FORCEINLINE void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TRndColor& attribute, unsigned int ordinal) // FUNCTION: SHH 0x1110be20 // FUNCTION: SHH360 0x82929020
+{
+#ifdef _XBOX
+	SetAttribute(usage, TColor(
+		static_cast<unsigned char>(attribute.a * 255.0f),
+		static_cast<unsigned char>(attribute.r * 255.0f),
+		static_cast<unsigned char>(attribute.g * 255.0f),
+		static_cast<unsigned char>(attribute.b * 255.0f)), ordinal);
+#else
+	SetAttribute(usage, TColor(static_cast<unsigned char>(attribute.a * 255.0), static_cast<unsigned char>(attribute.r * 255.0), static_cast<unsigned char>(attribute.g * 255.0), static_cast<unsigned char>(attribute.b * 255.0)), ordinal);
+#endif
 }
 
 #endif

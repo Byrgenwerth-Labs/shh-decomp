@@ -164,11 +164,17 @@ struct TRndImmPByte
 		unsigned int m_dataUlong;
 	};
 
-	TRndImmPByte(const TVector& nrm) // FUNCTION: SHH 0x1110bad0 // STUB: SHH360 0x82928e48
+	TRndImmPByte(const TVector& nrm) // FUNCTION: SHH 0x1110bad0 // STUB: SHH360 0x82928e48 // The XDK factors out the scale instead of emitting three fused multiply-adds.
 	{
+#ifdef _XBOX
+		m_dataUlong = (static_cast<unsigned char>(nrm.z * 127.5f + 127.5f) << 16) | 0xff000000
+			| (static_cast<unsigned char>(nrm.y * 127.5f + 127.5f) << 8)
+			| static_cast<unsigned char>(nrm.x * 127.5f + 127.5f);
+#else
 		m_dataUlong = (static_cast<unsigned char>(nrm.z * 127.5 + 127.5) << 16) | 0xff000000
 			| (static_cast<unsigned char>(nrm.y * 127.5 + 127.5) << 8)
 			| static_cast<unsigned char>(nrm.x * 127.5 + 127.5);
+#endif
 	}
 
 	TRndImmPByte(const TVector4& nrm) // FUNCTION: SHH 0x101b1280 // STUB: SHH360 0x822cf668
@@ -179,12 +185,6 @@ struct TRndImmPByte
 			| static_cast<unsigned char>(nrm.x * 127.5 + 127.5);
 	}
 };
-
-
-
-
-
-
 
 
 
@@ -393,7 +393,7 @@ RND_FORCEINLINE void TRndImmStreamAPI::SetUV(const TVector2& uv)
 
 
 
-inline void TRndImmStreamAPI::SetData(void* pData)
+RND_FORCEINLINE void TRndImmStreamAPI::SetData(void* pData)
 {
 	ASSERT(m_pBuffer);
 	MemCpy(m_pBuffer, pData, m_format.m_stride);
@@ -403,7 +403,7 @@ inline void TRndImmStreamAPI::SetData(void* pData)
 
 
 
-inline void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TVector2& attribute, unsigned int ordinal) // FUNCTION: SHH 0x101b1340 // FUNCTION: SHH360 0x822cf6f8
+RND_FORCEINLINE void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TVector2& attribute, unsigned int ordinal) // FUNCTION: SHH 0x101b1340 // FUNCTION: SHH360 0x822cf6f8
 {
 	const TRndImmVtxElementData& element = m_format.m_element[usage][ordinal];
 
@@ -420,7 +420,7 @@ inline void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TV
 
 typedef float Float; // the engine's basic type names (Float, Float32, Uint32, ...) are not reconstructed yet
 
-inline void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TVector& attribute, unsigned int ordinal) // FUNCTION: SHH 0x101b1460 // FUNCTION: SHH360 0x822cf7b0
+RND_FORCEINLINE void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TVector& attribute, unsigned int ordinal) // FUNCTION: SHH 0x101b1460 // FUNCTION: SHH360 0x822cf7b0
 {
 	const TRndImmVtxElementData& element = m_format.m_element[usage][ordinal];
 
@@ -457,7 +457,7 @@ inline void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TV
 
 
 
-inline void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TRndImmPByte& attribute, unsigned int ordinal) // FUNCTION: SHH 0x101b1590 // FUNCTION: SHH360 0x822cf870
+RND_FORCEINLINE void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TRndImmPByte& attribute, unsigned int ordinal) // FUNCTION: SHH 0x101b1590 // FUNCTION: SHH360 0x822cf870
 {
 	const TRndImmVtxElementData& element = m_format.m_element[usage][ordinal];
 

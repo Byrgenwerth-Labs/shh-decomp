@@ -80,6 +80,8 @@ protected:
 	static tagRECT m_currentScissor;
 #ifdef _XBOX
 	static bool m_bTiledRendering;
+	static bool m_wasTileRendered;
+	static unsigned int m_vposShaderConstantOffset;
 	enum { RND_MAX_DEFERRED_FENCES = 128 };
 	static volatile unsigned int* m_deferredFences[RND_MAX_DEFERRED_FENCES]; // volatile: Slayer_r.pdb TRndPlatformDriver::m_deferredFences
 	static unsigned int m_numDeferredFences;
@@ -96,6 +98,7 @@ public:
 	static void PushCopyStates();
 	static void PopCopyStates();
 	static void InitEDRAM();
+	static void DisableTiling();
 	static void ClearFrameBufferDirtyFlag(const unsigned int renderTargetIndex) // FUNCTION: SHH360 0x828898b0
 	{
 		m_frameBufferFlags &= ~(1 << renderTargetIndex);
@@ -121,6 +124,10 @@ private:
 	static TRndMode m_currentRenderMode;
 	static void ResetPlatform();
 	static void InitPlatform(); static void EnqueueGammaRampChange(const struct TRndGammaRamp& ramp);
+#ifdef _XBOX
+	static void BeginAntiAliasRendering();
+	static void EndAntiAliasRendering();
+#endif
 	static void BeginScene(bool bEnableAntiAliasing); static void EndScene(); static void SetFrameBuffer(const struct TRndFrameBuffer& newFrameBuffer);
 	static void SetViewport(const int x, const int y, const int width, const int height, const float minz, const float maxz);
 	static void SetScissor(const int x, const int y, const int width, const int height);

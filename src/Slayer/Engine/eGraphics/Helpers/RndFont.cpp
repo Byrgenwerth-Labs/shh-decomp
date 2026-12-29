@@ -23,7 +23,7 @@ namespace
 	private:
 		TArray<TRndFont::TUnicodeMap*> m_maps;
 	};
-// flags-x360: /D RND_HINT_INTERNAL /GS-
+// flags-x360: /D RND_HINT_INTERNAL /D RND_HINT_OVERRIDE_INTERNAL /GS-
 	// GLOBAL: SHH 0x11dfc7dc
 	TUnicodeMapFactory* gpUnicodeMapFactory;
 

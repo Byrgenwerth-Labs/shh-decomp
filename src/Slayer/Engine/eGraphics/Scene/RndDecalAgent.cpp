@@ -1775,7 +1775,7 @@ bool TRndDecalAgent::CalculateDecalVertexData(TRndDecalInterface::TDecal& decal)
 
 
 
-TRndImmGeometry* TRndDecalAgent::CreateImmGeometry(TRndDecalInterface::DecalDataSet& decalDataSet, TResource<TRndMaterial> rndMaterial) // FUNCTION: SHH 0x11108b20 // STUB: SHH360 0x8292c8d0
+TRndImmGeometry* TRndDecalAgent::CreateImmGeometry(TRndDecalInterface::DecalDataSet& decalDataSet, TResource<TRndMaterial> rndMaterial) // FUNCTION: SHH 0x11108b20 // STUB: SHH360 0x8292c8d0 // Xbox normal packing still expands to separate adds and multiplies.
 {
 	if (decalDataSet.m_TriangleCount == 0)
 		return 0;
@@ -1823,10 +1823,14 @@ TRndImmGeometry* TRndDecalAgent::CreateImmGeometry(TRndDecalInterface::DecalData
 		immGeometry->SetWorldMtx(&TMatrix4::IDENTITY);
 		immGeometry->SetMaterial(rndMaterial);
 		immGeometry->SetVertexFormat(pVertexFormat);
+#ifdef _XBOX
+		immGeometry->MakeSectorable();
+		immGeometry->SetAsStatic();
+#else
 		immGeometry->AddStateFlag(0x1000000, 0);
 
 		immGeometry->AddAndRemoveStateFlag(0x8000, 0x14000, 0);
-
+#endif
 		TBoundSphere boundSphere(decalDataSet.m_boundingBox.GetCenter(), decalDataSet.m_boundingBox.GetRadius());
 		immGeometry->SetBound(boundSphere);
 
@@ -1835,14 +1839,10 @@ TRndImmGeometry* TRndDecalAgent::CreateImmGeometry(TRndDecalInterface::DecalData
 			immGeometry->SetLightmappedSortFlag();
 			immGeometry->SetLightmap(decalDataSet.m_pLightmap);
 		}
-
-
 		DecalVertexPool::Vertex* vertexData = s_VertexScratchPool.GetVertices();
 		TRndImmStream& s = immGeometry->GetStream(IMMSTREAM_VERTEX);
 		if (s.Lock(0, -1))
 		{
-
-
 
 
 			int vertexCount = 0;

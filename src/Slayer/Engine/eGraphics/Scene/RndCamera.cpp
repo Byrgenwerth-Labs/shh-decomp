@@ -979,28 +979,28 @@ void TRndCamera::AddToRenderList(unsigned int group) const // FUNCTION: SHH 0x11
 }
 
 
-void TRndCamera::SyncFromRenderer() // FUNCTION: SHH 0x110e1900 // STUB: SHH360 0x8290c3d0
+void TRndCamera::SyncFromRenderer() // FUNCTION: SHH 0x110e1900 // FUNCTION: SHH360 0x8290c3d0
 {
+#ifdef _XBOX
 
 
 
+	TRndCamera* pOriginal = static_cast<TRndCamera*>(m_pOwner);
 
+	if (pOriginal)
+	{
 
+		pOriginal->m_bIsSynchronized = false;
+		pOriginal->m_pCamID = m_pCamID;
+		pOriginal->m_clearFrame = m_clearFrame;
+		pOriginal->m_viewport = m_viewport;
+		pOriginal->m_projection.m_aspect = m_projection.m_aspect;
+		pOriginal->m_dependencyFlags |= m_dependencyFlags;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+		for (int i = 0; i < RND_CAMFXPASS_NUMPASSES; ++i)
+			m_vfx[i].Reset();
+	}
+#endif
 }
 
 
@@ -1088,77 +1088,77 @@ void TRndCameraVFX::SynchronizeForMultithreading(TRndCameraVFX& original) // FUN
 }
 
 
-void TRndCamera::SyncToRenderer(TRndCameraBase* pOriginalBase) // FUNCTION: SHH 0x110e1a70 // STUB: SHH360 0x8290fd70
+void TRndCamera::SyncToRenderer(TRndCameraBase* pOriginalBase) // FUNCTION: SHH 0x110e1a70 // FUNCTION: SHH360 0x8290fd70
 {
+#ifdef _XBOX
+
+	TRndCamera* pOriginal = static_cast<TRndCamera*>(pOriginalBase);
+
+	if (!pOriginal->m_bIsSynchronized)
+	{
+		pOriginal->m_bIsSynchronized = true;
+
+
+		m_matrix = pOriginal->m_matrix;
+		m_projection = pOriginal->m_projection;
+
+		m_dependencyFlags = pOriginal->m_dependencyFlags;
+		m_usageFlags = pOriginal->m_usageFlags;
+		m_pCamID = pOriginal->m_pCamID;
+		m_viewport = pOriginal->m_viewport;
+		m_textureViewport = pOriginal->m_textureViewport;
+
+		for (int i = 0; i < RND_CAMFXPASS_NUMPASSES; ++i)
+		{
+			m_vfx[i].SynchronizeForMultithreading(pOriginal->m_vfx[i]);
+		}
+
+		m_pRenderBuffer = pOriginal->m_pRenderBuffer;
+		m_depthBias = pOriginal->m_depthBias;
+		m_slopeBias = pOriginal->m_slopeBias;
+
+		m_clearDepth = pOriginal->m_clearDepth;
+		m_clearFlags = pOriginal->m_clearFlags;
+		m_clearStencil = pOriginal->m_clearStencil;
+		m_clearFrame = pOriginal->m_clearFrame;
+		m_clearColour = pOriginal->m_clearColour;
 
 
 
+		m_frustumHull.m_planeFlags = 1;
+		if (m_usageFlags & RND_CAMERA_2D)
+			m_frustumHull.m_planeFlags |= 8;
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+		m_bIsDirty = true;
+		m_pOwner = pOriginal;
+		pOriginal->m_pOwner = this;
+	}
+#endif
 }
 
 
-TRndCamera* TRndCamera::CloneAndSynchronize() // FUNCTION: SHH 0x110e1a80 // STUB: SHH360 0x8290d7f0
+TRndCamera* TRndCamera::CloneAndSynchronize() // FUNCTION: SHH 0x110e1a80 // FUNCTION: SHH360 0x8290d7f0
 {
+#ifdef _XBOX
+	TRndCamera* pClonedCamera = static_cast<TRndCamera*>(GetCloneRef());
+
+
+	if (!pClonedCamera)
+	{
+		pClonedCamera = s_clonedCameras.Alloc();
+
+		ASSERTMSG(pClonedCamera, "Out of clone cameras!");
+	}
+
+
+	pClonedCamera->SyncToRenderer(this);
+
+	return pClonedCamera;
+#else
 	return this;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#endif
 }
 
 // FUNCTION: SHH 0x110e3a60 ??3TRndElement@?$TRndStructPool@UTRndCamera@@@@SAXPAXPAU01@@Z

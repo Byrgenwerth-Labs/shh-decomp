@@ -7,12 +7,12 @@
 #ifdef _XBOX
 #include "../../material/RndTexture.hpp"
 #include "../../ViewportFX/RndVFXManager.h"
+#include "StdMathVector.h"
 #include <xtl.h>
 #else
 #include "../../material/RndTexture.h"
 #include <d3d9.h>
 #endif
-
 
 
 extern IDirect3D9* gpD3D;
@@ -21,7 +21,7 @@ extern IDirect3D9* gpD3D;
 extern D3DPRESENT_PARAMETERS gD3DPresentParams;
 
 
-inline void TRndDriver::BeginScene(bool bEnableAntiAliasing)
+RND_FORCEINLINE void TRndDriver::BeginScene(bool bEnableAntiAliasing) // STUB: SHH360 0x82962180 // The standalone Xbox body still saves the link register.
 {
 	if (TRndPlatformDriver::m_sceneDepth == 0)
 	{
@@ -34,9 +34,13 @@ inline void TRndDriver::BeginScene(bool bEnableAntiAliasing)
 	TRndPlatformDriver::m_frameBufferFlags |= FRAMEBUFFER_ANTIALIASING;
 	TRndPlatformDriver::m_bAllowAntiAliasing = bEnableAntiAliasing;
 	m_currentRenderMode = RND_MODE_NORMAL;
+#ifdef _XBOX
+	TVector4 offset(0.0f, 0.0f, 0.0f, 0.0f);
+	SetPixelShaderConstant(m_vposShaderConstantOffset, &offset.x, 0, 1, 1);
+#endif
 }
 
-inline void TRndDriver::EnableClipPlane(unsigned int planeID, const TVector4& plane) // FUNCTION: SHH360 0x829618d8 ?EnableClipPlane@TRndDriver@@SAXIABUTVector4@@@Z
+RND_FORCEINLINE void TRndDriver::EnableClipPlane(unsigned int planeID, const TVector4& plane) // FUNCTION: SHH360 0x829618d8 ?EnableClipPlane@TRndDriver@@SAXIABUTVector4@@@Z
 {
 	TRndPlatformDriver::m_clipPlaneFlags |= 1 << planeID;
 	gpD3DDevice->SetRenderState(D3DRS_CLIPPLANEENABLE, TRndPlatformDriver::m_clipPlaneFlags);
@@ -169,15 +173,6 @@ RND_FORCEINLINE void TRndDriver::SetSamplerState(unsigned int samplerStage, TRnd
 
 
 
-
-
-
-
-
-
-
-
-
 inline void TRndDriver::SetVertexTexture(unsigned int stage, TRndTexture* pTexture) // FUNCTION: SHH360 0x828985c8
 {
 	enum { VERTEX_TEXTURE_STAGE = 0x80000000 };
@@ -199,7 +194,7 @@ RND_FORCEINLINE void TRndDriver::SetPixelShaderConstant(const unsigned int regis
 	gpD3DDevice->SetPixelShaderConstantF(registerID + registerOffset, pConstantData, registerCount);
 }
 
-inline void TRndDriver::EndScene() // FUNCTION: SHH 0x11145bc0 // STUB: SHH360 0x829619c0
+RND_FORCEINLINE void TRndDriver::EndScene() // FUNCTION: SHH 0x11145bc0 // FUNCTION: SHH360 0x829619c0
 {
 	if (--TRndPlatformDriver::m_sceneDepth == 0)
 	{
@@ -211,7 +206,9 @@ inline void TRndDriver::EndScene() // FUNCTION: SHH 0x11145bc0 // STUB: SHH360 0
 		gpD3DDevice->SetVertexShader(0);
 		TRndPlatformDriver::m_pPShader = 0;
 		gpD3DDevice->SetPixelShader(0);
+#ifndef _XBOX
 		gpD3DDevice->SetVertexDeclaration(0);
+#endif
 		m_bRenderingScene = false;
 		gpD3DDevice->EndScene();
 	}
@@ -223,6 +220,9 @@ inline void TRndDriver::EndScene() // FUNCTION: SHH 0x11145bc0 // STUB: SHH360 0
 		DisableTexture(j);
 	for (int k = 0; k < 4; ++k)
 		DisableTexture(k | VERTEX_TEXTURE_STAGE);
+#ifdef _XBOX
+	gpD3DDevice->InsertFence();
+#endif
 }
 
 inline void TRndDriver::EnqueueGammaRampChange(const TRndGammaRamp& ramp)
@@ -1021,6 +1021,42 @@ inline void TRndPlatformDriver::AddDeferredFence(volatile unsigned int* pDeferre
 
 	m_deferredFences[m_numDeferredFences++] = pDeferredFence;
 
+}
+
+inline void TRndDriver::BeginAntiAliasRendering() // FUNCTION: SHH360 0x82961b80
+{
+	m_bTiledRendering = false;
+	m_wasTileRendered = false;
+
+	if (m_bAllowAntiAliasing)
+	{
+		TRndTexture* pDepthTexture = m_frameBuffer.m_buffer[4].m_pTexture;
+		gpD3DDevice->SetRenderTarget(0, NULL);
+		gpD3DDevice->SetDepthStencilSurface(pDepthTexture->m_platformSpecific.m_pZPrePassSurfaceHandle);
+		if (m_bCleartile)
+		{
+			gpD3DDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER | D3DCLEAR_STENCIL, 0, m_tileClearDepth, m_tileClearStencil);
+			m_frameBufferFlags |= 1 << 4;
+		}
+		gpD3DDevice->SetViewport(&m_currentViewport);
+		gpD3DDevice->SetScissorRect(&m_currentScissor);
+	}
+}
+
+inline void TRndDriver::EndAntiAliasRendering() // FUNCTION: SHH360 0x82961c68
+{
+	if (m_bAllowAntiAliasing)
+	{
+		TRndTexture* pDepthTexture = m_frameBuffer.m_buffer[4].m_pTexture;
+		TRndTexture* pRenderTarget = m_frameBuffer.m_buffer[0].m_pTexture;
+		if (m_bTiledRendering)
+			DisableTiling();
+		else
+			AttemptResolve(pDepthTexture, pDepthTexture, NULL, NULL);
+
+		Evict(pRenderTarget, false, false);
+		Evict(pDepthTexture, false, false);
+	}
 }
 #endif
 

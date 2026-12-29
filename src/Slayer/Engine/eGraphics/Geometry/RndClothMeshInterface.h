@@ -1,5 +1,6 @@
 #ifndef RNDCLOTHMESHINTERFACE_H
 #define RNDCLOTHMESHINTERFACE_H
+#include "../RndAccess.h"
 
 template <class T> struct TSList;
 template <class T> struct THashMulti;
@@ -36,7 +37,7 @@ struct TRndClothMeshInterface
 	static void RemoveClothMeshFromList(TRndClothMeshInterface* pClothMesh);
 	static void ClearAllLists();
 	static TSList<TRndClothMeshInterface *> m_currentListOfInterfaces;
-	static bool m_bGlobalClothEnable[1];
+	static bool m_bGlobalClothEnable[RND_THREAD_BUFFER_COUNT];
 	static THashMulti<TRndClothMeshInterface::TRndClothSharedResource> m_sharedResourcesHash;
 protected:
 	static bool m_bEnableRenderCollisionPrimitives;

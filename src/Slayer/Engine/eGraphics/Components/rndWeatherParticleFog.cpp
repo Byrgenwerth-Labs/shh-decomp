@@ -109,7 +109,6 @@ TVector TRndWeatherParticleFog::sm_cameraCutPos(0.0f, 0.0f, 0.0f);
 
 
 
-
 TRndWeatherParticleFog::TParams::TParams() // FUNCTION: SHH 0x1117e320 // FUNCTION: SHH360 0x8299c110
 	: m_color(255.0f, 255.0f, 255.0f),
 	  m_minSize(10.0f), m_maxSize(100.0f), m_fadeInTime(2.0f),
@@ -244,8 +243,15 @@ bool TRndWeatherParticleFog::Tick(const TMatrix4& cameraMatrix, float elapsedTim
 }
 
 
-void TRndWeatherParticleFog::TSubEffect::PushParticle(TRndImmStream& vtx, const TVector& pos, const TVector& normal, const TColor& color, float rotRadians, float particleSize) // FUNCTION: SHH 0x1117e900 // STUB: SHH360 0x8299c328
+void TRndWeatherParticleFog::TSubEffect::PushParticle(TRndImmStream& vtx, const TVector& pos, const TVector& normal, const TColor& color, float rotRadians, float particleSize) // FUNCTION: SHH 0x1117e900 // STUB: SHH360 0x8299c328 // Two Xbox vector additions have reversed operands.
 {
+#ifdef _XBOX
+	float halfSize = particleSize / 2.0f;
+	TVector left = sm_cameraMatrix.rx;
+	left.RotateAroundVector(sm_cameraMatrix.rz, rotRadians);
+	TVector up = sm_cameraMatrix.ry;
+	up.RotateAroundVector(sm_cameraMatrix.rz, rotRadians);
+#else
 	TVector crossX = sm_cameraMatrix.rz % sm_cameraMatrix.rx;
 	TVector crossY = sm_cameraMatrix.rz % sm_cameraMatrix.ry;
 	float sinRot = MSin(rotRadians);
@@ -258,6 +264,7 @@ void TRndWeatherParticleFog::TSubEffect::PushParticle(TRndImmStream& vtx, const 
 	rotX.Normalize(); rotY.Normalize();
 	TVector left(rotX); TVector up(rotY);
 	float halfSize = particleSize / 2.0f;
+#endif
 	TVector UL = pos + up * halfSize + left * halfSize; TVector LL = pos - up * halfSize + left * halfSize;
 	TVector UR = pos + up * halfSize - left * halfSize; TVector LR = pos - up * halfSize - left * halfSize;
 	vtx.SetPosition(UL.x, UL.y, UL.z); vtx.SetColor(color); vtx.SetUV(0.0f, 0.0f); vtx.Next();
@@ -301,8 +308,6 @@ void TRndWeatherParticleFog::ApplyToBackBuffer() // FUNCTION: SHH 0x1117efb0 // 
 	TMatrix4 cameraMtx = TRndCameraState::GetCameraMatrix();
 
 	TRndProfile::BeginGPUSample("Particle fog final composite");
-
-
 
 
 
@@ -428,17 +433,12 @@ void TRndWeatherParticleFog::ApplyToBackBuffer() // FUNCTION: SHH 0x1117efb0 // 
 
 
 
-
 void TRndWeatherParticleFog::Refresh(const float elapsedTime) // FUNCTION: SHH 0x1117f8c0 // FUNCTION: SHH360 0x8299bbe8
 {
 }
 
 void TRndWeatherParticleFog::PullLightParamsFromFlashlight(TRndPixelLight* pFlashLight, bool isOn, float intensity0to1) // FUNCTION: SHH 0x1117f8d0 // STUB: SHH360 0x8299bbf0
 {
-
-
-
-
 
 
 
@@ -766,7 +766,7 @@ void TRndWeatherParticleFog::UnloadShaders() // FUNCTION: SHH 0x11180b80 // FUNC
 }
 
 
-void TRndWeatherParticleFog::GenerateConeIntoVertexStream(float radius, float height, const TRGBA& color, int numSections) // FUNCTION: SHH 0x11180c10 // STUB: SHH360 0x8299d950
+void TRndWeatherParticleFog::GenerateConeIntoVertexStream(float radius, float height, const TRGBA& color, int numSections) // FUNCTION: SHH 0x11180c10 // FUNCTION: SHH360 0x8299d950
 {
 	unsigned int NumVerts = numSections * 6;
 	m_pConeGeom = TRndImmGeometry::Create(0, NumVerts, 2, 3, RND3DCOORD);
@@ -777,7 +777,14 @@ void TRndWeatherParticleFog::GenerateConeIntoVertexStream(float radius, float he
 		if (bSucceeded)
 		{
 			TRndImmStreamAPI* pVtx = &coneStream;
+#ifdef _XBOX
+			const float twoPi = 6.28318530717958647692f;
+			float psi = atan2f(height, radius);
+			if (psi < 0.0f)
+				psi += twoPi;
+#else
 			float psi = MATan(radius, height);
+#endif
 			// The original computes the cone slope and resets its index while emitting through the stream cursor.
 			float cp = MCos(psi);
 			float sp = MSin(psi);
@@ -786,20 +793,36 @@ void TRndWeatherParticleFog::GenerateConeIntoVertexStream(float radius, float he
 
 			for (int ix = 0; ix < numSections; ++ix)
 			{
+#ifdef _XBOX
+				float theta = float(ix) * twoPi / float(numSections);
+#else
 				float theta = float(ix) * double(3.1415927f) * 2.0 / float(numSections);
+#endif
 				float ct = MCos(theta);
 				float st = MSin(theta);
+#ifdef _XBOX
+				float theta2 = float(ix + 1) * twoPi / float(numSections);
+#else
 				float theta2 = float(ix + 1) * double(3.1415927f) * 2.0 / float(numSections);
+#endif
 				float ct2 = MCos(theta2);
 				float st2 = MSin(theta2);
 
 				pVtx->SetPosition(TVector(0.0f, 0.0f, height));
 				pVtx->SetColor(color);
 				pVtx->Next();
+#ifdef _XBOX
+				pVtx->SetPosition(TVector(radius * st, radius * ct, height));
+#else
 				pVtx->SetPosition(TVector(radius * double(st), radius * double(ct), height));
+#endif
 				pVtx->SetColor(color);
 				pVtx->Next();
+#ifdef _XBOX
+				pVtx->SetPosition(TVector(radius * st2, radius * ct2, height));
+#else
 				pVtx->SetPosition(TVector(radius * double(st2), radius * double(ct2), height));
+#endif
 				pVtx->SetColor(color);
 				pVtx->Next();
 			}
@@ -807,20 +830,36 @@ void TRndWeatherParticleFog::GenerateConeIntoVertexStream(float radius, float he
 			index = 0;
 			for (int ix = 0; ix < numSections; ++ix)
 			{
+#ifdef _XBOX
+				float theta = float(ix) * twoPi / float(numSections);
+#else
 				float theta = float(ix) * double(3.1415927f) * 2.0 / float(numSections);
+#endif
 				float ct = MCos(theta);
 				float st = MSin(theta);
+#ifdef _XBOX
+				float theta2 = float(ix + 1) * twoPi / float(numSections);
+#else
 				float theta2 = float(ix + 1) * double(3.1415927f) * 2.0 / float(numSections);
+#endif
 				float ct2 = MCos(theta2);
 				float st2 = MSin(theta2);
 
+#ifdef _XBOX
+				pVtx->SetPosition(TVector(radius * st, radius * ct, height));
+#else
 				pVtx->SetPosition(TVector(radius * double(st), radius * double(ct), height));
+#endif
 				pVtx->SetColor(color);
 				pVtx->Next();
 				pVtx->SetPosition(TVector(0.0f, 0.0f, 0.0f));
 				pVtx->SetColor(color);
 				pVtx->Next();
+#ifdef _XBOX
+				pVtx->SetPosition(TVector(radius * st2, radius * ct2, height));
+#else
 				pVtx->SetPosition(TVector(radius * double(st2), radius * double(ct2), height));
+#endif
 				pVtx->SetColor(color);
 				pVtx->Next();
 			}
