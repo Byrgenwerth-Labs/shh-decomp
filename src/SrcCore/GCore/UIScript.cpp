@@ -84,7 +84,7 @@ bool _UI::TUIScriptInterface::CallScript(TIDString scriptName, TIDString scriptM
 	return false;
 }
 
-_UI::TUIScript* _UI::TUIScriptInterface::GetScript(TIDString scriptName) const // FUNCTION: SHH 0x10896eb0 // STUB: SHH360 0x827a4400
+_UI::TUIScript* _UI::TUIScriptInterface::GetScript(TIDString scriptName) const // FUNCTION: SHH 0x10896eb0 // FUNCTION: SHH360 0x827a4400
 {
 	for (int i = 0; i < m_dScriptList.Length(); ++i)
 	{
@@ -105,9 +105,13 @@ void _UI::TUIScriptInterface::AddScript(_UI::TUIScript* pScript) // FUNCTION: SH
 	m_dScriptList.Add(pScript);
 }
 
-int _UI::TUIScriptInterface::GetPlayerInputStream() const // FUNCTION: SHH 0x10897050 // STUB: SHH360 0x827a3e40
+int _UI::TUIScriptInterface::GetPlayerInputStream() const // FUNCTION: SHH 0x10897050 // FUNCTION: SHH360 0x827a3e40
 {
+#ifdef _XBOX
+	return IStandard->base.pIF->pDynamicParams->inputstream;
+#else
 	return static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream);
+#endif
 }
 
 bool _UI::TUIScriptInterface::IsScreenActive(const char* screenName) const // FUNCTION: SHH 0x10897070 // The temporary identifier and its unwind data need byte verification. // FUNCTION: SHH360 0x827a4290
@@ -116,7 +120,7 @@ bool _UI::TUIScriptInterface::IsScreenActive(const char* screenName) const // FU
 }
 
 
-bool _UI::TUIScriptInterface::IsScreenActive(TIDString screenName) const // FUNCTION: SHH 0x10897100 // STUB: SHH360 0x827a3e58
+bool _UI::TUIScriptInterface::IsScreenActive(TIDString screenName) const // FUNCTION: SHH 0x10897100 // FUNCTION: SHH360 0x827a3e58
 {
 	TUIScreen* pScreen = GetManager()->GetScreenList()->GetCurrentScreen();
 
@@ -207,7 +211,7 @@ namespace _UI { struct TUIScript; }
 // FUNCTION: SHH 0x10898080 ?At@?$TArray@PAUTUIScript@_UI@@@@QAEAAPAUTUIScript@_UI@@H@Z // FUNCTION: SHH360 0x827a3fc8
 // FUNCTION: SHH 0x10898170 ?At@?$TArray@PAUTUIScript@_UI@@@@QBEABQAUTUIScript@_UI@@H@Z // FUNCTION: SHH360 0x827a4050
 // FUNCTION: SHH 0x10898260 ?Erase@?$TArray@PAUTUIScript@_UI@@@@QAEXPAPAUTUIScript@_UI@@0@Z // FUNCTION: SHH360 0x827a4bd8
-// FUNCTION: SHH 0x10898340 ?Expand@?$TArray@PAUTUIScript@_UI@@@@AAEXH@Z // STUB: SHH360 0x827a52a0
+// FUNCTION: SHH 0x10898340 ?Expand@?$TArray@PAUTUIScript@_UI@@@@AAEXH@Z // FUNCTION: SHH360 0x827a52a0
 // FUNCTION: SHH 0x108983e0 ?MoveToNewBuffer@?$TArray@PAUTUIScript@_UI@@@@AAEXXZ // FUNCTION: SHH360 0x827a4c80
 // FUNCTION: SHH 0x10898490 ?SetAllocLength@?$TArray@PAUTUIScript@_UI@@@@QAEXH@Z // FUNCTION: SHH360 0x827a4d10
 // FUNCTION: SHH 0x10898640 ?Allocate@?$TArray@PAUTUIScript@_UI@@@@CAPAPAUTUIScript@_UI@@H@Z // FUNCTION: SHH360 0x827a40d8
@@ -230,3 +234,18 @@ template _UI::TUIScript** TArray<_UI::TUIScript*>::Allocate(int);
 
 // FUNCTION: SHH 0x10897f00 ??$ClearAndDelete@U?$TArray@PAUTUIScript@_UI@@@@@@YAXAAU?$TArray@PAUTUIScript@_UI@@@@@Z // FUNCTION: SHH360 0x827a5150
 template void ClearAndDelete<TArray<_UI::TUIScript*> >(TArray<_UI::TUIScript*>&);
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x827a3f90 ?Length@?$TArray@PAUTUIScript@_UI@@@@QBAHXZ
+// FUNCTION: SHH360 0x827a3f98 ?IsPtrType@?$type_utils@PAUTUIScript@_UI@@@@SA_NXZ
+// FUNCTION: SHH360 0x827a3fa0 ?IsInGlobalHeap@?$type_utils@PAUTUIScript@_UI@@@@SA_NPBUTUIScript@_UI@@@Z
+// FUNCTION: SHH360 0x827a3fa8 ?Begin@?$TArray@PAUTUIScript@_UI@@@@QAAPAPAUTUIScript@_UI@@XZ
+// FUNCTION: SHH360 0x827a3fb0 ?End@?$TArray@PAUTUIScript@_UI@@@@QAAPAPAUTUIScript@_UI@@XZ
+// FUNCTION: SHH360 0x827a4100 ??$DestroyOpt@PAPAUTUIScript@_UI@@@detail@opt@@YAXPAPAUTUIScript@_UI@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x827a4108 ??$UninitializedCopyOpt@PAPAUTUIScript@_UI@@PAPAU12@@detail@opt@@YAXPAPAUTUIScript@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x827a4130 ??$MoveOpt@PAUTUIScript@_UI@@@detail@opt@@YAXPAPAUTUIScript@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x827a42e8 ??A?$TArray@PAUTUIScript@_UI@@@@QAAAAPAUTUIScript@_UI@@H@Z
+// FUNCTION: SHH360 0x827a42f0 ??A?$TArray@PAUTUIScript@_UI@@@@QBAABQAUTUIScript@_UI@@H@Z
+// FUNCTION: SHH360 0x827a42f8 ??$Destroy@PAPAUTUIScript@_UI@@@opt@@YAXPAPAUTUIScript@_UI@@0@Z
+// FUNCTION: SHH360 0x827a4300 ??$UninitializedCopy@PAPAUTUIScript@_UI@@PAPAU12@@opt@@YAXPAPAUTUIScript@_UI@@00@Z
+// FUNCTION: SHH360 0x827a4328 ??$Move@PAPAUTUIScript@_UI@@PAPAU12@@opt@@YAXPAPAUTUIScript@_UI@@00@Z

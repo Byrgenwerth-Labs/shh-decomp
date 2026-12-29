@@ -138,7 +138,9 @@ inline bool TCommandBinding::IsValid(float test) const // FUNCTION: SHH 0x10113f
 	return test != 0.0f && MAbs(test) > 0.0001f && test >= minrange && test <= maxrange;
 }
 
+#ifndef _XBOX
 enum { COMMAND_COUNT = 93 };
+#endif
 
 struct TCommandFrame
 {

@@ -4,10 +4,14 @@
 struct TString;
 struct TArchive;
 
-// The legacy ID mask discards the upper word and the high bit of the lower word.
+// The PC legacy ID mask discards the upper word and the high bit of the lower word.
 inline unsigned __int64 ConvertToCRC64(unsigned int crc1, unsigned int crc2) // FUNCTION: SHH 0x100cc110 // STUB: SHH360 0x82220278
 {
+#ifdef _XBOX
+	return (static_cast<unsigned __int64>(crc1) << 32) | crc2;
+#else
 	return ((static_cast<unsigned __int64>(crc1) << 32) | crc2) & 0x7fffffff;
+#endif
 }
 
 struct TIDString {

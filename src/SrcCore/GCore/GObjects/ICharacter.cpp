@@ -2668,14 +2668,14 @@ void ICharacter::StreamingCallbackActivate(TResource_Base* pMasterResource, void
 		pCharacter->m_idsVariationName = g_idsDefault;
 
 	static_cast<ICharacterVariationManager*>(ICharacterVariationManager::GetSingleton())->InitCharacterVariation(pCharacter);
+#ifdef _XBOX
+	static_cast<IWoundManager*>(IWoundManager::GetSingleton())->ResetCharacterWounds(pCharacter);
+#else
 	static_cast<IWoundManager*>(IWoundManager::GetSingleton())->ResetCharacterWounds(pCharacter, false);
+#endif
 
 	Mem_PopCategory("Stream_CharAct");
 }
-
-
-
-
 
 
 
@@ -2913,10 +2913,6 @@ bool ICharacter::Init() // FUNCTION: SHH 0x1051dd70 // STUB: SHH360 0x82561868
 
 
 
-
-
-
-
 	FX_Init();
 
 
@@ -2962,7 +2958,11 @@ bool ICharacter::Init() // FUNCTION: SHH 0x1051dd70 // STUB: SHH360 0x82561868
 		static_cast<ICharacterVariationManager*>(ICharacterVariationManager::GetSingleton())->InitCharacterVariation(this);
 
 
+#ifdef _XBOX
+		static_cast<IWoundManager*>(IWoundManager::GetSingleton())->ResetCharacterWounds(this);
+#else
 		static_cast<IWoundManager*>(IWoundManager::GetSingleton())->ResetCharacterWounds(this, false);
+#endif
 	}
 
 

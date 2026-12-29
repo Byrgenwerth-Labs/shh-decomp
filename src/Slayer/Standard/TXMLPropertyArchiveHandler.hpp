@@ -17,14 +17,14 @@ inline TXMLPropertyFormatter::TXMLPropertyFormatter(TArchive& archive)
 	  m_binaryReader(&archive), m_binaryWriter(&archive)
 {
 }
-
-
-
-
-
-
-
-
+// Macro names inferred from the profiling calls and their source locations.
+#ifdef _XBOX
+#define XML_PUSH_TIMER(name) TTimerManager::XboxPushTimer(__FILE__, __LINE__, name)
+#define XML_POP_TIMER() TTimerManager::XboxPopTimer(__FILE__, __LINE__)
+#else
+#define XML_PUSH_TIMER(name) TTimerManager::PushTimer(__FILE__, __LINE__, name)
+#define XML_POP_TIMER() TTimerManager::PopTimer(__FILE__, __LINE__)
+#endif
 
 
 
@@ -77,7 +77,7 @@ inline bool TXMLPropertyArchiveHandler::XML_SerializeBinary(T& data, TArchive& a
 template <class T>
 inline bool TXMLPropertyArchiveHandler::XML_DeserializeBinary(T& data, TArchive& archive)
 {
-	TTimerManager::PushTimer(__FILE__, __LINE__, "XML_DeserializeBinary");
+	XML_PUSH_TIMER("XML_DeserializeBinary");
 
 	ASSERT(archive.IsReading());
 	int magic = 0;
@@ -86,7 +86,7 @@ inline bool TXMLPropertyArchiveHandler::XML_DeserializeBinary(T& data, TArchive&
 	ASSERTMSG(magic == XML_BINARY_MAGIC_NUMBER, TString("File '%s' does not appear to be a valid binary XML file and will not serialized.", archive.GetName()));
 	if (magic != XML_BINARY_MAGIC_NUMBER)
 	{
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		XML_POP_TIMER();
 		return false;
 	}
 	m_debugLastFile = archive.GetName();
@@ -94,7 +94,7 @@ inline bool TXMLPropertyArchiveHandler::XML_DeserializeBinary(T& data, TArchive&
 	formatter.Serialize(0, data, archive);
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	XML_POP_TIMER();
 	return true;
 }
 template <class T>
@@ -115,13 +115,13 @@ inline bool TXMLPropertyArchiveHandler::XML_DeserializeBinary(T& data, const TFi
 {
 	const TStdFileHandle* fileHandle = StdFile::Open(ReadAccess, fileName.GetFullFilePath(), false);
 	TArchiveReadFile archive(fileHandle, false);
-	TTimerManager::PushTimer(__FILE__, __LINE__, "XML_DeserializeBinary");
+	XML_PUSH_TIMER("XML_DeserializeBinary");
 	int magic = 0;
 	archive << magic;
 	ASSERTMSG(magic == XML_BINARY_MAGIC_NUMBER, TString("File '%s' does not appear to be a valid binary XML file and will not serialized.", archive.GetName()));
 	if (magic != XML_BINARY_MAGIC_NUMBER)
 	{
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		XML_POP_TIMER();
 		return false;
 	}
 	m_debugLastFile = archive.GetName();
@@ -129,7 +129,7 @@ inline bool TXMLPropertyArchiveHandler::XML_DeserializeBinary(T& data, const TFi
 	formatter.Serialize(0, data, archive);
 	StdFile::Close(fileHandle);
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	XML_POP_TIMER();
 	return true;
 }
 
@@ -179,7 +179,7 @@ inline bool TXMLPropertyArchiveHandler::XML_DeserializeText(const char* rootName
 template <class T>
 inline bool TXMLPropertyArchiveHandler::XML_DeserializeText(const char* rootName, T& data, TTextReader& textReader, TSaxParserInterface* pParser)
 {
-	TTimerManager::PushTimer(__FILE__, __LINE__, "XML_DeserializeText");
+	XML_PUSH_TIMER("XML_DeserializeText");
 
 	m_debugLastFile = "text reader";
 	bool bStatus = pParser->Parse(this, &textReader);
@@ -190,9 +190,11 @@ inline bool TXMLPropertyArchiveHandler::XML_DeserializeText(const char* rootName
 	}
 	Cleanup();
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	XML_POP_TIMER();
 
 	return bStatus;
 }
 
+#undef XML_PUSH_TIMER
+#undef XML_POP_TIMER
 #endif

@@ -1,4 +1,3 @@
-
 #ifndef INSTANCEMANAGER_H
 #define INSTANCEMANAGER_H
 
@@ -160,7 +159,9 @@ struct TScriptDef : public TInstanceManager /* +0x10 */, public TPropertySystem 
 	char m_szScript[40]; /* +0x010 */
 	char m_szScriptParent[40]; /* +0x038 */
 	int m_isMultiplayerInstance; /* +0x060 */
+#ifndef _XBOX
 	int unk64; /* +0x064 */
+#endif
 	float m_initTime; /* +0x068 */
 	float m_initInLevelTime; /* +0x06C */
 	int m_initCount; /* +0x070 */
@@ -388,10 +389,9 @@ struct TScriptDefTemplate : public TScriptDef
 		TInstanceManager::AddScriptDef(this);
 	}
 
-	// PC only: the X360 build's destructor is implicit, and its lines from here on are 4 lower.
-	virtual ~TScriptDefTemplate()
-	{
-	}
+#ifndef _XBOX
+	virtual ~TScriptDefTemplate() {}
+#endif
 
 	virtual IInstance* CreateInstance() // FUNCTION: SHH 0x104da7f0 // FUNCTION: SHH 0x103344a0 // FUNCTION: SHH 0x107ba080 // FUNCTION: SHH 0x104d9480 // FUNCTION: SHH 0x104f5f10 // FUNCTION: SHH 0x10381c20 // FUNCTION: SHH 0x1035bf10 // FUNCTION: SHH 0x1042c4a0 // FUNCTION: SHH 0x104b0d90 // FUNCTION: SHH 0x104bb110 // FUNCTION: SHH 0x104d4900 // FUNCTION: SHH 0x104d84f0 // FUNCTION: SHH 0x10383700 // FUNCTION: SHH 0x102b8490 // FUNCTION: SHH 0x102b70c0 // FUNCTION: SHH 0x102b0d60 // FUNCTION: SHH 0x1044e9e0 // FUNCTION: SHH 0x106d4630 // FUNCTION: SHH 0x1084c0b0 // FUNCTION: SHH 0x106d2730 // STUB: SHH360 0x82508e88 // STUB: SHH360 0x823fac58 // STUB: SHH360 0x826faa18 // STUB: SHH360 0x82507ff0 // STUB: SHH360 0x8251a0f8 // STUB: SHH360 0x82423d60 // STUB: SHH360 0x82417208 // STUB: SHH360 0x824967c0 // STUB: SHH360 0x824edd08 // STUB: SHH360 0x824f47d8 // STUB: SHH360 0x82504518 // STUB: SHH360 0x82507ac8 // STUB: SHH360 0x82424af0 // STUB: SHH360 0x823958f0 // STUB: SHH360 0x82395408 // STUB: SHH360 0x8238f800 // STUB: SHH360 0x824ad988 // STUB: SHH360 0x82664728 // STUB: SHH360 0x82770100 // STUB: SHH360 0x82662768
 	{

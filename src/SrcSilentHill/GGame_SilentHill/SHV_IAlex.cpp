@@ -234,7 +234,11 @@ void IAlex::ReplaceModelWithCostume() // FUNCTION: SHH 0x10cc9b00 // STUB: SHH36
 	if (m_idsVariationName.IsEmpty())
 		m_idsVariationName = TIDStringLiteral("Default");
 	static_cast<ICharacterVariationManager*>(ICharacterVariationManager::GetSingleton())->InitCharacterVariation(this);
+#ifdef _XBOX
+	static_cast<IWoundManager*>(IWoundManager::GetSingleton())->ResetCharacterWounds(this);
+#else
 	static_cast<IWoundManager*>(IWoundManager::GetSingleton())->ResetCharacterWounds(this, false);
+#endif
 	static_cast<IWoundManager*>(IWoundManager::GetSingleton())->InitCharacterWounds(this);
 }
 
@@ -324,10 +328,6 @@ void IAlex::XML_Serialize(InstanceTemplates::TXMLPropertyTemplate& t) // FUNCTIO
 	IObject::XML_Serialize(t);
 	t.GetFormattter().XML_Element("Flashlight", m_LightFlashlight, 0, "id");
 }
-
-
-
-
 
 
 
@@ -601,13 +601,13 @@ void IAlex::InitInLevel() // FUNCTION: SHH 0x10cc9da0 // STUB: SHH360 0x82a3ada0
 	unk237C = false;
 
 	IWoundManager* pWoundManager = static_cast<IWoundManager*>(IWoundManager::GetSingleton());
+#ifdef _XBOX
+	pWoundManager->ResetCharacterWounds(this);
+#else
 	pWoundManager->ResetCharacterWounds(this, false);
+#endif
 	unk2378 = true;
 }
-
-
-
-
 
 
 
@@ -634,7 +634,9 @@ void IAlex::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEven
 		Mtx_SetWorld(TMatrix4::IDENTITY, true);
 		TGO::Hier_SetParent(0, this);
 		m_script->m_scriptData->m_pTargetFinder->SetTarget(-1);
+#ifndef _XBOX
 		static_cast<IWoundManager*>(IWoundManager::GetSingleton())->ResetCharacterWounds(this, true);
+#endif
 		m_headtrackmgr.GetTargetSelector().Reset();
 
 		if (m_pInventory)
@@ -752,8 +754,6 @@ void IAlex::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEven
 
 	ICharacterSilentHill::Singleton_OnMapEvent(szMapName, eEvent, flags);
 }
-
-
 
 
 
@@ -1340,13 +1340,13 @@ void IAlex::SwapForSecondaryModel() // FUNCTION: SHH 0x10ccec60 // STUB: SHH360 
 	if (m_idsVariationName.IsEmpty())
 		m_idsVariationName = TIDStringLiteral("Default");
 	static_cast<ICharacterVariationManager*>(ICharacterVariationManager::GetSingleton())->InitCharacterVariation(this);
+#ifdef _XBOX
+	static_cast<IWoundManager*>(IWoundManager::GetSingleton())->ResetCharacterWounds(this);
+#else
 	static_cast<IWoundManager*>(IWoundManager::GetSingleton())->ResetCharacterWounds(this, false);
+#endif
 	static_cast<IWoundManager*>(IWoundManager::GetSingleton())->InitCharacterWounds(this);
 }
-
-
-
-
 
 
 
@@ -1403,13 +1403,13 @@ void IAlex::SwapForTertiaryModel() // FUNCTION: SHH 0x10ccf3e0 // STUB: SHH360 0
 	if (m_idsVariationName.IsEmpty())
 		m_idsVariationName = TIDStringLiteral("Default");
 	static_cast<ICharacterVariationManager*>(ICharacterVariationManager::GetSingleton())->InitCharacterVariation(this);
+#ifdef _XBOX
+	static_cast<IWoundManager*>(IWoundManager::GetSingleton())->ResetCharacterWounds(this);
+#else
 	static_cast<IWoundManager*>(IWoundManager::GetSingleton())->ResetCharacterWounds(this, false);
+#endif
 	static_cast<IWoundManager*>(IWoundManager::GetSingleton())->InitCharacterWounds(this);
 }
-
-
-
-
 
 
 

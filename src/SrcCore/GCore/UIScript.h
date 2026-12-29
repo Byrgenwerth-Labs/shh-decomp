@@ -15,9 +15,9 @@ struct TUIScriptInterface;
 struct TUIScript : public TRTTI
 {
 	TUIScript(TUIScriptInterface* pScriptInterface);
-	RTTI_DECLARE(TUIScript, TRTTI) // FUNCTION: SHH 0x10897730 // FUNCTION: SHH 0x10897760 // FUNCTION: SHH 0x10897800 // FUNCTION: SHH 0x10897830 // FUNCTION: SHH360 0x827a4188 // FUNCTION: SHH360 0x827a41c0 // FUNCTION: SHH360 0x827a4258 // FUNCTION: SHH360 0x827a3ce0
+	RTTI_DECLARE(TUIScript, TRTTI) // FUNCTION: SHH 0x10897730 // FUNCTION: SHH 0x10897760 // FUNCTION: SHH 0x10897800 // FUNCTION: SHH 0x10897830 // FUNCTION: SHH360 0x827a4188 // FUNCTION: SHH360 0x827a41c0 // FUNCTION: SHH360 0x827a4258 // FUNCTION: SHH360 0x827a3ce0 // FUNCTION: SHH360 0x827a3cd0 // FUNCTION: SHH360 0x827a4150
 
-	virtual ~TUIScript() {}
+	virtual ~TUIScript() {} // FUNCTION: SHH360 0x827a3cf0
 	virtual void PreCache() {} // FUNCTION: SHH 0x10897850 // FUNCTION: SHH360 0x827a3d00
 	virtual void SerializePersistentData(TArchive&) {} // FUNCTION: SHH 0x10897860 // FUNCTION: SHH360 0x827a3d08
 	virtual void Init() {} // FUNCTION: SHH 0x10897870 // FUNCTION: SHH360 0x827a3d10
@@ -39,7 +39,7 @@ struct TUIScriptInterface : public TRTTI
 {
 	TUIScriptInterface(IUIManager* pManager);
 	virtual ~TUIScriptInterface();
-	RTTI_DECLARE(TUIScriptInterface, TRTTI) // FUNCTION: SHH 0x10897950 // FUNCTION: SHH 0x10897980 // FUNCTION: SHH 0x10897a20 // FUNCTION: SHH 0x10897a50 // FUNCTION: SHH360 0x827a4ef0 // FUNCTION: SHH360 0x827a4f28 // FUNCTION: SHH360 0x827a4fc0 // FUNCTION: SHH360 0x827a4ea0
+	RTTI_DECLARE(TUIScriptInterface, TRTTI) // FUNCTION: SHH 0x10897950 // FUNCTION: SHH 0x10897980 // FUNCTION: SHH 0x10897a20 // FUNCTION: SHH 0x10897a50 // FUNCTION: SHH360 0x827a4ef0 // FUNCTION: SHH360 0x827a4f28 // FUNCTION: SHH360 0x827a4fc0 // FUNCTION: SHH360 0x827a4ea0 // FUNCTION: SHH360 0x827a4e90 // FUNCTION: SHH360 0x827a4eb8
 
 	virtual void ReceiveEvent(int eEventType);
 	virtual void SerializePersistentData(TArchive& archive);
@@ -52,7 +52,7 @@ struct TUIScriptInterface : public TRTTI
 	bool IsScriptListEmpty() const { return m_dScriptList.IsEmpty(); }
 	int GetPlayerInputStream() const;
 	TUIScript* GetScript(TIDString scriptName) const;
-	IUIManager* GetManager() const { return m_pManager; }
+	IUIManager* GetManager() const { return m_pManager; } // FUNCTION: SHH360 0x827a3cb0
 
 protected:
 	void DestroyScripts();

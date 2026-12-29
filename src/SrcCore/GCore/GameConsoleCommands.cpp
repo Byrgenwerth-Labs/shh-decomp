@@ -2269,22 +2269,10 @@ bool TConsoleCommandStartFunctionProfiler::Execute(const TArray<TString>& args) 
 
 
 
-
-
-
-
-
-
-
-
 // TConsoleCommandFastCAP::Execute
 bool TConsoleCommandFastCAP::Execute(const TArray<TString>& args) // FUNCTION: SHH 0x101535c0 // FUNCTION: SHH360 0x82288b88
 {
 	return true;
-
-
-
-
 
 
 }
@@ -2432,7 +2420,11 @@ bool TConsoleCommandWound::Execute(const TArray<TString>& dParams) // FUNCTION: 
 		{
 			static_cast<ICharacterVariationManager*>(ICharacterVariationManager::GetSingleton())->InitCharacterVariation(dChar[i]);
 			GetWoundManager()->InitCharacterWounds(dChar[i]);
+#ifdef _XBOX
+			GetWoundManager()->ResetCharacterWounds(dChar[i]);
+#else
 			GetWoundManager()->ResetCharacterWounds(dChar[i], false);
+#endif
 			IStandard->base.pIF->lpConsole->printf(TString("WoundManager: %s reset Successful", dChar[i]->GetName()));
 		}
 		return true;
@@ -2450,7 +2442,11 @@ bool TConsoleCommandWound::Execute(const TArray<TString>& dParams) // FUNCTION: 
 			{
 				static_cast<ICharacterVariationManager*>(ICharacterVariationManager::GetSingleton())->InitCharacterVariation(pPlayer);
 				GetWoundManager()->InitCharacterWounds(pPlayer);
+#ifdef _XBOX
+				GetWoundManager()->ResetCharacterWounds(pPlayer);
+#else
 				GetWoundManager()->ResetCharacterWounds(pPlayer, false);
+#endif
 				IStandard->base.pIF->lpConsole->printf(TString("WoundManager: wound player reset Successful"));
 				return true;
 			}
@@ -2475,7 +2471,11 @@ bool TConsoleCommandWound::Execute(const TArray<TString>& dParams) // FUNCTION: 
 			{
 				static_cast<ICharacterVariationManager*>(ICharacterVariationManager::GetSingleton())->InitCharacterVariation(pTarget);
 				GetWoundManager()->InitCharacterWounds(pTarget);
+#ifdef _XBOX
+				GetWoundManager()->ResetCharacterWounds(pTarget);
+#else
 				GetWoundManager()->ResetCharacterWounds(pTarget, false);
+#endif
 				IStandard->base.pIF->lpConsole->printf(TString("WoundManager: wound target reset Successful"));
 				return true;
 			}

@@ -180,15 +180,15 @@ inline int Ceil(const float value)
 
 
 
+#ifdef _XBOX
+inline float MLog(const float value) // FUNCTION: SHH360 0x8271cdd0
+{
 
 
 
-
-
-
-
-
-
+	return logf(value);
+}
+#endif
 
 
 

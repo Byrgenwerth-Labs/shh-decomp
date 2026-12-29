@@ -80,7 +80,7 @@ struct TUISimpleRenderParameters
 };
 
 // iuimanager.h:132-165
-inline void TUISimpleRenderParameters::Create(TResource<TRndTexture> pTexture, unsigned int renderFlags, unsigned int finalBlendType, TVector& upperLeftCorner, float width, float height, float alpha, bool bPost3D) // FUNCTION: SHH 0x10805250 // STUB: SHH360 0x8272d550
+inline void TUISimpleRenderParameters::Create(TResource<TRndTexture> pTexture, unsigned int renderFlags, unsigned int finalBlendType, TVector& upperLeftCorner, float width, float height, float alpha, bool bPost3D) // FUNCTION: SHH 0x10805250 // FUNCTION: SHH360 0x8272d550
 {
 	Texture = pTexture;
 	TextureOverride = NULL;
@@ -89,7 +89,11 @@ inline void TUISimpleRenderParameters::Create(TResource<TRndTexture> pTexture, u
 	Post3D = bPost3D;
 
 	TColor color(255, 255, 255, 255);
+#ifdef _XBOX
+	color.a = (unsigned char)(alpha * 255.0f);
+#else
 	color.a = (unsigned char)(alpha * 255.0);
+#endif
 
 	VertexList[0].U = 0.0f; VertexList[0].V = 0.0f; VertexList[0].color = color; VertexList[0].position.x = upperLeftCorner.x; VertexList[0].position.y = upperLeftCorner.y;
 	VertexList[2].U = 1.0f; VertexList[2].V = 0.0f; VertexList[2].color = color; VertexList[2].position.x = upperLeftCorner.x + width; VertexList[2].position.y = upperLeftCorner.y;
@@ -385,7 +389,7 @@ struct TUITextColor : public TUIElement
 	RTTI_DECLARE(TUITextColor, TUIElement) // FUNCTION: SHH 0x107d5860 // FUNCTION: SHH 0x107d5890 // FUNCTION: SHH 0x107d5910 // FUNCTION: SHH 0x107d5940 // FUNCTION: SHH360 0x8270b638 // FUNCTION: SHH360 0x8270b670 // FUNCTION: SHH360 0x8270b700 // FUNCTION: SHH360 0x82707dc0
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	virtual void GetOptions(TOptionsList& aOptionsList);
-	void GetColor(TColor& color) const { color = m_color; }
+	void GetColor(TColor& color) const { color = m_color; } // FUNCTION: SHH360 0x8272d630
 private:
 	TColor m_color;
 };
@@ -484,7 +488,7 @@ struct TUIScreen : public TUIElement
 	IUIManager* GetManager() const;
 
 
-	TUIScreenList* GetScreenList() const { return m_pScreenList; }
+	TUIScreenList* GetScreenList() const { return m_pScreenList; } // FUNCTION: SHH360 0x8271cef0
 	void OnEnterScreen();
 	void OnLeaveScreen();
 private:
@@ -564,8 +568,8 @@ struct TUIScreenList
 
 
 
-	void SetBackgroundScreenEnabled(bool bEnabled) { m_bBackgroundScreenEnabled = bEnabled; }
-	void SetForegroundScreenEnabled(bool bEnabled) { m_bForegroundScreenEnabled = bEnabled; }
+	void SetBackgroundScreenEnabled(bool bEnabled) { m_bBackgroundScreenEnabled = bEnabled; } // FUNCTION: SHH360 0x8271cef8
+	void SetForegroundScreenEnabled(bool bEnabled) { m_bForegroundScreenEnabled = bEnabled; } // FUNCTION: SHH360 0x8271cf00
 	bool IsForegroundScreenEnabled() const { return m_bForegroundScreenEnabled; }
 	bool IsBackgroundScreenEnabled() const { return m_bBackgroundScreenEnabled; }
 private:
@@ -687,7 +691,7 @@ struct IUIManager : public IEntity
 	virtual bool UnTriggerUIController(TIDString);
 	TUIScreenList* GetScreenList() const { return m_pScreenList; }
 	TUIScriptInterface* GetScriptInterface() const;
-	TUICamera* GetCamera() const { return m_pUICamera; }
+	TUICamera* GetCamera() const { return m_pUICamera; } // FUNCTION: SHH360 0x8272d658
 	void SetManagerEnabled(bool bEnabled) { m_bManagerEnabled = bEnabled; }
 	void SetInputEnabled(bool bEnabled);
 	bool IsManagerEnabled() const { return m_bManagerEnabled; }

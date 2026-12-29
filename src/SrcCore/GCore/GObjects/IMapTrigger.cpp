@@ -21,17 +21,17 @@
 
 
 
-
-
-
-
+#ifdef _XBOX
+// GLOBAL: SHH360 0x8344b047
+bool g_fShuttingDown;
+#endif
 bool IMapTrigger::s_saveInventory;
 bool IMapTrigger::s_mapWasCompleted;
 bool IMapTrigger::s_mapWasFailed;
 bool IMapTrigger::s_triggered;
 
 
-INSTANCE_IMPLEMENT(IMapTrigger, IEntity) // FUNCTION: SHH 0x104d9820 // FUNCTION: SHH 0x104d9830 // FUNCTION: SHH 0x104d9840 // FUNCTION: SHH 0x104d9850 // FUNCTION: SHH 0x104d9860 // FUNCTION: SHH360 0x82508850
+INSTANCE_IMPLEMENT(IMapTrigger, IEntity) // FUNCTION: SHH 0x104d9820 // FUNCTION: SHH 0x104d9830 // FUNCTION: SHH 0x104d9840 // FUNCTION: SHH 0x104d9850 // FUNCTION: SHH 0x104d9860 // FUNCTION: SHH360 0x82508850 // FUNCTION: SHH360 0x82508860 // FUNCTION: SHH360 0x82508870 // FUNCTION: SHH360 0x82508878 // FUNCTION: SHH360 0x82508888
 
 IMapTrigger::IMapTrigger() // FUNCTION: SHH 0x104d98a0 // FUNCTION: SHH360 0x825088b8
 {
@@ -102,11 +102,13 @@ void IMapTrigger::Prop_Serialize() // FUNCTION: SHH 0x104d9b00 // FUNCTION: SHH3
 	GetScriptDef()->Prop_AddBool("Save Inventory", m_bSaveInventory, 0)->SetHelpText("If this is set to TRUE, the player's inventory will be saved and carried to the next level");
 }
 
-void IMapTrigger::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x104d9c50
+void IMapTrigger::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x104d9c50 // FUNCTION: SHH360 0x82508c00
 {
+#ifndef _XBOX
 	dList.Add(new TInstRenderDataSprite("MapTrigger", 32.0f));
 
 	Parent::SlayEd_QueryDrawInfo(dList);
+#endif
 }
 
 
@@ -127,15 +129,13 @@ void IMapTrigger::Trigger() // FUNCTION: SHH 0x104d9d70 // STUB: SHH360 0x82508c
 
 
 
-
-
 		return;
 	}
 
-
-
-
 	IStandard->base.pIF->pDynamicParams->godMode = true;
+#ifdef _XBOX
+	g_fShuttingDown = true;
+#endif
 
 	SetManagerFlags(managerFlags | MANAGERFLAG_UNK8);
 
@@ -176,17 +176,27 @@ void IMapTrigger::TickFade(float fPercent) // FUNCTION: SHH 0x104d9e80 // STUB: 
 		int r = (L_HexCharToNumber(hex[0]) << 4) + L_HexCharToNumber(hex[1]);
 		int g = (L_HexCharToNumber(hex[2]) << 4) + L_HexCharToNumber(hex[3]);
 		int b = (L_HexCharToNumber(hex[4]) << 4) + L_HexCharToNumber(hex[5]);
+#ifdef _XBOX
+		color.r = (float)r / 255.0f;
+		color.g = (float)g / 255.0f;
+		color.b = (float)b / 255.0f;
+#else
 		color.r = (float)r / 255.0;
 		color.g = (float)g / 255.0;
 		color.b = (float)b / 255.0;
+#endif
 	}
 
 	TRnd2DPrim::FullScreenRectangle(color, true, 0.0f, false, TRndScene::GetDefaultUI2DListID());
 	IStandard->base.pIF->pDynamicParams->fHUDAlpha = (1.0f - fPercent) * m_fHudAlphaSaved;
 
+#ifdef _XBOX
+	TSoundAPI::GetSingleton()->SetMasterVolume(1.0f - fPercent);
+#else
 	TSoundAPI::GetSingleton()->SetMasterVolume(1.0 - fPercent);
+#endif
 }
-void IMapTrigger::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104da050 // STUB: SHH360 0x82508d50
+void IMapTrigger::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104da050 // FUNCTION: SHH360 0x82508d50
 {
 	Parent::Tick(params);
 
@@ -200,7 +210,11 @@ void IMapTrigger::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104da050 /
 			m_fFadeTimeLeft = 0.0f;
 		}
 
+#ifdef _XBOX
+		TickFade(m_readyToTransition ? 1.0f : (m_fFadeTime - m_fFadeTimeLeft) / m_fFadeTime);
+#else
 		TickFade(m_readyToTransition ? 1.0 : (m_fFadeTime - m_fFadeTimeLeft) / m_fFadeTime);
+#endif
 	}
 
 	if (m_readyToTransition)
@@ -235,4 +249,8 @@ void IMapTrigger::DoMapChange() // FUNCTION: SHH 0x104da190 // STUB: SHH360 0x82
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x104da740 ??_EIMapTrigger@@UAEPAXI@Z // FUNCTION: SHH360 0x825091e0
-// FUNCTION: SHH 0x104dab40 ??_E?$TScriptDefTemplate@UIMapTrigger@@@@UAEPAXI@Z // STUB: SHH360 0x82509058
+// FUNCTION: SHH 0x104dab40 ??_E?$TScriptDefTemplate@UIMapTrigger@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82509058
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x82508848 ??1?$TScriptDefTemplate@UIMapTrigger@@@@UAA@XZ
+// FUNCTION: SHH360 0x82508e40 ??0?$TScriptDefTemplate@UIMapTrigger@@@@QAA@PBD0IH@Z

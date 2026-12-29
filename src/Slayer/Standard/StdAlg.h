@@ -5,6 +5,14 @@
 
 namespace Std
 {
+#ifdef _XBOX
+	template <class InIt, class Ty>
+	inline InIt Find(InIt first, InIt last, const Ty& val) // FUNCTION: SHH360 0x827336c8
+	{
+		return std::find(first, last, val);
+	}
+#endif
+
 	template <class InIt, class OutIt>
 	inline OutIt Copy(InIt first, InIt last, OutIt dest) // stdalg.h:92
 	{

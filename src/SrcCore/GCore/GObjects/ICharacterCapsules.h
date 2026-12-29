@@ -53,7 +53,11 @@ struct ICharacterCapsules : public IObject /* +0x0 */ {
 	bool AnyOffensiveEnabled() const { return m_offensiveEnabled > 0; }
 	bool HasHomingCapsules() const { return m_homingEnabled > 0; }
 	int GetOffensiveEnabledCount() const { return m_offensiveEnabled; }
+#ifdef _XBOX
+	const TCapsuleDef& DefensiveCapsule(int index) const { return m_defensiveCapsuleDefs[index]; } // FUNCTION: SHH360 0x8249b050
+#else
 	const TCapsuleDef& DefensiveCapsule(int index) const { return m_defensiveCapsuleDefs.At(index); } // icharactercapsules.h:83
+#endif
 	const TCapsuleDef& OffensiveCapsule(int index) const { return m_offensiveCapsuleDefs.At(index); }
 	TRegisterCapsule* GetRegisterCapsule(const physics::TCollisionRep* rep); // icharactercapsules.cpp:631
 	void ScaleOriginalBoundHeight(float);

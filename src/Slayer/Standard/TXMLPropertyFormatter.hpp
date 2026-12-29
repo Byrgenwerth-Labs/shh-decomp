@@ -76,10 +76,6 @@ void XML_SerializationDelegate(T& data, TXMLPropertyFormatter& f);
 
 
 
-
-
-
-
 template <class T>
 inline bool TXMLPropertyFormatter::XML_Attr(const char* name, T& value)
 {

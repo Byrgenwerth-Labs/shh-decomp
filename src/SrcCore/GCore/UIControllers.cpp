@@ -5,6 +5,7 @@
 #include "UIScreenItems.h"
 #include "TXMLPropertyFormatter.hpp"
 #include "TOptionsList.h"
+#include "StdMathTrig.h"
 #include "StdDynArray.hpp"
 #include <limits.h>
 #include "IInstancePtr.hpp"
@@ -139,7 +140,7 @@ void _UI::TUIController::GetChildren(TArray<_UI::TUIController *>& dChildren, bo
 		dChildren.Add(this);
 }
 
-TUIController* TUIController::GetChild(TIDString name) const // FUNCTION: SHH 0x107e9a50 // STUB: SHH360 0x82721118
+TUIController* TUIController::GetChild(TIDString name) const // FUNCTION: SHH 0x107e9a50 // FUNCTION: SHH360 0x82721118
 {
 	int n = m_dChildren.Length();
 	for (int i = 0; i < n; ++i)
@@ -472,7 +473,11 @@ void _UI::TUIControllerInterpolationTimer::Tick(float elapsed) // FUNCTION: SHH 
 		InterpolateValue(timePercentage * timePercentage);
 		break;
 	case UIInterpolation_Logarithmic:
+#ifdef _XBOX
+		InterpolateValue(MLog(timePercentage * 10.0f));
+#else
 		InterpolateValue(logf(timePercentage * 10.0f));
+#endif
 		break;
 	}
 }
@@ -830,7 +835,7 @@ _UI::TUIControllerColorTimer::TUIControllerColorTimer(_UI::TUIController* pParen
 {
 }
 
-void _UI::TUIControllerColorTimer::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x107ebda0 // STUB: SHH360 0x8272c1a0
+void _UI::TUIControllerColorTimer::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x107ebda0 // FUNCTION: SHH360 0x8272c1a0
 {
 	TUIControllerInterpolationTimer::XML_Serialize(f);
 	f.XML_Attr("StartRed", m_startColor.r);
@@ -864,7 +869,7 @@ void _UI::TUIControllerColorTimer::AdjustColor(TColor& color) // FUNCTION: SHH 0
 	color = m_currentColor;
 }
 
-void _UI::TUIControllerColorTimer::InterpolateValue(float percentage) // FUNCTION: SHH 0x107ebf00 // STUB: SHH360 0x827201c8
+void _UI::TUIControllerColorTimer::InterpolateValue(float percentage) // FUNCTION: SHH 0x107ebf00 // FUNCTION: SHH360 0x827201c8
 {
 	TRGB startColor(m_startColor);
 	TRGB endColor(m_endColor);
@@ -1035,36 +1040,63 @@ void _UI::TUIControllerPositionChanger::Trigger(_UI::TUIElement* pCaller) // FUN
 
 
 
+#ifdef _XBOX
+TUIInputTrigger::TUIInputTrigger() // FUNCTION: SHH360 0x8271dff8
+	: m_timeToWaitBetweenScans(0.25f), m_bIgnoreUntilReleased(false)
+#else
 TUIInputTrigger::TUIInputTrigger(TUIScreen* pScreen) // FUNCTION: SHH 0x107ec690
 	: m_pScreen(pScreen), m_timeToWaitBetweenScans(0.25f), m_bIgnoreUntilReleased(false)
+#endif
 {
 }
 
-void _UI::TUIInputTrigger::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x107ec720 // STUB: SHH360 0x8272c3e0
+void _UI::TUIInputTrigger::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x107ec720 // FUNCTION: SHH360 0x8272c3e0
 {
 	TUIElement::XML_Serialize(f);
 	f.XML_Attr("TriggerItem", m_triggerItem);
 	f.XML_Attr("TimeBetweenScans", m_timeToWaitBetweenScans);
 	f.XML_Attr("IgnoreUntilReleased", m_bIgnoreUntilReleased);
+#ifdef _XBOX
+	f.XML_EnumAttr("Command", reinterpret_cast<int&>(m_eCommand), GetInpuCommandsStringArray());
+#else
 	f.XML_EnumAttr("Command", m_eCommand, GetInpuCommandsStringArray());
+#endif
+#ifndef _XBOX
 	f.XML_Attr("CursorBounds", m_cursorBounds);
+#endif
 }
-void _UI::TUIInputTrigger::GetOptions(TOptionsList& aOptionsList) // FUNCTION: SHH 0x107ec7b0 // STUB: SHH360 0x8271e0a8
+void _UI::TUIInputTrigger::GetOptions(TOptionsList& aOptionsList) // FUNCTION: SHH 0x107ec7b0 // FUNCTION: SHH360 0x8271e0a8
 {
 	TUIElement::GetOptions(aOptionsList);
 	aOptionsList.Opt_AddIDString("TriggerItem", m_triggerItem, 0);
 	aOptionsList.Opt_AddFloat("TimeBetweenScans", m_timeToWaitBetweenScans, -1.0e38f, 1.0e38f, "%0.2f", 0);
 	aOptionsList.Opt_AddBool("IgnoreUntilReleased", m_bIgnoreUntilReleased, 0);
+#ifdef _XBOX
+	aOptionsList.Opt_AddIntDropList("Command", reinterpret_cast<int&>(m_eCommand), GetInpuCommandsStringArray(), 0);
+#else
 	aOptionsList.Opt_AddIntDropList("Command", m_eCommand, GetInpuCommandsStringArray(), 0);
+#endif
+#ifndef _XBOX
 	aOptionsList.Opt_AddIDString("CursorBounds", m_cursorBounds, 0);
+#endif
 }
+#ifdef _XBOX
+INPUT_STREAM TUIInputTrigger::GetInputStream() const // FUNCTION: SHH360 0x8271e1e8
+{
+	return static_cast<INPUT_STREAM>(IStandard->base.pIF->pDynamicParams->inputstream);
+#else
 unsigned char TUIInputTrigger::GetInputStream() const // FUNCTION: SHH 0x107ec900
 {
 	return static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream);
+#endif
 }
 
-bool _UI::TUIInputTrigger::ProcessInput() // FUNCTION: SHH 0x107ec920 // STUB: SHH360 0x8271e200
+bool _UI::TUIInputTrigger::ProcessInput() // FUNCTION: SHH 0x107ec920 // FUNCTION: SHH360 0x8271e200
 {
+#ifdef _XBOX
+	INPUT_STREAM inputStream = GetInputStream();
+	COMMAND command = GetCommand();
+#else
 	unsigned char inputStream = GetInputStream();
 	unsigned char command = GetCommand();
 	if (!m_cursorBounds.IsEmpty())
@@ -1078,6 +1110,7 @@ bool _UI::TUIInputTrigger::ProcessInput() // FUNCTION: SHH 0x107ec920 // STUB: S
 				return false;
 		}
 	}
+#endif
 	if (m_bIgnoreUntilReleased == true)
 	{
 		if (TGO::GetButton(command, inputStream, m_bIgnoreUntilReleased) == true)
@@ -1092,7 +1125,11 @@ bool _UI::TUIInputTrigger::ProcessInput() // FUNCTION: SHH 0x107ec920 // STUB: S
 float TUIControllerInputListener::m_sTimeSinceLastScan; // GLOBAL: SHH 0x11aa2dcc
 float TUIControllerInputListener::m_sTimeUntilNextScan; // GLOBAL: SHH 0x11aa2dd0
 int TUIControllerInputListener::m_sInputDisableCount; // GLOBAL: SHH 0x11aa2dd4
+#ifdef _XBOX
+COMMAND TUIControllerInputListener::m_seLastValidCommand = COMMAND_COUNT;
+#else
 unsigned char TUIControllerInputListener::m_seLastValidCommand = 93; // GLOBAL: SHH 0x118e8ea8
+#endif
 
 
 
@@ -1146,12 +1183,16 @@ float _UI::TUIControllerInputListener::GetTimeSinceLastScan() // FUNCTION: SHH 0
 	return m_sTimeSinceLastScan;
 }
 
+#ifdef _XBOX
+COMMAND TUIControllerInputListener::GetLastValidCommand() // FUNCTION: SHH360 0x8271e410
+#else
 unsigned char TUIControllerInputListener::GetLastValidCommand() // FUNCTION: SHH 0x107ecdc0
+#endif
 {
 	return m_seLastValidCommand;
 }
 
-bool _UI::TUIControllerInputListener::IsCurrentInputFocus() const // FUNCTION: SHH 0x107ecdd0 // STUB: SHH360 0x8271e420
+bool _UI::TUIControllerInputListener::IsCurrentInputFocus() const // FUNCTION: SHH 0x107ecdd0 // FUNCTION: SHH360 0x8271e420
 {
 	if (GetScreen()->GetCurrentInputFocus() == GetName())
 		return true;
@@ -1175,7 +1216,7 @@ void _UI::TUIControllerInputListener::Tick(float elapsed) // FUNCTION: SHH 0x107
 
 }
 
-void _UI::TUIControllerInputListener::ScanInput() // FUNCTION: SHH 0x107ecf30 // STUB: SHH360 0x82721ed8
+void _UI::TUIControllerInputListener::ScanInput() // FUNCTION: SHH 0x107ecf30 // FUNCTION: SHH360 0x82721ed8
 {
 	if (IsInputDisabled() == true)
 		return;
@@ -1468,7 +1509,7 @@ void _UI::TUIControllerTextSwitcher::GetOptions(TOptionsList& aOptionsList) // F
 	aOptionsList.Opt_AddIDString("NewText", m_newText, 0);
 }
 
-void _UI::TUIControllerTextSwitcher::Trigger(_UI::TUIElement* pCaller) // FUNCTION: SHH 0x107edb30 // STUB: SHH360 0x82722250
+void _UI::TUIControllerTextSwitcher::Trigger(_UI::TUIElement* pCaller) // FUNCTION: SHH 0x107edb30 // FUNCTION: SHH360 0x82722250
 {
 	TUIController::Trigger(pCaller);
 	TUITextScreenItem* pText = rtti_cast<TUITextScreenItem>(GetTargetScreenItem());
@@ -1749,7 +1790,7 @@ _UI::TUIControllerTextureColorSwitcher::TUIControllerTextureColorSwitcher(_UI::T
 {
 }
 
-void _UI::TUIControllerTextureColorSwitcher::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x107ee8f0 // STUB: SHH360 0x8272cbb8
+void _UI::TUIControllerTextureColorSwitcher::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x107ee8f0 // FUNCTION: SHH360 0x8272cbb8
 {
 	TUIControllerScreenItemModifier::XML_Serialize(f);
 	f.XML_Attr("Red", m_color.r);
@@ -2020,7 +2061,11 @@ _UI::TUIControllerMovie::~TUIControllerMovie() // FUNCTION: SHH 0x107ef490 // FU
 	if (IsMovieLoaded())
 		UnloadMovie();
 	if (m_pMemoryFile.GetPtr())
+#ifdef _XBOX
+		IStandard->base.pIF->Res()->Unlock(m_pMemoryFile);
+#else
 		IStandard->base.pIF->Res()->Unlock(m_pMemoryFile.m_pResBase, false, false);
+#endif
 
 }
 
@@ -2060,7 +2105,11 @@ void _UI::TUIControllerMovie::Init() // FUNCTION: SHH 0x107ef710 // FUNCTION: SH
 	if (IsMemoryFile())
 	{
 		IStandard->base.pIF->pRes->GetResource(m_pMemoryFile, m_movieName, RESOURCETYPE_BINK_MOVIE);
+#ifdef _XBOX
+		IStandard->base.pIF->Res()->Lock(m_pMemoryFile);
+#else
 		IStandard->base.pIF->Res()->Lock(m_pMemoryFile.m_pResBase, 0);
+#endif
 		TRndPlaybackInterface::PrepareMemoryFileMovie(m_pMemoryFile->m_pMovieFileData, m_pMemoryFile->m_movieFileSize);
 	}
 }void _UI::TUIControllerMovie::Trigger(_UI::TUIElement* pCaller) // FUNCTION: SHH 0x107ef810 // FUNCTION: SHH360 0x827239d8
@@ -2075,7 +2124,7 @@ void _UI::TUIControllerMovie::Untrigger() // FUNCTION: SHH 0x107ef840 // FUNCTIO
 	StopMovie();
 }
 
-void _UI::TUIControllerMovie::Tick(float elapsed) // FUNCTION: SHH 0x107ef860 // STUB: SHH360 0x82723a48
+void _UI::TUIControllerMovie::Tick(float elapsed) // FUNCTION: SHH 0x107ef860 // FUNCTION: SHH360 0x82723a48
 {
 	TUIController::Tick(elapsed);
 	if (!IsMovieLoaded())
@@ -2086,7 +2135,11 @@ void _UI::TUIControllerMovie::Tick(float elapsed) // FUNCTION: SHH 0x107ef860 //
 		StopMovie();
 		return;
 	}
+#ifdef _XBOX
+	if (m_bLooping == true && m_lastFrame == m_pMovieInterface->GetCurrentFrameNumber())
+#else
 	if (m_bLooping == true && m_lastFrame == (int)m_pMovieInterface->GetCurrentFrameNumber())
+#endif
 	{
 		m_pMovieInterface->Seek((unsigned int)m_firstFrame);
 	}
@@ -2521,7 +2574,7 @@ void _UI::TUIControllerStreamGroup::FreeLevelData() // FUNCTION: SHH 0x107f0db0 
 
 
 
-void _UI::TUIControllerStreamGroup::Untrigger() // FUNCTION: SHH 0x107f0df0 // STUB: SHH360 0x82723170
+void _UI::TUIControllerStreamGroup::Untrigger() // FUNCTION: SHH 0x107f0df0 // FUNCTION: SHH360 0x82723170
 {
 	if (m_spCurrentGroup == this)
 	{
@@ -2561,7 +2614,7 @@ void _UI::TUIControllerStreamGroup::RegisterCallback() // FUNCTION: SHH 0x107f0f
 }
 
 
-void _UI::TUIControllerStreamGroup::OnStreamGroupLoaded() // FUNCTION: SHH 0x107f0fe0 // STUB: SHH360 0x82723248
+void _UI::TUIControllerStreamGroup::OnStreamGroupLoaded() // FUNCTION: SHH 0x107f0fe0 // FUNCTION: SHH360 0x82723248
 {
 	for (int i = 0; i < m_dStreamingScreenItemList.Length(); ++i)
 	{
@@ -2584,6 +2637,7 @@ void _UI::TUIControllerStreamGroup::StreamGroupCallback(int groupIndex, void* pD
 
 }
 
+#ifndef _XBOX
 TUICursorController::TUICursorController(TUIController* pParent, TUIScreen* pScreen) // FUNCTION: SHH 0x107f10b0
 	: TUIControllerScreenItemModifier(pParent, pScreen)
 {
@@ -2717,6 +2771,7 @@ void TUICursorHoverController::GetOptions(TOptionsList& aOptionsList) // FUNCTIO
 	aOptionsList.Opt_AddFloat("OverrideWidth", m_overrideWidth, -1.0e38f, 1.0e38f, "%0.2f", 0);
 	aOptionsList.Opt_AddFloat("OverrideHeight", m_overrideHeight, -1.0e38f, 1.0e38f, "%0.2f", 0);
 }
+#endif
 // FUNCTION: SHH 0x107f3d20 ??_GTUIController@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x8272a668
 // FUNCTION: SHH 0x107f3e80 ??_GTUIControllerScriptTrigger@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x8272a7a8
 // FUNCTION: SHH 0x107f4030 ??_ETUIControllerConditionalTrigger@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x8272a7f8
@@ -2737,7 +2792,7 @@ void TUICursorHoverController::GetOptions(TOptionsList& aOptionsList) // FUNCTIO
 // FUNCTION: SHH 0x107f58a0 ??_ETUIControllerAlphaChanger@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x8272ac68
 // FUNCTION: SHH 0x107f5a40 ??_GTUIControllerScaleChanger@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x8272acd8
 // FUNCTION: SHH 0x107f5be0 ??_GTUIControllerPositionChanger@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x8272ad48
-// FUNCTION: SHH 0x107f5d80 ??_ETUIInputTrigger@_UI@@UAEPAXI@Z // STUB: SHH360 0x827202e8
+// FUNCTION: SHH 0x107f5d80 ??_ETUIInputTrigger@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x827202e8
 // FUNCTION: SHH 0x107f5f50 ??_GTUIControllerInputListener@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x8272adb8
 // FUNCTION: SHH 0x107f6100 ??_ETUIControllerInputDisable@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x8272ae08
 // FUNCTION: SHH 0x107f6260 ??_ETUIControllerInputFocusChanger@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x8272ae70
@@ -2809,7 +2864,7 @@ template void TArray<_UI::TUIInputTrigger*>::Clear();
 template _UI::TUIInputTrigger*& TArray<_UI::TUIInputTrigger*>::At(int);
 // FUNCTION: SHH 0x107f9c00 ?At@?$TArray@PAUTUIStreamingScreenItem@_UI@@@@QAEAAPAUTUIStreamingScreenItem@_UI@@H@Z // FUNCTION: SHH360 0x8271fd78
 template _UI::TUIStreamingScreenItem*& TArray<_UI::TUIStreamingScreenItem*>::At(int);
-// FUNCTION: SHH 0x107f9cf0 ?Expand@?$TArray@PAUTUIStreamingScreenItem@_UI@@@@AAEXH@Z // STUB: SHH360 0x82723dc8
+// FUNCTION: SHH 0x107f9cf0 ?Expand@?$TArray@PAUTUIStreamingScreenItem@_UI@@@@AAEXH@Z // FUNCTION: SHH360 0x82723dc8
 template void TArray<_UI::TUIStreamingScreenItem*>::Expand(int);
 // FUNCTION: SHH 0x107f9d90 ?MoveToNewBuffer@?$TArray@PAUTUIStreamingScreenItem@_UI@@@@AAEXXZ // FUNCTION: SHH360 0x82723618
 template void TArray<_UI::TUIStreamingScreenItem*>::MoveToNewBuffer();
@@ -2819,7 +2874,7 @@ template int TArray<_UI::TUIInputTrigger*>::Add(_UI::TUIInputTrigger* const&);
 template void TArray<_UI::TUIStreamingScreenItem*>::SetAllocLength(int);
 // FUNCTION: SHH 0x107fa690 ?Allocate@?$TArray@PAUTUIStreamingScreenItem@_UI@@@@CAPAPAUTUIStreamingScreenItem@_UI@@H@Z // FUNCTION: SHH360 0x8271fe40
 template _UI::TUIStreamingScreenItem** TArray<_UI::TUIStreamingScreenItem*>::Allocate(int);
-// FUNCTION: SHH 0x107fa6e0 ?Expand@?$TArray@PAUTUIInputTrigger@_UI@@@@AAEXH@Z // STUB: SHH360 0x82724080
+// FUNCTION: SHH 0x107fa6e0 ?Expand@?$TArray@PAUTUIInputTrigger@_UI@@@@AAEXH@Z // FUNCTION: SHH360 0x82724080
 template void TArray<_UI::TUIInputTrigger*>::Expand(int);
 // FUNCTION: SHH 0x107fa780 ?MoveToNewBuffer@?$TArray@PAUTUIInputTrigger@_UI@@@@AAEXXZ // FUNCTION: SHH360 0x827237c0
 template void TArray<_UI::TUIInputTrigger*>::MoveToNewBuffer();
@@ -2833,10 +2888,85 @@ template _UI::TUIInputTrigger** TArray<_UI::TUIInputTrigger*>::Allocate(int);
 template void TArray<_UI::TUIInputTrigger*>::Erase(_UI::TUIInputTrigger**, _UI::TUIInputTrigger**);
 
 // FUNCTION: SHH 0x107f8e20 ??C?$TResource@UTRndMovieFile@@@@QAEPAUTRndMovieFile@@XZ // STUB: SHH360 0x827203c0
-// FUNCTION: SHH 0x107f9760 ??$XML_ElementInstanceList@UTUIInputTrigger@_UI@@UTUIInputTriggerSerializer@2@@TXMLPropertyFormatter@@QAEXABUTUIInputTriggerSerializer@_UI@@AAU?$TArray@PAUTUIInputTrigger@_UI@@@@H@Z // STUB: SHH360 0x8272b9e0
+// FUNCTION: SHH 0x107f9760 ??$XML_ElementInstanceList@UTUIInputTrigger@_UI@@UTUIInputTriggerSerializer@2@@TXMLPropertyFormatter@@QAEXABUTUIInputTriggerSerializer@_UI@@AAU?$TArray@PAUTUIInputTrigger@_UI@@@@H@Z // FUNCTION: SHH360 0x8272b9e0
 // FUNCTION: SHH 0x107f9e40 ??$XML_ElementInstanceList@UTUIInputTrigger@_UI@@UTUIInputTriggerSerializer@2@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTUIInputTriggerSerializer@_UI@@AAU?$TArray@PAUTUIInputTrigger@_UI@@@@H@Z // Template body or instantiation still needed. // FUNCTION: SHH360 0x8272b878
 // FUNCTION: SHH 0x107f9f30 ??$XML_ElementInstanceList@UTUIInputTrigger@_UI@@UTUIInputTriggerSerializer@2@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTUIInputTriggerSerializer@_UI@@AAU?$TArray@PAUTUIInputTrigger@_UI@@@@H@Z // Template body or instantiation still needed. // FUNCTION: SHH360 0x8272b928
-// FUNCTION: SHH 0x107fa050 ??$XML_ElementInstanceList@UTUIInputTrigger@_UI@@UTUIInputTriggerSerializer@2@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTUIInputTriggerSerializer@_UI@@AAU?$TArray@PAUTUIInputTrigger@_UI@@@@H@Z // STUB: SHH360 0x82723e70
+// FUNCTION: SHH 0x107fa050 ??$XML_ElementInstanceList@UTUIInputTrigger@_UI@@UTUIInputTriggerSerializer@2@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTUIInputTriggerSerializer@_UI@@AAU?$TArray@PAUTUIInputTrigger@_UI@@@@H@Z // FUNCTION: SHH360 0x82723e70
 // FUNCTION: SHH 0x107fa250 ??$XML_ElementInstanceList@UTUIInputTrigger@_UI@@UTUIInputTriggerSerializer@2@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTUIInputTriggerSerializer@_UI@@AAU?$TArray@PAUTUIInputTrigger@_UI@@@@H@Z // FUNCTION: SHH360 0x82720778
 
 // FUNCTION: SHH 0x107f1940 static ValidateName // XML-name validation helper from TXMLPropertyFormatter.h.
+
+// Inline and compiler-generated functions emitted in this object.
+// FUNCTION: SHH360 0x8271cda8 logf
+// FUNCTION: SHH360 0x8271cdf8 ??0TParamsMapSet@@QAA@XZ
+// FUNCTION: SHH360 0x8271e070 ??1TUIInputTrigger@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x8271fb50 ??0?$TResource@UTRndMovieFile@@@@QAA@PAUTResource_Base@@@Z
+// FUNCTION: SHH360 0x8271fb58 ?IsPtrValid@?$TResource@UTRndMovieFile@@@@QBA_NXZ
+// FUNCTION: SHH360 0x8271fbf8 ?Length@?$TArray@PAUTUIInputTrigger@_UI@@@@QBAHXZ
+// FUNCTION: SHH360 0x8271fc78 ?Length@?$TArray@PAUTUIStreamingScreenItem@_UI@@@@QBAHXZ
+// FUNCTION: SHH360 0x8271fc80 ?Length@?$TArray@PAUTUITextLine@_UI@@@@QBAHXZ
+// FUNCTION: SHH360 0x8271fc88 ??$Unlock@UTRndMovieFile@@@TResourceManager@@QAA_NAAU?$TResource@UTRndMovieFile@@@@_N@Z
+// FUNCTION: SHH360 0x8271fc98 ??$Lock@UTRndMovieFile@@@TResourceManager@@QAA_NAAU?$TResource@UTRndMovieFile@@@@PAUTTextReaderParams@@@Z
+// FUNCTION: SHH360 0x8271fca0 ?IsPtrType@?$type_utils@PAUTUIStreamingScreenItem@_UI@@@@SA_NXZ
+// FUNCTION: SHH360 0x8271fca8 ?IsInGlobalHeap@?$type_utils@PAUTUIStreamingScreenItem@_UI@@@@SA_NPBUTUIStreamingScreenItem@_UI@@@Z
+// FUNCTION: SHH360 0x8271fcb0 ?Begin@?$TArray@PAUTUIInputTrigger@_UI@@@@QAAPAPAUTUIInputTrigger@_UI@@XZ
+// FUNCTION: SHH360 0x8271fcb8 ?End@?$TArray@PAUTUIInputTrigger@_UI@@@@QAAPAPAUTUIInputTrigger@_UI@@XZ
+// FUNCTION: SHH360 0x8271fd58 ?Begin@?$TArray@PAUTUIStreamingScreenItem@_UI@@@@QAAPAPAUTUIStreamingScreenItem@_UI@@XZ
+// FUNCTION: SHH360 0x8271fd60 ?End@?$TArray@PAUTUIStreamingScreenItem@_UI@@@@QAAPAPAUTUIStreamingScreenItem@_UI@@XZ
+// FUNCTION: SHH360 0x8271fe00 ??$GetResource@UTRndMovieFile@@@TResourceManager@@QAAXAAU?$TResource@UTRndMovieFile@@@@ABUTIDString@@I@Z
+// FUNCTION: SHH360 0x8271fe38 ??$DestroyOpt@PAPAUTUIInputTrigger@_UI@@@detail@opt@@YAXPAPAUTUIInputTrigger@_UI@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8271fe68 ??$DestroyOpt@PAPAUTUIStreamingScreenItem@_UI@@@detail@opt@@YAXPAPAUTUIStreamingScreenItem@_UI@@0U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8271fe70 ?IsPtrType@?$type_utils@PAUTUIInputTrigger@_UI@@@@SA_NXZ
+// FUNCTION: SHH360 0x8271fe78 ?IsInGlobalHeap@?$type_utils@PAUTUIInputTrigger@_UI@@@@SA_NPBUTUIInputTrigger@_UI@@@Z
+// FUNCTION: SHH360 0x8271fe80 ??$UninitializedCopyOpt@PAPAUTUIStreamingScreenItem@_UI@@PAPAU12@@detail@opt@@YAXPAPAUTUIStreamingScreenItem@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8271fed0 ??$MoveOpt@PAUTUIStreamingScreenItem@_UI@@@detail@opt@@YAXPAPAUTUIStreamingScreenItem@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8271fef0 ??$UninitializedCopyOpt@PAPAUTUIInputTrigger@_UI@@PAPAU12@@detail@opt@@YAXPAPAUTUIInputTrigger@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x8271ff18 ??$MoveOpt@PAUTUIInputTrigger@_UI@@@detail@opt@@YAXPAPAUTUIInputTrigger@_UI@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH360 0x82720490 ?GetPtr@?$TResource@UTRndMovieFile@@@@QAAPAUTRndMovieFile@@XZ
+// FUNCTION: SHH360 0x827204d0 ??A?$TArray@PAUTUIInputTrigger@_UI@@@@QAAAAPAUTUIInputTrigger@_UI@@H@Z
+// FUNCTION: SHH360 0x827204d8 ??A?$TArray@PAUTUIStreamingScreenItem@_UI@@@@QAAAAPAUTUIStreamingScreenItem@_UI@@H@Z
+// FUNCTION: SHH360 0x82720710 ??$GetResource@UTRndMovieFile@@@TResourceManager@@QAAXAAU?$TResource@UTRndMovieFile@@@@ABUTFileName@@I@Z
+// FUNCTION: SHH360 0x82720768 ??$Destroy@PAPAUTUIInputTrigger@_UI@@@opt@@YAXPAPAUTUIInputTrigger@_UI@@0@Z
+// FUNCTION: SHH360 0x82720770 ??$Destroy@PAPAUTUIStreamingScreenItem@_UI@@@opt@@YAXPAPAUTUIStreamingScreenItem@_UI@@0@Z
+// FUNCTION: SHH360 0x827208e8 ??$UninitializedCopy@PAPAUTUIStreamingScreenItem@_UI@@PAPAU12@@opt@@YAXPAPAUTUIStreamingScreenItem@_UI@@00@Z
+// FUNCTION: SHH360 0x827209b8 ??$Move@PAPAUTUIStreamingScreenItem@_UI@@PAPAU12@@opt@@YAXPAPAUTUIStreamingScreenItem@_UI@@00@Z
+// FUNCTION: SHH360 0x827209d8 ??$UninitializedCopy@PAPAUTUIInputTrigger@_UI@@PAPAU12@@opt@@YAXPAPAUTUIInputTrigger@_UI@@00@Z
+// FUNCTION: SHH360 0x82720aa8 ??$Move@PAPAUTUIInputTrigger@_UI@@PAPAU12@@opt@@YAXPAPAUTUIInputTrigger@_UI@@00@Z
+// FUNCTION: SHH360 0x82724500 ??1TUIControllerScriptTrigger@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82724df0 ??1TUIControllerTimer@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82725060 ??1TUIControllerRandomTimer@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82725240 ??1TUIControllerInterpolationTimer@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82725420 ??1TUIControllerAlphaTimer@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x827255f0 ??1TUIControllerMovementTimer@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x827257d0 ??1TUIControllerScaleTimer@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82725990 ??1TUIControllerRotationTimer@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82725b58 ??1TUIControllerLerpTimer@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82725d10 ??1TUIControllerColorTimer@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82725ed8 ??1TUIControllerOnOffSwitch@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82726108 ??1TUIControllerAlphaChanger@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82726338 ??1TUIControllerScaleChanger@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82726570 ??1TUIControllerPositionChanger@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x827269c0 ??1TUIControllerInputDisable@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82726bd8 ??1TUIControllerInputFocusChanger@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82726df0 ??1TUIControllerScreenChanger@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82727018 ??1TUIControllerSound@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82727498 ??1TUIControllerTextSwitcher@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x827276c8 ??1TUIControllerTextColorSwitcher@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x827278f8 ??1TUIControllerTextFontSwitcher@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82727b28 ??1TUIControllerStartingLineChanger@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82727d40 ??1TUIControllerForegroundScreenTrigger@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82727f50 ??1TUIControllerBackgroundScreenTrigger@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82728440 ??1TUIControllerMeshSwitcher@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82728668 ??1TUIControllerTextureColorSwitcher@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82728888 ??1TUIControllerGameFreezeTrigger@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82728aa0 ??1TUIControllerGameOverrideFreezeTrigger@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82728ca8 ??1TUIControllerGameResumeFreezeTrigger@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82728ec0 ??1TUIControllerMapLaunchTrigger@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x827290f8 ??1TUIControllerAnimatedTexture@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82729608 ??1TUIControllerVisualEffectTrigger@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82729858 ??1TUIControllerTriggerRandom@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82729a70 ??1TUIControllerUntrigger@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82729cb0 ??1TUIControllerAdjustForLanguage@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82729ef0 ??1TUIControllerAdjustForAspectRatio@_UI@@UAA@XZ
+// FUNCTION: SHH360 0x82729fc8 ?XML_GetName@TUIControllerAdjustForPlatform@_UI@@SAPBDXZ
+// FUNCTION: SHH360 0x8272a140 ??1TUIControllerAdjustForPlatform@_UI@@UAA@XZ

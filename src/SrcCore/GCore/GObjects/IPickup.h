@@ -60,7 +60,7 @@ struct IPickup : public IMesh /* +0x0 */ {
 	virtual int GetPower() const; // vtbl slot 175, ipickup.cpp:1137
 	virtual void GetAsTarget(TGTargetProspect& aProspect, const IObject* pTriggerer, const TGTargeterTransform& aTransform) const; // override, ipickup.cpp:3140
 	virtual bool IsObjectTriggerActivateReady() { return true; } // vtbl slot 176, ipickup.h:91 // FUNCTION: SHH 0x10437440 // FUNCTION: SHH360 0x8249d0d0
-	virtual bool CanInteractFade() { return GetHand() == 2; } // vtbl slot 177, ipickup.h:92 // FUNCTION: SHH 0x10437450 // STUB: SHH360 0x8249d0d8
+	virtual bool CanInteractFade() { return GetHand() == 2; } // vtbl slot 177, ipickup.h:92 // FUNCTION: SHH 0x10437450 // FUNCTION: SHH360 0x8249d0d8
 	virtual bool SetAnimation(TString, bool, float); // vtbl slot 178, ipickup.cpp:662
 	virtual void Position(); // vtbl slot 179, ipickup.cpp:3160
 	virtual bool HandlePickup(IPickup* pickedUpItem); // vtbl slot 180, ipickup.cpp:2679
@@ -124,7 +124,11 @@ struct IPickup : public IMesh /* +0x0 */ {
 	virtual void PlayHitEnemyDialog(ICharacter* pEnemy); // vtbl slot 231, ipickup.cpp:1966
 	virtual const char* GetPickupRuleName() const { return GetScriptName() + 1; } // vtbl slot 232, ipickup.h:163 // FUNCTION: SHH 0x10437630 // FUNCTION: SHH360 0x8249d1e8
 	virtual TMatrix4 Weapon_GetMuzzle(bool bSecondWeaponMode) { return Mtx_GetWorld(); } // vtbl slot 233, ipickup.h:165 // FUNCTION: SHH 0x10437660 // FUNCTION: SHH360 0x8249d470
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // override on PC, ipickup.cpp:2324
+#endif
 	virtual void Render_Debug(const TDebugDrawOptions& options); // override, ipickup.cpp:2487
 	virtual void SetCollision(bool bEnable, bool bIgnoreCharacters, bool bAllowSelfDamage, bool bKeyframe); // vtbl slot 234, ipickup.cpp:1718
 	virtual void Event_MakeNoise(const TEventParams_Bump* pBumpParams); // vtbl slot 235, ipickup.cpp:1580
@@ -176,7 +180,7 @@ struct IPickup : public IMesh /* +0x0 */ {
 	virtual bool PlayPickupSound(); // vtbl slot 264, ipickup.cpp:567
 	virtual bool CanPlayerDrop() { return !m_bPlayerCannotDrop; } // vtbl slot 265, ipickup.h:237 // FUNCTION: SHH 0x10437810 // FUNCTION: SHH360 0x8249d290
 	virtual void SetDroppable(bool bDrop) { m_bDrop = bDrop; } // vtbl slot 266, ipickup.h:238 // FUNCTION: SHH 0x10437840 // FUNCTION: SHH360 0x8249d2a0
-	const bool& CanBeDropped() { return m_bDrop; } // ipickup.h:239
+	const bool& CanBeDropped() { return m_bDrop; } // ipickup.h:239 // FUNCTION: SHH360 0x82496cd8
 	virtual void Event_TakeDamage(TEventParams_TakeDamage& params); // override, ipickup.cpp:2766
 	virtual void SetSetupMode(const SETUPMODE mode) { m_nSetupMode = mode; } // vtbl slot 267, ipickup.h:242 // FUNCTION: SHH 0x10437860 // FUNCTION: SHH360 0x8249d2a8
 	void TerminateFX();
@@ -218,7 +222,11 @@ struct IPickup : public IMesh /* +0x0 */ {
 	virtual bool IsRootRelForced() { return m_bRootRelForced; } // vtbl slot 297, ipickup.h:297 // FUNCTION: SHH 0x10437a50 // FUNCTION: SHH360 0x8249d330
 	virtual void SetRootRelForced(bool bForced) { m_bRootRelForced = bForced; } // vtbl slot 298, ipickup.h:298 // FUNCTION: SHH 0x10437a70 // FUNCTION: SHH360 0x8249d338
 	virtual bool IsWorn() { return m_bUseWearAttachment; } // vtbl slot 299, ipickup.h:299 // FUNCTION: SHH 0x10437a90 // FUNCTION: SHH360 0x8249d340
+#ifdef _XBOX
+	static void ApplyAccuracy(TVector& vDir, float fAccuracy);
+#else
 	void ApplyAccuracy(TVector& vDir, float fAccuracy); // ipickup.cpp:3296
+#endif
 	virtual void Inventory_Ghost(); // vtbl slot 300, ipickup.cpp:2375
 	virtual void Inventory_UnGhost(); // vtbl slot 301, ipickup.cpp:2384
 	virtual TRule_PickupRule* GetPickupRules() { return m_pPickupRules; } // vtbl slot 302, ipickup.h:304 // FUNCTION: SHH 0x10437ab0 // FUNCTION: SHH360 0x8249d348

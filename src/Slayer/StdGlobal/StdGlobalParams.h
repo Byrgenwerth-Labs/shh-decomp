@@ -415,7 +415,11 @@ struct TDynamicParams {
 	int video_width; /* +0x16C */
 	int video_height; /* +0x170 */
 	int video_bpp; /* +0x174 */
+#ifdef _XBOX
+	int inputstream; /* +0x178 */
+#else
 	unsigned char inputstream; /* +0x178 */
+#endif
 	int defaultSpawnInputStream; /* +0x17C */
 	int dummy; /* +0x180 */
 	int aiProfileLevel; /* +0x184 */

@@ -13,7 +13,11 @@
 
 // The names of these constants are not recorded; they are invented.
 #define TARRAY_FIRST_ALLOC 4 // the capacity an empty array grows to
+#ifdef _XBOX
+#define TARRAY_GROW_FACTOR 1.5f
+#else
 #define TARRAY_GROW_FACTOR 1.5
+#endif
 
 #include "StdArchive.h"
 
@@ -22,10 +26,6 @@ namespace detail
 	inline void ReadArrayFooter(TArchive& archive);
 	inline void WriteArrayFooter(TArchive& archive);
 }
-
-
-
-
 
 
 
@@ -1018,7 +1018,11 @@ template <class T>
 inline T& TArray<T>::AddAndGet(T const& value)
 {
 	Add(value);
+#ifdef _XBOX
+	return Back();
+#else
 	return (*this)[Length() - 1];
+#endif
 }
 
 

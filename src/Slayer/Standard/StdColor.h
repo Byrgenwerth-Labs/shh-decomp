@@ -7,11 +7,18 @@
 struct TRGB;
 struct TRGBA;
 struct TColor {
+#ifdef _XBOX
+	unsigned char a;
+	unsigned char r;
+	unsigned char g;
+	unsigned char b;
+#else
 	// The PC order, from the 4-argument constructor (0x11137640); the X360 PDB records a, r, g, b.
 	unsigned char b; /* +0x000 */
 	unsigned char g; /* +0x001 */
 	unsigned char r; /* +0x002 */
 	unsigned char a; /* +0x003 */
+#endif
 	unsigned int Data() const; // stdcolor.h:34
 	unsigned int& Data(); // stdcolor.h:33
 	TColor(const TRGB& pSrc); // stdcolor.h:358
@@ -299,7 +306,7 @@ inline void TColor::Set(const TRGBA& pSrc) // FUNCTION: SHH 0x100bec90 // STUB: 
 	else b = (unsigned char)conv;
 }
 
-inline TRGBA::TRGBA(const TColor& pSrc) // FUNCTION: SHH 0x100bee00 // STUB: SHH360 0x8239b1b0
+inline TRGBA::TRGBA(const TColor& pSrc) // FUNCTION: SHH 0x100bee00 // FUNCTION: SHH360 0x8239b1b0
 	: a(pSrc.a * (1.0f / 255.0f)), r(pSrc.r * (1.0f / 255.0f)),
 	  g(pSrc.g * (1.0f / 255.0f)), b(pSrc.b * (1.0f / 255.0f))
 {
@@ -395,15 +402,15 @@ inline TRGBA& TRGBA::operator*=(float fMul)
 inline TArchive& operator<<(TArchive& archive, TRGB& rgb) { archive << rgb.r << rgb.g << rgb.b; return archive; }
 TArchive& operator<<(TArchive& aArchive, TRGBA& rgbaColor);
 
-// TColor stores one packed pixel in the order b, g, r, a.
+// TColor stores a packed ARGB pixel in native byte order.
 inline unsigned int& TColor::Data()
 {
-	return *reinterpret_cast<unsigned int*>(&b);
+	return *reinterpret_cast<unsigned int*>(this);
 }
 
 inline unsigned int TColor::Data() const
 {
-	return *reinterpret_cast<const unsigned int*>(&b);
+	return *reinterpret_cast<const unsigned int*>(this);
 }
 
 inline TColor::TColor(const TColor& pSrc)
@@ -461,5 +468,8 @@ inline TArchive& operator<<(TArchive& aArchive, TRGBA& rgbaColor) // FUNCTION: S
 	aArchive.LabelEnd();
 	return aArchive;
 }
+#ifdef _XBOX
+inline const TColor TRGBA::White() { return TColor(TRGBA(1.0f, 1.0f, 1.0f, 1.0f)); } // FUNCTION: SHH360 0x823a4168
+#endif
 inline const TColor TRGBA::Black() { return TColor(TRGBA(0.0f, 0.0f, 0.0f, 0.0f)); }
 #endif

@@ -291,8 +291,13 @@ public:
 	static float GetShootFromModeParam(); // iweapon.cpp:883
 	void SetAmmoLastFrame(int);
 	int GetAmmoLastFrame();
+#ifdef _XBOX
+	void SlayEd_Init();
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+#else
 	virtual void SlayEd_Init(); // override on PC, iweapon.cpp:1330
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // override on PC, iweapon.cpp:1358
+#endif
 	virtual void StopAnimation(); // override, iweapon.cpp:1368
 	virtual void Tick(const TGTickParams& params); // override, iweapon.cpp:1383
 	virtual void Ghost(); // override, iweapon.cpp:1482

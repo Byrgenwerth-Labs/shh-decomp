@@ -47,7 +47,11 @@ struct GSound {
 	unsigned int GetSoundHandle() const { return mHandle; } // gsound.h:135
 	TString& GetSoundBankName() { return mszSoundBankName; }
 	TString& GetCueName() { return mszCueName; } // gsound.h:140
+#ifdef _XBOX
+	TString& GetSoundName() { return mszCueAndSoundBankName; } // FUNCTION: SHH360 0x82496cd0
+#else
 	TString& GetSoundName(); // gsound.h:144
+#endif
 private: friend struct TDialogueEngine;
 	int mObjectId; /* +0x004 */
 	unsigned int mHandle; /* +0x008 */

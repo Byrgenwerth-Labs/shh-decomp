@@ -44,7 +44,13 @@ private:
 struct TXMLPropNodeLink
 {
 	template <class T> void SerializeValue(const T& data);
+#ifdef _XBOX
+	// The prototype leaves m_ppLastSibling uninitialized.
+	TXMLPropNodeLink(const TString& name)
+		: m_name(name), m_pSibling(0), m_pChild(0), m_ppLastChild(0), m_pValue(0) {}
+#else
 	TXMLPropNodeLink(const TString& name) { m_name = name; m_pSibling = 0; m_pChild = 0; m_ppLastChild = 0; m_ppLastSibling = 0; m_pValue = 0; }
+#endif
 
 	virtual ~TXMLPropNodeLink();
 	void Serialize(TArchive& archive, int indent);

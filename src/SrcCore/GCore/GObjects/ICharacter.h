@@ -469,10 +469,17 @@ struct ICharacter : public IEntity {
 		TELEPORT_FARTHEST_FROM_PLAYER = 3,
 	};
 	INSTANCE_DECLARE(ICharacter, IEntity, false) // FUNCTION: SHH 0x1053a0c0 // FUNCTION: SHH 0x1053a0f0 // FUNCTION: SHH 0x1053a180 // FUNCTION: SHH 0x1053a1b0 // FUNCTION: SHH 0x1053a1d0 // FUNCTION: SHH360 0x8254f200 // FUNCTION: SHH360 0x8254f238 // FUNCTION: SHH360 0x8254f2c8 // FUNCTION: SHH360 0x8254f0b8 // FUNCTION: SHH360 0x8254f0c8
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
+	void SlayEd_Init();
+	int SlayEd_Tick(float fElapsed);
+	bool SlayEd_AlignToGround() const { return true; }
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
 	virtual void SlayEd_Init();
 	virtual int SlayEd_Tick(float fElapsed);
 	virtual bool SlayEd_AlignToGround() const { return true; } // FUNCTION: SHH 0x1053a470
+#endif
 	virtual void Event_Touch(const TEventParams_Touch& params); // override, icharacter.cpp:3188
 	virtual void Event_UnTouch(const TEventParams_UnTouch& params); // override, icharacter.cpp:3192
 	virtual bool AddLightExclusion(TRndLight* pLight); // override, icharacter.cpp:7859
@@ -619,13 +626,6 @@ struct ICharacter : public IEntity {
 	void SetPrimaryBound(float height, float radius, bool useOldRadius); // icharacterphysics.cpp:2122
 	void ResetPrimaryBound(); // icharacterphysics.cpp:2168
 	float m_primaryBoundHeight;
-
-
-
-
-
-
-
 
 
 

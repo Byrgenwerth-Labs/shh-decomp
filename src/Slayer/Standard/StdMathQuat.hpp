@@ -16,9 +16,13 @@ inline TQuat TQuat::operator~() const // FUNCTION: SHH 0x102e2050 // FUNCTION: S
 	return TQuat(-x, -y, -z, w);
 }
 
-inline TQuat TQuat::operator*(const TVector& v) const
+inline TQuat TQuat::operator*(const TVector& v) const // FUNCTION: SHH360 0x823a41b8
 {
+#ifdef _XBOX
+	return MQuatMultiply(*this, v);
+#else
 	return *this * TQuat(v.x, v.y, v.z, 0.0f);
+#endif
 }
 
 inline TQuat TQuat::operator+(const TQuat& q) const
@@ -49,11 +53,16 @@ inline TQuat MQuatMultiply(const TQuat& q, const TVector& v) // FUNCTION: SHH 0x
 	return ret;
 }
 
-inline TVector MQuatRotate(const TQuat& q, const TVector& v) // FUNCTION: SHH 0x102e1f90 // STUB: SHH360 0x823a4218
+inline TVector MQuatRotate(const TQuat& q, const TVector& v) // FUNCTION: SHH 0x102e1f90 // FUNCTION: SHH360 0x823a4218
 {
+#ifdef _XBOX
+	TQuat t = q * v * ~q;
+	return TVector(t.x, t.y, t.z);
+#else
 	TQuat qv = MQuatMultiply(q, v);
 	TQuat res = qv * ~q;
 	return TVector(res.x, res.y, res.z);
+#endif
 }
 
 #endif

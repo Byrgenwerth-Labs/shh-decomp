@@ -28,7 +28,7 @@ struct TTypeInfoPrim {
 // each class (stdrtti.h:263 for TRTTI).
 #ifdef _XBOX
 #define RTTI_DECLARE(Class, ParentClass) \
-	static TTypeInfoPrim GetRTTI() { return TTypeInfoPrim((unsigned char*)#Class); } \
+	static TTypeInfoPrim GetRTTI() { return TTypeInfoPrim((unsigned char*)GetRTTIName()); } \
 	virtual TTypeInfoPrim GetTypeInfo() const { return GetRTTI(); } \
 	typedef ParentClass Parent; \
 	virtual bool IsTypeOf(TTypeInfoPrim aTypeInfo) const { return GetRTTI() == aTypeInfo || Parent::IsTypeOf(aTypeInfo); } \

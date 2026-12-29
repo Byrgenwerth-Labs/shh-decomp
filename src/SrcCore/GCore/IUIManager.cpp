@@ -1593,7 +1593,11 @@ _UI::TUIElement* _UI::IUIManager::ConstructCustomElements(TXMLPropertyFormatter&
 {
 	if (StrICmp(name, "TextColor") == 0) { TUITextColor* p = new TUITextColor(); if (bSerialize) p->XML_Serialize(f); return p; }
 	if (StrICmp(name, "Font") == 0) { TUIFont* p = new TUIFont(); if (bSerialize) p->XML_Serialize(f); return p; }
+#ifdef _XBOX
+	if (StrICmp(name, "InputTrigger") == 0) { TUIInputTrigger* p = new TUIInputTrigger(); if (bSerialize) p->XML_Serialize(f); return p; }
+#else
 	if (StrICmp(name, "InputTrigger") == 0) { TUIInputTrigger* p = new TUIInputTrigger(pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
+#endif
 
 	return 0;
 }

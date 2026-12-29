@@ -147,8 +147,13 @@ struct IMesh : public IEntity /* +0x0 */ {
 	bool SlayEd_GetFlipState(bool& bFlipX, bool& bFlipY, bool& bFlipZ); // imesh.cpp:1154
 	void SlayEd_SetFlipState(bool bFlipX, bool bFlipY, bool bFlipZ); // imesh.cpp:1163
 	// Virtual on PC; the X360 build declares them plain.
+#ifdef _XBOX
+	bool SlayEd_InitPhysics();
+	bool SlayEd_DeInitPhysics();
+#else
 	virtual bool SlayEd_InitPhysics(); // imesh.cpp:1170
 	virtual bool SlayEd_DeInitPhysics(); // imesh.cpp:1191
+#endif
 	virtual const TMatrix4& GetRenderPosition() const { return Mtx_GetWorld(); } // vtbl slot 137, imesh.h:224
 	virtual bool Cine_IsEventTypeSupported(int nType); // override, imesh.cpp:1452
 	virtual void SpawnExplosion(unsigned int eExplosion); // vtbl slot 138, imesh.cpp:1458

@@ -17,6 +17,11 @@ struct SaveState {
 }; // sizeof 0x4
 
 
+#ifdef _XBOX
+enum COMMAND {
+	COMMAND_COUNT = 77,
+};
+#else
 union COMMAND {
 	struct {
 		unsigned int INT_DIS : 1; /* +0x000 bit 10 */
@@ -48,6 +53,7 @@ union COMMAND {
 	int i32All; /* +0x000 */
 	float f32All; /* +0x000 */
 }; // sizeof 0x4
+#endif
 
 enum INPUT_STREAM {
 	INPUT_STREAM_INVALID = -1,
