@@ -375,12 +375,14 @@ static char *combine_flags(const char *cflags, const char *uf)
     return out;
 }
 
-// The unit's directives in its first 40 lines: flags_directive ("// flags:" or "// flags-x360:"), "// path:" and
-// any number of "// include:".
-static void unit_options(const Project *p, const char *src_path, bool use_flags, char **flags, char **path, char **includes)
+// The unit's directives in its first 40 lines: flags_directive ("// flags:" or "// flags-x360:"), "// path:",
+// "// cwd-x360:", and any number of "// include:" or "// include-x360:".
+static void unit_options(const Project *p, const char *src_path, bool use_flags, char **flags, char **path,
+                         char **includes, char **cwd)
 {
     char *text = (char *)read_file(src_path, NULL);
     char *line = text;
+    char *inc_x360 = NULL;
     size_t flen = strlen(p->flags_directive);
     for (int lineno = 1; line && lineno <= 40; lineno++) {
         char *nl = strchr(line, '\n');
@@ -390,6 +392,16 @@ static void unit_options(const Project *p, const char *src_path, bool use_flags,
         if (starts_with(l, "// path:")) {
             if (*path) die("%s:%d: duplicate // path: directive", src_path, lineno);
             *path = xstrdup(trim(l + 8));
+        }
+        if (p->is_ppc && starts_with(l, "// cwd-x360:")) {
+            if (*cwd) die("%s:%d: duplicate // cwd-x360: directive", src_path, lineno);
+            *cwd = xstrdup(trim(l + 12));
+        }
+        if (p->is_ppc && starts_with(l, "// include-x360:")) {
+            const char *incd = trim(l + 16);
+            char *t = xsprintf("%s /I\"%s\"", inc_x360 ? inc_x360 : "", incd);
+            free(inc_x360);
+            inc_x360 = t;
         }
         if (starts_with(l, "// include:")) {
             const char *incd = trim(l + 11);
@@ -403,6 +415,12 @@ static void unit_options(const Project *p, const char *src_path, bool use_flags,
             *includes = t;
         }
         line = nl ? nl + 1 : NULL;
+    }
+    if (inc_x360) {
+        char *t = xsprintf("%s%s", inc_x360, *includes ? *includes : "");
+        free(inc_x360);
+        free(*includes);
+        *includes = t;
     }
     free(text);
 }
@@ -571,7 +589,7 @@ static char *orig_spelling(const Project *p, const char *path, const char *unit_
     return res;
 }
 
-static int run_cl(const Project *p, const char *args, const char *out_path, const char *err_path)
+static int run_cl(const Project *p, const char *args, const char *cwd, const char *out_path, const char *err_path)
 {
     char *cmd, *path, *include;
     if (p->is_ppc) {
@@ -584,7 +602,7 @@ static int run_cl(const Project *p, const char *args, const char *out_path, cons
         include = xsprintf("%s\\VC\\include;%s\\VC\\PlatformSDK\\Include%s%s", p->vc8_dir, p->vc8_dir,
                            *p->include_extra ? ";" : "", p->include_extra);
     }
-    int code = run_process(cmd, NULL, out_path, err_path, path, include, "");
+    int code = run_process(cmd, cwd, out_path, err_path, path, include, "");
     free(cmd);
     free(path);
     free(include);
@@ -648,14 +666,14 @@ static char *text_path_for(const char *obj_path, const char *cl_src)
 // Compiles through the checkout's own junction. `args` are the options at the original paths; `flags` are those without
 // the include directories, for the preprocessed text.
 static int compile_preprocessed(const Project *p, const char *flags, const char *args, const char *cl_src,
-                                const char *obj_path, const char *log_path)
+                                const char *cl_cwd, const char *obj_path, const char *log_path)
 {
     char *parent = path_dirname(p->orig_root), *insert = xsprintf("w\\%s\\", g_checkout_id);
     char *text_path = text_path_for(obj_path, cl_src), *out_path = xsprintf("%s.out", obj_path);
     char *plain = xsprintf("%s /Fo\"%s\" /E \"%s\"", args, obj_path, cl_src); // /Fo: #import writes there
     size_t keep = strlen(parent) + 1, size;
     char *cmd = replace_path(plain, p->orig_root, keep, keep, insert);
-    int code = run_cl(p, cmd, text_path, log_path);
+    int code = run_cl(p, cmd, cl_cwd, text_path, log_path);
     free(cmd);
     free(plain);
     if (code == 0) {
@@ -665,7 +683,7 @@ static int compile_preprocessed(const Project *p, const char *flags, const char 
         if (!write_file(text_path, text, size)) die("cannot write %s", text_path);
         free(text);
         cmd = xsprintf("%s /Fo\"%s\" /T%c\"%s\"", flags, obj_path, ends_with_ci(cl_src, ".c") ? 'c' : 'p', text_path);
-        code = run_cl(p, cmd, out_path, NULL);
+        code = run_cl(p, cmd, NULL, out_path, NULL);
         free(cmd);
         // The log is the preprocessor's output, then the compiler's after the line where it names text_path: the
         // command-line warnings above that line are in the first part already.
@@ -703,13 +721,26 @@ static void log_real_paths(const Project *p, const char *log_path)
 int compile_unit(const Project *p, const char *src_path, const char *obj_path, const char *log_path,
                  const char *extra_flags, bool use_unit_flags)
 {
-    char *uf = NULL, *unit_path = NULL, *unit_inc = NULL;
-    unit_options(p, src_path, use_unit_flags, &uf, &unit_path, &unit_inc);
+    char *uf = NULL, *unit_path = NULL, *unit_inc = NULL, *unit_cwd = NULL;
+    unit_options(p, src_path, use_unit_flags, &uf, &unit_path, &unit_inc, &unit_cwd);
     char *inc = project_path(p, "include");
     char *orig = orig_spelling(p, src_path, unit_path);
     const char *cl_src = orig ? orig : src_path;
     char *srcdir = path_dirname(cl_src);
     if (*p->orig_root) InitOnceExecuteOnce(&g_orig_once, orig_setup, (PVOID)p, NULL);
+    char *cl_cwd = NULL;
+    if (unit_cwd && *p->orig_root) {
+        if (g_checkout_id) {
+            char *parent = path_dirname(p->orig_root);
+            cl_cwd = xsprintf("%s\\w\\%s\\%s\\%s", parent, g_checkout_id, path_basename(p->orig_root), unit_cwd);
+            free(parent);
+        } else {
+            cl_cwd = path_join(p->orig_root, unit_cwd);
+        }
+    }
+    char full_obj[1024];
+    const char *cl_obj = obj_path;
+    if (cl_cwd && GetFullPathNameA(obj_path, sizeof(full_obj), full_obj, NULL)) cl_obj = full_obj;
     // Original include directories, as the original project spelled them (they reach __FILE__ in headers). They
     // lead through the junction, so a file outside src (a layout probe) gets them too.
     char *incdirs = xstrdup(*p->orig_root && unit_inc ? unit_inc : "");
@@ -730,10 +761,10 @@ int compile_unit(const Project *p, const char *src_path, const char *obj_path, c
     char *args = xsprintf("%s /I\"%s\"%s /I\"%s\"", flags, inc, incdirs, srcdir);
     DeleteFileA(obj_path);
     int code;
-    if (g_checkout_id) code = compile_preprocessed(p, flags, args, cl_src, obj_path, log_path);
+    if (g_checkout_id) code = compile_preprocessed(p, flags, args, cl_src, cl_cwd, cl_obj, log_path);
     else {
-        char *cmd = xsprintf("%s /Fo\"%s\" \"%s\"", args, obj_path, cl_src);
-        code = run_cl(p, cmd, log_path, NULL);
+        char *cmd = xsprintf("%s /Fo\"%s\" \"%s\"", args, cl_obj, cl_src);
+        code = run_cl(p, cmd, cl_cwd, log_path, NULL);
         free(cmd);
     }
     if (*p->orig_root) log_real_paths(p, log_path);
@@ -741,6 +772,8 @@ int compile_unit(const Project *p, const char *src_path, const char *obj_path, c
     free(args);
     free(flags);
     free(incdirs);
+    free(cl_cwd);
+    free(unit_cwd);
     free(unit_inc);
     free(orig);
     free(uf);
