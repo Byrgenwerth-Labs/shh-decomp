@@ -8,20 +8,25 @@
 #include "../../SrcCore/GCore/GObjects/IWoundManager.h"
 #include "StdMathTrig.h"
 #include "GCoreReal.h"
+#ifdef _XBOX
+#include "StdBitField.h"
+#endif
 
 
 
 
-
-
-
-void char_script_Amnion::SwitchToAmnBellyForward() // FUNCTION: SHH 0x10a87680 // STUB: SHH360 0x82dace88
+void char_script_Amnion::SwitchToAmnBellyForward() // FUNCTION: SHH 0x10a87680 // FUNCTION: SHH360 0x82dace88
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Amnion);
 	bAmnIsHF = false;
 	c.Health_SetAmount(rBFHealthStart);
+#ifdef _XBOX
+	c.rHealthDeltaBigR = rBFHealthStart / 4.0f;
+	c.rHealthDoBigReaction = rBFHealthStart - rHealthDeltaBigR;
+#else
 	c.rHealthDeltaBigR = rBFHealthStart / 4.0;
 	c.rHealthDoBigReaction = static_cast<double>(rBFHealthStart) - rHealthDeltaBigR;
+#endif
 	c.RemoveBoundFromWorld(m_HFBackLULeg);
 	c.RemoveBoundFromWorld(m_HFBackLDLeg);
 	c.RemoveBoundFromWorld(m_HFBackRULeg);
@@ -32,11 +37,6 @@ void char_script_Amnion::SwitchToAmnBellyForward() // FUNCTION: SHH 0x10a87680 /
 	c.sOmni_NavB = sq_idx_Amnion_BF_WalkB;
 	c.sOmni_NavF = sq_idx_Amnion_BF_WalkF;
 	c.SetTargetingBone("spine", -1);
-
-
-
-
-
 
 
 
@@ -258,14 +258,20 @@ void char_script_Amnion::CheckForLegArmorBreakThrough() // FUNCTION: SHH 0x10a87
 
 
 
-void char_script_Amnion::UpdateAmnionAmbientFX() // FUNCTION: SHH 0x10a880b0 // STUB: SHH360 0x82dad508
+void char_script_Amnion::UpdateAmnionAmbientFX() // FUNCTION: SHH 0x10a880b0 // FUNCTION: SHH360 0x82dad508
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Amnion);
 	if (c.bAmnIsHF)
 	{
 		if (!c.bAmnMouthDroolOn)
 		{
+#ifdef _XBOX
+			TBitField<96> categories;
+			categories.Set(_sqcat_attack, _sqcat_reaction);
+			if (!c.CurSequence_IsCategories(categories, -1))
+#else
 			if (!c.CurSequence_IsCategories(TBitField<96>(7, 2), -1))
+#endif
 			{
 				c.FX_SpawnTransient(c.fxAmnMouthDrool, TIDStringLiteral("IDS_FX_AMN_DROOL"));
 				c.FX_AttachBone(c.fxAmnMouthDrool, TIDStringLiteral("ambilicalUpperBase"), false, 0);
@@ -273,11 +279,24 @@ void char_script_Amnion::UpdateAmnionAmbientFX() // FUNCTION: SHH 0x10a880b0 // 
 				c.bAmnMouthDroolOn = true;
 			}
 		}
+#ifdef _XBOX
+		else
+		{
+			TBitField<96> categories;
+			categories.Set(_sqcat_attack, _sqcat_reaction);
+			if (c.CurSequence_IsCategories(categories, -1))
+			{
+				c.FX_SendEvent(c.fxAmnMouthDrool, PEM_UNTRIGGER);
+				c.bAmnMouthDroolOn = false;
+			}
+		}
+#else
 		else if (c.CurSequence_IsCategories(TBitField<96>(7, 2), -1))
 		{
 			c.FX_SendEvent(c.fxAmnMouthDrool, PEM_UNTRIGGER);
 			c.bAmnMouthDroolOn = false;
 		}
+#endif
 	}
 	else if (c.bAmnMouthDroolOn)
 	{
@@ -285,7 +304,11 @@ void char_script_Amnion::UpdateAmnionAmbientFX() // FUNCTION: SHH 0x10a880b0 // 
 		c.bAmnMouthDroolOn = false;
 	}
 	float rTime = TGO::GetTotalElapsedGameTime();
+#ifdef _XBOX
+	if (c.rAcidDripFXLastSpawn + c.rAcidDripFXNextSpawnTime < rTime)
+#else
 	if (rTime > c.rAcidDripFXLastSpawn + c.rAcidDripFXNextSpawnTime)
+#endif
 	{
 		int iBonePart = c.giRandom(0, 11);
 		switch (iBonePart)

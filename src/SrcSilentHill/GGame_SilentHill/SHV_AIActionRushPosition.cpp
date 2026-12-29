@@ -104,7 +104,7 @@ void TAIActionRushPosition::ActivateAction(TAI* pAI, TAIWorldState& worldState) 
 
 
 
-bool TAIActionRushPosition::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10e02a10 // STUB: SHH360 0x82b10318
+bool TAIActionRushPosition::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10e02a10 // FUNCTION: SHH360 0x82b10318
 {
 	if (!Parent::ValidateContextPreconditions(pAI, worldStateGoal, bIsPlanning))
 		return false;
@@ -120,16 +120,16 @@ bool TAIActionRushPosition::ValidateContextPreconditions(TAI* pAI, TAIWorldState
 	if (pAI->GetWorkingMemory()->FindWMFact(factQuery))
 		return false;
 
+#ifdef _XBOX
+	if (TAITools::CanMoveTo(pAI, pAI->GetBrain()->Get_TargetPosition()))
+#else
 	if (TAITools::CanMoveTo(pAI, pAI->GetBrain()->Get_TargetPosition(), 6.0f))
+#endif
 	{
 		if (TAIMgr::GetPathFinder()->HasPath(pAI, pAI->GetBrain()->Get_TargetPosition(), PATHTYPE_INVALID))
 			return true;
 	}
 	return false;
-
-
-
-
 
 
 

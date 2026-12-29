@@ -720,23 +720,23 @@ void TAIMovementControllerFormationBase::NotifyBypassed() // FUNCTION: SHH 0x10e
 
 
 
-void TAIMovementControllerFormationBase::UpdateFormationMatrix(unsigned int hRelativeTo, bool bInterp) // FUNCTION: SHH 0x10e08ed0 // STUB: SHH360 0x82b13a48
+void TAIMovementControllerFormationBase::UpdateFormationMatrix(unsigned int hRelativeTo, bool bInterp) // FUNCTION: SHH 0x10e08ed0 // FUNCTION: SHH360 0x82b13a48
 {
 
 
 	ICharacter* pChar = TAITools::FastCharacterCast(hRelativeTo);
 	ASSERT(pChar);
-
-
-
-
 	TVector vDest;
 	if (pChar->GetAI()->GetMovement()->IsMoving())
 		vDest = pChar->GetAI()->GetMovement()->GetMovementDest();
 	else
 		vDest = pChar->GetAI()->GetBrain()->Get_TargetPosition();
 
+#ifdef _XBOX
+	pChar->GetAI()->GetOrientationPlane().PointOnPlane(vDest, vDest);
+#else
 	pChar->GetAI()->GetOrientationPlane().ProjectPoint(vDest);
+#endif
 	TVector vTargetPos = (vDest - pChar->Mtx_GetPosition()).Normal();
 	TMatrix4 mNewMtx;
 	mNewMtx.rz = vTargetPos;

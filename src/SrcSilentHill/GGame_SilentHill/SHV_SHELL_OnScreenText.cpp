@@ -153,7 +153,7 @@ void _UI::TUISubtitleScript::CleanupLevelData() // FUNCTION: SHH 0x10d9e5f0 // F
 #endif
 }
 
-void _UI::TUISubtitleScript::QueueSubtitle(localization::TText speakerTag, localization::TText dialogueTag, int mSoundHandle, float overrideTime) // FUNCTION: SHH 0x10d9e620 // STUB: SHH360 0x82ad6490
+void _UI::TUISubtitleScript::QueueSubtitle(localization::TText speakerTag, localization::TText dialogueTag, int mSoundHandle, float overrideTime) // FUNCTION: SHH 0x10d9e620 // FUNCTION: SHH360 0x82ad6490
 {
 	if (!IStandard->base.pIF->pDynamicParams->subTitles)
 		return;
@@ -164,7 +164,11 @@ void _UI::TUISubtitleScript::QueueSubtitle(localization::TText speakerTag, local
 	pSubtitleData->dialogueTag = dialogueTag;
 	pSubtitleData->timeToDisplay = overrideTime;
 	pSubtitleData->soundHandle = mSoundHandle;
+#ifdef _XBOX
+	if (pSubtitleData->timeToDisplay < 2.0f)
+#else
 	if (pSubtitleData->timeToDisplay < 0.5f)
+#endif
 		pSubtitleData->timeToDisplay = 2.0f;
 
 	m_dSubtitleDataList.Add(pSubtitleData);
@@ -192,10 +196,6 @@ void _UI::TUISubtitleScript::StartSubtitle() // FUNCTION: SHH 0x10d9e7a0 // STUB
 	}
 	ActivateSubtitleScreenItem();
 }
-
-
-
-
 
 
 
@@ -393,7 +393,7 @@ void _UI::TUITextMessageScript::CleanupLevelData() // FUNCTION: SHH 0x10d9f490 /
 	}
 }
 
-void _UI::TUITextMessageScript::QueueTextMessage(TIDString textTag, TIDString colorName, float timeToDisplay, TextMessageLocation eLocation, UIJustification eJustification, bool bForceToTop) // FUNCTION: SHH 0x10d9f580 // STUB: SHH360 0x82ad6c98
+void _UI::TUITextMessageScript::QueueTextMessage(TIDString textTag, TIDString colorName, float timeToDisplay, TextMessageLocation eLocation, UIJustification eJustification, bool bForceToTop) // FUNCTION: SHH 0x10d9f580 // FUNCTION: SHH360 0x82ad6c98
 {
 	if (textTag.IsEmpty())
 	{
@@ -653,12 +653,12 @@ _UI::TUIControllerTextureSwitcher* _UI::TUIStrugglePromptScript::GetTextureSwitc
 
 
 
-
-
-
-
-_UI::TResponseData::TResponseData(_UI::TUISilentHillScriptInterface* pScriptInterface, TIDString containerName, TIDString activateControllerName, TIDString deactivateControllerName, TIDString animateControllerName, int eCommand) // FUNCTION: SHH 0x10da05b0 // STUB: SHH360 0x82ad0a68
+_UI::TResponseData::TResponseData(_UI::TUISilentHillScriptInterface* pScriptInterface, TIDString containerName, TIDString activateControllerName, TIDString deactivateControllerName, TIDString animateControllerName, int eCommand) // FUNCTION: SHH 0x10da05b0 // FUNCTION: SHH360 0x82ad0a68
+#ifdef _XBOX
+	: m_bActive(false)
+#else
 	: m_pScriptInterface(0), m_pContainer(0), m_pActivateController(0), m_pDeactivateController(0), m_pAnimateController(0), m_bActive(false), m_eCommand(0)
+#endif
 {
 	m_pScriptInterface = pScriptInterface;
 	m_eCommand = eCommand;
@@ -814,17 +814,17 @@ void _UI::TUIDialogueTreeScript::AnimateResponse(int eCommand) // FUNCTION: SHH 
 
 
 
-
-
-
-
-_UI::TUIAmmoCountScript::TUIAmmoCountScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10da1590 // STUB: SHH360 0x82acf6c8
+_UI::TUIAmmoCountScript::TUIAmmoCountScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10da1590 // FUNCTION: SHH360 0x82acf6c8
 	: TUISilentHillScript(pMasterScript),
+#ifndef _XBOX
 	  m_pCurrentAmmoScreenItem(0), m_pTotalAmmoScreenItem(0), m_pOldAmmoScreenItem(0), m_pAmmoSlashScreenItem(0),
+#endif
 	  m_bActive(false), m_bAutoControl(true), m_lastKnownAmmoInClip(0), m_lastKnownWeaponID(0)
 {
+#ifndef _XBOX
 	for (unsigned int i = 0; i < 4; ++i)
 		m_dAmmoDataListScreenItem[i] = 0;
+#endif
 }
 
 _UI::TUIAmmoCountScript::~TUIAmmoCountScript() // FUNCTION: SHH 0x10da1670 // FUNCTION: SHH360 0x82acdf48
@@ -848,7 +848,7 @@ void _UI::TUIAmmoCountScript::Init() // FUNCTION: SHH 0x10da16f0 // FUNCTION: SH
 		m_dAmmoDataListScreenItem[i] = rtti_cast<TUIScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetScreenItem(m_dAmmoDataList[i].screenItemName));
 }
 
-void _UI::TUIAmmoCountScript::Tick(float elapsed) // FUNCTION: SHH 0x10da1c70 // STUB: SHH360 0x82ad5d60
+void _UI::TUIAmmoCountScript::Tick(float elapsed) // FUNCTION: SHH 0x10da1c70 // FUNCTION: SHH360 0x82ad5d60
 {
 	if (!GetSilentHillScriptInterface()->IsHUDActive())
 		return;
@@ -858,12 +858,14 @@ void _UI::TUIAmmoCountScript::Tick(float elapsed) // FUNCTION: SHH 0x10da1c70 //
 			DeactivateAmmoCount();
 		return;
 	}
+#ifndef _XBOX
 	if (TRndPlaybackInterface::GetFullscreenPlaybackInterface())
 	{
 		if (IsActive())
 			DeactivateAmmoCount();
 		return;
 	}
+#endif
 	if (m_bAutoControl)
 	{
 		IWeapon* pWeapon = GetPlayerHeldWeapon();
@@ -881,8 +883,6 @@ void _UI::TUIAmmoCountScript::Tick(float elapsed) // FUNCTION: SHH 0x10da1c70 //
 	if (IsActive())
 		UpdateAmmoCount();
 }
-
-
 
 
 
@@ -1217,8 +1217,12 @@ bool _UI::TUIInspectionScript::IsActive() const // FUNCTION: SHH 0x10da2e30 // F
 
 
 
-_UI::TUISelectionAnimationScript::TUISelectionAnimationScript(TUIScriptInterface* pMasterScript) // FUNCTION: SHH 0x10da2e50 // STUB: SHH360 0x82ace0f8
+_UI::TUISelectionAnimationScript::TUISelectionAnimationScript(TUIScriptInterface* pMasterScript) // FUNCTION: SHH 0x10da2e50 // FUNCTION: SHH360 0x82ace0f8
+#ifdef _XBOX
+	: TUIScript(pMasterScript), m_pCurrentScreenItem(0), m_cooldownUntilNextAnimation(0.0f), m_bDisabled(false)
+#else
 	: TUIScript(pMasterScript), m_pCurrentScreenItem(0), m_pBackupTextScreenItem(0), m_pBackupTextScreenItem_2(0), m_pMovementTimer_Main(0), m_pMovementTimer_Backup(0), m_pMovementTimer_Backup_2(0), m_eSelectionAnimationState(SelectionAnimation_Flicker), m_cooldownUntilNextAnimation(0.0f), m_numberOfSteps(0), m_bDisabled(false)
+#endif
 {
 }
 
@@ -1248,10 +1252,6 @@ bool _UI::TUISelectionAnimationScript::Call(TIDString scriptMessage) // FUNCTION
 
 	return true;
 }
-
-
-
-
 
 
 
@@ -1430,12 +1430,12 @@ _UI::TUITextScreenItem* _UI::TUISelectionAnimationScript::GetCurrentScreenItem()
 	return rtti_cast<TUITextScreenItem>(m_pCurrentScreenItem);
 }
 
-
-
-
-
-_UI::TUISelectionHighlightScript::TUISelectionHighlightScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10da4840 // STUB: SHH360 0x82ace438
+_UI::TUISelectionHighlightScript::TUISelectionHighlightScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10da4840 // FUNCTION: SHH360 0x82ace438
+#ifdef _XBOX
+	: TUISilentHillScript(pMasterScript), m_pCurrentScreenItem(0)
+#else
 	: TUISilentHillScript(pMasterScript), m_pCurrentScreenItem(0), m_pSelectionHighlightOn(0), m_pSelectionHighlightOff(0)
+#endif
 {
 }
 
@@ -1521,11 +1521,12 @@ _UI::TUITextScreenItem* _UI::TUISelectionHighlightScript::GetCurrentScreenItem()
 	return rtti_cast<TUITextScreenItem>(m_pCurrentScreenItem);
 }
 
-
-
-
-_UI::TUIBurnInTextScript::TUIBurnInTextScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10da4d70 // STUB: SHH360 0x82ace500
+_UI::TUIBurnInTextScript::TUIBurnInTextScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10da4d70 // FUNCTION: SHH360 0x82ace500
+#ifdef _XBOX
+	: TUISilentHillScript(pMasterScript)
+#else
 	: TUISilentHillScript(pMasterScript), m_pBurnInText_Container(0), m_pBurnInText_AlphaTimer(0)
+#endif
 {
 }
 
@@ -1588,7 +1589,6 @@ void _UI::TUIBurnInTextScript::Activate(TIDString screenItemName) // FUNCTION: S
 	if (m_pBurnInText_AlphaTimer)
 		m_pBurnInText_AlphaTimer->Trigger(0);
 }
-
 
 
 

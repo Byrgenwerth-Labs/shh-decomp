@@ -110,7 +110,7 @@ void TAISensorBreakables::CreateBreakableMemoryFacts(const TArray<IObject *>& dL
 
 
 
-void TAISensorBreakables::FilterBreakables(TArray<IObject *>& dList) // FUNCTION: SHH 0x10df9af0 // STUB: SHH360 0x82b0b1b8
+void TAISensorBreakables::FilterBreakables(TArray<IObject *>& dList) // FUNCTION: SHH 0x10df9af0 // FUNCTION: SHH360 0x82b0b1b8
 {
 	IBreakable* pBreakable = 0;
 	float fSenseDistSq = powf(m_pAI->GetAttributes()->Get_HintSenseDistance_Other(), 2.0f);
@@ -121,19 +121,35 @@ void TAISensorBreakables::FilterBreakables(TArray<IObject *>& dList) // FUNCTION
 
 		if ((pBreakable->Mtx_GetPosition() - m_pAI->GetPosition()).LengthSquared() > fSenseDistSq)
 		{
+#ifdef _XBOX
+			dList.RemoveItem(pBreakable);
+#else
 			dList.Remove(dList.Idx(pBreakable));
+#endif
 			continue;
 		}
 
 		if (pBreakable->IsDead() == true)
 		{
+#ifdef _XBOX
+			dList.RemoveItem(pBreakable);
+#else
 			dList.Remove(dList.Idx(pBreakable));
+#endif
 			continue;
 		}
 
+#ifdef _XBOX
+		if (!TAITools::CanMoveTo(m_pAI, pBreakable->Mtx_GetPosition()))
+#else
 		if (!TAITools::CanMoveTo(m_pAI, pBreakable->Mtx_GetPosition(), 6.0f))
+#endif
 		{
+#ifdef _XBOX
+			dList.RemoveItem(pBreakable);
+#else
 			dList.Remove(dList.Idx(pBreakable));
+#endif
 			continue;
 		}
 	}

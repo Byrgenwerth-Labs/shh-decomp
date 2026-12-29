@@ -78,32 +78,33 @@ void ITriggerSequence::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 
 
 	Parent::SerializeProperties(aArchive);
 }
-void ITriggerSequence::ExecuteSequence(int index, bool bRepeat) // FUNCTION: SHH 0x104f67e0 // MATCH-PENDING: R17, explicit NULL comparisons at line 96 change inline cost only. X360 line 97 does not distinguish the spelling. // STUB: SHH360 0x8251c9c8
+void ITriggerSequence::ExecuteSequence(int index, bool bRepeat) // FUNCTION: SHH 0x104f67e0 // MATCH-PENDING: R17, explicit NULL comparisons at line 96 change inline cost only. X360 line 97 does not distinguish the spelling. // FUNCTION: SHH360 0x8251c9c8
 {
 	TString sequenceName = m_dAnimations[index].m_controller.GetSequence();
-
 	m_taskTick = 2;
 	m_bWaitingOnSequence = false;
-
 	ICharacter* pCharacter = GetCharacter();
-
 	if (!m_bTriggerWhenDead && (pCharacter->m_health.isDead || pCharacter->m_health.current == 0.0f))
 		return;
-
 	if (sequenceName != TString(""))
 		pCharacter->TriggerToSequence(this, *sequenceName, m_dAnimations[index].m_tweenTime, 0, true, m_dAnimations[index].m_speedScale, true);
 
+#ifdef _XBOX
+	if (m_pLaunchTarget.GetPtr() && pCharacter->Inventory())
+#else
 	if (m_pLaunchTarget.GetPtr() != NULL && pCharacter->Inventory() != NULL)
+#endif
 	{
 
 		ASSERTMSG(m_pLaunchTarget->GetID() != pCharacter->GetID(), TErrorString("Targeting Self - Tell Michel. m_pLaunchTarget->GetID()=%i", m_pLaunchTarget->GetID()));
-
-
 		THoming homing;
 		homing.idTarget = m_pLaunchTarget->GetID();
+#ifdef _XBOX
+		homing.m_homeTime = TTickTime::m_tickTime * 12.0f;
+#else
 		homing.m_homeTime = (float)(TTickTime::m_tickTime * 12.0);
+#endif
 		pCharacter->pScriptData->m_pTargetHomer->LockOnTarget(homing);
-
 		pCharacter->GetAI()->SetLaunchTarget(m_pLaunchTarget.GetPtr());
 		if ((m_weaponClass != TTypeInfoPrim() && !pCharacter->Inventory()->HeldItem()) || pCharacter->Inventory()->HeldItem()->GetTypeInfo() != m_weaponClass)
 		{
@@ -114,7 +115,6 @@ void ITriggerSequence::ExecuteSequence(int index, bool bRepeat) // FUNCTION: SHH
 				pCharacter->Inventory()->Equip(pPickup, false, false);
 		}
 	}
-
 	if (m_bLog)
 		Log(TString("Executing ITriggerSequence: %s", *sequenceName));
 

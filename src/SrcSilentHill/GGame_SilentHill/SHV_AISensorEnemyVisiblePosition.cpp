@@ -7,7 +7,7 @@
 #include "../../SrcCore/GCore/GObjects/ICharacter.h"
 #include "StdCollision.h"
 #undef GetObject
-
+#include "GCoreReal.h"
 
 
 
@@ -45,7 +45,7 @@ void TAISensorEnemyVisiblePosition::ResetPosition() // FUNCTION: SHH 0x10df9e80 
 	m_bVisiblePositionValid = false;
 }
 
-bool TAISensorEnemyVisiblePosition::UpdateSensor() // FUNCTION: SHH 0x10df9ea0 // STUB: SHH360 0x82b0b4d8
+bool TAISensorEnemyVisiblePosition::UpdateSensor() // FUNCTION: SHH 0x10df9ea0 // FUNCTION: SHH360 0x82b0b4d8
 {
 
 
@@ -105,8 +105,6 @@ bool TAISensorEnemyVisiblePosition::UpdateSensor() // FUNCTION: SHH 0x10df9ea0 /
 
 	unsigned int nIterations = static_cast<TAIDB_ConstantsRecordSHV*>(TAIDatabaseMgr::GetInstance()->GetConstantsRecord())->m_nIterationsForEnemyVisiblePosition;
 
-
-
 	const TVector& vPos = m_pAI->GetPosition();
 
 	const TVector& vRight = m_pAI->m_pCharacter->Mtx_GetWorld().rz % TVector::UNITY;
@@ -118,14 +116,16 @@ bool TAISensorEnemyVisiblePosition::UpdateSensor() // FUNCTION: SHH 0x10df9ea0 /
 	for (unsigned int iIteration = 1; iIteration <= nIterations; ++iIteration)
 	{
 
-		float fDist = float(iIteration * 36.0 + 48.0);
-
-
+		float fDist = float(iIteration * GCORE_REAL(36.0) + GCORE_REAL(48.0));
 
 		for (unsigned int iSide = 0; iSide < 2; ++iSide)
 		{
 			vFrom = vPos + (vRight * fDist) * (iSide == 0 ? 1.0f : -1.0f);
+#ifdef _XBOX
+			if (TAITools::CanMoveTo(m_pAI, vFrom))
+#else
 			if (TAITools::CanMoveTo(m_pAI, vFrom, 6.0f))
+#endif
 			{
 				if (TAITools::TargetVisibleFrom(m_pAI, &vFrom, 0, 0, 0))
 				{

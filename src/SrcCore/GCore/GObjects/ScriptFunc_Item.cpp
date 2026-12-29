@@ -21,9 +21,9 @@
 #include "../../GMesh/GMAnimMeshAHO.h"
 #include "TargetProspect.h"
 #include "../../../Slayer/Standard/PC/StdMathMatrix_pc.hpp"
-
-
-
+#ifdef _XBOX
+#include "StdDynArray.hpp"
+#endif
 
 
 
@@ -828,7 +828,7 @@ bool scripting::TScriptCharacter::Weapon_Upgrade(const char* source, const char*
 	return false;
 }
 
-bool scripting::TScriptCharacter::Weapon_UpgradeClipSize(const char* weaponName, int newClipSize) // FUNCTION: SHH 0x105c3500 // STUB: SHH360 0x825a7388
+bool scripting::TScriptCharacter::Weapon_UpgradeClipSize(const char* weaponName, int newClipSize) // FUNCTION: SHH 0x105c3500 // FUNCTION: SHH360 0x825a7388
 {
 	TString realWeaponName(weaponName);
 
@@ -841,13 +841,13 @@ bool scripting::TScriptCharacter::Weapon_UpgradeClipSize(const char* weaponName,
 
 		if (dComponentList.Length() > 0)
 		{
+#ifdef _XBOX
+			TWeaponComponentAmmo* pAmmo = static_cast<TWeaponComponentAmmo*>(dComponentList.Front());
+#else
 			TWeaponComponentAmmo* pAmmo = static_cast<TWeaponComponentAmmo*>(dComponentList.At(0));
-
-
-
+#endif
 			pAmmo->SetAmmoPerClip(newClipSize);
 			if (pAmmo->GetCurrentAmmoInClip() > pAmmo->GetAmmoPerClip())
-
 
 				pAmmo->SetCurrentAmmoInClip(newClipSize);
 			pAmmo->SetAmmoToReload(newClipSize);

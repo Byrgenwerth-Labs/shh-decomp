@@ -170,7 +170,7 @@ bool TAIAttributesSHV::SynchToAttribRecord(TAIDB_AttributeSetRecord* pRecord) //
 
 
 
-void TAIAttributesSHV::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10e05ce0 // STUB: SHH360 0x82b12b38
+void TAIAttributesSHV::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10e05ce0 // FUNCTION: SHH360 0x82b12b38
 {
 	Parent::Prop_Serialize(pScriptDef);
 
@@ -194,7 +194,11 @@ void TAIAttributesSHV::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0
 	for (unsigned int iCharClass = 0; iCharClass < (unsigned int)TAITools::GetNumCharacterClasses(); iCharClass++)
 	{
 		const char* szCharClass = TAITools::CharClassNameFromEnum((EAICharClass)iCharClass);
+#ifdef _XBOX
+		pScriptDef->Prop_AddDrp(szCharClass, m_dCharStanceOverrides[iCharClass], 0, s_stanceNames, STANCE_COUNT);
+#else
 		pScriptDef->Prop_AddDrp(szCharClass, m_dCharStanceOverrides[iCharClass], 0, s_stanceNames, STANCE_COUNT)->SetHelpText(TString("Defines this character's relationship with \"%s\" characters.").GetBufPtr());
+#endif
 	}
 	pScriptDef->Prop_AddGrpEnd();
 
@@ -203,10 +207,6 @@ void TAIAttributesSHV::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0
 	pScriptDef->Prop_AddFlt("Unaware Sight Radius", m_DataSHV.m_fUnawareSightRadius, 0, 0.0f, 5000.0f)->SetHelpText("Sight radius for creatures when flashlight is off, or they're unaware of the player.");
 	pScriptDef->Prop_AddFlt("Unaware Hearing Radius", m_DataSHV.m_fUnawareHearingRadius, 0, 0.0f, 5000.0f)->SetHelpText("Hearing radius for creatures when flashlight is off, or they're unaware of the player.");
 }
-
-
-
-
 
 
 

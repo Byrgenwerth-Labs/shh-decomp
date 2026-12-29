@@ -108,7 +108,7 @@ void TAIActionFollow::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10e01b10 // 
 
 
 
-bool TAIActionFollow::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10e01b40 // STUB: SHH360 0x82b0f6b8
+bool TAIActionFollow::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10e01b40 // FUNCTION: SHH360 0x82b0f6b8
 {
 	if (!Parent::ValidateContextPreconditions(pAI, worldStateGoal, bIsPlanning))
 		return false;
@@ -117,7 +117,11 @@ bool TAIActionFollow::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worl
 	TVector vPartnerPos;
 	if (TAITools::GetObjectPosition(hPartner, vPartnerPos))
 	{
+#ifdef _XBOX
+		if (!TAITools::CanMoveTo(pAI, pAI->GetBrain()->Get_TargetPosition()))
+#else
 		if (!TAITools::CanMoveTo(pAI, pAI->GetBrain()->Get_TargetPosition(), 6.0f))
+#endif
 			return false;
 		if (!TAIMgr::GetPathFinder()->HasPath(pAI, vPartnerPos, PATHTYPE_INVALID))
 			return false;
@@ -127,10 +131,6 @@ bool TAIActionFollow::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worl
 		return false;
 	}
 	return true;
-
-
-
-
 
 
 

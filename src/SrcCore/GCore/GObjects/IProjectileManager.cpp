@@ -61,10 +61,6 @@ inline TProjectileTemplate* TProjectileTemplateController::operator()(TXMLProper
 
 
 
-
-
-
-
 TProjectileManager::TProjectileManager() // FUNCTION: SHH 0x104bb530 // FUNCTION: SHH360 0x824f7bd0
 	: m_projectileId(0), m_pReactionTable(0), m_CollidingProjectileTemplate(0), m_CollidingProjectile(0), m_CollidingObject(0), m_bPlayingSounds(false), m_bPlayingFX(false)
 {
@@ -72,13 +68,17 @@ TProjectileManager::TProjectileManager() // FUNCTION: SHH 0x104bb530 // FUNCTION
 	m_timerGroup = TIMERCAT_AI;
 	m_bCanSleep = false;
 }
-TProjectileManager::~TProjectileManager() // FUNCTION: SHH 0x104bb650 // STUB: SHH360 0x824f8808
+TProjectileManager::~TProjectileManager() // FUNCTION: SHH 0x104bb650 // FUNCTION: SHH360 0x824f8808
 {
 	if (m_pReactionTable)
 		TReactionTable::Uncache(m_pReactionTable, true);
 	m_pReactionTable = 0;
 
+#ifdef _XBOX
+	ClearAndDelete(m_dpProjectiles);
+#else
 	CleanupSingleton();
+#endif
 	ClearAndDelete(m_dpTemplates);
 }
 

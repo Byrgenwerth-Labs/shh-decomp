@@ -27,7 +27,7 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 
 
 
-IInvestigationPuzzle_Keypad::IInvestigationPuzzle_Keypad() // FUNCTION: SHH 0x10e82f70 // STUB: SHH360 0x82b6a980
+IInvestigationPuzzle_Keypad::IInvestigationPuzzle_Keypad() // FUNCTION: SHH 0x10e82f70 // FUNCTION: SHH360 0x82b6a980
 	: m_textOffset(0.0f, 0.0f, 0.0f), m_textHeightScale(1.0f), m_textWidthScale(1.0f),
 	  m_solutionEntered(""), m_pHighlightedButton(0), m_pButton(0), m_bButtonDown(false), m_timer(0.0f),
 	  m_bSolutionTimerStarted(false), m_bInAction(false), m_bColorTextForFailure(false), m_ActionTimer(0.0f)
@@ -36,9 +36,9 @@ IInvestigationPuzzle_Keypad::IInvestigationPuzzle_Keypad() // FUNCTION: SHH 0x10
 	m_pXMLData->SetFocusPointType(TYPE_PUZZLE_KEYPAD);
 #ifndef _XBOX
 	unk331 = true;
+#endif
 	if (TGO::RunningEditor() && s_dVariableArray.IsEmpty())
 		s_dVariableArray.Add("None");
-#endif
 }
 
 
@@ -264,7 +264,7 @@ void IInvestigationPuzzle_Keypad::Start() // FUNCTION: SHH 0x10e844c0 // FUNCTIO
 	Parent::Start();
 }
 
-void IInvestigationPuzzle_Keypad::InitInLevel() // FUNCTION: SHH 0x10e844f0 // STUB: SHH360 0x82b68880
+void IInvestigationPuzzle_Keypad::InitInLevel() // FUNCTION: SHH 0x10e844f0 // FUNCTION: SHH360 0x82b68880
 {
 	IInvestigationPuzzleController::InitInLevel();
 	GetPuzzleControllerData()->m_successSound.Set3DPosition(Mtx_GetWorld());
@@ -290,7 +290,9 @@ void IInvestigationPuzzle_Keypad::InitInLevel() // FUNCTION: SHH 0x10e844f0 // S
 		if (pFocus)
 		{
 			pFocus->GetState()->PuzzleControllerMessage(&message);
+#ifndef _XBOX
 			if (!m_bSolved)
+#endif
 				pFocus->Activate();
 		}
 	}
@@ -310,8 +312,6 @@ void IInvestigationPuzzle_Keypad::SetSolutionFromVariables() // FUNCTION: SHH 0x
 	if (pUpper && pLowerVar)
 		GetPuzzleControllerData()->m_solution.Set("%d%d", pUpper->m_nValue, pLowerVar->m_nValue);
 }
-
-
 
 
 
@@ -979,8 +979,6 @@ template void TArray<TXMLKeypadButton>::MoveToNewBuffer();
 // FUNCTION: SHH 0x10e8b6e0 ?GetTypeInfo@?$TScriptDefTemplate@UIInvestigationPuzzle_Keypad@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b679d0
 // FUNCTION: SHH 0x10e8b710 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_Keypad@@@@MAEPAUIInstance@@XZ // FUNCTION: SHH360 0x82b6aac8
 // FUNCTION: SHH 0x10e8b8b0 ??_G?$TScriptDefTemplate@UIInvestigationPuzzle_Keypad@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b67110
-
-
 // FUNCTION: SHH 0x10e89fd0 ??$XML_ElementList@UTXMLKeypadButton@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTXMLKeypadButton@@@@H@Z // FUNCTION: SHH360 0x82b6b330
 // FUNCTION: SHH 0x10e8b3c0 ??$UninitializedCopy@PAUTXMLKeypadButton@@PAU1@@opt@@YAXPAUTXMLKeypadButton@@00@Z // FUNCTION: SHH360 0x82b6a228
 // FUNCTION: SHH 0x10e8b490 ??$MoveOpt@PAUTXMLKeypadButton@@PAU1@@detail@opt@@YAXPAUTXMLKeypadButton@@00U?$IsPODTag@$0A@@01@@Z // Open. The keypad record cleanup or mesh-spec copy expansion differs from retail. // FUNCTION: SHH360 0x82b6a160
@@ -1010,12 +1008,14 @@ void IInvestigationPuzzle_Keypad::PuzzleStateMachineMessage(TPuzzleStateMachineM
 		m_pHighlightedButton = GetPuzzleControllerData()->GetButton(pHighlight->m_location);
 }
 
-bool IInvestigationPuzzle_Keypad::IsThisInputConsumed(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e859f0 // STUB: SHH360 0x82b66c70
+bool IInvestigationPuzzle_Keypad::IsThisInputConsumed(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e859f0 // FUNCTION: SHH360 0x82b66c70
 {
 	if (m_bSolved)
 	{
+#ifndef _XBOX
 		if (input == INPUT_BACK)
 			return true;
+#endif
 		return false;
 	}
 	switch (input)

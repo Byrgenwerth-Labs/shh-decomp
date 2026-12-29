@@ -23,7 +23,6 @@ enum { TRIGGER_BEHAVIOR_SEQUENTIAL = 1, TRIGGER_BEHAVIOR_RANDOM = 2, TRIGGER_BEH
 #include "../../../Slayer/Engine/eGraphics/Scene/RndScene.h"
 #include "TInstRenderData.h"
 #include "StdMathTrig.h"
-static const double DEGREES_TO_RADIANS = 0.017453292f;
 #include "TCinematic.h"
 #include "TCinematics.h"
 #include "GPhysicsInterface.h"
@@ -35,20 +34,21 @@ struct TInstRenderDataTriggerBoundHandler : public TInstRenderDataHandler { TIns
 #include "GCoreReal.h"
 
 
-void TTriggerObjectList::Prop_Serialize(const char* pszName, TScriptDef* pScriptDef) // FUNCTION: SHH 0x104de2e0 // STUB: SHH360 0x82512ae0
+
+void TTriggerObjectList::Prop_Serialize(const char* pszName, TScriptDef* pScriptDef) // FUNCTION: SHH 0x104de2e0 // FUNCTION: SHH360 0x82512ae0
 {
 	ASSERT(pszName);
 
 	pScriptDef->Prop_AddInstPtrList(pszName, m_dObjects, 16, 0)->nSlayEdPropType = 2;
 }
 
-void TTriggerObjectList::GlobalSendTrigger(IObject* pSource, bool bUntrigger, bool bCinematicsTrigger, const TString* pCinematic, bool bRelative) // FUNCTION: SHH 0x104de340 // STUB: SHH360 0x8250ebb8
+void TTriggerObjectList::GlobalSendTrigger(IObject* pSource, bool bUntrigger, bool bCinematicsTrigger, const TString* pCinematic, bool bRelative) // FUNCTION: SHH 0x104de340 // FUNCTION: SHH360 0x8250ebb8
 {
 	for (int i = 0; i < m_dObjects.Length(); ++i)
 		IObject::GlobalSendTrigger(m_dObjects.At(i), bUntrigger, pSource, bCinematicsTrigger, pCinematic, bRelative);
 }
 
-void TTriggerObjectList::SendTrigger(IObject* pSource, bool bUntrigger) // FUNCTION: SHH 0x104de3c0 // STUB: SHH360 0x8250ec90
+void TTriggerObjectList::SendTrigger(IObject* pSource, bool bUntrigger) // FUNCTION: SHH 0x104de3c0 // FUNCTION: SHH360 0x8250ec90
 {
 	ASSERT(pSource);
 
@@ -57,13 +57,13 @@ void TTriggerObjectList::SendTrigger(IObject* pSource, bool bUntrigger) // FUNCT
 }
 
 
+#ifndef _XBOX
 void TTriggerObjectList::SlayEd_QueryDrawInfo(IObject* pObject, TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x104de460
 {
 	for (int i = 0; i < m_dObjects.Length(); ++i)
 		dList.Add(new TInstRenderDataLink(pObject, m_dObjects[i], TRGB(1.0f, 0.0f, 1.0f), true, 1.0f, false));
 }
-
-
+#endif
 
 
 
@@ -754,11 +754,11 @@ INSTANCE_IMPLEMENT(ITriggerBound, ITrigger) // FUNCTION: SHH 0x104e0a70 // FUNCT
 
 
 
-
-
-
-
-
+#ifdef _XBOX
+static const float DEGREES_TO_RADIANS = 0.017453292f;
+#else
+static const double DEGREES_TO_RADIANS = 0.017453292f;
+#endif
 
 ITriggerBound::ITriggerBound() : m_triggerUponExit(false), m_untriggerUponExit(false), m_bRetestAfterWait(false), m_NoTriggerWhenOccupied(false), m_OccupantId(0), m_bTriggerWhenFacing(false), m_fFacingDotCompare(90.0f) // FUNCTION: SHH 0x104e0af0 // FUNCTION: SHH360 0x82510c20
 {
@@ -771,7 +771,7 @@ ITriggerBound::~ITriggerBound() // FUNCTION: SHH 0x104e0bc0 // FUNCTION: SHH360 
 }
 
 
-bool ITriggerBound::Init() // FUNCTION: SHH 0x104e0c20 // STUB: SHH360 0x82510df0
+bool ITriggerBound::Init() // FUNCTION: SHH 0x104e0c20 // FUNCTION: SHH360 0x82510df0
 {
 	m_enableGravity = false;
 	if (!ITrigger::Init())

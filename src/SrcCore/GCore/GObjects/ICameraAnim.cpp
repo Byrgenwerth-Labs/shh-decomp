@@ -280,7 +280,7 @@ int IAnimCamManager::GetCameraIndex(const char* fileName) // FUNCTION: SHH 0x104
 
 
 
-int IAnimCamManager::Choose(const TAnimatedCameraPotentialPathSet& pathSet) // FUNCTION: SHH 0x10489f50 // STUB: SHH360 0x824d7130
+int IAnimCamManager::Choose(const TAnimatedCameraPotentialPathSet& pathSet) // FUNCTION: SHH 0x10489f50 // FUNCTION: SHH360 0x824d7130
 {
 	if (!ValidHandle(pathSet.GetAnimCamHandle()))
 	{
@@ -461,12 +461,12 @@ int IAnimCamManager::Choose(const TAnimatedCameraPotentialPathSet& pathSet) // F
 			return 0;
 		}
 	}
-
-
-
+#ifdef _XBOX
+	if (chosenPath < 0)
+		chosenPath = 0;
+#endif
 	return chosenPath;
 }
-
 
 
 

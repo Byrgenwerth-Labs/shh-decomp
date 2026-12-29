@@ -451,11 +451,11 @@ bool IInvestigationPuzzleController::IsThisControllerActive() // FUNCTION: SHH 0
 	return true;
 }
 
-
-bool IInvestigationPuzzleController::ProcessInterrupt() // FUNCTION: SHH 0x10ea17b0 // STUB: SHH360 0x82b7a8d8
+bool IInvestigationPuzzleController::ProcessInterrupt() // FUNCTION: SHH 0x10ea17b0 // FUNCTION: SHH360 0x82b7a8d8
 {
+#ifndef _XBOX
 	bool bPlayerDying = TGO::GetPlayer()->IsDeathInitiated(); // the original reads it and never uses it
-
+#endif
 	if (!m_bTickAlways)
 		SetManagerFlags(managerFlags & ~MANAGERFLAG_UNK8);
 

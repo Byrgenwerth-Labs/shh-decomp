@@ -18,7 +18,7 @@ enum { CHARRUNMODE_CINEMATIC = 3 }; // Named by the TickCinematic assert text; t
 
 static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 #include "ICharacterProfile.h"
-#include "StdTimer.h"
+#include "../GCoreTimers.h"
 #include "CharacterInventory.h"
 #include "TNavMeshOccupier.h"
 #include "../../GHavokPhysics/HavokCollisionSystem.h"
@@ -26,11 +26,11 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 inline TActiveProfilerGuard::TActiveProfilerGuard(ICharacter* pCharacter, EActiveCharacterProfiler type) { m_pCharacter = pCharacter; m_type = type; m_pCharacter->m_profile->Begin(m_type); }
 inline TActiveProfilerGuard::~TActiveProfilerGuard() { m_pCharacter->m_profile->End(m_type); }
 #include "../gameexec.h"
-
-
-
-
-
+#ifdef _XBOX
+#include "StdBitField.h"
+#include "StdMathTrig.h"
+#endif
+#include "GCoreReal.h"
 
 
 
@@ -149,7 +149,7 @@ void ICharacter::TickPhysicsController(float elapsed) // FUNCTION: SHH 0x1057f11
 
 
 
-void ICharacter::TickScript(const TGTickParams& params) // FUNCTION: SHH 0x1057f1b0 // STUB: SHH360 0x82576af8
+void ICharacter::TickScript(const TGTickParams& params) // FUNCTION: SHH 0x1057f1b0 // FUNCTION: SHH360 0x82576af8
 {
 
 
@@ -204,12 +204,12 @@ void ICharacter::TickScript(const TGTickParams& params) // FUNCTION: SHH 0x1057f
 	TTimerManager::PopGroup(TIMERCAT_SCRIPT);
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "PhysicsPreAnimTranslation");
+	GCORE_PUSH_TIMER("PhysicsPreAnimTranslation");
 
 
 	if (m_pPhysicsControl)
 		m_pPhysicsControl->PreAnimTranslation();
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 
 
 
@@ -217,13 +217,13 @@ void ICharacter::TickScript(const TGTickParams& params) // FUNCTION: SHH 0x1057f
 
 	TVector translation(0.0f, 0.0f, 0.0f);
 	TRotation rotation;
-	if (params.elapsed != 0.0) { TTimerManager::PushTimer(__FILE__, __LINE__, "GetAnimTickMovement");
+	if (params.elapsed != 0.0) { GCORE_PUSH_TIMER("GetAnimTickMovement");
 		bool bNoMove = !GetAnimTickMovement(params.elapsed, translation, rotation); // Original quirk (R36): unused return value kept by /Od
 		translation *= Render_GetScale();
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		GCORE_POP_TIMER();
 	}
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "ApplyAnimationDelta");
+	GCORE_PUSH_TIMER("ApplyAnimationDelta");
 
 
 
@@ -231,7 +231,7 @@ void ICharacter::TickScript(const TGTickParams& params) // FUNCTION: SHH 0x1057f
 	if (!m_pMesh->IsAHOActive())
 		ApplyAnimationDelta(translation, rotation.angle, params.elapsed);
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 
 
 	if (pState->IsCurCategory(12) && !m_script->IsTweening(0))
@@ -251,7 +251,7 @@ void ICharacter::TickScript(const TGTickParams& params) // FUNCTION: SHH 0x1057f
 	pScriptData->physical.lastMotion = translation;
 	m_animationTranslationLastApplied += translation;
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "SetupCharMotion");
+	GCORE_PUSH_TIMER("SetupCharMotion");
 
 
 
@@ -267,9 +267,9 @@ void ICharacter::TickScript(const TGTickParams& params) // FUNCTION: SHH 0x1057f
 			TGO::MoveRotatePan(this, rotation.angle);
 	}
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "Special");
+	GCORE_PUSH_TIMER("Special");
 
 
 	if (m_pPhysicsControl && m_pPhysicsControl->RequiresFixedTick())
@@ -277,7 +277,7 @@ void ICharacter::TickScript(const TGTickParams& params) // FUNCTION: SHH 0x1057f
 		TickPhysicsController(params.elapsed);
 	}
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 
 }
 
@@ -384,13 +384,19 @@ bool ICharacter::TickCheckForEarlyExit(const TGTickParams& params) // FUNCTION: 
 
 	return false;
 }
-int ICharacter::CreateGrowingBoundSet(float innerRadius, float outerRadius, float innerHeight, float outerHeight, int numBounds, float YOffset) // FUNCTION: SHH 0x1057fb20 // STUB: SHH360 0x82578f48
+int ICharacter::CreateGrowingBoundSet(float innerRadius, float outerRadius, float innerHeight, float outerHeight, int numBounds, float YOffset) // FUNCTION: SHH 0x1057fb20 // FUNCTION: SHH360 0x82578f48
 {
+#ifdef _XBOX
+	innerRadius = MAbs(innerRadius);
+	outerRadius = MAbs(outerRadius);
+	innerHeight = MAbs(innerHeight);
+	outerHeight = MAbs(outerHeight);
+#else
 	innerRadius = (innerRadius < 0.0) ? -innerRadius : innerRadius;
 	outerRadius = (outerRadius < 0.0) ? -outerRadius : outerRadius;
 	innerHeight = (innerHeight < 0.0) ? -innerHeight : innerHeight;
 	outerHeight = (outerHeight < 0.0) ? -outerHeight : outerHeight;
-
+#endif
 	if (innerRadius > outerRadius)
 	{
 		float tmp = innerRadius;
@@ -406,35 +412,29 @@ int ICharacter::CreateGrowingBoundSet(float innerRadius, float outerRadius, floa
 	if (innerRadius < 0.1f)
 		innerRadius = 1.0f;
 	if (outerRadius < innerRadius + 0.1f)
-		outerRadius = innerRadius + 1.0;
+		outerRadius = innerRadius + GCORE_REAL(1.0);
 	if (innerHeight < 0.1f)
 		innerHeight = 1.0f;
 	if (outerHeight < innerHeight + 0.1f)
-		outerHeight = innerHeight + 1.0;
+		outerHeight = innerHeight + GCORE_REAL(1.0);
 	if (numBounds < 1)
 		numBounds = 1;
-
 	float heightStep = (float)((outerHeight - innerHeight) / (float)numBounds);
 	float radiusStep = (float)((outerRadius - innerRadius) / (float)numBounds);
-
 	TArray<int>& dBounds = m_ddGrowingBound.AddAndGet(TArray<int>());
-
 	for (unsigned int i = 0, num = numBounds; i < num; ++i)
 	{
 		float rad = innerRadius + (i + 1) * radiusStep;
 		TVector BottomEndPoint(0.0f, YOffset + rad, 0.0f);
+#ifdef _XBOX
+		TVector UpperEndPoint(0.0f, YOffset + (innerHeight + heightStep * (i + 1)), 0.0f);
+#else
 		TVector UpperEndPoint(0.0f, (YOffset + innerHeight) + heightStep * (i + 1), 0.0f);
+#endif
 		dBounds.Add(CreateBoundToOffsetCharacterProxyBoundCapsule(true, rad, BottomEndPoint, UpperEndPoint, TVector::ZERO));
 	}
 	return m_ddGrowingBound.Length() - 1;
 }
-
-
-
-
-
-
-
 int ICharacter::CreateGrowingBoundSet(float extraRadius, float extraHeight, int numBounds, float YOffset) // FUNCTION: SHH 0x1057ff70 // FUNCTION: SHH360 0x82579130
 {
 	return CreateGrowingBoundSet(GetPrimaryBoundRadius(), GetPrimaryBoundRadius() + extraRadius,

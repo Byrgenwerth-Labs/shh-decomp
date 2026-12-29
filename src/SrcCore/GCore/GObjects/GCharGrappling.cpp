@@ -177,7 +177,7 @@ void TGrappleManager::FlipAttackerAndDefender() // FUNCTION: SHH 0x106e5c20 // C
 	ASSERT(pGrappleFollow);
 }
 
-void TGrappleManager::Grab(int targetId, bool bKeepAtSameHeights, bool bDontAllowAttakerMovement, bool bSetMinimumY, bool bSetMaximumXZ) // FUNCTION: SHH 0x106e5f10 // STUB: SHH360 0x82672d40
+void TGrappleManager::Grab(int targetId, bool bKeepAtSameHeights, bool bDontAllowAttakerMovement, bool bSetMinimumY, bool bSetMaximumXZ) // FUNCTION: SHH 0x106e5f10 // FUNCTION: SHH360 0x82672d40
 {
 	if (!m_self || !m_self->pScriptData || !m_self->pScriptData->m_pTargetFinder)
 		return;
@@ -187,14 +187,14 @@ void TGrappleManager::Grab(int targetId, bool bKeepAtSameHeights, bool bDontAllo
 		target = rtti_cast<ICharacter>(TGO::GetObject(m_self->DLG.m_lastHitBy, false));
 	if (!target && m_self->m_lastGuyIHit != 0)
 		target = rtti_cast<ICharacter>(TGO::GetObject(m_self->m_lastGuyIHit, false));
+#ifndef _XBOX // The prototype reads the target position before checking for a missing target.
 	if (!target)
 		return;
-
+#endif
 	m_bKeepAtSameHeights = bKeepAtSameHeights;
 	m_bDontAllowAttakerMovement = bDontAllowAttakerMovement;
 	m_bSetMinimumY = bSetMinimumY;
 	m_minimumY = target->Mtx_GetPosition().y;
-
 	if (TGO::Cine_IsCutsceneRunning() && !target)
 	{
 		TArray<ICharacter*> dChar;

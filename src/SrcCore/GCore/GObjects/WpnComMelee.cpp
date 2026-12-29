@@ -75,13 +75,15 @@ TWeaponComponentMelee::~TWeaponComponentMelee() // FUNCTION: SHH 0x10460950 // F
 
 
 
-bool TWeaponComponentMelee::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x104609b0 // STUB: SHH360 0x824ba7d0
+bool TWeaponComponentMelee::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x104609b0 // FUNCTION: SHH360 0x824ba7d0
 {
 	if (actionToFulfill == WEAPON_ACTION_MELEE)
 	{
 		if (GetOwner()->m_currentState != WEAPONSTATE_READY)
 		{
+#ifndef _XBOX
 			Log(TString("Weapon wasn't ready"));
+#endif
 			return false;
 		}
 		m_lastPosition = GetOwner()->Mtx_GetWorld().rl;
@@ -92,8 +94,6 @@ bool TWeaponComponentMelee::BeginAction(const int actionToFulfill, void* actionD
 	}
 	return true;
 }
-
-
 
 
 

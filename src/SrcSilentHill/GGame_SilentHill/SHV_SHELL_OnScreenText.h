@@ -74,8 +74,12 @@ struct TResponseData
 	bool m_bActive;
 	int m_eCommand;
 };
-inline TSubtitleData::TSubtitleData() // FUNCTION: SHH 0x10da7fe0 // STUB: SHH360 0x82acdb70
+inline TSubtitleData::TSubtitleData() // FUNCTION: SHH 0x10da7fe0 // FUNCTION: SHH360 0x82acdb70
+#ifdef _XBOX
+	: elapsedDisplay(0.0f)
+#else
 	: timeToDisplay(0.0f), elapsedDisplay(0.0f), soundHandle(0)
+#endif
 {
 }
 
@@ -108,14 +112,22 @@ inline TSubtitleData::TSubtitleData() // FUNCTION: SHH 0x10da7fe0 // STUB: SHH36
 
 
 
-inline TTextMessageData::TTextMessageData() // FUNCTION: SHH 0x10da8250 // STUB: SHH360 0x82acdbd0
+inline TTextMessageData::TTextMessageData() // FUNCTION: SHH 0x10da8250 // FUNCTION: SHH360 0x82acdbd0
+#ifdef _XBOX
+	: elapsedDisplay(0.0f)
+#else
 	: timeToDisplay(0.0f), elapsedDisplay(0.0f), eLocation(TML_Middle)
+#endif
 {
 }
 
 struct TUIAmmoCountData
 {
-	TUIAmmoCountData() : weaponName(0) {} // FUNCTION: SHH 0x10da85f0 // STUB: SHH360 0x82acdf08
+	TUIAmmoCountData() // FUNCTION: SHH 0x10da85f0 // FUNCTION: SHH360 0x82acdf08
+#ifndef _XBOX
+		: weaponName(0)
+#endif
+	{}
 	const char* weaponName;
 	TIDString screenItemName;
 };

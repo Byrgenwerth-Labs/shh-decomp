@@ -50,7 +50,7 @@ void TAIActionGotoEnemyVisiblePosition::InitAction(TAIDB_ActionRecord* pActionRe
 
 }
 
-bool TAIActionGotoEnemyVisiblePosition::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10e01dc0 // STUB: SHH360 0x82b0f918
+bool TAIActionGotoEnemyVisiblePosition::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10e01dc0 // FUNCTION: SHH360 0x82b0f918
 {
 	if (!Parent::ValidateContextPreconditions(pAI, worldStateGoal, bIsPlanning))
 		return false;
@@ -67,7 +67,11 @@ bool TAIActionGotoEnemyVisiblePosition::ValidateContextPreconditions(TAI* pAI, T
 	TAISensorEnemyVisiblePosition* pSensor = (TAISensorEnemyVisiblePosition*)pAI->GetSensorMgr()->FindSensor(static_cast<EAISensorType>(SENSORTYPE_EnemyVisiblePosition));
 	if (pSensor && pSensor->IsPositionValid())
 	{
+#ifdef _XBOX
+		if (TAITools::CanMoveTo(pAI, pSensor->GetEnemyVisibleFromPosition()))
+#else
 		if (TAITools::CanMoveTo(pAI, pSensor->GetEnemyVisibleFromPosition(), 6.0f))
+#endif
 		{
 			if (pSensor->GetEnemyVisibleFromPosition() != pAI->GetPosition())
 			{
@@ -81,10 +85,6 @@ bool TAIActionGotoEnemyVisiblePosition::ValidateContextPreconditions(TAI* pAI, T
 	}
 
 	return false;
-
-
-
-
 
 
 

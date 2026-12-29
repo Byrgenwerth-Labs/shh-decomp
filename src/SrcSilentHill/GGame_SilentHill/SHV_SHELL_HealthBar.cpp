@@ -67,23 +67,20 @@ void _UI::TUIHealthBarScript::InitInLevel() // FUNCTION: SHH 0x10d8e420 // FUNCT
 	}
 }
 
-void _UI::TUIHealthBarScript::Tick(float elapsed) // FUNCTION: SHH 0x10d8e4b0 // STUB: SHH360 0x82ac54d8
+void _UI::TUIHealthBarScript::Tick(float elapsed) // FUNCTION: SHH 0x10d8e4b0 // FUNCTION: SHH360 0x82ac54d8
 {
 	if (!GetSilentHillScriptInterface()->IsHUDActive())
 		return;
-
 	if (IsActive())
 	{
 		m_activeTimeCountdown -= elapsed;
 		if (m_activeTimeCountdown < 0.0f)
 			Deactivate();
 	}
-
 	ICharacterSilentHill* pCharacter = rtti_cast<ICharacterSilentHill>(TGO::GetPlayer());
 	float currentHealth = pCharacter->Health_Get();
 	float maxHealth = pCharacter->Health_GetMax();
 	float healthChangeRate = elapsed * 30.0f;
-
 	if (m_currentHealth != currentHealth)
 	{
 		if (IHealthChange::m_sbDontTriggerHealthBar)
@@ -95,7 +92,6 @@ void _UI::TUIHealthBarScript::Tick(float elapsed) // FUNCTION: SHH 0x10d8e4b0 //
 		{
 			Activate(10.0f);
 		}
-
 		if (m_currentHealth < currentHealth)
 			m_currentHealth = MMin(m_currentHealth + healthChangeRate, currentHealth);
 		else
@@ -120,7 +116,11 @@ void _UI::TUIHealthBarScript::Tick(float elapsed) // FUNCTION: SHH 0x10d8e4b0 //
 		float adjustedPercent = percent * (maxV - minV);
 
 		m_pHealthBarFill->SetUV(0.0f, 1.0f, maxV - adjustedPercent, maxV);
+#ifdef _XBOX
+		m_pHealthBarFill->SetBaseYCoordinate(360.0 - (bottomWaste * 0.5) + (((maxV - adjustedPercent) * realHeight) * 0.5f));
+#else
 		m_pHealthBarFill->SetBaseYCoordinate(360.0f - (bottomWaste * 0.5f) + (((maxV - adjustedPercent) * realHeight) * 0.5f));
+#endif
 	}
 }
 
@@ -163,12 +163,12 @@ void _UI::TUIHealthBarScript::Deactivate() // FUNCTION: SHH 0x10d8ea90 // FUNCTI
 }
 
 
-
-
-void _UI::TUIHealthBarScript::IncreaseMax() // FUNCTION: SHH 0x10d8eb10 // STUB: SHH360 0x82ac53e0
+void _UI::TUIHealthBarScript::IncreaseMax() // FUNCTION: SHH 0x10d8eb10 // FUNCTION: SHH360 0x82ac53e0
 {
 	m_activeBarIndex = GetMaxHealthIncreasesFound();
+#ifndef _XBOX
 	m_pHealthBarFill = rtti_cast<TUIHeavyTextureScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetScreenItem(m_dHealthBarDataList[m_activeBarIndex].fillName));
+#endif
 
 	TurnOffAllHealthBars();
 	TurnOnActiveHealthBar();

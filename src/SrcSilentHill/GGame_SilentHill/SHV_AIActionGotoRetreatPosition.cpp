@@ -71,7 +71,7 @@ void TAIActionGotoRetreatPosition::InitAction(TAIDB_ActionRecord* pActionRecord)
 
 
 
-bool TAIActionGotoRetreatPosition::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10e02380 // STUB: SHH360 0x82b0fd28
+bool TAIActionGotoRetreatPosition::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10e02380 // FUNCTION: SHH360 0x82b0fd28
 {
 	if (!Parent::ValidateContextPreconditions(pAI, worldStateGoal, bIsPlanning))
 		return false;
@@ -79,16 +79,16 @@ bool TAIActionGotoRetreatPosition::ValidateContextPreconditions(TAI* pAI, TAIWor
 	TAIBrainSHV* pBrain = (TAIBrainSHV*)pAI->GetBrain();
 	if (pBrain->Get_IsRetreatPositionValid())
 	{
+#ifdef _XBOX
+		if (!TAITools::CanMoveTo(pAI, pBrain->Get_RetreatPosition()))
+#else
 		if (!TAITools::CanMoveTo(pAI, pBrain->Get_RetreatPosition(), 6.0f))
+#endif
 			return false;
 		if (TAIMgr::GetPathFinder()->HasSafePath(pAI, pBrain->Get_RetreatPosition()))
 			return true;
 	}
 	return false;
-
-
-
-
 
 
 

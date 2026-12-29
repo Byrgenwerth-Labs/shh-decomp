@@ -10,11 +10,11 @@
 
 
 
-
-
-
-
-
+#ifdef _XBOX
+static const int LOADING_SCREEN_POOL_SIZE = 630 * 1024;
+#else
+static const int LOADING_SCREEN_POOL_SIZE = 768 * 1024;
+#endif
 _UI::TUILoadingScreenScript::TUILoadingScreenScript(TUIScriptInterface* pMasterScript) // FUNCTION: SHH 0x10d960f0 // FUNCTION: SHH360 0x82aca040
 	: TUIScript(pMasterScript), m_pLoadingScreenPool(0), m_bTitleScreenActive(false)
 {
@@ -29,11 +29,11 @@ _UI::TUILoadingScreenScript::~TUILoadingScreenScript() // FUNCTION: SHH 0x10d961
 	}
 }
 
-void _UI::TUILoadingScreenScript::Init() // FUNCTION: SHH 0x10d96260 // STUB: SHH360 0x82ac93e0
+void _UI::TUILoadingScreenScript::Init() // FUNCTION: SHH 0x10d96260 // FUNCTION: SHH360 0x82ac93e0
 {
 	if (!m_pLoadingScreenPool)
 	{
-		m_pLoadingScreenPool = new TTrivialMemoryPool(0, 768 * 1024, 0, PoolUse_LevelStreaming);
+		m_pLoadingScreenPool = new TTrivialMemoryPool(0, LOADING_SCREEN_POOL_SIZE, 0, PoolUse_LevelStreaming);
 		m_pLoadingScreenPool->Init();
 	}
 }
@@ -248,7 +248,7 @@ void _UI::TUILoadingScreenScript::CleanupMemoryPool() // FUNCTION: SHH 0x10d973e
 	}
 }
 
-void _UI::TUILoadingScreenScript::LockAllTipsIntoMemoryPool() // FUNCTION: SHH 0x10d97680 // STUB: SHH360 0x82ac9848
+void _UI::TUILoadingScreenScript::LockAllTipsIntoMemoryPool() // FUNCTION: SHH 0x10d97680 // FUNCTION: SHH360 0x82ac9848
 {
 	for (int i = 0; i < m_dPossibleTipList.Length(); ++i)
 	{
@@ -258,18 +258,18 @@ void _UI::TUILoadingScreenScript::LockAllTipsIntoMemoryPool() // FUNCTION: SHH 0
 		{
 			TArray<TUIController*> dChildren;
 			pController->GetChildren(dChildren, false);
-
 			for (int j = 0; j < dChildren.Length(); ++j)
 			{
 				TUIControllerTextureSwitcher* pTextureSwitcher = rtti_cast<TUIControllerTextureSwitcher>(dChildren[j]);
-
 				if (pTextureSwitcher)
 				{
 					TTrivialMemoryPool::PushMemoryPool(m_pLoadingScreenPool);
 					TResource<TRndTexture> pResource = IStandard->base.pIF->pRes->GetResource(pTextureSwitcher->GetNewTextureFilename(), RESOURCETYPE_TEXTURE);
 					IStandard->base.pIF->Res()->Lock(pResource.m_pResBase, 0);
+#ifndef _XBOX // The PC build locks each tip three times.
 					IStandard->base.pIF->Res()->Lock(pResource.m_pResBase, 0);
 					IStandard->base.pIF->Res()->Lock(pResource.m_pResBase, 0);
+#endif
 					TTrivialMemoryPool::PopMemoryPool();
 				}
 			}
@@ -352,7 +352,7 @@ void _UI::TUILoadingScreenScript::InitializeTips() // FUNCTION: SHH 0x10d97dd0 /
 	LockAllTipsIntoMemoryPool();
 }
 
-bool _UI::TUILoadingScreenScript::Call(TIDString scriptMessage) // FUNCTION: SHH 0x10d97f00 // STUB: SHH360 0x82acaac8
+bool _UI::TUILoadingScreenScript::Call(TIDString scriptMessage) // FUNCTION: SHH 0x10d97f00 // FUNCTION: SHH360 0x82acaac8
 {
 	if (scriptMessage == TIDStringLiteral("ShouldUseTitleScreen"))
 	{
@@ -373,20 +373,20 @@ bool _UI::TUILoadingScreenScript::Call(TIDString scriptMessage) // FUNCTION: SHH
 		m_bTitleScreenActive = false;
 		return true;
 	}
+#ifndef _XBOX
 	else if (scriptMessage == TIDStringLiteral("CleanupTips"))
 	{
 		CleanupMemoryPool();
 		return true;
 	}
+#endif
 	else if (scriptMessage == TIDStringLiteral("InitializeTips"))
 	{
 		InitializeTips();
 		return true;
 	}
-
 	TIDString nextTip;
 	GetNextTip(nextTip);
-
 	if (!nextTip.IsEmpty())
 	{
 		while (m_lastTip == nextTip || (m_dPossibleTipList.Length() > 2 && m_lastTip2 == nextTip))

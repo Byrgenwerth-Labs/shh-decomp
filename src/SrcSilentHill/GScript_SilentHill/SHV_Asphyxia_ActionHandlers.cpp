@@ -2,23 +2,31 @@
 #include "SHV_AsphyxiaCharacter.h"
 #include "../../SrcCore/GCore/AIBrain.h"
 
-void char_script_Asphyxia::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10a798b0 // STUB: SHH360 0x82da2ec0
+void char_script_Asphyxia::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10a798b0 // FUNCTION: SHH360 0x82da2ec0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Asphyxia);
 	switch (action)
 	{
 	case ACTIONTYPE_INVALID:
+#ifndef _XBOX
 		switch (event)
 		{
 		}
+#endif
 		break;
 	case ACTIONTYPE_ApproachEnemy:
 		switch (event)
 		{
+#ifndef _XBOX
 		break;
 		break;
+#endif
 		case SE_ActionTick:
+#ifdef _XBOX
+			if (!c.IsSqCat(_sqcat_stunned, -1) && !c.IsCurSequence(c.GetSeqPtr(sq_idx_Asph_R2_Tail)))
+#else
 			if (!c.IsSqCat(_sqcat_stunned, -1) && !c.IsCurSequence(c.GetSeqPtr(sq_idx_Asph_R2_Tail)) && !c.IsCurSequence(c.GetSeqPtr(sq_idx_Asph_Stunned_Loop)))
+#endif
 			{
 				TVector vFacing;
 				c.AI_GetFacingToTarget(vFacing);
@@ -42,7 +50,9 @@ void char_script_Asphyxia::HandleAction(EAIActionType action, EAIScriptEvent eve
 	case ACTIONTYPE_FaceTarget:
 		switch (event)
 		{
+#ifndef _XBOX
 		break;
+#endif
 		case SE_ActionTick:
 		{
 			TVector vFacing;
@@ -62,7 +72,9 @@ void char_script_Asphyxia::HandleAction(EAIActionType action, EAIScriptEvent eve
 	case ACTIONTYPE_AttackMelee:
 		switch (event)
 		{
+#ifndef _XBOX
 		break;
+#endif
 		case SE_ActionTick:
 			if (!c.IsSqCat(_sqcat_attack, -1) && !c.IsSqCat(_sqcat_fullycommitted, -1))
 			{

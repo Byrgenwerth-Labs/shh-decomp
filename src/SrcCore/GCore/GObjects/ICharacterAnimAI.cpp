@@ -312,32 +312,38 @@ void ICharacter::AnimateHead(float elapsed) // FUNCTION: SHH 0x1055e0a0 // FUNCT
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-const char* ICharacter::GetExpressionNameFromAnimationCategory() // FUNCTION: SHH 0x1055e2c0 // STUB: SHH360 0x82562f50
+const char* ICharacter::GetExpressionNameFromAnimationCategory() // FUNCTION: SHH 0x1055e2c0 // FUNCTION: SHH360 0x82562f50
 {
 	bool bStartAnim = m_script->Sequence_GetTick(0) < 4;
 
 	if (pState->pLocals->isStunned)
 		return "EXP_DEAD";
+#ifdef _XBOX
+	if (bStartAnim)
+	{
+		TBitField<96> pain;
+		pain.Set(_sqcat_reaction, _sqcat_knockdown);
+		pain.Set(_sqcat_knockedfacedown, _sqcat_wallsplat);
+		if (m_script->CurSequence_IsCategories(pain, -1))
+			return "EXP_PAIN";
+	}
+
+	TBitField<96> anger;
+	anger.Set(_sqcat_attack, _sqcat_grab);
+	if (m_script->CurSequence_IsCategories(anger, -1))
+		return "EXP_ANGER";
+	if (m_script->CurSequence_IsCategories(TBitField<96>(_sqcat_grabreact), -1))
+		return "EXP_ANGER";
+	if (m_script->CurSequence_IsCategories(TBitField<96>(_sqcat_falling), -1))
+		return "EXP_SURPRISE";
+
+	TBitField<96> determined;
+	determined.Set(_sqcat_block, _sqcat_stalk);
+	determined.Set(_sqcat_suspended, _sqcat_interaction);
+	determined.Set(_sqcat_inair);
+	if (m_script->CurSequence_IsCategories(determined, -1))
+		return "EXP_DETERMINED";
+#else
 	else if (bStartAnim && m_script->CurSequence_IsCategories(TBitField<96>(2, 14, 17, 18), -1))
 		return "EXP_PAIN";
 	else if (m_script->CurSequence_IsCategories(TBitField<96>(7, 15), -1))
@@ -348,11 +354,7 @@ const char* ICharacter::GetExpressionNameFromAnimationCategory() // FUNCTION: SH
 		return "EXP_SURPRISE";
 	else if (m_script->CurSequence_IsCategories(TBitField<96>(4, 6, 10, 13, 9), -1))
 		return "EXP_DETERMINED";
-
-
-
-
-
+#endif
 
 	return 0;
 }

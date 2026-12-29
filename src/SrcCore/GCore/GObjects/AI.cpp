@@ -1312,18 +1312,18 @@ void TAI::ModifyAccuracy(float& accuracy) // FUNCTION: SHH 0x105d3240 // FUNCTIO
 	accuracy *= m_pCharacter->GetAI()->GetAttributes()->Get_Accuracy();
 }
 
-void TAI::Event_UnGhost() // FUNCTION: SHH 0x105d3c30 // STUB: SHH360 0x825aff58
+void TAI::Event_UnGhost() // FUNCTION: SHH 0x105d3c30 // FUNCTION: SHH360 0x825aff58
 {
+#ifdef _XBOX
+	if (!m_bRegistered)
+#else
 	if (!m_bRegistered && !TAITools::CharacterIsDead(m_pCharacter))
+#endif
 	{
 		TAIMgr::RegisterAI(this);
 		m_bRegistered = true;
 	}
 }
-
-
-
-
 
 ICharacter* TAI::Enemy() const // FUNCTION: SHH 0x105d49a0 // FUNCTION: SHH360 0x825b00a0
 {
