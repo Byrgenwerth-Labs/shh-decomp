@@ -169,7 +169,7 @@ public:
 	void SetSaturationZone(float value) { m_fSaturationZone = value; }
 };
 
-inline void TInputData::ClearController() // FUNCTION: SHH 0x10f450b0
+inline void TInputData::ClearController() // FUNCTION: SHH 0x10f450b0 // STUB: SHH360 0x829da7b8
 {
 	MemSet(this, 0, sizeof(*this));
 	CONTROLLER.m_rJoyLX = 127;
@@ -180,7 +180,7 @@ inline void TInputData::ClearController() // FUNCTION: SHH 0x10f450b0
 	CONTROLLER.m_rJoyRZ = 127;
 }
 
-inline bool TInputDevice::IsEnabled() // FUNCTION: SHH 0x10f45110
+inline bool TInputDevice::IsEnabled() // FUNCTION: SHH 0x10f45110 // FUNCTION: SHH360 0x829dc1b0
 {
 	return m_lpInput != 0;
 }
@@ -328,7 +328,7 @@ inline bool TInputData::IsMouseButtonDown(int index) const
 
 
 
-inline unsigned char TInputData::MapFloat(float f) // FUNCTION: SHH 0x10f47cc0
+inline unsigned char TInputData::MapFloat(float f) // FUNCTION: SHH 0x10f47cc0 // STUB: SHH360 0x829dc8d8
 {
 	ASSERTMSG(f >= -1.0f && f <= 1.0f, TString("Joystick mapping (%.3f) out of range!\n", f));
 
@@ -406,7 +406,7 @@ inline int TIF_Input::DebugKeyState(unsigned int key)
 	return 0;
 }
 
-inline void TInputData::SetKeyState(const unsigned char keyID, const bool onOff) // FUNCTION: SHH 0x10f4c3b0
+inline void TInputData::SetKeyState(const unsigned char keyID, const bool onOff) // FUNCTION: SHH 0x10f4c3b0 // STUB: SHH360 0x829de710
 {
 	unsigned short byteIndex = keyID >> 3;
 	unsigned short bitIndex = keyID & 7;

@@ -38,21 +38,21 @@ static unsigned int crc32_table[256] = {
 	0xbdbdf21cU, 0xcabac28aU, 0x53b39330U, 0x24b4a3a6U, 0xbad03605U, 0xcdd70693U, 0x54de5729U, 0x23d967bfU,
 	0xb3667a2eU, 0xc4614ab8U, 0x5d681b02U, 0x2a6f2b94U, 0xb40bbe37U, 0xc30c8ea1U, 0x5a05df1bU, 0x2d02ef8dU,
 };
-unsigned int strcrc32(const char* s) // FUNCTION: SHH 0x10cb4cd0
+unsigned int strcrc32(const char* s) // FUNCTION: SHH 0x10cb4cd0 // FUNCTION: SHH360 0x82c4d630
 {
 	unsigned int crc = 0;
 	while (*s) { crc = crc32_table[(*s ^ crc) & 0xff] ^ (crc >> 8); ++s; }
 	return crc;
 }
 
-unsigned int stricrc32(const char* s) // FUNCTION: SHH 0x10cb4d20
+unsigned int stricrc32(const char* s) // FUNCTION: SHH 0x10cb4d20 // FUNCTION: SHH360 0x82c4d680
 {
 	unsigned int crc = 0;
 	while (*s) { crc = crc32_table[((*s & ~ASCII_CASE_BIT) ^ crc) & 0xff] ^ (crc >> 8); ++s; }
 	return crc;
 }
 
-unsigned int memcrc32(const void* p, unsigned int l) // FUNCTION: SHH 0x10cb4d70
+unsigned int memcrc32(const void* p, unsigned int l) // FUNCTION: SHH 0x10cb4d70 // FUNCTION: SHH360 0x82c4d6d0
 {
 	const unsigned char* b = p;
 	unsigned int crc32 = 0;
@@ -60,7 +60,7 @@ unsigned int memcrc32(const void* p, unsigned int l) // FUNCTION: SHH 0x10cb4d70
 	return crc32;
 }
 
-unsigned int memicrc32(const void* p, unsigned int l) // FUNCTION: SHH 0x10cb4dd0
+unsigned int memicrc32(const void* p, unsigned int l) // FUNCTION: SHH 0x10cb4dd0 // FUNCTION: SHH360 0x82c4d718
 {
 	const unsigned char* b = p;
 	unsigned int crc32 = 0;
@@ -227,7 +227,7 @@ const unsigned __int64 crc64_table[256] =
 
 
 
-unsigned __int64 strcrc64(const char* s) // FUNCTION: SHH 0x10cb4e30
+unsigned __int64 strcrc64(const char* s) // FUNCTION: SHH 0x10cb4e30 // FUNCTION: SHH360 0x82c4d760
 {
 	unsigned __int64 crc = 0;
 	while (*s) { crc = crc64_table[((unsigned int)(crc >> 56) ^ *s) & 0xff] ^ (crc << 8); ++s; }
@@ -235,14 +235,14 @@ unsigned __int64 strcrc64(const char* s) // FUNCTION: SHH 0x10cb4e30
 }
 
 
-unsigned __int64 stricrc64(const char* s) // FUNCTION: SHH 0x10cb4eb0
+unsigned __int64 stricrc64(const char* s) // FUNCTION: SHH 0x10cb4eb0 // FUNCTION: SHH360 0x82c4d7b8
 {
 	unsigned __int64 crc = 0;
 	while (*s) { crc = crc64_table[((unsigned int)(crc >> 56) ^ (*s & ~ASCII_CASE_BIT)) & 0xff] ^ (crc << 8); ++s; }
 	return crc;
 }
 
-unsigned __int64 memcrc64(const void* p, unsigned int l) // FUNCTION: SHH 0x10cb4f30
+unsigned __int64 memcrc64(const void* p, unsigned int l) // FUNCTION: SHH 0x10cb4f30 // FUNCTION: SHH360 0x82c4d810
 {
 	const unsigned char* s = p;
 	unsigned __int64 crc = 0;
@@ -250,7 +250,7 @@ unsigned __int64 memcrc64(const void* p, unsigned int l) // FUNCTION: SHH 0x10cb
 	return crc;
 }
 
-unsigned __int64 memicrc64(const void* p, unsigned int l) // FUNCTION: SHH 0x10cb4fb0
+unsigned __int64 memicrc64(const void* p, unsigned int l) // FUNCTION: SHH 0x10cb4fb0 // FUNCTION: SHH360 0x82c4d860
 {
 	const unsigned char* s = p;
 	unsigned __int64 crc = 0;

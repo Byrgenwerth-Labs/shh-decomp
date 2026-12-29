@@ -8,15 +8,15 @@
 #include "IObject.h"
 #include "StdColor.h"
 
-TCamComAnchor::TCamComAnchor() : m_Offset(0.0f, 0.0f, 0.0f), m_bRotateWithCharacter(true) // FUNCTION: SHH 0x10cfb180
+TCamComAnchor::TCamComAnchor() : m_Offset(0.0f, 0.0f, 0.0f), m_bRotateWithCharacter(true) // FUNCTION: SHH 0x10cfb180 // FUNCTION: SHH360 0x82a58c70
 {
 }
 
-TCamComAnchor::~TCamComAnchor() // FUNCTION: SHH 0x10cfb1e0
+TCamComAnchor::~TCamComAnchor() // FUNCTION: SHH 0x10cfb1e0 // FUNCTION: SHH360 0x82a58af0
 {
 }
 
-void TCamComAnchor::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10cfb200
+void TCamComAnchor::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10cfb200 // FUNCTION: SHH360 0x82a59060
 {
 	f.XML_Element("Offset", m_Offset, 0, "id");
 	f.XML_Attr("RotateWithCharacter", m_bRotateWithCharacter);
@@ -24,7 +24,7 @@ void TCamComAnchor::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1
 }
 
 
-void TCamComAnchor::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10cfb240
+void TCamComAnchor::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10cfb240 // STUB: SHH360 0x82a58d28
 {
 	IObject* pPlayer = TGO::GetPlayer(); // Local name reconstructed from its use.
 	TMatrix4 world = pPlayer->Mtx_GetWorld();
@@ -42,7 +42,7 @@ void TCamComAnchor::ModifyCameraData(TCamData& modified, TControlInput& input, b
 	}
 }
 
-void TCamComAnchor::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10cfb2f0
+void TCamComAnchor::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10cfb2f0 // FUNCTION: SHH360 0x82a58e58
 {
 	dStrings.Add(TColorString(g_colorCyan, "    << ANCHOR >>"));
 
@@ -101,6 +101,6 @@ void TCamComAnchor::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION:
 
 
 
-// FUNCTION: SHH 0x10cfbaf0 ??_ETCamComAnchor@@UAEPAXI@Z // Body requires reconstruction. 
+// FUNCTION: SHH 0x10cfbaf0 ??_ETCamComAnchor@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a58cc8
 
 // FUNCTION: SHH 0x10cfb6e0 static ValidateName

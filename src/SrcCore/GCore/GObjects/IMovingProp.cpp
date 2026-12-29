@@ -73,7 +73,7 @@ static const char* s_actionFlagNames[] =
 
 
 
-INSTANCE_IMPLEMENT(IMovingProp, IMesh) // FUNCTION: SHH 0x10429a30 // FUNCTION: SHH 0x10429a40 // FUNCTION: SHH 0x10429a50 // FUNCTION: SHH 0x10429a60 // FUNCTION: SHH 0x10429a70
+INSTANCE_IMPLEMENT(IMovingProp, IMesh) // FUNCTION: SHH 0x10429a30 // FUNCTION: SHH 0x10429a40 // FUNCTION: SHH 0x10429a50 // FUNCTION: SHH 0x10429a60 // FUNCTION: SHH 0x10429a70 // FUNCTION: SHH360 0x82494e10 // FUNCTION: SHH360 0x82494e20 // FUNCTION: SHH360 0x82494e30 // FUNCTION: SHH360 0x82494e38 // STUB: SHH360 0x82494e48
 
 
 
@@ -81,7 +81,7 @@ INSTANCE_IMPLEMENT(IMovingProp, IMesh) // FUNCTION: SHH 0x10429a30 // FUNCTION: 
 
 
 
-IMovingProp::IMovingProp() // FUNCTION: SHH 0x10429ab0
+IMovingProp::IMovingProp() // FUNCTION: SHH 0x10429ab0 // FUNCTION: SHH360 0x82494e78
 	: m_bInitiallyLooping(false), m_bLoopsBackAndForth(false), m_bSplineOverridesToggleDirection(true), m_nTriggerAction(7), m_nUnTriggerAction(8), m_bLooping(false)
 {
 	managerFlags |= 0x40000;
@@ -115,12 +115,12 @@ IMovingProp::IMovingProp() // FUNCTION: SHH 0x10429ab0
 
 }
 
-IMovingProp::~IMovingProp() // FUNCTION: SHH 0x10429c50
+IMovingProp::~IMovingProp() // FUNCTION: SHH 0x10429c50 // FUNCTION: SHH360 0x82494f60
 {
 
 }
 
-bool IMovingProp::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10429cd0
+bool IMovingProp::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10429cd0 // FUNCTION: SHH360 0x82495708
 {
 	IObject::SerializePersistentData(aArchive);
 
@@ -141,7 +141,7 @@ bool IMovingProp::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0
 	return aArchive.errorMessage == 0;
 }
 
-bool IMovingProp::Init() // FUNCTION: SHH 0x10429dd0
+bool IMovingProp::Init() // FUNCTION: SHH 0x10429dd0 // FUNCTION: SHH360 0x82495928
 {
 	bool bSuccess = false;
 	Mem_PushCategory("MovingProp", TMemoryGroup(0));
@@ -211,13 +211,13 @@ bool IMovingProp::Init() // FUNCTION: SHH 0x10429dd0
 
 }
 
-void IMovingProp::InitBounds() // FUNCTION: SHH 0x1042a290
+void IMovingProp::InitBounds() // FUNCTION: SHH 0x1042a290 // FUNCTION: SHH360 0x82494fb8
 {
 	IMesh::InitBounds();
 }
 
 
-void IMovingProp::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1042a2b0
+void IMovingProp::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1042a2b0 // FUNCTION: SHH360 0x82495c50
 {
 	IMesh::Tick(params);
 	if (!m_pCinematics)
@@ -294,7 +294,7 @@ void IMovingProp::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1042a2b0
 
 }
 
-void IMovingProp::Prop_Serialize() // FUNCTION: SHH 0x1042a730
+void IMovingProp::Prop_Serialize() // FUNCTION: SHH 0x1042a730 // FUNCTION: SHH360 0x82496358
 {
 	IMesh::Prop_Serialize();
 
@@ -331,16 +331,16 @@ void IMovingProp::Prop_Serialize() // FUNCTION: SHH 0x1042a730
 
 }
 
-void IMovingProp::Trigger() // FUNCTION: SHH 0x1042aa90
+void IMovingProp::Trigger() // FUNCTION: SHH 0x1042aa90 // FUNCTION: SHH360 0x82495888
 {
 	DoAction(m_nTriggerAction);
 }
-void IMovingProp::UnTrigger() // FUNCTION: SHH 0x1042aab0
+void IMovingProp::UnTrigger() // FUNCTION: SHH 0x1042aab0 // FUNCTION: SHH360 0x82495890
 {
 	DoAction(m_nUnTriggerAction);
 }
 
-void IMovingProp::Event_CineStart(IStreamedCinematicManager* cine) // FUNCTION: SHH 0x1042aad0
+void IMovingProp::Event_CineStart(IStreamedCinematicManager* cine) // FUNCTION: SHH 0x1042aad0 // FUNCTION: SHH360 0x82494fc0
 {
 	IMesh::Event_CineStart(cine);
 	if (mMovingSoundStart.IsValid())
@@ -349,14 +349,14 @@ void IMovingProp::Event_CineStart(IStreamedCinematicManager* cine) // FUNCTION: 
 		mMovingSoundLoop.Play();
 }
 
-void IMovingProp::Event_CineEnd() // FUNCTION: SHH 0x1042ab30
+void IMovingProp::Event_CineEnd() // FUNCTION: SHH 0x1042ab30 // FUNCTION: SHH360 0x82495038
 {
 	IMesh::Event_CineEnd();
 	if (mMovingSoundEnd.IsValid())
 		mMovingSoundEnd.Play();
 }
 
-void IMovingProp::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x1042ab70
+void IMovingProp::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x1042ab70 // FUNCTION: SHH360 0x82495f68
 {
 	ICharacter* c = rtti_cast<ICharacter>(params.m_pTouched);
 	if (c)
@@ -379,12 +379,12 @@ void IMovingProp::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump&
 
 }
 
-void IMovingProp::Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigidBodies) // FUNCTION: SHH 0x1042acc0
+void IMovingProp::Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigidBodies) // FUNCTION: SHH 0x1042acc0 // FUNCTION: SHH360 0x82495088
 {
 	IMesh::Mtx_SetWorld(input, bUpdateRigidBodies);
 }
 
-void IMovingProp::GenerateBound(TMeshBoundInfo::TBox& bound, TGMMesh* mesh) // FUNCTION: SHH 0x1042ace0
+void IMovingProp::GenerateBound(TMeshBoundInfo::TBox& bound, TGMMesh* mesh) // FUNCTION: SHH 0x1042ace0 // STUB: SHH360 0x824960b0
 {
 	TBoundBox boundBox;
 	mesh->m_pModel->GetLocalBoundBox(mesh->m_baseMesh, boundBox);
@@ -393,7 +393,7 @@ void IMovingProp::GenerateBound(TMeshBoundInfo::TBox& bound, TGMMesh* mesh) // F
 	bound.m_transform.Identity();
 }
 
-void IMovingProp::DoAction(unsigned int nAction) // FUNCTION: SHH 0x1042aee0
+void IMovingProp::DoAction(unsigned int nAction) // FUNCTION: SHH 0x1042aee0 // FUNCTION: SHH360 0x82495090
 {
 	if (!m_pCinematics)
 		return;
@@ -468,13 +468,13 @@ void IMovingProp::DoAction(unsigned int nAction) // FUNCTION: SHH 0x1042aee0
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1042ba20 ??_EIMovingProp@@UAEPAXI@Z
-// FUNCTION: SHH 0x1042be70 ??_G?$TScriptDefTemplate@UIMovingProp@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1042bb20 ?CreateInstance@?$TScriptDefTemplate@UIMovingProp@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x1042ba20 ??_EIMovingProp@@UAEPAXI@Z // FUNCTION: SHH360 0x82495690
+// FUNCTION: SHH 0x1042be70 ??_G?$TScriptDefTemplate@UIMovingProp@@@@UAEPAXI@Z // STUB: SHH360 0x82495500
+// FUNCTION: SHH 0x1042bb20 ?CreateInstance@?$TScriptDefTemplate@UIMovingProp@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82495330
 template IInstance* TScriptDefTemplate<IMovingProp>::CreateInstance();
-// FUNCTION: SHH 0x1042bca0 ?GetTypeInfo@?$TScriptDefTemplate@UIMovingProp@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x1042bca0 ?GetTypeInfo@?$TScriptDefTemplate@UIMovingProp@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82495898
 template TTypeInfoPrim TScriptDefTemplate<IMovingProp>::GetTypeInfo();
-// FUNCTION: SHH 0x1042bcd0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIMovingProp@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x1042bcd0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIMovingProp@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82495408
 template IInstance* TScriptDefTemplate<IMovingProp>::CreateDefaultInstance();
-// FUNCTION: SHH 0x1042b9a0 ?SlayEd_CanBeStreamed@IMovingProp@@UAE_NXZ
-// FUNCTION: SHH 0x1042ba60 ??$Prop_AddInstPtr@UISectorInfo@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UISectorInfo@@@@G@Z
+// FUNCTION: SHH 0x1042b9a0 ?SlayEd_CanBeStreamed@IMovingProp@@UAE_NXZ // STUB: SHH360 0x824958d0
+// FUNCTION: SHH 0x1042ba60 ??$Prop_AddInstPtr@UISectorInfo@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UISectorInfo@@@@G@Z // FUNCTION: SHH360 0x824962b0

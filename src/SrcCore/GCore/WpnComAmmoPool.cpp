@@ -30,18 +30,18 @@
 
 
 
-TWeaponComponentAmmoPool::TWeaponComponentAmmoPool() : m_ammoPoolID(-1), m_playerOnlyPool(true) // FUNCTION: SHH 0x104595f0
+TWeaponComponentAmmoPool::TWeaponComponentAmmoPool() : m_ammoPoolID(-1), m_playerOnlyPool(true) // FUNCTION: SHH 0x104595f0 // FUNCTION: SHH360 0x824b58c0
 {
 }
 
-TWeaponComponentAmmoPool::~TWeaponComponentAmmoPool() // FUNCTION: SHH 0x10459620
+TWeaponComponentAmmoPool::~TWeaponComponentAmmoPool() // FUNCTION: SHH 0x10459620 // FUNCTION: SHH360 0x824b5940
 {
 }
 
 
 
 
-bool TWeaponComponentAmmoPool::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10459640
+bool TWeaponComponentAmmoPool::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10459640 // STUB: SHH360 0x824b5950
 {
 	switch (actionToFulfill)
 	{
@@ -236,7 +236,7 @@ bool TWeaponComponentAmmoPool::BeginAction(const int actionToFulfill, void* acti
 
 
 
-bool TWeaponComponentAmmoPool::EndAction(const int actionToFinish) // FUNCTION: SHH 0x10459fe0
+bool TWeaponComponentAmmoPool::EndAction(const int actionToFinish) // FUNCTION: SHH 0x10459fe0 // FUNCTION: SHH360 0x824b5e28
 {
 	return TWeaponComponentAmmo::EndAction(actionToFinish);
 }
@@ -251,7 +251,7 @@ bool TWeaponComponentAmmoPool::EndAction(const int actionToFinish) // FUNCTION: 
 
 
 
-void TWeaponComponentAmmoPool::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x1045a000
+void TWeaponComponentAmmoPool::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x1045a000 // STUB: SHH360 0x824b61e8
 {
 	if (!params.m_pTouched || GetOwner()->GetOwnerID() != 0)
 		return;
@@ -311,7 +311,7 @@ void TWeaponComponentAmmoPool::Event_Bump(const TEventParams_Bump& params, TEven
 }
 
 
-bool TWeaponComponentAmmoPool::HasActionAvailable(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x1045a280
+bool TWeaponComponentAmmoPool::HasActionAvailable(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x1045a280 // FUNCTION: SHH360 0x824b5e30
 {
 	if (actionToFulfill == WEAPON_ACTION_RELOAD)
 		return true;
@@ -320,7 +320,7 @@ bool TWeaponComponentAmmoPool::HasActionAvailable(const int actionToFulfill, voi
 }
 
 
-bool TWeaponComponentAmmoPool::Init(IWeapon* owner) // FUNCTION: SHH 0x1045a2a0
+bool TWeaponComponentAmmoPool::Init(IWeapon* owner) // FUNCTION: SHH 0x1045a2a0 // FUNCTION: SHH360 0x824b5e40
 {
 	TWeaponComponentAmmo::Init(owner);
 	return true;
@@ -328,11 +328,11 @@ bool TWeaponComponentAmmoPool::Init(IWeapon* owner) // FUNCTION: SHH 0x1045a2a0
 
 }
 
-void TWeaponComponentAmmoPool::InitInLevel() // FUNCTION: SHH 0x1045a2c0
+void TWeaponComponentAmmoPool::InitInLevel() // FUNCTION: SHH 0x1045a2c0 // FUNCTION: SHH360 0x824b5e68
 {
 }
 
-bool TWeaponComponentAmmoPool::Question(eWeaponQuestions questionAsked, void* questionData) // FUNCTION: SHH 0x1045a2d0
+bool TWeaponComponentAmmoPool::Question(eWeaponQuestions questionAsked, void* questionData) // FUNCTION: SHH 0x1045a2d0 // STUB: SHH360 0x824b5e70
 {
 	switch (questionAsked)
 	{
@@ -393,18 +393,18 @@ bool TWeaponComponentAmmoPool::Question(eWeaponQuestions questionAsked, void* qu
 
 }
 
-bool TWeaponComponentAmmoPool::ReInitialize() // FUNCTION: SHH 0x1045a510
+bool TWeaponComponentAmmoPool::ReInitialize() // FUNCTION: SHH 0x1045a510 // FUNCTION: SHH360 0x824b6028
 {
 	return true;
 }
 
-bool TWeaponComponentAmmoPool::SerializeSaveGame(TArchive& archive) // FUNCTION: SHH 0x1045a520
+bool TWeaponComponentAmmoPool::SerializeSaveGame(TArchive& archive) // FUNCTION: SHH 0x1045a520 // FUNCTION: SHH360 0x824b6030
 {
 	return true;
 
 }
 
-void TWeaponComponentAmmoPool::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1045a530
+void TWeaponComponentAmmoPool::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1045a530 // FUNCTION: SHH360 0x824b6038
 {
 	TWeaponComponentAmmo::Tick(params);
 }
@@ -414,17 +414,17 @@ void TWeaponComponentAmmoPool::Tick(const TGTickParams& params) // FUNCTION: SHH
 
 
 
-void TWeaponComponentAmmoPool::WeaponStateEntering(const eWeaponStates) // FUNCTION: SHH 0x1045a550
+void TWeaponComponentAmmoPool::WeaponStateEntering(const eWeaponStates) // FUNCTION: SHH 0x1045a550 // FUNCTION: SHH360 0x824b6040
 {
 }
 
 
-void TWeaponComponentAmmoPool::WeaponStateExiting() // FUNCTION: SHH 0x1045a560
+void TWeaponComponentAmmoPool::WeaponStateExiting() // FUNCTION: SHH 0x1045a560 // FUNCTION: SHH360 0x824b6048
 {
 }
 
 
-void TWeaponComponentAmmoPool::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1045a570
+void TWeaponComponentAmmoPool::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1045a570 // FUNCTION: SHH360 0x824b63f0
 {
 	TWeaponComponentAmmo::XML_Serialize(f);
 	f.XML_Attr("AmmoPoolID", m_ammoPoolID);
@@ -434,9 +434,9 @@ void TWeaponComponentAmmoPool::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTI
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1045ac40 ??_ETWeaponComponentAmmoPool@@UAEPAXI@Z
-// FUNCTION: SHH 0x1045ab20 ?XML_GetInstName@TWeaponComponentAmmoPool@@UBEPBDXZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x1045ab40 ?GetTypeInfo@TWeaponComponentAmmoPool@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x1045ab70 ?IsTypeOf@TWeaponComponentAmmoPool@@UBE_NUTTypeInfoPrim@@@Z // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x1045abf0 ?GetParentTypeInfo@TWeaponComponentAmmoPool@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x1045ac20 ?GetTypeName@TWeaponComponentAmmoPool@@UAEPBDXZ // Needs the corresponding declaration, inline body or caller.
+// FUNCTION: SHH 0x1045ac40 ??_ETWeaponComponentAmmoPool@@UAEPAXI@Z // FUNCTION: SHH360 0x824b6188
+// FUNCTION: SHH 0x1045ab20 ?XML_GetInstName@TWeaponComponentAmmoPool@@UBEPBDXZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824b5910
+// FUNCTION: SHH 0x1045ab40 ?GetTypeInfo@TWeaponComponentAmmoPool@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824b6088
+// FUNCTION: SHH 0x1045ab70 ?IsTypeOf@TWeaponComponentAmmoPool@@UBE_NUTTypeInfoPrim@@@Z // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824b60c0
+// FUNCTION: SHH 0x1045abf0 ?GetParentTypeInfo@TWeaponComponentAmmoPool@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824b6150
+// FUNCTION: SHH 0x1045ac20 ?GetTypeName@TWeaponComponentAmmoPool@@UAEPBDXZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824b5930

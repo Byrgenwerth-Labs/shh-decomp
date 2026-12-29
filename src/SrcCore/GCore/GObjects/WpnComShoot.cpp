@@ -42,13 +42,13 @@
 
 
 
-TWeaponComponentShoot::TWeaponComponentShoot() // FUNCTION: SHH 0x10467280
+TWeaponComponentShoot::TWeaponComponentShoot() // FUNCTION: SHH 0x10467280 // FUNCTION: SHH360 0x824be530
 	: m_FiringRate(1.0f), m_ElapsedSinceLastFire(0.0f), m_reticuleType(0), m_pLightMuzzleFlashForward(0), m_bInitialized(false), RoundsPerSec(0)
 {
 	SetType(WEAPON_COMPONENT_SHOOT);
 }
 
-TWeaponComponentShoot::~TWeaponComponentShoot() // FUNCTION: SHH 0x104673e0
+TWeaponComponentShoot::~TWeaponComponentShoot() // FUNCTION: SHH 0x104673e0 // FUNCTION: SHH360 0x824be638
 {
 	for (unsigned int i = 0; i < m_pMuzzleFireFX.Length(); ++i)
 	{
@@ -61,7 +61,7 @@ TWeaponComponentShoot::~TWeaponComponentShoot() // FUNCTION: SHH 0x104673e0
 
 
 
-bool TWeaponComponentShoot::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10467530
+bool TWeaponComponentShoot::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10467530 // STUB: SHH360 0x824bdba8
 {
 	switch (actionToFulfill)
 	{
@@ -237,7 +237,7 @@ bool TWeaponComponentShoot::BeginAction(const int actionToFulfill, void* actionD
 
 
 
-bool TWeaponComponentShoot::EndAction(const int actionFinished) // FUNCTION: SHH 0x10467f00
+bool TWeaponComponentShoot::EndAction(const int actionFinished) // FUNCTION: SHH 0x10467f00 // STUB: SHH360 0x824bd478
 {
 	switch (actionFinished)
 	{
@@ -255,12 +255,12 @@ bool TWeaponComponentShoot::EndAction(const int actionFinished) // FUNCTION: SHH
 
 
 
-void TWeaponComponentShoot::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x10467f60
+void TWeaponComponentShoot::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x10467f60 // FUNCTION: SHH360 0x824bd4d0
 {
 }
 
 
-bool TWeaponComponentShoot::HasActionAvailable(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10467f70
+bool TWeaponComponentShoot::HasActionAvailable(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10467f70 // FUNCTION: SHH360 0x824bd4d8
 {
 	if (actionToFulfill == WEAPON_ACTION_SHOOT)
 	{
@@ -280,7 +280,7 @@ bool TWeaponComponentShoot::HasActionAvailable(const int actionToFulfill, void* 
 
 
 
-bool TWeaponComponentShoot::Init(IWeapon* owner) // FUNCTION: SHH 0x10467fb0
+bool TWeaponComponentShoot::Init(IWeapon* owner) // FUNCTION: SHH 0x10467fb0 // FUNCTION: SHH360 0x824bd858
 {
 	TWeaponComponentBase::Init(owner);
 
@@ -355,7 +355,7 @@ bool TWeaponComponentShoot::Init(IWeapon* owner) // FUNCTION: SHH 0x10467fb0
 
 
 
-void TWeaponComponentShoot::InitInLevel() // FUNCTION: SHH 0x10468230
+void TWeaponComponentShoot::InitInLevel() // FUNCTION: SHH 0x10468230 // FUNCTION: SHH360 0x824be8f8
 {
 	if (m_bInitialized)
 		return;
@@ -414,7 +414,7 @@ void TWeaponComponentShoot::InitInLevel() // FUNCTION: SHH 0x10468230
 
 
 
-bool TWeaponComponentShoot::Question(eWeaponQuestions questionAsked, void* questionData) // FUNCTION: SHH 0x104683f0
+bool TWeaponComponentShoot::Question(eWeaponQuestions questionAsked, void* questionData) // FUNCTION: SHH 0x104683f0 // STUB: SHH360 0x824be1c8
 {
 	switch (questionAsked)
 	{
@@ -535,18 +535,18 @@ bool TWeaponComponentShoot::Question(eWeaponQuestions questionAsked, void* quest
 
 
 
-bool TWeaponComponentShoot::ReInitialize() // FUNCTION: SHH 0x10468780
+bool TWeaponComponentShoot::ReInitialize() // FUNCTION: SHH 0x10468780 // FUNCTION: SHH360 0x824bd510
 {
 	return true;
 }
 
-bool TWeaponComponentShoot::SerializeSaveGame(TArchive& archive) // FUNCTION: SHH 0x10468790
+bool TWeaponComponentShoot::SerializeSaveGame(TArchive& archive) // FUNCTION: SHH 0x10468790 // FUNCTION: SHH360 0x824bd518
 {
 	return true;
 }
 
 
-void TWeaponComponentShoot::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104687a0
+void TWeaponComponentShoot::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104687a0 // FUNCTION: SHH360 0x824bd520
 {
 	m_ElapsedSinceLastFire += params.elapsed;
 }
@@ -556,12 +556,12 @@ void TWeaponComponentShoot::Tick(const TGTickParams& params) // FUNCTION: SHH 0x
 
 
 
-void TWeaponComponentShoot::WeaponStateEntering(const eWeaponStates) // FUNCTION: SHH 0x104687d0
+void TWeaponComponentShoot::WeaponStateEntering(const eWeaponStates) // FUNCTION: SHH 0x104687d0 // FUNCTION: SHH360 0x824bd538
 {
 }
 
 
-void TWeaponComponentShoot::WeaponStateExiting() // FUNCTION: SHH 0x104687e0
+void TWeaponComponentShoot::WeaponStateExiting() // FUNCTION: SHH 0x104687e0 // FUNCTION: SHH360 0x824bd540
 {
 	bool bInUse = GetInUse();
 	if (bInUse == true)
@@ -570,7 +570,7 @@ void TWeaponComponentShoot::WeaponStateExiting() // FUNCTION: SHH 0x104687e0
 		IWeapon* pOwner = GetOwner(); // RULE-EXCEPTION: R17, the PC routine reads the owner and returns.
 	}
 }
-void TWeaponComponentShoot::PreCache(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10468810
+void TWeaponComponentShoot::PreCache(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10468810 // FUNCTION: SHH360 0x824bea70
 {
 	TString muzzleFX;
 	f.XML_Attr("MuzzleFX", muzzleFX);
@@ -586,7 +586,7 @@ void TWeaponComponentShoot::PreCache(TXMLPropertyFormatter& f) // FUNCTION: SHH 
 
 
 
-void TWeaponComponentShoot::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104688b0
+void TWeaponComponentShoot::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104688b0 // STUB: SHH360 0x824bf218
 {
 	f.XML_Attr("FireGroup", m_FireGroup);
 	f.XML_Attr("FiringRate", RoundsPerSec);
@@ -617,20 +617,20 @@ void TWeaponComponentShoot::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION:
 
 
 
-void TShootRangeInformation::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10468ab0
+void TShootRangeInformation::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10468ab0 // FUNCTION: SHH360 0x824bead8
 {
 	f.XML_Attr("RangeLimit", m_RangeLimit);
 	f.XML_Attr("AccuracyInRange", m_AccuracyInRange);
 	f.XML_Attr("ToHitSpeed", m_ToHitSpeed);
 }
 
-void TShellCasingsFX::Setup(const TIDString& shellCasingFXId, const TIDString& shellCasingAttachmentId) // FUNCTION: SHH 0x10468b00
+void TShellCasingsFX::Setup(const TIDString& shellCasingFXId, const TIDString& shellCasingAttachmentId) // FUNCTION: SHH 0x10468b00 // FUNCTION: SHH360 0x824bd548
 {
 	m_shellCasingFXId = shellCasingFXId;
 	m_shellCasingAttachmentId = shellCasingAttachmentId;
 }
 
-void TShellCasingsFX::Init(IObject* owner) // FUNCTION: SHH 0x10468b30
+void TShellCasingsFX::Init(IObject* owner) // FUNCTION: SHH 0x10468b30 // FUNCTION: SHH360 0x824bd590
 {
 	if (!m_shellCasingFXId.IsEmpty())
 	{
@@ -639,7 +639,7 @@ void TShellCasingsFX::Init(IObject* owner) // FUNCTION: SHH 0x10468b30
 	}
 }
 
-void TShellCasingsFX::Trigger(const IObject* owner) // FUNCTION: SHH 0x10468ba0
+void TShellCasingsFX::Trigger(const IObject* owner) // FUNCTION: SHH 0x10468ba0 // FUNCTION: SHH360 0x824bd9c8
 {
 	if (!m_shellCasingFXId.IsEmpty())
 	{
@@ -662,30 +662,30 @@ struct TFXHandle;
 struct TShootRangeInformation;
 struct TXMLPropertyFormatter;
 
-// FUNCTION: SHH 0x10469520 ??0?$TArray@PAUTFXHandle@@@@QAE@XZ
-// FUNCTION: SHH 0x104695a0 ?Reset@?$TArray@PAUTFXHandle@@@@QAEXXZ
-// FUNCTION: SHH 0x104699b0 ?At@?$TArray@PAUTFXHandle@@@@QAEAAPAUTFXHandle@@H@Z
+// FUNCTION: SHH 0x10469520 ??0?$TArray@PAUTFXHandle@@@@QAE@XZ // FUNCTION: SHH360 0x824bd680
+// FUNCTION: SHH 0x104695a0 ?Reset@?$TArray@PAUTFXHandle@@@@QAEXXZ // FUNCTION: SHH360 0x824be4c8
+// FUNCTION: SHH 0x104699b0 ?At@?$TArray@PAUTFXHandle@@@@QAEAAPAUTFXHandle@@H@Z // FUNCTION: SHH360 0x824bd7c0
 
 template TArray<TFXHandle*>::TArray();
 template void TArray<TFXHandle*>::Reset();
 template TFXHandle*& TArray<TFXHandle*>::At(int);
-// FUNCTION: SHH 0x104694a0 ??0?$TArray@UTShootRangeInformation@@@@QAE@XZ
+// FUNCTION: SHH 0x104694a0 ??0?$TArray@UTShootRangeInformation@@@@QAE@XZ // FUNCTION: SHH360 0x824bd628
 template TArray<TShootRangeInformation>::TArray();
-// FUNCTION: SHH 0x104698c0 ?At@?$TArray@UTShootRangeInformation@@@@QAEAAUTShootRangeInformation@@H@Z
+// FUNCTION: SHH 0x104698c0 ?At@?$TArray@UTShootRangeInformation@@@@QAEAAUTShootRangeInformation@@H@Z // FUNCTION: SHH360 0x824bd730
 template TShootRangeInformation& TArray<TShootRangeInformation>::At(int);
-// FUNCTION: SHH 0x10469e80 ?SetLength@?$TArray@UTShootRangeInformation@@@@QAEXHABUTShootRangeInformation@@@Z
+// FUNCTION: SHH 0x10469e80 ?SetLength@?$TArray@UTShootRangeInformation@@@@QAEXHABUTShootRangeInformation@@@Z // FUNCTION: SHH360 0x824be828
 template void TArray<TShootRangeInformation>::SetLength(int, TShootRangeInformation const&);
-// FUNCTION: SHH 0x10469aa0 ??$XML_ElementList@UTShootRangeInformation@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTShootRangeInformation@@@@H@Z
+// FUNCTION: SHH 0x10469aa0 ??$XML_ElementList@UTShootRangeInformation@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTShootRangeInformation@@@@H@Z // FUNCTION: SHH360 0x824bebb8
 template void TXMLPropertyTextStreamReader::XML_ElementList<TShootRangeInformation>(TXMLPropertyFormatter&, char const*, TArray<TShootRangeInformation>&, int);
-// FUNCTION: SHH 0x10469be0 ??$XML_ElementList@UTShootRangeInformation@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTShootRangeInformation@@@@H@Z
+// FUNCTION: SHH 0x10469be0 ??$XML_ElementList@UTShootRangeInformation@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTShootRangeInformation@@@@H@Z // FUNCTION: SHH360 0x824bed48
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TShootRangeInformation>(TXMLPropertyFormatter&, char const*, TArray<TShootRangeInformation>&, int);
-// FUNCTION: SHH 0x10469cb0 ??$XML_ElementList@UTShootRangeInformation@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTShootRangeInformation@@@@H@Z
+// FUNCTION: SHH 0x10469cb0 ??$XML_ElementList@UTShootRangeInformation@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTShootRangeInformation@@@@H@Z // STUB: SHH360 0x824beea0
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TShootRangeInformation>(TXMLPropertyFormatter&, char const*, TArray<TShootRangeInformation>&, int);
 
 #include "StdRTTI.h"
 
-// FUNCTION: SHH 0x10469650 ??$rtti_cast@UTWeaponComponentShoot@@@@YAPAUTWeaponComponentShoot@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10469650 ??$rtti_cast@UTWeaponComponentShoot@@@@YAPAUTWeaponComponentShoot@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x824bdb38
 template TWeaponComponentShoot* rtti_cast<TWeaponComponentShoot>(TRTTI*);
-// FUNCTION: SHH 0x104696c0 ??$XML_ElementList@UTShootRangeInformation@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTShootRangeInformation@@@@H@Z
+// FUNCTION: SHH 0x104696c0 ??$XML_ElementList@UTShootRangeInformation@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTShootRangeInformation@@@@H@Z // STUB: SHH360 0x824bf178
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_ElementList<TShootRangeInformation>(char const*, TArray<TShootRangeInformation>&, int);

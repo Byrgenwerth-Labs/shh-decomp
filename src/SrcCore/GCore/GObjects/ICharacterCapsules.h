@@ -27,7 +27,7 @@ struct TRegisterCapsule {
 }; // sizeof 0x20
 
 struct ICharacterCapsules : public IObject /* +0x0 */ {
-	INSTANCE_DECLARE(ICharacterCapsules, IObject, false) // FUNCTION: SHH 0x10562ab0 // FUNCTION: SHH 0x10562ae0 // FUNCTION: SHH 0x10562b60 // FUNCTION: SHH 0x10562b90 // FUNCTION: SHH 0x10562bb0
+	INSTANCE_DECLARE(ICharacterCapsules, IObject, false) // FUNCTION: SHH 0x10562ab0 // FUNCTION: SHH 0x10562ae0 // FUNCTION: SHH 0x10562b60 // FUNCTION: SHH 0x10562b90 // FUNCTION: SHH 0x10562bb0 // FUNCTION: SHH360 0x82566438 // FUNCTION: SHH360 0x82566470 // FUNCTION: SHH360 0x82566500 // FUNCTION: SHH360 0x82566420 // FUNCTION: SHH360 0x82566430
 	ICharacterCapsules(); // icharactercapsules.cpp:61
 	virtual ~ICharacterCapsules(); // override, icharactercapsules.cpp:72
 	virtual bool Init(); // override, icharactercapsules.cpp:85

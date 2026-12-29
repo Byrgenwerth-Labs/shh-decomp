@@ -101,7 +101,7 @@ struct TEmotionSystem {
 	bool m_bInitialized;
 }; // sizeof 0xC4
 
-inline TEmotionSystem_Expression::TEmotionSystem_Expression() // FUNCTION: SHH 0x10879520
+inline TEmotionSystem_Expression::TEmotionSystem_Expression() // FUNCTION: SHH 0x10879520 // FUNCTION: SHH360 0x82789e40
 {
 	m_iCurrentTime = 0;
 	m_iTimeSinceLastPlayed = 0;
@@ -123,7 +123,7 @@ inline TEmotionSystem_Expression::TEmotionSystem_Expression() // FUNCTION: SHH 0
 	m_strSequenceName = TIDString("Untitled");
 }
 
-inline TEmotionSystem_Expression::~TEmotionSystem_Expression() // FUNCTION: SHH 0x10879680
+inline TEmotionSystem_Expression::~TEmotionSystem_Expression() // FUNCTION: SHH 0x10879680 // FUNCTION: SHH360 0x82789f08
 {
 	for (int i = 0; i < CHANNEL_COUNT; ++i)
 	{
@@ -133,7 +133,7 @@ inline TEmotionSystem_Expression::~TEmotionSystem_Expression() // FUNCTION: SHH 
 	m_pSequence = 0;
 }
 
-inline void TEmotionSystem_Expression::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1087f6f0 // Open. The six attribute calls agree. The inline formatter uses different scratch slots.
+inline void TEmotionSystem_Expression::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1087f6f0 // Open. The six attribute calls agree. The inline formatter uses different scratch slots. // FUNCTION: SHH360 0x8278f2a0
 {
 	f.XML_Attr("SequenceName", m_strSequenceName);
 	f.XML_Attr("Chance", m_iChance);
@@ -143,7 +143,7 @@ inline void TEmotionSystem_Expression::XML_Serialize(TXMLPropertyFormatter& f) /
 	f.XML_Attr("Speed", m_iSpeed);
 }
 
-inline void TEmotionSystem_Pose::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1087e8d0 // Open. The six attribute calls agree. The inline formatter uses different scratch slots.
+inline void TEmotionSystem_Pose::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1087e8d0 // Open. The six attribute calls agree. The inline formatter uses different scratch slots. // FUNCTION: SHH360 0x8278f350
 {
 	f.XML_Attr("Channel", m_iChannel);
 	f.XML_Attr("Frame", m_iFrame);
@@ -153,7 +153,7 @@ inline void TEmotionSystem_Pose::XML_Serialize(TXMLPropertyFormatter& f) // FUNC
 	f.XML_Attr("StartTime", m_iStart);
 }
 
-inline TEmotionSystem_FacialMood::TEmotionSystem_FacialMood() // FUNCTION: SHH 0x108793e0
+inline TEmotionSystem_FacialMood::TEmotionSystem_FacialMood() // FUNCTION: SHH 0x108793e0 // FUNCTION: SHH360 0x8278e120
 {
 	for (int i = 0; i < CHANNEL_COUNT; ++i)
 	{
@@ -165,18 +165,18 @@ inline TEmotionSystem_FacialMood::TEmotionSystem_FacialMood() // FUNCTION: SHH 0
 	m_bInDialogue = false;
 	m_strMoodName = TIDString("Untitled Mood");
 }
-inline bool TEmotionSystem_FacialMood::IsAnimationImportant(unsigned short i) { // FUNCTION: SHH 0x10879af0
+inline bool TEmotionSystem_FacialMood::IsAnimationImportant(unsigned short i) { // FUNCTION: SHH 0x10879af0 // STUB: SHH360 0x82789fa0
 	ASSERT(i < CHANNEL_COUNT);
 	return m_iCurrentExpressionIndex[i] < 0;
 }
 
-inline TEmotionSystem_FacialSequence::TEmotionSystem_FacialSequence() // FUNCTION: SHH 0x1087e5a0
+inline TEmotionSystem_FacialSequence::TEmotionSystem_FacialSequence() // FUNCTION: SHH 0x1087e5a0 // FUNCTION: SHH360 0x8278d8b8
 {
 	m_iChannels = 0;
 	m_strName = TIDString("Untitled Sequence");
 }
 
-inline TEmotionSystem::TEmotionSystem() // FUNCTION: SHH 0x10882220
+inline TEmotionSystem::TEmotionSystem() // FUNCTION: SHH 0x10882220 // FUNCTION: SHH360 0x8278f818
 {
 	m_bInitialized = false;
 }

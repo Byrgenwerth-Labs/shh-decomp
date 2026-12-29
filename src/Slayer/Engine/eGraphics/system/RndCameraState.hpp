@@ -89,7 +89,7 @@ inline void TRndCameraState::SetRenderTarget(const TRndFrameBuffer& newFrameBuff
 	}
 }
 
-inline void TRndCameraState::SetWorldMtx(const TMatrix4* pMatrix) // FUNCTION: SHH 0x11160380
+inline void TRndCameraState::SetWorldMtx(const TMatrix4* pMatrix) // FUNCTION: SHH 0x11160380 // STUB: SHH360 0x8285eee0
 {
 	if (pMatrix)
 	{

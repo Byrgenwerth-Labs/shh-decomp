@@ -128,7 +128,7 @@ struct TBounds
 #include "StdSimple.h"
 
 template <>
-inline void XML_SerializationDelegate<TRGB>(TRGB& rgb, TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10370620
+inline void XML_SerializationDelegate<TRGB>(TRGB& rgb, TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10370620 // FUNCTION: SHH360 0x82526a58
 {
 	f.XML_Attr("r", rgb.r);
 	f.XML_Attr("g", rgb.g);
@@ -136,7 +136,7 @@ inline void XML_SerializationDelegate<TRGB>(TRGB& rgb, TXMLPropertyFormatter& f)
 }
 
 template <>
-inline void XML_SerializationDelegate<TRGBA>(TRGBA& rgba, TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e7e5e0
+inline void XML_SerializationDelegate<TRGBA>(TRGBA& rgba, TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e7e5e0 // FUNCTION: SHH360 0x82b62000
 {
 	f.XML_Attr("r", rgba.r);
 	f.XML_Attr("g", rgba.g);
@@ -145,7 +145,7 @@ inline void XML_SerializationDelegate<TRGBA>(TRGBA& rgba, TXMLPropertyFormatter&
 }
 
 template <>
-inline void XML_SerializationDelegate<TRectangle>(TRectangle& rect, TXMLPropertyFormatter& f) // FUNCTION: SHH 0x102e92f0
+inline void XML_SerializationDelegate<TRectangle>(TRectangle& rect, TXMLPropertyFormatter& f) // FUNCTION: SHH 0x102e92f0 // FUNCTION: SHH360 0x823b4538
 {
 	f.XML_Attr("x", rect.x);
 	f.XML_Attr("y", rect.y);
@@ -156,7 +156,7 @@ inline void XML_SerializationDelegate<TRectangle>(TRectangle& rect, TXMLProperty
 #include "StdMathQuat.h"
 
 template <>
-inline void XML_SerializationDelegate<TVector>(TVector& vector, TXMLPropertyFormatter& f) // FUNCTION: SHH 0x102e2bd0
+inline void XML_SerializationDelegate<TVector>(TVector& vector, TXMLPropertyFormatter& f) // FUNCTION: SHH 0x102e2bd0 // FUNCTION: SHH360 0x823b43b8
 {
 	f.XML_Attr("x", vector.x);
 	f.XML_Attr("y", vector.y);
@@ -164,7 +164,7 @@ inline void XML_SerializationDelegate<TVector>(TVector& vector, TXMLPropertyForm
 }
 
 template <>
-inline void XML_SerializationDelegate<TQuat>(TQuat& quat, TXMLPropertyFormatter& f) // FUNCTION: SHH 0x102e8cb0
+inline void XML_SerializationDelegate<TQuat>(TQuat& quat, TXMLPropertyFormatter& f) // FUNCTION: SHH 0x102e8cb0 // FUNCTION: SHH360 0x823b4428
 {
 	f.XML_Attr("x", quat.x);
 	f.XML_Attr("y", quat.y);
@@ -173,7 +173,7 @@ inline void XML_SerializationDelegate<TQuat>(TQuat& quat, TXMLPropertyFormatter&
 }
 
 template <>
-inline void XML_SerializationDelegate<TAxisAngle>(TAxisAngle& aa, TXMLPropertyFormatter& f) // FUNCTION: SHH 0x102e8e70
+inline void XML_SerializationDelegate<TAxisAngle>(TAxisAngle& aa, TXMLPropertyFormatter& f) // FUNCTION: SHH 0x102e8e70 // FUNCTION: SHH360 0x823b44b0
 {
 	f.XML_Attr("x", aa.x);
 	f.XML_Attr("y", aa.y);
@@ -181,7 +181,7 @@ inline void XML_SerializationDelegate<TAxisAngle>(TAxisAngle& aa, TXMLPropertyFo
 	f.XML_Attr("angle", aa.w);
 }
 
-inline void TBoxBound::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x103e1420
+inline void TBoxBound::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x103e1420 // FUNCTION: SHH360 0x82441be0
 {
 	f.XML_Attr("Length", m_length);
 	f.XML_Attr("Width", m_width);
@@ -220,7 +220,7 @@ inline void TCylinderBound::XML_Serialize(TXMLPropertyFormatter& f)
 
 
 template <>
-inline void XML_SerializationDelegate<TMatrix4>(TMatrix4& matrix, TXMLPropertyFormatter& f) // FUNCTION: SHH 0x102e7540
+inline void XML_SerializationDelegate<TMatrix4>(TMatrix4& matrix, TXMLPropertyFormatter& f) // FUNCTION: SHH 0x102e7540 // STUB: SHH360 0x823b7c88
 {
 	f.XML_Element("math:Vector3", matrix.rx, "rx");
 	f.XML_Element("math:Vector3", matrix.ry, "ry");
@@ -494,7 +494,7 @@ inline void XML_SerializationDelegate<TMatrix4>(TMatrix4& matrix, TXMLPropertyFo
 
 
 
-inline void TBounds::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x103e0c70
+inline void TBounds::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x103e0c70 // STUB: SHH360 0x8244ce30
 {
 	f.XML_Attr("Type", m_idsType);
 	if (m_idsType == TIDStringLiteral("Cylinder"))

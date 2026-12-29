@@ -19,9 +19,9 @@ static const char* s_pDamageModeDesc[] =
 };
 
 // macro expansion (lines 28-28): IPain::GetClassScriptDef, IPain::GetScriptDef, IPain::GetScriptSize, IPain::GetScriptName, IPain::GetSingleton
-INSTANCE_IMPLEMENT(IPain, IEntity) // FUNCTION: SHH 0x104d4ca0 // FUNCTION: SHH 0x104d4cb0 // FUNCTION: SHH 0x104d4cc0 // FUNCTION: SHH 0x104d4cd0 // FUNCTION: SHH 0x104d4ce0
+INSTANCE_IMPLEMENT(IPain, IEntity) // FUNCTION: SHH 0x104d4ca0 // FUNCTION: SHH 0x104d4cb0 // FUNCTION: SHH 0x104d4cc0 // FUNCTION: SHH 0x104d4cd0 // FUNCTION: SHH 0x104d4ce0 // FUNCTION: SHH360 0x82505678 // FUNCTION: SHH360 0x82505688 // FUNCTION: SHH360 0x82505698 // FUNCTION: SHH360 0x825056a0 // STUB: SHH360 0x825056b0
 
-IPain::IPain() // FUNCTION: SHH 0x104d4d20
+IPain::IPain() // FUNCTION: SHH 0x104d4d20 // FUNCTION: SHH360 0x82506578
 	: m_AffectsTargetOnTrigger(false)
 	, m_pTargetOnTrigger(0)
 {
@@ -46,11 +46,11 @@ IPain::IPain() // FUNCTION: SHH 0x104d4d20
 	m_bound.m_type = TCollisionBound::CB_BOX;
 }
 
-IPain::~IPain() // FUNCTION: SHH 0x104d4f20
+IPain::~IPain() // FUNCTION: SHH 0x104d4f20 // FUNCTION: SHH360 0x825067c0
 {
 }
 
-bool IPain::Init() // FUNCTION: SHH 0x104d4fa0
+bool IPain::Init() // FUNCTION: SHH 0x104d4fa0 // FUNCTION: SHH360 0x82505ce0
 {
 	m_bound.Init(this, PHYSICS_CLASS_ALL_CHARACTERS_TRIGGER, TVector(0.0f, 0.0f, 0.0f));
 	if (!Parent::Init())
@@ -62,12 +62,12 @@ bool IPain::Init() // FUNCTION: SHH 0x104d4fa0
 	return true;
 }
 
-bool IPain::InitModifyNetworkOn() // FUNCTION: SHH 0x104d50d0
+bool IPain::InitModifyNetworkOn() // FUNCTION: SHH 0x104d50d0 // FUNCTION: SHH360 0x825056e0
 {
 	return m_enabled && !Ghosted();
 }
 
-void IPain::InitInLevel() // FUNCTION: SHH 0x104d5120
+void IPain::InitInLevel() // FUNCTION: SHH 0x104d5120 // FUNCTION: SHH360 0x82505708
 {
 	IObject::InitInLevel();
 	if (!m_enabled)
@@ -107,7 +107,7 @@ void IPain::InitInLevel() // FUNCTION: SHH 0x104d5120
 
 
 
-void IPain::Prop_Serialize() // FUNCTION: SHH 0x104d5160
+void IPain::Prop_Serialize() // FUNCTION: SHH 0x104d5160 // FUNCTION: SHH360 0x825072f8
 {
 	Parent::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddBool("Enabled?", m_enabled, 0);
@@ -128,13 +128,13 @@ void IPain::Prop_Serialize() // FUNCTION: SHH 0x104d5160
 	GetClassScriptDef()->Prop_AddInstPtr("Target On Trigger", m_pTargetOnTrigger, 0)->SetHelpText("When the IPain is triggered this target will be affected. Set to IPointSpawnPlayer for the player.");
 }
 
-bool IPain::QueryReactionClassify(TArray<TString>& dList) const // FUNCTION: SHH 0x104d5530
+bool IPain::QueryReactionClassify(TArray<TString>& dList) const // FUNCTION: SHH 0x104d5530 // FUNCTION: SHH360 0x82507570
 {
 	dList.Add(TEnvironmentalAttackProperty::GetEnvAttackTypeName(m_aAttackType.m_nType));
 	return true;
 }
 
-void IPain::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104d55a0
+void IPain::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104d55a0 // STUB: SHH360 0x82506810
 {
 	Parent::Tick(params);
 	if (m_enabled)
@@ -224,7 +224,7 @@ void IPain::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104d55a0
 	}
 }
 
-void IPain::Trigger() // FUNCTION: SHH 0x104d5e80
+void IPain::Trigger() // FUNCTION: SHH 0x104d5e80 // FUNCTION: SHH360 0x82505dc0
 {
 	if (TGO::RunningEditor())
 		return;
@@ -244,7 +244,7 @@ void IPain::Trigger() // FUNCTION: SHH 0x104d5e80
 		SetState(!m_enabled);
 }
 
-void IPain::UnTrigger() // FUNCTION: SHH 0x104d5f60
+void IPain::UnTrigger() // FUNCTION: SHH 0x104d5f60 // FUNCTION: SHH360 0x82505eb0
 {
 	if (TGO::RunningEditor())
 		return;
@@ -260,31 +260,31 @@ void IPain::UnTrigger() // FUNCTION: SHH 0x104d5f60
 		SetState(false);
 }
 
-void IPain::SetState(bool bState) // FUNCTION: SHH 0x104d5ff0
+void IPain::SetState(bool bState) // FUNCTION: SHH 0x104d5ff0 // FUNCTION: SHH360 0x82505750
 {
 	m_enabled = bState;
 	if (!Ghosted())
 		GetPhysics()->EnableAllCollision(m_enabled);
 }
 
-void IPain::Ghost() // FUNCTION: SHH 0x104d6040
+void IPain::Ghost() // FUNCTION: SHH 0x104d6040 // FUNCTION: SHH360 0x82505770
 {
 	IObject::Ghost();
 	GetPhysics()->EnableAllCollision(false);
 }
 
-void IPain::UnGhost() // FUNCTION: SHH 0x104d6070
+void IPain::UnGhost() // FUNCTION: SHH 0x104d6070 // FUNCTION: SHH360 0x825057a8
 {
 	IObject::UnGhost();
 	SetState(m_enabled);
 }
 
-void IPain::Event_Delete() // FUNCTION: SHH 0x104d60a0
+void IPain::Event_Delete() // FUNCTION: SHH 0x104d60a0 // FUNCTION: SHH360 0x825057f0
 {
 	IObject::Event_Delete();
 }
 
-void IPain::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x104d60c0
+void IPain::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x104d60c0 // STUB: SHH360 0x825075c8
 {
 	ICharacter* pChar = rtti_cast<ICharacter>(params.m_pObject);
 	if (!pChar)
@@ -325,7 +325,7 @@ void IPain::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x104
 	m_dDamaging.Add(data);
 }
 
-void IPain::Event_UnTouch(const TEventParams_UnTouch& params) // FUNCTION: SHH 0x104d6300
+void IPain::Event_UnTouch(const TEventParams_UnTouch& params) // FUNCTION: SHH 0x104d6300 // STUB: SHH360 0x82506e18
 {
 	if (m_damageMode == DAMAGEMODE_INSTANTATTACK)
 		return;
@@ -349,7 +349,7 @@ void IPain::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: 
 	dList.Add(new TInstRenderDataLink(this, m_pTargetOnTrigger, TRGB(0.8f, 0.8f, 0.0f), true, 1.0f, false));
 }
 
-bool IPain::Affects(IObject* pObject) // FUNCTION: SHH 0x104d66c0
+bool IPain::Affects(IObject* pObject) // FUNCTION: SHH 0x104d66c0 // FUNCTION: SHH360 0x82505f50
 {
 	for (int i = 0; i < m_dpAllowedCharacters.Length(); i++)
 	{
@@ -367,7 +367,7 @@ bool IPain::Affects(IObject* pObject) // FUNCTION: SHH 0x104d66c0
 	}
 }
 
-float IPain::Multisample(IObject* pObject, int handle) // FUNCTION: SHH 0x104d6770
+float IPain::Multisample(IObject* pObject, int handle) // FUNCTION: SHH 0x104d6770 // FUNCTION: SHH360 0x82505800
 {
 	// Both retail paths use full damage.
 	if (!m_multisample)
@@ -375,26 +375,26 @@ float IPain::Multisample(IObject* pObject, int handle) // FUNCTION: SHH 0x104d67
 	return 1.0f;
 }
 
-// FUNCTION: SHH 0x104d6fb0 ??_EIPain@@UAEPAXI@Z
+// FUNCTION: SHH 0x104d6fb0 ??_EIPain@@UAEPAXI@Z // FUNCTION: SHH360 0x825070c8
 
-// FUNCTION: SHH 0x104d7bc0 ?CreateInstance@?$TScriptDefTemplate@UIPain@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x104d7d40 ?GetTypeInfo@?$TScriptDefTemplate@UIPain@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x104d7d70 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPain@@@@MAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x104d7f10 ??_G?$TScriptDefTemplate@UIPain@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x104d7bc0 ?CreateInstance@?$TScriptDefTemplate@UIPain@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82505868
+// FUNCTION: SHH 0x104d7d40 ?GetTypeInfo@?$TScriptDefTemplate@UIPain@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82505bf8
+// FUNCTION: SHH 0x104d7d70 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPain@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82506f28
+// FUNCTION: SHH 0x104d7f10 ??_G?$TScriptDefTemplate@UIPain@@@@UAEPAXI@Z // STUB: SHH360 0x82505940
 
-// FUNCTION: SHH 0x104d6ff0 ??0?$TArray@UTTrackObject@IPain@@@@QAE@XZ
-// FUNCTION: SHH 0x104d7070 ??1?$TArray@UTTrackObject@IPain@@@@UAE@XZ
-// FUNCTION: SHH 0x104d7180 ?OnHeapSwitch@?$TArray@UTTrackObject@IPain@@@@UAEXXZ
-// FUNCTION: SHH 0x104d71c0 ?OnHeapReset@?$TArray@UTTrackObject@IPain@@@@UAEXXZ
-// FUNCTION: SHH 0x104d72a0 ?Add@?$TArray@UTTrackObject@IPain@@@@QAEHABUTTrackObject@IPain@@@Z
-// FUNCTION: SHH 0x104d7420 ?Remove@?$TArray@UTTrackObject@IPain@@@@QAE_NH@Z
-// FUNCTION: SHH 0x104d7550 ??_E?$TArray@UTTrackObject@IPain@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x104d7590 ?At@?$TArray@UTTrackObject@IPain@@@@QAEAAUTTrackObject@IPain@@H@Z
-// FUNCTION: SHH 0x104d7680 ?Erase@?$TArray@UTTrackObject@IPain@@@@QAEXPAUTTrackObject@IPain@@0@Z
-// FUNCTION: SHH 0x104d7790 ?Expand@?$TArray@UTTrackObject@IPain@@@@AAEXH@Z
-// FUNCTION: SHH 0x104d7830 ?MoveToNewBuffer@?$TArray@UTTrackObject@IPain@@@@AAEXXZ
-// FUNCTION: SHH 0x104d7920 ?SetAllocLength@?$TArray@UTTrackObject@IPain@@@@QAEXH@Z
-// FUNCTION: SHH 0x104d7b70 ?Allocate@?$TArray@UTTrackObject@IPain@@@@CAPAUTTrackObject@IPain@@H@Z
+// FUNCTION: SHH 0x104d6ff0 ??0?$TArray@UTTrackObject@IPain@@@@QAE@XZ // FUNCTION: SHH360 0x82505990
+// FUNCTION: SHH 0x104d7070 ??1?$TArray@UTTrackObject@IPain@@@@UAE@XZ // FUNCTION: SHH360 0x82506068
+// FUNCTION: SHH 0x104d7180 ?OnHeapSwitch@?$TArray@UTTrackObject@IPain@@@@UAEXXZ // FUNCTION: SHH360 0x825059e8
+// FUNCTION: SHH 0x104d71c0 ?OnHeapReset@?$TArray@UTTrackObject@IPain@@@@UAEXXZ // FUNCTION: SHH360 0x825060e0
+// FUNCTION: SHH 0x104d72a0 ?Add@?$TArray@UTTrackObject@IPain@@@@QAEHABUTTrackObject@IPain@@@Z // FUNCTION: SHH360 0x82507138
+// FUNCTION: SHH 0x104d7420 ?Remove@?$TArray@UTTrackObject@IPain@@@@QAE_NH@Z // FUNCTION: SHH360 0x82506300
+// FUNCTION: SHH 0x104d7550 ??_E?$TArray@UTTrackObject@IPain@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82506148
+// FUNCTION: SHH 0x104d7590 ?At@?$TArray@UTTrackObject@IPain@@@@QAEAAUTTrackObject@IPain@@H@Z // FUNCTION: SHH360 0x82505a40
+// FUNCTION: SHH 0x104d7680 ?Erase@?$TArray@UTTrackObject@IPain@@@@QAEXPAUTTrackObject@IPain@@0@Z // FUNCTION: SHH360 0x82506198
+// FUNCTION: SHH 0x104d7790 ?Expand@?$TArray@UTTrackObject@IPain@@@@AAEXH@Z // STUB: SHH360 0x82507020
+// FUNCTION: SHH 0x104d7830 ?MoveToNewBuffer@?$TArray@UTTrackObject@IPain@@@@AAEXXZ // FUNCTION: SHH360 0x82506360
+// FUNCTION: SHH 0x104d7920 ?SetAllocLength@?$TArray@UTTrackObject@IPain@@@@QAEXH@Z // FUNCTION: SHH360 0x82506410
+// FUNCTION: SHH 0x104d7b70 ?Allocate@?$TArray@UTTrackObject@IPain@@@@CAPAUTTrackObject@IPain@@H@Z // FUNCTION: SHH360 0x82505b58
 
 template TArray<IPain::TTrackObject>::TArray();
 template TArray<IPain::TTrackObject>::~TArray();
@@ -408,5 +408,5 @@ template void TArray<IPain::TTrackObject>::Expand(int);
 template void TArray<IPain::TTrackObject>::MoveToNewBuffer();
 template void TArray<IPain::TTrackObject>::SetAllocLength(int);
 template IPain::TTrackObject* TArray<IPain::TTrackObject>::Allocate(int);
-// FUNCTION: SHH 0x104d7490 ??$Prop_AddInstPtrList@UICharacter@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UICharacter@@@@@@FG@Z
+// FUNCTION: SHH 0x104d7490 ??$Prop_AddInstPtrList@UICharacter@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UICharacter@@@@@@FG@Z // FUNCTION: SHH360 0x82507248
 template TProperty* TScriptDef::Prop_AddInstPtrList<ICharacter>(const char*, TArray<IInstancePtr<ICharacter> >&, short, unsigned short);

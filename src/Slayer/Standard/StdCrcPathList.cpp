@@ -29,7 +29,7 @@
 
 
 
-void TCrcPathList::OnHeapSwitch() // FUNCTION: SHH 0x100a7f60
+void TCrcPathList::OnHeapSwitch() // FUNCTION: SHH 0x100a7f60 // FUNCTION: SHH360 0x82c0c978
 {
 	TCrc32::OnHeapSwitch();
 
@@ -49,7 +49,7 @@ void TCrcPathList::OnHeapSwitch() // FUNCTION: SHH 0x100a7f60
 }
 
 
-void TCrcPathList::OnHeapReset() // FUNCTION: SHH 0x100a7fa0
+void TCrcPathList::OnHeapReset() // FUNCTION: SHH 0x100a7fa0 // FUNCTION: SHH360 0x82c0c9b8
 {
 	TCrc32::OnHeapReset();
 
@@ -68,14 +68,14 @@ void TCrcPathList::OnHeapReset() // FUNCTION: SHH 0x100a7fa0
 	}
 }
 
-void TCrcPathList::OnHeapResetComplete() // FUNCTION: SHH 0x100a8000
+void TCrcPathList::OnHeapResetComplete() // FUNCTION: SHH 0x100a8000 // FUNCTION: SHH360 0x82c0ca40
 {
 	ExpandTable(0);
 
 }
 
 
-bool TCrcPathList::Init() // FUNCTION: SHH 0x100a7950
+bool TCrcPathList::Init() // FUNCTION: SHH 0x100a7950 // FUNCTION: SHH360 0x82c0c250
 {
 	Managed_Register();
 	tableSize = PATHLIST_INITIAL_SIZE;
@@ -97,7 +97,7 @@ bool TCrcPathList::Init() // FUNCTION: SHH 0x100a7950
 	return true;
 }
 
-void TCrcPathList::CleanUp() // FUNCTION: SHH 0x100a79f0
+void TCrcPathList::CleanUp() // FUNCTION: SHH 0x100a79f0 // FUNCTION: SHH360 0x82c0c310
 {
 	if (pathList)
 	{
@@ -144,7 +144,7 @@ void TCrcPathList::CleanUp() // FUNCTION: SHH 0x100a79f0
 
 }
 
-void TCrcPathList::ExpandTable(int addSize) // FUNCTION: SHH 0x100a7af0
+void TCrcPathList::ExpandTable(int addSize) // FUNCTION: SHH 0x100a7af0 // STUB: SHH360 0x82c0c428
 {
 
 	if (!pathList)
@@ -190,7 +190,7 @@ void TCrcPathList::ExpandTable(int addSize) // FUNCTION: SHH 0x100a7af0
 
 
 
-short TCrcPathList::AddString(char* string) // FUNCTION: SHH 0x100a8010
+short TCrcPathList::AddString(char* string) // FUNCTION: SHH 0x100a8010 // FUNCTION: SHH360 0x82c0ca48
 {
 	unsigned int sum = generateCrcForString(string, CRC32_POLYNOMIAL);
 
@@ -198,7 +198,7 @@ short TCrcPathList::AddString(char* string) // FUNCTION: SHH 0x100a8010
 }
 
 
-int TCrcPathList::ScanList(unsigned int sum, char* path) // FUNCTION: SHH 0x100a7c00
+int TCrcPathList::ScanList(unsigned int sum, char* path) // FUNCTION: SHH 0x100a7c00 // FUNCTION: SHH360 0x82c0c550
 {
 	int low, mid, high;
 
@@ -247,7 +247,7 @@ int TCrcPathList::ScanList(unsigned int sum, char* path) // FUNCTION: SHH 0x100a
 	return mid | PATHLIST_NOT_FOUND;
 }
 
-short TCrcPathList::InsertList(unsigned int sum, char* path) // FUNCTION: SHH 0x100a7d80
+short TCrcPathList::InsertList(unsigned int sum, char* path) // FUNCTION: SHH 0x100a7d80 // FUNCTION: SHH360 0x82c0c730
 {
 	Managed_Register();
 	int index = ScanList(sum, path);
@@ -324,7 +324,7 @@ short TCrcPathList::InsertList(unsigned int sum, char* path) // FUNCTION: SHH 0x
 
 
 
-char* TCrcPathList::GetString(short index) // FUNCTION: SHH 0x100a7ea0
+char* TCrcPathList::GetString(short index) // FUNCTION: SHH 0x100a7ea0 // FUNCTION: SHH360 0x82c0c898
 {
 
 	if (index > numElements || index < 0) return nullString;
@@ -332,7 +332,7 @@ char* TCrcPathList::GetString(short index) // FUNCTION: SHH 0x100a7ea0
 	return pathList[index].string;
 }
 
-unsigned int TCrcPathList::GetCrc32(short index) // FUNCTION: SHH 0x100a7ed0
+unsigned int TCrcPathList::GetCrc32(short index) // FUNCTION: SHH 0x100a7ed0 // FUNCTION: SHH360 0x82c0c8d0
 {
 
 	if (index > numElements || index < 0) return 0;

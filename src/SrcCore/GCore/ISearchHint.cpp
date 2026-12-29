@@ -15,7 +15,7 @@
 
 
 
-INSTANCE_IMPLEMENT(ISearchHint, IAIHint) // FUNCTION: SHH 0x106d2ad0 // FUNCTION: SHH 0x106d2ae0 // FUNCTION: SHH 0x106d2af0 // FUNCTION: SHH 0x106d2b00 // FUNCTION: SHH 0x106d2b10
+INSTANCE_IMPLEMENT(ISearchHint, IAIHint) // FUNCTION: SHH 0x106d2ad0 // FUNCTION: SHH 0x106d2ae0 // FUNCTION: SHH 0x106d2af0 // FUNCTION: SHH 0x106d2b00 // FUNCTION: SHH 0x106d2b10 // FUNCTION: SHH360 0x82663b90 // FUNCTION: SHH360 0x82663ba0 // FUNCTION: SHH360 0x82663bb0 // FUNCTION: SHH360 0x82663bb8 // STUB: SHH360 0x82663bc8
 
 
 
@@ -37,13 +37,13 @@ const double DEGREES_TO_RADIANS = 0.01745329238474369;
 
 
 
-ISearchHint::ISearchHint() : m_fLostTargetFOV(0.0f), m_fLostTargetFOVDot(0.0f), m_fTargetLostTimeCovered(5.0f), m_fTargetLostTimeExposed(1.0f), m_fMinTravelDistance(48.0f), m_fMinDistanceFromTarget(0.0f), m_fMaxDistanceFromTarget(240.0f) // FUNCTION: SHH 0x106d2b50
+ISearchHint::ISearchHint() : m_fLostTargetFOV(0.0f), m_fLostTargetFOVDot(0.0f), m_fTargetLostTimeCovered(5.0f), m_fTargetLostTimeExposed(1.0f), m_fMinTravelDistance(48.0f), m_fMinDistanceFromTarget(0.0f), m_fMaxDistanceFromTarget(240.0f) // FUNCTION: SHH 0x106d2b50 // FUNCTION: SHH360 0x82663bf8
 {
 	m_eHintType = HINTTYPE_Search;
 	m_bObeyFacing = true;
 }
 
-ISearchHint::~ISearchHint() // FUNCTION: SHH 0x106d2c10
+ISearchHint::~ISearchHint() // FUNCTION: SHH 0x106d2c10 // FUNCTION: SHH360 0x82663cb0
 {
 
 }
@@ -56,7 +56,7 @@ ISearchHint::~ISearchHint() // FUNCTION: SHH 0x106d2c10
 
 
 
-bool ISearchHint::Init() // FUNCTION: SHH 0x106d2c30
+bool ISearchHint::Init() // FUNCTION: SHH 0x106d2c30 // STUB: SHH360 0x82663cc0
 {
 	if (!Parent::Init())
 
@@ -79,7 +79,7 @@ bool ISearchHint::Init() // FUNCTION: SHH 0x106d2c30
 
 
 
-void ISearchHint::HandleArrival(TAI* pAI) // FUNCTION: SHH 0x106d2cb0
+void ISearchHint::HandleArrival(TAI* pAI) // FUNCTION: SHH 0x106d2cb0 // FUNCTION: SHH360 0x82663d40
 {
 	Parent::HandleArrival(pAI);
 }
@@ -92,7 +92,7 @@ void ISearchHint::HandleArrival(TAI* pAI) // FUNCTION: SHH 0x106d2cb0
 
 
 
-void ISearchHint::HandleUseComplete(TAI* pAI) // FUNCTION: SHH 0x106d2cd0
+void ISearchHint::HandleUseComplete(TAI* pAI) // FUNCTION: SHH 0x106d2cd0 // FUNCTION: SHH360 0x82663d48
 {
 	Parent::HandleUseComplete(pAI);
 }
@@ -105,7 +105,7 @@ void ISearchHint::HandleUseComplete(TAI* pAI) // FUNCTION: SHH 0x106d2cd0
 
 
 
-bool ISearchHint::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest, THintUsageResponse* pResponse, EAITacticsStrictnessLevel eStrictness) // FUNCTION: SHH 0x106d2cf0
+bool ISearchHint::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest, THintUsageResponse* pResponse, EAITacticsStrictnessLevel eStrictness) // FUNCTION: SHH 0x106d2cf0 // STUB: SHH360 0x826642c0
 {
 
 
@@ -191,7 +191,7 @@ bool ISearchHint::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest,
 
 
 
-void ISearchHint::Prop_Serialize() // FUNCTION: SHH 0x106d3050
+void ISearchHint::Prop_Serialize() // FUNCTION: SHH 0x106d3050 // FUNCTION: SHH360 0x82663d50
 {
 	Parent::Prop_Serialize();
 
@@ -232,8 +232,8 @@ void ISearchHint::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNC
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x106d3660 ??_GISearchHint@@UAEPAXI@Z
-// FUNCTION: SHH 0x106d36a0 ?CreateInstance@?$TScriptDefTemplate@UISearchHint@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x106d3820 ?GetTypeInfo@?$TScriptDefTemplate@UISearchHint@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x106d3850 ?CreateDefaultInstance@?$TScriptDefTemplate@UISearchHint@@@@MAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x106d39f0 ??_E?$TScriptDefTemplate@UISearchHint@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x106d3660 ??_GISearchHint@@UAEPAXI@Z // FUNCTION: SHH360 0x82664260
+// FUNCTION: SHH 0x106d36a0 ?CreateInstance@?$TScriptDefTemplate@UISearchHint@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82663f08
+// FUNCTION: SHH 0x106d3820 ?GetTypeInfo@?$TScriptDefTemplate@UISearchHint@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82664538
+// FUNCTION: SHH 0x106d3850 ?CreateDefaultInstance@?$TScriptDefTemplate@UISearchHint@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82663fe0
+// FUNCTION: SHH 0x106d39f0 ??_E?$TScriptDefTemplate@UISearchHint@@@@UAEPAXI@Z // STUB: SHH360 0x826640d8

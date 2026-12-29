@@ -69,7 +69,7 @@ enum ETriggerType {
 struct TManagedCharacter
 {
 	TManagedCharacter();
-	~TManagedCharacter() {} // FUNCTION: SHH 0x1026d470
+	~TManagedCharacter() {} // FUNCTION: SHH 0x1026d470 // FUNCTION: SHH360 0x823542a8
 	IInstancePtr<ICharacter> m_pCharacter;
 	int m_id;
 	TSpawnEngine* m_engine;
@@ -84,7 +84,7 @@ struct TManagedCharacter
 struct TColorFlash
 {
 	TColorFlash() { m_lastColor = g_colorBlack; }
-	~TColorFlash() {} // FUNCTION: SHH 0x1026cc40
+	~TColorFlash() {} // FUNCTION: SHH 0x1026cc40 // FUNCTION: SHH360 0x82351ca8
 	void Set(TRGBA& color);
 
 	TRGBA Get() { return m_lastColor; }
@@ -97,7 +97,7 @@ struct TColorFlash
 struct TLogEngine
 {
 	TLogEngine() {}
-	~TLogEngine() {} // FUNCTION: SHH 0x1026cc50
+	~TLogEngine() {} // FUNCTION: SHH 0x1026cc50 // FUNCTION: SHH360 0x8235a5d8
 
 	void SetName(TString name) { m_name = name; }
 	void Add(TString string, bool bDumpToLogFile, IObject* pObject);
@@ -121,7 +121,7 @@ struct TLogEngine
 struct TOddsEngine
 {
 	TOddsEngine() {}
-	~TOddsEngine() {} // FUNCTION: SHH 0x1026cd80
+	~TOddsEngine() {} // FUNCTION: SHH 0x1026cd80 // FUNCTION: SHH360 0x82358600
 	void RegisterOdds(float weight, int id);
 	int GetRandomOddsId();
 	bool Init();
@@ -141,7 +141,7 @@ struct TOddsEngine
 struct TPostSpawnSettings
 {
 	TPostSpawnSettings();
-	~TPostSpawnSettings() {} // FUNCTION: SHH 0x1026ccb0
+	~TPostSpawnSettings() {} // FUNCTION: SHH 0x1026ccb0 // FUNCTION: SHH360 0x8235d360
 	bool ValidSettings();
 	void GatherSequences(TSequenceUsageTracker* pSequences);
 	void Prop_Serialize(TScriptDef* pScriptDef);
@@ -179,7 +179,7 @@ struct TPostSpawnSettings
 struct TReceiveTriggerEvent
 {
 	TReceiveTriggerEvent();
-	~TReceiveTriggerEvent() {} // FUNCTION: SHH 0x102734d0
+	~TReceiveTriggerEvent() {} // FUNCTION: SHH 0x102734d0 // FUNCTION: SHH360 0x823542b8
 	void Prop_Serialize(TScriptDef* pScriptDef);
 	bool TestEvent(ICharacterManager* pManager, IObject* pEventSender, bool bTrigger);
 	ETriggerType m_triggerType;
@@ -197,7 +197,7 @@ struct TReceiveTriggerEvent
 struct TTriggerEvent
 {
 	TTriggerEvent();
-	~TTriggerEvent() {} // FUNCTION: SHH 0x10272b70
+	~TTriggerEvent() {} // FUNCTION: SHH 0x10272b70 // FUNCTION: SHH360 0x823542c0
 	void Prop_Serialize(TScriptDef* pScriptDef);
 
 
@@ -234,7 +234,7 @@ struct TTriggerEvent
 struct TTriggerThrottle
 {
 	TTriggerThrottle();
-	~TTriggerThrottle() {} // FUNCTION: SHH 0x1026cd60
+	~TTriggerThrottle() {} // FUNCTION: SHH 0x1026cd60 // FUNCTION: SHH360 0x8235d3b0
 	void Prop_Serialize(TScriptDef* pScriptDef);
 	void Validate(IObject* pObject);
 	void TestTriggers(bool bSpawned);
@@ -248,7 +248,7 @@ struct TTriggerThrottle
 
 
 
-	bool Blocked() { return Exhausted() || MaxAlive() || TimeLocked(); } // FUNCTION: SHH 0x1026cda0
+	bool Blocked() { return Exhausted() || MaxAlive() || TimeLocked(); } // FUNCTION: SHH 0x1026cda0 // FUNCTION: SHH360 0x823552d8
 	bool Exhausted() { return m_maxToSpawn > 0 && m_spawned == m_maxToSpawn; }
 	bool TimeLocked();
 	bool MaxAlive() { return m_maxAliveAtOnce > 0 && NumAlive() >= m_maxAliveAtOnce; }
@@ -292,7 +292,7 @@ struct TSpawnLocation
 	bool InitGoto(ICharacter* pCharacter) { return m_postSpawnSettings.InitGoto(pCharacter); }
 	bool InitCinematic(ICharacter* pCharacter) { return m_postSpawnSettings.InitCinematic(pCharacter); }
 	bool InitContainToRegion(ICharacter* pCharacter) { return m_postSpawnSettings.InitContainToRegion(pCharacter); }
-	bool Blocked(bool bSpecificListed) { return m_bDisabled || m_triggerThrottle.Blocked() || (!bSpecificListed && m_bOnlyUseIfSpecific); } // FUNCTION: SHH 0x1026ce60
+	bool Blocked(bool bSpecificListed) { return m_bDisabled || m_triggerThrottle.Blocked() || (!bSpecificListed && m_bOnlyUseIfSpecific); } // FUNCTION: SHH 0x1026ce60 // FUNCTION: SHH360 0x823553a0
 	bool TestTemplate(TCharacterTemplate* pTemplate, bool bOnlyUseExclusiveCharacter, bool bSpawnOnscreenOK);
 	TMatrix4& GetMat() { return m_mat; }
 	float CalcDistanceToPoint(TVector& pos);
@@ -468,7 +468,7 @@ struct TSpawnEngine
 
 struct ICharacterManager : public IEntity
 {
-	INSTANCE_DECLARE(ICharacterManager, IEntity, true) // FUNCTION: SHH 0x1026d310 // FUNCTION: SHH 0x1026d340 // FUNCTION: SHH 0x1026d3d0 // FUNCTION: SHH 0x1026d400 // FUNCTION: SHH 0x1026d420
+	INSTANCE_DECLARE(ICharacterManager, IEntity, true) // FUNCTION: SHH 0x1026d310 // FUNCTION: SHH 0x1026d340 // FUNCTION: SHH 0x1026d3d0 // FUNCTION: SHH 0x1026d400 // FUNCTION: SHH 0x1026d420 // FUNCTION: SHH360 0x82366e98 // FUNCTION: SHH360 0x82366ed0 // FUNCTION: SHH360 0x82366f60 // FUNCTION: SHH360 0x82366e80 // FUNCTION: SHH360 0x82366e90
 	ICharacterManager();
 	virtual ~ICharacterManager();
 	virtual bool Init();
@@ -571,7 +571,7 @@ protected:
 
 struct ICharacterSpawnLocation : public IEntity
 {
-	INSTANCE_DECLARE(ICharacterSpawnLocation, IEntity, true) // FUNCTION: SHH 0x1026ced0 // FUNCTION: SHH 0x1026cf00 // FUNCTION: SHH 0x1026cf90 // FUNCTION: SHH 0x1026cfc0 // FUNCTION: SHH 0x1026cfe0
+	INSTANCE_DECLARE(ICharacterSpawnLocation, IEntity, true) // FUNCTION: SHH 0x1026ced0 // FUNCTION: SHH 0x1026cf00 // FUNCTION: SHH 0x1026cf90 // FUNCTION: SHH 0x1026cfc0 // FUNCTION: SHH 0x1026cfe0 // FUNCTION: SHH360 0x8235dc90 // FUNCTION: SHH360 0x8235dcc8 // FUNCTION: SHH360 0x8235dd58 // FUNCTION: SHH360 0x8235dc78 // FUNCTION: SHH360 0x8235dc88
 	ICharacterSpawnLocation();
 	virtual ~ICharacterSpawnLocation();
 	virtual bool Init();

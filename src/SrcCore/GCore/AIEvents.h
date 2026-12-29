@@ -46,7 +46,7 @@ protected:
 }; // sizeof 0x48
 
 struct TAIEventDef {
-	TAIEventDef() : pTriggerObject(0), szDlgType(0) {} // FUNCTION: SHH 0x105f7aa0
+	TAIEventDef() : pTriggerObject(0), szDlgType(0) {} // FUNCTION: SHH 0x105f7aa0 // FUNCTION: SHH360 0x825c9c50
 	IInstancePtr<IObject> pTriggerObject; /* +0x000 */
 	TIDString sScriptName; /* +0x004 */
 	TIDString idsEventName; /* +0x010 */
@@ -56,7 +56,7 @@ struct TAIEventDef {
 struct TAIEvents {
 	// vfptr /* +0x000 */, 6-slot vtable
 	TAIEvents(); // aievents.cpp:59
-	~TAIEvents() {} // aievents.h:80 // FUNCTION: SHH 0x10cd6960
+	~TAIEvents() {} // aievents.h:80 // FUNCTION: SHH 0x10cd6960 // FUNCTION: SHH360 0x82a3f3b0
 	virtual bool Initialize(TAI* pAI); // vtbl slot 0, aievents.cpp:78
 	virtual void UpdateProperties(); // vtbl slot 1, aievents.cpp:359
 	virtual void Prop_Serialize(TScriptDef* pScriptDef); // vtbl slot 2, aievents.cpp:97

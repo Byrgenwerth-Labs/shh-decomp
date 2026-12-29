@@ -755,7 +755,7 @@ static int _ov_open2(OggVorbis_File *vf){
 
 
 /* clear out the OggVorbis_File struct */
-int ov_clear(OggVorbis_File *vf){ // FUNCTION: SHH 0x10c71460
+int ov_clear(OggVorbis_File *vf){ // FUNCTION: SHH 0x10c71460 // STUB: SHH360 0x82be6208
   if(vf){
     vorbis_dsp_destroy(vf->vd);
     vf->vd=0;
@@ -785,14 +785,14 @@ int ov_clear(OggVorbis_File *vf){ // FUNCTION: SHH 0x10c71460
             0) OK
 */
 
-int ov_open_callbacks(void *f,OggVorbis_File *vf,char *initial,long ibytes, // FUNCTION: SHH 0x10c71560
+int ov_open_callbacks(void *f,OggVorbis_File *vf,char *initial,long ibytes, // FUNCTION: SHH 0x10c71560 // STUB: SHH360 0x82be78a8
     ov_callbacks callbacks){
   int ret=_ov_open1(f,vf,initial,ibytes,callbacks);
   if(ret)return ret;
   return _ov_open2(vf);
 }
 
-int ov_open(FILE *f,OggVorbis_File *vf,char *initial,long ibytes){ // FUNCTION: SHH 0x10c725c0
+int ov_open(FILE *f,OggVorbis_File *vf,char *initial,long ibytes){ // FUNCTION: SHH 0x10c725c0 // STUB: SHH360 0x82be78e8
   ov_callbacks callbacks = {
     (size_t (*)(void *, size_t, size_t, void *))  fread,
     (int (*)(void *, ogg_int64_t, int))              _fseek64_wrap,
@@ -808,13 +808,13 @@ int ov_open(FILE *f,OggVorbis_File *vf,char *initial,long ibytes){ // FUNCTION: 
    seekability).  Use ov_test_open to finish opening the file, else
    ov_clear to close/free it. Same return codes as open. */
 
-int ov_test_callbacks(void *f,OggVorbis_File *vf,char *initial,long ibytes, // FUNCTION: SHH 0x10c72650
+int ov_test_callbacks(void *f,OggVorbis_File *vf,char *initial,long ibytes, // FUNCTION: SHH 0x10c72650 // STUB: SHH360 0x82be7960
     ov_callbacks callbacks)
 {
   return _ov_open1(f,vf,initial,ibytes,callbacks);
 }
 
-int ov_test(FILE *f,OggVorbis_File *vf,char *initial,long ibytes){ // FUNCTION: SHH 0x10c72690
+int ov_test(FILE *f,OggVorbis_File *vf,char *initial,long ibytes){ // FUNCTION: SHH 0x10c72690 // STUB: SHH360 0x82be7968
   ov_callbacks callbacks = {
     (size_t (*)(void *, size_t, size_t, void *))  fread,
     (int (*)(void *, ogg_int64_t, int))              _fseek64_wrap,
@@ -825,18 +825,18 @@ int ov_test(FILE *f,OggVorbis_File *vf,char *initial,long ibytes){ // FUNCTION: 
   return ov_test_callbacks((void *)f, vf, initial, ibytes, callbacks);
 }
   
-int ov_test_open(OggVorbis_File *vf){ // FUNCTION: SHH 0x10c726f0
+int ov_test_open(OggVorbis_File *vf){ // FUNCTION: SHH 0x10c726f0 // STUB: SHH360 0x82be79c0
   if(vf->ready_state!=PARTOPEN)return OV_EINVAL;
   return _ov_open2(vf);
 }
 
 /* How many logical bitstreams in this physical bitstream? */
-long ov_streams(OggVorbis_File *vf){ // FUNCTION: SHH 0x10c72720
+long ov_streams(OggVorbis_File *vf){ // FUNCTION: SHH 0x10c72720 // STUB: SHH360 0x82be62d8
   return vf->links;
 }
 
 /* Is the FILE * associated with vf seekable? */
-long ov_seekable(OggVorbis_File *vf){ // FUNCTION: SHH 0x10c72730
+long ov_seekable(OggVorbis_File *vf){ // FUNCTION: SHH 0x10c72730 // STUB: SHH360 0x82be62e0
   return vf->seekable;
 }
 
@@ -849,7 +849,7 @@ long ov_seekable(OggVorbis_File *vf){ // FUNCTION: SHH 0x10c72730
    If you want the actual bitrate field settings, get them from the
    vorbis_info structs */
 
-long ov_bitrate(OggVorbis_File *vf,int i){ // FUNCTION: SHH 0x10c72740
+long ov_bitrate(OggVorbis_File *vf,int i){ // FUNCTION: SHH 0x10c72740 // STUB: SHH360 0x82be79d8
   if(vf->ready_state<OPENED)return OV_EINVAL;
   if(i>=vf->links)return OV_EINVAL;
   if(!vf->seekable && i!=0)return ov_bitrate(vf,0);
@@ -889,7 +889,7 @@ long ov_bitrate(OggVorbis_File *vf,int i){ // FUNCTION: SHH 0x10c72740
    additional data to offer since last call (or at beginning of stream),
    EINVAL if stream is only partially open 
 */
-long ov_bitrate_instant(OggVorbis_File *vf){ // FUNCTION: SHH 0x10c728e0
+long ov_bitrate_instant(OggVorbis_File *vf){ // FUNCTION: SHH 0x10c728e0 // STUB: SHH360 0x82be62e8
   long ret;
   if(vf->ready_state<OPENED)return OV_EINVAL;
   if(vf->samptrack==0)return OV_FALSE;
@@ -900,7 +900,7 @@ long ov_bitrate_instant(OggVorbis_File *vf){ // FUNCTION: SHH 0x10c728e0
 }
 
 /* Guess */
-long ov_serialnumber(OggVorbis_File *vf,int i){ // FUNCTION: SHH 0x10c72990
+long ov_serialnumber(OggVorbis_File *vf,int i){ // FUNCTION: SHH 0x10c72990 // STUB: SHH360 0x82be6350
   if(i>=vf->links)return ov_serialnumber(vf,vf->links-1);
   if(!vf->seekable && i>=0)return ov_serialnumber(vf,-1);
   if(i<0){
@@ -915,7 +915,7 @@ long ov_serialnumber(OggVorbis_File *vf,int i){ // FUNCTION: SHH 0x10c72990
 	    OV_EINVAL if the stream is not seekable (we can't know the length)
 	    or if stream is only partially open
 */
-ogg_int64_t ov_raw_total(OggVorbis_File *vf,int i){ // FUNCTION: SHH 0x10c72a00
+ogg_int64_t ov_raw_total(OggVorbis_File *vf,int i){ // FUNCTION: SHH 0x10c72a00 // STUB: SHH360 0x82be63a0
   if(vf->ready_state<OPENED)return OV_EINVAL;
   if(!vf->seekable || i>=vf->links)return OV_EINVAL;
   if(i<0){
@@ -934,7 +934,7 @@ ogg_int64_t ov_raw_total(OggVorbis_File *vf,int i){ // FUNCTION: SHH 0x10c72a00
 	    OV_EINVAL if the stream is not seekable (we can't know the
 	    length) or only partially open 
 */
-ogg_int64_t ov_pcm_total(OggVorbis_File *vf,int i){ // FUNCTION: SHH 0x10c72ad0
+ogg_int64_t ov_pcm_total(OggVorbis_File *vf,int i){ // FUNCTION: SHH 0x10c72ad0 // STUB: SHH360 0x82be6448
   if(vf->ready_state<OPENED)return OV_EINVAL;
   if(!vf->seekable || i>=vf->links)return OV_EINVAL;
   if(i<0){
@@ -953,7 +953,7 @@ ogg_int64_t ov_pcm_total(OggVorbis_File *vf,int i){ // FUNCTION: SHH 0x10c72ad0
 	    OV_EINVAL if the stream is not seekable (we can't know the
 	    length) or only partially open 
 */
-ogg_int64_t ov_time_total(OggVorbis_File *vf,int i){ // FUNCTION: SHH 0x10c72b80
+ogg_int64_t ov_time_total(OggVorbis_File *vf,int i){ // FUNCTION: SHH 0x10c72b80 // STUB: SHH360 0x82be64e8
   if(vf->ready_state<OPENED)return OV_EINVAL;
   if(!vf->seekable || i>=vf->links)return OV_EINVAL;
   if(i<0){
@@ -974,7 +974,7 @@ ogg_int64_t ov_time_total(OggVorbis_File *vf,int i){ // FUNCTION: SHH 0x10c72b80
 
    returns zero on success, nonzero on failure */
 
-int ov_raw_seek(OggVorbis_File *vf,ogg_int64_t pos){ // FUNCTION: SHH 0x10c72c60
+int ov_raw_seek(OggVorbis_File *vf,ogg_int64_t pos){ // FUNCTION: SHH 0x10c72c60 // STUB: SHH360 0x82be65a8
   ogg_stream_state *work_os=NULL;
   ogg_page og={0,0,0,0};
   ogg_packet op={0,0,0,0,0,0};
@@ -1128,7 +1128,7 @@ int ov_raw_seek(OggVorbis_File *vf,ogg_int64_t pos){ // FUNCTION: SHH 0x10c72c60
    Seek to the last [granule marked] page preceeding the specified pos
    location, such that decoding past the returned point will quickly
    arrive at the requested position. */
-int ov_pcm_seek_page(OggVorbis_File *vf,ogg_int64_t pos){ // FUNCTION: SHH 0x10c732b0
+int ov_pcm_seek_page(OggVorbis_File *vf,ogg_int64_t pos){ // FUNCTION: SHH 0x10c732b0 // STUB: SHH360 0x82be68d8
   int link=-1;
   ogg_int64_t result=0;
   ogg_int64_t total=ov_pcm_total(vf,-1);
@@ -1304,7 +1304,7 @@ int ov_pcm_seek_page(OggVorbis_File *vf,ogg_int64_t pos){ // FUNCTION: SHH 0x10c
 /* seek to a sample offset relative to the decompressed pcm stream 
    returns zero on success, nonzero on failure */
 
-int ov_pcm_seek(OggVorbis_File *vf,ogg_int64_t pos){ // FUNCTION: SHH 0x10c73bd0
+int ov_pcm_seek(OggVorbis_File *vf,ogg_int64_t pos){ // FUNCTION: SHH 0x10c73bd0 // STUB: SHH360 0x82be6da8
   ogg_packet op={0,0,0,0,0,0};
   ogg_page og={0,0,0,0};
   int thisblock,lastblock=0;
@@ -1404,7 +1404,7 @@ int ov_pcm_seek(OggVorbis_File *vf,ogg_int64_t pos){ // FUNCTION: SHH 0x10c73bd0
 
 /* seek to a playback time relative to the decompressed pcm stream 
    returns zero on success, nonzero on failure */
-int ov_time_seek(OggVorbis_File *vf,ogg_int64_t milliseconds){ // FUNCTION: SHH 0x10c74620
+int ov_time_seek(OggVorbis_File *vf,ogg_int64_t milliseconds){ // FUNCTION: SHH 0x10c74620 // STUB: SHH360 0x82be70c8
   /* translate time to PCM position and call ov_pcm_seek */
 
   int link=-1;
@@ -1434,7 +1434,7 @@ int ov_time_seek(OggVorbis_File *vf,ogg_int64_t milliseconds){ // FUNCTION: SHH 
 
 /* page-granularity version of ov_time_seek 
    returns zero on success, nonzero on failure */
-int ov_time_seek_page(OggVorbis_File *vf,ogg_int64_t milliseconds){ // FUNCTION: SHH 0x10c74780
+int ov_time_seek_page(OggVorbis_File *vf,ogg_int64_t milliseconds){ // FUNCTION: SHH 0x10c74780 // STUB: SHH360 0x82be71c8
   /* translate time to PCM position and call ov_pcm_seek */
 
   int link=-1;
@@ -1464,19 +1464,19 @@ int ov_time_seek_page(OggVorbis_File *vf,ogg_int64_t milliseconds){ // FUNCTION:
 
 /* tell the current stream offset cursor.  Note that seek followed by
    tell will likely not give the set offset due to caching */
-ogg_int64_t ov_raw_tell(OggVorbis_File *vf){ // FUNCTION: SHH 0x10c748e0
+ogg_int64_t ov_raw_tell(OggVorbis_File *vf){ // FUNCTION: SHH 0x10c748e0 // STUB: SHH360 0x82be72c8
   if(vf->ready_state<OPENED)return OV_EINVAL;
   return vf->offset;
 }
 
 /* return PCM offset (sample) of next PCM sample to be read */
-ogg_int64_t ov_pcm_tell(OggVorbis_File *vf){ // FUNCTION: SHH 0x10c74910
+ogg_int64_t ov_pcm_tell(OggVorbis_File *vf){ // FUNCTION: SHH 0x10c74910 // STUB: SHH360 0x82be72e8
   if(vf->ready_state<OPENED)return OV_EINVAL;
   return vf->pcm_offset;
 }
 
 /* return time offset (milliseconds) of next PCM sample to be read */
-ogg_int64_t ov_time_tell(OggVorbis_File *vf){ // FUNCTION: SHH 0x10c74940
+ogg_int64_t ov_time_tell(OggVorbis_File *vf){ // FUNCTION: SHH 0x10c74940 // STUB: SHH360 0x82be7308
   int link=0;
   ogg_int64_t pcm_total=0;
   ogg_int64_t time_total=0;
@@ -1505,7 +1505,7 @@ ogg_int64_t ov_time_tell(OggVorbis_File *vf){ // FUNCTION: SHH 0x10c74940
     current bitstream.  NULL in the case that the machine is not
     initialized */
 
-vorbis_info *ov_info(OggVorbis_File *vf,int link){ // FUNCTION: SHH 0x10c74a80
+vorbis_info *ov_info(OggVorbis_File *vf,int link){ // FUNCTION: SHH 0x10c74a80 // STUB: SHH360 0x82be7408
   if(vf->seekable){
     if(link>=vf->links)return NULL;
     if(link>=0){
@@ -1517,7 +1517,7 @@ vorbis_info *ov_info(OggVorbis_File *vf,int link){ // FUNCTION: SHH 0x10c74a80
 }
 
 /* grr, strong typing, grr, no templates/inheritence, grr */
-vorbis_comment *ov_comment(OggVorbis_File *vf,int link){ // FUNCTION: SHH 0x10c74ad0
+vorbis_comment *ov_comment(OggVorbis_File *vf,int link){ // FUNCTION: SHH 0x10c74ad0 // STUB: SHH360 0x82be7480
   if(vf->seekable){
     if(link>=vf->links)return NULL;
     if(link>=0){
@@ -1555,7 +1555,7 @@ vorbis_comment *ov_comment(OggVorbis_File *vf,int link){ // FUNCTION: SHH 0x10c7
 
 	    *section) set to the logical bitstream number */
 
-long ov_read(OggVorbis_File *vf,void *buffer,int bytes_req,int *bitstream){ // FUNCTION: SHH 0x10c74b20
+long ov_read(OggVorbis_File *vf,void *buffer,int bytes_req,int *bitstream){ // FUNCTION: SHH 0x10c74b20 // STUB: SHH360 0x82be74f8
 
   long samples;
   long channels;

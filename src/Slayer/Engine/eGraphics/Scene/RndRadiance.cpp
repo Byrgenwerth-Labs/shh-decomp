@@ -52,7 +52,7 @@ static TQuat s_radianceQuats[6];
 
 
 
-TRndRadianceNode::TRndRadianceNode() // FUNCTION: SHH 0x110f00e0
+TRndRadianceNode::TRndRadianceNode() // FUNCTION: SHH 0x110f00e0 // FUNCTION: SHH360 0x8291a858
 {
 }
 
@@ -65,7 +65,7 @@ TRndRadianceNode::TRndRadianceNode() // FUNCTION: SHH 0x110f00e0
 
 
 
-void TRndRadiance::Init(float step, float width, float height, float length, TVector& offset) // FUNCTION: SHH 0x110f0120
+void TRndRadiance::Init(float step, float width, float height, float length, TVector& offset) // FUNCTION: SHH 0x110f0120 // FUNCTION: SHH360 0x8291a860
 {
 	m_dimx = static_cast<unsigned int>(width / step);
 	m_dimy = static_cast<unsigned int>(height / step);
@@ -197,7 +197,7 @@ void TRndRadiance::Init(float step, float width, float height, float length, TVe
 
 
 
-unsigned int TRndRadiance::GetNodeOffset(const TRndNodeCoord& pos) // FUNCTION: SHH 0x110f2cc0
+unsigned int TRndRadiance::GetNodeOffset(const TRndNodeCoord& pos) // FUNCTION: SHH 0x110f2cc0 // FUNCTION: SHH360 0x8291a948
 {
 	int x = pos.m_x;
 	int y = pos.m_y;
@@ -217,7 +217,7 @@ unsigned int TRndRadiance::GetNodeOffset(const TRndNodeCoord& pos) // FUNCTION: 
 	return z * m_nodeDimy + y * m_nodeDimx + x;
 }
 
-bool TRndRadiance::GetNode(const TVector& inpos, TRndRadianceNodeHiRes& radianceNode, float& sunlightIntensity, const unsigned int beautylit) // FUNCTION: SHH 0x110f0290
+bool TRndRadiance::GetNode(const TVector& inpos, TRndRadianceNodeHiRes& radianceNode, float& sunlightIntensity, const unsigned int beautylit) // FUNCTION: SHH 0x110f0290 // STUB: SHH360 0x8291aab8
 {
 	if (m_pData)
 	{
@@ -467,7 +467,7 @@ bool TRndRadiance::GetNode(const TVector& inpos, TRndRadianceNodeHiRes& radiance
 
 
 
-TRndRadiance::TRndRadiance() // FUNCTION: SHH 0x110f1510
+TRndRadiance::TRndRadiance() // FUNCTION: SHH 0x110f1510 // STUB: SHH360 0x8291aea0
 {
 	m_pData = 0;
 	m_dimx = 0;
@@ -530,13 +530,13 @@ TRndRadiance::TRndRadiance() // FUNCTION: SHH 0x110f1510
 
 
 
-TRndRadiance::~TRndRadiance() // FUNCTION: SHH 0x110f1900
+TRndRadiance::~TRndRadiance() // FUNCTION: SHH 0x110f1900 // FUNCTION: SHH360 0x8291a9d0
 {
 	delete[] m_pData;
 }
 
 
-void TRndRadiance::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110f1930
+void TRndRadiance::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110f1930 // STUB: SHH360 0x8291b080
 {
 	archive << m_dimx;
 	if (m_dimx == 0)
@@ -702,5 +702,5 @@ void TRndRadiance::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110f193
 
 
 
-// FUNCTION: SHH 0x110f2ef0 ??$array_pool_new@G@@YAPAGI@Z
-// FUNCTION: SHH 0x110f2f50 ??$array_pool_new@UTRndRadianceNode@@@@YAPAUTRndRadianceNode@@I@Z
+// FUNCTION: SHH 0x110f2ef0 ??$array_pool_new@G@@YAPAGI@Z // FUNCTION: SHH360 0x8291a9d8
+// FUNCTION: SHH 0x110f2f50 ??$array_pool_new@UTRndRadianceNode@@@@YAPAUTRndRadianceNode@@I@Z // FUNCTION: SHH360 0x8291aa40

@@ -24,7 +24,7 @@
 #include "misc.h"
 #include "window_lookup.h"
 
-int vorbis_dsp_restart(vorbis_dsp_state *v){ // FUNCTION: SHH 0x10c67420
+int vorbis_dsp_restart(vorbis_dsp_state *v){ // FUNCTION: SHH 0x10c67420 // STUB: SHH360 0x82bddc70
   if(!v)return -1;
   {
     vorbis_info *vi=v->vi;
@@ -44,7 +44,7 @@ int vorbis_dsp_restart(vorbis_dsp_state *v){ // FUNCTION: SHH 0x10c67420
   return 0;
 }
 
-vorbis_dsp_state *vorbis_dsp_create(vorbis_info *vi){ // FUNCTION: SHH 0x10c674b0
+vorbis_dsp_state *vorbis_dsp_create(vorbis_info *vi){ // FUNCTION: SHH 0x10c674b0 // STUB: SHH360 0x82bddcc0
   int i;
 
   vorbis_dsp_state *v=_ogg_calloc(1,sizeof(*v));
@@ -68,7 +68,7 @@ vorbis_dsp_state *vorbis_dsp_create(vorbis_info *vi){ // FUNCTION: SHH 0x10c674b
   return v;
 }
 
-void vorbis_dsp_destroy(vorbis_dsp_state *v){ // FUNCTION: SHH 0x10c675a0
+void vorbis_dsp_destroy(vorbis_dsp_state *v){ // FUNCTION: SHH 0x10c675a0 // STUB: SHH360 0x82bdddb8
   int i;
   if(v){
     vorbis_info *vi=v->vi;
@@ -114,7 +114,7 @@ static LOOKUP_T *_vorbis_window(int left){
 }
 
 /* pcm==0 indicates we just want the pending samples, no more */
-int vorbis_dsp_pcmout(vorbis_dsp_state *v,ogg_int16_t *pcm,int samples){ // FUNCTION: SHH 0x10c67680
+int vorbis_dsp_pcmout(vorbis_dsp_state *v,ogg_int16_t *pcm,int samples){ // FUNCTION: SHH 0x10c67680 // STUB: SHH360 0x82bddf40
   vorbis_info *vi=v->vi;
   codec_setup_info *ci=(codec_setup_info *)vi->codec_setup;
   if(v->out_begin>-1 && v->out_begin<v->out_end){
@@ -135,13 +135,13 @@ int vorbis_dsp_pcmout(vorbis_dsp_state *v,ogg_int16_t *pcm,int samples){ // FUNC
   return(0);
 }
 
-int vorbis_dsp_read(vorbis_dsp_state *v,int s){ // FUNCTION: SHH 0x10c67930
+int vorbis_dsp_read(vorbis_dsp_state *v,int s){ // FUNCTION: SHH 0x10c67930 // STUB: SHH360 0x82bde028
   if(s && v->out_begin+s>v->out_end)return(OV_EINVAL);
   v->out_begin+=s;
   return(0);
 }
 
-long vorbis_packet_blocksize(vorbis_info *vi,ogg_packet *op){ // FUNCTION: SHH 0x10c67970
+long vorbis_packet_blocksize(vorbis_info *vi,ogg_packet *op){ // FUNCTION: SHH 0x10c67970 // STUB: SHH360 0x82bde068
   codec_setup_info     *ci=(codec_setup_info *)vi->codec_setup;
   oggpack_buffer       opb;
   int                  mode;
@@ -179,7 +179,7 @@ static int ilog(ogg_uint32_t v){
 }
 
 /* Require a work buffer for each channel before shifting the previous block. */
-int vorbis_dsp_synthesis(vorbis_dsp_state *vd,ogg_packet *op,int decodep){ // FUNCTION: SHH 0x10c67a10
+int vorbis_dsp_synthesis(vorbis_dsp_state *vd,ogg_packet *op,int decodep){ // FUNCTION: SHH 0x10c67a10 // STUB: SHH360 0x82bde130
   vorbis_info          *vi=vd->vi;
   codec_setup_info     *ci=(codec_setup_info *)vi->codec_setup;
   int                   mode,i;

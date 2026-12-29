@@ -146,7 +146,7 @@ StdAudioLock s_MemoryLock;
 
 
 
-void StdAudio::StdAudioMemory::Initialize() // FUNCTION: SHH 0x10c7dab0
+void StdAudio::StdAudioMemory::Initialize() // FUNCTION: SHH 0x10c7dab0 // STUB: SHH360 0x82bed620
 {
 	Mem_PushCategory("StdAudio generic memory pool", MEMORYGROUP_AUDIO);
 	dl_mspace_mallopt(M_TRIM_THRESHOLD, 1024 * 1024 * 1024);
@@ -185,7 +185,7 @@ void StdAudio::StdAudioMemory::Initialize() // FUNCTION: SHH 0x10c7dab0
 
 }
 
-void StdAudio::StdAudioMemory::ResetHeap() // FUNCTION: SHH 0x10c7db00
+void StdAudio::StdAudioMemory::ResetHeap() // FUNCTION: SHH 0x10c7db00 // STUB: SHH360 0x82bed680
 {
 	s_bAudioSoftHeapReset = 1;
 	dl_mspace_malloc_stats(s_AudioSpace);
@@ -194,12 +194,12 @@ void StdAudio::StdAudioMemory::ResetHeap() // FUNCTION: SHH 0x10c7db00
 
 }
 
-void StdAudio::StdAudioMemory::DisplayMemoryUsage() // FUNCTION: SHH 0x10c7db30
+void StdAudio::StdAudioMemory::DisplayMemoryUsage() // FUNCTION: SHH 0x10c7db30 // FUNCTION: SHH360 0x82bed700
 {
 	dl_mspace_malloc_stats(s_AudioSpace);
 }
 
-void StdAudio::StdAudioMemory::Shutdown() // FUNCTION: SHH 0x10c7db50
+void StdAudio::StdAudioMemory::Shutdown() // FUNCTION: SHH 0x10c7db50 // FUNCTION: SHH360 0x82bed710
 {
 	if (s_AudioSpace)
 		destroy_mspace(s_AudioSpace);
@@ -209,7 +209,7 @@ void StdAudio::StdAudioMemory::Shutdown() // FUNCTION: SHH 0x10c7db50
 
 
 
-void* StdAudio::StdAudioMemory::Malloc(unsigned int size) // FUNCTION: SHH 0x10c7db70
+void* StdAudio::StdAudioMemory::Malloc(unsigned int size) // FUNCTION: SHH 0x10c7db70 // STUB: SHH360 0x82bed728
 {
 	while (s_MemoryLock.Lock(reinterpret_cast<int>(&s_MemoryLock)) == SA_ERROR_CANNOT_LOCK)
 		StdAudioRest::Rest();
@@ -236,7 +236,7 @@ void* StdAudio::StdAudioMemory::Malloc(unsigned int size) // FUNCTION: SHH 0x10c
 
 }
 
-void* StdAudio::StdAudioMemory::Memalign(unsigned int alignment, unsigned int size) // FUNCTION: SHH 0x10c7dc10
+void* StdAudio::StdAudioMemory::Memalign(unsigned int alignment, unsigned int size) // FUNCTION: SHH 0x10c7dc10 // STUB: SHH360 0x82bed7a0
 {
 	while (s_MemoryLock.Lock(reinterpret_cast<int>(&s_MemoryLock)) == SA_ERROR_CANNOT_LOCK)
 		StdAudioRest::Rest();
@@ -258,7 +258,7 @@ void* StdAudio::StdAudioMemory::Memalign(unsigned int alignment, unsigned int si
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioMemory::Free(void* p) // FUNCTION: SHH 0x10c7dcb0
+StdAudio::SA_ERROR StdAudio::StdAudioMemory::Free(void* p) // FUNCTION: SHH 0x10c7dcb0 // STUB: SHH360 0x82bed820
 {
 	while (s_MemoryLock.Lock(reinterpret_cast<int>(&s_MemoryLock)) == SA_ERROR_CANNOT_LOCK)
 		StdAudioRest::Rest();
@@ -284,7 +284,7 @@ bool StdAudio::StdAudioMemory::IsValid(void* p) // FUNCTION: SHH 0x10c7dd00
 	return false;
 }
 
-void* StdAudio::StdAudioObject::operator new(unsigned int size) // FUNCTION: SHH 0x10c7dd70
+void* StdAudio::StdAudioObject::operator new(unsigned int size) // FUNCTION: SHH 0x10c7dd70 // STUB: SHH360 0x82bed890
 {
 	while (s_MemoryLock.Lock(reinterpret_cast<int>(&s_MemoryLock)) == SA_ERROR_CANNOT_LOCK)
 		StdAudioRest::Rest();
@@ -305,7 +305,7 @@ void* StdAudio::StdAudioObject::operator new(unsigned int size) // FUNCTION: SHH
 
 }
 
-void* StdAudio::StdAudioObject::operator new(unsigned int size, const char* file, int line) // FUNCTION: SHH 0x10c7de10
+void* StdAudio::StdAudioObject::operator new(unsigned int size, const char* file, int line) // FUNCTION: SHH 0x10c7de10 // STUB: SHH360 0x82bed908
 {
 	while (s_MemoryLock.Lock(reinterpret_cast<int>(&s_MemoryLock)) == SA_ERROR_CANNOT_LOCK)
 		StdAudioRest::Rest();
@@ -326,7 +326,7 @@ void* StdAudio::StdAudioObject::operator new(unsigned int size, const char* file
 
 }
 
-void StdAudio::StdAudioObject::operator delete(void* p) // FUNCTION: SHH 0x10c7deb0
+void StdAudio::StdAudioObject::operator delete(void* p) // FUNCTION: SHH 0x10c7deb0 // STUB: SHH360 0x82bed980
 {
 	while (s_MemoryLock.Lock(reinterpret_cast<int>(&s_MemoryLock)) == SA_ERROR_CANNOT_LOCK)
 		StdAudioRest::Rest();
@@ -339,7 +339,7 @@ void StdAudio::StdAudioObject::operator delete(void* p) // FUNCTION: SHH 0x10c7d
 
 }
 
-void StdAudio::StdAudioObject::operator delete(void* p, const char* file, int line) // FUNCTION: SHH 0x10c7def0
+void StdAudio::StdAudioObject::operator delete(void* p, const char* file, int line) // FUNCTION: SHH 0x10c7def0 // STUB: SHH360 0x82bed9f0
 {
 	while (s_MemoryLock.Lock(reinterpret_cast<int>(&s_MemoryLock)) == SA_ERROR_CANNOT_LOCK)
 		StdAudioRest::Rest();

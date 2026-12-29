@@ -4,7 +4,7 @@
 #include "StdFileName.h"
 #include <string.h>
 
-const char* FindNextOf(const char* pszData, const char* pszSearchFor) // FUNCTION: SHH 0x100bc150
+const char* FindNextOf(const char* pszData, const char* pszSearchFor) // FUNCTION: SHH 0x100bc150 // FUNCTION: SHH360 0x82c160f8
 {
 	const unsigned int nSearch = strlen(pszSearchFor) + 1;
 	for (;; ++pszData)
@@ -28,7 +28,7 @@ const char* FindNextOf(const char* pszData, const char* pszSearchFor) // FUNCTIO
 // GLOBAL: SHH 0x118e2200
 TTextReader TTextReader::s_NullReader;
 #include "StdDynArray.hpp"
-TTextReaderParams::TTextReaderParams(const char* pszSeparators, const char* pszDelimiters, const char* pszWhitespace, const char* pszCommentors) // FUNCTION: SHH 0x100bc1b0
+TTextReaderParams::TTextReaderParams(const char* pszSeparators, const char* pszDelimiters, const char* pszWhitespace, const char* pszCommentors) // FUNCTION: SHH 0x100bc1b0 // FUNCTION: SHH360 0x82c16160
 {
 	bIsXML = false;
 	bReturnSeparators = true;
@@ -46,7 +46,7 @@ TTextReaderParams::TTextReaderParams(const char* pszSeparators, const char* pszD
 	strFullSet = strSeparators + strDelimiters + strWhitespace + strCommentors + TString("\n\r");
 }
 
-TTextReaderParams::~TTextReaderParams() // FUNCTION: SHH 0x100bc3a0
+TTextReaderParams::~TTextReaderParams() // FUNCTION: SHH 0x100bc3a0 // FUNCTION: SHH360 0x82c162b0
 {
 }
 
@@ -54,7 +54,7 @@ TTextReaderParams::~TTextReaderParams() // FUNCTION: SHH 0x100bc3a0
 
 
 
-TTextReader::TTextLine::TTextLine() // FUNCTION: SHH 0x100bc440
+TTextReader::TTextLine::TTextLine() // FUNCTION: SHH 0x100bc440 // FUNCTION: SHH360 0x82c16310
 {
 	indexFirstString = 0;
 	indexStringCount = 0;
@@ -62,7 +62,7 @@ TTextReader::TTextLine::TTextLine() // FUNCTION: SHH 0x100bc440
 
 
 
-TTextReader::TTextReader(const TFileName& strFilename, const TTextReaderParams& aParams) // FUNCTION: SHH 0x100bdc60
+TTextReader::TTextReader(const TFileName& strFilename, const TTextReaderParams& aParams) // FUNCTION: SHH 0x100bdc60 // FUNCTION: SHH360 0x82c17c70
 {
 	Zero();
 	m_pParams = &aParams;
@@ -108,7 +108,7 @@ TTextReader::TTextReader(const TFileName& strFilename, const TTextReaderParams& 
 
 
 
-TTextReader::TTextReader(TArchive& archive, unsigned int length, const TTextReaderParams& aParams) // FUNCTION: SHH 0x100bde50
+TTextReader::TTextReader(TArchive& archive, unsigned int length, const TTextReaderParams& aParams) // FUNCTION: SHH 0x100bde50 // FUNCTION: SHH360 0x82c17e40
 {
 	Zero();
 	m_pParams = &aParams;
@@ -137,7 +137,7 @@ TTextReader::TTextReader(TArchive& archive, unsigned int length, const TTextRead
 
 
 
-TTextReader::TTextReader(const char* pszBuffer, unsigned int nBytes, const TTextReaderParams& aParams) // FUNCTION: SHH 0x100bdf60
+TTextReader::TTextReader(const char* pszBuffer, unsigned int nBytes, const TTextReaderParams& aParams) // FUNCTION: SHH 0x100bdf60 // FUNCTION: SHH360 0x82c17f38
 {
 	Zero();
 	m_pParams = &aParams;
@@ -150,12 +150,12 @@ TTextReader::TTextReader(const char* pszBuffer, unsigned int nBytes, const TText
 
 
 
-TTextReader::~TTextReader() // FUNCTION: SHH 0x100bd260
+TTextReader::~TTextReader() // FUNCTION: SHH 0x100bd260 // FUNCTION: SHH360 0x82c170e8
 {
 	UnInit();
 }
 
-void TTextReader::UnInit() // FUNCTION: SHH 0x100bd0f0
+void TTextReader::UnInit() // FUNCTION: SHH 0x100bd0f0 // FUNCTION: SHH360 0x82c16f88
 {
 	if (dLine)
 		delete[] dLine;
@@ -169,7 +169,7 @@ void TTextReader::UnInit() // FUNCTION: SHH 0x100bd0f0
 
 
 
-void TTextReader::Zero() // FUNCTION: SHH 0x100bcf80
+void TTextReader::Zero() // FUNCTION: SHH 0x100bcf80 // FUNCTION: SHH360 0x82c16dd8
 {
 	nLines = 0;
 	dLine = 0;
@@ -187,7 +187,7 @@ void TTextReader::Zero() // FUNCTION: SHH 0x100bcf80
 }
 
 
-bool TTextReader::Init(const char* pszBuffer, unsigned int nBytes) // FUNCTION: SHH 0x100bd8b0
+bool TTextReader::Init(const char* pszBuffer, unsigned int nBytes) // FUNCTION: SHH 0x100bd8b0 // STUB: SHH360 0x82c17780
 {
 	delete pBuffer; // The original releases the previous buffer with scalar delete.
 	pBuffer = 0;
@@ -285,7 +285,7 @@ bool TTextReader::Init(const char* pszBuffer, unsigned int nBytes) // FUNCTION: 
 
 
 
-bool TTextReader::MainSearch(const char*& pszCurrentPos) // FUNCTION: SHH 0x100bd640
+bool TTextReader::MainSearch(const char*& pszCurrentPos) // FUNCTION: SHH 0x100bd640 // FUNCTION: SHH360 0x82c174e0
 {
 	bool bContinue = true;
 	char cCurrent = *pszCurrentPos;
@@ -394,7 +394,7 @@ bool TTextReader::MainSearch(const char*& pszCurrentPos) // FUNCTION: SHH 0x100b
 
 
 
-void TTextReader::DelimiterSearch(char cDelimiter, const char*& pszCurrentPos) // FUNCTION: SHH 0x100bd500
+void TTextReader::DelimiterSearch(char cDelimiter, const char*& pszCurrentPos) // FUNCTION: SHH 0x100bd500 // FUNCTION: SHH360 0x82c173b8
 {
 	char pszSearchFor[] = " \n\r";
 	pszSearchFor[0] = cDelimiter;
@@ -429,14 +429,14 @@ void TTextReader::DelimiterSearch(char cDelimiter, const char*& pszCurrentPos) /
 
 
 
-void TTextReader::NewLine() // FUNCTION: SHH 0x100bd440
+void TTextReader::NewLine() // FUNCTION: SHH 0x100bd440 // FUNCTION: SHH360 0x82c17318
 {
 	TTextLine dummy;
 	m_pTextLineArray->Push(dummy);
 }
 
 
-void TTextReader::AddString(const char* pszNewString, unsigned int nBytes) // FUNCTION: SHH 0x100bd2d0
+void TTextReader::AddString(const char* pszNewString, unsigned int nBytes) // FUNCTION: SHH 0x100bd2d0 // FUNCTION: SHH360 0x82c17128
 {
 	if (m_pParams->bConvertToLowerCase)
 	{
@@ -472,20 +472,20 @@ void TTextReader::AddString(const char* pszNewString, unsigned int nBytes) // FU
 
 
 
-void TTextReader::AddError(const TString& strError) // FUNCTION: SHH 0x100bd470
+void TTextReader::AddError(const TString& strError) // FUNCTION: SHH 0x100bd470 // FUNCTION: SHH360 0x82c17350
 {
 	TString str("TTextReader : ");
 	str += strError;
 	m_dErrors.Push(str);
 }
 
-const char* TTextReader::GetString(unsigned int nIndex) const // FUNCTION: SHH 0x100bc460
+const char* TTextReader::GetString(unsigned int nIndex) const // FUNCTION: SHH 0x100bc460 // FUNCTION: SHH360 0x82c16320
 {
 	ASSERTMSG(nIndex < nStrings, TString((char*)"TTextReader::GetString being passed an index %d, and this is out of bounds (%d strings)", nIndex, nStrings));
 	return pBuffer + dIndexArray[nIndex];
 }
 
-const char* TTextReader::GetLineString(unsigned int nLine, unsigned int nString) const // FUNCTION: SHH 0x100bc570
+const char* TTextReader::GetLineString(unsigned int nLine, unsigned int nString) const // FUNCTION: SHH 0x100bc570 // STUB: SHH360 0x82c163c8
 {
 	const char* pString = 0;
 	if (nLine < nLines)
@@ -501,7 +501,7 @@ const char* TTextReader::GetLineString(unsigned int nLine, unsigned int nString)
 
 
 
-int TTextReader::GetLineStringCount(unsigned int nLine) // FUNCTION: SHH 0x100bc5b0
+int TTextReader::GetLineStringCount(unsigned int nLine) // FUNCTION: SHH 0x100bc5b0 // FUNCTION: SHH360 0x82c16408
 {
 	if (nLine >= nLines)
 		return 0;
@@ -509,7 +509,7 @@ int TTextReader::GetLineStringCount(unsigned int nLine) // FUNCTION: SHH 0x100bc
 }
 
 
-void TTextReader::Dump(const TFileName& pfnFileOut) const // FUNCTION: SHH 0x100bc9f0
+void TTextReader::Dump(const TFileName& pfnFileOut) const // FUNCTION: SHH 0x100bc9f0 // FUNCTION: SHH360 0x82c16780
 {
 	if (StdFile::Exists(pfnFileOut.GetFilePath(KEEP_EXT), false))
 		StdFile::Copy("Dump_Bak.txt", pfnFileOut.GetFilePath(KEEP_EXT), true);
@@ -565,35 +565,35 @@ template const TString& TArray<TString>::At(int) const;
 template void TArray<TString>::Push(const TString&);
 
 // FUNCTION: SHH 0x100bc5d0 ??0?$TArray@UTString@@@@QAE@XZ
-// FUNCTION: SHH 0x100bc600 ??0?$TArray@UTTextLine@TTextReader@@@@QAE@XZ
-// FUNCTION: SHH 0x100bc630 ?OnHeapSwitch@?$TArray@UTTextLine@TTextReader@@@@UAEXXZ
-// FUNCTION: SHH 0x100bc650 ?Length@?$TArray@UTTextLine@TTextReader@@@@QBEHXZ
+// FUNCTION: SHH 0x100bc600 ??0?$TArray@UTTextLine@TTextReader@@@@QAE@XZ // FUNCTION: SHH360 0x82c16430
+// FUNCTION: SHH 0x100bc630 ?OnHeapSwitch@?$TArray@UTTextLine@TTextReader@@@@UAEXXZ // FUNCTION: SHH360 0x82c16488
+// FUNCTION: SHH 0x100bc650 ?Length@?$TArray@UTTextLine@TTextReader@@@@QBEHXZ // FUNCTION: SHH360 0x82c164a8
 // FUNCTION: SHH 0x100bc660 ?At@?$TArray@UTString@@@@QBEABUTString@@H@Z
-// FUNCTION: SHH 0x100bc720 ?Begin@?$TArray@UTTextLine@TTextReader@@@@QAEPAUTTextLine@TTextReader@@XZ
-// FUNCTION: SHH 0x100bc730 ?End@?$TArray@UTTextLine@TTextReader@@@@QAEPAUTTextLine@TTextReader@@XZ
-// FUNCTION: SHH 0x100bc740 ?At@?$TArray@UTTextLine@TTextReader@@@@QAEAAUTTextLine@TTextReader@@H@Z
-// FUNCTION: SHH 0x100bc800 ?IsPtrType@?$type_utils@UTTextLine@TTextReader@@@@SA_NXZ
-// FUNCTION: SHH 0x100bc810 ?IsInGlobalHeap@?$type_utils@UTTextLine@TTextReader@@@@SA_NABUTTextLine@TTextReader@@@Z
-// FUNCTION: SHH 0x100bc820 ??$DestroyOpt@PAUTTextLine@TTextReader@@@detail@opt@@YAXPAUTTextLine@TTextReader@@0U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x100bc830 ?Allocate@?$TArray@UTTextLine@TTextReader@@@@CAPAUTTextLine@TTextReader@@H@Z
-// FUNCTION: SHH 0x100bc860 ??$placement_new@UTTextLine@TTextReader@@U12@@@YAPAUTTextLine@TTextReader@@PAXABU01@@Z
-// FUNCTION: SHH 0x100bc880 ??_GTTextReaderParams@@UAEPAXI@Z
+// FUNCTION: SHH 0x100bc720 ?Begin@?$TArray@UTTextLine@TTextReader@@@@QAEPAUTTextLine@TTextReader@@XZ // FUNCTION: SHH360 0x82c164b0
+// FUNCTION: SHH 0x100bc730 ?End@?$TArray@UTTextLine@TTextReader@@@@QAEPAUTTextLine@TTextReader@@XZ // FUNCTION: SHH360 0x82c164b8
+// FUNCTION: SHH 0x100bc740 ?At@?$TArray@UTTextLine@TTextReader@@@@QAEAAUTTextLine@TTextReader@@H@Z // FUNCTION: SHH360 0x82c164d0
+// FUNCTION: SHH 0x100bc800 ?IsPtrType@?$type_utils@UTTextLine@TTextReader@@@@SA_NXZ // FUNCTION: SHH360 0x82c16558
+// FUNCTION: SHH 0x100bc810 ?IsInGlobalHeap@?$type_utils@UTTextLine@TTextReader@@@@SA_NABUTTextLine@TTextReader@@@Z // FUNCTION: SHH360 0x82c16560
+// FUNCTION: SHH 0x100bc820 ??$DestroyOpt@PAUTTextLine@TTextReader@@@detail@opt@@YAXPAUTTextLine@TTextReader@@0U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82c16568
+// FUNCTION: SHH 0x100bc830 ?Allocate@?$TArray@UTTextLine@TTextReader@@@@CAPAUTTextLine@TTextReader@@H@Z // FUNCTION: SHH360 0x82c16570
+// FUNCTION: SHH 0x100bc860 ??$placement_new@UTTextLine@TTextReader@@U12@@@YAPAUTTextLine@TTextReader@@PAXABU01@@Z // FUNCTION: SHH360 0x82c16598
+// FUNCTION: SHH 0x100bc880 ??_GTTextReaderParams@@UAEPAXI@Z // FUNCTION: SHH360 0x82c165c0
 // FUNCTION: SHH 0x100bc8b0 ??A?$TArray@UTString@@@@QBEABUTString@@H@Z
-// FUNCTION: SHH 0x100bc8c0 ?Back@?$TArray@UTTextLine@TTextReader@@@@QAEAAUTTextLine@TTextReader@@XZ
-// FUNCTION: SHH 0x100bc8d0 ??A?$TArray@UTTextLine@TTextReader@@@@QAEAAUTTextLine@TTextReader@@H@Z
-// FUNCTION: SHH 0x100bc8e0 ??$Destroy@PAUTTextLine@TTextReader@@@opt@@YAXPAUTTextLine@TTextReader@@0@Z
-// FUNCTION: SHH 0x100bc8f0 ?Erase@?$TArray@UTTextLine@TTextReader@@@@QAEXPAUTTextLine@TTextReader@@0@Z
-// FUNCTION: SHH 0x100bc970 ??$UninitializedCopyOpt@PAUTTextLine@TTextReader@@PAU12@@detail@opt@@YAXPAUTTextLine@TTextReader@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x100bc9b0 ??$MoveOpt@PAUTTextLine@TTextReader@@PAU12@@detail@opt@@YAXPAUTTextLine@TTextReader@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x100bcc80 ??1?$TArray@UTTextLine@TTextReader@@@@UAE@XZ
-// FUNCTION: SHH 0x100bcd20 ?OnHeapReset@?$TArray@UTTextLine@TTextReader@@@@UAEXXZ
-// FUNCTION: SHH 0x100bcd70 ??_E?$TArray@UTTextLine@TTextReader@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x100bcda0 ??$UninitializedCopy@PAUTTextLine@TTextReader@@PAU12@@opt@@YAXPAUTTextLine@TTextReader@@00@Z
-// FUNCTION: SHH 0x100bcde0 ??$Move@PAUTTextLine@TTextReader@@PAU12@@opt@@YAXPAUTTextLine@TTextReader@@00@Z
-// FUNCTION: SHH 0x100bce20 ?MoveToNewBuffer@?$TArray@UTTextLine@TTextReader@@@@AAEXXZ
-// FUNCTION: SHH 0x100bce90 ?SetAllocLength@?$TArray@UTTextLine@TTextReader@@@@QAEXH@Z
-// FUNCTION: SHH 0x100bcfd0 ?Expand@?$TArray@UTTextLine@TTextReader@@@@AAEXH@Z
-// FUNCTION: SHH 0x100bd170 ?Add@?$TArray@UTTextLine@TTextReader@@@@QAEHABUTTextLine@TTextReader@@@Z
+// FUNCTION: SHH 0x100bc8c0 ?Back@?$TArray@UTTextLine@TTextReader@@@@QAEAAUTTextLine@TTextReader@@XZ // FUNCTION: SHH360 0x82c16640
+// FUNCTION: SHH 0x100bc8d0 ??A?$TArray@UTTextLine@TTextReader@@@@QAEAAUTTextLine@TTextReader@@H@Z // FUNCTION: SHH360 0x82c16650
+// FUNCTION: SHH 0x100bc8e0 ??$Destroy@PAUTTextLine@TTextReader@@@opt@@YAXPAUTTextLine@TTextReader@@0@Z // FUNCTION: SHH360 0x82c16658
+// FUNCTION: SHH 0x100bc8f0 ?Erase@?$TArray@UTTextLine@TTextReader@@@@QAEXPAUTTextLine@TTextReader@@0@Z // FUNCTION: SHH360 0x82c16660
+// FUNCTION: SHH 0x100bc970 ??$UninitializedCopyOpt@PAUTTextLine@TTextReader@@PAU12@@detail@opt@@YAXPAUTTextLine@TTextReader@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82c16710
+// FUNCTION: SHH 0x100bc9b0 ??$MoveOpt@PAUTTextLine@TTextReader@@PAU12@@detail@opt@@YAXPAUTTextLine@TTextReader@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82c16748
+// FUNCTION: SHH 0x100bcc80 ??1?$TArray@UTTextLine@TTextReader@@@@UAE@XZ // FUNCTION: SHH360 0x82c16a40
+// FUNCTION: SHH 0x100bcd20 ?OnHeapReset@?$TArray@UTTextLine@TTextReader@@@@UAEXXZ // FUNCTION: SHH360 0x82c16ab8
+// FUNCTION: SHH 0x100bcd70 ??_E?$TArray@UTTextLine@TTextReader@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82c16b20
+// FUNCTION: SHH 0x100bcda0 ??$UninitializedCopy@PAUTTextLine@TTextReader@@PAU12@@opt@@YAXPAUTTextLine@TTextReader@@00@Z // FUNCTION: SHH360 0x82c16b70
+// FUNCTION: SHH 0x100bcde0 ??$Move@PAUTTextLine@TTextReader@@PAU12@@opt@@YAXPAUTTextLine@TTextReader@@00@Z // FUNCTION: SHH360 0x82c16bb0
+// FUNCTION: SHH 0x100bce20 ?MoveToNewBuffer@?$TArray@UTTextLine@TTextReader@@@@AAEXXZ // FUNCTION: SHH360 0x82c16bf0
+// FUNCTION: SHH 0x100bce90 ?SetAllocLength@?$TArray@UTTextLine@TTextReader@@@@QAEXH@Z // FUNCTION: SHH360 0x82c16c90
+// FUNCTION: SHH 0x100bcfd0 ?Expand@?$TArray@UTTextLine@TTextReader@@@@AAEXH@Z // STUB: SHH360 0x82c16e48
+// FUNCTION: SHH 0x100bd170 ?Add@?$TArray@UTTextLine@TTextReader@@@@QAEHABUTTextLine@TTextReader@@@Z // FUNCTION: SHH360 0x82c17028
 // FUNCTION: SHH 0x100bd3f0 ?Push@?$TArray@UTString@@@@QAEXABUTString@@@Z
-// FUNCTION: SHH 0x100bd400 ?Push@?$TArray@UTTextLine@TTextReader@@@@QAEXABUTTextLine@TTextReader@@@Z
-// FUNCTION: SHH 0x100bd410 ??_GTTextReader@@UAEPAXI@Z
+// FUNCTION: SHH 0x100bd400 ?Push@?$TArray@UTTextLine@TTextReader@@@@QAEXABUTTextLine@TTextReader@@@Z // FUNCTION: SHH360 0x82c172a8
+// FUNCTION: SHH 0x100bd410 ??_GTTextReader@@UAEPAXI@Z // FUNCTION: SHH360 0x82c172b0

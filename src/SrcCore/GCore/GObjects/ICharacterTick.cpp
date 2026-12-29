@@ -57,7 +57,7 @@ inline TActiveProfilerGuard::~TActiveProfilerGuard() { m_pCharacter->m_profile->
 
 
 
-bool IsQuatNotIdentity(const TQuat& q) // FUNCTION: SHH 0x1057eed0
+bool IsQuatNotIdentity(const TQuat& q) // FUNCTION: SHH 0x1057eed0 // FUNCTION: SHH360 0x825763e0
 {
 	return q.x != 0.0 || q.y != 0.0 || q.z != 0.0;
 }
@@ -68,7 +68,7 @@ bool IsQuatNotIdentity(const TQuat& q) // FUNCTION: SHH 0x1057eed0
 
 
 
-bool ICharacter::GetAnimTickMovement(float dt, TVector& translation, TRotation& rotation) // FUNCTION: SHH 0x1057ef30
+bool ICharacter::GetAnimTickMovement(float dt, TVector& translation, TRotation& rotation) // FUNCTION: SHH 0x1057ef30 // STUB: SHH360 0x825768b8
 {
 	TQuat Q(false);
 	TVector T;
@@ -111,7 +111,7 @@ bool ICharacter::GetAnimTickMovement(float dt, TVector& translation, TRotation& 
 
 
 
-void ICharacter::TickPhysicsController(float elapsed) // FUNCTION: SHH 0x1057f110
+void ICharacter::TickPhysicsController(float elapsed) // FUNCTION: SHH 0x1057f110 // STUB: SHH360 0x82576420
 {
 
 
@@ -149,7 +149,7 @@ void ICharacter::TickPhysicsController(float elapsed) // FUNCTION: SHH 0x1057f11
 
 
 
-void ICharacter::TickScript(const TGTickParams& params) // FUNCTION: SHH 0x1057f1b0
+void ICharacter::TickScript(const TGTickParams& params) // FUNCTION: SHH 0x1057f1b0 // STUB: SHH360 0x82576af8
 {
 
 
@@ -283,7 +283,7 @@ void ICharacter::TickScript(const TGTickParams& params) // FUNCTION: SHH 0x1057f
 
 
 
-void ICharacter::TickCinematic(const TGTickParams& params) // FUNCTION: SHH 0x1057f760
+void ICharacter::TickCinematic(const TGTickParams& params) // FUNCTION: SHH 0x1057f760 // FUNCTION: SHH360 0x825764b8
 {
 	ASSERT(pState->m_runMode == CHARRUNMODE_CINEMATIC);
 
@@ -292,7 +292,7 @@ void ICharacter::TickCinematic(const TGTickParams& params) // FUNCTION: SHH 0x10
 
 
 
-bool ICharacter::CharRequiresFixedTick() // FUNCTION: SHH 0x1057f800
+bool ICharacter::CharRequiresFixedTick() // FUNCTION: SHH 0x1057f800 // FUNCTION: SHH360 0x82576548
 {
 	if (m_pPhysicsControl && m_pPhysicsControl->RequiresFixedTick())
 		return true;
@@ -309,7 +309,7 @@ bool ICharacter::CharRequiresFixedTick() // FUNCTION: SHH 0x1057f800
 
 
 
-void ICharacter::HackTickInitCalls(const TGTickParams& params) // FUNCTION: SHH 0x1057f840
+void ICharacter::HackTickInitCalls(const TGTickParams& params) // FUNCTION: SHH 0x1057f840 // STUB: SHH360 0x825779b8
 {
 	if (m_hackInitialized)
 		return;
@@ -359,7 +359,7 @@ void ICharacter::HackTickInitCalls(const TGTickParams& params) // FUNCTION: SHH 
 
 
 
-bool ICharacter::TickCheckForEarlyExit(const TGTickParams& params) // FUNCTION: SHH 0x1057fa10
+bool ICharacter::TickCheckForEarlyExit(const TGTickParams& params) // FUNCTION: SHH 0x1057fa10 // STUB: SHH360 0x82576598
 {
 
 	if (PlayingCinematic())
@@ -384,7 +384,7 @@ bool ICharacter::TickCheckForEarlyExit(const TGTickParams& params) // FUNCTION: 
 
 	return false;
 }
-int ICharacter::CreateGrowingBoundSet(float innerRadius, float outerRadius, float innerHeight, float outerHeight, int numBounds, float YOffset) // FUNCTION: SHH 0x1057fb20
+int ICharacter::CreateGrowingBoundSet(float innerRadius, float outerRadius, float innerHeight, float outerHeight, int numBounds, float YOffset) // FUNCTION: SHH 0x1057fb20 // STUB: SHH360 0x82578f48
 {
 	innerRadius = (innerRadius < 0.0) ? -innerRadius : innerRadius;
 	outerRadius = (outerRadius < 0.0) ? -outerRadius : outerRadius;
@@ -435,17 +435,17 @@ int ICharacter::CreateGrowingBoundSet(float innerRadius, float outerRadius, floa
 
 
 
-int ICharacter::CreateGrowingBoundSet(float extraRadius, float extraHeight, int numBounds, float YOffset) // FUNCTION: SHH 0x1057ff70
+int ICharacter::CreateGrowingBoundSet(float extraRadius, float extraHeight, int numBounds, float YOffset) // FUNCTION: SHH 0x1057ff70 // STUB: SHH360 0x82579130
 {
 	return CreateGrowingBoundSet(GetPrimaryBoundRadius(), GetPrimaryBoundRadius() + extraRadius,
 		GetPrimaryBoundHeight(), GetPrimaryBoundHeight() + extraHeight, numBounds, YOffset);
 }
-bool ICharacter::IsGrowingBoundActive() // FUNCTION: SHH 0x1057fff0
+bool ICharacter::IsGrowingBoundActive() // FUNCTION: SHH 0x1057fff0 // FUNCTION: SHH360 0x825766f0
 {
 	return m_growingBound > -1 && m_growingBoundSet > -1;
 }
 
-float ICharacter::GetGrowingBoundRadius() // FUNCTION: SHH 0x10580030
+float ICharacter::GetGrowingBoundRadius() // FUNCTION: SHH 0x10580030 // FUNCTION: SHH360 0x82577000
 {
 	if (m_growingBound > -1 && m_growingBoundSet > -1 &&
 		m_growingBoundSet < m_ddGrowingBound.Length())
@@ -457,7 +457,7 @@ float ICharacter::GetGrowingBoundRadius() // FUNCTION: SHH 0x10580030
 }
 
 
-bool ICharacter::EnableGrowingBound(bool bEnable, int boundSet, float speed) // FUNCTION: SHH 0x10580110
+bool ICharacter::EnableGrowingBound(bool bEnable, int boundSet, float speed) // FUNCTION: SHH 0x10580110 // FUNCTION: SHH360 0x825770a0
 {
 	if (boundSet >= m_ddGrowingBound.Length() || boundSet < 0)
 		return false;
@@ -491,7 +491,7 @@ bool ICharacter::EnableGrowingBound(bool bEnable, int boundSet, float speed) // 
 	return true;
 }
 
-void ICharacter::TickGrowingBounds(float elapsed) // FUNCTION: SHH 0x10580320
+void ICharacter::TickGrowingBounds(float elapsed) // FUNCTION: SHH 0x10580320 // FUNCTION: SHH360 0x82577238
 {
 	if (m_growingBound > -1 && m_growingBoundSet > -1 &&
 		m_growingBoundSet < m_ddGrowingBound.Length() &&
@@ -540,7 +540,7 @@ void ICharacter::TickGrowingBounds(float elapsed) // FUNCTION: SHH 0x10580320
 
 
 
-void ICharacter::Tick(const TGTickParams& params) // FUNCTION: SHH 0x105807f0 // MATCH-PENDING: R17, one code-free statement (line 658) at X360 _d lines 647-658 (no code there; owner ruling 2026-12-11)
+void ICharacter::Tick(const TGTickParams& params) // FUNCTION: SHH 0x105807f0 // MATCH-PENDING: R17, one code-free statement (line 658) at X360 _d lines 647-658 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x82577e08
 {
 	TScopeTimer st_ICharacterTick(__FILE__, __LINE__, "ICharacterTick");
 
@@ -831,7 +831,7 @@ void ICharacter::Tick(const TGTickParams& params) // FUNCTION: SHH 0x105807f0 //
 }
 
 
-void ICharacter::HandleCharacterBumping(float deltaTime) // FUNCTION: SHH 0x10582290
+void ICharacter::HandleCharacterBumping(float deltaTime) // FUNCTION: SHH 0x10582290 // STUB: SHH360 0x825775d0
 {	if (m_dBumpList.Length() == 0)
 		return;
 
@@ -907,7 +907,7 @@ void ICharacter::HandleCharacterBumping(float deltaTime) // FUNCTION: SHH 0x1058
 		m_dBumpList.Clear();
 }
 
-void ICharacter::TickDeath(float deltaTime) // FUNCTION: SHH 0x10582970
+void ICharacter::TickDeath(float deltaTime) // FUNCTION: SHH 0x10582970 // STUB: SHH360 0x82576718
 {
 	if (m_isDeathInitiated)
 	{
@@ -918,7 +918,7 @@ void ICharacter::TickDeath(float deltaTime) // FUNCTION: SHH 0x10582970
 	}
 }
 
-void ICharacter::TickDelayedScripts(float deltaTime) // FUNCTION: SHH 0x10582a20
+void ICharacter::TickDelayedScripts(float deltaTime) // FUNCTION: SHH 0x10582a20 // FUNCTION: SHH360 0x82577b58
 {
 	for (int i = 0; i < m_dDelayedScripts.Length(); ++i)
 	{
@@ -931,7 +931,7 @@ void ICharacter::TickDelayedScripts(float deltaTime) // FUNCTION: SHH 0x10582a20
 	}
 }
 
-void ICharacter::TickDialog() // FUNCTION: SHH 0x10582b00
+void ICharacter::TickDialog() // FUNCTION: SHH 0x10582b00 // STUB: SHH360 0x82576f18
 {
 	if (DLG.m_bufferTicks > 0 && !DLG.m_bufferDialog.IsEmpty())
 	{
@@ -955,15 +955,15 @@ void ICharacter::TickDialog() // FUNCTION: SHH 0x10582b00
 	}
 }
 
-// FUNCTION: SHH 0x10583d80 ?At@?$TArray@U?$TArray@H@@@@QAEAAU?$TArray@H@@H@Z
-// FUNCTION: SHH 0x10583e70 ?Add@?$TArray@U?$TArray@H@@@@QAEHABU?$TArray@H@@@Z
-// FUNCTION: SHH 0x10584030 ?Expand@?$TArray@U?$TArray@H@@@@AAEXH@Z
-// FUNCTION: SHH 0x105840d0 ?MoveToNewBuffer@?$TArray@U?$TArray@H@@@@AAEXXZ
-// FUNCTION: SHH 0x10584150 ?SetAllocLength@?$TArray@U?$TArray@H@@@@QAEXH@Z
-// FUNCTION: SHH 0x105842b0 ?Allocate@?$TArray@U?$TArray@H@@@@CAPAU?$TArray@H@@H@Z
-// FUNCTION: SHH 0x10584300 ??$UninitializedCopy@PAU?$TArray@H@@PAU1@@opt@@YAXPAU?$TArray@H@@00@Z
-// FUNCTION: SHH 0x105843c0 ?Erase@?$TArray@U?$TArray@H@@@@QAEXPAU?$TArray@H@@0@Z
-// FUNCTION: SHH 0x105844e0 ??$Move@PAU?$TArray@H@@PAU1@@opt@@YAXPAU?$TArray@H@@00@Z
+// FUNCTION: SHH 0x10583d80 ?At@?$TArray@U?$TArray@H@@@@QAEAAU?$TArray@H@@H@Z // FUNCTION: SHH360 0x825767f8
+// FUNCTION: SHH 0x10583e70 ?Add@?$TArray@U?$TArray@H@@@@QAEHABU?$TArray@H@@@Z // FUNCTION: SHH360 0x82578e38
+// FUNCTION: SHH 0x10584030 ?Expand@?$TArray@U?$TArray@H@@@@AAEXH@Z // STUB: SHH360 0x82578d90
+// FUNCTION: SHH 0x105840d0 ?MoveToNewBuffer@?$TArray@U?$TArray@H@@@@AAEXXZ // FUNCTION: SHH360 0x82578c08
+// FUNCTION: SHH 0x10584150 ?SetAllocLength@?$TArray@U?$TArray@H@@@@QAEXH@Z // FUNCTION: SHH360 0x82578c98
+// FUNCTION: SHH 0x105842b0 ?Allocate@?$TArray@U?$TArray@H@@@@CAPAU?$TArray@H@@H@Z // FUNCTION: SHH360 0x82576890
+// FUNCTION: SHH 0x10584300 ??$UninitializedCopy@PAU?$TArray@H@@PAU1@@opt@@YAXPAU?$TArray@H@@00@Z // FUNCTION: SHH360 0x82578ba8
+// FUNCTION: SHH 0x105843c0 ?Erase@?$TArray@U?$TArray@H@@@@QAEXPAU?$TArray@H@@0@Z // FUNCTION: SHH360 0x82577d28
+// FUNCTION: SHH 0x105844e0 ??$Move@PAU?$TArray@H@@PAU1@@opt@@YAXPAU?$TArray@H@@00@Z // FUNCTION: SHH360 0x82578bd8
 
 template TArray<int>& TArray<TArray<int> >::At(int);
 template int TArray<TArray<int> >::Add(TArray<int> const&);
@@ -975,7 +975,7 @@ template void opt::UninitializedCopy<TArray<int>*, TArray<int>*>(TArray<int>*, T
 template void TArray<TArray<int> >::Erase(TArray<int>*, TArray<int>*);
 template void opt::Move<TArray<int>*, TArray<int>*>(TArray<int>*, TArray<int>*, TArray<int>*);
 
-// FUNCTION: SHH 0x10583c20 ?Remove@?$TArray@UTDelayedScript@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10583c20 ?Remove@?$TArray@UTDelayedScript@@@@QAE_NH@Z // FUNCTION: SHH360 0x82577af8
 template bool TArray<TDelayedScript>::Remove(int);
-// FUNCTION: SHH 0x10583c90 ?At@?$TArray@UTDelayedScript@@@@QAEAAUTDelayedScript@@H@Z
+// FUNCTION: SHH 0x10583c90 ?At@?$TArray@UTDelayedScript@@@@QAEAAUTDelayedScript@@H@Z // FUNCTION: SHH360 0x82576770
 template TDelayedScript& TArray<TDelayedScript>::At(int);

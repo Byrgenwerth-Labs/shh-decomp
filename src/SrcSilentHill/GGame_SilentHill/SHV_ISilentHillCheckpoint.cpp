@@ -36,7 +36,7 @@
 
 
 
-INSTANCE_IMPLEMENT(ISilentHillCheckpoint, IPointSpawnPlayer) // FUNCTION: SHH 0x10e325a0 // FUNCTION: SHH 0x10e325b0 // FUNCTION: SHH 0x10e325c0 // FUNCTION: SHH 0x10e325d0 // FUNCTION: SHH 0x10e325e0
+INSTANCE_IMPLEMENT(ISilentHillCheckpoint, IPointSpawnPlayer) // FUNCTION: SHH 0x10e325a0 // FUNCTION: SHH 0x10e325b0 // FUNCTION: SHH 0x10e325c0 // FUNCTION: SHH 0x10e325d0 // FUNCTION: SHH 0x10e325e0 // FUNCTION: SHH360 0x82b2ebb0 // FUNCTION: SHH360 0x82b2ebc0 // FUNCTION: SHH360 0x82b2ebd0 // FUNCTION: SHH360 0x82b2ebd8 // STUB: SHH360 0x82b2ebe8
 
 
 
@@ -45,7 +45,7 @@ INSTANCE_IMPLEMENT(ISilentHillCheckpoint, IPointSpawnPlayer) // FUNCTION: SHH 0x
 
 
 
-ISilentHillCheckpoint::ISilentHillCheckpoint() // FUNCTION: SHH 0x10e32620
+ISilentHillCheckpoint::ISilentHillCheckpoint() // FUNCTION: SHH 0x10e32620 // FUNCTION: SHH360 0x82b2fdc8
 {
 	m_radius = 36.0f;
 	m_height = 64.0f;
@@ -57,7 +57,7 @@ ISilentHillCheckpoint::ISilentHillCheckpoint() // FUNCTION: SHH 0x10e32620
 	managerFlags |= MANAGERFLAG_UNK40;
 }
 
-bool ISilentHillCheckpoint::Init() // FUNCTION: SHH 0x10e326b0
+bool ISilentHillCheckpoint::Init() // FUNCTION: SHH 0x10e326b0 // FUNCTION: SHH360 0x82b2fbb0
 {
 	if (!Parent::Init())
 		return false;
@@ -65,14 +65,14 @@ bool ISilentHillCheckpoint::Init() // FUNCTION: SHH 0x10e326b0
 	return true;
 }
 
-void ISilentHillCheckpoint::CreateBound() // FUNCTION: SHH 0x10e326e0
+void ISilentHillCheckpoint::CreateBound() // FUNCTION: SHH 0x10e326e0 // FUNCTION: SHH360 0x82b2f7a0
 {
 	physics::InitPhysics(this, physics::TObjectParams());
 
 	physics::collision::CreatePhantom(this, physics::TPhantomProps(PHYSICS_CLASS_PLAYER_ONLY), physics::CreateShape(physics::TCylinderProps(m_radius, m_height)));
 }
 
-void ISilentHillCheckpoint::Trigger() // FUNCTION: SHH 0x10e328f0
+void ISilentHillCheckpoint::Trigger() // FUNCTION: SHH 0x10e328f0 // FUNCTION: SHH360 0x82b2fc10
 {
 	Parent::Trigger();
 	if (m_bTriggered && m_bTriggerOnlyOnce)
@@ -81,7 +81,7 @@ void ISilentHillCheckpoint::Trigger() // FUNCTION: SHH 0x10e328f0
 	SaveCheckpoint();
 }
 
-void ISilentHillCheckpoint::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x10e32940
+void ISilentHillCheckpoint::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x10e32940 // FUNCTION: SHH360 0x82b2ec18
 {
 	if (Ghosted())
 		return;
@@ -106,14 +106,14 @@ void ISilentHillCheckpoint::Event_Touch(const TEventParams_Touch& params) // FUN
 
 }
 
-bool ISilentHillCheckpoint::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e329d0
+bool ISilentHillCheckpoint::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e329d0 // FUNCTION: SHH360 0x82b2ecc0
 {
 	IObject::SerializePersistentData(aArchive);
 	aArchive << m_bTriggered;
 	return aArchive.errorMessage == 0;
 }
 
-void ISilentHillCheckpoint::SendMessageToUserInterface() // FUNCTION: SHH 0x10e32a10
+void ISilentHillCheckpoint::SendMessageToUserInterface() // FUNCTION: SHH 0x10e32a10 // FUNCTION: SHH360 0x82b2ed20
 {
 	// blocked: scores MATCH in match.exe; unit vtables MISMATCH (IPointSpawnPlayer is partial in IPoint.h), so it stays STUB
 
@@ -121,7 +121,7 @@ void ISilentHillCheckpoint::SendMessageToUserInterface() // FUNCTION: SHH 0x10e3
 
 }
 
-void ISilentHillCheckpoint::SaveCheckpoint() // FUNCTION: SHH 0x10e32a20
+void ISilentHillCheckpoint::SaveCheckpoint() // FUNCTION: SHH 0x10e32a20 // FUNCTION: SHH360 0x82b2f870
 {
 	SendMessageToUserInterface();
 
@@ -135,14 +135,14 @@ void ISilentHillCheckpoint::SaveCheckpoint() // FUNCTION: SHH 0x10e32a20
 	TSilentHillPersistentDataManager::GetInstance()->SaveCheckpoint();
 }
 
-void ISilentHillCheckpoint::SpawnPlayer(ICharacter* pPlayer) // FUNCTION: SHH 0x10e32b00
+void ISilentHillCheckpoint::SpawnPlayer(ICharacter* pPlayer) // FUNCTION: SHH 0x10e32b00 // FUNCTION: SHH360 0x82b2ed28
 {
 	m_bSpawningPlayer = true;
 	Parent::SpawnPlayer(pPlayer);
 }
 
 
-void ISilentHillCheckpoint::Prop_Serialize() // FUNCTION: SHH 0x10e32b30
+void ISilentHillCheckpoint::Prop_Serialize() // FUNCTION: SHH 0x10e32b30 // FUNCTION: SHH360 0x82b2ed38
 {
 	Parent::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddBool("Silent", m_bSilent, 0)->SetHelpText("If true, the checkpoint will not display a message when triggered.");
@@ -152,7 +152,7 @@ void ISilentHillCheckpoint::Prop_Serialize() // FUNCTION: SHH 0x10e32b30
 	GetClassScriptDef()->Prop_AddFlt("Height", m_height, 0, 0.0f, 256.0f)->SetHelpText("The height of the bound.");
 }
 
-void ISilentHillCheckpoint::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10e32c60
+void ISilentHillCheckpoint::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10e32c60 // FUNCTION: SHH360 0x82b2ffd0
 {
 	Parent::SlayEd_QueryDrawInfo(dList);
 
@@ -162,7 +162,7 @@ void ISilentHillCheckpoint::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dLis
 	dList.Add(pData);
 }
 
-const char* ISilentHillCheckpoint::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10e32e10
+const char* ISilentHillCheckpoint::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10e32e10 // FUNCTION: SHH360 0x82b2ee58
 {
 	return "checkpoint";
 }
@@ -170,14 +170,14 @@ const char* ISilentHillCheckpoint::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0
 
 
 
-INSTANCE_IMPLEMENT(ISilentHillSavePoint, ISilentHillCheckpoint) // FUNCTION: SHH 0x10e32e20 // FUNCTION: SHH 0x10e32e30 // FUNCTION: SHH 0x10e32e40 // FUNCTION: SHH 0x10e32e50 // FUNCTION: SHH 0x10e32e60
+INSTANCE_IMPLEMENT(ISilentHillSavePoint, ISilentHillCheckpoint) // FUNCTION: SHH 0x10e32e20 // FUNCTION: SHH 0x10e32e30 // FUNCTION: SHH 0x10e32e40 // FUNCTION: SHH 0x10e32e50 // FUNCTION: SHH 0x10e32e60 // FUNCTION: SHH360 0x82b2ee70 // FUNCTION: SHH360 0x82b2ee80 // FUNCTION: SHH360 0x82b2ee90 // FUNCTION: SHH360 0x82b2ee98 // STUB: SHH360 0x82b2eea8
 
 
-ISilentHillSavePoint::ISilentHillSavePoint() : m_pTriggerWhenPlayerSaves(0) // FUNCTION: SHH 0x10e32ea0
+ISilentHillSavePoint::ISilentHillSavePoint() : m_pTriggerWhenPlayerSaves(0) // FUNCTION: SHH 0x10e32ea0 // FUNCTION: SHH360 0x82b30088
 {
 }
 
-void ISilentHillSavePoint::Prop_Serialize() // FUNCTION: SHH 0x10e32ee0
+void ISilentHillSavePoint::Prop_Serialize() // FUNCTION: SHH 0x10e32ee0 // FUNCTION: SHH360 0x82b30458
 {
 	Parent::Prop_Serialize();
 
@@ -189,7 +189,7 @@ void ISilentHillSavePoint::Prop_Serialize() // FUNCTION: SHH 0x10e32ee0
 	pProperty->SetHelpText("The object to trigger when the player uses this save point.");
 }
 
-void ISilentHillSavePoint::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e32f40
+void ISilentHillSavePoint::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e32f40 // STUB: SHH360 0x82b2fc68
 {
 	IObject::Tick(params);
 
@@ -236,7 +236,7 @@ void ISilentHillSavePoint::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1
 	}
 }
 
-void ISilentHillSavePoint::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x10e33110
+void ISilentHillSavePoint::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x10e33110 // FUNCTION: SHH360 0x82b2f948
 {
 	Parent::Event_Touch(params);
 	if (Ghosted())
@@ -252,7 +252,7 @@ void ISilentHillSavePoint::Event_Touch(const TEventParams_Touch& params) // FUNC
 
 }
 
-void ISilentHillSavePoint::Event_UnTouch(const TEventParams_UnTouch& params) // FUNCTION: SHH 0x10e33170
+void ISilentHillSavePoint::Event_UnTouch(const TEventParams_UnTouch& params) // FUNCTION: SHH 0x10e33170 // FUNCTION: SHH360 0x82b2f9b0
 {
 	if (params.m_pObject != TGO::GetPlayer())
 		return;
@@ -262,32 +262,32 @@ void ISilentHillSavePoint::Event_UnTouch(const TEventParams_UnTouch& params) // 
 
 }
 
-void ISilentHillSavePoint::Activate() // FUNCTION: SHH 0x10e331a0
+void ISilentHillSavePoint::Activate() // FUNCTION: SHH 0x10e331a0 // FUNCTION: SHH360 0x82b2eed8
 {
 	((_UI::ISilentHillUIManager*)_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->TextMessage_Queue(TIDStringLiteral("IDS_SHELL_SAVE_PROMPT"), TIDStringLiteral("White"), -1.0f, 1, 3, false);
 
 	SetManagerFlags(managerFlags | 8);
 }
 
-void ISilentHillSavePoint::Deactivate() // FUNCTION: SHH 0x10e33290
+void ISilentHillSavePoint::Deactivate() // FUNCTION: SHH 0x10e33290 // FUNCTION: SHH360 0x82b2efa8
 {
 	((_UI::ISilentHillUIManager*)_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->TextMessage_Remove(TIDStringLiteral("IDS_SHELL_SAVE_PROMPT"));
 
 	SetManagerFlags(managerFlags & ~8);
 }
 
-bool ISilentHillSavePoint::IsActive() // FUNCTION: SHH 0x10e33330
+bool ISilentHillSavePoint::IsActive() // FUNCTION: SHH 0x10e33330 // FUNCTION: SHH360 0x82b2f028
 {
 	// Original quirk (R36): uses logical && instead of bitwise &
 	return (managerFlags && 8);
 }
 
-void ISilentHillSavePoint::LaunchSaveScreen() // FUNCTION: SHH 0x10e33370
+void ISilentHillSavePoint::LaunchSaveScreen() // FUNCTION: SHH 0x10e33370 // FUNCTION: SHH360 0x82b2f040
 {
 	((_UI::ISilentHillUIManager*)_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->SaveGame_StartLoadGame();
 }
 
-const char* ISilentHillSavePoint::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10e33390
+const char* ISilentHillSavePoint::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10e33390 // FUNCTION: SHH360 0x82b2f068
 {
 	return "save_point";
 }
@@ -295,63 +295,63 @@ const char* ISilentHillSavePoint::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x
 
 
 
-INSTANCE_IMPLEMENT(ISilentHillGameOver, IEntity) // FUNCTION: SHH 0x10e333a0 // FUNCTION: SHH 0x10e333b0 // FUNCTION: SHH 0x10e333c0 // FUNCTION: SHH 0x10e333d0 // FUNCTION: SHH 0x10e333e0
+INSTANCE_IMPLEMENT(ISilentHillGameOver, IEntity) // FUNCTION: SHH 0x10e333a0 // FUNCTION: SHH 0x10e333b0 // FUNCTION: SHH 0x10e333c0 // FUNCTION: SHH 0x10e333d0 // FUNCTION: SHH 0x10e333e0 // FUNCTION: SHH360 0x82b2f080 // FUNCTION: SHH360 0x82b2f090 // FUNCTION: SHH360 0x82b2f0a0 // FUNCTION: SHH360 0x82b2f0a8 // STUB: SHH360 0x82b2f0b8
 
-void ISilentHillGameOver::Trigger() // FUNCTION: SHH 0x10e33420
+void ISilentHillGameOver::Trigger() // FUNCTION: SHH 0x10e33420 // FUNCTION: SHH360 0x82b2f0e8
 {
 	Parent::Trigger();
 	((_UI::ISilentHillUIManager*)_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->Death_TriggerScreen();
 }
 
-void ISilentHillGameOver::Prop_Serialize() // FUNCTION: SHH 0x10e33450
+void ISilentHillGameOver::Prop_Serialize() // FUNCTION: SHH 0x10e33450 // FUNCTION: SHH360 0x82b2f118
 {
 	IObject::Prop_Serialize();
 	GetScriptDef()->Prop_AddIDStr("Game Over Message", m_textTag, 0)->SetHelpText("The tag from the strings file to send to the game over screen.");
 }
 
-const char* ISilentHillGameOver::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10e334b0
+const char* ISilentHillGameOver::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10e334b0 // FUNCTION: SHH360 0x82b2f178
 {
 	return "game_over";
 }
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10e339d0 ??_GISilentHillCheckpoint@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e33bc0 ??_EISilentHillSavePoint@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e33fc0 ??_E?$TScriptDefTemplate@UISilentHillCheckpoint@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e34360 ??_E?$TScriptDefTemplate@UISilentHillSavePoint@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e34850 ??_E?$TScriptDefTemplate@UISilentHillGameOver@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e339d0 ??_GISilentHillCheckpoint@@UAEPAXI@Z // FUNCTION: SHH360 0x82b2ff68
+// FUNCTION: SHH 0x10e33bc0 ??_EISilentHillSavePoint@@UAEPAXI@Z // FUNCTION: SHH360 0x82b301f0
+// FUNCTION: SHH 0x10e33fc0 ??_E?$TScriptDefTemplate@UISilentHillCheckpoint@@@@UAEPAXI@Z // STUB: SHH360 0x82b2f508
+// FUNCTION: SHH 0x10e34360 ??_E?$TScriptDefTemplate@UISilentHillSavePoint@@@@UAEPAXI@Z // STUB: SHH360 0x82b2f558
+// FUNCTION: SHH 0x10e34850 ??_E?$TScriptDefTemplate@UISilentHillGameOver@@@@UAEPAXI@Z // STUB: SHH360 0x82b2f5a8
 // FUNCTION: SHH 0x10e348a0 ??_GISilentHillGameOver@@UAEPAXI@Z
 
-// FUNCTION: SHH 0x10e33c70 ?CreateInstance@?$TScriptDefTemplate@UISilentHillCheckpoint@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10e33c70 ?CreateInstance@?$TScriptDefTemplate@UISilentHillCheckpoint@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b2f1e0
 template IInstance* TScriptDefTemplate<ISilentHillCheckpoint>::CreateInstance();
-// FUNCTION: SHH 0x10e33df0 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillCheckpoint@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10e33df0 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillCheckpoint@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b2fa00
 template TTypeInfoPrim TScriptDefTemplate<ISilentHillCheckpoint>::GetTypeInfo();
-// FUNCTION: SHH 0x10e33e20 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillCheckpoint@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10e33e20 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillCheckpoint@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b30258
 template IInstance* TScriptDefTemplate<ISilentHillCheckpoint>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10e34010 ?CreateInstance@?$TScriptDefTemplate@UISilentHillSavePoint@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10e34010 ?CreateInstance@?$TScriptDefTemplate@UISilentHillSavePoint@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b2f310
 template IInstance* TScriptDefTemplate<ISilentHillSavePoint>::CreateInstance();
-// FUNCTION: SHH 0x10e34190 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillSavePoint@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10e34190 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillSavePoint@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b2fa38
 template TTypeInfoPrim TScriptDefTemplate<ISilentHillSavePoint>::GetTypeInfo();
-// FUNCTION: SHH 0x10e341c0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillSavePoint@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10e341c0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillSavePoint@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b30350
 template IInstance* TScriptDefTemplate<ISilentHillSavePoint>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10e343b0 ?CreateInstance@?$TScriptDefTemplate@UISilentHillGameOver@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10e343b0 ?CreateInstance@?$TScriptDefTemplate@UISilentHillGameOver@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b2f430
 template IInstance* TScriptDefTemplate<ISilentHillGameOver>::CreateInstance();
-// FUNCTION: SHH 0x10e34530 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillGameOver@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10e34530 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillGameOver@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b2fa70
 template TTypeInfoPrim TScriptDefTemplate<ISilentHillGameOver>::GetTypeInfo();
-// FUNCTION: SHH 0x10e34560 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillGameOver@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10e34560 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillGameOver@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b2faa8
 template IInstance* TScriptDefTemplate<ISilentHillGameOver>::CreateDefaultInstance();
 
-// FUNCTION: SHH 0x10e33890 ?GetTypeInfo@ISilentHillCheckpoint@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e338c0 ?IsTypeOf@ISilentHillCheckpoint@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10e33960 ?GetParentTypeInfo@ISilentHillCheckpoint@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e33990 ?GetTypeName@ISilentHillCheckpoint@@UAEPBDXZ
-// FUNCTION: SHH 0x10e339b0 ?IsEditorType@ISilentHillCheckpoint@@UBE_NXZ
-// FUNCTION: SHH 0x10e33a80 ?GetTypeInfo@ISilentHillSavePoint@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e33ab0 ?IsTypeOf@ISilentHillSavePoint@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10e33b50 ?GetParentTypeInfo@ISilentHillSavePoint@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e33b80 ?GetTypeName@ISilentHillSavePoint@@UAEPBDXZ
-// FUNCTION: SHH 0x10e33ba0 ?IsEditorType@ISilentHillSavePoint@@UBE_NXZ
+// FUNCTION: SHH 0x10e33890 ?GetTypeInfo@ISilentHillCheckpoint@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b2fe68
+// FUNCTION: SHH 0x10e338c0 ?IsTypeOf@ISilentHillCheckpoint@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82b2fea0
+// FUNCTION: SHH 0x10e33960 ?GetParentTypeInfo@ISilentHillCheckpoint@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b2ff30
+// FUNCTION: SHH 0x10e33990 ?GetTypeName@ISilentHillCheckpoint@@UAEPBDXZ // FUNCTION: SHH360 0x82b2fe48
+// FUNCTION: SHH 0x10e339b0 ?IsEditorType@ISilentHillCheckpoint@@UBE_NXZ // FUNCTION: SHH360 0x82b2fe58
+// FUNCTION: SHH 0x10e33a80 ?GetTypeInfo@ISilentHillSavePoint@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b300f0
+// FUNCTION: SHH 0x10e33ab0 ?IsTypeOf@ISilentHillSavePoint@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82b30128
+// FUNCTION: SHH 0x10e33b50 ?GetParentTypeInfo@ISilentHillSavePoint@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b301b8
+// FUNCTION: SHH 0x10e33b80 ?GetTypeName@ISilentHillSavePoint@@UAEPBDXZ // FUNCTION: SHH360 0x82b300d0
+// FUNCTION: SHH 0x10e33ba0 ?IsEditorType@ISilentHillSavePoint@@UBE_NXZ // FUNCTION: SHH360 0x82b300e0
 // FUNCTION: SHH 0x10e34730 ?GetTypeInfo@ISilentHillGameOver@@UBE?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH 0x10e34760 ?IsTypeOf@ISilentHillGameOver@@UBE_NUTTypeInfoPrim@@@Z
 // FUNCTION: SHH 0x10e347f0 ?GetParentTypeInfo@ISilentHillGameOver@@UBE?AUTTypeInfoPrim@@XZ

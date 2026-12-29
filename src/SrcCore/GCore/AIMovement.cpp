@@ -96,7 +96,7 @@ const char* s_urgencyValues[] = {
 
 
 
-TAIMovement::TAIMovement() : m_pAI(0), m_eState(MOVESTATE_Unset), m_bTrackNodePassing(false), m_bIsOverriden(false), m_bIsDestBypassed(false), m_bInvalidateMovement(false), m_bUsingSpline(false), m_fSpline_DotCompareForTBoost(0.0f), m_fSpline_TBoostBySampleFactor(0.0f), m_fSpline_SampleSizeInchesPerFoot(0.0f), m_fSpline_TanOffsetPerFootPerSecond(0.0f), m_fSpline_EndTangentLengthFraction(0.0f), m_fSpline_StartTangentLengthFraction(0.0f), m_fSpline_MaxTangentDistance(0.0f), m_fStuckTime(0.0f), m_nFramesAboveSplineMax(0) // FUNCTION: SHH 0x10696540
+TAIMovement::TAIMovement() : m_pAI(0), m_eState(MOVESTATE_Unset), m_bTrackNodePassing(false), m_bIsOverriden(false), m_bIsDestBypassed(false), m_bInvalidateMovement(false), m_bUsingSpline(false), m_fSpline_DotCompareForTBoost(0.0f), m_fSpline_TBoostBySampleFactor(0.0f), m_fSpline_SampleSizeInchesPerFoot(0.0f), m_fSpline_TanOffsetPerFootPerSecond(0.0f), m_fSpline_EndTangentLengthFraction(0.0f), m_fSpline_StartTangentLengthFraction(0.0f), m_fSpline_MaxTangentDistance(0.0f), m_fStuckTime(0.0f), m_nFramesAboveSplineMax(0) // FUNCTION: SHH 0x10696540 // FUNCTION: SHH360 0x8263eab8
 {
 
 	m_vFaceDir.Zero();
@@ -110,7 +110,7 @@ TAIMovement::TAIMovement() : m_pAI(0), m_eState(MOVESTATE_Unset), m_bTrackNodePa
 
 }
 
-TAIMovement::~TAIMovement() // FUNCTION: SHH 0x10696800
+TAIMovement::~TAIMovement() // FUNCTION: SHH 0x10696800 // FUNCTION: SHH360 0x8263f118
 {
 	TAIDatabaseMgr::GetInstance()->UnRegisterNotifyOnRefresh(this);
 
@@ -125,7 +125,7 @@ TAIMovement::~TAIMovement() // FUNCTION: SHH 0x10696800
 
 
 
-void TAIMovement::DeleteMovementControllers() // FUNCTION: SHH 0x10696890
+void TAIMovement::DeleteMovementControllers() // FUNCTION: SHH 0x10696890 // FUNCTION: SHH360 0x8263ebe0
 {
 	TAIMovementControllerBase** ppController;
 	for (ppController = m_dPostControllers.Begin(); ppController != m_dPostControllers.End(); ++ppController)
@@ -148,7 +148,7 @@ void TAIMovement::DeleteMovementControllers() // FUNCTION: SHH 0x10696890
 
 
 
-bool TAIMovement::Initialize(TAI* pAI) // FUNCTION: SHH 0x106969a0
+bool TAIMovement::Initialize(TAI* pAI) // FUNCTION: SHH 0x106969a0 // FUNCTION: SHH360 0x826400a0
 {
 	m_pAI = pAI;
 
@@ -158,7 +158,7 @@ bool TAIMovement::Initialize(TAI* pAI) // FUNCTION: SHH 0x106969a0
 	return true;
 }
 
-void TAIMovement::Terminate() // FUNCTION: SHH 0x106969d0
+void TAIMovement::Terminate() // FUNCTION: SHH 0x106969d0 // FUNCTION: SHH360 0x8263d088
 {
 
 }
@@ -171,7 +171,7 @@ void TAIMovement::Terminate() // FUNCTION: SHH 0x106969d0
 
 
 
-void TAIMovement::UpdateConstants() // FUNCTION: SHH 0x106969e0
+void TAIMovement::UpdateConstants() // FUNCTION: SHH 0x106969e0 // FUNCTION: SHH360 0x8263d090
 {
 	m_fSpline_DotCompareForTBoost = m_pAI->GetAttributes()->Get_SplineNav_DotCompareForTBoost();
 	m_fSpline_TBoostBySampleFactor = m_pAI->GetAttributes()->Get_SplineNav_TBoostBySampleFactor();
@@ -183,7 +183,7 @@ void TAIMovement::UpdateConstants() // FUNCTION: SHH 0x106969e0
 	m_fSpline_MaxTangentDistance = m_pAI->GetAttributes()->Get_SplineGen_MaxTanDistance();
 }
 
-void TAIMovement::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10696b30
+void TAIMovement::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10696b30 // FUNCTION: SHH360 0x82640120
 {
 	UpdateConstants();
 	SetupControllers();
@@ -197,7 +197,7 @@ void TAIMovement::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10696b30
 
 
 
-void TAIMovement::SetMovementDest(const TVector& vDest, bool bAllowSplines) // FUNCTION: SHH 0x10696b50
+void TAIMovement::SetMovementDest(const TVector& vDest, bool bAllowSplines) // FUNCTION: SHH 0x10696b50 // FUNCTION: SHH360 0x8263fea0
 {
 	if (vDest != m_vDest)
 	{
@@ -231,7 +231,7 @@ void TAIMovement::SetMovementDest(const TVector& vDest, bool bAllowSplines) // F
 
 
 
-void TAIMovement::ClearMovement() // FUNCTION: SHH 0x10696c50
+void TAIMovement::ClearMovement() // FUNCTION: SHH 0x10696c50 // FUNCTION: SHH360 0x8263d0f0
 {
 	m_vDest.Set(0.0f, 0.0f, 0.0f);
 	m_eState = MOVESTATE_Unset;
@@ -250,7 +250,7 @@ void TAIMovement::ClearMovement() // FUNCTION: SHH 0x10696c50
 
 
 
-void TAIMovement::SetMovementDone() // FUNCTION: SHH 0x10696ce0
+void TAIMovement::SetMovementDone() // FUNCTION: SHH 0x10696ce0 // FUNCTION: SHH360 0x8263d128
 {
 	ClearMovement();
 
@@ -266,7 +266,7 @@ void TAIMovement::SetMovementDone() // FUNCTION: SHH 0x10696ce0
 
 
 
-bool TAIMovement::IsAtDest(const TVector& vDest, float fUnitsThreshold) // FUNCTION: SHH 0x10696d20
+bool TAIMovement::IsAtDest(const TVector& vDest, float fUnitsThreshold) // FUNCTION: SHH 0x10696d20 // FUNCTION: SHH360 0x8263d170
 {
 	if (TAITools::DistanceWithinThreshold(m_pAI, m_pAI->GetPosition(), vDest, fUnitsThreshold))
 	{
@@ -284,7 +284,7 @@ bool TAIMovement::IsAtDest(const TVector& vDest, float fUnitsThreshold) // FUNCT
 
 
 
-void TAIMovement::CalculateMovement() // FUNCTION: SHH 0x10696d60
+void TAIMovement::CalculateMovement() // FUNCTION: SHH 0x10696d60 // STUB: SHH360 0x8263f180
 {
 	if (TAITools::GetLastDelta() > m_pAI->GetAttributes()->Get_Nav_AllowSplineElapsedMax())
 		++m_nFramesAboveSplineMax;
@@ -431,7 +431,7 @@ void TAIMovement::CalculateMovement() // FUNCTION: SHH 0x10696d60
 
 
 
-void TAIMovement::CalculateDirectionAverage(TVector& vDir) // FUNCTION: SHH 0x10697240
+void TAIMovement::CalculateDirectionAverage(TVector& vDir) // FUNCTION: SHH 0x10697240 // FUNCTION: SHH360 0x8263d658
 {
 	TVector vAvg(TVector::ZERO);
 	for (unsigned int i = 0; i < 4; ++i)
@@ -450,7 +450,7 @@ void TAIMovement::CalculateDirectionAverage(TVector& vDir) // FUNCTION: SHH 0x10
 
 
 
-bool TAIMovement::ConductMovement() // FUNCTION: SHH 0x106972e0
+bool TAIMovement::ConductMovement() // FUNCTION: SHH 0x106972e0 // STUB: SHH360 0x8263e340
 {
 	m_pAI->GetBrain()->Set_MovementDir(TVector(0.0f, 0.0f, 0.0f));
 
@@ -516,7 +516,7 @@ bool TAIMovement::ConductMovement() // FUNCTION: SHH 0x106972e0
 
 
 
-void TAIMovement::UpdateMovementStatus() // FUNCTION: SHH 0x10697660
+void TAIMovement::UpdateMovementStatus() // FUNCTION: SHH 0x10697660 // FUNCTION: SHH360 0x8263d1e0
 {
 
 }
@@ -552,7 +552,7 @@ void TAIMovement::UpdateMovementStatus() // FUNCTION: SHH 0x10697660
 
 
 
-void TAIMovement::CalculateStickInput_Standard() // FUNCTION: SHH 0x10697670
+void TAIMovement::CalculateStickInput_Standard() // FUNCTION: SHH 0x10697670 // STUB: SHH360 0x8263d738
 {
 	const TVector& vDest = m_vDest;
 	TVector vAbsoluteDir = vDest - m_pAI->GetPosition();
@@ -572,7 +572,7 @@ void TAIMovement::CalculateStickInput_Standard() // FUNCTION: SHH 0x10697670
 
 
 
-void TAIMovement::CalculateStickInput_Spline() // FUNCTION: SHH 0x106977a0
+void TAIMovement::CalculateStickInput_Spline() // FUNCTION: SHH 0x106977a0 // STUB: SHH360 0x8263d900
 {
 
 
@@ -661,7 +661,7 @@ void TAIMovement::CalculateStickInput_Spline() // FUNCTION: SHH 0x106977a0
 
 
 
-bool TAIMovement::ConductFacing() // FUNCTION: SHH 0x106982b0
+bool TAIMovement::ConductFacing() // FUNCTION: SHH 0x106982b0 // FUNCTION: SHH360 0x8263ecf0
 {
 	m_vFaceDir.Zero();
 	switch (m_pAI->GetBrain()->Get_FaceType())
@@ -690,7 +690,7 @@ bool TAIMovement::ConductFacing() // FUNCTION: SHH 0x106982b0
 
 
 
-bool TAIMovement::FacePos(const TVector& vTargetPos) // FUNCTION: SHH 0x106983d0 // Compare the aligned direction temporary and call.
+bool TAIMovement::FacePos(const TVector& vTargetPos) // FUNCTION: SHH 0x106983d0 // Compare the aligned direction temporary and call. // FUNCTION: SHH360 0x8263e4c8
 {
 
 
@@ -709,7 +709,7 @@ bool TAIMovement::FacePos(const TVector& vTargetPos) // FUNCTION: SHH 0x106983d0
 
 
 
-bool TAIMovement::FaceDir(const TVector& vDir) // FUNCTION: SHH 0x10698410 // Compare the projection and normalization sequence.
+bool TAIMovement::FaceDir(const TVector& vDir) // FUNCTION: SHH 0x10698410 // Compare the projection and normalization sequence. // FUNCTION: SHH360 0x8263df50
 {
 	m_vFaceDir = vDir;
 	m_pAI->GetOrientationPlane().ProjectVector(m_vFaceDir, m_vFaceDir);
@@ -726,7 +726,7 @@ bool TAIMovement::FaceDir(const TVector& vDir) // FUNCTION: SHH 0x10698410 // Co
 
 
 
-bool TAIMovement::FaceObject(unsigned int hObj) // FUNCTION: SHH 0x10698470 // Compare the aligned position local and failure branch.
+bool TAIMovement::FaceObject(unsigned int hObj) // FUNCTION: SHH 0x10698470 // Compare the aligned position local and failure branch. // FUNCTION: SHH360 0x8263e548
 {
 	TVector vPos;
 
@@ -747,7 +747,7 @@ bool TAIMovement::FaceObject(unsigned int hObj) // FUNCTION: SHH 0x10698470 // C
 
 
 
-bool TAIMovement::FaceHintFacing(unsigned int hHint) // FUNCTION: SHH 0x106984b0
+bool TAIMovement::FaceHintFacing(unsigned int hHint) // FUNCTION: SHH 0x106984b0 // FUNCTION: SHH360 0x8263e020
 {
 	IAIHint* pHint = (IAIHint*)TGO::GetObject(hHint, false);
 	if (pHint)
@@ -773,7 +773,7 @@ bool TAIMovement::FaceHintFacing(unsigned int hHint) // FUNCTION: SHH 0x106984b0
 
 
 
-bool TAIMovement::GetObjectPosition(unsigned int hObject, TVector& vPos) // FUNCTION: SHH 0x10698580 // Verify the lookup and inlined position copy.
+bool TAIMovement::GetObjectPosition(unsigned int hObject, TVector& vPos) // FUNCTION: SHH 0x10698580 // Verify the lookup and inlined position copy. // FUNCTION: SHH360 0x8263d1e8
 {
 	IObject* pObject = TGO::GetObject(hObject, false);
 	if (pObject)
@@ -793,7 +793,7 @@ bool TAIMovement::GetObjectPosition(unsigned int hObject, TVector& vPos) // FUNC
 
 
 
-bool TAIMovement::IsMoving() // FUNCTION: SHH 0x106985d0
+bool TAIMovement::IsMoving() // FUNCTION: SHH 0x106985d0 // FUNCTION: SHH360 0x8263d258
 {
 
 	if (m_eState != MOVESTATE_Set || m_pAI->GetBrain()->Get_NavStatus() == NAV_Unset)
@@ -831,7 +831,7 @@ bool TAIMovement::IsMoving() // FUNCTION: SHH 0x106985d0
 
 
 
-void TAIMovement::GenerateSpline() // FUNCTION: SHH 0x10698610
+void TAIMovement::GenerateSpline() // FUNCTION: SHH 0x10698610 // STUB: SHH360 0x8263f558
 {
 
 
@@ -1004,7 +1004,7 @@ void TAIMovement::GenerateSpline() // FUNCTION: SHH 0x10698610
 
 
 
-bool TAIMovement::FaceUtils_IntersectFaceEdges(const TVector& vStart, const TVector& vEnd, TNMFaceLocater face, TNMEdge* pIgnoreEdge, TVector& vIntersectPos) // FUNCTION: SHH 0x106994d0
+bool TAIMovement::FaceUtils_IntersectFaceEdges(const TVector& vStart, const TVector& vEnd, TNMFaceLocater face, TNMEdge* pIgnoreEdge, TVector& vIntersectPos) // FUNCTION: SHH 0x106994d0 // STUB: SHH360 0x8263edd8
 {
 	if (!face.IsValid())
 		return false;
@@ -1064,7 +1064,7 @@ bool TAIMovement::FaceUtils_IntersectFaceEdges(const TVector& vStart, const TVec
 
 
 
-TNMFaceLocater TAIMovement::GetSharedFace(TNM_PathNode* pNode1, TNM_PathNode* pNode2) // FUNCTION: SHH 0x10699810
+TNMFaceLocater TAIMovement::GetSharedFace(TNM_PathNode* pNode1, TNM_PathNode* pNode2) // FUNCTION: SHH 0x10699810 // STUB: SHH360 0x8263d288
 {
 	ASSERT(pNode1);
 	ASSERT(pNode2);
@@ -1083,7 +1083,7 @@ TNMFaceLocater TAIMovement::GetSharedFace(TNM_PathNode* pNode1, TNM_PathNode* pN
 	return result;
 }
 
-void TAIMovement::SetupControllers() // FUNCTION: SHH 0x10699ae0
+void TAIMovement::SetupControllers() // FUNCTION: SHH 0x10699ae0 // STUB: SHH360 0x8263ff98
 {
 	DeleteMovementControllers();
 	const TMovementControllerEntry* pEntry;
@@ -1139,7 +1139,7 @@ void TAIMovement::SetupControllers() // FUNCTION: SHH 0x10699ae0
 
 
 
-TAIMovementControllerBase* TAIMovement::GetMovementController(EAIMovementController eController) // FUNCTION: SHH 0x10699c30
+TAIMovementControllerBase* TAIMovement::GetMovementController(EAIMovementController eController) // FUNCTION: SHH 0x10699c30 // FUNCTION: SHH360 0x8263e5d8
 {
 	TAIMovementControllerBase* pController = 0;
 	TAIMovementControllerBase** ppIter;
@@ -1173,7 +1173,7 @@ TAIMovementControllerBase* TAIMovement::GetMovementController(EAIMovementControl
 
 
 
-void TAIMovement::RenderDebug(TAI* pAI) const // FUNCTION: SHH 0x10699d10
+void TAIMovement::RenderDebug(TAI* pAI) const // FUNCTION: SHH 0x10699d10 // FUNCTION: SHH360 0x8263e688
 {
 	TAIMovementControllerBase* pController = 0;
 	TAIMovementControllerBase* const* ppIter;
@@ -1203,7 +1203,7 @@ void TAIMovement::RenderDebug(TAI* pAI) const // FUNCTION: SHH 0x10699d10
 
 
 
-void TAIMovement::DebugText(TArray<TString>& text, TAI* pAI) const // FUNCTION: SHH 0x10699df0
+void TAIMovement::DebugText(TArray<TString>& text, TAI* pAI) const // FUNCTION: SHH 0x10699df0 // FUNCTION: SHH360 0x82640180
 {
 	text.Add(TString("Controller is Running: %s", IsOverriden() ? "Yes" : "No"));
 	text.Add(TString("Destination is Bypassed: %s", IsBypassed() ? "Yes" : "No"));
@@ -1235,18 +1235,18 @@ void TAIMovement::DebugText(TArray<TString>& text, TAI* pAI) const // FUNCTION: 
 
 
 
-// FUNCTION: SHH 0x1069b000 ??0?$TArray@PAUTAIMovementControllerBase@@@@QAE@XZ
-// FUNCTION: SHH 0x1069b080 ??1?$TArray@PAUTAIMovementControllerBase@@@@UAE@XZ
-// FUNCTION: SHH 0x1069b170 ?Clear@?$TArray@PAUTAIMovementControllerBase@@@@QAEXXZ
-// FUNCTION: SHH 0x1069b1f0 ?OnHeapSwitch@?$TArray@PAUTAIMovementControllerBase@@@@UAEXXZ
-// FUNCTION: SHH 0x1069b230 ?OnHeapReset@?$TArray@PAUTAIMovementControllerBase@@@@UAEXXZ
-// FUNCTION: SHH 0x1069b2f0 ?Add@?$TArray@PAUTAIMovementControllerBase@@@@QAEHABQAUTAIMovementControllerBase@@@Z
-// FUNCTION: SHH 0x1069b450 ??_G?$TArray@PAUTAIMovementControllerBase@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1069b490 ?Expand@?$TArray@PAUTAIMovementControllerBase@@@@AAEXH@Z
-// FUNCTION: SHH 0x1069b530 ?MoveToNewBuffer@?$TArray@PAUTAIMovementControllerBase@@@@AAEXXZ
-// FUNCTION: SHH 0x1069b5e0 ?SetAllocLength@?$TArray@PAUTAIMovementControllerBase@@@@QAEXH@Z
-// FUNCTION: SHH 0x1069b790 ?Allocate@?$TArray@PAUTAIMovementControllerBase@@@@CAPAPAUTAIMovementControllerBase@@H@Z
-// FUNCTION: SHH 0x1069b7e0 ?Erase@?$TArray@PAUTAIMovementControllerBase@@@@QAEXPAPAUTAIMovementControllerBase@@0@Z
+// FUNCTION: SHH 0x1069b000 ??0?$TArray@PAUTAIMovementControllerBase@@@@QAE@XZ // FUNCTION: SHH360 0x8263d540
+// FUNCTION: SHH 0x1069b080 ??1?$TArray@PAUTAIMovementControllerBase@@@@UAE@XZ // FUNCTION: SHH360 0x8263e760
+// FUNCTION: SHH 0x1069b170 ?Clear@?$TArray@PAUTAIMovementControllerBase@@@@QAEXXZ // FUNCTION: SHH360 0x8263e7d8
+// FUNCTION: SHH 0x1069b1f0 ?OnHeapSwitch@?$TArray@PAUTAIMovementControllerBase@@@@UAEXXZ // FUNCTION: SHH360 0x8263d598
+// FUNCTION: SHH 0x1069b230 ?OnHeapReset@?$TArray@PAUTAIMovementControllerBase@@@@UAEXXZ // FUNCTION: SHH360 0x8263e820
+// FUNCTION: SHH 0x1069b2f0 ?Add@?$TArray@PAUTAIMovementControllerBase@@@@QAEHABQAUTAIMovementControllerBase@@@Z // FUNCTION: SHH360 0x8263fd38
+// FUNCTION: SHH 0x1069b450 ??_G?$TArray@PAUTAIMovementControllerBase@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8263e888
+// FUNCTION: SHH 0x1069b490 ?Expand@?$TArray@PAUTAIMovementControllerBase@@@@AAEXH@Z // STUB: SHH360 0x8263f070
+// FUNCTION: SHH 0x1069b530 ?MoveToNewBuffer@?$TArray@PAUTAIMovementControllerBase@@@@AAEXXZ // FUNCTION: SHH360 0x8263e8d8
+// FUNCTION: SHH 0x1069b5e0 ?SetAllocLength@?$TArray@PAUTAIMovementControllerBase@@@@QAEXH@Z // FUNCTION: SHH360 0x8263e968
+// FUNCTION: SHH 0x1069b790 ?Allocate@?$TArray@PAUTAIMovementControllerBase@@@@CAPAPAUTAIMovementControllerBase@@H@Z // FUNCTION: SHH360 0x8263d5e0
+// FUNCTION: SHH 0x1069b7e0 ?Erase@?$TArray@PAUTAIMovementControllerBase@@@@QAEXPAPAUTAIMovementControllerBase@@0@Z // FUNCTION: SHH360 0x8263e198
 
 template TArray<TAIMovementControllerBase*>::TArray();
 template TArray<TAIMovementControllerBase*>::~TArray();
@@ -1259,4 +1259,4 @@ template void TArray<TAIMovementControllerBase*>::MoveToNewBuffer();
 template void TArray<TAIMovementControllerBase*>::SetAllocLength(int);
 template TAIMovementControllerBase** TArray<TAIMovementControllerBase*>::Allocate(int);
 template void TArray<TAIMovementControllerBase*>::Erase(TAIMovementControllerBase**, TAIMovementControllerBase**);
-// FUNCTION: SHH 0x1069ae50 ??_ETAIMovement@@UAEPAXI@Z
+// FUNCTION: SHH 0x1069ae50 ??_ETAIMovement@@UAEPAXI@Z // FUNCTION: SHH360 0x8263fe18

@@ -14,7 +14,7 @@ static inline TEInterface* IEngine()
 	return IStandard->base.pIF;
 }
 
-void TCSVTable::GetReaderParams(TTextReaderParams& output) // FUNCTION: SHH 0x10700430
+void TCSVTable::GetReaderParams(TTextReaderParams& output) // FUNCTION: SHH 0x10700430 // FUNCTION: SHH360 0x82681c88
 {
 	output.strSeparators = ",";
 	output.bReturnSeparators = false;
@@ -22,7 +22,7 @@ void TCSVTable::GetReaderParams(TTextReaderParams& output) // FUNCTION: SHH 0x10
 	output.bReturnBlankEntries = true;
 }
 
-bool TCSVTable::LoadTable(const TString& filename) // FUNCTION: SHH 0x10700460
+bool TCSVTable::LoadTable(const TString& filename) // FUNCTION: SHH 0x10700460 // FUNCTION: SHH360 0x82681f38
 {
 	TTextReaderParams params(",", "'\"", " \t", "#");
 	GetReaderParams(params);
@@ -40,13 +40,13 @@ bool TCSVTable::LoadTable(const TString& filename) // FUNCTION: SHH 0x10700460
 	row = 0;
 	return true;
 }
-TCSVTable::~TCSVTable() // FUNCTION: SHH 0x107006a0
+TCSVTable::~TCSVTable() // FUNCTION: SHH 0x107006a0 // FUNCTION: SHH360 0x82681d88
 {
 	if (pTableFile.IsPtrValid()) IEngine()->Res()->Unlock(pTableFile.m_pResBase, false, false);
 }
 
 
-bool TCSVTable::ReadRow(TArray<const char*>& dString) // FUNCTION: SHH 0x10700710
+bool TCSVTable::ReadRow(TArray<const char*>& dString) // FUNCTION: SHH 0x10700710 // FUNCTION: SHH360 0x82682280
 {
 	ASSERTMSG(pTableFile.IsPtrValid(), "CSV file has not been loaded.");
 
@@ -66,7 +66,7 @@ bool TCSVTable::ReadRow(TArray<const char*>& dString) // FUNCTION: SHH 0x1070071
 	return true;
 }
 
-bool TCSVTable::SeekTo(const char* marker) // FUNCTION: SHH 0x10700880
+bool TCSVTable::SeekTo(const char* marker) // FUNCTION: SHH 0x10700880 // FUNCTION: SHH360 0x82681dd8
 {
 	ASSERTMSG(pTableFile.IsPtrValid(), "CSV file has not been loaded.");
 
@@ -86,14 +86,14 @@ bool TCSVTable::SeekTo(const char* marker) // FUNCTION: SHH 0x10700880
 
 
 
-TCSVStringTable::TCSVStringTable() // FUNCTION: SHH 0x107009c0
+TCSVStringTable::TCSVStringTable() // FUNCTION: SHH 0x107009c0 // STUB: SHH360 0x826823c8
 {
 	m_table.TrackNullString();
 }
-TCSVStringTable::~TCSVStringTable() // FUNCTION: SHH 0x10700a20
+TCSVStringTable::~TCSVStringTable() // FUNCTION: SHH 0x10700a20 // FUNCTION: SHH360 0x82682168
 {
 }
-unsigned short TCSVStringTable::Insert(const char* pSource, bool toLowercase) // FUNCTION: SHH 0x10700a40
+unsigned short TCSVStringTable::Insert(const char* pSource, bool toLowercase) // FUNCTION: SHH 0x10700a40 // STUB: SHH360 0x82682440
 {
 	if (*pSource == 0)
 		return 0;
@@ -139,12 +139,12 @@ unsigned short TCSVStringTable::Insert(const char* pSource, bool toLowercase) //
 
 	return index;
 }
-unsigned short TCSVStringTable::Insert(const TString& source, bool toLowercase) // FUNCTION: SHH 0x10700c10
+unsigned short TCSVStringTable::Insert(const TString& source, bool toLowercase) // FUNCTION: SHH 0x10700c10 // FUNCTION: SHH360 0x826825e8
 {	return Insert(*source, false);
 }
 
 
-int TCSVStringTable::GetCompactedLength() const // FUNCTION: SHH 0x10700c40
+int TCSVStringTable::GetCompactedLength() const // FUNCTION: SHH 0x10700c40 // FUNCTION: SHH360 0x82681f08
 {
 
 	int length = m_table.CharCountUsed();
@@ -156,7 +156,7 @@ struct TStaticStringSort
 {
 	static TStrTable* s_pTable;
 
-	static int Compare(const short* p1, const short* p2) // FUNCTION: SHH 0x10701140
+	static int Compare(const short* p1, const short* p2) // FUNCTION: SHH 0x10701140 // FUNCTION: SHH360 0x826820d8
 	{
 		const char* s1 = (*s_pTable)[*p1];
 		const char* s2 = (*s_pTable)[*p2];
@@ -166,7 +166,7 @@ struct TStaticStringSort
 TStrTable* TStaticStringSort::s_pTable = NULL;
 
 
-void TCSVStringTable::Compact(void* pWrite) // FUNCTION: SHH 0x10700c80
+void TCSVStringTable::Compact(void* pWrite) // FUNCTION: SHH 0x10700c80 // FUNCTION: SHH360 0x826825f8
 {
 	int nStrings = m_table.StringCount();
 
@@ -198,8 +198,8 @@ void TCSVStringTable::Compact(void* pWrite) // FUNCTION: SHH 0x10700c80
 	}
 }
 
-// FUNCTION: SHH 0x10701230 ?Sort@?$TArray@F@@QAEXP6AHPBF0@Z@Z
-// FUNCTION: SHH 0x10701260 ?Sort@?$TArray@F@@QAEXHHP6AHPBF0@Z@Z
+// FUNCTION: SHH 0x10701230 ?Sort@?$TArray@F@@QAEXP6AHPBF0@Z@Z // FUNCTION: SHH360 0x82681f28
+// FUNCTION: SHH 0x10701260 ?Sort@?$TArray@F@@QAEXHHP6AHPBF0@Z@Z // FUNCTION: SHH360 0x82681cd8
 
 template void TArray<short>::Sort(int (__cdecl*)(short const*, short const*));
 template void TArray<short>::Sort(int, int, int (__cdecl*)(short const*, short const*));

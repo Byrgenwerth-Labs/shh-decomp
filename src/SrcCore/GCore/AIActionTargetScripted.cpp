@@ -32,12 +32,12 @@
 
 
 
-TAIActionTargetScripted::TAIActionTargetScripted() // FUNCTION: SHH 0x106825c0
+TAIActionTargetScripted::TAIActionTargetScripted() // FUNCTION: SHH 0x106825c0 // FUNCTION: SHH360 0x8262fcb0
 {
 
 }
 
-TAIActionTargetScripted::~TAIActionTargetScripted() // FUNCTION: SHH 0x106825e0
+TAIActionTargetScripted::~TAIActionTargetScripted() // FUNCTION: SHH 0x106825e0 // FUNCTION: SHH360 0x8262fcf0
 {
 
 }
@@ -50,7 +50,7 @@ TAIActionTargetScripted::~TAIActionTargetScripted() // FUNCTION: SHH 0x106825e0
 
 
 
-bool TAIActionTargetScripted::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10682600
+bool TAIActionTargetScripted::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10682600 // FUNCTION: SHH360 0x8262fd00
 {
 	if (!Parent::ValidateContextPreconditions(pAI, worldStateGoal, bIsPlanning))
 		return false;
@@ -69,7 +69,7 @@ bool TAIActionTargetScripted::ValidateContextPreconditions(TAI* pAI, TAIWorldSta
 
 
 
-void TAIActionTargetScripted::ActivateAction(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x10682670
+void TAIActionTargetScripted::ActivateAction(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x10682670 // FUNCTION: SHH360 0x8262fee0
 {
 	if (!pAI)
 		return;
@@ -122,7 +122,7 @@ void TAIActionTargetScripted::ActivateAction(TAI* pAI, TAIWorldState& worldState
 
 
 
-void TAIActionTargetScripted::TargetObject(TAI* pAI, TAIWMFact* pFact) // FUNCTION: SHH 0x10682840
+void TAIActionTargetScripted::TargetObject(TAI* pAI, TAIWMFact* pFact) // FUNCTION: SHH 0x10682840 // FUNCTION: SHH360 0x8262fe00
 {
 	if (!pAI)
 		return;
@@ -161,7 +161,7 @@ void TAIActionTargetScripted::TargetObject(TAI* pAI, TAIWMFact* pFact) // FUNCTI
 
 
 
-bool TAIActionTargetScripted::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x106829a0
+bool TAIActionTargetScripted::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x106829a0 // FUNCTION: SHH360 0x8262fd48
 {
 
 
@@ -191,4 +191,4 @@ bool TAIActionTargetScripted::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x106829
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10682b20 ??_ETAIActionTargetScripted@@UAEPAXI@Z
+// FUNCTION: SHH 0x10682b20 ??_ETAIActionTargetScripted@@UAEPAXI@Z // FUNCTION: SHH360 0x8262fda0

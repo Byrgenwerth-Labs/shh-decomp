@@ -76,7 +76,7 @@ namespace Helpers
 
 
 
-	inline void TScanContext::LogDuplicate(const TString& duplicate) // FUNCTION: SHH 0x10bd4e60
+	inline void TScanContext::LogDuplicate(const TString& duplicate) // FUNCTION: SHH 0x10bd4e60 // STUB: SHH360 0x82ea30a8
 	{
 		if (m_DuplicateFile.IsEmpty())
 			return;

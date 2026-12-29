@@ -24,9 +24,9 @@ struct TDebugGraph_Locator_Absolute : public TDebugGraph_Locator
 	TDebugGraph_Locator_Absolute(TMatrix3&, TVector&, float&);
 	TDebugGraph_Locator_Absolute(float width) : m_mtx(true), m_width(width) {}
 	TDebugGraph_Locator_Absolute();
-	virtual TMatrix4& GetMatrix() { return m_mtx; } // FUNCTION: SHH 0x108796f0
-	virtual TVector& GetPosition() { return m_mtx.GetTranslation(); } // FUNCTION: SHH 0x10879710
-	virtual float GetWidth() { return m_width; } // FUNCTION: SHH 0x10879730
+	virtual TMatrix4& GetMatrix() { return m_mtx; } // FUNCTION: SHH 0x108796f0 // FUNCTION: SHH360 0x8278b900
+	virtual TVector& GetPosition() { return m_mtx.GetTranslation(); } // FUNCTION: SHH 0x10879710 // FUNCTION: SHH360 0x8278b908
+	virtual float GetWidth() { return m_width; } // FUNCTION: SHH 0x10879730 // FUNCTION: SHH360 0x8278b910
 	void UpdateMatrix(TMatrix4& mtx) { m_mtx = mtx; }
 	const TDebugGraph_Locator_Absolute& operator=(const TDebugGraph_Locator_Absolute&);
 private:
@@ -50,9 +50,9 @@ struct TDebugGraph_Locator_Relative : public TDebugGraph_Locator
 	TDebugGraph_Locator_Relative(const TDebugGraph_Locator_Relative&);
 	TDebugGraph_Locator_Relative(TDebugGraph_Locator& parent, float width, TDebugGraph_Locator_Relative::eDirection relativeDir)
 		: m_parent(parent), m_width(width), m_relativeDir(relativeDir) {}
-	virtual TMatrix4& GetMatrix() { CalcRelativePos(); return m_mtx; } // FUNCTION: SHH 0x10879750
-	virtual TVector& GetPosition() { CalcRelativePos(); return m_mtx.GetTranslation(); } // FUNCTION: SHH 0x10879770
-	virtual float GetWidth() { return m_width; } // FUNCTION: SHH 0x10879790
+	virtual TMatrix4& GetMatrix() { CalcRelativePos(); return m_mtx; } // FUNCTION: SHH 0x10879750 // FUNCTION: SHH360 0x8278a0b8
+	virtual TVector& GetPosition() { CalcRelativePos(); return m_mtx.GetTranslation(); } // FUNCTION: SHH 0x10879770 // FUNCTION: SHH360 0x8278a0e8
+	virtual float GetWidth() { return m_width; } // FUNCTION: SHH 0x10879790 // FUNCTION: SHH360 0x8278a118
 	TVector GetRelativeAxisVecN();
 	const TDebugGraph_Locator_Relative& operator=(const TDebugGraph_Locator_Relative&);
 	const TDebugGraph_Locator_Relative& operator=(const TDebugGraph_Locator_Absolute&);

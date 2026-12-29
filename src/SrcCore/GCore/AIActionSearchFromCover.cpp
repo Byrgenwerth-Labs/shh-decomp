@@ -34,12 +34,12 @@ TIDString TAIActionSearchFromCover::PASSIVE_ID = TIDStringLiteral("Passive");
 
 
 
-TAIActionSearchFromCover::TAIActionSearchFromCover() // FUNCTION: SHH 0x1067fc20
+TAIActionSearchFromCover::TAIActionSearchFromCover() // FUNCTION: SHH 0x1067fc20 // FUNCTION: SHH360 0x8262e400
 {
 
 }
 
-TAIActionSearchFromCover::~TAIActionSearchFromCover() // FUNCTION: SHH 0x1067fc40
+TAIActionSearchFromCover::~TAIActionSearchFromCover() // FUNCTION: SHH 0x1067fc40 // FUNCTION: SHH360 0x8262e440
 {
 
 }
@@ -52,7 +52,7 @@ TAIActionSearchFromCover::~TAIActionSearchFromCover() // FUNCTION: SHH 0x1067fc4
 
 
 
-void TAIActionSearchFromCover::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x1067fc60
+void TAIActionSearchFromCover::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x1067fc60 // FUNCTION: SHH360 0x8262e450
 {
 	Parent::InitAction(pActionRecord);
 
@@ -77,7 +77,7 @@ void TAIActionSearchFromCover::InitAction(TAIDB_ActionRecord* pActionRecord) // 
 
 
 
-bool TAIActionSearchFromCover::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067fc90
+bool TAIActionSearchFromCover::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067fc90 // STUB: SHH360 0x8262e498
 {
 
 
@@ -110,7 +110,7 @@ bool TAIActionSearchFromCover::ValidateContextPreconditions(TAI* pAI, TAIWorldSt
 
 }
 
-bool TAIActionSearchFromCover::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067fe10
+bool TAIActionSearchFromCover::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067fe10 // STUB: SHH360 0x8262e5b0
 {
 
 
@@ -142,7 +142,7 @@ bool TAIActionSearchFromCover::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067f
 
 }
 
-bool TAIActionSearchFromCover::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067ff80
+bool TAIActionSearchFromCover::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067ff80 // FUNCTION: SHH360 0x8262e6c8
 {
 	TAIStateBase* pState = pAI->GetActiveState(STATE_Sequence);
 	if (pState && pState->GetStatus() == STATESTATUS_Complete)
@@ -155,7 +155,7 @@ bool TAIActionSearchFromCover::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x106
 
 }
 
-void TAIActionSearchFromCover::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067ffc0
+void TAIActionSearchFromCover::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067ffc0 // FUNCTION: SHH360 0x8262e7b0
 {
 
 
@@ -179,7 +179,7 @@ void TAIActionSearchFromCover::ActivateAction(TAI* pAI, TAIWorldState& worldStat
 
 
 
-void TAIActionSearchFromCover::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10680020
+void TAIActionSearchFromCover::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10680020 // FUNCTION: SHH360 0x8262e810
 {
 	Parent::DeactivateAction(pAI);
 
@@ -200,7 +200,7 @@ void TAIActionSearchFromCover::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x106
 
 
 
-void TAIActionSearchFromCover::SetSearchTarget(TAI* pAI, unsigned int hTarget) // FUNCTION: SHH 0x10680070
+void TAIActionSearchFromCover::SetSearchTarget(TAI* pAI, unsigned int hTarget) // FUNCTION: SHH 0x10680070 // FUNCTION: SHH360 0x8262e710
 {
 
 	TAISensorSeeCharacter* pSensor = static_cast<TAISensorSeeCharacter*>(pAI->GetSensorMgr()->FindSensor(SENSORTYPE_SeeCharacter));
@@ -213,4 +213,4 @@ void TAIActionSearchFromCover::SetSearchTarget(TAI* pAI, unsigned int hTarget) /
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x106801c0 ??_ETAIActionSearchFromCover@@UAEPAXI@Z
+// FUNCTION: SHH 0x106801c0 ??_ETAIActionSearchFromCover@@UAEPAXI@Z // FUNCTION: SHH360 0x8262e750

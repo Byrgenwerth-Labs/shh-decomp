@@ -21,7 +21,7 @@ public:
 	};
 	static hkBool __cdecl solve(const Setup& setup, hkaPose& poseInOut);
 };
-THavokIKTwoJoint::THavokIKTwoJoint(void* skelInst) : TAnimationCallback(skelInst) // FUNCTION: SHH 0x10f90db0
+THavokIKTwoJoint::THavokIKTwoJoint(void* skelInst) : TAnimationCallback(skelInst) // FUNCTION: SHH 0x10f90db0 // FUNCTION: SHH360 0x829bdd58
 
 {
 }
@@ -30,14 +30,14 @@ THavokIKTwoJoint::THavokIKTwoJoint(void* skelInst) : TAnimationCallback(skelInst
 
 
 
-THavokIKTwoJoint::~THavokIKTwoJoint() // FUNCTION: SHH 0x10f90df0
+THavokIKTwoJoint::~THavokIKTwoJoint() // FUNCTION: SHH 0x10f90df0 // FUNCTION: SHH360 0x829bdc90
 {
 }
 
 
 
 
-void THavokIKTwoJoint::SolveTwoJointIK(const TTwoJointIKData& TwoJointIKData) // FUNCTION: SHH 0x10f90e30
+void THavokIKTwoJoint::SolveTwoJointIK(const TTwoJointIKData& TwoJointIKData) // FUNCTION: SHH 0x10f90e30 // STUB: SHH360 0x829bddd0
 {
 	THavokSkeletonInst* pInst = static_cast<THavokSkeletonInst*>(m_SkelInst);
 	ASSERT(pInst != NULL);
@@ -67,13 +67,13 @@ void THavokIKTwoJoint::SolveTwoJointIK(const TTwoJointIKData& TwoJointIKData) //
 
 
 
-void THavokIKTwoJoint::Update(float Elapsed) // FUNCTION: SHH 0x10f91030
+void THavokIKTwoJoint::Update(float Elapsed) // FUNCTION: SHH 0x10f91030 // FUNCTION: SHH360 0x829bded0
 {
 	SolveTwoJointIK(m_TwoJointIKData);
 }
 
-// FUNCTION: SHH 0x10f91100 // Compiler-generated deleting destructor.
-// FUNCTION: SHH 0x10f91140 ??0Setup@hkaTwoJointsIkSolver@@QAE@XZ
-// FUNCTION: SHH 0x10f91260 ??1hkaTwoJointsIkSolver@@UAE@XZ
-// FUNCTION: SHH 0x10f91290 ??_GhkaTwoJointsIkSolver@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f912e0 ??3hkaTwoJointsIkSolver@@SAXPAX@Z
+// FUNCTION: SHH 0x10f91100 // Compiler-generated deleting destructor. // FUNCTION: SHH360 0x829bdd78
+// FUNCTION: SHH 0x10f91140 ??0Setup@hkaTwoJointsIkSolver@@QAE@XZ // STUB: SHH360 0x829bdc30
+// FUNCTION: SHH 0x10f91260 ??1hkaTwoJointsIkSolver@@UAE@XZ // FUNCTION: SHH360 0x829bdce8
+// FUNCTION: SHH 0x10f91290 ??_GhkaTwoJointsIkSolver@@UAEPAXI@Z // STUB: SHH360 0x829bdcf8
+// FUNCTION: SHH 0x10f912e0 ??3hkaTwoJointsIkSolver@@SAXPAX@Z // STUB: SHH360 0x829bdcc8

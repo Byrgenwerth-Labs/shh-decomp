@@ -20,7 +20,7 @@ static const double kControlInputRange = 0.8f;
 
 
 
-float TCameraTools::RadianDiff(const float& A, const float& B) // FUNCTION: SHH 0x10487cc0
+float TCameraTools::RadianDiff(const float& A, const float& B) // FUNCTION: SHH 0x10487cc0 // STUB: SHH360 0x824d3968
 {
 
 	float diff = A - B;
@@ -34,7 +34,7 @@ float TCameraTools::RadianDiff(const float& A, const float& B) // FUNCTION: SHH 
 
 
 
-float TCameraTools::RadianAdd(const float& A, const float& B) // FUNCTION: SHH 0x10487d40
+float TCameraTools::RadianAdd(const float& A, const float& B) // FUNCTION: SHH 0x10487d40 // STUB: SHH360 0x824d39b8
 {
 
 	float angle = A + B;
@@ -49,7 +49,7 @@ float TCameraTools::RadianAdd(const float& A, const float& B) // FUNCTION: SHH 0
 
 
 
-float TCameraTools::RadianClamp(float A) // FUNCTION: SHH 0x10487dc0
+float TCameraTools::RadianClamp(float A) // FUNCTION: SHH 0x10487dc0 // STUB: SHH360 0x824d39f8
 {
 	if (A > kTwoPi)
 		A -= kTwoPi;
@@ -62,7 +62,7 @@ float TCameraTools::RadianClamp(float A) // FUNCTION: SHH 0x10487dc0
 
 
 
-float TCameraTools::AddRate(float Src, float AddValue, float Rate) // FUNCTION: SHH 0x10487e20
+float TCameraTools::AddRate(float Src, float AddValue, float Rate) // FUNCTION: SHH 0x10487e20 // FUNCTION: SHH360 0x824d3a28
 {
 	float change = 0.0f;
 	if (AddValue > 0.0)
@@ -84,7 +84,7 @@ float TCameraTools::AddRate(float Src, float AddValue, float Rate) // FUNCTION: 
 
 
 
-void TCameraTools::AddRate(TVector& Result, const TVector& Src, const TVector& AddValue, const TVector& Rate) // FUNCTION: SHH 0x10487ec0
+void TCameraTools::AddRate(TVector& Result, const TVector& Src, const TVector& AddValue, const TVector& Rate) // FUNCTION: SHH 0x10487ec0 // FUNCTION: SHH360 0x824d3a70
 {
 	Result.x = AddRate(Src.x, AddValue.x, Rate.x);
 	Result.y = AddRate(Src.y, AddValue.y, Rate.y);
@@ -95,7 +95,7 @@ void TCameraTools::AddRate(TVector& Result, const TVector& Src, const TVector& A
 
 
 
-void TCameraTools::Parallel(TVector& Dest, const TVector& Delta, const TVector& Normal) // FUNCTION: SHH 0x10487f50
+void TCameraTools::Parallel(TVector& Dest, const TVector& Delta, const TVector& Normal) // FUNCTION: SHH 0x10487f50 // FUNCTION: SHH360 0x824d3d78
 {
 	Dest = Normal * (Delta ^ Normal);
 }
@@ -142,7 +142,7 @@ void TCameraTools::Parallel(TVector& Dest, const TVector& Delta, const TVector& 
 
 
 
-void TCameraTools::GetYawPitchFromVector(TVector& camVec, TVector& vec, float* yaw, float* pitch, float* angle, float epsilon) // FUNCTION: SHH 0x10487fa0
+void TCameraTools::GetYawPitchFromVector(TVector& camVec, TVector& vec, float* yaw, float* pitch, float* angle, float epsilon) // FUNCTION: SHH 0x10487fa0 // STUB: SHH360 0x824d3dd0
 {
 	TVector y1;
 	y1 = vec;
@@ -172,7 +172,7 @@ void TCameraTools::GetYawPitchFromVector(TVector& camVec, TVector& vec, float* y
 }
 
 
-float TCameraTools::CameraControlValue(float oldVal) // FUNCTION: SHH 0x10488290
+float TCameraTools::CameraControlValue(float oldVal) // FUNCTION: SHH 0x10488290 // STUB: SHH360 0x824d3b60
 {
 	float sign = oldVal < 0.0 ? -1.0f : 1.0f;
 	float value;
@@ -198,11 +198,11 @@ float TCameraTools::CameraControlValue(float oldVal) // FUNCTION: SHH 0x10488290
 
 
 
-template <> void TemplateZero<TVector>(TVector& vel) { vel.x = 0.0f; vel.y = 0.0f; vel.z = 0.0f; } // FUNCTION: SHH 0x10488400
-template <> void TemplateZero<TVector2>(TVector2& vel) { vel.x = 0.0f; vel.y = 0.0f; } // FUNCTION: SHH 0x10488440
-template <> void TemplateZero<float>(float& vel) { vel = 0.0f; } // FUNCTION: SHH 0x10488470
+template <> void TemplateZero<TVector>(TVector& vel) { vel.x = 0.0f; vel.y = 0.0f; vel.z = 0.0f; } // FUNCTION: SHH 0x10488400 // FUNCTION: SHH360 0x824d3be0
+template <> void TemplateZero<TVector2>(TVector2& vel) { vel.x = 0.0f; vel.y = 0.0f; } // FUNCTION: SHH 0x10488440 // FUNCTION: SHH360 0x824d3bf8
+template <> void TemplateZero<float>(float& vel) { vel = 0.0f; } // FUNCTION: SHH 0x10488470 // FUNCTION: SHH360 0x824d3c10
 
-float ConvertFOV(float horizAngle) // FUNCTION: SHH 0x10488490
+float ConvertFOV(float horizAngle) // FUNCTION: SHH 0x10488490 // STUB: SHH360 0x824d3c20
 {
 	float radians = horizAngle * 0.5f * (3.14159265358979323846f / 180.0f);
 	float ratio = 9.0f / 16.0f;
@@ -221,20 +221,20 @@ float ConvertFOV(float horizAngle) // FUNCTION: SHH 0x10488490
 
 }
 
-void TCameraDebugLogger::Clear() // FUNCTION: SHH 0x10488550
+void TCameraDebugLogger::Clear() // FUNCTION: SHH 0x10488550 // FUNCTION: SHH360 0x824d45b0
 {
 	m_msgs.Clear();
 }
 
 
 
-void TCameraDebugLogger::Add(const TString& str, const TRGBA& color) // FUNCTION: SHH 0x10488570
+void TCameraDebugLogger::Add(const TString& str, const TRGBA& color) // FUNCTION: SHH 0x10488570 // FUNCTION: SHH360 0x824d45b8
 {
 
 	m_msgs.Add(TColorString(color, str));
 
 }
-void TCameraDebugLogger::Output(TArray<TColorString>& dStrings, int indentLevel) // FUNCTION: SHH 0x10488610
+void TCameraDebugLogger::Output(TArray<TColorString>& dStrings, int indentLevel) // FUNCTION: SHH 0x10488610 // FUNCTION: SHH360 0x824d4628
 {
 	TString indentStr;
 	for (int i = 0; i < indentLevel; ++i)
@@ -299,7 +299,7 @@ void TCameraDebugLogger::Output(TArray<TColorString>& dStrings, int indentLevel)
 
 
 
-TMatrix4 ConstructLookatMatrix(const TVector& orig, const TVector& target, const TMatrix4& oldMatrix, bool useOldMtxForRoll) // FUNCTION: SHH 0x10488790
+TMatrix4 ConstructLookatMatrix(const TVector& orig, const TVector& target, const TMatrix4& oldMatrix, bool useOldMtxForRoll) // FUNCTION: SHH 0x10488790 // FUNCTION: SHH360 0x824d4178
 {
 	TVector z;
 	z = target - orig;
@@ -327,7 +327,7 @@ TMatrix4 ConstructLookatMatrix(const TVector& orig, const TVector& target, const
 	return TMatrix4(x, y, z, orig);
 }
 
-void SpinViewAroundX(const float radians, TVector& v) // FUNCTION: SHH 0x104889c0
+void SpinViewAroundX(const float radians, TVector& v) // FUNCTION: SHH 0x104889c0 // FUNCTION: SHH360 0x824d3c98
 {
 	float sine, cosine;
 	cosine = cosf(radians);
@@ -340,7 +340,7 @@ void SpinViewAroundX(const float radians, TVector& v) // FUNCTION: SHH 0x104889c
 
 
 
-void SpinViewAroundY(const float radians, TVector& v) // FUNCTION: SHH 0x10488a90
+void SpinViewAroundY(const float radians, TVector& v) // FUNCTION: SHH 0x10488a90 // FUNCTION: SHH360 0x824d3d08
 {
 	float sine, cosine;
 	cosine = cosf(radians);
@@ -351,7 +351,7 @@ void SpinViewAroundY(const float radians, TVector& v) // FUNCTION: SHH 0x10488a9
 
 
 
-float GetVectorAngleOnPlane(const TVector& _v1, const TVector& _v2, const TVector& n) // FUNCTION: SHH 0x10488b60
+float GetVectorAngleOnPlane(const TVector& _v1, const TVector& _v2, const TVector& n) // FUNCTION: SHH 0x10488b60 // STUB: SHH360 0x824d43b0
 {
 	TVector v1(_v1);
 	TVector v2(_v2);
@@ -398,7 +398,7 @@ float GetVectorAngleOnPlane(const TVector& _v1, const TVector& _v2, const TVecto
 
 
 
-void ApplyRotation(TMatrix4& aMatrix, const TVector& vAxis, float fRadians) // FUNCTION: SHH 0x10488cb0
+void ApplyRotation(TMatrix4& aMatrix, const TVector& vAxis, float fRadians) // FUNCTION: SHH 0x10488cb0 // STUB: SHH360 0x824d4008
 {
 	float S = MSin(fRadians);
 	float C = MCos(fRadians);
@@ -421,7 +421,7 @@ void ApplyRotation(TMatrix4& aMatrix, const TVector& vAxis, float fRadians) // F
 }
 
 // FUNCTION: SHH 0x104894a0 ?MASin@@YAMM@Z
-// FUNCTION: SHH 0x104895c0 ?Clear@?$TArray@UTColorString@@@@QAEXXZ
+// FUNCTION: SHH 0x104895c0 ?Clear@?$TArray@UTColorString@@@@QAEXXZ // FUNCTION: SHH360 0x824d4520
 template void TArray<TColorString>::Clear();
 
 // FUNCTION: SHH 0x10489530 ??ZTVector@@QAEAAU0@ABU0@@Z

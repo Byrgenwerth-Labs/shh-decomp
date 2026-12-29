@@ -2192,7 +2192,7 @@ EStdMemState gStdMemState;
 
 
 
-bool StdMem::MemSystemInit(unsigned int systemSize, bool autoExpand, unsigned int miniAlign) // FUNCTION: SHH 0x10cb3d50
+bool StdMem::MemSystemInit(unsigned int systemSize, bool autoExpand, unsigned int miniAlign) // FUNCTION: SHH 0x10cb3d50 // STUB: SHH360 0x82c46a90
 {
 	gStdMemState = StdMemState_Running;
 	return true;
@@ -2291,7 +2291,7 @@ bool StdMem::MemSystemInit(unsigned int systemSize, bool autoExpand, unsigned in
 
 
 
-void* StdMem::MemSwitchFromPersistentToDynamicHeap(unsigned int* outActualDynamicHeapSize, unsigned int* outWastedPersistentHeap) // FUNCTION: SHH 0x10cb3d70
+void* StdMem::MemSwitchFromPersistentToDynamicHeap(unsigned int* outActualDynamicHeapSize, unsigned int* outWastedPersistentHeap) // FUNCTION: SHH 0x10cb3d70 // STUB: SHH360 0x82c44c80
 {
 	return 0;
 }

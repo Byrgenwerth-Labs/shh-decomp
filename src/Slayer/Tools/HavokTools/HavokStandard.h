@@ -10,7 +10,7 @@ const float METER_TO_INCH = 1.0f / 0.0254f;
 
 
 inline TVector CastVector(const hkVector4& v) { return TVector((v(0)), v(1), v(2)); }
-inline hkVector4 CastVector(const TVector& v) { return hkVector4(v.x, v.y, v.z, 0.0f); } // FUNCTION: SHH 0x10f76f40 ?CastVector@physics@@YA?AVhkVector4@@ABUTVector@@@Z
+inline hkVector4 CastVector(const TVector& v) { return hkVector4(v.x, v.y, v.z, 0.0f); } // FUNCTION: SHH 0x10f76f40 ?CastVector@physics@@YA?AVhkVector4@@ABUTVector@@@Z // STUB: SHH360 0x824b9c10
 
 inline float ToHavokUnits(float inch) { return inch * INCH_TO_METER; }
 
@@ -29,7 +29,7 @@ inline float ToSlayerUnits(float meter) { return meter * METER_TO_INCH; }
 
 
 
-inline hkVector4 ToHavokVector(const TVector& v) // FUNCTION: SHH 0x10465330 ?ToHavokVector@physics@@YA?AVhkVector4@@ABUTVector@@@Z
+inline hkVector4 ToHavokVector(const TVector& v) // FUNCTION: SHH 0x10465330 ?ToHavokVector@physics@@YA?AVhkVector4@@ABUTVector@@@Z // STUB: SHH360 0x824b9c48
 {
 	hkVector4 newV = CastVector(v);
 	newV.mul4(INCH_TO_METER);
@@ -97,7 +97,7 @@ inline TVector ToSlayerVector(const hkVector4& v)
 
 
 
-inline hkRotation ToHavokRotation(const TMatrix4& tm) // FUNCTION: SHH 0x10618ac0 ?ToHavokRotation@physics@@YA?AVhkRotation@@ABUTMatrix4@@@Z
+inline hkRotation ToHavokRotation(const TMatrix4& tm) // FUNCTION: SHH 0x10618ac0 ?ToHavokRotation@physics@@YA?AVhkRotation@@ABUTMatrix4@@@Z // STUB: SHH360 0x825dd238
 {
 	hkRotation out;
 	hkVector4 rx(tm.rx.x, tm.rx.y, tm.rx.z, 0.0f);
@@ -157,7 +157,7 @@ inline hkRotation ToHavokRotation(const TMatrix4& tm) // FUNCTION: SHH 0x10618ac
 
 
 
-inline hkTransform ToHavokTransform(const TMatrix4& tm) // FUNCTION: SHH 0x106188f0 ?ToHavokTransform@physics@@YA?AVhkTransform@@ABUTMatrix4@@@Z
+inline hkTransform ToHavokTransform(const TMatrix4& tm) // FUNCTION: SHH 0x106188f0 ?ToHavokTransform@physics@@YA?AVhkTransform@@ABUTMatrix4@@@Z // STUB: SHH360 0x825ded00
 {
 	hkTransform out;
 	out.setRotation(ToHavokRotation(tm));

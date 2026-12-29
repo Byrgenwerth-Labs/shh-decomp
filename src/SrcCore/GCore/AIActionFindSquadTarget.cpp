@@ -40,12 +40,12 @@
 
 
 
-TAIActionFindSquadTarget::TAIActionFindSquadTarget() : m_hCachedPartner(0) // FUNCTION: SHH 0x1067ad50
+TAIActionFindSquadTarget::TAIActionFindSquadTarget() : m_hCachedPartner(0) // FUNCTION: SHH 0x1067ad50 // FUNCTION: SHH360 0x8262ae80
 {
 
 }
 
-TAIActionFindSquadTarget::~TAIActionFindSquadTarget() // FUNCTION: SHH 0x1067ad80
+TAIActionFindSquadTarget::~TAIActionFindSquadTarget() // FUNCTION: SHH 0x1067ad80 // FUNCTION: SHH360 0x8262aec8
 {
 
 }
@@ -58,7 +58,7 @@ TAIActionFindSquadTarget::~TAIActionFindSquadTarget() // FUNCTION: SHH 0x1067ad8
 
 
 
-void TAIActionFindSquadTarget::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x1067ada0
+void TAIActionFindSquadTarget::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x1067ada0 // FUNCTION: SHH360 0x8262aed8
 {
 	Parent::InitAction(pActionRecord);
 
@@ -80,7 +80,7 @@ void TAIActionFindSquadTarget::InitAction(TAIDB_ActionRecord* pActionRecord) // 
 
 
 
-void TAIActionFindSquadTarget::SetDynPlanWSPreconditions(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x1067add0
+void TAIActionFindSquadTarget::SetDynPlanWSPreconditions(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x1067add0 // FUNCTION: SHH360 0x8262b198
 {
 	Parent::SetDynPlanWSPreconditions(pAI, worldStateGoal);
 
@@ -100,7 +100,7 @@ void TAIActionFindSquadTarget::SetDynPlanWSPreconditions(TAI* pAI, TAIWorldState
 
 
 
-void TAIActionFindSquadTarget::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067ae60
+void TAIActionFindSquadTarget::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067ae60 // FUNCTION: SHH360 0x8262af20
 {
 	Parent::ActivateAction(pAI, worldState);
 
@@ -150,7 +150,7 @@ void TAIActionFindSquadTarget::ActivateAction(TAI* pAI, TAIWorldState& worldStat
 
 
 
-bool TAIActionFindSquadTarget::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067af70
+bool TAIActionFindSquadTarget::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067af70 // FUNCTION: SHH360 0x8262b248
 {
 
 
@@ -227,7 +227,7 @@ bool TAIActionFindSquadTarget::ValidateContextPreconditions(TAI* pAI, TAIWorldSt
 
 
 
-bool TAIActionFindSquadTarget::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067b170
+bool TAIActionFindSquadTarget::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067b170 // FUNCTION: SHH360 0x8262aff0
 {
 	if (!Parent::ValidateAction(pAI))
 	{
@@ -262,7 +262,7 @@ bool TAIActionFindSquadTarget::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067b
 
 
 
-bool TAIActionFindSquadTarget::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067b1e0
+bool TAIActionFindSquadTarget::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067b1e0 // FUNCTION: SHH360 0x8262b070
 {
 	TAIStateBase* pState = pAI->GetActiveState(STATE_Goto);
 	if (pState && pState->GetStatus() == STATESTATUS_Complete)
@@ -285,7 +285,7 @@ bool TAIActionFindSquadTarget::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x106
 
 
 
-void TAIActionFindSquadTarget::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x1067b220
+void TAIActionFindSquadTarget::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x1067b220 // FUNCTION: SHH360 0x8262b0b8
 {
 	Parent::DeactivateAction(pAI);
 
@@ -307,4 +307,4 @@ void TAIActionFindSquadTarget::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x106
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1067b3d0 ??_GTAIActionFindSquadTarget@@UAEPAXI@Z
+// FUNCTION: SHH 0x1067b3d0 ??_GTAIActionFindSquadTarget@@UAEPAXI@Z // FUNCTION: SHH360 0x8262b138

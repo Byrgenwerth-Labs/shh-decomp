@@ -89,7 +89,7 @@ static char* GetThreadPathBuffer()
 
 
 
-void L_ConvertSeparators_MakeLowerCase(char* buffer) // FUNCTION: SHH 0x100b6c00
+void L_ConvertSeparators_MakeLowerCase(char* buffer) // FUNCTION: SHH 0x100b6c00 // STUB: SHH360 0x827d4de8
 {
 	while (*buffer)
 	{
@@ -106,7 +106,7 @@ void L_ConvertSeparators_MakeLowerCase(char* buffer) // FUNCTION: SHH 0x100b6c00
 	}
 }
 
-void L_ConvertSeparators(char* buffer) // FUNCTION: SHH 0x100b6c40
+void L_ConvertSeparators(char* buffer) // FUNCTION: SHH 0x100b6c40 // FUNCTION: SHH360 0x827d4e40
 {
 	while (*buffer)
 	{
@@ -125,7 +125,7 @@ void L_ConvertSeparators(char* buffer) // FUNCTION: SHH 0x100b6c40
 
 
 
-TFileName::TFileName(const TString& path, CaseType eLowerCase) // FUNCTION: SHH 0x100b96b0
+TFileName::TFileName(const TString& path, CaseType eLowerCase) // FUNCTION: SHH 0x100b96b0 // FUNCTION: SHH360 0x827d7098
 {
 	useCase = eLowerCase;
 
@@ -134,7 +134,7 @@ TFileName::TFileName(const TString& path, CaseType eLowerCase) // FUNCTION: SHH 
 	Set(path);
 }
 
-TFileName::TFileName(const char* path, CaseType eLowerCase) // FUNCTION: SHH 0x100b96e0
+TFileName::TFileName(const char* path, CaseType eLowerCase) // FUNCTION: SHH 0x100b96e0 // FUNCTION: SHH360 0x827d70d0
 {
 	useCase = eLowerCase;
 
@@ -147,7 +147,7 @@ TFileName::TFileName(const char* path, CaseType eLowerCase) // FUNCTION: SHH 0x1
 
 
 
-void TFileName::InitRoot(const TString& root, bool ignoreCase) // FUNCTION: SHH 0x100b7da0
+void TFileName::InitRoot(const TString& root, bool ignoreCase) // FUNCTION: SHH 0x100b7da0 // FUNCTION: SHH360 0x827d5c20
 {
 	char temp[256];
 
@@ -168,7 +168,7 @@ void TFileName::InitRoot(const TString& root, bool ignoreCase) // FUNCTION: SHH 
 	Log(TString("Root dir is now : %s", GetRoot()));
 }
 
-void TFileName::_ConvertSeparators_and_Lowercase(char* buffer) // FUNCTION: SHH 0x100b6c70
+void TFileName::_ConvertSeparators_and_Lowercase(char* buffer) // FUNCTION: SHH 0x100b6c70 // FUNCTION: SHH360 0x827d4e78
 {
 	if (!useCase) L_ConvertSeparators(buffer);
 	else L_ConvertSeparators_MakeLowerCase(buffer);
@@ -176,7 +176,7 @@ void TFileName::_ConvertSeparators_and_Lowercase(char* buffer) // FUNCTION: SHH 
 }
 
 
-void TFileName::LowerCase(char* buffer) // FUNCTION: SHH 0x100b6cb0
+void TFileName::LowerCase(char* buffer) // FUNCTION: SHH 0x100b6cb0 // FUNCTION: SHH360 0x827d4ec8
 {
 
 	if (useCase)
@@ -191,17 +191,17 @@ void TFileName::LowerCase(char* buffer) // FUNCTION: SHH 0x100b6cb0
 		}
 	}
 }
-const char* TFileName::GetRoot() // FUNCTION: SHH 0x100b6cf0
+const char* TFileName::GetRoot() // FUNCTION: SHH 0x100b6cf0 // FUNCTION: SHH360 0x827d4f18
 {
 	return IStandard->base.GetRoot();
 }
 
-int TFileName::GetRootLength() // FUNCTION: SHH 0x100b6d00
+int TFileName::GetRootLength() // FUNCTION: SHH 0x100b6d00 // FUNCTION: SHH360 0x827d4f30
 {
 	return IStandard->base.GetRootLength();
 }
 
-bool TFileName::RootParent() // FUNCTION: SHH 0x100b6d10
+bool TFileName::RootParent() // FUNCTION: SHH 0x100b6d10 // FUNCTION: SHH360 0x827d4f48
 {
 	bool restore = false;
 	int len = GetRootLength();
@@ -234,7 +234,7 @@ bool TFileName::RootParent() // FUNCTION: SHH 0x100b6d10
 	return true;
 }
 
-bool TFileName::RootChild(const TString& child) // FUNCTION: SHH 0x100b7020
+bool TFileName::RootChild(const TString& child) // FUNCTION: SHH 0x100b7020 // FUNCTION: SHH360 0x827d5158
 {
 	ASSERTMSG(child.Length()!=0, TString("FILENAME ERROR: child has no content specified"));
 	char tmpBuffer[256];
@@ -267,7 +267,7 @@ bool TFileName::RootChild(const TString& child) // FUNCTION: SHH 0x100b7020
 
 
 
-void TFileName::Set(const char* path) // FUNCTION: SHH 0x100b9330
+void TFileName::Set(const char* path) // FUNCTION: SHH 0x100b9330 // FUNCTION: SHH360 0x827d6d18
 {
 	char workpath[272];
 	StrCpy(workpath, path);
@@ -297,7 +297,7 @@ void TFileName::Set(const char* path) // FUNCTION: SHH 0x100b9330
 		SetFile(workpath);
 }
 
-void TFileName::SetPath(const char* path) // FUNCTION: SHH 0x100b8010
+void TFileName::SetPath(const char* path) // FUNCTION: SHH 0x100b8010 // FUNCTION: SHH360 0x827d5de0
 {
 	ASSERTMSG((path!=NULL) && (StrLen(path)<MAX_PATH_LEN), TString("FILEERROR: path <%s> overflows buffer", path));
 	char pathComponent[MAX_PATH_LEN];
@@ -324,7 +324,7 @@ void TFileName::SetPath(const char* path) // FUNCTION: SHH 0x100b8010
 }
 
 
-void TFileName::SetFile(const char* file) // FUNCTION: SHH 0x100b8e80
+void TFileName::SetFile(const char* file) // FUNCTION: SHH 0x100b8e80 // FUNCTION: SHH360 0x827d6990
 {
 	ASSERTMSG((file!=NULL) && (StrLen(file)<MAX_FILE_LEN), TString("FILEERROR: filename <%s> overflows buffer", file));
 
@@ -362,13 +362,13 @@ void TFileName::SetFile(const char* file) // FUNCTION: SHH 0x100b8e80
 	StrCpy(fileComponent, workpath);
 }
 
-void TFileName::SetFileOnly(const char* file) // FUNCTION: SHH 0x100b72c0
+void TFileName::SetFileOnly(const char* file) // FUNCTION: SHH 0x100b72c0 // FUNCTION: SHH360 0x827d5338
 {
 	StrCpy(fileComponent, file);
 	LowerCase(fileComponent);
 }
 
-void TFileName::SetExt(const char* ext) // FUNCTION: SHH 0x100b7310
+void TFileName::SetExt(const char* ext) // FUNCTION: SHH 0x100b7310 // FUNCTION: SHH360 0x827d5380
 {
 	ASSERTMSG((ext!=NULL) && (StrLen(ext)<MAX_EXT_LEN), TString("FILEERROR: extension name <%s> overflows buffer", ext));
 
@@ -398,7 +398,7 @@ void TFileName::SetExt(const char* ext) // FUNCTION: SHH 0x100b7310
 
 
 
-void TFileName::SetRoot(const TString& root) // FUNCTION: SHH 0x100b7470
+void TFileName::SetRoot(const TString& root) // FUNCTION: SHH 0x100b7470 // FUNCTION: SHH360 0x827d5480
 {
 	char buffer[256];
 
@@ -413,58 +413,58 @@ void TFileName::SetRoot(const TString& root) // FUNCTION: SHH 0x100b7470
 	IStandard->base.SetRoot(buffer);
 }
 
-void TFileName::Set(const TString& path) // FUNCTION: SHH 0x100b9410
+void TFileName::Set(const TString& path) // FUNCTION: SHH 0x100b9410 // FUNCTION: SHH360 0x827d6e08
 {
 	Set(*path);
 }
 
-void TFileName::SetPath(const TString& path) // FUNCTION: SHH 0x100b8200
+void TFileName::SetPath(const TString& path) // FUNCTION: SHH 0x100b8200 // FUNCTION: SHH360 0x827d5f60
 {
 	SetPath(*path);
 }
 
-void TFileName::SetFile(const TString& file) // FUNCTION: SHH 0x100b9160
+void TFileName::SetFile(const TString& file) // FUNCTION: SHH 0x100b9160 // FUNCTION: SHH360 0x827d6b88
 {
 	SetFile(*file);
 }
 
-void TFileName::SetFileOnly(const TString& file) // FUNCTION: SHH 0x100b76e0
+void TFileName::SetFileOnly(const TString& file) // FUNCTION: SHH 0x100b76e0 // FUNCTION: SHH360 0x827d5608
 {
 	SetFileOnly(*file);
 }
 
-void TFileName::SetExt(const TString& ext) // FUNCTION: SHH 0x100b7700
+void TFileName::SetExt(const TString& ext) // FUNCTION: SHH 0x100b7700 // FUNCTION: SHH360 0x827d5658
 {	SetExt(*ext);
 }
 
 
 
 
-void TFileName::Set(const TFileName& filename) // FUNCTION: SHH 0x100b9180
+void TFileName::Set(const TFileName& filename) // FUNCTION: SHH 0x100b9180 // FUNCTION: SHH360 0x827d6b90
 {
 	SetPath(filename);
 	SetFileOnly(filename);
 	SetExt(filename);
 }
 
-void TFileName::SetPath(const TFileName& newPath) // FUNCTION: SHH 0x100b7720
+void TFileName::SetPath(const TFileName& newPath) // FUNCTION: SHH 0x100b7720 // FUNCTION: SHH360 0x827d5660
 {
 	pathIndex = newPath.pathIndex;
 	bAbsolutePath = newPath.bAbsolutePath;
 }
 
-void TFileName::SetFile(const TFileName& newFile) // FUNCTION: SHH 0x100b8220
+void TFileName::SetFile(const TFileName& newFile) // FUNCTION: SHH 0x100b8220 // FUNCTION: SHH360 0x827d5f68
 {
 	StrCpy(fileComponent, newFile.fileComponent);
 	StrCpy(extComponent, newFile.extComponent);
 }
 
-void TFileName::SetFileOnly(const TFileName& newFile) // FUNCTION: SHH 0x100b8260
+void TFileName::SetFileOnly(const TFileName& newFile) // FUNCTION: SHH 0x100b8260 // FUNCTION: SHH360 0x827d5fb8
 {
 	StrCpy(fileComponent, newFile.fileComponent);
 }
 
-void TFileName::SetExt(const TFileName& newExt) // FUNCTION: SHH 0x100b8280
+void TFileName::SetExt(const TFileName& newExt) // FUNCTION: SHH 0x100b8280 // FUNCTION: SHH360 0x827d5fc8
 {
 	StrNCpy(extComponent, newExt.extComponent, sizeof(extComponent) - 1);
 	extComponent[sizeof(extComponent) - 1] = 0;
@@ -474,13 +474,13 @@ void TFileName::SetExt(const TFileName& newExt) // FUNCTION: SHH 0x100b8280
 
 
 
-void TFileName::GetFullFilePath(char* pOutput) const // FUNCTION: SHH 0x100b91d0
+void TFileName::GetFullFilePath(char* pOutput) const // FUNCTION: SHH 0x100b91d0 // FUNCTION: SHH360 0x827d6bf8
 {
 	_GetFullFilePath_OptionalErrors(pOutput, true);
 }
 
 
-const char* TFileName::GetFullFilePath() const // FUNCTION: SHH 0x100b91f0
+const char* TFileName::GetFullFilePath() const // FUNCTION: SHH 0x100b91f0 // FUNCTION: SHH360 0x827d6c00
 {
 	char* buffer = GetThreadPathBuffer();
 
@@ -493,7 +493,7 @@ const char* TFileName::GetFullFilePath() const // FUNCTION: SHH 0x100b91f0
 
 
 
-void TFileName::_GetFullFilePath_OptionalErrors(char* fullPathName, bool bLogErrors) const // FUNCTION: SHH 0x100b82b0
+void TFileName::_GetFullFilePath_OptionalErrors(char* fullPathName, bool bLogErrors) const // FUNCTION: SHH 0x100b82b0 // FUNCTION: SHH360 0x827d6008
 {
 	if (bAbsolutePath)
 	{
@@ -547,7 +547,7 @@ void TFileName::_GetFullFilePath_OptionalErrors(char* fullPathName, bool bLogErr
 }
 
 
-const char* TFileName::GetFullPath(AppendPathType appendSeparator) const // FUNCTION: SHH 0x100b8550
+const char* TFileName::GetFullPath(AppendPathType appendSeparator) const // FUNCTION: SHH 0x100b8550 // FUNCTION: SHH360 0x827d61f0
 {
 	char* buffer = GetThreadPathBuffer();
 
@@ -576,7 +576,7 @@ const char* TFileName::GetFullPath(AppendPathType appendSeparator) const // FUNC
 	return buffer;
 }
 
-const char* TFileName::GetLastDirName() const // FUNCTION: SHH 0x100b8700
+const char* TFileName::GetLastDirName() const // FUNCTION: SHH 0x100b8700 // FUNCTION: SHH360 0x827d6310
 {
 	char* buffer = GetThreadPathBuffer();
 
@@ -605,18 +605,18 @@ const char* TFileName::GetLastDirName() const // FUNCTION: SHH 0x100b8700
 	return buffer;
 }
 
-char TFileName::WrongSeparator() // FUNCTION: SHH 0x100b7740
+char TFileName::WrongSeparator() // FUNCTION: SHH 0x100b7740 // FUNCTION: SHH360 0x827d5678
 {
 	return '/';
 }
 
-char TFileName::CorrectSeparator() // FUNCTION: SHH 0x100b7750
+char TFileName::CorrectSeparator() // FUNCTION: SHH 0x100b7750 // FUNCTION: SHH360 0x827d5680
 {
 	return '\\';
 }
 
 
-const char* TFileName::ErrorPath() const // FUNCTION: SHH 0x100b87a0
+const char* TFileName::ErrorPath() const // FUNCTION: SHH 0x100b87a0 // FUNCTION: SHH360 0x827d63c0
 {
 	char* buffer = GetThreadPathBuffer();
 
@@ -626,7 +626,7 @@ const char* TFileName::ErrorPath() const // FUNCTION: SHH 0x100b87a0
 
 
 
-const char* TFileName::GetFilePath(AppendFileType appendExt) const // FUNCTION: SHH 0x100b9210
+const char* TFileName::GetFilePath(AppendFileType appendExt) const // FUNCTION: SHH 0x100b9210 // FUNCTION: SHH360 0x827d6c50
 {
 	char* buffer = GetThreadPathBuffer();
 
@@ -648,7 +648,7 @@ const char* TFileName::GetFilePath(AppendFileType appendExt) const // FUNCTION: 
 }
 
 
-const char* TFileName::GetFile(AppendFileType appendExt) const // FUNCTION: SHH 0x100b7760
+const char* TFileName::GetFile(AppendFileType appendExt) const // FUNCTION: SHH 0x100b7760 // FUNCTION: SHH360 0x827d5688
 {
 	if (appendExt == REMOVE_EXT)
 		return fileComponent;
@@ -660,12 +660,12 @@ const char* TFileName::GetFile(AppendFileType appendExt) const // FUNCTION: SHH 
 	return buffer;
 }
 
-const char* TFileName::GetPath() const // FUNCTION: SHH 0x100b87c0
+const char* TFileName::GetPath() const // FUNCTION: SHH 0x100b87c0 // FUNCTION: SHH360 0x827d6410
 {
 	return GetPathFromIndex();
 }
 
-const char* TFileName::GetExt(bool addExtSeparator) const // FUNCTION: SHH 0x100b77b0
+const char* TFileName::GetExt(bool addExtSeparator) const // FUNCTION: SHH 0x100b77b0 // FUNCTION: SHH360 0x827d56e8
 {
 	if (addExtSeparator != true)
 		if (extComponent[0])
@@ -677,7 +677,7 @@ const char* TFileName::GetExt(bool addExtSeparator) const // FUNCTION: SHH 0x100
 
 
 
-const char* TFileName::GetAllComponents() const // FUNCTION: SHH 0x100b87f0
+const char* TFileName::GetAllComponents() const // FUNCTION: SHH 0x100b87f0 // FUNCTION: SHH360 0x827d6458
 {
 	char* buffer = GetThreadPathBuffer();
 
@@ -694,7 +694,7 @@ const char* TFileName::GetAllComponents() const // FUNCTION: SHH 0x100b87f0
 
 
 
-int TFileName::GetExtLen(bool addExtSeparator) const // FUNCTION: SHH 0x100b77d0
+int TFileName::GetExtLen(bool addExtSeparator) const // FUNCTION: SHH 0x100b77d0 // FUNCTION: SHH360 0x827d5710
 {
 	int len = StrLen(extComponent);
 
@@ -704,17 +704,17 @@ int TFileName::GetExtLen(bool addExtSeparator) const // FUNCTION: SHH 0x100b77d0
 
 	return len;
 }
-int TFileName::GetFileLen() const // FUNCTION: SHH 0x100b7800
+int TFileName::GetFileLen() const // FUNCTION: SHH 0x100b7800 // FUNCTION: SHH360 0x827d5758
 {
 	return StrLen(fileComponent);
 }
 
-int TFileName::GetPathLen() const // FUNCTION: SHH 0x100b8850
+int TFileName::GetPathLen() const // FUNCTION: SHH 0x100b8850 // FUNCTION: SHH360 0x827d64d8
 {
 	return StrLen(GetPath());
 }
 
-int TFileName::GetFilePathLen() const // FUNCTION: SHH 0x100b92a0
+int TFileName::GetFilePathLen() const // FUNCTION: SHH 0x100b92a0 // FUNCTION: SHH360 0x827d6cf0
 {
 
 	return StrLen(GetFilePath(KEEP_EXT));
@@ -725,7 +725,7 @@ int TFileName::GetFilePathLen() const // FUNCTION: SHH 0x100b92a0
 
 
 
-bool TFileName::ParentPath() // FUNCTION: SHH 0x100b8880
+bool TFileName::ParentPath() // FUNCTION: SHH 0x100b8880 // FUNCTION: SHH360 0x827d6520
 {
 	ASSERTMSG(!bAbsolutePath, TString("FILEERROR: path is absolute, cannot modify"));
 	char pathComponent[MAX_PATH_LEN];
@@ -747,7 +747,7 @@ bool TFileName::ParentPath() // FUNCTION: SHH 0x100b8880
 	return true;
 }
 
-bool TFileName::ChildPath(const char* child) // FUNCTION: SHH 0x100b8a50
+bool TFileName::ChildPath(const char* child) // FUNCTION: SHH 0x100b8a50 // FUNCTION: SHH360 0x827d6678
 {
 	ASSERTMSG(!bAbsolutePath, TString("FILEERROR: path is absolute, cannot modify"));
 	char pathComponent[MAX_PATH_LEN];
@@ -770,12 +770,12 @@ bool TFileName::ChildPath(const char* child) // FUNCTION: SHH 0x100b8a50
 	return true;
 }
 
-bool TFileName::ChildPath(const TString& child) // FUNCTION: SHH 0x100b8c60
+bool TFileName::ChildPath(const TString& child) // FUNCTION: SHH 0x100b8c60 // FUNCTION: SHH360 0x827d67f8
 {
 	return ChildPath(*child);
 }
 
-void TFileName::PathAppend(int number) // FUNCTION: SHH 0x100b8c80
+void TFileName::PathAppend(int number) // FUNCTION: SHH 0x100b8c80 // FUNCTION: SHH360 0x827d6800
 {
 	ASSERTMSG(!bAbsolutePath, TString("FILEERROR: path is absolute, cannot modify"));
 	char pathComponent[MAX_PATH_LEN];
@@ -786,7 +786,7 @@ void TFileName::PathAppend(int number) // FUNCTION: SHH 0x100b8c80
 	pathIndex = AddToPathList(pathComponent);
 }
 
-void TFileName::FileAppend(const TString& appendText) // FUNCTION: SHH 0x100b7810
+void TFileName::FileAppend(const TString& appendText) // FUNCTION: SHH 0x100b7810 // FUNCTION: SHH360 0x827d5760
 {
 	ASSERTMSG(!bAbsolutePath, TString("FILEERROR: path is absolute, cannot modify"));
 
@@ -794,14 +794,14 @@ void TFileName::FileAppend(const TString& appendText) // FUNCTION: SHH 0x100b781
 
 }
 
-void TFileName::FileAppend(const char* appendText) // FUNCTION: SHH 0x100b7920
+void TFileName::FileAppend(const char* appendText) // FUNCTION: SHH 0x100b7920 // FUNCTION: SHH360 0x827d57f8
 {
 	ASSERTMSG(!bAbsolutePath, TString("FILEERROR: path is absolute, cannot modify"));
 
 	StrCat(fileComponent, appendText);
 }
 
-void TFileName::FileAppend(int number) // FUNCTION: SHH 0x100b7a30
+void TFileName::FileAppend(int number) // FUNCTION: SHH 0x100b7a30 // FUNCTION: SHH360 0x827d5890
 {
 	ASSERTMSG(!bAbsolutePath, TString("FILEERROR: path is absolute, cannot modify"));
 	char tmpStr[32];
@@ -812,7 +812,7 @@ void TFileName::FileAppend(int number) // FUNCTION: SHH 0x100b7a30
 	StrCat(fileComponent, tmpStr);
 }
 
-bool TFileName::isFileType(const char* compare) const // FUNCTION: SHH 0x100b7b50
+bool TFileName::isFileType(const char* compare) const // FUNCTION: SHH 0x100b7b50 // FUNCTION: SHH360 0x827d5950
 {
 
 	if (compare[0] == '.')
@@ -825,22 +825,22 @@ bool TFileName::isFileType(const char* compare) const // FUNCTION: SHH 0x100b7b5
 	}
 }
 
-bool TFileName::CompareFile(const TFileName& test) const // FUNCTION: SHH 0x100b7ba0
+bool TFileName::CompareFile(const TFileName& test) const // FUNCTION: SHH 0x100b7ba0 // FUNCTION: SHH360 0x827d5990
 {
 	return StrCmp(fileComponent, test.fileComponent) == 0;
 }
 
-bool TFileName::ComparePath(const TFileName& test) const // FUNCTION: SHH 0x100b7bd0
+bool TFileName::ComparePath(const TFileName& test) const // FUNCTION: SHH 0x100b7bd0 // FUNCTION: SHH360 0x827d59c0
 {
 	return pathIndex == test.pathIndex;
 }
 
-bool TFileName::ComparePathFile(const TFileName& test) const // FUNCTION: SHH 0x100b8e00
+bool TFileName::ComparePathFile(const TFileName& test) const // FUNCTION: SHH 0x100b8e00 // FUNCTION: SHH360 0x827d68f8
 {
 	return Compare(test, COMPARE_PATH | COMPARE_FILE | COMPARE_EXT);
 }
 
-bool TFileName::Compare(const TFileName& test, int with) const // FUNCTION: SHH 0x100b7bf0
+bool TFileName::Compare(const TFileName& test, int with) const // FUNCTION: SHH 0x100b7bf0 // FUNCTION: SHH360 0x827d59e0
 {
 	if ((with & COMPARE_PATH) && !ComparePath(test))
 		return false;
@@ -851,7 +851,7 @@ bool TFileName::Compare(const TFileName& test, int with) const // FUNCTION: SHH 
 
 	return true;
 }
-void TFileName::AppendPathSeparator(char* pathComponent) // FUNCTION: SHH 0x100b7c80
+void TFileName::AppendPathSeparator(char* pathComponent) // FUNCTION: SHH 0x100b7c80 // FUNCTION: SHH360 0x827d5a98
 {
 	int len = StrLen(pathComponent);
 	if (len && pathComponent[len - 1] != '\\')
@@ -862,7 +862,7 @@ void TFileName::AppendPathSeparator(char* pathComponent) // FUNCTION: SHH 0x100b
 	}
 }
 
-void TFileName::RemovePathSeparator(char* pathComponent) // FUNCTION: SHH 0x100b7cb0
+void TFileName::RemovePathSeparator(char* pathComponent) // FUNCTION: SHH 0x100b7cb0 // FUNCTION: SHH360 0x827d5af0
 {
 	int len = StrLen(pathComponent);
 	if (len && pathComponent[len - 1] == '\\')
@@ -872,7 +872,7 @@ void TFileName::RemovePathSeparator(char* pathComponent) // FUNCTION: SHH 0x100b
 }
 
 
-bool TFileName::ErrorCheckFile() // FUNCTION: SHH 0x100b7ce0
+bool TFileName::ErrorCheckFile() // FUNCTION: SHH 0x100b7ce0 // FUNCTION: SHH360 0x827d5b40
 {
 
 
@@ -918,19 +918,19 @@ bool TFileName::ErrorCheckFile() // FUNCTION: SHH 0x100b7ce0
 
 
 
-short TFileName::AddToPathList(char* path) // FUNCTION: SHH 0x100b7cf0
+short TFileName::AddToPathList(char* path) // FUNCTION: SHH 0x100b7cf0 // FUNCTION: SHH360 0x827d5b48
 {
 	TCrcPathList* pPathList = IStandard->base.GetPathList();
 	return pPathList->AddString(path);
 }
 
-const char* TFileName::GetPathFromIndex() const // FUNCTION: SHH 0x100b7d10
+const char* TFileName::GetPathFromIndex() const // FUNCTION: SHH 0x100b7d10 // FUNCTION: SHH360 0x827d5b90
 {
 	TCrcPathList* pPathList = IStandard->base.GetPathList();
 	return pPathList->GetString(pathIndex);
 }
 
-unsigned int TFileName::GetCrc32FromIndex() const // FUNCTION: SHH 0x100b7d40
+unsigned int TFileName::GetCrc32FromIndex() const // FUNCTION: SHH 0x100b7d40 // FUNCTION: SHH360 0x827d5bd8
 {
 	TCrcPathList* pPathList = IStandard->base.GetPathList();
 	return pPathList->GetCrc32(pathIndex);
@@ -943,7 +943,7 @@ unsigned int TFileName::GetCrc32FromIndex() const // FUNCTION: SHH 0x100b7d40
 
 
 
-TArchive& operator<<(TArchive& archive, TFileName& fileName) // FUNCTION: SHH 0x100b9430
+TArchive& operator<<(TArchive& archive, TFileName& fileName) // FUNCTION: SHH 0x100b9430 // FUNCTION: SHH360 0x827d6e10
 {
 	archive.LabelBegin("TFileName");
 
@@ -983,7 +983,7 @@ TArchive& operator<<(TArchive& archive, TFileName& fileName) // FUNCTION: SHH 0x
 	return archive;
 }
 
-TArchive& operator<<(TArchive& archive, TFileName*& pFilename) // FUNCTION: SHH 0x100b9620
+TArchive& operator<<(TArchive& archive, TFileName*& pFilename) // FUNCTION: SHH 0x100b9620 // FUNCTION: SHH360 0x827d6fd8
 {
 	if (archive.IsReading())
 	{

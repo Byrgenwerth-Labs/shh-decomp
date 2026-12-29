@@ -32,7 +32,7 @@ struct StdAudioPositioner : public StdAudioPositionerBase
 {
 	StdAudioPositioner();
 	virtual ~StdAudioPositioner();
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c518f0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c518f0 // FUNCTION: SHH360 0x82bcf1a0
 	static const char* XML_GetName() { return "StdAudioPositioner"; }
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	virtual long SetProperties(const char* pProperties);
@@ -63,7 +63,7 @@ struct StdAudioPositionerStripped : public StdAudioPositioner
 struct StdAudioPositionerManual : public StdAudioPositionerBase
 {
 	StdAudioPositionerManual();
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c53300
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c53300 // FUNCTION: SHH360 0x82bd0a18
 	static const char* XML_GetName() { return "StdAudioPositionerManual"; }
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	virtual void SerializeProperties(TXMLPropertyFormatter& f);

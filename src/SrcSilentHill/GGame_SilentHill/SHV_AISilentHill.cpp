@@ -37,7 +37,7 @@
 
 
 
-TAISilentHill::TAISilentHill() // FUNCTION: SHH 0x10e067a0
+TAISilentHill::TAISilentHill() // FUNCTION: SHH 0x10e067a0 // STUB: SHH360 0x82b13508
 {
 	m_pBrain = &m_AIBrain;
 	m_pAttributes = &m_AIAttributes;
@@ -48,7 +48,7 @@ TAISilentHill::TAISilentHill() // FUNCTION: SHH 0x10e067a0
 
 }
 
-bool TAISilentHill::Initialize(ICharacter* pCharacter) // FUNCTION: SHH 0x10e06890
+bool TAISilentHill::Initialize(ICharacter* pCharacter) // FUNCTION: SHH 0x10e06890 // FUNCTION: SHH360 0x82b12f10
 {
 	if (!TAI::Initialize(pCharacter))
 
@@ -61,7 +61,7 @@ bool TAISilentHill::Initialize(ICharacter* pCharacter) // FUNCTION: SHH 0x10e068
 	return true;
 }
 
-void TAISilentHill::NotifyScript_NoiseHeard(const TVector& pos, int severity, float fVolume) // FUNCTION: SHH 0x10e06900
+void TAISilentHill::NotifyScript_NoiseHeard(const TVector& pos, int severity, float fVolume) // FUNCTION: SHH 0x10e06900 // FUNCTION: SHH360 0x82b12fa8
 {
 
 	Log(TString("Noise: (%2.f,%2.f,%2.f), s=%d, v=%2.f", pos.x, pos.y, pos.z, severity, fVolume));
@@ -72,7 +72,7 @@ void TAISilentHill::NotifyScript_NoiseHeard(const TVector& pos, int severity, fl
 
 
 
-void TAISilentHill::NotifyScript_NearMiss(const TVector& pos) // FUNCTION: SHH 0x10e06a40
+void TAISilentHill::NotifyScript_NearMiss(const TVector& pos) // FUNCTION: SHH 0x10e06a40 // FUNCTION: SHH360 0x82b130c8
 {
 	m_pCharacter->ExecuteScript(TIDStringLiteral("Notify_NearbyBulletHit"), 0.0f, 0);
 }
@@ -80,19 +80,19 @@ void TAISilentHill::NotifyScript_NearMiss(const TVector& pos) // FUNCTION: SHH 0
 
 
 
-void TAISilentHill::NotifyScript_FirstEnemySighted() // FUNCTION: SHH 0x10e06ac0
+void TAISilentHill::NotifyScript_FirstEnemySighted() // FUNCTION: SHH 0x10e06ac0 // FUNCTION: SHH360 0x82b13130
 {
 	m_pCharacter->ExecuteScript(TIDStringLiteral("Notify_FirstEnemySighted"), 0.0f, 0);
 }
 
-void TAISilentHill::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10e06b40
+void TAISilentHill::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10e06b40 // STUB: SHH360 0x82b13330
 {
 	pScriptDef->Prop_AddGrp_("AI Attributes", m_AIAttributes, 0, __FILE__, __LINE__);
 	pScriptDef->Prop_AddGrp_("AI Events", m_AIEvents, 0, __FILE__, __LINE__);
 }
 
 
-float TAISilentHill::GetSightRange() const // FUNCTION: SHH 0x10e06b90
+float TAISilentHill::GetSightRange() const // FUNCTION: SHH 0x10e06b90 // STUB: SHH360 0x82b13398
 {
 	IAlex* pAlex = rtti_cast<IAlex>(TGO::GetPlayer());
 	bool flashlightOff = pAlex && !pAlex->m_LightFlashlight.m_bOn;
@@ -102,7 +102,7 @@ float TAISilentHill::GetSightRange() const // FUNCTION: SHH 0x10e06b90
 }
 
 
-float TAISilentHill::GetHearingRange() const // FUNCTION: SHH 0x10e06c30
+float TAISilentHill::GetHearingRange() const // FUNCTION: SHH 0x10e06c30 // STUB: SHH360 0x82b13450
 {
 	IAlex* pAlex = rtti_cast<IAlex>(TGO::GetPlayer());
 	bool flashlightOff = pAlex && !pAlex->m_LightFlashlight.m_bOn;
@@ -116,7 +116,7 @@ float TAISilentHill::GetHearingRange() const // FUNCTION: SHH 0x10e06c30
 
 
 
-void TAISilentHill::Script_Setup() // FUNCTION: SHH 0x10e06cd0
+void TAISilentHill::Script_Setup() // FUNCTION: SHH 0x10e06cd0 // FUNCTION: SHH360 0x82b13198
 {
 
 
@@ -152,6 +152,6 @@ void TAISilentHill::Script_Setup() // FUNCTION: SHH 0x10e06cd0
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10e06e30 ??_ETAIBrainSHV@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e06e70
-// FUNCTION: SHH 0x10e06f10
+// FUNCTION: SHH 0x10e06e30 ??_ETAIBrainSHV@@UAEPAXI@Z // FUNCTION: SHH360 0x82b132d0
+// FUNCTION: SHH 0x10e06e70 // FUNCTION: SHH360 0x82b131a0
+// FUNCTION: SHH 0x10e06f10 // FUNCTION: SHH360 0x82b13238

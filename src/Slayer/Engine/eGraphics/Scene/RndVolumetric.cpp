@@ -20,7 +20,7 @@ static TRndVtxFormat* s_pVtxFormat; // GLOBAL: SHH 0x11e0da7c
 
 
 
-TRndVolumetric::TRndVolumetric() : m_shineDirection(0.0f, 0.0f, 1.0f) // FUNCTION: SHH 0x110feac0
+TRndVolumetric::TRndVolumetric() : m_shineDirection(0.0f, 0.0f, 1.0f) // FUNCTION: SHH 0x110feac0 // STUB: SHH360 0x829244e8
 {
 	TRndConvexHull(); // R36: The original constructs and discards a temporary base object here.
 	m_pIMMGeometry = 0;
@@ -44,7 +44,7 @@ TRndVolumetric::TRndVolumetric() : m_shineDirection(0.0f, 0.0f, 1.0f) // FUNCTIO
 
 
 
-TRndVolumetric::~TRndVolumetric() // FUNCTION: SHH 0x110fecc0
+TRndVolumetric::~TRndVolumetric() // FUNCTION: SHH 0x110fecc0 // STUB: SHH360 0x82923a50
 {
 	m_pIMMGeometry->MarkForDeletion();
 	m_pIMMGeometry = 0;
@@ -52,7 +52,7 @@ TRndVolumetric::~TRndVolumetric() // FUNCTION: SHH 0x110fecc0
 
 
 
-void TRndVolumetric::OnMapUnload() // FUNCTION: SHH 0x110fed60
+void TRndVolumetric::OnMapUnload() // FUNCTION: SHH 0x110fed60 // STUB: SHH360 0x82923990
 {
 	if (s_pVtxFormat)
 	{
@@ -69,7 +69,7 @@ void TRndVolumetric::OnMapUnload() // FUNCTION: SHH 0x110fed60
 
 
 
-void TRndVolumetric::ConstructBoundingPrimitives() // FUNCTION: SHH 0x110fed90
+void TRndVolumetric::ConstructBoundingPrimitives() // FUNCTION: SHH 0x110fed90 // STUB: SHH360 0x82923ab0
 {
 	TBoundBox boundBox;
 	for (unsigned int i = 0; i < m_numVertices; ++i)
@@ -85,7 +85,7 @@ void TRndVolumetric::ConstructBoundingPrimitives() // FUNCTION: SHH 0x110fed90
 
 
 
-void TRndVolumetric::SynchronizeForMultiThreading() // FUNCTION: SHH 0x110fef00
+void TRndVolumetric::SynchronizeForMultiThreading() // FUNCTION: SHH 0x110fef00 // STUB: SHH360 0x82923cc0
 {
 }
 
@@ -117,7 +117,7 @@ void TRndVolumetric::SynchronizeForMultiThreading() // FUNCTION: SHH 0x110fef00
 
 
 
-void TRndVolumetric::ConstructIMMGeometry() // FUNCTION: SHH 0x110fef10
+void TRndVolumetric::ConstructIMMGeometry() // FUNCTION: SHH 0x110fef10 // STUB: SHH360 0x82923e28
 {
 	if (!s_pVtxFormat)
 	{
@@ -210,7 +210,7 @@ void TRndVolumetric::ConstructIMMGeometry() // FUNCTION: SHH 0x110fef10
 
 
 
-void TRndVolumetric::Render() // FUNCTION: SHH 0x110ff1a0
+void TRndVolumetric::Render() // FUNCTION: SHH 0x110ff1a0 // STUB: SHH360 0x82924270
 {
 	if (m_pIMMGeometry)
 	{
@@ -233,21 +233,21 @@ void TRndVolumetric::Render() // FUNCTION: SHH 0x110ff1a0
 
 
 
-void TRndVolumetric::PrepareRender() // FUNCTION: SHH 0x110ff290
+void TRndVolumetric::PrepareRender() // FUNCTION: SHH 0x110ff290 // STUB: SHH360 0x829239d0
 {
 	TRndCameraState::SetWorldMtx(m_worldTransform);
 }
 
 
 
-void TRndVolumetric::Construct() // FUNCTION: SHH 0x110ff300
+void TRndVolumetric::Construct() // FUNCTION: SHH 0x110ff300 // STUB: SHH360 0x82924338
 {
 	ConstructIMMGeometry();
 }
 
 
 
-void TRndVolumetric::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110ff320
+void TRndVolumetric::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110ff320 // STUB: SHH360 0x82924340
 {
 	TRndConvexHull::LoadFromArchive(archive);
 	m_memoryOwned |= 0x2;
@@ -305,4 +305,4 @@ void TRndVolumetric::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110ff
 
 
 
-// FUNCTION: SHH 0x110ff710
+// FUNCTION: SHH 0x110ff710 // STUB: SHH360 0x82924678

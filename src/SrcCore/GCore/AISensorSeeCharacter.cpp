@@ -1,10 +1,10 @@
 #include "StdDynArray.hpp"
 #include "AIAttributes.h"
-// FUNCTION: SHH 0x10694000 ?At@?$TArray@_N@@QBEAB_NH@Z
+// FUNCTION: SHH 0x10694000 ?At@?$TArray@_N@@QBEAB_NH@Z // FUNCTION: SHH360 0x8263ac88
 #include "AIStimulusMgr.h"
 template bool const& TArray<bool>::At(int)const ;
 #include "AIGoalBase.h"
-// FUNCTION: SHH 0x10693c60 ??1?$TMap@I_N@@QAE@XZ
+// FUNCTION: SHH 0x10693c60 ??1?$TMap@I_N@@QAE@XZ // FUNCTION: SHH360 0x8263aeb8
 // include: c:\slayer\PC\SrcCore\GCore\GObjects
 #include "AISensorSeeCharacter.h"
 #include "AI.h"
@@ -31,7 +31,7 @@ template bool const& TArray<bool>::At(int)const ;
 
 
 
-TAISensorSeeCharacter::TAISensorSeeCharacter() // FUNCTION: SHH 0x10692900
+TAISensorSeeCharacter::TAISensorSeeCharacter() // FUNCTION: SHH 0x10692900 // FUNCTION: SHH360 0x8263b1e0
 	: m_bUseFOV(false)
 {
 	m_bUseFOV = true;
@@ -48,12 +48,12 @@ TAISensorSeeCharacter::TAISensorSeeCharacter() // FUNCTION: SHH 0x10692900
 
 
 
-void TAISensorSeeCharacter::Save() // FUNCTION: SHH 0x106929b0
+void TAISensorSeeCharacter::Save() // FUNCTION: SHH 0x106929b0 // FUNCTION: SHH360 0x8263aa20
 {
 
 }
 
-void TAISensorSeeCharacter::Load() // FUNCTION: SHH 0x106929c0
+void TAISensorSeeCharacter::Load() // FUNCTION: SHH 0x106929c0 // FUNCTION: SHH360 0x8263aa28
 {
 
 }
@@ -67,7 +67,7 @@ void TAISensorSeeCharacter::Load() // FUNCTION: SHH 0x106929c0
 
 
 
-float TAISensorSeeCharacter::GetSenseDistSq(float fStimRadius) // FUNCTION: SHH 0x106929d0
+float TAISensorSeeCharacter::GetSenseDistSq(float fStimRadius) // FUNCTION: SHH 0x106929d0 // FUNCTION: SHH360 0x8263aa30
 {
 	float fSenseDist = m_pAI->GetSightRange() + fStimRadius;
 	fSenseDist *= fSenseDist;
@@ -82,7 +82,7 @@ float TAISensorSeeCharacter::GetSenseDistSq(float fStimRadius) // FUNCTION: SHH 
 
 
 
-TAIWMFact* TAISensorSeeCharacter::CreateWorkingMemoryFact(TAIStimulusRecord* pStimRecord) // FUNCTION: SHH 0x10692a20
+TAIWMFact* TAISensorSeeCharacter::CreateWorkingMemoryFact(TAIStimulusRecord* pStimRecord) // FUNCTION: SHH 0x10692a20 // FUNCTION: SHH360 0x8263aa78
 {
 
 	TAIWMFact* pFact = 0;
@@ -112,7 +112,7 @@ TAIWMFact* TAISensorSeeCharacter::CreateWorkingMemoryFact(TAIStimulusRecord* pSt
 
 
 
-float TAISensorSeeCharacter::IncreaseStimulation(float fCurrentStim, float fRateModifier, TAIStimulusRecord* pStimRecord, TAIDB_StimulusRecord* pStimulus) // FUNCTION: SHH 0x10692b20
+float TAISensorSeeCharacter::IncreaseStimulation(float fCurrentStim, float fRateModifier, TAIStimulusRecord* pStimRecord, TAIDB_StimulusRecord* pStimulus) // FUNCTION: SHH 0x10692b20 // FUNCTION: SHH360 0x8263ab20
 {
 
 
@@ -157,7 +157,7 @@ float TAISensorSeeCharacter::IncreaseStimulation(float fCurrentStim, float fRate
 
 
 
-float TAISensorSeeCharacter::DecreaseStimulation(float fCurrentStim, TAIDB_StimulusRecord* pStimulus) // FUNCTION: SHH 0x10692c40
+float TAISensorSeeCharacter::DecreaseStimulation(float fCurrentStim, TAIDB_StimulusRecord* pStimulus) // FUNCTION: SHH 0x10692c40 // FUNCTION: SHH360 0x8263abf8
 {
 
 
@@ -177,7 +177,7 @@ float TAISensorSeeCharacter::DecreaseStimulation(float fCurrentStim, TAIDB_Stimu
 
 
 
-void TAISensorSeeCharacter::FindUnstimulatedWorkingMemoryFacts(TArray<TAIWMFact *>* pFactList) // FUNCTION: SHH 0x10692c80
+void TAISensorSeeCharacter::FindUnstimulatedWorkingMemoryFacts(TArray<TAIWMFact *>* pFactList) // FUNCTION: SHH 0x10692c80 // FUNCTION: SHH360 0x8263ac58
 {
 	if (!pFactList)
 	{
@@ -200,7 +200,7 @@ void TAISensorSeeCharacter::FindUnstimulatedWorkingMemoryFacts(TArray<TAIWMFact 
 
 
 
-bool TAISensorSeeCharacter::DoComplexCheck(TAIStimulusRecord* pRecord, float& fRateModifier) // FUNCTION: SHH 0x10692cf0
+bool TAISensorSeeCharacter::DoComplexCheck(TAIStimulusRecord* pRecord, float& fRateModifier) // FUNCTION: SHH 0x10692cf0 // STUB: SHH360 0x8263b578
 {
 
 
@@ -387,7 +387,7 @@ bool TAISensorSeeCharacter::DoComplexCheck(TAIStimulusRecord* pRecord, float& fR
 
 
 
-bool TAISensorSeeCharacter::CheckVisibility(const TVector& vMyPos, float fSeeDistSq, unsigned int hObject, bool bHostile) // FUNCTION: SHH 0x10693650
+bool TAISensorSeeCharacter::CheckVisibility(const TVector& vMyPos, float fSeeDistSq, unsigned int hObject, bool bHostile) // FUNCTION: SHH 0x10693650 // STUB: SHH360 0x8263af28
 {
 
 
@@ -432,15 +432,15 @@ bool TAISensorSeeCharacter::CheckVisibility(const TVector& vMyPos, float fSeeDis
 
 
 
-// FUNCTION: SHH 0x10693c20 ??_ETAISensorSeeCharacter@@UAEPAXI@Z
+// FUNCTION: SHH 0x10693c20 ??_ETAISensorSeeCharacter@@UAEPAXI@Z // FUNCTION: SHH360 0x8263b2a8
 
-// FUNCTION: SHH 0x10693cc0 ??1TAISensorSeeCharacter@@UAE@XZ
+// FUNCTION: SHH 0x10693cc0 ??1TAISensorSeeCharacter@@UAE@XZ // FUNCTION: SHH360 0x8263b248
 
-// FUNCTION: SHH 0x10693d80 ?Get@?$TMap@I_N@@QBE_NABIAA_N@Z
+// FUNCTION: SHH 0x10693d80 ?Get@?$TMap@I_N@@QBE_NABIAA_N@Z // FUNCTION: SHH360 0x8263ad18
 template bool TMap<unsigned int, bool>::Get(const unsigned int&, bool&) const;
-// FUNCTION: SHH 0x10693e10 ?Set@?$TMap@I_N@@QAEXABIAB_N@Z
+// FUNCTION: SHH 0x10693e10 ?Set@?$TMap@I_N@@QAEXABIAB_N@Z // FUNCTION: SHH360 0x8263b310
 template void TMap<unsigned int, bool>::Set(const unsigned int&, const bool&);
-// FUNCTION: SHH 0x10693ec0 ?Get@?$TMap@IM@@QBE_NABIAAM@Z
+// FUNCTION: SHH 0x10693ec0 ?Get@?$TMap@IM@@QBE_NABIAAM@Z // FUNCTION: SHH360 0x8263ade8
 template bool TMap<unsigned int, float>::Get(const unsigned int&, float&) const;
-// FUNCTION: SHH 0x10693f50 ?Set@?$TMap@IM@@QAEXABIABM@Z
+// FUNCTION: SHH 0x10693f50 ?Set@?$TMap@IM@@QAEXABIABM@Z // FUNCTION: SHH360 0x8263b440
 template void TMap<unsigned int, float>::Set(const unsigned int&, const float&);

@@ -82,7 +82,7 @@ protected:
 
 	struct TCameraCheatDisplayEditElement : public TI_C_D_D_ElementEdit
 	{
-		RTTI_DECLARE_NO_ID(TCameraCheatDisplayEditElement, TI_C_D_D_ElementEdit) // FUNCTION: SHH 0x1011c350 // FUNCTION: SHH 0x1011c380 // FUNCTION: SHH 0x1011c5a0 // FUNCTION: SHH 0x1011c5d0
+		RTTI_DECLARE_NO_ID(TCameraCheatDisplayEditElement, TI_C_D_D_ElementEdit) // FUNCTION: SHH 0x1011c350 // FUNCTION: SHH 0x1011c380 // FUNCTION: SHH 0x1011c5a0 // FUNCTION: SHH 0x1011c5d0 // FUNCTION: SHH360 0x822641b0 // FUNCTION: SHH360 0x822641e8 // FUNCTION: SHH360 0x82264278 // FUNCTION: SHH360 0x82263ec8
 		TCameraCheatDisplayEditElement(TInteractiveConsoleDebugDisplay* pMaster);
 		virtual void Tick();
 	protected:

@@ -21,12 +21,12 @@ bool TPackage::m_InToolMode;
 
 
 
-void PackageSystem::TPackage::SetToolMode() // FUNCTION: SHH 0x10be4310
+void PackageSystem::TPackage::SetToolMode() // FUNCTION: SHH 0x10be4310 // FUNCTION: SHH360 0x82eafcc0
 {
 	m_InToolMode = true;
 }
 
-void PackageSystem::TPackage::SetEngineMode() // FUNCTION: SHH 0x10be4320
+void PackageSystem::TPackage::SetEngineMode() // FUNCTION: SHH 0x10be4320 // FUNCTION: SHH360 0x82eafcd0
 {
 	ASSERTMSG(!m_InToolMode, "No setting engine mode once we've entered tool mode!");
 	m_InToolMode = false;
@@ -37,7 +37,7 @@ void PackageSystem::TPackage::SetEngineMode() // FUNCTION: SHH 0x10be4320
 
 
 
-bool TPackage::XML_Serialize(const char* filename, TPackage& package, const TAssetTree* tree, bool serializeChildren) // FUNCTION: SHH 0x10be43c0
+bool TPackage::XML_Serialize(const char* filename, TPackage& package, const TAssetTree* tree, bool serializeChildren) // FUNCTION: SHH 0x10be43c0 // STUB: SHH360 0x82eb70c0
 {
 	ASSERTMSG(serializeChildren ? tree!=NULL : TRUE, "Can't serialize children without a valid AssetTree!");
 	if (serializeChildren)
@@ -60,7 +60,7 @@ bool TPackage::XML_Serialize(const char* filename, TPackage& package, const TAss
 	return Serialize(filename, "AssetPackage", package, false);
 }
 
-bool TPackage::XML_Deserialize(const char* filename, TPackage*& pPackage, const TAssetTree* tree, bool serializeChildren) // FUNCTION: SHH 0x10be4610
+bool TPackage::XML_Deserialize(const char* filename, TPackage*& pPackage, const TAssetTree* tree, bool serializeChildren) // FUNCTION: SHH 0x10be4610 // STUB: SHH360 0x82eb6b38
 {
 	ASSERTMSG(serializeChildren ? tree!=NULL : TRUE, "Can't serialize children without a valid AssetTree!");
 
@@ -100,7 +100,7 @@ bool TPackage::XML_Deserialize(const char* filename, TPackage*& pPackage, const 
 }
 
 
-void TPackage::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10be49b0
+void TPackage::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10be49b0 // STUB: SHH360 0x82eb56d8
 {
 	if (formatter.XML_IsReading())
 		OptimizeStrings(); // Retail optimizes the existing string table when reading.
@@ -161,13 +161,13 @@ void TPackage::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 
 
 
 
-TPackage::TPackage() : m_pParent(0), m_packageName(static_cast<unsigned short>(-1)), m_pAssetTree(0) // FUNCTION: SHH 0x10be4f90
+TPackage::TPackage() : m_pParent(0), m_packageName(static_cast<unsigned short>(-1)), m_pAssetTree(0) // FUNCTION: SHH 0x10be4f90 // FUNCTION: SHH360 0x82eb2728
 {
 	MemSet(m_dAsset, 0, sizeof(m_dAsset));
 }
 
 
-PackageSystem::TPackage::~TPackage() // FUNCTION: SHH 0x10be5040
+PackageSystem::TPackage::~TPackage() // FUNCTION: SHH 0x10be5040 // FUNCTION: SHH360 0x82eb27d8
 {
 
 
@@ -176,7 +176,7 @@ PackageSystem::TPackage::~TPackage() // FUNCTION: SHH 0x10be5040
 }
 
 
-const char* TPackage::Name() const // FUNCTION: SHH 0x10be5100
+const char* TPackage::Name() const // FUNCTION: SHH 0x10be5100 // FUNCTION: SHH360 0x82eb0aa8
 {
 
 	ASSERTMSG(m_packageName>=0, "How bout initializing this before asking for the name, hmm?");
@@ -187,7 +187,7 @@ const char* TPackage::Name() const // FUNCTION: SHH 0x10be5100
 
 
 
-int PackageSystem::TPackage::QueryAssetCountB(bool includeChildren) const // FUNCTION: SHH 0x10be52e0
+int PackageSystem::TPackage::QueryAssetCountB(bool includeChildren) const // FUNCTION: SHH 0x10be52e0 // FUNCTION: SHH360 0x82eb0ba0
 {
 
 	int count = 0;
@@ -202,7 +202,7 @@ int PackageSystem::TPackage::QueryAssetCountB(bool includeChildren) const // FUN
 	return count;
 }
 
-int PackageSystem::TPackage::QueryAssetCount(unsigned int type, bool includeChildren) const // FUNCTION: SHH 0x10be5390
+int PackageSystem::TPackage::QueryAssetCount(unsigned int type, bool includeChildren) const // FUNCTION: SHH 0x10be5390 // FUNCTION: SHH360 0x82eb05b8
 {
 	if (m_dAsset[type])
 		return m_dAsset[type]->Length();
@@ -210,7 +210,7 @@ int PackageSystem::TPackage::QueryAssetCount(unsigned int type, bool includeChil
 }
 
 
-void PackageSystem::TPackage::QueryAssetList(TArray<PackageSystem::TPackage::TAssetReference>& dList, unsigned int type, bool includeChildren, bool removeDuplicates) const // FUNCTION: SHH 0x10be53d0
+void PackageSystem::TPackage::QueryAssetList(TArray<PackageSystem::TPackage::TAssetReference>& dList, unsigned int type, bool includeChildren, bool removeDuplicates) const // FUNCTION: SHH 0x10be53d0 // FUNCTION: SHH360 0x82eb4858
 {
 	if (includeChildren)
 	{
@@ -249,13 +249,13 @@ void PackageSystem::TPackage::QueryAssetList(TArray<PackageSystem::TPackage::TAs
 	}
 }
 
-int PackageSystem::TPackage::QueryChildPackageCount() const // FUNCTION: SHH 0x10be5620
+int PackageSystem::TPackage::QueryChildPackageCount() const // FUNCTION: SHH 0x10be5620 // FUNCTION: SHH360 0x82eb05e0
 {
 	return m_dChildren.Length();
 }
 
 
-const char* PackageSystem::TPackage::QueryChildPackageName(const int idx) const // FUNCTION: SHH 0x10be5640
+const char* PackageSystem::TPackage::QueryChildPackageName(const int idx) const // FUNCTION: SHH 0x10be5640 // FUNCTION: SHH360 0x82eb0c50
 {
 	ASSERTMSG(idx>0 && idx<m_dChildren.Length(), "Package index out of range!");
 	ASSERTMSG(m_dChildren[idx], "Internal error! NULL package, huh?");
@@ -268,7 +268,7 @@ const char* PackageSystem::TPackage::QueryChildPackageName(const int idx) const 
 
 
 
-bool PackageSystem::TPackage::Create(const PackageSystem::TAssetTree* tree, const char* name) // FUNCTION: SHH 0x10be5790
+bool PackageSystem::TPackage::Create(const PackageSystem::TAssetTree* tree, const char* name) // FUNCTION: SHH 0x10be5790 // FUNCTION: SHH360 0x82eb2f40
 {
 	ASSERTMSG(m_InToolMode, "No editing in non-tool mode!");
 
@@ -278,7 +278,7 @@ bool PackageSystem::TPackage::Create(const PackageSystem::TAssetTree* tree, cons
 }
 
 
-bool TPackage::AddPackage(const char* name, TPackage* parent) // FUNCTION: SHH 0x10be5870
+bool TPackage::AddPackage(const char* name, TPackage* parent) // FUNCTION: SHH 0x10be5870 // STUB: SHH360 0x82eb6db8
 {
 	ASSERTMSG(m_InToolMode, "No editing in non-tool mode!");
 	ASSERTMSG(m_pAssetTree, "Create the package with a valid asset tree!");
@@ -314,7 +314,7 @@ bool TPackage::AddPackage(const char* name, TPackage* parent) // FUNCTION: SHH 0
 
 
 
-bool TPackage::RemovePackage(const char* name) // FUNCTION: SHH 0x10be5af0
+bool TPackage::RemovePackage(const char* name) // FUNCTION: SHH 0x10be5af0 // FUNCTION: SHH360 0x82eb2fe8
 {
 	ASSERTMSG(m_InToolMode, "No editing in non-tool mode!");
 	ASSERTMSG(m_pAssetTree, "Create the package with a valid asset tree!");
@@ -332,7 +332,7 @@ bool TPackage::RemovePackage(const char* name) // FUNCTION: SHH 0x10be5af0
 }
 
 
-bool PackageSystem::TPackage::IsAssetInTree(const char* name, unsigned int type) const // FUNCTION: SHH 0x10be5cc0
+bool PackageSystem::TPackage::IsAssetInTree(const char* name, unsigned int type) const // FUNCTION: SHH 0x10be5cc0 // FUNCTION: SHH360 0x82eb0d48
 {
 	if (m_dAsset[type])
 	{
@@ -354,7 +354,7 @@ bool PackageSystem::TPackage::IsAssetInTree(const char* name, unsigned int type)
 
 
 
-bool PackageSystem::TPackage::IsChild(const char* name) const // FUNCTION: SHH 0x10be5df0
+bool PackageSystem::TPackage::IsChild(const char* name) const // FUNCTION: SHH 0x10be5df0 // FUNCTION: SHH360 0x82eb0e68
 {
 	ASSERTMSG(m_InToolMode, "No editing in non-tool mode!");
 
@@ -367,7 +367,7 @@ bool PackageSystem::TPackage::IsChild(const char* name) const // FUNCTION: SHH 0
 }
 
 
-bool PackageSystem::TPackage::IsInParentTree(const char* name) const // FUNCTION: SHH 0x10be5ef0
+bool PackageSystem::TPackage::IsInParentTree(const char* name) const // FUNCTION: SHH 0x10be5ef0 // FUNCTION: SHH360 0x82eb0f48
 {
 	ASSERTMSG(m_InToolMode, "No editing in non-tool mode!");
 
@@ -382,7 +382,7 @@ bool PackageSystem::TPackage::IsInParentTree(const char* name) const // FUNCTION
 	return false;
 }
 
-bool TPackage::AddAsset(const char* name, const RESOURCETYPE type, const short streamSegment) // FUNCTION: SHH 0x10be5fc0
+bool TPackage::AddAsset(const char* name, const RESOURCETYPE type, const short streamSegment) // FUNCTION: SHH 0x10be5fc0 // FUNCTION: SHH360 0x82eb3450
 {
 	ASSERTMSG(m_InToolMode, "No editing in non-tool mode!");
 	ASSERTMSG(m_pAssetTree, "Create the package with a valid asset tree!");
@@ -404,7 +404,7 @@ bool TPackage::AddAsset(const char* name, const RESOURCETYPE type, const short s
 
 
 
-bool TPackage::RemoveAsset(const char* name, const RESOURCETYPE type, const short streamSegment) // FUNCTION: SHH 0x10be6190
+bool TPackage::RemoveAsset(const char* name, const RESOURCETYPE type, const short streamSegment) // FUNCTION: SHH 0x10be6190 // FUNCTION: SHH360 0x82eb2928
 {
 	ASSERTMSG(m_InToolMode, "No editing in non-tool mode!");
 	ASSERTMSG(m_pAssetTree, "Create the package with a valid asset tree!");
@@ -431,7 +431,7 @@ bool TPackage::RemoveAsset(const char* name, const RESOURCETYPE type, const shor
 
 
 
-void TPackage::OptimizeStrings() // FUNCTION: SHH 0x10be6380
+void TPackage::OptimizeStrings() // FUNCTION: SHH 0x10be6380 // STUB: SHH360 0x82eb35c8
 {
 	ASSERTMSG(m_stringTable.StringCount()>0, "Don't know what we're doing here!  Internal logic error!");
 
@@ -463,94 +463,94 @@ void TPackage::OptimizeStrings() // FUNCTION: SHH 0x10be6380
 
 
 
-// FUNCTION: SHH 0x10bed340 // void std::_Push_heap<PackageSystem::TPackage::TAssetReference *,int,PackageSystem::TPackage::TAssetReference>(PackageSystem::TPackage::TAssetReference* _First, int _Hole, int _Top, PackageSystem::TPackage::TAssetReference). Implementation still requires reconstruction from the PC assembly.
-// FUNCTION: SHH 0x10bed090 // void std::_Adjust_heap<PackageSystem::TPackage::TAssetReference *,int,PackageSystem::TPackage::TAssetReference>(PackageSystem::TPackage::TAssetReference* _First, int _Hole, int _Bottom, PackageSystem::TPackage::TAssetReference). Implementation still requires reconstruction from the PC assembly.
-// FUNCTION: SHH 0x10bed1b0 // void std::pop_heap<PackageSystem::TPackage::TAssetReference *>(PackageSystem::TPackage::TAssetReference* _First, PackageSystem::TPackage::TAssetReference* _Last). Implementation still requires reconstruction from the PC assembly.
-// FUNCTION: SHH 0x10bec5f0 // void std::make_heap<PackageSystem::TPackage::TAssetReference *>(PackageSystem::TPackage::TAssetReference* _First, PackageSystem::TPackage::TAssetReference* _Last). Implementation still requires reconstruction from the PC assembly.
-// FUNCTION: SHH 0x10becf60 // void std::_Insertion_sort1<PackageSystem::TPackage::TAssetReference *,PackageSystem::TPackage::TAssetReference>(PackageSystem::TPackage::TAssetReference* _First, PackageSystem::TPackage::TAssetReference* _Last, PackageSystem::TPackage::TAssetReference* __formal). Implementation still requires reconstruction from the PC assembly.
-// FUNCTION: SHH 0x10bec7a0 // void std::_Median<PackageSystem::TPackage::TAssetReference *>(PackageSystem::TPackage::TAssetReference* _First, PackageSystem::TPackage::TAssetReference* _Mid, PackageSystem::TPackage::TAssetReference* _Last). Implementation still requires reconstruction from the PC assembly.
-// FUNCTION: SHH 0x10bec000 // std::pair<PackageSystem::TPackage::TAssetReference *,PackageSystem::TPackage::TAssetReference *> std::_Unguarded_partition<PackageSystem::TPackage::TAssetReference *>(PackageSystem::TPackage::TAssetReference* _First, PackageSystem::TPackage::TAssetReference* _Last). Implementation still requires reconstruction from the PC assembly.
-// FUNCTION: SHH 0x10beba40 // void std::_Sort<PackageSystem::TPackage::TAssetReference *,int>(PackageSystem::TPackage::TAssetReference* _First, PackageSystem::TPackage::TAssetReference* _Last, int _Ideal). Implementation still requires reconstruction from the PC assembly.
-// FUNCTION: SHH 0x10bed270 // PackageSystem::TPackage::TAssetReference* stdext::unchecked_copy_backward<PackageSystem::TPackage::TAssetReference *,PackageSystem::TPackage::TAssetReference *>(PackageSystem::TPackage::TAssetReference* _First, PackageSystem::TPackage::TAssetReference* _Last, PackageSystem::TPackage::TAssetReference* _Dest). Implementation still requires reconstruction from the PC assembly.
+// FUNCTION: SHH 0x10bed340 // void std::_Push_heap<PackageSystem::TPackage::TAssetReference *,int,PackageSystem::TPackage::TAssetReference>(PackageSystem::TPackage::TAssetReference* _First, int _Hole, int _Top, PackageSystem::TPackage::TAssetReference). Implementation still requires reconstruction from the PC assembly. // FUNCTION: SHH360 0x82eb04a0
+// FUNCTION: SHH 0x10bed090 // void std::_Adjust_heap<PackageSystem::TPackage::TAssetReference *,int,PackageSystem::TPackage::TAssetReference>(PackageSystem::TPackage::TAssetReference* _First, int _Hole, int _Bottom, PackageSystem::TPackage::TAssetReference). Implementation still requires reconstruction from the PC assembly. // FUNCTION: SHH360 0x82eb08d0
+// FUNCTION: SHH 0x10bed1b0 // void std::pop_heap<PackageSystem::TPackage::TAssetReference *>(PackageSystem::TPackage::TAssetReference* _First, PackageSystem::TPackage::TAssetReference* _Last). Implementation still requires reconstruction from the PC assembly. // FUNCTION: SHH360 0x82eb2708
+// FUNCTION: SHH 0x10bec5f0 // void std::make_heap<PackageSystem::TPackage::TAssetReference *>(PackageSystem::TPackage::TAssetReference* _First, PackageSystem::TPackage::TAssetReference* _Last). Implementation still requires reconstruction from the PC assembly. // FUNCTION: SHH360 0x82eb2588
+// FUNCTION: SHH 0x10becf60 // void std::_Insertion_sort1<PackageSystem::TPackage::TAssetReference *,PackageSystem::TPackage::TAssetReference>(PackageSystem::TPackage::TAssetReference* _First, PackageSystem::TPackage::TAssetReference* _Last, PackageSystem::TPackage::TAssetReference* __formal). Implementation still requires reconstruction from the PC assembly. // FUNCTION: SHH360 0x82eb25b0
+// FUNCTION: SHH 0x10bec7a0 // void std::_Median<PackageSystem::TPackage::TAssetReference *>(PackageSystem::TPackage::TAssetReference* _First, PackageSystem::TPackage::TAssetReference* _Mid, PackageSystem::TPackage::TAssetReference* _Last). Implementation still requires reconstruction from the PC assembly. // FUNCTION: SHH360 0x82eb17c0
+// FUNCTION: SHH 0x10bec000 // std::pair<PackageSystem::TPackage::TAssetReference *,PackageSystem::TPackage::TAssetReference *> std::_Unguarded_partition<PackageSystem::TPackage::TAssetReference *>(PackageSystem::TPackage::TAssetReference* _First, PackageSystem::TPackage::TAssetReference* _Last). Implementation still requires reconstruction from the PC assembly. // FUNCTION: SHH360 0x82eb1f88
+// FUNCTION: SHH 0x10beba40 // void std::_Sort<PackageSystem::TPackage::TAssetReference *,int>(PackageSystem::TPackage::TAssetReference* _First, PackageSystem::TPackage::TAssetReference* _Last, int _Ideal). Implementation still requires reconstruction from the PC assembly. // FUNCTION: SHH360 0x82eb3b70
+// FUNCTION: SHH 0x10bed270 // PackageSystem::TPackage::TAssetReference* stdext::unchecked_copy_backward<PackageSystem::TPackage::TAssetReference *,PackageSystem::TPackage::TAssetReference *>(PackageSystem::TPackage::TAssetReference* _First, PackageSystem::TPackage::TAssetReference* _Last, PackageSystem::TPackage::TAssetReference* _Dest). Implementation still requires reconstruction from the PC assembly. // FUNCTION: SHH360 0x82eb18e8
 // FUNCTION: SHH 0x10be9360 (no PDB evidence: ??0TXMLPropertyFormatter@@QAE@AAUTArchive@@@Z)
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10be7150 ??1TAssetRefSerializer@TPackage@PackageSystem@@QAE@XZ
-// FUNCTION: SHH 0x10be89d0 ??_G?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10be8a10 ??_G?$TArray@PAUTPackage@PackageSystem@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10be8a50 ??_E?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10be7150 ??1TAssetRefSerializer@TPackage@PackageSystem@@QAE@XZ // FUNCTION: SHH360 0x82eb1a28
+// FUNCTION: SHH 0x10be89d0 ??_G?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82eb11c0
+// FUNCTION: SHH 0x10be8a10 ??_G?$TArray@PAUTPackage@PackageSystem@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82eb1210
+// FUNCTION: SHH 0x10be8a50 ??_E?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82eb3ab8
 
 // Header-owned functions emitted by this object.
-// FUNCTION: SHH 0x10be7190 ??4TStrTable@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x10be7260 ??0?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x10be7330 ??0?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAE@XZ
-// FUNCTION: SHH 0x10be73b0 ??1?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@UAE@XZ
-// FUNCTION: SHH 0x10be74c0 ??4?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAEAAU0@ABU0@@Z // The shared array assignment emits different element copy or cleanup code.
-// FUNCTION: SHH 0x10be75a0 ?OnHeapSwitch@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@UAEXXZ
-// FUNCTION: SHH 0x10be75e0 ?OnHeapReset@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@UAEXXZ
-// FUNCTION: SHH 0x10be76c0 ?Add@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAEHABUTAssetReference_Internal@TPackage@PackageSystem@@@Z
-// FUNCTION: SHH 0x10be7860 ??0?$TArray@PAUTPackage@PackageSystem@@@@QAE@XZ
-// FUNCTION: SHH 0x10be78e0 ??1?$TArray@PAUTPackage@PackageSystem@@@@UAE@XZ
-// FUNCTION: SHH 0x10be79d0 ?OnHeapSwitch@?$TArray@PAUTPackage@PackageSystem@@@@UAEXXZ
-// FUNCTION: SHH 0x10be7a10 ?OnHeapReset@?$TArray@PAUTPackage@PackageSystem@@@@UAEXXZ
-// FUNCTION: SHH 0x10be7ad0 ?Add@?$TArray@PAUTPackage@PackageSystem@@@@QAEHABQAUTPackage@PackageSystem@@@Z
-// FUNCTION: SHH 0x10be7c30 ??$Serialize@UTPackage@PackageSystem@@@PackageSystem@@YA_NPBD0AAUTPackage@0@_N@Z
-// FUNCTION: SHH 0x10be7e10 ??$Deserialize@UTPackage@PackageSystem@@@PackageSystem@@YA_NPBD0AAUTPackage@0@_N@Z
-// FUNCTION: SHH 0x10be82c0 ??1?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@UAE@XZ
-// FUNCTION: SHH 0x10be83c0 ?OnHeapSwitch@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@UAEXXZ
-// FUNCTION: SHH 0x10be8400 ?OnHeapReset@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@UAEXXZ
-// FUNCTION: SHH 0x10be84d0 ?Add@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@QAEHABUTAssetRefSerializer@TPackage@PackageSystem@@@Z
-// FUNCTION: SHH 0x10be86f0 ??$XML_ElementList@UTAssetRefSerializer@TPackage@PackageSystem@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@H@Z
-// FUNCTION: SHH 0x10be8860 ?Add@?$TArray@UTAssetReference@TPackage@PackageSystem@@@@QAEHABUTAssetReference@TPackage@PackageSystem@@@Z
-// FUNCTION: SHH 0x10be8a90 ?Reset@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAEXXZ
-// FUNCTION: SHH 0x10be8b60 ?Add@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAEXABU1@@Z // The shared array emits different element construction and insertion code.
-// FUNCTION: SHH 0x10be8bf0 ?Erase@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAEXPAUTAssetReference_Internal@TPackage@PackageSystem@@0@Z
-// FUNCTION: SHH 0x10be8d00 ?Expand@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@AAEXH@Z
-// FUNCTION: SHH 0x10be8da0 ?MoveToNewBuffer@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@AAEXXZ
-// FUNCTION: SHH 0x10be8e20 ?At@?$TArray@PAUTPackage@PackageSystem@@@@QAEAAPAUTPackage@PackageSystem@@H@Z
-// FUNCTION: SHH 0x10be8f10 ?At@?$TArray@PAUTPackage@PackageSystem@@@@QBEABQAUTPackage@PackageSystem@@H@Z
-// FUNCTION: SHH 0x10be9000 ?Erase@?$TArray@PAUTPackage@PackageSystem@@@@QAEXPAPAUTPackage@PackageSystem@@0@Z
-// FUNCTION: SHH 0x10be90e0 ?Expand@?$TArray@PAUTPackage@PackageSystem@@@@AAEXH@Z
-// FUNCTION: SHH 0x10be9180 ?MoveToNewBuffer@?$TArray@PAUTPackage@PackageSystem@@@@AAEXXZ
-// FUNCTION: SHH 0x10be9230 ??$XML_SerializeBinary@UTPackage@PackageSystem@@@TXMLPropertyArchiveHandler@@QAE_NAAUTPackage@PackageSystem@@ABUTFileName@@@Z
-// FUNCTION: SHH 0x10be93d0 ??$XML_DeserializeBinary@UTPackage@PackageSystem@@@TXMLPropertyArchiveHandler@@QAE_NAAUTPackage@PackageSystem@@ABUTFileName@@@Z
-// FUNCTION: SHH 0x10be9680 ??$XML_DeserializeText@UTPackage@PackageSystem@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTPackage@PackageSystem@@AAUTTextReader@@PAUTSaxParserInterface@@@Z
-// FUNCTION: SHH 0x10be9770 ?At@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@QAEAAUTAssetRefSerializer@TPackage@PackageSystem@@H@Z
-// FUNCTION: SHH 0x10be9860 ?Expand@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@AAEXH@Z
-// FUNCTION: SHH 0x10be9900 ?MoveToNewBuffer@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@AAEXXZ
-// FUNCTION: SHH 0x10be9980 ??$Destroy@PAUTAssetRefSerializer@TPackage@PackageSystem@@@opt@@YAXPAUTAssetRefSerializer@TPackage@PackageSystem@@0@Z
-// FUNCTION: SHH 0x10be99f0 ??$XML_ElementList@UTAssetRefSerializer@TPackage@PackageSystem@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@H@Z
-// FUNCTION: SHH 0x10be9bc0 ??$XML_ElementList@UTAssetReference_Internal@TPackage@PackageSystem@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@H@Z
-// FUNCTION: SHH 0x10be9d20 ??$XML_ElementList@UTAssetReference_Internal@TPackage@PackageSystem@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@H@Z // The text list reader differs in iteration and element setup.
-// FUNCTION: SHH 0x10be9e90 ??$XML_ElementList@UTAssetReference_Internal@TPackage@PackageSystem@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@H@Z // The binary list reader differs in element construction and read setup.
-// FUNCTION: SHH 0x10be9f80 ??$XML_ElementList@UTAssetReference_Internal@TPackage@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@H@Z
-// FUNCTION: SHH 0x10bea170 ??$XML_ElementList@UTAssetReference_Internal@TPackage@PackageSystem@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@H@Z // The binary list writer differs in iteration and argument setup.
-// FUNCTION: SHH 0x10bea220 ??$XML_ElementList@UTAssetRefSerializer@TPackage@PackageSystem@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@H@Z
-// FUNCTION: SHH 0x10bea390 ??$XML_ElementList@UTAssetRefSerializer@TPackage@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@H@Z
-// FUNCTION: SHH 0x10bea590 ??$XML_ElementList@UTAssetRefSerializer@TPackage@PackageSystem@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@H@Z
-// FUNCTION: SHH 0x10bea650 ?Erase@?$TArray@UTAssetReference@TPackage@PackageSystem@@@@QAEXPAUTAssetReference@TPackage@PackageSystem@@0@Z
-// FUNCTION: SHH 0x10bea760 ?Expand@?$TArray@UTAssetReference@TPackage@PackageSystem@@@@AAEXH@Z
-// FUNCTION: SHH 0x10bea800 ?MoveToNewBuffer@?$TArray@UTAssetReference@TPackage@PackageSystem@@@@AAEXXZ
-// FUNCTION: SHH 0x10bea8e0 ?SetLength@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAEXHABUTAssetReference_Internal@TPackage@PackageSystem@@@Z
-// FUNCTION: SHH 0x10beaa10 ?SetAllocLength@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAEXH@Z
-// FUNCTION: SHH 0x10beab70 ?Allocate@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@CAPAUTAssetReference_Internal@TPackage@PackageSystem@@H@Z
-// FUNCTION: SHH 0x10beabc0 ??$Add@PBUTAssetReference_Internal@TPackage@PackageSystem@@@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAEXPBUTAssetReference_Internal@TPackage@PackageSystem@@0@Z
-// FUNCTION: SHH 0x10beac00 ??$UninitializedCopy@PAUTAssetReference_Internal@TPackage@PackageSystem@@PAU123@@opt@@YAXPAUTAssetReference_Internal@TPackage@PackageSystem@@00@Z
-// FUNCTION: SHH 0x10beaca0 ?SetAllocLength@?$TArray@PAUTPackage@PackageSystem@@@@QAEXH@Z
-// FUNCTION: SHH 0x10beae50 ?Allocate@?$TArray@PAUTPackage@PackageSystem@@@@CAPAPAUTPackage@PackageSystem@@H@Z
-// FUNCTION: SHH 0x10beaea0 ??$SerializeMain@UTPackage@PackageSystem@@@TXMLPropertyArchiveHandler@@AAE_NPBDAAUTPackage@PackageSystem@@ABUTString@@ABUTFileName@@PAUTSaxParserInterface@@@Z
-// FUNCTION: SHH 0x10beb0a0 ??$Serialize@UTPackage@PackageSystem@@@TXMLPropertyFormatter@@AAEXPBDAAUTPackage@PackageSystem@@AAUTArchive@@@Z
-// FUNCTION: SHH 0x10beb1b0 ??$Deserialize@UTPackage@PackageSystem@@@TXMLPropertyFormatter@@AAEXPBDAAUTPackage@PackageSystem@@PBUTXMLPropNodeLink@@@Z
-// FUNCTION: SHH 0x10beb390 ?SetLength@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@QAEXHABUTAssetRefSerializer@TPackage@PackageSystem@@@Z
-// FUNCTION: SHH 0x10beb500 ?SetAllocLength@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@QAEXH@Z
-// FUNCTION: SHH 0x10beb670 ?Allocate@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@CAPAUTAssetRefSerializer@TPackage@PackageSystem@@H@Z
-// FUNCTION: SHH 0x10beb6c0 ??$UninitializedCopy@PAUTAssetRefSerializer@TPackage@PackageSystem@@PAU123@@opt@@YAXPAUTAssetRefSerializer@TPackage@PackageSystem@@00@Z
-// FUNCTION: SHH 0x10beb7b0 ?SetAllocLength@?$TArray@UTAssetReference@TPackage@PackageSystem@@@@QAEXH@Z
-// FUNCTION: SHH 0x10beb9f0 ?Allocate@?$TArray@UTAssetReference@TPackage@PackageSystem@@@@CAPAUTAssetReference@TPackage@PackageSystem@@H@Z
-// FUNCTION: SHH 0x10bebc10 ?At@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAEAAUTAssetReference_Internal@TPackage@PackageSystem@@H@Z
-// FUNCTION: SHH 0x10bebd00 ??$Move@PAUTAssetReference_Internal@TPackage@PackageSystem@@PAU123@@opt@@YAXPAUTAssetReference_Internal@TPackage@PackageSystem@@00@Z
-// FUNCTION: SHH 0x10bebda0 ??$Serialize@UTPackage@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTPackage@PackageSystem@@AAUTArchive@@@Z
-// FUNCTION: SHH 0x10bebf00 ?Erase@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@QAEXPAUTAssetRefSerializer@TPackage@PackageSystem@@0@Z
-// FUNCTION: SHH 0x10bec6b0 ??$MoveOpt@PAUTAssetRefSerializer@TPackage@PackageSystem@@PAU123@@detail@opt@@YAXPAUTAssetRefSerializer@TPackage@PackageSystem@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x10be7190 ??4TStrTable@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82eb33b8
+// FUNCTION: SHH 0x10be7260 ??0?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82eb3ce0
+// FUNCTION: SHH 0x10be7330 ??0?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAE@XZ // FUNCTION: SHH360 0x82eafd80
+// FUNCTION: SHH 0x10be73b0 ??1?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@UAE@XZ // FUNCTION: SHH360 0x82eb1000
+// FUNCTION: SHH 0x10be74c0 ??4?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAEAAU0@ABU0@@Z // The shared array assignment emits different element copy or cleanup code. // FUNCTION: SHH360 0x82eb3d50
+// FUNCTION: SHH 0x10be75a0 ?OnHeapSwitch@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82eafdd8
+// FUNCTION: SHH 0x10be75e0 ?OnHeapReset@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82eb1078
+// FUNCTION: SHH 0x10be76c0 ?Add@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAEHABUTAssetReference_Internal@TPackage@PackageSystem@@@Z // FUNCTION: SHH360 0x82eb3148
+// FUNCTION: SHH 0x10be7860 ??0?$TArray@PAUTPackage@PackageSystem@@@@QAE@XZ // FUNCTION: SHH360 0x82eafe40
+// FUNCTION: SHH 0x10be78e0 ??1?$TArray@PAUTPackage@PackageSystem@@@@UAE@XZ // FUNCTION: SHH360 0x82eb10e0
+// FUNCTION: SHH 0x10be79d0 ?OnHeapSwitch@?$TArray@PAUTPackage@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82eafe98
+// FUNCTION: SHH 0x10be7a10 ?OnHeapReset@?$TArray@PAUTPackage@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82eb1158
+// FUNCTION: SHH 0x10be7ad0 ?Add@?$TArray@PAUTPackage@PackageSystem@@@@QAEHABQAUTPackage@PackageSystem@@@Z // FUNCTION: SHH360 0x82eb2ac0
+// FUNCTION: SHH 0x10be7c30 ??$Serialize@UTPackage@PackageSystem@@@PackageSystem@@YA_NPBD0AAUTPackage@0@_N@Z // STUB: SHH360 0x82eb6fb8
+// FUNCTION: SHH 0x10be7e10 ??$Deserialize@UTPackage@PackageSystem@@@PackageSystem@@YA_NPBD0AAUTPackage@0@_N@Z // STUB: SHH360 0x82eb6830
+// FUNCTION: SHH 0x10be82c0 ??1?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@UAE@XZ // FUNCTION: SHH360 0x82eb3978
+// FUNCTION: SHH 0x10be83c0 ?OnHeapSwitch@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82eaff58
+// FUNCTION: SHH 0x10be8400 ?OnHeapReset@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82eb3a20
+// FUNCTION: SHH 0x10be84d0 ?Add@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@QAEHABUTAssetRefSerializer@TPackage@PackageSystem@@@Z // FUNCTION: SHH360 0x82eb51c8
+// FUNCTION: SHH 0x10be86f0 ??$XML_ElementList@UTAssetRefSerializer@TPackage@PackageSystem@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@H@Z // STUB: SHH360 0x82eb5638
+// FUNCTION: SHH 0x10be8860 ?Add@?$TArray@UTAssetReference@TPackage@PackageSystem@@@@QAEHABUTAssetReference@TPackage@PackageSystem@@@Z // FUNCTION: SHH360 0x82eb3220
+// FUNCTION: SHH 0x10be8a90 ?Reset@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAEXXZ // FUNCTION: SHH360 0x82eb1260
+// FUNCTION: SHH 0x10be8b60 ?Add@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAEXABU1@@Z // The shared array emits different element construction and insertion code. // FUNCTION: SHH360 0x82eb3b08
+// FUNCTION: SHH 0x10be8bf0 ?Erase@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAEXPAUTAssetReference_Internal@TPackage@PackageSystem@@0@Z // FUNCTION: SHH360 0x82eb12c8
+// FUNCTION: SHH 0x10be8d00 ?Expand@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@AAEXH@Z // STUB: SHH360 0x82eb2ba0
+// FUNCTION: SHH 0x10be8da0 ?MoveToNewBuffer@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@AAEXXZ // FUNCTION: SHH360 0x82eb1a48
+// FUNCTION: SHH 0x10be8e20 ?At@?$TArray@PAUTPackage@PackageSystem@@@@QAEAAPAUTPackage@PackageSystem@@H@Z // FUNCTION: SHH360 0x82eaffe8
+// FUNCTION: SHH 0x10be8f10 ?At@?$TArray@PAUTPackage@PackageSystem@@@@QBEABQAUTPackage@PackageSystem@@H@Z // FUNCTION: SHH360 0x82eb0070
+// FUNCTION: SHH 0x10be9000 ?Erase@?$TArray@PAUTPackage@PackageSystem@@@@QAEXPAPAUTPackage@PackageSystem@@0@Z // FUNCTION: SHH360 0x82eb1378
+// FUNCTION: SHH 0x10be90e0 ?Expand@?$TArray@PAUTPackage@PackageSystem@@@@AAEXH@Z // STUB: SHH360 0x82eb1af0
+// FUNCTION: SHH 0x10be9180 ?MoveToNewBuffer@?$TArray@PAUTPackage@PackageSystem@@@@AAEXXZ // FUNCTION: SHH360 0x82eb1420
+// FUNCTION: SHH 0x10be9230 ??$XML_SerializeBinary@UTPackage@PackageSystem@@@TXMLPropertyArchiveHandler@@QAE_NAAUTPackage@PackageSystem@@ABUTFileName@@@Z // STUB: SHH360 0x82eb63c0
+// FUNCTION: SHH 0x10be93d0 ??$XML_DeserializeBinary@UTPackage@PackageSystem@@@TXMLPropertyArchiveHandler@@QAE_NAAUTPackage@PackageSystem@@ABUTFileName@@@Z // STUB: SHH360 0x82eb64c0
+// FUNCTION: SHH 0x10be9680 ??$XML_DeserializeText@UTPackage@PackageSystem@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTPackage@PackageSystem@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x82eb6648
+// FUNCTION: SHH 0x10be9770 ?At@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@QAEAAUTAssetRefSerializer@TPackage@PackageSystem@@H@Z // FUNCTION: SHH360 0x82eb0120
+// FUNCTION: SHH 0x10be9860 ?Expand@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@AAEXH@Z // STUB: SHH360 0x82eb4dc0
+// FUNCTION: SHH 0x10be9900 ?MoveToNewBuffer@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@AAEXXZ // FUNCTION: SHH360 0x82eb4be0
+// FUNCTION: SHH 0x10be9980 ??$Destroy@PAUTAssetRefSerializer@TPackage@PackageSystem@@@opt@@YAXPAUTAssetRefSerializer@TPackage@PackageSystem@@0@Z // FUNCTION: SHH360 0x82eb3300
+// FUNCTION: SHH 0x10be99f0 ??$XML_ElementList@UTAssetRefSerializer@TPackage@PackageSystem@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@H@Z // FUNCTION: SHH360 0x82eb5458
+// FUNCTION: SHH 0x10be9bc0 ??$XML_ElementList@UTAssetReference_Internal@TPackage@PackageSystem@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@H@Z // STUB: SHH360 0x82eb4ac0
+// FUNCTION: SHH 0x10be9d20 ??$XML_ElementList@UTAssetReference_Internal@TPackage@PackageSystem@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@H@Z // The text list reader differs in iteration and element setup. // FUNCTION: SHH360 0x82eb3fa8
+// FUNCTION: SHH 0x10be9e90 ??$XML_ElementList@UTAssetReference_Internal@TPackage@PackageSystem@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@H@Z // The binary list reader differs in element construction and read setup. // FUNCTION: SHH360 0x82eb4110
+// FUNCTION: SHH 0x10be9f80 ??$XML_ElementList@UTAssetReference_Internal@TPackage@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@H@Z // STUB: SHH360 0x82eb4248
+// FUNCTION: SHH 0x10bea170 ??$XML_ElementList@UTAssetReference_Internal@TPackage@PackageSystem@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@H@Z // The binary list writer differs in iteration and argument setup. // FUNCTION: SHH360 0x82eb4458
+// FUNCTION: SHH 0x10bea220 ??$XML_ElementList@UTAssetRefSerializer@TPackage@PackageSystem@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@H@Z // FUNCTION: SHH360 0x82eb52a8
+// FUNCTION: SHH 0x10bea390 ??$XML_ElementList@UTAssetRefSerializer@TPackage@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@H@Z // STUB: SHH360 0x82eb4e68
+// FUNCTION: SHH 0x10bea590 ??$XML_ElementList@UTAssetRefSerializer@TPackage@PackageSystem@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@H@Z // FUNCTION: SHH360 0x82eb5000
+// FUNCTION: SHH 0x10bea650 ?Erase@?$TArray@UTAssetReference@TPackage@PackageSystem@@@@QAEXPAUTAssetReference@TPackage@PackageSystem@@0@Z // FUNCTION: SHH360 0x82eb14b0
+// FUNCTION: SHH 0x10bea760 ?Expand@?$TArray@UTAssetReference@TPackage@PackageSystem@@@@AAEXH@Z // STUB: SHH360 0x82eb2c48
+// FUNCTION: SHH 0x10bea800 ?MoveToNewBuffer@?$TArray@UTAssetReference@TPackage@PackageSystem@@@@AAEXXZ // FUNCTION: SHH360 0x82eb1b98
+// FUNCTION: SHH 0x10bea8e0 ?SetLength@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAEXHABUTAssetReference_Internal@TPackage@PackageSystem@@@Z // FUNCTION: SHH360 0x82eb2cf0
+// FUNCTION: SHH 0x10beaa10 ?SetAllocLength@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAEXH@Z // FUNCTION: SHH360 0x82eb1c50
+// FUNCTION: SHH 0x10beab70 ?Allocate@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@CAPAUTAssetReference_Internal@TPackage@PackageSystem@@H@Z // FUNCTION: SHH360 0x82eb01d0
+// FUNCTION: SHH 0x10beabc0 ??$Add@PBUTAssetReference_Internal@TPackage@PackageSystem@@@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAEXPBUTAssetReference_Internal@TPackage@PackageSystem@@0@Z // FUNCTION: SHH360 0x82eb3370
+// FUNCTION: SHH 0x10beac00 ??$UninitializedCopy@PAUTAssetReference_Internal@TPackage@PackageSystem@@PAU123@@opt@@YAXPAUTAssetReference_Internal@TPackage@PackageSystem@@00@Z // FUNCTION: SHH360 0x82eb1578
+// FUNCTION: SHH 0x10beaca0 ?SetAllocLength@?$TArray@PAUTPackage@PackageSystem@@@@QAEXH@Z // FUNCTION: SHH360 0x82eb15c8
+// FUNCTION: SHH 0x10beae50 ?Allocate@?$TArray@PAUTPackage@PackageSystem@@@@CAPAPAUTPackage@PackageSystem@@H@Z // FUNCTION: SHH360 0x82eb0200
+// FUNCTION: SHH 0x10beaea0 ??$SerializeMain@UTPackage@PackageSystem@@@TXMLPropertyArchiveHandler@@AAE_NPBDAAUTPackage@PackageSystem@@ABUTString@@ABUTFileName@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x82eb6708
+// FUNCTION: SHH 0x10beb0a0 ??$Serialize@UTPackage@PackageSystem@@@TXMLPropertyFormatter@@AAEXPBDAAUTPackage@PackageSystem@@AAUTArchive@@@Z // STUB: SHH360 0x82eb61f8
+// FUNCTION: SHH 0x10beb1b0 ??$Deserialize@UTPackage@PackageSystem@@@TXMLPropertyFormatter@@AAEXPBDAAUTPackage@PackageSystem@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x82eb6290
+// FUNCTION: SHH 0x10beb390 ?SetLength@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@QAEXHABUTAssetRefSerializer@TPackage@PackageSystem@@@Z // FUNCTION: SHH360 0x82eb50f0
+// FUNCTION: SHH 0x10beb500 ?SetAllocLength@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@QAEXH@Z // FUNCTION: SHH360 0x82eb4c80
+// FUNCTION: SHH 0x10beb670 ?Allocate@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@CAPAUTAssetRefSerializer@TPackage@PackageSystem@@H@Z // FUNCTION: SHH360 0x82eb0230
+// FUNCTION: SHH 0x10beb6c0 ??$UninitializedCopy@PAUTAssetRefSerializer@TPackage@PackageSystem@@PAU123@@opt@@YAXPAUTAssetRefSerializer@TPackage@PackageSystem@@00@Z // FUNCTION: SHH360 0x82eb4b60
+// FUNCTION: SHH 0x10beb7b0 ?SetAllocLength@?$TArray@UTAssetReference@TPackage@PackageSystem@@@@QAEXH@Z // FUNCTION: SHH360 0x82eb1db0
+// FUNCTION: SHH 0x10beb9f0 ?Allocate@?$TArray@UTAssetReference@TPackage@PackageSystem@@@@CAPAUTAssetReference@TPackage@PackageSystem@@H@Z // FUNCTION: SHH360 0x82eb0260
+// FUNCTION: SHH 0x10bebc10 ?At@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAEAAUTAssetReference_Internal@TPackage@PackageSystem@@H@Z // FUNCTION: SHH360 0x82eb0298
+// FUNCTION: SHH 0x10bebd00 ??$Move@PAUTAssetReference_Internal@TPackage@PackageSystem@@PAU123@@opt@@YAXPAUTAssetReference_Internal@TPackage@PackageSystem@@00@Z // FUNCTION: SHH360 0x82eb1728
+// FUNCTION: SHH 0x10bebda0 ??$Serialize@UTPackage@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTPackage@PackageSystem@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82eb60b0
+// FUNCTION: SHH 0x10bebf00 ?Erase@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@QAEXPAUTAssetRefSerializer@TPackage@PackageSystem@@0@Z // FUNCTION: SHH360 0x82eb4558
+// FUNCTION: SHH 0x10bec6b0 ??$MoveOpt@PAUTAssetRefSerializer@TPackage@PackageSystem@@PAU123@@detail@opt@@YAXPAUTAssetRefSerializer@TPackage@PackageSystem@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82eb4728
 
 template TArray<PackageSystem::TPackage::TAssetReference_Internal>::TArray(const TArray<PackageSystem::TPackage::TAssetReference_Internal>& srcArray);
 template TArray<PackageSystem::TPackage::TAssetReference_Internal>& TArray<PackageSystem::TPackage::TAssetReference_Internal>::operator=(const TArray<PackageSystem::TPackage::TAssetReference_Internal>& srcArray);

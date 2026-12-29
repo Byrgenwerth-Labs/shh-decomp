@@ -14,13 +14,13 @@
 
 
 
-INSTANCE_IMPLEMENT(IPatrolNode, IAIHint) // FUNCTION: SHH 0x106d0650 // FUNCTION: SHH 0x106d0660 // FUNCTION: SHH 0x106d0670 // FUNCTION: SHH 0x106d0680 // FUNCTION: SHH 0x106d0690
+INSTANCE_IMPLEMENT(IPatrolNode, IAIHint) // FUNCTION: SHH 0x106d0650 // FUNCTION: SHH 0x106d0660 // FUNCTION: SHH 0x106d0670 // FUNCTION: SHH 0x106d0680 // FUNCTION: SHH 0x106d0690 // FUNCTION: SHH360 0x826620d8 // FUNCTION: SHH360 0x826620e8 // FUNCTION: SHH360 0x826620f8 // FUNCTION: SHH360 0x82662100 // STUB: SHH360 0x82662110
 
 
 
 
 
-IPatrolNode::IPatrolNode() // FUNCTION: SHH 0x106d06d0
+IPatrolNode::IPatrolNode() // FUNCTION: SHH 0x106d06d0 // FUNCTION: SHH360 0x82662140
 {
 
 
@@ -32,27 +32,27 @@ IPatrolNode::IPatrolNode() // FUNCTION: SHH 0x106d06d0
 	m_eHintType = HINTTYPE_PatrolNode;
 }
 
-IPatrolNode::~IPatrolNode() // FUNCTION: SHH 0x106d0720
+IPatrolNode::~IPatrolNode() // FUNCTION: SHH 0x106d0720 // FUNCTION: SHH360 0x826621b8
 {
 
 }
 
-bool IPatrolNode::Init() // FUNCTION: SHH 0x106d0740
+bool IPatrolNode::Init() // FUNCTION: SHH 0x106d0740 // FUNCTION: SHH360 0x826621c8
 {
 	return Parent::Init();
 }
 
-void IPatrolNode::HandleArrival(TAI* pAI) // FUNCTION: SHH 0x106d0760
+void IPatrolNode::HandleArrival(TAI* pAI) // FUNCTION: SHH 0x106d0760 // FUNCTION: SHH360 0x826621d0
 {
 	Parent::HandleArrival(pAI);
 }
 
-void IPatrolNode::HandleDeparture(TAI* pAI) // FUNCTION: SHH 0x106d0780
+void IPatrolNode::HandleDeparture(TAI* pAI) // FUNCTION: SHH 0x106d0780 // FUNCTION: SHH360 0x826621d8
 {
 	Parent::HandleDeparture(pAI);
 }
 
-void IPatrolNode::HandleUseComplete(TAI* pAI) // FUNCTION: SHH 0x106d07a0
+void IPatrolNode::HandleUseComplete(TAI* pAI) // FUNCTION: SHH 0x106d07a0 // FUNCTION: SHH360 0x826621e0
 {
 	Parent::HandleUseComplete(pAI);
 	pAI->GetBrain()->Set_SelectAction(true);
@@ -61,12 +61,12 @@ void IPatrolNode::HandleUseComplete(TAI* pAI) // FUNCTION: SHH 0x106d07a0
 
 }
 
-void IPatrolNode::Prop_Serialize() // FUNCTION: SHH 0x106d07d0
+void IPatrolNode::Prop_Serialize() // FUNCTION: SHH 0x106d07d0 // FUNCTION: SHH360 0x82662218
 {
 	Parent::Prop_Serialize();
 }
 
-void IPatrolNode::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x106d07f0
+void IPatrolNode::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x106d07f0 // STUB: SHH360 0x82662220
 {
 	Parent::SlayEd_QueryDrawInfo(dList);
 }
@@ -78,8 +78,8 @@ const char* IPatrolNode::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106d0810
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x106d09d0 ??_GIPatrolNode@@UAEPAXI@Z
-// FUNCTION: SHH 0x106d0d60 ??_G?$TScriptDefTemplate@UIPatrolNode@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x106d0a10 ?CreateInstance@?$TScriptDefTemplate@UIPatrolNode@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x106d0b90 ?GetTypeInfo@?$TScriptDefTemplate@UIPatrolNode@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x106d0bc0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPatrolNode@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x106d09d0 ??_GIPatrolNode@@UAEPAXI@Z // FUNCTION: SHH360 0x826625f8
+// FUNCTION: SHH 0x106d0d60 ??_G?$TScriptDefTemplate@UIPatrolNode@@@@UAEPAXI@Z // STUB: SHH360 0x82662470
+// FUNCTION: SHH 0x106d0a10 ?CreateInstance@?$TScriptDefTemplate@UIPatrolNode@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82662280
+// FUNCTION: SHH 0x106d0b90 ?GetTypeInfo@?$TScriptDefTemplate@UIPatrolNode@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82662658
+// FUNCTION: SHH 0x106d0bc0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPatrolNode@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82662358

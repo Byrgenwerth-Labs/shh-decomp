@@ -11,7 +11,7 @@ struct TAIAStarStorageManhattan;
 
 struct TAIAStarNode2D : public TAIAStarNodeBase
 {
-	TAIAStarNode2D() // FUNCTION: SHH 0x105d8140
+	TAIAStarNode2D() // FUNCTION: SHH 0x105d8140 // FUNCTION: SHH360 0x825b4ad0
 		: X(0.0f), Y(0.0f), m_Flags(0)
 	{
 	}

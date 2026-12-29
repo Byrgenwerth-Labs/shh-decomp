@@ -21,13 +21,13 @@ struct TCamComConstPosFocOffset : public TCameraControlComponentBase /* +0x0 */,
 
 
 
-	RTTI_DECLARE(TCamComConstPosFocOffset, TCameraControlComponentBase) // FUNCTION: SHH 0x10d23260 // FUNCTION: SHH 0x10d23290 // FUNCTION: SHH 0x10d23310 // FUNCTION: SHH 0x10d23340 // shv_camcomconstposfocoffset.h:24
-    CAMERA_COMPONENT_XML_DECLARE("ComponentConstPosFocOffset") // override, shv_camcomconstposfocoffset.h:25 // FUNCTION: SHH 0x10d23360
+	RTTI_DECLARE(TCamComConstPosFocOffset, TCameraControlComponentBase) // FUNCTION: SHH 0x10d23260 // FUNCTION: SHH 0x10d23290 // FUNCTION: SHH 0x10d23310 // FUNCTION: SHH 0x10d23340 // shv_camcomconstposfocoffset.h:24 // FUNCTION: SHH360 0x82a75140 // FUNCTION: SHH360 0x82a75178 // FUNCTION: SHH360 0x82a75208 // FUNCTION: SHH360 0x82a750d0
+    CAMERA_COMPONENT_XML_DECLARE("ComponentConstPosFocOffset") // override, shv_camcomconstposfocoffset.h:25 // FUNCTION: SHH 0x10d23360 // FUNCTION: SHH360 0x82a750e0
     virtual void XML_Serialize(TXMLPropertyFormatter& f); // override, shv_camcomconstposfocoffset.cpp:24
     virtual void ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime); // override, shv_camcomconstposfocoffset.cpp:60
     virtual void GetDebugStrings(TArray<TColorString>& dStrings); // override, shv_camcomconstposfocoffset.cpp:80
 
-    virtual int GetComponentId() const { return 0x23; } // override, shv_camcomconstposfocoffset.h:30 // FUNCTION: SHH 0x10d23380
+    virtual int GetComponentId() const { return 0x23; } // override, shv_camcomconstposfocoffset.h:30 // FUNCTION: SHH 0x10d23380 // FUNCTION: SHH360 0x82a750f0
     virtual void Trigger(); // override, shv_camcomconstposfocoffset.cpp:53
 protected:
     bool IsGunOut(); // shv_camcomconstposfocoffset.cpp:33

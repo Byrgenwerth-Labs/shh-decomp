@@ -277,7 +277,7 @@ TIDStringsRegistry& TheRegistry() // FUNCTION: SHH 0x10c94b60
 
 
 
-void ShutdownIDStringsDebugTable() // FUNCTION: SHH 0x10c94c20
+void ShutdownIDStringsDebugTable() // FUNCTION: SHH 0x10c94c20 // FUNCTION: SHH360 0x82bfdd10
 {
 	pRegistry = 0;
 
@@ -285,12 +285,12 @@ void ShutdownIDStringsDebugTable() // FUNCTION: SHH 0x10c94c20
 }
 
 
-TIDString TIDStringLiteral(const char* stringLiteral) // FUNCTION: SHH 0x10c94c30
+TIDString TIDStringLiteral(const char* stringLiteral) // FUNCTION: SHH 0x10c94c30 // FUNCTION: SHH360 0x82bfef00
 {
 	return TIDString(stringLiteral, TIDString::string_literal_initialization_helper());
 }
 
-TIDString TIDStringLiteralCaseSensitive(const char* stringLiteral) // FUNCTION: SHH 0x10c94c70
+TIDString TIDStringLiteralCaseSensitive(const char* stringLiteral) // FUNCTION: SHH 0x10c94c70 // FUNCTION: SHH360 0x82bfef40
 {
 	TIDString::case_sensitive_literal_helper helper; // The constructor takes the base helper by value.
 	return TIDString(stringLiteral, helper);
@@ -304,12 +304,12 @@ TIDString TIDStringLiteralCaseSensitive(const char* stringLiteral) // FUNCTION: 
 
 
 
-unsigned __int64 TIDString::string_literal_initialization_helper::operator()(const char* str) // FUNCTION: SHH 0x10c94ca0
+unsigned __int64 TIDString::string_literal_initialization_helper::operator()(const char* str) // FUNCTION: SHH 0x10c94ca0 // FUNCTION: SHH360 0x82bfdd20
 {
 	return stricrc64(str);
 }
 
-unsigned __int64 TIDString::case_sensitive_literal_helper::operator()(const char* str) // FUNCTION: SHH 0x10c94cc0
+unsigned __int64 TIDString::case_sensitive_literal_helper::operator()(const char* str) // FUNCTION: SHH 0x10c94cc0 // FUNCTION: SHH360 0x82bfdd28
 {
 	return strcrc64(str);
 }
@@ -335,7 +335,7 @@ unsigned __int64 TIDString::case_sensitive_literal_helper::operator()(const char
 
 
 
-TIDString::TIDString(const char* stringLiteral, string_literal_initialization_helper helper) // FUNCTION: SHH 0x10c94ce0
+TIDString::TIDString(const char* stringLiteral, string_literal_initialization_helper helper) // FUNCTION: SHH 0x10c94ce0 // STUB: SHH360 0x82bfdd30
 	: m_CRC_1(0), m_CRC_2(0), m_Str(stringLiteral)
 {
 
@@ -356,7 +356,7 @@ TIDString::TIDString(const char* stringLiteral, string_literal_initialization_he
 
 
 
-TIDString::TIDString() // FUNCTION: SHH 0x10c94d80
+TIDString::TIDString() // FUNCTION: SHH 0x10c94d80 // FUNCTION: SHH360 0x82bfddb0
 	: m_CRC_1(0), m_CRC_2(0), m_Str("")
 {
 }
@@ -394,7 +394,7 @@ static inline void SplitIDStringCRC(unsigned __int64 crc, unsigned int& high, un
 	low = static_cast<unsigned int>(crc);
 }
 
-TIDString::TIDString(const char* s) // FUNCTION: SHH 0x10c94db0
+TIDString::TIDString(const char* s) // FUNCTION: SHH 0x10c94db0 // STUB: SHH360 0x82bfebe8
 	: m_CRC_1(0), m_CRC_2(0), m_Str(TheRegistry().Insert(s))
 {
 	ASSERT(s);
@@ -431,7 +431,7 @@ TIDString::TIDString(const char* s) // FUNCTION: SHH 0x10c94db0
 
 
 
-TIDString::TIDString(const TString& s) // FUNCTION: SHH 0x10c94ea0
+TIDString::TIDString(const TString& s) // FUNCTION: SHH 0x10c94ea0 // STUB: SHH360 0x82bfec78
 	: m_CRC_1(0), m_CRC_2(0), m_Str(TheRegistry().Insert(s.GetBufPtr()))
 {
 	SplitIDStringCRC(stricrc64(s.GetBufPtr()), m_CRC_1, m_CRC_2);
@@ -440,7 +440,7 @@ TIDString::TIDString(const TString& s) // FUNCTION: SHH 0x10c94ea0
 	if (m_CRC_2)
 		m_CRC_2 |= REGISTRY_STRING;
 }
-TIDString::~TIDString() // FUNCTION: SHH 0x10c94f70
+TIDString::~TIDString() // FUNCTION: SHH 0x10c94f70 // STUB: SHH360 0x82bfecd0
 {
 	if (m_CRC_2 & REGISTRY_STRING)
 		m_Str = TheRegistry().Remove(m_Str);
@@ -450,20 +450,20 @@ TIDString::~TIDString() // FUNCTION: SHH 0x10c94f70
 
 
 
-TString TIDString::ToString() const // FUNCTION: SHH 0x10c94fc0
+TString TIDString::ToString() const // FUNCTION: SHH 0x10c94fc0 // FUNCTION: SHH360 0x82bfddd0
 {
 	return TString(m_Str);
 }
 
 
-const char* TIDString::ToCharPtr() const // FUNCTION: SHH 0x10c95000
+const char* TIDString::ToCharPtr() const // FUNCTION: SHH 0x10c95000 // FUNCTION: SHH360 0x82bfde08
 {
 	return m_Str;
 }
 
 
 
-void TIDString::FreeStringRegistry() // FUNCTION: SHH 0x10c95020
+void TIDString::FreeStringRegistry() // FUNCTION: SHH 0x10c95020 // FUNCTION: SHH360 0x82bfef78
 {
 	if (pRegistry)
 	{
@@ -474,7 +474,7 @@ void TIDString::FreeStringRegistry() // FUNCTION: SHH 0x10c95020
 
 
 
-void TIDString::OnMapUnload() // FUNCTION: SHH 0x10c95070
+void TIDString::OnMapUnload() // FUNCTION: SHH 0x10c95070 // FUNCTION: SHH360 0x82bfe750
 {
 
 	TheRegistry().OnMapUnload();
@@ -490,7 +490,7 @@ void TIDString::OnMapUnload() // FUNCTION: SHH 0x10c95070
 
 
 
-TArchive& TIDString::Serialize(TArchive& a) // FUNCTION: SHH 0x10c95090
+TArchive& TIDString::Serialize(TArchive& a) // FUNCTION: SHH 0x10c95090 // FUNCTION: SHH360 0x82bfde10
 {
 	if (a.IsReading())
 	{
@@ -534,7 +534,7 @@ TArchive& TIDString::Serialize(TArchive& a) // FUNCTION: SHH 0x10c95090
 	return a;
 }
 
-TIDString& TIDString::operator=(const TIDString& otherString) // FUNCTION: SHH 0x10c95100
+TIDString& TIDString::operator=(const TIDString& otherString) // FUNCTION: SHH 0x10c95100 // STUB: SHH360 0x82bfed80
 {
 
 
@@ -559,7 +559,7 @@ TIDString& TIDString::operator=(const TIDString& otherString) // FUNCTION: SHH 0
 	return *this;
 }
 
-TArchive& operator<<(TArchive& a, TIDString& id) // FUNCTION: SHH 0x10c951c0
+TArchive& operator<<(TArchive& a, TIDString& id) // FUNCTION: SHH 0x10c951c0 // STUB: SHH360 0x82bfede8
 {
 	if (a.IsReading())
 	{

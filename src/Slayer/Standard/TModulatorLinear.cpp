@@ -8,7 +8,7 @@
 
 
 
-inline unsigned char BRound(float fValue) // FUNCTION: SHH 0x100f7380
+inline unsigned char BRound(float fValue) // FUNCTION: SHH 0x100f7380 // FUNCTION: SHH360 0x82c3c910
 {
 	int nValue = (int)(fValue + 0.5f);
 	if (nValue > 255)
@@ -17,18 +17,18 @@ inline unsigned char BRound(float fValue) // FUNCTION: SHH 0x100f7380
 }
 
 
-TModulatorLinear::TModulatorLinear() // FUNCTION: SHH 0x100f73c0
+TModulatorLinear::TModulatorLinear() // FUNCTION: SHH 0x100f73c0 // FUNCTION: SHH360 0x82c3c950
 {
 	spline.AppendKnot(0, 0.0f, 1.0f, 0.0f);
 	spline.AppendKnot(1000, 1.0f, 1.0f, 0.0f);
 }
 
-TModulatorLinear::~TModulatorLinear() // FUNCTION: SHH 0x100f7480
+TModulatorLinear::~TModulatorLinear() // FUNCTION: SHH 0x100f7480 // FUNCTION: SHH360 0x82c3c9f8
 {
 
 }
 
-void TModulatorLinear::GenerateTable() // FUNCTION: SHH 0x100f7740
+void TModulatorLinear::GenerateTable() // FUNCTION: SHH 0x100f7740 // STUB: SHH360 0x82c3cca8
 {
 
 	spline.InterpolationAxis(2);
@@ -43,18 +43,18 @@ void TModulatorLinear::GenerateTable() // FUNCTION: SHH 0x100f7740
 	m_LookupTable[sizeof(m_LookupTable) - 1] = m_LookupTable[sizeof(m_LookupTable) - 2];
 }
 
-void TModulatorLinear::AppendKnot(int nKnot, float x, float y) // FUNCTION: SHH 0x100f74f0
+void TModulatorLinear::AppendKnot(int nKnot, float x, float y) // FUNCTION: SHH 0x100f74f0 // FUNCTION: SHH360 0x82c3ca40
 {
 	spline.AppendKnot(nKnot, x, y, 0.0f);
 }
 
 
-void TModulatorLinear::ClearKnots() // FUNCTION: SHH 0x100f77f0
+void TModulatorLinear::ClearKnots() // FUNCTION: SHH 0x100f77f0 // FUNCTION: SHH360 0x82c3cd80
 {
 	spline.ClearKnotList();
 }
 
-float TModulatorLinear::GetSplineValue(float aTime) // FUNCTION: SHH 0x100f7600
+float TModulatorLinear::GetSplineValue(float aTime) // FUNCTION: SHH 0x100f7600 // STUB: SHH360 0x82c3cb90
 {
 	float y = 1.0f;
 
@@ -109,12 +109,12 @@ float TModulatorLinear::GetSplineValue(float aTime) // FUNCTION: SHH 0x100f7600
 
 }
 
-int TModulatorLinear::GetKnotCount() // FUNCTION: SHH 0x100f75a0
+int TModulatorLinear::GetKnotCount() // FUNCTION: SHH 0x100f75a0 // FUNCTION: SHH360 0x82c3cb08
 {
 	return spline.GetKnotListSize();
 }
 
-bool TModulatorLinear::GetKnotPos(int index, TVector& vPos) // FUNCTION: SHH 0x100f75b0
+bool TModulatorLinear::GetKnotPos(int index, TVector& vPos) // FUNCTION: SHH 0x100f75b0 // FUNCTION: SHH360 0x82c3cb10
 {
 	bool bSuccess = false;
 
@@ -133,7 +133,7 @@ bool TModulatorLinear::GetKnotPos(int index, TVector& vPos) // FUNCTION: SHH 0x1
 	return bSuccess;
 }
 
-bool TModulatorLinear::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x100f7530
+bool TModulatorLinear::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x100f7530 // FUNCTION: SHH360 0x82c3ca50
 {
 	bool bSuccess = TModulatorTable::Serialize(aArchive);
 	if (bSuccess)
@@ -148,4 +148,4 @@ bool TModulatorLinear::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x100f7530
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x100f7570 ??_ETModulatorLinear@@UAEPAXI@Z
+// FUNCTION: SHH 0x100f7570 ??_ETModulatorLinear@@UAEPAXI@Z // FUNCTION: SHH360 0x82c3caa0

@@ -41,7 +41,7 @@ struct TWaterRippleCharacterData {
 }; // sizeof 0x20
 
 struct IWaterRipplePoint : public IPoint /* +0x0 */ {
-	INSTANCE_DECLARE(IWaterRipplePoint, IPoint, true) // FUNCTION: SHH 0x10e40980 // FUNCTION: SHH 0x10e409b0 // FUNCTION: SHH 0x10e40a50 // FUNCTION: SHH 0x10e40a80 // FUNCTION: SHH 0x10e40aa0
+	INSTANCE_DECLARE(IWaterRipplePoint, IPoint, true) // FUNCTION: SHH 0x10e40980 // FUNCTION: SHH 0x10e409b0 // FUNCTION: SHH 0x10e40a50 // FUNCTION: SHH 0x10e40a80 // FUNCTION: SHH 0x10e40aa0 // FUNCTION: SHH360 0x82b36b38 // FUNCTION: SHH360 0x82b36b70 // FUNCTION: SHH360 0x82b36c00 // FUNCTION: SHH360 0x82b35b88 // FUNCTION: SHH360 0x82b35b98
 	IWaterRipplePoint(); // shv_iwaterrippletrigger.cpp:36
 	virtual void Prop_Serialize(); // override, shv_iwaterrippletrigger.cpp:43
 	float GetWidth() const { return m_width; } // shv_iwaterrippletrigger.h:23
@@ -63,7 +63,7 @@ private:
 }; // sizeof 0x240
 
 struct IWaterRippleTrigger : public ITrigger /* +0x0 */ {
-	INSTANCE_DECLARE(IWaterRippleTrigger, ITrigger, true) // FUNCTION: SHH 0x10e40af0 // FUNCTION: SHH 0x10e40b20 // FUNCTION: SHH 0x10e40bc0 // FUNCTION: SHH 0x10e40bf0 // FUNCTION: SHH 0x10e40c10
+	INSTANCE_DECLARE(IWaterRippleTrigger, ITrigger, true) // FUNCTION: SHH 0x10e40af0 // FUNCTION: SHH 0x10e40b20 // FUNCTION: SHH 0x10e40bc0 // FUNCTION: SHH 0x10e40bf0 // FUNCTION: SHH 0x10e40c10 // FUNCTION: SHH360 0x82b39af8 // FUNCTION: SHH360 0x82b39b30 // FUNCTION: SHH360 0x82b39bc0 // FUNCTION: SHH360 0x82b39ae0 // FUNCTION: SHH360 0x82b39af0
 	IWaterRippleTrigger(); // shv_iwaterrippletrigger.cpp:181
 	virtual ~IWaterRippleTrigger(); // override, shv_iwaterrippletrigger.cpp:186
 	virtual void PreCache(); // override, shv_iwaterrippletrigger.cpp:191

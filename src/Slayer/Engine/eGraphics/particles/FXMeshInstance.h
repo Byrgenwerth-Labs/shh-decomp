@@ -8,7 +8,7 @@ struct TRndModel;
 
 struct TFXMeshInstance : public TFXInstance
 {
-	RTTI_DECLARE_NO_ID(TFXMeshInstance, TFXInstance) // FUNCTION: SHH 0x10ffe050 // FUNCTION: SHH 0x10ffe080 // FUNCTION: SHH 0x10ffe100 // FUNCTION: SHH 0x10ffe130
+	RTTI_DECLARE_NO_ID(TFXMeshInstance, TFXInstance) // FUNCTION: SHH 0x10ffe050 // FUNCTION: SHH 0x10ffe080 // FUNCTION: SHH 0x10ffe100 // FUNCTION: SHH 0x10ffe130 // FUNCTION: SHH360 0x82836300 // FUNCTION: SHH360 0x82836338 // FUNCTION: SHH360 0x828363c8 // FUNCTION: SHH360 0x828362a0
 protected:
 	TMatrix4 m_tmObject;
 	TVector m_vScale;
@@ -23,7 +23,7 @@ public:
 
 	virtual ~TFXMeshInstance();
 	virtual void FreeData();
-	virtual TFXType GetType() const { return FXMESH; } // FUNCTION: SHH 0x10ffe150
+	virtual TFXType GetType() const { return FXMESH; } // FUNCTION: SHH 0x10ffe150 // FUNCTION: SHH360 0x828362b0
 	virtual bool Init(TResource<TFXTemplate>& pTemplate);
 	virtual bool SetTemplate(TResource<TFXTemplate>& pTemplate);
 	virtual void Reset(const TMatrix4& ptmParent);
@@ -37,12 +37,12 @@ public:
 	virtual TString toString() const;
 	TResource<TRndModel>& GetModelTemplate();
 	float GetAge() const { return m_fAge; }
-	virtual float GetAge() { return m_fAge; } // FUNCTION: SHH 0x10ffe180
+	virtual float GetAge() { return m_fAge; } // FUNCTION: SHH 0x10ffe180 // FUNCTION: SHH360 0x828362c0
 	float GetAlpha() const;
 	TRGB GetColor() const;
 	TVector GetScale() const;
 	const TMatrix4& GetMatrix() const;
-	virtual void GetOptionsList(TOptionsList&) {} // FUNCTION: SHH 0x10ffe170
+	virtual void GetOptionsList(TOptionsList&) {} // FUNCTION: SHH 0x10ffe170 // FUNCTION: SHH360 0x828362b8
 	virtual float GetNormalizedAge();
 
 

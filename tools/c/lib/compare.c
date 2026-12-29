@@ -6,9 +6,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-static uint32_t rd32(const uint8_t *p) { return (uint32_t)(p[0] | p[1] << 8 | p[2] << 16 | (uint32_t)p[3] << 24); }
-static void wr32(uint8_t *p, uint32_t v) { p[0] = (uint8_t)v; p[1] = (uint8_t)(v >> 8); p[2] = (uint8_t)(v >> 16); p[3] = (uint8_t)(v >> 24); }
-
 const char *cmp_status_name(CmpStatus s)
 {
     switch (s) {
@@ -105,23 +102,121 @@ static void data_extent(const CoffObj *o, int section, uint32_t off, uint32_t *s
     }
 }
 
-static bool supported_reloc(uint16_t type)
+static int32_t sign_ext_26(uint32_t x)
 {
+    return (int32_t)((x & 0x02000000u) ? (x | 0xfc000000u) : (x & 0x03ffffffu));
+}
+
+static uint32_t strip_code_pad(const PeImage *pe, const uint8_t *buf, uint32_t start, uint32_t end)
+{
+    if (pe_is_ppc(pe)) {
+        while (end >= start + 8 && pe_rd32(pe, buf + end - 4) == 0) end -= 4;
+        return end;
+    }
+    while (end > start + 1 && buf[end - 1] == 0xcc) end--;
+    return end;
+}
+
+static bool supported_reloc(const PeImage *pe, uint16_t type)
+{
+    if (pe_is_ppc(pe))
+        return type == REL_PPC_ADDR32 || type == REL_PPC_ADDR32NB || type == REL_PPC_REL24 ||
+               type == REL_PPC_REL14 || type == REL_PPC_REFHI || type == REL_PPC_REFLO;
     return type == REL_I386_DIR32 || type == REL_I386_REL32 || type == REL_I386_DIR32NB;
 }
 
-static uint32_t reloc_target(const PeImage *pe, uint16_t type, uint32_t site, uint32_t word)
+static bool is_highlow_reloc(const PeImage *pe, uint16_t type)
 {
-    if (type == REL_I386_REL32) return site + 4 + word;
-    if (type == REL_I386_DIR32NB) return pe->image_base + word;
-    return word;
+    return pe_is_ppc(pe) ? (type == REL_PPC_ADDR32) : (type == REL_I386_DIR32);
 }
 
-static uint32_t reloc_word(const PeImage *pe, uint16_t type, uint32_t site, uint32_t target)
+static uint32_t reloc_addend(const PeImage *pe, const CoffSection *sec, const CoffReloc *rel)
 {
-    if (type == REL_I386_REL32) return target - (site + 4);
-    if (type == REL_I386_DIR32NB) return target - pe->image_base;
-    return target;
+    uint32_t w = pe_rd32(pe, sec->data + rel->va);
+    if (!pe_is_ppc(pe)) return w;
+    switch (rel->type) {
+    case REL_PPC_ADDR32:
+    case REL_PPC_ADDR32NB: return w;
+    case REL_PPC_REL24:    return (uint32_t)(sign_ext_26(w & 0x03fffffcu) + (int32_t)rel->va);
+    case REL_PPC_REL14:    return (uint32_t)((int32_t)(int16_t)(w & 0xfffcu) + (int32_t)rel->va);
+    case REL_PPC_REFHI:
+        return ((uint32_t)(int16_t)(w & 0xffffu) << 16) +
+               (int32_t)(int16_t)(rel->has_pair ? (rel->pair_val & 0xffffu) : 0);
+    case REL_PPC_REFLO:    return (uint32_t)(int32_t)(int16_t)(w & 0xffffu);
+    default:               return 0;
+    }
+}
+
+static uint32_t reloc_target(const PeImage *pe, const CoffSection *sec, uint32_t range_start, uint32_t range_end,
+                             uint32_t range_va, const CoffReloc *rel, uint32_t site, uint32_t word)
+{
+    if (!pe_is_ppc(pe)) {
+        if (rel->type == REL_I386_REL32) return site + 4 + word;
+        if (rel->type == REL_I386_DIR32NB) return pe->image_base + word;
+        return word;
+    }
+    switch (rel->type) {
+    case REL_PPC_ADDR32:   return word;
+    case REL_PPC_ADDR32NB: return pe->image_base + word;
+    case REL_PPC_REL24:    return site + (uint32_t)sign_ext_26(word & 0x03fffffcu);
+    case REL_PPC_REL14:    return site + (uint32_t)(int32_t)(int16_t)(word & 0xfffcu);
+    case REL_PPC_REFHI: {
+        const PePpcReloc *pr = pe_find_ppc_reloc(pe, site);
+        if (pr && pr->type == 4) return ((uint32_t)(word & 0xffffu) << 16) + (int32_t)pr->adj_lo;
+        return (uint32_t)(word & 0xffffu) << 16;
+    }
+    case REL_PPC_REFLO: {
+        int16_t lo = (int16_t)(word & 0xffffu);
+        uint32_t fallback = (uint32_t)(int32_t)lo;
+        bool have_fb = false;
+        for (uint32_t k = coff_reloc_lower_bound(sec, range_start); k < sec->nrel && sec->rel[k].va < range_end; k++) {
+            const CoffReloc *r2 = &sec->rel[k];
+            if (r2->type != REL_PPC_REFHI || r2->sym != rel->sym) continue;
+            uint32_t hi_site = range_va + (r2->va - range_start);
+            int64_t hi_off = pe_va_to_off(pe, hi_site);
+            const PePpcReloc *pr = pe_find_ppc_reloc(pe, hi_site);
+            if (hi_off < 0 || (uint64_t)hi_off + 4 > pe->size || !pr || pr->type != 4) continue;
+            uint32_t hi_word = pe_rd32(pe, pe->data + hi_off);
+            uint32_t cand = ((uint32_t)(hi_word & 0xffffu) << 16) + (int32_t)lo;
+            if (pr->adj_lo == lo) return cand;
+            if (!have_fb) { fallback = cand; have_fb = true; }
+        }
+        return fallback;
+    }
+    default: return word;
+    }
+}
+
+static uint32_t reloc_patch(const PeImage *pe, uint16_t type, uint32_t site, uint32_t orig_word, uint32_t target)
+{
+    if (!pe_is_ppc(pe)) {
+        if (type == REL_I386_REL32) return target - (site + 4);
+        if (type == REL_I386_DIR32NB) return target - pe->image_base;
+        return target;
+    }
+    switch (type) {
+    case REL_PPC_ADDR32:   return target;
+    case REL_PPC_ADDR32NB: return target - pe->image_base;
+    case REL_PPC_REL24:    return (orig_word & ~0x03fffffcu) | ((target - site) & 0x03fffffcu);
+    case REL_PPC_REL14:    return (orig_word & ~0xfffcu) | ((target - site) & 0xfffcu);
+    case REL_PPC_REFHI:    return (orig_word & 0xffff0000u) | (((target + 0x8000u) >> 16) & 0xffffu);
+    case REL_PPC_REFLO:    return (orig_word & 0xffff0000u) | (target & 0xffffu);
+    default:               return target;
+    }
+}
+
+static bool ppc_base_reloc_ok(const PeImage *pe, uint16_t type, uint32_t site)
+{
+    if (type == REL_PPC_ADDR32) return pe_has_reloc(pe, site);
+    if (type == REL_PPC_REFHI) {
+        const PePpcReloc *pr = pe_find_ppc_reloc(pe, site);
+        return pr && pr->type == 4;
+    }
+    if (type == REL_PPC_REFLO) {
+        const PePpcReloc *pr = pe_find_ppc_reloc(pe, site);
+        return pr && pr->type == 2;
+    }
+    return !pe_has_reloc(pe, site) && !pe_find_ppc_reloc(pe, site);
 }
 
 static TargetKind resolve_target(RelocCheck *check, const CodeRange *code, uint32_t sym, uint32_t addend,
@@ -195,22 +290,30 @@ static bool compare_contents(RelocCheck *check, const CodeRange *code, const Cof
     for (; k < sec->nrel && sec->rel[k].va < end; k++) {
         const CoffReloc *rel = &sec->rel[k];
         uint32_t at = rel->va - start, site = va + at;
-        if (at < off || size - at < 4 || !supported_reloc(rel->type)) {
+        if (at < off || size - at < 4 || !supported_reloc(pe, rel->type)) {
             snprintf(check->why, sizeof(check->why), "invalid relocation in %s at +0x%x", sym->name, at);
             return false;
         }
         if (!same_bytes(check, sym, ours, retail, off, at)) return false;
+        bool need_hl = is_highlow_reloc(pe, rel->type);
         if (base < pe->nreloc && pe->reloc_va[base] <= site) {
-            if (rel->type != REL_I386_DIR32 || pe->reloc_va[base] != site) break;
+            if (!need_hl || pe->reloc_va[base] != site) break;
             base++;
-        } else if (rel->type == REL_I386_DIR32) {
+        } else if (need_hl) {
             snprintf(check->why, sizeof(check->why), "%s lacks a retail base relocation at +0x%x", sym->name, at);
             return false;
         }
-        uint32_t actual = reloc_target(pe, rel->type, site, rd32(retail + at)), target;
-        TargetKind kind = resolve_target(check, code, rel->sym, rd32(ours + at), actual, depth + 1, !is_code, &target);
+        if (pe_is_ppc(pe) && !ppc_base_reloc_ok(pe, rel->type, site)) {
+            snprintf(check->why, sizeof(check->why), "%s PPC base relocation mismatch at +0x%x", sym->name, at);
+            return false;
+        }
+        uint32_t rword = pe_rd32(pe, retail + at);
+        uint32_t oword = pe_rd32(pe, ours + at);
+        uint32_t actual = reloc_target(pe, sec, start, end, va, rel, site, rword), target;
+        TargetKind kind = resolve_target(check, code, rel->sym, reloc_addend(pe, sec, rel), actual, depth + 1, !is_code, &target);
         if (kind == TARGET_BAD) return false;
-        if (target != actual) {
+        uint32_t patched = reloc_patch(pe, rel->type, site, oword, target);
+        if (patched != rword) {
             snprintf(check->why, sizeof(check->why), "%s +0x%x points to 0x%08x, expected %s at 0x%08x",
                      sym->name, at, actual, check->obj->sym[rel->sym].name, target);
             return false;
@@ -251,13 +354,14 @@ static bool matches_parent_storage(const RelocCheck *check, const CodeRange *cod
     bool found = false;
     for (uint32_t k = coff_reloc_lower_bound(sec, code->start); k < sec->nrel && sec->rel[k].va < code->end; k++) {
         const CoffReloc *rel = &sec->rel[k];
-        if (rel->sym != sym || code->end - rel->va < 4 || !supported_reloc(rel->type)) continue;
+        if (rel->sym != sym || code->end - rel->va < 4 || !supported_reloc(pe, rel->type)) continue;
         uint32_t site = code->va + (rel->va - code->start);
         int64_t off = pe_va_to_off(pe, site);
-        if (off < 0 || (uint64_t)off + 4 > pe->size || (rel->type == REL_I386_DIR32) != pe_has_reloc(pe, site))
+        if (off < 0 || (uint64_t)off + 4 > pe->size ||
+            (pe_is_ppc(pe) ? !ppc_base_reloc_ok(pe, rel->type, site) : (is_highlow_reloc(pe, rel->type) != pe_has_reloc(pe, site))))
             return false;
-        uint32_t actual = reloc_target(pe, rel->type, site, rd32(pe->data + off));
-        if (actual - rd32(sec->data + rel->va) != retail_target - addend) return false;
+        uint32_t actual = reloc_target(pe, sec, code->start, code->end, code->va, rel, site, pe_rd32(pe, pe->data + off));
+        if (actual - reloc_addend(pe, sec, rel) != retail_target - addend) return false;
         found = true;
     }
     return found;
@@ -287,8 +391,9 @@ static bool same_outside_relocs(const PeImage *pe, const MapFile *map, const Cof
     int64_t roff = pe_va_to_off(pe, va);
     if (roff < 0 || !next || next - va < size || (uint64_t)roff + (next - va) > pe->size) return false;
     const uint8_t *ours = sec->data + start, *retail = pe->data + roff;
+    uint8_t pad = pe_is_ppc(pe) ? 0x00 : 0xcc;
     for (uint32_t a = va + size; (a & 15) && a < next; a++)
-        if (retail[a - va] != 0xcc) return false;
+        if (retail[a - va] != pad) return false;
     uint32_t off = 0;
     for (uint32_t k = coff_reloc_lower_bound(sec, start); k < sec->nrel && sec->rel[k].va < end; k++) {
         uint32_t at = sec->rel[k].va - start;
@@ -320,11 +425,11 @@ static bool matches_object_storage(RelocCheck *check, uint32_t sym, uint32_t add
         if (!sec_is_code(sec) || !sec->data) continue;
         for (uint32_t k = 0; k < sec->nrel; k++) {
             const CoffReloc *rel = &sec->rel[k];
-            if (rel->sym != sym || !supported_reloc(rel->type)) continue;
+            if (rel->sym != sym || !supported_reloc(pe, rel->type)) continue;
             uint32_t start, end;
             int64_t f = containing_func(o, si, rel->va, &start, &end);
             if (f < 0) continue;
-            while (end > start + 1 && sec->data[end - 1] == 0xcc) end--;
+            end = strip_code_pad(pe, sec->data, start, end);
             bool ambiguous;
             const MapSym *ms = map_find_coff_symbol(check->map, o, check->owner, (uint32_t)f, &ambiguous);
             if (!ms || ambiguous || !ms->is_func || _stricmp(ms->owner, check->retail_owner) ||
@@ -332,12 +437,14 @@ static bool matches_object_storage(RelocCheck *check, uint32_t sym, uint32_t add
                 continue;
             uint32_t site = ms->va + (rel->va - start);
             int64_t off = pe_va_to_off(pe, site);
-            if (off < 0 || (uint64_t)off + 4 > pe->size || (rel->type == REL_I386_DIR32) != pe_has_reloc(pe, site)) {
+            if (off < 0 || (uint64_t)off + 4 > pe->size ||
+                (pe_is_ppc(pe) ? !ppc_base_reloc_ok(pe, rel->type, site) : (is_highlow_reloc(pe, rel->type) != pe_has_reloc(pe, site)))) {
                 snprintf(check->why, sizeof(check->why), "%s: %s +0x%x has no matching retail relocation", name,
                          ms->name, rel->va - start);
                 return false;
             }
-            uint32_t placed = reloc_target(pe, rel->type, site, rd32(pe->data + off)) - rd32(sec->data + rel->va);
+            uint32_t placed = reloc_target(pe, sec, start, end, ms->va, rel, site, pe_rd32(pe, pe->data + off)) -
+                              reloc_addend(pe, sec, rel);
             if (placed != base) {
                 snprintf(check->why, sizeof(check->why), "%s is at 0x%08x in %s, but the pointer holds 0x%08x - 0x%x",
                          name, placed, ms->name, retail_target, addend);
@@ -447,8 +554,7 @@ static TargetKind resolve_target(RelocCheck *check, const CodeRange *code, uint3
         uint32_t start, end;
         if (is_code) {
             start = ts->value;
-            end = func_end(o, ts->section, start);
-            while (end > start + 1 && sec->data[end - 1] == 0xcc) end--;
+            end = strip_code_pad(pe, sec->data, start, func_end(o, ts->section, start));
         } else {
             data_extent(o, ts->section, object_off, &start, &end);
         }
@@ -478,7 +584,7 @@ static void compare_at(const CoffObj *o, const PeImage *pe, const MapFile *map, 
     const CoffSection *sec = &o->sec[fs->section - 1];
     uint32_t start = fs->value, end = func_end(o, fs->section, start);
     if (!sec->data) { r->status = CMP_ERROR; note(r, "function in a section without data"); return; }
-    while (end > start + 1 && sec->data[end - 1] == 0xcc) end--;
+    end = strip_code_pad(pe, sec->data, start, end);
     r->len = end - start;
     // Retail extent: the map gap, padding stripped. Statics are not in the map, so this is an upper bound. A static
     // itself starts inside a gap: its extent is the function a sweep finds at the VA.
@@ -490,7 +596,13 @@ static void compare_at(const CoffObj *o, const PeImage *pe, const MapFile *map, 
     uint32_t gap = next > va ? next - va : r->len;
     if (gap > avail) gap = avail;
     r->retail_len = gap;
-    while (r->retail_len > 1 && retail[r->retail_len - 1] == 0xcc) r->retail_len--;
+    if (pe_is_ppc(pe)) {
+        uint32_t pds = !is_static ? pe_pdata_size(pe, va) : 0;
+        if (pds && pds <= gap) r->retail_len = pds;
+        else while (r->retail_len >= 8 && pe_rd32(pe, retail + r->retail_len - 4) == 0) r->retail_len -= 4;
+    } else {
+        while (r->retail_len > 1 && retail[r->retail_len - 1] == 0xcc) r->retail_len--;
+    }
     if (is_static) {
         bool sure;
         uint32_t ext = codegap_extent(pe, map, va, &sure);
@@ -501,6 +613,7 @@ static void compare_at(const CoffObj *o, const PeImage *pe, const MapFile *map, 
     memcpy(r->expected, sec->data + start, r->len);
     bool referent_bad = false;
     VEC(uint32_t) our_abs = {0};
+    VEC(uint32_t) our_ppc_rel = {0};
     // A static's object is that of the map symbol before it (unitrun.c, owner_sym).
     const MapSym *home = map_func_at(map, va);
     int64_t before = home ? -1 : map_floor(map, va);
@@ -516,20 +629,29 @@ static void compare_at(const CoffObj *o, const PeImage *pe, const MapFile *map, 
             referent_bad = true;
             continue;
         }
-        if (!supported_reloc(rel->type)) {
+        if (!supported_reloc(pe, rel->type)) {
             char m[96];
             snprintf(m, sizeof(m), "relocation type 0x%x at +0x%x", rel->type, off);
             note(r, m);
             referent_bad = true;
             continue;
         }
-        if (rel->type == REL_I386_DIR32) VEC_PUSH(our_abs, site);
+        if (is_highlow_reloc(pe, rel->type)) VEC_PUSH(our_abs, site);
+        if (pe_is_ppc(pe) && (rel->type == REL_PPC_REFHI || rel->type == REL_PPC_REFLO)) {
+            VEC_PUSH(our_ppc_rel, site);
+            if (!ppc_base_reloc_ok(pe, rel->type, site)) {
+                char m[96];
+                snprintf(m, sizeof(m), "PPC base relocation mismatch at +0x%x", off);
+                note(r, m);
+                referent_bad = true;
+            }
+        }
 
-        uint32_t rv = rd32(retail + off), target;
-        uint32_t actual = reloc_target(pe, rel->type, site, rv);
+        uint32_t rv = pe_rd32(pe, retail + off), ov = pe_rd32(pe, sec->data + rel->va), target;
+        uint32_t actual = reloc_target(pe, sec, start, end, va, rel, site, rv);
         check.visited.len = 0;
         check.checked_bytes = 0;
-        TargetKind kind = resolve_target(&check, &code, rel->sym, rd32(sec->data + rel->va), actual, 0, false, &target);
+        TargetKind kind = resolve_target(&check, &code, rel->sym, reloc_addend(pe, sec, rel), actual, 0, false, &target);
         switch (kind) {
         case TARGET_NAME: r->by_name++; break;
         case TARGET_LABEL: r->by_self++; break;
@@ -541,14 +663,14 @@ static void compare_at(const CoffObj *o, const PeImage *pe, const MapFile *map, 
             note(r, m);
             referent_bad = true;
             // Preserve the byte score when the only difference is a known operand's referent.
-            if (rel->sym < o->nsym && o->sym[rel->sym].section > 0) wr32(r->expected + off, rv);
+            if (rel->sym < o->nsym && o->sym[rel->sym].section > 0) pe_wr32(pe, r->expected + off, rv);
             continue;
         }
         }
-        wr32(r->expected + off, reloc_word(pe, rel->type, site, target));
+        pe_wr32(pe, r->expected + off, reloc_patch(pe, rel->type, site, ov, target));
     }
     VEC_FREE(check.visited);
-    // Absolute addresses: the retail base relocations inside our extent must be exactly our DIR32 sites.
+    // Absolute addresses: the retail base relocations inside our extent must be exactly our DIR32/ADDR32 sites.
     sort_u32(our_abs.data, our_abs.len);
     for (size_t k = 0; k < our_abs.len; k++)
         if (!pe_has_reloc(pe, our_abs.data[k])) {
@@ -565,6 +687,18 @@ static void compare_at(const CoffObj *o, const PeImage *pe, const MapFile *map, 
             referent_bad = true;
         }
     VEC_FREE(our_abs);
+    if (pe_is_ppc(pe)) {
+        sort_u32(our_ppc_rel.data, our_ppc_rel.len);
+        for (size_t k = pe_ppc_reloc_lower_bound(pe, va); k < pe->nppc_reloc && pe->ppc_reloc[k].va < va + r->len; k++) {
+            if (!bsearch_u32(our_ppc_rel.data, our_ppc_rel.len, pe->ppc_reloc[k].va)) {
+                char m[96];
+                snprintf(m, sizeof(m), "retail PPC base reloc at +0x%x that ours lacks", pe->ppc_reloc[k].va - va);
+                note(r, m);
+                referent_bad = true;
+            }
+        }
+    }
+    VEC_FREE(our_ppc_rel);
 
     uint32_t n = r->len < avail ? r->len : avail;
     for (uint32_t k = 0; k < n; k++) {
@@ -574,10 +708,21 @@ static void compare_at(const CoffObj *o, const PeImage *pe, const MapFile *map, 
     if (r->first_diff < 0 && n < r->len) r->first_diff = n;
     // What follows our end in retail must be alignment padding (or the next function).
     bool tail_ok = true;
-    if (next && va + r->len > next) tail_ok = false;
-    for (uint32_t a = va + r->len; tail_ok && (a & 15) && a < va + avail; a++)
-        if (next && a >= next) break;
-        else if (retail[a - va] != 0xcc) tail_ok = false;
+    if (pe_is_ppc(pe)) {
+        uint32_t pds = !is_static ? pe_pdata_size(pe, va) : 0;
+        if (next && va + r->len > next) tail_ok = false;
+        else if (pds) tail_ok = (r->len == pds);
+        else {
+            for (uint32_t a = va + r->len; tail_ok && (a & 7) && a < va + avail; a++)
+                if (next && a >= next) break;
+                else if (retail[a - va] != 0) tail_ok = false;
+        }
+    } else {
+        if (next && va + r->len > next) tail_ok = false;
+        for (uint32_t a = va + r->len; tail_ok && (a & 15) && a < va + avail; a++)
+            if (next && a >= next) break;
+            else if (retail[a - va] != 0xcc) tail_ok = false;
+    }
     if (!tail_ok) note(r, "retail continues past our end (ours too short or too long)");
     r->status = (r->first_diff < 0 && tail_ok && !referent_bad) ? CMP_MATCH : CMP_DIFF;
 }

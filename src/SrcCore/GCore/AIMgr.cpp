@@ -2,22 +2,22 @@
 #include "AIMgr.h"
 struct TAI;
 // include: c:\slayer\PC
-// FUNCTION: SHH 0x10606a50 ??0?$TArray@PAUTAI@@@@QAE@XZ
-// FUNCTION: SHH 0x10606ad0 ?Reset@?$TArray@PAUTAI@@@@QAEXXZ
-// FUNCTION: SHH 0x10606b80 ?OnHeapSwitch@?$TArray@PAUTAI@@@@UAEXXZ
-// FUNCTION: SHH 0x10606bc0 ?OnHeapReset@?$TArray@PAUTAI@@@@UAEXXZ
-// FUNCTION: SHH 0x10606c80 ?Add@?$TArray@PAUTAI@@@@QAEHABQAUTAI@@@Z
-// FUNCTION: SHH 0x10606de0 ?Contains@?$TArray@PAUTAI@@@@QBE_NABQAUTAI@@@Z
-// FUNCTION: SHH 0x10606e40 ??_E?$TArray@PAUTAI@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10606e80 ??1?$TArray@PAUTAI@@@@UAE@XZ
-// FUNCTION: SHH 0x10606f70 ?At@?$TArray@PAUTAI@@@@QAEAAPAUTAI@@H@Z
-// FUNCTION: SHH 0x10607060 ?Remove@?$TArray@PAUTAI@@@@QAE_NH@Z
-// FUNCTION: SHH 0x106070d0 ?Idx@?$TArray@PAUTAI@@@@QBEHABQAUTAI@@@Z
-// FUNCTION: SHH 0x10607130 ?Expand@?$TArray@PAUTAI@@@@AAEXH@Z
-// FUNCTION: SHH 0x106071d0 ?MoveToNewBuffer@?$TArray@PAUTAI@@@@AAEXXZ
-// FUNCTION: SHH 0x10607280 ?Erase@?$TArray@PAUTAI@@@@QAEXPAPAUTAI@@0@Z
-// FUNCTION: SHH 0x10607360 ?SetAllocLength@?$TArray@PAUTAI@@@@QAEXH@Z
-// FUNCTION: SHH 0x10607510 ?Allocate@?$TArray@PAUTAI@@@@CAPAPAUTAI@@H@Z
+// FUNCTION: SHH 0x10606a50 ??0?$TArray@PAUTAI@@@@QAE@XZ // FUNCTION: SHH360 0x825d4920
+// FUNCTION: SHH 0x10606ad0 ?Reset@?$TArray@PAUTAI@@@@QAEXXZ // FUNCTION: SHH360 0x825d5510
+// FUNCTION: SHH 0x10606b80 ?OnHeapSwitch@?$TArray@PAUTAI@@@@UAEXXZ // FUNCTION: SHH360 0x825d4978
+// FUNCTION: SHH 0x10606bc0 ?OnHeapReset@?$TArray@PAUTAI@@@@UAEXXZ // FUNCTION: SHH360 0x825d5578
+// FUNCTION: SHH 0x10606c80 ?Add@?$TArray@PAUTAI@@@@QAEHABQAUTAI@@@Z // FUNCTION: SHH360 0x825d5d20
+// FUNCTION: SHH 0x10606de0 ?Contains@?$TArray@PAUTAI@@@@QBE_NABQAUTAI@@@Z // FUNCTION: SHH360 0x825d4998
+// FUNCTION: SHH 0x10606e40 ??_E?$TArray@PAUTAI@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825d55e0
+// FUNCTION: SHH 0x10606e80 ??1?$TArray@PAUTAI@@@@UAE@XZ // FUNCTION: SHH360 0x825d5498
+// FUNCTION: SHH 0x10606f70 ?At@?$TArray@PAUTAI@@@@QAEAAPAUTAI@@H@Z // FUNCTION: SHH360 0x825d4a10
+// FUNCTION: SHH 0x10607060 ?Remove@?$TArray@PAUTAI@@@@QAE_NH@Z // FUNCTION: SHH360 0x825d5630
+// FUNCTION: SHH 0x106070d0 ?Idx@?$TArray@PAUTAI@@@@QBEHABQAUTAI@@@Z // FUNCTION: SHH360 0x825d4a98
+// FUNCTION: SHH 0x10607130 ?Expand@?$TArray@PAUTAI@@@@AAEXH@Z // STUB: SHH360 0x825d59a0
+// FUNCTION: SHH 0x106071d0 ?MoveToNewBuffer@?$TArray@PAUTAI@@@@AAEXXZ // FUNCTION: SHH360 0x825d5690
+// FUNCTION: SHH 0x10607280 ?Erase@?$TArray@PAUTAI@@@@QAEXPAPAUTAI@@0@Z // FUNCTION: SHH360 0x825d5148
+// FUNCTION: SHH 0x10607360 ?SetAllocLength@?$TArray@PAUTAI@@@@QAEXH@Z // FUNCTION: SHH360 0x825d5720
+// FUNCTION: SHH 0x10607510 ?Allocate@?$TArray@PAUTAI@@@@CAPAPAUTAI@@H@Z // FUNCTION: SHH360 0x825d4ae0
 
 template TArray<TAI*>::TArray();
 template void TArray<TAI*>::Reset();
@@ -54,12 +54,12 @@ template TAI** TArray<TAI*>::Allocate(int);
 #include "GO.h"
 #include "GObjects/ICharacter.h"
 
-TAITimeMgr::TAITimeMgr() // FUNCTION: SHH 0x10605510
+TAITimeMgr::TAITimeMgr() // FUNCTION: SHH 0x10605510 // FUNCTION: SHH360 0x825d4628
 {
 	m_fAILastDelta = 0.0f;
 	m_fAIElapsed = 0.0f;
 }
-TAITimeMgr::~TAITimeMgr() // FUNCTION: SHH 0x10605540
+TAITimeMgr::~TAITimeMgr() // FUNCTION: SHH 0x10605540 // FUNCTION: SHH360 0x825d4640
 {
 }
 
@@ -72,7 +72,7 @@ TAITimeMgr::~TAITimeMgr() // FUNCTION: SHH 0x10605540
 
 
 
-void TAITimeMgr::Tick(float fElapsed) // FUNCTION: SHH 0x10605550
+void TAITimeMgr::Tick(float fElapsed) // FUNCTION: SHH 0x10605550 // FUNCTION: SHH360 0x825d4648
 {
 	m_fAIElapsed += fElapsed;
 	m_fAILastDelta = fElapsed;
@@ -110,7 +110,7 @@ static TArray<IObject*>* s_pCharacterCache = 0;
 
 
 
-void TAIMgr::InitializeAI() // FUNCTION: SHH 0x10605590
+void TAIMgr::InitializeAI() // FUNCTION: SHH 0x10605590 // FUNCTION: SHH360 0x825d4bf8
 {
 
 
@@ -177,7 +177,7 @@ void TAIMgr::InitializeAI() // FUNCTION: SHH 0x10605590
 
 }
 
-void TAIMgr::TerminateAI() // FUNCTION: SHH 0x106059a0
+void TAIMgr::TerminateAI() // FUNCTION: SHH 0x106059a0 // FUNCTION: SHH360 0x825d4f20
 {
 
 	delete s_pCharacterCache;
@@ -234,7 +234,7 @@ void TAIMgr::TerminateAI() // FUNCTION: SHH 0x106059a0
 
 
 
-void TAIMgr::WorldPreStart() // FUNCTION: SHH 0x10605c40
+void TAIMgr::WorldPreStart() // FUNCTION: SHH 0x10605c40 // FUNCTION: SHH360 0x825d5838
 {
 
 
@@ -255,7 +255,7 @@ void TAIMgr::WorldPreStart() // FUNCTION: SHH 0x10605c40
 
 
 
-void TAIMgr::WorldPostStart() // FUNCTION: SHH 0x10605ca0
+void TAIMgr::WorldPostStart() // FUNCTION: SHH 0x10605ca0 // FUNCTION: SHH360 0x825d4740
 {
 	s_pWorkingMemoryCentral->ResetWorkingMemory();
 	s_pStimulusMgr->InitStimulusMgr();
@@ -289,7 +289,7 @@ void TAIMgr::WorldPostStart() // FUNCTION: SHH 0x10605ca0
 
 
 
-void TAIMgr::OnMapUnload() // FUNCTION: SHH 0x10605d30
+void TAIMgr::OnMapUnload() // FUNCTION: SHH 0x10605d30 // FUNCTION: SHH360 0x825d47d8
 {
 	TAINavMeshFaceFloodFiller::OnMapUnload();
 	TAINavMeshFloodFiller::OnMapUnload();
@@ -307,17 +307,17 @@ void TAIMgr::OnMapUnload() // FUNCTION: SHH 0x10605d30
 
 
 
-void TAIMgr::Save() // FUNCTION: SHH 0x10605d60
+void TAIMgr::Save() // FUNCTION: SHH 0x10605d60 // FUNCTION: SHH360 0x825d4850
 {
 
 }
 
-void TAIMgr::Load() // FUNCTION: SHH 0x10605d70
+void TAIMgr::Load() // FUNCTION: SHH 0x10605d70 // FUNCTION: SHH360 0x825d4858
 {
 
 }
 
-void TAIMgr::UpdateDebugLevel() // FUNCTION: SHH 0x10605d80
+void TAIMgr::UpdateDebugLevel() // FUNCTION: SHH 0x10605d80 // FUNCTION: SHH360 0x825d4860
 {
 
 	unsigned int debugLevel = AIDEBUG_FLAG_OFF;
@@ -381,7 +381,7 @@ void TAIMgr::UpdateDebugLevel() // FUNCTION: SHH 0x10605d80
 
 
 
-void TAIMgr::Tick(float fElapsed) // FUNCTION: SHH 0x10605ec0
+void TAIMgr::Tick(float fElapsed) // FUNCTION: SHH 0x10605ec0 // STUB: SHH360 0x825d5e00
 {
 
 
@@ -445,7 +445,7 @@ void TAIMgr::Tick(float fElapsed) // FUNCTION: SHH 0x10605ec0
 
 
 
-void TAIMgr::UpdateAICharacterStimuli() // FUNCTION: SHH 0x10606010 // retail stores 1 into an unused dword local at the end of the if (!pRecord) block (X360 line 488); its name and type are not known
+void TAIMgr::UpdateAICharacterStimuli() // FUNCTION: SHH 0x10606010 // retail stores 1 into an unused dword local at the end of the if (!pRecord) block (X360 line 488); its name and type are not known // FUNCTION: SHH360 0x825d5a48
 {
 
 
@@ -507,7 +507,7 @@ void TAIMgr::UpdateAICharacterStimuli() // FUNCTION: SHH 0x10606010 // retail st
 
 
 
-void TAIMgr::UpdateAISensors() // FUNCTION: SHH 0x10606200
+void TAIMgr::UpdateAISensors() // FUNCTION: SHH 0x10606200 // FUNCTION: SHH360 0x825d5238
 {
 
 
@@ -600,7 +600,7 @@ void TAIMgr::UpdateAISensors() // FUNCTION: SHH 0x10606200
 
 
 
-void TAIMgr::CollectGarbage() // FUNCTION: SHH 0x10606320
+void TAIMgr::CollectGarbage() // FUNCTION: SHH 0x10606320 // FUNCTION: SHH360 0x825d5380
 {
 	TAI* pAI = 0;
 
@@ -630,7 +630,7 @@ void TAIMgr::CollectGarbage() // FUNCTION: SHH 0x10606320
 
 
 
-bool TAIMgr::RegisterAI(TAI* pAI) // FUNCTION: SHH 0x10606400
+bool TAIMgr::RegisterAI(TAI* pAI) // FUNCTION: SHH 0x10606400 // FUNCTION: SHH360 0x825d5f58
 {
 
 
@@ -657,7 +657,7 @@ bool TAIMgr::RegisterAI(TAI* pAI) // FUNCTION: SHH 0x10606400
 }
 
 
-bool TAIMgr::UnregisterAI(TAI* pAI) // FUNCTION: SHH 0x10606460
+bool TAIMgr::UnregisterAI(TAI* pAI) // FUNCTION: SHH 0x10606460 // FUNCTION: SHH360 0x825d5c68
 {
 	if (s_pdRegisteredAIs->Contains(pAI))
 	{
@@ -679,4 +679,4 @@ bool TAIMgr::UnregisterAI(TAI* pAI) // FUNCTION: SHH 0x10606460
 
 
 
-// FUNCTION: SHH 0x106068b0 ?GetInstance@TAIDebugCommandMgr@@SAPAU1@XZ
+// FUNCTION: SHH 0x106068b0 ?GetInstance@TAIDebugCommandMgr@@SAPAU1@XZ // FUNCTION: SHH360 0x825d4520

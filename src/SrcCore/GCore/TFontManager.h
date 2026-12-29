@@ -49,7 +49,7 @@ struct TCharacterCords
 
 struct TFontCharacter
 {
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x107e4fb0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x107e4fb0 // FUNCTION: SHH360 0x82717908
 	static const char* XML_GetName() { return "TNextGenCharacter"; }
 
 	TFontCharacter();
@@ -82,7 +82,7 @@ struct TFont {
 	TFont(const TString& fontName); // tfontmanager.cpp:108
 	~TFont(); // tfontmanager.cpp:122
 	void XML_Serialize(TXMLPropertyFormatter& f); // tfontmanager.cpp:130
-	TIDString GetFontName() const { return m_fontName; } // FUNCTION: SHH 0x107e5030 // The original-unit byte and referent check is pending.
+	TIDString GetFontName() const { return m_fontName; } // FUNCTION: SHH 0x107e5030 // The original-unit byte and referent check is pending. // FUNCTION: SHH360 0x82717578
 	float GetKerning() const { return m_kerning; } // tfontmanager.h:113
 	float GetSpaceWidth() const { return m_spaceWidth; } // tfontmanager.h:114
 	int GetTextureHeight() const { return m_textureHeight; } // tfontmanager.h:116

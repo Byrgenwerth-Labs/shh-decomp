@@ -43,7 +43,7 @@ enum { ASYNC_FILE_RESULT_PENDING = 10106 };
 
 // GLOBAL: SHH 0x11a3ccf8
 static unsigned char g_CompressedBlock[COMPRESSION_BLOCK_SIZE + COMPRESSION_BLOCK_SIZE / 16 + 64 + 3];
-void StdFile::AsyncCallback(StdFileCallbackResults& Result, void* pReturnData) // FUNCTION: SHH 0x100af7e0
+void StdFile::AsyncCallback(StdFileCallbackResults& Result, void* pReturnData) // FUNCTION: SHH 0x100af7e0 // FUNCTION: SHH360 0x82c0e570
 {
 
 
@@ -55,7 +55,7 @@ void StdFile::AsyncCallback(StdFileCallbackResults& Result, void* pReturnData) /
 	pResult->bOperationComplete = true;
 }
 
-void StdFile::Init(const char* pRoot) // FUNCTION: SHH 0x100af810
+void StdFile::Init(const char* pRoot) // FUNCTION: SHH 0x100af810 // STUB: SHH360 0x82c0fda0
 {
 	if (!g_fileSystemInitialized)
 	{
@@ -88,12 +88,12 @@ void StdFile::Init(const char* pRoot) // FUNCTION: SHH 0x100af810
 	SetRoot(pRoot);
 }
 
-void StdFile::ShutdownAsyncDiscAccessThread() // FUNCTION: SHH 0x100af920
+void StdFile::ShutdownAsyncDiscAccessThread() // FUNCTION: SHH 0x100af920 // FUNCTION: SHH360 0x82c0e590
 {
 	TDiscAccessThread::Shutdown();
 }
 
-void StdFile::ShutDown() // FUNCTION: SHH 0x100af930
+void StdFile::ShutDown() // FUNCTION: SHH 0x100af930 // STUB: SHH360 0x82c0fe88
 {
 	ASSERTMSG(g_fileSystemInitialized, "Attempting to shut down before initializing!");
 	if (g_pDiscManagementThread)
@@ -114,7 +114,7 @@ void StdFile::ShutDown() // FUNCTION: SHH 0x100af930
 
 
 
-void StdFile::SetRoot(const char* pRoot) // FUNCTION: SHH 0x100afa40
+void StdFile::SetRoot(const char* pRoot) // FUNCTION: SHH 0x100afa40 // STUB: SHH360 0x82c0e598
 {
 
 	ASSERTMSG(g_fileSystemInitialized, "File system not initialized!");
@@ -150,7 +150,7 @@ void StdFile::SetRoot(const char* pRoot) // FUNCTION: SHH 0x100afa40
 
 
 
-int StdFile::SetPackMode(const TStdFileHandle* fileHandle, bool bEnable) // FUNCTION: SHH 0x100afba0
+int StdFile::SetPackMode(const TStdFileHandle* fileHandle, bool bEnable) // FUNCTION: SHH 0x100afba0 // STUB: SHH360 0x82c0e6b8
 {
 	if (!fileHandle)
 	{
@@ -182,7 +182,7 @@ int StdFile::SetStreamedMode(const TStdFileHandle* fileHandle, bool bEnable) // 
 
 
 
-int StdFile::SetFileCompressionType(const TStdFileHandle* fileHandle, ECompressionMethod Type) // FUNCTION: SHH 0x100afd20
+int StdFile::SetFileCompressionType(const TStdFileHandle* fileHandle, ECompressionMethod Type) // FUNCTION: SHH 0x100afd20 // STUB: SHH360 0x82c0ff50
 {
 	if (fileHandle)
 	{
@@ -242,7 +242,7 @@ int StdFile::SetFileCompressionType(const TStdFileHandle* fileHandle, ECompressi
 	return -1;
 }
 
-bool StdFile::IsACompressedFile(TStdFileHandle* pWorkHandle) // FUNCTION: SHH 0x100aff10
+bool StdFile::IsACompressedFile(TStdFileHandle* pWorkHandle) // FUNCTION: SHH 0x100aff10 // FUNCTION: SHH360 0x82c0e730
 {
 	char header[4];
 	StdOSFile::ReadSync(pWorkHandle->m_pSyncHandle, sizeof(header), header);
@@ -290,7 +290,7 @@ bool StdFile::InitCompressedFile(TStdFileHandle* pFileHandle, unsigned char* pDa
 	return true;
 }
 
-bool StdFile::OpenCompressed(TStdFileHandle* pFileHandle) // FUNCTION: SHH 0x100aff50
+bool StdFile::OpenCompressed(TStdFileHandle* pFileHandle) // FUNCTION: SHH 0x100aff50 // STUB: SHH360 0x82c0e840
 {
 	if (pFileHandle->m_syncReadMode)
 	{
@@ -313,7 +313,7 @@ bool StdFile::OpenCompressed(TStdFileHandle* pFileHandle) // FUNCTION: SHH 0x100
 
 
 
-void StdFile::SerializeCompressed(TStdFileHandle* pWorkHandle, int buffSize, void* pBuff) // FUNCTION: SHH 0x100b0150
+void StdFile::SerializeCompressed(TStdFileHandle* pWorkHandle, int buffSize, void* pBuff) // FUNCTION: SHH 0x100b0150 // STUB: SHH360 0x82c100b0
 {
 	if (pWorkHandle->m_pSyncHandle)
 	{
@@ -460,7 +460,7 @@ void StdFile::SerializeCompressed(TStdFileHandle* pWorkHandle, int buffSize, voi
 	}
 }
 
-void StdFile::CloseCompressed(TStdFileHandle* pFileHandle) // FUNCTION: SHH 0x100b06d0
+void StdFile::CloseCompressed(TStdFileHandle* pFileHandle) // FUNCTION: SHH 0x100b06d0 // STUB: SHH360 0x82c0e958
 {
 	if (pFileHandle->m_syncWriteMode)
 	{
@@ -519,7 +519,7 @@ bool StdFile::OpenForRead(TStdFileHandle* pWorkHandle, EStdFileAccess fileAccess
 
 
 
-const TStdFileHandle* StdFile::Open(EStdFileAccess FileAccess, const char* pRelativePath, bool bHdd) // FUNCTION: SHH 0x100b0830
+const TStdFileHandle* StdFile::Open(EStdFileAccess FileAccess, const char* pRelativePath, bool bHdd) // FUNCTION: SHH 0x100b0830 // FUNCTION: SHH360 0x82c10480
 {
 	if (!g_fileSystemInitialized)
 	{
@@ -582,7 +582,7 @@ const TStdFileHandle* StdFile::Open(EStdFileAccess FileAccess, const char* pRela
 
 
 
-int StdFile::Seek(const TStdFileHandle* fileHandle, EStdFileSeekMode SeekPos, int offset) // FUNCTION: SHH 0x100b0a40
+int StdFile::Seek(const TStdFileHandle* fileHandle, EStdFileSeekMode SeekPos, int offset) // FUNCTION: SHH 0x100b0a40 // STUB: SHH360 0x82c10610
 {
 
 
@@ -689,7 +689,7 @@ int StdFile::Seek(const TStdFileHandle* fileHandle, EStdFileSeekMode SeekPos, in
 	return 0;
 }
 
-int StdFile::Serialize(const TStdFileHandle* fileHandle, int buffSize, void* pBuff) // FUNCTION: SHH 0x100b0f60 // MATCH-PENDING: R17, one code-free check before ReadSync at X360 _d gap 756. The m_bIsPakFile condition is unconfirmed.
+int StdFile::Serialize(const TStdFileHandle* fileHandle, int buffSize, void* pBuff) // FUNCTION: SHH 0x100b0f60 // MATCH-PENDING: R17, one code-free check before ReadSync at X360 _d gap 756. The m_bIsPakFile condition is unconfirmed. // STUB: SHH360 0x82c11190
 {
 
 
@@ -785,7 +785,7 @@ int StdFile::Serialize(const TStdFileHandle* fileHandle, int buffSize, void* pBu
 	return -1;
 }
 
-void StdFile::Close(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b1300
+void StdFile::Close(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b1300 // STUB: SHH360 0x82c0eaa8
 {
 
 
@@ -837,7 +837,7 @@ void StdFile::Close(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b130
 
 
 
-const TStdFileHandle* StdFile::AsyncOpen(EStdFileAccess AccessMode, const char* pRelativePath, void (*callback)(StdFileCallbackResults&, void*), unsigned int priority, void* pCallbackData) // FUNCTION: SHH 0x100b1480
+const TStdFileHandle* StdFile::AsyncOpen(EStdFileAccess AccessMode, const char* pRelativePath, void (*callback)(StdFileCallbackResults&, void*), unsigned int priority, void* pCallbackData) // FUNCTION: SHH 0x100b1480 // FUNCTION: SHH360 0x82c10a10
 {
 	if (!g_fileSystemInitialized)
 	{
@@ -885,7 +885,7 @@ const TStdFileHandle* StdFile::AsyncOpen(EStdFileAccess AccessMode, const char* 
 
 
 
-int StdFile::AsyncSeek(const TStdFileHandle* fileHandle, EStdFileSeekMode SeekPos, int offset, void (*callback)(StdFileCallbackResults&, void*), unsigned int priority, void* pCallbackData) // FUNCTION: SHH 0x100b15b0
+int StdFile::AsyncSeek(const TStdFileHandle* fileHandle, EStdFileSeekMode SeekPos, int offset, void (*callback)(StdFileCallbackResults&, void*), unsigned int priority, void* pCallbackData) // FUNCTION: SHH 0x100b15b0 // STUB: SHH360 0x82c0ebc0
 {
 	ASSERTMSG(g_fileSystemInitialized, "File system not initialized!");
 	if (fileHandle)
@@ -906,7 +906,7 @@ int StdFile::AsyncSeek(const TStdFileHandle* fileHandle, EStdFileSeekMode SeekPo
 
 
 
-int StdFile::AsyncRead(const TStdFileHandle* fileHandle, unsigned int buffSize, void* pBuff, void (*callback)(StdFileCallbackResults&, void*), unsigned int priority, void* pCallbackData) // FUNCTION: SHH 0x100b1700
+int StdFile::AsyncRead(const TStdFileHandle* fileHandle, unsigned int buffSize, void* pBuff, void (*callback)(StdFileCallbackResults&, void*), unsigned int priority, void* pCallbackData) // FUNCTION: SHH 0x100b1700 // STUB: SHH360 0x82c0ecc8
 {
 	ASSERTMSG(g_fileSystemInitialized, "File system not initialized!");
 	if (fileHandle && buffSize)
@@ -992,7 +992,7 @@ int StdFile::AsyncRead(const TStdFileHandle* fileHandle, unsigned int buffSize, 
 
 
 
-int StdFile::AsyncWrite(const TStdFileHandle* fileHandle, int buffSize, void* pBuff, void (*callback)(StdFileCallbackResults&, void*), unsigned int priority, void* pCallbackData) // FUNCTION: SHH 0x100b19b0
+int StdFile::AsyncWrite(const TStdFileHandle* fileHandle, int buffSize, void* pBuff, void (*callback)(StdFileCallbackResults&, void*), unsigned int priority, void* pCallbackData) // FUNCTION: SHH 0x100b19b0 // STUB: SHH360 0x82c0ef20
 {
 	ASSERTMSG(g_fileSystemInitialized, "File system not initialized!");
 	if (fileHandle && buffSize > 0)
@@ -1043,7 +1043,7 @@ int StdFile::AsyncWrite(const TStdFileHandle* fileHandle, int buffSize, void* pB
 
 
 
-void StdFile::AsyncClose(const TStdFileHandle* fileHandle, void (*callback)(StdFileCallbackResults&, void*), unsigned int priority, void* pCallbackData) // FUNCTION: SHH 0x100b1c70
+void StdFile::AsyncClose(const TStdFileHandle* fileHandle, void (*callback)(StdFileCallbackResults&, void*), unsigned int priority, void* pCallbackData) // FUNCTION: SHH 0x100b1c70 // STUB: SHH360 0x82c0f128
 {
 	ASSERTMSG(g_fileSystemInitialized, "File system not initialized!");
 	if (fileHandle)
@@ -1070,7 +1070,7 @@ void StdFile::AsyncClose(const TStdFileHandle* fileHandle, void (*callback)(StdF
 
 
 
-bool StdFile::AsyncIsBusy(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b1e00
+bool StdFile::AsyncIsBusy(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b1e00 // STUB: SHH360 0x82c10b28
 {
 	if (!fileHandle)
 		return false;
@@ -1101,7 +1101,7 @@ bool StdFile::AsyncIsBusy(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x1
 
 
 
-const TStdFileHandle* StdFile::MemoryFileOpen(EStdFileAccess AccessMode, const unsigned char* pReadModeBuffer, unsigned int nReadLength) // FUNCTION: SHH 0x100b1fc0
+const TStdFileHandle* StdFile::MemoryFileOpen(EStdFileAccess AccessMode, const unsigned char* pReadModeBuffer, unsigned int nReadLength) // FUNCTION: SHH 0x100b1fc0 // STUB: SHH360 0x82c0f250
 {
 	SlayerFileSystem().m_platformDataFactory.Clean();
 	const TStdFileHandle* fileHandle = SlayerFileSystem().m_fileHandleMgr.RequestHandle();
@@ -1129,7 +1129,7 @@ const TStdFileHandle* StdFile::MemoryFileOpen(EStdFileAccess AccessMode, const u
 
 
 
-void StdFile::MemoryFileGetData(const TStdFileHandle* fileHandle, unsigned char*& pDst, unsigned int& size) // FUNCTION: SHH 0x100b2140
+void StdFile::MemoryFileGetData(const TStdFileHandle* fileHandle, unsigned char*& pDst, unsigned int& size) // FUNCTION: SHH 0x100b2140 // STUB: SHH360 0x82c10c70
 {
 	TStdFileHandle* pWorkHandle = const_cast<TStdFileHandle*>(fileHandle);
 	ASSERTMSG(pWorkHandle->m_bIsMemoryFile, TString(static_cast<const char*>("This isn't a memory file!")));
@@ -1139,7 +1139,7 @@ void StdFile::MemoryFileGetData(const TStdFileHandle* fileHandle, unsigned char*
 	size = pWorkHandle->m_dMemoryFile.Length();
 }
 
-const unsigned char* StdFile::MemoryFileQueryData(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b2340
+const unsigned char* StdFile::MemoryFileQueryData(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b2340 // STUB: SHH360 0x82c10da0
 {
 	TStdFileHandle* pWorkHandle = const_cast<TStdFileHandle*>(fileHandle);
 	ASSERTMSG(pWorkHandle->m_bIsMemoryFile, TString(static_cast<const char*>("This isn't a memory file!")));
@@ -1147,7 +1147,7 @@ const unsigned char* StdFile::MemoryFileQueryData(const TStdFileHandle* fileHand
 	return pWorkHandle->m_dMemoryFile.Begin();
 }
 
-void StdFile::MemoryFileClose(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b24e0
+void StdFile::MemoryFileClose(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b24e0 // FUNCTION: SHH360 0x82c0f318
 {
 	if (fileHandle)
 		SlayerFileSystem().m_fileHandleMgr.ReleaseHandle(fileHandle);
@@ -1163,7 +1163,7 @@ void StdFile::MemoryFileClose(const TStdFileHandle* fileHandle) // FUNCTION: SHH
 
 
 
-int StdFile::GetError(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b2500
+int StdFile::GetError(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b2500 // STUB: SHH360 0x82c0f358
 {
 	if (!fileHandle)
 		return -1;
@@ -1190,7 +1190,7 @@ int StdFile::GetError(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b2
 
 
 
-int StdFile::QueryBytesRead(const TStdFileHandle* fileHandle, bool reset) // FUNCTION: SHH 0x100b2690
+int StdFile::QueryBytesRead(const TStdFileHandle* fileHandle, bool reset) // FUNCTION: SHH 0x100b2690 // FUNCTION: SHH360 0x82c0f488
 {
 	TStdFileHandle* pWorkHandle = const_cast<TStdFileHandle*>(fileHandle);
 	if (!pWorkHandle)
@@ -1210,7 +1210,7 @@ int StdFile::QueryBytesRead(const TStdFileHandle* fileHandle, bool reset) // FUN
 
 
 
-const char* StdFile::GetFilePath(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b26d0
+const char* StdFile::GetFilePath(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b26d0 // STUB: SHH360 0x82c0f4b8
 {
 	if (!fileHandle)
 		return 0;
@@ -1240,7 +1240,7 @@ const char* StdFile::GetFilePath(const TStdFileHandle* fileHandle) // FUNCTION: 
 
 
 
-unsigned int StdFile::Length(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b28d0
+unsigned int StdFile::Length(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b28d0 // STUB: SHH360 0x82c10ea0
 {
 	if (!fileHandle)
 		return 0;
@@ -1300,7 +1300,7 @@ unsigned int StdFile::Length(const TStdFileHandle* fileHandle) // FUNCTION: SHH 
 
 
 
-unsigned int StdFile::Pos(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b2b30
+unsigned int StdFile::Pos(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b2b30 // STUB: SHH360 0x82c11048
 {
 	if (!fileHandle)
 		return 0;
@@ -1343,7 +1343,7 @@ unsigned int StdFile::Pos(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x1
 
 
 
-bool StdFile::Eof(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b2d10
+bool StdFile::Eof(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b2d10 // STUB: SHH360 0x82c0f618
 {
 	if (!fileHandle)
 		return true;
@@ -1389,7 +1389,7 @@ bool StdFile::Eof(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b2d10
 
 
 
-unsigned int StdFile::TimeAndDate(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b2f30
+unsigned int StdFile::TimeAndDate(const TStdFileHandle* fileHandle) // FUNCTION: SHH 0x100b2f30 // STUB: SHH360 0x82c0f790
 {
 	if (!fileHandle)
 		return 0;
@@ -1419,42 +1419,42 @@ unsigned int StdFile::TimeAndDate(const TStdFileHandle* fileHandle) // FUNCTION:
 
 
 
-bool StdFile::Exists(const char* _pFilename, bool bHdd) // FUNCTION: SHH 0x100b30c0
+bool StdFile::Exists(const char* _pFilename, bool bHdd) // FUNCTION: SHH 0x100b30c0 // FUNCTION: SHH360 0x82c0f8b0
 {
 	char pFilename[MAX_FILENAME_LENGTH];
 	SlayerFileSystem().ConstructFullFilename(pFilename, _pFilename, bHdd);
 	return StdOSFile::Exists(pFilename, bHdd);
 }
 
-unsigned int StdFile::TimeAndDate(const char* _pFilename) // FUNCTION: SHH 0x100b3100
+unsigned int StdFile::TimeAndDate(const char* _pFilename) // FUNCTION: SHH 0x100b3100 // FUNCTION: SHH360 0x82c0f910
 {
 	char pFilename[MAX_FILENAME_LENGTH];
 	SlayerFileSystem().ConstructFullFilename(pFilename, _pFilename, false);
 	return StdOSFile::TimeAndDate(pFilename);
 }
 
-__int64 StdFile::TimeAndDate(const char* _pFilename, FileData* pFileData) // FUNCTION: SHH 0x100b3140
+__int64 StdFile::TimeAndDate(const char* _pFilename, FileData* pFileData) // FUNCTION: SHH 0x100b3140 // FUNCTION: SHH360 0x82c0f980
 {
 	char pFilename[MAX_FILENAME_LENGTH];
 	SlayerFileSystem().ConstructFullFilename(pFilename, _pFilename, false);
 	return StdOSFile::TimeAndDate(pFilename, pFileData);
 }
 
-int StdFile::Length(const char* _pFilename) // FUNCTION: SHH 0x100b3180
+int StdFile::Length(const char* _pFilename) // FUNCTION: SHH 0x100b3180 // FUNCTION: SHH360 0x82c0f9e0
 {
 	char pFilename[MAX_FILENAME_LENGTH];
 	SlayerFileSystem().ConstructFullFilename(pFilename, _pFilename, false);
 	return StdOSFile::GetFileLength(pFilename);
 }
 
-bool StdFile::GetReadOnly(const char* _pFilename) // FUNCTION: SHH 0x100b31c0
+bool StdFile::GetReadOnly(const char* _pFilename) // FUNCTION: SHH 0x100b31c0 // FUNCTION: SHH360 0x82c0fa50
 {
 	char pFilename[MAX_FILENAME_LENGTH];
 	SlayerFileSystem().ConstructFullFilename(pFilename, _pFilename, false);
 	return StdOSFile::GetReadOnly(pFilename);
 }
 
-bool StdFile::SetReadOnly(const char* _pFilename, bool setTrue) // FUNCTION: SHH 0x100b3200
+bool StdFile::SetReadOnly(const char* _pFilename, bool setTrue) // FUNCTION: SHH 0x100b3200 // FUNCTION: SHH360 0x82c0fac0
 {
 	char pFilename[MAX_FILENAME_LENGTH];
 	SlayerFileSystem().ConstructFullFilename(pFilename, _pFilename, false);
@@ -1467,7 +1467,7 @@ bool StdFile::SetReadOnly(const char* _pFilename, bool setTrue) // FUNCTION: SHH
 
 
 
-bool StdFile::Rename(const char* curName, const char* newName) // FUNCTION: SHH 0x100b3240
+bool StdFile::Rename(const char* curName, const char* newName) // FUNCTION: SHH 0x100b3240 // FUNCTION: SHH360 0x82c0fb20
 {
 	char pCurName[MAX_FILENAME_LENGTH];
 	SlayerFileSystem().ConstructFullFilename(pCurName, curName, false);
@@ -1483,7 +1483,7 @@ bool StdFile::Rename(const char* curName, const char* newName) // FUNCTION: SHH 
 
 
 
-bool StdFile::Copy(const char* curName, const char* newName, bool overwrite) // FUNCTION: SHH 0x100b32a0
+bool StdFile::Copy(const char* curName, const char* newName, bool overwrite) // FUNCTION: SHH 0x100b32a0 // FUNCTION: SHH360 0x82c0fb98
 {
 	char pCurName[MAX_FILENAME_LENGTH];
 	SlayerFileSystem().ConstructFullFilename(pCurName, curName, false);
@@ -1499,7 +1499,7 @@ bool StdFile::Copy(const char* curName, const char* newName, bool overwrite) // 
 
 
 
-bool StdFile::Delete(const char* _pFilename) // FUNCTION: SHH 0x100b3300
+bool StdFile::Delete(const char* _pFilename) // FUNCTION: SHH 0x100b3300 // FUNCTION: SHH360 0x82c0fc18
 {
 	char pFilename[MAX_FILENAME_LENGTH];
 	SlayerFileSystem().ConstructFullFilename(pFilename, _pFilename, false);
@@ -1507,7 +1507,7 @@ bool StdFile::Delete(const char* _pFilename) // FUNCTION: SHH 0x100b3300
 	return StdOSFile::Delete(pFilename);
 }
 
-bool StdFile::ReadAll(const char* _pFilename, void*& pData, int& size, int maxSize) // FUNCTION: SHH 0x100b3340
+bool StdFile::ReadAll(const char* _pFilename, void*& pData, int& size, int maxSize) // FUNCTION: SHH 0x100b3340 // FUNCTION: SHH360 0x82c0fc88
 {
 	char pFilename[MAX_FILENAME_LENGTH];
 	SlayerFileSystem().ConstructFullFilename(pFilename, _pFilename, false);
@@ -1530,12 +1530,12 @@ bool StdFile::ReadAll(const char* _pFilename, void*& pData, int& size, int maxSi
 }
 
 
-int StdFile::FindFirst(const char* pszFilename, _finddata64i32_t* pFindData) // FUNCTION: SHH 0x100b3420
+int StdFile::FindFirst(const char* pszFilename, _finddata64i32_t* pFindData) // FUNCTION: SHH 0x100b3420 // FUNCTION: SHH360 0x82c0fd80
 {
 	return StdOSFile::FindFirst(pszFilename, pFindData);
 }
 
-int StdFile::FindNext(int nHandle, _finddata64i32_t* pFindData) // FUNCTION: SHH 0x100b3440
+int StdFile::FindNext(int nHandle, _finddata64i32_t* pFindData) // FUNCTION: SHH 0x100b3440 // FUNCTION: SHH360 0x82c0fd88
 {
 	return StdOSFile::FindNext(nHandle, pFindData);
 }

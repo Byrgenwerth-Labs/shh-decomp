@@ -6,7 +6,7 @@
 #include "StdColor.h"
 #include "../../RndColor.h"
 
-inline void TRndImmStreamAPI::SetColor(const TColor& col) // FUNCTION: SHH 0x1019a2b0
+inline void TRndImmStreamAPI::SetColor(const TColor& col) // FUNCTION: SHH 0x1019a2b0 // STUB: SHH360 0x82298330
 {
 	const TRndImmVtxElementData& element = m_format.m_element[RND_VTXATTRIBUTEUSAGE_COLOR][0];
 
@@ -20,7 +20,7 @@ inline void TRndImmStreamAPI::SetColor(const TColor& col) // FUNCTION: SHH 0x101
 
 }
 
-inline void TRndImmStreamAPI::SetColor(const TRGBA& col) // FUNCTION: SHH 0x1019a1a0
+inline void TRndImmStreamAPI::SetColor(const TRGBA& col) // FUNCTION: SHH 0x1019a1a0 // STUB: SHH360 0x822983a8
 {
 	SetColor(TColor(((unsigned int)(col.a * 255.0f) << 24) | ((unsigned int)(col.r * 255.0f) << 16) | ((unsigned int)(col.g * 255.0f) << 8) | (unsigned int)(col.b * 255.0f)));
 }
@@ -34,7 +34,7 @@ inline void TRndImmStreamAPI::SetColor(const unsigned int r, const unsigned int 
 
 
 
-inline void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TColor& attribute, unsigned int ordinal) // FUNCTION: SHH 0x101b16a0
+inline void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TColor& attribute, unsigned int ordinal) // FUNCTION: SHH 0x101b16a0 // STUB: SHH360 0x822cf918
 {
 	const TRndImmVtxElementData& element = m_format.m_element[usage][ordinal];
 
@@ -50,7 +50,7 @@ inline void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TC
 
 
 
-inline void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TRndColor& attribute, unsigned int ordinal) // FUNCTION: SHH 0x1110be20
+inline void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TRndColor& attribute, unsigned int ordinal) // FUNCTION: SHH 0x1110be20 // STUB: SHH360 0x82929020
 {	SetAttribute(usage, TColor(static_cast<unsigned char>(attribute.a * 255.0), static_cast<unsigned char>(attribute.r * 255.0), static_cast<unsigned char>(attribute.g * 255.0), static_cast<unsigned char>(attribute.b * 255.0)), ordinal);
 }
 

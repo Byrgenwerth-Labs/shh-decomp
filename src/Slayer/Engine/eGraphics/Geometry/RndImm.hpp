@@ -32,7 +32,7 @@ inline bool TRndImmGeometry::SetMaterial(TRndTexture* pTexture, const unsigned i
 
 
 
-inline TRndImmStreamAPI* TRndImm::Begin(const int renderPipeID, const unsigned int primType, const int maxVertices, const eRndCoordSystem coordSystem, const unsigned int vtxComponents) // FUNCTION: SHH 0x10199a40
+inline TRndImmStreamAPI* TRndImm::Begin(const int renderPipeID, const unsigned int primType, const int maxVertices, const eRndCoordSystem coordSystem, const unsigned int vtxComponents) // FUNCTION: SHH 0x10199a40 // STUB: SHH360 0x822a1038
 {
 	TRndImmHelperData& tmpData = s_helperData[0]; // the PC build has one buffer set
 	ASSERT(tmpData.m_pIMMGeom==NULL);
@@ -78,7 +78,7 @@ inline TRndImmStreamAPI* TRndImm::Begin(const int renderPipeID, const unsigned i
 
 
 
-inline void TRndImm::SetMaterial(TRndTexture* pTexture, const unsigned int materialType, TRndFinalBlendType blendType, TRndAlphaTestType alphaTestType, float alphaTestThreshold) // FUNCTION: SHH 0x107d5fa0
+inline void TRndImm::SetMaterial(TRndTexture* pTexture, const unsigned int materialType, TRndFinalBlendType blendType, TRndAlphaTestType alphaTestType, float alphaTestThreshold) // FUNCTION: SHH 0x107d5fa0 // STUB: SHH360 0x8270bb90
 {
 	TRndImmHelperData& tmpData = s_helperData[0]; // the PC build has one buffer set
 	ASSERT(tmpData.m_pIMMGeom==NULL);
@@ -94,7 +94,7 @@ inline void TRndImm::SetMaterial(TRndTexture* pTexture, const unsigned int mater
 
 
 
-inline void TRndImm::SetMaterial(TResource<TRndTexture> pTexture, const unsigned int materialType, TRndFinalBlendType blendType, TRndAlphaTestType alphaTestType, float alphaTestThreshold) // FUNCTION: SHH 0x10199c60
+inline void TRndImm::SetMaterial(TResource<TRndTexture> pTexture, const unsigned int materialType, TRndFinalBlendType blendType, TRndAlphaTestType alphaTestType, float alphaTestThreshold) // FUNCTION: SHH 0x10199c60 // STUB: SHH360 0x822a11c0
 {
 	TRndImmHelperData& tmpData = s_helperData[0]; // the PC build has one buffer set
 	ASSERT(tmpData.m_pIMMGeom==NULL);
@@ -110,7 +110,7 @@ inline void TRndImm::SetMaterial(TResource<TRndTexture> pTexture, const unsigned
 
 
 
-inline void TRndImm::SetMaterial(TResource<TRndMaterial> pMaterial) // FUNCTION: SHH 0x102e2340
+inline void TRndImm::SetMaterial(TResource<TRndMaterial> pMaterial) // FUNCTION: SHH 0x102e2340 // STUB: SHH360 0x8239f3a0
 {
 	TRndImmHelperData& tmpData = s_helperData[0]; // the PC build has one buffer set
 	ASSERT(tmpData.m_pIMMGeom==NULL);
@@ -123,7 +123,7 @@ inline void TRndImm::SetMaterial(TResource<TRndMaterial> pMaterial) // FUNCTION:
 
 
 
-inline void TRndImm::End() // FUNCTION: SHH 0x10199d80
+inline void TRndImm::End() // FUNCTION: SHH 0x10199d80 // STUB: SHH360 0x82297f28
 {
 	TRndImmHelperData& tmpData = s_helperData[0]; // the PC build has one buffer set
 	ASSERT(tmpData.m_pIMMGeom);
@@ -140,7 +140,7 @@ inline void TRndImm::End() // FUNCTION: SHH 0x10199d80
 
 
 
-inline void TRndImm::EndAndRenderNow() // FUNCTION: SHH 0x1107cf10
+inline void TRndImm::EndAndRenderNow() // FUNCTION: SHH 0x1107cf10 // STUB: SHH360 0x828957d8
 {
 	TRndImmHelperData& tmpData = s_helperData[0];
 	ASSERT(tmpData.m_pIMMGeom);
@@ -164,14 +164,14 @@ struct TRndImmPByte
 		unsigned int m_dataUlong;
 	};
 
-	TRndImmPByte(const TVector& nrm) // FUNCTION: SHH 0x1110bad0
+	TRndImmPByte(const TVector& nrm) // FUNCTION: SHH 0x1110bad0 // STUB: SHH360 0x82928e48
 	{
 		m_dataUlong = (static_cast<unsigned char>(nrm.z * 127.5 + 127.5) << 16) | 0xff000000
 			| (static_cast<unsigned char>(nrm.y * 127.5 + 127.5) << 8)
 			| static_cast<unsigned char>(nrm.x * 127.5 + 127.5);
 	}
 
-	TRndImmPByte(const TVector4& nrm) // FUNCTION: SHH 0x101b1280
+	TRndImmPByte(const TVector4& nrm) // FUNCTION: SHH 0x101b1280 // STUB: SHH360 0x822cf668
 	{
 		m_dataUlong = (static_cast<unsigned char>(nrm.w * 255.0) << 24)
 			| (static_cast<unsigned char>(nrm.z * 127.5 + 127.5) << 16)
@@ -189,7 +189,7 @@ struct TRndImmPByte
 
 
 
-inline void TRndImm::SetWorldMtx(const TMatrix4* pMatrix) // FUNCTION: SHH 0x10288720
+inline void TRndImm::SetWorldMtx(const TMatrix4* pMatrix) // FUNCTION: SHH 0x10288720 // STUB: SHH360 0x8236d470
 {
 	TRndImmHelperData& tmpData = s_helperData[0]; // the PC build has one buffer set
 	ASSERT(tmpData.m_pIMMGeom);
@@ -276,7 +276,7 @@ inline void TRndImmStream::SetElementCount(const unsigned short num)
 
 
 
-inline void TRndImmStreamAPI::Next() // FUNCTION: SHH 0x10199e50
+inline void TRndImmStreamAPI::Next() // FUNCTION: SHH 0x10199e50 // STUB: SHH360 0x82297ff0
 {
 
 	ASSERT(m_pBuffer);
@@ -326,7 +326,7 @@ inline void TRndImmStreamAPI::NextAndBreakStrip()
 
 
 
-inline void TRndImmStreamAPI::SetPosition(float x, float y, float z) // FUNCTION: SHH 0x10199fe0
+inline void TRndImmStreamAPI::SetPosition(float x, float y, float z) // FUNCTION: SHH 0x10199fe0 // STUB: SHH360 0x82298108
 {
 	const TRndImmVtxElementData& element = m_format.m_element[RND_VTXATTRIBUTEUSAGE_POSITION][0];
 
@@ -349,7 +349,7 @@ inline void TRndImmStreamAPI::SetPosition(const TVector& pos)
 }
 
 
-inline void TRndImmStreamAPI::SetUV(float u, float v) // FUNCTION: SHH 0x1019a0d0
+inline void TRndImmStreamAPI::SetUV(float u, float v) // FUNCTION: SHH 0x1019a0d0 // STUB: SHH360 0x822981c0
 {
 	const TRndImmVtxElementData& element = m_format.m_element[RND_VTXATTRIBUTEUSAGE_TEXCOORD][0];
 
@@ -403,7 +403,7 @@ inline void TRndImmStreamAPI::SetData(void* pData)
 
 
 
-inline void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TVector2& attribute, unsigned int ordinal) // FUNCTION: SHH 0x101b1340
+inline void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TVector2& attribute, unsigned int ordinal) // FUNCTION: SHH 0x101b1340 // STUB: SHH360 0x822cf6f8
 {
 	const TRndImmVtxElementData& element = m_format.m_element[usage][ordinal];
 
@@ -420,7 +420,7 @@ inline void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TV
 
 typedef float Float; // the engine's basic type names (Float, Float32, Uint32, ...) are not reconstructed yet
 
-inline void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TVector& attribute, unsigned int ordinal) // FUNCTION: SHH 0x101b1460
+inline void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TVector& attribute, unsigned int ordinal) // FUNCTION: SHH 0x101b1460 // STUB: SHH360 0x822cf7b0
 {
 	const TRndImmVtxElementData& element = m_format.m_element[usage][ordinal];
 
@@ -457,7 +457,7 @@ inline void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TV
 
 
 
-inline void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TRndImmPByte& attribute, unsigned int ordinal) // FUNCTION: SHH 0x101b1590
+inline void TRndImmStreamAPI::SetAttribute(TRndVtxAttributeUsage usage, const TRndImmPByte& attribute, unsigned int ordinal) // FUNCTION: SHH 0x101b1590 // STUB: SHH360 0x822cf870
 {
 	const TRndImmVtxElementData& element = m_format.m_element[usage][ordinal];
 

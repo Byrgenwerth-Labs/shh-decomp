@@ -14,6 +14,6 @@ struct TRndMaterial_Particle_RainSplash : public TRndMaterial_Particle_PointSpri
 
 
 
-inline unsigned int TRndMaterial_Particle_RainSplash::GetVersion() { return 1; } // FUNCTION: SHH 0x110c7eb0
+inline unsigned int TRndMaterial_Particle_RainSplash::GetVersion() { return 1; } // FUNCTION: SHH 0x110c7eb0 // FUNCTION: SHH360 0x828f18e0
 
 #endif

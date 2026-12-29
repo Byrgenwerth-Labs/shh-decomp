@@ -79,7 +79,7 @@ class hkpShape : public hkReferencedObject
 public:
 	struct CalcSizeForSpuInput;
 	HK_DECLARE_CLASS_ALLOCATOR(HK_MEMORY_CLASS_COLLIDE);
-	hkpShape(hkpShapeType type) : m_userData(0) { m_type = type; } // FUNCTION: SHH 0x10fa03d0 ??0hkpShape@@QAE@W4hkpShapeType@@@Z // m_type is assigned in the body: the initializer form spills `this`
+	hkpShape(hkpShapeType type) : m_userData(0) { m_type = type; } // FUNCTION: SHH 0x10fa03d0 ??0hkpShape@@QAE@W4hkpShapeType@@@Z // m_type is assigned in the body: the initializer form spills `this` // FUNCTION: SHH360 0x829c8a20
 	unsigned long m_userData; /* +0x008 */
 	hkEnum<hkpShapeType, unsigned int> m_type; /* +0x00c */
 	hkpShapeType getType() const { return static_cast<hkpShapeType>(m_type); }
@@ -87,8 +87,8 @@ public:
 	void getAabb(const class hkTransform& localToWorld, float tolerance, class hkAabb& out) const { getAabbImpl(localToWorld, tolerance, out); }
 	virtual float getMaximumProjection(const hkVector4&) const;
 	virtual void castRayWithCollector(const struct hkpShapeRayCastInput&, const class hkpCdBody&, class hkpRayHitCollector&) const = 0;
-	virtual const class hkpShapeContainer* getContainer() const { return 0; } // FUNCTION: SHH 0x10fa03a0 ?getContainer@hkpShape@@UBEPBVhkpShapeContainer@@XZ
-	virtual int calcSizeForSpu(const CalcSizeForSpuInput&, int) const { return -1; } // FUNCTION: SHH 0x10fa03b0 ?calcSizeForSpu@hkpShape@@UBEHABUCalcSizeForSpuInput@1@H@Z
+	virtual const class hkpShapeContainer* getContainer() const { return 0; } // FUNCTION: SHH 0x10fa03a0 ?getContainer@hkpShape@@UBEPBVhkpShapeContainer@@XZ // FUNCTION: SHH360 0x829c8a68
+	virtual int calcSizeForSpu(const CalcSizeForSpuInput&, int) const { return -1; } // FUNCTION: SHH 0x10fa03b0 ?calcSizeForSpu@hkpShape@@UBEHABUCalcSizeForSpuInput@1@H@Z // FUNCTION: SHH360 0x829c8a70
 	virtual void getAabbImpl(const class hkTransform&, float, class hkAabb&) const = 0;
 	virtual hkBool castRayImpl(const struct hkpShapeRayCastInput&, struct hkpShapeRayCastOutput&) const = 0;
 };
@@ -193,7 +193,7 @@ public:
 class hkpCharacterProxyCinfo
 {
 public:
-	hkpCharacterProxyCinfo() // FUNCTION: SHH 0x10f767b0
+	hkpCharacterProxyCinfo() // FUNCTION: SHH 0x10f767b0 // STUB: SHH360 0x829a7120
 		: m_position(0.0f, 0.0f, 0.0f, 0.0f),
 		  m_velocity(0.0f, 0.0f, 0.0f, 0.0f),
 		  m_dynamicFriction(1.0f),
@@ -270,11 +270,11 @@ class hkpCharacterProxyListener
 {
 public:
 	virtual ~hkpCharacterProxyListener() {}
-	virtual void processConstraintsCallback(const hkArray<hkpRootCdPoint>& manifold, hkpSimplexSolverInput& input) {} // FUNCTION: SHH 0x10f77e10
-	virtual void contactPointAddedCallback(const hkpRootCdPoint& point) {} // FUNCTION: SHH 0x10f77e20
-	virtual void contactPointRemovedCallback(const hkpRootCdPoint& point) {} // FUNCTION: SHH 0x10f77e30
-	virtual void characterInteractionCallback(hkpCharacterProxy* proxy, hkpCharacterProxy* otherProxy, const hkContactPoint& contact) {} // FUNCTION: SHH 0x10f77e40
-	virtual void objectInteractionCallback(hkpCharacterProxy* proxy, const hkpCharacterObjectInteractionEvent& input, hkpCharacterObjectInteractionResult& output) {} // FUNCTION: SHH 0x10f77e50
+	virtual void processConstraintsCallback(const hkArray<hkpRootCdPoint>& manifold, hkpSimplexSolverInput& input) {} // FUNCTION: SHH 0x10f77e10 // FUNCTION: SHH360 0x829a7218
+	virtual void contactPointAddedCallback(const hkpRootCdPoint& point) {} // FUNCTION: SHH 0x10f77e20 // FUNCTION: SHH360 0x829a7220
+	virtual void contactPointRemovedCallback(const hkpRootCdPoint& point) {} // FUNCTION: SHH 0x10f77e30 // FUNCTION: SHH360 0x829a7228
+	virtual void characterInteractionCallback(hkpCharacterProxy* proxy, hkpCharacterProxy* otherProxy, const hkContactPoint& contact) {} // FUNCTION: SHH 0x10f77e40 // FUNCTION: SHH360 0x829a7230
+	virtual void objectInteractionCallback(hkpCharacterProxy* proxy, const hkpCharacterObjectInteractionEvent& input, hkpCharacterObjectInteractionResult& output) {} // FUNCTION: SHH 0x10f77e50 // FUNCTION: SHH360 0x829a7238
 };
 
 namespace physics

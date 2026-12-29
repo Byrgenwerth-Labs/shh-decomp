@@ -20,21 +20,21 @@ public:
 	virtual ~TModulatorFunction();
 	void SetProgramList(float* list) { m_fProgramList = list; }
 	static void SetCollisionList(float* list) { m_fCollisionList = list; }
-	virtual bool SetName(const char*) { return false; } // FUNCTION: SHH 0x10cad0c0
-	virtual bool SetName(TString) { return false; } // FUNCTION: SHH 0x10cad0d0
+	virtual bool SetName(const char*) { return false; } // FUNCTION: SHH 0x10cad0c0 // FUNCTION: SHH360 0x827db098
+	virtual bool SetName(TString) { return false; } // FUNCTION: SHH 0x10cad0d0 // FUNCTION: SHH360 0x827db0a0
 	virtual const char* GetName();
-	virtual void SetFunction(ModFunction newFunc) { m_Function = newFunc; } // FUNCTION: SHH 0x10cad0f0
-	virtual ModFunction GetFunction() { return m_Function; } // FUNCTION: SHH 0x10cad100
-	virtual int GetType() { return 2; } // FUNCTION: SHH 0x10cad110
+	virtual void SetFunction(ModFunction newFunc) { m_Function = newFunc; } // FUNCTION: SHH 0x10cad0f0 // FUNCTION: SHH360 0x827db0c8
+	virtual ModFunction GetFunction() { return m_Function; } // FUNCTION: SHH 0x10cad100 // FUNCTION: SHH360 0x827db0d0
+	virtual int GetType() { return 2; } // FUNCTION: SHH 0x10cad110 // FUNCTION: SHH360 0x827db0d8
 	virtual bool IsName(const char* isname);
 	virtual void SetProgramValue(float fValue);
 	static void SetCollisionValue(float fValue) { m_fCollision = fValue; }
 	virtual float GetValue(float input);
 	virtual void GetValueList(int count, float* list);
-	virtual bool Serialize(TArchive&) { return false; } // FUNCTION: SHH 0x10cad2c0
+	virtual bool Serialize(TArchive&) { return false; } // FUNCTION: SHH 0x10cad2c0 // FUNCTION: SHH360 0x827db2c8
 };
 
-inline float TModulatorFunction::GetValue(float input) // FUNCTION: SHH 0x10cad120
+inline float TModulatorFunction::GetValue(float input) // FUNCTION: SHH 0x10cad120 // STUB: SHH360 0x827db0e0
 {
 	switch (m_Function)
 	{

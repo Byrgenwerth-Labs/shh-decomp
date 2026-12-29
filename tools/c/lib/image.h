@@ -8,14 +8,29 @@ typedef struct {
 } PeSection;
 
 typedef struct {
+    uint32_t va;
+    uint8_t type;           // 1=HIGH, 2=LOW, 4=HIGHADJ
+    int16_t adj_lo;         // extra signed 16-bit low word for HIGHADJ (type 4)
+} PePpcReloc;
+
+typedef struct {
+    uint32_t begin_va;
+    uint32_t size;
+} PePdata;
+
+typedef struct {
     uint8_t *data;          // the whole file
     size_t size;
     uint32_t image_base, timestamp;
     uint16_t machine;
     PeSection *sec;
     int nsec;
-    uint32_t *reloc_va;     // sorted VAs of HIGHLOW base relocations
+    uint32_t *reloc_va;     // sorted VAs of HIGHLOW (type 3) base relocations
     size_t nreloc;
+    PePpcReloc *ppc_reloc;  // sorted VAs of HIGH/LOW/HIGHADJ base relocations (PowerPC)
+    size_t nppc_reloc;
+    PePdata *pdata;         // sorted .pdata function extents (PowerPC)
+    size_t npdata;
     // The incremental-linking table: "jmp rel32" thunks at the start of the first code section. Every call and every
     // address of a function goes through its thunk. Sorted by target.
     uint32_t *ilt_target, *ilt_thunk;
@@ -24,10 +39,16 @@ typedef struct {
 } PeImage;
 
 void pe_load(PeImage *pe, const char *path);
+bool pe_is_ppc(const PeImage *pe);
 // File offset of a VA, or -1 when the VA has no file bytes.
 int64_t pe_va_to_off(const PeImage *pe, uint32_t va);
 const PeSection *pe_section_of(const PeImage *pe, uint32_t va);
 bool pe_has_reloc(const PeImage *pe, uint32_t va);
+const PePpcReloc *pe_find_ppc_reloc(const PeImage *pe, uint32_t va);
+size_t pe_ppc_reloc_lower_bound(const PeImage *pe, uint32_t va);
+uint32_t pe_pdata_size(const PeImage *pe, uint32_t va);
+uint32_t pe_rd32(const PeImage *pe, const uint8_t *p);
+void pe_wr32(const PeImage *pe, uint8_t *p, uint32_t v);
 // The thunk that jumps to a function, or 0 when it has none.
 uint32_t pe_thunk_for(const PeImage *pe, uint32_t target);
 // The function a thunk jumps to, or 0 when va is not a thunk.

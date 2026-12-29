@@ -58,7 +58,7 @@ private:
 	friend TArchive& operator<<(TArchive& aArchive, TFXModAttribute& V);
 	TFXModMapper m_ModMapper[MAX_MOD_MAPPERS];
 public:
-	TFXModAttribute() {} // FUNCTION: SHH 0x10feae30
+	TFXModAttribute() {} // FUNCTION: SHH 0x10feae30 // FUNCTION: SHH360 0x8282b290
 	TFXModAttribute(float max) { m_fMaximum = max; }
 	TFXModAttribute(float, float);
 
@@ -89,10 +89,10 @@ struct TFXModVectorAttribute
 	TFXModAttribute x;
 	TFXModAttribute y;
 	TFXModAttribute z;
-	TFXModVectorAttribute() {} // FUNCTION: SHH 0x11013b80
+	TFXModVectorAttribute() {} // FUNCTION: SHH 0x11013b80 // FUNCTION: SHH360 0x828428c0
 	TFXModVectorAttribute(float, float, float);
 
-	~TFXModVectorAttribute() {} // FUNCTION: SHH 0x11013c00
+	~TFXModVectorAttribute() {} // FUNCTION: SHH 0x11013c00 // FUNCTION: SHH360 0x82842428
 	void Set(float, float, float);
 	void Set(const TVector&);
 	void Result(TVector& vVector);
@@ -107,10 +107,10 @@ struct TFXModRGBAttribute
 	TFXModAttribute r;
 	TFXModAttribute g;
 	TFXModAttribute b;
-	TFXModRGBAttribute() {} // FUNCTION: SHH 0x11013c10
+	TFXModRGBAttribute() {} // FUNCTION: SHH 0x11013c10 // FUNCTION: SHH360 0x82842998
 	TFXModRGBAttribute(float, float, float);
 
-	~TFXModRGBAttribute() {} // FUNCTION: SHH 0x11013c90
+	~TFXModRGBAttribute() {} // FUNCTION: SHH 0x11013c90 // FUNCTION: SHH360 0x82842430
 	void Result(TRGB& aColor);
 	void Result(TRGBA& aColor);
 	void Serialize(TArchive& aArchive);
@@ -122,7 +122,7 @@ struct TFXModTexUVAttribute
 {
 	TFXModAttribute u;
 	TFXModAttribute v;
-	TFXModTexUVAttribute() {} // FUNCTION: SHH 0x11013ca0
+	TFXModTexUVAttribute() {} // FUNCTION: SHH 0x11013ca0 // FUNCTION: SHH360 0x82842a70
 	TFXModTexUVAttribute(float fU, float fV);
 
 	~TFXModTexUVAttribute() {}

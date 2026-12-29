@@ -35,13 +35,13 @@
 
 
 
-TAIActionBase::TAIActionBase() // FUNCTION: SHH 0x10678a30
+TAIActionBase::TAIActionBase() // FUNCTION: SHH 0x10678a30 // FUNCTION: SHH360 0x82629460
 	: m_eActionType(ACTIONTYPE_INVALID), m_eActionClass(ACTIONTYPE_INVALID)
 {
 	TAIDatabaseMgr::GetInstance()->RegisterNotifyOnRefresh(this);
 }
 
-TAIActionBase::~TAIActionBase() // FUNCTION: SHH 0x10678ae0
+TAIActionBase::~TAIActionBase() // FUNCTION: SHH 0x10678ae0 // FUNCTION: SHH360 0x8262a2c0
 {
 	TAIDatabaseMgr::GetInstance()->UnRegisterNotifyOnRefresh(this);
 
@@ -57,7 +57,7 @@ TAIActionBase::~TAIActionBase() // FUNCTION: SHH 0x10678ae0
 
 
 
-void TAIActionBase::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10678bb0
+void TAIActionBase::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10678bb0 // FUNCTION: SHH360 0x826294d0
 {
 	m_pActionRecord = pActionRecord;
 	if (m_pActionRecord)
@@ -75,7 +75,7 @@ void TAIActionBase::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: S
 
 
 
-void TAIActionBase::SetPlanWSPreconditions(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x10678c00
+void TAIActionBase::SetPlanWSPreconditions(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x10678c00 // FUNCTION: SHH360 0x826294f0
 {
 	TAIWorldStateProperty* pPrecondition;
 	TAIWorldStateProperty* pProp;
@@ -129,7 +129,7 @@ void TAIActionBase::SetPlanWSPreconditions(TAI* pAI, TAIWorldState& worldStateGo
 
 
 
-bool TAIActionBase::ValidateWSPreconditions(TAI* pAI, TAIWorldState& worldStateCur, TAIWorldState& worldStateGoal, EAIWorldStatePropKey* pFailedWSK) // FUNCTION: SHH 0x10678d00
+bool TAIActionBase::ValidateWSPreconditions(TAI* pAI, TAIWorldState& worldStateCur, TAIWorldState& worldStateGoal, EAIWorldStatePropKey* pFailedWSK) // FUNCTION: SHH 0x10678d00 // FUNCTION: SHH360 0x826295c8
 {
 	TAIWorldStateProperty* pPrecondition;
 	TAIWorldStateProperty* pPropA;
@@ -209,7 +209,7 @@ bool TAIActionBase::ValidateWSPreconditions(TAI* pAI, TAIWorldState& worldStateC
 
 
 
-bool TAIActionBase::ValidateWSEffects(TAI* pAI, TAIWorldState& worldStateCur, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x10678e60
+bool TAIActionBase::ValidateWSEffects(TAI* pAI, TAIWorldState& worldStateCur, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x10678e60 // FUNCTION: SHH360 0x82629710
 {
 	TAIWorldStateProperty* pEffect;
 	TAIWorldStateProperty* pPropA;
@@ -285,7 +285,7 @@ bool TAIActionBase::ValidateWSEffects(TAI* pAI, TAIWorldState& worldStateCur, TA
 
 
 
-bool TAIActionBase::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10678fc0
+bool TAIActionBase::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10678fc0 // FUNCTION: SHH360 0x82629860
 {
 	if (!pAI)
 		return false;
@@ -311,7 +311,7 @@ bool TAIActionBase::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldS
 
 
 
-bool TAIActionBase::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10679030
+bool TAIActionBase::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10679030 // FUNCTION: SHH360 0x826298c8
 {
 	if (!pAI)
 		return false;
@@ -342,7 +342,7 @@ bool TAIActionBase::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10679030
 
 
 
-bool TAIActionBase::CanSolvePlanWS(TAI* pAI, TAIWorldState& worldStateCur, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x10679050
+bool TAIActionBase::CanSolvePlanWS(TAI* pAI, TAIWorldState& worldStateCur, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x10679050 // STUB: SHH360 0x826298d8
 {
 	TAIWorldStateProperty* pEffect;
 	TAIWorldStateProperty* pPropCur;
@@ -391,7 +391,7 @@ bool TAIActionBase::CanSolvePlanWS(TAI* pAI, TAIWorldState& worldStateCur, TAIWo
 
 
 
-void TAIActionBase::SolvePlanWSVariable(TAI* pAI, TAIWorldState& worldStateCur, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x10679120
+void TAIActionBase::SolvePlanWSVariable(TAI* pAI, TAIWorldState& worldStateCur, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x10679120 // FUNCTION: SHH360 0x826299b0
 {
 	TAIWorldStateProperty* pEffect;
 	TAIWorldStateProperty* pProp;
@@ -444,7 +444,7 @@ void TAIActionBase::SolvePlanWSVariable(TAI* pAI, TAIWorldState& worldStateCur, 
 
 
 
-void TAIActionBase::ApplyWSEffect(TAI* pAI, TAIWorldState* pWorldStateCur, TAIWorldState* pWorldStateGoal) // FUNCTION: SHH 0x10679270
+void TAIActionBase::ApplyWSEffect(TAI* pAI, TAIWorldState* pWorldStateCur, TAIWorldState* pWorldStateGoal) // FUNCTION: SHH 0x10679270 // FUNCTION: SHH360 0x82629ac0
 {
 	if (!pWorldStateCur || !pWorldStateGoal)
 	{
@@ -500,7 +500,7 @@ void TAIActionBase::ApplyWSEffect(TAI* pAI, TAIWorldState* pWorldStateCur, TAIWo
 
 
 
-bool TAIActionBase::IsActionInterruptible(TAI* pAI) // FUNCTION: SHH 0x10679370
+bool TAIActionBase::IsActionInterruptible(TAI* pAI) // FUNCTION: SHH 0x10679370 // FUNCTION: SHH360 0x82629b90
 {
 	return m_pActionRecord->bInterruptible;
 }
@@ -513,7 +513,7 @@ bool TAIActionBase::IsActionInterruptible(TAI* pAI) // FUNCTION: SHH 0x10679370
 
 
 
-bool TAIActionBase::StateFailed(TAI* pAI, EAIState eState) // FUNCTION: SHH 0x10679390
+bool TAIActionBase::StateFailed(TAI* pAI, EAIState eState) // FUNCTION: SHH 0x10679390 // FUNCTION: SHH360 0x82629ba0
 {
 	TAIStateBase* pState = pAI->GetActiveState(eState);
 	if (!pState || pState->GetStatus() == STATESTATUS_Failed)
@@ -532,7 +532,7 @@ bool TAIActionBase::StateFailed(TAI* pAI, EAIState eState) // FUNCTION: SHH 0x10
 
 
 
-bool TAIActionBase::StateComplete(TAI* pAI, EAIState eState) // FUNCTION: SHH 0x106793d0
+bool TAIActionBase::StateComplete(TAI* pAI, EAIState eState) // FUNCTION: SHH 0x106793d0 // FUNCTION: SHH360 0x82629be8
 {
 	TAIStateBase* pState = pAI->GetActiveState(eState);
 	if (!pState || pState->GetStatus() == STATESTATUS_Complete)
@@ -551,7 +551,7 @@ bool TAIActionBase::StateComplete(TAI* pAI, EAIState eState) // FUNCTION: SHH 0x
 
 
 
-void TAIActionBase::ActivateAction(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x10679410
+void TAIActionBase::ActivateAction(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x10679410 // FUNCTION: SHH360 0x82629c30
 {
 	ASSERTMSG(pAI, "TAIActionBase::ActivateAction(): Invalid AI pointer.");
 
@@ -597,7 +597,7 @@ void TAIActionBase::ActivateAction(TAI* pAI, TAIWorldState& worldStateGoal) // F
 
 
 
-void TAIActionBase::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10679660
+void TAIActionBase::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10679660 // FUNCTION: SHH360 0x82629db8
 {
 	bool bInterrupted = false;
 	TAIStateBase* pStateSeq = pAI->GetActiveState(STATE_Sequence);
@@ -655,7 +655,7 @@ void TAIActionBase::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10679660
 
 
 
-float TAIActionBase::GetActionCost() // FUNCTION: SHH 0x106797a0
+float TAIActionBase::GetActionCost() // FUNCTION: SHH 0x106797a0 // FUNCTION: SHH360 0x82629eb0
 {
 	return m_pActionRecord->fActionCost;
 }
@@ -668,7 +668,7 @@ float TAIActionBase::GetActionCost() // FUNCTION: SHH 0x106797a0
 
 
 
-float TAIActionBase::GetActionPrecedence() // FUNCTION: SHH 0x106797c0
+float TAIActionBase::GetActionPrecedence() // FUNCTION: SHH 0x106797c0 // FUNCTION: SHH360 0x82629ec0
 {
 	return m_pActionRecord->fActionPrecedence;
 }
@@ -681,7 +681,7 @@ float TAIActionBase::GetActionPrecedence() // FUNCTION: SHH 0x106797c0
 
 
 
-float TAIActionBase::GetActionProbability(TAI* pAI) // FUNCTION: SHH 0x106797e0
+float TAIActionBase::GetActionProbability(TAI* pAI) // FUNCTION: SHH 0x106797e0 // FUNCTION: SHH360 0x82629ed0
 {
 	return m_pActionRecord->fActionProbability;
 }
@@ -694,7 +694,7 @@ float TAIActionBase::GetActionProbability(TAI* pAI) // FUNCTION: SHH 0x106797e0
 
 
 
-void TAIActionBase::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x10679800
+void TAIActionBase::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x10679800 // FUNCTION: SHH360 0x8262a3a8
 {
 	TString debugMsg;
 	debugMsg.Set("%s: %.2fs", TAITools::ActionNameFromEnum(m_eActionType), TAITools::GetElapsedTime() - pAI->GetBrain()->Get_LastActionChangeTime());
@@ -721,7 +721,7 @@ void TAIActionBase::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUN
 
 
 
-float TAIActionBase::GetUpdateRate() // FUNCTION: SHH 0x106798a0
+float TAIActionBase::GetUpdateRate() // FUNCTION: SHH 0x106798a0 // FUNCTION: SHH360 0x82629ee0
 {
 	if (m_pActionRecord)
 	{
@@ -745,7 +745,7 @@ float TAIActionBase::GetUpdateRate() // FUNCTION: SHH 0x106798a0
 
 
 
-bool TAIActionBase::UpdateAction(TAI* pAI, float fElapsed) // FUNCTION: SHH 0x106798d0
+bool TAIActionBase::UpdateAction(TAI* pAI, float fElapsed) // FUNCTION: SHH 0x106798d0 // FUNCTION: SHH360 0x82629f00
 {
 	pAI->GetBrain()->Set_LastActionUpdateTime(TAITools::GetElapsedTime());
 	return true;
@@ -759,7 +759,7 @@ bool TAIActionBase::UpdateAction(TAI* pAI, float fElapsed) // FUNCTION: SHH 0x10
 
 
 
-void TAIActionBase::UpdateScript(TAI* pAI, float fElapsed) // FUNCTION: SHH 0x10679900
+void TAIActionBase::UpdateScript(TAI* pAI, float fElapsed) // FUNCTION: SHH 0x10679900 // FUNCTION: SHH360 0x82629f38
 {
 	pAI->ClearControls();
 	float fElapsedInAction = TAITools::GetElapsedTime() - pAI->GetBrain()->Get_LastActionChangeTime();
@@ -778,7 +778,7 @@ void TAIActionBase::UpdateScript(TAI* pAI, float fElapsed) // FUNCTION: SHH 0x10
 
 
 
-bool TAIActionBase::HintIsValid(TAI* pAI, IAIHint* pHint, unsigned int coverFlags, EAITacticsStrictnessLevel eStrictness) // FUNCTION: SHH 0x10679970
+bool TAIActionBase::HintIsValid(TAI* pAI, IAIHint* pHint, unsigned int coverFlags, EAITacticsStrictnessLevel eStrictness) // FUNCTION: SHH 0x10679970 // FUNCTION: SHH360 0x82629fb8
 {
 	THintUsageRequest request;
 	THintUsageResponse response;
@@ -803,7 +803,7 @@ bool TAIActionBase::HintIsValid(TAI* pAI, IAIHint* pHint, unsigned int coverFlag
 
 
 
-bool TAIActionBase::AtValidHint(TAI* pAI, unsigned int coverFlags, EAIHintType eHintType, bool bMustBeUsing, EAITacticsStrictnessLevel eStrictness) // FUNCTION: SHH 0x106799f0
+bool TAIActionBase::AtValidHint(TAI* pAI, unsigned int coverFlags, EAIHintType eHintType, bool bMustBeUsing, EAITacticsStrictnessLevel eStrictness) // FUNCTION: SHH 0x106799f0 // FUNCTION: SHH360 0x8262a038
 {
 	IAIHint* pHint = pAI->GetCurrentHint(bMustBeUsing);
 	if (!pHint || (eHintType != HINTTYPE_INVALID && !(pHint->GetHintType() & eHintType)))
@@ -833,7 +833,7 @@ bool TAIActionBase::AtValidHint(TAI* pAI, unsigned int coverFlags, EAIHintType e
 
 
 
-bool TAIActionBase::AtValidCoverHint(TAI* pAI, unsigned int coverFlags, bool bMustBeUsing, EAITacticsStrictnessLevel eStrictness) // FUNCTION: SHH 0x10679a60
+bool TAIActionBase::AtValidCoverHint(TAI* pAI, unsigned int coverFlags, bool bMustBeUsing, EAITacticsStrictnessLevel eStrictness) // FUNCTION: SHH 0x10679a60 // FUNCTION: SHH360 0x8262a0b8
 {
 	IAIHint* pHint = pAI->GetCurrentHint(bMustBeUsing);
 	if (!pHint || !pHint->IsCombatHint())
@@ -860,7 +860,7 @@ bool TAIActionBase::AtValidCoverHint(TAI* pAI, unsigned int coverFlags, bool bMu
 
 
 
-void TAIActionBase::RefreshHintFlags(TAI* pAI) // FUNCTION: SHH 0x10679ac0
+void TAIActionBase::RefreshHintFlags(TAI* pAI) // FUNCTION: SHH 0x10679ac0 // FUNCTION: SHH360 0x8262a130
 {
 	IAIHint* pHint = pAI->GetCurrentHint(false);
 	if (pHint)
@@ -887,7 +887,7 @@ void TAIActionBase::RefreshHintFlags(TAI* pAI) // FUNCTION: SHH 0x10679ac0
 
 
 
-void TAIActionBase::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10679bb0
+void TAIActionBase::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10679bb0 // FUNCTION: SHH360 0x8262a1f8
 {
 	m_pActionRecord = TAIDatabaseMgr::GetInstance()->GetActionRecord(m_eActionType);
 }
@@ -900,7 +900,7 @@ void TAIActionBase::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10679bb0
 
 
 
-bool TAIActionBase::IsAggressionValid(TAI* pAI) // FUNCTION: SHH 0x10679be0
+bool TAIActionBase::IsAggressionValid(TAI* pAI) // FUNCTION: SHH 0x10679be0 // FUNCTION: SHH360 0x8262a240
 {
 	EAIAggressionLevel eCurrentAggression = pAI->GetBrain()->Get_AggressionLevel();
 	EAIAggressionLevel eMinAggression = TAITools::GetAggressionIndex(m_pActionRecord->minAggression);
@@ -915,4 +915,4 @@ bool TAIActionBase::IsAggressionValid(TAI* pAI) // FUNCTION: SHH 0x10679be0
 	return true;
 }
 
-// FUNCTION: SHH 0x1067a110 ??_GTAIActionBase@@UAEPAXI@Z
+// FUNCTION: SHH 0x1067a110 ??_GTAIActionBase@@UAEPAXI@Z // FUNCTION: SHH360 0x8262a358

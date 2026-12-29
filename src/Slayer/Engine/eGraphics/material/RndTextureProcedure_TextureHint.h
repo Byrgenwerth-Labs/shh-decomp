@@ -54,6 +54,6 @@ private:
 
 
 
-inline unsigned int TRndTextureProcedure_TextureHint::GetOutputTextureSlotCount() { return 1; } // FUNCTION: SHH 0x1107e330
+inline unsigned int TRndTextureProcedure_TextureHint::GetOutputTextureSlotCount() { return 1; } // FUNCTION: SHH 0x1107e330 // FUNCTION: SHH360 0x82897d40
 
 #endif

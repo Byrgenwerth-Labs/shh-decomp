@@ -440,7 +440,7 @@ inline void TRndSceneLinkPairManager::RemoveLink(TRndSceneLinkPair* link)
 
 
 
-inline bool TRndScene::IsListOwnedByThisThread(unsigned int group) // FUNCTION: SHH 0x110e2af0
+inline bool TRndScene::IsListOwnedByThisThread(unsigned int group) // FUNCTION: SHH 0x110e2af0 // STUB: SHH360 0x8290bb08
 {
 	ASSERT((group<RND_SCENE_MAX_LISTS) || (group==RND_INVALID_LISTID));
 	if (group == RND_INVALID_LISTID)
@@ -452,7 +452,7 @@ inline bool TRndScene::IsListOwnedByThisThread(unsigned int group) // FUNCTION: 
 
 
 
-inline TRndSceneList* TRndScene::GetSceneList(unsigned int group) // FUNCTION: SHH 0x107d6080
+inline TRndSceneList* TRndScene::GetSceneList(unsigned int group) // FUNCTION: SHH 0x107d6080 // STUB: SHH360 0x827072d0
 {
 	ASSERT(group<RND_SCENE_MAX_LISTS);
 	TRndAgentInput& agentInput = m_agentInput[group];
@@ -491,7 +491,7 @@ inline TRndAgent* TRndScene::GetAgent(unsigned int group)
 
 
 
-inline void TRndScene::SetActive(unsigned short group, bool bIsActive) // FUNCTION: SHH 0x10197590
+inline void TRndScene::SetActive(unsigned short group, bool bIsActive) // FUNCTION: SHH 0x10197590 // STUB: SHH360 0x82298278
 {
 	ASSERT(group<RND_SCENE_MAX_LISTS);
 	m_agentInput[group].m_bPreviousEnabled = m_agentInput[group].m_bEnabled[0];

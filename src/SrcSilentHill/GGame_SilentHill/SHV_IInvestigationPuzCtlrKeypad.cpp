@@ -15,7 +15,7 @@
 #include "../../Slayer/Engine/eGraphics/Geometry/RndModel.h"
 #include "../../SrcCore/GCore/GObjects/TInstRenderData.h"
 #include "../../SrcCore/GCore/MouseCursor.h"
-INSTANCE_IMPLEMENT(IInvestigationPuzzle_Keypad, IInvestigationPuzzleController) // FUNCTION: SHH 0x10e82ef0 // FUNCTION: SHH 0x10e82f00 // FUNCTION: SHH 0x10e82f10 // FUNCTION: SHH 0x10e82f20 // FUNCTION: SHH 0x10e82f30
+INSTANCE_IMPLEMENT(IInvestigationPuzzle_Keypad, IInvestigationPuzzleController) // FUNCTION: SHH 0x10e82ef0 // FUNCTION: SHH 0x10e82f00 // FUNCTION: SHH 0x10e82f10 // FUNCTION: SHH 0x10e82f20 // FUNCTION: SHH 0x10e82f30 // FUNCTION: SHH360 0x82b66958 // FUNCTION: SHH360 0x82b66968 // FUNCTION: SHH360 0x82b66978 // FUNCTION: SHH360 0x82b66980 // STUB: SHH360 0x82b66990
 // flags: /D RND_EXTERNAL
 // GLOBAL: SHH 0x11def83c
 TArray<TString> IInvestigationPuzzle_Keypad::s_dVariableArray;
@@ -27,7 +27,7 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 
 
 
-IInvestigationPuzzle_Keypad::IInvestigationPuzzle_Keypad() // FUNCTION: SHH 0x10e82f70
+IInvestigationPuzzle_Keypad::IInvestigationPuzzle_Keypad() // FUNCTION: SHH 0x10e82f70 // STUB: SHH360 0x82b6a980
 	: m_textOffset(0.0f, 0.0f, 0.0f), m_textHeightScale(1.0f), m_textWidthScale(1.0f),
 	  m_solutionEntered(""), m_pHighlightedButton(0), m_pButton(0), m_bButtonDown(false), m_timer(0.0f),
 	  m_bSolutionTimerStarted(false), m_bInAction(false), m_bColorTextForFailure(false), m_ActionTimer(0.0f)
@@ -42,13 +42,13 @@ IInvestigationPuzzle_Keypad::IInvestigationPuzzle_Keypad() // FUNCTION: SHH 0x10
 
 
 
-IInvestigationPuzzle_Keypad::~IInvestigationPuzzle_Keypad() // FUNCTION: SHH 0x10e831c0
+IInvestigationPuzzle_Keypad::~IInvestigationPuzzle_Keypad() // FUNCTION: SHH 0x10e831c0 // FUNCTION: SHH360 0x82b669c0
 {
 	delete m_pXMLData;
 	m_pXMLData = 0;
 }
 
-bool IInvestigationPuzzle_Keypad::Init() // FUNCTION: SHH 0x10e832c0
+bool IInvestigationPuzzle_Keypad::Init() // FUNCTION: SHH 0x10e832c0 // STUB: SHH360 0x82b67548
 {
 	if (!IInvestigationPuzzleController::Init())
 		return false;
@@ -77,7 +77,7 @@ bool IInvestigationPuzzle_Keypad::Init() // FUNCTION: SHH 0x10e832c0
 	}
 	return true;
 }
-void IInvestigationPuzzle_Keypad::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e83660
+void IInvestigationPuzzle_Keypad::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e83660 // STUB: SHH360 0x82b69900
 {
 	if (m_bSolutionTimerStarted)
 	{
@@ -197,7 +197,7 @@ void IInvestigationPuzzle_Keypad::Tick(const TGTickParams& params) // FUNCTION: 
 
 
 
-void IInvestigationPuzzle_Keypad::Prop_Serialize() // FUNCTION: SHH 0x10e841f0
+void IInvestigationPuzzle_Keypad::Prop_Serialize() // FUNCTION: SHH 0x10e841f0 // FUNCTION: SHH360 0x82b66a80
 {
 	TScriptDef* pScriptDef = GetClassScriptDef();
 	IInvestigationPuzzleController::Prop_Serialize();
@@ -224,7 +224,7 @@ void IInvestigationPuzzle_Keypad::Prop_Serialize() // FUNCTION: SHH 0x10e841f0
 
 
 
-bool IInvestigationPuzzle_Keypad::TestForSolution() // FUNCTION: SHH 0x10e843d0
+bool IInvestigationPuzzle_Keypad::TestForSolution() // FUNCTION: SHH 0x10e843d0 // FUNCTION: SHH360 0x82b66c50
 {
 	return m_bSolved;
 }
@@ -257,14 +257,14 @@ bool IInvestigationPuzzle_Keypad::TestForSolution() // FUNCTION: SHH 0x10e843d0
 
 
 
-void IInvestigationPuzzle_Keypad::Start() // FUNCTION: SHH 0x10e844c0
+void IInvestigationPuzzle_Keypad::Start() // FUNCTION: SHH 0x10e844c0 // FUNCTION: SHH360 0x82b66c58
 {
 	if (m_bSolved)
 		return;
 	Parent::Start();
 }
 
-void IInvestigationPuzzle_Keypad::InitInLevel() // FUNCTION: SHH 0x10e844f0
+void IInvestigationPuzzle_Keypad::InitInLevel() // FUNCTION: SHH 0x10e844f0 // STUB: SHH360 0x82b68880
 {
 	IInvestigationPuzzleController::InitInLevel();
 	GetPuzzleControllerData()->m_successSound.Set3DPosition(Mtx_GetWorld());
@@ -297,7 +297,7 @@ void IInvestigationPuzzle_Keypad::InitInLevel() // FUNCTION: SHH 0x10e844f0
 	m_textOffset.x -= GetTextWidth();
 }
 
-void IInvestigationPuzzle_Keypad::SetSolutionFromVariables() // FUNCTION: SHH 0x10e846e0
+void IInvestigationPuzzle_Keypad::SetSolutionFromVariables() // FUNCTION: SHH 0x10e846e0 // FUNCTION: SHH360 0x82b67898
 {
 	TVariableDefinition* pUpper = 0;
 	TVariableDefinition* pLowerVar = 0;
@@ -338,7 +338,7 @@ void IInvestigationPuzzle_Keypad::SetSolutionFromVariables() // FUNCTION: SHH 0x
 
 
 
-void IInvestigationPuzzle_Keypad::PressButton(const TXML2DGridLocation& location) // FUNCTION: SHH 0x10e84880
+void IInvestigationPuzzle_Keypad::PressButton(const TXML2DGridLocation& location) // FUNCTION: SHH 0x10e84880 // STUB: SHH360 0x82b68a48
 {
 	m_pButton = GetPuzzleControllerData()->GetButton(location);
 	ASSERT(m_pButton);
@@ -353,7 +353,7 @@ void IInvestigationPuzzle_Keypad::PressButton(const TXML2DGridLocation& location
 	m_bInAction = true;
 }
 
-void IInvestigationPuzzle_Keypad::UnpressButton() // FUNCTION: SHH 0x10e84a60
+void IInvestigationPuzzle_Keypad::UnpressButton() // FUNCTION: SHH 0x10e84a60 // STUB: SHH360 0x82b67bf0
 {
 	ASSERT(m_pButton);
 	if (m_pButton->m_buttonValue >= 0)
@@ -636,12 +636,12 @@ void IInvestigationPuzzle_Keypad::UnpressButton() // FUNCTION: SHH 0x10e84a60
 
 
 
-float IInvestigationPuzzle_Keypad::GetTextHeight() // FUNCTION: SHH 0x10e85e40
+float IInvestigationPuzzle_Keypad::GetTextHeight() // FUNCTION: SHH 0x10e85e40 // FUNCTION: SHH360 0x82b66d00
 {
 	return TGO::GetFontManager()->GetStringHeight(TIDString(GetPuzzleControllerData()->m_fontName)) * m_textHeightScale;
 }
 
-float IInvestigationPuzzle_Keypad::GetTextWidth() // FUNCTION: SHH 0x10e85ee0
+float IInvestigationPuzzle_Keypad::GetTextWidth() // FUNCTION: SHH 0x10e85ee0 // FUNCTION: SHH360 0x82b66d80
 {
 	TString TempSolution("888888");
 	int charCount = TempSolution.Length() + 1;
@@ -652,17 +652,17 @@ float IInvestigationPuzzle_Keypad::GetTextWidth() // FUNCTION: SHH 0x10e85ee0
 	return fWidth;
 }
 
-void IInvestigationPuzzle_Keypad::Ghost() // FUNCTION: SHH 0x10e86010
+void IInvestigationPuzzle_Keypad::Ghost() // FUNCTION: SHH 0x10e86010 // FUNCTION: SHH360 0x82b69ef8
 {
 	GhostButtons(true);
 }
 
-void IInvestigationPuzzle_Keypad::UnGhost() // FUNCTION: SHH 0x10e86030
+void IInvestigationPuzzle_Keypad::UnGhost() // FUNCTION: SHH 0x10e86030 // FUNCTION: SHH360 0x82b69f00
 {
 	GhostButtons(false);
 }
 
-void IInvestigationPuzzle_Keypad::GhostButtons(bool bHidden) // FUNCTION: SHH 0x10e86050
+void IInvestigationPuzzle_Keypad::GhostButtons(bool bHidden) // FUNCTION: SHH 0x10e86050 // STUB: SHH360 0x82b68df8
 {
 	TXMLFocusPointGrid& focusPointGrid = GetPuzzleControllerData()->GetFocusPointGrid();
 	const TArray<TXMLFocusPointref>& focusRefs = focusPointGrid.GetFocusPointRefs();
@@ -736,7 +736,7 @@ void IInvestigationPuzzle_Keypad::GhostButtons(bool bHidden) // FUNCTION: SHH 0x
 
 
 
-void TXMLKeypadPuzzleControllerData::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e86500
+void TXMLKeypadPuzzleControllerData::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e86500 // STUB: SHH360 0x82b6b3d0
 {
 	TXMLPuzzleControllerData::XML_Serialize(f);
 	f.XML_Attr("ButtonPressTime", m_buttonPressTime);
@@ -759,13 +759,13 @@ void TXMLKeypadPuzzleControllerData::XML_Serialize(TXMLPropertyFormatter& f) // 
 	ASSERTMSG(m_buttons.Length() == 11, TString("Keypad puzzle has %d buttons should be 11", m_buttons.Length()));
 }
 
-void TXMLKeypadPuzzleControllerData::Clear() // FUNCTION: SHH 0x10e86770
+void TXMLKeypadPuzzleControllerData::Clear() // FUNCTION: SHH 0x10e86770 // FUNCTION: SHH360 0x82b6a1f0
 {
 	TXMLPuzzleControllerData::Clear();
 	m_buttons.Clear();
 }
 
-bool TXMLKeypadPuzzleControllerData::Init() // FUNCTION: SHH 0x10e867a0
+bool TXMLKeypadPuzzleControllerData::Init() // FUNCTION: SHH 0x10e867a0 // FUNCTION: SHH360 0x82b680c0
 {
 	if (TGO::RunningEngine())
 	{
@@ -779,7 +779,7 @@ bool TXMLKeypadPuzzleControllerData::Init() // FUNCTION: SHH 0x10e867a0
 	return true;
 }
 
-void TXMLKeypadPuzzleControllerData::PreCacheDataFromXML() // FUNCTION: SHH 0x10e86a10
+void TXMLKeypadPuzzleControllerData::PreCacheDataFromXML() // FUNCTION: SHH 0x10e86a10 // FUNCTION: SHH360 0x82b682b8
 {
 	if (TGO::RunningEngine())
 	{
@@ -844,7 +844,7 @@ void TXMLKeypadPuzzleControllerData::PreCacheDataFromXML() // FUNCTION: SHH 0x10
 
 
 
-bool TXMLKeypadPuzzleControllerData::ValidatePuzzleData() // FUNCTION: SHH 0x10e87300
+bool TXMLKeypadPuzzleControllerData::ValidatePuzzleData() // FUNCTION: SHH 0x10e87300 // FUNCTION: SHH360 0x82b68460
 {
 	for (int i = m_buttons.Length() - 1; i >= 0; --i)
 	{
@@ -897,7 +897,7 @@ bool TXMLKeypadPuzzleControllerData::ValidatePuzzleData() // FUNCTION: SHH 0x10e
 
 
 
-TXMLKeypadButton* TXMLKeypadPuzzleControllerData::GetButton(const TXML2DGridLocation& location) // FUNCTION: SHH 0x10e87a40
+TXMLKeypadButton* TXMLKeypadPuzzleControllerData::GetButton(const TXML2DGridLocation& location) // FUNCTION: SHH 0x10e87a40 // FUNCTION: SHH360 0x82b68560
 {
 	for (int i = m_buttons.Length() - 1; i >= 0; --i)
 	{
@@ -915,7 +915,7 @@ TXMLKeypadButton* TXMLKeypadPuzzleControllerData::GetButton(const TXML2DGridLoca
 
 
 
-void TXMLKeypadButton::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e87ae0
+void TXMLKeypadButton::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e87ae0 // FUNCTION: SHH360 0x82b6a4f8
 {
 	f.XML_Attr("MeshName", m_meshName);
 	f.XML_Attr("ButtonValue", m_buttonValue);
@@ -923,76 +923,76 @@ void TXMLKeypadButton::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 
 	f.XML_Element("puzzles:Location", m_location, 0, "id");
 }
 
-void TXMLKeypadButton::PreCacheDataFromXML() // FUNCTION: SHH 0x10e87ca0 // Open. Original-path relocation verification is pending.
+void TXMLKeypadButton::PreCacheDataFromXML() // FUNCTION: SHH 0x10e87ca0 // Open. Original-path relocation verification is pending. // FUNCTION: SHH360 0x82b66f48
 {
 	TFileName file(m_meshName, LOWERCASE);
 	IStandard->base.pIF->pRes->PreCache(file, RESOURCETYPE_MODEL, 0);
 }
 
-// FUNCTION: SHH 0x10e89b60 ??0?$TArray@UTXMLKeypadButton@@@@QAE@XZ
+// FUNCTION: SHH 0x10e89b60 ??0?$TArray@UTXMLKeypadButton@@@@QAE@XZ // FUNCTION: SHH360 0x82b67160
 template TArray<TXMLKeypadButton>::TArray();
-// FUNCTION: SHH 0x10e89be0 ??1?$TArray@UTXMLKeypadButton@@@@UAE@XZ // Open. The inline keypad-button destructor body is needed for the retail template expansion.
+// FUNCTION: SHH 0x10e89be0 ??1?$TArray@UTXMLKeypadButton@@@@UAE@XZ // Open. The inline keypad-button destructor body is needed for the retail template expansion. // FUNCTION: SHH360 0x82b69f08
 template TArray<TXMLKeypadButton>::~TArray();
-// FUNCTION: SHH 0x10e89ce0 ?Clear@?$TArray@UTXMLKeypadButton@@@@QAEXXZ // Open. The inline keypad-button destructor body is needed for the retail template expansion.
+// FUNCTION: SHH 0x10e89ce0 ?Clear@?$TArray@UTXMLKeypadButton@@@@QAEXXZ // Open. The inline keypad-button destructor body is needed for the retail template expansion. // FUNCTION: SHH360 0x82b69fa8
 template void TArray<TXMLKeypadButton>::Clear();
-// FUNCTION: SHH 0x10e89d70 ?OnHeapSwitch@?$TArray@UTXMLKeypadButton@@@@UAEXXZ
+// FUNCTION: SHH 0x10e89d70 ?OnHeapSwitch@?$TArray@UTXMLKeypadButton@@@@UAEXXZ // FUNCTION: SHH360 0x82b671b8
 template void TArray<TXMLKeypadButton>::OnHeapSwitch();
-// FUNCTION: SHH 0x10e89db0 ?OnHeapReset@?$TArray@UTXMLKeypadButton@@@@UAEXXZ // Open. The inline keypad-button destructor body is needed for the retail template expansion.
+// FUNCTION: SHH 0x10e89db0 ?OnHeapReset@?$TArray@UTXMLKeypadButton@@@@UAEXXZ // Open. The inline keypad-button destructor body is needed for the retail template expansion. // FUNCTION: SHH360 0x82b6a030
 template void TArray<TXMLKeypadButton>::OnHeapReset();
-// FUNCTION: SHH 0x10e8a210 ?At@?$TArray@UTXMLKeypadButton@@@@QAEAAUTXMLKeypadButton@@H@Z
+// FUNCTION: SHH 0x10e8a210 ?At@?$TArray@UTXMLKeypadButton@@@@QAEAAUTXMLKeypadButton@@H@Z // FUNCTION: SHH360 0x82b67200
 template TXMLKeypadButton& TArray<TXMLKeypadButton>::At(int);
-// FUNCTION: SHH 0x10e8a310 ??$Destroy@PAUTXMLKeypadButton@@@opt@@YAXPAUTXMLKeypadButton@@0@Z // Open. The keypad record cleanup or mesh-spec copy expansion differs from retail.
+// FUNCTION: SHH 0x10e8a310 ??$Destroy@PAUTXMLKeypadButton@@@opt@@YAXPAUTXMLKeypadButton@@0@Z // Open. The keypad record cleanup or mesh-spec copy expansion differs from retail. // FUNCTION: SHH360 0x82b69758
 template void opt::Destroy<TXMLKeypadButton*>(TXMLKeypadButton*, TXMLKeypadButton*);
-// FUNCTION: SHH 0x10e8a460 ??$XML_ElementList@UTXMLKeypadButton@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLKeypadButton@@@@H@Z // Open. Retail and the reconstruction take different XML formatter inline paths or reserve different frame space.
+// FUNCTION: SHH 0x10e8a460 ??$XML_ElementList@UTXMLKeypadButton@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLKeypadButton@@@@H@Z // Open. Retail and the reconstruction take different XML formatter inline paths or reserve different frame space. // FUNCTION: SHH360 0x82b6b0e0
 template void TXMLPropertyTextStreamReader::XML_ElementList<TXMLKeypadButton>(TXMLPropertyFormatter&, char const*, TArray<TXMLKeypadButton>&, int);
-// FUNCTION: SHH 0x10e8a700 ??$XML_ElementList@UTXMLKeypadButton@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLKeypadButton@@@@H@Z // Open. Retail and the reconstruction take different XML formatter inline paths or reserve different frame space.
+// FUNCTION: SHH 0x10e8a700 ??$XML_ElementList@UTXMLKeypadButton@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLKeypadButton@@@@H@Z // Open. Retail and the reconstruction take different XML formatter inline paths or reserve different frame space. // FUNCTION: SHH360 0x82b6abc0
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TXMLKeypadButton>(TXMLPropertyFormatter&, char const*, TArray<TXMLKeypadButton>&, int);
-// FUNCTION: SHH 0x10e8a860 ??$XML_ElementList@UTXMLKeypadButton@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLKeypadButton@@@@H@Z
+// FUNCTION: SHH 0x10e8a860 ??$XML_ElementList@UTXMLKeypadButton@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLKeypadButton@@@@H@Z // STUB: SHH360 0x82b6ad78
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TXMLKeypadButton>(TXMLPropertyFormatter&, char const*, TArray<TXMLKeypadButton>&, int);
-// FUNCTION: SHH 0x10e8aa30 ?SetLength@?$TArray@UTXMLKeypadButton@@@@QAEXHABUTXMLKeypadButton@@@Z
+// FUNCTION: SHH 0x10e8aa30 ?SetLength@?$TArray@UTXMLKeypadButton@@@@QAEXHABUTXMLKeypadButton@@@Z // FUNCTION: SHH360 0x82b6a588
 template void TArray<TXMLKeypadButton>::SetLength(int, TXMLKeypadButton const&);
-// FUNCTION: SHH 0x10e8ac80 ?Add@?$TArray@UTXMLKeypadButton@@@@QAEHABUTXMLKeypadButton@@@Z
+// FUNCTION: SHH 0x10e8ac80 ?Add@?$TArray@UTXMLKeypadButton@@@@QAEHABUTXMLKeypadButton@@@Z // FUNCTION: SHH360 0x82b6a650
 template int TArray<TXMLKeypadButton>::Add(TXMLKeypadButton const&);
-// FUNCTION: SHH 0x10e8aef0 ?Erase@?$TArray@UTXMLKeypadButton@@@@QAEXPAUTXMLKeypadButton@@0@Z // Open. The keypad record cleanup or mesh-spec copy expansion differs from retail.
+// FUNCTION: SHH 0x10e8aef0 ?Erase@?$TArray@UTXMLKeypadButton@@@@QAEXPAUTXMLKeypadButton@@0@Z // Open. The keypad record cleanup or mesh-spec copy expansion differs from retail. // FUNCTION: SHH360 0x82b69818
 template void TArray<TXMLKeypadButton>::Erase(TXMLKeypadButton*, TXMLKeypadButton*);
-// FUNCTION: SHH 0x10e8aff0 ?SetAllocLength@?$TArray@UTXMLKeypadButton@@@@QAEXH@Z // Open. The keypad record cleanup or mesh-spec copy expansion differs from retail.
+// FUNCTION: SHH 0x10e8aff0 ?SetAllocLength@?$TArray@UTXMLKeypadButton@@@@QAEXH@Z // Open. The keypad record cleanup or mesh-spec copy expansion differs from retail. // FUNCTION: SHH360 0x82b6a2a8
 template void TArray<TXMLKeypadButton>::SetAllocLength(int);
-// FUNCTION: SHH 0x10e8b170 ?Expand@?$TArray@UTXMLKeypadButton@@@@AAEXH@Z
+// FUNCTION: SHH 0x10e8b170 ?Expand@?$TArray@UTXMLKeypadButton@@@@AAEXH@Z // STUB: SHH360 0x82b6a3c0
 template void TArray<TXMLKeypadButton>::Expand(int);
-// FUNCTION: SHH 0x10e8b2f0 ?Allocate@?$TArray@UTXMLKeypadButton@@@@CAPAUTXMLKeypadButton@@H@Z
+// FUNCTION: SHH 0x10e8b2f0 ?Allocate@?$TArray@UTXMLKeypadButton@@@@CAPAUTXMLKeypadButton@@H@Z // FUNCTION: SHH360 0x82b672a8
 template TXMLKeypadButton* TArray<TXMLKeypadButton>::Allocate(int);
-// FUNCTION: SHH 0x10e8b340 ?MoveToNewBuffer@?$TArray@UTXMLKeypadButton@@@@AAEXXZ
+// FUNCTION: SHH 0x10e8b340 ?MoveToNewBuffer@?$TArray@UTXMLKeypadButton@@@@AAEXXZ // FUNCTION: SHH360 0x82b6a468
 template void TArray<TXMLKeypadButton>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10e8a1d0 ??_G?$TArray@UTXMLKeypadButton@@@@UAEPAXI@Z // Open. The keypad record cleanup or mesh-spec copy expansion differs from retail.
+// FUNCTION: SHH 0x10e8a1d0 ??_G?$TArray@UTXMLKeypadButton@@@@UAEPAXI@Z // Open. The keypad record cleanup or mesh-spec copy expansion differs from retail. // FUNCTION: SHH360 0x82b6a0c0
 
-// FUNCTION: SHH 0x10e8a370 ??1TXMLKeypadButton@@QAE@XZ // Open. The owning mesh pointer requires the full TGMMesh declaration for virtual deletion.
-// FUNCTION: SHH 0x10e8a630 ??0TXMLKeypadButton@@QAE@XZ
-// FUNCTION: SHH 0x10e8ab80 ??0TXMLKeypadButton@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x10e8b210 ??4TXMLKeypadButton@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10e8a370 ??1TXMLKeypadButton@@QAE@XZ // Open. The owning mesh pointer requires the full TGMMesh declaration for virtual deletion. // FUNCTION: SHH360 0x82b67358
+// FUNCTION: SHH 0x10e8a630 ??0TXMLKeypadButton@@QAE@XZ // FUNCTION: SHH360 0x82b672d0
+// FUNCTION: SHH 0x10e8ab80 ??0TXMLKeypadButton@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82b69788
+// FUNCTION: SHH 0x10e8b210 ??4TXMLKeypadButton@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82b687d0
 
-// FUNCTION: SHH 0x10e89370 ??0TXMLKeypadPuzzleControllerData@@QAE@XZ // Requires a construction site in the script object.
-// FUNCTION: SHH 0x10e89610 ??_ETXMLKeypadPuzzleControllerData@@UAEPAXI@Z // Open. The keypad record cleanup or mesh-spec copy expansion differs from retail.
-// FUNCTION: SHH 0x10e89650 ??1TXMLKeypadPuzzleControllerData@@UAE@XZ // Open. The keypad record cleanup or mesh-spec copy expansion differs from retail.
+// FUNCTION: SHH 0x10e89370 ??0TXMLKeypadPuzzleControllerData@@QAE@XZ // Requires a construction site in the script object. // FUNCTION: SHH360 0x82b6a738
+// FUNCTION: SHH 0x10e89610 ??_ETXMLKeypadPuzzleControllerData@@UAEPAXI@Z // Open. The keypad record cleanup or mesh-spec copy expansion differs from retail. // FUNCTION: SHH360 0x82b6a930
+// FUNCTION: SHH 0x10e89650 ??1TXMLKeypadPuzzleControllerData@@UAE@XZ // Open. The keypad record cleanup or mesh-spec copy expansion differs from retail. // FUNCTION: SHH360 0x82b6a870
 
-// FUNCTION: SHH 0x10e89920 ??_EIInvestigationPuzzle_Keypad@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e8b560 ?CreateInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_Keypad@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10e8b6e0 ?GetTypeInfo@?$TScriptDefTemplate@UIInvestigationPuzzle_Keypad@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e8b710 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_Keypad@@@@MAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10e8b8b0 ??_G?$TScriptDefTemplate@UIInvestigationPuzzle_Keypad@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e89920 ??_EIInvestigationPuzzle_Keypad@@UAEPAXI@Z // FUNCTION: SHH360 0x82b674f8
+// FUNCTION: SHH 0x10e8b560 ?CreateInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_Keypad@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b67038
+// FUNCTION: SHH 0x10e8b6e0 ?GetTypeInfo@?$TScriptDefTemplate@UIInvestigationPuzzle_Keypad@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b679d0
+// FUNCTION: SHH 0x10e8b710 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_Keypad@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b6aac8
+// FUNCTION: SHH 0x10e8b8b0 ??_G?$TScriptDefTemplate@UIInvestigationPuzzle_Keypad@@@@UAEPAXI@Z // STUB: SHH360 0x82b67110
 
 
-// FUNCTION: SHH 0x10e89fd0 ??$XML_ElementList@UTXMLKeypadButton@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTXMLKeypadButton@@@@H@Z
-// FUNCTION: SHH 0x10e8b3c0 ??$UninitializedCopy@PAUTXMLKeypadButton@@PAU1@@opt@@YAXPAUTXMLKeypadButton@@00@Z
-// FUNCTION: SHH 0x10e8b490 ??$MoveOpt@PAUTXMLKeypadButton@@PAU1@@detail@opt@@YAXPAUTXMLKeypadButton@@00U?$IsPODTag@$0A@@01@@Z // Open. The keypad record cleanup or mesh-spec copy expansion differs from retail.
+// FUNCTION: SHH 0x10e89fd0 ??$XML_ElementList@UTXMLKeypadButton@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTXMLKeypadButton@@@@H@Z // STUB: SHH360 0x82b6b330
+// FUNCTION: SHH 0x10e8b3c0 ??$UninitializedCopy@PAUTXMLKeypadButton@@PAU1@@opt@@YAXPAUTXMLKeypadButton@@00@Z // FUNCTION: SHH360 0x82b6a228
+// FUNCTION: SHH 0x10e8b490 ??$MoveOpt@PAUTXMLKeypadButton@@PAU1@@detail@opt@@YAXPAUTXMLKeypadButton@@00U?$IsPODTag@$0A@@01@@Z // Open. The keypad record cleanup or mesh-spec copy expansion differs from retail. // FUNCTION: SHH360 0x82b6a160
 
-// FUNCTION: SHH 0x10e89e80 ??$rtti_cast@UTPuzzleWireSwapActionMessage@@@@YAPAUTPuzzleWireSwapActionMessage@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10e89e80 ??$rtti_cast@UTPuzzleWireSwapActionMessage@@@@YAPAUTPuzzleWireSwapActionMessage@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82b67a10
 template TPuzzleWireSwapActionMessage* rtti_cast<TPuzzleWireSwapActionMessage>(TRTTI*);
-// FUNCTION: SHH 0x10e89ef0 ??$rtti_cast@UTPuzzleWireSwapActionDelayOverMessage@@@@YAPAUTPuzzleWireSwapActionDelayOverMessage@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10e89ef0 ??$rtti_cast@UTPuzzleWireSwapActionDelayOverMessage@@@@YAPAUTPuzzleWireSwapActionDelayOverMessage@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82b67a80
 template TPuzzleWireSwapActionDelayOverMessage* rtti_cast<TPuzzleWireSwapActionDelayOverMessage>(TRTTI*);
-// FUNCTION: SHH 0x10e89f60 ??$rtti_cast@UTPuzzleWireSwapHighlightMessage@@@@YAPAUTPuzzleWireSwapHighlightMessage@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10e89f60 ??$rtti_cast@UTPuzzleWireSwapHighlightMessage@@@@YAPAUTPuzzleWireSwapHighlightMessage@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82b67af0
 template TPuzzleWireSwapHighlightMessage* rtti_cast<TPuzzleWireSwapHighlightMessage>(TRTTI*);
 
-void IInvestigationPuzzle_Keypad::PuzzleStateMachineMessage(TPuzzleStateMachineMessage* pMessage) // FUNCTION: SHH 0x10e843f0
+void IInvestigationPuzzle_Keypad::PuzzleStateMachineMessage(TPuzzleStateMachineMessage* pMessage) // FUNCTION: SHH 0x10e843f0 // FUNCTION: SHH360 0x82b69e38
 {
 	if (m_bSolved)
 		return;
@@ -1010,7 +1010,7 @@ void IInvestigationPuzzle_Keypad::PuzzleStateMachineMessage(TPuzzleStateMachineM
 		m_pHighlightedButton = GetPuzzleControllerData()->GetButton(pHighlight->m_location);
 }
 
-bool IInvestigationPuzzle_Keypad::IsThisInputConsumed(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e859f0
+bool IInvestigationPuzzle_Keypad::IsThisInputConsumed(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e859f0 // STUB: SHH360 0x82b66c70
 {
 	if (m_bSolved)
 	{
@@ -1037,7 +1037,7 @@ bool IInvestigationPuzzle_Keypad::IsThisInputConsumed(TInvestigationInputEnum in
 	return false;
 }
 
-bool IInvestigationPuzzle_Keypad::DoesThisInputCauseAction(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e85a40
+bool IInvestigationPuzzle_Keypad::DoesThisInputCauseAction(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e85a40 // FUNCTION: SHH360 0x82b66c98
 {
 	if (m_bSolved)
 		return false;
@@ -1061,7 +1061,7 @@ bool IInvestigationPuzzle_Keypad::DoesThisInputCauseAction(TInvestigationInputEn
 	return false;
 }
 
-bool IInvestigationPuzzle_Keypad::ActionTick(float elapsed) // FUNCTION: SHH 0x10e85df0
+bool IInvestigationPuzzle_Keypad::ActionTick(float elapsed) // FUNCTION: SHH 0x10e85df0 // FUNCTION: SHH360 0x82b66cd0
 {
 	if (m_ActionTimer > 0.0)
 	{
@@ -1071,7 +1071,7 @@ bool IInvestigationPuzzle_Keypad::ActionTick(float elapsed) // FUNCTION: SHH 0x1
 	return false;
 }
 
-void TXMLKeypadButton::Init() // FUNCTION: SHH 0x10e87b50
+void TXMLKeypadButton::Init() // FUNCTION: SHH 0x10e87b50 // FUNCTION: SHH360 0x82b66e58
 {
 	if (TGO::RunningEngine())
 	{
@@ -1080,7 +1080,7 @@ void TXMLKeypadButton::Init() // FUNCTION: SHH 0x10e87b50
 	}
 }
 
-void TXMLKeypadButton::CreateXMLAssets() // FUNCTION: SHH 0x10e87d10
+void TXMLKeypadButton::CreateXMLAssets() // FUNCTION: SHH 0x10e87d10 // FUNCTION: SHH360 0x82b686a0
 {
 	m_meshSpec.m_file.Set(m_meshName);
 	m_pMesh = new TGMMesh;
@@ -1088,7 +1088,7 @@ void TXMLKeypadButton::CreateXMLAssets() // FUNCTION: SHH 0x10e87d10
 	m_pMesh->m_pModel->AddToRenderList(TRndScene::GetDefaultWorldListID(), 0);
 }
 
-bool TXMLKeypadButton::ValidateData() // FUNCTION: SHH 0x10e87de0
+bool TXMLKeypadButton::ValidateData() // FUNCTION: SHH 0x10e87de0 // FUNCTION: SHH360 0x82b66fa8
 {
 	if (!m_location.ValidateData(3, 4))
 		return false;
@@ -1124,7 +1124,7 @@ void IInvestigationPuzzle_Keypad::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>&
 		s_dVariableArray.Add("none");
 }
 
-void IInvestigationPuzzle_Keypad::ActionStart() // FUNCTION: SHH 0x10e85a90
+void IInvestigationPuzzle_Keypad::ActionStart() // FUNCTION: SHH 0x10e85a90 // STUB: SHH360 0x82b68bf8
 {
 	IInvestigationFocusPoint* pFP = m_pInvestigation->GetActiveFocusPoint();
 	TXML2DGridLocation location(1, 1);
@@ -1211,7 +1211,7 @@ bool IInvestigationPuzzle_Keypad::IsCursorInBounds(IInvestigationFocusPoint* pFo
 #undef FindResource
 #endif
 
-void TXMLKeypadPuzzleControllerData::CreateXMLAssets() // FUNCTION: SHH 0x10e86bb0
+void TXMLKeypadPuzzleControllerData::CreateXMLAssets() // FUNCTION: SHH 0x10e86bb0 // STUB: SHH360 0x82b68f10
 {
 	if (TGO::RunningEngine())
 	{
@@ -1257,7 +1257,7 @@ void TXMLKeypadPuzzleControllerData::CreateXMLAssets() // FUNCTION: SHH 0x10e86b
 		TXMLPuzzleControllerData::CreateXMLAssets();
 }
 
-void TXMLKeypadPuzzleControllerData::HighlightButtons(TXMLKeypadButton* m_pHighlighted) // FUNCTION: SHH 0x10e87370
+void TXMLKeypadPuzzleControllerData::HighlightButtons(TXMLKeypadButton* m_pHighlighted) // FUNCTION: SHH 0x10e87370 // FUNCTION: SHH360 0x82b69370
 {
 	if (!IInvestigation::AnInvestigationIsActive())
 		return;
@@ -1292,9 +1292,9 @@ void TXMLKeypadPuzzleControllerData::HighlightButtons(TXMLKeypadButton* m_pHighl
 
 // FUNCTION: SHH 0x10e89ac0 ??0TRndVisualHintT_Texture@@QAE@AAU?$TResource@UTRndTexture@@@@I_N@Z
 // FUNCTION: SHH 0x10e89b10 ?Length@?$TSList@PAUIInvestigation@@@@QBEHXZ
-// FUNCTION: SHH 0x10e89960 ?GetTypeInfo@TWireSwapMessageActionOver@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e89990 ?IsTypeOf@TWireSwapMessageActionOver@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10e89a10 ?GetParentTypeInfo@TWireSwapMessageActionOver@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e89a40 ?GetTypeName@TWireSwapMessageActionOver@@UAEPBDXZ
-// FUNCTION: SHH 0x10e89a60 ??1TWireSwapMessageActionOver@@UAE@XZ
-// FUNCTION: SHH 0x10e89a80 ??_ETWireSwapMessageActionOver@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e89960 ?GetTypeInfo@TWireSwapMessageActionOver@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b67740
+// FUNCTION: SHH 0x10e89990 ?IsTypeOf@TWireSwapMessageActionOver@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82b67778
+// FUNCTION: SHH 0x10e89a10 ?GetParentTypeInfo@TWireSwapMessageActionOver@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b67808
+// FUNCTION: SHH 0x10e89a40 ?GetTypeName@TWireSwapMessageActionOver@@UAEPBDXZ // FUNCTION: SHH360 0x82b67730
+// FUNCTION: SHH 0x10e89a60 ??1TWireSwapMessageActionOver@@UAE@XZ // FUNCTION: SHH360 0x82b67840
+// FUNCTION: SHH 0x10e89a80 ??_ETWireSwapMessageActionOver@@UAEPAXI@Z // FUNCTION: SHH360 0x82b67850

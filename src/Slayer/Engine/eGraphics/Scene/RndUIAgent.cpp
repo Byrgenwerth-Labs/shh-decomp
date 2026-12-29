@@ -4,19 +4,19 @@
 #include "../../../Standard/StdAssert.h"
 #include "../../../Standard/StdTimer.h"
 #include "../system/RndDisplayManager.h"
-TRndUIAgent::TRndUIAgent() // FUNCTION: SHH 0x1113f800
+TRndUIAgent::TRndUIAgent() // FUNCTION: SHH 0x1113f800 // STUB: SHH360 0x8295c988
 {
 	InitLists(1, 0, 1);
 }
 
-TRndUIAgent::~TRndUIAgent() // FUNCTION: SHH 0x1113f8a0
+TRndUIAgent::~TRndUIAgent() // FUNCTION: SHH 0x1113f8a0 // STUB: SHH360 0x8295c9f8
 {
 }
 
 
 
 
-void TRndUIAgent::Execute() // FUNCTION: SHH 0x1113f930
+void TRndUIAgent::Execute() // FUNCTION: SHH 0x1113f930 // STUB: SHH360 0x8295cad8
 {
 	TRndSceneLink* camera = m_pInputLists[0]->m_cameraList.GetHead();
 
@@ -79,4 +79,4 @@ void TRndUIAgent::Execute() // FUNCTION: SHH 0x1113f930
 
 
 
-// FUNCTION: SHH 0x1113fc50
+// FUNCTION: SHH 0x1113fc50 // STUB: SHH360 0x8295ca58

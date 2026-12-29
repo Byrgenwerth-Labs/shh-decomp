@@ -29,7 +29,7 @@ private:
 }; // sizeof 0x4
 
 struct TShapeCreatorImpl : public physics::TShapeCreator /* +0x0 */ {
-	RTTI_DECLARE_NO_ID(TShapeCreatorImpl, physics::TShapeCreator) // FUNCTION: SHH 0x10f9f6d0 // FUNCTION: SHH 0x10f9f700 // FUNCTION: SHH 0x10f9f780 // FUNCTION: SHH 0x10f9f7b0
+	RTTI_DECLARE_NO_ID(TShapeCreatorImpl, physics::TShapeCreator) // FUNCTION: SHH 0x10f9f6d0 // FUNCTION: SHH 0x10f9f700 // FUNCTION: SHH 0x10f9f780 // FUNCTION: SHH 0x10f9f7b0 // FUNCTION: SHH360 0x829ca208 // FUNCTION: SHH360 0x829ca240 // FUNCTION: SHH360 0x829ca2d0 // FUNCTION: SHH360 0x829ca1f8
 	hkpShape* ConstructShape(); // havokshapes.cpp:221
 private:
 	virtual void AddShape(const physics::TShape& shape, const TMatrix4& transform); // override, havokshapes.cpp:241

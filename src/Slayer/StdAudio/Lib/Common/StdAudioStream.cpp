@@ -17,7 +17,7 @@ namespace StdAudio {
 unsigned int s_nStreams = 0;
 // GLOBAL: SHH 0x11b7ce88
 StdAudioLock s_lStreamCount; }
-StdAudio::StdAudioStream::StdAudioStream() // FUNCTION: SHH 0x10c5f930
+StdAudio::StdAudioStream::StdAudioStream() // FUNCTION: SHH 0x10c5f930 // STUB: SHH360 0x82bd9df0
 {
 	m_Length = 0;
 	m_hFile = 0;
@@ -33,7 +33,7 @@ StdAudio::StdAudioStream::StdAudioStream() // FUNCTION: SHH 0x10c5f930
 	unk5C.Set(false);
 	StdAudioStream::Reset();
 }
-StdAudio::StdAudioStream::~StdAudioStream() // FUNCTION: SHH 0x10c5fab0
+StdAudio::StdAudioStream::~StdAudioStream() // FUNCTION: SHH 0x10c5fab0 // STUB: SHH360 0x82bd90f0
 {
 	unk5C.Set(true);
 	if (m_bIsAttached)
@@ -71,7 +71,7 @@ StdAudio::StdAudioStream::~StdAudioStream() // FUNCTION: SHH 0x10c5fab0
 		}
 	}
 }
-StdAudio::SA_ERROR StdAudio::StdAudioStream::Reset() // FUNCTION: SHH 0x10c5fd10
+StdAudio::SA_ERROR StdAudio::StdAudioStream::Reset() // FUNCTION: SHH 0x10c5fd10 // STUB: SHH360 0x82bd9230
 {
 	while (m_bIsReadPending.Get() && !m_pContext->IsDying())
 	{
@@ -91,16 +91,16 @@ StdAudio::SA_ERROR StdAudio::StdAudioStream::Reset() // FUNCTION: SHH 0x10c5fd10
 	m_nReadHead = 0;
 	return StdAudioProcess::Reset();
 }
-StdAudio::SA_ERROR StdAudio::StdAudioStream::Prebuffer() // FUNCTION: SHH 0x10c5fda0
+StdAudio::SA_ERROR StdAudio::StdAudioStream::Prebuffer() // FUNCTION: SHH 0x10c5fda0 // FUNCTION: SHH360 0x82bd9010
 {
 	return SA_ERROR_OK;
 }
-StdAudio::SA_ERROR StdAudio::StdAudioStream::Prebuffer(StdAudioString sFileName) // FUNCTION: SHH 0x10c5fdb0
+StdAudio::SA_ERROR StdAudio::StdAudioStream::Prebuffer(StdAudioString sFileName) // FUNCTION: SHH 0x10c5fdb0 // STUB: SHH360 0x82bd9018
 {
 	m_FileName = sFileName;
 	return Prebuffer();
 }
-StdAudio::SA_ERROR StdAudio::StdAudioStream::ProcessEvent(StdAudio::StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c5fe20
+StdAudio::SA_ERROR StdAudio::StdAudioStream::ProcessEvent(StdAudio::StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c5fe20 // STUB: SHH360 0x82bd9078
 {
 	switch (pCurrentEvent->m_EventType)
 	{
@@ -309,7 +309,7 @@ static void StdAudioStreamSeekCallback(StdFileCallbackResults& results, void* pD
 	}
 }
 }
-StdAudio::SA_ERROR StdAudio::StdAudioStream::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c5fe60
+StdAudio::SA_ERROR StdAudio::StdAudioStream::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c5fe60 // STUB: SHH360 0x82bd9f30
 {
 	unsigned int nRequestedSamples;
 	StdAudioLockAuto autoLock(m_lReadIssue);
@@ -482,13 +482,13 @@ StdAudio::SA_ERROR StdAudio::StdAudioStream::Heartbeat(const double& timeToWork)
 	m_pbOutput->Unlock();
 	return StdAudioProcess::Heartbeat(timeToWork);
 }
-unsigned int StdAudio::StdAudioStream::GetDataLength() // FUNCTION: SHH 0x10c60940
+unsigned int StdAudio::StdAudioStream::GetDataLength() // FUNCTION: SHH 0x10c60940 // STUB: SHH360 0x82bd90d8
 {
 	if (m_Length)
 		return m_Length;
 	return SA_ERROR_UNKNOWN_LENGTH;
 }
-void StdAudio::StdAudioStream::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c60970
+void StdAudio::StdAudioStream::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c60970 // STUB: SHH360 0x82bda2d0
 {
 	StdAudioProcess::XML_Serialize(f);
 	if (f.XML_IsReading())
@@ -520,7 +520,7 @@ void StdAudio::StdAudioStream::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTI
 		f.XML_Attr("FileName", fileName);
 	}
 }
-StdAudio::SA_ERROR StdAudio::StdAudioStream::Attach() // FUNCTION: SHH 0x10c60b10
+StdAudio::SA_ERROR StdAudio::StdAudioStream::Attach() // FUNCTION: SHH 0x10c60b10 // STUB: SHH360 0x82bd9688
 {
 	m_bIsDetaching.Set(false);
 	StdAudioLockAuto readLock(m_lReadIssue);
@@ -634,8 +634,8 @@ StdAudio::SA_ERROR StdAudio::StdAudioStream::Attach() // FUNCTION: SHH 0x10c60b1
 	return StdAudioProcess::Attach();
 }
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10c623f0 ??_EStdAudioStream@StdAudio@@UAEPAXI@Z
-StdAudio::SA_ERROR StdAudio::StdAudioStream::Detach() // FUNCTION: SHH 0x10c615c0
+// FUNCTION: SHH 0x10c623f0 ??_EStdAudioStream@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bd9ee0
+StdAudio::SA_ERROR StdAudio::StdAudioStream::Detach() // FUNCTION: SHH 0x10c615c0 // STUB: SHH360 0x82bd9a00
 {
 	StdAudioLockAuto autoLock(m_lReadIssue);
 	m_bIsDetaching.Set(true);
@@ -695,7 +695,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioStream::Detach() // FUNCTION: SHH 0x10c615c
 	m_bIsAttached = false;
 	return SA_ERROR_OK;
 }
-StdAudio::SA_ERROR StdAudio::StdAudioStream::CreatePlugs() // FUNCTION: SHH 0x10c61850
+StdAudio::SA_ERROR StdAudio::StdAudioStream::CreatePlugs() // FUNCTION: SHH 0x10c61850 // STUB: SHH360 0x82bd9c90
 {
 	StdAudioGroup* pgOutputs = 0;
 	StdAudioPlug* pplOutput = 0;

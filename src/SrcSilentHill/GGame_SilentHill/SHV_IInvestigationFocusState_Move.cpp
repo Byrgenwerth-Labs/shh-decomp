@@ -15,7 +15,7 @@
 
 
 
-IInvestigationFocusState_Move::IInvestigationFocusState_Move() // FUNCTION: SHH 0x10e6abb0
+IInvestigationFocusState_Move::IInvestigationFocusState_Move() // FUNCTION: SHH 0x10e6abb0 // STUB: SHH360 0x82b58710
 	: m_pTargetFP(0), m_fMovementTime(0.78f), m_movementSound(""), m_eState(MOVE_WAITING_FOR_ACTION),
 	  m_targetmat(true), m_fTweenTime(0.0f)
 {
@@ -25,7 +25,7 @@ IInvestigationFocusState_Move::IInvestigationFocusState_Move() // FUNCTION: SHH 
 	m_tidInvitation = TIDStringLiteral("IDS_INVESTIGATION_INVITE_MOVE");
 }
 
-void IInvestigationFocusState_Move::Init() // FUNCTION: SHH 0x10e6ad30
+void IInvestigationFocusState_Move::Init() // FUNCTION: SHH 0x10e6ad30 // STUB: SHH360 0x82b58048
 {
 	if (TGO::RunningEngine() && !m_movementSound.IsEmpty())
 	{
@@ -34,7 +34,7 @@ void IInvestigationFocusState_Move::Init() // FUNCTION: SHH 0x10e6ad30
 	}
 }
 
-void IInvestigationFocusState_Move::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x10e6ae70
+void IInvestigationFocusState_Move::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x10e6ae70 // STUB: SHH360 0x82b589f8
 {
 	TProperty* pProp = 0;
 	pDef->Prop_AddFltrGrp_Label("Move Item");
@@ -68,7 +68,7 @@ void IInvestigationFocusState_Move::Prop_Serialize(TScriptDef* pDef) // FUNCTION
 
 }
 
-bool IInvestigationFocusState_Move::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e6b030
+bool IInvestigationFocusState_Move::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e6b030 // STUB: SHH360 0x82b58130
 {
 	IInvestigationFocusState::SerializePersistentData(aArchive);
 	if (aArchive.IsReading())
@@ -93,12 +93,12 @@ void IInvestigationFocusState_Move::SlayEd_QueryDrawInfo(TArray<TInstRenderData*
 }
 
 
-void IInvestigationFocusState_Move::StartState() // FUNCTION: SHH 0x10e6b250
+void IInvestigationFocusState_Move::StartState() // FUNCTION: SHH 0x10e6b250 // FUNCTION: SHH360 0x82b581c8
 {
 	NextState(INPUT_NONE);
 }
 
-void IInvestigationFocusState_Move::NextState(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e6b270
+void IInvestigationFocusState_Move::NextState(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e6b270 // STUB: SHH360 0x82b581e0
 {
 	TMoveStateEnum eNextState = m_eState;
 	switch (m_eState)
@@ -123,7 +123,7 @@ void IInvestigationFocusState_Move::NextState(TInvestigationInputEnum input) // 
 	m_fDelayTimer = m_fActionDelay;
 }
 
-bool IInvestigationFocusState_Move::ProcessInterrupt() // FUNCTION: SHH 0x10e6b300
+bool IInvestigationFocusState_Move::ProcessInterrupt() // FUNCTION: SHH 0x10e6b300 // STUB: SHH360 0x82b585c8
 {
 	switch (m_eState)
 	{
@@ -143,7 +143,7 @@ bool IInvestigationFocusState_Move::ProcessInterrupt() // FUNCTION: SHH 0x10e6b3
 	return false;
 }
 
-void IInvestigationFocusState_Move::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10e6b380
+void IInvestigationFocusState_Move::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10e6b380 // STUB: SHH360 0x82b58620
 {
 	bool bContinue = true;
 	if (input == INPUT_INTERRUPT)
@@ -188,12 +188,12 @@ void IInvestigationFocusState_Move::ProcessState(TInvestigationInputEnum input, 
 
 
 
-bool IInvestigationFocusState_Move::IsDone() // FUNCTION: SHH 0x10e6b4a0
+bool IInvestigationFocusState_Move::IsDone() // FUNCTION: SHH 0x10e6b4a0 // STUB: SHH360 0x82b58268
 {
 	return m_eState == MOVE_DONE_MOVING_ITEM;
 }
 
-bool IInvestigationFocusState_Move::TweenToTarget(float elapsed) // FUNCTION: SHH 0x10e6b4c0
+bool IInvestigationFocusState_Move::TweenToTarget(float elapsed) // FUNCTION: SHH 0x10e6b4c0 // STUB: SHH360 0x82b582e0
 {
 	if (!m_pObject)
 		return false;
@@ -231,7 +231,7 @@ bool IInvestigationFocusState_Move::TweenToTarget(float elapsed) // FUNCTION: SH
 	return bResult;
 }
 
-void IInvestigationFocusState_Move::StartMoveToTarget() // FUNCTION: SHH 0x10e6b8d0
+void IInvestigationFocusState_Move::StartMoveToTarget() // FUNCTION: SHH 0x10e6b8d0 // STUB: SHH360 0x82b584d0
 {
 	if (!m_pTargetFP || !m_pObject)
 		return;
@@ -254,7 +254,7 @@ void IInvestigationFocusState_Move::StartMoveToTarget() // FUNCTION: SHH 0x10e6b
 	}
 }
 
-bool IInvestigationFocusState_Move::IsThisInputConsumed(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e6ba30
+bool IInvestigationFocusState_Move::IsThisInputConsumed(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e6ba30 // FUNCTION: SHH360 0x82b58280
 {
 	if (input == INPUT_ACTION)
 		return false;
@@ -262,9 +262,9 @@ bool IInvestigationFocusState_Move::IsThisInputConsumed(TInvestigationInputEnum 
 }
 
 
-bool IInvestigationFocusState_Move::DoesThisInputActivateThisFocusPoint() // FUNCTION: SHH 0x10e6ba50
+bool IInvestigationFocusState_Move::DoesThisInputActivateThisFocusPoint() // FUNCTION: SHH 0x10e6ba50 // FUNCTION: SHH360 0x82b58298
 {
 	return false;
 }
 
-// FUNCTION: SHH 0x10e6be10 ??$Prop_AddInstPtr@UIInvestigationFocusPoint@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIInvestigationFocusPoint@@@@G@Z
+// FUNCTION: SHH 0x10e6be10 ??$Prop_AddInstPtr@UIInvestigationFocusPoint@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIInvestigationFocusPoint@@@@G@Z // FUNCTION: SHH360 0x82b58950

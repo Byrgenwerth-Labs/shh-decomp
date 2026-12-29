@@ -50,7 +50,7 @@
 
 
 
-TAIWMFact::TAIWMFact() // FUNCTION: SHH 0x10619cd0
+TAIWMFact::TAIWMFact() // FUNCTION: SHH 0x10619cd0 // FUNCTION: SHH360 0x825e3770
 	: m_eFactType(FACT_INVALID), m_factFlags(0), m_hSourceObject(0), m_hTargetObject(0),
 	  m_eNodeType(NODETYPE_INVALID), m_eHintType(HINTTYPE_INVALID), m_eDesireType(DESIRE_INVALID),
 	  m_eTaskType(TASK_INVALID), m_eKnowledgeType(KNOWLEDGE_INVALID), m_index(-1),
@@ -68,7 +68,7 @@ TAIWMFact::TAIWMFact() // FUNCTION: SHH 0x10619cd0
 
 
 
-TAIWMFact::~TAIWMFact() // FUNCTION: SHH 0x10619e50
+TAIWMFact::~TAIWMFact() // FUNCTION: SHH 0x10619e50 // FUNCTION: SHH360 0x825e1eb8
 {
 }
 
@@ -84,11 +84,11 @@ TAIWMFact::~TAIWMFact() // FUNCTION: SHH 0x10619e50
 
 
 
-void TAIWMFact::Save() // FUNCTION: SHH 0x10619e70
+void TAIWMFact::Save() // FUNCTION: SHH 0x10619e70 // FUNCTION: SHH360 0x825e1ec8
 {
 }
 
-void TAIWMFact::Load() // FUNCTION: SHH 0x10619e80
+void TAIWMFact::Load() // FUNCTION: SHH 0x10619e80 // FUNCTION: SHH360 0x825e1ed0
 {
 }
 
@@ -100,7 +100,7 @@ void TAIWMFact::Load() // FUNCTION: SHH 0x10619e80
 
 
 
-void TAIWMFact::MarkForDeletion() // FUNCTION: SHH 0x10619e90
+void TAIWMFact::MarkForDeletion() // FUNCTION: SHH 0x10619e90 // FUNCTION: SHH360 0x825e1ed8
 {
 	m_isDeleted = true;
 }
@@ -114,7 +114,7 @@ void TAIWMFact::MarkForDeletion() // FUNCTION: SHH 0x10619e90
 
 
 
-bool TAIWMFact::MatchesQuery(const TAIWMFact& factQuery) // FUNCTION: SHH 0x10619eb0
+bool TAIWMFact::MatchesQuery(const TAIWMFact& factQuery) // FUNCTION: SHH 0x10619eb0 // FUNCTION: SHH360 0x825e3870
 {
 
 
@@ -345,7 +345,7 @@ bool TAIWMFact::MatchesQuery(const TAIWMFact& factQuery) // FUNCTION: SHH 0x1061
 
 
 
-float TAIWMFact::GetConfidence(TAIWMFact::EAIFactMask eFactMask) const // FUNCTION: SHH 0x1061a3f0
+float TAIWMFact::GetConfidence(TAIWMFact::EAIFactMask eFactMask) const // FUNCTION: SHH 0x1061a3f0 // FUNCTION: SHH360 0x825e2508
 {
 	if (eFactMask < 0 || eFactMask >= FACTMASK_Count)
 	{
@@ -365,7 +365,7 @@ float TAIWMFact::GetConfidence(TAIWMFact::EAIFactMask eFactMask) const // FUNCTI
 
 
 
-void TAIWMFact::SetConfidence(TAIWMFact::EAIFactMask eFactMask, float confidence) // FUNCTION: SHH 0x1061a530
+void TAIWMFact::SetConfidence(TAIWMFact::EAIFactMask eFactMask, float confidence) // FUNCTION: SHH 0x1061a530 // FUNCTION: SHH360 0x825e25f0
 {
 	if (eFactMask < 0 || eFactMask >= FACTMASK_Count)
 	{
@@ -386,7 +386,7 @@ void TAIWMFact::SetConfidence(TAIWMFact::EAIFactMask eFactMask, float confidence
 
 
 
-void TAIWMFact::SetFactType(EAIMemoryFactType eFactType, float confidence) // FUNCTION: SHH 0x1061a670
+void TAIWMFact::SetFactType(EAIMemoryFactType eFactType, float confidence) // FUNCTION: SHH 0x1061a670 // FUNCTION: SHH360 0x825e26e0
 {
 	m_eFactType = eFactType;
 	m_confidences[FACTMASK_FactType] = confidence;
@@ -395,7 +395,7 @@ void TAIWMFact::SetFactType(EAIMemoryFactType eFactType, float confidence) // FU
 
 
 
-void TAIWMFact::SetFactID(unsigned int eFactID, float confidence) // FUNCTION: SHH 0x1061a6b0
+void TAIWMFact::SetFactID(unsigned int eFactID, float confidence) // FUNCTION: SHH 0x1061a6b0 // FUNCTION: SHH360 0x825e26f8
 {
 	m_factID = eFactID;
 	m_confidences[FACTMASK_FactID] = confidence;
@@ -404,7 +404,7 @@ void TAIWMFact::SetFactID(unsigned int eFactID, float confidence) // FUNCTION: S
 
 
 
-void TAIWMFact::SetFactFlags(unsigned int factFlags, float confidence) // FUNCTION: SHH 0x1061a6f0
+void TAIWMFact::SetFactFlags(unsigned int factFlags, float confidence) // FUNCTION: SHH 0x1061a6f0 // FUNCTION: SHH360 0x825e2710
 {
 	m_factFlags = factFlags;
 	m_confidences[FACTMASK_FactFlags] = confidence;
@@ -413,7 +413,7 @@ void TAIWMFact::SetFactFlags(unsigned int factFlags, float confidence) // FUNCTI
 
 
 
-void TAIWMFact::SetSourceObject(unsigned int hSourceObject, float confidence) // FUNCTION: SHH 0x1061a730
+void TAIWMFact::SetSourceObject(unsigned int hSourceObject, float confidence) // FUNCTION: SHH 0x1061a730 // FUNCTION: SHH360 0x825e2728
 {
 	m_hSourceObject = hSourceObject;
 	m_confidences[FACTMASK_SourceObject] = confidence;
@@ -422,7 +422,7 @@ void TAIWMFact::SetSourceObject(unsigned int hSourceObject, float confidence) //
 
 
 
-void TAIWMFact::SetTargetObject(unsigned int hTargetObject, float confidence) // FUNCTION: SHH 0x1061a770
+void TAIWMFact::SetTargetObject(unsigned int hTargetObject, float confidence) // FUNCTION: SHH 0x1061a770 // FUNCTION: SHH360 0x825e2740
 {
 	m_hTargetObject = hTargetObject;
 	m_confidences[FACTMASK_TargetObject] = confidence;
@@ -431,7 +431,7 @@ void TAIWMFact::SetTargetObject(unsigned int hTargetObject, float confidence) //
 
 
 
-void TAIWMFact::SetHintType(EAIHintType eHintType, float confidence) // FUNCTION: SHH 0x1061a7b0
+void TAIWMFact::SetHintType(EAIHintType eHintType, float confidence) // FUNCTION: SHH 0x1061a7b0 // FUNCTION: SHH360 0x825e2758
 {
 	m_eHintType = eHintType;
 	m_confidences[FACTMASK_HintType] = confidence;
@@ -440,7 +440,7 @@ void TAIWMFact::SetHintType(EAIHintType eHintType, float confidence) // FUNCTION
 
 
 
-void TAIWMFact::SetNodeType(EAINodeType eNodeType, float confidence) // FUNCTION: SHH 0x1061a7f0
+void TAIWMFact::SetNodeType(EAINodeType eNodeType, float confidence) // FUNCTION: SHH 0x1061a7f0 // FUNCTION: SHH360 0x825e2770
 {
 	m_eNodeType = eNodeType;
 	m_confidences[FACTMASK_NodeType] = confidence;
@@ -449,7 +449,7 @@ void TAIWMFact::SetNodeType(EAINodeType eNodeType, float confidence) // FUNCTION
 
 
 
-void TAIWMFact::SetDesireType(EAIMemoryFactDesire eDesireType, float confidence) // FUNCTION: SHH 0x1061a830
+void TAIWMFact::SetDesireType(EAIMemoryFactDesire eDesireType, float confidence) // FUNCTION: SHH 0x1061a830 // FUNCTION: SHH360 0x825e2788
 {
 	m_eDesireType = eDesireType;
 	m_confidences[FACTMASK_DesireType] = confidence;
@@ -458,7 +458,7 @@ void TAIWMFact::SetDesireType(EAIMemoryFactDesire eDesireType, float confidence)
 
 
 
-void TAIWMFact::SetTaskType(EAIMemoryFactTask eTaskType, float confidence) // FUNCTION: SHH 0x1061a870
+void TAIWMFact::SetTaskType(EAIMemoryFactTask eTaskType, float confidence) // FUNCTION: SHH 0x1061a870 // FUNCTION: SHH360 0x825e27a0
 {
 	m_eTaskType = eTaskType;
 	m_confidences[FACTMASK_TaskType] = confidence;
@@ -467,7 +467,7 @@ void TAIWMFact::SetTaskType(EAIMemoryFactTask eTaskType, float confidence) // FU
 
 
 
-void TAIWMFact::SetKnowledgeType(EAIMemoryFactKnowledge eKnowledgeType, float confidence) // FUNCTION: SHH 0x1061a8b0
+void TAIWMFact::SetKnowledgeType(EAIMemoryFactKnowledge eKnowledgeType, float confidence) // FUNCTION: SHH 0x1061a8b0 // FUNCTION: SHH360 0x825e27b8
 {
 	m_eKnowledgeType = eKnowledgeType;
 	m_confidences[FACTMASK_KnowledgeType] = confidence;
@@ -476,7 +476,7 @@ void TAIWMFact::SetKnowledgeType(EAIMemoryFactKnowledge eKnowledgeType, float co
 
 
 
-void TAIWMFact::SetDangerType(EAIDangerType eDangerType, float confidence) // FUNCTION: SHH 0x1061a8f0
+void TAIWMFact::SetDangerType(EAIDangerType eDangerType, float confidence) // FUNCTION: SHH 0x1061a8f0 // FUNCTION: SHH360 0x825e27d0
 {
 	m_eDangerType = eDangerType;
 	m_confidences[FACTMASK_DangerType] = confidence;
@@ -485,7 +485,7 @@ void TAIWMFact::SetDangerType(EAIDangerType eDangerType, float confidence) // FU
 
 
 
-void TAIWMFact::SetAmbushEventType(EAIAmbushEventType eAmbushType, float confidence) // FUNCTION: SHH 0x1061a930
+void TAIWMFact::SetAmbushEventType(EAIAmbushEventType eAmbushType, float confidence) // FUNCTION: SHH 0x1061a930 // FUNCTION: SHH360 0x825e27e8
 {
 	m_eAmbushEventType = eAmbushType;
 	m_confidences[FACTMASK_AmbushEventType] = confidence;
@@ -494,7 +494,7 @@ void TAIWMFact::SetAmbushEventType(EAIAmbushEventType eAmbushType, float confide
 
 
 
-void TAIWMFact::SetStimulus(EAIStimulusType eStimulusType, unsigned int stimulusID, float confidence) // FUNCTION: SHH 0x1061a970
+void TAIWMFact::SetStimulus(EAIStimulusType eStimulusType, unsigned int stimulusID, float confidence) // FUNCTION: SHH 0x1061a970 // FUNCTION: SHH360 0x825e2800
 {
 	m_factStimulus.m_eStimulusType = eStimulusType;
 	m_factStimulus.m_stimulusID = stimulusID;
@@ -505,7 +505,7 @@ void TAIWMFact::SetStimulus(EAIStimulusType eStimulusType, unsigned int stimulus
 
 
 
-void TAIWMFact::SetDamage(EAIDamageType eDamageType, float fDamageAmount, const TVector& vDamageDir, float confidence) // FUNCTION: SHH 0x1061a9b0
+void TAIWMFact::SetDamage(EAIDamageType eDamageType, float fDamageAmount, const TVector& vDamageDir, float confidence) // FUNCTION: SHH 0x1061a9b0 // FUNCTION: SHH360 0x825e2820
 {
 	m_factDamage.m_eDamageType = eDamageType;
 	m_factDamage.m_damageAmount = fDamageAmount;
@@ -517,7 +517,7 @@ void TAIWMFact::SetDamage(EAIDamageType eDamageType, float fDamageAmount, const 
 
 
 
-void TAIWMFact::SetIndex(int index, float confidence) // FUNCTION: SHH 0x1061aa20
+void TAIWMFact::SetIndex(int index, float confidence) // FUNCTION: SHH 0x1061aa20 // FUNCTION: SHH360 0x825e2850
 {
 	m_index = index;
 	m_confidences[FACTMASK_Index] = confidence;
@@ -526,7 +526,7 @@ void TAIWMFact::SetIndex(int index, float confidence) // FUNCTION: SHH 0x1061aa2
 
 
 
-void TAIWMFact::SetPos(const TVector& pos, float confidence) // FUNCTION: SHH 0x1061aa60
+void TAIWMFact::SetPos(const TVector& pos, float confidence) // FUNCTION: SHH 0x1061aa60 // FUNCTION: SHH360 0x825e2868
 {
 	m_pos = pos;
 	m_confidences[FACTMASK_Position] = confidence;
@@ -535,7 +535,7 @@ void TAIWMFact::SetPos(const TVector& pos, float confidence) // FUNCTION: SHH 0x
 
 
 
-void TAIWMFact::SetDir(const TVector& dir, float confidence) // FUNCTION: SHH 0x1061aab0
+void TAIWMFact::SetDir(const TVector& dir, float confidence) // FUNCTION: SHH 0x1061aab0 // FUNCTION: SHH360 0x825e2890
 {
 	m_dir = dir;
 	m_confidences[FACTMASK_Direction] = confidence;
@@ -544,7 +544,7 @@ void TAIWMFact::SetDir(const TVector& dir, float confidence) // FUNCTION: SHH 0x
 
 
 
-void TAIWMFact::SetRadius(float radius, float confidence) // FUNCTION: SHH 0x1061ab00
+void TAIWMFact::SetRadius(float radius, float confidence) // FUNCTION: SHH 0x1061ab00 // FUNCTION: SHH360 0x825e28b8
 {
 	m_radius = radius;
 	m_confidences[FACTMASK_Radius] = confidence;
@@ -553,7 +553,7 @@ void TAIWMFact::SetRadius(float radius, float confidence) // FUNCTION: SHH 0x106
 
 
 
-void TAIWMFact::SetTime(double time, float confidence) // FUNCTION: SHH 0x1061ab40
+void TAIWMFact::SetTime(double time, float confidence) // FUNCTION: SHH 0x1061ab40 // FUNCTION: SHH360 0x825e28d0
 {
 	m_time = time;
 	m_confidences[FACTMASK_Time] = confidence;
@@ -562,7 +562,7 @@ void TAIWMFact::SetTime(double time, float confidence) // FUNCTION: SHH 0x1061ab
 
 
 
-void TAIWMFact::SetStimulationDecreaseTime(double time) // FUNCTION: SHH 0x1061ab80
+void TAIWMFact::SetStimulationDecreaseTime(double time) // FUNCTION: SHH 0x1061ab80 // FUNCTION: SHH360 0x825e1ee8
 {
 	m_factStimulus.m_stimulationDecreaseTime = (float)time;
 }
@@ -576,7 +576,7 @@ void TAIWMFact::SetStimulationDecreaseTime(double time) // FUNCTION: SHH 0x1061a
 
 
 
-EAIMemoryFactType TAIWMFact::GetFactType() const // FUNCTION: SHH 0x1061aba0
+EAIMemoryFactType TAIWMFact::GetFactType() const // FUNCTION: SHH 0x1061aba0 // FUNCTION: SHH360 0x825e28e8
 {
 	ASSERTMSG(m_bitsFactMask.IsSet( FACTMASK_FactType ), "TAIWMFact::GetFactType: Type not set!");
 	return m_eFactType;
@@ -584,7 +584,7 @@ EAIMemoryFactType TAIWMFact::GetFactType() const // FUNCTION: SHH 0x1061aba0
 
 
 
-unsigned int TAIWMFact::GetFactID() const // FUNCTION: SHH 0x1061ac50
+unsigned int TAIWMFact::GetFactID() const // FUNCTION: SHH 0x1061ac50 // FUNCTION: SHH360 0x825e2978
 {
 	ASSERTMSG(m_bitsFactMask.IsSet( FACTMASK_FactID ), "TAIWMFact::GetFactID: ID not set!");
 	return m_factID;
@@ -592,7 +592,7 @@ unsigned int TAIWMFact::GetFactID() const // FUNCTION: SHH 0x1061ac50
 
 
 
-unsigned int TAIWMFact::GetFactFlags() const // FUNCTION: SHH 0x1061ad00
+unsigned int TAIWMFact::GetFactFlags() const // FUNCTION: SHH 0x1061ad00 // FUNCTION: SHH360 0x825e2a08
 {
 	ASSERTMSG(m_bitsFactMask.IsSet( FACTMASK_FactFlags ), "TAIWMFact::GetFactFlags: FactFlags not set!");
 	return m_factFlags;
@@ -600,7 +600,7 @@ unsigned int TAIWMFact::GetFactFlags() const // FUNCTION: SHH 0x1061ad00
 
 
 
-unsigned int TAIWMFact::GetSourceObject() const // FUNCTION: SHH 0x1061adb0
+unsigned int TAIWMFact::GetSourceObject() const // FUNCTION: SHH 0x1061adb0 // FUNCTION: SHH360 0x825e2a98
 {
 	ASSERTMSG(m_bitsFactMask.IsSet( FACTMASK_SourceObject ), "TAIWMFact::GetSourceObject: Source Object not set!");
 	return m_hSourceObject;
@@ -608,7 +608,7 @@ unsigned int TAIWMFact::GetSourceObject() const // FUNCTION: SHH 0x1061adb0
 
 
 
-unsigned int TAIWMFact::GetTargetObject() const // FUNCTION: SHH 0x1061ae60
+unsigned int TAIWMFact::GetTargetObject() const // FUNCTION: SHH 0x1061ae60 // FUNCTION: SHH360 0x825e2b28
 {
 	ASSERTMSG(m_bitsFactMask.IsSet( FACTMASK_TargetObject ), "TAIWMFact::GetTargetObject: Target Object not set!");
 	return m_hTargetObject;
@@ -616,7 +616,7 @@ unsigned int TAIWMFact::GetTargetObject() const // FUNCTION: SHH 0x1061ae60
 
 
 
-EAIHintType TAIWMFact::GetHintType() const // FUNCTION: SHH 0x1061af10
+EAIHintType TAIWMFact::GetHintType() const // FUNCTION: SHH 0x1061af10 // FUNCTION: SHH360 0x825e2bb8
 {
 	ASSERTMSG(m_bitsFactMask.IsSet( FACTMASK_HintType ), "TAIWMFact::GetHintType: HintType not set!");
 	return m_eHintType;
@@ -624,7 +624,7 @@ EAIHintType TAIWMFact::GetHintType() const // FUNCTION: SHH 0x1061af10
 
 
 
-EAINodeType TAIWMFact::GetNodeType() const // FUNCTION: SHH 0x1061afc0
+EAINodeType TAIWMFact::GetNodeType() const // FUNCTION: SHH 0x1061afc0 // FUNCTION: SHH360 0x825e2c48
 {
 	ASSERTMSG(m_bitsFactMask.IsSet( FACTMASK_NodeType ), "TAIWMFact::GetNodeType: NodeType not set!");
 	return m_eNodeType;
@@ -632,7 +632,7 @@ EAINodeType TAIWMFact::GetNodeType() const // FUNCTION: SHH 0x1061afc0
 
 
 
-EAIMemoryFactDesire TAIWMFact::GetDesireType() const // FUNCTION: SHH 0x1061b070
+EAIMemoryFactDesire TAIWMFact::GetDesireType() const // FUNCTION: SHH 0x1061b070 // FUNCTION: SHH360 0x825e2cd8
 {
 	ASSERTMSG(m_bitsFactMask.IsSet( FACTMASK_DesireType ), "TAIWMFact::GetDesireType: DesireType not set!");
 	return m_eDesireType;
@@ -640,7 +640,7 @@ EAIMemoryFactDesire TAIWMFact::GetDesireType() const // FUNCTION: SHH 0x1061b070
 
 
 
-EAIMemoryFactTask TAIWMFact::GetTaskType() const // FUNCTION: SHH 0x1061b120
+EAIMemoryFactTask TAIWMFact::GetTaskType() const // FUNCTION: SHH 0x1061b120 // FUNCTION: SHH360 0x825e2d68
 {
 	ASSERTMSG(m_bitsFactMask.IsSet( FACTMASK_TaskType ), "TAIWMFact::GetTaskType: TaskType not set!");
 	return m_eTaskType;
@@ -648,19 +648,19 @@ EAIMemoryFactTask TAIWMFact::GetTaskType() const // FUNCTION: SHH 0x1061b120
 
 
 
-EAIMemoryFactKnowledge TAIWMFact::GetKnowledgeType() const // FUNCTION: SHH 0x1061b1d0
+EAIMemoryFactKnowledge TAIWMFact::GetKnowledgeType() const // FUNCTION: SHH 0x1061b1d0 // FUNCTION: SHH360 0x825e2df8
 {
 	ASSERTMSG(m_bitsFactMask.IsSet( FACTMASK_KnowledgeType ), "TAIWMFact::GetKnowledgeType: KnowledgeType not set!");
 	return m_eKnowledgeType;
 }
 
-EAIDangerType TAIWMFact::GetDangerType() const // FUNCTION: SHH 0x1061b280
+EAIDangerType TAIWMFact::GetDangerType() const // FUNCTION: SHH 0x1061b280 // FUNCTION: SHH360 0x825e2e88
 {
 	ASSERTMSG(m_bitsFactMask.IsSet( FACTMASK_DangerType ), "TAIWMFact::GetDangerType: DangerType not set!");
 	return m_eDangerType;
 }
 
-EAIAmbushEventType TAIWMFact::GetAmbushEventType() const // FUNCTION: SHH 0x1061b330
+EAIAmbushEventType TAIWMFact::GetAmbushEventType() const // FUNCTION: SHH 0x1061b330 // FUNCTION: SHH360 0x825e2f18
 {
 	ASSERTMSG(m_bitsFactMask.IsSet( FACTMASK_AmbushEventType ), "TAIWMFact::GetAmbushEventType: AmbushEventType not set!");
 	return m_eAmbushEventType;
@@ -668,7 +668,7 @@ EAIAmbushEventType TAIWMFact::GetAmbushEventType() const // FUNCTION: SHH 0x1061
 
 
 
-void TAIWMFact::GetStimulus(EAIStimulusType* pStimulusType, unsigned int* pStimulusID) const // FUNCTION: SHH 0x1061b3e0
+void TAIWMFact::GetStimulus(EAIStimulusType* pStimulusType, unsigned int* pStimulusID) const // FUNCTION: SHH 0x1061b3e0 // FUNCTION: SHH360 0x825e2fa8
 {
 	ASSERTMSG(m_bitsFactMask.IsSet( FACTMASK_Stimulus ), "TAIWMFact::GetStimulus: Stimulus not set!");
 	if (pStimulusType)
@@ -685,7 +685,7 @@ void TAIWMFact::GetStimulus(EAIStimulusType* pStimulusType, unsigned int* pStimu
 
 
 
-void TAIWMFact::GetDamage(EAIDamageType* pDamageType, float* pDamageAmount, TVector* pDamageDir) const // FUNCTION: SHH 0x1061b4b0
+void TAIWMFact::GetDamage(EAIDamageType* pDamageType, float* pDamageAmount, TVector* pDamageDir) const // FUNCTION: SHH 0x1061b4b0 // FUNCTION: SHH360 0x825e3048
 {
 	ASSERTMSG(m_bitsFactMask.IsSet( FACTMASK_Damage ), "TAIWMFact::GetDamage: Damage not set!");
 	if (pDamageType)
@@ -707,7 +707,7 @@ void TAIWMFact::GetDamage(EAIDamageType* pDamageType, float* pDamageAmount, TVec
 
 
 
-int TAIWMFact::GetIndex() const // FUNCTION: SHH 0x1061b5b0
+int TAIWMFact::GetIndex() const // FUNCTION: SHH 0x1061b5b0 // FUNCTION: SHH360 0x825e3108
 {
 	ASSERTMSG(m_bitsFactMask.IsSet( FACTMASK_Index ), "TAIWMFact::GetIndex: Index not set!");
 	return m_index;
@@ -715,7 +715,7 @@ int TAIWMFact::GetIndex() const // FUNCTION: SHH 0x1061b5b0
 
 
 
-const TVector& TAIWMFact::GetPos() const // FUNCTION: SHH 0x1061b660
+const TVector& TAIWMFact::GetPos() const // FUNCTION: SHH 0x1061b660 // FUNCTION: SHH360 0x825e3198
 {
 	ASSERTMSG(m_bitsFactMask.IsSet( FACTMASK_Position ), "TAIWMFact::GetPos: Position not set!");
 	return m_pos;
@@ -723,7 +723,7 @@ const TVector& TAIWMFact::GetPos() const // FUNCTION: SHH 0x1061b660
 
 
 
-const TVector& TAIWMFact::GetDir() const // FUNCTION: SHH 0x1061b710
+const TVector& TAIWMFact::GetDir() const // FUNCTION: SHH 0x1061b710 // FUNCTION: SHH360 0x825e3228
 {
 	ASSERTMSG(m_bitsFactMask.IsSet( FACTMASK_Direction ), "TAIWMFact::GetDir: Direction not set!");
 	return m_dir;
@@ -731,7 +731,7 @@ const TVector& TAIWMFact::GetDir() const // FUNCTION: SHH 0x1061b710
 
 
 
-float TAIWMFact::GetRadius() const // FUNCTION: SHH 0x1061b7d0
+float TAIWMFact::GetRadius() const // FUNCTION: SHH 0x1061b7d0 // FUNCTION: SHH360 0x825e32b8
 {
 	ASSERTMSG(m_bitsFactMask.IsSet( FACTMASK_Radius ), "TAIWMFact::GetRadius: Radius not set!");
 	return m_radius;
@@ -739,7 +739,7 @@ float TAIWMFact::GetRadius() const // FUNCTION: SHH 0x1061b7d0
 
 
 
-double TAIWMFact::GetTime() const // FUNCTION: SHH 0x1061b890
+double TAIWMFact::GetTime() const // FUNCTION: SHH 0x1061b890 // FUNCTION: SHH360 0x825e3348
 {
 	ASSERTMSG(m_bitsFactMask.IsSet( FACTMASK_Time ), "TAIWMFact::GetTime: Time not set!");
 	return m_time;
@@ -763,13 +763,13 @@ double TAIWMFact::GetTime() const // FUNCTION: SHH 0x1061b890
 
 
 
-TAIWorkingMemory::TAIWorkingMemory() // FUNCTION: SHH 0x1061b950
+TAIWorkingMemory::TAIWorkingMemory() // FUNCTION: SHH 0x1061b950 // FUNCTION: SHH360 0x825e4bf0
 	: m_nextUnusedFactID(0), m_bGarbageExists(false), m_bCharFactsDirty(false)
 {
 	m_pdWMFacts = &m_dWMFacts;
 }
 
-TAIWorkingMemory::~TAIWorkingMemory() // FUNCTION: SHH 0x1061ba00
+TAIWorkingMemory::~TAIWorkingMemory() // FUNCTION: SHH 0x1061ba00 // FUNCTION: SHH360 0x825e4ed8
 {
 	ResetWorkingMemory();
 }
@@ -785,7 +785,7 @@ TAIWorkingMemory::~TAIWorkingMemory() // FUNCTION: SHH 0x1061ba00
 
 
 
-void TAIWorkingMemory::ResetWorkingMemory() // FUNCTION: SHH 0x1061bac0
+void TAIWorkingMemory::ResetWorkingMemory() // FUNCTION: SHH 0x1061bac0 // FUNCTION: SHH360 0x825e4cf0
 {
 	TAIWMFact* pFact;
 	TAIWMFact** itFact;
@@ -812,11 +812,11 @@ void TAIWorkingMemory::ResetWorkingMemory() // FUNCTION: SHH 0x1061bac0
 
 
 
-void TAIWorkingMemory::Save() // FUNCTION: SHH 0x1061bb50
+void TAIWorkingMemory::Save() // FUNCTION: SHH 0x1061bb50 // FUNCTION: SHH360 0x825e1ef8
 {
 }
 
-void TAIWorkingMemory::Load() // FUNCTION: SHH 0x1061bb60
+void TAIWorkingMemory::Load() // FUNCTION: SHH 0x1061bb60 // FUNCTION: SHH360 0x825e1f00
 {
 }
 
@@ -831,7 +831,7 @@ void TAIWorkingMemory::Load() // FUNCTION: SHH 0x1061bb60
 
 
 
-TAIWMFact* TAIWorkingMemory::CreateWMFact(EAIMemoryFactType eFactType) // FUNCTION: SHH 0x1061bb70
+TAIWMFact* TAIWorkingMemory::CreateWMFact(EAIMemoryFactType eFactType) // FUNCTION: SHH 0x1061bb70 // FUNCTION: SHH360 0x825e52d0
 {
 	Mem_PushCategory("AI_AI_MEMCAT_WORKINGMEMORY", MEMORYGROUP_PROGRAMMING);
 	TAIWMFact* pFact = m_factPool.Alloc();
@@ -861,7 +861,7 @@ TAIWMFact* TAIWorkingMemory::CreateWMFact(EAIMemoryFactType eFactType) // FUNCTI
 
 
 
-void TAIWorkingMemory::ClearWMFact(const TAIWMFact& factQuery) // FUNCTION: SHH 0x1061bc10
+void TAIWorkingMemory::ClearWMFact(const TAIWMFact& factQuery) // FUNCTION: SHH 0x1061bc10 // FUNCTION: SHH360 0x825e3cd8
 {
 	TAIWMFact* pFact;
 	TAIWMFact** itFact;
@@ -889,7 +889,7 @@ void TAIWorkingMemory::ClearWMFact(const TAIWMFact& factQuery) // FUNCTION: SHH 
 
 
 
-void TAIWorkingMemory::ClearWMFact(TAIWMFact* pFactRemove) // FUNCTION: SHH 0x1061bc90
+void TAIWorkingMemory::ClearWMFact(TAIWMFact* pFactRemove) // FUNCTION: SHH 0x1061bc90 // FUNCTION: SHH360 0x825e3d80
 {
 	EventFactDeleted(pFactRemove);
 	pFactRemove->MarkForDeletion();
@@ -904,7 +904,7 @@ void TAIWorkingMemory::ClearWMFact(TAIWMFact* pFactRemove) // FUNCTION: SHH 0x10
 
 
 
-void TAIWorkingMemory::ClearWMFacts(const TAIWMFact& factQuery) // FUNCTION: SHH 0x1061bcc0
+void TAIWorkingMemory::ClearWMFacts(const TAIWMFact& factQuery) // FUNCTION: SHH 0x1061bcc0 // FUNCTION: SHH360 0x825e3dc8
 {
 	TAIWMFact* pFact;
 	TAIWMFact** itFact;
@@ -929,7 +929,7 @@ void TAIWorkingMemory::ClearWMFacts(const TAIWMFact& factQuery) // FUNCTION: SHH
 
 
 
-void TAIWorkingMemory::CollectGarbage() // FUNCTION: SHH 0x1061bd40
+void TAIWorkingMemory::CollectGarbage() // FUNCTION: SHH 0x1061bd40 // FUNCTION: SHH360 0x825e4f68
 {
 	if (!m_bGarbageExists)
 	{
@@ -970,7 +970,7 @@ void TAIWorkingMemory::CollectGarbage() // FUNCTION: SHH 0x1061bd40
 
 
 
-TAIWMFact* TAIWorkingMemory::FindWMFact(const TAIWMFact& factQuery) // FUNCTION: SHH 0x1061bdf0
+TAIWMFact* TAIWorkingMemory::FindWMFact(const TAIWMFact& factQuery) // FUNCTION: SHH 0x1061bdf0 // FUNCTION: SHH360 0x825e3e68
 {
 	TAIWMFact* pFact;
 	for (TAIWMFact* const* itFact = m_dWMFacts.Begin(); itFact != m_dWMFacts.End(); ++itFact)
@@ -997,7 +997,7 @@ TAIWMFact* TAIWorkingMemory::FindWMFact(const TAIWMFact& factQuery) // FUNCTION:
 
 
 
-int TAIWorkingMemory::CountMatches(const TAIWMFact& factQuery) const // FUNCTION: SHH 0x1061be60
+int TAIWorkingMemory::CountMatches(const TAIWMFact& factQuery) const // FUNCTION: SHH 0x1061be60 // FUNCTION: SHH360 0x825e3ee8
 {
 	TAIWMFact* pFact;
 	int MatchCount = 0;
@@ -1055,7 +1055,7 @@ int TAIWorkingMemory::CountMatches(const TAIWMFact& factQuery) const // FUNCTION
 // GLOBAL: SHH 0x11a9d5d0
 TAI* ___pAI = 0;
 
-int CompareHints(const TAIWMFact** ppHint1, const TAIWMFact** ppHint2) // FUNCTION: SHH 0x1061bf70
+int CompareHints(const TAIWMFact** ppHint1, const TAIWMFact** ppHint2) // FUNCTION: SHH 0x1061bf70 // FUNCTION: SHH360 0x825e33d8
 {
 	if (!ppHint1 || !ppHint2)
 	{
@@ -1096,7 +1096,7 @@ int CompareHints(const TAIWMFact** ppHint1, const TAIWMFact** ppHint2) // FUNCTI
 
 
 
-TAIWMFact* TAIWorkingMemory::FindFactHintMax(TAI* pAI, EAIHintType eHintType, unsigned int hExclude, EAITacticsStrictnessLevel eStrictness, TAIHintFilterSpecifier* pHintFilter) // FUNCTION: SHH 0x1061c0e0
+TAIWMFact* TAIWorkingMemory::FindFactHintMax(TAI* pAI, EAIHintType eHintType, unsigned int hExclude, EAITacticsStrictnessLevel eStrictness, TAIHintFilterSpecifier* pHintFilter) // FUNCTION: SHH 0x1061c0e0 // STUB: SHH360 0x825e5388
 {
 	TAIWMFact* pMaxFact = 0;
 	TAIWMFact* pFact = 0;
@@ -1266,7 +1266,7 @@ TAIWMFact* TAIWorkingMemory::FindFactHintMax(TAI* pAI, EAIHintType eHintType, un
 
 
 
-TAIWMFact* TAIWorkingMemory::FindFactHintTask(TAI* pAI, unsigned int hHintSpecifier) // FUNCTION: SHH 0x1061c610
+TAIWMFact* TAIWorkingMemory::FindFactHintTask(TAI* pAI, unsigned int hHintSpecifier) // FUNCTION: SHH 0x1061c610 // FUNCTION: SHH360 0x825e3fe8
 {
 	TAIWMFact factQuery;
 	factQuery.SetFactType(FACT_Task, 1.0f);
@@ -1288,7 +1288,7 @@ TAIWMFact* TAIWorkingMemory::FindFactHintTask(TAI* pAI, unsigned int hHintSpecif
 }
 
 
-TAIWMFact* TAIWorkingMemory::FindFactCharacterEnemy(TAI* pAI) // FUNCTION: SHH 0x1061c700
+TAIWMFact* TAIWorkingMemory::FindFactCharacterEnemy(TAI* pAI) // FUNCTION: SHH 0x1061c700 // FUNCTION: SHH360 0x825e40b0
 {
 	TAIWMFact factRemoveQuery;
 	factRemoveQuery.SetFactType(FACT_Character, 1.0f);
@@ -1311,7 +1311,7 @@ TAIWMFact* TAIWorkingMemory::FindFactCharacterEnemy(TAI* pAI) // FUNCTION: SHH 0
 
 
 
-void TAIWorkingMemory::FindWMFacts(const TAIWMFact& factQuery, TArray<TAIWMFact *>& dList) // FUNCTION: SHH 0x1061c860
+void TAIWorkingMemory::FindWMFacts(const TAIWMFact& factQuery, TArray<TAIWMFact *>& dList) // FUNCTION: SHH 0x1061c860 // FUNCTION: SHH360 0x825e5940
 {
 	TAIWMFact* pFact;
 	TAIWMFact** itFact;
@@ -1335,7 +1335,7 @@ void TAIWorkingMemory::FindWMFacts(const TAIWMFact& factQuery, TArray<TAIWMFact 
 
 
 
-TAIWMFact* TAIWorkingMemory::FindFactCharacterMax(TAI* pAI, bool bEnemiesOnly, bool bFriendliesOnly) // FUNCTION: SHH 0x1061c8d0
+TAIWMFact* TAIWorkingMemory::FindFactCharacterMax(TAI* pAI, bool bEnemiesOnly, bool bFriendliesOnly) // FUNCTION: SHH 0x1061c8d0 // FUNCTION: SHH360 0x825e4170
 {
 	TAIWMFact* pMaxFact = 0;
 	float fMaxConfidence = 0.0f;
@@ -1422,7 +1422,7 @@ TAIWMFact* TAIWorkingMemory::FindFactCharacterMax(TAI* pAI, bool bEnemiesOnly, b
 
 
 
-TAIWMFact* TAIWorkingMemory::FindFactCharacterNearest(TAI* pAI, const TVector& vPos, bool bEnemiesOnly, bool bFriendliesOnly) // FUNCTION: SHH 0x1061cb10
+TAIWMFact* TAIWorkingMemory::FindFactCharacterNearest(TAI* pAI, const TVector& vPos, bool bEnemiesOnly, bool bFriendliesOnly) // FUNCTION: SHH 0x1061cb10 // FUNCTION: SHH360 0x825e4380
 {
 	float fBestDistSq = FLT_MAX;
 	TAIWMFact* pBestFact = 0;
@@ -1501,7 +1501,7 @@ TAIWMFact* TAIWorkingMemory::FindFactCharacterNearest(TAI* pAI, const TVector& v
 
 
 
-TAIWMFact* TAIWorkingMemory::FindFactDisturbanceMax() // FUNCTION: SHH 0x1061ce70
+TAIWMFact* TAIWorkingMemory::FindFactDisturbanceMax() // FUNCTION: SHH 0x1061ce70 // STUB: SHH360 0x825e4540
 {
 	TAIWMFact factRemoveQuery;
 	factRemoveQuery.SetFactType(FACT_Disturbance, 1.0f);
@@ -1651,7 +1651,7 @@ TAIWMFact* TAIWorkingMemory::FindFactDisturbanceMax() // FUNCTION: SHH 0x1061ce7
 
 
 
-void TAIWorkingMemory::CollectFactsUnupdated(EAIMemoryFactType eFactType, TArray<TAIWMFact*>* pOutFactList, double fComparisonTime) // FUNCTION: SHH 0x1061d1f0
+void TAIWorkingMemory::CollectFactsUnupdated(EAIMemoryFactType eFactType, TArray<TAIWMFact*>* pOutFactList, double fComparisonTime) // FUNCTION: SHH 0x1061d1f0 // FUNCTION: SHH360 0x825e59c0
 {
 
 	TAIWMFact* pFact;
@@ -1690,7 +1690,7 @@ void TAIWorkingMemory::CollectFactsUnupdated(EAIMemoryFactType eFactType, TArray
 	}
 }
 
-void TAIWorkingMemory::EventFactCreated(TAIWMFact* pFact) // FUNCTION: SHH 0x1061d2b0
+void TAIWorkingMemory::EventFactCreated(TAIWMFact* pFact) // FUNCTION: SHH 0x1061d2b0 // FUNCTION: SHH360 0x825e3548
 {
 	if (!pFact)
 	{
@@ -1704,7 +1704,7 @@ void TAIWorkingMemory::EventFactCreated(TAIWMFact* pFact) // FUNCTION: SHH 0x106
 	}
 }
 
-void TAIWorkingMemory::EventFactDeleted(TAIWMFact* pFact) // FUNCTION: SHH 0x1061d2f0
+void TAIWorkingMemory::EventFactDeleted(TAIWMFact* pFact) // FUNCTION: SHH 0x1061d2f0 // FUNCTION: SHH360 0x825e3590
 {
 	if (!pFact)
 	{
@@ -1718,7 +1718,7 @@ void TAIWorkingMemory::EventFactDeleted(TAIWMFact* pFact) // FUNCTION: SHH 0x106
 	}
 }
 
-const TArray<unsigned int>& TAIWorkingMemory::GetCachedEnemies(TAI* pAI) // FUNCTION: SHH 0x1061d330
+const TArray<unsigned int>& TAIWorkingMemory::GetCachedEnemies(TAI* pAI) // FUNCTION: SHH 0x1061d330 // FUNCTION: SHH360 0x825e5a70
 {
 	m_bCharFactsDirty = true;
 	if (m_bCharFactsDirty)
@@ -1728,7 +1728,7 @@ const TArray<unsigned int>& TAIWorkingMemory::GetCachedEnemies(TAI* pAI) // FUNC
 	return m_dCachedEnemies;
 }
 
-const TArray<unsigned int>& TAIWorkingMemory::GetCachedFriendlies(TAI* pAI) // FUNCTION: SHH 0x1061d370
+const TArray<unsigned int>& TAIWorkingMemory::GetCachedFriendlies(TAI* pAI) // FUNCTION: SHH 0x1061d370 // FUNCTION: SHH360 0x825e5aa8
 {
 	if (m_bCharFactsDirty)
 	{
@@ -1737,13 +1737,13 @@ const TArray<unsigned int>& TAIWorkingMemory::GetCachedFriendlies(TAI* pAI) // F
 	return m_dCachedFriendlies;
 }
 
-void TAIWorkingMemory::DirtyCachedCharacters() // FUNCTION: SHH 0x1061d3a0
+void TAIWorkingMemory::DirtyCachedCharacters() // FUNCTION: SHH 0x1061d3a0 // FUNCTION: SHH360 0x825e1f08
 {
 	m_bCharFactsDirty = true;
 }
 
 
-void TAIWorkingMemory::UpdateCachedCharacters(TAI* pAI) // FUNCTION: SHH 0x1061d3c0
+void TAIWorkingMemory::UpdateCachedCharacters(TAI* pAI) // FUNCTION: SHH 0x1061d3c0 // FUNCTION: SHH360 0x825e5000
 {
 	m_dCachedFriendlies.Clear();
 	m_dCachedEnemies.Clear();
@@ -1780,26 +1780,26 @@ void TAIWorkingMemory::UpdateCachedCharacters(TAI* pAI) // FUNCTION: SHH 0x1061d
 	m_bCharFactsDirty = false;
 }
 
-// FUNCTION: SHH 0x1061e2d0 ??_ETAIWMFact@@UAEPAXI@Z
-// FUNCTION: SHH 0x1061e310 ??_ETAIWorkingMemory@@UAEPAXI@Z
-// FUNCTION: SHH 0x1061e350 ?Set@?$TBitField@$0BD@@@QAEXI@Z
+// FUNCTION: SHH 0x1061e2d0 ??_ETAIWMFact@@UAEPAXI@Z // FUNCTION: SHH360 0x825e3828
+// FUNCTION: SHH 0x1061e310 ??_ETAIWorkingMemory@@UAEPAXI@Z // FUNCTION: SHH360 0x825e5280
+// FUNCTION: SHH 0x1061e350 ?Set@?$TBitField@$0BD@@@QAEXI@Z // STUB: SHH360 0x825e1f18
 
-// FUNCTION: SHH 0x1061e3d0 ??0?$TArray@PAUTAIWMFact@@@@QAE@XZ
-// FUNCTION: SHH 0x1061e450 ??1?$TArray@PAUTAIWMFact@@@@UAE@XZ
-// FUNCTION: SHH 0x1061e540 ?Clear@?$TArray@PAUTAIWMFact@@@@QAEXXZ
-// FUNCTION: SHH 0x1061e5c0 ?Reset@?$TArray@PAUTAIWMFact@@@@QAEXXZ
-// FUNCTION: SHH 0x1061e670 ?OnHeapSwitch@?$TArray@PAUTAIWMFact@@@@UAEXXZ
-// FUNCTION: SHH 0x1061e6b0 ?OnHeapReset@?$TArray@PAUTAIWMFact@@@@UAEXXZ
-// FUNCTION: SHH 0x1061e770 ?Add@?$TArray@PAUTAIWMFact@@@@QAEHABQAUTAIWMFact@@@Z
-// FUNCTION: SHH 0x1061e8d0 ?Sort@?$TArray@PAUTAIWMFact@@@@QAEXP6AHPBQAUTAIWMFact@@0@Z@Z
-// FUNCTION: SHH 0x1061ec80 ??_E?$TArray@PAUTAIWMFact@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1061ed60 ?At@?$TArray@PAUTAIWMFact@@@@QAEAAPAUTAIWMFact@@H@Z
-// FUNCTION: SHH 0x1061ee50 ?Erase@?$TArray@PAUTAIWMFact@@@@QAEXPAPAUTAIWMFact@@0@Z
-// FUNCTION: SHH 0x1061ef30 ?Sort@?$TArray@PAUTAIWMFact@@@@QAEXHHP6AHPBQAUTAIWMFact@@0@Z@Z
-// FUNCTION: SHH 0x1061f040 ?Expand@?$TArray@PAUTAIWMFact@@@@AAEXH@Z
-// FUNCTION: SHH 0x1061f0e0 ?MoveToNewBuffer@?$TArray@PAUTAIWMFact@@@@AAEXXZ
-// FUNCTION: SHH 0x1061f3f0 ?SetAllocLength@?$TArray@PAUTAIWMFact@@@@QAEXH@Z
-// FUNCTION: SHH 0x1061f5a0 ?Allocate@?$TArray@PAUTAIWMFact@@@@CAPAPAUTAIWMFact@@H@Z
+// FUNCTION: SHH 0x1061e3d0 ??0?$TArray@PAUTAIWMFact@@@@QAE@XZ // FUNCTION: SHH360 0x825e1f88
+// FUNCTION: SHH 0x1061e450 ??1?$TArray@PAUTAIWMFact@@@@UAE@XZ // FUNCTION: SHH360 0x825e47a8
+// FUNCTION: SHH 0x1061e540 ?Clear@?$TArray@PAUTAIWMFact@@@@QAEXXZ // FUNCTION: SHH360 0x825e4820
+// FUNCTION: SHH 0x1061e5c0 ?Reset@?$TArray@PAUTAIWMFact@@@@QAEXXZ // FUNCTION: SHH360 0x825e4868
+// FUNCTION: SHH 0x1061e670 ?OnHeapSwitch@?$TArray@PAUTAIWMFact@@@@UAEXXZ // FUNCTION: SHH360 0x825e1fe0
+// FUNCTION: SHH 0x1061e6b0 ?OnHeapReset@?$TArray@PAUTAIWMFact@@@@UAEXXZ // FUNCTION: SHH360 0x825e48d0
+// FUNCTION: SHH 0x1061e770 ?Add@?$TArray@PAUTAIWMFact@@@@QAEHABQAUTAIWMFact@@@Z // FUNCTION: SHH360 0x825e5128
+// FUNCTION: SHH 0x1061e8d0 ?Sort@?$TArray@PAUTAIWMFact@@@@QAEXP6AHPBQAUTAIWMFact@@0@Z@Z // FUNCTION: SHH360 0x825e3618
+// FUNCTION: SHH 0x1061ec80 ??_E?$TArray@PAUTAIWMFact@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825e4938
+// FUNCTION: SHH 0x1061ed60 ?At@?$TArray@PAUTAIWMFact@@@@QAEAAPAUTAIWMFact@@H@Z // FUNCTION: SHH360 0x825e2140
+// FUNCTION: SHH 0x1061ee50 ?Erase@?$TArray@PAUTAIWMFact@@@@QAEXPAPAUTAIWMFact@@0@Z // FUNCTION: SHH360 0x825e4988
+// FUNCTION: SHH 0x1061ef30 ?Sort@?$TArray@PAUTAIWMFact@@@@QAEXHHP6AHPBQAUTAIWMFact@@0@Z@Z // FUNCTION: SHH360 0x825e21c8
+// FUNCTION: SHH 0x1061f040 ?Expand@?$TArray@PAUTAIWMFact@@@@AAEXH@Z // STUB: SHH360 0x825e4e18
+// FUNCTION: SHH 0x1061f0e0 ?MoveToNewBuffer@?$TArray@PAUTAIWMFact@@@@AAEXXZ // FUNCTION: SHH360 0x825e4a30
+// FUNCTION: SHH 0x1061f3f0 ?SetAllocLength@?$TArray@PAUTAIWMFact@@@@QAEXH@Z // FUNCTION: SHH360 0x825e4ac0
+// FUNCTION: SHH 0x1061f5a0 ?Allocate@?$TArray@PAUTAIWMFact@@@@CAPAPAUTAIWMFact@@H@Z // FUNCTION: SHH360 0x825e2490
 
 template TArray<TAIWMFact*>::TArray();
 template TArray<TAIWMFact*>::~TArray();
@@ -1817,20 +1817,20 @@ template void TArray<TAIWMFact*>::MoveToNewBuffer();
 template void TArray<TAIWMFact*>::SetAllocLength(int);
 template TAIWMFact** TArray<TAIWMFact*>::Allocate(int);
 
-// FUNCTION: SHH 0x1061e900 ?OnHeapSwitch@?$TSimplePool@UTAIWMFact@@@@UAEXXZ
+// FUNCTION: SHH 0x1061e900 ?OnHeapSwitch@?$TSimplePool@UTAIWMFact@@@@UAEXXZ // FUNCTION: SHH360 0x825e2080
 template void TSimplePool<TAIWMFact>::OnHeapSwitch();
-// FUNCTION: SHH 0x1061e930 ?OnHeapReset@?$TSimplePool@UTAIWMFact@@@@UAEXXZ
+// FUNCTION: SHH 0x1061e930 ?OnHeapReset@?$TSimplePool@UTAIWMFact@@@@UAEXXZ // FUNCTION: SHH360 0x825e3628
 template void TSimplePool<TAIWMFact>::OnHeapReset();
-// FUNCTION: SHH 0x1061e980 ??0?$TSimplePool@UTAIWMFact@@@@QAE@XZ
+// FUNCTION: SHH 0x1061e980 ??0?$TSimplePool@UTAIWMFact@@@@QAE@XZ // FUNCTION: SHH360 0x825e2020
 template TSimplePool<TAIWMFact>::TSimplePool();
-// FUNCTION: SHH 0x1061ea40 ??1?$TSimplePool@UTAIWMFact@@@@UAE@XZ
+// FUNCTION: SHH 0x1061ea40 ??1?$TSimplePool@UTAIWMFact@@@@UAE@XZ // FUNCTION: SHH360 0x825e3668
 template TSimplePool<TAIWMFact>::~TSimplePool();
-// FUNCTION: SHH 0x1061eac0 ?Alloc@?$TSimplePool@UTAIWMFact@@@@QAEPAUTAIWMFact@@XZ
+// FUNCTION: SHH 0x1061eac0 ?Alloc@?$TSimplePool@UTAIWMFact@@@@QAEPAUTAIWMFact@@XZ // STUB: SHH360 0x825e5208
 template TAIWMFact* TSimplePool<TAIWMFact>::Alloc();
-// FUNCTION: SHH 0x1061eb90 ?Free@?$TSimplePool@UTAIWMFact@@@@QAEXPAUTAIWMFact@@@Z
+// FUNCTION: SHH 0x1061eb90 ?Free@?$TSimplePool@UTAIWMFact@@@@QAEXPAUTAIWMFact@@@Z // FUNCTION: SHH360 0x825e2098
 template void TSimplePool<TAIWMFact>::Free(TAIWMFact*);
-// FUNCTION: SHH 0x1061ecc0 ??_G?$TSimplePool@UTAIWMFact@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1061f190 ?GetMemory@?$TSimplePool@UTAIWMFact@@@@AAEPAUSimplePoolNode@1@XZ
+// FUNCTION: SHH 0x1061ecc0 ??_G?$TSimplePool@UTAIWMFact@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825e36b0
+// FUNCTION: SHH 0x1061f190 ?GetMemory@?$TSimplePool@UTAIWMFact@@@@AAEPAUSimplePoolNode@1@XZ // STUB: SHH360 0x825e2278
 template TSimplePool<TAIWMFact>::SimplePoolNode* TSimplePool<TAIWMFact>::GetMemory();
-// FUNCTION: SHH 0x1061f290 ?Reset@?$TSimplePool@UTAIWMFact@@@@QAEXXZ
+// FUNCTION: SHH 0x1061f290 ?Reset@?$TSimplePool@UTAIWMFact@@@@QAEXXZ // FUNCTION: SHH360 0x825e2338
 template void TSimplePool<TAIWMFact>::Reset();

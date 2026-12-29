@@ -29,7 +29,7 @@ enum RR_State
 
 struct IRumbleRecorder : public IEntity
 {
-	INSTANCE_DECLARE(IRumbleRecorder, IEntity, false) // FUNCTION: SHH 0x1037cd80 // FUNCTION: SHH 0x1037cdb0 // FUNCTION: SHH 0x1037ce40 // FUNCTION: SHH 0x1037ce70 // FUNCTION: SHH 0x1037ce90
+	INSTANCE_DECLARE(IRumbleRecorder, IEntity, false) // FUNCTION: SHH 0x1037cd80 // FUNCTION: SHH 0x1037cdb0 // FUNCTION: SHH 0x1037ce40 // FUNCTION: SHH 0x1037ce70 // FUNCTION: SHH 0x1037ce90 // FUNCTION: SHH360 0x82421200 // FUNCTION: SHH360 0x82421238 // FUNCTION: SHH360 0x824212c8 // FUNCTION: SHH360 0x824211a8 // FUNCTION: SHH360 0x824211b8
 	IRumbleRecorder(); // irumblerecorder.cpp:35
 	virtual void PreCache(); // override, irumblerecorder.cpp:41
 	virtual bool Init(); // override, irumblerecorder.cpp:47
@@ -43,8 +43,8 @@ struct IRumbleRecorder : public IEntity
 	virtual void LogData(); // vtbl slot 135, irumblerecorder.cpp:143
 	virtual void Quit(); // vtbl slot 136, irumblerecorder.cpp:130
 	virtual void SetResolution(float resolution); // vtbl slot 137, irumblerecorder.cpp:167
-	virtual void SetTestString(const char* pString) { m_testString = pString; } // FUNCTION: SHH 0x1037cea0
-	virtual TString GetTestString() { return m_testString; } // FUNCTION: SHH 0x1037ced0
+	virtual void SetTestString(const char* pString) { m_testString = pString; } // FUNCTION: SHH 0x1037cea0 // STUB: SHH360 0x824211c0
+	virtual TString GetTestString() { return m_testString; } // FUNCTION: SHH 0x1037ced0 // STUB: SHH360 0x824211c8
 	virtual void Render_Debug(const TDebugDrawOptions& options); // override, irumblerecorder.cpp:246
 private:
 	bool GetData(const char* pName, TRecordedRumble& data); // irumblerecorder.cpp:288

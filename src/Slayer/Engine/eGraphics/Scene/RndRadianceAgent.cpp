@@ -100,7 +100,7 @@ static TRndStructPool<TRndTexture> s_radianceTexturePool; // GLOBAL: SHH 0x11e56
 
 
 
-TRndRadianceAgent::TRndRadianceAgent() // FUNCTION: SHH 0x111231c0
+TRndRadianceAgent::TRndRadianceAgent() // FUNCTION: SHH 0x111231c0 // FUNCTION: SHH360 0x82943000
 {
 	InitLists(2, 0, 1);
 	++s_refCounter;
@@ -131,7 +131,7 @@ TRndRadianceAgent::TRndRadianceAgent() // FUNCTION: SHH 0x111231c0
 
 
 
-TRndRadianceAgent::~TRndRadianceAgent() // FUNCTION: SHH 0x11123230
+TRndRadianceAgent::~TRndRadianceAgent() // FUNCTION: SHH 0x11123230 // FUNCTION: SHH360 0x82943060
 {
 	--s_refCounter;
 }
@@ -143,7 +143,7 @@ TRndRadianceAgent::~TRndRadianceAgent() // FUNCTION: SHH 0x11123230
 
 
 
-void TRndRadianceAgent::LoadShaders() // FUNCTION: SHH 0x11123260
+void TRndRadianceAgent::LoadShaders() // FUNCTION: SHH 0x11123260 // FUNCTION: SHH360 0x82943080
 {
 }
 
@@ -160,33 +160,7 @@ void TRndRadianceAgent::LoadShaders() // FUNCTION: SHH 0x11123260
 
 
 
-void TRndRadianceAgent::UnloadShaders() // FUNCTION: SHH 0x11123270
-{
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TRndRadianceAgent::Init() // FUNCTION: SHH 0x11123280
+void TRndRadianceAgent::UnloadShaders() // FUNCTION: SHH 0x11123270 // FUNCTION: SHH360 0x82943088
 {
 }
 
@@ -212,130 +186,7 @@ void TRndRadianceAgent::Init() // FUNCTION: SHH 0x11123280
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TRndRadianceAgent::CreateCubeMap(TRndTexture* pRadianceTexture, TRndColor* pColors) // FUNCTION: SHH 0x11123290
+void TRndRadianceAgent::Init() // FUNCTION: SHH 0x11123280 // FUNCTION: SHH360 0x82943090
 {
 }
 
@@ -416,13 +267,162 @@ void TRndRadianceAgent::CreateCubeMap(TRndTexture* pRadianceTexture, TRndColor* 
 
 
 
-void TRndRadianceAgent::FactorInBeautyLightTint(TRndRenderable* pRenderable, TRGB& beautyLightCol) // FUNCTION: SHH 0x111232a0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void TRndRadianceAgent::CreateCubeMap(TRndTexture* pRadianceTexture, TRndColor* pColors) // FUNCTION: SHH 0x11123290 // FUNCTION: SHH360 0x82943098
 {
 }
 
 
 
-void TRndRadianceAgent::Execute() // FUNCTION: SHH 0x111232b0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void TRndRadianceAgent::FactorInBeautyLightTint(TRndRenderable* pRenderable, TRGB& beautyLightCol) // FUNCTION: SHH 0x111232a0 // FUNCTION: SHH360 0x829430a0
+{
+}
+
+
+
+void TRndRadianceAgent::Execute() // FUNCTION: SHH 0x111232b0 // STUB: SHH360 0x82943230
 {
 	TRndSceneList* pList = m_pInputLists[1];
 	TRndSMData visMask(0);
@@ -600,12 +600,12 @@ void TRndRadianceAgent::Execute() // FUNCTION: SHH 0x111232b0
 
 
 
-// FUNCTION: SHH 0x11123a70
+// FUNCTION: SHH 0x11123a70 // FUNCTION: SHH360 0x829430d0
 
-// FUNCTION: SHH 0x11123ab0
+// FUNCTION: SHH 0x11123ab0 // FUNCTION: SHH360 0x82942cf8
 
-// FUNCTION: SHH 0x11123bf0
+// FUNCTION: SHH 0x11123bf0 // FUNCTION: SHH360 0x82942e18
 
-// FUNCTION: SHH 0x11123cb0
+// FUNCTION: SHH 0x11123cb0 // STUB: SHH360 0x82942f30
 
-// FUNCTION: SHH 0x11123d40 ?Shutdown@?$TRndStructPool@UTRndTexture@@@@QAEXXZ
+// FUNCTION: SHH 0x11123d40 ?Shutdown@?$TRndStructPool@UTRndTexture@@@@QAEXXZ // STUB: SHH360 0x82943598

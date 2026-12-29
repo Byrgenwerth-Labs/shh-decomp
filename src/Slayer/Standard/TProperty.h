@@ -21,7 +21,9 @@ struct TProperty : public TRTTI /* +0x0 */ {
 	unsigned short flags; /* +0x00C */
 	short nInstanceCount; /* +0x00E */
 	unsigned short nSlayEdPropType; /* +0x010 */
+#ifndef _XBOX
 	const char* pszHelpText; // PC help text, +0x014
+#endif
 	TPropertySystem* pPropertySystemOwner; /* +0x018 */
 	TProperty* pHashNext; /* +0x01C */
 	TProperty* m_pPropertyNext; /* +0x020 */
@@ -38,7 +40,11 @@ struct TProperty : public TRTTI /* +0x0 */ {
 	virtual TString GetString(void* const, short) const = 0; // vtbl slot 12
 	virtual TString GetConstraintsString() const; // vtbl slot 13, tproperty.cpp:388
 	virtual const char* GetHelpText(); // vtbl slot 14, tproperty.cpp:220
+#ifdef _XBOX
+	TProperty* SetHelpText(const char*) { return this; }
+#else
 	TProperty* SetHelpText(const char*); // PC; the X360 build has an inline _SetHelpText() (tproperty.h:253)
+#endif
 	virtual bool Equals(const TProperty* pProperty, bool bCompareDesc) const; // vtbl slot 15, tproperty.cpp:238
 	virtual void SerializeProperty(TArchive& aArchive, void* aPropertyDataPtr, void* aPropertyDataPtrDefault, short nArrayIndex); // vtbl slot 16, tproperty.cpp:393
 	virtual void ConstrainProperty(void* aPropertyDataPtr, short nArrayIndex); // vtbl slot 17, tproperty.cpp:399
@@ -77,7 +83,7 @@ struct TProperty_GroupInterface : public TProperty
 	TArray<TProperty*> dChild;
 	bool m_bDestroyChildren;
 
-	TProperty_GroupInterface() { pCreatedFile = 0; nCreatedLine = 0; m_bDestroyChildren = false; } // FUNCTION: SHH 0x100f51e0 // The original-unit byte and referent check is pending.
+	TProperty_GroupInterface() { pCreatedFile = 0; nCreatedLine = 0; m_bDestroyChildren = false; } // FUNCTION: SHH 0x100f51e0 // The original-unit byte and referent check is pending. // FUNCTION: SHH360 0x823580e0
 	TProperty_GroupInterface(const char* _file, int _line) { pCreatedFile = _file; nCreatedLine = _line; m_bDestroyChildren = false; }
 	virtual ~TProperty_GroupInterface() { if (m_bDestroyChildren) ClearAndDelete(dChild); }
 	virtual void SetConstraints(const TArray<TProperty*>& aPropertyArray);
@@ -262,7 +268,7 @@ inline void TProperty_GroupInterface::SetString(const TString&, void* const, sho
 
 
 
-inline int TProperty::AddItem(void* const, void* const) // FUNCTION: SHH 0x100c79b0
+inline int TProperty::AddItem(void* const, void* const) // FUNCTION: SHH 0x100c79b0 // STUB: SHH360 0x82358178
 {
 	ASSERTMSG(false, TString("TProperty - not a list!"));
 	return -1;
@@ -416,7 +422,7 @@ inline bool TPropertyTemplateBase<TClass, TData, TBase, TValue>::IsEqualItem(voi
 
 
 
-inline int TProperty_GroupInterface::GetListLength(void* const aPropertyDataPtr) const // FUNCTION: SHH 0x100d6400
+inline int TProperty_GroupInterface::GetListLength(void* const aPropertyDataPtr) const // FUNCTION: SHH 0x100d6400 // STUB: SHH360 0x82358258
 {
 	ASSERTMSG(false, TString("TPropertyGroup - not a list!"));
 	return 0;
@@ -534,7 +540,7 @@ struct TProperty_Data : public TProperty_DataInterface {
 	virtual unsigned int GetPropType() const { return eptData; }
 	virtual const char* GetPropTypeName() const { return "Data"; }
 
-	virtual void SetString(const TString& strValue, void* const aPropertyDataPtr, short nArrayIndex) { Warning(WARNING_LevelDesign, TString("Unable to set property %s because it is a Generic Data", pszDesc)); } // FUNCTION: SHH 0x107670a0
+	virtual void SetString(const TString& strValue, void* const aPropertyDataPtr, short nArrayIndex) { Warning(WARNING_LevelDesign, TString("Unable to set property %s because it is a Generic Data", pszDesc)); } // FUNCTION: SHH 0x107670a0 // FUNCTION: SHH360 0x826cab80
 	virtual TString GetString(void* const aPropertyDataPtr, short nArrayIndex) const { return "{ Data! }"; }
 
 

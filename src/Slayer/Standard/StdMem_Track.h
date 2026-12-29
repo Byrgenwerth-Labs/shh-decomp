@@ -11,7 +11,11 @@ inline void* operator new(unsigned int size)
 {
 	return __Mem_Allocate(size, 16, "Unknown", 0);
 }
+#ifdef _XBOX
+inline void operator delete(void* pMem) { Mem_Free(pMem); }
+#else
 void operator delete(void* pMem);
+#endif
 
 inline void* operator new[](unsigned int size)
 {

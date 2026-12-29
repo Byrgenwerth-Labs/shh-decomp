@@ -98,7 +98,7 @@ public:
 
 extern TRndWeatherManager* g_pRndWeatherMgr;
 
-inline float TRndWeatherManager::RandInRange(float min, float max) // FUNCTION: SHH 0x1117e250
+inline float TRndWeatherManager::RandInRange(float min, float max) // FUNCTION: SHH 0x1117e250 // STUB: SHH360 0x8299ad80
 {
 	if (min == max)
 	{
@@ -113,7 +113,7 @@ inline float TRndWeatherManager::RandInRange(float min, float max) // FUNCTION: 
 	return (rand() & RAND_MAX) * double(1.0f / RAND_MAX) * (max - min) + min;
 }
 
-inline TVector2 TRndWeatherManager::RandInUnitCircle() // FUNCTION: SHH 0x1118ba00
+inline TVector2 TRndWeatherManager::RandInUnitCircle() // FUNCTION: SHH 0x1118ba00 // STUB: SHH360 0x829a67e8
 {
 	TVector2 ret;
 	for (;;)
@@ -129,7 +129,7 @@ inline TVector2 TRndWeatherManager::RandInUnitCircle() // FUNCTION: SHH 0x1118ba
 	}
 }
 
-inline void TRndWeathrIntensityMgr::SetIntensity(float intensityMin, float changeTimeMin, float changeTimeMax, float intensity) // FUNCTION: SHH 0x10809b80
+inline void TRndWeathrIntensityMgr::SetIntensity(float intensityMin, float changeTimeMin, float changeTimeMax, float intensity) // FUNCTION: SHH 0x10809b80 // FUNCTION: SHH360 0x82737198
 {
 	m_intensityScalar = intensity;
 	if (m_intensityScalar > 1.0)
@@ -154,7 +154,7 @@ inline void TRndWeathrIntensityMgr::SetIntensity(float intensityMin, float chang
 		m_changeTimeMax = 120.0f;
 }
 
-inline void TRndWeatherManager::Enable(unsigned int type, bool enable, bool fog_on, bool force) // FUNCTION: SHH 0x10809a20
+inline void TRndWeatherManager::Enable(unsigned int type, bool enable, bool fog_on, bool force) // FUNCTION: SHH 0x10809a20 // FUNCTION: SHH360 0x82737280
 {
 	if (type < 3)
 	{

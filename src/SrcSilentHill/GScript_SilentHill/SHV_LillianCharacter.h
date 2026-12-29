@@ -35,14 +35,14 @@ struct char_script_Lillian : public char_script_Human
 
 
 	// These methods come from the generated script declaration.
-	SCRIPT_RTTI_DECLARE(char_script_Lillian, char_script_Human) // FUNCTION: SHH 0x109331a0 // FUNCTION: SHH 0x109331d0 // FUNCTION: SHH 0x10933250 // FUNCTION: SHH 0x10933280
+	SCRIPT_RTTI_DECLARE(char_script_Lillian, char_script_Human) // FUNCTION: SHH 0x109331a0 // FUNCTION: SHH 0x109331d0 // FUNCTION: SHH 0x10933250 // FUNCTION: SHH 0x10933280 // FUNCTION: SHH360 0x82cb8200 // FUNCTION: SHH360 0x82cb8238 // STUB: SHH360 0x82cb82c8 // FUNCTION: SHH360 0x82cb81a8
 	char_script_Lillian(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {}
-	virtual const char* GetScriptName() const { return "Lillian"; } // FUNCTION: SHH 0x109332a0
-	virtual void GetHierarchyNames(TArray<const char*>& names) // FUNCTION: SHH 0x109332c0
+	virtual const char* GetScriptName() const { return "Lillian"; } // FUNCTION: SHH 0x109332a0 // FUNCTION: SHH360 0x82cb81b8
+	virtual void GetHierarchyNames(TArray<const char*>& names) // FUNCTION: SHH 0x109332c0 // FUNCTION: SHH360 0x82cb8428
 	{
 		names.Add("Lillian"); names.Add("Human"); names.Add("BaseCharacter"); names.Add("base");
 	}
-	virtual void InitLocals() { parent::InitLocals(); } // FUNCTION: SHH 0x10933340
+	virtual void InitLocals() { parent::InitLocals(); } // FUNCTION: SHH 0x10933340 // FUNCTION: SHH360 0x82cb8300
 
 	virtual void PreCache();
 	virtual void SetupClassInfo();

@@ -15,7 +15,7 @@ struct TGridData
 	TRectangle m_staticAtlasArea;
 	TRectangle m_dynamicAtlasArea;
 	TGridData();
-	void SetWorldArea(const TRectangle& atlasViewport, const float worldWidth, const float worldHeight, const float worldUnits) // FUNCTION: SHH 0x11136620
+	void SetWorldArea(const TRectangle& atlasViewport, const float worldWidth, const float worldHeight, const float worldUnits) // FUNCTION: SHH 0x11136620 // STUB: SHH360 0x82948768
 	{
 		float centrex = atlasViewport.x + atlasViewport.width * 0.5f;
 		float centrey = atlasViewport.y + atlasViewport.height * 0.5f;
@@ -24,7 +24,7 @@ struct TGridData
 		m_xFOV = static_cast<double>(atlasViewport.width) * worldUnits;
 		m_yFOV = static_cast<double>(atlasViewport.height) * worldUnits;
 	}
-	void SetAtlasAreas(const TVector2& staticOffset, const TRectangle& dynamicOffsetAndDimension, const float gridTexels) // FUNCTION: SHH 0x11136740
+	void SetAtlasAreas(const TVector2& staticOffset, const TRectangle& dynamicOffsetAndDimension, const float gridTexels) // FUNCTION: SHH 0x11136740 // STUB: SHH360 0x829487c0
 	{
 		m_dynamicAtlasArea.x = static_cast<double>(dynamicOffsetAndDimension.x) * gridTexels;
 		m_dynamicAtlasArea.y = static_cast<double>(dynamicOffsetAndDimension.y) * gridTexels;
@@ -43,14 +43,14 @@ struct TRndGridProj
 	TMatrix4 m_matrix;
 	TRndProjectorLight* m_pSunSamplerProjector[2];
 	TRndShadowMapResource* m_pResources;
-	TRndGridProj() // FUNCTION: SHH 0x11136f30
+	TRndGridProj() // FUNCTION: SHH 0x11136f30 // STUB: SHH360 0x82948820
 	{
 		m_pResources = 0;
 		m_matrix.Identity();
 		m_pSunSamplerProjector[0] = 0;
 		m_pSunSamplerProjector[1] = 0;
 	}
-	~TRndGridProj() // FUNCTION: SHH 0x11136f80
+	~TRndGridProj() // FUNCTION: SHH 0x11136f80 // STUB: SHH360 0x82953b58
 	{
 		delete m_pResources;
 		m_pResources = 0;
@@ -124,19 +124,19 @@ struct TRndProjListGroup
 		TRndProjListGroup::TRndProjListLOD::TRndProjList m_projList[4];
 		unsigned int m_budget;
 		unsigned int m_max;
-		TRndProjListLOD() // FUNCTION: SHH 0x11137c60
+		TRndProjListLOD() // FUNCTION: SHH 0x11137c60 // STUB: SHH360 0x82948eb0
 		{
 			m_budget = 0;
 			m_max = 0;
 		}
-		~TRndProjListLOD() // FUNCTION: SHH 0x11137b80
+		~TRndProjListLOD() // FUNCTION: SHH 0x11137b80 // STUB: SHH360 0x82948ee0
 		{
 			TRndStackPool::Pop();
 			TRndStackPool::Pop();
 			TRndStackPool::Pop();
 			TRndStackPool::Pop();
 		}
-		void SetInitialBudget(unsigned int budget) // FUNCTION: SHH 0x11137cd0
+		void SetInitialBudget(unsigned int budget) // FUNCTION: SHH 0x11137cd0 // STUB: SHH360 0x82948f10
 		{
 			m_budget = budget;
 			m_max = budget;
@@ -148,7 +148,7 @@ struct TRndProjListGroup
 		bool Add(TRndProjectorLight* pProjector, unsigned int originalIndex);
 	};
 	TRndProjListGroup::TRndProjListLOD m_projList[4];
-	TRndProjListGroup() // FUNCTION: SHH 0x11137bb0
+	TRndProjListGroup() // FUNCTION: SHH 0x11137bb0 // STUB: SHH360 0x82948ff0
 	{
 		m_projList[0].SetInitialBudget(3);
 		m_projList[1].SetInitialBudget(12);
@@ -173,7 +173,7 @@ inline void TRndAtlasOverlay::Clear()
 
 
 
-inline void TRndAtlasOverlay::Reset(unsigned int maxWidth, unsigned int maxHeight, unsigned int unitSize, unsigned int xoffset, unsigned int yoffset) // FUNCTION: SHH 0x11136b70
+inline void TRndAtlasOverlay::Reset(unsigned int maxWidth, unsigned int maxHeight, unsigned int unitSize, unsigned int xoffset, unsigned int yoffset) // FUNCTION: SHH 0x11136b70 // STUB: SHH360 0x829489d0
 {
 	m_minTexUnits = unitSize;
 	m_numTexUnitsX = maxWidth / unitSize;
@@ -239,7 +239,7 @@ inline TRndAtlasMap::TRndAtlasMap()
 {
 }
 
-inline TRndAtlasMap::TRndAtlasMap(const TRectangle& atlasWorldMap, const TRectangle& atlasTextureMap) // FUNCTION: SHH 0x11136850
+inline TRndAtlasMap::TRndAtlasMap(const TRectangle& atlasWorldMap, const TRectangle& atlasTextureMap) // FUNCTION: SHH 0x11136850 // STUB: SHH360 0x82948890
 {
 	static const double worldSize = 9.0;
 	static const double atlasSize = 6.0;
@@ -259,7 +259,7 @@ inline TRndAtlasClamp::TRndAtlasClamp()
 {
 }
 
-inline TRndAtlasClamp::TRndAtlasClamp(const TRectangle& area) // FUNCTION: SHH 0x11136a10
+inline TRndAtlasClamp::TRndAtlasClamp(const TRectangle& area) // FUNCTION: SHH 0x11136a10 // STUB: SHH360 0x82948930
 {
 	static const double atlasSize = 6.0;
 	float offsety = area.y;

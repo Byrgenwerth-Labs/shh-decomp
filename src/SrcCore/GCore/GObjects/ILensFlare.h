@@ -49,12 +49,12 @@ struct TLens_GlowElement
 
 
 
-	TLens_GlowElement() // FUNCTION: SHH 0x10735950
+	TLens_GlowElement() // FUNCTION: SHH 0x10735950 // FUNCTION: SHH360 0x826a55c0
 		: m_fSize(1.0f), m_fAspect(1.0f), m_fAngle(0.0f), m_nFrame(0), m_fAlpha(1.0f)
 	{
 		m_rgbTint.Set(1.0f, 1.0f, 1.0f);
 	}
-	virtual lensType GetType() { return ltGlow; } // FUNCTION: SHH 0x10734fe0
+	virtual lensType GetType() { return ltGlow; } // FUNCTION: SHH 0x10734fe0 // FUNCTION: SHH360 0x826a5610
 	virtual void Prop_Serialize(TPropertySystem* pPropertySystem); // ilensflare.cpp:28
 	bool Serialize(TArchive& aArchive, TString& strError); // ilensflare.cpp:38
 };
@@ -69,7 +69,7 @@ struct TLens_ReflectElement : public TLens_GlowElement
 
 	TLens_ReflectElement() : m_fPosition(0.5f) {}
 
-	virtual lensType GetType() { return ltReflection; } // FUNCTION: SHH 0x10734ed0
+	virtual lensType GetType() { return ltReflection; } // FUNCTION: SHH 0x10734ed0 // FUNCTION: SHH360 0x826a5678
 	virtual void Prop_Serialize(TPropertySystem* pPropertySystem); // ilensflare.cpp:62
 	bool Serialize(TArchive& aArchive, TString& strError); // ilensflare.cpp:68
 };
@@ -118,7 +118,7 @@ struct TLensFlare_RenderOpts : public TPropertyGroupInterface
 
 
 
-	TLensFlare_RenderOpts() // FUNCTION: SHH 0x10733a00
+	TLensFlare_RenderOpts() // FUNCTION: SHH 0x10733a00 // FUNCTION: SHH360 0x826a5680
 		: m_fVisibilityTestTime(0.3333f), m_fFadeInTime(0.1f), m_fFadeOutTime(0.25f),
 		  m_fViewFadeAngleBegin(65.0f), m_fViewFadeAngleEnd(90.0f), m_fEdgeFadeDistance(2.5f),
 		  m_fBoundSphere(0.0f), m_fWashoutAngle(30.0f), m_fMaxWashAlpha(0.8f), m_flgOptions(0)
@@ -136,7 +136,7 @@ struct TLensGlow : public TPropertyGroupInterface
 	float m_fPullDistance;
 	float m_fFadeDistance;
 	TArray<TLens_GlowElement> m_dGlowElements;
-	TLensGlow() : m_fPullDistance(0.0f), m_fFadeDistance(0.0f) {} // FUNCTION: SHH 0x10733b60
+	TLensGlow() : m_fPullDistance(0.0f), m_fFadeDistance(0.0f) {} // FUNCTION: SHH 0x10733b60 // FUNCTION: SHH360 0x826a9818
 	virtual void Prop_Serialize(TPropertySystem* pPropertySystem); // ilensflare.cpp:87
 };
 
@@ -259,7 +259,7 @@ struct ILensFlare : public IEntity
 
 
 
-	INSTANCE_DECLARE(ILensFlare, IEntity, true) // FUNCTION: SHH 0x107340c0 // FUNCTION: SHH 0x107340f0 // FUNCTION: SHH 0x10734180 // FUNCTION: SHH 0x107341b0 // FUNCTION: SHH 0x107341d0
+	INSTANCE_DECLARE(ILensFlare, IEntity, true) // FUNCTION: SHH 0x107340c0 // FUNCTION: SHH 0x107340f0 // FUNCTION: SHH 0x10734180 // FUNCTION: SHH 0x107341b0 // FUNCTION: SHH 0x107341d0 // FUNCTION: SHH360 0x826a9c28 // FUNCTION: SHH360 0x826a9c60 // FUNCTION: SHH360 0x826a9cf0 // FUNCTION: SHH360 0x826a9c10 // FUNCTION: SHH360 0x826a9c20
 protected:
 	TString m_strLensFlareName;
 	TLensFlare m_aLensFlare;

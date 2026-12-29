@@ -21,14 +21,14 @@
 
 
 
-THavokRagdollManager::THavokRagdollManager() : m_pRagdoll(0), m_pMapping(0) // FUNCTION: SHH 0x10894280
+THavokRagdollManager::THavokRagdollManager() : m_pRagdoll(0), m_pMapping(0) // FUNCTION: SHH 0x10894280 // FUNCTION: SHH360 0x827a2350
 {
 	m_dFrozenBoneNames.Clear();
 
 
 }
 
-THavokRagdollManager::~THavokRagdollManager() // FUNCTION: SHH 0x108942f0
+THavokRagdollManager::~THavokRagdollManager() // FUNCTION: SHH 0x108942f0 // FUNCTION: SHH360 0x827a23b0
 {
 	delete GetRagdoll();
 	delete GetMapper();
@@ -37,7 +37,7 @@ THavokRagdollManager::~THavokRagdollManager() // FUNCTION: SHH 0x108942f0
 	m_pMapping = 0;
 }
 
-void THavokRagdollManager::Tick(float elapsed, const TMatrix4& modelToWld) // FUNCTION: SHH 0x108943c0
+void THavokRagdollManager::Tick(float elapsed, const TMatrix4& modelToWld) // FUNCTION: SHH 0x108943c0 // FUNCTION: SHH360 0x827a2050
 {
 	if (m_pRagdoll)
 		m_pRagdoll->Tick(elapsed, modelToWld);
@@ -45,13 +45,13 @@ void THavokRagdollManager::Tick(float elapsed, const TMatrix4& modelToWld) // FU
 
 
 
-void THavokRagdollManager::Load(const physics::TMeshCollisionData* pCollisionFileData, hkaSkeleton* pHkSkelChar) // FUNCTION: SHH 0x108943f0
+void THavokRagdollManager::Load(const physics::TMeshCollisionData* pCollisionFileData, hkaSkeleton* pHkSkelChar) // FUNCTION: SHH 0x108943f0 // FUNCTION: SHH360 0x827a21e8
 {
 	LoadRagdoll(pCollisionFileData);
 	LoadRagdollMapping(pHkSkelChar);
 }
 
-bool THavokRagdollManager::LoadRagdoll(const physics::TMeshCollisionData* pCollisionFileData) // FUNCTION: SHH 0x10894420
+bool THavokRagdollManager::LoadRagdoll(const physics::TMeshCollisionData* pCollisionFileData) // FUNCTION: SHH 0x10894420 // FUNCTION: SHH360 0x827a2068
 {
 
 
@@ -66,7 +66,7 @@ bool THavokRagdollManager::LoadRagdoll(const physics::TMeshCollisionData* pColli
 	return true;
 }
 
-bool THavokRagdollManager::LoadRagdollMapping(hkaSkeleton* pHkSkelChar) // FUNCTION: SHH 0x108944d0
+bool THavokRagdollManager::LoadRagdollMapping(hkaSkeleton* pHkSkelChar) // FUNCTION: SHH 0x108944d0 // FUNCTION: SHH360 0x827a2100
 {
 
 	if (m_pRagdoll)
@@ -77,7 +77,7 @@ bool THavokRagdollManager::LoadRagdollMapping(hkaSkeleton* pHkSkelChar) // FUNCT
 	return true;
 }
 
-TVector THavokRagdollManager::GetRenderOffset() // FUNCTION: SHH 0x10894570
+TVector THavokRagdollManager::GetRenderOffset() // FUNCTION: SHH 0x10894570 // FUNCTION: SHH360 0x827a2230
 {
 	if (m_pRagdoll && m_pMapping && m_pRagdoll->m_hvkSkel && m_pRagdoll->GetActive())
 	{
@@ -98,7 +98,7 @@ TVector THavokRagdollManager::GetRenderOffset() // FUNCTION: SHH 0x10894570
 	return TVector::ZERO;
 }
 
-bool THavokRagdollManager::FreezeTranslationOfRagdollBone(const TIDString& boneName) // FUNCTION: SHH 0x108946b0
+bool THavokRagdollManager::FreezeTranslationOfRagdollBone(const TIDString& boneName) // FUNCTION: SHH 0x108946b0 // FUNCTION: SHH360 0x827a2188
 {
 	if (GetRagdoll())
 	{
@@ -108,7 +108,7 @@ bool THavokRagdollManager::FreezeTranslationOfRagdollBone(const TIDString& boneN
 }
 
 
-void THavokRagdollManager::SetTranslationOfFrozenRagdollBone(const TIDString& boneName, const TMatrix4& modelToWorld, bool bUpdateAllRigidBodies) // FUNCTION: SHH 0x108946f0
+void THavokRagdollManager::SetTranslationOfFrozenRagdollBone(const TIDString& boneName, const TMatrix4& modelToWorld, bool bUpdateAllRigidBodies) // FUNCTION: SHH 0x108946f0 // FUNCTION: SHH360 0x827a21a0
 {
 	if (GetRagdoll())
 		GetRagdoll()->SetTranslationOfFrozenRagdollBone(boneName, modelToWorld);
@@ -116,7 +116,7 @@ void THavokRagdollManager::SetTranslationOfFrozenRagdollBone(const TIDString& bo
 
 
 
-bool THavokRagdollManager::UnfreezeTranslationOfRagdollBone(const TIDString& boneName) // FUNCTION: SHH 0x10894730
+bool THavokRagdollManager::UnfreezeTranslationOfRagdollBone(const TIDString& boneName) // FUNCTION: SHH 0x10894730 // FUNCTION: SHH360 0x827a21b8
 {
 	if (GetRagdoll())
 	{
@@ -126,7 +126,7 @@ bool THavokRagdollManager::UnfreezeTranslationOfRagdollBone(const TIDString& bon
 }
 
 
-void THavokRagdollManager::GetRagdollBoneNames(TArray<TIDString>& ragdollBoneNames) // FUNCTION: SHH 0x10894770
+void THavokRagdollManager::GetRagdollBoneNames(TArray<TIDString>& ragdollBoneNames) // FUNCTION: SHH 0x10894770 // FUNCTION: SHH360 0x827a2430
 {
 	ragdollBoneNames.Clear();
 	for (int i = 0, numberOfBones = GetRagdoll()->GetNumRagdollBones(); i < numberOfBones; ++i)
@@ -135,7 +135,7 @@ void THavokRagdollManager::GetRagdollBoneNames(TArray<TIDString>& ragdollBoneNam
 	}
 }
 
-bool THavokRagdollManager::NoRagdollOrAtRest() const // FUNCTION: SHH 0x10894820
+bool THavokRagdollManager::NoRagdollOrAtRest() const // FUNCTION: SHH 0x10894820 // FUNCTION: SHH360 0x827a21d0
 {
 	// Retail tests for absence again before it considers the ragdoll's activity (R36).
 	return !HasRagdoll() && (!HasRagdoll() || !m_pRagdoll->GetActive());

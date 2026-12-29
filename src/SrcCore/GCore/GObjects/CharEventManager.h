@@ -21,16 +21,16 @@ namespace scripting { struct TSequence; }
 struct TCharEventNode : public TRTTI
 {
 	RTTI_DECLARE_NO_ID(TCharEventNode, TRTTI)
-	virtual const char* XML_GetInstName() const { return "CharEventNode"; } // FUNCTION: SHH 0x1071e000
+	virtual const char* XML_GetInstName() const { return "CharEventNode"; } // FUNCTION: SHH 0x1071e000 // FUNCTION: SHH360 0x82690570
 	static const char* XML_GetName();
 	TCharEventNode() {}
-	virtual void PreCache() {} // FUNCTION: SHH 0x1071e020
-	virtual void Init(TCharEventManager* pParent) {} // FUNCTION: SHH 0x1071e030
-	virtual void InitInLevel(TCharEventManager* pParent) {} // FUNCTION: SHH 0x1071e040
-	virtual void FrameTick(int tick, TCharEventManager* pParent) {} // FUNCTION: SHH 0x1071e050
-	virtual void Event_Trigger(TCharEventManager* pParent) {} // FUNCTION: SHH 0x1071e060
-	virtual void XML_Serialize(TXMLPropertyFormatter& formatter) {} // FUNCTION: SHH 0x1071e070
-	virtual bool InGameSequenceEditorValidateEventData(TInGameSequenceEditorBaseGroup* pDisplay) { return true; } // FUNCTION: SHH 0x1071e080
+	virtual void PreCache() {} // FUNCTION: SHH 0x1071e020 // FUNCTION: SHH360 0x82690580
+	virtual void Init(TCharEventManager* pParent) {} // FUNCTION: SHH 0x1071e030 // FUNCTION: SHH360 0x82690588
+	virtual void InitInLevel(TCharEventManager* pParent) {} // FUNCTION: SHH 0x1071e040 // FUNCTION: SHH360 0x82690590
+	virtual void FrameTick(int tick, TCharEventManager* pParent) {} // FUNCTION: SHH 0x1071e050 // FUNCTION: SHH360 0x82690598
+	virtual void Event_Trigger(TCharEventManager* pParent) {} // FUNCTION: SHH 0x1071e060 // FUNCTION: SHH360 0x826905a0
+	virtual void XML_Serialize(TXMLPropertyFormatter& formatter) {} // FUNCTION: SHH 0x1071e070 // FUNCTION: SHH360 0x826905a8
+	virtual bool InGameSequenceEditorValidateEventData(TInGameSequenceEditorBaseGroup* pDisplay) { return true; } // FUNCTION: SHH 0x1071e080 // FUNCTION: SHH360 0x826905b0
 };
 
 struct TCharEventTree

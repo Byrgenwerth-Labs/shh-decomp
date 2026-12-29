@@ -33,7 +33,7 @@
 
 
 
-TAIActionTargetCharacter::TAIActionTargetCharacter() : m_bRecordFirstThreat(true) // FUNCTION: SHH 0x10681550
+TAIActionTargetCharacter::TAIActionTargetCharacter() : m_bRecordFirstThreat(true) // FUNCTION: SHH 0x10681550 // FUNCTION: SHH360 0x8262f2d8
 {
 
 }
@@ -46,7 +46,7 @@ TAIActionTargetCharacter::TAIActionTargetCharacter() : m_bRecordFirstThreat(true
 
 
 
-bool TAIActionTargetCharacter::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10681580
+bool TAIActionTargetCharacter::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10681580 // FUNCTION: SHH360 0x8262f328
 {
 
 
@@ -73,7 +73,7 @@ bool TAIActionTargetCharacter::ValidateContextPreconditions(TAI* pAI, TAIWorldSt
 
 
 
-void TAIActionTargetCharacter::ActivateAction(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x106815c0
+void TAIActionTargetCharacter::ActivateAction(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x106815c0 // FUNCTION: SHH360 0x8262f608
 {
 
 	Parent::ActivateAction(pAI, worldStateGoal);
@@ -131,7 +131,7 @@ void TAIActionTargetCharacter::ActivateAction(TAI* pAI, TAIWorldState& worldStat
 
 
 
-TAIWMFact* TAIActionTargetCharacter::FindValidTarget(TAI* pAI) // FUNCTION: SHH 0x106816b0
+TAIWMFact* TAIActionTargetCharacter::FindValidTarget(TAI* pAI) // FUNCTION: SHH 0x106816b0 // STUB: SHH360 0x8262f708
 {
 
 
@@ -242,7 +242,7 @@ TAIWMFact* TAIActionTargetCharacter::FindValidTarget(TAI* pAI) // FUNCTION: SHH 
 
 
 
-void TAIActionTargetCharacter::TargetCharacter(TAI* pAI, TAIWMFact* pFact) // FUNCTION: SHH 0x10681900
+void TAIActionTargetCharacter::TargetCharacter(TAI* pAI, TAIWMFact* pFact) // FUNCTION: SHH 0x10681900 // FUNCTION: SHH360 0x8262f360
 {
 
 
@@ -300,7 +300,7 @@ void TAIActionTargetCharacter::TargetCharacter(TAI* pAI, TAIWMFact* pFact) // FU
 
 
 
-bool TAIActionTargetCharacter::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10681ba0
+bool TAIActionTargetCharacter::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10681ba0 // FUNCTION: SHH360 0x8262f4c8
 {
 
 
@@ -342,4 +342,4 @@ bool TAIActionTargetCharacter::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10681
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10681f30 ??_GTAIActionTargetCharacter@@UAEPAXI@Z
+// FUNCTION: SHH 0x10681f30 ??_GTAIActionTargetCharacter@@UAEPAXI@Z // FUNCTION: SHH360 0x8262f5b8

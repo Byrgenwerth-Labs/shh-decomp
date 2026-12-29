@@ -46,11 +46,11 @@ __declspec(align(16)) struct TVector {
 	TVector Normal() const; // stdmathvector_x360.hpp:220
 	float Normalize(); // stdmathvector_x360.hpp:228
 	void Zero() { x = 0.0f; y = 0.0f; z = 0.0f; } // stdmathvector_x360.hpp:196, emitted out of line at 0x1007b9d0
-	float Length() const; float LengthHoriz() const { return sqrtf(x * x + z * z); } // stdmathvector_x360.hpp:249 // FUNCTION: SHH 0x10480880
+	float Length() const; float LengthHoriz() const { return sqrtf(x * x + z * z); } // stdmathvector_x360.hpp:249 // FUNCTION: SHH 0x10480880 // FUNCTION: SHH360 0x824c47e0
 	bool Compare(const TVector& v, float fEpsilon) const;
-	bool ValidNumbers() const { return MValidFloat(x) && MValidFloat(y) && MValidFloat(z); } // FUNCTION: SHH 0x1021bcb0
+	bool ValidNumbers() const { return MValidFloat(x) && MValidFloat(y) && MValidFloat(z); } // FUNCTION: SHH 0x1021bcb0 // STUB: SHH360 0x82315008
 	float LengthSquared() const; float LengthHorizSquared() const { return x * x + z * z; } // stdmathvector_x360.hpp:202, :214
-	float operator[](int index) const { return (&x)[index]; } // FUNCTION: SHH 0x10c91940
+	float operator[](int index) const { return (&x)[index]; } // FUNCTION: SHH 0x10c91940 // FUNCTION: SHH360 0x827c6d58
 	float operator^(const TVector& pSrc) const; TVector operator|(const TVector& v) const; TVector operator&(const TVector& v) const;
 	void RotateAroundVector(const TVector& u, float angleInRadians); float GetX() const { return x; } float GetY() const { return y; } float GetZ() const { return z; }
 }; // sizeof 0x10
@@ -59,7 +59,7 @@ inline TVector TVector::operator-() const
 	return TVector(-x, -y, -z);
 }
 
-inline TVector TVector::operator+(float pAdd) const // FUNCTION: SHH 0x10cd8b40
+inline TVector TVector::operator+(float pAdd) const // FUNCTION: SHH 0x10cd8b40 // FUNCTION: SHH360 0x8262cf38
 {
 	return TVector(x + pAdd, y + pAdd, z + pAdd);
 }
@@ -70,7 +70,7 @@ inline TVector TVector::operator*(float pMul) const
 	return TVector(x * pMul, y * pMul, z * pMul);
 }
 
-inline TVector& TVector::operator/=(float pDiv) // stdmathvector_x360.hpp:97 // FUNCTION: SHH 0x102e1320
+inline TVector& TVector::operator/=(float pDiv) // stdmathvector_x360.hpp:97 // FUNCTION: SHH 0x102e1320 // STUB: SHH360 0x8239b230
 {
 	float inverse = 1.0 / pDiv;
 	x *= inverse;
@@ -93,7 +93,7 @@ inline TVector& TVector::operator-=(const TVector& pSrc)
 	return *this;
 }
 
-inline TVector& TVector::operator-=(float pSub) // FUNCTION: SHH 0x1110b6e0
+inline TVector& TVector::operator-=(float pSub) // FUNCTION: SHH 0x1110b6e0 // STUB: SHH360 0x82928df8
 {
 	x -= pSub;
 	y -= pSub;
@@ -102,7 +102,7 @@ inline TVector& TVector::operator-=(float pSub) // FUNCTION: SHH 0x1110b6e0
 }
 
 // Emitted out of line at 0x10133340 (DialogueEngine.obj).
-inline TVector TVector::Normal() const // FUNCTION: SHH 0x10133340
+inline TVector TVector::Normal() const // FUNCTION: SHH 0x10133340 // FUNCTION: SHH360 0x8226bd30
 {
 	TVector ret(*this);
 	ret.Normalize();
@@ -110,17 +110,17 @@ inline TVector TVector::Normal() const // FUNCTION: SHH 0x10133340
 }
 
 // Emitted out of line at 0x1007eba0 (StdMathLineSeg.obj).
-inline float TVector::LengthSquared() const // FUNCTION: SHH 0x1007eba0
+inline float TVector::LengthSquared() const // FUNCTION: SHH 0x1007eba0 // FUNCTION: SHH360 0x82267718
 {
 	return x * x + y * y + z * z;
 }
 
-inline float TVector::operator^(const TVector& pSrc) const // FUNCTION: SHH 0x1007ebf0
+inline float TVector::operator^(const TVector& pSrc) const // FUNCTION: SHH 0x1007ebf0 // FUNCTION: SHH360 0x822676d8
 {
 	return pSrc.x * x + pSrc.y * y + pSrc.z * z;
 }
-inline TVector TVector::operator-(float pSub) const { return TVector(x - pSub, y - pSub, z - pSub); } // FUNCTION: SHH 0x1100a420
-inline TVector TVector::operator/(float pDiv) const { float inverse = 1.0 / pDiv; return TVector(x * inverse, y * inverse, z * inverse); } // FUNCTION: SHH 0x10133270
+inline TVector TVector::operator-(float pSub) const { return TVector(x - pSub, y - pSub, z - pSub); } // FUNCTION: SHH 0x1100a420 // FUNCTION: SHH360 0x82826e78
+inline TVector TVector::operator/(float pDiv) const { float inverse = 1.0 / pDiv; return TVector(x * inverse, y * inverse, z * inverse); } // FUNCTION: SHH 0x10133270 // STUB: SHH360 0x8226bc98
 inline TVector TVector::operator-(const TVector& pSrc) const
 {
 	return TVector(x - pSrc.x, y - pSrc.y, z - pSrc.z);
@@ -165,19 +165,19 @@ struct TVectorP
 	bool IsZero() const { return x == 0.0f && y == 0.0f && z == 0.0f; }
 	void Set(float pX, float pY, float pZ) { x = pX; y = pY; z = pZ; }
 	void Set(const TVectorP& pSrc) { *this = pSrc; }
-	void Zero() { Set(0.0f, 0.0f, 0.0f); } // FUNCTION: SHH 0x10c8cb80
+	void Zero() { Set(0.0f, 0.0f, 0.0f); } // FUNCTION: SHH 0x10c8cb80 // STUB: SHH360 0x824eab80
 	TVectorP() {}
 	TVectorP(float pX, float pY, float pZ) { x = pX; y = pY; z = pZ; }
 	TVectorP(const TVector& pSrc) { x = pSrc.x; y = pSrc.y; z = pSrc.z; }
-	TVectorP(const TVectorP& pSrc) { x = pSrc.x; y = pSrc.y; z = pSrc.z; } // FUNCTION: SHH 0x10bf96e0
+	TVectorP(const TVectorP& pSrc) { x = pSrc.x; y = pSrc.y; z = pSrc.z; } // FUNCTION: SHH 0x10bf96e0 // FUNCTION: SHH360 0x824c47c0
 	TVectorP Normal() const; float operator^(const TVectorP& pSrc) const;
 };
-inline TVectorP TVectorP::operator+(const TVectorP& pSrc) const // FUNCTION: SHH 0x100929d0
+inline TVectorP TVectorP::operator+(const TVectorP& pSrc) const // FUNCTION: SHH 0x100929d0 // FUNCTION: SHH360 0x823f64b8
 {
 	return TVectorP(x + pSrc.x, y + pSrc.y, z + pSrc.z);
 }
 inline TVectorP TVectorP::operator+(float pAdd) const { return TVectorP(x + pAdd, y + pAdd, z + pAdd); } inline TVectorP TVectorP::operator-(float pSub) const { return TVectorP(x - pSub, y - pSub, z - pSub); }
-inline TVectorP TVectorP::operator*(float pMul) const // FUNCTION: SHH 0x10092960
+inline TVectorP TVectorP::operator*(float pMul) const // FUNCTION: SHH 0x10092960 // FUNCTION: SHH360 0x823f6490
 {
 	return TVectorP(x * pMul, y * pMul, z * pMul);
 }
@@ -187,12 +187,12 @@ inline TVectorP TVectorP::operator-(const TVectorP& pSrc) const
 	return TVectorP(x - pSrc.x, y - pSrc.y, z - pSrc.z);
 }
 
-inline TVectorP TVectorP::operator%(const TVectorP& pSrc) const // FUNCTION: SHH 0x10508840
+inline TVectorP TVectorP::operator%(const TVectorP& pSrc) const // FUNCTION: SHH 0x10508840 // FUNCTION: SHH360 0x825277e8
 {
 	return TVectorP(y * pSrc.z - z * pSrc.y, z * pSrc.x - x * pSrc.z, x * pSrc.y - y * pSrc.x);
 }
 
-inline TVectorP& TVectorP::operator+=(const TVectorP& pSrc) // FUNCTION: SHH 0x10331700
+inline TVectorP& TVectorP::operator+=(const TVectorP& pSrc) // FUNCTION: SHH 0x10331700 // FUNCTION: SHH360 0x823f64f0
 {
 	x += pSrc.x;
 	y += pSrc.y;
@@ -200,7 +200,7 @@ inline TVectorP& TVectorP::operator+=(const TVectorP& pSrc) // FUNCTION: SHH 0x1
 	return *this;
 }
 
-inline TVectorP& TVectorP::operator-=(const TVectorP& pSrc) // FUNCTION: SHH 0x10331830
+inline TVectorP& TVectorP::operator-=(const TVectorP& pSrc) // FUNCTION: SHH 0x10331830 // FUNCTION: SHH360 0x823f6528
 {
 	x -= pSrc.x;
 	y -= pSrc.y;
@@ -208,14 +208,14 @@ inline TVectorP& TVectorP::operator-=(const TVectorP& pSrc) // FUNCTION: SHH 0x1
 	return *this;
 }
 
-inline TVectorP& TVectorP::operator*=(const TVectorP& pSrc) // FUNCTION: SHH 0x103315d0
+inline TVectorP& TVectorP::operator*=(const TVectorP& pSrc) // FUNCTION: SHH 0x103315d0 // FUNCTION: SHH360 0x823f6560
 {
 	x *= pSrc.x;
 	y *= pSrc.y;
 	z *= pSrc.z;
 	return *this;
 }
-inline TVectorP& TVectorP::operator*=(float pMul) // FUNCTION: SHH 0x11026980
+inline TVectorP& TVectorP::operator*=(float pMul) // FUNCTION: SHH 0x11026980 // FUNCTION: SHH360 0x8284d0a8
 {
 	x *= pMul;
 	y *= pMul;
@@ -223,12 +223,12 @@ inline TVectorP& TVectorP::operator*=(float pMul) // FUNCTION: SHH 0x11026980
 	return *this;
 }
 
-inline float TVectorP::operator^(const TVectorP& pSrc) const // FUNCTION: SHH 0x10332790
+inline float TVectorP::operator^(const TVectorP& pSrc) const // FUNCTION: SHH 0x10332790 // FUNCTION: SHH360 0x823f6598
 {
 	return pSrc.x * x + pSrc.y * y + pSrc.z * z;
 }
 
-inline float TVector::Normalize() // FUNCTION: SHH 0x1007b5c0
+inline float TVector::Normalize() // FUNCTION: SHH 0x1007b5c0 // FUNCTION: SHH360 0x82267738
 {
 	float length = x * x + y * y + z * z;
 	if (length == 0.0f)
@@ -241,15 +241,15 @@ inline float TVector::Normalize() // FUNCTION: SHH 0x1007b5c0
 	return (length);
 }
 
-inline TVector& TVector::operator+=(const TVector& pSrc) // FUNCTION: SHH 0x100928a0
+inline TVector& TVector::operator+=(const TVector& pSrc) // FUNCTION: SHH 0x100928a0 // FUNCTION: SHH360 0x822676a0
 {
 	x += pSrc.x;
 	y += pSrc.y;
 	z += pSrc.z;
 	return *this;
 }
-inline float Dot(const TVector& pV1, const TVector& pV2) { return pV1 ^ pV2; } // FUNCTION: SHH 0x1008b9a0
-inline TVector Cross(const TVector& p1, const TVector& p2) { return p1 % p2; } // FUNCTION: SHH 0x10c8fcb0
+inline float Dot(const TVector& pV1, const TVector& pV2) { return pV1 ^ pV2; } // FUNCTION: SHH 0x1008b9a0 // STUB: SHH360 0x82318520
+inline TVector Cross(const TVector& p1, const TVector& p2) { return p1 % p2; } // FUNCTION: SHH 0x10c8fcb0 // FUNCTION: SHH360 0x822d1708
 inline TVector Normal(const TVector& source) { return source.Normal(); }
 extern const TVector g_vX; extern const TVector g_vY;
 extern const TVector g_vZ;
@@ -258,7 +258,7 @@ void MVectorLerp(TVector& out, const TVector& from, const TVector& to, float t);
 struct TArchive;
 TArchive& operator<<(TArchive& aArchive, TVector& aVector);
 
-inline TArchive& operator<<(TArchive& aArchive, TVector& aVector) // FUNCTION: SHH 0x100d0c20
+inline TArchive& operator<<(TArchive& aArchive, TVector& aVector) // FUNCTION: SHH 0x100d0c20 // FUNCTION: SHH360 0x82267600
 {
 	aArchive << aVector.x;
 	aArchive << aVector.y;
@@ -266,7 +266,7 @@ inline TArchive& operator<<(TArchive& aArchive, TVector& aVector) // FUNCTION: S
 	return aArchive;
 }
 
-inline TArchive& operator<<(TArchive& archive, TVectorP& vector) // FUNCTION: SHH 0x110fd190
+inline TArchive& operator<<(TArchive& archive, TVectorP& vector) // FUNCTION: SHH 0x110fd190 // FUNCTION: SHH360 0x8291e148
 {
 	archive << vector.x;
 	archive << vector.y;
@@ -310,7 +310,7 @@ __declspec(align(16)) struct TVector4
 	TVector4 operator+(const TVector4& pSrc) const; void SetZeroed(const TVector& pSrc) { x = pSrc.x; y = pSrc.y; z = pSrc.z; w = 0.0f; } float operator^(const TVector4& pSrc) const; bool IsZero() const;
 };
 
-inline TVector4& TVector4::operator*=(float pMul) // FUNCTION: SHH 0x1007b700
+inline TVector4& TVector4::operator*=(float pMul) // FUNCTION: SHH 0x1007b700 // FUNCTION: SHH360 0x827c25d0
 {
 	x *= pMul;
 	y *= pMul;
@@ -335,12 +335,12 @@ inline TVector4 TVector4::operator/(float pDiv) const // stdmathvector_x360.hpp:
 	return TVector4(x * reciprocal, y * reciprocal, z * reciprocal, w * reciprocal);
 }
 
-inline bool TVector4::IsZero() const // FUNCTION: SHH 0x102e87f0
+inline bool TVector4::IsZero() const // FUNCTION: SHH 0x102e87f0 // FUNCTION: SHH360 0x8239b2a8
 {
 	return x == 0.0 && y == 0.0 && z == 0.0 && w == 0.0;
 }
 
-inline float TVector4::operator^(const TVector4& pSrc) const // FUNCTION: SHH 0x108cc0c0
+inline float TVector4::operator^(const TVector4& pSrc) const // FUNCTION: SHH 0x108cc0c0 // FUNCTION: SHH360 0x82c656e0
 {
 	return pSrc.x * x + pSrc.y * y + pSrc.z * z + pSrc.w * w;
 }
@@ -395,7 +395,7 @@ inline TVector2& TVector2::operator*=(float pMul)
 TVector2 Normal(const TVector2& source);
 
 
-inline TVector2 TVector2::operator/(float pDiv) const // FUNCTION: SHH 0x10085750
+inline TVector2 TVector2::operator/(float pDiv) const // FUNCTION: SHH 0x10085750 // FUNCTION: SHH360 0x827bed08
 {
 	float reciprocal = 1.0f / pDiv;
 	return TVector2(x * reciprocal, y * reciprocal);
@@ -483,7 +483,7 @@ inline TVector4P::TVector4P(const TVector4P& pSrc)
 	w = pSrc.w;
 }
 
-inline float TVector4::Normalize() // FUNCTION: SHH 0x107b3a40
+inline float TVector4::Normalize() // FUNCTION: SHH 0x107b3a40 // FUNCTION: SHH360 0x826f4488
 {
 	float length = (float)sqrt(x * x + y * y + z * z + w * w);
 	if (length == 0.0f)
@@ -497,7 +497,7 @@ inline float TVector4::Normalize() // FUNCTION: SHH 0x107b3a40
 	w *= inverseLength;
 	return length;
 }
-inline TVector& TVector::operator*=(const TVector& pSrc) // FUNCTION: SHH 0x105ed410
+inline TVector& TVector::operator*=(const TVector& pSrc) // FUNCTION: SHH 0x105ed410 // FUNCTION: SHH360 0x825bdf30
 {
 	x *= pSrc.x;
 	y *= pSrc.y;
@@ -505,13 +505,13 @@ inline TVector& TVector::operator*=(const TVector& pSrc) // FUNCTION: SHH 0x105e
 	return *this;
 }
 extern const TVector g_vZero;
-inline TVector TVector::operator|(const TVector& v) const // FUNCTION: SHH 0x1053c220
+inline TVector TVector::operator|(const TVector& v) const // FUNCTION: SHH 0x1053c220 // FUNCTION: SHH360 0x8253a668
 {
 	TVector n = v.Normal();
 	return n * (*this ^ n);
 }
 
-inline TVector TVector::operator&(const TVector& v) const // FUNCTION: SHH 0x1053c270
+inline TVector TVector::operator&(const TVector& v) const // FUNCTION: SHH 0x1053c270 // FUNCTION: SHH360 0x8253a6e0
 {
 	TVector n = v.Normal();
 	return *this - n * (*this ^ n);

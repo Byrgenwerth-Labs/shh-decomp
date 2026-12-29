@@ -19,13 +19,13 @@ struct TCamComRunBob : public TCameraControlComponentBase /* +0x0 */, public TCo
 
 
 
-	RTTI_DECLARE(TCamComRunBob, TCameraControlComponentBase) // FUNCTION: SHH 0x10d323d0 // FUNCTION: SHH 0x10d32400 // FUNCTION: SHH 0x10d32480 // FUNCTION: SHH 0x10d324b0 // shv_camcomrunbob.h:22
-    CAMERA_COMPONENT_XML_DECLARE("ComponentRunBob") // override, shv_camcomrunbob.h:23 // FUNCTION: SHH 0x10d324d0
+	RTTI_DECLARE(TCamComRunBob, TCameraControlComponentBase) // FUNCTION: SHH 0x10d323d0 // FUNCTION: SHH 0x10d32400 // FUNCTION: SHH 0x10d32480 // FUNCTION: SHH 0x10d324b0 // shv_camcomrunbob.h:22 // FUNCTION: SHH360 0x82a7ea80 // FUNCTION: SHH360 0x82a7eab8 // FUNCTION: SHH360 0x82a7eb48 // FUNCTION: SHH360 0x82a7ea00
+    CAMERA_COMPONENT_XML_DECLARE("ComponentRunBob") // override, shv_camcomrunbob.h:23 // FUNCTION: SHH 0x10d324d0 // FUNCTION: SHH360 0x82a7ea10
     virtual void XML_Serialize(TXMLPropertyFormatter& f); // override, shv_camcomrunbob.cpp:27
     virtual void ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime); // override, shv_camcomrunbob.cpp:34
     virtual void GetDebugStrings(TArray<TColorString>& dStrings); // override, shv_camcomrunbob.cpp:50
 
-    virtual int GetComponentId() const { return 0x22; } // override, shv_camcomrunbob.h:28 // FUNCTION: SHH 0x10d324f0
+    virtual int GetComponentId() const { return 0x22; } // override, shv_camcomrunbob.h:28 // FUNCTION: SHH 0x10d324f0 // FUNCTION: SHH360 0x82a7ea20
     virtual void Trigger(); // override, shv_camcomrunbob.cpp:22
 protected:
     float m_curHeight; /* +0x008 */

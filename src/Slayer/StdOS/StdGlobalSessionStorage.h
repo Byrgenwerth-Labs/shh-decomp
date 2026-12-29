@@ -65,7 +65,7 @@ enum
 struct TSessionDateTime
 {
 	TSessionDateTime() : year(0), month(0), day(0), hour(0), minute(0), second(0) {}
-	bool Serialize(TArchive& archive) // FUNCTION: SHH 0x10ee6140
+	bool Serialize(TArchive& archive) // FUNCTION: SHH 0x10ee6140 // FUNCTION: SHH360 0x82ba5680
 	{
 		archive << year;
 		archive << month;
@@ -171,7 +171,7 @@ inline TSessionPreview::TSessionPreview(const char* fileName, const char* displa
 
 struct TSaveGameData
 {
-	TSaveGameData(const char* fileName, const unsigned short* displayName, int displayNameLength, unsigned int dataSize) // FUNCTION: SHH 0x10ee6200
+	TSaveGameData(const char* fileName, const unsigned short* displayName, int displayNameLength, unsigned int dataSize) // FUNCTION: SHH 0x10ee6200 // STUB: SHH360 0x82ba5750
 		: m_dataSize(dataSize)
 	{
 
@@ -187,7 +187,7 @@ struct TSaveGameData
 
 		m_crcHash = GetHash(m_gameData, m_dataSize);
 	}
-	~TSaveGameData() // FUNCTION: SHH 0x10ee64c0
+	~TSaveGameData() // FUNCTION: SHH 0x10ee64c0 // FUNCTION: SHH360 0x82ba58c8
 	{
 		delete[] m_gameData;
 	}
@@ -237,36 +237,36 @@ struct TLoadSaveInterface
 
 	virtual void Init();
 	virtual void Tick();
-	virtual void OnUserSignedIn(int userId) {} // FUNCTION: SHH 0x10c18140
+	virtual void OnUserSignedIn(int userId) {} // FUNCTION: SHH 0x10c18140 // FUNCTION: SHH360 0x82c5c6c0
 	virtual void OnUserSignedOut(int userId);
 	bool IsUserSignedIn(int userId);
 	bool IsDeviceConnected(int deviceId);
 
 
-	virtual int GetActiveUser() const { return -1; } // FUNCTION: SHH 0x10c18150
+	virtual int GetActiveUser() const { return -1; } // FUNCTION: SHH 0x10c18150 // FUNCTION: SHH360 0x82c5c6c8
 	void ForceUserSignIn();
 	void ForceSelectDevice(int userId, int bytesRequested);
 	void GetCurrentDateAndTime(TSessionDateTime& dateTime);
 
 
-	virtual void OnGuideActivated() {} // FUNCTION: SHH 0x10c18170
-	virtual void OnGuideDeactivated() {} // FUNCTION: SHH 0x10c18180
+	virtual void OnGuideActivated() {} // FUNCTION: SHH 0x10c18170 // FUNCTION: SHH360 0x82c5c6d0
+	virtual void OnGuideDeactivated() {} // FUNCTION: SHH 0x10c18180 // FUNCTION: SHH360 0x82c5c6d8
 
-	virtual void OnCustomMusicStarted() {} // FUNCTION: SHH 0x10c18190
-	virtual void OnCustomMusicStopped() {} // FUNCTION: SHH 0x10c181a0
+	virtual void OnCustomMusicStarted() {} // FUNCTION: SHH 0x10c18190 // FUNCTION: SHH360 0x82c5c6e0
+	virtual void OnCustomMusicStopped() {} // FUNCTION: SHH 0x10c181a0 // FUNCTION: SHH360 0x82c5c6e8
 
-	virtual void OnStorageDeviceSelected(int deviceId) {} // FUNCTION: SHH 0x10c181b0
-	virtual void OnStorageDeviceChanged() {} // FUNCTION: SHH 0x10c181c0
+	virtual void OnStorageDeviceSelected(int deviceId) {} // FUNCTION: SHH 0x10c181b0 // FUNCTION: SHH360 0x82c5c6f0
+	virtual void OnStorageDeviceChanged() {} // FUNCTION: SHH 0x10c181c0 // FUNCTION: SHH360 0x82c5c6f8
 
-	virtual void OnSaveGameSuccess() {} // FUNCTION: SHH 0x10c181d0
-	virtual void OnDeleteGameSuccess() {} // FUNCTION: SHH 0x10c181e0
-	virtual void OnLoadGameSuccess() {} // FUNCTION: SHH 0x10c181f0
-	virtual void OnGetPreviewsSuccess(TArray<TSessionPreview>& dPreviewList) {} // FUNCTION: SHH 0x10c18200
+	virtual void OnSaveGameSuccess() {} // FUNCTION: SHH 0x10c181d0 // FUNCTION: SHH360 0x82c5c700
+	virtual void OnDeleteGameSuccess() {} // FUNCTION: SHH 0x10c181e0 // FUNCTION: SHH360 0x82ba6ba8
+	virtual void OnLoadGameSuccess() {} // FUNCTION: SHH 0x10c181f0 // FUNCTION: SHH360 0x82c5c708
+	virtual void OnGetPreviewsSuccess(TArray<TSessionPreview>& dPreviewList) {} // FUNCTION: SHH 0x10c18200 // FUNCTION: SHH360 0x82ba6bb0
 
-	virtual void OnSaveGameFailed(TSessionReturnCode returnCode, int lastError) {} // FUNCTION: SHH 0x10c18210
-	virtual void OnLoadGameFailed(TSessionReturnCode returnCode, int lastError) {} // FUNCTION: SHH 0x10c18220
-	virtual void OnDeleteGameFailed(TSessionReturnCode returnCode, int lastError) {} // FUNCTION: SHH 0x10c18230
-	virtual void OnGetPreviewsFailed(TSessionReturnCode returnCode, int lastError) {} // FUNCTION: SHH 0x10c18240
+	virtual void OnSaveGameFailed(TSessionReturnCode returnCode, int lastError) {} // FUNCTION: SHH 0x10c18210 // FUNCTION: SHH360 0x82c5c710
+	virtual void OnLoadGameFailed(TSessionReturnCode returnCode, int lastError) {} // FUNCTION: SHH 0x10c18220 // FUNCTION: SHH360 0x82c5c718
+	virtual void OnDeleteGameFailed(TSessionReturnCode returnCode, int lastError) {} // FUNCTION: SHH 0x10c18230 // FUNCTION: SHH360 0x82ba6bb8
+	virtual void OnGetPreviewsFailed(TSessionReturnCode returnCode, int lastError) {} // FUNCTION: SHH 0x10c18240 // FUNCTION: SHH360 0x82ba6bc0
 
 	virtual const char* PC_GetApplicationFolderName() const = 0;
 	virtual const char* Xbox_GetThumbnailFileName() const = 0;
@@ -289,7 +289,7 @@ struct TSessionStorageManager
 	virtual void DeleteGame(const char*, int, int) = 0;
 	virtual bool IsDeviceConnected(int) = 0;
 	virtual bool IsUserSignedIn(int) = 0;
-	virtual void OnUserSignedOut(int userId) {} // FUNCTION: SHH 0x10c14310
+	virtual void OnUserSignedOut(int userId) {} // FUNCTION: SHH 0x10c14310 // STUB: SHH360 0x82c56738
 	virtual void SetActiveUser(int) = 0;
 	virtual void RegisterAchievement(unsigned int) = 0;
 	virtual void RichPresence(unsigned int, unsigned int, bool) = 0;
@@ -298,7 +298,7 @@ struct TSessionStorageManager
 	virtual TSessionReturnCode SelectDevice(int, unsigned int, bool) = 0;
 	virtual TSessionReturnCode SignInCurrentUser() = 0;
 	virtual void GetCurrentDateAndTime(TSessionDateTime&) = 0;
-	virtual int GetUserSetting(int userId, TUserSetting settingIndex) { return 0; } // FUNCTION: SHH 0x10c14320
+	virtual int GetUserSetting(int userId, TUserSetting settingIndex) { return 0; } // FUNCTION: SHH 0x10c14320 // STUB: SHH360 0x82c56740
 	TLoadSaveInterface* GetInterface() const;
 
 protected:

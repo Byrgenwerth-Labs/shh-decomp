@@ -14,7 +14,7 @@
 
 
 
-bool TStdOSMemory::SetHeapFeatures(unsigned int iFeature, bool bEnable) // FUNCTION: SHH 0x10c166d0
+bool TStdOSMemory::SetHeapFeatures(unsigned int iFeature, bool bEnable) // FUNCTION: SHH 0x10c166d0 // STUB: SHH360 0x82c4fd90
 {
 	bool bFailed = false;
 	if (bEnable)
@@ -37,7 +37,7 @@ bool TStdOSMemory::SetHeapFeatures(unsigned int iFeature, bool bEnable) // FUNCT
 
 }
 
-bool TStdOSMemory::IsBadReadPtr(void* pData, unsigned char* nCount) // FUNCTION: SHH 0x10c16710
+bool TStdOSMemory::IsBadReadPtr(void* pData, unsigned char* nCount) // FUNCTION: SHH 0x10c16710 // STUB: SHH360 0x82c4fd98
 {
 	return ::IsBadReadPtr(pData, reinterpret_cast<UINT_PTR>(nCount));
 

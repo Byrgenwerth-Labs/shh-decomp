@@ -23,9 +23,9 @@ namespace StdAudio
 {
 struct StdAudioSource : public StdAudioEmitter
 {
-	StdAudioSource() : m_pParentPlayer(0) {} // FUNCTION: SHH 0x10c5c7f0
-	virtual ~StdAudioSource() {} // FUNCTION: SHH 0x10c5c910
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c5c9c0
+	StdAudioSource() : m_pParentPlayer(0) {} // FUNCTION: SHH 0x10c5c7f0 // STUB: SHH360 0x82bd61f0
+	virtual ~StdAudioSource() {} // FUNCTION: SHH 0x10c5c910 // STUB: SHH360 0x82bd6250
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c5c9c0 // FUNCTION: SHH360 0x82bd6240
 	static const char* XML_GetName() { return "StdAudioSource"; }
 	StdAudioString m_FileName;
 	virtual SA_ERROR Prebuffer() = 0;
@@ -45,7 +45,7 @@ struct StdAudioSample : public StdAudioSource
 {
 	StdAudioSample();
 	virtual ~StdAudioSample();
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c5ca20
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c5ca20 // FUNCTION: SHH360 0x82bd63a0
 	static const char* XML_GetName() { return "StdAudioSample"; }
 	virtual SA_ERROR Prebuffer();
 	virtual SA_ERROR Prebuffer(StdAudioString fileName);
@@ -76,7 +76,7 @@ struct StdAudioPlayer : public StdAudioTimeline
 	StdAudioPlayer();
 	virtual ~StdAudioPlayer();
 	virtual int MoveToContext(StdAudioContext& context, THashMulti<int>& idHash);
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c50690
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c50690 // FUNCTION: SHH360 0x82bcd680
 	static const char* XML_GetName() { return "StdAudioPlayer"; }
 	int m_Source;
 	int m_Patch;
@@ -84,7 +84,7 @@ struct StdAudioPlayer : public StdAudioTimeline
 	SA_PATCH_FORMAT_TYPE m_FormatType;
 	StdAudioSafeBool unk7C;
 	virtual SA_ERROR SetLoopCount(int nLoopCount);
-	virtual int GetLoopCount() { return m_nLoopCount; } // FUNCTION: SHH 0x10c506b0
+	virtual int GetLoopCount() { return m_nLoopCount; } // FUNCTION: SHH 0x10c506b0 // STUB: SHH360 0x82bcd690
 	virtual bool WillLoop();
 	virtual void DecoderLooped();
 	virtual SA_ERROR SetStreaming(bool bIsStreaming);
@@ -132,7 +132,7 @@ struct StdAudioStreamPlayer : public StdAudioPlayer
 {
 	StdAudioStreamPlayer();
 	virtual ~StdAudioStreamPlayer();
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c624b0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c624b0 // FUNCTION: SHH360 0x82bda478
 	static const char* XML_GetName() { return "StdAudioStreamPlayer"; }
 };
 
@@ -140,7 +140,7 @@ struct StdAudioSamplePlayer : public StdAudioPlayer
 {
 	StdAudioSamplePlayer();
 	virtual ~StdAudioSamplePlayer();
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c5ce20
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c5ce20 // FUNCTION: SHH360 0x82bd7298
 	static const char* XML_GetName() { return "StdAudioSamplePlayer"; }
 };
 
@@ -148,7 +148,7 @@ struct StdAudioStream : public StdAudioSource
 {
 	StdAudioStream();
 	virtual ~StdAudioStream();
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c623d0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c623d0 // FUNCTION: SHH360 0x82bd9220
 	static const char* XML_GetName() { return "StdAudioStream"; }
 	StdAudioSafeBool m_bIsReadPending;
 	StdAudioSafeBool m_bIsOpening;

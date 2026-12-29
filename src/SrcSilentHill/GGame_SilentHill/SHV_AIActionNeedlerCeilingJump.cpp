@@ -24,12 +24,12 @@
 
 
 
-TAIActionNeedlerCeilingJump::TAIActionNeedlerCeilingJump() // FUNCTION: SHH 0x10e02710
+TAIActionNeedlerCeilingJump::TAIActionNeedlerCeilingJump() // FUNCTION: SHH 0x10e02710 // FUNCTION: SHH360 0x82b0ffe0
 {
 
 }
 
-TAIActionNeedlerCeilingJump::~TAIActionNeedlerCeilingJump() // FUNCTION: SHH 0x10e02730
+TAIActionNeedlerCeilingJump::~TAIActionNeedlerCeilingJump() // FUNCTION: SHH 0x10e02730 // FUNCTION: SHH360 0x82b10020
 {
 
 }
@@ -42,7 +42,7 @@ TAIActionNeedlerCeilingJump::~TAIActionNeedlerCeilingJump() // FUNCTION: SHH 0x1
 
 
 
-void TAIActionNeedlerCeilingJump::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10e02750
+void TAIActionNeedlerCeilingJump::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10e02750 // FUNCTION: SHH360 0x82b10030
 {
 	Parent::InitAction(pActionRecord);
 	m_worldStatePreconditions.SetWSProp(static_cast<EAIWorldStatePropKey>(WSK_AtRetreatPosition), 0, WST_Bool, 1);
@@ -67,7 +67,7 @@ void TAIActionNeedlerCeilingJump::InitAction(TAIDB_ActionRecord* pActionRecord) 
 
 
 
-bool TAIActionNeedlerCeilingJump::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10e02790
+bool TAIActionNeedlerCeilingJump::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10e02790 // FUNCTION: SHH360 0x82b10090
 {
 	if (!Parent::ValidateContextPreconditions(pAI, worldStateGoal, bIsPlanning))
 		return false;
@@ -87,7 +87,7 @@ bool TAIActionNeedlerCeilingJump::ValidateContextPreconditions(TAI* pAI, TAIWorl
 
 
 
-void TAIActionNeedlerCeilingJump::ActivateAction(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x10e027c0
+void TAIActionNeedlerCeilingJump::ActivateAction(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x10e027c0 // FUNCTION: SHH360 0x82b100c0
 {
 	Parent::ActivateAction(pAI, worldStateGoal);
 	pAI->SetState(STATE_Sequence);
@@ -101,7 +101,7 @@ void TAIActionNeedlerCeilingJump::ActivateAction(TAI* pAI, TAIWorldState& worldS
 
 
 
-bool TAIActionNeedlerCeilingJump::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10e027f0
+bool TAIActionNeedlerCeilingJump::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10e027f0 // FUNCTION: SHH360 0x82b100f8
 {
 	TAIStateBase* pState = pAI->GetActiveState(STATE_Sequence);
 	if (pState && pState->GetStatus() == STATESTATUS_Complete)
@@ -120,7 +120,7 @@ bool TAIActionNeedlerCeilingJump::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x
 
 
 
-bool TAIActionNeedlerCeilingJump::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10e02830
+bool TAIActionNeedlerCeilingJump::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10e02830 // FUNCTION: SHH360 0x82b10140
 {
 	TAIStateBase* pState = pAI->GetActiveState(STATE_Sequence);
 	if (!pState || pState->GetStatus() == STATESTATUS_Failed)
@@ -133,4 +133,4 @@ bool TAIActionNeedlerCeilingJump::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10e028c0 ??_ETAIActionNeedlerCeilingJump@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e028c0 ??_ETAIActionNeedlerCeilingJump@@UAEPAXI@Z // FUNCTION: SHH360 0x82b10188

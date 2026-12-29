@@ -26,7 +26,7 @@
 
 
 
-TNavMeshRenderer::TNavMeshRenderer() : m_pNavMesh(0) // FUNCTION: SHH 0x106729a0
+TNavMeshRenderer::TNavMeshRenderer() : m_pNavMesh(0) // FUNCTION: SHH 0x106729a0 // FUNCTION: SHH360 0x826256a8
 {
 	TRGB dimgreen(0.3f, 1.0f, 0.3f);
 	TRGB green(0.0f, 1.0f, 0.0f);
@@ -39,18 +39,18 @@ TNavMeshRenderer::TNavMeshRenderer() : m_pNavMesh(0) // FUNCTION: SHH 0x106729a0
 }
 
 
-TNavMeshRenderer::~TNavMeshRenderer() // FUNCTION: SHH 0x10672b30
+TNavMeshRenderer::~TNavMeshRenderer() // FUNCTION: SHH 0x10672b30 // FUNCTION: SHH360 0x826251e8
 {
 }
 
 
-void TNavMeshRenderer::Initialize(TNavMesh* pNavMesh) // FUNCTION: SHH 0x10672b40
+void TNavMeshRenderer::Initialize(TNavMesh* pNavMesh) // FUNCTION: SHH 0x10672b40 // FUNCTION: SHH360 0x826251f0
 {
 	m_pNavMesh = pNavMesh;
 }
 
 
-void TNavMeshRenderer::Render() // FUNCTION: SHH 0x10672b60
+void TNavMeshRenderer::Render() // FUNCTION: SHH 0x10672b60 // FUNCTION: SHH360 0x82627428
 {
 	if (!m_pNavMesh)
 		return;
@@ -88,7 +88,7 @@ void TNavMeshRenderer::Render() // FUNCTION: SHH 0x10672b60
 }
 
 
-void TNavMeshRenderer::RenderFaces() // FUNCTION: SHH 0x10672c00
+void TNavMeshRenderer::RenderFaces() // FUNCTION: SHH 0x10672c00 // FUNCTION: SHH360 0x82625890
 {
 	if (m_pNavMesh)
 	{
@@ -195,7 +195,7 @@ void TNavMeshRenderer::RenderFaces() // FUNCTION: SHH 0x10672c00
 }
 
 
-void TNavMeshRenderer::RenderSectors() // FUNCTION: SHH 0x10673980
+void TNavMeshRenderer::RenderSectors() // FUNCTION: SHH 0x10673980 // FUNCTION: SHH360 0x82626270
 {
 	static TArray<TVector> dRedLineList;
 	dRedLineList.Reserve(500);
@@ -252,7 +252,7 @@ void TNavMeshRenderer::RenderSectors() // FUNCTION: SHH 0x10673980
 }
 
 
-void TNavMeshRenderer::RenderEdges() // FUNCTION: SHH 0x106740d0
+void TNavMeshRenderer::RenderEdges() // FUNCTION: SHH 0x106740d0 // STUB: SHH360 0x82626858
 {
 	static TArray<TVector> dLineList;
 	dLineList.Reserve(500);
@@ -346,7 +346,7 @@ void TNavMeshRenderer::RenderEdges() // FUNCTION: SHH 0x106740d0
 }
 
 
-int ComparePnodes(const int* arg1, const int* arg2) // FUNCTION: SHH 0x10674b80
+int ComparePnodes(const int* arg1, const int* arg2) // FUNCTION: SHH 0x10674b80 // FUNCTION: SHH360 0x826257a8
 {
 	if (!arg1 || !arg2)
 		return 0;
@@ -374,7 +374,7 @@ int ComparePnodes(const int* arg1, const int* arg2) // FUNCTION: SHH 0x10674b80
 }
 
 
-void TNavMeshRenderer::RenderNodes() // FUNCTION: SHH 0x10674c70
+void TNavMeshRenderer::RenderNodes() // FUNCTION: SHH 0x10674c70 // FUNCTION: SHH360 0x82626f38
 {
 	static TArray<int> dNodes;
 	dNodes.Clear();
@@ -440,11 +440,11 @@ void TNavMeshRenderer::RenderNodes() // FUNCTION: SHH 0x10674c70
 }
 
 // FUNCTION: SHH 0x10675ce0 ?At@?$TArray@G@@QBEABGH@Z
-// FUNCTION: SHH 0x10675ee0 ?At@?$TArray@UTBoundBox@@@@QBEABUTBoundBox@@H@Z
-// FUNCTION: SHH 0x10675fd0 ?At@?$TArray@UTNMFaceSector@@@@QBEABUTNMFaceSector@@H@Z
-// FUNCTION: SHH 0x10675bd0 ?Contains@?$TArray@UTVector@@@@QBE_NABUTVector@@@Z
-// FUNCTION: SHH 0x10675cb0 ?Sort@?$TArray@H@@QAEXP6AHPBH0@Z@Z
-// FUNCTION: SHH 0x10675dd0 ?Sort@?$TArray@H@@QAEXHHP6AHPBH0@Z@Z
+// FUNCTION: SHH 0x10675ee0 ?At@?$TArray@UTBoundBox@@@@QBEABUTBoundBox@@H@Z // FUNCTION: SHH360 0x826253a8
+// FUNCTION: SHH 0x10675fd0 ?At@?$TArray@UTNMFaceSector@@@@QBEABUTNMFaceSector@@H@Z // FUNCTION: SHH360 0x82625438
+// FUNCTION: SHH 0x10675bd0 ?Contains@?$TArray@UTVector@@@@QBE_NABUTVector@@@Z // FUNCTION: SHH360 0x82625270
+// FUNCTION: SHH 0x10675cb0 ?Sort@?$TArray@H@@QAEXP6AHPBH0@Z@Z // FUNCTION: SHH360 0x82625678
+// FUNCTION: SHH 0x10675dd0 ?Sort@?$TArray@H@@QAEXHHP6AHPBH0@Z@Z // FUNCTION: SHH360 0x826252f8
 
 template unsigned short const& TArray<unsigned short>::At(int)const ;
 template TBoundBox const& TArray<TBoundBox>::At(int)const ;
@@ -453,5 +453,5 @@ template bool TArray<TVector>::Contains(TVector const&)const ;
 template void TArray<int>::Sort(int (*)(int const*, int const*));
 template void TArray<int>::Sort(int, int, int (*)(int const*, int const*));
 
-// FUNCTION: SHH 0x10675b50 ?IsSet@?$TBitField@$0EB@@@QBE_NI@Z
+// FUNCTION: SHH 0x10675b50 ?IsSet@?$TBitField@$0EB@@@QBE_NI@Z // STUB: SHH360 0x826251f8
 template bool TBitField<65>::IsSet(unsigned int) const;

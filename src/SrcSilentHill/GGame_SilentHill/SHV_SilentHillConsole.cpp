@@ -14,13 +14,13 @@ int TConsoleDebugDisplayGrappleCam::m_selectionIndex;
 // GLOBAL: SHH 0x118fa038
 float TConsoleDebugDisplayGrappleCam::m_prevElapsed = 9999999.0f;
 
-TConsoleDebugDisplayGrappleCam::TConsoleDebugDisplayGrappleCam() // FUNCTION: SHH 0x10df45a0
+TConsoleDebugDisplayGrappleCam::TConsoleDebugDisplayGrappleCam() // FUNCTION: SHH 0x10df45a0 // FUNCTION: SHH360 0x82b07a88
 {
 	m_selectionIndex = 0;
 	m_prevElapsed = 9999999.0f;
 }
 
-void TConsoleDebugDisplayGrappleCam::DrawDebugInfo(const TRectangle& __formal, const TVector2& vTextExtent) // FUNCTION: SHH 0x10df4620
+void TConsoleDebugDisplayGrappleCam::DrawDebugInfo(const TRectangle& __formal, const TVector2& vTextExtent) // FUNCTION: SHH 0x10df4620 // STUB: SHH360 0x82b07f40
 {
 	TVector2 vOffset(0.0f, 0.0f);
 
@@ -80,7 +80,7 @@ void TConsoleDebugDisplayGrappleCam::DrawDebugInfo(const TRectangle& __formal, c
 	}
 }
 
-const char* TConsoleDebugDisplayGrappleCam::GetBehaviorTypeString(const TCamComGrapple::TBehaviorData& behavior) // FUNCTION: SHH 0x10df5460
+const char* TConsoleDebugDisplayGrappleCam::GetBehaviorTypeString(const TCamComGrapple::TBehaviorData& behavior) // FUNCTION: SHH 0x10df5460 // FUNCTION: SHH360 0x82b07bb0
 {
 	static TString str;
 	str.Empty();
@@ -105,7 +105,7 @@ const char* TConsoleDebugDisplayGrappleCam::GetBehaviorTypeString(const TCamComG
 	return *str;
 }
 
-const char* TConsoleDebugDisplayGrappleCam::GetBehaviorInfoString(const TCamComGrapple::TBehavior& behavior) // FUNCTION: SHH 0x10df5660
+const char* TConsoleDebugDisplayGrappleCam::GetBehaviorInfoString(const TCamComGrapple::TBehavior& behavior) // FUNCTION: SHH 0x10df5660 // FUNCTION: SHH360 0x82b07d68
 {
 	static TString str;
 	str.Empty();
@@ -128,7 +128,7 @@ const char* TConsoleDebugDisplayGrappleCam::GetBehaviorInfoString(const TCamComG
 	return *str;
 }
 
-void TConsoleDebugDisplayGrappleCam::Tick() // FUNCTION: SHH 0x10df58f0
+void TConsoleDebugDisplayGrappleCam::Tick() // FUNCTION: SHH 0x10df58f0 // FUNCTION: SHH360 0x82b086f8
 {
 	if (IEngine()->Input()->DebugKeyState(0xd0) == 1 || IEngine()->Input()->DebugKeyState(0x50) == 1)
 		++m_selectionIndex;
@@ -168,6 +168,6 @@ void TConsoleDebugDisplayGrappleCam::Tick() // FUNCTION: SHH 0x10df58f0
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10df6210 ??_ETConsoleDebugDisplayGrappleCam@@UAEPAXI@Z
+// FUNCTION: SHH 0x10df6210 ??_ETConsoleDebugDisplayGrappleCam@@UAEPAXI@Z // FUNCTION: SHH360 0x82b07b68
 
-// FUNCTION: SHH 0x10df6260 ?At@?$TArray@UTBehavior@TCamComGrapple@@@@QBEABUTBehavior@TCamComGrapple@@H@Z
+// FUNCTION: SHH 0x10df6260 ?At@?$TArray@UTBehavior@TCamComGrapple@@@@QBEABUTBehavior@TCamComGrapple@@H@Z // FUNCTION: SHH360 0x82b07ae0

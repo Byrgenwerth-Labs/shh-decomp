@@ -16,7 +16,7 @@
 #include "../../../Slayer/StdGlobal/EGInterface.h"
 #undef PlaySound // windows.h (TXMLPropertyFormatter.hpp) maps PlaySound to PlaySoundA; the member keeps its name
 
-INSTANCE_IMPLEMENT(ICollisionSoundManager, IEntity) // FUNCTION: SHH 0x1083b320 // FUNCTION: SHH 0x1083b330 // FUNCTION: SHH 0x1083b340 // FUNCTION: SHH 0x1083b350 // FUNCTION: SHH 0x1083b360
+INSTANCE_IMPLEMENT(ICollisionSoundManager, IEntity) // FUNCTION: SHH 0x1083b320 // FUNCTION: SHH 0x1083b330 // FUNCTION: SHH 0x1083b340 // FUNCTION: SHH 0x1083b350 // FUNCTION: SHH 0x1083b360 // FUNCTION: SHH360 0x82766010 // FUNCTION: SHH360 0x82766020 // FUNCTION: SHH360 0x82766030 // FUNCTION: SHH360 0x82766038 // STUB: SHH360 0x82766048
 
 // GLOBAL: SHH 0x118e9298
 const char* COLLISION_EVENT_TYPES[] = {
@@ -32,7 +32,7 @@ const char* COLLISION_EVENT_TYPES[] = {
 
 
 
-TActiveCollisionSound::TActiveCollisionSound(int objectID, TCollisionEventType eEventType, const TString& soundBankName, const TString& soundCueName) // FUNCTION: SHH 0x1083b3a0
+TActiveCollisionSound::TActiveCollisionSound(int objectID, TCollisionEventType eEventType, const TString& soundBankName, const TString& soundCueName) // FUNCTION: SHH 0x1083b3a0 // FUNCTION: SHH360 0x82767060
 {
 	m_sound.Init(*soundBankName, *soundCueName);
 	m_objectID = objectID;
@@ -46,7 +46,7 @@ void TActiveCollisionSound::Play(const TMatrix4& position, float volume, int obj
 }
 
 
-bool TActiveCollisionSound::IsPlaying() // FUNCTION: SHH 0x1083b4b0
+bool TActiveCollisionSound::IsPlaying() // FUNCTION: SHH 0x1083b4b0 // FUNCTION: SHH360 0x827660f0
 {
 	return m_sound.IsPlaying();
 }
@@ -55,13 +55,13 @@ bool TActiveCollisionSound::IsPlaying() // FUNCTION: SHH 0x1083b4b0
 
 
 
-void TCollisionSound::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1083b4d0 // The shared XML formatter helpers leave different inline stack reservations.
+void TCollisionSound::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1083b4d0 // The shared XML formatter helpers leave different inline stack reservations. // FUNCTION: SHH360 0x82769978
 {
 	f.XML_Attr("SoundBankName", m_soundBankName);
 	f.XML_Attr("SoundCueName", m_soundCueName);
 }
 
-void TCollisionSound::DetermineSoundName(TString& soundBankName, TString& soundCueName) // FUNCTION: SHH 0x1083b510
+void TCollisionSound::DetermineSoundName(TString& soundBankName, TString& soundCueName) // FUNCTION: SHH 0x1083b510 // FUNCTION: SHH360 0x827660f8
 {
 	soundBankName = m_soundBankName;
 	soundCueName = m_soundCueName;
@@ -71,13 +71,13 @@ void TCollisionSound::DetermineSoundName(TString& soundBankName, TString& soundC
 
 
 
-void TCollisionEvent::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1083b540
+void TCollisionEvent::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1083b540 // FUNCTION: SHH360 0x8276a710
 {
 	f.XML_EnumAttr("EventName", reinterpret_cast<int&>(m_eEventType), COLLISION_EVENT_TYPES);
 	f.XML_ElementList("CollisionSound", m_dSoundList, 0x7fffffff);
 }
 
-void TCollisionEvent::DetermineSoundName(TString& soundBankName, TString& soundCueName) // FUNCTION: SHH 0x1083b5a0
+void TCollisionEvent::DetermineSoundName(TString& soundBankName, TString& soundCueName) // FUNCTION: SHH 0x1083b5a0 // FUNCTION: SHH360 0x82767528
 {
 	int index = TGO::RandInt(m_dSoundList.Length());
 	m_dSoundList[index].DetermineSoundName(soundBankName, soundCueName);
@@ -86,13 +86,13 @@ void TCollisionEvent::DetermineSoundName(TString& soundBankName, TString& soundC
 
 
 
-void TCollisionMaterial::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1083b5f0
+void TCollisionMaterial::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1083b5f0 // FUNCTION: SHH360 0x8276b988
 {
 	f.XML_Attr("MaterialName", m_materialName);
 	f.XML_ElementList("CollisionEvent", m_dEventList, 0x7fffffff);
 }
 
-void TCollisionMaterial::DetermineSoundName(TCollisionEventType eEventType, TString& soundBankName, TString& soundCueName) // FUNCTION: SHH 0x1083b640
+void TCollisionMaterial::DetermineSoundName(TCollisionEventType eEventType, TString& soundBankName, TString& soundCueName) // FUNCTION: SHH 0x1083b640 // FUNCTION: SHH360 0x82767578
 {
 	for (int i = 0, numEvents = m_dEventList.Length(); i < numEvents; ++i)
 	{
@@ -104,12 +104,12 @@ void TCollisionMaterial::DetermineSoundName(TCollisionEventType eEventType, TStr
 
 
 
-void TCollisionSoundEntry::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1083b6b0
+void TCollisionSoundEntry::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1083b6b0 // FUNCTION: SHH360 0x8276c770
 {
 	f.XML_ElementList("CollisionMaterial", m_dMaterialList, 0x7fffffff);
 }
 
-void TCollisionSoundEntry::DetermineSoundName(const TIDString& materialName, TCollisionEventType eEventType, TString& soundBankName, TString& soundCueName) // FUNCTION: SHH 0x1083b6f0 // The material-name comparison emits more instructions than retail.
+void TCollisionSoundEntry::DetermineSoundName(const TIDString& materialName, TCollisionEventType eEventType, TString& soundBankName, TString& soundCueName) // FUNCTION: SHH 0x1083b6f0 // The material-name comparison emits more instructions than retail. // STUB: SHH360 0x827676c8
 {
 	for (int i = 0, numMaterials = m_dMaterialList.Length(); i < numMaterials; ++i)
 	{
@@ -125,24 +125,24 @@ void TCollisionSoundEntry::DetermineSoundName(const TIDString& materialName, TCo
 
 
 
-ICollisionSoundManager::ICollisionSoundManager() // FUNCTION: SHH 0x1083b930
+ICollisionSoundManager::ICollisionSoundManager() // FUNCTION: SHH 0x1083b930 // FUNCTION: SHH360 0x827683d8
 {
 	m_TimeActive = 0.0f;
 	managerFlags |= MANAGERFLAG_SINGLETON;
 }
 
-ICollisionSoundManager::~ICollisionSoundManager() // FUNCTION: SHH 0x1083b9c0
+ICollisionSoundManager::~ICollisionSoundManager() // FUNCTION: SHH 0x1083b9c0 // FUNCTION: SHH360 0x8276b468
 {
 	CleanupSingleton();
 }
 
-void ICollisionSoundManager::CleanupSingleton() // FUNCTION: SHH 0x1083ba40
+void ICollisionSoundManager::CleanupSingleton() // FUNCTION: SHH 0x1083ba40 // FUNCTION: SHH360 0x8276b200
 {
 	CleanupStoppedSounds();
 	ClearAndDelete(m_dEntryList);
 }
 
-TCollisionSoundEntry* ICollisionSoundManager::FindEntry(const TString& entryName) const // FUNCTION: SHH 0x1083ba70
+TCollisionSoundEntry* ICollisionSoundManager::FindEntry(const TString& entryName) const // FUNCTION: SHH 0x1083ba70 // FUNCTION: SHH360 0x827678e0
 {
 	for (int i = 0, numEntries = m_dEntryList.Length(); i < numEntries; ++i)
 	{
@@ -155,7 +155,7 @@ TCollisionSoundEntry* ICollisionSoundManager::FindEntry(const TString& entryName
 	return 0;
 }
 
-TActiveCollisionSound* ICollisionSoundManager::FindActiveSound(int objectID, TCollisionEventType eEventType) const // FUNCTION: SHH 0x1083bb00
+TActiveCollisionSound* ICollisionSoundManager::FindActiveSound(int objectID, TCollisionEventType eEventType) const // FUNCTION: SHH 0x1083bb00 // FUNCTION: SHH360 0x82767a08
 {
 	for (int i = 0, numActive = m_dActiveSoundList.Length(); i < numActive; ++i)
 	{
@@ -167,7 +167,7 @@ TActiveCollisionSound* ICollisionSoundManager::FindActiveSound(int objectID, TCo
 	return 0;
 }
 
-void ICollisionSoundManager::PreCacheSoundEntry(const TString& entryName) // FUNCTION: SHH 0x1083bbb0
+void ICollisionSoundManager::PreCacheSoundEntry(const TString& entryName) // FUNCTION: SHH 0x1083bbb0 // STUB: SHH360 0x8276a780
 {
 	if (FindEntry(entryName))
 		return;
@@ -182,7 +182,7 @@ void ICollisionSoundManager::PreCacheSoundEntry(const TString& entryName) // FUN
 	m_dEntryList.Add(pSoundEntry);
 }
 
-bool ICollisionSoundManager::LoadCollisionEntryList() // FUNCTION: SHH 0x1083bdd0
+bool ICollisionSoundManager::LoadCollisionEntryList() // FUNCTION: SHH 0x1083bdd0 // FUNCTION: SHH360 0x8276db00
 {
 	for (int i = 0, num = m_dEntryList.Length(); i < num; ++i)
 	{
@@ -193,7 +193,7 @@ bool ICollisionSoundManager::LoadCollisionEntryList() // FUNCTION: SHH 0x1083bdd
 	return true;
 }
 
-bool ICollisionSoundManager::Init() // FUNCTION: SHH 0x1083be80
+bool ICollisionSoundManager::Init() // FUNCTION: SHH 0x1083be80 // FUNCTION: SHH360 0x82766148
 {
 	if (!IEntity::Init())
 		return false;
@@ -202,7 +202,7 @@ bool ICollisionSoundManager::Init() // FUNCTION: SHH 0x1083be80
 }
 
 
-void ICollisionSoundManager::InitInLevel() // FUNCTION: SHH 0x1083bea0
+void ICollisionSoundManager::InitInLevel() // FUNCTION: SHH 0x1083bea0 // FUNCTION: SHH360 0x8276dbd8
 {
 	TArray<IDynamicMesh*> dList;
 	TGO::List_GetNearObject(reinterpret_cast<TArray<IObject*>&>(dList), TProximity(),
@@ -219,7 +219,7 @@ void ICollisionSoundManager::InitInLevel() // FUNCTION: SHH 0x1083bea0
 		return;
 }
 
-void ICollisionSoundManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1083bff0 // The active-list check and time update need original-path comparison.
+void ICollisionSoundManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1083bff0 // The active-list check and time update need original-path comparison. // FUNCTION: SHH360 0x82769200
 {
 	CleanupStoppedSounds();
 
@@ -231,7 +231,7 @@ void ICollisionSoundManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0
 	}
 }
 
-void ICollisionSoundManager::CleanupStoppedSounds() // FUNCTION: SHH 0x1083c080
+void ICollisionSoundManager::CleanupStoppedSounds() // FUNCTION: SHH 0x1083c080 // FUNCTION: SHH360 0x82768ca0
 {
 	for (int i = m_dActiveSoundList.Length() - 1; i >= 0; --i)
 	{
@@ -244,7 +244,7 @@ void ICollisionSoundManager::CleanupStoppedSounds() // FUNCTION: SHH 0x1083c080
 	}
 }
 
-void ICollisionSoundManager::DetermineEventType(const TEventParams_Bump& params, TCollisionEventType& eEventType) // FUNCTION: SHH 0x1083c150
+void ICollisionSoundManager::DetermineEventType(const TEventParams_Bump& params, TCollisionEventType& eEventType) // FUNCTION: SHH 0x1083c150 // FUNCTION: SHH360 0x82767108
 {
 	eEventType = CollisionEventType_None;
 
@@ -280,18 +280,18 @@ void ICollisionSoundManager::DetermineEventType(const TEventParams_Bump& params,
 	bool bNoEvent = true;
 }
 
-void ICollisionSoundManager::DetermineSoundPosition(const TEventParams_Bump& params, TMatrix4& matrix) // FUNCTION: SHH 0x1083c2f0
+void ICollisionSoundManager::DetermineSoundPosition(const TEventParams_Bump& params, TMatrix4& matrix) // FUNCTION: SHH 0x1083c2f0 // FUNCTION: SHH360 0x82766180
 {
 	matrix.Identity();
 	matrix.rl = params.m_contactPoint;
 }
 
-void ICollisionSoundManager::DetermineSoundVolume(const TEventParams_Bump& params, float& volume) // FUNCTION: SHH 0x1083c330
+void ICollisionSoundManager::DetermineSoundVolume(const TEventParams_Bump& params, float& volume) // FUNCTION: SHH 0x1083c330 // STUB: SHH360 0x827661d8
 {
 	volume = params.m_incomingVelocity.Length() / 200.0;
 }
 
-void ICollisionSoundManager::PlaySound(int objectID, const TEventParams_Bump& params, const TString& entryName) // FUNCTION: SHH 0x1083c360
+void ICollisionSoundManager::PlaySound(int objectID, const TEventParams_Bump& params, const TString& entryName) // FUNCTION: SHH 0x1083c360 // STUB: SHH360 0x82769288
 {
 	if (TGO::GetTotalElapsedGameTime() < 5.0f)
 		return;
@@ -337,45 +337,45 @@ void ICollisionSoundManager::PlaySound(int objectID, const TEventParams_Bump& pa
 }
 
 // Header-owned RTTI and compiler-generated functions in ICollisionSoundManager.obj:
-// FUNCTION: SHH 0x1083cc00 ?GetTypeInfo@ICollisionSoundManager@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1083cc30 ?IsTypeOf@ICollisionSoundManager@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x1083ccc0 ?GetParentTypeInfo@ICollisionSoundManager@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1083ccf0 ?GetTypeName@ICollisionSoundManager@@UAEPBDXZ
-// FUNCTION: SHH 0x1083cd10 ?IsEditorType@ICollisionSoundManager@@UBE_NXZ
-// FUNCTION: SHH 0x1083cd20 ??_GICollisionSoundManager@@UAEPAXI@Z
-// FUNCTION: SHH 0x10841730 ??1TCollisionSound@@QAE@XZ
-// FUNCTION: SHH 0x10841790 ??1TCollisionEvent@@QAE@XZ
-// FUNCTION: SHH 0x108417b0 ??1TCollisionMaterial@@QAE@XZ
-// FUNCTION: SHH 0x10844ff0 ??_G?$TScriptDefTemplate@UICollisionSoundManager@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x1083cc00 ?GetTypeInfo@ICollisionSoundManager@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82768498
+// FUNCTION: SHH 0x1083cc30 ?IsTypeOf@ICollisionSoundManager@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x827684d0
+// FUNCTION: SHH 0x1083ccc0 ?GetParentTypeInfo@ICollisionSoundManager@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82768560
+// FUNCTION: SHH 0x1083ccf0 ?GetTypeName@ICollisionSoundManager@@UAEPBDXZ // FUNCTION: SHH360 0x82768480
+// FUNCTION: SHH 0x1083cd10 ?IsEditorType@ICollisionSoundManager@@UBE_NXZ // FUNCTION: SHH360 0x82768490
+// FUNCTION: SHH 0x1083cd20 ??_GICollisionSoundManager@@UAEPAXI@Z // FUNCTION: SHH360 0x8276b790
+// FUNCTION: SHH 0x10841730 ??1TCollisionSound@@QAE@XZ // FUNCTION: SHH360 0x82766b38
+// FUNCTION: SHH 0x10841790 ??1TCollisionEvent@@QAE@XZ // FUNCTION: SHH360 0x82768a18
+// FUNCTION: SHH 0x108417b0 ??1TCollisionMaterial@@QAE@XZ // FUNCTION: SHH360 0x827697e0
+// FUNCTION: SHH 0x10844ff0 ??_G?$TScriptDefTemplate@UICollisionSoundManager@@@@UAEPAXI@Z // STUB: SHH360 0x82766338
 
-// FUNCTION: SHH 0x1083cff0 ??0?$TArray@PAUTCollisionSoundEntry@@@@QAE@XZ
-// FUNCTION: SHH 0x1083d070 ??1?$TArray@PAUTCollisionSoundEntry@@@@UAE@XZ
-// FUNCTION: SHH 0x1083d160 ?OnHeapSwitch@?$TArray@PAUTCollisionSoundEntry@@@@UAEXXZ
-// FUNCTION: SHH 0x1083d1a0 ?OnHeapReset@?$TArray@PAUTCollisionSoundEntry@@@@UAEXXZ
-// FUNCTION: SHH 0x1083d260 ?Add@?$TArray@PAUTCollisionSoundEntry@@@@QAEHABQAUTCollisionSoundEntry@@@Z
-// FUNCTION: SHH 0x1083d3c0 ??0?$TArray@PAUTActiveCollisionSound@@@@QAE@XZ
-// FUNCTION: SHH 0x1083d440 ??1?$TArray@PAUTActiveCollisionSound@@@@UAE@XZ
-// FUNCTION: SHH 0x1083d530 ?OnHeapSwitch@?$TArray@PAUTActiveCollisionSound@@@@UAEXXZ
-// FUNCTION: SHH 0x1083d570 ?OnHeapReset@?$TArray@PAUTActiveCollisionSound@@@@UAEXXZ
-// FUNCTION: SHH 0x1083d630 ?Add@?$TArray@PAUTActiveCollisionSound@@@@QAEHABQAUTActiveCollisionSound@@@Z
-// FUNCTION: SHH 0x1083d790 ?Remove@?$TArray@PAUTActiveCollisionSound@@@@QAE_NH@Z
-// FUNCTION: SHH 0x1083ed00 ??_G?$TArray@PAUTCollisionSoundEntry@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1083ed40 ??_G?$TArray@PAUTActiveCollisionSound@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1083f6b0 ?Clear@?$TArray@PAUTCollisionSoundEntry@@@@QAEXXZ
-// FUNCTION: SHH 0x1083f730 ?At@?$TArray@PAUTCollisionSoundEntry@@@@QAEAAPAUTCollisionSoundEntry@@H@Z
-// FUNCTION: SHH 0x1083f820 ?At@?$TArray@PAUTCollisionSoundEntry@@@@QBEABQAUTCollisionSoundEntry@@H@Z
-// FUNCTION: SHH 0x1083f910 ?Expand@?$TArray@PAUTCollisionSoundEntry@@@@AAEXH@Z
-// FUNCTION: SHH 0x1083f9b0 ?MoveToNewBuffer@?$TArray@PAUTCollisionSoundEntry@@@@AAEXXZ
-// FUNCTION: SHH 0x1083fa60 ?At@?$TArray@PAUTActiveCollisionSound@@@@QAEAAPAUTActiveCollisionSound@@H@Z
-// FUNCTION: SHH 0x1083fb50 ?At@?$TArray@PAUTActiveCollisionSound@@@@QBEABQAUTActiveCollisionSound@@H@Z
-// FUNCTION: SHH 0x1083fc40 ?Erase@?$TArray@PAUTActiveCollisionSound@@@@QAEXPAPAUTActiveCollisionSound@@0@Z
-// FUNCTION: SHH 0x1083fd20 ?Expand@?$TArray@PAUTActiveCollisionSound@@@@AAEXH@Z
-// FUNCTION: SHH 0x1083fdc0 ?MoveToNewBuffer@?$TArray@PAUTActiveCollisionSound@@@@AAEXXZ
-// FUNCTION: SHH 0x10841e30 ?SetAllocLength@?$TArray@PAUTCollisionSoundEntry@@@@QAEXH@Z
-// FUNCTION: SHH 0x10841fe0 ?Allocate@?$TArray@PAUTCollisionSoundEntry@@@@CAPAPAUTCollisionSoundEntry@@H@Z
-// FUNCTION: SHH 0x10842030 ?SetAllocLength@?$TArray@PAUTActiveCollisionSound@@@@QAEXH@Z
-// FUNCTION: SHH 0x108421e0 ?Allocate@?$TArray@PAUTActiveCollisionSound@@@@CAPAPAUTActiveCollisionSound@@H@Z
-// FUNCTION: SHH 0x10843950 ?Erase@?$TArray@PAUTCollisionSoundEntry@@@@QAEXPAPAUTCollisionSoundEntry@@0@Z
+// FUNCTION: SHH 0x1083cff0 ??0?$TArray@PAUTCollisionSoundEntry@@@@QAE@XZ // FUNCTION: SHH360 0x82766418
+// FUNCTION: SHH 0x1083d070 ??1?$TArray@PAUTCollisionSoundEntry@@@@UAE@XZ // FUNCTION: SHH360 0x82767b40
+// FUNCTION: SHH 0x1083d160 ?OnHeapSwitch@?$TArray@PAUTCollisionSoundEntry@@@@UAEXXZ // FUNCTION: SHH360 0x82766470
+// FUNCTION: SHH 0x1083d1a0 ?OnHeapReset@?$TArray@PAUTCollisionSoundEntry@@@@UAEXXZ // FUNCTION: SHH360 0x82767bb8
+// FUNCTION: SHH 0x1083d260 ?Add@?$TArray@PAUTCollisionSoundEntry@@@@QAEHABQAUTCollisionSoundEntry@@@Z // FUNCTION: SHH360 0x82768de8
+// FUNCTION: SHH 0x1083d3c0 ??0?$TArray@PAUTActiveCollisionSound@@@@QAE@XZ // FUNCTION: SHH360 0x82766498
+// FUNCTION: SHH 0x1083d440 ??1?$TArray@PAUTActiveCollisionSound@@@@UAE@XZ // FUNCTION: SHH360 0x82767c20
+// FUNCTION: SHH 0x1083d530 ?OnHeapSwitch@?$TArray@PAUTActiveCollisionSound@@@@UAEXXZ // FUNCTION: SHH360 0x827664f0
+// FUNCTION: SHH 0x1083d570 ?OnHeapReset@?$TArray@PAUTActiveCollisionSound@@@@UAEXXZ // FUNCTION: SHH360 0x82767c98
+// FUNCTION: SHH 0x1083d630 ?Add@?$TArray@PAUTActiveCollisionSound@@@@QAEHABQAUTActiveCollisionSound@@@Z // FUNCTION: SHH360 0x82768ec8
+// FUNCTION: SHH 0x1083d790 ?Remove@?$TArray@PAUTActiveCollisionSound@@@@QAE_NH@Z // FUNCTION: SHH360 0x827687c0
+// FUNCTION: SHH 0x1083ed00 ??_G?$TArray@PAUTCollisionSoundEntry@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82767d00
+// FUNCTION: SHH 0x1083ed40 ??_G?$TArray@PAUTActiveCollisionSound@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82767d50
+// FUNCTION: SHH 0x1083f6b0 ?Clear@?$TArray@PAUTCollisionSoundEntry@@@@QAEXXZ // FUNCTION: SHH360 0x82767dd0
+// FUNCTION: SHH 0x1083f730 ?At@?$TArray@PAUTCollisionSoundEntry@@@@QAEAAPAUTCollisionSoundEntry@@H@Z // FUNCTION: SHH360 0x82766760
+// FUNCTION: SHH 0x1083f820 ?At@?$TArray@PAUTCollisionSoundEntry@@@@QBEABQAUTCollisionSoundEntry@@H@Z // FUNCTION: SHH360 0x827667e8
+// FUNCTION: SHH 0x1083f910 ?Expand@?$TArray@PAUTCollisionSoundEntry@@@@AAEXH@Z // STUB: SHH360 0x82768870
+// FUNCTION: SHH 0x1083f9b0 ?MoveToNewBuffer@?$TArray@PAUTCollisionSoundEntry@@@@AAEXXZ // FUNCTION: SHH360 0x82767e18
+// FUNCTION: SHH 0x1083fa60 ?At@?$TArray@PAUTActiveCollisionSound@@@@QAEAAPAUTActiveCollisionSound@@H@Z // FUNCTION: SHH360 0x82766890
+// FUNCTION: SHH 0x1083fb50 ?At@?$TArray@PAUTActiveCollisionSound@@@@QBEABQAUTActiveCollisionSound@@H@Z // FUNCTION: SHH360 0x82766918
+// FUNCTION: SHH 0x1083fc40 ?Erase@?$TArray@PAUTActiveCollisionSound@@@@QAEXPAPAUTActiveCollisionSound@@0@Z // FUNCTION: SHH360 0x82767ea8
+// FUNCTION: SHH 0x1083fd20 ?Expand@?$TArray@PAUTActiveCollisionSound@@@@AAEXH@Z // STUB: SHH360 0x82768918
+// FUNCTION: SHH 0x1083fdc0 ?MoveToNewBuffer@?$TArray@PAUTActiveCollisionSound@@@@AAEXXZ // FUNCTION: SHH360 0x82767f50
+// FUNCTION: SHH 0x10841e30 ?SetAllocLength@?$TArray@PAUTCollisionSoundEntry@@@@QAEXH@Z // FUNCTION: SHH360 0x82767fe0
+// FUNCTION: SHH 0x10841fe0 ?Allocate@?$TArray@PAUTCollisionSoundEntry@@@@CAPAPAUTCollisionSoundEntry@@H@Z // FUNCTION: SHH360 0x82766c60
+// FUNCTION: SHH 0x10842030 ?SetAllocLength@?$TArray@PAUTActiveCollisionSound@@@@QAEXH@Z // FUNCTION: SHH360 0x827680f8
+// FUNCTION: SHH 0x108421e0 ?Allocate@?$TArray@PAUTActiveCollisionSound@@@@CAPAPAUTActiveCollisionSound@@H@Z // FUNCTION: SHH360 0x82766c90
+// FUNCTION: SHH 0x10843950 ?Erase@?$TArray@PAUTCollisionSoundEntry@@@@QAEXPAPAUTCollisionSoundEntry@@0@Z // FUNCTION: SHH360 0x82767378
 
 template TArray<TCollisionSoundEntry*>::TArray();
 template TArray<TCollisionSoundEntry*>::~TArray();
@@ -403,179 +403,179 @@ template TCollisionSoundEntry** TArray<TCollisionSoundEntry*>::Allocate(int);
 template void TArray<TActiveCollisionSound*>::SetAllocLength(int);
 template TActiveCollisionSound** TArray<TActiveCollisionSound*>::Allocate(int);
 template void TArray<TCollisionSoundEntry*>::Erase(TCollisionSoundEntry**, TCollisionSoundEntry**);
-// FUNCTION: SHH 0x1083ed80 ?At@?$TArray@UTCollisionSound@@@@QAEAAUTCollisionSound@@H@Z
+// FUNCTION: SHH 0x1083ed80 ?At@?$TArray@UTCollisionSound@@@@QAEAAUTCollisionSound@@H@Z // FUNCTION: SHH360 0x82766558
 template TCollisionSound& TArray<TCollisionSound>::At(int);
-// FUNCTION: SHH 0x1083f3b0 ??1?$TArray@UTCollisionSound@@@@UAE@XZ
+// FUNCTION: SHH 0x1083f3b0 ??1?$TArray@UTCollisionSound@@@@UAE@XZ // FUNCTION: SHH360 0x82768690
 template TArray<TCollisionSound>::~TArray();
-// FUNCTION: SHH 0x1083f4b0 ?OnHeapSwitch@?$TArray@UTCollisionSound@@@@UAEXXZ
+// FUNCTION: SHH 0x1083f4b0 ?OnHeapSwitch@?$TArray@UTCollisionSound@@@@UAEXXZ // FUNCTION: SHH360 0x82766bc8
 template void TArray<TCollisionSound>::OnHeapSwitch();
-// FUNCTION: SHH 0x1083f4f0 ?OnHeapReset@?$TArray@UTCollisionSound@@@@UAEXXZ
+// FUNCTION: SHH 0x1083f4f0 ?OnHeapReset@?$TArray@UTCollisionSound@@@@UAEXXZ // FUNCTION: SHH360 0x82768730
 template void TArray<TCollisionSound>::OnHeapReset();
-// FUNCTION: SHH 0x1083f600 ??$Destroy@PAUTCollisionSound@@@opt@@YAXPAUTCollisionSound@@0@Z
+// FUNCTION: SHH 0x1083f600 ??$Destroy@PAUTCollisionSound@@@opt@@YAXPAUTCollisionSound@@0@Z // FUNCTION: SHH360 0x82767da0
 template void opt::Destroy<TCollisionSound*>(TCollisionSound*, TCollisionSound*);
-// FUNCTION: SHH 0x10841810 ??0?$TArray@UTCollisionSound@@@@QAE@XZ
+// FUNCTION: SHH 0x10841810 ??0?$TArray@UTCollisionSound@@@@QAE@XZ // FUNCTION: SHH360 0x82766b70
 template TArray<TCollisionSound>::TArray();
-// FUNCTION: SHH 0x10841890 ?SetLength@?$TArray@UTCollisionSound@@@@QAEXHABUTCollisionSound@@@Z
+// FUNCTION: SHH 0x10841890 ?SetLength@?$TArray@UTCollisionSound@@@@QAEXHABUTCollisionSound@@@Z // FUNCTION: SHH360 0x82768fa8
 template void TArray<TCollisionSound>::SetLength(int, TCollisionSound const&);
-// FUNCTION: SHH 0x108426b0 ??0?$TArray@UTCollisionSound@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x108426b0 ??0?$TArray@UTCollisionSound@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82769878
 template TArray<TCollisionSound>::TArray(TArray<TCollisionSound> const&);
-// FUNCTION: SHH 0x10842780 ?Add@?$TArray@UTCollisionSound@@@@QAEHABUTCollisionSound@@@Z
+// FUNCTION: SHH 0x10842780 ?Add@?$TArray@UTCollisionSound@@@@QAEHABUTCollisionSound@@@Z // FUNCTION: SHH360 0x827690c8
 template int TArray<TCollisionSound>::Add(TCollisionSound const&);
-// FUNCTION: SHH 0x108429c0 ?Erase@?$TArray@UTCollisionSound@@@@QAEXPAUTCollisionSound@@0@Z
+// FUNCTION: SHH 0x108429c0 ?Erase@?$TArray@UTCollisionSound@@@@QAEXPAUTCollisionSound@@0@Z // FUNCTION: SHH360 0x82768210
 template void TArray<TCollisionSound>::Erase(TCollisionSound*, TCollisionSound*);
-// FUNCTION: SHH 0x10842ac0 ?SetAllocLength@?$TArray@UTCollisionSound@@@@QAEXH@Z
+// FUNCTION: SHH 0x10842ac0 ?SetAllocLength@?$TArray@UTCollisionSound@@@@QAEXH@Z // FUNCTION: SHH360 0x82768a70
 template void TArray<TCollisionSound>::SetAllocLength(int);
-// FUNCTION: SHH 0x10842c30 ?Expand@?$TArray@UTCollisionSound@@@@AAEXH@Z
+// FUNCTION: SHH 0x10842c30 ?Expand@?$TArray@UTCollisionSound@@@@AAEXH@Z // STUB: SHH360 0x82768b68
 template void TArray<TCollisionSound>::Expand(int);
-// FUNCTION: SHH 0x10843da0 ?Allocate@?$TArray@UTCollisionSound@@@@CAPAUTCollisionSound@@H@Z
+// FUNCTION: SHH 0x10843da0 ?Allocate@?$TArray@UTCollisionSound@@@@CAPAUTCollisionSound@@H@Z // FUNCTION: SHH360 0x82766e60
 template TCollisionSound* TArray<TCollisionSound>::Allocate(int);
-// FUNCTION: SHH 0x10843df0 ?MoveToNewBuffer@?$TArray@UTCollisionSound@@@@AAEXXZ
+// FUNCTION: SHH 0x10843df0 ?MoveToNewBuffer@?$TArray@UTCollisionSound@@@@AAEXXZ // FUNCTION: SHH360 0x82768c10
 template void TArray<TCollisionSound>::MoveToNewBuffer();
-// FUNCTION: SHH 0x108447a0 ?Reset@?$TArray@UTCollisionSound@@@@QAEXXZ
+// FUNCTION: SHH 0x108447a0 ?Reset@?$TArray@UTCollisionSound@@@@QAEXXZ // FUNCTION: SHH360 0x82768348
 template void TArray<TCollisionSound>::Reset();
-// FUNCTION: SHH 0x10844860 ??$Add@PBUTCollisionSound@@@?$TArray@UTCollisionSound@@@@QAEXPBUTCollisionSound@@0@Z
+// FUNCTION: SHH 0x10844860 ??$Add@PBUTCollisionSound@@@?$TArray@UTCollisionSound@@@@QAEXPBUTCollisionSound@@0@Z // FUNCTION: SHH360 0x827691c0
 template void TArray<TCollisionSound>::Add<TCollisionSound const*>(TCollisionSound const*, TCollisionSound const*);
-// FUNCTION: SHH 0x1083f5c0 ??_E?$TArray@UTCollisionSound@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10843d10 ?Add@?$TArray@UTCollisionSound@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x1083f5c0 ??_E?$TArray@UTCollisionSound@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82768820
+// FUNCTION: SHH 0x10843d10 ?Add@?$TArray@UTCollisionSound@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x827694f0
 template void TArray<TCollisionSound>::Add(TArray<TCollisionSound> const&);
-// FUNCTION: SHH 0x10843c30 ??4?$TArray@UTCollisionSound@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10843c30 ??4?$TArray@UTCollisionSound@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x827698e8
 template TArray<TCollisionSound>& TArray<TCollisionSound>::operator=(TArray<TCollisionSound> const&);
-// FUNCTION: SHH 0x1083fe70 ??$XML_ElementList@UTCollisionSound@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCollisionSound@@@@H@Z
+// FUNCTION: SHH 0x1083fe70 ??$XML_ElementList@UTCollisionSound@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCollisionSound@@@@H@Z // FUNCTION: SHH360 0x82769b98
 template void TXMLPropertyTextStreamReader::XML_ElementList<TCollisionSound>(TXMLPropertyFormatter&, char const*, TArray<TCollisionSound>&, int);
-// FUNCTION: SHH 0x10840030 ??$XML_ElementList@UTCollisionSound@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCollisionSound@@@@H@Z
+// FUNCTION: SHH 0x10840030 ??$XML_ElementList@UTCollisionSound@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCollisionSound@@@@H@Z // FUNCTION: SHH360 0x82769d18
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TCollisionSound>(TXMLPropertyFormatter&, char const*, TArray<TCollisionSound>&, int);
-// FUNCTION: SHH 0x10840180 ??$XML_ElementList@UTCollisionSound@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCollisionSound@@@@H@Z
+// FUNCTION: SHH 0x10840180 ??$XML_ElementList@UTCollisionSound@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCollisionSound@@@@H@Z // STUB: SHH360 0x82769e68
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TCollisionSound>(TXMLPropertyFormatter&, char const*, TArray<TCollisionSound>&, int);
 
-// FUNCTION: SHH 0x1083cd60 ??0?$TArray@UTCollisionMaterial@@@@QAE@XZ
+// FUNCTION: SHH 0x1083cd60 ??0?$TArray@UTCollisionMaterial@@@@QAE@XZ // FUNCTION: SHH360 0x82766398
 template TArray<TCollisionMaterial>::TArray();
-// FUNCTION: SHH 0x1083cde0 ??1?$TArray@UTCollisionMaterial@@@@UAE@XZ
+// FUNCTION: SHH 0x1083cde0 ??1?$TArray@UTCollisionMaterial@@@@UAE@XZ // FUNCTION: SHH360 0x8276a3f0
 template TArray<TCollisionMaterial>::~TArray();
-// FUNCTION: SHH 0x1083cee0 ?OnHeapSwitch@?$TArray@UTCollisionMaterial@@@@UAEXXZ
+// FUNCTION: SHH 0x1083cee0 ?OnHeapSwitch@?$TArray@UTCollisionMaterial@@@@UAEXXZ // FUNCTION: SHH360 0x827663f0
 template void TArray<TCollisionMaterial>::OnHeapSwitch();
-// FUNCTION: SHH 0x1083cf20 ?OnHeapReset@?$TArray@UTCollisionMaterial@@@@UAEXXZ
+// FUNCTION: SHH 0x1083cf20 ?OnHeapReset@?$TArray@UTCollisionMaterial@@@@UAEXXZ // FUNCTION: SHH360 0x8276a490
 template void TArray<TCollisionMaterial>::OnHeapReset();
-// FUNCTION: SHH 0x1083dde0 ??$ClearAndDelete@U?$TArray@PAUTCollisionSoundEntry@@@@@@YAXAAU?$TArray@PAUTCollisionSoundEntry@@@@@Z
+// FUNCTION: SHH 0x1083dde0 ??$ClearAndDelete@U?$TArray@PAUTCollisionSoundEntry@@@@@@YAXAAU?$TArray@PAUTCollisionSoundEntry@@@@@Z // FUNCTION: SHH360 0x8276abe0
 template void ClearAndDelete<TArray<TCollisionSoundEntry*> >(TArray<TCollisionSoundEntry*>&);
-// FUNCTION: SHH 0x1083ee70 ?At@?$TArray@UTCollisionEvent@@@@QAEAAUTCollisionEvent@@H@Z
+// FUNCTION: SHH 0x1083ee70 ?At@?$TArray@UTCollisionEvent@@@@QAEAAUTCollisionEvent@@H@Z // FUNCTION: SHH360 0x82766608
 template TCollisionEvent& TArray<TCollisionEvent>::At(int);
-// FUNCTION: SHH 0x1083ef60 ?At@?$TArray@UTCollisionMaterial@@@@QAEAAUTCollisionMaterial@@H@Z
+// FUNCTION: SHH 0x1083ef60 ?At@?$TArray@UTCollisionMaterial@@@@QAEAAUTCollisionMaterial@@H@Z // FUNCTION: SHH360 0x827666b8
 template TCollisionMaterial& TArray<TCollisionMaterial>::At(int);
-// FUNCTION: SHH 0x1083f050 ??$Destroy@PAUTCollisionMaterial@@@opt@@YAXPAUTCollisionMaterial@@0@Z
+// FUNCTION: SHH 0x1083f050 ??$Destroy@PAUTCollisionMaterial@@@opt@@YAXPAUTCollisionMaterial@@0@Z // FUNCTION: SHH360 0x82769b68
 template void opt::Destroy<TCollisionMaterial*>(TCollisionMaterial*, TCollisionMaterial*);
-// FUNCTION: SHH 0x1083f100 ??1?$TArray@UTCollisionEvent@@@@UAE@XZ
+// FUNCTION: SHH 0x1083f100 ??1?$TArray@UTCollisionEvent@@@@UAE@XZ // FUNCTION: SHH360 0x827695f0
 template TArray<TCollisionEvent>::~TArray();
-// FUNCTION: SHH 0x1083f200 ?OnHeapSwitch@?$TArray@UTCollisionEvent@@@@UAEXXZ
+// FUNCTION: SHH 0x1083f200 ?OnHeapSwitch@?$TArray@UTCollisionEvent@@@@UAEXXZ // FUNCTION: SHH360 0x82766c40
 template void TArray<TCollisionEvent>::OnHeapSwitch();
-// FUNCTION: SHH 0x1083f240 ?OnHeapReset@?$TArray@UTCollisionEvent@@@@UAEXXZ
+// FUNCTION: SHH 0x1083f240 ?OnHeapReset@?$TArray@UTCollisionEvent@@@@UAEXXZ // FUNCTION: SHH360 0x82769698
 template void TArray<TCollisionEvent>::OnHeapReset();
-// FUNCTION: SHH 0x1083f350 ??$Destroy@PAUTCollisionEvent@@@opt@@YAXPAUTCollisionEvent@@0@Z
+// FUNCTION: SHH 0x1083f350 ??$Destroy@PAUTCollisionEvent@@@opt@@YAXPAUTCollisionEvent@@0@Z // FUNCTION: SHH360 0x82769480
 template void opt::Destroy<TCollisionEvent*>(TCollisionEvent*, TCollisionEvent*);
-// FUNCTION: SHH 0x10840350 ??$XML_ElementList@UTCollisionEvent@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCollisionEvent@@@@H@Z
+// FUNCTION: SHH 0x10840350 ??$XML_ElementList@UTCollisionEvent@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCollisionEvent@@@@H@Z // FUNCTION: SHH360 0x8276b4d0
 template void TXMLPropertyTextStreamReader::XML_ElementList<TCollisionEvent>(TXMLPropertyFormatter&, char const*, TArray<TCollisionEvent>&, int);
-// FUNCTION: SHH 0x108404e0 ??$XML_ElementList@UTCollisionEvent@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCollisionEvent@@@@H@Z
+// FUNCTION: SHH 0x108404e0 ??$XML_ElementList@UTCollisionEvent@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCollisionEvent@@@@H@Z // FUNCTION: SHH360 0x8276b238
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TCollisionEvent>(TXMLPropertyFormatter&, char const*, TArray<TCollisionEvent>&, int);
-// FUNCTION: SHH 0x10840600 ??$XML_ElementList@UTCollisionEvent@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCollisionEvent@@@@H@Z
+// FUNCTION: SHH 0x10840600 ??$XML_ElementList@UTCollisionEvent@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCollisionEvent@@@@H@Z // STUB: SHH360 0x8276ad30
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TCollisionEvent>(TXMLPropertyFormatter&, char const*, TArray<TCollisionEvent>&, int);
-// FUNCTION: SHH 0x108407d0 ??$XML_ElementList@UTCollisionMaterial@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCollisionMaterial@@@@H@Z
+// FUNCTION: SHH 0x108407d0 ??$XML_ElementList@UTCollisionMaterial@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCollisionMaterial@@@@H@Z // FUNCTION: SHH360 0x8276c520
 template void TXMLPropertyTextStreamReader::XML_ElementList<TCollisionMaterial>(TXMLPropertyFormatter&, char const*, TArray<TCollisionMaterial>&, int);
-// FUNCTION: SHH 0x108409a0 ??$XML_ElementList@UTCollisionMaterial@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCollisionMaterial@@@@H@Z
+// FUNCTION: SHH 0x108409a0 ??$XML_ElementList@UTCollisionMaterial@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCollisionMaterial@@@@H@Z // FUNCTION: SHH360 0x8276c368
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TCollisionMaterial>(TXMLPropertyFormatter&, char const*, TArray<TCollisionMaterial>&, int);
-// FUNCTION: SHH 0x10840af0 ??$XML_ElementList@UTCollisionMaterial@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCollisionMaterial@@@@H@Z
+// FUNCTION: SHH 0x10840af0 ??$XML_ElementList@UTCollisionMaterial@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCollisionMaterial@@@@H@Z // STUB: SHH360 0x8276bbe0
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TCollisionMaterial>(TXMLPropertyFormatter&, char const*, TArray<TCollisionMaterial>&, int);
-// FUNCTION: SHH 0x10841a00 ??0?$TArray@UTCollisionEvent@@@@QAE@XZ
+// FUNCTION: SHH 0x10841a00 ??0?$TArray@UTCollisionEvent@@@@QAE@XZ // FUNCTION: SHH360 0x82766be8
 template TArray<TCollisionEvent>::TArray();
-// FUNCTION: SHH 0x10841a80 ?SetLength@?$TArray@UTCollisionEvent@@@@QAEXHABUTCollisionEvent@@@Z
+// FUNCTION: SHH 0x10841a80 ?SetLength@?$TArray@UTCollisionEvent@@@@QAEXHABUTCollisionEvent@@@Z // FUNCTION: SHH360 0x8276b008
 template void TArray<TCollisionEvent>::SetLength(int, TCollisionEvent const&);
 // FUNCTION: SHH 0x10841be0 ??4?$TArray@UTCollisionMaterial@@@@QAEAAU0@ABU0@@Z
 template TArray<TCollisionMaterial>& TArray<TCollisionMaterial>::operator=(TArray<TCollisionMaterial> const&);
-// FUNCTION: SHH 0x10841cc0 ?SetLength@?$TArray@UTCollisionMaterial@@@@QAEXHABUTCollisionMaterial@@@Z
+// FUNCTION: SHH 0x10841cc0 ?SetLength@?$TArray@UTCollisionMaterial@@@@QAEXHABUTCollisionMaterial@@@Z // FUNCTION: SHH360 0x8276c1d0
 template void TArray<TCollisionMaterial>::SetLength(int, TCollisionMaterial const&);
-// FUNCTION: SHH 0x10842cd0 ??0?$TArray@UTCollisionEvent@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10842cd0 ??0?$TArray@UTCollisionEvent@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8276b680
 template TArray<TCollisionEvent>::TArray(TArray<TCollisionEvent> const&);
-// FUNCTION: SHH 0x10842da0 ?Add@?$TArray@UTCollisionEvent@@@@QAEHABUTCollisionEvent@@@Z
+// FUNCTION: SHH 0x10842da0 ?Add@?$TArray@UTCollisionEvent@@@@QAEHABUTCollisionEvent@@@Z // FUNCTION: SHH360 0x8276b0e0
 template int TArray<TCollisionEvent>::Add(TCollisionEvent const&);
-// FUNCTION: SHH 0x10842f90 ?Erase@?$TArray@UTCollisionEvent@@@@QAEXPAUTCollisionEvent@@0@Z
+// FUNCTION: SHH 0x10842f90 ?Erase@?$TArray@UTCollisionEvent@@@@QAEXPAUTCollisionEvent@@0@Z // FUNCTION: SHH360 0x8276a178
 template void TArray<TCollisionEvent>::Erase(TCollisionEvent*, TCollisionEvent*);
-// FUNCTION: SHH 0x10843090 ?SetAllocLength@?$TArray@UTCollisionEvent@@@@QAEXH@Z
+// FUNCTION: SHH 0x10843090 ?SetAllocLength@?$TArray@UTCollisionEvent@@@@QAEXH@Z // FUNCTION: SHH360 0x8276a978
 template void TArray<TCollisionEvent>::SetAllocLength(int);
-// FUNCTION: SHH 0x10843200 ?Expand@?$TArray@UTCollisionEvent@@@@AAEXH@Z
+// FUNCTION: SHH 0x10843200 ?Expand@?$TArray@UTCollisionEvent@@@@AAEXH@Z // STUB: SHH360 0x8276aa98
 template void TArray<TCollisionEvent>::Expand(int);
 // FUNCTION: SHH 0x108432a0 ?Reset@?$TArray@UTCollisionMaterial@@@@QAEXXZ
 template void TArray<TCollisionMaterial>::Reset();
 // FUNCTION: SHH 0x10843360 ?Add@?$TArray@UTCollisionMaterial@@@@QAEXABU1@@Z
 template void TArray<TCollisionMaterial>::Add(TArray<TCollisionMaterial> const&);
-// FUNCTION: SHH 0x108433f0 ?Add@?$TArray@UTCollisionMaterial@@@@QAEHABUTCollisionMaterial@@@Z
+// FUNCTION: SHH 0x108433f0 ?Add@?$TArray@UTCollisionMaterial@@@@QAEHABUTCollisionMaterial@@@Z // FUNCTION: SHH360 0x8276c290
 template int TArray<TCollisionMaterial>::Add(TCollisionMaterial const&);
-// FUNCTION: SHH 0x10843640 ?Erase@?$TArray@UTCollisionMaterial@@@@QAEXPAUTCollisionMaterial@@0@Z
+// FUNCTION: SHH 0x10843640 ?Erase@?$TArray@UTCollisionMaterial@@@@QAEXPAUTCollisionMaterial@@0@Z // FUNCTION: SHH360 0x8276ba58
 template void TArray<TCollisionMaterial>::Erase(TCollisionMaterial*, TCollisionMaterial*);
-// FUNCTION: SHH 0x10843740 ?SetAllocLength@?$TArray@UTCollisionMaterial@@@@QAEXH@Z
+// FUNCTION: SHH 0x10843740 ?SetAllocLength@?$TArray@UTCollisionMaterial@@@@QAEXH@Z // FUNCTION: SHH360 0x8276bf80
 template void TArray<TCollisionMaterial>::SetAllocLength(int);
-// FUNCTION: SHH 0x108438b0 ?Expand@?$TArray@UTCollisionMaterial@@@@AAEXH@Z
+// FUNCTION: SHH 0x108438b0 ?Expand@?$TArray@UTCollisionMaterial@@@@AAEXH@Z // STUB: SHH360 0x8276c098
 template void TArray<TCollisionMaterial>::Expand(int);
-// FUNCTION: SHH 0x10843f50 ??4?$TArray@UTCollisionEvent@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10843f50 ??4?$TArray@UTCollisionEvent@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8276b6f0
 template TArray<TCollisionEvent>& TArray<TCollisionEvent>::operator=(TArray<TCollisionEvent> const&);
-// FUNCTION: SHH 0x10844030 ?Add@?$TArray@UTCollisionEvent@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x10844030 ?Add@?$TArray@UTCollisionEvent@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x8276b3f8
 template void TArray<TCollisionEvent>::Add(TArray<TCollisionEvent> const&);
-// FUNCTION: SHH 0x108440c0 ?Allocate@?$TArray@UTCollisionEvent@@@@CAPAUTCollisionEvent@@H@Z
+// FUNCTION: SHH 0x108440c0 ?Allocate@?$TArray@UTCollisionEvent@@@@CAPAUTCollisionEvent@@H@Z // FUNCTION: SHH360 0x82766e88
 template TCollisionEvent* TArray<TCollisionEvent>::Allocate(int);
-// FUNCTION: SHH 0x10844110 ?MoveToNewBuffer@?$TArray@UTCollisionEvent@@@@AAEXXZ
+// FUNCTION: SHH 0x10844110 ?MoveToNewBuffer@?$TArray@UTCollisionEvent@@@@AAEXXZ // FUNCTION: SHH360 0x8276ab40
 template void TArray<TCollisionEvent>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10844260 ?Allocate@?$TArray@UTCollisionMaterial@@@@CAPAUTCollisionMaterial@@H@Z
+// FUNCTION: SHH 0x10844260 ?Allocate@?$TArray@UTCollisionMaterial@@@@CAPAUTCollisionMaterial@@H@Z // FUNCTION: SHH360 0x82766eb8
 template TCollisionMaterial* TArray<TCollisionMaterial>::Allocate(int);
-// FUNCTION: SHH 0x108442b0 ?MoveToNewBuffer@?$TArray@UTCollisionMaterial@@@@AAEXXZ
+// FUNCTION: SHH 0x108442b0 ?MoveToNewBuffer@?$TArray@UTCollisionMaterial@@@@AAEXXZ // FUNCTION: SHH360 0x8276c140
 template void TArray<TCollisionMaterial>::MoveToNewBuffer();
 // FUNCTION: SHH 0x10844330 ??$Add@PBUTCollisionMaterial@@@?$TArray@UTCollisionMaterial@@@@QAEXPBUTCollisionMaterial@@0@Z
 template void TArray<TCollisionMaterial>::Add<TCollisionMaterial const*>(TCollisionMaterial const*, TCollisionMaterial const*);
-// FUNCTION: SHH 0x108449b0 ?Reset@?$TArray@UTCollisionEvent@@@@QAEXXZ
+// FUNCTION: SHH 0x108449b0 ?Reset@?$TArray@UTCollisionEvent@@@@QAEXXZ // FUNCTION: SHH360 0x82769558
 template void TArray<TCollisionEvent>::Reset();
-// FUNCTION: SHH 0x10844a70 ??$Add@PBUTCollisionEvent@@@?$TArray@UTCollisionEvent@@@@QAEXPBUTCollisionEvent@@0@Z
+// FUNCTION: SHH 0x10844a70 ??$Add@PBUTCollisionEvent@@@?$TArray@UTCollisionEvent@@@@QAEXPBUTCollisionEvent@@0@Z // FUNCTION: SHH360 0x8276b1c0
 template void TArray<TCollisionEvent>::Add<TCollisionEvent const*>(TCollisionEvent const*, TCollisionEvent const*);
-// FUNCTION: SHH 0x10844ca0 ?CreateInstance@?$TScriptDefTemplate@UICollisionSoundManager@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10844ca0 ?CreateInstance@?$TScriptDefTemplate@UICollisionSoundManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82766260
 template IInstance* TScriptDefTemplate<ICollisionSoundManager>::CreateInstance();
-// FUNCTION: SHH 0x10844e20 ?GetTypeInfo@?$TScriptDefTemplate@UICollisionSoundManager@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10844e20 ?GetTypeInfo@?$TScriptDefTemplate@UICollisionSoundManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82767230
 template TTypeInfoPrim TScriptDefTemplate<ICollisionSoundManager>::GetTypeInfo();
-// FUNCTION: SHH 0x10844e50 ?CreateDefaultInstance@?$TScriptDefTemplate@UICollisionSoundManager@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10844e50 ?CreateDefaultInstance@?$TScriptDefTemplate@UICollisionSoundManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82768598
 template IInstance* TScriptDefTemplate<ICollisionSoundManager>::CreateDefaultInstance();
-// FUNCTION: SHH 0x1083ecc0 ??_E?$TArray@UTCollisionMaterial@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1083f310 ??_G?$TArray@UTCollisionEvent@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x1083ecc0 ??_E?$TArray@UTCollisionMaterial@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8276a5c0
+// FUNCTION: SHH 0x1083f310 ??_G?$TArray@UTCollisionEvent@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82769730
 
 // Template instances and helpers this unit emits (claimed by their names; they match only with their owners' headers).
-// FUNCTION: SHH 0x10843e70 ??$UninitializedCopy@PAUTCollisionSound@@PAU1@@opt@@YAXPAUTCollisionSound@@00@Z
-// FUNCTION: SHH 0x10844190 ??$UninitializedCopy@PAUTCollisionEvent@@PAU1@@opt@@YAXPAUTCollisionEvent@@00@Z
-// FUNCTION: SHH 0x10844370 ??$UninitializedCopy@PAUTCollisionMaterial@@PAU1@@opt@@YAXPAUTCollisionMaterial@@00@Z
-// FUNCTION: SHH 0x108448a0 ??$MoveOpt@PAUTCollisionSound@@PAU1@@detail@opt@@YAXPAUTCollisionSound@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10844ab0 ??$MoveOpt@PAUTCollisionEvent@@PAU1@@detail@opt@@YAXPAUTCollisionEvent@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10844b90 ??$MoveOpt@PAUTCollisionMaterial@@PAU1@@detail@opt@@YAXPAUTCollisionMaterial@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x10843e70 ??$UninitializedCopy@PAUTCollisionSound@@PAU1@@opt@@YAXPAUTCollisionSound@@00@Z // FUNCTION: SHH360 0x827682e8
+// FUNCTION: SHH 0x10844190 ??$UninitializedCopy@PAUTCollisionEvent@@PAU1@@opt@@YAXPAUTCollisionEvent@@00@Z // FUNCTION: SHH360 0x8276a648
+// FUNCTION: SHH 0x10844370 ??$UninitializedCopy@PAUTCollisionMaterial@@PAU1@@opt@@YAXPAUTCollisionMaterial@@00@Z // FUNCTION: SHH360 0x8276bf00
+// FUNCTION: SHH 0x108448a0 ??$MoveOpt@PAUTCollisionSound@@PAU1@@detail@opt@@YAXPAUTCollisionSound@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x827674b8
+// FUNCTION: SHH 0x10844ab0 ??$MoveOpt@PAUTCollisionEvent@@PAU1@@detail@opt@@YAXPAUTCollisionEvent@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8276a328
+// FUNCTION: SHH 0x10844b90 ??$MoveOpt@PAUTCollisionMaterial@@PAU1@@detail@opt@@YAXPAUTCollisionMaterial@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8276bb80
 
-// FUNCTION: SHH 0x10844460 ??$Serialize@UTCollisionSoundEntry@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTCollisionSoundEntry@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x10844460 ??$Serialize@UTCollisionSoundEntry@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTCollisionSoundEntry@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8276c7b0
 template void TXMLPropertyTextStreamWriter::Serialize<TCollisionSoundEntry>(TXMLPropertyFormatter&, const char*, TCollisionSoundEntry&, TArchive&);
-// FUNCTION: SHH 0x1083d800 ??$XML_ElementList@UTCollisionSound@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCollisionSound@@@@H@Z
+// FUNCTION: SHH 0x1083d800 ??$XML_ElementList@UTCollisionSound@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCollisionSound@@@@H@Z // STUB: SHH360 0x8276a520
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_ElementList<TCollisionSound>(char const*, TArray<TCollisionSound>&, int);
-// FUNCTION: SHH 0x1083d9e0 ??$XML_ElementList@UTCollisionEvent@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCollisionEvent@@@@H@Z
+// FUNCTION: SHH 0x1083d9e0 ??$XML_ElementList@UTCollisionEvent@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCollisionEvent@@@@H@Z // STUB: SHH360 0x8276b7f8
 template void TXMLPropertyFormatter::XML_ElementList<TCollisionEvent>(char const*, TArray<TCollisionEvent>&, int);
-// FUNCTION: SHH 0x1083dbe0 ??$XML_ElementList@UTCollisionMaterial@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCollisionMaterial@@@@H@Z
+// FUNCTION: SHH 0x1083dbe0 ??$XML_ElementList@UTCollisionMaterial@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCollisionMaterial@@@@H@Z // STUB: SHH360 0x8276c6d0
 template void TXMLPropertyFormatter::XML_ElementList<TCollisionMaterial>(char const*, TArray<TCollisionMaterial>&, int);
-// FUNCTION: SHH 0x10840cc0 ??$Res_DeserializeBinary@UTCollisionSoundEntry@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z
+// FUNCTION: SHH 0x10840cc0 ??$Res_DeserializeBinary@UTCollisionSoundEntry@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x8276ce30
 template void* TXMLDataLoader::Res_DeserializeBinary<TCollisionSoundEntry>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10841200 ??$Res_DeserializeText@UTCollisionSoundEntry@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z
+// FUNCTION: SHH 0x10841200 ??$Res_DeserializeText@UTCollisionSoundEntry@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x8276d208
 template void* TXMLDataLoader::Res_DeserializeText<TCollisionSoundEntry>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10842230 ??$XML_DeserializeBinary@UTCollisionSoundEntry@@@TXMLPropertyArchiveHandler@@QAE_NAAUTCollisionSoundEntry@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x10842230 ??$XML_DeserializeBinary@UTCollisionSoundEntry@@@TXMLPropertyArchiveHandler@@QAE_NAAUTCollisionSoundEntry@@AAUTArchive@@@Z // STUB: SHH360 0x8276cb08
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TCollisionSoundEntry>(TCollisionSoundEntry&, TArchive&);
-// FUNCTION: SHH 0x10842480 ??$XML_DeserializeText@UTCollisionSoundEntry@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTCollisionSoundEntry@@AAUTArchive@@HPAUTSaxParserInterface@@@Z
+// FUNCTION: SHH 0x10842480 ??$XML_DeserializeText@UTCollisionSoundEntry@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTCollisionSoundEntry@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x8276d140
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TCollisionSoundEntry>(char const*, TCollisionSoundEntry&, TArchive&, int, TSaxParserInterface*);
-// FUNCTION: SHH 0x108425b0 ??$XML_SerializeBinary@UTCollisionSoundEntry@@@TXMLPropertyArchiveHandler@@QAE_NAAUTCollisionSoundEntry@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x108425b0 ??$XML_SerializeBinary@UTCollisionSoundEntry@@@TXMLPropertyArchiveHandler@@QAE_NAAUTCollisionSoundEntry@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8276cc90
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TCollisionSoundEntry>(TCollisionSoundEntry&, TArchive&);
-// FUNCTION: SHH 0x10843a30 ??$Serialize@UTCollisionSoundEntry@@@TXMLPropertyFormatter@@AAEXPBDAAUTCollisionSoundEntry@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x10843a30 ??$Serialize@UTCollisionSoundEntry@@@TXMLPropertyFormatter@@AAEXPBDAAUTCollisionSoundEntry@@AAUTArchive@@@Z // STUB: SHH360 0x8276c930
 template void TXMLPropertyFormatter::Serialize<TCollisionSoundEntry>(char const*, TCollisionSoundEntry&, TArchive&);
-// FUNCTION: SHH 0x10843b40 ??$XML_DeserializeText@UTCollisionSoundEntry@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTCollisionSoundEntry@@AAUTTextReader@@PAUTSaxParserInterface@@@Z
+// FUNCTION: SHH 0x10843b40 ??$XML_DeserializeText@UTCollisionSoundEntry@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTCollisionSoundEntry@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x8276cd70
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TCollisionSoundEntry>(char const*, TCollisionSoundEntry&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x108445c0 ??$Deserialize@UTCollisionSoundEntry@@@TXMLPropertyFormatter@@AAEXPBDAAUTCollisionSoundEntry@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH 0x108445c0 ??$Deserialize@UTCollisionSoundEntry@@@TXMLPropertyFormatter@@AAEXPBDAAUTCollisionSoundEntry@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x8276c9d8
 template void TXMLPropertyFormatter::Deserialize<TCollisionSoundEntry>(char const*, TCollisionSoundEntry&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x1083df00 ??$XML_Deserialize@UTCollisionSoundEntry@@@TXMLDataLoader@@SA_NPBDAAUTCollisionSoundEntry@@ABUTFileName@@_N@Z
+// FUNCTION: SHH 0x1083df00 ??$XML_Deserialize@UTCollisionSoundEntry@@@TXMLDataLoader@@SA_NPBDAAUTCollisionSoundEntry@@ABUTFileName@@_N@Z // STUB: SHH360 0x8276d328
 template bool TXMLDataLoader::XML_Deserialize<TCollisionSoundEntry>(const char*, TCollisionSoundEntry&, const TFileName&, bool);
-// FUNCTION: SHH 0x10840e60 ??$XML_DeserializeDelegate@UTCollisionSoundEntry@@@TXMLDataLoader@@SA_NPBDAAUTCollisionSoundEntry@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z
+// FUNCTION: SHH 0x10840e60 ??$XML_DeserializeDelegate@UTCollisionSoundEntry@@@TXMLDataLoader@@SA_NPBDAAUTCollisionSoundEntry@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x827669a0
 template bool TXMLDataLoader::XML_DeserializeDelegate<TCollisionSoundEntry>(const char*, TCollisionSoundEntry&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
-// FUNCTION: SHH 0x108413c0 ??$XML_SerializeBinaryOnlyIfNeeded@UTCollisionSoundEntry@@@TXMLDataLoader@@SAXAAUTCollisionSoundEntry@@ABUTFileName@@I@Z
+// FUNCTION: SHH 0x108413c0 ??$XML_SerializeBinaryOnlyIfNeeded@UTCollisionSoundEntry@@@TXMLDataLoader@@SAXAAUTCollisionSoundEntry@@ABUTFileName@@I@Z // STUB: SHH360 0x8276cf30
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TCollisionSoundEntry>(TCollisionSoundEntry&, const TFileName&, unsigned int);

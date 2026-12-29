@@ -15,7 +15,7 @@
 
 
 
-hkVector4 physics::ToHavokVector(const TRotation& rot) // FUNCTION: SHH 0x10fa1190
+hkVector4 physics::ToHavokVector(const TRotation& rot) // FUNCTION: SHH 0x10fa1190 // STUB: SHH360 0x829caf40
 {
 	hkVector4 axis(rot.axis.x, rot.axis.y, rot.axis.z, 0.0f);
 	axis.normalize3();
@@ -26,28 +26,28 @@ hkVector4 physics::ToHavokVector(const TRotation& rot) // FUNCTION: SHH 0x10fa11
 }
 
 
-physics::TRigidBody* physics::GetRigidBody(const hkpCollidable* c) // FUNCTION: SHH 0x10fa12f0
+physics::TRigidBody* physics::GetRigidBody(const hkpCollidable* c) // FUNCTION: SHH 0x10fa12f0 // FUNCTION: SHH360 0x829cb418
 {
 	hkpRigidBody* rb = hkGetRigidBody(c);
 	if (rb)
 		return rtti_cast<TRigidBody>(reinterpret_cast<TRTTI*>(rb->getUserData()));
 	return 0;
 }
-physics::TPhantom* physics::GetPhantom(const hkpCollidable* c) // FUNCTION: SHH 0x10fa1340
+physics::TPhantom* physics::GetPhantom(const hkpCollidable* c) // FUNCTION: SHH 0x10fa1340 // FUNCTION: SHH360 0x829cb448
 {
 	hkpPhantom* phantom = hkGetPhantom(c);
 	if (phantom)
 		return rtti_cast<TPhantom>(reinterpret_cast<TRTTI*>(phantom->getUserData()));
 	return 0;
 }
-physics::TCharacterProxy* physics::GetCharacterProxy(const hkpCollidable* c) // FUNCTION: SHH 0x10fa1390
+physics::TCharacterProxy* physics::GetCharacterProxy(const hkpCollidable* c) // FUNCTION: SHH 0x10fa1390 // FUNCTION: SHH360 0x829cb478
 {
 	hkpPhantom* phantom = hkGetPhantom(c);
 	if (phantom)
 		return rtti_cast<TCharacterProxy>(reinterpret_cast<TRTTI*>(phantom->getUserData()));
 	return 0;
 }
-physics::TCollisionRep* physics::GetRep(const hkpCollidable* c) // FUNCTION: SHH 0x10fa13e0
+physics::TCollisionRep* physics::GetRep(const hkpCollidable* c) // FUNCTION: SHH 0x10fa13e0 // FUNCTION: SHH360 0x829cafe0
 {
 	unsigned long data = 0;
 	if (hkpRigidBody* r = hkGetRigidBody(c))
@@ -56,14 +56,14 @@ physics::TCollisionRep* physics::GetRep(const hkpCollidable* c) // FUNCTION: SHH
 		data = p->getUserData();
 	return reinterpret_cast<TCollisionRep*>(data);
 }
-IObject* physics::GetOwner(const hkpCollidable* c) // FUNCTION: SHH 0x10fa1460
+IObject* physics::GetOwner(const hkpCollidable* c) // FUNCTION: SHH 0x10fa1460 // FUNCTION: SHH360 0x829cb038
 {
 	TCollisionRep* rep = GetRep(c);
 	if (rep)
 		return rep->GetOwner();
 	return 0;
 }
-IObject* physics::GetOwner(hkpCharacterProxy* c) // FUNCTION: SHH 0x10fa1490
+IObject* physics::GetOwner(hkpCharacterProxy* c) // FUNCTION: SHH 0x10fa1490 // FUNCTION: SHH360 0x829cb0a0
 {
 	hkpShapePhantom* phantom = c->getShapePhantom();
 	if (phantom && phantom->getUserData())
@@ -71,7 +71,7 @@ IObject* physics::GetOwner(hkpCharacterProxy* c) // FUNCTION: SHH 0x10fa1490
 	return 0;
 }
 
-void physics::AddToWorld(hkpRigidBody* pEntity) // FUNCTION: SHH 0x10fa14e0
+void physics::AddToWorld(hkpRigidBody* pEntity) // FUNCTION: SHH 0x10fa14e0 // FUNCTION: SHH360 0x829cb0f0
 {
 	if (!pEntity->getWorld())
 	{
@@ -83,13 +83,13 @@ void physics::AddToWorld(hkpRigidBody* pEntity) // FUNCTION: SHH 0x10fa14e0
 	}
 }
 
-void physics::AddToWorld(hkpPhantom* phantom) // FUNCTION: SHH 0x10fa1570
+void physics::AddToWorld(hkpPhantom* phantom) // FUNCTION: SHH 0x10fa1570 // FUNCTION: SHH360 0x829cb180
 {
 	if (!phantom->getWorld())
 		TPhysicsManager::Instance()->GetWorld()->GetHavokWorld()->addPhantom(phantom);
 }
 
-void physics::RemoveFromWorld(hkpRigidBody* pEntity) // FUNCTION: SHH 0x10fa15e0
+void physics::RemoveFromWorld(hkpRigidBody* pEntity) // FUNCTION: SHH 0x10fa15e0 // FUNCTION: SHH360 0x829cb1f8
 {
 	if (pEntity->getWorld())
 	{
@@ -101,7 +101,7 @@ void physics::RemoveFromWorld(hkpRigidBody* pEntity) // FUNCTION: SHH 0x10fa15e0
 	}
 }
 
-void physics::RemoveFromWorld(hkpPhantom* phantom) // FUNCTION: SHH 0x10fa1670
+void physics::RemoveFromWorld(hkpPhantom* phantom) // FUNCTION: SHH 0x10fa1670 // FUNCTION: SHH360 0x829cb300
 {
 	int index = TPhysicsManager::Instance()->GetWorld()->GetHavokWorld()->getPhantoms().indexOf(phantom);
 	if (index != -1)
@@ -109,7 +109,7 @@ void physics::RemoveFromWorld(hkpPhantom* phantom) // FUNCTION: SHH 0x10fa1670
 }
 
 
-unsigned int physics::GetLastShapeKeyFromHierarchy(const unsigned int* keys) // FUNCTION: SHH 0x10fa1770
+unsigned int physics::GetLastShapeKeyFromHierarchy(const unsigned int* keys) // FUNCTION: SHH 0x10fa1770 // FUNCTION: SHH360 0x829cb288
 {
 	enum { INVALID_SHAPE_KEY = -1, MAX_SHAPE_KEYS = 8 };
 	unsigned int lastKey = INVALID_SHAPE_KEY;
@@ -118,5 +118,5 @@ unsigned int physics::GetLastShapeKeyFromHierarchy(const unsigned int* keys) // 
 	return lastKey;
 }
 
-// FUNCTION: SHH 0x10fa1940 ??$rtti_cast@UTCharacterProxy@physics@@@@YAPAUTCharacterProxy@physics@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10fa1940 ??$rtti_cast@UTCharacterProxy@physics@@@@YAPAUTCharacterProxy@physics@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x829cb3a8
 template physics::TCharacterProxy* rtti_cast<physics::TCharacterProxy>(TRTTI*);

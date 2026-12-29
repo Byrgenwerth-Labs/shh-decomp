@@ -35,7 +35,7 @@
 
 
 
-TAISensorCoverRegion::TAISensorCoverRegion() : m_bUseFOV(false) // FUNCTION: SHH 0x1068ef30
+TAISensorCoverRegion::TAISensorCoverRegion() : m_bUseFOV(false) // FUNCTION: SHH 0x1068ef30 // FUNCTION: SHH360 0x82638360
 {
 
 }
@@ -48,18 +48,18 @@ TAISensorCoverRegion::TAISensorCoverRegion() : m_bUseFOV(false) // FUNCTION: SHH
 
 
 
-void TAISensorCoverRegion::Save() // FUNCTION: SHH 0x1068ef60
+void TAISensorCoverRegion::Save() // FUNCTION: SHH 0x1068ef60 // FUNCTION: SHH360 0x826383b0
 {
 
 }
 
-void TAISensorCoverRegion::Load() // FUNCTION: SHH 0x1068ef70
+void TAISensorCoverRegion::Load() // FUNCTION: SHH 0x1068ef70 // FUNCTION: SHH360 0x826383b8
 {
 
 }
 
 
-bool TAISensorCoverRegion::SetupValidator(TAIHintValidatorStruct& validator) // FUNCTION: SHH 0x1068ef80
+bool TAISensorCoverRegion::SetupValidator(TAIHintValidatorStruct& validator) // FUNCTION: SHH 0x1068ef80 // FUNCTION: SHH360 0x826383c0
 {
 	if (!Parent::SetupValidator(validator))
 		return false;
@@ -89,4 +89,4 @@ bool TAISensorCoverRegion::SetupValidator(TAIHintValidatorStruct& validator) // 
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1068f020 ??_GTAISensorCoverRegion@@UAEPAXI@Z
+// FUNCTION: SHH 0x1068f020 ??_GTAISensorCoverRegion@@UAEPAXI@Z // FUNCTION: SHH360 0x82638448

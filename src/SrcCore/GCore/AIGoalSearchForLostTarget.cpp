@@ -34,12 +34,12 @@
 
 
 
-TAIGoalSearchForLostTarget::TAIGoalSearchForLostTarget() // FUNCTION: SHH 0x1068a2a0
+TAIGoalSearchForLostTarget::TAIGoalSearchForLostTarget() // FUNCTION: SHH 0x1068a2a0 // FUNCTION: SHH360 0x82635268
 {
 
 }
 
-TAIGoalSearchForLostTarget::~TAIGoalSearchForLostTarget() // FUNCTION: SHH 0x1068a300
+TAIGoalSearchForLostTarget::~TAIGoalSearchForLostTarget() // FUNCTION: SHH 0x1068a300 // FUNCTION: SHH360 0x826352e0
 {
 
 }
@@ -52,7 +52,7 @@ TAIGoalSearchForLostTarget::~TAIGoalSearchForLostTarget() // FUNCTION: SHH 0x106
 
 
 
-void TAIGoalSearchForLostTarget::CalculateGoalRelevance() // FUNCTION: SHH 0x1068a360
+void TAIGoalSearchForLostTarget::CalculateGoalRelevance() // FUNCTION: SHH 0x1068a360 // FUNCTION: SHH360 0x82635528
 {
 
 
@@ -116,7 +116,7 @@ void TAIGoalSearchForLostTarget::CalculateGoalRelevance() // FUNCTION: SHH 0x106
 
 
 
-void TAIGoalSearchForLostTarget::ActivateGoal() // FUNCTION: SHH 0x1068a6d0
+void TAIGoalSearchForLostTarget::ActivateGoal() // FUNCTION: SHH 0x1068a6d0 // FUNCTION: SHH360 0x826351f8
 {
 	Parent::ActivateGoal();
 }
@@ -129,7 +129,7 @@ void TAIGoalSearchForLostTarget::ActivateGoal() // FUNCTION: SHH 0x1068a6d0
 
 
 
-void TAIGoalSearchForLostTarget::DeactivateGoal() // FUNCTION: SHH 0x1068a6f0
+void TAIGoalSearchForLostTarget::DeactivateGoal() // FUNCTION: SHH 0x1068a6f0 // FUNCTION: SHH360 0x82635200
 {
 	Parent::DeactivateGoal();
 }
@@ -142,7 +142,7 @@ void TAIGoalSearchForLostTarget::DeactivateGoal() // FUNCTION: SHH 0x1068a6f0
 
 
 
-IAIHint* TAIGoalSearchForLostTarget::FindBestSearchHint() // FUNCTION: SHH 0x1068a710
+IAIHint* TAIGoalSearchForLostTarget::FindBestSearchHint() // FUNCTION: SHH 0x1068a710 // FUNCTION: SHH360 0x82635390
 {
 
 
@@ -209,7 +209,7 @@ IAIHint* TAIGoalSearchForLostTarget::FindBestSearchHint() // FUNCTION: SHH 0x106
 
 
 
-bool TAIGoalSearchForLostTarget::ReplanRequired() // FUNCTION: SHH 0x1068a930
+bool TAIGoalSearchForLostTarget::ReplanRequired() // FUNCTION: SHH 0x1068a930 // FUNCTION: SHH360 0x82635208
 {
 	if (m_pAI->GetBrain()->Get_TargetVisibleFromWeapon())
 	{
@@ -221,4 +221,4 @@ bool TAIGoalSearchForLostTarget::ReplanRequired() // FUNCTION: SHH 0x1068a930
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1068ab20 ??_GTAIGoalSearchForLostTarget@@UAEPAXI@Z
+// FUNCTION: SHH 0x1068ab20 ??_GTAIGoalSearchForLostTarget@@UAEPAXI@Z // FUNCTION: SHH360 0x82635328

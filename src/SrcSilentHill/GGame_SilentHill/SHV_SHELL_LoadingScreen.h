@@ -14,8 +14,8 @@ struct TUILoadingScreenScript : public TUIScript
 {
 	TUILoadingScreenScript(TUIScriptInterface* pMasterScript);
 	virtual ~TUILoadingScreenScript();
-	virtual TIDString GetScriptName() { return TIDStringLiteral("LoadingScreenScript"); } // FUNCTION: SHH 0x10d99340
-	RTTI_DECLARE(TUILoadingScreenScript, TUIScript) // FUNCTION: SHH 0x10d99380 // FUNCTION: SHH 0x10d993b0 // FUNCTION: SHH 0x10d99430 // FUNCTION: SHH 0x10d99460
+	virtual TIDString GetScriptName() { return TIDStringLiteral("LoadingScreenScript"); } // FUNCTION: SHH 0x10d99340 // FUNCTION: SHH360 0x82aca0b8
+	RTTI_DECLARE(TUILoadingScreenScript, TUIScript) // FUNCTION: SHH 0x10d99380 // FUNCTION: SHH 0x10d993b0 // FUNCTION: SHH 0x10d99430 // FUNCTION: SHH 0x10d99460 // FUNCTION: SHH360 0x82aca148 // FUNCTION: SHH360 0x82aca180 // FUNCTION: SHH360 0x82aca210 // FUNCTION: SHH360 0x82aca100
 	virtual void Init();
 	virtual void InitInLevel();
 	virtual bool Call(TIDString);

@@ -23,13 +23,13 @@
 inline hkMonitorStream& hkMonitorStream::getInstance() { return *hkMonitorStream__m_instance.getData(); }
 namespace physics
 {
-bool SaveWorldSnapshot(const char* filename, bool binary) // FUNCTION: SHH 0x10f87030
+bool SaveWorldSnapshot(const char* filename, bool binary) // FUNCTION: SHH 0x10f87030 // FUNCTION: SHH360 0x829b7d08
 {
 	hkOstream out(filename);
 	return hkpHavokSnapshot::save(TPhysicsManager::Instance()->GetWorld()->GetHavokWorld(), out.getStreamWriter(), binary, NULL, false);
 }
 
-TVisualDebugger::TVisualDebugger(hkpWorld* world) : m_world(world) // FUNCTION: SHH 0x10f87110
+TVisualDebugger::TVisualDebugger(hkpWorld* world) : m_world(world) // FUNCTION: SHH 0x10f87110 // STUB: SHH360 0x829b9338
 {
 	Mem_PushCategory("Havok_VisualDebugger", MEMORYGROUP_PROGRAMMING);
 	m_physicsContext = factory::InstantiateHavokClass<hkpPhysicsContext>();
@@ -120,7 +120,7 @@ void RenderShape(const TMatrix4& tm, const hkpShape* shape, const TRGBA& color, 
 
 
 
-TVisualDebugger::~TVisualDebugger() // FUNCTION: SHH 0x10f87250
+TVisualDebugger::~TVisualDebugger() // FUNCTION: SHH 0x10f87250 // FUNCTION: SHH360 0x829b7da8
 {
 
 	if (m_debugger)
@@ -136,7 +136,7 @@ TVisualDebugger::~TVisualDebugger() // FUNCTION: SHH 0x10f87250
 }
 
 
-void TVisualDebugger::BeginFrame() // FUNCTION: SHH 0x10f872a0
+void TVisualDebugger::BeginFrame() // FUNCTION: SHH 0x10f872a0 // FUNCTION: SHH360 0x829b7e70
 {
 }
 
@@ -146,7 +146,7 @@ inline float ToSlayerScalar(float meters)
 	return meters * METER_TO_INCH;
 }
 
-void TVisualDebugger::EndFrame(float elapsed) // FUNCTION: SHH 0x10f872b0
+void TVisualDebugger::EndFrame(float elapsed) // FUNCTION: SHH 0x10f872b0 // STUB: SHH360 0x829b8818
 {
 	const TMatrix4& camMtx = TGO::GetCamera()->Mtx_GetWorld();
 	hkVector4 from = ToHavokVector(camMtx.rl);
@@ -157,7 +157,7 @@ void TVisualDebugger::EndFrame(float elapsed) // FUNCTION: SHH 0x10f872b0
 	m_debugger->step(elapsed);
 }
 static const float RENDER_OFFSET = 0.125f;
-void RenderShape(const TMatrix4& transform, const hkpShape* shape, const TRGBA& color, bool wireframe, bool ignoreZ) // FUNCTION: SHH 0x10f87410
+void RenderShape(const TMatrix4& transform, const hkpShape* shape, const TRGBA& color, bool wireframe, bool ignoreZ) // FUNCTION: SHH 0x10f87410 // STUB: SHH360 0x829b9f60
 {
 	hkpShapeType type = shape->getType();
 	switch (type)
@@ -341,7 +341,7 @@ void RenderShape(const TMatrix4& transform, const hkpShape* shape, const TRGBA& 
 }
 
 
-void TVisualDebugger::RenderCtrlF1Style() // FUNCTION: SHH 0x10f88720
+void TVisualDebugger::RenderCtrlF1Style() // FUNCTION: SHH 0x10f88720 // STUB: SHH360 0x829badf0
 {
 	const TMatrix4& cameraMatrix = TGO::GetCamera()->Mtx_GetWorld();
 
@@ -416,7 +416,7 @@ void TVisualDebugger::RenderCtrlF1Style() // FUNCTION: SHH 0x10f88720
 }
 
 
-void TVisualDebugger::Render(int flags) // FUNCTION: SHH 0x10f88d00
+void TVisualDebugger::Render(int flags) // FUNCTION: SHH 0x10f88d00 // STUB: SHH360 0x829bb828
 {
 	if (!flags)
 	{
@@ -618,7 +618,7 @@ void TVisualDebugger::Render(int flags) // FUNCTION: SHH 0x10f88d00
 
 
 
-void PrintMonitors(hkMonitorStreamAnalyzer::Node* node, int depth, hkMonitorStreamAnalyzer::Node* activeNode, TVector2& offset, const TRectangle& rect, const TVector2& textExtent, void* hDbgWnd) // FUNCTION: SHH 0x10f89d20
+void PrintMonitors(hkMonitorStreamAnalyzer::Node* node, int depth, hkMonitorStreamAnalyzer::Node* activeNode, TVector2& offset, const TRectangle& rect, const TVector2& textExtent, void* hDbgWnd) // FUNCTION: SHH 0x10f89d20 // STUB: SHH360 0x829b8980
 {
 	if (depth != 0)
 	{
@@ -653,7 +653,7 @@ void PrintMonitors(hkMonitorStreamAnalyzer::Node* node, int depth, hkMonitorStre
 	}
 }
 
-bool CheckMonitorStream() // FUNCTION: SHH 0x10f89f70
+bool CheckMonitorStream() // FUNCTION: SHH 0x10f89f70 // STUB: SHH360 0x829b8b80
 {
 	static bool monitorStreamResized = false;
 	if (!monitorStreamResized)
@@ -682,12 +682,12 @@ bool CheckMonitorStream() // FUNCTION: SHH 0x10f89f70
 
 
 
-TConsoleDebugDisplayHavokPerf::TConsoleDebugDisplayHavokPerf() // FUNCTION: SHH 0x10f89fe0
+TConsoleDebugDisplayHavokPerf::TConsoleDebugDisplayHavokPerf() // FUNCTION: SHH 0x10f89fe0 // FUNCTION: SHH360 0x829b7e78
 	: m_statsTree(0), m_activeNode(0)
 {
 }
 
-void TConsoleDebugDisplayHavokPerf::Show() // FUNCTION: SHH 0x10f8a060
+void TConsoleDebugDisplayHavokPerf::Show() // FUNCTION: SHH 0x10f8a060 // FUNCTION: SHH360 0x829b8d80
 {
 
 	if (!TGO::FullFrameHasElapsed() || !CheckMonitorStream())
@@ -696,13 +696,13 @@ void TConsoleDebugDisplayHavokPerf::Show() // FUNCTION: SHH 0x10f8a060
 }
 
 
-void TConsoleDebugDisplayHavokPerf::Hide() // FUNCTION: SHH 0x10f8a0a0
+void TConsoleDebugDisplayHavokPerf::Hide() // FUNCTION: SHH 0x10f8a0a0 // FUNCTION: SHH360 0x829b7ed8
 {
 }
 
 void PrintMonitors(hkMonitorStreamAnalyzer::Node* node, int depth, hkMonitorStreamAnalyzer::Node* activeNode, TVector2& offset, const TRectangle& rect, const TVector2& textExtent, void* hDbgWnd);
 
-void TConsoleDebugDisplayHavokPerf::DrawDebugInfo(const TRectangle& rect, const TVector2& textExtent) // FUNCTION: SHH 0x10f8a0b0
+void TConsoleDebugDisplayHavokPerf::DrawDebugInfo(const TRectangle& rect, const TVector2& textExtent) // FUNCTION: SHH 0x10f8a0b0 // STUB: SHH360 0x829bb1d0
 {
 	hkMonitorStreamFrameInfo frameInfo;
 	frameInfo.m_indexOfTimer0 = 0;
@@ -808,7 +808,7 @@ void TConsoleDebugDisplayHavokPerf::DrawDebugInfo(const TRectangle& rect, const 
 
 
 
-void CreateMemorySnapshot() // FUNCTION: SHH 0x10f8a610
+void CreateMemorySnapshot() // FUNCTION: SHH 0x10f8a610 // FUNCTION: SHH360 0x829b8de0
 {
 	TString outputName("physicsmem_%s.txt", IStandard->base.pIF->pStaticParams->strLevelName.GetBufPtr());
 	hkOstream ostr(outputName.GetBufPtr());
@@ -816,15 +816,15 @@ void CreateMemorySnapshot() // FUNCTION: SHH 0x10f8a610
 }
 
 
-TConsoleDebugDisplay* CreatePerformanceDebugDisplay() // FUNCTION: SHH 0x10f8a6c0
+TConsoleDebugDisplay* CreatePerformanceDebugDisplay() // FUNCTION: SHH 0x10f8a6c0 // FUNCTION: SHH360 0x829b7f80
 {
 	return new TConsoleDebugDisplayHavokPerf;
 }
 
-// FUNCTION: SHH 0x10f8b900 ??_ETConsoleDebugDisplayHavokPerf@physics@@UAEPAXI@Z
+// FUNCTION: SHH 0x10f8b900 ??_ETConsoleDebugDisplayHavokPerf@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x829b8d38
 
 
-TConsoleDebugDisplay* CreateMemoryDebugDisplay() // FUNCTION: SHH 0x10f8a730
+TConsoleDebugDisplay* CreateMemoryDebugDisplay() // FUNCTION: SHH 0x10f8a730 // FUNCTION: SHH360 0x829b8000
 {
 	return 0;
 }
@@ -832,44 +832,44 @@ TConsoleDebugDisplay* CreateMemoryDebugDisplay() // FUNCTION: SHH 0x10f8a730
 }
 
 
-// FUNCTION: SHH 0x10f8b5b0 ?ToSlayerTransform@physics@@YA?AUTMatrix4@@ABVhkTransform@@@Z
+// FUNCTION: SHH 0x10f8b5b0 ?ToSlayerTransform@physics@@YA?AUTMatrix4@@ABVhkTransform@@@Z // STUB: SHH360 0x829b8770
 
-// FUNCTION: SHH 0x10f8bac0 ??0iterator@?$THash@PAUTCollisionRep@physics@@@@QAE@PBU1@@Z // Verify the iterator constructor and post-increment referent.
+// FUNCTION: SHH 0x10f8bac0 ??0iterator@?$THash@PAUTCollisionRep@physics@@@@QAE@PBU1@@Z // Verify the iterator constructor and post-increment referent. // FUNCTION: SHH360 0x829b9480
 template THash<physics::TCollisionRep*>::iterator::iterator(const THash<physics::TCollisionRep*>*);
-// FUNCTION: SHH 0x10f8bb10 ??Eiterator@?$THash@PAUTCollisionRep@physics@@@@QAEAAU01@XZ
-// FUNCTION: SHH 0x10f8bbe0 ??Eiterator@?$THash@PAUTCollisionRep@physics@@@@QAE?AU01@H@Z
+// FUNCTION: SHH 0x10f8bb10 ??Eiterator@?$THash@PAUTCollisionRep@physics@@@@QAEAAU01@XZ // FUNCTION: SHH360 0x829b8048
+// FUNCTION: SHH 0x10f8bbe0 ??Eiterator@?$THash@PAUTCollisionRep@physics@@@@QAE?AU01@H@Z // FUNCTION: SHH360 0x829b8e58
 
 template THash<physics::TCollisionRep*>::iterator& THash<physics::TCollisionRep*>::iterator::operator++();
 template THash<physics::TCollisionRep*>::iterator THash<physics::TCollisionRep*>::iterator::operator++(int);
 
-// FUNCTION: SHH 0x10f8bfb0 ??1?$TArray@UTRenderPrim@physics@@@@UAE@XZ
+// FUNCTION: SHH 0x10f8bfb0 ??1?$TArray@UTRenderPrim@physics@@@@UAE@XZ // FUNCTION: SHH360 0x829b94f8
 template TArray<physics::TRenderPrim>::~TArray();
-// FUNCTION: SHH 0x10f8c0c0 ?Clear@?$TArray@UTRenderPrim@physics@@@@QAEXXZ
+// FUNCTION: SHH 0x10f8c0c0 ?Clear@?$TArray@UTRenderPrim@physics@@@@QAEXXZ // FUNCTION: SHH360 0x829b9570
 template void TArray<physics::TRenderPrim>::Clear();
-// FUNCTION: SHH 0x10f8c160 ?OnHeapSwitch@?$TArray@UTRenderPrim@physics@@@@UAEXXZ
+// FUNCTION: SHH 0x10f8c160 ?OnHeapSwitch@?$TArray@UTRenderPrim@physics@@@@UAEXXZ // FUNCTION: SHH360 0x829b8370
 template void TArray<physics::TRenderPrim>::OnHeapSwitch();
-// FUNCTION: SHH 0x10f8c1a0 ?OnHeapReset@?$TArray@UTRenderPrim@physics@@@@UAEXXZ
+// FUNCTION: SHH 0x10f8c1a0 ?OnHeapReset@?$TArray@UTRenderPrim@physics@@@@UAEXXZ // FUNCTION: SHH360 0x829b95b8
 template void TArray<physics::TRenderPrim>::OnHeapReset();
-// FUNCTION: SHH 0x10f8c280 ?Add@?$TArray@UTRenderPrim@physics@@@@QAEHABUTRenderPrim@physics@@@Z
+// FUNCTION: SHH 0x10f8c280 ?Add@?$TArray@UTRenderPrim@physics@@@@QAEHABUTRenderPrim@physics@@@Z // FUNCTION: SHH360 0x829bb748
 template int TArray<physics::TRenderPrim>::Add(physics::TRenderPrim const&);
-// FUNCTION: SHH 0x10f8c8e0 ?At@?$TArray@UTRenderPrim@physics@@@@QAEAAUTRenderPrim@physics@@H@Z
+// FUNCTION: SHH 0x10f8c8e0 ?At@?$TArray@UTRenderPrim@physics@@@@QAEAAUTRenderPrim@physics@@H@Z // FUNCTION: SHH360 0x829b8440
 template physics::TRenderPrim& TArray<physics::TRenderPrim>::At(int);
-// FUNCTION: SHH 0x10f8c9d0 ?Expand@?$TArray@UTRenderPrim@physics@@@@AAEXH@Z
+// FUNCTION: SHH 0x10f8c9d0 ?Expand@?$TArray@UTRenderPrim@physics@@@@AAEXH@Z // STUB: SHH360 0x829b9eb8
 template void TArray<physics::TRenderPrim>::Expand(int);
-// FUNCTION: SHH 0x10f8ca70 ?MoveToNewBuffer@?$TArray@UTRenderPrim@physics@@@@AAEXXZ
+// FUNCTION: SHH 0x10f8ca70 ?MoveToNewBuffer@?$TArray@UTRenderPrim@physics@@@@AAEXXZ // FUNCTION: SHH360 0x829b9908
 template void TArray<physics::TRenderPrim>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10f8cd90 ?SetAllocLength@?$TArray@UTRenderPrim@physics@@@@QAEXH@Z
+// FUNCTION: SHH 0x10f8cd90 ?SetAllocLength@?$TArray@UTRenderPrim@physics@@@@QAEXH@Z // FUNCTION: SHH360 0x829b9b38
 template void TArray<physics::TRenderPrim>::SetAllocLength(int);
-// FUNCTION: SHH 0x10f8cfd0 ?Allocate@?$TArray@UTRenderPrim@physics@@@@CAPAUTRenderPrim@physics@@H@Z
+// FUNCTION: SHH 0x10f8cfd0 ?Allocate@?$TArray@UTRenderPrim@physics@@@@CAPAUTRenderPrim@physics@@H@Z // FUNCTION: SHH360 0x829b8530
 template physics::TRenderPrim* TArray<physics::TRenderPrim>::Allocate(int);
-// FUNCTION: SHH 0x10f8d0b0 ?Erase@?$TArray@UTRenderPrim@physics@@@@QAEXPAUTRenderPrim@physics@@0@Z
+// FUNCTION: SHH 0x10f8d0b0 ?Erase@?$TArray@UTRenderPrim@physics@@@@QAEXPAUTRenderPrim@physics@@0@Z // FUNCTION: SHH360 0x829b90a0
 template void TArray<physics::TRenderPrim>::Erase(physics::TRenderPrim*, physics::TRenderPrim*);
-// FUNCTION: SHH 0x10f8c700 ??_G?$TArray@UTRenderPrim@physics@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10f8c700 ??_G?$TArray@UTRenderPrim@physics@@@@UAEPAXI@Z // FUNCTION: SHH360 0x829b9638
 
-// FUNCTION: SHH 0x10f8c3f0 ??$rtti_cast@$$CBUTPhantom@physics@@@@YAPBUTPhantom@physics@@PBUTRTTI@@@Z
+// FUNCTION: SHH 0x10f8c3f0 ??$rtti_cast@$$CBUTPhantom@physics@@@@YAPBUTPhantom@physics@@PBUTRTTI@@@Z // FUNCTION: SHH360 0x829b8f80
 template const physics::TPhantom* rtti_cast<const physics::TPhantom>(const TRTTI*);
 
-// FUNCTION: SHH 0x10f8b500 ?sub4@hkVector4@@QAEXABV1@@Z
+// FUNCTION: SHH 0x10f8b500 ?sub4@hkVector4@@QAEXABV1@@Z // STUB: SHH360 0x829b7b38
 
 
 
@@ -879,7 +879,7 @@ template const physics::TPhantom* rtti_cast<const physics::TPhantom>(const TRTTI
 
 class hkProcessContext;
 
-inline hkString::hkString(const char* s) // FUNCTION: SHH 0x10f8b950
+inline hkString::hkString(const char* s) // FUNCTION: SHH 0x10f8b950 // STUB: SHH360 0x829b9250
 {
 	if (s)
 	{
@@ -893,47 +893,47 @@ inline hkString::hkString(const char* s) // FUNCTION: SHH 0x10f8b950
 	}
 }
 
-inline hkString::~hkString() // FUNCTION: SHH 0x10f8ba40
+inline hkString::~hkString() // FUNCTION: SHH 0x10f8ba40 // STUB: SHH360 0x829b9308
 {
 }
 
-// FUNCTION: SHH 0x10f8bda0 // InstantiateHavokClass<hkpPhysicsContext>
+// FUNCTION: SHH 0x10f8bda0 // InstantiateHavokClass<hkpPhysicsContext> // STUB: SHH360 0x829b8280
 // FUNCTION: SHH 0x10f8be50 // hkpPhysicsContext::operator delete
-// FUNCTION: SHH 0x10f8bea0 // InstantiateHavokClass<hkVisualDebugger, hkArray<hkProcessContext*>>
+// FUNCTION: SHH 0x10f8bea0 // InstantiateHavokClass<hkVisualDebugger, hkArray<hkProcessContext*>> // STUB: SHH360 0x829b82c0
 // FUNCTION: SHH 0x10f8bf60 // hkVisualDebugger::operator delete
-// FUNCTION: SHH 0x10f8bc50 ??1?$hkArray@D@@QAE@XZ
+// FUNCTION: SHH 0x10f8bc50 ??1?$hkArray@D@@QAE@XZ // STUB: SHH360 0x829b8ea8
 template hkArray<char>::~hkArray();
-// FUNCTION: SHH 0x10f8bc70 ?setSize@?$hkArray@D@@QAEXH@Z
+// FUNCTION: SHH 0x10f8bc70 ?setSize@?$hkArray@D@@QAEXH@Z // FUNCTION: SHH360 0x829b8198
 template void hkArray<char>::setSize(int);
-// FUNCTION: SHH 0x10f8bcf0 ??1?$hkArray@VhkVector4@@@@QAE@XZ
+// FUNCTION: SHH 0x10f8bcf0 ??1?$hkArray@VhkVector4@@@@QAE@XZ // STUB: SHH360 0x829b94c8
 template hkArray<hkVector4>::~hkArray();
-// FUNCTION: SHH 0x10f8bd10 ??1?$hkArray@PAVhkProcessContext@@@@QAE@XZ
+// FUNCTION: SHH 0x10f8bd10 ??1?$hkArray@PAVhkProcessContext@@@@QAE@XZ // STUB: SHH360 0x829b8ed8
 template hkArray<hkProcessContext*>::~hkArray();
-// FUNCTION: SHH 0x10f8bd30 ?pushBack@?$hkArray@PAVhkProcessContext@@@@QAEXABQAVhkProcessContext@@@Z
+// FUNCTION: SHH 0x10f8bd30 ?pushBack@?$hkArray@PAVhkProcessContext@@@@QAEXABQAVhkProcessContext@@@Z // FUNCTION: SHH360 0x829b8f08
 template void hkArray<hkProcessContext*>::pushBack(hkProcessContext* const&);
-// FUNCTION: SHH 0x10f8c7a0 ?releaseMemory@?$hkArray@D@@IAEXXZ
+// FUNCTION: SHH 0x10f8c7a0 ?releaseMemory@?$hkArray@D@@IAEXXZ // STUB: SHH360 0x829b83a8
 template void hkArray<char>::releaseMemory();
-// FUNCTION: SHH 0x10f8c800 ?releaseMemory@?$hkArray@VhkVector4@@@@IAEXXZ
+// FUNCTION: SHH 0x10f8c800 ?releaseMemory@?$hkArray@VhkVector4@@@@IAEXXZ // STUB: SHH360 0x829b8ff0
 template void hkArray<hkVector4>::releaseMemory();
-// FUNCTION: SHH 0x10f8c870 ?releaseMemory@?$hkArray@PAVhkProcessContext@@@@IAEXXZ
+// FUNCTION: SHH 0x10f8c870 ?releaseMemory@?$hkArray@PAVhkProcessContext@@@@IAEXXZ // STUB: SHH360 0x829b83e8
 template void hkArray<hkProcessContext*>::releaseMemory();
 
-inline hkString::hkString(const hkString& other) // FUNCTION: SHH 0x10f8c630
+inline hkString::hkString(const hkString& other) // FUNCTION: SHH 0x10f8c630 // FUNCTION: SHH360 0x829b91e8
 {
 	setLength(other.getLength());
 	memCpy(m_string.begin(), other.m_string.begin(), other.m_string.getSize());
 }
 
-// FUNCTION: SHH 0x10f8cd70 ??1?$hkArray@VhkString@@@@QAE@XZ
+// FUNCTION: SHH 0x10f8cd70 ??1?$hkArray@VhkString@@@@QAE@XZ // STUB: SHH360 0x829b9028
 template hkArray<hkString>::~hkArray();
-// FUNCTION: SHH 0x10f8d040 ?releaseMemory@?$hkArray@VhkString@@@@IAEXXZ
+// FUNCTION: SHH 0x10f8d040 ?releaseMemory@?$hkArray@VhkString@@@@IAEXXZ // STUB: SHH360 0x829b85b8
 template void hkArray<hkString>::releaseMemory();
-// FUNCTION: SHH 0x10f8d1c0 ?swap@?$hkArray@VhkString@@@@QAEXAAV1@@Z
+// FUNCTION: SHH 0x10f8d1c0 ?swap@?$hkArray@VhkString@@@@QAEXAAV1@@Z // FUNCTION: SHH360 0x829b85f8
 template void hkArray<hkString>::swap(hkArray<hkString>&);
-// FUNCTION: SHH 0x10f8ba60 ??_GNode@hkMonitorStreamAnalyzer@@QAEPAXI@Z
-// FUNCTION: SHH 0x10f8c740 ??_GhkString@@QAEPAXI@Z
+// FUNCTION: SHH 0x10f8ba60 ??_GNode@hkMonitorStreamAnalyzer@@QAEPAXI@Z // STUB: SHH360 0x829b7ee0
+// FUNCTION: SHH 0x10f8c740 ??_GhkString@@QAEPAXI@Z // STUB: SHH360 0x829b9688
 // FUNCTION: SHH 0x10f8c620 ??3hkString@@SAXPAX0@Z
-// FUNCTION: SHH 0x10f8c460 ??1?$hkObjectArray@VhkString@@@@QAE@XZ
-// FUNCTION: SHH 0x10f8cb50 ?reserve@?$hkObjectArray@VhkString@@@@QAEXH@Z
-// FUNCTION: SHH 0x10f8d020 ?swap@?$hkObjectArray@VhkString@@@@QAEXAAV1@@Z
-// FUNCTION: SHH 0x10f8c500 ?pushBack@?$hkObjectArray@VhkString@@@@QAEXABVhkString@@@Z
+// FUNCTION: SHH 0x10f8c460 ??1?$hkObjectArray@VhkString@@@@QAE@XZ // STUB: SHH360 0x829b9860
+// FUNCTION: SHH 0x10f8cb50 ?reserve@?$hkObjectArray@VhkString@@@@QAEXH@Z // STUB: SHH360 0x829b99c0
+// FUNCTION: SHH 0x10f8d020 ?swap@?$hkObjectArray@VhkString@@@@QAEXAAV1@@Z // FUNCTION: SHH360 0x829b9068
+// FUNCTION: SHH 0x10f8c500 ?pushBack@?$hkObjectArray@VhkString@@@@QAEXABVhkString@@@Z // STUB: SHH360 0x829b9cb8

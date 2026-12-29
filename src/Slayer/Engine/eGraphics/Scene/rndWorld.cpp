@@ -17,7 +17,7 @@
 TResource<TRndWorld> TRndWorld::s_world; // GLOBAL: SHH 0x11e0da90
 
 
-TRndWorld::TRndWorld() // FUNCTION: SHH 0x110ff750
+TRndWorld::TRndWorld() // FUNCTION: SHH 0x110ff750 // STUB: SHH360 0x82928240
 {
 	m_nSectors = 0;
 	m_sectors = 0;
@@ -31,7 +31,7 @@ TRndWorld::TRndWorld() // FUNCTION: SHH 0x110ff750
 
 
 
-TRndWorld::~TRndWorld() // FUNCTION: SHH 0x110ff850
+TRndWorld::~TRndWorld() // FUNCTION: SHH 0x110ff850 // STUB: SHH360 0x82928330
 {
 	for (unsigned int i = 0; i < m_nSectors; ++i)
 	{
@@ -49,7 +49,7 @@ TRndWorld::~TRndWorld() // FUNCTION: SHH 0x110ff850
 
 
 
-void* TRndWorld::Resource_Load(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x110ff990
+void* TRndWorld::Resource_Load(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x110ff990 // STUB: SHH360 0x82928448
 {
 	Mem_PushCategory("World", MEMORYGROUP_ENVIRONMENT_ART);
 	TRndWorld* pWorld = new TRndWorld;
@@ -203,7 +203,7 @@ void* TRndWorld::Resource_Load(TArchive& archive, int archiveLength, const TFile
 
 
 
-void TRndWorld::Resource_Init(void* pData) // FUNCTION: SHH 0x110ffdd0
+void TRndWorld::Resource_Init(void* pData) // FUNCTION: SHH 0x110ffdd0 // STUB: SHH360 0x82924f78
 {
 	TRndWorld* pWorld = static_cast<TRndWorld*>(pData);
 	pWorld->m_nSectors = pWorld->m_sectorNames.Length();
@@ -232,7 +232,7 @@ void TRndWorld::Resource_Init(void* pData) // FUNCTION: SHH 0x110ffdd0
 		sceneList->AddRenderable(pWorld, 0);
 	}
 }
-void TRndWorld::Resource_InitTool(void* pData) // FUNCTION: SHH 0x111001e0
+void TRndWorld::Resource_InitTool(void* pData) // FUNCTION: SHH 0x111001e0 // STUB: SHH360 0x82925348
 {
 	TRndWorld* pWorld = static_cast<TRndWorld*>(pData);
 	pWorld->m_nSectors = pWorld->m_sectorNames.Length();
@@ -249,14 +249,14 @@ void TRndWorld::Resource_InitTool(void* pData) // FUNCTION: SHH 0x111001e0
 		}
 	}
 }
-void TRndWorld::Resource_Unload(void* pData) // FUNCTION: SHH 0x11100510
+void TRndWorld::Resource_Unload(void* pData) // FUNCTION: SHH 0x11100510 // FUNCTION: SHH360 0x82924730
 {
 	TRndWorld* pWorld = static_cast<TRndWorld*>(pData);
 	if (pWorld)
 		TRndDeviceManager::AddDeadRenderable(pWorld);
 	s_world.m_pResBase = 0;
 }
-void TRndWorld::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x11100540
+void TRndWorld::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x11100540 // STUB: SHH360 0x82928bd0
 {
 	if (archive.IsFileEIFF())
 	{
@@ -299,7 +299,7 @@ void TRndWorld::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFile
 
 
 
-TResource<TRndSector> TRndWorld::GetSector(unsigned int nIndex, bool bIncludeUnloaded) // FUNCTION: SHH 0x111007b0
+TResource<TRndSector> TRndWorld::GetSector(unsigned int nIndex, bool bIncludeUnloaded) // FUNCTION: SHH 0x111007b0 // STUB: SHH360 0x82924768
 {
 	ASSERT(nIndex < m_nSectors);
 	if (bIncludeUnloaded || m_pSectorIsValid[nIndex])
@@ -310,7 +310,7 @@ TResource<TRndSector> TRndWorld::GetSector(unsigned int nIndex, bool bIncludeUnl
 
 
 
-const TString& TRndWorld::GetSectorFileName(unsigned int nIndex) // FUNCTION: SHH 0x11100840
+const TString& TRndWorld::GetSectorFileName(unsigned int nIndex) // FUNCTION: SHH 0x11100840 // STUB: SHH360 0x829255d8
 {
 	ASSERT(nIndex < m_nSectors);
 	return m_sectorNames.At(nIndex);
@@ -318,13 +318,13 @@ const TString& TRndWorld::GetSectorFileName(unsigned int nIndex) // FUNCTION: SH
 }
 
 
-const TIDString& TRndWorld::GetSectorName(unsigned int nIndex) // FUNCTION: SHH 0x111008a0 // The return-through-sector lookup emits an extra frame slot in retail.
+const TIDString& TRndWorld::GetSectorName(unsigned int nIndex) // FUNCTION: SHH 0x111008a0 // The return-through-sector lookup emits an extra frame slot in retail. // STUB: SHH360 0x82924888
 {
 	return GetSector(nIndex, false)->m_name;
 }
 
 
-TResource<TRndSector> TRndWorld::GetSectorByName(const TIDString& name) // FUNCTION: SHH 0x111008d0
+TResource<TRndSector> TRndWorld::GetSectorByName(const TIDString& name) // FUNCTION: SHH 0x111008d0 // STUB: SHH360 0x82925640
 {
 	for (unsigned int i = 0; i < m_nSectors; ++i)
 	{
@@ -340,7 +340,7 @@ TResource<TRndSector> TRndWorld::GetSectorByName(const TIDString& name) // FUNCT
 
 
 
-TResource<TRndSector> TRndWorld::GetSectorByFileName(const TIDString& name) // FUNCTION: SHH 0x111009c0
+TResource<TRndSector> TRndWorld::GetSectorByFileName(const TIDString& name) // FUNCTION: SHH 0x111009c0 // STUB: SHH360 0x82925718
 {
 	for (unsigned int i = 0; i < m_nSectors; ++i)
 	{
@@ -360,7 +360,7 @@ TResource<TRndSector> TRndWorld::GetSectorByFileName(const TIDString& name) // F
 
 
 
-void TRndWorld::SynchronizeForMultiThreading() // FUNCTION: SHH 0x11100b40
+void TRndWorld::SynchronizeForMultiThreading() // FUNCTION: SHH 0x11100b40 // STUB: SHH360 0x82925828
 {
 }
 
@@ -379,7 +379,7 @@ void TRndWorld::SynchronizeForMultiThreading() // FUNCTION: SHH 0x11100b40
 
 
 
-void TRndWorld::SectorIsInvalid(TRndSector* pInvalidSector) // FUNCTION: SHH 0x11100b50
+void TRndWorld::SectorIsInvalid(TRndSector* pInvalidSector) // FUNCTION: SHH 0x11100b50 // STUB: SHH360 0x82925958
 {
 	for (unsigned int i = 0; i < m_nSectors; ++i)
 	{
@@ -397,7 +397,7 @@ void TRndWorld::SectorIsInvalid(TRndSector* pInvalidSector) // FUNCTION: SHH 0x1
 
 
 
-void TRndWorld::SectorIsValid(TRndSector* pValidSector) // FUNCTION: SHH 0x11100c00
+void TRndWorld::SectorIsValid(TRndSector* pValidSector) // FUNCTION: SHH 0x11100c00 // STUB: SHH360 0x829259f0
 {
 	for (unsigned int i = 0; i < m_nSectors; ++i)
 	{
@@ -415,7 +415,7 @@ void TRndWorld::SectorIsValid(TRndSector* pValidSector) // FUNCTION: SHH 0x11100
 
 
 
-void TRndWorld::PrepareForRendering() // FUNCTION: SHH 0x11100cb0
+void TRndWorld::PrepareForRendering() // FUNCTION: SHH 0x11100cb0 // STUB: SHH360 0x82928008
 {
 	if (this && m_bWorldIsDirty)
 	{
@@ -523,7 +523,7 @@ void TRndWorld::PrepareForRendering() // FUNCTION: SHH 0x11100cb0
 
 
 
-void TRndWorld::ConstructOcclusionGeometry() // FUNCTION: SHH 0x11100fb0
+void TRndWorld::ConstructOcclusionGeometry() // FUNCTION: SHH 0x11100fb0 // STUB: SHH360 0x82925a80
 {
 }
 
@@ -769,7 +769,7 @@ void TRndWorld::ConstructOcclusionGeometry() // FUNCTION: SHH 0x11100fb0
 
 
 
-void TRndWorld::CalculateLODAndBlendScale(const TMatrix4& camMtx, float verticalScale) // FUNCTION: SHH 0x11100fc0
+void TRndWorld::CalculateLODAndBlendScale(const TMatrix4& camMtx, float verticalScale) // FUNCTION: SHH 0x11100fc0 // STUB: SHH360 0x82927c58
 {
 	for (unsigned int i = 0; i < m_nSectors; ++i)
 	{
@@ -784,7 +784,7 @@ void TRndWorld::CalculateLODAndBlendScale(const TMatrix4& camMtx, float vertical
 
 
 
-TRndWorld* TRndWorld::LoadFromFileForTool(const char* fileName, bool setGlobal) // FUNCTION: SHH 0x11101070
+TRndWorld* TRndWorld::LoadFromFileForTool(const char* fileName, bool setGlobal) // FUNCTION: SHH 0x11101070 // STUB: SHH360 0x82928890
 {
 	if (setGlobal && s_world.IsPtrValid())
 	{
@@ -897,7 +897,7 @@ TRndWorld* TRndWorld::LoadFromFileForTool(const char* fileName, bool setGlobal) 
 
 
 
-TRndReflectionPlane* TRndWorld::GetReflectionPlane(const TIDString& name) // FUNCTION: SHH 0x11101590 // The resource and validity predicates leave a different stack frame.
+TRndReflectionPlane* TRndWorld::GetReflectionPlane(const TIDString& name) // FUNCTION: SHH 0x11101590 // The resource and validity predicates leave a different stack frame. // STUB: SHH360 0x829248c0
 {
 	for (unsigned int i = 0; i < GetNumOfSectors(); ++i)
 	{
@@ -911,7 +911,7 @@ TRndReflectionPlane* TRndWorld::GetReflectionPlane(const TIDString& name) // FUN
 	}
 	return 0;
 }
-void TRndWorld::SetReflectionPlaneMatrix(const TIDString& name, const TMatrix4& orientation) // FUNCTION: SHH 0x11101630
+void TRndWorld::SetReflectionPlaneMatrix(const TIDString& name, const TMatrix4& orientation) // FUNCTION: SHH 0x11101630 // STUB: SHH360 0x82927d00
 {
 	for (unsigned int i = 0; i < GetNumOfSectors(); ++i)
 	{
@@ -937,7 +937,7 @@ void TRndWorld::SetReflectionPlaneMatrix(const TIDString& name, const TMatrix4& 
 
 
 
-TMatrix4 TRndWorld::GetReflectionPlaneMatrix(const TIDString& name) // FUNCTION: SHH 0x11101700
+TMatrix4 TRndWorld::GetReflectionPlaneMatrix(const TIDString& name) // FUNCTION: SHH 0x11101700 // STUB: SHH360 0x82924998
 {
 	for (unsigned int i = 0; i < GetNumOfSectors(); ++i)
 	{
@@ -965,7 +965,7 @@ TMatrix4 TRndWorld::GetReflectionPlaneMatrix(const TIDString& name) // FUNCTION:
 
 
 
-void TRndWorld::ClearTemporaryFlags() // FUNCTION: SHH 0x111017c0
+void TRndWorld::ClearTemporaryFlags() // FUNCTION: SHH 0x111017c0 // STUB: SHH360 0x82927de8
 {
 	unsigned int nSectors = m_nSectors;
 	for (unsigned int i = 0; i < nSectors; ++i)
@@ -979,7 +979,7 @@ void TRndWorld::ClearTemporaryFlags() // FUNCTION: SHH 0x111017c0
 
 
 
-// FUNCTION: SHH 0x111020b0
-// FUNCTION: SHH 0x11102600
-// FUNCTION: SHH 0x11102740
+// FUNCTION: SHH 0x111020b0 // FUNCTION: SHH360 0x829283f8
+// FUNCTION: SHH 0x11102600 // STUB: SHH360 0x82924ae8
+// FUNCTION: SHH 0x11102740 // STUB: SHH360 0x82927eb8
 template bool TResource<TRndWorld>::Free(bool);

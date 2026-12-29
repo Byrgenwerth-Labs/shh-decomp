@@ -1633,7 +1633,7 @@ static int CopyUriTableProc(char *key, void *data, void *userdata) // FUNCTION: 
   NOTES
     Doesn't NUL terminate buf to new length - returns the length only.
 ===========================================================================*/
-int XMLAPI XMLNormalizeBuf(XMLCH *buf, int len) // FUNCTION: SHH 0x10cc1e40
+int XMLAPI XMLNormalizeBuf(XMLCH *buf, int len) // FUNCTION: SHH 0x10cc1e40 // FUNCTION: SHH360 0x829d75b8
 {
 	int i, j, n;
 	for (i=0; i<len; i++, buf++) {
@@ -1660,7 +1660,7 @@ int XMLAPI XMLNormalizeBuf(XMLCH *buf, int len) // FUNCTION: SHH 0x10cc1e40
     Pointer to parser of NULL if there was a memory allocation problems.
 ===========================================================================*/
 /* retail's older Create: no locals, every failure clears *parser (and leaks what it already allocated) */
-LPXMLPARSER XMLAPI XMLParser_Create(LPXMLPARSER *parser) // FUNCTION: SHH 0x10cc1f90
+LPXMLPARSER XMLAPI XMLParser_Create(LPXMLPARSER *parser) // FUNCTION: SHH 0x10cc1f90 // FUNCTION: SHH360 0x829d76f8
 {	
 	*parser = (LPXMLPARSER)StdMalloc(sizeof(XMLPARSER));
 	if (!*parser) { *parser = (LPXMLPARSER)NULL; return (LPXMLPARSER)NULL; }
@@ -1729,7 +1729,7 @@ LPXMLPARSER XMLAPI XMLParser_Create(LPXMLPARSER *parser) // FUNCTION: SHH 0x10cc
   DESC
     XML parser free routine
 ===========================================================================*/
-void XMLAPI XMLParser_Free(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc21d0
+void XMLAPI XMLParser_Free(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc21d0 // FUNCTION: SHH360 0x829d78c0
 {
 	StdFree(PREADERDATA);
 	StdFree(PREADER);
@@ -1777,7 +1777,7 @@ void XMLAPI XMLParser_Free(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc21d0
     this should be called only in startElement
 ===========================================================================*/
 
-LPXMLRUNTIMEATT XMLAPI XMLParser_GetNamedItem(LPXMLPARSER parser, // FUNCTION: SHH 0x10cc2290
+LPXMLRUNTIMEATT XMLAPI XMLParser_GetNamedItem(LPXMLPARSER parser, // FUNCTION: SHH 0x10cc2290 // FUNCTION: SHH360 0x829d7968
 											  const XMLCH *name)
 {
 	int index = (int)XMLHTable_Lookup(RT->namedAtts, (XMLCH*)name);
@@ -1785,14 +1785,14 @@ LPXMLRUNTIMEATT XMLAPI XMLParser_GetNamedItem(LPXMLPARSER parser, // FUNCTION: S
 		(LPXMLRUNTIMEATT)NULL);
 }
 
-XMLCH XMLAPI *XMLParser_GetPrefixMapping(LPXMLPARSER parser, const XMLCH *prefix) // FUNCTION: SHH 0x10cc22f0
+XMLCH XMLAPI *XMLParser_GetPrefixMapping(LPXMLPARSER parser, const XMLCH *prefix) // FUNCTION: SHH 0x10cc22f0 // FUNCTION: SHH360 0x829d79d0
 {
 	return (!parser || !RT->nsScope) ? (XMLCH*)NULL :
 		(XMLCH*)XMLHTable_Lookup(RT->nsScope, (XMLCH*)prefix);	
 }
 
 
-XMLCH XMLAPI *XMLParser_GetSystemID(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc2330
+XMLCH XMLAPI *XMLParser_GetSystemID(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc2330 // FUNCTION: SHH360 0x829d79f8
 {
 #ifdef DTD_SUPPORT
 	return (PREADER == RT->refReader) ? (XMLCH*)NULL : RT->systemID;
@@ -1801,7 +1801,7 @@ XMLCH XMLAPI *XMLParser_GetSystemID(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc2
 #endif
 }
 
-XMLCH XMLAPI *XMLParser_GetPublicID(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc2340
+XMLCH XMLAPI *XMLParser_GetPublicID(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc2340 // FUNCTION: SHH360 0x829d7a00
 {
 #ifdef DTD_SUPPORT
 	return (PREADER == RT->refReader) ? (XMLCH*)NULL : RT->publicID;
@@ -1811,13 +1811,13 @@ XMLCH XMLAPI *XMLParser_GetPublicID(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc2
 }
 
 
-int XMLAPI XMLParser_GetCurrentLine(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc2350
+int XMLAPI XMLParser_GetCurrentLine(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc2350 // FUNCTION: SHH360 0x829d7a08
 {	
 	return ((!parser || !PREADER->bytesavail) ? -1 : PREADERDATA->line+1);
 }
 
 
-int XMLAPI XMLParser_GetCurrentColumn(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc2390
+int XMLAPI XMLParser_GetCurrentColumn(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc2390 // FUNCTION: SHH360 0x829d7a38
 {	
 	return ((!parser || !PREADER->bytesavail) ? -1 : PREADERDATA->col+1);
 }
@@ -1834,7 +1834,7 @@ int XMLAPI XMLParser_GetCurrentColumn(LPXMLPARSER parser) // FUNCTION: SHH 0x10c
      0 failure (parser->ErrorCode was set)
      1 success
 ===========================================================================*/
-int XMLAPI XMLParser_Parse(LPXMLPARSER parser, LPFNINPUTSRC inputSrc, // FUNCTION: SHH 0x10cc23d0
+int XMLAPI XMLParser_Parse(LPXMLPARSER parser, LPFNINPUTSRC inputSrc, // FUNCTION: SHH 0x10cc23d0 // FUNCTION: SHH360 0x829d9c70
 						   void *inputData, const XMLCH *encoding)
 {
 	LPXMLRUNTIMETAG pTag;

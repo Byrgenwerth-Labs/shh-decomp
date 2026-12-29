@@ -13,7 +13,7 @@
 #include "../../SrcCore/GCore/GObjects/TInstRenderData.h"
 #undef GetObject
 
-INSTANCE_IMPLEMENT(ISilentHillStreamTrigger, ITrigger) // FUNCTION: SHH 0x10ee0100 // FUNCTION: SHH 0x10ee0110 // FUNCTION: SHH 0x10ee0120 // FUNCTION: SHH 0x10ee0130 // FUNCTION: SHH 0x10ee0140
+INSTANCE_IMPLEMENT(ISilentHillStreamTrigger, ITrigger) // FUNCTION: SHH 0x10ee0100 // FUNCTION: SHH 0x10ee0110 // FUNCTION: SHH 0x10ee0120 // FUNCTION: SHH 0x10ee0130 // FUNCTION: SHH 0x10ee0140 // FUNCTION: SHH360 0x82ba2750 // FUNCTION: SHH360 0x82ba2760 // FUNCTION: SHH360 0x82ba2770 // FUNCTION: SHH360 0x82ba2778 // STUB: SHH360 0x82ba2788
 
 
 
@@ -23,7 +23,7 @@ INSTANCE_IMPLEMENT(ISilentHillStreamTrigger, ITrigger) // FUNCTION: SHH 0x10ee01
 
 
 
-ISilentHillStreamTrigger::ISilentHillStreamTrigger() // FUNCTION: SHH 0x10ee0180
+ISilentHillStreamTrigger::ISilentHillStreamTrigger() // FUNCTION: SHH 0x10ee0180 // FUNCTION: SHH360 0x82ba3748
 	: m_pCurrentStreamGroup(0), m_pInitialStreamGroup(0), m_iCurrentGroupIndex(-1), m_elapsedSinceStateChange(0.0f), m_eState(STS_None)
 {
 	managerFlags |= 0x400;
@@ -31,7 +31,7 @@ ISilentHillStreamTrigger::ISilentHillStreamTrigger() // FUNCTION: SHH 0x10ee0180
 	m_fadeOutControllerName = TIDStringLiteral("StreamingScreenFadeOut");
 }
 
-bool ISilentHillStreamTrigger::Init() // FUNCTION: SHH 0x10ee0320
+bool ISilentHillStreamTrigger::Init() // FUNCTION: SHH 0x10ee0320 // FUNCTION: SHH360 0x82ba27b8
 {
 	if (!Parent::Init())
 		return false;
@@ -39,7 +39,7 @@ bool ISilentHillStreamTrigger::Init() // FUNCTION: SHH 0x10ee0320
 
 }
 
-void ISilentHillStreamTrigger::Trigger() // FUNCTION: SHH 0x10ee0340
+void ISilentHillStreamTrigger::Trigger() // FUNCTION: SHH 0x10ee0340 // FUNCTION: SHH360 0x82ba2ab8
 {
 	Parent::Trigger();
 	if (m_eState != STS_None)
@@ -56,7 +56,7 @@ void ISilentHillStreamTrigger::Trigger() // FUNCTION: SHH 0x10ee0340
 
 }
 
-void ISilentHillStreamTrigger::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ee03c0
+void ISilentHillStreamTrigger::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ee03c0 // STUB: SHH360 0x82ba35c0
 {
 	Parent::Tick(params);
 
@@ -124,7 +124,7 @@ void ISilentHillStreamTrigger::Tick(const TGTickParams& params) // FUNCTION: SHH
 
 
 
-int ISilentHillStreamTrigger::GetStreamGroupIndex() const // FUNCTION: SHH 0x10ee05b0
+int ISilentHillStreamTrigger::GetStreamGroupIndex() const // FUNCTION: SHH 0x10ee05b0 // FUNCTION: SHH360 0x82ba31a8
 {
 	if (m_pCurrentStreamGroup)
 		return m_pCurrentStreamGroup->m_index;
@@ -132,7 +132,7 @@ int ISilentHillStreamTrigger::GetStreamGroupIndex() const // FUNCTION: SHH 0x10e
 	return -1;
 }
 
-void ISilentHillStreamTrigger::StartFadeOut() // FUNCTION: SHH 0x10ee05f0
+void ISilentHillStreamTrigger::StartFadeOut() // FUNCTION: SHH 0x10ee05f0 // FUNCTION: SHH360 0x82ba27e8
 {
 	_UI::TUIController* pController = static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetScreenList()->GetCurrentScreen()->GetController(m_fadeOutControllerName);
 
@@ -143,7 +143,7 @@ void ISilentHillStreamTrigger::StartFadeOut() // FUNCTION: SHH 0x10ee05f0
 	m_elapsedSinceStateChange = 0.0f;
 }
 
-void ISilentHillStreamTrigger::StartStreamGroupPreLoading() // FUNCTION: SHH 0x10ee0670
+void ISilentHillStreamTrigger::StartStreamGroupPreLoading() // FUNCTION: SHH 0x10ee0670 // FUNCTION: SHH360 0x82ba3208
 {
 	m_eState = STS_PreLoading;
 	m_elapsedSinceStateChange = 0.0f;
@@ -156,7 +156,7 @@ void ISilentHillStreamTrigger::StartStreamGroupPreLoading() // FUNCTION: SHH 0x1
 	}
 }
 
-void ISilentHillStreamTrigger::StartStreamGroupLoading() // FUNCTION: SHH 0x10ee0730
+void ISilentHillStreamTrigger::StartStreamGroupLoading() // FUNCTION: SHH 0x10ee0730 // STUB: SHH360 0x82ba2b28
 {
 	if (m_pCurrentStreamGroup)
 		GlobalSendTrigger(m_pCurrentStreamGroup, false, 0, false, 0, false);
@@ -174,7 +174,7 @@ void ISilentHillStreamTrigger::StartStreamGroupLoading() // FUNCTION: SHH 0x10ee
 	m_elapsedSinceStateChange = 0.0f;
 }
 
-void ISilentHillStreamTrigger::StartStreamGroupPostLoading() // FUNCTION: SHH 0x10ee0810
+void ISilentHillStreamTrigger::StartStreamGroupPostLoading() // FUNCTION: SHH 0x10ee0810 // STUB: SHH360 0x82ba2e68
 {
 	TGO::ResumeFreezeState();
 
@@ -189,7 +189,7 @@ void ISilentHillStreamTrigger::StartStreamGroupPostLoading() // FUNCTION: SHH 0x
 	m_elapsedSinceStateChange = 0.0f;
 }
 
-void ISilentHillStreamTrigger::StartFadeIn() // FUNCTION: SHH 0x10ee08a0
+void ISilentHillStreamTrigger::StartFadeIn() // FUNCTION: SHH 0x10ee08a0 // FUNCTION: SHH360 0x82ba3340
 {
 
 
@@ -210,7 +210,7 @@ void ISilentHillStreamTrigger::StartFadeIn() // FUNCTION: SHH 0x10ee08a0
 	m_eState = STS_FadingIn;
 	m_elapsedSinceStateChange = 0.0f;
 }
-void ISilentHillStreamTrigger::FinishProcess() // FUNCTION: SHH 0x10ee09b0
+void ISilentHillStreamTrigger::FinishProcess() // FUNCTION: SHH 0x10ee09b0 // FUNCTION: SHH360 0x82ba3480
 {
 	m_eState = STS_None;
 	SetManagerFlags(managerFlags & ~MANAGERFLAG_UNK8);
@@ -226,7 +226,7 @@ void ISilentHillStreamTrigger::FinishProcess() // FUNCTION: SHH 0x10ee09b0
 }
 
 
-void ISilentHillStreamTrigger::Prop_Serialize() // FUNCTION: SHH 0x10ee0a70
+void ISilentHillStreamTrigger::Prop_Serialize() // FUNCTION: SHH 0x10ee0a70 // FUNCTION: SHH360 0x82ba4170
 {
 	Parent::Prop_Serialize();
 
@@ -258,7 +258,7 @@ void ISilentHillStreamTrigger::Prop_Serialize() // FUNCTION: SHH 0x10ee0a70
 	pProperty->SetHelpText("The name of the UI Controller to Trigger when fading in.  Leave as default unless special behavior is desired.");
 }
 
-void ISilentHillStreamTrigger::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x10ee0c10
+void ISilentHillStreamTrigger::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x10ee0c10 // FUNCTION: SHH360 0x82ba3b50
 {
 	Parent::SlayEd_QueryDrawInfo(dList);
 
@@ -292,24 +292,24 @@ void ISilentHillStreamTrigger::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dL
 	}
 }
 
-const char* ISilentHillStreamTrigger::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10ee1390
+const char* ISilentHillStreamTrigger::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10ee1390 // FUNCTION: SHH360 0x82ba2858
 {
 	return "movieplayer";
 }
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10ee1980 ??_GISilentHillStreamTrigger@@UAEPAXI@Z
+// FUNCTION: SHH 0x10ee1980 ??_GISilentHillStreamTrigger@@UAEPAXI@Z // FUNCTION: SHH360 0x82ba3ac8
 // FUNCTION: SHH 0x10ee19c0 ??1ISilentHillStreamTrigger@@UAE@XZ
-// FUNCTION: SHH 0x10ee1fa0 ??_G?$TScriptDefTemplate@UISilentHillStreamTrigger@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10ee1fa0 ??_G?$TScriptDefTemplate@UISilentHillStreamTrigger@@@@UAEPAXI@Z // STUB: SHH360 0x82ba2998
 
-// FUNCTION: SHH 0x10ee1aa0 ??$Prop_AddInstPtrList@UIStreamGroup@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UIStreamGroup@@@@@@FG@Z
+// FUNCTION: SHH 0x10ee1aa0 ??$Prop_AddInstPtrList@UIStreamGroup@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UIStreamGroup@@@@@@FG@Z // FUNCTION: SHH360 0x82ba40c0
 template TProperty* TScriptDef::Prop_AddInstPtrList<IStreamGroup>(const char*, TArray<IInstancePtr<IStreamGroup> >&, short, unsigned short);
-// FUNCTION: SHH 0x10ee1b60 ?At@?$TArray@U?$IInstancePtr@UIStreamGroup@@@@@@QAEAAU?$IInstancePtr@UIStreamGroup@@@@H@Z
+// FUNCTION: SHH 0x10ee1b60 ?At@?$TArray@U?$IInstancePtr@UIStreamGroup@@@@@@QAEAAU?$IInstancePtr@UIStreamGroup@@@@H@Z // FUNCTION: SHH360 0x82ba29f8
 template IInstancePtr<IStreamGroup>& TArray<IInstancePtr<IStreamGroup> >::At(int);
-// FUNCTION: SHH 0x10ee1c50 ?CreateInstance@?$TScriptDefTemplate@UISilentHillStreamTrigger@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10ee1c50 ?CreateInstance@?$TScriptDefTemplate@UISilentHillStreamTrigger@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82ba28c0
 template IInstance* TScriptDefTemplate<ISilentHillStreamTrigger>::CreateInstance();
-// FUNCTION: SHH 0x10ee1dd0 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillStreamTrigger@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10ee1dd0 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillStreamTrigger@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82ba3168
 template TTypeInfoPrim TScriptDefTemplate<ISilentHillStreamTrigger>::GetTypeInfo();
-// FUNCTION: SHH 0x10ee1e00 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillStreamTrigger@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10ee1e00 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillStreamTrigger@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82ba39d0
 template IInstance* TScriptDefTemplate<ISilentHillStreamTrigger>::CreateDefaultInstance();

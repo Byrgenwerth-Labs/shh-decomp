@@ -35,6 +35,6 @@ public:
 
 
 
-inline unsigned int TRndMaterial_LerpNormalMap::GetVersion() { return 1; } // FUNCTION: SHH 0x110b2380
+inline unsigned int TRndMaterial_LerpNormalMap::GetVersion() { return 1; } // FUNCTION: SHH 0x110b2380 // STUB: SHH360 0x828d5bb0
 
 #endif

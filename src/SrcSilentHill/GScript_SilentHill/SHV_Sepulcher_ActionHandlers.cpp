@@ -1,6 +1,6 @@
 // SHV_Sepulcher_ActionHandlers.cpp
 #include "SHV_SepulcherCharacter.h"
-void char_script_Sepulcher::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10a66610
+void char_script_Sepulcher::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10a66610 // FUNCTION: SHH360 0x82d95998
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Sepulcher);
 	switch (action)

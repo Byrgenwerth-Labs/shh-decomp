@@ -2,8 +2,12 @@
 #define HAVOKSYSTEMAPI_H
 
 #include "HavokReflection.h"
+#ifdef _XBOX
+#include <xtl.h>
+#else
 #include <xmmintrin.h>
 #include <windows.h>
+#endif
 #include <math.h>
 enum hkResult
 {
@@ -422,8 +426,8 @@ protected:
 	hkVector4 m_col1;
 	hkVector4 m_col2;
 };
-inline void hkMatrix3::operator=(const hkMatrix3& other) { m_col0 = other.getColumn(0); m_col1 = other.getColumn(1); m_col2 = other.getColumn(2); } // FUNCTION: SHH 0x106189b0 ??4hkMatrix3@@QAEXABV0@@Z
-inline void hkMatrix3::setCols(const hkVector4& c0, const hkVector4& c1, const hkVector4& c2) { m_col0 = c0; m_col1 = c1; m_col2 = c2; } // FUNCTION: SHH 0x10618dc0 ?setCols@hkMatrix3@@QAEXABVhkVector4@@00@Z
+inline void hkMatrix3::operator=(const hkMatrix3& other) { m_col0 = other.getColumn(0); m_col1 = other.getColumn(1); m_col2 = other.getColumn(2); } // FUNCTION: SHH 0x106189b0 ??4hkMatrix3@@QAEXABV0@@Z // STUB: SHH360 0x825dd1b0
+inline void hkMatrix3::setCols(const hkVector4& c0, const hkVector4& c1, const hkVector4& c2) { m_col0 = c0; m_col1 = c1; m_col2 = c2; } // FUNCTION: SHH 0x10618dc0 ?setCols@hkMatrix3@@QAEXABVhkVector4@@00@Z // STUB: SHH360 0x825dd188
 class hkDebugDisplay : public hkSingleton<hkDebugDisplay>
 {
 public:

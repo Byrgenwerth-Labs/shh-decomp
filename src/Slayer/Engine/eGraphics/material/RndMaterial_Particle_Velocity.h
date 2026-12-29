@@ -16,6 +16,6 @@ struct TRndMaterial_Particle_Velocity : public TRndMaterial_Particle
 
 
 
-inline unsigned int TRndMaterial_Particle_Velocity::GetVersion() { return 1; } // FUNCTION: SHH 0x110c8160
+inline unsigned int TRndMaterial_Particle_Velocity::GetVersion() { return 1; } // FUNCTION: SHH 0x110c8160 // FUNCTION: SHH360 0x828f1ab0
 
 #endif

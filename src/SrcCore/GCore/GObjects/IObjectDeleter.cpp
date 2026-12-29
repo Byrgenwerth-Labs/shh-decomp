@@ -31,9 +31,9 @@ const char* g_dObjectDeleterTraceSourceDesc[] = { "Camera", "Player", "IObjectDe
 const unsigned int TRIGGERFLAG_UNK2 = 0x2;
 
 
-INSTANCE_IMPLEMENT(IObjectDeleter, IEntity) // FUNCTION: SHH 0x104d2e40 // FUNCTION: SHH 0x104d2e50 // FUNCTION: SHH 0x104d2e60 // FUNCTION: SHH 0x104d2e70 // FUNCTION: SHH 0x104d2e80
+INSTANCE_IMPLEMENT(IObjectDeleter, IEntity) // FUNCTION: SHH 0x104d2e40 // FUNCTION: SHH 0x104d2e50 // FUNCTION: SHH 0x104d2e60 // FUNCTION: SHH 0x104d2e70 // FUNCTION: SHH 0x104d2e80 // FUNCTION: SHH360 0x82504450 // FUNCTION: SHH360 0x82504460 // FUNCTION: SHH360 0x82504470 // FUNCTION: SHH360 0x82504478 // STUB: SHH360 0x82504488
 
-IObjectDeleter::IObjectDeleter() // FUNCTION: SHH 0x104d2ec0
+IObjectDeleter::IObjectDeleter() // FUNCTION: SHH 0x104d2ec0 // FUNCTION: SHH360 0x82504f60
 {
 	m_triggerFlags |= TRIGGERFLAG_UNK2;
 	m_bDestroyDelayed = false;
@@ -46,12 +46,12 @@ IObjectDeleter::IObjectDeleter() // FUNCTION: SHH 0x104d2ec0
 	m_bClassTypesAffectGhosted = false;
 }
 
-IObjectDeleter::~IObjectDeleter() // FUNCTION: SHH 0x104d2fe0
+IObjectDeleter::~IObjectDeleter() // FUNCTION: SHH 0x104d2fe0 // FUNCTION: SHH360 0x825051a8
 {
 
 }
 
-void IObjectDeleter::Prop_Serialize() // FUNCTION: SHH 0x104d3070
+void IObjectDeleter::Prop_Serialize() // FUNCTION: SHH 0x104d3070 // FUNCTION: SHH360 0x82505460
 {
 	Parent::Prop_Serialize();
 
@@ -68,7 +68,7 @@ void IObjectDeleter::Prop_Serialize() // FUNCTION: SHH 0x104d3070
 	GetClassScriptDef()->Prop_AddInstPtrList("Delete Associated With This Object", m_dpDeleteAssociatedObjects, 64, 0)->SetHelpText("This can be linked to either an ICreatureFactory or ICharacterManager ( destroyed all creatures spawned by the factory/manager ) or to a formation member ( destroying everyone in the formation ).");
 }
 
-bool IObjectDeleter::Init() // FUNCTION: SHH 0x104d3390
+bool IObjectDeleter::Init() // FUNCTION: SHH 0x104d3390 // FUNCTION: SHH360 0x82505208
 {
 	for (int i = 0; i < m_dpDeleteAssociatedObjects.Length(); i++)
 		m_dDeleteAssociatedObjectsID.Add(m_dpDeleteAssociatedObjects.At(i)->GetID());
@@ -76,7 +76,7 @@ bool IObjectDeleter::Init() // FUNCTION: SHH 0x104d3390
 	return Parent::Init();
 }
 
-void IObjectDeleter::Trigger() // FUNCTION: SHH 0x104d3420
+void IObjectDeleter::Trigger() // FUNCTION: SHH 0x104d3420 // FUNCTION: SHH360 0x82504a80
 {
 	if (!EnablerEnabled())
 		return;
@@ -149,7 +149,7 @@ void IObjectDeleter::Trigger() // FUNCTION: SHH 0x104d3420
 	}
 }
 
-void IObjectDeleter::ApplyTrigger(IObject* pObject) // FUNCTION: SHH 0x104d3810
+void IObjectDeleter::ApplyTrigger(IObject* pObject) // FUNCTION: SHH 0x104d3810 // STUB: SHH360 0x82504678
 {
 	if (pObject->m_isDeathInitiated && m_bDestroyDelayed)
 		return;
@@ -228,5 +228,5 @@ void IObjectDeleter::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FU
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x104d48c0 ??_GIObjectDeleter@@UAEPAXI@Z
-// FUNCTION: SHH 0x104d4c50 ??_E?$TScriptDefTemplate@UIObjectDeleter@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x104d48c0 ??_GIObjectDeleter@@UAEPAXI@Z // FUNCTION: SHH360 0x825053e0
+// FUNCTION: SHH 0x104d4c50 ??_E?$TScriptDefTemplate@UIObjectDeleter@@@@UAEPAXI@Z // STUB: SHH360 0x825045f0

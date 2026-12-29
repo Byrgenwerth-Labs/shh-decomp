@@ -45,9 +45,9 @@ template <class T>
 struct type_utils
 {
 
-	static bool IsPtrType() { return false; } // FUNCTION: SHH 0x10097430 // FUNCTION: SHH 0x1009b200
+	static bool IsPtrType() { return false; } // FUNCTION: SHH 0x10097430 // FUNCTION: SHH 0x1009b200 // FUNCTION: SHH360 0x827cac28 // FUNCTION: SHH360 0x82231f90
 
-	static bool IsInGlobalHeap(const T& obj) // FUNCTION: SHH 0x10097440 // FUNCTION: SHH 0x1009b210
+	static bool IsInGlobalHeap(const T& obj) // FUNCTION: SHH 0x10097440 // FUNCTION: SHH 0x1009b210 // FUNCTION: SHH360 0x827cac30 // FUNCTION: SHH360 0x82231f98
 	{
 		return Mem_DataIsInGlobalHeap(&obj);
 	}

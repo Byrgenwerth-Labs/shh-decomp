@@ -11,32 +11,32 @@
 #include "../../Slayer/Engine/EAnimation/SceneBoneAnimAPI.h"
 #include "StdMathTransform.h"
 #include "StdMathTrig.h"
-TCamComGrapple::TCamComGrapple() // FUNCTION: SHH 0x10d24d70
+TCamComGrapple::TCamComGrapple() // FUNCTION: SHH 0x10d24d70 // FUNCTION: SHH360 0x82a78058
 {
 	m_activeBehavior.Reset();
 	m_activeBehavior.m_slotFlags = ~0u;
 	m_executed = true;
 }
 
-TCamComGrapple::~TCamComGrapple() // FUNCTION: SHH 0x10d24e80
+TCamComGrapple::~TCamComGrapple() // FUNCTION: SHH 0x10d24e80 // FUNCTION: SHH360 0x82a78298
 {
 }
 
-void TCamComGrapple::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d24ee0
+void TCamComGrapple::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d24ee0 // FUNCTION: SHH360 0x82a76570
 {
 	Parent::Prop_Serialize(pScriptDef);
 }
 
-void TCamComGrapple::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d24f00
+void TCamComGrapple::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d24f00 // FUNCTION: SHH360 0x82a76578
 {
 }
 
 
-void TCamComGrapple::Reset(TCamData& camData, float resetTime) // FUNCTION: SHH 0x10d24f10
+void TCamComGrapple::Reset(TCamData& camData, float resetTime) // FUNCTION: SHH 0x10d24f10 // FUNCTION: SHH360 0x82a76580
 {
 }
 
-void TCamComGrapple::GetDebugStrings(TArray<TColorString>& strings) // FUNCTION: SHH 0x10d24f20
+void TCamComGrapple::GetDebugStrings(TArray<TColorString>& strings) // FUNCTION: SHH 0x10d24f20 // FUNCTION: SHH360 0x82a76588
 {
 }
 
@@ -85,25 +85,25 @@ static TVector GetBonePosition(int objectId, short index, const TVector& offset)
 	return TVector(0.0f, 0.0f, 0.0f);
 }
 
-TCamComGrapple::TBehaviorData::TBehaviorData(TBehaviorType type, int objectId, const TIDString& boneName, const TVector& v) // FUNCTION: SHH 0x10d24f30
+TCamComGrapple::TBehaviorData::TBehaviorData(TBehaviorType type, int objectId, const TIDString& boneName, const TVector& v) // FUNCTION: SHH 0x10d24f30 // FUNCTION: SHH360 0x82a773d8
 	: m_type(type), m_objectId(objectId), m_vector(v), m_roll(0.0f)
 {
 	m_boneIndex = GetBoneIndex(objectId, boneName);
 }
-TCamComGrapple::TBehaviorData::TBehaviorData(TBehaviorType type, int objectId, const TIDString& boneName, const TVector& v, float roll) // FUNCTION: SHH 0x10d25040
+TCamComGrapple::TBehaviorData::TBehaviorData(TBehaviorType type, int objectId, const TIDString& boneName, const TVector& v, float roll) // FUNCTION: SHH 0x10d25040 // FUNCTION: SHH360 0x82a77448
 	: m_type(type), m_objectId(objectId), m_vector(v), m_roll(roll)
 {
 	m_boneIndex = GetBoneIndex(objectId, boneName);
 }
 
-void TCamComGrapple::AddBehavior(float tweenTime, TINTERPTYPE interpolation, int priority, unsigned int slotFlags, const TBehaviorData& data1) // FUNCTION: SHH 0x10d250c0
+void TCamComGrapple::AddBehavior(float tweenTime, TINTERPTYPE interpolation, int priority, unsigned int slotFlags, const TBehaviorData& data1) // FUNCTION: SHH 0x10d250c0 // FUNCTION: SHH360 0x82a79288
 {
 	TBehaviorData data2;
 	data2.m_type = BEHAVIOR_Undefined;
 	AddBehavior(tweenTime, interpolation, priority, slotFlags, data1, data2);
 }
 
-void TCamComGrapple::AddBehavior(float tweenTime, TINTERPTYPE interpolation, int priority, unsigned int slotFlags, const TBehaviorData& data1, const TBehaviorData& data2) // FUNCTION: SHH 0x10d25160
+void TCamComGrapple::AddBehavior(float tweenTime, TINTERPTYPE interpolation, int priority, unsigned int slotFlags, const TBehaviorData& data1, const TBehaviorData& data2) // FUNCTION: SHH 0x10d25160 // STUB: SHH360 0x82a79078
 {
 	if (m_executed)
 	{
@@ -121,32 +121,32 @@ void TCamComGrapple::AddBehavior(float tweenTime, TINTERPTYPE interpolation, int
 	m_behaviors[priority].Add(TBehavior(_data1, _data2, tweenTime, interpolation, slotFlags));
 }
 
-void TCamComGrapple::AddTranslateBehavior(const TVector& delta, float tweenTime, TINTERPTYPE interpolation, int priority, unsigned int slotFlags) // FUNCTION: SHH 0x10d25540
+void TCamComGrapple::AddTranslateBehavior(const TVector& delta, float tweenTime, TINTERPTYPE interpolation, int priority, unsigned int slotFlags) // FUNCTION: SHH 0x10d25540 // FUNCTION: SHH360 0x82a792d8
 {
 	AddBehavior(tweenTime, interpolation, priority, slotFlags, TBehaviorData(BEHAVIOR_Translate, 0, TIDString(""), delta));
 }
 
 
-void TCamComGrapple::AddTranslateToBehavior(int objectId, const TIDString& boneName, const TVector& boneOffset, float tweenTime, TINTERPTYPE interpolation, int priority, unsigned int slotFlags) // FUNCTION: SHH 0x10d255e0
+void TCamComGrapple::AddTranslateToBehavior(int objectId, const TIDString& boneName, const TVector& boneOffset, float tweenTime, TINTERPTYPE interpolation, int priority, unsigned int slotFlags) // FUNCTION: SHH 0x10d255e0 // FUNCTION: SHH360 0x82a793b0
 {
 	AddBehavior(tweenTime, interpolation, priority, slotFlags, TBehaviorData(BEHAVIOR_TranslateTo, objectId, boneName, boneOffset));
 }
-void TCamComGrapple::AddRotateBehavior(const TVector& rotation, float tweenTime, TINTERPTYPE interpolation, int priority, unsigned int slotFlags) // FUNCTION: SHH 0x10d25630
+void TCamComGrapple::AddRotateBehavior(const TVector& rotation, float tweenTime, TINTERPTYPE interpolation, int priority, unsigned int slotFlags) // FUNCTION: SHH 0x10d25630 // FUNCTION: SHH360 0x82a79468
 {
 	AddBehavior(tweenTime, interpolation, priority, slotFlags, TBehaviorData(BEHAVIOR_Rotate, 0, TIDString(""), rotation));
 }
 
 
-void TCamComGrapple::AddFocusToBehavior(int objectId, const TIDString& boneName, const TVector& boneOffset, float roll, float tweenTime, TINTERPTYPE interpolation, int priority, unsigned int slotFlags) // FUNCTION: SHH 0x10d256d0
+void TCamComGrapple::AddFocusToBehavior(int objectId, const TIDString& boneName, const TVector& boneOffset, float roll, float tweenTime, TINTERPTYPE interpolation, int priority, unsigned int slotFlags) // FUNCTION: SHH 0x10d256d0 // FUNCTION: SHH360 0x82a79540
 {
 	AddBehavior(tweenTime, interpolation, priority, slotFlags, TBehaviorData(BEHAVIOR_FocusTo, objectId, boneName, boneOffset, roll));
 }
-void TCamComGrapple::AddTranslateToFocusToBehavior(int posObjectId, const TIDString& posBoneName, const TVector& posBoneOffset, int focObjectId, const TIDString& focBoneName, const TVector& focBoneOffset, float roll, float tweenTime, TINTERPTYPE interpolation, int priority, unsigned int slotFlags) // FUNCTION: SHH 0x10d25720
+void TCamComGrapple::AddTranslateToFocusToBehavior(int posObjectId, const TIDString& posBoneName, const TVector& posBoneOffset, int focObjectId, const TIDString& focBoneName, const TVector& focBoneOffset, float roll, float tweenTime, TINTERPTYPE interpolation, int priority, unsigned int slotFlags) // FUNCTION: SHH 0x10d25720 // FUNCTION: SHH360 0x82a791c0
 {
 	AddBehavior(tweenTime, interpolation, priority, slotFlags, TBehaviorData(BEHAVIOR_TranslateTo, posObjectId, posBoneName, posBoneOffset),
 		TBehaviorData(BEHAVIOR_FocusTo, focObjectId, focBoneName, focBoneOffset, roll));
 }
-bool TCamComGrapple::ExecuteBestBehavior(bool sortByDistance) // FUNCTION: SHH 0x10d25790
+bool TCamComGrapple::ExecuteBestBehavior(bool sortByDistance) // FUNCTION: SHH 0x10d25790 // FUNCTION: SHH360 0x82a78920
 {
 	static TArray<TBehavior*> allowedBehaviors;
 	allowedBehaviors.Clear();
@@ -210,12 +210,12 @@ bool TCamComGrapple::ExecuteBestBehavior(bool sortByDistance) // FUNCTION: SHH 0
 	return true;
 }
 
-void TCamComGrapple::ClearBehaviors() // FUNCTION: SHH 0x10d25b10
+void TCamComGrapple::ClearBehaviors() // FUNCTION: SHH 0x10d25b10 // FUNCTION: SHH360 0x82a78330
 {
 	for (int i = 0; i < MaxPriority; ++i)
 		m_behaviors[i].Clear();
 }
-void TCamComGrapple::Trigger() // FUNCTION: SHH 0x10d25b50
+void TCamComGrapple::Trigger() // FUNCTION: SHH 0x10d25b50 // FUNCTION: SHH360 0x82a76590
 {
 }
 
@@ -223,7 +223,7 @@ void TCamComGrapple::Trigger() // FUNCTION: SHH 0x10d25b50
 
 
 
-void TCamComGrapple::UnTrigger() // FUNCTION: SHH 0x10d25b60
+void TCamComGrapple::UnTrigger() // FUNCTION: SHH 0x10d25b60 // FUNCTION: SHH360 0x82a78380
 {
 	m_activeBehavior.Reset();
 	m_activeBehavior.m_slotFlags = -1;
@@ -231,7 +231,7 @@ void TCamComGrapple::UnTrigger() // FUNCTION: SHH 0x10d25b60
 }
 
 
-void TCamComGrapple::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10d25b90
+void TCamComGrapple::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10d25b90 // FUNCTION: SHH360 0x82a783c0
 {
 	m_elapsedTime += TGO::Time_GetModifiedElapsed();
 	if (m_elapsedTime > m_activeBehavior.m_tweenTime)
@@ -278,7 +278,7 @@ void TCamComGrapple::ModifyCameraData(TCamData& modified, TControlInput& input, 
 	m_prevFoc = modified.m_foc;
 }
 
-void TCamComGrapple::TickBehaviorTranslate(TCamData& modified, const TBehaviorData& data) // FUNCTION: SHH 0x10d25e00
+void TCamComGrapple::TickBehaviorTranslate(TCamData& modified, const TBehaviorData& data) // FUNCTION: SHH 0x10d25e00 // FUNCTION: SHH360 0x82a76b10
 {
 	TVector delta = data.m_vector;
 	if (m_activeBehavior.m_tweenTime > 0.0)
@@ -286,7 +286,7 @@ void TCamComGrapple::TickBehaviorTranslate(TCamData& modified, const TBehaviorDa
 	modified.m_pos = m_camStartMtx.rl + delta;
 }
 
-void TCamComGrapple::TickBehaviorTranslateTo(TCamData& modified, const TBehaviorData& data) // FUNCTION: SHH 0x10d25ec0
+void TCamComGrapple::TickBehaviorTranslateTo(TCamData& modified, const TBehaviorData& data) // FUNCTION: SHH 0x10d25ec0 // FUNCTION: SHH360 0x82a774b0
 {
 	TVector target = GetBonePosition(data.m_objectId, data.m_boneIndex, data.m_vector);
 	TVector delta = target - m_prevPos;
@@ -295,7 +295,7 @@ void TCamComGrapple::TickBehaviorTranslateTo(TCamData& modified, const TBehavior
 	modified.m_pos = m_prevPos + delta;
 }
 
-void TCamComGrapple::TickBehaviorTranslateRelative(TCamData& modified, const TBehaviorData& data) // FUNCTION: SHH 0x10d25fb0
+void TCamComGrapple::TickBehaviorTranslateRelative(TCamData& modified, const TBehaviorData& data) // FUNCTION: SHH 0x10d25fb0 // FUNCTION: SHH360 0x82a76b80
 {
 	TVector target = data.m_vector;
 	TVector delta = target - m_prevPos;
@@ -304,7 +304,7 @@ void TCamComGrapple::TickBehaviorTranslateRelative(TCamData& modified, const TBe
 	modified.m_pos = m_prevPos + delta;
 }
 
-void TCamComGrapple::TickBehaviorRotate(TCamData& modified, const TBehaviorData& data) // FUNCTION: SHH 0x10d260c0
+void TCamComGrapple::TickBehaviorRotate(TCamData& modified, const TBehaviorData& data) // FUNCTION: SHH 0x10d260c0 // FUNCTION: SHH360 0x82a76c10
 {
 	float t = 1.0f;
 	if (m_activeBehavior.m_tweenTime > 0.0)
@@ -324,7 +324,7 @@ void TCamComGrapple::TickBehaviorRotate(TCamData& modified, const TBehaviorData&
 	modified.m_roll = data.m_vector.z * t;
 }
 
-void TCamComGrapple::TickBehaviorFocusTo(TCamData& modified, const TBehaviorData& data) // FUNCTION: SHH 0x10d26400
+void TCamComGrapple::TickBehaviorFocusTo(TCamData& modified, const TBehaviorData& data) // FUNCTION: SHH 0x10d26400 // FUNCTION: SHH360 0x82a77588
 {
 	float t = 1.0f;
 	if (m_activeBehavior.m_tweenTime > 0.0)
@@ -338,7 +338,7 @@ void TCamComGrapple::TickBehaviorFocusTo(TCamData& modified, const TBehaviorData
 	modified.m_roll = data.m_roll * t;
 }
 
-bool TCamComGrapple::TestCollision(const TBehavior& behavior) const // FUNCTION: SHH 0x10d26560
+bool TCamComGrapple::TestCollision(const TBehavior& behavior) const // FUNCTION: SHH 0x10d26560 // FUNCTION: SHH360 0x82a77690
 {
 	if (behavior.m_slotFlags & SLOTFLAG_NoCollision)
 		return true;
@@ -374,7 +374,7 @@ bool TCamComGrapple::TestCollision(const TBehavior& behavior) const // FUNCTION:
 	return true;
 }
 
-int TCamComGrapple::TBehavior::SortDistance(TBehavior** pObject1, TBehavior** pObject2) // FUNCTION: SHH 0x10d26810
+int TCamComGrapple::TBehavior::SortDistance(TBehavior** pObject1, TBehavior** pObject2) // FUNCTION: SHH 0x10d26810 // FUNCTION: SHH360 0x82a778a8
 {
 	TMatrix4 camMtx = TGO::GetCamera()->Mtx_GetWorld();
 	float distance[2];
@@ -450,64 +450,64 @@ int TCamComGrapple::TBehavior::SortDistance(TBehavior** pObject1, TBehavior** pO
 
 
 
-// FUNCTION: SHH 0x10d27310 ??_GTCamComGrapple@@UAEPAXI@Z // Body requires reconstruction. 
-// FUNCTION: SHH 0x10d27460 ??0TBehaviorData@TCamComGrapple@@QAE@ABU01@@Z // Body requires reconstruction. 
-// FUNCTION: SHH 0x10d28060 ??_E?$TArray@UTBehavior@TCamComGrapple@@@@UAEPAXI@Z // Body requires reconstruction. 
-// FUNCTION: SHH 0x10d280a0 ??0TBehavior@TCamComGrapple@@QAE@ABU01@@Z // Body requires reconstruction. 
-// FUNCTION: SHH 0x10d28160 ??_E?$TArray@PAUTBehavior@TCamComGrapple@@@@UAEPAXI@Z // Body requires reconstruction. 
+// FUNCTION: SHH 0x10d27310 ??_GTCamComGrapple@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a78668
+// FUNCTION: SHH 0x10d27460 ??0TBehaviorData@TCamComGrapple@@QAE@ABU01@@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a76ad0
+// FUNCTION: SHH 0x10d28060 ??_E?$TArray@UTBehavior@TCamComGrapple@@@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a77c60
+// FUNCTION: SHH 0x10d280a0 ??0TBehavior@TCamComGrapple@@QAE@ABU01@@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a76e18
+// FUNCTION: SHH 0x10d28160 ??_E?$TArray@PAUTBehavior@TCamComGrapple@@@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a77cb0
 #include "SHV_CamComGrapple.h"
 #include "StdDynArray.hpp"
 
-// FUNCTION: SHH 0x10d27c60 ??1?$TArray@PAUTBehavior@TCamComGrapple@@@@UAE@XZ
+// FUNCTION: SHH 0x10d27c60 ??1?$TArray@PAUTBehavior@TCamComGrapple@@@@UAE@XZ // FUNCTION: SHH360 0x82a77b38
 template TArray<TCamComGrapple::TBehavior*>::~TArray();
-// FUNCTION: SHH 0x10d27d50 ?Clear@?$TArray@PAUTBehavior@TCamComGrapple@@@@QAEXXZ
+// FUNCTION: SHH 0x10d27d50 ?Clear@?$TArray@PAUTBehavior@TCamComGrapple@@@@QAEXXZ // FUNCTION: SHH360 0x82a77bb0
 template void TArray<TCamComGrapple::TBehavior*>::Clear();
-// FUNCTION: SHH 0x10d27dd0 ?OnHeapSwitch@?$TArray@PAUTBehavior@TCamComGrapple@@@@UAEXXZ
+// FUNCTION: SHH 0x10d27dd0 ?OnHeapSwitch@?$TArray@PAUTBehavior@TCamComGrapple@@@@UAEXXZ // FUNCTION: SHH360 0x82a76670
 template void TArray<TCamComGrapple::TBehavior*>::OnHeapSwitch();
-// FUNCTION: SHH 0x10d27e10 ?OnHeapReset@?$TArray@PAUTBehavior@TCamComGrapple@@@@UAEXXZ
+// FUNCTION: SHH 0x10d27e10 ?OnHeapReset@?$TArray@PAUTBehavior@TCamComGrapple@@@@UAEXXZ // FUNCTION: SHH360 0x82a77bf8
 template void TArray<TCamComGrapple::TBehavior*>::OnHeapReset();
-// FUNCTION: SHH 0x10d27ed0 ?Add@?$TArray@PAUTBehavior@TCamComGrapple@@@@QAEHABQAUTBehavior@TCamComGrapple@@@Z
+// FUNCTION: SHH 0x10d27ed0 ?Add@?$TArray@PAUTBehavior@TCamComGrapple@@@@QAEHABQAUTBehavior@TCamComGrapple@@@Z // FUNCTION: SHH360 0x82a786b8
 template int TArray<TCamComGrapple::TBehavior*>::Add(TCamComGrapple::TBehavior* const&);
-// FUNCTION: SHH 0x10d28030 ?Sort@?$TArray@PAUTBehavior@TCamComGrapple@@@@QAEXP6AHPBQAUTBehavior@TCamComGrapple@@0@Z@Z
+// FUNCTION: SHH 0x10d28030 ?Sort@?$TArray@PAUTBehavior@TCamComGrapple@@@@QAEXP6AHPBQAUTBehavior@TCamComGrapple@@0@Z@Z // FUNCTION: SHH360 0x82a76e08
 template void TArray<TCamComGrapple::TBehavior*>::Sort(int (__cdecl*)(TCamComGrapple::TBehavior* const*, TCamComGrapple::TBehavior* const*));
-// FUNCTION: SHH 0x10d283b0 ?At@?$TArray@PAUTBehavior@TCamComGrapple@@@@QAEAAPAUTBehavior@TCamComGrapple@@H@Z
+// FUNCTION: SHH 0x10d283b0 ?At@?$TArray@PAUTBehavior@TCamComGrapple@@@@QAEAAPAUTBehavior@TCamComGrapple@@H@Z // FUNCTION: SHH360 0x82a76780
 
-// FUNCTION: SHH 0x10d284a0 ?Sort@?$TArray@PAUTBehavior@TCamComGrapple@@@@QAEXHHP6AHPBQAUTBehavior@TCamComGrapple@@0@Z@Z
+// FUNCTION: SHH 0x10d284a0 ?Sort@?$TArray@PAUTBehavior@TCamComGrapple@@@@QAEXHHP6AHPBQAUTBehavior@TCamComGrapple@@0@Z@Z // FUNCTION: SHH360 0x82a76808
 template void TArray<TCamComGrapple::TBehavior*>::Sort(int, int, int (__cdecl*)(TCamComGrapple::TBehavior* const*, TCamComGrapple::TBehavior* const*));
-// FUNCTION: SHH 0x10d285b0 ?Expand@?$TArray@PAUTBehavior@TCamComGrapple@@@@AAEXH@Z
+// FUNCTION: SHH 0x10d285b0 ?Expand@?$TArray@PAUTBehavior@TCamComGrapple@@@@AAEXH@Z // STUB: SHH360 0x82a78560
 template void TArray<TCamComGrapple::TBehavior*>::Expand(int);
-// FUNCTION: SHH 0x10d28650 ?MoveToNewBuffer@?$TArray@PAUTBehavior@TCamComGrapple@@@@AAEXXZ
+// FUNCTION: SHH 0x10d28650 ?MoveToNewBuffer@?$TArray@PAUTBehavior@TCamComGrapple@@@@AAEXXZ // FUNCTION: SHH360 0x82a77d00
 template void TArray<TCamComGrapple::TBehavior*>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10d28970 ?SetAllocLength@?$TArray@PAUTBehavior@TCamComGrapple@@@@QAEXH@Z
+// FUNCTION: SHH 0x10d28970 ?SetAllocLength@?$TArray@PAUTBehavior@TCamComGrapple@@@@QAEXH@Z // FUNCTION: SHH360 0x82a77d90
 template void TArray<TCamComGrapple::TBehavior*>::SetAllocLength(int);
-// FUNCTION: SHH 0x10d28b20 ?Allocate@?$TArray@PAUTBehavior@TCamComGrapple@@@@CAPAPAUTBehavior@TCamComGrapple@@H@Z
+// FUNCTION: SHH 0x10d28b20 ?Allocate@?$TArray@PAUTBehavior@TCamComGrapple@@@@CAPAPAUTBehavior@TCamComGrapple@@H@Z // FUNCTION: SHH360 0x82a768e8
 
-// FUNCTION: SHH 0x10d28d40 ?Erase@?$TArray@PAUTBehavior@TCamComGrapple@@@@QAEXPAPAUTBehavior@TCamComGrapple@@0@Z
+// FUNCTION: SHH 0x10d28d40 ?Erase@?$TArray@PAUTBehavior@TCamComGrapple@@@@QAEXPAPAUTBehavior@TCamComGrapple@@0@Z // FUNCTION: SHH360 0x82a76fc0
 template void TArray<TCamComGrapple::TBehavior*>::Erase(TCamComGrapple::TBehavior**, TCamComGrapple::TBehavior**);
 
-// FUNCTION: SHH 0x10d276d0 ??0?$TArray@UTBehavior@TCamComGrapple@@@@QAE@XZ
+// FUNCTION: SHH 0x10d276d0 ??0?$TArray@UTBehavior@TCamComGrapple@@@@QAE@XZ // FUNCTION: SHH360 0x82a76598
 template TArray<TCamComGrapple::TBehavior>::TArray();
-// FUNCTION: SHH 0x10d27750 ??1?$TArray@UTBehavior@TCamComGrapple@@@@UAE@XZ
+// FUNCTION: SHH 0x10d27750 ??1?$TArray@UTBehavior@TCamComGrapple@@@@UAE@XZ // FUNCTION: SHH360 0x82a77a10
 template TArray<TCamComGrapple::TBehavior>::~TArray();
-// FUNCTION: SHH 0x10d27860 ?Clear@?$TArray@UTBehavior@TCamComGrapple@@@@QAEXXZ
+// FUNCTION: SHH 0x10d27860 ?Clear@?$TArray@UTBehavior@TCamComGrapple@@@@QAEXXZ // FUNCTION: SHH360 0x82a77a88
 template void TArray<TCamComGrapple::TBehavior>::Clear();
-// FUNCTION: SHH 0x10d27900 ?OnHeapSwitch@?$TArray@UTBehavior@TCamComGrapple@@@@UAEXXZ
+// FUNCTION: SHH 0x10d27900 ?OnHeapSwitch@?$TArray@UTBehavior@TCamComGrapple@@@@UAEXXZ // FUNCTION: SHH360 0x82a765f0
 template void TArray<TCamComGrapple::TBehavior>::OnHeapSwitch();
-// FUNCTION: SHH 0x10d27940 ?OnHeapReset@?$TArray@UTBehavior@TCamComGrapple@@@@UAEXXZ
+// FUNCTION: SHH 0x10d27940 ?OnHeapReset@?$TArray@UTBehavior@TCamComGrapple@@@@UAEXXZ // FUNCTION: SHH360 0x82a77ad0
 template void TArray<TCamComGrapple::TBehavior>::OnHeapReset();
-// FUNCTION: SHH 0x10d27a20 ?Add@?$TArray@UTBehavior@TCamComGrapple@@@@QAEHABUTBehavior@TCamComGrapple@@@Z
+// FUNCTION: SHH 0x10d27a20 ?Add@?$TArray@UTBehavior@TCamComGrapple@@@@QAEHABUTBehavior@TCamComGrapple@@@Z // FUNCTION: SHH360 0x82a78fb8
 template int TArray<TCamComGrapple::TBehavior>::Add(TCamComGrapple::TBehavior const&);
-// FUNCTION: SHH 0x10d281a0 ?At@?$TArray@UTBehavior@TCamComGrapple@@@@QAEAAUTBehavior@TCamComGrapple@@H@Z
+// FUNCTION: SHH 0x10d281a0 ?At@?$TArray@UTBehavior@TCamComGrapple@@@@QAEAAUTBehavior@TCamComGrapple@@H@Z // FUNCTION: SHH360 0x82a766d8
 
-// FUNCTION: SHH 0x10d28290 ?Expand@?$TArray@UTBehavior@TCamComGrapple@@@@AAEXH@Z
+// FUNCTION: SHH 0x10d28290 ?Expand@?$TArray@UTBehavior@TCamComGrapple@@@@AAEXH@Z // STUB: SHH360 0x82a78f10
 template void TArray<TCamComGrapple::TBehavior>::Expand(int);
-// FUNCTION: SHH 0x10d28330 ?MoveToNewBuffer@?$TArray@UTBehavior@TCamComGrapple@@@@AAEXXZ
+// FUNCTION: SHH 0x10d28330 ?MoveToNewBuffer@?$TArray@UTBehavior@TCamComGrapple@@@@AAEXXZ // FUNCTION: SHH360 0x82a78798
 template void TArray<TCamComGrapple::TBehavior>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10d28700 ?SetAllocLength@?$TArray@UTBehavior@TCamComGrapple@@@@QAEXH@Z
+// FUNCTION: SHH 0x10d28700 ?SetAllocLength@?$TArray@UTBehavior@TCamComGrapple@@@@QAEXH@Z // FUNCTION: SHH360 0x82a78828
 template void TArray<TCamComGrapple::TBehavior>::SetAllocLength(int);
-// FUNCTION: SHH 0x10d28860 ?Allocate@?$TArray@UTBehavior@TCamComGrapple@@@@CAPAUTBehavior@TCamComGrapple@@H@Z
+// FUNCTION: SHH 0x10d28860 ?Allocate@?$TArray@UTBehavior@TCamComGrapple@@@@CAPAUTBehavior@TCamComGrapple@@H@Z // FUNCTION: SHH360 0x82a768b8
 
-// FUNCTION: SHH 0x10d28b70 ?Erase@?$TArray@UTBehavior@TCamComGrapple@@@@QAEXPAUTBehavior@TCamComGrapple@@0@Z
+// FUNCTION: SHH 0x10d28b70 ?Erase@?$TArray@UTBehavior@TCamComGrapple@@@@QAEXPAUTBehavior@TCamComGrapple@@0@Z // FUNCTION: SHH360 0x82a76ef8
 template void TArray<TCamComGrapple::TBehavior>::Erase(TCamComGrapple::TBehavior*, TCamComGrapple::TBehavior*);
 
 
@@ -515,5 +515,5 @@ template void TArray<TCamComGrapple::TBehavior>::Erase(TCamComGrapple::TBehavior
 
 // FUNCTION: SHH 0x10d27500 ??DTVector4@@QBE?AU0@M@Z
 // FUNCTION: SHH 0x10d275e0 ??HTVector4@@QBE?AU0@ABU0@@Z
-// FUNCTION: SHH 0x10d288b0 ??$UninitializedCopy@PAUTBehavior@TCamComGrapple@@PAU12@@opt@@YAXPAUTBehavior@TCamComGrapple@@00@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10d28c80 ??$Move@PAUTBehavior@TCamComGrapple@@PAU12@@opt@@YAXPAUTBehavior@TCamComGrapple@@00@Z // Awaiting the owning inline or template body.
+// FUNCTION: SHH 0x10d288b0 ??$UninitializedCopy@PAUTBehavior@TCamComGrapple@@PAU12@@opt@@YAXPAUTBehavior@TCamComGrapple@@00@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a78608
+// FUNCTION: SHH 0x10d28c80 ??$Move@PAUTBehavior@TCamComGrapple@@PAU12@@opt@@YAXPAUTBehavior@TCamComGrapple@@00@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a78638

@@ -11,13 +11,13 @@
 #include "StdString.h"
 #include "StdRTTI.h"
 
-bool TConsoleCommandPhysicsSnapshot::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10df6350
+bool TConsoleCommandPhysicsSnapshot::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10df6350 // FUNCTION: SHH360 0x82b088b0
 {
 	return physics::debug::SnapshotWorld();
 }
 
 
-bool TConsoleCommandCreateMapScreenshots::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10df6370
+bool TConsoleCommandCreateMapScreenshots::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10df6370 // FUNCTION: SHH360 0x82b088b8
 {
 
 
@@ -32,7 +32,7 @@ bool TConsoleCommandCreateMapScreenshots::Execute(const TArray<TString>& dArgs) 
 	return true;
 }
 
-bool TConsoleCommandEmo::Execute(const TArray<TString>& args) // FUNCTION: SHH 0x10df6380
+bool TConsoleCommandEmo::Execute(const TArray<TString>& args) // FUNCTION: SHH 0x10df6380 // FUNCTION: SHH360 0x82b08ff0
 {
 	if (args.Length() < 3)
 	{
@@ -59,7 +59,7 @@ bool TConsoleCommandEmo::Execute(const TArray<TString>& args) // FUNCTION: SHH 0
 
 }
 
-bool TConsoleCommandResetDialogueTrees::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10df6650
+bool TConsoleCommandResetDialogueTrees::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10df6650 // FUNCTION: SHH360 0x82b097a8
 {
 	TArray<IObject*> dList;
 	TGO::List_GetAllObjects(dList);
@@ -91,7 +91,7 @@ bool TConsoleCommandResetDialogueTrees::Execute(const TArray<TString>& dArgs) //
 	return true;
 }
 
-bool TConsoleCommandSetMomKilled::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10df68d0
+bool TConsoleCommandSetMomKilled::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10df68d0 // FUNCTION: SHH360 0x82b08e48
 {
 	TIDString idVar = TIDStringLiteral("KilledMom");
 	TVariableDefinition varDef;
@@ -106,7 +106,7 @@ bool TConsoleCommandSetMomKilled::Execute(const TArray<TString>& dArgs) // FUNCT
 	return false;
 }
 
-bool TConsoleCommandSetDadForgiven::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10df69f0
+bool TConsoleCommandSetDadForgiven::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10df69f0 // FUNCTION: SHH360 0x82b088c0
 {
 	TIDString idVar = TIDStringLiteral("ForgaveDad");
 	TVariableDefinition varDef;
@@ -121,7 +121,7 @@ bool TConsoleCommandSetDadForgiven::Execute(const TArray<TString>& dArgs) // FUN
 	return false;
 }
 
-bool TConsoleCommandSetWheelerSaved::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10df6b10
+bool TConsoleCommandSetWheelerSaved::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10df6b10 // FUNCTION: SHH360 0x82b089f8
 {
 	TIDString idVar = TIDStringLiteral("SavedWheeler");
 
@@ -137,7 +137,7 @@ bool TConsoleCommandSetWheelerSaved::Execute(const TArray<TString>& dArgs) // FU
 	return false;
 }
 
-bool TConsoleCommandShowEndingVars::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10df6c30
+bool TConsoleCommandShowEndingVars::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10df6c30 // FUNCTION: SHH360 0x82b08b30
 {
 	TVariableDefinition varDef;
 
@@ -169,7 +169,7 @@ bool TConsoleCommandShowEndingVars::Execute(const TArray<TString>& dArgs) // FUN
 }
 
 
-bool TConsoleCommandLoadCinematic::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10df6ef0
+bool TConsoleCommandLoadCinematic::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10df6ef0 // FUNCTION: SHH360 0x82b09328
 {
 	if (dArgs.Length() < 2 || !dArgs[1].IsInt())
 		return false;
@@ -180,8 +180,8 @@ bool TConsoleCommandLoadCinematic::Execute(const TArray<TString>& dArgs) // FUNC
 	return true;
 }
 
-// FUNCTION: SHH 0x10df7270 ??4?$TArray@PAUTDialogueTreeResponse@@@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x10df7350 ??$rtti_cast@UIDialogueTree@@@@YAPAUIDialogueTree@@PAUTRTTI@@@Z
-// FUNCTION: SHH 0x10df73c0 ?Reset@?$TArray@PAUTDialogueTreeResponse@@@@QAEXXZ
-// FUNCTION: SHH 0x10df7470 ?Add@?$TArray@PAUTDialogueTreeResponse@@@@QAEXABU1@@Z
-// FUNCTION: SHH 0x10df7500 ??$Add@PBQAUTDialogueTreeResponse@@@?$TArray@PAUTDialogueTreeResponse@@@@QAEXPBQAUTDialogueTreeResponse@@0@Z
+// FUNCTION: SHH 0x10df7270 ??4?$TArray@PAUTDialogueTreeResponse@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82b09668
+// FUNCTION: SHH 0x10df7350 ??$rtti_cast@UIDialogueTree@@@@YAPAUIDialogueTree@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82b08f80
+// FUNCTION: SHH 0x10df73c0 ?Reset@?$TArray@PAUTDialogueTreeResponse@@@@QAEXXZ // FUNCTION: SHH360 0x82b09418
+// FUNCTION: SHH 0x10df7470 ?Add@?$TArray@PAUTDialogueTreeResponse@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82b09598
+// FUNCTION: SHH 0x10df7500 ??$Add@PBQAUTDialogueTreeResponse@@@?$TArray@PAUTDialogueTreeResponse@@@@QAEXPBQAUTDialogueTreeResponse@@0@Z // FUNCTION: SHH360 0x82b09518

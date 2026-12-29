@@ -37,7 +37,7 @@
 
 
 
-TAISensorCoverPoint::TAISensorCoverPoint() : m_bUseFOV(false) // FUNCTION: SHH 0x1068ecf0
+TAISensorCoverPoint::TAISensorCoverPoint() : m_bUseFOV(false) // FUNCTION: SHH 0x1068ecf0 // FUNCTION: SHH360 0x82638150
 {
 
 }
@@ -50,17 +50,17 @@ TAISensorCoverPoint::TAISensorCoverPoint() : m_bUseFOV(false) // FUNCTION: SHH 0
 
 
 
-void TAISensorCoverPoint::Save() // FUNCTION: SHH 0x1068ed20
+void TAISensorCoverPoint::Save() // FUNCTION: SHH 0x1068ed20 // FUNCTION: SHH360 0x826381a0
 {
 
 }
 
-void TAISensorCoverPoint::Load() // FUNCTION: SHH 0x1068ed30
+void TAISensorCoverPoint::Load() // FUNCTION: SHH 0x1068ed30 // FUNCTION: SHH360 0x826381a8
 {
 
 }
 
-bool TAISensorCoverPoint::SetupValidator(TAIHintValidatorStruct& validator) // FUNCTION: SHH 0x1068ed40
+bool TAISensorCoverPoint::SetupValidator(TAIHintValidatorStruct& validator) // FUNCTION: SHH 0x1068ed40 // FUNCTION: SHH360 0x826382d8
 {
 	if (!Parent::SetupValidator(validator))
 		return false;
@@ -86,7 +86,7 @@ bool TAISensorCoverPoint::SetupValidator(TAIHintValidatorStruct& validator) // F
 
 }
 
-bool TAISensorCoverPoint::HintValidatorCallback(TAI* pAI, TAISensorHintBase* pSensor, IAIHint* pHint) // FUNCTION: SHH 0x1068edb0
+bool TAISensorCoverPoint::HintValidatorCallback(TAI* pAI, TAISensorHintBase* pSensor, IAIHint* pHint) // FUNCTION: SHH 0x1068edb0 // FUNCTION: SHH360 0x82638200
 {
 	if (!pHint->IsCombatHint())
 		return false;
@@ -103,4 +103,4 @@ bool TAISensorCoverPoint::HintValidatorCallback(TAI* pAI, TAISensorHintBase* pSe
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1068eef0 ??_GTAISensorCoverPoint@@UAEPAXI@Z
+// FUNCTION: SHH 0x1068eef0 ??_GTAISensorCoverPoint@@UAEPAXI@Z // FUNCTION: SHH360 0x826381b0

@@ -424,7 +424,7 @@ struct ICameraControl : public IEntity /* +0x0 */ {
 
 
 
-	INSTANCE_DECLARE(ICameraControl, IEntity, true) // FUNCTION: SHH 0x1049f700 // FUNCTION: SHH 0x1049f730 // FUNCTION: SHH 0x1049f7c0 // FUNCTION: SHH 0x1049f7f0 // FUNCTION: SHH 0x1049f810
+	INSTANCE_DECLARE(ICameraControl, IEntity, true) // FUNCTION: SHH 0x1049f700 // FUNCTION: SHH 0x1049f730 // FUNCTION: SHH 0x1049f7c0 // FUNCTION: SHH 0x1049f7f0 // FUNCTION: SHH 0x1049f810 // FUNCTION: SHH360 0x824e37e8 // FUNCTION: SHH360 0x824e3820 // FUNCTION: SHH360 0x824e38b0 // FUNCTION: SHH360 0x824e37d0 // FUNCTION: SHH360 0x824e37e0
     ICameraControl(); // icameracontrol.cpp:2346
     virtual ~ICameraControl(); // override, icameracontrol.cpp:2360
     virtual bool Init(); // override, icameracontrol.cpp:2379
@@ -515,9 +515,9 @@ protected:
 
 
 struct ICameraControlHelper : public IEntity /* +0x0 */ {
-	INSTANCE_DECLARE(ICameraControlHelper, IEntity, true) // FUNCTION: SHH 0x1049f870 // FUNCTION: SHH 0x1049f8a0 // FUNCTION: SHH 0x1049f930 // FUNCTION: SHH 0x1049f960 // FUNCTION: SHH 0x1049f980
+	INSTANCE_DECLARE(ICameraControlHelper, IEntity, true) // FUNCTION: SHH 0x1049f870 // FUNCTION: SHH 0x1049f8a0 // FUNCTION: SHH 0x1049f930 // FUNCTION: SHH 0x1049f960 // FUNCTION: SHH 0x1049f980 // FUNCTION: SHH360 0x824daaf0 // FUNCTION: SHH360 0x824dab28 // FUNCTION: SHH360 0x824dabb8 // FUNCTION: SHH360 0x824d87e8 // FUNCTION: SHH360 0x824d87f8
     ICameraControlHelper(); // icameracontrol.cpp:2986
-    virtual ~ICameraControlHelper(); // override, icameracontrol.cpp:2993 // FUNCTION: SHH 0x1049f990
+    virtual ~ICameraControlHelper(); // override, icameracontrol.cpp:2993 // FUNCTION: SHH 0x1049f990 // FUNCTION: SHH360 0x824db830
     virtual bool Init(); // override, icameracontrol.cpp:2998
     virtual void Prop_Serialize(); // override, icameracontrol.cpp:3005
     virtual bool GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin); // override, icameracontrol.cpp:3013
@@ -533,7 +533,7 @@ struct TDebugDrawOptions;
 struct ICharacter;
 
 struct ICameraControlManager : public IEntity {
-	INSTANCE_DECLARE(ICameraControlManager, IEntity, false) // FUNCTION: SHH 0x1049ebb0 // FUNCTION: SHH 0x1049ebe0 // FUNCTION: SHH 0x1049ec70 // FUNCTION: SHH 0x1049eca0 // FUNCTION: SHH 0x1049ecc0
+	INSTANCE_DECLARE(ICameraControlManager, IEntity, false) // FUNCTION: SHH 0x1049ebb0 // FUNCTION: SHH 0x1049ebe0 // FUNCTION: SHH 0x1049ec70 // FUNCTION: SHH 0x1049eca0 // FUNCTION: SHH 0x1049ecc0 // FUNCTION: SHH360 0x824e2938 // FUNCTION: SHH360 0x824e2970 // FUNCTION: SHH360 0x824e2a00 // FUNCTION: SHH360 0x824e2918 // FUNCTION: SHH360 0x824e2928
 	ICameraControlManager(); // icameracontrol.cpp:155
 	virtual ~ICameraControlManager(); // override, icameracontrol.cpp:181
 	virtual bool Init(); // override, icameracontrol.cpp:197
@@ -586,7 +586,7 @@ struct ICameraControlManager : public IEntity {
 	virtual void SetTrait(unsigned int nTrait, TCameraControlComponentController& Dst); // vtbl slot 138, icameracontrol.cpp:2089
 	virtual void CopyTrait(const unsigned int Trait, const TCameraControlComponentBase& Src, TCameraControlComponentController& Dst); // vtbl slot 139, icameracontrol.cpp:2142
 	virtual TCameraControlComponentBase* SetupInstanceController(TXMLPropertyFormatter& f, const char* name); // vtbl slot 140, icameracontrol.cpp:2316
-	virtual short Prop_SerializeNumberOfControllerItems() { return 18; } // vtbl slot 141, icameracontrol.h:312 // FUNCTION: SHH 0x1049ecd0
+	virtual short Prop_SerializeNumberOfControllerItems() { return 18; } // vtbl slot 141, icameracontrol.h:312 // FUNCTION: SHH 0x1049ecd0 // FUNCTION: SHH360 0x824e2930
 	virtual void Prop_SerializeControllerItems(TScriptDef* pScriptDef); // vtbl slot 142, icameracontrol.cpp:2045
 	virtual void InitCombatEffectCamera(); // vtbl slot 143, icameracontrol.cpp:2196
 	virtual void SetCombatEffectCamera(bool bOn, float zoomLevel, float distVsFOV, float interpTime, bool bIncludePlayer, float playerYOff, ICharacter* pEnemy, float enemyYOff, float maxRelDegrees); // vtbl slot 144, icameracontrol.cpp:2207
@@ -660,7 +660,7 @@ private:
 
 struct ICameraControlTriggerBound : public IEntity
 {
-	INSTANCE_DECLARE(ICameraControlTriggerBound, IEntity, true) // FUNCTION: SHH 0x1049f9d0 // FUNCTION: SHH 0x1049fa00 // FUNCTION: SHH 0x1049fa90 // FUNCTION: SHH 0x1049fac0 // FUNCTION: SHH 0x1049fae0
+	INSTANCE_DECLARE(ICameraControlTriggerBound, IEntity, true) // FUNCTION: SHH 0x1049f9d0 // FUNCTION: SHH 0x1049fa00 // FUNCTION: SHH 0x1049fa90 // FUNCTION: SHH 0x1049fac0 // FUNCTION: SHH 0x1049fae0 // FUNCTION: SHH360 0x824db920 // FUNCTION: SHH360 0x824db958 // FUNCTION: SHH360 0x824db9e8 // FUNCTION: SHH360 0x824db908 // FUNCTION: SHH360 0x824db918
 	ICameraControlTriggerBound();
 	virtual ~ICameraControlTriggerBound();
 	virtual bool Init();

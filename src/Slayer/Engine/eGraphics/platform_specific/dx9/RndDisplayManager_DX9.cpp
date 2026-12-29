@@ -75,7 +75,7 @@ static unsigned int gHeapSize;
 
 
 
-void TRndDisplayManager::Init(unsigned short xResolution, unsigned short yResolution, TRndPixelFormat bufferFmt, bool windowed, void* hWnd) // FUNCTION: SHH 0x1116c6c0
+void TRndDisplayManager::Init(unsigned short xResolution, unsigned short yResolution, TRndPixelFormat bufferFmt, bool windowed, void* hWnd) // FUNCTION: SHH 0x1116c6c0 // STUB: SHH360 0x82981798
 { ASSERTMSG(gpD3D==NULL, TString("Error while trying to initialize Direct3D more than once!"));
 	ASSERTMSG(gpD3DDevice==NULL, TString("Error while trying to initialize Direct3D more than once!"));
 
@@ -310,7 +310,7 @@ void TRndDisplayManager::Init(unsigned short xResolution, unsigned short yResolu
 
 
 
-void TRndDisplayManager::ShutDown() // FUNCTION: SHH 0x1116d2b0
+void TRndDisplayManager::ShutDown() // FUNCTION: SHH 0x1116d2b0 // STUB: SHH360 0x82981da8
 {
 	DeleteBlurredBackBufferBands();
 	if (m_pBackBufferRenderTarget != m_pDefaultBackBuffer)
@@ -379,7 +379,7 @@ void TRndDisplayManager::ShutDown() // FUNCTION: SHH 0x1116d2b0
 
 
 
-void TRndDisplayManager::EndRendering(void* pHWnd, TRectangle* pSourceRect, TRectangle* pDestRect) // FUNCTION: SHH 0x1116d3d0
+void TRndDisplayManager::EndRendering(void* pHWnd, TRectangle* pSourceRect, TRectangle* pDestRect) // FUNCTION: SHH 0x1116d3d0 // STUB: SHH360 0x82981f20
 {
 	if (m_pDefaultBackBuffer != m_pBackBufferRenderTarget)
 	{
@@ -476,7 +476,7 @@ void TRndDisplayManager::EndRendering(void* pHWnd, TRectangle* pSourceRect, TRec
 
 
 
-void TRndDisplayManager::EnableConditionalNode(TRndConditionalNode* pNode) // FUNCTION: SHH 0x1116d7f0
+void TRndDisplayManager::EnableConditionalNode(TRndConditionalNode* pNode) // FUNCTION: SHH 0x1116d7f0 // STUB: SHH360 0x82981e98
 {
 
 
@@ -525,7 +525,7 @@ void TRndDisplayManager::EnableConditionalNode(TRndConditionalNode* pNode) // FU
 
 
 
-void TRndDisplayManager::RestoreHiDepthAndStencil() // FUNCTION: SHH 0x1116d800
+void TRndDisplayManager::RestoreHiDepthAndStencil() // FUNCTION: SHH 0x1116d800 // STUB: SHH360 0x82981f18
 {
 }
 

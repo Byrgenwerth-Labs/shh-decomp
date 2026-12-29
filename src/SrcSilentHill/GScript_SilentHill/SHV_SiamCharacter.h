@@ -5,11 +5,11 @@
 
 struct char_script_Siam : public char_script_Nightmare
 {
-	SCRIPT_RTTI_DECLARE(char_script_Siam, char_script_Nightmare) // FUNCTION: SHH 0x10a436f0 // FUNCTION: SHH 0x10a43720 // FUNCTION: SHH 0x10a437a0 // FUNCTION: SHH 0x10a437d0
+	SCRIPT_RTTI_DECLARE(char_script_Siam, char_script_Nightmare) // FUNCTION: SHH 0x10a436f0 // FUNCTION: SHH 0x10a43720 // FUNCTION: SHH 0x10a437a0 // FUNCTION: SHH 0x10a437d0 // FUNCTION: SHH360 0x82d7ad30 // FUNCTION: SHH360 0x82d7ad68 // FUNCTION: SHH360 0x82d7adf8 // FUNCTION: SHH360 0x82d7ab70
 	typedef char_script_Nightmare parent;
-	char_script_Siam(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x10a43620
-	virtual const char* GetScriptName() const { return "Siam"; } // FUNCTION: SHH 0x10a437f0
-	virtual void GetHierarchyNames(TArray<char const *>& names) // FUNCTION: SHH 0x10a43810
+	char_script_Siam(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x10a43620 // STUB: SHH360 0x82d7ab00
+	virtual const char* GetScriptName() const { return "Siam"; } // FUNCTION: SHH 0x10a437f0 // FUNCTION: SHH360 0x82d7ab80
+	virtual void GetHierarchyNames(TArray<char const *>& names) // FUNCTION: SHH 0x10a43810 // FUNCTION: SHH360 0x82d7ce98
 	{
 		
 names.Add("Siam"); names.Add("Nightmare"); names.Add("BaseCharacter"); names.Add("base");
@@ -48,7 +48,7 @@ names.Add("Siam"); names.Add("Nightmare"); names.Add("BaseCharacter"); names.Add
 	int m_combatBoundHandle;
 	int m_leftArmBoundHandle;
 	int m_rightArmBoundHandle;
-	virtual void InitLocals() // FUNCTION: SHH 0x10a43890
+	virtual void InitLocals() // FUNCTION: SHH 0x10a43890 // STUB: SHH360 0x82d7ae30
 	{
 		parent::InitLocals();
 		bRetreatingToResetArmor = false;

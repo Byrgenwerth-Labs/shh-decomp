@@ -21,7 +21,7 @@
 #include "StdMathLineSeg.h"
 static int s_nUnblockTimerOffset = 0;
 static int s_nRetestTimerOffset = 0;
-struct TObjectOverlapCallbackData // FUNCTION: SHH 0x10332320 ??0TObjectOverlapCallbackData@@QAE@XZ
+struct TObjectOverlapCallbackData // FUNCTION: SHH 0x10332320 ??0TObjectOverlapCallbackData@@QAE@XZ // FUNCTION: SHH360 0x823f7488
 {
 	IObject* pObj;
 	TNavMeshOccupier* pOccupier;
@@ -34,7 +34,7 @@ struct TObjectOverlapCallbackData // FUNCTION: SHH 0x10332320 ??0TObjectOverlapC
 	TVector AABEdge[4];
 	TNMFaceLocater objOnFace;
 
-	void Set(IObject* pObject, TNavMeshOccupier* pOccupier) // FUNCTION: SHH 0x103318c0
+	void Set(IObject* pObject, TNavMeshOccupier* pOccupier) // FUNCTION: SHH 0x103318c0 // STUB: SHH360 0x823f70d0
 	{
 		pObj = pObject;
 		this->pOccupier = pOccupier;
@@ -279,7 +279,7 @@ static void NavFaceObjOverlapCallback(TAIAStarNodeNavMeshFace* pFaceNode, void* 
 
 
 
-TNavMeshOccupier::TNavMeshOccupier() : // FUNCTION: SHH 0x1032ca40
+TNavMeshOccupier::TNavMeshOccupier() : // FUNCTION: SHH 0x1032ca40 // STUB: SHH360 0x823f8128
 	m_bNMUpdateOnce(false),
 	m_bNMUpdateEveryTick(false),
 	m_bManagedTick(false),
@@ -300,19 +300,19 @@ TNavMeshOccupier::TNavMeshOccupier() : // FUNCTION: SHH 0x1032ca40
 {
 }
 
-TNavMeshOccupier::~TNavMeshOccupier() // FUNCTION: SHH 0x1032cc20
+TNavMeshOccupier::~TNavMeshOccupier() // FUNCTION: SHH 0x1032cc20 // FUNCTION: SHH360 0x823f8258
 {
 	m_BlockedFaces.Reset();
 }
 
-void TNavMeshOccupier::Reset() // FUNCTION: SHH 0x1032cc80
+void TNavMeshOccupier::Reset() // FUNCTION: SHH 0x1032cc80 // FUNCTION: SHH360 0x823f82d8
 {
 	m_NM_NearestFace = TNMFaceLocater();
 	m_NM_NearestEdge = TNMEdgeLocater();
 	m_BlockedFaces.Clear();
 }
 
-void TNavMeshOccupier::RegisterObject(IObject* pObj) // FUNCTION: SHH 0x1032ccc0
+void TNavMeshOccupier::RegisterObject(IObject* pObj) // FUNCTION: SHH 0x1032ccc0 // FUNCTION: SHH360 0x823f6898
 {
 	TNavMesh* pNavMesh = TNavMesh::GetInstance();
 	if (pNavMesh)
@@ -327,7 +327,7 @@ void TNavMeshOccupier::RegisterObject(IObject* pObj) // FUNCTION: SHH 0x1032ccc0
 	}
 }
 
-void TNavMeshOccupier::UnregisterBlocker() // FUNCTION: SHH 0x1032cd20
+void TNavMeshOccupier::UnregisterBlocker() // FUNCTION: SHH 0x1032cd20 // FUNCTION: SHH360 0x823f68f0
 {
 	if (m_blockerID == -1)
 		return;
@@ -341,7 +341,7 @@ void TNavMeshOccupier::UnregisterBlocker() // FUNCTION: SHH 0x1032cd20
 	m_blockerID = -1;
 }
 
-void TNavMeshOccupier::FindNearestFace(IObject* pObj) // FUNCTION: SHH 0x1032cd70
+void TNavMeshOccupier::FindNearestFace(IObject* pObj) // FUNCTION: SHH 0x1032cd70 // FUNCTION: SHH360 0x823f85e0
 {
 	if (!m_NM_NearestFace.IsValid())
 		return;
@@ -384,7 +384,7 @@ void TNavMeshOccupier::FindNearestFace(IObject* pObj) // FUNCTION: SHH 0x1032cd7
 	}
 }
 
-void TNavMeshOccupier::BlockNavMesh(IObject* pObj) // FUNCTION: SHH 0x1032d250
+void TNavMeshOccupier::BlockNavMesh(IObject* pObj) // FUNCTION: SHH 0x1032d250 // STUB: SHH360 0x823fa560
 {
 	if (!m_NM_NearestFace.IsValid())
 		return;
@@ -424,7 +424,7 @@ void TNavMeshOccupier::BlockNavMesh(IObject* pObj) // FUNCTION: SHH 0x1032d250
 
 
 
-void TNavMeshOccupier::ProcessBlockedNodes(IObject* pObj) // FUNCTION: SHH 0x1032ddc0
+void TNavMeshOccupier::ProcessBlockedNodes(IObject* pObj) // FUNCTION: SHH 0x1032ddc0 // STUB: SHH360 0x823f91b0
 {
 	TTimerManager::PushTimer(__FILE__, __LINE__, "ProcessBlockedNodes");
 	TNavMesh* pNavMesh = TNavMesh::GetInstance();
@@ -641,7 +641,7 @@ void TNavMeshOccupier::ProcessBlockedNodes(IObject* pObj) // FUNCTION: SHH 0x103
 
 
 
-void TNavMeshOccupier::ResetBlockedFaces(IObject* pObj) // FUNCTION: SHH 0x1032f4c0
+void TNavMeshOccupier::ResetBlockedFaces(IObject* pObj) // FUNCTION: SHH 0x1032f4c0 // STUB: SHH360 0x823f8a88
 {
 	TTimerManager::PushTimer(__FILE__, __LINE__, "ResetBlockedFaces");
 	TNavMesh* pNavMesh = TNavMesh::GetInstance();
@@ -703,7 +703,7 @@ void TNavMeshOccupier::ResetBlockedFaces(IObject* pObj) // FUNCTION: SHH 0x1032f
 }
 
 
-void TNavMeshOccupier::UnBlockNavMesh(IObject* pObj) // FUNCTION: SHH 0x1032fa90
+void TNavMeshOccupier::UnBlockNavMesh(IObject* pObj) // FUNCTION: SHH 0x1032fa90 // STUB: SHH360 0x823f8ef8
 {
 	if (!m_NM_NearestFace.IsValid())
 		return;
@@ -722,7 +722,7 @@ void TNavMeshOccupier::UnBlockNavMesh(IObject* pObj) // FUNCTION: SHH 0x1032fa90
 	TTimerManager::PopTimer(__FILE__, __LINE__);
 }
 
-void TNavMeshOccupier::UpdateCurrentFace(IObject* pObj) // FUNCTION: SHH 0x1032fb70
+void TNavMeshOccupier::UpdateCurrentFace(IObject* pObj) // FUNCTION: SHH 0x1032fb70 // STUB: SHH360 0x823f79b8
 {
 	m_NM_NearestFace.Set(-1, -1);
 	TNavMesh* pNavMesh = TNavMesh::GetInstance();
@@ -739,7 +739,7 @@ void TNavMeshOccupier::UpdateCurrentFace(IObject* pObj) // FUNCTION: SHH 0x1032f
 }
 
 
-void TNavMeshOccupier::GetObjectPosition(IObject* pObj, TVector& vPos) // FUNCTION: SHH 0x1032fc30
+void TNavMeshOccupier::GetObjectPosition(IObject* pObj, TVector& vPos) // FUNCTION: SHH 0x1032fc30 // FUNCTION: SHH360 0x823f74c8
 {
 	TBoundBox ObjBound;
 	if (!(pObj->managerFlags & MANAGERFLAG_UNK100) && pObj->Phys_GetAABB(ObjBound))
@@ -757,7 +757,7 @@ void TNavMeshOccupier::GetObjectPosition(IObject* pObj, TVector& vPos) // FUNCTI
 
 
 
-void TNavMeshOccupier::UpdateNavmesh(IObject* pObj) // FUNCTION: SHH 0x1032fcd0
+void TNavMeshOccupier::UpdateNavmesh(IObject* pObj) // FUNCTION: SHH 0x1032fcd0 // STUB: SHH360 0x823fa6f0
 {
 	TNavMesh* pNavMesh = TNavMesh::GetInstance();
 	if (!pNavMesh)
@@ -876,7 +876,7 @@ void TNavMeshOccupier::UpdateNavmesh(IObject* pObj) // FUNCTION: SHH 0x1032fcd0
 }
 
 
-void TNavMeshOccupier::Tick(IObject* pObj) // FUNCTION: SHH 0x10330210
+void TNavMeshOccupier::Tick(IObject* pObj) // FUNCTION: SHH 0x10330210 // FUNCTION: SHH360 0x823faae0
 {
 	if (m_bManagedTick)
 		return;
@@ -886,7 +886,7 @@ void TNavMeshOccupier::Tick(IObject* pObj) // FUNCTION: SHH 0x10330210
 	ManagedTick(pObj);
 }
 
-void TNavMeshOccupier::ManagedTick(IObject* pObj) // FUNCTION: SHH 0x10330250
+void TNavMeshOccupier::ManagedTick(IObject* pObj) // FUNCTION: SHH 0x10330250 // FUNCTION: SHH360 0x823faaa8
 {
 	if (m_bNMUpdateOnce)
 	{
@@ -901,7 +901,7 @@ void TNavMeshOccupier::ManagedTick(IObject* pObj) // FUNCTION: SHH 0x10330250
 
 
 
-float TNavMeshOccupier::GetObjectMass(IObject* pObj) // FUNCTION: SHH 0x103302b0
+float TNavMeshOccupier::GetObjectMass(IObject* pObj) // FUNCTION: SHH 0x103302b0 // STUB: SHH360 0x823f7a78
 {
 	ASSERT(pObj);
 	if (!pObj || !pObj->m_physicsRep)
@@ -940,7 +940,7 @@ float TNavMeshOccupier::GetObjectMass(IObject* pObj) // FUNCTION: SHH 0x103302b0
 
 
 
-bool TNavMeshOccupier::IsMoving(IObject* pObj) // FUNCTION: SHH 0x10330410
+bool TNavMeshOccupier::IsMoving(IObject* pObj) // FUNCTION: SHH 0x10330410 // STUB: SHH360 0x823f7b80
 {
 	ASSERT(pObj);
 	if (!m_bUseRigidBodyVel)
@@ -977,40 +977,40 @@ bool TNavMeshOccupier::IsMoving(IObject* pObj) // FUNCTION: SHH 0x10330410
 
 
 
-// FUNCTION: SHH 0x10331420 ?ValidateStartNode@TAIAStarGetNeighborCallback@@UAE_NPAUTAIAStarNodeBase@@@Z
-// FUNCTION: SHH 0x10331440 ?GetHeuristicDistance@TFaceNode_FloodFill_FaceAABBToObjectAABB_Overlap@@UAEMPAUTAIAStarNodeBase@@@Z
-// FUNCTION: SHH 0x10331460 ?IsSearchFinished@TFaceNode_FloodFill_FaceAABBToObjectAABB_Overlap@@UAE_NPAUTAIAStarNodeBase@@@Z
-// FUNCTION: SHH 0x10331480 ?GetHeuristicDistance@TFaceNode_FloodFill_FaceBlockedByObject@@UAEMPAUTAIAStarNodeBase@@@Z
-// FUNCTION: SHH 0x103314a0 ?IsSearchFinished@TFaceNode_FloodFill_FaceBlockedByObject@@UAE_NPAUTAIAStarNodeBase@@@Z
+// FUNCTION: SHH 0x10331420 ?ValidateStartNode@TAIAStarGetNeighborCallback@@UAE_NPAUTAIAStarNodeBase@@@Z // FUNCTION: SHH360 0x823f6760
+// FUNCTION: SHH 0x10331440 ?GetHeuristicDistance@TFaceNode_FloodFill_FaceAABBToObjectAABB_Overlap@@UAEMPAUTAIAStarNodeBase@@@Z // FUNCTION: SHH360 0x823f7080
+// FUNCTION: SHH 0x10331460 ?IsSearchFinished@TFaceNode_FloodFill_FaceAABBToObjectAABB_Overlap@@UAE_NPAUTAIAStarNodeBase@@@Z // FUNCTION: SHH360 0x823f7090
+// FUNCTION: SHH 0x10331480 ?GetHeuristicDistance@TFaceNode_FloodFill_FaceBlockedByObject@@UAEMPAUTAIAStarNodeBase@@@Z // FUNCTION: SHH360 0x823f67a8
+// FUNCTION: SHH 0x103314a0 ?IsSearchFinished@TFaceNode_FloodFill_FaceBlockedByObject@@UAE_NPAUTAIAStarNodeBase@@@Z // FUNCTION: SHH360 0x823f67b8
 
 struct TNMEdge;
 
-// FUNCTION: SHH 0x10332930 ??0?$TArray@UTNMFaceLocater@@@@QAE@XZ
+// FUNCTION: SHH 0x10332930 ??0?$TArray@UTNMFaceLocater@@@@QAE@XZ // FUNCTION: SHH360 0x823f6940
 // FUNCTION: SHH 0x103329b0 ??1?$TArray@UTNMFaceLocater@@@@UAE@XZ
-// FUNCTION: SHH 0x10332ac0 ?Clear@?$TArray@UTNMFaceLocater@@@@QAEXXZ
-// FUNCTION: SHH 0x10332b60 ?Reset@?$TArray@UTNMFaceLocater@@@@QAEXXZ
+// FUNCTION: SHH 0x10332ac0 ?Clear@?$TArray@UTNMFaceLocater@@@@QAEXXZ // FUNCTION: SHH360 0x823f7cd8
+// FUNCTION: SHH 0x10332b60 ?Reset@?$TArray@UTNMFaceLocater@@@@QAEXXZ // FUNCTION: SHH360 0x823f7d20
 // FUNCTION: SHH 0x10332c30 ?OnHeapSwitch@?$TArray@UTNMFaceLocater@@@@UAEXXZ
 // FUNCTION: SHH 0x10332c70 ?OnHeapReset@?$TArray@UTNMFaceLocater@@@@UAEXXZ
-// FUNCTION: SHH 0x10332d50 ?Add@?$TArray@UTNMFaceLocater@@@@QAEHABUTNMFaceLocater@@@Z
-// FUNCTION: SHH 0x10332ea0 ??1?$TArray@PAUTNMEdge@@@@UAE@XZ
-// FUNCTION: SHH 0x10332f90 ?Clear@?$TArray@PAUTNMEdge@@@@QAEXXZ
-// FUNCTION: SHH 0x10333010 ?OnHeapSwitch@?$TArray@PAUTNMEdge@@@@UAEXXZ
-// FUNCTION: SHH 0x10333050 ?OnHeapReset@?$TArray@PAUTNMEdge@@@@UAEXXZ
-// FUNCTION: SHH 0x10333110 ?Add@?$TArray@PAUTNMEdge@@@@QAEHABQAUTNMEdge@@@Z
-// FUNCTION: SHH 0x10333270 ?Contains@?$TArray@PAUTNMEdge@@@@QBE_NABQAUTNMEdge@@@Z
+// FUNCTION: SHH 0x10332d50 ?Add@?$TArray@UTNMFaceLocater@@@@QAEHABUTNMFaceLocater@@@Z // FUNCTION: SHH360 0x823f9d68
+// FUNCTION: SHH 0x10332ea0 ??1?$TArray@PAUTNMEdge@@@@UAE@XZ // FUNCTION: SHH360 0x823f7d88
+// FUNCTION: SHH 0x10332f90 ?Clear@?$TArray@PAUTNMEdge@@@@QAEXXZ // FUNCTION: SHH360 0x823f7e00
+// FUNCTION: SHH 0x10333010 ?OnHeapSwitch@?$TArray@PAUTNMEdge@@@@UAEXXZ // FUNCTION: SHH360 0x823f69f0
+// FUNCTION: SHH 0x10333050 ?OnHeapReset@?$TArray@PAUTNMEdge@@@@UAEXXZ // FUNCTION: SHH360 0x823f7e48
+// FUNCTION: SHH 0x10333110 ?Add@?$TArray@PAUTNMEdge@@@@QAEHABQAUTNMEdge@@@Z // FUNCTION: SHH360 0x823f9028
+// FUNCTION: SHH 0x10333270 ?Contains@?$TArray@PAUTNMEdge@@@@QBE_NABQAUTNMEdge@@@Z // FUNCTION: SHH360 0x823f6a10
 // FUNCTION: SHH 0x10333340 ??_E?$TArray@UTNMFaceLocater@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10333380 ??_E?$TArray@PAUTNMEdge@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x103333c0 ?At@?$TArray@UTNMFaceLocater@@@@QAEAAUTNMFaceLocater@@H@Z
-// FUNCTION: SHH 0x103334b0 ?Expand@?$TArray@UTNMFaceLocater@@@@AAEXH@Z
-// FUNCTION: SHH 0x10333550 ?MoveToNewBuffer@?$TArray@UTNMFaceLocater@@@@AAEXXZ
-// FUNCTION: SHH 0x10333620 ?Expand@?$TArray@PAUTNMEdge@@@@AAEXH@Z
-// FUNCTION: SHH 0x103336c0 ?MoveToNewBuffer@?$TArray@PAUTNMEdge@@@@AAEXXZ
-// FUNCTION: SHH 0x10333770 ?SetAllocLength@?$TArray@UTNMFaceLocater@@@@QAEXH@Z
-// FUNCTION: SHH 0x10333990 ?Allocate@?$TArray@UTNMFaceLocater@@@@CAPAUTNMFaceLocater@@H@Z
-// FUNCTION: SHH 0x103339e0 ?SetAllocLength@?$TArray@PAUTNMEdge@@@@QAEXH@Z
-// FUNCTION: SHH 0x10333b90 ?Allocate@?$TArray@PAUTNMEdge@@@@CAPAPAUTNMEdge@@H@Z
-// FUNCTION: SHH 0x10333be0 ?Erase@?$TArray@UTNMFaceLocater@@@@QAEXPAUTNMFaceLocater@@0@Z
-// FUNCTION: SHH 0x10333ce0 ?Erase@?$TArray@PAUTNMEdge@@@@QAEXPAPAUTNMEdge@@0@Z
+// FUNCTION: SHH 0x10333380 ??_E?$TArray@PAUTNMEdge@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823f7eb0
+// FUNCTION: SHH 0x103333c0 ?At@?$TArray@UTNMFaceLocater@@@@QAEAAUTNMFaceLocater@@H@Z // FUNCTION: SHH360 0x823f6a78
+// FUNCTION: SHH 0x103334b0 ?Expand@?$TArray@UTNMFaceLocater@@@@AAEXH@Z // STUB: SHH360 0x823f9108
+// FUNCTION: SHH 0x10333550 ?MoveToNewBuffer@?$TArray@UTNMFaceLocater@@@@AAEXXZ // FUNCTION: SHH360 0x823f8350
+// FUNCTION: SHH 0x10333620 ?Expand@?$TArray@PAUTNMEdge@@@@AAEXH@Z // STUB: SHH360 0x823f83f0
+// FUNCTION: SHH 0x103336c0 ?MoveToNewBuffer@?$TArray@PAUTNMEdge@@@@AAEXXZ // FUNCTION: SHH360 0x823f7f00
+// FUNCTION: SHH 0x10333770 ?SetAllocLength@?$TArray@UTNMFaceLocater@@@@QAEXH@Z // FUNCTION: SHH360 0x823f8498
+// FUNCTION: SHH 0x10333990 ?Allocate@?$TArray@UTNMFaceLocater@@@@CAPAUTNMFaceLocater@@H@Z // FUNCTION: SHH360 0x823f6cb8
+// FUNCTION: SHH 0x103339e0 ?SetAllocLength@?$TArray@PAUTNMEdge@@@@QAEXH@Z // FUNCTION: SHH360 0x823f7fd0
+// FUNCTION: SHH 0x10333b90 ?Allocate@?$TArray@PAUTNMEdge@@@@CAPAPAUTNMEdge@@H@Z // FUNCTION: SHH360 0x823f6ce8
+// FUNCTION: SHH 0x10333be0 ?Erase@?$TArray@UTNMFaceLocater@@@@QAEXPAUTNMFaceLocater@@0@Z // FUNCTION: SHH360 0x823f76a8
+// FUNCTION: SHH 0x10333ce0 ?Erase@?$TArray@PAUTNMEdge@@@@QAEXPAPAUTNMEdge@@0@Z // FUNCTION: SHH360 0x823f7798
 
 template TArray<TNMFaceLocater>::TArray();
 template TArray<TNMFaceLocater>::~TArray();
@@ -1037,7 +1037,7 @@ template TNMEdge** TArray<TNMEdge*>::Allocate(int);
 template void TArray<TNMFaceLocater>::Erase(TNMFaceLocater*, TNMFaceLocater*);
 template void TArray<TNMEdge*>::Erase(TNMEdge**, TNMEdge**);
 
-// FUNCTION: SHH 0x103332d0 ??$rtti_cast@UIInteractiveMesh@@@@YAPAUIInteractiveMesh@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x103332d0 ??$rtti_cast@UIInteractiveMesh@@@@YAPAUIInteractiveMesh@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x823f75f0
 template IInteractiveMesh* rtti_cast<IInteractiveMesh>(TRTTI*);
 
 

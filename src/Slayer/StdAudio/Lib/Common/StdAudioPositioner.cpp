@@ -57,7 +57,7 @@ const char* SA_STRINGS_SCALE[8] =
 
 
 
-StdAudio::StdAudioPositioner::StdAudioPositioner() // FUNCTION: SHH 0x10c50ac0
+StdAudio::StdAudioPositioner::StdAudioPositioner() // FUNCTION: SHH 0x10c50ac0 // STUB: SHH360 0x82bcf498
 {
 	m_Size = sizeof(StdAudioPositioner);
 	m_FalloffCurve = 0;
@@ -76,7 +76,7 @@ StdAudio::StdAudioPositioner::StdAudioPositioner() // FUNCTION: SHH 0x10c50ac0
 
 
 
-StdAudio::StdAudioPositioner::~StdAudioPositioner() // FUNCTION: SHH 0x10c50b90
+StdAudio::StdAudioPositioner::~StdAudioPositioner() // FUNCTION: SHH 0x10c50b90 // STUB: SHH360 0x82bcf140
 {
 	if (m_pPosition)
 		StdAudioMemory::Free(m_pPosition);
@@ -87,7 +87,7 @@ StdAudio::StdAudioPositioner::~StdAudioPositioner() // FUNCTION: SHH 0x10c50b90
 
 
 
-void StdAudio::StdAudioPositioner::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c50c30 // Positioner serialization still differs in the function-pointer dispatch and frame.
+void StdAudio::StdAudioPositioner::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c50c30 // Positioner serialization still differs in the function-pointer dispatch and frame. // STUB: SHH360 0x82bcf9f0
 {
 	StdAudioProcess::XML_Serialize(f);
 	f.XML_Attr("Channels", m_nChannels);
@@ -109,13 +109,13 @@ void StdAudio::StdAudioPositioner::XML_Serialize(TXMLPropertyFormatter& f) // FU
 
 
 
-long StdAudio::StdAudioPositioner::SetProperties(const char* pProperties) // FUNCTION: SHH 0x10c50d00
+long StdAudio::StdAudioPositioner::SetProperties(const char* pProperties) // FUNCTION: SHH 0x10c50d00 // STUB: SHH360 0x82bcf1b0
 {
 	m_FalloffCurve = *reinterpret_cast<const int*>(pProperties);
 	return sizeof(m_FalloffCurve);
 }
 
-long StdAudio::StdAudioPositioner::GetProperties(char* pProperties, bool bSwapEndian) const // FUNCTION: SHH 0x10c50d20
+long StdAudio::StdAudioPositioner::GetProperties(char* pProperties, bool bSwapEndian) const // FUNCTION: SHH 0x10c50d20 // STUB: SHH360 0x82bcf1c8
 {
 	*reinterpret_cast<int*>(pProperties) = m_FalloffCurve;
 	if (bSwapEndian)
@@ -129,7 +129,7 @@ long StdAudio::StdAudioPositioner::GetProperties(char* pProperties, bool bSwapEn
 	}
 	return sizeof(m_FalloffCurve);
 }
-StdAudio::SA_ERROR StdAudio::StdAudioPositioner::Attach() // FUNCTION: SHH 0x10c50d90
+StdAudio::SA_ERROR StdAudio::StdAudioPositioner::Attach() // FUNCTION: SHH 0x10c50d90 // STUB: SHH360 0x82bcf5a0
 {
 	if (!m_pPosition)
 		return SA_ERROR_OUT_OF_MEMORY;
@@ -159,7 +159,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPositioner::Attach() // FUNCTION: SHH 0x10c
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioPositioner::ChangeImpedance(StdAudio::SA_PATCH_MAJOR_TYPE* pMajorType, StdAudio::StdAudioPatchMinorType* pMinorType) // FUNCTION: SHH 0x10c50e30
+StdAudio::SA_ERROR StdAudio::StdAudioPositioner::ChangeImpedance(StdAudio::SA_PATCH_MAJOR_TYPE* pMajorType, StdAudio::StdAudioPatchMinorType* pMinorType) // FUNCTION: SHH 0x10c50e30 // STUB: SHH360 0x82bcf208
 {
 	if (pMinorType && *pMinorType != m_MinorType)
 	{
@@ -195,7 +195,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPositioner::ChangeImpedance(StdAudio::SA_PA
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioPositioner::Detach() // FUNCTION: SHH 0x10c50ee0
+StdAudio::SA_ERROR StdAudio::StdAudioPositioner::Detach() // FUNCTION: SHH 0x10c50ee0 // STUB: SHH360 0x82bcf300
 {
 	m_pFalloffCurve = 0;
 	return StdAudioPositionerBase::Detach();
@@ -204,7 +204,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPositioner::Detach() // FUNCTION: SHH 0x10c
 
 
 
-float StdAudio::StdAudioPositioner::InvSqrt(float x) // FUNCTION: SHH 0x10c50f00
+float StdAudio::StdAudioPositioner::InvSqrt(float x) // FUNCTION: SHH 0x10c50f00 // STUB: SHH360 0x82bcf310
 {
 	float xhalf = x * 0.5;
 	int i = reinterpret_cast<const int&>(x);
@@ -227,7 +227,7 @@ float StdAudio::StdAudioPositioner::InvSqrt(float x) // FUNCTION: SHH 0x10c50f00
 
 
 
-float StdAudio::StdAudioPositioner::arctan2(float y, float x) // FUNCTION: SHH 0x10c50f80
+float StdAudio::StdAudioPositioner::arctan2(float y, float x) // FUNCTION: SHH 0x10c50f80 // FUNCTION: SHH360 0x82bcf358
 {
 	const float ONEQTR_PI = 0.7853981633974483f;
 	const float THRQTR_PI = 2.356194490192345f;
@@ -274,7 +274,7 @@ float StdAudio::StdAudioPositioner::arctan2(float y, float x) // FUNCTION: SHH 0
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioPositioner::PollControlPatches() // FUNCTION: SHH 0x10c510b0
+StdAudio::SA_ERROR StdAudio::StdAudioPositioner::PollControlPatches() // FUNCTION: SHH 0x10c510b0 // STUB: SHH360 0x82bcf648
 {
 	TVector vLocation;
 	if (m_pPosition->IsZero())
@@ -316,7 +316,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPositioner::PollControlPatches() // FUNCTIO
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioPositioner::SetPosition(const TVector& position) // FUNCTION: SHH 0x10c51340
+StdAudio::SA_ERROR StdAudio::StdAudioPositioner::SetPosition(const TVector& position) // FUNCTION: SHH 0x10c51340 // STUB: SHH360 0x82bcf3d0
 { // The retail validation path reserves additional stack space whose source is unresolved.
 	if (!m_pPosition)
 		return SA_ERROR_OUT_OF_MEMORY;
@@ -341,7 +341,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPositioner::SetPosition(const TVector& posi
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioPositioner::SetFalloffCurve(StdAudio::StdAudioCurve* pFallofCurve) // FUNCTION: SHH 0x10c513e0
+StdAudio::SA_ERROR StdAudio::StdAudioPositioner::SetFalloffCurve(StdAudio::StdAudioCurve* pFallofCurve) // FUNCTION: SHH 0x10c513e0 // STUB: SHH360 0x82bcf8b0
 {
 	if (IsError(LockTurn<StdAudioPositioner>(m_Id)))
 		return SA_ERROR_CANNOT_LOCK;
@@ -366,7 +366,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPositioner::SetFalloffCurve(StdAudio::StdAu
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioPositioner::SetFalloffCurve(int falloffCurveId) // FUNCTION: SHH 0x10c51470
+StdAudio::SA_ERROR StdAudio::StdAudioPositioner::SetFalloffCurve(int falloffCurveId) // FUNCTION: SHH 0x10c51470 // STUB: SHH360 0x82bcf958
 {
 	if (IsError(LockTurn<StdAudioPositioner>(m_Id)))
 		return SA_ERROR_CANNOT_LOCK;
@@ -387,5 +387,5 @@ StdAudio::SA_ERROR StdAudio::StdAudioPositioner::SetFalloffCurve(int falloffCurv
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10c51910 ??_GStdAudioPositioner@StdAudio@@UAEPAXI@Z
-// FUNCTION: SHH 0x10c51950 ??1StdAudioPositionerBase@StdAudio@@UAE@XZ
+// FUNCTION: SHH 0x10c51910 ??_GStdAudioPositioner@StdAudio@@UAEPAXI@Z // STUB: SHH360 0x82bcf518
+// FUNCTION: SHH 0x10c51950 ??1StdAudioPositionerBase@StdAudio@@UAE@XZ // STUB: SHH360 0x82bcf0f8

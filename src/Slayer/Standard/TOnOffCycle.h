@@ -59,7 +59,7 @@ inline bool TOnOffCycle::IsRunning() { return m_fRemainingOffTime > 0.0; }
 
 
 
-inline TOnOffCycle& TOnOffCycle::operator=(const TOnOffCycle& src) // FUNCTION: SHH 0x10e75b40
+inline TOnOffCycle& TOnOffCycle::operator=(const TOnOffCycle& src) // FUNCTION: SHH 0x10e75b40 // FUNCTION: SHH360 0x82b5cfa0
 {
 	m_eState = src.m_eState; m_bRandomize = src.m_bRandomize;
 	m_fMinOnTime = src.m_fMinOnTime; m_fMaxOnTime = src.m_fMaxOnTime; m_fMinOffTime = src.m_fMinOffTime; m_fMaxOffTime = src.m_fMaxOffTime;

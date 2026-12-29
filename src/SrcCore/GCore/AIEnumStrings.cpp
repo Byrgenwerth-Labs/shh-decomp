@@ -384,7 +384,7 @@ const char* s_worldStatePropertyKeyNames[] =
 
 
 
-void _AI_DEBUG_ValidateSizes() // FUNCTION: SHH 0x105e4e40
+void _AI_DEBUG_ValidateSizes() // FUNCTION: SHH 0x105e4e40 // FUNCTION: SHH360 0x825bd818
 {
 	ASSERTMSG(ACTIONTYPE_MAX_CORE == _AI_NAME_ARRAY_LENGTH(s_actionTypeNames), "Actions enumeration and actions name array are out of sync!");
 	ASSERTMSG(GOALTYPE_MAX_CORE == _AI_NAME_ARRAY_LENGTH(s_goalTypeNames), "Goals enumeration and goal name array are out of sync!");

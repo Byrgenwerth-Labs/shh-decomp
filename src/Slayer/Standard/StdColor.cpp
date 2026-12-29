@@ -20,21 +20,21 @@ const TRGBA g_colorYellow(1.0f, 1.0f, 1.0f, 0.0f);
 const TRGBA g_colorCyan(1.0f, 0.0f, 1.0f, 1.0f);
 // GLOBAL: SHH 0x118f4234
 const TRGBA g_colorMagenta(1.0f, 1.0f, 0.0f, 1.0f);
-void TRGB::SerializeShort(TArchive& aArchive) // FUNCTION: SHH 0x10c94710
+void TRGB::SerializeShort(TArchive& aArchive) // FUNCTION: SHH 0x10c94710 // STUB: SHH360 0x827c92d8
 {
 	unsigned short nColor = ConvertToShort();
 	aArchive << nColor;
 	Set(nColor);
 }
 
-void TRGB::SerializeLong(TArchive& aArchive) // FUNCTION: SHH 0x10c94800
+void TRGB::SerializeLong(TArchive& aArchive) // FUNCTION: SHH 0x10c94800 // STUB: SHH360 0x827c9400
 {
 	unsigned int nColor = ConvertToLong();
 	aArchive << nColor;
 	Set(nColor);
 }
 
-void TRGB::Serialize3Byte(TArchive& aArchive) // FUNCTION: SHH 0x10c94890
+void TRGB::Serialize3Byte(TArchive& aArchive) // FUNCTION: SHH 0x10c94890 // STUB: SHH360 0x827c9528
 {
 	unsigned char bR, bG, bB;
 	if (aArchive.IsReading())
@@ -55,7 +55,7 @@ void TRGB::Serialize3Byte(TArchive& aArchive) // FUNCTION: SHH 0x10c94890
 }
 
 // ORIGINAL-ASM: the SSE/MMX path is a hand-written __asm block (X360 skips lines 58-164); the C fallback beside it is compiled.
-void cvtColorSource(TColor* dstColors, TRGBA* srcColors, int ColorCount) // FUNCTION: SHH 0x10c94a30 // ORIGINAL-ASM: original PC inline __asm SSE/MMX color packer (checked <xmmintrin.h>/<mmintrin.h> under /O2 /Ob2: forces and esp,-16, allocates xmm0-xmm1, stores via movd reg+mov; retail keeps unaligned frame, xmm6-xmm7, direct movd/movq [mem],mm0, dec ecx, negative-offset loop; X360 skips lines 60-163); needs owner ruling on counting ORIGINAL-ASM functions
+void cvtColorSource(TColor* dstColors, TRGBA* srcColors, int ColorCount) // FUNCTION: SHH 0x10c94a30 // ORIGINAL-ASM: original PC inline __asm SSE/MMX color packer (checked <xmmintrin.h>/<mmintrin.h> under /O2 /Ob2: forces and esp,-16, allocates xmm0-xmm1, stores via movd reg+mov; retail keeps unaligned frame, xmm6-xmm7, direct movd/movq [mem],mm0, dec ecx, negative-offset loop; X360 skips lines 60-163); needs owner ruling on counting ORIGINAL-ASM functions // STUB: SHH360 0x827c96e0
 {
 	if (!ColorCount)
 	{

@@ -22,7 +22,7 @@ static const char* s_shvCharClassNames[] =
 
 
 
-TAIAttributesSHV::TAIAttributesSHV() // FUNCTION: SHH 0x10e056f0
+TAIAttributesSHV::TAIAttributesSHV() // FUNCTION: SHH 0x10e056f0 // FUNCTION: SHH360 0x82b12188
 {
 	m_Data.m_eCharClass = CHARCLASS_Default;
 }
@@ -37,7 +37,7 @@ TAIAttributesSHV::TAIAttributesSHV() // FUNCTION: SHH 0x10e056f0
 
 
 
-bool TAIAttributesSHV::HasNoActivities() // FUNCTION: SHH 0x10e05830
+bool TAIAttributesSHV::HasNoActivities() // FUNCTION: SHH 0x10e05830 // FUNCTION: SHH360 0x82b12398
 {
 
 
@@ -68,7 +68,7 @@ bool TAIAttributesSHV::HasNoActivities() // FUNCTION: SHH 0x10e05830
 
 
 
-bool TAIAttributesSHV::SynchToAttribRecord(TAIDB_AttributeSetRecord* pRecord) // FUNCTION: SHH 0x10e05890
+bool TAIAttributesSHV::SynchToAttribRecord(TAIDB_AttributeSetRecord* pRecord) // FUNCTION: SHH 0x10e05890 // FUNCTION: SHH360 0x82b126d8
 {
 	if (!Parent::SynchToAttribRecord(pRecord))
 	{
@@ -170,7 +170,7 @@ bool TAIAttributesSHV::SynchToAttribRecord(TAIDB_AttributeSetRecord* pRecord) //
 
 
 
-void TAIAttributesSHV::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10e05ce0
+void TAIAttributesSHV::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10e05ce0 // STUB: SHH360 0x82b12b38
 {
 	Parent::Prop_Serialize(pScriptDef);
 
@@ -212,27 +212,27 @@ void TAIAttributesSHV::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0
 
 
 
-void TAIAttributesSHV::TGoalOverrideData::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10e05fd0
+void TAIAttributesSHV::TGoalOverrideData::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10e05fd0 // FUNCTION: SHH360 0x82b123d8
 {
 	pScriptDef->Prop_AddBool("Disabled", bDisabled, 0)->SetHelpText("If TRUE, this goal will not be considered.");
 	pScriptDef->Prop_AddFlt("Relevance", fRelevanceOverride, 0, 0.0f, 1.0e38f)->SetHelpText("Allows overriding of goal relevance for this AI.  Be careful when changing this value as it may impact proper balancing of goals.");
 }
 
-void TAIAttributesSHV::TActivityOverrideData::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10e06040
+void TAIAttributesSHV::TActivityOverrideData::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10e06040 // FUNCTION: SHH360 0x82b12468
 {
 	pScriptDef->Prop_AddBool("Disabled", bDisabled, 0)->SetHelpText("If TRUE, this activity will not be considered.");
 }
 
-void TAIAttributesSHV::TActionOverrideData::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10e06080
+void TAIAttributesSHV::TActionOverrideData::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10e06080 // FUNCTION: SHH360 0x82b12490
 {
 	pScriptDef->Prop_AddBool("Disabled", bDisabled, 0)->SetHelpText("If TRUE, this action will not be allowed.");
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10e06550 ??_GTAIAttributesSHV@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e06590
+// FUNCTION: SHH 0x10e06550 ??_GTAIAttributesSHV@@UAEPAXI@Z // FUNCTION: SHH360 0x82b12678
+// FUNCTION: SHH 0x10e06590 // FUNCTION: SHH360 0x82b124b8
 template bool TArray<EAIGoalType>::Contains(const EAIGoalType&) const;
-// FUNCTION: SHH 0x10e065f0
+// FUNCTION: SHH 0x10e065f0 // FUNCTION: SHH360 0x82b12500
 template bool TArray<EAIActivityType>::Contains(const EAIActivityType&) const;
-// FUNCTION: SHH 0x10e06650 ??$Prop_AddGrp__@UTGoalOverrideData@TAIAttributesSHV@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTGoalOverrideData@TAIAttributesSHV@@GPBDH@Z
-// FUNCTION: SHH 0x10e066f0 ??$Prop_AddGrp__@UTActivityOverrideData@TAIAttributesSHV@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTActivityOverrideData@TAIAttributesSHV@@GPBDH@Z
+// FUNCTION: SHH 0x10e06650 ??$Prop_AddGrp__@UTGoalOverrideData@TAIAttributesSHV@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTGoalOverrideData@TAIAttributesSHV@@GPBDH@Z // FUNCTION: SHH360 0x82b12548
+// FUNCTION: SHH 0x10e066f0 ??$Prop_AddGrp__@UTActivityOverrideData@TAIAttributesSHV@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTActivityOverrideData@TAIAttributesSHV@@GPBDH@Z // FUNCTION: SHH360 0x82b125e0

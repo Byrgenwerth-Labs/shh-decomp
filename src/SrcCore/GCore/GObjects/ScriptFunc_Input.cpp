@@ -31,7 +31,7 @@
 
 
 
-void scripting::TScriptCharacter::L_CtrlToChar(const TVector& vCtrl, TVector& vChar) // FUNCTION: SHH 0x105bc7d0
+void scripting::TScriptCharacter::L_CtrlToChar(const TVector& vCtrl, TVector& vChar) // FUNCTION: SHH 0x105bc7d0 // STUB: SHH360 0x825a3328
 {
 	TVector vNormCtrl(vCtrl);
 	vNormCtrl.Normalize();
@@ -45,7 +45,7 @@ void scripting::TScriptCharacter::L_CtrlToChar(const TVector& vCtrl, TVector& vC
 
 
 
-void scripting::TScriptCharacter::L_CharToCtrl(const TVector& vChar, TVector& vCtrl) // FUNCTION: SHH 0x105bc860
+void scripting::TScriptCharacter::L_CharToCtrl(const TVector& vChar, TVector& vCtrl) // FUNCTION: SHH 0x105bc860 // STUB: SHH360 0x825a34b0
 {
 	TVector vNormChar(vChar);
 	vNormChar.Normalize();
@@ -59,7 +59,7 @@ void scripting::TScriptCharacter::L_CharToCtrl(const TVector& vChar, TVector& vC
 
 
 
-float scripting::TScriptCharacter::IntendedFacingDirAngle() // FUNCTION: SHH 0x105bc8f0
+float scripting::TScriptCharacter::IntendedFacingDirAngle() // FUNCTION: SHH 0x105bc8f0 // STUB: SHH360 0x825a3638
 {
 
 
@@ -68,24 +68,24 @@ float scripting::TScriptCharacter::IntendedFacingDirAngle() // FUNCTION: SHH 0x1
 	return a;
 }
 
-const TVector& scripting::TScriptCharacter::IntendedFacingDir() // FUNCTION: SHH 0x105bc9d0
+const TVector& scripting::TScriptCharacter::IntendedFacingDir() // FUNCTION: SHH 0x105bc9d0 // FUNCTION: SHH360 0x825a2180
 {
 	return m_owner->m_intendedFacingDir;
 }
 
-void scripting::TScriptCharacter::SetIntendedFacingDir(const TVector& v) // FUNCTION: SHH 0x105bc9f0
+void scripting::TScriptCharacter::SetIntendedFacingDir(const TVector& v) // FUNCTION: SHH 0x105bc9f0 // FUNCTION: SHH360 0x825a2190
 {
 	m_owner->m_intendedFacingDir = v;
 	m_owner->m_intendedFacingDir.y = 0.0f;
 	m_owner->m_intendedFacingDir.Normalize();
 }
 
-void scripting::TScriptCharacter::ResetIntendedFacingDir() // FUNCTION: SHH 0x105bca50
+void scripting::TScriptCharacter::ResetIntendedFacingDir() // FUNCTION: SHH 0x105bca50 // FUNCTION: SHH360 0x825a4f78
 {
 	m_owner->m_intendedFacingDir = grCharFacingDir(0);
 }
 
-void scripting::TScriptCharacter::RotateIntendedFacingDir(float radians) // FUNCTION: SHH 0x105bca90
+void scripting::TScriptCharacter::RotateIntendedFacingDir(float radians) // FUNCTION: SHH 0x105bca90 // FUNCTION: SHH360 0x825a3690
 {
 	float cosT = MCos(radians);
 	float sinT = MSin(radians);
@@ -96,7 +96,7 @@ void scripting::TScriptCharacter::RotateIntendedFacingDir(float radians) // FUNC
 
 
 
-void scripting::TScriptCharacter::RotateFacing(float rDegrees) // FUNCTION: SHH 0x105bcbd0
+void scripting::TScriptCharacter::RotateFacing(float rDegrees) // FUNCTION: SHH 0x105bcbd0 // FUNCTION: SHH360 0x825a2210
 {
 
 
@@ -107,7 +107,7 @@ void scripting::TScriptCharacter::RotateFacing(float rDegrees) // FUNCTION: SHH 
 	m_owner->m_intendedFacingDir = m_scriptData->nav.vScriptDir = m_owner->Mtx_GetWorld().rz;
 }
 
-float scripting::TScriptCharacter::WorldFacingAngle() // FUNCTION: SHH 0x105bcc60
+float scripting::TScriptCharacter::WorldFacingAngle() // FUNCTION: SHH 0x105bcc60 // STUB: SHH360 0x825a3720
 {
 
 
@@ -118,7 +118,7 @@ float scripting::TScriptCharacter::WorldFacingAngle() // FUNCTION: SHH 0x105bcc6
 	return a;
 }
 
-float scripting::TScriptCharacter::VectorWorldFacingAngle(const TVector& v) // FUNCTION: SHH 0x105bcd40
+float scripting::TScriptCharacter::VectorWorldFacingAngle(const TVector& v) // FUNCTION: SHH 0x105bcd40 // STUB: SHH360 0x825a2298
 {
 
 
@@ -127,7 +127,7 @@ float scripting::TScriptCharacter::VectorWorldFacingAngle(const TVector& v) // F
 	return a;
 }
 
-float scripting::TScriptCharacter::AngleDifference(float a, float b) // FUNCTION: SHH 0x105bcdd0
+float scripting::TScriptCharacter::AngleDifference(float a, float b) // FUNCTION: SHH 0x105bcdd0 // FUNCTION: SHH360 0x825a22f0
 {
 	while (a > 180.0f) a -= 360.0f;
 	while (a < -180.0f) a += 360.0f;
@@ -139,7 +139,7 @@ float scripting::TScriptCharacter::AngleDifference(float a, float b) // FUNCTION
 	return diff;
 }
 
-const TVector& scripting::TScriptCharacter::grCharFacingDir(int* pOptionalID) // FUNCTION: SHH 0x105bcef0
+const TVector& scripting::TScriptCharacter::grCharFacingDir(int* pOptionalID) // FUNCTION: SHH 0x105bcef0 // FUNCTION: SHH360 0x825a4478
 {
 	ICharacter* pOwner = m_owner;
 	if (pOptionalID)
@@ -148,7 +148,7 @@ const TVector& scripting::TScriptCharacter::grCharFacingDir(int* pOptionalID) //
 	}
 	return pOwner->Mtx_GetWorld().rz;
 }
-const TVector& scripting::TScriptCharacter::grCtrlFacingDir_CharRel(float X, float Z) // FUNCTION: SHH 0x105bcf40
+const TVector& scripting::TScriptCharacter::grCtrlFacingDir_CharRel(float X, float Z) // FUNCTION: SHH 0x105bcf40 // STUB: SHH360 0x825a3778
 {
 	static TVector ctrl;
 
@@ -160,7 +160,7 @@ const TVector& scripting::TScriptCharacter::grCtrlFacingDir_CharRel(float X, flo
 	return ctrl;
 }
 
-const TVector& scripting::TScriptCharacter::grCtrlFacingDir_CamRel(float X, float Z) // FUNCTION: SHH 0x105bd060
+const TVector& scripting::TScriptCharacter::grCtrlFacingDir_CamRel(float X, float Z) // FUNCTION: SHH 0x105bd060 // STUB: SHH360 0x825a3878
 {
 	static TVector ctrl;
 
@@ -172,7 +172,7 @@ const TVector& scripting::TScriptCharacter::grCtrlFacingDir_CamRel(float X, floa
 	return ctrl;
 }
 
-const TVector& scripting::TScriptCharacter::grCtrlFacingDir(float X, float Z) // FUNCTION: SHH 0x105bd180
+const TVector& scripting::TScriptCharacter::grCtrlFacingDir(float X, float Z) // FUNCTION: SHH 0x105bd180 // STUB: SHH360 0x825a3978
 {
 	static TVector ctrl;
 
@@ -184,7 +184,7 @@ const TVector& scripting::TScriptCharacter::grCtrlFacingDir(float X, float Z) //
 	return ctrl;
 }
 
-const TVector& scripting::TScriptCharacter::grCtrlFacingDir2(float X, float Y, float Z) // FUNCTION: SHH 0x105bd2a0
+const TVector& scripting::TScriptCharacter::grCtrlFacingDir2(float X, float Y, float Z) // FUNCTION: SHH 0x105bd2a0 // STUB: SHH360 0x825a3a78
 {
 	static TVector ctrl;
 
@@ -197,14 +197,14 @@ const TVector& scripting::TScriptCharacter::grCtrlFacingDir2(float X, float Y, f
 }
 
 
-void scripting::TScriptCharacter::Command_FlushStream() // FUNCTION: SHH 0x105bd3b0
+void scripting::TScriptCharacter::Command_FlushStream() // FUNCTION: SHH 0x105bd3b0 // STUB: SHH360 0x825a2388
 {
 	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->FlushStream(m_owner->inputId, true);
 }
 
 
 
-float scripting::TScriptCharacter::grCtrlAngle(float x, float z) // FUNCTION: SHH 0x105bd420
+float scripting::TScriptCharacter::grCtrlAngle(float x, float z) // FUNCTION: SHH 0x105bd420 // FUNCTION: SHH360 0x825a44c0
 {
 	TVector vCtrl(x, 0.0f, z);
 	TVector vZ(0.0f, 0.0f, 1.0f);
@@ -240,7 +240,7 @@ float scripting::TScriptCharacter::grCtrlAngle(float x, float z) // FUNCTION: SH
 
 
 
-float scripting::TScriptCharacter::AngleBetween2d(const TVector& A, const TVector& B) // FUNCTION: SHH 0x105bd570
+float scripting::TScriptCharacter::AngleBetween2d(const TVector& A, const TVector& B) // FUNCTION: SHH 0x105bd570 // STUB: SHH360 0x825a23c8
 {
 
 	ASSERTMSG((A).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", A.x, A.y, A.z, __LINE__, __FILE__));
@@ -255,7 +255,7 @@ float scripting::TScriptCharacter::AngleBetween2d(const TVector& A, const TVecto
 	return angle * 57.29578f;
 }
 
-float scripting::TScriptCharacter::grFacingAngle(const TVector& facing) // FUNCTION: SHH 0x105bd830
+float scripting::TScriptCharacter::grFacingAngle(const TVector& facing) // FUNCTION: SHH 0x105bd830 // STUB: SHH360 0x825a3b78
 {
 	if (facing.IsZero())
 		return 0.0f;
@@ -275,7 +275,7 @@ float scripting::TScriptCharacter::grFacingAngle(const TVector& facing) // FUNCT
 
 
 
-int scripting::TScriptCharacter::giCommand_On(unsigned int ulCommand, unsigned int ulBackTicks) // FUNCTION: SHH 0x105bd9a0
+int scripting::TScriptCharacter::giCommand_On(unsigned int ulCommand, unsigned int ulBackTicks) // FUNCTION: SHH 0x105bd9a0 // STUB: SHH360 0x825a25f0
 {
 	if (m_owner->AI())
 		return m_owner->GetAI()->IsButton(ulCommand);
@@ -286,12 +286,12 @@ int scripting::TScriptCharacter::giCommand_On(unsigned int ulCommand, unsigned i
 
 
 
-void scripting::TScriptCharacter::Command_IgnoreUntilReleased(unsigned int Command) // FUNCTION: SHH 0x105bda30
+void scripting::TScriptCharacter::Command_IgnoreUntilReleased(unsigned int Command) // FUNCTION: SHH 0x105bda30 // STUB: SHH360 0x825a2688
 {
 	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(m_owner->inputId, Command, true);
 }
 
-int scripting::TScriptCharacter::giCommand_OnUnfiltered(unsigned int ulCommand, unsigned int ulBackTicks) // FUNCTION: SHH 0x105bda60
+int scripting::TScriptCharacter::giCommand_OnUnfiltered(unsigned int ulCommand, unsigned int ulBackTicks) // FUNCTION: SHH 0x105bda60 // STUB: SHH360 0x825a26d8
 {
 	if (m_owner->AI())
 		return m_owner->GetAI()->IsButton(ulCommand);
@@ -300,7 +300,7 @@ int scripting::TScriptCharacter::giCommand_OnUnfiltered(unsigned int ulCommand, 
 
 
 
-int scripting::TScriptCharacter::giCommand_Off(unsigned int ulCommand, unsigned int ulBackTicks) // FUNCTION: SHH 0x105bdad0
+int scripting::TScriptCharacter::giCommand_Off(unsigned int ulCommand, unsigned int ulBackTicks) // FUNCTION: SHH 0x105bdad0 // STUB: SHH360 0x825a2750
 {
 	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->CommandOff(m_owner->inputId, ulCommand, true, ulBackTicks);
 }
@@ -310,7 +310,7 @@ int scripting::TScriptCharacter::giCommand_Off(unsigned int ulCommand, unsigned 
 
 
 
-bool scripting::TScriptCharacter::gbCommand_IsHeld(int cmd, int heldTicks) // FUNCTION: SHH 0x105bdb00
+bool scripting::TScriptCharacter::gbCommand_IsHeld(int cmd, int heldTicks) // FUNCTION: SHH 0x105bdb00 // STUB: SHH360 0x825a2790
 {
 	for (int i = 0; i < heldTicks; ++i)
 	{
@@ -320,7 +320,7 @@ bool scripting::TScriptCharacter::gbCommand_IsHeld(int cmd, int heldTicks) // FU
 	return true;
 }
 
-bool scripting::TScriptCharacter::gbCommand_WasTapped(int cmd, int backTicks) // FUNCTION: SHH 0x105bdb50
+bool scripting::TScriptCharacter::gbCommand_WasTapped(int cmd, int backTicks) // FUNCTION: SHH 0x105bdb50 // FUNCTION: SHH360 0x825a2848
 {
 	if (!giCommand_On(cmd, 0))
 	{
@@ -332,7 +332,7 @@ bool scripting::TScriptCharacter::gbCommand_WasTapped(int cmd, int backTicks) //
 	}
 	return false;
 }
-void scripting::TScriptCharacter::PressButton(int cmd) // FUNCTION: SHH 0x105bdbb0
+void scripting::TScriptCharacter::PressButton(int cmd) // FUNCTION: SHH 0x105bdbb0 // STUB: SHH360 0x825a28b8
 {
 	ICharacter* pOwner = m_owner;
 	if (pOwner->IsInputDebugMode())
@@ -344,7 +344,7 @@ void scripting::TScriptCharacter::PressButton(int cmd) // FUNCTION: SHH 0x105bdb
 
 
 
-bool scripting::TScriptCharacter::gbCommand_WasOn(int cmd, int lBackTicks, int lLow, int lHigh) // FUNCTION: SHH 0x105bdc10
+bool scripting::TScriptCharacter::gbCommand_WasOn(int cmd, int lBackTicks, int lLow, int lHigh) // FUNCTION: SHH 0x105bdc10 // STUB: SHH360 0x825a2928
 {
 	ICharacter* pOwner = m_owner;
 	if (pOwner->IsInputDebugMode())
@@ -364,7 +364,7 @@ bool scripting::TScriptCharacter::gbCommand_WasOn(int cmd, int lBackTicks, int l
 
 
 
-bool scripting::TScriptCharacter::gbCommand_WasOnUnfiltered(int cmd, int lBackTicks, int lLow, int lHigh) // FUNCTION: SHH 0x105bdca0
+bool scripting::TScriptCharacter::gbCommand_WasOnUnfiltered(int cmd, int lBackTicks, int lLow, int lHigh) // FUNCTION: SHH 0x105bdca0 // STUB: SHH360 0x825a29c8
 {
 	ICharacter* pOwner = m_owner;
 	if (pOwner->IsInputDebugMode())
@@ -379,7 +379,7 @@ bool scripting::TScriptCharacter::gbCommand_WasOnUnfiltered(int cmd, int lBackTi
 
 
 
-int scripting::TScriptCharacter::giCommand_Taps(unsigned int ulCommand, unsigned int ulTapTicks, unsigned int ulTickBegin, unsigned int ulTickEnd) // FUNCTION: SHH 0x105bdd20
+int scripting::TScriptCharacter::giCommand_Taps(unsigned int ulCommand, unsigned int ulTapTicks, unsigned int ulTickBegin, unsigned int ulTickEnd) // FUNCTION: SHH 0x105bdd20 // STUB: SHH360 0x825a2a58
 {
 
 	if (m_scriptData->lCommandLockCount != 0)
@@ -404,7 +404,7 @@ int scripting::TScriptCharacter::giCommand_Taps(unsigned int ulCommand, unsigned
 
 
 
-int scripting::TScriptCharacter::giCommand_Taps(int Command, int HoldTicks, int ReleaseTicks, int TickBegin, bool CountHeldButton, int FrameOffset) // FUNCTION: SHH 0x105bdd70
+int scripting::TScriptCharacter::giCommand_Taps(int Command, int HoldTicks, int ReleaseTicks, int TickBegin, bool CountHeldButton, int FrameOffset) // FUNCTION: SHH 0x105bdd70 // STUB: SHH360 0x825a2ac0
 {
 
 	if (m_scriptData->lCommandLockCount != 0)
@@ -430,7 +430,7 @@ int scripting::TScriptCharacter::giCommand_Taps(int Command, int HoldTicks, int 
 
 
 
-int scripting::TScriptCharacter::giStick_Taps(float Angle, float AngleSlop, int HoldTicks, int MaxHoldTicks, int ReleaseTicks, int TickBegin, bool CountHeldButton, int FrameOffset) // FUNCTION: SHH 0x105bddd0
+int scripting::TScriptCharacter::giStick_Taps(float Angle, float AngleSlop, int HoldTicks, int MaxHoldTicks, int ReleaseTicks, int TickBegin, bool CountHeldButton, int FrameOffset) // FUNCTION: SHH 0x105bddd0 // STUB: SHH360 0x825a2b38
 {
 
 	if (m_scriptData->lCommandLockCount != 0)
@@ -440,7 +440,7 @@ int scripting::TScriptCharacter::giStick_Taps(float Angle, float AngleSlop, int 
 }
 
 
-bool scripting::TScriptCharacter::giStick_Taps(int TapAmount, float Angle, float AngleSlop, int HoldTicks, int MaxHoldTicks, int ReleaseTicks, int BackTicks, bool CountHeldButtonAtBegin, bool CountHeldButtonAtEnd, int FrameOffset) // FUNCTION: SHH 0x105bde40
+bool scripting::TScriptCharacter::giStick_Taps(int TapAmount, float Angle, float AngleSlop, int HoldTicks, int MaxHoldTicks, int ReleaseTicks, int BackTicks, bool CountHeldButtonAtBegin, bool CountHeldButtonAtEnd, int FrameOffset) // FUNCTION: SHH 0x105bde40 // STUB: SHH360 0x825a2be0
 {
 
 	if (m_scriptData->lCommandLockCount != 0)
@@ -451,7 +451,7 @@ bool scripting::TScriptCharacter::giStick_Taps(int TapAmount, float Angle, float
 
 
 
-bool scripting::TScriptCharacter::Command_FirstPressed(unsigned int Command) // FUNCTION: SHH 0x105bdeb0
+bool scripting::TScriptCharacter::Command_FirstPressed(unsigned int Command) // FUNCTION: SHH 0x105bdeb0 // STUB: SHH360 0x825a2c90
 {
 
 	if (m_scriptData->lCommandLockCount != 0)
@@ -462,7 +462,7 @@ bool scripting::TScriptCharacter::Command_FirstPressed(unsigned int Command) // 
 
 
 
-float scripting::TScriptCharacter::grCommand_Amount(unsigned int ulCommand, unsigned int ulBackTicks) // FUNCTION: SHH 0x105bdf10
+float scripting::TScriptCharacter::grCommand_Amount(unsigned int ulCommand, unsigned int ulBackTicks) // FUNCTION: SHH 0x105bdf10 // STUB: SHH360 0x825a2d08
 {
 	if (m_scriptData->lCommandLockCount != 0)
 		return 0.0f;
@@ -475,21 +475,21 @@ float scripting::TScriptCharacter::grCommand_Amount(unsigned int ulCommand, unsi
 
 
 
-float scripting::TScriptCharacter::grCtrlToChar_X(float x, float z) // FUNCTION: SHH 0x105bdfa0
+float scripting::TScriptCharacter::grCtrlToChar_X(float x, float z) // FUNCTION: SHH 0x105bdfa0 // FUNCTION: SHH360 0x825a3cc0
 {
 	TVector vCtrl(x, 0.0f, z);
 	TVector vChar;
 	L_CtrlToChar(vCtrl, vChar);
 	return vChar.x;
 }
-float scripting::TScriptCharacter::grCtrlToChar_Z(float x, float z) // FUNCTION: SHH 0x105bdff0
+float scripting::TScriptCharacter::grCtrlToChar_Z(float x, float z) // FUNCTION: SHH 0x105bdff0 // FUNCTION: SHH360 0x825a3d00
 {
 	TVector vCtrl(x, 0.0f, z);
 	TVector vChar;
 	L_CtrlToChar(vCtrl, vChar);
 	return vChar.z;
 }
-float scripting::TScriptCharacter::grCharToCtrl_X(float x, float z) // FUNCTION: SHH 0x105be040
+float scripting::TScriptCharacter::grCharToCtrl_X(float x, float z) // FUNCTION: SHH 0x105be040 // FUNCTION: SHH360 0x825a3d40
 {
 	TVector vChar(x, 0.0f, z);
 	TVector vCtrl;
@@ -497,14 +497,14 @@ float scripting::TScriptCharacter::grCharToCtrl_X(float x, float z) // FUNCTION:
 	return vCtrl.x;
 }
 
-float scripting::TScriptCharacter::grCharToCtrl_Z(float x, float z) // FUNCTION: SHH 0x105be090
+float scripting::TScriptCharacter::grCharToCtrl_Z(float x, float z) // FUNCTION: SHH 0x105be090 // FUNCTION: SHH360 0x825a3d80
 {
 	TVector vChar(x, 0.0f, z);
 	TVector vCtrl;
 	L_CharToCtrl(vChar, vCtrl);
 	return vCtrl.z;
 }
-float scripting::TScriptCharacter::grCharToCtrl_Angle(float x, float z) // FUNCTION: SHH 0x105be0e0
+float scripting::TScriptCharacter::grCharToCtrl_Angle(float x, float z) // FUNCTION: SHH 0x105be0e0 // STUB: SHH360 0x825a45b0
 {
 
 
@@ -535,21 +535,21 @@ float scripting::TScriptCharacter::grCharToCtrl_Angle(float x, float z) // FUNCT
 	return angle;
 }
 
-void scripting::TScriptCharacter::StartUsingCharacterRelativeControls() // FUNCTION: SHH 0x105be230
+void scripting::TScriptCharacter::StartUsingCharacterRelativeControls() // FUNCTION: SHH 0x105be230 // FUNCTION: SHH360 0x825a2db0
 {
 	m_scriptData->m_bUsingCharacterRelativeControls = true;
 }
 
 
 
-void scripting::TScriptCharacter::StopUsingCharacterRelativeControls() // FUNCTION: SHH 0x105be250
+void scripting::TScriptCharacter::StopUsingCharacterRelativeControls() // FUNCTION: SHH 0x105be250 // FUNCTION: SHH360 0x825a2dc0
 {
 	m_scriptData->m_bUsingCharacterRelativeControls = false;
 }
 
 
 
-bool scripting::TScriptCharacter::IsUsingCharacterRelativeControls() // FUNCTION: SHH 0x105be270
+bool scripting::TScriptCharacter::IsUsingCharacterRelativeControls() // FUNCTION: SHH 0x105be270 // FUNCTION: SHH360 0x825a2dd0
 {
 	return m_scriptData->m_bUsingCharacterRelativeControls;
 }
@@ -563,7 +563,7 @@ bool scripting::TScriptCharacter::IsUsingCharacterRelativeControls() // FUNCTION
 
 
 
-void scripting::TScriptCharacter::UpdateInput(int backticks) // FUNCTION: SHH 0x105be290
+void scripting::TScriptCharacter::UpdateInput(int backticks) // FUNCTION: SHH 0x105be290 // STUB: SHH360 0x825a4fc0
 {
 	ICharacter* pOwner = m_owner;
 	CalculateInput(backticks);
@@ -588,7 +588,7 @@ void scripting::TScriptCharacter::UpdateInput(int backticks) // FUNCTION: SHH 0x
 
 
 
-void scripting::TScriptCharacter::CalculateInput(int backticks) // FUNCTION: SHH 0x105be2e0
+void scripting::TScriptCharacter::CalculateInput(int backticks) // FUNCTION: SHH 0x105be2e0 // STUB: SHH360 0x825a46b8
 {
 	ICharacter* pCharacter = m_owner;
 	TAI* pAI = pCharacter->GetAI();
@@ -819,7 +819,7 @@ void scripting::TScriptCharacter::CalculateInput(int backticks) // FUNCTION: SHH
 }
 
 
-float scripting::TScriptCharacter::grCtrl_X(int backtick) // FUNCTION: SHH 0x105bf210
+float scripting::TScriptCharacter::grCtrl_X(int backtick) // FUNCTION: SHH 0x105bf210 // STUB: SHH360 0x825a3dc0
 {
 
 
@@ -867,7 +867,7 @@ float scripting::TScriptCharacter::grCtrl_X(int backtick) // FUNCTION: SHH 0x105
 	return rValue;
 }
 
-float scripting::TScriptCharacter::grCtrl_Z(int backtick) // FUNCTION: SHH 0x105bf460
+float scripting::TScriptCharacter::grCtrl_Z(int backtick) // FUNCTION: SHH 0x105bf460 // STUB: SHH360 0x825a3ed8
 {
 
 
@@ -913,7 +913,7 @@ float scripting::TScriptCharacter::grCtrl_Z(int backtick) // FUNCTION: SHH 0x105
 
 
 
-float scripting::TScriptCharacter::grCtrl_CameraX(int backtick) // FUNCTION: SHH 0x105bf6b0
+float scripting::TScriptCharacter::grCtrl_CameraX(int backtick) // FUNCTION: SHH 0x105bf6b0 // STUB: SHH360 0x825a2de0
 {
 
 
@@ -932,7 +932,7 @@ float scripting::TScriptCharacter::grCtrl_CameraX(int backtick) // FUNCTION: SHH
 }
 
 
-float scripting::TScriptCharacter::grCtrl_CameraZ(int backtick) // FUNCTION: SHH 0x105bf710
+float scripting::TScriptCharacter::grCtrl_CameraZ(int backtick) // FUNCTION: SHH 0x105bf710 // STUB: SHH360 0x825a2e50
 {
 
 
@@ -973,7 +973,7 @@ float scripting::TScriptCharacter::grCtrl_CameraZ(int backtick) // FUNCTION: SHH
 
 
 
-float scripting::TScriptCharacter::grCtrl_Speed(int backtick) // FUNCTION: SHH 0x105bf770
+float scripting::TScriptCharacter::grCtrl_Speed(int backtick) // FUNCTION: SHH 0x105bf770 // STUB: SHH360 0x825a3ff0
 {
 
 
@@ -992,7 +992,7 @@ float scripting::TScriptCharacter::grCtrl_Speed(int backtick) // FUNCTION: SHH 0
 
 }
 
-float scripting::TScriptCharacter::grCtrl_CameraSpeed(int backtick) // FUNCTION: SHH 0x105bf930
+float scripting::TScriptCharacter::grCtrl_CameraSpeed(int backtick) // FUNCTION: SHH 0x105bf930 // STUB: SHH360 0x825a2ec0
 {
 
 	float rLength = 0.0f;
@@ -1013,7 +1013,7 @@ float scripting::TScriptCharacter::grCtrl_CameraSpeed(int backtick) // FUNCTION:
 
 }
 
-void scripting::TScriptCharacter::PlayRumble(const char* name, float time, float fadeUpTime, float fadeDownTime, bool bLoop, float range) // FUNCTION: SHH 0x105bfb50
+void scripting::TScriptCharacter::PlayRumble(const char* name, float time, float fadeUpTime, float fadeDownTime, bool bLoop, float range) // FUNCTION: SHH 0x105bfb50 // STUB: SHH360 0x825a3008
 {
 
 
@@ -1025,7 +1025,7 @@ void scripting::TScriptCharacter::PlayRumble(const char* name, float time, float
 		static_cast<IRumbleRecorder*>(IRumbleRecorder::GetSingleton())->PlayRumble(pPlayer->inputId, name, time, fadeUpTime, fadeDownTime, bLoop, m_owner->GetID(), range);
 }
 
-void scripting::TScriptCharacter::StopRumble(const char* name) // FUNCTION: SHH 0x105bfbe0
+void scripting::TScriptCharacter::StopRumble(const char* name) // FUNCTION: SHH 0x105bfbe0 // STUB: SHH360 0x825a30b8
 {
 
 
@@ -1036,7 +1036,7 @@ void scripting::TScriptCharacter::StopRumble(const char* name) // FUNCTION: SHH 
 	static_cast<IRumbleRecorder*>(IRumbleRecorder::GetSingleton())->StopRumble(pPlayer->inputId, name);
 }
 
-void scripting::TScriptCharacter::RumbleConstant(float rMagnitude, unsigned int ulDuration, float rAttackLevel, unsigned int ulAttackTime, float rFadeLevel, unsigned int ulFadeTime) // FUNCTION: SHH 0x105bfc30
+void scripting::TScriptCharacter::RumbleConstant(float rMagnitude, unsigned int ulDuration, float rAttackLevel, unsigned int ulAttackTime, float rFadeLevel, unsigned int ulFadeTime) // FUNCTION: SHH 0x105bfc30 // STUB: SHH360 0x825a4120
 {
 	// Create a constant force effect.
 
@@ -1054,7 +1054,7 @@ void scripting::TScriptCharacter::RumbleConstant(float rMagnitude, unsigned int 
 	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->PlayRumble(m_owner->inputId, lpConstant);
 }
 
-void scripting::TScriptCharacter::RumbleRamp(float rStart, float rEnd, unsigned int ulDuration, unsigned int ulSamplePeriod) // FUNCTION: SHH 0x105bfd50
+void scripting::TScriptCharacter::RumbleRamp(float rStart, float rEnd, unsigned int ulDuration, unsigned int ulSamplePeriod) // FUNCTION: SHH 0x105bfd50 // STUB: SHH360 0x825a41f0
 {
 	// Create a ramp force effect.
 
@@ -1070,7 +1070,7 @@ void scripting::TScriptCharacter::RumbleRamp(float rStart, float rEnd, unsigned 
 	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->PlayRumble(m_owner->inputId, lpRamp);
 }
 
-void scripting::TScriptCharacter::RumblePeriodic(unsigned int ulType, float rMagnitude, unsigned int ulDuration, unsigned int ulPeriod, float rAttackLevel, unsigned int ulAttackTime, float rFadeLevel, unsigned int ulFadeTime) // FUNCTION: SHH 0x105bfe90
+void scripting::TScriptCharacter::RumblePeriodic(unsigned int ulType, float rMagnitude, unsigned int ulDuration, unsigned int ulPeriod, float rAttackLevel, unsigned int ulAttackTime, float rFadeLevel, unsigned int ulFadeTime) // FUNCTION: SHH 0x105bfe90 // STUB: SHH360 0x825a4dd0
 {
 	TRumblePeriodic* lpPeriodic;
 
@@ -1112,7 +1112,7 @@ void scripting::TScriptCharacter::RumblePeriodic(unsigned int ulType, float rMag
 }
 
 
-void scripting::TScriptCharacter::SetRumbleDirect(float motor1, float motor2) // FUNCTION: SHH 0x105c0110
+void scripting::TScriptCharacter::SetRumbleDirect(float motor1, float motor2) // FUNCTION: SHH 0x105c0110 // STUB: SHH360 0x825a3150
 {
 	if (m_owner)
 	{
@@ -1120,13 +1120,13 @@ void scripting::TScriptCharacter::SetRumbleDirect(float motor1, float motor2) //
 	}
 }
 
-void scripting::TScriptCharacter::EatButtonInput(int buttonToEat) // FUNCTION: SHH 0x105c0150
+void scripting::TScriptCharacter::EatButtonInput(int buttonToEat) // FUNCTION: SHH 0x105c0150 // STUB: SHH360 0x825a31b0
 {
 	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(m_owner->QueryInputStreamId(), buttonToEat, true);
 }
 
 
-float scripting::TScriptCharacter::SmoothInput(float input, float desiredInput, float& velocity, float smoothing, float maxSpeed) // FUNCTION: SHH 0x105c0190
+float scripting::TScriptCharacter::SmoothInput(float input, float desiredInput, float& velocity, float smoothing, float maxSpeed) // FUNCTION: SHH 0x105c0190 // STUB: SHH360 0x825a3210
 {
 	float omega = 2.0f / smoothing;
 	float elapsed = ScriptTimer::GetElapsed();
@@ -1144,12 +1144,12 @@ float scripting::TScriptCharacter::SmoothInput(float input, float desiredInput, 
 	return desiredInput + (change + temp) * exponent;
 }
 
-bool scripting::TScriptCharacter::IsExecutingGoto() // FUNCTION: SHH 0x105c0340
+bool scripting::TScriptCharacter::IsExecutingGoto() // FUNCTION: SHH 0x105c0340 // FUNCTION: SHH360 0x825a32a8
 {
 	return m_owner->ExecutingGoto(0);
 }
 
-bool scripting::TScriptCharacter::IsCinePlaying() // FUNCTION: SHH 0x105c0360
+bool scripting::TScriptCharacter::IsCinePlaying() // FUNCTION: SHH 0x105c0360 // FUNCTION: SHH360 0x825a32b8
 {
 	return m_owner->Cine_IsPlaying();
 }
@@ -1161,8 +1161,8 @@ bool scripting::TScriptCharacter::Command_MouseMovingRight() // FUNCTION: SHH 0x
 {
 	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IsMouseMovingRight();
 }
-// FUNCTION: SHH 0x105c1270 ??0TRumbleSquare@@QAE@XZ // Retail body remains to be reconstructed.
-// FUNCTION: SHH 0x105c12f0 ??0TRumbleTriangle@@QAE@XZ // Retail body remains to be reconstructed.
-// FUNCTION: SHH 0x105c1370 ??0TRumbleSawToothUp@@QAE@XZ // Retail body remains to be reconstructed.
-// FUNCTION: SHH 0x105c13f0 ??0TRumbleSawToothDown@@QAE@XZ // Retail body remains to be reconstructed.
-// FUNCTION: SHH 0x105c1470 ??0TRumbleSine@@QAE@XZ // Retail body remains to be reconstructed.
+// FUNCTION: SHH 0x105c1270 ??0TRumbleSquare@@QAE@XZ // Retail body remains to be reconstructed. // STUB: SHH360 0x825a42c0
+// FUNCTION: SHH 0x105c12f0 ??0TRumbleTriangle@@QAE@XZ // Retail body remains to be reconstructed. // STUB: SHH360 0x825a4318
+// FUNCTION: SHH 0x105c1370 ??0TRumbleSawToothUp@@QAE@XZ // Retail body remains to be reconstructed. // STUB: SHH360 0x825a4370
+// FUNCTION: SHH 0x105c13f0 ??0TRumbleSawToothDown@@QAE@XZ // Retail body remains to be reconstructed. // STUB: SHH360 0x825a43c8
+// FUNCTION: SHH 0x105c1470 ??0TRumbleSine@@QAE@XZ // Retail body remains to be reconstructed. // STUB: SHH360 0x825a4420

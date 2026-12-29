@@ -30,7 +30,7 @@ struct TGlow : public TLens_GlowElement
 
 
 
-inline TGlow::TGlow() // FUNCTION: SHH 0x1073aa00
+inline TGlow::TGlow() // FUNCTION: SHH 0x1073aa00 // FUNCTION: SHH360 0x826adce8
 	: m_fFadeDistance(0.0f), m_fPullDistance(0.0f), m_fFadeDistanceSq(0.0f), m_vPosition(0.0f, 0.0f, 0.0f)
 {
 }
@@ -50,7 +50,7 @@ struct ILensGlow : public IEntity
 
 
 
-	INSTANCE_DECLARE(ILensGlow, IEntity, true) // FUNCTION: SHH 0x1073aad0 // FUNCTION: SHH 0x1073ab00 // FUNCTION: SHH 0x1073ab90 // FUNCTION: SHH 0x1073abc0 // FUNCTION: SHH 0x1073abe0
+	INSTANCE_DECLARE(ILensGlow, IEntity, true) // FUNCTION: SHH 0x1073aad0 // FUNCTION: SHH 0x1073ab00 // FUNCTION: SHH 0x1073ab90 // FUNCTION: SHH 0x1073abc0 // FUNCTION: SHH 0x1073abe0 // FUNCTION: SHH360 0x826addd0 // FUNCTION: SHH360 0x826ade08 // FUNCTION: SHH360 0x826ade98 // FUNCTION: SHH360 0x826ad918 // FUNCTION: SHH360 0x826ad928
 private:
 	TFXParticleBasic* m_pParticleList;
 	TGlow m_aGlowData;
@@ -88,9 +88,9 @@ public:
 
 
 
-	virtual bool HasEndValues() { return m_bEndValues; } // FUNCTION: SHH 0x1073abf0
-	virtual float GetEndSize() { return m_fEndSize; } // FUNCTION: SHH 0x1073ac10
-	virtual float GetEndAlpha() { return m_fEndAlpha; } // FUNCTION: SHH 0x1073ac30
+	virtual bool HasEndValues() { return m_bEndValues; } // FUNCTION: SHH 0x1073abf0 // FUNCTION: SHH360 0x826ad930
+	virtual float GetEndSize() { return m_fEndSize; } // FUNCTION: SHH 0x1073ac10 // FUNCTION: SHH360 0x826ad938
+	virtual float GetEndAlpha() { return m_fEndAlpha; } // FUNCTION: SHH 0x1073ac30 // FUNCTION: SHH360 0x826ad940
 };
 
 #endif

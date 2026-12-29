@@ -33,12 +33,12 @@
 
 
 
-TAIGoalReactToWeaponDrawn::TAIGoalReactToWeaponDrawn() // FUNCTION: SHH 0x10689890
+TAIGoalReactToWeaponDrawn::TAIGoalReactToWeaponDrawn() // FUNCTION: SHH 0x10689890 // FUNCTION: SHH360 0x82634a40
 {
 
 }
 
-TAIGoalReactToWeaponDrawn::~TAIGoalReactToWeaponDrawn() // FUNCTION: SHH 0x106898b0
+TAIGoalReactToWeaponDrawn::~TAIGoalReactToWeaponDrawn() // FUNCTION: SHH 0x106898b0 // FUNCTION: SHH360 0x82634a80
 {
 
 }
@@ -51,7 +51,7 @@ TAIGoalReactToWeaponDrawn::~TAIGoalReactToWeaponDrawn() // FUNCTION: SHH 0x10689
 
 
 
-void TAIGoalReactToWeaponDrawn::CalculateGoalRelevance() // FUNCTION: SHH 0x106898d0
+void TAIGoalReactToWeaponDrawn::CalculateGoalRelevance() // FUNCTION: SHH 0x106898d0 // STUB: SHH360 0x82634a90
 {
 
 
@@ -97,12 +97,12 @@ void TAIGoalReactToWeaponDrawn::CalculateGoalRelevance() // FUNCTION: SHH 0x1068
 
 
 
-void TAIGoalReactToWeaponDrawn::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x10689a90
+void TAIGoalReactToWeaponDrawn::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x10689a90 // FUNCTION: SHH360 0x82634b88
 {
 	TAI* pAI = m_pAI;
 	worldState.SetWSProp(WSK_ReactedToWorldStateEvent, TAITools::GetAIObjectID(pAI), WST_WorldStateEvent, WSE_TargetWeaponDrawn);
 }
-void TAIGoalReactToWeaponDrawn::DeactivateGoal() // FUNCTION: SHH 0x10689ad0
+void TAIGoalReactToWeaponDrawn::DeactivateGoal() // FUNCTION: SHH 0x10689ad0 // FUNCTION: SHH360 0x82634bd0
 {
 
 
@@ -114,4 +114,4 @@ void TAIGoalReactToWeaponDrawn::DeactivateGoal() // FUNCTION: SHH 0x10689ad0
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10689c30 ??_GTAIGoalReactToWeaponDrawn@@UAEPAXI@Z
+// FUNCTION: SHH 0x10689c30 ??_GTAIGoalReactToWeaponDrawn@@UAEPAXI@Z // FUNCTION: SHH360 0x82634c48

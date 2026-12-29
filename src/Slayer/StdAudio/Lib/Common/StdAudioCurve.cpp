@@ -29,17 +29,17 @@ float (*sg_InterpFuncTable[])(float, float, float, float, float) =
 	StdAudioCurvePoint::__InterpFunction_Falloff
 };
 }
-StdAudioCurvePoint::StdAudioCurvePoint() : m_fX(0.0f), m_fY(0.0f), m_InterpType(InterpType_Linear) // FUNCTION: SHH 0x10c2fca0
+StdAudioCurvePoint::StdAudioCurvePoint() : m_fX(0.0f), m_fY(0.0f), m_InterpType(InterpType_Linear) // FUNCTION: SHH 0x10c2fca0 // FUNCTION: SHH360 0x82bb84e8
 {
 }
 
 
-StdAudioCurvePoint::StdAudioCurvePoint(float fX, float fY, InterpType interpType) : m_fX(fX), m_fY(fY), m_InterpType(interpType) // FUNCTION: SHH 0x10c2fcf0
+StdAudioCurvePoint::StdAudioCurvePoint(float fX, float fY, InterpType interpType) : m_fX(fX), m_fY(fY), m_InterpType(interpType) // FUNCTION: SHH 0x10c2fcf0 // FUNCTION: SHH360 0x82bb8510
 {
 }
 
 
-StdAudioCurvePoint::~StdAudioCurvePoint() // FUNCTION: SHH 0x10c2fd30
+StdAudioCurvePoint::~StdAudioCurvePoint() // FUNCTION: SHH 0x10c2fd30 // FUNCTION: SHH360 0x82bb8530
 {
 }
 
@@ -49,18 +49,18 @@ StdAudioCurvePoint::~StdAudioCurvePoint() // FUNCTION: SHH 0x10c2fd30
 
 
 
-bool StdAudioCurvePoint::operator==(const StdAudioCurvePoint& ref) const // FUNCTION: SHH 0x10c2fd50
+bool StdAudioCurvePoint::operator==(const StdAudioCurvePoint& ref) const // FUNCTION: SHH 0x10c2fd50 // FUNCTION: SHH360 0x82bb8540
 {
 	return m_fX == ref.m_fX && m_fY == ref.m_fY && m_InterpType == ref.m_InterpType;
 }
 
-bool StdAudioCurvePoint::operator!=(const StdAudioCurvePoint& ref) const // FUNCTION: SHH 0x10c2fdc0
+bool StdAudioCurvePoint::operator!=(const StdAudioCurvePoint& ref) const // FUNCTION: SHH 0x10c2fdc0 // FUNCTION: SHH360 0x82bb8580
 {
 	return !(m_fX == ref.m_fX && m_fY == ref.m_fY && m_InterpType == ref.m_InterpType);
 }
 
 
-void StdAudio::StdAudioCurvePoint::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c2fe30 // The existing XML_Attr dispatch expands differently from the retail stream helpers.
+void StdAudio::StdAudioCurvePoint::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c2fe30 // The existing XML_Attr dispatch expands differently from the retail stream helpers. // FUNCTION: SHH360 0x82bb98b0
 {
 	f.XML_Attr("X", m_fX);
 	f.XML_Attr("Y", m_fY);
@@ -68,7 +68,7 @@ void StdAudio::StdAudioCurvePoint::XML_Serialize(TXMLPropertyFormatter& f) // FU
 }
 
 
-float (*StdAudioCurvePoint::GetInterpFunction(InterpType interpType))(float, float, float, float, float) // FUNCTION: SHH 0x10c2fe80
+float (*StdAudioCurvePoint::GetInterpFunction(InterpType interpType))(float, float, float, float, float) // FUNCTION: SHH 0x10c2fe80 // FUNCTION: SHH360 0x82bb85c0
 {
 	if (interpType < 0 || interpType >= InterpType_Count)
 		interpType = InterpType_Linear;
@@ -77,7 +77,7 @@ float (*StdAudioCurvePoint::GetInterpFunction(InterpType interpType))(float, flo
 
 
 
-const char* StdAudioCurvePoint::GetInterpName(InterpType interpType) // FUNCTION: SHH 0x10c2feb0
+const char* StdAudioCurvePoint::GetInterpName(InterpType interpType) // FUNCTION: SHH 0x10c2feb0 // FUNCTION: SHH360 0x82bb85e8
 {
 	if (interpType < 0 || interpType >= InterpType_Count)
 		interpType = InterpType_Linear;
@@ -90,31 +90,31 @@ const char* StdAudioCurvePoint::GetInterpName(InterpType interpType) // FUNCTION
 
 
 
-StdAudioCurve::StdAudioCurve() // FUNCTION: SHH 0x10c2fee0
+StdAudioCurve::StdAudioCurve() // FUNCTION: SHH 0x10c2fee0 // STUB: SHH360 0x82bb8b40
 {
 	m_Type = SA_ITEM_CURVE;
 	m_Size = sizeof(StdAudioCurve);
 }
 
-StdAudioCurve::StdAudioCurve(StdAudioArray<StdAudioCurvePoint>& points) // FUNCTION: SHH 0x10c2ff40
+StdAudioCurve::StdAudioCurve(StdAudioArray<StdAudioCurvePoint>& points) // FUNCTION: SHH 0x10c2ff40 // STUB: SHH360 0x82bb8bb0
 {
 	m_Type = SA_ITEM_CURVE;
 	m_Size = sizeof(StdAudioCurve);
 	// NOTE: Retail initializes an empty curve in this overload.
 }
-StdAudioCurve::StdAudioCurve(StdAudioCurvePoint* pPoints, unsigned int nNumPoints) // FUNCTION: SHH 0x10c2ffa0
+StdAudioCurve::StdAudioCurve(StdAudioCurvePoint* pPoints, unsigned int nNumPoints) // FUNCTION: SHH 0x10c2ffa0 // STUB: SHH360 0x82bb8f38
 {
 	m_Type = SA_ITEM_CURVE;
 	m_Size = sizeof(StdAudioCurve);
 	SetPoints(pPoints, nNumPoints);
 }
-StdAudioCurve::~StdAudioCurve() // FUNCTION: SHH 0x10c30040
+StdAudioCurve::~StdAudioCurve() // FUNCTION: SHH 0x10c30040 // STUB: SHH360 0x82bb8c10
 {
 	m_Points.Clear();
 }
 
 
-void StdAudioCurve::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c300b0
+void StdAudioCurve::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c300b0 // STUB: SHH360 0x82bb99c8
 {
 	StdAudioItem::XML_Serialize(f);
 	TArray<StdAudioCurvePoint> points;
@@ -124,7 +124,7 @@ void StdAudioCurve::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1
 }
 
 
-void StdAudioCurve::SerializeProperties(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c30150
+void StdAudioCurve::SerializeProperties(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c30150 // STUB: SHH360 0x82bb9a70
 {
 	TArray<StdAudioCurvePoint> points;
 	m_Points.ToTArray(points);
@@ -140,7 +140,7 @@ void StdAudioCurve::SerializeProperties(TXMLPropertyFormatter& f) // FUNCTION: S
 
 
 
-long StdAudioCurve::SetProperties(const char* pProperties) // FUNCTION: SHH 0x10c301e0
+long StdAudioCurve::SetProperties(const char* pProperties) // FUNCTION: SHH 0x10c301e0 // STUB: SHH360 0x82bb8610
 {
 	long nSize = 0;
 	long nNumPoints = *reinterpret_cast<const long*>(pProperties);
@@ -167,7 +167,7 @@ static inline void SwapCurveWord(char* bytes)
 	bytes[1] = bytes[2];
 	bytes[2] = byte;
 }
-long StdAudioCurve::GetProperties(char* pProperties, bool bSwapEndian) const // FUNCTION: SHH 0x10c30290
+long StdAudioCurve::GetProperties(char* pProperties, bool bSwapEndian) const // FUNCTION: SHH 0x10c30290 // STUB: SHH360 0x82bb8698
 {
 	long nSize = 0;
 	long nNumPoints = m_Points.Length();
@@ -200,23 +200,23 @@ long StdAudioCurve::GetProperties(char* pProperties, bool bSwapEndian) const // 
 
 
 
-void StdAudioCurve::SetPoints(const StdAudioArray<StdAudioCurvePoint>& points) // FUNCTION: SHH 0x10c30460
+void StdAudioCurve::SetPoints(const StdAudioArray<StdAudioCurvePoint>& points) // FUNCTION: SHH 0x10c30460 // STUB: SHH360 0x82bb87b8
 {
 	m_Points = points;
 }
-void StdAudioCurve::SetPoints(const StdAudioCurvePoint* pPoints, unsigned int nNumPoints) // FUNCTION: SHH 0x10c30490
+void StdAudioCurve::SetPoints(const StdAudioCurvePoint* pPoints, unsigned int nNumPoints) // FUNCTION: SHH 0x10c30490 // STUB: SHH360 0x82bb8c68
 {
 	m_Points.Reserve(nNumPoints);
 	for (unsigned int nPoint = 0; nPoint < nNumPoints; ++nPoint, ++pPoints)
 		m_Points.Add(*pPoints);
 }
-int StdAudioCurve::AddPoint(float fX, float fY, StdAudioCurvePoint::InterpType interpType) // FUNCTION: SHH 0x10c30520
+int StdAudioCurve::AddPoint(float fX, float fY, StdAudioCurvePoint::InterpType interpType) // FUNCTION: SHH 0x10c30520 // STUB: SHH360 0x82bb8ce0
 {
 	int nIndex = GetPosition(fX);
 	m_Points.Insert(m_Points.Begin() + nIndex + 1, StdAudioCurvePoint(fX, fY, interpType));
 	return nIndex;
 }
-SA_ERROR StdAudioCurve::SetPoint(int nIndex, float fX, float fY, StdAudioCurvePoint::InterpType interpType) // FUNCTION: SHH 0x10c305d0
+SA_ERROR StdAudioCurve::SetPoint(int nIndex, float fX, float fY, StdAudioCurvePoint::InterpType interpType) // FUNCTION: SHH 0x10c305d0 // STUB: SHH360 0x82bb87d8
 {
 	if (nIndex < 0 || nIndex >= m_Points.Length())
 		return SA_ERROR_OUT_OF_RANGE;
@@ -226,7 +226,7 @@ SA_ERROR StdAudioCurve::SetPoint(int nIndex, float fX, float fY, StdAudioCurvePo
 	pt.m_InterpType = interpType;
 	return SA_ERROR_OK;
 }
-float StdAudioCurve::GetValue(float fX) const // FUNCTION: SHH 0x10c30640
+float StdAudioCurve::GetValue(float fX) const // FUNCTION: SHH 0x10c30640 // STUB: SHH360 0x82bb8d68
 {
 	int nNumPoints = m_Points.Length();
 	if (nNumPoints > MAX_CURVE_POINTS)
@@ -258,7 +258,7 @@ float StdAudioCurve::GetValue(float fX) const // FUNCTION: SHH 0x10c30640
 
 
 
-int StdAudioCurve::GetPosition(float fX) const // FUNCTION: SHH 0x10c307a0
+int StdAudioCurve::GetPosition(float fX) const // FUNCTION: SHH 0x10c307a0 // STUB: SHH360 0x82bb8860
 {
 	int nNumPoints = m_Points.Length();
 	for (int nPoint = nNumPoints - 1; nPoint >= 0; --nPoint)
@@ -275,7 +275,7 @@ int StdAudioCurve::GetPosition(float fX) const // FUNCTION: SHH 0x10c307a0
 
 
 
-float StdAudioCurvePoint::__InterpFunction_Linear(float fX1, float fY1, float fX2, float fY2, float fX) // FUNCTION: SHH 0x10c30810
+float StdAudioCurvePoint::__InterpFunction_Linear(float fX1, float fY1, float fX2, float fY2, float fX) // FUNCTION: SHH 0x10c30810 // FUNCTION: SHH360 0x82bb88e0
 {
 	if (fX1 == fX2)
 		return fY1;
@@ -292,7 +292,7 @@ float StdAudioCurvePoint::__InterpFunction_Linear(float fX1, float fY1, float fX
 
 
 
-float StdAudioCurvePoint::__InterpFunction_Shelf(float fX1, float fY1, float fX2, float fY2, float fX) // FUNCTION: SHH 0x10c308a0
+float StdAudioCurvePoint::__InterpFunction_Shelf(float fX1, float fY1, float fX2, float fY2, float fX) // FUNCTION: SHH 0x10c308a0 // FUNCTION: SHH360 0x82bb8910
 {
 	return fY1;
 }
@@ -300,7 +300,7 @@ float StdAudioCurvePoint::__InterpFunction_Shelf(float fX1, float fY1, float fX2
 
 
 
-float StdAudioCurvePoint::__InterpFunction_Edge(float fX1, float fY1, float fX2, float fY2, float fX) // FUNCTION: SHH 0x10c308b0
+float StdAudioCurvePoint::__InterpFunction_Edge(float fX1, float fY1, float fX2, float fY2, float fX) // FUNCTION: SHH 0x10c308b0 // FUNCTION: SHH360 0x82bb8918
 {
 	return fY2;
 }
@@ -308,7 +308,7 @@ float StdAudioCurvePoint::__InterpFunction_Edge(float fX1, float fY1, float fX2,
 
 
 
-float StdAudioCurvePoint::__InterpFunction_EqualPower(float fX1, float fY1, float fX2, float fY2, float fX) // FUNCTION: SHH 0x10c308c0
+float StdAudioCurvePoint::__InterpFunction_EqualPower(float fX1, float fY1, float fX2, float fY2, float fX) // FUNCTION: SHH 0x10c308c0 // STUB: SHH360 0x82bb8920
 {
 	if (fX1 == fX2)
 		return fY1;
@@ -330,7 +330,7 @@ float StdAudioCurvePoint::__InterpFunction_EqualPower(float fX1, float fY1, floa
 
 
 
-float StdAudioCurvePoint::__InterpFunction_Falloff(float fX1, float fY1, float fX2, float fY2, float fX) // FUNCTION: SHH 0x10c309b0
+float StdAudioCurvePoint::__InterpFunction_Falloff(float fX1, float fY1, float fX2, float fY2, float fX) // FUNCTION: SHH 0x10c309b0 // STUB: SHH360 0x82bb89d0
 {
 	if (fX1 == fX2)
 		return fY1;
@@ -363,33 +363,33 @@ float StdAudioCurvePoint::__InterpFunction_Falloff(float fX1, float fY1, float f
 
 
 
-// FUNCTION: SHH 0x10c31030 ??_EStdAudioCurve@StdAudio@@UAEPAXI@Z
+// FUNCTION: SHH 0x10c31030 ??_EStdAudioCurve@StdAudio@@UAEPAXI@Z // STUB: SHH360 0x82bb8ed8
 // Verify the compiler-generated deleting destructor with the curve vtable.
 
-// FUNCTION: SHH 0x10c31070 ??1?$StdAudioArray@UStdAudioCurvePoint@StdAudio@@@StdAudio@@QAE@XZ
+// FUNCTION: SHH 0x10c31070 ??1?$StdAudioArray@UStdAudioCurvePoint@StdAudio@@@StdAudio@@QAE@XZ // FUNCTION: SHH360 0x82bb8ab0
 // Needs the emitted array destructor used in serialization.
 
-// FUNCTION: SHH 0x10c31090 ??0?$TArray@UStdAudioCurvePoint@StdAudio@@@@QAE@XZ
+// FUNCTION: SHH 0x10c31090 ??0?$TArray@UStdAudioCurvePoint@StdAudio@@@@QAE@XZ // FUNCTION: SHH360 0x82bb8ab8
 // Needs the array or XML instance emitted by curve serialization.
-// FUNCTION: SHH 0x10c31110 ??1?$TArray@UStdAudioCurvePoint@StdAudio@@@@UAE@XZ
+// FUNCTION: SHH 0x10c31110 ??1?$TArray@UStdAudioCurvePoint@StdAudio@@@@UAE@XZ // FUNCTION: SHH360 0x82bb8fa0
 // Needs the array or XML instance emitted by curve serialization.
-// FUNCTION: SHH 0x10c31240 ?OnHeapSwitch@?$TArray@UStdAudioCurvePoint@StdAudio@@@@UAEXXZ
+// FUNCTION: SHH 0x10c31240 ?OnHeapSwitch@?$TArray@UStdAudioCurvePoint@StdAudio@@@@UAEXXZ // FUNCTION: SHH360 0x82bb8b10
 // Needs the array or XML instance emitted by curve serialization.
-// FUNCTION: SHH 0x10c31280 ?OnHeapReset@?$TArray@UStdAudioCurvePoint@StdAudio@@@@UAEXXZ
+// FUNCTION: SHH 0x10c31280 ?OnHeapReset@?$TArray@UStdAudioCurvePoint@StdAudio@@@@UAEXXZ // FUNCTION: SHH360 0x82bb9040
 // Needs the array or XML instance emitted by curve serialization.
-// FUNCTION: SHH 0x10c31380 ??$XML_ElementList@UStdAudioCurvePoint@StdAudio@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UStdAudioCurvePoint@StdAudio@@@@H@Z
+// FUNCTION: SHH 0x10c31380 ??$XML_ElementList@UStdAudioCurvePoint@StdAudio@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UStdAudioCurvePoint@StdAudio@@@@H@Z // STUB: SHH360 0x82bb9928
 // Needs the array or XML instance emitted by curve serialization.
-// FUNCTION: SHH 0x10c314f0 ??_G?$TArray@UStdAudioCurvePoint@StdAudio@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10c314f0 ??_G?$TArray@UStdAudioCurvePoint@StdAudio@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82bb90d0
 // Needs the array or XML instance emitted by curve serialization.
-// FUNCTION: SHH 0x10c31530 ??$XML_ElementList@UStdAudioCurvePoint@StdAudio@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UStdAudioCurvePoint@StdAudio@@@@H@Z
+// FUNCTION: SHH 0x10c31530 ??$XML_ElementList@UStdAudioCurvePoint@StdAudio@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UStdAudioCurvePoint@StdAudio@@@@H@Z // FUNCTION: SHH360 0x82bb9740
 // Needs the array or XML instance emitted by curve serialization.
-// FUNCTION: SHH 0x10c316d0 ??$XML_ElementList@UStdAudioCurvePoint@StdAudio@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UStdAudioCurvePoint@StdAudio@@@@H@Z
+// FUNCTION: SHH 0x10c316d0 ??$XML_ElementList@UStdAudioCurvePoint@StdAudio@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UStdAudioCurvePoint@StdAudio@@@@H@Z // FUNCTION: SHH360 0x82bb95d0
 // Needs the array or XML instance emitted by curve serialization.
-// FUNCTION: SHH 0x10c317f0 ??$XML_ElementList@UStdAudioCurvePoint@StdAudio@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UStdAudioCurvePoint@StdAudio@@@@H@Z
+// FUNCTION: SHH 0x10c317f0 ??$XML_ElementList@UStdAudioCurvePoint@StdAudio@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UStdAudioCurvePoint@StdAudio@@@@H@Z // STUB: SHH360 0x82bb9208
 // Needs the array or XML instance emitted by curve serialization.
-// FUNCTION: SHH 0x10c319c0 ??$XML_ElementList@UStdAudioCurvePoint@StdAudio@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UStdAudioCurvePoint@StdAudio@@@@H@Z
+// FUNCTION: SHH 0x10c319c0 ??$XML_ElementList@UStdAudioCurvePoint@StdAudio@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UStdAudioCurvePoint@StdAudio@@@@H@Z // FUNCTION: SHH360 0x82bb9120
 // Needs the array or XML instance emitted by curve serialization.
-// FUNCTION: SHH 0x10c31a50 ?SetLength@?$TArray@UStdAudioCurvePoint@StdAudio@@@@QAEXHABUStdAudioCurvePoint@StdAudio@@@Z
+// FUNCTION: SHH 0x10c31a50 ?SetLength@?$TArray@UStdAudioCurvePoint@StdAudio@@@@QAEXHABUStdAudioCurvePoint@StdAudio@@@Z // FUNCTION: SHH360 0x82bb93f8
 // Needs the array or XML instance emitted by curve serialization.
 
 template TArray<StdAudioCurvePoint>::TArray();

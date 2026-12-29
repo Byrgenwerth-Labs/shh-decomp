@@ -17,9 +17,9 @@ const TMatrix4* IInstance::sm_pPlayerTransform = 0;
 
 static const char* g_szDefaultTemplateName = "[None]";
 
-INSTANCE_IMPLEMENT_ROOT(IInstance) // FUNCTION: SHH 0x10334840 // FUNCTION: SHH 0x10334850 // FUNCTION: SHH 0x10334860 // FUNCTION: SHH 0x10334870 // FUNCTION: SHH 0x10334880
+INSTANCE_IMPLEMENT_ROOT(IInstance) // FUNCTION: SHH 0x10334840 // FUNCTION: SHH 0x10334850 // FUNCTION: SHH 0x10334860 // FUNCTION: SHH 0x10334870 // FUNCTION: SHH 0x10334880 // STUB: SHH360 0x823fb010 // STUB: SHH360 0x823fb020 // STUB: SHH360 0x823fb030 // STUB: SHH360 0x823fb038 // STUB: SHH360 0x823fb048
 
-IInstance::IInstance() // FUNCTION: SHH 0x103348c0
+IInstance::IInstance() // FUNCTION: SHH 0x103348c0 // STUB: SHH360 0x823fbee8
 {
 	id = -1;
 	managerFlags = 0;
@@ -27,43 +27,43 @@ IInstance::IInstance() // FUNCTION: SHH 0x103348c0
 	unk24 = 0;
 }
 
-IInstance::~IInstance() // FUNCTION: SHH 0x103349b0
+IInstance::~IInstance() // FUNCTION: SHH 0x103349b0 // STUB: SHH360 0x823fb9a0
 {
 }
 
-void IInstance::SetManagerFlags(unsigned int newManagerFlags) // FUNCTION: SHH 0x10334a30
+void IInstance::SetManagerFlags(unsigned int newManagerFlags) // FUNCTION: SHH 0x10334a30 // STUB: SHH360 0x823fb0f0
 {
 	managerFlags = newManagerFlags;
 }
 
-void* IInstance::Prop_GetPropertyDataPtr() // FUNCTION: SHH 0x10334a50
+void* IInstance::Prop_GetPropertyDataPtr() // FUNCTION: SHH 0x10334a50 // STUB: SHH360 0x823fb0f8
 {
 	return this;
 }
 
-void* IInstance::Prop_GetPropertyDataPtrDefault() // FUNCTION: SHH 0x10334a60
+void* IInstance::Prop_GetPropertyDataPtrDefault() // FUNCTION: SHH 0x10334a60 // STUB: SHH360 0x823fb100
 {
 	return GetScriptDef()->GetDefaultInstance();
 }
 
-TArray<TProperty *>& IInstance::Prop_GetPropertyArray() // FUNCTION: SHH 0x10334a90
+TArray<TProperty *>& IInstance::Prop_GetPropertyArray() // FUNCTION: SHH 0x10334a90 // STUB: SHH360 0x823fb140
 {
 	return GetScriptDef()->GetPropertyArray();
 }
 
-TProperty* IInstance::Prop_FindProperty(const char* pszDesc) // FUNCTION: SHH 0x10334ac0
+TProperty* IInstance::Prop_FindProperty(const char* pszDesc) // FUNCTION: SHH 0x10334ac0 // STUB: SHH360 0x823fb180
 {
 	return GetScriptDef()->FindProperty(pszDesc, false);
 }
 
-int IInstance::NewID() // FUNCTION: SHH 0x10334b00
+int IInstance::NewID() // FUNCTION: SHH 0x10334b00 // STUB: SHH360 0x823fb1d0
 {
 	SetID(sm_nLastID + 1);
 	ResetNameToDefault();
 	return id;
 }
 
-void IInstance::SetID(int nID) // FUNCTION: SHH 0x10334b40
+void IInstance::SetID(int nID) // FUNCTION: SHH 0x10334b40 // STUB: SHH360 0x823fb230
 {
 	id = nID;
 	if (sm_nLastID < id)
@@ -72,21 +72,21 @@ void IInstance::SetID(int nID) // FUNCTION: SHH 0x10334b40
 	}
 }
 
-void IInstance::ResetNameToDefault() // FUNCTION: SHH 0x10334b70
+void IInstance::ResetNameToDefault() // FUNCTION: SHH 0x10334b70 // STUB: SHH360 0x823fb250
 {
 	m_instanceName = GetDefaultName();
 }
 
-TIDString IInstance::GetDefaultName() // FUNCTION: SHH 0x10334be0
+TIDString IInstance::GetDefaultName() // FUNCTION: SHH 0x10334be0 // STUB: SHH360 0x823fb2a8
 {
 	return GetScriptDef()->BuildDefaultName(id);
 }
 
-void IInstance::OnNew() // FUNCTION: SHH 0x10334c30
+void IInstance::OnNew() // FUNCTION: SHH 0x10334c30 // STUB: SHH360 0x823fb310
 {
 }
 
-bool IInstance::IsDefaultTemplateProperty(const TProperty* prop) // FUNCTION: SHH 0x10335500
+bool IInstance::IsDefaultTemplateProperty(const TProperty* prop) // FUNCTION: SHH 0x10335500 // STUB: SHH360 0x823fc0c8
 {
 	const InstanceTemplates::TXMLPropertyTemplate* pTemplate = FindPropertyTemplate(m_templateName);
 	if (pTemplate)
@@ -114,7 +114,7 @@ bool IInstance::IsDefaultTemplateProperty(const TProperty* prop) // FUNCTION: SH
 
 
 
-void IInstance::Prop_Serialize() // FUNCTION: SHH 0x10334c40 // MATCH-PENDING: R17, XML_Deserialize uses !StrICmp and nested tests. X360 separates the tests but does not establish the comparison spelling.
+void IInstance::Prop_Serialize() // FUNCTION: SHH 0x10334c40 // MATCH-PENDING: R17, XML_Deserialize uses !StrICmp and nested tests. X360 separates the tests but does not establish the comparison spelling. // STUB: SHH360 0x823fd9e0
 {
 	GetClassScriptDef()->Prop_AddInt("ID", id, 0x18, -1, 2000000000);
 	GetClassScriptDef()->Prop_AddIDStr("Name", m_instanceName, 8);
@@ -177,7 +177,7 @@ void IInstance::Prop_Serialize() // FUNCTION: SHH 0x10334c40 // MATCH-PENDING: R
 
 
 
-void IInstance::AssignTemplateProperties() // FUNCTION: SHH 0x10335230
+void IInstance::AssignTemplateProperties() // FUNCTION: SHH 0x10335230 // STUB: SHH360 0x823fc658
 {
 	static TIDString none_id = TIDStringLiteral(g_szDefaultTemplateName);
 	if (m_templateName == none_id)
@@ -194,7 +194,7 @@ void IInstance::AssignTemplateProperties() // FUNCTION: SHH 0x10335230
 	}
 }
 
-const InstanceTemplates::TXMLPropertyTemplate* IInstance::FindPropertyTemplate(const TIDString& name) // FUNCTION: SHH 0x103353c0
+const InstanceTemplates::TXMLPropertyTemplate* IInstance::FindPropertyTemplate(const TIDString& name) // FUNCTION: SHH 0x103353c0 // STUB: SHH360 0x823fbfe8
 {
 	static TIDString none_id = TIDStringLiteral(g_szDefaultTemplateName);
 	if (name == none_id)
@@ -215,7 +215,7 @@ const InstanceTemplates::TXMLPropertyTemplate* IInstance::FindPropertyTemplate(c
 
 
 
-void IInstance::Serialize(TArchive& aArchive) { // FUNCTION: SHH 0x10335550
+void IInstance::Serialize(TArchive& aArchive) { // FUNCTION: SHH 0x10335550 // STUB: SHH360 0x823fb318
 	CRASH_TRACE();
 
 	TPropertyHandler::Serialize(aArchive);
@@ -223,7 +223,7 @@ void IInstance::Serialize(TArchive& aArchive) { // FUNCTION: SHH 0x10335550
 }
 
 
-void IInstance::SerializeProperties(TArchive& aArchive) { // FUNCTION: SHH 0x103355e0
+void IInstance::SerializeProperties(TArchive& aArchive) { // FUNCTION: SHH 0x103355e0 // STUB: SHH360 0x823fc790
 	CRASH_TRACE();
 
 	TPropertyHandler::SerializeProperties(aArchive);
@@ -238,15 +238,15 @@ void IInstance::SerializeProperties(TArchive& aArchive) { // FUNCTION: SHH 0x103
 }
 
 
-void IInstance::SerializeClass(TArchive& aArchive) // FUNCTION: SHH 0x103356d0
+void IInstance::SerializeClass(TArchive& aArchive) // FUNCTION: SHH 0x103356d0 // STUB: SHH360 0x823fb390
 {
 }
 
-void IInstance::SerializeHierarchy(TArchive& aArchive) // FUNCTION: SHH 0x103356e0
+void IInstance::SerializeHierarchy(TArchive& aArchive) // FUNCTION: SHH 0x103356e0 // STUB: SHH360 0x823fb398
 {
 }
 
-IInstance* IInstance::Duplicate() // FUNCTION: SHH 0x103356f0
+IInstance* IInstance::Duplicate() // FUNCTION: SHH 0x103356f0 // STUB: SHH360 0x823fb3a0
 {
 	IInstance* pDuplicate = 0;
 
@@ -267,7 +267,7 @@ IInstance* IInstance::Duplicate() // FUNCTION: SHH 0x103356f0
 	return pDuplicate;
 }
 
-void IInstance::UpdateIDLinks(TIDLinkHash& aIDLinkHash, unsigned int nUpdateTypes) // FUNCTION: SHH 0x10335870
+void IInstance::UpdateIDLinks(TIDLinkHash& aIDLinkHash, unsigned int nUpdateTypes) // FUNCTION: SHH 0x10335870 // STUB: SHH360 0x823fc128
 {
 	if (nUpdateTypes & 0x10000000)
 	{
@@ -282,11 +282,11 @@ void IInstance::UpdateIDLinks(TIDLinkHash& aIDLinkHash, unsigned int nUpdateType
 	}
 }
 
-void IInstance::FixupInstancePtrs() // FUNCTION: SHH 0x10335920
+void IInstance::FixupInstancePtrs() // FUNCTION: SHH 0x10335920 // STUB: SHH360 0x823fb4c0
 {
 }
 
-bool IInstance::IsInstanceRef(IInstance* pInstance, unsigned int nUpdateTypes) // FUNCTION: SHH 0x10335930
+bool IInstance::IsInstanceRef(IInstance* pInstance, unsigned int nUpdateTypes) // FUNCTION: SHH 0x10335930 // STUB: SHH360 0x823fc1e0
 {
 	bool bFound = false;
 	if (nUpdateTypes & 0x10000000)
@@ -307,7 +307,7 @@ bool IInstance::IsInstanceRef(IInstance* pInstance, unsigned int nUpdateTypes) /
 	return bFound;
 }
 
-void IInstance::UpdateInstanceRef(IInstance* pInstanceOld, IInstance* pInstanceNew, unsigned int nUpdateTypes) // FUNCTION: SHH 0x103359f0
+void IInstance::UpdateInstanceRef(IInstance* pInstanceOld, IInstance* pInstanceNew, unsigned int nUpdateTypes) // FUNCTION: SHH 0x103359f0 // STUB: SHH360 0x823fc2b8
 {
 	if (nUpdateTypes & 0x10000000)
 	{
@@ -322,7 +322,7 @@ void IInstance::UpdateInstanceRef(IInstance* pInstanceOld, IInstance* pInstanceN
 	}
 }
 
-void IInstance::AccumulateInstanceRef(TArray<IInstance *>& aInstanceArray, unsigned int nUpdateTypes) // FUNCTION: SHH 0x10335aa0
+void IInstance::AccumulateInstanceRef(TArray<IInstance *>& aInstanceArray, unsigned int nUpdateTypes) // FUNCTION: SHH 0x10335aa0 // STUB: SHH360 0x823fc378
 {
 	if (nUpdateTypes & 0x10000000)
 	{
@@ -337,7 +337,7 @@ void IInstance::AccumulateInstanceRef(TArray<IInstance *>& aInstanceArray, unsig
 	}
 }
 
-bool operator<(const IInstance& lhs, const IInstance& rhs) // FUNCTION: SHH 0x10335b50
+bool operator<(const IInstance& lhs, const IInstance& rhs) // FUNCTION: SHH 0x10335b50 // STUB: SHH360 0x823fb4c8
 {
 	return lhs.id < rhs.id;
 }
@@ -426,7 +426,7 @@ void IInstance::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTI
 
 
 
-TArchive& operator<<(TArchive& aArchive, IInstance*& pInstance) // FUNCTION: SHH 0x10335b70
+TArchive& operator<<(TArchive& aArchive, IInstance*& pInstance) // FUNCTION: SHH 0x10335b70 // STUB: SHH360 0x823fba90
 {	CRASH_TRACE();
 	TString strName;
 	TString strOrig;
@@ -534,33 +534,33 @@ TArchive& operator<<(TArchive& aArchive, IInstance*& pInstance) // FUNCTION: SHH
 	return aArchive;
 }
 
-// FUNCTION: SHH 0x10336770 ?GetTypeInfo@TDataInterface@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x103367a0 ?GetParentTypeInfo@TDataInterface@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x103367d0 ?GetTypeName@TDataInterface@@UAEPBDXZ
-// FUNCTION: SHH 0x103367f0 ?GetTypeInfo@TPropertyHandler@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10336820 ?GetParentTypeInfo@TPropertyHandler@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10336850 ?GetTypeName@TPropertyHandler@@UAEPBDXZ
-// FUNCTION: SHH 0x10336870 ?IsDefaultTemplateProperty@TPropertyHandler@@UAE_NPBUTProperty@@@Z
-// FUNCTION: SHH 0x10336890 ?GetTypeInfo@IInstance@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x103368c0 ?GetParentTypeInfo@IInstance@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x103368f0 ?GetTypeName@IInstance@@UAEPBDXZ
-// FUNCTION: SHH 0x10336910 ?IsEditorType@IInstance@@UBE_NXZ
-// FUNCTION: SHH 0x10336920 ?XML_Serialize@IInstance@@UAEXAAUTXMLPropertyTemplate@InstanceTemplates@@@Z
-// FUNCTION: SHH 0x10336930 ?Script_Setup@IInstance@@UAEXXZ
-// FUNCTION: SHH 0x10336940 ?Init@IInstance@@UAE_NXZ
+// FUNCTION: SHH 0x10336770 ?GetTypeInfo@TDataInterface@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x823fb840
+// FUNCTION: SHH 0x103367a0 ?GetParentTypeInfo@TDataInterface@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x823fb878
+// FUNCTION: SHH 0x103367d0 ?GetTypeName@TDataInterface@@UAEPBDXZ // STUB: SHH360 0x823fb088
+// FUNCTION: SHH 0x103367f0 ?GetTypeInfo@TPropertyHandler@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x823fb8d8
+// FUNCTION: SHH 0x10336820 ?GetParentTypeInfo@TPropertyHandler@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x823fb910
+// FUNCTION: SHH 0x10336850 ?GetTypeName@TPropertyHandler@@UAEPBDXZ // STUB: SHH360 0x823fb8c0
+// FUNCTION: SHH 0x10336870 ?IsDefaultTemplateProperty@TPropertyHandler@@UAE_NPBUTProperty@@@Z // STUB: SHH360 0x823fb8d0
+// FUNCTION: SHH 0x10336890 ?GetTypeInfo@IInstance@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x823fba20
+// FUNCTION: SHH 0x103368c0 ?GetParentTypeInfo@IInstance@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x823fba58
+// FUNCTION: SHH 0x103368f0 ?GetTypeName@IInstance@@UAEPBDXZ // STUB: SHH360 0x823fb9f0
+// FUNCTION: SHH 0x10336910 ?IsEditorType@IInstance@@UBE_NXZ // STUB: SHH360 0x823fba00
+// FUNCTION: SHH 0x10336920 ?XML_Serialize@IInstance@@UAEXAAUTXMLPropertyTemplate@InstanceTemplates@@@Z // STUB: SHH360 0x823fba08
+// FUNCTION: SHH 0x10336930 ?Script_Setup@IInstance@@UAEXXZ // STUB: SHH360 0x823fba10
+// FUNCTION: SHH 0x10336940 ?Init@IInstance@@UAE_NXZ // STUB: SHH360 0x823fba18
 // FUNCTION: SHH 0x10336950 ?IsExportable@IInstance@@UBE_NXZ
-// FUNCTION: SHH 0x10336960 ??_EIInstance@@UAEPAXI@Z
-// FUNCTION: SHH 0x103369a0 ??1TPropertyHandler@@UAE@XZ
-// FUNCTION: SHH 0x103369c0 ??_GTPropertyHandler@@UAEPAXI@Z
-// FUNCTION: SHH 0x10336a00 ??_GTDataInterface@@UAEPAXI@Z
+// FUNCTION: SHH 0x10336960 ??_EIInstance@@UAEPAXI@Z // STUB: SHH360 0x823fbf70
+// FUNCTION: SHH 0x103369a0 ??1TPropertyHandler@@UAE@XZ // STUB: SHH360 0x823fb948
+// FUNCTION: SHH 0x103369c0 ??_GTPropertyHandler@@UAEPAXI@Z // STUB: SHH360 0x823fb958
+// FUNCTION: SHH 0x10336a00 ??_GTDataInterface@@UAEPAXI@Z // STUB: SHH360 0x823fb0a8
 
 // FUNCTION: SHH 0x10336a40 ?Clear@?$TArray@UTIDString@@@@QAEXXZ
 // FUNCTION: SHH 0x10337890 ?Clear@?$TArray@PAUTScriptDef@@@@QAEXXZ
 // FUNCTION: SHH 0x103388e0 ?Reset@?$TArray@UTXMLPropertyTemplate@InstanceTemplates@@@@QAEXXZ
 // FUNCTION: SHH 0x10338c50 ??$Add@PBUTXMLPropertyTemplate@InstanceTemplates@@@?$TArray@UTXMLPropertyTemplate@InstanceTemplates@@@@QAEXPBUTXMLPropertyTemplate@InstanceTemplates@@0@Z
-// FUNCTION: SHH 0x10338fd0 ?CreateInstance@?$TScriptDefTemplate@UIInstance@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10339150 ?GetTypeInfo@?$TScriptDefTemplate@UIInstance@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10339180 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInstance@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10338fd0 ?CreateInstance@?$TScriptDefTemplate@UIInstance@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x823fb548
+// FUNCTION: SHH 0x10339150 ?GetTypeInfo@?$TScriptDefTemplate@UIInstance@@@@UAE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x823fbe48
+// FUNCTION: SHH 0x10339180 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInstance@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x823fc430
 
 template void TArray<TIDString>::Clear();
 template void TArray<TScriptDef*>::Clear();
@@ -574,28 +574,28 @@ template void TArray<InstanceTemplates::TXMLPropertyTemplate>::Add(TArray<Instan
 // FUNCTION: SHH 0x10338380 ??4?$TArray@UTXMLPropertyTemplate@InstanceTemplates@@@@QAEAAU0@ABU0@@Z
 template TArray<InstanceTemplates::TXMLPropertyTemplate>& TArray<InstanceTemplates::TXMLPropertyTemplate>::operator=(TArray<InstanceTemplates::TXMLPropertyTemplate> const&);
 
-// FUNCTION: SHH 0x10339320 ??_G?$TScriptDefTemplate@UIInstance@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10338c90 ??$Serialize@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTXMLPropertyTemplateContainer@InstanceTemplates@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x10339320 ??_G?$TScriptDefTemplate@UIInstance@@@@UAEPAXI@Z // STUB: SHH360 0x823fb620
+// FUNCTION: SHH 0x10338c90 ??$Serialize@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTXMLPropertyTemplateContainer@InstanceTemplates@@AAUTArchive@@@Z // STUB: SHH360 0x823fc938
 template void TXMLPropertyTextStreamWriter::Serialize<InstanceTemplates::TXMLPropertyTemplateContainer>(TXMLPropertyFormatter&, char const*, InstanceTemplates::TXMLPropertyTemplateContainer&, TArchive&);
-// FUNCTION: SHH 0x10337910 ??$Res_DeserializeBinary@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z
+// FUNCTION: SHH 0x10337910 ??$Res_DeserializeBinary@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x823fcef8
 template void* TXMLDataLoader::Res_DeserializeBinary<InstanceTemplates::TXMLPropertyTemplateContainer>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10337e50 ??$Res_DeserializeText@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z
+// FUNCTION: SHH 0x10337e50 ??$Res_DeserializeText@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x823fcb70
 template void* TXMLDataLoader::Res_DeserializeText<InstanceTemplates::TXMLPropertyTemplateContainer>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10338460 ??$XML_DeserializeBinary@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLPropertyArchiveHandler@@QAE_NAAUTXMLPropertyTemplateContainer@InstanceTemplates@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x10338460 ??$XML_DeserializeBinary@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLPropertyArchiveHandler@@QAE_NAAUTXMLPropertyTemplateContainer@InstanceTemplates@@AAUTArchive@@@Z // STUB: SHH360 0x823fcc90
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<InstanceTemplates::TXMLPropertyTemplateContainer>(InstanceTemplates::TXMLPropertyTemplateContainer&, TArchive&);
-// FUNCTION: SHH 0x103386b0 ??$XML_DeserializeText@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTXMLPropertyTemplateContainer@InstanceTemplates@@AAUTArchive@@HPAUTSaxParserInterface@@@Z
+// FUNCTION: SHH 0x103386b0 ??$XML_DeserializeText@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTXMLPropertyTemplateContainer@InstanceTemplates@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // STUB: SHH360 0x823fca10
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<InstanceTemplates::TXMLPropertyTemplateContainer>(char const*, InstanceTemplates::TXMLPropertyTemplateContainer&, TArchive&, int, TSaxParserInterface*);
-// FUNCTION: SHH 0x103387e0 ??$XML_SerializeBinary@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLPropertyArchiveHandler@@QAE_NAAUTXMLPropertyTemplateContainer@InstanceTemplates@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x103387e0 ??$XML_SerializeBinary@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLPropertyArchiveHandler@@QAE_NAAUTXMLPropertyTemplateContainer@InstanceTemplates@@AAUTArchive@@@Z // STUB: SHH360 0x823fce18
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<InstanceTemplates::TXMLPropertyTemplateContainer>(InstanceTemplates::TXMLPropertyTemplateContainer&, TArchive&);
-// FUNCTION: SHH 0x10338a50 ??$Serialize@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLPropertyFormatter@@AAEXPBDAAUTXMLPropertyTemplateContainer@InstanceTemplates@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x10338a50 ??$Serialize@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLPropertyFormatter@@AAEXPBDAAUTXMLPropertyTemplateContainer@InstanceTemplates@@AAUTArchive@@@Z // STUB: SHH360 0x823fcad8
 template void TXMLPropertyFormatter::Serialize<InstanceTemplates::TXMLPropertyTemplateContainer>(char const*, InstanceTemplates::TXMLPropertyTemplateContainer&, TArchive&);
-// FUNCTION: SHH 0x10338b60 ??$XML_DeserializeText@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTXMLPropertyTemplateContainer@InstanceTemplates@@AAUTTextReader@@PAUTSaxParserInterface@@@Z
+// FUNCTION: SHH 0x10338b60 ??$XML_DeserializeText@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTXMLPropertyTemplateContainer@InstanceTemplates@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x823fc878
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<InstanceTemplates::TXMLPropertyTemplateContainer>(char const*, InstanceTemplates::TXMLPropertyTemplateContainer&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x10338df0 ??$Deserialize@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLPropertyFormatter@@AAEXPBDAAUTXMLPropertyTemplateContainer@InstanceTemplates@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH 0x10338df0 ??$Deserialize@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLPropertyFormatter@@AAEXPBDAAUTXMLPropertyTemplateContainer@InstanceTemplates@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x823fc528
 template void TXMLPropertyFormatter::Deserialize<InstanceTemplates::TXMLPropertyTemplateContainer>(char const*, InstanceTemplates::TXMLPropertyTemplateContainer&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x10336ad0 ??$XML_Deserialize@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLDataLoader@@SA_NPBDAAUTXMLPropertyTemplateContainer@InstanceTemplates@@ABUTFileName@@_N@Z
+// FUNCTION: SHH 0x10336ad0 ??$XML_Deserialize@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLDataLoader@@SA_NPBDAAUTXMLPropertyTemplateContainer@InstanceTemplates@@ABUTFileName@@_N@Z // STUB: SHH360 0x823fd208
 template bool TXMLDataLoader::XML_Deserialize<InstanceTemplates::TXMLPropertyTemplateContainer>(const char*, InstanceTemplates::TXMLPropertyTemplateContainer&, const TFileName&, bool);
-// FUNCTION: SHH 0x10337ab0 ??$XML_DeserializeDelegate@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLDataLoader@@SA_NPBDAAUTXMLPropertyTemplateContainer@InstanceTemplates@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z
+// FUNCTION: SHH 0x10337ab0 ??$XML_DeserializeDelegate@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLDataLoader@@SA_NPBDAAUTXMLPropertyTemplateContainer@InstanceTemplates@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x823fb670
 template bool TXMLDataLoader::XML_DeserializeDelegate<InstanceTemplates::TXMLPropertyTemplateContainer>(const char*, InstanceTemplates::TXMLPropertyTemplateContainer&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
-// FUNCTION: SHH 0x10338010 ??$XML_SerializeBinaryOnlyIfNeeded@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLDataLoader@@SAXAAUTXMLPropertyTemplateContainer@InstanceTemplates@@ABUTFileName@@I@Z
+// FUNCTION: SHH 0x10338010 ??$XML_SerializeBinaryOnlyIfNeeded@UTXMLPropertyTemplateContainer@InstanceTemplates@@@TXMLDataLoader@@SAXAAUTXMLPropertyTemplateContainer@InstanceTemplates@@ABUTFileName@@I@Z // STUB: SHH360 0x823fcff8
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<InstanceTemplates::TXMLPropertyTemplateContainer>(InstanceTemplates::TXMLPropertyTemplateContainer&, const TFileName&, unsigned int);

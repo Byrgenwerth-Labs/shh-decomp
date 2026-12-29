@@ -44,17 +44,17 @@ struct TScriptMessage;
 struct char_script_BaseCharacter : public scripting::TScriptCharacter
 {
 	static TTypeInfoPrim GetRTTI() { return TTypeInfoPrim("char_script_BaseCharacter", sizeof("char_script_BaseCharacter"), 0); }
-	virtual TTypeInfoPrim GetTypeInfo() const { return GetRTTI(); } // FUNCTION: SHH 0x108d05c0
+	virtual TTypeInfoPrim GetTypeInfo() const { return GetRTTI(); } // FUNCTION: SHH 0x108d05c0 // STUB: SHH360 0x82c66b50
 	typedef scripting::TScriptCharacter Parent;
-	virtual bool IsTypeOf(TTypeInfoPrim aTypeInfo) const { return GetRTTI() == aTypeInfo || Parent::IsTypeOf(aTypeInfo); } // FUNCTION: SHH 0x108d05f0
-	virtual TTypeInfoPrim GetParentTypeInfo() const { return Parent::GetRTTI(); } // FUNCTION: SHH 0x108d0710
+	virtual bool IsTypeOf(TTypeInfoPrim aTypeInfo) const { return GetRTTI() == aTypeInfo || Parent::IsTypeOf(aTypeInfo); } // FUNCTION: SHH 0x108d05f0 // STUB: SHH360 0x82c66b88
+	virtual TTypeInfoPrim GetParentTypeInfo() const { return Parent::GetRTTI(); } // FUNCTION: SHH 0x108d0710 // STUB: SHH360 0x82c66c18
 	static const char* GetRTTIName();
-	virtual const char* GetTypeName() { return "char_script_BaseCharacter"; } // FUNCTION: SHH 0x108d0740
+	virtual const char* GetTypeName() { return "char_script_BaseCharacter"; } // FUNCTION: SHH 0x108d0740 // FUNCTION: SHH360 0x82c66790
 	static const char_script_BaseCharacter* CheckRTTI();
 	typedef scripting::TScriptCharacter parent;
-	char_script_BaseCharacter(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x108d00b0
-	virtual const char* GetScriptName() const { return "BaseCharacter"; } // FUNCTION: SHH 0x108d0760
-	virtual void GetHierarchyNames(TArray<char const *>& names) { names.Add("BaseCharacter"); names.Add("base"); } // FUNCTION: SHH 0x108d0780
+	char_script_BaseCharacter(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x108d00b0 // STUB: SHH360 0x82c66680
+	virtual const char* GetScriptName() const { return "BaseCharacter"; } // FUNCTION: SHH 0x108d0760 // FUNCTION: SHH360 0x82c667a0
+	virtual void GetHierarchyNames(TArray<char const *>& names) { names.Add("BaseCharacter"); names.Add("base"); } // FUNCTION: SHH 0x108d0780 // FUNCTION: SHH360 0x82c6e418
 	virtual void PreCache();
 	virtual void SetupClassInfo();
 	virtual void InitClassInfo();
@@ -535,18 +535,18 @@ struct char_script_BaseCharacter : public scripting::TScriptCharacter
 	virtual void ExecuteFirstScriptTick(float elapsed);
 	virtual void ExecuteConditionalScripts(float elapsed);
 	virtual bool Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData);
-	virtual void Bounds_Update() {} // FUNCTION: SHH 0x108d2500
+	virtual void Bounds_Update() {} // FUNCTION: SHH 0x108d2500 // FUNCTION: SHH360 0x82c667b0
 	bool IMS_CheckDisengage();
 	void IMS_NotifyTrans(short sIndex);
 	void IMS_PlayerUse(int idIMS, const char* sAttachment);
-	virtual void IMS_HandleAttachAttempt() {} // FUNCTION: SHH 0x108d2510
+	virtual void IMS_HandleAttachAttempt() {} // FUNCTION: SHH 0x108d2510 // FUNCTION: SHH360 0x82c667b8
 	void FootLeveling_Enable(bool bEnable);
 	float SetTurnSpeed(float rTurnSpeed);
 	float GetTurnSpeed();
 	float SetTurnScale(float rTurnScale);
 	float GetTurnScale();
-	virtual bool Nav_HurtStateNeeded() { return false; } // FUNCTION: SHH 0x108d2520
-	virtual bool Nav_DefenseValid() { return false; } // FUNCTION: SHH 0x108d2530
+	virtual bool Nav_HurtStateNeeded() { return false; } // FUNCTION: SHH 0x108d2520 // FUNCTION: SHH360 0x82c667c0
+	virtual bool Nav_DefenseValid() { return false; } // FUNCTION: SHH 0x108d2530 // FUNCTION: SHH360 0x82c667c8
 	bool Nav_ObstructionDetectionAllowed();
 	void Nav_DetectObstructions();
 	void Nav_UpdateFootsteps();

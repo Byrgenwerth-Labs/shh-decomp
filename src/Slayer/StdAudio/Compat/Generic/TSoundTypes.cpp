@@ -104,66 +104,66 @@ X3DAUDIO_DISTANCE_CURVE g_linCurve = { g_linCurveArray, 10 };
 
 
 
-TSoundEmitter::TSoundEmitter() // FUNCTION: SHH 0x10c8af10
+TSoundEmitter::TSoundEmitter() // FUNCTION: SHH 0x10c8af10 // FUNCTION: SHH360 0x82bf6c50
 {
 
 }
 
 
-TSoundEmitter::~TSoundEmitter() // FUNCTION: SHH 0x10c8af40
+TSoundEmitter::~TSoundEmitter() // FUNCTION: SHH 0x10c8af40 // FUNCTION: SHH360 0x82bf6aa8
 {
 
 }
 
 
-void TSoundEmitter::SetPositionMatrix(const TMatrix4& position) // FUNCTION: SHH 0x10c8af60
+void TSoundEmitter::SetPositionMatrix(const TMatrix4& position) // FUNCTION: SHH 0x10c8af60 // FUNCTION: SHH360 0x82bf6ac8
 {
 
 }
 
 
-void TSoundEmitter::SetVelocity(const TVector& velocity) // FUNCTION: SHH 0x10c8af70
+void TSoundEmitter::SetVelocity(const TVector& velocity) // FUNCTION: SHH 0x10c8af70 // FUNCTION: SHH360 0x82bf6ad0
 {
 
 }
 
 
-void TSoundEmitter::GetHeading(TVector& v) // FUNCTION: SHH 0x10c8af80
+void TSoundEmitter::GetHeading(TVector& v) // FUNCTION: SHH 0x10c8af80 // FUNCTION: SHH360 0x82bf6ad8
 {
 
 }
 
-void TSoundEmitter::SetEmitterParams(const TSoundEmitterParams& params) // FUNCTION: SHH 0x10c8af90
-{
-
-}
-
-
-void TSoundEmitter::Reset() // FUNCTION: SHH 0x10c8afa0
-{
-
-
-}
-
-
-TSoundListener::TSoundListener() // FUNCTION: SHH 0x10c8afb0
+void TSoundEmitter::SetEmitterParams(const TSoundEmitterParams& params) // FUNCTION: SHH 0x10c8af90 // FUNCTION: SHH360 0x82bf6ae0
 {
 
 }
 
 
-TSoundListener::~TSoundListener() // FUNCTION: SHH 0x10c8afd0
+void TSoundEmitter::Reset() // FUNCTION: SHH 0x10c8afa0 // FUNCTION: SHH360 0x82bf6ae8
+{
+
+
+}
+
+
+TSoundListener::TSoundListener() // FUNCTION: SHH 0x10c8afb0 // FUNCTION: SHH360 0x82bf6ba8
 {
 
 }
 
 
-void TSoundListener::SetPositionMatrix(const TMatrix4& position) // FUNCTION: SHH 0x10c8aff0
+TSoundListener::~TSoundListener() // FUNCTION: SHH 0x10c8afd0 // FUNCTION: SHH360 0x82bf6b50
+{
+
+}
+
+
+void TSoundListener::SetPositionMatrix(const TMatrix4& position) // FUNCTION: SHH 0x10c8aff0 // FUNCTION: SHH360 0x82bf6b60
 {
 }
 
 
-void TSoundListener::SetVelocity(const TVector& velocity) // FUNCTION: SHH 0x10c8b000
+void TSoundListener::SetVelocity(const TVector& velocity) // FUNCTION: SHH 0x10c8b000 // FUNCTION: SHH360 0x82bf6b68
 {
 }
 
@@ -171,12 +171,12 @@ void TSoundListener::SetVelocity(const TVector& velocity) // FUNCTION: SHH 0x10c
 
 
 
-TSoundEmitterParams::TSoundEmitterParams() // FUNCTION: SHH 0x10c8b010
+TSoundEmitterParams::TSoundEmitterParams() // FUNCTION: SHH 0x10c8b010 // FUNCTION: SHH360 0x82bf6bb8
 {
 	fVolumeRange = s_DefaultVolumeRange;
 }
 
-void TSoundEmitterParams::Prop_Serialize(TPropertySystem* pPropSystem) // FUNCTION: SHH 0x10c8b040
+void TSoundEmitterParams::Prop_Serialize(TPropertySystem* pPropSystem) // FUNCTION: SHH 0x10c8b040 // FUNCTION: SHH360 0x82bf6b70
 {
 	pPropSystem->Prop_AddFlt("Volume Falloff Range", fVolumeRange, 0, 0.0f, 1e38f)->SetHelpText("Distance from the source where volume will be 0");
 }

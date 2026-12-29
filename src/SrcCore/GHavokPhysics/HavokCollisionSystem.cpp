@@ -29,18 +29,18 @@
 
 
 
-physics::TObjectInterface::TObjectInterface(IObject* parent, const TObjectParams& params) // FUNCTION: SHH 0x10f79240
+physics::TObjectInterface::TObjectInterface(IObject* parent, const TObjectParams& params) // FUNCTION: SHH 0x10f79240 // FUNCTION: SHH360 0x829b0508
 	: m_allowInterEntityCollision(false), m_initialized(false), m_updating(false), m_linearDelta(0.0f, 0.0f, 0.0f), m_desiredVelocity(0.0f, 0.0f, 0.0f), m_params(params), m_characterProxy(NULL), m_parent(parent)
 {
 	SetEntityNodeData(this);
 }
-physics::TObjectInterface::~TObjectInterface() // FUNCTION: SHH 0x10f79370
+physics::TObjectInterface::~TObjectInterface() // FUNCTION: SHH 0x10f79370 // FUNCTION: SHH360 0x829b0608
 {
 	DestroyAllCollision();
 	TPhysicsManager::Instance()->RemoveEntity(this);
 }
 
-void physics::TObjectInterface::DestroyAllCollision() // FUNCTION: SHH 0x10f79420
+void physics::TObjectInterface::DestroyAllCollision() // FUNCTION: SHH 0x10f79420 // FUNCTION: SHH360 0x829af4d8
 {
 	for (int i = 0; i < m_rigidBodies.Length(); ++i)
 		delete m_rigidBodies[i];
@@ -50,7 +50,7 @@ void physics::TObjectInterface::DestroyAllCollision() // FUNCTION: SHH 0x10f7942
 	m_characterProxy = NULL;
 }
 
-void physics::TObjectInterface::Init() // FUNCTION: SHH 0x10f79530
+void physics::TObjectInterface::Init() // FUNCTION: SHH 0x10f79530 // FUNCTION: SHH360 0x829b0688
 {
 	for (int i = 0; i < m_rigidBodies.Length(); ++i)
 		m_rigidBodies[i]->Init();
@@ -69,7 +69,7 @@ void physics::TObjectInterface::Init() // FUNCTION: SHH 0x10f79530
 }
 
 
-void physics::TObjectInterface::EnableAllCollision(bool enable) // FUNCTION: SHH 0x10f79640
+void physics::TObjectInterface::EnableAllCollision(bool enable) // FUNCTION: SHH 0x10f79640 // FUNCTION: SHH360 0x829af660
 {
 	if (enable)
 	{
@@ -95,7 +95,7 @@ void physics::TObjectInterface::EnableAllCollision(bool enable) // FUNCTION: SHH
 	}
 
 }
-bool physics::TObjectInterface::IsCollisionEnabled() const // FUNCTION: SHH 0x10f79850
+bool physics::TObjectInterface::IsCollisionEnabled() const // FUNCTION: SHH 0x10f79850 // FUNCTION: SHH360 0x829afa28
 {
 	bool enabled = false;
 	for (int i = 0; i < m_rigidBodies.Length(); ++i)
@@ -107,7 +107,7 @@ bool physics::TObjectInterface::IsCollisionEnabled() const // FUNCTION: SHH 0x10
 }
 
 
-void physics::TObjectInterface::Teleport(const TMatrix4& transform, bool translation) // FUNCTION: SHH 0x10f798c0
+void physics::TObjectInterface::Teleport(const TMatrix4& transform, bool translation) // FUNCTION: SHH 0x10f798c0 // STUB: SHH360 0x829ae908
 {
 	if (m_updating)
 		return;
@@ -116,7 +116,7 @@ void physics::TObjectInterface::Teleport(const TMatrix4& transform, bool transla
 		m_characterProxy->UpdatePosition(ToHavokVector(transform.rl));
 }
 
-void physics::TObjectInterface::SetPostAngularDelta(const TRotation& angularDelta) // FUNCTION: SHH 0x10f79910
+void physics::TObjectInterface::SetPostAngularDelta(const TRotation& angularDelta) // FUNCTION: SHH 0x10f79910 // STUB: SHH360 0x829af0a0
 {
 	if (angularDelta.angle == 0.0f)
 		return;
@@ -185,7 +185,7 @@ static physics::TRigidBody* FindRigidBodyByName(const char* name, const TArray<p
 	return 0;
 }
 
-bool physics::TObjectInterface::LoadPhysicsData(const physics::TRigidBodyProps& props, const physics::TMeshCollisionData* data, TArray<physics::TCollisionRep*>* entityList) // FUNCTION: SHH 0x10f79a80
+bool physics::TObjectInterface::LoadPhysicsData(const physics::TRigidBodyProps& props, const physics::TMeshCollisionData* data, TArray<physics::TCollisionRep*>* entityList) // FUNCTION: SHH 0x10f79a80 // FUNCTION: SHH360 0x829b1668
 {
 	memory::TScopeMemTracker __scope_mem_tracker("Havok_Physics", MEMORYGROUP_PROGRAMMING);
 	TArray<TRigidBody*> loadedRBs;
@@ -245,7 +245,7 @@ bool physics::TObjectInterface::LoadPhysicsData(const physics::TRigidBodyProps& 
 }
 
 
-physics::TRigidBody* physics::TObjectInterface::CreateRigidBodyFromData(const char* entityName, const physics::TRigidBodyProps& props, const physics::TMeshCollisionData* data) // FUNCTION: SHH 0x10f79fe0
+physics::TRigidBody* physics::TObjectInterface::CreateRigidBodyFromData(const char* entityName, const physics::TRigidBodyProps& props, const physics::TMeshCollisionData* data) // FUNCTION: SHH 0x10f79fe0 // FUNCTION: SHH360 0x829b1af8
 {
 	const TArray<hkpPhysicsSystem*>& systems = data->m_physicsSystems;
 	for (int i = 0; i < systems.Length(); ++i)
@@ -272,7 +272,7 @@ physics::TRigidBody* physics::TObjectInterface::CreateRigidBodyFromData(const ch
 	return 0;
 }
 
-physics::TRigidBody* physics::TObjectInterface::CreateRigidBody(const TRigidBodyProps& props, const TShape& shape) // FUNCTION: SHH 0x10f7a1a0
+physics::TRigidBody* physics::TObjectInterface::CreateRigidBody(const TRigidBodyProps& props, const TShape& shape) // FUNCTION: SHH 0x10f7a1a0 // FUNCTION: SHH360 0x829b1cc0
 {
 	memory::TScopeMemTracker memTracker("Havok_Physics", MEMORYGROUP_PROGRAMMING);
 	TRigidBody* pBody = new TRigidBody(m_parent, props, shape.GetShape());
@@ -280,7 +280,7 @@ physics::TRigidBody* physics::TObjectInterface::CreateRigidBody(const TRigidBody
 	return pBody;
 }
 
-physics::TPhantom* physics::TObjectInterface::CreatePhantom(const TPhantomProps& props, const TShape& shape) // FUNCTION: SHH 0x10f7a280
+physics::TPhantom* physics::TObjectInterface::CreatePhantom(const TPhantomProps& props, const TShape& shape) // FUNCTION: SHH 0x10f7a280 // FUNCTION: SHH360 0x829b1d48
 {
 	memory::TScopeMemTracker memTracker("Havok_Physics", MEMORYGROUP_PROGRAMMING);
 	TPhantom* pPhysicsPhantom = new TPhantom(m_parent, props, shape.GetShape());
@@ -291,7 +291,7 @@ physics::TPhantom* physics::TObjectInterface::CreatePhantom(const TPhantomProps&
 }
 
 
-physics::TCharacterProxy* physics::TObjectInterface::CreateCharacterProxy(const TCharacterProxyProps& props) // FUNCTION: SHH 0x10f7a3a0
+physics::TCharacterProxy* physics::TObjectInterface::CreateCharacterProxy(const TCharacterProxyProps& props) // FUNCTION: SHH 0x10f7a3a0 // FUNCTION: SHH360 0x829ae990
 {
 	memory::TScopeMemTracker memTracker("Havok_Physics", MEMORYGROUP_PROGRAMMING);
 	m_characterProxy = new TCharacterProxy(m_parent, props);
@@ -322,13 +322,13 @@ physics::TCharacterProxy* physics::TObjectInterface::CreateCharacterProxy(const 
 
 
 
-void physics::TObjectInterface::SetCharacterProxy(TCharacterProxy* proxy) // FUNCTION: SHH 0x10f7a490
+void physics::TObjectInterface::SetCharacterProxy(TCharacterProxy* proxy) // FUNCTION: SHH 0x10f7a490 // FUNCTION: SHH360 0x829aea20
 {
 	ASSERTMSG(!m_characterProxy || !proxy, "Character proxy already exists!");
 	m_characterProxy = proxy;
 }
 
-void physics::TObjectInterface::CreateRagdollSystem(const TRagdoll* ragdoll, const TRigidBodyProps& props) // FUNCTION: SHH 0x10f7a540
+void physics::TObjectInterface::CreateRagdollSystem(const TRagdoll* ragdoll, const TRigidBodyProps& props) // FUNCTION: SHH 0x10f7a540 // FUNCTION: SHH360 0x829b1090
 {
 	memory::TScopeMemTracker __scope_mem_tracker("Havok_Physics", MEMORYGROUP_PROGRAMMING);
 	for (int i = 0; i < ragdoll->m_RagdollInstance->m_rigidBodies.getSize(); ++i)
@@ -364,7 +364,7 @@ void physics::TObjectInterface::CreateRagdollSystem(const TRagdoll* ragdoll, con
 	}
 }
 
-void physics::TObjectInterface::DeleteCollision(TCollisionRep* rep) // FUNCTION: SHH 0x10f7a920
+void physics::TObjectInterface::DeleteCollision(TCollisionRep* rep) // FUNCTION: SHH 0x10f7a920 // FUNCTION: SHH360 0x829b0b28
 {
 	for (int i = m_rigidBodies.Length() - 1; i >= 0; --i)
 	{
@@ -385,7 +385,7 @@ void physics::TObjectInterface::DeleteCollision(TCollisionRep* rep) // FUNCTION:
 	TPhysicsManager::Instance()->NotifyEntityRemoved(this);
 }
 
-unsigned int physics::TObjectInterface::AddRigidBody(TRigidBody* body) // FUNCTION: SHH 0x10f7aad0
+unsigned int physics::TObjectInterface::AddRigidBody(TRigidBody* body) // FUNCTION: SHH 0x10f7aad0 // FUNCTION: SHH360 0x829b1520
 {
 	TMatrix4 transform(m_parent->Mtx_GetWorld()); // The original fetches the transform and leaves the copy unused.
 
@@ -405,7 +405,7 @@ unsigned int physics::TObjectInterface::AddRigidBody(TRigidBody* body) // FUNCTI
 	TPhysicsManager::Instance()->NotifyEntityAdded(this);
 	return index;
 }
-unsigned int physics::TObjectInterface::AddPhantom(TPhantom* phantom) // FUNCTION: SHH 0x10f7aba0
+unsigned int physics::TObjectInterface::AddPhantom(TPhantom* phantom) // FUNCTION: SHH 0x10f7aba0 // FUNCTION: SHH360 0x829b15c0
 {
 	phantom->GetPhantom()->setTransform(ToHavokTransform(m_parent->Mtx_GetWorld()));
 	if (m_parent->m_initialized)
@@ -414,18 +414,18 @@ unsigned int physics::TObjectInterface::AddPhantom(TPhantom* phantom) // FUNCTIO
 	TPhysicsManager::Instance()->NotifyEntityAdded(this);
 	return index;
 }
-void physics::TObjectInterface::PreStepSimulation(float invElapsed) // FUNCTION: SHH 0x10f7ac60
+void physics::TObjectInterface::PreStepSimulation(float invElapsed) // FUNCTION: SHH 0x10f7ac60 // FUNCTION: SHH360 0x829af208
 {
 	m_desiredVelocity = m_parent->m_velocity + m_linearDelta * invElapsed;
 }
 
-void physics::TObjectInterface::PostStepSimulation(float elapsed) // FUNCTION: SHH 0x10f7acd0
+void physics::TObjectInterface::PostStepSimulation(float elapsed) // FUNCTION: SHH 0x10f7acd0 // FUNCTION: SHH360 0x829aeaf0
 {
 	m_linearDelta.Zero();
 }
 
 
-bool physics::TObjectInterface::RequiresSimulationUpdate() const // FUNCTION: SHH 0x10f7ad20
+bool physics::TObjectInterface::RequiresSimulationUpdate() const // FUNCTION: SHH 0x10f7ad20 // FUNCTION: SHH360 0x829afc28
 {
 	if (!m_phantoms.IsEmpty() || m_characterProxy)
 		return true;
@@ -437,7 +437,7 @@ bool physics::TObjectInterface::RequiresSimulationUpdate() const // FUNCTION: SH
 	}
 	return false;
 }
-void physics::TObjectInterface::NotifyUpdate() // FUNCTION: SHH 0x10f7ada0
+void physics::TObjectInterface::NotifyUpdate() // FUNCTION: SHH 0x10f7ada0 // FUNCTION: SHH360 0x829aeb08
 {
 	TPhysicsManager::Instance()->NotifyEntityAdded(this);
 }
@@ -455,38 +455,38 @@ namespace physics { struct TConstraint; }
 namespace physics { struct TCollisionRep; }
 class hkpPhysicsSystem;
 
-// FUNCTION: SHH 0x10f7b5e0 ?Remove@?$TArray@PAUTRigidBody@physics@@@@QAE_NH@Z
-// FUNCTION: SHH 0x10f7b650 ??0?$TArray@PAUTPhantom@physics@@@@QAE@XZ
-// FUNCTION: SHH 0x10f7b6d0 ??1?$TArray@PAUTPhantom@physics@@@@UAE@XZ
-// FUNCTION: SHH 0x10f7b7c0 ?OnHeapSwitch@?$TArray@PAUTPhantom@physics@@@@UAEXXZ
-// FUNCTION: SHH 0x10f7b800 ?OnHeapReset@?$TArray@PAUTPhantom@physics@@@@UAEXXZ
-// FUNCTION: SHH 0x10f7b8c0 ?Add@?$TArray@PAUTPhantom@physics@@@@QAEHABQAUTPhantom@physics@@@Z
-// FUNCTION: SHH 0x10f7ba20 ?Remove@?$TArray@PAUTPhantom@physics@@@@QAE_NH@Z
-// FUNCTION: SHH 0x10f7ba90 ??0?$TArray@PAUTConstraint@physics@@@@QAE@XZ
-// FUNCTION: SHH 0x10f7bb10 ??1?$TArray@PAUTConstraint@physics@@@@UAE@XZ
-// FUNCTION: SHH 0x10f7bc00 ?Clear@?$TArray@PAUTConstraint@physics@@@@QAEXXZ
-// FUNCTION: SHH 0x10f7bc80 ?OnHeapSwitch@?$TArray@PAUTConstraint@physics@@@@UAEXXZ
-// FUNCTION: SHH 0x10f7bcc0 ?OnHeapReset@?$TArray@PAUTConstraint@physics@@@@UAEXXZ
-// FUNCTION: SHH 0x10f7bd80 ?Add@?$TArray@PAUTConstraint@physics@@@@QAEHABQAUTConstraint@physics@@@Z
-// FUNCTION: SHH 0x10f7bee0 ?Add@?$TArray@PAUTCollisionRep@physics@@@@QAEHABQAUTCollisionRep@physics@@@Z
-// FUNCTION: SHH 0x10f7c0c0 ?At@?$TArray@PAUTPhantom@physics@@@@QAEAAPAUTPhantom@physics@@H@Z
-// FUNCTION: SHH 0x10f7c1b0 ?Erase@?$TArray@PAUTPhantom@physics@@@@QAEXPAPAUTPhantom@physics@@0@Z
-// FUNCTION: SHH 0x10f7c290 ?Expand@?$TArray@PAUTPhantom@physics@@@@AAEXH@Z
-// FUNCTION: SHH 0x10f7c330 ?MoveToNewBuffer@?$TArray@PAUTPhantom@physics@@@@AAEXXZ
-// FUNCTION: SHH 0x10f7c3e0 ?At@?$TArray@PAUTConstraint@physics@@@@QAEAAPAUTConstraint@physics@@H@Z
-// FUNCTION: SHH 0x10f7c4d0 ?Expand@?$TArray@PAUTConstraint@physics@@@@AAEXH@Z
-// FUNCTION: SHH 0x10f7c570 ?MoveToNewBuffer@?$TArray@PAUTConstraint@physics@@@@AAEXXZ
-// FUNCTION: SHH 0x10f7c620 ?At@?$TArray@PAVhkpPhysicsSystem@@@@QBEABQAVhkpPhysicsSystem@@H@Z
-// FUNCTION: SHH 0x10f7c710 ?Expand@?$TArray@PAUTCollisionRep@physics@@@@AAEXH@Z
-// FUNCTION: SHH 0x10f7c7b0 ?MoveToNewBuffer@?$TArray@PAUTCollisionRep@physics@@@@AAEXXZ
-// FUNCTION: SHH 0x10f7c860 ?SetAllocLength@?$TArray@PAUTPhantom@physics@@@@QAEXH@Z
-// FUNCTION: SHH 0x10f7ca10 ?Allocate@?$TArray@PAUTPhantom@physics@@@@CAPAPAUTPhantom@physics@@H@Z
-// FUNCTION: SHH 0x10f7ca60 ?SetAllocLength@?$TArray@PAUTConstraint@physics@@@@QAEXH@Z
-// FUNCTION: SHH 0x10f7cc10 ?Allocate@?$TArray@PAUTConstraint@physics@@@@CAPAPAUTConstraint@physics@@H@Z
-// FUNCTION: SHH 0x10f7cc60 ?SetAllocLength@?$TArray@PAUTCollisionRep@physics@@@@QAEXH@Z
-// FUNCTION: SHH 0x10f7ce10 ?Allocate@?$TArray@PAUTCollisionRep@physics@@@@CAPAPAUTCollisionRep@physics@@H@Z
-// FUNCTION: SHH 0x10f7ce60 ?Erase@?$TArray@PAUTConstraint@physics@@@@QAEXPAPAUTConstraint@physics@@0@Z
-// FUNCTION: SHH 0x10f7cf40 ?Erase@?$TArray@PAUTCollisionRep@physics@@@@QAEXPAPAUTCollisionRep@physics@@0@Z
+// FUNCTION: SHH 0x10f7b5e0 ?Remove@?$TArray@PAUTRigidBody@physics@@@@QAE_NH@Z // FUNCTION: SHH360 0x829b0870
+// FUNCTION: SHH 0x10f7b650 ??0?$TArray@PAUTPhantom@physics@@@@QAE@XZ // FUNCTION: SHH360 0x829aec08
+// FUNCTION: SHH 0x10f7b6d0 ??1?$TArray@PAUTPhantom@physics@@@@UAE@XZ // FUNCTION: SHH360 0x829afcc0
+// FUNCTION: SHH 0x10f7b7c0 ?OnHeapSwitch@?$TArray@PAUTPhantom@physics@@@@UAEXXZ // FUNCTION: SHH360 0x829aec60
+// FUNCTION: SHH 0x10f7b800 ?OnHeapReset@?$TArray@PAUTPhantom@physics@@@@UAEXXZ // FUNCTION: SHH360 0x829afd38
+// FUNCTION: SHH 0x10f7b8c0 ?Add@?$TArray@PAUTPhantom@physics@@@@QAEHABQAUTPhantom@physics@@@Z // FUNCTION: SHH360 0x829b0dc0
+// FUNCTION: SHH 0x10f7ba20 ?Remove@?$TArray@PAUTPhantom@physics@@@@QAE_NH@Z // FUNCTION: SHH360 0x829b08d0
+// FUNCTION: SHH 0x10f7ba90 ??0?$TArray@PAUTConstraint@physics@@@@QAE@XZ // FUNCTION: SHH360 0x829aec80
+// FUNCTION: SHH 0x10f7bb10 ??1?$TArray@PAUTConstraint@physics@@@@UAE@XZ // FUNCTION: SHH360 0x829afda0
+// FUNCTION: SHH 0x10f7bc00 ?Clear@?$TArray@PAUTConstraint@physics@@@@QAEXXZ // FUNCTION: SHH360 0x829afe18
+// FUNCTION: SHH 0x10f7bc80 ?OnHeapSwitch@?$TArray@PAUTConstraint@physics@@@@UAEXXZ // FUNCTION: SHH360 0x829aecd8
+// FUNCTION: SHH 0x10f7bcc0 ?OnHeapReset@?$TArray@PAUTConstraint@physics@@@@UAEXXZ // FUNCTION: SHH360 0x829afe60
+// FUNCTION: SHH 0x10f7bd80 ?Add@?$TArray@PAUTConstraint@physics@@@@QAEHABQAUTConstraint@physics@@@Z // FUNCTION: SHH360 0x829b0ea0
+// FUNCTION: SHH 0x10f7bee0 ?Add@?$TArray@PAUTCollisionRep@physics@@@@QAEHABQAUTCollisionRep@physics@@@Z // FUNCTION: SHH360 0x829b0f80
+// FUNCTION: SHH 0x10f7c0c0 ?At@?$TArray@PAUTPhantom@physics@@@@QAEAAPAUTPhantom@physics@@H@Z // FUNCTION: SHH360 0x829aed50
+// FUNCTION: SHH 0x10f7c1b0 ?Erase@?$TArray@PAUTPhantom@physics@@@@QAEXPAPAUTPhantom@physics@@0@Z // FUNCTION: SHH360 0x829aff68
+// FUNCTION: SHH 0x10f7c290 ?Expand@?$TArray@PAUTPhantom@physics@@@@AAEXH@Z // STUB: SHH360 0x829b0930
+// FUNCTION: SHH 0x10f7c330 ?MoveToNewBuffer@?$TArray@PAUTPhantom@physics@@@@AAEXXZ // FUNCTION: SHH360 0x829b0010
+// FUNCTION: SHH 0x10f7c3e0 ?At@?$TArray@PAUTConstraint@physics@@@@QAEAAPAUTConstraint@physics@@H@Z // FUNCTION: SHH360 0x829aedf8
+// FUNCTION: SHH 0x10f7c4d0 ?Expand@?$TArray@PAUTConstraint@physics@@@@AAEXH@Z // STUB: SHH360 0x829b09d8
+// FUNCTION: SHH 0x10f7c570 ?MoveToNewBuffer@?$TArray@PAUTConstraint@physics@@@@AAEXXZ // FUNCTION: SHH360 0x829b00a0
+// FUNCTION: SHH 0x10f7c620 ?At@?$TArray@PAVhkpPhysicsSystem@@@@QBEABQAVhkpPhysicsSystem@@H@Z // FUNCTION: SHH360 0x829aee80
+// FUNCTION: SHH 0x10f7c710 ?Expand@?$TArray@PAUTCollisionRep@physics@@@@AAEXH@Z // STUB: SHH360 0x829b0a80
+// FUNCTION: SHH 0x10f7c7b0 ?MoveToNewBuffer@?$TArray@PAUTCollisionRep@physics@@@@AAEXXZ // FUNCTION: SHH360 0x829b0130
+// FUNCTION: SHH 0x10f7c860 ?SetAllocLength@?$TArray@PAUTPhantom@physics@@@@QAEXH@Z // FUNCTION: SHH360 0x829b01c0
+// FUNCTION: SHH 0x10f7ca10 ?Allocate@?$TArray@PAUTPhantom@physics@@@@CAPAPAUTPhantom@physics@@H@Z // FUNCTION: SHH360 0x829aef08
+// FUNCTION: SHH 0x10f7ca60 ?SetAllocLength@?$TArray@PAUTConstraint@physics@@@@QAEXH@Z // FUNCTION: SHH360 0x829b02d8
+// FUNCTION: SHH 0x10f7cc10 ?Allocate@?$TArray@PAUTConstraint@physics@@@@CAPAPAUTConstraint@physics@@H@Z // FUNCTION: SHH360 0x829aef38
+// FUNCTION: SHH 0x10f7cc60 ?SetAllocLength@?$TArray@PAUTCollisionRep@physics@@@@QAEXH@Z // FUNCTION: SHH360 0x829b03f0
+// FUNCTION: SHH 0x10f7ce10 ?Allocate@?$TArray@PAUTCollisionRep@physics@@@@CAPAPAUTCollisionRep@physics@@H@Z // FUNCTION: SHH360 0x829aef68
+// FUNCTION: SHH 0x10f7ce60 ?Erase@?$TArray@PAUTConstraint@physics@@@@QAEXPAPAUTConstraint@physics@@0@Z // FUNCTION: SHH360 0x829af348
+// FUNCTION: SHH 0x10f7cf40 ?Erase@?$TArray@PAUTCollisionRep@physics@@@@QAEXPAPAUTCollisionRep@physics@@0@Z // FUNCTION: SHH360 0x829af410
 
 template bool TArray<physics::TRigidBody*>::Remove(int);
 template TArray<physics::TPhantom*>::TArray();
@@ -520,5 +520,5 @@ template void TArray<physics::TCollisionRep*>::SetAllocLength(int);
 template physics::TCollisionRep** TArray<physics::TCollisionRep*>::Allocate(int);
 template void TArray<physics::TConstraint*>::Erase(physics::TConstraint**, physics::TConstraint**);
 template void TArray<physics::TCollisionRep*>::Erase(physics::TCollisionRep**, physics::TCollisionRep**);
-// FUNCTION: SHH 0x10f7c040 ??_G?$TArray@PAUTPhantom@physics@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f7c080 ??_G?$TArray@PAUTConstraint@physics@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10f7c040 ??_G?$TArray@PAUTPhantom@physics@@@@UAEPAXI@Z // FUNCTION: SHH360 0x829afec8
+// FUNCTION: SHH 0x10f7c080 ??_G?$TArray@PAUTConstraint@physics@@@@UAEPAXI@Z // FUNCTION: SHH360 0x829aff18

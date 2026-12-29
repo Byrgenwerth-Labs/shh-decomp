@@ -10,7 +10,7 @@
 #include "RndLight.hpp"
 #include "rndWorld.h"
 #include "../../../Standard/StdCriticalSection.h"
-TRndSector::TRndSector() // FUNCTION: SHH 0x110f5830
+TRndSector::TRndSector() // FUNCTION: SHH 0x110f5830 // STUB: SHH360 0x829208d8
 {
 	m_type = RND_SECTOR_INDOOR;
 	m_numPortals = 0;
@@ -73,7 +73,7 @@ TRndSector::TRndSector() // FUNCTION: SHH 0x110f5830
 #include "../../../StdGlobal/EGInterface.h"
 #include "../Geometry/RndIMM.h"
 #include "RndRadiance.h"
-TRndSector::~TRndSector() // FUNCTION: SHH 0x110f5c80
+TRndSector::~TRndSector() // FUNCTION: SHH 0x110f5c80 // STUB: SHH360 0x82920ed8
 {
 	TRndPortalAgent::FreeCachedSectorLight(m_resource.GetPtr(), true);
 
@@ -191,7 +191,7 @@ TRndSector::~TRndSector() // FUNCTION: SHH 0x110f5c80
 #include "../Geometry/RndGeometry.h"
 #include "../system/RndDirectory.h"
 
-bool TRndSector::AddToRenderList(unsigned int groupBitVector, unsigned int addPerFrame) // FUNCTION: SHH 0x110f64a0
+bool TRndSector::AddToRenderList(unsigned int groupBitVector, unsigned int addPerFrame) // FUNCTION: SHH 0x110f64a0 // STUB: SHH360 0x8291e5f8
 {
 	TRndSceneList* pList = TRndScene::GetSceneList(groupBitVector);
 	if (pList)
@@ -210,7 +210,7 @@ bool TRndSector::AddToRenderList(unsigned int groupBitVector, unsigned int addPe
 
 #include "../../../Standard/StdMemory.h"
 #include "../../../Standard/StdTrivialMemoryPool.h"
-bool TRndSector::LoadFromArchive(TArchive& archive, TResource<TRndModel>* pModelList) // FUNCTION: SHH 0x110f64e0
+bool TRndSector::LoadFromArchive(TArchive& archive, TResource<TRndModel>* pModelList) // FUNCTION: SHH 0x110f64e0 // STUB: SHH360 0x829212b8
 {
 	archive.BeginEIFFMode();
 	archive.ChunkBegin("SCTR", 0xffffffff, 0xff, false);
@@ -971,7 +971,7 @@ bool TRndSector::LoadFromArchive(TArchive& archive, TResource<TRndModel>* pModel
 	return true;
 }
 enum { STDFILE_SUCCESS = 0 };
-bool TRndSector::LoadFromFile(const char* filename, TResource<TRndModel>* pModelList) // FUNCTION: SHH 0x110f9a90
+bool TRndSector::LoadFromFile(const char* filename, TResource<TRndModel>* pModelList) // FUNCTION: SHH 0x110f9a90 // STUB: SHH360 0x82923408
 {
 	const TStdFileHandle* fileHandle = StdFile::Open(ReadAccess, filename, false);
 	ASSERTMSG(StdFile::GetError(fileHandle) == STDFILE_SUCCESS, TString("Couldnt open sector file"));
@@ -988,12 +988,12 @@ bool TRndSector::LoadFromFile(const char* filename, TResource<TRndModel>* pModel
 
 
 }
-void TRndSector::Render() // FUNCTION: SHH 0x110f9c20
+void TRndSector::Render() // FUNCTION: SHH 0x110f9c20 // FUNCTION: SHH360 0x8291e780
 {
 }
 
 
-void* TRndSector::Resource_Load(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x110f9c30
+void* TRndSector::Resource_Load(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x110f9c30 // STUB: SHH360 0x829234e0
 {
 	Mem_PushCategory("Sectors", MEMORYGROUP_ENVIRONMENT_ART);
 	TRndSector* sector = pool_new<TRndSector>();
@@ -1007,7 +1007,7 @@ void* TRndSector::Resource_Load(TArchive& archive, int archiveLength, const TFil
 }
 
 
-void TRndSector::Resource_Unload(void* pData) // FUNCTION: SHH 0x110f9c80
+void TRndSector::Resource_Unload(void* pData) // FUNCTION: SHH 0x110f9c80 // FUNCTION: SHH360 0x8291e788
 {
 	TRndSector* pSector = static_cast<TRndSector*>(pData);
 	pSector->MarkForDeletion();
@@ -1015,7 +1015,7 @@ void TRndSector::Resource_Unload(void* pData) // FUNCTION: SHH 0x110f9c80
 
 
 
-void TRndSector::Resource_UnloadStreaming(void* pData) // FUNCTION: SHH 0x110f9ca0
+void TRndSector::Resource_UnloadStreaming(void* pData) // FUNCTION: SHH 0x110f9ca0 // FUNCTION: SHH360 0x8291e798
 {
 	TRndSector* pSector = static_cast<TRndSector*>(pData);
 	pSector->MarkForDeletion();
@@ -1023,7 +1023,7 @@ void TRndSector::Resource_UnloadStreaming(void* pData) // FUNCTION: SHH 0x110f9c
 
 
 
-void TRndSector::Resource_InitStreaming(void* pData) // FUNCTION: SHH 0x110f9cc0
+void TRndSector::Resource_InitStreaming(void* pData) // FUNCTION: SHH 0x110f9cc0 // STUB: SHH360 0x82920af0
 {
 	TRndSector* pSector = static_cast<TRndSector*>(pData);
 	for (unsigned int i = 0; i < pSector->m_numProjectorLights; ++i)
@@ -1037,7 +1037,7 @@ void TRndSector::Resource_InitStreaming(void* pData) // FUNCTION: SHH 0x110f9cc0
 }
 
 #include "StdDynArray.hpp"
-void TRndSector::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x110f9d20
+void TRndSector::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x110f9d20 // STUB: SHH360 0x829235b8
 {
 	TFileName path;
 	TFileName filename(archive.GetName());
@@ -1111,7 +1111,7 @@ void TRndSector::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFil
 }
 
 
-void TRndSector::VisualHint_SetDebugWireFrame(bool w) // FUNCTION: SHH 0x110fa220 // The model wireframe update loop still has a smaller frame around resource access.
+void TRndSector::VisualHint_SetDebugWireFrame(bool w) // FUNCTION: SHH 0x110fa220 // The model wireframe update loop still has a smaller frame around resource access. // STUB: SHH360 0x8291fd50
 {
 	for (unsigned int i = 0; i < m_numModels; ++i)
 	{
@@ -1121,7 +1121,7 @@ void TRndSector::VisualHint_SetDebugWireFrame(bool w) // FUNCTION: SHH 0x110fa22
 
 
 
-void TRndSector::VisualHint_SetDebugNoTexture(bool t) // FUNCTION: SHH 0x110fa280 // The model texture-disable loop still has a smaller frame around resource access.
+void TRndSector::VisualHint_SetDebugNoTexture(bool t) // FUNCTION: SHH 0x110fa280 // The model texture-disable loop still has a smaller frame around resource access. // STUB: SHH360 0x8291fdb8
 {
 	for (unsigned int i = 0; i < m_numModels; ++i)
 	{
@@ -1131,7 +1131,7 @@ void TRndSector::VisualHint_SetDebugNoTexture(bool t) // FUNCTION: SHH 0x110fa28
 
 
 
-void TRndSector::VisualHint_SetDebugNoLight(bool l) // FUNCTION: SHH 0x110fa2e0 // The effect or render-list state propagation path is incomplete.
+void TRndSector::VisualHint_SetDebugNoLight(bool l) // FUNCTION: SHH 0x110fa2e0 // The effect or render-list state propagation path is incomplete. // STUB: SHH360 0x8291fe20
 {
 	m_bDisableLights = l;
 	for (unsigned int i = 0; i < m_numModels; ++i)
@@ -1142,21 +1142,21 @@ void TRndSector::VisualHint_SetDebugNoLight(bool l) // FUNCTION: SHH 0x110fa2e0 
 
 
 
-unsigned int TRndSector::GetModelCount() // FUNCTION: SHH 0x110fa350
+unsigned int TRndSector::GetModelCount() // FUNCTION: SHH 0x110fa350 // STUB: SHH360 0x8291e7a8
 {
 	return m_numModels;
 }
 
 
 
-TResource<TRndModel>& TRndSector::GetModel(unsigned int nIndex) // FUNCTION: SHH 0x110fa370
+TResource<TRndModel>& TRndSector::GetModel(unsigned int nIndex) // FUNCTION: SHH 0x110fa370 // STUB: SHH360 0x8291e7b0
 {
 	ASSERT(nIndex < m_numModels);
 	return m_pModels[nIndex];
 }
 
 
-TRndProjectorLight* TRndSector::GetProjectorLight(const int index) // FUNCTION: SHH 0x110fa3d0
+TRndProjectorLight* TRndSector::GetProjectorLight(const int index) // FUNCTION: SHH 0x110fa3d0 // STUB: SHH360 0x8291e818
 {
 	ASSERT(index < m_numProjectorLights);
 	return &m_pProjectorLights[index];
@@ -1164,7 +1164,7 @@ TRndProjectorLight* TRndSector::GetProjectorLight(const int index) // FUNCTION: 
 }
 
 
-TRndProjectorLight* TRndSector::GetProjectorLight(const TIDString& name) // FUNCTION: SHH 0x110fa430
+TRndProjectorLight* TRndSector::GetProjectorLight(const TIDString& name) // FUNCTION: SHH 0x110fa430 // STUB: SHH360 0x8291e880
 {
 	for (unsigned int i = 0; i < m_numProjectorLights; ++i)
 	{
@@ -1178,7 +1178,7 @@ TRndProjectorLight* TRndSector::GetProjectorLight(const TIDString& name) // FUNC
 }
 
 
-TRndVertexLight* TRndSector::GetVertexLight(const int index) // FUNCTION: SHH 0x110fa4a0
+TRndVertexLight* TRndSector::GetVertexLight(const int index) // FUNCTION: SHH 0x110fa4a0 // STUB: SHH360 0x8291e8e8
 {
 	ASSERT(index < m_numVertexLights);
 	return &m_pVertexLights[index];
@@ -1186,7 +1186,7 @@ TRndVertexLight* TRndSector::GetVertexLight(const int index) // FUNCTION: SHH 0x
 }
 
 
-TRndVertexLight* TRndSector::GetVertexLight(const TIDString& name) // FUNCTION: SHH 0x110fa500
+TRndVertexLight* TRndSector::GetVertexLight(const TIDString& name) // FUNCTION: SHH 0x110fa500 // STUB: SHH360 0x8291e950
 {
 	for (unsigned int i = 0; i < m_numVertexLights; ++i)
 	{
@@ -1199,7 +1199,7 @@ TRndVertexLight* TRndSector::GetVertexLight(const TIDString& name) // FUNCTION: 
 	return 0;
 }
 
-TRndPixelLight* TRndSector::GetPixelLight(const int index) // FUNCTION: SHH 0x110fa570
+TRndPixelLight* TRndSector::GetPixelLight(const int index) // FUNCTION: SHH 0x110fa570 // STUB: SHH360 0x8291e9b8
 {
 	ASSERT(index < m_numPixelLights);
 	return &m_pPixelLights[index];
@@ -1207,7 +1207,7 @@ TRndPixelLight* TRndSector::GetPixelLight(const int index) // FUNCTION: SHH 0x11
 }
 
 
-TRndPixelLight* TRndSector::GetPixelLight(const TIDString& name) // FUNCTION: SHH 0x110fa5d0
+TRndPixelLight* TRndSector::GetPixelLight(const TIDString& name) // FUNCTION: SHH 0x110fa5d0 // STUB: SHH360 0x8291ea20
 {
 	for (unsigned int i = 0; i < m_numPixelLights; ++i)
 	{
@@ -1222,7 +1222,7 @@ TRndPixelLight* TRndSector::GetPixelLight(const TIDString& name) // FUNCTION: SH
 
 
 
-const TResource<TRndTexture>& TRndSector::GetClosestCubemap(const TVector& position) // FUNCTION: SHH 0x110fa640
+const TResource<TRndTexture>& TRndSector::GetClosestCubemap(const TVector& position) // FUNCTION: SHH 0x110fa640 // STUB: SHH360 0x8291fe88
 {
 	if (m_numCubemapProbes > 0)
 	{
@@ -1251,7 +1251,7 @@ const TResource<TRndTexture>& TRndSector::GetClosestCubemap(const TVector& posit
 
 
 
-TRndConvexHull* TRndSector::GetVisibilityHull(const int index) // FUNCTION: SHH 0x110fa710
+TRndConvexHull* TRndSector::GetVisibilityHull(const int index) // FUNCTION: SHH 0x110fa710 // STUB: SHH360 0x8291ea88
 {
 	ASSERT(index < m_numSectorHulls);
 	return &m_pSectorHulls[index];
@@ -1259,7 +1259,7 @@ TRndConvexHull* TRndSector::GetVisibilityHull(const int index) // FUNCTION: SHH 
 }
 
 
-TRndConvexHull* TRndSector::GetVisibilityHull(const TIDString& name) // FUNCTION: SHH 0x110fa770
+TRndConvexHull* TRndSector::GetVisibilityHull(const TIDString& name) // FUNCTION: SHH 0x110fa770 // STUB: SHH360 0x8291eaf0
 {
 	for (unsigned int i = 0; i < m_numSectorHulls; ++i)
 	{
@@ -1273,7 +1273,7 @@ TRndConvexHull* TRndSector::GetVisibilityHull(const TIDString& name) // FUNCTION
 }
 
 
-TRndReflectionPlane* TRndSector::GetReflectionPlane(const int index) // FUNCTION: SHH 0x110fa860
+TRndReflectionPlane* TRndSector::GetReflectionPlane(const int index) // FUNCTION: SHH 0x110fa860 // STUB: SHH360 0x8291eba8
 {
 	ASSERT(index < m_numReflectionPlanes);
 	return &m_pReflectionPlanes[index];
@@ -1281,7 +1281,7 @@ TRndReflectionPlane* TRndSector::GetReflectionPlane(const int index) // FUNCTION
 }
 
 
-TRndReflectionPlane* TRndSector::GetReflectionPlane(const TIDString& name) // FUNCTION: SHH 0x110fa8c0
+TRndReflectionPlane* TRndSector::GetReflectionPlane(const TIDString& name) // FUNCTION: SHH 0x110fa8c0 // STUB: SHH360 0x8291ec10
 {
 	for (unsigned int i = 0; i < m_numReflectionPlanes; ++i)
 	{
@@ -1294,7 +1294,7 @@ TRndReflectionPlane* TRndSector::GetReflectionPlane(const TIDString& name) // FU
 	return 0;
 }
 
-TRndConvexHull* TRndSector::GetGeneralHull(const int index) // FUNCTION: SHH 0x110fa9b0
+TRndConvexHull* TRndSector::GetGeneralHull(const int index) // FUNCTION: SHH 0x110fa9b0 // STUB: SHH360 0x8291ecc0
 {
 	ASSERT(index < m_numGeneralHulls);
 	return &m_pGeneralHulls[index];
@@ -1302,7 +1302,7 @@ TRndConvexHull* TRndSector::GetGeneralHull(const int index) // FUNCTION: SHH 0x1
 }
 
 
-TRndConvexHull* TRndSector::GetGeneralHull(const TIDString& name) // FUNCTION: SHH 0x110faa10
+TRndConvexHull* TRndSector::GetGeneralHull(const TIDString& name) // FUNCTION: SHH 0x110faa10 // STUB: SHH360 0x8291ed28
 {
 	for (unsigned int i = 0; i < m_numGeneralHulls; ++i)
 	{
@@ -1318,7 +1318,7 @@ TRndConvexHull* TRndSector::GetGeneralHull(const TIDString& name) // FUNCTION: S
 
 
 
-TRndPortal* TRndSector::GetPortal(const int index) const // FUNCTION: SHH 0x110fab00
+TRndPortal* TRndSector::GetPortal(const int index) const // FUNCTION: SHH 0x110fab00 // STUB: SHH360 0x8291ede0
 {
 	ASSERT(index < m_numPortals);
 	return &m_pPortals[index];
@@ -1326,7 +1326,7 @@ TRndPortal* TRndSector::GetPortal(const int index) const // FUNCTION: SHH 0x110f
 }
 
 
-TRndPortal* TRndSector::GetPortal(const TIDString& name) const // FUNCTION: SHH 0x110fab60
+TRndPortal* TRndSector::GetPortal(const TIDString& name) const // FUNCTION: SHH 0x110fab60 // STUB: SHH360 0x8291ee50
 {
 	for (unsigned int i = 0; i < m_numPortals; ++i)
 	{
@@ -1340,7 +1340,7 @@ TRndPortal* TRndSector::GetPortal(const TIDString& name) const // FUNCTION: SHH 
 }
 
 
-TRndPortal* TRndSector::GetAntiPortal(const int index) // FUNCTION: SHH 0x110fac50
+TRndPortal* TRndSector::GetAntiPortal(const int index) // FUNCTION: SHH 0x110fac50 // STUB: SHH360 0x8291ef00
 {
 	ASSERT(index < m_numAntiPortals);
 	return &m_pAntiPortals[index];
@@ -1348,7 +1348,7 @@ TRndPortal* TRndSector::GetAntiPortal(const int index) // FUNCTION: SHH 0x110fac
 }
 
 
-TRndPortal* TRndSector::GetAntiPortal(const TIDString& name) // FUNCTION: SHH 0x110facb0
+TRndPortal* TRndSector::GetAntiPortal(const TIDString& name) // FUNCTION: SHH 0x110facb0 // STUB: SHH360 0x8291ef70
 {
 	for (unsigned int i = 0; i < m_numAntiPortals; ++i)
 	{
@@ -1362,7 +1362,7 @@ TRndPortal* TRndSector::GetAntiPortal(const TIDString& name) // FUNCTION: SHH 0x
 }
 
 
-bool TRndSector::RemoveFromAllRenderLists() // FUNCTION: SHH 0x110fada0
+bool TRndSector::RemoveFromAllRenderLists() // FUNCTION: SHH 0x110fada0 // FUNCTION: SHH360 0x82920b58
 {
 	SetEnabled(false);
 	return TRndRenderable::RemoveFromAllRenderLists();
@@ -1371,7 +1371,7 @@ bool TRndSector::RemoveFromAllRenderLists() // FUNCTION: SHH 0x110fada0
 }
 
 
-void TRndSector::SetEnabled(bool isEnabled) // FUNCTION: SHH 0x110fadc0 // The world resource checks and registry lock reserve a different inline frame.
+void TRndSector::SetEnabled(bool isEnabled) // FUNCTION: SHH 0x110fadc0 // The world resource checks and registry lock reserve a different inline frame. // STUB: SHH360 0x8291ff28
 {
 	if (isEnabled)
 	{
@@ -1404,7 +1404,7 @@ void TRndSector::SetEnabled(bool isEnabled) // FUNCTION: SHH 0x110fadc0 // The w
 }
 
 
-void TRndSector::MarkForDeletion() // FUNCTION: SHH 0x110faf60
+void TRndSector::MarkForDeletion() // FUNCTION: SHH 0x110faf60 // STUB: SHH360 0x8291f020
 {
 	for (unsigned int i = 0; i < m_numProjectorLights; ++i)
 	{
@@ -1418,7 +1418,7 @@ void TRndSector::MarkForDeletion() // FUNCTION: SHH 0x110faf60
 
 
 
-void TRndSector::AdjustAmbientLight(const TRGB& ambTint, const TRGB& ambAdd) // FUNCTION: SHH 0x110fafc0
+void TRndSector::AdjustAmbientLight(const TRGB& ambTint, const TRGB& ambAdd) // FUNCTION: SHH 0x110fafc0 // STUB: SHH360 0x8291f078
 {
 	if (ambTint != TRGB(1.0f, 1.0f, 1.0f) || ambAdd != TRGB(0.0f, 0.0f, 0.0f))
 	{
@@ -1431,7 +1431,7 @@ void TRndSector::AdjustAmbientLight(const TRGB& ambTint, const TRGB& ambAdd) // 
 }
 
 
-void TRndSector::CalculateLODAndBlendScale(const TMatrix4& camMtx, const float verticalScale) // FUNCTION: SHH 0x110fb130
+void TRndSector::CalculateLODAndBlendScale(const TMatrix4& camMtx, const float verticalScale) // FUNCTION: SHH 0x110fb130 // STUB: SHH360 0x82920b90
 {
 	// Flag name inferred from the sector LOD traversal.
 	enum { SECTOR_LOD_VISIBLE = 0x81 };
@@ -1449,7 +1449,7 @@ void TRndSector::CalculateLODAndBlendScale(const TMatrix4& camMtx, const float v
 }
 
 
-void TRndSector::SynchronizeForMultiThreading() // FUNCTION: SHH 0x110fb1c0
+void TRndSector::SynchronizeForMultiThreading() // FUNCTION: SHH 0x110fb1c0 // STUB: SHH360 0x82920070
 {
 
 
@@ -1532,7 +1532,7 @@ void TRndSector::SynchronizeForMultiThreading() // FUNCTION: SHH 0x110fb1c0
 }
 
 
-void TRndSector::ClearTemporaryFlags() // FUNCTION: SHH 0x110fb1d0 // The model flag update loop still has a smaller frame around resource access.
+void TRndSector::ClearTemporaryFlags() // FUNCTION: SHH 0x110fb1d0 // The model flag update loop still has a smaller frame around resource access. // STUB: SHH360 0x82920278
 {
 	for (unsigned int i = 0; i < m_numModels; ++i)
 	{
@@ -1541,7 +1541,7 @@ void TRndSector::ClearTemporaryFlags() // FUNCTION: SHH 0x110fb1d0 // The model 
 }
 
 
-void TRndSector::ClearSceneManagementFlags() // FUNCTION: SHH 0x110fb230
+void TRndSector::ClearSceneManagementFlags() // FUNCTION: SHH 0x110fb230 // STUB: SHH360 0x829202d8
 {
 	unsigned int numModels = m_numModels;
 	TResource<TRndModel>* ppModel = m_pModels;
@@ -1568,28 +1568,28 @@ void TRndSector::ClearSceneManagementFlags() // FUNCTION: SHH 0x110fb230
 	m_conditionalRenderID = 0xff;
 }
 
-// FUNCTION: SHH 0x110fe960 ??_FTRndProjectorLight@@QAEXXZ
+// FUNCTION: SHH 0x110fe960 ??_FTRndProjectorLight@@QAEXXZ // FUNCTION: SHH360 0x8291f4b0
 
 
 
 
-void TRndSector::PrepareRender() // FUNCTION: SHH 0x110fca80
+void TRndSector::PrepareRender() // FUNCTION: SHH 0x110fca80 // FUNCTION: SHH360 0x82920ae8
 {
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x110fca90 ??_GTRndSector@@UAEPAXI@Z
-// FUNCTION: SHH 0x110fcad0 ??_ETRndPortal@@QAEPAXI@Z
-// FUNCTION: SHH 0x110fcc10 ??_ETRndConvexHull@@QAEPAXI@Z
-// FUNCTION: SHH 0x110fcca0 ??_ETRndReflectionPlane@@QAEPAXI@Z
-// FUNCTION: SHH 0x110fd870 ??_ETRndVolumetric@@UAEPAXI@Z
-// FUNCTION: SHH 0x110fe8d0 ??_ETRndProjectorLight@@UAEPAXI@Z
-// FUNCTION: SHH 0x110fe980 ??_ETRndVertexLight@@UAEPAXI@Z
-// FUNCTION: SHH 0x110fea10 ??_ETRndPixelLight@@UAEPAXI@Z
-// FUNCTION: SHH 0x110feaa0 ??0TRndLightObjectCacheElement@@QAE@XZ
+// FUNCTION: SHH 0x110fca90 ??_GTRndSector@@UAEPAXI@Z // FUNCTION: SHH360 0x82923568
+// FUNCTION: SHH 0x110fcad0 ??_ETRndPortal@@QAEPAXI@Z // FUNCTION: SHH360 0x8291fbd8
+// FUNCTION: SHH 0x110fcc10 ??_ETRndConvexHull@@QAEPAXI@Z // FUNCTION: SHH360 0x8291e3f8
+// FUNCTION: SHH 0x110fcca0 ??_ETRndReflectionPlane@@QAEPAXI@Z // FUNCTION: SHH360 0x8291e4e8
+// FUNCTION: SHH 0x110fd870 ??_ETRndVolumetric@@UAEPAXI@Z // STUB: SHH360 0x8291e6e0
+// FUNCTION: SHH 0x110fe8d0 ??_ETRndProjectorLight@@UAEPAXI@Z // STUB: SHH360 0x8291f410
+// FUNCTION: SHH 0x110fe980 ??_ETRndVertexLight@@UAEPAXI@Z // STUB: SHH360 0x8291f4b8
+// FUNCTION: SHH 0x110fea10 ??_ETRndPixelLight@@UAEPAXI@Z // STUB: SHH360 0x8291f5b0
+// FUNCTION: SHH 0x110feaa0 ??0TRndLightObjectCacheElement@@QAE@XZ // FUNCTION: SHH360 0x8291f650
 
 // Additional functions owned by this object.
-// FUNCTION: SHH 0x110fcb60 ??1TRndPortal@@QAE@XZ
+// FUNCTION: SHH 0x110fcb60 ??1TRndPortal@@QAE@XZ // FUNCTION: SHH360 0x8291f918
 
 
 
@@ -1598,20 +1598,20 @@ void TRndSector::PrepareRender() // FUNCTION: SHH 0x110fca80
 
 
 
-// FUNCTION: SHH 0x110fd9d0 ??D?$TResource@UTRndMaterial@@@@QAEAAUTRndMaterial@@XZ
-// FUNCTION: SHH 0x110fda80 ?Allocate@?$TResource@UTRndSector@@@@QAE_NPAUTRndSector@@W4RESOURCETYPE@@@Z // The typed resource lookup, archive read, or streaming ownership path is incomplete.
-// FUNCTION: SHH 0x110fdbc0 ?Free@?$TResource@UTRndSector@@@@QAE_N_N@Z
+// FUNCTION: SHH 0x110fd9d0 ??D?$TResource@UTRndMaterial@@@@QAEAAUTRndMaterial@@XZ // STUB: SHH360 0x829203d8
+// FUNCTION: SHH 0x110fda80 ?Allocate@?$TResource@UTRndSector@@@@QAE_NPAUTRndSector@@W4RESOURCETYPE@@@Z // The typed resource lookup, archive read, or streaming ownership path is incomplete. // STUB: SHH360 0x82920458
+// FUNCTION: SHH 0x110fdbc0 ?Free@?$TResource@UTRndSector@@@@QAE_N_N@Z // STUB: SHH360 0x82920c80
 template bool TResource<TRndSector>::Free(bool);
-// FUNCTION: SHH 0x110fde60 ??$array_pool_new@UTRndPortal@@@@YAPAUTRndPortal@@I@Z
+// FUNCTION: SHH 0x110fde60 ??$array_pool_new@UTRndPortal@@@@YAPAUTRndPortal@@I@Z // STUB: SHH360 0x82920510
 
-// FUNCTION: SHH 0x110fe190 ??$array_pool_new@UTRndConvexHull@@@@YAPAUTRndConvexHull@@I@Z
-// FUNCTION: SHH 0x110fe290 ??$array_pool_new@U?$TResource@UTRndModel@@@@@@YAPAU?$TResource@UTRndModel@@@@I@Z
-// FUNCTION: SHH 0x110fe350 ??$pool_new@UTRndRadiance@@@@YAPAUTRndRadiance@@XZ
-// FUNCTION: SHH 0x110fe3f0 ??$array_pool_new@UTRndProjectorLight@@@@YAPAUTRndProjectorLight@@I@Z
-// FUNCTION: SHH 0x110fe500 ??$array_pool_new@UTRndVertexLight@@@@YAPAUTRndVertexLight@@I@Z
-// FUNCTION: SHH 0x110fe610 ??$array_pool_new@UTRndPixelLight@@@@YAPAUTRndPixelLight@@I@Z
-// FUNCTION: SHH 0x110fe720 ??$array_pool_new@UTRndLightObjectCacheElement@@@@YAPAUTRndLightObjectCacheElement@@I@Z
-// FUNCTION: SHH 0x110fe820 ??$pool_new@UTRndSector@@@@YAPAUTRndSector@@XZ
+// FUNCTION: SHH 0x110fe190 ??$array_pool_new@UTRndConvexHull@@@@YAPAUTRndConvexHull@@I@Z // FUNCTION: SHH360 0x8291f150
+// FUNCTION: SHH 0x110fe290 ??$array_pool_new@U?$TResource@UTRndModel@@@@@@YAPAU?$TResource@UTRndModel@@@@I@Z // FUNCTION: SHH360 0x82920dd0
+// FUNCTION: SHH 0x110fe350 ??$pool_new@UTRndRadiance@@@@YAPAUTRndRadiance@@XZ // FUNCTION: SHH360 0x8291f250
+// FUNCTION: SHH 0x110fe3f0 ??$array_pool_new@UTRndProjectorLight@@@@YAPAUTRndProjectorLight@@I@Z // STUB: SHH360 0x82920668
+// FUNCTION: SHH 0x110fe500 ??$array_pool_new@UTRndVertexLight@@@@YAPAUTRndVertexLight@@I@Z // STUB: SHH360 0x8291f2b0
+// FUNCTION: SHH 0x110fe610 ??$array_pool_new@UTRndPixelLight@@@@YAPAUTRndPixelLight@@I@Z // STUB: SHH360 0x8291f360
+// FUNCTION: SHH 0x110fe720 ??$array_pool_new@UTRndLightObjectCacheElement@@@@YAPAUTRndLightObjectCacheElement@@I@Z // FUNCTION: SHH360 0x82920718
+// FUNCTION: SHH 0x110fe820 ??$pool_new@UTRndSector@@@@YAPAUTRndSector@@XZ // STUB: SHH360 0x82920e78
 
 #include "RndRadiance.h"
 #include "../../../Standard/StdTrivialMemoryPool.h"

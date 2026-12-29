@@ -89,7 +89,7 @@ static inline TResourceManager* IResource() { return IEngine()->pRes; }
 
 
 
-void MainReportMemory(const char* pFilename) // FUNCTION: SHH 0x101ed650
+void MainReportMemory(const char* pFilename) // FUNCTION: SHH 0x101ed650 // STUB: SHH360 0x823030a0
 {
 	if (!pFilename)
 	{
@@ -129,7 +129,7 @@ void MainReportMemory(const char* pFilename) // FUNCTION: SHH 0x101ed650
 	s_ppReportFileHandle = &fileHandle;
 }
 
-void MainSummarizeMemory(const char* pFilename) // FUNCTION: SHH 0x101ed960
+void MainSummarizeMemory(const char* pFilename) // FUNCTION: SHH 0x101ed960 // STUB: SHH360 0x82301a58
 {
 	static bool alreadyLogged = false;
 	if (alreadyLogged)
@@ -319,7 +319,7 @@ void MainSummarizeMemory(const char* pFilename) // FUNCTION: SHH 0x101ed960
 
 
 
-TPerformanceTracker::TPerformanceTracker() // FUNCTION: SHH 0x101ee720
+TPerformanceTracker::TPerformanceTracker() // FUNCTION: SHH 0x101ee720 // STUB: SHH360 0x82302218
 {
 	enabled = IStandard->base.pIF->pStaticParams->logFramerate;
 	alreadyLogged = false;
@@ -338,7 +338,7 @@ TPerformanceTracker::TPerformanceTracker() // FUNCTION: SHH 0x101ee720
 
 
 
-void TPerformanceTracker::Frame(float elapsed) // FUNCTION: SHH 0x101ee7f0
+void TPerformanceTracker::Frame(float elapsed) // FUNCTION: SHH 0x101ee7f0 // STUB: SHH360 0x82304638
 {
 
 
@@ -474,7 +474,7 @@ void TPerformanceTracker::Frame(float elapsed) // FUNCTION: SHH 0x101ee7f0
 	}
 }
 
-void TPerformanceTracker::LogOutput() // FUNCTION: SHH 0x101ef2c0
+void TPerformanceTracker::LogOutput() // FUNCTION: SHH 0x101ef2c0 // STUB: SHH360 0x822ff0d0
 {
 	if (!enabled)
 		return;
@@ -610,7 +610,7 @@ void TPerformanceTracker::LogOutput() // FUNCTION: SHH 0x101ef2c0
 
 
 
-void TPerformanceTracker::SetCameraOutput() // FUNCTION: SHH 0x101efce0
+void TPerformanceTracker::SetCameraOutput() // FUNCTION: SHH 0x101efce0 // STUB: SHH360 0x822fc320
 {
 
 	TString displayName(IStandard->base.pIF->pStaticParams->levelName);
@@ -636,7 +636,7 @@ void TPerformanceTracker::SetCameraOutput() // FUNCTION: SHH 0x101efce0
 
 
 
-void TPerformanceTracker::SetCameraFrame(int newFrameNumber) // FUNCTION: SHH 0x101efe50
+void TPerformanceTracker::SetCameraFrame(int newFrameNumber) // FUNCTION: SHH 0x101efe50 // STUB: SHH360 0x822fc428
 {
 	if (enabled)
 	{
@@ -759,7 +759,7 @@ void TPerformanceTracker::SetCameraFrame(int newFrameNumber) // FUNCTION: SHH 0x
 
 
 // TGameMapManager::TGameMapManager
-TGameMapManager::TGameMapManager() // FUNCTION: SHH 0x101f0600
+TGameMapManager::TGameMapManager() // FUNCTION: SHH 0x101f0600 // FUNCTION: SHH360 0x823033c8
 	: m_fJustLoadedMap(false)
 {
 	m_isValid = false;
@@ -773,13 +773,13 @@ TGameMapManager::TGameMapManager() // FUNCTION: SHH 0x101f0600
 
 
 }
-TGameMapManager::~TGameMapManager() // FUNCTION: SHH 0x101f0700
+TGameMapManager::~TGameMapManager() // FUNCTION: SHH 0x101f0700 // FUNCTION: SHH360 0x823022d8
 {
 }
 
 
 
-void TGameMapManager::ManageMap_SetInstances(TArray<IInstance *>& dInstance) // FUNCTION: SHH 0x101f07b0
+void TGameMapManager::ManageMap_SetInstances(TArray<IInstance *>& dInstance) // FUNCTION: SHH 0x101f07b0 // STUB: SHH360 0x82307ce0
 {
 	int i = dInstance.Length();
 	while (i--)
@@ -892,7 +892,7 @@ void TGameMapManager::ManageMap_SetInstances(TArray<IInstance *>& dInstance) // 
 
 
 
-void TGameMapManager::ManageMap_Initialize(const TFileName& mapName) // FUNCTION: SHH 0x101f0ed0
+void TGameMapManager::ManageMap_Initialize(const TFileName& mapName) // FUNCTION: SHH 0x101f0ed0 // STUB: SHH360 0x82304c48
 {
 	m_dSectorInfo.Clear();
 	for (int i = 0; i < m_tempInstances.Length(); i++)
@@ -1112,7 +1112,7 @@ void TGameMapManager::ManageMap_Initialize(const TFileName& mapName) // FUNCTION
 	m_tempInstances.Clear();
 }
 
-void TGameMapManager::ManageMap_ReInitialize() // FUNCTION: SHH 0x101f1b80
+void TGameMapManager::ManageMap_ReInitialize() // FUNCTION: SHH 0x101f1b80 // FUNCTION: SHH360 0x823057c8
 {
 	if (!m_pLevelProperties)
 		m_pLevelProperties = ILevelProperties::GetGlobalInstance();
@@ -1142,7 +1142,7 @@ void TGameMapManager::ManageMap_ReInitialize() // FUNCTION: SHH 0x101f1b80
 
 
 
-void TGameMapManager::ManageMap_ResetPersistentObject(IObject* pPersistent) // FUNCTION: SHH 0x101f1c00
+void TGameMapManager::ManageMap_ResetPersistentObject(IObject* pPersistent) // FUNCTION: SHH 0x101f1c00 // FUNCTION: SHH360 0x822fc980
 {
 	if (pPersistent)
 	{
@@ -1158,7 +1158,7 @@ void TGameMapManager::ManageMap_ResetPersistentObject(IObject* pPersistent) // F
 
 
 
-void TGameMapManager::ManageMap_Free() // FUNCTION: SHH 0x101f1c50
+void TGameMapManager::ManageMap_Free() // FUNCTION: SHH 0x101f1c50 // STUB: SHH360 0x822fc9b0
 {
 	if (!m_isValid)
 		return;
@@ -1193,7 +1193,7 @@ void TGameMapManager::ManageMap_Free() // FUNCTION: SHH 0x101f1c50
 	delete m_pLevelProperties;
 	m_pLevelProperties = NULL;
 }
-bool TGameMapManager::Queue_MapChange(const TString& _name, bool persistItems, bool persistHealth, const TString& message, bool ignoreSequencer) // FUNCTION: SHH 0x101f1d30
+bool TGameMapManager::Queue_MapChange(const TString& _name, bool persistItems, bool persistHealth, const TString& message, bool ignoreSequencer) // FUNCTION: SHH 0x101f1d30 // STUB: SHH360 0x822ffa68
 {
 	m_loadMessage = message;
 
@@ -1252,7 +1252,7 @@ bool TGameMapManager::Queue_MapChange(const TString& _name, bool persistItems, b
 
 	return true;
 }
-bool TGameMapManager::Queue_MainMenu() // FUNCTION: SHH 0x101f2030 // Verify the queued menu flag and spawn-index reset.
+bool TGameMapManager::Queue_MainMenu() // FUNCTION: SHH 0x101f2030 // Verify the queued menu flag and spawn-index reset. // STUB: SHH360 0x822fca68
 {
 	m_queueMainMenu = true;
 	IStandard->base.pIF->pStaticParams->spawnIndex = -1;
@@ -1260,7 +1260,7 @@ bool TGameMapManager::Queue_MainMenu() // FUNCTION: SHH 0x101f2030 // Verify the
 }
 
 
-void TGameMapManager::Frame_Finalize(TGame* pGame) // FUNCTION: SHH 0x101f2060
+void TGameMapManager::Frame_Finalize(TGame* pGame) // FUNCTION: SHH 0x101f2060 // STUB: SHH360 0x823034b8
 {
 	static bool firstRun = true;
 	if (m_queueMainMenu || m_queueMapChange || firstRun)
@@ -1378,13 +1378,13 @@ void TGameMapManager::Frame_Finalize(TGame* pGame) // FUNCTION: SHH 0x101f2060
 
 
 
-void TGameMapManager::Console_Save() // FUNCTION: SHH 0x101f2700
+void TGameMapManager::Console_Save() // FUNCTION: SHH 0x101f2700 // FUNCTION: SHH360 0x822fca98
 {
 	IStandard->base.pIF->lpConsole->SavePreferences();
 	IStandard->base.pIF->lpConsole->SaveVariables();
 }
 // TGameMapManager::SortTimer
-int TGameMapManager::SortTimer(const TGameMapManager::TLoadTimer* p1, const TGameMapManager::TLoadTimer* p2) // FUNCTION: SHH 0x101f2750
+int TGameMapManager::SortTimer(const TGameMapManager::TLoadTimer* p1, const TGameMapManager::TLoadTimer* p2) // FUNCTION: SHH 0x101f2750 // FUNCTION: SHH360 0x822fcaf8
 {
 	if (p1->elapsed > p2->elapsed)
 		return -1;
@@ -1400,7 +1400,7 @@ int TGameMapManager::SortTimer(const TGameMapManager::TLoadTimer* p1, const TGam
 
 
 
-void TGameMapManager::LogLoad() // FUNCTION: SHH 0x101f2790 // Verify the PC assertion and load-time log referents.
+void TGameMapManager::LogLoad() // FUNCTION: SHH 0x101f2790 // Verify the PC assertion and load-time log referents. // STUB: SHH360 0x822ffc88
 {
 	m_dLoadTimeMesh.Sort(SortTimer);
 
@@ -1432,11 +1432,11 @@ void TGameMapManager::LogLoad() // FUNCTION: SHH 0x101f2790 // Verify the PC ass
 
 
 // TGameDecalsXMLPreCacher::TSurface::XML_GetInstName
-const char* TGameDecalsXMLPreCacher::TSurface::XML_GetInstName() const // FUNCTION: SHH 0x10203990
+const char* TGameDecalsXMLPreCacher::TSurface::XML_GetInstName() const // FUNCTION: SHH 0x10203990 // FUNCTION: SHH360 0x822fcb38
 {
 	return XML_GetName();
 }
-inline void TGameDecalsXMLPreCacher::TSurface::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x102039b0
+inline void TGameDecalsXMLPreCacher::TSurface::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x102039b0 // STUB: SHH360 0x82305898
 {
 	TArray<TString> list;
 	f.XML_ChildValueList("Material", list);
@@ -1458,7 +1458,7 @@ inline TGameDecalsXMLPreCacher::TSurface* TGameDecalsXMLPreCacher::TSurfaceContr
 	return 0;
 }
 // TGameDecalsXMLPreCacher::TGenericDecalTemplate::XML_GetInstName
-const char* TGameDecalsXMLPreCacher::TGenericDecalTemplate::XML_GetInstName() const // FUNCTION: SHH 0x101f6a70
+const char* TGameDecalsXMLPreCacher::TGenericDecalTemplate::XML_GetInstName() const // FUNCTION: SHH 0x101f6a70 // FUNCTION: SHH360 0x823023b0
 {
 	return XML_GetName();
 }
@@ -1467,7 +1467,7 @@ inline void TGameDecalsXMLPreCacher::TGenericDecalTemplate::XML_Serialize(TXMLPr
 	f.XML_ElementInstanceList(TSurfaceController(), tempArray, INT_MAX);
 }
 // TGameDecalsXMLPreCacher::TGenericDecalTemplate::~TGenericDecalTemplate
-inline TGameDecalsXMLPreCacher::TGenericDecalTemplate::~TGenericDecalTemplate() // FUNCTION: SHH 0x102035d0 // Inlined by ClearAndDelete; the standalone copy needs its retail caller.
+inline TGameDecalsXMLPreCacher::TGenericDecalTemplate::~TGenericDecalTemplate() // FUNCTION: SHH 0x102035d0 // Inlined by ClearAndDelete; the standalone copy needs its retail caller. // FUNCTION: SHH360 0x823039f0
 {
 	ClearAndDelete(tempArray);
 }
@@ -1475,7 +1475,7 @@ inline TGameDecalsXMLPreCacher::TGenericDecalTemplate::~TGenericDecalTemplate() 
 
 
 
-inline TGameDecalsXMLPreCacher::TGenericDecalTemplate* TGameDecalsXMLPreCacher::TGenericDecalTemplateController::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x10203500
+inline TGameDecalsXMLPreCacher::TGenericDecalTemplate* TGameDecalsXMLPreCacher::TGenericDecalTemplateController::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x10203500 // FUNCTION: SHH360 0x82306dd0
 {
 	if (StrICmp(name, TGenericDecalTemplate::XML_GetName()) == 0)
 	{
@@ -1492,7 +1492,7 @@ inline void TGameDecalsXMLPreCacher::XML_Serialize(TXMLPropertyFormatter& f)
 
 
 // TGameDecalsXMLPreCacher::~TGameDecalsXMLPreCacher
-inline TGameDecalsXMLPreCacher::~TGameDecalsXMLPreCacher() // FUNCTION: SHH 0x101f50c0
+inline TGameDecalsXMLPreCacher::~TGameDecalsXMLPreCacher() // FUNCTION: SHH 0x101f50c0 // FUNCTION: SHH360 0x82305828
 {
 	ClearAndDelete(tempProjTemplates);
 }
@@ -1502,7 +1502,7 @@ inline TGameDecalsXMLPreCacher::~TGameDecalsXMLPreCacher() // FUNCTION: SHH 0x10
 
 
 
-inline void TProjectilePreCacher::TPrimaryBlast::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10201f70
+inline void TProjectilePreCacher::TPrimaryBlast::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10201f70 // FUNCTION: SHH360 0x82305cd0
 {
 	TString explosionFX;
 	f.XML_Attr("ExplosionFX", explosionFX);
@@ -1514,7 +1514,7 @@ inline void TProjectilePreCacher::TExplosiveInfo::XML_Serialize(TXMLPropertyForm
 	TPrimaryBlast primaryBlast;
 	f.XML_Element("PrimaryBlast", primaryBlast, 0, "id");
 }
-inline void TProjectilePreCacher::TRoundInformation::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10201860
+inline void TProjectilePreCacher::TRoundInformation::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10201860 // FUNCTION: SHH360 0x823091f0
 {
 	TExplosiveInfo explosiveInfo;
 	TString string;
@@ -1536,7 +1536,7 @@ inline void TProjectilePreCacher::TRoundInformation::XML_Serialize(TXMLPropertyF
 
 
 // TProjectilePreCacher::TWPTemplate::XML_GetInstName
-const char* TProjectilePreCacher::TWPTemplate::XML_GetInstName() const // FUNCTION: SHH 0x102016d0
+const char* TProjectilePreCacher::TWPTemplate::XML_GetInstName() const // FUNCTION: SHH 0x102016d0 // FUNCTION: SHH360 0x822fcb58
 {
 	return XML_GetName();
 }
@@ -1566,7 +1566,7 @@ inline void TProjectilePreCacher::XML_Serialize(TXMLPropertyFormatter& f)
 
 
 // TProjectilePreCacher::~TProjectilePreCacher
-inline TProjectilePreCacher::~TProjectilePreCacher() // FUNCTION: SHH 0x101f5130
+inline TProjectilePreCacher::~TProjectilePreCacher() // FUNCTION: SHH 0x101f5130 // FUNCTION: SHH360 0x82303a38
 {
 	ClearAndDelete(tempProjTemplates);
 }
@@ -1575,15 +1575,15 @@ inline TProjectilePreCacher::~TProjectilePreCacher() // FUNCTION: SHH 0x101f5130
 
 
 // TSurfacePropsPreCacher::TBasePropertyGroupPreCache::XML_GetInstName
-const char* TSurfacePropsPreCacher::TBasePropertyGroupPreCache::XML_GetInstName() const // FUNCTION: SHH 0x101f7360
+const char* TSurfacePropsPreCacher::TBasePropertyGroupPreCache::XML_GetInstName() const // FUNCTION: SHH 0x101f7360 // FUNCTION: SHH360 0x82302438
 {
 	return XML_GetName();
 }
-const char* TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFacePropertyPreCache::XML_GetInstName() const // FUNCTION: SHH 0x10200240
+const char* TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFacePropertyPreCache::XML_GetInstName() const // FUNCTION: SHH 0x10200240 // FUNCTION: SHH360 0x822fcb98
 {
 	return XML_GetName();
 }
-inline void TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFacePropertyPreCache::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10200260
+inline void TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFacePropertyPreCache::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10200260 // FUNCTION: SHH360 0x82305da0
 {
 	TIDString m_idsBulletImpactVFX;
 	TIDString m_idsShotgunImpactVFX;
@@ -1616,7 +1616,7 @@ inline void TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFaceProper
 
 
 
-inline TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFacePropertyPreCache* TSurfacePropsPreCacher::TBasePropertyGroupPreCache::TBasePropertyControllerPreCache::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x102001b0
+inline TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFacePropertyPreCache* TSurfacePropsPreCacher::TBasePropertyGroupPreCache::TBasePropertyControllerPreCache::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x102001b0 // FUNCTION: SHH360 0x82305fb0
 {
 	if (StrICmp(name, THavokFacePropertyPreCache::XML_GetName()) == 0)
 	{
@@ -1630,7 +1630,7 @@ inline void TSurfacePropsPreCacher::TBasePropertyGroupPreCache::XML_Serialize(TX
 {
 	f.XML_ElementInstanceList(TBasePropertyControllerPreCache(), tempArray, INT_MAX);
 }
-inline TSurfacePropsPreCacher::TBasePropertyGroupPreCache* TSurfacePropsPreCacher::TPropertyGroupControllerPreCache::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x101ffdb0
+inline TSurfacePropsPreCacher::TBasePropertyGroupPreCache* TSurfacePropsPreCacher::TPropertyGroupControllerPreCache::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x101ffdb0 // FUNCTION: SHH360 0x82306ea8
 {
 	if (StrICmp(name, TBasePropertyGroupPreCache::XML_GetName()) == 0)
 	{
@@ -1654,12 +1654,12 @@ inline TSurfacePropsPreCacher::TBasePropertyGroupPreCache::~TBasePropertyGroupPr
 	ClearAndDelete(tempArray);
 }
 
-inline TSurfacePropsPreCacher::~TSurfacePropsPreCacher() // FUNCTION: SHH 0x101f51a0
+inline TSurfacePropsPreCacher::~TSurfacePropsPreCacher() // FUNCTION: SHH 0x101f51a0 // FUNCTION: SHH360 0x82305860
 {
 	ClearAndDelete(tempArray);
 }
 
-bool TGameMapManager::IncludePreCacheStep() // FUNCTION: SHH 0x101f2c60
+bool TGameMapManager::IncludePreCacheStep() // FUNCTION: SHH 0x101f2c60 // STUB: SHH360 0x822fcba8
 {
 	if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->bDisablePrecache)
 		return false;
@@ -1683,7 +1683,7 @@ bool TGameMapManager::IncludePreCacheStep() // FUNCTION: SHH 0x101f2c60
 
 
 
-void TGameMapManager::PreCacheLevelSpecialCases(TString mapName) // FUNCTION: SHH 0x101f2c90
+void TGameMapManager::PreCacheLevelSpecialCases(TString mapName) // FUNCTION: SHH 0x101f2c90 // STUB: SHH360 0x822fe2a0
 {
 	if (IStandard->base.pIF->pRes->IsPackMode())
 		return;
@@ -1751,7 +1751,7 @@ void TGameMapManager::PreCacheLevelSpecialCases(TString mapName) // FUNCTION: SH
 
 
 
-void TGameMapManager::PreCacheGlobalSpecialCases() // FUNCTION: SHH 0x101f3150
+void TGameMapManager::PreCacheGlobalSpecialCases() // FUNCTION: SHH 0x101f3150 // STUB: SHH360 0x8230d170
 {
 	if (IStandard->base.pIF->pRes->IsPackMode())
 		return;
@@ -1841,35 +1841,35 @@ struct IStreamGroup;
 struct TRTTI;
 struct IInteractiveMeshTrigger;
 
-// FUNCTION: SHH 0x101f5620 ??0?$TArray@PAUISectorInfo@@@@QAE@XZ
-// FUNCTION: SHH 0x101f56a0 ??1?$TArray@PAUISectorInfo@@@@UAE@XZ
-// FUNCTION: SHH 0x101f5790 ?Clear@?$TArray@PAUISectorInfo@@@@QAEXXZ
-// FUNCTION: SHH 0x101f5810 ?OnHeapSwitch@?$TArray@PAUISectorInfo@@@@UAEXXZ
-// FUNCTION: SHH 0x101f5850 ?OnHeapReset@?$TArray@PAUISectorInfo@@@@UAEXXZ
-// FUNCTION: SHH 0x101f5910 ?SetLength@?$TArray@PAUISectorInfo@@@@QAEXHABQAUISectorInfo@@@Z
-// FUNCTION: SHH 0x101f5e50 ?Clear@?$TArray@PAUIInstance@@@@QAEXXZ
-// FUNCTION: SHH 0x101f5ed0 ?Remove@?$TArray@PAUIInstance@@@@QAE_NH@Z
-// FUNCTION: SHH 0x101f5f40 ??0?$TArray@PAUIStreamGroup@@@@QAE@XZ
-// FUNCTION: SHH 0x101f5fc0 ??1?$TArray@PAUIStreamGroup@@@@UAE@XZ
-// FUNCTION: SHH 0x101f60b0 ?OnHeapSwitch@?$TArray@PAUIStreamGroup@@@@UAEXXZ
-// FUNCTION: SHH 0x101f60f0 ?OnHeapReset@?$TArray@PAUIStreamGroup@@@@UAEXXZ
-// FUNCTION: SHH 0x101f6220 ??$rtti_cast@UISectorInfo@@@@YAPAUISectorInfo@@PAUTRTTI@@@Z
-// FUNCTION: SHH 0x101f6290 ??$rtti_cast@UIStreamGroup@@@@YAPAUIStreamGroup@@PAUTRTTI@@@Z
-// FUNCTION: SHH 0x101f6300 ??$rtti_cast@UIStreamBucket@@@@YAPAUIStreamBucket@@PAUTRTTI@@@Z
-// FUNCTION: SHH 0x101f6370 ??0?$TArray@PAUIInteractiveMeshTrigger@@@@QAE@XZ
-// FUNCTION: SHH 0x101f63f0 ??1?$TArray@PAUIInteractiveMeshTrigger@@@@UAE@XZ
-// FUNCTION: SHH 0x101f64e0 ?OnHeapSwitch@?$TArray@PAUIInteractiveMeshTrigger@@@@UAEXXZ
-// FUNCTION: SHH 0x101f6520 ?OnHeapReset@?$TArray@PAUIInteractiveMeshTrigger@@@@UAEXXZ
-// FUNCTION: SHH 0x101f9f90 ??_G?$TArray@PAUISectorInfo@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x101fa010 ??_E?$TArray@PAUIStreamGroup@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x101fa050 ??_E?$TArray@PAUIInteractiveMeshTrigger@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x101fa440 ?At@?$TArray@PAUISectorInfo@@@@QAEAAPAUISectorInfo@@H@Z
-// FUNCTION: SHH 0x101fa530 ?Erase@?$TArray@PAUISectorInfo@@@@QAEXPAPAUISectorInfo@@0@Z
-// FUNCTION: SHH 0x101fa610 ?Expand@?$TArray@PAUISectorInfo@@@@AAEXH@Z
-// FUNCTION: SHH 0x101faa30 ?At@?$TArray@PAUIInstance@@@@QAEAAPAUIInstance@@H@Z
-// FUNCTION: SHH 0x101fab20 ?At@?$TArray@PAUIInteractiveMeshTrigger@@@@QAEAAPAUIInteractiveMeshTrigger@@H@Z
-// FUNCTION: SHH 0x101fcfd0 ?SetAllocLength@?$TArray@PAUISectorInfo@@@@QAEXH@Z
-// FUNCTION: SHH 0x101fee30 ?Allocate@?$TArray@PAUISectorInfo@@@@CAPAPAUISectorInfo@@H@Z
+// FUNCTION: SHH 0x101f5620 ??0?$TArray@PAUISectorInfo@@@@QAE@XZ // FUNCTION: SHH360 0x822fcc58
+// FUNCTION: SHH 0x101f56a0 ??1?$TArray@PAUISectorInfo@@@@UAE@XZ // FUNCTION: SHH360 0x82300238
+// FUNCTION: SHH 0x101f5790 ?Clear@?$TArray@PAUISectorInfo@@@@QAEXXZ // FUNCTION: SHH360 0x823002b0
+// FUNCTION: SHH 0x101f5810 ?OnHeapSwitch@?$TArray@PAUISectorInfo@@@@UAEXXZ // FUNCTION: SHH360 0x822fccb0
+// FUNCTION: SHH 0x101f5850 ?OnHeapReset@?$TArray@PAUISectorInfo@@@@UAEXXZ // FUNCTION: SHH360 0x823002f8
+// FUNCTION: SHH 0x101f5910 ?SetLength@?$TArray@PAUISectorInfo@@@@QAEXHABQAUISectorInfo@@@Z // FUNCTION: SHH360 0x82303ab8
+// FUNCTION: SHH 0x101f5e50 ?Clear@?$TArray@PAUIInstance@@@@QAEXXZ // FUNCTION: SHH360 0x82300440
+// FUNCTION: SHH 0x101f5ed0 ?Remove@?$TArray@PAUIInstance@@@@QAE_NH@Z // FUNCTION: SHH360 0x82302550
+// FUNCTION: SHH 0x101f5f40 ??0?$TArray@PAUIStreamGroup@@@@QAE@XZ // FUNCTION: SHH360 0x822fcd50
+// FUNCTION: SHH 0x101f5fc0 ??1?$TArray@PAUIStreamGroup@@@@UAE@XZ // FUNCTION: SHH360 0x82300488
+// FUNCTION: SHH 0x101f60b0 ?OnHeapSwitch@?$TArray@PAUIStreamGroup@@@@UAEXXZ // FUNCTION: SHH360 0x822fcda8
+// FUNCTION: SHH 0x101f60f0 ?OnHeapReset@?$TArray@PAUIStreamGroup@@@@UAEXXZ // FUNCTION: SHH360 0x82300500
+// FUNCTION: SHH 0x101f6220 ??$rtti_cast@UISectorInfo@@@@YAPAUISectorInfo@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x822fe6b8
+// FUNCTION: SHH 0x101f6290 ??$rtti_cast@UIStreamGroup@@@@YAPAUIStreamGroup@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x822fe728
+// FUNCTION: SHH 0x101f6300 ??$rtti_cast@UIStreamBucket@@@@YAPAUIStreamBucket@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x822fe798
+// FUNCTION: SHH 0x101f6370 ??0?$TArray@PAUIInteractiveMeshTrigger@@@@QAE@XZ // FUNCTION: SHH360 0x822fcdc8
+// FUNCTION: SHH 0x101f63f0 ??1?$TArray@PAUIInteractiveMeshTrigger@@@@UAE@XZ // FUNCTION: SHH360 0x82300568
+// FUNCTION: SHH 0x101f64e0 ?OnHeapSwitch@?$TArray@PAUIInteractiveMeshTrigger@@@@UAEXXZ // FUNCTION: SHH360 0x822fce20
+// FUNCTION: SHH 0x101f6520 ?OnHeapReset@?$TArray@PAUIInteractiveMeshTrigger@@@@UAEXXZ // FUNCTION: SHH360 0x823005e0
+// FUNCTION: SHH 0x101f9f90 ??_G?$TArray@PAUISectorInfo@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82300af8
+// FUNCTION: SHH 0x101fa010 ??_E?$TArray@PAUIStreamGroup@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82300b98
+// FUNCTION: SHH 0x101fa050 ??_E?$TArray@PAUIInteractiveMeshTrigger@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82300be8
+// FUNCTION: SHH 0x101fa440 ?At@?$TArray@PAUISectorInfo@@@@QAEAAPAUISectorInfo@@H@Z // FUNCTION: SHH360 0x822fd168
+// FUNCTION: SHH 0x101fa530 ?Erase@?$TArray@PAUISectorInfo@@@@QAEXPAPAUISectorInfo@@0@Z // FUNCTION: SHH360 0x82300dc8
+// FUNCTION: SHH 0x101fa610 ?Expand@?$TArray@PAUISectorInfo@@@@AAEXH@Z // STUB: SHH360 0x823029d8
+// FUNCTION: SHH 0x101faa30 ?At@?$TArray@PAUIInstance@@@@QAEAAPAUIInstance@@H@Z // FUNCTION: SHH360 0x822fd348
+// FUNCTION: SHH 0x101fab20 ?At@?$TArray@PAUIInteractiveMeshTrigger@@@@QAEAAPAUIInteractiveMeshTrigger@@H@Z // FUNCTION: SHH360 0x822fd408
+// FUNCTION: SHH 0x101fcfd0 ?SetAllocLength@?$TArray@PAUISectorInfo@@@@QAEXH@Z // FUNCTION: SHH360 0x82301028
+// FUNCTION: SHH 0x101fee30 ?Allocate@?$TArray@PAUISectorInfo@@@@CAPAPAUISectorInfo@@H@Z // FUNCTION: SHH360 0x822fdd10
 
 template TArray<ISectorInfo*>::TArray();
 template TArray<ISectorInfo*>::~TArray();
@@ -1899,311 +1899,311 @@ template void TArray<ISectorInfo*>::SetAllocLength(int);
 template ISectorInfo** TArray<ISectorInfo*>::Allocate(int);
 
 
-// FUNCTION: SHH 0x101f5090 ??1TPerformanceTracker@@QAE@XZ // Verify the implicit destructor emitted by TGameMapManager.
-// FUNCTION: SHH 0x101f5210 ??0?$TArray@UTNode@TPerformanceTracker@@@@QAE@XZ
+// FUNCTION: SHH 0x101f5090 ??1TPerformanceTracker@@QAE@XZ // Verify the implicit destructor emitted by TGameMapManager. // FUNCTION: SHH360 0x823022d0
+// FUNCTION: SHH 0x101f5210 ??0?$TArray@UTNode@TPerformanceTracker@@@@QAE@XZ // FUNCTION: SHH360 0x822fcbd8
 template TArray<TPerformanceTracker::TNode>::TArray();
-// FUNCTION: SHH 0x101f5290 ??1?$TArray@UTNode@TPerformanceTracker@@@@UAE@XZ
+// FUNCTION: SHH 0x101f5290 ??1?$TArray@UTNode@TPerformanceTracker@@@@UAE@XZ // FUNCTION: SHH360 0x82300158
 template TArray<TPerformanceTracker::TNode>::~TArray();
-// FUNCTION: SHH 0x101f53a0 ?OnHeapSwitch@?$TArray@UTNode@TPerformanceTracker@@@@UAEXXZ
+// FUNCTION: SHH 0x101f53a0 ?OnHeapSwitch@?$TArray@UTNode@TPerformanceTracker@@@@UAEXXZ // FUNCTION: SHH360 0x822fcc30
 template void TArray<TPerformanceTracker::TNode>::OnHeapSwitch();
-// FUNCTION: SHH 0x101f53e0 ?OnHeapReset@?$TArray@UTNode@TPerformanceTracker@@@@UAEXXZ
+// FUNCTION: SHH 0x101f53e0 ?OnHeapReset@?$TArray@UTNode@TPerformanceTracker@@@@UAEXXZ // FUNCTION: SHH360 0x823001d0
 template void TArray<TPerformanceTracker::TNode>::OnHeapReset();
-// FUNCTION: SHH 0x101f54c0 ?Add@?$TArray@UTNode@TPerformanceTracker@@@@QAEHABUTNode@TPerformanceTracker@@@Z
+// FUNCTION: SHH 0x101f54c0 ?Add@?$TArray@UTNode@TPerformanceTracker@@@@QAEHABUTNode@TPerformanceTracker@@@Z // STUB: SHH360 0x823041f0
 template int TArray<TPerformanceTracker::TNode>::Add(TPerformanceTracker::TNode const&);
-// FUNCTION: SHH 0x101f5a10 ??0?$TArray@UTLoadTimer@TGameMapManager@@@@QAE@XZ
+// FUNCTION: SHH 0x101f5a10 ??0?$TArray@UTLoadTimer@TGameMapManager@@@@QAE@XZ // FUNCTION: SHH360 0x822fccd0
 template TArray<TGameMapManager::TLoadTimer>::TArray();
-// FUNCTION: SHH 0x101f5a90 ??1?$TArray@UTLoadTimer@TGameMapManager@@@@UAE@XZ
+// FUNCTION: SHH 0x101f5a90 ??1?$TArray@UTLoadTimer@TGameMapManager@@@@UAE@XZ // FUNCTION: SHH360 0x82300360
 template TArray<TGameMapManager::TLoadTimer>::~TArray();
-// FUNCTION: SHH 0x101f5ba0 ?OnHeapSwitch@?$TArray@UTLoadTimer@TGameMapManager@@@@UAEXXZ
+// FUNCTION: SHH 0x101f5ba0 ?OnHeapSwitch@?$TArray@UTLoadTimer@TGameMapManager@@@@UAEXXZ // FUNCTION: SHH360 0x822fcd28
 template void TArray<TGameMapManager::TLoadTimer>::OnHeapSwitch();
-// FUNCTION: SHH 0x101f5be0 ?OnHeapReset@?$TArray@UTLoadTimer@TGameMapManager@@@@UAEXXZ
+// FUNCTION: SHH 0x101f5be0 ?OnHeapReset@?$TArray@UTLoadTimer@TGameMapManager@@@@UAEXXZ // FUNCTION: SHH360 0x823003d8
 template void TArray<TGameMapManager::TLoadTimer>::OnHeapReset();
-// FUNCTION: SHH 0x101f5cc0 ?Add@?$TArray@UTLoadTimer@TGameMapManager@@@@QAEHABUTLoadTimer@TGameMapManager@@@Z
+// FUNCTION: SHH 0x101f5cc0 ?Add@?$TArray@UTLoadTimer@TGameMapManager@@@@QAEHABUTLoadTimer@TGameMapManager@@@Z // FUNCTION: SHH360 0x823042b8
 template int TArray<TGameMapManager::TLoadTimer>::Add(TGameMapManager::TLoadTimer const&);
-// FUNCTION: SHH 0x101f5e20 ?Sort@?$TArray@UTLoadTimer@TGameMapManager@@@@QAEXP6AHPBUTLoadTimer@TGameMapManager@@0@Z@Z
+// FUNCTION: SHH 0x101f5e20 ?Sort@?$TArray@UTLoadTimer@TGameMapManager@@@@QAEXP6AHPBUTLoadTimer@TGameMapManager@@0@Z@Z // FUNCTION: SHH360 0x822fe610
 template void TArray<TGameMapManager::TLoadTimer>::Sort(int (__cdecl*)(TGameMapManager::TLoadTimer const*, TGameMapManager::TLoadTimer const*));
-// FUNCTION: SHH 0x101f9f50 ??_E?$TArray@UTNode@TPerformanceTracker@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x101f9fd0 ??_G?$TArray@UTLoadTimer@TGameMapManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x101fa1d0 ?At@?$TArray@UTNode@TPerformanceTracker@@@@QAEAAUTNode@TPerformanceTracker@@H@Z
+// FUNCTION: SHH 0x101f9f50 ??_E?$TArray@UTNode@TPerformanceTracker@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82300aa8
+// FUNCTION: SHH 0x101f9fd0 ??_G?$TArray@UTLoadTimer@TGameMapManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82300b48
+// FUNCTION: SHH 0x101fa1d0 ?At@?$TArray@UTNode@TPerformanceTracker@@@@QAEAAUTNode@TPerformanceTracker@@H@Z // STUB: SHH360 0x822fd0e0
 template TPerformanceTracker::TNode& TArray<TPerformanceTracker::TNode>::At(int);
-// FUNCTION: SHH 0x101fa2c0 ?Expand@?$TArray@UTNode@TPerformanceTracker@@@@AAEXH@Z
+// FUNCTION: SHH 0x101fa2c0 ?Expand@?$TArray@UTNode@TPerformanceTracker@@@@AAEXH@Z // STUB: SHH360 0x82303c10
 template void TArray<TPerformanceTracker::TNode>::Expand(int);
-// FUNCTION: SHH 0x101fa360 ?MoveToNewBuffer@?$TArray@UTNode@TPerformanceTracker@@@@AAEXXZ
+// FUNCTION: SHH 0x101fa360 ?MoveToNewBuffer@?$TArray@UTNode@TPerformanceTracker@@@@AAEXXZ // STUB: SHH360 0x82302958
 template void TArray<TPerformanceTracker::TNode>::MoveToNewBuffer();
-// FUNCTION: SHH 0x101fa6b0 ?At@?$TArray@UTLoadTimer@TGameMapManager@@@@QAEAAUTLoadTimer@TGameMapManager@@H@Z // Verify emission from the reconstructed LogLoad caller.
-// FUNCTION: SHH 0x101fa7a0 ?Sort@?$TArray@UTLoadTimer@TGameMapManager@@@@QAEXHHP6AHPBUTLoadTimer@TGameMapManager@@0@Z@Z
+// FUNCTION: SHH 0x101fa6b0 ?At@?$TArray@UTLoadTimer@TGameMapManager@@@@QAEAAUTLoadTimer@TGameMapManager@@H@Z // Verify emission from the reconstructed LogLoad caller. // FUNCTION: SHH360 0x822fd210
+// FUNCTION: SHH 0x101fa7a0 ?Sort@?$TArray@UTLoadTimer@TGameMapManager@@@@QAEXHHP6AHPBUTLoadTimer@TGameMapManager@@0@Z@Z // FUNCTION: SHH360 0x822fd298
 template void TArray<TGameMapManager::TLoadTimer>::Sort(int, int, int (__cdecl*)(TGameMapManager::TLoadTimer const*, TGameMapManager::TLoadTimer const*));
-// FUNCTION: SHH 0x101fa8b0 ?Expand@?$TArray@UTLoadTimer@TGameMapManager@@@@AAEXH@Z
+// FUNCTION: SHH 0x101fa8b0 ?Expand@?$TArray@UTLoadTimer@TGameMapManager@@@@AAEXH@Z // STUB: SHH360 0x82303cb8
 template void TArray<TGameMapManager::TLoadTimer>::Expand(int);
-// FUNCTION: SHH 0x101fa950 ?MoveToNewBuffer@?$TArray@UTLoadTimer@TGameMapManager@@@@AAEXXZ
+// FUNCTION: SHH 0x101fa950 ?MoveToNewBuffer@?$TArray@UTLoadTimer@TGameMapManager@@@@AAEXXZ // FUNCTION: SHH360 0x82302a80
 template void TArray<TGameMapManager::TLoadTimer>::MoveToNewBuffer();
-// FUNCTION: SHH 0x101fcd50 ?SetAllocLength@?$TArray@UTNode@TPerformanceTracker@@@@QAEXH@Z
+// FUNCTION: SHH 0x101fcd50 ?SetAllocLength@?$TArray@UTNode@TPerformanceTracker@@@@QAEXH@Z // STUB: SHH360 0x82302b20
 template void TArray<TPerformanceTracker::TNode>::SetAllocLength(int);
-// FUNCTION: SHH 0x101fcf80 ?Allocate@?$TArray@UTNode@TPerformanceTracker@@@@CAPAUTNode@TPerformanceTracker@@H@Z
+// FUNCTION: SHH 0x101fcf80 ?Allocate@?$TArray@UTNode@TPerformanceTracker@@@@CAPAUTNode@TPerformanceTracker@@H@Z // STUB: SHH360 0x822fd978
 template TPerformanceTracker::TNode* TArray<TPerformanceTracker::TNode>::Allocate(int);
-// FUNCTION: SHH 0x101fd180 ?SetAllocLength@?$TArray@UTLoadTimer@TGameMapManager@@@@QAEXH@Z
+// FUNCTION: SHH 0x101fd180 ?SetAllocLength@?$TArray@UTLoadTimer@TGameMapManager@@@@QAEXH@Z // FUNCTION: SHH360 0x82302c10
 template void TArray<TGameMapManager::TLoadTimer>::SetAllocLength(int);
-// FUNCTION: SHH 0x101fd3b0 ?Allocate@?$TArray@UTLoadTimer@TGameMapManager@@@@CAPAUTLoadTimer@TGameMapManager@@H@Z
-// FUNCTION: SHH 0x101fed20 ?Erase@?$TArray@UTNode@TPerformanceTracker@@@@QAEXPAUTNode@TPerformanceTracker@@0@Z
+// FUNCTION: SHH 0x101fd3b0 ?Allocate@?$TArray@UTLoadTimer@TGameMapManager@@@@CAPAUTLoadTimer@TGameMapManager@@H@Z // FUNCTION: SHH360 0x822fd9a8
+// FUNCTION: SHH 0x101fed20 ?Erase@?$TArray@UTNode@TPerformanceTracker@@@@QAEXPAUTNode@TPerformanceTracker@@0@Z // STUB: SHH360 0x822fe978
 template void TArray<TPerformanceTracker::TNode>::Erase(TPerformanceTracker::TNode*, TPerformanceTracker::TNode*);
-// FUNCTION: SHH 0x101fee80 ?Erase@?$TArray@UTLoadTimer@TGameMapManager@@@@QAEXPAUTLoadTimer@TGameMapManager@@0@Z
+// FUNCTION: SHH 0x101fee80 ?Erase@?$TArray@UTLoadTimer@TGameMapManager@@@@QAEXPAUTLoadTimer@TGameMapManager@@0@Z // FUNCTION: SHH360 0x822feab0
 template void TArray<TGameMapManager::TLoadTimer>::Erase(TGameMapManager::TLoadTimer*, TGameMapManager::TLoadTimer*);
 
-// FUNCTION: SHH 0x101f66c0 ??0?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@QAE@XZ
+// FUNCTION: SHH 0x101f66c0 ??0?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@QAE@XZ // FUNCTION: SHH360 0x822fcec0
 template TArray<TGameDecalsXMLPreCacher::TGenericDecalTemplate*>::TArray();
-// FUNCTION: SHH 0x101f6740 ??1?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@UAE@XZ
+// FUNCTION: SHH 0x101f6740 ??1?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@UAE@XZ // FUNCTION: SHH360 0x82300728
 template TArray<TGameDecalsXMLPreCacher::TGenericDecalTemplate*>::~TArray();
-// FUNCTION: SHH 0x101f6830 ?OnHeapSwitch@?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@UAEXXZ
+// FUNCTION: SHH 0x101f6830 ?OnHeapSwitch@?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@UAEXXZ // FUNCTION: SHH360 0x822fcf18
 template void TArray<TGameDecalsXMLPreCacher::TGenericDecalTemplate*>::OnHeapSwitch();
-// FUNCTION: SHH 0x101f6870 ?OnHeapReset@?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@UAEXXZ
+// FUNCTION: SHH 0x101f6870 ?OnHeapReset@?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@UAEXXZ // FUNCTION: SHH360 0x823007a0
 template void TArray<TGameDecalsXMLPreCacher::TGenericDecalTemplate*>::OnHeapReset();
-// FUNCTION: SHH 0x101f6930 ??$ClearAndDelete@U?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@@@YAXAAU?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@@Z
+// FUNCTION: SHH 0x101f6930 ??$ClearAndDelete@U?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@@@YAXAAU?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@@Z // FUNCTION: SHH360 0x82304378
 template void ClearAndDelete<TArray<TGameDecalsXMLPreCacher::TGenericDecalTemplate*> >(TArray<TGameDecalsXMLPreCacher::TGenericDecalTemplate*>&);
-// FUNCTION: SHH 0x101f6a90 ??1?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@UAE@XZ
+// FUNCTION: SHH 0x101f6a90 ??1?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@UAE@XZ // FUNCTION: SHH360 0x82300648
 template TArray<TGameDecalsXMLPreCacher::TSurface*>::~TArray();
-// FUNCTION: SHH 0x101f6b80 ?OnHeapSwitch@?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@UAEXXZ
+// FUNCTION: SHH 0x101f6b80 ?OnHeapSwitch@?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@UAEXXZ // FUNCTION: SHH360 0x822fcea0
 template void TArray<TGameDecalsXMLPreCacher::TSurface*>::OnHeapSwitch();
-// FUNCTION: SHH 0x101f6bc0 ?OnHeapReset@?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@UAEXXZ
+// FUNCTION: SHH 0x101f6bc0 ?OnHeapReset@?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@UAEXXZ // FUNCTION: SHH360 0x823006c0
 template void TArray<TGameDecalsXMLPreCacher::TSurface*>::OnHeapReset();
-// FUNCTION: SHH 0x101f6c80 ??$ClearAndDelete@U?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@@@YAXAAU?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@@Z
+// FUNCTION: SHH 0x101f6c80 ??$ClearAndDelete@U?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@@@YAXAAU?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@@Z // FUNCTION: SHH360 0x823025b0
 template void ClearAndDelete<TArray<TGameDecalsXMLPreCacher::TSurface*> >(TArray<TGameDecalsXMLPreCacher::TSurface*>&);
-// FUNCTION: SHH 0x101f6d20 ??1?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@UAE@XZ
+// FUNCTION: SHH 0x101f6d20 ??1?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@UAE@XZ // FUNCTION: SHH360 0x82300808
 template TArray<TProjectilePreCacher::TWPTemplate*>::~TArray();
-// FUNCTION: SHH 0x101f6e10 ?OnHeapSwitch@?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@UAEXXZ
+// FUNCTION: SHH 0x101f6e10 ?OnHeapSwitch@?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@UAEXXZ // FUNCTION: SHH360 0x822fcf90
 template void TArray<TProjectilePreCacher::TWPTemplate*>::OnHeapSwitch();
-// FUNCTION: SHH 0x101f6e50 ?OnHeapReset@?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@UAEXXZ
+// FUNCTION: SHH 0x101f6e50 ?OnHeapReset@?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@UAEXXZ // FUNCTION: SHH360 0x82300880
 template void TArray<TProjectilePreCacher::TWPTemplate*>::OnHeapReset();
-// FUNCTION: SHH 0x101f6f10 ??$ClearAndDelete@U?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@@@YAXAAU?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@@Z
+// FUNCTION: SHH 0x101f6f10 ??$ClearAndDelete@U?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@@@YAXAAU?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@@Z // FUNCTION: SHH360 0x823026e8
 template void ClearAndDelete<TArray<TProjectilePreCacher::TWPTemplate*> >(TArray<TProjectilePreCacher::TWPTemplate*>&);
-// FUNCTION: SHH 0x101f6fb0 ??0?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAE@XZ
+// FUNCTION: SHH 0x101f6fb0 ??0?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAE@XZ // FUNCTION: SHH360 0x822fd028
 template TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache*>::TArray();
-// FUNCTION: SHH 0x101f7030 ??1?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@UAE@XZ
+// FUNCTION: SHH 0x101f7030 ??1?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@UAE@XZ // FUNCTION: SHH360 0x823009c8
 template TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache*>::~TArray();
-// FUNCTION: SHH 0x101f7120 ?OnHeapSwitch@?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@UAEXXZ
+// FUNCTION: SHH 0x101f7120 ?OnHeapSwitch@?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@UAEXXZ // FUNCTION: SHH360 0x822fd080
 template void TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache*>::OnHeapSwitch();
-// FUNCTION: SHH 0x101f7160 ?OnHeapReset@?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@UAEXXZ
+// FUNCTION: SHH 0x101f7160 ?OnHeapReset@?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@UAEXXZ // FUNCTION: SHH360 0x82300a40
 template void TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache*>::OnHeapReset();
-// FUNCTION: SHH 0x101f7220 ??$ClearAndDelete@U?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@@@YAXAAU?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@@Z
+// FUNCTION: SHH 0x101f7220 ??$ClearAndDelete@U?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@@@YAXAAU?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@@Z // FUNCTION: SHH360 0x823044d8
 template void ClearAndDelete<TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache*> >(TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache*>&);
-// FUNCTION: SHH 0x101f7380 ??1?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@UAE@XZ
+// FUNCTION: SHH 0x101f7380 ??1?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@UAE@XZ // FUNCTION: SHH360 0x823008e8
 template TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFacePropertyPreCache*>::~TArray();
-// FUNCTION: SHH 0x101f7470 ?OnHeapSwitch@?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@UAEXXZ
+// FUNCTION: SHH 0x101f7470 ?OnHeapSwitch@?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@UAEXXZ // FUNCTION: SHH360 0x822fd008
 template void TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFacePropertyPreCache*>::OnHeapSwitch();
-// FUNCTION: SHH 0x101f74b0 ?OnHeapReset@?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@UAEXXZ
+// FUNCTION: SHH 0x101f74b0 ?OnHeapReset@?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@UAEXXZ // FUNCTION: SHH360 0x82300960
 template void TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFacePropertyPreCache*>::OnHeapReset();
-// FUNCTION: SHH 0x101f7570 ??$ClearAndDelete@U?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@@@YAXAAU?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@@Z
+// FUNCTION: SHH 0x101f7570 ??$ClearAndDelete@U?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@@@YAXAAU?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@@Z // FUNCTION: SHH360 0x82302820
 template void ClearAndDelete<TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFacePropertyPreCache*> >(TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFacePropertyPreCache*>&);
-// FUNCTION: SHH 0x101fa090 ??_G?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x101fa0d0 ??_E?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x101fa110 ??_E?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x101fa150 ??_E?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x101fa190 ??_G?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x101fac10 ?Clear@?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@QAEXXZ
+// FUNCTION: SHH 0x101fa090 ??_G?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82300c38
+// FUNCTION: SHH 0x101fa0d0 ??_E?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82300c88
+// FUNCTION: SHH 0x101fa110 ??_E?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82300cd8
+// FUNCTION: SHH 0x101fa150 ??_E?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82300d28
+// FUNCTION: SHH 0x101fa190 ??_G?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82300d78
+// FUNCTION: SHH 0x101fac10 ?Clear@?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@QAEXXZ // FUNCTION: SHH360 0x82300e70
 template void TArray<TGameDecalsXMLPreCacher::TSurface*>::Clear();
-// FUNCTION: SHH 0x101fac90 ?Clear@?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@QAEXXZ
+// FUNCTION: SHH 0x101fac90 ?Clear@?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@QAEXXZ // FUNCTION: SHH360 0x82300eb8
 template void TArray<TGameDecalsXMLPreCacher::TGenericDecalTemplate*>::Clear();
-// FUNCTION: SHH 0x101fad10 ?Clear@?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@QAEXXZ
+// FUNCTION: SHH 0x101fad10 ?Clear@?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@QAEXXZ // FUNCTION: SHH360 0x82300f00
 template void TArray<TProjectilePreCacher::TWPTemplate*>::Clear();
-// FUNCTION: SHH 0x101fad90 ?Clear@?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAEXXZ
+// FUNCTION: SHH 0x101fad90 ?Clear@?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAEXXZ // FUNCTION: SHH360 0x82300f48
 template void TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFacePropertyPreCache*>::Clear();
-// FUNCTION: SHH 0x101fae10 ?Clear@?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAEXXZ
+// FUNCTION: SHH 0x101fae10 ?Clear@?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAEXXZ // FUNCTION: SHH360 0x82300f90
 template void TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache*>::Clear();
-// FUNCTION: SHH 0x101fd400 ?At@?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@QAEAAPAUTSurface@TGameDecalsXMLPreCacher@@H@Z
+// FUNCTION: SHH 0x101fd400 ?At@?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@QAEAAPAUTSurface@TGameDecalsXMLPreCacher@@H@Z // FUNCTION: SHH360 0x822fd9f0
 template TGameDecalsXMLPreCacher::TSurface*& TArray<TGameDecalsXMLPreCacher::TSurface*>::At(int);
 // FUNCTION: SHH 0x101fd4f0 ??4?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@QAEAAU0@ABU0@@Z
 template TArray<TGameDecalsXMLPreCacher::TGenericDecalTemplate*>& TArray<TGameDecalsXMLPreCacher::TGenericDecalTemplate*>::operator=(TArray<TGameDecalsXMLPreCacher::TGenericDecalTemplate*> const&);
-// FUNCTION: SHH 0x101fd5d0 ?At@?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@QAEAAPAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@H@Z
+// FUNCTION: SHH 0x101fd5d0 ?At@?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@QAEAAPAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@H@Z // FUNCTION: SHH360 0x822fda80
 template TGameDecalsXMLPreCacher::TGenericDecalTemplate*& TArray<TGameDecalsXMLPreCacher::TGenericDecalTemplate*>::At(int);
-// FUNCTION: SHH 0x101fd6c0 ?Add@?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@QAEHABQAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@Z
+// FUNCTION: SHH 0x101fd6c0 ?Add@?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@QAEHABQAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@Z // FUNCTION: SHH360 0x82303e40
 template int TArray<TGameDecalsXMLPreCacher::TGenericDecalTemplate*>::Add(TGameDecalsXMLPreCacher::TGenericDecalTemplate* const&);
 // FUNCTION: SHH 0x101fd820 ??4?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@QAEAAU0@ABU0@@Z
 template TArray<TProjectilePreCacher::TWPTemplate*>& TArray<TProjectilePreCacher::TWPTemplate*>::operator=(TArray<TProjectilePreCacher::TWPTemplate*> const&);
-// FUNCTION: SHH 0x101fd900 ?At@?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@QAEAAPAUTWPTemplate@TProjectilePreCacher@@H@Z
+// FUNCTION: SHH 0x101fd900 ?At@?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@QAEAAPAUTWPTemplate@TProjectilePreCacher@@H@Z // FUNCTION: SHH360 0x822fdb10
 template TProjectilePreCacher::TWPTemplate*& TArray<TProjectilePreCacher::TWPTemplate*>::At(int);
-// FUNCTION: SHH 0x101fd9f0 ?Add@?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@QAEHABQAUTWPTemplate@TProjectilePreCacher@@@Z
+// FUNCTION: SHH 0x101fd9f0 ?Add@?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@QAEHABQAUTWPTemplate@TProjectilePreCacher@@@Z // FUNCTION: SHH360 0x82303f20
 template int TArray<TProjectilePreCacher::TWPTemplate*>::Add(TProjectilePreCacher::TWPTemplate* const&);
-// FUNCTION: SHH 0x101fdb50 ?At@?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAEAAPAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@H@Z
+// FUNCTION: SHH 0x101fdb50 ?At@?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAEAAPAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@H@Z // FUNCTION: SHH360 0x822fdba0
 template TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFacePropertyPreCache*& TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFacePropertyPreCache*>::At(int);
 // FUNCTION: SHH 0x101fdc40 ??4?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAEAAU0@ABU0@@Z
 template TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache*>& TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache*>::operator=(TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache*> const&);
-// FUNCTION: SHH 0x101fdd20 ?At@?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAEAAPAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@H@Z
+// FUNCTION: SHH 0x101fdd20 ?At@?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAEAAPAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@H@Z // FUNCTION: SHH360 0x822fdc30
 template TSurfacePropsPreCacher::TBasePropertyGroupPreCache*& TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache*>::At(int);
-// FUNCTION: SHH 0x101fde10 ?Add@?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAEHABQAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@Z
+// FUNCTION: SHH 0x101fde10 ?Add@?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAEHABQAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@Z // FUNCTION: SHH360 0x823040e0
 template int TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache*>::Add(TSurfacePropsPreCacher::TBasePropertyGroupPreCache* const&);
 // FUNCTION: SHH 0x101fef80 ?Reset@?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@QAEXXZ
 template void TArray<TGameDecalsXMLPreCacher::TGenericDecalTemplate*>::Reset();
 // FUNCTION: SHH 0x101ff030 ?Add@?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@QAEXABU1@@Z
 template void TArray<TGameDecalsXMLPreCacher::TGenericDecalTemplate*>::Add(TArray<TGameDecalsXMLPreCacher::TGenericDecalTemplate*> const&);
-// FUNCTION: SHH 0x101ff0c0 ?Erase@?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@QAEXPAPAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@0@Z
+// FUNCTION: SHH 0x101ff0c0 ?Erase@?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@QAEXPAPAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@0@Z // FUNCTION: SHH360 0x822fedb0
 template void TArray<TGameDecalsXMLPreCacher::TGenericDecalTemplate*>::Erase(TGameDecalsXMLPreCacher::TGenericDecalTemplate**, TGameDecalsXMLPreCacher::TGenericDecalTemplate**);
-// FUNCTION: SHH 0x101ff1a0 ?Expand@?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@AAEXH@Z
+// FUNCTION: SHH 0x101ff1a0 ?Expand@?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@AAEXH@Z // STUB: SHH360 0x82302e00
 template void TArray<TGameDecalsXMLPreCacher::TGenericDecalTemplate*>::Expand(int);
-// FUNCTION: SHH 0x101ff240 ?MoveToNewBuffer@?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@AAEXXZ
+// FUNCTION: SHH 0x101ff240 ?MoveToNewBuffer@?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@AAEXXZ // FUNCTION: SHH360 0x823012a0
 template void TArray<TGameDecalsXMLPreCacher::TGenericDecalTemplate*>::MoveToNewBuffer();
 // FUNCTION: SHH 0x101ff2f0 ?Reset@?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@QAEXXZ
 template void TArray<TProjectilePreCacher::TWPTemplate*>::Reset();
 // FUNCTION: SHH 0x101ff3a0 ?Add@?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@QAEXABU1@@Z
 template void TArray<TProjectilePreCacher::TWPTemplate*>::Add(TArray<TProjectilePreCacher::TWPTemplate*> const&);
-// FUNCTION: SHH 0x101ff430 ?Erase@?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@QAEXPAPAUTWPTemplate@TProjectilePreCacher@@0@Z
+// FUNCTION: SHH 0x101ff430 ?Erase@?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@QAEXPAPAUTWPTemplate@TProjectilePreCacher@@0@Z // FUNCTION: SHH360 0x822fee78
 template void TArray<TProjectilePreCacher::TWPTemplate*>::Erase(TProjectilePreCacher::TWPTemplate**, TProjectilePreCacher::TWPTemplate**);
-// FUNCTION: SHH 0x101ff510 ?Expand@?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@AAEXH@Z
+// FUNCTION: SHH 0x101ff510 ?Expand@?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@AAEXH@Z // STUB: SHH360 0x82302ea8
 template void TArray<TProjectilePreCacher::TWPTemplate*>::Expand(int);
-// FUNCTION: SHH 0x101ff5b0 ?MoveToNewBuffer@?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@AAEXXZ
+// FUNCTION: SHH 0x101ff5b0 ?MoveToNewBuffer@?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@AAEXXZ // FUNCTION: SHH360 0x82301330
 template void TArray<TProjectilePreCacher::TWPTemplate*>::MoveToNewBuffer();
 // FUNCTION: SHH 0x101ff660 ?Reset@?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAEXXZ
 template void TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache*>::Reset();
 // FUNCTION: SHH 0x101ff710 ?Add@?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAEXABU1@@Z
 template void TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache*>::Add(TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache*> const&);
-// FUNCTION: SHH 0x101ff7a0 ?Erase@?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAEXPAPAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@0@Z
+// FUNCTION: SHH 0x101ff7a0 ?Erase@?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAEXPAPAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@0@Z // FUNCTION: SHH360 0x822ff008
 template void TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache*>::Erase(TSurfacePropsPreCacher::TBasePropertyGroupPreCache**, TSurfacePropsPreCacher::TBasePropertyGroupPreCache**);
-// FUNCTION: SHH 0x101ff880 ?Expand@?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@AAEXH@Z
+// FUNCTION: SHH 0x101ff880 ?Expand@?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@AAEXH@Z // STUB: SHH360 0x82302ff8
 template void TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache*>::Expand(int);
-// FUNCTION: SHH 0x101ff920 ?MoveToNewBuffer@?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@AAEXXZ
+// FUNCTION: SHH 0x101ff920 ?MoveToNewBuffer@?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@AAEXXZ // FUNCTION: SHH360 0x82301450
 template void TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache*>::MoveToNewBuffer();
-// FUNCTION: SHH 0x101ffec0 ??0?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAE@XZ
+// FUNCTION: SHH 0x101ffec0 ??0?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAE@XZ // FUNCTION: SHH360 0x822fcfb0
 template TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFacePropertyPreCache*>::TArray();
-// FUNCTION: SHH 0x10200f10 ?Add@?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAEHABQAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@Z
+// FUNCTION: SHH 0x10200f10 ?Add@?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAEHABQAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@Z // FUNCTION: SHH360 0x82304000
 template int TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFacePropertyPreCache*>::Add(TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFacePropertyPreCache* const&);
-// FUNCTION: SHH 0x10201070 ?Expand@?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@AAEXH@Z
+// FUNCTION: SHH 0x10201070 ?Expand@?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@AAEXH@Z // STUB: SHH360 0x82302f50
 template void TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFacePropertyPreCache*>::Expand(int);
-// FUNCTION: SHH 0x10201110 ?MoveToNewBuffer@?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@AAEXXZ
+// FUNCTION: SHH 0x10201110 ?MoveToNewBuffer@?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@AAEXXZ // FUNCTION: SHH360 0x823013c0
 template void TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFacePropertyPreCache*>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10203650 ??0?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@QAE@XZ
+// FUNCTION: SHH 0x10203650 ??0?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@QAE@XZ // FUNCTION: SHH360 0x822fce48
 template TArray<TGameDecalsXMLPreCacher::TSurface*>::TArray();
-// FUNCTION: SHH 0x10204570 ?Add@?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@QAEHABQAUTSurface@TGameDecalsXMLPreCacher@@@Z
+// FUNCTION: SHH 0x10204570 ?Add@?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@QAEHABQAUTSurface@TGameDecalsXMLPreCacher@@@Z // FUNCTION: SHH360 0x82303d60
 template int TArray<TGameDecalsXMLPreCacher::TSurface*>::Add(TGameDecalsXMLPreCacher::TSurface* const&);
-// FUNCTION: SHH 0x102046d0 ?Expand@?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@AAEXH@Z
+// FUNCTION: SHH 0x102046d0 ?Expand@?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@AAEXH@Z // STUB: SHH360 0x82302d58
 template void TArray<TGameDecalsXMLPreCacher::TSurface*>::Expand(int);
-// FUNCTION: SHH 0x10204770 ?MoveToNewBuffer@?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@AAEXXZ
+// FUNCTION: SHH 0x10204770 ?MoveToNewBuffer@?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@AAEXXZ // FUNCTION: SHH360 0x82301210
 template void TArray<TGameDecalsXMLPreCacher::TSurface*>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10204910 ?SetAllocLength@?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@QAEXH@Z
+// FUNCTION: SHH 0x10204910 ?SetAllocLength@?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@QAEXH@Z // FUNCTION: SHH360 0x823014e0
 template void TArray<TGameDecalsXMLPreCacher::TSurface*>::SetAllocLength(int);
-// FUNCTION: SHH 0x10204ac0 ?Allocate@?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@CAPAPAUTSurface@TGameDecalsXMLPreCacher@@H@Z
+// FUNCTION: SHH 0x10204ac0 ?Allocate@?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@CAPAPAUTSurface@TGameDecalsXMLPreCacher@@H@Z // FUNCTION: SHH360 0x822fde00
 template TGameDecalsXMLPreCacher::TSurface** TArray<TGameDecalsXMLPreCacher::TSurface*>::Allocate(int);
-// FUNCTION: SHH 0x10204b10 ?SetAllocLength@?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@QAEXH@Z
+// FUNCTION: SHH 0x10204b10 ?SetAllocLength@?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@QAEXH@Z // FUNCTION: SHH360 0x823015f8
 template void TArray<TGameDecalsXMLPreCacher::TGenericDecalTemplate*>::SetAllocLength(int);
-// FUNCTION: SHH 0x10204cc0 ?Allocate@?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@CAPAPAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@H@Z
+// FUNCTION: SHH 0x10204cc0 ?Allocate@?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@CAPAPAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@H@Z // FUNCTION: SHH360 0x822fde28
 template TGameDecalsXMLPreCacher::TGenericDecalTemplate** TArray<TGameDecalsXMLPreCacher::TGenericDecalTemplate*>::Allocate(int);
 // FUNCTION: SHH 0x10204d10 ??$Add@PBQAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@QAEXPBQAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@0@Z
 template void TArray<TGameDecalsXMLPreCacher::TGenericDecalTemplate*>::Add<TGameDecalsXMLPreCacher::TGenericDecalTemplate* const*>(TGameDecalsXMLPreCacher::TGenericDecalTemplate* const*, TGameDecalsXMLPreCacher::TGenericDecalTemplate* const*);
-// FUNCTION: SHH 0x10204d50 ?SetAllocLength@?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@QAEXH@Z
+// FUNCTION: SHH 0x10204d50 ?SetAllocLength@?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@QAEXH@Z // FUNCTION: SHH360 0x82301710
 template void TArray<TProjectilePreCacher::TWPTemplate*>::SetAllocLength(int);
-// FUNCTION: SHH 0x10204f00 ?Allocate@?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@CAPAPAUTWPTemplate@TProjectilePreCacher@@H@Z
+// FUNCTION: SHH 0x10204f00 ?Allocate@?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@CAPAPAUTWPTemplate@TProjectilePreCacher@@H@Z // FUNCTION: SHH360 0x822fde50
 template TProjectilePreCacher::TWPTemplate** TArray<TProjectilePreCacher::TWPTemplate*>::Allocate(int);
 // FUNCTION: SHH 0x10204f50 ??$Add@PBQAUTWPTemplate@TProjectilePreCacher@@@?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@QAEXPBQAUTWPTemplate@TProjectilePreCacher@@0@Z
 template void TArray<TProjectilePreCacher::TWPTemplate*>::Add<TProjectilePreCacher::TWPTemplate* const*>(TProjectilePreCacher::TWPTemplate* const*, TProjectilePreCacher::TWPTemplate* const*);
-// FUNCTION: SHH 0x10204f90 ?SetAllocLength@?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAEXH@Z
+// FUNCTION: SHH 0x10204f90 ?SetAllocLength@?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAEXH@Z // FUNCTION: SHH360 0x82301828
 template void TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFacePropertyPreCache*>::SetAllocLength(int);
-// FUNCTION: SHH 0x10205140 ?Allocate@?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@CAPAPAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@H@Z
+// FUNCTION: SHH 0x10205140 ?Allocate@?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@CAPAPAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@H@Z // FUNCTION: SHH360 0x822fde78
 template TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFacePropertyPreCache** TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFacePropertyPreCache*>::Allocate(int);
-// FUNCTION: SHH 0x10205190 ?SetAllocLength@?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAEXH@Z
+// FUNCTION: SHH 0x10205190 ?SetAllocLength@?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAEXH@Z // FUNCTION: SHH360 0x82301940
 template void TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache*>::SetAllocLength(int);
-// FUNCTION: SHH 0x10205340 ?Allocate@?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@CAPAPAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@H@Z
+// FUNCTION: SHH 0x10205340 ?Allocate@?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@CAPAPAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@H@Z // FUNCTION: SHH360 0x822fdea0
 template TSurfacePropsPreCacher::TBasePropertyGroupPreCache** TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache*>::Allocate(int);
 // FUNCTION: SHH 0x10205390 ??$Add@PBQAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAEXPBQAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@0@Z
 template void TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache*>::Add<TSurfacePropsPreCacher::TBasePropertyGroupPreCache* const*>(TSurfacePropsPreCacher::TBasePropertyGroupPreCache* const*, TSurfacePropsPreCacher::TBasePropertyGroupPreCache* const*);
-// FUNCTION: SHH 0x10205e20 ?Erase@?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@QAEXPAPAUTSurface@TGameDecalsXMLPreCacher@@0@Z
+// FUNCTION: SHH 0x10205e20 ?Erase@?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@QAEXPAPAUTSurface@TGameDecalsXMLPreCacher@@0@Z // FUNCTION: SHH360 0x822fece8
 template void TArray<TGameDecalsXMLPreCacher::TSurface*>::Erase(TGameDecalsXMLPreCacher::TSurface**, TGameDecalsXMLPreCacher::TSurface**);
-// FUNCTION: SHH 0x10205f00 ?Erase@?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAEXPAPAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@0@Z
+// FUNCTION: SHH 0x10205f00 ?Erase@?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@QAEXPAPAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@0@Z // FUNCTION: SHH360 0x822fef40
 template void TArray<TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFacePropertyPreCache*>::Erase(TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFacePropertyPreCache**, TSurfacePropsPreCacher::TBasePropertyGroupPreCache::THavokFacePropertyPreCache**);
 
-// FUNCTION: SHH 0x101f61b0 ??$rtti_cast@UILevelProperties@@@@YAPAUILevelProperties@@PAUTRTTI@@@Z // Verify the emitted RTTI cast.
+// FUNCTION: SHH 0x101f61b0 ??$rtti_cast@UILevelProperties@@@@YAPAUILevelProperties@@PAUTRTTI@@@Z // Verify the emitted RTTI cast. // FUNCTION: SHH360 0x822fe648
 template ILevelProperties* rtti_cast<ILevelProperties>(TRTTI*);
 
 // XML serialization template instances owned by GameMapManager.obj:
-// FUNCTION: SHH 0x101fae90 ??$Res_DeserializeBinary@UTSurfacePropsPreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z
+// FUNCTION: SHH 0x101fae90 ??$Res_DeserializeBinary@UTSurfacePropsPreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82309c30
 template void* TXMLDataLoader::Res_DeserializeBinary<TSurfacePropsPreCacher>(TArchive&, int, const TFileName&, void*);
-// FUNCTION: SHH 0x101fb8d0 ??$Res_DeserializeBinary@UTProjectilePreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z
+// FUNCTION: SHH 0x101fb8d0 ??$Res_DeserializeBinary@UTProjectilePreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x8230c4a0
 template void* TXMLDataLoader::Res_DeserializeBinary<TProjectilePreCacher>(TArchive&, int, const TFileName&, void*);
-// FUNCTION: SHH 0x101fc310 ??$Res_DeserializeBinary@UTGameDecalsXMLPreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z
+// FUNCTION: SHH 0x101fc310 ??$Res_DeserializeBinary@UTGameDecalsXMLPreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82309f40
 template void* TXMLDataLoader::Res_DeserializeBinary<TGameDecalsXMLPreCacher>(TArchive&, int, const TFileName&, void*);
-// FUNCTION: SHH 0x101fdf70 ??$XML_DeserializeBinary@UTSurfacePropsPreCacher@@@TXMLPropertyArchiveHandler@@QAE_NAAUTSurfacePropsPreCacher@@AAUTArchive@@@Z
-// FUNCTION: SHH 0x101fe300 ??$XML_SerializeBinary@UTSurfacePropsPreCacher@@@TXMLPropertyArchiveHandler@@QAE_NAAUTSurfacePropsPreCacher@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x101fdf70 ??$XML_DeserializeBinary@UTSurfacePropsPreCacher@@@TXMLPropertyArchiveHandler@@QAE_NAAUTSurfacePropsPreCacher@@AAUTArchive@@@Z // STUB: SHH360 0x823093c8
+// FUNCTION: SHH 0x101fe300 ??$XML_SerializeBinary@UTSurfacePropsPreCacher@@@TXMLPropertyArchiveHandler@@QAE_NAAUTSurfacePropsPreCacher@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82309550
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TSurfacePropsPreCacher>(TSurfacePropsPreCacher&, TArchive&);
-// FUNCTION: SHH 0x101fe400 ??$XML_DeserializeBinary@UTProjectilePreCacher@@@TXMLPropertyArchiveHandler@@QAE_NAAUTProjectilePreCacher@@AAUTArchive@@@Z
-// FUNCTION: SHH 0x101fe790 ??$XML_SerializeBinary@UTProjectilePreCacher@@@TXMLPropertyArchiveHandler@@QAE_NAAUTProjectilePreCacher@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x101fe400 ??$XML_DeserializeBinary@UTProjectilePreCacher@@@TXMLPropertyArchiveHandler@@QAE_NAAUTProjectilePreCacher@@AAUTArchive@@@Z // STUB: SHH360 0x8230c178
+// FUNCTION: SHH 0x101fe790 ??$XML_SerializeBinary@UTProjectilePreCacher@@@TXMLPropertyArchiveHandler@@QAE_NAAUTProjectilePreCacher@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8230c300
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TProjectilePreCacher>(TProjectilePreCacher&, TArchive&);
-// FUNCTION: SHH 0x101fe890 ??$XML_DeserializeBinary@UTGameDecalsXMLPreCacher@@@TXMLPropertyArchiveHandler@@QAE_NAAUTGameDecalsXMLPreCacher@@AAUTArchive@@@Z
-// FUNCTION: SHH 0x101fec20 ??$XML_SerializeBinary@UTGameDecalsXMLPreCacher@@@TXMLPropertyArchiveHandler@@QAE_NAAUTGameDecalsXMLPreCacher@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x101fe890 ??$XML_DeserializeBinary@UTGameDecalsXMLPreCacher@@@TXMLPropertyArchiveHandler@@QAE_NAAUTGameDecalsXMLPreCacher@@AAUTArchive@@@Z // STUB: SHH360 0x82309630
+// FUNCTION: SHH 0x101fec20 ??$XML_SerializeBinary@UTGameDecalsXMLPreCacher@@@TXMLPropertyArchiveHandler@@QAE_NAAUTGameDecalsXMLPreCacher@@AAUTArchive@@@Z // FUNCTION: SHH360 0x823097b8
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TGameDecalsXMLPreCacher>(TGameDecalsXMLPreCacher&, TArchive&);
-// FUNCTION: SHH 0x101ff9d0 ??$Serialize@UTSurfacePropsPreCacher@@@TXMLPropertyFormatter@@AAEXPBDAAUTSurfacePropsPreCacher@@AAUTArchive@@@Z // The formatter reserves four more stack bytes than retail for the declined stream calls.
-// FUNCTION: SHH 0x101ffb30 ??$XML_ElementInstanceList@UTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@UTPropertyGroupControllerPreCache@2@@TXMLPropertyFormatter@@QAEXABUTPropertyGroupControllerPreCache@TSurfacePropsPreCacher@@AAU?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@H@Z
-// FUNCTION: SHH 0x101ffc90 ??$XML_ElementInstanceList@UTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@UTPropertyGroupControllerPreCache@2@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTPropertyGroupControllerPreCache@TSurfacePropsPreCacher@@AAU?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@H@Z
-// FUNCTION: SHH 0x101fff40 ??$XML_ElementInstanceList@UTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@UTBasePropertyControllerPreCache@23@@TXMLPropertyFormatter@@QAEXABUTBasePropertyControllerPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@AAU?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@H@Z
-// FUNCTION: SHH 0x102000a0 ??$XML_ElementInstanceList@UTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@UTBasePropertyControllerPreCache@23@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTBasePropertyControllerPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@AAU?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@H@Z
-// FUNCTION: SHH 0x10200590 ??$XML_ElementInstanceList@UTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@UTBasePropertyControllerPreCache@23@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTBasePropertyControllerPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@AAU?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@H@Z
-// FUNCTION: SHH 0x102006c0 ??$XML_ElementInstanceList@UTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@UTBasePropertyControllerPreCache@23@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTBasePropertyControllerPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@AAU?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@H@Z
-// FUNCTION: SHH 0x102008e0 ??$XML_ElementInstanceList@UTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@UTBasePropertyControllerPreCache@23@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTBasePropertyControllerPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@AAU?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@H@Z
-// FUNCTION: SHH 0x10200a20 ??$XML_ElementInstanceList@UTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@UTPropertyGroupControllerPreCache@2@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTPropertyGroupControllerPreCache@TSurfacePropsPreCacher@@AAU?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@H@Z
-// FUNCTION: SHH 0x10200b60 ??$XML_ElementInstanceList@UTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@UTPropertyGroupControllerPreCache@2@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTPropertyGroupControllerPreCache@TSurfacePropsPreCacher@@AAU?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@H@Z // The writer calls the same array accessors as retail but reserves twelve more stack bytes.
-// FUNCTION: SHH 0x10200da0 ??$XML_ElementInstanceList@UTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@UTPropertyGroupControllerPreCache@2@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTPropertyGroupControllerPreCache@TSurfacePropsPreCacher@@AAU?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@H@Z
-// FUNCTION: SHH 0x102011c0 ??$XML_DeserializeText@UTSurfacePropsPreCacher@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTSurfacePropsPreCacher@@AAUTTextReader@@PAUTSaxParserInterface@@@Z
+// FUNCTION: SHH 0x101ff9d0 ??$Serialize@UTSurfacePropsPreCacher@@@TXMLPropertyFormatter@@AAEXPBDAAUTSurfacePropsPreCacher@@AAUTArchive@@@Z // The formatter reserves four more stack bytes than retail for the declined stream calls. // STUB: SHH360 0x82308d70
+// FUNCTION: SHH 0x101ffb30 ??$XML_ElementInstanceList@UTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@UTPropertyGroupControllerPreCache@2@@TXMLPropertyFormatter@@QAEXABUTPropertyGroupControllerPreCache@TSurfacePropsPreCacher@@AAU?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@H@Z // STUB: SHH360 0x82307c00
+// FUNCTION: SHH 0x101ffc90 ??$XML_ElementInstanceList@UTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@UTPropertyGroupControllerPreCache@2@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTPropertyGroupControllerPreCache@TSurfacePropsPreCacher@@AAU?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@H@Z // FUNCTION: SHH360 0x82307620
+// FUNCTION: SHH 0x101fff40 ??$XML_ElementInstanceList@UTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@UTBasePropertyControllerPreCache@23@@TXMLPropertyFormatter@@QAEXABUTBasePropertyControllerPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@AAU?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@H@Z // STUB: SHH360 0x82306ad0
+// FUNCTION: SHH 0x102000a0 ??$XML_ElementInstanceList@UTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@UTBasePropertyControllerPreCache@23@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTBasePropertyControllerPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@AAU?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@H@Z // FUNCTION: SHH360 0x82306560
+// FUNCTION: SHH 0x10200590 ??$XML_ElementInstanceList@UTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@UTBasePropertyControllerPreCache@23@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTBasePropertyControllerPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@AAU?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@H@Z // FUNCTION: SHH360 0x82306610
+// FUNCTION: SHH 0x102006c0 ??$XML_ElementInstanceList@UTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@UTBasePropertyControllerPreCache@23@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTBasePropertyControllerPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@AAU?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@H@Z // STUB: SHH360 0x823066c8
+// FUNCTION: SHH 0x102008e0 ??$XML_ElementInstanceList@UTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@UTBasePropertyControllerPreCache@23@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTBasePropertyControllerPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@AAU?$TArray@PAUTHavokFacePropertyPreCache@TBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@H@Z // FUNCTION: SHH360 0x823068c8
+// FUNCTION: SHH 0x10200a20 ??$XML_ElementInstanceList@UTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@UTPropertyGroupControllerPreCache@2@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTPropertyGroupControllerPreCache@TSurfacePropsPreCacher@@AAU?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@H@Z // FUNCTION: SHH360 0x823076d0
+// FUNCTION: SHH 0x10200b60 ??$XML_ElementInstanceList@UTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@UTPropertyGroupControllerPreCache@2@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTPropertyGroupControllerPreCache@TSurfacePropsPreCacher@@AAU?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@H@Z // The writer calls the same array accessors as retail but reserves twelve more stack bytes. // STUB: SHH360 0x82307788
+// FUNCTION: SHH 0x10200da0 ??$XML_ElementInstanceList@UTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@UTPropertyGroupControllerPreCache@2@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTPropertyGroupControllerPreCache@TSurfacePropsPreCacher@@AAU?$TArray@PAUTBasePropertyGroupPreCache@TSurfacePropsPreCacher@@@@H@Z // FUNCTION: SHH360 0x823079a0
+// FUNCTION: SHH 0x102011c0 ??$XML_DeserializeText@UTSurfacePropsPreCacher@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTSurfacePropsPreCacher@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x82309898
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSurfacePropsPreCacher>(const char*, TSurfacePropsPreCacher&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x102012b0 ??$Serialize@UTProjectilePreCacher@@@TXMLPropertyFormatter@@AAEXPBDAAUTProjectilePreCacher@@AAUTArchive@@@Z // The formatter reserves four more stack bytes than retail for the declined stream calls.
-// FUNCTION: SHH 0x10201410 ??$XML_ElementInstanceList@UTWPTemplate@TProjectilePreCacher@@UTWPTemplateController@2@@TXMLPropertyFormatter@@QAEXABUTWPTemplateController@TProjectilePreCacher@@AAU?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@H@Z
-// FUNCTION: SHH 0x10201570 ??$XML_ElementInstanceList@UTWPTemplate@TProjectilePreCacher@@UTWPTemplateController@2@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTWPTemplateController@TProjectilePreCacher@@AAU?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@H@Z
-// FUNCTION: SHH 0x102016f0 ??$XML_Element@UTRoundInformation@TProjectilePreCacher@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundInformation@TProjectilePreCacher@@00@Z
+// FUNCTION: SHH 0x102012b0 ??$Serialize@UTProjectilePreCacher@@@TXMLPropertyFormatter@@AAEXPBDAAUTProjectilePreCacher@@AAUTArchive@@@Z // The formatter reserves four more stack bytes than retail for the declined stream calls. // STUB: SHH360 0x8230bf38
+// FUNCTION: SHH 0x10201410 ??$XML_ElementInstanceList@UTWPTemplate@TProjectilePreCacher@@UTWPTemplateController@2@@TXMLPropertyFormatter@@QAEXABUTWPTemplateController@TProjectilePreCacher@@AAU?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@H@Z // STUB: SHH360 0x8230bc68
+// FUNCTION: SHH 0x10201570 ??$XML_ElementInstanceList@UTWPTemplate@TProjectilePreCacher@@UTWPTemplateController@2@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTWPTemplateController@TProjectilePreCacher@@AAU?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@H@Z // FUNCTION: SHH360 0x8230b758
+// FUNCTION: SHH 0x102016f0 ??$XML_Element@UTRoundInformation@TProjectilePreCacher@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundInformation@TProjectilePreCacher@@00@Z // STUB: SHH360 0x8230a3e0
 // FUNCTION: SHH 0x10201b10 ??$XML_Attr@UTString@@@TXMLPropertyFormatter@@QAE_NPBDAAUTString@@@Z
-// FUNCTION: SHH 0x10201c70 ??$XML_Element@UTExplosiveInfo@TProjectilePreCacher@@@TXMLPropertyFormatter@@QAEXPBDAAUTExplosiveInfo@TProjectilePreCacher@@00@Z
-// FUNCTION: SHH 0x10201df0 ??$XML_Element@UTPrimaryBlast@TProjectilePreCacher@@@TXMLPropertyFormatter@@QAEXPBDAAUTPrimaryBlast@TProjectilePreCacher@@00@Z
+// FUNCTION: SHH 0x10201c70 ??$XML_Element@UTExplosiveInfo@TProjectilePreCacher@@@TXMLPropertyFormatter@@QAEXPBDAAUTExplosiveInfo@TProjectilePreCacher@@00@Z // STUB: SHH360 0x82308c88
+// FUNCTION: SHH 0x10201df0 ??$XML_Element@UTPrimaryBlast@TProjectilePreCacher@@@TXMLPropertyFormatter@@QAEXPBDAAUTPrimaryBlast@TProjectilePreCacher@@00@Z // STUB: SHH360 0x82306f50
 // FUNCTION: SHH 0x10202090 ??$XML_Attr@UTString@@@TXMLPropertyTextStreamReader@@QAE_NAAUTXMLPropertyFormatter@@PBDAAUTString@@@Z
-// FUNCTION: SHH 0x10202130 ??$XML_Element@UTPrimaryBlast@TProjectilePreCacher@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTPrimaryBlast@TProjectilePreCacher@@11@Z
-// FUNCTION: SHH 0x10202400 ??$XML_Element@UTExplosiveInfo@TProjectilePreCacher@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTExplosiveInfo@TProjectilePreCacher@@11@Z
-// FUNCTION: SHH 0x102026e0 ??$XML_Element@UTRoundInformation@TProjectilePreCacher@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTRoundInformation@TProjectilePreCacher@@11@Z
-// FUNCTION: SHH 0x102029b0 ??$XML_ElementInstanceList@UTWPTemplate@TProjectilePreCacher@@UTWPTemplateController@2@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTWPTemplateController@TProjectilePreCacher@@AAU?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@H@Z
-// FUNCTION: SHH 0x10202b20 ??$XML_ElementInstanceList@UTWPTemplate@TProjectilePreCacher@@UTWPTemplateController@2@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTWPTemplateController@TProjectilePreCacher@@AAU?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@H@Z
-// FUNCTION: SHH 0x10202d60 ??$XML_ElementInstanceList@UTWPTemplate@TProjectilePreCacher@@UTWPTemplateController@2@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTWPTemplateController@TProjectilePreCacher@@AAU?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@H@Z
+// FUNCTION: SHH 0x10202130 ??$XML_Element@UTPrimaryBlast@TProjectilePreCacher@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTPrimaryBlast@TProjectilePreCacher@@11@Z // FUNCTION: SHH360 0x82306bd0
+// FUNCTION: SHH 0x10202400 ??$XML_Element@UTExplosiveInfo@TProjectilePreCacher@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTExplosiveInfo@TProjectilePreCacher@@11@Z // FUNCTION: SHH360 0x823086a8
+// FUNCTION: SHH 0x102026e0 ??$XML_Element@UTRoundInformation@TProjectilePreCacher@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTRoundInformation@TProjectilePreCacher@@11@Z // FUNCTION: SHH360 0x82309a78
+// FUNCTION: SHH 0x102029b0 ??$XML_ElementInstanceList@UTWPTemplate@TProjectilePreCacher@@UTWPTemplateController@2@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTWPTemplateController@TProjectilePreCacher@@AAU?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@H@Z // FUNCTION: SHH360 0x8230b810
+// FUNCTION: SHH 0x10202b20 ??$XML_ElementInstanceList@UTWPTemplate@TProjectilePreCacher@@UTWPTemplateController@2@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTWPTemplateController@TProjectilePreCacher@@AAU?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@H@Z // STUB: SHH360 0x8230b8e0
+// FUNCTION: SHH 0x10202d60 ??$XML_ElementInstanceList@UTWPTemplate@TProjectilePreCacher@@UTWPTemplateController@2@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTWPTemplateController@TProjectilePreCacher@@AAU?$TArray@PAUTWPTemplate@TProjectilePreCacher@@@@H@Z // FUNCTION: SHH360 0x8230baf0
 // FUNCTION: SHH 0x10202ec0 ??$SerializeAttribute@UTString@@@TXMLPropNodeLink@@QAEXPBDABUTString@@@Z
-// FUNCTION: SHH 0x10203050 ??$XML_DeserializeText@UTProjectilePreCacher@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTProjectilePreCacher@@AAUTTextReader@@PAUTSaxParserInterface@@@Z
+// FUNCTION: SHH 0x10203050 ??$XML_DeserializeText@UTProjectilePreCacher@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTProjectilePreCacher@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x8230c3e0
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TProjectilePreCacher>(const char*, TProjectilePreCacher&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x10203140 ??$Serialize@UTGameDecalsXMLPreCacher@@@TXMLPropertyFormatter@@AAEXPBDAAUTGameDecalsXMLPreCacher@@AAUTArchive@@@Z // The formatter reserves four more stack bytes than retail for the declined stream calls.
-// FUNCTION: SHH 0x102032a0 ??$XML_ElementInstanceList@UTGenericDecalTemplate@TGameDecalsXMLPreCacher@@UTGenericDecalTemplateController@2@@TXMLPropertyFormatter@@QAEXABUTGenericDecalTemplateController@TGameDecalsXMLPreCacher@@AAU?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@H@Z
-// FUNCTION: SHH 0x10203410 ??$XML_ElementInstanceList@UTGenericDecalTemplate@TGameDecalsXMLPreCacher@@UTGenericDecalTemplateController@2@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTGenericDecalTemplateController@TGameDecalsXMLPreCacher@@AAU?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@H@Z
-// FUNCTION: SHH 0x102036d0 ??$XML_ElementInstanceList@UTSurface@TGameDecalsXMLPreCacher@@UTSurfaceController@2@@TXMLPropertyFormatter@@QAEXABUTSurfaceController@TGameDecalsXMLPreCacher@@AAU?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@H@Z
-// FUNCTION: SHH 0x10203830 ??$XML_ElementInstanceList@UTSurface@TGameDecalsXMLPreCacher@@UTSurfaceController@2@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTSurfaceController@TGameDecalsXMLPreCacher@@AAU?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@H@Z
-// FUNCTION: SHH 0x10203bd0 ??$XML_ElementInstanceList@UTSurface@TGameDecalsXMLPreCacher@@UTSurfaceController@2@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTSurfaceController@TGameDecalsXMLPreCacher@@AAU?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@H@Z
-// FUNCTION: SHH 0x10203d40 ??$XML_ElementInstanceList@UTSurface@TGameDecalsXMLPreCacher@@UTSurfaceController@2@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTSurfaceController@TGameDecalsXMLPreCacher@@AAU?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@H@Z
-// FUNCTION: SHH 0x10203f60 ??$XML_ElementInstanceList@UTSurface@TGameDecalsXMLPreCacher@@UTSurfaceController@2@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTSurfaceController@TGameDecalsXMLPreCacher@@AAU?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@H@Z
-// FUNCTION: SHH 0x102040a0 ??$XML_ElementInstanceList@UTGenericDecalTemplate@TGameDecalsXMLPreCacher@@UTGenericDecalTemplateController@2@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTGenericDecalTemplateController@TGameDecalsXMLPreCacher@@AAU?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@H@Z
-// FUNCTION: SHH 0x102041c0 ??$XML_ElementInstanceList@UTGenericDecalTemplate@TGameDecalsXMLPreCacher@@UTGenericDecalTemplateController@2@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTGenericDecalTemplateController@TGameDecalsXMLPreCacher@@AAU?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@H@Z // The writer calls the same array accessors as retail but reserves twelve more stack bytes.
-// FUNCTION: SHH 0x10204400 ??$XML_ElementInstanceList@UTGenericDecalTemplate@TGameDecalsXMLPreCacher@@UTGenericDecalTemplateController@2@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTGenericDecalTemplateController@TGameDecalsXMLPreCacher@@AAU?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@H@Z
-// FUNCTION: SHH 0x10204820 ??$XML_DeserializeText@UTGameDecalsXMLPreCacher@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTGameDecalsXMLPreCacher@@AAUTTextReader@@PAUTSaxParserInterface@@@Z
+// FUNCTION: SHH 0x10203140 ??$Serialize@UTGameDecalsXMLPreCacher@@@TXMLPropertyFormatter@@AAEXPBDAAUTGameDecalsXMLPreCacher@@AAUTArchive@@@Z // The formatter reserves four more stack bytes than retail for the declined stream calls. // STUB: SHH360 0x82308e80
+// FUNCTION: SHH 0x102032a0 ??$XML_ElementInstanceList@UTGenericDecalTemplate@TGameDecalsXMLPreCacher@@UTGenericDecalTemplateController@2@@TXMLPropertyFormatter@@QAEXABUTGenericDecalTemplateController@TGameDecalsXMLPreCacher@@AAU?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@H@Z // STUB: SHH360 0x82307b60
+// FUNCTION: SHH 0x10203410 ??$XML_ElementInstanceList@UTGenericDecalTemplate@TGameDecalsXMLPreCacher@@UTGenericDecalTemplateController@2@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTGenericDecalTemplateController@TGameDecalsXMLPreCacher@@AAU?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@H@Z // FUNCTION: SHH360 0x82307030
+// FUNCTION: SHH 0x102036d0 ??$XML_ElementInstanceList@UTSurface@TGameDecalsXMLPreCacher@@UTSurfaceController@2@@TXMLPropertyFormatter@@QAEXABUTSurfaceController@TGameDecalsXMLPreCacher@@AAU?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@H@Z // STUB: SHH360 0x82306a30
+// FUNCTION: SHH 0x10203830 ??$XML_ElementInstanceList@UTSurface@TGameDecalsXMLPreCacher@@UTSurfaceController@2@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTSurfaceController@TGameDecalsXMLPreCacher@@AAU?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@H@Z // STUB: SHH360 0x82306058
+// FUNCTION: SHH 0x10203bd0 ??$XML_ElementInstanceList@UTSurface@TGameDecalsXMLPreCacher@@UTSurfaceController@2@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTSurfaceController@TGameDecalsXMLPreCacher@@AAU?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@H@Z // STUB: SHH360 0x82306120
+// FUNCTION: SHH 0x10203d40 ??$XML_ElementInstanceList@UTSurface@TGameDecalsXMLPreCacher@@UTSurfaceController@2@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTSurfaceController@TGameDecalsXMLPreCacher@@AAU?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@H@Z // STUB: SHH360 0x82306200
+// FUNCTION: SHH 0x10203f60 ??$XML_ElementInstanceList@UTSurface@TGameDecalsXMLPreCacher@@UTSurfaceController@2@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTSurfaceController@TGameDecalsXMLPreCacher@@AAU?$TArray@PAUTSurface@TGameDecalsXMLPreCacher@@@@H@Z // FUNCTION: SHH360 0x82306400
+// FUNCTION: SHH 0x102040a0 ??$XML_ElementInstanceList@UTGenericDecalTemplate@TGameDecalsXMLPreCacher@@UTGenericDecalTemplateController@2@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTGenericDecalTemplateController@TGameDecalsXMLPreCacher@@AAU?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@H@Z // FUNCTION: SHH360 0x82307130
+// FUNCTION: SHH 0x102041c0 ??$XML_ElementInstanceList@UTGenericDecalTemplate@TGameDecalsXMLPreCacher@@UTGenericDecalTemplateController@2@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTGenericDecalTemplateController@TGameDecalsXMLPreCacher@@AAU?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@H@Z // The writer calls the same array accessors as retail but reserves twelve more stack bytes. // STUB: SHH360 0x82307288
+// FUNCTION: SHH 0x10204400 ??$XML_ElementInstanceList@UTGenericDecalTemplate@TGameDecalsXMLPreCacher@@UTGenericDecalTemplateController@2@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTGenericDecalTemplateController@TGameDecalsXMLPreCacher@@AAU?$TArray@PAUTGenericDecalTemplate@TGameDecalsXMLPreCacher@@@@H@Z // FUNCTION: SHH360 0x823074a0
+// FUNCTION: SHH 0x10204820 ??$XML_DeserializeText@UTGameDecalsXMLPreCacher@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTGameDecalsXMLPreCacher@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x82309958
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TGameDecalsXMLPreCacher>(const char*, TGameDecalsXMLPreCacher&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x102053d0 ??$Serialize@UTSurfacePropsPreCacher@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTSurfacePropsPreCacher@@AAUTArchive@@@Z
-// FUNCTION: SHH 0x10205560 ??$Deserialize@UTSurfacePropsPreCacher@@@TXMLPropertyFormatter@@AAEXPBDAAUTSurfacePropsPreCacher@@PBUTXMLPropNodeLink@@@Z
-// FUNCTION: SHH 0x10205740 ??$Serialize@UTProjectilePreCacher@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTProjectilePreCacher@@AAUTArchive@@@Z
-// FUNCTION: SHH 0x102058d0 ??$Deserialize@UTProjectilePreCacher@@@TXMLPropertyFormatter@@AAEXPBDAAUTProjectilePreCacher@@PBUTXMLPropNodeLink@@@Z
-// FUNCTION: SHH 0x10205ab0 ??$Serialize@UTGameDecalsXMLPreCacher@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTGameDecalsXMLPreCacher@@AAUTArchive@@@Z
-// FUNCTION: SHH 0x10205c40 ??$Deserialize@UTGameDecalsXMLPreCacher@@@TXMLPropertyFormatter@@AAEXPBDAAUTGameDecalsXMLPreCacher@@PBUTXMLPropNodeLink@@@Z
-// FUNCTION: SHH 0x101f65e0 ??$rtti_cast@UIBreakable@@@@YAPAUIBreakable@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x102053d0 ??$Serialize@UTSurfacePropsPreCacher@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTSurfacePropsPreCacher@@AAUTArchive@@@Z // FUNCTION: SHH360 0x823088e8
+// FUNCTION: SHH 0x10205560 ??$Deserialize@UTSurfacePropsPreCacher@@@TXMLPropertyFormatter@@AAEXPBDAAUTSurfacePropsPreCacher@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x82308f90
+// FUNCTION: SHH 0x10205740 ??$Serialize@UTProjectilePreCacher@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTProjectilePreCacher@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8230bd88
+// FUNCTION: SHH 0x102058d0 ??$Deserialize@UTProjectilePreCacher@@@TXMLPropertyFormatter@@AAEXPBDAAUTProjectilePreCacher@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x8230c048
+// FUNCTION: SHH 0x10205ab0 ??$Serialize@UTGameDecalsXMLPreCacher@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTGameDecalsXMLPreCacher@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82308a58
+// FUNCTION: SHH 0x10205c40 ??$Deserialize@UTGameDecalsXMLPreCacher@@@TXMLPropertyFormatter@@AAEXPBDAAUTGameDecalsXMLPreCacher@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x823090c0
+// FUNCTION: SHH 0x101f65e0 ??$rtti_cast@UIBreakable@@@@YAPAUIBreakable@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x822fe810
 template IBreakable* rtti_cast<IBreakable>(TRTTI*);
-// FUNCTION: SHH 0x101fb3b0 ??$Res_DeserializeText@UTSurfacePropsPreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z
+// FUNCTION: SHH 0x101fb3b0 ??$Res_DeserializeText@UTSurfacePropsPreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x8230a4c0
 template void* TXMLDataLoader::Res_DeserializeText<TSurfacePropsPreCacher>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x101fbdf0 ??$Res_DeserializeText@UTProjectilePreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z
+// FUNCTION: SHH 0x101fbdf0 ??$Res_DeserializeText@UTProjectilePreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x8230c878
 template void* TXMLDataLoader::Res_DeserializeText<TProjectilePreCacher>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x101fc830 ??$Res_DeserializeText@UTGameDecalsXMLPreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z
+// FUNCTION: SHH 0x101fc830 ??$Res_DeserializeText@UTGameDecalsXMLPreCacher@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x8230a5e0
 template void* TXMLDataLoader::Res_DeserializeText<TGameDecalsXMLPreCacher>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x101fe1d0 ??$XML_DeserializeText@UTSurfacePropsPreCacher@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTSurfacePropsPreCacher@@AAUTArchive@@HPAUTSaxParserInterface@@@Z
+// FUNCTION: SHH 0x101fe1d0 ??$XML_DeserializeText@UTSurfacePropsPreCacher@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTSurfacePropsPreCacher@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x8230a250
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSurfacePropsPreCacher>(char const*, TSurfacePropsPreCacher&, TArchive&, int, TSaxParserInterface*);
-// FUNCTION: SHH 0x101fe660 ??$XML_DeserializeText@UTProjectilePreCacher@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTProjectilePreCacher@@AAUTArchive@@HPAUTSaxParserInterface@@@Z
+// FUNCTION: SHH 0x101fe660 ??$XML_DeserializeText@UTProjectilePreCacher@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTProjectilePreCacher@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x8230c7b0
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TProjectilePreCacher>(char const*, TProjectilePreCacher&, TArchive&, int, TSaxParserInterface*);
-// FUNCTION: SHH 0x101feaf0 ??$XML_DeserializeText@UTGameDecalsXMLPreCacher@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTGameDecalsXMLPreCacher@@AAUTArchive@@HPAUTSaxParserInterface@@@Z
+// FUNCTION: SHH 0x101feaf0 ??$XML_DeserializeText@UTGameDecalsXMLPreCacher@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTGameDecalsXMLPreCacher@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x8230a318
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TGameDecalsXMLPreCacher>(char const*, TGameDecalsXMLPreCacher&, TArchive&, int, TSaxParserInterface*);
 #include "IAudio.h"
-// FUNCTION: SHH 0x101f6650 ??$rtti_cast@UIAudio@@@@YAPAUIAudio@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x101f6650 ??$rtti_cast@UIAudio@@@@YAPAUIAudio@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x822fe880
 template IAudio* rtti_cast<IAudio>(TRTTI*);
-// FUNCTION: SHH 0x101f7610 ??$XML_Deserialize@UTSurfacePropsPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTSurfacePropsPreCacher@@ABUTFileName@@_N@Z
+// FUNCTION: SHH 0x101f7610 ??$XML_Deserialize@UTSurfacePropsPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTSurfacePropsPreCacher@@ABUTFileName@@_N@Z // STUB: SHH360 0x8230a7a8
 template bool TXMLDataLoader::XML_Deserialize<TSurfacePropsPreCacher>(const char*, TSurfacePropsPreCacher&, const TFileName&, bool);
-// FUNCTION: SHH 0x101f83d0 ??$XML_Deserialize@UTProjectilePreCacher@@@TXMLDataLoader@@SA_NPBDAAUTProjectilePreCacher@@ABUTFileName@@_N@Z
+// FUNCTION: SHH 0x101f83d0 ??$XML_Deserialize@UTProjectilePreCacher@@@TXMLDataLoader@@SA_NPBDAAUTProjectilePreCacher@@ABUTFileName@@_N@Z // STUB: SHH360 0x8230c998
 template bool TXMLDataLoader::XML_Deserialize<TProjectilePreCacher>(const char*, TProjectilePreCacher&, const TFileName&, bool);
-// FUNCTION: SHH 0x101f9190 ??$XML_Deserialize@UTGameDecalsXMLPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTGameDecalsXMLPreCacher@@ABUTFileName@@_N@Z
+// FUNCTION: SHH 0x101f9190 ??$XML_Deserialize@UTGameDecalsXMLPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTGameDecalsXMLPreCacher@@ABUTFileName@@_N@Z // STUB: SHH360 0x8230af80
 template bool TXMLDataLoader::XML_Deserialize<TGameDecalsXMLPreCacher>(const char*, TGameDecalsXMLPreCacher&, const TFileName&, bool);
-// FUNCTION: SHH 0x101fb030 ??$XML_DeserializeDelegate@UTSurfacePropsPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTSurfacePropsPreCacher@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z
-// FUNCTION: SHH 0x101fba70 ??$XML_DeserializeDelegate@UTProjectilePreCacher@@@TXMLDataLoader@@SA_NPBDAAUTProjectilePreCacher@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z
-// FUNCTION: SHH 0x101fc4b0 ??$XML_DeserializeDelegate@UTGameDecalsXMLPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTGameDecalsXMLPreCacher@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z
+// FUNCTION: SHH 0x101fb030 ??$XML_DeserializeDelegate@UTSurfacePropsPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTSurfacePropsPreCacher@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x822fd558
+// FUNCTION: SHH 0x101fba70 ??$XML_DeserializeDelegate@UTProjectilePreCacher@@@TXMLDataLoader@@SA_NPBDAAUTProjectilePreCacher@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x822fd6b8
+// FUNCTION: SHH 0x101fc4b0 ??$XML_DeserializeDelegate@UTGameDecalsXMLPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTGameDecalsXMLPreCacher@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x822fd818
 
 
 
-// FUNCTION: SHH 0x101fb570 ??$XML_SerializeBinaryOnlyIfNeeded@UTSurfacePropsPreCacher@@@TXMLDataLoader@@SAXAAUTSurfacePropsPreCacher@@ABUTFileName@@I@Z
-// FUNCTION: SHH 0x101fbfb0 ??$XML_SerializeBinaryOnlyIfNeeded@UTProjectilePreCacher@@@TXMLDataLoader@@SAXAAUTProjectilePreCacher@@ABUTFileName@@I@Z
-// FUNCTION: SHH 0x101fc9f0 ??$XML_SerializeBinaryOnlyIfNeeded@UTGameDecalsXMLPreCacher@@@TXMLDataLoader@@SAXAAUTGameDecalsXMLPreCacher@@ABUTFileName@@I@Z
+// FUNCTION: SHH 0x101fb570 ??$XML_SerializeBinaryOnlyIfNeeded@UTSurfacePropsPreCacher@@@TXMLDataLoader@@SAXAAUTSurfacePropsPreCacher@@ABUTFileName@@I@Z // STUB: SHH360 0x82309d30
+// FUNCTION: SHH 0x101fbfb0 ??$XML_SerializeBinaryOnlyIfNeeded@UTProjectilePreCacher@@@TXMLDataLoader@@SAXAAUTProjectilePreCacher@@ABUTFileName@@I@Z // STUB: SHH360 0x8230c5a0
+// FUNCTION: SHH 0x101fc9f0 ??$XML_SerializeBinaryOnlyIfNeeded@UTGameDecalsXMLPreCacher@@@TXMLDataLoader@@SAXAAUTGameDecalsXMLPreCacher@@ABUTFileName@@I@Z // STUB: SHH360 0x8230a040

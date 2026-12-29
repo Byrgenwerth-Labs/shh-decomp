@@ -39,7 +39,7 @@ TTrivialMemoryPool* s_pFreePools;
 const double SA_DECODER_TO_DAC_LATENCY = 0.21f; double s_fDecoderToDACLatency = SA_DECODER_TO_DAC_LATENCY;
 const double s_UnknownTime = -1.0;
 }
-unsigned int StdAudio::StdAudioDecoderOGGCallbackRead(void* ptr, unsigned int size, unsigned int count, void* stream) // FUNCTION: SHH 0x10c32970 // MATCH-PENDING: R17, two code-free statements (lines 98-99) at X360 _d lines 90-99 (no code there; owner ruling 2026-12-11)
+unsigned int StdAudio::StdAudioDecoderOGGCallbackRead(void* ptr, unsigned int size, unsigned int count, void* stream) // FUNCTION: SHH 0x10c32970 // MATCH-PENDING: R17, two code-free statements (lines 98-99) at X360 _d lines 90-99 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x82bbb3f8
 {
 	if (!ptr)
 	{
@@ -133,7 +133,7 @@ unsigned int StdAudio::StdAudioDecoderOGGCallbackRead(void* ptr, unsigned int si
 
 
 
-int StdAudio::StdAudioDecoderOGGCallbackFseek(void* stream, __int64 offset, int origin) // FUNCTION: SHH 0x10c32b00
+int StdAudio::StdAudioDecoderOGGCallbackFseek(void* stream, __int64 offset, int origin) // FUNCTION: SHH 0x10c32b00 // FUNCTION: SHH360 0x82bba320
 {
 	return -1;
 
@@ -153,7 +153,7 @@ int StdAudio::StdAudioDecoderOGGCallbackFseek(void* stream, __int64 offset, int 
 
 
 
-int StdAudio::StdAudioDecoderOGGCallbackFclose(void* stream) // FUNCTION: SHH 0x10c32b10
+int StdAudio::StdAudioDecoderOGGCallbackFclose(void* stream) // FUNCTION: SHH 0x10c32b10 // FUNCTION: SHH360 0x82bba328
 {
 	return 0;
 }
@@ -172,14 +172,14 @@ int StdAudio::StdAudioDecoderOGGCallbackFclose(void* stream) // FUNCTION: SHH 0x
 
 
 
-long StdAudio::StdAudioDecoderOGGCallbackFtell(void* stream) // FUNCTION: SHH 0x10c32b20
+long StdAudio::StdAudioDecoderOGGCallbackFtell(void* stream) // FUNCTION: SHH 0x10c32b20 // FUNCTION: SHH360 0x82bba330
 {
 	return -1;
 
 }
 
 
-StdAudio::StdAudioDecoderOGG::StdAudioDecoderOGG() // FUNCTION: SHH 0x10c32b30
+StdAudio::StdAudioDecoderOGG::StdAudioDecoderOGG() // FUNCTION: SHH 0x10c32b30 // STUB: SHH360 0x82bbb550
 {
 	m_pbInput = 0;
 	m_pfOutput = 0;
@@ -188,11 +188,11 @@ StdAudio::StdAudioDecoderOGG::StdAudioDecoderOGG() // FUNCTION: SHH 0x10c32b30
 	m_pVorbisBuffer = 0;
 	StdAudioDecoderOGG::Reset();
 }
-StdAudio::StdAudioDecoderOGG::~StdAudioDecoderOGG() // FUNCTION: SHH 0x10c32bc0
+StdAudio::StdAudioDecoderOGG::~StdAudioDecoderOGG() // FUNCTION: SHH 0x10c32bc0 // FUNCTION: SHH360 0x82bbb5c0
 {
 	StdAudioDecoderOGG::Reset();
 }
-StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::Reset() // FUNCTION: SHH 0x10c32c20
+StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::Reset() // FUNCTION: SHH 0x10c32c20 // STUB: SHH360 0x82bbab80
 {
 	m_bIsOpening = true;
 	m_pbCurrentInput = 0;
@@ -201,7 +201,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::Reset() // FUNCTION: SHH 0x10c3
 	m_bZombie.Set(false);
 	return StdAudioProcess::Reset();
 }
-StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::CheckType() // FUNCTION: SHH 0x10c32c80
+StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::CheckType() // FUNCTION: SHH 0x10c32c80 // STUB: SHH360 0x82bbac18
 {
 	vorbis_info* pvi = ov_info(m_pVorbisFile, -1);
 	if (!pvi)
@@ -280,12 +280,12 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::CheckType() // FUNCTION: SHH 0x
 
 
 
-void StdAudio::StdAudioDecoderOGG::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c32ee0
+void StdAudio::StdAudioDecoderOGG::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c32ee0 // FUNCTION: SHH360 0x82bba338
 {
 	StdAudioProcess::XML_Serialize(f);
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::ReleasePatches() // FUNCTION: SHH 0x10c32f00
+StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::ReleasePatches() // FUNCTION: SHH 0x10c32f00 // STUB: SHH360 0x82bbae18
 {
 	StdAudioPoolSet(0);
 	if (m_pbInput->IsSendingOutput())
@@ -300,7 +300,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::ReleasePatches() // FUNCTION: S
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::AcquireMemoryPool() // FUNCTION: SHH 0x10c32f70
+StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::AcquireMemoryPool() // FUNCTION: SHH 0x10c32f70 // STUB: SHH360 0x82bba340
 {
 	if (!m_pMemoryPool)
 	{
@@ -348,7 +348,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::AcquireMemoryPool() // FUNCTION
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::ReleaseMemoryPool() // FUNCTION: SHH 0x10c33100
+StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::ReleaseMemoryPool() // FUNCTION: SHH 0x10c33100 // STUB: SHH360 0x82bba460
 {
 	if (m_pMemoryPool)
 	{
@@ -361,7 +361,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::ReleaseMemoryPool() // FUNCTION
 	}
 	return SA_ERROR_OK;
 }
-StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::ReleaseAllMemoryPools() // FUNCTION: SHH 0x10c33170
+StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::ReleaseAllMemoryPools() // FUNCTION: SHH 0x10c33170 // FUNCTION: SHH360 0x82bbae80
 {
 	while (s_pFreePools)
 	{
@@ -371,7 +371,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::ReleaseAllMemoryPools() // FUNC
 	}
 	return SA_ERROR_OK;
 }
-StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::ValidateOggVorbisOpen(unsigned int eResult) // FUNCTION: SHH 0x10c331e0
+StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::ValidateOggVorbisOpen(unsigned int eResult) // FUNCTION: SHH 0x10c331e0 // STUB: SHH360 0x82bba4b0
 {
 	switch (eResult)
 	{
@@ -397,7 +397,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::ValidateOggVorbisOpen(unsigned 
 	return SA_ERROR_PATCH_EMPTY;
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::ValidateOggVorbisRead(unsigned int nBytesDecoded) // FUNCTION: SHH 0x10c333c0
+StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::ValidateOggVorbisRead(unsigned int nBytesDecoded) // FUNCTION: SHH 0x10c333c0 // STUB: SHH360 0x82bba650
 {
 	switch (nBytesDecoded)
 	{
@@ -446,7 +446,7 @@ namespace
 const float s_fInt16ToFloatVoltage = 1.0f / 32768.0f;
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c33520 // MATCH-PENDING: R17, one code-free statement (line 523) at X360 _d lines 541-546 (no code there; owner ruling 2026-12-11)
+StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c33520 // MATCH-PENDING: R17, one code-free statement (line 523) at X360 _d lines 541-546 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x82bbb600
 {
 	unsigned int nLogicalBitstream;
 	SA_PATCH_MAJOR_TYPE* pMajor = 0;
@@ -861,7 +861,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::Heartbeat(const double& timeToW
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::ProcessEvent(StdAudio::StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c34280
+StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::ProcessEvent(StdAudio::StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c34280 // STUB: SHH360 0x82bba7f8
 {
 	switch (pCurrentEvent->m_EventType)
 	{
@@ -880,7 +880,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::ProcessEvent(StdAudio::StdAudio
 }
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::Attach() // FUNCTION: SHH 0x10c342c0
+StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::Attach() // FUNCTION: SHH 0x10c342c0 // STUB: SHH360 0x82bbaed0
 {
 	if (CountInputPlugs() != 1)
 		return SA_ERROR_CANNOT_ATTACH;
@@ -940,7 +940,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::Attach() // FUNCTION: SHH 0x10c
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::Detach() // FUNCTION: SHH 0x10c344c0
+StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::Detach() // FUNCTION: SHH 0x10c344c0 // STUB: SHH360 0x82bba848
 {
 	m_pbInput = 0;
 	m_pfOutput = 0;
@@ -955,38 +955,38 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::Detach() // FUNCTION: SHH 0x10c
 
 
 
-double StdAudio::StdAudioDecoderOGG::GetOffset() // FUNCTION: SHH 0x10c34510
+double StdAudio::StdAudioDecoderOGG::GetOffset() // FUNCTION: SHH 0x10c34510 // FUNCTION: SHH360 0x82bba8a0
 {
 	return m_tOffset - s_fDecoderToDACLatency;
 }
 
 
-double StdAudio::StdAudioDecoderOGG::GetLength() // FUNCTION: SHH 0x10c34530
+double StdAudio::StdAudioDecoderOGG::GetLength() // FUNCTION: SHH 0x10c34530 // FUNCTION: SHH360 0x82bba8b8
 {
 	return m_tLength;
 }
 
-bool StdAudio::StdAudioDecoderOGG::IsPlaying() // FUNCTION: SHH 0x10c34550
+bool StdAudio::StdAudioDecoderOGG::IsPlaying() // FUNCTION: SHH 0x10c34550 // FUNCTION: SHH360 0x82bba8c0
 {
 	return StdAudioProcess::IsPlaying();
 }
 
-bool StdAudio::StdAudioDecoderOGG::IsPrerolling() // FUNCTION: SHH 0x10c34570
+bool StdAudio::StdAudioDecoderOGG::IsPrerolling() // FUNCTION: SHH 0x10c34570 // STUB: SHH360 0x82bba8c8
 {
 	return IsPlaying() && m_nBytesProcessed == 0;
 }
 
-bool StdAudio::StdAudioDecoderOGG::IsPaused() // FUNCTION: SHH 0x10c345b0
+bool StdAudio::StdAudioDecoderOGG::IsPaused() // FUNCTION: SHH 0x10c345b0 // STUB: SHH360 0x82bba928
 {
 	return m_State == SA_PROCESS_PAUSE;
 }
 
-bool StdAudio::StdAudioDecoderOGG::IsStopped() // FUNCTION: SHH 0x10c345d0
+bool StdAudio::StdAudioDecoderOGG::IsStopped() // FUNCTION: SHH 0x10c345d0 // STUB: SHH360 0x82bba940
 {
 	return !IsPlaying();
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::CreatePlugs() // FUNCTION: SHH 0x10c34600
+StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::CreatePlugs() // FUNCTION: SHH 0x10c34600 // STUB: SHH360 0x82bba978
 {
 	if (IsError(StdAudioDecoder::CreatePlugs()))
 		return SA_ERROR_CANNOT_ATTACH;
@@ -999,19 +999,19 @@ StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::CreatePlugs() // FUNCTION: SHH 
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::CreatePatches() // FUNCTION: SHH 0x10c34670
+StdAudio::SA_ERROR StdAudio::StdAudioDecoderOGG::CreatePatches() // FUNCTION: SHH 0x10c34670 // FUNCTION: SHH360 0x82bbaa10
 {
 	return StdAudioDecoder::CreatePatches();
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10c34df0 ??_GStdAudioDecoderOGG@StdAudio@@UAEPAXI@Z
+// FUNCTION: SHH 0x10c34df0 ??_GStdAudioDecoderOGG@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bbc1d8
 
-// FUNCTION: SHH 0x10c34e30 ?AcquireInputBuffer@?$StdAudioPatchBase@M@StdAudio@@QAE?AW4SA_ERROR@2@IPAPAMAAI@Z
+// FUNCTION: SHH 0x10c34e30 ?AcquireInputBuffer@?$StdAudioPatchBase@M@StdAudio@@QAE?AW4SA_ERROR@2@IPAPAMAAI@Z // STUB: SHH360 0x82bbb0e0
 // Recover the float patch's input-buffer template.
-// FUNCTION: SHH 0x10c350d0 ?ReleaseInputBuffer@?$StdAudioPatchBase@M@StdAudio@@QAE?AW4SA_ERROR@2@XZ
+// FUNCTION: SHH 0x10c350d0 ?ReleaseInputBuffer@?$StdAudioPatchBase@M@StdAudio@@QAE?AW4SA_ERROR@2@XZ // STUB: SHH360 0x82bbaa18
 // Recover the float patch's release template.
-// FUNCTION: SHH 0x10c35150 ?AcquireOutputBuffer@?$StdAudioPatchBase@D@StdAudio@@QAE?AW4SA_ERROR@2@IPAPADAAI@Z
+// FUNCTION: SHH 0x10c35150 ?AcquireOutputBuffer@?$StdAudioPatchBase@D@StdAudio@@QAE?AW4SA_ERROR@2@IPAPADAAI@Z // STUB: SHH360 0x82bbb2a0
 // MATCH-PENDING: R17, one code-free statement (StdAudioPatch.h line 91) at X360 _d lines 506-509 (no code there; owner ruling 2026-12-11)
-// FUNCTION: SHH 0x10c35340 ?ReleaseOutputBuffer@?$StdAudioPatchBase@D@StdAudio@@QAE?AW4SA_ERROR@2@XZ
+// FUNCTION: SHH 0x10c35340 ?ReleaseOutputBuffer@?$StdAudioPatchBase@D@StdAudio@@QAE?AW4SA_ERROR@2@XZ // STUB: SHH360 0x82bbaa98
 // Recover the byte patch's release template in this unit.

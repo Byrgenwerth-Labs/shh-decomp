@@ -40,10 +40,10 @@ public:
 	virtual bool DialogTreeActive(); // shv_tgsilenthillinterface.cpp:1332
 	virtual bool GetDefaultPlayerMeshPath(TFileName& playerMeshFileName); // shv_tgsilenthillinterface.cpp:826
 	virtual bool GetDefaultPlayerScript(TString& data); // shv_tgsilenthillinterface.cpp:836
-	virtual const char* GetGameName() const { return "SilentHill"; } // FUNCTION: SHH 0x10dee0b0
+	virtual const char* GetGameName() const { return "SilentHill"; } // FUNCTION: SHH 0x10dee0b0 // FUNCTION: SHH360 0x82b02b00
 	virtual char* GetVersionNumber(); // shv_tgsilenthillinterface.cpp:942
 	virtual const char** GetEnvAttackNames(); // shv_tgsilenthillinterface.cpp:844
-	virtual unsigned int GetEnvAttackCount() { return 7; } // FUNCTION: SHH 0x10dee0d0
+	virtual unsigned int GetEnvAttackCount() { return 7; } // FUNCTION: SHH 0x10dee0d0 // FUNCTION: SHH360 0x82b02b10
 	virtual void GetGameModeNames(TArray<TString>& modeNames, TArray<int>& modeFlags); // shv_tgsilenthillinterface.cpp:930
 	virtual void PlayGlobalRumble(const char* rumbleName, float duration, float fadeUpTime, float fadeDownTime, bool loop, int rumbleSource, float range); // shv_tgsilenthillinterface.cpp:1358
 	virtual const float* QueryMemoryBudgets(bool forcePS2, bool forceXbox); // shv_tgsilenthillinterface.cpp:986
@@ -88,7 +88,7 @@ extern const char* g_envAttackNames[];
 
 struct TConsoleCommandSpawnNew : public TConsoleCommand
 {
-	virtual const char* GetDescription() const { return "Spawn an IInstance"; } // FUNCTION: SHH 0x10dee360
+	virtual const char* GetDescription() const { return "Spawn an IInstance"; } // FUNCTION: SHH 0x10dee360 // FUNCTION: SHH360 0x82aff828
 	TConsoleCommandSpawnNew() : m_pOldCmd(0) {}
 	virtual bool Execute(const TArray<TString>& args);
 	TConsoleCommandSpawn* m_pOldCmd;
@@ -96,7 +96,7 @@ struct TConsoleCommandSpawnNew : public TConsoleCommand
 
 struct TConsoleCommandTest : public TConsoleCommand
 {
-	virtual const char* GetDescription() const { return "Stub to test/debug situational code."; } // FUNCTION: SHH 0x10dee380
+	virtual const char* GetDescription() const { return "Stub to test/debug situational code."; } // FUNCTION: SHH 0x10dee380 // FUNCTION: SHH360 0x82afe690
 	virtual bool Execute(const TArray<TString>& dArguments);
 };
 

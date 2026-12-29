@@ -57,9 +57,9 @@
 
 
 
-// FUNCTION: SHH 0x106a49b0 ??_ETAINavigationMgr_NavMesh@@UAEPAXI@Z
+// FUNCTION: SHH 0x106a49b0 ??_ETAINavigationMgr_NavMesh@@UAEPAXI@Z // FUNCTION: SHH360 0x82643b98
 
-TAINavigationMgr_NavMesh::TAINavigationMgr_NavMesh() // FUNCTION: SHH 0x106a0620
+TAINavigationMgr_NavMesh::TAINavigationMgr_NavMesh() // FUNCTION: SHH 0x106a0620 // FUNCTION: SHH360 0x82643b08
 	: m_pAI(0), m_bNavigationSet(false), m_iPrevNode(0),
 	  m_fLastKnowledgeResetTime(0.0f), m_bPrevWalkableResult(false),
 	  m_fNextWalkableCheckTime(0.0f), m_fLastPathTime(0.0f), m_bUsedStraightPath(false)
@@ -67,7 +67,7 @@ TAINavigationMgr_NavMesh::TAINavigationMgr_NavMesh() // FUNCTION: SHH 0x106a0620
 	TAIDatabaseMgr::GetInstance()->RegisterNotifyOnRefresh(this);
 }
 
-TAINavigationMgr_NavMesh::~TAINavigationMgr_NavMesh() // FUNCTION: SHH 0x106a0720
+TAINavigationMgr_NavMesh::~TAINavigationMgr_NavMesh() // FUNCTION: SHH 0x106a0720 // FUNCTION: SHH360 0x82643760
 {
 	TAIDatabaseMgr::GetInstance()->UnRegisterNotifyOnRefresh(this);
 }
@@ -80,20 +80,20 @@ TAINavigationMgr_NavMesh::~TAINavigationMgr_NavMesh() // FUNCTION: SHH 0x106a072
 
 
 
-void TAINavigationMgr_NavMesh::Initialize(TAI* pAI) // FUNCTION: SHH 0x106a07a0
+void TAINavigationMgr_NavMesh::Initialize(TAI* pAI) // FUNCTION: SHH 0x106a07a0 // FUNCTION: SHH360 0x82643018
 {
 	m_pAI = pAI;
 
 	UpdateConstants();
 }
 
-void TAINavigationMgr_NavMesh::UpdateConstants() // FUNCTION: SHH 0x106a07c0 (retail reserves four more stack bytes)
+void TAINavigationMgr_NavMesh::UpdateConstants() // FUNCTION: SHH 0x106a07c0 (retail reserves four more stack bytes) // FUNCTION: SHH360 0x82642b98
 {
 	TAIDB_ConstantsRecord* pConstants = TAIDatabaseMgr::GetInstance()->GetConstantsRecord();
 	// Retail retains the constants record in an unused local.
 }
 
-void TAINavigationMgr_NavMesh::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x106a07e0
+void TAINavigationMgr_NavMesh::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x106a07e0 // FUNCTION: SHH360 0x82642bc0
 {
 	UpdateConstants();
 }
@@ -108,7 +108,7 @@ void TAINavigationMgr_NavMesh::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x106a
 
 
 
-bool TAINavigationMgr_NavMesh::IsPathValid(const TVector& vDestPos) // FUNCTION: SHH 0x106a0800
+bool TAINavigationMgr_NavMesh::IsPathValid(const TVector& vDestPos) // FUNCTION: SHH 0x106a0800 // FUNCTION: SHH360 0x82643090
 {
 	if (m_pAI->GetBrain()->Get_InvalidatePath())
 	{
@@ -214,7 +214,7 @@ bool TAINavigationMgr_NavMesh::IsPathValid(const TVector& vDestPos) // FUNCTION:
 
 
 
-bool TAINavigationMgr_NavMesh::SetPathTo(const TVector& vDestPos, const TVector* vAvoidPos, float fAvoidRadius) // FUNCTION: SHH 0x106a0ca0
+bool TAINavigationMgr_NavMesh::SetPathTo(const TVector& vDestPos, const TVector* vAvoidPos, float fAvoidRadius) // FUNCTION: SHH 0x106a0ca0 // FUNCTION: SHH360 0x82644c08
 {
 	ClearWalkableOptimizations();
 	m_lastFaceWhenOptimized.Set(0xff, 0xffff);
@@ -289,7 +289,7 @@ bool TAINavigationMgr_NavMesh::SetPathTo(const TVector& vDestPos, const TVector*
 
 
 
-void TAINavigationMgr_NavMesh::UpdateNavigation() // FUNCTION: SHH 0x106a0f60
+void TAINavigationMgr_NavMesh::UpdateNavigation() // FUNCTION: SHH 0x106a0f60 // FUNCTION: SHH360 0x82644e68
 {
 	if (TAITools::GetElapsedTime() - m_fLastKnowledgeResetTime > 5.0)
 	{
@@ -419,7 +419,7 @@ void TAINavigationMgr_NavMesh::UpdateNavigation() // FUNCTION: SHH 0x106a0f60
 
 
 
-void TAINavigationMgr_NavMesh::CheckNodeArrival() // FUNCTION: SHH 0x106a1570
+void TAINavigationMgr_NavMesh::CheckNodeArrival() // FUNCTION: SHH 0x106a1570 // FUNCTION: SHH360 0x82644da8
 {
 	if (m_currentPath.currentStepIndex < 0 || (unsigned int)m_currentPath.currentStepIndex >= m_currentPath.dPathNodes.Length())
 		return;
@@ -452,7 +452,7 @@ void TAINavigationMgr_NavMesh::CheckNodeArrival() // FUNCTION: SHH 0x106a1570
 
 
 
-void TAINavigationMgr_NavMesh::StringPullPath() // FUNCTION: SHH 0x106a1680
+void TAINavigationMgr_NavMesh::StringPullPath() // FUNCTION: SHH 0x106a1680 // STUB: SHH360 0x82643c10
 {
 	if (m_currentPath.dPathNodes.Length() == 0)
 		return;
@@ -651,7 +651,7 @@ void TAINavigationMgr_NavMesh::StringPullPath() // FUNCTION: SHH 0x106a1680
 
 
 
-bool TAINavigationMgr_NavMesh::StringPull_IntersectSegments(TLineSegment& E, TLineSegment& L, TVector& vIntersectPos) // FUNCTION: SHH 0x106a2040
+bool TAINavigationMgr_NavMesh::StringPull_IntersectSegments(TLineSegment& E, TLineSegment& L, TVector& vIntersectPos) // FUNCTION: SHH 0x106a2040 // FUNCTION: SHH360 0x826437b8
 {
 
 	TVector vEStartProj = E.GetStart();
@@ -704,7 +704,7 @@ bool TAINavigationMgr_NavMesh::StringPull_IntersectSegments(TLineSegment& E, TLi
 
 
 
-bool TAINavigationMgr_NavMesh::OptimizeCurrentPath() // FUNCTION: SHH 0x106a2270
+bool TAINavigationMgr_NavMesh::OptimizeCurrentPath() // FUNCTION: SHH 0x106a2270 // STUB: SHH360 0x826443b8
 {
 
 
@@ -921,7 +921,7 @@ bool TAINavigationMgr_NavMesh::OptimizeCurrentPath() // FUNCTION: SHH 0x106a2270
 
 
 
-TNMFaceLocater TAINavigationMgr_NavMesh::GetSharedFace(TNM_PathNode* pNode1, TNM_PathNode* pNode2) // FUNCTION: SHH 0x106a3430
+TNMFaceLocater TAINavigationMgr_NavMesh::GetSharedFace(TNM_PathNode* pNode1, TNM_PathNode* pNode2) // FUNCTION: SHH 0x106a3430 // FUNCTION: SHH360 0x82642be8
 {
 	ASSERT(pNode1);
 	ASSERT(pNode2);
@@ -958,7 +958,7 @@ TNMFaceLocater TAINavigationMgr_NavMesh::GetSharedFace(TNM_PathNode* pNode1, TNM
 
 
 
-void TAINavigationMgr_NavMesh::MoveToPosition(const TVector& vPos) // FUNCTION: SHH 0x106a3700
+void TAINavigationMgr_NavMesh::MoveToPosition(const TVector& vPos) // FUNCTION: SHH 0x106a3700 // FUNCTION: SHH360 0x82642ea0
 {
 	m_pAI->GetMovement()->SetMovementDest(vPos, true);
 }
@@ -973,7 +973,7 @@ void TAINavigationMgr_NavMesh::MoveToPosition(const TVector& vPos) // FUNCTION: 
 
 
 
-void TAINavigationMgr_NavMesh::SetNavDone() // FUNCTION: SHH 0x106a3730
+void TAINavigationMgr_NavMesh::SetNavDone() // FUNCTION: SHH 0x106a3730 // FUNCTION: SHH360 0x82642eb0
 {
 
 
@@ -983,7 +983,7 @@ void TAINavigationMgr_NavMesh::SetNavDone() // FUNCTION: SHH 0x106a3730
 	m_bNavigationSet = false;
 }
 
-void TAINavigationMgr_NavMesh::SetPathDone() // FUNCTION: SHH 0x106a3790
+void TAINavigationMgr_NavMesh::SetPathDone() // FUNCTION: SHH 0x106a3790 // FUNCTION: SHH360 0x82643a98
 {
 
 	SetupDirectMovement();
@@ -1002,7 +1002,7 @@ void TAINavigationMgr_NavMesh::SetPathDone() // FUNCTION: SHH 0x106a3790
 
 
 
-void TAINavigationMgr_NavMesh::SetupDirectMovement() // FUNCTION: SHH 0x106a37c0
+void TAINavigationMgr_NavMesh::SetupDirectMovement() // FUNCTION: SHH 0x106a37c0 // FUNCTION: SHH360 0x82642f10
 {
 
 
@@ -1025,7 +1025,7 @@ void TAINavigationMgr_NavMesh::SetupDirectMovement() // FUNCTION: SHH 0x106a37c0
 
 
 
-void TAINavigationMgr_NavMesh::AdvancePath(unsigned int iIncrement, bool bRefreshMovement) // FUNCTION: SHH 0x106a3820
+void TAINavigationMgr_NavMesh::AdvancePath(unsigned int iIncrement, bool bRefreshMovement) // FUNCTION: SHH 0x106a3820 // FUNCTION: SHH360 0x82644b40
 {
 	if (m_currentPath.IsComplete())
 	{
@@ -1064,7 +1064,7 @@ void TAINavigationMgr_NavMesh::AdvancePath(unsigned int iIncrement, bool bRefres
 
 
 
-void TAINavigationMgr_NavMesh::MoveToNodeInCurrentPath(unsigned int iCurrentIndex) // FUNCTION: SHH 0x106a3900
+void TAINavigationMgr_NavMesh::MoveToNodeInCurrentPath(unsigned int iCurrentIndex) // FUNCTION: SHH 0x106a3900 // FUNCTION: SHH360 0x82643330
 {
 
 
@@ -1089,7 +1089,7 @@ void TAINavigationMgr_NavMesh::MoveToNodeInCurrentPath(unsigned int iCurrentInde
 
 
 
-TNM_PathNode* TAINavigationMgr_NavMesh::GetPathNodeByID(int pathNodeID) // FUNCTION: SHH 0x106a3980
+TNM_PathNode* TAINavigationMgr_NavMesh::GetPathNodeByID(int pathNodeID) // FUNCTION: SHH 0x106a3980 // FUNCTION: SHH360 0x826433a8
 {
 
 
@@ -1113,7 +1113,7 @@ TNM_PathNode* TAINavigationMgr_NavMesh::GetPathNodeByID(int pathNodeID) // FUNCT
 
 
 
-bool TAINavigationMgr_NavMesh::IsWalkable(const TVector& vDestPos, const TVector* pStartPos, bool bNoOptimize) // FUNCTION: SHH 0x106a39c0
+bool TAINavigationMgr_NavMesh::IsWalkable(const TVector& vDestPos, const TVector* pStartPos, bool bNoOptimize) // FUNCTION: SHH 0x106a39c0 // STUB: SHH360 0x82642f48
 {
 	if (!bNoOptimize && TAITools::GetElapsedTime() < m_fNextWalkableCheckTime)
 		return m_bPrevWalkableResult;
@@ -1144,25 +1144,25 @@ bool TAINavigationMgr_NavMesh::IsWalkable(const TVector& vDestPos, const TVector
 
 
 
-void TAINavigationMgr_NavMesh::ClearWalkableOptimizations() // FUNCTION: SHH 0x106a3a40
+void TAINavigationMgr_NavMesh::ClearWalkableOptimizations() // FUNCTION: SHH 0x106a3a40 // FUNCTION: SHH360 0x82642fc8
 {
 	m_fNextWalkableCheckTime = 0.0f;
 }
 
-bool TAINavigationMgr_NavMesh::SlideComplete() // FUNCTION: SHH 0x106a3a60
+bool TAINavigationMgr_NavMesh::SlideComplete() // FUNCTION: SHH 0x106a3a60 // FUNCTION: SHH360 0x82642fd8
 {
 	return true;
 }
 
 
-// FUNCTION: SHH 0x106a49f0 ?Erase@?$TArray@UTAIPathNode@@@@QAEXPAUTAIPathNode@@0@Z
+// FUNCTION: SHH 0x106a49f0 ?Erase@?$TArray@UTAIPathNode@@@@QAEXPAUTAIPathNode@@0@Z // FUNCTION: SHH360 0x82643698
 template void TArray<TAIPathNode>::Erase(TAIPathNode*, TAIPathNode*);
 
 
 
 
 
-void TAINavigationMgr_NavMesh::HeatPath(TAIPath& path) // FUNCTION: SHH 0x106a3a70
+void TAINavigationMgr_NavMesh::HeatPath(TAIPath& path) // FUNCTION: SHH 0x106a3a70 // FUNCTION: SHH360 0x826433d0
 {
 	float fHeat = TAIDatabaseMgr::GetInstance()->GetConstantsRecord()->fPathHeatInitial;
 	for (unsigned int i = 0; i < path.dPathNodes.Length(); ++i)
@@ -1179,7 +1179,7 @@ void TAINavigationMgr_NavMesh::HeatPath(TAIPath& path) // FUNCTION: SHH 0x106a3a
 
 
 
-void TAINavigationMgr_NavMesh::CoolPath(TAIPath& path, float fElapsed) // FUNCTION: SHH 0x106a3b00
+void TAINavigationMgr_NavMesh::CoolPath(TAIPath& path, float fElapsed) // FUNCTION: SHH 0x106a3b00 // FUNCTION: SHH360 0x826434a0
 {
 	float fCoolRate = TAIDatabaseMgr::GetInstance()->GetConstantsRecord()->fPathHeatDecayRate;
 	for (unsigned int i = 0; i < path.dPathNodes.Length(); ++i)
@@ -1199,7 +1199,7 @@ void TAINavigationMgr_NavMesh::CoolPath(TAIPath& path, float fElapsed) // FUNCTI
 
 
 
-void TAINavigationMgr_NavMesh::ClearHeat(TAIPath& path) // FUNCTION: SHH 0x106a3bd0
+void TAINavigationMgr_NavMesh::ClearHeat(TAIPath& path) // FUNCTION: SHH 0x106a3bd0 // FUNCTION: SHH360 0x826435d8
 {
 	for (unsigned int i = 0; i < path.dPathNodes.Length(); ++i)
 		path.dPathNodes[i].pPathNode->m_fHeat = 0.0f;

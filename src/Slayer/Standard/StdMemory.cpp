@@ -30,11 +30,11 @@ TStdMem_CallstackHelper TStdMem_CallstackHelper::s_instance;
 int g_memAllocs;
 int g_memFrees;
 float g_timeDiskSerialize;
-void TPersistentDataPrim::DebugLog(const char* pszDebug, const char* pszFile, int nLine) // FUNCTION: SHH 0x100fcd20
+void TPersistentDataPrim::DebugLog(const char* pszDebug, const char* pszFile, int nLine) // FUNCTION: SHH 0x100fcd20 // STUB: SHH360 0x82c47bc0
 {
 	Trace(TErrorString("%s - file: %s, line: %d", pszDebug, pszFile, nLine));
 }
-void TPersistentDataPrim::VerifyReady(int nUseCount, void* pPersistentData, const char* pszFile, int nLine) // FUNCTION: SHH 0x100fcda0
+void TPersistentDataPrim::VerifyReady(int nUseCount, void* pPersistentData, const char* pszFile, int nLine) // FUNCTION: SHH 0x100fcda0 // STUB: SHH360 0x82c47c48
 {
 	ASSERTMSG(nUseCount && pPersistentData, TErrorString("Failed to verify persistent data - file: %s, line: %d", pszFile, nLine));
 }
@@ -84,7 +84,7 @@ struct TMemCategoryStats
 	TMemCategoryStats();
 };
 
-void TThreadMemCategoryStat::Init(TMemoryCategory* pCategory) // FUNCTION: SHH 0x100fce50
+void TThreadMemCategoryStat::Init(TMemoryCategory* pCategory) // FUNCTION: SHH 0x100fce50 // STUB: SHH360 0x82c47cb8
 {
 	pMemCategoryCur = pCategory;
 	pMemHidden = 0;
@@ -120,7 +120,7 @@ TMemCategoryStats s_MemCategoryStats; // GLOBAL: SHH 0x11a651c8
 TMemCategoryNode* pMemList; // GLOBAL: SHH 0x11a651b8
 unsigned int g_memoryPeakAllocation; // GLOBAL: SHH 0x11a65188
 
-TMemCategoryStats::TMemCategoryStats() // FUNCTION: SHH 0x100fced0
+TMemCategoryStats::TMemCategoryStats() // FUNCTION: SHH 0x100fced0 // STUB: SHH360 0x82c47d00
 {
 	pThreadMemStatList = 0;
 	TMemoryCategory* pCategory = dMemCategory_Buffer;
@@ -166,7 +166,7 @@ TMemCategoryStats::TMemCategoryStats() // FUNCTION: SHH 0x100fced0
 
 
 
-void ThreadNotifyCallback(const TThreadInfo& info, eThreadManagerNotifyType type) // FUNCTION: SHH 0x100fcfe0
+void ThreadNotifyCallback(const TThreadInfo& info, eThreadManagerNotifyType type) // FUNCTION: SHH 0x100fcfe0 // STUB: SHH360 0x82c47e28
 {
 	if (type == ThreadManager_NotifyThreadExit)
 	{
@@ -268,7 +268,7 @@ static TThreadMemCategoryStat* GetThreadMemCategoryStatsPtr() // FUNCTION: SHH 0
 
 
 
-void Mem_Cat_SetStrings(bool status) // FUNCTION: SHH 0x100fede0
+void Mem_Cat_SetStrings(bool status) // FUNCTION: SHH 0x100fede0 // STUB: SHH360 0x82c497b0
 {
 	TThreadMemCategoryStat* pThreadStats = GetThreadMemCategoryStatsPtr();
 	if (pThreadStats)
@@ -303,7 +303,7 @@ void Mem_Cat_SetStrings(bool status) // FUNCTION: SHH 0x100fede0
 
 
 
-void Mem_Cat_SetIdStrings(bool status) // FUNCTION: SHH 0x100feeb0
+void Mem_Cat_SetIdStrings(bool status) // FUNCTION: SHH 0x100feeb0 // STUB: SHH360 0x82c49858
 {
 	TThreadMemCategoryStat* pThreadStats = GetThreadMemCategoryStatsPtr();
 	if (pThreadStats)
@@ -356,21 +356,21 @@ void Mem_Cat_SetIdStrings(bool status) // FUNCTION: SHH 0x100feeb0
 
 
 
-TMemoryGroup Mem_GetCategoryGroup(short CategoryIndex) // FUNCTION: SHH 0x100fd2d0
+TMemoryGroup Mem_GetCategoryGroup(short CategoryIndex) // FUNCTION: SHH 0x100fd2d0 // STUB: SHH360 0x82c48118
 {
 	return s_MemCategoryStats.dMemCategory_Buffer[CategoryIndex].group;
 }
 
 
 
-const char* Mem_GetCategoryName(short CategoryIndex) // FUNCTION: SHH 0x100fd2f0
+const char* Mem_GetCategoryName(short CategoryIndex) // FUNCTION: SHH 0x100fd2f0 // STUB: SHH360 0x82c48140
 {
 	return s_MemCategoryStats.dMemCategory_Buffer[CategoryIndex].pName;
 }
 
 
 
-TMemoryCategory* Mem_GetCurrentCategory() // FUNCTION: SHH 0x100fd310
+TMemoryCategory* Mem_GetCurrentCategory() // FUNCTION: SHH 0x100fd310 // STUB: SHH360 0x82c48168
 {
 	TThreadMemCategoryStat* pThread = GetThreadMemCategoryStatsPtr();
 
@@ -384,7 +384,7 @@ TMemoryCategory* Mem_GetCurrentCategory() // FUNCTION: SHH 0x100fd310
 
 
 
-short Mem_GetCurrentRefinementCategory() // FUNCTION: SHH 0x100fd330
+short Mem_GetCurrentRefinementCategory() // FUNCTION: SHH 0x100fd330 // STUB: SHH360 0x82c481b0
 {
 	TThreadMemCategoryStat* pThread = GetThreadMemCategoryStatsPtr();
 
@@ -416,35 +416,35 @@ static int s_numHeapTrackNodes;
 
 
 
-void Mem_PushIgnoreOutOfMemory() // FUNCTION: SHH 0x100fd880
+void Mem_PushIgnoreOutOfMemory() // FUNCTION: SHH 0x100fd880 // STUB: SHH360 0x82c489d0
 {
 	bIgnoreOutOfMemory = true;
 }
 
 
 
-void Mem_PopIgnoreOutOfMemory() // FUNCTION: SHH 0x100fd890
+void Mem_PopIgnoreOutOfMemory() // FUNCTION: SHH 0x100fd890 // STUB: SHH360 0x82c489e0
 {
 	bIgnoreOutOfMemory = false;
 }
 
 
 
-void Mem_PushAssertOnFreeingMemoryFromOtherHeap() // FUNCTION: SHH 0x100fd8a0
+void Mem_PushAssertOnFreeingMemoryFromOtherHeap() // FUNCTION: SHH 0x100fd8a0 // STUB: SHH360 0x82c489f0
 {
 	bAssertOnFreeingMemoryFromOtherHeap = true;
 }
 
 
 
-void Mem_PopAssertOnFreeingMemoryFromOtherHeap() // FUNCTION: SHH 0x100fd8b0
+void Mem_PopAssertOnFreeingMemoryFromOtherHeap() // FUNCTION: SHH 0x100fd8b0 // STUB: SHH360 0x82c48a00
 {
 	bAssertOnFreeingMemoryFromOtherHeap = false;
 }
 
 
 
-void Mem_ActivateLevelHeap() // FUNCTION: SHH 0x100fefd0
+void Mem_ActivateLevelHeap() // FUNCTION: SHH 0x100fefd0 // STUB: SHH360 0x82c48a10
 {
 	s_bAllocatingFromLevelHeap = true;
 	g_MemHeapTracker.ActivateLevelHeap();
@@ -454,7 +454,7 @@ void Mem_ActivateLevelHeap() // FUNCTION: SHH 0x100fefd0
 
 
 
-bool Mem_IsInLevelHeap() // FUNCTION: SHH 0x100fd8c0
+bool Mem_IsInLevelHeap() // FUNCTION: SHH 0x100fd8c0 // STUB: SHH360 0x82c48a28
 {
 	bool bLevelHeap = true;
 	if (s_bUseDualHeapScheme)
@@ -467,7 +467,7 @@ bool Mem_IsInLevelHeap() // FUNCTION: SHH 0x100fd8c0
 
 
 
-void Mem_SetHeapBounds(unsigned int lowHeapBound, unsigned int highHeapBound) // FUNCTION: SHH 0x100fd8e0
+void Mem_SetHeapBounds(unsigned int lowHeapBound, unsigned int highHeapBound) // FUNCTION: SHH 0x100fd8e0 // STUB: SHH360 0x82c48a50
 {
 	s_lowHeapBound = lowHeapBound;
 	s_highHeapBound = highHeapBound;
@@ -475,14 +475,14 @@ void Mem_SetHeapBounds(unsigned int lowHeapBound, unsigned int highHeapBound) //
 
 
 
-void Mem_ForceMemoryCleanup(bool disableMemoryRelease) // FUNCTION: SHH 0x100fd900
+void Mem_ForceMemoryCleanup(bool disableMemoryRelease) // FUNCTION: SHH 0x100fd900 // STUB: SHH360 0x82c48a68
 {
 	IStandard->base.GetPathList()->CleanUp();
 }
 
 
 
-void Mem_LogCategoryStack() // FUNCTION: SHH 0x100fd920
+void Mem_LogCategoryStack() // FUNCTION: SHH 0x100fd920 // STUB: SHH360 0x82c48aa0
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_MEMORYMANAGER));
 	char buffer[512];
@@ -503,7 +503,7 @@ void Mem_LogCategoryStack() // FUNCTION: SHH 0x100fd920
 		}
 		pThread = pThread->pNext;
 	}
-}void Mem_SetArtificialCategory(const char* pBuffer, const char* pDisplayMessage, TMemoryGroup group, unsigned int currentByteTotal, int allocCount) // FUNCTION: SHH 0x100fdbe0
+}void Mem_SetArtificialCategory(const char* pBuffer, const char* pDisplayMessage, TMemoryGroup group, unsigned int currentByteTotal, int allocCount) // FUNCTION: SHH 0x100fdbe0 // STUB: SHH360 0x82c48c38
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_MEMORYMANAGER));
 
@@ -589,7 +589,7 @@ static TMemoryCategory* Mem_FindAMemoryCategory(const char* pBuffer, TMemoryGrou
 
 
 
-int Mem_GetThreadMemStackDepth() // FUNCTION: SHH 0x100fe040
+int Mem_GetThreadMemStackDepth() // FUNCTION: SHH 0x100fe040 // STUB: SHH360 0x82c48f80
 {
 	TThreadMemCategoryStat* pThread = GetThreadMemCategoryStatsPtr();
 	if (pThread)
@@ -602,14 +602,14 @@ int Mem_GetThreadMemStackDepth() // FUNCTION: SHH 0x100fe040
 
 
 
-TMemoryGroup Mem_GetCategory() // FUNCTION: SHH 0x100fe060
+TMemoryGroup Mem_GetCategory() // FUNCTION: SHH 0x100fe060 // STUB: SHH360 0x82c48fc0
 {
 	TThreadMemCategoryStat* pThread = GetThreadMemCategoryStatsPtr();
 	if (pThread && pThread->pMemCategoryCur)
 		return pThread->pMemCategoryCur->group;
 	return MEMORYGROUP_UNCATEGORIZED;
 }
-void Mem_PushCategory(const char* pBuffer, TMemoryGroup group) // FUNCTION: SHH 0x100fe090
+void Mem_PushCategory(const char* pBuffer, TMemoryGroup group) // FUNCTION: SHH 0x100fe090 // STUB: SHH360 0x82c49010
 {
 	TThreadMemCategoryStat* pThreadStats = GetThreadMemCategoryStatsPtr();
 	if (!pThreadStats || pThreadStats->currentCategoryLocked > 0)
@@ -664,7 +664,7 @@ void Mem_PushCategory(const char* pBuffer, TMemoryGroup group) // FUNCTION: SHH 
 
 
 
-void Mem_PopCategory(const char* pBuffer) // FUNCTION: SHH 0x100fe230
+void Mem_PopCategory(const char* pBuffer) // FUNCTION: SHH 0x100fe230 // STUB: SHH360 0x82c49120
 {
 	TThreadMemCategoryStat* pThreadStats = GetThreadMemCategoryStatsPtr();
 	if (!pThreadStats)
@@ -739,7 +739,7 @@ void Mem_PopCategory(const char* pBuffer) // FUNCTION: SHH 0x100fe230
 
 
 
-void Mem_BeginHiddenCategory(const char* pBuffer) // FUNCTION: SHH 0x100fe530
+void Mem_BeginHiddenCategory(const char* pBuffer) // FUNCTION: SHH 0x100fe530 // STUB: SHH360 0x82c493b8
 {
 
 
@@ -755,152 +755,8 @@ void Mem_BeginHiddenCategory(const char* pBuffer) // FUNCTION: SHH 0x100fe530
 
 
 
-void Mem_EndHiddenCategory() // FUNCTION: SHH 0x100fe540
+void Mem_EndHiddenCategory() // FUNCTION: SHH 0x100fe540 // STUB: SHH360 0x82c49420
 {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void Mem_LogCategory(const TMemoryCategory* pCat, bool bShowStacks) // FUNCTION: SHH 0x100fe550
-{
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-
-void Mem_LogGroup(TMemoryGroup group, const char* pDisplayName) // FUNCTION: SHH 0x100fe560
-{
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -937,7 +793,151 @@ void Mem_LogGroup(TMemoryGroup group, const char* pDisplayName) // FUNCTION: SHH
 
 
 
-void Mem_LogSequenceGroup(int seqNumber) // FUNCTION: SHH 0x100fe570
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void Mem_LogCategory(const TMemoryCategory* pCat, bool bShowStacks) // FUNCTION: SHH 0x100fe550 // STUB: SHH360 0x82c49570
+{
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+
+void Mem_LogGroup(TMemoryGroup group, const char* pDisplayName) // FUNCTION: SHH 0x100fe560 // STUB: SHH360 0x82c49578
+{
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void Mem_LogSequenceGroup(int seqNumber) // FUNCTION: SHH 0x100fe570 // STUB: SHH360 0x82c49580
 {
 
 
@@ -1083,7 +1083,7 @@ static int CompareCategories(const TMemoryCategory* pA, const TMemoryCategory* p
 
 
 
-void Mem_GetAllocationStats(MemReport& ReportInfo) // FUNCTION: SHH 0x100fe580
+void Mem_GetAllocationStats(MemReport& ReportInfo) // FUNCTION: SHH 0x100fe580 // STUB: SHH360 0x82c49958
 {
 	ReportInfo.DebugBytesPerAlloc = sizeof(TMemCategoryNode);
 	const TMemoryCategory* pCategory = s_MemCategoryStats.dMemCategory_Buffer;
@@ -1151,12 +1151,12 @@ void Mem_GetAllocationStats(MemReport& ReportInfo) // FUNCTION: SHH 0x100fe580
 
 
 
-void Mem_SetBaseMemory(unsigned int Size) // FUNCTION: SHH 0x100fe750
+void Mem_SetBaseMemory(unsigned int Size) // FUNCTION: SHH 0x100fe750 // STUB: SHH360 0x82c49588
 {
 	s_baseMemorySize = Size;
 }
 
-unsigned int Mem_GetBaseMemory() // FUNCTION: SHH 0x100fe760
+unsigned int Mem_GetBaseMemory() // FUNCTION: SHH 0x100fe760 // STUB: SHH360 0x82c49598
 {
 	return s_baseMemorySize;
 }
@@ -1196,7 +1196,7 @@ unsigned int Mem_GetBaseMemory() // FUNCTION: SHH 0x100fe760
 
 
 
-void Mem_SetRefinementCategory(short index) // FUNCTION: SHH 0x100fe770
+void Mem_SetRefinementCategory(short index) // FUNCTION: SHH 0x100fe770 // STUB: SHH360 0x82c495a8
 {
 	TThreadMemCategoryStat* pThread = GetThreadMemCategoryStatsPtr();
 	if (pThread)
@@ -1207,7 +1207,7 @@ void Mem_SetRefinementCategory(short index) // FUNCTION: SHH 0x100fe770
 }
 
 
-short Mem_GetRefinementCategory() // FUNCTION: SHH 0x100fe790
+short Mem_GetRefinementCategory() // FUNCTION: SHH 0x100fe790 // STUB: SHH360 0x82c495e0
 {
 	TThreadMemCategoryStat* pThread = GetThreadMemCategoryStatsPtr();
 	if (pThread)
@@ -1218,7 +1218,7 @@ short Mem_GetRefinementCategory() // FUNCTION: SHH 0x100fe790
 }
 
 
-void Mem_LogRefinementGroup(int seqNumber) // FUNCTION: SHH 0x100fe7b0
+void Mem_LogRefinementGroup(int seqNumber) // FUNCTION: SHH 0x100fe7b0 // STUB: SHH360 0x82c49620
 {
 
 
@@ -1242,7 +1242,7 @@ void Mem_LogRefinementGroup(int seqNumber) // FUNCTION: SHH 0x100fe7b0
 }
 
 
-void Mem_LockCategory(bool status) // FUNCTION: SHH 0x100fe7c0
+void Mem_LockCategory(bool status) // FUNCTION: SHH 0x100fe7c0 // STUB: SHH360 0x82c49628
 {
 	TThreadMemCategoryStat* pThread = GetThreadMemCategoryStatsPtr();
 	if (pThread)
@@ -1256,28 +1256,28 @@ void Mem_LockCategory(bool status) // FUNCTION: SHH 0x100fe7c0
 }
 
 
-void Mem_QueryTotal(unsigned int* pCurrent, unsigned int* pPeak) // FUNCTION: SHH 0x100fe7f0
+void Mem_QueryTotal(unsigned int* pCurrent, unsigned int* pPeak) // FUNCTION: SHH 0x100fe7f0 // STUB: SHH360 0x82c49680
 {
 	*pCurrent = s_MemCategoryStats.curMemory;
 	*pPeak = s_MemCategoryStats.peakMemory;
 }
 
 
-void Mem_QueryCount(unsigned int* pCurrent, unsigned int* pPeak) // FUNCTION: SHH 0x100fe810
+void Mem_QueryCount(unsigned int* pCurrent, unsigned int* pPeak) // FUNCTION: SHH 0x100fe810 // STUB: SHH360 0x82c496b0
 {
 	*pCurrent = s_MemCategoryStats.curMemoryCount;
 	*pPeak = s_MemCategoryStats.peakMemoryCount;
 }
 
 
-void Mem_QueryAllocations(unsigned int* pNews, unsigned int* pDeletes) // FUNCTION: SHH 0x100fe830
+void Mem_QueryAllocations(unsigned int* pNews, unsigned int* pDeletes) // FUNCTION: SHH 0x100fe830 // STUB: SHH360 0x82c496e0
 {
 	*pNews = s_MemCategoryStats.nSequence;
 	*pDeletes = s_MemCategoryStats.nDeletes;
 }
 
 
-bool G_GetMemoryStack(const char** dDesc, int& count, int maxCount) // FUNCTION: SHH 0x100fe850
+bool G_GetMemoryStack(const char** dDesc, int& count, int maxCount) // FUNCTION: SHH 0x100fe850 // STUB: SHH360 0x82c49710
 {
 	TThreadMemCategoryStat* pThread = GetThreadMemCategoryStatsPtr();
 	count = 0;
@@ -1302,7 +1302,7 @@ bool G_GetMemoryStack(const char** dDesc, int& count, int maxCount) // FUNCTION:
 
 
 
-void* Mem_PhysicalMem_Allocate(int size, char* pFile, int line, EPhysicalMemoryType type) // FUNCTION: SHH 0x100ff820
+void* Mem_PhysicalMem_Allocate(int size, char* pFile, int line, EPhysicalMemoryType type) // FUNCTION: SHH 0x100ff820 // STUB: SHH360 0x82c4a278
 {
 	return __Mem_Allocate(size, 16, "Unknown", 0);
 
@@ -1316,12 +1316,12 @@ void* Mem_PhysicalMem_Allocate(int size, char* pFile, int line, EPhysicalMemoryT
 
 
 
-void Mem_PhysicalMem_Protect(int size, void* pData) // FUNCTION: SHH 0x100fe8c0
+void Mem_PhysicalMem_Protect(int size, void* pData) // FUNCTION: SHH 0x100fe8c0 // STUB: SHH360 0x82c497a8
 {
 }
 
 
-void Mem_PhysicalMem_Free(void* pData) // FUNCTION: SHH 0x100feff0
+void Mem_PhysicalMem_Free(void* pData) // FUNCTION: SHH 0x100feff0 // STUB: SHH360 0x82c49c20
 {
 	Mem_Free(pData);
 }
@@ -1364,34 +1364,34 @@ const char* G_GetMemoryGroupName(TMemoryGroup group) // FUNCTION: SHH 0x100fcbd0
 	}
 }
 
-void Mem_DebugInit() // FUNCTION: SHH 0x100fd350
+void Mem_DebugInit() // FUNCTION: SHH 0x100fd350 // STUB: SHH360 0x82c481f0
 {
 	TStdOSMemory::SetHeapFeatures(TStdOSMemory::LowFragmentationHeap, true);
 	g_DefaultAlignment = 16;
 }
 
-void Mem_EnableDualHeapScheme() // FUNCTION: SHH 0x100fd370
+void Mem_EnableDualHeapScheme() // FUNCTION: SHH 0x100fd370 // STUB: SHH360 0x82c48208
 {
 	s_bAllocatingFromLevelHeap = false;
 	s_bUseDualHeapScheme = true;
 }
 
-void Mem_Verify(const char*, int) {} // FUNCTION: SHH 0x100fd5e0
-void Mem_Verify_Ext(const char*, int, const char*, int) {} // FUNCTION: SHH 0x100fd5f0
-void Mem_SetTrackMemoryState(bool, bool) {} // FUNCTION: SHH 0x100fd600
-void Mem_LogMemory(int) {} // FUNCTION: SHH 0x100fd610
-void Mem_LogFragReport(TFragReport&) {} // FUNCTION: SHH 0x100fd620
-void LogMemoryLeaks(int) {} // FUNCTION: SHH 0x100fd630
-void Mem_ReportAndClearLevelHeapAllocations() {} // FUNCTION: SHH 0x100fd640
+void Mem_Verify(const char*, int) {} // FUNCTION: SHH 0x100fd5e0 // STUB: SHH360 0x82c48548
+void Mem_Verify_Ext(const char*, int, const char*, int) {} // FUNCTION: SHH 0x100fd5f0 // STUB: SHH360 0x82c48550
+void Mem_SetTrackMemoryState(bool, bool) {} // FUNCTION: SHH 0x100fd600 // STUB: SHH360 0x82c48558
+void Mem_LogMemory(int) {} // FUNCTION: SHH 0x100fd610 // STUB: SHH360 0x82c48560
+void Mem_LogFragReport(TFragReport&) {} // FUNCTION: SHH 0x100fd620 // STUB: SHH360 0x82c48568
+void LogMemoryLeaks(int) {} // FUNCTION: SHH 0x100fd630 // STUB: SHH360 0x82c48570
+void Mem_ReportAndClearLevelHeapAllocations() {} // FUNCTION: SHH 0x100fd640 // STUB: SHH360 0x82c48578
 
-const TMemoryCategory* Mem_QueryCategory(int& count) // FUNCTION: SHH 0x100fd830
+const TMemoryCategory* Mem_QueryCategory(int& count) // FUNCTION: SHH 0x100fd830 // STUB: SHH360 0x82c48970
 {
 	const int visibleCategoryCount = 20;
 	count = visibleCategoryCount;
 	return s_MemCategoryStats.dMemCategory_Buffer;
 }
 
-const TMemoryCategory* Mem_QueryCurrentCategory() // FUNCTION: SHH 0x100fd850
+const TMemoryCategory* Mem_QueryCurrentCategory() // FUNCTION: SHH 0x100fd850 // STUB: SHH360 0x82c48988
 {
 	TThreadMemCategoryStat* pThread = GetThreadMemCategoryStatsPtr();
 	if (pThread)
@@ -1399,7 +1399,7 @@ const TMemoryCategory* Mem_QueryCurrentCategory() // FUNCTION: SHH 0x100fd850
 	return 0;
 }
 
-bool Mem_GetMemoryAllocInfo(void*, char*&, int&) // FUNCTION: SHH 0x100fd870
+bool Mem_GetMemoryAllocInfo(void*, char*&, int&) // FUNCTION: SHH 0x100fd870 // STUB: SHH360 0x82c489c8
 {
 	return false;
 }
@@ -1413,7 +1413,7 @@ void operator delete(void* pMem) // FUNCTION: SHH 0x100fedb0
 {
 	Mem_Free(pMem);
 }
-// FUNCTION: SHH 0x100fcc90 ?Trace@@YAXABVTErrorString@@@Z
+// FUNCTION: SHH 0x100fcc90 ?Trace@@YAXABVTErrorString@@@Z // STUB: SHH360 0x82c47b60
 
 
 
@@ -1423,14 +1423,14 @@ void operator delete(void* pMem) // FUNCTION: SHH 0x100fedb0
 
 // This PC build disables the optional tracking reports.
 
-unsigned int Mem_GetAllocationSize(void* pData) // FUNCTION: SHH 0x100fd5d0
+unsigned int Mem_GetAllocationSize(void* pData) // FUNCTION: SHH 0x100fd5d0 // STUB: SHH360 0x82c48530
 {
 	if (!pData)
 		return 0;
 	return (static_cast<TMemCategoryNode*>(pData) - 1)->size;
 }
 
-void Mem_QueryRefinementCategory(short minIndex, short maxIndex, bool (*cbfn)(int, short, short)) // FUNCTION: SHH 0x100fd650
+void Mem_QueryRefinementCategory(short minIndex, short maxIndex, bool (*cbfn)(int, short, short)) // FUNCTION: SHH 0x100fd650 // STUB: SHH360 0x82c487d8
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_MEMORYMANAGER));
 	for (TMemCategoryNode* pNode = pMemList; pNode; pNode = pNode->pNext)
@@ -1445,7 +1445,7 @@ void Mem_QueryRefinementCategory(short minIndex, short maxIndex, bool (*cbfn)(in
 	StdSystemMemTracker::QueryRefinementCategory(minIndex, maxIndex, cbfn, 0);
 }
 
-void Mem_QueryRefinementCategory_Extended(short minIndex, short maxIndex, bool (*cbfn)(int, short, short, const char*, int)) // FUNCTION: SHH 0x100fd740
+void Mem_QueryRefinementCategory_Extended(short minIndex, short maxIndex, bool (*cbfn)(int, short, short, const char*, int)) // FUNCTION: SHH 0x100fd740 // STUB: SHH360 0x82c488a8
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_MEMORYMANAGER));
 	for (TMemCategoryNode* pNode = pMemList; pNode; pNode = pNode->pNext)
@@ -1461,7 +1461,7 @@ void Mem_QueryRefinementCategory_Extended(short minIndex, short maxIndex, bool (
 
 MemHeapTracker g_MemHeapTracker; // GLOBAL: SHH 0x11a6fb94
 
-bool Mem_DataIsInGlobalHeap(const void* ptr) // FUNCTION: SHH 0x100fef80
+bool Mem_DataIsInGlobalHeap(const void* ptr) // FUNCTION: SHH 0x100fef80 // STUB: SHH360 0x82c49900
 {
 	if (!s_bUseDualHeapScheme)
 		return false;
@@ -1724,7 +1724,7 @@ void MemHeapTracker::AddAllocation(unsigned int start, unsigned int size) // FUN
 }
 
 
-void Mem_Free(void* pData) // FUNCTION: SHH 0x100fd390
+void Mem_Free(void* pData) // FUNCTION: SHH 0x100fd390 // STUB: SHH360 0x82c48228
 {
 	if (!pData)
 		return;
@@ -1773,7 +1773,7 @@ void Mem_Free(void* pData) // FUNCTION: SHH 0x100fd390
 		free(pAllocation);
 }
 
-void* __Mem_Allocate(unsigned int size, unsigned int alignment, const char* pFileSource, int lineSource) // FUNCTION: SHH 0x100ff3b0
+void* __Mem_Allocate(unsigned int size, unsigned int alignment, const char* pFileSource, int lineSource) // FUNCTION: SHH 0x100ff3b0 // STUB: SHH360 0x82c49c28
 {
 	if (size == 0)
 		return 0;

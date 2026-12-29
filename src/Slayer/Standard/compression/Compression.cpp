@@ -53,12 +53,12 @@ struct TCompressionHeader
 
 
 
-bool IsCompressedFile(char* pId) // FUNCTION: SHH 0x100a7300
+bool IsCompressedFile(char* pId) // FUNCTION: SHH 0x100a7300 // FUNCTION: SHH360 0x827d02f0
 {
 	return StrICmp(pId, "LZO") == 0;
 }
 
-int GetCompressedBlockSize(unsigned char* pHeader) // FUNCTION: SHH 0x100a7320
+int GetCompressedBlockSize(unsigned char* pHeader) // FUNCTION: SHH 0x100a7320 // FUNCTION: SHH360 0x827d0320
 {
 	int size = 0;
 	for (int i = 0; i < static_cast<int>(sizeof(TCompressionSize)); ++i)
@@ -68,7 +68,7 @@ int GetCompressedBlockSize(unsigned char* pHeader) // FUNCTION: SHH 0x100a7320
 	return size;
 }
 
-void ParseCompressionHeader(unsigned char* data, int& size, ECompressionMethod& method) // FUNCTION: SHH 0x100a7370
+void ParseCompressionHeader(unsigned char* data, int& size, ECompressionMethod& method) // FUNCTION: SHH 0x100a7370 // FUNCTION: SHH360 0x827d0350
 {
 	method = GetMethod(reinterpret_cast<char*>(data));
 	size = 0;
@@ -210,7 +210,7 @@ int CompressData(int method, int inSize, void* inData, int* outSize, void** outD
 
 
 
-int DecompressBlock(int method, int inSize, void* inData, int* outSize, void* outData) // FUNCTION: SHH 0x100a76d0
+int DecompressBlock(int method, int inSize, void* inData, int* outSize, void* outData) // FUNCTION: SHH 0x100a76d0 // FUNCTION: SHH360 0x827d0400
 {
 	switch (method)
 	{

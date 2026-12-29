@@ -9,7 +9,7 @@ struct IStreamGroup : public IEntity
 
 
 
-	INSTANCE_DECLARE(IStreamGroup, IEntity, true) // FUNCTION: SHH 0x102b8260 // FUNCTION: SHH 0x102b8290 // FUNCTION: SHH 0x102b8320 // FUNCTION: SHH 0x102b8350 // FUNCTION: SHH 0x102b8370
+	INSTANCE_DECLARE(IStreamGroup, IEntity, true) // FUNCTION: SHH 0x102b8260 // FUNCTION: SHH 0x102b8290 // FUNCTION: SHH 0x102b8320 // FUNCTION: SHH 0x102b8350 // FUNCTION: SHH 0x102b8370 // FUNCTION: SHH360 0x82395fa0 // FUNCTION: SHH360 0x82395fd8 // FUNCTION: SHH360 0x82396068 // FUNCTION: SHH360 0x82395f88 // FUNCTION: SHH360 0x82395f98
 	IStreamGroup(); // istreamgroup.cpp:14
 	virtual ~IStreamGroup(); // istreamgroup.cpp:23
 	virtual void Trigger(); // istreamgroup.cpp:73

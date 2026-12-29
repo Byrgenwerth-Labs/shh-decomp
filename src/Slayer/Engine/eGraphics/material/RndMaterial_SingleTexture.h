@@ -30,6 +30,6 @@ public:
 
 
 
-inline unsigned int TRndMaterial_SingleTexture::GetVersion() { return 1; } // FUNCTION: SHH 0x110cff50
+inline unsigned int TRndMaterial_SingleTexture::GetVersion() { return 1; } // FUNCTION: SHH 0x110cff50 // STUB: SHH360 0x828fa668
 
 #endif

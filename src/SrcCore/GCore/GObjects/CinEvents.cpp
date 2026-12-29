@@ -33,7 +33,7 @@ static inline TResourceManager* IResource()
 #include "../../../Slayer/Engine/EAnimation/SceneBoneAnimAPI.h"
 
 
-void TCinEvent_TickEvent::FrameTick(int tick, IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x10749ab0
+void TCinEvent_TickEvent::FrameTick(int tick, IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x10749ab0 // FUNCTION: SHH360 0x826b8638
 {
 	if (tick == m_tick)
 		Event_Trigger(pCine);
@@ -41,7 +41,7 @@ void TCinEvent_TickEvent::FrameTick(int tick, IStreamedCinematicManager* pCine) 
 
 
 
-void TCinEvent_TickEvent::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10749ae0
+void TCinEvent_TickEvent::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10749ae0 // FUNCTION: SHH360 0x826bf470
 {
 	TCinEventNode::XML_Serialize(formatter);
 	formatter.XML_Attr("Frame", m_tick);
@@ -49,7 +49,7 @@ void TCinEvent_TickEvent::XML_Serialize(TXMLPropertyFormatter& formatter) // FUN
 
 
 
-void TCinEvent_LoadMesh::Init(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x10749b20
+void TCinEvent_LoadMesh::Init(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x10749b20 // FUNCTION: SHH360 0x826ba8f0
 {
 	if (!m_className.IsEmpty())
 		pCine->LoadMesh(TIDString(m_meshName), *m_className, NULL, NULL, false, m_renderLinks, m_startGhosted, m_startAnimGhosted, m_endGhosted, m_disableFromStreaming, m_DialogueId);
@@ -66,7 +66,7 @@ void TCinEvent_LoadMesh::Init(IStreamedCinematicManager* pCine) // FUNCTION: SHH
 
 
 
-void TCinEvent_LoadMesh::PreCache(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x10749d10
+void TCinEvent_LoadMesh::PreCache(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x10749d10 // STUB: SHH360 0x826b8660
 {
 	if (!m_className.IsEmpty())
 	{
@@ -120,7 +120,7 @@ void TCinEvent_LoadMesh::PreCache(IStreamedCinematicManager* pCine) // FUNCTION:
 
 
 
-void TCinEvent_LoadMesh::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x1074a260
+void TCinEvent_LoadMesh::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x1074a260 // FUNCTION: SHH360 0x826c0080
 {
 	TCinEventNode::XML_Serialize(formatter);
 	formatter.XML_Attr("MeshName", m_meshName);
@@ -144,14 +144,14 @@ void TCinEvent_LoadMesh::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNC
 
 
 
-TCinEvent_LinkInstance::TCinEvent_LinkInstance() : m_endGhosted(false), m_setPositionAtStartup(false), m_setPositionAtExit(false), m_bRestoreOriginalPosition(false), m_renderBoundOffsetY(0.0f) // FUNCTION: SHH 0x1074a360
+TCinEvent_LinkInstance::TCinEvent_LinkInstance() : m_endGhosted(false), m_setPositionAtStartup(false), m_setPositionAtExit(false), m_bRestoreOriginalPosition(false), m_renderBoundOffsetY(0.0f) // FUNCTION: SHH 0x1074a360 // FUNCTION: SHH360 0x826b8958
 {}
 
 
 
 
 
-void TCinEvent_LinkInstance::Init(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074a410
+void TCinEvent_LinkInstance::Init(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074a410 // FUNCTION: SHH360 0x826baab8
 {
 	if (!m_instanceName.IsEmpty())
 	{
@@ -175,7 +175,7 @@ void TCinEvent_LinkInstance::Init(IStreamedCinematicManager* pCine) // FUNCTION:
 
 
 
-void TCinEvent_LinkInstance::Event_StartPlaying(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074a590
+void TCinEvent_LinkInstance::Event_StartPlaying(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074a590 // FUNCTION: SHH360 0x826babc8
 {
 	if (!m_instanceName.IsEmpty())
 	{
@@ -203,7 +203,7 @@ void TCinEvent_LinkInstance::Event_StartPlaying(IStreamedCinematicManager* pCine
 
 
 
-void TCinEvent_LinkInstance::Event_StopPlaying(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074a7b0
+void TCinEvent_LinkInstance::Event_StopPlaying(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074a7b0 // FUNCTION: SHH360 0x826bbec8
 {
 	if ((m_setPositionAtExit || m_bRestoreOriginalPosition) && !m_instanceName.IsEmpty())
 	{
@@ -247,7 +247,7 @@ void TCinEvent_LinkInstance::Event_StopPlaying(IStreamedCinematicManager* pCine)
 
 
 
-void TCinEvent_LinkInstance::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x1074aa70
+void TCinEvent_LinkInstance::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x1074aa70 // FUNCTION: SHH360 0x826bf4c0
 {
 	TCinEventNode::XML_Serialize(formatter);
 	formatter.XML_Attr("MeshName", m_meshName);
@@ -262,7 +262,7 @@ void TCinEvent_LinkInstance::XML_Serialize(TXMLPropertyFormatter& formatter) // 
 
 
 
-void TCinEvent_LoadFX::Init(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074ab30
+void TCinEvent_LoadFX::Init(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074ab30 // FUNCTION: SHH360 0x826b8a50
 {
 	if (!m_fxID.IsEmpty())
 	{
@@ -270,7 +270,7 @@ void TCinEvent_LoadFX::Init(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0
 	}
 }
 
-void TCinEvent_LoadFX::PreCache(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074ab80
+void TCinEvent_LoadFX::PreCache(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074ab80 // FUNCTION: SHH360 0x826b8a88
 {
 	if (!m_fxID.IsEmpty())
 	{
@@ -279,7 +279,7 @@ void TCinEvent_LoadFX::PreCache(IStreamedCinematicManager* pCine) // FUNCTION: S
 }
 
 
-void TCinEvent_LoadFX::Event_StartPlaying(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074abd0
+void TCinEvent_LoadFX::Event_StartPlaying(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074abd0 // FUNCTION: SHH360 0x826bad50
 {
 	if (!m_fxID.IsEmpty())
 	{
@@ -290,7 +290,7 @@ void TCinEvent_LoadFX::Event_StartPlaying(IStreamedCinematicManager* pCine) // F
 
 
 
-void TCinEvent_LoadFX::Event_StopPlaying(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074acb0
+void TCinEvent_LoadFX::Event_StopPlaying(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074acb0 // FUNCTION: SHH360 0x826b8ac0
 {
 	if (m_autoUntrigger && m_pFX)
 	{
@@ -302,7 +302,7 @@ void TCinEvent_LoadFX::Event_StopPlaying(IStreamedCinematicManager* pCine) // FU
 
 
 
-void TCinEvent_LoadFX::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x1074ad10
+void TCinEvent_LoadFX::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x1074ad10 // FUNCTION: SHH360 0x826bf598
 {
 	TCinEventNode::XML_Serialize(formatter);
 	formatter.XML_Attr("MeshName", m_meshName);
@@ -320,14 +320,14 @@ void TCinEvent_LoadFX::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTI
 
 
 
-void TCinEvent_ControlWeapon::Init(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074ae10
+void TCinEvent_ControlWeapon::Init(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074ae10 // FUNCTION: SHH360 0x826b8b28
 {
 	pCine->ReserveMeshInstance(TIDString(m_meshName), false, "");
 }
 
 
 
-void TCinEvent_ControlWeapon::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074aea0 // Needs the original XML formatter expansion and property call sequence.
+void TCinEvent_ControlWeapon::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074aea0 // Needs the original XML formatter expansion and property call sequence. // FUNCTION: SHH360 0x826bf6b0
 {
 	TCinEventNode::XML_Serialize(f);
 	f.XML_Attr("MeshName", m_meshName);
@@ -337,7 +337,7 @@ void TCinEvent_ControlWeapon::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTIO
 
 
 
-void TCinEvent_ControlWeapon::Event_StartPlaying(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074aef0
+void TCinEvent_ControlWeapon::Event_StartPlaying(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074aef0 // STUB: SHH360 0x826bc098
 {
 	IObject* pObj = TGO::GetObjectByName(TIDString(m_ownerName));
 	if (!pObj)
@@ -383,7 +383,7 @@ void TCinEvent_ControlWeapon::Event_StartPlaying(IStreamedCinematicManager* pCin
 
 
 
-void TCinEvent_ControlWeapon::Event_StopPlaying(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074b350
+void TCinEvent_ControlWeapon::Event_StopPlaying(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074b350 // FUNCTION: SHH360 0x826bc338
 {
 	TStreamedCinematicObject* pObject = pCine->FindObject(TIDString(m_meshName));
 	IPickup* pWeapon;
@@ -397,14 +397,14 @@ void TCinEvent_ControlWeapon::Event_StopPlaying(IStreamedCinematicManager* pCine
 
 
 
-void TCinEvent_GhostObject::Event_Trigger(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074b400
+void TCinEvent_GhostObject::Event_Trigger(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074b400 // FUNCTION: SHH360 0x826b8ba0
 {
 	pCine->HideObject(TIDString(m_meshName), m_hide);
 }
 
 
 
-void TCinEvent_GhostObject::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074b470
+void TCinEvent_GhostObject::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074b470 // FUNCTION: SHH360 0x826bf710
 {
 	TCinEvent_TickEvent::XML_Serialize(f);
 	f.XML_Attr("MeshName", m_meshName);
@@ -413,7 +413,7 @@ void TCinEvent_GhostObject::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION:
 
 
 
-void TCinEvent_HideMaterial::Event_Trigger(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074b4c0
+void TCinEvent_HideMaterial::Event_Trigger(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074b4c0 // FUNCTION: SHH360 0x826badf0
 {
 	TStreamedCinematicObject* pObject = pCine->FindObject(TIDString(m_meshName));
 	TGMMesh* pGMMesh;
@@ -426,7 +426,7 @@ void TCinEvent_HideMaterial::Event_Trigger(IStreamedCinematicManager* pCine) // 
 
 
 
-void TCinEvent_HideMaterial::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074b5b0
+void TCinEvent_HideMaterial::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074b5b0 // FUNCTION: SHH360 0x826bf788
 {
 	TCinEvent_TickEvent::XML_Serialize(f);
 	f.XML_Attr("MeshName", m_meshName);
@@ -436,7 +436,7 @@ void TCinEvent_HideMaterial::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION
 
 
 
-void TCinEvent_PlaySound::Init(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074b610
+void TCinEvent_PlaySound::Init(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074b610 // FUNCTION: SHH360 0x826b8bf8
 {
 	if (!m_soundFile.IsEmpty())
 	{
@@ -455,7 +455,7 @@ void TCinEvent_PlaySound::Init(IStreamedCinematicManager* pCine) // FUNCTION: SH
 
 
 
-void TCinEvent_PlaySound::Event_Trigger(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074b760
+void TCinEvent_PlaySound::Event_Trigger(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074b760 // FUNCTION: SHH360 0x826b8ce8
 {
 	if (mSound.IsValid())
 	{
@@ -466,7 +466,7 @@ void TCinEvent_PlaySound::Event_Trigger(IStreamedCinematicManager* pCine) // FUN
 
 
 
-void TCinEvent_PlaySound::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074b7a0
+void TCinEvent_PlaySound::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074b7a0 // FUNCTION: SHH360 0x826bf810
 {
 	TCinEvent_TickEvent::XML_Serialize(f);
 	f.XML_Attr("File", m_soundFile);
@@ -478,7 +478,7 @@ void TCinEvent_PlaySound::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: S
 
 
 
-void TCinEvent_TriggerFX::Init(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074b810
+void TCinEvent_TriggerFX::Init(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074b810 // FUNCTION: SHH360 0x826bae90
 {
 	for (int i = 0; PARTICLE_EVENT_NAMES[i]; ++i)
 	{
@@ -491,14 +491,14 @@ void TCinEvent_TriggerFX::Init(IStreamedCinematicManager* pCine) // FUNCTION: SH
 }
 
 
-void TCinEvent_TriggerFX::Event_Trigger(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074b870
+void TCinEvent_TriggerFX::Event_Trigger(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074b870 // FUNCTION: SHH360 0x826baf00
 {
 	pCine->TriggerFX(TIDString(m_meshName), *m_refID, m_event);
 }
 
 
 
-void TCinEvent_TriggerFX::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074b8f0
+void TCinEvent_TriggerFX::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074b8f0 // FUNCTION: SHH360 0x826bf8b0
 {
 	TCinEvent_TickEvent::XML_Serialize(f);
 	f.XML_Attr("MeshName", m_meshName);
@@ -508,7 +508,7 @@ void TCinEvent_TriggerFX::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: S
 
 
 
-void TCinEvent_TriggerIObject::Event_Trigger(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074b950
+void TCinEvent_TriggerIObject::Event_Trigger(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074b950 // FUNCTION: SHH360 0x826b8d50
 {
 	IObject* pObject = TGO::GetObject(m_id, false);
 	if (pObject)
@@ -522,7 +522,7 @@ void TCinEvent_TriggerIObject::Event_Trigger(IStreamedCinematicManager* pCine) /
 
 
 
-void TCinEvent_TriggerIObject::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074b9b0
+void TCinEvent_TriggerIObject::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074b9b0 // FUNCTION: SHH360 0x826bf938
 {
 	TCinEvent_TickEvent::XML_Serialize(f);
 
@@ -532,13 +532,13 @@ void TCinEvent_TriggerIObject::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTI
 
 
 
-TCinEvent_TriggerHUDMesh::TCinEvent_TriggerHUDMesh() : m_IsOn(true) // FUNCTION: SHH 0x1074ba00
+TCinEvent_TriggerHUDMesh::TCinEvent_TriggerHUDMesh() : m_IsOn(true) // FUNCTION: SHH 0x1074ba00 // FUNCTION: SHH360 0x826b8db0
 {}
 
 
 
 
-void TCinEvent_TriggerHUDMesh::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074ba80 // Needs the original XML formatter expansion and property call sequence.
+void TCinEvent_TriggerHUDMesh::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074ba80 // Needs the original XML formatter expansion and property call sequence. // FUNCTION: SHH360 0x826bf9b0
 {
 	TCinEvent_TickEvent::XML_Serialize(f);
 	f.XML_Attr("IsOn", m_IsOn);
@@ -548,7 +548,7 @@ void TCinEvent_TriggerHUDMesh::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTI
 
 
 
-void TCinEvent_TriggerHUDMesh::Event_Trigger(IStreamedCinematicManager*) // FUNCTION: SHH 0x1074bad0
+void TCinEvent_TriggerHUDMesh::Event_Trigger(IStreamedCinematicManager*) // FUNCTION: SHH 0x1074bad0 // FUNCTION: SHH360 0x826b8e78
 {
 	ASSERT(false);
 }
@@ -556,13 +556,13 @@ void TCinEvent_TriggerHUDMesh::Event_Trigger(IStreamedCinematicManager*) // FUNC
 
 
 
-TCinEvent_GhostPlayer::TCinEvent_GhostPlayer() : m_GhostPlayer(true) // FUNCTION: SHH 0x1074bb10
+TCinEvent_GhostPlayer::TCinEvent_GhostPlayer() : m_GhostPlayer(true) // FUNCTION: SHH 0x1074bb10 // FUNCTION: SHH360 0x826b8e90
 {}
 
 
 
 
-void TCinEvent_GhostPlayer::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074bb50 // Needs the original XML formatter expansion and property call sequence.
+void TCinEvent_GhostPlayer::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074bb50 // Needs the original XML formatter expansion and property call sequence. // FUNCTION: SHH360 0x826bfa28
 {
 	TCinEvent_TickEvent::XML_Serialize(f);
 	f.XML_Attr("GhostPlayer", m_GhostPlayer);
@@ -570,7 +570,7 @@ void TCinEvent_GhostPlayer::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION:
 
 
 
-void TCinEvent_GhostPlayer::Event_Trigger(IStreamedCinematicManager*) // FUNCTION: SHH 0x1074bb90
+void TCinEvent_GhostPlayer::Event_Trigger(IStreamedCinematicManager*) // FUNCTION: SHH 0x1074bb90 // FUNCTION: SHH360 0x826b8f20
 {
 	if (m_GhostPlayer)
 		TGO::GetPlayer()->Ghost();
@@ -580,7 +580,7 @@ void TCinEvent_GhostPlayer::Event_Trigger(IStreamedCinematicManager*) // FUNCTIO
 
 
 
-void TCinEvent_GhostPlayer::Event_StopPlaying(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074bbe0
+void TCinEvent_GhostPlayer::Event_StopPlaying(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074bbe0 // FUNCTION: SHH360 0x826b8f70
 {
 	if (m_GhostPlayer)
 		TGO::GetPlayer()->UnGhost();
@@ -592,14 +592,14 @@ void TCinEvent_GhostPlayer::Event_StopPlaying(IStreamedCinematicManager* pCine) 
 
 
 
-TCinEvent_GhostLevelObject::TCinEvent_GhostLevelObject() : m_GhostObject(true), m_EndGhosted(false) // FUNCTION: SHH 0x1074bc20
+TCinEvent_GhostLevelObject::TCinEvent_GhostLevelObject() : m_GhostObject(true), m_EndGhosted(false) // FUNCTION: SHH 0x1074bc20 // FUNCTION: SHH360 0x826b8fb0
 {}
 
 
 
 
 
-void TCinEvent_GhostLevelObject::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074bca0 // Needs the original XML formatter expansion and property call sequence.
+void TCinEvent_GhostLevelObject::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074bca0 // Needs the original XML formatter expansion and property call sequence. // FUNCTION: SHH360 0x826bfa88
 {
 	TCinEvent_TickEvent::XML_Serialize(f);
 	f.XML_Attr("GhostObject", m_GhostObject);
@@ -610,7 +610,7 @@ void TCinEvent_GhostLevelObject::XML_Serialize(TXMLPropertyFormatter& f) // FUNC
 
 
 
-void TCinEvent_GhostLevelObject::Event_Trigger(IStreamedCinematicManager* __formal) // FUNCTION: SHH 0x1074bd00
+void TCinEvent_GhostLevelObject::Event_Trigger(IStreamedCinematicManager* __formal) // FUNCTION: SHH 0x1074bd00 // FUNCTION: SHH360 0x826b9078
 {
 	IObject* pObject = TGO::GetObjectByName(m_ObjectName);
 	if (!pObject)
@@ -627,7 +627,7 @@ void TCinEvent_GhostLevelObject::Event_Trigger(IStreamedCinematicManager* __form
 
 
 
-void TCinEvent_GhostLevelObject::Event_StopPlaying(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074be20
+void TCinEvent_GhostLevelObject::Event_StopPlaying(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074be20 // FUNCTION: SHH360 0x826b9168
 {
 	IObject* pObject = TGO::GetObjectByName(m_ObjectName);
 	if (!pObject)
@@ -646,13 +646,13 @@ void TCinEvent_GhostLevelObject::Event_StopPlaying(IStreamedCinematicManager* pC
 
 
 
-TCinEvent_LetterBoxControl::TCinEvent_LetterBoxControl() : m_Enable(false), m_Time(0.0f) // FUNCTION: SHH 0x1074bf40
+TCinEvent_LetterBoxControl::TCinEvent_LetterBoxControl() : m_Enable(false), m_Time(0.0f) // FUNCTION: SHH 0x1074bf40 // FUNCTION: SHH360 0x826b9258
 {}
 
 
 
 
-void TCinEvent_LetterBoxControl::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074bf90 // Needs the original XML formatter expansion and property call sequence.
+void TCinEvent_LetterBoxControl::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074bf90 // Needs the original XML formatter expansion and property call sequence. // FUNCTION: SHH360 0x826bfb10
 {
 	TCinEvent_TickEvent::XML_Serialize(f);
 	f.XML_Attr("On", m_Enable);
@@ -661,7 +661,7 @@ void TCinEvent_LetterBoxControl::XML_Serialize(TXMLPropertyFormatter& f) // FUNC
 
 
 
-void TCinEvent_LetterBoxControl::Event_Trigger(IStreamedCinematicManager*) // FUNCTION: SHH 0x1074bfe0
+void TCinEvent_LetterBoxControl::Event_Trigger(IStreamedCinematicManager*) // FUNCTION: SHH 0x1074bfe0 // FUNCTION: SHH360 0x826b92f0
 {
 
 
@@ -682,13 +682,13 @@ void TCinEvent_LetterBoxControl::Event_Trigger(IStreamedCinematicManager*) // FU
 
 
 
-TCinEvent_ShowMaterial::TCinEvent_ShowMaterial() : m_ShowMaterial(true) // FUNCTION: SHH 0x1074c080
+TCinEvent_ShowMaterial::TCinEvent_ShowMaterial() : m_ShowMaterial(true) // FUNCTION: SHH 0x1074c080 // FUNCTION: SHH360 0x826b9380
 {}
 
 
 
 
-void TCinEvent_ShowMaterial::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074c100
+void TCinEvent_ShowMaterial::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074c100 // FUNCTION: SHH360 0x826bfb88
 {
 	TCinEvent_TickEvent::XML_Serialize(f);
 	f.XML_Attr("ShowMaterial", m_ShowMaterial);
@@ -698,7 +698,7 @@ void TCinEvent_ShowMaterial::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION
 
 
 
-void TCinEvent_ShowMaterial::PreCache(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074c160
+void TCinEvent_ShowMaterial::PreCache(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074c160 // FUNCTION: SHH360 0x826b9458
 {
 
 	if (!m_MaterialName.IsEmpty())
@@ -709,7 +709,7 @@ void TCinEvent_ShowMaterial::PreCache(IStreamedCinematicManager* pCine) // FUNCT
 
 
 
-void TCinEvent_ShowMaterial::Event_Trigger(IStreamedCinematicManager* __formal) // FUNCTION: SHH 0x1074c1c0
+void TCinEvent_ShowMaterial::Event_Trigger(IStreamedCinematicManager* __formal) // FUNCTION: SHH 0x1074c1c0 // FUNCTION: SHH360 0x826bb108
 {
 	IObject* pObject = TGO::GetObjectByName(m_ObjectName);
 	if (!pObject)
@@ -736,13 +736,13 @@ void TCinEvent_ShowMaterial::Event_Trigger(IStreamedCinematicManager* __formal) 
 
 
 
-TCinEvent_TextureSwap::TCinEvent_TextureSwap() : m_TextureNdx(0), m_MaterialNdx(0), m_MeshNdx(0) // FUNCTION: SHH 0x1074c410
+TCinEvent_TextureSwap::TCinEvent_TextureSwap() : m_TextureNdx(0), m_MaterialNdx(0), m_MeshNdx(0) // FUNCTION: SHH 0x1074c410 // FUNCTION: SHH360 0x826bb2c0
 {}
 
 
 
 
-void TCinEvent_TextureSwap::Init(IStreamedCinematicManager* pManager) // FUNCTION: SHH 0x1074c4e0
+void TCinEvent_TextureSwap::Init(IStreamedCinematicManager* pManager) // FUNCTION: SHH 0x1074c4e0 // FUNCTION: SHH360 0x826bb578
 {
 	TFileName fileName(m_TextureName);
 	IResource()->Lock(m_TextureHandle.m_pResBase, NULL);
@@ -754,7 +754,7 @@ void TCinEvent_TextureSwap::Init(IStreamedCinematicManager* pManager) // FUNCTIO
 
 
 
-void TCinEvent_TextureSwap::PreCache(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074c620
+void TCinEvent_TextureSwap::PreCache(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074c620 // FUNCTION: SHH360 0x826bc3b8
 {
 	TFileName fileName(m_TextureName, LOWERCASE);
 
@@ -763,7 +763,7 @@ void TCinEvent_TextureSwap::PreCache(IStreamedCinematicManager* pCine) // FUNCTI
 
 
 
-void TCinEvent_TextureSwap::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074c6c0
+void TCinEvent_TextureSwap::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074c6c0 // FUNCTION: SHH360 0x826bfc10
 {
 	TCinEvent_TickEvent::XML_Serialize(f);
 	f.XML_Attr("TextureName", m_TextureName);
@@ -777,7 +777,7 @@ void TCinEvent_TextureSwap::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION:
 
 
 
-void TCinEvent_TextureSwap::Event_Trigger(IStreamedCinematicManager* cine) // FUNCTION: SHH 0x1074c770
+void TCinEvent_TextureSwap::Event_Trigger(IStreamedCinematicManager* cine) // FUNCTION: SHH 0x1074c770 // STUB: SHH360 0x826be900
 {
 	if (!m_TextureHandle.IsPtrValid())
 		return;
@@ -890,13 +890,13 @@ void TCinEvent_TextureSwap::Event_Trigger(IStreamedCinematicManager* cine) // FU
 
 
 
-TCinEvent_ShowSubMesh::TCinEvent_ShowSubMesh() : m_ShowSubMesh(true) // FUNCTION: SHH 0x1074d030
+TCinEvent_ShowSubMesh::TCinEvent_ShowSubMesh() : m_ShowSubMesh(true) // FUNCTION: SHH 0x1074d030 // FUNCTION: SHH360 0x826b94c8
 {}
 
 
 
 
-void TCinEvent_ShowSubMesh::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074d0b0
+void TCinEvent_ShowSubMesh::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074d0b0 // FUNCTION: SHH360 0x826bfce8
 {
 	TCinEvent_TickEvent::XML_Serialize(f);
 	f.XML_Attr("ShowSubMesh", m_ShowSubMesh);
@@ -907,7 +907,7 @@ void TCinEvent_ShowSubMesh::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION:
 
 
 
-void TCinEvent_ShowSubMesh::Event_Trigger(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074d110
+void TCinEvent_ShowSubMesh::Event_Trigger(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074d110 // STUB: SHH360 0x826bc458
 {
 	IObject* pObject = TGO::GetObjectByName(m_ObjectName);
 	if (!pObject)
@@ -954,14 +954,14 @@ void TCinEvent_ShowSubMesh::Event_Trigger(IStreamedCinematicManager* pCine) // F
 
 
 
-TCinEvent_EnableCulling::TCinEvent_EnableCulling() : m_EnableCulling(false) // FUNCTION: SHH 0x1074d520
+TCinEvent_EnableCulling::TCinEvent_EnableCulling() : m_EnableCulling(false) // FUNCTION: SHH 0x1074d520 // FUNCTION: SHH360 0x826b95a0
 {}
 
 
 
 
 
-void TCinEvent_EnableCulling::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074d5a0 // Needs the original XML formatter expansion and property call sequence.
+void TCinEvent_EnableCulling::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074d5a0 // Needs the original XML formatter expansion and property call sequence. // FUNCTION: SHH360 0x826bfd70
 {
 	TCinEvent_TickEvent::XML_Serialize(f);
 	f.XML_Attr("EnableCulling", m_EnableCulling);
@@ -971,7 +971,7 @@ void TCinEvent_EnableCulling::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTIO
 
 
 
-void TCinEvent_EnableCulling::Event_Trigger(IStreamedCinematicManager* __formal) // FUNCTION: SHH 0x1074d5f0
+void TCinEvent_EnableCulling::Event_Trigger(IStreamedCinematicManager* __formal) // FUNCTION: SHH 0x1074d5f0 // STUB: SHH360 0x826bb768
 {
 	IObject* pObject = TGO::GetObjectByName(m_ObjectName);
 	if (!pObject)
@@ -1001,13 +1001,13 @@ void TCinEvent_EnableCulling::Event_Trigger(IStreamedCinematicManager* __formal)
 
 
 
-TCinEvent_TriggerFacialSequence::TCinEvent_TriggerFacialSequence() : m_iSpeed(100) // FUNCTION: SHH 0x1074d810
+TCinEvent_TriggerFacialSequence::TCinEvent_TriggerFacialSequence() : m_iSpeed(100) // FUNCTION: SHH 0x1074d810 // FUNCTION: SHH360 0x826b9660
 {}
 
 
 
 
-void TCinEvent_TriggerFacialSequence::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074d890
+void TCinEvent_TriggerFacialSequence::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074d890 // FUNCTION: SHH360 0x826bfde8
 {
 	TCinEvent_TickEvent::XML_Serialize(f);
 	f.XML_Attr("InstanceName", m_strInstanceName);
@@ -1017,7 +1017,7 @@ void TCinEvent_TriggerFacialSequence::XML_Serialize(TXMLPropertyFormatter& f) //
 
 
 
-void TCinEvent_TriggerFacialSequence::Event_Trigger(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074d8f0
+void TCinEvent_TriggerFacialSequence::Event_Trigger(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074d8f0 // FUNCTION: SHH360 0x826bc860
 {
 	if (!m_strInstanceName.IsEmpty())
 	{
@@ -1043,13 +1043,13 @@ void TCinEvent_TriggerFacialSequence::Event_Trigger(IStreamedCinematicManager* p
 
 
 
-TCinEvent_SetFacialMood::TCinEvent_SetFacialMood() // FUNCTION: SHH 0x1074dac0
+TCinEvent_SetFacialMood::TCinEvent_SetFacialMood() // FUNCTION: SHH 0x1074dac0 // FUNCTION: SHH360 0x826b9738
 {}
 
 
 
 
-void TCinEvent_SetFacialMood::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074db40
+void TCinEvent_SetFacialMood::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074db40 // FUNCTION: SHH360 0x826bfe70
 {
 	TCinEvent_TickEvent::XML_Serialize(f);
 	f.XML_Attr("InstanceName", m_strInstanceName);
@@ -1058,7 +1058,7 @@ void TCinEvent_SetFacialMood::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTIO
 
 
 
-void TCinEvent_SetFacialMood::Event_Trigger(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074db90
+void TCinEvent_SetFacialMood::Event_Trigger(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074db90 // FUNCTION: SHH360 0x826bc998
 {
 	if (!m_strInstanceName.IsEmpty())
 	{
@@ -1082,7 +1082,7 @@ void TCinEvent_SetFacialMood::Event_Trigger(IStreamedCinematicManager* pCine) //
 	}
 }
 
-void TCinEvent_TriggerDepthOfField::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074dd60
+void TCinEvent_TriggerDepthOfField::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074dd60 // FUNCTION: SHH360 0x826bfee8
 {
 	TCinEvent_TickEvent::XML_Serialize(f);
 	f.XML_Attr("Far", m_Far);
@@ -1093,12 +1093,12 @@ void TCinEvent_TriggerDepthOfField::XML_Serialize(TXMLPropertyFormatter& f) // F
 	f.XML_Attr("Enabled", m_bEnable);
 }
 
-void TCinEvent_TriggerDepthOfField::Event_Trigger(IStreamedCinematicManager*) // FUNCTION: SHH 0x1074de00
+void TCinEvent_TriggerDepthOfField::Event_Trigger(IStreamedCinematicManager*) // FUNCTION: SHH 0x1074de00 // FUNCTION: SHH360 0x826b9808
 {
 	enum { CINEMATIC_DOF_CHANNEL = 6 };
 	static_cast<TXMLSpecialFXManager*>(TXMLSpecialFXManager::GetSingleton())->SHVDOFHackFunction(m_Near, m_FocusPoint, m_Far, m_Power, m_bEnable, m_rampTime, CINEMATIC_DOF_CHANNEL);
 }
-void TCinEvent_PlayFootStep::Init(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074de60
+void TCinEvent_PlayFootStep::Init(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074de60 // FUNCTION: SHH360 0x826bcac8
 {
 	if (m_linkedMeshName.IsEmpty())
 	{
@@ -1123,7 +1123,7 @@ void TCinEvent_PlayFootStep::Init(IStreamedCinematicManager* pCine) // FUNCTION:
 }
 
 
-void TCinEvent_PlayFootStep::Event_Trigger(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074e140
+void TCinEvent_PlayFootStep::Event_Trigger(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074e140 // FUNCTION: SHH360 0x826bcd00
 {
 	if (m_boneName.IsEmpty())
 	{
@@ -1176,7 +1176,7 @@ void TCinEvent_PlayFootStep::Event_Trigger(IStreamedCinematicManager* pCine) // 
 
 }
 
-void TCinEvent_PlayFootStep::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074e9d0
+void TCinEvent_PlayFootStep::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074e9d0 // FUNCTION: SHH360 0x826c0788
 {
 	TCinEventNode::XML_Serialize(f);
 	f.XML_Attr("MeshName", m_linkedMeshName);
@@ -1190,7 +1190,7 @@ void TCinEvent_PlayFootStep::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION
 	f.XML_ElementList("Frame", m_dFrames, INT_MAX);
 }
 
-TCinEvent_PlayFootStep::~TCinEvent_PlayFootStep() // FUNCTION: SHH 0x1074eab0
+TCinEvent_PlayFootStep::~TCinEvent_PlayFootStep() // FUNCTION: SHH 0x1074eab0 // FUNCTION: SHH360 0x826bd5b0
 {
 	if (m_bCreatedFootstepManager)
 	{
@@ -1198,7 +1198,7 @@ TCinEvent_PlayFootStep::~TCinEvent_PlayFootStep() // FUNCTION: SHH 0x1074eab0
 	}
 }
 
-void TCinEvent_PlayFootStep::FrameTick(int tick, IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074ebb0
+void TCinEvent_PlayFootStep::FrameTick(int tick, IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074ebb0 // FUNCTION: SHH360 0x826bd110
 {
 	int i = 0;
 	for (int count = m_dFrames.Length(); i < count; ++i)
@@ -1209,151 +1209,151 @@ void TCinEvent_PlayFootStep::FrameTick(int tick, IStreamedCinematicManager* pCin
 	}
 }
 
-void TCinEvent_PlayFootStep::TFootstepFrame::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074ec20
+void TCinEvent_PlayFootStep::TFootstepFrame::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1074ec20 // FUNCTION: SHH360 0x826bffb0
 {
 	f.XML_Attr("Number", m_frameNumber);
 }
 
-// FUNCTION: SHH 0x10750230 ?GetTypeInfo@TCinEvent_LinkInstance@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10750260 ?IsTypeOf@TCinEvent_LinkInstance@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x107502e0 ?GetParentTypeInfo@TCinEvent_LinkInstance@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10750310 ?GetTypeName@TCinEvent_LinkInstance@@UAEPBDXZ
-// FUNCTION: SHH 0x10750330 ?XML_GetInstName@TCinEvent_LinkInstance@@UBEPBDXZ
-// FUNCTION: SHH 0x10750390 ??1TCinEvent_LinkInstance@@UAE@XZ
-// FUNCTION: SHH 0x10750420 ?GetTypeInfo@TCinEvent_TriggerHUDMesh@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10750450 ?IsTypeOf@TCinEvent_TriggerHUDMesh@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x107504d0 ?GetParentTypeInfo@TCinEvent_TriggerHUDMesh@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10750500 ?GetTypeName@TCinEvent_TriggerHUDMesh@@UAEPBDXZ
-// FUNCTION: SHH 0x10750520 ?XML_GetInstName@TCinEvent_TriggerHUDMesh@@UBEPBDXZ
-// FUNCTION: SHH 0x107505c0 ?GetTypeInfo@TCinEvent_GhostPlayer@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x107505f0 ?IsTypeOf@TCinEvent_GhostPlayer@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10750670 ?GetParentTypeInfo@TCinEvent_GhostPlayer@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x107506a0 ?GetTypeName@TCinEvent_GhostPlayer@@UAEPBDXZ
-// FUNCTION: SHH 0x107506c0 ?XML_GetInstName@TCinEvent_GhostPlayer@@UBEPBDXZ
-// FUNCTION: SHH 0x10750720 ?GetTypeInfo@TCinEvent_GhostLevelObject@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10750750 ?IsTypeOf@TCinEvent_GhostLevelObject@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x107507d0 ?GetParentTypeInfo@TCinEvent_GhostLevelObject@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10750800 ?GetTypeName@TCinEvent_GhostLevelObject@@UAEPBDXZ
-// FUNCTION: SHH 0x10750820 ?XML_GetInstName@TCinEvent_GhostLevelObject@@UBEPBDXZ
-// FUNCTION: SHH 0x107508c0 ?GetTypeInfo@TCinEvent_LetterBoxControl@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x107508f0 ?IsTypeOf@TCinEvent_LetterBoxControl@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10750970 ?GetParentTypeInfo@TCinEvent_LetterBoxControl@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x107509a0 ?GetTypeName@TCinEvent_LetterBoxControl@@UAEPBDXZ
-// FUNCTION: SHH 0x107509c0 ?XML_GetInstName@TCinEvent_LetterBoxControl@@UBEPBDXZ
-// FUNCTION: SHH 0x10750a20 ?GetTypeInfo@TCinEvent_ShowMaterial@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10750a50 ?IsTypeOf@TCinEvent_ShowMaterial@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10750ad0 ?GetParentTypeInfo@TCinEvent_ShowMaterial@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10750b00 ?GetTypeName@TCinEvent_ShowMaterial@@UAEPBDXZ
-// FUNCTION: SHH 0x10750b20 ?XML_GetInstName@TCinEvent_ShowMaterial@@UBEPBDXZ
-// FUNCTION: SHH 0x10750be0 ?GetTypeInfo@TCinEvent_TextureSwap@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10750c10 ?IsTypeOf@TCinEvent_TextureSwap@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10750c90 ?GetParentTypeInfo@TCinEvent_TextureSwap@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10750cc0 ?GetTypeName@TCinEvent_TextureSwap@@UAEPBDXZ
-// FUNCTION: SHH 0x10750ce0 ?XML_GetInstName@TCinEvent_TextureSwap@@UBEPBDXZ
-// FUNCTION: SHH 0x10750d40 ??1TCinEvent_TextureSwap@@UAE@XZ
-// FUNCTION: SHH 0x10750de0 ?GetTypeInfo@TCinEvent_ShowSubMesh@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10750e10 ?IsTypeOf@TCinEvent_ShowSubMesh@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10750e90 ?GetParentTypeInfo@TCinEvent_ShowSubMesh@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10750ec0 ?GetTypeName@TCinEvent_ShowSubMesh@@UAEPBDXZ
-// FUNCTION: SHH 0x10750ee0 ?XML_GetInstName@TCinEvent_ShowSubMesh@@UBEPBDXZ
-// FUNCTION: SHH 0x10750fa0 ?GetTypeInfo@TCinEvent_EnableCulling@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10750fd0 ?IsTypeOf@TCinEvent_EnableCulling@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10751050 ?GetParentTypeInfo@TCinEvent_EnableCulling@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10751080 ?GetTypeName@TCinEvent_EnableCulling@@UAEPBDXZ
-// FUNCTION: SHH 0x107510a0 ?XML_GetInstName@TCinEvent_EnableCulling@@UBEPBDXZ
-// FUNCTION: SHH 0x10751140 ?GetTypeInfo@TCinEvent_TriggerFacialSequence@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10751170 ?IsTypeOf@TCinEvent_TriggerFacialSequence@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x107511f0 ?GetParentTypeInfo@TCinEvent_TriggerFacialSequence@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10751220 ?GetTypeName@TCinEvent_TriggerFacialSequence@@UAEPBDXZ
-// FUNCTION: SHH 0x10751240 ?XML_GetInstName@TCinEvent_TriggerFacialSequence@@UBEPBDXZ
-// FUNCTION: SHH 0x10751300 ?GetTypeInfo@TCinEvent_SetFacialMood@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10751330 ?IsTypeOf@TCinEvent_SetFacialMood@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x107513b0 ?GetParentTypeInfo@TCinEvent_SetFacialMood@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x107513e0 ?GetTypeName@TCinEvent_SetFacialMood@@UAEPBDXZ
-// FUNCTION: SHH 0x10751400 ?XML_GetInstName@TCinEvent_SetFacialMood@@UBEPBDXZ
+// FUNCTION: SHH 0x10750230 ?GetTypeInfo@TCinEvent_LinkInstance@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826b9cc0
+// FUNCTION: SHH 0x10750260 ?IsTypeOf@TCinEvent_LinkInstance@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826b9cf8
+// FUNCTION: SHH 0x107502e0 ?GetParentTypeInfo@TCinEvent_LinkInstance@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826b9d88
+// FUNCTION: SHH 0x10750310 ?GetTypeName@TCinEvent_LinkInstance@@UAEPBDXZ // FUNCTION: SHH360 0x826b89e0
+// FUNCTION: SHH 0x10750330 ?XML_GetInstName@TCinEvent_LinkInstance@@UBEPBDXZ // FUNCTION: SHH360 0x826b89f0
+// FUNCTION: SHH 0x10750390 ??1TCinEvent_LinkInstance@@UAE@XZ // FUNCTION: SHH360 0x826b8a00
+// FUNCTION: SHH 0x10750420 ?GetTypeInfo@TCinEvent_TriggerHUDMesh@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826b9df8
+// FUNCTION: SHH 0x10750450 ?IsTypeOf@TCinEvent_TriggerHUDMesh@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826b9e30
+// FUNCTION: SHH 0x107504d0 ?GetParentTypeInfo@TCinEvent_TriggerHUDMesh@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826b9ec0
+// FUNCTION: SHH 0x10750500 ?GetTypeName@TCinEvent_TriggerHUDMesh@@UAEPBDXZ // FUNCTION: SHH360 0x826b8e18
+// FUNCTION: SHH 0x10750520 ?XML_GetInstName@TCinEvent_TriggerHUDMesh@@UBEPBDXZ // FUNCTION: SHH360 0x826b8e28
+// FUNCTION: SHH 0x107505c0 ?GetTypeInfo@TCinEvent_GhostPlayer@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826b9f30
+// FUNCTION: SHH 0x107505f0 ?IsTypeOf@TCinEvent_GhostPlayer@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826b9f68
+// FUNCTION: SHH 0x10750670 ?GetParentTypeInfo@TCinEvent_GhostPlayer@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826b9ff8
+// FUNCTION: SHH 0x107506a0 ?GetTypeName@TCinEvent_GhostPlayer@@UAEPBDXZ // FUNCTION: SHH360 0x826b8ef0
+// FUNCTION: SHH 0x107506c0 ?XML_GetInstName@TCinEvent_GhostPlayer@@UBEPBDXZ // FUNCTION: SHH360 0x826b8f00
+// FUNCTION: SHH 0x10750720 ?GetTypeInfo@TCinEvent_GhostLevelObject@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826ba068
+// FUNCTION: SHH 0x10750750 ?IsTypeOf@TCinEvent_GhostLevelObject@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826ba0a0
+// FUNCTION: SHH 0x107507d0 ?GetParentTypeInfo@TCinEvent_GhostLevelObject@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826ba130
+// FUNCTION: SHH 0x10750800 ?GetTypeName@TCinEvent_GhostLevelObject@@UAEPBDXZ // FUNCTION: SHH360 0x826b9018
+// FUNCTION: SHH 0x10750820 ?XML_GetInstName@TCinEvent_GhostLevelObject@@UBEPBDXZ // FUNCTION: SHH360 0x826b9028
+// FUNCTION: SHH 0x107508c0 ?GetTypeInfo@TCinEvent_LetterBoxControl@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826ba1a0
+// FUNCTION: SHH 0x107508f0 ?IsTypeOf@TCinEvent_LetterBoxControl@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826ba1d8
+// FUNCTION: SHH 0x10750970 ?GetParentTypeInfo@TCinEvent_LetterBoxControl@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826ba268
+// FUNCTION: SHH 0x107509a0 ?GetTypeName@TCinEvent_LetterBoxControl@@UAEPBDXZ // FUNCTION: SHH360 0x826b92c0
+// FUNCTION: SHH 0x107509c0 ?XML_GetInstName@TCinEvent_LetterBoxControl@@UBEPBDXZ // FUNCTION: SHH360 0x826b92d0
+// FUNCTION: SHH 0x10750a20 ?GetTypeInfo@TCinEvent_ShowMaterial@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826ba2d8
+// FUNCTION: SHH 0x10750a50 ?IsTypeOf@TCinEvent_ShowMaterial@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826ba310
+// FUNCTION: SHH 0x10750ad0 ?GetParentTypeInfo@TCinEvent_ShowMaterial@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826ba3a0
+// FUNCTION: SHH 0x10750b00 ?GetTypeName@TCinEvent_ShowMaterial@@UAEPBDXZ // FUNCTION: SHH360 0x826b93f0
+// FUNCTION: SHH 0x10750b20 ?XML_GetInstName@TCinEvent_ShowMaterial@@UBEPBDXZ // FUNCTION: SHH360 0x826b9400
+// FUNCTION: SHH 0x10750be0 ?GetTypeInfo@TCinEvent_TextureSwap@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826bb400
+// FUNCTION: SHH 0x10750c10 ?IsTypeOf@TCinEvent_TextureSwap@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826bb438
+// FUNCTION: SHH 0x10750c90 ?GetParentTypeInfo@TCinEvent_TextureSwap@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826bb4c8
+// FUNCTION: SHH 0x10750cc0 ?GetTypeName@TCinEvent_TextureSwap@@UAEPBDXZ // FUNCTION: SHH360 0x826bb350
+// FUNCTION: SHH 0x10750ce0 ?XML_GetInstName@TCinEvent_TextureSwap@@UBEPBDXZ // FUNCTION: SHH360 0x826bb360
+// FUNCTION: SHH 0x10750d40 ??1TCinEvent_TextureSwap@@UAE@XZ // FUNCTION: SHH360 0x826bb370
+// FUNCTION: SHH 0x10750de0 ?GetTypeInfo@TCinEvent_ShowSubMesh@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826ba410
+// FUNCTION: SHH 0x10750e10 ?IsTypeOf@TCinEvent_ShowSubMesh@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826ba448
+// FUNCTION: SHH 0x10750e90 ?GetParentTypeInfo@TCinEvent_ShowSubMesh@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826ba4d8
+// FUNCTION: SHH 0x10750ec0 ?GetTypeName@TCinEvent_ShowSubMesh@@UAEPBDXZ // FUNCTION: SHH360 0x826b9538
+// FUNCTION: SHH 0x10750ee0 ?XML_GetInstName@TCinEvent_ShowSubMesh@@UBEPBDXZ // FUNCTION: SHH360 0x826b9548
+// FUNCTION: SHH 0x10750fa0 ?GetTypeInfo@TCinEvent_EnableCulling@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826ba548
+// FUNCTION: SHH 0x10750fd0 ?IsTypeOf@TCinEvent_EnableCulling@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826ba580
+// FUNCTION: SHH 0x10751050 ?GetParentTypeInfo@TCinEvent_EnableCulling@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826ba610
+// FUNCTION: SHH 0x10751080 ?GetTypeName@TCinEvent_EnableCulling@@UAEPBDXZ // FUNCTION: SHH360 0x826b9600
+// FUNCTION: SHH 0x107510a0 ?XML_GetInstName@TCinEvent_EnableCulling@@UBEPBDXZ // FUNCTION: SHH360 0x826b9610
+// FUNCTION: SHH 0x10751140 ?GetTypeInfo@TCinEvent_TriggerFacialSequence@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826ba680
+// FUNCTION: SHH 0x10751170 ?IsTypeOf@TCinEvent_TriggerFacialSequence@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826ba6b8
+// FUNCTION: SHH 0x107511f0 ?GetParentTypeInfo@TCinEvent_TriggerFacialSequence@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826ba748
+// FUNCTION: SHH 0x10751220 ?GetTypeName@TCinEvent_TriggerFacialSequence@@UAEPBDXZ // FUNCTION: SHH360 0x826b96d0
+// FUNCTION: SHH 0x10751240 ?XML_GetInstName@TCinEvent_TriggerFacialSequence@@UBEPBDXZ // FUNCTION: SHH360 0x826b96e0
+// FUNCTION: SHH 0x10751300 ?GetTypeInfo@TCinEvent_SetFacialMood@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826ba7b8
+// FUNCTION: SHH 0x10751330 ?IsTypeOf@TCinEvent_SetFacialMood@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826ba7f0
+// FUNCTION: SHH 0x107513b0 ?GetParentTypeInfo@TCinEvent_SetFacialMood@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826ba880
+// FUNCTION: SHH 0x107513e0 ?GetTypeName@TCinEvent_SetFacialMood@@UAEPBDXZ // FUNCTION: SHH360 0x826b97a0
+// FUNCTION: SHH 0x10751400 ?XML_GetInstName@TCinEvent_SetFacialMood@@UBEPBDXZ // FUNCTION: SHH360 0x826b97b0
 
-// FUNCTION: SHH 0x10751640 ?Add@?$TArray@UTTextureHintRecord@@@@QAEHABUTTextureHintRecord@@@Z
+// FUNCTION: SHH 0x10751640 ?Add@?$TArray@UTTextureHintRecord@@@@QAEHABUTTextureHintRecord@@@Z // FUNCTION: SHH360 0x826be5d8
 template int TArray<TTextureHintRecord>::Add(TTextureHintRecord const&);
-// FUNCTION: SHH 0x10751e10 ?Expand@?$TArray@UTTextureHintRecord@@@@AAEXH@Z
+// FUNCTION: SHH 0x10751e10 ?Expand@?$TArray@UTTextureHintRecord@@@@AAEXH@Z // STUB: SHH360 0x826be038
 template void TArray<TTextureHintRecord>::Expand(int);
-// FUNCTION: SHH 0x10751eb0 ?MoveToNewBuffer@?$TArray@UTTextureHintRecord@@@@AAEXXZ
+// FUNCTION: SHH 0x10751eb0 ?MoveToNewBuffer@?$TArray@UTTextureHintRecord@@@@AAEXXZ // FUNCTION: SHH360 0x826bd6d0
 template void TArray<TTextureHintRecord>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10751f90 ?At@?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@QAEAAUTFootstepFrame@TCinEvent_PlayFootStep@@H@Z
+// FUNCTION: SHH 0x10751f90 ?At@?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@QAEAAUTFootstepFrame@TCinEvent_PlayFootStep@@H@Z // FUNCTION: SHH360 0x826b9900
 template TCinEvent_PlayFootStep::TFootstepFrame& TArray<TCinEvent_PlayFootStep::TFootstepFrame>::At(int);
-// FUNCTION: SHH 0x107521c0 ??$XML_ElementList@UTCinMeshRenderLink@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCinMeshRenderLink@@@@H@Z
+// FUNCTION: SHH 0x107521c0 ??$XML_ElementList@UTCinMeshRenderLink@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCinMeshRenderLink@@@@H@Z // FUNCTION: SHH360 0x826bf328
 template void TXMLPropertyTextStreamReader::XML_ElementList<TCinMeshRenderLink>(TXMLPropertyFormatter&, char const*, TArray<TCinMeshRenderLink>&, int);
-// FUNCTION: SHH 0x10752350 ??$XML_ElementList@UTCinMeshRenderLink@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCinMeshRenderLink@@@@H@Z
+// FUNCTION: SHH 0x10752350 ??$XML_ElementList@UTCinMeshRenderLink@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCinMeshRenderLink@@@@H@Z // FUNCTION: SHH360 0x826be768
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TCinMeshRenderLink>(TXMLPropertyFormatter&, char const*, TArray<TCinMeshRenderLink>&, int);
-// FUNCTION: SHH 0x10752470 ??$XML_ElementList@UTCinMeshRenderLink@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCinMeshRenderLink@@@@H@Z
+// FUNCTION: SHH 0x10752470 ??$XML_ElementList@UTCinMeshRenderLink@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCinMeshRenderLink@@@@H@Z // STUB: SHH360 0x826bd808
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TCinMeshRenderLink>(TXMLPropertyFormatter&, char const*, TArray<TCinMeshRenderLink>&, int);
-// FUNCTION: SHH 0x10752640 ??$XML_ElementList@UTFootstepFrame@TCinEvent_PlayFootStep@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@H@Z
+// FUNCTION: SHH 0x10752640 ??$XML_ElementList@UTFootstepFrame@TCinEvent_PlayFootStep@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@H@Z // FUNCTION: SHH360 0x826c01a0
 template void TXMLPropertyTextStreamReader::XML_ElementList<TCinEvent_PlayFootStep::TFootstepFrame>(TXMLPropertyFormatter&, char const*, TArray<TCinEvent_PlayFootStep::TFootstepFrame>&, int);
-// FUNCTION: SHH 0x10752780 ??$XML_ElementList@UTFootstepFrame@TCinEvent_PlayFootStep@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@H@Z
+// FUNCTION: SHH 0x10752780 ??$XML_ElementList@UTFootstepFrame@TCinEvent_PlayFootStep@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@H@Z // FUNCTION: SHH360 0x826c02f0
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TCinEvent_PlayFootStep::TFootstepFrame>(TXMLPropertyFormatter&, char const*, TArray<TCinEvent_PlayFootStep::TFootstepFrame>&, int);
-// FUNCTION: SHH 0x10752850 ??$XML_ElementList@UTFootstepFrame@TCinEvent_PlayFootStep@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@H@Z
+// FUNCTION: SHH 0x10752850 ??$XML_ElementList@UTFootstepFrame@TCinEvent_PlayFootStep@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@H@Z // STUB: SHH360 0x826c0408
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TCinEvent_PlayFootStep::TFootstepFrame>(TXMLPropertyFormatter&, char const*, TArray<TCinEvent_PlayFootStep::TFootstepFrame>&, int);
-// FUNCTION: SHH 0x10752be0 ?SetAllocLength@?$TArray@UTTextureHintRecord@@@@QAEXH@Z
+// FUNCTION: SHH 0x10752be0 ?SetAllocLength@?$TArray@UTTextureHintRecord@@@@QAEXH@Z // FUNCTION: SHH360 0x826bd9f0
 template void TArray<TTextureHintRecord>::SetAllocLength(int);
-// FUNCTION: SHH 0x10752e20 ?Allocate@?$TArray@UTTextureHintRecord@@@@CAPAUTTextureHintRecord@@H@Z
+// FUNCTION: SHH 0x10752e20 ?Allocate@?$TArray@UTTextureHintRecord@@@@CAPAUTTextureHintRecord@@H@Z // FUNCTION: SHH360 0x826b9a40
 template TTextureHintRecord* TArray<TTextureHintRecord>::Allocate(int);
-// FUNCTION: SHH 0x10752e70 ?SetLength@?$TArray@UTCinMeshRenderLink@@@@QAEXHABUTCinMeshRenderLink@@@Z
+// FUNCTION: SHH 0x10752e70 ?SetLength@?$TArray@UTCinMeshRenderLink@@@@QAEXHABUTCinMeshRenderLink@@@Z // FUNCTION: SHH360 0x826be1d8
 template void TArray<TCinMeshRenderLink>::SetLength(int, TCinMeshRenderLink const&);
-// FUNCTION: SHH 0x10752fc0 ?SetLength@?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@QAEXHABUTFootstepFrame@TCinEvent_PlayFootStep@@@Z
+// FUNCTION: SHH 0x10752fc0 ?SetLength@?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@QAEXHABUTFootstepFrame@TCinEvent_PlayFootStep@@@Z // FUNCTION: SHH360 0x826be298
 template void TArray<TCinEvent_PlayFootStep::TFootstepFrame>::SetLength(int, TCinEvent_PlayFootStep::TFootstepFrame const&);
-// FUNCTION: SHH 0x10753260 ?Erase@?$TArray@UTTextureHintRecord@@@@QAEXPAUTTextureHintRecord@@0@Z
+// FUNCTION: SHH 0x10753260 ?Erase@?$TArray@UTTextureHintRecord@@@@QAEXPAUTTextureHintRecord@@0@Z // FUNCTION: SHH360 0x826bbbb8
 template void TArray<TTextureHintRecord>::Erase(TTextureHintRecord*, TTextureHintRecord*);
-// FUNCTION: SHH 0x10753370 ?At@?$TArray@UTCinMeshRenderLink@@@@QAEAAUTCinMeshRenderLink@@H@Z
+// FUNCTION: SHH 0x10753370 ?At@?$TArray@UTCinMeshRenderLink@@@@QAEAAUTCinMeshRenderLink@@H@Z // FUNCTION: SHH360 0x826b9ab0
 template TCinMeshRenderLink& TArray<TCinMeshRenderLink>::At(int);
-// FUNCTION: SHH 0x10753460 ?Add@?$TArray@UTCinMeshRenderLink@@@@QAEHABUTCinMeshRenderLink@@@Z
+// FUNCTION: SHH 0x10753460 ?Add@?$TArray@UTCinMeshRenderLink@@@@QAEHABUTCinMeshRenderLink@@@Z // FUNCTION: SHH360 0x826be450
 template int TArray<TCinMeshRenderLink>::Add(TCinMeshRenderLink const&);
-// FUNCTION: SHH 0x10753630 ?Erase@?$TArray@UTCinMeshRenderLink@@@@QAEXPAUTCinMeshRenderLink@@0@Z
+// FUNCTION: SHH 0x10753630 ?Erase@?$TArray@UTCinMeshRenderLink@@@@QAEXPAUTCinMeshRenderLink@@0@Z // FUNCTION: SHH360 0x826bd408
 template void TArray<TCinMeshRenderLink>::Erase(TCinMeshRenderLink*, TCinMeshRenderLink*);
-// FUNCTION: SHH 0x10753710 ?SetAllocLength@?$TArray@UTCinMeshRenderLink@@@@QAEXH@Z
+// FUNCTION: SHH 0x10753710 ?SetAllocLength@?$TArray@UTCinMeshRenderLink@@@@QAEXH@Z // FUNCTION: SHH360 0x826bdb70
 template void TArray<TCinMeshRenderLink>::SetAllocLength(int);
-// FUNCTION: SHH 0x10753880 ?Expand@?$TArray@UTCinMeshRenderLink@@@@AAEXH@Z
+// FUNCTION: SHH 0x10753880 ?Expand@?$TArray@UTCinMeshRenderLink@@@@AAEXH@Z // STUB: SHH360 0x826bdc88
 template void TArray<TCinMeshRenderLink>::Expand(int);
-// FUNCTION: SHH 0x10753920 ?Add@?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@QAEHABUTFootstepFrame@TCinEvent_PlayFootStep@@@Z
+// FUNCTION: SHH 0x10753920 ?Add@?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@QAEHABUTFootstepFrame@TCinEvent_PlayFootStep@@@Z // FUNCTION: SHH360 0x826be520
 template int TArray<TCinEvent_PlayFootStep::TFootstepFrame>::Add(TCinEvent_PlayFootStep::TFootstepFrame const&);
-// FUNCTION: SHH 0x10753a70 ?Erase@?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@QAEXPAUTFootstepFrame@TCinEvent_PlayFootStep@@0@Z
+// FUNCTION: SHH 0x10753a70 ?Erase@?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@QAEXPAUTFootstepFrame@TCinEvent_PlayFootStep@@0@Z // FUNCTION: SHH360 0x826bbcd0
 template void TArray<TCinEvent_PlayFootStep::TFootstepFrame>::Erase(TCinEvent_PlayFootStep::TFootstepFrame*, TCinEvent_PlayFootStep::TFootstepFrame*);
-// FUNCTION: SHH 0x10753b70 ?SetAllocLength@?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@QAEXH@Z
+// FUNCTION: SHH 0x10753b70 ?SetAllocLength@?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@QAEXH@Z // FUNCTION: SHH360 0x826bdd30
 template void TArray<TCinEvent_PlayFootStep::TFootstepFrame>::SetAllocLength(int);
-// FUNCTION: SHH 0x10753d90 ?Expand@?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@AAEXH@Z
+// FUNCTION: SHH 0x10753d90 ?Expand@?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@AAEXH@Z // STUB: SHH360 0x826bde68
 template void TArray<TCinEvent_PlayFootStep::TFootstepFrame>::Expand(int);
-// FUNCTION: SHH 0x10753e30 ?Allocate@?$TArray@UTCinMeshRenderLink@@@@CAPAUTCinMeshRenderLink@@H@Z
+// FUNCTION: SHH 0x10753e30 ?Allocate@?$TArray@UTCinMeshRenderLink@@@@CAPAUTCinMeshRenderLink@@H@Z // FUNCTION: SHH360 0x826b9bc8
 template TCinMeshRenderLink* TArray<TCinMeshRenderLink>::Allocate(int);
-// FUNCTION: SHH 0x10753e80 ?MoveToNewBuffer@?$TArray@UTCinMeshRenderLink@@@@AAEXXZ
+// FUNCTION: SHH 0x10753e80 ?MoveToNewBuffer@?$TArray@UTCinMeshRenderLink@@@@AAEXXZ // FUNCTION: SHH360 0x826bdf10
 template void TArray<TCinMeshRenderLink>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10753fc0 ?Allocate@?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@CAPAUTFootstepFrame@TCinEvent_PlayFootStep@@H@Z
+// FUNCTION: SHH 0x10753fc0 ?Allocate@?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@CAPAUTFootstepFrame@TCinEvent_PlayFootStep@@H@Z // FUNCTION: SHH360 0x826b9bf0
 template TCinEvent_PlayFootStep::TFootstepFrame* TArray<TCinEvent_PlayFootStep::TFootstepFrame>::Allocate(int);
-// FUNCTION: SHH 0x10754010 ?MoveToNewBuffer@?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@AAEXXZ
+// FUNCTION: SHH 0x10754010 ?MoveToNewBuffer@?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@AAEXXZ // FUNCTION: SHH360 0x826bdfa0
 template void TArray<TCinEvent_PlayFootStep::TFootstepFrame>::MoveToNewBuffer();
 
 
 
 
-// FUNCTION: SHH 0x10750350 ??_GTCinEvent_LinkInstance@@UAEPAXI@Z
-// FUNCTION: SHH 0x10750540 ??_ETCinEvent_TriggerHUDMesh@@UAEPAXI@Z
-// FUNCTION: SHH 0x107506e0 ??_GTCinEvent_GhostPlayer@@UAEPAXI@Z
-// FUNCTION: SHH 0x10750840 ??_ETCinEvent_GhostLevelObject@@UAEPAXI@Z
-// FUNCTION: SHH 0x107509e0 ??_ETCinEvent_LetterBoxControl@@UAEPAXI@Z
-// FUNCTION: SHH 0x10750b40 ??_GTCinEvent_ShowMaterial@@UAEPAXI@Z
-// FUNCTION: SHH 0x10750d00 ??_GTCinEvent_TextureSwap@@UAEPAXI@Z
-// FUNCTION: SHH 0x10750f00 ??_ETCinEvent_ShowSubMesh@@UAEPAXI@Z
-// FUNCTION: SHH 0x107510c0 ??_GTCinEvent_EnableCulling@@UAEPAXI@Z
-// FUNCTION: SHH 0x10751260 ??_GTCinEvent_TriggerFacialSequence@@UAEPAXI@Z
-// FUNCTION: SHH 0x10751420 ??_GTCinEvent_SetFacialMood@@UAEPAXI@Z
-// FUNCTION: SHH 0x107514c0 ??$XML_Attr@E@TXMLPropertyFormatter@@QAE_NPBDAAE@Z
-// FUNCTION: SHH 0x107517b0 ??$XML_Attr@G@TXMLPropertyFormatter@@QAE_NPBDAAG@Z
-// FUNCTION: SHH 0x10751930 ??$XML_ElementList@UTCinMeshRenderLink@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCinMeshRenderLink@@@@H@Z
-// FUNCTION: SHH 0x10751b10 ??$rtti_cast@UICinematicsPlayer@@@@YAPAUICinematicsPlayer@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10750350 ??_GTCinEvent_LinkInstance@@UAEPAXI@Z // FUNCTION: SHH360 0x826baa48
+// FUNCTION: SHH 0x10750540 ??_ETCinEvent_TriggerHUDMesh@@UAEPAXI@Z // FUNCTION: SHH360 0x826baf50
+// FUNCTION: SHH 0x107506e0 ??_GTCinEvent_GhostPlayer@@UAEPAXI@Z // FUNCTION: SHH360 0x826bafb0
+// FUNCTION: SHH 0x10750840 ??_ETCinEvent_GhostLevelObject@@UAEPAXI@Z // FUNCTION: SHH360 0x826baff8
+// FUNCTION: SHH 0x107509e0 ??_ETCinEvent_LetterBoxControl@@UAEPAXI@Z // FUNCTION: SHH360 0x826bb058
+// FUNCTION: SHH 0x10750b40 ??_GTCinEvent_ShowMaterial@@UAEPAXI@Z // FUNCTION: SHH360 0x826bb0a0
+// FUNCTION: SHH 0x10750d00 ??_GTCinEvent_TextureSwap@@UAEPAXI@Z // FUNCTION: SHH360 0x826bb500
+// FUNCTION: SHH 0x10750f00 ??_ETCinEvent_ShowSubMesh@@UAEPAXI@Z // FUNCTION: SHH360 0x826bb6a0
+// FUNCTION: SHH 0x107510c0 ??_GTCinEvent_EnableCulling@@UAEPAXI@Z // FUNCTION: SHH360 0x826bb708
+// FUNCTION: SHH 0x10751260 ??_GTCinEvent_TriggerFacialSequence@@UAEPAXI@Z // FUNCTION: SHH360 0x826bb950
+// FUNCTION: SHH 0x10751420 ??_GTCinEvent_SetFacialMood@@UAEPAXI@Z // FUNCTION: SHH360 0x826bb9b8
+// FUNCTION: SHH 0x107514c0 ??$XML_Attr@E@TXMLPropertyFormatter@@QAE_NPBDAAE@Z // STUB: SHH360 0x826bf138
+// FUNCTION: SHH 0x107517b0 ??$XML_Attr@G@TXMLPropertyFormatter@@QAE_NPBDAAG@Z // STUB: SHH360 0x826bf230
+// FUNCTION: SHH 0x10751930 ??$XML_ElementList@UTCinMeshRenderLink@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCinMeshRenderLink@@@@H@Z // STUB: SHH360 0x826bffc8
+// FUNCTION: SHH 0x10751b10 ??$rtti_cast@UICinematicsPlayer@@@@YAPAUICinematicsPlayer@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826bbb18
 template ICinematicsPlayer* rtti_cast<ICinematicsPlayer>(TRTTI*);
-// FUNCTION: SHH 0x10751b80 ??$XML_ElementList@UTFootstepFrame@TCinEvent_PlayFootStep@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@H@Z
-// FUNCTION: SHH 0x10751d60 ??$XML_Attr@E@TXMLPropertyTextStreamReader@@QAE_NAAUTXMLPropertyFormatter@@PBDAAE@Z
-// FUNCTION: SHH 0x10752080 ??$XML_Attr@G@TXMLPropertyTextStreamReader@@QAE_NAAUTXMLPropertyFormatter@@PBDAAG@Z
-// FUNCTION: SHH 0x10752130 ??$GetIntValue@G@@YAXAAGABUTString@@@Z
+// FUNCTION: SHH 0x10751b80 ??$XML_ElementList@UTFootstepFrame@TCinEvent_PlayFootStep@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@H@Z // STUB: SHH360 0x826c06e8
+// FUNCTION: SHH 0x10751d60 ??$XML_Attr@E@TXMLPropertyTextStreamReader@@QAE_NAAUTXMLPropertyFormatter@@PBDAAE@Z // FUNCTION: SHH360 0x826bd650
+// FUNCTION: SHH 0x10752080 ??$XML_Attr@G@TXMLPropertyTextStreamReader@@QAE_NAAUTXMLPropertyFormatter@@PBDAAG@Z // FUNCTION: SHH360 0x826bd788
+// FUNCTION: SHH 0x10752130 ??$GetIntValue@G@@YAXAAGABUTString@@@Z // FUNCTION: SHH360 0x826bba20
 // FUNCTION: SHH 0x10752a20 ??1TCinMeshRenderLink@@QAE@XZ
-// FUNCTION: SHH 0x10752a40 ??$SerializeAttribute@E@TXMLPropNodeLink@@QAEXPBDABE@Z // Needs the original template body or its instantiating caller.
-// FUNCTION: SHH 0x107530c0 ??$SerializeAttribute@G@TXMLPropNodeLink@@QAEXPBDABG@Z
-// FUNCTION: SHH 0x10753f00 ??$UninitializedCopy@PAUTCinMeshRenderLink@@PAU1@@opt@@YAXPAUTCinMeshRenderLink@@00@Z
-// FUNCTION: SHH 0x107540e0 ??$MoveOpt@PAUTCinMeshRenderLink@@PAU1@@detail@opt@@YAXPAUTCinMeshRenderLink@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x10752a40 ??$SerializeAttribute@E@TXMLPropNodeLink@@QAEXPBDABE@Z // Needs the original template body or its instantiating caller. // FUNCTION: SHH360 0x826be0e0
+// FUNCTION: SHH 0x107530c0 ??$SerializeAttribute@G@TXMLPropNodeLink@@QAEXPBDABG@Z // FUNCTION: SHH360 0x826be358
+// FUNCTION: SHH 0x10753f00 ??$UninitializedCopy@PAUTCinMeshRenderLink@@PAU1@@opt@@YAXPAUTCinMeshRenderLink@@00@Z // FUNCTION: SHH360 0x826bd4d0
+// FUNCTION: SHH 0x107540e0 ??$MoveOpt@PAUTCinMeshRenderLink@@PAU1@@detail@opt@@YAXPAUTCinMeshRenderLink@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x826bbe08

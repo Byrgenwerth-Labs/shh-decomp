@@ -15,30 +15,30 @@ TCamComAnimatedCameraState TCamComAnimatedCamera::sm_sharedState;
 
 
 
-TCamComAnimatedCamera::TCamComAnimatedCamera() : m_bTickThisComponenet(false) // FUNCTION: SHH 0x1046ffd0
+TCamComAnimatedCamera::TCamComAnimatedCamera() : m_bTickThisComponenet(false) // FUNCTION: SHH 0x1046ffd0 // FUNCTION: SHH360 0x824c3788
 {
 }
 
-TCamComAnimatedCamera::~TCamComAnimatedCamera() // FUNCTION: SHH 0x10470000
+TCamComAnimatedCamera::~TCamComAnimatedCamera() // FUNCTION: SHH 0x10470000 // FUNCTION: SHH360 0x824c3840
 {
 }
 
-void TCamComAnimatedCamera::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10470020
+void TCamComAnimatedCamera::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10470020 // FUNCTION: SHH360 0x824c3850
 {
 
 }
 
-void TCamComAnimatedCamera::Trigger() // FUNCTION: SHH 0x10470030
+void TCamComAnimatedCamera::Trigger() // FUNCTION: SHH 0x10470030 // FUNCTION: SHH360 0x824c3858
 {
 	m_bTickThisComponenet = true;
 }
 
-void TCamComAnimatedCamera::UnTrigger() // FUNCTION: SHH 0x10470050
+void TCamComAnimatedCamera::UnTrigger() // FUNCTION: SHH 0x10470050 // FUNCTION: SHH360 0x824c3868
 {
 	m_bTickThisComponenet = false;
 }
 
-void TCamComAnimatedCamera::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10470070
+void TCamComAnimatedCamera::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10470070 // STUB: SHH360 0x824c40d8
 {
 
 	if (!sm_sharedState.m_cameraPlaying.m_isRunning)
@@ -276,7 +276,7 @@ void TCamComAnimatedCamera::ModifyCameraData(TCamData& modified, TControlInput& 
 	TTimerManager::PopTimer(__FILE__, __LINE__);
 }
 
-void TCamComAnimatedCamera::Play(const TCameraPlaying& newCam) // FUNCTION: SHH 0x10470950
+void TCamComAnimatedCamera::Play(const TCameraPlaying& newCam) // FUNCTION: SHH 0x10470950 // FUNCTION: SHH360 0x824c3d70
 {
 
 
@@ -300,7 +300,7 @@ void TCamComAnimatedCamera::Play(const TCameraPlaying& newCam) // FUNCTION: SHH 
 	GotoState(STATE_TWEENIN);
 }
 
-void TCamComAnimatedCamera::Stop(bool bTweenOut) // FUNCTION: SHH 0x10470a20
+void TCamComAnimatedCamera::Stop(bool bTweenOut) // FUNCTION: SHH 0x10470a20 // FUNCTION: SHH360 0x824c3878
 {
 	sm_sharedState.m_bLooping = false;
 	sm_sharedState.m_bFirstTime = true;
@@ -318,14 +318,14 @@ void TCamComAnimatedCamera::Stop(bool bTweenOut) // FUNCTION: SHH 0x10470a20
 	}
 }
 
-void TCamComAnimatedCamera::GotoState(eCamComAnimatedCameraState newState) // FUNCTION: SHH 0x10470ab0
+void TCamComAnimatedCamera::GotoState(eCamComAnimatedCameraState newState) // FUNCTION: SHH 0x10470ab0 // FUNCTION: SHH360 0x824c38f8
 {
 }
 
 
 
 
-void TCamComAnimatedCamera::DoGetCameraModMatrix(float elapsed, TMatrix4& newMat, float& fov, float& p_time, ICharacter* pCharacter, int p_camAnim, int forcePath, float timeOverride) // FUNCTION: SHH 0x10470ac0
+void TCamComAnimatedCamera::DoGetCameraModMatrix(float elapsed, TMatrix4& newMat, float& fov, float& p_time, ICharacter* pCharacter, int p_camAnim, int forcePath, float timeOverride) // FUNCTION: SHH 0x10470ac0 // STUB: SHH360 0x824c3e60
 {
 	if (timeOverride != -1.0)
 	{
@@ -366,7 +366,7 @@ void TCamComAnimatedCamera::DoGetCameraModMatrix(float elapsed, TMatrix4& newMat
 }
 
 
-void TCamComAnimatedCamera::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10470cd0
+void TCamComAnimatedCamera::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10470cd0 // FUNCTION: SHH360 0x824c4448
 {
 	dStrings.Add(TColorString(g_colorCyan, "    << ANIMATED CAMERA >>"));
 
@@ -416,7 +416,7 @@ void TCamComAnimatedCamera::GetDebugStrings(TArray<TColorString>& dStrings) // F
 
 }
 
-bool TCamComAnimatedCamera::AnimatedCameraPlaying(bool bCallFromCameraManager) // FUNCTION: SHH 0x104712c0
+bool TCamComAnimatedCamera::AnimatedCameraPlaying(bool bCallFromCameraManager) // FUNCTION: SHH 0x104712c0 // FUNCTION: SHH360 0x824c3900
 {
 	return sm_sharedState.m_cameraPlaying.m_isRunning || sm_sharedState.m_bKeepHackingTillThisWorks;
 
@@ -432,7 +432,7 @@ bool TCamComAnimatedCamera::AnimatedCameraPlaying(bool bCallFromCameraManager) /
 }
 
 
-void TCamComAnimatedCamera::AnimatedCamera_ExecuteTransition(int slot, ICharacter* pCharacter) // FUNCTION: SHH 0x10471300
+void TCamComAnimatedCamera::AnimatedCamera_ExecuteTransition(int slot, ICharacter* pCharacter) // FUNCTION: SHH 0x10471300 // FUNCTION: SHH360 0x824c3930
 {
 	if (slot == 0 && sm_sharedState.m_cameraPlaying.m_isRunning && pCharacter == sm_sharedState.m_cameraPlaying.GetCharacterYouAreRelativeTo())
 	{
@@ -456,7 +456,7 @@ void TCamComAnimatedCamera::AnimatedCamera_ExecuteTransition(int slot, ICharacte
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10471a90 ??_ETCamComAnimatedCamera@@UAEPAXI@Z
+// FUNCTION: SHH 0x10471a90 ??_ETCamComAnimatedCamera@@UAEPAXI@Z // FUNCTION: SHH360 0x824c3d10
 
 
 
@@ -471,7 +471,7 @@ void TCamComAnimatedCamera::AnimatedCamera_ExecuteTransition(int slot, ICharacte
 
 
 
-// FUNCTION: SHH 0x10471ad0 ??1TInterpTime@@QAE@XZ
-// FUNCTION: SHH 0x10471ae0 ?Interpolate@TGO@@SA?AUTVector@@ABU2@0M@Z
-// FUNCTION: SHH 0x10471b50 ??0TCamComAnimatedCameraState@@QAE@XZ
-// FUNCTION: SHH 0x10471cc0 ??0TCameraPlaying@@QAE@XZ
+// FUNCTION: SHH 0x10471ad0 ??1TInterpTime@@QAE@XZ // FUNCTION: SHH360 0x824c3750
+// FUNCTION: SHH 0x10471ae0 ?Interpolate@TGO@@SA?AUTVector@@ABU2@0M@Z // FUNCTION: SHH360 0x824c3c88
+// FUNCTION: SHH 0x10471b50 ??0TCamComAnimatedCameraState@@QAE@XZ // FUNCTION: SHH360 0x824c3ae8
+// FUNCTION: SHH 0x10471cc0 ??0TCameraPlaying@@QAE@XZ // FUNCTION: SHH360 0x824c3a98

@@ -38,13 +38,13 @@
 
 
 
-TAISensorBase::TAISensorBase() : m_eSensorType(SENSORTYPE_INVALID), m_pSensorRecord(0), m_fNextSensorUpdateTime(0.0), m_nSensorRefCount(0), m_pAI(0) // FUNCTION: SHH 0x1068c6f0
+TAISensorBase::TAISensorBase() : m_eSensorType(SENSORTYPE_INVALID), m_pSensorRecord(0), m_fNextSensorUpdateTime(0.0), m_nSensorRefCount(0), m_pAI(0) // FUNCTION: SHH 0x1068c6f0 // FUNCTION: SHH360 0x826368a8
 {
 	TAIDatabaseMgr::GetInstance()->RegisterNotifyOnRefresh(this);
 }
 
 
-TAISensorBase::~TAISensorBase() // FUNCTION: SHH 0x1068c790
+TAISensorBase::~TAISensorBase() // FUNCTION: SHH 0x1068c790 // FUNCTION: SHH360 0x82636910
 {
 	TAIDatabaseMgr::GetInstance()->UnRegisterNotifyOnRefresh(this);
 }
@@ -57,12 +57,12 @@ TAISensorBase::~TAISensorBase() // FUNCTION: SHH 0x1068c790
 
 
 
-void TAISensorBase::Save() // FUNCTION: SHH 0x1068c7f0
+void TAISensorBase::Save() // FUNCTION: SHH 0x1068c7f0 // FUNCTION: SHH360 0x82636960
 {
 
 }
 
-void TAISensorBase::Load() // FUNCTION: SHH 0x1068c800
+void TAISensorBase::Load() // FUNCTION: SHH 0x1068c800 // FUNCTION: SHH360 0x82636968
 {
 
 }
@@ -75,7 +75,7 @@ void TAISensorBase::Load() // FUNCTION: SHH 0x1068c800
 
 
 
-void TAISensorBase::InitSensor(EAISensorType eSensorType, TAI* pAI) // FUNCTION: SHH 0x1068c810
+void TAISensorBase::InitSensor(EAISensorType eSensorType, TAI* pAI) // FUNCTION: SHH 0x1068c810 // FUNCTION: SHH360 0x82636970
 {
 	m_pAI = pAI;
 	m_eSensorType = eSensorType;
@@ -99,7 +99,7 @@ void TAISensorBase::InitSensor(EAISensorType eSensorType, TAI* pAI) // FUNCTION:
 
 
 
-float TAISensorBase::GetSensorUpdateRate() const // FUNCTION: SHH 0x1068c930
+float TAISensorBase::GetSensorUpdateRate() const // FUNCTION: SHH 0x1068c930 // FUNCTION: SHH360 0x82636a58
 {
 	if (m_pSensorRecord)
 		return m_pSensorRecord->fSensorUpdateRate;
@@ -118,7 +118,7 @@ float TAISensorBase::GetSensorUpdateRate() const // FUNCTION: SHH 0x1068c930
 
 
 
-bool TAISensorBase::UpdateSensor() // FUNCTION: SHH 0x1068c960
+bool TAISensorBase::UpdateSensor() // FUNCTION: SHH 0x1068c960 // FUNCTION: SHH360 0x82636a78
 {
 	if (!m_pAI)
 	{
@@ -146,7 +146,7 @@ bool TAISensorBase::UpdateSensor() // FUNCTION: SHH 0x1068c960
 
 
 
-bool TAISensorBase::StimulateSensor(TAIStimulusRecord* pStimulusRecord) // FUNCTION: SHH 0x1068ca80
+bool TAISensorBase::StimulateSensor(TAIStimulusRecord* pStimulusRecord) // FUNCTION: SHH 0x1068ca80 // FUNCTION: SHH360 0x82636b40
 {
 
 
@@ -161,7 +161,7 @@ bool TAISensorBase::StimulateSensor(TAIStimulusRecord* pStimulusRecord) // FUNCT
 
 
 
-bool TAISensorBase::IsCharacterFullyCommitted(ICharacter* pCharacter) // FUNCTION: SHH 0x1068ca90
+bool TAISensorBase::IsCharacterFullyCommitted(ICharacter* pCharacter) // FUNCTION: SHH 0x1068ca90 // STUB: SHH360 0x82636c10
 {
 	return pCharacter->pState->IsCurCategory(_sqcat_fullycommitted);
 }
@@ -175,16 +175,16 @@ bool TAISensorBase::IsCharacterFullyCommitted(ICharacter* pCharacter) // FUNCTIO
 
 
 
-bool TAISensorBase::IsCharacterDoingHelplessAttack(ICharacter* pCharacter) // FUNCTION: SHH 0x1068cac0
+bool TAISensorBase::IsCharacterDoingHelplessAttack(ICharacter* pCharacter) // FUNCTION: SHH 0x1068cac0 // FUNCTION: SHH360 0x82636b48
 {
 	return pCharacter->GetAI()->GetAttackMgr()->IsDoingHelplessAttack();
 }
 
-void TAISensorBase::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x1068caf0
+void TAISensorBase::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x1068caf0 // FUNCTION: SHH360 0x82636b58
 {
 	m_pSensorRecord = TAIDatabaseMgr::GetInstance()->GetSensorRecord(m_eSensorType);
 }
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1068cc20 ??_GTAISensorBase@@UAEPAXI@Z
+// FUNCTION: SHH 0x1068cc20 ??_GTAISensorBase@@UAEPAXI@Z // FUNCTION: SHH360 0x82636ba0

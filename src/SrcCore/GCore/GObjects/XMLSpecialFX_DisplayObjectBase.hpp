@@ -16,8 +16,8 @@ struct IDisplayObject
 
 
 
-	virtual void Release() {} // FUNCTION: SHH 0x1081aaa0
-	virtual void OnMapUnload() {} // FUNCTION: SHH 0x1081aab0
+	virtual void Release() {} // FUNCTION: SHH 0x1081aaa0 // FUNCTION: SHH360 0x82746c38
+	virtual void OnMapUnload() {} // FUNCTION: SHH 0x1081aab0 // FUNCTION: SHH360 0x82746c40
 	virtual bool IsCurrentTarget(const TXMLSpecialFX* pTestTarget) = 0;
 	virtual bool Tick(float elapsedTime) = 0;
 }; // sizeof 0x4
@@ -33,12 +33,12 @@ struct IDisplayObject
 
 struct DisplayObjectNULL : public IDisplayObject
 {
-	virtual void Init(const TXMLSpecialFX* pInitialState) {} // FUNCTION: SHH 0x1081aac0
-	virtual void PushNewState(const TXMLSpecialFX* pNewState, int channel) {} // FUNCTION: SHH 0x1081aad0
-	virtual void ClearChannel(int channel) {} // FUNCTION: SHH 0x1081aae0
-	virtual bool IsCurrentTarget(const TXMLSpecialFX* pTestTarget) { return false; } // FUNCTION: SHH 0x1081aaf0
-	virtual bool Tick(float elapsedTime) { return false; } // FUNCTION: SHH 0x1081ab10
-	virtual void Reset() {} // FUNCTION: SHH 0x1081ab30
+	virtual void Init(const TXMLSpecialFX* pInitialState) {} // FUNCTION: SHH 0x1081aac0 // FUNCTION: SHH360 0x8274c9b8
+	virtual void PushNewState(const TXMLSpecialFX* pNewState, int channel) {} // FUNCTION: SHH 0x1081aad0 // FUNCTION: SHH360 0x8274c9c0
+	virtual void ClearChannel(int channel) {} // FUNCTION: SHH 0x1081aae0 // FUNCTION: SHH360 0x8274c9c8
+	virtual bool IsCurrentTarget(const TXMLSpecialFX* pTestTarget) { return false; } // FUNCTION: SHH 0x1081aaf0 // FUNCTION: SHH360 0x8274c9d0
+	virtual bool Tick(float elapsedTime) { return false; } // FUNCTION: SHH 0x1081ab10 // FUNCTION: SHH360 0x8274c9d8
+	virtual void Reset() {} // FUNCTION: SHH 0x1081ab30 // FUNCTION: SHH360 0x8274c9e0
 }; // sizeof 0x4
 
 

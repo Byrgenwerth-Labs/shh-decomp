@@ -16,20 +16,20 @@
 
 
 
-TFXStripInstance* TFXStripTracerTemplate::CreateInstance(TResource<TFXStripTemplate>& pTemplate) const // FUNCTION: SHH 0x107c90f0
+TFXStripInstance* TFXStripTracerTemplate::CreateInstance(TResource<TFXStripTemplate>& pTemplate) const // FUNCTION: SHH 0x107c90f0 // FUNCTION: SHH360 0x82704fa0
 {
 	return new TFXStripTracer(TResource<TFXStripTracerTemplate>(pTemplate.GetResourceBase()));
 }
 
 
 
-TFXStripTracer::TFXStripTracer(const TResource<TFXStripTracerTemplate>& pTemplate) : Parent(reinterpret_cast<TResource<TFXStripTemplate>&>(const_cast<TResource<TFXStripTracerTemplate>&>(pTemplate))), m_tracerProps(pTemplate) // FUNCTION: SHH 0x107c9180
+TFXStripTracer::TFXStripTracer(const TResource<TFXStripTracerTemplate>& pTemplate) : Parent(reinterpret_cast<TResource<TFXStripTemplate>&>(const_cast<TResource<TFXStripTracerTemplate>&>(pTemplate))), m_tracerProps(pTemplate) // FUNCTION: SHH 0x107c9180 // FUNCTION: SHH360 0x82704b58
 {
 }
 
 
 
-bool TFXStripTracer::Init(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x107c91c0
+bool TFXStripTracer::Init(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x107c91c0 // FUNCTION: SHH360 0x827053f0
 {
 	if (!Parent::Init(pTemplate))
 		return false;
@@ -40,7 +40,7 @@ bool TFXStripTracer::Init(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x
 
 
 
-void TFXStripTracer::UpdateStrip(float elapsed) // FUNCTION: SHH 0x107c91f0
+void TFXStripTracer::UpdateStrip(float elapsed) // FUNCTION: SHH 0x107c91f0 // STUB: SHH360 0x82705128
 {
 	bool anyAlive = false;
 	for (TCircularArray<TFXStripSegment>::iterator it = m_segList.Begin(); it != m_segList.End(); ++it)
@@ -59,7 +59,7 @@ void TFXStripTracer::UpdateStrip(float elapsed) // FUNCTION: SHH 0x107c91f0
 
 }
 
-void TFXStripTracer::Reset() // FUNCTION: SHH 0x107c9370
+void TFXStripTracer::Reset() // FUNCTION: SHH 0x107c9370 // FUNCTION: SHH360 0x82705450
 {
 	Parent::Reset();
 	ResetTracer();
@@ -67,7 +67,7 @@ void TFXStripTracer::Reset() // FUNCTION: SHH 0x107c9370
 
 
 
-bool TFXStripTracer::ResetTracer() // FUNCTION: SHH 0x107c9390
+bool TFXStripTracer::ResetTracer() // FUNCTION: SHH 0x107c9390 // FUNCTION: SHH360 0x82705228
 {
 	while (!m_segList.IsEmpty())
 		m_segList.Pop();
@@ -95,17 +95,17 @@ bool TFXStripTracer::ResetTracer() // FUNCTION: SHH 0x107c9390
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x107c9a30 ??_GTFXStripTracer@@UAEPAXI@Z
-// FUNCTION: SHH 0x107c9730 ?SetRenderOptions@TFXInstance@@UAEXI@Z
-// FUNCTION: SHH 0x107c9740 ?FreeDependents@TFXInstance@@UAEXXZ
-// FUNCTION: SHH 0x107c9750 ?GetType@TFXStripInstance@@UBE?AW4TFXType@@XZ
-// FUNCTION: SHH 0x107c9770 ?GetEndFrameSegment@TFXStripInstance@@UBE_NAAUTFXStripSegment@@@Z
-// FUNCTION: SHH 0x107c9790 ?RequiresFixedTick@TFXStripInstance@@UBE_NXZ
-// FUNCTION: SHH 0x107c97a0 ?toString@TFXStripInstance@@UBE?AUTString@@XZ
-// FUNCTION: SHH 0x107c97e0 ?GetOptionsList@TFXStripInstance@@UAEXAAUTOptionsList@@@Z
-// FUNCTION: SHH 0x107c97f0 ?GetAge@TFXStripInstance@@UAEMXZ
-// FUNCTION: SHH 0x107c9800 ?GetNormalizedAge@TFXStripInstance@@UAEMXZ
-// FUNCTION: SHH 0x107c98c0 ?IsTypeOf@TFXStripInstance@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x107c9940 ?IsTypeOf@TFXInstance@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x107c9a70 ??Eiterator@?$TCircularArray@UTFXStripSegment@@@@QAE?AU01@XZ
-// FUNCTION: SHH 0x107c9af0 ?Pop@?$TCircularArray@UTFXStripSegment@@@@QAEXXZ
+// FUNCTION: SHH 0x107c9a30 ??_GTFXStripTracer@@UAEPAXI@Z // FUNCTION: SHH360 0x82705028
+// FUNCTION: SHH 0x107c9730 ?SetRenderOptions@TFXInstance@@UAEXI@Z // FUNCTION: SHH360 0x82704bb8
+// FUNCTION: SHH 0x107c9740 ?FreeDependents@TFXInstance@@UAEXXZ // FUNCTION: SHH360 0x82704bc0
+// FUNCTION: SHH 0x107c9750 ?GetType@TFXStripInstance@@UBE?AW4TFXType@@XZ // FUNCTION: SHH360 0x82704bd8
+// FUNCTION: SHH 0x107c9770 ?GetEndFrameSegment@TFXStripInstance@@UBE_NAAUTFXStripSegment@@@Z // FUNCTION: SHH360 0x82704be0
+// FUNCTION: SHH 0x107c9790 ?RequiresFixedTick@TFXStripInstance@@UBE_NXZ // FUNCTION: SHH360 0x82704be8
+// FUNCTION: SHH 0x107c97a0 ?toString@TFXStripInstance@@UBE?AUTString@@XZ // FUNCTION: SHH360 0x82704bf0
+// FUNCTION: SHH 0x107c97e0 ?GetOptionsList@TFXStripInstance@@UAEXAAUTOptionsList@@@Z // FUNCTION: SHH360 0x82704c28
+// FUNCTION: SHH 0x107c97f0 ?GetAge@TFXStripInstance@@UAEMXZ // FUNCTION: SHH360 0x82704c30
+// FUNCTION: SHH 0x107c9800 ?GetNormalizedAge@TFXStripInstance@@UAEMXZ // FUNCTION: SHH360 0x82704c40
+// FUNCTION: SHH 0x107c98c0 ?IsTypeOf@TFXStripInstance@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82704e10
+// FUNCTION: SHH 0x107c9940 ?IsTypeOf@TFXInstance@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82704d40
+// FUNCTION: SHH 0x107c9a70 ??Eiterator@?$TCircularArray@UTFXStripSegment@@@@QAE?AU01@XZ // FUNCTION: SHH360 0x82705098
+// FUNCTION: SHH 0x107c9af0 ?Pop@?$TCircularArray@UTFXStripSegment@@@@QAEXXZ // FUNCTION: SHH360 0x827050d8

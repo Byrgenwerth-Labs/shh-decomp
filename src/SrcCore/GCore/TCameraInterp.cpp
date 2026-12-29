@@ -46,7 +46,7 @@ const char* g_pInterpModes[] =
 
 
 
-float TInterpTime::Get(float elapsedTime) const // FUNCTION: SHH 0x10870f60
+float TInterpTime::Get(float elapsedTime) const // FUNCTION: SHH 0x10870f60 // STUB: SHH360 0x82788980
 {
 	if (elapsedTime < 0.0f) return 0.0f;
 	else if (elapsedTime >= m_duration) return 1.0f;
@@ -74,7 +74,7 @@ float TInterpTime::Get(float elapsedTime) const // FUNCTION: SHH 0x10870f60
 
 
 
-void TInterpTime::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10871070
+void TInterpTime::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10871070 // FUNCTION: SHH360 0x82788a90
 {
 	pScriptDef->Prop_AddDrp("Interpolation Mode", (unsigned int&)m_type, 0, g_pInterpModes, 5)->SetHelpText("The type of interpolation curve to use.");
 	pScriptDef->Prop_AddFlt("Interpolation Duration", m_duration, 0, 0.0f, 1.0e38f)->SetHelpText("Time (in seconds) to interpolate.");
@@ -83,7 +83,7 @@ void TInterpTime::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1087
 
 
 
-void TInterpTime::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x108710f0
+void TInterpTime::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x108710f0 // FUNCTION: SHH360 0x827897a0
 {
 	if (formatter.XML_IsReading())
 	{
@@ -129,7 +129,7 @@ void TInterpTime::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: S
 
 
 
-void TCameraPRF::Interp(const TCameraPRF& to, float t, TCameraPRF& out) const // FUNCTION: SHH 0x10871220
+void TCameraPRF::Interp(const TCameraPRF& to, float t, TCameraPRF& out) const // FUNCTION: SHH 0x10871220 // FUNCTION: SHH360 0x82788d88
 {
 	out.m_pos = m_pos + (to.m_pos - m_pos) * t;
 	out.m_rot = MQuatSlerp(m_rot, to.m_rot, t, true);
@@ -138,14 +138,14 @@ void TCameraPRF::Interp(const TCameraPRF& to, float t, TCameraPRF& out) const //
 
 
 
-void TCameraPRF::GetMat(TMatrix4& out) const // FUNCTION: SHH 0x10871300
+void TCameraPRF::GetMat(TMatrix4& out) const // FUNCTION: SHH 0x10871300 // FUNCTION: SHH360 0x82788b28
 {
 	m_rot.MakeMatrix(out);
 	out.rl = m_pos;
 }
 
 
-void TCameraPFF::Interp(const TCameraPFF& to, float t, TCameraPFF& out) const // FUNCTION: SHH 0x10871340
+void TCameraPFF::Interp(const TCameraPFF& to, float t, TCameraPFF& out) const // FUNCTION: SHH 0x10871340 // FUNCTION: SHH360 0x82788e50
 {
 	out.m_pos = m_pos + (to.m_pos - m_pos) * t;
 	out.m_foc = m_foc + (to.m_foc - m_foc) * t;
@@ -159,7 +159,7 @@ static inline TVector CrossCameraAxes(const TVector& lhs, const TVector& rhs)
 	return lhs % rhs;
 }
 
-void TCameraPFF::GetMat(TMatrix4& out) const // FUNCTION: SHH 0x10871430
+void TCameraPFF::GetMat(TMatrix4& out) const // FUNCTION: SHH 0x10871430 // FUNCTION: SHH360 0x82789310
 {
 
 	out.rz = m_foc - m_pos;
@@ -179,7 +179,7 @@ void TCameraPFF::GetMat(TMatrix4& out) const // FUNCTION: SHH 0x10871430
 
 
 
-void TCameraPFFR::Interp(const TCameraPFFR& to, float t, TCameraPFFR& out) const // FUNCTION: SHH 0x108715f0
+void TCameraPFFR::Interp(const TCameraPFFR& to, float t, TCameraPFFR& out) const // FUNCTION: SHH 0x108715f0 // FUNCTION: SHH360 0x82788f30
 {
 	TCameraPFF::Interp(to, t, out);
 	out.m_roll = m_roll + (to.m_roll - m_roll) * t;
@@ -187,7 +187,7 @@ void TCameraPFFR::Interp(const TCameraPFFR& to, float t, TCameraPFFR& out) const
 
 
 
-void TCameraPFFR::GetMat(TMatrix4& out) const // FUNCTION: SHH 0x10871650
+void TCameraPFFR::GetMat(TMatrix4& out) const // FUNCTION: SHH 0x10871650 // FUNCTION: SHH360 0x827894d8
 {
 	TCameraPFF::GetMat(out);
 
@@ -207,7 +207,7 @@ void TCameraPFFR::GetMat(TMatrix4& out) const // FUNCTION: SHH 0x10871650
 
 
 
-void TCameraMat::Interp(const TCameraMat& to, float t, TCameraMat& out) const // FUNCTION: SHH 0x10871950
+void TCameraMat::Interp(const TCameraMat& to, float t, TCameraMat& out) const // FUNCTION: SHH 0x10871950 // FUNCTION: SHH360 0x82788f68
 {
 	TQuat q1 = MQuatFromMatrix(m_mat);
 	TQuat q2 = MQuatFromMatrix(to.m_mat);
@@ -248,7 +248,7 @@ void TCameraMat::Interp(const TCameraMat& to, float t, TCameraMat& out) const //
 
 
 
-void TCameraInterpPRF::Init(TCameraPRF& start, TCameraPRF& end, TINTERPTYPE type, float duration) // FUNCTION: SHH 0x10871a80
+void TCameraInterpPRF::Init(TCameraPRF& start, TCameraPRF& end, TINTERPTYPE type, float duration) // FUNCTION: SHH 0x10871a80 // FUNCTION: SHH360 0x82788b78
 {
 	m_elapsed = 0.0f;
 	m_interp.Set(type, duration);
@@ -257,14 +257,14 @@ void TCameraInterpPRF::Init(TCameraPRF& start, TCameraPRF& end, TINTERPTYPE type
 }
 
 
-void TCameraInterpPRF::Get(TCameraPRF& out) const // FUNCTION: SHH 0x10871ae0
+void TCameraInterpPRF::Get(TCameraPRF& out) const // FUNCTION: SHH 0x10871ae0 // FUNCTION: SHH360 0x82789070
 {
 	float t = m_interp.Get(m_elapsed);
 	m_start.Interp(m_end, t, out);
 }
 
 
-void TCameraInterpPRF::GetMat(TMatrix4& out) const // FUNCTION: SHH 0x10871b30
+void TCameraInterpPRF::GetMat(TMatrix4& out) const // FUNCTION: SHH 0x10871b30 // FUNCTION: SHH360 0x827890c0
 {
 	TCameraPRF camera;
 	Get(camera);
@@ -276,7 +276,7 @@ void TCameraInterpPRF::GetMat(TMatrix4& out) const // FUNCTION: SHH 0x10871b30
 
 
 
-void TCameraInterpPFF::Init(TCameraPFF& start, TCameraPFF& end, TINTERPTYPE type, float duration) // FUNCTION: SHH 0x10871ba0
+void TCameraInterpPFF::Init(TCameraPFF& start, TCameraPFF& end, TINTERPTYPE type, float duration) // FUNCTION: SHH 0x10871ba0 // FUNCTION: SHH360 0x82788bd8
 {
 	m_elapsed = 0.0f;
 	m_interp.Set(type, duration);
@@ -285,14 +285,14 @@ void TCameraInterpPFF::Init(TCameraPFF& start, TCameraPFF& end, TINTERPTYPE type
 }
 
 
-void TCameraInterpPFF::Get(TCameraPFF& out) const // FUNCTION: SHH 0x10871c00
+void TCameraInterpPFF::Get(TCameraPFF& out) const // FUNCTION: SHH 0x10871c00 // FUNCTION: SHH360 0x82789188
 {
 	float t = m_interp.Get(m_elapsed);
 	m_start.Interp(m_end, t, out);
 }
 
 
-void TCameraInterpPFF::GetMat(TMatrix4& out) const // FUNCTION: SHH 0x10871c50
+void TCameraInterpPFF::GetMat(TMatrix4& out) const // FUNCTION: SHH 0x10871c50 // FUNCTION: SHH360 0x82789618
 {
 	TCameraPFF camera;
 	Get(camera);
@@ -304,7 +304,7 @@ void TCameraInterpPFF::GetMat(TMatrix4& out) const // FUNCTION: SHH 0x10871c50
 
 
 
-void TCameraInterpPFFR::Init(TCameraPFFR& start, TCameraPFFR& end, TINTERPTYPE type, float duration) // FUNCTION: SHH 0x10871d50
+void TCameraInterpPFFR::Init(TCameraPFFR& start, TCameraPFFR& end, TINTERPTYPE type, float duration) // FUNCTION: SHH 0x10871d50 // FUNCTION: SHH360 0x82788c38
 {
 	m_elapsed = 0.0f;
 	m_interp.Set(type, duration);
@@ -313,14 +313,14 @@ void TCameraInterpPFFR::Init(TCameraPFFR& start, TCameraPFFR& end, TINTERPTYPE t
 }
 
 
-void TCameraInterpPFFR::Get(TCameraPFFR& out) const // FUNCTION: SHH 0x10871db0
+void TCameraInterpPFFR::Get(TCameraPFFR& out) const // FUNCTION: SHH 0x10871db0 // FUNCTION: SHH360 0x827891d8
 {
 	float t = m_interp.Get(m_elapsed);
 	m_start.Interp(m_end, t, out);
 }
 
 
-void TCameraInterpPFFR::GetMat(TMatrix4& out) const // FUNCTION: SHH 0x10871e00
+void TCameraInterpPFFR::GetMat(TMatrix4& out) const // FUNCTION: SHH 0x10871e00 // FUNCTION: SHH360 0x827896d0
 {
 	TCameraPFFR camera;
 	Get(camera);
@@ -332,7 +332,7 @@ void TCameraInterpPFFR::GetMat(TMatrix4& out) const // FUNCTION: SHH 0x10871e00
 
 
 
-void TCameraInterpMat::Init(TCameraMat& start, TCameraMat& end, TINTERPTYPE type, float duration) // FUNCTION: SHH 0x10871f10
+void TCameraInterpMat::Init(TCameraMat& start, TCameraMat& end, TINTERPTYPE type, float duration) // FUNCTION: SHH 0x10871f10 // FUNCTION: SHH360 0x82788c98
 {
 	m_elapsed = 0.0f;
 	m_interp.Set(type, duration);
@@ -341,20 +341,20 @@ void TCameraInterpMat::Init(TCameraMat& start, TCameraMat& end, TINTERPTYPE type
 }
 
 
-void TCameraInterpMat::Get(TCameraMat& out) const // FUNCTION: SHH 0x10871f70
+void TCameraInterpMat::Get(TCameraMat& out) const // FUNCTION: SHH 0x10871f70 // FUNCTION: SHH360 0x82789240
 {
 	float t = m_interp.Get(m_elapsed);
 	m_start.Interp(m_end, t, out);
 }
 
 
-void TCameraInterpMat::GetMat(TMatrix4& out) const // FUNCTION: SHH 0x10871fc0
+void TCameraInterpMat::GetMat(TMatrix4& out) const // FUNCTION: SHH 0x10871fc0 // FUNCTION: SHH360 0x82789290
 {
 	TCameraMat camera;
 	Get(camera);
 	camera.GetMat(out);
 }
-// FUNCTION: SHH 0x10872750 ??1TCameraPRF@@QAE@XZ
+// FUNCTION: SHH 0x10872750 ??1TCameraPRF@@QAE@XZ // FUNCTION: SHH360 0x82788938
 // FUNCTION: SHH 0x10872760 ??1TCameraPFF@@QAE@XZ
 // FUNCTION: SHH 0x10872770 ??1TCameraPFFR@@QAE@XZ
-// FUNCTION: SHH 0x10872780 ??1TCameraMat@@QAE@XZ
+// FUNCTION: SHH 0x10872780 ??1TCameraMat@@QAE@XZ // FUNCTION: SHH360 0x82788950

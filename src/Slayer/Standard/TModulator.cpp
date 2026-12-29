@@ -13,11 +13,11 @@
 
 
 
-TModulator::TModulator() // FUNCTION: SHH 0x100f6990
+TModulator::TModulator() // FUNCTION: SHH 0x100f6990 // FUNCTION: SHH360 0x82c3c610
 {
 }
 
-TModulator::~TModulator() // FUNCTION: SHH 0x100f6a50
+TModulator::~TModulator() // FUNCTION: SHH 0x100f6a50 // FUNCTION: SHH360 0x82c3c668
 {
 }
 
@@ -26,7 +26,7 @@ TModulator::~TModulator() // FUNCTION: SHH 0x100f6a50
 
 
 
-TArchive& operator<<(TArchive& aArchive, TModulator*& pMod) // FUNCTION: SHH 0x100f6a60
+TArchive& operator<<(TArchive& aArchive, TModulator*& pMod) // FUNCTION: SHH 0x100f6a60 // FUNCTION: SHH360 0x82c3c678
 {
 	int nType;
 	if (aArchive.IsReading())
@@ -86,4 +86,4 @@ TArchive& operator<<(TArchive& aArchive, TModulator*& pMod) // FUNCTION: SHH 0x1
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x100f6d60 ??_ETModulator@@UAEPAXI@Z
+// FUNCTION: SHH 0x100f6d60 ??_ETModulator@@UAEPAXI@Z // FUNCTION: SHH360 0x82c3c8c8

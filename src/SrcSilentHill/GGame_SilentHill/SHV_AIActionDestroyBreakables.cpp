@@ -25,12 +25,12 @@
 
 
 
-TAIActionDestroyBreakables::TAIActionDestroyBreakables() // FUNCTION: SHH 0x10e009a0
+TAIActionDestroyBreakables::TAIActionDestroyBreakables() // FUNCTION: SHH 0x10e009a0 // FUNCTION: SHH360 0x82b0e908
 {
 
 }
 
-TAIActionDestroyBreakables::~TAIActionDestroyBreakables() // FUNCTION: SHH 0x10e009c0
+TAIActionDestroyBreakables::~TAIActionDestroyBreakables() // FUNCTION: SHH 0x10e009c0 // FUNCTION: SHH360 0x82b0e948
 {
 
 }
@@ -44,7 +44,7 @@ TAIActionDestroyBreakables::~TAIActionDestroyBreakables() // FUNCTION: SHH 0x10e
 
 
 
-void TAIActionDestroyBreakables::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10e009e0
+void TAIActionDestroyBreakables::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10e009e0 // FUNCTION: SHH360 0x82b0e958
 {
 	Parent::InitAction(pActionRecord);
 	m_worldStatePreconditions.SetWSProp(WSK_AtObjectPos, 0, WST_Variable, static_cast<EAIWorldStatePropKey>(WSK_BreakableDestroyed));
@@ -73,7 +73,7 @@ void TAIActionDestroyBreakables::InitAction(TAIDB_ActionRecord* pActionRecord) /
 
 
 
-void TAIActionDestroyBreakables::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10e00a20
+void TAIActionDestroyBreakables::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10e00a20 // FUNCTION: SHH360 0x82b0e9b8
 {
 	Parent::ActivateAction(pAI, worldState);
 	pAI->LayerState(STATE_Sequence);
@@ -94,7 +94,7 @@ void TAIActionDestroyBreakables::ActivateAction(TAI* pAI, TAIWorldState& worldSt
 
 
 
-bool TAIActionDestroyBreakables::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10e00a50
+bool TAIActionDestroyBreakables::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10e00a50 // FUNCTION: SHH360 0x82b0e9f0
 {
 	if (!Parent::ValidateContextPreconditions(pAI, worldStateGoal, bIsPlanning))
 		return false;
@@ -116,7 +116,7 @@ bool TAIActionDestroyBreakables::ValidateContextPreconditions(TAI* pAI, TAIWorld
 
 
 
-bool TAIActionDestroyBreakables::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10e00a80
+bool TAIActionDestroyBreakables::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10e00a80 // FUNCTION: SHH360 0x82b0ea20
 {
 	if (!Parent::ValidateAction(pAI))
 		return false;
@@ -142,7 +142,7 @@ bool TAIActionDestroyBreakables::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10e
 
 
 
-bool TAIActionDestroyBreakables::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10e00ac0
+bool TAIActionDestroyBreakables::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10e00ac0 // FUNCTION: SHH360 0x82b0ea88
 {
 	if (StateComplete(pAI, STATE_Sequence))
 		return true;
@@ -156,4 +156,4 @@ bool TAIActionDestroyBreakables::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10e00b40 ??_GTAIActionDestroyBreakables@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e00b40 ??_GTAIActionDestroyBreakables@@UAEPAXI@Z // FUNCTION: SHH360 0x82b0eac0

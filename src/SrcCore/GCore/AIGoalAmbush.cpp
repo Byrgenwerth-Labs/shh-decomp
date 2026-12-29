@@ -33,12 +33,12 @@
 
 
 
-TAIGoalAmbush::TAIGoalAmbush() : m_pAmbushFact(0), m_eAmbushStatus(AMBUSHSTATUS_INVALID), m_eAmbushStatusActive(AMBUSHSTATUS_INVALID) // FUNCTION: SHH 0x10684af0
+TAIGoalAmbush::TAIGoalAmbush() : m_pAmbushFact(0), m_eAmbushStatus(AMBUSHSTATUS_INVALID), m_eAmbushStatusActive(AMBUSHSTATUS_INVALID) // FUNCTION: SHH 0x10684af0 // FUNCTION: SHH360 0x82631760
 {
 
 }
 
-TAIGoalAmbush::~TAIGoalAmbush() // FUNCTION: SHH 0x10684b30
+TAIGoalAmbush::~TAIGoalAmbush() // FUNCTION: SHH 0x10684b30 // FUNCTION: SHH360 0x826317b0
 {
 
 }
@@ -51,7 +51,7 @@ TAIGoalAmbush::~TAIGoalAmbush() // FUNCTION: SHH 0x10684b30
 
 
 
-void TAIGoalAmbush::CalculateGoalRelevance() // FUNCTION: SHH 0x10684b50
+void TAIGoalAmbush::CalculateGoalRelevance() // FUNCTION: SHH 0x10684b50 // FUNCTION: SHH360 0x826317c0
 {
 
 
@@ -89,7 +89,7 @@ void TAIGoalAmbush::CalculateGoalRelevance() // FUNCTION: SHH 0x10684b50
 
 
 
-bool TAIGoalAmbush::ReplanRequired() // FUNCTION: SHH 0x10684cd0
+bool TAIGoalAmbush::ReplanRequired() // FUNCTION: SHH 0x10684cd0 // FUNCTION: SHH360 0x82631898
 {
 	if (m_eAmbushStatus != m_eAmbushStatusActive)
 		return true;
@@ -109,14 +109,14 @@ bool TAIGoalAmbush::ReplanRequired() // FUNCTION: SHH 0x10684cd0
 
 
 
-void TAIGoalAmbush::ActivateGoal() // FUNCTION: SHH 0x10684cf0
+void TAIGoalAmbush::ActivateGoal() // FUNCTION: SHH 0x10684cf0 // FUNCTION: SHH360 0x826318b8
 {
 	Parent::ActivateGoal();
 	m_eAmbushStatusActive = m_eAmbushStatus;
 
 }
 
-void TAIGoalAmbush::DeactivateGoal() // FUNCTION: SHH 0x10684d10
+void TAIGoalAmbush::DeactivateGoal() // FUNCTION: SHH 0x10684d10 // FUNCTION: SHH360 0x826318f0
 {
 	Parent::DeactivateGoal();
 	m_pAmbushFact = 0;
@@ -131,7 +131,7 @@ void TAIGoalAmbush::DeactivateGoal() // FUNCTION: SHH 0x10684d10
 
 
 
-void TAIGoalAmbush::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x10684d30
+void TAIGoalAmbush::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x10684d30 // FUNCTION: SHH360 0x82631928
 {
 	switch (m_eAmbushStatus)
 	{
@@ -160,7 +160,7 @@ void TAIGoalAmbush::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SH
 
 
 
-bool TAIGoalAmbush::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x10684da0
+bool TAIGoalAmbush::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x10684da0 // FUNCTION: SHH360 0x82631990
 {
 	if (m_pAI->GetBrain()->Get_TargetVisibleFromWeapon())
 	{
@@ -171,7 +171,7 @@ bool TAIGoalAmbush::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x
 
 }
 
-void TAIGoalAmbush::UpdateTaskStatus() // FUNCTION: SHH 0x10684de0
+void TAIGoalAmbush::UpdateTaskStatus() // FUNCTION: SHH 0x10684de0 // FUNCTION: SHH360 0x82631aa0
 {
 
 
@@ -181,13 +181,13 @@ void TAIGoalAmbush::UpdateTaskStatus() // FUNCTION: SHH 0x10684de0
 	}
 }
 
-void TAIGoalAmbush::HandleBuildPlanFailure() // FUNCTION: SHH 0x10684e20
+void TAIGoalAmbush::HandleBuildPlanFailure() // FUNCTION: SHH 0x10684e20 // FUNCTION: SHH360 0x82631af8
 {
 	m_fGoalRelevance = 0.0f;
 	ClearTasks(true);
 }
 
-void TAIGoalAmbush::ClearTasks(bool bForceClear) // FUNCTION: SHH 0x10684e50
+void TAIGoalAmbush::ClearTasks(bool bForceClear) // FUNCTION: SHH 0x10684e50 // FUNCTION: SHH360 0x826319b0
 {
 
 
@@ -202,4 +202,4 @@ void TAIGoalAmbush::ClearTasks(bool bForceClear) // FUNCTION: SHH 0x10684e50
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10685020 ??_ETAIGoalAmbush@@UAEPAXI@Z
+// FUNCTION: SHH 0x10685020 ??_ETAIGoalAmbush@@UAEPAXI@Z // FUNCTION: SHH360 0x82631a40

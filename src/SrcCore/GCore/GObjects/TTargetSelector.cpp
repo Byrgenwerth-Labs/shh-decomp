@@ -5,14 +5,14 @@
 #include "StdDynArray.hpp"
 #include "StdMem_Helper.h"
 
-TTargetSelector::TTargetSelector() : m_lastValidCondition(0), m_targetID(-1) // FUNCTION: SHH 0x106f20e0
+TTargetSelector::TTargetSelector() : m_lastValidCondition(0), m_targetID(-1) // FUNCTION: SHH 0x106f20e0 // FUNCTION: SHH360 0x82678d68
 {
 	m_dConditions.Clear();
 }
 
 
 
-void TTargetSelector::Reset() // FUNCTION: SHH 0x106f2150
+void TTargetSelector::Reset() // FUNCTION: SHH 0x106f2150 // FUNCTION: SHH360 0x82678748
 {
 	TTargetConditionBase** Condition = m_dConditions.Begin();
 
@@ -26,7 +26,7 @@ void TTargetSelector::Reset() // FUNCTION: SHH 0x106f2150
 
 
 
-void TTargetSelector::AddCondition(TTargetConditionBase* pCondition) // FUNCTION: SHH 0x106f21b0
+void TTargetSelector::AddCondition(TTargetConditionBase* pCondition) // FUNCTION: SHH 0x106f21b0 // FUNCTION: SHH360 0x826790d8
 {
 	if (m_dConditions.Contains(pCondition))
 		return;
@@ -36,7 +36,7 @@ void TTargetSelector::AddCondition(TTargetConditionBase* pCondition) // FUNCTION
 
 
 
-void TTargetSelector::InsertBeforeLastCondition(TTargetConditionBase* pCondition) // FUNCTION: SHH 0x106f21e0
+void TTargetSelector::InsertBeforeLastCondition(TTargetConditionBase* pCondition) // FUNCTION: SHH 0x106f21e0 // FUNCTION: SHH360 0x82679148
 {
 	if (m_dConditions.Contains(pCondition))
 		return;
@@ -53,7 +53,7 @@ void TTargetSelector::InsertBeforeLastCondition(TTargetConditionBase* pCondition
 
 
 
-void TTargetSelector::RunConditions(ICharacter* pChar, float elapsed) // FUNCTION: SHH 0x106f2260
+void TTargetSelector::RunConditions(ICharacter* pChar, float elapsed) // FUNCTION: SHH 0x106f2260 // FUNCTION: SHH360 0x82678a68
 {
 	bool bSuccess = false;
 
@@ -85,13 +85,13 @@ void TTargetSelector::RunConditions(ICharacter* pChar, float elapsed) // FUNCTIO
 }
 
 
-IObject* TTargetSelector::GetTarget() // FUNCTION: SHH 0x106f2360
+IObject* TTargetSelector::GetTarget() // FUNCTION: SHH 0x106f2360 // FUNCTION: SHH360 0x826785c0
 {
 	return TGO::GetObject(m_targetID, false);
 }
 
 
-void TTargetSelector::RenderDebug(int nDebugLine) // FUNCTION: SHH 0x106f2380
+void TTargetSelector::RenderDebug(int nDebugLine) // FUNCTION: SHH 0x106f2380 // FUNCTION: SHH360 0x826785d0
 {
 	if (m_lastValidCondition)
 		m_lastValidCondition->RenderDebug(nDebugLine);
@@ -106,7 +106,7 @@ void TTargetSelector::RenderDebug(int nDebugLine) // FUNCTION: SHH 0x106f2380
 }
 
 
-void TTargetSelector::InformAllConditionsOfChange(TTargetConditionBase* pCondition) // FUNCTION: SHH 0x106f23b0
+void TTargetSelector::InformAllConditionsOfChange(TTargetConditionBase* pCondition) // FUNCTION: SHH 0x106f23b0 // FUNCTION: SHH360 0x826787c8
 {
 	TTargetConditionBase** Condition = m_dConditions.Begin();
 
@@ -117,7 +117,7 @@ void TTargetSelector::InformAllConditionsOfChange(TTargetConditionBase* pConditi
 	}
 }
 
-TTargetConditionBase* TTargetSelector::GetConditionOfType(TTypeInfoPrim aTypeInfo) // FUNCTION: SHH 0x106f2410
+TTargetConditionBase* TTargetSelector::GetConditionOfType(TTypeInfoPrim aTypeInfo) // FUNCTION: SHH 0x106f2410 // FUNCTION: SHH360 0x82678830
 {
 	TTargetConditionBase** Condition = m_dConditions.Begin();
 
@@ -132,7 +132,7 @@ TTargetConditionBase* TTargetSelector::GetConditionOfType(TTypeInfoPrim aTypeInf
 	return 0;
 }
 
-TTargetConditionBase* TTargetSelector::GetConditionWithName(const char* name) // FUNCTION: SHH 0x106f2480
+TTargetConditionBase* TTargetSelector::GetConditionWithName(const char* name) // FUNCTION: SHH 0x106f2480 // FUNCTION: SHH360 0x826788c8
 {
 	TTargetConditionBase** Condition = m_dConditions.Begin();
 
@@ -152,16 +152,16 @@ TTargetConditionBase* TTargetSelector::GetConditionWithName(const char* name) //
 
 
 
-// FUNCTION: SHH 0x106f25f0 ??0?$TArray@PAUTTargetConditionBase@@@@QAE@XZ
-// FUNCTION: SHH 0x106f2670 ?Clear@?$TArray@PAUTTargetConditionBase@@@@QAEXXZ
-// FUNCTION: SHH 0x106f26f0 ?Add@?$TArray@PAUTTargetConditionBase@@@@QAEHABQAUTTargetConditionBase@@@Z
-// FUNCTION: SHH 0x106f2850 ?Insert@?$TArray@PAUTTargetConditionBase@@@@QAEPAPAUTTargetConditionBase@@PAPAU2@ABQAU2@@Z
-// FUNCTION: SHH 0x106f2b10 ?Contains@?$TArray@PAUTTargetConditionBase@@@@QBE_NABQAUTTargetConditionBase@@@Z
-// FUNCTION: SHH 0x106f2b70 ?Expand@?$TArray@PAUTTargetConditionBase@@@@AAEXH@Z
-// FUNCTION: SHH 0x106f2c10 ?MoveToNewBuffer@?$TArray@PAUTTargetConditionBase@@@@AAEXXZ
-// FUNCTION: SHH 0x106f2cc0 ?SetAllocLength@?$TArray@PAUTTargetConditionBase@@@@QAEXH@Z
-// FUNCTION: SHH 0x106f2e70 ?Allocate@?$TArray@PAUTTargetConditionBase@@@@CAPAPAUTTargetConditionBase@@H@Z
-// FUNCTION: SHH 0x106f2ec0 ?Erase@?$TArray@PAUTTargetConditionBase@@@@QAEXPAPAUTTargetConditionBase@@0@Z
+// FUNCTION: SHH 0x106f25f0 ??0?$TArray@PAUTTargetConditionBase@@@@QAE@XZ // FUNCTION: SHH360 0x826785f8
+// FUNCTION: SHH 0x106f2670 ?Clear@?$TArray@PAUTTargetConditionBase@@@@QAEXXZ // FUNCTION: SHH360 0x82678b78
+// FUNCTION: SHH 0x106f26f0 ?Add@?$TArray@PAUTTargetConditionBase@@@@QAEHABQAUTTargetConditionBase@@@Z // FUNCTION: SHH360 0x82678e98
+// FUNCTION: SHH 0x106f2850 ?Insert@?$TArray@PAUTTargetConditionBase@@@@QAEPAPAUTTargetConditionBase@@PAPAU2@ABQAU2@@Z // FUNCTION: SHH360 0x82678f78
+// FUNCTION: SHH 0x106f2b10 ?Contains@?$TArray@PAUTTargetConditionBase@@@@QBE_NABQAUTTargetConditionBase@@@Z // FUNCTION: SHH360 0x82678650
+// FUNCTION: SHH 0x106f2b70 ?Expand@?$TArray@PAUTTargetConditionBase@@@@AAEXH@Z // STUB: SHH360 0x82678df0
+// FUNCTION: SHH 0x106f2c10 ?MoveToNewBuffer@?$TArray@PAUTTargetConditionBase@@@@AAEXXZ // FUNCTION: SHH360 0x82678bc0
+// FUNCTION: SHH 0x106f2cc0 ?SetAllocLength@?$TArray@PAUTTargetConditionBase@@@@QAEXH@Z // FUNCTION: SHH360 0x82678c50
+// FUNCTION: SHH 0x106f2e70 ?Allocate@?$TArray@PAUTTargetConditionBase@@@@CAPAPAUTTargetConditionBase@@H@Z // FUNCTION: SHH360 0x826786b0
+// FUNCTION: SHH 0x106f2ec0 ?Erase@?$TArray@PAUTTargetConditionBase@@@@QAEXPAPAUTTargetConditionBase@@0@Z // FUNCTION: SHH360 0x826789a0
 
 template TArray<TTargetConditionBase*>::TArray();
 template void TArray<TTargetConditionBase*>::Clear();

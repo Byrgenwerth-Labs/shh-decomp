@@ -42,16 +42,16 @@
 
 
 
-TAIStateSequence::TAIStateSequence() // FUNCTION: SHH 0x106d6ed0
+TAIStateSequence::TAIStateSequence() // FUNCTION: SHH 0x106d6ed0 // FUNCTION: SHH360 0x82666f98
 	: m_iCurrentTask(-1), m_bModeLegacy(false)
 {
 	// The retail constructor enables legacy mode after member initialization.
 	m_bModeLegacy = true;
 }
-TAIStateSequence::~TAIStateSequence() // FUNCTION: SHH 0x106d6f40
+TAIStateSequence::~TAIStateSequence() // FUNCTION: SHH 0x106d6f40 // FUNCTION: SHH360 0x82667020
 {
 }
-// FUNCTION: SHH 0x106d79e0 ??_GTAIStateSequence@@UAEPAXI@Z
+// FUNCTION: SHH 0x106d79e0 ??_GTAIStateSequence@@UAEPAXI@Z // FUNCTION: SHH360 0x82667448
 
 
 
@@ -60,7 +60,7 @@ TAIStateSequence::~TAIStateSequence() // FUNCTION: SHH 0x106d6f40
 
 
 
-bool TAIStateSequence::Initialize(TAI* pAI) // FUNCTION: SHH 0x106d6fc0
+bool TAIStateSequence::Initialize(TAI* pAI) // FUNCTION: SHH 0x106d6fc0 // FUNCTION: SHH360 0x82666878
 {
 	if (!Parent::Initialize(pAI))
 	{
@@ -81,7 +81,7 @@ bool TAIStateSequence::Initialize(TAI* pAI) // FUNCTION: SHH 0x106d6fc0
 
 
 
-void TAIStateSequence::Uninitialize() // FUNCTION: SHH 0x106d6ff0
+void TAIStateSequence::Uninitialize() // FUNCTION: SHH 0x106d6ff0 // FUNCTION: SHH360 0x826668a8
 {
 	m_pAI->GetBrain()->Set_SequenceStatus(SEQSTATUS_Unset);
 
@@ -118,7 +118,7 @@ void TAIStateSequence::Uninitialize() // FUNCTION: SHH 0x106d6ff0
 
 
 
-void TAIStateSequence::Update() // FUNCTION: SHH 0x106d7020
+void TAIStateSequence::Update() // FUNCTION: SHH 0x106d7020 // STUB: SHH360 0x82667080
 {
 
 	TStateSequenceTask currentTask;
@@ -297,14 +297,14 @@ void TAIStateSequence::Update() // FUNCTION: SHH 0x106d7020
 
 
 
-TAIStateBase* TAIStateSequence::Clone() // FUNCTION: SHH 0x106d71f0
+TAIStateBase* TAIStateSequence::Clone() // FUNCTION: SHH 0x106d71f0 // FUNCTION: SHH360 0x826671d8
 {
 	TAIStateSequence* pState = new TAIStateSequence;
 
 
 	return pState;
 }
-void TAIStateSequence::InsureSequenceRunning(short seqIndex, float fTweenTime, unsigned int nSkip) // FUNCTION: SHH 0x106d7270
+void TAIStateSequence::InsureSequenceRunning(short seqIndex, float fTweenTime, unsigned int nSkip) // FUNCTION: SHH 0x106d7270 // FUNCTION: SHH360 0x82666be8
 {
 	const scripting::TSequenceMapping& seqMap = m_pAI->m_pCharacter->m_script->GetMySequence(seqIndex);
 
@@ -335,7 +335,7 @@ void TAIStateSequence::InsureSequenceRunning(short seqIndex, float fTweenTime, u
 
 
 
-bool TAIStateSequence::StartSequenceTask(unsigned int iTask) // FUNCTION: SHH 0x106d73f0
+bool TAIStateSequence::StartSequenceTask(unsigned int iTask) // FUNCTION: SHH 0x106d73f0 // FUNCTION: SHH360 0x82666cd8
 {
 	if (iTask >= (unsigned int)m_dTasks.Length())
 		return false;
@@ -376,7 +376,7 @@ bool TAIStateSequence::StartSequenceTask(unsigned int iTask) // FUNCTION: SHH 0x
 
 
 
-void TAIStateSequence::AddSequenceTask(const char* sequenceName, float fTweenTime, unsigned int nSkip, bool bDetectComplete) // FUNCTION: SHH 0x106d7570
+void TAIStateSequence::AddSequenceTask(const char* sequenceName, float fTweenTime, unsigned int nSkip, bool bDetectComplete) // FUNCTION: SHH 0x106d7570 // FUNCTION: SHH360 0x826676e8
 {
 
 
@@ -393,7 +393,7 @@ void TAIStateSequence::AddSequenceTask(const char* sequenceName, float fTweenTim
 }
 
 
-void TAIStateSequence::AddSequenceTask(short seqIndex, float fTweenTime, unsigned int nSkip, bool bDetectComplete) // FUNCTION: SHH 0x106d76a0
+void TAIStateSequence::AddSequenceTask(short seqIndex, float fTweenTime, unsigned int nSkip, bool bDetectComplete) // FUNCTION: SHH 0x106d76a0 // FUNCTION: SHH360 0x82667680
 {
 	TStateSequenceTask newTask;
 
@@ -419,33 +419,33 @@ void TAIStateSequence::AddSequenceTask(short seqIndex, float fTweenTime, unsigne
 
 
 
-bool TAIStateSequence::IsCommitted() // FUNCTION: SHH 0x106d7710
+bool TAIStateSequence::IsCommitted() // FUNCTION: SHH 0x106d7710 // STUB: SHH360 0x82666a60
 {
 	return m_pAI->m_pCharacter->m_script->m_scriptData->pState->IsCurCategory(_sqcat_fullycommitted);
 }
 
 // FUNCTION: SHH 0x106d7970 ??1TAIStateBase@@UAE@XZ
 
-// FUNCTION: SHH 0x106d7a20 ??0?$TArray@UTStateSequenceTask@TAIStateSequence@@@@QAE@XZ
+// FUNCTION: SHH 0x106d7a20 ??0?$TArray@UTStateSequenceTask@TAIStateSequence@@@@QAE@XZ // FUNCTION: SHH360 0x826668c0
 template TArray<TAIStateSequence::TStateSequenceTask>::TArray();
-// FUNCTION: SHH 0x106d7aa0 ??1?$TArray@UTStateSequenceTask@TAIStateSequence@@@@UAE@XZ
+// FUNCTION: SHH 0x106d7aa0 ??1?$TArray@UTStateSequenceTask@TAIStateSequence@@@@UAE@XZ // FUNCTION: SHH360 0x82666dc8
 template TArray<TAIStateSequence::TStateSequenceTask>::~TArray();
-// FUNCTION: SHH 0x106d7bb0 ?OnHeapSwitch@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@UAEXXZ
+// FUNCTION: SHH 0x106d7bb0 ?OnHeapSwitch@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@UAEXXZ // FUNCTION: SHH360 0x82666918
 template void TArray<TAIStateSequence::TStateSequenceTask>::OnHeapSwitch();
-// FUNCTION: SHH 0x106d7bf0 ?OnHeapReset@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@UAEXXZ
+// FUNCTION: SHH 0x106d7bf0 ?OnHeapReset@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@UAEXXZ // FUNCTION: SHH360 0x82666e40
 template void TArray<TAIStateSequence::TStateSequenceTask>::OnHeapReset();
-// FUNCTION: SHH 0x106d7cd0 ?Add@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@QAEHABUTStateSequenceTask@TAIStateSequence@@@Z
+// FUNCTION: SHH 0x106d7cd0 ?Add@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@QAEHABUTStateSequenceTask@TAIStateSequence@@@Z // FUNCTION: SHH360 0x82667570
 template int TArray<TAIStateSequence::TStateSequenceTask>::Add(TAIStateSequence::TStateSequenceTask const&);
-// FUNCTION: SHH 0x106d7e90 ?At@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@QAEAAUTStateSequenceTask@TAIStateSequence@@H@Z
+// FUNCTION: SHH 0x106d7e90 ?At@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@QAEAAUTStateSequenceTask@TAIStateSequence@@H@Z // FUNCTION: SHH360 0x82666970
 template TAIStateSequence::TStateSequenceTask& TArray<TAIStateSequence::TStateSequenceTask>::At(int);
-// FUNCTION: SHH 0x106d7f80 ?Expand@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@AAEXH@Z
+// FUNCTION: SHH 0x106d7f80 ?Expand@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@AAEXH@Z // STUB: SHH360 0x826674c8
 template void TArray<TAIStateSequence::TStateSequenceTask>::Expand(int);
-// FUNCTION: SHH 0x106d8020 ?MoveToNewBuffer@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@AAEXXZ
+// FUNCTION: SHH 0x106d8020 ?MoveToNewBuffer@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@AAEXXZ // FUNCTION: SHH360 0x82667230
 template void TArray<TAIStateSequence::TStateSequenceTask>::MoveToNewBuffer();
-// FUNCTION: SHH 0x106d8110 ?SetAllocLength@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@QAEXH@Z
+// FUNCTION: SHH 0x106d8110 ?SetAllocLength@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@QAEXH@Z // FUNCTION: SHH360 0x826672e0
 template void TArray<TAIStateSequence::TStateSequenceTask>::SetAllocLength(int);
-// FUNCTION: SHH 0x106d8360 ?Allocate@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@CAPAUTStateSequenceTask@TAIStateSequence@@H@Z
+// FUNCTION: SHH 0x106d8360 ?Allocate@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@CAPAUTStateSequenceTask@TAIStateSequence@@H@Z // FUNCTION: SHH360 0x826669f8
 template TAIStateSequence::TStateSequenceTask* TArray<TAIStateSequence::TStateSequenceTask>::Allocate(int);
-// FUNCTION: SHH 0x106d83b0 ?Erase@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@QAEXPAUTStateSequenceTask@TAIStateSequence@@0@Z
+// FUNCTION: SHH 0x106d83b0 ?Erase@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@QAEXPAUTStateSequenceTask@TAIStateSequence@@0@Z // FUNCTION: SHH360 0x82666a90
 template void TArray<TAIStateSequence::TStateSequenceTask>::Erase(TAIStateSequence::TStateSequenceTask*, TAIStateSequence::TStateSequenceTask*);
-// FUNCTION: SHH 0x106d7e50 ??_G?$TArray@UTStateSequenceTask@TAIStateSequence@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x106d7e50 ??_G?$TArray@UTStateSequenceTask@TAIStateSequence@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82666ea8

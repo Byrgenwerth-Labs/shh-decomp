@@ -12,7 +12,7 @@ struct IInstance;
 
 struct INavMeshSwitch : public IAIHintRegion /* +0x0 */
 {
-	INSTANCE_DECLARE(INavMeshSwitch, IAIHintRegion, true) // FUNCTION: SHH 0x106c66e0 // FUNCTION: SHH 0x106c6710 // FUNCTION: SHH 0x106c67b0 // FUNCTION: SHH 0x106c67e0 // FUNCTION: SHH 0x106c6800
+	INSTANCE_DECLARE(INavMeshSwitch, IAIHintRegion, true) // FUNCTION: SHH 0x106c66e0 // FUNCTION: SHH 0x106c6710 // FUNCTION: SHH 0x106c67b0 // FUNCTION: SHH 0x106c67e0 // FUNCTION: SHH 0x106c6800 // FUNCTION: SHH360 0x8265b6a8 // FUNCTION: SHH360 0x8265b6e0 // FUNCTION: SHH360 0x8265b770 // FUNCTION: SHH360 0x8265b690 // FUNCTION: SHH360 0x8265b6a0
 
 	INavMeshSwitch(); // inavmeshswitch.cpp:44
 	virtual void Trigger(); // override, inavmeshswitch.cpp:57

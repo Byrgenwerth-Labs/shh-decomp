@@ -33,18 +33,18 @@ struct TPackFile
 	static void Resource_Unload(void* pData);
 };
 
-inline TPackFile::TPackHeader* TPackFile::GetHeader() // FUNCTION: SHH 0x10c9ec50
+inline TPackFile::TPackHeader* TPackFile::GetHeader() // FUNCTION: SHH 0x10c9ec50 // FUNCTION: SHH360 0x82267958
 {
 	return reinterpret_cast<TPackHeader*>(this);
 }
 
-inline void* TPackFile::GetData(unsigned int index) // FUNCTION: SHH 0x10c9ec60
+inline void* TPackFile::GetData(unsigned int index) // FUNCTION: SHH 0x10c9ec60 // FUNCTION: SHH360 0x827d7530
 {
 	// File offsets are relative to the beginning of this serialized pack.
 	return reinterpret_cast<unsigned char*>(GetHeader()) + GetFileHeader(index)->m_offset;
 }
 
-inline const char* TPackFile::GetName(unsigned int index) // FUNCTION: SHH 0x10c9ec80
+inline const char* TPackFile::GetName(unsigned int index) // FUNCTION: SHH 0x10c9ec80 // FUNCTION: SHH360 0x82267a00
 {
 	return reinterpret_cast<const char*>(this) + GetFileHeader(index)->m_nameIndex;
 }
@@ -75,7 +75,7 @@ inline const char* TPackFile::GetName(unsigned int index) // FUNCTION: SHH 0x10c
 
 
 
-inline TPackFile::TFileHeader* TPackFile::GetFileHeader(unsigned int index) // FUNCTION: SHH 0x101336a0
+inline TPackFile::TFileHeader* TPackFile::GetFileHeader(unsigned int index) // FUNCTION: SHH 0x101336a0 // STUB: SHH360 0x82267960
 {
 	ASSERTMSG(index >= 0 && index < GetHeader()->m_count, TString("Pack file index out of bounds."));
 	return reinterpret_cast<TFileHeader*>(GetHeader() + 1) + index;

@@ -11,13 +11,13 @@ const unsigned int MANAGERFLAG_UNK200000 = 0x200000;
 
 
 
-INSTANCE_IMPLEMENT(IDialogCondition, IEntity) // FUNCTION: SHH 0x104d7f60 // FUNCTION: SHH 0x104d7f70 // FUNCTION: SHH 0x104d7f80 // FUNCTION: SHH 0x104d7f90 // FUNCTION: SHH 0x104d7fa0
+INSTANCE_IMPLEMENT(IDialogCondition, IEntity) // FUNCTION: SHH 0x104d7f60 // FUNCTION: SHH 0x104d7f70 // FUNCTION: SHH 0x104d7f80 // FUNCTION: SHH 0x104d7f90 // FUNCTION: SHH 0x104d7fa0 // FUNCTION: SHH360 0x825077e8 // FUNCTION: SHH360 0x825077f8 // FUNCTION: SHH360 0x82507808 // FUNCTION: SHH360 0x82507810 // STUB: SHH360 0x82507820
 
 
 
 
 
-IDialogCondition::IDialogCondition() // FUNCTION: SHH 0x104d7fe0
+IDialogCondition::IDialogCondition() // FUNCTION: SHH 0x104d7fe0 // FUNCTION: SHH360 0x82507850
 {
 	managerFlags |= MANAGERFLAG_UNK200000;
 	m_bState = false;
@@ -25,7 +25,7 @@ IDialogCondition::IDialogCondition() // FUNCTION: SHH 0x104d7fe0
 	m_description = "Untitled";
 }
 
-bool IDialogCondition::Init() // FUNCTION: SHH 0x104d8080
+bool IDialogCondition::Init() // FUNCTION: SHH 0x104d8080 // FUNCTION: SHH360 0x825078f0
 {
 	if (!Parent::Init())
 		return false;
@@ -35,7 +35,7 @@ bool IDialogCondition::Init() // FUNCTION: SHH 0x104d8080
 	return true;
 }
 
-void IDialogCondition::Trigger() // FUNCTION: SHH 0x104d8110
+void IDialogCondition::Trigger() // FUNCTION: SHH 0x104d8110 // FUNCTION: SHH360 0x82507968
 {
 	switch (m_triggerMode)
 	{
@@ -53,13 +53,13 @@ void IDialogCondition::Trigger() // FUNCTION: SHH 0x104d8110
 }
 
 
-void IDialogCondition::UnTrigger() // FUNCTION: SHH 0x104d8180
+void IDialogCondition::UnTrigger() // FUNCTION: SHH 0x104d8180 // FUNCTION: SHH360 0x825079a8
 {
 	m_bState = false;
 	Parent::UnTrigger();
 }
 
-void IDialogCondition::Prop_Serialize() // FUNCTION: SHH 0x104d81a0
+void IDialogCondition::Prop_Serialize() // FUNCTION: SHH 0x104d81a0 // FUNCTION: SHH360 0x825079b8
 {
 
 	const char* pDescTriggerMode[] = { "Toggle", "Set True", "Set False", 0 };
@@ -78,5 +78,5 @@ void IDialogCondition::Prop_Serialize() // FUNCTION: SHH 0x104d81a0
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x104d8470 ??_EIDialogCondition@@UAEPAXI@Z
-// FUNCTION: SHH 0x104d8840 ??_G?$TScriptDefTemplate@UIDialogCondition@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x104d8470 ??_EIDialogCondition@@UAEPAXI@Z // FUNCTION: SHH360 0x82507e20
+// FUNCTION: SHH 0x104d8840 ??_G?$TScriptDefTemplate@UIDialogCondition@@@@UAEPAXI@Z // STUB: SHH360 0x82507c98

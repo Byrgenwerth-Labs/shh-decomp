@@ -38,7 +38,7 @@ static const char* s_boundTypes[] =
 
 
 
-INSTANCE_IMPLEMENT(IAIHintRegion, IAIHint) // FUNCTION: SHH 0x106b8a00 // FUNCTION: SHH 0x106b8a10 // FUNCTION: SHH 0x106b8a20 // FUNCTION: SHH 0x106b8a30 // FUNCTION: SHH 0x106b8a40
+INSTANCE_IMPLEMENT(IAIHintRegion, IAIHint) // FUNCTION: SHH 0x106b8a00 // FUNCTION: SHH 0x106b8a10 // FUNCTION: SHH 0x106b8a20 // FUNCTION: SHH 0x106b8a30 // FUNCTION: SHH 0x106b8a40 // FUNCTION: SHH360 0x82652f70 // FUNCTION: SHH360 0x82652f80 // FUNCTION: SHH360 0x82652f90 // FUNCTION: SHH360 0x82652f98 // STUB: SHH360 0x82652fa8
 
 
 
@@ -54,7 +54,7 @@ INSTANCE_IMPLEMENT(IAIHintRegion, IAIHint) // FUNCTION: SHH 0x106b8a00 // FUNCTI
 
 
 
-IAIHintRegion::IAIHintRegion() : m_eBoundType(HINTBOUND_Box), m_fWidth(24.0f), m_fHeight(24.0f), m_fDepth(24.0f) // FUNCTION: SHH 0x106b8a80
+IAIHintRegion::IAIHintRegion() : m_eBoundType(HINTBOUND_Box), m_fWidth(24.0f), m_fHeight(24.0f), m_fDepth(24.0f) // FUNCTION: SHH 0x106b8a80 // FUNCTION: SHH360 0x82652fd8
 {
 	m_fOffset = 72.0f;
 	m_bObeyFacing = false;
@@ -67,7 +67,7 @@ IAIHintRegion::IAIHintRegion() : m_eBoundType(HINTBOUND_Box), m_fWidth(24.0f), m
 
 }
 
-IAIHintRegion::~IAIHintRegion() // FUNCTION: SHH 0x106b8b90
+IAIHintRegion::~IAIHintRegion() // FUNCTION: SHH 0x106b8b90 // FUNCTION: SHH360 0x826530a8
 {
 
 }
@@ -81,7 +81,7 @@ IAIHintRegion::~IAIHintRegion() // FUNCTION: SHH 0x106b8b90
 
 
 
-void IAIHintRegion::InitInLevel() // FUNCTION: SHH 0x106b8bb0
+void IAIHintRegion::InitInLevel() // FUNCTION: SHH 0x106b8bb0 // STUB: SHH360 0x82653c18
 {
 	Parent::InitInLevel();
 
@@ -108,7 +108,7 @@ void IAIHintRegion::InitInLevel() // FUNCTION: SHH 0x106b8bb0
 	}
 }
 
-const TVector& IAIHintRegion::GetHintUsePosition(TAI* pAI) // FUNCTION: SHH 0x106b8e10
+const TVector& IAIHintRegion::GetHintUsePosition(TAI* pAI) // FUNCTION: SHH 0x106b8e10 // FUNCTION: SHH360 0x826530b8
 {
 	return m_vGroundPosition;
 }
@@ -121,12 +121,12 @@ const TVector& IAIHintRegion::GetHintUsePosition(TAI* pAI) // FUNCTION: SHH 0x10
 
 
 
-void IAIHintRegion::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0x106b8e30
+void IAIHintRegion::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0x106b8e30 // FUNCTION: SHH360 0x826530c0
 {
 	Parent::SerializeProperties(aArchive);
 }
 
-void IAIHintRegion::Prop_Serialize() // FUNCTION: SHH 0x106b8e50
+void IAIHintRegion::Prop_Serialize() // FUNCTION: SHH 0x106b8e50 // FUNCTION: SHH360 0x826530c8
 {
 	Parent::Prop_Serialize();
 
@@ -154,7 +154,7 @@ public:
 	virtual bool OnHandleUpdate(TInstHandleData* pInstHandleData);
 };
 
-void IAIHintRegion::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x106b8fa0
+void IAIHintRegion::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x106b8fa0 // STUB: SHH360 0x82653208
 {
 	dList.Add(new TInstRenderDataAIRegionHandler(this));
 	Parent::SlayEd_QueryDrawInfo(dList);
@@ -178,7 +178,7 @@ const char* IAIHintRegion::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106b904
 
 
 
-TInstRenderDataAIRegionHandler::TInstRenderDataAIRegionHandler(IAIHintRegion* pRegion) // FUNCTION: SHH 0x106b9050
+TInstRenderDataAIRegionHandler::TInstRenderDataAIRegionHandler(IAIHintRegion* pRegion) // FUNCTION: SHH 0x106b9050 // STUB: SHH360 0x82653d70
 	: m_pRegion(pRegion)
 {
 	switch (m_pRegion->GetBoundType())
@@ -221,7 +221,7 @@ TInstRenderDataAIRegionHandler::TInstRenderDataAIRegionHandler(IAIHintRegion* pR
 	}
 }
 
-bool TInstRenderDataAIRegionHandler::OnHandleUpdate(TInstHandleData* pInstHandleData) // FUNCTION: SHH 0x106b9b80
+bool TInstRenderDataAIRegionHandler::OnHandleUpdate(TInstHandleData* pInstHandleData) // FUNCTION: SHH 0x106b9b80 // STUB: SHH360 0x82653220
 {
 	switch (m_pRegion->GetBoundType())
 	{
@@ -354,7 +354,7 @@ bool TInstRenderDataAIRegionHandler::OnHandleUpdate(TInstHandleData* pInstHandle
 
 
 
-void IAIHintRegion::RenderDebug() // FUNCTION: SHH 0x106ba0d0
+void IAIHintRegion::RenderDebug() // FUNCTION: SHH 0x106ba0d0 // STUB: SHH360 0x82653698
 {
 	Parent::RenderDebug();
 
@@ -378,7 +378,7 @@ void IAIHintRegion::RenderDebug() // FUNCTION: SHH 0x106ba0d0
 	}
 }
 
-bool IAIHintRegion::PointInRegion(const TVector& vPoint, float fBloat) // FUNCTION: SHH 0x106ba360
+bool IAIHintRegion::PointInRegion(const TVector& vPoint, float fBloat) // FUNCTION: SHH 0x106ba360 // STUB: SHH360 0x82653828
 {
 	TVector vBoxCorner1((float)(-m_fDepth * 0.5), 0.0f, (float)(-m_fWidth * 0.5));
 	TVector vBoxCorner2((float)(m_fDepth * 0.5), m_fHeight, (float)(m_fWidth * 0.5));
@@ -413,7 +413,7 @@ bool IAIHintRegion::PointInRegion(const TVector& vPoint, float fBloat) // FUNCTI
 	return false;
 }
 
-void IAIHintRegion::GetAABB(TBoundBox& AABB) // FUNCTION: SHH 0x106ba7e0
+void IAIHintRegion::GetAABB(TBoundBox& AABB) // FUNCTION: SHH 0x106ba7e0 // STUB: SHH360 0x826539e8
 {
 	TVector vBoxCorner1((float)(-m_fDepth * 0.5), 0.0f, (float)(-m_fWidth * 0.5));
 	TVector vBoxCorner2((float)(m_fDepth * 0.5), m_fHeight, (float)(m_fWidth * 0.5));
@@ -444,9 +444,9 @@ void IAIHintRegion::GetAABB(TBoundBox& AABB) // FUNCTION: SHH 0x106ba7e0
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x106bb5f0 ??_EIAIHintRegion@@UAEPAXI@Z
-// FUNCTION: SHH 0x106bb630 ??_GTInstRenderDataAIRegionHandler@@UAEPAXI@Z
-// FUNCTION: SHH 0x106bb9c0 ??_E?$TScriptDefTemplate@UIAIHintRegion@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x106bb670 ?CreateInstance@?$TScriptDefTemplate@UIAIHintRegion@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x106bb7f0 ?GetTypeInfo@?$TScriptDefTemplate@UIAIHintRegion@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x106bb820 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAIHintRegion@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x106bb5f0 ??_EIAIHintRegion@@UAEPAXI@Z // FUNCTION: SHH360 0x82653638
+// FUNCTION: SHH 0x106bb630 ??_GTInstRenderDataAIRegionHandler@@UAEPAXI@Z // FUNCTION: SHH360 0x82653dc8
+// FUNCTION: SHH 0x106bb9c0 ??_E?$TScriptDefTemplate@UIAIHintRegion@@@@UAEPAXI@Z // STUB: SHH360 0x82653440
+// FUNCTION: SHH 0x106bb670 ?CreateInstance@?$TScriptDefTemplate@UIAIHintRegion@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82653270
+// FUNCTION: SHH 0x106bb7f0 ?GetTypeInfo@?$TScriptDefTemplate@UIAIHintRegion@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82653be0
+// FUNCTION: SHH 0x106bb820 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAIHintRegion@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82653348

@@ -15,7 +15,7 @@
 
 
 
-INSTANCE_IMPLEMENT(IInfoBound, ITriggerBound) // FUNCTION: SHH 0x1035b2c0 // FUNCTION: SHH 0x1035b2d0 // FUNCTION: SHH 0x1035b2e0 // FUNCTION: SHH 0x1035b2f0 // FUNCTION: SHH 0x1035b300
+INSTANCE_IMPLEMENT(IInfoBound, ITriggerBound) // FUNCTION: SHH 0x1035b2c0 // FUNCTION: SHH 0x1035b2d0 // FUNCTION: SHH 0x1035b2e0 // FUNCTION: SHH 0x1035b2f0 // FUNCTION: SHH 0x1035b300 // FUNCTION: SHH360 0x82417040 // FUNCTION: SHH360 0x82417050 // FUNCTION: SHH360 0x82417060 // FUNCTION: SHH360 0x82417068 // STUB: SHH360 0x82417078
 
 // GLOBAL: SHH 0x118e4058
 const char* g_dInfoBoundDesc[] =
@@ -67,14 +67,14 @@ const char* g_dInfoBoundDesc[] =
 
 
 
-IInfoBound::IInfoBound() // FUNCTION: SHH 0x1035b340
+IInfoBound::IInfoBound() // FUNCTION: SHH 0x1035b340 // FUNCTION: SHH360 0x824170a8
 {
 	m_bShowFacing = false;
 	m_type = 0;
 	managerFlags |= MANAGERFLAG_UNK80;
 }
 
-void IInfoBound::Prop_Serialize() // FUNCTION: SHH 0x1035b390
+void IInfoBound::Prop_Serialize() // FUNCTION: SHH 0x1035b390 // FUNCTION: SHH360 0x82417128
 {
 	Parent::Prop_Serialize();
 
@@ -82,7 +82,7 @@ void IInfoBound::Prop_Serialize() // FUNCTION: SHH 0x1035b390
 	GetClassScriptDef()->Prop_AddBool("Show Facing", m_bShowFacing, 0)->SetHelpText("If True, facing direction will be displayed.")->nSlayEdPropType = 2; // the name of SlayEd property type 2 is not recorded
 }
 
-bool IInfoBound::IsInInfoBound(IObject* pObject, unsigned int type, TVector* pvGrabBoundFacing, int* pBoundID, TString* pBoundName) // FUNCTION: SHH 0x1035b420
+bool IInfoBound::IsInInfoBound(IObject* pObject, unsigned int type, TVector* pvGrabBoundFacing, int* pBoundID, TString* pBoundName) // FUNCTION: SHH 0x1035b420 // FUNCTION: SHH360 0x82417768
 {
 	if (type >= INFOBOUND_TYPE_COUNT)
 	{
@@ -117,7 +117,7 @@ bool IInfoBound::IsInInfoBound(IObject* pObject, unsigned int type, TVector* pvG
 	return false;
 }
 
-IObject* IInfoBound::GetTouchingInfoBound(IObject* pObject, int nTypes, unsigned int* types) // FUNCTION: SHH 0x1035b5f0
+IObject* IInfoBound::GetTouchingInfoBound(IObject* pObject, int nTypes, unsigned int* types) // FUNCTION: SHH 0x1035b5f0 // FUNCTION: SHH360 0x824178e8
 {
 
 	for (int i = 0; i < nTypes; i++)
@@ -162,7 +162,7 @@ void IInfoBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCT
 
 
 
-bool IInfoBound::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x1035b890
+bool IInfoBound::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x1035b890 // STUB: SHH360 0x82417b88
 {
 	Parent::GetDebugWatchInfo(dList, mode, worldOrigin);
 
@@ -178,8 +178,8 @@ bool IInfoBound::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode,
 }
 
 
-// FUNCTION: SHH 0x1035be20 ?At@?$TArray@UTOverlapData@@@@QAEAAUTOverlapData@@H@Z
+// FUNCTION: SHH 0x1035be20 ?At@?$TArray@UTOverlapData@@@@QAEAAUTOverlapData@@H@Z // FUNCTION: SHH360 0x82417448
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1035bde0 ??_EIInfoBound@@UAEPAXI@Z
-// FUNCTION: SHH 0x1035c260 ??_E?$TScriptDefTemplate@UIInfoBound@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x1035bde0 ??_EIInfoBound@@UAEPAXI@Z // FUNCTION: SHH360 0x824176d8
+// FUNCTION: SHH 0x1035c260 ??_E?$TScriptDefTemplate@UIInfoBound@@@@UAEPAXI@Z // STUB: SHH360 0x824173f8

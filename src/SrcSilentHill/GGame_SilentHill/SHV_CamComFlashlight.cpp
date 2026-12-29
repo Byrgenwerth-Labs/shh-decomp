@@ -11,17 +11,17 @@
 #include "IPoint.h"
 #include "TInstRenderData.h"
 #include "ICameraControl.h"
-TSHVCamComFlashlight::TSHVCamComFlashlight() : m_pointSource(0), m_pointTarget(0) // FUNCTION: SHH 0x10d233e0
+TSHVCamComFlashlight::TSHVCamComFlashlight() : m_pointSource(0), m_pointTarget(0) // FUNCTION: SHH 0x10d233e0 // FUNCTION: SHH360 0x82a757f0
 {
 }
 
 
-TSHVCamComFlashlight::~TSHVCamComFlashlight() // FUNCTION: SHH 0x10d23430
+TSHVCamComFlashlight::~TSHVCamComFlashlight() // FUNCTION: SHH 0x10d23430 // FUNCTION: SHH360 0x82a759b0
 {
 }
 
 
-void TSHVCamComFlashlight::Trigger() // FUNCTION: SHH 0x10d23450
+void TSHVCamComFlashlight::Trigger() // FUNCTION: SHH 0x10d23450 // STUB: SHH360 0x82a75a28
 {
 	IAlex* pAlex = rtti_cast<IAlex>(TGO::GetPlayer());
 	if (!pAlex)
@@ -40,7 +40,7 @@ void TSHVCamComFlashlight::Trigger() // FUNCTION: SHH 0x10d23450
 }
 
 
-void TSHVCamComFlashlight::UnTrigger() // FUNCTION: SHH 0x10d234f0
+void TSHVCamComFlashlight::UnTrigger() // FUNCTION: SHH 0x10d234f0 // FUNCTION: SHH360 0x82a75790
 {
 	char_script_Alex* pAlexScript = static_cast<char_script_Alex*>(static_cast<ICharacter*>(TGO::GetPlayer())->m_script);
 	pAlexScript->Flashlight_SetSourceAndTargetToDefault();
@@ -48,7 +48,7 @@ void TSHVCamComFlashlight::UnTrigger() // FUNCTION: SHH 0x10d234f0
 
 
 
-void TSHVCamComFlashlight::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d23520
+void TSHVCamComFlashlight::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d23520 // FUNCTION: SHH360 0x82a757c8
 {
 	Parent::Prop_Serialize(pScriptDef);
 }
@@ -64,12 +64,12 @@ void TSHVCamComFlashlight::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: S
 
 
 
-void TSHVCamComFlashlight::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d23830
+void TSHVCamComFlashlight::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d23830 // FUNCTION: SHH360 0x82a757d0
 {
 }
 
 
-void TSHVCamComFlashlight::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10d23840
+void TSHVCamComFlashlight::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10d23840 // FUNCTION: SHH360 0x82a75af0
 {
 	dStrings.Add(TColorString(g_colorCyan, "    << Flashlight >>"));
 }
@@ -91,6 +91,6 @@ void TSHVCamComFlashlight::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList
 
 
 
-// FUNCTION: SHH 0x10d23b90 ??_GTSHVCamComFlashlight@@UAEPAXI@Z // Body requires reconstruction. 
+// FUNCTION: SHH 0x10d23b90 ??_GTSHVCamComFlashlight@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a759c8
 
 

@@ -18,7 +18,7 @@ struct StdAudioHierarchy
 };
 
 
-inline void StdAudioHierarchy::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c89a60
+inline void StdAudioHierarchy::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c89a60 // FUNCTION: SHH360 0x82bf54f8
 {
 	f.XML_Attr("Name", m_Name);
 	f.XML_Attr("ID", m_Id);

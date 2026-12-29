@@ -28,7 +28,7 @@
 
 
 
-void TGameManager::AddConstants() // FUNCTION: SHH 0x10f62850
+void TGameManager::AddConstants() // FUNCTION: SHH 0x10f62850 // STUB: SHH360 0x829ef6a0
 {
 	SET_GAME_CONSTANT(Static, relaunch, "relaunch", false);
 	SET_GAME_CONSTANT_RANGE(Static, reloadVidResWidth, "reloadVidResWidth", 0, INT_MIN + 2, INT_MAX);
@@ -904,16 +904,16 @@ void TGameManager::AddConstants() // FUNCTION: SHH 0x10f62850
 }
 #undef SET_GAME_CONSTANT_RANGE
 #undef SET_GAME_CONSTANT
-TConstantContainer::TConstantContainer() // FUNCTION: SHH 0x10f65020
+TConstantContainer::TConstantContainer() // FUNCTION: SHH 0x10f65020 // FUNCTION: SHH360 0x829ef1e8
 {
 }
 
-TConstantContainer::~TConstantContainer() // FUNCTION: SHH 0x10f65120
+TConstantContainer::~TConstantContainer() // FUNCTION: SHH 0x10f65120 // FUNCTION: SHH360 0x829ef278
 {
 	m_Constants.ClearAndDelete();
 }
 
-void TConstantContainer::Add(const char* const name, const char* const value) // FUNCTION: SHH 0x10f65190
+void TConstantContainer::Add(const char* const name, const char* const value) // FUNCTION: SHH 0x10f65190 // FUNCTION: SHH360 0x829eee48
 {
 	cvar* constant = m_Constants.Find(name);
 	if (constant)
@@ -923,7 +923,7 @@ void TConstantContainer::Add(const char* const name, const char* const value) //
 
 }
 
-bool TConstantContainer::AddConstant(const char* const name, bool* varRef) // FUNCTION: SHH 0x10f65240
+bool TConstantContainer::AddConstant(const char* const name, bool* varRef) // FUNCTION: SHH 0x10f65240 // FUNCTION: SHH360 0x829ef2b8
 {
 
 
@@ -938,7 +938,7 @@ bool TConstantContainer::AddConstant(const char* const name, bool* varRef) // FU
 
 }
 
-bool TConstantContainer::AddConstant(const char* const name, TString* varRef) // FUNCTION: SHH 0x10f65300
+bool TConstantContainer::AddConstant(const char* const name, TString* varRef) // FUNCTION: SHH 0x10f65300 // FUNCTION: SHH360 0x829ef398
 {
 
 
@@ -953,7 +953,7 @@ bool TConstantContainer::AddConstant(const char* const name, TString* varRef) //
 
 }
 
-bool TConstantContainer::AddConstant(const char* const name, float* varRef, const float low, const float high) // FUNCTION: SHH 0x10f653c0
+bool TConstantContainer::AddConstant(const char* const name, float* varRef, const float low, const float high) // FUNCTION: SHH 0x10f653c0 // FUNCTION: SHH360 0x829ef478
 {
 
 
@@ -971,7 +971,7 @@ bool TConstantContainer::AddConstant(const char* const name, float* varRef, cons
 
 }
 
-bool TConstantContainer::AddConstant(const char* const name, int* varRef, const int low, const int high) // FUNCTION: SHH 0x10f654c0
+bool TConstantContainer::AddConstant(const char* const name, int* varRef, const int low, const int high) // FUNCTION: SHH 0x10f654c0 // FUNCTION: SHH360 0x829ef598
 {
 
 
@@ -989,7 +989,7 @@ bool TConstantContainer::AddConstant(const char* const name, int* varRef, const 
 
 }
 
-void TConstantContainer::SetDelayed(const char* const name, cvar* constant) // FUNCTION: SHH 0x10f655b0
+void TConstantContainer::SetDelayed(const char* const name, cvar* constant) // FUNCTION: SHH 0x10f655b0 // FUNCTION: SHH360 0x829ef188
 {
 	TString* initializer;
 	if (m_Unprocessed.Find(initializer, name))
@@ -1069,7 +1069,7 @@ void TConstantContainer::SetDelayed(const char* const name, cvar* constant) // F
 
 
 
-void TConstantContainer::ReportUnprocessed() // FUNCTION: SHH 0x10f65600
+void TConstantContainer::ReportUnprocessed() // FUNCTION: SHH 0x10f65600 // STUB: SHH360 0x829f1c10
 {
 	TArray<const char*> names;
 	m_Unprocessed.AccumulateNames(names);
@@ -1087,12 +1087,12 @@ void TConstantContainer::ReportUnprocessed() // FUNCTION: SHH 0x10f65600
 	}
 }
 
-bool TConstantContainer::Exists(const char* const name) // FUNCTION: SHH 0x10f65950
+bool TConstantContainer::Exists(const char* const name) // FUNCTION: SHH 0x10f65950 // FUNCTION: SHH360 0x829eeec0
 {
 	return m_Unprocessed.Find(name) != static_cast<const char*>(0);
 }
 
-void TConstantContainer::SetValue(const char* const name, const char* const value) // FUNCTION: SHH 0x10f659d0
+void TConstantContainer::SetValue(const char* const name, const char* const value) // FUNCTION: SHH 0x10f659d0 // FUNCTION: SHH360 0x829eef10
 {
 	cvar* constant = m_Constants.Find(name);
 	if (constant)
@@ -1100,7 +1100,7 @@ void TConstantContainer::SetValue(const char* const name, const char* const valu
 
 }
 
-void TGameManager::LoadConstants() // FUNCTION: SHH 0x10f65a50
+void TGameManager::LoadConstants() // FUNCTION: SHH 0x10f65a50 // STUB: SHH360 0x829f19d0
 {
 	const TStdFileHandle* fileHandle = StdFile::Open(ReadAccess, "default_pc.cfg", false);
 	if (StdFile::GetError(fileHandle))
@@ -1151,7 +1151,7 @@ void TGameManager::LoadConstants() // FUNCTION: SHH 0x10f65a50
 
 
 
-void TGameManager::ParseConstantParams(const TArray<TString>& dArg) // FUNCTION: SHH 0x10f65d60
+void TGameManager::ParseConstantParams(const TArray<TString>& dArg) // FUNCTION: SHH 0x10f65d60 // FUNCTION: SHH360 0x829eef68
 {
 	char* pSep;
 	char* pEqual;
@@ -1194,4 +1194,4 @@ void TGameManager::ParseConstantParams(const TArray<TString>& dArg) // FUNCTION:
 
 
 }
-// FUNCTION: SHH 0x10f66c90 ?Find@?$THashString@UTString@@$0CF@@@QBE?AUTString@@PBD@Z // The missing-key path constructs a TString from a null narrow string.
+// FUNCTION: SHH 0x10f66c90 ?Find@?$THashString@UTString@@$0CF@@@QBE?AUTString@@PBD@Z // The missing-key path constructs a TString from a null narrow string. // FUNCTION: SHH360 0x829eed98

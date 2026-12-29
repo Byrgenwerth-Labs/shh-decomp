@@ -8,7 +8,7 @@
 
 
 
-bool TGenericTable::ReadDamage(TArray<char const *>& dList, short& damage, short& damageTicks, short& damageAttacker, short& damageAttackerTicks, TString& error) // FUNCTION: SHH 0x107032d0
+bool TGenericTable::ReadDamage(TArray<char const *>& dList, short& damage, short& damageTicks, short& damageAttacker, short& damageAttackerTicks, TString& error) // FUNCTION: SHH 0x107032d0 // FUNCTION: SHH360 0x82684188
 {
 	if (dList.Length() > 0)
 	{
@@ -79,7 +79,7 @@ bool TGenericTable::ReadDamage(TArray<char const *>& dList, short& damage, short
 	return true;
 }
 
-const char* TGenericTable::GetName() const // FUNCTION: SHH 0x10703660
+const char* TGenericTable::GetName() const // FUNCTION: SHH 0x10703660 // FUNCTION: SHH360 0x82684178
 {
 	return *pLockInfo->lockName;
 }

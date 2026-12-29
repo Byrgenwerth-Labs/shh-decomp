@@ -66,12 +66,12 @@
 
 
 
-TTypeInfoPrim::TTypeInfoPrim() // FUNCTION: SHH 0x10cacb00
+TTypeInfoPrim::TTypeInfoPrim() // FUNCTION: SHH 0x10cacb00 // STUB: SHH360 0x82c3c578
 	: unk0(0), unk4(0), m_nID(0)
 {
 }
 
-TTypeInfoPrim::TTypeInfoPrim(const TTypeInfoPrim& aTypeInfo) // FUNCTION: SHH 0x10cacb10
+TTypeInfoPrim::TTypeInfoPrim(const TTypeInfoPrim& aTypeInfo) // FUNCTION: SHH 0x10cacb10 // STUB: SHH360 0x82c3c588
 	: unk0(aTypeInfo.unk0), unk4(aTypeInfo.unk4), m_nID(aTypeInfo.m_nID)
 {
 }
@@ -80,7 +80,7 @@ TTypeInfoPrim::TTypeInfoPrim(const char* name, unsigned int length, unsigned cha
 	: unk0(name), unk4(length), m_nID(nID)
 {
 }
-bool TTypeInfoPrim::operator==(const TTypeInfoPrim& aTypeInfo) const // FUNCTION: SHH 0x10cacb50
+bool TTypeInfoPrim::operator==(const TTypeInfoPrim& aTypeInfo) const // FUNCTION: SHH 0x10cacb50 // STUB: SHH360 0x82c3c5a0
 {
 	bool bEqual = false;
 	if (m_nID && aTypeInfo.m_nID == m_nID)
@@ -104,12 +104,12 @@ bool TTypeInfoPrim::operator==(const TTypeInfoPrim& aTypeInfo) const // FUNCTION
 	return bEqual;
 }
 
-bool TTypeInfoPrim::operator!=(const TTypeInfoPrim& aTypeInfo) const // FUNCTION: SHH 0x10cacbb0
+bool TTypeInfoPrim::operator!=(const TTypeInfoPrim& aTypeInfo) const // FUNCTION: SHH 0x10cacbb0 // STUB: SHH360 0x82c3c5b8
 {
 	return !(*this == aTypeInfo);
 }
 
-bool TTypeInfoPrim::operator<(const TTypeInfoPrim& aTypeInfo) const // FUNCTION: SHH 0x10cacc10
+bool TTypeInfoPrim::operator<(const TTypeInfoPrim& aTypeInfo) const // FUNCTION: SHH 0x10cacc10 // STUB: SHH360 0x82c3c5d8
 {
 	int diff = unk0 - aTypeInfo.unk0;
 	return diff < 0 || (diff == 0 && m_nID - aTypeInfo.m_nID < 0);

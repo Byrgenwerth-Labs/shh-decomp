@@ -28,7 +28,7 @@ static const char* COMMON_FOOTSTEP_RULE_FILE = "meshes\\chars\\common\\common.ft
 
 
 // include: c:\slayer\pc\slayer\stdglobal
-void TFootstepManager::TFootstepRules::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10593c10 // The formatter branch and default-rule lookup reserve different temporaries.
+void TFootstepManager::TFootstepRules::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10593c10 // The formatter branch and default-rule lookup reserve different temporaries. // FUNCTION: SHH360 0x8258aba8
 {
 
 	f.XML_ElementList("RuleSet", m_ruleSets, INT_MAX);
@@ -47,7 +47,7 @@ void TFootstepManager::TFootstepRules::XML_Serialize(TXMLPropertyFormatter& f) /
 
 
 
-void TFootstepManager::TFootstepRules::Init(TFootstepManager* pManager) // FUNCTION: SHH 0x10593d50
+void TFootstepManager::TFootstepRules::Init(TFootstepManager* pManager) // FUNCTION: SHH 0x10593d50 // FUNCTION: SHH360 0x82588d90
 {
 	if (m_initialized)
 		return;
@@ -59,7 +59,7 @@ void TFootstepManager::TFootstepRules::Init(TFootstepManager* pManager) // FUNCT
 }
 
 
-void TFootstepManager::TFootstepRules::TRuleSet::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10593db0
+void TFootstepManager::TFootstepRules::TRuleSet::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10593db0 // STUB: SHH360 0x82589fd8
 {
 
 
@@ -86,7 +86,7 @@ void TFootstepManager::TFootstepRules::TRuleSet::XML_Serialize(TXMLPropertyForma
 
 
 
-void TFootstepManager::TFootstepRules::TRuleSet::Init(TFootstepManager* pManager) // FUNCTION: SHH 0x10593ec0
+void TFootstepManager::TFootstepRules::TRuleSet::Init(TFootstepManager* pManager) // FUNCTION: SHH 0x10593ec0 // FUNCTION: SHH360 0x82588ab0
 {
 	for (int i = 0; i < m_rules.Length(); ++i)
 		m_rules.At(i).Init(pManager);
@@ -94,7 +94,7 @@ void TFootstepManager::TFootstepRules::TRuleSet::Init(TFootstepManager* pManager
 
 
 
-TFootstepManager::TFootstepRules::TRuleSet::TRule* TFootstepManager::TFootstepRules::TRuleSet::FindMatch(const char* footstepType, const char* option) // FUNCTION: SHH 0x10593f10
+TFootstepManager::TFootstepRules::TRuleSet::TRule* TFootstepManager::TFootstepRules::TRuleSet::FindMatch(const char* footstepType, const char* option) // FUNCTION: SHH 0x10593f10 // FUNCTION: SHH360 0x82586740
 {
 	for (int i = 0; i < m_rules.Length(); ++i)
 	{
@@ -112,7 +112,7 @@ TFootstepManager::TFootstepRules::TRuleSet::TRule* TFootstepManager::TFootstepRu
 	}
 	return 0;
 }
-void TFootstepManager::TFootstepRules::TRuleSet::TRule::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x105940b0 // The attribute calls agree and the XML helper frame differs.
+void TFootstepManager::TFootstepRules::TRuleSet::TRule::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x105940b0 // The attribute calls agree and the XML helper frame differs. // FUNCTION: SHH360 0x82588bc0
 {
 	f.XML_Attr("Sound", m_soundCueName);
 	f.XML_Attr("FX", m_fxId);
@@ -126,7 +126,7 @@ void TFootstepManager::TFootstepRules::TRuleSet::TRule::XML_Serialize(TXMLProper
 
 
 
-void TFootstepManager::TFootstepRules::TRuleSet::TRule::Init(TFootstepManager* pManager) // FUNCTION: SHH 0x10594120
+void TFootstepManager::TFootstepRules::TRuleSet::TRule::Init(TFootstepManager* pManager) // FUNCTION: SHH 0x10594120 // FUNCTION: SHH360 0x82588630
 {
 	if (!m_fxId.IsEmpty())
 	{
@@ -137,7 +137,7 @@ void TFootstepManager::TFootstepRules::TRuleSet::TRule::Init(TFootstepManager* p
 
 
 
-void TFootstepManager::TFootstepRules::TRuleSet::TMaterial::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x105941d0 // The XML attribute call is missing retail's formatter temporary.
+void TFootstepManager::TFootstepRules::TRuleSet::TMaterial::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x105941d0 // The XML attribute call is missing retail's formatter temporary. // FUNCTION: SHH360 0x82588c58
 {
 	f.XML_Attr("Name", mName);
 }
@@ -146,7 +146,7 @@ void TFootstepManager::TFootstepRules::TRuleSet::TMaterial::XML_Serialize(TXMLPr
 
 
 
-void TFootstepManager::PreCache() // FUNCTION: SHH 0x10594200
+void TFootstepManager::PreCache() // FUNCTION: SHH 0x10594200 // STUB: SHH360 0x82585398
 {
 	TFileName footstepFile(COMMON_FOOTSTEP_RULE_FILE, LOWERCASE);
 	if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->enableBinaryXML)
@@ -155,7 +155,7 @@ void TFootstepManager::PreCache() // FUNCTION: SHH 0x10594200
 		IStandard->base.pIF->pRes->PreCache(footstepFile, RESOURCETYPE_FOOTSTEP_RULES, 0);
 }
 
-TFootstepManager::TFootstepManager(IObject* pParent, const TString& customRuleSetFile) // FUNCTION: SHH 0x105942a0
+TFootstepManager::TFootstepManager(IObject* pParent, const TString& customRuleSetFile) // FUNCTION: SHH 0x105942a0 // STUB: SHH360 0x82588e60
 	: m_pParent(pParent)
 	, m_pRules(NULL)
 	, m_pCustomRules(NULL)
@@ -200,7 +200,7 @@ TFootstepManager::TFootstepManager(IObject* pParent, const TString& customRuleSe
 		m_pRules->Init(this);
 }
 
-TFootstepManager::~TFootstepManager() // FUNCTION: SHH 0x10594880
+TFootstepManager::~TFootstepManager() // FUNCTION: SHH 0x10594880 // FUNCTION: SHH360 0x82586f50
 {
 	for (int i = 0; i < m_fxList.Length(); ++i)
 		IFXHandleManager::ReleaseHandle(m_fxList.At(i), true);
@@ -214,7 +214,7 @@ TFootstepManager::~TFootstepManager() // FUNCTION: SHH 0x10594880
 		IEngine()->Res()->Unlock(m_pCustomRules.m_pResBase, false, false);
 }
 
-void TFootstepManager::PlayEffect(TFXHandle* pHandle, const TIDString& boneName) // FUNCTION: SHH 0x10594a20
+void TFootstepManager::PlayEffect(TFXHandle* pHandle, const TIDString& boneName) // FUNCTION: SHH 0x10594a20 // FUNCTION: SHH360 0x82586910
 {
 	if (m_bEnabledHACK)
 	{
@@ -334,7 +334,7 @@ void TFootstepManager::PlayEffect(TFXHandle* pHandle, const TIDString& boneName)
 
 
 
-TFXHandle* TFootstepManager::CacheFX(TFootstepManager::TFootstepRules::TRuleSet::TRule* pRule, const TIDString& id) // FUNCTION: SHH 0x10594b90
+TFXHandle* TFootstepManager::CacheFX(TFootstepManager::TFootstepRules::TRuleSet::TRule* pRule, const TIDString& id) // FUNCTION: SHH 0x10594b90 // STUB: SHH360 0x82588408
 {
 	unsigned int key = static_cast<unsigned int>(id.ToUlong());
 	{
@@ -352,7 +352,7 @@ TFXHandle* TFootstepManager::CacheFX(TFootstepManager::TFootstepRules::TRuleSet:
 }
 
 
-void TFootstepManager::Play(const TIDString& materialName, const char* footstepType, const char* option, const TIDString& boneName, float volume, float range, const float pitch) // FUNCTION: SHH 0x10594c30 // The resource accessors reserve a different frame for the two lookups.
+void TFootstepManager::Play(const TIDString& materialName, const char* footstepType, const char* option, const TIDString& boneName, float volume, float range, const float pitch) // FUNCTION: SHH 0x10594c30 // The resource accessors reserve a different frame for the two lookups. // FUNCTION: SHH360 0x82587138
 {
 	if (m_bEnabledHACK)
 	{
@@ -375,7 +375,7 @@ void TFootstepManager::Play(const TIDString& materialName, const char* footstepT
 
 
 
-void TFootstepManager::PlayLooping(const char* id, const TIDString& materialName, const char* footstepType, const char* option, const TIDString& boneName, float volume, float range) // FUNCTION: SHH 0x10594de0 // The resource accessors reserve a different frame for the two lookups.
+void TFootstepManager::PlayLooping(const char* id, const TIDString& materialName, const char* footstepType, const char* option, const TIDString& boneName, float volume, float range) // FUNCTION: SHH 0x10594de0 // The resource accessors reserve a different frame for the two lookups. // FUNCTION: SHH360 0x825872b8
 {
 
 	if (m_bEnabledHACK)
@@ -404,7 +404,7 @@ void TFootstepManager::PlayLooping(const char* id, const TIDString& materialName
 	}
 }
 
-void TFootstepManager::StopLooping(const char* id) // FUNCTION: SHH 0x10594f20
+void TFootstepManager::StopLooping(const char* id) // FUNCTION: SHH 0x10594f20 // FUNCTION: SHH360 0x82585420
 {
 }
 
@@ -415,7 +415,7 @@ void TFootstepManager::StopLooping(const char* id) // FUNCTION: SHH 0x10594f20
 
 
 
-bool TFootstepManager::TFootstepRules::FindMatch(TFootstepEffect& effect, const TIDString& materialName, const char* footstepType, const char* option) // FUNCTION: SHH 0x10594f30
+bool TFootstepManager::TFootstepRules::FindMatch(TFootstepEffect& effect, const TIDString& materialName, const char* footstepType, const char* option) // FUNCTION: SHH 0x10594f30 // FUNCTION: SHH360 0x82586a20
 {
 	for (int i = 0; i < m_ruleSets.Length(); ++i)
 	{
@@ -476,7 +476,7 @@ bool TFootstepManager::TFootstepRules::FindMatch(TFootstepEffect& effect, const 
 
 
 
-void* TFootstepManager::ResourceSerialize(TArchive& archive, int archiveLength, const TFileName& filename, void* pAppData) // FUNCTION: SHH 0x10594fc0
+void* TFootstepManager::ResourceSerialize(TArchive& archive, int archiveLength, const TFileName& filename, void* pAppData) // FUNCTION: SHH 0x10594fc0 // FUNCTION: SHH360 0x8258bad8
 {
 	TFootstepRules* pData = new TFootstepRules();
 
@@ -493,7 +493,7 @@ void* TFootstepManager::ResourceSerialize(TArchive& archive, int archiveLength, 
 	return pData;
 }
 
-void* TFootstepManager::ResourceBinarySerialize(TArchive& archive, int archiveLength, const TFileName& filename, void* pAppData) // FUNCTION: SHH 0x10595180
+void* TFootstepManager::ResourceBinarySerialize(TArchive& archive, int archiveLength, const TFileName& filename, void* pAppData) // FUNCTION: SHH 0x10595180 // STUB: SHH360 0x8258bc48
 {
 	TFootstepRules* pData = new TFootstepRules();
 
@@ -511,7 +511,7 @@ void* TFootstepManager::ResourceBinarySerialize(TArchive& archive, int archiveLe
 	return pData;
 }
 
-void TFootstepManager::ResourceFree(void* pData) // FUNCTION: SHH 0x10595370
+void TFootstepManager::ResourceFree(void* pData) // FUNCTION: SHH 0x10595370 // FUNCTION: SHH360 0x825891a8
 {
 	delete static_cast<TFootstepRules*>(pData);
 
@@ -521,195 +521,195 @@ void TFootstepManager::ResourceFree(void* pData) // FUNCTION: SHH 0x10595370
 
 struct TFXHandle;
 
-// FUNCTION: SHH 0x105962b0 ?Clear@?$TArray@PAUTFXHandle@@@@QAEXXZ
-// FUNCTION: SHH 0x10597220 ??Eiterator@?$THash@PAUTFXHandle@@@@QAE?AU01@H@Z
-// FUNCTION: SHH 0x10597290 ??Eiterator@?$THash@PAUTFXHandle@@@@QAEAAU01@XZ
+// FUNCTION: SHH 0x105962b0 ?Clear@?$TArray@PAUTFXHandle@@@@QAEXXZ // FUNCTION: SHH360 0x82586b78
+// FUNCTION: SHH 0x10597220 ??Eiterator@?$THash@PAUTFXHandle@@@@QAE?AU01@H@Z // FUNCTION: SHH360 0x825862d8
+// FUNCTION: SHH 0x10597290 ??Eiterator@?$THash@PAUTFXHandle@@@@QAEAAU01@XZ // FUNCTION: SHH360 0x82585630
 
 template void TArray<TFXHandle*>::Clear();
 template THash<TFXHandle*>::iterator THash<TFXHandle*>::iterator::operator++(int);
 template THash<TFXHandle*>::iterator& THash<TFXHandle*>::iterator::operator++();
-// FUNCTION: SHH 0x105960a0 ??1?$THash@PAUTFXHandle@@@@QAE@XZ
+// FUNCTION: SHH 0x105960a0 ??1?$THash@PAUTFXHandle@@@@QAE@XZ // FUNCTION: SHH360 0x82586b38
 template THash<TFXHandle*>::~THash();
-// FUNCTION: SHH 0x10596210 ?Clear@?$THash@PAUTFXHandle@@@@QAEXXZ
+// FUNCTION: SHH 0x10596210 ?Clear@?$THash@PAUTFXHandle@@@@QAEXXZ // FUNCTION: SHH360 0x825861b8
 template void THash<TFXHandle*>::Clear();
-// FUNCTION: SHH 0x105971d0 ??0iterator@?$THash@PAUTFXHandle@@@@QAE@PBU1@@Z
+// FUNCTION: SHH 0x105971d0 ??0iterator@?$THash@PAUTFXHandle@@@@QAE@PBU1@@Z // FUNCTION: SHH360 0x82586bc0
 template THash<TFXHandle*>::iterator::iterator(THash<TFXHandle*> const*);
-// FUNCTION: SHH 0x10598040 ?FreeNode@?$THash@PAUTFXHandle@@@@IAEXPAUTHashNode@1@@Z
+// FUNCTION: SHH 0x10598040 ?FreeNode@?$THash@PAUTFXHandle@@@@IAEXPAUTHashNode@1@@Z // FUNCTION: SHH360 0x82585a38
 template void THash<TFXHandle*>::FreeNode(THash<TFXHandle*>::THashNode*);
 
-// FUNCTION: SHH 0x10596020 ??0?$THash@PAUTFXHandle@@@@QAE@I@Z
+// FUNCTION: SHH 0x10596020 ??0?$THash@PAUTFXHandle@@@@QAE@I@Z // FUNCTION: SHH360 0x825860b0
 template THash<TFXHandle*>::THash(unsigned int);
 
 struct TFXHandle;
-// FUNCTION: SHH 0x105960f0 ?Insert@?$THash@PAUTFXHandle@@@@QAE_NIPAUTFXHandle@@@Z
+// FUNCTION: SHH 0x105960f0 ?Insert@?$THash@PAUTFXHandle@@@@QAE_NIPAUTFXHandle@@@Z // FUNCTION: SHH360 0x82586108
 template bool THash<TFXHandle*>::Insert(unsigned int, TFXHandle*);
-// FUNCTION: SHH 0x10597d20 ?SetDivisor@?$THash@PAUTFXHandle@@@@QAEXI@Z
+// FUNCTION: SHH 0x10597d20 ?SetDivisor@?$THash@PAUTFXHandle@@@@QAEXI@Z // STUB: SHH360 0x825858c8
 template void THash<TFXHandle*>::SetDivisor(unsigned int);
 
 
-// FUNCTION: SHH 0x10595d20 ?Remove@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10595d20 ?Remove@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAE_NH@Z // FUNCTION: SHH360 0x82587ea0
 template bool TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>::Remove(int);
-// FUNCTION: SHH 0x10595d90 ??0?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@QAE@XZ
+// FUNCTION: SHH 0x10595d90 ??0?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@QAE@XZ // FUNCTION: SHH360 0x82585538
 template TArray<TFootstepManager::TFootstepRules::TRuleSet>::TArray();
-// FUNCTION: SHH 0x10595e10 ??1?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@UAE@XZ
+// FUNCTION: SHH 0x10595e10 ??1?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@UAE@XZ // FUNCTION: SHH360 0x825886c8
 template TArray<TFootstepManager::TFootstepRules::TRuleSet>::~TArray();
-// FUNCTION: SHH 0x10595f10 ?OnHeapSwitch@?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@UAEXXZ
+// FUNCTION: SHH 0x10595f10 ?OnHeapSwitch@?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@UAEXXZ // FUNCTION: SHH360 0x82585590
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet>::OnHeapSwitch();
-// FUNCTION: SHH 0x10595f50 ?OnHeapReset@?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@UAEXXZ
+// FUNCTION: SHH 0x10595f50 ?OnHeapReset@?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@UAEXXZ // FUNCTION: SHH360 0x82588768
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet>::OnHeapReset();
-// FUNCTION: SHH 0x10597360 ?At@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEAAUTRule@TRuleSet@TFootstepRules@TFootstepManager@@H@Z
+// FUNCTION: SHH 0x10597360 ?At@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEAAUTRule@TRuleSet@TFootstepRules@TFootstepManager@@H@Z // FUNCTION: SHH360 0x825856e0
 template TFootstepManager::TFootstepRules::TRuleSet::TRule& TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>::At(int);
-// FUNCTION: SHH 0x10597450 ?Erase@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXPAUTRule@TRuleSet@TFootstepRules@TFootstepManager@@0@Z
+// FUNCTION: SHH 0x10597450 ?Erase@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXPAUTRule@TRuleSet@TFootstepRules@TFootstepManager@@0@Z // FUNCTION: SHH360 0x82587720
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>::Erase(TFootstepManager::TFootstepRules::TRuleSet::TRule*, TFootstepManager::TFootstepRules::TRuleSet::TRule*);
-// FUNCTION: SHH 0x10597530 ??$Destroy@PAUTRule@TRuleSet@TFootstepRules@TFootstepManager@@@opt@@YAXPAUTRule@TRuleSet@TFootstepRules@TFootstepManager@@0@Z
+// FUNCTION: SHH 0x10597530 ??$Destroy@PAUTRule@TRuleSet@TFootstepRules@TFootstepManager@@@opt@@YAXPAUTRule@TRuleSet@TFootstepRules@TFootstepManager@@0@Z // FUNCTION: SHH360 0x82586c08
 template void opt::Destroy<TFootstepManager::TFootstepRules::TRuleSet::TRule*>(TFootstepManager::TFootstepRules::TRuleSet::TRule*, TFootstepManager::TFootstepRules::TRuleSet::TRule*);
-// FUNCTION: SHH 0x10597590 ?At@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QBEABUTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@H@Z
+// FUNCTION: SHH 0x10597590 ?At@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QBEABUTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@H@Z // FUNCTION: SHH360 0x82585790
 template TFootstepManager::TFootstepRules::TRuleSet::TMaterial const& TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>::At(int)const ;
-// FUNCTION: SHH 0x10597680 ?At@?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@QAEAAUTRuleSet@TFootstepRules@TFootstepManager@@H@Z
+// FUNCTION: SHH 0x10597680 ?At@?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@QAEAAUTRuleSet@TFootstepRules@TFootstepManager@@H@Z // FUNCTION: SHH360 0x82585840
 template TFootstepManager::TFootstepRules::TRuleSet& TArray<TFootstepManager::TFootstepRules::TRuleSet>::At(int);
-// FUNCTION: SHH 0x10597770 ??$Destroy@PAUTRuleSet@TFootstepRules@TFootstepManager@@@opt@@YAXPAUTRuleSet@TFootstepRules@TFootstepManager@@0@Z
+// FUNCTION: SHH 0x10597770 ??$Destroy@PAUTRuleSet@TFootstepRules@TFootstepManager@@@opt@@YAXPAUTRuleSet@TFootstepRules@TFootstepManager@@0@Z // FUNCTION: SHH360 0x825884a8
 template void opt::Destroy<TFootstepManager::TFootstepRules::TRuleSet*>(TFootstepManager::TFootstepRules::TRuleSet*, TFootstepManager::TFootstepRules::TRuleSet*);
-// FUNCTION: SHH 0x10597820 ??1?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@UAE@XZ
+// FUNCTION: SHH 0x10597820 ??1?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@UAE@XZ // FUNCTION: SHH360 0x825873c8
 template TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>::~TArray();
-// FUNCTION: SHH 0x10597920 ?OnHeapSwitch@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@UAEXXZ
+// FUNCTION: SHH 0x10597920 ?OnHeapSwitch@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@UAEXXZ // FUNCTION: SHH360 0x82585c30
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>::OnHeapSwitch();
-// FUNCTION: SHH 0x10597960 ?OnHeapReset@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@UAEXXZ
+// FUNCTION: SHH 0x10597960 ?OnHeapReset@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@UAEXXZ // FUNCTION: SHH360 0x82587468
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>::OnHeapReset();
-// FUNCTION: SHH 0x10597a30 ??1?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@UAE@XZ
+// FUNCTION: SHH 0x10597a30 ??1?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@UAE@XZ // FUNCTION: SHH360 0x825874f8
 template TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>::~TArray();
-// FUNCTION: SHH 0x10597b30 ?OnHeapSwitch@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@UAEXXZ
+// FUNCTION: SHH 0x10597b30 ?OnHeapSwitch@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@UAEXXZ // FUNCTION: SHH360 0x82585ca8
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>::OnHeapSwitch();
-// FUNCTION: SHH 0x10597b70 ?OnHeapReset@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@UAEXXZ
+// FUNCTION: SHH 0x10597b70 ?OnHeapReset@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@UAEXXZ // FUNCTION: SHH360 0x825875a0
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>::OnHeapReset();
-// FUNCTION: SHH 0x10597cc0 ??$Destroy@PAUTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@opt@@YAXPAUTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@0@Z
+// FUNCTION: SHH 0x10597cc0 ??$Destroy@PAUTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@opt@@YAXPAUTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@0@Z // FUNCTION: SHH360 0x82586c38
 template void opt::Destroy<TFootstepManager::TFootstepRules::TRuleSet::TMaterial*>(TFootstepManager::TFootstepRules::TRuleSet::TMaterial*, TFootstepManager::TFootstepRules::TRuleSet::TMaterial*);
-// FUNCTION: SHH 0x105980d0 ??$XML_ElementList@UTRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@H@Z
+// FUNCTION: SHH 0x105980d0 ??$XML_ElementList@UTRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // FUNCTION: SHH360 0x8258a960
 template void TXMLPropertyTextStreamReader::XML_ElementList<TFootstepManager::TFootstepRules::TRuleSet>(TXMLPropertyFormatter&, char const*, TArray<TFootstepManager::TFootstepRules::TRuleSet>&, int);
-// FUNCTION: SHH 0x105982a0 ??$XML_ElementList@UTRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@H@Z
+// FUNCTION: SHH 0x105982a0 ??$XML_ElementList@UTRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // FUNCTION: SHH360 0x8258a800
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TFootstepManager::TFootstepRules::TRuleSet>(TXMLPropertyFormatter&, char const*, TArray<TFootstepManager::TFootstepRules::TRuleSet>&, int);
-// FUNCTION: SHH 0x10598410 ??$XML_ElementList@UTRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@H@Z
+// FUNCTION: SHH 0x10598410 ??$XML_ElementList@UTRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // STUB: SHH360 0x8258a3a8
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TFootstepManager::TFootstepRules::TRuleSet>(TXMLPropertyFormatter&, char const*, TArray<TFootstepManager::TFootstepRules::TRuleSet>&, int);
-// FUNCTION: SHH 0x105985e0 ??$XML_ElementList@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z
+// FUNCTION: SHH 0x105985e0 ??$XML_ElementList@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // FUNCTION: SHH360 0x825891e8
 template void TXMLPropertyTextStreamReader::XML_ElementList<TFootstepManager::TFootstepRules::TRuleSet::TRule>(TXMLPropertyFormatter&, char const*, TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>&, int);
-// FUNCTION: SHH 0x10598820 ??$XML_ElementList@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z
+// FUNCTION: SHH 0x10598820 ??$XML_ElementList@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // FUNCTION: SHH360 0x82589378
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TFootstepManager::TFootstepRules::TRuleSet::TRule>(TXMLPropertyFormatter&, char const*, TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>&, int);
-// FUNCTION: SHH 0x10598940 ??$XML_ElementList@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z
+// FUNCTION: SHH 0x10598940 ??$XML_ElementList@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // STUB: SHH360 0x825894d0
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TFootstepManager::TFootstepRules::TRuleSet::TRule>(TXMLPropertyFormatter&, char const*, TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>&, int);
-// FUNCTION: SHH 0x10598b10 ??$XML_ElementList@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z
+// FUNCTION: SHH 0x10598b10 ??$XML_ElementList@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // FUNCTION: SHH360 0x82589790
 template void TXMLPropertyTextStreamReader::XML_ElementList<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>(TXMLPropertyFormatter&, char const*, TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>&, int);
-// FUNCTION: SHH 0x10598ca0 ??$XML_ElementList@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z
+// FUNCTION: SHH 0x10598ca0 ??$XML_ElementList@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // FUNCTION: SHH360 0x825898f0
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>(TXMLPropertyFormatter&, char const*, TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>&, int);
-// FUNCTION: SHH 0x10598dc0 ??$XML_ElementList@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z
+// FUNCTION: SHH 0x10598dc0 ??$XML_ElementList@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // STUB: SHH360 0x82589a18
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>(TXMLPropertyFormatter&, char const*, TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>&, int);
-// FUNCTION: SHH 0x10599830 ??0?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAE@XZ
+// FUNCTION: SHH 0x10599830 ??0?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAE@XZ // FUNCTION: SHH360 0x82585bd8
 template TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>::TArray();
-// FUNCTION: SHH 0x105998b0 ?SetLength@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXHABUTRule@TRuleSet@TFootstepRules@TFootstepManager@@@Z
+// FUNCTION: SHH 0x105998b0 ?SetLength@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXHABUTRule@TRuleSet@TFootstepRules@TFootstepManager@@@Z // FUNCTION: SHH360 0x82587f90
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>::SetLength(int, TFootstepManager::TFootstepRules::TRuleSet::TRule const&);
-// FUNCTION: SHH 0x105999f0 ??0?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QAE@XZ
+// FUNCTION: SHH 0x105999f0 ??0?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QAE@XZ // FUNCTION: SHH360 0x82585c50
 template TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>::TArray();
-// FUNCTION: SHH 0x10599a70 ?SetLength@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXHABUTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@Z
+// FUNCTION: SHH 0x10599a70 ?SetLength@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXHABUTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@Z // FUNCTION: SHH360 0x82588050
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>::SetLength(int, TFootstepManager::TFootstepRules::TRuleSet::TMaterial const&);
-// FUNCTION: SHH 0x10599b80 ?SetLength@?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@QAEXHABUTRuleSet@TFootstepRules@TFootstepManager@@@Z
+// FUNCTION: SHH 0x10599b80 ?SetLength@?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@QAEXHABUTRuleSet@TFootstepRules@TFootstepManager@@@Z // FUNCTION: SHH360 0x8258a668
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet>::SetLength(int, TFootstepManager::TFootstepRules::TRuleSet const&);
-// FUNCTION: SHH 0x1059a0d0 ??0?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x1059a0d0 ??0?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82588848
 template TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>::TArray(TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule> const&);
-// FUNCTION: SHH 0x1059a1a0 ?Add@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEHABUTRule@TRuleSet@TFootstepRules@TFootstepManager@@@Z
+// FUNCTION: SHH 0x1059a1a0 ?Add@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEHABUTRule@TRuleSet@TFootstepRules@TFootstepManager@@@Z // FUNCTION: SHH360 0x82588190
 template int TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>::Add(TFootstepManager::TFootstepRules::TRuleSet::TRule const&);
-// FUNCTION: SHH 0x1059a360 ?SetAllocLength@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXH@Z
+// FUNCTION: SHH 0x1059a360 ?SetAllocLength@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXH@Z // FUNCTION: SHH360 0x825879b8
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>::SetAllocLength(int);
-// FUNCTION: SHH 0x1059a4d0 ?Expand@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@AAEXH@Z
+// FUNCTION: SHH 0x1059a4d0 ?Expand@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@AAEXH@Z // STUB: SHH360 0x82587ab0
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>::Expand(int);
-// FUNCTION: SHH 0x1059a570 ??0?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x1059a570 ??0?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x825888b8
 template TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>::TArray(TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial> const&);
-// FUNCTION: SHH 0x1059a640 ?At@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEAAUTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@H@Z
+// FUNCTION: SHH 0x1059a640 ?At@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEAAUTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@H@Z // FUNCTION: SHH360 0x82585e28
 template TFootstepManager::TFootstepRules::TRuleSet::TMaterial& TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>::At(int);
-// FUNCTION: SHH 0x1059a730 ?Add@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEHABUTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@Z
+// FUNCTION: SHH 0x1059a730 ?Add@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEHABUTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@Z // FUNCTION: SHH360 0x82588280
 template int TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>::Add(TFootstepManager::TFootstepRules::TRuleSet::TMaterial const&);
-// FUNCTION: SHH 0x1059a8e0 ?Erase@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXPAUTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@0@Z
+// FUNCTION: SHH 0x1059a8e0 ?Erase@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXPAUTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@0@Z // FUNCTION: SHH360 0x82586c68
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>::Erase(TFootstepManager::TFootstepRules::TRuleSet::TMaterial*, TFootstepManager::TFootstepRules::TRuleSet::TMaterial*);
-// FUNCTION: SHH 0x1059a9d0 ?SetAllocLength@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXH@Z
+// FUNCTION: SHH 0x1059a9d0 ?SetAllocLength@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXH@Z // FUNCTION: SHH360 0x82587b58
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>::SetAllocLength(int);
-// FUNCTION: SHH 0x1059aba0 ?Expand@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@AAEXH@Z
+// FUNCTION: SHH 0x1059aba0 ?Expand@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@AAEXH@Z // STUB: SHH360 0x82587cb0
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>::Expand(int);
-// FUNCTION: SHH 0x1059ac40 ?Add@?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@QAEHABUTRuleSet@TFootstepRules@TFootstepManager@@@Z
+// FUNCTION: SHH 0x1059ac40 ?Add@?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@QAEHABUTRuleSet@TFootstepRules@TFootstepManager@@@Z // FUNCTION: SHH360 0x8258a728
 template int TArray<TFootstepManager::TFootstepRules::TRuleSet>::Add(TFootstepManager::TFootstepRules::TRuleSet const&);
-// FUNCTION: SHH 0x1059aee0 ?Erase@?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@QAEXPAUTRuleSet@TFootstepRules@TFootstepManager@@0@Z
+// FUNCTION: SHH 0x1059aee0 ?Erase@?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@QAEXPAUTRuleSet@TFootstepRules@TFootstepManager@@0@Z // FUNCTION: SHH360 0x82589c90
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet>::Erase(TFootstepManager::TFootstepRules::TRuleSet*, TFootstepManager::TFootstepRules::TRuleSet*);
-// FUNCTION: SHH 0x1059afe0 ?SetAllocLength@?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@QAEXH@Z
+// FUNCTION: SHH 0x1059afe0 ?SetAllocLength@?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@QAEXH@Z // FUNCTION: SHH360 0x8258a158
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet>::SetAllocLength(int);
-// FUNCTION: SHH 0x1059b190 ?Expand@?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@AAEXH@Z
+// FUNCTION: SHH 0x1059b190 ?Expand@?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@AAEXH@Z // STUB: SHH360 0x8258a270
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet>::Expand(int);
-// FUNCTION: SHH 0x1059b570 ??4?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x1059b570 ??4?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82588928
 template TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>& TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>::operator=(TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule> const&);
-// FUNCTION: SHH 0x1059b650 ?Add@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x1059b650 ?Add@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82588558
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>::Add(TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule> const&);
-// FUNCTION: SHH 0x1059b6e0 ?Allocate@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@CAPAUTRule@TRuleSet@TFootstepRules@TFootstepManager@@H@Z
+// FUNCTION: SHH 0x1059b6e0 ?Allocate@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@CAPAUTRule@TRuleSet@TFootstepRules@TFootstepManager@@H@Z // FUNCTION: SHH360 0x82585f40
 template TFootstepManager::TFootstepRules::TRuleSet::TRule* TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>::Allocate(int);
-// FUNCTION: SHH 0x1059b730 ?MoveToNewBuffer@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@AAEXXZ
+// FUNCTION: SHH 0x1059b730 ?MoveToNewBuffer@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@AAEXXZ // FUNCTION: SHH360 0x82587d58
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>::MoveToNewBuffer();
-// FUNCTION: SHH 0x1059b870 ??4?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x1059b870 ??4?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x825889b8
 template TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>& TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>::operator=(TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial> const&);
-// FUNCTION: SHH 0x1059b950 ?Add@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x1059b950 ?Add@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x825885c0
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>::Add(TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial> const&);
-// FUNCTION: SHH 0x1059b9e0 ?Allocate@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@CAPAUTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@H@Z
+// FUNCTION: SHH 0x1059b9e0 ?Allocate@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@CAPAUTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@H@Z // FUNCTION: SHH360 0x82585f68
 template TFootstepManager::TFootstepRules::TRuleSet::TMaterial* TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>::Allocate(int);
-// FUNCTION: SHH 0x1059ba30 ?MoveToNewBuffer@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@AAEXXZ
+// FUNCTION: SHH 0x1059ba30 ?MoveToNewBuffer@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@AAEXXZ // FUNCTION: SHH360 0x82587de8
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>::MoveToNewBuffer();
-// FUNCTION: SHH 0x1059bbc0 ?Allocate@?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@CAPAUTRuleSet@TFootstepRules@TFootstepManager@@H@Z
+// FUNCTION: SHH 0x1059bbc0 ?Allocate@?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@CAPAUTRuleSet@TFootstepRules@TFootstepManager@@H@Z // FUNCTION: SHH360 0x82585f98
 template TFootstepManager::TFootstepRules::TRuleSet* TArray<TFootstepManager::TFootstepRules::TRuleSet>::Allocate(int);
-// FUNCTION: SHH 0x1059bc10 ?MoveToNewBuffer@?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@AAEXXZ
+// FUNCTION: SHH 0x1059bc10 ?MoveToNewBuffer@?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@AAEXXZ // FUNCTION: SHH360 0x8258a318
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet>::MoveToNewBuffer();
-// FUNCTION: SHH 0x1059bd70 ?Reset@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXXZ
+// FUNCTION: SHH 0x1059bd70 ?Reset@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXXZ // FUNCTION: SHH360 0x82586e28
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>::Reset();
-// FUNCTION: SHH 0x1059be30 ??$Add@PBUTRule@TRuleSet@TFootstepRules@TFootstepManager@@@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXPBUTRule@TRuleSet@TFootstepRules@TFootstepManager@@0@Z
+// FUNCTION: SHH 0x1059be30 ??$Add@PBUTRule@TRuleSet@TFootstepRules@TFootstepManager@@@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXPBUTRule@TRuleSet@TFootstepRules@TFootstepManager@@0@Z // FUNCTION: SHH360 0x82588388
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>::Add<TFootstepManager::TFootstepRules::TRuleSet::TRule const*>(TFootstepManager::TFootstepRules::TRuleSet::TRule const*, TFootstepManager::TFootstepRules::TRuleSet::TRule const*);
-// FUNCTION: SHH 0x1059bf30 ?Reset@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXXZ
+// FUNCTION: SHH 0x1059bf30 ?Reset@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXXZ // FUNCTION: SHH360 0x82586eb8
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>::Reset();
-// FUNCTION: SHH 0x1059bff0 ??$Add@PBUTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXPBUTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@0@Z
+// FUNCTION: SHH 0x1059bff0 ??$Add@PBUTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXPBUTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@0@Z // FUNCTION: SHH360 0x825883c8
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>::Add<TFootstepManager::TFootstepRules::TRuleSet::TMaterial const*>(TFootstepManager::TFootstepRules::TRuleSet::TMaterial const*, TFootstepManager::TFootstepRules::TRuleSet::TMaterial const*);
-// FUNCTION: SHH 0x10597190 ??_G?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10597c40 ??_G?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10597c80 ??_E?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10597190 ??_G?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825887f8
+// FUNCTION: SHH 0x10597c40 ??_G?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82587638
+// FUNCTION: SHH 0x10597c80 ??_E?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82587688
 
 // Compiler-generated record operations.
-// FUNCTION: SHH 0x10595ba0 ??1TFootstepEffect@TFootstepManager@@QAE@XZ
-// FUNCTION: SHH 0x10599680 ??4TRule@TRuleSet@TFootstepRules@TFootstepManager@@QAEAAU0123@ABU0123@@Z
-// FUNCTION: SHH 0x10599710 ??1TRuleSet@TFootstepRules@TFootstepManager@@QAE@XZ
-// FUNCTION: SHH 0x10599770 ??1TRule@TRuleSet@TFootstepRules@TFootstepManager@@QAE@XZ
-// FUNCTION: SHH 0x10599810 ??1TMaterial@TRuleSet@TFootstepRules@TFootstepManager@@QAE@XZ
-// FUNCTION: SHH 0x10599ff0 ??0TRule@TRuleSet@TFootstepRules@TFootstepManager@@QAE@ABU0123@@Z
+// FUNCTION: SHH 0x10595ba0 ??1TFootstepEffect@TFootstepManager@@QAE@XZ // FUNCTION: SHH360 0x82585418
+// FUNCTION: SHH 0x10599680 ??4TRule@TRuleSet@TFootstepRules@TFootstepManager@@QAEAAU0123@ABU0123@@Z // FUNCTION: SHH360 0x82585af8
+// FUNCTION: SHH 0x10599710 ??1TRuleSet@TFootstepRules@TFootstepManager@@QAE@XZ // FUNCTION: SHH360 0x82587920
+// FUNCTION: SHH 0x10599770 ??1TRule@TRuleSet@TFootstepRules@TFootstepManager@@QAE@XZ // FUNCTION: SHH360 0x82585b70
+// FUNCTION: SHH 0x10599810 ??1TMaterial@TRuleSet@TFootstepRules@TFootstepManager@@QAE@XZ // FUNCTION: SHH360 0x82585bc0
+// FUNCTION: SHH 0x10599ff0 ??0TRule@TRuleSet@TFootstepRules@TFootstepManager@@QAE@ABU0123@@Z // FUNCTION: SHH360 0x82585cc8
 
-// FUNCTION: SHH 0x10596180 ?Find@?$THash@PAUTFXHandle@@@@QAE_NAAPAUTFXHandle@@I@Z
-// FUNCTION: SHH 0x10596330 ??$XML_ElementList@UTRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@H@Z
-// FUNCTION: SHH 0x10597f00 ?FindItem@?$THash@PAUTFXHandle@@@@QBE?AUiterator@1@I@Z
-// FUNCTION: SHH 0x10597fc0 ?AllocNode@?$THash@PAUTFXHandle@@@@IAEPAUTHashNode@1@XZ
-// FUNCTION: SHH 0x1059b7b0 ??$UninitializedCopy@PAUTRule@TRuleSet@TFootstepRules@TFootstepManager@@PAU1234@@opt@@YAXPAUTRule@TRuleSet@TFootstepRules@TFootstepManager@@00@Z
-// FUNCTION: SHH 0x1059bb10 ??$Move@PAUTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@PAU1234@@opt@@YAXPAUTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@00@Z
-// FUNCTION: SHH 0x1059bc90 ??$UninitializedCopy@PAUTRuleSet@TFootstepRules@TFootstepManager@@PAU123@@opt@@YAXPAUTRuleSet@TFootstepRules@TFootstepManager@@00@Z
-// FUNCTION: SHH 0x1059be70 ??$MoveOpt@PAUTRule@TRuleSet@TFootstepRules@TFootstepManager@@PAU1234@@detail@opt@@YAXPAUTRule@TRuleSet@TFootstepRules@TFootstepManager@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x1059c030 ??$MoveOpt@PAUTRuleSet@TFootstepRules@TFootstepManager@@PAU123@@detail@opt@@YAXPAUTRuleSet@TFootstepRules@TFootstepManager@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x10596180 ?Find@?$THash@PAUTFXHandle@@@@QAE_NAAPAUTFXHandle@@I@Z // FUNCTION: SHH360 0x82587f00
+// FUNCTION: SHH 0x10596330 ??$XML_ElementList@UTRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // STUB: SHH360 0x8258ab08
+// FUNCTION: SHH 0x10597f00 ?FindItem@?$THash@PAUTFXHandle@@@@QBE?AUiterator@1@I@Z // FUNCTION: SHH360 0x82587820
+// FUNCTION: SHH 0x10597fc0 ?AllocNode@?$THash@PAUTFXHandle@@@@IAEPAUTHashNode@1@XZ // FUNCTION: SHH360 0x825859f0
+// FUNCTION: SHH 0x1059b7b0 ??$UninitializedCopy@PAUTRule@TRuleSet@TFootstepRules@TFootstepManager@@PAU1234@@opt@@YAXPAUTRule@TRuleSet@TFootstepRules@TFootstepManager@@00@Z // FUNCTION: SHH360 0x82586d50
+// FUNCTION: SHH 0x1059bb10 ??$Move@PAUTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@PAU1234@@opt@@YAXPAUTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@00@Z // FUNCTION: SHH360 0x82586df8
+// FUNCTION: SHH 0x1059bc90 ??$UninitializedCopy@PAUTRuleSet@TFootstepRules@TFootstepManager@@PAU123@@opt@@YAXPAUTRuleSet@TFootstepRules@TFootstepManager@@00@Z // FUNCTION: SHH360 0x82589f58
+// FUNCTION: SHH 0x1059be70 ??$MoveOpt@PAUTRule@TRuleSet@TFootstepRules@TFootstepManager@@PAU1234@@detail@opt@@YAXPAUTRule@TRuleSet@TFootstepRules@TFootstepManager@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x825864d8
+// FUNCTION: SHH 0x1059c030 ??$MoveOpt@PAUTRuleSet@TFootstepRules@TFootstepManager@@PAU123@@detail@opt@@YAXPAUTRuleSet@TFootstepRules@TFootstepManager@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82589db8
 
-// FUNCTION: SHH 0x10595bc0 ??C?$TResource@UTFootstepRules@TFootstepManager@@@@QAEPAUTFootstepRules@TFootstepManager@@XZ
+// FUNCTION: SHH 0x10595bc0 ??C?$TResource@UTFootstepRules@TFootstepManager@@@@QAEPAUTFootstepRules@TFootstepManager@@XZ // STUB: SHH360 0x82585458
 template TFootstepManager::TFootstepRules* TResource<TFootstepManager::TFootstepRules>::operator->();
-// FUNCTION: SHH 0x1059b230 ??$Serialize@UTFootstepRules@TFootstepManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTFootstepRules@TFootstepManager@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x1059b230 ??$Serialize@UTFootstepRules@TFootstepManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTFootstepRules@TFootstepManager@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8258acf8
 template void TXMLPropertyTextStreamWriter::Serialize<TFootstepManager::TFootstepRules>(TXMLPropertyFormatter&, char const*, TFootstepManager::TFootstepRules&, TArchive&);
 
-// FUNCTION: SHH 0x10596530 ??$XML_ElementList@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z
-// FUNCTION: SHH 0x10596730 ??$XML_ElementList@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z
-// FUNCTION: SHH 0x10596930 ??$XML_DeserializeFromResource@UTFootstepRules@TFootstepManager@@@TXMLDataLoader@@SA_NPBDAAUTFootstepRules@TFootstepManager@@AAUTArchive@@HABUTFileName@@I_N@Z
-// FUNCTION: SHH 0x10598f90 ??$XML_DeserializeBinary@UTFootstepRules@TFootstepManager@@@TXMLPropertyArchiveHandler@@QAE_NAAUTFootstepRules@TFootstepManager@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x10596530 ??$XML_ElementList@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // STUB: SHH360 0x82589e18
+// FUNCTION: SHH 0x10596730 ??$XML_ElementList@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // STUB: SHH360 0x82589eb8
+// FUNCTION: SHH 0x10596930 ??$XML_DeserializeFromResource@UTFootstepRules@TFootstepManager@@@TXMLDataLoader@@SA_NPBDAAUTFootstepRules@TFootstepManager@@AAUTArchive@@HABUTFileName@@I_N@Z // STUB: SHH360 0x8258b608
+// FUNCTION: SHH 0x10598f90 ??$XML_DeserializeBinary@UTFootstepRules@TFootstepManager@@@TXMLPropertyArchiveHandler@@QAE_NAAUTFootstepRules@TFootstepManager@@AAUTArchive@@@Z // STUB: SHH360 0x8258b0e8
 #include "XMLDataLoader.hpp"
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TFootstepManager::TFootstepRules>(TFootstepManager::TFootstepRules&, TArchive&);
-// FUNCTION: SHH 0x105991e0 ??$XML_DeserializeText@UTFootstepRules@TFootstepManager@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTFootstepRules@TFootstepManager@@AAUTArchive@@HPAUTSaxParserInterface@@@Z
+// FUNCTION: SHH 0x105991e0 ??$XML_DeserializeText@UTFootstepRules@TFootstepManager@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTFootstepRules@TFootstepManager@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x8258b540
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TFootstepManager::TFootstepRules>(char const*, TFootstepManager::TFootstepRules&, TArchive&, int, TSaxParserInterface*);
-// FUNCTION: SHH 0x10599cf0 ??$Serialize@UTFootstepRules@TFootstepManager@@@TXMLPropertyFormatter@@AAEXPBDAAUTFootstepRules@TFootstepManager@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x10599cf0 ??$Serialize@UTFootstepRules@TFootstepManager@@@TXMLPropertyFormatter@@AAEXPBDAAUTFootstepRules@TFootstepManager@@AAUTArchive@@@Z // STUB: SHH360 0x8258ae40
 template void TXMLPropertyFormatter::Serialize<TFootstepManager::TFootstepRules>(char const*, TFootstepManager::TFootstepRules&, TArchive&);
-// FUNCTION: SHH 0x10599e00 ??$XML_DeserializeText@UTFootstepRules@TFootstepManager@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTFootstepRules@TFootstepManager@@AAUTTextReader@@PAUTSaxParserInterface@@@Z
+// FUNCTION: SHH 0x10599e00 ??$XML_DeserializeText@UTFootstepRules@TFootstepManager@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTFootstepRules@TFootstepManager@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x8258b480
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TFootstepManager::TFootstepRules>(char const*, TFootstepManager::TFootstepRules&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x10599ef0 ??$XML_SerializeBinary@UTFootstepRules@TFootstepManager@@@TXMLPropertyArchiveHandler@@QAE_NAAUTFootstepRules@TFootstepManager@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x10599ef0 ??$XML_SerializeBinary@UTFootstepRules@TFootstepManager@@@TXMLPropertyArchiveHandler@@QAE_NAAUTFootstepRules@TFootstepManager@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8258aed8
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TFootstepManager::TFootstepRules>(TFootstepManager::TFootstepRules&, TArchive&);
-// FUNCTION: SHH 0x1059b390 ??$Deserialize@UTFootstepRules@TFootstepManager@@@TXMLPropertyFormatter@@AAEXPBDAAUTFootstepRules@TFootstepManager@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH 0x1059b390 ??$Deserialize@UTFootstepRules@TFootstepManager@@@TXMLPropertyFormatter@@AAEXPBDAAUTFootstepRules@TFootstepManager@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x8258afb8
 template void TXMLPropertyFormatter::Deserialize<TFootstepManager::TFootstepRules>(char const*, TFootstepManager::TFootstepRules&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x10599310 ??$XML_SerializeBinaryOnlyIfNeeded@UTFootstepRules@TFootstepManager@@@TXMLDataLoader@@SAXAAUTFootstepRules@TFootstepManager@@ABUTFileName@@I@Z
+// FUNCTION: SHH 0x10599310 ??$XML_SerializeBinaryOnlyIfNeeded@UTFootstepRules@TFootstepManager@@@TXMLDataLoader@@SAXAAUTFootstepRules@TFootstepManager@@ABUTFileName@@I@Z // STUB: SHH360 0x8258b270
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TFootstepManager::TFootstepRules>(TFootstepManager::TFootstepRules&, const TFileName&, unsigned int);
 // FUNCTION: SHH 0x105953c0 static ValidateName

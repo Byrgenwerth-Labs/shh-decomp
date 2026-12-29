@@ -23,7 +23,7 @@ static int L_StringSort(const TString* p1, const TString* p2) // FUNCTION: SHH 0
 	return StrICmp(**p1, **p2);
 }
 
-bool TConsoleCommandHelp::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10f5fbb0
+bool TConsoleCommandHelp::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10f5fbb0 // FUNCTION: SHH360 0x829ede40
 {
 	g_lpConsole->printf("");
 	g_lpConsole->printf("Available commands:");
@@ -45,7 +45,7 @@ bool TConsoleCommandHelp::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH
 
 }
 
-bool TConsoleCommandListVars::Execute(const TArray<TString>& args) // FUNCTION: SHH 0x10f5fdd0
+bool TConsoleCommandListVars::Execute(const TArray<TString>& args) // FUNCTION: SHH 0x10f5fdd0 // FUNCTION: SHH360 0x829ed4e0
 {
 	TArray<TString> varList;
 	g_lpConsole->Variables().GetList(varList);
@@ -67,12 +67,12 @@ bool TConsoleCommandListVars::Execute(const TArray<TString>& args) // FUNCTION: 
 
 
 
-TConsoleCommandSet::TConsoleCommandSet() // FUNCTION: SHH 0x10f5ff30
+TConsoleCommandSet::TConsoleCommandSet() // FUNCTION: SHH 0x10f5ff30 // FUNCTION: SHH360 0x829ecc30
 {
 	m_strUsage.Set("set <variable> <value>");
 }
 
-bool TConsoleCommandSet::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10f5ffa0
+bool TConsoleCommandSet::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10f5ffa0 // FUNCTION: SHH360 0x829ed6e0
 {
 	if (dArgs.Length() > 1)
 	{
@@ -124,7 +124,7 @@ bool TConsoleCommandSet::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 
 
 }
 
-void TConsoleCommandSet::GetCompletions(char* lpszCmd, TArray<TString>* lpdMatches) // FUNCTION: SHH 0x10f60280
+void TConsoleCommandSet::GetCompletions(char* lpszCmd, TArray<TString>* lpdMatches) // FUNCTION: SHH 0x10f60280 // FUNCTION: SHH360 0x829eda48
 {
 	lpdMatches->Clear();
 	g_lpConsole->Variables().GetByPattern(lpszCmd, *lpdMatches);
@@ -140,12 +140,12 @@ void TConsoleCommandSet::GetCompletions(char* lpszCmd, TArray<TString>* lpdMatch
 
 
 
-TConsoleCommandShow::TConsoleCommandShow() // FUNCTION: SHH 0x10f602e0
+TConsoleCommandShow::TConsoleCommandShow() // FUNCTION: SHH 0x10f602e0 // FUNCTION: SHH360 0x829ec9f8
 {
 	m_strUsage.Set("show <variable>");
 }
 
-bool TConsoleCommandShow::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10f60350
+bool TConsoleCommandShow::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10f60350 // FUNCTION: SHH360 0x829edad8
 {
 	if (dArgs.Length() > 1)
 	{
@@ -178,7 +178,7 @@ bool TConsoleCommandShow::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH
 
 }
 
-void TConsoleCommandShow::GetCompletions(char* lpszCmd, TArray<TString>* lpdMatches) // FUNCTION: SHH 0x10f60590
+void TConsoleCommandShow::GetCompletions(char* lpszCmd, TArray<TString>* lpdMatches) // FUNCTION: SHH 0x10f60590 // FUNCTION: SHH360 0x829eddb0
 {
 	lpdMatches->Clear();
 	g_lpConsole->Variables().GetByPattern(lpszCmd, *lpdMatches);
@@ -195,12 +195,12 @@ void TConsoleCommandShow::GetCompletions(char* lpszCmd, TArray<TString>* lpdMatc
 
 
 
-TConsoleCommandMoveWindow::TConsoleCommandMoveWindow() // FUNCTION: SHH 0x10f605f0
+TConsoleCommandMoveWindow::TConsoleCommandMoveWindow() // FUNCTION: SHH 0x10f605f0 // FUNCTION: SHH360 0x829eca70
 {
 	m_strUsage.Set("move_window <window name> <x> <y>");
 }
 
-bool TConsoleCommandMoveWindow::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10f60660
+bool TConsoleCommandMoveWindow::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10f60660 // FUNCTION: SHH360 0x829ecca8
 {
 	if (dArgs.Length() < 2)
 	{
@@ -293,12 +293,12 @@ bool TConsoleCommandMoveWindow::Execute(const TArray<TString>& dArgs) // FUNCTIO
 
 
 
-TConsoleCommandSizeWindow::TConsoleCommandSizeWindow() // FUNCTION: SHH 0x10f60a10
+TConsoleCommandSizeWindow::TConsoleCommandSizeWindow() // FUNCTION: SHH 0x10f60a10 // FUNCTION: SHH360 0x829ecae8
 {
 	m_strUsage.Set("size_window <window name> <x> <y>");
 }
 
-bool TConsoleCommandSizeWindow::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10f60a80
+bool TConsoleCommandSizeWindow::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10f60a80 // STUB: SHH360 0x829ed058
 {
 	if (dArgs.Length() < 2)
 	{
@@ -383,14 +383,14 @@ bool TConsoleCommandSizeWindow::Execute(const TArray<TString>& dArgs) // FUNCTIO
 
 
 
-bool TConsoleCommandSavePrefs::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10f60d80
+bool TConsoleCommandSavePrefs::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10f60d80 // FUNCTION: SHH360 0x829ecb60
 {
 	g_lpConsole->SavePreferences();
 	g_lpConsole->printf("Preferences saved");
 	return true;
 }
 
-bool TConsoleCommandSaveVars::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10f60dc0
+bool TConsoleCommandSaveVars::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10f60dc0 // FUNCTION: SHH360 0x829ecbc0
 {
 	g_lpConsole->SaveVariables();
 	g_lpConsole->printf("Variables saved");

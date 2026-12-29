@@ -16,6 +16,6 @@ struct TRndMaterial_Particle_Billboard : public TRndMaterial_Particle
 
 
 
-inline unsigned int TRndMaterial_Particle_Billboard::GetVersion() { return 1; } // FUNCTION: SHH 0x110c6c80
+inline unsigned int TRndMaterial_Particle_Billboard::GetVersion() { return 1; } // FUNCTION: SHH 0x110c6c80 // FUNCTION: SHH360 0x828f0178
 
 #endif

@@ -12,7 +12,7 @@
 #include "../../../Slayer/Engine/eGraphics/Scene/RndSector.h"
 #include "../../../Slayer/Engine/eGraphics/VisualHints/RndVisualHint_GroundFogHole.h"
 #include "../../GMesh/GMMesh.h"
-INSTANCE_IMPLEMENT(IGroundFogControl, IEntity) // FUNCTION: SHH 0x1029c4d0 // FUNCTION: SHH 0x1029c4e0 // FUNCTION: SHH 0x1029c4f0 // FUNCTION: SHH 0x1029c500 // FUNCTION: SHH 0x1029c510
+INSTANCE_IMPLEMENT(IGroundFogControl, IEntity) // FUNCTION: SHH 0x1029c4d0 // FUNCTION: SHH 0x1029c4e0 // FUNCTION: SHH 0x1029c4f0 // FUNCTION: SHH 0x1029c500 // FUNCTION: SHH 0x1029c510 // FUNCTION: SHH360 0x82380c30 // FUNCTION: SHH360 0x82380c40 // FUNCTION: SHH360 0x82380c50 // FUNCTION: SHH360 0x82380c58 // STUB: SHH360 0x82380c68
 // flags: /D RND_EXTERNAL
 
 
@@ -44,7 +44,7 @@ INSTANCE_IMPLEMENT(IGroundFogControl, IEntity) // FUNCTION: SHH 0x1029c4d0 // FU
 
 
 
-IGroundFogControl::IGroundFogControl() // FUNCTION: SHH 0x1029c550
+IGroundFogControl::IGroundFogControl() // FUNCTION: SHH 0x1029c550 // FUNCTION: SHH360 0x82380ee8
 	: m_pRndMeshStatic(0), m_pFogObject(0), m_pObjectToCenterOn(0),
 	  m_FogHoleDelayTime(1.0f), m_FogHoleDelayTimer(0.0f), m_ForwardTime(15.0f), m_ReverseTime(15.0f),
 	  m_Timer(0.0f), m_StartHeight(50.0f), m_EndHeight(0.0f), m_StartSize(1000.0f), m_EndSize(0.0f),
@@ -52,7 +52,7 @@ IGroundFogControl::IGroundFogControl() // FUNCTION: SHH 0x1029c550
 	  m_IsReversed(false), m_IsFading(false), m_StartOff(false), m_EndOff(false)
 {}
 
-IGroundFogControl::~IGroundFogControl() // FUNCTION: SHH 0x1029c730
+IGroundFogControl::~IGroundFogControl() // FUNCTION: SHH 0x1029c730 // FUNCTION: SHH360 0x823810e0
 {
 }
 
@@ -71,7 +71,7 @@ void IGroundFogControl::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) /
 
 
 
-void IGroundFogControl::Prop_Serialize() // FUNCTION: SHH 0x1029c910
+void IGroundFogControl::Prop_Serialize() // FUNCTION: SHH 0x1029c910 // FUNCTION: SHH360 0x82381df0
 {
 	IObject::Prop_Serialize();
 	TProperty* pProp = 0;
@@ -101,7 +101,7 @@ void IGroundFogControl::Prop_Serialize() // FUNCTION: SHH 0x1029c910
 
 
 
-bool IGroundFogControl::Init() // FUNCTION: SHH 0x1029cdf0
+bool IGroundFogControl::Init() // FUNCTION: SHH 0x1029cdf0 // FUNCTION: SHH360 0x823813d0
 {
 	if (!IEntity::Init())
 		return false;
@@ -116,7 +116,7 @@ bool IGroundFogControl::Init() // FUNCTION: SHH 0x1029cdf0
 
 
 
-void IGroundFogControl::InitInLevel() // FUNCTION: SHH 0x1029ce80
+void IGroundFogControl::InitInLevel() // FUNCTION: SHH 0x1029ce80 // STUB: SHH360 0x82381448
 {
 	IObject::InitInLevel();
 
@@ -170,7 +170,7 @@ void IGroundFogControl::InitInLevel() // FUNCTION: SHH 0x1029ce80
 
 
 
-void IGroundFogControl::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1029d290
+void IGroundFogControl::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1029d290 // STUB: SHH360 0x82381810
 {
 	IObject::Tick(params);
 
@@ -357,7 +357,7 @@ void IGroundFogControl::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1029
 
 
 
-void IGroundFogControl::Trigger() // FUNCTION: SHH 0x1029dac0
+void IGroundFogControl::Trigger() // FUNCTION: SHH 0x1029dac0 // STUB: SHH360 0x82381b58
 {
 	IObject::Trigger();
 
@@ -409,7 +409,7 @@ void IGroundFogControl::Trigger() // FUNCTION: SHH 0x1029dac0
 
 
 
-void IGroundFogControl::UnTrigger() // FUNCTION: SHH 0x1029dc60
+void IGroundFogControl::UnTrigger() // FUNCTION: SHH 0x1029dc60 // FUNCTION: SHH360 0x82380c98
 {
 	IEntity::UnTrigger();
 
@@ -426,21 +426,21 @@ void IGroundFogControl::UnTrigger() // FUNCTION: SHH 0x1029dc60
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1029e410 ??_EIGroundFogControl@@UAEPAXI@Z
-// FUNCTION: SHH 0x1029e930 ??_GTRndVisualHint_GroundFogHole@@UAEPAXI@Z
-// FUNCTION: SHH 0x1029eed0 ??_E?$TScriptDefTemplate@UIGroundFogControl@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x1029e410 ??_EIGroundFogControl@@UAEPAXI@Z // FUNCTION: SHH360 0x82381368
+// FUNCTION: SHH 0x1029e930 ??_GTRndVisualHint_GroundFogHole@@UAEPAXI@Z // FUNCTION: SHH360 0x82380a40
+// FUNCTION: SHH 0x1029eed0 ??_E?$TScriptDefTemplate@UIGroundFogControl@@@@UAEPAXI@Z // STUB: SHH360 0x82380e38
 
-// FUNCTION: SHH 0x1029e450 ?GetMesh@TRndModel@@QBEPAUTRndMeshStatic@@G@Z
-// FUNCTION: SHH 0x1029e960 ??D?$TResource@UTRndModel@@@@QAEAAUTRndModel@@XZ
+// FUNCTION: SHH 0x1029e450 ?GetMesh@TRndModel@@QBEPAUTRndMeshStatic@@G@Z // STUB: SHH360 0x82380b18
+// FUNCTION: SHH 0x1029e960 ??D?$TResource@UTRndModel@@@@QAEAAUTRndModel@@XZ // STUB: SHH360 0x82381128
 template TRndModel& TResource<TRndModel>::operator*();
-// FUNCTION: SHH 0x1029ea10 ??D?$TResource@UTRndWorld@@@@QAEAAUTRndWorld@@XZ
+// FUNCTION: SHH 0x1029ea10 ??D?$TResource@UTRndWorld@@@@QAEAAUTRndWorld@@XZ // STUB: SHH360 0x823811a8
 struct TRndWorld;
 template TRndWorld& TResource<TRndWorld>::operator*();
-// FUNCTION: SHH 0x1029eac0 ??$Prop_AddInstPtr@UIMesh@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIMesh@@@@G@Z
+// FUNCTION: SHH 0x1029eac0 ??$Prop_AddInstPtr@UIMesh@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIMesh@@@@G@Z // FUNCTION: SHH360 0x82381d48
 template TProperty* TScriptDef::Prop_AddInstPtr<IMesh>(const char*, IInstancePtr<IMesh>&, unsigned short);
-// FUNCTION: SHH 0x1029eb80 ?CreateInstance@?$TScriptDefTemplate@UIGroundFogControl@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x1029eb80 ?CreateInstance@?$TScriptDefTemplate@UIGroundFogControl@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82380d60
 template IInstance* TScriptDefTemplate<IGroundFogControl>::CreateInstance();
-// FUNCTION: SHH 0x1029ed00 ?GetTypeInfo@?$TScriptDefTemplate@UIGroundFogControl@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x1029ed00 ?GetTypeInfo@?$TScriptDefTemplate@UIGroundFogControl@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82381228
 template TTypeInfoPrim TScriptDefTemplate<IGroundFogControl>::GetTypeInfo();
-// FUNCTION: SHH 0x1029ed30 ?CreateDefaultInstance@?$TScriptDefTemplate@UIGroundFogControl@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x1029ed30 ?CreateDefaultInstance@?$TScriptDefTemplate@UIGroundFogControl@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82381260
 template IInstance* TScriptDefTemplate<IGroundFogControl>::CreateDefaultInstance();

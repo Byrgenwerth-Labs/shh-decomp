@@ -4,7 +4,7 @@
 #include "StdDynArray.hpp"
 
 
-float CubicInterpolate(float x, float v0, float v1, float v2, float v3) // FUNCTION: SHH 0x10cae700
+float CubicInterpolate(float x, float v0, float v1, float v2, float v3) // FUNCTION: SHH 0x10cae700 // FUNCTION: SHH360 0x82c3d678
 {
 	float fP = (v3 - v2) - (v0 - v1);
 	float fQ = (v0 - v1) - fP;
@@ -18,16 +18,16 @@ float CubicInterpolate(float x, float v0, float v1, float v2, float v3) // FUNCT
 
 
 
-TSplineCubic::TSplineCubic() // FUNCTION: SHH 0x10cae7d0
+TSplineCubic::TSplineCubic() // FUNCTION: SHH 0x10cae7d0 // FUNCTION: SHH360 0x82c3d6a8
 {
 	m_eAxisMode = 0;
 }
 
-TSplineCubic::~TSplineCubic() // FUNCTION: SHH 0x10cae800
+TSplineCubic::~TSplineCubic() // FUNCTION: SHH 0x10cae800 // FUNCTION: SHH360 0x82c3d6f8
 {
 }
 
-TVector TSplineCubic::Interpolate(float fPortion, int nStartKnot) // FUNCTION: SHH 0x10cae840
+TVector TSplineCubic::Interpolate(float fPortion, int nStartKnot) // FUNCTION: SHH 0x10cae840 // FUNCTION: SHH360 0x82c3d768
 {
 	TVector newVector;
 	if (nStartKnot >= 0 && nStartKnot < m_vKnotList.Length() - 1)
@@ -85,4 +85,4 @@ TVector TSplineCubic::Interpolate(float fPortion, int nStartKnot) // FUNCTION: S
 	return newVector;
 }
 
-// FUNCTION: SHH 0x10cae810 ??_ETSplineCubic@@UAEPAXI@Z
+// FUNCTION: SHH 0x10cae810 ??_ETSplineCubic@@UAEPAXI@Z // FUNCTION: SHH360 0x82c3d708

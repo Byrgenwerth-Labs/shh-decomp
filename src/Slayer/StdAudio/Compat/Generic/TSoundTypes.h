@@ -19,10 +19,10 @@ struct TSoundEmitterParams : public TPropertyGroupInterface
 
 struct TSoundListener_Base
 {
-	virtual void SetPositionMatrix(const TMatrix4& mat) { position = mat; } // FUNCTION: SHH 0x10c8b1b0
-	virtual const TMatrix4& GetPositionMatrix() const { return position; } // FUNCTION: SHH 0x10c8b1e0
-	virtual void SetVelocity(const TVector& vel) { velocity = vel; } // FUNCTION: SHH 0x10c8b200
-	virtual const TVector& GetVelocity() const { return velocity; } // FUNCTION: SHH 0x10c8b240
+	virtual void SetPositionMatrix(const TMatrix4& mat) { position = mat; } // FUNCTION: SHH 0x10c8b1b0 // FUNCTION: SHH360 0x82bf6b00
+	virtual const TMatrix4& GetPositionMatrix() const { return position; } // FUNCTION: SHH 0x10c8b1e0 // FUNCTION: SHH360 0x82bf6b28
+	virtual void SetVelocity(const TVector& vel) { velocity = vel; } // FUNCTION: SHH 0x10c8b200 // FUNCTION: SHH360 0x82bf6b30
+	virtual const TVector& GetVelocity() const { return velocity; } // FUNCTION: SHH 0x10c8b240 // FUNCTION: SHH360 0x82bf6b48
 protected:
 	TMatrix4 position;
 	TVector velocity;
@@ -39,14 +39,14 @@ struct TSoundListener : public TSoundListener_Base
 
 struct TSoundEmitter_Base
 {
-	virtual void SetPositionMatrix(const TMatrix4& position) { mPosition = position; } // FUNCTION: SHH 0x10c8b0f0
-	virtual TMatrix4& GetPositionMatrix() { return mPosition; } // FUNCTION: SHH 0x10c8b120
-	virtual void GetHeading(TVector& v) {} // FUNCTION: SHH 0x10c8b140
-	virtual TSoundCone* GetCone() { return 0; } // FUNCTION: SHH 0x10c8b150
+	virtual void SetPositionMatrix(const TMatrix4& position) { mPosition = position; } // FUNCTION: SHH 0x10c8b0f0 // FUNCTION: SHH360 0x82bf6c10
+	virtual TMatrix4& GetPositionMatrix() { return mPosition; } // FUNCTION: SHH 0x10c8b120 // FUNCTION: SHH360 0x82bf6ab8
+	virtual void GetHeading(TVector& v) {} // FUNCTION: SHH 0x10c8b140 // FUNCTION: SHH360 0x82bf6c38
+	virtual TSoundCone* GetCone() { return 0; } // FUNCTION: SHH 0x10c8b150 // FUNCTION: SHH360 0x82bf6ac0
 	virtual void SetVelocity(const TVector&) = 0;
 	virtual void Reset() = 0;
-	virtual void SetEmitterParams(const TSoundEmitterParams& params) { m_Params = params; } // FUNCTION: SHH 0x10c8b160
-	virtual void GetEmitterParams(TSoundEmitterParams& params) { params = m_Params; } // FUNCTION: SHH 0x10c8b190
+	virtual void SetEmitterParams(const TSoundEmitterParams& params) { m_Params = params; } // FUNCTION: SHH 0x10c8b160 // FUNCTION: SHH360 0x82bf6c40
+	virtual void GetEmitterParams(TSoundEmitterParams& params) { params = m_Params; } // FUNCTION: SHH 0x10c8b190 // FUNCTION: SHH360 0x82bf6bd8
 
 	TMatrix4 mPosition;
 	TSoundEmitterParams m_Params;

@@ -21,7 +21,7 @@ struct IWeapon;
 
 struct ISilentHillQuickInventoryBound : public IBound
 {
-	INSTANCE_DECLARE(ISilentHillQuickInventoryBound, IBound, true) // FUNCTION: SHH 0x10d582a0 // FUNCTION: SHH 0x10d582d0 // FUNCTION: SHH 0x10d58400 // FUNCTION: SHH 0x10d58430 // FUNCTION: SHH 0x10d58450
+	INSTANCE_DECLARE(ISilentHillQuickInventoryBound, IBound, true) // FUNCTION: SHH 0x10d582a0 // FUNCTION: SHH 0x10d582d0 // FUNCTION: SHH 0x10d58400 // FUNCTION: SHH 0x10d58430 // FUNCTION: SHH 0x10d58450 // FUNCTION: SHH360 0x82a9bd78 // FUNCTION: SHH360 0x82a9bdb0 // FUNCTION: SHH360 0x82a9be40 // FUNCTION: SHH360 0x82a9bc98 // FUNCTION: SHH360 0x82a9bca8
 	ISilentHillQuickInventoryBound();
 	virtual bool Init();
 	virtual void Object_Remove();

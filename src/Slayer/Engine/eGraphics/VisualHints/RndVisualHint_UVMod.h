@@ -31,7 +31,7 @@ public:
 		m_uvMod[channel * 2 + 1] = TVector4(mtx.rx.y, mtx.ry.y, mtx.rz.y, 0.0f);
 		m_bUsed[channel] = true;
 	}
-	TRndVisualHint_UVMod(const TVector2& translation, const unsigned int channel) // FUNCTION: SHH 0x103d9000
+	TRndVisualHint_UVMod(const TVector2& translation, const unsigned int channel) // FUNCTION: SHH 0x103d9000 // FUNCTION: SHH360 0x8242bfc0
 	{
 		m_type = RND_VISUALHINT_UVMOD;
 		m_lifespan = RND_VISUALHINTLIFE_TEMPORARY;

@@ -4,9 +4,9 @@
 static scripting::TScriptCharacterDefImpl<char_script_Adam> tmp_cs_Adam_("Adam");
 
 bool char_script_Adam::m_unDeadStripped;
-// FUNCTION: SHH 0x10937970 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Adam@@@scripting@@UAEPAUTScriptCharacter@2@XZ
+// FUNCTION: SHH 0x10937970 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Adam@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82cbbba0
 
-SCRIPT_CHARACTER_CLASS_INFO(char_script_Adam) // FUNCTION: SHH 0x10937190 // FUNCTION: SHH 0x10937210
+SCRIPT_CHARACTER_CLASS_INFO(char_script_Adam) // FUNCTION: SHH 0x10937190 // FUNCTION: SHH 0x10937210 // FUNCTION: SHH360 0x82cbb940 // FUNCTION: SHH360 0x82cbbd08
 
 	m_classInfo->m_attackTable.Add("a_Human");
 	m_classInfo->m_reactionTable.Add("r_Human");
@@ -45,18 +45,18 @@ SCRIPT_CHARACTER_CLASS_INFO(char_script_Adam) // FUNCTION: SHH 0x10937190 // FUN
 
 }
 
-void char_script_Adam::AddStates() // FUNCTION: SHH 0x109373b0
+void char_script_Adam::AddStates() // FUNCTION: SHH 0x109373b0 // FUNCTION: SHH360 0x82cbb6d0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Adam); parent::AddStates();
 }
 
 
 
-void char_script_Adam::PreCache() // FUNCTION: SHH 0x109373d0
+void char_script_Adam::PreCache() // FUNCTION: SHH 0x109373d0 // FUNCTION: SHH360 0x82cbb6d8
 { parent::PreCache(); SCRIPT_CHARACTER_CONTEXT(char_script_Adam); }
 
 
-void char_script_Adam::InitScript() // FUNCTION: SHH 0x109373f0
+void char_script_Adam::InitScript() // FUNCTION: SHH 0x109373f0 // STUB: SHH360 0x82cbb6e0
 {
 	parent::InitScript();
 	SCRIPT_CHARACTER_CONTEXT(char_script_Adam);
@@ -83,39 +83,39 @@ void char_script_Adam::InitScript() // FUNCTION: SHH 0x109373f0
 
 }
 
-void char_script_Adam::InitInLevel() // FUNCTION: SHH 0x10937450
+void char_script_Adam::InitInLevel() // FUNCTION: SHH 0x10937450 // FUNCTION: SHH360 0x82cbb738
 { parent::InitInLevel(); SCRIPT_CHARACTER_CONTEXT(char_script_Adam); }
 
 
-void char_script_Adam::StartFX() // FUNCTION: SHH 0x10937470
+void char_script_Adam::StartFX() // FUNCTION: SHH 0x10937470 // FUNCTION: SHH360 0x82cbb740
 { parent::StartFX(); SCRIPT_CHARACTER_CONTEXT(char_script_Adam); }
 
-void char_script_Adam::StopFX() // FUNCTION: SHH 0x10937490
+void char_script_Adam::StopFX() // FUNCTION: SHH 0x10937490 // FUNCTION: SHH360 0x82cbb748
 { parent::StopFX(); SCRIPT_CHARACTER_CONTEXT(char_script_Adam); }
 
 
-void char_script_Adam::TickScript(float elapsed) // FUNCTION: SHH 0x109374b0
+void char_script_Adam::TickScript(float elapsed) // FUNCTION: SHH 0x109374b0 // FUNCTION: SHH360 0x82cbb750
 { parent::TickScript(elapsed); SCRIPT_CHARACTER_CONTEXT(char_script_Adam); }
 
 
-bool char_script_Adam::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x109374e0
+bool char_script_Adam::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x109374e0 // FUNCTION: SHH360 0x82cbb758
 { SCRIPT_CHARACTER_CONTEXT(char_script_Adam); bool pass = true;
 	pass &= parent::IsMoveConditionMet(moveCondition, damage, hitLocation, stun); return pass; }
-void char_script_Adam::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10937530
+void char_script_Adam::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10937530 // FUNCTION: SHH360 0x82cbb780
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Adam); parent::ExecuteCommonMoves(elapsed);
 }
 
 
 
-bool char_script_Adam::CheckActionPreconditions(EAIActionType action, TAIBrain& Brain) // FUNCTION: SHH 0x10937560
+bool char_script_Adam::CheckActionPreconditions(EAIActionType action, TAIBrain& Brain) // FUNCTION: SHH 0x10937560 // FUNCTION: SHH360 0x82cbb788
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Adam);
 	switch (action) { default: return parent::CheckActionPreconditions(action, Brain); }
 
 }
 
-void char_script_Adam::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10937590
+void char_script_Adam::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10937590 // FUNCTION: SHH360 0x82cbb790
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Adam);
 	switch (action)
@@ -124,13 +124,13 @@ void char_script_Adam::HandleAction(EAIActionType action, EAIScriptEvent event, 
 	default: parent::HandleAction(action, event, timeInAction, elapsedFrame, Brain, interrupted); break;
 	} }
 
-bool char_script_Adam::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x109375f0
+bool char_script_Adam::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x109375f0 // FUNCTION: SHH360 0x82cbb7a0
 { SCRIPT_CHARACTER_CONTEXT(char_script_Adam); return parent::Script_ExecuteScript(ScriptName, __pOptionalData);
 }
-void char_script_Adam::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10937620
+void char_script_Adam::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10937620 // FUNCTION: SHH360 0x82cbb7a8
 { SCRIPT_CHARACTER_CONTEXT(char_script_Adam); if (!bHandled)
 	parent::DetermineWoundDamageType(bHandled, attackerCharacterClass, weaponName, hitLocation, damageType, boneIndex, impactPos, impactNormal, powerLevel); }
-void char_script_Adam::HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10937670
+void char_script_Adam::HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10937670 // FUNCTION: SHH360 0x82cbb7e8
 { SCRIPT_CHARACTER_CONTEXT(char_script_Adam); if (!bHandled)
 	parent::HandleWoundDamageType(bHandled, attackerCharacterClass, weaponName, hitLocation, damageType, boneIndex, impactPos, impactNormal, powerLevel); }
 
@@ -141,7 +141,7 @@ void char_script_Adam::HandleWoundDamageType(bool& bHandled, EAICharClass& attac
 
 
 
-void char_script_Adam::TickStateManager(float elapsed) // FUNCTION: SHH 0x109376c0
+void char_script_Adam::TickStateManager(float elapsed) // FUNCTION: SHH 0x109376c0 // STUB: SHH360 0x82cbb828
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Adam);
 
@@ -158,7 +158,7 @@ void char_script_Adam::TickStateManager(float elapsed) // FUNCTION: SHH 0x109376
 
 
 
-void char_script_Adam::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10937740
+void char_script_Adam::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10937740 // FUNCTION: SHH360 0x82cbb8b8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Adam);
 	parent::UpdateVariables(elapsed);
@@ -170,7 +170,7 @@ void char_script_Adam::UpdateVariables(float elapsed) // FUNCTION: SHH 0x1093774
 
 
 
-void char_script_Adam::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x10937770
+void char_script_Adam::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x10937770 // FUNCTION: SHH360 0x82cbb8c0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Adam);
 	parent::ExecuteFirstScriptTick(elapsed);
@@ -181,7 +181,7 @@ void char_script_Adam::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x
 
 
 
-void char_script_Adam::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x109377a0
+void char_script_Adam::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x109377a0 // FUNCTION: SHH360 0x82cbb8c8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Adam);
 
@@ -213,4 +213,4 @@ void char_script_Adam::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10937bf0 ??_Gchar_script_Adam@@UAEPAXI@Z
+// FUNCTION: SHH 0x10937bf0 ??_Gchar_script_Adam@@UAEPAXI@Z // STUB: SHH360 0x82cbbc18

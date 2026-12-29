@@ -43,7 +43,7 @@ static bool L_ClearProfileTick(TScriptDef* pDef, int depth, void* pAppData)
 	return true;
 }
 
-TManager_Time::TManager_Time(TGameStatus* pStatus) : TManager_Base(pStatus) // FUNCTION: SHH 0x1024d9c0
+TManager_Time::TManager_Time(TGameStatus* pStatus) : TManager_Base(pStatus) // FUNCTION: SHH 0x1024d9c0 // STUB: SHH360 0x82343470
 {
 
 
@@ -69,14 +69,14 @@ TManager_Time::TManager_Time(TGameStatus* pStatus) : TManager_Base(pStatus) // F
 
 
 }
-TManager_Time::~TManager_Time() // FUNCTION: SHH 0x1024db10
+TManager_Time::~TManager_Time() // FUNCTION: SHH 0x1024db10 // STUB: SHH360 0x82343548
 {
 }
-float TManager_Time::QueryApplyTimescale() // FUNCTION: SHH 0x1024db70
+float TManager_Time::QueryApplyTimescale() // FUNCTION: SHH 0x1024db70 // STUB: SHH360 0x82343590
 {
 	return QueryModifyTimescale() * m_timeScale;
 }
-float TManager_Time::QueryModifyTimescale() // FUNCTION: SHH 0x1024dba0
+float TManager_Time::QueryModifyTimescale() // FUNCTION: SHH 0x1024dba0 // STUB: SHH360 0x82343210
 {
 	float scale = TGame::QueryTimeScale();
 
@@ -101,12 +101,12 @@ float TManager_Time::QueryModifyTimescale() // FUNCTION: SHH 0x1024dba0
 	return scale;
 }
 
-bool TManager_Time::IsFrozen() // FUNCTION: SHH 0x1024de30
+bool TManager_Time::IsFrozen() // FUNCTION: SHH 0x1024de30 // STUB: SHH360 0x82343008
 {
 	return inTimeFreezeMode;
 }
 
-void TManager_Time::SetFrozen(bool bState) // FUNCTION: SHH 0x1024de50
+void TManager_Time::SetFrozen(bool bState) // FUNCTION: SHH 0x1024de50 // STUB: SHH360 0x82343010
 {
 	inTimeFreezeMode = bState;
 
@@ -114,14 +114,14 @@ void TManager_Time::SetFrozen(bool bState) // FUNCTION: SHH 0x1024de50
 		IStandard->base.pIF->pDynamicParams->logTransInfo = false;
 }
 
-void TManager_Time::ResetTimeScale() // FUNCTION: SHH 0x1024de80
+void TManager_Time::ResetTimeScale() // FUNCTION: SHH 0x1024de80 // STUB: SHH360 0x82343040
 {
 	m_rampDownTicks = 0;
 	m_holdTicks = 0;
 	m_rampDownTicks = 0; // NOTE: Retail clears the ramp-down count twice.
 }
 
-void TManager_Time::Frame_Enter(float& elapsed) // FUNCTION: SHH 0x1024deb0
+void TManager_Time::Frame_Enter(float& elapsed) // FUNCTION: SHH 0x1024deb0 // STUB: SHH360 0x82343670
 {
 	totalElapsedGameTimeWithPause += elapsed;
 
@@ -323,7 +323,7 @@ void TManager_Time::Frame_Enter(float& elapsed) // FUNCTION: SHH 0x1024deb0
 	modifiedElapsedTime = elapsed;
 }
 
-void TManager_Time::Advance_GameElapsed(float t) // FUNCTION: SHH 0x1024e8b0
+void TManager_Time::Advance_GameElapsed(float t) // FUNCTION: SHH 0x1024e8b0 // STUB: SHH360 0x82343050
 {
 
 
@@ -331,13 +331,13 @@ void TManager_Time::Advance_GameElapsed(float t) // FUNCTION: SHH 0x1024e8b0
 
 }
 
-void TManager_Time::ClearTimedTimeScale() // FUNCTION: SHH 0x1024e8c0
+void TManager_Time::ClearTimedTimeScale() // FUNCTION: SHH 0x1024e8c0 // STUB: SHH360 0x82343630
 {
 	TimeScalePop(m_lastInterpTicks);
 	m_timeToPop = 0.0f;
 }
 
-void TManager_Time::ScaleTime(float scale, int rampUpTicks, int holdTicks, int rampDownTicks) // FUNCTION: SHH 0x1024e8f0
+void TManager_Time::ScaleTime(float scale, int rampUpTicks, int holdTicks, int rampDownTicks) // FUNCTION: SHH 0x1024e8f0 // STUB: SHH360 0x82343058
 {
 	m_targetTimeScale = scale;
 	m_rampUpTicks = rampUpTicks;
@@ -345,7 +345,7 @@ void TManager_Time::ScaleTime(float scale, int rampUpTicks, int holdTicks, int r
 	m_rampDownTicks = rampDownTicks;
 }
 
-void TManager_Time::Frame_Tick(float elapsed) // FUNCTION: SHH 0x1024e930
+void TManager_Time::Frame_Tick(float elapsed) // FUNCTION: SHH 0x1024e930 // STUB: SHH360 0x82343368
 {
 	float trueElapsed = GetTrueElapsed();
 	float additionalElapsed = trueElapsed - elapsed;
@@ -376,7 +376,7 @@ void TManager_Time::Frame_Tick(float elapsed) // FUNCTION: SHH 0x1024e930
 	}
 }
 
-void TManager_Time::Frame_PostRender() // FUNCTION: SHH 0x1024eaf0
+void TManager_Time::Frame_PostRender() // FUNCTION: SHH 0x1024eaf0 // STUB: SHH360 0x82343070
 {
 	if (m_stopwatchRunning || m_stopwatchLast != 0.0)
 	{
@@ -403,4 +403,4 @@ void TManager_Time::Frame_PostRender() // FUNCTION: SHH 0x1024eaf0
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1024f170 ??_GTManager_Time@@UAEPAXI@Z
+// FUNCTION: SHH 0x1024f170 ??_GTManager_Time@@UAEPAXI@Z // STUB: SHH360 0x823435c8

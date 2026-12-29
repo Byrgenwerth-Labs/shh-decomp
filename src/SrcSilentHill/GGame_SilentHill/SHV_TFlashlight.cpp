@@ -20,7 +20,7 @@
 #include "../../Slayer/Engine/EAnimation/SceneBoneAnimAPI.h"
 #undef GetObject
 // include: c:\slayer\pc\slayer\engine\egraphics\scene
-TFlashlightProperties::TFlashlightProperties() // FUNCTION: SHH 0x10e4b760
+TFlashlightProperties::TFlashlightProperties() // FUNCTION: SHH 0x10e4b760 // FUNCTION: SHH360 0x82b41e88
 	: m_nType(1), m_nAttenuation(1), m_fAttenuationPower(1.0f), m_bIsShadowCaster(true), m_rgbColor(1.0f, 1.0f, 1.0f),
 	m_fFOV(90.0f), m_fNearDistance(1.0f), m_fFarDistance(1440.0f), m_fProjectionDepthBias(1.0f), m_bUseCustomTexture(false),
 	m_strCustomTexture(), m_hndTexture(), m_bRandomFlicker(false), m_fFlickerColorRange(0.5f), m_fFlickerDistanceRange(0.5f),
@@ -30,7 +30,7 @@ TFlashlightProperties::TFlashlightProperties() // FUNCTION: SHH 0x10e4b760
 
 const char* LIGHT_ATTENUATION_TYPE_STRINGS[4] = { "None", "Linear", "Exponential", 0 };
 
-void TFlashlightProperties::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e4b890
+void TFlashlightProperties::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e4b890 // FUNCTION: SHH360 0x82b45a70
 {
 	f.XML_Attr("Enabled", m_bEnabled);
 	f.XML_EnumAttr("Attenuation", m_nAttenuation, LIGHT_ATTENUATION_TYPE_STRINGS);
@@ -53,7 +53,7 @@ void TFlashlightProperties::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION:
 	f.XML_Attr("ZOffset", m_fZoffset);
 }
 
-TFlashlightOmniProperties::TFlashlightOmniProperties() // FUNCTION: SHH 0x10e4ba10
+TFlashlightOmniProperties::TFlashlightOmniProperties() // FUNCTION: SHH 0x10e4ba10 // FUNCTION: SHH360 0x82b41f38
 	: m_color(1.0f, 1.0f, 1.0f), m_fov(120.0f), m_nearClip(3.0f), m_farClip(120.0f), m_aspectRatio(1.0f),
 	m_useAttachmentPoint(false), m_bOffsetFromBlocker(true), m_maxDistance(1440.0f), m_minDistance(24.0f),
 	m_minBrightness(1.0f), m_maxBrightness(1.0f), m_bEnabled(true), m_bWithinRange(false), m_currentBrightness(0.0f),
@@ -62,7 +62,7 @@ TFlashlightOmniProperties::TFlashlightOmniProperties() // FUNCTION: SHH 0x10e4ba
 {
 }
 
-void TFlashlightOmniProperties::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e4bb80
+void TFlashlightOmniProperties::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e4bb80 // FUNCTION: SHH360 0x82b45c00
 {
 	f.XML_Attr("Enabled", m_bEnabled);
 	f.XML_Attr("ColorRed", m_color.r);
@@ -85,7 +85,7 @@ void TFlashlightOmniProperties::XML_Serialize(TXMLPropertyFormatter& f) // FUNCT
 	f.XML_Attr("AlwaysOn", m_bAlwaysOn);
 }
 
-void TFlashlightOmniProperties::SynchronizeOmniRenderState(bool bStateOn) // FUNCTION: SHH 0x10e4bd20
+void TFlashlightOmniProperties::SynchronizeOmniRenderState(bool bStateOn) // FUNCTION: SHH 0x10e4bd20 // STUB: SHH360 0x82b44008
 {
 	bool bTurnOnExclusive = false;
 	bool bTurnOffExclusive = false;
@@ -151,12 +151,12 @@ void TFlashlightOmniProperties::SynchronizeOmniRenderState(bool bStateOn) // FUN
 	}
 }
 
-void TFlashlightOmniProperties::RemoveFromRenderLists() // FUNCTION: SHH 0x10e4bf60
+void TFlashlightOmniProperties::RemoveFromRenderLists() // FUNCTION: SHH 0x10e4bf60 // FUNCTION: SHH360 0x82b44250
 {
 	SynchronizeOmniRenderState(false);
 }
 
-TFlashlight::TFlashlight() // FUNCTION: SHH 0x10e4bf80
+TFlashlight::TFlashlight() // FUNCTION: SHH 0x10e4bf80 // FUNCTION: SHH360 0x82b44258
 	: m_IterpMtx(0.2f), m_partFogHighlightingInterpTime(0.5f), m_partFogHighlighting(true), m_partFogHighlightFactor(1.0f),
 	m_pLight(0), m_pSpotLight(0), m_bInterpTarget(false), m_bExcluded(false), m_TargetingBeamRadius(8.0f),
 	m_pObjectInLight(0), m_fObjectInLightTime(0.0f), m_vContactPoint(0.0f, 0.0f, 0.0f), m_vContactNormal(0.0f, 0.0f, 0.0f),
@@ -167,7 +167,7 @@ TFlashlight::TFlashlight() // FUNCTION: SHH 0x10e4bf80
 	m_dTargetLightEffects.Clear();
 }
 
-TFlashlight::~TFlashlight() // FUNCTION: SHH 0x10e4c1b0
+TFlashlight::~TFlashlight() // FUNCTION: SHH 0x10e4c1b0 // FUNCTION: SHH360 0x82b444b0
 {
 	if (m_pLight)
 		m_pLight->MarkForDeletion();
@@ -177,13 +177,13 @@ TFlashlight::~TFlashlight() // FUNCTION: SHH 0x10e4c1b0
 		m_pSpotLight->MarkForDeletion();
 }
 
-void TFlashlight::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e4c2d0
+void TFlashlight::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e4c2d0 // FUNCTION: SHH360 0x82b463b0
 {
 	f.XML_Element("Projector", m_aProjProps, 0, "id");
 	f.XML_Element("Omni", m_omniProp, 0, "id");
 }
 
-bool TFlashlight::Init() // FUNCTION: SHH 0x10e4c330
+bool TFlashlight::Init() // FUNCTION: SHH 0x10e4c330 // STUB: SHH360 0x82b43528
 {
 	if (m_pLight)
 		return true;
@@ -213,7 +213,7 @@ bool TFlashlight::Init() // FUNCTION: SHH 0x10e4c330
 	return true;
 }
 
-void TFlashlight::InitInLevel() // FUNCTION: SHH 0x10e4c810
+void TFlashlight::InitInLevel() // FUNCTION: SHH 0x10e4c810 // FUNCTION: SHH360 0x82b43a90
 {
 	if (m_pLight)
 	{
@@ -317,7 +317,7 @@ void TFlashlight::InitInLevel() // FUNCTION: SHH 0x10e4c810
 
 
 
-void TFlashlight::RenderAtEndOfFrame() // FUNCTION: SHH 0x10e4c840
+void TFlashlight::RenderAtEndOfFrame() // FUNCTION: SHH 0x10e4c840 // STUB: SHH360 0x82b44550
 {
 	if (!m_pSpotLight)
 		return;
@@ -459,12 +459,12 @@ void TFlashlight::RenderAtEndOfFrame() // FUNCTION: SHH 0x10e4c840
 	TTimerManager::PopTimer(__FILE__, __LINE__);
 }
 
-TFlashlightOmniProperties* TFlashlight::GetOmniProperties() // FUNCTION: SHH 0x10e4d3a0
+TFlashlightOmniProperties* TFlashlight::GetOmniProperties() // FUNCTION: SHH 0x10e4d3a0 // FUNCTION: SHH360 0x82b41870
 {
 	return &m_omniProp;
 }
 
-void TFlashlight::UpdateOmniProperties() // FUNCTION: SHH 0x10e4d3c0
+void TFlashlight::UpdateOmniProperties() // FUNCTION: SHH 0x10e4d3c0 // STUB: SHH360 0x82b41878
 {
 	TRGB color = m_omniProp.m_color * m_omniProp.m_currentBrightness;
 	m_omniProp.m_pOmniLight->SetColor(color);
@@ -477,24 +477,24 @@ void TFlashlight::UpdateOmniProperties() // FUNCTION: SHH 0x10e4d3c0
 	m_pSpotLight->SetRange(m_aProjProps.m_fFarDistance);
 }
 
-void TFlashlight::AddSourceLightEffect(TLightEffectInfo* pLEInfo) // FUNCTION: SHH 0x10e4d5c0
+void TFlashlight::AddSourceLightEffect(TLightEffectInfo* pLEInfo) // FUNCTION: SHH 0x10e4d5c0 // FUNCTION: SHH360 0x82b44ff0
 {
 	m_dSourceLightEffects.Add(pLEInfo);
 	pLEInfo->Enable(m_bOn);
 }
 
-void TFlashlight::AddTargetLightEffect(TLightEffectInfo* pLEInfo) // FUNCTION: SHH 0x10e4d5f0
+void TFlashlight::AddTargetLightEffect(TLightEffectInfo* pLEInfo) // FUNCTION: SHH 0x10e4d5f0 // FUNCTION: SHH360 0x82b45038
 {
 	m_dTargetLightEffects.Add(pLEInfo);
 	pLEInfo->Enable(m_bOn);
 }
 
-TFlashlightProperties* TFlashlight::GetProperties() // FUNCTION: SHH 0x10e4d620
+TFlashlightProperties* TFlashlight::GetProperties() // FUNCTION: SHH 0x10e4d620 // FUNCTION: SHH360 0x82b41b20
 {
 	return &m_aProjProps;
 }
 
-void TFlashlight::UpdateProjectorProperties() // FUNCTION: SHH 0x10e4d640
+void TFlashlight::UpdateProjectorProperties() // FUNCTION: SHH 0x10e4d640 // STUB: SHH360 0x82b42008
 {
 	if (!m_pLight)
 		return;
@@ -523,7 +523,7 @@ void TFlashlight::UpdateProjectorProperties() // FUNCTION: SHH 0x10e4d640
 	}
 }
 
-void TFlashlight::SetSourceTrackCharacterJoint(ICharacter* pChar, TString& jointname, TVector& jointoffset) // FUNCTION: SHH 0x10e4d9f0
+void TFlashlight::SetSourceTrackCharacterJoint(ICharacter* pChar, TString& jointname, TVector& jointoffset) // FUNCTION: SHH 0x10e4d9f0 // FUNCTION: SHH360 0x82b44e98
 {
 	if (pChar)
 	{
@@ -532,7 +532,7 @@ void TFlashlight::SetSourceTrackCharacterJoint(ICharacter* pChar, TString& joint
 	}
 }
 
-void TFlashlight::SetSourceTrackCharacterJoint(ICharacter* pChar, int nJointID, TVector& jointoffset) // FUNCTION: SHH 0x10e4daa0
+void TFlashlight::SetSourceTrackCharacterJoint(ICharacter* pChar, int nJointID, TVector& jointoffset) // FUNCTION: SHH 0x10e4daa0 // FUNCTION: SHH360 0x82b44d50
 {
 	if (pChar)
 	{
@@ -549,7 +549,7 @@ void TFlashlight::SetSourceTrackCharacterJoint(ICharacter* pChar, int nJointID, 
 	}
 }
 
-void TFlashlight::SetSourceTrackWorldPos(TVector& wldpos) // FUNCTION: SHH 0x10e4db40
+void TFlashlight::SetSourceTrackWorldPos(TVector& wldpos) // FUNCTION: SHH 0x10e4db40 // FUNCTION: SHH360 0x82b42608
 {
 	TMatrix4 wldmtx(true);
 
@@ -559,12 +559,12 @@ void TFlashlight::SetSourceTrackWorldPos(TVector& wldpos) // FUNCTION: SHH 0x10e
 	m_SourceMtx.StoreAsWorldRelative(wldmtx);
 }
 
-void TFlashlight::SetSourceTrackWorldMtx(TMatrix4& wldmtx) // FUNCTION: SHH 0x10e4dba0
+void TFlashlight::SetSourceTrackWorldMtx(TMatrix4& wldmtx) // FUNCTION: SHH 0x10e4dba0 // FUNCTION: SHH360 0x82b41b28
 {
 	m_SourceMtx.StoreAsWorldRelative(wldmtx);
 }
 
-void TFlashlight::SetSourceTrackObject(IObject* pObj, const TVector& originoffset) // FUNCTION: SHH 0x10e4dbc0
+void TFlashlight::SetSourceTrackObject(IObject* pObj, const TVector& originoffset) // FUNCTION: SHH 0x10e4dbc0 // FUNCTION: SHH360 0x82b42680
 {
 	if (pObj)
 	{
@@ -577,7 +577,7 @@ void TFlashlight::SetSourceTrackObject(IObject* pObj, const TVector& originoffse
 	}
 }
 
-void TFlashlight::SetTargetTrackCharacterJoint(ICharacter* pChar, TString& jointname, TVector& jointoffset) // FUNCTION: SHH 0x10e4dc30
+void TFlashlight::SetTargetTrackCharacterJoint(ICharacter* pChar, TString& jointname, TVector& jointoffset) // FUNCTION: SHH 0x10e4dc30 // FUNCTION: SHH360 0x82b43ad0
 {
 	if (pChar)
 	{
@@ -586,7 +586,7 @@ void TFlashlight::SetTargetTrackCharacterJoint(ICharacter* pChar, TString& joint
 	}
 }
 
-void TFlashlight::SetTargetTrackCharacterJoint(ICharacter* pChar, int nJointID, TVector& jointoffset) // FUNCTION: SHH 0x10e4dce0
+void TFlashlight::SetTargetTrackCharacterJoint(ICharacter* pChar, int nJointID, TVector& jointoffset) // FUNCTION: SHH 0x10e4dce0 // FUNCTION: SHH360 0x82b42708
 {
 	if (pChar)
 	{
@@ -622,7 +622,7 @@ void TFlashlight::SetTargetTrackCharacterJoint(ICharacter* pChar, int nJointID, 
 	}
 }
 
-void TFlashlight::SetTargetTrackWorldPos(TVector& wldpos) // FUNCTION: SHH 0x10e4def0
+void TFlashlight::SetTargetTrackWorldPos(TVector& wldpos) // FUNCTION: SHH 0x10e4def0 // FUNCTION: SHH360 0x82b429d8
 {
 	TMatrix4 mat(true);
 	mat.rl.x = wldpos.x;
@@ -640,7 +640,7 @@ void TFlashlight::SetTargetTrackWorldPos(TVector& wldpos) // FUNCTION: SHH 0x10e
 		m_TargetMtx.StoreAsWorldRelative(mat);
 }
 
-void TFlashlight::SetTargetTrackWorldMtx(TMatrix4& wldmtx) // FUNCTION: SHH 0x10e4e000
+void TFlashlight::SetTargetTrackWorldMtx(TMatrix4& wldmtx) // FUNCTION: SHH 0x10e4e000 // FUNCTION: SHH360 0x82b42b58
 {
 	if (m_bInterpTarget)
 	{
@@ -653,7 +653,7 @@ void TFlashlight::SetTargetTrackWorldMtx(TMatrix4& wldmtx) // FUNCTION: SHH 0x10
 		m_TargetMtx.StoreAsWorldRelative(wldmtx);
 }
 
-void TFlashlight::SetTargetTrackCharRelativeWithCamPitch(ICharacter* pChar, IObject* pCam, TVector& originoffset) // FUNCTION: SHH 0x10e4e0c0
+void TFlashlight::SetTargetTrackCharRelativeWithCamPitch(ICharacter* pChar, IObject* pCam, TVector& originoffset) // FUNCTION: SHH 0x10e4e0c0 // FUNCTION: SHH360 0x82b42c90
 {
 	if (pChar && pCam)
 	{
@@ -674,7 +674,7 @@ void TFlashlight::SetTargetTrackCharRelativeWithCamPitch(ICharacter* pChar, IObj
 	}
 }
 
-void TFlashlight::SetTargetTrackObject(IObject* pObj, const TVector& originoffset) // FUNCTION: SHH 0x10e4e200
+void TFlashlight::SetTargetTrackObject(IObject* pObj, const TVector& originoffset) // FUNCTION: SHH 0x10e4e200 // FUNCTION: SHH360 0x82b42e38
 {
 	if (pObj)
 	{
@@ -695,7 +695,7 @@ void TFlashlight::SetTargetTrackObject(IObject* pObj, const TVector& originoffse
 	}
 }
 
-void TFlashlight::SetLightExclusion(ICharacter* pNewChar) // FUNCTION: SHH 0x10e4e330
+void TFlashlight::SetLightExclusion(ICharacter* pNewChar) // FUNCTION: SHH 0x10e4e330 // FUNCTION: SHH360 0x82b43b48
 {
 	bool m_bRemoveOldExclusion = false; // Original quirk: this flag remains unused.
 	ICharacter* pCurChar = m_SourceMtx.GetCharacter();
@@ -713,19 +713,19 @@ void TFlashlight::SetLightExclusion(ICharacter* pNewChar) // FUNCTION: SHH 0x10e
 	}
 }
 
-void TFlashlight::ExcludeLightsFromCharacter(ICharacter* pChar) // FUNCTION: SHH 0x10e4e3a0
+void TFlashlight::ExcludeLightsFromCharacter(ICharacter* pChar) // FUNCTION: SHH 0x10e4e3a0 // FUNCTION: SHH360 0x82b41b30
 {
 	pChar->AddLightExclusion(m_pLight);
 	pChar->AddLightExclusion(m_pSpotLight);
 }
 
-void TFlashlight::RemoveLightExclusionsFromCharacter(ICharacter* pChar) // FUNCTION: SHH 0x10e4e3f0
+void TFlashlight::RemoveLightExclusionsFromCharacter(ICharacter* pChar) // FUNCTION: SHH 0x10e4e3f0 // FUNCTION: SHH360 0x82b41b98
 {
 	pChar->RemoveLightExclusion(m_pLight);
 	pChar->RemoveLightExclusion(m_pSpotLight);
 }
 
-void TFlashlight::GetTarget(TVector& vFrom, TVector& vTo) // FUNCTION: SHH 0x10e4e440
+void TFlashlight::GetTarget(TVector& vFrom, TVector& vTo) // FUNCTION: SHH 0x10e4e440 // FUNCTION: SHH360 0x82b45080
 {
 	TCollision Collision;
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
@@ -762,7 +762,7 @@ void TFlashlight::GetTarget(TVector& vFrom, TVector& vTo) // FUNCTION: SHH 0x10e
 	}
 }
 
-void TFlashlight::UpdateAllLightPositions() // FUNCTION: SHH 0x10e4e720
+void TFlashlight::UpdateAllLightPositions() // FUNCTION: SHH 0x10e4e720 // STUB: SHH360 0x82b45650
 {
 	if (TGO::IsGameFrozen() && !TGO::IsFrozenTimeStepped())
 		return;
@@ -823,12 +823,12 @@ void TFlashlight::UpdateAllLightPositions() // FUNCTION: SHH 0x10e4e720
 	SetLightEffectsPositions();
 }
 
-void TFlashlight::SnapInterpToTarget() // FUNCTION: SHH 0x10e4ec60
+void TFlashlight::SnapInterpToTarget() // FUNCTION: SHH 0x10e4ec60 // FUNCTION: SHH360 0x82b41c00
 {
 	m_IterpMtx.ElapseToTarget();
 }
 
-void TFlashlight::SetProjectorPosition() // FUNCTION: SHH 0x10e4ec80
+void TFlashlight::SetProjectorPosition() // FUNCTION: SHH 0x10e4ec80 // STUB: SHH360 0x82b42fc8
 {
 	TVector vDir = m_CurTargetMtx.rl - m_CurSourceMtx.rl;
 	vDir.Normalize();
@@ -838,12 +838,12 @@ void TFlashlight::SetProjectorPosition() // FUNCTION: SHH 0x10e4ec80
 	m_pLight->SetFarClip(m_aProjProps.m_fFarDistance);
 }
 
-TVector TFlashlight::GetLightDirection() // FUNCTION: SHH 0x10e4ed40
+TVector TFlashlight::GetLightDirection() // FUNCTION: SHH 0x10e4ed40 // FUNCTION: SHH360 0x82b43160
 {
 	return (m_CurTargetMtx.rl - m_CurSourceMtx.rl).Normal();
 }
 
-void TFlashlight::SetOmniPosition() // FUNCTION: SHH 0x10e4ed80
+void TFlashlight::SetOmniPosition() // FUNCTION: SHH 0x10e4ed80 // STUB: SHH360 0x82b45248
 {
 	TVector vFrom(m_CurSourceMtx.rl);
 	TMatrix4 mat;
@@ -878,13 +878,13 @@ void TFlashlight::SetOmniPosition() // FUNCTION: SHH 0x10e4ed80
 	}
 }
 
-void TFlashlight::SetPerPixelSpotPosition() // FUNCTION: SHH 0x10e4f190
+void TFlashlight::SetPerPixelSpotPosition() // FUNCTION: SHH 0x10e4f190 // STUB: SHH360 0x82b431d8
 {
 	m_pSpotLight->SetPosition(m_CurSourceMtx.rl);
 	m_pSpotLight->SetDirection(m_CurDirection);
 }
 
-void TFlashlight::SetLightEffectsPositions() // FUNCTION: SHH 0x10e4f1d0
+void TFlashlight::SetLightEffectsPositions() // FUNCTION: SHH 0x10e4f1d0 // FUNCTION: SHH360 0x82b43bc8
 {
 	TLightEffectInfo** ppIter = m_dSourceLightEffects.Begin();
 	TMatrix4 srcMtx = m_SourceMtx.Mtx_GetWorld();
@@ -898,7 +898,7 @@ void TFlashlight::SetLightEffectsPositions() // FUNCTION: SHH 0x10e4f1d0
 	}
 }
 
-void TFlashlight::UpdateLightEffectsStates() // FUNCTION: SHH 0x10e4f2a0
+void TFlashlight::UpdateLightEffectsStates() // FUNCTION: SHH 0x10e4f2a0 // FUNCTION: SHH360 0x82b43c60
 {
 	TLightEffectInfo** ppLightEffect = m_dSourceLightEffects.Begin();
 	IInvestigation* pInvestigation = IInvestigation::GetActiveInvestigation();
@@ -912,7 +912,7 @@ void TFlashlight::UpdateLightEffectsStates() // FUNCTION: SHH 0x10e4f2a0
 	}
 }
 
-void TFlashlight::TickOmniFlicker() // FUNCTION: SHH 0x10e4f320
+void TFlashlight::TickOmniFlicker() // FUNCTION: SHH 0x10e4f320 // STUB: SHH360 0x82b41c08
 {
 	TRGB color = m_omniProp.m_color * m_omniProp.m_currentBrightness;
 	if (m_aProjProps.m_bRandomFlicker)
@@ -926,7 +926,7 @@ void TFlashlight::TickOmniFlicker() // FUNCTION: SHH 0x10e4f320
 	m_pSpotLight->SetColor(color);
 }
 
-void TFlashlight::SetInterpTargetMode(bool val) // FUNCTION: SHH 0x10e4f4e0
+void TFlashlight::SetInterpTargetMode(bool val) // FUNCTION: SHH 0x10e4f4e0 // STUB: SHH360 0x82b41d48
 {
 	m_bInterpTarget = val;
 	m_IterpMtx.SetInterpTime(m_interpTime);
@@ -951,21 +951,21 @@ void TFlashlight::ClearSourceLightEffect() // FUNCTION: SHH 0x10e4d5a0
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10e50650 ??1TFlashlightProperties@@QAE@XZ
-// FUNCTION: SHH 0x10e51310 ??_E?$TArray@PAUTLightEffectInfo@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e50650 ??1TFlashlightProperties@@QAE@XZ // FUNCTION: SHH360 0x82b41868
+// FUNCTION: SHH 0x10e51310 ??_E?$TArray@PAUTLightEffectInfo@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b43e10
 
-// FUNCTION: SHH 0x10e50c40 ??0?$TArray@PAUTLightEffectInfo@@@@QAE@XZ
-// FUNCTION: SHH 0x10e50cc0 ??1?$TArray@PAUTLightEffectInfo@@@@UAE@XZ
-// FUNCTION: SHH 0x10e50db0 ?Clear@?$TArray@PAUTLightEffectInfo@@@@QAEXXZ
-// FUNCTION: SHH 0x10e50e30 ?OnHeapSwitch@?$TArray@PAUTLightEffectInfo@@@@UAEXXZ
-// FUNCTION: SHH 0x10e50e70 ?OnHeapReset@?$TArray@PAUTLightEffectInfo@@@@UAEXXZ
-// FUNCTION: SHH 0x10e50f30 ?Add@?$TArray@PAUTLightEffectInfo@@@@QAEHABQAUTLightEffectInfo@@@Z
+// FUNCTION: SHH 0x10e50c40 ??0?$TArray@PAUTLightEffectInfo@@@@QAE@XZ // FUNCTION: SHH360 0x82b41d78
+// FUNCTION: SHH 0x10e50cc0 ??1?$TArray@PAUTLightEffectInfo@@@@UAE@XZ // FUNCTION: SHH360 0x82b43ce8
+// FUNCTION: SHH 0x10e50db0 ?Clear@?$TArray@PAUTLightEffectInfo@@@@QAEXXZ // FUNCTION: SHH360 0x82b43d60
+// FUNCTION: SHH 0x10e50e30 ?OnHeapSwitch@?$TArray@PAUTLightEffectInfo@@@@UAEXXZ // FUNCTION: SHH360 0x82b41dd0
+// FUNCTION: SHH 0x10e50e70 ?OnHeapReset@?$TArray@PAUTLightEffectInfo@@@@UAEXXZ // FUNCTION: SHH360 0x82b43da8
+// FUNCTION: SHH 0x10e50f30 ?Add@?$TArray@PAUTLightEffectInfo@@@@QAEHABQAUTLightEffectInfo@@@Z // FUNCTION: SHH360 0x82b44f10
 
-// FUNCTION: SHH 0x10e51350 ?Expand@?$TArray@PAUTLightEffectInfo@@@@AAEXH@Z
-// FUNCTION: SHH 0x10e513f0 ?MoveToNewBuffer@?$TArray@PAUTLightEffectInfo@@@@AAEXXZ
-// FUNCTION: SHH 0x10e519e0 ?SetAllocLength@?$TArray@PAUTLightEffectInfo@@@@QAEXH@Z
-// FUNCTION: SHH 0x10e51b90 ?Allocate@?$TArray@PAUTLightEffectInfo@@@@CAPAPAUTLightEffectInfo@@H@Z
-// FUNCTION: SHH 0x10e51be0 ?Erase@?$TArray@PAUTLightEffectInfo@@@@QAEXPAPAUTLightEffectInfo@@0@Z
+// FUNCTION: SHH 0x10e51350 ?Expand@?$TArray@PAUTLightEffectInfo@@@@AAEXH@Z // STUB: SHH360 0x82b44df0
+// FUNCTION: SHH 0x10e513f0 ?MoveToNewBuffer@?$TArray@PAUTLightEffectInfo@@@@AAEXXZ // FUNCTION: SHH360 0x82b43e60
+// FUNCTION: SHH 0x10e519e0 ?SetAllocLength@?$TArray@PAUTLightEffectInfo@@@@QAEXH@Z // FUNCTION: SHH360 0x82b43ef0
+// FUNCTION: SHH 0x10e51b90 ?Allocate@?$TArray@PAUTLightEffectInfo@@@@CAPAPAUTLightEffectInfo@@H@Z // FUNCTION: SHH360 0x82b41e10
+// FUNCTION: SHH 0x10e51be0 ?Erase@?$TArray@PAUTLightEffectInfo@@@@QAEXPAPAUTLightEffectInfo@@0@Z // FUNCTION: SHH360 0x82b43388
 
 template TArray<TLightEffectInfo*>::TArray();
 template TArray<TLightEffectInfo*>::~TArray();
@@ -978,14 +978,14 @@ template void TArray<TLightEffectInfo*>::MoveToNewBuffer();
 template void TArray<TLightEffectInfo*>::SetAllocLength(int);
 template TLightEffectInfo** TArray<TLightEffectInfo*>::Allocate(int);
 template void TArray<TLightEffectInfo*>::Erase(TLightEffectInfo**, TLightEffectInfo**);
-// FUNCTION: SHH 0x10e51090 ??$XML_Element@UTFlashlightProperties@@@TXMLPropertyFormatter@@QAEXPBDAAUTFlashlightProperties@@00@Z
+// FUNCTION: SHH 0x10e51090 ??$XML_Element@UTFlashlightProperties@@@TXMLPropertyFormatter@@QAEXPBDAAUTFlashlightProperties@@00@Z // STUB: SHH360 0x82b461f0
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_Element<TFlashlightProperties>(char const*, TFlashlightProperties&, char const*, char const*);
-// FUNCTION: SHH 0x10e511d0 ??$XML_Element@UTFlashlightOmniProperties@@@TXMLPropertyFormatter@@QAEXPBDAAUTFlashlightOmniProperties@@00@Z
+// FUNCTION: SHH 0x10e511d0 ??$XML_Element@UTFlashlightOmniProperties@@@TXMLPropertyFormatter@@QAEXPBDAAUTFlashlightOmniProperties@@00@Z // STUB: SHH360 0x82b462d0
 template void TXMLPropertyFormatter::XML_Element<TFlashlightOmniProperties>(char const*, TFlashlightOmniProperties&, char const*, char const*);
-// FUNCTION: SHH 0x10e514a0 ??$XML_Element@UTFlashlightProperties@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTFlashlightProperties@@11@Z
+// FUNCTION: SHH 0x10e514a0 ??$XML_Element@UTFlashlightProperties@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTFlashlightProperties@@11@Z // FUNCTION: SHH360 0x82b45e20
 template void TXMLPropertyTextStreamWriter::XML_Element<TFlashlightProperties>(TXMLPropertyFormatter&, char const*, TFlashlightProperties&, char const*, char const*);
-// FUNCTION: SHH 0x10e51740 ??$XML_Element@UTFlashlightOmniProperties@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTFlashlightOmniProperties@@11@Z
+// FUNCTION: SHH 0x10e51740 ??$XML_Element@UTFlashlightOmniProperties@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTFlashlightOmniProperties@@11@Z // FUNCTION: SHH360 0x82b46038
 template void TXMLPropertyTextStreamWriter::XML_Element<TFlashlightOmniProperties>(TXMLPropertyFormatter&, char const*, TFlashlightOmniProperties&, char const*, char const*);
 
 // GLOBAL: SHH 0x11deebd4

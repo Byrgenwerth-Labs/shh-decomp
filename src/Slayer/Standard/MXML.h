@@ -15,16 +15,16 @@ struct TXMLData
 class MXMLSchemaSpecifier
 {
 public:
-	MXMLSchemaSpecifier(const char* pszURI, const char* pszXSD, const char* pszNamespaceQualifier) // FUNCTION: SHH 0x10cb5110
+	MXMLSchemaSpecifier(const char* pszURI, const char* pszXSD, const char* pszNamespaceQualifier) // FUNCTION: SHH 0x10cb5110 // FUNCTION: SHH360 0x827e1b68
 		: m_strURI(pszURI), m_strXSD(pszXSD)
 	{
 		if (pszNamespaceQualifier)
 			m_strNamespaceQualifier = pszNamespaceQualifier;
 	}
-	virtual ~MXMLSchemaSpecifier() {} // FUNCTION: SHH 0x10cb51b0
-	TString GetXSD() { return m_strXSD; } // FUNCTION: SHH 0x10cb5230
-	TString GetURI() { return m_strURI; } // FUNCTION: SHH 0x10cb5260
-	TString GetNamespaceQualifier() { return m_strNamespaceQualifier; } // FUNCTION: SHH 0x10cb5290
+	virtual ~MXMLSchemaSpecifier() {} // FUNCTION: SHH 0x10cb51b0 // FUNCTION: SHH360 0x827e1bd0
+	TString GetXSD() { return m_strXSD; } // FUNCTION: SHH 0x10cb5230 // FUNCTION: SHH360 0x827e1c20
+	TString GetURI() { return m_strURI; } // FUNCTION: SHH 0x10cb5260 // FUNCTION: SHH360 0x827e1c58
+	TString GetNamespaceQualifier() { return m_strNamespaceQualifier; } // FUNCTION: SHH 0x10cb5290 // FUNCTION: SHH360 0x827e1c90
 protected:
 	TString m_strURI;
 	TString m_strXSD;
@@ -58,15 +58,15 @@ public:
 	CXMLTree* Add(const char* pszKey);
 	CXMLTree* Push(const char* pszKey, const char* pszValue);
 	CXMLTree* Pop();
-	CXMLTree* GetParent() { return m_pParent; } // FUNCTION: SHH 0x10cb52f0
+	CXMLTree* GetParent() { return m_pParent; } // FUNCTION: SHH 0x10cb52f0 // FUNCTION: SHH360 0x827e1d38
 	int ChildCount();
 	void RemoveChildren();
 	bool RemoveChild(int nChild);
 	void SetKey(const char* pszKey);
-	void SetValue(const char* pszValue) { m_data.value = pszValue; } // FUNCTION: SHH 0x10104910
+	void SetValue(const char* pszValue) { m_data.value = pszValue; } // FUNCTION: SHH 0x10104910 // FUNCTION: SHH360 0x827e1d40
 	TString GetKey();
 	bool IsKey(const char* pszCompareKey);
-	TString GetValue() { return m_data.value; } // FUNCTION: SHH 0x10104920
+	TString GetValue() { return m_data.value; } // FUNCTION: SHH 0x10104920 // FUNCTION: SHH360 0x827e1d48
 	TString& GetValueReference();
 	TString& GetKeyReference();
 	bool SaveNode(const TStdFileHandle*& fileHandle, int nLevel);
@@ -100,7 +100,7 @@ private:
 public:
 	MXML();
 	~MXML();
-	CXMLTree* GetRoot() { return &m_XMLTree; } // FUNCTION: SHH 0x10104950
+	CXMLTree* GetRoot() { return &m_XMLTree; } // FUNCTION: SHH 0x10104950 // FUNCTION: SHH360 0x827e5310
 	CXMLTree* FindNode(const char*);
 	bool Load(const char* pszFilename);
 	bool Save(const char* pszFilename, const char* pszFileComment);

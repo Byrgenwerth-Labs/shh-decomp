@@ -18,8 +18,8 @@ struct TXMLPropertyFormatter;
 
 struct TWeaponComponentPickup : public TWeaponComponentBase {
 	static const char* XML_GetName() { return "Pickup"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10441b60
-	RTTI_DECLARE(TWeaponComponentPickup, TWeaponComponentBase) // FUNCTION: SHH 0x10441b80 // FUNCTION: SHH 0x10441bb0 // FUNCTION: SHH 0x10441c30 // FUNCTION: SHH 0x10441c60
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10441b60 // FUNCTION: SHH360 0x824a2310
+	RTTI_DECLARE(TWeaponComponentPickup, TWeaponComponentBase) // FUNCTION: SHH 0x10441b80 // FUNCTION: SHH 0x10441bb0 // FUNCTION: SHH 0x10441c30 // FUNCTION: SHH 0x10441c60 // FUNCTION: SHH360 0x824a23c8 // FUNCTION: SHH360 0x824a2400 // FUNCTION: SHH360 0x824a2490 // FUNCTION: SHH360 0x824a2330
 private:
 	int m_WeaponPickupPowerLevel; /* +0x010 */
 	ePickupAction m_ePickupAction; /* +0x014 */

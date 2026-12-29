@@ -71,7 +71,7 @@ struct TParticleStream { TVectorP m_vPosition; float m_size; unsigned int m_vCol
 
 
 
-void TRainParticleSystem::Reset() // FUNCTION: SHH 0x11182a80
+void TRainParticleSystem::Reset() // FUNCTION: SHH 0x11182a80 // FUNCTION: SHH360 0x829a1488
 {
 	if (m_pMaterials)
 		m_pMaterials->Reset();
@@ -86,7 +86,7 @@ void TRainParticleSystem::Reset() // FUNCTION: SHH 0x11182a80
 	pParticle->m_vNext = 0;
 }
 
-TRainParticleSystem::TRainParticleSystem(const unsigned short availableParticles) // FUNCTION: SHH 0x11182b20
+TRainParticleSystem::TRainParticleSystem(const unsigned short availableParticles) // FUNCTION: SHH 0x11182b20 // STUB: SHH360 0x829a2688
 {
 	m_numParticlesAllocated = availableParticles;
 	const int partSize = availableParticles * sizeof(TVelocitySpriteParticle);
@@ -120,7 +120,7 @@ TRainParticleSystem::TRainParticleSystem(const unsigned short availableParticles
 
 
 
-void TRainParticleSystem::Update(const float elapsedTime) // FUNCTION: SHH 0x11182dc0
+void TRainParticleSystem::Update(const float elapsedTime) // FUNCTION: SHH 0x11182dc0 // STUB: SHH360 0x829a15e0
 {
 	TTimerManager::PushTimer(__FILE__, __LINE__, "RainUpdate");
 	float partSpeed = m_speed * elapsedTime;
@@ -274,7 +274,7 @@ void TRainParticleSystem::Update(const float elapsedTime) // FUNCTION: SHH 0x111
 
 
 
-void TRainParticles::RenderParticles(TSimpleParticleMaterial* pMaterial, TRndCamera* camera) // FUNCTION: SHH 0x11183130
+void TRainParticles::RenderParticles(TSimpleParticleMaterial* pMaterial, TRndCamera* camera) // FUNCTION: SHH 0x11183130 // STUB: SHH360 0x829a1f80
 {
 	if (!camera)
 		return;
@@ -383,7 +383,7 @@ void TRainParticles::RenderParticles(TSimpleParticleMaterial* pMaterial, TRndCam
 
 
 
-TRndWeatherRain::TRndWeatherRain() // FUNCTION: SHH 0x11183970
+TRndWeatherRain::TRndWeatherRain() // FUNCTION: SHH 0x11183970 // FUNCTION: SHH360 0x829a1968
 	: m_speed(500.0f), m_accumulatedTime(0.0f), m_fovMultiplier(1.25f), m_depthMultiplier(1.25f),
 	  m_colorHead(0.53125f, 0.53125f, 0.5625f), m_alphaHead(0.8f),
 	  m_colorTail(0.53125f, 0.53125f, 0.5625f), m_alphaTail(0.8f)
@@ -400,13 +400,13 @@ TRndWeatherRain::TRndWeatherRain() // FUNCTION: SHH 0x11183970
 }
 
 
-TRndWeatherRain::~TRndWeatherRain() // FUNCTION: SHH 0x11183b70
+TRndWeatherRain::~TRndWeatherRain() // FUNCTION: SHH 0x11183b70 // FUNCTION: SHH360 0x829a1a60
 {
 	Release();
 }
 
 
-void TRndWeatherRain::Release() // FUNCTION: SHH 0x11183be0
+void TRndWeatherRain::Release() // FUNCTION: SHH 0x11183be0 // FUNCTION: SHH360 0x829a14e8
 {
 	m_pMaterial.m_pResBase = 0;
 	m_enable = false;
@@ -437,7 +437,7 @@ void TRndWeatherRain::Release() // FUNCTION: SHH 0x11183be0
 }
 
 
-bool TRndWeatherRain::Init() // FUNCTION: SHH 0x11183c90
+bool TRndWeatherRain::Init() // FUNCTION: SHH 0x11183c90 // FUNCTION: SHH360 0x829a2908
 {
 	enum { MAX_RAIN_PARTICLES = 704 };
 
@@ -497,7 +497,7 @@ bool TRndWeatherRain::Init() // FUNCTION: SHH 0x11183c90
 }
 
 
-void TRndWeatherRain::TurnOff() // FUNCTION: SHH 0x11183d70
+void TRndWeatherRain::TurnOff() // FUNCTION: SHH 0x11183d70 // FUNCTION: SHH360 0x829a1560
 {
 	m_splash.TurnOff();
 
@@ -509,7 +509,7 @@ void TRndWeatherRain::TurnOff() // FUNCTION: SHH 0x11183d70
 
 
 
-void TRndWeatherRain::OnMapUnload() // FUNCTION: SHH 0x11183d90
+void TRndWeatherRain::OnMapUnload() // FUNCTION: SHH 0x11183d90 // STUB: SHH360 0x829a1568
 {
 	m_splash.OnMapUnload();
 
@@ -525,7 +525,7 @@ void TRndWeatherRain::OnMapUnload() // FUNCTION: SHH 0x11183d90
 }
 
 
-void TRndWeatherRain::OnMapLoad() // FUNCTION: SHH 0x11183e00
+void TRndWeatherRain::OnMapLoad() // FUNCTION: SHH 0x11183e00 // STUB: SHH360 0x829a2518
 {
 	TRndParticleGeom* pRenderable = TRndParticleGeom::Create(m_pMaterial, false, false);
 	pRenderable->GetStream(IMMSTREAM_CONTROL).SetElementCount(704);
@@ -552,7 +552,7 @@ void TRndWeatherRain::OnMapLoad() // FUNCTION: SHH 0x11183e00
 }
 
 
-bool TRndWeatherRain::Render() // FUNCTION: SHH 0x11183f60
+bool TRndWeatherRain::Render() // FUNCTION: SHH 0x11183f60 // FUNCTION: SHH360 0x829a1aa8
 {
 	if (!m_rainDropDiffuseTexture.IsPtrValid() || !m_enable || !m_pParticleMaterial)
 		return false;
@@ -562,7 +562,7 @@ bool TRndWeatherRain::Render() // FUNCTION: SHH 0x11183f60
 
 
 
-bool TRndWeatherRain::Tick(const TMatrix4& cameraMatrix, float elapsedTime) // FUNCTION: SHH 0x11183fc0
+bool TRndWeatherRain::Tick(const TMatrix4& cameraMatrix, float elapsedTime) // FUNCTION: SHH 0x11183fc0 // STUB: SHH360 0x829a1af8
 {
 	if (!m_rainDropDiffuseTexture.IsPtrValid() || !m_enable || !m_pParticleMaterial)
 		return false;
@@ -781,7 +781,7 @@ bool TRndWeatherRain::Tick(const TMatrix4& cameraMatrix, float elapsedTime) // F
 
 
 
-void TRndWeatherRain::SetTextures(TResource<TRndTexture>& diffuse, TResource<TRndTexture>& normal, TResource<TRndTexture>& splash) // FUNCTION: SHH 0x11184350
+void TRndWeatherRain::SetTextures(TResource<TRndTexture>& diffuse, TResource<TRndTexture>& normal, TResource<TRndTexture>& splash) // FUNCTION: SHH 0x11184350 // STUB: SHH360 0x829a1da8
 {
 	m_splash.SetTexture(splash);
 	m_rainDropDiffuseTexture = diffuse;
@@ -816,7 +816,7 @@ void TRndWeatherRain::SetTextures(TResource<TRndTexture>& diffuse, TResource<TRn
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x11184bb0 ??_GTRainParticleSystem@@UAEPAXI@Z
+// FUNCTION: SHH 0x11184bb0 ??_GTRainParticleSystem@@UAEPAXI@Z // FUNCTION: SHH360 0x829a28a8
 
 
 // FUNCTION: SHH 0x11184d40 ?SetRenderPassHint_PostBackBufferBlur@TRndRenderable@@QAEXXZ

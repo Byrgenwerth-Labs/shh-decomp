@@ -33,8 +33,8 @@ struct TDirectoryTree
 {
 	static const short TInvalidParent = -1;
 
-	TDirectoryTree() : m_TopIndex(TInvalidParent) {} // FUNCTION: SHH 0x10bd52b0
-	~TDirectoryTree() {} // FUNCTION: SHH 0x10bd5340
+	TDirectoryTree() : m_TopIndex(TInvalidParent) {} // FUNCTION: SHH 0x10bd52b0 // FUNCTION: SHH360 0x82ea7db0
+	~TDirectoryTree() {} // FUNCTION: SHH 0x10bd5340 // FUNCTION: SHH360 0x82ea7e68
 	static void CreateFileList(const char* path);
 	static void GetFilesInTreeFast(const TString& path, const char* const extension, TArray<Helpers::TPathFilePair>& outList, unsigned int type);
 	static void GetFilesInTree(const TString& path, const char* const extension, TArray<Helpers::TPathFilePair>& outList, unsigned int type);

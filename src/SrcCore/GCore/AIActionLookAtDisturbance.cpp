@@ -19,7 +19,7 @@
 
 
 
-void TAIActionLookAtDisturbance::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x1067cec0
+void TAIActionLookAtDisturbance::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x1067cec0 // FUNCTION: SHH360 0x8262c888
 {
 	Parent::InitAction(pActionRecord);
 
@@ -37,7 +37,7 @@ void TAIActionLookAtDisturbance::InitAction(TAIDB_ActionRecord* pActionRecord) /
 
 }
 
-bool TAIActionLookAtDisturbance::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067cef0
+bool TAIActionLookAtDisturbance::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067cef0 // FUNCTION: SHH360 0x8262c9c8
 {
 	if (!Parent::ValidateContextPreconditions(pAI, worldStateGoal, bIsPlanning))
 		return false;
@@ -119,13 +119,13 @@ bool TAIActionLookAtDisturbance::ValidateContextPreconditions(TAI* pAI, TAIWorld
 
 }
 
-bool TAIActionLookAtDisturbance::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067d090
+bool TAIActionLookAtDisturbance::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067d090 // FUNCTION: SHH360 0x8262c8d0
 {
 	return true;
 }
 
 
-void TAIActionLookAtDisturbance::ActivateAction(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x1067d0a0
+void TAIActionLookAtDisturbance::ActivateAction(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x1067d0a0 // FUNCTION: SHH360 0x8262c8d8
 {
 
 
@@ -172,7 +172,7 @@ void TAIActionLookAtDisturbance::ActivateAction(TAI* pAI, TAIWorldState& worldSt
 		pAI->GetBrain()->Set_FaceType(FACETYPE_Object);
 	}
 }
-bool TAIActionLookAtDisturbance::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067d1b0
+bool TAIActionLookAtDisturbance::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067d1b0 // FUNCTION: SHH360 0x8262c990
 {
 	if (StateComplete(pAI, STATE_Sequence))
 		return true;

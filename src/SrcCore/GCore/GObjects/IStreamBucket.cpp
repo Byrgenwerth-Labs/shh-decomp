@@ -2,12 +2,12 @@
 #include "InstanceManager.h"
 #include "TInstRenderData.h"
 #include <limits.h>
-INSTANCE_IMPLEMENT(IStreamBucket, IEntity) // FUNCTION: SHH 0x102b6c10 // FUNCTION: SHH 0x102b6c20 // FUNCTION: SHH 0x102b6c30 // FUNCTION: SHH 0x102b6c40 // FUNCTION: SHH 0x102b6c50
+INSTANCE_IMPLEMENT(IStreamBucket, IEntity) // FUNCTION: SHH 0x102b6c10 // FUNCTION: SHH 0x102b6c20 // FUNCTION: SHH 0x102b6c30 // FUNCTION: SHH 0x102b6c40 // FUNCTION: SHH 0x102b6c50 // FUNCTION: SHH360 0x823951f8 // FUNCTION: SHH360 0x82395208 // FUNCTION: SHH360 0x82395218 // FUNCTION: SHH360 0x82395220 // STUB: SHH360 0x82395230
 
 
 
 
-IStreamBucket::IStreamBucket() // FUNCTION: SHH 0x102b6c90
+IStreamBucket::IStreamBucket() // FUNCTION: SHH 0x102b6c90 // FUNCTION: SHH360 0x82395260
 {
 	m_index = -1;
 	m_bucketSize = 0.0f;
@@ -16,13 +16,13 @@ IStreamBucket::IStreamBucket() // FUNCTION: SHH 0x102b6c90
 
 
 
-IStreamBucket::~IStreamBucket() // FUNCTION: SHH 0x102b6ce0
+IStreamBucket::~IStreamBucket() // FUNCTION: SHH 0x102b6ce0 // FUNCTION: SHH360 0x823952d0
 {
 }
 
 
 
-void IStreamBucket::Trigger() // FUNCTION: SHH 0x102b6d00
+void IStreamBucket::Trigger() // FUNCTION: SHH 0x102b6d00 // FUNCTION: SHH360 0x823952e0
 {
 	Parent::Trigger();
 
@@ -31,7 +31,7 @@ void IStreamBucket::Trigger() // FUNCTION: SHH 0x102b6d00
 
 
 
-void IStreamBucket::Prop_Serialize() // FUNCTION: SHH 0x102b6d20
+void IStreamBucket::Prop_Serialize() // FUNCTION: SHH 0x102b6d20 // FUNCTION: SHH360 0x82395318
 {
 	Parent::Prop_Serialize();
 
@@ -50,5 +50,5 @@ void IStreamBucket::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUN
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x102b7080 ??_GIStreamBucket@@UAEPAXI@Z
-// FUNCTION: SHH 0x102b7410 ??_E?$TScriptDefTemplate@UIStreamBucket@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x102b7080 ??_GIStreamBucket@@UAEPAXI@Z // FUNCTION: SHH360 0x82395750
+// FUNCTION: SHH 0x102b7410 ??_E?$TScriptDefTemplate@UIStreamBucket@@@@UAEPAXI@Z // STUB: SHH360 0x82395600

@@ -84,11 +84,11 @@
 
 
 
-void TGToolBase::Init() // FUNCTION: SHH 0x10211160
+void TGToolBase::Init() // FUNCTION: SHH 0x10211160 // FUNCTION: SHH360 0x82314f48
 {
 
 }
 
-void TGToolBase::Term() // FUNCTION: SHH 0x10211170
+void TGToolBase::Term() // FUNCTION: SHH 0x10211170 // FUNCTION: SHH360 0x82314f50
 {
 }

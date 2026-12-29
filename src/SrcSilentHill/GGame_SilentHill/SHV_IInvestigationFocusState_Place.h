@@ -12,13 +12,13 @@ struct IInvestigationFocusState_Place : public IInvestigationFocusState
 	virtual void Init();
 	virtual void StartState();
 	virtual void NextState(TInvestigationInputEnum input);
-	virtual bool ProcessInterrupt() { return false; } // FUNCTION: SHH 0x10e6eca0
+	virtual bool ProcessInterrupt() { return false; } // FUNCTION: SHH 0x10e6eca0 // FUNCTION: SHH360 0x82b59db8
 	virtual void ProcessState(TInvestigationInputEnum input, float elapsed);
 	virtual bool IsDone();
 	virtual void Prop_Serialize(TScriptDef* pDef);
 	virtual bool SerializePersistentData(TArchive& aArchive);
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
-	virtual bool CheckForExternalActions() { return false; } // FUNCTION: SHH 0x10e6ecb0
+	virtual bool CheckForExternalActions() { return false; } // FUNCTION: SHH 0x10e6ecb0 // FUNCTION: SHH360 0x82b59dc0
 	virtual bool IsThisInputConsumed(TInvestigationInputEnum input);
 	virtual bool DoesThisInputActivateThisFocusPoint();
 	virtual void Remove_AllMessageTIDs();

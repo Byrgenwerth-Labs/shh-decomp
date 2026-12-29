@@ -12,7 +12,7 @@
 
 
 
-TPoseBlendViewMapper::TPoseBlendViewMapper(ICharacter* pChar, int nBoneId, int nPoseCountX, int nPoseCountY) : m_PoseCountX(nPoseCountX), m_PoseCountY(nPoseCountY), m_pChar(pChar), m_nBoneId(nBoneId) // FUNCTION: SHH 0x10714130
+TPoseBlendViewMapper::TPoseBlendViewMapper(ICharacter* pChar, int nBoneId, int nPoseCountX, int nPoseCountY) : m_PoseCountX(nPoseCountX), m_PoseCountY(nPoseCountY), m_pChar(pChar), m_nBoneId(nBoneId) // FUNCTION: SHH 0x10714130 // FUNCTION: SHH360 0x82690488
 {
 	int nPoseCount = nPoseCountX * nPoseCountY;
 	m_dPoseViewData.Reserve(nPoseCount);
@@ -22,14 +22,14 @@ TPoseBlendViewMapper::TPoseBlendViewMapper(ICharacter* pChar, int nBoneId, int n
 
 }
 
-void TPoseBlendViewMapper::SampleBonePosition(int x, int y) // FUNCTION: SHH 0x10714210
+void TPoseBlendViewMapper::SampleBonePosition(int x, int y) // FUNCTION: SHH 0x10714210 // FUNCTION: SHH360 0x8268f858
 {
 
 	int unk1 = m_PoseCountX * y + x;
 	TAnimationAPI::Skel_GetBoneTransformInModelSpace(m_pMesh->GetSkelInst(), m_nBoneId, m_dPoseViewData[unk1].mMat);
 }
 
-void TPoseBlendViewMapper::GetNearestPoseFromTargetWorldPos(float& x, float& y, const TVector& TargetWorldPos) // FUNCTION: SHH 0x10714270
+void TPoseBlendViewMapper::GetNearestPoseFromTargetWorldPos(float& x, float& y, const TVector& TargetWorldPos) // FUNCTION: SHH 0x10714270 // FUNCTION: SHH360 0x8268f8c8
 {
 	int centerIdx_x = (m_PoseCountX - 1) / 2;
 	int centerIdx_y = (m_PoseCountY - 1) / 2;
@@ -159,7 +159,7 @@ void TPoseBlendViewMapper::GetNearestPoseFromTargetWorldPos(float& x, float& y, 
 }
 
 
-void TPoseBlendViewMapper::GetWorldMtxAtPose(int nPose, TMatrix4& mat) // FUNCTION: SHH 0x10714510
+void TPoseBlendViewMapper::GetWorldMtxAtPose(int nPose, TMatrix4& mat) // FUNCTION: SHH 0x10714510 // FUNCTION: SHH360 0x8268fb78
 {
 	TMatrix4 matWorld(m_pChar->Mtx_GetWorld());
 	mat = m_dPoseViewData.At(nPose).mMat * matWorld;
@@ -167,28 +167,28 @@ void TPoseBlendViewMapper::GetWorldMtxAtPose(int nPose, TMatrix4& mat) // FUNCTI
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10714ac0 ??_E?$TArray@UTPoseInformation@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10714ac0 ??_E?$TArray@UTPoseInformation@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8268fd28
 
-// FUNCTION: SHH 0x107146c0 ??0?$TArray@UTPoseInformation@@@@QAE@XZ
+// FUNCTION: SHH 0x107146c0 ??0?$TArray@UTPoseInformation@@@@QAE@XZ // FUNCTION: SHH360 0x8268f610
 template TArray<TPoseInformation>::TArray();
-// FUNCTION: SHH 0x10714740 ??1?$TArray@UTPoseInformation@@@@UAE@XZ
+// FUNCTION: SHH 0x10714740 ??1?$TArray@UTPoseInformation@@@@UAE@XZ // FUNCTION: SHH360 0x8268fc48
 template TArray<TPoseInformation>::~TArray();
-// FUNCTION: SHH 0x10714850 ?OnHeapSwitch@?$TArray@UTPoseInformation@@@@UAEXXZ
+// FUNCTION: SHH 0x10714850 ?OnHeapSwitch@?$TArray@UTPoseInformation@@@@UAEXXZ // FUNCTION: SHH360 0x8268f668
 template void TArray<TPoseInformation>::OnHeapSwitch();
-// FUNCTION: SHH 0x10714890 ?OnHeapReset@?$TArray@UTPoseInformation@@@@UAEXXZ
+// FUNCTION: SHH 0x10714890 ?OnHeapReset@?$TArray@UTPoseInformation@@@@UAEXXZ // FUNCTION: SHH360 0x8268fcc0
 template void TArray<TPoseInformation>::OnHeapReset();
-// FUNCTION: SHH 0x10714970 ?SetLength@?$TArray@UTPoseInformation@@@@QAEXHABUTPoseInformation@@@Z
+// FUNCTION: SHH 0x10714970 ?SetLength@?$TArray@UTPoseInformation@@@@QAEXHABUTPoseInformation@@@Z // FUNCTION: SHH360 0x82690168
 template void TArray<TPoseInformation>::SetLength(int, TPoseInformation const&);
-// FUNCTION: SHH 0x10714b00 ?At@?$TArray@UTPoseInformation@@@@QAEAAUTPoseInformation@@H@Z
+// FUNCTION: SHH 0x10714b00 ?At@?$TArray@UTPoseInformation@@@@QAEAAUTPoseInformation@@H@Z // FUNCTION: SHH360 0x8268f6b0
 template TPoseInformation& TArray<TPoseInformation>::At(int);
-// FUNCTION: SHH 0x10714bf0 ?Erase@?$TArray@UTPoseInformation@@@@QAEXPAUTPoseInformation@@0@Z
+// FUNCTION: SHH 0x10714bf0 ?Erase@?$TArray@UTPoseInformation@@@@QAEXPAUTPoseInformation@@0@Z // FUNCTION: SHH360 0x8268fd78
 template void TArray<TPoseInformation>::Erase(TPoseInformation*, TPoseInformation*);
-// FUNCTION: SHH 0x10714cf0 ?SetAllocLength@?$TArray@UTPoseInformation@@@@QAEXH@Z // Needs the pose sampling and interpolation, or the original array helper emission.
+// FUNCTION: SHH 0x10714cf0 ?SetAllocLength@?$TArray@UTPoseInformation@@@@QAEXH@Z // Needs the pose sampling and interpolation, or the original array helper emission. // FUNCTION: SHH360 0x8268ffc8
 template void TArray<TPoseInformation>::SetAllocLength(int);
-// FUNCTION: SHH 0x10714ea0 ?Expand@?$TArray@UTPoseInformation@@@@AAEXH@Z
+// FUNCTION: SHH 0x10714ea0 ?Expand@?$TArray@UTPoseInformation@@@@AAEXH@Z // STUB: SHH360 0x826900c0
 template void TArray<TPoseInformation>::Expand(int);
-// FUNCTION: SHH 0x10714f40 ?Allocate@?$TArray@UTPoseInformation@@@@CAPAUTPoseInformation@@H@Z
+// FUNCTION: SHH 0x10714f40 ?Allocate@?$TArray@UTPoseInformation@@@@CAPAUTPoseInformation@@H@Z // FUNCTION: SHH360 0x8268f738
 template TPoseInformation* TArray<TPoseInformation>::Allocate(int);
 
-// FUNCTION: SHH 0x10714f90 ??$UninitializedCopy@PAUTPoseInformation@@PAU1@@opt@@YAXPAUTPoseInformation@@00@Z
-// FUNCTION: SHH 0x10715050 ??$Move@PAUTPoseInformation@@PAU1@@opt@@YAXPAUTPoseInformation@@00@Z
+// FUNCTION: SHH 0x10714f90 ??$UninitializedCopy@PAUTPoseInformation@@PAU1@@opt@@YAXPAUTPoseInformation@@00@Z // FUNCTION: SHH360 0x8268ff68
+// FUNCTION: SHH 0x10715050 ??$Move@PAUTPoseInformation@@PAU1@@opt@@YAXPAUTPoseInformation@@00@Z // FUNCTION: SHH360 0x8268ff98

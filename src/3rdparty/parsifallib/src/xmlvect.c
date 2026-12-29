@@ -25,7 +25,7 @@
 
 	NOTE: All indices are 0-based.
 */
-LPXMLVECTOR XMLAPI XMLVector_Create(LPXMLVECTOR *vector, int initialCapacity, int itemSize) // FUNCTION: SHH 0x10cc83b0
+LPXMLVECTOR XMLAPI XMLVector_Create(LPXMLVECTOR *vector, int initialCapacity, int itemSize) // FUNCTION: SHH 0x10cc83b0 // FUNCTION: SHH360 0x829d9f70
 {	
 	if (((LPXMLVECTOR)*vector = (LPXMLVECTOR)StdMalloc(sizeof(XMLVECTOR))) == NULL) 
 		return (LPXMLVECTOR)NULL;
@@ -41,7 +41,7 @@ LPXMLVECTOR XMLAPI XMLVector_Create(LPXMLVECTOR *vector, int initialCapacity, in
 /*
 	Frees the vector and data associated with it.
 */
-void XMLAPI XMLVector_Free(LPXMLVECTOR vector)  // FUNCTION: SHH 0x10cc8490
+void XMLAPI XMLVector_Free(LPXMLVECTOR vector)  // FUNCTION: SHH 0x10cc8490 // FUNCTION: SHH360 0x829da040
 {
 	if (vector->array != (BYTE*)NULL) StdFree(vector->array);
 	StdFree(vector);
@@ -57,7 +57,7 @@ void XMLAPI XMLVector_Free(LPXMLVECTOR vector)  // FUNCTION: SHH 0x10cc8490
 	hold newsize num of items)
 	returns 1 if succesful, 0 otherwise.
 */
-int XMLAPI XMLVector_Resize(LPXMLVECTOR vector, int newsize) // FUNCTION: SHH 0x10cc84c0
+int XMLAPI XMLVector_Resize(LPXMLVECTOR vector, int newsize) // FUNCTION: SHH 0x10cc84c0 // FUNCTION: SHH360 0x829da080
 {	
 	int newCapacity;
 
@@ -78,7 +78,7 @@ int XMLAPI XMLVector_Resize(LPXMLVECTOR vector, int newsize) // FUNCTION: SHH 0x
 	return 1;
 }
 
-void XMLAPI *XMLVector_Get(LPXMLVECTOR vector, int index) // FUNCTION: SHH 0x10cc8610
+void XMLAPI *XMLVector_Get(LPXMLVECTOR vector, int index) // FUNCTION: SHH 0x10cc8610 // FUNCTION: SHH360 0x829da188
 {
 	return(_XMLVector_Get(vector, index));
 }
@@ -87,7 +87,7 @@ void XMLAPI *XMLVector_Get(LPXMLVECTOR vector, int index) // FUNCTION: SHH 0x10c
 	Appends item at the end of the vector
 	returns pointer to current item if succesful, NULL otherwise.
 */
-void XMLAPI *XMLVector_Append(LPXMLVECTOR vector, void *item) // FUNCTION: SHH 0x10cc8650
+void XMLAPI *XMLVector_Append(LPXMLVECTOR vector, void *item) // FUNCTION: SHH 0x10cc8650 // FUNCTION: SHH360 0x829da1c0
 {	
 	void *cur;
 	if ((vector->length + 1) > vector->capacity) {
@@ -105,7 +105,7 @@ void XMLAPI *XMLVector_Append(LPXMLVECTOR vector, void *item) // FUNCTION: SHH 0
 	Inserts item before specified index.
 	returns pointer to current item if succesful, NULL otherwise.
 */
-void XMLAPI *XMLVector_InsertBefore(LPXMLVECTOR vector, int index, void *item) // FUNCTION: SHH 0x10cc8770
+void XMLAPI *XMLVector_InsertBefore(LPXMLVECTOR vector, int index, void *item) // FUNCTION: SHH 0x10cc8770 // FUNCTION: SHH360 0x829da2b0
 {	
 	void *cur;
 	if (!index && !vector->length) return XMLVector_Append(vector, item);
@@ -129,7 +129,7 @@ void XMLAPI *XMLVector_InsertBefore(LPXMLVECTOR vector, int index, void *item) /
 	Replaces item at specified index.
 	returns pointer to current item if succesful, NULL otherwise.
 */
-void XMLAPI *XMLVector_Replace(LPXMLVECTOR vector, int index, void *item) // FUNCTION: SHH 0x10cc8900
+void XMLAPI *XMLVector_Replace(LPXMLVECTOR vector, int index, void *item) // FUNCTION: SHH 0x10cc8900 // FUNCTION: SHH360 0x829da3f0
 {
 	if (index < 0 || index > (vector->length - 1)) {
 		return NULL;
@@ -146,7 +146,7 @@ void XMLAPI *XMLVector_Replace(LPXMLVECTOR vector, int index, void *item) // FUN
 	Removes item at specified index.
 	returns 1 if succesful, 0 otherwise.
 */
-int XMLAPI XMLVector_Remove(LPXMLVECTOR vector, int index) // FUNCTION: SHH 0x10cc8960
+int XMLAPI XMLVector_Remove(LPXMLVECTOR vector, int index) // FUNCTION: SHH 0x10cc8960 // FUNCTION: SHH360 0x829da470
 {	
 	int newCapacity;
 	if (index < 0 || index > (vector->length - 1)) return 0;

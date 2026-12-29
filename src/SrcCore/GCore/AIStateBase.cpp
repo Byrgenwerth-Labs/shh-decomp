@@ -34,7 +34,7 @@
 
 
 
-TAIStateBase::TAIStateBase() // FUNCTION: SHH 0x106d5340
+TAIStateBase::TAIStateBase() // FUNCTION: SHH 0x106d5340 // FUNCTION: SHH360 0x826657a8
 	: m_eStateStatus(STATESTATUS_NotReady), m_pAI(0), m_fActivationTime(0.0f), m_eStateType(STATE_INVALID) {
 
 }
@@ -47,7 +47,7 @@ TAIStateBase::TAIStateBase() // FUNCTION: SHH 0x106d5340
 
 
 
-bool TAIStateBase::Initialize(TAI* pAI) // FUNCTION: SHH 0x106d53d0
+bool TAIStateBase::Initialize(TAI* pAI) // FUNCTION: SHH 0x106d53d0 // FUNCTION: SHH360 0x826658c8
 {
 	ASSERTMSG(pAI != 0, "TAIStateBase::Initialize(): Invalid AI ptr.");
 
@@ -70,7 +70,7 @@ bool TAIStateBase::Initialize(TAI* pAI) // FUNCTION: SHH 0x106d53d0
 
 
 
-void TAIStateBase::Uninitialize() // FUNCTION: SHH 0x106d54a0
+void TAIStateBase::Uninitialize() // FUNCTION: SHH 0x106d54a0 // FUNCTION: SHH360 0x82665958
 {
 	m_pAI = 0;
 	m_eStateStatus = STATESTATUS_NotReady;
@@ -86,7 +86,7 @@ void TAIStateBase::Uninitialize() // FUNCTION: SHH 0x106d54a0
 
 
 
-void TAIStateBase::NotifyActionComplete() // FUNCTION: SHH 0x106d54d0
+void TAIStateBase::NotifyActionComplete() // FUNCTION: SHH 0x106d54d0 // FUNCTION: SHH360 0x82665978
 {
 
 
@@ -101,7 +101,7 @@ void TAIStateBase::NotifyActionComplete() // FUNCTION: SHH 0x106d54d0
 
 
 
-void TAIStateBase::NotifyHintOfDeparture() // FUNCTION: SHH 0x106d54f0
+void TAIStateBase::NotifyHintOfDeparture() // FUNCTION: SHH 0x106d54f0 // FUNCTION: SHH360 0x82665998
 {
 	TAIWorldStateProperty* pProp = m_pAI->GetWorldState()->GetWSProp(WSK_UsingNode);
 	if (!pProp || !pProp->m_hWSValue)
@@ -127,11 +127,11 @@ void TAIStateBase::NotifyHintOfDeparture() // FUNCTION: SHH 0x106d54f0
 
 
 
-void TAIStateBase::OnMapUnload() // FUNCTION: SHH 0x106d5590
+void TAIStateBase::OnMapUnload() // FUNCTION: SHH 0x106d5590 // FUNCTION: SHH360 0x82665988
 {
 	m_eStateStatus = STATESTATUS_Complete;
 }
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x106d5640 ??_ETAIStateBase@@UAEPAXI@Z
+// FUNCTION: SHH 0x106d5640 ??_ETAIStateBase@@UAEPAXI@Z // FUNCTION: SHH360 0x82665858

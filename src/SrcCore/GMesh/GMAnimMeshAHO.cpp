@@ -43,17 +43,17 @@
 
 
 
-TGMAnimMeshAHO::TGMAnimMeshAHO() : m_AHOAnimSlot(0), m_TweenWeight(0.0f), m_AHOTweenTime(0.0f), m_GiveUpTimer(0.0f), m_lastGoodElapsed(0.0f), m_AHOWorldMtx(true), m_bUseAHO(false), m_bUseIdentityWhenNoAHO(false), m_bUpdateOnce(false), m_bAHORefreshed(false), m_bTransformRefreshed(false), m_bSmallTrans(true), m_bSmallRot(true) // FUNCTION: SHH 0x10bfbfd0
+TGMAnimMeshAHO::TGMAnimMeshAHO() : m_AHOAnimSlot(0), m_TweenWeight(0.0f), m_AHOTweenTime(0.0f), m_GiveUpTimer(0.0f), m_lastGoodElapsed(0.0f), m_AHOWorldMtx(true), m_bUseAHO(false), m_bUseIdentityWhenNoAHO(false), m_bUpdateOnce(false), m_bAHORefreshed(false), m_bTransformRefreshed(false), m_bSmallTrans(true), m_bSmallRot(true) // FUNCTION: SHH 0x10bfbfd0 // FUNCTION: SHH360 0x82e95e98
 {
 }
 
-TGMAnimMeshAHO::~TGMAnimMeshAHO() // FUNCTION: SHH 0x10bfc140
+TGMAnimMeshAHO::~TGMAnimMeshAHO() // FUNCTION: SHH 0x10bfc140 // FUNCTION: SHH360 0x82e95b68
 {
 }
 
 
 
-void TGMAnimMeshAHO::ComputeAccumulatedMatrixDelta(TQuat& dstRot, TVector& dstTrans, const TMatrix4& charMtx, float dt, float animTranslationOnlyScalingFactor) // FUNCTION: SHH 0x10bfc160
+void TGMAnimMeshAHO::ComputeAccumulatedMatrixDelta(TQuat& dstRot, TVector& dstTrans, const TMatrix4& charMtx, float dt, float animTranslationOnlyScalingFactor) // FUNCTION: SHH 0x10bfc160 // FUNCTION: SHH360 0x82e96c18
 {
 	TGMAnimMesh::ComputeAccumulatedMatrixDelta(dstRot, dstTrans, charMtx, dt);
 
@@ -77,7 +77,7 @@ void TGMAnimMeshAHO::ComputeAccumulatedMatrixDelta(TQuat& dstRot, TVector& dstTr
 
 
 
-void TGMAnimMeshAHO::CalcDelta(TVector& dstTrans, TQuat& dstRot, const TMatrix4& charMtx, const float dt, float animTranslationOnlyScalingFactor) // FUNCTION: SHH 0x10bfc210
+void TGMAnimMeshAHO::CalcDelta(TVector& dstTrans, TQuat& dstRot, const TMatrix4& charMtx, const float dt, float animTranslationOnlyScalingFactor) // FUNCTION: SHH 0x10bfc210 // FUNCTION: SHH360 0x82e96230
 {
 	TMatrix4 curAnimDeltaTM;
 
@@ -180,7 +180,7 @@ void TGMAnimMeshAHO::CalcDelta(TVector& dstTrans, TQuat& dstRot, const TMatrix4&
 }
 
 
-void TGMAnimMeshAHO::RefreshAHOTransformMtx() // FUNCTION: SHH 0x10bfc720
+void TGMAnimMeshAHO::RefreshAHOTransformMtx() // FUNCTION: SHH 0x10bfc720 // FUNCTION: SHH360 0x82e964f0
 {
 	if (!m_bUseAHO)
 	{
@@ -251,7 +251,7 @@ void TGMAnimMeshAHO::RefreshAHOTransformMtx() // FUNCTION: SHH 0x10bfc720
 		Matrix4Inverse(&m_InitialAnimDeltaInv, &InitialAnimDelta);
 	}
 }
-void TGMAnimMeshAHO::StartPositioningUsingAHO(const TMatrix4& charMtx, const TMatrix4& ahoWorldTargetMtx, unsigned int tweenFrames, bool bUseIdentityWhenNoAHO) // FUNCTION: SHH 0x10bfc980
+void TGMAnimMeshAHO::StartPositioningUsingAHO(const TMatrix4& charMtx, const TMatrix4& ahoWorldTargetMtx, unsigned int tweenFrames, bool bUseIdentityWhenNoAHO) // FUNCTION: SHH 0x10bfc980 // FUNCTION: SHH360 0x82e96cd0
 {
 	bool bWasUsingAHO = m_bUseAHO;
 
@@ -295,7 +295,7 @@ void TGMAnimMeshAHO::StartPositioningUsingAHO(const TMatrix4& charMtx, const TMa
 	m_TweenWeight = 0.0f;
 }
 
-void TGMAnimMeshAHO::UpdateCharacterTarget(const TMatrix4& charMtx) // FUNCTION: SHH 0x10bfcb10
+void TGMAnimMeshAHO::UpdateCharacterTarget(const TMatrix4& charMtx) // FUNCTION: SHH 0x10bfcb10 // FUNCTION: SHH360 0x82e967e8
 {
 	m_AHOWorldMtxSource = m_AHOWorldMtx;
 
@@ -313,7 +313,7 @@ void TGMAnimMeshAHO::UpdateCharacterTarget(const TMatrix4& charMtx) // FUNCTION:
 	m_OrientationTargetQ = MQuatFromMatrix(targetWorldRot);
 	m_bTransformRefreshed = false;
 }
-void TGMAnimMeshAHO::StopPositioningUsingAHO() // FUNCTION: SHH 0x10bfcbe0
+void TGMAnimMeshAHO::StopPositioningUsingAHO() // FUNCTION: SHH 0x10bfcbe0 // FUNCTION: SHH360 0x82e95b88
 {
 	m_bUseAHO = false;
 	m_bUseIdentityWhenNoAHO = false;
@@ -323,14 +323,14 @@ void TGMAnimMeshAHO::StopPositioningUsingAHO() // FUNCTION: SHH 0x10bfcbe0
 }
 
 
-void TGMAnimMeshAHO::GetAHOWorldMtx(TMatrix4& dest) // FUNCTION: SHH 0x10bfcc40
+void TGMAnimMeshAHO::GetAHOWorldMtx(TMatrix4& dest) // FUNCTION: SHH 0x10bfcc40 // FUNCTION: SHH360 0x82e95be8
 {
 	ASSERT(m_bUseAHO);
 	dest = m_AHOWorldMtx;
 }
 
 
-void TGMAnimMeshAHO::GetAHOTargetWorldMtx(TMatrix4& dest) // FUNCTION: SHH 0x10bfcca0
+void TGMAnimMeshAHO::GetAHOTargetWorldMtx(TMatrix4& dest) // FUNCTION: SHH 0x10bfcca0 // FUNCTION: SHH360 0x82e95c68
 {
 	if (m_AHOTweenTime > 0.0f)
 	{
@@ -343,19 +343,19 @@ void TGMAnimMeshAHO::GetAHOTargetWorldMtx(TMatrix4& dest) // FUNCTION: SHH 0x10b
 }
 
 
-void TGMAnimMeshAHO::GetAHOTargetMeshMtx(TMatrix4& dest) // FUNCTION: SHH 0x10bfccf0
+void TGMAnimMeshAHO::GetAHOTargetMeshMtx(TMatrix4& dest) // FUNCTION: SHH 0x10bfccf0 // FUNCTION: SHH360 0x82e95cc8
 {
 	dest = m_AHOWorldMtxFinal;
 }
 
 
-void TGMAnimMeshAHO::GetCharInAHOSpace(TMatrix4& dest) // FUNCTION: SHH 0x10bfcd20
+void TGMAnimMeshAHO::GetCharInAHOSpace(TMatrix4& dest) // FUNCTION: SHH 0x10bfcd20 // FUNCTION: SHH360 0x82e95cf0
 {
 	dest = m_CharInAhoSpaceTM;
 }
 
 
-void TGMAnimMeshAHO::GetAHOWorldFromCharacterMtx(const TMatrix4& charMtx, TMatrix4& dest) // FUNCTION: SHH 0x10bfcd50
+void TGMAnimMeshAHO::GetAHOWorldFromCharacterMtx(const TMatrix4& charMtx, TMatrix4& dest) // FUNCTION: SHH 0x10bfcd50 // FUNCTION: SHH360 0x82e968f0
 {
 	float animTime = GetSlotState(0).GetPlayState().m_entries[m_AHOAnimSlot].m_time;
 	TMatrix4 curAnimDeltaTM;
@@ -373,25 +373,25 @@ void TGMAnimMeshAHO::GetAHOWorldFromCharacterMtx(const TMatrix4& charMtx, TMatri
 }
 
 
-bool TGMAnimMeshAHO::IsTweenTimeRemaining() const // FUNCTION: SHH 0x10bfce90
+bool TGMAnimMeshAHO::IsTweenTimeRemaining() const // FUNCTION: SHH 0x10bfce90 // FUNCTION: SHH360 0x82e95d18
 {
 	return m_bUseAHO && m_AHOTweenTime > 0.0f;
 }
 
 
-bool TGMAnimMeshAHO::IsAHOTweenAtFinalTM() const // FUNCTION: SHH 0x10bfcee0
+bool TGMAnimMeshAHO::IsAHOTweenAtFinalTM() const // FUNCTION: SHH 0x10bfcee0 // FUNCTION: SHH360 0x82e95d48
 {
 	return m_bUseAHO && m_AHOTweenTime == 0.0f && m_bSmallTrans && m_bSmallRot;
 }
 
 
-bool TGMAnimMeshAHO::IsAHOActive() const // FUNCTION: SHH 0x10bfcf50
+bool TGMAnimMeshAHO::IsAHOActive() const // FUNCTION: SHH 0x10bfcf50 // FUNCTION: SHH360 0x82e95d90
 {
 	return m_bUseAHO;
 }
 
 
-void TGMAnimMeshAHO::SetAHOTargetMtx(const TMatrix4& charMtx, const TMatrix4& newAHOWorldMtx, unsigned int tweenFrames) // FUNCTION: SHH 0x10bfcf70
+void TGMAnimMeshAHO::SetAHOTargetMtx(const TMatrix4& charMtx, const TMatrix4& newAHOWorldMtx, unsigned int tweenFrames) // FUNCTION: SHH 0x10bfcf70 // FUNCTION: SHH360 0x82e96de8
 {
 	GetAHOWorldFromCharacterMtx(charMtx, m_AHOWorldMtxSource);
 	m_AHOWorldMtx = m_AHOWorldMtxSource;
@@ -404,14 +404,14 @@ void TGMAnimMeshAHO::SetAHOTargetMtx(const TMatrix4& charMtx, const TMatrix4& ne
 }
 
 
-void TGMAnimMeshAHO::SetAHOWorldPos(const TMatrix4& newWorldMtx, unsigned int tweenFrames) // FUNCTION: SHH 0x10bfd000
+void TGMAnimMeshAHO::SetAHOWorldPos(const TMatrix4& newWorldMtx, unsigned int tweenFrames) // FUNCTION: SHH 0x10bfd000 // FUNCTION: SHH360 0x82e96e90
 {
 	ASSERT(m_bUseAHO);
 	SetupTween(newWorldMtx, tweenFrames);
 }
 
 
-void TGMAnimMeshAHO::PositionAHOSoThatCharacterIsAt(const TMatrix4& charMtx, unsigned int tweenFrames) // FUNCTION: SHH 0x10bfd060
+void TGMAnimMeshAHO::PositionAHOSoThatCharacterIsAt(const TMatrix4& charMtx, unsigned int tweenFrames) // FUNCTION: SHH 0x10bfd060 // FUNCTION: SHH360 0x82e96ee8
 {
 	m_AHOWorldMtxSource = m_AhoInCharSpaceTM * charMtx;
 	m_AHOWorldMtx = m_AHOWorldMtxSource;
@@ -427,7 +427,7 @@ void TGMAnimMeshAHO::PositionAHOSoThatCharacterIsAt(const TMatrix4& charMtx, uns
 
 
 
-void TGMAnimMeshAHO::SetupTween(const TMatrix4& newWorldMtx, unsigned int tweenFrames) // FUNCTION: SHH 0x10bfd160
+void TGMAnimMeshAHO::SetupTween(const TMatrix4& newWorldMtx, unsigned int tweenFrames) // FUNCTION: SHH 0x10bfd160 // STUB: SHH360 0x82e96a48
 {
 	ASSERT(m_bUseAHO);
 
@@ -460,7 +460,7 @@ void TGMAnimMeshAHO::SetupTween(const TMatrix4& newWorldMtx, unsigned int tweenF
 	m_GiveUpTimer = tweenFrames * 2.0f * TTickTime::m_tickTime;
 }
 
-void TGMAnimMeshAHO::UpdateAHOTween(const TMatrix4& charMtx, float elapsed) // FUNCTION: SHH 0x10bfd320
+void TGMAnimMeshAHO::UpdateAHOTween(const TMatrix4& charMtx, float elapsed) // FUNCTION: SHH 0x10bfd320 // FUNCTION: SHH360 0x82e95fb8
 {
 	if (m_GiveUpTimer > 0.0f)
 		m_GiveUpTimer -= elapsed;
@@ -514,8 +514,8 @@ void TGMAnimMeshAHO::UpdateAHOTween(const TMatrix4& charMtx, float elapsed) // F
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10bfdde0 ??_ETGMAnimMeshAHO@@UAEPAXI@Z
-// FUNCTION: SHH 0x10bfdce0 ?GetTypeInfo@TGMAnimMeshAHO@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10bfdd10 ?IsTypeOf@TGMAnimMeshAHO@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10bfdd90 ?GetParentTypeInfo@TGMAnimMeshAHO@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10bfddc0 ?GetTypeName@TGMAnimMeshAHO@@UAEPBDXZ
+// FUNCTION: SHH 0x10bfdde0 ??_ETGMAnimMeshAHO@@UAEPAXI@Z // FUNCTION: SHH360 0x82e95f58
+// FUNCTION: SHH 0x10bfdce0 ?GetTypeInfo@TGMAnimMeshAHO@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82e95d98
+// FUNCTION: SHH 0x10bfdd10 ?IsTypeOf@TGMAnimMeshAHO@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82e95dd0
+// FUNCTION: SHH 0x10bfdd90 ?GetParentTypeInfo@TGMAnimMeshAHO@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82e95e60
+// FUNCTION: SHH 0x10bfddc0 ?GetTypeName@TGMAnimMeshAHO@@UAEPBDXZ // FUNCTION: SHH360 0x82e95b78

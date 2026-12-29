@@ -26,7 +26,7 @@ if (len + (n) > RDATA->ubufsize) { \
 	if (!r->ubuf) return BIS_ERR_MEMALLOC; \
 }
 
-int Latin1ToUtf8(LPBUFFEREDISTREAM r, BYTE *bufp, int *cBytes) // FUNCTION: SHH 0x10cc15f0
+int Latin1ToUtf8(LPBUFFEREDISTREAM r, BYTE *bufp, int *cBytes) // FUNCTION: SHH 0x10cc15f0 // FUNCTION: SHH360 0x829d5ae0
 {
 	BYTE *dst;
 	int i;
@@ -62,7 +62,7 @@ int Latin1ToUtf8(LPBUFFEREDISTREAM r, BYTE *bufp, int *cBytes) // FUNCTION: SHH 
 	return (converted) ? len : 0;
 }
 
-int Utf8Validator(LPBUFFEREDISTREAM r, BYTE *bufp, int *cBytes) // FUNCTION: SHH 0x10cc18b0
+int Utf8Validator(LPBUFFEREDISTREAM r, BYTE *bufp, int *cBytes) // FUNCTION: SHH 0x10cc18b0 // FUNCTION: SHH360 0x829d5cf0
 {
 	int NewBufSize;
 	int i;

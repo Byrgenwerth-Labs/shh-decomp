@@ -27,17 +27,17 @@
 
 
 
-TAISensorTargetIsAimingAtMe::TAISensorTargetIsAimingAtMe() : m_fTimeAtLastCheck(0.0f), m_hTarget(0) // FUNCTION: SHH 0x10695a60
+TAISensorTargetIsAimingAtMe::TAISensorTargetIsAimingAtMe() : m_fTimeAtLastCheck(0.0f), m_hTarget(0) // FUNCTION: SHH 0x10695a60 // FUNCTION: SHH360 0x8263c9a0
 {
 
 }
 
-TAISensorTargetIsAimingAtMe::~TAISensorTargetIsAimingAtMe() // FUNCTION: SHH 0x10695aa0
+TAISensorTargetIsAimingAtMe::~TAISensorTargetIsAimingAtMe() // FUNCTION: SHH 0x10695aa0 // FUNCTION: SHH360 0x8263c9f0
 {
 
 }
 
-bool TAISensorTargetIsAimingAtMe::UpdateSensor() // FUNCTION: SHH 0x10695ac0
+bool TAISensorTargetIsAimingAtMe::UpdateSensor() // FUNCTION: SHH 0x10695ac0 // FUNCTION: SHH360 0x8263cbb0
 {
 	float fTimeDelta = TAITools::GetElapsedTime() - m_fTimeAtLastCheck;
 	m_fTimeAtLastCheck = TAITools::GetElapsedTime();
@@ -84,7 +84,7 @@ bool TAISensorTargetIsAimingAtMe::UpdateSensor() // FUNCTION: SHH 0x10695ac0
 	return false;
 }
 
-bool TAISensorTargetIsAimingAtMe::TargetIsLookingAtMe(ICharacter* pTargetChar) // FUNCTION: SHH 0x10695d20
+bool TAISensorTargetIsAimingAtMe::TargetIsLookingAtMe(ICharacter* pTargetChar) // FUNCTION: SHH 0x10695d20 // FUNCTION: SHH360 0x8263ca70
 {
 	// A target already looking at me as its own visible target counts at once.
 
@@ -114,7 +114,7 @@ bool TAISensorTargetIsAimingAtMe::TargetIsLookingAtMe(ICharacter* pTargetChar) /
 	return false;
 }
 
-bool TAISensorTargetIsAimingAtMe::TargetIsAimingAtMe(ICharacter* pTargetChar) // FUNCTION: SHH 0x10695e50
+bool TAISensorTargetIsAimingAtMe::TargetIsAimingAtMe(ICharacter* pTargetChar) // FUNCTION: SHH 0x10695e50 // FUNCTION: SHH360 0x8263ca00
 {
 	return TAIWeaponTools::HasRangedWeaponDrawn(pTargetChar->GetAI(), false);
 
@@ -122,4 +122,4 @@ bool TAISensorTargetIsAimingAtMe::TargetIsAimingAtMe(ICharacter* pTargetChar) //
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10695f80 ??_GTAISensorTargetIsAimingAtMe@@UAEPAXI@Z
+// FUNCTION: SHH 0x10695f80 ??_GTAISensorTargetIsAimingAtMe@@UAEPAXI@Z // FUNCTION: SHH360 0x8263ca10

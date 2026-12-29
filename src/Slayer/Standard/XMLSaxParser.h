@@ -8,8 +8,8 @@ namespace xml
 {
 	struct TSaxParser : public TSaxParserInterface
 	{
-		virtual bool Parse(TSaxXMLHandlerInterface*, const char*, int) { return false; } // FUNCTION: SHH 0x10cb05b0
-		virtual bool Parse(TSaxXMLHandlerInterface*, TTextReader*) { return false; } // FUNCTION: SHH 0x10cb05d0
+		virtual bool Parse(TSaxXMLHandlerInterface*, const char*, int) { return false; } // FUNCTION: SHH 0x10cb05b0 // FUNCTION: SHH360 0x82c408f8
+		virtual bool Parse(TSaxXMLHandlerInterface*, TTextReader*) { return false; } // FUNCTION: SHH 0x10cb05d0 // FUNCTION: SHH360 0x82c40900
 	protected:
 		TSaxParser() {}
 	};

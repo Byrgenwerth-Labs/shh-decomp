@@ -44,7 +44,7 @@ public:
 	TFXModAttribute& GetDepth();
 	virtual bool GetVector(TVector& aPosition, TVector& aVector);
 	virtual void UpdateEmitter();
-	virtual TVector* GetDims() { return &m_Dims; } // FUNCTION: SHH 0x10fee250
+	virtual TVector* GetDims() { return &m_Dims; } // FUNCTION: SHH 0x10fee250 // FUNCTION: SHH360 0x8282b5d0
 	virtual void Copy(TFXParticleEmitter* pSrcEmitter);
 	virtual void Serialize(TArchive& aArchive);
 	unsigned int GetObjectType();
@@ -57,14 +57,14 @@ public:
 
 };
 
-inline void TFXParticleEmitterObject::SetDimensions(TFXModAttribute Width, TFXModAttribute Height, TFXModAttribute Depth) // FUNCTION: SHH 0x10ff70c0
+inline void TFXParticleEmitterObject::SetDimensions(TFXModAttribute Width, TFXModAttribute Height, TFXModAttribute Depth) // FUNCTION: SHH 0x10ff70c0 // FUNCTION: SHH360 0x8282e788
 {
 	m_Width = Width;
 	m_Height = Height;
 	m_Depth = Depth;
 }
 
-inline void TFXParticleEmitterObject::GetDimensions(TFXModAttribute& Width, TFXModAttribute& Height, TFXModAttribute& Depth) // FUNCTION: SHH 0x10ff7280
+inline void TFXParticleEmitterObject::GetDimensions(TFXModAttribute& Width, TFXModAttribute& Height, TFXModAttribute& Depth) // FUNCTION: SHH 0x10ff7280 // FUNCTION: SHH360 0x8282e8a0
 {
 	Width = m_Width;
 	Height = m_Height;

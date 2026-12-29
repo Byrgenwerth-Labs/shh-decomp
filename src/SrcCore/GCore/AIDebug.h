@@ -10,10 +10,10 @@ struct TAIDebugMsg;
 struct TAIObjectBase
 {
 	TAIObjectBase() {}
-	virtual ~TAIObjectBase() {} // FUNCTION: SHH 0x105ffc60
-	virtual void NotifyDatabaseRefreshed() {} // FUNCTION: SHH 0x105d8260
-	virtual void RenderDebug(TAI* pAI) const {} // FUNCTION: SHH 0x105d8270
-	virtual void DebugText(TArray<TString>& text, TAI* pAI) const {} // FUNCTION: SHH 0x105d8280
+	virtual ~TAIObjectBase() {} // FUNCTION: SHH 0x105ffc60 // FUNCTION: SHH360 0x825b41f8
+	virtual void NotifyDatabaseRefreshed() {} // FUNCTION: SHH 0x105d8260 // FUNCTION: SHH360 0x825b4208
+	virtual void RenderDebug(TAI* pAI) const {} // FUNCTION: SHH 0x105d8270 // FUNCTION: SHH360 0x825b4210
+	virtual void DebugText(TArray<TString>& text, TAI* pAI) const {} // FUNCTION: SHH 0x105d8280 // FUNCTION: SHH360 0x825b4218
 }; // sizeof 0x4
 
 struct TAIDebugMgr

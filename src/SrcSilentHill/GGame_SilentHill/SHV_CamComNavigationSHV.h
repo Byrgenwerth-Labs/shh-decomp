@@ -23,8 +23,8 @@ struct TCamComNavigationSHV : public TCameraControlComponentBase /* +0x0 */, pub
 
 
 
-	RTTI_DECLARE(TCamComNavigationSHV, TCameraControlComponentBase) // FUNCTION: SHH 0x10d2fd30 // FUNCTION: SHH 0x10d2fd60 // FUNCTION: SHH 0x10d2fde0 // FUNCTION: SHH 0x10d2fe10 // shv_camcomnavigationshv.h:26
-    CAMERA_COMPONENT_XML_DECLARE("ComponentNavigationSHV_20070523") // override, shv_camcomnavigationshv.h:27 // FUNCTION: SHH 0x10d2fe30
+	RTTI_DECLARE(TCamComNavigationSHV, TCameraControlComponentBase) // FUNCTION: SHH 0x10d2fd30 // FUNCTION: SHH 0x10d2fd60 // FUNCTION: SHH 0x10d2fde0 // FUNCTION: SHH 0x10d2fe10 // shv_camcomnavigationshv.h:26 // FUNCTION: SHH360 0x82a7cc40 // FUNCTION: SHH360 0x82a7cc78 // FUNCTION: SHH360 0x82a7cd08 // FUNCTION: SHH360 0x82a7cbe0
+    CAMERA_COMPONENT_XML_DECLARE("ComponentNavigationSHV_20070523") // override, shv_camcomnavigationshv.h:27 // FUNCTION: SHH 0x10d2fe30 // FUNCTION: SHH360 0x82a7cbf0
     struct TCameraMode {
         TIDString m_Name; /* +0x000 */
         TVector m_InitialOffset; /* +0x010 */ // check alignment
@@ -129,7 +129,7 @@ public:
 
 
 
-    virtual int GetComponentId() const { return 0x19; } // override, shv_camcomnavigationshv.h:132 // FUNCTION: SHH 0x10d2fe50
+    virtual int GetComponentId() const { return 0x19; } // override, shv_camcomnavigationshv.h:132 // FUNCTION: SHH 0x10d2fe50 // FUNCTION: SHH360 0x82a7cc00
     virtual void Trigger(); // override, shv_camcomnavigationshv.cpp:402
     virtual void UnTrigger(); // override, shv_camcomnavigationshv.cpp:652
     virtual void ReceiveMessage(int MessageId, TScriptMessage* pScriptMessage); // override, shv_camcomnavigationshv.cpp:594

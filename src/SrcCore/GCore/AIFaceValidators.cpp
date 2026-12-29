@@ -35,7 +35,7 @@
 
 
 
-bool TAIFaceValidator_MustBeOnPoly::Validate(TAI* pAI, TNMFaceLocater faceLocator) // FUNCTION: SHH 0x105e3ad0
+bool TAIFaceValidator_MustBeOnPoly::Validate(TAI* pAI, TNMFaceLocater faceLocator) // FUNCTION: SHH 0x105e3ad0 // FUNCTION: SHH360 0x825bce20
 {
 	if (!faceLocator.IsValid())
 		return false;
@@ -56,7 +56,7 @@ bool TAIFaceValidator_MustBeOnPoly::Validate(TAI* pAI, TNMFaceLocater faceLocato
 
 
 
-bool TAIFaceValidator_NotBlocked::ValidateSimple(TAI* pAI, const TNMFaceLocater& sharedFace, float fMinMass, bool bAllowIfCurrentFace) // FUNCTION: SHH 0x105e3b50
+bool TAIFaceValidator_NotBlocked::ValidateSimple(TAI* pAI, const TNMFaceLocater& sharedFace, float fMinMass, bool bAllowIfCurrentFace) // FUNCTION: SHH 0x105e3b50 // FUNCTION: SHH360 0x825bd470
 {
 	unsigned int iBlocker = 0;
 	bool bFoundBlocker = false;
@@ -126,7 +126,7 @@ bool TAIFaceValidator_NotBlocked::ValidateSimple(TAI* pAI, const TNMFaceLocater&
 
 
 
-bool TAIFaceValidator_NotBlocked::ValidateWithCollision(TAI* pAI, const TVector& vFrom, const TVector& vTo, const TNMFaceLocater& sharedFace, float fRadius, float fMinMass, bool bAllowIfCurrentFace) // FUNCTION: SHH 0x105e3cb0
+bool TAIFaceValidator_NotBlocked::ValidateWithCollision(TAI* pAI, const TVector& vFrom, const TVector& vTo, const TNMFaceLocater& sharedFace, float fRadius, float fMinMass, bool bAllowIfCurrentFace) // FUNCTION: SHH 0x105e3cb0 // STUB: SHH360 0x825bd618
 {
 	TNavMesh* pNavMesh = TNavMesh::GetInstance();
 	if (bAllowIfCurrentFace && pAI->GetBrain()->Get_NavMeshFace() == sharedFace)
@@ -183,7 +183,7 @@ bool TAIFaceValidator_NotBlocked::ValidateWithCollision(TAI* pAI, const TVector&
 }
 
 
-bool TAIFaceValidator_NotDisabled::Validate(TAI* pAI, const TNMFaceLocater& face, bool bAllowIfCurrentFace) // FUNCTION: SHH 0x105e4360
+bool TAIFaceValidator_NotDisabled::Validate(TAI* pAI, const TNMFaceLocater& face, bool bAllowIfCurrentFace) // FUNCTION: SHH 0x105e4360 // FUNCTION: SHH360 0x825bce98
 {
 	TNavMesh* pNavMesh = TNavMesh::GetInstance();
 
@@ -218,7 +218,7 @@ bool TAIFaceValidator_NotDisabled::Validate(TAI* pAI, const TNMFaceLocater& face
 
 
 
-bool TAIFaceValidator_Safe::Validate(TAI* pAI, const TVector& vFrom, const TVector& vTo, float& fPenaltyCostMultiplier) // FUNCTION: SHH 0x105e43e0
+bool TAIFaceValidator_Safe::Validate(TAI* pAI, const TVector& vFrom, const TVector& vTo, float& fPenaltyCostMultiplier) // FUNCTION: SHH 0x105e43e0 // STUB: SHH360 0x825bcf48
 {
 
 
@@ -281,7 +281,7 @@ bool TAIFaceValidator_Safe::Validate(TAI* pAI, const TVector& vFrom, const TVect
 
 
 
-bool TAIFaceValidator_ValidForStraightPathing::Validate(TAI* pAI, const TNMFaceLocater& face, const TVector& vStart, const TVector& vEnd) // FUNCTION: SHH 0x105e45c0
+bool TAIFaceValidator_ValidForStraightPathing::Validate(TAI* pAI, const TNMFaceLocater& face, const TVector& vStart, const TVector& vEnd) // FUNCTION: SHH 0x105e45c0 // STUB: SHH360 0x825bd130
 {
 	TNavMesh* pNavMesh = TNavMesh::GetInstance();
 	TNMFaceAtr* pCurrentFaceAttr = pNavMesh->GetFaceAttribute(pAI->GetBrain()->Get_NavMeshFace());
@@ -337,7 +337,7 @@ bool TAIFaceValidator_ValidForStraightPathing::Validate(TAI* pAI, const TNMFaceL
 
 
 
-bool TAIFaceValidator_ValidForPathing::Validate(TAI* pAI, const TNMFaceLocater& face, bool bIgnoreDisabled) // FUNCTION: SHH 0x105e48e0
+bool TAIFaceValidator_ValidForPathing::Validate(TAI* pAI, const TNMFaceLocater& face, bool bIgnoreDisabled) // FUNCTION: SHH 0x105e48e0 // STUB: SHH360 0x825bd328
 {
 	TNavMesh* pNavMesh = TNavMesh::GetInstance();
 

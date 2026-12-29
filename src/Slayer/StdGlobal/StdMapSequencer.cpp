@@ -23,7 +23,7 @@ static bool IsNewItem(const char* pBuffer) // FUNCTION: SHH 0x10f40230 static Is
 	return StrICmp(pBuffer, "Exec") == 0 || StrICmp(pBuffer, "Special") == 0 || StrICmp(pBuffer, "Shell") == 0;
 }
 
-TMapSequencer::TMapSequencer(TTextReader* pData) // FUNCTION: SHH 0x10f41280
+TMapSequencer::TMapSequencer(TTextReader* pData) // FUNCTION: SHH 0x10f41280 // FUNCTION: SHH360 0x82a35bf8
 {
 
 
@@ -90,15 +90,15 @@ TMapSequencer::TMapSequencer(TTextReader* pData) // FUNCTION: SHH 0x10f41280
 	reserveList.Reset();
 }
 
-TMapSequencer::~TMapSequencer() // FUNCTION: SHH 0x10f41060
+TMapSequencer::~TMapSequencer() // FUNCTION: SHH 0x10f41060 // FUNCTION: SHH360 0x82a35a30
 {
 }
-int TMapSequencer::GetIndexOfCurrentMap() // FUNCTION: SHH 0x10f40380
+int TMapSequencer::GetIndexOfCurrentMap() // FUNCTION: SHH 0x10f40380 // FUNCTION: SHH360 0x82a34ab8
 {
 	return curMapIdx;
 }
 
-int TMapSequencer::GetIndexOfMap(const TString& mapToFind) // FUNCTION: SHH 0x10f40c20
+int TMapSequencer::GetIndexOfMap(const TString& mapToFind) // FUNCTION: SHH 0x10f40c20 // STUB: SHH360 0x82a354a8
 {
 
 	int i = GetIndexOfFirstMap();
@@ -113,7 +113,7 @@ int TMapSequencer::GetIndexOfMap(const TString& mapToFind) // FUNCTION: SHH 0x10
 
 }
 
-bool TMapSequencer::SetCurrentMap(const TString& name, int spawnIndex) // FUNCTION: SHH 0x10f40910
+bool TMapSequencer::SetCurrentMap(const TString& name, int spawnIndex) // FUNCTION: SHH 0x10f40910 // FUNCTION: SHH360 0x82a34f88
 {
 	curMapIdx = -1;
 	hasMapName = name.Length() != 0;
@@ -129,14 +129,14 @@ bool TMapSequencer::SetCurrentMap(const TString& name, int spawnIndex) // FUNCTI
 	}
 	return false;
 }
-int TMapSequencer::GetIndexOfFirstMap() // FUNCTION: SHH 0x10f409a0
+int TMapSequencer::GetIndexOfFirstMap() // FUNCTION: SHH 0x10f409a0 // FUNCTION: SHH360 0x82a35098
 {
 	for (int i = 0; i < dEntry.Length(); ++i)
 		if (dEntry[i].standard)
 			return i;
 	return -1;
 }
-bool TMapSequencer::InShellMode() // FUNCTION: SHH 0x10f409e0
+bool TMapSequencer::InShellMode() // FUNCTION: SHH 0x10f409e0 // FUNCTION: SHH360 0x82a35158
 {
 	if (!dEntry.Length())
 		return true;
@@ -146,7 +146,7 @@ bool TMapSequencer::InShellMode() // FUNCTION: SHH 0x10f409e0
 		return true;
 	return false;
 }
-int TMapSequencer::IndexNext(bool debugNextmap) // FUNCTION: SHH 0x10f40a20
+int TMapSequencer::IndexNext(bool debugNextmap) // FUNCTION: SHH 0x10f40a20 // FUNCTION: SHH360 0x82a351d0
 {
 	for (int i = curMapIdx + 1; i < dEntry.Length(); ++i)
 	{
@@ -156,14 +156,14 @@ int TMapSequencer::IndexNext(bool debugNextmap) // FUNCTION: SHH 0x10f40a20
 	return -1;
 }
 
-const char* TMapSequencer::Next() // FUNCTION: SHH 0x10f40390
+const char* TMapSequencer::Next() // FUNCTION: SHH 0x10f40390 // FUNCTION: SHH360 0x82a34ac0
 {
 	ASSERT(!done);
 	const char* pBuffer = pReader->GetString(scanIdx++);
 	done = scanIdx == pReader->nStrings;
 	return pBuffer;
 }
-void TMapSequencer::UnNext() // FUNCTION: SHH 0x10f40400
+void TMapSequencer::UnNext() // FUNCTION: SHH 0x10f40400 // FUNCTION: SHH360 0x82a34b40
 {
 	ASSERT(scanIdx && !done);
 	--scanIdx;
@@ -175,39 +175,39 @@ template const TMapSequencer::TEntry* TArray<TMapSequencer::TEntry>::End() const
 template void TArray<TMapSequencer::TEntry>::Add(const TMapSequencer::TEntry*, const TMapSequencer::TEntry*);
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10f40280 ??0TEntry@TMapSequencer@@QAE@XZ
-// FUNCTION: SHH 0x10f40300 ??1TEntry@TMapSequencer@@QAE@XZ
-// FUNCTION: SHH 0x10f404b0 ??0TEntry@TMapSequencer@@QAE@ABU01@@Z
-// FUNCTION: SHH 0x10f40600 ??4TEntry@TMapSequencer@@QAEAAU01@ABU01@@Z
-// FUNCTION: SHH 0x10f40670 ??_GTEntry@TMapSequencer@@QAEPAXI@Z
-// FUNCTION: SHH 0x10f40e50 ??_E?$TArray@UTEntry@TMapSequencer@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10f40280 ??0TEntry@TMapSequencer@@QAE@XZ // FUNCTION: SHH360 0x82a34a28
+// FUNCTION: SHH 0x10f40300 ??1TEntry@TMapSequencer@@QAE@XZ // FUNCTION: SHH360 0x82a34a70
+// FUNCTION: SHH 0x10f404b0 ??0TEntry@TMapSequencer@@QAE@ABU01@@Z // FUNCTION: SHH360 0x82a34c20
+// FUNCTION: SHH 0x10f40600 ??4TEntry@TMapSequencer@@QAEAAU01@ABU01@@Z // FUNCTION: SHH360 0x82a34d50
+// FUNCTION: SHH 0x10f40670 ??_GTEntry@TMapSequencer@@QAEPAXI@Z // FUNCTION: SHH360 0x82a34dd8
+// FUNCTION: SHH 0x10f40e50 ??_E?$TArray@UTEntry@TMapSequencer@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82a35758
 
-// FUNCTION: SHH 0x10f40450 ??0?$TArray@UTEntry@TMapSequencer@@@@QAE@XZ
-// FUNCTION: SHH 0x10f40480 ?OnHeapSwitch@?$TArray@UTEntry@TMapSequencer@@@@UAEXXZ
+// FUNCTION: SHH 0x10f40450 ??0?$TArray@UTEntry@TMapSequencer@@@@QAE@XZ // FUNCTION: SHH360 0x82a34ba8
+// FUNCTION: SHH 0x10f40480 ?OnHeapSwitch@?$TArray@UTEntry@TMapSequencer@@@@UAEXXZ // FUNCTION: SHH360 0x82a34c00
 // FUNCTION: SHH 0x10f404a0 ?Length@?$TArray@UTEntry@TMapSequencer@@@@QBEHXZ
-// FUNCTION: SHH 0x10f40570 ?IsPtrType@?$type_utils@UTEntry@TMapSequencer@@@@SA_NXZ
-// FUNCTION: SHH 0x10f40580 ?IsInGlobalHeap@?$type_utils@UTEntry@TMapSequencer@@@@SA_NABUTEntry@TMapSequencer@@@Z
-// FUNCTION: SHH 0x10f40590 ?Begin@?$TArray@UTEntry@TMapSequencer@@@@QAEPAUTEntry@TMapSequencer@@XZ
-// FUNCTION: SHH 0x10f405a0 ?Begin@?$TArray@UTEntry@TMapSequencer@@@@QBEPBUTEntry@TMapSequencer@@XZ
-// FUNCTION: SHH 0x10f405b0 ?End@?$TArray@UTEntry@TMapSequencer@@@@QAEPAUTEntry@TMapSequencer@@XZ
-// FUNCTION: SHH 0x10f405c0 ?End@?$TArray@UTEntry@TMapSequencer@@@@QBEPBUTEntry@TMapSequencer@@XZ
-// FUNCTION: SHH 0x10f405d0 ?Allocate@?$TArray@UTEntry@TMapSequencer@@@@CAPAUTEntry@TMapSequencer@@H@Z
-// FUNCTION: SHH 0x10f406a0 ??$placement_new@UTEntry@TMapSequencer@@U12@@@YAPAUTEntry@TMapSequencer@@PAXABU01@@Z
+// FUNCTION: SHH 0x10f40570 ?IsPtrType@?$type_utils@UTEntry@TMapSequencer@@@@SA_NXZ // FUNCTION: SHH360 0x82a34cc0
+// FUNCTION: SHH 0x10f40580 ?IsInGlobalHeap@?$type_utils@UTEntry@TMapSequencer@@@@SA_NABUTEntry@TMapSequencer@@@Z // FUNCTION: SHH360 0x82a34cc8
+// FUNCTION: SHH 0x10f40590 ?Begin@?$TArray@UTEntry@TMapSequencer@@@@QAEPAUTEntry@TMapSequencer@@XZ // FUNCTION: SHH360 0x82a34cd0
+// FUNCTION: SHH 0x10f405a0 ?Begin@?$TArray@UTEntry@TMapSequencer@@@@QBEPBUTEntry@TMapSequencer@@XZ // FUNCTION: SHH360 0x82a34cd8
+// FUNCTION: SHH 0x10f405b0 ?End@?$TArray@UTEntry@TMapSequencer@@@@QAEPAUTEntry@TMapSequencer@@XZ // FUNCTION: SHH360 0x82a34ce0
+// FUNCTION: SHH 0x10f405c0 ?End@?$TArray@UTEntry@TMapSequencer@@@@QBEPBUTEntry@TMapSequencer@@XZ // FUNCTION: SHH360 0x82a34d00
+// FUNCTION: SHH 0x10f405d0 ?Allocate@?$TArray@UTEntry@TMapSequencer@@@@CAPAUTEntry@TMapSequencer@@H@Z // FUNCTION: SHH360 0x82a34d20
+// FUNCTION: SHH 0x10f406a0 ??$placement_new@UTEntry@TMapSequencer@@U12@@@YAPAUTEntry@TMapSequencer@@PAXABU01@@Z // FUNCTION: SHH360 0x82a34e48
 // FUNCTION: SHH 0x10f406f0 ??A?$TArray@UTEntry@TMapSequencer@@@@QAEAAUTEntry@TMapSequencer@@H@Z
-// FUNCTION: SHH 0x10f40700 ??$DestroyOpt@PAUTEntry@TMapSequencer@@@detail@opt@@YAXPAUTEntry@TMapSequencer@@0U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10f407b0 ??$UninitializedCopyOpt@PAUTEntry@TMapSequencer@@PAU12@@detail@opt@@YAXPAUTEntry@TMapSequencer@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10f40840 ??$MoveOpt@PAUTEntry@TMapSequencer@@PAU12@@detail@opt@@YAXPAUTEntry@TMapSequencer@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10f40a80 ??$Destroy@PAUTEntry@TMapSequencer@@@opt@@YAXPAUTEntry@TMapSequencer@@0@Z
-// FUNCTION: SHH 0x10f40ab0 ?Erase@?$TArray@UTEntry@TMapSequencer@@@@QAEXPAUTEntry@TMapSequencer@@0@Z
-// FUNCTION: SHH 0x10f40bc0 ??$UninitializedCopy@PAUTEntry@TMapSequencer@@PAU12@@opt@@YAXPAUTEntry@TMapSequencer@@00@Z
-// FUNCTION: SHH 0x10f40bf0 ??$Move@PAUTEntry@TMapSequencer@@PAU12@@opt@@YAXPAUTEntry@TMapSequencer@@00@Z
-// FUNCTION: SHH 0x10f40cb0 ??1?$TArray@UTEntry@TMapSequencer@@@@UAE@XZ
-// FUNCTION: SHH 0x10f40d70 ?Reset@?$TArray@UTEntry@TMapSequencer@@@@QAEXXZ
-// FUNCTION: SHH 0x10f40de0 ?OnHeapReset@?$TArray@UTEntry@TMapSequencer@@@@UAEXXZ
-// FUNCTION: SHH 0x10f40e80 ?SetAllocLength@?$TArray@UTEntry@TMapSequencer@@@@QAEXH@Z
-// FUNCTION: SHH 0x10f40f80 ?Expand@?$TArray@UTEntry@TMapSequencer@@@@AAEXH@Z
-// FUNCTION: SHH 0x10f40ff0 ?MoveToNewBuffer@?$TArray@UTEntry@TMapSequencer@@@@AAEXXZ
-// FUNCTION: SHH 0x10f41070 ?Reserve@?$TArray@UTEntry@TMapSequencer@@@@QAEXH@Z
-// FUNCTION: SHH 0x10f41090 ?Add@?$TArray@UTEntry@TMapSequencer@@@@QAEHABUTEntry@TMapSequencer@@@Z
-// FUNCTION: SHH 0x10f411f0 ??$Add@PBUTEntry@TMapSequencer@@@?$TArray@UTEntry@TMapSequencer@@@@QAEXPBUTEntry@TMapSequencer@@0@Z
-// FUNCTION: SHH 0x10f41220 ?Add@?$TArray@UTEntry@TMapSequencer@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x10f40700 ??$DestroyOpt@PAUTEntry@TMapSequencer@@@detail@opt@@YAXPAUTEntry@TMapSequencer@@0U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82a34e60
+// FUNCTION: SHH 0x10f407b0 ??$UninitializedCopyOpt@PAUTEntry@TMapSequencer@@PAU12@@detail@opt@@YAXPAUTEntry@TMapSequencer@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82a34ec8
+// FUNCTION: SHH 0x10f40840 ??$MoveOpt@PAUTEntry@TMapSequencer@@PAU12@@detail@opt@@YAXPAUTEntry@TMapSequencer@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82a34f18
+// FUNCTION: SHH 0x10f40a80 ??$Destroy@PAUTEntry@TMapSequencer@@@opt@@YAXPAUTEntry@TMapSequencer@@0@Z // FUNCTION: SHH360 0x82a352c8
+// FUNCTION: SHH 0x10f40ab0 ?Erase@?$TArray@UTEntry@TMapSequencer@@@@QAEXPAUTEntry@TMapSequencer@@0@Z // FUNCTION: SHH360 0x82a352f8
+// FUNCTION: SHH 0x10f40bc0 ??$UninitializedCopy@PAUTEntry@TMapSequencer@@PAU12@@opt@@YAXPAUTEntry@TMapSequencer@@00@Z // FUNCTION: SHH360 0x82a35428
+// FUNCTION: SHH 0x10f40bf0 ??$Move@PAUTEntry@TMapSequencer@@PAU12@@opt@@YAXPAUTEntry@TMapSequencer@@00@Z // FUNCTION: SHH360 0x82a35478
+// FUNCTION: SHH 0x10f40cb0 ??1?$TArray@UTEntry@TMapSequencer@@@@UAE@XZ // FUNCTION: SHH360 0x82a35580
+// FUNCTION: SHH 0x10f40d70 ?Reset@?$TArray@UTEntry@TMapSequencer@@@@QAEXXZ // FUNCTION: SHH360 0x82a35628
+// FUNCTION: SHH 0x10f40de0 ?OnHeapReset@?$TArray@UTEntry@TMapSequencer@@@@UAEXXZ // FUNCTION: SHH360 0x82a356c0
+// FUNCTION: SHH 0x10f40e80 ?SetAllocLength@?$TArray@UTEntry@TMapSequencer@@@@QAEXH@Z // FUNCTION: SHH360 0x82a357a8
+// FUNCTION: SHH 0x10f40f80 ?Expand@?$TArray@UTEntry@TMapSequencer@@@@AAEXH@Z // STUB: SHH360 0x82a358e8
+// FUNCTION: SHH 0x10f40ff0 ?MoveToNewBuffer@?$TArray@UTEntry@TMapSequencer@@@@AAEXXZ // FUNCTION: SHH360 0x82a35990
+// FUNCTION: SHH 0x10f41070 ?Reserve@?$TArray@UTEntry@TMapSequencer@@@@QAEXH@Z // FUNCTION: SHH360 0x82a35a38
+// FUNCTION: SHH 0x10f41090 ?Add@?$TArray@UTEntry@TMapSequencer@@@@QAEHABUTEntry@TMapSequencer@@@Z // FUNCTION: SHH360 0x82a35a50
+// FUNCTION: SHH 0x10f411f0 ??$Add@PBUTEntry@TMapSequencer@@@?$TArray@UTEntry@TMapSequencer@@@@QAEXPBUTEntry@TMapSequencer@@0@Z // FUNCTION: SHH360 0x82a35b48
+// FUNCTION: SHH 0x10f41220 ?Add@?$TArray@UTEntry@TMapSequencer@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82a35b88

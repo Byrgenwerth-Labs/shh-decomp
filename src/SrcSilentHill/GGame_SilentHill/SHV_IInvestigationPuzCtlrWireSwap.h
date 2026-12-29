@@ -172,7 +172,7 @@ struct IInvestigationPuzzle_WireSwap : public IInvestigationPuzzleController
 	IInvestigationPuzzle_WireSwap();
 	virtual ~IInvestigationPuzzle_WireSwap();
 	virtual void InitInLevel();
-	virtual void Tick() {} // FUNCTION: SHH 0x10e96600
+	virtual void Tick() {} // FUNCTION: SHH 0x10e96600 // FUNCTION: SHH360 0x82b72700
 	virtual void Tick(const TGTickParams& params);
 	virtual bool ProcessInterrupt();
 	virtual void Prop_Serialize();

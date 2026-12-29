@@ -35,7 +35,7 @@
 
 
 
-TAISensorFleeToRegion::TAISensorFleeToRegion() : m_bUseFOV(false) // FUNCTION: SHH 0x1068f950
+TAISensorFleeToRegion::TAISensorFleeToRegion() : m_bUseFOV(false) // FUNCTION: SHH 0x1068f950 // FUNCTION: SHH360 0x82638a38
 {
 
 }
@@ -48,17 +48,17 @@ TAISensorFleeToRegion::TAISensorFleeToRegion() : m_bUseFOV(false) // FUNCTION: S
 
 
 
-void TAISensorFleeToRegion::Save() // FUNCTION: SHH 0x1068f980
+void TAISensorFleeToRegion::Save() // FUNCTION: SHH 0x1068f980 // FUNCTION: SHH360 0x82638a88
 {
 
 }
 
-void TAISensorFleeToRegion::Load() // FUNCTION: SHH 0x1068f990
+void TAISensorFleeToRegion::Load() // FUNCTION: SHH 0x1068f990 // FUNCTION: SHH360 0x82638a90
 {
 
 }
 
-bool TAISensorFleeToRegion::SetupValidator(TAIHintValidatorStruct& validator) // FUNCTION: SHH 0x1068f9a0
+bool TAISensorFleeToRegion::SetupValidator(TAIHintValidatorStruct& validator) // FUNCTION: SHH 0x1068f9a0 // FUNCTION: SHH360 0x82638b50
 {
 	if (!Parent::SetupValidator(validator))
 		return false;
@@ -70,7 +70,7 @@ bool TAISensorFleeToRegion::SetupValidator(TAIHintValidatorStruct& validator) //
 
 }
 
-bool TAISensorFleeToRegion::HintValidatorCallback(TAI* pAI, TAISensorHintBase* pSensor, IAIHint* pHint) // FUNCTION: SHH 0x1068f9d0
+bool TAISensorFleeToRegion::HintValidatorCallback(TAI* pAI, TAISensorHintBase* pSensor, IAIHint* pHint) // FUNCTION: SHH 0x1068f9d0 // FUNCTION: SHH360 0x82638a98
 {
 	if (pAI->GetBrain()->Get_TargetObject())
 	{
@@ -82,4 +82,4 @@ bool TAISensorFleeToRegion::HintValidatorCallback(TAI* pAI, TAISensorHintBase* p
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1068fa50 ??_ETAISensorFleeToRegion@@UAEPAXI@Z
+// FUNCTION: SHH 0x1068fa50 ??_ETAISensorFleeToRegion@@UAEPAXI@Z // FUNCTION: SHH360 0x82638b00

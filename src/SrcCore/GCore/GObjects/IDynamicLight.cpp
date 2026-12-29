@@ -7,9 +7,9 @@
 #include "../../../Slayer/Engine/eGraphics/Scene/RndScene.h"
 // include: c:\slayer\pc\slayer\engine\egraphics\scene
 static inline TEInterface* IEngine() { return IStandard->base.pIF; } static const char* s_attenuationTypes[RND_LIGHT_ATTENUATION_NUMTYPES] = { "None", "Linear", "Exponential" };
-INSTANCE_IMPLEMENT(IDynamicLight, IEntity) // FUNCTION: SHH 0x10295160 // FUNCTION: SHH 0x10295170 // FUNCTION: SHH 0x10295180 // FUNCTION: SHH 0x10295190 // FUNCTION: SHH 0x102951a0
+INSTANCE_IMPLEMENT(IDynamicLight, IEntity) // FUNCTION: SHH 0x10295160 // FUNCTION: SHH 0x10295170 // FUNCTION: SHH 0x10295180 // FUNCTION: SHH 0x10295190 // FUNCTION: SHH 0x102951a0 // FUNCTION: SHH360 0x8237b518 // FUNCTION: SHH360 0x8237b528 // FUNCTION: SHH360 0x8237b538 // FUNCTION: SHH360 0x8237b540 // STUB: SHH360 0x8237b550
 
-IDynamicLight::IDynamicLight() // FUNCTION: SHH 0x102951e0
+IDynamicLight::IDynamicLight() // FUNCTION: SHH 0x102951e0 // FUNCTION: SHH360 0x8237be08
 	: m_color(1.0f, 1.0f, 1.0f)
 	, m_intensity(1.0f)
 	, m_attenuationType(RND_LIGHT_ATTENUATION_LINEAR)
@@ -23,7 +23,7 @@ IDynamicLight::IDynamicLight() // FUNCTION: SHH 0x102951e0
 	managerFlags |= MANAGERFLAG_UNK80;
 }
 
-void IDynamicLight::Prop_Serialize() // FUNCTION: SHH 0x10295340
+void IDynamicLight::Prop_Serialize() // FUNCTION: SHH 0x10295340 // FUNCTION: SHH360 0x8237d228
 {
 	IObject::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddClr("Color", m_color, 0);
@@ -37,7 +37,7 @@ void IDynamicLight::Prop_Serialize() // FUNCTION: SHH 0x10295340
 	GetClassScriptDef()->Prop_AddFlt("Attachment Offset Z", m_attachmentOffset.z, 0, -1e38f, 1e38f);
 }
 
-bool IDynamicLight::Init() { // FUNCTION: SHH 0x10295500
+bool IDynamicLight::Init() { // FUNCTION: SHH 0x10295500 // STUB: SHH360 0x8237c830
 	if (!IObject::Init())
 		return false;
 
@@ -63,7 +63,7 @@ bool IDynamicLight::Init() { // FUNCTION: SHH 0x10295500
 #include "../../../Slayer/Engine/eGraphics/Helpers/Rnd3DPrim.h"
 #include "StdDynArray.hpp"
 
-void IDynamicLight::InitInLevel() // FUNCTION: SHH 0x10295640
+void IDynamicLight::InitInLevel() // FUNCTION: SHH 0x10295640 // FUNCTION: SHH360 0x8237c938
 {
 	IObject::InitInLevel();
 
@@ -91,18 +91,18 @@ void IDynamicLight::InitInLevel() // FUNCTION: SHH 0x10295640
 	}
 }
 
-void IDynamicLight::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x10295910
+void IDynamicLight::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x10295910 // STUB: SHH360 0x8237b580
 {
 	m_light->AddToRenderList(TRndScene::GetDefaultWorldListID());
 }
 
-void IDynamicLight::Trigger() // FUNCTION: SHH 0x10295940
+void IDynamicLight::Trigger() // FUNCTION: SHH 0x10295940 // FUNCTION: SHH360 0x8237b610
 {
 	IObject::Trigger();
 	SetManagerFlags(managerFlags | MANAGERFLAG_UNK8);
 }
 
-void IDynamicLight::UnTrigger() // FUNCTION: SHH 0x10295970
+void IDynamicLight::UnTrigger() // FUNCTION: SHH 0x10295970 // FUNCTION: SHH360 0x8237b650
 {
 	IObject::UnTrigger();
 	SetManagerFlags(managerFlags & ~MANAGERFLAG_UNK8);
@@ -113,7 +113,7 @@ void IDynamicLight::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& renderList) /
 	renderList.Add(new TInstRenderDataSprite("Light", 32.0f));
 }
 
-bool IDynamicLight::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x10295ab0
+bool IDynamicLight::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x10295ab0 // STUB: SHH360 0x8237d3f8
 {
 	IObject::GetDebugWatchInfo(dList, mode, worldOrigin);
 	switch (mode)
@@ -137,28 +137,28 @@ bool IDynamicLight::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mo
 	return true;
 }
 
-INSTANCE_IMPLEMENT(IOmniLight, IDynamicLight) // FUNCTION: SHH 0x10295cf0 // FUNCTION: SHH 0x10295d00 // FUNCTION: SHH 0x10295d10 // FUNCTION: SHH 0x10295d20 // FUNCTION: SHH 0x10295d30
+INSTANCE_IMPLEMENT(IOmniLight, IDynamicLight) // FUNCTION: SHH 0x10295cf0 // FUNCTION: SHH 0x10295d00 // FUNCTION: SHH 0x10295d10 // FUNCTION: SHH 0x10295d20 // FUNCTION: SHH 0x10295d30 // FUNCTION: SHH360 0x8237b6a0 // FUNCTION: SHH360 0x8237b6b0 // FUNCTION: SHH360 0x8237b6c0 // FUNCTION: SHH360 0x8237b6c8 // STUB: SHH360 0x8237b6d8
 
-IOmniLight::IOmniLight() // FUNCTION: SHH 0x10295d70
+IOmniLight::IOmniLight() // FUNCTION: SHH 0x10295d70 // FUNCTION: SHH360 0x8237c040
 	: m_light(0)
 	, m_range(128.0f)
 {
 }
 
-IOmniLight::~IOmniLight() // FUNCTION: SHH 0x10295db0
+IOmniLight::~IOmniLight() // FUNCTION: SHH 0x10295db0 // FUNCTION: SHH360 0x8237c1a8
 {
 	if (m_light)
 		m_light->MarkForDeletion();
 	m_light = 0;
 }
 
-void IOmniLight::Prop_Serialize() // FUNCTION: SHH 0x10295e50
+void IOmniLight::Prop_Serialize() // FUNCTION: SHH 0x10295e50 // FUNCTION: SHH360 0x8237d598
 {
 	GetClassScriptDef()->Prop_AddFlt("Range", m_range, 0, 0.0f, 1e38f)->nSlayEdPropType = 2;
 	IDynamicLight::Prop_Serialize();
 }
 
-bool IOmniLight::Init() // FUNCTION: SHH 0x10295ea0
+bool IOmniLight::Init() // FUNCTION: SHH 0x10295ea0 // STUB: SHH360 0x8237cb30
 {
 	if (!IDynamicLight::Init())
 		return false;
@@ -166,7 +166,7 @@ bool IOmniLight::Init() // FUNCTION: SHH 0x10295ea0
 	return true;
 }
 
-void IOmniLight::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x10295f00
+void IOmniLight::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x10295f00 // STUB: SHH360 0x8237cbf8
 {
 	TMatrix4 lightMatrix(Mtx_GetWorld());
 
@@ -186,7 +186,7 @@ void IOmniLight::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x1029
 	IDynamicLight::RenderSetup(params);
 }
 
-TRndLight* IOmniLight::CreateLight() // FUNCTION: SHH 0x10295fa0
+TRndLight* IOmniLight::CreateLight() // FUNCTION: SHH 0x10295fa0 // STUB: SHH360 0x8237b708
 {
 	return m_light = new TRndPixelLight();
 }
@@ -200,9 +200,9 @@ void IOmniLight::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& renderList) // F
 	renderList.Add(pSphere);
 }
 
-INSTANCE_IMPLEMENT(IProjectorLight, IDynamicLight) // FUNCTION: SHH 0x102961a0 // FUNCTION: SHH 0x102961b0 // FUNCTION: SHH 0x102961c0 // FUNCTION: SHH 0x102961d0 // FUNCTION: SHH 0x102961e0
+INSTANCE_IMPLEMENT(IProjectorLight, IDynamicLight) // FUNCTION: SHH 0x102961a0 // FUNCTION: SHH 0x102961b0 // FUNCTION: SHH 0x102961c0 // FUNCTION: SHH 0x102961d0 // FUNCTION: SHH 0x102961e0 // FUNCTION: SHH360 0x8237b770 // FUNCTION: SHH360 0x8237b780 // FUNCTION: SHH360 0x8237b790 // FUNCTION: SHH360 0x8237b798 // STUB: SHH360 0x8237b7a8
 
-IProjectorLight::IProjectorLight() // FUNCTION: SHH 0x10296220
+IProjectorLight::IProjectorLight() // FUNCTION: SHH 0x10296220 // FUNCTION: SHH360 0x8237c210
 	: m_light(0)
 	, m_fov(90.0f)
 	, m_nearClip(1.0f)
@@ -212,14 +212,14 @@ IProjectorLight::IProjectorLight() // FUNCTION: SHH 0x10296220
 {
 }
 
-IProjectorLight::~IProjectorLight() // FUNCTION: SHH 0x102962f0
+IProjectorLight::~IProjectorLight() // FUNCTION: SHH 0x102962f0 // FUNCTION: SHH360 0x8237c3b0
 {
 	if (m_light)
 		m_light->MarkForDeletion();
 	m_light = 0;
 }
 
-void IProjectorLight::Prop_Serialize() // FUNCTION: SHH 0x102963a0
+void IProjectorLight::Prop_Serialize() // FUNCTION: SHH 0x102963a0 // FUNCTION: SHH360 0x8237d610
 {
 	IDynamicLight::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddBool("Cast Shadows For Statics?", m_castShadowsStatic, 0);
@@ -230,7 +230,7 @@ void IProjectorLight::Prop_Serialize() // FUNCTION: SHH 0x102963a0
 	GetClassScriptDef()->Prop_AddImg("Custom Texture", "Textures", m_texturePath, 0)->nSlayEdPropType = 2;
 }
 
-void IProjectorLight::PreCache() // FUNCTION: SHH 0x102964f0
+void IProjectorLight::PreCache() // FUNCTION: SHH 0x102964f0 // FUNCTION: SHH360 0x8237b7d8
 {
 	if (!m_texturePath.IsEmpty())
 	{
@@ -239,7 +239,7 @@ void IProjectorLight::PreCache() // FUNCTION: SHH 0x102964f0
 	}
 }
 
-bool IProjectorLight::Init() // FUNCTION: SHH 0x102965b0
+bool IProjectorLight::Init() // FUNCTION: SHH 0x102965b0 // STUB: SHH360 0x8237cda0
 {
 	if (!IDynamicLight::Init())
 		return false;
@@ -265,7 +265,7 @@ bool IProjectorLight::Init() // FUNCTION: SHH 0x102965b0
 	return true;
 }
 
-void IProjectorLight::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x102968d0
+void IProjectorLight::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x102968d0 // STUB: SHH360 0x8237d0d0
 {
 	TMatrix4 lightMatrix(Mtx_GetWorld());
 
@@ -285,7 +285,7 @@ void IProjectorLight::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0
 	IDynamicLight::RenderSetup(params);
 }
 
-TRndLight* IProjectorLight::CreateLight() // FUNCTION: SHH 0x10296970
+TRndLight* IProjectorLight::CreateLight() // FUNCTION: SHH 0x10296970 // STUB: SHH360 0x8237b868
 {
 	return m_light = new TRndProjectorLight(RND_LIGHT_SPOT, m_attenuationType, m_castShadowsStatic, m_castShadowsDynamic, true);
 }
@@ -296,7 +296,7 @@ void IProjectorLight::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& renderList)
 	renderList.Add(new TInstRenderDataDirection(TInstRenderDataDirection::showDir_zPos));
 }
 
-bool IProjectorLight::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x10296b10
+bool IProjectorLight::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x10296b10 // STUB: SHH360 0x8237d760
 {
 	IDynamicLight::GetDebugWatchInfo(dList, mode, worldOrigin);
 	switch (mode)
@@ -342,45 +342,45 @@ bool IProjectorLight::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int 
 	return true;
 }
 
-// FUNCTION: SHH 0x10297510 ?GetTypeInfo@IDynamicLight@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10297540 ?IsTypeOf@IDynamicLight@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x102975d0 ?GetParentTypeInfo@IDynamicLight@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10297600 ?GetTypeName@IDynamicLight@@UAEPBDXZ
-// FUNCTION: SHH 0x10297620 ?IsEditorType@IDynamicLight@@UBE_NXZ
-// FUNCTION: SHH 0x10297630 ?CreateLight@IDynamicLight@@MAEPAUTRndLight@@XZ
-// FUNCTION: SHH 0x10297680 ??_GIDynamicLight@@UAEPAXI@Z
-// FUNCTION: SHH 0x102978a0 ?GetTypeInfo@IOmniLight@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x102978d0 ?IsTypeOf@IOmniLight@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10297970 ?GetParentTypeInfo@IOmniLight@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x102979a0 ?GetTypeName@IOmniLight@@UAEPBDXZ
-// FUNCTION: SHH 0x102979c0 ?IsEditorType@IOmniLight@@UBE_NXZ
-// FUNCTION: SHH 0x102979d0 ??_EIOmniLight@@UAEPAXI@Z
-// FUNCTION: SHH 0x10297a10 ??1IDynamicLight@@UAE@XZ
-// FUNCTION: SHH 0x10297b60 ?GetTypeInfo@IProjectorLight@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10297b90 ?IsTypeOf@IProjectorLight@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10297c30 ?GetParentTypeInfo@IProjectorLight@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10297c60 ?GetTypeName@IProjectorLight@@UAEPBDXZ
-// FUNCTION: SHH 0x10297c80 ?IsEditorType@IProjectorLight@@UBE_NXZ
-// FUNCTION: SHH 0x10297c90 ??_EIProjectorLight@@UAEPAXI@Z
-// FUNCTION: SHH 0x102981e0 ??_E?$TScriptDefTemplate@UIDynamicLight@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10298580 ??_E?$TScriptDefTemplate@UIOmniLight@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10298920 ??_G?$TScriptDefTemplate@UIProjectorLight@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10297e90 ?CreateInstance@?$TScriptDefTemplate@UIDynamicLight@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10297510 ?GetTypeInfo@IDynamicLight@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8237bf08
+// FUNCTION: SHH 0x10297540 ?IsTypeOf@IDynamicLight@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8237bf40
+// FUNCTION: SHH 0x102975d0 ?GetParentTypeInfo@IDynamicLight@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8237bfd0
+// FUNCTION: SHH 0x10297600 ?GetTypeName@IDynamicLight@@UAEPBDXZ // FUNCTION: SHH360 0x8237beb8
+// FUNCTION: SHH 0x10297620 ?IsEditorType@IDynamicLight@@UBE_NXZ // FUNCTION: SHH360 0x8237bec8
+// FUNCTION: SHH 0x10297630 ?CreateLight@IDynamicLight@@MAEPAUTRndLight@@XZ // FUNCTION: SHH360 0x8237bed0
+// FUNCTION: SHH 0x10297680 ??_GIDynamicLight@@UAEPAXI@Z // FUNCTION: SHH360 0x8237c7d0
+// FUNCTION: SHH 0x102978a0 ?GetTypeInfo@IOmniLight@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8237c0a8
+// FUNCTION: SHH 0x102978d0 ?IsTypeOf@IOmniLight@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8237c0e0
+// FUNCTION: SHH 0x10297970 ?GetParentTypeInfo@IOmniLight@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8237c170
+// FUNCTION: SHH 0x102979a0 ?GetTypeName@IOmniLight@@UAEPBDXZ // FUNCTION: SHH360 0x8237c090
+// FUNCTION: SHH 0x102979c0 ?IsEditorType@IOmniLight@@UBE_NXZ // FUNCTION: SHH360 0x8237c0a0
+// FUNCTION: SHH 0x102979d0 ??_EIOmniLight@@UAEPAXI@Z // FUNCTION: SHH360 0x8237caa0
+// FUNCTION: SHH 0x10297a10 ??1IDynamicLight@@UAE@XZ // FUNCTION: SHH360 0x8237c008
+// FUNCTION: SHH 0x10297b60 ?GetTypeInfo@IProjectorLight@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8237c2b0
+// FUNCTION: SHH 0x10297b90 ?IsTypeOf@IProjectorLight@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8237c2e8
+// FUNCTION: SHH 0x10297c30 ?GetParentTypeInfo@IProjectorLight@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8237c378
+// FUNCTION: SHH 0x10297c60 ?GetTypeName@IProjectorLight@@UAEPBDXZ // FUNCTION: SHH360 0x8237c298
+// FUNCTION: SHH 0x10297c80 ?IsEditorType@IProjectorLight@@UBE_NXZ // FUNCTION: SHH360 0x8237c2a8
+// FUNCTION: SHH 0x10297c90 ??_EIProjectorLight@@UAEPAXI@Z // FUNCTION: SHH360 0x8237cd50
+// FUNCTION: SHH 0x102981e0 ??_E?$TScriptDefTemplate@UIDynamicLight@@@@UAEPAXI@Z // STUB: SHH360 0x8237bc70
+// FUNCTION: SHH 0x10298580 ??_E?$TScriptDefTemplate@UIOmniLight@@@@UAEPAXI@Z // STUB: SHH360 0x8237bcc0
+// FUNCTION: SHH 0x10298920 ??_G?$TScriptDefTemplate@UIProjectorLight@@@@UAEPAXI@Z // STUB: SHH360 0x8237bd10
+// FUNCTION: SHH 0x10297e90 ?CreateInstance@?$TScriptDefTemplate@UIDynamicLight@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8237b938
 template IInstance* TScriptDefTemplate<IDynamicLight>::CreateInstance();
-// FUNCTION: SHH 0x10298010 ?GetTypeInfo@?$TScriptDefTemplate@UIDynamicLight@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10298010 ?GetTypeInfo@?$TScriptDefTemplate@UIDynamicLight@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8237c420
 template TTypeInfoPrim TScriptDefTemplate<IDynamicLight>::GetTypeInfo();
-// FUNCTION: SHH 0x10298040 ?CreateDefaultInstance@?$TScriptDefTemplate@UIDynamicLight@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10298040 ?CreateDefaultInstance@?$TScriptDefTemplate@UIDynamicLight@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8237c458
 template IInstance* TScriptDefTemplate<IDynamicLight>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10298230 ?CreateInstance@?$TScriptDefTemplate@UIOmniLight@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10298230 ?CreateInstance@?$TScriptDefTemplate@UIOmniLight@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8237ba68
 template IInstance* TScriptDefTemplate<IOmniLight>::CreateInstance();
-// FUNCTION: SHH 0x102983b0 ?GetTypeInfo@?$TScriptDefTemplate@UIOmniLight@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x102983b0 ?GetTypeInfo@?$TScriptDefTemplate@UIOmniLight@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8237c550
 template TTypeInfoPrim TScriptDefTemplate<IOmniLight>::GetTypeInfo();
-// FUNCTION: SHH 0x102983e0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIOmniLight@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x102983e0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIOmniLight@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8237c588
 template IInstance* TScriptDefTemplate<IOmniLight>::CreateDefaultInstance();
-// FUNCTION: SHH 0x102985d0 ?CreateInstance@?$TScriptDefTemplate@UIProjectorLight@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x102985d0 ?CreateInstance@?$TScriptDefTemplate@UIProjectorLight@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8237bb98
 template IInstance* TScriptDefTemplate<IProjectorLight>::CreateInstance();
-// FUNCTION: SHH 0x10298750 ?GetTypeInfo@?$TScriptDefTemplate@UIProjectorLight@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10298750 ?GetTypeInfo@?$TScriptDefTemplate@UIProjectorLight@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8237c6a0
 template TTypeInfoPrim TScriptDefTemplate<IProjectorLight>::GetTypeInfo();
-// FUNCTION: SHH 0x10298780 ?CreateDefaultInstance@?$TScriptDefTemplate@UIProjectorLight@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10298780 ?CreateDefaultInstance@?$TScriptDefTemplate@UIProjectorLight@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8237c6d8
 template IInstance* TScriptDefTemplate<IProjectorLight>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10297db0 ?SetTexture@TRndProjectorLight@@QAEXU?$TResource@UTRndTexture@@@@@Z
+// FUNCTION: SHH 0x10297db0 ?SetTexture@TRndProjectorLight@@QAEXU?$TResource@UTRndTexture@@@@@Z // STUB: SHH360 0x8237b340

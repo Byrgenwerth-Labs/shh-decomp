@@ -13,7 +13,7 @@ struct TInstRenderData;
 struct IObject;
 struct ITriggerAISound : public IEntity
 {
-	INSTANCE_DECLARE(ITriggerAISound, IEntity, true) // FUNCTION: SHH 0x10e38280 // FUNCTION: SHH 0x10e382b0 // FUNCTION: SHH 0x10e38340 // FUNCTION: SHH 0x10e38370 // FUNCTION: SHH 0x10e38390
+	INSTANCE_DECLARE(ITriggerAISound, IEntity, true) // FUNCTION: SHH 0x10e38280 // FUNCTION: SHH 0x10e382b0 // FUNCTION: SHH 0x10e38340 // FUNCTION: SHH 0x10e38370 // FUNCTION: SHH 0x10e38390 // FUNCTION: SHH360 0x82b33028 // FUNCTION: SHH360 0x82b33060 // FUNCTION: SHH360 0x82b330f0 // FUNCTION: SHH360 0x82b33010 // FUNCTION: SHH360 0x82b33020
 	ITriggerAISound(); // shv_itriggeraisound.cpp:26
 	virtual void InitInLevel(); // override, shv_itriggeraisound.cpp:30
 	virtual void Trigger(); // override, shv_itriggeraisound.cpp:40

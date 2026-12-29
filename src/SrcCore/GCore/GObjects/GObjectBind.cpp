@@ -21,13 +21,13 @@
 
 
 
-TGObjectBind::TGObjectBind() // FUNCTION: SHH 0x1030ede0
+TGObjectBind::TGObjectBind() // FUNCTION: SHH 0x1030ede0 // FUNCTION: SHH360 0x823d6cd0
 	: m_bindType(BT_None), m_objectID(0), m_pMesh(0), m_boneIndex(-1), m_offset(0.0f, 0.0f, 0.0f), m_pAttachment(0)
 {}
 
 
 
-TGObjectBind::TGObjectBind(const TVector& position) // FUNCTION: SHH 0x1030ee60
+TGObjectBind::TGObjectBind(const TVector& position) // FUNCTION: SHH 0x1030ee60 // FUNCTION: SHH360 0x823d6d08
 	: m_bindType(BT_None), m_objectID(0), m_pMesh(0), m_boneIndex(-1), m_offset(0.0f, 0.0f, 0.0f), m_pAttachment(0)
 {
 	m_offset = position; m_bindType = BT_Absolute;
@@ -35,7 +35,7 @@ TGObjectBind::TGObjectBind(const TVector& position) // FUNCTION: SHH 0x1030ee60
 
 
 
-TGObjectBind::TGObjectBind(int objectID, const TVector& offset) // FUNCTION: SHH 0x1030ef10
+TGObjectBind::TGObjectBind(int objectID, const TVector& offset) // FUNCTION: SHH 0x1030ef10 // FUNCTION: SHH360 0x823d6d58
 	: m_bindType(BT_None), m_objectID(0), m_pMesh(0), m_boneIndex(-1), m_offset(0.0f, 0.0f, 0.0f), m_pAttachment(0)
 {
 	IObject* pObject = TGO::GetObject(objectID, false);
@@ -50,7 +50,7 @@ TGObjectBind::TGObjectBind(int objectID, const TVector& offset) // FUNCTION: SHH
 
 
 
-TGObjectBind::TGObjectBind(int objectID, const TIDString& boneName, const TVector& boneOffset) // FUNCTION: SHH 0x1030f090
+TGObjectBind::TGObjectBind(int objectID, const TIDString& boneName, const TVector& boneOffset) // FUNCTION: SHH 0x1030f090 // FUNCTION: SHH360 0x823d6e60
 	: m_bindType(BT_None), m_objectID(0), m_pMesh(0), m_boneIndex(-1), m_offset(0.0f, 0.0f, 0.0f), m_pAttachment(0)
 {
 	m_boneIndex = 0;
@@ -84,7 +84,7 @@ TGObjectBind::TGObjectBind(int objectID, const TIDString& boneName, const TVecto
 	}
 }
 
-TGObjectBind::TGObjectBind(int objectID, short bone, const TVector& boneOffset) // FUNCTION: SHH 0x1030f3e0
+TGObjectBind::TGObjectBind(int objectID, short bone, const TVector& boneOffset) // FUNCTION: SHH 0x1030f3e0 // FUNCTION: SHH360 0x823d70c8
 	: m_bindType(BT_None), m_objectID(0), m_pMesh(0), m_boneIndex(-1), m_offset(0.0f, 0.0f, 0.0f), m_pAttachment(0)
 {
 	IObject* pObject = TGO::GetObject(objectID, false);
@@ -109,7 +109,7 @@ TGObjectBind::TGObjectBind(int objectID, short bone, const TVector& boneOffset) 
 	}
 }
 
-TGObjectBind::TGObjectBind(const TGMMesh* pMesh, const TIDString& boneName, const TVector& boneOffset) // FUNCTION: SHH 0x1030f650
+TGObjectBind::TGObjectBind(const TGMMesh* pMesh, const TIDString& boneName, const TVector& boneOffset) // FUNCTION: SHH 0x1030f650 // FUNCTION: SHH360 0x823d7298
 	: m_bindType(BT_None), m_objectID(0), m_pMesh(0), m_boneIndex(-1), m_offset(0.0f, 0.0f, 0.0f), m_pAttachment(0)
 {
 	if (pMesh && pMesh->GetSkelInst())
@@ -133,7 +133,7 @@ TGObjectBind::TGObjectBind(const TGMMesh* pMesh, const TIDString& boneName, cons
 	}
 }
 
-TGObjectBind::TGObjectBind(const TGMMesh* pMesh, short bone, const TVector& boneOffset) // FUNCTION: SHH 0x1030f880
+TGObjectBind::TGObjectBind(const TGMMesh* pMesh, short bone, const TVector& boneOffset) // FUNCTION: SHH 0x1030f880 // FUNCTION: SHH360 0x823d7438
 	: m_bindType(BT_None), m_objectID(0), m_pMesh(0), m_boneIndex(-1), m_offset(0.0f, 0.0f, 0.0f), m_pAttachment(0)
 {
 	if (pMesh && pMesh->GetSkelInst())
@@ -149,7 +149,7 @@ TGObjectBind::TGObjectBind(const TGMMesh* pMesh, short bone, const TVector& bone
 	}
 }
 
-TGObjectBind::TGObjectBind(int objectID, const TIDString& attachmentName) // FUNCTION: SHH 0x1030f9d0
+TGObjectBind::TGObjectBind(int objectID, const TIDString& attachmentName) // FUNCTION: SHH 0x1030f9d0 // FUNCTION: SHH360 0x823d7540
 	: m_bindType(BT_None), m_objectID(0), m_pMesh(0), m_boneIndex(-1), m_offset(0.0f, 0.0f, 0.0f), m_pAttachment(0)
 {
 	IObject* pObject = TGO::GetObject(objectID, false);
@@ -172,7 +172,7 @@ TGObjectBind::TGObjectBind(int objectID, const TIDString& attachmentName) // FUN
 	}
 }
 
-TGObjectBind::TGObjectBind(const TAttachmentInfo& scriptInfo) // FUNCTION: SHH 0x1030fc00
+TGObjectBind::TGObjectBind(const TAttachmentInfo& scriptInfo) // FUNCTION: SHH 0x1030fc00 // FUNCTION: SHH360 0x823d76b8
 	: m_bindType(BT_None), m_objectID(0), m_pMesh(0), m_boneIndex(-1), m_offset(0.0f, 0.0f, 0.0f), m_pAttachment(0)
 {
 	switch (scriptInfo.GetType())
@@ -191,14 +191,14 @@ TGObjectBind::TGObjectBind(const TAttachmentInfo& scriptInfo) // FUNCTION: SHH 0
 
 
 
-TGObjectBind::TGObjectBind(const TGObjectBind& copy) // FUNCTION: SHH 0x1030fe30
+TGObjectBind::TGObjectBind(const TGObjectBind& copy) // FUNCTION: SHH 0x1030fe30 // FUNCTION: SHH360 0x823d7ac8
 	: m_bindType(BT_None), m_objectID(0), m_pMesh(0), m_boneIndex(-1), m_offset(0.0f, 0.0f, 0.0f), m_pAttachment(0)
 { *this = copy;
 }
 
 
 
-TGObjectBind& TGObjectBind::operator=(const TGObjectBind& copy) // FUNCTION: SHH 0x1030fec0
+TGObjectBind& TGObjectBind::operator=(const TGObjectBind& copy) // FUNCTION: SHH 0x1030fec0 // FUNCTION: SHH360 0x823d77e0
 {
 	Copy(copy);
 	return *this;
@@ -206,7 +206,7 @@ TGObjectBind& TGObjectBind::operator=(const TGObjectBind& copy) // FUNCTION: SHH
 
 
 
-void TGObjectBind::Copy(const TGObjectBind& copy) // FUNCTION: SHH 0x1030fee0
+void TGObjectBind::Copy(const TGObjectBind& copy) // FUNCTION: SHH 0x1030fee0 // FUNCTION: SHH360 0x823d6850
 {
 	m_bindType = copy.m_bindType;
 	m_objectID = copy.m_objectID;
@@ -216,14 +216,14 @@ void TGObjectBind::Copy(const TGObjectBind& copy) // FUNCTION: SHH 0x1030fee0
 	m_offset = copy.m_offset;
 }
 
-bool TGObjectBind::HasAttachment(int objectId, const TIDString& attachmentName) // FUNCTION: SHH 0x1030ff50
+bool TGObjectBind::HasAttachment(int objectId, const TIDString& attachmentName) // FUNCTION: SHH 0x1030ff50 // STUB: SHH360 0x823d6898
 {
 	IObject* pObject = TGO::GetObject(objectId, false);
 	if (pObject)
 		return pObject->Attachment_Get(attachmentName, false) != 0;
 	return false;
 }
-bool TGObjectBind::HasBone(int objectId, const TIDString& boneName) // FUNCTION: SHH 0x1030ff90
+bool TGObjectBind::HasBone(int objectId, const TIDString& boneName) // FUNCTION: SHH 0x1030ff90 // FUNCTION: SHH360 0x823d6910
 {
 	if (IObject* pObject = TGO::GetObject(objectId, false))
 	{
@@ -234,7 +234,7 @@ bool TGObjectBind::HasBone(int objectId, const TIDString& boneName) // FUNCTION:
 	return false;
 }
 
-bool TGObjectBind::GetBindPosition(TVector& output) const // FUNCTION: SHH 0x10310010
+bool TGObjectBind::GetBindPosition(TVector& output) const // FUNCTION: SHH 0x10310010 // FUNCTION: SHH360 0x823d7828
 {
 	bool bResult = false;
 	TMatrix4 matrix(true);
@@ -269,7 +269,7 @@ bool TGObjectBind::GetBindPosition(TVector& output) const // FUNCTION: SHH 0x103
 
 
 
-bool TGObjectBind::GetBindPosition(TMatrix4& output) const // FUNCTION: SHH 0x103101b0
+bool TGObjectBind::GetBindPosition(TMatrix4& output) const // FUNCTION: SHH 0x103101b0 // FUNCTION: SHH360 0x823d7960
 {
 	if (m_objectID)
 	{
@@ -291,7 +291,7 @@ bool TGObjectBind::GetBindPosition(TMatrix4& output) const // FUNCTION: SHH 0x10
 	return false;
 }
 
-bool TGObjectBind::GetBindPosition(const TAttachmentInfo& scriptInfo, TVector& output) // FUNCTION: SHH 0x103102d0
+bool TGObjectBind::GetBindPosition(const TAttachmentInfo& scriptInfo, TVector& output) // FUNCTION: SHH 0x103102d0 // FUNCTION: SHH360 0x823d7a48
 {
 	TGObjectBind bind(scriptInfo);
 	return bind.GetBindPosition(output);
@@ -299,7 +299,7 @@ bool TGObjectBind::GetBindPosition(const TAttachmentInfo& scriptInfo, TVector& o
 
 
 
-bool TGObjectBind::GetBindPosition(const TAttachmentInfo& scriptInfo, TMatrix4& output) // FUNCTION: SHH 0x10310300
+bool TGObjectBind::GetBindPosition(const TAttachmentInfo& scriptInfo, TMatrix4& output) // FUNCTION: SHH 0x10310300 // FUNCTION: SHH360 0x823d7a88
 {
 	TGObjectBind bind(scriptInfo);
 	return bind.GetBindPosition(output);
@@ -315,7 +315,7 @@ bool TGObjectBind::GetBindPosition(const TAttachmentInfo& scriptInfo, TMatrix4& 
 
 
 
-inline bool TGObjectBind::GetObjectPos(TMatrix4& output) const // FUNCTION: SHH 0x103109a0
+inline bool TGObjectBind::GetObjectPos(TMatrix4& output) const // FUNCTION: SHH 0x103109a0 // FUNCTION: SHH360 0x823d69d8
 {
 	const IObject* pObject = TGO::GetObject(m_objectID, false);
 	if (pObject)
@@ -329,7 +329,7 @@ inline bool TGObjectBind::GetObjectPos(TMatrix4& output) const // FUNCTION: SHH 
 
 
 
-inline bool TGObjectBind::GetBonePos(TMatrix4& output) const // FUNCTION: SHH 0x10310a20
+inline bool TGObjectBind::GetBonePos(TMatrix4& output) const // FUNCTION: SHH 0x10310a20 // FUNCTION: SHH360 0x823d6ac8
 {
 	if (m_pMesh && m_pMesh->GetSkelInst())
 	{
@@ -357,24 +357,24 @@ inline bool TGObjectBind::GetAttachmentPos(TMatrix4& output) const
 	return false;
 }
 
-TGObjectBind::EBindType TGObjectBind::GetType() const // FUNCTION: SHH 0x10310330
+TGObjectBind::EBindType TGObjectBind::GetType() const // FUNCTION: SHH 0x10310330 // FUNCTION: SHH360 0x823d6c68
 { return m_bindType; }
-int TGObjectBind::GetObjectID() const // FUNCTION: SHH 0x10310340
+int TGObjectBind::GetObjectID() const // FUNCTION: SHH 0x10310340 // FUNCTION: SHH360 0x823d6c70
 { return m_objectID; }
-short TGObjectBind::GetBoneIndex() const // FUNCTION: SHH 0x10310360
+short TGObjectBind::GetBoneIndex() const // FUNCTION: SHH 0x10310360 // FUNCTION: SHH360 0x823d6c78
 { return m_boneIndex; }
-const TGMMesh* TGObjectBind::GetMesh() const // FUNCTION: SHH 0x10310380
+const TGMMesh* TGObjectBind::GetMesh() const // FUNCTION: SHH 0x10310380 // FUNCTION: SHH360 0x823d6c80
 { return m_pMesh; }
-const TGMAttachment* TGObjectBind::GetAttachment() const // FUNCTION: SHH 0x103103a0
+const TGMAttachment* TGObjectBind::GetAttachment() const // FUNCTION: SHH 0x103103a0 // FUNCTION: SHH360 0x823d6c88
 { return m_pAttachment; }
-const TVector& TGObjectBind::GetOffset() const // FUNCTION: SHH 0x103103c0
+const TVector& TGObjectBind::GetOffset() const // FUNCTION: SHH 0x103103c0 // FUNCTION: SHH360 0x823d6c90
 { return m_offset; }
 
 
 
 
 
-void TGObjectBind::SetOffset(const TVector& offset) // FUNCTION: SHH 0x103103e0
+void TGObjectBind::SetOffset(const TVector& offset) // FUNCTION: SHH 0x103103e0 // FUNCTION: SHH360 0x823d6c98
 {
 	m_offset = offset;
 }

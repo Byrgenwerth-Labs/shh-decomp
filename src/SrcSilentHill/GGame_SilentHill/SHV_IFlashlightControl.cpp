@@ -8,17 +8,17 @@
 // GLOBAL: SHH 0x11ded020
 bool IFlashlightControl::m_bSave = false;
 
-INSTANCE_IMPLEMENT(IFlashlightControl, IEntity) // FUNCTION: SHH 0x10e28750 // FUNCTION: SHH 0x10e28760 // FUNCTION: SHH 0x10e28770 // FUNCTION: SHH 0x10e28780 // FUNCTION: SHH 0x10e28790
+INSTANCE_IMPLEMENT(IFlashlightControl, IEntity) // FUNCTION: SHH 0x10e28750 // FUNCTION: SHH 0x10e28760 // FUNCTION: SHH 0x10e28770 // FUNCTION: SHH 0x10e28780 // FUNCTION: SHH 0x10e28790 // FUNCTION: SHH360 0x82b27000 // FUNCTION: SHH360 0x82b27010 // FUNCTION: SHH360 0x82b27020 // FUNCTION: SHH360 0x82b27028 // STUB: SHH360 0x82b27038
 
 
 
 
 
-IFlashlightControl::IFlashlightControl() : m_triggerAction(No_Action), m_untriggerAction(No_Action) // FUNCTION: SHH 0x10e287d0
+IFlashlightControl::IFlashlightControl() : m_triggerAction(No_Action), m_untriggerAction(No_Action) // FUNCTION: SHH 0x10e287d0 // FUNCTION: SHH360 0x82b27068
 {
 }
 
-void IFlashlightControl::Prop_Serialize() // FUNCTION: SHH 0x10e28810
+void IFlashlightControl::Prop_Serialize() // FUNCTION: SHH 0x10e28810 // FUNCTION: SHH360 0x82b270d8
 {
 	Parent::Prop_Serialize();
 
@@ -49,20 +49,20 @@ void IFlashlightControl::Prop_Serialize() // FUNCTION: SHH 0x10e28810
 
 }
 
-void IFlashlightControl::Trigger() // FUNCTION: SHH 0x10e288f0
+void IFlashlightControl::Trigger() // FUNCTION: SHH 0x10e288f0 // FUNCTION: SHH360 0x82b27850
 {
 	HandleAction(m_triggerAction);
 }
 
 
-void IFlashlightControl::UnTrigger() // FUNCTION: SHH 0x10e28910
+void IFlashlightControl::UnTrigger() // FUNCTION: SHH 0x10e28910 // FUNCTION: SHH360 0x82b27858
 {
 	HandleAction(m_untriggerAction);
 }
 
 
 
-void IFlashlightControl::HandleAction(IFlashlightControl::E_ACTION eAction) // FUNCTION: SHH 0x10e28930
+void IFlashlightControl::HandleAction(IFlashlightControl::E_ACTION eAction) // FUNCTION: SHH 0x10e28930 // FUNCTION: SHH360 0x82b275e0
 {
 	static TIDString s_block = TIDStringLiteral("Flashlight_BlockPlayerInput");
 	static TIDString s_restore = TIDStringLiteral("Flashlight_RestorePlayerInput");
@@ -112,8 +112,8 @@ void IFlashlightControl::HandleAction(IFlashlightControl::E_ACTION eAction) // F
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10e28e60 ??_GIFlashlightControl@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e291f0 ??_G?$TScriptDefTemplate@UIFlashlightControl@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e28ea0 ?CreateInstance@?$TScriptDefTemplate@UIFlashlightControl@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10e29020 ?GetTypeInfo@?$TScriptDefTemplate@UIFlashlightControl@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e29050 ?CreateDefaultInstance@?$TScriptDefTemplate@UIFlashlightControl@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10e28e60 ??_GIFlashlightControl@@UAEPAXI@Z // FUNCTION: SHH360 0x82b27590
+// FUNCTION: SHH 0x10e291f0 ??_G?$TScriptDefTemplate@UIFlashlightControl@@@@UAEPAXI@Z // STUB: SHH360 0x82b27408
+// FUNCTION: SHH 0x10e28ea0 ?CreateInstance@?$TScriptDefTemplate@UIFlashlightControl@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b27220
+// FUNCTION: SHH 0x10e29020 ?GetTypeInfo@?$TScriptDefTemplate@UIFlashlightControl@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b27818
+// FUNCTION: SHH 0x10e29050 ?CreateDefaultInstance@?$TScriptDefTemplate@UIFlashlightControl@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b272f8

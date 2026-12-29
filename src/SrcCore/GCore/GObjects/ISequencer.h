@@ -15,7 +15,7 @@ struct TInstRenderData;
 
 struct ISequencer_x : public IEntity /* +0x0 */
 {
-	INSTANCE_DECLARE(ISequencer_x, IEntity, true) // FUNCTION: SHH 0x104dbce0 // FUNCTION: SHH 0x104dbd10 // FUNCTION: SHH 0x104dbda0 // FUNCTION: SHH 0x104dbdd0 // FUNCTION: SHH 0x104dbdf0
+	INSTANCE_DECLARE(ISequencer_x, IEntity, true) // FUNCTION: SHH 0x104dbce0 // FUNCTION: SHH 0x104dbd10 // FUNCTION: SHH 0x104dbda0 // FUNCTION: SHH 0x104dbdd0 // FUNCTION: SHH 0x104dbdf0 // FUNCTION: SHH360 0x8250b128 // FUNCTION: SHH360 0x8250b160 // FUNCTION: SHH360 0x8250b1f0 // FUNCTION: SHH360 0x8250b110 // FUNCTION: SHH360 0x8250b120
 
 	struct TSeqReference
 	{
@@ -26,9 +26,9 @@ struct ISequencer_x : public IEntity /* +0x0 */
 		float time; /* +0x048 */
 		bool unTrigger; /* +0x04C */
 
-		TSeqReference() { pId = 0; time = 0.0f; unTrigger = false; } // FUNCTION: SHH 0x104dc7c0
+		TSeqReference() { pId = 0; time = 0.0f; unTrigger = false; } // FUNCTION: SHH 0x104dc7c0 // FUNCTION: SHH360 0x82509f40
 
-		void Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x104dc8b0
+		void Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x104dc8b0 // FUNCTION: SHH360 0x8250aa68
 		{
 			pScriptDef->Prop_AddFlt("Time", time, 0, 0.0f, 1e38f);
 			pScriptDef->Prop_AddInstPtrList("Objects", dObjects, 32, 0);

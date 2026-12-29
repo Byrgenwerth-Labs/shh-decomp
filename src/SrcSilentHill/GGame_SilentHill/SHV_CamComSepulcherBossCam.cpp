@@ -9,11 +9,11 @@
 #include "GO.h"
 #include "ICharacter.h"
 #include "../../Slayer/Engine/eGraphics/Helpers/Rnd3DPrim.h"
-void TSHVCamComSepulcherBossCam::ResetVariables() // FUNCTION: SHH 0x10ede8b0
+void TSHVCamComSepulcherBossCam::ResetVariables() // FUNCTION: SHH 0x10ede8b0 // FUNCTION: SHH360 0x82ba1720
 {
 }
 
-void TSHVCamComSepulcherBossCam::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10ede8c0
+void TSHVCamComSepulcherBossCam::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10ede8c0 // STUB: SHH360 0x82ba1a80
 {
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 	if (!pPlayer)
@@ -40,7 +40,7 @@ void TSHVCamComSepulcherBossCam::ModifyCameraData(TCamData& modified, TControlIn
 	modified.m_pos += vOffset;
 	modified.m_roll *= 0.5f;
 	m_position = modified.m_pos;
-}void TSHVCamComSepulcherBossCam::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10edec50
+}void TSHVCamComSepulcherBossCam::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10edec50 // FUNCTION: SHH360 0x82ba1d38
 {
 	f.XML_Element("Center", m_center);
 	f.XML_Element("NearOffset", m_nearOffset);
@@ -49,21 +49,21 @@ void TSHVCamComSepulcherBossCam::ModifyCameraData(TCamData& modified, TControlIn
 	f.XML_Attr("FarDistance", m_farDistance);
 }
 
-void TSHVCamComSepulcherBossCam::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10edece0
+void TSHVCamComSepulcherBossCam::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10edece0 // FUNCTION: SHH360 0x82ba1728
 {
 	TRnd3DPrim::Sphere(m_position, 2.5f, g_colorWhite, 6, 6, false, false, -1);
 	TRnd3DPrim::Sphere(m_center, 2.5f, g_colorRed, 6, 6, false, false, -1);
-}TSHVCamComSepulcherBossCam::TSHVCamComSepulcherBossCam() : m_center(0.0f, 0.0f, 0.0f), m_nearOffset(0.0f, 0.0f, 0.0f), m_nearDistance(0.0f), m_farOffset(0.0f, 0.0f, 0.0f), m_farDistance(0.0f) // FUNCTION: SHH 0x10eded40
+}TSHVCamComSepulcherBossCam::TSHVCamComSepulcherBossCam() : m_center(0.0f, 0.0f, 0.0f), m_nearOffset(0.0f, 0.0f, 0.0f), m_nearDistance(0.0f), m_farOffset(0.0f, 0.0f, 0.0f), m_farDistance(0.0f) // FUNCTION: SHH 0x10eded40 // FUNCTION: SHH360 0x82ba19b0
 {
 }
 
 
-TSHVCamComSepulcherBossCam::~TSHVCamComSepulcherBossCam() // FUNCTION: SHH 0x10edee30
+TSHVCamComSepulcherBossCam::~TSHVCamComSepulcherBossCam() // FUNCTION: SHH 0x10edee30 // FUNCTION: SHH360 0x82ba17b0
 {
 }
 
 
-void TSHVCamComSepulcherBossCam::ReceiveMessage(int MessageId, TScriptMessage* pScriptMessage) // FUNCTION: SHH 0x10edee50
+void TSHVCamComSepulcherBossCam::ReceiveMessage(int MessageId, TScriptMessage* pScriptMessage) // FUNCTION: SHH 0x10edee50 // FUNCTION: SHH360 0x82ba17f8
 {
 	if (pScriptMessage)
 		MessageId = pScriptMessage->m_MessageId;
@@ -100,6 +100,6 @@ void TSHVCamComSepulcherBossCam::ReceiveMessage(int MessageId, TScriptMessage* p
 
 
 
-// FUNCTION: SHH 0x10edf3b0 ??_GTSHVCamComSepulcherBossCam@@UAEPAXI@Z // Body requires reconstruction. 
+// FUNCTION: SHH 0x10edf3b0 ??_GTSHVCamComSepulcherBossCam@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82ba1a20
 
 // FUNCTION: SHH 0x10edef50 static ValidateName

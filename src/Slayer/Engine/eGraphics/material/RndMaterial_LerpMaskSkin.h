@@ -50,6 +50,6 @@ public:
 
 
 
-inline unsigned int TRndMaterial_LerpMaskSkin::GetVersion() { return 3; } // FUNCTION: SHH 0x110ae8b0
+inline unsigned int TRndMaterial_LerpMaskSkin::GetVersion() { return 3; } // FUNCTION: SHH 0x110ae8b0 // STUB: SHH360 0x828d1088
 
 #endif

@@ -36,12 +36,12 @@
 
 
 
-TAIActionAttackFromCover::TAIActionAttackFromCover() // FUNCTION: SHH 0x106776d0
+TAIActionAttackFromCover::TAIActionAttackFromCover() // FUNCTION: SHH 0x106776d0 // FUNCTION: SHH360 0x826285e0
 {
 
 }
 
-TAIActionAttackFromCover::~TAIActionAttackFromCover() // FUNCTION: SHH 0x106776f0
+TAIActionAttackFromCover::~TAIActionAttackFromCover() // FUNCTION: SHH 0x106776f0 // FUNCTION: SHH360 0x82628620
 {
 
 }
@@ -55,7 +55,7 @@ TAIActionAttackFromCover::~TAIActionAttackFromCover() // FUNCTION: SHH 0x106776f
 
 
 
-void TAIActionAttackFromCover::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10677710
+void TAIActionAttackFromCover::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10677710 // FUNCTION: SHH360 0x82628630
 {
 	Parent::InitAction(pActionRecord);
 
@@ -91,7 +91,7 @@ void TAIActionAttackFromCover::InitAction(TAIDB_ActionRecord* pActionRecord) // 
 
 
 
-void TAIActionAttackFromCover::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10677780
+void TAIActionAttackFromCover::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10677780 // FUNCTION: SHH360 0x826286d0
 {
 
 
@@ -117,7 +117,7 @@ void TAIActionAttackFromCover::ActivateAction(TAI* pAI, TAIWorldState& worldStat
 
 
 
-bool TAIActionAttackFromCover::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x106777f0
+bool TAIActionAttackFromCover::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x106777f0 // FUNCTION: SHH360 0x82628728
 {
 	bool bIsAmbush = false;
 	TAIWorldStateProperty* pProp = worldStateGoal.GetWSProp(WSK_AmbushedEnemy);
@@ -202,7 +202,7 @@ bool TAIActionAttackFromCover::ValidateContextPreconditions(TAI* pAI, TAIWorldSt
 
 
 
-bool TAIActionAttackFromCover::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x106778f0
+bool TAIActionAttackFromCover::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x106778f0 // FUNCTION: SHH360 0x82628820
 {
 	if (!Parent::ValidateAction(pAI))
 	{
@@ -238,7 +238,7 @@ bool TAIActionAttackFromCover::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10677
 
 
 
-bool TAIActionAttackFromCover::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10677990
+bool TAIActionAttackFromCover::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10677990 // FUNCTION: SHH360 0x826288b8
 {
 	if (!Parent::IsActionComplete(pAI))
 	{
@@ -267,7 +267,7 @@ bool TAIActionAttackFromCover::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x106
 
 
 
-void TAIActionAttackFromCover::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x106779e0
+void TAIActionAttackFromCover::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x106779e0 // FUNCTION: SHH360 0x82628918
 {
 	Parent::DeactivateAction(pAI);
 }
@@ -277,10 +277,10 @@ void TAIActionAttackFromCover::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x106
 
 
 
-void TAIActionAttackFromCover::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x10677a00
+void TAIActionAttackFromCover::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x10677a00 // FUNCTION: SHH360 0x82628920
 {
 	Parent::DebugText(debugText, pAI);
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10677af0 ??_ETAIActionAttackFromCover@@UAEPAXI@Z
+// FUNCTION: SHH 0x10677af0 ??_ETAIActionAttackFromCover@@UAEPAXI@Z // FUNCTION: SHH360 0x82628928

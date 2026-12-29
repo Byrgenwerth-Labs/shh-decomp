@@ -24,7 +24,7 @@ namespace
 #include "../../../Slayer/Engine/eGraphics/particles/RndParticle.h"
 #include "../../../Slayer/Engine/eGraphics/Scene/RndScene.h"
 
-void TLens_GlowElement::Prop_Serialize(TPropertySystem* pPropertySystem) // FUNCTION: SHH 0x1072e230
+void TLens_GlowElement::Prop_Serialize(TPropertySystem* pPropertySystem) // FUNCTION: SHH 0x1072e230 // FUNCTION: SHH360 0x826a5738
 {
 	pPropertySystem->Prop_AddFlt("Alpha", m_fAlpha, 0, 0.0f, 1.0f)->SetHelpText("Rotation angle")->nSlayEdPropType = 3;
 	pPropertySystem->Prop_AddFlt("Angle", m_fAngle, 0, 0.0f, 1000.0f)->SetHelpText("Rotation angle")->nSlayEdPropType = 3;
@@ -34,7 +34,7 @@ void TLens_GlowElement::Prop_Serialize(TPropertySystem* pPropertySystem) // FUNC
 	pPropertySystem->Prop_AddFlt("Size", m_fSize, 0, 0.0f, 1000.0f)->SetHelpText("Size")->nSlayEdPropType = 3;
 }
 
-bool TLens_GlowElement::Serialize(TArchive& aArchive, TString& strError) // FUNCTION: SHH 0x1072e390
+bool TLens_GlowElement::Serialize(TArchive& aArchive, TString& strError) // FUNCTION: SHH 0x1072e390 // FUNCTION: SHH360 0x826a5898
 {
 	aArchive << m_fSize;
 	aArchive << m_fAspect;
@@ -48,7 +48,7 @@ bool TLens_GlowElement::Serialize(TArchive& aArchive, TString& strError) // FUNC
 
 
 
-TArchive& operator<<(TArchive& aArchive, TLens_GlowElement& aElement) // FUNCTION: SHH 0x1072e420
+TArchive& operator<<(TArchive& aArchive, TLens_GlowElement& aElement) // FUNCTION: SHH 0x1072e420 // FUNCTION: SHH360 0x826a5990
 {
 	TString strError;
 	aElement.Serialize(aArchive, strError);
@@ -58,13 +58,13 @@ TArchive& operator<<(TArchive& aArchive, TLens_GlowElement& aElement) // FUNCTIO
 
 
 
-void TLens_ReflectElement::Prop_Serialize(TPropertySystem* pPropertySystem) // FUNCTION: SHH 0x1072e480
+void TLens_ReflectElement::Prop_Serialize(TPropertySystem* pPropertySystem) // FUNCTION: SHH 0x1072e480 // FUNCTION: SHH360 0x826a59e8
 {
 	TLens_GlowElement::Prop_Serialize(pPropertySystem);
 	pPropertySystem->Prop_AddFlt("Position", m_fPosition, 0, -10.0f, 10.0f)->SetHelpText("Position across screen")->nSlayEdPropType = 3;
 }
 
-bool TLens_ReflectElement::Serialize(TArchive& aArchive, TString& strError) // FUNCTION: SHH 0x1072e4e0
+bool TLens_ReflectElement::Serialize(TArchive& aArchive, TString& strError) // FUNCTION: SHH 0x1072e4e0 // FUNCTION: SHH360 0x826a5a60
 {
 	TLens_GlowElement::Serialize(aArchive, strError);
 	aArchive << m_fPosition;
@@ -73,7 +73,7 @@ bool TLens_ReflectElement::Serialize(TArchive& aArchive, TString& strError) // F
 
 
 
-TArchive& operator<<(TArchive& aArchive, TLens_ReflectElement& aElement) // FUNCTION: SHH 0x1072e520
+TArchive& operator<<(TArchive& aArchive, TLens_ReflectElement& aElement) // FUNCTION: SHH 0x1072e520 // FUNCTION: SHH360 0x826a5ab8
 {
 	TString strError;
 	aElement.Serialize(aArchive, strError);
@@ -84,7 +84,7 @@ TArchive& operator<<(TArchive& aArchive, TLens_ReflectElement& aElement) // FUNC
 
 
 
-void TLensGlow::Prop_Serialize(TPropertySystem* pPropertySystem) // FUNCTION: SHH 0x1072e580
+void TLensGlow::Prop_Serialize(TPropertySystem* pPropertySystem) // FUNCTION: SHH 0x1072e580 // FUNCTION: SHH360 0x826ad278
 {
 	TArray<const char*> aTextureList;
 	TParticleSynthInterface::GetInterface()->GetLensFlareTextures(aTextureList);
@@ -101,7 +101,7 @@ void TLensGlow::Prop_Serialize(TPropertySystem* pPropertySystem) // FUNCTION: SH
 
 
 
-void TLensReflect::Prop_Serialize(TPropertySystem* pPropertySystem) // FUNCTION: SHH 0x1072e720
+void TLensReflect::Prop_Serialize(TPropertySystem* pPropertySystem) // FUNCTION: SHH 0x1072e720 // FUNCTION: SHH360 0x826ad400
 {
 	TArray<const char*> aTextureList;
 	TParticleSynthInterface::GetInterface()->GetLensFlareTextures(aTextureList);
@@ -115,7 +115,7 @@ void TLensReflect::Prop_Serialize(TPropertySystem* pPropertySystem) // FUNCTION:
 
 
 
-void TLensFlare_RenderOpts::Init() // FUNCTION: SHH 0x1072e850
+void TLensFlare_RenderOpts::Init() // FUNCTION: SHH 0x1072e850 // STUB: SHH360 0x826a5b28
 {
 	m_fFadeInTimeInv = 1.0 / m_fFadeInTime;
 	m_fFadeOutTimeInv = 1.0 / m_fFadeOutTime;
@@ -130,7 +130,7 @@ void TLensFlare_RenderOpts::Init() // FUNCTION: SHH 0x1072e850
 
 
 
-void TLensFlare_RenderOpts::Prop_Serialize(TPropertySystem* pPropertySystem) // FUNCTION: SHH 0x1072e980
+void TLensFlare_RenderOpts::Prop_Serialize(TPropertySystem* pPropertySystem) // FUNCTION: SHH 0x1072e980 // FUNCTION: SHH360 0x826a5bb0
 {
 	pPropertySystem->Prop_AddFlt("Visibility-test Time", m_fVisibilityTestTime, 0, 0.0f, 10.0f)->nSlayEdPropType = 1;
 	pPropertySystem->Prop_AddFlt("Fade IN Time", m_fFadeInTime, 0, 0.0f, 10.0f);
@@ -171,7 +171,7 @@ void TLensFlare_RenderOpts::Prop_Serialize(TPropertySystem* pPropertySystem) // 
 
 
 TLensFlare::TLensFlare() : m_usGlowCount(0), m_pGlowList(0), m_pGlowGeom(0),
-	  m_usReflectCount(0), m_pReflectionList(0), m_pReflectionGeom(0) // FUNCTION: SHH 0x1072ed00
+	  m_usReflectCount(0), m_pReflectionList(0), m_pReflectionGeom(0) // FUNCTION: SHH 0x1072ed00 // FUNCTION: SHH360 0x826aa0a8
 {
 	m_bIsPositionDirty = true;
 	m_fTimeToCheckVisibility = m_aRenderOptions.m_fVisibilityTestTime;
@@ -180,12 +180,12 @@ TLensFlare::TLensFlare() : m_usGlowCount(0), m_pGlowList(0), m_pGlowGeom(0),
 	m_aGlowRenderType = 0;
 	m_fStateTime = 0.0f;
 }
-TLensFlare::~TLensFlare() // FUNCTION: SHH 0x1072ee80
+TLensFlare::~TLensFlare() // FUNCTION: SHH 0x1072ee80 // FUNCTION: SHH360 0x826a9998
 {
 	Cleanup();
 }
 
-TLensFlare& TLensFlare::operator=(const TLensFlare& aSrc) // FUNCTION: SHH 0x1072ef30
+TLensFlare& TLensFlare::operator=(const TLensFlare& aSrc) // FUNCTION: SHH 0x1072ef30 // FUNCTION: SHH360 0x826ac988
 {
 	m_strLensFlareName = aSrc.m_strLensFlareName;
 	m_aGlow.m_strGlowTxr = aSrc.m_aGlow.m_strGlowTxr;
@@ -238,13 +238,13 @@ TLensFlare& TLensFlare::operator=(const TLensFlare& aSrc) // FUNCTION: SHH 0x107
 
 
 
-TLensFlare::TLensFlare(const TLensFlare& aSrc) // FUNCTION: SHH 0x1072f110
+TLensFlare::TLensFlare(const TLensFlare& aSrc) // FUNCTION: SHH 0x1072f110 // FUNCTION: SHH360 0x826acc50
 {
 	if (this != &aSrc)
 		*this = aSrc;
 }
 
-void TLensFlare::Cleanup() // FUNCTION: SHH 0x1072f200
+void TLensFlare::Cleanup() // FUNCTION: SHH 0x1072f200 // FUNCTION: SHH360 0x826a7618
 {
 	if (m_pGlowList)
 	{
@@ -267,7 +267,7 @@ void TLensFlare::Cleanup() // FUNCTION: SHH 0x1072f200
 		m_pGlowGeom = 0;
 	}
 }
-bool TLensFlare::Init() // FUNCTION: SHH 0x1072f2d0
+bool TLensFlare::Init() // FUNCTION: SHH 0x1072f2d0 // STUB: SHH360 0x826aa1a8
 {
 	if (!m_aGlow.m_strGlowTxr.IsEmpty())
 	{
@@ -341,7 +341,7 @@ bool TLensFlare::Init() // FUNCTION: SHH 0x1072f2d0
 
 
 
-void TLensFlare::PreCache() // FUNCTION: SHH 0x1072f6c0
+void TLensFlare::PreCache() // FUNCTION: SHH 0x1072f6c0 // FUNCTION: SHH360 0x826a76b0
 {
 	if (!m_aGlow.m_strGlowTxr.IsEmpty())
 	{
@@ -353,7 +353,7 @@ void TLensFlare::PreCache() // FUNCTION: SHH 0x1072f6c0
 	}
 }
 
-bool TLensFlare::Init_LensFlare() // FUNCTION: SHH 0x1072f830
+bool TLensFlare::Init_LensFlare() // FUNCTION: SHH 0x1072f830 // STUB: SHH360 0x826a9a08
 {
 	if (!ILensFlare::Init_Pool(m_pGlowList, m_aGlow.m_dGlowElements.Length()))
 		Warning(WARNING_Programming, TString("Could not create requested Lens-Glows particle pool."));
@@ -386,7 +386,7 @@ bool TLensFlare::Init_LensFlare() // FUNCTION: SHH 0x1072f830
 
 
 
-bool TLensFlare::Init_PoolProperties() // FUNCTION: SHH 0x1072fad0
+bool TLensFlare::Init_PoolProperties() // FUNCTION: SHH 0x1072fad0 // STUB: SHH360 0x826a83a8
 {
 	const float finvSpinConv = 65535.0f / 360.0f;
 	TFXParticleBasic* pGlow = m_pGlowList;
@@ -452,7 +452,7 @@ bool TLensFlare::Init_PoolProperties() // FUNCTION: SHH 0x1072fad0
 
 
 
-void TLensFlare::CalculateTextureFrameCounts() // FUNCTION: SHH 0x1072fe60
+void TLensFlare::CalculateTextureFrameCounts() // FUNCTION: SHH 0x1072fe60 // FUNCTION: SHH360 0x826a5fb8
 {
 	if (!m_aGlow.m_strGlowTxr.IsEmpty())
 	{
@@ -493,7 +493,7 @@ void TLensFlare::CalculateTextureFrameCounts() // FUNCTION: SHH 0x1072fe60
 
 
 
-void TLensFlare::CalculateOffsets() // FUNCTION: SHH 0x10730070
+void TLensFlare::CalculateOffsets() // FUNCTION: SHH 0x10730070 // FUNCTION: SHH360 0x826a6108
 {
 }
 
@@ -512,7 +512,7 @@ void TLensFlare::CalculateOffsets() // FUNCTION: SHH 0x10730070
 
 
 
-bool TLensFlare::Apply_ScreenEdgeFade() // FUNCTION: SHH 0x10730080
+bool TLensFlare::Apply_ScreenEdgeFade() // FUNCTION: SHH 0x10730080 // FUNCTION: SHH360 0x826a6110
 {
 	m_fFadeValue = 1.0f;
 
@@ -624,7 +624,7 @@ bool TLensFlare::Apply_ScreenEdgeFade() // FUNCTION: SHH 0x10730080
 
 
 
-void TLensFlare::UpdateLens(float fTimeElapsed, const TMatrix4& tmCamera) // FUNCTION: SHH 0x10730400
+void TLensFlare::UpdateLens(float fTimeElapsed, const TMatrix4& tmCamera) // FUNCTION: SHH 0x10730400 // STUB: SHH360 0x826a8a60
 {
 
 
@@ -871,7 +871,7 @@ void TLensFlare::UpdateLens(float fTimeElapsed, const TMatrix4& tmCamera) // FUN
 }
 
 
-void TLensFlare::UpdatePosition(const TMatrix4& tmMatrix) // FUNCTION: SHH 0x10731310
+void TLensFlare::UpdatePosition(const TMatrix4& tmMatrix) // FUNCTION: SHH 0x10731310 // STUB: SHH360 0x826a62f8
 {
 	if (m_tmMatrix != tmMatrix)
 	{
@@ -881,7 +881,7 @@ void TLensFlare::UpdatePosition(const TMatrix4& tmMatrix) // FUNCTION: SHH 0x107
 }
 
 
-void TLensFlare::UpdatePosition(const TVector& vPosition) // FUNCTION: SHH 0x10731360
+void TLensFlare::UpdatePosition(const TVector& vPosition) // FUNCTION: SHH 0x10731360 // STUB: SHH360 0x826a6460
 {
 	if (m_tmMatrix.GetTranslation() != vPosition)
 	{
@@ -891,7 +891,7 @@ void TLensFlare::UpdatePosition(const TVector& vPosition) // FUNCTION: SHH 0x107
 }
 
 
-void TLensFlare::CountElements() // FUNCTION: SHH 0x10731410
+void TLensFlare::CountElements() // FUNCTION: SHH 0x10731410 // FUNCTION: SHH360 0x826a64c0
 {
 	TFXParticleBasic* pGlow = m_pGlowList;
 	m_usGlowCount = 0;
@@ -910,7 +910,7 @@ void TLensFlare::CountElements() // FUNCTION: SHH 0x10731410
 	}
 }
 
-void TLensFlare::GetRenderAttributes_Glow(TParticleRenderAttributes& aRenderAttribs) // FUNCTION: SHH 0x107314b0
+void TLensFlare::GetRenderAttributes_Glow(TParticleRenderAttributes& aRenderAttribs) // FUNCTION: SHH 0x107314b0 // FUNCTION: SHH360 0x826a6560
 {
 	aRenderAttribs.m_AlignMode = 0;
 	aRenderAttribs.m_BlendMode = 0;
@@ -927,7 +927,7 @@ void TLensFlare::GetRenderAttributes_Glow(TParticleRenderAttributes& aRenderAttr
 
 
 
-void TLensFlare::GetRenderAttributes_Reflections(TParticleRenderAttributes& aRenderAttribs) // FUNCTION: SHH 0x10731580
+void TLensFlare::GetRenderAttributes_Reflections(TParticleRenderAttributes& aRenderAttribs) // FUNCTION: SHH 0x10731580 // FUNCTION: SHH360 0x826a65c8
 {
 	aRenderAttribs.m_AlignMode = 0;
 	aRenderAttribs.m_BlendMode = 0;
@@ -944,7 +944,7 @@ void TLensFlare::GetRenderAttributes_Reflections(TParticleRenderAttributes& aRen
 
 
 
-void TLensFlare::Render(const TMatrix4& tmCamera) // FUNCTION: SHH 0x10731650
+void TLensFlare::Render(const TMatrix4& tmCamera) // FUNCTION: SHH 0x10731650 // FUNCTION: SHH360 0x826a77a8
 {
 	if (m_aState != EOff)
 	{
@@ -965,7 +965,7 @@ void TLensFlare::Render(const TMatrix4& tmCamera) // FUNCTION: SHH 0x10731650
 	}
 }
 
-void TLensFlare::Render(const TMatrix4& tmCamera, const TRGBA& washOutColor) // FUNCTION: SHH 0x107317a0
+void TLensFlare::Render(const TMatrix4& tmCamera, const TRGBA& washOutColor) // FUNCTION: SHH 0x107317a0 // STUB: SHH360 0x826a7968
 {
 	if (m_aState != EOff)
 	{
@@ -1059,7 +1059,7 @@ void TLensFlare::Render(const TMatrix4& tmCamera, const TRGBA& washOutColor) // 
 
 
 
-bool TLensFlare::GetFadeAngleData(float& fFadeBegin, float& fFadeEnd) // FUNCTION: SHH 0x10731b50
+bool TLensFlare::GetFadeAngleData(float& fFadeBegin, float& fFadeEnd) // FUNCTION: SHH 0x10731b50 // FUNCTION: SHH360 0x826a6630
 {
 	if (m_aRenderOptions.m_flgOptions & RENDEROPT_VIEW_ANGLE_FADE)
 	{
@@ -1071,7 +1071,7 @@ bool TLensFlare::GetFadeAngleData(float& fFadeBegin, float& fFadeEnd) // FUNCTIO
 	return false;
 }
 
-void TLensFlare::Prop_Serialize(TPropertySystem* pPropertySystem) // FUNCTION: SHH 0x10731b90
+void TLensFlare::Prop_Serialize(TPropertySystem* pPropertySystem) // FUNCTION: SHH 0x10731b90 // FUNCTION: SHH360 0x826a6668
 {
 	pPropertySystem->Prop_AddStr("Lensflare Name", m_strLensFlareName, 0)->SetHelpText("Name of the Lensflare");
 	pPropertySystem->Prop_AddIGrp_("Glow Properties", m_aGlow, 0, __FILE__, __LINE__);
@@ -1083,7 +1083,7 @@ void TLensFlare::Prop_Serialize(TPropertySystem* pPropertySystem) // FUNCTION: S
 
 
 
-void* TLensFlare::ResourceSerialize(TArchive& aArchive) // FUNCTION: SHH 0x10731c60
+void* TLensFlare::ResourceSerialize(TArchive& aArchive) // FUNCTION: SHH 0x10731c60 // FUNCTION: SHH360 0x826aa428
 {
 	Mem_PushCategory("Lensflare", MEMORYGROUP_PROGRAMMING);
 	TLensFlare* pDst = new TLensFlare();
@@ -1103,21 +1103,21 @@ void* TLensFlare::ResourceSerialize(TArchive& aArchive) // FUNCTION: SHH 0x10731
 
 
 
-void TLensFlare::ResourceFree(void* pData) // FUNCTION: SHH 0x10731d50
+void TLensFlare::ResourceFree(void* pData) // FUNCTION: SHH 0x10731d50 // FUNCTION: SHH360 0x826a6758
 {
 	delete static_cast<TLensFlare*>(pData);
 }
 
-void TLensFlare::Setup() // FUNCTION: SHH 0x10731d90
+void TLensFlare::Setup() // FUNCTION: SHH 0x10731d90 // FUNCTION: SHH360 0x826a6778
 {
 }
 
 
 
-INSTANCE_IMPLEMENT(ILensFlare, IEntity) // FUNCTION: SHH 0x10731da0 // FUNCTION: SHH 0x10731db0 // FUNCTION: SHH 0x10731dc0 // FUNCTION: SHH 0x10731dd0 // FUNCTION: SHH 0x10731de0
+INSTANCE_IMPLEMENT(ILensFlare, IEntity) // FUNCTION: SHH 0x10731da0 // FUNCTION: SHH 0x10731db0 // FUNCTION: SHH 0x10731dc0 // FUNCTION: SHH 0x10731dd0 // FUNCTION: SHH 0x10731de0 // FUNCTION: SHH360 0x826a6788 // FUNCTION: SHH360 0x826a6798 // FUNCTION: SHH360 0x826a67a8 // FUNCTION: SHH360 0x826a67b0 // STUB: SHH360 0x826a67c0
 
 
-ILensFlare::ILensFlare() // FUNCTION: SHH 0x10731e20
+ILensFlare::ILensFlare() // FUNCTION: SHH 0x10731e20 // FUNCTION: SHH360 0x826aa4d8
 	: m_fLength(0.0f), m_nQuantity(1), m_bLockToWorld(true), m_washOutColor(1.0f, 1.0f, 1.0f, 1.0f), m_bSerializeOut(true)
 {
 	m_pLensFlare = &m_aLensFlare;
@@ -1134,12 +1134,12 @@ ILensFlare::ILensFlare() // FUNCTION: SHH 0x10731e20
 
 
 
-ILensFlare::~ILensFlare() // FUNCTION: SHH 0x10731fa0
+ILensFlare::~ILensFlare() // FUNCTION: SHH 0x10731fa0 // FUNCTION: SHH360 0x826a9bb0
 {
 	Cleanup();
 }
 
-void ILensFlare::Cleanup() // FUNCTION: SHH 0x10732020
+void ILensFlare::Cleanup() // FUNCTION: SHH 0x10732020 // FUNCTION: SHH360 0x826a7c78
 {
 	if (m_pLensFlare)
 		m_pLensFlare->Cleanup();
@@ -1149,7 +1149,7 @@ void ILensFlare::Cleanup() // FUNCTION: SHH 0x10732020
 
 
 
-void ILensFlare::SetLensFlare(TLensFlare* pLensFlare) // FUNCTION: SHH 0x10732050
+void ILensFlare::SetLensFlare(TLensFlare* pLensFlare) // FUNCTION: SHH 0x10732050 // FUNCTION: SHH360 0x826aa618
 {
 	m_pLensFlare = pLensFlare; // NOTE: original overwrites this assignment.
 	m_pLensFlare = &m_aLensFlare;
@@ -1161,7 +1161,7 @@ void ILensFlare::SetLensFlare(TLensFlare* pLensFlare) // FUNCTION: SHH 0x1073205
 
 
 
-bool ILensFlare::Init_Pool(TFXParticleBasic*& pPool, int nCount) // FUNCTION: SHH 0x107320a0
+bool ILensFlare::Init_Pool(TFXParticleBasic*& pPool, int nCount) // FUNCTION: SHH 0x107320a0 // FUNCTION: SHH360 0x826a7c90
 {
 	bool bSuccess = false;
 	int nCreated = 0;
@@ -1250,7 +1250,7 @@ void ILensFlare::SlayEd_Trigger() // FUNCTION: SHH 0x107323f0
 }
 
 
-TMatrix4 ILensFlare::GetInterpolatedMatrix(int ii) // FUNCTION: SHH 0x10732400
+TMatrix4 ILensFlare::GetInterpolatedMatrix(int ii) // FUNCTION: SHH 0x10732400 // STUB: SHH360 0x826a7d40
 {
 	TMatrix4 tm(Mtx_GetWorld());
 	if (m_fLength > 0.0f && m_nQuantity > 1 && ii < m_nQuantity)
@@ -1267,7 +1267,7 @@ TMatrix4 ILensFlare::GetInterpolatedMatrix(int ii) // FUNCTION: SHH 0x10732400
 
 
 
-bool ILensFlare::Init() // FUNCTION: SHH 0x107325b0
+bool ILensFlare::Init() // FUNCTION: SHH 0x107325b0 // FUNCTION: SHH360 0x826aa630
 {
 	if (!IEntity::Init())
 		return false;
@@ -1296,7 +1296,7 @@ bool ILensFlare::Init() // FUNCTION: SHH 0x107325b0
 
 
 
-void ILensFlare::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x107325f0
+void ILensFlare::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x107325f0 // STUB: SHH360 0x826a92a0
 {
 
 	if (m_pLensFlare)
@@ -1322,7 +1322,7 @@ void ILensFlare::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x1073
 }
 
 
-bool ILensFlare::Render_Init() // FUNCTION: SHH 0x107326a0
+bool ILensFlare::Render_Init() // FUNCTION: SHH 0x107326a0 // FUNCTION: SHH360 0x826a6810
 {
 	m_boundSphere.m_center = Mtx_GetPosition();
 	m_boundSphere.m_radius = m_pLensFlare->m_aRenderOptions.m_fBoundSphere;
@@ -1354,7 +1354,7 @@ bool ILensFlare::Render_Init() // FUNCTION: SHH 0x107326a0
 
 
 
-void ILensFlare::Prop_Serialize() // FUNCTION: SHH 0x10732720
+void ILensFlare::Prop_Serialize() // FUNCTION: SHH 0x10732720 // FUNCTION: SHH360 0x826a6860
 {
 	IObject::Prop_Serialize(); GetScriptDef()->Prop_AddIGrp_("LensFlare", m_aLensFlare, 0, __FILE__, __LINE__);
 	GetScriptDef()->Prop_AddFlt("Length", m_fLength, 0, 0.0f, 1e38f)->nSlayEdPropType = 1;
@@ -1364,171 +1364,171 @@ void ILensFlare::Prop_Serialize() // FUNCTION: SHH 0x10732720
 	m_washOutColor.a = 1.0f;
 }
 
-// FUNCTION: SHH 0x10733c10
-// FUNCTION: SHH 0x10733c50
-// FUNCTION: SHH 0x10733cc0
-// FUNCTION: SHH 0x107341e0
-// FUNCTION: SHH 0x10734f30
+// FUNCTION: SHH 0x10733c10 // FUNCTION: SHH360 0x826aa158
+// FUNCTION: SHH 0x10733c50 // FUNCTION: SHH360 0x826a98a8
+// FUNCTION: SHH 0x10733cc0 // FUNCTION: SHH360 0x826a9960
+// FUNCTION: SHH 0x107341e0 // FUNCTION: SHH360 0x826aa598
+// FUNCTION: SHH 0x10734f30 // FUNCTION: SHH360 0x826a6e68
 
-// FUNCTION: SHH 0x10734470 ??0?$TArray@UTLens_GlowElement@@@@QAE@XZ
+// FUNCTION: SHH 0x10734470 ??0?$TArray@UTLens_GlowElement@@@@QAE@XZ // FUNCTION: SHH360 0x826a6d68
 template TArray<TLens_GlowElement>::TArray();
-// FUNCTION: SHH 0x107344f0 ??1?$TArray@UTLens_GlowElement@@@@UAE@XZ
+// FUNCTION: SHH 0x107344f0 ??1?$TArray@UTLens_GlowElement@@@@UAE@XZ // FUNCTION: SHH360 0x826a9398
 template TArray<TLens_GlowElement>::~TArray();
-// FUNCTION: SHH 0x10734600 ?Clear@?$TArray@UTLens_GlowElement@@@@QAEXXZ
+// FUNCTION: SHH 0x10734600 ?Clear@?$TArray@UTLens_GlowElement@@@@QAEXXZ // FUNCTION: SHH360 0x826a9410
 template void TArray<TLens_GlowElement>::Clear();
-// FUNCTION: SHH 0x107346a0 ?OnHeapSwitch@?$TArray@UTLens_GlowElement@@@@UAEXXZ
+// FUNCTION: SHH 0x107346a0 ?OnHeapSwitch@?$TArray@UTLens_GlowElement@@@@UAEXXZ // FUNCTION: SHH360 0x826a6dc0
 template void TArray<TLens_GlowElement>::OnHeapSwitch();
-// FUNCTION: SHH 0x107346e0 ?OnHeapReset@?$TArray@UTLens_GlowElement@@@@UAEXXZ
+// FUNCTION: SHH 0x107346e0 ?OnHeapReset@?$TArray@UTLens_GlowElement@@@@UAEXXZ // FUNCTION: SHH360 0x826a9458
 template void TArray<TLens_GlowElement>::OnHeapReset();
-// FUNCTION: SHH 0x107347c0 ?Add@?$TArray@UTLens_GlowElement@@@@QAEHABUTLens_GlowElement@@@Z
+// FUNCTION: SHH 0x107347c0 ?Add@?$TArray@UTLens_GlowElement@@@@QAEHABUTLens_GlowElement@@@Z // FUNCTION: SHH360 0x826ab370
 template int TArray<TLens_GlowElement>::Add(TLens_GlowElement const&);
-// FUNCTION: SHH 0x10734970 ??0?$TArray@UTLens_ReflectElement@@@@QAE@XZ
+// FUNCTION: SHH 0x10734970 ??0?$TArray@UTLens_ReflectElement@@@@QAE@XZ // FUNCTION: SHH360 0x826a6de8
 template TArray<TLens_ReflectElement>::TArray();
-// FUNCTION: SHH 0x107349f0 ??1?$TArray@UTLens_ReflectElement@@@@UAE@XZ
+// FUNCTION: SHH 0x107349f0 ??1?$TArray@UTLens_ReflectElement@@@@UAE@XZ // FUNCTION: SHH360 0x826a94c0
 template TArray<TLens_ReflectElement>::~TArray();
-// FUNCTION: SHH 0x10734b00 ?Clear@?$TArray@UTLens_ReflectElement@@@@QAEXXZ
+// FUNCTION: SHH 0x10734b00 ?Clear@?$TArray@UTLens_ReflectElement@@@@QAEXXZ // FUNCTION: SHH360 0x826a9538
 template void TArray<TLens_ReflectElement>::Clear();
-// FUNCTION: SHH 0x10734ba0 ?OnHeapSwitch@?$TArray@UTLens_ReflectElement@@@@UAEXXZ
+// FUNCTION: SHH 0x10734ba0 ?OnHeapSwitch@?$TArray@UTLens_ReflectElement@@@@UAEXXZ // FUNCTION: SHH360 0x826a6e40
 template void TArray<TLens_ReflectElement>::OnHeapSwitch();
-// FUNCTION: SHH 0x10734be0 ?OnHeapReset@?$TArray@UTLens_ReflectElement@@@@UAEXXZ
+// FUNCTION: SHH 0x10734be0 ?OnHeapReset@?$TArray@UTLens_ReflectElement@@@@UAEXXZ // FUNCTION: SHH360 0x826a9580
 template void TArray<TLens_ReflectElement>::OnHeapReset();
-// FUNCTION: SHH 0x10734cc0 ?Add@?$TArray@UTLens_ReflectElement@@@@QAEHABUTLens_ReflectElement@@@Z
+// FUNCTION: SHH 0x10734cc0 ?Add@?$TArray@UTLens_ReflectElement@@@@QAEHABUTLens_ReflectElement@@@Z // FUNCTION: SHH360 0x826ab4b8
 template int TArray<TLens_ReflectElement>::Add(TLens_ReflectElement const&);
-// FUNCTION: SHH 0x10734ef0 ??_E?$TArray@UTLens_GlowElement@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10735000 ??_G?$TArray@UTLens_ReflectElement@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10735040 ?At@?$TArray@UTLens_GlowElement@@@@QAEAAUTLens_GlowElement@@H@Z
+// FUNCTION: SHH 0x10734ef0 ??_E?$TArray@UTLens_GlowElement@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826a95e8
+// FUNCTION: SHH 0x10735000 ??_G?$TArray@UTLens_ReflectElement@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826a9638
+// FUNCTION: SHH 0x10735040 ?At@?$TArray@UTLens_GlowElement@@@@QAEAAUTLens_GlowElement@@H@Z // FUNCTION: SHH360 0x826a6f68
 template TLens_GlowElement& TArray<TLens_GlowElement>::At(int);
-// FUNCTION: SHH 0x10735130 ?At@?$TArray@UTLens_GlowElement@@@@QBEABUTLens_GlowElement@@H@Z
+// FUNCTION: SHH 0x10735130 ?At@?$TArray@UTLens_GlowElement@@@@QBEABUTLens_GlowElement@@H@Z // FUNCTION: SHH360 0x826a6ff8
 template TLens_GlowElement const& TArray<TLens_GlowElement>::At(int)const ;
-// FUNCTION: SHH 0x10735220 ?Expand@?$TArray@UTLens_GlowElement@@@@AAEXH@Z
+// FUNCTION: SHH 0x10735220 ?Expand@?$TArray@UTLens_GlowElement@@@@AAEXH@Z // STUB: SHH360 0x826aa7a0
 template void TArray<TLens_GlowElement>::Expand(int);
-// FUNCTION: SHH 0x107352c0 ?MoveToNewBuffer@?$TArray@UTLens_GlowElement@@@@AAEXXZ
+// FUNCTION: SHH 0x107352c0 ?MoveToNewBuffer@?$TArray@UTLens_GlowElement@@@@AAEXXZ // FUNCTION: SHH360 0x826a9d28
 template void TArray<TLens_GlowElement>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10735340 ?At@?$TArray@UTLens_ReflectElement@@@@QAEAAUTLens_ReflectElement@@H@Z
+// FUNCTION: SHH 0x10735340 ?At@?$TArray@UTLens_ReflectElement@@@@QAEAAUTLens_ReflectElement@@H@Z // FUNCTION: SHH360 0x826a70b0
 template TLens_ReflectElement& TArray<TLens_ReflectElement>::At(int);
-// FUNCTION: SHH 0x10735430 ?At@?$TArray@UTLens_ReflectElement@@@@QBEABUTLens_ReflectElement@@H@Z
+// FUNCTION: SHH 0x10735430 ?At@?$TArray@UTLens_ReflectElement@@@@QBEABUTLens_ReflectElement@@H@Z // FUNCTION: SHH360 0x826a7140
 template TLens_ReflectElement const& TArray<TLens_ReflectElement>::At(int)const ;
-// FUNCTION: SHH 0x10735520 ?Expand@?$TArray@UTLens_ReflectElement@@@@AAEXH@Z
+// FUNCTION: SHH 0x10735520 ?Expand@?$TArray@UTLens_ReflectElement@@@@AAEXH@Z // STUB: SHH360 0x826aa848
 template void TArray<TLens_ReflectElement>::Expand(int);
-// FUNCTION: SHH 0x107355c0 ?MoveToNewBuffer@?$TArray@UTLens_ReflectElement@@@@AAEXXZ
+// FUNCTION: SHH 0x107355c0 ?MoveToNewBuffer@?$TArray@UTLens_ReflectElement@@@@AAEXXZ // FUNCTION: SHH360 0x826a9dc8
 template void TArray<TLens_ReflectElement>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10735da0 ??1?$TProperty_GroupList@UTLens_GlowElement@@@@UAE@XZ
+// FUNCTION: SHH 0x10735da0 ??1?$TProperty_GroupList@UTLens_GlowElement@@@@UAE@XZ // FUNCTION: SHH360 0x826ab620
 template TProperty_GroupList<TLens_GlowElement>::~TProperty_GroupList();
-// FUNCTION: SHH 0x10735dc0 ??1?$TProperty_GroupList@UTLens_ReflectElement@@@@UAE@XZ
+// FUNCTION: SHH 0x10735dc0 ??1?$TProperty_GroupList@UTLens_ReflectElement@@@@UAE@XZ // FUNCTION: SHH360 0x826ab678
 template TProperty_GroupList<TLens_ReflectElement>::~TProperty_GroupList();
-// FUNCTION: SHH 0x10735de0 ?GetTypeInfo@?$TProperty_GroupList@UTLens_GlowElement@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10735de0 ?GetTypeInfo@?$TProperty_GroupList@UTLens_GlowElement@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826ab990
 template TTypeInfoPrim TProperty_GroupList<TLens_GlowElement>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x10735e10 ?IsTypeOf@?$TProperty_GroupList@UTLens_GlowElement@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x10735e10 ?IsTypeOf@?$TProperty_GroupList@UTLens_GlowElement@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826ab9c8
 template bool TProperty_GroupList<TLens_GlowElement>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x10735e90 ?GetParentTypeInfo@?$TProperty_GroupList@UTLens_GlowElement@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10735e90 ?GetParentTypeInfo@?$TProperty_GroupList@UTLens_GlowElement@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826ab880
 template TTypeInfoPrim TProperty_GroupList<TLens_GlowElement>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x10735ec0 ?GetTypeName@?$TProperty_GroupList@UTLens_GlowElement@@@@UAEPBDXZ
+// FUNCTION: SHH 0x10735ec0 ?GetTypeName@?$TProperty_GroupList@UTLens_GlowElement@@@@UAEPBDXZ // FUNCTION: SHH360 0x826ab710
 template char const* TProperty_GroupList<TLens_GlowElement>::GetTypeName();
-// FUNCTION: SHH 0x10735ee0 ?NewProperty@?$TProperty_GroupList@UTLens_GlowElement@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x10735ee0 ?NewProperty@?$TProperty_GroupList@UTLens_GlowElement@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x826abd00
 template TProperty* TProperty_GroupList<TLens_GlowElement>::NewProperty()const ;
-// FUNCTION: SHH 0x10735fc0 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTLens_GlowElement@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x10735fc0 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTLens_GlowElement@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x826ab720
 template void* TProperty_GroupList<TLens_GlowElement>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x10735ff0 ?GetValue@?$TProperty_GroupList@UTLens_GlowElement@@@@UBEPAUTLens_GlowElement@@QAXF@Z
+// FUNCTION: SHH 0x10735ff0 ?GetValue@?$TProperty_GroupList@UTLens_GlowElement@@@@UBEPAUTLens_GlowElement@@QAXF@Z // FUNCTION: SHH360 0x826ab730
 template TLens_GlowElement* TProperty_GroupList<TLens_GlowElement>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x10736090 ?SetValue@?$TProperty_GroupList@UTLens_GlowElement@@@@UAEXPAXABQAUTLens_GlowElement@@F@Z
+// FUNCTION: SHH 0x10736090 ?SetValue@?$TProperty_GroupList@UTLens_GlowElement@@@@UAEXPAXABQAUTLens_GlowElement@@F@Z // FUNCTION: SHH360 0x826ab8b8
 template void TProperty_GroupList<TLens_GlowElement>::SetValue(void*, TLens_GlowElement* const&, short);
-// FUNCTION: SHH 0x10736100 ?SerializeList@?$TProperty_GroupList@UTLens_GlowElement@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x10736100 ?SerializeList@?$TProperty_GroupList@UTLens_GlowElement@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x826abd70
 template void TProperty_GroupList<TLens_GlowElement>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x107361e0 ?SerializeItem@?$TProperty_GroupList@UTLens_GlowElement@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x107361e0 ?SerializeItem@?$TProperty_GroupList@UTLens_GlowElement@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x826ab7c8
 template void TProperty_GroupList<TLens_GlowElement>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10736240 ?ConstrainItem@?$TProperty_GroupList@UTLens_GlowElement@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x10736240 ?ConstrainItem@?$TProperty_GroupList@UTLens_GlowElement@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x826ab838
 template void TProperty_GroupList<TLens_GlowElement>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x10736280 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x10736280 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x826ad178
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<TLens_GlowElement>, TLens_GlowElement, TProperty_GroupInterface, TLens_GlowElement*>::NewProperty()const ;
-// FUNCTION: SHH 0x10736330 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x10736330 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z // FUNCTION: SHH360 0x826abe90
 template int TPropertyTemplateBase<TProperty_GroupList<TLens_GlowElement>, TLens_GlowElement, TProperty_GroupInterface, TLens_GlowElement*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x107363a0 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x107363a0 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z // FUNCTION: SHH360 0x826aada0
 template void TPropertyTemplateBase<TProperty_GroupList<TLens_GlowElement>, TLens_GlowElement, TProperty_GroupInterface, TLens_GlowElement*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x107363e0 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z
+// FUNCTION: SHH 0x107363e0 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z // FUNCTION: SHH360 0x826aa9e0
 template int TPropertyTemplateBase<TProperty_GroupList<TLens_GlowElement>, TLens_GlowElement, TProperty_GroupInterface, TLens_GlowElement*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x10736420 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x10736420 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x826aaa10
 template void TPropertyTemplateBase<TProperty_GroupList<TLens_GlowElement>, TLens_GlowElement, TProperty_GroupInterface, TLens_GlowElement*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x10736480 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10736480 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x826aaa70
 template void TPropertyTemplateBase<TProperty_GroupList<TLens_GlowElement>, TLens_GlowElement, TProperty_GroupInterface, TLens_GlowElement*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10736500 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x10736500 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x826aaaa8
 template void TPropertyTemplateBase<TProperty_GroupList<TLens_GlowElement>, TLens_GlowElement, TProperty_GroupInterface, TLens_GlowElement*>::Constrain(void*, short);
-// FUNCTION: SHH 0x107365b0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTLens_GlowElement@@@@QAX@Z
+// FUNCTION: SHH 0x107365b0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTLens_GlowElement@@@@QAX@Z // STUB: SHH360 0x826aab48
 template TArray<TLens_GlowElement>& TPropertyTemplateBase<TProperty_GroupList<TLens_GlowElement>, TLens_GlowElement, TProperty_GroupInterface, TLens_GlowElement*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x10736610 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTLens_GlowElement@@QAXF@Z
+// FUNCTION: SHH 0x10736610 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTLens_GlowElement@@QAXF@Z // STUB: SHH360 0x826aabc8
 template TLens_GlowElement& TPropertyTemplateBase<TProperty_GroupList<TLens_GlowElement>, TLens_GlowElement, TProperty_GroupInterface, TLens_GlowElement*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x107366d0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x107366d0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x826aacf0
 template bool TPropertyTemplateBase<TProperty_GroupList<TLens_GlowElement>, TLens_GlowElement, TProperty_GroupInterface, TLens_GlowElement*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x10736750 ?GetTypeInfo@?$TProperty_GroupList@UTLens_ReflectElement@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10736750 ?GetTypeInfo@?$TProperty_GroupList@UTLens_ReflectElement@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826ac208
 template TTypeInfoPrim TProperty_GroupList<TLens_ReflectElement>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x10736780 ?IsTypeOf@?$TProperty_GroupList@UTLens_ReflectElement@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x10736780 ?IsTypeOf@?$TProperty_GroupList@UTLens_ReflectElement@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826ac240
 template bool TProperty_GroupList<TLens_ReflectElement>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x10736800 ?GetParentTypeInfo@?$TProperty_GroupList@UTLens_ReflectElement@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10736800 ?GetParentTypeInfo@?$TProperty_GroupList@UTLens_ReflectElement@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826ac0e8
 template TTypeInfoPrim TProperty_GroupList<TLens_ReflectElement>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x10736830 ?GetTypeName@?$TProperty_GroupList@UTLens_ReflectElement@@@@UAEPBDXZ
+// FUNCTION: SHH 0x10736830 ?GetTypeName@?$TProperty_GroupList@UTLens_ReflectElement@@@@UAEPBDXZ // FUNCTION: SHH360 0x826abf78
 template char const* TProperty_GroupList<TLens_ReflectElement>::GetTypeName();
-// FUNCTION: SHH 0x10736850 ?NewProperty@?$TProperty_GroupList@UTLens_ReflectElement@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x10736850 ?NewProperty@?$TProperty_GroupList@UTLens_ReflectElement@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x826ac5b8
 template TProperty* TProperty_GroupList<TLens_ReflectElement>::NewProperty()const ;
-// FUNCTION: SHH 0x10736930 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTLens_ReflectElement@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x10736930 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTLens_ReflectElement@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x826abf88
 template void* TProperty_GroupList<TLens_ReflectElement>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x10736960 ?GetValue@?$TProperty_GroupList@UTLens_ReflectElement@@@@UBEPAUTLens_ReflectElement@@QAXF@Z
+// FUNCTION: SHH 0x10736960 ?GetValue@?$TProperty_GroupList@UTLens_ReflectElement@@@@UBEPAUTLens_ReflectElement@@QAXF@Z // FUNCTION: SHH360 0x826abf98
 template TLens_ReflectElement* TProperty_GroupList<TLens_ReflectElement>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x10736a00 ?SetValue@?$TProperty_GroupList@UTLens_ReflectElement@@@@UAEXPAXABQAUTLens_ReflectElement@@F@Z
+// FUNCTION: SHH 0x10736a00 ?SetValue@?$TProperty_GroupList@UTLens_ReflectElement@@@@UAEXPAXABQAUTLens_ReflectElement@@F@Z // FUNCTION: SHH360 0x826ac120
 template void TProperty_GroupList<TLens_ReflectElement>::SetValue(void*, TLens_ReflectElement* const&, short);
-// FUNCTION: SHH 0x10736aa0 ?SerializeList@?$TProperty_GroupList@UTLens_ReflectElement@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x10736aa0 ?SerializeList@?$TProperty_GroupList@UTLens_ReflectElement@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x826ac628
 template void TProperty_GroupList<TLens_ReflectElement>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x10736ba0 ?SerializeItem@?$TProperty_GroupList@UTLens_ReflectElement@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10736ba0 ?SerializeItem@?$TProperty_GroupList@UTLens_ReflectElement@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x826ac030
 template void TProperty_GroupList<TLens_ReflectElement>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10736c00 ?ConstrainItem@?$TProperty_GroupList@UTLens_ReflectElement@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x10736c00 ?ConstrainItem@?$TProperty_GroupList@UTLens_ReflectElement@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x826ac0a0
 template void TProperty_GroupList<TLens_ReflectElement>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x10736c40 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x10736c40 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x826ad1f0
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<TLens_ReflectElement>, TLens_ReflectElement, TProperty_GroupInterface, TLens_ReflectElement*>::NewProperty()const ;
-// FUNCTION: SHH 0x10736cf0 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x10736cf0 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z // FUNCTION: SHH360 0x826ac758
 template int TPropertyTemplateBase<TProperty_GroupList<TLens_ReflectElement>, TLens_ReflectElement, TProperty_GroupInterface, TLens_ReflectElement*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x10736d80 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x10736d80 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z // FUNCTION: SHH360 0x826ab208
 template void TPropertyTemplateBase<TProperty_GroupList<TLens_ReflectElement>, TLens_ReflectElement, TProperty_GroupInterface, TLens_ReflectElement*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x10736dc0 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z
+// FUNCTION: SHH 0x10736dc0 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z // FUNCTION: SHH360 0x826aae48
 template int TPropertyTemplateBase<TProperty_GroupList<TLens_ReflectElement>, TLens_ReflectElement, TProperty_GroupInterface, TLens_ReflectElement*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x10736e00 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x10736e00 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x826aae78
 template void TPropertyTemplateBase<TProperty_GroupList<TLens_ReflectElement>, TLens_ReflectElement, TProperty_GroupInterface, TLens_ReflectElement*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x10736e60 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10736e60 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x826aaed8
 template void TPropertyTemplateBase<TProperty_GroupList<TLens_ReflectElement>, TLens_ReflectElement, TProperty_GroupInterface, TLens_ReflectElement*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10736ee0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x10736ee0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x826aaf10
 template void TPropertyTemplateBase<TProperty_GroupList<TLens_ReflectElement>, TLens_ReflectElement, TProperty_GroupInterface, TLens_ReflectElement*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10736f90 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTLens_ReflectElement@@@@QAX@Z
+// FUNCTION: SHH 0x10736f90 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTLens_ReflectElement@@@@QAX@Z // STUB: SHH360 0x826aafb0
 template TArray<TLens_ReflectElement>& TPropertyTemplateBase<TProperty_GroupList<TLens_ReflectElement>, TLens_ReflectElement, TProperty_GroupInterface, TLens_ReflectElement*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x10736ff0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTLens_ReflectElement@@QAXF@Z
+// FUNCTION: SHH 0x10736ff0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTLens_ReflectElement@@QAXF@Z // STUB: SHH360 0x826ab030
 template TLens_ReflectElement& TPropertyTemplateBase<TProperty_GroupList<TLens_ReflectElement>, TLens_ReflectElement, TProperty_GroupInterface, TLens_ReflectElement*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x107370b0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x107370b0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x826ab158
 template bool TPropertyTemplateBase<TProperty_GroupList<TLens_ReflectElement>, TLens_ReflectElement, TProperty_GroupInterface, TLens_ReflectElement*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x10737130 ??_E?$TProperty_GroupList@UTLens_GlowElement@@@@UAEPAXI@Z// FUNCTION: SHH 0x107372c0 ?SetLength@?$TArray@UTLens_GlowElement@@@@QAEXHABUTLens_GlowElement@@@Z
+// FUNCTION: SHH 0x10737130 ??_E?$TProperty_GroupList@UTLens_GlowElement@@@@UAEPAXI@Z// FUNCTION: SHH 0x107372c0 ?SetLength@?$TArray@UTLens_GlowElement@@@@QAEXHABUTLens_GlowElement@@@Z // FUNCTION: SHH360 0x826ac808 // FUNCTION: SHH360 0x826aba58
 template void TArray<TLens_GlowElement>::SetLength(int, TLens_GlowElement const&);
-// FUNCTION: SHH 0x10737400 ?Remove@?$TArray@UTLens_GlowElement@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10737400 ?Remove@?$TArray@UTLens_GlowElement@@@@QAE_NH@Z // FUNCTION: SHH360 0x826a9688
 template bool TArray<TLens_GlowElement>::Remove(int);
-// FUNCTION: SHH 0x10737470 ?SetAllocLength@?$TArray@UTLens_GlowElement@@@@QAEXH@Z
+// FUNCTION: SHH 0x10737470 ?SetAllocLength@?$TArray@UTLens_GlowElement@@@@QAEXH@Z // FUNCTION: SHH360 0x826a9e68
 template void TArray<TLens_GlowElement>::SetAllocLength(int);
-// FUNCTION: SHH 0x107375d0 ?Allocate@?$TArray@UTLens_GlowElement@@@@CAPAUTLens_GlowElement@@H@Z
+// FUNCTION: SHH 0x107375d0 ?Allocate@?$TArray@UTLens_GlowElement@@@@CAPAUTLens_GlowElement@@H@Z // FUNCTION: SHH360 0x826a7300
 template TLens_GlowElement* TArray<TLens_GlowElement>::Allocate(int);
-// FUNCTION: SHH 0x107376e0 ?SetLength@?$TArray@UTLens_ReflectElement@@@@QAEXHABUTLens_ReflectElement@@@Z
+// FUNCTION: SHH 0x107376e0 ?SetLength@?$TArray@UTLens_ReflectElement@@@@QAEXHABUTLens_ReflectElement@@@Z // FUNCTION: SHH360 0x826ac2d0
 template void TArray<TLens_ReflectElement>::SetLength(int, TLens_ReflectElement const&);
-// FUNCTION: SHH 0x10737840 ?Remove@?$TArray@UTLens_ReflectElement@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10737840 ?Remove@?$TArray@UTLens_ReflectElement@@@@QAE_NH@Z // FUNCTION: SHH360 0x826a9720
 template bool TArray<TLens_ReflectElement>::Remove(int);
-// FUNCTION: SHH 0x107378b0 ?SetAllocLength@?$TArray@UTLens_ReflectElement@@@@QAEXH@Z
+// FUNCTION: SHH 0x107378b0 ?SetAllocLength@?$TArray@UTLens_ReflectElement@@@@QAEXH@Z // FUNCTION: SHH360 0x826a9f88
 template void TArray<TLens_ReflectElement>::SetAllocLength(int);
-// FUNCTION: SHH 0x10737a10 ?Allocate@?$TArray@UTLens_ReflectElement@@@@CAPAUTLens_ReflectElement@@H@Z
+// FUNCTION: SHH 0x10737a10 ?Allocate@?$TArray@UTLens_ReflectElement@@@@CAPAUTLens_ReflectElement@@H@Z // FUNCTION: SHH360 0x826a73c0
 template TLens_ReflectElement* TArray<TLens_ReflectElement>::Allocate(int);
-// FUNCTION: SHH 0x10737b40 ??$rtti_cast@U?$TProperty_GroupList@UTLens_GlowElement@@@@@@YAPAU?$TProperty_GroupList@UTLens_GlowElement@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10737b40 ??$rtti_cast@U?$TProperty_GroupList@UTLens_GlowElement@@@@@@YAPAU?$TProperty_GroupList@UTLens_GlowElement@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826aac80
 template TProperty_GroupList<TLens_GlowElement>* rtti_cast<TProperty_GroupList<TLens_GlowElement> >(TRTTI*);
-// FUNCTION: SHH 0x10737bb0 ??$rtti_cast@U?$TProperty_GroupList@UTLens_ReflectElement@@@@@@YAPAU?$TProperty_GroupList@UTLens_ReflectElement@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10737bb0 ??$rtti_cast@U?$TProperty_GroupList@UTLens_ReflectElement@@@@@@YAPAU?$TProperty_GroupList@UTLens_ReflectElement@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826ab0e8
 template TProperty_GroupList<TLens_ReflectElement>* rtti_cast<TProperty_GroupList<TLens_ReflectElement> >(TRTTI*);
-// FUNCTION: SHH 0x10737c20 ?Erase@?$TArray@UTLens_GlowElement@@@@QAEXPAUTLens_GlowElement@@0@Z
+// FUNCTION: SHH 0x10737c20 ?Erase@?$TArray@UTLens_GlowElement@@@@QAEXPAUTLens_GlowElement@@0@Z // FUNCTION: SHH360 0x826a7f80
 template void TArray<TLens_GlowElement>::Erase(TLens_GlowElement*, TLens_GlowElement*);
-// FUNCTION: SHH 0x10737de0 ?Erase@?$TArray@UTLens_ReflectElement@@@@QAEXPAUTLens_ReflectElement@@0@Z
+// FUNCTION: SHH 0x10737de0 ?Erase@?$TArray@UTLens_ReflectElement@@@@QAEXPAUTLens_ReflectElement@@0@Z // FUNCTION: SHH360 0x826a80f8
 template void TArray<TLens_ReflectElement>::Erase(TLens_ReflectElement*, TLens_ReflectElement*);
-// FUNCTION: SHH 0x10737fd0 ?CreateInstance@?$TScriptDefTemplate@UILensFlare@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10737fd0 ?CreateInstance@?$TScriptDefTemplate@UILensFlare@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826a6c40
 template IInstance* TScriptDefTemplate<ILensFlare>::CreateInstance();
-// FUNCTION: SHH 0x10738150 ?GetTypeInfo@?$TScriptDefTemplate@UILensFlare@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10738150 ?GetTypeInfo@?$TScriptDefTemplate@UILensFlare@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826a7f18
 template TTypeInfoPrim TScriptDefTemplate<ILensFlare>::GetTypeInfo();
-// FUNCTION: SHH 0x10738180 ?CreateDefaultInstance@?$TScriptDefTemplate@UILensFlare@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10738180 ?CreateDefaultInstance@?$TScriptDefTemplate@UILensFlare@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826aa6a8
 template IInstance* TScriptDefTemplate<ILensFlare>::CreateDefaultInstance();
 
 // Remaining functions owned by this object.
@@ -1538,22 +1538,22 @@ template IInstance* TScriptDefTemplate<ILensFlare>::CreateDefaultInstance();
 
 
 
-// FUNCTION: SHH 0x10733d30 ??4TLensFlare_RenderOpts@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x10733e70 ?SetElementCount@TRndImmStream@@QAEXG@Z
-// FUNCTION: SHH 0x10733f50 ??0TParticleRenderAttributes@@QAE@XZ
-// FUNCTION: SHH 0x10734220 ?GetIndex@?$TParticlePool@UTFXParticleBasic@@@@QAEHPAUTFXParticleBasic@@@Z
-// FUNCTION: SHH 0x107342b0 ?Allocate@?$TParticlePool@UTFXParticleBasic@@@@QAEPAUTFXParticleBasic@@XZ
-// FUNCTION: SHH 0x10734390 ?FreeChain@?$TParticlePool@UTFXParticleBasic@@@@QAEXPAUTFXParticleBasic@@@Z
-// FUNCTION: SHH 0x10735640 ??$Prop_AddGrpList__@UTLens_GlowElement@@UTPropertySystem@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTLens_GlowElement@@@@FG0H@Z
+// FUNCTION: SHH 0x10733d30 ??4TLensFlare_RenderOpts@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x826a7568
+// FUNCTION: SHH 0x10733e70 ?SetElementCount@TRndImmStream@@QAEXG@Z // STUB: SHH360 0x826a54b8
+// FUNCTION: SHH 0x10733f50 ??0TParticleRenderAttributes@@QAE@XZ // FUNCTION: SHH360 0x826a74d0
+// FUNCTION: SHH 0x10734220 ?GetIndex@?$TParticlePool@UTFXParticleBasic@@@@QAEHPAUTFXParticleBasic@@@Z // FUNCTION: SHH360 0x826a69e8
+// FUNCTION: SHH 0x107342b0 ?Allocate@?$TParticlePool@UTFXParticleBasic@@@@QAEPAUTFXParticleBasic@@XZ // FUNCTION: SHH360 0x826a6a78
+// FUNCTION: SHH 0x10734390 ?FreeChain@?$TParticlePool@UTFXParticleBasic@@@@QAEXPAUTFXParticleBasic@@@Z // FUNCTION: SHH360 0x826a6b30
+// FUNCTION: SHH 0x10735640 ??$Prop_AddGrpList__@UTLens_GlowElement@@UTPropertySystem@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTLens_GlowElement@@@@FG0H@Z // STUB: SHH360 0x826accd8
 template TProperty* TPropertySystem::Prop_AddGrpList__<TLens_GlowElement, TPropertySystem>(const char*, TArray<TLens_GlowElement>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x10735a60 ??$Prop_AddGrpList__@UTLens_ReflectElement@@UTPropertySystem@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTLens_ReflectElement@@@@FG0H@Z
+// FUNCTION: SHH 0x10735a60 ??$Prop_AddGrpList__@UTLens_ReflectElement@@UTPropertySystem@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTLens_ReflectElement@@@@FG0H@Z // STUB: SHH360 0x826acf20
 template TProperty* TPropertySystem::Prop_AddGrpList__<TLens_ReflectElement, TPropertySystem>(const char*, TArray<TLens_ReflectElement>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x10737170 ??4TLens_GlowElement@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x10737200 ??_G?$TProperty_GroupList@UTLens_ReflectElement@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10737240 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10737280 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10737620 ??$UninitializedCopy@PAUTLens_GlowElement@@PAU1@@opt@@YAXPAUTLens_GlowElement@@00@Z
-// FUNCTION: SHH 0x10737a60 ??$UninitializedCopy@PAUTLens_ReflectElement@@PAU1@@opt@@YAXPAUTLens_ReflectElement@@00@Z
-// FUNCTION: SHH 0x10737d20 ??$Move@PAUTLens_GlowElement@@PAU1@@opt@@YAXPAUTLens_GlowElement@@00@Z
-// FUNCTION: SHH 0x10737ef0 ??$Move@PAUTLens_ReflectElement@@PAU1@@opt@@YAXPAUTLens_ReflectElement@@00@Z
-// FUNCTION: SHH 0x10738320 ??_G?$TScriptDefTemplate@UILensFlare@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10737170 ??4TLens_GlowElement@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x826a71d0
+// FUNCTION: SHH 0x10737200 ??_G?$TProperty_GroupList@UTLens_ReflectElement@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826ac888
+// FUNCTION: SHH 0x10737240 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_GlowElement@@@@UTLens_GlowElement@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x826ab270
+// FUNCTION: SHH 0x10737280 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLens_ReflectElement@@@@UTLens_ReflectElement@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x826ab2f0
+// FUNCTION: SHH 0x10737620 ??$UninitializedCopy@PAUTLens_GlowElement@@PAU1@@opt@@YAXPAUTLens_GlowElement@@00@Z // FUNCTION: SHH360 0x826a96f0
+// FUNCTION: SHH 0x10737a60 ??$UninitializedCopy@PAUTLens_ReflectElement@@PAU1@@opt@@YAXPAUTLens_ReflectElement@@00@Z // FUNCTION: SHH360 0x826a9788
+// FUNCTION: SHH 0x10737d20 ??$Move@PAUTLens_GlowElement@@PAU1@@opt@@YAXPAUTLens_GlowElement@@00@Z // FUNCTION: SHH360 0x826a97b8
+// FUNCTION: SHH 0x10737ef0 ??$Move@PAUTLens_ReflectElement@@PAU1@@opt@@YAXPAUTLens_ReflectElement@@00@Z // FUNCTION: SHH360 0x826a97e8
+// FUNCTION: SHH 0x10738320 ??_G?$TScriptDefTemplate@UILensFlare@@@@UAEPAXI@Z // STUB: SHH360 0x826a6d18

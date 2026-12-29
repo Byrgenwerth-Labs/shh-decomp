@@ -27,7 +27,7 @@
 
 
 
-unsigned short* TString::UnicodeString(unsigned short* result, int maxResultSize) const // FUNCTION: SHH 0x1009a5d0
+unsigned short* TString::UnicodeString(unsigned short* result, int maxResultSize) const // FUNCTION: SHH 0x1009a5d0 // FUNCTION: SHH360 0x82bff650
 {
 	ASSERT(maxResultSize>=1);
 	const unsigned char* pSrc = (const unsigned char*)pData;
@@ -84,13 +84,13 @@ unsigned short* TString::UnicodeString(unsigned short* result, int maxResultSize
 
 
 
-int VSPrintf(char* buffer, const char* format, void* argList) // FUNCTION: SHH 0x1009a650
+int VSPrintf(char* buffer, const char* format, void* argList) // FUNCTION: SHH 0x1009a650 // FUNCTION: SHH360 0x82bff6d8
 {
 	return vsprintf(buffer, format, (va_list)argList);
 }
 
 
-char* FToA(float f, char* result, int precision) // FUNCTION: SHH 0x1009a660
+char* FToA(float f, char* result, int precision) // FUNCTION: SHH 0x1009a660 // FUNCTION: SHH360 0x82bff6e0
 {
 	char* pStart = result;
 	int i;
@@ -131,7 +131,7 @@ char* FToA(float f, char* result, int precision) // FUNCTION: SHH 0x1009a660
 	return pStart;
 }
 #define ATOF_BUFFER_SIZE 64
-float AToF(const char* data) // FUNCTION: SHH 0x1009b2a0
+float AToF(const char* data) // FUNCTION: SHH 0x1009b2a0 // FUNCTION: SHH360 0x82c003f8
 {
 	char* buffer;
 	float result;
@@ -252,7 +252,7 @@ float AToF(const char* data) // FUNCTION: SHH 0x1009b2a0
 
 
 
-int AToI(const char* data) // FUNCTION: SHH 0x1009a7c0
+int AToI(const char* data) // FUNCTION: SHH 0x1009a7c0 // STUB: SHH360 0x82bff810
 {
 	int sign;
 	int value;
@@ -294,7 +294,7 @@ int AToI(const char* data) // FUNCTION: SHH 0x1009a7c0
 
 
 
-TString::TString() // FUNCTION: SHH 0x1009b590
+TString::TString() // FUNCTION: SHH 0x1009b590 // FUNCTION: SHH360 0x82c00748
 {
 	Register("");
 }
@@ -306,7 +306,7 @@ TString::TString() // FUNCTION: SHH 0x1009b590
 
 
 
-TString::TString(TString::static_initialization_helper) // FUNCTION: SHH 0x1009a830
+TString::TString(TString::static_initialization_helper) // FUNCTION: SHH 0x1009a830 // FUNCTION: SHH360 0x82bff898
 {
 	pData = StringsManager::EmptyStrHashNode().Value();
 }
@@ -341,7 +341,7 @@ TString::TString(TString::static_initialization_helper) // FUNCTION: SHH 0x1009a
 
 
 
-TString::TString(const char* cs) // FUNCTION: SHH 0x1009b5b0
+TString::TString(const char* cs) // FUNCTION: SHH 0x1009b5b0 // FUNCTION: SHH360 0x82c00780
 {
 	Register(cs);
 }
@@ -350,7 +350,7 @@ TString::TString(const char* cs) // FUNCTION: SHH 0x1009b5b0
 
 
 
-TString::TString(const unsigned short* cs) // FUNCTION: SHH 0x1009dc70
+TString::TString(const unsigned short* cs) // FUNCTION: SHH 0x1009dc70 // FUNCTION: SHH360 0x82c03108
 {
 	Register("");
 	while (*cs)
@@ -368,7 +368,7 @@ TString::TString(const unsigned short* cs) // FUNCTION: SHH 0x1009dc70
 	}
 }
 
-TString& TString::SetSimple(const char* cs) // FUNCTION: SHH 0x1009b5d0
+TString& TString::SetSimple(const char* cs) // FUNCTION: SHH 0x1009b5d0 // FUNCTION: SHH360 0x82c007b0
 {
 	Unregister();
 	Register(cs);
@@ -379,7 +379,7 @@ TString& TString::SetSimple(const char* cs) // FUNCTION: SHH 0x1009b5d0
 
 
 
-TString::TString(int len, const unsigned short* cs) // FUNCTION: SHH 0x1009b5f0
+TString::TString(int len, const unsigned short* cs) // FUNCTION: SHH 0x1009b5f0 // FUNCTION: SHH360 0x82c007f8
 {
 	if (len < STRING_TEMP_SIZE)
 	{
@@ -416,7 +416,7 @@ TString::TString(int len, const unsigned short* cs) // FUNCTION: SHH 0x1009b5f0
 
 
 
-TString::TString(int len, const char* cs) // FUNCTION: SHH 0x1009b700
+TString::TString(int len, const char* cs) // FUNCTION: SHH 0x1009b700 // FUNCTION: SHH360 0x82c009d8
 {
 	if (len < STRING_TEMP_SIZE)
 	{
@@ -440,12 +440,12 @@ TString::TString(int len, const char* cs) // FUNCTION: SHH 0x1009b700
 
 
 
-TString::TString(const TString& ws) // FUNCTION: SHH 0x1009b7c0
+TString::TString(const TString& ws) // FUNCTION: SHH 0x1009b7c0 // FUNCTION: SHH360 0x82c00a98
 {
 	pData = ws.pData; AddRef();
 }
 
-TString::~TString() // FUNCTION: SHH 0x1009b7e0
+TString::~TString() // FUNCTION: SHH 0x1009b7e0 // FUNCTION: SHH360 0x82c00ad0
 {
 	Unregister();
 }
@@ -463,7 +463,7 @@ TString::~TString() // FUNCTION: SHH 0x1009b7e0
 
 
 
-TString::TString(char* fmt, ...) // FUNCTION: SHH 0x1009b7f0
+TString::TString(char* fmt, ...) // FUNCTION: SHH 0x1009b7f0 // FUNCTION: SHH360 0x82c00ad8
 {
 	if (fmt == 0 || *fmt == 0)
 	{
@@ -504,7 +504,7 @@ TString::TString(char* fmt, ...) // FUNCTION: SHH 0x1009b7f0
 }
 
 
-TString& TString::Set(const char* fmt, ...) // FUNCTION: SHH 0x1009b980
+TString& TString::Set(const char* fmt, ...) // FUNCTION: SHH 0x1009b980 // FUNCTION: SHH360 0x82c00c58
 {
 	Unregister();
 
@@ -610,7 +610,7 @@ TString& TString::Set(const char* fmt, ...) // FUNCTION: SHH 0x1009b980
 
 
 
-void TString::GetDelimited(TArray<TString>& dList, char delimiter, bool keepEmptyStrings) const // FUNCTION: SHH 0x1009e130
+void TString::GetDelimited(TArray<TString>& dList, char delimiter, bool keepEmptyStrings) const // FUNCTION: SHH 0x1009e130 // FUNCTION: SHH360 0x82c034b0
 {
 	char* pTemp = new char[Length() + 1];
 	const char* pSrc = GetBufPtr();
@@ -656,7 +656,7 @@ void TString::GetDelimited(TArray<TString>& dList, char delimiter, bool keepEmpt
 	delete[] pTemp;
 }
 
-void TString::GetMultiDelimited(TArray<TString>& dList, int nDelimiters, char* delimiters, bool keepEmptyStrings) const // FUNCTION: SHH 0x1009e2c0
+void TString::GetMultiDelimited(TArray<TString>& dList, int nDelimiters, char* delimiters, bool keepEmptyStrings) const // FUNCTION: SHH 0x1009e2c0 // STUB: SHH360 0x82c03660
 {
 	char* pTemp = new char[Length() + 1];
 	const char* pSrc = GetBufPtr();
@@ -711,7 +711,7 @@ void TString::GetMultiDelimited(TArray<TString>& dList, int nDelimiters, char* d
 	delete[] pTemp;
 }
 
-void TString::RemoveCharacter(char ch) // FUNCTION: SHH 0x1009bae0
+void TString::RemoveCharacter(char ch) // FUNCTION: SHH 0x1009bae0 // STUB: SHH360 0x82c00db0
 {
 	if (ch == 0)
 		return;
@@ -753,7 +753,7 @@ void TString::RemoveCharacter(char ch) // FUNCTION: SHH 0x1009bae0
 	}
 }
 
-void TString::ReplaceCharacter(char from, char to) // FUNCTION: SHH 0x1009bc10
+void TString::ReplaceCharacter(char from, char to) // FUNCTION: SHH 0x1009bc10 // FUNCTION: SHH360 0x82c00f18
 {
 	if (!Contains(from))
 		return;
@@ -802,7 +802,7 @@ void TString::ReplaceCharacter(char from, char to) // FUNCTION: SHH 0x1009bc10
 	}
 }
 
-void TString::ReplaceSingleCharacter(int idx, char newChar) // FUNCTION: SHH 0x1009bd70
+void TString::ReplaceSingleCharacter(int idx, char newChar) // FUNCTION: SHH 0x1009bd70 // FUNCTION: SHH360 0x82c01088
 {
 	if (idx < 0 || idx >= Length())
 		return;
@@ -825,7 +825,7 @@ void TString::ReplaceSingleCharacter(int idx, char newChar) // FUNCTION: SHH 0x1
 }
 
 
-int TString::GenerateHashIndex() // FUNCTION: SHH 0x1009a850
+int TString::GenerateHashIndex() // FUNCTION: SHH 0x1009a850 // FUNCTION: SHH360 0x82bff8d8
 {
 	int index;
 	const char* p;
@@ -839,8 +839,8 @@ int TString::GenerateHashIndex() // FUNCTION: SHH 0x1009a850
 }
 
 
-unsigned int TString::GetBetterHash() const { return GetBetterHash(pData); } // FUNCTION: SHH 0x1009be60
-unsigned int TString::GetBetterHash(const char* str) // FUNCTION: SHH 0x1009a880
+unsigned int TString::GetBetterHash() const { return GetBetterHash(pData); } // FUNCTION: SHH 0x1009be60 // FUNCTION: SHH360 0x82c01158
+unsigned int TString::GetBetterHash(const char* str) // FUNCTION: SHH 0x1009a880 // FUNCTION: SHH360 0x82bff910
 {
 	int c;
 
@@ -849,7 +849,7 @@ unsigned int TString::GetBetterHash(const char* str) // FUNCTION: SHH 0x1009a880
 
 	return hash;
 }
-TString& TString::SetLength(int _len) // FUNCTION: SHH 0x1009be90
+TString& TString::SetLength(int _len) // FUNCTION: SHH 0x1009be90 // FUNCTION: SHH360 0x82c01198
 {
 	if (Length() != _len)
 	{
@@ -876,7 +876,7 @@ TString& TString::SetLength(int _len) // FUNCTION: SHH 0x1009be90
 	}
 	return *this;
 }
-TString& TString::Append(const TString& string) // FUNCTION: SHH 0x1009c010
+TString& TString::Append(const TString& string) // FUNCTION: SHH 0x1009c010 // FUNCTION: SHH360 0x82c012c0
 {
 	if (string.Length() + Length() < STRING_TEMP_SIZE)
 	{
@@ -897,7 +897,7 @@ TString& TString::Append(const TString& string) // FUNCTION: SHH 0x1009c010
 	return *this;
 }
 
-TString& TString::Append(char ch) // FUNCTION: SHH 0x1009c100
+TString& TString::Append(char ch) // FUNCTION: SHH 0x1009c100 // FUNCTION: SHH360 0x82c013a0
 {
 	if (Length() < STRING_TEMP_SIZE - 2)
 	{
@@ -920,7 +920,7 @@ TString& TString::Append(char ch) // FUNCTION: SHH 0x1009c100
 	return *this;
 }
 
-TString& TString::SetToChar(char ch, int count) // FUNCTION: SHH 0x1009c1f0
+TString& TString::SetToChar(char ch, int count) // FUNCTION: SHH 0x1009c1f0 // FUNCTION: SHH360 0x82c01498
 {
 	if (count < STRING_TEMP_SIZE)
 	{
@@ -941,107 +941,107 @@ TString& TString::SetToChar(char ch, int count) // FUNCTION: SHH 0x1009c1f0
 
 	return *this;
 }
-void TString::Empty() // FUNCTION: SHH 0x1009c2c0
+void TString::Empty() // FUNCTION: SHH 0x1009c2c0 // FUNCTION: SHH360 0x82c01568
 {
 	*this = "";
 }
 
-inline int ClampValue(int value, int min, int max) // FUNCTION: SHH 0x1009a8b0
+inline int ClampValue(int value, int min, int max) // FUNCTION: SHH 0x1009a8b0 // FUNCTION: SHH360 0x82bff950
 {
 	if (value < min) return min;
 	if (value > max) return max;
 	return value;
 }
 
-TString TString::Left(int count) const // FUNCTION: SHH 0x1009c2e0
+TString TString::Left(int count) const // FUNCTION: SHH 0x1009c2e0 // FUNCTION: SHH360 0x82c015a8
 {
 	count = ClampValue(count, 0, Length());
 	return count ? TString(count, pData) : TString("");
 }
 
-TString TString::Mid(int index, int count) const // FUNCTION: SHH 0x1009c3e0
+TString TString::Mid(int index, int count) const // FUNCTION: SHH 0x1009c3e0 // FUNCTION: SHH360 0x82c01678
 {
 	index = ClampValue(index, 0, Length());
 	count = ClampValue(count, 0, Length() - index);
 	return count ? TString(count, GetBufPtr() + index) : TString("");
 }
 
-TString TString::Right(int count) const // FUNCTION: SHH 0x1009c500
+TString TString::Right(int count) const // FUNCTION: SHH 0x1009c500 // FUNCTION: SHH360 0x82c01768
 {
 	count = ClampValue(count, 0, Length());
 	return count ? TString(count, GetSubStr(Length() - count)) : TString("");
 }
 
-TString TString::Caps() const // FUNCTION: SHH 0x1009dd80
+TString TString::Caps() const // FUNCTION: SHH 0x1009dd80 // FUNCTION: SHH360 0x82c03290
 {
 	TString result(*this);
 	result.ToUpper();
 	return result;
 }
 
-TString& TString::operator=(const TString& src) // FUNCTION: SHH 0x1009c610
+TString& TString::operator=(const TString& src) // FUNCTION: SHH 0x1009c610 // FUNCTION: SHH360 0x82c01838
 {
 	if (GetBufPtr() != src.GetBufPtr())
 		SetSimple(src.pData);
 	return *this;
 }
 
-TString& TString::operator=(const char* pSrc) // FUNCTION: SHH 0x1009c640
+TString& TString::operator=(const char* pSrc) // FUNCTION: SHH 0x1009c640 // FUNCTION: SHH360 0x82c01890
 {
 	SetSimple(pSrc);
 	return *this;
 }
 
-TString TString::operator+(const TString& str) const // FUNCTION: SHH 0x1009de00
+TString TString::operator+(const TString& str) const // FUNCTION: SHH 0x1009de00 // FUNCTION: SHH360 0x82c032d0
 {
 	TString result(*this);
 	result.Append(str);
 	return result;
 }
 
-TString& TString::operator+=(const TString& str) // FUNCTION: SHH 0x1009c660
+TString& TString::operator+=(const TString& str) // FUNCTION: SHH 0x1009c660 // FUNCTION: SHH360 0x82c018d8
 {
 	Append(str);
 	return *this;
 }
 
-TString& TString::operator+=(char ch) // FUNCTION: SHH 0x1009c680
+TString& TString::operator+=(char ch) // FUNCTION: SHH 0x1009c680 // FUNCTION: SHH360 0x82c01908
 {
 	Append(ch);
 	return *this;
 }
 
-bool TString::operator>(const TString& str) const // FUNCTION: SHH 0x1009a8d0
+bool TString::operator>(const TString& str) const // FUNCTION: SHH 0x1009a8d0 // FUNCTION: SHH360 0x82bff978
 {
 	return StrCmp(GetBufPtr(), str.GetBufPtr()) > 0;
 }
 
-bool TString::operator<(const TString& str) const // FUNCTION: SHH 0x1009a900
+bool TString::operator<(const TString& str) const // FUNCTION: SHH 0x1009a900 // FUNCTION: SHH360 0x82bff9b8
 {
 	return StrCmp(GetBufPtr(), str.GetBufPtr()) < 0;
 }
 
-bool TString::operator>=(const TString& str) const // FUNCTION: SHH 0x1009a930
+bool TString::operator>=(const TString& str) const // FUNCTION: SHH 0x1009a930 // FUNCTION: SHH360 0x82bff9f0
 {
 	return StrCmp(GetBufPtr(), str.GetBufPtr()) >= 0;
 }
 
-bool TString::operator<=(const TString& str) const // FUNCTION: SHH 0x1009a960
+bool TString::operator<=(const TString& str) const // FUNCTION: SHH 0x1009a960 // FUNCTION: SHH360 0x82bffa28
 {
 	return StrCmp(GetBufPtr(), str.GetBufPtr()) <= 0;
 }
 
-bool TString::operator==(const char* pSrc) const // FUNCTION: SHH 0x1009a990
+bool TString::operator==(const char* pSrc) const // FUNCTION: SHH 0x1009a990 // FUNCTION: SHH360 0x82bffa68
 {
 	return StrCmp(pData, pSrc) == 0;
 }
 
-bool TString::operator!=(const char* pSrc) const // FUNCTION: SHH 0x1009a9b0
+bool TString::operator!=(const char* pSrc) const // FUNCTION: SHH 0x1009a9b0 // FUNCTION: SHH360 0x82bffa98
 {
 	return StrCmp(pData, pSrc) != 0;
 }
 
-void TString::ToUpper() // FUNCTION: SHH 0x1009c6a0
+void TString::ToUpper() // FUNCTION: SHH 0x1009c6a0 // FUNCTION: SHH360 0x82c01938
 {
 	const char* pSrc = pData; if (pSrc)
 	{
@@ -1072,7 +1072,7 @@ void TString::ToUpper() // FUNCTION: SHH 0x1009c6a0
 	}
 }
 
-void TString::ToLower() // FUNCTION: SHH 0x1009c7a0
+void TString::ToLower() // FUNCTION: SHH 0x1009c7a0 // FUNCTION: SHH360 0x82c01a60
 {
 	const char* pSrc = pData; if (pSrc)
 	{
@@ -1103,7 +1103,7 @@ void TString::ToLower() // FUNCTION: SHH 0x1009c7a0
 	}
 }
 
-bool TString::IsInt() const // FUNCTION: SHH 0x1009a9d0
+bool TString::IsInt() const // FUNCTION: SHH 0x1009a9d0 // FUNCTION: SHH360 0x82bffac8
 {
 	const char* data = pData;
 	int i = 0;
@@ -1122,22 +1122,22 @@ bool TString::IsInt() const // FUNCTION: SHH 0x1009a9d0
 	return false;
 }
 
-int TString::ToInt() const // FUNCTION: SHH 0x1009aa20
+int TString::ToInt() const // FUNCTION: SHH 0x1009aa20 // FUNCTION: SHH360 0x82bffb40
 {
 	return AToI(pData);
 }
 
-float TString::ToFloat() const // FUNCTION: SHH 0x1009c8a0
+float TString::ToFloat() const // FUNCTION: SHH 0x1009c8a0 // FUNCTION: SHH360 0x82c01b88
 {
 
 	return AToF(GetBufPtr());
 }
 
-TString TString::FromHexDump() const // FUNCTION: SHH 0x1009c8b0
+TString TString::FromHexDump() const // FUNCTION: SHH 0x1009c8b0 // FUNCTION: SHH360 0x82c01b90
 {
 	struct TInline
 	{
-		static unsigned char HexToByte(const char* pszHex) // FUNCTION: SHH 0x1009aa30
+		static unsigned char HexToByte(const char* pszHex) // FUNCTION: SHH 0x1009aa30 // FUNCTION: SHH360 0x82bffb48
 		{
 			unsigned char hi = 0;
 			unsigned char lo = 0;
@@ -1187,11 +1187,11 @@ TString TString::FromHexDump() const // FUNCTION: SHH 0x1009c8b0
 	return result;
 }
 
-TString TString::ToHexDump() const // FUNCTION: SHH 0x1009ca30
+TString TString::ToHexDump() const // FUNCTION: SHH 0x1009ca30 // FUNCTION: SHH360 0x82c01d18
 {
 	struct TInline
 	{
-		static void ByteToHex(char* pszHex, unsigned char bValue) // FUNCTION: SHH 0x1009aaa0
+		static void ByteToHex(char* pszHex, unsigned char bValue) // FUNCTION: SHH 0x1009aaa0 // FUNCTION: SHH360 0x82bffbf8
 		{
 			pszHex[0] = bValue >> 4;
 
@@ -1240,7 +1240,7 @@ TString TString::ToHexDump() const // FUNCTION: SHH 0x1009ca30
 	return result;
 }
 
-void TString::Path_StripExt() // FUNCTION: SHH 0x1009cb50
+void TString::Path_StripExt() // FUNCTION: SHH 0x1009cb50 // FUNCTION: SHH360 0x82c01ee8
 {
 	if (!IsEmpty())
 	{
@@ -1253,7 +1253,7 @@ void TString::Path_StripExt() // FUNCTION: SHH 0x1009cb50
 }
 
 
-void TString::Path_StripPath() // FUNCTION: SHH 0x1009cba0
+void TString::Path_StripPath() // FUNCTION: SHH 0x1009cba0 // FUNCTION: SHH360 0x82c01f68
 {
 	if (!IsEmpty())
 	{
@@ -1270,7 +1270,7 @@ void TString::Path_StripPath() // FUNCTION: SHH 0x1009cba0
 }
 
 
-void TString::Path_StripName() // FUNCTION: SHH 0x1009cc80
+void TString::Path_StripName() // FUNCTION: SHH 0x1009cc80 // FUNCTION: SHH360 0x82c020f0
 {
 	if (!IsEmpty())
 	{
@@ -1287,14 +1287,14 @@ void TString::Path_StripName() // FUNCTION: SHH 0x1009cc80
 	}
 }
 
-void TString::Path_GetFullName() // FUNCTION: SHH 0x1009cd70
+void TString::Path_GetFullName() // FUNCTION: SHH 0x1009cd70 // FUNCTION: SHH360 0x82c02330
 {
 	char b1[256]; char b2[256];
 	_splitpath(pData, 0, 0, b1, b2);
 	Set("%s%s", b1, b2);
 }
 
-void TString::Path_GetName() // FUNCTION: SHH 0x1009cdd0
+void TString::Path_GetName() // FUNCTION: SHH 0x1009cdd0 // FUNCTION: SHH360 0x82c023a0
 {
 	char b1[256];
 	if (Contains('\\') || Contains('/'))
@@ -1305,27 +1305,27 @@ void TString::Path_GetName() // FUNCTION: SHH 0x1009cdd0
 	}
 }
 
-void TString::Path_GetExt() // FUNCTION: SHH 0x1009ce60
+void TString::Path_GetExt() // FUNCTION: SHH 0x1009ce60 // FUNCTION: SHH360 0x82c02480
 {
 	char b1[256];
 	_splitpath(pData, 0, 0, 0, b1);
 	*this = b1;
 }
 
-void TString::Path_GetPath() // FUNCTION: SHH 0x1009ceb0
+void TString::Path_GetPath() // FUNCTION: SHH 0x1009ceb0 // FUNCTION: SHH360 0x82c024e8
 {
 	char b1[256]; char b2[256];
 	_splitpath(pData, b1, b2, 0, 0);
 	Set("%s%s", b1, b2);
 }
 
-void TString::Path_GetFolderPath() // FUNCTION: SHH 0x1009cf10
+void TString::Path_GetFolderPath() // FUNCTION: SHH 0x1009cf10 // FUNCTION: SHH360 0x82c02558
 {
 	char b1[256];
 	_splitpath(pData, 0, b1, 0, 0);
 	*this = b1;
 }
-void TString::Path_Split(TString* pDstPath, TString* pDstName, TString* pDstExt) const // FUNCTION: SHH 0x1009cf60
+void TString::Path_Split(TString* pDstPath, TString* pDstName, TString* pDstExt) const // FUNCTION: SHH 0x1009cf60 // FUNCTION: SHH360 0x82c025c0
 {
 	char b1[256]; char b2[256]; char b3[256]; char b4[256];
 	_splitpath(GetBufPtr(), b1, b2, b3, b4);
@@ -1337,7 +1337,7 @@ void TString::Path_Split(TString* pDstPath, TString* pDstName, TString* pDstExt)
 		*pDstExt = b4;
 }
 
-void TString::Path_ReplaceExtension(const TString& newExt) // FUNCTION: SHH 0x1009d0b0
+void TString::Path_ReplaceExtension(const TString& newExt) // FUNCTION: SHH 0x1009d0b0 // FUNCTION: SHH360 0x82c02690
 {
 	Path_StripExt();
 	if (newExt[0] != '.')
@@ -1346,7 +1346,7 @@ void TString::Path_ReplaceExtension(const TString& newExt) // FUNCTION: SHH 0x10
 	Append(newExt);
 }
 
-int TString::FindNext(const TString& searchStr, unsigned int startPos, bool bCaseSensitive) const // FUNCTION: SHH 0x1009d150
+int TString::FindNext(const TString& searchStr, unsigned int startPos, bool bCaseSensitive) const // FUNCTION: SHH 0x1009d150 // FUNCTION: SHH360 0x82c02708
 {
 	int len = searchStr.Length();
 
@@ -1364,7 +1364,7 @@ int TString::FindNext(const TString& searchStr, unsigned int startPos, bool bCas
 	return -1;
 }
 
-unsigned int TString::ReplaceAll(const TString& searchStr, const TString& replaceStr, bool bCaseSensitive) // FUNCTION: SHH 0x1009de80
+unsigned int TString::ReplaceAll(const TString& searchStr, const TString& replaceStr, bool bCaseSensitive) // FUNCTION: SHH 0x1009de80 // STUB: SHH360 0x82c03320
 {
 	unsigned int count = 0;
 	int start = 0;
@@ -1409,7 +1409,7 @@ unsigned int TString::ReplaceAll(const TString& searchStr, const TString& replac
 	return count;
 }
 
-void TString::Remove(const unsigned int pos, const unsigned int numChars) // FUNCTION: SHH 0x1009d1e0
+void TString::Remove(const unsigned int pos, const unsigned int numChars) // FUNCTION: SHH 0x1009d1e0 // FUNCTION: SHH360 0x82c027a0
 {
 	const char* pBuf = GetBufPtr(); if (pos >= (unsigned int)Length())
 		return;
@@ -1445,7 +1445,7 @@ void TString::Remove(const unsigned int pos, const unsigned int numChars) // FUN
 	}
 }
 
-void TString::Insert(const unsigned int& pos, const TString& str) // FUNCTION: SHH 0x1009d350
+void TString::Insert(const unsigned int& pos, const TString& str) // FUNCTION: SHH 0x1009d350 // FUNCTION: SHH360 0x82c028e8
 {
 	const char* pBuf = GetBufPtr(); if (pos >= (unsigned int)Length())
 		return;
@@ -1471,7 +1471,7 @@ void TString::Insert(const unsigned int& pos, const TString& str) // FUNCTION: S
 	}
 }
 
-bool TString::Path_ContainsExtension() const // FUNCTION: SHH 0x1009d4b0
+bool TString::Path_ContainsExtension() const // FUNCTION: SHH 0x1009d4b0 // STUB: SHH360 0x82c02a20
 {
 	const char* pBuf = pData; for (int i = Length() - 1; i >= 0; i--)
 	{
@@ -1484,7 +1484,7 @@ bool TString::Path_ContainsExtension() const // FUNCTION: SHH 0x1009d4b0
 
 	return false;
 }
-TString TString::Res_GetName() const // FUNCTION: SHH 0x1009d4f0
+TString TString::Res_GetName() const // FUNCTION: SHH 0x1009d4f0 // FUNCTION: SHH360 0x82c02a70
 {
 	const char* pBuf = pData;
 	for (int i = Length() - 1; i >= 0; i--)
@@ -1497,7 +1497,7 @@ TString TString::Res_GetName() const // FUNCTION: SHH 0x1009d4f0
 	return TString("");
 }
 
-TString TString::Res_GetFile() const // FUNCTION: SHH 0x1009d570
+TString TString::Res_GetFile() const // FUNCTION: SHH 0x1009d570 // FUNCTION: SHH360 0x82c02b60
 {
 	const char* pBuf = pData;
 	for (int i = Length() - 1; i >= 0; i--)
@@ -1511,19 +1511,19 @@ TString TString::Res_GetFile() const // FUNCTION: SHH 0x1009d570
 	}
 	return *this;
 }
-void TString::ToBufferCap(char* pDst, int bufferSize) const // FUNCTION: SHH 0x1009d660
+void TString::ToBufferCap(char* pDst, int bufferSize) const // FUNCTION: SHH 0x1009d660 // FUNCTION: SHH360 0x82c02c70
 {
 	StrNCpy(pDst, pData, bufferSize);
 	if (Length() >= bufferSize)
 		pDst[bufferSize - 1] = 0;
 }
-void TString::ToBuffer(char* pDst, int bufferSize) const // FUNCTION: SHH 0x1009d6a0
+void TString::ToBuffer(char* pDst, int bufferSize) const // FUNCTION: SHH 0x1009d6a0 // FUNCTION: SHH360 0x82c02cb8
 {
 	ASSERTMSG(Length() < bufferSize, TErrorString("Can't copy string '%s' into a buffer of size %d", pData, bufferSize));
 	StrCpy(pDst, pData);
 }
 
-TArchive& operator<<(TArchive& archive, TString& string) // FUNCTION: SHH 0x1009d770
+TArchive& operator<<(TArchive& archive, TString& string) // FUNCTION: SHH 0x1009d770 // FUNCTION: SHH360 0x82c02d48
 {
 
 
@@ -1559,7 +1559,7 @@ TArchive& operator<<(TArchive& archive, TString& string) // FUNCTION: SHH 0x1009
 	return archive;
 }
 
-TArchive& operator<<(TArchive& archive, TString*& string) // FUNCTION: SHH 0x1009d960
+TArchive& operator<<(TArchive& archive, TString*& string) // FUNCTION: SHH 0x1009d960 // FUNCTION: SHH360 0x82c02f28
 {
 	if (archive.IsReading())
 		string = new TString;
@@ -1708,7 +1708,7 @@ TArchive& operator<<(TArchive& archive, TString*& string) // FUNCTION: SHH 0x100
 
 
 
-int TOpCharArray::GetDelimited_Count(const char* pInput, const char* pDelimiters) // FUNCTION: SHH 0x1009aaf0
+int TOpCharArray::GetDelimited_Count(const char* pInput, const char* pDelimiters) // FUNCTION: SHH 0x1009aaf0 // STUB: SHH360 0x82bffc50
 {
 
 
@@ -1730,7 +1730,7 @@ int TOpCharArray::GetDelimited_Count(const char* pInput, const char* pDelimiters
 }
 
 
-bool TOpCharArray::GetDelimited_Value(char* pDst, const char*& pSrc, const char* pDelimiters, int maxLen) // FUNCTION: SHH 0x1009ab70
+bool TOpCharArray::GetDelimited_Value(char* pDst, const char*& pSrc, const char* pDelimiters, int maxLen) // FUNCTION: SHH 0x1009ab70 // STUB: SHH360 0x82bffce0
 {
 	*pDst = 0;
 
@@ -1766,7 +1766,7 @@ bool TOpCharArray::GetDelimited_Value(char* pDst, const char*& pSrc, const char*
 	return *pSrc != 0;
 }
 
-bool TOpCharArray::IsInt(const char* data) // FUNCTION: SHH 0x1009ac70
+bool TOpCharArray::IsInt(const char* data) // FUNCTION: SHH 0x1009ac70 // FUNCTION: SHH360 0x82bffe30
 {
 	int i = 0;
 
@@ -1785,7 +1785,7 @@ bool TOpCharArray::IsInt(const char* data) // FUNCTION: SHH 0x1009ac70
 
 
 
-int TOpCharArray::RemoveCharacter(char* buffer, char characterToRemove) // FUNCTION: SHH 0x1009acc0
+int TOpCharArray::RemoveCharacter(char* buffer, char characterToRemove) // FUNCTION: SHH 0x1009acc0 // STUB: SHH360 0x82bffea0
 {
 	if (characterToRemove == 0)
 		return 0;
@@ -1811,7 +1811,7 @@ int TOpCharArray::RemoveCharacter(char* buffer, char characterToRemove) // FUNCT
 
 
 
-int TOpCharArray::GetCommaDelimitedNumberArray(const char* pInput, int* dDst, int maxDst) // FUNCTION: SHH 0x1009ad10
+int TOpCharArray::GetCommaDelimitedNumberArray(const char* pInput, int* dDst, int maxDst) // FUNCTION: SHH 0x1009ad10 // FUNCTION: SHH360 0x82bfff08
 {
 	char buffer[512];
 	StrCpy(buffer, pInput);
@@ -1836,7 +1836,7 @@ int TOpCharArray::GetCommaDelimitedNumberArray(const char* pInput, int* dDst, in
 }
 
 
-int TOpCharArray::GetCommaDelimitedFloatArray(const char* pInput, float* dDst, int maxDst) // FUNCTION: SHH 0x1009df30
+int TOpCharArray::GetCommaDelimitedFloatArray(const char* pInput, float* dDst, int maxDst) // FUNCTION: SHH 0x1009df30 // FUNCTION: SHH360 0x82c033e0
 {
 	char buffer[512];
 	StrCpy(buffer, pInput);
@@ -1861,7 +1861,7 @@ int TOpCharArray::GetCommaDelimitedFloatArray(const char* pInput, float* dDst, i
 }
 
 
-void TOpCharArray::ToLower(char* buffer) // FUNCTION: SHH 0x1009ae20
+void TOpCharArray::ToLower(char* buffer) // FUNCTION: SHH 0x1009ae20 // STUB: SHH360 0x82bfffd8
 {
 	while (*buffer)
 	{
@@ -1872,14 +1872,14 @@ void TOpCharArray::ToLower(char* buffer) // FUNCTION: SHH 0x1009ae20
 }
 
 
-float TOpCharArray::ToFloat(const char* buffer) // FUNCTION: SHH 0x1009db30
+float TOpCharArray::ToFloat(const char* buffer) // FUNCTION: SHH 0x1009db30 // FUNCTION: SHH360 0x82c03100
 {
 	return AToF(buffer);
 }
 
 
 
-unsigned int TOpCharArray::SimpleHash(const char* buffer) // FUNCTION: SHH 0x1009ae50
+unsigned int TOpCharArray::SimpleHash(const char* buffer) // FUNCTION: SHH 0x1009ae50 // STUB: SHH360 0x82c00020
 {
 	unsigned char c;
 	unsigned int hash = 0;
@@ -1896,7 +1896,7 @@ unsigned int TOpCharArray::SimpleHash(const char* buffer) // FUNCTION: SHH 0x100
 
 
 
-unsigned int TOpCharArray::SimpleHashI(const char* buffer) // FUNCTION: SHH 0x1009aea0
+unsigned int TOpCharArray::SimpleHashI(const char* buffer) // FUNCTION: SHH 0x1009aea0 // STUB: SHH360 0x82c00088
 {
 	unsigned char c;
 
@@ -1912,19 +1912,19 @@ unsigned int TOpCharArray::SimpleHashI(const char* buffer) // FUNCTION: SHH 0x10
 
 
 
-int TString::Length() const // FUNCTION: SHH 0x1009aee0
+int TString::Length() const // FUNCTION: SHH 0x1009aee0 // FUNCTION: SHH360 0x82c000d8
 {
 	return StringsManager::TStrHashNode::CastFromCharPtr(GetBufPtr())->Length();
 }
 
 
-void TString::IndicateUse() const // FUNCTION: SHH 0x1009aef0
+void TString::IndicateUse() const // FUNCTION: SHH 0x1009aef0 // FUNCTION: SHH360 0x82c000e8
 {
 	StringsManager::TStrHashNode::CastFromCharPtr(const_cast<char*>(pData))->AddUse();
 }
 
 
-inline void TString::Register(const char* str) // FUNCTION: SHH 0x1009af00
+inline void TString::Register(const char* str) // FUNCTION: SHH 0x1009af00 // FUNCTION: SHH360 0x82c000f0
 {
 
 
@@ -1935,7 +1935,7 @@ inline void TString::Register(const char* str) // FUNCTION: SHH 0x1009af00
 }
 
 
-inline void TString::AddRef() // FUNCTION: SHH 0x1009afa0
+inline void TString::AddRef() // FUNCTION: SHH 0x1009afa0 // FUNCTION: SHH360 0x82c00178
 {
 	ASSERT(pData);
 	ASSERT(IStandard && IStandard->base.AddStringRef);
@@ -1943,7 +1943,7 @@ inline void TString::AddRef() // FUNCTION: SHH 0x1009afa0
 }
 
 
-inline void TString::Unregister() // FUNCTION: SHH 0x1009b040
+inline void TString::Unregister() // FUNCTION: SHH 0x1009b040 // FUNCTION: SHH360 0x82c00200
 {
 	ASSERT(pData);
 	ASSERT(IStandard && IStandard->base.UnregisterString);
@@ -1960,7 +1960,7 @@ static char s_aErrorStringBuffer[ERRORSTRING_DEPTH + 1][ERRORSTRING_SIZE];
 
 
 
-void TErrorString::PushStringMemory() // FUNCTION: SHH 0x1009b0e0
+void TErrorString::PushStringMemory() // FUNCTION: SHH 0x1009b0e0 // FUNCTION: SHH360 0x82c00288
 {
 	TCriticalSection::StdCriticalSection(STD_CRITSEC_ERRORSTRING).Enter();
 
@@ -1973,7 +1973,7 @@ void TErrorString::PushStringMemory() // FUNCTION: SHH 0x1009b0e0
 }
 
 
-void TErrorString::PopStringMemory() // FUNCTION: SHH 0x1009b130
+void TErrorString::PopStringMemory() // FUNCTION: SHH 0x1009b130 // FUNCTION: SHH360 0x82c002f8
 {
 	s_nErrorStringIndex--;
 
@@ -1981,7 +1981,7 @@ void TErrorString::PopStringMemory() // FUNCTION: SHH 0x1009b130
 }
 
 
-void TErrorString::Copy(const char* string, int len) // FUNCTION: SHH 0x1009b150
+void TErrorString::Copy(const char* string, int len) // FUNCTION: SHH 0x1009b150 // FUNCTION: SHH360 0x82c00330
 {
 	if (len > ERRORSTRING_SIZE - 1)
 		len = ERRORSTRING_SIZE - 1;
@@ -1992,7 +1992,7 @@ void TErrorString::Copy(const char* string, int len) // FUNCTION: SHH 0x1009b150
 }
 
 
-TErrorString::TErrorString(char* fmt, ...) // FUNCTION: SHH 0x1009b190
+TErrorString::TErrorString(char* fmt, ...) // FUNCTION: SHH 0x1009b190 // FUNCTION: SHH360 0x82c00388
 {
 	PushStringMemory();
 

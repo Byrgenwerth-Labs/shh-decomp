@@ -14,7 +14,7 @@
 #include "../../../Standard/StdMathTrig.h"
 #include "../Helpers/RndFont.h"
 #include <stdio.h>
-void TRndDebug::DrawLightFrustum(TRndLight* pLight, const TRGBA& debugCol) // FUNCTION: SHH 0x11027da0
+void TRndDebug::DrawLightFrustum(TRndLight* pLight, const TRGBA& debugCol) // FUNCTION: SHH 0x11027da0 // STUB: SHH360 0x82851128
 {
 	if (pLight->m_technique == RND_LIGHT_TECHNIQUE_PROJECTOR)
 	{
@@ -99,7 +99,7 @@ void TRndDebug::DrawLightFrustum(TRndLight* pLight, const TRGBA& debugCol) // FU
 }
 
 
-void TRndDebug::DrawLightName(TRndCamera* pCamera, TRndLight* pLight, const TRGBA& debugCol) // FUNCTION: SHH 0x11028450
+void TRndDebug::DrawLightName(TRndCamera* pCamera, TRndLight* pLight, const TRGBA& debugCol) // FUNCTION: SHH 0x11028450 // STUB: SHH360 0x8284e5e8
 {
 	const TRndColor& lightCol = pLight->GetColor();
 	TVector position;
@@ -155,7 +155,7 @@ void TRndDebug::DrawLightName(TRndCamera* pCamera, TRndLight* pLight, const TRGB
 }
 
 
-void TRndDebug::DrawPortal(TRndPortal* pRndPortal, const TRGBA& debugCol) // FUNCTION: SHH 0x110289a0
+void TRndDebug::DrawPortal(TRndPortal* pRndPortal, const TRGBA& debugCol) // FUNCTION: SHH 0x110289a0 // FUNCTION: SHH360 0x828501d0
 {
 	TArray<TVector> dPoint;
 	for (int i = 0; i < pRndPortal->m_numVertices - 1; ++i)
@@ -169,7 +169,7 @@ void TRndDebug::DrawPortal(TRndPortal* pRndPortal, const TRGBA& debugCol) // FUN
 
 
 
-void TRndDebug::DrawSectorBoxes(TRndSector* pSector) // FUNCTION: SHH 0x11028a60
+void TRndDebug::DrawSectorBoxes(TRndSector* pSector) // FUNCTION: SHH 0x11028a60 // STUB: SHH360 0x828500a8
 {
 	bool bIgnore = false;
 	unsigned char red, green, blue;
@@ -207,7 +207,7 @@ void TRndDebug::DrawSectorBoxes(TRndSector* pSector) // FUNCTION: SHH 0x11028a60
 }
 
 
-void TRndDebug::DrawConvexHull(TRndConvexHull* pRndConvexHull, const TRGBA& debugCol) // FUNCTION: SHH 0x11028b40
+void TRndDebug::DrawConvexHull(TRndConvexHull* pRndConvexHull, const TRGBA& debugCol) // FUNCTION: SHH 0x11028b40 // STUB: SHH360 0x8284e9e8
 {
 	TRndImm::SetMaterial(TResource<TRndTexture>::Null, 2, RND_FINALBLEND_ALPHA, RND_ALPHATEST_GREATER, 2.0f);
 	TRndImmStreamAPI* pStream = TRndImm::Begin(TRndScene::Get3DDebugList(), 0, pRndConvexHull->m_numVertices, RND3DCOORD, 1);
@@ -224,7 +224,7 @@ void TRndDebug::DrawConvexHull(TRndConvexHull* pRndConvexHull, const TRGBA& debu
 }
 
 
-void TRndDebug::DrawBoundSphere(const TBoundSphere& sphere, const TRGBA& debugCol) // FUNCTION: SHH 0x11028c10
+void TRndDebug::DrawBoundSphere(const TBoundSphere& sphere, const TRGBA& debugCol) // FUNCTION: SHH 0x11028c10 // FUNCTION: SHH360 0x8284e8c8
 {
 	TMatrix4 tm(true);
 	tm.rl = sphere.GetCenter();
@@ -234,14 +234,14 @@ void TRndDebug::DrawBoundSphere(const TBoundSphere& sphere, const TRGBA& debugCo
 
 
 
-void TRndDebug::DrawBoundBox(const TBoundBox& box, const TRGBA& debugCol) // FUNCTION: SHH 0x11028cd0
+void TRndDebug::DrawBoundBox(const TBoundBox& box, const TRGBA& debugCol) // FUNCTION: SHH 0x11028cd0 // FUNCTION: SHH360 0x8284e558
 {
 	TRnd3DPrim::Box(0, box, debugCol, true, false, -1);
 }
 
 
 
-void TRndDebug::DrawVertexLight(const TRndVertexLight* pRndVertexLight) // FUNCTION: SHH 0x11028cf0
+void TRndDebug::DrawVertexLight(const TRndVertexLight* pRndVertexLight) // FUNCTION: SHH 0x11028cf0 // FUNCTION: SHH360 0x828515b0
 {
 	switch (pRndVertexLight->m_type)
 	{
@@ -259,7 +259,7 @@ static inline TVector CrossLookAtAxes(const TVector& lhs, const TVector& rhs)
 	return lhs % rhs;
 }
 
-void TRndDebug::GetLookAtMatrix(const TVector& vPos, const TVector& vDir, TMatrix4& tmDst) // FUNCTION: SHH 0x11028d30
+void TRndDebug::GetLookAtMatrix(const TVector& vPos, const TVector& vDir, TMatrix4& tmDst) // FUNCTION: SHH 0x11028d30 // FUNCTION: SHH360 0x8284eef8
 {
 	TVector vY;
 	if (MAbs(vDir.y) >= 0.99999f)
@@ -281,7 +281,7 @@ void TRndDebug::GetLookAtMatrix(const TVector& vPos, const TVector& vDir, TMatri
 
 
 
-void TRndDebug::DrawSpotVertexLight(const TRndVertexLight* pRndVertexLight) // FUNCTION: SHH 0x11028f30
+void TRndDebug::DrawSpotVertexLight(const TRndVertexLight* pRndVertexLight) // FUNCTION: SHH 0x11028f30 // STUB: SHH360 0x82851520
 {
 	const TRndColor& rgbLight = pRndVertexLight->GetColor();
 	TRGBA rgbaInner(1.0f, rgbLight.r, rgbLight.g, rgbLight.b);
@@ -290,7 +290,7 @@ void TRndDebug::DrawSpotVertexLight(const TRndVertexLight* pRndVertexLight) // F
 	DrawSpotVertexLight(pRndVertexLight, const_cast<TRndVertexLight*>(pRndVertexLight)->GetOuter(), rgbaOuter);
 }
 
-void TRndDebug::DrawSpotVertexLight(const TRndVertexLight* pRndVertexLight, float fAngle, const TRGBA& rgbaColor) // FUNCTION: SHH 0x11029050
+void TRndDebug::DrawSpotVertexLight(const TRndVertexLight* pRndVertexLight, float fAngle, const TRGBA& rgbaColor) // FUNCTION: SHH 0x11029050 // STUB: SHH360 0x828502d0
 {
 	float fRange = pRndVertexLight->GetFarClip();
 	TVector m_vCirclePosList[32];
@@ -381,7 +381,7 @@ void TRndDebug::DrawSpotVertexLight(const TRndVertexLight* pRndVertexLight, floa
 	TRnd3DPrim::List(dPoint, CONTEXTPRIM_LINELIST, rgbaColor, 1.0f, false, -1);
 }
 
-void TRndDebug::DrawOmniVertexLight(const TRndVertexLight* pRndVertexLight) // FUNCTION: SHH 0x1102afb0
+void TRndDebug::DrawOmniVertexLight(const TRndVertexLight* pRndVertexLight) // FUNCTION: SHH 0x1102afb0 // STUB: SHH360 0x82850b58
 {
 	TArray<TVector> dPoint;
 	const TVector& vPosition = const_cast<TRndVertexLight*>(pRndVertexLight)->GetPosition();
@@ -442,7 +442,7 @@ void TRndDebug::DrawOmniVertexLight(const TRndVertexLight* pRndVertexLight) // F
 }
 
 
-void TRndDebug::DrawDebugSweep(TVector* frustumBox) // FUNCTION: SHH 0x1102bf50
+void TRndDebug::DrawDebugSweep(TVector* frustumBox) // FUNCTION: SHH 0x1102bf50 // FUNCTION: SHH360 0x82850f58
 {
 	TArray<TVector> dPoint;
 	dPoint.Add(frustumBox[0]);
@@ -489,7 +489,7 @@ void TRndDebug::DrawDebugSweep(TVector* frustumBox) // FUNCTION: SHH 0x1102bf50
 
 
 
-void TRndDebug::DrawDebugKeys() // FUNCTION: SHH 0x1102c150
+void TRndDebug::DrawDebugKeys() // FUNCTION: SHH 0x1102c150 // STUB: SHH360 0x8284f0a0
 {
 
 	TRndFont::PushFont(0);

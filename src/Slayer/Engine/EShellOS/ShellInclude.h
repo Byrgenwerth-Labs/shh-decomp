@@ -37,7 +37,7 @@ void ShellUserMessage(const char* pMessage);
 
 
 
-inline TParameterList::TParameterList() // FUNCTION: SHH 0x1118bfd0
+inline TParameterList::TParameterList() // FUNCTION: SHH 0x1118bfd0 // STUB: SHH360 0x82808de8
 {
 	offset = 0;
 	nParam = 0;
@@ -66,7 +66,7 @@ inline void TParameterList::Set(int argc, char* argv[]) // FUNCTION: SHH 0x1118b
 }
 
 
-inline void TParameterList::Set(const char* pList) // FUNCTION: SHH 0x1118d8a0
+inline void TParameterList::Set(const char* pList) // FUNCTION: SHH 0x1118d8a0 // STUB: SHH360 0x82809ac0
 {
 
 	TCrashDataContext context;
@@ -97,7 +97,7 @@ inline void TParameterList::Set(const char* pList) // FUNCTION: SHH 0x1118d8a0
 		IStandard->base.pIF->PopCrashDataContext(context);
 }
 
-inline void TParameterList::AddParam(const char* pParam) // FUNCTION: SHH 0x1118c1c0
+inline void TParameterList::AddParam(const char* pParam) // FUNCTION: SHH 0x1118c1c0 // STUB: SHH360 0x82808e00
 {
 	ASSERTMSG(nParam < 192, "Overrun on parameter count! (192)");
 	char* pDst = &buffer[offset];

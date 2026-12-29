@@ -9,7 +9,7 @@
 namespace { enum { RND_MESH_RENDER_LINKED = 0x200, HAS_VISUAL_HINTS = 0x200000 }; }
 #include "../material/RndMaterial.h"
 #include "StdTrivialMemoryPool.h"
-TRndModel::TRndModel() // FUNCTION: SHH 0x110505c0
+TRndModel::TRndModel() // FUNCTION: SHH 0x110505c0 // STUB: SHH360 0x82872578
 {
 	m_type = RND_RENDERABLE_MODEL;
 	m_flags = 0;
@@ -43,7 +43,7 @@ TRndModel::TRndModel() // FUNCTION: SHH 0x110505c0
 #include "../../../StdGlobal/EGInterface.h"
 #include "../system/RndResourceManager.h"
 
-TRndModel::~TRndModel() // FUNCTION: SHH 0x110507d0
+TRndModel::~TRndModel() // FUNCTION: SHH 0x110507d0 // STUB: SHH360 0x82873038
 {
 	if (!(m_flags & 2))
 	{
@@ -325,7 +325,7 @@ TRndModel::~TRndModel() // FUNCTION: SHH 0x110507d0
 #include "StdFile.h"
 #include "../../../Standard/PC/StdMathMatrix_pc.hpp"
 #include "RndClothMesh.h"
-void TRndModel::CleanUpProceduralGeometryData() // FUNCTION: SHH 0x110515a0
+void TRndModel::CleanUpProceduralGeometryData() // FUNCTION: SHH 0x110515a0 // STUB: SHH360 0x8286cd48
 {
 
 
@@ -371,21 +371,21 @@ void TRndModel::CleanUpProceduralGeometryData() // FUNCTION: SHH 0x110515a0
 #include "../system/RndMemImage.h"
 #include "../system/RndMemory.h"
 
-unsigned short TRndModel::GetNumMeshes() const // FUNCTION: SHH 0x11051630
+unsigned short TRndModel::GetNumMeshes() const // FUNCTION: SHH 0x11051630 // STUB: SHH360 0x8286cdc0
 {
 	return m_numMeshes;
 }
 
 
 
-bool TRndModel::IsCurrentlyVisibleToCamera() const // FUNCTION: SHH 0x11051650
+bool TRndModel::IsCurrentlyVisibleToCamera() const // FUNCTION: SHH 0x11051650 // STUB: SHH360 0x8286cdc8
 {
 	TRndSMData eyeMask(0);
 	eyeMask.SetBit(127);
 	return (m_smFlags & eyeMask) != 0;
 }
 
-void TRndModel::SetReflectionPlane(TRndReflectionPlane* plane) // FUNCTION: SHH 0x110516f0
+void TRndModel::SetReflectionPlane(TRndReflectionPlane* plane) // FUNCTION: SHH 0x110516f0 // STUB: SHH360 0x8286cdd8
 {
 	for (int i = 0; i < m_numMeshes; ++i)
 		m_pMeshes[i].SetReflectionPlane(plane);
@@ -397,7 +397,7 @@ void TRndModel::SetReflectionPlane(TRndReflectionPlane* plane) // FUNCTION: SHH 
 
 }
 
-void TRndModel::SetNumMeshes(unsigned short numMeshes) // FUNCTION: SHH 0x11051770
+void TRndModel::SetNumMeshes(unsigned short numMeshes) // FUNCTION: SHH 0x11051770 // STUB: SHH360 0x8286e238
 {
 
 	ASSERTMSG(m_pMeshes==NULL, "Meshes already set for this model!!!It might cause memory leaking and mesh overwritten!!!");
@@ -428,7 +428,7 @@ void TRndModel::SetNumMeshes(unsigned short numMeshes) // FUNCTION: SHH 0x110517
 
 
 
-void TRndModel::Render() // FUNCTION: SHH 0x11051970
+void TRndModel::Render() // FUNCTION: SHH 0x11051970 // STUB: SHH360 0x8286ce40
 {
 	for (unsigned int i = 0; i < m_numMeshes; ++i)
 		m_pMeshes[i].Render();
@@ -436,7 +436,7 @@ void TRndModel::Render() // FUNCTION: SHH 0x11051970
 
 }
 
-TRndModel* TRndModel::LoadFromFileAndReturnNewModel(const char* name) // FUNCTION: SHH 0x110519e0
+TRndModel* TRndModel::LoadFromFileAndReturnNewModel(const char* name) // FUNCTION: SHH 0x110519e0 // STUB: SHH360 0x828738e0
 {
 	TRndModel* pNewModel = 0;
 	TFileName filename(name, LOWERCASE);
@@ -474,7 +474,7 @@ TRndModel* TRndModel::LoadFromFileAndReturnNewModel(const char* name) // FUNCTIO
 
 
 
-bool TRndModel::LoadFromFileIntoResource(const char* name, TResource<TRndModel>& returnedResource) // FUNCTION: SHH 0x11051af0
+bool TRndModel::LoadFromFileIntoResource(const char* name, TResource<TRndModel>& returnedResource) // FUNCTION: SHH 0x11051af0 // STUB: SHH360 0x828739e0
 {
 
 	TRndModel* model = 0;
@@ -501,7 +501,7 @@ bool TRndModel::LoadFromFileIntoResource(const char* name, TResource<TRndModel>&
 
 
 
-TRndModel* TRndModel::LoadFromArchive(TArchive& archive, bool ignoreMaterials) // FUNCTION: SHH 0x11051bb0
+TRndModel* TRndModel::LoadFromArchive(TArchive& archive, bool ignoreMaterials) // FUNCTION: SHH 0x11051bb0 // STUB: SHH360 0x82872f30
 {
 	TRndModel* pNewModel = 0;
 	if (!IStandard->base.pIF->pStaticParams || (IStandard->base.pIF->pStaticParams && !IStandard->base.pIF->pStaticParams->disableMemoryImages))
@@ -520,7 +520,7 @@ TRndModel* TRndModel::LoadFromArchive(TArchive& archive, bool ignoreMaterials) /
 
 
 
-TRndGeometry* TRndModel::FindGeometryStaringAtIndexLocation(unsigned int indexLocation) // FUNCTION: SHH 0x11051c30
+TRndGeometry* TRndModel::FindGeometryStaringAtIndexLocation(unsigned int indexLocation) // FUNCTION: SHH 0x11051c30 // STUB: SHH360 0x8286cea0
 {
 
 	for (unsigned int i = 0; i < m_numMeshes; ++i)
@@ -542,7 +542,7 @@ TRndGeometry* TRndModel::FindGeometryStaringAtIndexLocation(unsigned int indexLo
 #include "../system/RndDriver.h"
 
 
-unsigned char* TRndModel::ConvertIndexBufferFromTriStripToTriList(unsigned char* pOriginalIndexBufferData, unsigned int numOriginalIndices, bool index16, unsigned int& convertedLength) // FUNCTION: SHH 0x11051ce0
+unsigned char* TRndModel::ConvertIndexBufferFromTriStripToTriList(unsigned char* pOriginalIndexBufferData, unsigned int numOriginalIndices, bool index16, unsigned int& convertedLength) // FUNCTION: SHH 0x11051ce0 // STUB: SHH360 0x8286cf18
 {
 	unsigned char* pNewIndexBufferData = NULL;
 	unsigned int numTriListTriangles = 0;
@@ -675,7 +675,7 @@ unsigned char* TRndModel::ConvertIndexBufferFromTriStripToTriList(unsigned char*
 	return pNewIndexBufferData;
 }
 
-TRndModel* TRndModel::LoadFromArchiveMemoryImage(TArchive& archive, bool ignoreMaterials) // FUNCTION: SHH 0x11052160
+TRndModel* TRndModel::LoadFromArchiveMemoryImage(TArchive& archive, bool ignoreMaterials) // FUNCTION: SHH 0x11052160 // STUB: SHH360 0x82872730
 {
 	enum { RND_MODEL_MEM_IMAGE_VERSION = 4 };
 	unsigned int archivePos = archive.Pos();
@@ -974,7 +974,7 @@ TRndModel* TRndModel::LoadFromArchiveMemoryImage(TArchive& archive, bool ignoreM
 
 
 
-void TRndModel::MemoryImagePostLoad(bool ignoreMaterials) // FUNCTION: SHH 0x11052d20
+void TRndModel::MemoryImagePostLoad(bool ignoreMaterials) // FUNCTION: SHH 0x11052d20 // STUB: SHH360 0x8286f8a8
 {
 	m_flags |= 0x80;
 	m_name = TIDString(m_pName);
@@ -1085,7 +1085,7 @@ void TRndModel::MemoryImagePostLoad(bool ignoreMaterials) // FUNCTION: SHH 0x110
 
 
 
-void TRndModel::LoadFromArchiveIntermediate(TArchive& archive, bool ignoreMaterials) // FUNCTION: SHH 0x110531d0
+void TRndModel::LoadFromArchiveIntermediate(TArchive& archive, bool ignoreMaterials) // FUNCTION: SHH 0x110531d0 // STUB: SHH360 0x8286fcd0
 {
 	if (IStandard->base.pIF->pStaticParams && !IStandard->base.pIF->pStaticParams->disableMemoryImages)
 	{
@@ -1463,7 +1463,7 @@ void TRndModel::LoadFromArchiveIntermediate(TArchive& archive, bool ignoreMateri
 
 
 
-void TRndModel::CreateFromTemplate(TResource<TRndModel>& pTemplateModel, char* pStreamingName) // FUNCTION: SHH 0x11054740
+void TRndModel::CreateFromTemplate(TResource<TRndModel>& pTemplateModel, char* pStreamingName) // FUNCTION: SHH 0x11054740 // STUB: SHH360 0x82870f48
 {
 
 
@@ -1627,7 +1627,7 @@ void TRndModel::CreateFromTemplate(TResource<TRndModel>& pTemplateModel, char* p
 
 
 
-void TRndModel::ReleaseStreamingInstance() // FUNCTION: SHH 0x11055480
+void TRndModel::ReleaseStreamingInstance() // FUNCTION: SHH 0x11055480 // STUB: SHH360 0x8286e3b8
 {
 	if (!m_resource.CanBeStreamed() || !(m_flags & 2))
 		return;
@@ -1713,7 +1713,7 @@ void TRndModel::ReleaseStreamingInstance() // FUNCTION: SHH 0x11055480
 
 
 
-void* TRndModel::Resource_Load(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x110557a0
+void* TRndModel::Resource_Load(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x110557a0 // STUB: SHH360 0x82872fa8
 {
 	TMemoryGroup group;
 	bool bHeapPushed = false; // R36: Retail sets this flag for FX/UI resources and never reads it.
@@ -1726,7 +1726,7 @@ void* TRndModel::Resource_Load(TArchive& archive, int archiveLength, const TFile
 }
 
 
-void TRndModel::Resource_Unload(void* pData) // FUNCTION: SHH 0x11055830
+void TRndModel::Resource_Unload(void* pData) // FUNCTION: SHH 0x11055830 // STUB: SHH360 0x8286d2d8
 {
 	TRndModel* pModel = static_cast<TRndModel*>(pData);
 	pModel->MarkForDeletion();
@@ -1735,7 +1735,7 @@ void TRndModel::Resource_Unload(void* pData) // FUNCTION: SHH 0x11055830
 }
 
 
-const char* TRndModel::Resource_Stat(void* pData, int bytes, int iter, char* output) // FUNCTION: SHH 0x11055850
+const char* TRndModel::Resource_Stat(void* pData, int bytes, int iter, char* output) // FUNCTION: SHH 0x11055850 // STUB: SHH360 0x8286d2e8
 {
 	TRndModel* pModel = static_cast<TRndModel*>(pData);
 	int nGeometry = 0;
@@ -1763,7 +1763,7 @@ const char* TRndModel::Resource_Stat(void* pData, int bytes, int iter, char* out
 
 
 
-void TRndModel::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x110559d0
+void TRndModel::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x110559d0 // STUB: SHH360 0x82873b70
 {
 	if (archive.IsFileEIFF())
 	{
@@ -1810,7 +1810,7 @@ void TRndModel::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFile
 
 
 
-void TRndDynamicRenderable::SetUpMatrix() const // FUNCTION: SHH 0x11055c00
+void TRndDynamicRenderable::SetUpMatrix() const // FUNCTION: SHH 0x11055c00 // STUB: SHH360 0x8286d450
 {
 	TRndCameraState::SetWorldMtx(m_worldTransform);
 
@@ -1818,7 +1818,7 @@ void TRndDynamicRenderable::SetUpMatrix() const // FUNCTION: SHH 0x11055c00
 
 }
 
-bool TRndModel::AddToRenderList(unsigned int groupBitVector, unsigned int addPerFrame) // FUNCTION: SHH 0x11055c70
+bool TRndModel::AddToRenderList(unsigned int groupBitVector, unsigned int addPerFrame) // FUNCTION: SHH 0x11055c70 // STUB: SHH360 0x8286d4d0
 {
 	TRndSceneList* pList = TRndScene::GetSceneList(groupBitVector);
 	if (pList)
@@ -1834,7 +1834,7 @@ bool TRndModel::AddToRenderList(unsigned int groupBitVector, unsigned int addPer
 
 
 
-bool TRndModel::GetMesh(const TIDString& name, unsigned short& meshOut) const // FUNCTION: SHH 0x11055cb0
+bool TRndModel::GetMesh(const TIDString& name, unsigned short& meshOut) const // FUNCTION: SHH 0x11055cb0 // STUB: SHH360 0x8286d5b8
 {
 	unsigned short numMeshes = m_numMeshes;
 
@@ -1856,7 +1856,7 @@ bool TRndModel::GetMesh(const TIDString& name, unsigned short& meshOut) const //
 
 
 
-void TRndModel::GetRenderableMeshes(unsigned short baseIndex, TArray<unsigned short>& dOut) const // FUNCTION: SHH 0x11055d30
+void TRndModel::GetRenderableMeshes(unsigned short baseIndex, TArray<unsigned short>& dOut) const // FUNCTION: SHH 0x11055d30 // STUB: SHH360 0x82873aa0
 {
 	unsigned short numMeshes = m_numMeshes;
 	for (unsigned short i = baseIndex; i < numMeshes; ++i)
@@ -1869,7 +1869,7 @@ void TRndModel::GetRenderableMeshes(unsigned short baseIndex, TArray<unsigned sh
 }
 
 
-void TRndModel::SetVisibilityForNormalCameras(bool bIsVisible) // FUNCTION: SHH 0x11055da0
+void TRndModel::SetVisibilityForNormalCameras(bool bIsVisible) // FUNCTION: SHH 0x11055da0 // STUB: SHH360 0x8286d640
 {
 	for (unsigned int i = 0; i < m_numMeshes; ++i)
 		m_pMeshes[i].SetVisibilityForNormalCameras(bIsVisible);
@@ -1877,7 +1877,7 @@ void TRndModel::SetVisibilityForNormalCameras(bool bIsVisible) // FUNCTION: SHH 
 
 }
 
-void TRndModel::SetVisibilityForReflectionCameras(bool bIsVisible) // FUNCTION: SHH 0x11055e10
+void TRndModel::SetVisibilityForReflectionCameras(bool bIsVisible) // FUNCTION: SHH 0x11055e10 // STUB: SHH360 0x8286d6a8
 {
 	for (unsigned int i = 0; i < m_numMeshes; ++i)
 		m_pMeshes[i].SetVisibilityForReflectionCameras(bIsVisible);
@@ -1887,7 +1887,7 @@ void TRndModel::SetVisibilityForReflectionCameras(bool bIsVisible) // FUNCTION: 
 
 
 
-void TRndModel::SkinPoint(const TRndBoneData* pBoneData, const unsigned int* pBoneIndices, const float* pSkinningWeights, const unsigned int* pSkinningIndices, unsigned int numInfluences, const TVector* pSrcPos, TVector* pOutPos) // FUNCTION: SHH 0x11055e80 // MATCH-PENDING: R17, grouped matrix products preserve 0x111253a0 only with an unconfirmed TVector(n) conversion in one TPlane::Compute branch.
+void TRndModel::SkinPoint(const TRndBoneData* pBoneData, const unsigned int* pBoneIndices, const float* pSkinningWeights, const unsigned int* pSkinningIndices, unsigned int numInfluences, const TVector* pSrcPos, TVector* pOutPos) // FUNCTION: SHH 0x11055e80 // MATCH-PENDING: R17, grouped matrix products preserve 0x111253a0 only with an unconfirmed TVector(n) conversion in one TPlane::Compute branch. // STUB: SHH360 0x8286e578
 {
 
 	ASSERT(pBoneData != NULL);
@@ -1925,7 +1925,7 @@ void TRndModel::SkinPoint(const TRndBoneData* pBoneData, const unsigned int* pBo
 }
 
 
-void TRndModel::SkinCapsules() // FUNCTION: SHH 0x11056080
+void TRndModel::SkinCapsules() // FUNCTION: SHH 0x11056080 // STUB: SHH360 0x8286ea90
 {
 	if (!m_numCapsules)
 		return;
@@ -1973,21 +1973,21 @@ void TRndModel::SkinCapsules() // FUNCTION: SHH 0x11056080
 
 
 
-void TRndModel::RenderMeshLink(unsigned short base, unsigned short& linkTo) // FUNCTION: SHH 0x11056340
+void TRndModel::RenderMeshLink(unsigned short base, unsigned short& linkTo) // FUNCTION: SHH 0x11056340 // STUB: SHH360 0x8286d710
 {
 	m_pMeshes[linkTo].m_flags |= RND_MESH_RENDER_LINKED;
 
 
 
 }
-void TRndModel::RenderMeshUnlink(unsigned short base, unsigned short& linkTo) // FUNCTION: SHH 0x11056390
+void TRndModel::RenderMeshUnlink(unsigned short base, unsigned short& linkTo) // FUNCTION: SHH 0x11056390 // STUB: SHH360 0x8286d730
 {
 	m_pMeshes[linkTo].m_flags &= ~RND_MESH_RENDER_LINKED;
 
 
 
 }
-void TRndModel::RenderMeshUnlinkAll() // FUNCTION: SHH 0x110563e0
+void TRndModel::RenderMeshUnlinkAll() // FUNCTION: SHH 0x110563e0 // STUB: SHH360 0x8286d750
 {
 	for (unsigned int i = 0; i < m_numMeshes; ++i)
 		m_pMeshes[i].m_flags &= ~RND_MESH_RENDER_LINKED;
@@ -1995,7 +1995,7 @@ void TRndModel::RenderMeshUnlinkAll() // FUNCTION: SHH 0x110563e0
 
 
 }
-void TRndModel::Update() // FUNCTION: SHH 0x11056450
+void TRndModel::Update() // FUNCTION: SHH 0x11056450 // STUB: SHH360 0x8286ed00
 {
 	if (m_numMeshes)
 	{
@@ -2029,7 +2029,7 @@ void TRndModel::Update() // FUNCTION: SHH 0x11056450
 
 
 
-void TRndModel::ClearPSDs() // FUNCTION: SHH 0x110566f0
+void TRndModel::ClearPSDs() // FUNCTION: SHH 0x110566f0 // STUB: SHH360 0x8286d790
 {
 	if (!m_pPSDData)
 		return;
@@ -2057,7 +2057,7 @@ void TRndModel::ClearPSDs() // FUNCTION: SHH 0x110566f0
 }
 
 
-void TRndModel::ProcessPSDs() // FUNCTION: SHH 0x110569a0
+void TRndModel::ProcessPSDs() // FUNCTION: SHH 0x110569a0 // STUB: SHH360 0x82871a98
 {
 	if (!m_pPSDData)
 		return;
@@ -2109,14 +2109,14 @@ void TRndModel::ProcessPSDs() // FUNCTION: SHH 0x110569a0
 
 
 
-bool TRndModel::SetMaterialVisibility(const TIDString& name, bool) // FUNCTION: SHH 0x11056d70
+bool TRndModel::SetMaterialVisibility(const TIDString& name, bool) // FUNCTION: SHH 0x11056d70 // STUB: SHH360 0x8286d950
 {
 	return true;
 
 
 }
 
-void TRndModel::SetAsCharacter() // FUNCTION: SHH 0x11056d80
+void TRndModel::SetAsCharacter() // FUNCTION: SHH 0x11056d80 // STUB: SHH360 0x82871ce8
 {
 	unsigned short numMeshes = m_numMeshes;
 	TRndMeshStatic* pMesh = m_pMeshes;
@@ -2136,7 +2136,7 @@ void TRndModel::SetAsCharacter() // FUNCTION: SHH 0x11056d80
 
 
 
-void TRndModel::AddVisualHintToMaterial(const TResource<TRndMaterial>& pMaterial, TRndVisualHint* pHint) // FUNCTION: SHH 0x11056e10
+void TRndModel::AddVisualHintToMaterial(const TResource<TRndMaterial>& pMaterial, TRndVisualHint* pHint) // FUNCTION: SHH 0x11056e10 // STUB: SHH360 0x82871de0
 {
 	const unsigned int threadIdx = 0;
 	m_stateFlags += HAS_VISUAL_HINTS;
@@ -2187,7 +2187,7 @@ void TRndModel::AddVisualHintToMaterial(const TResource<TRndMaterial>& pMaterial
 
 
 
-void TRndModel::RemoveVisualHintFromMaterial(const TResource<TRndMaterial>& pMaterial, eRndVisualHintType hintType) // FUNCTION: SHH 0x11056f90
+void TRndModel::RemoveVisualHintFromMaterial(const TResource<TRndMaterial>& pMaterial, eRndVisualHintType hintType) // FUNCTION: SHH 0x11056f90 // STUB: SHH360 0x8286ef90
 {
 	unsigned short numMeshes = m_numMeshes;
 	TRndMeshStatic* pMesh = m_pMeshes;
@@ -2229,7 +2229,7 @@ void TRndModel::RemoveVisualHintFromMaterial(const TResource<TRndMaterial>& pMat
 
 
 
-void TRndModel::MapUnloadCleanup() // FUNCTION: SHH 0x11057120
+void TRndModel::MapUnloadCleanup() // FUNCTION: SHH 0x11057120 // STUB: SHH360 0x8286d958
 {
 	enum { NUM_VISUAL_HINT_MANAGERS = sizeof(m_visualHints) / sizeof(m_visualHints[0]) };
 	unsigned short numMeshes = m_numMeshes;
@@ -2257,13 +2257,13 @@ void TRndModel::MapUnloadCleanup() // FUNCTION: SHH 0x11057120
 		m_visualHints[i].OnMapUnload();
 }
 
-void TRndModel::MarkForDeletion() // FUNCTION: SHH 0x110571f0
+void TRndModel::MarkForDeletion() // FUNCTION: SHH 0x110571f0 // STUB: SHH360 0x8286da00
 {
 	TRndDeviceManager::AddDeadRenderable(this);
 }
 
 
-inline unsigned int CalcLODBit(float inputScale, float& blendScale) // FUNCTION: SHH 0x11059790
+inline unsigned int CalcLODBit(float inputScale, float& blendScale) // FUNCTION: SHH 0x11059790 // STUB: SHH360 0x8286da08
 {
 	union
 	{
@@ -2291,7 +2291,7 @@ inline unsigned int CalcLODBit(float inputScale, float& blendScale) // FUNCTION:
 
 }
 
-inline float CalcLODScale(TRndStaticRenderable* pRenderable, const TMatrix4& camMtx, const float yProj) // FUNCTION: SHH 0x11059860
+inline float CalcLODScale(TRndStaticRenderable* pRenderable, const TMatrix4& camMtx, const float yProj) // FUNCTION: SHH 0x11059860 // STUB: SHH360 0x8286f368
 {
 	if (pRenderable->m_lodBitField != static_cast<unsigned int>(-1))
 	{
@@ -2310,7 +2310,7 @@ inline float CalcLODScale(TRndStaticRenderable* pRenderable, const TMatrix4& cam
 }
 
 
-void TRndModel::CalculateLODAndBlendScale(const TMatrix4& camMtx, const float verticalScale) // FUNCTION: SHH 0x11057210
+void TRndModel::CalculateLODAndBlendScale(const TMatrix4& camMtx, const float verticalScale) // FUNCTION: SHH 0x11057210 // STUB: SHH360 0x82871ff0
 {
 	if (!IsGhosted() && m_lodBitField != static_cast<unsigned int>(-1))
 	{
@@ -2342,7 +2342,7 @@ void TRndModel::CalculateLODAndBlendScale(const TMatrix4& camMtx, const float ve
 
 }
 
-void TRndModel::SynchronizeForMultiThreading() // FUNCTION: SHH 0x11057390
+void TRndModel::SynchronizeForMultiThreading() // FUNCTION: SHH 0x11057390 // STUB: SHH360 0x828722f0
 {
 }
 
@@ -2467,7 +2467,7 @@ void TRndModel::SynchronizeForMultiThreading() // FUNCTION: SHH 0x11057390
 
 
 
-void TRndModel::ClearTemporaryFlags() // FUNCTION: SHH 0x110573a0
+void TRndModel::ClearTemporaryFlags() // FUNCTION: SHH 0x110573a0 // STUB: SHH360 0x82872490
 {
 	enum { TEMPORARY_STATE_FLAGS = 0x3 };
 	ClearFlags(0, TEMPORARY_STATE_FLAGS);
@@ -2485,7 +2485,7 @@ void TRndModel::ClearTemporaryFlags() // FUNCTION: SHH 0x110573a0
 
 
 
-void TRndModel::ClearSceneManagementFlags() // FUNCTION: SHH 0x11057440
+void TRndModel::ClearSceneManagementFlags() // FUNCTION: SHH 0x11057440 // STUB: SHH360 0x8286da90
 {
 	m_smFlags.SetBits(0);
 
@@ -2498,7 +2498,7 @@ void TRndModel::ClearSceneManagementFlags() // FUNCTION: SHH 0x11057440
 
 
 
-void TRndModel::AddStateFlag(unsigned int flag, const unsigned int threadIndex) // FUNCTION: SHH 0x110574f0
+void TRndModel::AddStateFlag(unsigned int flag, const unsigned int threadIndex) // FUNCTION: SHH 0x110574f0 // STUB: SHH360 0x8286f3d0
 {
 	m_stateFlags[threadIndex] += flag;
 	for (unsigned int i = 0; i < m_numMeshes; ++i)
@@ -2510,7 +2510,7 @@ void TRndModel::AddStateFlag(unsigned int flag, const unsigned int threadIndex) 
 
 }
 
-void TRndModel::RemoveStateFlag(unsigned int flag, const unsigned int threadIndex) // FUNCTION: SHH 0x11057580
+void TRndModel::RemoveStateFlag(unsigned int flag, const unsigned int threadIndex) // FUNCTION: SHH 0x11057580 // STUB: SHH360 0x8286f470
 {
 	m_stateFlags[threadIndex] -= flag;
 	for (unsigned int i = 0; i < m_numMeshes; ++i)
@@ -2522,7 +2522,7 @@ void TRndModel::RemoveStateFlag(unsigned int flag, const unsigned int threadInde
 
 }
 
-void TRndModel::AddAndRemoveStateFlag(unsigned int addFlag, unsigned int removeFlag, const unsigned int threadIndex) // FUNCTION: SHH 0x11057610
+void TRndModel::AddAndRemoveStateFlag(unsigned int addFlag, unsigned int removeFlag, const unsigned int threadIndex) // FUNCTION: SHH 0x11057610 // STUB: SHH360 0x8286f518
 {
 	m_stateFlags[threadIndex] -= removeFlag;
 	m_stateFlags[threadIndex] += addFlag;
@@ -2536,7 +2536,7 @@ void TRndModel::AddAndRemoveStateFlag(unsigned int addFlag, unsigned int removeF
 
 }
 
-void TRndModel::VisualHint_Light(const TRndLight* pLight, TRndProjectorLightShaderConstants* pProjectorConstants) // FUNCTION: SHH 0x110576c0
+void TRndModel::VisualHint_Light(const TRndLight* pLight, TRndProjectorLightShaderConstants* pProjectorConstants) // FUNCTION: SHH 0x110576c0 // STUB: SHH360 0x8286dae8
 {
 	TRndSMData eyeMask(0);
 	eyeMask.SetBit(127);
@@ -2560,35 +2560,35 @@ void TRndModel::VisualHint_Light(const TRndLight* pLight, TRndProjectorLightShad
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x110594f0 ??_ETRndModel@@UAEPAXI@Z
-// FUNCTION: SHH 0x1105a180 ??_ETRndMeshStatic@@UAEPAXI@Z
+// FUNCTION: SHH 0x110594f0 ??_ETRndModel@@UAEPAXI@Z // STUB: SHH360 0x82873b20
+// FUNCTION: SHH 0x1105a180 ??_ETRndMeshStatic@@UAEPAXI@Z // STUB: SHH360 0x8286e0e8
 
 // Out-of-line instances owned by this object.
-// FUNCTION: SHH 0x110595c0 ??0TRndCapsule@@QAE@XZ
-// FUNCTION: SHH 0x110599c0 ?Allocate@?$TResource@UTRndModel@@@@QAE_NPAUTRndModel@@W4RESOURCETYPE@@@Z // The model resource allocator needs the canonical Allocate template and constructor call.
-// FUNCTION: SHH 0x11059b00 ?Contains@?$TArray@PAX@@QBE_NABQAX@Z
+// FUNCTION: SHH 0x110595c0 ??0TRndCapsule@@QAE@XZ // STUB: SHH360 0x8286e188
+// FUNCTION: SHH 0x110599c0 ?Allocate@?$TResource@UTRndModel@@@@QAE_NPAUTRndModel@@W4RESOURCETYPE@@@Z // The model resource allocator needs the canonical Allocate template and constructor call. // STUB: SHH360 0x8286f5f0
+// FUNCTION: SHH 0x11059b00 ?Contains@?$TArray@PAX@@QBE_NABQAX@Z // STUB: SHH360 0x8286dc90
 template bool TArray<void*>::Contains(void* const&) const;
-// FUNCTION: SHH 0x11059b60 ??$array_pool_new@UTRndMeshStatic@@@@YAPAUTRndMeshStatic@@I@Z
+// FUNCTION: SHH 0x11059b60 ??$array_pool_new@UTRndMeshStatic@@@@YAPAUTRndMeshStatic@@I@Z // STUB: SHH360 0x8286dcd8
 template TRndMeshStatic* array_pool_new<TRndMeshStatic>(unsigned int);
-// FUNCTION: SHH 0x11059c70 ??$pool_new@UTRndModel@@@@YAPAUTRndModel@@XZ
+// FUNCTION: SHH 0x11059c70 ??$pool_new@UTRndModel@@@@YAPAUTRndModel@@XZ // STUB: SHH360 0x82872ed0
 template TRndModel* pool_new<TRndModel>();
-// FUNCTION: SHH 0x11059d20 ??$array_pool_new@UTMatrix4@@@@YAPAUTMatrix4@@I@Z
+// FUNCTION: SHH 0x11059d20 ??$array_pool_new@UTMatrix4@@@@YAPAUTMatrix4@@I@Z // STUB: SHH360 0x8286dd88
 template TMatrix4* array_pool_new<TMatrix4>(unsigned int);
-// FUNCTION: SHH 0x11059de0 ??$array_pool_new@M@@YAPAMI@Z
+// FUNCTION: SHH 0x11059de0 ??$array_pool_new@M@@YAPAMI@Z // STUB: SHH360 0x8286ddf0
 template float* array_pool_new<float>(unsigned int);
-// FUNCTION: SHH 0x11059e40 ??$array_pool_new@PAD@@YAPAPADI@Z
+// FUNCTION: SHH 0x11059e40 ??$array_pool_new@PAD@@YAPAPADI@Z // STUB: SHH360 0x8286de58
 template char** array_pool_new<char*>(unsigned int);
-// FUNCTION: SHH 0x11059ea0 ??$pool_new@UTRndBoneData@@@@YAPAUTRndBoneData@@XZ
+// FUNCTION: SHH 0x11059ea0 ??$pool_new@UTRndBoneData@@@@YAPAUTRndBoneData@@XZ // STUB: SHH360 0x8286dec0
 template TRndBoneData* pool_new<TRndBoneData>();
-// FUNCTION: SHH 0x11059ee0 ??$array_pool_new@W4TRndEulerRotOrder@@@@YAPAW4TRndEulerRotOrder@@I@Z
+// FUNCTION: SHH 0x11059ee0 ??$array_pool_new@W4TRndEulerRotOrder@@@@YAPAW4TRndEulerRotOrder@@I@Z // STUB: SHH360 0x8286df10
 template TRndEulerRotOrder* array_pool_new<TRndEulerRotOrder>(unsigned int);
-// FUNCTION: SHH 0x11059f40 ??$array_pool_new@PAI@@YAPAPAII@Z
+// FUNCTION: SHH 0x11059f40 ??$array_pool_new@PAI@@YAPAPAII@Z // STUB: SHH360 0x8286df78
 template unsigned int** array_pool_new<unsigned int*>(unsigned int);
-// FUNCTION: SHH 0x11059fa0 ??$array_pool_new@I@@YAPAII@Z
+// FUNCTION: SHH 0x11059fa0 ??$array_pool_new@I@@YAPAII@Z // STUB: SHH360 0x8286dfe0
 template unsigned int* array_pool_new<unsigned int>(unsigned int);
-// FUNCTION: SHH 0x1105a000 ??$pool_new@UTRndBlendShapeData@@@@YAPAUTRndBlendShapeData@@XZ
+// FUNCTION: SHH 0x1105a000 ??$pool_new@UTRndBlendShapeData@@@@YAPAUTRndBlendShapeData@@XZ // STUB: SHH360 0x8286e048
 template TRndBlendShapeData* pool_new<TRndBlendShapeData>();
-// FUNCTION: SHH 0x1105a040 ??$pool_new@UTRndPSDData@@@@YAPAUTRndPSDData@@XZ
+// FUNCTION: SHH 0x1105a040 ??$pool_new@UTRndPSDData@@@@YAPAUTRndPSDData@@XZ // STUB: SHH360 0x8286e098
 template TRndPSDData* pool_new<TRndPSDData>();
-// FUNCTION: SHH 0x1105a080 ??$array_pool_new@UTRndCapsule@@@@YAPAUTRndCapsule@@I@Z
+// FUNCTION: SHH 0x1105a080 ??$array_pool_new@UTRndCapsule@@@@YAPAUTRndCapsule@@I@Z // STUB: SHH360 0x8286f6a8
 template TRndCapsule* array_pool_new<TRndCapsule>(unsigned int);

@@ -80,7 +80,7 @@ struct TXMLKeypadPuzzleControllerData : public TXMLPuzzleControllerData
 
 struct IInvestigationPuzzle_Keypad : public IInvestigationPuzzleController
 {
-	INSTANCE_DECLARE(IInvestigationPuzzle_Keypad, IInvestigationPuzzleController, true) // FUNCTION: SHH 0x10e897f0 // FUNCTION: SHH 0x10e89820 // FUNCTION: SHH 0x10e898c0 // FUNCTION: SHH 0x10e898f0 // FUNCTION: SHH 0x10e89910
+	INSTANCE_DECLARE(IInvestigationPuzzle_Keypad, IInvestigationPuzzleController, true) // FUNCTION: SHH 0x10e897f0 // FUNCTION: SHH 0x10e89820 // FUNCTION: SHH 0x10e898c0 // FUNCTION: SHH 0x10e898f0 // FUNCTION: SHH 0x10e89910 // FUNCTION: SHH360 0x82b673f8 // FUNCTION: SHH360 0x82b67430 // FUNCTION: SHH360 0x82b674c0 // FUNCTION: SHH360 0x82b66a68 // FUNCTION: SHH360 0x82b66a78
 	IInvestigationPuzzle_Keypad();
 	virtual ~IInvestigationPuzzle_Keypad();
 	virtual void Start();

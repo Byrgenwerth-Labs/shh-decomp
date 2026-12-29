@@ -17,14 +17,14 @@
 
 
 
-TVector2Int TVector2Int::Normal() const // FUNCTION: SHH 0x10c91710
+TVector2Int TVector2Int::Normal() const // FUNCTION: SHH 0x10c91710 // FUNCTION: SHH360 0x82bfdc50
 {
 	TVector2Int v(*this);
 	v.Normalize();
 	return v;
 }
 
-float TVector2Int::Normalize() // FUNCTION: SHH 0x10c91750
+float TVector2Int::Normalize() // FUNCTION: SHH 0x10c91750 // FUNCTION: SHH360 0x82bfdb78
 {
 	float length = sqrtf(static_cast<float>(x) * x + static_cast<float>(y) * y);
 	if (length == 0.0f)
@@ -38,12 +38,12 @@ float TVector2Int::Normalize() // FUNCTION: SHH 0x10c91750
 	return length;
 }
 
-float TVector2Int::Length() const // FUNCTION: SHH 0x10c91830
+float TVector2Int::Length() const // FUNCTION: SHH 0x10c91830 // FUNCTION: SHH360 0x82bfdbf8
 {
 	return sqrt(static_cast<float>(x) * x + static_cast<float>(y) * y);
 }
 
-TVector2Int Normal(const TVector2Int& source) // FUNCTION: SHH 0x10c91890
+TVector2Int Normal(const TVector2Int& source) // FUNCTION: SHH 0x10c91890 // FUNCTION: SHH360 0x82bfdc38
 {
 	TVector2Int v(source);
 	v.Normalize();

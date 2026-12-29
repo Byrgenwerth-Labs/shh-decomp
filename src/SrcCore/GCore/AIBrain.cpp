@@ -35,7 +35,7 @@
 
 
 
-TAIBrain::TAIBrain() // FUNCTION: SHH 0x105f49d0
+TAIBrain::TAIBrain() // FUNCTION: SHH 0x105f49d0 // FUNCTION: SHH360 0x825c7d58
 	: m_pAI(0)
 	, m_iDestNode(0)
 	, m_fLastActionChangeTime(0.0f)
@@ -153,7 +153,7 @@ TAIBrain::TAIBrain() // FUNCTION: SHH 0x105f49d0
 		m_AttackZones[i] = 0;
 }
 
-TAIBrain::~TAIBrain() // FUNCTION: SHH 0x105f5170
+TAIBrain::~TAIBrain() // FUNCTION: SHH 0x105f5170 // FUNCTION: SHH360 0x825c8030
 {
 
 }
@@ -166,7 +166,7 @@ TAIBrain::~TAIBrain() // FUNCTION: SHH 0x105f5170
 
 
 
-void TAIBrain::Initialize(TAI* pAI) // FUNCTION: SHH 0x105f51a0
+void TAIBrain::Initialize(TAI* pAI) // FUNCTION: SHH 0x105f51a0 // FUNCTION: SHH360 0x825c7958
 {
 	m_pAI = pAI;
 }
@@ -179,7 +179,7 @@ void TAIBrain::Initialize(TAI* pAI) // FUNCTION: SHH 0x105f51a0
 
 
 
-TIDString TAIBrain::Get_AggressionLevelName() // FUNCTION: SHH 0x105f51c0
+TIDString TAIBrain::Get_AggressionLevelName() // FUNCTION: SHH 0x105f51c0 // FUNCTION: SHH360 0x825c7b28
 {
 	TAIDB_ConstantsRecord* pConstants = TAIDatabaseMgr::GetInstance()->GetConstantsRecord();
 	ASSERT(pConstants);
@@ -206,7 +206,7 @@ TIDString TAIBrain::Get_AggressionLevelName() // FUNCTION: SHH 0x105f51c0
 
 
 
-void TAIBrain::OnMapUnload() // FUNCTION: SHH 0x105f5310
+void TAIBrain::OnMapUnload() // FUNCTION: SHH 0x105f5310 // FUNCTION: SHH360 0x825c7ab8
 {
 
 	m_pDestHint = 0;
@@ -235,7 +235,7 @@ void TAIBrain::OnMapUnload() // FUNCTION: SHH 0x105f5310
 
 
 
-void TAIBrain::Script_Setup() // FUNCTION: SHH 0x105f5430
+void TAIBrain::Script_Setup() // FUNCTION: SHH 0x105f5430 // FUNCTION: SHH360 0x825c7960
 {
 
 
@@ -277,15 +277,15 @@ void TAIBrain::Script_Setup() // FUNCTION: SHH 0x105f5430
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x105f56d0 ??_GTAIBrain@@UAEPAXI@Z
+// FUNCTION: SHH 0x105f56d0 ??_GTAIBrain@@UAEPAXI@Z // FUNCTION: SHH360 0x825c8048
 
 
-// FUNCTION: SHH 0x105f5710 ??0?$TArray@UTDebugLine@TAIBrain@@@@QAE@XZ
+// FUNCTION: SHH 0x105f5710 ??0?$TArray@UTDebugLine@TAIBrain@@@@QAE@XZ // FUNCTION: SHH360 0x825c7968
 template TArray<TAIBrain::TDebugLine>::TArray();
-// FUNCTION: SHH 0x105f5790 ??1?$TArray@UTDebugLine@TAIBrain@@@@UAE@XZ
+// FUNCTION: SHH 0x105f5790 ??1?$TArray@UTDebugLine@TAIBrain@@@@UAE@XZ // FUNCTION: SHH360 0x825c7c28
 template TArray<TAIBrain::TDebugLine>::~TArray();
-// FUNCTION: SHH 0x105f58a0 ?OnHeapSwitch@?$TArray@UTDebugLine@TAIBrain@@@@UAEXXZ
+// FUNCTION: SHH 0x105f58a0 ?OnHeapSwitch@?$TArray@UTDebugLine@TAIBrain@@@@UAEXXZ // FUNCTION: SHH360 0x825c79c0
 template void TArray<TAIBrain::TDebugLine>::OnHeapSwitch();
-// FUNCTION: SHH 0x105f58e0 ?OnHeapReset@?$TArray@UTDebugLine@TAIBrain@@@@UAEXXZ
+// FUNCTION: SHH 0x105f58e0 ?OnHeapReset@?$TArray@UTDebugLine@TAIBrain@@@@UAEXXZ // FUNCTION: SHH360 0x825c7ca0
 template void TArray<TAIBrain::TDebugLine>::OnHeapReset();
-// FUNCTION: SHH 0x105f59c0 ??_E?$TArray@UTDebugLine@TAIBrain@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x105f59c0 ??_E?$TArray@UTDebugLine@TAIBrain@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825c7d08

@@ -6,9 +6,9 @@
 #include "StdTimer.h"
 const float LETTERBOX_DEFAULT_SIZE = 0.217f;
 
-INSTANCE_IMPLEMENT(ILetterBox, IEntity) // FUNCTION: SHH 0x104b00e0 // FUNCTION: SHH 0x104b00f0 // FUNCTION: SHH 0x104b0100 // FUNCTION: SHH 0x104b0110 // FUNCTION: SHH 0x104b0120
+INSTANCE_IMPLEMENT(ILetterBox, IEntity) // FUNCTION: SHH 0x104b00e0 // FUNCTION: SHH 0x104b00f0 // FUNCTION: SHH 0x104b0100 // FUNCTION: SHH 0x104b0110 // FUNCTION: SHH 0x104b0120 // FUNCTION: SHH360 0x824ed9c8 // FUNCTION: SHH360 0x824ed9d8 // FUNCTION: SHH360 0x824ed9e8 // FUNCTION: SHH360 0x824ed9f0 // STUB: SHH360 0x824eda00
 
-ILetterBox::ILetterBox() // FUNCTION: SHH 0x104b0160
+ILetterBox::ILetterBox() // FUNCTION: SHH 0x104b0160 // FUNCTION: SHH360 0x824eda30
 {
 
 
@@ -19,12 +19,12 @@ ILetterBox::ILetterBox() // FUNCTION: SHH 0x104b0160
 	m_fTweenTimeLeft = 0.0f;
 }
 
-void ILetterBox::CleanupSingleton() // FUNCTION: SHH 0x104b01e0
+void ILetterBox::CleanupSingleton() // FUNCTION: SHH 0x104b01e0 // FUNCTION: SHH360 0x824ee0b0
 {
 	Activate(false, 0.0f, LETTERBOX_DEFAULT_SIZE);
 }
 
-void ILetterBox::Activate(bool bActivate, float fTween, float fSize) // FUNCTION: SHH 0x104b0210
+void ILetterBox::Activate(bool bActivate, float fTween, float fSize) // FUNCTION: SHH 0x104b0210 // STUB: SHH360 0x824edac8
 {
 	if (fSize > 0.5f)
 	{
@@ -111,7 +111,7 @@ void ILetterBox::Activate(bool bActivate, float fTween, float fSize) // FUNCTION
 
 }
 
-void ILetterBox::InstantOpen() // FUNCTION: SHH 0x104b0560
+void ILetterBox::InstantOpen() // FUNCTION: SHH 0x104b0560 // FUNCTION: SHH360 0x824edc70
 {
 	m_nState = LETTERBOX_OPEN;
 	m_fTweenTimeLeft = 0.0f;
@@ -119,7 +119,7 @@ void ILetterBox::InstantOpen() // FUNCTION: SHH 0x104b0560
 }
 #include "../../../Slayer/Engine/eGraphics/Helpers/Rnd2DPrim.h"
 #include "../../../Slayer/Engine/eGraphics/system/rndDeviceManager.h"
-void ILetterBox::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104b05a0
+void ILetterBox::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104b05a0 // STUB: SHH360 0x824ee0c8
 { TScopeTimer st_ILetterBox(__FILE__, __LINE__, "ILetterBox");
 
 
@@ -183,12 +183,12 @@ void ILetterBox::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104b05a0
 
 }
 
-bool ILetterBox::IsClosed() const // FUNCTION: SHH 0x104b09b0
+bool ILetterBox::IsClosed() const // FUNCTION: SHH 0x104b09b0 // FUNCTION: SHH360 0x824edc98
 {
 	return m_nState == LETTERBOX_CLOSING || m_nState == LETTERBOX_CLOSED;
 }
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x104b0d50 ??_EILetterBox@@UAEPAXI@Z
-// FUNCTION: SHH 0x104b10e0 ??_E?$TScriptDefTemplate@UILetterBox@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x104b0d50 ??_EILetterBox@@UAEPAXI@Z // FUNCTION: SHH360 0x824ee060
+// FUNCTION: SHH 0x104b10e0 ??_E?$TScriptDefTemplate@UILetterBox@@@@UAEPAXI@Z // STUB: SHH360 0x824eded8

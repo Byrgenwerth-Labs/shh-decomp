@@ -136,8 +136,8 @@ protected:
 
 // GetElapsedTime and GetLastDelta keep their asserts on lines 139 and 140, as retail's __LINE__ shows.
 
-inline float TAIMgr::GetElapsedTime() { ASSERT(s_pTimeMgr); return s_pTimeMgr->GetElapsedTime(); } // FUNCTION: SHH 0x105f6a70
-inline float TAIMgr::GetLastDelta() { ASSERT(s_pTimeMgr); return s_pTimeMgr->GetLastDelta(); } // FUNCTION: SHH 0x105ed3b0
+inline float TAIMgr::GetElapsedTime() { ASSERT(s_pTimeMgr); return s_pTimeMgr->GetElapsedTime(); } // FUNCTION: SHH 0x105f6a70 // FUNCTION: SHH360 0x825c8c90
+inline float TAIMgr::GetLastDelta() { ASSERT(s_pTimeMgr); return s_pTimeMgr->GetLastDelta(); } // FUNCTION: SHH 0x105ed3b0 // FUNCTION: SHH360 0x825bdf70
 
 
 #endif

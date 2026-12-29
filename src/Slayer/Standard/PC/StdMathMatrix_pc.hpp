@@ -5,7 +5,9 @@
 #include "../StdMathTrig.h"
 #include "../StdAssert.h"
 #include "../Standard.h"
+#ifndef _XBOX
 #include <xmmintrin.h>
+#endif
 
 
 
@@ -92,9 +94,10 @@ inline void TMatrix4::ExtractScale(TVector* pDst)
 
 // ORIGINAL-ASM: the SSE path is a hand-written __asm block (esi loaded from pMat; movups, shufps, mulps, addps through the
 // function-static g_rgf1); the C fallback beside it is compiled
-inline void Matrix3Transform(TVector* pDst, const TMatrix3* pMat, const TVector* pVector) // FUNCTION: SHH 0x1007f570 // ORIGINAL-ASM: original PC inline __asm SSE transform (checked <xmmintrin.h> under /O2 /Ob2: forces ebp + and esp,-16, CSEs g_rgf1 load, uses xmm0-xmm3; retail has no ebp/alignment, reloads g_rgf1 3x into xmm3, uses xmm4-xmm6; X360 uses scalar stdmathmatrix_x360.hpp:95-101); needs owner ruling on counting ORIGINAL-ASM functions
+inline void Matrix3Transform(TVector* pDst, const TMatrix3* pMat, const TVector* pVector) // FUNCTION: SHH 0x1007f570 // ORIGINAL-ASM: original PC inline __asm SSE transform (checked <xmmintrin.h> under /O2 /Ob2: forces ebp + and esp,-16, CSEs g_rgf1 load, uses xmm0-xmm3; retail has no ebp/alignment, reloads g_rgf1 3x into xmm3, uses xmm4-xmm6; X360 uses scalar stdmathmatrix_x360.hpp:95-101); needs owner ruling on counting ORIGINAL-ASM functions // STUB: SHH360 0x822562c8
 {
 	ASSERT(pDst != pVector);
+#ifndef _XBOX
 	if (g_bUseSSE)
 	{
 		static __declspec(align(16)) float g_rgf1[4];
@@ -125,6 +128,7 @@ inline void Matrix3Transform(TVector* pDst, const TMatrix3* pMat, const TVector*
 		pDst->z = g_rgf1[2];
 	}
 	else
+#endif
 	{
 		pDst->x = pMat->rx.x * pVector->x + pMat->ry.x * pVector->y + pMat->rz.x * pVector->z;
 		pDst->y = pMat->rx.y * pVector->x + pMat->ry.y * pVector->y + pMat->rz.y * pVector->z;
@@ -134,8 +138,9 @@ inline void Matrix3Transform(TVector* pDst, const TMatrix3* pMat, const TVector*
 
 // ORIGINAL-ASM: the SSE path is a hand-written __asm block (esi loaded from pMat; movups, shufps, mulps, addps through two
 // aligned local arrays); the C fallback beside it is compiled
-inline void Matrix4Transform(TVector* pDst, const TMatrix4* pMat, const TVector* pVector) // FUNCTION: SHH 0x1007fa20 // ORIGINAL-ASM: original PC inline __asm SSE transform (checked <xmmintrin.h> under /O2 /Ob2: loads rgf1 once, uses xmm0-xmm3, no esi save, frame 0x20; retail reloads rgf1 3x into xmm3, uses xmm4-xmm7, saves/reloads esi, frame 0x2c; X360 uses scalar stdmathmatrix_x360.hpp:205-215); needs owner ruling on counting ORIGINAL-ASM functions
+inline void Matrix4Transform(TVector* pDst, const TMatrix4* pMat, const TVector* pVector) // FUNCTION: SHH 0x1007fa20 // ORIGINAL-ASM: original PC inline __asm SSE transform (checked <xmmintrin.h> under /O2 /Ob2: loads rgf1 once, uses xmm0-xmm3, no esi save, frame 0x20; retail reloads rgf1 3x into xmm3, uses xmm4-xmm7, saves/reloads esi, frame 0x2c; X360 uses scalar stdmathmatrix_x360.hpp:205-215); needs owner ruling on counting ORIGINAL-ASM functions // STUB: SHH360 0x82297960
 {
+#ifndef _XBOX
 	if (g_bUseSSE)
 	{
 		__declspec(align(16)) float rgf1[4];
@@ -172,6 +177,7 @@ inline void Matrix4Transform(TVector* pDst, const TMatrix4* pMat, const TVector*
 		pDst->z = rgf1[2];
 	}
 	else
+#endif
 	{
 		float x = pVector->x;
 		float y = pVector->y;

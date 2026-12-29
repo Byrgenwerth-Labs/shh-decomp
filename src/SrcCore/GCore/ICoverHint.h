@@ -9,7 +9,7 @@ struct TAICoverWallInfo { EAIWallType eWallType; bool bAtLeftEdge; bool bAtRight
 
 struct ICoverHint : public IAIHint
 {
-	INSTANCE_DECLARE(ICoverHint, IAIHint, true) // FUNCTION: SHH 0x106c3fa0 // FUNCTION: SHH 0x106c3fd0 // FUNCTION: SHH 0x106c4000 // FUNCTION: SHH 0x106c4020 // The RTTI and editor-type methods await byte and vtable checks.
+	INSTANCE_DECLARE(ICoverHint, IAIHint, true) // FUNCTION: SHH 0x106c3fa0 // FUNCTION: SHH 0x106c3fd0 // FUNCTION: SHH 0x106c4000 // FUNCTION: SHH 0x106c4020 // The RTTI and editor-type methods await byte and vtable checks. // FUNCTION: SHH360 0x82658298 // FUNCTION: SHH360 0x826582d0 // FUNCTION: SHH360 0x82657cb0 // FUNCTION: SHH360 0x82657cc0
 	ICoverHint();
 	virtual ~ICoverHint();
 	virtual bool Init();

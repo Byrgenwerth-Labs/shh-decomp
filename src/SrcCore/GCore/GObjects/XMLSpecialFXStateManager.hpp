@@ -11,7 +11,7 @@
 
 struct TXMLStateManager
 {
-	TXMLStateManager() // FUNCTION: SHH 0x1081ae00
+	TXMLStateManager() // FUNCTION: SHH 0x1081ae00 // FUNCTION: SHH360 0x82756b40
 		: m_DepthOfField(m_RND_DepthOfField),
 		  m_Fog(m_RND_Fog),
 		  m_CinemaFilterTint(m_RND_CinemaFilters),
@@ -78,7 +78,7 @@ private:
 
 
 
-IDisplayObject& TXMLStateManager::GetDisplayObjectByEffectType(XMLSpecialFXType type) // FUNCTION: SHH 0x108179a0
+IDisplayObject& TXMLStateManager::GetDisplayObjectByEffectType(XMLSpecialFXType type) // FUNCTION: SHH 0x108179a0 // FUNCTION: SHH360 0x82752938
 {
 	switch (type)
 	{
@@ -140,7 +140,7 @@ IDisplayObject& TXMLStateManager::GetDisplayObjectByEffectType(XMLSpecialFXType 
 	}
 }
 
-void TXMLStateManager::Init(const TXMLSpecialFX* effect) // FUNCTION: SHH 0x10817b90
+void TXMLStateManager::Init(const TXMLSpecialFX* effect) // FUNCTION: SHH 0x10817b90 // FUNCTION: SHH360 0x82752b40
 {
 	if (!IsValidXMLSpecialFXType(effect->GetType()))
 		return;
@@ -149,31 +149,31 @@ void TXMLStateManager::Init(const TXMLSpecialFX* effect) // FUNCTION: SHH 0x1081
 	GetDisplayObjectByEffectType(effect->GetType()).Init(effect);
 }
 
-void TXMLStateManager::Reset() // FUNCTION: SHH 0x10817c30
+void TXMLStateManager::Reset() // FUNCTION: SHH 0x10817c30 // FUNCTION: SHH360 0x82752bb8
 {
 	for (int i = XML_SFX_FIRST; i < XML_SFX_COUNT; ++i)
 		GetDisplayObjectByEffectType(static_cast<XMLSpecialFXType>(i)).Reset();
 }
 
-void TXMLStateManager::ReleaseAll() // FUNCTION: SHH 0x10817c80
+void TXMLStateManager::ReleaseAll() // FUNCTION: SHH 0x10817c80 // FUNCTION: SHH360 0x82752c18
 {
 	for (int i = XML_SFX_FIRST; i < XML_SFX_COUNT; ++i)
 		GetDisplayObjectByEffectType(static_cast<XMLSpecialFXType>(i)).Release();
 }
 
-void TXMLStateManager::HandleMapUnload() // FUNCTION: SHH 0x10817cd0
+void TXMLStateManager::HandleMapUnload() // FUNCTION: SHH 0x10817cd0 // FUNCTION: SHH360 0x82752c78
 {
 	for (int i = XML_SFX_FIRST; i < XML_SFX_COUNT; ++i)
 		GetDisplayObjectByEffectType(static_cast<XMLSpecialFXType>(i)).OnMapUnload();
 }
 
-void TXMLStateManager::PreCache(const TXMLSpecialFX* effect) // FUNCTION: SHH 0x10817d20
+void TXMLStateManager::PreCache(const TXMLSpecialFX* effect) // FUNCTION: SHH 0x10817d20 // FUNCTION: SHH360 0x82746c48
 {
 	if (!IsValidXMLSpecialFXType(effect->GetType()))
 		return;
 }
 
-void TXMLStateManager::Push(const TXMLSpecialFX* effect, int channel) // FUNCTION: SHH 0x10817d90
+void TXMLStateManager::Push(const TXMLSpecialFX* effect, int channel) // FUNCTION: SHH 0x10817d90 // FUNCTION: SHH360 0x82752cd8
 {
 	if (!IsValidXMLSpecialFXType(effect->GetType()))
 		return;
@@ -182,7 +182,7 @@ void TXMLStateManager::Push(const TXMLSpecialFX* effect, int channel) // FUNCTIO
 	GetDisplayObjectByEffectType(effect->GetType()).PushNewState(effect, channel);
 }
 
-bool TXMLStateManager::IsCurrentTarget(const TXMLSpecialFX* effect) // FUNCTION: SHH 0x10817e30
+bool TXMLStateManager::IsCurrentTarget(const TXMLSpecialFX* effect) // FUNCTION: SHH 0x10817e30 // FUNCTION: SHH360 0x82752d58
 {
 	if (!IsValidXMLSpecialFXType(effect->GetType()))
 		return false;
@@ -191,13 +191,13 @@ bool TXMLStateManager::IsCurrentTarget(const TXMLSpecialFX* effect) // FUNCTION:
 	return GetDisplayObjectByEffectType(effect->GetType()).IsCurrentTarget(effect);
 }
 
-void TXMLStateManager::ClearChannel(int channel) // FUNCTION: SHH 0x10817ed0
+void TXMLStateManager::ClearChannel(int channel) // FUNCTION: SHH 0x10817ed0 // FUNCTION: SHH360 0x82755dc8
 {
 	for (int i = XML_SFX_FIRST; i < XML_SFX_COUNT; ++i)
 		ClearChannel(static_cast<XMLSpecialFXType>(i), channel);
 }
 
-void TXMLStateManager::ClearChannel(XMLSpecialFXType type, int channel) // FUNCTION: SHH 0x10817f10
+void TXMLStateManager::ClearChannel(XMLSpecialFXType type, int channel) // FUNCTION: SHH 0x10817f10 // FUNCTION: SHH360 0x82752de0
 {
 	if (channel == 0)
 	{
@@ -208,14 +208,14 @@ void TXMLStateManager::ClearChannel(XMLSpecialFXType type, int channel) // FUNCT
 	GetDisplayObjectByEffectType(type).ClearChannel(channel);
 }
 
-void TXMLStateManager::ClearEffectToGlobal(XMLSpecialFXType type) // FUNCTION: SHH 0x10817fc0
+void TXMLStateManager::ClearEffectToGlobal(XMLSpecialFXType type) // FUNCTION: SHH 0x10817fc0 // FUNCTION: SHH360 0x82752e98
 {
 	IDisplayObject& displayObj = GetDisplayObjectByEffectType(type);
 	for (int i = 1; i < XMLSpecialFXConstants::NUMBER_OF_CHANNELS; ++i)
 		displayObj.ClearChannel(i);
 }
 
-void TXMLStateManager::Tick(float elapsed) // FUNCTION: SHH 0x10818010
+void TXMLStateManager::Tick(float elapsed) // FUNCTION: SHH 0x10818010 // FUNCTION: SHH360 0x82752ef8
 {
 	for (int i = XML_SFX_FIRST; i < XML_SFX_COUNT; ++i)
 		GetDisplayObjectByEffectType(static_cast<XMLSpecialFXType>(i)).Tick(elapsed);

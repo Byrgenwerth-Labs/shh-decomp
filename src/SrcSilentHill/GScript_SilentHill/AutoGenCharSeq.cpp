@@ -1877,7 +1877,7 @@ static scripting::TScriptCharacterSequenceInfo s_AutoGenCharSeqInfo[] =
 
 
 
-scripting::TScriptCharacterSequenceInfo* GetScriptCharacterSequenceInfo() // FUNCTION: SHH 0x10ed9b40
+scripting::TScriptCharacterSequenceInfo* GetScriptCharacterSequenceInfo() // FUNCTION: SHH 0x10ed9b40 // STUB: SHH360 0x82b9e058
 {
 	return s_AutoGenCharSeqInfo;
 }

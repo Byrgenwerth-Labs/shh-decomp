@@ -13,7 +13,7 @@ struct TMatrix4;
 
 struct TFXMeshTemplate : public TFXTemplate
 {
-	RTTI_DECLARE_NO_ID(TFXMeshTemplate, TFXTemplate) // FUNCTION: SHH 0x11013d10 // FUNCTION: SHH 0x11013d40 // FUNCTION: SHH 0x11013dc0 // FUNCTION: SHH 0x11013df0
+	RTTI_DECLARE_NO_ID(TFXMeshTemplate, TFXTemplate) // FUNCTION: SHH 0x11013d10 // FUNCTION: SHH 0x11013d40 // FUNCTION: SHH 0x11013dc0 // FUNCTION: SHH 0x11013df0 // FUNCTION: SHH360 0x82842ce0 // FUNCTION: SHH360 0x82842d18 // FUNCTION: SHH360 0x82842da8 // FUNCTION: SHH360 0x82842c78
 	TString m_strMeshName;
 	TString m_strMeshFilename;
 	TString m_strBoneAnimFilename;
@@ -31,10 +31,10 @@ struct TFXMeshTemplate : public TFXTemplate
 	TFXMeshTemplate();
 
 	virtual ~TFXMeshTemplate();
-	virtual TFXType GetType() const { return FXMESH; } // FUNCTION: SHH 0x11013e10
-	virtual const char* GetName() const { return *m_strMeshFilename; } // FUNCTION: SHH 0x11013e30
-	virtual void SetName(const char* pszName) { m_strMeshFilename.Set("%s", pszName); } // FUNCTION: SHH 0x11013e50
-	virtual bool IsNamed(const char* pszNameToCheck) const { return StrICmp(*m_strMeshName, pszNameToCheck) == 0; } // FUNCTION: SHH 0x11013e80
+	virtual TFXType GetType() const { return FXMESH; } // FUNCTION: SHH 0x11013e10 // FUNCTION: SHH360 0x82842c88
+	virtual const char* GetName() const { return *m_strMeshFilename; } // FUNCTION: SHH 0x11013e30 // FUNCTION: SHH360 0x82842de0
+	virtual void SetName(const char* pszName) { m_strMeshFilename.Set("%s", pszName); } // FUNCTION: SHH 0x11013e50 // FUNCTION: SHH360 0x82842c90
+	virtual bool IsNamed(const char* pszNameToCheck) const { return StrICmp(*m_strMeshName, pszNameToCheck) == 0; } // FUNCTION: SHH 0x11013e80 // FUNCTION: SHH360 0x82842de8
 	virtual bool PreCache();
 	virtual void Serialize(TArchive& aArchive);
 	bool isAdditive() const;

@@ -21,7 +21,7 @@ static inline TResourceManager* IResource() { return IStandard->base.pIF->pRes; 
 
 
 
-TRndTextureProcedure* TRndTextureProcedureList::FindProcedure(TRndTextureProcedure::ProcedureType type) // FUNCTION: SHH 0x1106ea10
+TRndTextureProcedure* TRndTextureProcedureList::FindProcedure(TRndTextureProcedure::ProcedureType type) // FUNCTION: SHH 0x1106ea10 // STUB: SHH360 0x828844a0
 {
 	for (int i = 0; i < m_ProcedureList.Length(); ++i)
 	{
@@ -33,7 +33,7 @@ TRndTextureProcedure* TRndTextureProcedureList::FindProcedure(TRndTextureProcedu
 }
 
 
-TRndTextureProcedure* TRndTextureProcedureList::FindProcedure(const TIDString& idsName) // FUNCTION: SHH 0x1106ea70
+TRndTextureProcedure* TRndTextureProcedureList::FindProcedure(const TIDString& idsName) // FUNCTION: SHH 0x1106ea70 // STUB: SHH360 0x82884560
 {
 	for (int i = 0; i < m_ProcedureList.Length(); ++i)
 	{
@@ -46,7 +46,7 @@ TRndTextureProcedure* TRndTextureProcedureList::FindProcedure(const TIDString& i
 
 
 
-void TRndTextureProcedureList::AddProcedure(TRndTextureProcedure* pProcedure) // FUNCTION: SHH 0x1106eb60
+void TRndTextureProcedureList::AddProcedure(TRndTextureProcedure* pProcedure) // FUNCTION: SHH 0x1106eb60 // STUB: SHH360 0x828851a8
 {
 	ASSERT(!m_ProcedureList.Contains( pProcedure ));
 
@@ -61,7 +61,7 @@ void TRndTextureProcedureList::AddProcedure(TRndTextureProcedure* pProcedure) //
 
 
 
-void TRndTextureProcedureList::RemoveProcedure(TRndTextureProcedure* pProcedure) // FUNCTION: SHH 0x1106ebf0
+void TRndTextureProcedureList::RemoveProcedure(TRndTextureProcedure* pProcedure) // FUNCTION: SHH 0x1106ebf0 // STUB: SHH360 0x82885298
 {
 	ASSERT(m_ProcedureList.Contains( pProcedure ));
 
@@ -75,7 +75,7 @@ void TRndTextureProcedureList::RemoveProcedure(TRndTextureProcedure* pProcedure)
 
 
 
-void TRndTextureProcedureList::ClearList() // FUNCTION: SHH 0x1106ec80
+void TRndTextureProcedureList::ClearList() // FUNCTION: SHH 0x1106ec80 // STUB: SHH360 0x82885388
 {
 	for (int i = m_ProcedureList.Length() - 1; i >= 0; --i)
 		RemoveProcedure(m_ProcedureList[i]);
@@ -84,7 +84,7 @@ void TRndTextureProcedureList::ClearList() // FUNCTION: SHH 0x1106ec80
 
 
 
-inline TRndTextureProcedure* TRndTextureProcedureConstructor::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x1106fe60
+inline TRndTextureProcedure* TRndTextureProcedureConstructor::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x1106fe60 // STUB: SHH360 0x82883e48
 {
 	if (StrICmp(name, "TRndTextureProcedure") == 0)
 	{
@@ -103,7 +103,7 @@ inline TRndTextureProcedure* TRndTextureProcedureConstructor::operator()(TXMLPro
 		TRndTextureProcedure_DynamicWater* pProc = new TRndTextureProcedure_DynamicWater(); pProc->XML_Serialize(f); return pProc;
 	}
 	return 0;
-}void TRndTextureProcedureList::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1106ece0
+}void TRndTextureProcedureList::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1106ece0 // FUNCTION: SHH360 0x82885790
 {
 
 
@@ -121,7 +121,7 @@ inline TRndTextureProcedure* TRndTextureProcedureConstructor::operator()(TXMLPro
 
 
 
-void TRndTextureProcedureList::PopulateFromXML(const char* filename) // FUNCTION: SHH 0x1106ed80
+void TRndTextureProcedureList::PopulateFromXML(const char* filename) // FUNCTION: SHH 0x1106ed80 // FUNCTION: SHH360 0x82885ae0
 {
 
 
@@ -149,7 +149,7 @@ void TRndTextureProcedureList::PopulateFromXML(const char* filename) // FUNCTION
 	IResource()->Unlock(textReader);
 
 }
-void TRndTextureProcedureList::SynchronizeForMultithreading() // FUNCTION: SHH 0x1106f010
+void TRndTextureProcedureList::SynchronizeForMultithreading() // FUNCTION: SHH 0x1106f010 // STUB: SHH360 0x82885450
 {
 }
 
@@ -171,7 +171,7 @@ void TRndTextureProcedureList::SynchronizeForMultithreading() // FUNCTION: SHH 0
 
 
 
-TRndTextureProcedureList::~TRndTextureProcedureList() // FUNCTION: SHH 0x1106f020
+TRndTextureProcedureList::~TRndTextureProcedureList() // FUNCTION: SHH 0x1106f020 // STUB: SHH360 0x82884a18
 {
 
 
@@ -182,29 +182,29 @@ TRndTextureProcedureList::~TRndTextureProcedureList() // FUNCTION: SHH 0x1106f02
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1106fa20 ??_E?$TArray@PAVTRndTextureProcedure@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1106f270 ?GetName@TRndTextureProcedure@@QBE?AUTIDString@@XZ
-// FUNCTION: SHH 0x1106f2c0 ?ReferenceCountDecrement@TRndTextureProcedure@@QAEXXZ
-// FUNCTION: SHH 0x1106f3a0 ??1?$TArray@PAVTRndTextureProcedure@@@@UAE@XZ
-// FUNCTION: SHH 0x1106f490 ?Clear@?$TArray@PAVTRndTextureProcedure@@@@QAEXXZ
-// FUNCTION: SHH 0x1106f510 ?OnHeapSwitch@?$TArray@PAVTRndTextureProcedure@@@@UAEXXZ
-// FUNCTION: SHH 0x1106f550 ?OnHeapReset@?$TArray@PAVTRndTextureProcedure@@@@UAEXXZ
-// FUNCTION: SHH 0x1106f610 ?Add@?$TArray@PAVTRndTextureProcedure@@@@QAEHABQAVTRndTextureProcedure@@@Z
-// FUNCTION: SHH 0x1106f770 ?Contains@?$TArray@PAVTRndTextureProcedure@@@@QBE_NABQAVTRndTextureProcedure@@@Z
-// FUNCTION: SHH 0x1106f7d0 ??$XML_ElementInstanceList@VTRndTextureProcedure@@UTRndTextureProcedureConstructor@@@TXMLPropertyFormatter@@QAEXABUTRndTextureProcedureConstructor@@AAU?$TArray@PAVTRndTextureProcedure@@@@H@Z
-// FUNCTION: SHH 0x1106f930 ??$XML_DeserializeText@UTRndTextureProcedureList@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTRndTextureProcedureList@@AAUTTextReader@@PAUTSaxParserInterface@@@Z
+// FUNCTION: SHH 0x1106fa20 ??_E?$TArray@PAVTRndTextureProcedure@@@@UAEPAXI@Z // FUNCTION: SHH360 0x828847c0
+// FUNCTION: SHH 0x1106f270 ?GetName@TRndTextureProcedure@@QBE?AUTIDString@@XZ // STUB: SHH360 0x82883d50
+// FUNCTION: SHH 0x1106f2c0 ?ReferenceCountDecrement@TRndTextureProcedure@@QAEXXZ // STUB: SHH360 0x82883d90
+// FUNCTION: SHH 0x1106f3a0 ??1?$TArray@PAVTRndTextureProcedure@@@@UAE@XZ // FUNCTION: SHH360 0x82884678
+// FUNCTION: SHH 0x1106f490 ?Clear@?$TArray@PAVTRndTextureProcedure@@@@QAEXXZ // FUNCTION: SHH360 0x82884710
+// FUNCTION: SHH 0x1106f510 ?OnHeapSwitch@?$TArray@PAVTRndTextureProcedure@@@@UAEXXZ // FUNCTION: SHH360 0x828846f0
+// FUNCTION: SHH 0x1106f550 ?OnHeapReset@?$TArray@PAVTRndTextureProcedure@@@@UAEXXZ // FUNCTION: SHH360 0x82884758
+// FUNCTION: SHH 0x1106f610 ?Add@?$TArray@PAVTRndTextureProcedure@@@@QAEHABQAVTRndTextureProcedure@@@Z // FUNCTION: SHH360 0x82884f60
+// FUNCTION: SHH 0x1106f770 ?Contains@?$TArray@PAVTRndTextureProcedure@@@@QBE_NABQAVTRndTextureProcedure@@@Z // FUNCTION: SHH360 0x82884028
+// FUNCTION: SHH 0x1106f7d0 ??$XML_ElementInstanceList@VTRndTextureProcedure@@UTRndTextureProcedureConstructor@@@TXMLPropertyFormatter@@QAEXABUTRndTextureProcedureConstructor@@AAU?$TArray@PAVTRndTextureProcedure@@@@H@Z // STUB: SHH360 0x828856f0
+// FUNCTION: SHH 0x1106f930 ??$XML_DeserializeText@UTRndTextureProcedureList@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTRndTextureProcedureList@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x82885a20
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TRndTextureProcedureList>(char const*, TRndTextureProcedureList&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x1106fa60 ?At@?$TArray@PAVTRndTextureProcedure@@@@QAEAAPAVTRndTextureProcedure@@H@Z
-// FUNCTION: SHH 0x1106fb50 ?Remove@?$TArray@PAVTRndTextureProcedure@@@@QAE_NH@Z
-// FUNCTION: SHH 0x1106fbc0 ?Idx@?$TArray@PAVTRndTextureProcedure@@@@QBEHABQAVTRndTextureProcedure@@@Z
-// FUNCTION: SHH 0x1106fc20 ?Expand@?$TArray@PAVTRndTextureProcedure@@@@AAEXH@Z
-// FUNCTION: SHH 0x1106fcc0 ?MoveToNewBuffer@?$TArray@PAVTRndTextureProcedure@@@@AAEXXZ
-// FUNCTION: SHH 0x1106fd70 ??$XML_ElementInstanceList@VTRndTextureProcedure@@UTRndTextureProcedureConstructor@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTRndTextureProcedureConstructor@@AAU?$TArray@PAVTRndTextureProcedure@@@@H@Z
-// FUNCTION: SHH 0x11070100 ??$XML_ElementInstanceList@VTRndTextureProcedure@@UTRndTextureProcedureConstructor@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTRndTextureProcedureConstructor@@AAU?$TArray@PAVTRndTextureProcedure@@@@H@Z
-// FUNCTION: SHH 0x11070220 ??$XML_ElementInstanceList@VTRndTextureProcedure@@UTRndTextureProcedureConstructor@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTRndTextureProcedureConstructor@@AAU?$TArray@PAVTRndTextureProcedure@@@@H@Z
-// FUNCTION: SHH 0x11070420 ??$XML_ElementInstanceList@VTRndTextureProcedure@@UTRndTextureProcedureConstructor@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTRndTextureProcedureConstructor@@AAU?$TArray@PAVTRndTextureProcedure@@@@H@Z
-// FUNCTION: SHH 0x11070550 ??$Deserialize@UTRndTextureProcedureList@@@TXMLPropertyFormatter@@AAEXPBDAAUTRndTextureProcedureList@@PBUTXMLPropNodeLink@@@Z // Recover the formatter's node-linked Deserialize template.
+// FUNCTION: SHH 0x1106fa60 ?At@?$TArray@PAVTRndTextureProcedure@@@@QAEAAPAVTRndTextureProcedure@@H@Z // FUNCTION: SHH360 0x828840a0
+// FUNCTION: SHH 0x1106fb50 ?Remove@?$TArray@PAVTRndTextureProcedure@@@@QAE_NH@Z // FUNCTION: SHH360 0x82884810
+// FUNCTION: SHH 0x1106fbc0 ?Idx@?$TArray@PAVTRndTextureProcedure@@@@QBEHABQAVTRndTextureProcedure@@@Z // FUNCTION: SHH360 0x82884128
+// FUNCTION: SHH 0x1106fc20 ?Expand@?$TArray@PAVTRndTextureProcedure@@@@AAEXH@Z // STUB: SHH360 0x82884ca8
+// FUNCTION: SHH 0x1106fcc0 ?MoveToNewBuffer@?$TArray@PAVTRndTextureProcedure@@@@AAEXXZ // FUNCTION: SHH360 0x82884870
+// FUNCTION: SHH 0x1106fd70 ??$XML_ElementInstanceList@VTRndTextureProcedure@@UTRndTextureProcedureConstructor@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTRndTextureProcedureConstructor@@AAU?$TArray@PAVTRndTextureProcedure@@@@H@Z // FUNCTION: SHH360 0x82885040
+// FUNCTION: SHH 0x11070100 ??$XML_ElementInstanceList@VTRndTextureProcedure@@UTRndTextureProcedureConstructor@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTRndTextureProcedureConstructor@@AAU?$TArray@PAVTRndTextureProcedure@@@@H@Z // FUNCTION: SHH360 0x828850f0
+// FUNCTION: SHH 0x11070220 ??$XML_ElementInstanceList@VTRndTextureProcedure@@UTRndTextureProcedureConstructor@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTRndTextureProcedureConstructor@@AAU?$TArray@PAVTRndTextureProcedure@@@@H@Z // STUB: SHH360 0x82884d50
+// FUNCTION: SHH 0x11070420 ??$XML_ElementInstanceList@VTRndTextureProcedure@@UTRndTextureProcedureConstructor@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTRndTextureProcedureConstructor@@AAU?$TArray@PAVTRndTextureProcedure@@@@H@Z // FUNCTION: SHH360 0x82884240
+// FUNCTION: SHH 0x11070550 ??$Deserialize@UTRndTextureProcedureList@@@TXMLPropertyFormatter@@AAEXPBDAAUTRndTextureProcedureList@@PBUTXMLPropNodeLink@@@Z // Recover the formatter's node-linked Deserialize template. // STUB: SHH360 0x828858f0
 template void TXMLPropertyFormatter::Deserialize<TRndTextureProcedureList>(char const*, TRndTextureProcedureList&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x11070730 ?Erase@?$TArray@PAVTRndTextureProcedure@@@@QAEXPAPAVTRndTextureProcedure@@0@Z
-// FUNCTION: SHH 0x11070810 ?SetAllocLength@?$TArray@PAVTRndTextureProcedure@@@@QAEXH@Z
-// FUNCTION: SHH 0x110709c0 ?Allocate@?$TArray@PAVTRndTextureProcedure@@@@CAPAPAVTRndTextureProcedure@@H@Z
+// FUNCTION: SHH 0x11070730 ?Erase@?$TArray@PAVTRndTextureProcedure@@@@QAEXPAPAVTRndTextureProcedure@@0@Z // FUNCTION: SHH360 0x828843b0
+// FUNCTION: SHH 0x11070810 ?SetAllocLength@?$TArray@PAVTRndTextureProcedure@@@@QAEXH@Z // FUNCTION: SHH360 0x82884900
+// FUNCTION: SHH 0x110709c0 ?Allocate@?$TArray@PAVTRndTextureProcedure@@@@CAPAPAVTRndTextureProcedure@@H@Z // FUNCTION: SHH360 0x82884170

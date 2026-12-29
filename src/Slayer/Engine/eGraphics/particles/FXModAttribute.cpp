@@ -14,7 +14,7 @@ float TFXModMapper::sm_fNormalizedAge;
 
 
 
-void TFXModMapper::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11020260
+void TFXModMapper::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11020260 // STUB: SHH360 0x828492d0
 {
 	unsigned int nVersion;
 	int len;
@@ -69,7 +69,7 @@ void TFXModMapper::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11020260
 
 
 
-inline float ProcessBehavior(float fNormalizedTime, const TFXModBehavior& aBehavior) // FUNCTION: SHH 0x11021ec0
+inline float ProcessBehavior(float fNormalizedTime, const TFXModBehavior& aBehavior) // FUNCTION: SHH 0x11021ec0 // FUNCTION: SHH360 0x82849520
 {
 	int nModTime = aBehavior.GetTimeMS();
 
@@ -116,7 +116,7 @@ inline float ProcessBehavior(float fNormalizedTime, const TFXModBehavior& aBehav
 	return fNormalizedTime;
 }
 
-float TFXModAttribute::ComputeResult(int nCount) const // FUNCTION: SHH 0x11020580
+float TFXModAttribute::ComputeResult(int nCount) const // FUNCTION: SHH 0x11020580 // FUNCTION: SHH360 0x82849790
 {
 	float fNormalizedTime = TFXModMapper::GetModNormalizedAge();
 	float fResult = 1.0f;
@@ -412,7 +412,7 @@ float TFXModAttribute::ComputeResult(int nCount) const // FUNCTION: SHH 0x110205
 
 
 // TFXModAttribute::AddModMapper
-int TFXModAttribute::AddModMapper(unsigned char nModIndex, unsigned char nBlendMode, float fScaler) // FUNCTION: SHH 0x11020f00
+int TFXModAttribute::AddModMapper(unsigned char nModIndex, unsigned char nBlendMode, float fScaler) // FUNCTION: SHH 0x11020f00 // FUNCTION: SHH360 0x82849c08
 {
 	int nCount = ModMapCount();
 	if (nCount < MAX_MOD_MAPPERS)
@@ -437,7 +437,7 @@ int TFXModAttribute::AddModMapper(unsigned char nModIndex, unsigned char nBlendM
 
 
 // TFXModAttribute::GetModMapper
-TFXModMapper* TFXModAttribute::GetModMapper(int index) // FUNCTION: SHH 0x11020fa0
+TFXModMapper* TFXModAttribute::GetModMapper(int index) // FUNCTION: SHH 0x11020fa0 // FUNCTION: SHH360 0x82849c60
 {
 	int nCount = ModMapCount();
 	if (index >= 0 && index < nCount)
@@ -451,7 +451,7 @@ TFXModMapper* TFXModAttribute::GetModMapper(int index) // FUNCTION: SHH 0x11020f
 }
 
 // TFXModAttribute::DeleteModMapper
-bool TFXModAttribute::DeleteModMapper(int index) // FUNCTION: SHH 0x11020fe0
+bool TFXModAttribute::DeleteModMapper(int index) // FUNCTION: SHH 0x11020fe0 // FUNCTION: SHH360 0x8284a4f8
 {
 	bool bResult = false;
 	int nCount = ModMapCount();
@@ -478,7 +478,7 @@ bool TFXModAttribute::DeleteModMapper(int index) // FUNCTION: SHH 0x11020fe0
 
 
 // TFXModAttribute::Serialize
-void TFXModAttribute::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x110210e0
+void TFXModAttribute::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x110210e0 // FUNCTION: SHH360 0x82849c90
 {
 	aArchive << m_fMinimum;
 	aArchive << m_fMaximum;
@@ -492,7 +492,7 @@ void TFXModAttribute::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x110210e0
 
 
 
-TArchive& operator<<(TArchive& aArchive, TFXModAttribute& V) // FUNCTION: SHH 0x11021170
+TArchive& operator<<(TArchive& aArchive, TFXModAttribute& V) // FUNCTION: SHH 0x11021170 // FUNCTION: SHH360 0x82849d40
 {
 	aArchive << V.m_fMinimum;
 	aArchive << V.m_fMaximum;
@@ -505,21 +505,21 @@ TArchive& operator<<(TArchive& aArchive, TFXModAttribute& V) // FUNCTION: SHH 0x
 
 
 // TFXModVectorAttribute::Result
-void TFXModVectorAttribute::Result(TVector& vVector) // FUNCTION: SHH 0x110211e0
+void TFXModVectorAttribute::Result(TVector& vVector) // FUNCTION: SHH 0x110211e0 // FUNCTION: SHH360 0x8284a1b8
 {
 	vVector.x = x.Result();
 	vVector.y = y.Result();
 	vVector.z = z.Result();
 }
 // TFXModVectorAttribute::Serialize
-void TFXModVectorAttribute::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x110212c0
+void TFXModVectorAttribute::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x110212c0 // FUNCTION: SHH360 0x82849db8
 {
 	aArchive << x;
 	aArchive << y;
 	aArchive << z;
 }
 
-TArchive& operator<<(TArchive& aArchive, TFXModVectorAttribute& V) // FUNCTION: SHH 0x11021310
+TArchive& operator<<(TArchive& aArchive, TFXModVectorAttribute& V) // FUNCTION: SHH 0x11021310 // FUNCTION: SHH360 0x82849e10
 {
 	aArchive << V.x;
 	aArchive << V.y;
@@ -528,28 +528,28 @@ TArchive& operator<<(TArchive& aArchive, TFXModVectorAttribute& V) // FUNCTION: 
 	return aArchive;
 }
 // TFXModRGBAttribute::Result
-void TFXModRGBAttribute::Result(TRGB& aColor) // FUNCTION: SHH 0x11021350
+void TFXModRGBAttribute::Result(TRGB& aColor) // FUNCTION: SHH 0x11021350 // FUNCTION: SHH360 0x8284a260
 {
 	aColor.r = r.Result();
 	aColor.g = g.Result();
 	aColor.b = b.Result();
 }
 // TFXModRGBAttribute::Result
-void TFXModRGBAttribute::Result(TRGBA& aColor) // FUNCTION: SHH 0x11021430
+void TFXModRGBAttribute::Result(TRGBA& aColor) // FUNCTION: SHH 0x11021430 // FUNCTION: SHH360 0x8284a308
 {
 	aColor.r = r.Result();
 	aColor.g = g.Result();
 	aColor.b = b.Result();
 }
 // TFXModRGBAttribute::Serialize
-void TFXModRGBAttribute::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11021520
+void TFXModRGBAttribute::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11021520 // FUNCTION: SHH360 0x82849e68
 {
 	aArchive << r;
 	aArchive << g;
 	aArchive << b;
 }
 
-TArchive& operator<<(TArchive& aArchive, TFXModRGBAttribute& V) // FUNCTION: SHH 0x11021570
+TArchive& operator<<(TArchive& aArchive, TFXModRGBAttribute& V) // FUNCTION: SHH 0x11021570 // FUNCTION: SHH360 0x82849ec0
 {
 	aArchive << V.r;
 	aArchive << V.g;
@@ -558,7 +558,7 @@ TArchive& operator<<(TArchive& aArchive, TFXModRGBAttribute& V) // FUNCTION: SHH
 	return aArchive;
 }
 // TFXModRGBAAttribute::AddModulator
-void TFXModRGBAAttribute::AddModulator(unsigned char nModIndex, unsigned char nBlendMode) // FUNCTION: SHH 0x110215b0
+void TFXModRGBAAttribute::AddModulator(unsigned char nModIndex, unsigned char nBlendMode) // FUNCTION: SHH 0x110215b0 // FUNCTION: SHH360 0x82849f18
 {
 	r.AddModMapper(nModIndex, nBlendMode, 1.0f);
 	g.AddModMapper(nModIndex, nBlendMode, 1.0f);
@@ -566,7 +566,7 @@ void TFXModRGBAAttribute::AddModulator(unsigned char nModIndex, unsigned char nB
 	a.AddModMapper(nModIndex, nBlendMode, 1.0f);
 }
 // TFXModRGBAAttribute::Result
-void TFXModRGBAAttribute::Result(TRGBA& aColor) // FUNCTION: SHH 0x11021620
+void TFXModRGBAAttribute::Result(TRGBA& aColor) // FUNCTION: SHH 0x11021620 // FUNCTION: SHH360 0x8284a3b0
 {
 	aColor.r = r.Result();
 	aColor.g = g.Result();
@@ -574,7 +574,7 @@ void TFXModRGBAAttribute::Result(TRGBA& aColor) // FUNCTION: SHH 0x11021620
 	aColor.a = a.Result();
 }
 // TFXModRGBAAttribute::Serialize
-void TFXModRGBAAttribute::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11021750
+void TFXModRGBAAttribute::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11021750 // FUNCTION: SHH360 0x8284a050
 {
 	aArchive << r;
 	aArchive << g;
@@ -582,7 +582,7 @@ void TFXModRGBAAttribute::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11021
 	aArchive << a;
 }
 
-TArchive& operator<<(TArchive& aArchive, TFXModRGBAAttribute& V) // FUNCTION: SHH 0x110217b0
+TArchive& operator<<(TArchive& aArchive, TFXModRGBAAttribute& V) // FUNCTION: SHH 0x110217b0 // FUNCTION: SHH360 0x8284a0b8
 {
 	aArchive << V.r;
 	aArchive << V.g;
@@ -592,19 +592,19 @@ TArchive& operator<<(TArchive& aArchive, TFXModRGBAAttribute& V) // FUNCTION: SH
 }
 
 // TFXModTexUVAttribute::Result
-void TFXModTexUVAttribute::Result(TVector2& vVector) // FUNCTION: SHH 0x11021810
+void TFXModTexUVAttribute::Result(TVector2& vVector) // FUNCTION: SHH 0x11021810 // FUNCTION: SHH360 0x8284a478
 {
 	vVector.x = u.Result();
 	vVector.y = v.Result();
 }
 // TFXModTexUVAttribute::Serialize
-void TFXModTexUVAttribute::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x110218b0
+void TFXModTexUVAttribute::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x110218b0 // FUNCTION: SHH360 0x8284a120
 {
 	aArchive << u;
 	aArchive << v;
 }
 
-TArchive& operator<<(TArchive& aArchive, TFXModTexUVAttribute& V) // FUNCTION: SHH 0x110218e0
+TArchive& operator<<(TArchive& aArchive, TFXModTexUVAttribute& V) // FUNCTION: SHH 0x110218e0 // FUNCTION: SHH360 0x8284a170
 {
 	aArchive << V.u;
 	aArchive << V.v;

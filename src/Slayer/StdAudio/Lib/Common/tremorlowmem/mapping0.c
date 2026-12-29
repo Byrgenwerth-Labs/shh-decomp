@@ -28,7 +28,7 @@
 #include "codebook.h"
 #include "misc.h"
 
-void mapping_clear_info(vorbis_info_mapping *info){ // FUNCTION: SHH 0x10c6db00
+void mapping_clear_info(vorbis_info_mapping *info){ // FUNCTION: SHH 0x10c6db00 // STUB: SHH360 0x82be2d68
   if(info){
     if(info->chmuxlist)_ogg_free(info->chmuxlist);
     if(info->submaplist)_ogg_free(info->submaplist);
@@ -48,7 +48,7 @@ static int ilog(unsigned int v){
 }
 
 /* also responsible for range checking */
-int mapping_info_unpack(vorbis_info_mapping *info,vorbis_info *vi, // FUNCTION: SHH 0x10c6db70
+int mapping_info_unpack(vorbis_info_mapping *info,vorbis_info *vi, // FUNCTION: SHH 0x10c6db70 // STUB: SHH360 0x82be2e10
 			oggpack_buffer *opb){
   int i;
   codec_setup_info     *ci=(codec_setup_info *)vi->codec_setup;
@@ -103,7 +103,7 @@ int mapping_info_unpack(vorbis_info_mapping *info,vorbis_info *vi, // FUNCTION: 
   return -1;
 }
 
-int mapping_inverse(vorbis_dsp_state *vd,vorbis_info_mapping *info){ // FUNCTION: SHH 0x10c6de60
+int mapping_inverse(vorbis_dsp_state *vd,vorbis_info_mapping *info){ // FUNCTION: SHH 0x10c6de60 // STUB: SHH360 0x82be3100
   vorbis_info          *vi=vd->vi;
   codec_setup_info     *ci=(codec_setup_info *)vi->codec_setup;
 

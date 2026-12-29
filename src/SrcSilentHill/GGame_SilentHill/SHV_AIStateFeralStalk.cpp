@@ -36,12 +36,12 @@
 
 
 
-TAIStateFeralStalk::TAIStateFeralStalk() // FUNCTION: SHH 0x10df7540
+TAIStateFeralStalk::TAIStateFeralStalk() // FUNCTION: SHH 0x10df7540 // FUNCTION: SHH360 0x82b09bd0
 	: m_state(STALKSTATE_Advancing), m_fMoveOuterRadius(0.0f), m_fMoveInnerRadius(0.0f), m_fMinStalkRadius(130.0f) {
 	TAIDatabaseMgr::GetInstance()->RegisterNotifyOnRefresh(this);
 }
 
-TAIStateFeralStalk::~TAIStateFeralStalk() // FUNCTION: SHH 0x10df75e0
+TAIStateFeralStalk::~TAIStateFeralStalk() // FUNCTION: SHH 0x10df75e0 // FUNCTION: SHH360 0x82b09c40
 {
 	TAIDatabaseMgr::GetInstance()->UnRegisterNotifyOnRefresh(this);
 }
@@ -54,7 +54,7 @@ TAIStateFeralStalk::~TAIStateFeralStalk() // FUNCTION: SHH 0x10df75e0
 
 
 
-bool TAIStateFeralStalk::Initialize(TAI* pAI) // FUNCTION: SHH 0x10df7640
+bool TAIStateFeralStalk::Initialize(TAI* pAI) // FUNCTION: SHH 0x10df7640 // FUNCTION: SHH360 0x82b0a868
 {
 	if (!Parent::Initialize(pAI))
 	{
@@ -76,7 +76,7 @@ bool TAIStateFeralStalk::Initialize(TAI* pAI) // FUNCTION: SHH 0x10df7640
 
 
 
-void TAIStateFeralStalk::RefreshCustomData() // FUNCTION: SHH 0x10df7670
+void TAIStateFeralStalk::RefreshCustomData() // FUNCTION: SHH 0x10df7670 // FUNCTION: SHH360 0x82b0a7c0
 {
 	if (!m_pAI)
 		return;
@@ -108,7 +108,7 @@ void TAIStateFeralStalk::RefreshCustomData() // FUNCTION: SHH 0x10df7670
 
 
 
-void TAIStateFeralStalk::Uninitialize() // FUNCTION: SHH 0x10df7780
+void TAIStateFeralStalk::Uninitialize() // FUNCTION: SHH 0x10df7780 // FUNCTION: SHH360 0x82b09c88
 {
 	Parent::Uninitialize();
 }
@@ -122,7 +122,7 @@ void TAIStateFeralStalk::Uninitialize() // FUNCTION: SHH 0x10df7780
 
 
 
-void TAIStateFeralStalk::Update() // FUNCTION: SHH 0x10df77a0
+void TAIStateFeralStalk::Update() // FUNCTION: SHH 0x10df77a0 // FUNCTION: SHH360 0x82b0a3b8
 {
 	ASSERT(m_fInnerRadius < m_fOuterRadius);
 
@@ -133,7 +133,7 @@ void TAIStateFeralStalk::Update() // FUNCTION: SHH 0x10df77a0
 	}
 }
 
-void TAIStateFeralStalk::DetermineStalkState() // FUNCTION: SHH 0x10df7800
+void TAIStateFeralStalk::DetermineStalkState() // FUNCTION: SHH 0x10df7800 // FUNCTION: SHH360 0x82b09c90
 {
 
 
@@ -195,7 +195,7 @@ void TAIStateFeralStalk::DetermineStalkState() // FUNCTION: SHH 0x10df7800
 	}
 }
 
-void TAIStateFeralStalk::UpdateMotionChangeTime() // FUNCTION: SHH 0x10df7a50
+void TAIStateFeralStalk::UpdateMotionChangeTime() // FUNCTION: SHH 0x10df7a50 // FUNCTION: SHH360 0x82b09df8
 {
 	float fMinTime = m_pAI->GetAttributes()->Get_StalkMotionChangeTimeMin();
 	float fMaxTime = m_pAI->GetAttributes()->Get_StalkMotionChangeTimeMax();
@@ -203,7 +203,7 @@ void TAIStateFeralStalk::UpdateMotionChangeTime() // FUNCTION: SHH 0x10df7a50
 	m_fNextMotionChangeTime = TAITools::GetElapsedTime() + TGO::RandInRange(fMinTime, fMaxTime);
 }
 
-void TAIStateFeralStalk::StalkEnemy() // FUNCTION: SHH 0x10df7ac0
+void TAIStateFeralStalk::StalkEnemy() // FUNCTION: SHH 0x10df7ac0 // STUB: SHH360 0x82b09f20
 {
 	EAIStalkMode eStalkMode = m_pAI->GetBrain()->Get_StalkMode();
 
@@ -359,7 +359,7 @@ void TAIStateFeralStalk::StalkEnemy() // FUNCTION: SHH 0x10df7ac0
 
 
 
-bool TAIStateFeralStalk::IsStalkDirectionValid(const TVector& origin, const TVector& dir, float height, float length) // FUNCTION: SHH 0x10df8160
+bool TAIStateFeralStalk::IsStalkDirectionValid(const TVector& origin, const TVector& dir, float height, float length) // FUNCTION: SHH 0x10df8160 // STUB: SHH360 0x82b0a428
 {
 	if (!Parent::IsStalkDirectionValid(origin, dir, height, length))
 	{
@@ -401,7 +401,7 @@ bool TAIStateFeralStalk::IsStalkDirectionValid(const TVector& origin, const TVec
 
 
 
-TAIStateBase* TAIStateFeralStalk::Clone() // FUNCTION: SHH 0x10df82e0
+TAIStateBase* TAIStateFeralStalk::Clone() // FUNCTION: SHH 0x10df82e0 // FUNCTION: SHH360 0x82b09e50
 {
 	TAIStateFeralStalk* pState = new TAIStateFeralStalk;
 
@@ -416,7 +416,7 @@ TAIStateBase* TAIStateFeralStalk::Clone() // FUNCTION: SHH 0x10df82e0
 
 
 
-void TAIStateFeralStalk::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x10df8360
+void TAIStateFeralStalk::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x10df8360 // FUNCTION: SHH360 0x82b0a8c8
 {
 	switch (m_state)
 	{
@@ -457,7 +457,7 @@ void TAIStateFeralStalk::DebugText(TArray<TString>& debugText, TAI* pAI) const /
 
 
 
-// FUNCTION: SHH 0x10df8ca0 ??_GTAIStateFeralStalk@@UAEPAXI@Z
-// FUNCTION: SHH 0x10df8ce0 ?GetCustomField@TXMLCustomFieldContainer@@QAEPBUTXMLCustomField@@ABUTIDString@@@Z
-// FUNCTION: SHH 0x10df8da0 ?GetAsRef@?$TMap@IUTXMLCustomField@@@@QAEAAUTXMLCustomField@@ABI@Z
-// FUNCTION: SHH 0x115d65a0 ??__Fs_default@?1??GetAsRef@?$TMap@IUTXMLCustomField@@@@QAEAAUTXMLCustomField@@ABI@Z@YAXXZ
+// FUNCTION: SHH 0x10df8ca0 ??_GTAIStateFeralStalk@@UAEPAXI@Z // FUNCTION: SHH360 0x82b09eb0
+// FUNCTION: SHH 0x10df8ce0 ?GetCustomField@TXMLCustomFieldContainer@@QAEPBUTXMLCustomField@@ABUTIDString@@@Z // STUB: SHH360 0x82b0a748
+// FUNCTION: SHH 0x10df8da0 ?GetAsRef@?$TMap@IUTXMLCustomField@@@@QAEAAUTXMLCustomField@@ABI@Z // FUNCTION: SHH360 0x82b0a5e8
+// FUNCTION: SHH 0x115d65a0 ??__Fs_default@?1??GetAsRef@?$TMap@IUTXMLCustomField@@@@QAEAAUTXMLCustomField@@ABI@Z@YAXXZ // FUNCTION: SHH360 0x832e06d0

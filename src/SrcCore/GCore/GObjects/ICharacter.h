@@ -195,7 +195,7 @@ struct TDialogueData {
 	bool m_wasDead;
 	TVector m_lastVelocity;
 	TDialogueCharTable* m_charTable;
-	TDialogueData() // FUNCTION: SHH 0x10539ec0
+	TDialogueData() // FUNCTION: SHH 0x10539ec0 // FUNCTION: SHH360 0x8253a768
 	{
 		m_bDisabled = false;
 		acquiredNewEnemy = 0;
@@ -260,7 +260,7 @@ struct TDelayedScript {
 
 
 struct IModifyCharacter : public IEntity {
-	INSTANCE_DECLARE(IModifyCharacter, IEntity, true) // FUNCTION: SHH 0x10539af0 // FUNCTION: SHH 0x10539b20 // FUNCTION: SHH 0x10539bb0 // FUNCTION: SHH 0x10539be0 // FUNCTION: SHH 0x10539c00
+	INSTANCE_DECLARE(IModifyCharacter, IEntity, true) // FUNCTION: SHH 0x10539af0 // FUNCTION: SHH 0x10539b20 // FUNCTION: SHH 0x10539bb0 // FUNCTION: SHH 0x10539be0 // FUNCTION: SHH 0x10539c00 // FUNCTION: SHH360 0x82545a70 // FUNCTION: SHH360 0x82545aa8 // FUNCTION: SHH360 0x82545b38 // FUNCTION: SHH360 0x82545a58 // FUNCTION: SHH360 0x82545a68
 	struct TCharacterModification {
 		IInstancePtr<ICharacter> m_pCharacter;
 		TIDString m_idsPart;
@@ -291,7 +291,7 @@ struct IModifyCharacter : public IEntity {
 
 
 struct ICharacterVariationManager : public IObject {
-	INSTANCE_DECLARE(ICharacterVariationManager, IObject, false) // FUNCTION: SHH 0x10539ca0 // FUNCTION: SHH 0x10539cd0 // FUNCTION: SHH 0x10539d50 // FUNCTION: SHH 0x10539d80 // FUNCTION: SHH 0x10539da0
+	INSTANCE_DECLARE(ICharacterVariationManager, IObject, false) // FUNCTION: SHH 0x10539ca0 // FUNCTION: SHH 0x10539cd0 // FUNCTION: SHH 0x10539d50 // FUNCTION: SHH 0x10539d80 // FUNCTION: SHH 0x10539da0 // FUNCTION: SHH360 0x8255b4f8 // FUNCTION: SHH360 0x8255b530 // FUNCTION: SHH360 0x8255b5c0 // FUNCTION: SHH360 0x8255b4e0 // FUNCTION: SHH360 0x8255b4f0
 	struct TXML {
 		struct TBoneMap {
 			TIDString m_idsGenericBoneName;
@@ -468,7 +468,7 @@ struct ICharacter : public IEntity {
 		TELEPORT_CLOSEST_TO_PLAYER = 2,
 		TELEPORT_FARTHEST_FROM_PLAYER = 3,
 	};
-	INSTANCE_DECLARE(ICharacter, IEntity, false) // FUNCTION: SHH 0x1053a0c0 // FUNCTION: SHH 0x1053a0f0 // FUNCTION: SHH 0x1053a180 // FUNCTION: SHH 0x1053a1b0 // FUNCTION: SHH 0x1053a1d0
+	INSTANCE_DECLARE(ICharacter, IEntity, false) // FUNCTION: SHH 0x1053a0c0 // FUNCTION: SHH 0x1053a0f0 // FUNCTION: SHH 0x1053a180 // FUNCTION: SHH 0x1053a1b0 // FUNCTION: SHH 0x1053a1d0 // FUNCTION: SHH360 0x8254f200 // FUNCTION: SHH360 0x8254f238 // FUNCTION: SHH360 0x8254f2c8 // FUNCTION: SHH360 0x8254f0b8 // FUNCTION: SHH360 0x8254f0c8
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList);
 	virtual void SlayEd_Init();
 	virtual int SlayEd_Tick(float fElapsed);
@@ -785,7 +785,7 @@ struct ICharacter : public IEntity {
 
 
 
-	virtual bool CanBeATarget() const { return m_canBeATarget; } // FUNCTION: SHH 0x1053a1e0
+	virtual bool CanBeATarget() const { return m_canBeATarget; } // FUNCTION: SHH 0x1053a1e0 // FUNCTION: SHH360 0x8254f0d0
 	ICharacterCapsules* pCapsules;
 	struct TPhysicsData {
 		TPhysicsData() : m_allowStepUp(false), m_blockedByWall(false), m_surfaceNormal(0.0f, 1.0f, 0.0f) {}
@@ -926,10 +926,10 @@ protected:
 
 
 
-	virtual TCharacterLoadInfo* CreateLoadInfo() { return new TCharacterLoadInfo; } // FUNCTION: SHH 0x1053a200
-	virtual void DestroyLoadInfo(TCharacterLoadInfo* pInfo) { delete pInfo; } // FUNCTION: SHH 0x1053a290
-	virtual TCharacterBoneInfo* CreateBoneInfo() { return new TCharacterBoneInfo; } // FUNCTION: SHH 0x1053a2e0
-	virtual void DestroyBoneInfo(TCharacterBoneInfo* pInfo) { delete pInfo; } // FUNCTION: SHH 0x1053a370
+	virtual TCharacterLoadInfo* CreateLoadInfo() { return new TCharacterLoadInfo; } // FUNCTION: SHH 0x1053a200 // FUNCTION: SHH360 0x8254f358
+	virtual void DestroyLoadInfo(TCharacterLoadInfo* pInfo) { delete pInfo; } // FUNCTION: SHH 0x1053a290 // FUNCTION: SHH360 0x8254f0d8
+	virtual TCharacterBoneInfo* CreateBoneInfo() { return new TCharacterBoneInfo; } // FUNCTION: SHH 0x1053a2e0 // FUNCTION: SHH360 0x8254f300
+	virtual void DestroyBoneInfo(TCharacterBoneInfo* pInfo) { delete pInfo; } // FUNCTION: SHH 0x1053a370 // FUNCTION: SHH360 0x8254f100
 public:
 	const TCharacterLoadInfo* GetLoadInfo() const;
 
@@ -948,7 +948,7 @@ public:
 
 
 
-	virtual void EnableFootIK(bool bEnable) {} // FUNCTION: SHH 0x1053a3c0
+	virtual void EnableFootIK(bool bEnable) {} // FUNCTION: SHH 0x1053a3c0 // FUNCTION: SHH360 0x8254f128
 	virtual void EnableAllIK(bool bEnable); // vtbl slot 139, icharacter.cpp:7958
 	IInteractiveMesh* m_pLastInteractiveMesh;
 	IInteractiveMesh* m_pInteractiveMesh;
@@ -991,8 +991,8 @@ public:
 	const TAI* GetAI() const;
 	const TAI* GetConstAI() const;
 
-	virtual bool DoIK_Tick(const TGTickParams& params) { return true; } // FUNCTION: SHH 0x1053a3d0
-	virtual void SetAccuracy(float accuracy) { m_accuracy = accuracy; } // FUNCTION: SHH 0x1053a3f0
+	virtual bool DoIK_Tick(const TGTickParams& params) { return true; } // FUNCTION: SHH 0x1053a3d0 // FUNCTION: SHH360 0x8254f130
+	virtual void SetAccuracy(float accuracy) { m_accuracy = accuracy; } // FUNCTION: SHH 0x1053a3f0 // FUNCTION: SHH360 0x8254f138
 	void GetAnimTime(float& time) const; // icharacter.cpp:7553
 	void Cinematic_Play(short idxBoneAnim); // icharacter.cpp:7570
 	void Cinematic_Stop(); // icharacter.cpp:7583
@@ -1023,7 +1023,7 @@ public:
 
 
 
-	virtual bool HandleFallingDeath() { return false; } // FUNCTION: SHH 0x1053a420
+	virtual bool HandleFallingDeath() { return false; } // FUNCTION: SHH 0x1053a420 // FUNCTION: SHH360 0x8254f140
 	localization::TText GetSpeakerName(); // icharacter.cpp:7535
 	const TIDString& GetSpeakerID() const;
 	void GetAlternateSpeakerNames(TArray<char const *>& dOutput); // icharacter.h:1029
@@ -1037,13 +1037,13 @@ public:
 
 	const ITriggerSequence* GetTriggerSequence() { return m_pTriggerSequence; } // icharacter.h:1038
 
-	virtual bool SpecialHandleTrans(const TAITrans& trans) { return false; } // FUNCTION: SHH 0x1053a430
+	virtual bool SpecialHandleTrans(const TAITrans& trans) { return false; } // FUNCTION: SHH 0x1053a430 // FUNCTION: SHH360 0x8254f148
 	void HandleRumble(IObject* pAttackObject, ICharacter* pAttackerCharacter, float damage); // icharacter.cpp:6391
 	bool InventoryValid();
 
 
 
-	virtual TCharacterInventory* Inventory() { return m_pInventory; } // FUNCTION: SHH 0x1053a450
+	virtual TCharacterInventory* Inventory() { return m_pInventory; } // FUNCTION: SHH 0x1053a450 // FUNCTION: SHH360 0x8254f150
 	virtual IPickup* LoadInventoryItem(TTypeInfoPrim, unsigned int, bool); // vtbl slot 155, icharacter.cpp:3246
 	virtual bool GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin); // override, icharacter.cpp:1660
 	virtual bool Sleep_AttemptToSleep(); // override, icharacter.cpp:1851
@@ -1076,7 +1076,7 @@ public:
 
 
 
-	virtual ICharacter* GetAttackOwningCharacter() const { return const_cast<ICharacter*>(this); } // FUNCTION: SHH 0x1053a480
+	virtual ICharacter* GetAttackOwningCharacter() const { return const_cast<ICharacter*>(this); } // FUNCTION: SHH 0x1053a480 // FUNCTION: SHH360 0x8254f158
 	bool Condition_IsValid(const char* val) const; // icharacter.cpp:6967
 	virtual ICharacter* GetEnemy(bool bIncludeSearchEnemy); // vtbl slot 161, icharacter.cpp:7232
 	virtual bool IsMoving(bool ignoreParent); // vtbl slot 162, icharacter.cpp:6931
@@ -1125,7 +1125,7 @@ public:
 
 
 
-	virtual void ModifyDamage(float& damage, IObject* pAttackObject, ICharacter* pAttackOwnerCharacter, int damageType, unsigned int hitLocation) {} // FUNCTION: SHH 0x1053a4a0
+	virtual void ModifyDamage(float& damage, IObject* pAttackObject, ICharacter* pAttackOwnerCharacter, int damageType, unsigned int hitLocation) {} // FUNCTION: SHH 0x1053a4a0 // FUNCTION: SHH360 0x8254f160
 	virtual unsigned int Reaction_QueryHitLocation(ICharacter* attacker, const TVector& defenderLocalHitPos, const TVector& defenderLocalHitVelocity, const TRegisterCapsule* pCapsule); // vtbl slot 168, icharacter.cpp:6478
 	virtual bool QueryReactionClassify(TArray<TString>& dList) const; // override, icharacter.cpp:6557
 	void TickPhysicsController(float elapsed); // icharactertick.cpp:114
@@ -1175,7 +1175,7 @@ public:
 
 
 
-	virtual int QueryInputStreamId() { return inputId; } // FUNCTION: SHH 0x1053a4b0
+	virtual int QueryInputStreamId() { return inputId; } // FUNCTION: SHH 0x1053a4b0 // FUNCTION: SHH360 0x8254f168
 	bool IsInputDebugMode() const; // icharactertranslation.cpp:76
 	virtual void ApplyAnimationDelta(TVector& translation, float& rotationAngle, float t); // vtbl slot 171, icharactertranslation.cpp:80
 	bool IsAICinematicDisabled(); // icharacter.cpp:4238
@@ -1300,17 +1300,17 @@ public:
 
 
 
-	virtual TAnimPreview* GetAnimPreview() { return &m_animPreview; } // FUNCTION: SHH 0x1053a4d0
+	virtual TAnimPreview* GetAnimPreview() { return &m_animPreview; } // FUNCTION: SHH 0x1053a4d0 // FUNCTION: SHH360 0x8254f170
 	void Event_ScriptFrame(int frame); // icharacter.cpp:3759
 
 
-	virtual void Event_ScriptSpawnedProjectile(TWeaponProjectile* pProjectile) {} // FUNCTION: SHH 0x1053a4f0
+	virtual void Event_ScriptSpawnedProjectile(TWeaponProjectile* pProjectile) {} // FUNCTION: SHH 0x1053a4f0 // FUNCTION: SHH360 0x8254f178
 	virtual void Event_PlayStreamedCinematic(); // vtbl slot 192, icharacter.cpp:7831
 	virtual void Event_HitByProjectile(IScriptProjectile* pProjectile, TImmunityEntry* pImmunity); // vtbl slot 193, icharacter.cpp:6436
 	virtual void Event_LoseParent(const TEventParams_LoseParent& params); // override, icharacterphysics.cpp:253
 	virtual void Event_DestroyedObject(IObject* pObject); // vtbl slot 194, icharacter.cpp:3800
 	virtual void Event_KilledEnemy(ICharacter* pEnemy); // vtbl slot 195, icharacter.cpp:3813
-	virtual void Event_TriggerActivate(ITriggerActivate* pTriggerActivate) {} // FUNCTION: SHH 0x1053a500
+	virtual void Event_TriggerActivate(ITriggerActivate* pTriggerActivate) {} // FUNCTION: SHH 0x1053a500 // FUNCTION: SHH360 0x8254f180
 	virtual void Event_HearNoise(TEventParams_HearNoise& params); // override, icharacter.cpp:3773
 	virtual void Event_TakeDamage(TEventParams_TakeDamage& params); // override, icharacter.cpp:3779
 	virtual void Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output); // override, icharacterphysics.cpp:435
@@ -1319,8 +1319,8 @@ public:
 	virtual void Event_PreProxyPhysics(float elapsed, TVector& desiredVelocity, TVector& deltaVelocity); // override, icharacterphysics.cpp:395
 	virtual void Event_ProxyObjectInteraction(const hkpCharacterObjectInteractionEvent& input, hkpCharacterObjectInteractionResult& output); // override, icharacterphysics.cpp:315
 	virtual void Event_BumpObject(const TEventParams_Bump& params, TEventOutput_Bump& output); // vtbl slot 197, icharacterphysics.cpp:754
-	virtual void Event_PreHitReactingCharacter(const TEventParams_Bump& params, TAttackCollision& data, ICharacter* character) {} // FUNCTION: SHH 0x1053a510
-	virtual void Event_HitReactingCharacter(const TEventParams_Bump& params, TAttackCollision& data, ICharacter* pChar) {} // FUNCTION: SHH 0x1053a520
+	virtual void Event_PreHitReactingCharacter(const TEventParams_Bump& params, TAttackCollision& data, ICharacter* character) {} // FUNCTION: SHH 0x1053a510 // FUNCTION: SHH360 0x8254f188
+	virtual void Event_HitReactingCharacter(const TEventParams_Bump& params, TAttackCollision& data, ICharacter* pChar) {} // FUNCTION: SHH 0x1053a520 // FUNCTION: SHH360 0x8254f190
 	virtual void Event_WallSplat(const TEventParams_Bump& params, TEventOutput_Bump& output, float distanceToWall); // vtbl slot 200, icharacterphysics.cpp:870
 	virtual void Event_PostPhysics(TEventParams_PostPhysics& physics); // override, icharacterphysics.cpp:983
 	virtual void Event_InitiateDeath(TEventParams_InitiateDeath& params); // override, icharacter.cpp:3866
@@ -1335,13 +1335,13 @@ public:
 	virtual void Event_CutSceneStop(); // vtbl slot 204, icharacter.cpp:4326
 	virtual void Event_Footstep(unsigned int nType); // vtbl slot 205, icharacter.cpp:4154
 	virtual bool Event_Timer(const TEventParams_Timer& params); // override, icharacter.cpp:4182
-	virtual void Event_HitBy(ICharacter* pAttacker) {} // FUNCTION: SHH 0x1053a530
-	virtual void Event_HitBy(const TAttackCollision& data) {} // FUNCTION: SHH 0x1053a540
-	virtual void Event_FriendWasAttacked(ICharacter* pFriend, ICharacter* pAttacker) {} // FUNCTION: SHH 0x1053a550
+	virtual void Event_HitBy(ICharacter* pAttacker) {} // FUNCTION: SHH 0x1053a530 // FUNCTION: SHH360 0x8254f198
+	virtual void Event_HitBy(const TAttackCollision& data) {} // FUNCTION: SHH 0x1053a540 // FUNCTION: SHH360 0x8254f1a0
+	virtual void Event_FriendWasAttacked(ICharacter* pFriend, ICharacter* pAttacker) {} // FUNCTION: SHH 0x1053a550 // FUNCTION: SHH360 0x8254f1a8
 	virtual void Event_HeldItemPutAway(IPickup* pPickup); // vtbl slot 209, icharacter.cpp:7709
 	virtual void Event_GaveHit(const scripting::TSequence* pSequence, ICharacter* pDefender); // vtbl slot 210, icharacter.cpp:7713
-	virtual bool Event_PlayReaction(const TAttackCollision* collision, const scripting::TSequence* reaction) { return true; } // FUNCTION: SHH 0x1053a560
-	virtual void Event_ReactionTrans(const scripting::TSequence* reaction) {} // FUNCTION: SHH 0x1053a580
+	virtual bool Event_PlayReaction(const TAttackCollision* collision, const scripting::TSequence* reaction) { return true; } // FUNCTION: SHH 0x1053a560 // FUNCTION: SHH360 0x8254f1b0
+	virtual void Event_ReactionTrans(const scripting::TSequence* reaction) {} // FUNCTION: SHH 0x1053a580 // FUNCTION: SHH360 0x8254f1b8
 	virtual void Event_ReceivedMessage_Script(TScriptMessage* pMessage); // vtbl slot 213, icharacter.cpp:4212
 	virtual bool Movement_Drop(TVector& Movement); // vtbl slot 214, icharacterphysics.cpp:105
 	void UpdateDistanceToGround(); // icharacterphysics.cpp:85
@@ -1356,8 +1356,8 @@ public:
 
 
 
-	virtual void SetLinearDamping(float damping) { m_linearDamping = damping; } // FUNCTION: SHH 0x1053a590
-	virtual float GetLinearDamping() const { return m_linearDamping; } // FUNCTION: SHH 0x1053a5c0
+	virtual void SetLinearDamping(float damping) { m_linearDamping = damping; } // FUNCTION: SHH 0x1053a590 // FUNCTION: SHH360 0x8254f1c0
+	virtual float GetLinearDamping() const { return m_linearDamping; } // FUNCTION: SHH 0x1053a5c0 // FUNCTION: SHH360 0x8254f1c8
 	virtual void SnapFriction(); // vtbl slot 220, icharacterphysics.cpp:265
 	virtual void FX_Init(); // vtbl slot 221, icharacter.cpp:7228
 	virtual void SendTriggerEvent(int idx, bool untrigger); // vtbl slot 222, icharacter.cpp:7253
@@ -1399,9 +1399,9 @@ public:
 
 
 
-	virtual int GetCurrentAmmoPoolAmount(int ammoPoolID) { return 0; } // FUNCTION: SHH 0x1053a5e0
-	virtual int GetMaxAmmoPoolAmount(int ammoPoolID) { return 0; } // FUNCTION: SHH 0x1053a600
-	virtual void ChangeCurrentAmmoPoolAmount(int ammoPoolID, int amountToChange) {} // FUNCTION: SHH 0x1053a620
+	virtual int GetCurrentAmmoPoolAmount(int ammoPoolID) { return 0; } // FUNCTION: SHH 0x1053a5e0 // FUNCTION: SHH360 0x8254f1d0
+	virtual int GetMaxAmmoPoolAmount(int ammoPoolID) { return 0; } // FUNCTION: SHH 0x1053a600 // FUNCTION: SHH360 0x8254f1d8
+	virtual void ChangeCurrentAmmoPoolAmount(int ammoPoolID, int amountToChange) {} // FUNCTION: SHH 0x1053a620 // FUNCTION: SHH360 0x8254f1e0
 	void AllowHeadTracking(bool);
 	static ICharacterParams m_characterParams;
 	void LockToTriggerSequence(ITriggerSequence* pTriggerSequence); // icharacter.cpp:1862
@@ -1423,7 +1423,7 @@ public:
 
 
 
-	virtual void GetSecondaryHeadTrackingTargets(TArray<IObject *>& dList, float maxRange) {} // FUNCTION: SHH 0x1053a630
+	virtual void GetSecondaryHeadTrackingTargets(TArray<IObject *>& dList, float maxRange) {} // FUNCTION: SHH 0x1053a630 // FUNCTION: SHH360 0x8254f1e8
 	virtual void AnimateHead(float elapsed); // vtbl slot 232, icharacteranimai.cpp:269
 	void EnableFootstepsHACK(); // icharacter.cpp:7837
 	void DisableFootstepsHACK(); // icharacter.cpp:7844
@@ -1448,7 +1448,7 @@ public:
 
 
 
-	virtual void GetDebugInfo(TArray<TString>& dExtraInfo) {} // FUNCTION: SHH 0x1053a640
+	virtual void GetDebugInfo(TArray<TString>& dExtraInfo) {} // FUNCTION: SHH 0x1053a640 // FUNCTION: SHH360 0x8254f1f0
 	virtual void QueryAdditionalSimpleDebugInfo(TArray<TString>& dInfo); // vtbl slot 234, icharacter.cpp:5879
 	static void SetPlayerHealth(void* lpvData); // icharacter.cpp:3201
 	static void SetPlayerMaxHealth(void* lpvData); // icharacter.cpp:3209
@@ -1499,7 +1499,7 @@ protected:
 
 
 
-	virtual bool DestroyDeadInstances() { return true; } // FUNCTION: SHH 0x1053a650
+	virtual bool DestroyDeadInstances() { return true; } // FUNCTION: SHH 0x1053a650 // FUNCTION: SHH360 0x8254f1f8
 	void TickDelayedScripts(float deltaTime); // icharactertick.cpp:922
 	TAnimPreview m_animPreview;
 	TArray<TImmunityEntry> m_dImmunity;

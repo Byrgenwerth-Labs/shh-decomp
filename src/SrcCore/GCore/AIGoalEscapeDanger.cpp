@@ -42,30 +42,12 @@
 
 
 
-TAIGoalEscapeDanger::TAIGoalEscapeDanger() // FUNCTION: SHH 0x10686c80
+TAIGoalEscapeDanger::TAIGoalEscapeDanger() // FUNCTION: SHH 0x10686c80 // FUNCTION: SHH360 0x82632db8
 {
 
 }
 
-TAIGoalEscapeDanger::~TAIGoalEscapeDanger() // FUNCTION: SHH 0x10686ca0
-{
-
-}
-
-
-
-
-
-
-
-
-
-void TAIGoalEscapeDanger::Save() // FUNCTION: SHH 0x10686cc0
-{
-
-}
-
-void TAIGoalEscapeDanger::Load() // FUNCTION: SHH 0x10686cd0
+TAIGoalEscapeDanger::~TAIGoalEscapeDanger() // FUNCTION: SHH 0x10686ca0 // FUNCTION: SHH360 0x82632df8
 {
 
 }
@@ -78,7 +60,25 @@ void TAIGoalEscapeDanger::Load() // FUNCTION: SHH 0x10686cd0
 
 
 
-void TAIGoalEscapeDanger::CalculateGoalRelevance() // FUNCTION: SHH 0x10686ce0
+void TAIGoalEscapeDanger::Save() // FUNCTION: SHH 0x10686cc0 // FUNCTION: SHH360 0x82632e08
+{
+
+}
+
+void TAIGoalEscapeDanger::Load() // FUNCTION: SHH 0x10686cd0 // FUNCTION: SHH360 0x82632e10
+{
+
+}
+
+
+
+
+
+
+
+
+
+void TAIGoalEscapeDanger::CalculateGoalRelevance() // FUNCTION: SHH 0x10686ce0 // FUNCTION: SHH360 0x82632ff0
 {
 
 
@@ -123,7 +123,7 @@ void TAIGoalEscapeDanger::CalculateGoalRelevance() // FUNCTION: SHH 0x10686ce0
 
 
 
-bool TAIGoalEscapeDanger::ReplanRequired() // FUNCTION: SHH 0x10686e80
+bool TAIGoalEscapeDanger::ReplanRequired() // FUNCTION: SHH 0x10686e80 // FUNCTION: SHH360 0x82632e18
 {
 
 
@@ -140,7 +140,7 @@ bool TAIGoalEscapeDanger::ReplanRequired() // FUNCTION: SHH 0x10686e80
 
 
 
-void TAIGoalEscapeDanger::ActivateGoal() // FUNCTION: SHH 0x10686e90
+void TAIGoalEscapeDanger::ActivateGoal() // FUNCTION: SHH 0x10686e90 // FUNCTION: SHH360 0x82632e20
 {
 	Parent::ActivateGoal();
 
@@ -158,7 +158,7 @@ void TAIGoalEscapeDanger::ActivateGoal() // FUNCTION: SHH 0x10686e90
 
 
 
-void TAIGoalEscapeDanger::DeactivateGoal() // FUNCTION: SHH 0x10686ec0
+void TAIGoalEscapeDanger::DeactivateGoal() // FUNCTION: SHH 0x10686ec0 // FUNCTION: SHH360 0x82632e60
 {
 	Parent::DeactivateGoal();
 }
@@ -171,7 +171,7 @@ void TAIGoalEscapeDanger::DeactivateGoal() // FUNCTION: SHH 0x10686ec0
 
 
 
-void TAIGoalEscapeDanger::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x10686ee0
+void TAIGoalEscapeDanger::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x10686ee0 // FUNCTION: SHH360 0x82632e68
 {
 	TAI* pAI = m_pAI;
 	worldState.SetWSProp(WSK_DisturbanceExists, TAITools::GetAIObjectID(pAI), WST_Int, 0);
@@ -184,7 +184,7 @@ void TAIGoalEscapeDanger::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTI
 
 
 
-bool TAIGoalEscapeDanger::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x10686f20
+bool TAIGoalEscapeDanger::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x10686f20 // FUNCTION: SHH360 0x82632f70
 {
 	TAIWorldStateProperty* pProp = worldState.GetWSProp(WSK_DisturbanceExists);
 	if (pProp && !pProp->m_bWSValue)
@@ -203,7 +203,7 @@ bool TAIGoalEscapeDanger::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: 
 
 }
 
-void TAIGoalEscapeDanger::HandleBuildPlanFailure() // FUNCTION: SHH 0x10686f60
+void TAIGoalEscapeDanger::HandleBuildPlanFailure() // FUNCTION: SHH 0x10686f60 // FUNCTION: SHH360 0x82632fe0
 {
 	m_fGoalRelevance = 0.0f;
 
@@ -217,7 +217,7 @@ void TAIGoalEscapeDanger::HandleBuildPlanFailure() // FUNCTION: SHH 0x10686f60
 
 }
 
-void TAIGoalEscapeDanger::ClearDangerFacts() // FUNCTION: SHH 0x10686f80
+void TAIGoalEscapeDanger::ClearDangerFacts() // FUNCTION: SHH 0x10686f80 // FUNCTION: SHH360 0x82632eb0
 {
 	TAIWMFact factQuery;
 	factQuery.SetFactType(FACT_Danger, 1.0f);
@@ -226,4 +226,4 @@ void TAIGoalEscapeDanger::ClearDangerFacts() // FUNCTION: SHH 0x10686f80
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10687100 ??_GTAIGoalEscapeDanger@@UAEPAXI@Z
+// FUNCTION: SHH 0x10687100 ??_GTAIGoalEscapeDanger@@UAEPAXI@Z // FUNCTION: SHH360 0x82632f10

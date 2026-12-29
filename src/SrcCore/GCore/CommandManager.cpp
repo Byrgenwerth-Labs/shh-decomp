@@ -57,7 +57,7 @@ float autoValue2 = 0.0f;
 
 
 
-INSTANCE_IMPLEMENT(TCommandManager, IObject) // FUNCTION: SHH 0x10108970 // FUNCTION: SHH 0x10108980 // FUNCTION: SHH 0x10108990 // FUNCTION: SHH 0x101089a0 // FUNCTION: SHH 0x101089b0
+INSTANCE_IMPLEMENT(TCommandManager, IObject) // FUNCTION: SHH 0x10108970 // FUNCTION: SHH 0x10108980 // FUNCTION: SHH 0x10108990 // FUNCTION: SHH 0x101089a0 // FUNCTION: SHH 0x101089b0 // FUNCTION: SHH360 0x822568b0 // FUNCTION: SHH360 0x822568c0 // FUNCTION: SHH360 0x822568d0 // FUNCTION: SHH360 0x822568d8 // STUB: SHH360 0x822568e8
 
 
 
@@ -66,7 +66,7 @@ INSTANCE_IMPLEMENT(TCommandManager, IObject) // FUNCTION: SHH 0x10108970 // FUNC
 
 
 
-TCommandManager::TCommandManager() // FUNCTION: SHH 0x101089f0
+TCommandManager::TCommandManager() // FUNCTION: SHH 0x101089f0 // STUB: SHH360 0x8225c458
 	: m_lastRumbleState(false), m_ulFrame(0), m_rgFrames(0), m_rRepeatDelay(500.0f),
 	  m_rRepeatRate(125.0f), m_lastGameSpeed(-1.0f)
 {
@@ -76,7 +76,7 @@ TCommandManager::TCommandManager() // FUNCTION: SHH 0x101089f0
 		m_TicksElapsed[i] = 1.0f;
 }
 
-TCommandManager::~TCommandManager() // FUNCTION: SHH 0x10108b40 // Verify input-stream destruction before member teardown.
+TCommandManager::~TCommandManager() // FUNCTION: SHH 0x10108b40 // Verify input-stream destruction before member teardown. // STUB: SHH360 0x8225dcd0
 {
 	for (int i = 0; i < INPUT_STREAM_COUNT; ++i)
 	{
@@ -86,7 +86,7 @@ TCommandManager::~TCommandManager() // FUNCTION: SHH 0x10108b40 // Verify input-
 }
 
 
-void TCommandManager::Tick(float elapsed) // FUNCTION: SHH 0x10108c40
+void TCommandManager::Tick(float elapsed) // FUNCTION: SHH 0x10108c40 // FUNCTION: SHH360 0x8225eec8
 {
 	TickRumble();
 	if (elapsed > 0.0f)
@@ -102,7 +102,7 @@ void TCommandManager::Tick(float elapsed) // FUNCTION: SHH 0x10108c40
 
 
 
-void TCommandManager::Update(float elapsed) // FUNCTION: SHH 0x10108c80
+void TCommandManager::Update(float elapsed) // FUNCTION: SHH 0x10108c80 // STUB: SHH360 0x8225d798
 {
 	unsigned int frames = IEngine()->Input()->GetInput(&m_rgFrames);
 	ASSERT(frames != 0);
@@ -132,7 +132,7 @@ void TCommandManager::Update(float elapsed) // FUNCTION: SHH 0x10108c80
 		rCamX.m_Info.m_value *= fScale; rY.m_Info.m_value *= fScale;
 	}
 }
-void TCommandManager::UpdateCommands(float elapsed) // FUNCTION: SHH 0x10109060
+void TCommandManager::UpdateCommands(float elapsed) // FUNCTION: SHH 0x10109060 // STUB: SHH360 0x8225c6a0
 {
 	for (unsigned int ulStream = 0; ulStream < INPUT_STREAM_COUNT; ++ulStream)
 	{
@@ -203,7 +203,7 @@ void TCommandManager::UpdateCommands(float elapsed) // FUNCTION: SHH 0x10109060
 
 
 
-void TCommandManager::UpdateBufferedCommands(float elapsed) // FUNCTION: SHH 0x101092c0
+void TCommandManager::UpdateBufferedCommands(float elapsed) // FUNCTION: SHH 0x101092c0 // STUB: SHH360 0x8225c938
 {
 	unsigned int ulFrameLast = m_ulFrame;
 	m_ulFrame++;
@@ -345,7 +345,7 @@ void TCommandManager::UpdateBufferedCommands(float elapsed) // FUNCTION: SHH 0x1
 
 
 
-void TCommandManager::UpdateStickAngle(TInputStream* pStream) // FUNCTION: SHH 0x10109aa0
+void TCommandManager::UpdateStickAngle(TInputStream* pStream) // FUNCTION: SHH 0x10109aa0 // STUB: SHH360 0x82259250
 {
 	if (!pStream->m_pConsumer)
 		return;
@@ -451,7 +451,7 @@ void TCommandManager::ClearLockedInputStream() // FUNCTION: SHH 0x10109fe0
 	}
 }
 
-void TCommandManager::Reset() // FUNCTION: SHH 0x1010a060 // Verify the stream reset loop.
+void TCommandManager::Reset() // FUNCTION: SHH 0x1010a060 // Verify the stream reset loop. // STUB: SHH360 0x82256918
 {
 	for (int i = 0; i < INPUT_STREAM_COUNT; ++i)
 	{
@@ -1178,7 +1178,7 @@ unsigned char TCommandManager::GetKeyboardKeyDown(unsigned char& bDevID) // FUNC
 
 	return 0xFF;
 }
-void TCommandManager::StopAllRumble() // FUNCTION: SHH 0x1010cc60
+void TCommandManager::StopAllRumble() // FUNCTION: SHH 0x1010cc60 // STUB: SHH360 0x8225d970
 {
 	ClearAndDelete(m_dEffects);
 	for (int i = 0; i < INPUT_STREAM_COUNT; ++i)
@@ -1223,7 +1223,7 @@ void TCommandManager::LockCommand(unsigned char stream, unsigned char command, b
 
 
 
-int SortEffectsByForce(TRumble* const* pOne, TRumble* const* pTwo) // FUNCTION: SHH 0x1010d2b0
+int SortEffectsByForce(TRumble* const* pOne, TRumble* const* pTwo) // FUNCTION: SHH 0x1010d2b0 // STUB: SHH360 0x82256a60
 {
 	if ((*pOne)->GetForce() > (*pTwo)->GetForce())
 		return -1;
@@ -1272,7 +1272,7 @@ void TCommandManager::SetRumbleDirect(unsigned char stream, float motor1, float 
 
 
 
-bool TCommandManager::GenericTrigger(TInputStream* pStream, TCommandBinding& CommandBinding, TCommandState* pCommandState, float elapsed) // FUNCTION: SHH 0x1010c010
+bool TCommandManager::GenericTrigger(TInputStream* pStream, TCommandBinding& CommandBinding, TCommandState* pCommandState, float elapsed) // FUNCTION: SHH 0x1010c010 // STUB: SHH360 0x8225af40
 {
 	ASSERT(pCommandState);
 
@@ -1883,7 +1883,7 @@ void TCommandManager::FlushStream(unsigned char stream, bool fBlock) // FUNCTION
 
 
 
-void TCommandManager::TickRumble() // FUNCTION: SHH 0x1010d3d0
+void TCommandManager::TickRumble() // FUNCTION: SHH 0x1010d3d0 // STUB: SHH360 0x8225df10
 {
 	bool rumbleState = IStandard->base.pIF->pDynamicParams->rumble;
 	if (m_lastRumbleState != rumbleState)
@@ -2042,7 +2042,7 @@ void TCommandManager::TickRumble() // FUNCTION: SHH 0x1010d3d0
 
 
 
-void TCommandManager::OffsetPosition(int BackTicks, int FrameOffset, int& NumberOfFrames, int& InputFrame) // FUNCTION: SHH 0x1010de70
+void TCommandManager::OffsetPosition(int BackTicks, int FrameOffset, int& NumberOfFrames, int& InputFrame) // FUNCTION: SHH 0x1010de70 // STUB: SHH360 0x82256af8
 {
 	ASSERT(( BackTicks < MAX_BUFFERED_EVENTS ) && ( BackTicks >= 0.0f ));
 
@@ -2702,7 +2702,7 @@ bool TCommandManager::GetStreamDeviceInfo(unsigned char stream, unsigned char* p
 	return true;
 }
 
-unsigned int TCommandManager::GetSector(float rAngle) // FUNCTION: SHH 0x1010f240
+unsigned int TCommandManager::GetSector(float rAngle) // FUNCTION: SHH 0x1010f240 // STUB: SHH360 0x82257730
 {
 
 	if (rAngle > g_rgSectorTable[0].rAngleMin)
@@ -2975,7 +2975,7 @@ bool TCommandManager::StringToBindTarget(unsigned char* pbBind, unsigned char* p
 
 
 
-void TRumbleRamp::Init() // FUNCTION: SHH 0x1010f990
+void TRumbleRamp::Init() // FUNCTION: SHH 0x1010f990 // STUB: SHH360 0x82257ce8
 {
 	ASSERT(m_ulDuration);
 	ASSERT(m_ulSamplePeriod);
@@ -3055,7 +3055,7 @@ const char* TCommandManager::BindTargetToString(unsigned char eObject, unsigned 
 
 
 
-void TRumble::Init() // FUNCTION: SHH 0x1010f6f0 // Verify the motor-scale setter expansion.
+void TRumble::Init() // FUNCTION: SHH 0x1010f6f0 // Verify the motor-scale setter expansion. // STUB: SHH360 0x82257b40
 {
 	m_rMag = m_rMagnitude;
 	m_rForce = m_rMag;
@@ -3063,7 +3063,7 @@ void TRumble::Init() // FUNCTION: SHH 0x1010f6f0 // Verify the motor-scale sette
 	pInterface->Input()->SetMotorScale(IStandard->base.pIF->pDynamicParams->rumbleScale);
 }
 
-bool TRumble::Tick() // FUNCTION: SHH 0x1010f760 // Verify the duration decrement and return paths.
+bool TRumble::Tick() // FUNCTION: SHH 0x1010f760 // Verify the duration decrement and return paths. // STUB: SHH360 0x82257b70
 {
 	if (!m_ulDuration)
 		return false;
@@ -3074,12 +3074,12 @@ bool TRumble::Tick() // FUNCTION: SHH 0x1010f760 // Verify the duration decremen
 	return true;
 }
 
-void TRumbleConstant::ComputeForce() // FUNCTION: SHH 0x1010f7a0 // Verify the force assignment.
+void TRumbleConstant::ComputeForce() // FUNCTION: SHH 0x1010f7a0 // Verify the force assignment. // STUB: SHH360 0x82257ba0
 {
 	m_rForce = m_rMag;
 }
 
-void TRumble::ApplyEnvelope() // FUNCTION: SHH 0x1010f7c0 // Verify the attack and fade interpolation.
+void TRumble::ApplyEnvelope() // FUNCTION: SHH 0x1010f7c0 // Verify the attack and fade interpolation. // STUB: SHH360 0x82257bb0
 {
 
 
@@ -3098,7 +3098,7 @@ void TRumble::ApplyEnvelope() // FUNCTION: SHH 0x1010f7c0 // Verify the attack a
 	}
 }
 
-void TRumble::Play() // FUNCTION: SHH 0x1010f8b0
+void TRumble::Play() // FUNCTION: SHH 0x1010f8b0 // STUB: SHH360 0x82257c80
 {
 	float rMotor1 = m_rForce;
 	float rMotor2 = m_rForce;
@@ -3129,7 +3129,7 @@ void TRumble::Play() // FUNCTION: SHH 0x1010f8b0
 
 
 
-void TRumbleRamp::ComputeForce() // FUNCTION: SHH 0x1010fa60 // Verify the clamp branches.
+void TRumbleRamp::ComputeForce() // FUNCTION: SHH 0x1010fa60 // Verify the clamp branches. // STUB: SHH360 0x82257dd0
 {
 	++m_ulSampleTick;
 	if (m_ulSampleTick >= m_ulSamplePeriod)
@@ -3153,7 +3153,7 @@ void TRumbleRamp::ComputeForce() // FUNCTION: SHH 0x1010fa60 // Verify the clamp
 }
 
 TRumbleRecorded::TRumbleRecorded(const char* pName, int index, float time, float fadeUpTime,
-	float fadeDownTime, bool bLoop, int rumbleSource, float range) // FUNCTION: SHH 0x1010fb10 // Verify base construction and cleanup.
+	float fadeDownTime, bool bLoop, int rumbleSource, float range) // FUNCTION: SHH 0x1010fb10 // Verify base construction and cleanup. // STUB: SHH360 0x82257e40
 {
 	m_bLoop = bLoop;
 	if (bLoop)
@@ -3172,11 +3172,11 @@ TRumbleRecorded::TRumbleRecorded(const char* pName, int index, float time, float
 	m_fadeDownTime = fadeDownTime;
 }
 
-void TRumbleRecorded::ComputeForce() // FUNCTION: SHH 0x1010fc10 // Verify the recorded effect's no-op force callback.
+void TRumbleRecorded::ComputeForce() // FUNCTION: SHH 0x1010fc10 // Verify the recorded effect's no-op force callback. // FUNCTION: SHH360 0x82257ef8
 {
 }
 
-void TRumbleRecorded::Play() // FUNCTION: SHH 0x1010fc20
+void TRumbleRecorded::Play() // FUNCTION: SHH 0x1010fc20 // STUB: SHH360 0x82257f00
 {
 	IEngine()->Input()->SetMotorSpeed(m_device, m_bDevID, m_readLeft, m_readRight);
 	if (IStandard->base.pIF->pDynamicParams->logRumble)
@@ -3186,7 +3186,7 @@ void TRumbleRecorded::Play() // FUNCTION: SHH 0x1010fc20
 	}
 }
 
-bool TRumbleRecorded::Tick() // FUNCTION: SHH 0x1010fd90
+bool TRumbleRecorded::Tick() // FUNCTION: SHH 0x1010fd90 // STUB: SHH360 0x822598f0
 {
 	m_timeElapsed += TTickTime::m_tickTime;
 	bool bReturn = static_cast<IRumbleRecorder*>(IRumbleRecorder::GetSingleton())->Read(m_index, m_timeElapsed, m_timeToPlay, m_readLeft, m_readRight);
@@ -3276,14 +3276,14 @@ bool TRumbleRecorded::Tick() // FUNCTION: SHH 0x1010fd90
 
 
 
-void TRumblePeriodic::Init() // FUNCTION: SHH 0x10110350 // Verify the period fallback.
+void TRumblePeriodic::Init() // FUNCTION: SHH 0x10110350 // Verify the period fallback. // STUB: SHH360 0x82258010
 {
 
 	TRumble::Init();
 	if (!m_ulPeriod) m_ulPeriod = m_ulDuration;
 }
 
-bool TRumblePeriodic::Tick() // FUNCTION: SHH 0x10110380 // Verify phase conversion and return paths.
+bool TRumblePeriodic::Tick() // FUNCTION: SHH 0x10110380 // Verify phase conversion and return paths. // STUB: SHH360 0x82258050
 {
 	if (TRumble::Tick())
 	{
@@ -3299,12 +3299,12 @@ bool TRumblePeriodic::Tick() // FUNCTION: SHH 0x10110380 // Verify phase convers
 	return false;
 }
 
-void TRumbleSquare::ComputeForce() // FUNCTION: SHH 0x10110400 // Verify the half-period comparison.
+void TRumbleSquare::ComputeForce() // FUNCTION: SHH 0x10110400 // Verify the half-period comparison. // STUB: SHH360 0x822580f0
 {
 	m_rForce = m_rAngle < 180.0 ? m_rMag : 0.0f;
 }
 
-void TRumbleTriangle::ComputeForce() // FUNCTION: SHH 0x10110450
+void TRumbleTriangle::ComputeForce() // FUNCTION: SHH 0x10110450 // STUB: SHH360 0x82258120
 {
 
 
@@ -3334,18 +3334,18 @@ void TRumbleTriangle::ComputeForce() // FUNCTION: SHH 0x10110450
 	}
 }
 
-void TRumbleSawToothUp::ComputeForce() // FUNCTION: SHH 0x10110580 // Verify the rising phase expression.
+void TRumbleSawToothUp::ComputeForce() // FUNCTION: SHH 0x10110580 // Verify the rising phase expression. // STUB: SHH360 0x822581c8
 {
 	m_rForce = (static_cast<float>(m_ulPeriodStep) / m_ulPeriod) * m_rMag;
 }
 
-void TRumbleSawToothDown::ComputeForce() // FUNCTION: SHH 0x101105d0 // Verify the falling phase expression.
+void TRumbleSawToothDown::ComputeForce() // FUNCTION: SHH 0x101105d0 // Verify the falling phase expression. // STUB: SHH360 0x82258208
 {
 
 	m_rForce = m_rMag - (static_cast<float>(m_ulPeriodStep) / m_ulPeriod) * m_rMag;
 }
 
-void TRumbleSine::ComputeForce() // FUNCTION: SHH 0x10110620
+void TRumbleSine::ComputeForce() // FUNCTION: SHH 0x10110620 // STUB: SHH360 0x82258248
 {
 
 
@@ -3375,7 +3375,7 @@ void TRumbleSine::ComputeForce() // FUNCTION: SHH 0x10110620
 		break;
 	}
 }
-void TCommandManager::SetSaturationZone(float SaturationZone) // FUNCTION: SHH 0x10110750 // Verify input accessor expansion and the guarded setter.
+void TCommandManager::SetSaturationZone(float SaturationZone) // FUNCTION: SHH 0x10110750 // Verify input accessor expansion and the guarded setter. // STUB: SHH360 0x8225b630
 {
 	for (int i = 0; i < INPUT_STREAM_COUNT; ++i)
 	{
@@ -3388,7 +3388,7 @@ void TCommandManager::SetSaturationZone(float SaturationZone) // FUNCTION: SHH 0
 	}
 }
 
-void TCommandManager::SetDeadZone(float DeadZone) // FUNCTION: SHH 0x10110830 // Verify input accessor expansion and the guarded setter.
+void TCommandManager::SetDeadZone(float DeadZone) // FUNCTION: SHH 0x10110830 // Verify input accessor expansion and the guarded setter. // STUB: SHH360 0x8225b6e8
 {
 	for (int i = 0; i < INPUT_STREAM_COUNT; ++i)
 	{
@@ -3400,7 +3400,7 @@ void TCommandManager::SetDeadZone(float DeadZone) // FUNCTION: SHH 0x10110830 //
 		}
 	}
 }
-void TCommandManager::SetSaturationZone(void* pFloat) // FUNCTION: SHH 0x10110910
+void TCommandManager::SetSaturationZone(void* pFloat) // FUNCTION: SHH 0x10110910 // STUB: SHH360 0x8225b7a0
 {
 	if (!pFloat)
 	{
@@ -3411,7 +3411,7 @@ void TCommandManager::SetSaturationZone(void* pFloat) // FUNCTION: SHH 0x1011091
 }
 
 
-void TCommandManager::SetDeadZone(void* pFloat) // FUNCTION: SHH 0x10110940
+void TCommandManager::SetDeadZone(void* pFloat) // FUNCTION: SHH 0x10110940 // STUB: SHH360 0x8225b7e0
 {
 	if (!pFloat)
 	{
@@ -3424,16 +3424,16 @@ void TCommandManager::SetDeadZone(void* pFloat) // FUNCTION: SHH 0x10110940
 
 
 
-INSTANCE_IMPLEMENT(IToggleCharacterInputDisable, IEntity) // FUNCTION: SHH 0x10110970 // FUNCTION: SHH 0x10110980 // FUNCTION: SHH 0x10110990 // FUNCTION: SHH 0x101109a0 // FUNCTION: SHH 0x101109b0
+INSTANCE_IMPLEMENT(IToggleCharacterInputDisable, IEntity) // FUNCTION: SHH 0x10110970 // FUNCTION: SHH 0x10110980 // FUNCTION: SHH 0x10110990 // FUNCTION: SHH 0x101109a0 // FUNCTION: SHH 0x101109b0 // FUNCTION: SHH360 0x822582f8 // FUNCTION: SHH360 0x82258308 // FUNCTION: SHH360 0x82258318 // FUNCTION: SHH360 0x82258320 // STUB: SHH360 0x82258330
 
 
 // IToggleCharacterInputDisable::IToggleCharacterInputDisable
-IToggleCharacterInputDisable::IToggleCharacterInputDisable() // FUNCTION: SHH 0x101109f0
+IToggleCharacterInputDisable::IToggleCharacterInputDisable() // FUNCTION: SHH 0x101109f0 // FUNCTION: SHH360 0x82259b30
 {
 	m_bUsePlayerAsTarget = false;
 	m_bLockInput = true;
 }
-bool IToggleCharacterInputDisable::Init() // FUNCTION: SHH 0x10110a40
+bool IToggleCharacterInputDisable::Init() // FUNCTION: SHH 0x10110a40 // FUNCTION: SHH360 0x8225a2e8
 {
 	if (!Parent::Init())
 		return false;
@@ -3444,13 +3444,13 @@ bool IToggleCharacterInputDisable::Init() // FUNCTION: SHH 0x10110a40
 	return true;
 }
 
-void IToggleCharacterInputDisable::Trigger() // FUNCTION: SHH 0x10110ac0
+void IToggleCharacterInputDisable::Trigger() // FUNCTION: SHH 0x10110ac0 // FUNCTION: SHH360 0x8225ce38
 {
 	Parent::Trigger();
 	ToggleCharacterInput();
 }
 
-void IToggleCharacterInputDisable::ToggleCharacterInput() // FUNCTION: SHH 0x10110ae0
+void IToggleCharacterInputDisable::ToggleCharacterInput() // FUNCTION: SHH 0x10110ae0 // STUB: SHH360 0x8225b870
 {
 	if (m_pTarget.GetPtr() == 0)
 	{
@@ -3476,7 +3476,7 @@ void IToggleCharacterInputDisable::ToggleCharacterInput() // FUNCTION: SHH 0x101
 		m_bLockInput = true;
 }
 // IToggleCharacterInputDisable::Prop_Serialize
-void IToggleCharacterInputDisable::Prop_Serialize() // FUNCTION: SHH 0x10110ce0
+void IToggleCharacterInputDisable::Prop_Serialize() // FUNCTION: SHH 0x10110ce0 // FUNCTION: SHH360 0x8225f7a0
 {
 	Parent::Prop_Serialize();
 
@@ -3493,7 +3493,7 @@ void IToggleCharacterInputDisable::Prop_Serialize() // FUNCTION: SHH 0x10110ce0
 
 }
 
-void IToggleCharacterInputDisable::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10110dc0
+void IToggleCharacterInputDisable::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10110dc0 // STUB: SHH360 0x82258360
 {
 	IEntity::SlayEd_QueryDrawInfo(dList);
 
@@ -3501,7 +3501,7 @@ void IToggleCharacterInputDisable::SlayEd_QueryDrawInfo(TArray<TInstRenderData *
 
 }
 // IToggleCharacterInputDisable::SlayEd_QueryDrawSpriteID
-const char* IToggleCharacterInputDisable::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10110f20
+const char* IToggleCharacterInputDisable::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10110f20 // FUNCTION: SHH360 0x82258368
 {
 	return "toggleinput";
 }
@@ -3521,40 +3521,40 @@ struct TInputDevice;
 
 // FUNCTION: SHH 0x10114700 ?Add@?$TArray@PAUTInstRenderData@@@@QAEHABQAUTInstRenderData@@@Z
 // FUNCTION: SHH 0x10114860 ??1?$IInstancePtr@UIInstance@@@@QAE@XZ
-// FUNCTION: SHH 0x10114c70 ??0?$TArray@PAUTRumble@@@@QAE@XZ
-// FUNCTION: SHH 0x10114cf0 ??1?$TArray@PAUTRumble@@@@UAE@XZ
-// FUNCTION: SHH 0x10114de0 ?OnHeapSwitch@?$TArray@PAUTRumble@@@@UAEXXZ
-// FUNCTION: SHH 0x10114e20 ?OnHeapReset@?$TArray@PAUTRumble@@@@UAEXXZ
-// FUNCTION: SHH 0x10114ee0 ?Add@?$TArray@PAUTRumble@@@@QAEHABQAUTRumble@@@Z
-// FUNCTION: SHH 0x10115040 ?Remove@?$TArray@PAUTRumble@@@@QAE_NH@Z
-// FUNCTION: SHH 0x101150b0 ?Sort@?$TArray@PAUTRumble@@@@QAEXP6AHPBQAUTRumble@@0@Z@Z
-// FUNCTION: SHH 0x10115510 ??$rtti_cast@UICharacter@@@@YAPAUICharacter@@PAUTRTTI@@@Z
-// FUNCTION: SHH 0x10115580 ??$ClearAndDelete@U?$TArray@PAUTRumble@@@@@@YAXAAU?$TArray@PAUTRumble@@@@@Z // Verify the nonvirtual TRumble destructor recovered from the retail loop.
-// FUNCTION: SHH 0x10115720 ??1?$TArray@UTTypeInfoPrim@@@@UAE@XZ
-// FUNCTION: SHH 0x10115830 ?OnHeapSwitch@?$TArray@UTTypeInfoPrim@@@@UAEXXZ
-// FUNCTION: SHH 0x10115870 ?OnHeapReset@?$TArray@UTTypeInfoPrim@@@@UAEXXZ
-// FUNCTION: SHH 0x10115950 ?Add@?$TArray@UTTypeInfoPrim@@@@QAEHABUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10115b00 ??_E?$TArray@UTTypeInfoPrim@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10115b80 ??_G?$TArray@PAUTRumble@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10115c00 ??0?$TArray@UTTypeInfoPrim@@@@QAE@XZ
-// FUNCTION: SHH 0x10115c80 ?Expand@?$TArray@UTTypeInfoPrim@@@@AAEXH@Z
-// FUNCTION: SHH 0x10115d20 ?MoveToNewBuffer@?$TArray@UTTypeInfoPrim@@@@AAEXXZ
+// FUNCTION: SHH 0x10114c70 ??0?$TArray@PAUTRumble@@@@QAE@XZ // FUNCTION: SHH360 0x822588c8
+// FUNCTION: SHH 0x10114cf0 ??1?$TArray@PAUTRumble@@@@UAE@XZ // FUNCTION: SHH360 0x8225bbd0
+// FUNCTION: SHH 0x10114de0 ?OnHeapSwitch@?$TArray@PAUTRumble@@@@UAEXXZ // FUNCTION: SHH360 0x82258920
+// FUNCTION: SHH 0x10114e20 ?OnHeapReset@?$TArray@PAUTRumble@@@@UAEXXZ // FUNCTION: SHH360 0x8225bc48
+// FUNCTION: SHH 0x10114ee0 ?Add@?$TArray@PAUTRumble@@@@QAEHABQAUTRumble@@@Z // FUNCTION: SHH360 0x8225d9f8
+// FUNCTION: SHH 0x10115040 ?Remove@?$TArray@PAUTRumble@@@@QAE_NH@Z // FUNCTION: SHH360 0x8225cf68
+// FUNCTION: SHH 0x101150b0 ?Sort@?$TArray@PAUTRumble@@@@QAEXP6AHPBQAUTRumble@@0@Z@Z // FUNCTION: SHH360 0x8225a500
+// FUNCTION: SHH 0x10115510 ??$rtti_cast@UICharacter@@@@YAPAUICharacter@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8225a538
+// FUNCTION: SHH 0x10115580 ??$ClearAndDelete@U?$TArray@PAUTRumble@@@@@@YAXAAU?$TArray@PAUTRumble@@@@@Z // Verify the nonvirtual TRumble destructor recovered from the retail loop. // STUB: SHH360 0x8225cfc8
+// FUNCTION: SHH 0x10115720 ??1?$TArray@UTTypeInfoPrim@@@@UAE@XZ // FUNCTION: SHH360 0x8225ba10
+// FUNCTION: SHH 0x10115830 ?OnHeapSwitch@?$TArray@UTTypeInfoPrim@@@@UAEXXZ // FUNCTION: SHH360 0x82258a68
+// FUNCTION: SHH 0x10115870 ?OnHeapReset@?$TArray@UTTypeInfoPrim@@@@UAEXXZ // FUNCTION: SHH360 0x8225ba88
+// FUNCTION: SHH 0x10115950 ?Add@?$TArray@UTTypeInfoPrim@@@@QAEHABUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8225eb28
+// FUNCTION: SHH 0x10115b00 ??_E?$TArray@UTTypeInfoPrim@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8225bd90
+// FUNCTION: SHH 0x10115b80 ??_G?$TArray@PAUTRumble@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8225be30
+// FUNCTION: SHH 0x10115c00 ??0?$TArray@UTTypeInfoPrim@@@@QAE@XZ // FUNCTION: SHH360 0x82258a10
+// FUNCTION: SHH 0x10115c80 ?Expand@?$TArray@UTTypeInfoPrim@@@@AAEXH@Z // STUB: SHH360 0x8225dad8
+// FUNCTION: SHH 0x10115d20 ?MoveToNewBuffer@?$TArray@UTTypeInfoPrim@@@@AAEXXZ // FUNCTION: SHH360 0x8225d110
 // FUNCTION: SHH 0x10115da0 ?Expand@?$TArray@PAUTInstRenderData@@@@AAEXH@Z
 // FUNCTION: SHH 0x10115e40 ?MoveToNewBuffer@?$TArray@PAUTInstRenderData@@@@AAEXXZ
-// FUNCTION: SHH 0x10115fe0 ?At@?$TArray@PAUTInputDevice@@@@QAEAAPAUTInputDevice@@H@Z
-// FUNCTION: SHH 0x10116340 ?Clear@?$TArray@PAUTRumble@@@@QAEXXZ
-// FUNCTION: SHH 0x101163c0 ?At@?$TArray@PAUTRumble@@@@QAEAAPAUTRumble@@H@Z
-// FUNCTION: SHH 0x101164b0 ?Erase@?$TArray@PAUTRumble@@@@QAEXPAPAUTRumble@@0@Z
-// FUNCTION: SHH 0x10116590 ?Sort@?$TArray@PAUTRumble@@@@QAEXHHP6AHPBQAUTRumble@@0@Z@Z
-// FUNCTION: SHH 0x101166a0 ?Expand@?$TArray@PAUTRumble@@@@AAEXH@Z
-// FUNCTION: SHH 0x10116740 ?MoveToNewBuffer@?$TArray@PAUTRumble@@@@AAEXXZ
-// FUNCTION: SHH 0x10116a70 ?SetAllocLength@?$TArray@UTTypeInfoPrim@@@@QAEXH@Z
-// FUNCTION: SHH 0x10116bd0 ?Allocate@?$TArray@UTTypeInfoPrim@@@@CAPAUTTypeInfoPrim@@H@Z
+// FUNCTION: SHH 0x10115fe0 ?At@?$TArray@PAUTInputDevice@@@@QAEAAPAUTInputDevice@@H@Z // FUNCTION: SHH360 0x82258b18
+// FUNCTION: SHH 0x10116340 ?Clear@?$TArray@PAUTRumble@@@@QAEXXZ // FUNCTION: SHH360 0x8225bed0
+// FUNCTION: SHH 0x101163c0 ?At@?$TArray@PAUTRumble@@@@QAEAAPAUTRumble@@H@Z // FUNCTION: SHH360 0x82258c50
+// FUNCTION: SHH 0x101164b0 ?Erase@?$TArray@PAUTRumble@@@@QAEXPAPAUTRumble@@0@Z // FUNCTION: SHH360 0x8225bf18
+// FUNCTION: SHH 0x10116590 ?Sort@?$TArray@PAUTRumble@@@@QAEXHHP6AHPBQAUTRumble@@0@Z@Z // FUNCTION: SHH360 0x82258cd8
+// FUNCTION: SHH 0x101166a0 ?Expand@?$TArray@PAUTRumble@@@@AAEXH@Z // STUB: SHH360 0x8225d230
+// FUNCTION: SHH 0x10116740 ?MoveToNewBuffer@?$TArray@PAUTRumble@@@@AAEXXZ // FUNCTION: SHH360 0x8225bfc0
+// FUNCTION: SHH 0x10116a70 ?SetAllocLength@?$TArray@UTTypeInfoPrim@@@@QAEXH@Z // FUNCTION: SHH360 0x8225d388
+// FUNCTION: SHH 0x10116bd0 ?Allocate@?$TArray@UTTypeInfoPrim@@@@CAPAUTTypeInfoPrim@@H@Z // FUNCTION: SHH360 0x82258e38
 // FUNCTION: SHH 0x10116ce0 ?SetAllocLength@?$TArray@PAUTInstRenderData@@@@QAEXH@Z
 // FUNCTION: SHH 0x10116e90 ?Allocate@?$TArray@PAUTInstRenderData@@@@CAPAPAUTInstRenderData@@H@Z
-// FUNCTION: SHH 0x10117160 ?SetAllocLength@?$TArray@PAUTRumble@@@@QAEXH@Z
-// FUNCTION: SHH 0x10117310 ?Allocate@?$TArray@PAUTRumble@@@@CAPAPAUTRumble@@H@Z
-// FUNCTION: SHH 0x10117600 ?Erase@?$TArray@UTTypeInfoPrim@@@@QAEXPAUTTypeInfoPrim@@0@Z
+// FUNCTION: SHH 0x10117160 ?SetAllocLength@?$TArray@PAUTRumble@@@@QAEXH@Z // FUNCTION: SHH360 0x8225c0f0
+// FUNCTION: SHH 0x10117310 ?Allocate@?$TArray@PAUTRumble@@@@CAPAPAUTRumble@@H@Z // FUNCTION: SHH360 0x82258ea0
+// FUNCTION: SHH 0x10117600 ?Erase@?$TArray@UTTypeInfoPrim@@@@QAEXPAUTTypeInfoPrim@@0@Z // FUNCTION: SHH360 0x8225a608
 // FUNCTION: SHH 0x101177d0 ?Erase@?$TArray@PAUTInstRenderData@@@@QAEXPAPAUTInstRenderData@@0@Z
 
 template int TArray<TInstRenderData*>::Add(TInstRenderData* const&);
@@ -3593,80 +3593,80 @@ template TRumble** TArray<TRumble*>::Allocate(int);
 template void TArray<TTypeInfoPrim>::Erase(TTypeInfoPrim*, TTypeInfoPrim*);
 template void TArray<TInstRenderData*>::Erase(TInstRenderData**, TInstRenderData**);
 
-// FUNCTION: SHH 0x10114870 ??0?$TArray@UTCommandBinding@@@@QAE@XZ
+// FUNCTION: SHH 0x10114870 ??0?$TArray@UTCommandBinding@@@@QAE@XZ // FUNCTION: SHH360 0x82258820
 template TArray<TCommandBinding>::TArray();
-// FUNCTION: SHH 0x101148f0 ??1?$TArray@UTCommandBinding@@@@UAE@XZ
+// FUNCTION: SHH 0x101148f0 ??1?$TArray@UTCommandBinding@@@@UAE@XZ // FUNCTION: SHH360 0x8225baf0
 template TArray<TCommandBinding>::~TArray();
-// FUNCTION: SHH 0x10114a00 ?OnHeapSwitch@?$TArray@UTCommandBinding@@@@UAEXXZ
+// FUNCTION: SHH 0x10114a00 ?OnHeapSwitch@?$TArray@UTCommandBinding@@@@UAEXXZ // FUNCTION: SHH360 0x82258878
 template void TArray<TCommandBinding>::OnHeapSwitch();
-// FUNCTION: SHH 0x10114a40 ?OnHeapReset@?$TArray@UTCommandBinding@@@@UAEXXZ
+// FUNCTION: SHH 0x10114a40 ?OnHeapReset@?$TArray@UTCommandBinding@@@@UAEXXZ // FUNCTION: SHH360 0x8225bb68
 template void TArray<TCommandBinding>::OnHeapReset();
-// FUNCTION: SHH 0x10114b20 ?Add@?$TArray@UTCommandBinding@@@@QAEHABUTCommandBinding@@@Z
+// FUNCTION: SHH 0x10114b20 ?Add@?$TArray@UTCommandBinding@@@@QAEHABUTCommandBinding@@@Z // STUB: SHH360 0x8225ebe8
 template int TArray<TCommandBinding>::Add(TCommandBinding const&);
-// FUNCTION: SHH 0x101150e0 ??0?$TArray@UTCommandConfigRecord@@@@QAE@XZ
+// FUNCTION: SHH 0x101150e0 ??0?$TArray@UTCommandConfigRecord@@@@QAE@XZ // FUNCTION: SHH360 0x82258948
 template TArray<TCommandConfigRecord>::TArray();
-// FUNCTION: SHH 0x10115160 ??1?$TArray@UTCommandConfigRecord@@@@UAE@XZ
+// FUNCTION: SHH 0x10115160 ??1?$TArray@UTCommandConfigRecord@@@@UAE@XZ // FUNCTION: SHH360 0x8225bcb0
 template TArray<TCommandConfigRecord>::~TArray();
-// FUNCTION: SHH 0x10115270 ?OnHeapSwitch@?$TArray@UTCommandConfigRecord@@@@UAEXXZ
+// FUNCTION: SHH 0x10115270 ?OnHeapSwitch@?$TArray@UTCommandConfigRecord@@@@UAEXXZ // FUNCTION: SHH360 0x822589a0
 template void TArray<TCommandConfigRecord>::OnHeapSwitch();
-// FUNCTION: SHH 0x101152b0 ?OnHeapReset@?$TArray@UTCommandConfigRecord@@@@UAEXXZ
+// FUNCTION: SHH 0x101152b0 ?OnHeapReset@?$TArray@UTCommandConfigRecord@@@@UAEXXZ // FUNCTION: SHH360 0x8225bd28
 template void TArray<TCommandConfigRecord>::OnHeapReset();
-// FUNCTION: SHH 0x10115390 ?Add@?$TArray@UTCommandConfigRecord@@@@QAEHABUTCommandConfigRecord@@@Z
+// FUNCTION: SHH 0x10115390 ?Add@?$TArray@UTCommandConfigRecord@@@@QAEHABUTCommandConfigRecord@@@Z // STUB: SHH360 0x8225ecc0
 template int TArray<TCommandConfigRecord>::Add(TCommandConfigRecord const&);
-// FUNCTION: SHH 0x10115b40 ??_G?$TArray@UTCommandBinding@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10115bc0 ??_G?$TArray@UTCommandConfigRecord@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10115ef0 ?At@?$TArray@UTInputData@@@@QAEAAUTInputData@@H@Z // Verify the PC input-record stride and assertion.
+// FUNCTION: SHH 0x10115b40 ??_G?$TArray@UTCommandBinding@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8225bde0
+// FUNCTION: SHH 0x10115bc0 ??_G?$TArray@UTCommandConfigRecord@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8225be80
+// FUNCTION: SHH 0x10115ef0 ?At@?$TArray@UTInputData@@@@QAEAAUTInputData@@H@Z // Verify the PC input-record stride and assertion. // STUB: SHH360 0x82258a90
 template TInputData& TArray<TInputData>::At(int);
-// FUNCTION: SHH 0x101160d0 ?At@?$TArray@UTCommandBinding@@@@QAEAAUTCommandBinding@@H@Z
+// FUNCTION: SHH 0x101160d0 ?At@?$TArray@UTCommandBinding@@@@QAEAAUTCommandBinding@@H@Z // STUB: SHH360 0x82258ba0
 template TCommandBinding& TArray<TCommandBinding>::At(int);
-// FUNCTION: SHH 0x101161c0 ?Expand@?$TArray@UTCommandBinding@@@@AAEXH@Z
+// FUNCTION: SHH 0x101161c0 ?Expand@?$TArray@UTCommandBinding@@@@AAEXH@Z // STUB: SHH360 0x8225db80
 template void TArray<TCommandBinding>::Expand(int);
-// FUNCTION: SHH 0x10116260 ?MoveToNewBuffer@?$TArray@UTCommandBinding@@@@AAEXXZ
+// FUNCTION: SHH 0x10116260 ?MoveToNewBuffer@?$TArray@UTCommandBinding@@@@AAEXXZ // STUB: SHH360 0x8225d1a0
 template void TArray<TCommandBinding>::MoveToNewBuffer();
-// FUNCTION: SHH 0x101167f0 ?At@?$TArray@UTCommandConfigRecord@@@@QBEABUTCommandConfigRecord@@H@Z
+// FUNCTION: SHH 0x101167f0 ?At@?$TArray@UTCommandConfigRecord@@@@QBEABUTCommandConfigRecord@@H@Z // STUB: SHH360 0x82258da8
 template TCommandConfigRecord const& TArray<TCommandConfigRecord>::At(int)const ;
-// FUNCTION: SHH 0x101168e0 ?Expand@?$TArray@UTCommandConfigRecord@@@@AAEXH@Z
+// FUNCTION: SHH 0x101168e0 ?Expand@?$TArray@UTCommandConfigRecord@@@@AAEXH@Z // STUB: SHH360 0x8225dc28
 template void TArray<TCommandConfigRecord>::Expand(int);
-// FUNCTION: SHH 0x10116980 ?MoveToNewBuffer@?$TArray@UTCommandConfigRecord@@@@AAEXXZ
+// FUNCTION: SHH 0x10116980 ?MoveToNewBuffer@?$TArray@UTCommandConfigRecord@@@@AAEXXZ // STUB: SHH360 0x8225d2d8
 template void TArray<TCommandConfigRecord>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10116ee0 ?SetAllocLength@?$TArray@UTCommandBinding@@@@QAEXH@Z
+// FUNCTION: SHH 0x10116ee0 ?SetAllocLength@?$TArray@UTCommandBinding@@@@QAEXH@Z // STUB: SHH360 0x8225d4b8
 template void TArray<TCommandBinding>::SetAllocLength(int);
-// FUNCTION: SHH 0x10117110 ?Allocate@?$TArray@UTCommandBinding@@@@CAPAUTCommandBinding@@H@Z
+// FUNCTION: SHH 0x10117110 ?Allocate@?$TArray@UTCommandBinding@@@@CAPAUTCommandBinding@@H@Z // STUB: SHH360 0x82258e68
 template TCommandBinding* TArray<TCommandBinding>::Allocate(int);
-// FUNCTION: SHH 0x10117360 ?SetAllocLength@?$TArray@UTCommandConfigRecord@@@@QAEXH@Z
+// FUNCTION: SHH 0x10117360 ?SetAllocLength@?$TArray@UTCommandConfigRecord@@@@QAEXH@Z // STUB: SHH360 0x8225d5d0
 template void TArray<TCommandConfigRecord>::SetAllocLength(int);
-// FUNCTION: SHH 0x101175b0 ?Allocate@?$TArray@UTCommandConfigRecord@@@@CAPAUTCommandConfigRecord@@H@Z
+// FUNCTION: SHH 0x101175b0 ?Allocate@?$TArray@UTCommandConfigRecord@@@@CAPAUTCommandConfigRecord@@H@Z // STUB: SHH360 0x82258ed0
 template TCommandConfigRecord* TArray<TCommandConfigRecord>::Allocate(int);
-// FUNCTION: SHH 0x101178b0 ?Erase@?$TArray@UTCommandBinding@@@@QAEXPAUTCommandBinding@@0@Z
+// FUNCTION: SHH 0x101178b0 ?Erase@?$TArray@UTCommandBinding@@@@QAEXPAUTCommandBinding@@0@Z // STUB: SHH360 0x8225a700
 template void TArray<TCommandBinding>::Erase(TCommandBinding*, TCommandBinding*);
-// FUNCTION: SHH 0x101179c0 ?Erase@?$TArray@UTCommandConfigRecord@@@@QAEXPAUTCommandConfigRecord@@0@Z
+// FUNCTION: SHH 0x101179c0 ?Erase@?$TArray@UTCommandConfigRecord@@@@QAEXPAUTCommandConfigRecord@@0@Z // STUB: SHH360 0x8225a8b0
 template void TArray<TCommandConfigRecord>::Erase(TCommandConfigRecord*, TCommandConfigRecord*);
 
 
-// FUNCTION: SHH 0x10114130 ??1TRumble@@QAE@XZ // Verify the implicit rumble destructor emitted by the derived effects.
+// FUNCTION: SHH 0x10114130 ??1TRumble@@QAE@XZ // Verify the implicit rumble destructor emitted by the derived effects. // STUB: SHH360 0x82256710
 
-// FUNCTION: SHH 0x101141a0 ?GetTypeInfo@IToggleCharacterInputDisable@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x101141d0 ?IsTypeOf@IToggleCharacterInputDisable@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x101142e0 ?GetParentTypeInfo@IToggleCharacterInputDisable@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10114310 ?GetTypeName@IToggleCharacterInputDisable@@UAEPBDXZ
-// FUNCTION: SHH 0x10114330 ?IsEditorType@IToggleCharacterInputDisable@@UBE_NXZ
-// FUNCTION: SHH 0x10114340 ??_EIToggleCharacterInputDisable@@UAEPAXI@Z
-// FUNCTION: SHH 0x10115660 ??$Prop_AddInstPtr@UIObject@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIObject@@@@G@Z
-// FUNCTION: SHH 0x10117fe0 ?CreateInstance@?$TScriptDefTemplate@UIToggleCharacterInputDisable@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10118160 ?GetTypeInfo@?$TScriptDefTemplate@UIToggleCharacterInputDisable@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10118190 ?CreateDefaultInstance@?$TScriptDefTemplate@UIToggleCharacterInputDisable@@@@MAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10118330 ??_G?$TScriptDefTemplate@UIToggleCharacterInputDisable@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x101141a0 ?GetTypeInfo@IToggleCharacterInputDisable@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8225a1e0
+// FUNCTION: SHH 0x101141d0 ?IsTypeOf@IToggleCharacterInputDisable@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8225a218
+// FUNCTION: SHH 0x101142e0 ?GetParentTypeInfo@IToggleCharacterInputDisable@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8225a2a8
+// FUNCTION: SHH 0x10114310 ?GetTypeName@IToggleCharacterInputDisable@@UAEPBDXZ // FUNCTION: SHH360 0x82259d90
+// FUNCTION: SHH 0x10114330 ?IsEditorType@IToggleCharacterInputDisable@@UBE_NXZ // FUNCTION: SHH360 0x82259da0
+// FUNCTION: SHH 0x10114340 ??_EIToggleCharacterInputDisable@@UAEPAXI@Z // FUNCTION: SHH360 0x8225b820
+// FUNCTION: SHH 0x10115660 ??$Prop_AddInstPtr@UIObject@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIObject@@@@G@Z // FUNCTION: SHH360 0x8225edd0
+// FUNCTION: SHH 0x10117fe0 ?CreateInstance@?$TScriptDefTemplate@UIToggleCharacterInputDisable@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82258628
+// FUNCTION: SHH 0x10118160 ?GetTypeInfo@?$TScriptDefTemplate@UIToggleCharacterInputDisable@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8225a390
+// FUNCTION: SHH 0x10118190 ?CreateDefaultInstance@?$TScriptDefTemplate@UIToggleCharacterInputDisable@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8225a3c8
+// FUNCTION: SHH 0x10118330 ??_G?$TScriptDefTemplate@UIToggleCharacterInputDisable@@@@UAEPAXI@Z // STUB: SHH360 0x82258750
 
-// FUNCTION: SHH 0x10113580 ?GetTypeInfo@TCommandManager@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x101135b0 ?IsTypeOf@TCommandManager@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10113850 ?GetParentTypeInfo@TCommandManager@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10113880 ?GetTypeName@TCommandManager@@UAEPBDXZ
-// FUNCTION: SHH 0x101138a0 ?IsEditorType@TCommandManager@@UBE_NXZ
-// FUNCTION: SHH 0x101138b0 ??_ETCommandManager@@UAEPAXI@Z
-// FUNCTION: SHH 0x10117c40 ?CreateInstance@?$TScriptDefTemplate@UTCommandManager@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10117dc0 ?GetTypeInfo@?$TScriptDefTemplate@UTCommandManager@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10117df0 ?CreateDefaultInstance@?$TScriptDefTemplate@UTCommandManager@@@@MAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10117f90 ??_E?$TScriptDefTemplate@UTCommandManager@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10113580 ?GetTypeInfo@TCommandManager@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8225c598
+// FUNCTION: SHH 0x101135b0 ?IsTypeOf@TCommandManager@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8225c5d0
+// FUNCTION: SHH 0x10113850 ?GetParentTypeInfo@TCommandManager@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8225c660
+// FUNCTION: SHH 0x10113880 ?GetTypeName@TCommandManager@@UAEPBDXZ // FUNCTION: SHH360 0x8225c580
+// FUNCTION: SHH 0x101138a0 ?IsEditorType@TCommandManager@@UBE_NXZ // FUNCTION: SHH360 0x8225c590
+// FUNCTION: SHH 0x101138b0 ??_ETCommandManager@@UAEPAXI@Z // FUNCTION: SHH360 0x8225ee78
+// FUNCTION: SHH 0x10117c40 ?CreateInstance@?$TScriptDefTemplate@UTCommandManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x822584f8
+// FUNCTION: SHH 0x10117dc0 ?GetTypeInfo@?$TScriptDefTemplate@UTCommandManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8225a358
+// FUNCTION: SHH 0x10117df0 ?CreateDefaultInstance@?$TScriptDefTemplate@UTCommandManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8225ce70
+// FUNCTION: SHH 0x10117f90 ??_E?$TScriptDefTemplate@UTCommandManager@@@@UAEPAXI@Z // STUB: SHH360 0x82258700
 
 // Inherited inline virtuals and helpers owned by CommandManager.obj:
 
@@ -3719,19 +3719,19 @@ template void TArray<TCommandConfigRecord>::Erase(TCommandConfigRecord*, TComman
 
 
 
-// FUNCTION: SHH 0x10113630 ?IsTypeOf@IObject@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x101136b0 ?IsTypeOf@IInstance@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10113730 ?IsTypeOf@TPropertyHandler@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x101137b0 ?IsTypeOf@TDataInterface@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10113bf0 ??0TCommandFrame@@QAE@XZ
+// FUNCTION: SHH 0x10113630 ?IsTypeOf@IObject@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8225a088
+// FUNCTION: SHH 0x101136b0 ?IsTypeOf@IInstance@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82259ff8
+// FUNCTION: SHH 0x10113730 ?IsTypeOf@TPropertyHandler@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82259f30
+// FUNCTION: SHH 0x101137b0 ?IsTypeOf@TDataInterface@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82259e60
+// FUNCTION: SHH 0x10113bf0 ??0TCommandFrame@@QAE@XZ // STUB: SHH360 0x82259188
 
 
 
 
-// FUNCTION: SHH 0x10114260 ?IsTypeOf@IEntity@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x10114260 ?IsTypeOf@IEntity@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8225a150
 // FUNCTION: SHH 0x101145c0 ?IsTypeOf@TInstRenderData@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10116c20 ??$UninitializedCopy@PAUTTypeInfoPrim@@PAU1@@opt@@YAXPAUTTypeInfoPrim@@00@Z
-// FUNCTION: SHH 0x10117710 ??$Move@PAUTTypeInfoPrim@@PAU1@@opt@@YAXPAUTTypeInfoPrim@@00@Z
+// FUNCTION: SHH 0x10116c20 ??$UninitializedCopy@PAUTTypeInfoPrim@@PAU1@@opt@@YAXPAUTTypeInfoPrim@@00@Z // FUNCTION: SHH360 0x8225c050
+// FUNCTION: SHH 0x10117710 ??$Move@PAUTTypeInfoPrim@@PAU1@@opt@@YAXPAUTTypeInfoPrim@@00@Z // FUNCTION: SHH360 0x8225c258
 
 
 // FUNCTION: SHH 0x101146b0 ??_GTInstRenderDataLink@@UAEPAXI@Z

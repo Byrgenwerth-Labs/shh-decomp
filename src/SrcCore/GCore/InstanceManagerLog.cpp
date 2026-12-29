@@ -32,7 +32,7 @@
 
 
 
-bool TInstanceManagerLog::ScriptDefCallback(TScriptDef* pDef, int depth, void* pAppData) // FUNCTION: SHH 0x10320cf0
+bool TInstanceManagerLog::ScriptDefCallback(TScriptDef* pDef, int depth, void* pAppData) // FUNCTION: SHH 0x10320cf0 // STUB: SHH360 0x823e9fa8
 {
 	TArray<TTrackScriptDef>* pDefinitions = static_cast<TArray<TTrackScriptDef>*>(pAppData);
 
@@ -45,7 +45,7 @@ bool TInstanceManagerLog::ScriptDefCallback(TScriptDef* pDef, int depth, void* p
 	return true;
 }
 
-void TInstanceManagerLog::Execute() // FUNCTION: SHH 0x10320d30
+void TInstanceManagerLog::Execute() // FUNCTION: SHH 0x10320d30 // STUB: SHH360 0x823e9ff8
 {
 	if (!IStandard->base.pIF->pStaticParams->logClassUsage)
 		return;
@@ -240,27 +240,27 @@ void TInstanceManagerLog::Execute() // FUNCTION: SHH 0x10320d30
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10321a90 ??_E?$TArray@UTTrackScriptDef@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10321a90 ??_E?$TArray@UTTrackScriptDef@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823e9b08
 
-// FUNCTION: SHH 0x10321670 ??0?$TArray@UTTrackScriptDef@@@@QAE@XZ
+// FUNCTION: SHH 0x10321670 ??0?$TArray@UTTrackScriptDef@@@@QAE@XZ // FUNCTION: SHH360 0x823e9720
 template TArray<TTrackScriptDef>::TArray();
-// FUNCTION: SHH 0x103216f0 ??1?$TArray@UTTrackScriptDef@@@@UAE@XZ
+// FUNCTION: SHH 0x103216f0 ??1?$TArray@UTTrackScriptDef@@@@UAE@XZ // FUNCTION: SHH360 0x823e9a28
 template TArray<TTrackScriptDef>::~TArray();
-// FUNCTION: SHH 0x10321800 ?OnHeapSwitch@?$TArray@UTTrackScriptDef@@@@UAEXXZ
+// FUNCTION: SHH 0x10321800 ?OnHeapSwitch@?$TArray@UTTrackScriptDef@@@@UAEXXZ // FUNCTION: SHH360 0x823e9778
 template void TArray<TTrackScriptDef>::OnHeapSwitch();
-// FUNCTION: SHH 0x10321840 ?OnHeapReset@?$TArray@UTTrackScriptDef@@@@UAEXXZ
+// FUNCTION: SHH 0x10321840 ?OnHeapReset@?$TArray@UTTrackScriptDef@@@@UAEXXZ // FUNCTION: SHH360 0x823e9aa0
 template void TArray<TTrackScriptDef>::OnHeapReset();
-// FUNCTION: SHH 0x10321920 ?Add@?$TArray@UTTrackScriptDef@@@@QAEHABUTTrackScriptDef@@@Z
+// FUNCTION: SHH 0x10321920 ?Add@?$TArray@UTTrackScriptDef@@@@QAEHABUTTrackScriptDef@@@Z // FUNCTION: SHH360 0x823e9ec8
 template int TArray<TTrackScriptDef>::Add(TTrackScriptDef const&);
-// FUNCTION: SHH 0x10321ad0 ?At@?$TArray@UTTrackScriptDef@@@@QAEAAUTTrackScriptDef@@H@Z
+// FUNCTION: SHH 0x10321ad0 ?At@?$TArray@UTTrackScriptDef@@@@QAEAAUTTrackScriptDef@@H@Z // FUNCTION: SHH360 0x823e97d8
 template TTrackScriptDef& TArray<TTrackScriptDef>::At(int);
-// FUNCTION: SHH 0x10321bc0 ?Expand@?$TArray@UTTrackScriptDef@@@@AAEXH@Z
+// FUNCTION: SHH 0x10321bc0 ?Expand@?$TArray@UTTrackScriptDef@@@@AAEXH@Z // STUB: SHH360 0x823e9e20
 template void TArray<TTrackScriptDef>::Expand(int);
-// FUNCTION: SHH 0x10321c60 ?MoveToNewBuffer@?$TArray@UTTrackScriptDef@@@@AAEXXZ
+// FUNCTION: SHH 0x10321c60 ?MoveToNewBuffer@?$TArray@UTTrackScriptDef@@@@AAEXXZ // FUNCTION: SHH360 0x823e9be8
 template void TArray<TTrackScriptDef>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10321d40 ?SetAllocLength@?$TArray@UTTrackScriptDef@@@@QAEXH@Z
+// FUNCTION: SHH 0x10321d40 ?SetAllocLength@?$TArray@UTTrackScriptDef@@@@QAEXH@Z // FUNCTION: SHH360 0x823e9ca0
 template void TArray<TTrackScriptDef>::SetAllocLength(int);
-// FUNCTION: SHH 0x10321f80 ?Allocate@?$TArray@UTTrackScriptDef@@@@CAPAUTTrackScriptDef@@H@Z
+// FUNCTION: SHH 0x10321f80 ?Allocate@?$TArray@UTTrackScriptDef@@@@CAPAUTTrackScriptDef@@H@Z // FUNCTION: SHH360 0x823e9868
 template TTrackScriptDef* TArray<TTrackScriptDef>::Allocate(int);
-// FUNCTION: SHH 0x10321fd0 ?Erase@?$TArray@UTTrackScriptDef@@@@QAEXPAUTTrackScriptDef@@0@Z
+// FUNCTION: SHH 0x10321fd0 ?Erase@?$TArray@UTTrackScriptDef@@@@QAEXPAUTTrackScriptDef@@0@Z // FUNCTION: SHH360 0x823e98e0
 template void TArray<TTrackScriptDef>::Erase(TTrackScriptDef*, TTrackScriptDef*);

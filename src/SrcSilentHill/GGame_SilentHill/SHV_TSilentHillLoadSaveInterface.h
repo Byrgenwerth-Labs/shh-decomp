@@ -68,7 +68,7 @@ struct TSilentHillLoadSaveInterface : public Sessions::TLoadSaveInterface
 	virtual void OnUserSignedIn(int userIndex);
 	virtual void OnUserSignedOut(int userIndex);
 	virtual void SetUserAsCurrent(int userIndex);
-	virtual int GetActiveUser() const { return m_scurrentUserId; } // FUNCTION: SHH 0x10ee6590
+	virtual int GetActiveUser() const { return m_scurrentUserId; } // FUNCTION: SHH 0x10ee6590 // FUNCTION: SHH360 0x82ba6bc8
 	virtual void OnGuideActivated();
 	virtual void OnGuideDeactivated();
 	virtual void OnCustomMusicStarted();
@@ -81,7 +81,7 @@ struct TSilentHillLoadSaveInterface : public Sessions::TLoadSaveInterface
 	virtual void OnLoadGameFailed(Sessions::TSessionReturnCode returnCode, int lastError);
 	virtual const char* PC_GetApplicationFolderName() const;
 	virtual const char* Xbox_GetThumbnailFileName() const;
-	virtual int GetNumberPlayers() const { return 1; } // FUNCTION: SHH 0x10ee65b0
+	virtual int GetNumberPlayers() const { return 1; } // FUNCTION: SHH 0x10ee65b0 // FUNCTION: SHH360 0x82ba6bd8
 	int GetCurrentDeviceId() const { return m_scurrentDeviceId; }
 	int GetCurrentUserId() const { return m_scurrentUserId; }
 	void ResetCurrentDeviceId() { m_scurrentDeviceId = -1; }
@@ -111,11 +111,11 @@ private:
 
 struct ISilentHillLoadSaveManager : public IEntity
 {
-	// FUNCTION: SHH 0x10ee65d0 ?GetTypeInfo@ISilentHillLoadSaveManager@@UBE?AUTTypeInfoPrim@@XZ
-	// FUNCTION: SHH 0x10ee6600 ?IsTypeOf@ISilentHillLoadSaveManager@@UBE_NUTTypeInfoPrim@@@Z
-	// FUNCTION: SHH 0x10ee6690 ?GetParentTypeInfo@ISilentHillLoadSaveManager@@UBE?AUTTypeInfoPrim@@XZ
-	// FUNCTION: SHH 0x10ee66c0 ?GetTypeName@ISilentHillLoadSaveManager@@UAEPBDXZ
-	// FUNCTION: SHH 0x10ee66e0 ?IsEditorType@ISilentHillLoadSaveManager@@UBE_NXZ
+	// FUNCTION: SHH 0x10ee65d0 ?GetTypeInfo@ISilentHillLoadSaveManager@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82ba7448
+	// FUNCTION: SHH 0x10ee6600 ?IsTypeOf@ISilentHillLoadSaveManager@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82ba7480
+	// FUNCTION: SHH 0x10ee6690 ?GetParentTypeInfo@ISilentHillLoadSaveManager@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82ba7510
+	// FUNCTION: SHH 0x10ee66c0 ?GetTypeName@ISilentHillLoadSaveManager@@UAEPBDXZ // FUNCTION: SHH360 0x82ba7430
+	// FUNCTION: SHH 0x10ee66e0 ?IsEditorType@ISilentHillLoadSaveManager@@UBE_NXZ // FUNCTION: SHH360 0x82ba7440
 	INSTANCE_DECLARE(ISilentHillLoadSaveManager, IEntity, false)
 
 	ISilentHillLoadSaveManager();

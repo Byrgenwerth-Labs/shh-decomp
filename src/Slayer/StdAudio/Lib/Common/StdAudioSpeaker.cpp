@@ -113,7 +113,7 @@ const unsigned int saiLegalChannels[] = { 1, 2, 6, 0 }; // GLOBAL: SHH 0x116eac5
 
 
 
-StdAudio::StdAudioSpeaker::StdAudioSpeaker() // FUNCTION: SHH 0x10c5d6e0
+StdAudio::StdAudioSpeaker::StdAudioSpeaker() // FUNCTION: SHH 0x10c5d6e0 // STUB: SHH360 0x82bd8018
 {
 
 	m_Type = SA_ITEM_SPEAKER;
@@ -128,13 +128,13 @@ StdAudio::StdAudioSpeaker::StdAudioSpeaker() // FUNCTION: SHH 0x10c5d6e0
 
 }
 
-StdAudio::StdAudioSpeaker::~StdAudioSpeaker() // FUNCTION: SHH 0x10c5d7b0
+StdAudio::StdAudioSpeaker::~StdAudioSpeaker() // FUNCTION: SHH 0x10c5d7b0 // STUB: SHH360 0x82bd7a18
 {
 	if (m_pMatListener)
 		StdAudioMemory::Free(m_pMatListener);
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::SetListenerMatrix(const TMatrix4& matrix) // FUNCTION: SHH 0x10c5d840
+StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::SetListenerMatrix(const TMatrix4& matrix) // FUNCTION: SHH 0x10c5d840 // STUB: SHH360 0x82bd7a70
 {
 	TMatrix4 matInvertListener;
 	Matrix4Inverse(&matInvertListener, &matrix);
@@ -148,18 +148,18 @@ StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::SetListenerMatrix(const TMatrix4& 
 
 
 
-const TMatrix4& StdAudio::StdAudioSpeaker::GetListenerMatrix() const // FUNCTION: SHH 0x10c5d910
+const TMatrix4& StdAudio::StdAudioSpeaker::GetListenerMatrix() const // FUNCTION: SHH 0x10c5d910 // STUB: SHH360 0x82bd7b10
 {
 	return *m_pMatListener;
 }
 
-unsigned int StdAudio::StdAudioSpeaker::GetPreferredChannels() const // FUNCTION: SHH 0x10c5d930
+unsigned int StdAudio::StdAudioSpeaker::GetPreferredChannels() const // FUNCTION: SHH 0x10c5d930 // FUNCTION: SHH360 0x82bd7b18
 {
 	return 2;
 }
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::CalculateEarCoefficientsFromAngle(const float fAngle, float* fScale, unsigned int nChannels) // FUNCTION: SHH 0x10c5d940
+StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::CalculateEarCoefficientsFromAngle(const float fAngle, float* fScale, unsigned int nChannels) // FUNCTION: SHH 0x10c5d940 // FUNCTION: SHH360 0x82bd7b20
 {
 	float fDistance;
 	for (unsigned int t = 0; t < csaunAngles; t++)
@@ -184,7 +184,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::CalculateEarCoefficientsFromAngle(
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::CreatePatchAndPlug(StdAudioString sBaseName, unsigned int nChannels, StdAudioPatchFloat** hpfNewPatch, StdAudioPlug** hpgNewPlug, StdAudioGroup* pInputPlugs) // FUNCTION: SHH 0x10c5dac0
+StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::CreatePatchAndPlug(StdAudioString sBaseName, unsigned int nChannels, StdAudioPatchFloat** hpfNewPatch, StdAudioPlug** hpgNewPlug, StdAudioGroup* pInputPlugs) // FUNCTION: SHH 0x10c5dac0 // STUB: SHH360 0x82bd8168
 {
 	*hpfNewPatch = new StdAudioPatchFloat;
 
@@ -268,7 +268,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::CreatePatchAndPlug(StdAudioString 
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::SetupPatches() // FUNCTION: SHH 0x10c5de00
+StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::SetupPatches() // FUNCTION: SHH 0x10c5de00 // STUB: SHH360 0x82bd7c40
 {
 	Lock();
 	for (unsigned int t = 0; t < 8; t++)
@@ -305,12 +305,12 @@ StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::SetupPatches() // FUNCTION: SHH 0x
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c5df70
+StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c5df70 // FUNCTION: SHH360 0x82bd7d50
 {
 	return SA_ERROR_OK;
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::Attach() // FUNCTION: SHH 0x10c5df80
+StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::Attach() // FUNCTION: SHH 0x10c5df80 // STUB: SHH360 0x82bd7d58
 {
 
 
@@ -320,7 +320,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::Attach() // FUNCTION: SHH 0x10c5df
 	return SA_ERROR_OK;
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::Detach() // FUNCTION: SHH 0x10c5dfa0
+StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::Detach() // FUNCTION: SHH 0x10c5dfa0 // STUB: SHH360 0x82bd7d70
 {
 	if (!m_bIsAttached)
 		return SA_INFORMATION_NOT_ATTACHED;
@@ -331,7 +331,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::Detach() // FUNCTION: SHH 0x10c5df
 
 }
 
-unsigned int StdAudio::StdAudioSpeaker::GetActualChannels() const // FUNCTION: SHH 0x10c5e000
+unsigned int StdAudio::StdAudioSpeaker::GetActualChannels() const // FUNCTION: SHH 0x10c5e000 // FUNCTION: SHH360 0x82bd7e08
 {
 
 	return 2;
@@ -372,7 +372,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::CopyAndDownmix5_1ToStereo(float* p
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::CopyAndConvertToWAVOrder(float* pfTarget, float* pfSource, unsigned int nActualSamples) // FUNCTION: SHH 0x10c5e180
+StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::CopyAndConvertToWAVOrder(float* pfTarget, float* pfSource, unsigned int nActualSamples) // FUNCTION: SHH 0x10c5e180 // FUNCTION: SHH360 0x82bd7ee0
 {
 	while (nActualSamples--)
 	{
@@ -392,7 +392,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioSpeaker::CopyAndConvertToWAVOrder(float* pf
 
 
 
-void StdAudio::StdAudioSpeaker::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c5e200
+void StdAudio::StdAudioSpeaker::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c5e200 // STUB: SHH360 0x82bd7f38
 {
 	Halt();
 }
@@ -424,5 +424,5 @@ void StdAudio::StdAudioSpeaker::XML_Serialize(TXMLPropertyFormatter& f) // FUNCT
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10c5e670 ??_EStdAudioSpeaker@StdAudio@@UAEPAXI@Z
+// FUNCTION: SHH 0x10c5e670 ??_EStdAudioSpeaker@StdAudio@@UAEPAXI@Z // STUB: SHH360 0x82bd80f0
 // FUNCTION: SHH 0x10c5e6b0 ??1StdAudioCollector@StdAudio@@UAE@XZ

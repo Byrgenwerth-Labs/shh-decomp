@@ -59,7 +59,7 @@ struct TRndPlaneCache
 
 
 
-inline unsigned char TRndPlaneCache::GetPlane(unsigned int camID) // FUNCTION: SHH 0x1110d890
+inline unsigned char TRndPlaneCache::GetPlane(unsigned int camID) // FUNCTION: SHH 0x1110d890 // FUNCTION: SHH360 0x8292d960
 {
 	unsigned int index = camID / RND_PLANECACHE_PLANES_PER_WORD;
 	unsigned int shift = (camID - index * RND_PLANECACHE_PLANES_PER_WORD) * RND_PLANECACHE_BITS_PER_PLANE;
@@ -68,7 +68,7 @@ inline unsigned char TRndPlaneCache::GetPlane(unsigned int camID) // FUNCTION: S
 	return static_cast<unsigned char>((m_visibilityCache[index] >> shift) & RND_PLANECACHE_UNKNOWN_PLANE);
 }
 
-inline void TRndPlaneCache::SetPlane(unsigned int camID, unsigned char plane) // FUNCTION: SHH 0x1110d910
+inline void TRndPlaneCache::SetPlane(unsigned int camID, unsigned char plane) // FUNCTION: SHH 0x1110d910 // FUNCTION: SHH360 0x8292d9b8
 {
 	unsigned int index = camID / RND_PLANECACHE_PLANES_PER_WORD;
 	unsigned int shift = (camID - index * RND_PLANECACHE_PLANES_PER_WORD) * RND_PLANECACHE_BITS_PER_PLANE;
@@ -133,7 +133,7 @@ public:
 	const TBoundSphere& Bound() const;
 };
 
-inline TIDString TRndConvexHull::Name() // FUNCTION: SHH 0x110fd900
+inline TIDString TRndConvexHull::Name() // FUNCTION: SHH 0x110fd900 // FUNCTION: SHH360 0x8291e248
 {
 	return m_name;
 }
@@ -141,7 +141,7 @@ inline TIDString TRndConvexHull::Name() // FUNCTION: SHH 0x110fd900
 #include "../../../Standard/StdMathPlane.h"
 #include "../../../Standard/StdMem_Track.h"
 enum { RND_CONVEXHULLMEMORY_USER = 0, RND_CONVEXHULLMEMORY_PLANES = 0x1, RND_CONVEXHULLMEMORY_VERTICES = 0x2 };
-inline void TRndConvexHull::InitPlanesAndVertices(const unsigned int numPlanes, TPlane* pPlaneMemory, unsigned int numVertices, TVector* pVertices) // FUNCTION: SHH 0x110e2890
+inline void TRndConvexHull::InitPlanesAndVertices(const unsigned int numPlanes, TPlane* pPlaneMemory, unsigned int numVertices, TVector* pVertices) // FUNCTION: SHH 0x110e2890 // FUNCTION: SHH360 0x8290b960
 {
 	ASSERT(m_memoryOwned == RND_CONVEXHULLMEMORY_USER);
 
@@ -181,7 +181,7 @@ inline unsigned int TRndConvexHull::NumPlanes() const
 	return m_numPlanes;
 }
 
-inline TRndConvexHull::TRndConvexHull() // FUNCTION: SHH 0x1104f4f0
+inline TRndConvexHull::TRndConvexHull() // FUNCTION: SHH 0x1104f4f0 // FUNCTION: SHH360 0x82866598
 {
 	m_numPlanes = 0;
 	m_numVertices = 0;

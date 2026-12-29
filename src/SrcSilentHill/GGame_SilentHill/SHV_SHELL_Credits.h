@@ -19,7 +19,7 @@ struct TUICreditsScript : public TUISilentHillScript
 
 
 
-	virtual TIDString GetScriptName() { return TIDStringLiteral("CreditsScript"); } RTTI_DECLARE(TUICreditsScript, TUISilentHillScript) // FUNCTION: SHH 0x10d8e0e0 // FUNCTION: SHH 0x10d8e120 // FUNCTION: SHH 0x10d8e150 // FUNCTION: SHH 0x10d8e1d0 // FUNCTION: SHH 0x10d8e200
+	virtual TIDString GetScriptName() { return TIDStringLiteral("CreditsScript"); } RTTI_DECLARE(TUICreditsScript, TUISilentHillScript) // FUNCTION: SHH 0x10d8e0e0 // FUNCTION: SHH 0x10d8e120 // FUNCTION: SHH 0x10d8e150 // FUNCTION: SHH 0x10d8e1d0 // FUNCTION: SHH 0x10d8e200 // FUNCTION: SHH360 0x82ac3798 // FUNCTION: SHH360 0x82ac3828 // FUNCTION: SHH360 0x82ac3860 // FUNCTION: SHH360 0x82ac38f0 // FUNCTION: SHH360 0x82ac37e0
 	virtual void PreCache();
 	virtual void Init();
 	virtual void Tick(float elapsed);

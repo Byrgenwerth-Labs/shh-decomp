@@ -24,7 +24,7 @@ struct __declspec(align(16)) StdAudioPoolBlock
 
 
 
-StdAudio::SA_ERROR StdAudioPoolSet(TTrivialMemoryPool* pCurrentPool) // FUNCTION: SHH 0x10c35430
+StdAudio::SA_ERROR StdAudioPoolSet(TTrivialMemoryPool* pCurrentPool) // FUNCTION: SHH 0x10c35430 // FUNCTION: SHH360 0x82bbc240
 {
 	if (s_pCurrentPool && pCurrentPool != s_pCurrentPool)
 		TTrivialMemoryPool::Disable();
@@ -35,7 +35,7 @@ StdAudio::SA_ERROR StdAudioPoolSet(TTrivialMemoryPool* pCurrentPool) // FUNCTION
 }
 
 
-StdAudio::SA_ERROR StdAudioPoolCheck() // FUNCTION: SHH 0x10c35470
+StdAudio::SA_ERROR StdAudioPoolCheck() // FUNCTION: SHH 0x10c35470 // STUB: SHH360 0x82bbc2a0
 {
 	if (!s_pCurrentPool)
 	{	STDAUDIO_DEBUG("No current pool set");
@@ -44,7 +44,7 @@ StdAudio::SA_ERROR StdAudioPoolCheck() // FUNCTION: SHH 0x10c35470
 	return SA_ERROR_OK;
 }
 
-void* StdAudioPoolMalloc(unsigned int size) // FUNCTION: SHH 0x10c354d0
+void* StdAudioPoolMalloc(unsigned int size) // FUNCTION: SHH 0x10c354d0 // FUNCTION: SHH360 0x82bbc320
 {
 	if (StdAudioPoolCheck() != SA_ERROR_OK)
 		return 0;
@@ -67,7 +67,7 @@ void* StdAudioPoolMalloc(unsigned int size) // FUNCTION: SHH 0x10c354d0
 }
 
 
-void StdAudioPoolFree(void* ptr) // FUNCTION: SHH 0x10c35520
+void StdAudioPoolFree(void* ptr) // FUNCTION: SHH 0x10c35520 // FUNCTION: SHH360 0x82bbc3a0
 {
 	if (StdAudioPoolCheck() != SA_ERROR_OK)
 		return;
@@ -81,7 +81,7 @@ void StdAudioPoolFree(void* ptr) // FUNCTION: SHH 0x10c35520
 
 
 
-void* StdAudioPoolRealloc(void* ptr, unsigned int size) // FUNCTION: SHH 0x10c35550
+void* StdAudioPoolRealloc(void* ptr, unsigned int size) // FUNCTION: SHH 0x10c35550 // FUNCTION: SHH360 0x82bbc3f0
 {
 	if (StdAudioPoolCheck() != SA_ERROR_OK)
 		return 0;
@@ -106,7 +106,7 @@ void* StdAudioPoolRealloc(void* ptr, unsigned int size) // FUNCTION: SHH 0x10c35
 
 }
 
-void* StdAudioPoolCalloc(unsigned int numel, unsigned int elsize) // FUNCTION: SHH 0x10c355e0
+void* StdAudioPoolCalloc(unsigned int numel, unsigned int elsize) // FUNCTION: SHH 0x10c355e0 // FUNCTION: SHH360 0x82bbc480
 {
 	if (StdAudioPoolCheck() != SA_ERROR_OK)
 		return 0;

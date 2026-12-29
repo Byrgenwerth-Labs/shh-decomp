@@ -16,7 +16,7 @@
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioNoise::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c486f0
+StdAudio::SA_ERROR StdAudio::StdAudioNoise::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c486f0 // STUB: SHH360 0x82bc9f90
 {
 	unsigned int nRequestedSamples = DetermineFramesToProcess(timeToWork);
 	if (!m_ppOutput)

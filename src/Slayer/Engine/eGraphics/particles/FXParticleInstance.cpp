@@ -25,7 +25,7 @@ inline void TParticlePageManager::Shutdown()
 #include "FXParticleCollisionSim.h"
 #include "RndParticleInterface.h"
 #include "FXModulatorManager.h"
-float LENGTH_RECIPROCAL(const TVector& vec) // FUNCTION: SHH 0x10ffe4e0
+float LENGTH_RECIPROCAL(const TVector& vec) // FUNCTION: SHH 0x10ffe4e0 // FUNCTION: SHH360 0x828371f0
 {
 	return 1.0f / (static_cast<float>(sqrt(vec.x * vec.x + vec.y * vec.y + vec.z * vec.z)) + 0.0001f);
 }
@@ -48,7 +48,7 @@ TParticleRenderAttributes TFXParticleInstance::sm_RenderAttribs;
 
 
 
-inline void TParticlePageManager::Init(int numPages) // FUNCTION: SHH 0x110090a0
+inline void TParticlePageManager::Init(int numPages) // FUNCTION: SHH 0x110090a0 // FUNCTION: SHH360 0x82837278
 {
 	m_numPages = numPages;
 	m_pageList = new TParticlePage[m_numPages];
@@ -87,7 +87,7 @@ inline void TParticlePageManager::Init(int numPages) // FUNCTION: SHH 0x110090a0
 
 
 
-inline void TParticlePageManager::FreePage(TParticlePage* pPage) // FUNCTION: SHH 0x11009480
+inline void TParticlePageManager::FreePage(TParticlePage* pPage) // FUNCTION: SHH 0x11009480 // FUNCTION: SHH360 0x82837378
 {
 	TParticlePage* pNext = pPage->m_pNext;
 	TParticlePage** ppThis = pPage->m_ppThis;
@@ -122,7 +122,7 @@ inline void TParticlePageManager::FreePage(TParticlePage* pPage) // FUNCTION: SH
 
 
 
-TParticle* TParticlePageManager::AddParticle(TParticlePage** ppPage) // FUNCTION: SHH 0x11009780
+TParticle* TParticlePageManager::AddParticle(TParticlePage** ppPage) // FUNCTION: SHH 0x11009780 // FUNCTION: SHH360 0x82837400
 {
 	TParticlePage* pPage = *ppPage;
 	TParticle* pParticle = 0;
@@ -183,7 +183,7 @@ TParticle* TParticlePageManager::AddParticle(TParticlePage** ppPage) // FUNCTION
 
 
 
-void TParticlePageManager::DeleteParticle(TParticlePage* pPage, TParticle* pParticle) // FUNCTION: SHH 0x1100a700
+void TParticlePageManager::DeleteParticle(TParticlePage* pPage, TParticle* pParticle) // FUNCTION: SHH 0x1100a700 // STUB: SHH360 0x828388a8
 {
 	ASSERTMSG(pPage && pParticle, "Eh?");
 
@@ -217,7 +217,7 @@ void TParticlePageManager::DeleteParticle(TParticlePage* pPage, TParticle* pPart
 
 
 
-void InitializeParticles(int numberOfParticles) // FUNCTION: SHH 0x10ffe560
+void InitializeParticles(int numberOfParticles) // FUNCTION: SHH 0x10ffe560 // FUNCTION: SHH360 0x828375c8
 {
 	int numPages = numberOfParticles / TParticlePage::PARTICLES_PER_PAGE;
 	if (numPages * TParticlePage::PARTICLES_PER_PAGE < numberOfParticles)
@@ -229,12 +229,12 @@ void InitializeParticles(int numberOfParticles) // FUNCTION: SHH 0x10ffe560
 }
 
 
-void ShutdownParticles() // FUNCTION: SHH 0x10ffe5b0
+void ShutdownParticles() // FUNCTION: SHH 0x10ffe5b0 // FUNCTION: SHH360 0x828375f0
 {
 	gParticlePageManager.Shutdown();
 }
 
-int GetNumberOfActiveParticles() // FUNCTION: SHH 0x10ffe5f0
+int GetNumberOfActiveParticles() // FUNCTION: SHH 0x10ffe5f0 // FUNCTION: SHH360 0x82837638
 {
 	int count = 0;
 	for (int i = 0; i < gParticlePageManager.m_numPages; ++i)
@@ -243,7 +243,7 @@ int GetNumberOfActiveParticles() // FUNCTION: SHH 0x10ffe5f0
 
 }
 
-int GetNumberOfActivePages() // FUNCTION: SHH 0x10ffe640
+int GetNumberOfActivePages() // FUNCTION: SHH 0x10ffe640 // FUNCTION: SHH360 0x82837678
 {
 	int count = 0;
 	for (int i = 0; i < gParticlePageManager.m_numPages; ++i)
@@ -253,17 +253,17 @@ int GetNumberOfActivePages() // FUNCTION: SHH 0x10ffe640
 
 }
 
-int GetTotalNumberOfPages() // FUNCTION: SHH 0x10ffe6a0
+int GetTotalNumberOfPages() // FUNCTION: SHH 0x10ffe6a0 // FUNCTION: SHH360 0x828376c0
 {
 	return gParticlePageManager.m_numPages;
 }
 
-int GetTotalNumberOfParticles() // FUNCTION: SHH 0x10ffe6b0
+int GetTotalNumberOfParticles() // FUNCTION: SHH 0x10ffe6b0 // FUNCTION: SHH360 0x828376d0
 {
 	return gParticlePageManager.m_numPages * TParticlePage::PARTICLES_PER_PAGE;
 }
 
-TParticleSimulationVars::TParticleSimulationVars() // FUNCTION: SHH 0x10ffe6c0
+TParticleSimulationVars::TParticleSimulationVars() // FUNCTION: SHH 0x10ffe6c0 // FUNCTION: SHH360 0x828376e8
 {
 	m_nCollisionFrequency = 1;
 	m_nCollisionCounter = 0;
@@ -277,7 +277,7 @@ TParticleSimulationVars::TParticleSimulationVars() // FUNCTION: SHH 0x10ffe6c0
 
 
 
-TFXParticleInstance::TFXParticleInstance() // FUNCTION: SHH 0x10ffe6f0
+TFXParticleInstance::TFXParticleInstance() // FUNCTION: SHH 0x10ffe6f0 // FUNCTION: SHH360 0x8283bc60
 	: m_systemCenter(0.0f, 0.0f, 0.0f), m_systemRadius(0.0f),
 	  m_liveUntilUntriggerCountdown(0.0f), m_liveUntilUntriggerFakeAge(0.0f),
 	  m_livingAfterUntriggter(false)
@@ -298,7 +298,7 @@ TFXParticleInstance::TFXParticleInstance() // FUNCTION: SHH 0x10ffe6f0
 
 
 
-TFXParticleInstance::TFXParticleInstance(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10ffe860
+TFXParticleInstance::TFXParticleInstance(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10ffe860 // STUB: SHH360 0x8283bd60
 	: m_systemCenter(0.0f, 0.0f, 0.0f), m_systemRadius(0.0f),
 	  m_liveUntilUntriggerCountdown(0.0f), m_liveUntilUntriggerFakeAge(0.0f),
 	  m_livingAfterUntriggter(false)
@@ -314,14 +314,14 @@ TFXParticleInstance::TFXParticleInstance(TResource<TFXTemplate>& pTemplate) // F
 }
 
 
-TFXParticleInstance::~TFXParticleInstance() // FUNCTION: SHH 0x10ffe9d0
+TFXParticleInstance::~TFXParticleInstance() // FUNCTION: SHH 0x10ffe9d0 // FUNCTION: SHH360 0x828389e8
 {
 	FreeParticles();
 	m_Age = 0.0f;
 	Cleanup();
 }
 
-void TFXParticleInstance::DefaultInstance() // FUNCTION: SHH 0x10ffea40 // The initialization sequence is present. The packed color setter and matrix temporary still differ.
+void TFXParticleInstance::DefaultInstance() // FUNCTION: SHH 0x10ffea40 // The initialization sequence is present. The packed color setter and matrix temporary still differ. // STUB: SHH360 0x82838bc0
 {
 	FreeParticles();
 	m_fScale = 1.0f;
@@ -338,7 +338,7 @@ void TFXParticleInstance::DefaultInstance() // FUNCTION: SHH 0x10ffea40 // The i
 
 }
 
-void TFXParticleInstance::FreeParticles() // FUNCTION: SHH 0x10ffead0
+void TFXParticleInstance::FreeParticles() // FUNCTION: SHH 0x10ffead0 // FUNCTION: SHH360 0x82837700
 {
 	gParticlePageManager.ClearList(&m_pPageList);
 	m_nLivingParticleCount = 0;
@@ -354,7 +354,7 @@ void TFXParticleInstance::FreeParticles() // FUNCTION: SHH 0x10ffead0
 
 }
 static inline void SplitTablePosition(float position, int count, int& index, float& portion) { float scaled = position * (count - 1); index = static_cast<int>(scaled); portion = scaled - index; } // Inferred helper: its name and home are unknown, the retail and X360 builds both expand it.
-TRGB TFXParticleInstance::CalcColor(float fColorPosition) // FUNCTION: SHH 0x110098a0
+TRGB TFXParticleInstance::CalcColor(float fColorPosition) // FUNCTION: SHH 0x110098a0 // STUB: SHH360 0x82838c70
 {
 	TRGB cReturn;
 	int tColorIndex;
@@ -405,7 +405,7 @@ TRGB TFXParticleInstance::CalcColor(float fColorPosition) // FUNCTION: SHH 0x110
 
 
 
-void TFXParticleInstance::ChangeState(unsigned char aState, float fTimeToChange) // FUNCTION: SHH 0x10ffebd0
+void TFXParticleInstance::ChangeState(unsigned char aState, float fTimeToChange) // FUNCTION: SHH 0x10ffebd0 // STUB: SHH360 0x82838e28
 {
 	unsigned char oldState = GetState();
 	TResource<TFXParticleTemplate>& pParticleTemplate = reinterpret_cast<TResource<TFXParticleTemplate>&>(GetTemplate());
@@ -478,12 +478,12 @@ void TFXParticleInstance::ChangeState(unsigned char aState, float fTimeToChange)
 
 }
 
-bool TFXParticleInstance::Init(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10ffee20
+bool TFXParticleInstance::Init(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10ffee20 // STUB: SHH360 0x82837770
 {
 	return SetTemplate(pTemplate);
 }
 
-void TFXParticleInstance::ResetEmitter(bool bIsReplacingTemplate) // FUNCTION: SHH 0x10ffee40 // The reset and geometry-emitter reattachment are present. The inline resource access reserves a different frame.
+void TFXParticleInstance::ResetEmitter(bool bIsReplacingTemplate) // FUNCTION: SHH 0x10ffee40 // The reset and geometry-emitter reattachment are present. The inline resource access reserves a different frame. // FUNCTION: SHH360 0x82838fc0
 {
 	if (m_pEmitter && m_pEmitter->GetClassType() != tecGeometry)
 	{
@@ -501,7 +501,7 @@ void TFXParticleInstance::ResetEmitter(bool bIsReplacingTemplate) // FUNCTION: S
 
 }
 
-void TFXParticleInstance::SetMesh() // FUNCTION: SHH 0x10ffef10
+void TFXParticleInstance::SetMesh() // FUNCTION: SHH 0x10ffef10 // FUNCTION: SHH360 0x82839070
 {
 	ResetEmitter(true);
 	m_pEmitter = new TFXParticleEmitterMesh;
@@ -513,7 +513,7 @@ void TFXParticleInstance::SetMesh() // FUNCTION: SHH 0x10ffef10
 		pEmitter->Copy(&pParticleTemplate->m_Emitter);
 	}
 }
-void TFXParticleInstance::SetMesh(TFXMeshInstance* pFXMeshInstance) // FUNCTION: SHH 0x10ffefe0
+void TFXParticleInstance::SetMesh(TFXMeshInstance* pFXMeshInstance) // FUNCTION: SHH 0x10ffefe0 // STUB: SHH360 0x82839108
 {
 	ASSERTMSG(pFXMeshInstance, TString("TFXParticleInstance::SetMesh() was passed an invalid TFXMeshInstance pointer! - DAM"));
 
@@ -540,7 +540,7 @@ void TFXParticleInstance::SetMesh(TFXMeshInstance* pFXMeshInstance) // FUNCTION:
 	}
 }
 
-void TFXParticleInstance::Attach_Chunks(TArray<TMatrix4 *>* pdEmissionArray) // FUNCTION: SHH 0x10fff2a0
+void TFXParticleInstance::Attach_Chunks(TArray<TMatrix4 *>* pdEmissionArray) // FUNCTION: SHH 0x10fff2a0 // STUB: SHH360 0x82837780
 {
 	if (m_pEmitter && m_pEmitter->GetClassType() != tecGeometry)
 	{
@@ -555,12 +555,12 @@ void TFXParticleInstance::Attach_Chunks(TArray<TMatrix4 *>* pdEmissionArray) // 
 
 }
 
-void TFXParticleInstance::SetBone(short nBoneIndex) // FUNCTION: SHH 0x10fff3a0
+void TFXParticleInstance::SetBone(short nBoneIndex) // FUNCTION: SHH 0x10fff3a0 // FUNCTION: SHH360 0x82837838
 {
 	m_nBoneIndex = nBoneIndex;
 }
 
-void TFXParticleInstance::Reset(const TMatrix4& ptmParent) // FUNCTION: SHH 0x10fff3c0
+void TFXParticleInstance::Reset(const TMatrix4& ptmParent) // FUNCTION: SHH 0x10fff3c0 // FUNCTION: SHH360 0x828392c8
 {
 	TFXInstance::Reset(ptmParent);
 	FreeParticles();
@@ -579,14 +579,14 @@ void TFXParticleInstance::Reset(const TMatrix4& ptmParent) // FUNCTION: SHH 0x10
 
 }
 
-void TFXParticleInstance::ResetAge() // FUNCTION: SHH 0x10fff470
+void TFXParticleInstance::ResetAge() // FUNCTION: SHH 0x10fff470 // FUNCTION: SHH360 0x82837840
 {
 	m_Age = 0.0f;
 	m_EmissionRemainder = 0.0f;
 	m_miscFlags |= FXPARTICLE_FIRST_TICK;
 }
 
-TParticleRenderAttributes* TFXParticleInstance::GetRenderAttribs(EParticleList aList) // FUNCTION: SHH 0x10fff4c0
+TParticleRenderAttributes* TFXParticleInstance::GetRenderAttribs(EParticleList aList) // FUNCTION: SHH 0x10fff4c0 // STUB: SHH360 0x82839370
 {
 	ASSERT(GetTemplate().IsPtrValid());
 
@@ -634,7 +634,7 @@ TParticleRenderAttributes* TFXParticleInstance::GetRenderAttribs(EParticleList a
 	return &sm_RenderAttribs;
 }
 
-void TFXParticleInstance::UpdateEmitter(TResource<TFXParticleTemplate> pParticleTemplate) // FUNCTION: SHH 0x10fff800 // Emitter selection and copy are present. The enum switch and resource spills still differ.
+void TFXParticleInstance::UpdateEmitter(TResource<TFXParticleTemplate> pParticleTemplate) // FUNCTION: SHH 0x10fff800 // Emitter selection and copy are present. The enum switch and resource spills still differ. // FUNCTION: SHH360 0x82839630
 {
 	if (!pParticleTemplate.IsPtrValid())
 	{
@@ -662,7 +662,7 @@ void TFXParticleInstance::UpdateEmitter(TResource<TFXParticleTemplate> pParticle
 
 }
 
-bool TFXParticleInstance::SetTemplate(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10fff8d0
+bool TFXParticleInstance::SetTemplate(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10fff8d0 // STUB: SHH360 0x828396e8
 {
 	ASSERTMSG(pTemplate.IsPtrValid(), TString("TFXParticleInstance::SetTemplate() passed in INVALID template ptr! -DAM"));
 	ASSERTMSG(pTemplate->GetType() == FXPARTICLE, TString("TFXParticleInstance::SetTemplate() passed in '%s' template ptr!", TParticleSynthInterface::GetTypeName(pTemplate->GetType())));
@@ -696,7 +696,7 @@ bool TFXParticleInstance::SetTemplate(TResource<TFXTemplate>& pTemplate) // FUNC
 
 }
 
-int TFXParticleInstance::CreateParticles(float aElapsedTime, const TMatrix4& tmParent) // FUNCTION: SHH 0x10fffbf0
+int TFXParticleInstance::CreateParticles(float aElapsedTime, const TMatrix4& tmParent) // FUNCTION: SHH 0x10fffbf0 // STUB: SHH360 0x82839918
 {
 	TTimerManager::PushTimer(__FILE__, __LINE__, "TFXParticleInstance::CreateParticles");
 
@@ -1061,7 +1061,7 @@ int TFXParticleInstance::CreateParticles(float aElapsedTime, const TMatrix4& tmP
 	return nActuallyCreate;
 }
 
-inline int TFXParticleInstance::Process_ModBehavior_None(TParticlePage* pParticleList, float* ageList) // FUNCTION: SHH 0x11009d90
+inline int TFXParticleInstance::Process_ModBehavior_None(TParticlePage* pParticleList, float* ageList) // FUNCTION: SHH 0x11009d90 // FUNCTION: SHH360 0x82837860
 {
 	TParticle* pParticle = pParticleList->m_particles;
 	int particleCount = pParticleList->m_numActive;
@@ -1082,7 +1082,7 @@ inline int TFXParticleInstance::Process_ModBehavior_None(TParticlePage* pParticl
 
 }
 
-inline int TFXParticleInstance::Process_ModBehavior_Continue(TParticlePage* pParticleList, float recipPeriod, float* ageList) // FUNCTION: SHH 0x11009e60
+inline int TFXParticleInstance::Process_ModBehavior_Continue(TParticlePage* pParticleList, float recipPeriod, float* ageList) // FUNCTION: SHH 0x11009e60 // FUNCTION: SHH360 0x82837998
 {
 	TParticle* pParticle = pParticleList->m_particles;
 	int particleCount = pParticleList->m_numActive;
@@ -1107,7 +1107,7 @@ inline int TFXParticleInstance::Process_ModBehavior_Continue(TParticlePage* pPar
 
 }
 
-inline int TFXParticleInstance::Process_ModBehavior_Loop(TParticlePage* pParticleList, float recipPeriod, float* ageList) // FUNCTION: SHH 0x11009f50
+inline int TFXParticleInstance::Process_ModBehavior_Loop(TParticlePage* pParticleList, float recipPeriod, float* ageList) // FUNCTION: SHH 0x11009f50 // FUNCTION: SHH360 0x82837b00
 {
 	TParticle* pParticle = pParticleList->m_particles;
 	int particleCount = pParticleList->m_numActive;
@@ -1128,7 +1128,7 @@ inline int TFXParticleInstance::Process_ModBehavior_Loop(TParticlePage* pParticl
 
 }
 
-inline int TFXParticleInstance::Process_ModBehavior_PingPong(TParticlePage* pParticleList, float recipPeriod, float* ageList) // FUNCTION: SHH 0x1100a040
+inline int TFXParticleInstance::Process_ModBehavior_PingPong(TParticlePage* pParticleList, float recipPeriod, float* ageList) // FUNCTION: SHH 0x1100a040 // FUNCTION: SHH360 0x82837ce8
 {
 	TParticle* pParticle = pParticleList->m_particles;
 	int particleCount = pParticleList->m_numActive;
@@ -1155,7 +1155,7 @@ inline int TFXParticleInstance::Process_ModBehavior_PingPong(TParticlePage* pPar
 
 }
 
-inline void Process_ModMode_Add(TParticlePage* pParticleList, float* valueList, float* resultList, bool first) // FUNCTION: SHH 0x1100a160
+inline void Process_ModMode_Add(TParticlePage* pParticleList, float* valueList, float* resultList, bool first) // FUNCTION: SHH 0x1100a160 // FUNCTION: SHH360 0x82837f38
 {
 	TParticle* pParticle = pParticleList->m_particles;
 	int particleCount = pParticleList->m_numActive;
@@ -1176,7 +1176,7 @@ inline void Process_ModMode_Add(TParticlePage* pParticleList, float* valueList, 
 
 }
 
-inline void Process_ModMode_Mult(TParticlePage* pParticleList, float* valueList, float* resultList, bool first) // FUNCTION: SHH 0x1100a250
+inline void Process_ModMode_Mult(TParticlePage* pParticleList, float* valueList, float* resultList, bool first) // FUNCTION: SHH 0x1100a250 // FUNCTION: SHH360 0x828380a8
 {
 	TParticle* pParticle = pParticleList->m_particles;
 	int particleCount = pParticleList->m_numActive;
@@ -1197,7 +1197,7 @@ inline void Process_ModMode_Mult(TParticlePage* pParticleList, float* valueList,
 
 }
 
-inline void Process_ModMode_Sub(TParticlePage* pParticleList, float* valueList, float* resultList, bool first) // FUNCTION: SHH 0x1100a330
+inline void Process_ModMode_Sub(TParticlePage* pParticleList, float* valueList, float* resultList, bool first) // FUNCTION: SHH 0x1100a330 // FUNCTION: SHH360 0x82838200
 {
 	TParticle* pParticle = pParticleList->m_particles;
 	int particleCount = pParticleList->m_numActive;
@@ -1220,7 +1220,7 @@ inline void Process_ModMode_Sub(TParticlePage* pParticleList, float* valueList, 
 
 
 
-void TFXParticleInstance::ProcessAttribute(TParticlePage* pParticleList, TFXModAttribute* pModAttr, float* resultList, float* tempList) // FUNCTION: SHH 0x11001a20
+void TFXParticleInstance::ProcessAttribute(TParticlePage* pParticleList, TFXModAttribute* pModAttr, float* resultList, float* tempList) // FUNCTION: SHH 0x11001a20 // STUB: SHH360 0x82838370
 {
 	int modulatorCount = pModAttr->ModMapCount();
 	int usedMods = 0;
@@ -1333,7 +1333,7 @@ void TFXParticleInstance::ProcessAttribute(TParticlePage* pParticleList, TFXModA
 
 }
 
-bool TFXParticleInstance::TestParticle(TParticle& particleTest, TParticle* pOtherParticle, TFXParticleTemplate* pTemplate, float aElapsedTime, const TVector& vMovementDiff, const TVector& vMovementNorm) // FUNCTION: SHH 0x11001dc0
+bool TFXParticleInstance::TestParticle(TParticle& particleTest, TParticle* pOtherParticle, TFXParticleTemplate* pTemplate, float aElapsedTime, const TVector& vMovementDiff, const TVector& vMovementNorm) // FUNCTION: SHH 0x11001dc0 // STUB: SHH360 0x8283a990
 {
 	TFXParticleLivingParams* pLife = &pTemplate->m_ParticleParams;
 	float fScaledTime = aElapsedTime * m_fScale;
@@ -1563,13 +1563,13 @@ bool TFXParticleInstance::TestParticle(TParticle& particleTest, TParticle* pOthe
 	return true;
 }
 
-void TFXParticleInstance::PostRenderPages() // FUNCTION: SHH 0x110031f0
+void TFXParticleInstance::PostRenderPages() // FUNCTION: SHH 0x110031f0 // FUNCTION: SHH360 0x82838690
 {
 
 
 }
 
-void TFXParticleInstance::RenderPages(TRndCamera* pCamera, TParticlePage* pPages, int maxParticles) // FUNCTION: SHH 0x11003200
+void TFXParticleInstance::RenderPages(TRndCamera* pCamera, TParticlePage* pPages, int maxParticles) // FUNCTION: SHH 0x11003200 // STUB: SHH360 0x8283b268
 {
 
 	TRndParticleGeom* pGeom = m_pParticleGeom;
@@ -1685,7 +1685,7 @@ void TFXParticleInstance::RenderPages(TRndCamera* pCamera, TParticlePage* pPages
 
 
 
-void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aList, const TVector& vMovementDiff, const TVector& vMovementNorm) // FUNCTION: SHH 0x11003b70
+void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aList, const TVector& vMovementDiff, const TVector& vMovementNorm) // FUNCTION: SHH 0x11003b70 // STUB: SHH360 0x8283c1a8
 {
 	TTimerManager::PushTimer(__FILE__, __LINE__, "TFXParticleInstance::UpdateParticles");
 	ASSERT(GetTemplate().IsPtrValid());
@@ -2147,33 +2147,33 @@ void TFXParticleInstance::UpdateParticles(float aElapsedTime, EParticleList aLis
 	TTimerManager::PopTimer(__FILE__, __LINE__);
 }
 
-bool TFXParticleInstance::IsFinished() const // FUNCTION: SHH 0x11005d20
+bool TFXParticleInstance::IsFinished() const // FUNCTION: SHH 0x11005d20 // FUNCTION: SHH360 0x82838698
 {
 	return TFXInstance::IsFinished() && (m_nLivingParticleCount + m_nNormalLiving == 0);
 }
 
-void TFXParticleInstance::Finish(float fTimeToFinish) // FUNCTION: SHH 0x11005d70
+void TFXParticleInstance::Finish(float fTimeToFinish) // FUNCTION: SHH 0x11005d70 // FUNCTION: SHH360 0x828386f8
 {
 	TFXInstance::Finish(fTimeToFinish);
 }
 
-bool TFXParticleInstance::HasLivingParticles() const // FUNCTION: SHH 0x11005d90
+bool TFXParticleInstance::HasLivingParticles() const // FUNCTION: SHH 0x11005d90 // FUNCTION: SHH360 0x82838700
 {
 	return (m_nLivingParticleCount + m_nNormalLiving) != 0;
 }
 
-bool TFXParticleInstance::IsActive() const // FUNCTION: SHH 0x11005dc0
+bool TFXParticleInstance::IsActive() const // FUNCTION: SHH 0x11005dc0 // STUB: SHH360 0x8283b7a0
 {
 	ASSERTMSG(GetTemplate().IsPtrValid(), TString("Template does NOT exist/is NOT loaded!  -DAM"));
 	return GetState() == FXACTIVE || m_aNextState == FXACTIVATE || m_nLivingParticleCount + m_nNormalLiving > 0;
 }
 
-void TFXParticleInstance::FreeDependents() // FUNCTION: SHH 0x11005f10
+void TFXParticleInstance::FreeDependents() // FUNCTION: SHH 0x11005f10 // FUNCTION: SHH360 0x82838728
 {
 	FreeParticles();
 }
 
-int TFXParticleInstance::Tick(float fElapsedTime, const TMatrix4& tmParent, const TVector& vMovementDiff, const TVector& vMovementNorm, bool bPositionDirty) // FUNCTION: SHH 0x11005f30
+int TFXParticleInstance::Tick(float fElapsedTime, const TMatrix4& tmParent, const TVector& vMovementDiff, const TVector& vMovementNorm, bool bPositionDirty) // FUNCTION: SHH 0x11005f30 // STUB: SHH360 0x8283d198
 {
 	TFXInstance::Tick(fElapsedTime, tmParent);
 
@@ -2335,7 +2335,7 @@ int TFXParticleInstance::Tick(float fElapsedTime, const TMatrix4& tmParent, cons
 	return nTotalParticles;
 }
 
-int TFXParticleInstance::Render(const TMatrix4& tmCamera, const TMatrix4& tmObject, float fFade, unsigned int groupFlags) // FUNCTION: SHH 0x110068f0
+int TFXParticleInstance::Render(const TMatrix4& tmCamera, const TMatrix4& tmObject, float fFade, unsigned int groupFlags) // FUNCTION: SHH 0x110068f0 // STUB: SHH360 0x8283b8a0
 {
 	ASSERT(GetTemplate().IsPtrValid());
 	TResource<TFXParticleTemplate>& pTemplate = reinterpret_cast<TResource<TFXParticleTemplate>&>(GetTemplate());
@@ -2413,12 +2413,12 @@ int TFXParticleInstance::Render(const TMatrix4& tmCamera, const TMatrix4& tmObje
 	return nParticle;
 }
 
-void TFXParticleInstance::ShowParticleLog() // FUNCTION: SHH 0x11006e00
+void TFXParticleInstance::ShowParticleLog() // FUNCTION: SHH 0x11006e00 // FUNCTION: SHH360 0x82838798
 {
 
 }
 
-TFXParticleEmitter* TFXParticleInstance::GetEmitter() // FUNCTION: SHH 0x11006e10
+TFXParticleEmitter* TFXParticleInstance::GetEmitter() // FUNCTION: SHH 0x11006e10 // FUNCTION: SHH360 0x828387a0
 {
 	return m_pEmitter;
 }
@@ -2429,7 +2429,7 @@ TFXParticleEmitter* TFXParticleInstance::GetEmitter() // FUNCTION: SHH 0x11006e1
 
 
 
-void TFXParticleInstance::GetOptionsList(TOptionsList& aOptionsList) // FUNCTION: SHH 0x11006e30
+void TFXParticleInstance::GetOptionsList(TOptionsList& aOptionsList) // FUNCTION: SHH 0x11006e30 // FUNCTION: SHH360 0x828387a8
 {
 
 }
@@ -2452,10 +2452,10 @@ inline void TParticlePageManager::Reset() // FUNCTION: SHH 0x11009520
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x11009440 ??_ETFXParticleInstance@@UAEPAXI@Z
-// FUNCTION: SHH 0x1100a510 ??0TFXParticleEmitterObject@@QAE@ABV0@@Z
-// FUNCTION: SHH 0x1100a610 ??0TFXParticleEmitter@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x1100a950 ??4TParticle@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x11009440 ??_ETFXParticleInstance@@UAEPAXI@Z // FUNCTION: SHH360 0x8283bd10
+// FUNCTION: SHH 0x1100a510 ??0TFXParticleEmitterObject@@QAE@ABV0@@Z // FUNCTION: SHH360 0x8283bfb0
+// FUNCTION: SHH 0x1100a610 ??0TFXParticleEmitter@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8283be30
+// FUNCTION: SHH 0x1100a950 ??4TParticle@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x828374d0
 
 inline void TParticlePageManager::ClearList(TParticlePage** ppFirstPage)
 {
@@ -2481,8 +2481,8 @@ inline void TFXParticleInstance::CleanUpParticleGeom()
 
 
 
-TFXParticleEmitterObject TFXParticleTemplate::GetEmitter() // FUNCTION: SHH 0x1100a4d0
+TFXParticleEmitterObject TFXParticleTemplate::GetEmitter() // FUNCTION: SHH 0x1100a4d0 // FUNCTION: SHH360 0x8283c170
 {
 	return m_Emitter;
 }
-// FUNCTION: SHH 0x1100aa70 ??C?$TResource@UTFXParticleTemplate@@@@QAEPAUTFXParticleTemplate@@XZ // The shared resource operator currently resolves to another object. Its lane-owned emission is still open.
+// FUNCTION: SHH 0x1100aa70 ??C?$TResource@UTFXParticleTemplate@@@@QAEPAUTFXParticleTemplate@@XZ // The shared resource operator currently resolves to another object. Its lane-owned emission is still open. // STUB: SHH360 0x828387d8

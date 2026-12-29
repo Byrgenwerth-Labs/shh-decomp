@@ -21,10 +21,10 @@ static void show_diff(const RunContext *c, const UnitFunc *f)
 {
     if (!f->res.expected) { printf("  (no compiled bytes: %s)\n", f->res.note); return; }
     InsnVec ours = {0}, retail = {0};
-    disasm_x86(f->res.expected, f->res.len, f->res.va, c->map, &ours);
+    disasm_code(c->pe, f->res.expected, f->res.len, f->res.va, c->map, &ours);
     int64_t off = pe_va_to_off(c->pe, f->res.va);
     uint32_t rl = f->res.retail_len > f->res.len ? f->res.retail_len : f->res.len;
-    disasm_x86(c->pe->data + off, rl, f->res.va, c->map, &retail);
+    disasm_code(c->pe, c->pe->data + off, rl, f->res.va, c->map, &retail);
     printf("--- %s  ours %u bytes | retail %u bytes\n", f->res.name, f->res.len, f->res.retail_len);
     disasm_print_diff(stdout, &ours, &retail);
     VEC_FREE(ours);

@@ -24,7 +24,7 @@ private:
 	int bufidx;
 };
 
-inline float comb::process(float input) // FUNCTION: SHH 0x10c76e00
+inline float comb::process(float input) // FUNCTION: SHH 0x10c76e00 // FUNCTION: SHH360 0x82be7c78
 {
 	float output = buffer[bufidx];
 

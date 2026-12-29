@@ -17,7 +17,7 @@ struct TAIActionTargetBase : public TAIActionBase
 	virtual void ApplyWSEffect(TAI* pAI, TAIWorldState* pWorldStateCur, TAIWorldState* pWorldStateGoal); // override, aiactiontargetbase.cpp:86
 	virtual bool ValidateWSEffects(TAI* pAI, TAIWorldState& worldStateCur, TAIWorldState& worldStateGoal); // override, aiactiontargetbase.cpp:93
 	virtual bool ValidateWSPreconditions(TAI* pAI, TAIWorldState& worldStateCur, TAIWorldState& worldStateGoal, EAIWorldStatePropKey* pFailedWSK); // override, aiactiontargetbase.cpp:103
-	virtual bool ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) { return true; } // FUNCTION: SHH 0x106814f0
+	virtual bool ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) { return true; } // FUNCTION: SHH 0x106814f0 // FUNCTION: SHH360 0x8262eeb0
 }; // sizeof 0xAC
 
 #endif

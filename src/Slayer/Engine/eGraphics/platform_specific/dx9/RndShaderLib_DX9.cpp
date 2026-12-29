@@ -35,7 +35,7 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 
 
 
-void TRndShaderLib::Init() // FUNCTION: SHH 0x1116fd10
+void TRndShaderLib::Init() // FUNCTION: SHH 0x1116fd10 // STUB: SHH360 0x82982ec8
 {
 	m_maxDynamicVShaderIdx = 0;
 	m_maxDynamicPShaderIdx = 0;
@@ -86,7 +86,7 @@ void TRndShaderLib::Init() // FUNCTION: SHH 0x1116fd10
 
 
 }
-void TRndShaderLib::Shutdown() // FUNCTION: SHH 0x1116ff90
+void TRndShaderLib::Shutdown() // FUNCTION: SHH 0x1116ff90 // STUB: SHH360 0x82982300
 {
 	for (unsigned short i = 0; i < RNDDX9_SHADERLIB_MAX_VSHADERS; ++i)
 	{
@@ -109,7 +109,7 @@ void TRndShaderLib::Shutdown() // FUNCTION: SHH 0x1116ff90
 		}
 	}
 }
-void TRndShaderLib::CleanupUnusedVShaders() // FUNCTION: SHH 0x11170200
+void TRndShaderLib::CleanupUnusedVShaders() // FUNCTION: SHH 0x11170200 // STUB: SHH360 0x829824b0
 {
 	for (unsigned short i = 0; i < 1024; ++i)
 	{
@@ -120,7 +120,7 @@ void TRndShaderLib::CleanupUnusedVShaders() // FUNCTION: SHH 0x11170200
 		}
 	}
 }
-void TRndShaderLib::CleanupUnusedPShaders() // FUNCTION: SHH 0x11170280
+void TRndShaderLib::CleanupUnusedPShaders() // FUNCTION: SHH 0x11170280 // STUB: SHH360 0x82982518
 {
 	for (unsigned short i = 0; i < 8192; ++i)
 	{
@@ -131,7 +131,7 @@ void TRndShaderLib::CleanupUnusedPShaders() // FUNCTION: SHH 0x11170280
 		}
 	}
 }
-TRndVShader* TRndShaderLib::GetVShaderByName(const char* pFilename, const char* pFunctionName) // FUNCTION: SHH 0x11170300
+TRndVShader* TRndShaderLib::GetVShaderByName(const char* pFilename, const char* pFunctionName) // FUNCTION: SHH 0x11170300 // STUB: SHH360 0x82983078
 {
 	unsigned short firstUnusedShaderSlot = 0;
 	for (unsigned short i = 0; i < m_maxDynamicVShaderIdx; ++i)
@@ -167,7 +167,7 @@ TRndVShader* TRndShaderLib::GetVShaderByName(const char* pFilename, const char* 
 
 
 }
-void TRndShaderLib::ReleaseVShader(TRndVShader* pVShader) // FUNCTION: SHH 0x11170540
+void TRndShaderLib::ReleaseVShader(TRndVShader* pVShader) // FUNCTION: SHH 0x11170540 // STUB: SHH360 0x82982578
 {
 	ASSERTMSG(pVShader, TString("Trying to release NULL vertex shader"));
 	ASSERTMSG(pVShader->m_numRefs, TString("Trying to release vertex shader with num refs=0"));
@@ -176,7 +176,7 @@ void TRndShaderLib::ReleaseVShader(TRndVShader* pVShader) // FUNCTION: SHH 0x111
 
 
 
-TRndPShader* TRndShaderLib::GetPShaderByName(const char* pFilename, const char* pFunctionName) // FUNCTION: SHH 0x111706d0
+TRndPShader* TRndShaderLib::GetPShaderByName(const char* pFilename, const char* pFunctionName) // FUNCTION: SHH 0x111706d0 // STUB: SHH360 0x82983248
 {
 	unsigned short firstUnusedShaderSlot = 0;
 	for (unsigned short i = 0; i < m_maxDynamicPShaderIdx; ++i)
@@ -244,7 +244,7 @@ TRndPShader* TRndShaderLib::GetPShaderByName(const char* pFilename, const char* 
 
 }
 
-void TRndShaderLib::LoadPixelShaderIntoSlot(int slot, const char* pFilename, const char* pFunctionName) // FUNCTION: SHH 0x111708f0
+void TRndShaderLib::LoadPixelShaderIntoSlot(int slot, const char* pFilename, const char* pFunctionName) // FUNCTION: SHH 0x111708f0 // STUB: SHH360 0x82982680
 {
 	m_pPShaders[slot].m_pFilename = pFilename;
 	m_pPShaders[slot].m_pFunctionName = pFunctionName;
@@ -330,7 +330,7 @@ void TRndShaderLib::LoadPixelShaderIntoSlot(int slot, const char* pFilename, con
 
 
 
-void TRndShaderLib::LoadVertexShaderIntoSlot(int slot, const char* pFilename, const char* pFunctionName) // FUNCTION: SHH 0x11170f80
+void TRndShaderLib::LoadVertexShaderIntoSlot(int slot, const char* pFilename, const char* pFunctionName) // FUNCTION: SHH 0x11170f80 // STUB: SHH360 0x829829a8
 {
 	m_pVShaders[slot].m_pFilename = pFilename;
 	m_pVShaders[slot].m_pFunctionName = pFunctionName;
@@ -426,7 +426,7 @@ void TRndShaderLib::LoadVertexShaderIntoSlot(int slot, const char* pFilename, co
 
 
 
-void TRndShaderLib::ReleasePShader(TRndPShader* pPShader) // FUNCTION: SHH 0x11171610
+void TRndShaderLib::ReleasePShader(TRndPShader* pPShader) // FUNCTION: SHH 0x11171610 // STUB: SHH360 0x82982cd8
 {
 	ASSERTMSG(pPShader, TString("Trying to release NULL pixel shader"));
 	ASSERTMSG(pPShader->m_numRefs, TString("Trying to release pixel shader with num refs=0"));
@@ -435,7 +435,7 @@ void TRndShaderLib::ReleasePShader(TRndPShader* pPShader) // FUNCTION: SHH 0x111
 
 
 
-void TRndShaderLib::Reload() // FUNCTION: SHH 0x111717a0
+void TRndShaderLib::Reload() // FUNCTION: SHH 0x111717a0 // STUB: SHH360 0x82982de0
 {
 	CleanupUnusedVShaders();
 	CleanupUnusedPShaders();

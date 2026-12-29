@@ -6,7 +6,11 @@
 #include "StdArchive.h"
 #include "StdAssert.h"
 #include "StdMemory.h"
+#ifdef _XBOX
+#include <xtl.h>
+#else
 #include <windows.h>
+#endif
 #undef GetObject
 template <class T>
 void XML_SerializationDelegate(T& data, TXMLPropertyFormatter& f);
@@ -198,7 +202,7 @@ inline void TXMLPropertyFormatter::XML_ElementInstanceList(const Factory& factor
 
 
 
-inline bool TXMLPropertyFormatter::XML_ChildValueExists(const char* elementName) // FUNCTION: SHH 0x10347ef0
+inline bool TXMLPropertyFormatter::XML_ChildValueExists(const char* elementName) // FUNCTION: SHH 0x10347ef0 // STUB: SHH360 0x82400708
 {
 	int Test = 0;
 	XML_FORMATTER_DISPATCH_RETURN(XML_ChildValueExists(*this, elementName))

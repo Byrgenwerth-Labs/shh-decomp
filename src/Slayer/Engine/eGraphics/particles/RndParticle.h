@@ -22,11 +22,11 @@ struct TParticle
 	unsigned char flags;
 	unsigned short indexNext;
 
-	TParticle() : indexNext(0xffff) {} // FUNCTION: SHH 0x11009270
+	TParticle() : indexNext(0xffff) {} // FUNCTION: SHH 0x11009270 // FUNCTION: SHH360 0x82315638
 	void SetNextIndex(unsigned short next) { indexNext = next; }
 	unsigned short GetNextIndex();
-	virtual TParticle* Next() { return 0; } // FUNCTION: SHH 0x1021c620
-	virtual TParticle* GetPoolPointer() const { return 0; } // FUNCTION: SHH 0x1021c630
+	virtual TParticle* Next() { return 0; } // FUNCTION: SHH 0x1021c620 // FUNCTION: SHH360 0x82315658
+	virtual TParticle* GetPoolPointer() const { return 0; } // FUNCTION: SHH 0x1021c630 // FUNCTION: SHH360 0x82315660
 };
 
 struct TParticlePage

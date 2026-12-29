@@ -6,9 +6,9 @@
 
 
 
-INSTANCE_IMPLEMENT(ITriggerRumble, IEntity) // FUNCTION: SHH 0x104f5680 // FUNCTION: SHH 0x104f5690 // FUNCTION: SHH 0x104f56a0 // FUNCTION: SHH 0x104f56b0 // FUNCTION: SHH 0x104f56c0
+INSTANCE_IMPLEMENT(ITriggerRumble, IEntity) // FUNCTION: SHH 0x104f5680 // FUNCTION: SHH 0x104f5690 // FUNCTION: SHH 0x104f56a0 // FUNCTION: SHH 0x104f56b0 // FUNCTION: SHH 0x104f56c0 // FUNCTION: SHH360 0x82519ec8 // FUNCTION: SHH360 0x82519ed8 // FUNCTION: SHH360 0x82519ee8 // FUNCTION: SHH360 0x82519ef0 // STUB: SHH360 0x82519f00
 
-ITriggerRumble::ITriggerRumble() // FUNCTION: SHH 0x104f5700
+ITriggerRumble::ITriggerRumble() // FUNCTION: SHH 0x104f5700 // FUNCTION: SHH360 0x8251a258
 {
 	m_time = 1.0f;
 	m_fadeUpTime = 0.0f;
@@ -19,7 +19,7 @@ ITriggerRumble::ITriggerRumble() // FUNCTION: SHH 0x104f5700
 	managerFlags |= MANAGERFLAG_UNK8;
 }
 
-bool ITriggerRumble::Init() // FUNCTION: SHH 0x104f5820
+bool ITriggerRumble::Init() // FUNCTION: SHH 0x104f5820 // FUNCTION: SHH360 0x8251a588
 {
 	if (!Parent::Init())
 		return false;
@@ -34,7 +34,7 @@ bool ITriggerRumble::Init() // FUNCTION: SHH 0x104f5820
 	return true;
 }
 
-void ITriggerRumble::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104f5890
+void ITriggerRumble::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104f5890 // FUNCTION: SHH360 0x82519f30
 {
 	Parent::Tick(params);
 
@@ -46,7 +46,7 @@ void ITriggerRumble::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104f589
 	}
 }
 
-void ITriggerRumble::Trigger() // FUNCTION: SHH 0x104f58f0
+void ITriggerRumble::Trigger() // FUNCTION: SHH 0x104f58f0 // FUNCTION: SHH360 0x82519fa0
 {
 	ICharacter* pPlayer = (ICharacter*)TGO::GetPlayer();
 	if (!m_name.IsEmpty())
@@ -55,7 +55,7 @@ void ITriggerRumble::Trigger() // FUNCTION: SHH 0x104f58f0
 		Log(TString("Error: Can't find rumble of name: %s", *m_name));
 }
 
-void ITriggerRumble::Prop_Serialize() // FUNCTION: SHH 0x104f5a60
+void ITriggerRumble::Prop_Serialize() // FUNCTION: SHH 0x104f5a60 // FUNCTION: SHH360 0x8251a618
 {
 	Parent::Prop_Serialize();
 
@@ -69,5 +69,5 @@ void ITriggerRumble::Prop_Serialize() // FUNCTION: SHH 0x104f5a60
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x104f5e90 ??_EITriggerRumble@@UAEPAXI@Z
-// FUNCTION: SHH 0x104f6260 ??_E?$TScriptDefTemplate@UITriggerRumble@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x104f5e90 ??_EITriggerRumble@@UAEPAXI@Z // FUNCTION: SHH360 0x8251a528
+// FUNCTION: SHH 0x104f6260 ??_E?$TScriptDefTemplate@UITriggerRumble@@@@UAEPAXI@Z // STUB: SHH360 0x8251a1d0

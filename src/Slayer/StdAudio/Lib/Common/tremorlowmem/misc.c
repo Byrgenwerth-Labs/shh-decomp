@@ -177,7 +177,7 @@ static void _ripremove(void *ptr){
   pointers[insert]=NULL;
 }
 
-void _VDBG_dump(void){ // FUNCTION: SHH 0x10c708a0
+void _VDBG_dump(void){ // FUNCTION: SHH 0x10c708a0 // STUB: SHH360 0x82be4910
   int i;
   for(i=0;i<ptop;i++){
     head *ptr=pointers[i];

@@ -30,12 +30,12 @@
 
 
 
-TAIActionAttackExposed::TAIActionAttackExposed() // FUNCTION: SHH 0x10677250
+TAIActionAttackExposed::TAIActionAttackExposed() // FUNCTION: SHH 0x10677250 // FUNCTION: SHH360 0x82628260
 {
 
 }
 
-TAIActionAttackExposed::~TAIActionAttackExposed() // FUNCTION: SHH 0x10677270
+TAIActionAttackExposed::~TAIActionAttackExposed() // FUNCTION: SHH 0x10677270 // FUNCTION: SHH360 0x826282a0
 {
 
 }
@@ -49,7 +49,7 @@ TAIActionAttackExposed::~TAIActionAttackExposed() // FUNCTION: SHH 0x10677270
 
 
 
-void TAIActionAttackExposed::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10677290
+void TAIActionAttackExposed::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10677290 // FUNCTION: SHH360 0x826282b0
 {
 	Parent::InitAction(pActionRecord);
 
@@ -82,7 +82,7 @@ void TAIActionAttackExposed::InitAction(TAIDB_ActionRecord* pActionRecord) // FU
 
 
 
-void TAIActionAttackExposed::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10677300
+void TAIActionAttackExposed::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10677300 // FUNCTION: SHH360 0x82628350
 {
 	Parent::ActivateAction(pAI, worldState);
 
@@ -108,7 +108,7 @@ void TAIActionAttackExposed::ActivateAction(TAI* pAI, TAIWorldState& worldState)
 
 
 
-bool TAIActionAttackExposed::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10677370
+bool TAIActionAttackExposed::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10677370 // FUNCTION: SHH360 0x826284a0
 {
 
 
@@ -165,7 +165,7 @@ bool TAIActionAttackExposed::ValidateContextPreconditions(TAI* pAI, TAIWorldStat
 
 
 
-bool TAIActionAttackExposed::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10677460
+bool TAIActionAttackExposed::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10677460 // FUNCTION: SHH360 0x82628540
 {
 	if (!Parent::ValidateAction(pAI))
 	{
@@ -221,7 +221,7 @@ bool TAIActionAttackExposed::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067746
 
 
 
-bool TAIActionAttackExposed::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10677540
+bool TAIActionAttackExposed::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10677540 // FUNCTION: SHH360 0x826283b8
 {
 	if (!Parent::IsActionComplete(pAI))
 	{
@@ -237,12 +237,12 @@ bool TAIActionAttackExposed::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10677
 	return false;
 }
 
-void TAIActionAttackExposed::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x10677590
+void TAIActionAttackExposed::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x10677590 // FUNCTION: SHH360 0x82628430
 {
 	Parent::DebugText(debugText, pAI);
 }
 
-bool TAIActionAttackExposed::TooCloseToDestination(TAI* pAI) // FUNCTION: SHH 0x106775b0
+bool TAIActionAttackExposed::TooCloseToDestination(TAI* pAI) // FUNCTION: SHH 0x106775b0 // FUNCTION: SHH360 0x82628438
 {
 
 
@@ -266,4 +266,4 @@ bool TAIActionAttackExposed::TooCloseToDestination(TAI* pAI) // FUNCTION: SHH 0x
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10677690 ??_GTAIActionAttackExposed@@UAEPAXI@Z
+// FUNCTION: SHH 0x10677690 ??_GTAIActionAttackExposed@@UAEPAXI@Z // FUNCTION: SHH360 0x82628440

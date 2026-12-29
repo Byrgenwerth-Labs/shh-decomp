@@ -73,7 +73,7 @@ private:
 
 struct ISilentHillPersistentData : public IEntity /* +0x0 */
 {
-	INSTANCE_DECLARE(ISilentHillPersistentData, IEntity, true) // FUNCTION: SHH 0x10e31fe0 // FUNCTION: SHH 0x10e32010 // FUNCTION: SHH 0x10e320a0 // FUNCTION: SHH 0x10e320d0 // FUNCTION: SHH 0x10e320f0
+	INSTANCE_DECLARE(ISilentHillPersistentData, IEntity, true) // FUNCTION: SHH 0x10e31fe0 // FUNCTION: SHH 0x10e32010 // FUNCTION: SHH 0x10e320a0 // FUNCTION: SHH 0x10e320d0 // FUNCTION: SHH 0x10e320f0 // FUNCTION: SHH360 0x82b2e408 // FUNCTION: SHH360 0x82b2e440 // FUNCTION: SHH360 0x82b2e4d0 // FUNCTION: SHH360 0x82b2e3f0 // FUNCTION: SHH360 0x82b2e400
 	ISilentHillPersistentData(); // shv_ipersistentdata.cpp:54
 	virtual void Prop_Serialize(); // override, shv_ipersistentdata.cpp:59
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // vtbl slot 130, shv_ipersistentdata.cpp:65

@@ -2,7 +2,7 @@
 #include "StdSimple.h"
 #include "StdAssert.h"
 #include "StdRandom.h"
-void TEmotionSystem::Init() // FUNCTION: SHH 0x10cb86f0
+void TEmotionSystem::Init() // FUNCTION: SHH 0x10cb86f0 // FUNCTION: SHH360 0x827e7958
 {
 	for (int i = 0; i < m_aFacialSequences.Length(); i++)
 	{
@@ -32,7 +32,7 @@ void TEmotionSystem::Init() // FUNCTION: SHH 0x10cb86f0
 	m_bInitialized = true;
 }
 
-void TEmotionSystem::ReMapExpression(unsigned short iMood, unsigned short iExpression) // FUNCTION: SHH 0x10cb8960
+void TEmotionSystem::ReMapExpression(unsigned short iMood, unsigned short iExpression) // FUNCTION: SHH 0x10cb8960 // FUNCTION: SHH360 0x827e7090
 {
 	unsigned short index = 0;
 	if (m_SequenceNameToIndex.Get(m_aFacialMoods[iMood].m_aExpressions[iExpression].m_strSequenceName, index))
@@ -46,7 +46,7 @@ void TEmotionSystem::ReMapExpression(unsigned short iMood, unsigned short iExpre
 
 
 
-void TEmotionSystem_FacialSequence::Init() // FUNCTION: SHH 0x10cb8a30
+void TEmotionSystem_FacialSequence::Init() // FUNCTION: SHH 0x10cb8a30 // FUNCTION: SHH360 0x827e6500
 {
 	m_iChannels = 0;
 	for (int i = 0; i < m_Poses.Length(); i++)
@@ -56,7 +56,7 @@ void TEmotionSystem_FacialSequence::Init() // FUNCTION: SHH 0x10cb8a30
 }
 
 
-void TEmotionSystem_FacialMood::Init() // FUNCTION: SHH 0x10cb8aa0
+void TEmotionSystem_FacialMood::Init() // FUNCTION: SHH 0x10cb8aa0 // FUNCTION: SHH360 0x827e7678
 {
 	for (int i = 0; i < 5; i++)
 		m_iCurrentExpressionIndex[i] = 0;
@@ -73,7 +73,7 @@ void TEmotionSystem_FacialMood::Init() // FUNCTION: SHH 0x10cb8aa0
 
 
 
-void TEmotionSystem_FacialMood::PlaySequence(TEmotionSystem_FacialSequence* pSequence, unsigned short iSpeed) // FUNCTION: SHH 0x10cb8b20
+void TEmotionSystem_FacialMood::PlaySequence(TEmotionSystem_FacialSequence* pSequence, unsigned short iSpeed) // FUNCTION: SHH 0x10cb8b20 // FUNCTION: SHH360 0x827e7140
 {
 	unsigned char iDirection;
 	if (pSequence)
@@ -106,7 +106,7 @@ void TEmotionSystem_FacialMood::PlaySequence(TEmotionSystem_FacialSequence* pSeq
 	}
 }
 
-void TEmotionSystem_FacialMood::Tick(float elapsed) // FUNCTION: SHH 0x10cb8c50
+void TEmotionSystem_FacialMood::Tick(float elapsed) // FUNCTION: SHH 0x10cb8c50 // FUNCTION: SHH360 0x827e76d8
 {
 	if (elapsed == 0.0) return;
 	m_iNewPoses = m_iNewDirections;
@@ -131,7 +131,7 @@ void TEmotionSystem_FacialMood::Tick(float elapsed) // FUNCTION: SHH 0x10cb8c50
 	}
 }
 
-unsigned char TEmotionSystem_Expression::Tick(float elapsed) // FUNCTION: SHH 0x10cb8e10
+unsigned char TEmotionSystem_Expression::Tick(float elapsed) // FUNCTION: SHH 0x10cb8e10 // STUB: SHH360 0x827e65c8
 {
 	unsigned char iNewPoses = 0;
 	if (m_bIsPlaying)
@@ -173,7 +173,7 @@ unsigned char TEmotionSystem_Expression::Tick(float elapsed) // FUNCTION: SHH 0x
 	return iNewPoses;
 }
 
-void TEmotionSystem_FacialMood::SelectExpression(unsigned char iChannel) // FUNCTION: SHH 0x10cb9120
+void TEmotionSystem_FacialMood::SelectExpression(unsigned char iChannel) // FUNCTION: SHH 0x10cb9120 // FUNCTION: SHH360 0x827e72f0
 {
 	unsigned short iTotalChance = CalculateTotalChance(iChannel);
 	unsigned short iRand = iTotalChance * TRandom::Rand(1.0f);
@@ -204,7 +204,7 @@ void TEmotionSystem_FacialMood::SelectExpression(unsigned char iChannel) // FUNC
 	}
 }
 
-unsigned short TEmotionSystem_FacialMood::CalculateTotalChance(unsigned char iChannel) // FUNCTION: SHH 0x10cb92d0
+unsigned short TEmotionSystem_FacialMood::CalculateTotalChance(unsigned char iChannel) // FUNCTION: SHH 0x10cb92d0 // FUNCTION: SHH360 0x827e6910
 {
 	unsigned short iTotalChance = 0;
 	for (int i = 0; i < m_aExpressions.Length(); i++)
@@ -306,7 +306,7 @@ unsigned short TEmotionSystem_FacialMood::CalculateTotalChance(unsigned char iCh
 
 
 
-void TEmotionSystem_Expression::Play() // FUNCTION: SHH 0x10cb94b0
+void TEmotionSystem_Expression::Play() // FUNCTION: SHH 0x10cb94b0 // FUNCTION: SHH360 0x827e63d0
 {
 	m_iTimeSinceLastPlayed = m_iMinimumRepeat;
 	m_iCurrentlyControllingChannels = 0;
@@ -319,7 +319,7 @@ void TEmotionSystem_Expression::Play() // FUNCTION: SHH 0x10cb94b0
 
 
 
-float TEmotionSystem_Expression::GetCurrentTween(unsigned char iChannel) // FUNCTION: SHH 0x10cb9510
+float TEmotionSystem_Expression::GetCurrentTween(unsigned char iChannel) // FUNCTION: SHH 0x10cb9510 // STUB: SHH360 0x827e6408
 {
 	if (m_pPoses[iChannel])
 	{
@@ -331,7 +331,7 @@ float TEmotionSystem_Expression::GetCurrentTween(unsigned char iChannel) // FUNC
 	}
 }
 
-float TEmotionSystem_Expression::GetCurrentFrame(unsigned char iChannel) // FUNCTION: SHH 0x10cb9570
+float TEmotionSystem_Expression::GetCurrentFrame(unsigned char iChannel) // FUNCTION: SHH 0x10cb9570 // FUNCTION: SHH360 0x827e6478
 {
 	if (m_pPoses[iChannel])
 		return static_cast<float>(m_pPoses[iChannel]->m_iFrame);
@@ -341,7 +341,7 @@ float TEmotionSystem_Expression::GetCurrentFrame(unsigned char iChannel) // FUNC
 
 }
 
-float TEmotionSystem_Expression::GetCurrentWeight(unsigned char iChannel) // FUNCTION: SHH 0x10cb95b0
+float TEmotionSystem_Expression::GetCurrentWeight(unsigned char iChannel) // FUNCTION: SHH 0x10cb95b0 // STUB: SHH360 0x827e64b8
 {
 	if (m_pPoses[iChannel])
 		return m_pPoses[iChannel]->m_iWeight / 256.0;
@@ -351,7 +351,7 @@ float TEmotionSystem_Expression::GetCurrentWeight(unsigned char iChannel) // FUN
 
 }
 
-TEmotionSystem_FacialSequence* TEmotionSystem::GetSequenceByName(TIDString strSequence) // FUNCTION: SHH 0x10cb9600 // Open. The lookup and return calls agree, but the retail stack frame is larger.
+TEmotionSystem_FacialSequence* TEmotionSystem::GetSequenceByName(TIDString strSequence) // FUNCTION: SHH 0x10cb9600 // Open. The lookup and return calls agree, but the retail stack frame is larger. // FUNCTION: SHH360 0x827e75e8
 {
 	unsigned short i = static_cast<unsigned short>(-1);
 
@@ -364,7 +364,7 @@ TEmotionSystem_FacialSequence* TEmotionSystem::GetSequenceByName(TIDString strSe
 
 }
 
-float TEmotionSystem_FacialMood::GetPoseFrame(short iChannel) // FUNCTION: SHH 0x10cb96b0
+float TEmotionSystem_FacialMood::GetPoseFrame(short iChannel) // FUNCTION: SHH 0x10cb96b0 // FUNCTION: SHH360 0x827e6b70
 {
 	if (m_iCurrentExpressionIndex[iChannel] >= 0)
 	{
@@ -395,7 +395,7 @@ float TEmotionSystem_FacialMood::GetPoseFrame(short iChannel) // FUNCTION: SHH 0
 
 
 
-float TEmotionSystem_FacialMood::GetPoseWeight(short iChannel) // FUNCTION: SHH 0x10cb9850
+float TEmotionSystem_FacialMood::GetPoseWeight(short iChannel) // FUNCTION: SHH 0x10cb9850 // STUB: SHH360 0x827e6d30
 {
 	if (m_iCurrentExpressionIndex[iChannel] >= 0)
 	{
@@ -427,7 +427,7 @@ float TEmotionSystem_FacialMood::GetPoseWeight(short iChannel) // FUNCTION: SHH 
 
 
 
-float TEmotionSystem_FacialMood::GetPoseTweenTime(short iChannel) // FUNCTION: SHH 0x10cb99f0
+float TEmotionSystem_FacialMood::GetPoseTweenTime(short iChannel) // FUNCTION: SHH 0x10cb99f0 // FUNCTION: SHH360 0x827e6f08
 {
 	ASSERT(iChannel < CHANNEL_COUNT);
 	if (m_iCurrentExpressionIndex[iChannel] >= 0)

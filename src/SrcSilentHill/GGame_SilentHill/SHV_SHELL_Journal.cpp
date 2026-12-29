@@ -33,17 +33,17 @@
 
 
 
-_UI::TUIObjectiveScript::TUIObjectiveScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10d91210
+_UI::TUIObjectiveScript::TUIObjectiveScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10d91210 // FUNCTION: SHH360 0x82ac7598
 	: TUISilentHillScript(pMasterScript), m_bActive(false)
 {
 }
 
-_UI::TUIObjectiveScript::~TUIObjectiveScript() // FUNCTION: SHH 0x10d91280
+_UI::TUIObjectiveScript::~TUIObjectiveScript() // FUNCTION: SHH 0x10d91280 // FUNCTION: SHH360 0x82ac77a8
 {
 }
 
 
-int _UI::TUIObjectiveScript::GetEntriesPerPage() const // FUNCTION: SHH 0x10d912f0
+int _UI::TUIObjectiveScript::GetEntriesPerPage() const // FUNCTION: SHH 0x10d912f0 // FUNCTION: SHH360 0x82ac81b0
 {
 	TArray<TUITextScreenItem*> dObjectiveScreenItemList;
 	GetObjectiveScreenItemList(dObjectiveScreenItemList);
@@ -51,7 +51,7 @@ int _UI::TUIObjectiveScript::GetEntriesPerPage() const // FUNCTION: SHH 0x10d912
 }
 
 
-void _UI::TUIObjectiveScript::SetupLocalObjectiveList() // FUNCTION: SHH 0x10d91350
+void _UI::TUIObjectiveScript::SetupLocalObjectiveList() // FUNCTION: SHH 0x10d91350 // FUNCTION: SHH360 0x82ac8228
 {
 	m_dLocalObjectiveList.Clear();
 
@@ -74,7 +74,7 @@ void _UI::TUIObjectiveScript::SetupLocalObjectiveList() // FUNCTION: SHH 0x10d91
 	}
 }
 
-void _UI::TUIObjectiveScript::UpdateCurrentPage() // FUNCTION: SHH 0x10d91500
+void _UI::TUIObjectiveScript::UpdateCurrentPage() // FUNCTION: SHH 0x10d91500 // STUB: SHH360 0x82ac83f8
 {
 	TArray<TUITextScreenItem *> dObjectiveScreenItemList;
 	GetObjectiveScreenItemList(dObjectiveScreenItemList);
@@ -107,7 +107,7 @@ void _UI::TUIObjectiveScript::UpdateCurrentPage() // FUNCTION: SHH 0x10d91500
 	}
 }
 
-void _UI::TUIObjectiveScript::Activate() // FUNCTION: SHH 0x10d91900
+void _UI::TUIObjectiveScript::Activate() // FUNCTION: SHH 0x10d91900 // FUNCTION: SHH360 0x82ac88a0
 {
 	if (IsActive())
 		return;
@@ -123,7 +123,7 @@ void _UI::TUIObjectiveScript::Activate() // FUNCTION: SHH 0x10d91900
 		pController->Trigger(0);
 }
 
-void _UI::TUIObjectiveScript::Deactivate() // FUNCTION: SHH 0x10d919e0
+void _UI::TUIObjectiveScript::Deactivate() // FUNCTION: SHH 0x10d919e0 // FUNCTION: SHH360 0x82ac6028
 {
 	if (!IsActive())
 		return;
@@ -136,7 +136,7 @@ void _UI::TUIObjectiveScript::Deactivate() // FUNCTION: SHH 0x10d919e0
 		pController->Trigger(0);
 }
 
-void _UI::TUIObjectiveScript::GetObjectiveScreenItemList(TArray<_UI::TUITextScreenItem *>& dObjectiveScreenItemList) const // FUNCTION: SHH 0x10d91ab0
+void _UI::TUIObjectiveScript::GetObjectiveScreenItemList(TArray<_UI::TUITextScreenItem *>& dObjectiveScreenItemList) const // FUNCTION: SHH 0x10d91ab0 // FUNCTION: SHH360 0x82ac7d50
 {
 	TUIScreenItem* pObjectiveList = GetObjectiveListScreenItem();
 
@@ -155,7 +155,7 @@ void _UI::TUIObjectiveScript::GetObjectiveScreenItemList(TArray<_UI::TUITextScre
 	}
 }
 
-_UI::TUIScreenItem* _UI::TUIObjectiveScript::GetObjectiveListScreenItem() const // FUNCTION: SHH 0x10d91b80
+_UI::TUIScreenItem* _UI::TUIObjectiveScript::GetObjectiveListScreenItem() const // FUNCTION: SHH 0x10d91b80 // FUNCTION: SHH360 0x82ac60d8
 {
 	return rtti_cast<TUIScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("MapScreen"))->GetScreenItem("ObjectiveList"));
 }
@@ -166,17 +166,17 @@ _UI::TUIScreenItem* _UI::TUIObjectiveScript::GetObjectiveListScreenItem() const 
 
 
 
-_UI::TUIJournalScript::TUIJournalScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10d91c30
+_UI::TUIJournalScript::TUIJournalScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10d91c30 // FUNCTION: SHH360 0x82ac77f0
 	: TUISilentHillScript(pMasterScript), m_pCurrentPhoto(0), m_countdownUntilNextInput(0.0f), m_bActive(false)
 {
 }
 
-_UI::TUIJournalScript::~TUIJournalScript() // FUNCTION: SHH 0x10d91cc0
+_UI::TUIJournalScript::~TUIJournalScript() // FUNCTION: SHH 0x10d91cc0 // FUNCTION: SHH360 0x82ac7a28
 {
 }
 
 
-bool _UI::TUIJournalScript::Call(TIDString scriptMessage) // FUNCTION: SHH 0x10d91d40
+bool _UI::TUIJournalScript::Call(TIDString scriptMessage) // FUNCTION: SHH 0x10d91d40 // STUB: SHH360 0x82ac9140
 {
 	if (scriptMessage == TIDStringLiteral("Clues"))
 	{
@@ -205,7 +205,7 @@ bool _UI::TUIJournalScript::Call(TIDString scriptMessage) // FUNCTION: SHH 0x10d
 	return true;
 }
 
-void _UI::TUIJournalScript::OnMapUnload() // FUNCTION: SHH 0x10d92260
+void _UI::TUIJournalScript::OnMapUnload() // FUNCTION: SHH 0x10d92260 // FUNCTION: SHH360 0x82ac5ce0
 {
 	if (IsActive())
 		Deactivate();
@@ -213,7 +213,7 @@ void _UI::TUIJournalScript::OnMapUnload() // FUNCTION: SHH 0x10d92260
 
 
 
-void _UI::TUIJournalScript::Activate(EJournalEntryType eJournalEntryType) // FUNCTION: SHH 0x10d92290
+void _UI::TUIJournalScript::Activate(EJournalEntryType eJournalEntryType) // FUNCTION: SHH 0x10d92290 // FUNCTION: SHH360 0x82ac90d0
 {
 	m_bActive = true;
 	m_currentPage = 0;
@@ -225,7 +225,7 @@ void _UI::TUIJournalScript::Activate(EJournalEntryType eJournalEntryType) // FUN
 	UpdateEmptyText(eJournalEntryType);
 }
 
-void _UI::TUIJournalScript::Deactivate() // FUNCTION: SHH 0x10d922f0
+void _UI::TUIJournalScript::Deactivate() // FUNCTION: SHH 0x10d922f0 // FUNCTION: SHH360 0x82ac5770
 {
 	if (!IsActive())
 		return;
@@ -233,7 +233,7 @@ void _UI::TUIJournalScript::Deactivate() // FUNCTION: SHH 0x10d922f0
 	m_bActive = false;
 }
 
-void _UI::TUIJournalScript::PopulateLocalJournalEntryList(EJournalEntryType eJournalEntryType) // FUNCTION: SHH 0x10d92320
+void _UI::TUIJournalScript::PopulateLocalJournalEntryList(EJournalEntryType eJournalEntryType) // FUNCTION: SHH 0x10d92320 // FUNCTION: SHH360 0x82ac8958
 {
 	m_dLocalJournalEntryList.Clear();
 
@@ -255,7 +255,7 @@ void _UI::TUIJournalScript::PopulateLocalJournalEntryList(EJournalEntryType eJou
 	}
 }
 
-void _UI::TUIJournalScript::UpdateJournalEntryScreenItems() // FUNCTION: SHH 0x10d925b0
+void _UI::TUIJournalScript::UpdateJournalEntryScreenItems() // FUNCTION: SHH 0x10d925b0 // STUB: SHH360 0x82ac8c38
 {
 	TArray<TUIWordWrappedTextScreenItem *> dJournalTextList;
 	GetJournalTextList(dJournalTextList);
@@ -303,7 +303,7 @@ void _UI::TUIJournalScript::UpdateJournalEntryScreenItems() // FUNCTION: SHH 0x1
 	m_dPageList[m_currentPage].lastEntry = currentEntry - 1;
 }
 
-void _UI::TUIJournalScript::CreatePage() // FUNCTION: SHH 0x10d92910
+void _UI::TUIJournalScript::CreatePage() // FUNCTION: SHH 0x10d92910 // FUNCTION: SHH360 0x82ac8bb8
 {
 	if (m_dPageList.Length() < 1)
 		m_dPageList.Add(TJournalPage(0, 0));
@@ -312,7 +312,7 @@ void _UI::TUIJournalScript::CreatePage() // FUNCTION: SHH 0x10d92910
 }
 
 
-bool _UI::TUIJournalScript::IncrementPage() // FUNCTION: SHH 0x10d929a0
+bool _UI::TUIJournalScript::IncrementPage() // FUNCTION: SHH 0x10d929a0 // FUNCTION: SHH360 0x82ac7020
 {
 	if (m_dPageList[m_currentPage].lastEntry >= m_dLocalJournalEntryList.Length() - 1)
 		return false;
@@ -327,7 +327,7 @@ bool _UI::TUIJournalScript::IncrementPage() // FUNCTION: SHH 0x10d929a0
 }
 
 
-bool _UI::TUIJournalScript::DecrementPage() // FUNCTION: SHH 0x10d92a20
+bool _UI::TUIJournalScript::DecrementPage() // FUNCTION: SHH 0x10d92a20 // FUNCTION: SHH360 0x82ac70b8
 {
 	if (m_dPageList[m_currentPage].firstEntry <= 0)
 		return false;
@@ -341,7 +341,7 @@ bool _UI::TUIJournalScript::DecrementPage() // FUNCTION: SHH 0x10d92a20
 	return true;
 }
 
-bool _UI::TUIJournalScript::UpdatePhoto(const TIDString& photoName) // FUNCTION: SHH 0x10d92a90
+bool _UI::TUIJournalScript::UpdatePhoto(const TIDString& photoName) // FUNCTION: SHH 0x10d92a90 // FUNCTION: SHH360 0x82ac6190
 {
 	m_pCurrentPhoto = rtti_cast<TUIMeshScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("JournalScreen"))->GetScreenItem(photoName));
 
@@ -360,7 +360,7 @@ bool _UI::TUIJournalScript::UpdatePhoto(const TIDString& photoName) // FUNCTION:
 	return true;
 }
 
-void _UI::TUIJournalScript::ClearPhoto() // FUNCTION: SHH 0x10d92b80
+void _UI::TUIJournalScript::ClearPhoto() // FUNCTION: SHH 0x10d92b80 // FUNCTION: SHH360 0x82ac5788
 {
 	if (!m_pCurrentPhoto)
 		return;
@@ -376,7 +376,7 @@ void _UI::TUIJournalScript::ClearPhoto() // FUNCTION: SHH 0x10d92b80
 
 
 
-void _UI::TUIJournalScript::UpdateArrows() // FUNCTION: SHH 0x10d92be0
+void _UI::TUIJournalScript::UpdateArrows() // FUNCTION: SHH 0x10d92be0 // FUNCTION: SHH360 0x82ac6278
 {
 	TUIScreenItem* pLeftArrow = rtti_cast<TUIScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("JournalScreen"))->GetScreenItem("Journal_LeftArrow"));
 	TUIScreenItem* pRightArrow = rtti_cast<TUIScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("JournalScreen"))->GetScreenItem("Journal_RightArrow"));
@@ -398,7 +398,7 @@ void _UI::TUIJournalScript::UpdateArrows() // FUNCTION: SHH 0x10d92be0
 	}
 }
 
-void _UI::TUIJournalScript::UpdateEmptyText(EJournalEntryType eJournalEntryType) // FUNCTION: SHH 0x10d92d90
+void _UI::TUIJournalScript::UpdateEmptyText(EJournalEntryType eJournalEntryType) // FUNCTION: SHH 0x10d92d90 // STUB: SHH360 0x82ac6400
 {
 	TUITextScreenItem* pScreenItem = rtti_cast<TUITextScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("JournalScreen"))->GetScreenItem("Journal_Empty_Text"));
 
@@ -433,7 +433,7 @@ void _UI::TUIJournalScript::UpdateEmptyText(EJournalEntryType eJournalEntryType)
 	}
 }
 
-void _UI::TUIJournalScript::Tick(float elapsed) // FUNCTION: SHH 0x10d93090
+void _UI::TUIJournalScript::Tick(float elapsed) // FUNCTION: SHH 0x10d93090 // STUB: SHH360 0x82ac8fb8
 {
 	if (!IsActive())
 		return;
@@ -507,7 +507,7 @@ void _UI::TUIJournalScript::Tick(float elapsed) // FUNCTION: SHH 0x10d93090
 	}
 }
 
-void _UI::TUIJournalScript::GetJournalTextList(TArray<_UI::TUIWordWrappedTextScreenItem *>& dJournalTextList) const // FUNCTION: SHH 0x10d93390
+void _UI::TUIJournalScript::GetJournalTextList(TArray<_UI::TUIWordWrappedTextScreenItem *>& dJournalTextList) const // FUNCTION: SHH 0x10d93390 // FUNCTION: SHH360 0x82ac7f58
 {
 	TUIScreenItem* pContainer = GetJournalTextContainer();
 
@@ -523,17 +523,17 @@ void _UI::TUIJournalScript::GetJournalTextList(TArray<_UI::TUIWordWrappedTextScr
 	}
 }
 
-_UI::TUIScreenItem* _UI::TUIJournalScript::GetJournalTextContainer() const // FUNCTION: SHH 0x10d93450
+_UI::TUIScreenItem* _UI::TUIJournalScript::GetJournalTextContainer() const // FUNCTION: SHH 0x10d93450 // FUNCTION: SHH360 0x82ac6650
 {
 	return rtti_cast<TUIScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("JournalScreen"))->GetScreenItem("Journal_Text_Container"));
 }
 
-_UI::TUIController* _UI::TUIJournalScript::GetJournalIncrementController() const // FUNCTION: SHH 0x10d93500
+_UI::TUIController* _UI::TUIJournalScript::GetJournalIncrementController() const // FUNCTION: SHH 0x10d93500 // FUNCTION: SHH360 0x82ac6708
 {
 	return rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("JournalScreen"))->GetController("IncrementJournal"));
 }
 
-_UI::TUIController* _UI::TUIJournalScript::GetJournalDecrementController() const // FUNCTION: SHH 0x10d935b0
+_UI::TUIController* _UI::TUIJournalScript::GetJournalDecrementController() const // FUNCTION: SHH 0x10d935b0 // FUNCTION: SHH360 0x82ac67c0
 {
 	return rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("JournalScreen"))->GetController("DecrementJournal"));
 }
@@ -541,27 +541,27 @@ _UI::TUIController* _UI::TUIJournalScript::GetJournalDecrementController() const
 
 
 
-// FUNCTION: SHH 0x10d948e0 ??0?$TArray@PAUTUITextScreenItem@_UI@@@@QAE@XZ
-// FUNCTION: SHH 0x10d94960 ??1?$TArray@PAUTUITextScreenItem@_UI@@@@UAE@XZ
-// FUNCTION: SHH 0x10d94a50 ?OnHeapSwitch@?$TArray@PAUTUITextScreenItem@_UI@@@@UAEXXZ
-// FUNCTION: SHH 0x10d94a90 ?OnHeapReset@?$TArray@PAUTUITextScreenItem@_UI@@@@UAEXXZ
-// FUNCTION: SHH 0x10d94b50 ?Add@?$TArray@PAUTUITextScreenItem@_UI@@@@QAEHABQAUTUITextScreenItem@_UI@@@Z
-// FUNCTION: SHH 0x10d94cb0 ??1?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@UAE@XZ
-// FUNCTION: SHH 0x10d94da0 ?OnHeapSwitch@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@UAEXXZ
-// FUNCTION: SHH 0x10d94de0 ?OnHeapReset@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@UAEXXZ
-// FUNCTION: SHH 0x10d94ea0 ?Add@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@QAEHABQAUTUIWordWrappedTextScreenItem@_UI@@@Z
-// FUNCTION: SHH 0x10d95330 ?At@?$TArray@PAUTUITextScreenItem@_UI@@@@QAEAAPAUTUITextScreenItem@_UI@@H@Z
-// FUNCTION: SHH 0x10d95420 ?Expand@?$TArray@PAUTUITextScreenItem@_UI@@@@AAEXH@Z
-// FUNCTION: SHH 0x10d954c0 ?MoveToNewBuffer@?$TArray@PAUTUITextScreenItem@_UI@@@@AAEXXZ
-// FUNCTION: SHH 0x10d95570 ?At@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@QAEAAPAUTUIWordWrappedTextScreenItem@_UI@@H@Z
-// FUNCTION: SHH 0x10d95660 ?Expand@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@AAEXH@Z
-// FUNCTION: SHH 0x10d95700 ?MoveToNewBuffer@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@AAEXXZ
-// FUNCTION: SHH 0x10d95a30 ?SetAllocLength@?$TArray@PAUTUITextScreenItem@_UI@@@@QAEXH@Z
-// FUNCTION: SHH 0x10d95be0 ?Allocate@?$TArray@PAUTUITextScreenItem@_UI@@@@CAPAPAUTUITextScreenItem@_UI@@H@Z
-// FUNCTION: SHH 0x10d95c30 ?SetAllocLength@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@QAEXH@Z
-// FUNCTION: SHH 0x10d95de0 ?Allocate@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@CAPAPAUTUIWordWrappedTextScreenItem@_UI@@H@Z
-// FUNCTION: SHH 0x10d95f30 ?Erase@?$TArray@PAUTUITextScreenItem@_UI@@@@QAEXPAPAUTUITextScreenItem@_UI@@0@Z
-// FUNCTION: SHH 0x10d96010 ?Erase@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@QAEXPAPAUTUIWordWrappedTextScreenItem@_UI@@0@Z
+// FUNCTION: SHH 0x10d948e0 ??0?$TArray@PAUTUITextScreenItem@_UI@@@@QAE@XZ // FUNCTION: SHH360 0x82ac5870
+// FUNCTION: SHH 0x10d94960 ??1?$TArray@PAUTUITextScreenItem@_UI@@@@UAE@XZ // FUNCTION: SHH360 0x82ac69a0
+// FUNCTION: SHH 0x10d94a50 ?OnHeapSwitch@?$TArray@PAUTUITextScreenItem@_UI@@@@UAEXXZ // FUNCTION: SHH360 0x82ac58c8
+// FUNCTION: SHH 0x10d94a90 ?OnHeapReset@?$TArray@PAUTUITextScreenItem@_UI@@@@UAEXXZ // FUNCTION: SHH360 0x82ac6a18
+// FUNCTION: SHH 0x10d94b50 ?Add@?$TArray@PAUTUITextScreenItem@_UI@@@@QAEHABQAUTUITextScreenItem@_UI@@@Z // FUNCTION: SHH360 0x82ac7a78
+// FUNCTION: SHH 0x10d94cb0 ??1?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@UAE@XZ // FUNCTION: SHH360 0x82ac6a80
+// FUNCTION: SHH 0x10d94da0 ?OnHeapSwitch@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@UAEXXZ // FUNCTION: SHH360 0x82ac5948
+// FUNCTION: SHH 0x10d94de0 ?OnHeapReset@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@UAEXXZ // FUNCTION: SHH360 0x82ac6af8
+// FUNCTION: SHH 0x10d94ea0 ?Add@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@QAEHABQAUTUIWordWrappedTextScreenItem@_UI@@@Z // FUNCTION: SHH360 0x82ac7b58
+// FUNCTION: SHH 0x10d95330 ?At@?$TArray@PAUTUITextScreenItem@_UI@@@@QAEAAPAUTUITextScreenItem@_UI@@H@Z // FUNCTION: SHH360 0x82ac5a68
+// FUNCTION: SHH 0x10d95420 ?Expand@?$TArray@PAUTUITextScreenItem@_UI@@@@AAEXH@Z // STUB: SHH360 0x82ac7300
+// FUNCTION: SHH 0x10d954c0 ?MoveToNewBuffer@?$TArray@PAUTUITextScreenItem@_UI@@@@AAEXXZ // FUNCTION: SHH360 0x82ac6c50
+// FUNCTION: SHH 0x10d95570 ?At@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@QAEAAPAUTUIWordWrappedTextScreenItem@_UI@@H@Z // FUNCTION: SHH360 0x82ac5b10
+// FUNCTION: SHH 0x10d95660 ?Expand@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@AAEXH@Z // STUB: SHH360 0x82ac73a8
+// FUNCTION: SHH 0x10d95700 ?MoveToNewBuffer@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@AAEXXZ // FUNCTION: SHH360 0x82ac6ce0
+// FUNCTION: SHH 0x10d95a30 ?SetAllocLength@?$TArray@PAUTUITextScreenItem@_UI@@@@QAEXH@Z // FUNCTION: SHH360 0x82ac6db0
+// FUNCTION: SHH 0x10d95be0 ?Allocate@?$TArray@PAUTUITextScreenItem@_UI@@@@CAPAPAUTUITextScreenItem@_UI@@H@Z // FUNCTION: SHH360 0x82ac5bc8
+// FUNCTION: SHH 0x10d95c30 ?SetAllocLength@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@QAEXH@Z // FUNCTION: SHH360 0x82ac6ec8
+// FUNCTION: SHH 0x10d95de0 ?Allocate@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@CAPAPAUTUIWordWrappedTextScreenItem@_UI@@H@Z // FUNCTION: SHH360 0x82ac5bf8
+// FUNCTION: SHH 0x10d95f30 ?Erase@?$TArray@PAUTUITextScreenItem@_UI@@@@QAEXPAPAUTUITextScreenItem@_UI@@0@Z // FUNCTION: SHH360 0x82ac5e60
+// FUNCTION: SHH 0x10d96010 ?Erase@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@QAEXPAPAUTUIWordWrappedTextScreenItem@_UI@@0@Z // FUNCTION: SHH360 0x82ac5f28
 
 template TArray<_UI::TUITextScreenItem*>::TArray();
 template TArray<_UI::TUITextScreenItem*>::~TArray();
@@ -584,40 +584,40 @@ template void TArray<_UI::TUIWordWrappedTextScreenItem*>::SetAllocLength(int);
 template _UI::TUIWordWrappedTextScreenItem** TArray<_UI::TUIWordWrappedTextScreenItem*>::Allocate(int);
 template void TArray<_UI::TUITextScreenItem*>::Erase(_UI::TUITextScreenItem**, _UI::TUITextScreenItem**);
 template void TArray<_UI::TUIWordWrappedTextScreenItem*>::Erase(_UI::TUIWordWrappedTextScreenItem**, _UI::TUIWordWrappedTextScreenItem**);
-// FUNCTION: SHH 0x10d95040 ??_E?$TArray@PAUTUITextScreenItem@_UI@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10d95080 ??_G?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10d95040 ??_E?$TArray@PAUTUITextScreenItem@_UI@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ac6bb0
+// FUNCTION: SHH 0x10d95080 ??_G?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ac6c00
 
-// FUNCTION: SHH 0x10d94310 ?Clear@?$TArray@UTSilentHillObjective@@@@QAEXXZ
+// FUNCTION: SHH 0x10d94310 ?Clear@?$TArray@UTSilentHillObjective@@@@QAEXXZ // FUNCTION: SHH360 0x82ac7148
 template void TArray<TSilentHillObjective>::Clear();
-// FUNCTION: SHH 0x10d943a0 ?Clear@?$TArray@UTSilentHillJournalEntry@@@@QAEXXZ
+// FUNCTION: SHH 0x10d943a0 ?Clear@?$TArray@UTSilentHillJournalEntry@@@@QAEXXZ // FUNCTION: SHH360 0x82ac71d0
 template void TArray<TSilentHillJournalEntry>::Clear();
 
-// FUNCTION: SHH 0x10d940b0 ??_GTUIObjectiveScript@_UI@@UAEPAXI@Z
-// FUNCTION: SHH 0x10d94280 ??_ETUIJournalScript@_UI@@UAEPAXI@Z
-// FUNCTION: SHH 0x10d94430 ??0?$TArray@UTJournalPage@_UI@@@@QAE@XZ
+// FUNCTION: SHH 0x10d940b0 ??_GTUIObjectiveScript@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82ac7ce0
+// FUNCTION: SHH 0x10d94280 ??_ETUIJournalScript@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82ac7ee0
+// FUNCTION: SHH 0x10d94430 ??0?$TArray@UTJournalPage@_UI@@@@QAE@XZ // FUNCTION: SHH360 0x82ac57f0
 template TArray<_UI::TJournalPage>::TArray();
-// FUNCTION: SHH 0x10d944b0 ??1?$TArray@UTJournalPage@_UI@@@@UAE@XZ
+// FUNCTION: SHH 0x10d944b0 ??1?$TArray@UTJournalPage@_UI@@@@UAE@XZ // FUNCTION: SHH360 0x82ac6878
 template TArray<_UI::TJournalPage>::~TArray();
-// FUNCTION: SHH 0x10d945c0 ?Clear@?$TArray@UTJournalPage@_UI@@@@QAEXXZ
+// FUNCTION: SHH 0x10d945c0 ?Clear@?$TArray@UTJournalPage@_UI@@@@QAEXXZ // FUNCTION: SHH360 0x82ac68f0
 template void TArray<_UI::TJournalPage>::Clear();
-// FUNCTION: SHH 0x10d94660 ?OnHeapSwitch@?$TArray@UTJournalPage@_UI@@@@UAEXXZ
+// FUNCTION: SHH 0x10d94660 ?OnHeapSwitch@?$TArray@UTJournalPage@_UI@@@@UAEXXZ // FUNCTION: SHH360 0x82ac5848
 template void TArray<_UI::TJournalPage>::OnHeapSwitch();
-// FUNCTION: SHH 0x10d946a0 ?OnHeapReset@?$TArray@UTJournalPage@_UI@@@@UAEXXZ
+// FUNCTION: SHH 0x10d946a0 ?OnHeapReset@?$TArray@UTJournalPage@_UI@@@@UAEXXZ // FUNCTION: SHH360 0x82ac6938
 template void TArray<_UI::TJournalPage>::OnHeapReset();
-// FUNCTION: SHH 0x10d94780 ?Add@?$TArray@UTJournalPage@_UI@@@@QAEHABUTJournalPage@_UI@@@Z
+// FUNCTION: SHH 0x10d94780 ?Add@?$TArray@UTJournalPage@_UI@@@@QAEHABUTJournalPage@_UI@@@Z // FUNCTION: SHH360 0x82ac80f0
 template int TArray<_UI::TJournalPage>::Add(_UI::TJournalPage const&);
-// FUNCTION: SHH 0x10d950c0 ?At@?$TArray@UTJournalPage@_UI@@@@QAEAAUTJournalPage@_UI@@H@Z
+// FUNCTION: SHH 0x10d950c0 ?At@?$TArray@UTJournalPage@_UI@@@@QAEAAUTJournalPage@_UI@@H@Z // FUNCTION: SHH360 0x82ac59c0
 template _UI::TJournalPage& TArray<_UI::TJournalPage>::At(int);
-// FUNCTION: SHH 0x10d951b0 ?Expand@?$TArray@UTJournalPage@_UI@@@@AAEXH@Z
+// FUNCTION: SHH 0x10d951b0 ?Expand@?$TArray@UTJournalPage@_UI@@@@AAEXH@Z // STUB: SHH360 0x82ac7c38
 template void TArray<_UI::TJournalPage>::Expand(int);
-// FUNCTION: SHH 0x10d95250 ?MoveToNewBuffer@?$TArray@UTJournalPage@_UI@@@@AAEXXZ
+// FUNCTION: SHH 0x10d95250 ?MoveToNewBuffer@?$TArray@UTJournalPage@_UI@@@@AAEXXZ // FUNCTION: SHH360 0x82ac7260
 template void TArray<_UI::TJournalPage>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10d957b0 ?SetAllocLength@?$TArray@UTJournalPage@_UI@@@@QAEXH@Z
+// FUNCTION: SHH 0x10d957b0 ?SetAllocLength@?$TArray@UTJournalPage@_UI@@@@QAEXH@Z // FUNCTION: SHH360 0x82ac7450
 template void TArray<_UI::TJournalPage>::SetAllocLength(int);
-// FUNCTION: SHH 0x10d959e0 ?Allocate@?$TArray@UTJournalPage@_UI@@@@CAPAUTJournalPage@_UI@@H@Z
+// FUNCTION: SHH 0x10d959e0 ?Allocate@?$TArray@UTJournalPage@_UI@@@@CAPAUTJournalPage@_UI@@H@Z // FUNCTION: SHH360 0x82ac5b98
 template _UI::TJournalPage* TArray<_UI::TJournalPage>::Allocate(int);
-// FUNCTION: SHH 0x10d95e30 ?Erase@?$TArray@UTJournalPage@_UI@@@@QAEXPAUTJournalPage@_UI@@0@Z
+// FUNCTION: SHH 0x10d95e30 ?Erase@?$TArray@UTJournalPage@_UI@@@@QAEXPAUTJournalPage@_UI@@0@Z // FUNCTION: SHH360 0x82ac5d78
 template void TArray<_UI::TJournalPage>::Erase(_UI::TJournalPage*, _UI::TJournalPage*);
-// FUNCTION: SHH 0x10d95000 ??_G?$TArray@UTJournalPage@_UI@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10d940f0 ?GetTextTag@TSilentHillObjective@@QBE?AUTIDString@@XZ
-// FUNCTION: SHH 0x10d942c0 ?GetTextTag@TSilentHillJournalEntry@@QBE?AUTIDString@@XZ
+// FUNCTION: SHH 0x10d95000 ??_G?$TArray@UTJournalPage@_UI@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ac6b60
+// FUNCTION: SHH 0x10d940f0 ?GetTextTag@TSilentHillObjective@@QBE?AUTIDString@@XZ // FUNCTION: SHH360 0x82ac5710
+// FUNCTION: SHH 0x10d942c0 ?GetTextTag@TSilentHillJournalEntry@@QBE?AUTIDString@@XZ // FUNCTION: SHH360 0x82ac5730

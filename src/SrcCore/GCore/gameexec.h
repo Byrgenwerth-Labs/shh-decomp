@@ -238,7 +238,7 @@ struct TProfilePoly
 	TProfilePoly operator+(TProfilePoly& other); // stdglobal3dtypes.h:225
 };
 
-inline TProfilePoly TProfilePoly::operator+(TProfilePoly& other) // FUNCTION: SHH 0x10197d20
+inline TProfilePoly TProfilePoly::operator+(TProfilePoly& other) // FUNCTION: SHH 0x10197d20 // STUB: SHH360 0x82298990
 {
 	TProfilePoly result;
 	result.nVertexBuffer = nVertexBuffer + other.nVertexBuffer;

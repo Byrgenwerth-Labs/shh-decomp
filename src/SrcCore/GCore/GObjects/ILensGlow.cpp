@@ -8,7 +8,7 @@
 #include "StdDynArray.hpp"
 #include "StdFileName.h"
 #include "../../../Slayer/Engine/eGraphics/particles/FXParticleTemplate.h"
-void TGlow::PreCache() // FUNCTION: SHH 0x10738370
+void TGlow::PreCache() // FUNCTION: SHH 0x10738370 // FUNCTION: SHH360 0x826ad690
 {
 	if (!m_strTexture.IsEmpty())
 	{
@@ -16,7 +16,7 @@ void TGlow::PreCache() // FUNCTION: SHH 0x10738370
 		IStandard->base.pIF->Res()->PreCache(static_cast<const TFileName&>(m_strTexture), RESOURCETYPE_TEXTURE, 0);
 	}
 }
-bool TGlow::Init() // FUNCTION: SHH 0x10738420
+bool TGlow::Init() // FUNCTION: SHH 0x10738420 // FUNCTION: SHH360 0x826aded0
 {
 	m_fFadeDistanceSq = m_fFadeDistance * m_fFadeDistance;
 	if (!m_strTexture.IsEmpty()) {
@@ -29,7 +29,7 @@ bool TGlow::Init() // FUNCTION: SHH 0x10738420
 	}
 	return true;
 }
-void TGlow::InitParticle(TFXParticleBasic* pGlow) // FUNCTION: SHH 0x107385d0
+void TGlow::InitParticle(TFXParticleBasic* pGlow) // FUNCTION: SHH 0x107385d0 // STUB: SHH360 0x826ad718
 {
 	ASSERT(pGlow);
 
@@ -48,7 +48,7 @@ void TGlow::InitParticle(TFXParticleBasic* pGlow) // FUNCTION: SHH 0x107385d0
 }
 #include "TInstRenderData.h"
 #include "../../../Slayer/Engine/eGraphics/Scene/RndScene.h"
-void TGlow::UpdateGlow(TFXParticleBasic* pGlow, const TMatrix4& tmCamera) // FUNCTION: SHH 0x10738740
+void TGlow::UpdateGlow(TFXParticleBasic* pGlow, const TMatrix4& tmCamera) // FUNCTION: SHH 0x10738740 // STUB: SHH360 0x826adff0
 {	ASSERT(pGlow);
 	if (!pGlow)
 		return;
@@ -89,12 +89,12 @@ void TGlow::UpdateGlow(TFXParticleBasic* pGlow, const TMatrix4& tmCamera) // FUN
 
 
 
-void TGlow::SetPosition(const TVector& vPosition) // FUNCTION: SHH 0x107389d0
+void TGlow::SetPosition(const TVector& vPosition) // FUNCTION: SHH 0x107389d0 // FUNCTION: SHH360 0x826ad810
 {
 	m_vPosition = vPosition;
 }
 
-void TGlow::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10738a00
+void TGlow::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10738a00 // FUNCTION: SHH360 0x826aed90
 {
 	TArray<const char*> dLensTextures;
 	TParticleSynthInterface::GetInterface()->GetLensFlareTextures(dLensTextures);
@@ -116,7 +116,7 @@ void TGlow::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10738a00
 }
 
 
-INSTANCE_IMPLEMENT(ILensGlow, IEntity) // FUNCTION: SHH 0x10738be0 // FUNCTION: SHH 0x10738bf0 // FUNCTION: SHH 0x10738c00 // FUNCTION: SHH 0x10738c10 // FUNCTION: SHH 0x10738c20
+INSTANCE_IMPLEMENT(ILensGlow, IEntity) // FUNCTION: SHH 0x10738be0 // FUNCTION: SHH 0x10738bf0 // FUNCTION: SHH 0x10738c00 // FUNCTION: SHH 0x10738c10 // FUNCTION: SHH 0x10738c20 // FUNCTION: SHH360 0x826ad830 // FUNCTION: SHH360 0x826ad840 // FUNCTION: SHH360 0x826ad850 // FUNCTION: SHH360 0x826ad858 // STUB: SHH360 0x826ad868
 template <class T>
 inline T InterpValues(const T tMin, const T tMax, const float fRatio)
 {
@@ -125,7 +125,7 @@ inline T InterpValues(const T tMin, const T tMax, const float fRatio)
 
 
 
-ILensGlow::ILensGlow() // FUNCTION: SHH 0x10738c60
+ILensGlow::ILensGlow() // FUNCTION: SHH 0x10738c60 // FUNCTION: SHH360 0x826ae1c0
 	: m_pParticleList(0), m_pGeom(0), m_nNumberOfGlows(1), m_fDistance(0.0f),
 	  m_bEndValues(false), m_fEndSize(0.0f), m_fEndAlpha(1.0f), m_bShowDistanceMarker(false), m_bHideIcon(false)
 {
@@ -135,7 +135,7 @@ ILensGlow::ILensGlow() // FUNCTION: SHH 0x10738c60
 	m_timerGroup = TIMERCAT_SYSTEM;
 }
 
-ILensGlow::~ILensGlow() // FUNCTION: SHH 0x10738d70
+ILensGlow::~ILensGlow() // FUNCTION: SHH 0x10738d70 // STUB: SHH360 0x826ad8a0
 {
 	if (m_pGeom)
 	{
@@ -145,13 +145,13 @@ ILensGlow::~ILensGlow() // FUNCTION: SHH 0x10738d70
 	ReleaseParticles();
 }
 
-void ILensGlow::PreCache() // FUNCTION: SHH 0x10738e10
+void ILensGlow::PreCache() // FUNCTION: SHH 0x10738e10 // FUNCTION: SHH360 0x826ad948
 {
 	m_aGlowData.PreCache();
 }
 #include "../../../Slayer/Engine/eGraphics/material/RndMaterial_Particle.h"
 
-bool ILensGlow::Init() // FUNCTION: SHH 0x10738e90
+bool ILensGlow::Init() // FUNCTION: SHH 0x10738e90 // STUB: SHH360 0x826ae2f8
 {
 	if (!IEntity::Init())
 		return false;
@@ -182,7 +182,7 @@ void ILensGlow::SlayEd_Init() // FUNCTION: SHH 0x10738fd0 // The retail editor h
 
 
 
-bool ILensGlow::Init_Pool(TFXParticleBasic*& pPool, int nCount) // FUNCTION: SHH 0x10738fe0
+bool ILensGlow::Init_Pool(TFXParticleBasic*& pPool, int nCount) // FUNCTION: SHH 0x10738fe0 // FUNCTION: SHH360 0x826ae3f8
 {
 	bool bSuccess = false;
 	int nCreated = 0;
@@ -240,7 +240,7 @@ void ILensGlow::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTIO
 		dList.Add(new TInstRenderDataLensFlare(&m_aGlowData, m_nNumberOfGlows, m_fDistance, m_fEndAlpha, m_fEndSize, m_bShowDistanceMarker));
 	else
 		dList.Add(new TInstRenderDataLensFlare(&m_aGlowData, m_nNumberOfGlows, m_fDistance, m_bShowDistanceMarker));
-}void ILensGlow::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10739750
+}void ILensGlow::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10739750 // STUB: SHH360 0x826ae7e8
 {
 	IObject::Tick(params);
 	m_tmCamera = TGO::GetCamera()->Mtx_GetWorld();
@@ -294,7 +294,7 @@ void ILensGlow::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTIO
 
 
 
-TVector ILensGlow::GetInterpolatedPosition(int nIdx, int nCount, float fDistance, const TMatrix4& tmObject) // FUNCTION: SHH 0x10739df0
+TVector ILensGlow::GetInterpolatedPosition(int nIdx, int nCount, float fDistance, const TMatrix4& tmObject) // FUNCTION: SHH 0x10739df0 // STUB: SHH360 0x826ae4a8
 {
 	ASSERT(nCount > 0);
 
@@ -307,7 +307,7 @@ TVector ILensGlow::GetInterpolatedPosition(int nIdx, int nCount, float fDistance
 }
 
 
-void ILensGlow::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x10739f30
+void ILensGlow::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x10739f30 // FUNCTION: SHH360 0x826ae5d0
 {
 	TParticleRenderAttributes aRenderAttribs;
 	aRenderAttribs.m_AlignMode = 0;
@@ -330,7 +330,7 @@ void ILensGlow::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x10739
 
 
 
-void ILensGlow::Prop_Serialize() // FUNCTION: SHH 0x1073a050
+void ILensGlow::Prop_Serialize() // FUNCTION: SHH 0x1073a050 // STUB: SHH360 0x826aeb30
 {
 	IObject::Prop_Serialize();
 	GetScriptDef()->Prop_AddGrp_("Glow Properties", m_aGlowData, 0, __FILE__, __LINE__)->nSlayEdPropType = 1;
@@ -357,17 +357,17 @@ void ILensGlow::Singleton_OnMapEvent(const char*, EMapEvent, unsigned int) // FU
 	ReleaseParticles();
 }
 
-// FUNCTION: SHH 0x1073ac50 ??_GILensGlow@@UAEPAXI@Z // Generated by the glow lifetime path and pending compile verification.
-// FUNCTION: SHH 0x1073ac90 ??1TGlow@@QAE@XZ // The original caller that emits this destructor is still open.
+// FUNCTION: SHH 0x1073ac50 ??_GILensGlow@@UAEPAXI@Z // Generated by the glow lifetime path and pending compile verification. // STUB: SHH360 0x826ae268
+// FUNCTION: SHH 0x1073ac90 ??1TGlow@@QAE@XZ // The original caller that emits this destructor is still open. // FUNCTION: SHH360 0x826ad898
 
 
-// FUNCTION: SHH 0x1073aea0 ?CreateInstance@?$TScriptDefTemplate@UILensGlow@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x1073aea0 ?CreateInstance@?$TScriptDefTemplate@UILensGlow@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826ad9a0
 template IInstance* TScriptDefTemplate<ILensGlow>::CreateInstance();
-// FUNCTION: SHH 0x1073b020 ?GetTypeInfo@?$TScriptDefTemplate@UILensGlow@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x1073b020 ?GetTypeInfo@?$TScriptDefTemplate@UILensGlow@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826ae6b0
 template TTypeInfoPrim TScriptDefTemplate<ILensGlow>::GetTypeInfo();
-// FUNCTION: SHH 0x1073b050 ?CreateDefaultInstance@?$TScriptDefTemplate@UILensGlow@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x1073b050 ?CreateDefaultInstance@?$TScriptDefTemplate@UILensGlow@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826ae6e8
 template IInstance* TScriptDefTemplate<ILensGlow>::CreateDefaultInstance();
-// FUNCTION: SHH 0x1073b1f0 ??_E?$TScriptDefTemplate@UILensGlow@@@@UAEPAXI@Z // Generated by the script definition lifetime path and pending compile verification.
+// FUNCTION: SHH 0x1073b1f0 ??_E?$TScriptDefTemplate@UILensGlow@@@@UAEPAXI@Z // Generated by the script definition lifetime path and pending compile verification. // STUB: SHH360 0x826ada78
 
-// FUNCTION: SHH 0x1073adb0 ??_GTInstRenderDataLensFlare@@UAEPAXI@Z
-// FUNCTION: SHH 0x1073ae00 ??$Prop_AddGrp__@UTGlow@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTGlow@@G0H@Z
+// FUNCTION: SHH 0x1073adb0 ??_GTInstRenderDataLensFlare@@UAEPAXI@Z // FUNCTION: SHH360 0x826ad630
+// FUNCTION: SHH 0x1073ae00 ??$Prop_AddGrp__@UTGlow@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTGlow@@G0H@Z // FUNCTION: SHH360 0x826adb18

@@ -29,7 +29,7 @@ struct TAssetTree {
 	void QueryAll(TArray<char const *>& dOutput, unsigned int type) const; // assettree.cpp:165
 	struct TSubdirectory {
 		// vfptr /* +0x000 */, 1-slot vtable
-		virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10bd4e00
+		virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10bd4e00 // FUNCTION: SHH360 0x82ea32b8
 		static const char* XML_GetName() { return "Subdirectory"; } // assettree.h:61
 		TSubdirectory() : m_idxParent(-1), m_idx(-1) { m_name[0] = 0; } // assettree.h:62
 		enum { MAX_NAME_LENGTH = 34 }; // Capacity named for the directory builder's bound.
@@ -59,7 +59,7 @@ protected:
 	mutable bool m_foundDuplicates; /* +0x000 */
 	struct TAssetGroup {
 		// vfptr /* +0x000 */, 1-slot vtable
-		virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10bd4c70
+		virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10bd4c70 // FUNCTION: SHH360 0x82ea65b0
 		static const char* XML_GetName() { return "Group"; }
 		TAssetGroup(); // assettree.h:118
 		~TAssetGroup(); // assettree.h:124
@@ -89,7 +89,7 @@ private:
 	bool ConvertContext(PackageSystem::Helpers::TScanContext& context); // assettree.cpp:966
 	struct TFileDirPair {
 		// vfptr /* +0x000 */, 1-slot vtable
-		virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10bd4e20
+		virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10bd4e20 // FUNCTION: SHH360 0x82ea3578
 		static const char* XML_GetName() { return "TPairFileDir"; }
 		void XML_Serialize(TXMLPropertyFormatter& formatter); // assettree.cpp:619
 		void SerializeBinary(TArchive& archive, PackageSystem::TAssetTree* pParentTree, unsigned short iFileIdx); // assettree.cpp:468

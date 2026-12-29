@@ -18,7 +18,7 @@
 
 
 
-unsigned int TFaceNode_FloodFill_ObjectCenterToFaceCenter_GoalDistance::GetNeighbor(TAI* pAI, TAIAStarNodeBase* pNode, int iNeighbor) // FUNCTION: SHH 0x105e2b90
+unsigned int TFaceNode_FloodFill_ObjectCenterToFaceCenter_GoalDistance::GetNeighbor(TAI* pAI, TAIAStarNodeBase* pNode, int iNeighbor) // FUNCTION: SHH 0x105e2b90 // FUNCTION: SHH360 0x825bc2f0
 {
 	TAINavMeshFaceFloodFiller* pFloodFiller = (TAINavMeshFaceFloodFiller*)m_pAStarBase;
 	TAIAStarNavMeshFace* pAStarFace = pFloodFiller->GetAStar();
@@ -75,7 +75,7 @@ unsigned int TFaceNode_FloodFill_ObjectCenterToFaceCenter_GoalDistance::GetNeigh
 
 
 
-unsigned int TFaceNode_FloodFill_FaceAABBToObjectAABB_Overlap::GetNeighbor(TAI* pAI, TAIAStarNodeBase* pNode, int iNeighbor) // FUNCTION: SHH 0x105e2d90
+unsigned int TFaceNode_FloodFill_FaceAABBToObjectAABB_Overlap::GetNeighbor(TAI* pAI, TAIAStarNodeBase* pNode, int iNeighbor) // FUNCTION: SHH 0x105e2d90 // FUNCTION: SHH360 0x825bc7b8
 {
 	TAINavMeshFaceFloodFiller* pFloodFiller = (TAINavMeshFaceFloodFiller*)m_pAStarBase;
 	TAIAStarNavMeshFace* pAStarFace = pFloodFiller->GetAStar();
@@ -110,7 +110,7 @@ unsigned int TFaceNode_FloodFill_FaceAABBToObjectAABB_Overlap::GetNeighbor(TAI* 
 	return TestFace(pAStarFace, pNavMesh, NeighborFaceNode);
 }
 
-unsigned int TFaceNode_FloodFill_FaceAABBToObjectAABB_Overlap::TestFace(TAIAStarNavMeshFace* pAStar, TNavMesh* pNavMesh, TNMFaceLocater& face) // FUNCTION: SHH 0x105e2ea0
+unsigned int TFaceNode_FloodFill_FaceAABBToObjectAABB_Overlap::TestFace(TAIAStarNavMeshFace* pAStar, TNavMesh* pNavMesh, TNMFaceLocater& face) // FUNCTION: SHH 0x105e2ea0 // STUB: SHH360 0x825bc478
 {
 	TBoundBox facebound;
 
@@ -136,7 +136,7 @@ unsigned int TFaceNode_FloodFill_FaceAABBToObjectAABB_Overlap::TestFace(TAIAStar
 
 
 
-unsigned int TFaceNode_FloodFill_FaceBlockedByObject::GetNeighbor(TAI* pAI, TAIAStarNodeBase* pNode, int iNeighbor) // FUNCTION: SHH 0x105e2fa0
+unsigned int TFaceNode_FloodFill_FaceBlockedByObject::GetNeighbor(TAI* pAI, TAIAStarNodeBase* pNode, int iNeighbor) // FUNCTION: SHH 0x105e2fa0 // FUNCTION: SHH360 0x825bc5d0
 {
 	TAINavMeshFaceFloodFiller* pFloodFiller = (TAINavMeshFaceFloodFiller*)m_pAStarBase;
 	TAIAStarNavMeshFace* pAStarFace = pFloodFiller->GetAStar();
@@ -181,7 +181,7 @@ unsigned int TFaceNode_FloodFill_FaceBlockedByObject::GetNeighbor(TAI* pAI, TAIA
 
 
 
-unsigned int TFaceNode_FloodFill_AcceptEveryNeighbor::GetNeighbor(TAI* pAI, TAIAStarNodeBase* pNode, int iNeighbor) // FUNCTION: SHH 0x105e30b0
+unsigned int TFaceNode_FloodFill_AcceptEveryNeighbor::GetNeighbor(TAI* pAI, TAIAStarNodeBase* pNode, int iNeighbor) // FUNCTION: SHH 0x105e30b0 // FUNCTION: SHH360 0x825bc6d0
 {
 	TAINavMeshFaceFloodFiller* pFloodFiller = (TAINavMeshFaceFloodFiller*)m_pAStarBase;
 	TAIAStarNavMeshFace* pAStarFace = pFloodFiller->GetAStar();
@@ -222,7 +222,7 @@ unsigned int TFaceNode_FloodFill_AcceptEveryNeighbor::GetNeighbor(TAI* pAI, TAIA
 
 
 
-unsigned int TFaceNode_FloodFill_FaceInAIRegion::GetNeighbor(TAI* pAI, TAIAStarNodeBase* pNode, int iNeighbor) // FUNCTION: SHH 0x105e31b0
+unsigned int TFaceNode_FloodFill_FaceInAIRegion::GetNeighbor(TAI* pAI, TAIAStarNodeBase* pNode, int iNeighbor) // FUNCTION: SHH 0x105e31b0 // FUNCTION: SHH360 0x825bcbd8
 {
 	if (!m_pRegion)
 	{
@@ -262,7 +262,7 @@ unsigned int TFaceNode_FloodFill_FaceInAIRegion::GetNeighbor(TAI* pAI, TAIAStarN
 	return TestFace(pAStarFace, pNavMesh, regionBound, NeighborFaceNode);
 }
 
-unsigned int TFaceNode_FloodFill_FaceInAIRegion::TestFace(TAIAStarNavMeshFace* pAStar, TNavMesh* pNavMesh, const TBoundBox& regionBound, const TNMFaceLocater& face) // FUNCTION: SHH 0x105e32d0
+unsigned int TFaceNode_FloodFill_FaceInAIRegion::TestFace(TAIAStarNavMeshFace* pAStar, TNavMesh* pNavMesh, const TBoundBox& regionBound, const TNMFaceLocater& face) // FUNCTION: SHH 0x105e32d0 // FUNCTION: SHH360 0x825bc8b8
 {
 	TBoundBox faceBound;
 	pNavMesh->GetFaceBoundBox(face, faceBound);

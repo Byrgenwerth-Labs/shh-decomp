@@ -13,8 +13,8 @@
 
 
 
-// FUNCTION: SHH 0x10a43580 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Siam@@@scripting@@UAEPAUTScriptCharacter@2@XZ
-static scripting::TScriptCharacterDefImpl<char_script_Siam> tmp_cs_Siam_("Siam"); bool char_script_Siam::m_unDeadStripped; SCRIPT_CHARACTER_CLASS_INFO(char_script_Siam) // FUNCTION: SHH 0x10a3e0d0 // FUNCTION: SHH 0x10a3e150
+// FUNCTION: SHH 0x10a43580 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Siam@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82d7abc8
+static scripting::TScriptCharacterDefImpl<char_script_Siam> tmp_cs_Siam_("Siam"); bool char_script_Siam::m_unDeadStripped; SCRIPT_CHARACTER_CLASS_INFO(char_script_Siam) // FUNCTION: SHH 0x10a3e0d0 // FUNCTION: SHH 0x10a3e150 // FUNCTION: SHH360 0x82d7afe0 // FUNCTION: SHH360 0x82d7cf20
 	m_classInfo->m_attackTable.Add("a_Siam");
 	m_classInfo->m_reactionTable.Add("r_Siam");
 	m_classInfo->m_bodyTable = "b_Siam";
@@ -27,7 +27,7 @@ static scripting::TScriptCharacterDefImpl<char_script_Siam> tmp_cs_Siam_("Siam")
 
 
 }
-void char_script_Siam::AddStates() // FUNCTION: SHH 0x10a3e1f0
+void char_script_Siam::AddStates() // FUNCTION: SHH 0x10a3e1f0 // FUNCTION: SHH360 0x82d7b9b0
 {
 
 	SCRIPT_CHARACTER_CONTEXT(char_script_Siam);
@@ -37,7 +37,7 @@ void char_script_Siam::AddStates() // FUNCTION: SHH 0x10a3e1f0
 	TScriptState_nightmare_stalk<char_script_Siam>* new_state_nightmare_stalk = new TScriptState_nightmare_stalk<char_script_Siam>(this); AddState(new_state_nightmare_stalk);
 	TScriptState_nightmare_death<char_script_Siam>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Siam>(this); AddState(new_state_nightmare_death);
 }
-void char_script_Siam::InitCollision() // FUNCTION: SHH 0x10a3e4e0
+void char_script_Siam::InitCollision() // FUNCTION: SHH 0x10a3e4e0 // STUB: SHH360 0x82d79f80
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Siam);
 	m_capsule_Dbind_leftUpLeg = DefineCollisionCapsule("Dbind_leftUpLeg", 0x100000);
@@ -57,7 +57,7 @@ void char_script_Siam::InitCollision() // FUNCTION: SHH 0x10a3e4e0
 	m_capsule_Dbind_rightArmRoll1 = DefineCollisionCapsule("Dbind_rightArmRoll1", 0x2000000);
 	m_capsule_Dbind_rightForearm = DefineCollisionCapsule("Dbind_rightForearm", 0x1000000);
 }
-void char_script_Siam::PreCache() // FUNCTION: SHH 0x10a3e6a0
+void char_script_Siam::PreCache() // FUNCTION: SHH 0x10a3e6a0 // FUNCTION: SHH360 0x82d7a170
 {
 	parent::PreCache();
 	SCRIPT_CHARACTER_CONTEXT(char_script_Siam);
@@ -67,7 +67,7 @@ void char_script_Siam::PreCache() // FUNCTION: SHH 0x10a3e6a0
 	c.FX_PreCache(TIDStringLiteral("IDS_FX_BLOOD_SIAM_ARM_KNOCK"));
 	c.SoundPreCache("siam");
 }
-void char_script_Siam::InitScript() // FUNCTION: SHH 0x10a3e7e0
+void char_script_Siam::InitScript() // FUNCTION: SHH 0x10a3e7e0 // STUB: SHH360 0x82d7cfd8
 {
 	parent::InitScript();
 	SCRIPT_CHARACTER_CONTEXT(char_script_Siam);
@@ -102,19 +102,19 @@ void char_script_Siam::InitScript() // FUNCTION: SHH 0x10a3e7e0
 	TScrWatch::Internal_AddWatch(c.iCurrentWatch, this, rDestAngleDelta, "rDestAngleDelta", m_watchList); c.iWatchSeparator = c.iCurrentWatch; c.bLastWatchWasSeparator = false;
 	TScrWatch::Internal_AddWatch(c.iCurrentWatch, this, tSiamChargingTime, "tSiamChargingTime", m_watchList); c.iWatchSeparator = c.iCurrentWatch; c.bLastWatchWasSeparator = false;
 }
-void char_script_Siam::InitInLevel() // FUNCTION: SHH 0x10a3eed0
+void char_script_Siam::InitInLevel() // FUNCTION: SHH 0x10a3eed0 // FUNCTION: SHH360 0x82d7a240
 { parent::InitInLevel(); SCRIPT_CHARACTER_CONTEXT(char_script_Siam); }
 
-void char_script_Siam::StartFX() // FUNCTION: SHH 0x10a3eef0
+void char_script_Siam::StartFX() // FUNCTION: SHH 0x10a3eef0 // FUNCTION: SHH360 0x82d7a248
 { parent::StartFX(); SCRIPT_CHARACTER_CONTEXT(char_script_Siam); }
 
-void char_script_Siam::StopFX() // FUNCTION: SHH 0x10a3ef10
+void char_script_Siam::StopFX() // FUNCTION: SHH 0x10a3ef10 // FUNCTION: SHH360 0x82d7a250
 { parent::StopFX(); SCRIPT_CHARACTER_CONTEXT(char_script_Siam); }
 
-void char_script_Siam::TickScript(float elapsed) // FUNCTION: SHH 0x10a3ef30
+void char_script_Siam::TickScript(float elapsed) // FUNCTION: SHH 0x10a3ef30 // FUNCTION: SHH360 0x82d7a258
 { parent::TickScript(elapsed); SCRIPT_CHARACTER_CONTEXT(char_script_Siam); }
 
-bool char_script_Siam::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x10a3ef60
+bool char_script_Siam::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x10a3ef60 // STUB: SHH360 0x82d7a260
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Siam);
 	bool pass = true;
@@ -131,7 +131,7 @@ bool char_script_Siam::IsMoveConditionMet(unsigned int moveCondition, float dama
 		pass &= (c.tImmuneToShotgunTime > 0);
 	return pass;
 }
-void char_script_Siam::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10a3f120
+void char_script_Siam::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10a3f120 // STUB: SHH360 0x82d7a3f0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Siam);
 	parent::ExecuteCommonMoves(elapsed);
@@ -147,13 +147,13 @@ void char_script_Siam::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10a3
 		c.AI_Blend(c.gbCommand_WasOn(4, 0, 0, 2) && STICK_IS_ACTIVE(c, true) && c.Control_DetermineStickInput(true, 180.0f, 90.0f), sq_idx_SAM_Backhand_Right, 0, iAttkBlendTicks, false, 24);
 	}
 }
-bool char_script_Siam::CheckActionPreconditions(EAIActionType action, TAIBrain& Brain) // FUNCTION: SHH 0x10a3f440
+bool char_script_Siam::CheckActionPreconditions(EAIActionType action, TAIBrain& Brain) // FUNCTION: SHH 0x10a3f440 // FUNCTION: SHH360 0x82d7a620
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Siam);
 	switch (action) { default: return parent::CheckActionPreconditions(action, Brain); }
 
 }
-void char_script_Siam::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10a3f470
+void char_script_Siam::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10a3f470 // STUB: SHH360 0x82d7a628
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Siam);
 	switch (action)
@@ -177,7 +177,7 @@ void char_script_Siam::HandleAction(EAIActionType action, EAIScriptEvent event, 
 		break;
 	}
 }
-bool char_script_Siam::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10a3f570
+bool char_script_Siam::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10a3f570 // STUB: SHH360 0x82d7a708
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Siam);
 	if (ScriptName == TIDStringLiteral("IsSiam"))
@@ -226,13 +226,13 @@ bool char_script_Siam::Script_ExecuteScript(const TIDString& ScriptName, void* _
 	}
 	return parent::Script_ExecuteScript(ScriptName, __pOptionalData);
 }
-void char_script_Siam::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10a3fa90
+void char_script_Siam::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10a3fa90 // FUNCTION: SHH360 0x82d7a9a8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Siam);
 	if (!bHandled)
 		parent::DetermineWoundDamageType(bHandled, attackerCharacterClass, weaponName, hitLocation, damageType, boneIndex, impactPos, impactNormal, powerLevel);
 }
-void char_script_Siam::HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10a3fae0
+void char_script_Siam::HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10a3fae0 // FUNCTION: SHH360 0x82d7a9e8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Siam);
 	if (!bHandled)
@@ -242,7 +242,7 @@ void char_script_Siam::HandleWoundDamageType(bool& bHandled, EAICharClass& attac
 
 
 
-void char_script_Siam::TickStateManager(float elapsed) // FUNCTION: SHH 0x10a3fb30
+void char_script_Siam::TickStateManager(float elapsed) // FUNCTION: SHH 0x10a3fb30 // STUB: SHH360 0x82d7aa28
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Siam);
 
@@ -259,7 +259,7 @@ void char_script_Siam::TickStateManager(float elapsed) // FUNCTION: SHH 0x10a3fb
 
 
 
-void char_script_Siam::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10a3fbb0
+void char_script_Siam::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10a3fbb0 // STUB: SHH360 0x82d7bbd0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Siam);
 	parent::UpdateVariables(elapsed);
@@ -312,7 +312,7 @@ void char_script_Siam::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10a3fbb
 
 
 
-void char_script_Siam::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x10a400e0
+void char_script_Siam::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x10a400e0 // FUNCTION: SHH360 0x82d7aab8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Siam); parent::ExecuteFirstScriptTick(elapsed);
 
@@ -323,7 +323,7 @@ void char_script_Siam::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x
 
 
 
-void char_script_Siam::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x10a40110
+void char_script_Siam::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x10a40110 // STUB: SHH360 0x82d7bf48
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Siam);
 	parent::ExecuteConditionalScripts(elapsed);
@@ -357,7 +357,7 @@ void char_script_Siam::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH
 
 
 
-void char_script_Siam::UpdateSiamFacing() // FUNCTION: SHH 0x10a40260
+void char_script_Siam::UpdateSiamFacing() // FUNCTION: SHH 0x10a40260 // STUB: SHH360 0x82d7c088
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Siam);
 	static TVector vOriginalFacing;
@@ -483,7 +483,7 @@ void char_script_Siam::UpdateSiamFacing() // FUNCTION: SHH 0x10a40260
 
 
 
-void char_script_Siam::PlayerSiamFacingUpdate() // FUNCTION: SHH 0x10a40cb0
+void char_script_Siam::PlayerSiamFacingUpdate() // FUNCTION: SHH 0x10a40cb0 // STUB: SHH360 0x82d7c838
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Siam);
 	const bool bCameraLocked = c.IsCameraLocked() || c.IsLDCamera();
@@ -557,54 +557,54 @@ void char_script_Siam::PlayerSiamFacingUpdate() // FUNCTION: SHH 0x10a40cb0
 
 
 // Header-owned and compiler-generated in this object:
-// FUNCTION: SHH 0x10a42350 ?Init@?$TScriptState_siam_idle@Uchar_script_Siam@@@@UAEXXZ
-// FUNCTION: SHH 0x10a42370 ?Enter@?$TScriptState_siam_idle@Uchar_script_Siam@@@@UAEXXZ
-// FUNCTION: SHH 0x10a423a0 ?Exit@?$TScriptState_siam_idle@Uchar_script_Siam@@@@UAEXXZ
-// FUNCTION: SHH 0x10a423c0 ?SetAnim@?$TScriptState_siam_idle@Uchar_script_Siam@@@@UAEXXZ
-// FUNCTION: SHH 0x10a42400 ?ScoreControl@?$TScriptState_siam_idle@Uchar_script_Siam@@@@UAE_NXZ
-// FUNCTION: SHH 0x10a42420 ?ExecuteNavigation@?$TScriptState_siam_idle@Uchar_script_Siam@@@@UAEXM@Z
-// FUNCTION: SHH 0x10a424a0 ?ExecuteMoves@?$TScriptState_siam_idle@Uchar_script_Siam@@@@UAEXM@Z
-// FUNCTION: SHH 0x10a424c0 ?DuringCommitted@?$TScriptState_siam_idle@Uchar_script_Siam@@@@UAEXM@Z
-// FUNCTION: SHH 0x10a424e0 ?GetTypeInfo@?$TScriptStateImpl@Uchar_script_Siam@@@scripting@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10a42510 ?IsTypeOf@?$TScriptStateImpl@Uchar_script_Siam@@@scripting@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10a42590 ?GetParentTypeInfo@?$TScriptStateImpl@Uchar_script_Siam@@@scripting@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10a425c0 ?GetTypeName@?$TScriptStateImpl@Uchar_script_Siam@@@scripting@@UAEPBDXZ
-// FUNCTION: SHH 0x10a425e0 ?Init@?$TScriptState_siam_nav@Uchar_script_Siam@@@@UAEXXZ
-// FUNCTION: SHH 0x10a42600 ?Enter@?$TScriptState_siam_nav@Uchar_script_Siam@@@@UAEXXZ
-// FUNCTION: SHH 0x10a42640 ?Exit@?$TScriptState_siam_nav@Uchar_script_Siam@@@@UAEXXZ
-// FUNCTION: SHH 0x10a42680 ?SetAnim@?$TScriptState_siam_nav@Uchar_script_Siam@@@@UAEXXZ
-// FUNCTION: SHH 0x10a426e0 ?ScoreControl@?$TScriptState_siam_nav@Uchar_script_Siam@@@@UAE_NXZ
-// FUNCTION: SHH 0x10a42a20 ?ExecuteNavigation@?$TScriptState_siam_nav@Uchar_script_Siam@@@@UAEXM@Z
-// FUNCTION: SHH 0x10a42cd0 ?ExecuteMoves@?$TScriptState_siam_nav@Uchar_script_Siam@@@@UAEXM@Z
-// FUNCTION: SHH 0x10a42cf0 ?DuringCommitted@?$TScriptState_siam_nav@Uchar_script_Siam@@@@UAEXM@Z
-// FUNCTION: SHH 0x10a42d10 ?Init@?$TScriptState_interaction@Uchar_script_Siam@@@@UAEXXZ
-// FUNCTION: SHH 0x10a42d30 ?Enter@?$TScriptState_interaction@Uchar_script_Siam@@@@UAEXXZ
-// FUNCTION: SHH 0x10a42da0 ?Exit@?$TScriptState_interaction@Uchar_script_Siam@@@@UAEXXZ
-// FUNCTION: SHH 0x10a42e00 ?SetAnim@?$TScriptState_interaction@Uchar_script_Siam@@@@UAEXXZ
-// FUNCTION: SHH 0x10a42e20 ?ScoreControl@?$TScriptState_interaction@Uchar_script_Siam@@@@UAE_NXZ
-// FUNCTION: SHH 0x10a42e40 ?ExecuteNavigation@?$TScriptState_interaction@Uchar_script_Siam@@@@UAEXM@Z
-// FUNCTION: SHH 0x10a42ec0 ?ExecuteMoves@?$TScriptState_interaction@Uchar_script_Siam@@@@UAEXM@Z
-// FUNCTION: SHH 0x10a42ee0 ?DuringCommitted@?$TScriptState_interaction@Uchar_script_Siam@@@@UAEXM@Z
-// FUNCTION: SHH 0x10a42f60 ?Init@?$TScriptState_nightmare_stalk@Uchar_script_Siam@@@@UAEXXZ
-// FUNCTION: SHH 0x10a42f80 ?Enter@?$TScriptState_nightmare_stalk@Uchar_script_Siam@@@@UAEXXZ
-// FUNCTION: SHH 0x10a42fc0 ?Exit@?$TScriptState_nightmare_stalk@Uchar_script_Siam@@@@UAEXXZ
-// FUNCTION: SHH 0x10a42ff0 ?SetAnim@?$TScriptState_nightmare_stalk@Uchar_script_Siam@@@@UAEXXZ
-// FUNCTION: SHH 0x10a43030 ?ScoreControl@?$TScriptState_nightmare_stalk@Uchar_script_Siam@@@@UAE_NXZ
-// FUNCTION: SHH 0x10a431b0 ?ExecuteNavigation@?$TScriptState_nightmare_stalk@Uchar_script_Siam@@@@UAEXM@Z
-// FUNCTION: SHH 0x10a431f0 ?ExecuteMoves@?$TScriptState_nightmare_stalk@Uchar_script_Siam@@@@UAEXM@Z
-// FUNCTION: SHH 0x10a43210 ?DuringCommitted@?$TScriptState_nightmare_stalk@Uchar_script_Siam@@@@UAEXM@Z
-// FUNCTION: SHH 0x10a43250 ?Init@?$TScriptState_nightmare_death@Uchar_script_Siam@@@@UAEXXZ
-// FUNCTION: SHH 0x10a43270 ?Enter@?$TScriptState_nightmare_death@Uchar_script_Siam@@@@UAEXXZ
-// FUNCTION: SHH 0x10a432a0 ?Exit@?$TScriptState_nightmare_death@Uchar_script_Siam@@@@UAEXXZ
-// FUNCTION: SHH 0x10a432d0 ?SetAnim@?$TScriptState_nightmare_death@Uchar_script_Siam@@@@UAEXXZ
-// FUNCTION: SHH 0x10a43300 ?ScoreControl@?$TScriptState_nightmare_death@Uchar_script_Siam@@@@UAE_NXZ
-// FUNCTION: SHH 0x10a43380 ?ExecuteNavigation@?$TScriptState_nightmare_death@Uchar_script_Siam@@@@UAEXM@Z
-// FUNCTION: SHH 0x10a433a0 ?ExecuteMoves@?$TScriptState_nightmare_death@Uchar_script_Siam@@@@UAEXM@Z
-// FUNCTION: SHH 0x10a433d0 ?DuringCommitted@?$TScriptState_nightmare_death@Uchar_script_Siam@@@@UAEXM@Z
-// FUNCTION: SHH 0x10a43400 ??_E?$TScriptState_siam_idle@Uchar_script_Siam@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10a43440 ??_G?$TScriptState_siam_nav@Uchar_script_Siam@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10a43480 ??_G?$TScriptState_interaction@Uchar_script_Siam@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10a434c0 ??_E?$TScriptState_nightmare_stalk@Uchar_script_Siam@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10a43500 ??_E?$TScriptState_nightmare_death@Uchar_script_Siam@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10a43540 ??_G?$TScriptStateImpl@Uchar_script_Siam@@@scripting@@UAEPAXI@Z
-// FUNCTION: SHH 0x10a43b30 ??_Echar_script_Siam@@UAEPAXI@Z
+// FUNCTION: SHH 0x10a42350 ?Init@?$TScriptState_siam_idle@Uchar_script_Siam@@@@UAEXXZ // FUNCTION: SHH360 0x82d7b080
+// FUNCTION: SHH 0x10a42370 ?Enter@?$TScriptState_siam_idle@Uchar_script_Siam@@@@UAEXXZ // STUB: SHH360 0x82d7b088
+// FUNCTION: SHH 0x10a423a0 ?Exit@?$TScriptState_siam_idle@Uchar_script_Siam@@@@UAEXXZ // FUNCTION: SHH360 0x82d7b098
+// FUNCTION: SHH 0x10a423c0 ?SetAnim@?$TScriptState_siam_idle@Uchar_script_Siam@@@@UAEXXZ // STUB: SHH360 0x82d7b0a0
+// FUNCTION: SHH 0x10a42400 ?ScoreControl@?$TScriptState_siam_idle@Uchar_script_Siam@@@@UAE_NXZ // FUNCTION: SHH360 0x82d7b0b8
+// FUNCTION: SHH 0x10a42420 ?ExecuteNavigation@?$TScriptState_siam_idle@Uchar_script_Siam@@@@UAEXM@Z // STUB: SHH360 0x82d7c6f8
+// FUNCTION: SHH 0x10a424a0 ?ExecuteMoves@?$TScriptState_siam_idle@Uchar_script_Siam@@@@UAEXM@Z // FUNCTION: SHH360 0x82d7b0c0
+// FUNCTION: SHH 0x10a424c0 ?DuringCommitted@?$TScriptState_siam_idle@Uchar_script_Siam@@@@UAEXM@Z // FUNCTION: SHH360 0x82d7b0c8
+// FUNCTION: SHH 0x10a424e0 ?GetTypeInfo@?$TScriptStateImpl@Uchar_script_Siam@@@scripting@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82d7c770
+// FUNCTION: SHH 0x10a42510 ?IsTypeOf@?$TScriptStateImpl@Uchar_script_Siam@@@scripting@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82d7c7a8
+// FUNCTION: SHH 0x10a42590 ?GetParentTypeInfo@?$TScriptStateImpl@Uchar_script_Siam@@@scripting@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82d7b0e0
+// FUNCTION: SHH 0x10a425c0 ?GetTypeName@?$TScriptStateImpl@Uchar_script_Siam@@@scripting@@UAEPBDXZ // FUNCTION: SHH360 0x82d7ac90
+// FUNCTION: SHH 0x10a425e0 ?Init@?$TScriptState_siam_nav@Uchar_script_Siam@@@@UAEXXZ // FUNCTION: SHH360 0x82d7b148
+// FUNCTION: SHH 0x10a42600 ?Enter@?$TScriptState_siam_nav@Uchar_script_Siam@@@@UAEXXZ // STUB: SHH360 0x82d7b150
+// FUNCTION: SHH 0x10a42640 ?Exit@?$TScriptState_siam_nav@Uchar_script_Siam@@@@UAEXXZ // STUB: SHH360 0x82d7b180
+// FUNCTION: SHH 0x10a42680 ?SetAnim@?$TScriptState_siam_nav@Uchar_script_Siam@@@@UAEXXZ // STUB: SHH360 0x82d7b1b0
+// FUNCTION: SHH 0x10a426e0 ?ScoreControl@?$TScriptState_siam_nav@Uchar_script_Siam@@@@UAE_NXZ // STUB: SHH360 0x82d7b1c8
+// FUNCTION: SHH 0x10a42a20 ?ExecuteNavigation@?$TScriptState_siam_nav@Uchar_script_Siam@@@@UAEXM@Z // STUB: SHH360 0x82d7ccb8
+// FUNCTION: SHH 0x10a42cd0 ?ExecuteMoves@?$TScriptState_siam_nav@Uchar_script_Siam@@@@UAEXM@Z // FUNCTION: SHH360 0x82d7b320
+// FUNCTION: SHH 0x10a42cf0 ?DuringCommitted@?$TScriptState_siam_nav@Uchar_script_Siam@@@@UAEXM@Z // FUNCTION: SHH360 0x82d7b328
+// FUNCTION: SHH 0x10a42d10 ?Init@?$TScriptState_interaction@Uchar_script_Siam@@@@UAEXXZ // FUNCTION: SHH360 0x82d7b370
+// FUNCTION: SHH 0x10a42d30 ?Enter@?$TScriptState_interaction@Uchar_script_Siam@@@@UAEXXZ // FUNCTION: SHH360 0x82d7b378
+// FUNCTION: SHH 0x10a42da0 ?Exit@?$TScriptState_interaction@Uchar_script_Siam@@@@UAEXXZ // FUNCTION: SHH360 0x82d7b3e8
+// FUNCTION: SHH 0x10a42e00 ?SetAnim@?$TScriptState_interaction@Uchar_script_Siam@@@@UAEXXZ // FUNCTION: SHH360 0x82d7b448
+// FUNCTION: SHH 0x10a42e20 ?ScoreControl@?$TScriptState_interaction@Uchar_script_Siam@@@@UAE_NXZ // FUNCTION: SHH360 0x82d7b450
+// FUNCTION: SHH 0x10a42e40 ?ExecuteNavigation@?$TScriptState_interaction@Uchar_script_Siam@@@@UAEXM@Z // FUNCTION: SHH360 0x82d7b458
+// FUNCTION: SHH 0x10a42ec0 ?ExecuteMoves@?$TScriptState_interaction@Uchar_script_Siam@@@@UAEXM@Z // FUNCTION: SHH360 0x82d7b4d8
+// FUNCTION: SHH 0x10a42ee0 ?DuringCommitted@?$TScriptState_interaction@Uchar_script_Siam@@@@UAEXM@Z // FUNCTION: SHH360 0x82d7b4e0
+// FUNCTION: SHH 0x10a42f60 ?Init@?$TScriptState_nightmare_stalk@Uchar_script_Siam@@@@UAEXXZ // FUNCTION: SHH360 0x82d7b5a0
+// FUNCTION: SHH 0x10a42f80 ?Enter@?$TScriptState_nightmare_stalk@Uchar_script_Siam@@@@UAEXXZ // STUB: SHH360 0x82d7b5a8
+// FUNCTION: SHH 0x10a42fc0 ?Exit@?$TScriptState_nightmare_stalk@Uchar_script_Siam@@@@UAEXXZ // FUNCTION: SHH360 0x82d7b5b8
+// FUNCTION: SHH 0x10a42ff0 ?SetAnim@?$TScriptState_nightmare_stalk@Uchar_script_Siam@@@@UAEXXZ // STUB: SHH360 0x82d7b5c0
+// FUNCTION: SHH 0x10a43030 ?ScoreControl@?$TScriptState_nightmare_stalk@Uchar_script_Siam@@@@UAE_NXZ // STUB: SHH360 0x82d7b5d8
+// FUNCTION: SHH 0x10a431b0 ?ExecuteNavigation@?$TScriptState_nightmare_stalk@Uchar_script_Siam@@@@UAEXM@Z // FUNCTION: SHH360 0x82d7b6e0
+// FUNCTION: SHH 0x10a431f0 ?ExecuteMoves@?$TScriptState_nightmare_stalk@Uchar_script_Siam@@@@UAEXM@Z // FUNCTION: SHH360 0x82d7b6f8
+// FUNCTION: SHH 0x10a43210 ?DuringCommitted@?$TScriptState_nightmare_stalk@Uchar_script_Siam@@@@UAEXM@Z // FUNCTION: SHH360 0x82d7b700
+// FUNCTION: SHH 0x10a43250 ?Init@?$TScriptState_nightmare_death@Uchar_script_Siam@@@@UAEXXZ // FUNCTION: SHH360 0x82d7b758
+// FUNCTION: SHH 0x10a43270 ?Enter@?$TScriptState_nightmare_death@Uchar_script_Siam@@@@UAEXXZ // FUNCTION: SHH360 0x82d7b760
+// FUNCTION: SHH 0x10a432a0 ?Exit@?$TScriptState_nightmare_death@Uchar_script_Siam@@@@UAEXXZ // FUNCTION: SHH360 0x82d7b768
+// FUNCTION: SHH 0x10a432d0 ?SetAnim@?$TScriptState_nightmare_death@Uchar_script_Siam@@@@UAEXXZ // FUNCTION: SHH360 0x82d7b770
+// FUNCTION: SHH 0x10a43300 ?ScoreControl@?$TScriptState_nightmare_death@Uchar_script_Siam@@@@UAE_NXZ // STUB: SHH360 0x82d7b778
+// FUNCTION: SHH 0x10a43380 ?ExecuteNavigation@?$TScriptState_nightmare_death@Uchar_script_Siam@@@@UAEXM@Z // FUNCTION: SHH360 0x82d7b7e8
+// FUNCTION: SHH 0x10a433a0 ?ExecuteMoves@?$TScriptState_nightmare_death@Uchar_script_Siam@@@@UAEXM@Z // FUNCTION: SHH360 0x82d7b7f0
+// FUNCTION: SHH 0x10a433d0 ?DuringCommitted@?$TScriptState_nightmare_death@Uchar_script_Siam@@@@UAEXM@Z // FUNCTION: SHH360 0x82d7b7f8
+// FUNCTION: SHH 0x10a43400 ??_E?$TScriptState_siam_idle@Uchar_script_Siam@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82d7b810
+// FUNCTION: SHH 0x10a43440 ??_G?$TScriptState_siam_nav@Uchar_script_Siam@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82d7b858
+// FUNCTION: SHH 0x10a43480 ??_G?$TScriptState_interaction@Uchar_script_Siam@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82d7b8a0
+// FUNCTION: SHH 0x10a434c0 ??_E?$TScriptState_nightmare_stalk@Uchar_script_Siam@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82d7b8e8
+// FUNCTION: SHH 0x10a43500 ??_E?$TScriptState_nightmare_death@Uchar_script_Siam@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82d7b930
+// FUNCTION: SHH 0x10a43540 ??_G?$TScriptStateImpl@Uchar_script_Siam@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82d7aca0
+// FUNCTION: SHH 0x10a43b30 ??_Echar_script_Siam@@UAEPAXI@Z // STUB: SHH360 0x82d7af80

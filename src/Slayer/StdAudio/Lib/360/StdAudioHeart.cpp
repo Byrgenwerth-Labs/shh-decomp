@@ -37,7 +37,7 @@ StdAudio::StdAudioSafeBool StdAudio::StdAudioHeart::m_bForceThreadContinuation; 
 
 
 
-void StdAudio::SetThreadName(unsigned long dwThreadID, const char* szThreadName) // FUNCTION: SHH 0x10c406b0
+void StdAudio::SetThreadName(unsigned long dwThreadID, const char* szThreadName) // FUNCTION: SHH 0x10c406b0 // STUB: SHH360 0x82bc3e20
 {
 
 
@@ -55,7 +55,7 @@ void StdAudio::SetThreadName(unsigned long dwThreadID, const char* szThreadName)
 	}
 }
 
-StdAudio::StdAudioHeart::StdAudioHeart() // FUNCTION: SHH 0x10c40740
+StdAudio::StdAudioHeart::StdAudioHeart() // FUNCTION: SHH 0x10c40740 // STUB: SHH360 0x82bc3ee0
 {
 	m_bIsDying.Set(false);
 	m_bIsDead.Set(false);
@@ -67,13 +67,13 @@ StdAudio::StdAudioHeart::StdAudioHeart() // FUNCTION: SHH 0x10c40740
 	m_pDefaultOutput = 0;
 }
 
-StdAudio::StdAudioHeart::~StdAudioHeart() // FUNCTION: SHH 0x10c40830
+StdAudio::StdAudioHeart::~StdAudioHeart() // FUNCTION: SHH 0x10c40830 // STUB: SHH360 0x82bc45f8
 {
 	Stop();
 	m_bIsDying.Set(true);
 }
 
-unsigned long StdAudio::StdAudioHeartbeat(void* pData) // FUNCTION: SHH 0x10c408c0
+unsigned long StdAudio::StdAudioHeartbeat(void* pData) // FUNCTION: SHH 0x10c408c0 // STUB: SHH360 0x82bc3f78
 {
 	StdAudioHeart* pHeart = reinterpret_cast<StdAudioHeart*>(pData);
 	unsigned int nPumpsSoFar = 0;
@@ -191,7 +191,7 @@ unsigned long StdAudio::StdAudioHeartbeat(void* pData) // FUNCTION: SHH 0x10c408
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioHeart::Start() // FUNCTION: SHH 0x10c40c20
+StdAudio::SA_ERROR StdAudio::StdAudioHeart::Start() // FUNCTION: SHH 0x10c40c20 // STUB: SHH360 0x82bc42c8
 {
 	m_pDefaultOutput = LockTurn<StdAudioSpeaker>(SA_DEFAULT_OUTPUT_ID);
 	if (IsError(m_pDefaultOutput))
@@ -266,7 +266,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioHeart::Start() // FUNCTION: SHH 0x10c40c20
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioHeart::Stop() // FUNCTION: SHH 0x10c40e50
+StdAudio::SA_ERROR StdAudio::StdAudioHeart::Stop() // FUNCTION: SHH 0x10c40e50 // STUB: SHH360 0x82bc4468
 {
 	Lock();
 	m_bIsDying.Set(true);
@@ -305,13 +305,13 @@ StdAudio::SA_ERROR StdAudio::StdAudioHeart::Stop() // FUNCTION: SHH 0x10c40e50
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioHeart::FreezeHeartbeat() // FUNCTION: SHH 0x10c40fd0
+StdAudio::SA_ERROR StdAudio::StdAudioHeart::FreezeHeartbeat() // FUNCTION: SHH 0x10c40fd0 // STUB: SHH360 0x82bc4588
 {
 	m_bForceThreadContinuation.Set(true);
 	return SA_ERROR_OK;
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioHeart::ThawHeartbeat() // FUNCTION: SHH 0x10c40ff0
+StdAudio::SA_ERROR StdAudio::StdAudioHeart::ThawHeartbeat() // FUNCTION: SHH 0x10c40ff0 // STUB: SHH360 0x82bc45c0
 {
 	m_bForceThreadContinuation.Set(false);
 	return SA_ERROR_OK;
@@ -319,4 +319,4 @@ StdAudio::SA_ERROR StdAudio::StdAudioHeart::ThawHeartbeat() // FUNCTION: SHH 0x1
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10c41270 ??_GStdAudioHeart@StdAudio@@UAEPAXI@Z
+// FUNCTION: SHH 0x10c41270 ??_GStdAudioHeart@StdAudio@@UAEPAXI@Z // STUB: SHH360 0x82bc4668

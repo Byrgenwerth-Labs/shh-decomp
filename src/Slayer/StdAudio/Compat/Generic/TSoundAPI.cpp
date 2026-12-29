@@ -30,7 +30,7 @@ using namespace StdAudio;
 
 
 
-TSoundAPI::TSoundAPI() // FUNCTION: SHH 0x10c7f3c0 // __DATE__ and __TIME__ compare by shape: config/stamp-masks.tsv.
+TSoundAPI::TSoundAPI() // FUNCTION: SHH 0x10c7f3c0 // __DATE__ and __TIME__ compare by shape: config/stamp-masks.tsv. // STUB: SHH360 0x82bf3630
 {
 	m_pGlobalConfiguration = NULL;
 	m_fSavedMusicTrimmer = -1.0f;
@@ -69,7 +69,7 @@ TSoundAPI::TSoundAPI() // FUNCTION: SHH 0x10c7f3c0 // __DATE__ and __TIME__ comp
 
 
 
-TSoundAPI::~TSoundAPI() // FUNCTION: SHH 0x10c7f670
+TSoundAPI::~TSoundAPI() // FUNCTION: SHH 0x10c7f670 // STUB: SHH360 0x82bf32e0
 {
 
 
@@ -175,7 +175,7 @@ static const double s_UnknownTime = -1.0;
 
 
 
-bool TSoundAPI::ResetEngine() // FUNCTION: SHH 0x10c7f8b0
+bool TSoundAPI::ResetEngine() // FUNCTION: SHH 0x10c7f8b0 // STUB: SHH360 0x82beef78
 {
 	s_nLastReverbPreset = -1;
 	if (m_pContext)
@@ -191,19 +191,19 @@ bool TSoundAPI::ResetEngine() // FUNCTION: SHH 0x10c7f8b0
 
 
 
-TSoundAPI* TSoundAPI::GetSingleton() // FUNCTION: SHH 0x10c7f990
+TSoundAPI* TSoundAPI::GetSingleton() // FUNCTION: SHH 0x10c7f990 // FUNCTION: SHH360 0x82bf3858
 {
 	static TSoundAPI gTSoundAPI;
 	return &gTSoundAPI;
 }
 
-StdAudio::StdAudioContext* TSoundAPI::GetContext() // FUNCTION: SHH 0x10c7fa00
+StdAudio::StdAudioContext* TSoundAPI::GetContext() // FUNCTION: SHH 0x10c7fa00 // FUNCTION: SHH360 0x82bef008
 {
 	return m_pContext;
 }
 
 
-void TSoundAPI::DescribeEngine(TString& tsDesc) // FUNCTION: SHH 0x10c7fa20 // __DATE__ and __TIME__ compare by shape: config/stamp-masks.tsv.
+void TSoundAPI::DescribeEngine(TString& tsDesc) // FUNCTION: SHH 0x10c7fa20 // __DATE__ and __TIME__ compare by shape: config/stamp-masks.tsv. // STUB: SHH360 0x82bef010
 {
 	tsDesc = TString("[StdAudio] Release mode, built on %s %s", __DATE__, __TIME__);
 
@@ -214,7 +214,7 @@ void TSoundAPI::DescribeEngine(TString& tsDesc) // FUNCTION: SHH 0x10c7fa20 // _
 }
 
 
-bool TSoundAPI::SetPreCaching(bool bIsPreCaching) // FUNCTION: SHH 0x10c7faa0
+bool TSoundAPI::SetPreCaching(bool bIsPreCaching) // FUNCTION: SHH 0x10c7faa0 // FUNCTION: SHH360 0x82bef070
 {
 	SA_ERROR eResult;
 	if (m_pContext)
@@ -223,7 +223,7 @@ bool TSoundAPI::SetPreCaching(bool bIsPreCaching) // FUNCTION: SHH 0x10c7faa0
 	// The original leaves eResult unset when there is no context.
 	return !IsError(eResult);
 }
-bool TSoundAPI::InitializeEngine() // FUNCTION: SHH 0x10c7fae0
+bool TSoundAPI::InitializeEngine() // FUNCTION: SHH 0x10c7fae0 // STUB: SHH360 0x82bf0318
 {
 
 
@@ -257,7 +257,7 @@ bool TSoundAPI::InitializeEngine() // FUNCTION: SHH 0x10c7fae0
 
 
 
-bool TSoundAPI::PlayLoadingMusic() // FUNCTION: SHH 0x10c7fcc0
+bool TSoundAPI::PlayLoadingMusic() // FUNCTION: SHH 0x10c7fcc0 // STUB: SHH360 0x82bf04d0
 {
 	if (s_pLoadingContext)
 		return false;
@@ -339,7 +339,7 @@ bool TSoundAPI::PlayLoadingMusic() // FUNCTION: SHH 0x10c7fcc0
 
 }
 
-bool TSoundAPI::StopLoadingMusic() // FUNCTION: SHH 0x10c80170
+bool TSoundAPI::StopLoadingMusic() // FUNCTION: SHH 0x10c80170 // STUB: SHH360 0x82bef0b8
 {
 	if (s_pLoadingContext)
 	{
@@ -367,7 +367,7 @@ bool TSoundAPI::StopLoadingMusic() // FUNCTION: SHH 0x10c80170
 
 
 
-bool TSoundAPI::LoadGlobalHierarchy(const TString& filename) // FUNCTION: SHH 0x10c80270
+bool TSoundAPI::LoadGlobalHierarchy(const TString& filename) // FUNCTION: SHH 0x10c80270 // STUB: SHH360 0x82bf6898
 {
 	m_pGlobalHierarchy->m_Children.Clear();
 
@@ -392,14 +392,14 @@ bool TSoundAPI::LoadGlobalHierarchy(const TString& filename) // FUNCTION: SHH 0x
 }
 
 
-bool TSoundAPI::PreCacheConfiguration(const TString& filename) // FUNCTION: SHH 0x10c80530
+bool TSoundAPI::PreCacheConfiguration(const TString& filename) // FUNCTION: SHH 0x10c80530 // FUNCTION: SHH360 0x82bef1e8
 {
 	return IStandard->base.pIF->pRes->PreCache(TFileName(filename, LOWERCASE), RESOURCETYPE_AUDIO_CONFIGURATION, 0) != NULL;
 }
 
 
 
-bool TSoundAPI::LoadConfiguration(const TString& filename) // FUNCTION: SHH 0x10c805b0
+bool TSoundAPI::LoadConfiguration(const TString& filename) // FUNCTION: SHH 0x10c805b0 // FUNCTION: SHH360 0x82bf38d0
 {
 	TResource_Base* pResource = IStandard->base.pIF->pRes->PreCache(TIDString(filename), RESOURCETYPE_AUDIO_CONFIGURATION, 0);
 	if (pResource)
@@ -415,7 +415,7 @@ bool TSoundAPI::LoadConfiguration(const TString& filename) // FUNCTION: SHH 0x10
 
 
 
-void TSoundAPI::UnloadConfigurations() // FUNCTION: SHH 0x10c80660
+void TSoundAPI::UnloadConfigurations() // FUNCTION: SHH 0x10c80660 // FUNCTION: SHH360 0x82bf2968
 {
 	int nConfigs = m_ConfigResources.Length();
 	for (int i = 0; i < nConfigs; ++i)
@@ -428,7 +428,7 @@ void TSoundAPI::UnloadConfigurations() // FUNCTION: SHH 0x10c80660
 
 
 
-void TSoundAPI::AddConfiguration(StdAudio::StdAudioConfiguration* pConfig) // FUNCTION: SHH 0x10c806e0 // MATCH-PENDING: R17, six code-free statements (lines 440-441) at X360 _d lines 443-449 (no code there; owner ruling 2026-12-11)
+void TSoundAPI::AddConfiguration(StdAudio::StdAudioConfiguration* pConfig) // FUNCTION: SHH 0x10c806e0 // MATCH-PENDING: R17, six code-free statements (lines 440-441) at X360 _d lines 443-449 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x82bf3960
 {
 	if (Mem_DataIsInGlobalHeap(pConfig))
 	{
@@ -500,7 +500,7 @@ void TSoundAPI::AddConfiguration(StdAudio::StdAudioConfiguration* pConfig) // FU
 
 
 
-void TSoundAPI::RemoveConfiguration(StdAudio::StdAudioConfiguration* pConfig) // FUNCTION: SHH 0x10c80a50
+void TSoundAPI::RemoveConfiguration(StdAudio::StdAudioConfiguration* pConfig) // FUNCTION: SHH 0x10c80a50 // FUNCTION: SHH360 0x82bf3be8
 {
 	int nConfigIndex;
 	if (m_Configurations.FindItem(pConfig, nConfigIndex))
@@ -543,7 +543,7 @@ void TSoundAPI::RemoveConfiguration(StdAudio::StdAudioConfiguration* pConfig) //
 
 
 
-void TSoundAPI::ResetGlobalConfiguration() // FUNCTION: SHH 0x10c80c20
+void TSoundAPI::ResetGlobalConfiguration() // FUNCTION: SHH 0x10c80c20 // STUB: SHH360 0x82bef240
 {
 	if (m_pContext && m_pGlobalConfiguration)
 	{
@@ -556,13 +556,13 @@ void TSoundAPI::ResetGlobalConfiguration() // FUNCTION: SHH 0x10c80c20
 		m_pGlobalConfiguration->CreateGlobalItems();
 	}
 }
-void TSoundAPI::DisplayMemoryUsage() // FUNCTION: SHH 0x10c80cd0
+void TSoundAPI::DisplayMemoryUsage() // FUNCTION: SHH 0x10c80cd0 // FUNCTION: SHH360 0x82bef288
 { StdAudioMemory::DisplayMemoryUsage(); }
 
 
 
 
-bool TSoundAPI::IsValidCueName(const TString& szCueName) // FUNCTION: SHH 0x10c80ce0
+bool TSoundAPI::IsValidCueName(const TString& szCueName) // FUNCTION: SHH 0x10c80ce0 // FUNCTION: SHH360 0x82bf3d90
 {
 	unsigned int crc = stricrc32(szCueName.GetBufPtr());
 	ConfigCueInfo info;
@@ -572,7 +572,7 @@ bool TSoundAPI::IsValidCueName(const TString& szCueName) // FUNCTION: SHH 0x10c8
 
 
 
-StdAudio::StdAudioCue* TSoundAPI::InstanceCue(const TString& szCueName) // FUNCTION: SHH 0x10c80d20
+StdAudio::StdAudioCue* TSoundAPI::InstanceCue(const TString& szCueName) // FUNCTION: SHH 0x10c80d20 // STUB: SHH360 0x82bf3dd0
 {
 	unsigned int crc = stricrc32(szCueName.GetBufPtr());
 	ConfigCueInfo info;
@@ -599,7 +599,7 @@ StdAudio::StdAudioCue* TSoundAPI::InstanceCue(const TString& szCueName) // FUNCT
 
 
 
-unsigned int TSoundAPI::CueCompletionCallback(StdAudio::StdAudioCue* pCompletedCue) // FUNCTION: SHH 0x10c80dc0
+unsigned int TSoundAPI::CueCompletionCallback(StdAudio::StdAudioCue* pCompletedCue) // FUNCTION: SHH 0x10c80dc0 // STUB: SHH360 0x82bef290
 {
 	if (!IsError(pCompletedCue))
 		pCompletedCue->Destroy();
@@ -613,7 +613,7 @@ unsigned int TSoundAPI::CueCompletionCallback(StdAudio::StdAudioCue* pCompletedC
 
 
 
-void TSoundAPI::DeleteCue(unsigned int handle) // FUNCTION: SHH 0x10c80df0
+void TSoundAPI::DeleteCue(unsigned int handle) // FUNCTION: SHH 0x10c80df0 // STUB: SHH360 0x82bf08a8
 {
 
 
@@ -636,7 +636,7 @@ void TSoundAPI::DeleteCue(unsigned int handle) // FUNCTION: SHH 0x10c80df0
 
 
 
-void TSoundAPI::Debug_QueryConfigurations(TArray<TString>& dList) // FUNCTION: SHH 0x10c80ed0
+void TSoundAPI::Debug_QueryConfigurations(TArray<TString>& dList) // FUNCTION: SHH 0x10c80ed0 // FUNCTION: SHH360 0x82bf3e78
 {
 	for (int i = 0, nConfigs = m_Configurations.Length(); i < nConfigs; ++i)
 	{
@@ -653,7 +653,7 @@ void TSoundAPI::Debug_QueryConfigurations(TArray<TString>& dList) // FUNCTION: S
 
 
 
-void TSoundAPI::UpdateCueProperty(const TString& szCueName, const TString& szPropertyName, float fPropertyValue) // FUNCTION: SHH 0x10c80fa0
+void TSoundAPI::UpdateCueProperty(const TString& szCueName, const TString& szPropertyName, float fPropertyValue) // FUNCTION: SHH 0x10c80fa0 // STUB: SHH360 0x82bf3f60
 {
 	if (!m_pContext)
 		return;
@@ -714,7 +714,7 @@ void TSoundAPI::UpdateCueProperty(const TString& szCueName, const TString& szPro
 
 
 
-void TSoundAPI::UpdateGlobalProperty(const TString& szName, const TString& szPropertyName, float fPropertyValue) // FUNCTION: SHH 0x10c81390
+void TSoundAPI::UpdateGlobalProperty(const TString& szName, const TString& szPropertyName, float fPropertyValue) // FUNCTION: SHH 0x10c81390 // STUB: SHH360 0x82bf0988
 {
 	if (!m_pContext)
 		return;
@@ -741,7 +741,7 @@ void TSoundAPI::UpdateGlobalProperty(const TString& szName, const TString& szPro
 
 
 
-void* TSoundAPI::Resource_LoadConfiguration(TArchive& archive, int archiveLength, const TFileName& filename, void* pvExtendedData) // FUNCTION: SHH 0x10c81530
+void* TSoundAPI::Resource_LoadConfiguration(TArchive& archive, int archiveLength, const TFileName& filename, void* pvExtendedData) // FUNCTION: SHH 0x10c81530 // STUB: SHH360 0x82bf4248
 {
 	const char* pFilename = filename.GetFile(REMOVE_EXT);
 	TString errorString;
@@ -777,7 +777,7 @@ void* TSoundAPI::Resource_LoadConfiguration(TArchive& archive, int archiveLength
 	return NULL;
 }
 
-void TSoundAPI::Resource_UnloadConfiguration(void* pvData) // FUNCTION: SHH 0x10c817a0
+void TSoundAPI::Resource_UnloadConfiguration(void* pvData) // FUNCTION: SHH 0x10c817a0 // FUNCTION: SHH360 0x82bf4420
 {
 	if (pvData)
 	{
@@ -789,7 +789,7 @@ void TSoundAPI::Resource_UnloadConfiguration(void* pvData) // FUNCTION: SHH 0x10
 
 
 
-void TSoundAPI::Resource_GetConfigurationDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x10c81810
+void TSoundAPI::Resource_GetConfigurationDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x10c81810 // STUB: SHH360 0x82bf4db0
 {
 	StdAudioConfigFile header;
 	archive.Serialize(&header, sizeof(header));
@@ -835,14 +835,14 @@ void TSoundAPI::Resource_GetConfigurationDependencies(TArchiveReadFile& archive,
 
 
 
-bool TSoundAPI::IsSoundEnabled() const // FUNCTION: SHH 0x10c81b10
+bool TSoundAPI::IsSoundEnabled() const // FUNCTION: SHH 0x10c81b10 // FUNCTION: SHH360 0x82bef330
 {
 	return true;
 }
 
 
 
-void TSoundAPI::Debug_QueryActiveSounds(TArray<TString>& dList) // FUNCTION: SHH 0x10c81b20
+void TSoundAPI::Debug_QueryActiveSounds(TArray<TString>& dList) // FUNCTION: SHH 0x10c81b20 // FUNCTION: SHH360 0x82bf4470
 {
 	if (!m_pContext)
 		return;
@@ -866,33 +866,33 @@ void TSoundAPI::Debug_QueryActiveSounds(TArray<TString>& dList) // FUNCTION: SHH
 
 
 
-void TSoundAPI::UpdateStatus(const TMatrix4* const pCamera, const float elapsed) // FUNCTION: SHH 0x10c81c70
+void TSoundAPI::UpdateStatus(const TMatrix4* const pCamera, const float elapsed) // FUNCTION: SHH 0x10c81c70 // FUNCTION: SHH360 0x82bef338
 {  }
 
 
 
-void TSoundAPI::PauseAllSounds(const bool On) // FUNCTION: SHH 0x10c81c80
+void TSoundAPI::PauseAllSounds(const bool On) // FUNCTION: SHH 0x10c81c80 // FUNCTION: SHH360 0x82bef340
 {
 
 }
 
 
 
-bool TSoundAPI::AllSoundsPaused() const // FUNCTION: SHH 0x10c81c90
+bool TSoundAPI::AllSoundsPaused() const // FUNCTION: SHH 0x10c81c90 // FUNCTION: SHH360 0x82bef348
 {
 	return false;
 }
 
 
 
-void TSoundAPI::StopAllSounds() // FUNCTION: SHH 0x10c81ca0
+void TSoundAPI::StopAllSounds() // FUNCTION: SHH 0x10c81ca0 // FUNCTION: SHH360 0x82bef350
 {
 
 }
 
 
 
-bool TSoundAPI::ShutdownEngine() // FUNCTION: SHH 0x10c81cb0
+bool TSoundAPI::ShutdownEngine() // FUNCTION: SHH 0x10c81cb0 // STUB: SHH360 0x82bf0ae8
 {
 
 
@@ -907,7 +907,7 @@ bool TSoundAPI::ShutdownEngine() // FUNCTION: SHH 0x10c81cb0
 	}
 	return true;
 }
-void TSoundAPI::SetListenerMatrix(const TMatrix4& camera) // FUNCTION: SHH 0x10c81da0
+void TSoundAPI::SetListenerMatrix(const TMatrix4& camera) // FUNCTION: SHH 0x10c81da0 // STUB: SHH360 0x82bef358
 {
 	if (mpListener && m_pSpeaker)
 		m_pSpeaker->SetListenerMatrix(camera);
@@ -917,7 +917,7 @@ void TSoundAPI::SetListenerMatrix(const TMatrix4& camera) // FUNCTION: SHH 0x10c
 
 
 
-void TSoundAPI::SetListenerVelocity(const TVector& velocity) // FUNCTION: SHH 0x10c81de0
+void TSoundAPI::SetListenerVelocity(const TVector& velocity) // FUNCTION: SHH 0x10c81de0 // FUNCTION: SHH360 0x82bef388
 {
 
 
@@ -926,7 +926,7 @@ void TSoundAPI::SetListenerVelocity(const TVector& velocity) // FUNCTION: SHH 0x
 
 
 
-unsigned int TSoundAPI::PrepareSound(const TString& szSoundBankName, const TString& szCueName, bool bIs3D) // FUNCTION: SHH 0x10c81df0
+unsigned int TSoundAPI::PrepareSound(const TString& szSoundBankName, const TString& szCueName, bool bIs3D) // FUNCTION: SHH 0x10c81df0 // FUNCTION: SHH360 0x82bef390
 {
 	return 1;
 
@@ -935,21 +935,21 @@ unsigned int TSoundAPI::PrepareSound(const TString& szSoundBankName, const TStri
 }
 
 
-void TSoundAPI::Set3D(const unsigned int handle, bool bIs3D) // FUNCTION: SHH 0x10c81e10
+void TSoundAPI::Set3D(const unsigned int handle, bool bIs3D) // FUNCTION: SHH 0x10c81e10 // FUNCTION: SHH360 0x82bef398
 {
 }
 
 
-void TSoundAPI::SetLowHungerChoke(void* lpvData) // FUNCTION: SHH 0x10c81e20
+void TSoundAPI::SetLowHungerChoke(void* lpvData) // FUNCTION: SHH 0x10c81e20 // FUNCTION: SHH360 0x82bef3a0
 { StdAudioConfiguration::SetLowHungerChoke(lpvData); }
 
 
-void TSoundAPI::SetHighHungerChoke(void* lpvData) // FUNCTION: SHH 0x10c81e40
+void TSoundAPI::SetHighHungerChoke(void* lpvData) // FUNCTION: SHH 0x10c81e40 // FUNCTION: SHH360 0x82bef3a8
 { StdAudioConfiguration::SetHighHungerChoke(lpvData); }
 
 
 
-bool TSoundAPI::StartDuck() // FUNCTION: SHH 0x10c81e60
+bool TSoundAPI::StartDuck() // FUNCTION: SHH 0x10c81e60 // FUNCTION: SHH360 0x82bf1958
 {
 	if (m_bIsInDuck || m_bIsInFermata)
 		return false;
@@ -974,7 +974,7 @@ bool TSoundAPI::StartDuck() // FUNCTION: SHH 0x10c81e60
 	return true;
 }
 
-bool TSoundAPI::StopDuck() // FUNCTION: SHH 0x10c82010
+bool TSoundAPI::StopDuck() // FUNCTION: SHH 0x10c82010 // FUNCTION: SHH360 0x82bf1aa8
 {
 	if (!m_bIsInDuck || m_bIsInFermata)
 		return false;
@@ -995,7 +995,7 @@ bool TSoundAPI::StopDuck() // FUNCTION: SHH 0x10c82010
 	return true;
 }
 
-bool TSoundAPI::StartFermata(float fVelocity) // FUNCTION: SHH 0x10c82140
+bool TSoundAPI::StartFermata(float fVelocity) // FUNCTION: SHH 0x10c82140 // FUNCTION: SHH360 0x82bf1b98
 {
 	if (m_bIsInDuck || m_bIsInFermata)
 		return false;
@@ -1025,7 +1025,7 @@ bool TSoundAPI::StartFermata(float fVelocity) // FUNCTION: SHH 0x10c82140
 }
 
 
-bool TSoundAPI::StopFermata() // FUNCTION: SHH 0x10c822e0
+bool TSoundAPI::StopFermata() // FUNCTION: SHH 0x10c822e0 // FUNCTION: SHH360 0x82bf1d08
 {
 	if (m_bIsInDuck || !m_bIsInFermata)
 		return false;
@@ -1050,7 +1050,7 @@ bool TSoundAPI::StopFermata() // FUNCTION: SHH 0x10c822e0
 }
 
 
-bool TSoundAPI::DeprecatedPlay(const unsigned int handle, int lTimeOffsetMS, bool bFireAndForget) // FUNCTION: SHH 0x10c82450
+bool TSoundAPI::DeprecatedPlay(const unsigned int handle, int lTimeOffsetMS, bool bFireAndForget) // FUNCTION: SHH 0x10c82450 // STUB: SHH360 0x82bef3b0
 {
 	if (!m_pContext)
 		return false;
@@ -1064,7 +1064,7 @@ bool TSoundAPI::DeprecatedPlay(const unsigned int handle, int lTimeOffsetMS, boo
 
 
 
-bool TSoundAPI::Play(unsigned int& handle, const TString& szSoundBankName, const TString& szCueName, int lTimeOffsetMS, bool bIs3D) // FUNCTION: SHH 0x10c824a0
+bool TSoundAPI::Play(unsigned int& handle, const TString& szSoundBankName, const TString& szCueName, int lTimeOffsetMS, bool bIs3D) // FUNCTION: SHH 0x10c824a0 // STUB: SHH360 0x82bf45b8
 {
 	if (!m_pContext)
 		return false;
@@ -1087,7 +1087,7 @@ bool TSoundAPI::Play(unsigned int& handle, const TString& szSoundBankName, const
 
 
 
-bool TSoundAPI::Play(unsigned int& handle, const TString& szCueName, float fVolume) // FUNCTION: SHH 0x10c82520
+bool TSoundAPI::Play(unsigned int& handle, const TString& szCueName, float fVolume) // FUNCTION: SHH 0x10c82520 // STUB: SHH360 0x82bf4650
 {
 	if (fVolume > 1.0)
 		fVolume = 1.0f;
@@ -1117,7 +1117,7 @@ bool TSoundAPI::Play(unsigned int& handle, const TString& szCueName, float fVolu
 }
 
 
-bool TSoundAPI::Restart(unsigned int& handle, const TString& szCueName, float fVolume) // FUNCTION: SHH 0x10c825f0
+bool TSoundAPI::Restart(unsigned int& handle, const TString& szCueName, float fVolume) // FUNCTION: SHH 0x10c825f0 // STUB: SHH360 0x82bf4728
 {
 	if (!m_pContext)
 		return false;
@@ -1176,7 +1176,7 @@ bool TSoundAPI::Restart(unsigned int& handle, const TString& szCueName, float fV
 
 
 
-bool TSoundAPI::Play(unsigned int& handle, const TString& szSoundBankName, const TString& szCueName, const TMatrix4* pPositionMatrix) // FUNCTION: SHH 0x10c827d0
+bool TSoundAPI::Play(unsigned int& handle, const TString& szSoundBankName, const TString& szCueName, const TMatrix4* pPositionMatrix) // FUNCTION: SHH 0x10c827d0 // STUB: SHH360 0x82bf4920
 {
 	if (!m_pContext)
 		return false;
@@ -1205,7 +1205,7 @@ bool TSoundAPI::Play(unsigned int& handle, const TString& szSoundBankName, const
 
 
 
-bool TSoundAPI::Play(unsigned int& handle, const TString& szCueName, const TMatrix4* pPositionMatrix, float fVolume) // FUNCTION: SHH 0x10c82870
+bool TSoundAPI::Play(unsigned int& handle, const TString& szCueName, const TMatrix4* pPositionMatrix, float fVolume) // FUNCTION: SHH 0x10c82870 // STUB: SHH360 0x82bf49c0
 {
 	if (fVolume > 1.0)
 		fVolume = 1.0f;
@@ -1241,7 +1241,7 @@ bool TSoundAPI::Play(unsigned int& handle, const TString& szCueName, const TMatr
 
 
 
-bool TSoundAPI::PlayAndForget(const TString& szBankName, const TString& szCueName, int lTimeOffsetMS, const TMatrix4* pPositionMatrix, const TSoundEmitterParams* pEmitterParams) // FUNCTION: SHH 0x10c82960
+bool TSoundAPI::PlayAndForget(const TString& szBankName, const TString& szCueName, int lTimeOffsetMS, const TMatrix4* pPositionMatrix, const TSoundEmitterParams* pEmitterParams) // FUNCTION: SHH 0x10c82960 // STUB: SHH360 0x82bf4aa8
 {
 	if (!m_pContext)
 		return false;
@@ -1269,7 +1269,7 @@ bool TSoundAPI::PlayAndForget(const TString& szBankName, const TString& szCueNam
 
 
 
-float TSoundAPI::GetPlayOffset(unsigned int handle) // FUNCTION: SHH 0x10c829f0
+float TSoundAPI::GetPlayOffset(unsigned int handle) // FUNCTION: SHH 0x10c829f0 // STUB: SHH360 0x82bf0b90
 {
 	if (!m_pContext)
 		return 0.0f;
@@ -1295,18 +1295,18 @@ float TSoundAPI::GetPlayOffset(unsigned int handle) // FUNCTION: SHH 0x10c829f0
 }
 
 
-void TSoundAPI::FreezeAudio() // FUNCTION: SHH 0x10c82ac0
+void TSoundAPI::FreezeAudio() // FUNCTION: SHH 0x10c82ac0 // FUNCTION: SHH360 0x82bef410
 { StdAudioHeart::FreezeHeartbeat(); }
 
 
 
-void TSoundAPI::ThawAudio() // FUNCTION: SHH 0x10c82ad0
+void TSoundAPI::ThawAudio() // FUNCTION: SHH 0x10c82ad0 // FUNCTION: SHH360 0x82bef418
 { StdAudioHeart::ThawHeartbeat(); }
 
 
 
 
-bool TSoundAPI::StopSound(const unsigned int handle, const unsigned int flag) // FUNCTION: SHH 0x10c82ae0
+bool TSoundAPI::StopSound(const unsigned int handle, const unsigned int flag) // FUNCTION: SHH 0x10c82ae0 // STUB: SHH360 0x82bef420
 {
 	if (!m_pContext)
 		return false;
@@ -1320,21 +1320,21 @@ bool TSoundAPI::StopSound(const unsigned int handle, const unsigned int flag) //
 
 
 
-bool TSoundAPI::IsSoundPaused(const unsigned int handle) const // FUNCTION: SHH 0x10c82b30
+bool TSoundAPI::IsSoundPaused(const unsigned int handle) const // FUNCTION: SHH 0x10c82b30 // FUNCTION: SHH360 0x82bef480
 {
 	return false;
 }
 
 
 
-bool TSoundAPI::PauseSound(const unsigned int handle, const bool bPause) // FUNCTION: SHH 0x10c82b40
+bool TSoundAPI::PauseSound(const unsigned int handle, const bool bPause) // FUNCTION: SHH 0x10c82b40 // FUNCTION: SHH360 0x82bef488
 {
 	return false;
 }
 
 
 
-bool TSoundAPI::SetSoundEmitterPosition(const unsigned int handle, const TMatrix4& position) // FUNCTION: SHH 0x10c82b50
+bool TSoundAPI::SetSoundEmitterPosition(const unsigned int handle, const TMatrix4& position) // FUNCTION: SHH 0x10c82b50 // STUB: SHH360 0x82bf0c80
 {
 	if (!m_pContext)
 		return false;
@@ -1361,19 +1361,19 @@ bool TSoundAPI::SetSoundEmitterPosition(const unsigned int handle, const TMatrix
 	pCue->Unlock();
 	return false; // The compatibility API returns false even after repositioning the cue.
 }
-bool TSoundAPI::SetSoundEmitterParams(const unsigned int handle, const TSoundEmitterParams& params) // FUNCTION: SHH 0x10c82cb0
+bool TSoundAPI::SetSoundEmitterParams(const unsigned int handle, const TSoundEmitterParams& params) // FUNCTION: SHH 0x10c82cb0 // FUNCTION: SHH360 0x82bef490
 {
 	return false;
 }
 
 
-bool TSoundAPI::SetSoundEmitterVelocity(const unsigned int handle, TVector& velocity) // FUNCTION: SHH 0x10c82cc0
+bool TSoundAPI::SetSoundEmitterVelocity(const unsigned int handle, TVector& velocity) // FUNCTION: SHH 0x10c82cc0 // FUNCTION: SHH360 0x82bef498
 {
 	return false;
 }
 
 
-void* TSoundAPI::Resource_LoadOggVorbis(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x10c82cd0
+void* TSoundAPI::Resource_LoadOggVorbis(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x10c82cd0 // STUB: SHH360 0x82bef4a0
 {
 
 
@@ -1405,14 +1405,14 @@ void* TSoundAPI::Resource_LoadOggVorbis(TArchive& archive, int archiveLength, co
 	Warning(WARNING_Audio, TString("Unable to create Ogg Vorbis in memory sample (%s)!", filename.GetFile(REMOVE_EXT)));
 	return NULL;
 }
-void TSoundAPI::Resource_UnloadOggVorbis(void* pvData) // FUNCTION: SHH 0x10c82e10
+void TSoundAPI::Resource_UnloadOggVorbis(void* pvData) // FUNCTION: SHH 0x10c82e10 // FUNCTION: SHH360 0x82bef5b8
 {
 	if (pvData)
 		Mem_Free(pvData);
 }
 
 
-bool TSoundAPI::IsSoundPlaying(unsigned int handle) // FUNCTION: SHH 0x10c82e30
+bool TSoundAPI::IsSoundPlaying(unsigned int handle) // FUNCTION: SHH 0x10c82e30 // STUB: SHH360 0x82bf1e28
 {
 	if (!m_pContext)
 		return false;
@@ -1434,7 +1434,7 @@ bool TSoundAPI::IsSoundPlaying(unsigned int handle) // FUNCTION: SHH 0x10c82e30
 }
 
 
-bool TSoundAPI::IsSoundPreparing(unsigned int handle) // FUNCTION: SHH 0x10c82ec0
+bool TSoundAPI::IsSoundPreparing(unsigned int handle) // FUNCTION: SHH 0x10c82ec0 // STUB: SHH360 0x82bf1ed8
 {
 	if (!m_pContext)
 		return false;
@@ -1460,7 +1460,7 @@ bool TSoundAPI::IsSoundPreparing(unsigned int handle) // FUNCTION: SHH 0x10c82ec
 
 
 
-bool TSoundAPI::IsSoundStopped(unsigned int handle) // FUNCTION: SHH 0x10c82f50
+bool TSoundAPI::IsSoundStopped(unsigned int handle) // FUNCTION: SHH 0x10c82f50 // STUB: SHH360 0x82bf1f80
 {
 	if (!m_pContext)
 		return false;
@@ -1483,13 +1483,13 @@ bool TSoundAPI::IsSoundStopped(unsigned int handle) // FUNCTION: SHH 0x10c82f50
 
 
 
-void TSoundAPI::SetMasterVolume(const float volume) // FUNCTION: SHH 0x10c82fe0
+void TSoundAPI::SetMasterVolume(const float volume) // FUNCTION: SHH 0x10c82fe0 // FUNCTION: SHH360 0x82bf2028
 {
 	SetGlobalRPC(TString("Master Volume"), volume);
 }
 
 
-void TSoundAPI::SetMusicVolume(const float volume) // FUNCTION: SHH 0x10c83050
+void TSoundAPI::SetMusicVolume(const float volume) // FUNCTION: SHH 0x10c83050 // STUB: SHH360 0x82bf2088
 {
 	SetGlobalRPC(TString("Music Volume"), volume);
 
@@ -1498,7 +1498,7 @@ void TSoundAPI::SetMusicVolume(const float volume) // FUNCTION: SHH 0x10c83050
 
 
 
-void TSoundAPI::SetSFXVolume(const float volume) // FUNCTION: SHH 0x10c830c0
+void TSoundAPI::SetSFXVolume(const float volume) // FUNCTION: SHH 0x10c830c0 // FUNCTION: SHH360 0x82bf20f0
 {
 	SetGlobalRPC(TString("SFX Volume"), volume);
 	SetGlobalRPC(TString("Ambient Volume"), volume);
@@ -1506,20 +1506,20 @@ void TSoundAPI::SetSFXVolume(const float volume) // FUNCTION: SHH 0x10c830c0
 }
 
 
-void TSoundAPI::SetDialogueVolume(const float volume) // FUNCTION: SHH 0x10c831b0
+void TSoundAPI::SetDialogueVolume(const float volume) // FUNCTION: SHH 0x10c831b0 // FUNCTION: SHH360 0x82bf21a0
 {
 	SetGlobalRPC(TString("Dialog Volume"), volume);
 }
 
 
-void TSoundAPI::StopCategory(const char* szCatName) // FUNCTION: SHH 0x10c83220
+void TSoundAPI::StopCategory(const char* szCatName) // FUNCTION: SHH 0x10c83220 // FUNCTION: SHH360 0x82bef5c8
 {
 
 }
 
 
 
-void TSoundAPI::PauseCategory(const char* szCatName, const bool On) // FUNCTION: SHH 0x10c83230
+void TSoundAPI::PauseCategory(const char* szCatName, const bool On) // FUNCTION: SHH 0x10c83230 // STUB: SHH360 0x82bf0d50
 {
 	if (!m_pContext)
 		return;
@@ -1540,13 +1540,13 @@ void TSoundAPI::PauseCategory(const char* szCatName, const bool On) // FUNCTION:
 }
 
 
-void TSoundAPI::SetCategoryVolume(const char* szCatName, const float fVolume) // FUNCTION: SHH 0x10c83330
+void TSoundAPI::SetCategoryVolume(const char* szCatName, const float fVolume) // FUNCTION: SHH 0x10c83330 // FUNCTION: SHH360 0x82bef5d0
 {
 }
 
 
 
-const TMatrix4& TSoundAPI::GetListenerMatrix() const // FUNCTION: SHH 0x10c83340
+const TMatrix4& TSoundAPI::GetListenerMatrix() const // FUNCTION: SHH 0x10c83340 // FUNCTION: SHH360 0x82bef5d8
 {
 	if (!m_pSpeaker)
 		return TMatrix4::IDENTITY;
@@ -1556,7 +1556,7 @@ const TMatrix4& TSoundAPI::GetListenerMatrix() const // FUNCTION: SHH 0x10c83340
 
 
 
-bool TSoundAPI::BankContainsCue(const TString& szBankName, const TString& szCueName) // FUNCTION: SHH 0x10c83370
+bool TSoundAPI::BankContainsCue(const TString& szBankName, const TString& szCueName) // FUNCTION: SHH 0x10c83370 // FUNCTION: SHH360 0x82bef5f8
 {
 	return true;
 
@@ -1572,7 +1572,7 @@ bool TSoundAPI::BankContainsCue(const TString& szBankName, const TString& szCueN
 
 
 
-void TSoundAPI::SetSoundVolume(unsigned int handle, float fVolume) // FUNCTION: SHH 0x10c83380
+void TSoundAPI::SetSoundVolume(unsigned int handle, float fVolume) // FUNCTION: SHH 0x10c83380 // STUB: SHH360 0x82bf0e30
 {
 	StdAudioCue* pCue = NULL;
 	if (fVolume > 1.0)
@@ -1609,7 +1609,7 @@ void TSoundAPI::SetSoundVolume(unsigned int handle, float fVolume) // FUNCTION: 
 
 
 
-void TSoundAPI::SetSoundRPC(unsigned int handle, const TString& rpcName, float fValue) // FUNCTION: SHH 0x10c834c0
+void TSoundAPI::SetSoundRPC(unsigned int handle, const TString& rpcName, float fValue) // FUNCTION: SHH 0x10c834c0 // STUB: SHH360 0x82bf0f78
 {
 	if (!m_pContext)
 		return;
@@ -1625,7 +1625,7 @@ void TSoundAPI::SetSoundRPC(unsigned int handle, const TString& rpcName, float f
 }
 
 
-void TSoundAPI::SetGlobalRPC(const TString& rpcName, float fValue) // FUNCTION: SHH 0x10c835b0
+void TSoundAPI::SetGlobalRPC(const TString& rpcName, float fValue) // FUNCTION: SHH 0x10c835b0 // STUB: SHH360 0x82bf1058
 {
 	if (!m_pContext)
 		return;
@@ -1642,7 +1642,7 @@ void TSoundAPI::SetGlobalRPC(const TString& rpcName, float fValue) // FUNCTION: 
 
 
 
-float TSoundAPI::GetGlobalRPC(const TString& rpcName) // FUNCTION: SHH 0x10c836a0
+float TSoundAPI::GetGlobalRPC(const TString& rpcName) // FUNCTION: SHH 0x10c836a0 // STUB: SHH360 0x82bf1138
 {
 	if (!m_pContext)
 		return 0.0f;
@@ -1661,7 +1661,7 @@ float TSoundAPI::GetGlobalRPC(const TString& rpcName) // FUNCTION: SHH 0x10c836a
 }
 
 
-float TSoundAPI::GetTrimmerVelocity(const TString& rpcName) // FUNCTION: SHH 0x10c837a0
+float TSoundAPI::GetTrimmerVelocity(const TString& rpcName) // FUNCTION: SHH 0x10c837a0 // STUB: SHH360 0x82bf1230
 {
 	if (!m_pContext)
 		return 0.0f;
@@ -1680,7 +1680,7 @@ float TSoundAPI::GetTrimmerVelocity(const TString& rpcName) // FUNCTION: SHH 0x1
 }
 
 
-void TSoundAPI::SetTrimmerVelocity(const TString& rpcName, float fValue) // FUNCTION: SHH 0x10c838a0
+void TSoundAPI::SetTrimmerVelocity(const TString& rpcName, float fValue) // FUNCTION: SHH 0x10c838a0 // STUB: SHH360 0x82bf1328
 {
 	if (!m_pContext)
 		return;
@@ -1697,13 +1697,13 @@ void TSoundAPI::SetTrimmerVelocity(const TString& rpcName, float fValue) // FUNC
 
 
 
-void TSoundAPI::ReleaseHandle(unsigned int handle) // FUNCTION: SHH 0x10c83990
+void TSoundAPI::ReleaseHandle(unsigned int handle) // FUNCTION: SHH 0x10c83990 // FUNCTION: SHH360 0x82bef600
 {
 
 }
 
 
-void TSoundAPI::ReleaseHandleWhenDone(unsigned int handle) // FUNCTION: SHH 0x10c839a0
+void TSoundAPI::ReleaseHandleWhenDone(unsigned int handle) // FUNCTION: SHH 0x10c839a0 // FUNCTION: SHH360 0x82bef608
 {
 
 
@@ -1711,42 +1711,42 @@ void TSoundAPI::ReleaseHandleWhenDone(unsigned int handle) // FUNCTION: SHH 0x10
 
 
 
-unsigned int TSoundAPI::Acquire() // FUNCTION: SHH 0x10c839b0
+unsigned int TSoundAPI::Acquire() // FUNCTION: SHH 0x10c839b0 // STUB: SHH360 0x82bef610
 {
 	return SA_ERROR_NOT_FOUND;
 }
 
 
-void TSoundAPI::Release(unsigned int handle) // FUNCTION: SHH 0x10c839c0
+void TSoundAPI::Release(unsigned int handle) // FUNCTION: SHH 0x10c839c0 // FUNCTION: SHH360 0x82bef620
 {
 
 }
 
-bool TSoundAPI::IsValidSoundHandle(const unsigned int handle) const // FUNCTION: SHH 0x10c839d0
+bool TSoundAPI::IsValidSoundHandle(const unsigned int handle) const // FUNCTION: SHH 0x10c839d0 // FUNCTION: SHH360 0x82bef628
 {
 	return handle > 0 && handle < static_cast<unsigned int>(SA_INFORMATION_PATCH_FULL);
 }
 
 
-int TSoundAPI::GetReverbPreset() const // FUNCTION: SHH 0x10c83a10
+int TSoundAPI::GetReverbPreset() const // FUNCTION: SHH 0x10c83a10 // FUNCTION: SHH360 0x82bef648
 {
 	return m_nCurrentReverbPreset;
 }
 
-void TSoundAPI::SetReverbPreset(int nPreset) // FUNCTION: SHH 0x10c83a30
+void TSoundAPI::SetReverbPreset(int nPreset) // FUNCTION: SHH 0x10c83a30 // FUNCTION: SHH360 0x82bf2a50
 {
 	SetReverbPreset(nPreset, "Global Reverb");
 	m_nCurrentReverbPreset = nPreset;
 }
 
-void TSoundAPI::SetReverbPreset(const TIDString& presetNameId) // FUNCTION: SHH 0x10c83a60
+void TSoundAPI::SetReverbPreset(const TIDString& presetNameId) // FUNCTION: SHH 0x10c83a60 // FUNCTION: SHH360 0x82bf2a98
 {
 	int nPreset = FindReverbPreset(presetNameId);
 	SetReverbPreset(nPreset, "Global Reverb");
 	m_nCurrentReverbPreset = nPreset;
 }
 
-void TSoundAPI::SetReverbPreset(const TIDString& presetNameId, const char* lpszReverbName) // FUNCTION: SHH 0x10c83aa0
+void TSoundAPI::SetReverbPreset(const TIDString& presetNameId, const char* lpszReverbName) // FUNCTION: SHH 0x10c83aa0 // FUNCTION: SHH360 0x82bf2b00
 {
 	int nPreset = FindReverbPreset(presetNameId);
 	SetReverbPreset(nPreset, lpszReverbName);
@@ -1754,7 +1754,7 @@ void TSoundAPI::SetReverbPreset(const TIDString& presetNameId, const char* lpszR
 
 
 
-void TSoundAPI::SetReverbPreset(int nPreset, const char* lpszReverbName) // FUNCTION: SHH 0x10c83ad0
+void TSoundAPI::SetReverbPreset(int nPreset, const char* lpszReverbName) // FUNCTION: SHH 0x10c83ad0 // FUNCTION: SHH360 0x82bf2200
 {
 	if (m_pReverbPresets && nPreset >= 0 && nPreset < m_pReverbPresets->m_nNumPresets && nPreset != s_nLastReverbPreset)
 	{
@@ -1766,7 +1766,7 @@ void TSoundAPI::SetReverbPreset(int nPreset, const char* lpszReverbName) // FUNC
 }
 
 
-void TSoundAPI::SetReverbPreset(const StdAudio::StdAudioReverbParams& params, const char* lpszReverbName) // FUNCTION: SHH 0x10c83b40
+void TSoundAPI::SetReverbPreset(const StdAudio::StdAudioReverbParams& params, const char* lpszReverbName) // FUNCTION: SHH 0x10c83b40 // STUB: SHH360 0x82bf1408
 {
 	if (!m_pContext)
 		return;
@@ -1779,7 +1779,7 @@ void TSoundAPI::SetReverbPreset(const StdAudio::StdAudioReverbParams& params, co
 		pReverb->Unlock();
 	}
 }
-const char* TSoundAPI::GetReverbPresetName(int nPreset) const // FUNCTION: SHH 0x10c83c20
+const char* TSoundAPI::GetReverbPresetName(int nPreset) const // FUNCTION: SHH 0x10c83c20 // FUNCTION: SHH360 0x82bef650
 {
 	if (m_pReverbPresets && nPreset >= 0 && nPreset < m_pReverbPresets->m_nNumPresets)
 		return m_pReverbPresets->m_ppszPresetNames[nPreset];
@@ -1787,7 +1787,7 @@ const char* TSoundAPI::GetReverbPresetName(int nPreset) const // FUNCTION: SHH 0
 }
 
 
-int TSoundAPI::FindReverbPreset(const TIDString& presetNameId) const // FUNCTION: SHH 0x10c83c70
+int TSoundAPI::FindReverbPreset(const TIDString& presetNameId) const // FUNCTION: SHH 0x10c83c70 // FUNCTION: SHH360 0x82bf14e0
 {
 	int nPreset;
 	if (m_ReverbPresetIDStrings.FindItem(presetNameId, nPreset))
@@ -1796,7 +1796,7 @@ int TSoundAPI::FindReverbPreset(const TIDString& presetNameId) const // FUNCTION
 }
 
 
-const char** TSoundAPI::GetReverbPresetNameStrings() const // FUNCTION: SHH 0x10c83cb0
+const char** TSoundAPI::GetReverbPresetNameStrings() const // FUNCTION: SHH 0x10c83cb0 // FUNCTION: SHH360 0x82bef688
 {
 	if (m_pReverbPresets)
 		return m_pReverbPresets->m_ppszPresetNames;
@@ -1804,12 +1804,12 @@ const char** TSoundAPI::GetReverbPresetNameStrings() const // FUNCTION: SHH 0x10
 }
 
 
-const TArray<TIDString>& TSoundAPI::GetReverbPresetNameStringIds() const // FUNCTION: SHH 0x10c83ce0
+const TArray<TIDString>& TSoundAPI::GetReverbPresetNameStringIds() const // FUNCTION: SHH 0x10c83ce0 // FUNCTION: SHH360 0x82bef6a8
 {
 	return m_ReverbPresetIDStrings;
 }
 
-void TSoundAPI::ChangeReverbPreset(int nPreset, const StdAudio::StdAudioReverbParams& params) // FUNCTION: SHH 0x10c83d00
+void TSoundAPI::ChangeReverbPreset(int nPreset, const StdAudio::StdAudioReverbParams& params) // FUNCTION: SHH 0x10c83d00 // FUNCTION: SHH360 0x82bef6b0
 {
 	if (m_pReverbPresets && nPreset >= 0 && nPreset < m_pReverbPresets->m_nNumPresets)
 		m_pReverbPresets->m_pParams[nPreset] = params;
@@ -1820,119 +1820,119 @@ void TSoundAPI::ChangeReverbPreset(int nPreset, const StdAudio::StdAudioReverbPa
 // Template instances and compiler-generated functions owned by this object.
 // FUNCTION: SHH 0x10c85150 ??1TFileDependency@@QAE@XZ
 // FUNCTION: SHH 0x10c85170 ??1?$StdAudioArray@H@StdAudio@@QAE@XZ
-// FUNCTION: SHH 0x10c85190 ??1?$StdAudioArray@UTString@@@StdAudio@@QAE@XZ
-// FUNCTION: SHH 0x10c851b0 ??1?$StdAudioArray@PAUStdAudioCue@StdAudio@@@StdAudio@@QAE@XZ
-// FUNCTION: SHH 0x10c851d0 ??0?$TArray@UStdAudioHierarchy@StdAudio@@@@QAE@XZ
-// FUNCTION: SHH 0x10c85250 ??1?$TArray@UStdAudioHierarchy@StdAudio@@@@UAE@XZ
-// FUNCTION: SHH 0x10c85350 ?Clear@?$TArray@UStdAudioHierarchy@StdAudio@@@@QAEXXZ
-// FUNCTION: SHH 0x10c853e0 ?OnHeapSwitch@?$TArray@UStdAudioHierarchy@StdAudio@@@@UAEXXZ
-// FUNCTION: SHH 0x10c85420 ?OnHeapReset@?$TArray@UStdAudioHierarchy@StdAudio@@@@UAEXXZ
-// FUNCTION: SHH 0x10c854f0 ??0?$TArray@PAUStdAudioConfiguration@StdAudio@@@@QAE@XZ
-// FUNCTION: SHH 0x10c85570 ??1?$TArray@PAUStdAudioConfiguration@StdAudio@@@@UAE@XZ
-// FUNCTION: SHH 0x10c85660 ?OnHeapSwitch@?$TArray@PAUStdAudioConfiguration@StdAudio@@@@UAEXXZ
-// FUNCTION: SHH 0x10c856a0 ?OnHeapReset@?$TArray@PAUStdAudioConfiguration@StdAudio@@@@UAEXXZ
-// FUNCTION: SHH 0x10c85760 ?Add@?$TArray@PAUStdAudioConfiguration@StdAudio@@@@QAEHABQAUStdAudioConfiguration@StdAudio@@@Z
-// FUNCTION: SHH 0x10c858c0 ?FindItem@?$TArray@PAUStdAudioConfiguration@StdAudio@@@@QBE_NABQAUStdAudioConfiguration@StdAudio@@AAH@Z
+// FUNCTION: SHH 0x10c85190 ??1?$StdAudioArray@UTString@@@StdAudio@@QAE@XZ // FUNCTION: SHH360 0x82bef720
+// FUNCTION: SHH 0x10c851b0 ??1?$StdAudioArray@PAUStdAudioCue@StdAudio@@@StdAudio@@QAE@XZ // FUNCTION: SHH360 0x82bef740
+// FUNCTION: SHH 0x10c851d0 ??0?$TArray@UStdAudioHierarchy@StdAudio@@@@QAE@XZ // FUNCTION: SHH360 0x82bef748
+// FUNCTION: SHH 0x10c85250 ??1?$TArray@UStdAudioHierarchy@StdAudio@@@@UAE@XZ // STUB: SHH360 0x82bf2b60
+// FUNCTION: SHH 0x10c85350 ?Clear@?$TArray@UStdAudioHierarchy@StdAudio@@@@QAEXXZ // FUNCTION: SHH360 0x82bf2c00
+// FUNCTION: SHH 0x10c853e0 ?OnHeapSwitch@?$TArray@UStdAudioHierarchy@StdAudio@@@@UAEXXZ // FUNCTION: SHH360 0x82bef7a0
+// FUNCTION: SHH 0x10c85420 ?OnHeapReset@?$TArray@UStdAudioHierarchy@StdAudio@@@@UAEXXZ // FUNCTION: SHH360 0x82bf2c88
+// FUNCTION: SHH 0x10c854f0 ??0?$TArray@PAUStdAudioConfiguration@StdAudio@@@@QAE@XZ // FUNCTION: SHH360 0x82bef7c0
+// FUNCTION: SHH 0x10c85570 ??1?$TArray@PAUStdAudioConfiguration@StdAudio@@@@UAE@XZ // FUNCTION: SHH360 0x82bf2280
+// FUNCTION: SHH 0x10c85660 ?OnHeapSwitch@?$TArray@PAUStdAudioConfiguration@StdAudio@@@@UAEXXZ // FUNCTION: SHH360 0x82bef818
+// FUNCTION: SHH 0x10c856a0 ?OnHeapReset@?$TArray@PAUStdAudioConfiguration@StdAudio@@@@UAEXXZ // FUNCTION: SHH360 0x82bf22f8
+// FUNCTION: SHH 0x10c85760 ?Add@?$TArray@PAUStdAudioConfiguration@StdAudio@@@@QAEHABQAUStdAudioConfiguration@StdAudio@@@Z // FUNCTION: SHH360 0x82bf33a0
+// FUNCTION: SHH 0x10c858c0 ?FindItem@?$TArray@PAUStdAudioConfiguration@StdAudio@@@@QBE_NABQAUStdAudioConfiguration@StdAudio@@AAH@Z // FUNCTION: SHH360 0x82bef840
 // FUNCTION: SHH 0x10c85930 ?Add@?$TArray@PAUTResource_Base@@@@QAEHABQAUTResource_Base@@@Z
-// FUNCTION: SHH 0x10c85a90 ??1?$THash@UConfigCueInfo@TSoundAPI@@@@QAE@XZ
-// FUNCTION: SHH 0x10c85ae0 ?SetDivisor@?$THash@UConfigCueInfo@TSoundAPI@@@@QAEXI@Z
-// FUNCTION: SHH 0x10c85cc0 ?Insert@?$THash@UConfigCueInfo@TSoundAPI@@@@QAE_NIUConfigCueInfo@TSoundAPI@@@Z
-// FUNCTION: SHH 0x10c85d50 ?Contains@?$THash@UConfigCueInfo@TSoundAPI@@@@QAE_NI@Z
-// FUNCTION: SHH 0x10c85dd0 ?Find@?$THash@UConfigCueInfo@TSoundAPI@@@@QAE_NAAUConfigCueInfo@TSoundAPI@@I@Z
-// FUNCTION: SHH 0x10c85e60 ?Remove@?$THash@UConfigCueInfo@TSoundAPI@@@@QAE_NI@Z
-// FUNCTION: SHH 0x10c85f20 ??$XML_Deserialize@UStdAudioHierarchy@StdAudio@@@TXMLDataLoader@@SA_NPBDAAUStdAudioHierarchy@StdAudio@@ABUTFileName@@_N@Z // Hierarchy XML resource selection and archive dispatch are unresolved.
-// FUNCTION: SHH 0x10c86ce0 ??0?$TArray@PAUStdAudioCue@StdAudio@@@@QAE@XZ
-// FUNCTION: SHH 0x10c86d60 ??1?$TArray@PAUStdAudioCue@StdAudio@@@@UAE@XZ
-// FUNCTION: SHH 0x10c86e50 ?OnHeapSwitch@?$TArray@PAUStdAudioCue@StdAudio@@@@UAEXXZ
-// FUNCTION: SHH 0x10c86e90 ?OnHeapReset@?$TArray@PAUStdAudioCue@StdAudio@@@@UAEXXZ
-// FUNCTION: SHH 0x10c86f50 ??_G?$TArray@UStdAudioHierarchy@StdAudio@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10c86f90 ??_G?$TArray@PAUStdAudioConfiguration@StdAudio@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10c86fd0 ??_G?$TArray@PAUStdAudioCue@StdAudio@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10c87010 ??0iterator@?$THash@UConfigCueInfo@TSoundAPI@@@@QAE@PBU1@@Z
-// FUNCTION: SHH 0x10c87060 ??Eiterator@?$THash@UConfigCueInfo@TSoundAPI@@@@QAE?AU01@H@Z
-// FUNCTION: SHH 0x10c870d0 ??Eiterator@?$THash@UConfigCueInfo@TSoundAPI@@@@QAEAAU01@XZ
-// FUNCTION: SHH 0x10c871a0 ??$Destroy@PAUStdAudioHierarchy@StdAudio@@@opt@@YAXPAUStdAudioHierarchy@StdAudio@@0@Z
-// FUNCTION: SHH 0x10c87250 ?At@?$TArray@PAUStdAudioConfiguration@StdAudio@@@@QAEAAPAUStdAudioConfiguration@StdAudio@@H@Z
-// FUNCTION: SHH 0x10c87340 ?Expand@?$TArray@PAUStdAudioConfiguration@StdAudio@@@@AAEXH@Z
-// FUNCTION: SHH 0x10c873e0 ?MoveToNewBuffer@?$TArray@PAUStdAudioConfiguration@StdAudio@@@@AAEXXZ
+// FUNCTION: SHH 0x10c85a90 ??1?$THash@UConfigCueInfo@TSoundAPI@@@@QAE@XZ // FUNCTION: SHH360 0x82bf2360
+// FUNCTION: SHH 0x10c85ae0 ?SetDivisor@?$THash@UConfigCueInfo@TSoundAPI@@@@QAEXI@Z // STUB: SHH360 0x82bef8c0
+// FUNCTION: SHH 0x10c85cc0 ?Insert@?$THash@UConfigCueInfo@TSoundAPI@@@@QAE_NIUConfigCueInfo@TSoundAPI@@@Z // FUNCTION: SHH360 0x82bf1528
+// FUNCTION: SHH 0x10c85d50 ?Contains@?$THash@UConfigCueInfo@TSoundAPI@@@@QAE_NI@Z // FUNCTION: SHH360 0x82bf3480
+// FUNCTION: SHH 0x10c85dd0 ?Find@?$THash@UConfigCueInfo@TSoundAPI@@@@QAE_NAAUConfigCueInfo@TSoundAPI@@I@Z // FUNCTION: SHH360 0x82bf3500
+// FUNCTION: SHH 0x10c85e60 ?Remove@?$THash@UConfigCueInfo@TSoundAPI@@@@QAE_NI@Z // FUNCTION: SHH360 0x82bf15d8
+// FUNCTION: SHH 0x10c85f20 ??$XML_Deserialize@UStdAudioHierarchy@StdAudio@@@TXMLDataLoader@@SA_NPBDAAUStdAudioHierarchy@StdAudio@@ABUTFileName@@_N@Z // Hierarchy XML resource selection and archive dispatch are unresolved. // STUB: SHH360 0x82bf60c0
+// FUNCTION: SHH 0x10c86ce0 ??0?$TArray@PAUStdAudioCue@StdAudio@@@@QAE@XZ // FUNCTION: SHH360 0x82befa30
+// FUNCTION: SHH 0x10c86d60 ??1?$TArray@PAUStdAudioCue@StdAudio@@@@UAE@XZ // FUNCTION: SHH360 0x82bf23a0
+// FUNCTION: SHH 0x10c86e50 ?OnHeapSwitch@?$TArray@PAUStdAudioCue@StdAudio@@@@UAEXXZ // FUNCTION: SHH360 0x82befa88
+// FUNCTION: SHH 0x10c86e90 ?OnHeapReset@?$TArray@PAUStdAudioCue@StdAudio@@@@UAEXXZ // FUNCTION: SHH360 0x82bf2418
+// FUNCTION: SHH 0x10c86f50 ??_G?$TArray@UStdAudioHierarchy@StdAudio@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82bf2d18
+// FUNCTION: SHH 0x10c86f90 ??_G?$TArray@PAUStdAudioConfiguration@StdAudio@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82bf2480
+// FUNCTION: SHH 0x10c86fd0 ??_G?$TArray@PAUStdAudioCue@StdAudio@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82bf24d0
+// FUNCTION: SHH 0x10c87010 ??0iterator@?$THash@UConfigCueInfo@TSoundAPI@@@@QAE@PBU1@@Z // FUNCTION: SHH360 0x82bf2520
+// FUNCTION: SHH 0x10c87060 ??Eiterator@?$THash@UConfigCueInfo@TSoundAPI@@@@QAE?AU01@H@Z // FUNCTION: SHH360 0x82bf1698
+// FUNCTION: SHH 0x10c870d0 ??Eiterator@?$THash@UConfigCueInfo@TSoundAPI@@@@QAEAAU01@XZ // FUNCTION: SHH360 0x82befbb8
+// FUNCTION: SHH 0x10c871a0 ??$Destroy@PAUStdAudioHierarchy@StdAudio@@@opt@@YAXPAUStdAudioHierarchy@StdAudio@@0@Z // FUNCTION: SHH360 0x82bf2568
+// FUNCTION: SHH 0x10c87250 ?At@?$TArray@PAUStdAudioConfiguration@StdAudio@@@@QAEAAPAUStdAudioConfiguration@StdAudio@@H@Z // FUNCTION: SHH360 0x82befc70
+// FUNCTION: SHH 0x10c87340 ?Expand@?$TArray@PAUStdAudioConfiguration@StdAudio@@@@AAEXH@Z // STUB: SHH360 0x82bf2f98
+// FUNCTION: SHH 0x10c873e0 ?MoveToNewBuffer@?$TArray@PAUStdAudioConfiguration@StdAudio@@@@AAEXXZ // FUNCTION: SHH360 0x82bf2670
 // FUNCTION: SHH 0x10c87490 ?Expand@?$TArray@PAUTResource_Base@@@@AAEXH@Z
 // FUNCTION: SHH 0x10c87530 ?MoveToNewBuffer@?$TArray@PAUTResource_Base@@@@AAEXXZ
-// FUNCTION: SHH 0x10c875e0 ?FindItem@?$THash@UConfigCueInfo@TSoundAPI@@@@QBE?AUiterator@1@I@Z
-// FUNCTION: SHH 0x10c876a0 ?AllocNode@?$THash@UConfigCueInfo@TSoundAPI@@@@IAEPAUTHashNode@1@XZ
-// FUNCTION: SHH 0x10c87720 ?FreeNode@?$THash@UConfigCueInfo@TSoundAPI@@@@IAEXPAUTHashNode@1@@Z
-// FUNCTION: SHH 0x10c877b0 ??$Res_DeserializeBinary@UStdAudioHierarchy@StdAudio@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z
+// FUNCTION: SHH 0x10c875e0 ?FindItem@?$THash@UConfigCueInfo@TSoundAPI@@@@QBE?AUiterator@1@I@Z // FUNCTION: SHH360 0x82bf3040
+// FUNCTION: SHH 0x10c876a0 ?AllocNode@?$THash@UConfigCueInfo@TSoundAPI@@@@IAEPAUTHashNode@1@XZ // FUNCTION: SHH360 0x82befcf8
+// FUNCTION: SHH 0x10c87720 ?FreeNode@?$THash@UConfigCueInfo@TSoundAPI@@@@IAEXPAUTHashNode@1@@Z // FUNCTION: SHH360 0x82befd40
+// FUNCTION: SHH 0x10c877b0 ??$Res_DeserializeBinary@UStdAudioHierarchy@StdAudio@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82bf5bc8
 #include "XMLDataLoader.hpp"
 template void* TXMLDataLoader::Res_DeserializeBinary<StdAudio::StdAudioHierarchy>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10c87950 ??$XML_DeserializeDelegate@UStdAudioHierarchy@StdAudio@@@TXMLDataLoader@@SA_NPBDAAUStdAudioHierarchy@StdAudio@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // Hierarchy resource lookup and binary fallback are unresolved.
-// FUNCTION: SHH 0x10c87cc0 ??$Res_DeserializeText@UStdAudioHierarchy@StdAudio@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // The hierarchy text resource callback needs the archive reader.
+// FUNCTION: SHH 0x10c87950 ??$XML_DeserializeDelegate@UStdAudioHierarchy@StdAudio@@@TXMLDataLoader@@SA_NPBDAAUStdAudioHierarchy@StdAudio@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // Hierarchy resource lookup and binary fallback are unresolved. // STUB: SHH360 0x82befdc8
+// FUNCTION: SHH 0x10c87cc0 ??$Res_DeserializeText@UStdAudioHierarchy@StdAudio@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // The hierarchy text resource callback needs the archive reader. // STUB: SHH360 0x82bf5fa0
 template void* TXMLDataLoader::Res_DeserializeText<StdAudio::StdAudioHierarchy>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10c87e80 ??$XML_SerializeBinaryOnlyIfNeeded@UStdAudioHierarchy@StdAudio@@@TXMLDataLoader@@SAXAAUStdAudioHierarchy@StdAudio@@ABUTFileName@@I@Z // Hierarchy binary cache validation and writing are unresolved.
+// FUNCTION: SHH 0x10c87e80 ??$XML_SerializeBinaryOnlyIfNeeded@UStdAudioHierarchy@StdAudio@@@TXMLDataLoader@@SAXAAUStdAudioHierarchy@StdAudio@@ABUTFileName@@I@Z // Hierarchy binary cache validation and writing are unresolved. // STUB: SHH360 0x82bf5cc8
 // FUNCTION: SHH 0x10c881f0 ?Add@?$TArray@UTFileDependency@@@@QAEHABUTFileDependency@@@Z
-// FUNCTION: SHH 0x10c883b0 ??4StdAudioHierarchy@StdAudio@@QAEAAU01@ABU01@@Z
-// FUNCTION: SHH 0x10c88410 ??4?$TArray@UStdAudioHierarchy@StdAudio@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10c883b0 ??4StdAudioHierarchy@StdAudio@@QAEAAU01@ABU01@@Z // FUNCTION: SHH360 0x82bf35d8
+// FUNCTION: SHH 0x10c88410 ??4?$TArray@UStdAudioHierarchy@StdAudio@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82bf31a0
 template TArray<StdAudioHierarchy>& TArray<StdAudioHierarchy>::operator=(const TArray<StdAudioHierarchy>&);
-// FUNCTION: SHH 0x10c884f0 ?SetAllocLength@?$TArray@PAUStdAudioConfiguration@StdAudio@@@@QAEXH@Z
-// FUNCTION: SHH 0x10c886a0 ?Allocate@?$TArray@PAUStdAudioConfiguration@StdAudio@@@@CAPAPAUStdAudioConfiguration@StdAudio@@H@Z
+// FUNCTION: SHH 0x10c884f0 ?SetAllocLength@?$TArray@PAUStdAudioConfiguration@StdAudio@@@@QAEXH@Z // FUNCTION: SHH360 0x82bf2700
+// FUNCTION: SHH 0x10c886a0 ?Allocate@?$TArray@PAUStdAudioConfiguration@StdAudio@@@@CAPAPAUStdAudioConfiguration@StdAudio@@H@Z // FUNCTION: SHH360 0x82beff40
 // FUNCTION: SHH 0x10c886f0 ?SetAllocLength@?$TArray@PAUTResource_Base@@@@QAEXH@Z
 // FUNCTION: SHH 0x10c888a0 ?Allocate@?$TArray@PAUTResource_Base@@@@CAPAPAUTResource_Base@@H@Z
-// FUNCTION: SHH 0x10c888f0 ?Clear@?$THash@UConfigCueInfo@TSoundAPI@@@@QAEXXZ
-// FUNCTION: SHH 0x10c88990 ??$XML_DeserializeBinary@UStdAudioHierarchy@StdAudio@@@TXMLPropertyArchiveHandler@@QAE_NAAUStdAudioHierarchy@StdAudio@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x10c888f0 ?Clear@?$THash@UConfigCueInfo@TSoundAPI@@@@QAEXXZ // FUNCTION: SHH360 0x82beff70
+// FUNCTION: SHH 0x10c88990 ??$XML_DeserializeBinary@UStdAudioHierarchy@StdAudio@@@TXMLPropertyArchiveHandler@@QAE_NAAUStdAudioHierarchy@StdAudio@@AAUTArchive@@@Z // STUB: SHH360 0x82bf58a0
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<StdAudio::StdAudioHierarchy>(StdAudio::StdAudioHierarchy&, TArchive&);
-// FUNCTION: SHH 0x10c88be0 ??$XML_DeserializeText@UStdAudioHierarchy@StdAudio@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUStdAudioHierarchy@StdAudio@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // The text-archive overload needs SAX parser and stream setup.
+// FUNCTION: SHH 0x10c88be0 ??$XML_DeserializeText@UStdAudioHierarchy@StdAudio@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUStdAudioHierarchy@StdAudio@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // The text-archive overload needs SAX parser and stream setup. // FUNCTION: SHH360 0x82bf5ed8
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<StdAudio::StdAudioHierarchy>(char const*, StdAudio::StdAudioHierarchy&, TArchive&, int, TSaxParserInterface*);
-// FUNCTION: SHH 0x10c88d10 ??$XML_SerializeBinary@UStdAudioHierarchy@StdAudio@@@TXMLPropertyArchiveHandler@@QAE_NAAUStdAudioHierarchy@StdAudio@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x10c88d10 ??$XML_SerializeBinary@UStdAudioHierarchy@StdAudio@@@TXMLPropertyArchiveHandler@@QAE_NAAUStdAudioHierarchy@StdAudio@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82bf5a28
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<StdAudio::StdAudioHierarchy>(StdAudio::StdAudioHierarchy&, TArchive&);
 // FUNCTION: SHH 0x10c88e10 ?Expand@?$TArray@UTFileDependency@@@@AAEXH@Z
 // FUNCTION: SHH 0x10c88eb0 ?MoveToNewBuffer@?$TArray@UTFileDependency@@@@AAEXXZ
-// FUNCTION: SHH 0x10c88fa0 ?Reset@?$TArray@UStdAudioHierarchy@StdAudio@@@@QAEXXZ
+// FUNCTION: SHH 0x10c88fa0 ?Reset@?$TArray@UStdAudioHierarchy@StdAudio@@@@QAEXXZ // FUNCTION: SHH360 0x82bf28d8
 template void TArray<StdAudioHierarchy>::Reset();
-// FUNCTION: SHH 0x10c89060 ?Add@?$TArray@UStdAudioHierarchy@StdAudio@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x10c89060 ?Add@?$TArray@UStdAudioHierarchy@StdAudio@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82bf4d48
 template void TArray<StdAudioHierarchy>::Add(const TArray<StdAudioHierarchy>&);
-// FUNCTION: SHH 0x10c890f0 ?Add@?$TArray@UStdAudioHierarchy@StdAudio@@@@QAEHABUStdAudioHierarchy@StdAudio@@@Z
+// FUNCTION: SHH 0x10c890f0 ?Add@?$TArray@UStdAudioHierarchy@StdAudio@@@@QAEHABUStdAudioHierarchy@StdAudio@@@Z // FUNCTION: SHH360 0x82bf30c8
 template int TArray<StdAudioHierarchy>::Add(const StdAudioHierarchy&);
-// FUNCTION: SHH 0x10c892d0 ??1StdAudioHierarchy@StdAudio@@QAE@XZ
-// FUNCTION: SHH 0x10c89330 ??0StdAudioHierarchy@StdAudio@@QAE@ABU01@@Z
-// FUNCTION: SHH 0x10c893c0 ??0?$TArray@UStdAudioHierarchy@StdAudio@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10c892d0 ??1StdAudioHierarchy@StdAudio@@QAE@XZ // FUNCTION: SHH360 0x82beee10
+// FUNCTION: SHH 0x10c89330 ??0StdAudioHierarchy@StdAudio@@QAE@ABU01@@Z // FUNCTION: SHH360 0x82bf51d0
+// FUNCTION: SHH 0x10c893c0 ??0?$TArray@UStdAudioHierarchy@StdAudio@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82bf5160
 template TArray<StdAudioHierarchy>::TArray(const TArray<StdAudioHierarchy>&);
-// FUNCTION: SHH 0x10c89490 ?Erase@?$TArray@UStdAudioHierarchy@StdAudio@@@@QAEXPAUStdAudioHierarchy@StdAudio@@0@Z
+// FUNCTION: SHH 0x10c89490 ?Erase@?$TArray@UStdAudioHierarchy@StdAudio@@@@QAEXPAUStdAudioHierarchy@StdAudio@@0@Z // FUNCTION: SHH360 0x82bf4b30
 template void TArray<StdAudioHierarchy>::Erase(StdAudioHierarchy*, StdAudioHierarchy*);
-// FUNCTION: SHH 0x10c89580 ?SetAllocLength@?$TArray@UStdAudioHierarchy@StdAudio@@@@QAEXH@Z
+// FUNCTION: SHH 0x10c89580 ?SetAllocLength@?$TArray@UStdAudioHierarchy@StdAudio@@@@QAEXH@Z // FUNCTION: SHH360 0x82bf4c18
 template void TArray<StdAudioHierarchy>::SetAllocLength(int);
-// FUNCTION: SHH 0x10c896f0 ?Expand@?$TArray@UStdAudioHierarchy@StdAudio@@@@AAEXH@Z
+// FUNCTION: SHH 0x10c896f0 ?Expand@?$TArray@UStdAudioHierarchy@StdAudio@@@@AAEXH@Z // STUB: SHH360 0x82bf00c0
 template void TArray<StdAudioHierarchy>::Expand(int);
-// FUNCTION: SHH 0x10c89790 ?Erase@?$TArray@PAUStdAudioConfiguration@StdAudio@@@@QAEXPAPAUStdAudioConfiguration@StdAudio@@0@Z
+// FUNCTION: SHH 0x10c89790 ?Erase@?$TArray@PAUStdAudioConfiguration@StdAudio@@@@QAEXPAPAUStdAudioConfiguration@StdAudio@@0@Z // FUNCTION: SHH360 0x82bf17e0
 // FUNCTION: SHH 0x10c89870 ?Erase@?$TArray@PAUTResource_Base@@@@QAEXPAPAUTResource_Base@@0@Z
-// FUNCTION: SHH 0x10c89950 ??$Serialize@UStdAudioHierarchy@StdAudio@@@TXMLPropertyFormatter@@AAEXPBDAAUStdAudioHierarchy@StdAudio@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x10c89950 ??$Serialize@UStdAudioHierarchy@StdAudio@@@TXMLPropertyFormatter@@AAEXPBDAAUStdAudioHierarchy@StdAudio@@AAUTArchive@@@Z // STUB: SHH360 0x82bf56d8
 template void TXMLPropertyFormatter::Serialize<StdAudio::StdAudioHierarchy>(char const*, StdAudio::StdAudioHierarchy&, TArchive&);
 
-// FUNCTION: SHH 0x10c89af0 ??$XML_ElementList@UStdAudioHierarchy@StdAudio@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UStdAudioHierarchy@StdAudio@@@@H@Z
+// FUNCTION: SHH 0x10c89af0 ??$XML_ElementList@UStdAudioHierarchy@StdAudio@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UStdAudioHierarchy@StdAudio@@@@H@Z // STUB: SHH360 0x82bf5458
 template void TXMLPropertyFormatter::XML_ElementList<StdAudio::StdAudioHierarchy>(char const*, TArray<StdAudio::StdAudioHierarchy>&, int);
-// FUNCTION: SHH 0x10c89cf0 ??$XML_ElementList@UStdAudioHierarchy@StdAudio@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UStdAudioHierarchy@StdAudio@@@@H@Z
+// FUNCTION: SHH 0x10c89cf0 ??$XML_ElementList@UStdAudioHierarchy@StdAudio@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UStdAudioHierarchy@StdAudio@@@@H@Z // STUB: SHH360 0x82bf4fe0
 template void TXMLPropertyTextStreamReader::XML_ElementList<StdAudio::StdAudioHierarchy>(TXMLPropertyFormatter&, char const*, TArray<StdAudio::StdAudioHierarchy>&, int);
-// FUNCTION: SHH 0x10c89ec0 ??$XML_ElementList@UStdAudioHierarchy@StdAudio@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UStdAudioHierarchy@StdAudio@@@@H@Z
+// FUNCTION: SHH 0x10c89ec0 ??$XML_ElementList@UStdAudioHierarchy@StdAudio@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UStdAudioHierarchy@StdAudio@@@@H@Z // FUNCTION: SHH360 0x82bf5308
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<StdAudio::StdAudioHierarchy>(TXMLPropertyFormatter&, char const*, TArray<StdAudio::StdAudioHierarchy>&, int);
-// FUNCTION: SHH 0x10c8a010 ??$XML_ElementList@UStdAudioHierarchy@StdAudio@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UStdAudioHierarchy@StdAudio@@@@H@Z // Text writing of recursive hierarchy children still needs exact list helpers.
+// FUNCTION: SHH 0x10c8a010 ??$XML_ElementList@UStdAudioHierarchy@StdAudio@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UStdAudioHierarchy@StdAudio@@@@H@Z // Text writing of recursive hierarchy children still needs exact list helpers. // STUB: SHH360 0x82bf2db0
 template void TXMLPropertyTextStreamWriter::XML_ElementList<StdAudio::StdAudioHierarchy>(TXMLPropertyFormatter&, char const*, TArray<StdAudio::StdAudioHierarchy>&, int);
-// FUNCTION: SHH 0x10c8a1e0 ?SetLength@?$TArray@UStdAudioHierarchy@StdAudio@@@@QAEXHABUStdAudioHierarchy@StdAudio@@@Z
+// FUNCTION: SHH 0x10c8a1e0 ?SetLength@?$TArray@UStdAudioHierarchy@StdAudio@@@@QAEXHABUStdAudioHierarchy@StdAudio@@@Z // FUNCTION: SHH360 0x82bf5260
 template void TArray<StdAudioHierarchy>::SetLength(int, const StdAudioHierarchy&);
-// FUNCTION: SHH 0x10c8a320 ?At@?$TArray@UStdAudioHierarchy@StdAudio@@@@QAEAAUStdAudioHierarchy@StdAudio@@H@Z
+// FUNCTION: SHH 0x10c8a320 ?At@?$TArray@UStdAudioHierarchy@StdAudio@@@@QAEAAUStdAudioHierarchy@StdAudio@@H@Z // FUNCTION: SHH360 0x82bf0038
 template StdAudioHierarchy& TArray<StdAudioHierarchy>::At(int);
-// FUNCTION: SHH 0x10c8a410 ??$XML_DeserializeText@UStdAudioHierarchy@StdAudio@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUStdAudioHierarchy@StdAudio@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // The text reader overload needs SAX parser node and archive setup.
+// FUNCTION: SHH 0x10c8a410 ??$XML_DeserializeText@UStdAudioHierarchy@StdAudio@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUStdAudioHierarchy@StdAudio@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // The text reader overload needs SAX parser node and archive setup. // STUB: SHH360 0x82bf5b08
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<StdAudio::StdAudioHierarchy>(char const*, StdAudio::StdAudioHierarchy&, TTextReader&, TSaxParserInterface*);
 // FUNCTION: SHH 0x10c8a500 ?SetAllocLength@?$TArray@UTFileDependency@@@@QAEXH@Z
 // FUNCTION: SHH 0x10c8a6e0 ?Allocate@?$TArray@UTFileDependency@@@@CAPAUTFileDependency@@H@Z
-// FUNCTION: SHH 0x10c8a730 ?Allocate@?$TArray@UStdAudioHierarchy@StdAudio@@@@CAPAUStdAudioHierarchy@StdAudio@@H@Z
+// FUNCTION: SHH 0x10c8a730 ?Allocate@?$TArray@UStdAudioHierarchy@StdAudio@@@@CAPAUStdAudioHierarchy@StdAudio@@H@Z // FUNCTION: SHH360 0x82bf01a0
 template StdAudioHierarchy* TArray<StdAudioHierarchy>::Allocate(int);
-// FUNCTION: SHH 0x10c8a780 ?MoveToNewBuffer@?$TArray@UStdAudioHierarchy@StdAudio@@@@AAEXXZ
+// FUNCTION: SHH 0x10c8a780 ?MoveToNewBuffer@?$TArray@UStdAudioHierarchy@StdAudio@@@@AAEXXZ // FUNCTION: SHH360 0x82bf2818
 template void TArray<StdAudioHierarchy>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10c8a800 ??$Add@PBUStdAudioHierarchy@StdAudio@@@?$TArray@UStdAudioHierarchy@StdAudio@@@@QAEXPBUStdAudioHierarchy@StdAudio@@0@Z
+// FUNCTION: SHH 0x10c8a800 ??$Add@PBUStdAudioHierarchy@StdAudio@@@?$TArray@UStdAudioHierarchy@StdAudio@@@@QAEXPBUStdAudioHierarchy@StdAudio@@0@Z // FUNCTION: SHH360 0x82bf3230
 template void TArray<StdAudioHierarchy>::Add<const StdAudioHierarchy*>(const StdAudioHierarchy*, const StdAudioHierarchy*);
-// FUNCTION: SHH 0x10c8a840 ??$UninitializedCopy@PAUStdAudioHierarchy@StdAudio@@PAU12@@opt@@YAXPAUStdAudioHierarchy@StdAudio@@00@Z
+// FUNCTION: SHH 0x10c8a840 ??$UninitializedCopy@PAUStdAudioHierarchy@StdAudio@@PAU12@@opt@@YAXPAUStdAudioHierarchy@StdAudio@@00@Z // FUNCTION: SHH360 0x82bf18a8
 template void opt::UninitializedCopy<StdAudioHierarchy*, StdAudioHierarchy*>(StdAudioHierarchy*, StdAudioHierarchy*, StdAudioHierarchy*);
-// FUNCTION: SHH 0x10c8a900 ??$Serialize@UStdAudioHierarchy@StdAudio@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUStdAudioHierarchy@StdAudio@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x10c8a900 ??$Serialize@UStdAudioHierarchy@StdAudio@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUStdAudioHierarchy@StdAudio@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82bf5590
 template void TXMLPropertyTextStreamWriter::Serialize<StdAudio::StdAudioHierarchy>(TXMLPropertyFormatter&, char const*, StdAudio::StdAudioHierarchy&, TArchive&);
-// FUNCTION: SHH 0x10c8aa80 ??$Deserialize@UStdAudioHierarchy@StdAudio@@@TXMLPropertyFormatter@@AAEXPBDAAUStdAudioHierarchy@StdAudio@@PBUTXMLPropNodeLink@@@Z // The formatter still needs hierarchy node-link deserialization.
+// FUNCTION: SHH 0x10c8aa80 ??$Deserialize@UStdAudioHierarchy@StdAudio@@@TXMLPropertyFormatter@@AAEXPBDAAUStdAudioHierarchy@StdAudio@@PBUTXMLPropNodeLink@@@Z // The formatter still needs hierarchy node-link deserialization. // STUB: SHH360 0x82bf5770
 template void TXMLPropertyFormatter::Deserialize<StdAudio::StdAudioHierarchy>(char const*, StdAudio::StdAudioHierarchy&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x10c8ac60 ?Erase@?$TArray@UTFileDependency@@@@QAEXPAUTFileDependency@@0@Z
 // FUNCTION: SHH 0x10c8ad60 ??$Move@PAUTFileDependency@@PAU1@@opt@@YAXPAUTFileDependency@@00@Z
-// FUNCTION: SHH 0x10c8ae20 ??$MoveOpt@PAUStdAudioHierarchy@StdAudio@@PAU12@@detail@opt@@YAXPAUStdAudioHierarchy@StdAudio@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x10c8ae20 ??$MoveOpt@PAUStdAudioHierarchy@StdAudio@@PAU12@@detail@opt@@YAXPAUStdAudioHierarchy@StdAudio@@00U?$IsPODTag@$0A@@01@@Z // STUB: SHH360 0x82bf18f8

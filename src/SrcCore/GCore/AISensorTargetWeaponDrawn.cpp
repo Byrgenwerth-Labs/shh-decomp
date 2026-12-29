@@ -25,7 +25,7 @@
 
 
 
-bool TAISensorTargetWeaponDrawn::UpdateSensor() // FUNCTION: SHH 0x10695fc0
+bool TAISensorTargetWeaponDrawn::UpdateSensor() // FUNCTION: SHH 0x10695fc0 // FUNCTION: SHH360 0x8263cd70
 {
 
 

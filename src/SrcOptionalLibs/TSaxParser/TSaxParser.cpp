@@ -34,21 +34,21 @@ int TSaxParser::s_numParserAllocs;
 
 
 
-TSaxParser::TSaxParser() : m_pEventHandler(0) // FUNCTION: SHH 0x10cc8c60
+TSaxParser::TSaxParser() : m_pEventHandler(0) // FUNCTION: SHH 0x10cc8c60 // FUNCTION: SHH360 0x82c51ac8
 {
 }
 
 
 
 
-TSaxParser::~TSaxParser() // FUNCTION: SHH 0x10cc8c90
+TSaxParser::~TSaxParser() // FUNCTION: SHH 0x10cc8c90 // FUNCTION: SHH360 0x82c51ae0
 {
 }
 
 
 
 
-void TSaxParser::Set_EventHandler(TSaxXMLHandlerInterface* pEventHandler) // FUNCTION: SHH 0x10cc8cb0
+void TSaxParser::Set_EventHandler(TSaxXMLHandlerInterface* pEventHandler) // FUNCTION: SHH 0x10cc8cb0 // FUNCTION: SHH360 0x82c51af0
 {
 
 
@@ -60,7 +60,7 @@ void TSaxParser::Set_EventHandler(TSaxXMLHandlerInterface* pEventHandler) // FUN
 
 
 
-bool TSaxParser::Send_StartDocumentEvent() // FUNCTION: SHH 0x10cc8d70
+bool TSaxParser::Send_StartDocumentEvent() // FUNCTION: SHH 0x10cc8d70 // FUNCTION: SHH360 0x82c51b80
 {
 	if (m_pEventHandler)
 		return m_pEventHandler->Event_StartDocument();
@@ -70,7 +70,7 @@ bool TSaxParser::Send_StartDocumentEvent() // FUNCTION: SHH 0x10cc8d70
 
 
 
-bool TSaxParser::Send_EndDocumentEvent() // FUNCTION: SHH 0x10cc8da0
+bool TSaxParser::Send_EndDocumentEvent() // FUNCTION: SHH 0x10cc8da0 // FUNCTION: SHH360 0x82c51ba8
 {
 	if (m_pEventHandler)
 		return m_pEventHandler->Event_EndDocument();
@@ -80,7 +80,7 @@ bool TSaxParser::Send_EndDocumentEvent() // FUNCTION: SHH 0x10cc8da0
 
 
 
-bool TSaxParser::Send_StartElementEvent(const TSaxNode& node) // FUNCTION: SHH 0x10cc8dd0
+bool TSaxParser::Send_StartElementEvent(const TSaxNode& node) // FUNCTION: SHH 0x10cc8dd0 // FUNCTION: SHH360 0x82c51bd0
 {
 	if (m_pEventHandler)
 		return m_pEventHandler->Event_StartElement(node);
@@ -90,7 +90,7 @@ bool TSaxParser::Send_StartElementEvent(const TSaxNode& node) // FUNCTION: SHH 0
 
 
 
-bool TSaxParser::Send_EndElementEvent(const TString& nodeName) // FUNCTION: SHH 0x10cc8e10
+bool TSaxParser::Send_EndElementEvent(const TString& nodeName) // FUNCTION: SHH 0x10cc8e10 // FUNCTION: SHH360 0x82c51bf8
 {
 	if (m_pEventHandler)
 		return m_pEventHandler->Event_EndElement(nodeName);
@@ -100,7 +100,7 @@ bool TSaxParser::Send_EndElementEvent(const TString& nodeName) // FUNCTION: SHH 
 
 
 
-bool TSaxParser::Send_StringEvent(const TString& stringLiteral) // FUNCTION: SHH 0x10cc8e50
+bool TSaxParser::Send_StringEvent(const TString& stringLiteral) // FUNCTION: SHH 0x10cc8e50 // FUNCTION: SHH360 0x82c51c20
 {
 	if (m_pEventHandler)
 		return m_pEventHandler->Event_StringLiteral(stringLiteral);
@@ -110,7 +110,7 @@ bool TSaxParser::Send_StringEvent(const TString& stringLiteral) // FUNCTION: SHH
 
 
 
-bool TSaxParser::Send_ErrorEvent(TSaxXMLHandlerInterface::ErrorCodes errorCode, const TString& errorString) // FUNCTION: SHH 0x10cc8e90
+bool TSaxParser::Send_ErrorEvent(TSaxXMLHandlerInterface::ErrorCodes errorCode, const TString& errorString) // FUNCTION: SHH 0x10cc8e90 // FUNCTION: SHH360 0x82c51c48
 {
 	if (m_pEventHandler)
 	{
@@ -124,7 +124,7 @@ bool TSaxParser::Send_ErrorEvent(TSaxXMLHandlerInterface::ErrorCodes errorCode, 
 
 
 
-bool TSaxParser::Parse(TSaxXMLHandlerInterface* pEventHandler, TTextReader* pDataReader) // FUNCTION: SHH 0x10cc8ed0
+bool TSaxParser::Parse(TSaxXMLHandlerInterface* pEventHandler, TTextReader* pDataReader) // FUNCTION: SHH 0x10cc8ed0 // FUNCTION: SHH360 0x82c51ca0
 {
 	return Parse(pEventHandler, pDataReader->pBuffer, pDataReader->nBuffer);
 }
@@ -132,7 +132,7 @@ bool TSaxParser::Parse(TSaxXMLHandlerInterface* pEventHandler, TTextReader* pDat
 
 
 
-TSaxParserInterface* TSaxParser::CreateParser(SAX_PARSER_TYPES type) // FUNCTION: SHH 0x10cc8f00
+TSaxParserInterface* TSaxParser::CreateParser(SAX_PARSER_TYPES type) // FUNCTION: SHH 0x10cc8f00 // FUNCTION: SHH360 0x82c51cb8
 {
 	ASSERTMSG(type == SAX_PARSIFAL, "TSaxParser: Unknown parser type requested");
 
@@ -167,11 +167,11 @@ TSaxParserInterface* TSaxParser::CreateParser(SAX_PARSER_TYPES type) // FUNCTION
 
 
 
-void TSaxParser::DestroyParser(TSaxParserInterface* pParser) // FUNCTION: SHH 0x10cc8fa0
+void TSaxParser::DestroyParser(TSaxParserInterface* pParser) // FUNCTION: SHH 0x10cc8fa0 // FUNCTION: SHH360 0x82c51d38
 {
 
 	xml::DestroySaxParser(pParser);
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10cc9090 ??_GTSaxParser@@MAEPAXI@Z
+// FUNCTION: SHH 0x10cc9090 ??_GTSaxParser@@MAEPAXI@Z // FUNCTION: SHH360 0x82c51d40

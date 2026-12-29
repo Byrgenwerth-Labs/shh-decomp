@@ -14,17 +14,17 @@ struct GSound;
 struct char_script_Human : public char_script_BaseCharacter
 {
 	static TTypeInfoPrim GetRTTI() { return TTypeInfoPrim("char_script_Human", sizeof("char_script_Human"), 0); }
-	virtual TTypeInfoPrim GetTypeInfo() const { return GetRTTI(); } // FUNCTION: SHH 0x108d26b0
+	virtual TTypeInfoPrim GetTypeInfo() const { return GetRTTI(); } // FUNCTION: SHH 0x108d26b0 // STUB: SHH360 0x82c6bbb0
 	typedef char_script_BaseCharacter Parent;
-	virtual bool IsTypeOf(TTypeInfoPrim aTypeInfo) const { return GetRTTI() == aTypeInfo || Parent::IsTypeOf(aTypeInfo); } // FUNCTION: SHH 0x108d26e0
-	virtual TTypeInfoPrim GetParentTypeInfo() const { return Parent::GetRTTI(); } // FUNCTION: SHH 0x108d2760
+	virtual bool IsTypeOf(TTypeInfoPrim aTypeInfo) const { return GetRTTI() == aTypeInfo || Parent::IsTypeOf(aTypeInfo); } // FUNCTION: SHH 0x108d26e0 // STUB: SHH360 0x82c6bbe8
+	virtual TTypeInfoPrim GetParentTypeInfo() const { return Parent::GetRTTI(); } // FUNCTION: SHH 0x108d2760 // STUB: SHH360 0x82c6bc78
 	static const char* GetRTTIName();
-	virtual const char* GetTypeName() { return "char_script_Human"; } // FUNCTION: SHH 0x108d2790
+	virtual const char* GetTypeName() { return "char_script_Human"; } // FUNCTION: SHH 0x108d2790 // FUNCTION: SHH360 0x82c6ba38
 	static const char_script_Human* CheckRTTI();
 	typedef char_script_BaseCharacter parent;
-	char_script_Human(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x108cfc50
-	virtual const char* GetScriptName() const { return "Human"; } // FUNCTION: SHH 0x108d27b0
-	virtual void GetHierarchyNames(TArray<char const *>& names) { names.Add("Human"); names.Add("BaseCharacter"); names.Add("base"); } // FUNCTION: SHH 0x108d27d0
+	char_script_Human(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x108cfc50 // STUB: SHH360 0x82c6b858
+	virtual const char* GetScriptName() const { return "Human"; } // FUNCTION: SHH 0x108d27b0 // FUNCTION: SHH360 0x82c6ba48
+	virtual void GetHierarchyNames(TArray<char const *>& names) { names.Add("Human"); names.Add("BaseCharacter"); names.Add("base"); } // FUNCTION: SHH 0x108d27d0 // FUNCTION: SHH360 0x82c6e470
 	virtual void PreCache();
 	virtual void SetupClassInfo();
 	virtual void InitClassInfo();
@@ -237,7 +237,7 @@ struct char_script_Human : public char_script_BaseCharacter
 	bool Melee_IsMoveUnlocked(int iWeaponType, int iMove);
 	virtual void Melee_OfferAttacks();
 	virtual void Melee_OfferGroundAttacks();
-	virtual void Melee_OfferFinishers() {} // FUNCTION: SHH 0x108d3db0
+	virtual void Melee_OfferFinishers() {} // FUNCTION: SHH 0x108d3db0 // FUNCTION: SHH360 0x82c6ba58
 	virtual void Melee_OfferDefenses();
 	void Melee_DefenseRotateScaled(bool bDodgeRoll);
 	void Melee_DefenseOfferAttacks(int iWindowStart, int iWindowEnd, int iImmunityLevel);
@@ -306,25 +306,25 @@ struct char_script_Human : public char_script_BaseCharacter
 	bool Item_IsTempSelected() { return Item_Is1HTempSelected() || Item_Is2HTempSelected(); }
 	bool Item_Is1HMeleeInHand();
 	bool Item_Is2HMeleeInHand();
-	virtual bool Item_IsMeleeInHand() { return Item_Is1HMeleeInHand() || Item_Is2HMeleeInHand(); } // FUNCTION: SHH 0x108d3dc0
+	virtual bool Item_IsMeleeInHand() { return Item_Is1HMeleeInHand() || Item_Is2HMeleeInHand(); } // FUNCTION: SHH 0x108d3dc0 // FUNCTION: SHH360 0x82c6ba60
 	bool Item_Is1HTempInHand();
 	bool Item_Is2HTempInHand();
 	bool Item_IsTempInHand() { return Item_Is1HTempInHand() || Item_Is2HTempInHand(); }
 	bool Item_Is1HRangedInHand();
 	bool Item_Is2HRangedInHand();
-	virtual bool Item_IsRangedInHand() { return Item_Is1HRangedInHand() || Item_Is2HRangedInHand(); } // FUNCTION: SHH 0x108d3e10
+	virtual bool Item_IsRangedInHand() { return Item_Is1HRangedInHand() || Item_Is2HRangedInHand(); } // FUNCTION: SHH 0x108d3e10 // FUNCTION: SHH360 0x82c6bab8
 	virtual bool Item_IsWeaponInHand(int iWeaponType, int iTarget);
 	bool Item_IsShotgunInHand();
 	bool Item_IsFullAutoInHand();
 	void Valve_TurnStruggle();
 	void Valve_TurnStruggleReverse();
 	void PlayBreathingSounds();
-	virtual void InitCharacterSpecific() {} // FUNCTION: SHH 0x108d3e60
-	virtual void Flashlight_Suspend() {} // FUNCTION: SHH 0x108d3e70
-	virtual void Flashlight_Release() {} // FUNCTION: SHH 0x108d3e80
-	virtual void Flashlight_SetTargetToPrecision() {} // FUNCTION: SHH 0x108d3e90
-	virtual void Flashlight_SetSourceAndTargetToDefault() {} // FUNCTION: SHH 0x108d3ea0
-	virtual void Flashlight_EnableParticleFogHighlighting(bool b, float f) {} // FUNCTION: SHH 0x108d3eb0
+	virtual void InitCharacterSpecific() {} // FUNCTION: SHH 0x108d3e60 // FUNCTION: SHH360 0x82c6bb10
+	virtual void Flashlight_Suspend() {} // FUNCTION: SHH 0x108d3e70 // FUNCTION: SHH360 0x82c6bb18
+	virtual void Flashlight_Release() {} // FUNCTION: SHH 0x108d3e80 // FUNCTION: SHH360 0x82c6bb20
+	virtual void Flashlight_SetTargetToPrecision() {} // FUNCTION: SHH 0x108d3e90 // FUNCTION: SHH360 0x82c6bb28
+	virtual void Flashlight_SetSourceAndTargetToDefault() {} // FUNCTION: SHH 0x108d3ea0 // FUNCTION: SHH360 0x82c6bb30
+	virtual void Flashlight_EnableParticleFogHighlighting(bool b, float f) {} // FUNCTION: SHH 0x108d3eb0 // FUNCTION: SHH360 0x82c6bb38
 	static bool m_unDeadStripped;
 };
 

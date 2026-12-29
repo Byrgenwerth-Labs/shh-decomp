@@ -11,7 +11,7 @@
 
 struct IInvestigationFocusPoint : public IEntity
 {
-	INSTANCE_DECLARE(IInvestigationFocusPoint, IEntity, true) // FUNCTION: SHH 0x10e618d0 // FUNCTION: SHH 0x10e61900 // FUNCTION: SHH 0x10e61990 // FUNCTION: SHH 0x10e619c0 // FUNCTION: SHH 0x10e619e0
+	INSTANCE_DECLARE(IInvestigationFocusPoint, IEntity, true) // FUNCTION: SHH 0x10e618d0 // FUNCTION: SHH 0x10e61900 // FUNCTION: SHH 0x10e61990 // FUNCTION: SHH 0x10e619c0 // FUNCTION: SHH 0x10e619e0 // FUNCTION: SHH360 0x82b50b78 // FUNCTION: SHH360 0x82b50bb0 // FUNCTION: SHH360 0x82b50c40 // FUNCTION: SHH360 0x82b50af8 // FUNCTION: SHH360 0x82b50b08
 	enum TIPActionEnum
 	{
 		TYPE_NONE = -1,
@@ -43,7 +43,7 @@ struct IInvestigationFocusPoint : public IEntity
 	virtual const char* SlayEd_QueryDrawSpriteID();
 	virtual void UpdateIDLinks(TIDLinkHash& aIDLinkHash, unsigned int nUpdateTypes);
 	TIDString* GetInvitationTID() { return m_pStateMachine ? m_pStateMachine->GetInvitationTID() : 0; }
-	virtual void SetInvitation(TIDString invitation) { if (m_pStateMachine) m_pStateMachine->SetInvitationTID(invitation); } // FUNCTION: SHH 0x10e619f0
+	virtual void SetInvitation(TIDString invitation) { if (m_pStateMachine) m_pStateMachine->SetInvitationTID(invitation); } // FUNCTION: SHH 0x10e619f0 // FUNCTION: SHH360 0x82b50b10
 	virtual void DisplayInvitation();
 	virtual void RemoveInvitation();
 	virtual void RemoveAllMessages();

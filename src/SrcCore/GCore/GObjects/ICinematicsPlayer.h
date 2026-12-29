@@ -9,7 +9,7 @@ struct ICharacter;
 
 struct ICinematicsPlayer : public IEntity
 {
-	INSTANCE_DECLARE(ICinematicsPlayer, IEntity, true) // FUNCTION: SHH 0x1075da20 // FUNCTION: SHH 0x1075da50 // FUNCTION: SHH 0x1075dae0 // FUNCTION: SHH 0x1075db10 // FUNCTION: SHH 0x1075db30
+	INSTANCE_DECLARE(ICinematicsPlayer, IEntity, true) // FUNCTION: SHH 0x1075da20 // FUNCTION: SHH 0x1075da50 // FUNCTION: SHH 0x1075dae0 // FUNCTION: SHH 0x1075db10 // FUNCTION: SHH 0x1075db30 // FUNCTION: SHH360 0x826c7d20 // FUNCTION: SHH360 0x826c7d58 // FUNCTION: SHH360 0x826c7de8 // FUNCTION: SHH360 0x826c7ca8 // FUNCTION: SHH360 0x826c7cb8
 	ICinematicsPlayer();
 	virtual ~ICinematicsPlayer();
 	virtual bool Init();

@@ -19,7 +19,7 @@ struct TProjectileTemplateController {
 
 struct TProjectileManager : public IObject
 {
-	INSTANCE_DECLARE(TProjectileManager, IObject, false) // FUNCTION: SHH 0x104be140 // FUNCTION: SHH 0x104be170 // FUNCTION: SHH 0x104be1f0 // FUNCTION: SHH 0x104be220 // FUNCTION: SHH 0x104be240
+	INSTANCE_DECLARE(TProjectileManager, IObject, false) // FUNCTION: SHH 0x104be140 // FUNCTION: SHH 0x104be170 // FUNCTION: SHH 0x104be1f0 // FUNCTION: SHH 0x104be220 // FUNCTION: SHH 0x104be240 // FUNCTION: SHH360 0x824f7d30 // FUNCTION: SHH360 0x824f7d68 // FUNCTION: SHH360 0x824f7df8 // FUNCTION: SHH360 0x824f7d18 // FUNCTION: SHH360 0x824f7d28
 
 protected:
 	int m_projectileId;

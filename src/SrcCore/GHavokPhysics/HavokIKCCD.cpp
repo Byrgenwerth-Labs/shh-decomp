@@ -21,7 +21,7 @@ protected:
 
 
 
-THavokIKCCD::THavokIKCCD(void* skelInst) : TAnimationCallback(skelInst) // FUNCTION: SHH 0x10f8d240
+THavokIKCCD::THavokIKCCD(void* skelInst) : TAnimationCallback(skelInst) // FUNCTION: SHH 0x10f8d240 // FUNCTION: SHH360 0x829bc438
 
 {
 }
@@ -30,14 +30,14 @@ THavokIKCCD::THavokIKCCD(void* skelInst) : TAnimationCallback(skelInst) // FUNCT
 
 
 
-THavokIKCCD::~THavokIKCCD() // FUNCTION: SHH 0x10f8d280
+THavokIKCCD::~THavokIKCCD() // FUNCTION: SHH 0x10f8d280 // FUNCTION: SHH360 0x829bc350
 {
 }
 
 
 
 
-void THavokIKCCD::SolveCcdIK() // FUNCTION: SHH 0x10f8d2c0
+void THavokIKCCD::SolveCcdIK() // FUNCTION: SHH 0x10f8d2c0 // STUB: SHH360 0x829bc6a8
 {
 	THavokSkeletonInst* pInst = static_cast<THavokSkeletonInst*>(m_SkelInst);
 	ASSERT(pInst != NULL);
@@ -64,19 +64,19 @@ void THavokIKCCD::SolveCcdIK() // FUNCTION: SHH 0x10f8d2c0
 
 
 
-void THavokIKCCD::Update(float Elapsed) // FUNCTION: SHH 0x10f8d460
+void THavokIKCCD::Update(float Elapsed) // FUNCTION: SHH 0x10f8d460 // FUNCTION: SHH360 0x829bc828
 {
 	SolveCcdIK();
 }
 
-// FUNCTION: SHH 0x10f8d570 // Compiler-generated deleting destructor.
-// FUNCTION: SHH 0x10f8d510 // Compiler-generated animation callback deleting destructor.
+// FUNCTION: SHH 0x10f8d570 // Compiler-generated deleting destructor. // FUNCTION: SHH360 0x829bc458
+// FUNCTION: SHH 0x10f8d510 // Compiler-generated animation callback deleting destructor. // FUNCTION: SHH360 0x829bc2e8
 
-// FUNCTION: SHH 0x10f8d5b0 ??1hkaCcdIkSolver@@UAE@XZ
-// FUNCTION: SHH 0x10f8d5e0 ??0?$hkLocalArray@UIkConstraint@hkaCcdIkSolver@@@@QAE@H@Z // -4 bytes (getInstance temp)
+// FUNCTION: SHH 0x10f8d5b0 ??1hkaCcdIkSolver@@UAE@XZ // FUNCTION: SHH360 0x829bc370
+// FUNCTION: SHH 0x10f8d5e0 ??0?$hkLocalArray@UIkConstraint@hkaCcdIkSolver@@@@QAE@H@Z // -4 bytes (getInstance temp) // STUB: SHH360 0x829bc5a8
 // FUNCTION: SHH 0x10f8d6b0 ?allocateStack@hkThreadMemory@@QAEPAXH@Z
-// FUNCTION: SHH 0x10f8d720 ??1?$hkLocalArray@UIkConstraint@hkaCcdIkSolver@@@@QAE@XZ
-// FUNCTION: SHH 0x10f8d790 ??1?$hkArray@UIkConstraint@hkaCcdIkSolver@@@@QAE@XZ
-// FUNCTION: SHH 0x10f8d7b0 ??$hkDeallocateStack@UIkConstraint@hkaCcdIkSolver@@@@YAXPAUIkConstraint@hkaCcdIkSolver@@@Z
-// FUNCTION: SHH 0x10f8d800 ?reserve@?$hkArray@UIkConstraint@hkaCcdIkSolver@@@@QAEXH@Z
-// FUNCTION: SHH 0x10f8d880 ?releaseMemory@?$hkArray@UIkConstraint@hkaCcdIkSolver@@@@IAEXXZ
+// FUNCTION: SHH 0x10f8d720 ??1?$hkLocalArray@UIkConstraint@hkaCcdIkSolver@@@@QAE@XZ // STUB: SHH360 0x829bc638
+// FUNCTION: SHH 0x10f8d790 ??1?$hkArray@UIkConstraint@hkaCcdIkSolver@@@@QAE@XZ // STUB: SHH360 0x829bc510
+// FUNCTION: SHH 0x10f8d7b0 ??$hkDeallocateStack@UIkConstraint@hkaCcdIkSolver@@@@YAXPAUIkConstraint@hkaCcdIkSolver@@@Z // STUB: SHH360 0x829bc3f0
+// FUNCTION: SHH 0x10f8d800 ?reserve@?$hkArray@UIkConstraint@hkaCcdIkSolver@@@@QAEXH@Z // FUNCTION: SHH360 0x829bc4b0
+// FUNCTION: SHH 0x10f8d880 ?releaseMemory@?$hkArray@UIkConstraint@hkaCcdIkSolver@@@@IAEXXZ // STUB: SHH360 0x829bc4e0

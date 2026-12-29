@@ -25,7 +25,7 @@ TAICondition_Obj_GetProximityToObject* TAICondition_Obj_GetProximityToObject::s_
 
 
 
-bool TAICondition_Util_VarTest::Evaluate(TAI* pAI, TAIConditionControllerBase* pCondition) // FUNCTION: SHH 0x10628b90
+bool TAICondition_Util_VarTest::Evaluate(TAI* pAI, TAIConditionControllerBase* pCondition) // FUNCTION: SHH 0x10628b90 // FUNCTION: SHH360 0x825edfe0
 { ASSERT(pAI);
 
 	return static_cast<TAIConditionController_Var*>(pCondition)->m_variable.DoTest(pAI->m_pCharacter);
@@ -37,7 +37,7 @@ bool TAICondition_Util_VarTest::Evaluate(TAI* pAI, TAIConditionControllerBase* p
 
 
 
-float TAICondition_Util_RandPercent::Evaluate(TAI* pAI, TAIConditionControllerBase* pCondition) // FUNCTION: SHH 0x10628be0
+float TAICondition_Util_RandPercent::Evaluate(TAI* pAI, TAIConditionControllerBase* pCondition) // FUNCTION: SHH 0x10628be0 // FUNCTION: SHH360 0x825ee040
 { ASSERT(pAI);
 
 	return TGO::RandInRange(0.0f, 100.0f);
@@ -49,7 +49,7 @@ float TAICondition_Util_RandPercent::Evaluate(TAI* pAI, TAIConditionControllerBa
 
 
 
-bool TAICondition_Inv_ItemInInventory::Evaluate(TAI* pAI, TAIConditionControllerBase* pCondition) // FUNCTION: SHH 0x10628c30
+bool TAICondition_Inv_ItemInInventory::Evaluate(TAI* pAI, TAIConditionControllerBase* pCondition) // FUNCTION: SHH 0x10628c30 // STUB: SHH360 0x825ee098
 { ASSERT(pAI);
 
 	if (pCondition->m_dArguments.Length() > 0 && 0 >= 0)
@@ -71,7 +71,7 @@ bool TAICondition_Inv_ItemInInventory::Evaluate(TAI* pAI, TAIConditionController
 
 
 
-bool TAICondition_Obj_CheckProximityToObject::Evaluate(TAI* pAI, TAIConditionControllerBase* pCondition) // FUNCTION: SHH 0x10628d40
+bool TAICondition_Obj_CheckProximityToObject::Evaluate(TAI* pAI, TAIConditionControllerBase* pCondition) // FUNCTION: SHH 0x10628d40 // FUNCTION: SHH360 0x825ee1e0
 { ASSERT(pAI);
 
 	if (!(pCondition->m_dArguments.Length() > 0 && 0 >= 0) || !(pCondition->m_dArguments.Length() > 1 && 1 >= 0))
@@ -99,7 +99,7 @@ bool TAICondition_Obj_CheckProximityToObject::Evaluate(TAI* pAI, TAIConditionCon
 
 
 
-float TAICondition_Obj_GetProximityToObject::Evaluate(TAI* pAI, TAIConditionControllerBase* pCondition) // FUNCTION: SHH 0x10628e90
+float TAICondition_Obj_GetProximityToObject::Evaluate(TAI* pAI, TAIConditionControllerBase* pCondition) // FUNCTION: SHH 0x10628e90 // FUNCTION: SHH360 0x825ee3d0
 { ASSERT(pAI);
 
 	if (!(pCondition->m_dArguments.Length() > 0 && 0 >= 0))

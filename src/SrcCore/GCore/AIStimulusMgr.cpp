@@ -38,11 +38,11 @@
 
 
 
-void TAIStimulusRecordCreateStruct::Save() // FUNCTION: SHH 0x1060bed0
+void TAIStimulusRecordCreateStruct::Save() // FUNCTION: SHH 0x1060bed0 // FUNCTION: SHH360 0x825d9ce0
 {
 }
 
-void TAIStimulusRecordCreateStruct::Load() // FUNCTION: SHH 0x1060bee0
+void TAIStimulusRecordCreateStruct::Load() // FUNCTION: SHH 0x1060bee0 // FUNCTION: SHH360 0x825d9ce8
 {
 }
 
@@ -60,7 +60,7 @@ void TAIStimulusRecordCreateStruct::Load() // FUNCTION: SHH 0x1060bee0
 
 
 
-TAIStimulusRecord::TAIStimulusRecord() // FUNCTION: SHH 0x1060bef0
+TAIStimulusRecord::TAIStimulusRecord() // FUNCTION: SHH 0x1060bef0 // FUNCTION: SHH360 0x825da910
 {
 	m_eStimulusType = STIMTYPE_INVALID;
 	m_stimulusID = (unsigned int)(-1);
@@ -83,7 +83,7 @@ TAIStimulusRecord::TAIStimulusRecord() // FUNCTION: SHH 0x1060bef0
 
 
 
-TAIStimulusRecord::~TAIStimulusRecord() // FUNCTION: SHH 0x1060c150
+TAIStimulusRecord::~TAIStimulusRecord() // FUNCTION: SHH 0x1060c150 // FUNCTION: SHH360 0x825da758
 {
 }
 
@@ -95,7 +95,7 @@ TAIStimulusRecord::~TAIStimulusRecord() // FUNCTION: SHH 0x1060c150
 
 
 
-bool TAIStimulusRecord::IsAIResponding(unsigned int hObject) const // FUNCTION: SHH 0x1060c1b0
+bool TAIStimulusRecord::IsAIResponding(unsigned int hObject) const // FUNCTION: SHH 0x1060c1b0 // FUNCTION: SHH360 0x825da558
 {
 	for (int iResponder = 0; iResponder < m_dCurResponders.Length(); ++iResponder)
 	{
@@ -117,7 +117,7 @@ bool TAIStimulusRecord::IsAIResponding(unsigned int hObject) const // FUNCTION: 
 
 
 
-void TAIStimulusRecord::ClearResponder(unsigned int hObject) // FUNCTION: SHH 0x1060c210
+void TAIStimulusRecord::ClearResponder(unsigned int hObject) // FUNCTION: SHH 0x1060c210 // FUNCTION: SHH360 0x825daab0
 {
 	unsigned int* itResponder;
 	for (itResponder = m_dCurResponders.Begin(); itResponder != m_dCurResponders.End(); ++itResponder)
@@ -137,11 +137,11 @@ void TAIStimulusRecord::ClearResponder(unsigned int hObject) // FUNCTION: SHH 0x
 
 
 
-void TAIStimulusRecord::Save() // FUNCTION: SHH 0x1060c280
+void TAIStimulusRecord::Save() // FUNCTION: SHH 0x1060c280 // FUNCTION: SHH360 0x825d9cf0
 {
 }
 
-void TAIStimulusRecord::Load() // FUNCTION: SHH 0x1060c290
+void TAIStimulusRecord::Load() // FUNCTION: SHH 0x1060c290 // FUNCTION: SHH360 0x825d9cf8
 {
 }
 
@@ -154,7 +154,7 @@ void TAIStimulusRecord::Load() // FUNCTION: SHH 0x1060c290
 
 
 
-TAIStimulusMgr::TAIStimulusMgr() // FUNCTION: SHH 0x1060c2a0
+TAIStimulusMgr::TAIStimulusMgr() // FUNCTION: SHH 0x1060c2a0 // FUNCTION: SHH360 0x825da7a0
 {
 	m_nCycle = 0;
 	m_nNextStimulusID = 0;
@@ -174,7 +174,7 @@ TAIStimulusMgr::TAIStimulusMgr() // FUNCTION: SHH 0x1060c2a0
 
 
 
-TAIStimulusMgr::~TAIStimulusMgr() // FUNCTION: SHH 0x1060c360
+TAIStimulusMgr::~TAIStimulusMgr() // FUNCTION: SHH 0x1060c360 // FUNCTION: SHH360 0x825dab20
 {
 	TAIDatabaseMgr::GetInstance()->UnRegisterNotifyOnRefresh(this);
 	TermStimulusMgr();
@@ -189,11 +189,11 @@ TAIStimulusMgr::~TAIStimulusMgr() // FUNCTION: SHH 0x1060c360
 
 
 
-void TAIStimulusMgr::Save() // FUNCTION: SHH 0x1060c410
+void TAIStimulusMgr::Save() // FUNCTION: SHH 0x1060c410 // FUNCTION: SHH360 0x825d9d00
 {
 }
 
-void TAIStimulusMgr::Load() // FUNCTION: SHH 0x1060c420
+void TAIStimulusMgr::Load() // FUNCTION: SHH 0x1060c420 // FUNCTION: SHH360 0x825d9d08
 {
 }
 
@@ -207,7 +207,7 @@ void TAIStimulusMgr::Load() // FUNCTION: SHH 0x1060c420
 
 
 
-void TAIStimulusMgr::InitStimulusMgr() // FUNCTION: SHH 0x1060c430
+void TAIStimulusMgr::InitStimulusMgr() // FUNCTION: SHH 0x1060c430 // FUNCTION: SHH360 0x825da158
 {
 	m_pStimuliListHead = 0;
 	m_nCycle = 0;
@@ -237,7 +237,7 @@ void TAIStimulusMgr::InitStimulusMgr() // FUNCTION: SHH 0x1060c430
 
 
 
-void TAIStimulusMgr::TermStimulusMgr() // FUNCTION: SHH 0x1060c4b0
+void TAIStimulusMgr::TermStimulusMgr() // FUNCTION: SHH 0x1060c4b0 // FUNCTION: SHH360 0x825da890
 {
 	ClearStimuli();
 	m_dSensing.Reset();
@@ -249,7 +249,7 @@ void TAIStimulusMgr::TermStimulusMgr() // FUNCTION: SHH 0x1060c4b0
 
 
 
-void TAIStimulusMgr::ClearStimuli() // FUNCTION: SHH 0x1060c4d0
+void TAIStimulusMgr::ClearStimuli() // FUNCTION: SHH 0x1060c4d0 // FUNCTION: SHH360 0x825da1a0
 {
 	TAIStimulusRecord* pNextRecord;
 	while (m_pStimuliListHead)
@@ -272,7 +272,7 @@ void TAIStimulusMgr::ClearStimuli() // FUNCTION: SHH 0x1060c4d0
 
 
 
-void TAIStimulusMgr::AddSensingObject(TAI* pSensing) // FUNCTION: SHH 0x1060c530
+void TAIStimulusMgr::AddSensingObject(TAI* pSensing) // FUNCTION: SHH 0x1060c530 // FUNCTION: SHH360 0x825db0d0
 {
 	if (!pSensing)
 	{
@@ -283,7 +283,7 @@ void TAIStimulusMgr::AddSensingObject(TAI* pSensing) // FUNCTION: SHH 0x1060c530
 }
 
 
-void TAIStimulusMgr::RemoveSensingObject(TAI* pSensing) // FUNCTION: SHH 0x1060c5e0
+void TAIStimulusMgr::RemoveSensingObject(TAI* pSensing) // FUNCTION: SHH 0x1060c5e0 // FUNCTION: SHH360 0x825dabd8
 {
 	if (!pSensing)
 	{
@@ -313,7 +313,7 @@ void TAIStimulusMgr::RemoveSensingObject(TAI* pSensing) // FUNCTION: SHH 0x1060c
 
 
 
-unsigned int TAIStimulusMgr::GetNextStimulusID() // FUNCTION: SHH 0x1060c6e0
+unsigned int TAIStimulusMgr::GetNextStimulusID() // FUNCTION: SHH 0x1060c6e0 // FUNCTION: SHH360 0x825d9d10
 {
 	return m_nNextStimulusID++;
 }
@@ -327,7 +327,7 @@ unsigned int TAIStimulusMgr::GetNextStimulusID() // FUNCTION: SHH 0x1060c6e0
 
 
 
-TAIStimulusRecord* TAIStimulusMgr::AllocateStimulusRecord() // FUNCTION: SHH 0x1060c710
+TAIStimulusRecord* TAIStimulusMgr::AllocateStimulusRecord() // FUNCTION: SHH 0x1060c710 // FUNCTION: SHH360 0x825db458
 {
 	TAIStimulusRecord* pNewRec = 0;
 	Mem_PushCategory("AI_AI_MEMCAT_PLANNER", MEMORYGROUP_PROGRAMMING);
@@ -353,7 +353,7 @@ TAIStimulusRecord* TAIStimulusMgr::AllocateStimulusRecord() // FUNCTION: SHH 0x1
 
 
 
-unsigned int TAIStimulusMgr::RegisterStimulus(const TAIStimulusRecordCreateStruct& desc) // FUNCTION: SHH 0x1060c760
+unsigned int TAIStimulusMgr::RegisterStimulus(const TAIStimulusRecordCreateStruct& desc) // FUNCTION: SHH 0x1060c760 // STUB: SHH360 0x825db4b8
 {
 
 	if (m_bStimulusCriticalSection)
@@ -478,7 +478,7 @@ unsigned int TAIStimulusMgr::RegisterStimulus(const TAIStimulusRecordCreateStruc
 
 
 
-void TAIStimulusMgr::InsertStimulusRecord(TAIStimulusRecord* pStimulusRecord) // FUNCTION: SHH 0x1060d060
+void TAIStimulusMgr::InsertStimulusRecord(TAIStimulusRecord* pStimulusRecord) // FUNCTION: SHH 0x1060d060 // FUNCTION: SHH360 0x825d9d28
 {
 	if (!pStimulusRecord)
 	{
@@ -529,7 +529,7 @@ void TAIStimulusMgr::InsertStimulusRecord(TAIStimulusRecord* pStimulusRecord) //
 
 
 
-void TAIStimulusMgr::RemoveStimulus(unsigned int stimulusID) // FUNCTION: SHH 0x1060d110
+void TAIStimulusMgr::RemoveStimulus(unsigned int stimulusID) // FUNCTION: SHH 0x1060d110 // FUNCTION: SHH360 0x825da270
 {
 
 
@@ -579,7 +579,7 @@ void TAIStimulusMgr::RemoveStimulus(unsigned int stimulusID) // FUNCTION: SHH 0x
 
 
 
-bool TAIStimulusMgr::StimulusExists(unsigned int stimulusID) // FUNCTION: SHH 0x1060d230
+bool TAIStimulusMgr::StimulusExists(unsigned int stimulusID) // FUNCTION: SHH 0x1060d230 // FUNCTION: SHH360 0x825da348
 {
 	return GetStimulusRecord(stimulusID) != 0;
 }
@@ -592,7 +592,7 @@ bool TAIStimulusMgr::StimulusExists(unsigned int stimulusID) // FUNCTION: SHH 0x
 
 
 
-unsigned int TAIStimulusMgr::GetStimulusRecordCount() const // FUNCTION: SHH 0x1060d250
+unsigned int TAIStimulusMgr::GetStimulusRecordCount() const // FUNCTION: SHH 0x1060d250 // FUNCTION: SHH360 0x825d9d90
 {
 	return m_nNumStimuli;
 }
@@ -608,7 +608,7 @@ unsigned int TAIStimulusMgr::GetStimulusRecordCount() const // FUNCTION: SHH 0x1
 
 
 
-TAIStimulusRecord* TAIStimulusMgr::GetStimulusRecord(unsigned int stimulusID) // FUNCTION: SHH 0x1060d270
+TAIStimulusRecord* TAIStimulusMgr::GetStimulusRecord(unsigned int stimulusID) // FUNCTION: SHH 0x1060d270 // FUNCTION: SHH360 0x825d9d98
 {
 	TAIStimulusRecord* pStim = m_pStimuliListHead;
 	while (pStim)
@@ -637,7 +637,7 @@ TAIStimulusRecord* TAIStimulusMgr::GetStimulusRecord(unsigned int stimulusID) //
 
 
 
-TAIStimulusRecord* TAIStimulusMgr::GetStimulusRecord(EAIStimulusType eStimType, unsigned int hStimulusTarget) // FUNCTION: SHH 0x1060d2b0
+TAIStimulusRecord* TAIStimulusMgr::GetStimulusRecord(EAIStimulusType eStimType, unsigned int hStimulusTarget) // FUNCTION: SHH 0x1060d2b0 // FUNCTION: SHH360 0x825d9dc8
 {
 	TAIStimulusRecord* pStim = m_pStimuliListHead;
 	while (pStim)
@@ -666,7 +666,7 @@ TAIStimulusRecord* TAIStimulusMgr::GetStimulusRecord(EAIStimulusType eStimType, 
 
 
 
-unsigned int TAIStimulusMgr::GetNumResponders(unsigned int stimulusID) // FUNCTION: SHH 0x1060d300
+unsigned int TAIStimulusMgr::GetNumResponders(unsigned int stimulusID) // FUNCTION: SHH 0x1060d300 // FUNCTION: SHH360 0x825da380
 {
 	ASSERTMSG(stimulusID == (-1), "TAISTimulusMgr::GetNumResponders: Invalid stimulus ID"); // Original quirk: inverted condition and typo in class name.
 
@@ -687,7 +687,7 @@ unsigned int TAIStimulusMgr::GetNumResponders(unsigned int stimulusID) // FUNCTI
 
 
 
-void TAIStimulusMgr::ClearResponder(unsigned int stimulusID, unsigned int hResponder) // FUNCTION: SHH 0x1060d430
+void TAIStimulusMgr::ClearResponder(unsigned int stimulusID, unsigned int hResponder) // FUNCTION: SHH 0x1060d430 // FUNCTION: SHH360 0x825daca8
 {
 	ASSERTMSG(stimulusID != (-1), "TAIStimulusMgr::ClearResponder(): Invalid stimulus ID.");
 
@@ -709,7 +709,7 @@ void TAIStimulusMgr::ClearResponder(unsigned int stimulusID, unsigned int hRespo
 
 
 
-void TAIStimulusMgr::IgnoreStimulusByTarget(unsigned int hAI, EAIStimulusType eStimType, unsigned int hStimulusTarget) // FUNCTION: SHH 0x1060d4f0
+void TAIStimulusMgr::IgnoreStimulusByTarget(unsigned int hAI, EAIStimulusType eStimType, unsigned int hStimulusTarget) // FUNCTION: SHH 0x1060d4f0 // FUNCTION: SHH360 0x825dad50
 {
 	TAIStimulusRecord* pStimRec = m_pStimuliListHead;
 	while (pStimRec)
@@ -734,7 +734,7 @@ void TAIStimulusMgr::IgnoreStimulusByTarget(unsigned int hAI, EAIStimulusType eS
 
 
 
-void TAIStimulusMgr::Update() // FUNCTION: SHH 0x1060d550
+void TAIStimulusMgr::Update() // FUNCTION: SHH 0x1060d550 // STUB: SHH360 0x825db148
 {
 
 	float fCurTime = TAITools::GetElapsedTime();
@@ -841,7 +841,7 @@ void TAIStimulusMgr::Update() // FUNCTION: SHH 0x1060d550
 
 
 
-void TAIStimulusMgr::UpdateSensingList() // FUNCTION: SHH 0x1060d910
+void TAIStimulusMgr::UpdateSensingList() // FUNCTION: SHH 0x1060d910 // FUNCTION: SHH360 0x825dadc0
 {
 	TAI* pSensing = 0;
 	bool bNewSenseCycle = false;
@@ -993,7 +993,7 @@ void TAIStimulusMgr::UpdateSensingList() // FUNCTION: SHH 0x1060d910
 
 
 
-bool TAIStimulusMgr::CanSense(TAI* pSensing, TAIStimulusRecord* pRecord) // FUNCTION: SHH 0x1060dc00
+bool TAIStimulusMgr::CanSense(TAI* pSensing, TAIStimulusRecord* pRecord) // FUNCTION: SHH 0x1060dc00 // FUNCTION: SHH360 0x825da620
 {
 
 	ASSERTMSG(pSensing, "TAIStimulusMgr::CanSense(): Invalid sensing object (NULL)");
@@ -1042,7 +1042,7 @@ bool TAIStimulusMgr::CanSense(TAI* pSensing, TAIStimulusRecord* pRecord) // FUNC
 
 
 
-void TAIStimulusMgr::RenderDebug(TAI* pAI) const // FUNCTION: SHH 0x1060dda0
+void TAIStimulusMgr::RenderDebug(TAI* pAI) const // FUNCTION: SHH 0x1060dda0 // FUNCTION: SHH360 0x825d9e00
 {
 }
 
@@ -1054,7 +1054,7 @@ void TAIStimulusMgr::RenderDebug(TAI* pAI) const // FUNCTION: SHH 0x1060dda0
 
 
 
-void TAIStimulusMgr::DebugText(TString& text, TAI* pAI) const // FUNCTION: SHH 0x1060ddb0
+void TAIStimulusMgr::DebugText(TString& text, TAI* pAI) const // FUNCTION: SHH 0x1060ddb0 // FUNCTION: SHH360 0x825d9e08
 {
 	text.Set("Stimuli: %d", m_nNumStimuli);
 }
@@ -1062,32 +1062,32 @@ void TAIStimulusMgr::DebugText(TString& text, TAI* pAI) const // FUNCTION: SHH 0
 
 
 
-void TAIStimulusMgr::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x1060dde0
+void TAIStimulusMgr::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x1060dde0 // FUNCTION: SHH360 0x825da458
 {
 	ClearStimuli();
 }
 
-// FUNCTION: SHH 0x1060e5c0 ??_GTAIStimulusRecord@@UAEPAXI@Z
+// FUNCTION: SHH 0x1060e5c0 ??_GTAIStimulusRecord@@UAEPAXI@Z // FUNCTION: SHH360 0x825daa40
 
-// FUNCTION: SHH 0x1060e600 ??_ETAIStimulusMgr@@MAEPAXI@Z
+// FUNCTION: SHH 0x1060e600 ??_ETAIStimulusMgr@@MAEPAXI@Z // FUNCTION: SHH360 0x825db080
 
 
-// FUNCTION: SHH 0x1060e640 ?OnHeapSwitch@?$TSimplePool@UTAIStimulusRecord@@@@UAEXXZ
+// FUNCTION: SHH 0x1060e640 ?OnHeapSwitch@?$TSimplePool@UTAIStimulusRecord@@@@UAEXXZ // FUNCTION: SHH360 0x825d9e80
 template void TSimplePool<TAIStimulusRecord>::OnHeapSwitch();
-// FUNCTION: SHH 0x1060e670 ?OnHeapReset@?$TSimplePool@UTAIStimulusRecord@@@@UAEXXZ
+// FUNCTION: SHH 0x1060e670 ?OnHeapReset@?$TSimplePool@UTAIStimulusRecord@@@@UAEXXZ // FUNCTION: SHH360 0x825da460
 template void TSimplePool<TAIStimulusRecord>::OnHeapReset();
-// FUNCTION: SHH 0x1060e6c0 ??0?$TSimplePool@UTAIStimulusRecord@@@@QAE@XZ
+// FUNCTION: SHH 0x1060e6c0 ??0?$TSimplePool@UTAIStimulusRecord@@@@QAE@XZ // FUNCTION: SHH360 0x825d9e20
 template TSimplePool<TAIStimulusRecord>::TSimplePool();
-// FUNCTION: SHH 0x1060e780 ??1?$TSimplePool@UTAIStimulusRecord@@@@UAE@XZ
+// FUNCTION: SHH 0x1060e780 ??1?$TSimplePool@UTAIStimulusRecord@@@@UAE@XZ // FUNCTION: SHH360 0x825da4a0
 template TSimplePool<TAIStimulusRecord>::~TSimplePool();
-// FUNCTION: SHH 0x1060e800 ?Alloc@?$TSimplePool@UTAIStimulusRecord@@@@QAEPAUTAIStimulusRecord@@XZ
+// FUNCTION: SHH 0x1060e800 ?Alloc@?$TSimplePool@UTAIStimulusRecord@@@@QAEPAUTAIStimulusRecord@@XZ // STUB: SHH360 0x825db3e0
 template TAIStimulusRecord* TSimplePool<TAIStimulusRecord>::Alloc();
-// FUNCTION: SHH 0x1060e8d0 ?Free@?$TSimplePool@UTAIStimulusRecord@@@@QAEXPAUTAIStimulusRecord@@@Z
+// FUNCTION: SHH 0x1060e8d0 ?Free@?$TSimplePool@UTAIStimulusRecord@@@@QAEXPAUTAIStimulusRecord@@@Z // FUNCTION: SHH360 0x825d9e98
 template void TSimplePool<TAIStimulusRecord>::Free(TAIStimulusRecord*);
-// FUNCTION: SHH 0x1060e9c0 ?Reset@?$TSimplePool@UTAIStimulusRecord@@@@QAEXXZ
+// FUNCTION: SHH 0x1060e9c0 ?Reset@?$TSimplePool@UTAIStimulusRecord@@@@QAEXXZ // FUNCTION: SHH360 0x825d9f30
 template void TSimplePool<TAIStimulusRecord>::Reset();
-// FUNCTION: SHH 0x1060eb20 ??_G?$TSimplePool@UTAIStimulusRecord@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1060ebc0 ?GetMemory@?$TSimplePool@UTAIStimulusRecord@@@@AAEPAUSimplePoolNode@1@XZ
+// FUNCTION: SHH 0x1060eb20 ??_G?$TSimplePool@UTAIStimulusRecord@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825da4e8
+// FUNCTION: SHH 0x1060ebc0 ?GetMemory@?$TSimplePool@UTAIStimulusRecord@@@@AAEPAUSimplePoolNode@1@XZ // STUB: SHH360 0x825da098
 template TSimplePool<TAIStimulusRecord>::SimplePoolNode* TSimplePool<TAIStimulusRecord>::GetMemory();
 
 

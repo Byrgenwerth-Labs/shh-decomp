@@ -7,10 +7,29 @@
 
 static uint16_t rd16(const uint8_t *p) { return (uint16_t)(p[0] | p[1] << 8); }
 static uint32_t rd32(const uint8_t *p) { return (uint32_t)(p[0] | p[1] << 8 | p[2] << 16 | (uint32_t)p[3] << 24); }
+static uint32_t rd32be(const uint8_t *p) { return ((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) | ((uint32_t)p[2] << 8) | p[3]; }
+static void wr32le(uint8_t *p, uint32_t v) { p[0] = (uint8_t)v; p[1] = (uint8_t)(v >> 8); p[2] = (uint8_t)(v >> 16); p[3] = (uint8_t)(v >> 24); }
+static void wr32be(uint8_t *p, uint32_t v) { p[0] = (uint8_t)(v >> 24); p[1] = (uint8_t)(v >> 16); p[2] = (uint8_t)(v >> 8); p[3] = (uint8_t)v; }
+
+bool pe_is_ppc(const PeImage *pe) { return pe && pe->machine == 0x1f2; }
+uint32_t pe_rd32(const PeImage *pe, const uint8_t *p) { return pe_is_ppc(pe) ? rd32be(p) : rd32(p); }
+void pe_wr32(const PeImage *pe, uint8_t *p, uint32_t v) { if (pe_is_ppc(pe)) wr32be(p, v); else wr32le(p, v); }
 
 static int cmp_u64(const void *a, const void *b)
 {
     uint64_t x = *(const uint64_t *)a, y = *(const uint64_t *)b;
+    return x < y ? -1 : x > y;
+}
+
+static int cmp_ppc_reloc(const void *a, const void *b)
+{
+    uint32_t x = ((const PePpcReloc *)a)->va, y = ((const PePpcReloc *)b)->va;
+    return x < y ? -1 : x > y;
+}
+
+static int cmp_pdata(const void *a, const void *b)
+{
+    uint32_t x = ((const PePdata *)a)->begin_va, y = ((const PePdata *)b)->begin_va;
     return x < y ? -1 : x > y;
 }
 
@@ -44,21 +63,59 @@ void pe_load(PeImage *pe, const char *path)
         int64_t off = pe_va_to_off(pe, pe->image_base + reloc_rva);
         if (off < 0) die("%s: .reloc not in file", path);
         VEC(uint32_t) v = {0};
+        VEC(PePpcReloc) pv = {0};
         const uint8_t *p = pe->data + off, *end = p + reloc_size;
         while (p + 8 <= end) {
             uint32_t page = rd32(p), bsize = rd32(p + 4);
             if (bsize < 8) break;
-            for (uint32_t k = 8; k + 2 <= bsize; k += 2) {
+            for (uint32_t k = 8; k + 2 <= bsize;) {
                 uint16_t e = rd16(p + k);
-                if ((e >> 12) == 3) VEC_PUSH(v, pe->image_base + page + (e & 0xfff));
+                k += 2;
+                uint8_t typ = (uint8_t)(e >> 12);
+                uint32_t va = pe->image_base + page + (e & 0xfff);
+                if (typ == 3) VEC_PUSH(v, va);
+                else if (typ == 4 && k + 2 <= bsize) {
+                    PePpcReloc pr = {va, 4, (int16_t)rd16(p + k)};
+                    k += 2;
+                    VEC_PUSH(pv, pr);
+                } else if (typ == 1 || typ == 2) {
+                    PePpcReloc pr = {va, typ, 0};
+                    VEC_PUSH(pv, pr);
+                }
             }
             p += bsize;
         }
         sort_u32(v.data, v.len);
         pe->reloc_va = v.data;
         pe->nreloc = v.len;
+        if (pv.len > 1) qsort(pv.data, pv.len, sizeof(PePpcReloc), cmp_ppc_reloc);
+        pe->ppc_reloc = pv.data;
+        pe->nppc_reloc = pv.len;
     }
-    // Incremental-linking thunks: consecutive E9 rel32 at the start of the first code section.
+    if (pe_is_ppc(pe)) {
+        // Parse .pdata (big-endian RUNTIME_FUNCTION: begin_va, info; bits 8..29 of info = length in instructions).
+        for (int i = 0; i < pe->nsec; i++) {
+            if (strcmp(pe->sec[i].name, ".pdata") || !pe->sec[i].raw_size) continue;
+            uint32_t bytes = pe->sec[i].vsize && pe->sec[i].vsize < pe->sec[i].raw_size ? pe->sec[i].vsize : pe->sec[i].raw_size;
+            uint32_t count = bytes / 8;
+            VEC(PePdata) pd = {0};
+            const uint8_t *q = pe->data + pe->sec[i].raw_off;
+            for (uint32_t k = 0; k < count; k++, q += 8) {
+                uint32_t bva = rd32be(q), info = rd32be(q + 4);
+                uint32_t insns = (info >> 8) & 0x3fffffu;
+                if (bva && insns) {
+                    PePdata e = {bva, insns * 4};
+                    VEC_PUSH(pd, e);
+                }
+            }
+            if (pd.len > 1) qsort(pd.data, pd.len, sizeof(PePdata), cmp_pdata);
+            pe->pdata = pd.data;
+            pe->npdata = pd.len;
+            break;
+        }
+        return;
+    }
+    // Incremental-linking thunks: consecutive E9 rel32 at the start of the first code section (x86 only).
     for (int i = 0; i < pe->nsec; i++) {
         // the first code section with bytes (an incremental link puts an empty .textbss first)
         if (!(pe->sec[i].flags & 0x20000000u) || !pe->sec[i].raw_size) continue;
@@ -124,6 +181,35 @@ int64_t pe_va_to_off(const PeImage *pe, uint32_t va)
 }
 
 bool pe_has_reloc(const PeImage *pe, uint32_t va) { return bsearch_u32(pe->reloc_va, pe->nreloc, va); }
+
+size_t pe_ppc_reloc_lower_bound(const PeImage *pe, uint32_t va)
+{
+    size_t lo = 0, hi = pe->nppc_reloc;
+    while (lo < hi) {
+        size_t mid = lo + (hi - lo) / 2;
+        if (pe->ppc_reloc[mid].va < va) lo = mid + 1;
+        else hi = mid;
+    }
+    return lo;
+}
+
+const PePpcReloc *pe_find_ppc_reloc(const PeImage *pe, uint32_t va)
+{
+    size_t i = pe_ppc_reloc_lower_bound(pe, va);
+    return (i < pe->nppc_reloc && pe->ppc_reloc[i].va == va) ? &pe->ppc_reloc[i] : NULL;
+}
+
+uint32_t pe_pdata_size(const PeImage *pe, uint32_t va)
+{
+    size_t lo = 0, hi = pe->npdata;
+    while (lo < hi) {
+        size_t mid = lo + (hi - lo) / 2;
+        if (pe->pdata[mid].begin_va < va) lo = mid + 1;
+        else if (pe->pdata[mid].begin_va > va) hi = mid;
+        else return pe->pdata[mid].size;
+    }
+    return 0;
+}
 
 bool pe_is_code(const PeImage *pe, uint32_t va)
 {
@@ -237,6 +323,12 @@ uint32_t map_func_extent(const MapFile *m, const PeImage *pe, size_t i)
     int64_t off = pe_va_to_off(pe, va);
     if (off < 0 || next <= va) return 0;
     uint32_t n = next - va;
+    if (pe_is_ppc(pe)) {
+        uint32_t pds = pe_pdata_size(pe, va);
+        if (pds && pds <= n) return pds;
+        while (n >= 8 && rd32be(pe->data + off + n - 4) == 0) n -= 4;
+        return n;
+    }
     while (n > 1 && pe->data[off + n - 1] == 0xcc) n--;
     return n;
 }

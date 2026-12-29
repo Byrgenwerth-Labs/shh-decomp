@@ -60,7 +60,7 @@ struct StdAudioTimeline : public StdAudioGroup
 {
 	StdAudioTimeline();
 	virtual ~StdAudioTimeline();
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c63a70
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c63a70 // FUNCTION: SHH360 0x82bda8e0
 	static const char* XML_GetName() { return "StdAudioTimeline"; }
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	virtual double GetOffset();
@@ -100,7 +100,7 @@ struct StdAudioPossessions : public StdAudioGroup
 	StdAudioPossessions();
 	virtual ~StdAudioPossessions();
 	virtual int MoveToContext(StdAudioContext& context, THashMulti<int>& idHash);
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c53ae0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c53ae0 // FUNCTION: SHH360 0x82bd0ca0
 	static const char* XML_GetName() { return "StdAudioPossessions"; }
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 protected:
@@ -119,7 +119,7 @@ struct StdAudioSelector : public StdAudioTimeline
 	StdAudioSelector();
 
 	virtual ~StdAudioSelector();
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c5d680
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c5d680 // FUNCTION: SHH360 0x82bd7448
 	static const char* XML_GetName() { return "StdAudioSelector"; }
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	virtual void SerializeProperties(TXMLPropertyFormatter& f);

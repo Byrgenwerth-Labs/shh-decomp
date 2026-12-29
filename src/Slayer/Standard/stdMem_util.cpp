@@ -53,7 +53,7 @@ inline TSystemMemoryTracker::TSystemMemoryTracker()
 	m_initialized = false;
 	m_nNodeAllocatedLists = 0;
 }
-inline void TSystemMemoryTracker::CreateFreeBlocks() // FUNCTION: SHH 0x100fc150
+inline void TSystemMemoryTracker::CreateFreeBlocks() // FUNCTION: SHH 0x100fc150 // FUNCTION: SHH360 0x827dfc80
 {
 	Mem_PushCategory("SystemMemTrackBlocks", MEMORYGROUP_PROGRAMMING);
 	TSystemMemoryNode* pNodes = m_dNodeAllocatedLists[m_nNodeAllocatedLists] = new TSystemMemoryNode[SYSTEM_MEMORY_NODES_PER_BLOCK];
@@ -67,7 +67,7 @@ inline void TSystemMemoryTracker::CreateFreeBlocks() // FUNCTION: SHH 0x100fc150
 	}
 	pNodes[SYSTEM_MEMORY_NODES_PER_BLOCK - 1].m_pListNext = 0;
 }
-inline void TSystemMemoryTracker::Init() // FUNCTION: SHH 0x100fc0d0
+inline void TSystemMemoryTracker::Init() // FUNCTION: SHH 0x100fc0d0 // FUNCTION: SHH360 0x827dfd18
 {
 	m_initialized = true;
 	m_nAllocated = 0;
@@ -79,7 +79,7 @@ inline void TSystemMemoryTracker::Init() // FUNCTION: SHH 0x100fc0d0
 }
 
 
-inline void TSystemMemoryTracker::Query(short minIndex, short maxIndex, bool (*cbfn)(int, short, short), bool (*cbfn_extended)(int, short, short, const char*, int)) // FUNCTION: SHH 0x100fc250
+inline void TSystemMemoryTracker::Query(short minIndex, short maxIndex, bool (*cbfn)(int, short, short), bool (*cbfn_extended)(int, short, short, const char*, int)) // FUNCTION: SHH 0x100fc250 // FUNCTION: SHH360 0x827dfd50
 {
 	for (int i = 0; i < m_nNodeAllocatedLists; i++)
 	{
@@ -100,7 +100,7 @@ inline void TSystemMemoryTracker::Query(short minIndex, short maxIndex, bool (*c
 
 
 }
-inline void TSystemMemoryTracker::LogCat(const TMemoryCategory* pCat) // FUNCTION: SHH 0x100fc380
+inline void TSystemMemoryTracker::LogCat(const TMemoryCategory* pCat) // FUNCTION: SHH 0x100fc380 // FUNCTION: SHH360 0x827dfe40
 {
 	for (int i = 0; i < m_nNodeAllocatedLists; i++)
 	{
@@ -114,7 +114,7 @@ inline void TSystemMemoryTracker::LogCat(const TMemoryCategory* pCat) // FUNCTIO
 		}
 	}
 }
-inline void TSystemMemoryTracker::LogGroup(const TMemoryGroup group, bool refinedMemory) // FUNCTION: SHH 0x100fc4b0
+inline void TSystemMemoryTracker::LogGroup(const TMemoryGroup group, bool refinedMemory) // FUNCTION: SHH 0x100fc4b0 // FUNCTION: SHH360 0x827dff10
 {
 	int count = 0;
 	int bytes = 0;
@@ -148,7 +148,7 @@ inline void TSystemMemoryTracker::LogGroup(const TMemoryGroup group, bool refine
 		}
 	}
 }
-inline void TSystemMemoryTracker::Allocate(unsigned int size, void* pBuffer) // FUNCTION: SHH 0x100fc7a0
+inline void TSystemMemoryTracker::Allocate(unsigned int size, void* pBuffer) // FUNCTION: SHH 0x100fc7a0 // FUNCTION: SHH360 0x827e0228
 {
 	if (!m_initialized)
 		Init();
@@ -186,7 +186,7 @@ inline void TSystemMemoryTracker::Allocate(unsigned int size, void* pBuffer) // 
 	g_memoryPeakAllocation_Physical += (size + 31) & ~15;
 	m_nAllocated++;
 }
-inline void TSystemMemoryTracker::Free(void* pBuffer) // FUNCTION: SHH 0x100fca30
+inline void TSystemMemoryTracker::Free(void* pBuffer) // FUNCTION: SHH 0x100fca30 // FUNCTION: SHH360 0x827e0388
 {
 	unsigned int hashIndex = reinterpret_cast<unsigned int>(pBuffer) % SYSTEM_MEMORY_HASH_BUCKETS;
 	TSystemMemoryNode* pPrev = 0;
@@ -231,7 +231,7 @@ static TSystemMemoryTracker gExtendedSystemMemory;
 
 
 
-void StdSystemMemTracker::Enable(bool enable) // FUNCTION: SHH 0x100fbc40
+void StdSystemMemTracker::Enable(bool enable) // FUNCTION: SHH 0x100fbc40 // FUNCTION: SHH360 0x827e0488
 {
 	s_bTrackSystemMemory = enable;
 	if (s_bTrackSystemMemory)
@@ -241,27 +241,27 @@ void StdSystemMemTracker::Enable(bool enable) // FUNCTION: SHH 0x100fbc40
 
 
 
-void StdSystemMemTracker::Init() // FUNCTION: SHH 0x100fbc70
+void StdSystemMemTracker::Init() // FUNCTION: SHH 0x100fbc70 // FUNCTION: SHH360 0x827e04e8
 {
 	if (s_bTrackSystemMemory) gExtendedSystemMemory.Init();
 }
 
 
 
-void StdSystemMemTracker::QueryRefinementCategory(short minIndex, short maxIndex, bool (*cbfn)(int, short, short), bool (*cbfn_extended)(int, short, short, const char*, int)) // FUNCTION: SHH 0x100fbc90
+void StdSystemMemTracker::QueryRefinementCategory(short minIndex, short maxIndex, bool (*cbfn)(int, short, short), bool (*cbfn_extended)(int, short, short, const char*, int)) // FUNCTION: SHH 0x100fbc90 // FUNCTION: SHH360 0x827e0548
 {
 	if (s_bTrackSystemMemory) gExtendedSystemMemory.Query(minIndex, maxIndex, cbfn, cbfn_extended);
 }
 
 
 
-void StdSystemMemTracker::LogSystem(const TMemoryCategory* pCat) // FUNCTION: SHH 0x100fbcd0
+void StdSystemMemTracker::LogSystem(const TMemoryCategory* pCat) // FUNCTION: SHH 0x100fbcd0 // FUNCTION: SHH360 0x827e0580
 {
 	if (s_bTrackSystemMemory) gExtendedSystemMemory.LogCat(pCat);
 }
 
 
-void StdSystemMemTracker::LogSystem(TMemoryGroup group, bool refinedMemory) // FUNCTION: SHH 0x100fbd00
+void StdSystemMemTracker::LogSystem(TMemoryGroup group, bool refinedMemory) // FUNCTION: SHH 0x100fbd00 // FUNCTION: SHH360 0x827e05a8
 {
 	if (s_bTrackSystemMemory) gExtendedSystemMemory.LogGroup(group, refinedMemory);
 }
@@ -269,7 +269,7 @@ void StdSystemMemTracker::LogSystem(TMemoryGroup group, bool refinedMemory) // F
 
 
 
-void StdSystemMemTracker::Reset(void* pStartAddress, int lengthOfBlock) // FUNCTION: SHH 0x100fbd30
+void StdSystemMemTracker::Reset(void* pStartAddress, int lengthOfBlock) // FUNCTION: SHH 0x100fbd30 // FUNCTION: SHH360 0x827e05d8
 {
 	if (!s_bTrackSystemMemory)
 		return;
@@ -290,7 +290,7 @@ void StdSystemMemTracker::Reset(void* pStartAddress, int lengthOfBlock) // FUNCT
 }
 
 
-bool StdSystemMemTracker::Register(void* address, unsigned int size) // FUNCTION: SHH 0x100fbdf0
+bool StdSystemMemTracker::Register(void* address, unsigned int size) // FUNCTION: SHH 0x100fbdf0 // FUNCTION: SHH360 0x827e0690
 {
 	if (TTrivialMemoryPool::GetActiveMemoryPool())
 		return true;
@@ -303,7 +303,7 @@ bool StdSystemMemTracker::Register(void* address, unsigned int size) // FUNCTION
 
 }
 
-void StdSystemMemTracker::UnRegister(void* address) // FUNCTION: SHH 0x100fbe30
+void StdSystemMemTracker::UnRegister(void* address) // FUNCTION: SHH 0x100fbe30 // FUNCTION: SHH360 0x827e06f8
 {
 	if (TTrivialMemoryPool::IsAllocationManaged(reinterpret_cast<unsigned int>(address), 0))
 		return;
@@ -314,7 +314,7 @@ void StdSystemMemTracker::UnRegister(void* address) // FUNCTION: SHH 0x100fbe30
 
 }
 
-unsigned int StdSystemMemTracker::GetSize(void* ptr) // FUNCTION: SHH 0x100fbe70
+unsigned int StdSystemMemTracker::GetSize(void* ptr) // FUNCTION: SHH 0x100fbe70 // FUNCTION: SHH360 0x827e0758
 {
 	if (!s_bTrackSystemMemory)
 		return 0;
@@ -333,7 +333,7 @@ unsigned int StdSystemMemTracker::GetSize(void* ptr) // FUNCTION: SHH 0x100fbe70
 }
 
 
-void StdSystemMemTracker::RegistePoolMemory(void* address, unsigned int size) // FUNCTION: SHH 0x100fbed0
+void StdSystemMemTracker::RegistePoolMemory(void* address, unsigned int size) // FUNCTION: SHH 0x100fbed0 // FUNCTION: SHH360 0x827e07c0
 {
 	if (!s_bTrackSystemMemory)
 		return;
@@ -347,7 +347,7 @@ void StdSystemMemTracker::RegistePoolMemory(void* address, unsigned int size) //
 
 }
 
-void StdSystemMemTracker::UnRegisterPoolMemory(void* address) // FUNCTION: SHH 0x100fbf50
+void StdSystemMemTracker::UnRegisterPoolMemory(void* address) // FUNCTION: SHH 0x100fbf50 // FUNCTION: SHH360 0x827e0870
 {
 	if (!s_bTrackSystemMemory)
 		return;
@@ -366,7 +366,7 @@ void StdSystemMemTracker::UnRegisterPoolMemory(void* address) // FUNCTION: SHH 0
 
 }
 
-// FUNCTION: SHH 0x100fc990 ?IsAllocationManaged@TTrivialMemoryPool@@SA_NIPAPAU1@@Z
+// FUNCTION: SHH 0x100fc990 ?IsAllocationManaged@TTrivialMemoryPool@@SA_NIPAPAU1@@Z // FUNCTION: SHH360 0x827dfbe0
 
 
 

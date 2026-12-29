@@ -32,10 +32,10 @@
 #include "../../Slayer/Engine/eGraphics/material/RndMaterial_DynamicWater.h"
 #include "../../Slayer/Engine/eGraphics/Geometry/RndMesh.h"
 #include "../../Slayer/Engine/eGraphics/Helpers/Rnd3DPrim.h"
-struct TRTTI;INSTANCE_IMPLEMENT(IWaterRippleTrigger, ITrigger) // FUNCTION: SHH 0x10e3bbb0 // FUNCTION: SHH 0x10e3bbc0 // FUNCTION: SHH 0x10e3bbd0 // FUNCTION: SHH 0x10e3bbe0 // FUNCTION: SHH 0x10e3bbf0
-INSTANCE_IMPLEMENT(IWaterRipplePoint, IPoint) // FUNCTION: SHH 0x10e3bc30 // FUNCTION: SHH 0x10e3bc40 // FUNCTION: SHH 0x10e3bc50 // FUNCTION: SHH 0x10e3bc60 // FUNCTION: SHH 0x10e3bc70
+struct TRTTI;INSTANCE_IMPLEMENT(IWaterRippleTrigger, ITrigger) // FUNCTION: SHH 0x10e3bbb0 // FUNCTION: SHH 0x10e3bbc0 // FUNCTION: SHH 0x10e3bbd0 // FUNCTION: SHH 0x10e3bbe0 // FUNCTION: SHH 0x10e3bbf0 // FUNCTION: SHH360 0x82b35a38 // FUNCTION: SHH360 0x82b35a48 // FUNCTION: SHH360 0x82b35a58 // FUNCTION: SHH360 0x82b35a60 // STUB: SHH360 0x82b35a70
+INSTANCE_IMPLEMENT(IWaterRipplePoint, IPoint) // FUNCTION: SHH 0x10e3bc30 // FUNCTION: SHH 0x10e3bc40 // FUNCTION: SHH 0x10e3bc50 // FUNCTION: SHH 0x10e3bc60 // FUNCTION: SHH 0x10e3bc70 // FUNCTION: SHH360 0x82b35aa8 // FUNCTION: SHH360 0x82b35ab8 // FUNCTION: SHH360 0x82b35ac8 // FUNCTION: SHH360 0x82b35ad0 // STUB: SHH360 0x82b35ae0
 
-IWaterRipplePoint::IWaterRipplePoint() // FUNCTION: SHH 0x10e3bcb0
+IWaterRipplePoint::IWaterRipplePoint() // FUNCTION: SHH 0x10e3bcb0 // FUNCTION: SHH360 0x82b35b10
 {
 	m_width = 10.0f;
 	m_dropFrequency = 1.0f;
@@ -45,23 +45,23 @@ IWaterRipplePoint::IWaterRipplePoint() // FUNCTION: SHH 0x10e3bcb0
 	m_rippleFrequency = 3.0f;
 }
 
-void IWaterRipplePoint::Trigger() // FUNCTION: SHH 0x10e3be80
+void IWaterRipplePoint::Trigger() // FUNCTION: SHH 0x10e3be80 // FUNCTION: SHH360 0x82b35cc0
 {
 	SetManagerFlags(managerFlags | MANAGERFLAG_UNK8);
 }
 
-void IWaterRipplePoint::UnTrigger() // FUNCTION: SHH 0x10e3bea0
+void IWaterRipplePoint::UnTrigger() // FUNCTION: SHH 0x10e3bea0 // FUNCTION: SHH360 0x82b35cd0
 {
 	m_period = -1.0f;
 	m_interval = 0.0f;
 	SetManagerFlags(managerFlags & ~MANAGERFLAG_UNK8);
 }
 
-void IWaterRipplePoint::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x10e3c020
+void IWaterRipplePoint::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x10e3c020 // FUNCTION: SHH360 0x82b35d88
 {
 }
 
-float IWaterRipplePoint::GetPower() const // FUNCTION: SHH 0x10e3c030
+float IWaterRipplePoint::GetPower() const // FUNCTION: SHH 0x10e3c030 // FUNCTION: SHH360 0x82b35d90
 {
 	if (m_period < 0.0)
 	{
@@ -72,16 +72,16 @@ float IWaterRipplePoint::GetPower() const // FUNCTION: SHH 0x10e3c030
 	return m_magnitude * fSin;
 }
 
-bool IWaterRipplePoint::IsDripping() const // FUNCTION: SHH 0x10e3c090
+bool IWaterRipplePoint::IsDripping() const // FUNCTION: SHH 0x10e3c090 // FUNCTION: SHH360 0x82b35de0
 {
 	return m_period != -1.0;
 }
 
-TWaterRippleParticleData::TWaterRippleParticleData() : m_pFXEvent(0) // FUNCTION: SHH 0x10e3c0d0
+TWaterRippleParticleData::TWaterRippleParticleData() : m_pFXEvent(0) // FUNCTION: SHH 0x10e3c0d0 // FUNCTION: SHH360 0x82b35e08
 {
 }
 
-void IWaterRippleTrigger::ShutdownSimulation() // FUNCTION: SHH 0x10e3d5a0
+void IWaterRippleTrigger::ShutdownSimulation() // FUNCTION: SHH 0x10e3d5a0 // FUNCTION: SHH360 0x82b35f48
 {
 	if (m_SimulationIsAllocated && m_pProcedureListRenderable)
 	{
@@ -91,7 +91,7 @@ void IWaterRippleTrigger::ShutdownSimulation() // FUNCTION: SHH 0x10e3d5a0
 	m_SimulationIsAllocated = false;
 }
 
-TRndTextureProcedure_DynamicWater* IWaterRippleTrigger::GetDynamicWaterProcedure() // FUNCTION: SHH 0x10e3e840
+TRndTextureProcedure_DynamicWater* IWaterRippleTrigger::GetDynamicWaterProcedure() // FUNCTION: SHH 0x10e3e840 // FUNCTION: SHH360 0x82b38928
 {
 	TRndTextureProcedureList* pList = TRndTextureProcedureManager::GetTextureProcedureList(GetRenderable(), 0);
 	if (pList)
@@ -101,12 +101,12 @@ TRndTextureProcedure_DynamicWater* IWaterRippleTrigger::GetDynamicWaterProcedure
 	return 0;
 }
 
-const char* IWaterRippleTrigger::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10e3f9e0
+const char* IWaterRippleTrigger::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10e3f9e0 // FUNCTION: SHH360 0x82b360d8
 {
 	return "water_ripple";
 }
 
-void IWaterRippleTrigger::StreamingCallbackActivate(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x10e3f460
+void IWaterRippleTrigger::StreamingCallbackActivate(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x10e3f460 // FUNCTION: SHH360 0x82b35ff0
 {
 	IWaterRippleTrigger* pRipple = (IWaterRippleTrigger*)pThisInstance;
 	Mem_PushCategory("Stream_RippleAct", MEMORYGROUP_PROGRAMMING);
@@ -117,7 +117,7 @@ void IWaterRippleTrigger::StreamingCallbackActivate(TResource_Base* pMasterResou
 	Mem_PopCategory("Stream_RippleAct");
 }
 
-void IWaterRippleTrigger::StreamingCallbackDeactivate(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x10e3f4b0
+void IWaterRippleTrigger::StreamingCallbackDeactivate(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x10e3f4b0 // FUNCTION: SHH360 0x82b36060
 {
 	IWaterRippleTrigger* pRipple = (IWaterRippleTrigger*)pThisInstance;
 	Mem_PushCategory("Stream_RippleDeact", MEMORYGROUP_PROGRAMMING);
@@ -129,12 +129,12 @@ void IWaterRippleTrigger::StreamingCallbackDeactivate(TResource_Base* pMasterRes
 	Mem_PopCategory("Stream_RippleDeact");
 }
 
-float IWaterRippleTrigger::CalculatePower(float velocity, float width) // FUNCTION: SHH 0x10e3da10
+float IWaterRippleTrigger::CalculatePower(float velocity, float width) // FUNCTION: SHH 0x10e3da10 // STUB: SHH360 0x82b35fa8
 {
 	return MClamp(velocity * velocity * width / 500000.0, -1.0f, 1.0f);
 }
 
-TWaterRippleParticleData::~TWaterRippleParticleData() // FUNCTION: SHH 0x10e3c130
+TWaterRippleParticleData::~TWaterRippleParticleData() // FUNCTION: SHH 0x10e3c130 // FUNCTION: SHH360 0x82b35e50
 {
 	if (m_pFXEvent)
 	{
@@ -143,7 +143,7 @@ TWaterRippleParticleData::~TWaterRippleParticleData() // FUNCTION: SHH 0x10e3c13
 	}
 }
 
-void TWaterRippleParticleData::PreCache() // FUNCTION: SHH 0x10e3c270
+void TWaterRippleParticleData::PreCache() // FUNCTION: SHH 0x10e3c270 // FUNCTION: SHH360 0x82b35ea8
 {
 	if (!m_particleEffectName.IsEmpty())
 	{
@@ -151,7 +151,7 @@ void TWaterRippleParticleData::PreCache() // FUNCTION: SHH 0x10e3c270
 	}
 }
 
-void TWaterRippleParticleData::Init() // FUNCTION: SHH 0x10e3c2c0
+void TWaterRippleParticleData::Init() // FUNCTION: SHH 0x10e3c2c0 // FUNCTION: SHH360 0x82b35ee0
 {
 	if (!m_particleEffectName.IsEmpty())
 	{
@@ -159,17 +159,17 @@ void TWaterRippleParticleData::Init() // FUNCTION: SHH 0x10e3c2c0
 	}
 }
 
-IWaterRippleTrigger::IWaterRippleTrigger() : m_SceneMeshID(-1), m_dimensions(128.0f, 128.0f, 128.0f), m_pProjectileFXEvent(0), m_pCharacterFXEvent(0), m_widthModifier(1.0f), m_frequenceyModifier(10.0f), m_magnitudeModifier(2.0f), m_pProcedureListRenderable(0), m_SimulationIsAllocated(false), m_bActiveWhenStreamedOut(false), m_bRegisteredStreamingMesh(false) // FUNCTION: SHH 0x10e3c320
+IWaterRippleTrigger::IWaterRippleTrigger() : m_SceneMeshID(-1), m_dimensions(128.0f, 128.0f, 128.0f), m_pProjectileFXEvent(0), m_pCharacterFXEvent(0), m_widthModifier(1.0f), m_frequenceyModifier(10.0f), m_magnitudeModifier(2.0f), m_pProcedureListRenderable(0), m_SimulationIsAllocated(false), m_bActiveWhenStreamedOut(false), m_bRegisteredStreamingMesh(false) // FUNCTION: SHH 0x10e3c320 // FUNCTION: SHH360 0x82b399b8
 {
 	managerFlags |= MANAGERFLAG_UNK40;
 }
 
-IWaterRippleTrigger::~IWaterRippleTrigger() // FUNCTION: SHH 0x10e3c4f0
+IWaterRippleTrigger::~IWaterRippleTrigger() // FUNCTION: SHH 0x10e3c4f0 // FUNCTION: SHH360 0x82b39bf8
 {
 	ShutdownSimulation();
 }
 
-void IWaterRipplePoint::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e3bef0
+void IWaterRipplePoint::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e3bef0 // STUB: SHH360 0x82b35cf8
 {
 	m_interval += params.elapsed;
 	float fDropInterval = 3.0f;
@@ -192,7 +192,7 @@ void IWaterRipplePoint::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e3
 	}
 }
 
-void IWaterRipplePoint::Prop_Serialize() // FUNCTION: SHH 0x10e3bd50
+void IWaterRipplePoint::Prop_Serialize() // FUNCTION: SHH 0x10e3bd50 // FUNCTION: SHH360 0x82b35ba0
 {
 	IPoint::Prop_Serialize();
 	TScriptDef* pDef = GetClassScriptDef();
@@ -207,7 +207,7 @@ void IWaterRipplePoint::Prop_Serialize() // FUNCTION: SHH 0x10e3bd50
 	pProperty->SetHelpText("The severity of ripples generated by this point.");
 }
 
-void TWaterRippleParticleData::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10e3c1b0
+void TWaterRippleParticleData::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10e3c1b0 // FUNCTION: SHH360 0x82b38300
 {
 	TArray<const char*> dCharacterNames;
 	ICharacter::GetCharacterNames(dCharacterNames);
@@ -215,7 +215,7 @@ void TWaterRippleParticleData::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTIO
 	pScriptDef->Prop_AddDrpIDStr("Particle Effect Key", m_particleEffectName, 0, IFXHandleManager::GetStringTable()->GetIDList())->SetHelpText("This refers to a group with the IDS_FX key in the fx_strings file.")->nSlayEdPropType = 3;
 }
 
-void IWaterRippleTrigger::Object_Remove() // FUNCTION: SHH 0x10e3ce80
+void IWaterRippleTrigger::Object_Remove() // FUNCTION: SHH 0x10e3ce80 // FUNCTION: SHH360 0x82b36cc0
 {
 	IObject::Object_Remove();
 	if (m_pSplatTexture.IsPtrValid())
@@ -232,7 +232,7 @@ void IWaterRippleTrigger::Object_Remove() // FUNCTION: SHH 0x10e3ce80
 	}
 }
 
-int IWaterRippleTrigger::FindCharacter(IInstancePtr<ICharacter> pCharacter) const // FUNCTION: SHH 0x10e3d760
+int IWaterRippleTrigger::FindCharacter(IInstancePtr<ICharacter> pCharacter) const // FUNCTION: SHH 0x10e3d760 // FUNCTION: SHH360 0x82b376b8
 {
 	for (int i = 0; i < m_dActiveCharacterList.Length(); ++i)
 	{
@@ -242,7 +242,7 @@ int IWaterRippleTrigger::FindCharacter(IInstancePtr<ICharacter> pCharacter) cons
 	return -1;
 }
 
-void IWaterRippleTrigger::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x10e3d830
+void IWaterRippleTrigger::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x10e3d830 // FUNCTION: SHH360 0x82b3b760
 {
 	ICharacter* pChar = rtti_cast<ICharacter>(params.m_pObject);
 	if (!pChar)
@@ -255,7 +255,7 @@ void IWaterRippleTrigger::Event_Touch(const TEventParams_Touch& params) // FUNCT
 	m_dActiveCharacterList.Add(data);
 }
 
-void IWaterRippleTrigger::Event_UnTouch(const TEventParams_UnTouch& params) // FUNCTION: SHH 0x10e3d970
+void IWaterRippleTrigger::Event_UnTouch(const TEventParams_UnTouch& params) // FUNCTION: SHH 0x10e3d970 // FUNCTION: SHH360 0x82b3a6b0
 {
 	ICharacter* pChar = rtti_cast<ICharacter>(params.m_pObject);
 	if (!pChar)
@@ -266,7 +266,7 @@ void IWaterRippleTrigger::Event_UnTouch(const TEventParams_UnTouch& params) // F
 	m_dActiveCharacterList.Remove(idx);
 }
 
-TFXHandle* IWaterRippleTrigger::GetCharacterFXHandle(IInstancePtr<ICharacter> pCharacter) const // FUNCTION: SHH 0x10e3dab0
+TFXHandle* IWaterRippleTrigger::GetCharacterFXHandle(IInstancePtr<ICharacter> pCharacter) const // FUNCTION: SHH 0x10e3dab0 // FUNCTION: SHH360 0x82b37790
 {
 	for (int i = 0; i < m_dParticleEffectList.Length(); ++i)
 	{
@@ -276,24 +276,24 @@ TFXHandle* IWaterRippleTrigger::GetCharacterFXHandle(IInstancePtr<ICharacter> pC
 	return m_pCharacterFXEvent;
 }
 
-// FUNCTION: SHH 0x10e43330 ??$UninitializedCopy@PAUTWaterRippleCharacterData@@PAU1@@opt@@YAXPAUTWaterRippleCharacterData@@00@Z
+// FUNCTION: SHH 0x10e43330 ??$UninitializedCopy@PAUTWaterRippleCharacterData@@PAU1@@opt@@YAXPAUTWaterRippleCharacterData@@00@Z // FUNCTION: SHH360 0x82b38cb0
 template void opt::UninitializedCopy<TWaterRippleCharacterData*, TWaterRippleCharacterData*>(TWaterRippleCharacterData*, TWaterRippleCharacterData*, TWaterRippleCharacterData*);
-// FUNCTION: SHH 0x10e43640 ??$Move@PAUTWaterRippleCharacterData@@PAU1@@opt@@YAXPAUTWaterRippleCharacterData@@00@Z
+// FUNCTION: SHH 0x10e43640 ??$Move@PAUTWaterRippleCharacterData@@PAU1@@opt@@YAXPAUTWaterRippleCharacterData@@00@Z // FUNCTION: SHH360 0x82b38d80
 template void opt::Move<TWaterRippleCharacterData*, TWaterRippleCharacterData*>(TWaterRippleCharacterData*, TWaterRippleCharacterData*, TWaterRippleCharacterData*);
-// FUNCTION: SHH 0x10e43990 ??$placement_new@UTWaterRippleCharacterData@@U1@@@YAPAUTWaterRippleCharacterData@@PAXABU0@@Z
+// FUNCTION: SHH 0x10e43990 ??$placement_new@UTWaterRippleCharacterData@@U1@@@YAPAUTWaterRippleCharacterData@@PAXABU0@@Z // FUNCTION: SHH360 0x82b37030
 template TWaterRippleCharacterData* placement_new<TWaterRippleCharacterData, TWaterRippleCharacterData>(void*, const TWaterRippleCharacterData&);
 
-// FUNCTION: SHH 0x10e40ab0 ??_GIWaterRipplePoint@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e40c20 ??_GIWaterRippleTrigger@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e40cd0 ??1TWaterRippleCharacterData@@QAE@XZ
-// FUNCTION: SHH 0x10e43880 ??$UninitializedCopy@PAUTWaterRippleParticleData@@PAU1@@opt@@YAXPAUTWaterRippleParticleData@@00@Z
-// FUNCTION: SHH 0x10e43a20 ??$MoveOpt@PAUTWaterRippleParticleData@@PAU1@@detail@opt@@YAXPAUTWaterRippleParticleData@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10e43e80 ??_G?$TScriptDefTemplate@UIWaterRippleTrigger@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e40ab0 ??_GIWaterRipplePoint@@UAEPAXI@Z // FUNCTION: SHH360 0x82b36c70
+// FUNCTION: SHH 0x10e40c20 ??_GIWaterRippleTrigger@@UAEPAXI@Z // FUNCTION: SHH360 0x82b3a660
+// FUNCTION: SHH 0x10e40cd0 ??1TWaterRippleCharacterData@@QAE@XZ // FUNCTION: SHH360 0x82b36df8
+// FUNCTION: SHH 0x10e43880 ??$UninitializedCopy@PAUTWaterRippleParticleData@@PAU1@@opt@@YAXPAUTWaterRippleParticleData@@00@Z // FUNCTION: SHH360 0x82b38248
+// FUNCTION: SHH 0x10e43a20 ??$MoveOpt@PAUTWaterRippleParticleData@@PAU1@@detail@opt@@YAXPAUTWaterRippleParticleData@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82b370e0
+// FUNCTION: SHH 0x10e43e80 ??_G?$TScriptDefTemplate@UIWaterRippleTrigger@@@@UAEPAXI@Z // STUB: SHH360 0x82b36430
 
 
 
 
-void IWaterRippleTrigger::Trigger() // FUNCTION: SHH 0x10e3cf50
+void IWaterRippleTrigger::Trigger() // FUNCTION: SHH 0x10e3cf50 // STUB: SHH360 0x82b383d8
 {
 	if (m_SimulationIsAllocated)
 		return;
@@ -437,14 +437,14 @@ void IWaterRippleTrigger::Trigger() // FUNCTION: SHH 0x10e3cf50
 
 
 
-void IWaterRippleTrigger::UnTrigger() // FUNCTION: SHH 0x10e3d560
+void IWaterRippleTrigger::UnTrigger() // FUNCTION: SHH 0x10e3d560 // FUNCTION: SHH360 0x82b36d70
 {
 	GetPhysics()->EnableAllCollision(false);
 	ShutdownSimulation();
 	SetManagerFlags(managerFlags & ~MANAGERFLAG_UNK8);
 }
 
-void IWaterRippleTrigger::PreCache() // FUNCTION: SHH 0x10e3c5d0
+void IWaterRippleTrigger::PreCache() // FUNCTION: SHH 0x10e3c5d0 // FUNCTION: SHH360 0x82b37188
 {
 	IStandard->base.pIF->pRes->PreCache(m_pSplatTexture, TIDStringLiteral("watersplat"), RESOURCETYPE_TEXTURE, 0);
 	if (!m_projectileParticleEffectName.IsEmpty())
@@ -455,7 +455,7 @@ void IWaterRippleTrigger::PreCache() // FUNCTION: SHH 0x10e3c5d0
 		m_dParticleEffectList[i].PreCache();
 }
 
-void IWaterRippleTrigger::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0x10e3d5f0
+void IWaterRippleTrigger::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0x10e3d5f0 // STUB: SHH360 0x82b38ed0
 {
 	params.m_bDestroyObject = false;
 	params.m_healthAfter->current = params.m_healthBefore->current;
@@ -474,7 +474,7 @@ void IWaterRippleTrigger::Event_TakeDamage(TEventParams_TakeDamage& params) // F
 	AddSplat(mtx.rl, TVector(0.0f, -1.0f, 0.0f), width, CalculatePower(velocity, width));
 }
 
-void IWaterRippleTrigger::AddSplat(const TVector& position, const TVector& direction, float width, float magnitude) // FUNCTION: SHH 0x10e3e880
+void IWaterRippleTrigger::AddSplat(const TVector& position, const TVector& direction, float width, float magnitude) // FUNCTION: SHH 0x10e3e880 // FUNCTION: SHH360 0x82b38978
 {
 	static const float MIN_MAGNITUDE = 0.05f;
 	static const float MIN_WIDTH = 5.0f;
@@ -498,7 +498,7 @@ void IWaterRippleTrigger::AddSplat(const TVector& position, const TVector& direc
 	}
 }
 
-void IWaterRippleTrigger::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x10e3f890
+void IWaterRippleTrigger::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x10e3f890 // FUNCTION: SHH360 0x82b39ca0
 {
 	ITrigger::SlayEd_QueryDrawInfo(dList);
 	TInstRenderDataBox* pBox = new TInstRenderDataBox(m_dimensions, false, TVector(0.0f, 0.0f, 0.0f));
@@ -506,7 +506,7 @@ void IWaterRippleTrigger::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) 
 	dList.Add(pBox);
 }
 
-void IWaterRippleTrigger::UpdateActiveCharacterList() // FUNCTION: SHH 0x10e3dba0
+void IWaterRippleTrigger::UpdateActiveCharacterList() // FUNCTION: SHH 0x10e3dba0 // STUB: SHH360 0x82b3a758
 {
 	for (int i = m_dActiveCharacterList.Length() - 1; i > -1; --i)
 	{
@@ -532,7 +532,7 @@ void IWaterRippleTrigger::UpdateActiveCharacterList() // FUNCTION: SHH 0x10e3dba
 	}
 }
 
-TResource<TRndModel> IWaterRippleTrigger::GetModel() // FUNCTION: SHH 0x10e3e9f0
+TResource<TRndModel> IWaterRippleTrigger::GetModel() // FUNCTION: SHH 0x10e3e9f0 // STUB: SHH360 0x82b37898
 {
 	if (m_pWaterMesh)
 		return m_pWaterMesh->Mesh()->m_pModel;
@@ -559,7 +559,7 @@ TResource<TRndModel> IWaterRippleTrigger::GetModel() // FUNCTION: SHH 0x10e3e9f0
 	return TResource<TRndModel>::Null;
 }
 
-bool IWaterRippleTrigger::Init() // FUNCTION: SHH 0x10e3c730
+bool IWaterRippleTrigger::Init() // FUNCTION: SHH 0x10e3c730 // FUNCTION: SHH360 0x82b37310
 {
 	if (!ITrigger::Init())
 		return false;
@@ -618,7 +618,7 @@ bool IWaterRippleTrigger::Init() // FUNCTION: SHH 0x10e3c730
 
 
 
-TRndRenderable* IWaterRippleTrigger::GetRenderable() // FUNCTION: SHH 0x10e3ecc0
+TRndRenderable* IWaterRippleTrigger::GetRenderable() // FUNCTION: SHH 0x10e3ecc0 // STUB: SHH360 0x82b37ae8
 {
 	TRndRenderable* pRenderable = 0;
 	TResource_Base* pResource = 0;
@@ -678,7 +678,7 @@ TRndRenderable* IWaterRippleTrigger::GetRenderable() // FUNCTION: SHH 0x10e3ecc0
 	return pRenderable;
 }
 
-void IWaterRippleTrigger::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e3de60
+void IWaterRippleTrigger::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e3de60 // STUB: SHH360 0x82b3aa10
 {
 	if (!m_SimulationIsAllocated)
 	{
@@ -796,7 +796,7 @@ void IWaterRippleTrigger::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10
 
 
 
-void IWaterRippleTrigger::Prop_Serialize() // FUNCTION: SHH 0x10e3f510
+void IWaterRippleTrigger::Prop_Serialize() // FUNCTION: SHH 0x10e3f510 // FUNCTION: SHH360 0x82b3b840
 {
 	ITrigger::Prop_Serialize();
 	TScriptDef* pDef = GetClassScriptDef();
@@ -835,111 +835,111 @@ void IWaterRippleTrigger::Prop_Serialize() // FUNCTION: SHH 0x10e3f510
 	pProperty->SetHelpText("The name of a reflection plane from the level that should be dynamically updated to match the prop this trigger affects.");
 }
 
-// FUNCTION: SHH 0x10e41e90 ??$Prop_AddGrpList__@UTWaterRippleParticleData@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTWaterRippleParticleData@@@@FG0H@Z
+// FUNCTION: SHH 0x10e41e90 ??$Prop_AddGrpList__@UTWaterRippleParticleData@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTWaterRippleParticleData@@@@FG0H@Z // STUB: SHH360 0x82b3b300
 
 // FUNCTION: SHH 0x10e40ce0 ??0Splat@TRndTextureProcedure_DynamicWater@@QAE@XZ
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10e44220 ??_G?$TScriptDefTemplate@UIWaterRipplePoint@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e44220 ??_G?$TScriptDefTemplate@UIWaterRipplePoint@@@@UAEPAXI@Z // STUB: SHH360 0x82b36480
 
-// FUNCTION: SHH 0x10e410b0 ??0?$TArray@UTWaterRippleCharacterData@@@@QAE@XZ
+// FUNCTION: SHH 0x10e410b0 ??0?$TArray@UTWaterRippleCharacterData@@@@QAE@XZ // FUNCTION: SHH360 0x82b36550
 template TArray<TWaterRippleCharacterData>::TArray();
-// FUNCTION: SHH 0x10e41130 ??1?$TArray@UTWaterRippleCharacterData@@@@UAE@XZ
+// FUNCTION: SHH 0x10e41130 ??1?$TArray@UTWaterRippleCharacterData@@@@UAE@XZ // FUNCTION: SHH360 0x82b39048
 template TArray<TWaterRippleCharacterData>::~TArray();
-// FUNCTION: SHH 0x10e41260 ?OnHeapSwitch@?$TArray@UTWaterRippleCharacterData@@@@UAEXXZ
+// FUNCTION: SHH 0x10e41260 ?OnHeapSwitch@?$TArray@UTWaterRippleCharacterData@@@@UAEXXZ // FUNCTION: SHH360 0x82b365a8
 template void TArray<TWaterRippleCharacterData>::OnHeapSwitch();
-// FUNCTION: SHH 0x10e412a0 ?OnHeapReset@?$TArray@UTWaterRippleCharacterData@@@@UAEXXZ
+// FUNCTION: SHH 0x10e412a0 ?OnHeapReset@?$TArray@UTWaterRippleCharacterData@@@@UAEXXZ // FUNCTION: SHH360 0x82b390c0
 template void TArray<TWaterRippleCharacterData>::OnHeapReset();
-// FUNCTION: SHH 0x10e413a0 ?Add@?$TArray@UTWaterRippleCharacterData@@@@QAEHABUTWaterRippleCharacterData@@@Z
+// FUNCTION: SHH 0x10e413a0 ?Add@?$TArray@UTWaterRippleCharacterData@@@@QAEHABUTWaterRippleCharacterData@@@Z // FUNCTION: SHH360 0x82b3b218
 template int TArray<TWaterRippleCharacterData>::Add(TWaterRippleCharacterData const&);
-// FUNCTION: SHH 0x10e41670 ?Remove@?$TArray@UTWaterRippleCharacterData@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10e41670 ?Remove@?$TArray@UTWaterRippleCharacterData@@@@QAE_NH@Z // FUNCTION: SHH360 0x82b39e38
 template bool TArray<TWaterRippleCharacterData>::Remove(int);
-// FUNCTION: SHH 0x10e416e0 ??$rtti_cast@UIWaterRipplePoint@@@@YAPAUIWaterRipplePoint@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10e416e0 ??$rtti_cast@UIWaterRipplePoint@@@@YAPAUIWaterRipplePoint@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82b36ed0
 template IWaterRipplePoint* rtti_cast<IWaterRipplePoint>(TRTTI*);
-// FUNCTION: SHH 0x10e41a10 ?At@?$TArray@UTWaterRippleCharacterData@@@@QAEAAUTWaterRippleCharacterData@@H@Z
+// FUNCTION: SHH 0x10e41a10 ?At@?$TArray@UTWaterRippleCharacterData@@@@QAEAAUTWaterRippleCharacterData@@H@Z // FUNCTION: SHH360 0x82b36750
 template TWaterRippleCharacterData& TArray<TWaterRippleCharacterData>::At(int);
-// FUNCTION: SHH 0x10e41b00 ?At@?$TArray@UTWaterRippleCharacterData@@@@QBEABUTWaterRippleCharacterData@@H@Z
+// FUNCTION: SHH 0x10e41b00 ?At@?$TArray@UTWaterRippleCharacterData@@@@QBEABUTWaterRippleCharacterData@@H@Z // FUNCTION: SHH360 0x82b367d8
 template TWaterRippleCharacterData const& TArray<TWaterRippleCharacterData>::At(int)const ;
-// FUNCTION: SHH 0x10e41bf0 ?Erase@?$TArray@UTWaterRippleCharacterData@@@@QAEXPAUTWaterRippleCharacterData@@0@Z
+// FUNCTION: SHH 0x10e41bf0 ?Erase@?$TArray@UTWaterRippleCharacterData@@@@QAEXPAUTWaterRippleCharacterData@@0@Z // FUNCTION: SHH360 0x82b39178
 template void TArray<TWaterRippleCharacterData>::Erase(TWaterRippleCharacterData*, TWaterRippleCharacterData*);
-// FUNCTION: SHH 0x10e41d30 ?Expand@?$TArray@UTWaterRippleCharacterData@@@@AAEXH@Z
+// FUNCTION: SHH 0x10e41d30 ?Expand@?$TArray@UTWaterRippleCharacterData@@@@AAEXH@Z // STUB: SHH360 0x82b39e98
 template void TArray<TWaterRippleCharacterData>::Expand(int);
-// FUNCTION: SHH 0x10e41dd0 ?MoveToNewBuffer@?$TArray@UTWaterRippleCharacterData@@@@AAEXXZ
+// FUNCTION: SHH 0x10e41dd0 ?MoveToNewBuffer@?$TArray@UTWaterRippleCharacterData@@@@AAEXXZ // FUNCTION: SHH360 0x82b39248
 template void TArray<TWaterRippleCharacterData>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10e43180 ?SetAllocLength@?$TArray@UTWaterRippleCharacterData@@@@QAEXH@Z
+// FUNCTION: SHH 0x10e43180 ?SetAllocLength@?$TArray@UTWaterRippleCharacterData@@@@QAEXH@Z // FUNCTION: SHH360 0x82b39818
 template void TArray<TWaterRippleCharacterData>::SetAllocLength(int);
-// FUNCTION: SHH 0x10e432e0 ?Allocate@?$TArray@UTWaterRippleCharacterData@@@@CAPAUTWaterRippleCharacterData@@H@Z
+// FUNCTION: SHH 0x10e432e0 ?Allocate@?$TArray@UTWaterRippleCharacterData@@@@CAPAUTWaterRippleCharacterData@@H@Z // FUNCTION: SHH360 0x82b36940
 template TWaterRippleCharacterData* TArray<TWaterRippleCharacterData>::Allocate(int);
-// FUNCTION: SHH 0x10e43b30 ?CreateInstance@?$TScriptDefTemplate@UIWaterRippleTrigger@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10e43b30 ?CreateInstance@?$TScriptDefTemplate@UIWaterRippleTrigger@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b36140
 template IInstance* TScriptDefTemplate<IWaterRippleTrigger>::CreateInstance();
-// FUNCTION: SHH 0x10e43cb0 ?GetTypeInfo@?$TScriptDefTemplate@UIWaterRippleTrigger@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10e43cb0 ?GetTypeInfo@?$TScriptDefTemplate@UIWaterRippleTrigger@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b36e00
 template TTypeInfoPrim TScriptDefTemplate<IWaterRippleTrigger>::GetTypeInfo();
-// FUNCTION: SHH 0x10e43ce0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIWaterRippleTrigger@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10e43ce0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIWaterRippleTrigger@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b39d40
 template IInstance* TScriptDefTemplate<IWaterRippleTrigger>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10e43ed0 ?CreateInstance@?$TScriptDefTemplate@UIWaterRipplePoint@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10e43ed0 ?CreateInstance@?$TScriptDefTemplate@UIWaterRipplePoint@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b36260
 template IInstance* TScriptDefTemplate<IWaterRipplePoint>::CreateInstance();
-// FUNCTION: SHH 0x10e44050 ?GetTypeInfo@?$TScriptDefTemplate@UIWaterRipplePoint@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10e44050 ?GetTypeInfo@?$TScriptDefTemplate@UIWaterRipplePoint@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b36e38
 template TTypeInfoPrim TScriptDefTemplate<IWaterRipplePoint>::GetTypeInfo();
-// FUNCTION: SHH 0x10e44080 ?CreateDefaultInstance@?$TScriptDefTemplate@UIWaterRipplePoint@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10e44080 ?CreateDefaultInstance@?$TScriptDefTemplate@UIWaterRipplePoint@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b36338
 template IInstance* TScriptDefTemplate<IWaterRipplePoint>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10e41790 ??_E?$TArray@UTWaterRippleCharacterData@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e41790 ??_E?$TArray@UTWaterRippleCharacterData@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b39128
 
-// FUNCTION: SHH 0x10e40e20 ??0?$TArray@UTWaterRippleParticleData@@@@QAE@XZ
+// FUNCTION: SHH 0x10e40e20 ??0?$TArray@UTWaterRippleParticleData@@@@QAE@XZ // FUNCTION: SHH360 0x82b364d0
 template TArray<TWaterRippleParticleData>::TArray();
-// FUNCTION: SHH 0x10e40ea0 ??1?$TArray@UTWaterRippleParticleData@@@@UAE@XZ
+// FUNCTION: SHH 0x10e40ea0 ??1?$TArray@UTWaterRippleParticleData@@@@UAE@XZ // FUNCTION: SHH360 0x82b38ab0
 template TArray<TWaterRippleParticleData>::~TArray();
-// FUNCTION: SHH 0x10e40fa0 ?OnHeapSwitch@?$TArray@UTWaterRippleParticleData@@@@UAEXXZ
+// FUNCTION: SHH 0x10e40fa0 ?OnHeapSwitch@?$TArray@UTWaterRippleParticleData@@@@UAEXXZ // FUNCTION: SHH360 0x82b36528
 template void TArray<TWaterRippleParticleData>::OnHeapSwitch();
-// FUNCTION: SHH 0x10e40fe0 ?OnHeapReset@?$TArray@UTWaterRippleParticleData@@@@UAEXXZ
+// FUNCTION: SHH 0x10e40fe0 ?OnHeapReset@?$TArray@UTWaterRippleParticleData@@@@UAEXXZ // FUNCTION: SHH360 0x82b38b58
 template void TArray<TWaterRippleParticleData>::OnHeapReset();
-// FUNCTION: SHH 0x10e417d0 ?At@?$TArray@UTWaterRippleParticleData@@@@QAEAAUTWaterRippleParticleData@@H@Z
+// FUNCTION: SHH 0x10e417d0 ?At@?$TArray@UTWaterRippleParticleData@@@@QAEAAUTWaterRippleParticleData@@H@Z // FUNCTION: SHH360 0x82b36610
 template TWaterRippleParticleData& TArray<TWaterRippleParticleData>::At(int);
-// FUNCTION: SHH 0x10e418c0 ?At@?$TArray@UTWaterRippleParticleData@@@@QBEABUTWaterRippleParticleData@@H@Z
+// FUNCTION: SHH 0x10e418c0 ?At@?$TArray@UTWaterRippleParticleData@@@@QBEABUTWaterRippleParticleData@@H@Z // FUNCTION: SHH360 0x82b366a0
 template TWaterRippleParticleData const& TArray<TWaterRippleParticleData>::At(int)const ;
-// FUNCTION: SHH 0x10e419b0 ??$Destroy@PAUTWaterRippleParticleData@@@opt@@YAXPAUTWaterRippleParticleData@@0@Z
+// FUNCTION: SHH 0x10e419b0 ??$Destroy@PAUTWaterRippleParticleData@@@opt@@YAXPAUTWaterRippleParticleData@@0@Z // FUNCTION: SHH360 0x82b380c0
 template void opt::Destroy<TWaterRippleParticleData*>(TWaterRippleParticleData*, TWaterRippleParticleData*);
-// FUNCTION: SHH 0x10e421b0 ??1?$TProperty_GroupList@UTWaterRippleParticleData@@@@UAE@XZ
-// FUNCTION: SHH 0x10e421d0 ?GetTypeInfo@?$TProperty_GroupList@UTWaterRippleParticleData@@@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e42200 ?IsTypeOf@?$TProperty_GroupList@UTWaterRippleParticleData@@@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10e42280 ?GetParentTypeInfo@?$TProperty_GroupList@UTWaterRippleParticleData@@@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e422b0 ?GetTypeName@?$TProperty_GroupList@UTWaterRippleParticleData@@@@UAEPBDXZ
-// FUNCTION: SHH 0x10e422d0 ?NewProperty@?$TProperty_GroupList@UTWaterRippleParticleData@@@@UBEPAUTProperty@@XZ
-// FUNCTION: SHH 0x10e423b0 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTWaterRippleParticleData@@@@UBEPAXQAXF@Z
-// FUNCTION: SHH 0x10e423e0 ?GetValue@?$TProperty_GroupList@UTWaterRippleParticleData@@@@UBEPAUTWaterRippleParticleData@@QAXF@Z
-// FUNCTION: SHH 0x10e42480 ?SetValue@?$TProperty_GroupList@UTWaterRippleParticleData@@@@UAEXPAXABQAUTWaterRippleParticleData@@F@Z
-// FUNCTION: SHH 0x10e42590 ?SerializeList@?$TProperty_GroupList@UTWaterRippleParticleData@@@@MAEXAAUTArchive@@PAX1@Z
-// FUNCTION: SHH 0x10e426c0 ?SerializeItem@?$TProperty_GroupList@UTWaterRippleParticleData@@@@MAEXAAUTArchive@@PAX1F@Z
-// FUNCTION: SHH 0x10e42720 ?ConstrainItem@?$TProperty_GroupList@UTWaterRippleParticleData@@@@MAEXPAXF@Z
-// FUNCTION: SHH 0x10e42c80 ??_E?$TProperty_GroupList@UTWaterRippleParticleData@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e421b0 ??1?$TProperty_GroupList@UTWaterRippleParticleData@@@@UAE@XZ // FUNCTION: SHH360 0x82b39f40
+// FUNCTION: SHH 0x10e421d0 ?GetTypeInfo@?$TProperty_GroupList@UTWaterRippleParticleData@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b3a250
+// FUNCTION: SHH 0x10e42200 ?IsTypeOf@?$TProperty_GroupList@UTWaterRippleParticleData@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82b3a288
+// FUNCTION: SHH 0x10e42280 ?GetParentTypeInfo@?$TProperty_GroupList@UTWaterRippleParticleData@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b3a148
+// FUNCTION: SHH 0x10e422b0 ?GetTypeName@?$TProperty_GroupList@UTWaterRippleParticleData@@@@UAEPBDXZ // FUNCTION: SHH360 0x82b39fd8
+// FUNCTION: SHH 0x10e422d0 ?NewProperty@?$TProperty_GroupList@UTWaterRippleParticleData@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82b3a318
+// FUNCTION: SHH 0x10e423b0 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTWaterRippleParticleData@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x82b39fe8
+// FUNCTION: SHH 0x10e423e0 ?GetValue@?$TProperty_GroupList@UTWaterRippleParticleData@@@@UBEPAUTWaterRippleParticleData@@QAXF@Z // FUNCTION: SHH360 0x82b39ff8
+// FUNCTION: SHH 0x10e42480 ?SetValue@?$TProperty_GroupList@UTWaterRippleParticleData@@@@UAEXPAXABQAUTWaterRippleParticleData@@F@Z // FUNCTION: SHH360 0x82b3a180
+// FUNCTION: SHH 0x10e42590 ?SerializeList@?$TProperty_GroupList@UTWaterRippleParticleData@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x82b3b510
+// FUNCTION: SHH 0x10e426c0 ?SerializeItem@?$TProperty_GroupList@UTWaterRippleParticleData@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82b3a090
+// FUNCTION: SHH 0x10e42720 ?ConstrainItem@?$TProperty_GroupList@UTWaterRippleParticleData@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x82b3a100
+// FUNCTION: SHH 0x10e42c80 ??_E?$TProperty_GroupList@UTWaterRippleParticleData@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b3a388
 template struct TProperty_GroupList<TWaterRippleParticleData>;
-// FUNCTION: SHH 0x10e42760 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTWaterRippleParticleData@@@@UTWaterRippleParticleData@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ
-// FUNCTION: SHH 0x10e42810 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTWaterRippleParticleData@@@@UTWaterRippleParticleData@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z
-// FUNCTION: SHH 0x10e428d0 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTWaterRippleParticleData@@@@UTWaterRippleParticleData@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z
-// FUNCTION: SHH 0x10e42910 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTWaterRippleParticleData@@@@UTWaterRippleParticleData@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z
-// FUNCTION: SHH 0x10e42950 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTWaterRippleParticleData@@@@UTWaterRippleParticleData@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z
-// FUNCTION: SHH 0x10e429b0 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTWaterRippleParticleData@@@@UTWaterRippleParticleData@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z
-// FUNCTION: SHH 0x10e42a30 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTWaterRippleParticleData@@@@UTWaterRippleParticleData@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z
-// FUNCTION: SHH 0x10e42ae0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTWaterRippleParticleData@@@@UTWaterRippleParticleData@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTWaterRippleParticleData@@@@QAX@Z
-// FUNCTION: SHH 0x10e42b40 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTWaterRippleParticleData@@@@UTWaterRippleParticleData@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTWaterRippleParticleData@@QAXF@Z
-// FUNCTION: SHH 0x10e42c00 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTWaterRippleParticleData@@@@UTWaterRippleParticleData@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z
-// FUNCTION: SHH 0x10e42cc0 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTWaterRippleParticleData@@@@UTWaterRippleParticleData@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e42760 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTWaterRippleParticleData@@@@UTWaterRippleParticleData@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82b3b638
+// FUNCTION: SHH 0x10e42810 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTWaterRippleParticleData@@@@UTWaterRippleParticleData@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z // FUNCTION: SHH360 0x82b3b6b0
+// FUNCTION: SHH 0x10e428d0 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTWaterRippleParticleData@@@@UTWaterRippleParticleData@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z // FUNCTION: SHH360 0x82b39730
+// FUNCTION: SHH 0x10e42910 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTWaterRippleParticleData@@@@UTWaterRippleParticleData@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z // FUNCTION: SHH360 0x82b39370
+// FUNCTION: SHH 0x10e42950 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTWaterRippleParticleData@@@@UTWaterRippleParticleData@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x82b393a0
+// FUNCTION: SHH 0x10e429b0 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTWaterRippleParticleData@@@@UTWaterRippleParticleData@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82b39400
+// FUNCTION: SHH 0x10e42a30 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTWaterRippleParticleData@@@@UTWaterRippleParticleData@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82b39438
+// FUNCTION: SHH 0x10e42ae0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTWaterRippleParticleData@@@@UTWaterRippleParticleData@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTWaterRippleParticleData@@@@QAX@Z // STUB: SHH360 0x82b394d8
+// FUNCTION: SHH 0x10e42b40 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTWaterRippleParticleData@@@@UTWaterRippleParticleData@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTWaterRippleParticleData@@QAXF@Z // STUB: SHH360 0x82b39558
+// FUNCTION: SHH 0x10e42c00 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTWaterRippleParticleData@@@@UTWaterRippleParticleData@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82b39680
+// FUNCTION: SHH 0x10e42cc0 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTWaterRippleParticleData@@@@UTWaterRippleParticleData@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b39798
 template struct TPropertyTemplateBase<TProperty_GroupList<TWaterRippleParticleData>, TWaterRippleParticleData, TProperty_GroupInterface, TWaterRippleParticleData*>;
-// FUNCTION: SHH 0x10e433a0 ??$rtti_cast@U?$TProperty_GroupList@UTWaterRippleParticleData@@@@@@YAPAU?$TProperty_GroupList@UTWaterRippleParticleData@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10e433a0 ??$rtti_cast@U?$TProperty_GroupList@UTWaterRippleParticleData@@@@@@YAPAU?$TProperty_GroupList@UTWaterRippleParticleData@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82b39610
 template TProperty_GroupList<TWaterRippleParticleData>* rtti_cast<TProperty_GroupList<TWaterRippleParticleData> >(TRTTI*);
-// FUNCTION: SHH 0x10e42d00 ?SetLength@?$TArray@UTWaterRippleParticleData@@@@QAEXHABUTWaterRippleParticleData@@@Z
+// FUNCTION: SHH 0x10e42d00 ?SetLength@?$TArray@UTWaterRippleParticleData@@@@QAEXHABUTWaterRippleParticleData@@@Z // FUNCTION: SHH360 0x82b3a448
 template void TArray<TWaterRippleParticleData>::SetLength(int, TWaterRippleParticleData const&);
-// FUNCTION: SHH 0x10e42e90 ?Add@?$TArray@UTWaterRippleParticleData@@@@QAEHABUTWaterRippleParticleData@@@Z
+// FUNCTION: SHH 0x10e42e90 ?Add@?$TArray@UTWaterRippleParticleData@@@@QAEHABUTWaterRippleParticleData@@@Z // FUNCTION: SHH360 0x82b3a538
 template int TArray<TWaterRippleParticleData>::Add(TWaterRippleParticleData const&);
-// FUNCTION: SHH 0x10e43110 ?Remove@?$TArray@UTWaterRippleParticleData@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10e43110 ?Remove@?$TArray@UTWaterRippleParticleData@@@@QAE_NH@Z // FUNCTION: SHH360 0x82b38c48
 template bool TArray<TWaterRippleParticleData>::Remove(int);
-// FUNCTION: SHH 0x10e43410 ?Erase@?$TArray@UTWaterRippleParticleData@@@@QAEXPAUTWaterRippleParticleData@@0@Z
+// FUNCTION: SHH 0x10e43410 ?Erase@?$TArray@UTWaterRippleParticleData@@@@QAEXPAUTWaterRippleParticleData@@0@Z // FUNCTION: SHH360 0x82b380f8
 template void TArray<TWaterRippleParticleData>::Erase(TWaterRippleParticleData*, TWaterRippleParticleData*);
-// FUNCTION: SHH 0x10e43520 ?Expand@?$TArray@UTWaterRippleParticleData@@@@AAEXH@Z
+// FUNCTION: SHH 0x10e43520 ?Expand@?$TArray@UTWaterRippleParticleData@@@@AAEXH@Z // STUB: SHH360 0x82b39910
 template void TArray<TWaterRippleParticleData>::Expand(int);
-// FUNCTION: SHH 0x10e435c0 ?MoveToNewBuffer@?$TArray@UTWaterRippleParticleData@@@@AAEXXZ
+// FUNCTION: SHH 0x10e435c0 ?MoveToNewBuffer@?$TArray@UTWaterRippleParticleData@@@@AAEXXZ // FUNCTION: SHH360 0x82b38ce0
 template void TArray<TWaterRippleParticleData>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10e436c0 ?SetAllocLength@?$TArray@UTWaterRippleParticleData@@@@QAEXH@Z
+// FUNCTION: SHH 0x10e436c0 ?SetAllocLength@?$TArray@UTWaterRippleParticleData@@@@QAEXH@Z // FUNCTION: SHH360 0x82b38db0
 template void TArray<TWaterRippleParticleData>::SetAllocLength(int);
-// FUNCTION: SHH 0x10e43830 ?Allocate@?$TArray@UTWaterRippleParticleData@@@@CAPAUTWaterRippleParticleData@@H@Z
+// FUNCTION: SHH 0x10e43830 ?Allocate@?$TArray@UTWaterRippleParticleData@@@@CAPAUTWaterRippleParticleData@@H@Z // FUNCTION: SHH360 0x82b36a50
 template TWaterRippleParticleData* TArray<TWaterRippleParticleData>::Allocate(int);
-// FUNCTION: SHH 0x10e41750 ??_E?$TArray@UTWaterRippleParticleData@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e41750 ??_E?$TArray@UTWaterRippleParticleData@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b38bf0
 

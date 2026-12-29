@@ -41,17 +41,17 @@
 
 
 
-TAIActivityBrawl::TAIActivityBrawl() : m_nBrawlTargets(0), m_fNewFightOwnerTime(0.0f) // FUNCTION: SHH 0x106dd6b0
+TAIActivityBrawl::TAIActivityBrawl() : m_nBrawlTargets(0), m_fNewFightOwnerTime(0.0f) // FUNCTION: SHH 0x106dd6b0 // FUNCTION: SHH360 0x8266b2e8
 {
 	MemSet(m_aBrawlTargets, 0, sizeof(m_aBrawlTargets));
 }
 
-TAIActivityBrawl::~TAIActivityBrawl() // FUNCTION: SHH 0x106dd740
+TAIActivityBrawl::~TAIActivityBrawl() // FUNCTION: SHH 0x106dd740 // FUNCTION: SHH360 0x8266b380
 {
 
 }
 
-void TAIActivityBrawl::ResetBrawlInfo() // FUNCTION: SHH 0x106dd7a0
+void TAIActivityBrawl::ResetBrawlInfo() // FUNCTION: SHH 0x106dd7a0 // FUNCTION: SHH360 0x8266b3c8
 {
 	for (unsigned int i = 0; i < sizeof(m_aBrawlTargets) / sizeof(m_aBrawlTargets[0]); ++i)
 	{
@@ -78,7 +78,7 @@ void TAIActivityBrawl::ResetBrawlInfo() // FUNCTION: SHH 0x106dd7a0
 
 
 
-bool TAIActivityBrawl::InitializeSquad() // FUNCTION: SHH 0x106dd850
+bool TAIActivityBrawl::InitializeSquad() // FUNCTION: SHH 0x106dd850 // FUNCTION: SHH360 0x8266ab00
 {
 	// The retail override always returns false.
 	if (!Parent::InitializeSquad())
@@ -97,7 +97,7 @@ bool TAIActivityBrawl::InitializeSquad() // FUNCTION: SHH 0x106dd850
 
 
 
-bool TAIActivityBrawl::FindActivityParticipants() // FUNCTION: SHH 0x106dd870
+bool TAIActivityBrawl::FindActivityParticipants() // FUNCTION: SHH 0x106dd870 // FUNCTION: SHH360 0x8266ba18
 {
 	ClearInvalidMembers();
 	if (m_dBrawlingAIs.Length() == 0 || !VerifyFightOwners())
@@ -187,7 +187,7 @@ bool TAIActivityBrawl::FindActivityParticipants() // FUNCTION: SHH 0x106dd870
 
 
 
-bool TAIActivityBrawl::Activate() // FUNCTION: SHH 0x106ddbf0
+bool TAIActivityBrawl::Activate() // FUNCTION: SHH 0x106ddbf0 // FUNCTION: SHH360 0x8266add8
 {
 	if (!Parent::Activate())
 		return false;
@@ -216,7 +216,7 @@ bool TAIActivityBrawl::Activate() // FUNCTION: SHH 0x106ddbf0
 
 
 
-void TAIActivityBrawl::Deactivate() // FUNCTION: SHH 0x106ddc30
+void TAIActivityBrawl::Deactivate() // FUNCTION: SHH 0x106ddc30 // FUNCTION: SHH360 0x8266ab28
 {
 	Parent::Deactivate();
 }
@@ -231,7 +231,7 @@ void TAIActivityBrawl::Deactivate() // FUNCTION: SHH 0x106ddc30
 
 
 
-bool TAIActivityBrawl::Update() // FUNCTION: SHH 0x106ddc50
+bool TAIActivityBrawl::Update() // FUNCTION: SHH 0x106ddc50 // FUNCTION: SHH360 0x8266b6c8
 {
 	if (!Parent::Update())
 		return false;
@@ -283,7 +283,7 @@ bool TAIActivityBrawl::Update() // FUNCTION: SHH 0x106ddc50
 
 }
 
-bool TAIActivityBrawl::ForceFightOwner(TAI* pOwner, IObject* pTarget) // FUNCTION: SHH 0x106ddd00
+bool TAIActivityBrawl::ForceFightOwner(TAI* pOwner, IObject* pTarget) // FUNCTION: SHH 0x106ddd00 // FUNCTION: SHH360 0x8266b468
 {
 	unsigned int hTarget = pTarget->GetID();
 	for (unsigned int i = 0; i < sizeof(m_aBrawlTargets) / sizeof(m_aBrawlTargets[0]); ++i)
@@ -305,7 +305,7 @@ bool TAIActivityBrawl::ForceFightOwner(TAI* pOwner, IObject* pTarget) // FUNCTIO
 
 }
 
-bool TAIActivityBrawl::InvalidateFightOwner(IObject* pTarget) // FUNCTION: SHH 0x106ddd90
+bool TAIActivityBrawl::InvalidateFightOwner(IObject* pTarget) // FUNCTION: SHH 0x106ddd90 // FUNCTION: SHH360 0x8266b510
 {
 	unsigned int hTarget = pTarget->GetID();
 	for (unsigned int i = 0; i < sizeof(m_aBrawlTargets) / sizeof(m_aBrawlTargets[0]); ++i)
@@ -330,7 +330,7 @@ bool TAIActivityBrawl::InvalidateFightOwner(IObject* pTarget) // FUNCTION: SHH 0
 
 
 
-bool TAIActivityBrawl::ValidParticipantsRemain() // FUNCTION: SHH 0x106dddf0
+bool TAIActivityBrawl::ValidParticipantsRemain() // FUNCTION: SHH 0x106dddf0 // FUNCTION: SHH360 0x8266ac20
 {
 	return m_dBrawlingAIs.Length() > 0;
 }
@@ -342,7 +342,7 @@ bool TAIActivityBrawl::ValidParticipantsRemain() // FUNCTION: SHH 0x106dddf0
 
 
 
-void TAIActivityBrawl::ClearDeadMembers() // FUNCTION: SHH 0x106dde10
+void TAIActivityBrawl::ClearDeadMembers() // FUNCTION: SHH 0x106dde10 // FUNCTION: SHH360 0x8266b798
 {
 
 	for (TArray<TAI*>::iterator it = m_dBrawlingAIs.Begin(); it != m_dBrawlingAIs.End(); ++it)
@@ -372,7 +372,7 @@ void TAIActivityBrawl::ClearDeadMembers() // FUNCTION: SHH 0x106dde10
 
 
 
-unsigned int TAIActivityBrawl::ClearInvalidMembers() // FUNCTION: SHH 0x106ddef0
+unsigned int TAIActivityBrawl::ClearInvalidMembers() // FUNCTION: SHH 0x106ddef0 // FUNCTION: SHH360 0x8266b870
 {
 	for (TArray<TAI*>::iterator it = m_dBrawlingAIs.Begin(); it != m_dBrawlingAIs.End(); ++it)
 	{
@@ -396,7 +396,7 @@ unsigned int TAIActivityBrawl::ClearInvalidMembers() // FUNCTION: SHH 0x106ddef0
 
 
 
-void TAIActivityBrawl::IgnoreMember(TAI* pAI) // FUNCTION: SHH 0x106ddfa0
+void TAIActivityBrawl::IgnoreMember(TAI* pAI) // FUNCTION: SHH 0x106ddfa0 // FUNCTION: SHH360 0x8266b960
 {
 	Parent::IgnoreMember(pAI);
 	ClearOwner(pAI);
@@ -421,7 +421,7 @@ void TAIActivityBrawl::IgnoreMember(TAI* pAI) // FUNCTION: SHH 0x106ddfa0
 
 
 
-void TAIActivityBrawl::SetAllMembersAlert() // FUNCTION: SHH 0x106de020
+void TAIActivityBrawl::SetAllMembersAlert() // FUNCTION: SHH 0x106de020 // FUNCTION: SHH360 0x8266ae58
 {
 	for (int i = 0; i < m_dPotentialParticipants.Length(); ++i)
 	{
@@ -441,7 +441,7 @@ void TAIActivityBrawl::SetAllMembersAlert() // FUNCTION: SHH 0x106de020
 
 
 
-bool TAIActivityBrawl::VerifyFightOwners() // FUNCTION: SHH 0x106de080
+bool TAIActivityBrawl::VerifyFightOwners() // FUNCTION: SHH 0x106de080 // STUB: SHH360 0x8266b598
 {
 	bool bValid = false;
 	for (unsigned int i = 0; i < 4; ++i)
@@ -488,7 +488,7 @@ bool TAIActivityBrawl::VerifyFightOwners() // FUNCTION: SHH 0x106de080
 
 
 
-void TAIActivityBrawl::NotifyFightOwners() // FUNCTION: SHH 0x106de170
+void TAIActivityBrawl::NotifyFightOwners() // FUNCTION: SHH 0x106de170 // FUNCTION: SHH360 0x8266af18
 {
 	const TArray<TAI*>& dMembers = m_pSquad->GetSquadMembers();
 	for (unsigned int i = 0; i < (unsigned int)dMembers.Length(); ++i)
@@ -534,7 +534,7 @@ void TAIActivityBrawl::NotifyFightOwners() // FUNCTION: SHH 0x106de170
 
 
 
-bool TAIActivityBrawl::ValidateOwnership(TAI* pAI, IObject* pTarget) // FUNCTION: SHH 0x106de2b0
+bool TAIActivityBrawl::ValidateOwnership(TAI* pAI, IObject* pTarget) // FUNCTION: SHH 0x106de2b0 // STUB: SHH360 0x8266ac40
 {
 	if (!pTarget)
 		return false;
@@ -583,7 +583,7 @@ bool TAIActivityBrawl::ValidateOwnership(TAI* pAI, IObject* pTarget) // FUNCTION
 
 
 
-bool TAIActivityBrawl::FindNewFightOwner(unsigned int iTargetIndex) // FUNCTION: SHH 0x106de4a0
+bool TAIActivityBrawl::FindNewFightOwner(unsigned int iTargetIndex) // FUNCTION: SHH 0x106de4a0 // STUB: SHH360 0x8266b0b8
 {
 	if (m_dBrawlingAIs.Length() == 0)
 	{
@@ -665,7 +665,7 @@ bool TAIActivityBrawl::FindNewFightOwner(unsigned int iTargetIndex) // FUNCTION:
 
 
 
-bool TAIActivityBrawl::IsBrawlTarget(unsigned int hObject) // FUNCTION: SHH 0x106de6f0
+bool TAIActivityBrawl::IsBrawlTarget(unsigned int hObject) // FUNCTION: SHH 0x106de6f0 // FUNCTION: SHH360 0x8266ab30
 {
 	for (unsigned int i = 0; i < sizeof(m_aBrawlTargets) / sizeof(m_aBrawlTargets[0]); ++i)
 	{
@@ -686,7 +686,7 @@ bool TAIActivityBrawl::IsBrawlTarget(unsigned int hObject) // FUNCTION: SHH 0x10
 
 
 
-void TAIActivityBrawl::ClearOwner(TAI* pAI) // FUNCTION: SHH 0x106de730
+void TAIActivityBrawl::ClearOwner(TAI* pAI) // FUNCTION: SHH 0x106de730 // FUNCTION: SHH360 0x8266ab68
 {
 	for (unsigned int i = 0; i < sizeof(m_aBrawlTargets) / sizeof(m_aBrawlTargets[0]); ++i)
 	{
@@ -708,7 +708,7 @@ void TAIActivityBrawl::ClearOwner(TAI* pAI) // FUNCTION: SHH 0x106de730
 
 
 
-unsigned int TAIActivityBrawl::IsOwner(TAI* pAI) // FUNCTION: SHH 0x106de7a0
+unsigned int TAIActivityBrawl::IsOwner(TAI* pAI) // FUNCTION: SHH 0x106de7a0 // FUNCTION: SHH360 0x8266aba0
 {
 	for (unsigned int i = 0; i < sizeof(m_aBrawlTargets) / sizeof(m_aBrawlTargets[0]); ++i)
 	{
@@ -729,7 +729,7 @@ unsigned int TAIActivityBrawl::IsOwner(TAI* pAI) // FUNCTION: SHH 0x106de7a0
 
 
 
-TAI* TAIActivityBrawl::GetOwner(unsigned int hTarget) // FUNCTION: SHH 0x106de7f0
+TAI* TAIActivityBrawl::GetOwner(unsigned int hTarget) // FUNCTION: SHH 0x106de7f0 // FUNCTION: SHH360 0x8266abe0
 {
 	for (unsigned int i = 0; i < sizeof(m_aBrawlTargets) / sizeof(m_aBrawlTargets[0]); ++i)
 	{
@@ -744,4 +744,4 @@ TAI* TAIActivityBrawl::GetOwner(unsigned int hTarget) // FUNCTION: SHH 0x106de7f
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x106deca0 ??_GTAIActivityBrawl@@UAEPAXI@Z
+// FUNCTION: SHH 0x106deca0 ??_GTAIActivityBrawl@@UAEPAXI@Z // FUNCTION: SHH360 0x8266b660

@@ -10,17 +10,17 @@
 
 
 
-TSplineMaster::TSplineMaster() // FUNCTION: SHH 0x100f9c50
+TSplineMaster::TSplineMaster() // FUNCTION: SHH 0x100f9c50 // FUNCTION: SHH360 0x82c3f4d8
 {
 
 }
 
-TSplineMaster::~TSplineMaster() // FUNCTION: SHH 0x100f9c90
+TSplineMaster::~TSplineMaster() // FUNCTION: SHH 0x100f9c90 // FUNCTION: SHH360 0x82c3f550
 {
 
 }
 
-TVector TSplineMaster::Interpolate(float fPortion, int nStartKnot) // FUNCTION: SHH 0x100f9640
+TVector TSplineMaster::Interpolate(float fPortion, int nStartKnot) // FUNCTION: SHH 0x100f9640 // FUNCTION: SHH360 0x82c3ec60
 {
 	TVector newVector;
 	if (nStartKnot >= 0 && nStartKnot < m_vKnotList.Length() - 1)
@@ -34,7 +34,7 @@ TVector TSplineMaster::Interpolate(float fPortion, int nStartKnot) // FUNCTION: 
 	return newVector;
 }
 
-int TSplineMaster::AppendKnot(int ntime, float x, float y, float z) // FUNCTION: SHH 0x100fa2b0
+int TSplineMaster::AppendKnot(int ntime, float x, float y, float z) // FUNCTION: SHH 0x100fa2b0 // FUNCTION: SHH360 0x82c3fd30
 {
 	TTCBKnot newKnot;
 	newKnot.time = ntime;
@@ -45,7 +45,7 @@ int TSplineMaster::AppendKnot(int ntime, float x, float y, float z) // FUNCTION:
 	return m_vKnotList.Length() - 1;
 }
 
-bool TSplineMaster::DeleteKnot(int nKnot) // FUNCTION: SHH 0x100f9e70
+bool TSplineMaster::DeleteKnot(int nKnot) // FUNCTION: SHH 0x100f9e70 // FUNCTION: SHH360 0x82c3f848
 {
 	if (nKnot >= 0 && nKnot < m_vKnotList.Length())
 	{
@@ -59,7 +59,7 @@ bool TSplineMaster::DeleteKnot(int nKnot) // FUNCTION: SHH 0x100f9e70
 
 }
 
-TTCBKnot* TSplineMaster::GetKnot(int nKnot) // FUNCTION: SHH 0x100f9750
+TTCBKnot* TSplineMaster::GetKnot(int nKnot) // FUNCTION: SHH 0x100f9750 // FUNCTION: SHH360 0x82c3ed08
 {
 	if (nKnot >= 0 && nKnot < m_vKnotList.Length())
 		return &m_vKnotList[nKnot];
@@ -71,7 +71,7 @@ TTCBKnot* TSplineMaster::GetKnot(int nKnot) // FUNCTION: SHH 0x100f9750
 
 
 
-void TSplineMaster::SortKnots() // FUNCTION: SHH 0x100f9780
+void TSplineMaster::SortKnots() // FUNCTION: SHH 0x100f9780 // FUNCTION: SHH360 0x82c3ed30
 {
 	int nKnots = m_vKnotList.Length();
 	for (int i = 0; i < nKnots; ++i)
@@ -95,7 +95,7 @@ void TSplineMaster::SortKnots() // FUNCTION: SHH 0x100f9780
 
 }
 
-void TSplineMaster::SetTimeToX() // FUNCTION: SHH 0x100f98d0
+void TSplineMaster::SetTimeToX() // FUNCTION: SHH 0x100f98d0 // STUB: SHH360 0x82c3efb8
 {
 	if (m_vKnotList.Length() > 0)
 	{
@@ -107,7 +107,7 @@ void TSplineMaster::SetTimeToX() // FUNCTION: SHH 0x100f98d0
 
 }
 
-bool TSplineMaster::SetKnotPosition(int nKnot, float x, float y, float z) // FUNCTION: SHH 0x100f9930
+bool TSplineMaster::SetKnotPosition(int nKnot, float x, float y, float z) // FUNCTION: SHH 0x100f9930 // STUB: SHH360 0x82c3f0f8
 {
 	if (nKnot >= 0 && nKnot < m_vKnotList.Length())
 	{
@@ -123,7 +123,7 @@ bool TSplineMaster::SetKnotPosition(int nKnot, float x, float y, float z) // FUN
 
 }
 
-TVector TSplineMaster::GetKnotPosition(int nKnot) // FUNCTION: SHH 0x100f99a0
+TVector TSplineMaster::GetKnotPosition(int nKnot) // FUNCTION: SHH 0x100f99a0 // FUNCTION: SHH360 0x82c3f1a8
 {
 	TVector newVector;
 	if (nKnot >= 0 && nKnot < m_vKnotList.Length())
@@ -141,7 +141,7 @@ TVector TSplineMaster::GetKnotPosition(int nKnot) // FUNCTION: SHH 0x100f99a0
 
 }
 
-void TSplineMaster::SampleKnots() // FUNCTION: SHH 0x100fa310
+void TSplineMaster::SampleKnots() // FUNCTION: SHH 0x100fa310 // FUNCTION: SHH360 0x82c3fd80
 {
 	AppendKnot(0, 0.0f, 0.0f, 0.0f);
 	AppendKnot(0, 0.33f, 0.2f, 0.0f);
@@ -149,7 +149,7 @@ void TSplineMaster::SampleKnots() // FUNCTION: SHH 0x100fa310
 	AppendKnot(0, 1.0f, 0.0f, 0.0f);
 }
 
-bool TSplineMaster::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x100fa410
+bool TSplineMaster::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x100fa410 // FUNCTION: SHH360 0x82c3fe60
 {
 	if (aArchive.IsReading())
 	{
@@ -164,7 +164,7 @@ bool TSplineMaster::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x100fa410
 
 
 
-TArchive& operator<<(TArchive& aArchive, TSplineMaster*& pSpline) // FUNCTION: SHH 0x100f90c0
+TArchive& operator<<(TArchive& aArchive, TSplineMaster*& pSpline) // FUNCTION: SHH 0x100f90c0 // FUNCTION: SHH360 0x82c3e818
 {
 	int type;
 
@@ -221,31 +221,31 @@ TArchive& operator<<(TArchive& aArchive, TSplineMaster*& pSpline) // FUNCTION: S
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x100f9b20 ??_G?$TArray@UTTCBKnot@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x100f9e40 ??_GTSplineMaster@@UAEPAXI@Z
+// FUNCTION: SHH 0x100f9b20 ??_G?$TArray@UTTCBKnot@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82c3f328
+// FUNCTION: SHH 0x100f9e40 ??_GTSplineMaster@@UAEPAXI@Z // FUNCTION: SHH360 0x82c3f7e8
 
 
 
-// FUNCTION: SHH 0x100f93e0 ??0?$TArray@UTTCBKnot@@@@QAE@XZ
-// FUNCTION: SHH 0x100f9410 ?OnHeapSwitch@?$TArray@UTTCBKnot@@@@UAEXXZ
-// FUNCTION: SHH 0x100f9430 ?IsPtrType@?$type_utils@UTTCBKnot@@@@SA_NXZ
-// FUNCTION: SHH 0x100f9440 ?IsInGlobalHeap@?$type_utils@UTTCBKnot@@@@SA_NABUTTCBKnot@@@Z
-// FUNCTION: SHH 0x100f9450 ?Capacity@?$TArray@UTTCBKnot@@@@QBEHXZ
-// FUNCTION: SHH 0x100f9460 ?Allocate@?$TArray@UTTCBKnot@@@@CAPAUTTCBKnot@@H@Z
-// FUNCTION: SHH 0x100f9490 ??$placement_new@UTTCBKnot@@U1@@@YAPAUTTCBKnot@@PAXABU0@@Z
-// FUNCTION: SHH 0x100f94e0 ??$WriteArrayHeader@UTTCBKnot@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTTCBKnot@@@@@Z
-// FUNCTION: SHH 0x100f9580 ??$UninitializedCopyOpt@PAUTTCBKnot@@PAU1@@detail@opt@@YAXPAUTTCBKnot@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x100f95e0 ??$MoveOpt@PAUTTCBKnot@@PAU1@@detail@opt@@YAXPAUTTCBKnot@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x100f9a30 ??1?$TArray@UTTCBKnot@@@@UAE@XZ
-// FUNCTION: SHH 0x100f9ad0 ?OnHeapReset@?$TArray@UTTCBKnot@@@@UAEXXZ
-// FUNCTION: SHH 0x100f9b50 ?Erase@?$TArray@UTTCBKnot@@@@QAEXPAUTTCBKnot@@0@Z
-// FUNCTION: SHH 0x100f9bf0 ??$UninitializedCopy@PAUTTCBKnot@@PAU1@@opt@@YAXPAUTTCBKnot@@00@Z
-// FUNCTION: SHH 0x100f9c20 ??$Move@PAUTTCBKnot@@PAU1@@opt@@YAXPAUTTCBKnot@@00@Z
-// FUNCTION: SHH 0x100f9cb0 ?Remove@?$TArray@UTTCBKnot@@@@QAE_NH@Z
-// FUNCTION: SHH 0x100f9ce0 ?MoveToNewBuffer@?$TArray@UTTCBKnot@@@@AAEXXZ
-// FUNCTION: SHH 0x100f9d50 ?SetAllocLength@?$TArray@UTTCBKnot@@@@QAEXH@Z
-// FUNCTION: SHH 0x100f9eb0 ?Expand@?$TArray@UTTCBKnot@@@@AAEXH@Z
-// FUNCTION: SHH 0x100f9f20 ?SetLength@?$TArray@UTTCBKnot@@@@QAEXHABUTTCBKnot@@@Z
-// FUNCTION: SHH 0x100f9fe0 ?Add@?$TArray@UTTCBKnot@@@@QAEHABUTTCBKnot@@@Z
-// FUNCTION: SHH 0x100fa130 ?Push@?$TArray@UTTCBKnot@@@@QAEXABUTTCBKnot@@@Z
-// FUNCTION: SHH 0x100fa140 ??$?6UTTCBKnot@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTTCBKnot@@@@@Z
+// FUNCTION: SHH 0x100f93e0 ??0?$TArray@UTTCBKnot@@@@QAE@XZ // FUNCTION: SHH360 0x82c3ea18
+// FUNCTION: SHH 0x100f9410 ?OnHeapSwitch@?$TArray@UTTCBKnot@@@@UAEXXZ // FUNCTION: SHH360 0x82c3ea70
+// FUNCTION: SHH 0x100f9430 ?IsPtrType@?$type_utils@UTTCBKnot@@@@SA_NXZ // FUNCTION: SHH360 0x82c3ea90
+// FUNCTION: SHH 0x100f9440 ?IsInGlobalHeap@?$type_utils@UTTCBKnot@@@@SA_NABUTTCBKnot@@@Z // FUNCTION: SHH360 0x82c3ea98
+// FUNCTION: SHH 0x100f9450 ?Capacity@?$TArray@UTTCBKnot@@@@QBEHXZ // FUNCTION: SHH360 0x82c3eaa0
+// FUNCTION: SHH 0x100f9460 ?Allocate@?$TArray@UTTCBKnot@@@@CAPAUTTCBKnot@@H@Z // FUNCTION: SHH360 0x82c3eaa8
+// FUNCTION: SHH 0x100f9490 ??$placement_new@UTTCBKnot@@U1@@@YAPAUTTCBKnot@@PAXABU0@@Z // FUNCTION: SHH360 0x82c3ead0
+// FUNCTION: SHH 0x100f94e0 ??$WriteArrayHeader@UTTCBKnot@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTTCBKnot@@@@@Z // FUNCTION: SHH360 0x82c3eb08
+// FUNCTION: SHH 0x100f9580 ??$UninitializedCopyOpt@PAUTTCBKnot@@PAU1@@detail@opt@@YAXPAUTTCBKnot@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82c3ebd0
+// FUNCTION: SHH 0x100f95e0 ??$MoveOpt@PAUTTCBKnot@@PAU1@@detail@opt@@YAXPAUTTCBKnot@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82c3ec18
+// FUNCTION: SHH 0x100f9a30 ??1?$TArray@UTTCBKnot@@@@UAE@XZ // FUNCTION: SHH360 0x82c3f248
+// FUNCTION: SHH 0x100f9ad0 ?OnHeapReset@?$TArray@UTTCBKnot@@@@UAEXXZ // FUNCTION: SHH360 0x82c3f2c0
+// FUNCTION: SHH 0x100f9b50 ?Erase@?$TArray@UTTCBKnot@@@@QAEXPAUTTCBKnot@@0@Z // FUNCTION: SHH360 0x82c3f378
+// FUNCTION: SHH 0x100f9bf0 ??$UninitializedCopy@PAUTTCBKnot@@PAU1@@opt@@YAXPAUTTCBKnot@@00@Z // FUNCTION: SHH360 0x82c3f438
+// FUNCTION: SHH 0x100f9c20 ??$Move@PAUTTCBKnot@@PAU1@@opt@@YAXPAUTTCBKnot@@00@Z // FUNCTION: SHH360 0x82c3f488
+// FUNCTION: SHH 0x100f9cb0 ?Remove@?$TArray@UTTCBKnot@@@@QAE_NH@Z // FUNCTION: SHH360 0x82c3f568
+// FUNCTION: SHH 0x100f9ce0 ?MoveToNewBuffer@?$TArray@UTTCBKnot@@@@AAEXXZ // FUNCTION: SHH360 0x82c3f5c8
+// FUNCTION: SHH 0x100f9d50 ?SetAllocLength@?$TArray@UTTCBKnot@@@@QAEXH@Z // FUNCTION: SHH360 0x82c3f678
+// FUNCTION: SHH 0x100f9eb0 ?Expand@?$TArray@UTTCBKnot@@@@AAEXH@Z // STUB: SHH360 0x82c3f898
+// FUNCTION: SHH 0x100f9f20 ?SetLength@?$TArray@UTTCBKnot@@@@QAEXHABUTTCBKnot@@@Z // FUNCTION: SHH360 0x82c3f940
+// FUNCTION: SHH 0x100f9fe0 ?Add@?$TArray@UTTCBKnot@@@@QAEHABUTTCBKnot@@@Z // FUNCTION: SHH360 0x82c3fa00
+// FUNCTION: SHH 0x100fa130 ?Push@?$TArray@UTTCBKnot@@@@QAEXABUTTCBKnot@@@Z // FUNCTION: SHH360 0x82c3fb10
+// FUNCTION: SHH 0x100fa140 ??$?6UTTCBKnot@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTTCBKnot@@@@@Z // FUNCTION: SHH360 0x82c3fb18

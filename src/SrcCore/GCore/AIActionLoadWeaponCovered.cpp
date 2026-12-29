@@ -27,12 +27,12 @@
 
 
 
-TAIActionLoadWeaponCovered::TAIActionLoadWeaponCovered() // FUNCTION: SHH 0x1067cd70
+TAIActionLoadWeaponCovered::TAIActionLoadWeaponCovered() // FUNCTION: SHH 0x1067cd70 // FUNCTION: SHH360 0x8262c6e8
 {
 
 }
 
-TAIActionLoadWeaponCovered::~TAIActionLoadWeaponCovered() // FUNCTION: SHH 0x1067cd90
+TAIActionLoadWeaponCovered::~TAIActionLoadWeaponCovered() // FUNCTION: SHH 0x1067cd90 // FUNCTION: SHH360 0x8262c728
 {
 
 }
@@ -45,7 +45,7 @@ TAIActionLoadWeaponCovered::~TAIActionLoadWeaponCovered() // FUNCTION: SHH 0x106
 
 
 
-bool TAIActionLoadWeaponCovered::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067cdb0
+bool TAIActionLoadWeaponCovered::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067cdb0 // FUNCTION: SHH360 0x8262c738
 {
 
 
@@ -72,7 +72,7 @@ bool TAIActionLoadWeaponCovered::ValidateContextPreconditions(TAI* pAI, TAIWorld
 
 
 
-bool TAIActionLoadWeaponCovered::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067ce00
+bool TAIActionLoadWeaponCovered::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067ce00 // FUNCTION: SHH360 0x8262c7b0
 {
 
 
@@ -94,4 +94,4 @@ bool TAIActionLoadWeaponCovered::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x106
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1067ce80 ??_ETAIActionLoadWeaponCovered@@UAEPAXI@Z
+// FUNCTION: SHH 0x1067ce80 ??_ETAIActionLoadWeaponCovered@@UAEPAXI@Z // FUNCTION: SHH360 0x8262c828

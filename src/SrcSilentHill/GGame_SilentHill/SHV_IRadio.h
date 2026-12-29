@@ -24,7 +24,7 @@
 
 struct ISilentHillRadioControl : public IEntity
 {
-	INSTANCE_DECLARE(ISilentHillRadioControl, IEntity, true) // FUNCTION: SHH 0x10dd8610 // FUNCTION: SHH 0x10dd8640 // FUNCTION: SHH 0x10dd86d0 // FUNCTION: SHH 0x10dd8700 // FUNCTION: SHH 0x10dd8720
+	INSTANCE_DECLARE(ISilentHillRadioControl, IEntity, true) // FUNCTION: SHH 0x10dd8610 // FUNCTION: SHH 0x10dd8640 // FUNCTION: SHH 0x10dd86d0 // FUNCTION: SHH 0x10dd8700 // FUNCTION: SHH 0x10dd8720 // FUNCTION: SHH360 0x82aeef90 // FUNCTION: SHH360 0x82aeefc8 // FUNCTION: SHH360 0x82aef058 // FUNCTION: SHH360 0x82aee7c8 // FUNCTION: SHH360 0x82aee7d8
 
 	ISilentHillRadioControl();
 	virtual bool Init();
@@ -37,7 +37,7 @@ struct ISilentHillRadio : public IEntity
 	static float s_globalRadioVolume;
 	static bool s_bToggledOn;
 
-	INSTANCE_DECLARE(ISilentHillRadio, IEntity, false) // FUNCTION: SHH 0x10dd8770 // FUNCTION: SHH 0x10dd87a0 // FUNCTION: SHH 0x10dd8830 // FUNCTION: SHH 0x10dd8860 // FUNCTION: SHH 0x10dd8880
+	INSTANCE_DECLARE(ISilentHillRadio, IEntity, false) // FUNCTION: SHH 0x10dd8770 // FUNCTION: SHH 0x10dd87a0 // FUNCTION: SHH 0x10dd8830 // FUNCTION: SHH 0x10dd8860 // FUNCTION: SHH 0x10dd8880 // FUNCTION: SHH360 0x82aef0c8 // FUNCTION: SHH360 0x82aef100 // FUNCTION: SHH360 0x82aef190 // FUNCTION: SHH360 0x82aee988 // FUNCTION: SHH360 0x82aee998
 
 	ISilentHillRadio();
 	virtual ~ISilentHillRadio();

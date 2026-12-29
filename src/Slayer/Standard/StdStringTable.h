@@ -29,7 +29,7 @@ struct TStrTable : public TStdContainerManaged
 	virtual void OnHeapSwitch();
 	virtual void OnHeapReset();
 	virtual void SetManagedFlags(unsigned short flags);
-	const char* operator[](unsigned short idx) const { return idx == static_cast<unsigned short>(-1) ? "" : m_pBuffer + m_dString[idx]; } // FUNCTION: SHH 0x10f09aa0
+	const char* operator[](unsigned short idx) const { return idx == static_cast<unsigned short>(-1) ? "" : m_pBuffer + m_dString[idx]; } // FUNCTION: SHH 0x10f09aa0 // FUNCTION: SHH360 0x822fb478
 
 	int StringCount() const { return m_dString.Length(); }
 	int CharCountUsed() const { return m_offsetCur; }
@@ -179,7 +179,7 @@ inline TStrTable::~TStrTable()
 
 
 
-inline void TStrTable::TrackNullString() // FUNCTION: SHH 0x107010c0
+inline void TStrTable::TrackNullString() // FUNCTION: SHH 0x107010c0 // STUB: SHH360 0x82682218
 {
 	ASSERT(m_dString.Length() == 0);
 	m_trackNullString = true;

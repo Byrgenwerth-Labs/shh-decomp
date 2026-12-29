@@ -40,7 +40,7 @@ struct TUpdateVariableController : public TControllerItemInterface<TUpdateVariab
 		float m_fValue;
 		int m_nValue;
 	};
-	TUpdateVariableController() : m_eUpdateAction(UPDATEACTION_Set), m_bValue(false), m_pSubject(0) {} // FUNCTION: SHH 0x10256470 // Verify subject initialization and unwind states.
+	TUpdateVariableController() : m_eUpdateAction(UPDATEACTION_Set), m_bValue(false), m_pSubject(0) {} // FUNCTION: SHH 0x10256470 // Verify subject initialization and unwind states. // FUNCTION: SHH360 0x82348238
 	TString m_sValue;
 	IInstancePtr<ICharacter> m_pSubject;
 
@@ -85,7 +85,7 @@ struct TUpdateVariableArray : public TArray<TUpdateVariable>
 
 struct IVariableUpdate : public IEntity
 {
-	INSTANCE_DECLARE(IVariableUpdate, IEntity, true) // FUNCTION: SHH 0x10257210 // FUNCTION: SHH 0x10257240 // FUNCTION: SHH 0x102572d0 // FUNCTION: SHH 0x10257300 // FUNCTION: SHH 0x10257320 // Verify PC RTTI and editor flag.
+	INSTANCE_DECLARE(IVariableUpdate, IEntity, true) // FUNCTION: SHH 0x10257210 // FUNCTION: SHH 0x10257240 // FUNCTION: SHH 0x102572d0 // FUNCTION: SHH 0x10257300 // FUNCTION: SHH 0x10257320 // Verify PC RTTI and editor flag. // FUNCTION: SHH360 0x823496d8 // FUNCTION: SHH360 0x82349710 // FUNCTION: SHH360 0x823497a0 // FUNCTION: SHH360 0x823496c0 // FUNCTION: SHH360 0x823496d0
 	virtual void Prop_Serialize();
 	virtual void Trigger();
 	virtual void SerializeProperties(TArchive& aArchive);
@@ -114,7 +114,7 @@ public:
 
 
 
-	TTestVariableController() : m_eOp(TESTOP_EqualTo), m_bTestValue(false), m_pSubject(0) {} // FUNCTION: SHH 0x102565a0 // Verify subject initialization and unwind states.
+	TTestVariableController() : m_eOp(TESTOP_EqualTo), m_bTestValue(false), m_pSubject(0) {} // FUNCTION: SHH 0x102565a0 // Verify subject initialization and unwind states. // FUNCTION: SHH360 0x823482c8
 };
 
 struct TTestVariable : public TControllerInterface<unsigned int, TTestVariableController>
@@ -156,7 +156,7 @@ struct TTestVariableArray : public TArray<TTestVariable>
 
 struct IVariableTest : public IEntity
 {
-	INSTANCE_DECLARE(IVariableTest, IEntity, true) // FUNCTION: SHH 0x10256ca0 // FUNCTION: SHH 0x10256cd0 // FUNCTION: SHH 0x10256d60 // FUNCTION: SHH 0x10256d90 // FUNCTION: SHH 0x10256db0 // Verify PC RTTI and editor flag.
+	INSTANCE_DECLARE(IVariableTest, IEntity, true) // FUNCTION: SHH 0x10256ca0 // FUNCTION: SHH 0x10256cd0 // FUNCTION: SHH 0x10256d60 // FUNCTION: SHH 0x10256d90 // FUNCTION: SHH 0x10256db0 // Verify PC RTTI and editor flag. // FUNCTION: SHH360 0x823485e8 // FUNCTION: SHH360 0x82348620 // FUNCTION: SHH360 0x823486b0 // FUNCTION: SHH360 0x823485d0 // FUNCTION: SHH360 0x823485e0
 	virtual void Prop_Serialize();
 	virtual void SerializeProperties(TArchive& aArchive);
 	virtual void Trigger();

@@ -29,7 +29,7 @@ struct TAIConditionControllerBase {
 	// vfptr /* +0x000 */, 2-slot vtable
 	TAIConditionControllerBase() : m_eControllerType(AICONDITIONCONTROLLER_INVALID), m_szConditionDesc(0) {} // aiconditions.h:88
 	virtual void Prop_Serialize(TScriptDef* pScriptDef); // vtbl slot 0, aiconditions.cpp:49
-	virtual void UpdateProps() {} // vtbl slot 1, aiconditions.h:90 // FUNCTION: SHH 0x10622f20
+	virtual void UpdateProps() {} // vtbl slot 1, aiconditions.h:90 // FUNCTION: SHH 0x10622f20 // FUNCTION: SHH360 0x825ea110
 	EAIConditionControllerType m_eControllerType; /* +0x004 */
 	int m_conditionHash; /* +0x008 */
 	char* m_szConditionDesc; /* +0x00C */
@@ -132,19 +132,19 @@ struct TAIConditionProps : public TControllerInterface<unsigned int,TAICondition
 	virtual ~TAIConditionProps(); // vtbl slot 0, aiconditions.cpp:30
 	virtual void Prop_Serialize(TScriptDef* pScriptDef); // vtbl slot 1, aiconditions.cpp:38
 	virtual void UpdateProps(); // vtbl slot 2, aiconditions.h:133
-	unsigned int GetConditionID() const { ASSERT(GetData()); return GetData()->m_conditionHash; } // aiconditions.h:135 // FUNCTION: SHH 0x106240e0
+	unsigned int GetConditionID() const { ASSERT(GetData()); return GetData()->m_conditionHash; } // aiconditions.h:135 // FUNCTION: SHH 0x106240e0 // FUNCTION: SHH360 0x825e7c38
 }; // sizeof 0xC
 
 struct TAIConditionController_Bool : public TAIConditionControllerBase /* +0x0 */ {
 	typedef TAIConditionControllerBase Parent;
-	TAIConditionController_Bool() : m_bValue(true) { m_eControllerType = AICONDITIONCONTROLLER_Bool; } // aiconditions.h:169 // FUNCTION: SHH 0x106231e0
+	TAIConditionController_Bool() : m_bValue(true) { m_eControllerType = AICONDITIONCONTROLLER_Bool; } // aiconditions.h:169 // FUNCTION: SHH 0x106231e0 // FUNCTION: SHH360 0x825eab20
 	virtual void Prop_Serialize(TScriptDef* pScriptDef); // override, aiconditions.cpp:84
 	bool m_bValue; /* +0x030 */
 }; // sizeof 0x34
 
 struct TAIConditionController_Float : public TAIConditionControllerBase /* +0x0 */ {
 	typedef TAIConditionControllerBase Parent;
-	TAIConditionController_Float() : m_eOp(0), m_fValue(0.0f) { m_eControllerType = AICONDITIONCONTROLLER_Float; } // aiconditions.h:185 // FUNCTION: SHH 0x10623070
+	TAIConditionController_Float() : m_eOp(0), m_fValue(0.0f) { m_eControllerType = AICONDITIONCONTROLLER_Float; } // aiconditions.h:185 // FUNCTION: SHH 0x10623070 // FUNCTION: SHH360 0x825ea120
 	virtual void Prop_Serialize(TScriptDef* pScriptDef); // override, aiconditions.cpp:100
 	unsigned int m_eOp; /* +0x030 */
 	float m_fValue; /* +0x034 */
@@ -152,7 +152,7 @@ struct TAIConditionController_Float : public TAIConditionControllerBase /* +0x0 
 
 struct TAIConditionController_Var : public TAIConditionControllerBase /* +0x0 */ {
 	typedef TAIConditionControllerBase Parent;
-	TAIConditionController_Var() { m_eControllerType = AICONDITIONCONTROLLER_Var; } // aiconditions.h:201 // FUNCTION: SHH 0x10622e70
+	TAIConditionController_Var() { m_eControllerType = AICONDITIONCONTROLLER_Var; } // aiconditions.h:201 // FUNCTION: SHH 0x10622e70 // FUNCTION: SHH360 0x825ea1b0
 	virtual void Prop_Serialize(TScriptDef* pScriptDef); // override, aiconditions.cpp:117
 	virtual void UpdateProps(); // override, aiconditions.cpp:124
 	TTestVariable m_variable; /* +0x030 */

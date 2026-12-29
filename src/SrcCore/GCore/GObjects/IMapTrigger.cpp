@@ -31,9 +31,9 @@ bool IMapTrigger::s_mapWasFailed;
 bool IMapTrigger::s_triggered;
 
 
-INSTANCE_IMPLEMENT(IMapTrigger, IEntity) // FUNCTION: SHH 0x104d9820 // FUNCTION: SHH 0x104d9830 // FUNCTION: SHH 0x104d9840 // FUNCTION: SHH 0x104d9850 // FUNCTION: SHH 0x104d9860
+INSTANCE_IMPLEMENT(IMapTrigger, IEntity) // FUNCTION: SHH 0x104d9820 // FUNCTION: SHH 0x104d9830 // FUNCTION: SHH 0x104d9840 // FUNCTION: SHH 0x104d9850 // FUNCTION: SHH 0x104d9860 // FUNCTION: SHH360 0x82508850
 
-IMapTrigger::IMapTrigger() // FUNCTION: SHH 0x104d98a0
+IMapTrigger::IMapTrigger() // FUNCTION: SHH 0x104d98a0 // FUNCTION: SHH360 0x825088b8
 {
 	m_fFadeTime = 1.0f;
 	m_fFadeTimeLeft = -1.0f;
@@ -48,7 +48,7 @@ IMapTrigger::IMapTrigger() // FUNCTION: SHH 0x104d98a0
 
 }
 
-IMapTrigger::IMapTrigger(float fadeTime, bool mustComplete, int spawnIndex, TString mapName) // FUNCTION: SHH 0x104d9960
+IMapTrigger::IMapTrigger(float fadeTime, bool mustComplete, int spawnIndex, TString mapName) // FUNCTION: SHH 0x104d9960 // FUNCTION: SHH360 0x82508960
 {
 	m_fFadeTime = fadeTime;
 	m_bObjectivesMustBeDone = mustComplete;
@@ -61,24 +61,24 @@ IMapTrigger::IMapTrigger(float fadeTime, bool mustComplete, int spawnIndex, TStr
 	Sleep_Allow(false);
 }
 
-IMapTrigger::~IMapTrigger() // FUNCTION: SHH 0x104d9a40
+IMapTrigger::~IMapTrigger() // FUNCTION: SHH 0x104d9a40 // FUNCTION: SHH360 0x825089f8
 {
 }
 
-bool IMapTrigger::MapWasCompleted() // FUNCTION: SHH 0x104d9aa0
+bool IMapTrigger::MapWasCompleted() // FUNCTION: SHH 0x104d9aa0 // FUNCTION: SHH360 0x82508a40
 {
 	return s_mapWasCompleted;
 }
-bool IMapTrigger::MapWasFailed() // FUNCTION: SHH 0x104d9ab0
+bool IMapTrigger::MapWasFailed() // FUNCTION: SHH 0x104d9ab0 // FUNCTION: SHH360 0x82508a50
 {
 	return s_mapWasFailed;
 }
-bool IMapTrigger::SaveInventory() // FUNCTION: SHH 0x104d9ac0
+bool IMapTrigger::SaveInventory() // FUNCTION: SHH 0x104d9ac0 // FUNCTION: SHH360 0x82508a60
 {
 	return s_saveInventory;
 }
 
-bool IMapTrigger::Init() // FUNCTION: SHH 0x104d9ad0
+bool IMapTrigger::Init() // FUNCTION: SHH 0x104d9ad0 // FUNCTION: SHH360 0x82508a70
 {
 	if (!Parent::Init())
 		return false;
@@ -89,7 +89,7 @@ bool IMapTrigger::Init() // FUNCTION: SHH 0x104d9ad0
 	return true;
 }
 
-void IMapTrigger::Prop_Serialize() // FUNCTION: SHH 0x104d9b00
+void IMapTrigger::Prop_Serialize() // FUNCTION: SHH 0x104d9b00 // FUNCTION: SHH360 0x82508ac0
 {
 	Parent::Prop_Serialize();
 
@@ -114,7 +114,7 @@ void IMapTrigger::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNC
 
 
 
-void IMapTrigger::Trigger() // FUNCTION: SHH 0x104d9d70
+void IMapTrigger::Trigger() // FUNCTION: SHH 0x104d9d70 // STUB: SHH360 0x82508c08
 {
 
 
@@ -155,7 +155,7 @@ void IMapTrigger::Trigger() // FUNCTION: SHH 0x104d9d70
 	else
 		DoMapChange();
 }
-inline int L_HexCharToNumber(char ch) // FUNCTION: SHH 0x104da780
+inline int L_HexCharToNumber(char ch) // FUNCTION: SHH 0x104da780 // FUNCTION: SHH360 0x82508d00
 {
 	if (ch >= '0' && ch <= '9')
 		return ch - '0';
@@ -165,7 +165,7 @@ inline int L_HexCharToNumber(char ch) // FUNCTION: SHH 0x104da780
 		return ch - 'A' + 10;
 	return 0;
 }
-void IMapTrigger::TickFade(float fPercent) // FUNCTION: SHH 0x104d9e80
+void IMapTrigger::TickFade(float fPercent) // FUNCTION: SHH 0x104d9e80 // STUB: SHH360 0x82509248
 {
 
 	TRGBA color(fPercent, 0.0f, 0.0f, 0.0f);
@@ -186,7 +186,7 @@ void IMapTrigger::TickFade(float fPercent) // FUNCTION: SHH 0x104d9e80
 
 	TSoundAPI::GetSingleton()->SetMasterVolume(1.0 - fPercent);
 }
-void IMapTrigger::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104da050
+void IMapTrigger::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104da050 // STUB: SHH360 0x82508d50
 {
 	Parent::Tick(params);
 
@@ -212,7 +212,7 @@ void IMapTrigger::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104da050
 	}
 
 }
-void IMapTrigger::DoMapChange() // FUNCTION: SHH 0x104da190
+void IMapTrigger::DoMapChange() // FUNCTION: SHH 0x104da190 // STUB: SHH360 0x82509580
 {
 	TString NextMapName;
 
@@ -234,5 +234,5 @@ void IMapTrigger::DoMapChange() // FUNCTION: SHH 0x104da190
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x104da740 ??_EIMapTrigger@@UAEPAXI@Z
-// FUNCTION: SHH 0x104dab40 ??_E?$TScriptDefTemplate@UIMapTrigger@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x104da740 ??_EIMapTrigger@@UAEPAXI@Z // FUNCTION: SHH360 0x825091e0
+// FUNCTION: SHH 0x104dab40 ??_E?$TScriptDefTemplate@UIMapTrigger@@@@UAEPAXI@Z // STUB: SHH360 0x82509058

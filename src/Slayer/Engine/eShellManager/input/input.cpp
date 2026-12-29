@@ -4,13 +4,13 @@
 
 
 
-TIF_Input::TIF_Input() : TIF_Standard(0x10000, "Input interface", 0, sizeof(TIF_Input)), m_lFrames(0), m_lQueued(0), m_pCallback(0) // FUNCTION: SHH 0x10f43c60
+TIF_Input::TIF_Input() : TIF_Standard(0x10000, "Input interface", 0, sizeof(TIF_Input)), m_lFrames(0), m_lQueued(0), m_pCallback(0) // FUNCTION: SHH 0x10f43c60 // STUB: SHH360 0x829dc498
 {
 
 
 }
 
-TIF_Input::~TIF_Input() // FUNCTION: SHH 0x10f43d50
+TIF_Input::~TIF_Input() // FUNCTION: SHH 0x10f43d50 // STUB: SHH360 0x829dc550
 {
 	for (int device = 0; device < INPUT_DEVICE_COUNT; ++device)
 		ClearAndDelete(m_rgdlpDevices[device]);
@@ -18,7 +18,7 @@ TIF_Input::~TIF_Input() // FUNCTION: SHH 0x10f43d50
 
 }
 
-bool TIF_Input::Init(void* lpvWindowHandle) // FUNCTION: SHH 0x10f43e30
+bool TIF_Input::Init(void* lpvWindowHandle) // FUNCTION: SHH 0x10f43e30 // STUB: SHH360 0x829dc840
 {
 
 
@@ -66,7 +66,7 @@ bool TIF_Input::Init(void* lpvWindowHandle) // FUNCTION: SHH 0x10f43e30
 
 
 
-void TIF_Input::UnBlockAllDevices() // FUNCTION: SHH 0x10f440b0
+void TIF_Input::UnBlockAllDevices() // FUNCTION: SHH 0x10f440b0 // STUB: SHH360 0x829dafa8
 {
 	for (int device = 0; device < INPUT_DEVICE_COUNT; ++device)
 	{
@@ -78,7 +78,7 @@ void TIF_Input::UnBlockAllDevices() // FUNCTION: SHH 0x10f440b0
 	}
 }
 
-void TIF_Input::ClearControllers() // FUNCTION: SHH 0x10f44160
+void TIF_Input::ClearControllers() // FUNCTION: SHH 0x10f44160 // STUB: SHH360 0x829db0d0
 {
 	for (int device = 0; device < INPUT_DEVICE_COUNT; ++device)
 	{
@@ -93,7 +93,7 @@ void TIF_Input::ClearControllers() // FUNCTION: SHH 0x10f44160
 	}
 }
 
-void TIF_Input::Update(int lMinFrames) // FUNCTION: SHH 0x10f44210
+void TIF_Input::Update(int lMinFrames) // FUNCTION: SHH 0x10f44210 // STUB: SHH360 0x829db1e0
 {
 	m_previousFrame = m_rgFrames[0];
 	if (lMinFrames < 1)
@@ -134,7 +134,7 @@ void TIF_Input::Update(int lMinFrames) // FUNCTION: SHH 0x10f44210
 	m_lQueued = 0;
 }
 
-unsigned int TIF_Input::GetInput(TInputFrame** lplpFrame) // FUNCTION: SHH 0x10f44450
+unsigned int TIF_Input::GetInput(TInputFrame** lplpFrame) // FUNCTION: SHH 0x10f44450 // STUB: SHH360 0x829da828
 {
 
 
@@ -155,7 +155,7 @@ unsigned int TIF_Input::GetInput(TInputFrame** lplpFrame) // FUNCTION: SHH 0x10f
 
 
 
-unsigned int TIF_Input::GetDebugKeys(unsigned char** __formal) // FUNCTION: SHH 0x10f44530
+unsigned int TIF_Input::GetDebugKeys(unsigned char** __formal) // FUNCTION: SHH 0x10f44530 // FUNCTION: SHH360 0x829da888
 {
 	return 0;
 }
@@ -165,7 +165,7 @@ unsigned int TIF_Input::GetDebugKeys(unsigned char** __formal) // FUNCTION: SHH 
 
 
 
-void TIF_Input::Poll() // FUNCTION: SHH 0x10f44550
+void TIF_Input::Poll() // FUNCTION: SHH 0x10f44550 // STUB: SHH360 0x829db600
 {
 	if (m_lQueued < MAX_INPUT_FRAMES)
 		{
@@ -183,11 +183,11 @@ void TIF_Input::Poll() // FUNCTION: SHH 0x10f44550
 
 }
 
-void TIF_Input::GetControllerChanges(unsigned int* lpulInsertions, unsigned int* lpulRemovals) // FUNCTION: SHH 0x10f44630
+void TIF_Input::GetControllerChanges(unsigned int* lpulInsertions, unsigned int* lpulRemovals) // FUNCTION: SHH 0x10f44630 // FUNCTION: SHH360 0x829da898
 {
 }
 
-void TIF_Input::GetControllerState(unsigned int* lpulState) // FUNCTION: SHH 0x10f44640
+void TIF_Input::GetControllerState(unsigned int* lpulState) // FUNCTION: SHH 0x10f44640 // FUNCTION: SHH360 0x829da8a0
 {
 }
 
@@ -217,10 +217,10 @@ TInputDevice::TInputDevice(INPUT_DEVICE device, unsigned char bDevID, TIF_Input*
 	ClearEvents();
 	MemSet(m_rgEvents, 0, sizeof(m_rgEvents));
 }
-TInputDevice::~TInputDevice() // FUNCTION: SHH 0x10f44770
+TInputDevice::~TInputDevice() // FUNCTION: SHH 0x10f44770 // STUB: SHH360 0x829dc1c8
 {
 }
-void TInputDevice::ClearEvents() // FUNCTION: SHH 0x10f447a0
+void TInputDevice::ClearEvents() // FUNCTION: SHH 0x10f447a0 // STUB: SHH360 0x829da8b0
 {
 	if (m_device == INPUT_DEVICE_CONTROLLER)
 	{
@@ -233,7 +233,7 @@ void TInputDevice::ClearEvents() // FUNCTION: SHH 0x10f447a0
 	}
 }
 
-void TInputDevice::ClearEvent(unsigned int event) // FUNCTION: SHH 0x10f44800
+void TInputDevice::ClearEvent(unsigned int event) // FUNCTION: SHH 0x10f44800 // STUB: SHH360 0x829da930
 {
 	if (m_device == INPUT_DEVICE_CONTROLLER)
 		m_rgEvents[event].ClearController();
@@ -241,12 +241,12 @@ void TInputDevice::ClearEvent(unsigned int event) // FUNCTION: SHH 0x10f44800
 		MemSet(&m_rgEvents[event], 0, sizeof(m_rgEvents[event]));
 }
 
-bool TInputDevice::CanUnblock(TInputData& data) // FUNCTION: SHH 0x10f44850
+bool TInputDevice::CanUnblock(TInputData& data) // FUNCTION: SHH 0x10f44850 // FUNCTION: SHH360 0x829da9b8
 {
 	return true;
 }
 
-void TInputDevice::Update() // FUNCTION: SHH 0x10f44860
+void TInputDevice::Update() // FUNCTION: SHH 0x10f44860 // STUB: SHH360 0x829db748
 {
 
 
@@ -311,7 +311,7 @@ void TInputDevice::Update() // FUNCTION: SHH 0x10f44860
 	m_lEvents = 0;
 }
 
-void TInputDevice::AdjustValueToZones(float& value) // FUNCTION: SHH 0x10f44b10
+void TInputDevice::AdjustValueToZones(float& value) // FUNCTION: SHH 0x10f44b10 // STUB: SHH360 0x829da9c0
 {
 	if (!m_lpInput)
 		return;
@@ -410,31 +410,31 @@ void TIF_Input::SetDeviceChangeCallback(void (*pCallback)(INPUT_DEVICE, unsigned
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10f45010 ??_ETIF_Input@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f45050 ??0TInputFrame@@QAE@XZ
-// FUNCTION: SHH 0x10f45080 ??1TInputFrame@@QAE@XZ
-// FUNCTION: SHH 0x10f45130 ??_GTInputDevice@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f45bf0 ??_G?$TArray@UTInputData@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f45c30 ??_G?$TArray@UTObjectState@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f45c70 ??_G?$TArray@PAUTInputDevice@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f45170 ??0?$TArray@UTInputData@@@@QAE@XZ
-// FUNCTION: SHH 0x10f451f0 ??1?$TArray@UTInputData@@@@UAE@XZ
-// FUNCTION: SHH 0x10f453e0 ?OnHeapSwitch@?$TArray@UTInputData@@@@UAEXXZ
-// FUNCTION: SHH 0x10f45420 ?OnHeapReset@?$TArray@UTInputData@@@@UAEXXZ
-// FUNCTION: SHH 0x10f45500 ?SetLength@?$TArray@UTInputData@@@@QAEXHABUTInputData@@@Z
-// FUNCTION: SHH 0x10f45610 ??0?$TArray@UTObjectState@@@@QAE@XZ
-// FUNCTION: SHH 0x10f45690 ??1?$TArray@UTObjectState@@@@UAE@XZ
-// FUNCTION: SHH 0x10f457a0 ?OnHeapSwitch@?$TArray@UTObjectState@@@@UAEXXZ
-// FUNCTION: SHH 0x10f457e0 ?OnHeapReset@?$TArray@UTObjectState@@@@UAEXXZ
-// FUNCTION: SHH 0x10f458c0 ??0?$TArray@PAUTInputDevice@@@@QAE@XZ
-// FUNCTION: SHH 0x10f45940 ??1?$TArray@PAUTInputDevice@@@@UAE@XZ
-// FUNCTION: SHH 0x10f45a30 ?OnHeapSwitch@?$TArray@PAUTInputDevice@@@@UAEXXZ
-// FUNCTION: SHH 0x10f45a70 ?OnHeapReset@?$TArray@PAUTInputDevice@@@@UAEXXZ
-// FUNCTION: SHH 0x10f45b30 ??$ClearAndDelete@U?$TArray@PAUTInputDevice@@@@@@YAXAAU?$TArray@PAUTInputDevice@@@@@Z
-// FUNCTION: SHH 0x10f45f90 ?Erase@?$TArray@UTInputData@@@@QAEXPAUTInputData@@0@Z
-// FUNCTION: SHH 0x10f460a0 ?Expand@?$TArray@UTInputData@@@@AAEXH@Z
-// FUNCTION: SHH 0x10f46140 ?Clear@?$TArray@PAUTInputDevice@@@@QAEXXZ
-// FUNCTION: SHH 0x10f461c0 ?SetAllocLength@?$TArray@UTInputData@@@@QAEXH@Z
-// FUNCTION: SHH 0x10f46510 ?Allocate@?$TArray@UTInputData@@@@CAPAUTInputData@@H@Z
+// FUNCTION: SHH 0x10f45010 ??_ETIF_Input@@UAEPAXI@Z // FUNCTION: SHH360 0x829dc730
+// FUNCTION: SHH 0x10f45050 ??0TInputFrame@@QAE@XZ // FUNCTION: SHH360 0x829dc028
+// FUNCTION: SHH 0x10f45080 ??1TInputFrame@@QAE@XZ // FUNCTION: SHH360 0x829dc090
+// FUNCTION: SHH 0x10f45130 ??_GTInputDevice@@UAEPAXI@Z // STUB: SHH360 0x829dc628
+// FUNCTION: SHH 0x10f45bf0 ??_G?$TArray@UTInputData@@@@UAEPAXI@Z // FUNCTION: SHH360 0x829dbd88
+// FUNCTION: SHH 0x10f45c30 ??_G?$TArray@UTObjectState@@@@UAEPAXI@Z // FUNCTION: SHH360 0x829dbdd8
+// FUNCTION: SHH 0x10f45c70 ??_G?$TArray@PAUTInputDevice@@@@UAEPAXI@Z // FUNCTION: SHH360 0x829dbe28
+// FUNCTION: SHH 0x10f45170 ??0?$TArray@UTInputData@@@@QAE@XZ // FUNCTION: SHH360 0x829daa68
+// FUNCTION: SHH 0x10f451f0 ??1?$TArray@UTInputData@@@@UAE@XZ // FUNCTION: SHH360 0x829dbae8
+// FUNCTION: SHH 0x10f453e0 ?OnHeapSwitch@?$TArray@UTInputData@@@@UAEXXZ // FUNCTION: SHH360 0x829daac0
+// FUNCTION: SHH 0x10f45420 ?OnHeapReset@?$TArray@UTInputData@@@@UAEXXZ // FUNCTION: SHH360 0x829dbb60
+// FUNCTION: SHH 0x10f45500 ?SetLength@?$TArray@UTInputData@@@@QAEXHABUTInputData@@@Z // STUB: SHH360 0x829dc780
+// FUNCTION: SHH 0x10f45610 ??0?$TArray@UTObjectState@@@@QAE@XZ // FUNCTION: SHH360 0x829daaf0
+// FUNCTION: SHH 0x10f45690 ??1?$TArray@UTObjectState@@@@UAE@XZ // FUNCTION: SHH360 0x829dbbc8
+// FUNCTION: SHH 0x10f457a0 ?OnHeapSwitch@?$TArray@UTObjectState@@@@UAEXXZ // FUNCTION: SHH360 0x829dab48
+// FUNCTION: SHH 0x10f457e0 ?OnHeapReset@?$TArray@UTObjectState@@@@UAEXXZ // FUNCTION: SHH360 0x829dbc40
+// FUNCTION: SHH 0x10f458c0 ??0?$TArray@PAUTInputDevice@@@@QAE@XZ // FUNCTION: SHH360 0x829dab68
+// FUNCTION: SHH 0x10f45940 ??1?$TArray@PAUTInputDevice@@@@UAE@XZ // FUNCTION: SHH360 0x829dbca8
+// FUNCTION: SHH 0x10f45a30 ?OnHeapSwitch@?$TArray@PAUTInputDevice@@@@UAEXXZ // FUNCTION: SHH360 0x829dabc0
+// FUNCTION: SHH 0x10f45a70 ?OnHeapReset@?$TArray@PAUTInputDevice@@@@UAEXXZ // FUNCTION: SHH360 0x829dbd20
+// FUNCTION: SHH 0x10f45b30 ??$ClearAndDelete@U?$TArray@PAUTInputDevice@@@@@@YAXAAU?$TArray@PAUTInputDevice@@@@@Z // FUNCTION: SHH360 0x829dc1e0
+// FUNCTION: SHH 0x10f45f90 ?Erase@?$TArray@UTInputData@@@@QAEXPAUTInputData@@0@Z // STUB: SHH360 0x829dbe78
+// FUNCTION: SHH 0x10f460a0 ?Expand@?$TArray@UTInputData@@@@AAEXH@Z // STUB: SHH360 0x829dc688
+// FUNCTION: SHH 0x10f46140 ?Clear@?$TArray@PAUTInputDevice@@@@QAEXXZ // FUNCTION: SHH360 0x829dbf40
+// FUNCTION: SHH 0x10f461c0 ?SetAllocLength@?$TArray@UTInputData@@@@QAEXH@Z // STUB: SHH360 0x829dc330
+// FUNCTION: SHH 0x10f46510 ?Allocate@?$TArray@UTInputData@@@@CAPAUTInputData@@H@Z // STUB: SHH360 0x829dac48
 
 

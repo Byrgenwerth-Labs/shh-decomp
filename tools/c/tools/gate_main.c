@@ -47,8 +47,51 @@ int main(int argc, char **argv)
     make_dirs(bdir);
     RunContext c;
     runctx_init(&c, &p, &pe, &map, bdir);
-    StrVec units = {0};
-    project_units(&p, &units);
+    StrVec all_units = {0}, units = {0};
+    project_units(&p, &all_units);
+    size_t skipped_unclaimed = 0;
+    if (p.is_ppc) {
+        // On a dual-platform tree (X360), gate every unit that owns at least one FUNCTION claim (in its .cpp or a header).
+        StrMap hdr_claimed_objs = {0};
+        for (size_t i = 0; i < c.header_anns.len; i++) {
+            const Annotation *a = &c.header_anns.data[i];
+            if (a->kind != ANN_FUNCTION) continue;
+            const MapSym *ms = map_func_at(&map, a->va);
+            if (!ms) {
+                int64_t fi = a->static_name ? map_floor(&map, a->va) : map_find_va(&map, a->va);
+                if (fi >= 0) ms = &map.sym[fi];
+            }
+            if (ms) {
+                char *lo = xstrdup(ms->owner);
+                for (char *q = lo; *q; q++) if (*q >= 'A' && *q <= 'Z') *q = (char)(*q + 32);
+                strmap_put(&hdr_claimed_objs, lo, 1);
+                free(lo);
+            }
+        }
+        for (size_t i = 0; i < all_units.len; i++) {
+            char *obj = unit_obj_name(all_units.data[i]);
+            char *lo = xstrdup(obj);
+            for (char *q = lo; *q; q++) if (*q >= 'A' && *q <= 'Z') *q = (char)(*q + 32);
+            bool has = strmap_get(&hdr_claimed_objs, lo, NULL);
+            free(lo);
+            free(obj);
+            if (!has) {
+                AnnVec ua = {0};
+                char *abs = project_path(&p, all_units.data[i]);
+                annotations_scan(&p, abs, &ua);
+                free(abs);
+                for (size_t k = 0; k < ua.len; k++)
+                    if (ua.data[k].kind == ANN_FUNCTION) { has = true; break; }
+                for (size_t k = 0; k < ua.len; k++) { free(ua.data[k].file); free(ua.data[k].signature); free(ua.data[k].pending); free(ua.data[k].static_name); }
+                VEC_FREE(ua);
+            }
+            if (has) VEC_PUSH(units, all_units.data[i]);
+            else skipped_unclaimed++;
+        }
+        strmap_free(&hdr_claimed_objs);
+    } else {
+        units = all_units;
+    }
     VEC(Spliced) sp = {0};
     StrMap seen = {0};
     int red = 0, pending = 0;
@@ -113,8 +156,9 @@ int main(int argc, char **argv)
         return 1;
     }
     printf("%sGATE OK: %zu functions from source (%d of them MATCH-PENDING), %llu bytes; game code %zu functions, "
-           "%llu bytes (%.3f%% of bytes)\n",
+           "%llu bytes (%.3f%% of bytes)%s\n",
            dirty ? "DIRTY TREE, NOT BANKED: " : "", sp.len, pending, (unsigned long long)bytes, game_funcs,
-           (unsigned long long)game_bytes, game_bytes ? 100.0 * (double)bytes / (double)game_bytes : 0.0);
+           (unsigned long long)game_bytes, game_bytes ? 100.0 * (double)bytes / (double)game_bytes : 0.0,
+           skipped_unclaimed ? " (unclaimed/PC-only units skipped)" : "");
     return dirty ? 1 : 0;
 }

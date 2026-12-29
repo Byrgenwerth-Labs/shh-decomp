@@ -11,7 +11,7 @@ template <class T> struct TArray;
 struct TInstRenderData;
 struct IPatrolNode : public IAIHint
 {
-	INSTANCE_DECLARE(IPatrolNode, IAIHint, true) // FUNCTION: SHH 0x106d08a0 // FUNCTION: SHH 0x106d08d0 // FUNCTION: SHH 0x106d0970 // FUNCTION: SHH 0x106d09a0 // FUNCTION: SHH 0x106d09c0
+	INSTANCE_DECLARE(IPatrolNode, IAIHint, true) // FUNCTION: SHH 0x106d08a0 // FUNCTION: SHH 0x106d08d0 // FUNCTION: SHH 0x106d0970 // FUNCTION: SHH 0x106d09a0 // FUNCTION: SHH 0x106d09c0 // FUNCTION: SHH360 0x826624f8 // FUNCTION: SHH360 0x82662530 // FUNCTION: SHH360 0x826625c0 // FUNCTION: SHH360 0x826621a0 // FUNCTION: SHH360 0x826621b0
 	IPatrolNode(); // ipatrolnode.cpp:24
 	virtual ~IPatrolNode(); // override, ipatrolnode.cpp:36
 	virtual bool Init(); // override, ipatrolnode.cpp:41

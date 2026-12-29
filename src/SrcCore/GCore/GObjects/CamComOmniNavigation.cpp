@@ -8,7 +8,7 @@
 #include "../../../Slayer/StdGlobal/StdGlobalParams.h"
 #include "GameCharState.h"
 #include "TMeshInfo.h"
-// FUNCTION: SHH 0x10836540 ?Clear@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QAEXXZ
+// FUNCTION: SHH 0x10836540 ?Clear@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QAEXXZ // FUNCTION: SHH360 0x82760100
 template void TArray<IInstancePtr<ICharacter> >::Clear();
 #include "CharScriptImplement.h"
 #include "ILevelProperties.h"
@@ -108,7 +108,7 @@ template void TArray<IInstancePtr<ICharacter> >::Clear();
 
 
 
-TCamComOmniNavigation::TCamComOmniNavigation() // FUNCTION: SHH 0x10826b90
+TCamComOmniNavigation::TCamComOmniNavigation() // FUNCTION: SHH 0x10826b90 // FUNCTION: SHH360 0x82760218
 	: m_weight(0.0f), m_isActive(false), m_inFirstPersonMode(false), m_bOrigLocked(false),
 	  location(0.0f, 0.0f, 0.0f), m_bUsingMouse(false)
 {
@@ -116,7 +116,7 @@ TCamComOmniNavigation::TCamComOmniNavigation() // FUNCTION: SHH 0x10826b90
 
 
 
-TCamComOmniNavigation::~TCamComOmniNavigation() // FUNCTION: SHH 0x10826c60
+TCamComOmniNavigation::~TCamComOmniNavigation() // FUNCTION: SHH 0x10826c60 // FUNCTION: SHH360 0x82760428
 {
 }
 
@@ -124,7 +124,7 @@ TCamComOmniNavigation::~TCamComOmniNavigation() // FUNCTION: SHH 0x10826c60
 
 
 
-void TCamComOmniNavigation::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10826ce0
+void TCamComOmniNavigation::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10826ce0 // FUNCTION: SHH360 0x8275be80
 {
 	Parent::Prop_Serialize(pScriptDef);
 }
@@ -133,7 +133,7 @@ void TCamComOmniNavigation::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: 
 
 
 
-void TCamComOmniNavigation::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10826d00
+void TCamComOmniNavigation::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10826d00 // FUNCTION: SHH360 0x8275be88
 {
 }
 
@@ -142,7 +142,7 @@ void TCamComOmniNavigation::XML_Serialize(TXMLPropertyFormatter& formatter) // F
 
 
 
-void TCamComOmniNavigation::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10826d10
+void TCamComOmniNavigation::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10826d10 // FUNCTION: SHH360 0x8275be90
 {
 	Parent::Init(pOwner);
 }
@@ -151,7 +151,7 @@ void TCamComOmniNavigation::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x1082
 
 
 
-void TCamComOmniNavigation::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10826d30
+void TCamComOmniNavigation::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10826d30 // STUB: SHH360 0x8275be98
 {
 	Tick(modified.m_elapsed);
 	modified.m_pos = m_worldPosition;
@@ -163,7 +163,7 @@ void TCamComOmniNavigation::ModifyCameraData(TCamData& modified, TControlInput& 
 
 
 
-void TCamComOmniNavigation::Trigger() // FUNCTION: SHH 0x10826da0
+void TCamComOmniNavigation::Trigger() // FUNCTION: SHH 0x10826da0 // STUB: SHH360 0x8275bf10
 {
 	Activate(true);
 }
@@ -172,7 +172,7 @@ void TCamComOmniNavigation::Trigger() // FUNCTION: SHH 0x10826da0
 
 
 
-void TCamComOmniNavigation::Reset(TCamData& camData) // FUNCTION: SHH 0x10826dc0
+void TCamComOmniNavigation::Reset(TCamData& camData) // FUNCTION: SHH 0x10826dc0 // FUNCTION: SHH360 0x82760480
 {
 	ResetCamera(0, true, false, 0.0f);
 	camData.m_pos = m_worldPosition;
@@ -183,7 +183,7 @@ void TCamComOmniNavigation::Reset(TCamData& camData) // FUNCTION: SHH 0x10826dc0
 
 
 
-void TCamComOmniNavigation::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10826e30
+void TCamComOmniNavigation::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10826e30 // FUNCTION: SHH360 0x82761118
 {
 
 	dStrings.Add(TColorString(g_colorCyan, "    << OMNI NAVIGATION >>"));
@@ -195,14 +195,14 @@ void TCamComOmniNavigation::GetDebugStrings(TArray<TColorString>& dStrings) // F
 
 
 
-ICharacter* TCamComOmniNavigation::GetCharTarget() // FUNCTION: SHH 0x10826ee0
+ICharacter* TCamComOmniNavigation::GetCharTarget() // FUNCTION: SHH 0x10826ee0 // FUNCTION: SHH360 0x8275d888
 {
 	return rtti_cast<ICharacter>(TGO::GetPlayer());
 }
 
 
 
-TVector TCamComOmniNavigation::GetFocus() // FUNCTION: SHH 0x10826f00
+TVector TCamComOmniNavigation::GetFocus() // FUNCTION: SHH 0x10826f00 // FUNCTION: SHH360 0x8275ee58
 {
 	UpdatePlayerMat();
 	return GetAbsolutePlayerFocus();
@@ -211,7 +211,7 @@ TVector TCamComOmniNavigation::GetFocus() // FUNCTION: SHH 0x10826f00
 
 
 
-TVector TCamComOmniNavigation::GetViewVector() // FUNCTION: SHH 0x10826f30 // Verify the normalized vector and camera-axis fallback.
+TVector TCamComOmniNavigation::GetViewVector() // FUNCTION: SHH 0x10826f30 // Verify the normalized vector and camera-axis fallback. // FUNCTION: SHH360 0x8275c4c8
 {
 
 
@@ -224,7 +224,7 @@ TVector TCamComOmniNavigation::GetViewVector() // FUNCTION: SHH 0x10826f30 // Ve
 
 
 
-void TCamComOmniNavigation::SnapCamera(const TVector& _dir) // FUNCTION: SHH 0x10826fe0
+void TCamComOmniNavigation::SnapCamera(const TVector& _dir) // FUNCTION: SHH 0x10826fe0 // STUB: SHH360 0x82760b10
 {
 	TVector dir(_dir);
 	ASSERTMSG((playerFocus).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", playerFocus.x, playerFocus.y, playerFocus.z, __LINE__, __FILE__));
@@ -254,7 +254,7 @@ void TCamComOmniNavigation::SnapCamera(const TVector& _dir) // FUNCTION: SHH 0x1
 
 
 
-bool TCamComOmniNavigation::InDebugMode() // FUNCTION: SHH 0x10827850
+bool TCamComOmniNavigation::InDebugMode() // FUNCTION: SHH 0x10827850 // FUNCTION: SHH360 0x8275bf28
 {
 	return false;
 }
@@ -263,7 +263,7 @@ bool TCamComOmniNavigation::InDebugMode() // FUNCTION: SHH 0x10827850
 
 
 
-void TCamComOmniNavigation::ResetVars() // FUNCTION: SHH 0x10827860
+void TCamComOmniNavigation::ResetVars() // FUNCTION: SHH 0x10827860 // FUNCTION: SHH360 0x827604f8
 {
 	enemyArray.Init(0.5f, 1.0f);
 
@@ -304,7 +304,7 @@ void TCamComOmniNavigation::ResetVars() // FUNCTION: SHH 0x10827860
 	ResetReset();
 }
 
-void TCamComOmniNavigation::Activate(bool status) // FUNCTION: SHH 0x10827d80
+void TCamComOmniNavigation::Activate(bool status) // FUNCTION: SHH 0x10827d80 // STUB: SHH360 0x8275bf30
 {
 
 	if (m_isActive == status)
@@ -326,7 +326,7 @@ void TCamComOmniNavigation::Activate(bool status) // FUNCTION: SHH 0x10827d80
 
 
 
-void TCamComOmniNavigation::ResetCamera(TVector* dir, bool bSnap, bool bFacePlayer, float rate) // FUNCTION: SHH 0x10827ee0
+void TCamComOmniNavigation::ResetCamera(TVector* dir, bool bSnap, bool bFacePlayer, float rate) // FUNCTION: SHH 0x10827ee0 // STUB: SHH360 0x8275eeb8
 {
 	ICharacter* pPlayer = GetCharTarget();
 	if (!pPlayer)
@@ -393,7 +393,7 @@ void TCamComOmniNavigation::ResetCamera(TVector* dir, bool bSnap, bool bFacePlay
 
 
 
-void TCamComOmniNavigation::SetReset(float rate, TVector* dir) // FUNCTION: SHH 0x108282d0
+void TCamComOmniNavigation::SetReset(float rate, TVector* dir) // FUNCTION: SHH 0x108282d0 // FUNCTION: SHH360 0x8275f1b8
 {
 	ResetCamera(dir, false, false, rate);
 }
@@ -401,7 +401,7 @@ void TCamComOmniNavigation::SetReset(float rate, TVector* dir) // FUNCTION: SHH 
 
 
 
-void TCamComOmniNavigation::ResetReset() // FUNCTION: SHH 0x10828300
+void TCamComOmniNavigation::ResetReset() // FUNCTION: SHH 0x10828300 // FUNCTION: SHH360 0x8275c068
 {
 	timeSinceInput = 0.0f;
 	resetRate = 0.0f;
@@ -410,7 +410,7 @@ void TCamComOmniNavigation::ResetReset() // FUNCTION: SHH 0x10828300
 
 
 
-void TCamComOmniNavigation::TickReset() // FUNCTION: SHH 0x10828340
+void TCamComOmniNavigation::TickReset() // FUNCTION: SHH 0x10828340 // STUB: SHH360 0x8275d8f8
 {
 	if (resetRate != 0.0f)
 	{
@@ -445,7 +445,7 @@ void TCamComOmniNavigation::TickReset() // FUNCTION: SHH 0x10828340
 
 
 
-void TCamComOmniNavigation::AdjustLocation(const TVector& newLocation, bool bForceUpdate) // FUNCTION: SHH 0x10828930 // PC materializes the dot product before MACos, as in TickReset.
+void TCamComOmniNavigation::AdjustLocation(const TVector& newLocation, bool bForceUpdate) // FUNCTION: SHH 0x10828930 // PC materializes the dot product before MACos, as in TickReset. // STUB: SHH360 0x8275f1c8
 {
 	if (bForceUpdate || (!InDebugMode() && !IsResetting() && !IsRotating()))
 	{
@@ -466,7 +466,7 @@ void TCamComOmniNavigation::AdjustLocation(const TVector& newLocation, bool bFor
 
 
 
-void TCamComOmniNavigation::AdjustMatrix(const TMatrix4& newMatrix, bool bForceUpdate) // FUNCTION: SHH 0x10828dc0
+void TCamComOmniNavigation::AdjustMatrix(const TMatrix4& newMatrix, bool bForceUpdate) // FUNCTION: SHH 0x10828dc0 // STUB: SHH360 0x8275c550
 {	ASSERTMSG((newMatrix.rl).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", newMatrix.rl.x, newMatrix.rl.y, newMatrix.rl.z, __LINE__, __FILE__));
 	if (bForceUpdate || (!InDebugMode() && !IsResetting() && !IsRotating()))
 	{
@@ -487,7 +487,7 @@ void TCamComOmniNavigation::AdjustMatrix(const TMatrix4& newMatrix, bool bForceU
 
 
 
-void TCamComOmniNavigation::UpdatePlayerMat() // FUNCTION: SHH 0x10829590
+void TCamComOmniNavigation::UpdatePlayerMat() // FUNCTION: SHH 0x10829590 // STUB: SHH360 0x8275db68
 {
 	ICharacter* pCharacter = GetCharTarget();
 	if (pCharacter)
@@ -503,7 +503,7 @@ void TCamComOmniNavigation::UpdatePlayerMat() // FUNCTION: SHH 0x10829590
 }
 
 
-void TCamComOmniNavigation::UpdateCameraDistance(const TVector& newLocation) // FUNCTION: SHH 0x10829620
+void TCamComOmniNavigation::UpdateCameraDistance(const TVector& newLocation) // FUNCTION: SHH 0x10829620 // STUB: SHH360 0x8275dc48
 {
 	ASSERTMSG((location).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", location.x, location.y, location.z, __LINE__, __FILE__));
 	ASSERTMSG((newLocation).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", newLocation.x, newLocation.y, newLocation.z, __LINE__, __FILE__));
@@ -515,7 +515,7 @@ void TCamComOmniNavigation::UpdateCameraDistance(const TVector& newLocation) // 
 
 
 
-float TCamComOmniNavigation::GetStandardCameraDistance() // FUNCTION: SHH 0x10829a50
+float TCamComOmniNavigation::GetStandardCameraDistance() // FUNCTION: SHH 0x10829a50 // FUNCTION: SHH360 0x8275c920
 {
 
 
@@ -531,7 +531,7 @@ float TCamComOmniNavigation::GetStandardCameraDistance() // FUNCTION: SHH 0x1082
 
 
 
-float TCamComOmniNavigation::GetCombatCameraDistance() // FUNCTION: SHH 0x10829bb0 // Verify the original unused combat-distance default.
+float TCamComOmniNavigation::GetCombatCameraDistance() // FUNCTION: SHH 0x10829bb0 // Verify the original unused combat-distance default. // FUNCTION: SHH360 0x8275c9e0
 {
 	float combatCameraDistance = 70.0f; // RULE-EXCEPTION: R17, retail initializes this default before returning the standard camera distance.
 	return GetStandardCameraDistance();
@@ -541,7 +541,7 @@ float TCamComOmniNavigation::GetCombatCameraDistance() // FUNCTION: SHH 0x10829b
 
 
 
-float TCamComOmniNavigation::GetCameraDistance() // FUNCTION: SHH 0x10829be0
+float TCamComOmniNavigation::GetCameraDistance() // FUNCTION: SHH 0x10829be0 // STUB: SHH360 0x8275c9e8
 {
 	float scalar = MMin(combatRatio, cameraModifier);
 	float dist = MMax(1.0f, GetStandardCameraDistance() * (1.0f - scalar) + combatDistance * scalar);
@@ -563,7 +563,7 @@ float TCamComOmniNavigation::GetCameraDistance() // FUNCTION: SHH 0x10829be0
 
 
 
-TVector TCamComOmniNavigation::CalcNewLocation(const TVector& newFocus, const TVector& oldLocation) // FUNCTION: SHH 0x1082a180
+TVector TCamComOmniNavigation::CalcNewLocation(const TVector& newFocus, const TVector& oldLocation) // FUNCTION: SHH 0x1082a180 // STUB: SHH360 0x8275cc40
 {	ASSERTMSG((newFocus).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", newFocus.x, newFocus.y, newFocus.z, __LINE__, __FILE__));
 	ASSERTMSG((oldLocation).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", oldLocation.x, oldLocation.y, oldLocation.z, __LINE__, __FILE__));
 
@@ -592,7 +592,7 @@ TVector TCamComOmniNavigation::CalcNewLocation(const TVector& newFocus, const TV
 
 
 
-bool TCamComOmniNavigation::Tick(float _elapsedTime) // FUNCTION: SHH 0x1082aa00 // Verify the elapsed-time helper expansion.
+bool TCamComOmniNavigation::Tick(float _elapsedTime) // FUNCTION: SHH 0x1082aa00 // Verify the elapsed-time helper expansion. // STUB: SHH360 0x82762a20
 {
 
 	if (!m_isActive)
@@ -644,7 +644,7 @@ bool TCamComOmniNavigation::Tick(float _elapsedTime) // FUNCTION: SHH 0x1082aa00
 
 
 
-TString TCamComOmniNavigation::Description() // FUNCTION: SHH 0x1082aaf0
+TString TCamComOmniNavigation::Description() // FUNCTION: SHH 0x1082aaf0 // FUNCTION: SHH360 0x8275c080
 {
 	return TString("OmniNavigationMode");
 }
@@ -652,7 +652,7 @@ TString TCamComOmniNavigation::Description() // FUNCTION: SHH 0x1082aaf0
 
 
 
-void TCamComOmniNavigation::CalcPlayerToCameraModifier() // FUNCTION: SHH 0x1082ab20
+void TCamComOmniNavigation::CalcPlayerToCameraModifier() // FUNCTION: SHH 0x1082ab20 // FUNCTION: SHH360 0x8275d180
 {
 	float modifier = 0.0f;
 	TVector toCamera = playerFocus - location;
@@ -668,7 +668,7 @@ void TCamComOmniNavigation::CalcPlayerToCameraModifier() // FUNCTION: SHH 0x1082
 
 
 
-void TCamComOmniNavigation::GetMinMaxPitch(float& minPitch, float& maxPitch) // FUNCTION: SHH 0x1082ad10
+void TCamComOmniNavigation::GetMinMaxPitch(float& minPitch, float& maxPitch) // FUNCTION: SHH 0x1082ad10 // FUNCTION: SHH360 0x8275df28
 {
 
 	minPitch = -24.0f;
@@ -696,7 +696,7 @@ void TCamComOmniNavigation::GetMinMaxPitch(float& minPitch, float& maxPitch) // 
 
 
 
-void TCamComOmniNavigation::CalcHeadFocusOffset(bool bForceUseCylinder) // FUNCTION: SHH 0x1082af80
+void TCamComOmniNavigation::CalcHeadFocusOffset(bool bForceUseCylinder) // FUNCTION: SHH 0x1082af80 // STUB: SHH360 0x8275e068
 {
 	ICharacter* pCharacter = GetCharTarget();
 	if (pCharacter)
@@ -741,7 +741,7 @@ void TCamComOmniNavigation::CalcHeadFocusOffset(bool bForceUseCylinder) // FUNCT
 
 
 
-TVector TCamComOmniNavigation::GetAbsolutePlayerFocus() // FUNCTION: SHH 0x1082b100
+TVector TCamComOmniNavigation::GetAbsolutePlayerFocus() // FUNCTION: SHH 0x1082b100 // FUNCTION: SHH360 0x8275d2a0
 {
 	TVector position = playerMat.rl;
 	position.y += headFocusOffset;
@@ -750,7 +750,7 @@ TVector TCamComOmniNavigation::GetAbsolutePlayerFocus() // FUNCTION: SHH 0x1082b
 
 
 
-void TCamComOmniNavigation::SetFOV(float rFOV) // FUNCTION: SHH 0x1082b1a0 // Verify the dynamic FOV and desired FOV stores.
+void TCamComOmniNavigation::SetFOV(float rFOV) // FUNCTION: SHH 0x1082b1a0 // Verify the dynamic FOV and desired FOV stores. // FUNCTION: SHH360 0x8275c0b8
 {
 	IStandard->base.pIF->pDynamicParams->fov = rFOV;
 	desiredFOV = rFOV;
@@ -759,7 +759,7 @@ void TCamComOmniNavigation::SetFOV(float rFOV) // FUNCTION: SHH 0x1082b1a0 // Ve
 
 
 
-void TCamComOmniNavigation::AdjustFOV() // FUNCTION: SHH 0x1082b1e0
+void TCamComOmniNavigation::AdjustFOV() // FUNCTION: SHH 0x1082b1e0 // FUNCTION: SHH360 0x8275c0d8
 {
 
 	float fov = IStandard->base.pIF->pDynamicParams->fov;
@@ -769,7 +769,7 @@ void TCamComOmniNavigation::AdjustFOV() // FUNCTION: SHH 0x1082b1e0
 
 
 
-void TCamComOmniNavigation::DumpDebug(unsigned int stage, float v) // FUNCTION: SHH 0x1082b290
+void TCamComOmniNavigation::DumpDebug(unsigned int stage, float v) // FUNCTION: SHH 0x1082b290 // FUNCTION: SHH360 0x8275c128
 {
 }
 
@@ -783,7 +783,7 @@ void TCamComOmniNavigation::DumpDebug(unsigned int stage, float v) // FUNCTION: 
 
 
 
-void TCamComOmniNavigation::CombatAdjust() // FUNCTION: SHH 0x1082b2a0
+void TCamComOmniNavigation::CombatAdjust() // FUNCTION: SHH 0x1082b2a0 // FUNCTION: SHH360 0x82761710
 {
 	ICharacter* pPlayer = GetCharTarget();
 	if (!pPlayer)
@@ -831,7 +831,7 @@ void TCamComOmniNavigation::CombatAdjust() // FUNCTION: SHH 0x1082b2a0
 
 
 
-void TCamComOmniNavigation::AdjustCamera(bool bForceMoveFocus) // FUNCTION: SHH 0x1082b500
+void TCamComOmniNavigation::AdjustCamera(bool bForceMoveFocus) // FUNCTION: SHH 0x1082b500 // STUB: SHH360 0x82761890
 {
 
 
@@ -1256,7 +1256,7 @@ void TCamComOmniNavigation::AdjustCamera(bool bForceMoveFocus) // FUNCTION: SHH 
 
 
 
-void TCamComOmniNavigation::SetCamera(TVector& loc, TVector& foc, bool bSnap) // FUNCTION: SHH 0x1082e8f0 -- blocked by TVector::Normal() inlined in StdMathVector.h (retail calls Normal())
+void TCamComOmniNavigation::SetCamera(TVector& loc, TVector& foc, bool bSnap) // FUNCTION: SHH 0x1082e8f0 -- blocked by TVector::Normal() inlined in StdMathVector.h (retail calls Normal()) // STUB: SHH360 0x827606d8
 {
 	TVector l = loc;
 	TVector f = foc;
@@ -1379,7 +1379,7 @@ void TCamComOmniNavigation::SetCamera(TVector& loc, TVector& foc, bool bSnap) //
 
 
 
-void TCamComOmniNavigation::FindValidVantagePoint() // FUNCTION: SHH 0x1082ef90 -- exact when TVector::Normal's body is not visible (retail calls it; StdMathVector.h's body expands)
+void TCamComOmniNavigation::FindValidVantagePoint() // FUNCTION: SHH 0x1082ef90 -- exact when TVector::Normal's body is not visible (retail calls it; StdMathVector.h's body expands) // STUB: SHH360 0x8275f4b0
 {
 
 
@@ -1440,7 +1440,7 @@ void TCamComOmniNavigation::FindValidVantagePoint() // FUNCTION: SHH 0x1082ef90 
 
 
 
-void TCamComOmniNavigation::ControlCamera() // FUNCTION: SHH 0x1082f760
+void TCamComOmniNavigation::ControlCamera() // FUNCTION: SHH 0x1082f760 // STUB: SHH360 0x8275f888
 {
 	TVector moveInput;
 	TVector2 rotInput;
@@ -1683,7 +1683,7 @@ void TCamComOmniNavigation::ControlCamera() // FUNCTION: SHH 0x1082f760
 
 
 
-bool TCamComOmniNavigation::IsTargetInvisible(IObject* pObj) // FUNCTION: SHH 0x10831200
+bool TCamComOmniNavigation::IsTargetInvisible(IObject* pObj) // FUNCTION: SHH 0x10831200 // FUNCTION: SHH360 0x8275c138
 {
 	return false;
 }
@@ -1701,14 +1701,14 @@ bool TCamComOmniNavigation::IsTargetInvisible(IObject* pObj) // FUNCTION: SHH 0x
 
 
 
-TCosAccel::TCosAccel(float duration) // FUNCTION: SHH 0x10831210
+TCosAccel::TCosAccel(float duration) // FUNCTION: SHH 0x10831210 // STUB: SHH360 0x8275d2c8
 {
 	Init(duration);
 }
 
 
 
-void TCosAccel::Init(float duration) // FUNCTION: SHH 0x10831230
+void TCosAccel::Init(float duration) // FUNCTION: SHH 0x10831230 // STUB: SHH360 0x8275c140
 {
 	t = 0.0f;
 	durRecip = static_cast<float>(1.0 / duration);
@@ -1716,14 +1716,14 @@ void TCosAccel::Init(float duration) // FUNCTION: SHH 0x10831230
 
 
 
-float TCosAccel::GetValue() // FUNCTION: SHH 0x10831270
+float TCosAccel::GetValue() // FUNCTION: SHH 0x10831270 // FUNCTION: SHH360 0x8275c160
 {
 	return (MCos(t * 3.14159265f) - 1.0f) * -0.5f;
 }
 
 
 
-bool TCosAccel::TweenIn(float elapsed) // FUNCTION: SHH 0x108312c0
+bool TCosAccel::TweenIn(float elapsed) // FUNCTION: SHH 0x108312c0 // FUNCTION: SHH360 0x8275c1b0
 {
 	t = MMin(1.0f, t + elapsed * durRecip);
 	return t == 1.0;
@@ -1731,7 +1731,7 @@ bool TCosAccel::TweenIn(float elapsed) // FUNCTION: SHH 0x108312c0
 
 
 
-bool TCosAccel::TweenOut(float elapsed) // FUNCTION: SHH 0x10831360
+bool TCosAccel::TweenOut(float elapsed) // FUNCTION: SHH 0x10831360 // FUNCTION: SHH360 0x8275c1f0
 {
 	t = MMax(0.0f, t - elapsed * durRecip);
 	return t == 0.0;
@@ -1740,7 +1740,7 @@ bool TCosAccel::TweenOut(float elapsed) // FUNCTION: SHH 0x10831360
 
 
 
-TEnemyFocus::TEnemyFocus(ICharacter* pCharacter, const TVector& hub, float trackSpeed) // FUNCTION: SHH 0x10831400
+TEnemyFocus::TEnemyFocus(ICharacter* pCharacter, const TVector& hub, float trackSpeed) // FUNCTION: SHH 0x10831400 // STUB: SHH360 0x8275e160
 	: charId(pCharacter->GetID()), bTracking(true)
 {
 
@@ -1753,20 +1753,20 @@ TEnemyFocus::TEnemyFocus(ICharacter* pCharacter, const TVector& hub, float track
 
 
 
-float TEnemyFocus::GetRelDistance(const TVector& hub) // FUNCTION: SHH 0x108314c0
+float TEnemyFocus::GetRelDistance(const TVector& hub) // FUNCTION: SHH 0x108314c0 // FUNCTION: SHH360 0x8275d2e8
 {
 	return (location - hub).Length();
 }
 
 
-void TEnemyFocus::DumpDebug() // FUNCTION: SHH 0x108314f0
+void TEnemyFocus::DumpDebug() // FUNCTION: SHH 0x108314f0 // FUNCTION: SHH360 0x8275c230
 {
 	Log(TString("%d T:%.2f  V:%.2f  OD:%.2f  Foc[%.2f %.2f %.2f] ID:%d", bTracking, accel.t, accel.GetValue(), oldDistance, focus.x, focus.y, focus.z, charId));
 }
 
 
 
-void TEnemyFocus::UpdateLocation(ICharacter* pCharacter, float latency) // FUNCTION: SHH 0x10831610
+void TEnemyFocus::UpdateLocation(ICharacter* pCharacter, float latency) // FUNCTION: SHH 0x10831610 // FUNCTION: SHH360 0x8275d320
 {
 	TVector offset(g_vZero);
 
@@ -1780,13 +1780,13 @@ void TEnemyFocus::UpdateLocation(ICharacter* pCharacter, float latency) // FUNCT
 
 
 
-void TEnemyFocus::TurnOnTracking() // FUNCTION: SHH 0x108316e0
+void TEnemyFocus::TurnOnTracking() // FUNCTION: SHH 0x108316e0 // FUNCTION: SHH360 0x8275c350
 {
 	bTracking = true;
 }
 
 
-bool TEnemyFocus::Update(float elapsed, const TVector& hub, bool bTrack, bool bBossFight, bool bCombatArena) // FUNCTION: SHH 0x10831700
+bool TEnemyFocus::Update(float elapsed, const TVector& hub, bool bTrack, bool bBossFight, bool bCombatArena) // FUNCTION: SHH 0x10831700 // FUNCTION: SHH360 0x8275d410
 {
 	if (elapsed > 0.0f)
 	{
@@ -1828,20 +1828,20 @@ bool TEnemyFocus::Update(float elapsed, const TVector& hub, bool bTrack, bool bB
 
 
 
-ICharacter* TEnemyFocus::GetChar() // FUNCTION: SHH 0x108318f0
+ICharacter* TEnemyFocus::GetChar() // FUNCTION: SHH 0x108318f0 // FUNCTION: SHH360 0x8275c360
 {
 	return static_cast<ICharacter*>(TGO::GetObject(charId, false));
 }
 
 
 
-TVector TEnemyFocus::GetFocusOffset(const TVector& center) // FUNCTION: SHH 0x10831910
+TVector TEnemyFocus::GetFocusOffset(const TVector& center) // FUNCTION: SHH 0x10831910 // FUNCTION: SHH360 0x8275d5e8
 {
 	return (focus - center) * accel.GetValue();
 }
 
 
-bool TEnemyFocus::InLOS(const TVector& target) // FUNCTION: SHH 0x10831960
+bool TEnemyFocus::InLOS(const TVector& target) // FUNCTION: SHH 0x10831960 // STUB: SHH360 0x8275d678
 {
 	TCollision collision; // constructed but unused: retail keeps no line-of-sight trace here
 	ASSERTMSG((target).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", target.x, target.y, target.z, __LINE__, __FILE__));
@@ -1855,7 +1855,7 @@ bool TEnemyFocus::InLOS(const TVector& target) // FUNCTION: SHH 0x10831960
 
 
 
-bool TEnemyFocus::ShouldCameraTrack(ICharacter* pPlayer, const TProximity& range, const TProximity& bossRange, bool bCombatArena) // FUNCTION: SHH 0x10831b10
+bool TEnemyFocus::ShouldCameraTrack(ICharacter* pPlayer, const TProximity& range, const TProximity& bossRange, bool bCombatArena) // FUNCTION: SHH 0x10831b10 // FUNCTION: SHH360 0x8275d800
 {
 	ICharacter* pCharacter = GetChar();
 	if (!pCharacter)
@@ -1876,7 +1876,7 @@ bool TEnemyFocus::ShouldCameraTrack(ICharacter* pPlayer, const TProximity& range
 
 
 
-void TEnemyArray::Init(float initSpeed, float _trackSpeed) // FUNCTION: SHH 0x10831b80
+void TEnemyArray::Init(float initSpeed, float _trackSpeed) // FUNCTION: SHH 0x10831b80 // STUB: SHH360 0x82760018
 {
 	trackTimer = 0.0f;
 	trackSpeed = _trackSpeed;
@@ -1886,7 +1886,7 @@ void TEnemyArray::Init(float initSpeed, float _trackSpeed) // FUNCTION: SHH 0x10
 
 
 
-int TEnemyArray::GetActiveEnemies() // FUNCTION: SHH 0x10831bd0
+int TEnemyArray::GetActiveEnemies() // FUNCTION: SHH 0x10831bd0 // FUNCTION: SHH360 0x8275e238
 {
 	int count = 0;
 	for (int i = 0; i < Length(); ++i)
@@ -1899,7 +1899,7 @@ int TEnemyArray::GetActiveEnemies() // FUNCTION: SHH 0x10831bd0
 }
 
 
-void TEnemyArray::DumpDebug() // FUNCTION: SHH 0x10831c30
+void TEnemyArray::DumpDebug() // FUNCTION: SHH 0x10831c30 // FUNCTION: SHH360 0x8275e2f8
 {
 	Log(TString("------------------------------------------------"));
 	Log(TString("#:%d  T:%.2f  V:%.2f  Rad:%.2f  Sphere[%.2f %.2f %.2f]", Length(), accel.t, accel.GetValue(), sphere.radius, sphere.center.x, sphere.center.y, sphere.center.z));
@@ -1914,7 +1914,7 @@ void TEnemyArray::DumpDebug() // FUNCTION: SHH 0x10831c30
 
 
 
-bool TEnemyArray::Tick(float elapsed, ICharacter* pPlayer, const TVector& focus, const TVector& viewLocation) // FUNCTION: SHH 0x10831e80
+bool TEnemyArray::Tick(float elapsed, ICharacter* pPlayer, const TVector& focus, const TVector& viewLocation) // FUNCTION: SHH 0x10831e80 // STUB: SHH360 0x82761190
 {
 	ILevelProperties* pProps = ILevelProperties::GetGlobalInstance();
 	if (!pProps)
@@ -2017,7 +2017,7 @@ bool TEnemyArray::Tick(float elapsed, ICharacter* pPlayer, const TVector& focus,
 
 
 
-void TEnemyArray::UpdateSphere(TSphere& _sphere, const TVector& center, bool bBossesOnly) // FUNCTION: SHH 0x10832540
+void TEnemyArray::UpdateSphere(TSphere& _sphere, const TVector& center, bool bBossesOnly) // FUNCTION: SHH 0x10832540 // STUB: SHH360 0x8275e578
 {
 	_sphere.center = center;
 	_sphere.radius = 0.0f;
@@ -2050,7 +2050,7 @@ void TEnemyArray::UpdateSphere(TSphere& _sphere, const TVector& center, bool bBo
 
 
 
-TVector TEnemyArray::GetFocusOffset(const TVector& focus, const TVector& viewLocation) // FUNCTION: SHH 0x10832750
+TVector TEnemyArray::GetFocusOffset(const TVector& focus, const TVector& viewLocation) // FUNCTION: SHH 0x10832750 // STUB: SHH360 0x8275e768
 {
 	float minAngle = 0.0f;
 	float maxAngle = 0.0f;
@@ -2087,7 +2087,7 @@ TVector TEnemyArray::GetFocusOffset(const TVector& focus, const TVector& viewLoc
 
 
 
-void TEnemyArray::FadeLOSBrushes(float elapsed, const TVector& viewLocation, bool bCombatArena) // FUNCTION: SHH 0x10832bf0
+void TEnemyArray::FadeLOSBrushes(float elapsed, const TVector& viewLocation, bool bCombatArena) // FUNCTION: SHH 0x10832bf0 // FUNCTION: SHH360 0x8275c370
 {
 }
 
@@ -2113,7 +2113,7 @@ void TEnemyArray::FadeLOSBrushes(float elapsed, const TVector& viewLocation, boo
 
 
 
-float TEnemyArray::TestCameraLOS(const TVector& viewLocation, TVector& outVector) // FUNCTION: SHH 0x10832c00
+float TEnemyArray::TestCameraLOS(const TVector& viewLocation, TVector& outVector) // FUNCTION: SHH 0x10832c00 // STUB: SHH360 0x8275ea00
 {
 	float maxT = 0.0f;
 	TCollision collision;
@@ -2141,7 +2141,7 @@ float TEnemyArray::TestCameraLOS(const TVector& viewLocation, TVector& outVector
 
 
 
-int TEnemyArray::FindChar(ICharacter* pCharacter) // FUNCTION: SHH 0x10832de0 // Verify the array accessor and character ID temporaries.
+int TEnemyArray::FindChar(ICharacter* pCharacter) // FUNCTION: SHH 0x10832de0 // Verify the array accessor and character ID temporaries. // FUNCTION: SHH360 0x8275ec50
 {
 	int charId = pCharacter->GetID();
 	for (int i = 0; i < Length(); ++i)
@@ -2154,18 +2154,18 @@ int TEnemyArray::FindChar(ICharacter* pCharacter) // FUNCTION: SHH 0x10832de0 //
 
 
 
-// FUNCTION: SHH 0x10835fe0 ??_ETEnemyArray@@UAEPAXI@Z // Emitted by the TEnemyArray vtable.
-// FUNCTION: SHH 0x108361e0 ??_ETCamComOmniNavigation@@UAEPAXI@Z // Emitted by the TCamComOmniNavigation vtable.
-// FUNCTION: SHH 0x10836220 ??0?$TArray@UTEnemyFocus@@@@QAE@XZ
+// FUNCTION: SHH 0x10835fe0 ??_ETEnemyArray@@UAEPAXI@Z // Emitted by the TEnemyArray vtable. // FUNCTION: SHH360 0x82760a50
+// FUNCTION: SHH 0x108361e0 ??_ETCamComOmniNavigation@@UAEPAXI@Z // Emitted by the TCamComOmniNavigation vtable. // FUNCTION: SHH360 0x82760ab0
+// FUNCTION: SHH 0x10836220 ??0?$TArray@UTEnemyFocus@@@@QAE@XZ // FUNCTION: SHH360 0x8275c378
 template TArray<TEnemyFocus>::TArray();
-// FUNCTION: SHH 0x108362a0 ??1?$TArray@UTEnemyFocus@@@@UAE@XZ
+// FUNCTION: SHH 0x108362a0 ??1?$TArray@UTEnemyFocus@@@@UAE@XZ // FUNCTION: SHH360 0x8275ed28
 template TArray<TEnemyFocus>::~TArray();
-// FUNCTION: SHH 0x108363b0 ?OnHeapSwitch@?$TArray@UTEnemyFocus@@@@UAEXXZ
+// FUNCTION: SHH 0x108363b0 ?OnHeapSwitch@?$TArray@UTEnemyFocus@@@@UAEXXZ // FUNCTION: SHH360 0x8275c3d0
 template void TArray<TEnemyFocus>::OnHeapSwitch();
-// FUNCTION: SHH 0x108363f0 ?OnHeapReset@?$TArray@UTEnemyFocus@@@@UAEXXZ
+// FUNCTION: SHH 0x108363f0 ?OnHeapReset@?$TArray@UTEnemyFocus@@@@UAEXXZ // FUNCTION: SHH360 0x8275eda0
 template void TArray<TEnemyFocus>::OnHeapReset();
-// FUNCTION: SHH 0x108364d0 ?Remove@?$TArray@UTEnemyFocus@@@@QAE_NH@Z
+// FUNCTION: SHH 0x108364d0 ?Remove@?$TArray@UTEnemyFocus@@@@QAE_NH@Z // FUNCTION: SHH360 0x827600a0
 template bool TArray<TEnemyFocus>::Remove(int);
-// FUNCTION: SHH 0x10836600 ??_G?$TArray@UTEnemyFocus@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10836640 ?At@?$TArray@UTEnemyFocus@@@@QAEAAUTEnemyFocus@@H@Z
+// FUNCTION: SHH 0x10836600 ??_G?$TArray@UTEnemyFocus@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8275ee08
+// FUNCTION: SHH 0x10836640 ?At@?$TArray@UTEnemyFocus@@@@QAEAAUTEnemyFocus@@H@Z // FUNCTION: SHH360 0x8275c3f0
 template TEnemyFocus& TArray<TEnemyFocus>::At(int);

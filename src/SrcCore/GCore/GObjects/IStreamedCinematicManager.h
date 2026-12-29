@@ -22,7 +22,7 @@ struct TCinMeshRenderLink
 {
 	TCinMeshRenderLink() {}
 	void XML_Serialize(TXMLPropertyFormatter& formatter);
-	TIDString GetSubMeshName() const { return TIDString(m_subMeshName); } // FUNCTION: SHH 0x10772b80
+	TIDString GetSubMeshName() const { return TIDString(m_subMeshName); } // FUNCTION: SHH 0x10772b80 // FUNCTION: SHH360 0x826cf518
 
 private:
 	TString m_subMeshName;

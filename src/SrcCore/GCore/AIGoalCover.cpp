@@ -25,7 +25,7 @@
 
 
 
-void TAIGoalCover::CalculateGoalRelevance() // FUNCTION: SHH 0x106864a0
+void TAIGoalCover::CalculateGoalRelevance() // FUNCTION: SHH 0x106864a0 // STUB: SHH360 0x82632b40
 {
 
 
@@ -122,7 +122,7 @@ void TAIGoalCover::CalculateGoalRelevance() // FUNCTION: SHH 0x106864a0
 
 
 
-void TAIGoalCover::UpdateTaskStatus() // FUNCTION: SHH 0x10686980
+void TAIGoalCover::UpdateTaskStatus() // FUNCTION: SHH 0x10686980 // FUNCTION: SHH360 0x82632a68
 {
 
 
@@ -134,7 +134,7 @@ void TAIGoalCover::UpdateTaskStatus() // FUNCTION: SHH 0x10686980
 
 }
 
-void TAIGoalCover::ClearCoverDesire() // FUNCTION: SHH 0x106869c0
+void TAIGoalCover::ClearCoverDesire() // FUNCTION: SHH 0x106869c0 // FUNCTION: SHH360 0x82632960
 {
 	TAIWMFact factDesire;
 	factDesire.SetFactType(FACT_Desire, 1.0f);
@@ -142,7 +142,7 @@ void TAIGoalCover::ClearCoverDesire() // FUNCTION: SHH 0x106869c0
 	m_pAI->GetWorkingMemory()->ClearWMFacts(factDesire);
 }
 
-unsigned int TAIGoalCover::FindValidCoverHint() // FUNCTION: SHH 0x10686a70
+unsigned int TAIGoalCover::FindValidCoverHint() // FUNCTION: SHH 0x10686a70 // FUNCTION: SHH360 0x826329d8
 {
 
 

@@ -17,8 +17,8 @@ struct TSHVCamComSepulcherBossCam : public TCameraControlComponentBase /* +0x0 *
 
 
 
-	RTTI_DECLARE(TSHVCamComSepulcherBossCam, TCameraControlComponentBase) // FUNCTION: SHH 0x10edf270 // FUNCTION: SHH 0x10edf2a0 // FUNCTION: SHH 0x10edf320 // FUNCTION: SHH 0x10edf350 // shv_camcomsepulcherbosscam.h:20
-    CAMERA_COMPONENT_XML_DECLARE("ComponentSHVSepulcherBossCAm_011208") // override, shv_camcomsepulcherbosscam.h:21 // FUNCTION: SHH 0x10edf370
+	RTTI_DECLARE(TSHVCamComSepulcherBossCam, TCameraControlComponentBase) // FUNCTION: SHH 0x10edf270 // FUNCTION: SHH 0x10edf2a0 // FUNCTION: SHH 0x10edf320 // FUNCTION: SHH 0x10edf350 // shv_camcomsepulcherbosscam.h:20 // FUNCTION: SHH360 0x82ba18b0 // FUNCTION: SHH360 0x82ba18e8 // FUNCTION: SHH360 0x82ba1978 // FUNCTION: SHH360 0x82ba17d0
+    CAMERA_COMPONENT_XML_DECLARE("ComponentSHVSepulcherBossCAm_011208") // override, shv_camcomsepulcherbosscam.h:21 // FUNCTION: SHH 0x10edf370 // FUNCTION: SHH360 0x82ba17e0
 protected:
     void ResetVariables(); // shv_camcomsepulcherbosscam.cpp:8
     TVector m_center; /* +0x010 */ // check alignment
@@ -43,7 +43,7 @@ public:
 
 
 
-    virtual int GetComponentId() const { return 0x26; } // override, shv_camcomsepulcherbosscam.h:46 // FUNCTION: SHH 0x10edf390
+    virtual int GetComponentId() const { return 0x26; } // override, shv_camcomsepulcherbosscam.h:46 // FUNCTION: SHH 0x10edf390 // FUNCTION: SHH360 0x82ba17f0
     virtual void ReceiveMessage(int MessageId, TScriptMessage* pScriptMessage); // override, shv_camcomsepulcherbosscam.cpp:72
 }; // sizeof 0x70
 #endif

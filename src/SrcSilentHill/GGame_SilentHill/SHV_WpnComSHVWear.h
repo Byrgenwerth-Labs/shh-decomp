@@ -12,8 +12,8 @@ struct TXMLPropertyFormatter;
 struct TWeaponComponentSHVWear : public TWeaponComponentBase
 {
 	RTTI_DECLARE(TWeaponComponentSHVWear, TWeaponComponentBase)
- // FUNCTION: SHH 0x10ee8a70 // FUNCTION: SHH 0x10ee8aa0 // FUNCTION: SHH 0x10ee8b20 // FUNCTION: SHH 0x10ee8b50
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10ee8a50
+ // FUNCTION: SHH 0x10ee8a70 // FUNCTION: SHH 0x10ee8aa0 // FUNCTION: SHH 0x10ee8b20 // FUNCTION: SHH 0x10ee8b50 // FUNCTION: SHH360 0x82ba8b28 // FUNCTION: SHH360 0x82ba8b60 // FUNCTION: SHH360 0x82ba8bf0 // FUNCTION: SHH360 0x82ba8a40
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10ee8a50 // FUNCTION: SHH360 0x82ba8a20
 	static const char* XML_GetName() { return "SHVWear"; }
 private:
 	TIDString m_attachBone; /* +0x010 */

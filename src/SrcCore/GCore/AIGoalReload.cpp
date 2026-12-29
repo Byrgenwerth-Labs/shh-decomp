@@ -31,12 +31,12 @@
 
 
 
-TAIGoalReload::TAIGoalReload() // FUNCTION: SHH 0x10689c70
+TAIGoalReload::TAIGoalReload() // FUNCTION: SHH 0x10689c70 // FUNCTION: SHH360 0x82634ca8
 {
 
 }
 
-TAIGoalReload::~TAIGoalReload() // FUNCTION: SHH 0x10689c90
+TAIGoalReload::~TAIGoalReload() // FUNCTION: SHH 0x10689c90 // FUNCTION: SHH360 0x82634ce8
 {
 
 }
@@ -49,7 +49,7 @@ TAIGoalReload::~TAIGoalReload() // FUNCTION: SHH 0x10689c90
 
 
 
-void TAIGoalReload::CalculateGoalRelevance() // FUNCTION: SHH 0x10689cb0
+void TAIGoalReload::CalculateGoalRelevance() // FUNCTION: SHH 0x10689cb0 // FUNCTION: SHH360 0x82634cf8
 {
 
 
@@ -91,7 +91,7 @@ void TAIGoalReload::CalculateGoalRelevance() // FUNCTION: SHH 0x10689cb0
 
 
 
-void TAIGoalReload::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x10689d80
+void TAIGoalReload::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x10689d80 // FUNCTION: SHH360 0x82634d90
 {
 	TAI* pAI = m_pAI;
 	worldState.SetWSProp(WSK_WeaponLoaded, TAITools::GetAIObjectID(pAI), WST_Int, 1);
@@ -104,7 +104,7 @@ void TAIGoalReload::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SH
 
 
 
-bool TAIGoalReload::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x10689dc0
+bool TAIGoalReload::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x10689dc0 // FUNCTION: SHH360 0x82634dd8
 {
 	TAIWorldStateProperty* pProp = worldState.GetWSProp(WSK_WeaponLoaded, TAITools::GetAIObjectID(m_pAI));
 	if (pProp && pProp->m_nWSValue > 0)
@@ -118,15 +118,15 @@ bool TAIGoalReload::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x
 
 }
 
-void TAIGoalReload::ActivateGoal() // FUNCTION: SHH 0x10689e10
+void TAIGoalReload::ActivateGoal() // FUNCTION: SHH 0x10689e10 // FUNCTION: SHH360 0x82634e38
 {
 	Parent::ActivateGoal();
 }
 
-void TAIGoalReload::DeactivateGoal() // FUNCTION: SHH 0x10689e30
+void TAIGoalReload::DeactivateGoal() // FUNCTION: SHH 0x10689e30 // FUNCTION: SHH360 0x82634e40
 {
 	Parent::DeactivateGoal();
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10689ec0 ??_ETAIGoalReload@@UAEPAXI@Z
+// FUNCTION: SHH 0x10689ec0 ??_ETAIGoalReload@@UAEPAXI@Z // FUNCTION: SHH360 0x82634e48

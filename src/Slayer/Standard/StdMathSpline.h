@@ -176,29 +176,29 @@ struct TRotSplineInfo
 	TRotSegment* segments;
 };
 
-inline TSpline::TSpline() // FUNCTION: SHH 0x1032a990 // Verify array construction and unwind states.
+inline TSpline::TSpline() // FUNCTION: SHH 0x1032a990 // Verify array construction and unwind states. // FUNCTION: SHH360 0x823f4d98
 {
 	looped = false;
 }
 
-inline void TSpline::RemoveAll() // FUNCTION: SHH 0x1032aa30 // Verify the frame arrays and deletion order.
+inline void TSpline::RemoveAll() // FUNCTION: SHH 0x1032aa30 // Verify the frame arrays and deletion order. // FUNCTION: SHH360 0x823f5298
 {
 	ClearAndDelete(enterFrames);
 	ClearAndDelete(exitFrames);
 	ClearAndDelete(userFrames);
 }
 
-inline TSpline::~TSpline() // FUNCTION: SHH 0x1032ab00 // Verify inlined frame deletion and member destruction.
+inline TSpline::~TSpline() // FUNCTION: SHH 0x1032ab00 // Verify inlined frame deletion and member destruction. // FUNCTION: SHH360 0x823f55a0
 {
 	RemoveAll();
 }
 
-inline void TSpline::Loop(bool makeLooped) // FUNCTION: SHH 0x1032aa80 // Verify the loop flag assignment.
+inline void TSpline::Loop(bool makeLooped) // FUNCTION: SHH 0x1032aa80 // Verify the loop flag assignment. // FUNCTION: SHH360 0x823f4e70
 {
 	looped = makeLooped;
 }
 
-inline bool TSpline::IsLooped() const // FUNCTION: SHH 0x1032aaa0 // Verify the loop flag access.
+inline bool TSpline::IsLooped() const // FUNCTION: SHH 0x1032aaa0 // Verify the loop flag access. // FUNCTION: SHH360 0x823f4e78
 {
 	return looped;
 }
@@ -207,12 +207,12 @@ inline TKBPosSpline::TKBPosSpline() : posSplineInfo(0)
 {
 }
 
-inline TKBPosSpline::~TKBPosSpline() // FUNCTION: SHH 0x1032abe0 // Verify spline termination and base destruction.
+inline TKBPosSpline::~TKBPosSpline() // FUNCTION: SHH 0x1032abe0 // Verify spline termination and base destruction. // FUNCTION: SHH360 0x823f56e0
 {
 	Terminate();
 }
 
-inline void TKBPosSpline::Loop(bool makeLooped) // FUNCTION: SHH 0x1032ac50 // Verify the expanded base setter and initialization call.
+inline void TKBPosSpline::Loop(bool makeLooped) // FUNCTION: SHH 0x1032ac50 // Verify the expanded base setter and initialization call. // FUNCTION: SHH360 0x823f56d8
 {
 	TSpline::Loop(makeLooped);
 	Initialize();

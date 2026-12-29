@@ -36,7 +36,7 @@ struct TRndDeviceManagerParams
 	TRndDeviceManagerParams();
 };
 
-inline TRndDeviceManagerParams::TRndDeviceManagerParams() // FUNCTION: SHH 0x10f688a0
+inline TRndDeviceManagerParams::TRndDeviceManagerParams() // FUNCTION: SHH 0x10f688a0 // STUB: SHH360 0x829646c8
 {
 	m_screenWidth = 1280;
 	m_screenHeight = 720;

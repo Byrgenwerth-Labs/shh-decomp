@@ -13,14 +13,14 @@ struct ICharacterGoto : public IAIHint
 		SKIP_TELEPORT = 2
 	};
 
-	INSTANCE_DECLARE(ICharacterGoto, IAIHint, true) // FUNCTION: SHH 0x107562e0 // FUNCTION: SHH 0x10756310 // FUNCTION: SHH 0x107563b0 // FUNCTION: SHH 0x107563e0 // FUNCTION: SHH 0x10756400 // The RTTI and editor-type methods await byte and vtable checks.
+	INSTANCE_DECLARE(ICharacterGoto, IAIHint, true) // FUNCTION: SHH 0x107562e0 // FUNCTION: SHH 0x10756310 // FUNCTION: SHH 0x107563b0 // FUNCTION: SHH 0x107563e0 // FUNCTION: SHH 0x10756400 // The RTTI and editor-type methods await byte and vtable checks. // FUNCTION: SHH360 0x826c15b8 // FUNCTION: SHH360 0x826c15f0 // FUNCTION: SHH360 0x826c1680 // FUNCTION: SHH360 0x826c1598 // FUNCTION: SHH360 0x826c15a8
 	ICharacterGoto();
 	virtual void Prop_Serialize();
 	virtual bool GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin);
 	virtual bool Init();
 	virtual bool Activate(ICharacter* pCharacter);
 	virtual bool Deactivate(ICharacter* pCharacter);
-	virtual bool CancelOnArrival() const { return true; } // FUNCTION: SHH 0x10756410 // The inline return awaits matching.
+	virtual bool CancelOnArrival() const { return true; } // FUNCTION: SHH 0x10756410 // The inline return awaits matching. // FUNCTION: SHH360 0x826c15b0
 	virtual TString GetSequence();
 	virtual void TriggerCharacter(ICharacter* pCharacter);
 	virtual void Trigger();

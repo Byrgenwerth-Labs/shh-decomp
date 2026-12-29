@@ -28,12 +28,12 @@ namespace ChunkSystem
 
 
 
-ChunkSystem::TRestPhysics::TRestPhysics() // FUNCTION: SHH 0x10507300
+ChunkSystem::TRestPhysics::TRestPhysics() // FUNCTION: SHH 0x10507300 // FUNCTION: SHH360 0x82527ac0
 {
 	Reset();
 }
 
-void ChunkSystem::TRestPhysics::Reset() // FUNCTION: SHH 0x105073b0
+void ChunkSystem::TRestPhysics::Reset() // FUNCTION: SHH 0x105073b0 // FUNCTION: SHH360 0x82527908
 {
 	m_elapsed = 0.0f;
 	m_lerpTime = 0.0f;
@@ -43,7 +43,7 @@ void ChunkSystem::TRestPhysics::Reset() // FUNCTION: SHH 0x105073b0
 	m_targetOrientation.Identity();
 }
 
-void ChunkSystem::TRestPhysics::Start(const TMatrix4& world, const TBoundBox& localBound, const TPlane& restPlane, float time) // FUNCTION: SHH 0x105074e0
+void ChunkSystem::TRestPhysics::Start(const TMatrix4& world, const TBoundBox& localBound, const TPlane& restPlane, float time) // FUNCTION: SHH 0x105074e0 // FUNCTION: SHH360 0x82528640
 {
 	m_elapsed = 0.0f;
 	m_lerpTime = time;
@@ -53,7 +53,7 @@ void ChunkSystem::TRestPhysics::Start(const TMatrix4& world, const TBoundBox& lo
 	CalcRestPosition(world, localBound, restPlane);
 }
 
-bool ChunkSystem::TRestPhysics::Update(TVector& currentPosition, TQuat& currentOrientation, float elapsed) // FUNCTION: SHH 0x10507560
+bool ChunkSystem::TRestPhysics::Update(TVector& currentPosition, TQuat& currentOrientation, float elapsed) // FUNCTION: SHH 0x10507560 // FUNCTION: SHH360 0x82527960
 {
 	if (m_elapsed >= m_lerpTime)
 		return false;
@@ -78,7 +78,7 @@ bool ChunkSystem::TRestPhysics::Update(TVector& currentPosition, TQuat& currentO
 
 
 
-void ChunkSystem::TRestPhysics::CalcRestOrientation(const TMatrix4& world, const TBoundBox& localBound, const TPlane& restPlane) // FUNCTION: SHH 0x105076b0
+void ChunkSystem::TRestPhysics::CalcRestOrientation(const TMatrix4& world, const TBoundBox& localBound, const TPlane& restPlane) // FUNCTION: SHH 0x105076b0 // STUB: SHH360 0x82528390
 {
 	FindRestOrientationSide(world, localBound);
 
@@ -102,7 +102,7 @@ void ChunkSystem::TRestPhysics::CalcRestOrientation(const TMatrix4& world, const
 	m_targetOrientation.Set(res);
 }
 
-void ChunkSystem::TRestPhysics::FindRestOrientationSide(const TMatrix4& world, const TBoundBox& localBound) // FUNCTION: SHH 0x10507cd0
+void ChunkSystem::TRestPhysics::FindRestOrientationSide(const TMatrix4& world, const TBoundBox& localBound) // FUNCTION: SHH 0x10507cd0 // FUNCTION: SHH360 0x825280c0
 {
 	float dx = localBound.GetXLength();
 	float dy = localBound.GetYLength();
@@ -173,7 +173,7 @@ void ChunkSystem::TRestPhysics::FindRestOrientationSide(const TMatrix4& world, c
 	}
 }
 
-void ChunkSystem::TRestPhysics::CalcRestPosition(const TMatrix4& world, const TBoundBox& localBound, const TPlane& restPlane) // FUNCTION: SHH 0x105081d0
+void ChunkSystem::TRestPhysics::CalcRestPosition(const TMatrix4& world, const TBoundBox& localBound, const TPlane& restPlane) // FUNCTION: SHH 0x105081d0 // FUNCTION: SHH360 0x82527b18
 {
 	float offset = 0.0f;
 	switch (m_restOrientation)

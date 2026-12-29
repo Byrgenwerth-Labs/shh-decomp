@@ -22,19 +22,19 @@ struct TXMLSpecialFXGroupList
 
 struct TXMLEffectsGroup
 {
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x1035eb40
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x1035eb40 // FUNCTION: SHH360 0x82755ae0
 	static const char* XML_GetName() { return "EffectsGroup"; }
 
-	TXMLEffectsGroup() {} // FUNCTION: SHH 0x10362140
+	TXMLEffectsGroup() {} // FUNCTION: SHH 0x10362140 // FUNCTION: SHH360 0x82755a60
 
-	~TXMLEffectsGroup() // FUNCTION: SHH 0x1035ea40
+	~TXMLEffectsGroup() // FUNCTION: SHH 0x1035ea40 // FUNCTION: SHH360 0x82755af0
 	{
 		for (int i = 0; i < m_effects.Length(); ++i)
 			delete m_effects[i];
 		m_effects.Clear();
 	}
 
-	void XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x103621b0
+	void XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x103621b0 // FUNCTION: SHH360 0x82758b78
 	{
 		f.XML_Attr("Name", m_name);
 		f.XML_ElementInstanceList(TXMLSpecialFXGroupList(), m_effects, INT_MAX);
@@ -47,21 +47,21 @@ struct TXMLEffectsGroup
 
 struct TGlobalEffectsList : public TXMLEffectsGroup
 {
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10362220
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10362220 // FUNCTION: SHH360 0x82755c88
 	static const char* XML_GetName() { return "Global"; }
-	virtual bool IsGlobal() { return true; } // FUNCTION: SHH 0x10362240
+	virtual bool IsGlobal() { return true; } // FUNCTION: SHH 0x10362240 // FUNCTION: SHH360 0x82755c98
 };
 
 struct TTriggerableEffectsList : public TXMLEffectsGroup
 {
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10362250
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10362250 // FUNCTION: SHH360 0x82755ce0
 	static const char* XML_GetName() { return "Triggerable"; }
-	virtual bool IsGlobal() { return false; } // FUNCTION: SHH 0x10362270
+	virtual bool IsGlobal() { return false; } // FUNCTION: SHH 0x10362270 // FUNCTION: SHH360 0x82755cf0
 };
 
 struct TXMLEffectsGroupList
 {
-	TXMLEffectsGroup* operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x10361f90
+	TXMLEffectsGroup* operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x10361f90 // FUNCTION: SHH360 0x82758be8
 	{
 		if (StrICmp(name, TGlobalEffectsList::XML_GetName()) == 0)
 		{
@@ -81,11 +81,11 @@ struct TXMLEffectsGroupList
 
 struct TXMLEffectsGroupManager
 {
-	TXMLEffectsGroupManager() // FUNCTION: SHH 0x1081acc0
+	TXMLEffectsGroupManager() // FUNCTION: SHH 0x1081acc0 // FUNCTION: SHH360 0x82755cf8
 	{
 		m_effectsGroup.Clear();
 	}
-	~TXMLEffectsGroupManager() // FUNCTION: SHH 0x1035e950
+	~TXMLEffectsGroupManager() // FUNCTION: SHH 0x1035e950 // FUNCTION: SHH360 0x82756a08
 	{
 		for (int i = 0; i < m_effectsGroup.Length(); ++i)
 			delete m_effectsGroup[i];
@@ -100,7 +100,7 @@ struct TXMLEffectsGroupManager
 }; // sizeof 0x20
 
 struct TXMLSpecialFXManager : public IObject /* +0x0 */ {
-	INSTANCE_DECLARE(TXMLSpecialFXManager, IObject, true) // FUNCTION: SHH 0x1081ab70 // FUNCTION: SHH 0x1081aba0 // FUNCTION: SHH 0x1081ac20 // FUNCTION: SHH 0x1081ac50 // FUNCTION: SHH 0x1081ac70
+	INSTANCE_DECLARE(TXMLSpecialFXManager, IObject, true) // FUNCTION: SHH 0x1081ab70 // FUNCTION: SHH 0x1081aba0 // FUNCTION: SHH 0x1081ac20 // FUNCTION: SHH 0x1081ac50 // FUNCTION: SHH 0x1081ac70 // FUNCTION: SHH360 0x82757df8 // FUNCTION: SHH360 0x82757e30 // FUNCTION: SHH360 0x82757ec0 // FUNCTION: SHH360 0x82757de0 // FUNCTION: SHH360 0x82757df0
 	typedef IObject Parent;
 	TXMLSpecialFXManager(); // xmlspecialfxmanager.cpp:45
 	virtual ~TXMLSpecialFXManager(); // override, xmlspecialfxmanager.cpp:52
@@ -155,7 +155,7 @@ private:
 		return p; \
 	}
 
-inline TXMLSpecialFX* TXMLSpecialFXGroupList::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x10362550
+inline TXMLSpecialFX* TXMLSpecialFXGroupList::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x10362550 // FUNCTION: SHH360 0x8274c518
 {
 	XML_SPECIAL_FX(TDepthOfFieldFX)
 	XML_SPECIAL_FX(TFogFX)

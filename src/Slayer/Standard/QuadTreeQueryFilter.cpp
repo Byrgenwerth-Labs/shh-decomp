@@ -21,7 +21,7 @@
 
 
 
-SphereIntersectingBoundingSphere_Handler::SphereIntersectingBoundingSphere_Handler(const TBoundSphere& inpSphere) // FUNCTION: SHH 0x1009e490
+SphereIntersectingBoundingSphere_Handler::SphereIntersectingBoundingSphere_Handler(const TBoundSphere& inpSphere) // FUNCTION: SHH 0x1009e490 // FUNCTION: SHH360 0x827cec58
 {
 
 	m_testSphere.m_center = inpSphere.m_center;
@@ -31,7 +31,7 @@ SphereIntersectingBoundingSphere_Handler::SphereIntersectingBoundingSphere_Handl
 
 
 
-SphereIntersectingBoundingSphere_Handler::~SphereIntersectingBoundingSphere_Handler() // FUNCTION: SHH 0x1009e530
+SphereIntersectingBoundingSphere_Handler::~SphereIntersectingBoundingSphere_Handler() // FUNCTION: SHH 0x1009e530 // FUNCTION: SHH360 0x827ceca0
 {
 }
 
@@ -40,7 +40,7 @@ SphereIntersectingBoundingSphere_Handler::~SphereIntersectingBoundingSphere_Hand
 
 
 
-QuadTreeQueryFilter::FilterResult SphereIntersectingBoundingSphere_Handler::FilterNode(const TContainerQuadTree* inpNode) const // FUNCTION: SHH 0x1009e550
+QuadTreeQueryFilter::FilterResult SphereIntersectingBoundingSphere_Handler::FilterNode(const TContainerQuadTree* inpNode) const // FUNCTION: SHH 0x1009e550 // FUNCTION: SHH360 0x827cedc0
 {
 	if (!inpNode) return REJECT_NODE;
 	const TBoundSphere* pSphere = inpNode->GetBoundingSphere();
@@ -60,7 +60,7 @@ QuadTreeQueryFilter::FilterResult SphereIntersectingBoundingSphere_Handler::Filt
 
 
 
-CircleIntersectingBoundingSphere_Handler::CircleIntersectingBoundingSphere_Handler(const TBoundSphere& inpCircle) // FUNCTION: SHH 0x1009e690
+CircleIntersectingBoundingSphere_Handler::CircleIntersectingBoundingSphere_Handler(const TBoundSphere& inpCircle) // FUNCTION: SHH 0x1009e690 // FUNCTION: SHH360 0x827cecb0
 {
 	m_testCircle = inpCircle;
 }
@@ -68,7 +68,7 @@ CircleIntersectingBoundingSphere_Handler::CircleIntersectingBoundingSphere_Handl
 
 
 
-CircleIntersectingBoundingSphere_Handler::~CircleIntersectingBoundingSphere_Handler() // FUNCTION: SHH 0x1009e740
+CircleIntersectingBoundingSphere_Handler::~CircleIntersectingBoundingSphere_Handler() // FUNCTION: SHH 0x1009e740 // FUNCTION: SHH360 0x827ced08
 {
 }
 
@@ -79,7 +79,7 @@ CircleIntersectingBoundingSphere_Handler::~CircleIntersectingBoundingSphere_Hand
 
 
 
-QuadTreeQueryFilter::FilterResult CircleIntersectingBoundingSphere_Handler::FilterNode(const TContainerQuadTree* inpNode) const // FUNCTION: SHH 0x1009e760
+QuadTreeQueryFilter::FilterResult CircleIntersectingBoundingSphere_Handler::FilterNode(const TContainerQuadTree* inpNode) const // FUNCTION: SHH 0x1009e760 // FUNCTION: SHH360 0x827ced18
 {
 	if (!inpNode) return REJECT_NODE;
 	const TBoundSphere* pCircle = inpNode->GetBoundingCircle();
@@ -104,7 +104,7 @@ QuadTreeQueryFilter::FilterResult CircleIntersectingBoundingSphere_Handler::Filt
 
 
 
-PointInsideBoundingSphere_Handler::PointInsideBoundingSphere_Handler(const TVector& point) // FUNCTION: SHH 0x1009e850
+PointInsideBoundingSphere_Handler::PointInsideBoundingSphere_Handler(const TVector& point) // FUNCTION: SHH 0x1009e850 // FUNCTION: SHH360 0x827cee68
 	: m_point(point)
 {
 }
@@ -112,7 +112,7 @@ PointInsideBoundingSphere_Handler::PointInsideBoundingSphere_Handler(const TVect
 
 
 
-PointInsideBoundingSphere_Handler::~PointInsideBoundingSphere_Handler() // FUNCTION: SHH 0x1009e8a0
+PointInsideBoundingSphere_Handler::~PointInsideBoundingSphere_Handler() // FUNCTION: SHH 0x1009e8a0 // FUNCTION: SHH360 0x827ced68
 {
 }
 
@@ -120,7 +120,7 @@ PointInsideBoundingSphere_Handler::~PointInsideBoundingSphere_Handler() // FUNCT
 
 
 
-QuadTreeQueryFilter::FilterResult PointInsideBoundingSphere_Handler::FilterNode(const TContainerQuadTree* inpNode) const // FUNCTION: SHH 0x1009e8c0
+QuadTreeQueryFilter::FilterResult PointInsideBoundingSphere_Handler::FilterNode(const TContainerQuadTree* inpNode) const // FUNCTION: SHH 0x1009e8c0 // FUNCTION: SHH360 0x827ceed8
 {
 	if (!inpNode) return REJECT_NODE;
 	const TBoundSphere* pSphere = inpNode->GetBoundingSphere();
@@ -136,7 +136,7 @@ QuadTreeQueryFilter::FilterResult PointInsideBoundingSphere_Handler::FilterNode(
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1009eb70 ??_GQuadTreeQueryFilter@@UAEPAXI@Z
-// FUNCTION: SHH 0x1009ebb0 ??_ESphereIntersectingBoundingSphere_Handler@@UAEPAXI@Z
-// FUNCTION: SHH 0x1009ebf0 ??_ECircleIntersectingBoundingSphere_Handler@@UAEPAXI@Z
-// FUNCTION: SHH 0x1009ec30 ??_EPointInsideBoundingSphere_Handler@@UAEPAXI@Z
+// FUNCTION: SHH 0x1009eb70 ??_GQuadTreeQueryFilter@@UAEPAXI@Z // STUB: SHH360 0x827cebd0
+// FUNCTION: SHH 0x1009ebb0 ??_ESphereIntersectingBoundingSphere_Handler@@UAEPAXI@Z // STUB: SHH360 0x827ced78
+// FUNCTION: SHH 0x1009ebf0 ??_ECircleIntersectingBoundingSphere_Handler@@UAEPAXI@Z // STUB: SHH360 0x827cee20
+// FUNCTION: SHH 0x1009ec30 ??_EPointInsideBoundingSphere_Handler@@UAEPAXI@Z // STUB: SHH360 0x827cee90

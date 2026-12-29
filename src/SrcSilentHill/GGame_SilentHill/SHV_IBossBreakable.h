@@ -15,7 +15,7 @@ struct TGMMesh;
 struct ICharacter;
 struct IBossBreakable : public IDynamicMesh
 {
-	INSTANCE_DECLARE(IBossBreakable, IDynamicMesh, true) // FUNCTION: SHH 0x10e25a80 // FUNCTION: SHH 0x10e25ab0 // FUNCTION: SHH 0x10e25b50 // FUNCTION: SHH 0x10e25b80 // FUNCTION: SHH 0x10e25ba0
+	INSTANCE_DECLARE(IBossBreakable, IDynamicMesh, true) // FUNCTION: SHH 0x10e25a80 // FUNCTION: SHH 0x10e25ab0 // FUNCTION: SHH 0x10e25b50 // FUNCTION: SHH 0x10e25b80 // FUNCTION: SHH 0x10e25ba0 // FUNCTION: SHH360 0x82b252e0 // FUNCTION: SHH360 0x82b25318 // FUNCTION: SHH360 0x82b253a8 // FUNCTION: SHH360 0x82b252c0 // FUNCTION: SHH360 0x82b252d0
 	IBossBreakable();
 	virtual ~IBossBreakable();
 	virtual void Prop_Serialize();
@@ -30,7 +30,7 @@ struct IBossBreakable : public IDynamicMesh
 
 
 
-	virtual bool SlayEd_CanBeManaged() { return false; } // FUNCTION: SHH 0x10e25bb0
+	virtual bool SlayEd_CanBeManaged() { return false; } // FUNCTION: SHH 0x10e25bb0 // FUNCTION: SHH360 0x82b252d8
 	virtual void Trigger();
 	bool IsDead() const { return m_dead; }
 	static void StreamingCallbackLoad(TResource_Base* pMasterResource, void* pThisInstance, void* pData);

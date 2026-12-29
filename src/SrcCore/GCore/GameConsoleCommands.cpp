@@ -63,7 +63,7 @@ static inline TEInterface* IEngine()
 
 
 
-bool TConsoleCommandSetBind::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10148c20
+bool TConsoleCommandSetBind::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10148c20 // STUB: SHH360 0x8228a108
 {
 	if (dArgs.Length() < 6)
 		return false;
@@ -153,7 +153,7 @@ bool TConsoleCommandSetBind::Execute(const TArray<TString>& dArgs) // FUNCTION: 
 
 
 
-bool TConsoleCommandAddBind::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10149190
+bool TConsoleCommandAddBind::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10149190 // STUB: SHH360 0x8228a628
 {
 	if (dArgs.Length() < 6)
 		return false;
@@ -244,7 +244,7 @@ bool TConsoleCommandAddBind::Execute(const TArray<TString>& dArgs) // FUNCTION: 
 
 
 
-bool TConsoleCommandSetConfig::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x101496f0
+bool TConsoleCommandSetConfig::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x101496f0 // STUB: SHH360 0x8228ab48
 {
 	if (dArgs.Length() < 5)
 		return false;
@@ -300,7 +300,7 @@ bool TConsoleCommandSetConfig::Execute(const TArray<TString>& dArgs) // FUNCTION
 
 
 // TConsoleCommandQuit::Execute
-bool TConsoleCommandQuit::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10149ad0
+bool TConsoleCommandQuit::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10149ad0 // FUNCTION: SHH360 0x822888a8
 {
 	return true;
 
@@ -311,7 +311,7 @@ bool TConsoleCommandQuit::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH
 
 
 
-bool TConsoleCommandGhost::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10149ae0
+bool TConsoleCommandGhost::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10149ae0 // FUNCTION: SHH360 0x8228b000
 {
 	if (dArguments.Length() < 2)
 	{
@@ -379,7 +379,7 @@ bool TConsoleCommandGhost::Execute(const TArray<TString>& dArguments) // FUNCTIO
 
 
 
-bool TConsoleCommandTick::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10149e80
+bool TConsoleCommandTick::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10149e80 // FUNCTION: SHH360 0x8228b470
 {
 	if (dArguments.Length() < 2)
 	{
@@ -447,7 +447,7 @@ bool TConsoleCommandTick::Execute(const TArray<TString>& dArguments) // FUNCTION
 
 
 
-bool TConsoleCommandBugsave::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014a210
+bool TConsoleCommandBugsave::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014a210 // FUNCTION: SHH360 0x8228b8a8
 {
 	if (dArgs.Length() <= 1)
 	{
@@ -482,7 +482,7 @@ bool TConsoleCommandBugsave::Execute(const TArray<TString>& dArgs) // FUNCTION: 
 }
 
 
-bool TConsoleCommandBugload::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014a550
+bool TConsoleCommandBugload::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014a550 // STUB: SHH360 0x82293060
 {
 	if (dArgs.Length() <= 1)
 	{
@@ -545,7 +545,7 @@ bool TConsoleCommandBugload::Execute(const TArray<TString>& dArgs) // FUNCTION: 
 	return true;
 }
 
-bool TConsoleCommandEvent::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014abc0
+bool TConsoleCommandEvent::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014abc0 // STUB: SHH360 0x82290690
 {
 	if (dArgs.Length() < 3)
 	{
@@ -671,7 +671,7 @@ bool TConsoleCommandEvent::Execute(const TArray<TString>& dArgs) // FUNCTION: SH
 	return true;
 }
 
-bool TConsoleCommandRumble::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014b360
+bool TConsoleCommandRumble::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014b360 // STUB: SHH360 0x8228baa0
 {
 	ICharacter* pPlayer = gGame->GetPrimaryCharacter();
 	if (!pPlayer)
@@ -736,7 +736,7 @@ bool TConsoleCommandRumble::Execute(const TArray<TString>& dArgs) // FUNCTION: S
 
 
 
-bool TConsoleCommandRumbleScale::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014b760
+bool TConsoleCommandRumbleScale::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014b760 // FUNCTION: SHH360 0x8228bf90
 {
 	if (dArgs.Length() > 1)
 	{
@@ -755,7 +755,7 @@ bool TConsoleCommandRumbleScale::Execute(const TArray<TString>& dArgs) // FUNCTI
 
 
 
-bool TConsoleCommandDelete::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014b880
+bool TConsoleCommandDelete::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014b880 // FUNCTION: SHH360 0x82290fe0
 {
 	if (dArgs.Length() >= 2)
 	{
@@ -795,7 +795,7 @@ bool TConsoleCommandDelete::Execute(const TArray<TString>& dArgs) // FUNCTION: S
 
 
 
-bool TConsoleCommandSpawn::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014bc90
+bool TConsoleCommandSpawn::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014bc90 // STUB: SHH360 0x822958e8
 {
 	if (dArgs.Length() < 2)
 	{
@@ -952,7 +952,7 @@ bool TConsoleCommandSpawn::Execute(const TArray<TString>& dArgs) // FUNCTION: SH
 }
 
 
-bool TConsoleCommandTestCondition::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014cbd0
+bool TConsoleCommandTestCondition::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014cbd0 // FUNCTION: SHH360 0x8228c058
 {
 	TString x;
 
@@ -979,7 +979,7 @@ bool TConsoleCommandTestCondition::Execute(const TArray<TString>& dArgs) // FUNC
 }
 
 // TConsoleCommandKill::Execute
-bool TConsoleCommandKill::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014ce10
+bool TConsoleCommandKill::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014ce10 // FUNCTION: SHH360 0x822888b0
 {
 	gGame->KillNearestCharacterToCamera(true);
 
@@ -994,14 +994,14 @@ bool TConsoleCommandKill::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH
 	return true;
 }
 // TConsoleCommandKillAll::Execute
-bool TConsoleCommandKillAll::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014ce30
+bool TConsoleCommandKillAll::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014ce30 // FUNCTION: SHH360 0x822888e0
 {
 	gGame->KillAllVisibleCharacters();
 
 	return true;
 }
 
-void ShowFiles(const char* directory, const char* extension, const char* desc) // FUNCTION: SHH 0x1014ce50
+void ShowFiles(const char* directory, const char* extension, const char* desc) // FUNCTION: SHH 0x1014ce50 // FUNCTION: SHH360 0x82293778
 {
 	ASSERT(directory);
 	ASSERT(extension);
@@ -1037,7 +1037,7 @@ void ShowFiles(const char* directory, const char* extension, const char* desc) /
 
 	IStandard->base.pIF->lpConsole->printf("");
 }
-bool TConsoleCommandChangeMap::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014d180
+bool TConsoleCommandChangeMap::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014d180 // FUNCTION: SHH360 0x82293a70
 {
 	if (dArgs.Length() == 1)
 	{
@@ -1062,12 +1062,12 @@ bool TConsoleCommandChangeMap::Execute(const TArray<TString>& dArgs) // FUNCTION
 	return true;
 }
 // TConsoleCommandReload::Execute
-bool TConsoleCommandReload::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014d300
+bool TConsoleCommandReload::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014d300 // FUNCTION: SHH360 0x82288910
 {
 	return TGO::PlayerDeathReload("");
 }
 
-bool TConsoleCommandDie::Execute(const TArray<TString>&) // FUNCTION: SHH 0x1014d320
+bool TConsoleCommandDie::Execute(const TArray<TString>&) // FUNCTION: SHH 0x1014d320 // FUNCTION: SHH360 0x82288920
 {
 	TEventParams_Die params;
 	params.m_allowDeath = true;
@@ -1080,7 +1080,7 @@ bool TConsoleCommandDie::Execute(const TArray<TString>&) // FUNCTION: SHH 0x1014
 	pPlayer->Event_Die(params);
 	return true;
 }
-bool TConsoleCommandNextmap::Execute(const TArray<TString>&) // FUNCTION: SHH 0x1014d370
+bool TConsoleCommandNextmap::Execute(const TArray<TString>&) // FUNCTION: SHH 0x1014d370 // FUNCTION: SHH360 0x82288990
 {
 	if (!gGame->m_pManager_Map->Queue_MapChange("", false, true, "", false))
 	{
@@ -1096,7 +1096,7 @@ bool TConsoleCommandNextmap::Execute(const TArray<TString>&) // FUNCTION: SHH 0x
 	}
 	return true;
 }
-bool TConsoleCommandSay::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014d4c0
+bool TConsoleCommandSay::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014d4c0 // STUB: SHH360 0x8228c248
 {
 	if (dArgs.Length() != 2 || EqualsI(*dArgs[1], "-h"))
 	{
@@ -1179,7 +1179,7 @@ static inline const char* GetBudgetMemoryGroupName(TMemoryGroup group)
 
 
 
-bool TConsoleCommandVideo::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014da10
+bool TConsoleCommandVideo::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014da10 // FUNCTION: SHH360 0x8228c8c8
 {
 	bool bShowUsage = false;
 	if (dArgs.Length() == 2)
@@ -1209,7 +1209,7 @@ bool TConsoleCommandVideo::Execute(const TArray<TString>& dArgs) // FUNCTION: SH
 
 
 
-bool TConsoleCommandWatch::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014db10
+bool TConsoleCommandWatch::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014db10 // FUNCTION: SHH360 0x8228c9c8
 {
 	// Counts the watch modes; the original tests each entry twice.
 
@@ -1253,7 +1253,7 @@ bool TConsoleCommandWatch::Execute(const TArray<TString>& dArgs) // FUNCTION: SH
 	IStandard->base.pIF->lpConsole->printf(TString("Watch mode changed from %s to %s", pWatchDesc[oldMode], pWatchDesc[newMode]));
 	return true;
 }
-bool TConsoleCommandCutscene::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014ddc0
+bool TConsoleCommandCutscene::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014ddc0 // FUNCTION: SHH360 0x82291348
 {
 
 	int index = -1;
@@ -1298,7 +1298,7 @@ bool TConsoleCommandCutscene::Execute(const TArray<TString>& dArgs) // FUNCTION:
 
 
 
-bool TConsoleCommandGod::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014e010
+bool TConsoleCommandGod::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014e010 // FUNCTION: SHH360 0x8228cc60
 {
 	if (dArgs.Length() > 1)
 		IStandard->base.pIF->pDynamicParams->godMode = dArgs[1].ToInt() != 0;
@@ -1309,7 +1309,7 @@ bool TConsoleCommandGod::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 
 }
 
 
-bool TConsoleCommandWarp::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014e100
+bool TConsoleCommandWarp::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014e100 // FUNCTION: SHH360 0x822915a0
 {
 
 	if (dArgs.Length() == 1)
@@ -1341,7 +1341,7 @@ bool TConsoleCommandWarp::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH
 }
 
 
-bool TConsoleCommandLogInstances::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014e350
+bool TConsoleCommandLogInstances::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014e350 // FUNCTION: SHH360 0x82296360
 {
 	TArray<IObject*>* objects = &gGame->m_pManagerObject->QueryObjects();
 	THashString<unsigned int, 101> dHash;
@@ -1400,7 +1400,7 @@ bool TConsoleCommandLogInstances::Execute(const TArray<TString>& dArgs) // FUNCT
 
 
 
-bool TConsoleCommandLogCharMem::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014e960
+bool TConsoleCommandLogCharMem::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014e960 // FUNCTION: SHH360 0x82294d48
 {
 	TArray<IObject*> dChar;
 	TArray<IObject*> dUnloaded;
@@ -1445,7 +1445,7 @@ bool TConsoleCommandLogCharMem::Execute(const TArray<TString>& dArgs) // FUNCTIO
 }
 
 
-bool TConsoleCommandLogObjectMem::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014f780
+bool TConsoleCommandLogObjectMem::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014f780 // FUNCTION: SHH360 0x82291800
 {
 	if (dArgs.Length() >= 2)
 	{
@@ -1491,7 +1491,7 @@ bool TConsoleCommandLogObjectMem::Execute(const TArray<TString>& dArgs) // FUNCT
 
 
 
-bool TConsoleCommandLogMem::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014fe60
+bool TConsoleCommandLogMem::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014fe60 // FUNCTION: SHH360 0x8228cd20
 {
 	if (dArgs.Length() < 2)
 	{
@@ -1593,7 +1593,7 @@ bool TConsoleCommandLogMem::Execute(const TArray<TString>& dArgs) // FUNCTION: S
 
 
 // TConsoleCommandReportMem::Execute
-bool TConsoleCommandReportMem::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10150680
+bool TConsoleCommandReportMem::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10150680 // FUNCTION: SHH360 0x82288ab0
 {
 	IStandard->base.pIF->pRes->LogMemoryStats();
 	return true;
@@ -1615,7 +1615,7 @@ static void L_FindScriptDefs(TArray<TString>& dString, TScriptDef* pRoot, int in
 		L_FindScriptDefs(dString, pChild, indent + 1);
 
 }
-bool TConsoleCommandLogClass::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x101506a0
+bool TConsoleCommandLogClass::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x101506a0 // FUNCTION: SHH360 0x82296ce0
 {
 	TString name("IObject");
 	if (dArgs.Length() >= 2)
@@ -1638,14 +1638,14 @@ bool TConsoleCommandLogClass::Execute(const TArray<TString>& dArgs) // FUNCTION:
 	return true;
 }
 // TConsoleCommandCrash::Execute
-bool TConsoleCommandCrash::Execute(const TArray<TString>&) // FUNCTION: SHH 0x10150a10
+bool TConsoleCommandCrash::Execute(const TArray<TString>&) // FUNCTION: SHH 0x10150a10 // FUNCTION: SHH360 0x82288ae8
 {
 	*(int*)0 = 0; // the crash command writes through a null pointer on purpose
 
 	return true;
 }
 
-bool TConsoleTrans::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10150a30
+bool TConsoleTrans::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10150a30 // STUB: SHH360 0x8228d260
 {
 	if (dArguments.Length() < 2)
 	{
@@ -1674,7 +1674,7 @@ bool TConsoleTrans::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 
 
 
 
-bool TConsoleCommandExecuteScript::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10150c20
+bool TConsoleCommandExecuteScript::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10150c20 // FUNCTION: SHH360 0x8228d4f8
 {
 	if (dArguments.Length() < 2)
 	{
@@ -1691,7 +1691,7 @@ bool TConsoleCommandExecuteScript::Execute(const TArray<TString>& dArguments) //
 	return true;
 }
 
-bool TConsoleTransTarget::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10150d80
+bool TConsoleTransTarget::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10150d80 // STUB: SHH360 0x8228d6a8
 {
 	if (dArguments.Length() < 2)
 	{
@@ -1723,7 +1723,7 @@ bool TConsoleTransTarget::Execute(const TArray<TString>& dArguments) // FUNCTION
 
 
 
-bool TConsoleCommandExecuteScriptTarget::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10151010
+bool TConsoleCommandExecuteScriptTarget::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10151010 // FUNCTION: SHH360 0x8228d940
 {
 	if (dArguments.Length() < 2)
 	{
@@ -1745,7 +1745,7 @@ bool TConsoleCommandExecuteScriptTarget::Execute(const TArray<TString>& dArgumen
 }
 
 
-bool TConsoleDismember::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x101511a0
+bool TConsoleDismember::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x101511a0 // STUB: SHH360 0x8228daf8
 {
 	ICharacter* pPrimaryChar = gGame->GetPrimaryCharacter();
 	if (!pPrimaryChar)
@@ -1812,14 +1812,14 @@ bool TConsoleDismember::Execute(const TArray<TString>& dArguments) // FUNCTION: 
 
 
 // TConsoleLogStrings::Execute
-bool TConsoleLogStrings::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10151880
+bool TConsoleLogStrings::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10151880 // FUNCTION: SHH360 0x82288af8
 {
 	IStandard->base.LogStrings();
 	return true;
 }
 
 
-bool TConsoleProfile::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x101518a0
+bool TConsoleProfile::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x101518a0 // FUNCTION: SHH360 0x8228e120
 {
 	if (dArguments.Length() < 2)
 	{
@@ -1847,7 +1847,7 @@ bool TConsoleProfile::Execute(const TArray<TString>& dArguments) // FUNCTION: SH
 
 
 
-bool TConsoleMoveto::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10151a80
+bool TConsoleMoveto::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10151a80 // FUNCTION: SHH360 0x8228e2f8
 {
 	if (dArguments.Length() < 4)
 	{
@@ -1869,7 +1869,7 @@ bool TConsoleMoveto::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH
 }
 
 
-bool TConsoleFace::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10151c60
+bool TConsoleFace::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10151c60 // STUB: SHH360 0x8228e5a0
 {
 	if (dArguments.Length() < 4)
 	{
@@ -1907,7 +1907,7 @@ bool TConsoleFace::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0
 }
 
 
-bool TConsoleLockStream::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10151f90
+bool TConsoleLockStream::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10151f90 // STUB: SHH360 0x8228e9b8
 {
 	if (dArguments.Length() < 2)
 	{
@@ -1937,7 +1937,7 @@ bool TConsoleLockStream::Execute(const TArray<TString>& dArguments) // FUNCTION:
 
 
 
-bool SetProperty(TProperty* pProperty, IObject* pObject, const TArray<TString>& dValues) // FUNCTION: SHH 0x101520c0
+bool SetProperty(TProperty* pProperty, IObject* pObject, const TArray<TString>& dValues) // FUNCTION: SHH 0x101520c0 // FUNCTION: SHH360 0x8228eb80
 {
 	if (dValues.Length() == 0)
 		return false;
@@ -1995,7 +1995,7 @@ bool SetProperty(TProperty* pProperty, IObject* pObject, const TArray<TString>& 
 
 
 
-bool TConsoleCommandSetProp::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10152340
+bool TConsoleCommandSetProp::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10152340 // FUNCTION: SHH360 0x82296f78
 {
 	if (dArguments.Length() < 4)
 	{
@@ -2083,7 +2083,7 @@ bool TConsoleCommandSetProp::Execute(const TArray<TString>& dArguments) // FUNCT
 
 
 
-bool TConsoleCommandTrigger::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10152a10
+bool TConsoleCommandTrigger::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10152a10 // FUNCTION: SHH360 0x8228ef00
 {
 	if (dArguments.Length() < 2)
 	{
@@ -2157,7 +2157,7 @@ bool TConsoleCommandTrigger::Execute(const TArray<TString>& dArguments) // FUNCT
 
 
 // TConsoleCommandMessageBox::Execute
-bool TConsoleCommandMessageBox::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10152e70
+bool TConsoleCommandMessageBox::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10152e70 // FUNCTION: SHH360 0x82288b30
 {
 	return true;
 
@@ -2173,7 +2173,7 @@ bool TConsoleCommandMessageBox::Execute(const TArray<TString>& dArguments) // FU
 
 
 
-bool TConsoleCommnadPlaycin::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10152e80
+bool TConsoleCommnadPlaycin::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10152e80 // STUB: SHH360 0x82293c18
 {
 	TArray<IStreamedCinematicManager*> dCinematic;
 	TProximity proximity;
@@ -2240,7 +2240,7 @@ bool TConsoleCommnadPlaycin::Execute(const TArray<TString>& dArguments) // FUNCT
 }
 
 // TConsoleCommandAnimState::Execute
-bool TConsoleCommandAnimState::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10153570
+bool TConsoleCommandAnimState::Execute(const TArray<TString>& dArguments) // FUNCTION: SHH 0x10153570 // FUNCTION: SHH360 0x82288b38
 {
 	return true;
 
@@ -2252,7 +2252,7 @@ bool TConsoleCommandAnimState::Execute(const TArray<TString>& dArguments) // FUN
 
 }
 
-bool TConsoleCommandStartFunctionProfiler::Execute(const TArray<TString>& args) // FUNCTION: SHH 0x10153580
+bool TConsoleCommandStartFunctionProfiler::Execute(const TArray<TString>& args) // FUNCTION: SHH 0x10153580 // FUNCTION: SHH360 0x82288b40
 {
 	// The usage string remains in the PC build with the profiler disabled.
 	const char* pUsage = "funcprofile [num frames]";
@@ -2278,7 +2278,7 @@ bool TConsoleCommandStartFunctionProfiler::Execute(const TArray<TString>& args) 
 
 
 // TConsoleCommandFastCAP::Execute
-bool TConsoleCommandFastCAP::Execute(const TArray<TString>& args) // FUNCTION: SHH 0x101535c0
+bool TConsoleCommandFastCAP::Execute(const TArray<TString>& args) // FUNCTION: SHH 0x101535c0 // FUNCTION: SHH360 0x82288b88
 {
 	return true;
 
@@ -2290,7 +2290,7 @@ bool TConsoleCommandFastCAP::Execute(const TArray<TString>& args) // FUNCTION: S
 }
 
 
-bool TConsoleCommandReloadTable::Execute(const TArray<TString>& args) // FUNCTION: SHH 0x101535d0
+bool TConsoleCommandReloadTable::Execute(const TArray<TString>& args) // FUNCTION: SHH 0x101535d0 // FUNCTION: SHH360 0x8228f3f0
 {
 	if (args.Length() <= 1)
 	{
@@ -2306,7 +2306,7 @@ bool TConsoleCommandReloadTable::Execute(const TArray<TString>& args) // FUNCTIO
 	return bResult;
 }
 
-bool TConsoleCommandReloadWeapon::Execute(const TArray<TString>& args) // FUNCTION: SHH 0x10153670
+bool TConsoleCommandReloadWeapon::Execute(const TArray<TString>& args) // FUNCTION: SHH 0x10153670 // FUNCTION: SHH360 0x8228f4a8
 {
 	if (args.Length() <= 1)
 	{
@@ -2321,19 +2321,19 @@ bool TConsoleCommandReloadWeapon::Execute(const TArray<TString>& args) // FUNCTI
 
 	return bResult;
 }
-bool TConsoleCommandReloadCameras::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10153710
+bool TConsoleCommandReloadCameras::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10153710 // FUNCTION: SHH360 0x82288b90
 {
 	TGO::GetCameraManager()->ReloadDefaultCameras();
 
 	return true;
 }
 // TConsoleCommandReloadAI::Execute
-bool TConsoleCommandReloadAI::Execute(const TArray<TString>&) // FUNCTION: SHH 0x10153740
+bool TConsoleCommandReloadAI::Execute(const TArray<TString>&) // FUNCTION: SHH 0x10153740 // FUNCTION: SHH360 0x82288bc8
 {
 	return TAIDatabaseMgr::GetInstance()->LoadAIData();
 }
 
-bool TConsoleCommandNetSimulator::Execute(const TArray<TString>& args) // FUNCTION: SHH 0x10153760
+bool TConsoleCommandNetSimulator::Execute(const TArray<TString>& args) // FUNCTION: SHH 0x10153760 // FUNCTION: SHH360 0x82288bf0
 {
 	if (TNetwork::IsNetworkSimulatorActive())
 	{
@@ -2354,7 +2354,7 @@ bool TConsoleCommandNetSimulator::Execute(const TArray<TString>& args) // FUNCTI
 
 	return true;
 }
-bool TConsoleCommandNetChat::Execute(const TArray<TString>& args) // FUNCTION: SHH 0x101537f0
+bool TConsoleCommandNetChat::Execute(const TArray<TString>& args) // FUNCTION: SHH 0x101537f0 // FUNCTION: SHH360 0x8228f568
 {
 	if (args.Length() != 2)
 	{
@@ -2364,7 +2364,7 @@ bool TConsoleCommandNetChat::Execute(const TArray<TString>& args) // FUNCTION: S
 	TGO::NetworkManager()->Chat(TString(*args[1]));
 	return true;
 }
-bool TConsoleCommandVariableOutput::Execute(const TArray<TString>& dParams) // FUNCTION: SHH 0x101538c0
+bool TConsoleCommandVariableOutput::Execute(const TArray<TString>& dParams) // FUNCTION: SHH 0x101538c0 // FUNCTION: SHH360 0x8228f650
 {
 	if (dParams.Length() <= 1)
 		TVariableSystem::GetInstance()->SaveVariableDefinitions(0);
@@ -2373,7 +2373,7 @@ bool TConsoleCommandVariableOutput::Execute(const TArray<TString>& dParams) // F
 	return true;
 }
 
-bool TConsoleCommandSetCameraFrame::Execute(const TArray<TString>& dParams) // FUNCTION: SHH 0x10153920
+bool TConsoleCommandSetCameraFrame::Execute(const TArray<TString>& dParams) // FUNCTION: SHH 0x10153920 // FUNCTION: SHH360 0x8228f6b0
 {
 	if (dParams.Length() < 2)
 		TGO::Interface_GameMapManager()->m_performanceTracker.SetCameraFrame(-1);
@@ -2382,7 +2382,7 @@ bool TConsoleCommandSetCameraFrame::Execute(const TArray<TString>& dParams) // F
 	return true;
 }
 
-bool TConsoleCommandWound::Execute(const TArray<TString>& dParams) // FUNCTION: SHH 0x10153980
+bool TConsoleCommandWound::Execute(const TArray<TString>& dParams) // FUNCTION: SHH 0x10153980 // STUB: SHH360 0x82291e08
 {
 	if (dParams.Length() < 2)
 	{
@@ -2505,7 +2505,7 @@ bool TConsoleCommandWound::Execute(const TArray<TString>& dParams) // FUNCTION: 
 
 }
 
-bool TConsoleCommandIMSInterrupt::Execute(const TArray<TString>& dParams) // FUNCTION: SHH 0x10154e50
+bool TConsoleCommandIMSInterrupt::Execute(const TArray<TString>& dParams) // FUNCTION: SHH 0x10154e50 // FUNCTION: SHH360 0x8228f768
 {
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 	if (pPlayer)
@@ -2522,14 +2522,14 @@ bool TConsoleCommandIMSInterrupt::Execute(const TArray<TString>& dParams) // FUN
 }
 
 // TConsoleCommandIMSGenScriptBind::Execute
-bool TConsoleCommandIMSGenScriptBind::Execute(const TArray<TString>& dParams) // FUNCTION: SHH 0x10154f00
+bool TConsoleCommandIMSGenScriptBind::Execute(const TArray<TString>& dParams) // FUNCTION: SHH 0x10154f00 // FUNCTION: SHH360 0x82288c80
 {
 	TInteractiveMeshManager* unk1 = TInteractiveMeshManager::GetSingleton();
 	unk1->GenerateScriptBindInfoFile();
 	return false;
 }
 // TConsoleCommandReloadPackage::Execute
-bool TConsoleCommandReloadPackage::Execute(const TArray<TString>& params) // FUNCTION: SHH 0x10154f30
+bool TConsoleCommandReloadPackage::Execute(const TArray<TString>& params) // FUNCTION: SHH 0x10154f30 // FUNCTION: SHH360 0x82288ca8
 {
 	return false;
 
@@ -2542,7 +2542,7 @@ bool TConsoleCommandReloadPackage::Execute(const TArray<TString>& params) // FUN
 
 }
 
-bool TConsoleCommandReverbPreset::Execute(const TArray<TString>& params) // FUNCTION: SHH 0x10154f40
+bool TConsoleCommandReverbPreset::Execute(const TArray<TString>& params) // FUNCTION: SHH 0x10154f40 // FUNCTION: SHH360 0x8228f828
 {
 	if (params.Length() == 2)
 	{
@@ -2552,7 +2552,7 @@ bool TConsoleCommandReverbPreset::Execute(const TArray<TString>& params) // FUNC
 	return false;
 }
 
-bool TConsoleCommandReloadMap::Execute(const TArray<TString>& params) // FUNCTION: SHH 0x10154fd0
+bool TConsoleCommandReloadMap::Execute(const TArray<TString>& params) // FUNCTION: SHH 0x10154fd0 // FUNCTION: SHH360 0x82288cb0
 {
 
 
@@ -2564,14 +2564,14 @@ bool TConsoleCommandReloadMap::Execute(const TArray<TString>& params) // FUNCTIO
 	gGame->Map_QueueReset();
 	return true;
 }
-bool TConsoleCommandStartSequenceEditor::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10155010
+bool TConsoleCommandStartSequenceEditor::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10155010 // FUNCTION: SHH360 0x82288d38
 {
 
 	TInGameSequenceEditor::Instance()->ExecuteConsoleCommand();
 	return true;
 }
 
-bool TConsoleCommandAddAmmoToWeapon::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10155030
+bool TConsoleCommandAddAmmoToWeapon::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10155030 // STUB: SHH360 0x8228f8a0
 {
 	TString realWeaponName;
 	realWeaponName.Empty();
@@ -2636,40 +2636,40 @@ struct ICutscene;
 struct IStreamedCinematicManager;
 struct TRTTI;
 struct TRefFile;
-// FUNCTION: SHH 0x10158730 ?GetInstance@TVariableSystem@@SAPAU1@XZ
-// FUNCTION: SHH 0x101588b0 ??1?$THashString@I$0GF@@@UAE@XZ
-// FUNCTION: SHH 0x10158970 ?AccumulateNames@?$THashString@I$0GF@@@QBEXAAU?$TArray@PBD@@@Z
-// FUNCTION: SHH 0x10158c60 ??_E?$THashString@I$0GF@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10158ca0 ?HashKey@?$THashString@I$0GF@@@QBEIPBD@Z
-// FUNCTION: SHH 0x10158d70 ?Clear@?$THashString@I$0GF@@@QAEXXZ
-// FUNCTION: SHH 0x10158ec0 ??1?$THashAllocator@I@@QAE@XZ
-// FUNCTION: SHH 0x10158fe0 ?Free@?$THashAllocator@I@@QAEPAU?$THashNode@I@@PAU2@@Z
-// FUNCTION: SHH 0x10159060 ??0?$TArray@PAUICutscene@@@@QAE@XZ
-// FUNCTION: SHH 0x101590e0 ??1?$TArray@PAUICutscene@@@@UAE@XZ
-// FUNCTION: SHH 0x101591d0 ?OnHeapSwitch@?$TArray@PAUICutscene@@@@UAEXXZ
-// FUNCTION: SHH 0x10159210 ?OnHeapReset@?$TArray@PAUICutscene@@@@UAEXXZ
-// FUNCTION: SHH 0x101592d0 ??1?$TArray@PAUIStreamedCinematicManager@@@@UAE@XZ
-// FUNCTION: SHH 0x101593c0 ?OnHeapSwitch@?$TArray@PAUIStreamedCinematicManager@@@@UAEXXZ
-// FUNCTION: SHH 0x10159400 ?OnHeapReset@?$TArray@PAUIStreamedCinematicManager@@@@UAEXXZ
-// FUNCTION: SHH 0x101594c0 ?Remove@?$TArray@PAUIStreamedCinematicManager@@@@QAE_NH@Z
-// FUNCTION: SHH 0x10159530 ??$rtti_cast@UIObject@@@@YAPAUIObject@@PAUTRTTI@@@Z
-// FUNCTION: SHH 0x101595a0 ??$rtti_cast@UIPickup@@@@YAPAUIPickup@@PAUTRTTI@@@Z
-// FUNCTION: SHH 0x10159610 ??$rtti_cast@UIStatic@@@@YAPAUIStatic@@PAUTRTTI@@@Z
-// FUNCTION: SHH 0x101596f0 ??0?$TArray@PAUTRefFile@@@@QAE@XZ
-// FUNCTION: SHH 0x10159770 ??1?$TArray@PAUTRefFile@@@@UAE@XZ
-// FUNCTION: SHH 0x10159860 ?OnHeapSwitch@?$TArray@PAUTRefFile@@@@UAEXXZ
-// FUNCTION: SHH 0x101598a0 ?OnHeapReset@?$TArray@PAUTRefFile@@@@UAEXXZ
-// FUNCTION: SHH 0x10159960 ??$ClearAndDelete@U?$TArray@PAUTRefFile@@@@@@YAXAAU?$TArray@PAUTRefFile@@@@@Z
-// FUNCTION: SHH 0x10159cf0 ??$rtti_cast@UIWeapon@@@@YAPAUIWeapon@@PAUTRTTI@@@Z
-// FUNCTION: SHH 0x10159d60 ??_G?$TArray@PAUICutscene@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10159da0 ??_E?$TArray@PAUIStreamedCinematicManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10159de0 ??_G?$TArray@PAUTRefFile@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10159e60 ?At@?$TArray@U?$IInstancePtr@UIObject@@@@@@QAEAAU?$IInstancePtr@UIObject@@@@H@Z
-// FUNCTION: SHH 0x10159f50 ?At@?$TArray@PAUICutscene@@@@QAEAAPAUICutscene@@H@Z
-// FUNCTION: SHH 0x1015a040 ?At@?$TArray@PAUIStreamedCinematicManager@@@@QAEAAPAUIStreamedCinematicManager@@H@Z
-// FUNCTION: SHH 0x1015a130 ?Erase@?$TArray@PAUIStreamedCinematicManager@@@@QAEXPAPAUIStreamedCinematicManager@@0@Z
-// FUNCTION: SHH 0x1015a300 ?Clear@?$TArray@PAUTRefFile@@@@QAEXXZ
-// FUNCTION: SHH 0x1015a380 ?At@?$TArray@PAUTRefFile@@@@QAEAAPAUTRefFile@@H@Z
+// FUNCTION: SHH 0x10158730 ?GetInstance@TVariableSystem@@SAPAU1@XZ // FUNCTION: SHH360 0x82288778
+// FUNCTION: SHH 0x101588b0 ??1?$THashString@I$0GF@@@UAE@XZ // FUNCTION: SHH360 0x8228fbe8
+// FUNCTION: SHH 0x10158970 ?AccumulateNames@?$THashString@I$0GF@@@QBEXAAU?$TArray@PBD@@@Z // FUNCTION: SHH360 0x82295890
+// FUNCTION: SHH 0x10158c60 ??_E?$THashString@I$0GF@@@UAEPAXI@Z // FUNCTION: SHH360 0x8228fc68
+// FUNCTION: SHH 0x10158ca0 ?HashKey@?$THashString@I$0GF@@@QBEIPBD@Z // FUNCTION: SHH360 0x82288f98
+// FUNCTION: SHH 0x10158d70 ?Clear@?$THashString@I$0GF@@@QAEXXZ // FUNCTION: SHH360 0x82289cd0
+// FUNCTION: SHH 0x10158ec0 ??1?$THashAllocator@I@@QAE@XZ // FUNCTION: SHH360 0x822890b0
+// FUNCTION: SHH 0x10158fe0 ?Free@?$THashAllocator@I@@QAEPAU?$THashNode@I@@PAU2@@Z // FUNCTION: SHH360 0x82289180
+// FUNCTION: SHH 0x10159060 ??0?$TArray@PAUICutscene@@@@QAE@XZ // FUNCTION: SHH360 0x82289240
+// FUNCTION: SHH 0x101590e0 ??1?$TArray@PAUICutscene@@@@UAE@XZ // FUNCTION: SHH360 0x8228fd98
+// FUNCTION: SHH 0x101591d0 ?OnHeapSwitch@?$TArray@PAUICutscene@@@@UAEXXZ // FUNCTION: SHH360 0x82289298
+// FUNCTION: SHH 0x10159210 ?OnHeapReset@?$TArray@PAUICutscene@@@@UAEXXZ // FUNCTION: SHH360 0x8228fe10
+// FUNCTION: SHH 0x101592d0 ??1?$TArray@PAUIStreamedCinematicManager@@@@UAE@XZ // FUNCTION: SHH360 0x8228fe78
+// FUNCTION: SHH 0x101593c0 ?OnHeapSwitch@?$TArray@PAUIStreamedCinematicManager@@@@UAEXXZ // FUNCTION: SHH360 0x82289318
+// FUNCTION: SHH 0x10159400 ?OnHeapReset@?$TArray@PAUIStreamedCinematicManager@@@@UAEXXZ // FUNCTION: SHH360 0x8228fef0
+// FUNCTION: SHH 0x101594c0 ?Remove@?$TArray@PAUIStreamedCinematicManager@@@@QAE_NH@Z // FUNCTION: SHH360 0x82292eb8
+// FUNCTION: SHH 0x10159530 ??$rtti_cast@UIObject@@@@YAPAUIObject@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82289e00
+// FUNCTION: SHH 0x101595a0 ??$rtti_cast@UIPickup@@@@YAPAUIPickup@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82289e70
+// FUNCTION: SHH 0x10159610 ??$rtti_cast@UIStatic@@@@YAPAUIStatic@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82289ee0
+// FUNCTION: SHH 0x101596f0 ??0?$TArray@PAUTRefFile@@@@QAE@XZ // FUNCTION: SHH360 0x82289348
+// FUNCTION: SHH 0x10159770 ??1?$TArray@PAUTRefFile@@@@UAE@XZ // FUNCTION: SHH360 0x8228ff58
+// FUNCTION: SHH 0x10159860 ?OnHeapSwitch@?$TArray@PAUTRefFile@@@@UAEXXZ // FUNCTION: SHH360 0x822893a0
+// FUNCTION: SHH 0x101598a0 ?OnHeapReset@?$TArray@PAUTRefFile@@@@UAEXXZ // FUNCTION: SHH360 0x8228ffd0
+// FUNCTION: SHH 0x10159960 ??$ClearAndDelete@U?$TArray@PAUTRefFile@@@@@@YAXAAU?$TArray@PAUTRefFile@@@@@Z // FUNCTION: SHH360 0x82292f18
+// FUNCTION: SHH 0x10159cf0 ??$rtti_cast@UIWeapon@@@@YAPAUIWeapon@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82289fd8
+// FUNCTION: SHH 0x10159d60 ??_G?$TArray@PAUICutscene@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82290168
+// FUNCTION: SHH 0x10159da0 ??_E?$TArray@PAUIStreamedCinematicManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x822901b8
+// FUNCTION: SHH 0x10159de0 ??_G?$TArray@PAUTRefFile@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82290208
+// FUNCTION: SHH 0x10159e60 ?At@?$TArray@U?$IInstancePtr@UIObject@@@@@@QAEAAU?$IInstancePtr@UIObject@@@@H@Z // FUNCTION: SHH360 0x82289508
+// FUNCTION: SHH 0x10159f50 ?At@?$TArray@PAUICutscene@@@@QAEAAPAUICutscene@@H@Z // FUNCTION: SHH360 0x822895b0
+// FUNCTION: SHH 0x1015a040 ?At@?$TArray@PAUIStreamedCinematicManager@@@@QAEAAPAUIStreamedCinematicManager@@H@Z // FUNCTION: SHH360 0x82289658
+// FUNCTION: SHH 0x1015a130 ?Erase@?$TArray@PAUIStreamedCinematicManager@@@@QAEXPAPAUIStreamedCinematicManager@@0@Z // FUNCTION: SHH360 0x822905a0
+// FUNCTION: SHH 0x1015a300 ?Clear@?$TArray@PAUTRefFile@@@@QAEXXZ // FUNCTION: SHH360 0x82290648
+// FUNCTION: SHH 0x1015a380 ?At@?$TArray@PAUTRefFile@@@@QAEAAPAUTRefFile@@H@Z // FUNCTION: SHH360 0x82289788
 
 template THashString<unsigned int, 101>::~THashString();
 template void THashString<unsigned int, 101>::AccumulateNames(TArray<char const*>&)const ;
@@ -2703,16 +2703,16 @@ template TRefFile*& TArray<TRefFile*>::At(int);
 
 #include "IPoint.h"
 
-// FUNCTION: SHH 0x10159a40 ??0?$TArray@UTWarpData@IPointWarp@@@@QAE@XZ
+// FUNCTION: SHH 0x10159a40 ??0?$TArray@UTWarpData@IPointWarp@@@@QAE@XZ // FUNCTION: SHH360 0x822893c8
 template TArray<IPointWarp::TWarpData>::TArray();
-// FUNCTION: SHH 0x10159ac0 ??1?$TArray@UTWarpData@IPointWarp@@@@UAE@XZ
+// FUNCTION: SHH 0x10159ac0 ??1?$TArray@UTWarpData@IPointWarp@@@@UAE@XZ // FUNCTION: SHH360 0x82290038
 template TArray<IPointWarp::TWarpData>::~TArray();
-// FUNCTION: SHH 0x10159bd0 ?OnHeapSwitch@?$TArray@UTWarpData@IPointWarp@@@@UAEXXZ
+// FUNCTION: SHH 0x10159bd0 ?OnHeapSwitch@?$TArray@UTWarpData@IPointWarp@@@@UAEXXZ // FUNCTION: SHH360 0x82289420
 template void TArray<IPointWarp::TWarpData>::OnHeapSwitch();
-// FUNCTION: SHH 0x10159c10 ?OnHeapReset@?$TArray@UTWarpData@IPointWarp@@@@UAEXXZ
+// FUNCTION: SHH 0x10159c10 ?OnHeapReset@?$TArray@UTWarpData@IPointWarp@@@@UAEXXZ // FUNCTION: SHH360 0x822900b0
 template void TArray<IPointWarp::TWarpData>::OnHeapReset();
-// FUNCTION: SHH 0x10159e20 ??_G?$TArray@UTWarpData@IPointWarp@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1015a470 ?At@?$TArray@UTWarpData@IPointWarp@@@@QAEAAUTWarpData@IPointWarp@@H@Z
+// FUNCTION: SHH 0x10159e20 ??_G?$TArray@UTWarpData@IPointWarp@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82290258
+// FUNCTION: SHH 0x1015a470 ?At@?$TArray@UTWarpData@IPointWarp@@@@QAEAAUTWarpData@IPointWarp@@H@Z // FUNCTION: SHH360 0x82289838
 template IPointWarp::TWarpData& TArray<IPointWarp::TWarpData>::At(int);
 
 #include "IDynamicMesh.h"
@@ -2722,14 +2722,14 @@ template IPointWarp::TWarpData& TArray<IPointWarp::TWarpData>::At(int);
 
 struct TRTTI;
 
-// FUNCTION: SHH 0x10159680 ??$rtti_cast@UIDynamicMesh@@@@YAPAUIDynamicMesh@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10159680 ??$rtti_cast@UIDynamicMesh@@@@YAPAUIDynamicMesh@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82289f50
 template IDynamicMesh* rtti_cast<IDynamicMesh>(TRTTI*);
-// FUNCTION: SHH 0x1015a210 ?At@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@QAEAAPAUHPGroup@TCharScript_LocalHealth@@H@Z
+// FUNCTION: SHH 0x1015a210 ?At@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@QAEAAPAUHPGroup@TCharScript_LocalHealth@@H@Z // FUNCTION: SHH360 0x822896e0
 template TCharScript_LocalHealth::HPGroup*& TArray<TCharScript_LocalHealth::HPGroup*>::At(int);
 
-// FUNCTION: SHH 0x101589e0 ?Find@?$THashString@I$0GF@@@QBE_NAAPAIPBD@Z
+// FUNCTION: SHH 0x101589e0 ?Find@?$THashString@I$0GF@@@QBE_NAAPAIPBD@Z // FUNCTION: SHH360 0x82289ab8
 template bool THashString<unsigned int, 101>::Find(unsigned int*&, char const*) const;
-// FUNCTION: SHH 0x10158aa0 ?Insert@?$THashString@I$0GF@@@QAEXPBDI@Z
+// FUNCTION: SHH 0x10158aa0 ?Insert@?$THashString@I$0GF@@@QAEXPBDI@Z // FUNCTION: SHH360 0x82289b50
 template void THashString<unsigned int, 101>::Insert(char const*, unsigned int);
-// FUNCTION: SHH 0x10158f20 ?Allocate@?$THashAllocator@I@@QAEPAU?$THashNode@I@@XZ
+// FUNCTION: SHH 0x10158f20 ?Allocate@?$THashAllocator@I@@QAEPAU?$THashNode@I@@XZ // STUB: SHH360 0x82289108
 template THashNode<unsigned int>* THashAllocator<unsigned int>::Allocate();

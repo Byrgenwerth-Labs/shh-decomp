@@ -62,12 +62,12 @@
 
 
 
-_UI::TUISilentHillScript::TUISilentHillScript(_UI::TUISilentHillScriptInterface* pScriptInterface) : TUIScript(pScriptInterface) // FUNCTION: SHH 0x10dceb00
+_UI::TUISilentHillScript::TUISilentHillScript(_UI::TUISilentHillScriptInterface* pScriptInterface) : TUIScript(pScriptInterface) // FUNCTION: SHH 0x10dceb00 // FUNCTION: SHH360 0x82ae86d0
 {
 
 }
 
-_UI::TUISilentHillScriptInterface* _UI::TUISilentHillScript::GetSilentHillScriptInterface() const // FUNCTION: SHH 0x10dceb30
+_UI::TUISilentHillScriptInterface* _UI::TUISilentHillScript::GetSilentHillScriptInterface() const // FUNCTION: SHH 0x10dceb30 // FUNCTION: SHH360 0x82ae9818
 {
 	return rtti_cast<_UI::TUISilentHillScriptInterface>(GetScriptInterface());
 }
@@ -76,22 +76,22 @@ _UI::TUISilentHillScriptInterface* _UI::TUISilentHillScript::GetSilentHillScript
 
 
 
-_UI::TUISilentHillScriptInterface::TUISilentHillScriptInterface(_UI::IUIManager* pManager) : TUIScriptInterface(pManager), m_bControllerRemovalFrozeGame(false) // FUNCTION: SHH 0x10dceb60
+_UI::TUISilentHillScriptInterface::TUISilentHillScriptInterface(_UI::IUIManager* pManager) : TUIScriptInterface(pManager), m_bControllerRemovalFrozeGame(false) // FUNCTION: SHH 0x10dceb60 // FUNCTION: SHH360 0x82ae8768
 {
 
 }
 
-_UI::TUISilentHillScriptInterface::~TUISilentHillScriptInterface() // FUNCTION: SHH 0x10dceb90
+_UI::TUISilentHillScriptInterface::~TUISilentHillScriptInterface() // FUNCTION: SHH 0x10dceb90 // FUNCTION: SHH360 0x82ae87c0
 {
 
 }
 
-void _UI::TUISilentHillScriptInterface::ReceiveEvent(int eEventType) // FUNCTION: SHH 0x10dcebb0
+void _UI::TUISilentHillScriptInterface::ReceiveEvent(int eEventType) // FUNCTION: SHH 0x10dcebb0 // FUNCTION: SHH360 0x82ae87d0
 {
 	TUIScriptInterface::ReceiveEvent(eEventType);
 }
 
-bool _UI::TUISilentHillScriptInterface::CallScript(TIDString scriptName, TIDString scriptMessage) // FUNCTION: SHH 0x10dcebd0
+bool _UI::TUISilentHillScriptInterface::CallScript(TIDString scriptName, TIDString scriptMessage) // FUNCTION: SHH 0x10dcebd0 // STUB: SHH360 0x82aed528
 {
 	if (scriptName == TIDStringLiteral("SetDifficultyNormal"))
 	{
@@ -216,22 +216,22 @@ bool _UI::TUISilentHillScriptInterface::CallScript(TIDString scriptName, TIDStri
 
 	return TUIScriptInterface::CallScript(scriptName, scriptMessage);
 }
-bool _UI::TUISilentHillScriptInterface::IsHUDActive() const // FUNCTION: SHH 0x10dcfba0
+bool _UI::TUISilentHillScriptInterface::IsHUDActive() const // FUNCTION: SHH 0x10dcfba0 // FUNCTION: SHH360 0x82ae87d8
 {
 	return IsScreenActive(TIDStringLiteral("HUD"));
 }
 
-_UI::TUISilentHillScript* _UI::TUISilentHillScriptInterface::GetSilentHillScript(TIDString scriptName) const // FUNCTION: SHH 0x10dcfc30
+_UI::TUISilentHillScript* _UI::TUISilentHillScriptInterface::GetSilentHillScript(TIDString scriptName) const // FUNCTION: SHH 0x10dcfc30 // FUNCTION: SHH360 0x82ae9888
 {
 	return rtti_cast<_UI::TUISilentHillScript>(GetScript(scriptName));
 }
 
-void _UI::TUISilentHillScriptInterface::CleanupLevelData() // FUNCTION: SHH 0x10dcfcb0
+void _UI::TUISilentHillScriptInterface::CleanupLevelData() // FUNCTION: SHH 0x10dcfcb0 // FUNCTION: SHH360 0x82ae8838
 {
 	TUIScriptInterface::CleanupLevelData();
 }
 
-void _UI::TUISilentHillScriptInterface::CreateScripts() // FUNCTION: SHH 0x10dcfcd0
+void _UI::TUISilentHillScriptInterface::CreateScripts() // FUNCTION: SHH 0x10dcfcd0 // STUB: SHH360 0x82ae9910
 {
 	if (!IsScriptListEmpty())
 	{
@@ -284,32 +284,32 @@ void _UI::TUISilentHillScriptInterface::CreateScripts() // FUNCTION: SHH 0x10dcf
 		AddScript(new TUIStartScript(this));
 	}
 }
-void _UI::TUISilentHillScriptInterface::PreCacheEvent() // FUNCTION: SHH 0x10dd0e00
+void _UI::TUISilentHillScriptInterface::PreCacheEvent() // FUNCTION: SHH 0x10dd0e00 // FUNCTION: SHH360 0x82ae8840
 {
 	TUIScriptInterface::PreCacheEvent();
 }
 
-void _UI::TUISilentHillScriptInterface::SerializePersistentData(TArchive& archive) // FUNCTION: SHH 0x10dd0e20
+void _UI::TUISilentHillScriptInterface::SerializePersistentData(TArchive& archive) // FUNCTION: SHH 0x10dd0e20 // FUNCTION: SHH360 0x82ae8848
 {
 	TUIScriptInterface::SerializePersistentData(archive);
 }
 
-void _UI::TUISilentHillScriptInterface::InitEvent() // FUNCTION: SHH 0x10dd0e40
+void _UI::TUISilentHillScriptInterface::InitEvent() // FUNCTION: SHH 0x10dd0e40 // FUNCTION: SHH360 0x82ae8850
 {
 	TUIScriptInterface::InitEvent();
 }
 
-void _UI::TUISilentHillScriptInterface::InitInLevelEvent() // FUNCTION: SHH 0x10dd0e60
+void _UI::TUISilentHillScriptInterface::InitInLevelEvent() // FUNCTION: SHH 0x10dd0e60 // FUNCTION: SHH360 0x82ae8858
 {
 	TUIScriptInterface::InitInLevelEvent();
 }
 
-bool _UI::TUISilentHillScriptInterface::IsControllerRemovedPopupActive() // FUNCTION: SHH 0x10dd0e80
+bool _UI::TUISilentHillScriptInterface::IsControllerRemovedPopupActive() // FUNCTION: SHH 0x10dd0e80 // FUNCTION: SHH360 0x82aecf38
 {
 	return PopupMessage_IsCurrent(TIDStringLiteral("IDS_SHELL_CONTROLLER_REMOVED"))
 		|| PopupMessage_IsInQueue(TIDStringLiteral("IDS_SHELL_CONTROLLER_REMOVED"));
 }
-bool _UI::TUISilentHillScriptInterface::IsControllerInserted(int inputStream) // FUNCTION: SHH 0x10dd0fb0
+bool _UI::TUISilentHillScriptInterface::IsControllerInserted(int inputStream) // FUNCTION: SHH 0x10dd0fb0 // STUB: SHH360 0x82aea0e0
 {
 	// The PC release treats the controller as inserted before querying devices.
 	bool bAlwaysInserted = false;
@@ -328,7 +328,7 @@ bool _UI::TUISilentHillScriptInterface::IsControllerInserted(int inputStream) //
 	}
 	return false;
 }
-void _UI::TUISilentHillScriptInterface::PollForController() // FUNCTION: SHH 0x10dd1020
+void _UI::TUISilentHillScriptInterface::PollForController() // FUNCTION: SHH 0x10dd1020 // STUB: SHH360 0x82aed008
 {
 	if (TGO::GetTotalElapsedGameTimeWithPause() < 1.0f)
 		return;
@@ -373,7 +373,7 @@ void _UI::TUISilentHillScriptInterface::PollForController() // FUNCTION: SHH 0x1
 
 
 
-void _UI::TUISilentHillScriptInterface::TickEvent() // FUNCTION: SHH 0x10dd1240
+void _UI::TUISilentHillScriptInterface::TickEvent() // FUNCTION: SHH 0x10dd1240 // FUNCTION: SHH360 0x82aed1a8
 {
 	PollForController();
 
@@ -427,7 +427,7 @@ void _UI::TUISilentHillScriptInterface::TickEvent() // FUNCTION: SHH 0x10dd1240
 
 }
 
-void _UI::TUISilentHillScriptInterface::RenderEvent() // FUNCTION: SHH 0x10dd1270
+void _UI::TUISilentHillScriptInterface::RenderEvent() // FUNCTION: SHH 0x10dd1270 // FUNCTION: SHH360 0x82ae8860
 {
 	TUIScriptInterface::RenderEvent();
 }
@@ -435,7 +435,7 @@ void _UI::TUISilentHillScriptInterface::RenderEvent() // FUNCTION: SHH 0x10dd127
 
 
 
-void _UI::TUISilentHillScriptInterface::Death_TriggerScreen() // FUNCTION: SHH 0x10dd1290
+void _UI::TUISilentHillScriptInterface::Death_TriggerScreen() // FUNCTION: SHH 0x10dd1290 // STUB: SHH360 0x82ae8868
 {
 	if (GetManager()->GetScreenList()->GetCurrentScreen() == GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("DeathScreen")))
 		return;
@@ -449,7 +449,7 @@ void _UI::TUISilentHillScriptInterface::Death_TriggerScreen() // FUNCTION: SHH 0
 
 
 
-void _UI::TUISilentHillScriptInterface::Death_UnTriggerScreen() // FUNCTION: SHH 0x10dd13e0
+void _UI::TUISilentHillScriptInterface::Death_UnTriggerScreen() // FUNCTION: SHH 0x10dd13e0 // STUB: SHH360 0x82ae8930
 {
 	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->ClearLockedInputStream();
 	TGO::Interface_MasterCamera()->SetCameraInputLocked(false);
@@ -463,27 +463,27 @@ void _UI::TUISilentHillScriptInterface::Death_UnTriggerScreen() // FUNCTION: SHH
 
 
 
-void _UI::TUISilentHillScriptInterface::PopupMessage_Queue(const TPopupMessageData& popupData, bool bForceAsCurrent) // FUNCTION: SHH 0x10dd1440
+void _UI::TUISilentHillScriptInterface::PopupMessage_Queue(const TPopupMessageData& popupData, bool bForceAsCurrent) // FUNCTION: SHH 0x10dd1440 // FUNCTION: SHH360 0x82aea158
 {
 	CALL_UI_SCRIPT(_UI::TUIPopupMessageScript, "PopupMessageScript", QueueMessage(popupData, bForceAsCurrent))
 }
 
-void _UI::TUISilentHillScriptInterface::PopupMessage_Remove(TIDString textTag) // FUNCTION: SHH 0x10dd14e0
+void _UI::TUISilentHillScriptInterface::PopupMessage_Remove(TIDString textTag) // FUNCTION: SHH 0x10dd14e0 // FUNCTION: SHH360 0x82aea208
 {
 	CALL_UI_SCRIPT(_UI::TUIPopupMessageScript, "PopupMessageScript", RemoveMessage(textTag))
 }
 
-void _UI::TUISilentHillScriptInterface::PopupMessage_AdjustTime(TIDString textTag, float newTime) // FUNCTION: SHH 0x10dd15a0
+void _UI::TUISilentHillScriptInterface::PopupMessage_AdjustTime(TIDString textTag, float newTime) // FUNCTION: SHH 0x10dd15a0 // FUNCTION: SHH360 0x82aea2d0
 {
 	CALL_UI_SCRIPT(_UI::TUIPopupMessageScript, "PopupMessageScript", AdjustMessageTime(textTag, newTime))
 }
 
-void _UI::TUISilentHillScriptInterface::PopupMessage_ClearAll() // FUNCTION: SHH 0x10dd1670
+void _UI::TUISilentHillScriptInterface::PopupMessage_ClearAll() // FUNCTION: SHH 0x10dd1670 // FUNCTION: SHH360 0x82aea3a8
 {
 	CALL_UI_SCRIPT(_UI::TUIPopupMessageScript, "PopupMessageScript", ClearOutAllPopups())
 }
 
-bool _UI::TUISilentHillScriptInterface::PopupMessage_IsActive() // FUNCTION: SHH 0x10dd1710
+bool _UI::TUISilentHillScriptInterface::PopupMessage_IsActive() // FUNCTION: SHH 0x10dd1710 // FUNCTION: SHH360 0x82aea458
 {
 	_UI::TUIPopupMessageScript* pScript = rtti_cast<_UI::TUIPopupMessageScript>(GetScript(TIDStringLiteral("PopupMessageScript")));
 
@@ -493,7 +493,7 @@ bool _UI::TUISilentHillScriptInterface::PopupMessage_IsActive() // FUNCTION: SHH
 	}
 	return false;
 }
-bool _UI::TUISilentHillScriptInterface::PopupMessage_IsCurrent(TIDString textTag) // FUNCTION: SHH 0x10dd17b0
+bool _UI::TUISilentHillScriptInterface::PopupMessage_IsCurrent(TIDString textTag) // FUNCTION: SHH 0x10dd17b0 // FUNCTION: SHH360 0x82aea520
 {
 	_UI::TUIPopupMessageScript* pScript = rtti_cast<_UI::TUIPopupMessageScript>(GetScript(TIDStringLiteral("PopupMessageScript")));
 
@@ -503,7 +503,7 @@ bool _UI::TUISilentHillScriptInterface::PopupMessage_IsCurrent(TIDString textTag
 	}
 	return false;
 }
-bool _UI::TUISilentHillScriptInterface::PopupMessage_IsInQueue(TIDString textTag) // FUNCTION: SHH 0x10dd1890
+bool _UI::TUISilentHillScriptInterface::PopupMessage_IsInQueue(TIDString textTag) // FUNCTION: SHH 0x10dd1890 // FUNCTION: SHH360 0x82aea610
 {
 	_UI::TUIPopupMessageScript* pScript = rtti_cast<_UI::TUIPopupMessageScript>(GetScript(TIDStringLiteral("PopupMessageScript")));
 
@@ -513,7 +513,7 @@ bool _UI::TUISilentHillScriptInterface::PopupMessage_IsInQueue(TIDString textTag
 	}
 	return false;
 }
-void _UI::TUISilentHillScriptInterface::PopupMessage_ForceRender() // FUNCTION: SHH 0x10dd1970
+void _UI::TUISilentHillScriptInterface::PopupMessage_ForceRender() // FUNCTION: SHH 0x10dd1970 // FUNCTION: SHH360 0x82aea700
 {
 	CALL_UI_SCRIPT(_UI::TUIPopupMessageScript, "PopupMessageScript", ForceRender())
 }
@@ -521,27 +521,27 @@ void _UI::TUISilentHillScriptInterface::PopupMessage_ForceRender() // FUNCTION: 
 
 
 
-void _UI::TUISilentHillScriptInterface::DialogueTree_Activate() // FUNCTION: SHH 0x10dd1a10
+void _UI::TUISilentHillScriptInterface::DialogueTree_Activate() // FUNCTION: SHH 0x10dd1a10 // FUNCTION: SHH360 0x82aea7b0
 {
 	CALL_UI_SCRIPT(_UI::TUIDialogueTreeScript, "DialogueTreeScript", Activate())
 }
 
-void _UI::TUISilentHillScriptInterface::DialogueTree_Deactivate() // FUNCTION: SHH 0x10dd1ab0
+void _UI::TUISilentHillScriptInterface::DialogueTree_Deactivate() // FUNCTION: SHH 0x10dd1ab0 // FUNCTION: SHH360 0x82aea860
 {
 	CALL_UI_SCRIPT(_UI::TUIDialogueTreeScript, "DialogueTreeScript", Deactivate())
 }
 
-void _UI::TUISilentHillScriptInterface::DialogueTree_ActivateResponseList(const TArray<TDialogueTreeUIData>& dResponeList) // FUNCTION: SHH 0x10dd1b50
+void _UI::TUISilentHillScriptInterface::DialogueTree_ActivateResponseList(const TArray<TDialogueTreeUIData>& dResponeList) // FUNCTION: SHH 0x10dd1b50 // FUNCTION: SHH360 0x82aea910
 {
 	CALL_UI_SCRIPT(_UI::TUIDialogueTreeScript, "DialogueTreeScript", ActivateResponseList(dResponeList))
 }
 
-void _UI::TUISilentHillScriptInterface::DialogueTree_DeactivateResponseList() // FUNCTION: SHH 0x10dd1bf0
+void _UI::TUISilentHillScriptInterface::DialogueTree_DeactivateResponseList() // FUNCTION: SHH 0x10dd1bf0 // FUNCTION: SHH360 0x82aea9d0
 {
 	CALL_UI_SCRIPT(_UI::TUIDialogueTreeScript, "DialogueTreeScript", DeactivateResponseList())
 }
 
-void _UI::TUISilentHillScriptInterface::DialogueTree_AnimateResponse(int eCommand) // FUNCTION: SHH 0x10dd1c90
+void _UI::TUISilentHillScriptInterface::DialogueTree_AnimateResponse(int eCommand) // FUNCTION: SHH 0x10dd1c90 // FUNCTION: SHH360 0x82aeaa80
 {
 	CALL_UI_SCRIPT(_UI::TUIDialogueTreeScript, "DialogueTreeScript", AnimateResponse(eCommand))
 }
@@ -549,17 +549,17 @@ void _UI::TUISilentHillScriptInterface::DialogueTree_AnimateResponse(int eComman
 
 
 
-void _UI::TUISilentHillScriptInterface::HealthBar_Activate(float activeTime) // FUNCTION: SHH 0x10dd1d30
+void _UI::TUISilentHillScriptInterface::HealthBar_Activate(float activeTime) // FUNCTION: SHH 0x10dd1d30 // FUNCTION: SHH360 0x82aeab40
 {
 	CALL_UI_SCRIPT(_UI::TUIHealthBarScript, "HealthBarScript", Activate(activeTime))
 }
 
-void _UI::TUISilentHillScriptInterface::HealthBar_Deactivate() // FUNCTION: SHH 0x10dd1dd0
+void _UI::TUISilentHillScriptInterface::HealthBar_Deactivate() // FUNCTION: SHH 0x10dd1dd0 // FUNCTION: SHH360 0x82aeac00
 {
 	CALL_UI_SCRIPT(_UI::TUIHealthBarScript, "HealthBarScript", Deactivate())
 }
 
-void _UI::TUISilentHillScriptInterface::HealthBar_IncreaseMax() // FUNCTION: SHH 0x10dd1e70
+void _UI::TUISilentHillScriptInterface::HealthBar_IncreaseMax() // FUNCTION: SHH 0x10dd1e70 // FUNCTION: SHH360 0x82aeacb0
 {
 	if (IsScreenActive(TIDStringLiteral("HUD")))
 	{
@@ -570,17 +570,17 @@ void _UI::TUISilentHillScriptInterface::HealthBar_IncreaseMax() // FUNCTION: SHH
 
 
 
-void _UI::TUISilentHillScriptInterface::CombatWheel_DisableWheel(bool bDisabled) // FUNCTION: SHH 0x10dd1f70
+void _UI::TUISilentHillScriptInterface::CombatWheel_DisableWheel(bool bDisabled) // FUNCTION: SHH 0x10dd1f70 // FUNCTION: SHH360 0x82aead68
 {
 	CALL_UI_SCRIPT(_UI::TUICombatWheelScript, "CombatWheelScript", DisableWheel(bDisabled))
 }
 
-void _UI::TUISilentHillScriptInterface::CombatWheel_Activate() // FUNCTION: SHH 0x10dd2010
+void _UI::TUISilentHillScriptInterface::CombatWheel_Activate() // FUNCTION: SHH 0x10dd2010 // FUNCTION: SHH360 0x82aeae28
 {
 	CALL_UI_SCRIPT(_UI::TUICombatWheelScript, "CombatWheelScript", Activate())
 }
 
-bool _UI::TUISilentHillScriptInterface::CombatWheel_IsActive() // FUNCTION: SHH 0x10dd20b0
+bool _UI::TUISilentHillScriptInterface::CombatWheel_IsActive() // FUNCTION: SHH 0x10dd20b0 // FUNCTION: SHH360 0x82aeaed8
 {
 	_UI::TUICombatWheelScript* pScript = rtti_cast<_UI::TUICombatWheelScript>(GetScript(TIDStringLiteral("CombatWheelScript")));
 
@@ -590,7 +590,7 @@ bool _UI::TUISilentHillScriptInterface::CombatWheel_IsActive() // FUNCTION: SHH 
 	}
 	return false;
 }
-bool _UI::TUISilentHillScriptInterface::CombatWheel_IsDisabled() // FUNCTION: SHH 0x10dd2160
+bool _UI::TUISilentHillScriptInterface::CombatWheel_IsDisabled() // FUNCTION: SHH 0x10dd2160 // FUNCTION: SHH360 0x82aeaf98
 {
 	_UI::TUICombatWheelScript* pScript = rtti_cast<_UI::TUICombatWheelScript>(GetScript(TIDStringLiteral("CombatWheelScript")));
 
@@ -603,17 +603,17 @@ bool _UI::TUISilentHillScriptInterface::CombatWheel_IsDisabled() // FUNCTION: SH
 
 
 
-void _UI::TUISilentHillScriptInterface::QuickInventory_DisableWheel(bool bDisabled) // FUNCTION: SHH 0x10dd2200
+void _UI::TUISilentHillScriptInterface::QuickInventory_DisableWheel(bool bDisabled) // FUNCTION: SHH 0x10dd2200 // FUNCTION: SHH360 0x82aeb060
 {
 	CALL_UI_SCRIPT(_UI::TUIInventoryWheelScript, "InventoryWheelScript", DisableWheel(bDisabled))
 }
 
-void _UI::TUISilentHillScriptInterface::QuickInventory_Activate() // FUNCTION: SHH 0x10dd22a0
+void _UI::TUISilentHillScriptInterface::QuickInventory_Activate() // FUNCTION: SHH 0x10dd22a0 // FUNCTION: SHH360 0x82aeb120
 {
 	CALL_UI_SCRIPT(_UI::TUIInventoryWheelScript, "InventoryWheelScript", Activate())
 }
 
-bool _UI::TUISilentHillScriptInterface::QuickInventory_IsActive() // FUNCTION: SHH 0x10dd2340
+bool _UI::TUISilentHillScriptInterface::QuickInventory_IsActive() // FUNCTION: SHH 0x10dd2340 // FUNCTION: SHH360 0x82aeb1d0
 {
 	_UI::TUIInventoryWheelScript* pScript = rtti_cast<_UI::TUIInventoryWheelScript>(GetScript(TIDStringLiteral("InventoryWheelScript")));
 
@@ -623,7 +623,7 @@ bool _UI::TUISilentHillScriptInterface::QuickInventory_IsActive() // FUNCTION: S
 	}
 	return false;
 }
-bool _UI::TUISilentHillScriptInterface::QuickInventory_IsDisabled() // FUNCTION: SHH 0x10dd23f0
+bool _UI::TUISilentHillScriptInterface::QuickInventory_IsDisabled() // FUNCTION: SHH 0x10dd23f0 // FUNCTION: SHH360 0x82aeb290
 {
 	_UI::TUIInventoryWheelScript* pScript = rtti_cast<_UI::TUIInventoryWheelScript>(GetScript(TIDStringLiteral("InventoryWheelScript")));
 
@@ -636,22 +636,22 @@ bool _UI::TUISilentHillScriptInterface::QuickInventory_IsDisabled() // FUNCTION:
 
 
 
-void _UI::TUISilentHillScriptInterface::Subtitle_Queue(localization::TText speakerTag, localization::TText dialogueTag, int mSoundHandle, float overrideTime) // FUNCTION: SHH 0x10dd2530
+void _UI::TUISilentHillScriptInterface::Subtitle_Queue(localization::TText speakerTag, localization::TText dialogueTag, int mSoundHandle, float overrideTime) // FUNCTION: SHH 0x10dd2530 // FUNCTION: SHH360 0x82aeb358
 {
 	CALL_UI_SCRIPT(_UI::TUISubtitleScript, "SubtitleScript", QueueSubtitle(speakerTag, dialogueTag, mSoundHandle, overrideTime))
 }
 
-void _UI::TUISilentHillScriptInterface::Subtitle_ForceTick(float elapsed) // FUNCTION: SHH 0x10dd2690
+void _UI::TUISilentHillScriptInterface::Subtitle_ForceTick(float elapsed) // FUNCTION: SHH 0x10dd2690 // FUNCTION: SHH360 0x82aeb478
 {
 	CALL_UI_SCRIPT(_UI::TUISubtitleScript, "SubtitleScript", ForceTick(elapsed))
 }
 
-void _UI::TUISilentHillScriptInterface::Subtitle_ForceRender() // FUNCTION: SHH 0x10dd2730
+void _UI::TUISilentHillScriptInterface::Subtitle_ForceRender() // FUNCTION: SHH 0x10dd2730 // FUNCTION: SHH360 0x82aeb538
 {
 	CALL_UI_SCRIPT(_UI::TUISubtitleScript, "SubtitleScript", ForceRender())
 }
 
-bool _UI::TUISilentHillScriptInterface::Subtitle_IsActive() // FUNCTION: SHH 0x10dd27d0
+bool _UI::TUISilentHillScriptInterface::Subtitle_IsActive() // FUNCTION: SHH 0x10dd27d0 // FUNCTION: SHH360 0x82aeb5e8
 {
 	_UI::TUISubtitleScript* pScript = rtti_cast<_UI::TUISubtitleScript>(GetScript(TIDStringLiteral("SubtitleScript")));
 
@@ -664,17 +664,17 @@ bool _UI::TUISilentHillScriptInterface::Subtitle_IsActive() // FUNCTION: SHH 0x1
 
 
 
-void _UI::TUISilentHillScriptInterface::TextMessage_Queue(TIDString textTag, TIDString colorName, float timeToDisplay, unsigned int location, unsigned int justification, bool bForceToTop) // FUNCTION: SHH 0x10dd2870
+void _UI::TUISilentHillScriptInterface::TextMessage_Queue(TIDString textTag, TIDString colorName, float timeToDisplay, unsigned int location, unsigned int justification, bool bForceToTop) // FUNCTION: SHH 0x10dd2870 // FUNCTION: SHH360 0x82aeb6b0
 {
 	CALL_UI_SCRIPT(_UI::TUITextMessageScript, "TextMessageScript", QueueTextMessage(textTag, colorName, timeToDisplay, static_cast<TextMessageLocation>(location), static_cast<_UI::UIJustification>(justification), bForceToTop))
 }
 
-void _UI::TUISilentHillScriptInterface::TextMessage_Remove(TIDString textTag) // FUNCTION: SHH 0x10dd2970
+void _UI::TUISilentHillScriptInterface::TextMessage_Remove(TIDString textTag) // FUNCTION: SHH 0x10dd2970 // FUNCTION: SHH360 0x82aeb7b0
 {
 	CALL_UI_SCRIPT(_UI::TUITextMessageScript, "TextMessageScript", RemoveTextMessage(textTag))
 }
 
-bool _UI::TUISilentHillScriptInterface::TextMessage_IsActive() // FUNCTION: SHH 0x10dd2a30
+bool _UI::TUISilentHillScriptInterface::TextMessage_IsActive() // FUNCTION: SHH 0x10dd2a30 // FUNCTION: SHH360 0x82aeb878
 {
 	_UI::TUITextMessageScript* pScript = rtti_cast<_UI::TUITextMessageScript>(GetScript(TIDStringLiteral("TextMessageScript")));
 
@@ -684,7 +684,7 @@ bool _UI::TUISilentHillScriptInterface::TextMessage_IsActive() // FUNCTION: SHH 
 	}
 	return false;
 }
-bool _UI::TUISilentHillScriptInterface::TextMessage_IsCurrent(TIDString textTag) // FUNCTION: SHH 0x10dd2ad0
+bool _UI::TUISilentHillScriptInterface::TextMessage_IsCurrent(TIDString textTag) // FUNCTION: SHH 0x10dd2ad0 // FUNCTION: SHH360 0x82aeb940
 {
 	_UI::TUITextMessageScript* pScript = rtti_cast<_UI::TUITextMessageScript>(GetScript(TIDStringLiteral("TextMessageScript")));
 
@@ -694,7 +694,7 @@ bool _UI::TUISilentHillScriptInterface::TextMessage_IsCurrent(TIDString textTag)
 	}
 	return false;
 }
-bool _UI::TUISilentHillScriptInterface::TextMessage_IsInQueue(TIDString textTag) // FUNCTION: SHH 0x10dd2bb0
+bool _UI::TUISilentHillScriptInterface::TextMessage_IsInQueue(TIDString textTag) // FUNCTION: SHH 0x10dd2bb0 // FUNCTION: SHH360 0x82aeba30
 {
 	_UI::TUITextMessageScript* pScript = rtti_cast<_UI::TUITextMessageScript>(GetScript(TIDStringLiteral("TextMessageScript")));
 
@@ -707,17 +707,17 @@ bool _UI::TUISilentHillScriptInterface::TextMessage_IsInQueue(TIDString textTag)
 
 
 
-void _UI::TUISilentHillScriptInterface::StrugglePrompt_Activate(int struggleType) // FUNCTION: SHH 0x10dd2c90
+void _UI::TUISilentHillScriptInterface::StrugglePrompt_Activate(int struggleType) // FUNCTION: SHH 0x10dd2c90 // FUNCTION: SHH360 0x82aebb20
 {
 	CALL_UI_SCRIPT(_UI::TUIStrugglePromptScript, "StrugglePromptScript", ActivateStrugglePrompt(struggleType))
 }
 
-void _UI::TUISilentHillScriptInterface::StrugglePrompt_Deactivate() // FUNCTION: SHH 0x10dd2d30
+void _UI::TUISilentHillScriptInterface::StrugglePrompt_Deactivate() // FUNCTION: SHH 0x10dd2d30 // FUNCTION: SHH360 0x82aebbe0
 {
 	CALL_UI_SCRIPT(_UI::TUIStrugglePromptScript, "StrugglePromptScript", DeactivateStrugglePrompt())
 }
 
-bool _UI::TUISilentHillScriptInterface::StrugglePrompt_IsActive() // FUNCTION: SHH 0x10dd2dd0
+bool _UI::TUISilentHillScriptInterface::StrugglePrompt_IsActive() // FUNCTION: SHH 0x10dd2dd0 // FUNCTION: SHH360 0x82aebc90
 {
 	_UI::TUIStrugglePromptScript* pScript = rtti_cast<_UI::TUIStrugglePromptScript>(GetScript(TIDStringLiteral("StrugglePromptScript")));
 
@@ -730,17 +730,17 @@ bool _UI::TUISilentHillScriptInterface::StrugglePrompt_IsActive() // FUNCTION: S
 
 
 
-void _UI::TUISilentHillScriptInterface::Inspection_Activate(int entityID, bool bPauseGame) // FUNCTION: SHH 0x10dd2e70
+void _UI::TUISilentHillScriptInterface::Inspection_Activate(int entityID, bool bPauseGame) // FUNCTION: SHH 0x10dd2e70 // FUNCTION: SHH360 0x82aebd50
 {
 	CALL_UI_SCRIPT(_UI::TUIInspectionScript, "InspectionScript", Activate(entityID, bPauseGame))
 }
 
-void _UI::TUISilentHillScriptInterface::Inspection_Deactivate() // FUNCTION: SHH 0x10dd2f10
+void _UI::TUISilentHillScriptInterface::Inspection_Deactivate() // FUNCTION: SHH 0x10dd2f10 // FUNCTION: SHH360 0x82aebe00
 {
 	CALL_UI_SCRIPT(_UI::TUIInspectionScript, "InspectionScript", Deactivate())
 }
 
-bool _UI::TUISilentHillScriptInterface::Inspection_IsActive() // FUNCTION: SHH 0x10dd2fb0
+bool _UI::TUISilentHillScriptInterface::Inspection_IsActive() // FUNCTION: SHH 0x10dd2fb0 // FUNCTION: SHH360 0x82aebeb0
 {
 	_UI::TUIInspectionScript* pScript = rtti_cast<_UI::TUIInspectionScript>(GetScript(TIDStringLiteral("InspectionScript")));
 
@@ -753,12 +753,12 @@ bool _UI::TUISilentHillScriptInterface::Inspection_IsActive() // FUNCTION: SHH 0
 
 
 
-void _UI::TUISilentHillScriptInterface::Reticule_SetColor(const TRGBA& color) // FUNCTION: SHH 0x10dd3050
+void _UI::TUISilentHillScriptInterface::Reticule_SetColor(const TRGBA& color) // FUNCTION: SHH 0x10dd3050 // FUNCTION: SHH360 0x82aebf78
 {
 	CALL_UI_SCRIPT(_UI::TUIReticuleScript, "ReticuleScript", SetColor(color))
 }
 
-bool _UI::TUISilentHillScriptInterface::Reticule_IsActive() // FUNCTION: SHH 0x10dd30f0
+bool _UI::TUISilentHillScriptInterface::Reticule_IsActive() // FUNCTION: SHH 0x10dd30f0 // FUNCTION: SHH360 0x82aec038
 {
 	_UI::TUIReticuleScript* pScript = rtti_cast<_UI::TUIReticuleScript>(GetScript(TIDStringLiteral("ReticuleScript")));
 
@@ -768,12 +768,12 @@ bool _UI::TUISilentHillScriptInterface::Reticule_IsActive() // FUNCTION: SHH 0x1
 	}
 	return false;
 }
-void _UI::TUISilentHillScriptInterface::Reticule_Disable() // FUNCTION: SHH 0x10dd31a0
+void _UI::TUISilentHillScriptInterface::Reticule_Disable() // FUNCTION: SHH 0x10dd31a0 // FUNCTION: SHH360 0x82aec0f8
 {
 	CALL_UI_SCRIPT(_UI::TUIReticuleScript, "ReticuleScript", Disable())
 }
 
-void _UI::TUISilentHillScriptInterface::Reticule_Enable() // FUNCTION: SHH 0x10dd3240
+void _UI::TUISilentHillScriptInterface::Reticule_Enable() // FUNCTION: SHH 0x10dd3240 // FUNCTION: SHH360 0x82aec1a8
 {
 	CALL_UI_SCRIPT(_UI::TUIReticuleScript, "ReticuleScript", Enable())
 }
@@ -781,7 +781,7 @@ void _UI::TUISilentHillScriptInterface::Reticule_Enable() // FUNCTION: SHH 0x10d
 
 
 
-void _UI::TUISilentHillScriptInterface::MapScreen_Activate() // FUNCTION: SHH 0x10dd32e0
+void _UI::TUISilentHillScriptInterface::MapScreen_Activate() // FUNCTION: SHH 0x10dd32e0 // FUNCTION: SHH360 0x82aec258
 {
 	CALL_UI_SCRIPT(_UI::TUIMapScript, "MapScript", Activate())
 }
@@ -789,7 +789,7 @@ void _UI::TUISilentHillScriptInterface::MapScreen_Activate() // FUNCTION: SHH 0x
 
 
 
-void _UI::TUISilentHillScriptInterface::JournalIcon_Activate() // FUNCTION: SHH 0x10dd3380
+void _UI::TUISilentHillScriptInterface::JournalIcon_Activate() // FUNCTION: SHH 0x10dd3380 // FUNCTION: SHH360 0x82ae89b0
 {
 	TUIController* pController = GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetController("JournalPromptActivate");
 
@@ -797,7 +797,7 @@ void _UI::TUISilentHillScriptInterface::JournalIcon_Activate() // FUNCTION: SHH 
 		pController->Trigger(0);
 }
 
-void _UI::TUISilentHillScriptInterface::JournalScreen_Activate() // FUNCTION: SHH 0x10dd3430
+void _UI::TUISilentHillScriptInterface::JournalScreen_Activate() // FUNCTION: SHH 0x10dd3430 // FUNCTION: SHH360 0x82ae8a40
 {
 	TUIController* pController = GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetController("SwitchToJournalScreen");
 
@@ -808,7 +808,7 @@ void _UI::TUISilentHillScriptInterface::JournalScreen_Activate() // FUNCTION: SH
 
 
 
-void _UI::TUISilentHillScriptInterface::ObjectiveIcon_Activate() // FUNCTION: SHH 0x10dd34e0
+void _UI::TUISilentHillScriptInterface::ObjectiveIcon_Activate() // FUNCTION: SHH 0x10dd34e0 // FUNCTION: SHH360 0x82ae8ad0
 {
 	TUIController* pController = GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetController("JournalPromptActivate");
 
@@ -816,17 +816,17 @@ void _UI::TUISilentHillScriptInterface::ObjectiveIcon_Activate() // FUNCTION: SH
 		pController->Trigger(0);
 }
 
-void _UI::TUISilentHillScriptInterface::ObjectiveList_Activate() // FUNCTION: SHH 0x10dd3590
+void _UI::TUISilentHillScriptInterface::ObjectiveList_Activate() // FUNCTION: SHH 0x10dd3590 // FUNCTION: SHH360 0x82aec308
 {
 	CALL_UI_SCRIPT(_UI::TUIObjectiveScript, "ObjectiveScript", Activate())
 }
 
-void _UI::TUISilentHillScriptInterface::ObjectiveList_Deactivate() // FUNCTION: SHH 0x10dd3630
+void _UI::TUISilentHillScriptInterface::ObjectiveList_Deactivate() // FUNCTION: SHH 0x10dd3630 // FUNCTION: SHH360 0x82aec3b8
 {
 	CALL_UI_SCRIPT(_UI::TUIObjectiveScript, "ObjectiveScript", Deactivate())
 }
 
-bool _UI::TUISilentHillScriptInterface::ObjectiveList_IsActive() // FUNCTION: SHH 0x10dd36d0
+bool _UI::TUISilentHillScriptInterface::ObjectiveList_IsActive() // FUNCTION: SHH 0x10dd36d0 // FUNCTION: SHH360 0x82aec468
 {
 	_UI::TUIObjectiveScript* pScript = rtti_cast<_UI::TUIObjectiveScript>(GetScript(TIDStringLiteral("ObjectiveScript")));
 
@@ -839,12 +839,12 @@ bool _UI::TUISilentHillScriptInterface::ObjectiveList_IsActive() // FUNCTION: SH
 
 
 
-void _UI::TUISilentHillScriptInterface::HelpButton_Activate(TArray<TUIHelpButtonData>& dButtonList) // FUNCTION: SHH 0x10dd3770
+void _UI::TUISilentHillScriptInterface::HelpButton_Activate(TArray<TUIHelpButtonData>& dButtonList) // FUNCTION: SHH 0x10dd3770 // FUNCTION: SHH360 0x82aec528
 {
 	CALL_UI_SCRIPT(_UI::TUIHelpButtonScript, "HelpButtonScript", Activate(dButtonList))
 }
 
-void _UI::TUISilentHillScriptInterface::HelpButton_Deactivate(int numberOfButtons) // FUNCTION: SHH 0x10dd3810
+void _UI::TUISilentHillScriptInterface::HelpButton_Deactivate(int numberOfButtons) // FUNCTION: SHH 0x10dd3810 // FUNCTION: SHH360 0x82aec5e8
 {
 	CALL_UI_SCRIPT(_UI::TUIHelpButtonScript, "HelpButtonScript", Deactivate(numberOfButtons))
 }
@@ -852,47 +852,47 @@ void _UI::TUISilentHillScriptInterface::HelpButton_Deactivate(int numberOfButton
 
 
 
-void _UI::TUISilentHillScriptInterface::SaveGame_StartLoadGame() // FUNCTION: SHH 0x10dd38b0
+void _UI::TUISilentHillScriptInterface::SaveGame_StartLoadGame() // FUNCTION: SHH 0x10dd38b0 // FUNCTION: SHH360 0x82aec6a8
 {
 	CALL_UI_SCRIPT(_UI::TUISaveGameScript, "SaveGameScript", StartLoadGame())
 }
 
-void _UI::TUISilentHillScriptInterface::SaveGame_OnUserSignedIn() // FUNCTION: SHH 0x10dd3950
+void _UI::TUISilentHillScriptInterface::SaveGame_OnUserSignedIn() // FUNCTION: SHH 0x10dd3950 // FUNCTION: SHH360 0x82aec758
 {
 	CALL_UI_SCRIPT(_UI::TUISaveGameScript, "SaveGameScript", OnUserSignedIn())
 }
 
-void _UI::TUISilentHillScriptInterface::SaveGame_OnDeviceSelected() // FUNCTION: SHH 0x10dd39f0
+void _UI::TUISilentHillScriptInterface::SaveGame_OnDeviceSelected() // FUNCTION: SHH 0x10dd39f0 // FUNCTION: SHH360 0x82aec808
 {
 	CALL_UI_SCRIPT(_UI::TUISaveGameScript, "SaveGameScript", OnDeviceSelected())
 }
 
-void _UI::TUISilentHillScriptInterface::SaveGame_OnDeviceChanged() // FUNCTION: SHH 0x10dd3a90
+void _UI::TUISilentHillScriptInterface::SaveGame_OnDeviceChanged() // FUNCTION: SHH 0x10dd3a90 // FUNCTION: SHH360 0x82aec8b8
 {
 	CALL_UI_SCRIPT(_UI::TUISaveGameScript, "SaveGameScript", OnDeviceChanged())
 }
 
-void _UI::TUISilentHillScriptInterface::SaveGame_OnGuideDeactivated() // FUNCTION: SHH 0x10dd3b30
+void _UI::TUISilentHillScriptInterface::SaveGame_OnGuideDeactivated() // FUNCTION: SHH 0x10dd3b30 // FUNCTION: SHH360 0x82aec968
 {
 	CALL_UI_SCRIPT(_UI::TUISaveGameScript, "SaveGameScript", OnGuideDeactivated())
 }
 
-void _UI::TUISilentHillScriptInterface::SaveGame_LoadGameFailed(int returnCode) // FUNCTION: SHH 0x10dd3bd0
+void _UI::TUISilentHillScriptInterface::SaveGame_LoadGameFailed(int returnCode) // FUNCTION: SHH 0x10dd3bd0 // FUNCTION: SHH360 0x82aeca18
 {
 	CALL_UI_SCRIPT(_UI::TUISaveGameScript, "SaveGameScript", OnLoadGameFailed(returnCode))
 }
 
-void _UI::TUISilentHillScriptInterface::SaveGame_LoadGameSuccess() // FUNCTION: SHH 0x10dd3c70
+void _UI::TUISilentHillScriptInterface::SaveGame_LoadGameSuccess() // FUNCTION: SHH 0x10dd3c70 // FUNCTION: SHH360 0x82aecad8
 {
 	CALL_UI_SCRIPT(_UI::TUISaveGameScript, "SaveGameScript", OnLoadGameSuccess())
 }
 
-void _UI::TUISilentHillScriptInterface::SaveGame_SaveGameFailed(int returnCode) // FUNCTION: SHH 0x10dd3d10
+void _UI::TUISilentHillScriptInterface::SaveGame_SaveGameFailed(int returnCode) // FUNCTION: SHH 0x10dd3d10 // FUNCTION: SHH360 0x82aecb88
 {
 	CALL_UI_SCRIPT(_UI::TUISaveGameScript, "SaveGameScript", OnSaveGameFailed(returnCode))
 }
 
-void _UI::TUISilentHillScriptInterface::SaveGame_SaveGameSuccess() // FUNCTION: SHH 0x10dd3db0
+void _UI::TUISilentHillScriptInterface::SaveGame_SaveGameSuccess() // FUNCTION: SHH 0x10dd3db0 // FUNCTION: SHH360 0x82aecc48
 {
 	CALL_UI_SCRIPT(_UI::TUISaveGameScript, "SaveGameScript", OnSaveGameSuccess())
 }
@@ -900,12 +900,12 @@ void _UI::TUISilentHillScriptInterface::SaveGame_SaveGameSuccess() // FUNCTION: 
 
 
 
-void _UI::TUISilentHillScriptInterface::SelectionAnimation_Disable(bool bDisable) // FUNCTION: SHH 0x10dd3e50
+void _UI::TUISilentHillScriptInterface::SelectionAnimation_Disable(bool bDisable) // FUNCTION: SHH 0x10dd3e50 // FUNCTION: SHH360 0x82aeccf8
 {
 	CALL_UI_SCRIPT(_UI::TUISelectionAnimationScript, "SelectionAnimationScript", Disable(bDisable))
 }
 
-void _UI::TUISilentHillScriptInterface::PauseIndicator_Enable() // FUNCTION: SHH 0x10dd3ef0
+void _UI::TUISilentHillScriptInterface::PauseIndicator_Enable() // FUNCTION: SHH 0x10dd3ef0 // FUNCTION: SHH360 0x82ae8b60
 {
 	TUIScreenItem* pItem = GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ForegroundScreen"))->GetScreenItem("GamePaused_Title");
 
@@ -913,7 +913,7 @@ void _UI::TUISilentHillScriptInterface::PauseIndicator_Enable() // FUNCTION: SHH
 		pItem->SetVisible(true);
 }
 
-void _UI::TUISilentHillScriptInterface::PauseIndicator_Disable() // FUNCTION: SHH 0x10dd3f90
+void _UI::TUISilentHillScriptInterface::PauseIndicator_Disable() // FUNCTION: SHH 0x10dd3f90 // FUNCTION: SHH360 0x82ae8be0
 {
 	TUIScreenItem* pItem = GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("ForegroundScreen"))->GetScreenItem("GamePaused_Title");
 
@@ -924,7 +924,7 @@ void _UI::TUISilentHillScriptInterface::PauseIndicator_Disable() // FUNCTION: SH
 
 
 
-void _UI::TUISilentHillScriptInterface::UpdateFocusAnimationTarget(TIDString newTarget) // FUNCTION: SHH 0x10dd40d0
+void _UI::TUISilentHillScriptInterface::UpdateFocusAnimationTarget(TIDString newTarget) // FUNCTION: SHH 0x10dd40d0 // FUNCTION: SHH360 0x82aed1e8
 {
 	TUIController* pBlurList = GetManager()->GetScreenList()->GetCurrentScreen()->GetController("RandomBlurList");
 	TUIController* pFlickerList = GetManager()->GetScreenList()->GetCurrentScreen()->GetController("RandomFlickerList");
@@ -960,27 +960,27 @@ void _UI::TUISilentHillScriptInterface::UpdateFocusAnimationTarget(TIDString new
 
 
 
-_UI::TUISilentHillLoadingScreenScriptInterface::TUISilentHillLoadingScreenScriptInterface(_UI::IUIManager* pManager) : TUIScriptInterface(pManager) // FUNCTION: SHH 0x10dd4310
+_UI::TUISilentHillLoadingScreenScriptInterface::TUISilentHillLoadingScreenScriptInterface(_UI::IUIManager* pManager) : TUIScriptInterface(pManager) // FUNCTION: SHH 0x10dd4310 // FUNCTION: SHH360 0x82ae8c60
 {
 
 }
 
-_UI::TUISilentHillLoadingScreenScriptInterface::~TUISilentHillLoadingScreenScriptInterface() // FUNCTION: SHH 0x10dd4340
+_UI::TUISilentHillLoadingScreenScriptInterface::~TUISilentHillLoadingScreenScriptInterface() // FUNCTION: SHH 0x10dd4340 // FUNCTION: SHH360 0x82ae8cc0
 {
 
 }
 
-void _UI::TUISilentHillLoadingScreenScriptInterface::ReceiveEvent(int eEventType) // FUNCTION: SHH 0x10dd4360
+void _UI::TUISilentHillLoadingScreenScriptInterface::ReceiveEvent(int eEventType) // FUNCTION: SHH 0x10dd4360 // FUNCTION: SHH360 0x82ae8cd0
 {
 	TUIScriptInterface::ReceiveEvent(eEventType);
 }
 
-bool _UI::TUISilentHillLoadingScreenScriptInterface::CallScript(TIDString scriptName, TIDString scriptMessage) // FUNCTION: SHH 0x10dd4380
+bool _UI::TUISilentHillLoadingScreenScriptInterface::CallScript(TIDString scriptName, TIDString scriptMessage) // FUNCTION: SHH 0x10dd4380 // FUNCTION: SHH360 0x82ae8cd8
 {
 	return TUIScriptInterface::CallScript(scriptName, scriptMessage);
 }
 
-void _UI::TUISilentHillLoadingScreenScriptInterface::CreateScripts() // FUNCTION: SHH 0x10dd4410
+void _UI::TUISilentHillLoadingScreenScriptInterface::CreateScripts() // FUNCTION: SHH 0x10dd4410 // FUNCTION: SHH360 0x82aecdb0
 {
 	if (!IsScriptListEmpty())
 	{
@@ -989,7 +989,7 @@ void _UI::TUISilentHillLoadingScreenScriptInterface::CreateScripts() // FUNCTION
 	AddScript(new TUISelectionAnimationScript(this));
 	AddScript(new TUILoadingScreenScript(this));
 }
-bool _UI::TUISilentHillLoadingScreenScriptInterface::LoadingScreen_IsTitleScreenLoading() // FUNCTION: SHH 0x10dd4510
+bool _UI::TUISilentHillLoadingScreenScriptInterface::LoadingScreen_IsTitleScreenLoading() // FUNCTION: SHH 0x10dd4510 // FUNCTION: SHH360 0x82aece78
 {
 	_UI::TUILoadingScreenScript* pScript = rtti_cast<_UI::TUILoadingScreenScript>(GetScript(TIDStringLiteral("LoadingScreenScript")));
 
@@ -1007,10 +1007,10 @@ bool _UI::TUISilentHillLoadingScreenScriptInterface::LoadingScreen_IsTitleScreen
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10dd5d60 ??_GTUISilentHillScriptInterface@_UI@@UAEPAXI@Z
-// FUNCTION: SHH 0x10dd5ec0 ??_GTUISilentHillLoadingScreenScriptInterface@_UI@@UAEPAXI@Z
+// FUNCTION: SHH 0x10dd5d60 ??_GTUISilentHillScriptInterface@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82ae8fa8
+// FUNCTION: SHH 0x10dd5ec0 ??_GTUISilentHillLoadingScreenScriptInterface@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82ae9008
 
-// FUNCTION: SHH 0x10dd5f00 ??$rtti_cast@UTUISilentHillScript@_UI@@@@YAPAUTUISilentHillScript@_UI@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10dd5f00 ??$rtti_cast@UTUISilentHillScript@_UI@@@@YAPAUTUISilentHillScript@_UI@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82ae9088
 template _UI::TUISilentHillScript* rtti_cast<_UI::TUISilentHillScript>(TRTTI*);
 void _UI::TUISilentHillScriptInterface::Subtitle_ClearAll() // FUNCTION: SHH 0x10dd2490
 {
@@ -1018,37 +1018,37 @@ void _UI::TUISilentHillScriptInterface::Subtitle_ClearAll() // FUNCTION: SHH 0x1
 }
 
 
-// FUNCTION: SHH 0x10dd5f70 ??$rtti_cast@UTUIPopupMessageScript@_UI@@@@YAPAUTUIPopupMessageScript@_UI@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10dd5f70 ??$rtti_cast@UTUIPopupMessageScript@_UI@@@@YAPAUTUIPopupMessageScript@_UI@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82ae90f8
 template _UI::TUIPopupMessageScript* rtti_cast<_UI::TUIPopupMessageScript>(TRTTI*);
-// FUNCTION: SHH 0x10dd5fe0 ??$rtti_cast@UTUIDialogueTreeScript@_UI@@@@YAPAUTUIDialogueTreeScript@_UI@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10dd5fe0 ??$rtti_cast@UTUIDialogueTreeScript@_UI@@@@YAPAUTUIDialogueTreeScript@_UI@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82ae9168
 template _UI::TUIDialogueTreeScript* rtti_cast<_UI::TUIDialogueTreeScript>(TRTTI*);
-// FUNCTION: SHH 0x10dd6050 ??$rtti_cast@UTUIHealthBarScript@_UI@@@@YAPAUTUIHealthBarScript@_UI@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10dd6050 ??$rtti_cast@UTUIHealthBarScript@_UI@@@@YAPAUTUIHealthBarScript@_UI@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82ae91d8
 template _UI::TUIHealthBarScript* rtti_cast<_UI::TUIHealthBarScript>(TRTTI*);
-// FUNCTION: SHH 0x10dd60c0 ??$rtti_cast@UTUICombatWheelScript@_UI@@@@YAPAUTUICombatWheelScript@_UI@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10dd60c0 ??$rtti_cast@UTUICombatWheelScript@_UI@@@@YAPAUTUICombatWheelScript@_UI@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82ae9248
 template _UI::TUICombatWheelScript* rtti_cast<_UI::TUICombatWheelScript>(TRTTI*);
-// FUNCTION: SHH 0x10dd6130 ??$rtti_cast@UTUIInventoryWheelScript@_UI@@@@YAPAUTUIInventoryWheelScript@_UI@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10dd6130 ??$rtti_cast@UTUIInventoryWheelScript@_UI@@@@YAPAUTUIInventoryWheelScript@_UI@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82ae92b8
 template _UI::TUIInventoryWheelScript* rtti_cast<_UI::TUIInventoryWheelScript>(TRTTI*);
-// FUNCTION: SHH 0x10dd61a0 ??$rtti_cast@UTUISubtitleScript@_UI@@@@YAPAUTUISubtitleScript@_UI@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10dd61a0 ??$rtti_cast@UTUISubtitleScript@_UI@@@@YAPAUTUISubtitleScript@_UI@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82ae9328
 template _UI::TUISubtitleScript* rtti_cast<_UI::TUISubtitleScript>(TRTTI*);
-// FUNCTION: SHH 0x10dd6210 ??$rtti_cast@UTUITextMessageScript@_UI@@@@YAPAUTUITextMessageScript@_UI@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10dd6210 ??$rtti_cast@UTUITextMessageScript@_UI@@@@YAPAUTUITextMessageScript@_UI@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82ae9398
 template _UI::TUITextMessageScript* rtti_cast<_UI::TUITextMessageScript>(TRTTI*);
-// FUNCTION: SHH 0x10dd6280 ??$rtti_cast@UTUIStrugglePromptScript@_UI@@@@YAPAUTUIStrugglePromptScript@_UI@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10dd6280 ??$rtti_cast@UTUIStrugglePromptScript@_UI@@@@YAPAUTUIStrugglePromptScript@_UI@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82ae9408
 template _UI::TUIStrugglePromptScript* rtti_cast<_UI::TUIStrugglePromptScript>(TRTTI*);
-// FUNCTION: SHH 0x10dd62f0 ??$rtti_cast@UTUIInspectionScript@_UI@@@@YAPAUTUIInspectionScript@_UI@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10dd62f0 ??$rtti_cast@UTUIInspectionScript@_UI@@@@YAPAUTUIInspectionScript@_UI@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82ae9478
 template _UI::TUIInspectionScript* rtti_cast<_UI::TUIInspectionScript>(TRTTI*);
-// FUNCTION: SHH 0x10dd6360 ??$rtti_cast@UTUIReticuleScript@_UI@@@@YAPAUTUIReticuleScript@_UI@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10dd6360 ??$rtti_cast@UTUIReticuleScript@_UI@@@@YAPAUTUIReticuleScript@_UI@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82ae94e8
 template _UI::TUIReticuleScript* rtti_cast<_UI::TUIReticuleScript>(TRTTI*);
-// FUNCTION: SHH 0x10dd63d0 ??$rtti_cast@UTUIMapScript@_UI@@@@YAPAUTUIMapScript@_UI@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10dd63d0 ??$rtti_cast@UTUIMapScript@_UI@@@@YAPAUTUIMapScript@_UI@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82ae9558
 template _UI::TUIMapScript* rtti_cast<_UI::TUIMapScript>(TRTTI*);
-// FUNCTION: SHH 0x10dd6440 ??$rtti_cast@UTUIObjectiveScript@_UI@@@@YAPAUTUIObjectiveScript@_UI@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10dd6440 ??$rtti_cast@UTUIObjectiveScript@_UI@@@@YAPAUTUIObjectiveScript@_UI@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82ae95c8
 template _UI::TUIObjectiveScript* rtti_cast<_UI::TUIObjectiveScript>(TRTTI*);
-// FUNCTION: SHH 0x10dd64b0 ??$rtti_cast@UTUIHelpButtonScript@_UI@@@@YAPAUTUIHelpButtonScript@_UI@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10dd64b0 ??$rtti_cast@UTUIHelpButtonScript@_UI@@@@YAPAUTUIHelpButtonScript@_UI@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82ae9638
 template _UI::TUIHelpButtonScript* rtti_cast<_UI::TUIHelpButtonScript>(TRTTI*);
-// FUNCTION: SHH 0x10dd6520 ??$rtti_cast@UTUISaveGameScript@_UI@@@@YAPAUTUISaveGameScript@_UI@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10dd6520 ??$rtti_cast@UTUISaveGameScript@_UI@@@@YAPAUTUISaveGameScript@_UI@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82ae96a8
 template _UI::TUISaveGameScript* rtti_cast<_UI::TUISaveGameScript>(TRTTI*);
-// FUNCTION: SHH 0x10dd6590 ??$rtti_cast@UTUISelectionAnimationScript@_UI@@@@YAPAUTUISelectionAnimationScript@_UI@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10dd6590 ??$rtti_cast@UTUISelectionAnimationScript@_UI@@@@YAPAUTUISelectionAnimationScript@_UI@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82ae9718
 template _UI::TUISelectionAnimationScript* rtti_cast<_UI::TUISelectionAnimationScript>(TRTTI*);
-// FUNCTION: SHH 0x10dd6670 ??$rtti_cast@UTUILoadingScreenScript@_UI@@@@YAPAUTUILoadingScreenScript@_UI@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10dd6670 ??$rtti_cast@UTUILoadingScreenScript@_UI@@@@YAPAUTUILoadingScreenScript@_UI@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82ae9788
 template _UI::TUILoadingScreenScript* rtti_cast<_UI::TUILoadingScreenScript>(TRTTI*);
 
 void _UI::TUISilentHillScriptInterface::AmmoCount_TurnOffInstantly() // FUNCTION: SHH 0x10dd4030

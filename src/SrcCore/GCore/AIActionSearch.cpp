@@ -39,12 +39,12 @@ TIDString TAIActionSearch::PASSIVE_ID = TIDStringLiteral("Passive");
 
 
 
-TAIActionSearch::TAIActionSearch() // FUNCTION: SHH 0x1067f100
+TAIActionSearch::TAIActionSearch() // FUNCTION: SHH 0x1067f100 // FUNCTION: SHH360 0x8262dcc8
 {
 
 }
 
-TAIActionSearch::~TAIActionSearch() // FUNCTION: SHH 0x1067f120
+TAIActionSearch::~TAIActionSearch() // FUNCTION: SHH 0x1067f120 // FUNCTION: SHH360 0x8262dd08
 {
 
 }
@@ -58,7 +58,7 @@ TAIActionSearch::~TAIActionSearch() // FUNCTION: SHH 0x1067f120
 
 
 
-void TAIActionSearch::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x1067f140
+void TAIActionSearch::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x1067f140 // FUNCTION: SHH360 0x8262dd18
 {
 	Parent::InitAction(pActionRecord);
 
@@ -80,7 +80,7 @@ void TAIActionSearch::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION:
 
 
 
-void TAIActionSearch::SetDynPlanWSPreconditions(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x1067f170
+void TAIActionSearch::SetDynPlanWSPreconditions(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x1067f170 // FUNCTION: SHH360 0x8262df48
 {
 	Parent::SetDynPlanWSPreconditions(pAI, worldStateGoal);
 
@@ -103,7 +103,7 @@ void TAIActionSearch::SetDynPlanWSPreconditions(TAI* pAI, TAIWorldState& worldSt
 
 
 
-void TAIActionSearch::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067f210
+void TAIActionSearch::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067f210 // STUB: SHH360 0x8262e010
 {
 	Parent::ActivateAction(pAI, worldState);
 
@@ -163,7 +163,7 @@ void TAIActionSearch::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUN
 
 
 
-bool TAIActionSearch::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067f460
+bool TAIActionSearch::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067f460 // STUB: SHH360 0x8262e180
 {
 
 
@@ -233,7 +233,7 @@ bool TAIActionSearch::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worl
 
 
 
-bool TAIActionSearch::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067f7e0
+bool TAIActionSearch::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067f7e0 // FUNCTION: SHH360 0x8262dd60
 {
 	if (!Parent::ValidateAction(pAI))
 	{
@@ -261,7 +261,7 @@ bool TAIActionSearch::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067f7e0
 
 
 
-bool TAIActionSearch::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067f830
+bool TAIActionSearch::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067f830 // FUNCTION: SHH360 0x8262ddd8
 {
 	TAIStateBase* pState = pAI->GetActiveState(STATE_Goto);
 	if (pState && pState->GetStatus() == STATESTATUS_Complete)
@@ -284,7 +284,7 @@ bool TAIActionSearch::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067f830
 
 
 
-void TAIActionSearch::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x1067f870
+void TAIActionSearch::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x1067f870 // FUNCTION: SHH360 0x8262e388
 {
 	Parent::DeactivateAction(pAI);
 
@@ -307,7 +307,7 @@ void TAIActionSearch::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x1067f870
 
 
 
-void TAIActionSearch::ClearSearchTask(TAI* pAI, TAIWMFact* pFact) // FUNCTION: SHH 0x1067f8c0
+void TAIActionSearch::ClearSearchTask(TAI* pAI, TAIWMFact* pFact) // FUNCTION: SHH 0x1067f8c0 // FUNCTION: SHH360 0x8262de20
 {
 	if (pFact)
 	{
@@ -330,7 +330,7 @@ void TAIActionSearch::ClearSearchTask(TAI* pAI, TAIWMFact* pFact) // FUNCTION: S
 
 
 
-void TAIActionSearch::SetSearchTarget(TAI* pAI, unsigned int hTarget) // FUNCTION: SHH 0x1067f980
+void TAIActionSearch::SetSearchTarget(TAI* pAI, unsigned int hTarget) // FUNCTION: SHH 0x1067f980 // FUNCTION: SHH360 0x8262dea8
 {
 
 	TAISensorSeeCharacter* pSensor = static_cast<TAISensorSeeCharacter*>(pAI->GetSensorMgr()->FindSensor(SENSORTYPE_SeeCharacter));
@@ -343,4 +343,4 @@ void TAIActionSearch::SetSearchTarget(TAI* pAI, unsigned int hTarget) // FUNCTIO
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1067fbe0 ??_ETAIActionSearch@@UAEPAXI@Z
+// FUNCTION: SHH 0x1067fbe0 ??_ETAIActionSearch@@UAEPAXI@Z // FUNCTION: SHH360 0x8262dee8

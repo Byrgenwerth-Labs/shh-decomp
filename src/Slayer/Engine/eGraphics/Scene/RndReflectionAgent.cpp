@@ -57,7 +57,7 @@ static const TVector2 s_poissonTaps[8] = { TVector2(0.0f, 0.0f), TVector2(0.5278
 
 
 
-void TRndReflectionAgent::PreAllocateTextures() // FUNCTION: SHH 0x11124c70
+void TRndReflectionAgent::PreAllocateTextures() // FUNCTION: SHH 0x11124c70 // STUB: SHH360 0x82944bc8
 {
 	unsigned int width = TRndDisplayManager::GetBackBufferRenderTarget()->Width();
 	unsigned int height = TRndDisplayManager::GetBackBufferRenderTarget()->Height();
@@ -144,7 +144,7 @@ void TRndReflectionAgent::PreAllocateTextures() // FUNCTION: SHH 0x11124c70
 
 
 
-TRndReflectionAgent::TRndReflectionAgent() // FUNCTION: SHH 0x11125020
+TRndReflectionAgent::TRndReflectionAgent() // FUNCTION: SHH 0x11125020 // STUB: SHH360 0x82944e68
 {
 	InitLists(1, 0, 1);
 	++s_refCounter;
@@ -153,7 +153,7 @@ TRndReflectionAgent::TRndReflectionAgent() // FUNCTION: SHH 0x11125020
 
 
 
-void TRndReflectionAgent::LoadShaders() // FUNCTION: SHH 0x11125090
+void TRndReflectionAgent::LoadShaders() // FUNCTION: SHH 0x11125090 // STUB: SHH360 0x82944ec8
 {
 	gpPShaderBlur = TRndShaderLib::GetPShaderByName("BFX_CinemaFilters", "PS_Blur8Tap");
 	gpPShaderCopy = TRndShaderLib::GetPShaderByName("M_Common", "PS_CopyCol");
@@ -164,7 +164,7 @@ void TRndReflectionAgent::LoadShaders() // FUNCTION: SHH 0x11125090
 
 
 
-void TRndReflectionAgent::UnloadShaders() // FUNCTION: SHH 0x111250d0
+void TRndReflectionAgent::UnloadShaders() // FUNCTION: SHH 0x111250d0 // STUB: SHH360 0x82944f28
 {
 	TRndShaderLib::ReleasePShader(gpPShaderBlur);
 	gpPShaderBlur = 0;
@@ -177,7 +177,7 @@ void TRndReflectionAgent::UnloadShaders() // FUNCTION: SHH 0x111250d0
 
 
 
-TRndReflectionAgent::~TRndReflectionAgent() // FUNCTION: SHH 0x11125110
+TRndReflectionAgent::~TRndReflectionAgent() // FUNCTION: SHH 0x11125110 // STUB: SHH360 0x82944f78
 {
 	if (--s_refCounter == 0)
 	{
@@ -200,11 +200,11 @@ TRndReflectionAgent::~TRndReflectionAgent() // FUNCTION: SHH 0x11125110
 	}
 }
 
-void TRndReflectionAgent::BeginFrame() // FUNCTION: SHH 0x111252c0
+void TRndReflectionAgent::BeginFrame() // FUNCTION: SHH 0x111252c0 // STUB: SHH360 0x829450b8
 {
 }
 
-TRndTexture* GetReflectionTexture(TRndCamera* pCamera) // FUNCTION: SHH 0x111252d0
+TRndTexture* GetReflectionTexture(TRndCamera* pCamera) // FUNCTION: SHH 0x111252d0 // STUB: SHH360 0x829450c0
 {
 	if (gNumUsedReflectionTextures < MAX_REFLECTION_TEXTURES)
 	{
@@ -221,7 +221,7 @@ TRndTexture* GetReflectionTexture(TRndCamera* pCamera) // FUNCTION: SHH 0x111252
 	}
 }
 
-TRndCameraCache* TRndReflectionAgent::InsertReflectionCameras(TRndCameraCache* pCameraCache, TRndReflectionPlaneSectorInfo** ppReflectionPlaneSectorInfo) // FUNCTION: SHH 0x111253a0
+TRndCameraCache* TRndReflectionAgent::InsertReflectionCameras(TRndCameraCache* pCameraCache, TRndReflectionPlaneSectorInfo** ppReflectionPlaneSectorInfo) // FUNCTION: SHH 0x111253a0 // STUB: SHH360 0x829454a8
 {
 	TRndCameraCache* pCameraCacheRunner = pCameraCache;
 	TRndCameraCache* pCameraCacheHead = pCameraCache;
@@ -633,7 +633,7 @@ TRndCameraCache* TRndReflectionAgent::InsertReflectionCameras(TRndCameraCache* p
 
 
 
-void TRndReflectionAgent::CleanupData(TRndCameraCache* pCameraCache, TRndReflectionPlaneSectorInfo** ppReflectionPlaneSectorInfo) // FUNCTION: SHH 0x11126460
+void TRndReflectionAgent::CleanupData(TRndCameraCache* pCameraCache, TRndReflectionPlaneSectorInfo** ppReflectionPlaneSectorInfo) // FUNCTION: SHH 0x11126460 // STUB: SHH360 0x82945330
 {
 	TRndCameraCache* pCameraCacheRunner = pCameraCache;
 	while (pCameraCacheRunner)
@@ -684,7 +684,7 @@ void TRndReflectionAgent::CleanupData(TRndCameraCache* pCameraCache, TRndReflect
 
 
 
-void TRndReflectionAgent::Execute() // FUNCTION: SHH 0x11126520
+void TRndReflectionAgent::Execute() // FUNCTION: SHH 0x11126520 // STUB: SHH360 0x82946070
 {
 	for (unsigned int i = 0; i < MAX_REFLECTION_TEXTURES; ++i)
 	{
@@ -868,7 +868,7 @@ void TRndReflectionAgent::Execute() // FUNCTION: SHH 0x11126520
 
 
 
-void TRndRenderable::PatchReflectionPlanePointer() // FUNCTION: SHH 0x11126a30 // The resource and replacement-name predicates leave a different stack frame.
+void TRndRenderable::PatchReflectionPlanePointer() // FUNCTION: SHH 0x11126a30 // The resource and replacement-name predicates leave a different stack frame. // STUB: SHH360 0x82945400
 {
 	if (!TRndWorld::GetWorld().IsPtrValid())
 		return;
@@ -880,17 +880,17 @@ void TRndRenderable::PatchReflectionPlanePointer() // FUNCTION: SHH 0x11126a30 /
 	}
 }
 
-// FUNCTION: SHH 0x11127270
+// FUNCTION: SHH 0x11127270 // STUB: SHH360 0x829453b0
 
 // FUNCTION: SHH 0x111272b0
 
-// FUNCTION: SHH 0x11127320
+// FUNCTION: SHH 0x11127320 // STUB: SHH360 0x82944a30
 
 
-// FUNCTION: SHH 0x111273f0
+// FUNCTION: SHH 0x111273f0 // STUB: SHH360 0x82945198
 
-// FUNCTION: SHH 0x11127480
+// FUNCTION: SHH 0x11127480 // STUB: SHH360 0x829452b8
 
-// FUNCTION: SHH 0x111274b0
+// FUNCTION: SHH 0x111274b0 // STUB: SHH360 0x82944aa8
 
 // FUNCTION: SHH 0x11127580

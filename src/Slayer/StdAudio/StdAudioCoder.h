@@ -53,7 +53,7 @@ struct StdAudioDecoderWAV : public StdAudioDecoder
 {
 	StdAudioDecoderWAV();
 	virtual ~StdAudioDecoderWAV();
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c36a50
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c36a50 // FUNCTION: SHH360 0x82bbc5e0
 	static const char* XML_GetName() { return "StdAudioDecoderWAV"; }
 	virtual SA_ERROR Attach();
 	virtual SA_ERROR Detach();
@@ -83,7 +83,7 @@ struct StdAudioDecoderOGG : public StdAudioDecoder
 {
 	StdAudioDecoderOGG();
 	virtual ~StdAudioDecoderOGG();
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c34dd0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c34dd0 // FUNCTION: SHH360 0x82bbb5b0
 	static const char* XML_GetName() { return "StdAudioDecoderOGG"; }
 	virtual SA_ERROR Attach();
 	virtual SA_ERROR Detach();

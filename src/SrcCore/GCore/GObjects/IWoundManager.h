@@ -41,7 +41,7 @@ namespace scripting { struct TScriptCharacter; }
 
 struct IWoundManager : public IEntity
 {
-	INSTANCE_DECLARE(IWoundManager, IEntity, false) // FUNCTION: SHH 0x102e2570 // FUNCTION: SHH 0x102e25a0 // FUNCTION: SHH 0x102e2630 // FUNCTION: SHH 0x102e2660 // FUNCTION: SHH 0x102e2680
+	INSTANCE_DECLARE(IWoundManager, IEntity, false) // FUNCTION: SHH 0x102e2570 // FUNCTION: SHH 0x102e25a0 // FUNCTION: SHH 0x102e2630 // FUNCTION: SHH 0x102e2660 // FUNCTION: SHH 0x102e2680 // FUNCTION: SHH360 0x823c2af8 // FUNCTION: SHH360 0x823c2b30 // FUNCTION: SHH360 0x823c2bc0 // FUNCTION: SHH360 0x823c2ae0 // FUNCTION: SHH360 0x823c2af0
 	bool m_bTest;
 	TString m_strTestName;
 	static TRndCamera* s_pTmpCam;
@@ -57,7 +57,7 @@ struct IWoundManager : public IEntity
 
 
 
-			RTTI_DECLARE_NO_ID(TBase, TRTTI) // FUNCTION: SHH 0x102df740 // FUNCTION: SHH 0x102df770 // FUNCTION: SHH 0x102df810 // FUNCTION: SHH 0x102df840
+			RTTI_DECLARE_NO_ID(TBase, TRTTI) // FUNCTION: SHH 0x102df740 // FUNCTION: SHH 0x102df770 // FUNCTION: SHH 0x102df810 // FUNCTION: SHH 0x102df840 // FUNCTION: SHH360 0x8239f658 // FUNCTION: SHH360 0x8239f690 // FUNCTION: SHH360 0x8239f728 // FUNCTION: SHH360 0x8239f610
 			bool m_bInited;
 			TIDString m_idsName;
 			bool m_bDontUpdateRelative;
@@ -82,7 +82,7 @@ struct IWoundManager : public IEntity
 
 
 
-			RTTI_DECLARE(TSeverConstraint, TBase) // FUNCTION: SHH 0x102df930 // FUNCTION: SHH 0x102df960 // FUNCTION: SHH 0x102df9e0 // FUNCTION: SHH 0x102dfa10
+			RTTI_DECLARE(TSeverConstraint, TBase) // FUNCTION: SHH 0x102df930 // FUNCTION: SHH 0x102df960 // FUNCTION: SHH 0x102df9e0 // FUNCTION: SHH 0x102dfa10 // FUNCTION: SHH360 0x8239f8e0 // FUNCTION: SHH360 0x8239f918 // FUNCTION: SHH360 0x8239f9a8 // FUNCTION: SHH360 0x8239f898
 			TString m_strBoneName;
 			TString m_strRigidBodyName;
 			bool m_bOverridePhysics;
@@ -105,7 +105,7 @@ struct IWoundManager : public IEntity
 
 
 
-			RTTI_DECLARE(TChunk, TBase) // FUNCTION: SHH 0x102dfad0 // FUNCTION: SHH 0x102dfb00 // FUNCTION: SHH 0x102dfb80 // FUNCTION: SHH 0x102dfbb0
+			RTTI_DECLARE(TChunk, TBase) // FUNCTION: SHH 0x102dfad0 // FUNCTION: SHH 0x102dfb00 // FUNCTION: SHH 0x102dfb80 // FUNCTION: SHH 0x102dfbb0 // FUNCTION: SHH360 0x823aeab8 // FUNCTION: SHH360 0x823aeaf0 // FUNCTION: SHH360 0x823aeb80 // FUNCTION: SHH360 0x823aea70
 			ChunkSystem::TXMLChunk m_chunkDef;
 			TIDString m_idsChunkType;
 			unsigned int m_subMeshIndex;
@@ -136,7 +136,7 @@ struct IWoundManager : public IEntity
 
 
 
-			RTTI_DECLARE(TWorldDecal, TBase) // FUNCTION: SHH 0x102dfeb0 // FUNCTION: SHH 0x102dfee0 // FUNCTION: SHH 0x102dff60 // FUNCTION: SHH 0x102dff90
+			RTTI_DECLARE(TWorldDecal, TBase) // FUNCTION: SHH 0x102dfeb0 // FUNCTION: SHH 0x102dfee0 // FUNCTION: SHH 0x102dff60 // FUNCTION: SHH 0x102dff90 // FUNCTION: SHH360 0x8239fb58 // FUNCTION: SHH360 0x8239fb90 // FUNCTION: SHH360 0x8239fc20 // FUNCTION: SHH360 0x8239fb10
 			TIDString m_idsDecalTemplateName;
 			unsigned int m_numDecals;
 			float m_spreadAngle;
@@ -152,7 +152,7 @@ struct IWoundManager : public IEntity
 
 
 
-			RTTI_DECLARE(TLimitedLife, TBase) // FUNCTION: SHH 0x102e05c0 // FUNCTION: SHH 0x102e05f0 // FUNCTION: SHH 0x102e0670 // FUNCTION: SHH 0x102e06a0
+			RTTI_DECLARE(TLimitedLife, TBase) // FUNCTION: SHH 0x102e05c0 // FUNCTION: SHH 0x102e05f0 // FUNCTION: SHH 0x102e0670 // FUNCTION: SHH 0x102e06a0 // FUNCTION: SHH360 0x8239fda0 // FUNCTION: SHH360 0x8239fdd8 // FUNCTION: SHH360 0x8239fe68 // FUNCTION: SHH360 0x8239fd58
 			float m_delayTime;
 			float m_delayTimeVariance;
 			float m_fadeInTime;
@@ -174,7 +174,7 @@ struct IWoundManager : public IEntity
 
 
 
-			RTTI_DECLARE(TSound, TBase) // FUNCTION: SHH 0x102e0700 // FUNCTION: SHH 0x102e0730 // FUNCTION: SHH 0x102e07b0 // FUNCTION: SHH 0x102e07e0
+			RTTI_DECLARE(TSound, TBase) // FUNCTION: SHH 0x102e0700 // FUNCTION: SHH 0x102e0730 // FUNCTION: SHH 0x102e07b0 // FUNCTION: SHH 0x102e07e0 // FUNCTION: SHH360 0x8239ffd0 // FUNCTION: SHH360 0x823a0008 // FUNCTION: SHH360 0x823a0098 // FUNCTION: SHH360 0x8239ff88
 			TString m_strSoundCueName;
 			float m_delayTime;
 			float m_delayTimeVariance;
@@ -192,7 +192,7 @@ struct IWoundManager : public IEntity
 
 
 
-			RTTI_DECLARE(TSpawnGroup, TBase) // FUNCTION: SHH 0x102e0030 // FUNCTION: SHH 0x102e0060 // FUNCTION: SHH 0x102e00e0 // FUNCTION: SHH 0x102e0110
+			RTTI_DECLARE(TSpawnGroup, TBase) // FUNCTION: SHH 0x102e0030 // FUNCTION: SHH 0x102e0060 // FUNCTION: SHH 0x102e00e0 // FUNCTION: SHH 0x102e0110 // FUNCTION: SHH360 0x823aceb0 // FUNCTION: SHH360 0x823acee8 // FUNCTION: SHH360 0x823acf78 // FUNCTION: SHH360 0x823ace68
 			int m_numRespawns;
 			float m_respawnTime;
 			float m_respawnTimeVariance;
@@ -228,7 +228,7 @@ struct IWoundManager : public IEntity
 
 
 
-			RTTI_DECLARE(TKillGroup, TBase) // FUNCTION: SHH 0x102e0320 // FUNCTION: SHH 0x102e0350 // FUNCTION: SHH 0x102e03d0 // FUNCTION: SHH 0x102e0400
+			RTTI_DECLARE(TKillGroup, TBase) // FUNCTION: SHH 0x102e0320 // FUNCTION: SHH 0x102e0350 // FUNCTION: SHH 0x102e03d0 // FUNCTION: SHH 0x102e0400 // FUNCTION: SHH360 0x823ad288 // FUNCTION: SHH360 0x823ad2c0 // FUNCTION: SHH360 0x823ad350 // FUNCTION: SHH360 0x823ad240
 			int m_numRekills;
 			float m_rekillTime;
 			float m_rekillTimeVariance;
@@ -259,7 +259,7 @@ struct IWoundManager : public IEntity
 
 
 
-			RTTI_DECLARE(TFX, TLimitedLife) // FUNCTION: SHH 0x102e0880 // FUNCTION: SHH 0x102e08b0 // FUNCTION: SHH 0x102e0930 // FUNCTION: SHH 0x102e0960
+			RTTI_DECLARE(TFX, TLimitedLife) // FUNCTION: SHH 0x102e0880 // FUNCTION: SHH 0x102e08b0 // FUNCTION: SHH 0x102e0930 // FUNCTION: SHH 0x102e0960 // FUNCTION: SHH360 0x823a01f0 // FUNCTION: SHH360 0x823a0228 // FUNCTION: SHH360 0x823a02b8 // FUNCTION: SHH360 0x823a01a8
 			TIDString m_idsParticleFX;
 			unsigned int m_numRespawn;
 			TFX();
@@ -276,7 +276,7 @@ struct IWoundManager : public IEntity
 
 
 
-			RTTI_DECLARE(TBillboard, TBase) // FUNCTION: SHH 0x102e0a20 // FUNCTION: SHH 0x102e0a50 // FUNCTION: SHH 0x102e0ad0 // FUNCTION: SHH 0x102e0b00
+			RTTI_DECLARE(TBillboard, TBase) // FUNCTION: SHH 0x102e0a20 // FUNCTION: SHH 0x102e0a50 // FUNCTION: SHH 0x102e0ad0 // FUNCTION: SHH 0x102e0b00 // FUNCTION: SHH360 0x823ad5c0 // FUNCTION: SHH360 0x823ad5f8 // FUNCTION: SHH360 0x823ad688 // FUNCTION: SHH360 0x823ad578
 			TArray<TString> m_dMaterialNames;
 			TArray<TString> m_dCenterMaterialNames;
 			TArray<TResource<TRndMaterial> > m_dMaterials;
@@ -315,7 +315,7 @@ struct IWoundManager : public IEntity
 
 
 
-			RTTI_DECLARE(TCharacterDecal, TBase) // FUNCTION: SHH 0x102e0c10 // FUNCTION: SHH 0x102e0c40 // FUNCTION: SHH 0x102e0cc0 // FUNCTION: SHH 0x102e0cf0
+			RTTI_DECLARE(TCharacterDecal, TBase) // FUNCTION: SHH 0x102e0c10 // FUNCTION: SHH 0x102e0c40 // FUNCTION: SHH 0x102e0cc0 // FUNCTION: SHH 0x102e0cf0 // FUNCTION: SHH360 0x823ad830 // FUNCTION: SHH360 0x823ad868 // FUNCTION: SHH360 0x823ad8f8 // FUNCTION: SHH360 0x823ad7e8
 			TArray<TIDString> m_dMeshName;
 			TString m_strTextureName;
 			TResource<TRndTexture> m_RndTexture;
@@ -460,7 +460,7 @@ struct IWoundManager : public IEntity
 
 
 
-		RTTI_DECLARE_NO_ID(TInstance, TRTTI) // FUNCTION: SHH 0x102e0e10 // FUNCTION: SHH 0x102e0e40 // FUNCTION: SHH 0x102e0ee0 // FUNCTION: SHH 0x102e0f10
+		RTTI_DECLARE_NO_ID(TInstance, TRTTI) // FUNCTION: SHH 0x102e0e10 // FUNCTION: SHH 0x102e0e40 // FUNCTION: SHH 0x102e0ee0 // FUNCTION: SHH 0x102e0f10 // FUNCTION: SHH360 0x823a05a0 // FUNCTION: SHH360 0x823a05d8 // FUNCTION: SHH360 0x823a0670 // FUNCTION: SHH360 0x823a0558
 		int m_charID;
 		IWoundManager::TWoundXML::TBase* m_pBase;
 		TMatrix4 m_matWorldImpact;
@@ -482,7 +482,7 @@ struct IWoundManager : public IEntity
 
 
 
-		RTTI_DECLARE_NO_ID(TChunkInstance, TInstance) // FUNCTION: SHH 0x102e11e0 // FUNCTION: SHH 0x102e1210 // FUNCTION: SHH 0x102e1290 // FUNCTION: SHH 0x102e12c0
+		RTTI_DECLARE_NO_ID(TChunkInstance, TInstance) // FUNCTION: SHH 0x102e11e0 // FUNCTION: SHH 0x102e1210 // FUNCTION: SHH 0x102e1290 // FUNCTION: SHH 0x102e12c0 // FUNCTION: SHH360 0x823ab220 // FUNCTION: SHH360 0x823ab258 // FUNCTION: SHH360 0x823ab2e8 // FUNCTION: SHH360 0x823ab210
 		bool m_bChunked;
 		IWoundManager::TWoundXML::TChunk* m_pXMLChunk;
 		TMatrix4 m_lastBoneWorldMatrix;
@@ -503,7 +503,7 @@ struct IWoundManager : public IEntity
 
 
 
-		RTTI_DECLARE_NO_ID(TSeverConstraintInstance, TInstance) // FUNCTION: SHH 0x102e1490 // FUNCTION: SHH 0x102e14c0 // FUNCTION: SHH 0x102e1540 // FUNCTION: SHH 0x102e1570
+		RTTI_DECLARE_NO_ID(TSeverConstraintInstance, TInstance) // FUNCTION: SHH 0x102e1490 // FUNCTION: SHH 0x102e14c0 // FUNCTION: SHH 0x102e1540 // FUNCTION: SHH 0x102e1570 // FUNCTION: SHH360 0x823a1b10 // FUNCTION: SHH360 0x823a1b48 // FUNCTION: SHH360 0x823a1bd8 // FUNCTION: SHH360 0x823a1b00
 		IWoundManager::TWoundXML::TSeverConstraint* m_pXMLSeverConstraint;
 		TMatrix4 m_lastBoneWorldMatrix;
 		TVector m_linearVelocity;
@@ -522,7 +522,7 @@ struct IWoundManager : public IEntity
 
 
 
-		RTTI_DECLARE_NO_ID(TLimitedLifeInstance, TInstance) // FUNCTION: SHH 0x102e15e0 // FUNCTION: SHH 0x102e1610 // FUNCTION: SHH 0x102e1690 // FUNCTION: SHH 0x102e16c0
+		RTTI_DECLARE_NO_ID(TLimitedLifeInstance, TInstance) // FUNCTION: SHH 0x102e15e0 // FUNCTION: SHH 0x102e1610 // FUNCTION: SHH 0x102e1690 // FUNCTION: SHH 0x102e16c0 // FUNCTION: SHH360 0x823a1d30 // FUNCTION: SHH360 0x823a1d68 // FUNCTION: SHH360 0x823a1df8 // FUNCTION: SHH360 0x823a1ce8
 		float m_delayTime;
 		float m_fadeInTime;
 		float m_lifeTime;
@@ -537,7 +537,7 @@ struct IWoundManager : public IEntity
 
 
 
-		virtual ~TLimitedLifeInstance() {} // FUNCTION: SHH 0x102e1c60
+		virtual ~TLimitedLifeInstance() {} // FUNCTION: SHH 0x102e1c60 // FUNCTION: SHH360 0x823a4318
 		virtual bool Init(ICharacter* pChar, IWoundManager::TWoundXML::TLimitedLife* pLimitedLife, const TMatrix4& matWorldImpact, short boneIndex);
 		virtual void Tick(float elapsed);
 	};
@@ -547,7 +547,7 @@ struct IWoundManager : public IEntity
 
 
 
-		RTTI_DECLARE_NO_ID(TSpawnGroupInstance, TInstance) // FUNCTION: SHH 0x102e1730 // FUNCTION: SHH 0x102e1760 // FUNCTION: SHH 0x102e17e0 // FUNCTION: SHH 0x102e1810
+		RTTI_DECLARE_NO_ID(TSpawnGroupInstance, TInstance) // FUNCTION: SHH 0x102e1730 // FUNCTION: SHH 0x102e1760 // FUNCTION: SHH 0x102e17e0 // FUNCTION: SHH 0x102e1810 // FUNCTION: SHH360 0x823a20e0 // FUNCTION: SHH360 0x823a2118 // FUNCTION: SHH360 0x823a21a8 // FUNCTION: SHH360 0x823a20d0
 		IWoundManager::TWoundXML::TSpawnGroup* m_pSpawnGroup;
 		unsigned int m_numRespawns;
 		float m_delayTime;
@@ -572,7 +572,7 @@ struct IWoundManager : public IEntity
 
 
 
-		RTTI_DECLARE_NO_ID(TKillGroupInstance, TInstance) // FUNCTION: SHH 0x102e1880 // FUNCTION: SHH 0x102e18b0 // FUNCTION: SHH 0x102e1930 // FUNCTION: SHH 0x102e1960
+		RTTI_DECLARE_NO_ID(TKillGroupInstance, TInstance) // FUNCTION: SHH 0x102e1880 // FUNCTION: SHH 0x102e18b0 // FUNCTION: SHH 0x102e1930 // FUNCTION: SHH 0x102e1960 // FUNCTION: SHH360 0x823a22a8 // FUNCTION: SHH360 0x823a22e0 // FUNCTION: SHH360 0x823a2370 // FUNCTION: SHH360 0x823a2298
 		IWoundManager::TWoundXML::TKillGroup* m_pKillGroup;
 		unsigned int m_numRekills;
 		float m_delayTime;
@@ -595,7 +595,7 @@ struct IWoundManager : public IEntity
 
 
 
-		RTTI_DECLARE(TSoundInstance, TInstance) // FUNCTION: SHH 0x102e19d0 // FUNCTION: SHH 0x102e1a00 // FUNCTION: SHH 0x102e1a80 // FUNCTION: SHH 0x102e1ab0
+		RTTI_DECLARE(TSoundInstance, TInstance) // FUNCTION: SHH 0x102e19d0 // FUNCTION: SHH 0x102e1a00 // FUNCTION: SHH 0x102e1a80 // FUNCTION: SHH 0x102e1ab0 // FUNCTION: SHH360 0x823a2480 // FUNCTION: SHH360 0x823a24b8 // FUNCTION: SHH360 0x823a2548 // FUNCTION: SHH360 0x823a2470
 		IWoundManager::TWoundXML::TSound* m_pSound;
 		unsigned int m_soundHandle;
 		bool m_bPlayed;
@@ -617,7 +617,7 @@ struct IWoundManager : public IEntity
 
 
 
-		RTTI_DECLARE(TFXInstance, TLimitedLifeInstance) // FUNCTION: SHH 0x102e1b20 // FUNCTION: SHH 0x102e1b50 // FUNCTION: SHH 0x102e1bd0 // FUNCTION: SHH 0x102e1c00
+		RTTI_DECLARE(TFXInstance, TLimitedLifeInstance) // FUNCTION: SHH 0x102e1b20 // FUNCTION: SHH 0x102e1b50 // FUNCTION: SHH 0x102e1bd0 // FUNCTION: SHH 0x102e1c00 // FUNCTION: SHH360 0x823a5778 // FUNCTION: SHH360 0x823a57b0 // FUNCTION: SHH360 0x823a5840 // FUNCTION: SHH360 0x823a5768
 		IWoundManager::TWoundXML::TFX* m_pFX;
 		float m_timer;
 		unsigned int m_numTimes;
@@ -637,7 +637,7 @@ struct IWoundManager : public IEntity
 
 
 
-		RTTI_DECLARE(TBillboardInstance, TInstance) // FUNCTION: SHH 0x102e1c90 // FUNCTION: SHH 0x102e1cc0 // FUNCTION: SHH 0x102e1d40 // FUNCTION: SHH 0x102e1d70
+		RTTI_DECLARE(TBillboardInstance, TInstance) // FUNCTION: SHH 0x102e1c90 // FUNCTION: SHH 0x102e1cc0 // FUNCTION: SHH 0x102e1d40 // FUNCTION: SHH 0x102e1d70 // FUNCTION: SHH360 0x823ab510 // FUNCTION: SHH360 0x823ab548 // FUNCTION: SHH360 0x823ab5d8 // FUNCTION: SHH360 0x823ab500
 		IWoundManager::TWoundXML::TBillboard* m_pInitData;
 		TArray<float> m_dWidth;
 		TArray<float> m_dHeight;
@@ -656,7 +656,7 @@ struct IWoundManager : public IEntity
 		TBillboardInstance();
 
 
-		virtual ~TBillboardInstance() {} // FUNCTION: SHH 0x102e1dd0
+		virtual ~TBillboardInstance() {} // FUNCTION: SHH 0x102e1dd0 // FUNCTION: SHH360 0x823ab610
 		virtual bool Init(ICharacter* charHit, TIDString, const TMatrix4&, short);
 		virtual void Tick(float elapsed);
 	};
@@ -668,7 +668,7 @@ struct IWoundManager : public IEntity
 
 
 
-		RTTI_DECLARE(TCharacterDecalInstance, TInstance) // FUNCTION: SHH 0x102e2420 // FUNCTION: SHH 0x102e2450 // FUNCTION: SHH 0x102e24d0 // FUNCTION: SHH 0x102e2500
+		RTTI_DECLARE(TCharacterDecalInstance, TInstance) // FUNCTION: SHH 0x102e2420 // FUNCTION: SHH 0x102e2450 // FUNCTION: SHH 0x102e24d0 // FUNCTION: SHH 0x102e2500 // FUNCTION: SHH360 0x823a2680 // FUNCTION: SHH360 0x823a26b8 // FUNCTION: SHH360 0x823a2748 // FUNCTION: SHH360 0x823a2670
 		IWoundManager::TWoundXML::TCharacterDecal* m_pCharacterDecal;
 		TMatrix4x4 m_matProjection;
 		float m_timer;

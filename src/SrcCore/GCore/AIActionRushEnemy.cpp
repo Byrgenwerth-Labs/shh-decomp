@@ -36,12 +36,12 @@
 
 
 
-TAIActionRushEnemy::TAIActionRushEnemy() : m_eApproachType(APPROACH_Target) // FUNCTION: SHH 0x1067e5d0
+TAIActionRushEnemy::TAIActionRushEnemy() : m_eApproachType(APPROACH_Target) // FUNCTION: SHH 0x1067e5d0 // FUNCTION: SHH360 0x8262d668
 {
 	m_vPositionToUse.Set(0.0f, 0.0f, 0.0f);
 }
 
-TAIActionRushEnemy::~TAIActionRushEnemy() // FUNCTION: SHH 0x1067e640
+TAIActionRushEnemy::~TAIActionRushEnemy() // FUNCTION: SHH 0x1067e640 // FUNCTION: SHH360 0x8262d6c0
 {
 
 }
@@ -55,7 +55,7 @@ TAIActionRushEnemy::~TAIActionRushEnemy() // FUNCTION: SHH 0x1067e640
 
 
 
-void TAIActionRushEnemy::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x1067e660
+void TAIActionRushEnemy::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x1067e660 // FUNCTION: SHH360 0x8262d6d0
 {
 	Parent::InitAction(pActionRecord);
 
@@ -88,7 +88,7 @@ void TAIActionRushEnemy::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTI
 
 
 
-void TAIActionRushEnemy::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067e6a0
+void TAIActionRushEnemy::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067e6a0 // STUB: SHH360 0x8262d730
 {
 	pAI->UpdateStalkTarget(pAI->GetBrain()->Get_TargetObject());
 
@@ -147,7 +147,7 @@ void TAIActionRushEnemy::ActivateAction(TAI* pAI, TAIWorldState& worldState) // 
 
 
 
-bool TAIActionRushEnemy::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067e880
+bool TAIActionRushEnemy::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067e880 // STUB: SHH360 0x8262da20
 {
 
 
@@ -255,7 +255,7 @@ bool TAIActionRushEnemy::ValidateContextPreconditions(TAI* pAI, TAIWorldState& w
 
 
 
-bool TAIActionRushEnemy::TargetInMeleeRange(TAI* pAI) // FUNCTION: SHH 0x1067ecd0
+bool TAIActionRushEnemy::TargetInMeleeRange(TAI* pAI) // FUNCTION: SHH 0x1067ecd0 // FUNCTION: SHH360 0x8262d870
 {
 
 	float fRange = pAI->GetBrain()->Get_CanAttackMelee() ? pAI->GetAttributes()->Get_OuterAttackZoneRadius() : pAI->GetAttributes()->Get_OuterWaitRadius();
@@ -276,7 +276,7 @@ bool TAIActionRushEnemy::TargetInMeleeRange(TAI* pAI) // FUNCTION: SHH 0x1067ecd
 
 
 
-bool TAIActionRushEnemy::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067ed90
+bool TAIActionRushEnemy::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067ed90 // FUNCTION: SHH360 0x8262d8a8
 {
 	if (!Parent::ValidateAction(pAI))
 	{
@@ -309,7 +309,7 @@ bool TAIActionRushEnemy::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067ed90
 
 
 
-bool TAIActionRushEnemy::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067ee00
+bool TAIActionRushEnemy::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067ee00 // FUNCTION: SHH360 0x8262d930
 {
 	TAIStateBase* pState = pAI->GetActiveState(STATE_Goto);
 	if (pState && pState->GetStatus() == STATESTATUS_Complete)
@@ -334,7 +334,7 @@ bool TAIActionRushEnemy::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067ee00
 
 
 
-void TAIActionRushEnemy::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x1067ee40
+void TAIActionRushEnemy::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x1067ee40 // FUNCTION: SHH360 0x8262d978
 {
 	Parent::DeactivateAction(pAI);
 
@@ -347,10 +347,10 @@ void TAIActionRushEnemy::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x1067ee40
 
 }
 
-void TAIActionRushEnemy::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x1067ee70
+void TAIActionRushEnemy::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x1067ee70 // FUNCTION: SHH360 0x8262d9b8
 {
 	Parent::DebugText(debugText, pAI);
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1067f0c0 ??_GTAIActionRushEnemy@@UAEPAXI@Z
+// FUNCTION: SHH 0x1067f0c0 ??_GTAIActionRushEnemy@@UAEPAXI@Z // FUNCTION: SHH360 0x8262d9c0

@@ -43,7 +43,7 @@ const int TRndMaterial_DynamicWater::SimulationVertexTextureSlotIndex = 0; // GL
 
 
 
-TRndMaterial_DynamicWater::TRndMaterial_DynamicWater() : // FUNCTION: SHH 0x11095c50
+TRndMaterial_DynamicWater::TRndMaterial_DynamicWater() : // FUNCTION: SHH 0x11095c50 // STUB: SHH360 0x828b5d08
 	m_diffuseMultiplier(TRndColorConvert(1.0f, 1.0f, 1.0f, 1.0f)),
 	m_specularMultiplier(TRndColorConvert(1.0f, 1.0f, 1.0f, 1.0f)),
 	m_normalMapScale(1.0f),
@@ -108,7 +108,7 @@ TRndMaterial_DynamicWater::TRndMaterial_DynamicWater() : // FUNCTION: SHH 0x1109
 
 
 
-void TRndMaterial_DynamicWater::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x11096ed0
+void TRndMaterial_DynamicWater::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x11096ed0 // STUB: SHH360 0x828b53d8
 {
 
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
@@ -218,14 +218,14 @@ void TRndMaterial_DynamicWater::LoadFromArchive(TArchive& archive, bool ignoreTe
 
 
 
-TRndMaterial_DynamicWater::~TRndMaterial_DynamicWater() // FUNCTION: SHH 0x11096100
+TRndMaterial_DynamicWater::~TRndMaterial_DynamicWater() // FUNCTION: SHH 0x11096100 // STUB: SHH360 0x828b53b8
 {
 }
 
 
 
 
-void TRndMaterial_DynamicWater::LoadShaders() // FUNCTION: SHH 0x11096120
+void TRndMaterial_DynamicWater::LoadShaders() // FUNCTION: SHH 0x11096120 // STUB: SHH360 0x828b5fa0
 {
 	LoadMaterialShaders("M_DYNWATER");
 }
@@ -233,13 +233,13 @@ void TRndMaterial_DynamicWater::LoadShaders() // FUNCTION: SHH 0x11096120
 
 
 
-void TRndMaterial_DynamicWater::UnloadShaders() // FUNCTION: SHH 0x11096cd0
+void TRndMaterial_DynamicWater::UnloadShaders() // FUNCTION: SHH 0x11096cd0 // STUB: SHH360 0x828b53d0
 {
 	UnloadMaterialShaders();
 }
 
 
-void TRndMaterial_DynamicWater::Enable() // FUNCTION: SHH 0x110973a0
+void TRndMaterial_DynamicWater::Enable() // FUNCTION: SHH 0x110973a0 // STUB: SHH360 0x828b5fb0
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 
@@ -390,7 +390,7 @@ void TRndMaterial_DynamicWater::Enable() // FUNCTION: SHH 0x110973a0
 
 
 
-inline void TRndMaterial_DynamicWater::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x11098d40
+inline void TRndMaterial_DynamicWater::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x11098d40 // STUB: SHH360 0x828b7460
 {
 	SetTexture2D(SimulationPixelTextureSlotIndex, m_DefaultSimTexture.GetPtr(), RND_UVADDRESS_CLAMP, RND_UVADDRESS_CLAMP);
 #include "RndVisualHintProcess.hpp"
@@ -420,7 +420,7 @@ inline void TRndMaterial_DynamicWater::ProcessVisualHints(TRndRenderable* pRende
 
 
 
-void TRndMaterial_DynamicWater::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11098050
+void TRndMaterial_DynamicWater::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11098050 // STUB: SHH360 0x828b89f0
 {
 	if (TRndCameraState::GetCurrent()->IsReflection())
 		return;
@@ -506,7 +506,7 @@ void TRndMaterial_DynamicWater::Render(TRndRenderable* pRenderable) // FUNCTION:
 
 
 
-void TRndMaterial_DynamicWater::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11098000
+void TRndMaterial_DynamicWater::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11098000 // STUB: SHH360 0x828b73e0
 {
 	AttachCommonToRenderable(pRenderable);
 	pRenderable->DisableZPrePass();
@@ -516,13 +516,13 @@ void TRndMaterial_DynamicWater::AttachToRenderable(TRndRenderable* pRenderable) 
 
 
 
-void TRndMaterial_DynamicWater::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11098040
+void TRndMaterial_DynamicWater::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11098040 // STUB: SHH360 0x828b5650
 {
 }
 
 
 
-// FUNCTION: SHH 0x11098d00 ??_GTRndMaterial_DynamicWater@@UAEPAXI@Z
+// FUNCTION: SHH 0x11098d00 ??_GTRndMaterial_DynamicWater@@UAEPAXI@Z // STUB: SHH360 0x828b5f40
 
 // FUNCTION: SHH 0x11096140 static LoadMaterialShaders
 // FUNCTION: SHH 0x11096ce0 static UnloadMaterialShaders

@@ -11,7 +11,7 @@
 TMatrix4 m4Identity;
 
 struct TInitializer { TInitializer(); };
-TInitializer::TInitializer() // FUNCTION: SHH 0x1007fca0
+TInitializer::TInitializer() // FUNCTION: SHH 0x1007fca0 // FUNCTION: SHH360 0x827bcea8
 {
 
 	m4Identity.Identity();
@@ -21,7 +21,7 @@ const TMatrix3 TMatrix3::IDENTITY(TVector(1.0f, 0.0f, 0.0f), TVector(0.0f, 1.0f,
 // GLOBAL: SHH 0x118e2050
 const TMatrix4 TMatrix4::IDENTITY(true);
 static TInitializer hack;
-void TMatrix4::WriteToLog(const char* prefix) // FUNCTION: SHH 0x1007fd30
+void TMatrix4::WriteToLog(const char* prefix) // FUNCTION: SHH 0x1007fd30 // FUNCTION: SHH360 0x827bcef8
 {
 
 
@@ -33,7 +33,7 @@ void TMatrix4::WriteToLog(const char* prefix) // FUNCTION: SHH 0x1007fd30
 }
 
 
-void Matrix3TransformList(TVector* pDst, const TMatrix3* pMat, const TVector* pVector, int pCount, int srcPitch) // FUNCTION: SHH 0x100810f0
+void Matrix3TransformList(TVector* pDst, const TMatrix3* pMat, const TVector* pVector, int pCount, int srcPitch) // FUNCTION: SHH 0x100810f0 // STUB: SHH360 0x827bd980
 {
 	if (pDst == pVector)
 	{
@@ -57,7 +57,7 @@ void Matrix3TransformList(TVector* pDst, const TMatrix3* pMat, const TVector* pV
 }
 
 
-void Matrix4TransformList(TVector* pDst, const TMatrix4* pMat, const TVector* pVector, int pCount, int srcPitch) // FUNCTION: SHH 0x100811a0
+void Matrix4TransformList(TVector* pDst, const TMatrix4* pMat, const TVector* pVector, int pCount, int srcPitch) // FUNCTION: SHH 0x100811a0 // FUNCTION: SHH360 0x827bdb40
 {
 	if (pDst == pVector)
 	{
@@ -81,7 +81,7 @@ void Matrix4TransformList(TVector* pDst, const TMatrix4* pMat, const TVector* pV
 }
 
 
-void Matrix3Copy(TMatrix3* pDst, const TMatrix3* pSrc) // FUNCTION: SHH 0x1007fee0
+void Matrix3Copy(TMatrix3* pDst, const TMatrix3* pSrc) // FUNCTION: SHH 0x1007fee0 // FUNCTION: SHH360 0x827bd010
 {
 	pDst->rx = pSrc->rx;
 	pDst->ry = pSrc->ry;
@@ -91,7 +91,7 @@ void Matrix3Copy(TMatrix3* pDst, const TMatrix3* pSrc) // FUNCTION: SHH 0x1007fe
 }
 
 
-void Matrix4Copy(TMatrix4* pDst, const TMatrix4* pSrc) // FUNCTION: SHH 0x1007ff40
+void Matrix4Copy(TMatrix4* pDst, const TMatrix4* pSrc) // FUNCTION: SHH 0x1007ff40 // FUNCTION: SHH360 0x827bd058
 {
 	pDst->rx = pSrc->rx;
 	pDst->ry = pSrc->ry;
@@ -103,19 +103,19 @@ void Matrix4Copy(TMatrix4* pDst, const TMatrix4* pSrc) // FUNCTION: SHH 0x1007ff
 }
 
 
-bool Matrix3Equals(const TMatrix3& mat1, const TMatrix3& mat2) // FUNCTION: SHH 0x1007ffc0
+bool Matrix3Equals(const TMatrix3& mat1, const TMatrix3& mat2) // FUNCTION: SHH 0x1007ffc0 // FUNCTION: SHH360 0x827bd0b8
 {
 	return MemCmp(&mat1, &mat2, sizeof(TMatrix3)) == 0;
 }
 
 
-bool Matrix4Equals(const TMatrix4& mat1, const TMatrix4& mat2) // FUNCTION: SHH 0x1007fff0
+bool Matrix4Equals(const TMatrix4& mat1, const TMatrix4& mat2) // FUNCTION: SHH 0x1007fff0 // FUNCTION: SHH360 0x827bd0e8
 {
 	return MemCmp(&mat1, &mat2, sizeof(TMatrix4)) == 0;
 }
 
 
-bool Matrix4Compare(const TMatrix4& mat1, const TMatrix4& mat2, float fEpsilon) // FUNCTION: SHH 0x10080020
+bool Matrix4Compare(const TMatrix4& mat1, const TMatrix4& mat2, float fEpsilon) // FUNCTION: SHH 0x10080020 // STUB: SHH360 0x827bd118
 {
 	if (!mat1.rx.Compare(mat2.rx, fEpsilon))
 		return false;
@@ -132,7 +132,7 @@ bool Matrix4Compare(const TMatrix4& mat1, const TMatrix4& mat2, float fEpsilon) 
 
 
 
-bool TMatrix3Methods::BuildInverse(const TMatrix3& in, TMatrix3& tmInverse) // FUNCTION: SHH 0x10081250
+bool TMatrix3Methods::BuildInverse(const TMatrix3& in, TMatrix3& tmInverse) // FUNCTION: SHH 0x10081250 // FUNCTION: SHH360 0x827be0b8
 {
 	struct TInline
 	{
@@ -190,7 +190,7 @@ bool TMatrix3Methods::BuildInverse(const TMatrix3& in, TMatrix3& tmInverse) // F
 
 
 
-TVector TMatrix3Methods::SolveLinearEquation(const TVector& v1, const TMatrix3& tm1, const TMatrix3& tm2) // FUNCTION: SHH 0x10081260
+TVector TMatrix3Methods::SolveLinearEquation(const TVector& v1, const TMatrix3& tm1, const TMatrix3& tm2) // FUNCTION: SHH 0x10081260 // STUB: SHH360 0x827be0c0
 {
 	TMatrix3 inverse;
 	BuildInverse(tm1, inverse);
@@ -201,7 +201,7 @@ TVector TMatrix3Methods::SolveLinearEquation(const TVector& v1, const TMatrix3& 
 }
 
 
-void Matrix3InverseAffineScale(TMatrix3* pDst, const TMatrix3* pSrc) // FUNCTION: SHH 0x100812c0
+void Matrix3InverseAffineScale(TMatrix3* pDst, const TMatrix3* pSrc) // FUNCTION: SHH 0x100812c0 // FUNCTION: SHH360 0x827be1c8
 {
 	TVector r1(pSrc->rx.x, pSrc->ry.x, pSrc->rz.x);
 	TVector r2(pSrc->rx.y, pSrc->ry.y, pSrc->rz.y);
@@ -228,7 +228,7 @@ void Matrix3InverseAffineScale(TMatrix3* pDst, const TMatrix3* pSrc) // FUNCTION
 }
 
 
-void Matrix4InverseAffineScale(TMatrix4* pDst, const TMatrix4* pSrc) // FUNCTION: SHH 0x10081600
+void Matrix4InverseAffineScale(TMatrix4* pDst, const TMatrix4* pSrc) // FUNCTION: SHH 0x10081600 // FUNCTION: SHH360 0x827be330
 {
 	TVector r1(pSrc->rx.x, pSrc->ry.x, pSrc->rz.x);
 	TVector r2(pSrc->rx.y, pSrc->ry.y, pSrc->rz.y);
@@ -269,7 +269,7 @@ void Matrix4InverseAffineScale(TMatrix4* pDst, const TMatrix4* pSrc) // FUNCTION
 }
 
 
-bool Matrix4Interpolate(TMatrix4& dst, const TMatrix4& from, const TMatrix4& to, float t) // FUNCTION: SHH 0x10081a90
+bool Matrix4Interpolate(TMatrix4& dst, const TMatrix4& from, const TMatrix4& to, float t) // FUNCTION: SHH 0x10081a90 // FUNCTION: SHH360 0x827be4f8
 {
 	TVector pos = from.rl * (1.0f - t) + to.rl * t;
 
@@ -289,7 +289,7 @@ bool Matrix4Interpolate(TMatrix4& dst, const TMatrix4& from, const TMatrix4& to,
 
 
 
-bool Matrix4InterpolateScaled(TMatrix4& dst, const TMatrix4& _from, const TMatrix4& _to, float t) // FUNCTION: SHH 0x10081e80
+bool Matrix4InterpolateScaled(TMatrix4& dst, const TMatrix4& _from, const TMatrix4& _to, float t) // FUNCTION: SHH 0x10081e80 // FUNCTION: SHH360 0x827be700
 {
 	TMatrix4 to(_to);
 	TMatrix4 from(_from);
@@ -319,7 +319,7 @@ bool Matrix4InterpolateScaled(TMatrix4& dst, const TMatrix4& _from, const TMatri
 
 
 
-void Matrix4LookAt(TMatrix4& mOut, const TVector& vEyeLoc, const TVector& vAtLoc, const TVector& vUp) // FUNCTION: SHH 0x10082b70
+void Matrix4LookAt(TMatrix4& mOut, const TVector& vEyeLoc, const TVector& vAtLoc, const TVector& vUp) // FUNCTION: SHH 0x10082b70 // FUNCTION: SHH360 0x827bea98
 {
 	TVector dir, right, up;
 	dir = vAtLoc - vEyeLoc;
@@ -341,7 +341,7 @@ void Matrix4LookAt(TMatrix4& mOut, const TVector& vEyeLoc, const TVector& vAtLoc
 }
 
 
-void Matrix3Construct(TMatrix3& dst, const float xRot, const float yRot, const float zRot) // FUNCTION: SHH 0x100807b0
+void Matrix3Construct(TMatrix3& dst, const float xRot, const float yRot, const float zRot) // FUNCTION: SHH 0x100807b0 // FUNCTION: SHH360 0x827bd5f8
 {
 	float sx, cx, sy, cy, sz, cz;
 
@@ -367,7 +367,7 @@ void Matrix3Construct(TMatrix3& dst, const float xRot, const float yRot, const f
 
 
 
-void Matrix4Construct(TMatrix4& dst, const float xRot, const float yRot, const float zRot, const TVector& translation) // FUNCTION: SHH 0x100809b0
+void Matrix4Construct(TMatrix4& dst, const float xRot, const float yRot, const float zRot, const TVector& translation) // FUNCTION: SHH 0x100809b0 // FUNCTION: SHH360 0x827bd6f8
 {
 	float sx, cx, sy, cy, sz, cz;
 
@@ -404,7 +404,7 @@ void Matrix4Construct(TMatrix4& dst, const float xRot, const float yRot, const f
 
 
 
-bool TMatrix4::IsEqualTo(const TMatrix4& other, float threshold) // FUNCTION: SHH 0x10080bd0
+bool TMatrix4::IsEqualTo(const TMatrix4& other, float threshold) // FUNCTION: SHH 0x10080bd0 // FUNCTION: SHH360 0x827bd818
 {
 
 	if (MathAbs(rx.x - other.rx.x) > threshold) return false;
@@ -426,51 +426,51 @@ bool TMatrix4::IsEqualTo(const TMatrix4& other, float threshold) // FUNCTION: SH
 	return true;
 }
 
-// FUNCTION: SHH 0x1007ec60 _sinf
+// FUNCTION: SHH 0x1007ec60 _sinf // FUNCTION: SHH360 0x82255228
 
-// FUNCTION: SHH 0x1007ec80 _sqrtf
+// FUNCTION: SHH 0x1007ec80 _sqrtf // FUNCTION: SHH360 0x82255d00
 
-// FUNCTION: SHH 0x1007eca0 ?GetBufPtr@TString@@QBEPBDXZ
+// FUNCTION: SHH 0x1007eca0 ?GetBufPtr@TString@@QBEPBDXZ // FUNCTION: SHH360 0x82220088
 
-// FUNCTION: SHH 0x1007ecb0 ??0TErrorString@@QAE@ABUTString@@@Z
+// FUNCTION: SHH 0x1007ecb0 ??0TErrorString@@QAE@ABUTString@@@Z // FUNCTION: SHH360 0x822200d8
 
-// FUNCTION: SHH 0x1007ecf0 ?GetBuffer@TErrorString@@QBEPBDXZ
+// FUNCTION: SHH 0x1007ecf0 ?GetBuffer@TErrorString@@QBEPBDXZ // FUNCTION: SHH360 0x82220130
 
-// FUNCTION: SHH 0x1007ed00 ??0TCriticalSectionLocker@@QAE@AAVTCriticalSection@@@Z
+// FUNCTION: SHH 0x1007ed00 ??0TCriticalSectionLocker@@QAE@AAVTCriticalSection@@@Z // FUNCTION: SHH360 0x8223b058
 
-// FUNCTION: SHH 0x1007ed20 ??1TCriticalSectionLocker@@QAE@XZ
+// FUNCTION: SHH 0x1007ed20 ??1TCriticalSectionLocker@@QAE@XZ // FUNCTION: SHH360 0x8223b090
 
-// FUNCTION: SHH 0x1007ed30 ?Log@@YAXABVTErrorString@@@Z
+// FUNCTION: SHH 0x1007ed30 ?Log@@YAXABVTErrorString@@@Z // FUNCTION: SHH360 0x8223b0b0
 
-// FUNCTION: SHH 0x1007edc0 ?MAbs@@YAMM@Z
+// FUNCTION: SHH 0x1007edc0 ?MAbs@@YAMM@Z // FUNCTION: SHH360 0x82255d08
 
-// FUNCTION: SHH 0x1007ee40 ?MSqrt@@YAMM@Z
+// FUNCTION: SHH 0x1007ee40 ?MSqrt@@YAMM@Z // FUNCTION: SHH360 0x82255d50
 
-// FUNCTION: SHH 0x10081080 ??0TMatrix4@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x1007ec40 _cosf
-// FUNCTION: SHH 0x1007ee00 ?MAbs@@YANN@Z
-// FUNCTION: SHH 0x1007ee60 ?MathIsEqual@@YA_NMMM@Z
-// FUNCTION: SHH 0x1007eed0 ?MSin@@YAMM@Z
-// FUNCTION: SHH 0x1007eef0 ?MCos@@YAMM@Z
-// FUNCTION: SHH 0x1007ef10 ?MSinCos@@YAXMPAM0@Z
-// FUNCTION: SHH 0x1007ef50 ?Compare@TVector@@QBE_NABU1@M@Z
-// FUNCTION: SHH 0x1007f040 ??XTVector@@QAEAAU0@M@Z
-// FUNCTION: SHH 0x1007f0b0 ?Length@TVector@@QBEMXZ
-// FUNCTION: SHH 0x1007f0f0 ??0TMatrix3@@QAE@XZ
-// FUNCTION: SHH 0x1007f100 ??0TMatrix3@@QAE@ABUTVector@@00@Z
-// FUNCTION: SHH 0x1007f160 ??0TMatrix3@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x1007f1c0 ?Multiply@TMatrix3@@QAEXABU1@0@Z
-// FUNCTION: SHH 0x1007f1e0 ?Set@TMatrix4@@QAEXABUTVector@@000@Z
-// FUNCTION: SHH 0x1007f260 ??XTMatrix3@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x1007f2f0 ?ExtractScale@TMatrix3@@QAEXPAUTVector@@@Z
-// FUNCTION: SHH 0x1007f7a0 ?ExtractScale@TMatrix4@@QAEXPAUTVector@@@Z
-// FUNCTION: SHH 0x1007fc60 ??$MathAbs@M@@YAMM@Z
-// FUNCTION: SHH 0x100802d0 ?Determinant22@TInline@?1??BuildInverse@TMatrix3Methods@@SA_NABUTMatrix3@@AAU4@@Z@SANNNNN@Z
-// FUNCTION: SHH 0x100802f0 ?Determinant33@TInline@?1??BuildInverse@TMatrix3Methods@@SA_NABUTMatrix3@@AAU4@@Z@SANNNNNNNNNN@Z
-// FUNCTION: SHH 0x100803d0 ?BuildInverse@TInline@?1??0TMatrix3Methods@@SA_NABUTMatrix3@@AAU3@@Z@SA_N01@Z
-// FUNCTION: SHH 0x10080f30 ??LTVector@@QBE?AU0@ABU0@@Z
-// FUNCTION: SHH 0x10080fe0 ??DTMatrix3@@QBE?AUTVector@@ABU1@@Z
-// FUNCTION: SHH 0x10081010 ??0TMatrix4@@QAE@_N@Z
+// FUNCTION: SHH 0x10081080 ??0TMatrix4@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8223b270
+// FUNCTION: SHH 0x1007ec40 _cosf // FUNCTION: SHH360 0x822974e8
+// FUNCTION: SHH 0x1007ee00 ?MAbs@@YANN@Z // FUNCTION: SHH360 0x827bcdd0
+// FUNCTION: SHH 0x1007ee60 ?MathIsEqual@@YA_NMMM@Z // FUNCTION: SHH360 0x824881f0
+// FUNCTION: SHH 0x1007eed0 ?MSin@@YAMM@Z // FUNCTION: SHH360 0x822976a0
+// FUNCTION: SHH 0x1007eef0 ?MCos@@YAMM@Z // FUNCTION: SHH360 0x822976c8
+// FUNCTION: SHH 0x1007ef10 ?MSinCos@@YAXMPAM0@Z // FUNCTION: SHH360 0x822976f0
+// FUNCTION: SHH 0x1007ef50 ?Compare@TVector@@QBE_NABU1@M@Z // FUNCTION: SHH360 0x82488218
+// FUNCTION: SHH 0x1007f040 ??XTVector@@QAEAAU0@M@Z // FUNCTION: SHH360 0x82267678
+// FUNCTION: SHH 0x1007f0b0 ?Length@TVector@@QBEMXZ // FUNCTION: SHH360 0x82256298
+// FUNCTION: SHH 0x1007f0f0 ??0TMatrix3@@QAE@XZ // FUNCTION: SHH360 0x823150a8
+// FUNCTION: SHH 0x1007f100 ??0TMatrix3@@QAE@ABUTVector@@00@Z // FUNCTION: SHH360 0x8258bde0
+// FUNCTION: SHH 0x1007f160 ??0TMatrix3@@QAE@ABU0@@Z // FUNCTION: SHH360 0x823150b0
+// FUNCTION: SHH 0x1007f1c0 ?Multiply@TMatrix3@@QAEXABU1@0@Z // FUNCTION: SHH360 0x827bcde0
+// FUNCTION: SHH 0x1007f1e0 ?Set@TMatrix4@@QAEXABUTVector@@000@Z // FUNCTION: SHH360 0x827bcde8
+// FUNCTION: SHH 0x1007f260 ??XTMatrix3@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x827bce38
+// FUNCTION: SHH 0x1007f2f0 ?ExtractScale@TMatrix3@@QAEXPAUTVector@@@Z // FUNCTION: SHH360 0x82297858
+// FUNCTION: SHH 0x1007f7a0 ?ExtractScale@TMatrix4@@QAEXPAUTVector@@@Z // FUNCTION: SHH360 0x82297958
+// FUNCTION: SHH 0x1007fc60 ??$MathAbs@M@@YAMM@Z // FUNCTION: SHH360 0x82494df8
+// FUNCTION: SHH 0x100802d0 ?Determinant22@TInline@?1??BuildInverse@TMatrix3Methods@@SA_NABUTMatrix3@@AAU4@@Z@SANNNNN@Z // FUNCTION: SHH360 0x827bd3b8
+// FUNCTION: SHH 0x100802f0 ?Determinant33@TInline@?1??BuildInverse@TMatrix3Methods@@SA_NABUTMatrix3@@AAU4@@Z@SANNNNNNNNNN@Z // FUNCTION: SHH360 0x827bd3c8
+// FUNCTION: SHH 0x100803d0 ?BuildInverse@TInline@?1??0TMatrix3Methods@@SA_NABUTMatrix3@@AAU3@@Z@SA_N01@Z // FUNCTION: SHH360 0x827bd410
+// FUNCTION: SHH 0x10080f30 ??LTVector@@QBE?AU0@ABU0@@Z // FUNCTION: SHH360 0x82289960
+// FUNCTION: SHH 0x10080fe0 ??DTMatrix3@@QBE?AUTVector@@ABU1@@Z // STUB: SHH360 0x822a0ed8
+// FUNCTION: SHH 0x10081010 ??0TMatrix4@@QAE@_N@Z // FUNCTION: SHH360 0x822d0958
 
 
 

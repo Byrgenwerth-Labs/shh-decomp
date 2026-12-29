@@ -7,7 +7,7 @@
 #include "../../SrcCore/GCore/GObjects/ICameraControl.h"
 #include <math.h>
 
-TVector NavDbg_Primitive::NearestWorldAxis(TVector& inputvec) // FUNCTION: SHH 0x10e16740
+TVector NavDbg_Primitive::NearestWorldAxis(TVector& inputvec) // FUNCTION: SHH 0x10e16740 // FUNCTION: SHH360 0x82b19988
 {
 	TVector out;
 	float x = inputvec ^ TVector(1.0f, 0.0f, 0.0f);
@@ -36,7 +36,7 @@ TVector NavDbg_Primitive::NearestWorldAxis(TVector& inputvec) // FUNCTION: SHH 0
 	return out;
 }
 
-TVector NavDbg_Primitive::NearestOtherAxis(TVector& inputvec) // FUNCTION: SHH 0x10e169e0
+TVector NavDbg_Primitive::NearestOtherAxis(TVector& inputvec) // FUNCTION: SHH 0x10e169e0 // FUNCTION: SHH360 0x82b19a70
 {
 	TVector NearestAAAxis = NearestWorldAxis(inputvec);
 	TVector out;
@@ -52,7 +52,7 @@ TVector NavDbg_Primitive::NearestOtherAxis(TVector& inputvec) // FUNCTION: SHH 0
 
 
 
-void NavDbg_Line::Render() // FUNCTION: SHH 0x10e16b40
+void NavDbg_Line::Render() // FUNCTION: SHH 0x10e16b40 // STUB: SHH360 0x82b19b20
 {
 
 
@@ -75,7 +75,7 @@ void NavDbg_Line::Render() // FUNCTION: SHH 0x10e16b40
 
 
 
-void NavDbg_Sphere::Render() // FUNCTION: SHH 0x10e16cb0
+void NavDbg_Sphere::Render() // FUNCTION: SHH 0x10e16cb0 // FUNCTION: SHH360 0x82b19c40
 {
 
 
@@ -98,7 +98,7 @@ void NavDbg_Sphere::Render() // FUNCTION: SHH 0x10e16cb0
 
 
 
-void NavDbg_Axis::Render() // FUNCTION: SHH 0x10e16e00
+void NavDbg_Axis::Render() // FUNCTION: SHH 0x10e16e00 // FUNCTION: SHH360 0x82b19d48
 {
 
 
@@ -123,7 +123,7 @@ void NavDbg_Axis::Render() // FUNCTION: SHH 0x10e16e00
 
 
 
-void NavDbg_Point::Render() // FUNCTION: SHH 0x10e16ff0
+void NavDbg_Point::Render() // FUNCTION: SHH 0x10e16ff0 // FUNCTION: SHH360 0x82b19e88
 {
 
 
@@ -149,7 +149,7 @@ void NavDbg_Point::Render() // FUNCTION: SHH 0x10e16ff0
 
 
 
-void NavDbg_Cylinder::Render() // FUNCTION: SHH 0x10e17180
+void NavDbg_Cylinder::Render() // FUNCTION: SHH 0x10e17180 // FUNCTION: SHH360 0x82b1a000
 {
 
 
@@ -170,7 +170,7 @@ void NavDbg_Cylinder::Render() // FUNCTION: SHH 0x10e17180
 
 
 
-void NavDbg_Box::Render() // FUNCTION: SHH 0x10e172e0
+void NavDbg_Box::Render() // FUNCTION: SHH 0x10e172e0 // STUB: SHH360 0x82b1a118
 {
 
 	if (bAxisAlign)
@@ -206,7 +206,7 @@ void NavDbg_Box::Render() // FUNCTION: SHH 0x10e172e0
 
 
 
-void NavDbg_Group::RenderPrimitives() // FUNCTION: SHH 0x10e175b0
+void NavDbg_Group::RenderPrimitives() // FUNCTION: SHH 0x10e175b0 // FUNCTION: SHH360 0x82b1a318
 {
 	for (int i = 0; i < m_primatives.Length(); i++)
 	{
@@ -218,13 +218,13 @@ void NavDbg_Group::RenderPrimitives() // FUNCTION: SHH 0x10e175b0
 	}
 }
 
-void NavDbg_Group::Render() // FUNCTION: SHH 0x10e17640
+void NavDbg_Group::Render() // FUNCTION: SHH 0x10e17640 // FUNCTION: SHH360 0x82b1a7b0
 {
 	int nNameLine = 0;
 	Render(nNameLine);
 }
 
-void NavDbg_Group::Render(int& nNameLine) // FUNCTION: SHH 0x10e17660
+void NavDbg_Group::Render(int& nNameLine) // FUNCTION: SHH 0x10e17660 // STUB: SHH360 0x82b1a440
 {
 	bRendered = false;
 
@@ -245,7 +245,7 @@ void NavDbg_Group::Render(int& nNameLine) // FUNCTION: SHH 0x10e17660
 
 }
 
-void NavDbg_Group::Reset() // FUNCTION: SHH 0x10e17860
+void NavDbg_Group::Reset() // FUNCTION: SHH 0x10e17860 // FUNCTION: SHH360 0x82b1a7e0
 {
 	m_primatives.Reset();
 
@@ -255,7 +255,7 @@ void NavDbg_Group::Reset() // FUNCTION: SHH 0x10e17860
 
 
 
-void NavDebugManager::SetGroupEnable(int nGrp, bool bEnable) // FUNCTION: SHH 0x10e17880
+void NavDebugManager::SetGroupEnable(int nGrp, bool bEnable) // FUNCTION: SHH 0x10e17880 // FUNCTION: SHH360 0x82b1a5d8
 {
 	if (nGrp >= 0 && nGrp < m_groups.Length())
 	{
@@ -263,7 +263,7 @@ void NavDebugManager::SetGroupEnable(int nGrp, bool bEnable) // FUNCTION: SHH 0x
 	}
 }
 
-void NavDebugManager::Render(int GrpNum) // FUNCTION: SHH 0x10e178d0
+void NavDebugManager::Render(int GrpNum) // FUNCTION: SHH 0x10e178d0 // FUNCTION: SHH360 0x82b1a620
 {
 
 
@@ -293,6 +293,6 @@ void NavDebugManager::Render(int GrpNum) // FUNCTION: SHH 0x10e178d0
 	}
 }
 
-// FUNCTION: SHH 0x10e17f20 ?Reset@?$TArray@PAUNavDbg_Primitive@@@@QAEXXZ
-// FUNCTION: SHH 0x10e17fd0 ?At@?$TArray@PAUNavDbg_Primitive@@@@QAEAAPAUNavDbg_Primitive@@H@Z
-// FUNCTION: SHH 0x10e180c0 ?At@?$TArray@PAUNavDbg_Group@@@@QAEAAPAUNavDbg_Group@@H@Z
+// FUNCTION: SHH 0x10e17f20 ?Reset@?$TArray@PAUNavDbg_Primitive@@@@QAEXXZ // FUNCTION: SHH360 0x82b1a748
+// FUNCTION: SHH 0x10e17fd0 ?At@?$TArray@PAUNavDbg_Primitive@@@@QAEAAPAUNavDbg_Primitive@@H@Z // FUNCTION: SHH360 0x82b19870
+// FUNCTION: SHH 0x10e180c0 ?At@?$TArray@PAUNavDbg_Group@@@@QAEAAPAUNavDbg_Group@@H@Z // FUNCTION: SHH360 0x82b198f8

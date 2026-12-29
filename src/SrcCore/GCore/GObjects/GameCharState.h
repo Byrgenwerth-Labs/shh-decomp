@@ -77,15 +77,15 @@ struct TCharState
 	void GetSequenceTime(float& time) const;
 	void GetSequenceLength(float& time) const;
 	bool IsInSequence(const TString&) const;
-	bool IsInSequence(const TIDString name) const { return pCurrentSequence->GetIdsName() == name; } // FUNCTION: SHH 0x1053ab30
+	bool IsInSequence(const TIDString name) const { return pCurrentSequence->GetIdsName() == name; } // FUNCTION: SHH 0x1053ab30 // STUB: SHH360 0x8252fce0
 	void ExecuteScript(const TIDString& ScriptName, void* pData);
 	const TBitField<96>& CurCategoryWithOverrides() const { return m_curSeqCategoryWithOverrides; }
 	bool IsCurCategory(const TBitField<96>& seq) const { return m_curSeqCategoryWithOverrides.IsSet(seq); }
 	bool IsCurCategory(unsigned int seq) const { return m_curSeqCategoryWithOverrides.IsSet(seq); }
 	bool IsCurCategory(unsigned int seq, unsigned int seq2) const { return m_curSeqCategoryWithOverrides.IsSet(seq) || m_curSeqCategoryWithOverrides.IsSet(seq2); }
-	bool IsCurCategory(unsigned int seq, unsigned int seq2, unsigned int seq3) const { return m_curSeqCategoryWithOverrides.IsSet(seq) || m_curSeqCategoryWithOverrides.IsSet(seq2) || m_curSeqCategoryWithOverrides.IsSet(seq3); } // FUNCTION: SHH 0x101334a0
+	bool IsCurCategory(unsigned int seq, unsigned int seq2, unsigned int seq3) const { return m_curSeqCategoryWithOverrides.IsSet(seq) || m_curSeqCategoryWithOverrides.IsSet(seq2) || m_curSeqCategoryWithOverrides.IsSet(seq3); } // FUNCTION: SHH 0x101334a0 // STUB: SHH360 0x8226bf10
 	bool IsCurCategory(unsigned int seq, unsigned int seq2, unsigned int seq3, unsigned int seq4) const { return m_curSeqCategoryWithOverrides.IsSet(seq) || m_curSeqCategoryWithOverrides.IsSet(seq2) || m_curSeqCategoryWithOverrides.IsSet(seq3) || m_curSeqCategoryWithOverrides.IsSet(seq4); }
-	bool IsCurCategory(unsigned int seq, unsigned int seq2, unsigned int seq3, unsigned int seq4, unsigned int seq5) const { return m_curSeqCategoryWithOverrides.IsSet(seq) || m_curSeqCategoryWithOverrides.IsSet(seq2) || m_curSeqCategoryWithOverrides.IsSet(seq3) || m_curSeqCategoryWithOverrides.IsSet(seq4) || m_curSeqCategoryWithOverrides.IsSet(seq5); } // FUNCTION: SHH 0x10511d80
+	bool IsCurCategory(unsigned int seq, unsigned int seq2, unsigned int seq3, unsigned int seq4, unsigned int seq5) const { return m_curSeqCategoryWithOverrides.IsSet(seq) || m_curSeqCategoryWithOverrides.IsSet(seq2) || m_curSeqCategoryWithOverrides.IsSet(seq3) || m_curSeqCategoryWithOverrides.IsSet(seq4) || m_curSeqCategoryWithOverrides.IsSet(seq5); } // FUNCTION: SHH 0x10511d80 // STUB: SHH360 0x8252c288
 	bool IsCurLooping() const;
 	TBitField<96> CategoryWithOverrides(const scripting::TSequence* pSeqToExamine) const;
 	bool IsCategory(const scripting::TSequence* pSeqToExamine, const TBitField<96>& inCats) const;
@@ -108,7 +108,7 @@ struct TCharState
 	scripting::TSequence* NextSequence() { if (pTransitioningTo) return pTransitioningTo; return pCurrentSequence; }
 	scripting::TSequence* GetCurrentSequence() { return pCurrentSequence; }
 	scripting::TSequence* GetOldSequence();
-	void SetCurrentSequence(scripting::TSequence* pSeq) { pOldSequence = pCurrentSequence; RemoveAllCatOverridesFrom(pCurrentSequence); pCurrentSequence = pSeq; m_curSeqCategoryWithOverrides = CategoryWithOverrides(pCurrentSequence); } // FUNCTION: SHH 0x1119da20
+	void SetCurrentSequence(scripting::TSequence* pSeq) { pOldSequence = pCurrentSequence; RemoveAllCatOverridesFrom(pCurrentSequence); pCurrentSequence = pSeq; m_curSeqCategoryWithOverrides = CategoryWithOverrides(pCurrentSequence); } // FUNCTION: SHH 0x1119da20 // FUNCTION: SHH360 0x827f17b0
 	int Anim_GetFirstFrame(int slot) const;
 	int Anim_GetLastFrame(int slot) const;
 	void Update();

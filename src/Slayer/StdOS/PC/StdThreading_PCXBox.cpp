@@ -32,7 +32,7 @@ unsigned long s_threadInfoKey;
 
 
 
-TThread::TThread() // FUNCTION: SHH 0x10c16740
+TThread::TThread() // FUNCTION: SHH 0x10c16740 // STUB: SHH360 0x82c559c0
 	: m_thread(0), m_threadId(0), m_proc(0), m_pData(0), m_pName(0), m_bThreadHasExited(false)
 {
 
@@ -40,7 +40,7 @@ TThread::TThread() // FUNCTION: SHH 0x10c16740
 
 
 
-TThread::TThread(const char* pName, unsigned long threadId) // FUNCTION: SHH 0x10c16790
+TThread::TThread(const char* pName, unsigned long threadId) // FUNCTION: SHH 0x10c16790 // STUB: SHH360 0x82c559e0
 	: m_thread(0), m_threadId(threadId), m_proc(0), m_pData(0), m_pName(pName), m_bThreadHasExited(false)
 {
 
@@ -48,7 +48,7 @@ TThread::TThread(const char* pName, unsigned long threadId) // FUNCTION: SHH 0x1
 
 
 
-TThread::~TThread() // FUNCTION: SHH 0x10c167e0
+TThread::~TThread() // FUNCTION: SHH 0x10c167e0 // STUB: SHH360 0x82c55a00
 {
 	if (!m_bThreadHasExited)
 	{
@@ -84,14 +84,14 @@ TThread::~TThread() // FUNCTION: SHH 0x10c167e0
 
 
 
-TThread::TThread(unsigned long (*pThreadProc)(void*), void* pData, const char* pName, TThread::ThreadPriority priority, unsigned long createFlags, unsigned int stackSize, unsigned long* pThreadIdentifierVar) // FUNCTION: SHH 0x10c16830
+TThread::TThread(unsigned long (*pThreadProc)(void*), void* pData, const char* pName, TThread::ThreadPriority priority, unsigned long createFlags, unsigned int stackSize, unsigned long* pThreadIdentifierVar) // FUNCTION: SHH 0x10c16830 // STUB: SHH360 0x82c56538
 	: m_thread(0), m_threadId(0), m_proc(0), m_pData(0), m_pName(0), m_bThreadHasExited(false)
 {
 	Create(pThreadProc, pData, pName, priority, createFlags, stackSize, pThreadIdentifierVar);
 }
 
 
-void TThread::Create(unsigned long (*pThreadProc)(void*), void* pData, const char* pName, TThread::ThreadPriority priority, unsigned long createFlags, unsigned int stackSize, unsigned long* pThreadIdentifierVar) // FUNCTION: SHH 0x10c168a0
+void TThread::Create(unsigned long (*pThreadProc)(void*), void* pData, const char* pName, TThread::ThreadPriority priority, unsigned long createFlags, unsigned int stackSize, unsigned long* pThreadIdentifierVar) // FUNCTION: SHH 0x10c168a0 // STUB: SHH360 0x82c562c0
 {
 	ASSERT(pThreadProc != NULL);
 	m_proc = pThreadProc;
@@ -162,7 +162,7 @@ void TThread::Create(unsigned long (*pThreadProc)(void*), void* pData, const cha
 
 
 
-int TThread::Resume() // FUNCTION: SHH 0x10c169e0
+int TThread::Resume() // FUNCTION: SHH 0x10c169e0 // STUB: SHH360 0x82c55a78
 {
 	if (m_thread)
 		return ResumeThread(m_thread);
@@ -172,7 +172,7 @@ int TThread::Resume() // FUNCTION: SHH 0x10c169e0
 
 
 
-int TThread::Suspend() // FUNCTION: SHH 0x10c16a10
+int TThread::Suspend() // FUNCTION: SHH 0x10c16a10 // STUB: SHH360 0x82c55a90
 {
 	if (m_thread)
 		return SuspendThread(m_thread);
@@ -182,7 +182,7 @@ int TThread::Suspend() // FUNCTION: SHH 0x10c16a10
 
 
 
-void TThread::Exit() // FUNCTION: SHH 0x10c16a40
+void TThread::Exit() // FUNCTION: SHH 0x10c16a40 // STUB: SHH360 0x82c55aa8
 {
 	if (m_thread)
 	{
@@ -197,7 +197,7 @@ void TThread::Exit() // FUNCTION: SHH 0x10c16a40
 
 
 
-void TThread::ChangePriority(TThread::ThreadPriority priority) // FUNCTION: SHH 0x10c16a80
+void TThread::ChangePriority(TThread::ThreadPriority priority) // FUNCTION: SHH 0x10c16a80 // STUB: SHH360 0x82c55ae8
 {
 	if (m_thread)
 	{
@@ -233,7 +233,7 @@ void TThread::ChangePriority(TThread::ThreadPriority priority) // FUNCTION: SHH 
 
 
 
-int TThread::AssignThreadToCPU(CPUAssignment indexCPU) // FUNCTION: SHH 0x10c16b20
+int TThread::AssignThreadToCPU(CPUAssignment indexCPU) // FUNCTION: SHH 0x10c16b20 // STUB: SHH360 0x82c55c00
 {
 
 
@@ -253,7 +253,7 @@ int TThread::AssignThreadToCPU(CPUAssignment indexCPU) // FUNCTION: SHH 0x10c16b
 
 
 
-bool TThread::WaitForThread(unsigned int milliseconds) // FUNCTION: SHH 0x10c16b30
+bool TThread::WaitForThread(unsigned int milliseconds) // FUNCTION: SHH 0x10c16b30 // STUB: SHH360 0x82c55c38
 {
 	return WaitForSingleObject(m_thread, milliseconds == static_cast<unsigned int>(-1) ? INFINITE : milliseconds) != WAIT_TIMEOUT;
 }
@@ -281,14 +281,14 @@ bool TThread::PostMessageToThread(unsigned int message, unsigned int wParam, uns
 
 
 
-const char* TThread::GetName() // FUNCTION: SHH 0x10c16c50
+const char* TThread::GetName() // FUNCTION: SHH 0x10c16c50 // STUB: SHH360 0x82c55c78
 {
 	return m_pName;
 }
 
 
 
-unsigned long ThreadLauncher(void* pData) // FUNCTION: SHH 0x10c16c70
+unsigned long ThreadLauncher(void* pData) // FUNCTION: SHH 0x10c16c70 // STUB: SHH360 0x82c56070
 {
 	TThread* pThread = static_cast<TThread*>(pData);
 
@@ -320,14 +320,14 @@ unsigned long ThreadLauncher(void* pData) // FUNCTION: SHH 0x10c16c70
 
 
 
-TSynchronizationEvent::TSynchronizationEvent(bool initialState, bool keepAlive) // FUNCTION: SHH 0x10c16d00
+TSynchronizationEvent::TSynchronizationEvent(bool initialState, bool keepAlive) // FUNCTION: SHH 0x10c16d00 // STUB: SHH360 0x82c55c80
 	: m_event(0)
 {
 	m_event = CreateEvent(NULL, keepAlive, initialState, NULL);
 }
 
 
-TSynchronizationEvent::~TSynchronizationEvent() // FUNCTION: SHH 0x10c16d40
+TSynchronizationEvent::~TSynchronizationEvent() // FUNCTION: SHH 0x10c16d40 // STUB: SHH360 0x82c55cd8
 {
 	if (m_event)
 		CloseHandle(m_event);
@@ -337,28 +337,28 @@ TSynchronizationEvent::~TSynchronizationEvent() // FUNCTION: SHH 0x10c16d40
 
 
 
-void TSynchronizationEvent::Reset() // FUNCTION: SHH 0x10c16d60
+void TSynchronizationEvent::Reset() // FUNCTION: SHH 0x10c16d60 // STUB: SHH360 0x82c55cf0
 {
 	ResetEvent(m_event);
 }
 
 
 
-void TSynchronizationEvent::Set() // FUNCTION: SHH 0x10c16d80
+void TSynchronizationEvent::Set() // FUNCTION: SHH 0x10c16d80 // STUB: SHH360 0x82c55cf8
 {
 	SetEvent(m_event);
 }
 
 
 
-bool TSynchronizationEvent::IsWaiting(unsigned int milliseconds) // FUNCTION: SHH 0x10c16da0
+bool TSynchronizationEvent::IsWaiting(unsigned int milliseconds) // FUNCTION: SHH 0x10c16da0 // STUB: SHH360 0x82c55d00
 {
 	return WaitForSingleObject(m_event, milliseconds) == WAIT_TIMEOUT;
 }
 
 
 
-void TSynchronizationEvent::WaitDone() // FUNCTION: SHH 0x10c16dd0
+void TSynchronizationEvent::WaitDone() // FUNCTION: SHH 0x10c16dd0 // STUB: SHH360 0x82c55d30
 {
 	WaitForSingleObject(m_event, INFINITE);
 }
@@ -376,14 +376,14 @@ unsigned int TSynchronizationEvent::WaitDone(unsigned int milliseconds) // FUNCT
 
 
 
-void TWaitForMultipleObjects::AddWaitObject(const TSynchronizationEvent& event) // FUNCTION: SHH 0x10c16e10
+void TWaitForMultipleObjects::AddWaitObject(const TSynchronizationEvent& event) // FUNCTION: SHH 0x10c16e10 // STUB: SHH360 0x82c55d40
 {
 	ASSERT(m_numObjs < MAX_EVENT_HANDLES-1);
 	m_eventHandles[m_numObjs] = event.m_event;
 	++m_numObjs;
 }
 
-int TWaitForMultipleObjects::Wait() // FUNCTION: SHH 0x10c16e70
+int TWaitForMultipleObjects::Wait() // FUNCTION: SHH 0x10c16e70 // STUB: SHH360 0x82c55db8
 {
 	DWORD result = WaitForMultipleObjects(m_numObjs, m_eventHandles, FALSE, INFINITE);
 	int index = result - WAIT_OBJECT_0;
@@ -403,7 +403,7 @@ int TWaitForMultipleObjects::Wait() // FUNCTION: SHH 0x10c16e70
 
 
 
-TMutex::TMutex() // FUNCTION: SHH 0x10c16ec0
+TMutex::TMutex() // FUNCTION: SHH 0x10c16ec0 // STUB: SHH360 0x82c55e10
 	: m_mutex(0), m_referenceCount(0), m_lastThreadIndex(0), m_lastLineLocked(0), m_lastLineUnlocked(0)
 {
 	m_mutex = CreateMutex(NULL, FALSE, NULL);
@@ -412,7 +412,7 @@ TMutex::TMutex() // FUNCTION: SHH 0x10c16ec0
 
 
 
-TMutex::~TMutex() // FUNCTION: SHH 0x10c16fa0
+TMutex::~TMutex() // FUNCTION: SHH 0x10c16fa0 // STUB: SHH360 0x82c55ec8
 {
 
 	ASSERTMSG(m_referenceCount == 0, "Deleted mutex is still referenced!");
@@ -425,7 +425,7 @@ TMutex::~TMutex() // FUNCTION: SHH 0x10c16fa0
 
 
 
-void TMutex::Lock(const char* pFile, int line) // FUNCTION: SHH 0x10c17050
+void TMutex::Lock(const char* pFile, int line) // FUNCTION: SHH 0x10c17050 // STUB: SHH360 0x82c564d8
 {
 	Lock();
 
@@ -435,7 +435,7 @@ void TMutex::Lock(const char* pFile, int line) // FUNCTION: SHH 0x10c17050
 
 
 
-void TMutex::Unlock(const char* pFile, int line) // FUNCTION: SHH 0x10c17080
+void TMutex::Unlock(const char* pFile, int line) // FUNCTION: SHH 0x10c17080 // STUB: SHH360 0x82c56508
 {
 	Unlock();
 
@@ -446,7 +446,7 @@ void TMutex::Unlock(const char* pFile, int line) // FUNCTION: SHH 0x10c17080
 
 
 
-void TMutex::Lock() // FUNCTION: SHH 0x10c170b0
+void TMutex::Lock() // FUNCTION: SHH 0x10c170b0 // STUB: SHH360 0x82c560d8
 {
 	if (m_mutex)
 	{
@@ -464,7 +464,7 @@ void TMutex::Lock() // FUNCTION: SHH 0x10c170b0
 
 
 
-void TMutex::Unlock() // FUNCTION: SHH 0x10c17180
+void TMutex::Unlock() // FUNCTION: SHH 0x10c17180 // STUB: SHH360 0x82c561b0
 {
 	if (m_mutex)
 	{
@@ -483,14 +483,14 @@ void TMutex::Unlock() // FUNCTION: SHH 0x10c17180
 
 
 
-void Threading_Sleep(float ms, bool alertable) // FUNCTION: SHH 0x10c172f0
+void Threading_Sleep(float ms, bool alertable) // FUNCTION: SHH 0x10c172f0 // STUB: SHH360 0x82c55f60
 {
 	SleepEx(static_cast<DWORD>(ms), alertable);
 }
 
 
 
-unsigned long Threading_GetCurrentThreadId() // FUNCTION: SHH 0x10c17330
+unsigned long Threading_GetCurrentThreadId() // FUNCTION: SHH 0x10c17330 // STUB: SHH360 0x82c55f98
 {
 	return GetCurrentThreadId();
 }
@@ -504,7 +504,7 @@ unsigned long Threading_GetCurrentThreadId() // FUNCTION: SHH 0x10c17330
 
 
 
-void TThreadManager::SetThreadName(unsigned int dwThreadID, const char* szThreadName) // FUNCTION: SHH 0x10c17340
+void TThreadManager::SetThreadName(unsigned int dwThreadID, const char* szThreadName) // FUNCTION: SHH 0x10c17340 // STUB: SHH360 0x82c55fa8
 {
 
 	tagTHREADNAME_INFO info;
@@ -525,7 +525,7 @@ void TThreadManager::SetThreadName(unsigned int dwThreadID, const char* szThread
 
 
 
-void TThreadManager::AllocateThreadLocalStorage() // FUNCTION: SHH 0x10c173d0
+void TThreadManager::AllocateThreadLocalStorage() // FUNCTION: SHH 0x10c173d0 // STUB: SHH360 0x82c56020
 {
 	s_threadInfoKey = TlsAlloc();
 	if (s_threadInfoKey == TLS_OUT_OF_INDEXES)
@@ -539,7 +539,7 @@ void TThreadManager::AllocateThreadLocalStorage() // FUNCTION: SHH 0x10c173d0
 
 
 
-void TThreadManager::FreeThreadLocalStorage() // FUNCTION: SHH 0x10c17460
+void TThreadManager::FreeThreadLocalStorage() // FUNCTION: SHH 0x10c17460 // STUB: SHH360 0x82c56028
 {
 
 
@@ -548,7 +548,7 @@ void TThreadManager::FreeThreadLocalStorage() // FUNCTION: SHH 0x10c17460
 
 
 
-void TThreadInfo::SetThreadIndex(int index) // FUNCTION: SHH 0x10c17480
+void TThreadInfo::SetThreadIndex(int index) // FUNCTION: SHH 0x10c17480 // STUB: SHH360 0x82c56030
 {
 
 
@@ -562,7 +562,7 @@ void TThreadInfo::SetThreadIndex(int index) // FUNCTION: SHH 0x10c17480
 }
 
 
-int Threading_GetCurrentThreadIndex() // FUNCTION: SHH 0x10c174b0
+int Threading_GetCurrentThreadIndex() // FUNCTION: SHH 0x10c174b0 // STUB: SHH360 0x82c56048
 {
 
 

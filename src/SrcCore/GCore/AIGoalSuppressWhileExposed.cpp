@@ -33,12 +33,12 @@
 
 
 
-TAIGoalSuppressWhileExposed::TAIGoalSuppressWhileExposed() // FUNCTION: SHH 0x1068ab60
+TAIGoalSuppressWhileExposed::TAIGoalSuppressWhileExposed() // FUNCTION: SHH 0x1068ab60 // FUNCTION: SHH360 0x826356b0
 {
 
 }
 
-TAIGoalSuppressWhileExposed::~TAIGoalSuppressWhileExposed() // FUNCTION: SHH 0x1068ab80
+TAIGoalSuppressWhileExposed::~TAIGoalSuppressWhileExposed() // FUNCTION: SHH 0x1068ab80 // FUNCTION: SHH360 0x826356f0
 {
 
 }
@@ -52,7 +52,7 @@ TAIGoalSuppressWhileExposed::~TAIGoalSuppressWhileExposed() // FUNCTION: SHH 0x1
 
 
 
-void TAIGoalSuppressWhileExposed::CalculateGoalRelevance() // FUNCTION: SHH 0x1068aba0
+void TAIGoalSuppressWhileExposed::CalculateGoalRelevance() // FUNCTION: SHH 0x1068aba0 // FUNCTION: SHH360 0x82635870
 {
 
 
@@ -125,7 +125,7 @@ void TAIGoalSuppressWhileExposed::CalculateGoalRelevance() // FUNCTION: SHH 0x10
 
 
 
-bool TAIGoalSuppressWhileExposed::ReplanRequired() // FUNCTION: SHH 0x1068ade0
+bool TAIGoalSuppressWhileExposed::ReplanRequired() // FUNCTION: SHH 0x1068ade0 // FUNCTION: SHH360 0x82635700
 {
 	TAIStateGoto* pGoto = static_cast<TAIStateGoto*>(m_pAI->GetActiveState(STATE_Goto));
 	if (!pGoto || pGoto->GetStatus() != STATESTATUS_Ready || m_pAI->GetBrain()->Get_NavStatus() != NAV_Set)
@@ -149,7 +149,7 @@ bool TAIGoalSuppressWhileExposed::ReplanRequired() // FUNCTION: SHH 0x1068ade0
 
 
 
-void TAIGoalSuppressWhileExposed::ActivateGoal() // FUNCTION: SHH 0x1068ae80
+void TAIGoalSuppressWhileExposed::ActivateGoal() // FUNCTION: SHH 0x1068ae80 // FUNCTION: SHH360 0x826357b0
 {
 	Parent::ActivateGoal();
 }
@@ -162,7 +162,7 @@ void TAIGoalSuppressWhileExposed::ActivateGoal() // FUNCTION: SHH 0x1068ae80
 
 
 
-void TAIGoalSuppressWhileExposed::DeactivateGoal() // FUNCTION: SHH 0x1068aea0
+void TAIGoalSuppressWhileExposed::DeactivateGoal() // FUNCTION: SHH 0x1068aea0 // FUNCTION: SHH360 0x826357b8
 {
 	Parent::DeactivateGoal();
 }
@@ -175,7 +175,7 @@ void TAIGoalSuppressWhileExposed::DeactivateGoal() // FUNCTION: SHH 0x1068aea0
 
 
 
-void TAIGoalSuppressWhileExposed::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x1068aec0
+void TAIGoalSuppressWhileExposed::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x1068aec0 // FUNCTION: SHH360 0x826357c0
 {
 	worldState.SetWSProp(WSK_TargetIsSuppressed, TAITools::GetAIObjectID(m_pAI), WST_Int, 1);
 }
@@ -188,11 +188,11 @@ void TAIGoalSuppressWhileExposed::SetWSSatisfaction(TAIWorldState& worldState) /
 
 
 
-bool TAIGoalSuppressWhileExposed::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x1068aef0
+bool TAIGoalSuppressWhileExposed::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x1068aef0 // FUNCTION: SHH360 0x82635808
 {
 	return false;
 }
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1068aff0 ??_GTAIGoalSuppressWhileExposed@@UAEPAXI@Z
+// FUNCTION: SHH 0x1068aff0 ??_GTAIGoalSuppressWhileExposed@@UAEPAXI@Z // FUNCTION: SHH360 0x82635810

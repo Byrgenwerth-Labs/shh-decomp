@@ -35,7 +35,7 @@ static const char* s_errorMessages[] = { "Couldn't find effect name" };
 
 
 
-void TScriptFX::GetReactionMatrix(TMatrix4& wmOut, const TScriptFX::TCollisionInfo& info) // FUNCTION: SHH 0x105d00c0
+void TScriptFX::GetReactionMatrix(TMatrix4& wmOut, const TScriptFX::TCollisionInfo& info) // FUNCTION: SHH 0x105d00c0 // STUB: SHH360 0x825af5d8
 {
 	if (info.collisionNormal.IsNonZero())
 	{
@@ -53,7 +53,7 @@ void TScriptFX::GetReactionMatrix(TMatrix4& wmOut, const TScriptFX::TCollisionIn
 
 
 
-bool TScriptFX::SpawnParticleFX(const TReactionExt& data, const TAttackCollisionBoneData* pBoneData, const TScriptFX::TCollisionInfo& info) // FUNCTION: SHH 0x105d0350
+bool TScriptFX::SpawnParticleFX(const TReactionExt& data, const TAttackCollisionBoneData* pBoneData, const TScriptFX::TCollisionInfo& info) // FUNCTION: SHH 0x105d0350 // STUB: SHH360 0x825af848
 {
 	s_lastError = 0;
 
@@ -98,7 +98,7 @@ bool TScriptFX::SpawnParticleFX(const TReactionExt& data, const TAttackCollision
 	return bRet;
 }
 
-bool TScriptFX::GetErrorMessage(TString& dst) // FUNCTION: SHH 0x105d06d0
+bool TScriptFX::GetErrorMessage(TString& dst) // FUNCTION: SHH 0x105d06d0 // STUB: SHH360 0x825af580
 {
 	if (s_lastError == -1)
 		return false;

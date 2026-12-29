@@ -10,7 +10,7 @@
 
 struct IPickupSilentHill : public IPickup
 {
-	INSTANCE_DECLARE(IPickupSilentHill, IPickup, true) // FUNCTION: SHH 0x10dd70b0 // FUNCTION: SHH 0x10dd70e0 // FUNCTION: SHH 0x10dd7180 // FUNCTION: SHH 0x10dd71b0 // FUNCTION: SHH 0x10dd71d0
+	INSTANCE_DECLARE(IPickupSilentHill, IPickup, true) // FUNCTION: SHH 0x10dd70b0 // FUNCTION: SHH 0x10dd70e0 // FUNCTION: SHH 0x10dd7180 // FUNCTION: SHH 0x10dd71b0 // FUNCTION: SHH 0x10dd71d0 // FUNCTION: SHH360 0x82aee580 // FUNCTION: SHH360 0x82aee5b8 // FUNCTION: SHH360 0x82aee648 // FUNCTION: SHH360 0x82aee270 // FUNCTION: SHH360 0x82aee280
 
 	IPickupSilentHill();
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);

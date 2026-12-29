@@ -17,7 +17,7 @@ static unsigned int s_numRenderTargets;
 
 
 
-void TRndRenderTargetGroup::Init() // FUNCTION: SHH 0x11154ac0
+void TRndRenderTargetGroup::Init() // FUNCTION: SHH 0x11154ac0 // FUNCTION: SHH360 0x82971338
 {
 	s_pRenderTargetGroups = 0;
 	s_ppNextRenderTargetGroup = &s_pRenderTargetGroups;
@@ -26,7 +26,7 @@ void TRndRenderTargetGroup::Init() // FUNCTION: SHH 0x11154ac0
 
 
 
-void TRndRenderTargetGroup::Shutdown() // FUNCTION: SHH 0x11154af0
+void TRndRenderTargetGroup::Shutdown() // FUNCTION: SHH 0x11154af0 // FUNCTION: SHH360 0x82971698
 {
 	while (s_pRenderTargetGroups)
 	{
@@ -42,7 +42,7 @@ void TRndRenderTargetGroup::Shutdown() // FUNCTION: SHH 0x11154af0
 
 
 
-TRndRenderTargetGroup::TRndRenderTargetGroup() // FUNCTION: SHH 0x11154b60
+TRndRenderTargetGroup::TRndRenderTargetGroup() // FUNCTION: SHH 0x11154b60 // FUNCTION: SHH360 0x82971360
 {
 	m_numTextures = 0;
 	m_ppTextures = 0;
@@ -52,7 +52,7 @@ TRndRenderTargetGroup::TRndRenderTargetGroup() // FUNCTION: SHH 0x11154b60
 
 
 
-TRndRenderTargetGroup::~TRndRenderTargetGroup() // FUNCTION: SHH 0x11154ba0
+TRndRenderTargetGroup::~TRndRenderTargetGroup() // FUNCTION: SHH 0x11154ba0 // FUNCTION: SHH360 0x82971378
 {
 	for (unsigned int i = 0; i < m_numTextures; ++i)
 		delete m_ppTextures[i];
@@ -70,7 +70,7 @@ TRndRenderTargetGroup::~TRndRenderTargetGroup() // FUNCTION: SHH 0x11154ba0
 
 
 }
-TRndRenderTargetGroup* TRndRenderTargetGroup::CreateAndOpen() // FUNCTION: SHH 0x11154c40
+TRndRenderTargetGroup* TRndRenderTargetGroup::CreateAndOpen() // FUNCTION: SHH 0x11154c40 // FUNCTION: SHH360 0x82971408
 {
 	TRndRenderTargetGroup* pGroup = new TRndRenderTargetGroup;
 	pGroup->m_ppThis = s_ppNextRenderTargetGroup;
@@ -78,7 +78,7 @@ TRndRenderTargetGroup* TRndRenderTargetGroup::CreateAndOpen() // FUNCTION: SHH 0
 	s_ppNextRenderTargetGroup = &pGroup->m_pNext;
 	return pGroup;
 }
-TRndTexture* TRndRenderTargetGroup::PreAllocate(const char* name, unsigned short width, unsigned short height, unsigned short depth, TImageDimensionType dimType, TRndPixelFormat pixelFormat, unsigned int usageFlags, unsigned short mipLevels) // FUNCTION: SHH 0x11154ce0
+TRndTexture* TRndRenderTargetGroup::PreAllocate(const char* name, unsigned short width, unsigned short height, unsigned short depth, TImageDimensionType dimType, TRndPixelFormat pixelFormat, unsigned int usageFlags, unsigned short mipLevels) // FUNCTION: SHH 0x11154ce0 // STUB: SHH360 0x82971480
 {
 	ASSERTMSG(s_numRenderTargets < RND_MAX_GROUPRENDERTARGETS, "Too many render targets in group! Increase this cap.");
 	TRndTexture* pTexture = new TRndTexture;
@@ -96,7 +96,7 @@ TRndTexture* TRndRenderTargetGroup::PreAllocate(const char* name, unsigned short
 
 
 }
-void TRndRenderTargetGroup::Close() // FUNCTION: SHH 0x11154e20
+void TRndRenderTargetGroup::Close() // FUNCTION: SHH 0x11154e20 // FUNCTION: SHH360 0x82971590
 {
 	ASSERTMSG(m_numTextures==0, "Render Target group already closed!");
 

@@ -11,9 +11,9 @@
 #undef GetObject
 #endif
 
-// FUNCTION: SHH 0x106ef220 ?MAbs@@YAFF@Z
+// FUNCTION: SHH 0x106ef220 ?MAbs@@YAFF@Z // FUNCTION: SHH360 0x82675a78
 
-float TSortProspectsDefault::Score(TGTargetProspect& pTarg) // FUNCTION: SHH 0x106ee360
+float TSortProspectsDefault::Score(TGTargetProspect& pTarg) // FUNCTION: SHH 0x106ee360 // STUB: SHH360 0x82675aa8
 {
 	IObject* pObj = TGO::GetObject(pTarg.id, false);
 	float distScore = FLT_MAX;
@@ -101,7 +101,7 @@ float TSortProspectsDefault::Score(TGTargetProspect& pTarg) // FUNCTION: SHH 0x1
 	return distScore + angleScore + stateScore;
 }
 
-float TSortProspectsStalk::Score(TGTargetProspect& pTarg) // FUNCTION: SHH 0x106ee920
+float TSortProspectsStalk::Score(TGTargetProspect& pTarg) // FUNCTION: SHH 0x106ee920 // STUB: SHH360 0x82675de0
 {
 	IObject* pObj = TGO::GetObject(pTarg.id, false);
 	float distScore = FLT_MAX;

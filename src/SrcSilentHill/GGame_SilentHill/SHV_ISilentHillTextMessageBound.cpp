@@ -39,7 +39,7 @@ const char* g_TextMessageLocations[] = { "Middle", "Bottom" };
 
 
 
-TTextMessageBoundData::TTextMessageBoundData() // FUNCTION: SHH 0x10d5a580
+TTextMessageBoundData::TTextMessageBoundData() // FUNCTION: SHH 0x10d5a580 // FUNCTION: SHH360 0x82a9ceb0
 {
 	ColorName = TIDStringLiteral("White");
 	Location = TML_Bottom;
@@ -47,7 +47,7 @@ TTextMessageBoundData::TTextMessageBoundData() // FUNCTION: SHH 0x10d5a580
 	TimeToDisplay = -1.0f;
 }
 
-void TTextMessageBoundData::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d5a640
+void TTextMessageBoundData::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d5a640 // FUNCTION: SHH360 0x82a9cf38
 {
 	pScriptDef->Prop_AddIDStr("Text Tag", Tag, 0)->SetHelpText("The Text Tag from the strings file.");
 	pScriptDef->Prop_AddIDStr("Text Color", ColorName, 0)->SetHelpText("The name of the text color defined in the UI");
@@ -61,7 +61,7 @@ void TTextMessageBoundData::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: 
 
 
 
-INSTANCE_IMPLEMENT(ISilentHillTextMessageBound, IBound) // FUNCTION: SHH 0x10d5a740 // FUNCTION: SHH 0x10d5a750 // FUNCTION: SHH 0x10d5a760 // FUNCTION: SHH 0x10d5a770 // FUNCTION: SHH 0x10d5a780
+INSTANCE_IMPLEMENT(ISilentHillTextMessageBound, IBound) // FUNCTION: SHH 0x10d5a740 // FUNCTION: SHH 0x10d5a750 // FUNCTION: SHH 0x10d5a760 // FUNCTION: SHH 0x10d5a770 // FUNCTION: SHH 0x10d5a780 // FUNCTION: SHH360 0x82a9d050 // FUNCTION: SHH360 0x82a9d060 // FUNCTION: SHH360 0x82a9d070 // FUNCTION: SHH360 0x82a9d078 // STUB: SHH360 0x82a9d088
 
 // GLOBAL: SHH 0x11de9f68
 ISilentHillTextMessageBound* ISilentHillTextMessageBound::m_spCurrentBound = 0;
@@ -81,12 +81,12 @@ ISilentHillTextMessageBound* ISilentHillTextMessageBound::m_spCurrentBound = 0;
 
 
 
-ISilentHillTextMessageBound::ISilentHillTextMessageBound() // FUNCTION: SHH 0x10d5a7c0
+ISilentHillTextMessageBound::ISilentHillTextMessageBound() // FUNCTION: SHH 0x10d5a7c0 // FUNCTION: SHH360 0x82aa11e0
 	: m_acceptableAngle(45.0f), m_linkedItemDepth(20.0f), m_linkedItemXRotation(0.0f), m_linkedItemYRotation(0.0f), m_linkedItemZRotation(0.0f), m_currentIndex(0),
 	  m_bDisplayAutomatically(false), m_bUnderLDControl(false), m_bImmobilizePlayer(false), m_bBlurScreen(false), m_bActive(false), m_bAllowStickInput(false), m_bRequiresBackButtonToExit(false), m_bCannotExitManually(false), m_bExitWhenCombatWheelActive(false), m_bExitWhenQuickInventoryActive(false), m_bCannotBackOut(false), m_bActivatedThisFrame(false)
 { m_dontManageIfReferenced = true; }
 
-bool ISilentHillTextMessageBound::Init() // FUNCTION: SHH 0x10d5a980
+bool ISilentHillTextMessageBound::Init() // FUNCTION: SHH 0x10d5a980 // FUNCTION: SHH360 0x82a9d0b8
 {
 	if (!IBound::Init())
 		return false;
@@ -94,7 +94,7 @@ bool ISilentHillTextMessageBound::Init() // FUNCTION: SHH 0x10d5a980
 }
 
 
-void ISilentHillTextMessageBound::Object_Remove() // FUNCTION: SHH 0x10d5a9a0
+void ISilentHillTextMessageBound::Object_Remove() // FUNCTION: SHH 0x10d5a9a0 // FUNCTION: SHH360 0x82aa1420
 {
 	IObject::Object_Remove();
 	if (IsTextMessageActive())
@@ -112,7 +112,7 @@ void ISilentHillTextMessageBound::Object_Remove() // FUNCTION: SHH 0x10d5a9a0
 
 
 
-void ISilentHillTextMessageBound::Prop_Serialize() // FUNCTION: SHH 0x10d5aa20
+void ISilentHillTextMessageBound::Prop_Serialize() // FUNCTION: SHH 0x10d5aa20 // FUNCTION: SHH360 0x82aa5ad8
 {
 	IBound::Prop_Serialize(); GetClassScriptDef()->Prop_AddGrpList_("Text Data List", m_dTextTagList, 32, 0, __FILE__, __LINE__)->SetHelpText("Entries in the strings file.");
 	GetClassScriptDef()->Prop_AddInstPtr("Trigger On Exit", m_pTriggerOnExit, 0)->SetHelpText("The object to trigger when message gets closed (intentionally or interrupted by an enemy)");
@@ -143,7 +143,7 @@ const char* ISilentHillTextMessageBound::SlayEd_QueryDrawSpriteID() // FUNCTION:
 	return "text";
 }
 
-void ISilentHillTextMessageBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10d5af20
+void ISilentHillTextMessageBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10d5af20 // STUB: SHH360 0x82aa2e20
 {
 	IBound::SlayEd_QueryDrawInfo(dList);
 
@@ -158,7 +158,7 @@ void ISilentHillTextMessageBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>
 	}
 }
 
-void ISilentHillTextMessageBound::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10d5b210
+void ISilentHillTextMessageBound::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10d5b210 // STUB: SHH360 0x82aa5e08
 {
 	if (!(managerFlags & 8))
 		return;
@@ -263,7 +263,7 @@ void ISilentHillTextMessageBound::Tick(const TGTickParams& params) // FUNCTION: 
 	}
 }
 
-void ISilentHillTextMessageBound::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x10d5b540
+void ISilentHillTextMessageBound::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x10d5b540 // FUNCTION: SHH360 0x82aa0250
 {
 	IBound::Event_Touch(params);
 	if (params.m_pObject != TGO::GetPlayer())
@@ -279,7 +279,7 @@ void ISilentHillTextMessageBound::Event_Touch(const TEventParams_Touch& params) 
 
 
 
-void ISilentHillTextMessageBound::Event_UnTouch(const TEventParams_UnTouch& params) // FUNCTION: SHH 0x10d5b5a0
+void ISilentHillTextMessageBound::Event_UnTouch(const TEventParams_UnTouch& params) // FUNCTION: SHH 0x10d5b5a0 // FUNCTION: SHH360 0x82aa1478
 {
 	IBound::Event_UnTouch(params);
 	if (params.m_pObject != TGO::GetPlayer())
@@ -295,7 +295,7 @@ void ISilentHillTextMessageBound::Event_UnTouch(const TEventParams_UnTouch& para
 
 
 
-void ISilentHillTextMessageBound::Trigger() // FUNCTION: SHH 0x10d5b610
+void ISilentHillTextMessageBound::Trigger() // FUNCTION: SHH 0x10d5b610 // FUNCTION: SHH360 0x82aa60e0
 {
 	IBound::Trigger();
 	m_bUnderLDControl = true;
@@ -305,14 +305,14 @@ void ISilentHillTextMessageBound::Trigger() // FUNCTION: SHH 0x10d5b610
 
 
 
-void ISilentHillTextMessageBound::UnTrigger() // FUNCTION: SHH 0x10d5b640
+void ISilentHillTextMessageBound::UnTrigger() // FUNCTION: SHH 0x10d5b640 // FUNCTION: SHH360 0x82aa1508
 {
 	// This override also calls the base Trigger handler.
 	IBound::Trigger();
 	Deactivate();
 	DisableMessageTick();
 }
-void ISilentHillTextMessageBound::Activate() // FUNCTION: SHH 0x10d5b670
+void ISilentHillTextMessageBound::Activate() // FUNCTION: SHH 0x10d5b670 // STUB: SHH360 0x82aa51c0
 {
 	if (m_bActive)
 		return;
@@ -362,7 +362,7 @@ void ISilentHillTextMessageBound::Activate() // FUNCTION: SHH 0x10d5b670
 }
 
 
-void ISilentHillTextMessageBound::Deactivate() // FUNCTION: SHH 0x10d5b920
+void ISilentHillTextMessageBound::Deactivate() // FUNCTION: SHH 0x10d5b920 // FUNCTION: SHH360 0x82aa02c0
 {
 	if (!m_bActive)
 		return;
@@ -385,7 +385,7 @@ void ISilentHillTextMessageBound::Deactivate() // FUNCTION: SHH 0x10d5b920
 		GlobalSendTrigger(m_pTriggerOnExit.GetPtr(), false, 0, false, 0, false);
 }
 
-void ISilentHillTextMessageBound::SetupInspectItem() // FUNCTION: SHH 0x10d5b9e0
+void ISilentHillTextMessageBound::SetupInspectItem() // FUNCTION: SHH 0x10d5b9e0 // STUB: SHH360 0x82a9f508
 {
 	if (!m_pLinkedObject.GetPtr())
 		return;
@@ -412,7 +412,7 @@ void ISilentHillTextMessageBound::SetupInspectItem() // FUNCTION: SHH 0x10d5b9e0
 
 }
 
-void ISilentHillTextMessageBound::ClearInspectItem() // FUNCTION: SHH 0x10d5bb60
+void ISilentHillTextMessageBound::ClearInspectItem() // FUNCTION: SHH 0x10d5bb60 // FUNCTION: SHH360 0x82a9ebc8
 {
 	if (!m_pLinkedObject.GetPtr())
 		return;
@@ -422,7 +422,7 @@ void ISilentHillTextMessageBound::ClearInspectItem() // FUNCTION: SHH 0x10d5bb60
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->UntriggerInspectionMesh();
 }
 
-void ISilentHillTextMessageBound::RemovePlayerControl() // FUNCTION: SHH 0x10d5bba0
+void ISilentHillTextMessageBound::RemovePlayerControl() // FUNCTION: SHH 0x10d5bba0 // STUB: SHH360 0x82a9d0f8
 {
 	if (!m_bImmobilizePlayer) return;
 
@@ -440,7 +440,7 @@ void ISilentHillTextMessageBound::RemovePlayerControl() // FUNCTION: SHH 0x10d5b
 	}
 }
 
-void ISilentHillTextMessageBound::ReturnPlayerControl() // FUNCTION: SHH 0x10d5bcc0
+void ISilentHillTextMessageBound::ReturnPlayerControl() // FUNCTION: SHH 0x10d5bcc0 // STUB: SHH360 0x82a9d160
 {
 	if (!m_bImmobilizePlayer) return;
 
@@ -451,7 +451,7 @@ void ISilentHillTextMessageBound::ReturnPlayerControl() // FUNCTION: SHH 0x10d5b
 	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(nInputStream, false, false);
 }
 
-void ISilentHillTextMessageBound::StartScreenBlur() // FUNCTION: SHH 0x10d5bd20
+void ISilentHillTextMessageBound::StartScreenBlur() // FUNCTION: SHH 0x10d5bd20 // STUB: SHH360 0x82a9d1c8
 {
 	if (!m_bBlurScreen)
 		return;
@@ -459,7 +459,7 @@ void ISilentHillTextMessageBound::StartScreenBlur() // FUNCTION: SHH 0x10d5bd20
 	static_cast<TXMLSpecialFXManager*>(TXMLSpecialFXManager::GetSingleton())->SetTriggerableEffect("SFX_DepthOfField", "InvestigationBlur_UI", INVESTIGATION_BLUR_CHANNEL);
 }
 
-void ISilentHillTextMessageBound::ClearScreenBlur() // FUNCTION: SHH 0x10d5bd60
+void ISilentHillTextMessageBound::ClearScreenBlur() // FUNCTION: SHH 0x10d5bd60 // FUNCTION: SHH360 0x82a9d228
 {
 	if (!m_bBlurScreen)
 		return;
@@ -467,17 +467,17 @@ void ISilentHillTextMessageBound::ClearScreenBlur() // FUNCTION: SHH 0x10d5bd60
 	static_cast<TXMLSpecialFXManager*>(TXMLSpecialFXManager::GetSingleton())->ClearEffectChannel(INVESTIGATION_BLUR_CHANNEL);
 }
 
-void ISilentHillTextMessageBound::EnableMessageTick() // FUNCTION: SHH 0x10d5bd90
+void ISilentHillTextMessageBound::EnableMessageTick() // FUNCTION: SHH 0x10d5bd90 // FUNCTION: SHH360 0x82a9d260
 {
 	SetManagerFlags(managerFlags | MANAGERFLAG_UNK8);
 }
 
-void ISilentHillTextMessageBound::DisableMessageTick() // FUNCTION: SHH 0x10d5bdb0
+void ISilentHillTextMessageBound::DisableMessageTick() // FUNCTION: SHH 0x10d5bdb0 // FUNCTION: SHH360 0x82a9d270
 {
 	SetManagerFlags(managerFlags & ~MANAGERFLAG_UNK8);
 }
 
-void ISilentHillTextMessageBound::EnableActionPrompt() // FUNCTION: SHH 0x10d5bdd0
+void ISilentHillTextMessageBound::EnableActionPrompt() // FUNCTION: SHH 0x10d5bdd0 // FUNCTION: SHH360 0x82a9f658
 {
 	if (m_actionPromptTag.IsEmpty())
 		return;
@@ -492,14 +492,14 @@ void ISilentHillTextMessageBound::EnableActionPrompt() // FUNCTION: SHH 0x10d5bd
 }
 
 
-void ISilentHillTextMessageBound::DisableActionPrompt() // FUNCTION: SHH 0x10d5bef0
+void ISilentHillTextMessageBound::DisableActionPrompt() // FUNCTION: SHH 0x10d5bef0 // FUNCTION: SHH360 0x82a9d280
 {
 	if (m_actionPromptTag.IsEmpty())
 		return;
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->TextMessage_Remove(m_actionPromptTag);
 }
 
-bool ISilentHillTextMessageBound::IsActionPromptDisplaying() // FUNCTION: SHH 0x10d5bf70
+bool ISilentHillTextMessageBound::IsActionPromptDisplaying() // FUNCTION: SHH 0x10d5bf70 // FUNCTION: SHH360 0x82a9d2f8
 {
 	if (m_actionPromptTag.IsEmpty())
 		return false;
@@ -513,7 +513,7 @@ bool ISilentHillTextMessageBound::IsActionPromptDisplaying() // FUNCTION: SHH 0x
 	return false;
 }
 
-void ISilentHillTextMessageBound::QueueTextMessage() // FUNCTION: SHH 0x10d5c030
+void ISilentHillTextMessageBound::QueueTextMessage() // FUNCTION: SHH 0x10d5c030 // FUNCTION: SHH360 0x82a9f750
 {
 	if (m_currentIndex >= m_dTextTagList.Length())
 		return;
@@ -521,7 +521,7 @@ void ISilentHillTextMessageBound::QueueTextMessage() // FUNCTION: SHH 0x10d5c030
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->TextMessage_Queue(m_dTextTagList[m_currentIndex].Tag, m_dTextTagList[m_currentIndex].ColorName, m_dTextTagList[m_currentIndex].TimeToDisplay, m_dTextTagList[m_currentIndex].Location, 3, false);
 }
 
-void ISilentHillTextMessageBound::RemoveTextMessage() // FUNCTION: SHH 0x10d5c140
+void ISilentHillTextMessageBound::RemoveTextMessage() // FUNCTION: SHH 0x10d5c140 // FUNCTION: SHH360 0x82a9f828
 {
 	if (m_currentIndex >= m_dTextTagList.Length())
 		return;
@@ -529,7 +529,7 @@ void ISilentHillTextMessageBound::RemoveTextMessage() // FUNCTION: SHH 0x10d5c14
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->TextMessage_Remove(m_dTextTagList[m_currentIndex].Tag);
 }
 
-void ISilentHillTextMessageBound::DeactivateThroughPlayerAction() // FUNCTION: SHH 0x10d5c1c0
+void ISilentHillTextMessageBound::DeactivateThroughPlayerAction() // FUNCTION: SHH 0x10d5c1c0 // FUNCTION: SHH360 0x82aa03b0
 {
 	Deactivate();
 
@@ -540,7 +540,7 @@ void ISilentHillTextMessageBound::DeactivateThroughPlayerAction() // FUNCTION: S
 		GlobalSendTrigger(m_pTriggerOnFinished.GetPtr(), false, 0, false, 0, false);
 }
 
-void ISilentHillTextMessageBound::IncrementCurrentIndex() // FUNCTION: SHH 0x10d5c250
+void ISilentHillTextMessageBound::IncrementCurrentIndex() // FUNCTION: SHH 0x10d5c250 // FUNCTION: SHH360 0x82aa0440
 {
 
 	if (m_dTextTagList.Length() != 0 && !static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->TextMessage_IsCurrent(m_dTextTagList[m_currentIndex].Tag))
@@ -565,7 +565,7 @@ void ISilentHillTextMessageBound::IncrementCurrentIndex() // FUNCTION: SHH 0x10d
 
 	QueueTextMessage();
 }
-void ISilentHillTextMessageBound::DecrementCurrentIndex() // FUNCTION: SHH 0x10d5c340
+void ISilentHillTextMessageBound::DecrementCurrentIndex() // FUNCTION: SHH 0x10d5c340 // FUNCTION: SHH360 0x82a9f890
 {
 
 	if (m_dTextTagList.Length() != 0 && !static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->TextMessage_IsCurrent(m_dTextTagList[m_currentIndex].Tag))
@@ -583,12 +583,12 @@ void ISilentHillTextMessageBound::DecrementCurrentIndex() // FUNCTION: SHH 0x10d
 	QueueTextMessage();
 }
 
-void ISilentHillTextMessageBound::ResetCurrentIndex() // FUNCTION: SHH 0x10d5c3f0
+void ISilentHillTextMessageBound::ResetCurrentIndex() // FUNCTION: SHH 0x10d5c3f0 // FUNCTION: SHH360 0x82a9d3d0
 {
 	m_currentIndex = 0;
 }
 
-void ISilentHillTextMessageBound::EnableHelpButtons() // FUNCTION: SHH 0x10d5c410
+void ISilentHillTextMessageBound::EnableHelpButtons() // FUNCTION: SHH 0x10d5c410 // STUB: SHH360 0x82aa4710
 {
 	if (!m_bImmobilizePlayer)
 		return;
@@ -602,7 +602,7 @@ void ISilentHillTextMessageBound::EnableHelpButtons() // FUNCTION: SHH 0x10d5c41
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->HelpButton_Activate(dButtons);
 }
 
-void ISilentHillTextMessageBound::DisableHelpButtons() // FUNCTION: SHH 0x10d5c5f0
+void ISilentHillTextMessageBound::DisableHelpButtons() // FUNCTION: SHH 0x10d5c5f0 // FUNCTION: SHH360 0x82a9d3e8
 {
 	if (!m_bImmobilizePlayer)
 		return;
@@ -613,7 +613,7 @@ void ISilentHillTextMessageBound::DisableHelpButtons() // FUNCTION: SHH 0x10d5c5
 		static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->HelpButton_Deactivate(1);
 }
 
-void ISilentHillTextMessageBound::EnableBackgroundVeil() // FUNCTION: SHH 0x10d5c650
+void ISilentHillTextMessageBound::EnableBackgroundVeil() // FUNCTION: SHH 0x10d5c650 // FUNCTION: SHH360 0x82a9d450
 {
 	_UI::TUIScreenItem* pScreenItem = static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetScreenItem("TextMessage_Background");
 
@@ -621,7 +621,7 @@ void ISilentHillTextMessageBound::EnableBackgroundVeil() // FUNCTION: SHH 0x10d5
 		pScreenItem->SetVisible(true);
 }
 
-void ISilentHillTextMessageBound::DisableBackgroundVeil() // FUNCTION: SHH 0x10d5c6f0
+void ISilentHillTextMessageBound::DisableBackgroundVeil() // FUNCTION: SHH 0x10d5c6f0 // FUNCTION: SHH360 0x82a9d4d8
 {
 	_UI::TUIScreenItem* pScreenItem = static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetScreenItem("TextMessage_Background");
 
@@ -629,12 +629,12 @@ void ISilentHillTextMessageBound::DisableBackgroundVeil() // FUNCTION: SHH 0x10d
 		pScreenItem->SetVisible(false);
 }
 
-bool ISilentHillTextMessageBound::IsTextMessageActive() // FUNCTION: SHH 0x10d5c790
+bool ISilentHillTextMessageBound::IsTextMessageActive() // FUNCTION: SHH 0x10d5c790 // FUNCTION: SHH360 0x82a9d560
 {
 	return m_bActive;
 }
 
-bool ISilentHillTextMessageBound::CheckActionButton() // FUNCTION: SHH 0x10d5c7b0
+bool ISilentHillTextMessageBound::CheckActionButton() // FUNCTION: SHH 0x10d5c7b0 // STUB: SHH360 0x82a9d568
 {
 	unsigned char inputStream = static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream);
 
@@ -643,7 +643,7 @@ bool ISilentHillTextMessageBound::CheckActionButton() // FUNCTION: SHH 0x10d5c7b
 	return false;
 }
 
-bool ISilentHillTextMessageBound::CheckBackButton() // FUNCTION: SHH 0x10d5c7f0
+bool ISilentHillTextMessageBound::CheckBackButton() // FUNCTION: SHH 0x10d5c7f0 // STUB: SHH360 0x82a9d5b8
 {
 	if (m_bCannotExitManually)
 		return false;
@@ -658,7 +658,7 @@ bool ISilentHillTextMessageBound::CheckBackButton() // FUNCTION: SHH 0x10d5c7f0
 	return false;
 }
 
-void ISilentHillTextMessageBound::HandleStickInput() // FUNCTION: SHH 0x10d5c860
+void ISilentHillTextMessageBound::HandleStickInput() // FUNCTION: SHH 0x10d5c860 // STUB: SHH360 0x82aa0510
 {
 	enum { PREVIOUS_MESSAGE_BUTTON = 0x26, NEXT_MESSAGE_BUTTON = 0x27, PREVIOUS_MESSAGE_STICK = 0x2a, NEXT_MESSAGE_STICK = 0x2b };
 	if (!m_bAllowStickInput)
@@ -675,7 +675,7 @@ void ISilentHillTextMessageBound::HandleStickInput() // FUNCTION: SHH 0x10d5c860
 
 }
 
-bool ISilentHillTextMessageBound::CheckOrientation() // FUNCTION: SHH 0x10d5c910
+bool ISilentHillTextMessageBound::CheckOrientation() // FUNCTION: SHH 0x10d5c910 // STUB: SHH360 0x82a9ec10
 {
 	IObject* pPlayer = TGO::GetPlayer();
 
@@ -696,9 +696,9 @@ bool ISilentHillTextMessageBound::CheckOrientation() // FUNCTION: SHH 0x10d5c910
 	return true;
 }
 
-INSTANCE_IMPLEMENT(ISHTextMessageBoundManager, IEntity) // FUNCTION: SHH 0x10d5ca50 // FUNCTION: SHH 0x10d5ca60 // FUNCTION: SHH 0x10d5ca70 // FUNCTION: SHH 0x10d5ca80 // FUNCTION: SHH 0x10d5ca90
+INSTANCE_IMPLEMENT(ISHTextMessageBoundManager, IEntity) // FUNCTION: SHH 0x10d5ca50 // FUNCTION: SHH 0x10d5ca60 // FUNCTION: SHH 0x10d5ca70 // FUNCTION: SHH 0x10d5ca80 // FUNCTION: SHH 0x10d5ca90 // FUNCTION: SHH360 0x82a9d638 // FUNCTION: SHH360 0x82a9d648 // FUNCTION: SHH360 0x82a9d658 // FUNCTION: SHH360 0x82a9d660 // STUB: SHH360 0x82a9d670
 
-ISHTextMessageBoundManager::ISHTextMessageBoundManager() // FUNCTION: SHH 0x10d5cad0
+ISHTextMessageBoundManager::ISHTextMessageBoundManager() // FUNCTION: SHH 0x10d5cad0 // FUNCTION: SHH360 0x82aa7910
 {
 	managerFlags |= MANAGERFLAG_UNK2000000 | MANAGERFLAG_UNK8;
 	m_bInitialized = false;
@@ -760,14 +760,14 @@ ISHTextMessageBoundManager::ISHTextMessageBoundManager() // FUNCTION: SHH 0x10d5
 
 
 
-void ISHTextMessageBoundManager::Prop_Serialize() // FUNCTION: SHH 0x10d5cb70
+void ISHTextMessageBoundManager::Prop_Serialize() // FUNCTION: SHH 0x10d5cb70 // STUB: SHH360 0x82aa9c40
 {
 	IObject::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddGrpList_("SectorData", m_dSectors, 256, 0, __FILE__, __LINE__);
 	GetClassScriptDef()->Prop_AddGrpList_("BoundData", m_dBounds, 256, 0, __FILE__, __LINE__);
 }
 
-bool ISHTextMessageBoundManager::SlayEd_BorrowData(IObject* pObject) // FUNCTION: SHH 0x10d5cc00
+bool ISHTextMessageBoundManager::SlayEd_BorrowData(IObject* pObject) // FUNCTION: SHH 0x10d5cc00 // STUB: SHH360 0x82aa98b8
 {
 	ISilentHillTextMessageBound* pBound = rtti_cast<ISilentHillTextMessageBound>(pObject);
 	if (!pBound)
@@ -831,7 +831,7 @@ bool ISHTextMessageBoundManager::SlayEd_BorrowData(IObject* pObject) // FUNCTION
 	return bAdded;
 }
 
-void ISHTextMessageBoundManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10d5d1a0
+void ISHTextMessageBoundManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10d5d1a0 // STUB: SHH360 0x82aa6e20
 {
 	IObject::Tick(params);
 	IObject* pPlayer = TGO::GetPlayer();
@@ -972,7 +972,7 @@ void ISHTextMessageBoundManager::Tick(const TGTickParams& params) // FUNCTION: S
 
 
 
-bool ISHTextMessageBoundManager::Init() // FUNCTION: SHH 0x10d5d840
+bool ISHTextMessageBoundManager::Init() // FUNCTION: SHH 0x10d5d840 // FUNCTION: SHH360 0x82a9f938
 {
 	if (!IEntity::Init())
 		return false;
@@ -987,12 +987,12 @@ bool ISHTextMessageBoundManager::Init() // FUNCTION: SHH 0x10d5d840
 
 
 
-void TTextMessageBoundSector::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d5d8b0
+void TTextMessageBoundSector::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d5d8b0 // STUB: SHH360 0x82aa8ad8
 {
 	pScriptDef->Prop_AddGrpList_("HullData", m_dHulls, 256, 0, __FILE__, __LINE__);
 }
 
-void TTextMessageBoundHull::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d5d8f0
+void TTextMessageBoundHull::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d5d8f0 // FUNCTION: SHH360 0x82a9d6a0
 {
 	// Keep the original spelling of the serialized property.
 	pScriptDef->Prop_AddIntList("BoundIndicies", m_dBoundIndices, 256, 0, INT_MIN, INT_MAX);
@@ -1016,17 +1016,17 @@ void TTextMessageBoundHull::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: 
 
 
 
-TTextMessageBound::TTextMessageBound() // FUNCTION: SHH 0x10d5d930
+TTextMessageBound::TTextMessageBound() // FUNCTION: SHH 0x10d5d930 // FUNCTION: SHH360 0x82aa1588
 	: m_acceptableAngle(45.0f), m_linkedItemDepth(20.0f), m_linkedItemXRotation(0.0f), m_linkedItemYRotation(0.0f), m_linkedItemZRotation(0.0f), m_currentIndex(0),
 	  m_bDisplayAutomatically(false), m_bUnderLDControl(false), m_bImmobilizePlayer(false), m_bBlurScreen(false), m_bActive(false), m_bAllowStickInput(false), m_bRequiresBackButtonToExit(false), m_bCannotExitManually(false), m_bExitWhenCombatWheelActive(false), m_bExitWhenQuickInventoryActive(false), m_bCannotBackOut(false), m_TickEnabled(false), m_InBound(false)
 {}
 
-void TTextMessageBound::Init() // FUNCTION: SHH 0x10d5dae0
+void TTextMessageBound::Init() // FUNCTION: SHH 0x10d5dae0 // FUNCTION: SHH360 0x82a9ed78
 {
 	m_bound.Init();
 }
 
-void TTextMessageBound::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d5db00
+void TTextMessageBound::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d5db00 // STUB: SHH360 0x82aa6130
 {
 	pScriptDef->Prop_AddGrpList_("Text Data List", m_dTextTagList, 32, 0, __FILE__, __LINE__)->SetHelpText("Entries in the strings file.");
 	pScriptDef->Prop_AddInstPtr("Trigger On Exit", m_pTriggerOnExit, 0)->SetHelpText("The object to trigger when message gets closed (intentionally or interrupted by an enemy)");
@@ -1051,7 +1051,7 @@ void TTextMessageBound::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 
 	m_bound.Prop_Serialize(pScriptDef);
 }
 
-void TTextMessageBound::Tick(const TMatrix4& playerMatrix) // FUNCTION: SHH 0x10d5dee0
+void TTextMessageBound::Tick(const TMatrix4& playerMatrix) // FUNCTION: SHH 0x10d5dee0 // FUNCTION: SHH360 0x82aa6468
 {
 	if (m_bound.PointInBound(TVector(playerMatrix.rl)))
 	{
@@ -1164,7 +1164,7 @@ void TTextMessageBound::Tick(const TMatrix4& playerMatrix) // FUNCTION: SHH 0x10
 }
 
 
-void TTextMessageBound::Event_Touch() // FUNCTION: SHH 0x10d5e2f0
+void TTextMessageBound::Event_Touch() // FUNCTION: SHH 0x10d5e2f0 // FUNCTION: SHH360 0x82aa0648
 {
 	if (m_bActive)
 		return;
@@ -1179,7 +1179,7 @@ void TTextMessageBound::Event_Touch() // FUNCTION: SHH 0x10d5e2f0
 
 
 
-void TTextMessageBound::Event_UnTouch() // FUNCTION: SHH 0x10d5e330
+void TTextMessageBound::Event_UnTouch() // FUNCTION: SHH 0x10d5e330 // FUNCTION: SHH360 0x82aa1658
 {
 	if (m_bActive && m_bImmobilizePlayer)
 		return;
@@ -1193,19 +1193,19 @@ void TTextMessageBound::Event_UnTouch() // FUNCTION: SHH 0x10d5e330
 
 
 
-void TTextMessageBound::EnableMessageTick() // FUNCTION: SHH 0x10d5e380
+void TTextMessageBound::EnableMessageTick() // FUNCTION: SHH 0x10d5e380 // FUNCTION: SHH360 0x82a9d6e0
 {
 	m_TickEnabled = true;
 }
 
 
-void TTextMessageBound::DisableMessageTick() // FUNCTION: SHH 0x10d5e3a0
+void TTextMessageBound::DisableMessageTick() // FUNCTION: SHH 0x10d5e3a0 // FUNCTION: SHH360 0x82a9d6f0
 {
 	m_TickEnabled = false;
 }
 
 
-void TTextMessageBound::Activate() // FUNCTION: SHH 0x10d5e3c0
+void TTextMessageBound::Activate() // FUNCTION: SHH 0x10d5e3c0 // STUB: SHH360 0x82aa5418
 {
 	if (m_bActive)
 		return;
@@ -1256,7 +1256,7 @@ void TTextMessageBound::Activate() // FUNCTION: SHH 0x10d5e3c0
 }
 
 
-void TTextMessageBound::Deactivate() // FUNCTION: SHH 0x10d5e630
+void TTextMessageBound::Deactivate() // FUNCTION: SHH 0x10d5e630 // FUNCTION: SHH360 0x82aa0670
 {
 	if (!m_bActive)
 		return;
@@ -1276,7 +1276,7 @@ void TTextMessageBound::Deactivate() // FUNCTION: SHH 0x10d5e630
 		IObject::GlobalSendTrigger(m_pTriggerOnExit.GetPtr(), false, 0, false, 0, false);
 }
 
-void TTextMessageBound::SetupInspectItem() // FUNCTION: SHH 0x10d5e6e0
+void TTextMessageBound::SetupInspectItem() // FUNCTION: SHH 0x10d5e6e0 // STUB: SHH360 0x82a9fa48
 {
 	if (!m_pLinkedObject.GetPtr())
 		return;
@@ -1299,7 +1299,7 @@ void TTextMessageBound::SetupInspectItem() // FUNCTION: SHH 0x10d5e6e0
 	IStandard->base.pIF->pRes->EndStreamGroup();
 }
 
-void TTextMessageBound::ClearInspectItem() // FUNCTION: SHH 0x10d5e860
+void TTextMessageBound::ClearInspectItem() // FUNCTION: SHH 0x10d5e860 // FUNCTION: SHH360 0x82a9edb8
 {
 	if (!m_pLinkedObject.GetPtr())
 		return;
@@ -1309,7 +1309,7 @@ void TTextMessageBound::ClearInspectItem() // FUNCTION: SHH 0x10d5e860
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->UntriggerInspectionMesh();
 }
 
-void TTextMessageBound::RemovePlayerControl() // FUNCTION: SHH 0x10d5e8a0
+void TTextMessageBound::RemovePlayerControl() // FUNCTION: SHH 0x10d5e8a0 // STUB: SHH360 0x82a9d700
 {
 	if (!m_bImmobilizePlayer) return;
 
@@ -1327,7 +1327,7 @@ void TTextMessageBound::RemovePlayerControl() // FUNCTION: SHH 0x10d5e8a0
 	}
 }
 
-void TTextMessageBound::ReturnPlayerControl() // FUNCTION: SHH 0x10d5e9c0
+void TTextMessageBound::ReturnPlayerControl() // FUNCTION: SHH 0x10d5e9c0 // STUB: SHH360 0x82a9d768
 {
 	if (!m_bImmobilizePlayer) return;
 
@@ -1338,7 +1338,7 @@ void TTextMessageBound::ReturnPlayerControl() // FUNCTION: SHH 0x10d5e9c0
 	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->LockInputStream(nInputStream, false, false);
 }
 
-void TTextMessageBound::StartScreenBlur() // FUNCTION: SHH 0x10d5ea20
+void TTextMessageBound::StartScreenBlur() // FUNCTION: SHH 0x10d5ea20 // STUB: SHH360 0x82a9d7d0
 {
 	if (!m_bBlurScreen)
 		return;
@@ -1346,7 +1346,7 @@ void TTextMessageBound::StartScreenBlur() // FUNCTION: SHH 0x10d5ea20
 	static_cast<TXMLSpecialFXManager*>(TXMLSpecialFXManager::GetSingleton())->SetTriggerableEffect("SFX_DepthOfField", "InvestigationBlur_UI", INVESTIGATION_BLUR_CHANNEL);
 }
 
-void TTextMessageBound::ClearScreenBlur() // FUNCTION: SHH 0x10d5ea60
+void TTextMessageBound::ClearScreenBlur() // FUNCTION: SHH 0x10d5ea60 // FUNCTION: SHH360 0x82a9d830
 {
 	if (!m_bBlurScreen)
 		return;
@@ -1354,7 +1354,7 @@ void TTextMessageBound::ClearScreenBlur() // FUNCTION: SHH 0x10d5ea60
 	static_cast<TXMLSpecialFXManager*>(TXMLSpecialFXManager::GetSingleton())->ClearEffectChannel(INVESTIGATION_BLUR_CHANNEL);
 }
 
-void TTextMessageBound::EnableActionPrompt() // FUNCTION: SHH 0x10d5ea90
+void TTextMessageBound::EnableActionPrompt() // FUNCTION: SHH 0x10d5ea90 // FUNCTION: SHH360 0x82a9fb98
 {
 	if (m_actionPromptTag.IsEmpty())
 		return;
@@ -1369,14 +1369,14 @@ void TTextMessageBound::EnableActionPrompt() // FUNCTION: SHH 0x10d5ea90
 }
 
 
-void TTextMessageBound::DisableActionPrompt() // FUNCTION: SHH 0x10d5ebb0
+void TTextMessageBound::DisableActionPrompt() // FUNCTION: SHH 0x10d5ebb0 // FUNCTION: SHH360 0x82a9d868
 {
 	if (m_actionPromptTag.IsEmpty())
 		return;
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->TextMessage_Remove(m_actionPromptTag);
 }
 
-bool TTextMessageBound::IsActionPromptDisplaying() // FUNCTION: SHH 0x10d5ec30
+bool TTextMessageBound::IsActionPromptDisplaying() // FUNCTION: SHH 0x10d5ec30 // FUNCTION: SHH360 0x82a9d8e0
 {
 	if (m_actionPromptTag.IsEmpty())
 		return false;
@@ -1390,7 +1390,7 @@ bool TTextMessageBound::IsActionPromptDisplaying() // FUNCTION: SHH 0x10d5ec30
 	return false;
 }
 
-void TTextMessageBound::QueueTextMessage() // FUNCTION: SHH 0x10d5ecf0
+void TTextMessageBound::QueueTextMessage() // FUNCTION: SHH 0x10d5ecf0 // FUNCTION: SHH360 0x82a9fc98
 {
 	if (m_currentIndex >= m_dTextTagList.Length())
 		return;
@@ -1398,7 +1398,7 @@ void TTextMessageBound::QueueTextMessage() // FUNCTION: SHH 0x10d5ecf0
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->TextMessage_Queue(m_dTextTagList[m_currentIndex].Tag, m_dTextTagList[m_currentIndex].ColorName, m_dTextTagList[m_currentIndex].TimeToDisplay, m_dTextTagList[m_currentIndex].Location, 3, false);
 }
 
-void TTextMessageBound::RemoveTextMessage() // FUNCTION: SHH 0x10d5edf0
+void TTextMessageBound::RemoveTextMessage() // FUNCTION: SHH 0x10d5edf0 // FUNCTION: SHH360 0x82a9fd70
 {
 	if (m_currentIndex >= m_dTextTagList.Length())
 		return;
@@ -1407,7 +1407,7 @@ void TTextMessageBound::RemoveTextMessage() // FUNCTION: SHH 0x10d5edf0
 }
 
 
-void TTextMessageBound::DeactivateThroughPlayerAction() // FUNCTION: SHH 0x10d5ee70
+void TTextMessageBound::DeactivateThroughPlayerAction() // FUNCTION: SHH 0x10d5ee70 // FUNCTION: SHH360 0x82aa0748
 {
 	Deactivate();
 
@@ -1415,7 +1415,7 @@ void TTextMessageBound::DeactivateThroughPlayerAction() // FUNCTION: SHH 0x10d5e
 		IObject::GlobalSendTrigger(m_pTriggerOnFinished.GetPtr(), false, 0, false, 0, false);
 }
 
-void TTextMessageBound::IncrementCurrentIndex() // FUNCTION: SHH 0x10d5eee0
+void TTextMessageBound::IncrementCurrentIndex() // FUNCTION: SHH 0x10d5eee0 // FUNCTION: SHH360 0x82aa07b8
 {
 
 	if (m_dTextTagList.Length() != 0 && !static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->TextMessage_IsCurrent(m_dTextTagList[m_currentIndex].Tag))
@@ -1440,7 +1440,7 @@ void TTextMessageBound::IncrementCurrentIndex() // FUNCTION: SHH 0x10d5eee0
 	QueueTextMessage();
 }
 
-void TTextMessageBound::DecrementCurrentIndex() // FUNCTION: SHH 0x10d5efd0
+void TTextMessageBound::DecrementCurrentIndex() // FUNCTION: SHH 0x10d5efd0 // FUNCTION: SHH360 0x82a9fdd8
 {
 	if (m_dTextTagList.Length() != 0 && !static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->TextMessage_IsCurrent(m_dTextTagList[m_currentIndex].Tag))
 		return;
@@ -1453,12 +1453,12 @@ void TTextMessageBound::DecrementCurrentIndex() // FUNCTION: SHH 0x10d5efd0
 	QueueTextMessage();
 }
 
-void TTextMessageBound::ResetCurrentIndex() // FUNCTION: SHH 0x10d5f080
+void TTextMessageBound::ResetCurrentIndex() // FUNCTION: SHH 0x10d5f080 // FUNCTION: SHH360 0x82a9d9b8
 {
 	m_currentIndex = 0;
 }
 
-void TTextMessageBound::EnableHelpButtons() // FUNCTION: SHH 0x10d5f0a0
+void TTextMessageBound::EnableHelpButtons() // FUNCTION: SHH 0x10d5f0a0 // STUB: SHH360 0x82aa4878
 {
 	if (!m_bImmobilizePlayer)
 		return;
@@ -1472,7 +1472,7 @@ void TTextMessageBound::EnableHelpButtons() // FUNCTION: SHH 0x10d5f0a0
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->HelpButton_Activate(dButtons);
 }
 
-void TTextMessageBound::DisableHelpButtons() // FUNCTION: SHH 0x10d5f280
+void TTextMessageBound::DisableHelpButtons() // FUNCTION: SHH 0x10d5f280 // FUNCTION: SHH360 0x82a9d9c8
 {
 	if (!m_bImmobilizePlayer)
 		return;
@@ -1483,7 +1483,7 @@ void TTextMessageBound::DisableHelpButtons() // FUNCTION: SHH 0x10d5f280
 		static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->HelpButton_Deactivate(1);
 }
 
-void TTextMessageBound::EnableBackgroundVeil() // FUNCTION: SHH 0x10d5f2e0
+void TTextMessageBound::EnableBackgroundVeil() // FUNCTION: SHH 0x10d5f2e0 // FUNCTION: SHH360 0x82a9da30
 {
 	_UI::TUIScreenItem* pScreenItem = static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetScreenItem("TextMessage_Background");
 
@@ -1491,7 +1491,7 @@ void TTextMessageBound::EnableBackgroundVeil() // FUNCTION: SHH 0x10d5f2e0
 		pScreenItem->SetVisible(true);
 }
 
-void TTextMessageBound::DisableBackgroundVeil() // FUNCTION: SHH 0x10d5f380
+void TTextMessageBound::DisableBackgroundVeil() // FUNCTION: SHH 0x10d5f380 // FUNCTION: SHH360 0x82a9dab8
 {
 	_UI::TUIScreenItem* pScreenItem = static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetScreenItem("TextMessage_Background");
 
@@ -1499,12 +1499,12 @@ void TTextMessageBound::DisableBackgroundVeil() // FUNCTION: SHH 0x10d5f380
 		pScreenItem->SetVisible(false);
 }
 
-bool TTextMessageBound::IsTextMessageActive() // FUNCTION: SHH 0x10d5f420
+bool TTextMessageBound::IsTextMessageActive() // FUNCTION: SHH 0x10d5f420 // FUNCTION: SHH360 0x82a9db40
 {
 	return m_bActive;
 }
 
-bool TTextMessageBound::CheckActionButton() // FUNCTION: SHH 0x10d5f440
+bool TTextMessageBound::CheckActionButton() // FUNCTION: SHH 0x10d5f440 // STUB: SHH360 0x82a9db48
 {
 	unsigned char inputStream = static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream);
 
@@ -1516,7 +1516,7 @@ bool TTextMessageBound::CheckActionButton() // FUNCTION: SHH 0x10d5f440
 
 
 
-bool TTextMessageBound::CheckBackButton() // FUNCTION: SHH 0x10d5f480
+bool TTextMessageBound::CheckBackButton() // FUNCTION: SHH 0x10d5f480 // STUB: SHH360 0x82a9db98
 {
 	if (m_bCannotExitManually)
 		return false;
@@ -1534,7 +1534,7 @@ bool TTextMessageBound::CheckBackButton() // FUNCTION: SHH 0x10d5f480
 
 
 
-void TTextMessageBound::HandleStickInput() // FUNCTION: SHH 0x10d5f4f0
+void TTextMessageBound::HandleStickInput() // FUNCTION: SHH 0x10d5f4f0 // STUB: SHH360 0x82aa0888
 {
 	enum { PREVIOUS_MESSAGE_BUTTON = 0x26, NEXT_MESSAGE_BUTTON = 0x27, PREVIOUS_MESSAGE_STICK = 0x2a, NEXT_MESSAGE_STICK = 0x2b };
 	if (!m_bAllowStickInput)
@@ -1548,7 +1548,7 @@ void TTextMessageBound::HandleStickInput() // FUNCTION: SHH 0x10d5f4f0
 		IncrementCurrentIndex();
 }
 
-bool TTextMessageBound::CheckOrientation(const TMatrix4& playerMatrix) // FUNCTION: SHH 0x10d5f5a0
+bool TTextMessageBound::CheckOrientation(const TMatrix4& playerMatrix) // FUNCTION: SHH 0x10d5f5a0 // STUB: SHH360 0x82a9ee00
 {
 	TVector playerFacing = playerMatrix.rz;
 	TVector boundFacing = m_bound.m_matrix.rz;
@@ -1567,7 +1567,7 @@ bool TTextMessageBound::CheckOrientation(const TMatrix4& playerMatrix) // FUNCTI
 	return true;
 }
 
-void TTextMessageBound::SetData(ISilentHillTextMessageBound* pBound) // FUNCTION: SHH 0x10d5f6d0
+void TTextMessageBound::SetData(ISilentHillTextMessageBound* pBound) // FUNCTION: SHH 0x10d5f6d0 // FUNCTION: SHH360 0x82aa49e0
 {
 	if (!pBound)
 		return;
@@ -1606,7 +1606,7 @@ void TTextMessageBound::SetData(ISilentHillTextMessageBound* pBound) // FUNCTION
 	m_bound.m_matrix = pBound->Mtx_GetWorld();
 }
 
-bool TBoundInfo::PointInBound(const TVector& point) // FUNCTION: SHH 0x10d5f910
+bool TBoundInfo::PointInBound(const TVector& point) // FUNCTION: SHH 0x10d5f910 // FUNCTION: SHH360 0x82a9ef40
 {
 	float fXZFudge = 15.0f;
 	float fYFudge = 60.0f;
@@ -1653,7 +1653,7 @@ bool TBoundInfo::PointInBound(const TVector& point) // FUNCTION: SHH 0x10d5f910
 	}
 }
 
-void TBoundInfo::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d5fda0
+void TBoundInfo::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d5fda0 // FUNCTION: SHH360 0x82a9dc10
 {
 	pScriptDef->Prop_AddFlt("Bound Radius", m_BoundRadius, 0, -1.0e38f, 1.0e38f);
 	pScriptDef->Prop_AddFlt("Bound Width", m_BoundWidth, 0, -1.0e38f, 1.0e38f);
@@ -1663,7 +1663,7 @@ void TBoundInfo::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d5f
 	pScriptDef->Prop_AddTfm("Matrix", m_matrix, 0);
 }
 
-void TBoundInfo::Init() // FUNCTION: SHH 0x10d5feb0
+void TBoundInfo::Init() // FUNCTION: SHH 0x10d5feb0 // FUNCTION: SHH360 0x82a9dd68
 {
 	m_BoundRadiusSq = m_BoundRadius * m_BoundRadius;
 	m_BoundHalfWidth = m_BoundWidth * 0.5f;
@@ -1685,413 +1685,413 @@ struct TTextMessageBoundHull;
 struct TTextMessageBoundSector;
 struct TTextMessageBound;
 
-// FUNCTION: SHH 0x10d61a30 ??0?$TArray@UTTextMessageBoundData@@@@QAE@XZ
+// FUNCTION: SHH 0x10d61a30 ??0?$TArray@UTTextMessageBoundData@@@@QAE@XZ // FUNCTION: SHH360 0x82a9e098
 template TArray<TTextMessageBoundData>::TArray();
-// FUNCTION: SHH 0x10d61ab0 ??1?$TArray@UTTextMessageBoundData@@@@UAE@XZ
+// FUNCTION: SHH 0x10d61ab0 ??1?$TArray@UTTextMessageBoundData@@@@UAE@XZ // FUNCTION: SHH360 0x82aa0960
 template TArray<TTextMessageBoundData>::~TArray();
-// FUNCTION: SHH 0x10d61bb0 ?Clear@?$TArray@UTTextMessageBoundData@@@@QAEXXZ
+// FUNCTION: SHH 0x10d61bb0 ?Clear@?$TArray@UTTextMessageBoundData@@@@QAEXXZ // FUNCTION: SHH360 0x82aa0a08
 template void TArray<TTextMessageBoundData>::Clear();
-// FUNCTION: SHH 0x10d61c40 ?OnHeapSwitch@?$TArray@UTTextMessageBoundData@@@@UAEXXZ
+// FUNCTION: SHH 0x10d61c40 ?OnHeapSwitch@?$TArray@UTTextMessageBoundData@@@@UAEXXZ // FUNCTION: SHH360 0x82a9e0f0
 template void TArray<TTextMessageBoundData>::OnHeapSwitch();
-// FUNCTION: SHH 0x10d61c80 ?OnHeapReset@?$TArray@UTTextMessageBoundData@@@@UAEXXZ
+// FUNCTION: SHH 0x10d61c80 ?OnHeapReset@?$TArray@UTTextMessageBoundData@@@@UAEXXZ // FUNCTION: SHH360 0x82aa0a98
 template void TArray<TTextMessageBoundData>::OnHeapReset();
-// FUNCTION: SHH 0x10d61d50 ?Add@?$TArray@UTTextMessageBoundData@@@@QAEHABUTTextMessageBoundData@@@Z
+// FUNCTION: SHH 0x10d61d50 ?Add@?$TArray@UTTextMessageBoundData@@@@QAEHABUTTextMessageBoundData@@@Z // FUNCTION: SHH360 0x82aa2f80
 template int TArray<TTextMessageBoundData>::Add(TTextMessageBoundData const&);
-// FUNCTION: SHH 0x10d61f00 ??0?$TArray@UTTextMessageBoundHull@@@@QAE@XZ
+// FUNCTION: SHH 0x10d61f00 ??0?$TArray@UTTextMessageBoundHull@@@@QAE@XZ // FUNCTION: SHH360 0x82a9e118
 template TArray<TTextMessageBoundHull>::TArray();
-// FUNCTION: SHH 0x10d61f80 ??1?$TArray@UTTextMessageBoundHull@@@@UAE@XZ
+// FUNCTION: SHH 0x10d61f80 ??1?$TArray@UTTextMessageBoundHull@@@@UAE@XZ // FUNCTION: SHH360 0x82aa4b30
 template TArray<TTextMessageBoundHull>::~TArray();
-// FUNCTION: SHH 0x10d62080 ?Clear@?$TArray@UTTextMessageBoundHull@@@@QAEXXZ
+// FUNCTION: SHH 0x10d62080 ?Clear@?$TArray@UTTextMessageBoundHull@@@@QAEXXZ // FUNCTION: SHH360 0x82aa4bd0
 template void TArray<TTextMessageBoundHull>::Clear();
-// FUNCTION: SHH 0x10d62110 ?OnHeapSwitch@?$TArray@UTTextMessageBoundHull@@@@UAEXXZ
+// FUNCTION: SHH 0x10d62110 ?OnHeapSwitch@?$TArray@UTTextMessageBoundHull@@@@UAEXXZ // FUNCTION: SHH360 0x82a9e170
 template void TArray<TTextMessageBoundHull>::OnHeapSwitch();
-// FUNCTION: SHH 0x10d62150 ?OnHeapReset@?$TArray@UTTextMessageBoundHull@@@@UAEXXZ
+// FUNCTION: SHH 0x10d62150 ?OnHeapReset@?$TArray@UTTextMessageBoundHull@@@@UAEXXZ // FUNCTION: SHH360 0x82aa4c58
 template void TArray<TTextMessageBoundHull>::OnHeapReset();
-// FUNCTION: SHH 0x10d62220 ?SetLength@?$TArray@UTTextMessageBoundHull@@@@QAEXHABUTTextMessageBoundHull@@@Z
+// FUNCTION: SHH 0x10d62220 ?SetLength@?$TArray@UTTextMessageBoundHull@@@@QAEXHABUTTextMessageBoundHull@@@Z // FUNCTION: SHH360 0x82aa7ff0
 template void TArray<TTextMessageBoundHull>::SetLength(int, TTextMessageBoundHull const&);
-// FUNCTION: SHH 0x10d62370 ??0?$TArray@UTTextMessageBoundSector@@@@QAE@XZ
+// FUNCTION: SHH 0x10d62370 ??0?$TArray@UTTextMessageBoundSector@@@@QAE@XZ // FUNCTION: SHH360 0x82a9e190
 template TArray<TTextMessageBoundSector>::TArray();
-// FUNCTION: SHH 0x10d623f0 ??1?$TArray@UTTextMessageBoundSector@@@@UAE@XZ
+// FUNCTION: SHH 0x10d623f0 ??1?$TArray@UTTextMessageBoundSector@@@@UAE@XZ // FUNCTION: SHH360 0x82aa7488
 template TArray<TTextMessageBoundSector>::~TArray();
-// FUNCTION: SHH 0x10d624f0 ?Clear@?$TArray@UTTextMessageBoundSector@@@@QAEXXZ
+// FUNCTION: SHH 0x10d624f0 ?Clear@?$TArray@UTTextMessageBoundSector@@@@QAEXXZ // FUNCTION: SHH360 0x82aa7528
 template void TArray<TTextMessageBoundSector>::Clear();
-// FUNCTION: SHH 0x10d62580 ?OnHeapSwitch@?$TArray@UTTextMessageBoundSector@@@@UAEXXZ
+// FUNCTION: SHH 0x10d62580 ?OnHeapSwitch@?$TArray@UTTextMessageBoundSector@@@@UAEXXZ // FUNCTION: SHH360 0x82a9e1e8
 template void TArray<TTextMessageBoundSector>::OnHeapSwitch();
-// FUNCTION: SHH 0x10d625c0 ?OnHeapReset@?$TArray@UTTextMessageBoundSector@@@@UAEXXZ
+// FUNCTION: SHH 0x10d625c0 ?OnHeapReset@?$TArray@UTTextMessageBoundSector@@@@UAEXXZ // FUNCTION: SHH360 0x82aa75b0
 template void TArray<TTextMessageBoundSector>::OnHeapReset();
-// FUNCTION: SHH 0x10d62690 ?SetLength@?$TArray@UTTextMessageBoundSector@@@@QAEXHABUTTextMessageBoundSector@@@Z
+// FUNCTION: SHH 0x10d62690 ?SetLength@?$TArray@UTTextMessageBoundSector@@@@QAEXHABUTTextMessageBoundSector@@@Z // FUNCTION: SHH360 0x82aa9410
 template void TArray<TTextMessageBoundSector>::SetLength(int, TTextMessageBoundSector const&);
-// FUNCTION: SHH 0x10d63160 ?At@?$TArray@UTTextMessageBoundData@@@@QAEAAUTTextMessageBoundData@@H@Z
+// FUNCTION: SHH 0x10d63160 ?At@?$TArray@UTTextMessageBoundData@@@@QAEAAUTTextMessageBoundData@@H@Z // FUNCTION: SHH360 0x82a9e388
 template TTextMessageBoundData& TArray<TTextMessageBoundData>::At(int);
-// FUNCTION: SHH 0x10d63250 ?Expand@?$TArray@UTTextMessageBoundData@@@@AAEXH@Z
+// FUNCTION: SHH 0x10d63250 ?Expand@?$TArray@UTTextMessageBoundData@@@@AAEXH@Z // STUB: SHH360 0x82aa17b8
 template void TArray<TTextMessageBoundData>::Expand(int);
-// FUNCTION: SHH 0x10d632f0 ?MoveToNewBuffer@?$TArray@UTTextMessageBoundData@@@@AAEXXZ
+// FUNCTION: SHH 0x10d632f0 ?MoveToNewBuffer@?$TArray@UTTextMessageBoundData@@@@AAEXXZ // FUNCTION: SHH360 0x82aa0d00
 template void TArray<TTextMessageBoundData>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10d633d0 ??$Destroy@PAUTTextMessageBoundData@@@opt@@YAXPAUTTextMessageBoundData@@0@Z
+// FUNCTION: SHH 0x10d633d0 ??$Destroy@PAUTTextMessageBoundData@@@opt@@YAXPAUTTextMessageBoundData@@0@Z // FUNCTION: SHH360 0x82a9fe80
 template void opt::Destroy<TTextMessageBoundData*>(TTextMessageBoundData*, TTextMessageBoundData*);
-// FUNCTION: SHH 0x10d63480 ??0?$TArray@UTTextMessageBoundHull@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10d63480 ??0?$TArray@UTTextMessageBoundHull@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82aa85c8
 template TArray<TTextMessageBoundHull>::TArray(TArray<TTextMessageBoundHull> const&);
-// FUNCTION: SHH 0x10d63550 ?At@?$TArray@UTTextMessageBoundHull@@@@QAEAAUTTextMessageBoundHull@@H@Z
+// FUNCTION: SHH 0x10d63550 ?At@?$TArray@UTTextMessageBoundHull@@@@QAEAAUTTextMessageBoundHull@@H@Z // FUNCTION: SHH360 0x82a9e440
 template TTextMessageBoundHull& TArray<TTextMessageBoundHull>::At(int);
-// FUNCTION: SHH 0x10d63640 ?Erase@?$TArray@UTTextMessageBoundHull@@@@QAEXPAUTTextMessageBoundHull@@0@Z
+// FUNCTION: SHH 0x10d63640 ?Erase@?$TArray@UTTextMessageBoundHull@@@@QAEXPAUTTextMessageBoundHull@@0@Z // FUNCTION: SHH360 0x82aa67b8
 template void TArray<TTextMessageBoundHull>::Erase(TTextMessageBoundHull*, TTextMessageBoundHull*);
-// FUNCTION: SHH 0x10d63720 ?Expand@?$TArray@UTTextMessageBoundHull@@@@AAEXH@Z
+// FUNCTION: SHH 0x10d63720 ?Expand@?$TArray@UTTextMessageBoundHull@@@@AAEXH@Z // STUB: SHH360 0x82aa7c90
 template void TArray<TTextMessageBoundHull>::Expand(int);
-// FUNCTION: SHH 0x10d637c0 ??$Destroy@PAUTTextMessageBoundHull@@@opt@@YAXPAUTTextMessageBoundHull@@0@Z
+// FUNCTION: SHH 0x10d637c0 ??$Destroy@PAUTTextMessageBoundHull@@@opt@@YAXPAUTTextMessageBoundHull@@0@Z // FUNCTION: SHH360 0x82aa31c8
 template void opt::Destroy<TTextMessageBoundHull*>(TTextMessageBoundHull*, TTextMessageBoundHull*);
-// FUNCTION: SHH 0x10d63820 ?At@?$TArray@UTTextMessageBoundSector@@@@QAEAAUTTextMessageBoundSector@@H@Z
+// FUNCTION: SHH 0x10d63820 ?At@?$TArray@UTTextMessageBoundSector@@@@QAEAAUTTextMessageBoundSector@@H@Z // FUNCTION: SHH360 0x82a9e4e8
 template TTextMessageBoundSector& TArray<TTextMessageBoundSector>::At(int);
-// FUNCTION: SHH 0x10d63910 ?Erase@?$TArray@UTTextMessageBoundSector@@@@QAEXPAUTTextMessageBoundSector@@0@Z
+// FUNCTION: SHH 0x10d63910 ?Erase@?$TArray@UTTextMessageBoundSector@@@@QAEXPAUTTextMessageBoundSector@@0@Z // FUNCTION: SHH360 0x82aa8db0
 template void TArray<TTextMessageBoundSector>::Erase(TTextMessageBoundSector*, TTextMessageBoundSector*);
-// FUNCTION: SHH 0x10d639f0 ?Expand@?$TArray@UTTextMessageBoundSector@@@@AAEXH@Z
+// FUNCTION: SHH 0x10d639f0 ?Expand@?$TArray@UTTextMessageBoundSector@@@@AAEXH@Z // STUB: SHH360 0x82aa9298
 template void TArray<TTextMessageBoundSector>::Expand(int);
-// FUNCTION: SHH 0x10d63a90 ??$Destroy@PAUTTextMessageBoundSector@@@opt@@YAXPAUTTextMessageBoundSector@@0@Z
+// FUNCTION: SHH 0x10d63a90 ??$Destroy@PAUTTextMessageBoundSector@@@opt@@YAXPAUTTextMessageBoundSector@@0@Z // FUNCTION: SHH360 0x82aa71f8
 template void opt::Destroy<TTextMessageBoundSector*>(TTextMessageBoundSector*, TTextMessageBoundSector*);
-// FUNCTION: SHH 0x10d683f0 ??0?$TArray@UTTextMessageBoundData@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10d683f0 ??0?$TArray@UTTextMessageBoundData@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82aa5960
 template TArray<TTextMessageBoundData>::TArray(TArray<TTextMessageBoundData> const&);
-// FUNCTION: SHH 0x10d685a0 ?SetLength@?$TArray@UTTextMessageBoundData@@@@QAEXHABUTTextMessageBoundData@@@Z
+// FUNCTION: SHH 0x10d685a0 ?SetLength@?$TArray@UTTextMessageBoundData@@@@QAEXHABUTTextMessageBoundData@@@Z // FUNCTION: SHH360 0x82aa36b8
 template void TArray<TTextMessageBoundData>::SetLength(int, TTextMessageBoundData const&);
-// FUNCTION: SHH 0x10d686b0 ?Remove@?$TArray@UTTextMessageBoundData@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10d686b0 ?Remove@?$TArray@UTTextMessageBoundData@@@@QAE_NH@Z // FUNCTION: SHH360 0x82aa0e70
 template bool TArray<TTextMessageBoundData>::Remove(int);
-// FUNCTION: SHH 0x10d68720 ?SetAllocLength@?$TArray@UTTextMessageBoundData@@@@QAEXH@Z
+// FUNCTION: SHH 0x10d68720 ?SetAllocLength@?$TArray@UTTextMessageBoundData@@@@QAEXH@Z // FUNCTION: SHH360 0x82aa0ed8
 template void TArray<TTextMessageBoundData>::SetAllocLength(int);
-// FUNCTION: SHH 0x10d688f0 ?Allocate@?$TArray@UTTextMessageBoundData@@@@CAPAUTTextMessageBoundData@@H@Z
+// FUNCTION: SHH 0x10d688f0 ?Allocate@?$TArray@UTTextMessageBoundData@@@@CAPAUTTextMessageBoundData@@H@Z // FUNCTION: SHH360 0x82a9e718
 template TTextMessageBoundData* TArray<TTextMessageBoundData>::Allocate(int);
-// FUNCTION: SHH 0x10d68ab0 ?Add@?$TArray@UTTextMessageBoundHull@@@@QAEHABUTTextMessageBoundHull@@@Z
+// FUNCTION: SHH 0x10d68ab0 ?Add@?$TArray@UTTextMessageBoundHull@@@@QAEHABUTTextMessageBoundHull@@@Z // FUNCTION: SHH360 0x82aa7d38
 template int TArray<TTextMessageBoundHull>::Add(TTextMessageBoundHull const&);
-// FUNCTION: SHH 0x10d68c80 ?Remove@?$TArray@UTTextMessageBoundHull@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10d68c80 ?Remove@?$TArray@UTTextMessageBoundHull@@@@QAE_NH@Z // FUNCTION: SHH360 0x82aa6ad0
 template bool TArray<TTextMessageBoundHull>::Remove(int);
-// FUNCTION: SHH 0x10d68cf0 ?SetAllocLength@?$TArray@UTTextMessageBoundHull@@@@QAEXH@Z
+// FUNCTION: SHH 0x10d68cf0 ?SetAllocLength@?$TArray@UTTextMessageBoundHull@@@@QAEXH@Z // FUNCTION: SHH360 0x82aa76f0
 template void TArray<TTextMessageBoundHull>::SetAllocLength(int);
-// FUNCTION: SHH 0x10d68e60 ?Add@?$TArray@UTTextMessageBoundSector@@@@QAEHABUTTextMessageBoundSector@@@Z
+// FUNCTION: SHH 0x10d68e60 ?Add@?$TArray@UTTextMessageBoundSector@@@@QAEHABUTTextMessageBoundSector@@@Z // FUNCTION: SHH360 0x82aa9340
 template int TArray<TTextMessageBoundSector>::Add(TTextMessageBoundSector const&);
-// FUNCTION: SHH 0x10d69030 ?Remove@?$TArray@UTTextMessageBoundSector@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10d69030 ?Remove@?$TArray@UTTextMessageBoundSector@@@@QAE_NH@Z // FUNCTION: SHH360 0x82aa8e78
 template bool TArray<TTextMessageBoundSector>::Remove(int);
-// FUNCTION: SHH 0x10d690a0 ?SetAllocLength@?$TArray@UTTextMessageBoundSector@@@@QAEXH@Z
+// FUNCTION: SHH 0x10d690a0 ?SetAllocLength@?$TArray@UTTextMessageBoundSector@@@@QAEXH@Z // FUNCTION: SHH360 0x82aa9110
 template void TArray<TTextMessageBoundSector>::SetAllocLength(int);
-// FUNCTION: SHH 0x10d698e0 ?Reset@?$TArray@UTTextMessageBoundData@@@@QAEXXZ
+// FUNCTION: SHH 0x10d698e0 ?Reset@?$TArray@UTTextMessageBoundData@@@@QAEXXZ // FUNCTION: SHH360 0x82a9ff80
 template void TArray<TTextMessageBoundData>::Reset();
-// FUNCTION: SHH 0x10d69a30 ?Erase@?$TArray@UTTextMessageBoundData@@@@QAEXPAUTTextMessageBoundData@@0@Z
+// FUNCTION: SHH 0x10d69a30 ?Erase@?$TArray@UTTextMessageBoundData@@@@QAEXPAUTTextMessageBoundData@@0@Z // FUNCTION: SHH360 0x82aa0018
 template void TArray<TTextMessageBoundData>::Erase(TTextMessageBoundData*, TTextMessageBoundData*);
-// FUNCTION: SHH 0x10d69c10 ?Reset@?$TArray@UTTextMessageBoundHull@@@@QAEXXZ
+// FUNCTION: SHH 0x10d69c10 ?Reset@?$TArray@UTTextMessageBoundHull@@@@QAEXXZ // FUNCTION: SHH360 0x82aa4640
 template void TArray<TTextMessageBoundHull>::Reset();
-// FUNCTION: SHH 0x10d69cd0 ?Allocate@?$TArray@UTTextMessageBoundHull@@@@CAPAUTTextMessageBoundHull@@H@Z
+// FUNCTION: SHH 0x10d69cd0 ?Allocate@?$TArray@UTTextMessageBoundHull@@@@CAPAUTTextMessageBoundHull@@H@Z // FUNCTION: SHH360 0x82a9ea30
 template TTextMessageBoundHull* TArray<TTextMessageBoundHull>::Allocate(int);
-// FUNCTION: SHH 0x10d69d20 ?MoveToNewBuffer@?$TArray@UTTextMessageBoundHull@@@@AAEXXZ
+// FUNCTION: SHH 0x10d69d20 ?MoveToNewBuffer@?$TArray@UTTextMessageBoundHull@@@@AAEXXZ // FUNCTION: SHH360 0x82aa7800
 template void TArray<TTextMessageBoundHull>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10d69da0 ??$Add@PBUTTextMessageBoundHull@@@?$TArray@UTTextMessageBoundHull@@@@QAEXPBUTTextMessageBoundHull@@0@Z
+// FUNCTION: SHH 0x10d69da0 ??$Add@PBUTTextMessageBoundHull@@@?$TArray@UTTextMessageBoundHull@@@@QAEXPBUTTextMessageBoundHull@@0@Z // FUNCTION: SHH360 0x82aa7e98
 template void TArray<TTextMessageBoundHull>::Add<TTextMessageBoundHull const*>(TTextMessageBoundHull const*, TTextMessageBoundHull const*);
-// FUNCTION: SHH 0x10d69ea0 ?Allocate@?$TArray@UTTextMessageBoundSector@@@@CAPAUTTextMessageBoundSector@@H@Z
+// FUNCTION: SHH 0x10d69ea0 ?Allocate@?$TArray@UTTextMessageBoundSector@@@@CAPAUTTextMessageBoundSector@@H@Z // FUNCTION: SHH360 0x82a9ea58
 template TTextMessageBoundSector* TArray<TTextMessageBoundSector>::Allocate(int);
-// FUNCTION: SHH 0x10d69ef0 ?MoveToNewBuffer@?$TArray@UTTextMessageBoundSector@@@@AAEXXZ
+// FUNCTION: SHH 0x10d69ef0 ?MoveToNewBuffer@?$TArray@UTTextMessageBoundSector@@@@AAEXXZ // FUNCTION: SHH360 0x82aa9208
 template void TArray<TTextMessageBoundSector>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10d6a580 ??$Add@PBUTTextMessageBoundData@@@?$TArray@UTTextMessageBoundData@@@@QAEXPBUTTextMessageBoundData@@0@Z
+// FUNCTION: SHH 0x10d6a580 ??$Add@PBUTTextMessageBoundData@@@?$TArray@UTTextMessageBoundData@@@@QAEXPBUTTextMessageBoundData@@0@Z // FUNCTION: SHH360 0x82aa46d0
 template void TArray<TTextMessageBoundData>::Add<TTextMessageBoundData const*>(TTextMessageBoundData const*, TTextMessageBoundData const*);
-// FUNCTION: SHH 0x10d62fc0 ??_G?$TArray@UTTextMessageBoundData@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10d63060 ??_G?$TArray@UTTextMessageBoundHull@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10d630a0 ??_G?$TArray@UTTextMessageBoundSector@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10d627e0 ??0?$TArray@UTTextMessageBound@@@@QAE@XZ
+// FUNCTION: SHH 0x10d62fc0 ??_G?$TArray@UTTextMessageBoundData@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82aa0c60
+// FUNCTION: SHH 0x10d63060 ??_G?$TArray@UTTextMessageBoundHull@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82aa4ce8
+// FUNCTION: SHH 0x10d630a0 ??_G?$TArray@UTTextMessageBoundSector@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82aa7640
+// FUNCTION: SHH 0x10d627e0 ??0?$TArray@UTTextMessageBound@@@@QAE@XZ // FUNCTION: SHH360 0x82a9e210
 template TArray<TTextMessageBound>::TArray();
-// FUNCTION: SHH 0x10d62860 ??1?$TArray@UTTextMessageBound@@@@UAE@XZ
+// FUNCTION: SHH 0x10d62860 ??1?$TArray@UTTextMessageBound@@@@UAE@XZ // FUNCTION: SHH360 0x82aa5600
 template TArray<TTextMessageBound>::~TArray();
-// FUNCTION: SHH 0x10d62960 ?Clear@?$TArray@UTTextMessageBound@@@@QAEXXZ
+// FUNCTION: SHH 0x10d62960 ?Clear@?$TArray@UTTextMessageBound@@@@QAEXXZ // FUNCTION: SHH360 0x82aa56a0
 template void TArray<TTextMessageBound>::Clear();
-// FUNCTION: SHH 0x10d629f0 ?OnHeapSwitch@?$TArray@UTTextMessageBound@@@@UAEXXZ
+// FUNCTION: SHH 0x10d629f0 ?OnHeapSwitch@?$TArray@UTTextMessageBound@@@@UAEXXZ // FUNCTION: SHH360 0x82a9e268
 template void TArray<TTextMessageBound>::OnHeapSwitch();
-// FUNCTION: SHH 0x10d62a30 ?OnHeapReset@?$TArray@UTTextMessageBound@@@@UAEXXZ
+// FUNCTION: SHH 0x10d62a30 ?OnHeapReset@?$TArray@UTTextMessageBound@@@@UAEXXZ // FUNCTION: SHH360 0x82aa5728
 template void TArray<TTextMessageBound>::OnHeapReset();
-// FUNCTION: SHH 0x10d63af0 ?At@?$TArray@UTTextMessageBound@@@@QAEAAUTTextMessageBound@@H@Z
+// FUNCTION: SHH 0x10d63af0 ?At@?$TArray@UTTextMessageBound@@@@QAEAAUTTextMessageBound@@H@Z // FUNCTION: SHH360 0x82a9e590
 template TTextMessageBound& TArray<TTextMessageBound>::At(int);
-// FUNCTION: SHH 0x10d63bf0 ?Add@?$TArray@UTTextMessageBound@@@@QAEHABUTTextMessageBound@@@Z
+// FUNCTION: SHH 0x10d63bf0 ?Add@?$TArray@UTTextMessageBound@@@@QAEHABUTTextMessageBound@@@Z // FUNCTION: SHH360 0x82aa8638
 template int TArray<TTextMessageBound>::Add(TTextMessageBound const&);
-// FUNCTION: SHH 0x10d63e90 ??$Destroy@PAUTTextMessageBound@@@opt@@YAXPAUTTextMessageBound@@0@Z
+// FUNCTION: SHH 0x10d63e90 ??$Destroy@PAUTTextMessageBound@@@opt@@YAXPAUTTextMessageBound@@0@Z // FUNCTION: SHH360 0x82aa4d38
 template void opt::Destroy<TTextMessageBound*>(TTextMessageBound*, TTextMessageBound*);
-// FUNCTION: SHH 0x10d69360 ?Remove@?$TArray@UTTextMessageBound@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10d69360 ?Remove@?$TArray@UTTextMessageBound@@@@QAE_NH@Z // FUNCTION: SHH360 0x82aa7318
 template bool TArray<TTextMessageBound>::Remove(int);
-// FUNCTION: SHH 0x10d693d0 ?Expand@?$TArray@UTTextMessageBound@@@@AAEXH@Z
+// FUNCTION: SHH 0x10d693d0 ?Expand@?$TArray@UTTextMessageBound@@@@AAEXH@Z // STUB: SHH360 0x82aa8518
 template void TArray<TTextMessageBound>::Expand(int);
-// FUNCTION: SHH 0x10d6a030 ?Erase@?$TArray@UTTextMessageBound@@@@QAEXPAUTTextMessageBound@@0@Z
+// FUNCTION: SHH 0x10d6a030 ?Erase@?$TArray@UTTextMessageBound@@@@QAEXPAUTTextMessageBound@@0@Z // FUNCTION: SHH360 0x82aa6b80
 template void TArray<TTextMessageBound>::Erase(TTextMessageBound*, TTextMessageBound*);
-// FUNCTION: SHH 0x10d6a130 ?SetAllocLength@?$TArray@UTTextMessageBound@@@@QAEXH@Z
+// FUNCTION: SHH 0x10d6a130 ?SetAllocLength@?$TArray@UTTextMessageBound@@@@QAEXH@Z // FUNCTION: SHH360 0x82aa7ed8
 template void TArray<TTextMessageBound>::SetAllocLength(int);
-// FUNCTION: SHH 0x10d6a2b0 ?Allocate@?$TArray@UTTextMessageBound@@@@CAPAUTTextMessageBound@@H@Z
+// FUNCTION: SHH 0x10d6a2b0 ?Allocate@?$TArray@UTTextMessageBound@@@@CAPAUTTextMessageBound@@H@Z // FUNCTION: SHH360 0x82a9ea80
 template TTextMessageBound* TArray<TTextMessageBound>::Allocate(int);
-// FUNCTION: SHH 0x10d630e0 ??_E?$TArray@UTTextMessageBound@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10d68a20 ?Add@?$TArray@UTTextMessageBoundHull@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x10d630e0 ??_E?$TArray@UTTextMessageBound@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82aa5830
+// FUNCTION: SHH 0x10d68a20 ?Add@?$TArray@UTTextMessageBoundHull@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82aa84b0
 template void TArray<TTextMessageBoundHull>::Add(TArray<TTextMessageBoundHull> const&);
-// FUNCTION: SHH 0x10d699a0 ?Add@?$TArray@UTTextMessageBoundData@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x10d699a0 ?Add@?$TArray@UTTextMessageBoundData@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82aa5150
 template void TArray<TTextMessageBoundData>::Add(TArray<TTextMessageBoundData> const&);
-// FUNCTION: SHH 0x10d684c0 ??4?$TArray@UTTextMessageBoundData@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10d684c0 ??4?$TArray@UTTextMessageBoundData@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82aa59d0
 template TArray<TTextMessageBoundData>& TArray<TTextMessageBoundData>::operator=(TArray<TTextMessageBoundData> const&);
-// FUNCTION: SHH 0x10d68940 ??4?$TArray@UTTextMessageBoundHull@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10d68940 ??4?$TArray@UTTextMessageBoundHull@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82aa89a0
 template TArray<TTextMessageBoundHull>& TArray<TTextMessageBoundHull>::operator=(TArray<TTextMessageBoundHull> const&);
 
-// FUNCTION: SHH 0x10d65170 ??1?$TProperty_GroupList@UTTextMessageBoundData@@@@UAE@XZ
+// FUNCTION: SHH 0x10d65170 ??1?$TProperty_GroupList@UTTextMessageBoundData@@@@UAE@XZ // FUNCTION: SHH360 0x82aa31f8
 template TProperty_GroupList<TTextMessageBoundData>::~TProperty_GroupList();
-// FUNCTION: SHH 0x10d65190 ??1?$TProperty_GroupList@UTTextMessageBoundSector@@@@UAE@XZ
+// FUNCTION: SHH 0x10d65190 ??1?$TProperty_GroupList@UTTextMessageBoundSector@@@@UAE@XZ // FUNCTION: SHH360 0x82aa3250
 template TProperty_GroupList<TTextMessageBoundSector>::~TProperty_GroupList();
-// FUNCTION: SHH 0x10d651b0 ??1?$TProperty_GroupList@UTTextMessageBound@@@@UAE@XZ
+// FUNCTION: SHH 0x10d651b0 ??1?$TProperty_GroupList@UTTextMessageBound@@@@UAE@XZ // FUNCTION: SHH360 0x82aa32a8
 template TProperty_GroupList<TTextMessageBound>::~TProperty_GroupList();
-// FUNCTION: SHH 0x10d651d0 ??1?$TProperty_GroupList@UTTextMessageBoundHull@@@@UAE@XZ
+// FUNCTION: SHH 0x10d651d0 ??1?$TProperty_GroupList@UTTextMessageBoundHull@@@@UAE@XZ // FUNCTION: SHH360 0x82aa3300
 template TProperty_GroupList<TTextMessageBoundHull>::~TProperty_GroupList();
-// FUNCTION: SHH 0x10d652b0 ?GetTypeInfo@?$TProperty_GroupList@UTTextMessageBoundData@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10d652b0 ?GetTypeInfo@?$TProperty_GroupList@UTTextMessageBoundData@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82aa35f0
 template TTypeInfoPrim TProperty_GroupList<TTextMessageBoundData>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x10d652e0 ?IsTypeOf@?$TProperty_GroupList@UTTextMessageBoundData@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x10d652e0 ?IsTypeOf@?$TProperty_GroupList@UTTextMessageBoundData@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82aa3628
 template bool TProperty_GroupList<TTextMessageBoundData>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x10d65360 ?GetParentTypeInfo@?$TProperty_GroupList@UTTextMessageBoundData@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10d65360 ?GetParentTypeInfo@?$TProperty_GroupList@UTTextMessageBoundData@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82aa3508
 template TTypeInfoPrim TProperty_GroupList<TTextMessageBoundData>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x10d65390 ?GetTypeName@?$TProperty_GroupList@UTTextMessageBoundData@@@@UAEPBDXZ
+// FUNCTION: SHH 0x10d65390 ?GetTypeName@?$TProperty_GroupList@UTTextMessageBoundData@@@@UAEPBDXZ // FUNCTION: SHH360 0x82aa3398
 template char const* TProperty_GroupList<TTextMessageBoundData>::GetTypeName();
-// FUNCTION: SHH 0x10d653b0 ?NewProperty@?$TProperty_GroupList@UTTextMessageBoundData@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x10d653b0 ?NewProperty@?$TProperty_GroupList@UTTextMessageBoundData@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82aa3790
 template TProperty* TProperty_GroupList<TTextMessageBoundData>::NewProperty()const ;
-// FUNCTION: SHH 0x10d65490 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTTextMessageBoundData@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x10d65490 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTTextMessageBoundData@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x82aa33a8
 template void* TProperty_GroupList<TTextMessageBoundData>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x10d654c0 ?GetValue@?$TProperty_GroupList@UTTextMessageBoundData@@@@UBEPAUTTextMessageBoundData@@QAXF@Z
+// FUNCTION: SHH 0x10d654c0 ?GetValue@?$TProperty_GroupList@UTTextMessageBoundData@@@@UBEPAUTTextMessageBoundData@@QAXF@Z // FUNCTION: SHH360 0x82aa33b8
 template TTextMessageBoundData* TProperty_GroupList<TTextMessageBoundData>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x10d65560 ?SetValue@?$TProperty_GroupList@UTTextMessageBoundData@@@@UAEXPAXABQAUTTextMessageBoundData@@F@Z
+// FUNCTION: SHH 0x10d65560 ?SetValue@?$TProperty_GroupList@UTTextMessageBoundData@@@@UAEXPAXABQAUTTextMessageBoundData@@F@Z // FUNCTION: SHH360 0x82aa3540
 template void TProperty_GroupList<TTextMessageBoundData>::SetValue(void*, TTextMessageBoundData* const&, short);
-// FUNCTION: SHH 0x10d65660 ?SerializeList@?$TProperty_GroupList@UTTextMessageBoundData@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x10d65660 ?SerializeList@?$TProperty_GroupList@UTTextMessageBoundData@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x82aa3800
 template void TProperty_GroupList<TTextMessageBoundData>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x10d657a0 ?SerializeItem@?$TProperty_GroupList@UTTextMessageBoundData@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10d657a0 ?SerializeItem@?$TProperty_GroupList@UTTextMessageBoundData@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82aa3450
 template void TProperty_GroupList<TTextMessageBoundData>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10d65800 ?ConstrainItem@?$TProperty_GroupList@UTTextMessageBoundData@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x10d65800 ?ConstrainItem@?$TProperty_GroupList@UTTextMessageBoundData@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x82aa34c0
 template void TProperty_GroupList<TTextMessageBoundData>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x10d65840 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x10d65840 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82aa4f70
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundData>, TTextMessageBoundData, TProperty_GroupInterface, TTextMessageBoundData*>::NewProperty()const ;
-// FUNCTION: SHH 0x10d658f0 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x10d658f0 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z // FUNCTION: SHH360 0x82aa3900
 template int TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundData>, TTextMessageBoundData, TProperty_GroupInterface, TTextMessageBoundData*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x10d659c0 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x10d659c0 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z // FUNCTION: SHH360 0x82aa1e68
 template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundData>, TTextMessageBoundData, TProperty_GroupInterface, TTextMessageBoundData*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x10d65a00 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z
+// FUNCTION: SHH 0x10d65a00 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z // FUNCTION: SHH360 0x82aa1aa8
 template int TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundData>, TTextMessageBoundData, TProperty_GroupInterface, TTextMessageBoundData*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x10d65a40 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x10d65a40 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x82aa1ad8
 template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundData>, TTextMessageBoundData, TProperty_GroupInterface, TTextMessageBoundData*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x10d65aa0 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10d65aa0 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82aa1b38
 template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundData>, TTextMessageBoundData, TProperty_GroupInterface, TTextMessageBoundData*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10d65b20 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x10d65b20 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82aa1b70
 template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundData>, TTextMessageBoundData, TProperty_GroupInterface, TTextMessageBoundData*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10d65bd0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTTextMessageBoundData@@@@QAX@Z
+// FUNCTION: SHH 0x10d65bd0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTTextMessageBoundData@@@@QAX@Z // STUB: SHH360 0x82aa1c10
 template TArray<TTextMessageBoundData>& TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundData>, TTextMessageBoundData, TProperty_GroupInterface, TTextMessageBoundData*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x10d65c30 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTTextMessageBoundData@@QAXF@Z
+// FUNCTION: SHH 0x10d65c30 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTTextMessageBoundData@@QAXF@Z // STUB: SHH360 0x82aa1c90
 template TTextMessageBoundData& TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundData>, TTextMessageBoundData, TProperty_GroupInterface, TTextMessageBoundData*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x10d65cf0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x10d65cf0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82aa1db8
 template bool TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundData>, TTextMessageBoundData, TProperty_GroupInterface, TTextMessageBoundData*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x10d65d70 ?GetTypeInfo@?$TProperty_GroupList@UTTextMessageBoundSector@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10d65d70 ?GetTypeInfo@?$TProperty_GroupList@UTTextMessageBoundSector@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82aa3b70
 template TTypeInfoPrim TProperty_GroupList<TTextMessageBoundSector>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x10d65da0 ?IsTypeOf@?$TProperty_GroupList@UTTextMessageBoundSector@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x10d65da0 ?IsTypeOf@?$TProperty_GroupList@UTTextMessageBoundSector@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82aa3ba8
 template bool TProperty_GroupList<TTextMessageBoundSector>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x10d65e20 ?GetParentTypeInfo@?$TProperty_GroupList@UTTextMessageBoundSector@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10d65e20 ?GetParentTypeInfo@?$TProperty_GroupList@UTTextMessageBoundSector@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82aa3b38
 template TTypeInfoPrim TProperty_GroupList<TTextMessageBoundSector>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x10d65e50 ?GetTypeName@?$TProperty_GroupList@UTTextMessageBoundSector@@@@UAEPBDXZ
+// FUNCTION: SHH 0x10d65e50 ?GetTypeName@?$TProperty_GroupList@UTTextMessageBoundSector@@@@UAEPBDXZ // FUNCTION: SHH360 0x82aa39c8
 template char const* TProperty_GroupList<TTextMessageBoundSector>::GetTypeName();
-// FUNCTION: SHH 0x10d65e70 ?NewProperty@?$TProperty_GroupList@UTTextMessageBoundSector@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x10d65e70 ?NewProperty@?$TProperty_GroupList@UTTextMessageBoundSector@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82aa3c38
 template TProperty* TProperty_GroupList<TTextMessageBoundSector>::NewProperty()const ;
-// FUNCTION: SHH 0x10d65f50 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTTextMessageBoundSector@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x10d65f50 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTTextMessageBoundSector@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x82aa39d8
 template void* TProperty_GroupList<TTextMessageBoundSector>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x10d65f80 ?GetValue@?$TProperty_GroupList@UTTextMessageBoundSector@@@@UBEPAUTTextMessageBoundSector@@QAXF@Z
+// FUNCTION: SHH 0x10d65f80 ?GetValue@?$TProperty_GroupList@UTTextMessageBoundSector@@@@UBEPAUTTextMessageBoundSector@@QAXF@Z // FUNCTION: SHH360 0x82aa39e8
 template TTextMessageBoundSector* TProperty_GroupList<TTextMessageBoundSector>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x10d66020 ?SetValue@?$TProperty_GroupList@UTTextMessageBoundSector@@@@UAEXPAXABQAUTTextMessageBoundSector@@F@Z
+// FUNCTION: SHH 0x10d66020 ?SetValue@?$TProperty_GroupList@UTTextMessageBoundSector@@@@UAEXPAXABQAUTTextMessageBoundSector@@F@Z // FUNCTION: SHH360 0x82aa8be8
 template void TProperty_GroupList<TTextMessageBoundSector>::SetValue(void*, TTextMessageBoundSector* const&, short);
-// FUNCTION: SHH 0x10d66110 ?SerializeList@?$TProperty_GroupList@UTTextMessageBoundSector@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x10d66110 ?SerializeList@?$TProperty_GroupList@UTTextMessageBoundSector@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x82aa96f8
 template void TProperty_GroupList<TTextMessageBoundSector>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x10d66240 ?SerializeItem@?$TProperty_GroupList@UTTextMessageBoundSector@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10d66240 ?SerializeItem@?$TProperty_GroupList@UTTextMessageBoundSector@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82aa3a80
 template void TProperty_GroupList<TTextMessageBoundSector>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10d662a0 ?ConstrainItem@?$TProperty_GroupList@UTTextMessageBoundSector@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x10d662a0 ?ConstrainItem@?$TProperty_GroupList@UTTextMessageBoundSector@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x82aa3af0
 template void TProperty_GroupList<TTextMessageBoundSector>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x10d662e0 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x10d662e0 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82aa4fe8
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundSector>, TTextMessageBoundSector, TProperty_GroupInterface, TTextMessageBoundSector*>::NewProperty()const ;
-// FUNCTION: SHH 0x10d66390 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x10d66390 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z // FUNCTION: SHH360 0x82aa9810
 template int TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundSector>, TTextMessageBoundSector, TProperty_GroupInterface, TTextMessageBoundSector*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x10d66450 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x10d66450 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z // FUNCTION: SHH360 0x82aa9050
 template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundSector>, TTextMessageBoundSector, TProperty_GroupInterface, TTextMessageBoundSector*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x10d66490 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z
+// FUNCTION: SHH 0x10d66490 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z // FUNCTION: SHH360 0x82aa1f10
 template int TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundSector>, TTextMessageBoundSector, TProperty_GroupInterface, TTextMessageBoundSector*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x10d664d0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x10d664d0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x82aa1f40
 template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundSector>, TTextMessageBoundSector, TProperty_GroupInterface, TTextMessageBoundSector*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x10d66530 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10d66530 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82aa1fa0
 template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundSector>, TTextMessageBoundSector, TProperty_GroupInterface, TTextMessageBoundSector*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10d665b0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x10d665b0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82aa1fd8
 template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundSector>, TTextMessageBoundSector, TProperty_GroupInterface, TTextMessageBoundSector*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10d66660 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTTextMessageBoundSector@@@@QAX@Z
+// FUNCTION: SHH 0x10d66660 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTTextMessageBoundSector@@@@QAX@Z // STUB: SHH360 0x82aa2078
 template TArray<TTextMessageBoundSector>& TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundSector>, TTextMessageBoundSector, TProperty_GroupInterface, TTextMessageBoundSector*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x10d666c0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTTextMessageBoundSector@@QAXF@Z
+// FUNCTION: SHH 0x10d666c0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTTextMessageBoundSector@@QAXF@Z // STUB: SHH360 0x82aa20f8
 template TTextMessageBoundSector& TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundSector>, TTextMessageBoundSector, TProperty_GroupInterface, TTextMessageBoundSector*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x10d66780 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x10d66780 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82aa2220
 template bool TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundSector>, TTextMessageBoundSector, TProperty_GroupInterface, TTextMessageBoundSector*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x10d66800 ?GetTypeInfo@?$TProperty_GroupList@UTTextMessageBound@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10d66800 ?GetTypeInfo@?$TProperty_GroupList@UTTextMessageBound@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82aa3e90
 template TTypeInfoPrim TProperty_GroupList<TTextMessageBound>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x10d66830 ?IsTypeOf@?$TProperty_GroupList@UTTextMessageBound@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x10d66830 ?IsTypeOf@?$TProperty_GroupList@UTTextMessageBound@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82aa3ec8
 template bool TProperty_GroupList<TTextMessageBound>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x10d668b0 ?GetParentTypeInfo@?$TProperty_GroupList@UTTextMessageBound@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10d668b0 ?GetParentTypeInfo@?$TProperty_GroupList@UTTextMessageBound@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82aa3e58
 template TTypeInfoPrim TProperty_GroupList<TTextMessageBound>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x10d668e0 ?GetTypeName@?$TProperty_GroupList@UTTextMessageBound@@@@UAEPBDXZ
+// FUNCTION: SHH 0x10d668e0 ?GetTypeName@?$TProperty_GroupList@UTTextMessageBound@@@@UAEPBDXZ // FUNCTION: SHH360 0x82aa3ce8
 template char const* TProperty_GroupList<TTextMessageBound>::GetTypeName();
-// FUNCTION: SHH 0x10d66900 ?NewProperty@?$TProperty_GroupList@UTTextMessageBound@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x10d66900 ?NewProperty@?$TProperty_GroupList@UTTextMessageBound@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82aa3f58
 template TProperty* TProperty_GroupList<TTextMessageBound>::NewProperty()const ;
-// FUNCTION: SHH 0x10d669e0 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTTextMessageBound@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x10d669e0 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTTextMessageBound@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x82aa3cf8
 template void* TProperty_GroupList<TTextMessageBound>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x10d66a10 ?GetValue@?$TProperty_GroupList@UTTextMessageBound@@@@UBEPAUTTextMessageBound@@QAXF@Z
+// FUNCTION: SHH 0x10d66a10 ?GetValue@?$TProperty_GroupList@UTTextMessageBound@@@@UBEPAUTTextMessageBound@@QAXF@Z // FUNCTION: SHH360 0x82aa3d08
 template TTextMessageBound* TProperty_GroupList<TTextMessageBound>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x10d66ab0 ?SetValue@?$TProperty_GroupList@UTTextMessageBound@@@@UAEXPAXABQAUTTextMessageBound@@F@Z
+// FUNCTION: SHH 0x10d66ab0 ?SetValue@?$TProperty_GroupList@UTTextMessageBound@@@@UAEXPAXABQAUTTextMessageBound@@F@Z // FUNCTION: SHH360 0x82aa7228
 template void TProperty_GroupList<TTextMessageBound>::SetValue(void*, TTextMessageBound* const&, short);
-// FUNCTION: SHH 0x10d66c40 ?SerializeList@?$TProperty_GroupList@UTTextMessageBound@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x10d66c40 ?SerializeList@?$TProperty_GroupList@UTTextMessageBound@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x82aa8c98
 template void TProperty_GroupList<TTextMessageBound>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x10d66e20 ?SerializeItem@?$TProperty_GroupList@UTTextMessageBound@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10d66e20 ?SerializeItem@?$TProperty_GroupList@UTTextMessageBound@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82aa3da0
 template void TProperty_GroupList<TTextMessageBound>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10d66e80 ?ConstrainItem@?$TProperty_GroupList@UTTextMessageBound@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x10d66e80 ?ConstrainItem@?$TProperty_GroupList@UTTextMessageBound@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x82aa3e10
 template void TProperty_GroupList<TTextMessageBound>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x10d66ec0 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x10d66ec0 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82aa5060
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<TTextMessageBound>, TTextMessageBound, TProperty_GroupInterface, TTextMessageBound*>::NewProperty()const ;
-// FUNCTION: SHH 0x10d66f70 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x10d66f70 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z // FUNCTION: SHH360 0x82aa8918
 template int TPropertyTemplateBase<TProperty_GroupList<TTextMessageBound>, TTextMessageBound, TProperty_GroupInterface, TTextMessageBound*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x10d670b0 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x10d670b0 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z // FUNCTION: SHH360 0x82aa7690
 template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBound>, TTextMessageBound, TProperty_GroupInterface, TTextMessageBound*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x10d670f0 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z
+// FUNCTION: SHH 0x10d670f0 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z // FUNCTION: SHH360 0x82aa2310
 template int TPropertyTemplateBase<TProperty_GroupList<TTextMessageBound>, TTextMessageBound, TProperty_GroupInterface, TTextMessageBound*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x10d67130 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x10d67130 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x82aa2340
 template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBound>, TTextMessageBound, TProperty_GroupInterface, TTextMessageBound*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x10d67190 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10d67190 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82aa23a0
 template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBound>, TTextMessageBound, TProperty_GroupInterface, TTextMessageBound*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10d67210 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x10d67210 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82aa23d8
 template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBound>, TTextMessageBound, TProperty_GroupInterface, TTextMessageBound*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10d672c0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTTextMessageBound@@@@QAX@Z
+// FUNCTION: SHH 0x10d672c0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTTextMessageBound@@@@QAX@Z // STUB: SHH360 0x82aa2478
 template TArray<TTextMessageBound>& TPropertyTemplateBase<TProperty_GroupList<TTextMessageBound>, TTextMessageBound, TProperty_GroupInterface, TTextMessageBound*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x10d67320 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTTextMessageBound@@QAXF@Z
+// FUNCTION: SHH 0x10d67320 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTTextMessageBound@@QAXF@Z // STUB: SHH360 0x82aa24f8
 template TTextMessageBound& TPropertyTemplateBase<TProperty_GroupList<TTextMessageBound>, TTextMessageBound, TProperty_GroupInterface, TTextMessageBound*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x10d673e0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x10d673e0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82aa2620
 template bool TPropertyTemplateBase<TProperty_GroupList<TTextMessageBound>, TTextMessageBound, TProperty_GroupInterface, TTextMessageBound*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x10d67460 ?GetTypeInfo@?$TProperty_GroupList@UTTextMessageBoundHull@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10d67460 ?GetTypeInfo@?$TProperty_GroupList@UTTextMessageBoundHull@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82aa41b0
 template TTypeInfoPrim TProperty_GroupList<TTextMessageBoundHull>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x10d67490 ?IsTypeOf@?$TProperty_GroupList@UTTextMessageBoundHull@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x10d67490 ?IsTypeOf@?$TProperty_GroupList@UTTextMessageBoundHull@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82aa41e8
 template bool TProperty_GroupList<TTextMessageBoundHull>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x10d67510 ?GetParentTypeInfo@?$TProperty_GroupList@UTTextMessageBoundHull@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10d67510 ?GetParentTypeInfo@?$TProperty_GroupList@UTTextMessageBoundHull@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82aa4178
 template TTypeInfoPrim TProperty_GroupList<TTextMessageBoundHull>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x10d67540 ?GetTypeName@?$TProperty_GroupList@UTTextMessageBoundHull@@@@UAEPBDXZ
+// FUNCTION: SHH 0x10d67540 ?GetTypeName@?$TProperty_GroupList@UTTextMessageBoundHull@@@@UAEPBDXZ // FUNCTION: SHH360 0x82aa4008
 template char const* TProperty_GroupList<TTextMessageBoundHull>::GetTypeName();
-// FUNCTION: SHH 0x10d67560 ?NewProperty@?$TProperty_GroupList@UTTextMessageBoundHull@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x10d67560 ?NewProperty@?$TProperty_GroupList@UTTextMessageBoundHull@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82aa4278
 template TProperty* TProperty_GroupList<TTextMessageBoundHull>::NewProperty()const ;
-// FUNCTION: SHH 0x10d67640 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTTextMessageBoundHull@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x10d67640 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTTextMessageBoundHull@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x82aa4018
 template void* TProperty_GroupList<TTextMessageBoundHull>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x10d67670 ?GetValue@?$TProperty_GroupList@UTTextMessageBoundHull@@@@UBEPAUTTextMessageBoundHull@@QAXF@Z
+// FUNCTION: SHH 0x10d67670 ?GetValue@?$TProperty_GroupList@UTTextMessageBoundHull@@@@UBEPAUTTextMessageBoundHull@@QAXF@Z // FUNCTION: SHH360 0x82aa4028
 template TTextMessageBoundHull* TProperty_GroupList<TTextMessageBoundHull>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x10d67710 ?SetValue@?$TProperty_GroupList@UTTextMessageBoundHull@@@@UAEXPAXABQAUTTextMessageBoundHull@@F@Z
+// FUNCTION: SHH 0x10d67710 ?SetValue@?$TProperty_GroupList@UTTextMessageBoundHull@@@@UAEXPAXABQAUTTextMessageBoundHull@@F@Z // FUNCTION: SHH360 0x82aa58b0
 template void TProperty_GroupList<TTextMessageBoundHull>::SetValue(void*, TTextMessageBoundHull* const&, short);
-// FUNCTION: SHH 0x10d67800 ?SerializeList@?$TProperty_GroupList@UTTextMessageBoundHull@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x10d67800 ?SerializeList@?$TProperty_GroupList@UTTextMessageBoundHull@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x82aa82f0
 template void TProperty_GroupList<TTextMessageBoundHull>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x10d67930 ?SerializeItem@?$TProperty_GroupList@UTTextMessageBoundHull@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10d67930 ?SerializeItem@?$TProperty_GroupList@UTTextMessageBoundHull@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82aa40c0
 template void TProperty_GroupList<TTextMessageBoundHull>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10d67990 ?ConstrainItem@?$TProperty_GroupList@UTTextMessageBoundHull@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x10d67990 ?ConstrainItem@?$TProperty_GroupList@UTTextMessageBoundHull@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x82aa4130
 template void TProperty_GroupList<TTextMessageBoundHull>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x10d679d0 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x10d679d0 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82aa50d8
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundHull>, TTextMessageBoundHull, TProperty_GroupInterface, TTextMessageBoundHull*>::NewProperty()const ;
-// FUNCTION: SHH 0x10d67a80 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x10d67a80 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z // FUNCTION: SHH360 0x82aa8408
 template int TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundHull>, TTextMessageBoundHull, TProperty_GroupInterface, TTextMessageBoundHull*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x10d67b40 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x10d67b40 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z // FUNCTION: SHH360 0x82aa72b8
 template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundHull>, TTextMessageBoundHull, TProperty_GroupInterface, TTextMessageBoundHull*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x10d67b80 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z
+// FUNCTION: SHH 0x10d67b80 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z // FUNCTION: SHH360 0x82aa2710
 template int TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundHull>, TTextMessageBoundHull, TProperty_GroupInterface, TTextMessageBoundHull*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x10d67bc0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x10d67bc0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x82aa2740
 template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundHull>, TTextMessageBoundHull, TProperty_GroupInterface, TTextMessageBoundHull*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x10d67c20 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10d67c20 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82aa27a0
 template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundHull>, TTextMessageBoundHull, TProperty_GroupInterface, TTextMessageBoundHull*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10d67ca0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x10d67ca0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82aa27d8
 template void TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundHull>, TTextMessageBoundHull, TProperty_GroupInterface, TTextMessageBoundHull*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10d67d50 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTTextMessageBoundHull@@@@QAX@Z
+// FUNCTION: SHH 0x10d67d50 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTTextMessageBoundHull@@@@QAX@Z // STUB: SHH360 0x82aa2878
 template TArray<TTextMessageBoundHull>& TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundHull>, TTextMessageBoundHull, TProperty_GroupInterface, TTextMessageBoundHull*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x10d67db0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTTextMessageBoundHull@@QAXF@Z
+// FUNCTION: SHH 0x10d67db0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTTextMessageBoundHull@@QAXF@Z // STUB: SHH360 0x82aa28f8
 template TTextMessageBoundHull& TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundHull>, TTextMessageBoundHull, TProperty_GroupInterface, TTextMessageBoundHull*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x10d67e70 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x10d67e70 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82aa2a20
 template bool TPropertyTemplateBase<TProperty_GroupList<TTextMessageBoundHull>, TTextMessageBoundHull, TProperty_GroupInterface, TTextMessageBoundHull*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x10d69720 ??$rtti_cast@U?$TProperty_GroupList@UTTextMessageBoundData@@@@@@YAPAU?$TProperty_GroupList@UTTextMessageBoundData@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10d69720 ??$rtti_cast@U?$TProperty_GroupList@UTTextMessageBoundData@@@@@@YAPAU?$TProperty_GroupList@UTTextMessageBoundData@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82aa1d48
 template TProperty_GroupList<TTextMessageBoundData>* rtti_cast<TProperty_GroupList<TTextMessageBoundData> >(TRTTI*);
-// FUNCTION: SHH 0x10d69790 ??$rtti_cast@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@@@YAPAU?$TProperty_GroupList@UTTextMessageBoundSector@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10d69790 ??$rtti_cast@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@@@YAPAU?$TProperty_GroupList@UTTextMessageBoundSector@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82aa21b0
 template TProperty_GroupList<TTextMessageBoundSector>* rtti_cast<TProperty_GroupList<TTextMessageBoundSector> >(TRTTI*);
-// FUNCTION: SHH 0x10d69800 ??$rtti_cast@U?$TProperty_GroupList@UTTextMessageBound@@@@@@YAPAU?$TProperty_GroupList@UTTextMessageBound@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10d69800 ??$rtti_cast@U?$TProperty_GroupList@UTTextMessageBound@@@@@@YAPAU?$TProperty_GroupList@UTTextMessageBound@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82aa25b0
 template TProperty_GroupList<TTextMessageBound>* rtti_cast<TProperty_GroupList<TTextMessageBound> >(TRTTI*);
-// FUNCTION: SHH 0x10d69870 ??$rtti_cast@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@@@YAPAU?$TProperty_GroupList@UTTextMessageBoundHull@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10d69870 ??$rtti_cast@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@@@YAPAU?$TProperty_GroupList@UTTextMessageBoundHull@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82aa29b0
 template TProperty_GroupList<TTextMessageBoundHull>* rtti_cast<TProperty_GroupList<TTextMessageBoundHull> >(TRTTI*);
-// FUNCTION: SHH 0x10d67ef0 ??_E?$TProperty_GroupList@UTTextMessageBoundData@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10d67ef0 ??_E?$TProperty_GroupList@UTTextMessageBoundData@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82aa42e8
 
 // Explicit instantiations emitted by this unit.
-// FUNCTION: SHH 0x10d62b00 ??0?$TArray@UTUIHelpButtonData@@@@QAE@XZ
+// FUNCTION: SHH 0x10d62b00 ??0?$TArray@UTUIHelpButtonData@@@@QAE@XZ // FUNCTION: SHH360 0x82a9e290
 template TArray<TUIHelpButtonData>::TArray();
-// FUNCTION: SHH 0x10d62b80 ??1?$TArray@UTUIHelpButtonData@@@@UAE@XZ
+// FUNCTION: SHH 0x10d62b80 ??1?$TArray@UTUIHelpButtonData@@@@UAE@XZ // FUNCTION: SHH360 0x82aa0b30
 template TArray<TUIHelpButtonData>::~TArray();
-// FUNCTION: SHH 0x10d62c80 ?OnHeapSwitch@?$TArray@UTUIHelpButtonData@@@@UAEXXZ
+// FUNCTION: SHH 0x10d62c80 ?OnHeapSwitch@?$TArray@UTUIHelpButtonData@@@@UAEXXZ // FUNCTION: SHH360 0x82a9e2e8
 template void TArray<TUIHelpButtonData>::OnHeapSwitch();
-// FUNCTION: SHH 0x10d62cc0 ?OnHeapReset@?$TArray@UTUIHelpButtonData@@@@UAEXXZ
+// FUNCTION: SHH 0x10d62cc0 ?OnHeapReset@?$TArray@UTUIHelpButtonData@@@@UAEXXZ // FUNCTION: SHH360 0x82aa0bd0
 template void TArray<TUIHelpButtonData>::OnHeapReset();
-// FUNCTION: SHH 0x10d62d90 ?Add@?$TArray@UTUIHelpButtonData@@@@QAEHABUTUIHelpButtonData@@@Z
+// FUNCTION: SHH 0x10d62d90 ?Add@?$TArray@UTUIHelpButtonData@@@@QAEHABUTUIHelpButtonData@@@Z // FUNCTION: SHH360 0x82aa30b0
 template int TArray<TUIHelpButtonData>::Add(TUIHelpButtonData const&);
-// FUNCTION: SHH 0x10d64290 ?Expand@?$TArray@UTUIHelpButtonData@@@@AAEXH@Z
+// FUNCTION: SHH 0x10d64290 ?Expand@?$TArray@UTUIHelpButtonData@@@@AAEXH@Z // STUB: SHH360 0x82aa1860
 template void TArray<TUIHelpButtonData>::Expand(int);
-// FUNCTION: SHH 0x10d64330 ?MoveToNewBuffer@?$TArray@UTUIHelpButtonData@@@@AAEXXZ
+// FUNCTION: SHH 0x10d64330 ?MoveToNewBuffer@?$TArray@UTUIHelpButtonData@@@@AAEXXZ // FUNCTION: SHH360 0x82aa0dc0
 template void TArray<TUIHelpButtonData>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10d64420 ??$Destroy@PAUTUIHelpButtonData@@@opt@@YAXPAUTUIHelpButtonData@@0@Z
+// FUNCTION: SHH 0x10d64420 ??$Destroy@PAUTUIHelpButtonData@@@opt@@YAXPAUTUIHelpButtonData@@0@Z // FUNCTION: SHH360 0x82a9feb0
 template void opt::Destroy<TUIHelpButtonData*>(TUIHelpButtonData*, TUIHelpButtonData*);
-// FUNCTION: SHH 0x10d69210 ?SetLength@?$TArray@UTTextMessageBound@@@@QAEXHABUTTextMessageBound@@@Z // The exception unwind funclet differs from retail.
+// FUNCTION: SHH 0x10d69210 ?SetLength@?$TArray@UTTextMessageBound@@@@QAEXHABUTTextMessageBound@@@Z // The exception unwind funclet differs from retail. // FUNCTION: SHH360 0x82aa8a30
 template void TArray<TTextMessageBound>::SetLength(int, TTextMessageBound const&);
-// FUNCTION: SHH 0x10d69470 ?MoveToNewBuffer@?$TArray@UTTextMessageBound@@@@AAEXXZ // The relocation or instruction sequence for moving the bound buffer still differs.
+// FUNCTION: SHH 0x10d69470 ?MoveToNewBuffer@?$TArray@UTTextMessageBound@@@@AAEXXZ // The relocation or instruction sequence for moving the bound buffer still differs. // FUNCTION: SHH360 0x82aa7e08
 template void TArray<TTextMessageBound>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10d694f0 ?SetAllocLength@?$TArray@UTUIHelpButtonData@@@@QAEXH@Z
+// FUNCTION: SHH 0x10d694f0 ?SetAllocLength@?$TArray@UTUIHelpButtonData@@@@QAEXH@Z // FUNCTION: SHH360 0x82aa1040
 template void TArray<TUIHelpButtonData>::SetAllocLength(int);
-// FUNCTION: SHH 0x10d696d0 ?Allocate@?$TArray@UTUIHelpButtonData@@@@CAPAUTUIHelpButtonData@@H@Z
+// FUNCTION: SHH 0x10d696d0 ?Allocate@?$TArray@UTUIHelpButtonData@@@@CAPAUTUIHelpButtonData@@H@Z // FUNCTION: SHH360 0x82a9e8e8
 template TUIHelpButtonData* TArray<TUIHelpButtonData>::Allocate(int);
-// FUNCTION: SHH 0x10d6a3d0 ?Erase@?$TArray@UTUIHelpButtonData@@@@QAEXPAUTUIHelpButtonData@@0@Z
+// FUNCTION: SHH 0x10d6a3d0 ?Erase@?$TArray@UTUIHelpButtonData@@@@QAEXPAUTUIHelpButtonData@@0@Z // FUNCTION: SHH360 0x82aa0150
 template void TArray<TUIHelpButtonData>::Erase(TUIHelpButtonData*, TUIHelpButtonData*);
-// FUNCTION: SHH 0x10d63120 ??_G?$TArray@UTUIHelpButtonData@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10d67fa0 ??_G?$TProperty_GroupList@UTTextMessageBoundSector@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10d67fe0 ??_G?$TProperty_GroupList@UTTextMessageBound@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10d682b0 ??_G?$TProperty_GroupList@UTTextMessageBoundHull@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10d616d0 ??_EISilentHillTextMessageBound@@UAEPAXI@Z
-// FUNCTION: SHH 0x10d61780 ??1TUIHelpButtonData@@QAE@XZ
-// FUNCTION: SHH 0x10d618c0 ??_EISHTextMessageBoundManager@@UAEPAXI@Z
-// FUNCTION: SHH 0x10d6abc0 ??_E?$TScriptDefTemplate@UISilentHillTextMessageBound@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10d6af60 ??_G?$TScriptDefTemplate@UISHTextMessageBoundManager@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10d63120 ??_G?$TArray@UTUIHelpButtonData@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82aa0cb0
+// FUNCTION: SHH 0x10d67fa0 ??_G?$TProperty_GroupList@UTTextMessageBoundSector@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82aa4368
+// FUNCTION: SHH 0x10d67fe0 ??_G?$TProperty_GroupList@UTTextMessageBound@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82aa43e8
+// FUNCTION: SHH 0x10d682b0 ??_G?$TProperty_GroupList@UTTextMessageBoundHull@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82aa4468
+// FUNCTION: SHH 0x10d616d0 ??_EISilentHillTextMessageBound@@UAEPAXI@Z // FUNCTION: SHH360 0x82aa2db8
+// FUNCTION: SHH 0x10d61780 ??1TUIHelpButtonData@@QAE@XZ // FUNCTION: SHH360 0x82a9d3e0
+// FUNCTION: SHH 0x10d618c0 ??_EISHTextMessageBoundManager@@UAEPAXI@Z // FUNCTION: SHH360 0x82aa7b28
+// FUNCTION: SHH 0x10d6abc0 ??_E?$TScriptDefTemplate@UISilentHillTextMessageBound@@@@UAEPAXI@Z // STUB: SHH360 0x82a9dff8
+// FUNCTION: SHH 0x10d6af60 ??_G?$TScriptDefTemplate@UISHTextMessageBoundManager@@@@UAEPAXI@Z // STUB: SHH360 0x82a9e048
 
 // Explicit instantiations emitted by this unit.
-// FUNCTION: SHH 0x10d62f50 ??$rtti_cast@UISilentHillTextMessageBound@@@@YAPAUISilentHillTextMessageBound@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10d62f50 ??$rtti_cast@UISilentHillTextMessageBound@@@@YAPAUISilentHillTextMessageBound@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82a9f1a0
 template ISilentHillTextMessageBound* rtti_cast<ISilentHillTextMessageBound>(TRTTI*);
-// FUNCTION: SHH 0x10d6a870 ?CreateInstance@?$TScriptDefTemplate@UISilentHillTextMessageBound@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10d6a870 ?CreateInstance@?$TScriptDefTemplate@UISilentHillTextMessageBound@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82a9ddf0
 template IInstance* TScriptDefTemplate<ISilentHillTextMessageBound>::CreateInstance();
-// FUNCTION: SHH 0x10d6a9f0 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillTextMessageBound@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10d6a9f0 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillTextMessageBound@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82a9f110
 template TTypeInfoPrim TScriptDefTemplate<ISilentHillTextMessageBound>::GetTypeInfo();
-// FUNCTION: SHH 0x10d6aa20 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillTextMessageBound@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10d6aa20 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillTextMessageBound@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82aa16c0
 template IInstance* TScriptDefTemplate<ISilentHillTextMessageBound>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10d6ac10 ?CreateInstance@?$TScriptDefTemplate@UISHTextMessageBoundManager@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10d6ac10 ?CreateInstance@?$TScriptDefTemplate@UISHTextMessageBoundManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82a9df20
 template IInstance* TScriptDefTemplate<ISHTextMessageBoundManager>::CreateInstance();
-// FUNCTION: SHH 0x10d6ad90 ?GetTypeInfo@?$TScriptDefTemplate@UISHTextMessageBoundManager@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10d6ad90 ?GetTypeInfo@?$TScriptDefTemplate@UISHTextMessageBoundManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82a9f148
 template TTypeInfoPrim TScriptDefTemplate<ISHTextMessageBoundManager>::GetTypeInfo();
-// FUNCTION: SHH 0x10d6adc0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISHTextMessageBoundManager@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10d6adc0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISHTextMessageBoundManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82aa7b98
 template IInstance* TScriptDefTemplate<ISHTextMessageBoundManager>::CreateDefaultInstance();
 
-// FUNCTION: SHH 0x10d61970 ??1TTextMessageBoundSector@@QAE@XZ
-// FUNCTION: SHH 0x10d61990 ??1TTextMessageBoundHull@@QAE@XZ
-// FUNCTION: SHH 0x10d619b0 ??1TTextMessageBound@@QAE@XZ
-// FUNCTION: SHH 0x10d63000 ??1TTextMessageBoundData@@QAE@XZ
-// FUNCTION: SHH 0x10d67f30 ??4TTextMessageBoundData@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x10d68020 ??4TTextMessageBound@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x10d682f0 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10d68330 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10d68370 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10d683b0 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10d69b20 ??$Move@PAUTTextMessageBoundData@@PAU1@@opt@@YAXPAUTTextMessageBoundData@@00@Z
-// FUNCTION: SHH 0x10d69de0 ??$UninitializedCopy@PAUTTextMessageBoundHull@@PAU1@@opt@@YAXPAUTTextMessageBoundHull@@00@Z
-// FUNCTION: SHH 0x10d69f70 ??$UninitializedCopy@PAUTTextMessageBoundSector@@PAU1@@opt@@YAXPAUTTextMessageBoundSector@@00@Z
-// FUNCTION: SHH 0x10d6a300 ??$UninitializedCopy@PAUTTextMessageBound@@PAU1@@opt@@YAXPAUTTextMessageBound@@00@Z
-// FUNCTION: SHH 0x10d6a4c0 ??$Move@PAUTUIHelpButtonData@@PAU1@@opt@@YAXPAUTUIHelpButtonData@@00@Z
-// FUNCTION: SHH 0x10d6a5c0 ??$MoveOpt@PAUTTextMessageBoundHull@@PAU1@@detail@opt@@YAXPAUTTextMessageBoundHull@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10d6a690 ??$MoveOpt@PAUTTextMessageBoundSector@@PAU1@@detail@opt@@YAXPAUTTextMessageBoundSector@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10d6a760 ??$MoveOpt@PAUTTextMessageBound@@PAU1@@detail@opt@@YAXPAUTTextMessageBound@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10d63f60 ??$Prop_AddGrpList__@UTTextMessageBoundData@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTTextMessageBoundData@@@@FG0H@Z
+// FUNCTION: SHH 0x10d61970 ??1TTextMessageBoundSector@@QAE@XZ // FUNCTION: SHH360 0x82aa5410
+// FUNCTION: SHH 0x10d61990 ??1TTextMessageBoundHull@@QAE@XZ // FUNCTION: SHH360 0x82aa0640
+// FUNCTION: SHH 0x10d619b0 ??1TTextMessageBound@@QAE@XZ // FUNCTION: SHH360 0x82aa1550
+// FUNCTION: SHH 0x10d63000 ??1TTextMessageBoundData@@QAE@XZ // FUNCTION: SHH360 0x82a9e308
+// FUNCTION: SHH 0x10d67f30 ??4TTextMessageBoundData@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82a9e630
+// FUNCTION: SHH 0x10d68020 ??4TTextMessageBound@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82aa69c0
+// FUNCTION: SHH 0x10d682f0 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundData@@@@UTTextMessageBoundData@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x82aa2ad0
+// FUNCTION: SHH 0x10d68330 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundSector@@@@UTTextMessageBoundSector@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x82aa2b50
+// FUNCTION: SHH 0x10d68370 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBound@@@@UTTextMessageBound@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x82aa2bd0
+// FUNCTION: SHH 0x10d683b0 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTextMessageBoundHull@@@@UTTextMessageBoundHull@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x82aa2c50
+// FUNCTION: SHH 0x10d69b20 ??$Move@PAUTTextMessageBoundData@@PAU1@@opt@@YAXPAUTTextMessageBoundData@@00@Z // FUNCTION: SHH360 0x82aa0120
+// FUNCTION: SHH 0x10d69de0 ??$UninitializedCopy@PAUTTextMessageBoundHull@@PAU1@@opt@@YAXPAUTTextMessageBoundHull@@00@Z // FUNCTION: SHH360 0x82aa7378
+// FUNCTION: SHH 0x10d69f70 ??$UninitializedCopy@PAUTTextMessageBoundSector@@PAU1@@opt@@YAXPAUTTextMessageBoundSector@@00@Z // FUNCTION: SHH360 0x82aa90b0
+// FUNCTION: SHH 0x10d6a300 ??$UninitializedCopy@PAUTTextMessageBound@@PAU1@@opt@@YAXPAUTTextMessageBound@@00@Z // FUNCTION: SHH360 0x82aa7890
+// FUNCTION: SHH 0x10d6a4c0 ??$Move@PAUTUIHelpButtonData@@PAU1@@opt@@YAXPAUTUIHelpButtonData@@00@Z // FUNCTION: SHH360 0x82aa0220
+// FUNCTION: SHH 0x10d6a5c0 ??$MoveOpt@PAUTTextMessageBoundHull@@PAU1@@detail@opt@@YAXPAUTTextMessageBoundHull@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82aa6d08
+// FUNCTION: SHH 0x10d6a690 ??$MoveOpt@PAUTTextMessageBoundSector@@PAU1@@detail@opt@@YAXPAUTTextMessageBoundSector@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82aa8f90
+// FUNCTION: SHH 0x10d6a760 ??$MoveOpt@PAUTTextMessageBound@@PAU1@@detail@opt@@YAXPAUTTextMessageBound@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82aa7428
+// FUNCTION: SHH 0x10d63f60 ??$Prop_AddGrpList__@UTTextMessageBoundData@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTTextMessageBoundData@@@@FG0H@Z // STUB: SHH360 0x82aa4d68
 template TProperty* TPropertySystem::Prop_AddGrpList__<TTextMessageBoundData, TScriptDef>(const char*, TArray<TTextMessageBoundData>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x10d64490 ??$Prop_AddGrpList__@UTTextMessageBoundSector@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTTextMessageBoundSector@@@@FG0H@Z
+// FUNCTION: SHH 0x10d64490 ??$Prop_AddGrpList__@UTTextMessageBoundSector@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTTextMessageBoundSector@@@@FG0H@Z // STUB: SHH360 0x82aa94b8
 template TProperty* TPropertySystem::Prop_AddGrpList__<TTextMessageBoundSector, TScriptDef>(const char*, TArray<TTextMessageBoundSector>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x10d647b0 ??$Prop_AddGrpList__@UTTextMessageBound@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTTextMessageBound@@@@FG0H@Z
+// FUNCTION: SHH 0x10d647b0 ??$Prop_AddGrpList__@UTTextMessageBound@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTTextMessageBound@@@@FG0H@Z // STUB: SHH360 0x82aa8710
 template TProperty* TPropertySystem::Prop_AddGrpList__<TTextMessageBound, TScriptDef>(const char*, TArray<TTextMessageBound>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x10d64bb0 ??$Prop_AddGrpList__@UTTextMessageBoundHull@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTTextMessageBoundHull@@@@FG0H@Z
+// FUNCTION: SHH 0x10d64bb0 ??$Prop_AddGrpList__@UTTextMessageBoundHull@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTTextMessageBoundHull@@@@FG0H@Z // STUB: SHH360 0x82aa8098
 template TProperty* TPropertySystem::Prop_AddGrpList__<TTextMessageBoundHull, TScriptDef>(const char*, TArray<TTextMessageBoundHull>&, short, unsigned short, const char*, int);
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10d64ed0 ??0TTextMessageBound@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x10d651f0 ??0TBoundInfo@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10d64ed0 ??0TTextMessageBound@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82aa6880
+// FUNCTION: SHH 0x10d651f0 ??0TBoundInfo@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82a9f238

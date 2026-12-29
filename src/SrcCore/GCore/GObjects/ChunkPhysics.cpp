@@ -30,12 +30,12 @@ namespace ChunkSystem { static TSharedPhysicsProperties m_globalProps; }
 
 
 
-ChunkSystem::TPhysicsBody::TPhysicsBody() // FUNCTION: SHH 0x1050d0a0
+ChunkSystem::TPhysicsBody::TPhysicsBody() // FUNCTION: SHH 0x1050d0a0 // FUNCTION: SHH360 0x8252b748
 {
 	Reset();
 }
 
-void ChunkSystem::TPhysicsBody::Reset() // FUNCTION: SHH 0x1050d190
+void ChunkSystem::TPhysicsBody::Reset() // FUNCTION: SHH 0x1050d190 // FUNCTION: SHH360 0x8252b520
 {
 	m_state = STATE_Moving;
 	m_radius = 0.0f;
@@ -54,14 +54,14 @@ void ChunkSystem::TPhysicsBody::Reset() // FUNCTION: SHH 0x1050d190
 	m_collisionRep = 0;
 }
 
-void ChunkSystem::TPhysicsBody::SetupSimulation(IObject* owner) // FUNCTION: SHH 0x1050d430
+void ChunkSystem::TPhysicsBody::SetupSimulation(IObject* owner) // FUNCTION: SHH 0x1050d430 // FUNCTION: SHH360 0x8252b600
 {
 	m_owner = owner;
 	if (m_radius == 0.0)
 		m_radius = ((m_localBound.m_vMax - m_localBound.m_vMin) * 0.5f).Length();
 }
 
-void ChunkSystem::TPhysicsBody::DeleteSimulation() // FUNCTION: SHH 0x1050d4b0
+void ChunkSystem::TPhysicsBody::DeleteSimulation() // FUNCTION: SHH 0x1050d4b0 // FUNCTION: SHH360 0x8252b690
 {
 	if (m_collisionRep)
 	{
@@ -70,7 +70,7 @@ void ChunkSystem::TPhysicsBody::DeleteSimulation() // FUNCTION: SHH 0x1050d4b0
 	}
 }
 
-void ChunkSystem::TPhysicsBody::UpdateSimulation(float elapsed) // FUNCTION: SHH 0x1050d4f0
+void ChunkSystem::TPhysicsBody::UpdateSimulation(float elapsed) // FUNCTION: SHH 0x1050d4f0 // FUNCTION: SHH360 0x8252b6d0
 {
 	if (!m_collisionRep)
 		return;
@@ -83,7 +83,7 @@ void ChunkSystem::TPhysicsBody::UpdateSimulation(float elapsed) // FUNCTION: SHH
 		m_state = STATE_AtRest;
 }
 
-void ChunkSystem::TPhysicsBody::SetupExternalPhysics(ChunkSystem::TCachedChunkMesh* chunkMesh) // FUNCTION: SHH 0x1050d580 // MATCH-PENDING: R17, the code-free `if (0) {}` stands where X360 _d lines 103-109 have no code; without it the registers after CreateRigidBodyFromData rotate one step off
+void ChunkSystem::TPhysicsBody::SetupExternalPhysics(ChunkSystem::TCachedChunkMesh* chunkMesh) // FUNCTION: SHH 0x1050d580 // MATCH-PENDING: R17, the code-free `if (0) {}` stands where X360 _d lines 103-109 have no code; without it the registers after CreateRigidBodyFromData rotate one step off // STUB: SHH360 0x8252b7b8
 {
 	if (m_collisionRep)
 		return;

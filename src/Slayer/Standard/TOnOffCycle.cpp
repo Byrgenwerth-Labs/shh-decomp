@@ -3,7 +3,7 @@
 #include "StdRandom.h"
 #include "StdMathTrig.h"
 
-void TOnOffCycle::Init(float fOnTime, float fOffTime) // FUNCTION: SHH 0x10cadda0
+void TOnOffCycle::Init(float fOnTime, float fOffTime) // FUNCTION: SHH 0x10cadda0 // FUNCTION: SHH360 0x827dbee8
 {
 	m_bRandomize = false;
 	m_fMinOnTime = fOnTime;
@@ -11,7 +11,7 @@ void TOnOffCycle::Init(float fOnTime, float fOffTime) // FUNCTION: SHH 0x10cadda
 	ResetTimers();
 }
 
-void TOnOffCycle::Init(float fMinOnTime, float fMaxOnTime, float fMinOffTime, float fMaxOffTime) // FUNCTION: SHH 0x10cadde0
+void TOnOffCycle::Init(float fMinOnTime, float fMaxOnTime, float fMinOffTime, float fMaxOffTime) // FUNCTION: SHH 0x10cadde0 // FUNCTION: SHH360 0x827dbf00
 {
 	m_fMinOnTime = fMinOnTime;
 	m_fMaxOnTime = fMaxOnTime;
@@ -29,7 +29,7 @@ void TOnOffCycle::Init(float fMinOnTime, float fMaxOnTime, float fMinOffTime, fl
 	ResetTimers();
 }
 
-void TOnOffCycle::ResetTimers() // FUNCTION: SHH 0x10cade70
+void TOnOffCycle::ResetTimers() // FUNCTION: SHH 0x10cade70 // FUNCTION: SHH360 0x827dbca0
 {
 	if (m_bRandomize)
 	{
@@ -49,13 +49,13 @@ void TOnOffCycle::ResetTimers() // FUNCTION: SHH 0x10cade70
 	m_eState = STATE_ON;
 }
 
-void TOnOffCycle::SetOn() // FUNCTION: SHH 0x10cadf70
+void TOnOffCycle::SetOn() // FUNCTION: SHH 0x10cadf70 // FUNCTION: SHH360 0x827dbd58
 {
 	ResetTimers();
 }
 
 
-void TOnOffCycle::SetOff() // FUNCTION: SHH 0x10cadf90
+void TOnOffCycle::SetOff() // FUNCTION: SHH 0x10cadf90 // FUNCTION: SHH360 0x827dbd60
 {
 	ResetTimers();
 	m_eState = STATE_OFF;
@@ -64,7 +64,7 @@ void TOnOffCycle::SetOff() // FUNCTION: SHH 0x10cadf90
 }
 
 
-TOnOffCycle::ECYCLE_STATE TOnOffCycle::Tick(float fElapsed) // FUNCTION: SHH 0x10cadfd0
+TOnOffCycle::ECYCLE_STATE TOnOffCycle::Tick(float fElapsed) // FUNCTION: SHH 0x10cadfd0 // STUB: SHH360 0x827dbda8
 {
 	if (m_fRemainingOffTime <= 0.0f)
 	{

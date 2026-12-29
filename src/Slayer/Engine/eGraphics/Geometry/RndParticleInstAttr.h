@@ -18,7 +18,7 @@ struct TRndParticleInstanceAttributes
 	TRndParticleInstanceAttributes();
 };
 
-inline TRndParticleInstanceAttributes::TRndParticleInstanceAttributes() // FUNCTION: SHH 0x107400b0
+inline TRndParticleInstanceAttributes::TRndParticleInstanceAttributes() // FUNCTION: SHH 0x107400b0 // FUNCTION: SHH360 0x826b0c08
 	: m_skyAmbientColor(0.0f, 0.0f, 0.0f),
 	  m_floorAmbientColor(0.0f, 0.0f, 0.0f),
 	  m_overallAmbientColor(0.0f, 0.0f, 0.0f),

@@ -21,8 +21,8 @@ struct TGTickParams;
 struct TWeaponComponentSHVInfo : public TWeaponComponentBase
 {
 	RTTI_DECLARE(TWeaponComponentSHVInfo, TWeaponComponentBase)
- // FUNCTION: SHH 0x10ee7e10 // FUNCTION: SHH 0x10ee7e40 // FUNCTION: SHH 0x10ee7ec0 // FUNCTION: SHH 0x10ee7ef0
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10ee7df0
+ // FUNCTION: SHH 0x10ee7e10 // FUNCTION: SHH 0x10ee7e40 // FUNCTION: SHH 0x10ee7ec0 // FUNCTION: SHH 0x10ee7ef0 // FUNCTION: SHH360 0x82ba7918 // FUNCTION: SHH360 0x82ba7950 // FUNCTION: SHH360 0x82ba79e0 // FUNCTION: SHH360 0x82ba78c0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10ee7df0 // FUNCTION: SHH360 0x82ba78b0
 	static const char* XML_GetName() { return "SHVInfo"; }
 	TString iconFileName; /* +0x010 */
 private:
@@ -61,9 +61,9 @@ public:
 	const char* GetSmallIconFileName() const { return *m_smallIconFileName; } // shv_wpncomshvinfo.h:78
 	TIDString GetTitleTextTag() const { return m_titleTextTag; } // shv_wpncomshvinfo.h:80
 	TIDString GetDescriptionTextTag() const { return m_descriptionTextTag; } // shv_wpncomshvinfo.h:81
-	TIDString GetPickupTextTag() const { return m_pickupTextTag; } // shv_wpncomshvinfo.h:82 // FUNCTION: SHH 0x10da8940
-	TIDString GetScriptFunctionWhenUsed() const { return m_scriptFunctionWhenUsed; } // shv_wpncomshvinfo.h:83 // FUNCTION: SHH 0x10dc01c0
-	TIDString GetScriptFunctionWhenPickedUp() const { return m_scriptFunctionWhenPickedUp; } // shv_wpncomshvinfo.h:84 // FUNCTION: SHH 0x10dd6ef0
+	TIDString GetPickupTextTag() const { return m_pickupTextTag; } // shv_wpncomshvinfo.h:82 // FUNCTION: SHH 0x10da8940 // FUNCTION: SHH360 0x82acdcb8
+	TIDString GetScriptFunctionWhenUsed() const { return m_scriptFunctionWhenUsed; } // shv_wpncomshvinfo.h:83 // FUNCTION: SHH 0x10dc01c0 // FUNCTION: SHH360 0x82ade510
+	TIDString GetScriptFunctionWhenPickedUp() const { return m_scriptFunctionWhenPickedUp; } // shv_wpncomshvinfo.h:84 // FUNCTION: SHH 0x10dd6ef0 // FUNCTION: SHH360 0x82aedb90
 	float GetInspectionDepth() const { return m_inspectionDepth; } // shv_wpncomshvinfo.h:86
 	float GetInspectionXRotation() const { return m_inspectionXRotation; } // shv_wpncomshvinfo.h:87
 	float GetInspectionYRotation() const { return m_inspectionYRotation; } // shv_wpncomshvinfo.h:88
@@ -86,8 +86,8 @@ struct TEventOutput_Bump;
 struct TWeaponComponentAmmoSource : public TWeaponComponentBase
 {
 	RTTI_DECLARE(TWeaponComponentAmmoSource, TWeaponComponentBase)
- // FUNCTION: SHH 0x10ee7f70 // FUNCTION: SHH 0x10ee7fa0 // FUNCTION: SHH 0x10ee8020 // FUNCTION: SHH 0x10ee8050
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10ee7f50
+ // FUNCTION: SHH 0x10ee7f70 // FUNCTION: SHH 0x10ee7fa0 // FUNCTION: SHH 0x10ee8020 // FUNCTION: SHH 0x10ee8050 // FUNCTION: SHH360 0x82ba8378 // FUNCTION: SHH360 0x82ba83b0 // FUNCTION: SHH360 0x82ba8440 // FUNCTION: SHH360 0x82ba8330
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10ee7f50 // FUNCTION: SHH360 0x82ba8310
 	static const char* XML_GetName() { return "AmmoSource"; }
 protected:
 	TArray<TString> m_dReloadWeaponNames; /* +0x010 */

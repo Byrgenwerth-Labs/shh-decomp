@@ -9,7 +9,7 @@
 
 
 
-void TXML_SFX_WeatherTexture_DisplayObj::Init(const TXMLSpecialFX* pInitialState) // FUNCTION: SHH 0x10807ee0
+void TXML_SFX_WeatherTexture_DisplayObj::Init(const TXMLSpecialFX* pInitialState) // FUNCTION: SHH 0x10807ee0 // FUNCTION: SHH360 0x827376d8
 {
 	if (m_Initialised)
 		return;
@@ -18,7 +18,7 @@ void TXML_SFX_WeatherTexture_DisplayObj::Init(const TXMLSpecialFX* pInitialState
 	PushNewState(pInitialState, 0);
 }
 
-void TXML_SFX_WeatherTexture_DisplayObj::PushNewState(const TXMLSpecialFX* pNewState, int channel) // FUNCTION: SHH 0x10807f20
+void TXML_SFX_WeatherTexture_DisplayObj::PushNewState(const TXMLSpecialFX* pNewState, int channel) // FUNCTION: SHH 0x10807f20 // FUNCTION: SHH360 0x82737708
 {
 	ASSERT(pNewState->IsType( XML_SFX_WEATHER_TEXTURES ));
 	if (!pNewState->IsType( XML_SFX_WEATHER_TEXTURES ))
@@ -40,7 +40,7 @@ void TXML_SFX_WeatherTexture_DisplayObj::PushNewState(const TXMLSpecialFX* pNewS
 
 
 
-void TXML_SFX_WeatherFog_DisplayObj::CopyParametersToFogManager(const TWeatherFogFX& data) // FUNCTION: SHH 0x10807fd0
+void TXML_SFX_WeatherFog_DisplayObj::CopyParametersToFogManager(const TWeatherFogFX& data) // FUNCTION: SHH 0x10807fd0 // STUB: SHH360 0x82738b88
 {
 	TRndWeatherFog& fog = g_pRndWeatherMgr->GetFogManager();
 
@@ -54,7 +54,7 @@ void TXML_SFX_WeatherFog_DisplayObj::CopyParametersToFogManager(const TWeatherFo
 }
 
 
-void TXML_SFX_WeatherFog_DisplayObj::Init(const TXMLSpecialFX* pInitialState) // FUNCTION: SHH 0x10808090
+void TXML_SFX_WeatherFog_DisplayObj::Init(const TXMLSpecialFX* pInitialState) // FUNCTION: SHH 0x10808090 // FUNCTION: SHH360 0x82738c10
 {
 	if (m_Initialised)
 		return;
@@ -74,7 +74,7 @@ void TXML_SFX_WeatherFog_DisplayObj::Init(const TXMLSpecialFX* pInitialState) //
 	Mem_PopCategory("Weather Fog");
 }
 
-void TXML_SFX_WeatherFog_DisplayObj::UpdateEffect() // FUNCTION: SHH 0x10808120
+void TXML_SFX_WeatherFog_DisplayObj::UpdateEffect() // FUNCTION: SHH 0x10808120 // FUNCTION: SHH360 0x82738c98
 {
 	g_pRndWeatherMgr->GetFogManager().SetEnabled(m_CurrentState.m_enable);
 	CopyParametersToFogManager(m_CurrentState);
@@ -83,7 +83,7 @@ void TXML_SFX_WeatherFog_DisplayObj::UpdateEffect() // FUNCTION: SHH 0x10808120
 
 
 
-void TXML_SFX_WeatherParticleFog_DisplayObj::Init(const TXMLSpecialFX* pInitialState) // FUNCTION: SHH 0x10808170
+void TXML_SFX_WeatherParticleFog_DisplayObj::Init(const TXMLSpecialFX* pInitialState) // FUNCTION: SHH 0x10808170 // FUNCTION: SHH360 0x82737790
 {
 	if (m_Initialised)
 		return;
@@ -103,7 +103,7 @@ void TXML_SFX_WeatherParticleFog_DisplayObj::Init(const TXMLSpecialFX* pInitialS
 	Mem_PopCategory("Weather Particle Fog");
 }
 
-void TXML_SFX_WeatherParticleFog_DisplayObj::PushNewState(const TXMLSpecialFX* pNewState, int channel) // FUNCTION: SHH 0x10808250
+void TXML_SFX_WeatherParticleFog_DisplayObj::PushNewState(const TXMLSpecialFX* pNewState, int channel) // FUNCTION: SHH 0x10808250 // FUNCTION: SHH360 0x82738cb0
 {
 	DisplayObjectBase<TWeatherParticleFogFX>::PushNewState(pNewState, channel);
 	if (pNewState != &m_ZeroState)
@@ -114,7 +114,7 @@ void TXML_SFX_WeatherParticleFog_DisplayObj::PushNewState(const TXMLSpecialFX* p
 
 
 
-void TXML_SFX_WeatherParticleFog_DisplayObj::UpdateEffect() // FUNCTION: SHH 0x10808290
+void TXML_SFX_WeatherParticleFog_DisplayObj::UpdateEffect() // FUNCTION: SHH 0x10808290 // FUNCTION: SHH360 0x82738488
 {
 
 	g_pRndWeatherMgr->EnableParticleFog(m_CurrentState.m_enable);
@@ -126,12 +126,12 @@ void TXML_SFX_WeatherParticleFog_DisplayObj::UpdateEffect() // FUNCTION: SHH 0x1
 }
 
 
-void TXML_SFX_WeatherParticleFog_DisplayObj::InitOnce() // FUNCTION: SHH 0x10808350
+void TXML_SFX_WeatherParticleFog_DisplayObj::InitOnce() // FUNCTION: SHH 0x10808350 // FUNCTION: SHH360 0x82737848
 {
 }
 
 
-void TXML_SFX_WeatherRain_DisplayObj::Init(const TXMLSpecialFX* pInitialState) // FUNCTION: SHH 0x10808360
+void TXML_SFX_WeatherRain_DisplayObj::Init(const TXMLSpecialFX* pInitialState) // FUNCTION: SHH 0x10808360 // FUNCTION: SHH360 0x82738530
 {
 	if (m_Initialised)
 		return;
@@ -161,7 +161,7 @@ void TXML_SFX_WeatherRain_DisplayObj::Init(const TXMLSpecialFX* pInitialState) /
 	Mem_PopCategory("Weather Rain");
 }
 
-void TXML_SFX_WeatherRain_DisplayObj::PushNewState(const TXMLSpecialFX* pNewState, int channel) // FUNCTION: SHH 0x10808620
+void TXML_SFX_WeatherRain_DisplayObj::PushNewState(const TXMLSpecialFX* pNewState, int channel) // FUNCTION: SHH 0x10808620 // FUNCTION: SHH360 0x82738cb8
 {
 	DisplayObjectBase<TWeatherRainFX>::PushNewState(pNewState, channel);
 	if (pNewState != &m_ZeroState)
@@ -170,7 +170,7 @@ void TXML_SFX_WeatherRain_DisplayObj::PushNewState(const TXMLSpecialFX* pNewStat
 	}
 }
 
-void TXML_SFX_WeatherRain_DisplayObj::LoadResources() // FUNCTION: SHH 0x10808660
+void TXML_SFX_WeatherRain_DisplayObj::LoadResources() // FUNCTION: SHH 0x10808660 // FUNCTION: SHH360 0x82737850
 {
 }
 
@@ -179,7 +179,7 @@ void TXML_SFX_WeatherRain_DisplayObj::LoadResources() // FUNCTION: SHH 0x1080866
 
 
 
-void TXML_SFX_WeatherRain_DisplayObj::UpdateEffect() // FUNCTION: SHH 0x10808670
+void TXML_SFX_WeatherRain_DisplayObj::UpdateEffect() // FUNCTION: SHH 0x10808670 // FUNCTION: SHH360 0x82737858
 {
 
 
@@ -219,7 +219,7 @@ void TXML_SFX_WeatherRain_DisplayObj::UpdateEffect() // FUNCTION: SHH 0x10808670
 	g_pRndWeatherMgr->SetRainSplashSpawningCharacterBias(m_CurrentState.m_rainSplashSpawningCharacterBias);
 }
 
-void TXML_SFX_WeatherRain_DisplayObj::InitOnce() // FUNCTION: SHH 0x10808870 // MATCH-PENDING: R17, two code-free statements (lines 231-232) at X360 _d lines 228-232 (no code there; owner ruling 2026-12-11)
+void TXML_SFX_WeatherRain_DisplayObj::InitOnce() // FUNCTION: SHH 0x10808870 // MATCH-PENDING: R17, two code-free statements (lines 231-232) at X360 _d lines 228-232 (no code there; owner ruling 2026-12-11) // FUNCTION: SHH360 0x82737940
 {
 
 
@@ -241,7 +241,7 @@ void TXML_SFX_WeatherRain_DisplayObj::InitOnce() // FUNCTION: SHH 0x10808870 // 
 }
 
 
-void TXML_SFX_WeatherSnow_DisplayObj::Init(const TXMLSpecialFX* pInitialState) // FUNCTION: SHH 0x10808a50
+void TXML_SFX_WeatherSnow_DisplayObj::Init(const TXMLSpecialFX* pInitialState) // FUNCTION: SHH 0x10808a50 // FUNCTION: SHH360 0x827379e0
 {
 	if (m_Initialised)
 		return;
@@ -267,7 +267,7 @@ void TXML_SFX_WeatherSnow_DisplayObj::Init(const TXMLSpecialFX* pInitialState) /
 
 	Mem_PopCategory("Weather Snow");
 }
-void TXML_SFX_WeatherSnow_DisplayObj::PushNewState(const TXMLSpecialFX* pNewState, int channel) // FUNCTION: SHH 0x10808d40
+void TXML_SFX_WeatherSnow_DisplayObj::PushNewState(const TXMLSpecialFX* pNewState, int channel) // FUNCTION: SHH 0x10808d40 // FUNCTION: SHH360 0x82738d08
 {
 	DisplayObjectBase<TWeatherSnowFX>::PushNewState(pNewState, channel);
 	if (pNewState != &m_ZeroState)
@@ -276,7 +276,7 @@ void TXML_SFX_WeatherSnow_DisplayObj::PushNewState(const TXMLSpecialFX* pNewStat
 	}
 }
 
-void TXML_SFX_WeatherSnow_DisplayObj::UpdateEffect() // FUNCTION: SHH 0x10808d80
+void TXML_SFX_WeatherSnow_DisplayObj::UpdateEffect() // FUNCTION: SHH 0x10808d80 // FUNCTION: SHH360 0x82737b18
 {
 
 	g_pRndWeatherMgr->Enable(2, m_CurrentState.m_enable, m_CurrentState.m_enableFog, m_CurrentState.m_enable);
@@ -294,7 +294,7 @@ void TXML_SFX_WeatherSnow_DisplayObj::UpdateEffect() // FUNCTION: SHH 0x10808d80
 	g_pRndWeatherMgr->GetSnowManager().SetSnowDensity(m_CurrentState.m_snowDensityMin, m_CurrentState.m_snowDensityMax);
 }
 
-void TXML_SFX_WeatherSnow_DisplayObj::InitOnce() // FUNCTION: SHH 0x10808fc0 // MATCH-PENDING: R17, two code-free statements (lines 305-306) at X360 _d lines 303-306 (no code there; owner ruling 2026-12-11)
+void TXML_SFX_WeatherSnow_DisplayObj::InitOnce() // FUNCTION: SHH 0x10808fc0 // MATCH-PENDING: R17, two code-free statements (lines 305-306) at X360 _d lines 303-306 (no code there; owner ruling 2026-12-11) // FUNCTION: SHH360 0x82737c08
 {
 
 
@@ -312,7 +312,7 @@ void TXML_SFX_WeatherSnow_DisplayObj::InitOnce() // FUNCTION: SHH 0x10808fc0 // 
 	g_pRndWeatherMgr->GetSnowManager().SetSnowDensity(m_CurrentState.m_snowDensityMin, m_CurrentState.m_snowDensityMax);
 }
 
-void TXML_SFX_MotionBlur_DisplayObj::Init(const TXMLSpecialFX* pInitialState) // FUNCTION: SHH 0x108091b0
+void TXML_SFX_MotionBlur_DisplayObj::Init(const TXMLSpecialFX* pInitialState) // FUNCTION: SHH 0x108091b0 // FUNCTION: SHH360 0x82737cb0
 {
 	if (m_Initialised)
 		return;
@@ -321,7 +321,7 @@ void TXML_SFX_MotionBlur_DisplayObj::Init(const TXMLSpecialFX* pInitialState) //
 	m_CurrentState = *pInitialState;
 }
 
-bool TXML_SFX_MotionBlur_DisplayObj::Tick(float elapsed) // FUNCTION: SHH 0x108091f0
+bool TXML_SFX_MotionBlur_DisplayObj::Tick(float elapsed) // FUNCTION: SHH 0x108091f0 // FUNCTION: SHH360 0x82738d58
 {
 	if (DisplayObjectBase<TMotionBlurFX>::Tick(elapsed))
 	{
@@ -332,7 +332,7 @@ bool TXML_SFX_MotionBlur_DisplayObj::Tick(float elapsed) // FUNCTION: SHH 0x1080
 
 
 
-void TXML_SFX_HeatHaze_DisplayObj::Init(const TXMLSpecialFX* pInitialState) // FUNCTION: SHH 0x10809230
+void TXML_SFX_HeatHaze_DisplayObj::Init(const TXMLSpecialFX* pInitialState) // FUNCTION: SHH 0x10809230 // FUNCTION: SHH360 0x82737ce0
 {
 	if (m_Initialised)
 		return;
@@ -341,7 +341,7 @@ void TXML_SFX_HeatHaze_DisplayObj::Init(const TXMLSpecialFX* pInitialState) // F
 	m_CurrentState = *pInitialState;
 }
 
-bool TXML_SFX_HeatHaze_DisplayObj::Tick(float elapsed) // FUNCTION: SHH 0x10809270
+bool TXML_SFX_HeatHaze_DisplayObj::Tick(float elapsed) // FUNCTION: SHH 0x10809270 // FUNCTION: SHH360 0x82738db0
 {
 	if (DisplayObjectBase<THeatHazeFX>::Tick(elapsed))
 	{
@@ -350,41 +350,41 @@ bool TXML_SFX_HeatHaze_DisplayObj::Tick(float elapsed) // FUNCTION: SHH 0x108092
 	return true;
 }
 
-// FUNCTION: SHH 0x10809d50 ?PushNewState@?$DisplayObjectBase@UTWeatherParticleFogFX@@@@UAEXPBUTXMLSpecialFX@@H@Z
+// FUNCTION: SHH 0x10809d50 ?PushNewState@?$DisplayObjectBase@UTWeatherParticleFogFX@@@@UAEXPBUTXMLSpecialFX@@H@Z // FUNCTION: SHH360 0x82738660
 template void DisplayObjectBase<TWeatherParticleFogFX>::PushNewState(TXMLSpecialFX const*, int);
-// FUNCTION: SHH 0x10809f10 ?PushNewState@?$DisplayObjectBase@UTWeatherRainFX@@@@UAEXPBUTXMLSpecialFX@@H@Z
+// FUNCTION: SHH 0x10809f10 ?PushNewState@?$DisplayObjectBase@UTWeatherRainFX@@@@UAEXPBUTXMLSpecialFX@@H@Z // FUNCTION: SHH360 0x82738780
 template void DisplayObjectBase<TWeatherRainFX>::PushNewState(TXMLSpecialFX const*, int);
-// FUNCTION: SHH 0x1080a0c0 ?PushNewState@?$DisplayObjectBase@UTWeatherSnowFX@@@@UAEXPBUTXMLSpecialFX@@H@Z
+// FUNCTION: SHH 0x1080a0c0 ?PushNewState@?$DisplayObjectBase@UTWeatherSnowFX@@@@UAEXPBUTXMLSpecialFX@@H@Z // FUNCTION: SHH360 0x827388a8
 template void DisplayObjectBase<TWeatherSnowFX>::PushNewState(TXMLSpecialFX const*, int);
-// FUNCTION: SHH 0x1080a270 ?Tick@?$DisplayObjectBase@UTMotionBlurFX@@@@UAE_NM@Z
+// FUNCTION: SHH 0x1080a270 ?Tick@?$DisplayObjectBase@UTMotionBlurFX@@@@UAE_NM@Z // FUNCTION: SHH360 0x827389d0
 template bool DisplayObjectBase<TMotionBlurFX>::Tick(float);
-// FUNCTION: SHH 0x1080a3c0 ?Tick@?$DisplayObjectBase@UTHeatHazeFX@@@@UAE_NM@Z
+// FUNCTION: SHH 0x1080a3c0 ?Tick@?$DisplayObjectBase@UTHeatHazeFX@@@@UAE_NM@Z // FUNCTION: SHH360 0x82738ab0
 template bool DisplayObjectBase<THeatHazeFX>::Tick(float);
-// FUNCTION: SHH 0x1080a510 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTWeatherParticleFogFX@@@@IAEHXZ
+// FUNCTION: SHH 0x1080a510 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTWeatherParticleFogFX@@@@IAEHXZ // FUNCTION: SHH360 0x82737d10
 template int DisplayObjectBase<TWeatherParticleFogFX>::GetHightestEnabledChannel();
-// FUNCTION: SHH 0x1080a5c0 ?EnableChannel@?$DisplayObjectBase@UTWeatherParticleFogFX@@@@IAEXH@Z
+// FUNCTION: SHH 0x1080a5c0 ?EnableChannel@?$DisplayObjectBase@UTWeatherParticleFogFX@@@@IAEXH@Z // FUNCTION: SHH360 0x82737d78
 template void DisplayObjectBase<TWeatherParticleFogFX>::EnableChannel(int);
-// FUNCTION: SHH 0x1080a650 ?SetupTransitionToChannel@?$DisplayObjectBase@UTWeatherParticleFogFX@@@@IAEXH@Z
+// FUNCTION: SHH 0x1080a650 ?SetupTransitionToChannel@?$DisplayObjectBase@UTWeatherParticleFogFX@@@@IAEXH@Z // FUNCTION: SHH360 0x82737df0
 template void DisplayObjectBase<TWeatherParticleFogFX>::SetupTransitionToChannel(int);
-// FUNCTION: SHH 0x1080a760 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTWeatherRainFX@@@@IAEHXZ
+// FUNCTION: SHH 0x1080a760 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTWeatherRainFX@@@@IAEHXZ // FUNCTION: SHH360 0x82737ea8
 template int DisplayObjectBase<TWeatherRainFX>::GetHightestEnabledChannel();
-// FUNCTION: SHH 0x1080a810 ?EnableChannel@?$DisplayObjectBase@UTWeatherRainFX@@@@IAEXH@Z
+// FUNCTION: SHH 0x1080a810 ?EnableChannel@?$DisplayObjectBase@UTWeatherRainFX@@@@IAEXH@Z // FUNCTION: SHH360 0x82737f10
 template void DisplayObjectBase<TWeatherRainFX>::EnableChannel(int);
-// FUNCTION: SHH 0x1080a8a0 ?SetupTransitionToChannel@?$DisplayObjectBase@UTWeatherRainFX@@@@IAEXH@Z
+// FUNCTION: SHH 0x1080a8a0 ?SetupTransitionToChannel@?$DisplayObjectBase@UTWeatherRainFX@@@@IAEXH@Z // FUNCTION: SHH360 0x82737f88
 template void DisplayObjectBase<TWeatherRainFX>::SetupTransitionToChannel(int);
-// FUNCTION: SHH 0x1080a9a0 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTWeatherSnowFX@@@@IAEHXZ
+// FUNCTION: SHH 0x1080a9a0 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTWeatherSnowFX@@@@IAEHXZ // FUNCTION: SHH360 0x82738048
 template int DisplayObjectBase<TWeatherSnowFX>::GetHightestEnabledChannel();
-// FUNCTION: SHH 0x1080aa50 ?EnableChannel@?$DisplayObjectBase@UTWeatherSnowFX@@@@IAEXH@Z
+// FUNCTION: SHH 0x1080aa50 ?EnableChannel@?$DisplayObjectBase@UTWeatherSnowFX@@@@IAEXH@Z // FUNCTION: SHH360 0x827380b0
 template void DisplayObjectBase<TWeatherSnowFX>::EnableChannel(int);
-// FUNCTION: SHH 0x1080aae0 ?SetupTransitionToChannel@?$DisplayObjectBase@UTWeatherSnowFX@@@@IAEXH@Z
+// FUNCTION: SHH 0x1080aae0 ?SetupTransitionToChannel@?$DisplayObjectBase@UTWeatherSnowFX@@@@IAEXH@Z // FUNCTION: SHH360 0x82738128
 template void DisplayObjectBase<TWeatherSnowFX>::SetupTransitionToChannel(int);
-// FUNCTION: SHH 0x1080abe0 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTMotionBlurFX@@@@IAEHXZ
+// FUNCTION: SHH 0x1080abe0 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTMotionBlurFX@@@@IAEHXZ // FUNCTION: SHH360 0x827381e8
 template int DisplayObjectBase<TMotionBlurFX>::GetHightestEnabledChannel();
-// FUNCTION: SHH 0x1080ac90 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTMotionBlurFX@@@@IAEMXZ
+// FUNCTION: SHH 0x1080ac90 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTMotionBlurFX@@@@IAEMXZ // FUNCTION: SHH360 0x82738250
 template float DisplayObjectBase<TMotionBlurFX>::CalculateNormalizedInterpolant();
-// FUNCTION: SHH 0x1080adc0 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTHeatHazeFX@@@@IAEHXZ
+// FUNCTION: SHH 0x1080adc0 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTHeatHazeFX@@@@IAEHXZ // FUNCTION: SHH360 0x827382a8
 template int DisplayObjectBase<THeatHazeFX>::GetHightestEnabledChannel();
-// FUNCTION: SHH 0x1080ae70 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTHeatHazeFX@@@@IAEMXZ
+// FUNCTION: SHH 0x1080ae70 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTHeatHazeFX@@@@IAEMXZ // FUNCTION: SHH360 0x82738310
 template float DisplayObjectBase<THeatHazeFX>::CalculateNormalizedInterpolant();
 
-// FUNCTION: SHH 0x108097a0 ??0Settings@TRndWeatherFog@@QAE@ABU01@@Z
+// FUNCTION: SHH 0x108097a0 ??0Settings@TRndWeatherFog@@QAE@ABU01@@Z // FUNCTION: SHH360 0x82738368

@@ -36,7 +36,7 @@
 
 
 
-TPlatformDataFactory::TPlatformDataFactory() // FUNCTION: SHH 0x10c9dc30
+TPlatformDataFactory::TPlatformDataFactory() // FUNCTION: SHH 0x10c9dc30 // STUB: SHH360 0x827d7108
 {
 	for (int i = 0; i < MAX_DESTROY_COUNT; ++i)
 	{
@@ -49,7 +49,7 @@ TPlatformDataFactory::TPlatformDataFactory() // FUNCTION: SHH 0x10c9dc30
 
 
 
-void* TPlatformDataFactory::Create(PlatformDataType type) // FUNCTION: SHH 0x10c9dcf0
+void* TPlatformDataFactory::Create(PlatformDataType type) // FUNCTION: SHH 0x10c9dcf0 // STUB: SHH360 0x827d7130
 {
 	switch (type)
 	{
@@ -81,7 +81,7 @@ void* TPlatformDataFactory::Create(PlatformDataType type) // FUNCTION: SHH 0x10c
 
 
 }
-void TPlatformDataFactory::RegisterForDestroy(void* pData, PlatformDataType type) // FUNCTION: SHH 0x10c9ddb0
+void TPlatformDataFactory::RegisterForDestroy(void* pData, PlatformDataType type) // FUNCTION: SHH 0x10c9ddb0 // STUB: SHH360 0x827d71c0
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_GLOBAL));
 	TDestroyEntry* pCurrEntry = m_destroyList;
@@ -101,7 +101,7 @@ void TPlatformDataFactory::RegisterForDestroy(void* pData, PlatformDataType type
 
 
 
-void TPlatformDataFactory::Clean() // FUNCTION: SHH 0x10c9dec0
+void TPlatformDataFactory::Clean() // FUNCTION: SHH 0x10c9dec0 // STUB: SHH360 0x827d7288
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_GLOBAL));
 	TDestroyEntry* pCurrEntry = m_destroyList;

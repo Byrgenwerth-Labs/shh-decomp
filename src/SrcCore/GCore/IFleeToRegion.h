@@ -14,7 +14,7 @@ struct TInstRenderData;
 struct TVector;
 struct IFleeToRegion : public IAIHintRegion
 {
-	INSTANCE_DECLARE(IFleeToRegion, IAIHintRegion, true) // FUNCTION: SHH 0x106c48c0 // FUNCTION: SHH 0x106c48f0 // FUNCTION: SHH 0x106c4990 // FUNCTION: SHH 0x106c49c0 // FUNCTION: SHH 0x106c49e0
+	INSTANCE_DECLARE(IFleeToRegion, IAIHintRegion, true) // FUNCTION: SHH 0x106c48c0 // FUNCTION: SHH 0x106c48f0 // FUNCTION: SHH 0x106c4990 // FUNCTION: SHH 0x106c49c0 // FUNCTION: SHH 0x106c49e0 // FUNCTION: SHH360 0x826599b0 // FUNCTION: SHH360 0x826599e8 // FUNCTION: SHH360 0x82659a78 // FUNCTION: SHH360 0x82659600 // FUNCTION: SHH360 0x82659610
 	IFleeToRegion(); // ifleetoregion.cpp:34
 	virtual ~IFleeToRegion(); // override, ifleetoregion.cpp:46
 	virtual bool Init(); // override, ifleetoregion.cpp:56

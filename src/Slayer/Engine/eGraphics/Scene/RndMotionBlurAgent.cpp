@@ -63,7 +63,7 @@
 
 
 
-void TRndMotionBlurAgent::PreAllocateTextures() // FUNCTION: SHH 0x1110daa0
+void TRndMotionBlurAgent::PreAllocateTextures() // FUNCTION: SHH 0x1110daa0 // STUB: SHH360 0x8292f690
 {
 }
 
@@ -105,7 +105,7 @@ void TRndMotionBlurAgent::PreAllocateTextures() // FUNCTION: SHH 0x1110daa0
 
 
 
-TRndMotionBlurAgent::TRndMotionBlurAgent() // FUNCTION: SHH 0x1110dab0
+TRndMotionBlurAgent::TRndMotionBlurAgent() // FUNCTION: SHH 0x1110dab0 // STUB: SHH360 0x8292fe78
 {
 	InitLists(1, 0, 1);
 }
@@ -132,7 +132,7 @@ TRndMotionBlurAgent::TRndMotionBlurAgent() // FUNCTION: SHH 0x1110dab0
 
 
 
-TRndMotionBlurAgent::~TRndMotionBlurAgent() // FUNCTION: SHH 0x1110db10
+TRndMotionBlurAgent::~TRndMotionBlurAgent() // FUNCTION: SHH 0x1110db10 // STUB: SHH360 0x8292ff58
 {
 }
 
@@ -189,7 +189,7 @@ TRndMotionBlurAgent::~TRndMotionBlurAgent() // FUNCTION: SHH 0x1110db10
 
 
 
-void TRndMotionBlurAgent::ReadCameraData() // FUNCTION: SHH 0x1110db30
+void TRndMotionBlurAgent::ReadCameraData() // FUNCTION: SHH 0x1110db30 // STUB: SHH360 0x8292ffe0
 {
 }
 
@@ -246,7 +246,7 @@ void TRndMotionBlurAgent::ReadCameraData() // FUNCTION: SHH 0x1110db30
 
 
 
-void TRndMotionBlurAgent::Execute() // FUNCTION: SHH 0x1110db40
+void TRndMotionBlurAgent::Execute() // FUNCTION: SHH 0x1110db40 // STUB: SHH360 0x82933d98
 {
 }
 
@@ -293,279 +293,7 @@ void TRndMotionBlurAgent::Execute() // FUNCTION: SHH 0x1110db40
 
 
 
-void TRndMotionBlurAgent::ExecuteVelocityBufferConstruction() // FUNCTION: SHH 0x1110db50
-{
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TRndMotionBlurAgent::ExecuteMatrixCopy() // FUNCTION: SHH 0x1110db60
-{
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void TRndMotionBlurAgent::ExecuteFullScreenPass() // FUNCTION: SHH 0x1110db70
+void TRndMotionBlurAgent::ExecuteVelocityBufferConstruction() // FUNCTION: SHH 0x1110db50 // STUB: SHH360 0x829327f8
 {
 }
 
@@ -733,9 +461,43 @@ void TRndMotionBlurAgent::ExecuteFullScreenPass() // FUNCTION: SHH 0x1110db70
 
 
 
-TRndMotionBlurAgent::MatrixCacheEntry* TRndMotionBlurAgent::GetNewEntry() // FUNCTION: SHH 0x1110db80
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void TRndMotionBlurAgent::ExecuteMatrixCopy() // FUNCTION: SHH 0x1110db60 // STUB: SHH360 0x82930358
 {
-	return 0;
 }
 
 
@@ -749,7 +511,61 @@ TRndMotionBlurAgent::MatrixCacheEntry* TRndMotionBlurAgent::GetNewEntry() // FUN
 
 
 
-void TRndMotionBlurAgent::PushMatrixOntoCache(const TMatrix4* data, const int count) // FUNCTION: SHH 0x1110db90
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void TRndMotionBlurAgent::ExecuteFullScreenPass() // FUNCTION: SHH 0x1110db70 // STUB: SHH360 0x82930758
 {
 }
 
@@ -761,7 +577,163 @@ void TRndMotionBlurAgent::PushMatrixOntoCache(const TMatrix4* data, const int co
 
 
 
-TRndMotionBlurAgent::MatrixCacheEntry* TRndMotionBlurAgent::GetEntryByRenderable(const TRndRenderable* renderable) // FUNCTION: SHH 0x1110dba0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+TRndMotionBlurAgent::MatrixCacheEntry* TRndMotionBlurAgent::GetNewEntry() // FUNCTION: SHH 0x1110db80 // STUB: SHH360 0x8292f960
 {
 	return 0;
 }
@@ -771,4 +743,32 @@ TRndMotionBlurAgent::MatrixCacheEntry* TRndMotionBlurAgent::GetEntryByRenderable
 
 
 
-// FUNCTION: SHH 0x1110dc00
+
+
+
+
+
+
+void TRndMotionBlurAgent::PushMatrixOntoCache(const TMatrix4* data, const int count) // FUNCTION: SHH 0x1110db90 // STUB: SHH360 0x8292fa80
+{
+}
+
+
+
+
+
+
+
+
+
+TRndMotionBlurAgent::MatrixCacheEntry* TRndMotionBlurAgent::GetEntryByRenderable(const TRndRenderable* renderable) // FUNCTION: SHH 0x1110dba0 // STUB: SHH360 0x8292fb48
+{
+	return 0;
+}
+
+
+
+
+
+
+// FUNCTION: SHH 0x1110dc00 // STUB: SHH360 0x829327a8

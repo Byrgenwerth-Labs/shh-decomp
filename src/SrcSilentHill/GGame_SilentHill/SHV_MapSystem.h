@@ -37,10 +37,10 @@ enum EMapNotationType {
 
 struct TMapNotation {
 	TMapNotation();
-	virtual ~TMapNotation() {} // FUNCTION: SHH 0x10d79be0
-	virtual void PreCache() {} // FUNCTION: SHH 0x10d79b70
-	virtual void Init() {} // FUNCTION: SHH 0x10d79b80
-	virtual void Tick(float elapsed) {} // FUNCTION: SHH 0x10d79b90
+	virtual ~TMapNotation() {} // FUNCTION: SHH 0x10d79be0 // FUNCTION: SHH360 0x82ab2368
+	virtual void PreCache() {} // FUNCTION: SHH 0x10d79b70 // FUNCTION: SHH360 0x82ab2378
+	virtual void Init() {} // FUNCTION: SHH 0x10d79b80 // FUNCTION: SHH360 0x82ab2380
+	virtual void Tick(float elapsed) {} // FUNCTION: SHH 0x10d79b90 // FUNCTION: SHH360 0x82ab2388
 	virtual void Render(float) = 0;
 	void SetRenderPosition(const TVector& renderPosition) { m_renderPosition = renderPosition; }
 	void SetRotation(float rotation) { m_zRotation = rotation; }
@@ -74,12 +74,12 @@ private:
 };
 
 struct IMapCorner : public IEntity /* +0x0 */ {
-	INSTANCE_DECLARE(IMapCorner, IEntity, true) // FUNCTION: SHH 0x10d79cc0 // FUNCTION: SHH 0x10d79cf0 // FUNCTION: SHH 0x10d79d80 // FUNCTION: SHH 0x10d79db0 // FUNCTION: SHH 0x10d79dd0
+	INSTANCE_DECLARE(IMapCorner, IEntity, true) // FUNCTION: SHH 0x10d79cc0 // FUNCTION: SHH 0x10d79cf0 // FUNCTION: SHH 0x10d79d80 // FUNCTION: SHH 0x10d79db0 // FUNCTION: SHH 0x10d79dd0 // FUNCTION: SHH360 0x82ab4908 // FUNCTION: SHH360 0x82ab4940 // FUNCTION: SHH360 0x82ab49d0 // FUNCTION: SHH360 0x82ab27b0 // FUNCTION: SHH360 0x82ab27c0
 	IMapCorner();
 };
 
 struct IMapPositionOffset : public IEntity /* +0x0 */ {
-	INSTANCE_DECLARE(IMapPositionOffset, IEntity, true) // FUNCTION: SHH 0x10d79e20 // FUNCTION: SHH 0x10d79e50 // FUNCTION: SHH 0x10d79ee0 // FUNCTION: SHH 0x10d79f10 // FUNCTION: SHH 0x10d79f30
+	INSTANCE_DECLARE(IMapPositionOffset, IEntity, true) // FUNCTION: SHH 0x10d79e20 // FUNCTION: SHH 0x10d79e50 // FUNCTION: SHH 0x10d79ee0 // FUNCTION: SHH 0x10d79f10 // FUNCTION: SHH 0x10d79f30 // FUNCTION: SHH360 0x82ab4a40 // FUNCTION: SHH360 0x82ab4a78 // FUNCTION: SHH360 0x82ab4b08 // FUNCTION: SHH360 0x82ab2890 // FUNCTION: SHH360 0x82ab28a0
 	IMapPositionOffset();
 	virtual void Prop_Serialize();
 	virtual void Trigger();
@@ -90,7 +90,7 @@ private:
 };
 
 struct IMapNotation : public IEntity /* +0x0 */ {
-	INSTANCE_DECLARE(IMapNotation, IEntity, true) // FUNCTION: SHH 0x10d79f80 // FUNCTION: SHH 0x10d79fb0 // FUNCTION: SHH 0x10d7a040 // FUNCTION: SHH 0x10d7a070 // FUNCTION: SHH 0x10d7a090
+	INSTANCE_DECLARE(IMapNotation, IEntity, true) // FUNCTION: SHH 0x10d79f80 // FUNCTION: SHH 0x10d79fb0 // FUNCTION: SHH 0x10d7a040 // FUNCTION: SHH 0x10d7a070 // FUNCTION: SHH 0x10d7a090 // FUNCTION: SHH360 0x82ab4b78 // FUNCTION: SHH360 0x82ab4bb0 // FUNCTION: SHH360 0x82ab4c40 // FUNCTION: SHH360 0x82ab2a58 // FUNCTION: SHH360 0x82ab2a68
 	IMapNotation();
 	virtual ~IMapNotation();
 	virtual void Serialize(TArchive& aArchive);
@@ -117,7 +117,7 @@ private:
 
 struct ICurrentMap : public IEntity /* +0x0 */ {
 	static ICurrentMap* GetCurrentMap() { return m_spCurrentMap; }
-	INSTANCE_DECLARE(ICurrentMap, IEntity, true) // FUNCTION: SHH 0x10d7a0e0 // FUNCTION: SHH 0x10d7a110 // FUNCTION: SHH 0x10d7a1a0 // FUNCTION: SHH 0x10d7a1d0 // FUNCTION: SHH 0x10d7a1f0
+	INSTANCE_DECLARE(ICurrentMap, IEntity, true) // FUNCTION: SHH 0x10d7a0e0 // FUNCTION: SHH 0x10d7a110 // FUNCTION: SHH 0x10d7a1a0 // FUNCTION: SHH 0x10d7a1d0 // FUNCTION: SHH 0x10d7a1f0 // FUNCTION: SHH360 0x82ab7068 // FUNCTION: SHH360 0x82ab70a0 // FUNCTION: SHH360 0x82ab7130 // FUNCTION: SHH360 0x82ab7050 // FUNCTION: SHH360 0x82ab7060
 	ICurrentMap();
 	virtual void Prop_Serialize();
 	virtual void Serialize(TArchive& aArchive);
@@ -130,7 +130,7 @@ struct ICurrentMap : public IEntity /* +0x0 */ {
 	void ClearCurrentOffset();
 	float GetMapWidth() const;
 	float GetMapHeight() const;
-	TIDString GetMapName() const { return m_mapName; } // FUNCTION: SHH 0x10d7a2b0
+	TIDString GetMapName() const { return m_mapName; } // FUNCTION: SHH 0x10d7a2b0 // FUNCTION: SHH360 0x82ab2418
 	TMapNotationMesh* GetPlayerArrow() const { return m_pMapNotationMesh; }
 	IMapCorner* GetUpperLeftCorner() const { return m_pUpperLeftCorner; }
 	IMapCorner* GetLowerRightCorner() const { return m_pLowerRightCorner; }
@@ -154,7 +154,7 @@ private:
 };
 
 struct ISilentHillMapEntryTrigger : public IEntity /* +0x0 */ {
-	INSTANCE_DECLARE(ISilentHillMapEntryTrigger, IEntity, true) // FUNCTION: SHH 0x10d7a300 // FUNCTION: SHH 0x10d7a330 // FUNCTION: SHH 0x10d7a3c0 // FUNCTION: SHH 0x10d7a3f0 // FUNCTION: SHH 0x10d7a410
+	INSTANCE_DECLARE(ISilentHillMapEntryTrigger, IEntity, true) // FUNCTION: SHH 0x10d7a300 // FUNCTION: SHH 0x10d7a330 // FUNCTION: SHH 0x10d7a3c0 // FUNCTION: SHH 0x10d7a3f0 // FUNCTION: SHH 0x10d7a410 // FUNCTION: SHH360 0x82ab4ce8 // FUNCTION: SHH360 0x82ab4d20 // FUNCTION: SHH360 0x82ab4db0 // FUNCTION: SHH360 0x82ab2fa8 // FUNCTION: SHH360 0x82ab2fb8
 	ISilentHillMapEntryTrigger();
 	virtual void Prop_Serialize();
 	virtual void Trigger();
@@ -167,7 +167,7 @@ struct TSilentHillMap {
 	TSilentHillMap();
 	~TSilentHillMap();
 	static const char* XML_GetName() { return "Map"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d7a4a0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d7a4a0 // FUNCTION: SHH360 0x82ab3020
 	void XML_Serialize(TXMLPropertyFormatter& f);
 	void PreCache();
 	void Init();
@@ -175,7 +175,7 @@ struct TSilentHillMap {
 	void Destroy();
 	void SetMapState(EMapState eState) { m_eMapState = eState; }
 	EMapState GetMapState() const { return m_eMapState; }
-	TIDString GetMapName() const { return m_entryName; } // FUNCTION: SHH 0x10d7a4e0
+	TIDString GetMapName() const { return m_entryName; } // FUNCTION: SHH 0x10d7a4e0 // FUNCTION: SHH360 0x82ab2448
 	int GetNormalMapDepth() const { return m_normalMapDepth; }
 	int GetZoomMapDepth() const { return m_zoomMapDepth; }
 private:
@@ -190,7 +190,7 @@ struct TSilentHillMapDatabase {
 	TSilentHillMapDatabase();
 	~TSilentHillMapDatabase();
 	static const char* XML_GetName() { return "MapList"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d7a4c0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d7a4c0 // FUNCTION: SHH360 0x82ab7230
 	void XML_Serialize(TXMLPropertyFormatter& f);
 	void PreCache();
 	void Init();
@@ -205,7 +205,7 @@ private:
 };
 
 struct ISilentHillMapManager : public IEntity /* +0x0 */ {
-	INSTANCE_DECLARE(ISilentHillMapManager, IEntity, false) // FUNCTION: SHH 0x10d7a530 // FUNCTION: SHH 0x10d7a560 // FUNCTION: SHH 0x10d7a5f0 // FUNCTION: SHH 0x10d7a620 // FUNCTION: SHH 0x10d7a640
+	INSTANCE_DECLARE(ISilentHillMapManager, IEntity, false) // FUNCTION: SHH 0x10d7a530 // FUNCTION: SHH 0x10d7a560 // FUNCTION: SHH 0x10d7a5f0 // FUNCTION: SHH 0x10d7a620 // FUNCTION: SHH 0x10d7a640 // FUNCTION: SHH360 0x82ab4e20 // FUNCTION: SHH360 0x82ab4e58 // FUNCTION: SHH360 0x82ab4ee8 // FUNCTION: SHH360 0x82ab3160 // FUNCTION: SHH360 0x82ab3170
 	ISilentHillMapManager();
 	virtual void PreCache();
 	virtual bool Init();
@@ -221,7 +221,7 @@ private:
 };
 
 struct ISilentHillTriggerMapScreen : public IEntity /* +0x0 */ {
-	INSTANCE_DECLARE(ISilentHillTriggerMapScreen, IEntity, true) // FUNCTION: SHH 0x10d7a690 // FUNCTION: SHH 0x10d7a6c0 // FUNCTION: SHH 0x10d7a750 // FUNCTION: SHH 0x10d7a780 // FUNCTION: SHH 0x10d7a7a0
+	INSTANCE_DECLARE(ISilentHillTriggerMapScreen, IEntity, true) // FUNCTION: SHH 0x10d7a690 // FUNCTION: SHH 0x10d7a6c0 // FUNCTION: SHH 0x10d7a750 // FUNCTION: SHH 0x10d7a780 // FUNCTION: SHH 0x10d7a7a0 // FUNCTION: SHH360 0x82ab4f58 // FUNCTION: SHH360 0x82ab4f90 // FUNCTION: SHH360 0x82ab5020 // FUNCTION: SHH360 0x82ab3240 // FUNCTION: SHH360 0x82ab3250
 	ISilentHillTriggerMapScreen();
 	virtual void Trigger();
 };

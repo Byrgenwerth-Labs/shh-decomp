@@ -28,12 +28,12 @@
 
 
 
-TAIActionGotoRetreatPosition::TAIActionGotoRetreatPosition() // FUNCTION: SHH 0x10e02310
+TAIActionGotoRetreatPosition::TAIActionGotoRetreatPosition() // FUNCTION: SHH 0x10e02310 // FUNCTION: SHH360 0x82b0fc90
 {
 
 }
 
-TAIActionGotoRetreatPosition::~TAIActionGotoRetreatPosition() // FUNCTION: SHH 0x10e02330
+TAIActionGotoRetreatPosition::~TAIActionGotoRetreatPosition() // FUNCTION: SHH 0x10e02330 // FUNCTION: SHH360 0x82b0fcd0
 {
 
 }
@@ -46,7 +46,7 @@ TAIActionGotoRetreatPosition::~TAIActionGotoRetreatPosition() // FUNCTION: SHH 0
 
 
 
-void TAIActionGotoRetreatPosition::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10e02350
+void TAIActionGotoRetreatPosition::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10e02350 // FUNCTION: SHH360 0x82b0fce0
 {
 	Parent::InitAction(pActionRecord);
 	m_worldStateEffects.SetWSProp(static_cast<EAIWorldStatePropKey>(WSK_AtRetreatPosition), 0, WST_Bool, 1);
@@ -71,7 +71,7 @@ void TAIActionGotoRetreatPosition::InitAction(TAIDB_ActionRecord* pActionRecord)
 
 
 
-bool TAIActionGotoRetreatPosition::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10e02380
+bool TAIActionGotoRetreatPosition::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10e02380 // STUB: SHH360 0x82b0fd28
 {
 	if (!Parent::ValidateContextPreconditions(pAI, worldStateGoal, bIsPlanning))
 		return false;
@@ -110,7 +110,7 @@ bool TAIActionGotoRetreatPosition::ValidateContextPreconditions(TAI* pAI, TAIWor
 
 
 
-void TAIActionGotoRetreatPosition::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10e02480
+void TAIActionGotoRetreatPosition::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10e02480 // FUNCTION: SHH360 0x82b0fdf0
 {
 	TAIBrainSHV* pBrain = (TAIBrainSHV*)pAI->GetBrain();
 	pAI->SetState(STATE_Goto);
@@ -132,7 +132,7 @@ void TAIActionGotoRetreatPosition::ActivateAction(TAI* pAI, TAIWorldState& world
 
 
 
-bool TAIActionGotoRetreatPosition::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10e024e0
+bool TAIActionGotoRetreatPosition::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10e024e0 // FUNCTION: SHH360 0x82b0fe58
 {
 	if (!Parent::ValidateAction(pAI))
 		return false;
@@ -156,7 +156,7 @@ bool TAIActionGotoRetreatPosition::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1
 
 
 
-bool TAIActionGotoRetreatPosition::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10e02520
+bool TAIActionGotoRetreatPosition::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10e02520 // FUNCTION: SHH360 0x82b0fec0
 {
 	if (StateComplete(pAI, STATE_Goto))
 		return true;
@@ -174,7 +174,7 @@ bool TAIActionGotoRetreatPosition::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0
 
 
 
-void TAIActionGotoRetreatPosition::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x10e02550
+void TAIActionGotoRetreatPosition::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x10e02550 // FUNCTION: SHH360 0x82b0ff58
 {
 	Parent::DebugText(debugText, pAI);
 
@@ -185,4 +185,4 @@ void TAIActionGotoRetreatPosition::DebugText(TArray<TString>& debugText, TAI* pA
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10e026d0 ??_ETAIActionGotoRetreatPosition@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e026d0 ??_ETAIActionGotoRetreatPosition@@UAEPAXI@Z // FUNCTION: SHH360 0x82b0fef8

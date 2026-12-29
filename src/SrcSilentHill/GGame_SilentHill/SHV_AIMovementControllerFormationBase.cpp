@@ -47,7 +47,7 @@ TAIMovementControllerFormationBase::TSortRef_NearestToPoint TAIMovementControlle
 
 
 
-TAIMovementControllerFormationBase::TAIMovementControllerFormationBase() // FUNCTION: SHH 0x10e06fb0
+TAIMovementControllerFormationBase::TAIMovementControllerFormationBase() // FUNCTION: SHH 0x10e06fb0 // FUNCTION: SHH360 0x82b14b10
 	: m_bIsActive(false), m_hFormationLeader(0), m_bPausingForStragglers(false),
 	  m_fPausingForStragglersTime(0.0f), m_bWaitForStragglers(true)
 {
@@ -55,7 +55,7 @@ TAIMovementControllerFormationBase::TAIMovementControllerFormationBase() // FUNC
 	s_sortRef_DotToAlignment.pFormationInstance = this;
 	s_sortRef_DotToAlignment.pFormationInstance = this; // The original repeats this assignment.
 }
-TAIMovementControllerFormationBase::~TAIMovementControllerFormationBase() // FUNCTION: SHH 0x10e070d0
+TAIMovementControllerFormationBase::~TAIMovementControllerFormationBase() // FUNCTION: SHH 0x10e070d0 // FUNCTION: SHH360 0x82b14c40
 {
 }
 
@@ -66,7 +66,7 @@ TAIMovementControllerFormationBase::~TAIMovementControllerFormationBase() // FUN
 
 
 
-bool TAIMovementControllerFormationBase::Initialize(TAI* pAI, const TMovementControllerEntry& xmlData, TAIMovement* pMovement) // FUNCTION: SHH 0x10e07190
+bool TAIMovementControllerFormationBase::Initialize(TAI* pAI, const TMovementControllerEntry& xmlData, TAIMovement* pMovement) // FUNCTION: SHH 0x10e07190 // STUB: SHH360 0x82b154a0
 {
 	if (!Parent::Initialize(pAI, xmlData, pMovement))
 		return false;
@@ -112,11 +112,11 @@ bool TAIMovementControllerFormationBase::Initialize(TAI* pAI, const TMovementCon
 
 
 
-void TAIMovementControllerFormationBase::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10e07440
+void TAIMovementControllerFormationBase::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10e07440 // FUNCTION: SHH360 0x82b13670
 {
 }
 
-bool TAIMovementControllerFormationBase::IsValidParticipant(TAI* pAI, const TVector& vLeaderDest) // FUNCTION: SHH 0x10e07450
+bool TAIMovementControllerFormationBase::IsValidParticipant(TAI* pAI, const TVector& vLeaderDest) // FUNCTION: SHH 0x10e07450 // FUNCTION: SHH360 0x82b14478
 {
 	if (!pAI->GetCharacter()->GetNearestFace().IsValid())
 		return false;
@@ -191,7 +191,7 @@ bool TAIMovementControllerFormationBase::IsValidParticipant(TAI* pAI, const TVec
 
 
 
-bool TAIMovementControllerFormationBase::GetOccupiedSector(unsigned int hAI, short& iSector) const // FUNCTION: SHH 0x10e07590
+bool TAIMovementControllerFormationBase::GetOccupiedSector(unsigned int hAI, short& iSector) const // FUNCTION: SHH 0x10e07590 // FUNCTION: SHH360 0x82b139e8
 {
 
 
@@ -211,7 +211,7 @@ bool TAIMovementControllerFormationBase::GetOccupiedSector(unsigned int hAI, sho
 	return false;
 }
 
-unsigned int TAIMovementControllerFormationBase::Evaluate(bool bControllersBypassed) // FUNCTION: SHH 0x10e07610
+unsigned int TAIMovementControllerFormationBase::Evaluate(bool bControllersBypassed) // FUNCTION: SHH 0x10e07610 // STUB: SHH360 0x82b165b0
 {
 	TAISquad* pCurrentSquad = m_pAI->GetCurrentSquad();
 	if (!pCurrentSquad || pCurrentSquad->GetNumSquadMembers() <= 1)
@@ -245,7 +245,7 @@ unsigned int TAIMovementControllerFormationBase::Evaluate(bool bControllersBypas
 
 
 
-unsigned int TAIMovementControllerFormationBase::EvaluateAsFollower(TAISquad* pSquad, TAIMovementControllerFormationBase* pController) // FUNCTION: SHH 0x10e077d0
+unsigned int TAIMovementControllerFormationBase::EvaluateAsFollower(TAISquad* pSquad, TAIMovementControllerFormationBase* pController) // FUNCTION: SHH 0x10e077d0 // STUB: SHH360 0x82b156c8
 {
 
 
@@ -327,7 +327,7 @@ unsigned int TAIMovementControllerFormationBase::EvaluateAsFollower(TAISquad* pS
 
 
 
-unsigned int TAIMovementControllerFormationBase::EvaluateAsLeader(TAISquad* pSquad) // FUNCTION: SHH 0x10e07b30
+unsigned int TAIMovementControllerFormationBase::EvaluateAsLeader(TAISquad* pSquad) // FUNCTION: SHH 0x10e07b30 // STUB: SHH360 0x82b15980
 {
 	const TVector& vLeaderDest = m_pAI->GetBrain()->Get_DestPos();
 	const TArray<TAI*>& dSquadMembers = pSquad->GetSquadMembers();
@@ -696,7 +696,7 @@ unsigned int TAIMovementControllerFormationBase::EvaluateAsLeader(TAISquad* pSqu
 
 
 
-bool TAIMovementControllerFormationBase::SectorIsBehindMember(unsigned int hLeader, short iSectorIndex, TAI* pAI) // FUNCTION: SHH 0x10e08dd0
+bool TAIMovementControllerFormationBase::SectorIsBehindMember(unsigned int hLeader, short iSectorIndex, TAI* pAI) // FUNCTION: SHH 0x10e08dd0 // STUB: SHH360 0x82b152e8
 {
 	TFormationSector& sector = m_dFormationSectors.At(iSectorIndex);
 	TVector vSectorCenter = GetSectorWorldPosition(hLeader, iSectorIndex, Center_Top);
@@ -712,7 +712,7 @@ bool TAIMovementControllerFormationBase::SectorIsBehindMember(unsigned int hLead
 		return true;
 	return false;
 }
-void TAIMovementControllerFormationBase::NotifyBypassed() // FUNCTION: SHH 0x10e08eb0
+void TAIMovementControllerFormationBase::NotifyBypassed() // FUNCTION: SHH 0x10e08eb0 // FUNCTION: SHH360 0x82b165a8
 {
 	Reset();
 }
@@ -720,7 +720,7 @@ void TAIMovementControllerFormationBase::NotifyBypassed() // FUNCTION: SHH 0x10e
 
 
 
-void TAIMovementControllerFormationBase::UpdateFormationMatrix(unsigned int hRelativeTo, bool bInterp) // FUNCTION: SHH 0x10e08ed0
+void TAIMovementControllerFormationBase::UpdateFormationMatrix(unsigned int hRelativeTo, bool bInterp) // FUNCTION: SHH 0x10e08ed0 // STUB: SHH360 0x82b13a48
 {
 
 
@@ -818,7 +818,7 @@ void TAIMovementControllerFormationBase::UpdateFormationMatrix(unsigned int hRel
 
 
 
-bool TAIMovementControllerFormationBase::VerifyBestLeader(TAI* pAI) // FUNCTION: SHH 0x10e09390
+bool TAIMovementControllerFormationBase::VerifyBestLeader(TAI* pAI) // FUNCTION: SHH 0x10e09390 // FUNCTION: SHH360 0x82b14588
 {
 	TAISquad* pSquad = pAI->GetCurrentSquad();
 	if (!pSquad)
@@ -851,13 +851,13 @@ bool TAIMovementControllerFormationBase::VerifyBestLeader(TAI* pAI) // FUNCTION:
 	m_hFormationLeader = TAITools::GetAIObjectID(pAI);
 	return true;
 }
-TVector TAIMovementControllerFormationBase::FormationLocalToWorld(unsigned int hRelativeTo, const TVector& vLocal) const // FUNCTION: SHH 0x10e09510
+TVector TAIMovementControllerFormationBase::FormationLocalToWorld(unsigned int hRelativeTo, const TVector& vLocal) const // FUNCTION: SHH 0x10e09510 // STUB: SHH360 0x82b13dd8
 {
 	const TMatrix4& mtx = GetFormationAlignmentMatrix(hRelativeTo);
 	TVector vWorld = mtx * vLocal;
 	return vWorld;
 }
-TVector TAIMovementControllerFormationBase::GetSectorWorldPosition(unsigned int hRelativeTo, short iSector, ESectorPosition ePos) const // FUNCTION: SHH 0x10e095a0
+TVector TAIMovementControllerFormationBase::GetSectorWorldPosition(unsigned int hRelativeTo, short iSector, ESectorPosition ePos) const // FUNCTION: SHH 0x10e095a0 // STUB: SHH360 0x82b14cb0
 {
 	ASSERT(hRelativeTo);
 
@@ -867,7 +867,7 @@ TVector TAIMovementControllerFormationBase::GetSectorWorldPosition(unsigned int 
 }
 
 
-TVector TAIMovementControllerFormationBase::GetSectorLocalPosition(unsigned int hRelativeTo, short iSector, ESectorPosition ePos) const // FUNCTION: SHH 0x10e09620
+TVector TAIMovementControllerFormationBase::GetSectorLocalPosition(unsigned int hRelativeTo, short iSector, ESectorPosition ePos) const // FUNCTION: SHH 0x10e09620 // FUNCTION: SHH360 0x82b14708
 {
 
 
@@ -923,7 +923,7 @@ TVector TAIMovementControllerFormationBase::GetSectorLocalPosition(unsigned int 
 
 
 
-TAIMovementControllerFormationBase* TAIMovementControllerFormationBase::GetActiveControllerForSquad(EAIMovementController eController, TAISquad* pSquad, TAI* pIgnoreAI) // FUNCTION: SHH 0x10e098a0
+TAIMovementControllerFormationBase* TAIMovementControllerFormationBase::GetActiveControllerForSquad(EAIMovementController eController, TAISquad* pSquad, TAI* pIgnoreAI) // FUNCTION: SHH 0x10e098a0 // FUNCTION: SHH360 0x82b13eb0
 {
 	if (!pSquad)
 	{
@@ -964,7 +964,7 @@ TAIMovementControllerFormationBase* TAIMovementControllerFormationBase::GetActiv
 
 
 
-bool TAIMovementControllerFormationBase::IsInFormation(TAI* pAI, EAIMovementController eController) // FUNCTION: SHH 0x10e09940
+bool TAIMovementControllerFormationBase::IsInFormation(TAI* pAI, EAIMovementController eController) // FUNCTION: SHH 0x10e09940 // FUNCTION: SHH360 0x82b13f48
 {
 	TAISquad* pSquad = pAI->GetCurrentSquad();
 	if (pSquad)
@@ -989,7 +989,7 @@ bool TAIMovementControllerFormationBase::IsInFormation(TAI* pAI, EAIMovementCont
 
 
 
-void TAIMovementControllerFormationBase::Reset() // FUNCTION: SHH 0x10e099b0
+void TAIMovementControllerFormationBase::Reset() // FUNCTION: SHH 0x10e099b0 // FUNCTION: SHH360 0x82b15428
 {
 	ResetConfiguration();
 	m_bIsActive = false;
@@ -1003,7 +1003,7 @@ void TAIMovementControllerFormationBase::Reset() // FUNCTION: SHH 0x10e099b0
 
 
 
-void TAIMovementControllerFormationBase::ResetConfiguration() // FUNCTION: SHH 0x10e099e0
+void TAIMovementControllerFormationBase::ResetConfiguration() // FUNCTION: SHH 0x10e099e0 // STUB: SHH360 0x82b14d98
 {
 
 
@@ -1045,7 +1045,7 @@ void TAIMovementControllerFormationBase::ResetConfiguration() // FUNCTION: SHH 0
 
 
 
-void TAIMovementControllerFormationBase::RenderDebug(TAI* pAI) const // FUNCTION: SHH 0x10e09ad0
+void TAIMovementControllerFormationBase::RenderDebug(TAI* pAI) const // FUNCTION: SHH 0x10e09ad0 // FUNCTION: SHH360 0x82b14f18
 {
 	if (m_bIsActive)
 	{
@@ -1138,7 +1138,7 @@ void TAIMovementControllerFormationBase::RenderDebug(TAI* pAI) const // FUNCTION
 
 
 
-int TAIMovementControllerFormationBase::FormationSectorSort_DotToAlignment(const unsigned short* pSectorIdx1, const unsigned short* pSectorIdx2) // FUNCTION: SHH 0x10e0a180
+int TAIMovementControllerFormationBase::FormationSectorSort_DotToAlignment(const unsigned short* pSectorIdx1, const unsigned short* pSectorIdx2) // FUNCTION: SHH 0x10e0a180 // FUNCTION: SHH360 0x82b14828
 { ASSERT(pSectorIdx1 && pSectorIdx2);
 
 	static TVector vPinDir(0.0f, 0.0f, -1.0f);
@@ -1173,7 +1173,7 @@ int TAIMovementControllerFormationBase::FormationSectorSort_DotToAlignment(const
 
 
 
-int TAIMovementControllerFormationBase::ParticipantSort_DotToAlignment(TAI* const* ppParticipant1, TAI* const* ppParticipant2) // FUNCTION: SHH 0x10e0a510
+int TAIMovementControllerFormationBase::ParticipantSort_DotToAlignment(TAI* const* ppParticipant1, TAI* const* ppParticipant2) // FUNCTION: SHH 0x10e0a510 // STUB: SHH360 0x82b14000
 { ASSERT(ppParticipant1 && ppParticipant2);
 	const TVector& vPosition1 = (*ppParticipant1)->GetPosition();
 	const TVector& vPosition2 = (*ppParticipant2)->GetPosition();
@@ -1196,7 +1196,7 @@ int TAIMovementControllerFormationBase::ParticipantSort_DotToAlignment(TAI* cons
 
 
 inline bool TAIMovementControllerFormationBase::GetOccupiedSector(TAI* pAI, short& iSector) const { unsigned int hAI = TAITools::GetAIObjectID(pAI); return GetOccupiedSector(hAI, iSector); }
-void TAIMovementControllerFormationBase::DebugText(TArray<TString>& text, TAI* pAI) const // FUNCTION: SHH 0x10e0a000
+void TAIMovementControllerFormationBase::DebugText(TArray<TString>& text, TAI* pAI) const // FUNCTION: SHH 0x10e0a000 // FUNCTION: SHH360 0x82b166f8
 {
 	short iSector;
 	TAIMovementControllerFormationBase* pController = GetActiveControllerForSquad(m_eController, pAI->GetCurrentSquad(), NULL);
@@ -1213,7 +1213,7 @@ void TAIMovementControllerFormationBase::DebugText(TArray<TString>& text, TAI* p
 		}
 	}
 }
-int TAIMovementControllerFormationBase::ParticipantSort_NearestToPoint(TAI* const* ppParticipant1, TAI* const* ppParticipant2) // FUNCTION: SHH 0x10e0aa20
+int TAIMovementControllerFormationBase::ParticipantSort_NearestToPoint(TAI* const* ppParticipant1, TAI* const* ppParticipant2) // FUNCTION: SHH 0x10e0aa20 // FUNCTION: SHH360 0x82b14328
 {
 	ASSERT(ppParticipant1 && ppParticipant2);
 
@@ -1236,30 +1236,30 @@ int TAIMovementControllerFormationBase::ParticipantSort_NearestToPoint(TAI* cons
 		return 1;
 }
 
-// FUNCTION: SHH 0x10e0ba40 ??_ETAIMovementControllerFormationBase@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e0ba80 ??1TScriptData_FormationAllowQuery@@QAE@XZ
+// FUNCTION: SHH 0x10e0ba40 ??_ETAIMovementControllerFormationBase@@UAEPAXI@Z // FUNCTION: SHH360 0x82b15258
+// FUNCTION: SHH 0x10e0ba80 ??1TScriptData_FormationAllowQuery@@QAE@XZ // FUNCTION: SHH360 0x82b136a8
 
-// FUNCTION: SHH 0x10e0bc80 ?Sort@?$TArray@PAUTAI@@@@QAEXP6AHPBQAUTAI@@0@Z@Z
-// FUNCTION: SHH 0x10e0bf60 ?Sort@?$TArray@G@@QAEXP6AHPBG0@Z@Z
-// FUNCTION: SHH 0x10e0bfd0 ?Sort@?$TArray@PAUTAI@@@@QAEXHHP6AHPBQAUTAI@@0@Z@Z
-// FUNCTION: SHH 0x10e0c2c0 ?Sort@?$TArray@G@@QAEXHHP6AHPBG0@Z@Z
+// FUNCTION: SHH 0x10e0bc80 ?Sort@?$TArray@PAUTAI@@@@QAEXP6AHPBQAUTAI@@0@Z@Z // FUNCTION: SHH360 0x82b14440
+// FUNCTION: SHH 0x10e0bf60 ?Sort@?$TArray@G@@QAEXP6AHPBG0@Z@Z // FUNCTION: SHH360 0x82b14460
+// FUNCTION: SHH 0x10e0bfd0 ?Sort@?$TArray@PAUTAI@@@@QAEXHHP6AHPBQAUTAI@@0@Z@Z // FUNCTION: SHH360 0x82b13750
+// FUNCTION: SHH 0x10e0c2c0 ?Sort@?$TArray@G@@QAEXHHP6AHPBG0@Z@Z // FUNCTION: SHH360 0x82b13930
 
 template void TArray<TAI*>::Sort(int (__cdecl*)(TAI* const*, TAI* const*));
 template void TArray<unsigned short>::Sort(int (__cdecl*)(unsigned short const*, unsigned short const*));
 template void TArray<TAI*>::Sort(int, int, int (__cdecl*)(TAI* const*, TAI* const*));
 template void TArray<unsigned short>::Sort(int, int, int (__cdecl*)(unsigned short const*, unsigned short const*));
 
-// FUNCTION: SHH 0x10e0bcb0 ??0?$TArray@UTFormationSector@TAIMovementControllerFormationBase@@@@QAE@XZ
+// FUNCTION: SHH 0x10e0bcb0 ??0?$TArray@UTFormationSector@TAIMovementControllerFormationBase@@@@QAE@XZ // FUNCTION: SHH360 0x82b136b0
 template TArray<TAIMovementControllerFormationBase::TFormationSector>::TArray();
-// FUNCTION: SHH 0x10e0bd30 ??1?$TArray@UTFormationSector@TAIMovementControllerFormationBase@@@@UAE@XZ
+// FUNCTION: SHH 0x10e0bd30 ??1?$TArray@UTFormationSector@TAIMovementControllerFormationBase@@@@UAE@XZ // FUNCTION: SHH360 0x82b149e0
 template TArray<TAIMovementControllerFormationBase::TFormationSector>::~TArray();
-// FUNCTION: SHH 0x10e0be40 ?OnHeapSwitch@?$TArray@UTFormationSector@TAIMovementControllerFormationBase@@@@UAEXXZ
+// FUNCTION: SHH 0x10e0be40 ?OnHeapSwitch@?$TArray@UTFormationSector@TAIMovementControllerFormationBase@@@@UAEXXZ // FUNCTION: SHH360 0x82b13708
 template void TArray<TAIMovementControllerFormationBase::TFormationSector>::OnHeapSwitch();
-// FUNCTION: SHH 0x10e0be80 ?OnHeapReset@?$TArray@UTFormationSector@TAIMovementControllerFormationBase@@@@UAEXXZ
+// FUNCTION: SHH 0x10e0be80 ?OnHeapReset@?$TArray@UTFormationSector@TAIMovementControllerFormationBase@@@@UAEXXZ // FUNCTION: SHH360 0x82b14a58
 template void TArray<TAIMovementControllerFormationBase::TFormationSector>::OnHeapReset();
-// FUNCTION: SHH 0x10e0c0e0 ?At@?$TArray@UTFormationSector@TAIMovementControllerFormationBase@@@@QAEAAUTFormationSector@TAIMovementControllerFormationBase@@H@Z
+// FUNCTION: SHH 0x10e0c0e0 ?At@?$TArray@UTFormationSector@TAIMovementControllerFormationBase@@@@QAEAAUTFormationSector@TAIMovementControllerFormationBase@@H@Z // FUNCTION: SHH360 0x82b13820
 template TAIMovementControllerFormationBase::TFormationSector& TArray<TAIMovementControllerFormationBase::TFormationSector>::At(int);
-// FUNCTION: SHH 0x10e0c1d0 ?At@?$TArray@UTFormationSector@TAIMovementControllerFormationBase@@@@QBEABUTFormationSector@TAIMovementControllerFormationBase@@H@Z
+// FUNCTION: SHH 0x10e0c1d0 ?At@?$TArray@UTFormationSector@TAIMovementControllerFormationBase@@@@QBEABUTFormationSector@TAIMovementControllerFormationBase@@H@Z // FUNCTION: SHH360 0x82b138a8
 template TAIMovementControllerFormationBase::TFormationSector const& TArray<TAIMovementControllerFormationBase::TFormationSector>::At(int)const ;
-// FUNCTION: SHH 0x10e0bf90 ??_E?$TArray@UTFormationSector@TAIMovementControllerFormationBase@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e0bba0 ??0TFormationSector@TAIMovementControllerFormationBase@@QAE@ABU01@@Z
+// FUNCTION: SHH 0x10e0bf90 ??_E?$TArray@UTFormationSector@TAIMovementControllerFormationBase@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b14ac0
+// FUNCTION: SHH 0x10e0bba0 ??0TFormationSector@TAIMovementControllerFormationBase@@QAE@ABU01@@Z // FUNCTION: SHH360 0x82b13e58

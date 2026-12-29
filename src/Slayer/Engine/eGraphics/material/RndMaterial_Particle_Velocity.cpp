@@ -12,7 +12,7 @@
 
 
 
-TRndMaterial_Particle_Velocity::TRndMaterial_Particle_Velocity() // FUNCTION: SHH 0x110c8070
+TRndMaterial_Particle_Velocity::TRndMaterial_Particle_Velocity() // FUNCTION: SHH 0x110c8070 // FUNCTION: SHH360 0x828f1a40
 {
 	m_type = RND_MATERIAL_PARTICLE_VELOCITY;
 	m_subTypeID = 0;
@@ -22,7 +22,7 @@ TRndMaterial_Particle_Velocity::TRndMaterial_Particle_Velocity() // FUNCTION: SH
 
 
 
-TRndMaterial_Particle_Velocity::~TRndMaterial_Particle_Velocity() // FUNCTION: SHH 0x110c8110
+TRndMaterial_Particle_Velocity::~TRndMaterial_Particle_Velocity() // FUNCTION: SHH 0x110c8110 // FUNCTION: SHH360 0x828f1ab8
 {
 }
 
@@ -60,4 +60,4 @@ TRndMaterial_Particle_Velocity::~TRndMaterial_Particle_Velocity() // FUNCTION: S
 
 
 
-// FUNCTION: SHH 0x110c8180 ??_ETRndMaterial_Particle_Velocity@@UAEPAXI@Z
+// FUNCTION: SHH 0x110c8180 ??_ETRndMaterial_Particle_Velocity@@UAEPAXI@Z // FUNCTION: SHH360 0x828f1ac8

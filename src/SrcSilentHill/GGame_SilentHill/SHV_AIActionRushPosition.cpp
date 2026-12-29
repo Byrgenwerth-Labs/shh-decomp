@@ -34,12 +34,12 @@ TIDString TAIActionRushPosition::AGGRESSIVE_ID = TIDStringLiteral("Aggressive");
 
 
 
-TAIActionRushPosition::TAIActionRushPosition() // FUNCTION: SHH 0x10e02900
+TAIActionRushPosition::TAIActionRushPosition() // FUNCTION: SHH 0x10e02900 // FUNCTION: SHH360 0x82b101e8
 {
 
 }
 
-TAIActionRushPosition::~TAIActionRushPosition() // FUNCTION: SHH 0x10e02920
+TAIActionRushPosition::~TAIActionRushPosition() // FUNCTION: SHH 0x10e02920 // FUNCTION: SHH360 0x82b10228
 {
 
 }
@@ -53,7 +53,7 @@ TAIActionRushPosition::~TAIActionRushPosition() // FUNCTION: SHH 0x10e02920
 
 
 
-void TAIActionRushPosition::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10e02940
+void TAIActionRushPosition::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10e02940 // FUNCTION: SHH360 0x82b10238
 {
 	Parent::InitAction(pActionRecord);
 	m_worldStateEffects.SetWSProp(WSK_TargetFound, 0, WST_Bool, 1);
@@ -77,7 +77,7 @@ void TAIActionRushPosition::InitAction(TAIDB_ActionRecord* pActionRecord) // FUN
 
 
 
-void TAIActionRushPosition::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10e02970
+void TAIActionRushPosition::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10e02970 // FUNCTION: SHH360 0x82b10280
 {
 	Parent::ActivateAction(pAI, worldState);
 
@@ -104,7 +104,7 @@ void TAIActionRushPosition::ActivateAction(TAI* pAI, TAIWorldState& worldState) 
 
 
 
-bool TAIActionRushPosition::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10e02a10
+bool TAIActionRushPosition::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10e02a10 // STUB: SHH360 0x82b10318
 {
 	if (!Parent::ValidateContextPreconditions(pAI, worldStateGoal, bIsPlanning))
 		return false;
@@ -157,7 +157,7 @@ bool TAIActionRushPosition::ValidateContextPreconditions(TAI* pAI, TAIWorldState
 
 
 
-bool TAIActionRushPosition::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10e02bc0
+bool TAIActionRushPosition::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10e02bc0 // FUNCTION: SHH360 0x82b10418
 {
 	if (!Parent::ValidateAction(pAI))
 		return false;
@@ -185,7 +185,7 @@ bool TAIActionRushPosition::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10e02bc0
 
 
 
-bool TAIActionRushPosition::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10e02c10
+bool TAIActionRushPosition::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10e02c10 // FUNCTION: SHH360 0x82b10490
 {
 	TAIStateBase* pState = pAI->GetActiveState(STATE_Goto);
 	if (pState && pState->GetStatus() == STATESTATUS_Complete)
@@ -213,7 +213,7 @@ bool TAIActionRushPosition::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10e02c
 
 
 
-void TAIActionRushPosition::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10e02c70
+void TAIActionRushPosition::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10e02c70 // FUNCTION: SHH360 0x82b10508
 {
 	Parent::DeactivateAction(pAI);
 	if (!pAI)
@@ -234,4 +234,4 @@ void TAIActionRushPosition::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10e02c
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10e02dc0 ??_GTAIActionRushPosition@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e02dc0 ??_GTAIActionRushPosition@@UAEPAXI@Z // FUNCTION: SHH360 0x82b10568

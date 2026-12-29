@@ -11,11 +11,11 @@ struct TIDString;
 struct TVector;
 struct char_script_Asphyxia : public char_script_Nightmare
 {
-	SCRIPT_RTTI_DECLARE(char_script_Asphyxia, char_script_Nightmare) // FUNCTION: SHH 0x10a7c8d0 // FUNCTION: SHH 0x10a7c900 // FUNCTION: SHH 0x10a7c980 // FUNCTION: SHH 0x10a7c9b0
+	SCRIPT_RTTI_DECLARE(char_script_Asphyxia, char_script_Nightmare) // FUNCTION: SHH 0x10a7c8d0 // FUNCTION: SHH 0x10a7c900 // FUNCTION: SHH 0x10a7c980 // FUNCTION: SHH 0x10a7c9b0 // FUNCTION: SHH360 0x82da3b40 // FUNCTION: SHH360 0x82da3b78 // FUNCTION: SHH360 0x82da3c08 // FUNCTION: SHH360 0x82da39a0
 	typedef char_script_Nightmare parent;
 	char_script_Asphyxia(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {}
-	virtual const char* GetScriptName() const { return "Asphyxia"; } // FUNCTION: SHH 0x10a7c9d0
-	virtual void GetHierarchyNames(TArray<char const *>& names) // FUNCTION: SHH 0x10a7c9f0
+	virtual const char* GetScriptName() const { return "Asphyxia"; } // FUNCTION: SHH 0x10a7c9d0 // FUNCTION: SHH360 0x82da39b0
+	virtual void GetHierarchyNames(TArray<char const *>& names) // FUNCTION: SHH 0x10a7c9f0 // FUNCTION: SHH360 0x82da4b78
 	{
 		names.Add("Asphyxia"); names.Add("Nightmare"); names.Add("BaseCharacter"); names.Add("base");
 	}
@@ -55,7 +55,7 @@ struct char_script_Asphyxia : public char_script_Nightmare
 	unsigned int fxAsphScreamEvent;
 	int m_WBoundHandle;
 	int TailCapsuleHandle;
-	virtual void InitLocals() // FUNCTION: SHH 0x10a7ca70
+	virtual void InitLocals() // FUNCTION: SHH 0x10a7ca70 // STUB: SHH360 0x82da3c40
 	{
 		parent::InitLocals();
 		fTurnOffset = 0.0f;

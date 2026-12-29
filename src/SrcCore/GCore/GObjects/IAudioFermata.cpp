@@ -27,21 +27,21 @@
 
 
 
-INSTANCE_IMPLEMENT(IAudioFermata, IAudio) // FUNCTION: SHH 0x104b5b40 // FUNCTION: SHH 0x104b5b50 // FUNCTION: SHH 0x104b5b60 // FUNCTION: SHH 0x104b5b70 // FUNCTION: SHH 0x104b5b80
+INSTANCE_IMPLEMENT(IAudioFermata, IAudio) // FUNCTION: SHH 0x104b5b40 // FUNCTION: SHH 0x104b5b50 // FUNCTION: SHH 0x104b5b60 // FUNCTION: SHH 0x104b5b70 // FUNCTION: SHH 0x104b5b80 // FUNCTION: SHH360 0x824f1388 // FUNCTION: SHH360 0x824f1398 // FUNCTION: SHH360 0x824f13a8 // FUNCTION: SHH360 0x824f13b0 // STUB: SHH360 0x824f13c0
 
 
 
-IAudioFermata::IAudioFermata() : m_fVelocity(0.001f) // FUNCTION: SHH 0x104b5bc0
+IAudioFermata::IAudioFermata() : m_fVelocity(0.001f) // FUNCTION: SHH 0x104b5bc0 // FUNCTION: SHH360 0x824f13f0
 {
 }
 
 
-IAudioFermata::~IAudioFermata() // FUNCTION: SHH 0x104b5c00
+IAudioFermata::~IAudioFermata() // FUNCTION: SHH 0x104b5c00 // FUNCTION: SHH360 0x824f1460
 {
 }
 
 
-bool IAudioFermata::Init() // FUNCTION: SHH 0x104b5c20
+bool IAudioFermata::Init() // FUNCTION: SHH 0x104b5c20 // STUB: SHH360 0x824f1bf0
 {
 	if (IObject::Init())
 	{
@@ -75,7 +75,7 @@ void IAudioFermata::SlayEd_Init() // FUNCTION: SHH 0x104b5d40
 }
 
 
-void IAudioFermata::Prop_Serialize() // FUNCTION: SHH 0x104b5d80
+void IAudioFermata::Prop_Serialize() // FUNCTION: SHH 0x104b5d80 // FUNCTION: SHH360 0x824f1478
 {
 	TScriptDef* pDef = GetClassScriptDef();
 	pDef->Prop_AddFlt("Velocity", m_fVelocity, 0, 0.0f, 0.1f)->SetHelpText("The speed at which attenuation occurs.  The higher the number, the faster the attenuation.");
@@ -86,7 +86,7 @@ void IAudioFermata::Prop_Serialize() // FUNCTION: SHH 0x104b5d80
 }
 
 
-void IAudioFermata::Trigger() // FUNCTION: SHH 0x104b5de0
+void IAudioFermata::Trigger() // FUNCTION: SHH 0x104b5de0 // STUB: SHH360 0x824f14e0
 {
 	if (!m_bIsTriggered)
 	{
@@ -97,7 +97,7 @@ void IAudioFermata::Trigger() // FUNCTION: SHH 0x104b5de0
 }
 
 
-void IAudioFermata::UnTrigger() // FUNCTION: SHH 0x104b5e20
+void IAudioFermata::UnTrigger() // FUNCTION: SHH 0x104b5e20 // STUB: SHH360 0x824f1528
 {
 	if (m_bIsTriggered)
 	{
@@ -108,13 +108,13 @@ void IAudioFermata::UnTrigger() // FUNCTION: SHH 0x104b5e20
 }
 
 
-void IAudioFermata::Ghost() // FUNCTION: SHH 0x104b5e50
+void IAudioFermata::Ghost() // FUNCTION: SHH 0x104b5e50 // STUB: SHH360 0x824f1560
 {
 	m_bDisabled = true;
 }
 
 
-void IAudioFermata::UnGhost() // FUNCTION: SHH 0x104b5e70
+void IAudioFermata::UnGhost() // FUNCTION: SHH 0x104b5e70 // STUB: SHH360 0x824f1570
 {
 	m_bDisabled = false;
 }
@@ -128,7 +128,7 @@ void IAudioFermata::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FU
 }
 
 
-void IAudioFermata::UpdateTriggers(float fElapsed) // FUNCTION: SHH 0x104b5eb0
+void IAudioFermata::UpdateTriggers(float fElapsed) // FUNCTION: SHH 0x104b5eb0 // STUB: SHH360 0x824f19e8
 {
 	if (m_triggerType != ATT_EVENT_TRIGGERED && !m_bDisabled)
 	{
@@ -167,7 +167,7 @@ void IAudioFermata::UpdateTriggers(float fElapsed) // FUNCTION: SHH 0x104b5eb0
 	}
 }
 
-void IAudioFermata::DisplayDebugInfo() // FUNCTION: SHH 0x104b5fb0
+void IAudioFermata::DisplayDebugInfo() // FUNCTION: SHH 0x104b5fb0 // STUB: SHH360 0x824f1ac8
 {
 	switch (m_triggerType)
 	{
@@ -202,7 +202,7 @@ void IAudioFermata::SlayEd_Link(IInstance* pInstance) // FUNCTION: SHH 0x104b608
 }
 
 
-void IAudioFermata::SetVolume(float fVolume) // FUNCTION: SHH 0x104b6180
+void IAudioFermata::SetVolume(float fVolume) // FUNCTION: SHH 0x104b6180 // FUNCTION: SHH360 0x824f1590
 {
 
 }
@@ -211,13 +211,13 @@ void IAudioFermata::SetVolume(float fVolume) // FUNCTION: SHH 0x104b6180
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x104b6470 ??_EIAudioFermata@@UAEPAXI@Z
-// FUNCTION: SHH 0x104b6800 ??_G?$TScriptDefTemplate@UIAudioFermata@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x104b6470 ??_EIAudioFermata@@UAEPAXI@Z // FUNCTION: SHH360 0x824f1950
+// FUNCTION: SHH 0x104b6800 ??_G?$TScriptDefTemplate@UIAudioFermata@@@@UAEPAXI@Z // STUB: SHH360 0x824f17c8
 
 
 
 
 
-// FUNCTION: SHH 0x104b64b0 ?CreateInstance@?$TScriptDefTemplate@UIAudioFermata@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x104b6630 ?GetTypeInfo@?$TScriptDefTemplate@UIAudioFermata@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x104b6660 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAudioFermata@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x104b64b0 ?CreateInstance@?$TScriptDefTemplate@UIAudioFermata@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x824f15e0
+// FUNCTION: SHH 0x104b6630 ?GetTypeInfo@?$TScriptDefTemplate@UIAudioFermata@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x824f19b0
+// FUNCTION: SHH 0x104b6660 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAudioFermata@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x824f16b8

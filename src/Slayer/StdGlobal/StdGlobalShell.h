@@ -49,12 +49,12 @@ struct TShellInterface
 	virtual void LostContext();
 };
 
-inline TShellInterface::TShellInterface() // FUNCTION: SHH 0x1118bbd0
+inline TShellInterface::TShellInterface() // FUNCTION: SHH 0x1118bbd0 // STUB: SHH360 0x82808bb8
 {
 	s_Interface = this;
 }
 
-inline TShellInterface::~TShellInterface() // FUNCTION: SHH 0x1118bbf0
+inline TShellInterface::~TShellInterface() // FUNCTION: SHH 0x1118bbf0 // STUB: SHH360 0x82808bd0
 {
 	s_Interface = 0;
 }

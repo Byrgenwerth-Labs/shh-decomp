@@ -71,7 +71,7 @@ TDialogueInputFuncTable TDialogueEngine::TypeFuncTable[] = // GLOBAL: SHH 0x118e
 
 
 
-TTalker::TTalker(ICharacter* p, ICharacter* player) // FUNCTION: SHH 0x10145230
+TTalker::TTalker(ICharacter* p, ICharacter* player) // FUNCTION: SHH 0x10145230 // STUB: SHH360 0x82286488
 {
 	m_pCharacter = p;
 	m_offset = p->Mtx_GetPosition() - player->Mtx_GetPosition();
@@ -93,7 +93,7 @@ TTalker::TTalker(ICharacter* p, ICharacter* player) // FUNCTION: SHH 0x10145230
 	}
 }
 
-bool TTalker::Valid(ICharacter* p, ICharacter* player) // FUNCTION: SHH 0x10145440
+bool TTalker::Valid(ICharacter* p, ICharacter* player) // FUNCTION: SHH 0x10145440 // FUNCTION: SHH360 0x82285cb0
 {
 	return p && !p->Ghosted() && p->GetAI() && p->GetAI()->Enabled() && p->m_SpeakerTag.Length() == 3 && !p->m_health.isDead && !p->IsDeathInitiated();
 }
@@ -173,7 +173,7 @@ bool TTalker::Valid(ICharacter* p, ICharacter* player) // FUNCTION: SHH 0x101454
 
 
 
-void TDialogueEngine::FixUpTypeJumpTable() // FUNCTION: SHH 0x101454f0
+void TDialogueEngine::FixUpTypeJumpTable() // FUNCTION: SHH 0x101454f0 // FUNCTION: SHH360 0x82285d38
 {
 	for (int i = 0; i < sizeof(TypeFuncTable) / sizeof(TypeFuncTable[0]); i++)
 	{
@@ -191,7 +191,7 @@ void TDialogueEngine::FixUpTypeJumpTable() // FUNCTION: SHH 0x101454f0
 
 
 
-void L_GetSortedTalkerList(ICharacter* player, TArray<IObject*>& dList, TArray<TTalker>& dTalkerList) // FUNCTION: SHH 0x101455f0
+void L_GetSortedTalkerList(ICharacter* player, TArray<IObject*>& dList, TArray<TTalker>& dTalkerList) // FUNCTION: SHH 0x101455f0 // FUNCTION: SHH360 0x82287c20
 {
 	TGO::List_GetNearObject(dList, TProximity(), 0x800000);
 	for (int i = 0; i < dList.Length(); i++)
@@ -222,7 +222,7 @@ void L_GetSortedTalkerList(ICharacter* player, TArray<IObject*>& dList, TArray<T
 
 
 
-ICharacter* TDialogueEngine::GetTalkToCharacter(ICharacter* player) // FUNCTION: SHH 0x10145760
+ICharacter* TDialogueEngine::GetTalkToCharacter(ICharacter* player) // FUNCTION: SHH 0x10145760 // STUB: SHH360 0x82287f18
 {
 	TArray<TTalker> dTalkerList;
 	TArray<IObject*> dList;
@@ -262,7 +262,7 @@ ICharacter* TDialogueEngine::GetTalkToCharacter(ICharacter* player) // FUNCTION:
 
 
 
-void TDialogueEngine::DialogueInputTick(float deltaTime) // FUNCTION: SHH 0x10145990
+void TDialogueEngine::DialogueInputTick(float deltaTime) // FUNCTION: SHH 0x10145990 // STUB: SHH360 0x82288200
 {
 	if (!m_bEnabled)
 		return;
@@ -319,7 +319,7 @@ void TDialogueEngine::DialogueInputTick(float deltaTime) // FUNCTION: SHH 0x1014
 
 
 
-void TDialogueEngine::TickCharacterDialogue(float deltaTime, ICharacter* p) // FUNCTION: SHH 0x10145cf0
+void TDialogueEngine::TickCharacterDialogue(float deltaTime, ICharacter* p) // FUNCTION: SHH 0x10145cf0 // FUNCTION: SHH360 0x82286ca8
 {
 	if (!VerifyCharacterTypeTableExists(p))
 		return;
@@ -505,7 +505,7 @@ void TDialogueEngine::TickCharacterDialogue(float deltaTime, ICharacter* p) // F
 
 
 
-bool TDialogueEngine::InitiateCinematicTTP(ICharacter* pTalker, bool testIfAvailable) // FUNCTION: SHH 0x101463e0
+bool TDialogueEngine::InitiateCinematicTTP(ICharacter* pTalker, bool testIfAvailable) // FUNCTION: SHH 0x101463e0 // STUB: SHH360 0x822871c8
 {
 	ASSERTMSG(pTalker, TErrorString("Invalid ptr InitiateCinematicTTP()"));
 	if (!pTalker)
@@ -568,7 +568,7 @@ bool TDialogueEngine::InitiateCinematicTTP(ICharacter* pTalker, bool testIfAvail
 
 
 
-bool TDialogueEngine::IsDialogueLineValid(IObject* Actor, const TString& Type, const TString& Tag, const TString& ListenerTag, const TString& SpeakerTag, const TString& LineID) // FUNCTION: SHH 0x10146ad0
+bool TDialogueEngine::IsDialogueLineValid(IObject* Actor, const TString& Type, const TString& Tag, const TString& ListenerTag, const TString& SpeakerTag, const TString& LineID) // FUNCTION: SHH 0x10146ad0 // FUNCTION: SHH360 0x82285df0
 {
 	TString LineSpec;
 	TString Dummy;
@@ -612,7 +612,7 @@ bool TDialogueEngine::IsDialogueLineValid(IObject* Actor, const TString& Type, c
 
 
 
-bool TDialogueEngine::PostInitiateCinematicTTP() // FUNCTION: SHH 0x10146bd0 // The virtual camera adaptor call needs byte verification.
+bool TDialogueEngine::PostInitiateCinematicTTP() // FUNCTION: SHH 0x10146bd0 // The virtual camera adaptor call needs byte verification. // FUNCTION: SHH360 0x82285ec8
 {
 
 
@@ -620,7 +620,7 @@ bool TDialogueEngine::PostInitiateCinematicTTP() // FUNCTION: SHH 0x10146bd0 // 
 	return true;
 }
 
-bool TDialogueEngine::NoDialog(ICharacter* p) // FUNCTION: SHH 0x10146c00
+bool TDialogueEngine::NoDialog(ICharacter* p) // FUNCTION: SHH 0x10146c00 // FUNCTION: SHH360 0x82285f00
 {
 	return false;
 }
@@ -628,49 +628,49 @@ bool TDialogueEngine::NoDialog(ICharacter* p) // FUNCTION: SHH 0x10146c00
 
 
 
-bool TDialogueEngine::DWN(ICharacter* p) // FUNCTION: SHH 0x10146c10
+bool TDialogueEngine::DWN(ICharacter* p) // FUNCTION: SHH 0x10146c10 // FUNCTION: SHH360 0x82285f08
 {
 	return false;
 }
 
 
 
-bool TDialogueEngine::PGH(ICharacter* p) // FUNCTION: SHH 0x10146c20
+bool TDialogueEngine::PGH(ICharacter* p) // FUNCTION: SHH 0x10146c20 // FUNCTION: SHH360 0x82285f10
 {
 	return p->DLG.m_lastHitDamage >= DIALOGUE_HEAVY_HIT_DAMAGE && (p->DLG.m_lastHitZone == HZ_Middle || p->DLG.m_lastHitZone == HZ_Low);
 }
 
 
 
-bool TDialogueEngine::PGR(ICharacter* p) // FUNCTION: SHH 0x10146c70
+bool TDialogueEngine::PGR(ICharacter* p) // FUNCTION: SHH 0x10146c70 // FUNCTION: SHH360 0x82285f50
 {
 	return p->DLG.m_lastHitDamage > 0.0 && p->DLG.m_lastHitDamage < DIALOGUE_HEAVY_HIT_DAMAGE && (p->DLG.m_lastHitZone == HZ_Middle || p->DLG.m_lastHitZone == HZ_Low);
 }
 
 
 
-bool TDialogueEngine::PHH(ICharacter* p) // FUNCTION: SHH 0x10146ce0
+bool TDialogueEngine::PHH(ICharacter* p) // FUNCTION: SHH 0x10146ce0 // FUNCTION: SHH360 0x82285fa0
 {
 	return p->DLG.m_lastHitDamage >= DIALOGUE_HEAVY_HIT_DAMAGE && p->DLG.m_lastHitZone == HZ_Head;
 }
 
 
 
-bool TDialogueEngine::PHR(ICharacter* p) // FUNCTION: SHH 0x10146d20
+bool TDialogueEngine::PHR(ICharacter* p) // FUNCTION: SHH 0x10146d20 // FUNCTION: SHH360 0x82285fd0
 {
 	return p->DLG.m_lastHitDamage > 0.0 && p->DLG.m_lastHitDamage < DIALOGUE_HEAVY_HIT_DAMAGE && p->DLG.m_lastHitZone == HZ_Head;
 }
 
 
 
-bool TDialogueEngine::DIE(ICharacter* p) // FUNCTION: SHH 0x10146d80
+bool TDialogueEngine::DIE(ICharacter* p) // FUNCTION: SHH 0x10146d80 // FUNCTION: SHH360 0x82286010
 {
 	return false;
 }
 
 
 
-bool TDialogueEngine::VCM(ICharacter* p) // FUNCTION: SHH 0x10146d90
+bool TDialogueEngine::VCM(ICharacter* p) // FUNCTION: SHH 0x10146d90 // STUB: SHH360 0x82286690
 {
 	ICharacter* pEnemy = p->GetEnemy(false);
 	return pEnemy && TGO::Rand(100.0f) <= 20.0 && !TAITools::ShouldAttack(p->GetAI(), TGO::GetPlayer()->GetID(), true) && pEnemy->DLG.m_lastCategory.IsSet(7) && !pEnemy->pState->IsCurCategory(7);
@@ -678,7 +678,7 @@ bool TDialogueEngine::VCM(ICharacter* p) // FUNCTION: SHH 0x10146d90
 
 
 
-bool TDialogueEngine::AMB(ICharacter* p) // FUNCTION: SHH 0x10146e60
+bool TDialogueEngine::AMB(ICharacter* p) // FUNCTION: SHH 0x10146e60 // STUB: SHH360 0x82286018
 {
 	if (TGO::Rand(100.0f) <= 5.0 && !TGO::Cine_IsCutsceneRunning())
 	{
@@ -692,21 +692,21 @@ bool TDialogueEngine::AMB(ICharacter* p) // FUNCTION: SHH 0x10146e60
 
 
 
-bool TDialogueEngine::REP(ICharacter* p) // FUNCTION: SHH 0x10146eb0
+bool TDialogueEngine::REP(ICharacter* p) // FUNCTION: SHH 0x10146eb0 // FUNCTION: SHH360 0x82286098
 {
 	return false;
 }
 
 
 
-bool TDialogueEngine::ANE(ICharacter* p) // FUNCTION: SHH 0x10146ec0
+bool TDialogueEngine::ANE(ICharacter* p) // FUNCTION: SHH 0x10146ec0 // STUB: SHH360 0x822860a0
 {
 	return p->GetEnemy(true) && p->DLG.OldEnemy != p->GetEnemy(true) && !p->GetEnemy(true)->m_health.isDead && !p->GetEnemy(true)->IsDeathInitiated();
 }
 
 
 
-bool TDialogueEngine::FSE(ICharacter* p) // FUNCTION: SHH 0x10146f60
+bool TDialogueEngine::FSE(ICharacter* p) // FUNCTION: SHH 0x10146f60 // FUNCTION: SHH360 0x82286160
 {
 	return false;
 }
@@ -717,7 +717,7 @@ bool TDialogueEngine::FSE(ICharacter* p) // FUNCTION: SHH 0x10146f60
 
 
 
-bool TDialogueEngine::FHE(ICharacter* p) // FUNCTION: SHH 0x10146f70
+bool TDialogueEngine::FHE(ICharacter* p) // FUNCTION: SHH 0x10146f70 // FUNCTION: SHH360 0x82286168
 {
 	return false;
 }
@@ -729,21 +729,21 @@ bool TDialogueEngine::FHE(ICharacter* p) // FUNCTION: SHH 0x10146f70
 
 
 
-bool TDialogueEngine::BAT(ICharacter* p) // FUNCTION: SHH 0x10146f80
+bool TDialogueEngine::BAT(ICharacter* p) // FUNCTION: SHH 0x10146f80 // STUB: SHH360 0x82286760
 {
 	// The flag name is inferred from the battle dialogue transition.
 	enum { BATTLE_CATEGORY = 7 };
 	return p->GetEnemy(false) && p->pState->IsCurCategory(BATTLE_CATEGORY) && !p->DLG.m_lastCategory.IsSet(BATTLE_CATEGORY);
 }
 
-bool TDialogueEngine::LSE(ICharacter* p) // FUNCTION: SHH 0x10146ff0
+bool TDialogueEngine::LSE(ICharacter* p) // FUNCTION: SHH 0x10146ff0 // STUB: SHH360 0x82286170
 {
 	return !p->GetEnemy(true) && p->DLG.OldEnemy == gPlayer && !gPlayer->m_health.isDead && !gPlayer->IsDeathInitiated() && p->GetAI()->GetBrain()->Get_Awareness() == AWARE_Alert;
 }
 
 
 
-bool TDialogueEngine::TNT(ICharacter* p) // FUNCTION: SHH 0x10147080
+bool TDialogueEngine::TNT(ICharacter* p) // FUNCTION: SHH 0x10147080 // FUNCTION: SHH360 0x82286200
 {
 	return false;
 }
@@ -766,7 +766,7 @@ bool TDialogueEngine::TNT(ICharacter* p) // FUNCTION: SHH 0x10147080
 
 
 
-bool TDialogueEngine::TTP(ICharacter* p) // FUNCTION: SHH 0x10147090
+bool TDialogueEngine::TTP(ICharacter* p) // FUNCTION: SHH 0x10147090 // FUNCTION: SHH360 0x82286208
 {
 	return false;
 }
@@ -785,7 +785,7 @@ bool TDialogueEngine::TTP(ICharacter* p) // FUNCTION: SHH 0x10147090
 
 
 
-bool TDialogueEngine::GPI(ICharacter* p) // FUNCTION: SHH 0x101470a0
+bool TDialogueEngine::GPI(ICharacter* p) // FUNCTION: SHH 0x101470a0 // FUNCTION: SHH360 0x82286210
 {
 	return false;
 }
@@ -793,7 +793,7 @@ bool TDialogueEngine::GPI(ICharacter* p) // FUNCTION: SHH 0x101470a0
 
 
 
-bool TDialogueEngine::KIL(ICharacter* p) // FUNCTION: SHH 0x101470b0
+bool TDialogueEngine::KIL(ICharacter* p) // FUNCTION: SHH 0x101470b0 // STUB: SHH360 0x82286218
 {
 	if (p->DLG.OldCommand != "KIL" && (gPlayer->m_health.isDead || gPlayer->IsDeathInitiated()) && p == gPlayer->GetEnemy(false))
 	{
@@ -805,7 +805,7 @@ bool TDialogueEngine::KIL(ICharacter* p) // FUNCTION: SHH 0x101470b0
 
 
 
-bool TDialogueEngine::EJP(ICharacter* p) // FUNCTION: SHH 0x10147130
+bool TDialogueEngine::EJP(ICharacter* p) // FUNCTION: SHH 0x10147130 // STUB: SHH360 0x822867d8
 {
 	if (TGO::Rand(1.0f) < 0.4f)
 		return false;
@@ -814,7 +814,7 @@ bool TDialogueEngine::EJP(ICharacter* p) // FUNCTION: SHH 0x10147130
 
 
 
-bool TDialogueEngine::EHG(ICharacter* p) // FUNCTION: SHH 0x101471d0
+bool TDialogueEngine::EHG(ICharacter* p) // FUNCTION: SHH 0x101471d0 // FUNCTION: SHH360 0x822862c0
 {
 	if (TGO::Rand(1.0f) < 0.4f)
 		return false;
@@ -824,7 +824,7 @@ bool TDialogueEngine::EHG(ICharacter* p) // FUNCTION: SHH 0x101471d0
 
 
 
-bool TDialogueEngine::EBL(ICharacter* p) // FUNCTION: SHH 0x10147240
+bool TDialogueEngine::EBL(ICharacter* p) // FUNCTION: SHH 0x10147240 // FUNCTION: SHH360 0x82286348
 {
 	return false;
 }
@@ -848,7 +848,7 @@ bool TDialogueEngine::EBL(ICharacter* p) // FUNCTION: SHH 0x10147240
 
 
 
-bool TDialogueEngine::EBH(ICharacter* p) // FUNCTION: SHH 0x10147250
+bool TDialogueEngine::EBH(ICharacter* p) // FUNCTION: SHH 0x10147250 // STUB: SHH360 0x82286880
 {
 	if (TGO::Rand(1.0f) < 0.2f)
 		return false;
@@ -862,7 +862,7 @@ bool TDialogueEngine::EBH(ICharacter* p) // FUNCTION: SHH 0x10147250
 
 
 
-bool TDialogueEngine::PawnSeesPlayer(ICharacter* p) // FUNCTION: SHH 0x101473d0
+bool TDialogueEngine::PawnSeesPlayer(ICharacter* p) // FUNCTION: SHH 0x101473d0 // FUNCTION: SHH360 0x822869b0
 {
 	TCollision first;
 	return !TGO::TestCollision_LineTrace(first, TGO::GetEyeLocation(p), TGO::GetEyeLocation(gPlayer), 0.0f, 0x0c, 0, 0);
@@ -870,43 +870,43 @@ bool TDialogueEngine::PawnSeesPlayer(ICharacter* p) // FUNCTION: SHH 0x101473d0
 
 
 
-// FUNCTION: SHH 0x10148520 ??0TTalker@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10148520 ??0TTalker@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82286a88
 
 
 
 struct IObject;
 
-// FUNCTION: SHH 0x10147dc0 ?Clear@?$TArray@PAUIObject@@@@QAEXXZ
-// FUNCTION: SHH 0x10147e40 ?Remove@?$TArray@PAUIObject@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10147dc0 ?Clear@?$TArray@PAUIObject@@@@QAEXXZ // FUNCTION: SHH360 0x82287568
+// FUNCTION: SHH 0x10147e40 ?Remove@?$TArray@PAUIObject@@@@QAE_NH@Z // FUNCTION: SHH360 0x82287748
 
 template void TArray<IObject*>::Clear();
 template bool TArray<IObject*>::Remove(int);
 
 // FUNCTION: SHH 0x10147eb0 ??0?$TArray@UTTalker@@@@QAE@XZ
 template TArray<TTalker>::TArray();
-// FUNCTION: SHH 0x10147f30 ?Clear@?$TArray@UTTalker@@@@QAEXXZ
+// FUNCTION: SHH 0x10147f30 ?Clear@?$TArray@UTTalker@@@@QAEXXZ // FUNCTION: SHH360 0x822875b0
 template void TArray<TTalker>::Clear();
-// FUNCTION: SHH 0x10147fd0 ?InsertAtIndex@?$TArray@UTTalker@@@@QAEXHABUTTalker@@@Z
+// FUNCTION: SHH 0x10147fd0 ?InsertAtIndex@?$TArray@UTTalker@@@@QAEXHABUTTalker@@@Z // FUNCTION: SHH360 0x82287b88
 template void TArray<TTalker>::InsertAtIndex(int, TTalker const&);
-// FUNCTION: SHH 0x101480d0 ?At@?$TArray@UTTalker@@@@QAEAAUTTalker@@H@Z
+// FUNCTION: SHH 0x101480d0 ?At@?$TArray@UTTalker@@@@QAEAAUTTalker@@H@Z // FUNCTION: SHH360 0x82286370
 template TTalker& TArray<TTalker>::At(int);
-// FUNCTION: SHH 0x10148610 ?Expand@?$TArray@UTTalker@@@@AAEXH@Z
+// FUNCTION: SHH 0x10148610 ?Expand@?$TArray@UTTalker@@@@AAEXH@Z // STUB: SHH360 0x82287990
 template void TArray<TTalker>::Expand(int);
-// FUNCTION: SHH 0x101486b0 ?MoveToNewBuffer@?$TArray@UTTalker@@@@AAEXXZ
+// FUNCTION: SHH 0x101486b0 ?MoveToNewBuffer@?$TArray@UTTalker@@@@AAEXXZ // FUNCTION: SHH360 0x82287808
 template void TArray<TTalker>::MoveToNewBuffer();
-// FUNCTION: SHH 0x101487f0 ?SetAllocLength@?$TArray@UTTalker@@@@QAEXH@Z
+// FUNCTION: SHH 0x101487f0 ?SetAllocLength@?$TArray@UTTalker@@@@QAEXH@Z // FUNCTION: SHH360 0x82287898
 template void TArray<TTalker>::SetAllocLength(int);
-// FUNCTION: SHH 0x10148950 ?Allocate@?$TArray@UTTalker@@@@CAPAUTTalker@@H@Z
+// FUNCTION: SHH 0x10148950 ?Allocate@?$TArray@UTTalker@@@@CAPAUTTalker@@H@Z // FUNCTION: SHH360 0x82286410
 template TTalker* TArray<TTalker>::Allocate(int);
-// FUNCTION: SHH 0x10148a60 ?Erase@?$TArray@UTTalker@@@@QAEXPAUTTalker@@0@Z
+// FUNCTION: SHH 0x10148a60 ?Erase@?$TArray@UTTalker@@@@QAEXPAUTTalker@@0@Z // FUNCTION: SHH360 0x82286ae8
 template void TArray<TTalker>::Erase(TTalker*, TTalker*);
-// FUNCTION: SHH 0x101481c0 ?Insert@?$TArray@UTTalker@@@@QAEPAUTTalker@@PAU2@ABU2@@Z
+// FUNCTION: SHH 0x101481c0 ?Insert@?$TArray@UTTalker@@@@QAEPAUTTalker@@PAU2@ABU2@@Z // FUNCTION: SHH360 0x82287a38
 template TTalker* TArray<TTalker>::Insert(TTalker*, const TTalker&);
-// FUNCTION: SHH 0x10148730 ??$MoveBackwards@PAUTTalker@@PAU1@@opt@@YAXPAUTTalker@@00@Z
+// FUNCTION: SHH 0x10148730 ??$MoveBackwards@PAUTTalker@@PAU1@@opt@@YAXPAUTTalker@@00@Z // FUNCTION: SHH360 0x822877a8
 template void opt::MoveBackwards<TTalker*, TTalker*>(TTalker*, TTalker*, TTalker*);
-// FUNCTION: SHH 0x101489a0 ??$UninitializedCopy@PAUTTalker@@PAU1@@opt@@YAXPAUTTalker@@00@Z
+// FUNCTION: SHH 0x101489a0 ??$UninitializedCopy@PAUTTalker@@PAU1@@opt@@YAXPAUTTalker@@00@Z // FUNCTION: SHH360 0x822877d8
 template void opt::UninitializedCopy<TTalker*, TTalker*>(TTalker*, TTalker*, TTalker*);
-// FUNCTION: SHH 0x10148b60 ??$Move@PAUTTalker@@PAU1@@opt@@YAXPAUTTalker@@00@Z
+// FUNCTION: SHH 0x10148b60 ??$Move@PAUTTalker@@PAU1@@opt@@YAXPAUTTalker@@00@Z // FUNCTION: SHH360 0x82287688
 template void opt::Move<TTalker*, TTalker*>(TTalker*, TTalker*, TTalker*);
 
-// FUNCTION: SHH 0x10147cb0 ??0TCollision@@QAE@XZ
+// FUNCTION: SHH 0x10147cb0 ??0TCollision@@QAE@XZ // FUNCTION: SHH360 0x82286438

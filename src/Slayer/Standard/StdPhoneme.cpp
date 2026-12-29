@@ -2,7 +2,7 @@
 #include "StdPhoneme.h"
 #include "StdEndian.h"
 #include "StdAssert.h"
-void TPhonemeData::SwapEndian() // FUNCTION: SHH 0x10c9aa50
+void TPhonemeData::SwapEndian() // FUNCTION: SHH 0x10c9aa50 // FUNCTION: SHH360 0x827cea88
 {
 	TPhonemeHeader* header = reinterpret_cast<TPhonemeHeader*>(this);
 	SwapEndian16(reinterpret_cast<unsigned char*>(&header->m_version));
@@ -31,29 +31,29 @@ void TPhonemeData::SwapEndian() // FUNCTION: SHH 0x10c9aa50
 	}
 }
 
-unsigned short TPhonemeData::GetVersion() // FUNCTION: SHH 0x10c9abf0
+unsigned short TPhonemeData::GetVersion() // FUNCTION: SHH 0x10c9abf0 // FUNCTION: SHH360 0x827ce948
 {
 	TPhonemeHeader* header = reinterpret_cast<TPhonemeHeader*>(this);
 	return header->m_version;
 }
-unsigned int TPhonemeData::GetFlags() // FUNCTION: SHH 0x10c9ac10
+unsigned int TPhonemeData::GetFlags() // FUNCTION: SHH 0x10c9ac10 // FUNCTION: SHH360 0x827ce950
 {
 	TPhonemeHeader* header = reinterpret_cast<TPhonemeHeader*>(this);
 	return header->m_flags;
 }
 
-void* TPhonemeData::GetDataStart() // FUNCTION: SHH 0x10c9ac30
+void* TPhonemeData::GetDataStart() // FUNCTION: SHH 0x10c9ac30 // FUNCTION: SHH360 0x827ce958
 {
 	TPhonemeHeader* header = reinterpret_cast<TPhonemeHeader*>(this); // NOTE: The original leaves header unused.
 	return reinterpret_cast<TPhonemeHeader*>(this) + 1;
 }
-TPhonemeWord* TPhonemeData::GetWord(unsigned short index) // FUNCTION: SHH 0x10c9ac50
+TPhonemeWord* TPhonemeData::GetWord(unsigned short index) // FUNCTION: SHH 0x10c9ac50 // FUNCTION: SHH360 0x827ce960
 {
 
 	ASSERTMSG(index >= 0 && index < GetWordCount(), "Phoneme word index out of bounds.");
 	return reinterpret_cast<TPhonemeWord*>(static_cast<unsigned short*>(GetDataStart()) + 1) + index;
 }
-TPhoneme* TPhonemeData::GetPhoneme(unsigned short index) // FUNCTION: SHH 0x10c9ad20
+TPhoneme* TPhonemeData::GetPhoneme(unsigned short index) // FUNCTION: SHH 0x10c9ad20 // FUNCTION: SHH360 0x827ce9e0
 {
 
 	ASSERTMSG(index >= 0 && index < GetPhonemeCount(), "Phoneme index out of bounds.");

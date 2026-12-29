@@ -44,14 +44,14 @@
 
 
 
-TCamComCombatFixed::TCamComCombatFixed() // FUNCTION: SHH 0x10d06490
+TCamComCombatFixed::TCamComCombatFixed() // FUNCTION: SHH 0x10d06490 // FUNCTION: SHH360 0x82a62cc8
 	: m_InitialOffset(0.0f, 0.0f, 0.0f), m_InitialFocus(0.0f, 0.0f, 0.0f), m_CameraFocus(0.0f, 0.0f, 0.0f), m_CameraFocusSmoothing(0.0f, 0.0f, 0.0f), m_CameraPosition(0.0f, 0.0f, 0.0f), m_CameraPositionSmoothing(0.0f, 0.0f, 0.0f)
 {
 }
 
 
 
-TCamComCombatFixed::~TCamComCombatFixed() // FUNCTION: SHH 0x10d06670
+TCamComCombatFixed::~TCamComCombatFixed() // FUNCTION: SHH 0x10d06670 // FUNCTION: SHH360 0x82a62f58
 {
 }
 
@@ -59,7 +59,7 @@ TCamComCombatFixed::~TCamComCombatFixed() // FUNCTION: SHH 0x10d06670
 
 
 
-void TCamComCombatFixed::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d066e0
+void TCamComCombatFixed::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d066e0 // FUNCTION: SHH360 0x82a65088
 {
 	f.XML_ElementList("CombatSequenceCategory", m_dTargetSequenceCategory, INT_MAX);
 	f.XML_ElementList("CombatTarget", m_dTargetOffsets, INT_MAX);
@@ -71,7 +71,7 @@ void TCamComCombatFixed::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SH
 
 
 
-void TCamComCombatFixed::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10d06730
+void TCamComCombatFixed::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10d06730 // STUB: SHH360 0x82a60630
 {
 	TCameraControlComponentBase::Init(pOwner);
 
@@ -102,7 +102,7 @@ void TCamComCombatFixed::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10d0673
 
 
 
-void TCamComCombatFixed::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10d06820
+void TCamComCombatFixed::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10d06820 // STUB: SHH360 0x82a60fe8
 {	float Elapsed = TGO::Time_GetModifiedElapsed();
 
 
@@ -146,7 +146,7 @@ void TCamComCombatFixed::ModifyCameraData(TCamData& modified, TControlInput& inp
 
 
 
-void TCamComCombatFixed::Trigger() // FUNCTION: SHH 0x10d06d10
+void TCamComCombatFixed::Trigger() // FUNCTION: SHH 0x10d06d10 // FUNCTION: SHH360 0x82a61c50
 {
 	ResetVariables();
 }
@@ -155,7 +155,7 @@ void TCamComCombatFixed::Trigger() // FUNCTION: SHH 0x10d06d10
 
 
 
-void TCamComCombatFixed::Reset(TCamData& camData, float resetTime) // FUNCTION: SHH 0x10d06d30
+void TCamComCombatFixed::Reset(TCamData& camData, float resetTime) // FUNCTION: SHH 0x10d06d30 // FUNCTION: SHH360 0x82a5fc58
 {
 }
 
@@ -173,7 +173,7 @@ void TCamComCombatFixed::Reset(TCamData& camData, float resetTime) // FUNCTION: 
 
 
 
-void TCamComCombatFixed::ResetVariables() // FUNCTION: SHH 0x10d06d40
+void TCamComCombatFixed::ResetVariables() // FUNCTION: SHH 0x10d06d40 // STUB: SHH360 0x82a61340
 {
 	m_CameraFocusSmoothing.Zero();
 	m_CameraPositionSmoothing.Zero();
@@ -220,7 +220,7 @@ void TCamComCombatFixed::ResetVariables() // FUNCTION: SHH 0x10d06d40
 
 
 
-void TCamComCombatFixed::GetOffsets(TVector& Position, TVector& Focus) // FUNCTION: SHH 0x10d070c0
+void TCamComCombatFixed::GetOffsets(TVector& Position, TVector& Focus) // FUNCTION: SHH 0x10d070c0 // STUB: SHH360 0x82a60810
 {	Position.Set(75.0f, 55.0f, -60.0f);
 	Focus.Set(0.0f, 25.0f, 50.0f);
 
@@ -282,7 +282,7 @@ void TCamComCombatFixed::GetOffsets(TVector& Position, TVector& Focus) // FUNCTI
 
 
 
-void TCamComCombatFixed::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10d07550
+void TCamComCombatFixed::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10d07550 // FUNCTION: SHH360 0x82a62608
 {
 
 
@@ -345,7 +345,7 @@ void TCamComCombatFixed::GetDebugStrings(TArray<TColorString>& dStrings) // FUNC
 
 
 
-void TCamComCombatFixed::ReceiveMessage(int MessageId, TScriptMessage* pScriptMessage) // FUNCTION: SHH 0x10d07ec0
+void TCamComCombatFixed::ReceiveMessage(int MessageId, TScriptMessage* pScriptMessage) // FUNCTION: SHH 0x10d07ec0 // FUNCTION: SHH360 0x82a5fc60
 {
 	if (pScriptMessage)
 		MessageId = pScriptMessage->m_MessageId;
@@ -370,7 +370,7 @@ void TCamComCombatFixed::ReceiveMessage(int MessageId, TScriptMessage* pScriptMe
 
 
 
-TCamComCombatFixed::TCombatTargetSequenceCategory::TCombatTargetSequenceCategory() // FUNCTION: SHH 0x10d07ef0
+TCamComCombatFixed::TCombatTargetSequenceCategory::TCombatTargetSequenceCategory() // FUNCTION: SHH 0x10d07ef0 // FUNCTION: SHH360 0x82a60b20
 {
 }
 
@@ -378,7 +378,7 @@ TCamComCombatFixed::TCombatTargetSequenceCategory::TCombatTargetSequenceCategory
 
 
 
-void TCamComCombatFixed::TCombatTargetSequenceCategory::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d07f60
+void TCamComCombatFixed::TCombatTargetSequenceCategory::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d07f60 // STUB: SHH360 0x82a62fa8
 {
 	f.XML_Attr("Name", m_Name);
 	f.XML_Attr("Categories", Categories);
@@ -419,7 +419,7 @@ void TCamComCombatFixed::TCombatTargetSequenceCategory::XML_Serialize(TXMLProper
 
 
 
-TCamComCombatFixed::TCombatTargetOffset::TCombatTargetOffset() : m_PositionOffset(0.0f, 0.0f, 0.0f), m_FocusOffset(0.0f, 0.0f, 0.0f), m_pCategory(0) // FUNCTION: SHH 0x10d080f0
+TCamComCombatFixed::TCombatTargetOffset::TCombatTargetOffset() : m_PositionOffset(0.0f, 0.0f, 0.0f), m_FocusOffset(0.0f, 0.0f, 0.0f), m_pCategory(0) // FUNCTION: SHH 0x10d080f0 // FUNCTION: SHH360 0x82a60328
 {
 }
 
@@ -427,7 +427,7 @@ TCamComCombatFixed::TCombatTargetOffset::TCombatTargetOffset() : m_PositionOffse
 
 
 
-void TCamComCombatFixed::TCombatTargetOffset::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d08190
+void TCamComCombatFixed::TCombatTargetOffset::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d08190 // FUNCTION: SHH360 0x82a638c0
 {
 	f.XML_Attr("Name", m_Name);
 	f.XML_Element("PositionOffset", m_PositionOffset, 0, "id");
@@ -446,7 +446,7 @@ void TCamComCombatFixed::TCombatTargetOffset::XML_Serialize(TXMLPropertyFormatte
 
 
 
-TCamComCombatFixed::TCombatTarget::TCombatTarget() // FUNCTION: SHH 0x10d08200
+TCamComCombatFixed::TCombatTarget::TCombatTarget() // FUNCTION: SHH 0x10d08200 // FUNCTION: SHH360 0x82a61c58
 {
 }
 
@@ -454,131 +454,131 @@ TCamComCombatFixed::TCombatTarget::TCombatTarget() // FUNCTION: SHH 0x10d08200
 
 
 
-void TCamComCombatFixed::TCombatTarget::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d08250
+void TCamComCombatFixed::TCombatTarget::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d08250 // FUNCTION: SHH360 0x82a646f8
 {
 	f.XML_Attr("Name", m_Name);
 	f.XML_ElementList("CombatTargetOffset", m_dTargetOffsets, INT_MAX);
 }
 
 
-// FUNCTION: SHH 0x10d08cd0 ??_GTCamComCombatFixed@@UAEPAXI@Z // Body requires reconstruction. 
-// FUNCTION: SHH 0x10d099c0 ??_G?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@UAEPAXI@Z // Body requires reconstruction. 
-// FUNCTION: SHH 0x10d09b00 ??_G?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@UAEPAXI@Z // Body requires reconstruction. 
-// FUNCTION: SHH 0x10d09b40 ??_G?$TArray@UTCombatTarget@TCamComCombatFixed@@@@UAEPAXI@Z // Body requires reconstruction. 
-// FUNCTION: SHH 0x10d0ae60 ??1TCombatTargetSequenceCategory@TCamComCombatFixed@@QAE@XZ // Body requires reconstruction. 
-// FUNCTION: SHH 0x10d0aec0 ??1TCombatTarget@TCamComCombatFixed@@QAE@XZ // Body requires reconstruction. 
-// FUNCTION: SHH 0x10d0af20 ??1TCombatTargetOffset@TCamComCombatFixed@@QAE@XZ // Body requires reconstruction. 
-// FUNCTION: SHH 0x10d0b340 ??0TCombatTargetOffset@TCamComCombatFixed@@QAE@ABU01@@Z // Body requires reconstruction. 
-// FUNCTION: SHH 0x10d0b410 ??0TCombatTargetSequenceCategory@TCamComCombatFixed@@QAE@ABU01@@Z // Body requires reconstruction. 
-// FUNCTION: SHH 0x10d0c5c0 ??4TCombatTargetSequenceCategory@TCamComCombatFixed@@QAEAAU01@ABU01@@Z // Body requires reconstruction. 
-// FUNCTION: SHH 0x10d08ea0 ??0?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@QAE@XZ
+// FUNCTION: SHH 0x10d08cd0 ??_GTCamComCombatFixed@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a63218
+// FUNCTION: SHH 0x10d099c0 ??_G?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a61888
+// FUNCTION: SHH 0x10d09b00 ??_G?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a618d8
+// FUNCTION: SHH 0x10d09b40 ??_G?$TArray@UTCombatTarget@TCamComCombatFixed@@@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a62bd0
+// FUNCTION: SHH 0x10d0ae60 ??1TCombatTargetSequenceCategory@TCamComCombatFixed@@QAE@XZ // Body requires reconstruction.  // FUNCTION: SHH360 0x82a5ffe0
+// FUNCTION: SHH 0x10d0aec0 ??1TCombatTarget@TCamComCombatFixed@@QAE@XZ // Body requires reconstruction.  // FUNCTION: SHH360 0x82a61928
+// FUNCTION: SHH 0x10d0af20 ??1TCombatTargetOffset@TCamComCombatFixed@@QAE@XZ // Body requires reconstruction.  // FUNCTION: SHH360 0x82a60018
+// FUNCTION: SHH 0x10d0b340 ??0TCombatTargetOffset@TCamComCombatFixed@@QAE@ABU01@@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a60440
+// FUNCTION: SHH 0x10d0b410 ??0TCombatTargetSequenceCategory@TCamComCombatFixed@@QAE@ABU01@@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a60070
+// FUNCTION: SHH 0x10d0c5c0 ??4TCombatTargetSequenceCategory@TCamComCombatFixed@@QAEAAU01@ABU01@@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a601e8
+// FUNCTION: SHH 0x10d08ea0 ??0?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@QAE@XZ // FUNCTION: SHH360 0x82a5fce8
 template TArray<TCamComCombatFixed::TCombatTargetSequenceCategory>::TArray();
-// FUNCTION: SHH 0x10d08f20 ??1?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@UAE@XZ
+// FUNCTION: SHH 0x10d08f20 ??1?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@UAE@XZ // FUNCTION: SHH360 0x82a61758
 template TArray<TCamComCombatFixed::TCombatTargetSequenceCategory>::~TArray();
-// FUNCTION: SHH 0x10d09020 ?OnHeapSwitch@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@UAEXXZ
+// FUNCTION: SHH 0x10d09020 ?OnHeapSwitch@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@UAEXXZ // FUNCTION: SHH360 0x82a5fd40
 template void TArray<TCamComCombatFixed::TCombatTargetSequenceCategory>::OnHeapSwitch();
-// FUNCTION: SHH 0x10d09060 ?OnHeapReset@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@UAEXXZ
+// FUNCTION: SHH 0x10d09060 ?OnHeapReset@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@UAEXXZ // FUNCTION: SHH360 0x82a617f8
 template void TArray<TCamComCombatFixed::TCombatTargetSequenceCategory>::OnHeapReset();
-// FUNCTION: SHH 0x10d09cd0 ?At@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@QAEAAUTCombatTargetSequenceCategory@TCamComCombatFixed@@H@Z
+// FUNCTION: SHH 0x10d09cd0 ?At@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@QAEAAUTCombatTargetSequenceCategory@TCamComCombatFixed@@H@Z // FUNCTION: SHH360 0x82a5feb0
 template TCamComCombatFixed::TCombatTargetSequenceCategory& TArray<TCamComCombatFixed::TCombatTargetSequenceCategory>::At(int);
-// FUNCTION: SHH 0x10d0b080 ?SetLength@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@QAEXHABUTCombatTargetSequenceCategory@TCamComCombatFixed@@@Z
+// FUNCTION: SHH 0x10d0b080 ?SetLength@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@QAEXHABUTCombatTargetSequenceCategory@TCamComCombatFixed@@@Z // FUNCTION: SHH360 0x82a61cc8
 template void TArray<TCamComCombatFixed::TCombatTargetSequenceCategory>::SetLength(int, TCamComCombatFixed::TCombatTargetSequenceCategory const&);
-// FUNCTION: SHH 0x10d0bb30 ?Add@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@QAEHABUTCombatTargetSequenceCategory@TCamComCombatFixed@@@Z
+// FUNCTION: SHH 0x10d0bb30 ?Add@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@QAEHABUTCombatTargetSequenceCategory@TCamComCombatFixed@@@Z // FUNCTION: SHH360 0x82a61f80
 template int TArray<TCamComCombatFixed::TCombatTargetSequenceCategory>::Add(TCamComCombatFixed::TCombatTargetSequenceCategory const&);
-// FUNCTION: SHH 0x10d0bd10 ?Erase@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@QAEXPAUTCombatTargetSequenceCategory@TCamComCombatFixed@@0@Z
+// FUNCTION: SHH 0x10d0bd10 ?Erase@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@QAEXPAUTCombatTargetSequenceCategory@TCamComCombatFixed@@0@Z // FUNCTION: SHH360 0x82a60cd0
 template void TArray<TCamComCombatFixed::TCombatTargetSequenceCategory>::Erase(TCamComCombatFixed::TCombatTargetSequenceCategory*, TCamComCombatFixed::TCombatTargetSequenceCategory*);
-// FUNCTION: SHH 0x10d0be00 ?SetAllocLength@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@QAEXH@Z
+// FUNCTION: SHH 0x10d0be00 ?SetAllocLength@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@QAEXH@Z // FUNCTION: SHH360 0x82a619c0
 template void TArray<TCamComCombatFixed::TCombatTargetSequenceCategory>::SetAllocLength(int);
-// FUNCTION: SHH 0x10d0bfb0 ?Expand@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@AAEXH@Z
+// FUNCTION: SHH 0x10d0bfb0 ?Expand@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@AAEXH@Z // STUB: SHH360 0x82a61ab8
 template void TArray<TCamComCombatFixed::TCombatTargetSequenceCategory>::Expand(int);
-// FUNCTION: SHH 0x10d0c950 ?Allocate@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@CAPAUTCombatTargetSequenceCategory@TCamComCombatFixed@@H@Z
+// FUNCTION: SHH 0x10d0c950 ?Allocate@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@CAPAUTCombatTargetSequenceCategory@TCamComCombatFixed@@H@Z // FUNCTION: SHH360 0x82a602a0
 template TCamComCombatFixed::TCombatTargetSequenceCategory* TArray<TCamComCombatFixed::TCombatTargetSequenceCategory>::Allocate(int);
-// FUNCTION: SHH 0x10d0c9a0 ?MoveToNewBuffer@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@AAEXXZ
+// FUNCTION: SHH 0x10d0c9a0 ?MoveToNewBuffer@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@AAEXXZ // FUNCTION: SHH360 0x82a61bc0
 template void TArray<TCamComCombatFixed::TCombatTargetSequenceCategory>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10d08d10 ??0?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@QAE@XZ
+// FUNCTION: SHH 0x10d08d10 ??0?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@QAE@XZ // FUNCTION: SHH360 0x82a5fc68
 template TArray<TCamComCombatFixed::TCombatTargetOffset>::TArray();
-// FUNCTION: SHH 0x10d08d90 ?OnHeapSwitch@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@UAEXXZ
+// FUNCTION: SHH 0x10d08d90 ?OnHeapSwitch@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@UAEXXZ // FUNCTION: SHH360 0x82a5fcc0
 template void TArray<TCamComCombatFixed::TCombatTargetOffset>::OnHeapSwitch();
-// FUNCTION: SHH 0x10d08dd0 ?OnHeapReset@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@UAEXXZ
+// FUNCTION: SHH 0x10d08dd0 ?OnHeapReset@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@UAEXXZ // FUNCTION: SHH360 0x82a616c8
 template void TArray<TCamComCombatFixed::TCombatTargetOffset>::OnHeapReset();
-// FUNCTION: SHH 0x10d09a00 ??1?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@UAE@XZ
+// FUNCTION: SHH 0x10d09a00 ??1?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@UAE@XZ // FUNCTION: SHH360 0x82a61628
 template TArray<TCamComCombatFixed::TCombatTargetOffset>::~TArray();
-// FUNCTION: SHH 0x10d09b80 ?At@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@QAEAAUTCombatTargetOffset@TCamComCombatFixed@@H@Z
+// FUNCTION: SHH 0x10d09b80 ?At@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@QAEAAUTCombatTargetOffset@TCamComCombatFixed@@H@Z // FUNCTION: SHH360 0x82a5fe08
 template TCamComCombatFixed::TCombatTargetOffset& TArray<TCamComCombatFixed::TCombatTargetOffset>::At(int);
-// FUNCTION: SHH 0x10d0af40 ?SetLength@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@QAEXHABUTCombatTargetOffset@TCamComCombatFixed@@@Z
+// FUNCTION: SHH 0x10d0af40 ?SetLength@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@QAEXHABUTCombatTargetOffset@TCamComCombatFixed@@@Z // FUNCTION: SHH360 0x82a62118
 template void TArray<TCamComCombatFixed::TCombatTargetOffset>::SetLength(int, TCamComCombatFixed::TCombatTargetOffset const&);
-// FUNCTION: SHH 0x10d0b4e0 ??0?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10d0b4e0 ??0?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82a63118
 template TArray<TCamComCombatFixed::TCombatTargetOffset>::TArray(TArray<TCamComCombatFixed::TCombatTargetOffset> const&);
-// FUNCTION: SHH 0x10d0b5b0 ?Add@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@QAEHABUTCombatTargetOffset@TCamComCombatFixed@@@Z
+// FUNCTION: SHH 0x10d0b5b0 ?Add@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@QAEHABUTCombatTargetOffset@TCamComCombatFixed@@@Z // FUNCTION: SHH360 0x82a62428
 template int TArray<TCamComCombatFixed::TCombatTargetOffset>::Add(TCamComCombatFixed::TCombatTargetOffset const&);
-// FUNCTION: SHH 0x10d0b7d0 ?Erase@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@QAEXPAUTCombatTargetOffset@TCamComCombatFixed@@0@Z
+// FUNCTION: SHH 0x10d0b7d0 ?Erase@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@QAEXPAUTCombatTargetOffset@TCamComCombatFixed@@0@Z // FUNCTION: SHH360 0x82a60bc8
 template void TArray<TCamComCombatFixed::TCombatTargetOffset>::Erase(TCamComCombatFixed::TCombatTargetOffset*, TCamComCombatFixed::TCombatTargetOffset*);
-// FUNCTION: SHH 0x10d0b920 ?SetAllocLength@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@QAEXH@Z // Record move/copy helper stack layout differs from retail.
+// FUNCTION: SHH 0x10d0b920 ?SetAllocLength@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@QAEXH@Z // Record move/copy helper stack layout differs from retail. // FUNCTION: SHH360 0x82a61de0
 template void TArray<TCamComCombatFixed::TCombatTargetOffset>::SetAllocLength(int);
-// FUNCTION: SHH 0x10d0ba90 ?Expand@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@AAEXH@Z
+// FUNCTION: SHH 0x10d0ba90 ?Expand@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@AAEXH@Z // STUB: SHH360 0x82a61ed8
 template void TArray<TCamComCombatFixed::TCombatTargetOffset>::Expand(int);
-// FUNCTION: SHH 0x10d0c650 ??4?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10d0c650 ??4?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82a63188
 template TArray<TCamComCombatFixed::TCombatTargetOffset>& TArray<TCamComCombatFixed::TCombatTargetOffset>::operator=(TArray<TCamComCombatFixed::TCombatTargetOffset> const&);
-// FUNCTION: SHH 0x10d0c730 ?Add@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x10d0c730 ?Add@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82a62c60
 template void TArray<TCamComCombatFixed::TCombatTargetOffset>::Add(TArray<TCamComCombatFixed::TCombatTargetOffset> const&);
-// FUNCTION: SHH 0x10d0c7c0 ?Allocate@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@CAPAUTCombatTargetOffset@TCamComCombatFixed@@H@Z
+// FUNCTION: SHH 0x10d0c7c0 ?Allocate@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@CAPAUTCombatTargetOffset@TCamComCombatFixed@@H@Z // FUNCTION: SHH360 0x82a60278
 template TCamComCombatFixed::TCombatTargetOffset* TArray<TCamComCombatFixed::TCombatTargetOffset>::Allocate(int);
-// FUNCTION: SHH 0x10d0c810 ?MoveToNewBuffer@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@AAEXXZ
+// FUNCTION: SHH 0x10d0c810 ?MoveToNewBuffer@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@AAEXXZ // FUNCTION: SHH360 0x82a62058
 template void TArray<TCamComCombatFixed::TCombatTargetOffset>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10d0cca0 ?Reset@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@QAEXXZ
+// FUNCTION: SHH 0x10d0cca0 ?Reset@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@QAEXXZ // FUNCTION: SHH360 0x82a60e28
 template void TArray<TCamComCombatFixed::TCombatTargetOffset>::Reset();
-// FUNCTION: SHH 0x10d09130 ??0?$TArray@UTCombatTarget@TCamComCombatFixed@@@@QAE@XZ
+// FUNCTION: SHH 0x10d09130 ??0?$TArray@UTCombatTarget@TCamComCombatFixed@@@@QAE@XZ // FUNCTION: SHH360 0x82a5fd68
 template TArray<TCamComCombatFixed::TCombatTarget>::TArray();
-// FUNCTION: SHH 0x10d091b0 ??1?$TArray@UTCombatTarget@TCamComCombatFixed@@@@UAE@XZ
+// FUNCTION: SHH 0x10d091b0 ??1?$TArray@UTCombatTarget@TCamComCombatFixed@@@@UAE@XZ // FUNCTION: SHH360 0x82a62aa0
 template TArray<TCamComCombatFixed::TCombatTarget>::~TArray();
-// FUNCTION: SHH 0x10d092b0 ?OnHeapSwitch@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@UAEXXZ
+// FUNCTION: SHH 0x10d092b0 ?OnHeapSwitch@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@UAEXXZ // FUNCTION: SHH360 0x82a5fdc0
 template void TArray<TCamComCombatFixed::TCombatTarget>::OnHeapSwitch();
-// FUNCTION: SHH 0x10d092f0 ?OnHeapReset@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@UAEXXZ
+// FUNCTION: SHH 0x10d092f0 ?OnHeapReset@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@UAEXXZ // FUNCTION: SHH360 0x82a62b40
 template void TArray<TCamComCombatFixed::TCombatTarget>::OnHeapReset();
-// FUNCTION: SHH 0x10d09e70 ?At@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@QAEAAUTCombatTarget@TCamComCombatFixed@@H@Z
+// FUNCTION: SHH 0x10d09e70 ?At@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@QAEAAUTCombatTarget@TCamComCombatFixed@@H@Z // FUNCTION: SHH360 0x82a5ff58
 template TCamComCombatFixed::TCombatTarget& TArray<TCamComCombatFixed::TCombatTarget>::At(int);
-// FUNCTION: SHH 0x10d0b1c0 ?SetLength@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@QAEXHABUTCombatTarget@TCamComCombatFixed@@@Z
+// FUNCTION: SHH 0x10d0b1c0 ?SetLength@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@QAEXHABUTCombatTarget@TCamComCombatFixed@@@Z // FUNCTION: SHH360 0x82a64760
 template void TArray<TCamComCombatFixed::TCombatTarget>::SetLength(int, TCamComCombatFixed::TCombatTarget const&);
-// FUNCTION: SHH 0x10d0c050 ?Add@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@QAEHABUTCombatTarget@TCamComCombatFixed@@@Z
+// FUNCTION: SHH 0x10d0c050 ?Add@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@QAEHABUTCombatTarget@TCamComCombatFixed@@@Z // FUNCTION: SHH360 0x82a64888
 template int TArray<TCamComCombatFixed::TCombatTarget>::Add(TCamComCombatFixed::TCombatTarget const&);
-// FUNCTION: SHH 0x10d0c2b0 ?Erase@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@QAEXPAUTCombatTarget@TCamComCombatFixed@@0@Z
+// FUNCTION: SHH 0x10d0c2b0 ?Erase@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@QAEXPAUTCombatTarget@TCamComCombatFixed@@0@Z // FUNCTION: SHH360 0x82a63a40
 template void TArray<TCamComCombatFixed::TCombatTarget>::Erase(TCamComCombatFixed::TCombatTarget*, TCamComCombatFixed::TCombatTarget*);
-// FUNCTION: SHH 0x10d0c3b0 ?SetAllocLength@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@QAEXH@Z
+// FUNCTION: SHH 0x10d0c3b0 ?SetAllocLength@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@QAEXH@Z // FUNCTION: SHH360 0x82a644c8
 template void TArray<TCamComCombatFixed::TCombatTarget>::SetAllocLength(int);
-// FUNCTION: SHH 0x10d0c520 ?Expand@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@AAEXH@Z
+// FUNCTION: SHH 0x10d0c520 ?Expand@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@AAEXH@Z // STUB: SHH360 0x82a645c0
 template void TArray<TCamComCombatFixed::TCombatTarget>::Expand(int);
-// FUNCTION: SHH 0x10d0cae0 ?Allocate@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@CAPAUTCombatTarget@TCamComCombatFixed@@H@Z
+// FUNCTION: SHH 0x10d0cae0 ?Allocate@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@CAPAUTCombatTarget@TCamComCombatFixed@@H@Z // FUNCTION: SHH360 0x82a602c8
 template TCamComCombatFixed::TCombatTarget* TArray<TCamComCombatFixed::TCombatTarget>::Allocate(int);
-// FUNCTION: SHH 0x10d0cb30 ?MoveToNewBuffer@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@AAEXXZ
+// FUNCTION: SHH 0x10d0cb30 ?MoveToNewBuffer@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@AAEXXZ // FUNCTION: SHH360 0x82a64668
 template void TArray<TCamComCombatFixed::TCombatTarget>::MoveToNewBuffer();
 
-// FUNCTION: SHH 0x10d093c0 ??$XML_ElementList@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@H@Z
-// FUNCTION: SHH 0x10d095c0 ??$XML_ElementList@UTCombatTarget@TCamComCombatFixed@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCombatTarget@TCamComCombatFixed@@@@H@Z
-// FUNCTION: SHH 0x10d097c0 ??$XML_ElementList@UTCombatTargetOffset@TCamComCombatFixed@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@H@Z // Not emitted by the reconstructed callers.
+// FUNCTION: SHH 0x10d093c0 ??$XML_ElementList@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@H@Z // STUB: SHH360 0x82a63930
+// FUNCTION: SHH 0x10d095c0 ??$XML_ElementList@UTCombatTarget@TCamComCombatFixed@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCombatTarget@TCamComCombatFixed@@@@H@Z // STUB: SHH360 0x82a64fe8
+// FUNCTION: SHH 0x10d097c0 ??$XML_ElementList@UTCombatTargetOffset@TCamComCombatFixed@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@H@Z // Not emitted by the reconstructed callers. // STUB: SHH360 0x82a64428
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_ElementList<TCamComCombatFixed::TCombatTargetOffset>(char const*, TArray<TCamComCombatFixed::TCombatTargetOffset>&, int);
-// FUNCTION: SHH 0x10d09c70 ??$Destroy@PAUTCombatTargetOffset@TCamComCombatFixed@@@opt@@YAXPAUTCombatTargetOffset@TCamComCombatFixed@@0@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10d09dc0 ??$Destroy@PAUTCombatTargetSequenceCategory@TCamComCombatFixed@@@opt@@YAXPAUTCombatTargetSequenceCategory@TCamComCombatFixed@@0@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10d09f60 ??$Destroy@PAUTCombatTarget@TCamComCombatFixed@@@opt@@YAXPAUTCombatTarget@TCamComCombatFixed@@0@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10d0a010 ??$XML_ElementList@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@H@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10d0a1b0 ??$XML_ElementList@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@H@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10d0a2e0 ??$XML_ElementList@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@H@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10d0a4b0 ??$XML_ElementList@UTCombatTarget@TCamComCombatFixed@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTarget@TCamComCombatFixed@@@@H@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10d0a670 ??$XML_ElementList@UTCombatTarget@TCamComCombatFixed@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTarget@TCamComCombatFixed@@@@H@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10d0a7a0 ??$XML_ElementList@UTCombatTarget@TCamComCombatFixed@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTarget@TCamComCombatFixed@@@@H@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10d0a970 ??$XML_ElementList@UTCombatTargetOffset@TCamComCombatFixed@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@H@Z // Not emitted by the reconstructed callers.
+// FUNCTION: SHH 0x10d09c70 ??$Destroy@PAUTCombatTargetOffset@TCamComCombatFixed@@@opt@@YAXPAUTCombatTargetOffset@TCamComCombatFixed@@0@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a60b68
+// FUNCTION: SHH 0x10d09dc0 ??$Destroy@PAUTCombatTargetSequenceCategory@TCamComCombatFixed@@@opt@@YAXPAUTCombatTargetSequenceCategory@TCamComCombatFixed@@0@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a60b98
+// FUNCTION: SHH 0x10d09f60 ??$Destroy@PAUTCombatTarget@TCamComCombatFixed@@@opt@@YAXPAUTCombatTarget@TCamComCombatFixed@@0@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a620e8
+// FUNCTION: SHH 0x10d0a010 ??$XML_ElementList@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@H@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a63288
+// FUNCTION: SHH 0x10d0a1b0 ??$XML_ElementList@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@H@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a633f0
+// FUNCTION: SHH 0x10d0a2e0 ??$XML_ElementList@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@H@Z // Awaiting the owning inline or template body. // STUB: SHH360 0x82a63528
+// FUNCTION: SHH 0x10d0a4b0 ??$XML_ElementList@UTCombatTarget@TCamComCombatFixed@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTarget@TCamComCombatFixed@@@@H@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a64e38
+// FUNCTION: SHH 0x10d0a670 ??$XML_ElementList@UTCombatTarget@TCamComCombatFixed@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTarget@TCamComCombatFixed@@@@H@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a64960
+// FUNCTION: SHH 0x10d0a7a0 ??$XML_ElementList@UTCombatTarget@TCamComCombatFixed@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTarget@TCamComCombatFixed@@@@H@Z // Awaiting the owning inline or template body. // STUB: SHH360 0x82a64ad8
+// FUNCTION: SHH 0x10d0a970 ??$XML_ElementList@UTCombatTargetOffset@TCamComCombatFixed@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@H@Z // Not emitted by the reconstructed callers. // FUNCTION: SHH360 0x82a63ce8
 template void TXMLPropertyTextStreamReader::XML_ElementList<TCamComCombatFixed::TCombatTargetOffset>(TXMLPropertyFormatter&, char const*, TArray<TCamComCombatFixed::TCombatTargetOffset>&, int);
-// FUNCTION: SHH 0x10d0ab40 ??$XML_ElementList@UTCombatTargetOffset@TCamComCombatFixed@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@H@Z // Not emitted by the reconstructed callers.
+// FUNCTION: SHH 0x10d0ab40 ??$XML_ElementList@UTCombatTargetOffset@TCamComCombatFixed@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@H@Z // Not emitted by the reconstructed callers. // FUNCTION: SHH360 0x82a63eb8
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TCamComCombatFixed::TCombatTargetOffset>(TXMLPropertyFormatter&, char const*, TArray<TCamComCombatFixed::TCombatTargetOffset>&, int);
-// FUNCTION: SHH 0x10d0ac90 ??$XML_ElementList@UTCombatTargetOffset@TCamComCombatFixed@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@H@Z // Not emitted by the reconstructed callers.
+// FUNCTION: SHH 0x10d0ac90 ??$XML_ElementList@UTCombatTargetOffset@TCamComCombatFixed@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@H@Z // Not emitted by the reconstructed callers. // STUB: SHH360 0x82a64048
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TCamComCombatFixed::TCombatTargetOffset>(TXMLPropertyFormatter&, char const*, TArray<TCamComCombatFixed::TCombatTargetOffset>&, int);
-// FUNCTION: SHH 0x10d0c890 ??$UninitializedCopy@PAUTCombatTargetOffset@TCamComCombatFixed@@PAU12@@opt@@YAXPAUTCombatTargetOffset@TCamComCombatFixed@@00@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10d0ca20 ??$UninitializedCopy@PAUTCombatTargetSequenceCategory@TCamComCombatFixed@@PAU12@@opt@@YAXPAUTCombatTargetSequenceCategory@TCamComCombatFixed@@00@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10d0cbb0 ??$UninitializedCopy@PAUTCombatTarget@TCamComCombatFixed@@PAU12@@opt@@YAXPAUTCombatTarget@TCamComCombatFixed@@00@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10d0cd60 ??$Add@PBUTCombatTargetOffset@TCamComCombatFixed@@@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@QAEXPBUTCombatTargetOffset@TCamComCombatFixed@@0@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10d0cda0 ??$MoveOpt@PAUTCombatTargetOffset@TCamComCombatFixed@@PAU12@@detail@opt@@YAXPAUTCombatTargetOffset@TCamComCombatFixed@@00U?$IsPODTag@$0A@@01@@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10d0ce60 ??$MoveOpt@PAUTCombatTargetSequenceCategory@TCamComCombatFixed@@PAU12@@detail@opt@@YAXPAUTCombatTargetSequenceCategory@TCamComCombatFixed@@00U?$IsPODTag@$0A@@01@@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10d0cf50 ??$MoveOpt@PAUTCombatTarget@TCamComCombatFixed@@PAU12@@detail@opt@@YAXPAUTCombatTarget@TCamComCombatFixed@@00U?$IsPODTag@$0A@@01@@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10d0d070 ??$placement_new@UTCombatTargetSequenceCategory@TCamComCombatFixed@@U12@@@YAPAUTCombatTargetSequenceCategory@TCamComCombatFixed@@PAXABU01@@Z // Awaiting the owning inline or template body.
+// FUNCTION: SHH 0x10d0c890 ??$UninitializedCopy@PAUTCombatTargetOffset@TCamComCombatFixed@@PAU12@@opt@@YAXPAUTCombatTargetOffset@TCamComCombatFixed@@00@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a61b60
+// FUNCTION: SHH 0x10d0ca20 ??$UninitializedCopy@PAUTCombatTargetSequenceCategory@TCamComCombatFixed@@PAU12@@opt@@YAXPAUTCombatTargetSequenceCategory@TCamComCombatFixed@@00@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a60dc8
+// FUNCTION: SHH 0x10d0cbb0 ??$UninitializedCopy@PAUTCombatTarget@TCamComCombatFixed@@PAU12@@opt@@YAXPAUTCombatTarget@TCamComCombatFixed@@00@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a643c8
+// FUNCTION: SHH 0x10d0cd60 ??$Add@PBUTCombatTargetOffset@TCamComCombatFixed@@@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@QAEXPBUTCombatTargetOffset@TCamComCombatFixed@@0@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a625c8
+// FUNCTION: SHH 0x10d0cda0 ??$MoveOpt@PAUTCombatTargetOffset@TCamComCombatFixed@@PAU12@@detail@opt@@YAXPAUTCombatTargetOffset@TCamComCombatFixed@@00U?$IsPODTag@$0A@@01@@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a60f40
+// FUNCTION: SHH 0x10d0ce60 ??$MoveOpt@PAUTCombatTargetSequenceCategory@TCamComCombatFixed@@PAU12@@detail@opt@@YAXPAUTCombatTargetSequenceCategory@TCamComCombatFixed@@00U?$IsPODTag@$0A@@01@@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a60520
+// FUNCTION: SHH 0x10d0cf50 ??$MoveOpt@PAUTCombatTarget@TCamComCombatFixed@@PAU12@@detail@opt@@YAXPAUTCombatTarget@TCamComCombatFixed@@00U?$IsPODTag@$0A@@01@@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a63bf8
+// FUNCTION: SHH 0x10d0d070 ??$placement_new@UTCombatTargetSequenceCategory@TCamComCombatFixed@@U12@@@YAPAUTCombatTargetSequenceCategory@TCamComCombatFixed@@PAXABU01@@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a60310
 
 // FUNCTION: SHH 0x10d082a0 static ValidateName

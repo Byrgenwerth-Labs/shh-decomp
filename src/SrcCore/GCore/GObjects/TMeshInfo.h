@@ -45,14 +45,14 @@ inline int TCharacterInformation::Get_StringList(const char** dst)
 	return count;
 }
 
-inline const char* TCharacterInformation::GetCurrentDescription(int meshIndex) // FUNCTION: SHH 0x105c78d0
+inline const char* TCharacterInformation::GetCurrentDescription(int meshIndex) // FUNCTION: SHH 0x105c78d0 // FUNCTION: SHH360 0x825a79c0
 {
 	ASSERTMSG(meshIndex >= 0 && meshIndex < MAX_MESHES, TString("Error - meshIndex not set properly."));
 	return m_dMeshData[meshIndex].m_Description;
 }
 
 // tmeshinfo.h:90
-inline char* TCharacterInformation::Get_MeshName(int index, bool preferLowRes) // FUNCTION: SHH 0x101333e0
+inline char* TCharacterInformation::Get_MeshName(int index, bool preferLowRes) // FUNCTION: SHH 0x101333e0 // FUNCTION: SHH360 0x82268618
 {
 	for (int i = 0; m_dMeshData[i].m_Description; i++)
 	{
@@ -82,7 +82,7 @@ inline char* TCharacterInformation::Get_RagdollName(int index)
 	return 0;
 }
 
-inline void TCharacterInformation::CreateMeshSpec(TGMMeshSpec& spec, const char* pPath, int identifier, bool lowres) // FUNCTION: SHH 0x1053a970
+inline void TCharacterInformation::CreateMeshSpec(TGMMeshSpec& spec, const char* pPath, int identifier, bool lowres) // FUNCTION: SHH 0x1053a970 // FUNCTION: SHH360 0x82536740
 {
 	spec.m_file.SetPath(pPath);
 	spec.m_baseMeshName = TIDString();

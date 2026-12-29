@@ -42,9 +42,9 @@ static const char* s_pCommandNames[] =
 	0
 };
 
-INSTANCE_IMPLEMENT(ITriggerActivate, ITriggerBound) // FUNCTION: SHH 0x104ee110 // FUNCTION: SHH 0x104ee120 // FUNCTION: SHH 0x104ee130 // FUNCTION: SHH 0x104ee140 // FUNCTION: SHH 0x104ee150
+INSTANCE_IMPLEMENT(ITriggerActivate, ITriggerBound) // FUNCTION: SHH 0x104ee110 // FUNCTION: SHH 0x104ee120 // FUNCTION: SHH 0x104ee130 // FUNCTION: SHH 0x104ee140 // FUNCTION: SHH 0x104ee150 // FUNCTION: SHH360 0x825156a0 // FUNCTION: SHH360 0x825156b0 // FUNCTION: SHH360 0x825156c0 // FUNCTION: SHH360 0x825156c8 // STUB: SHH360 0x825156d8
 
-ITriggerActivate::ITriggerActivate() // FUNCTION: SHH 0x104ee190
+ITriggerActivate::ITriggerActivate() // FUNCTION: SHH 0x104ee190 // FUNCTION: SHH360 0x82517e30
 	: m_bTriggeredFromScript(false)
 	, m_LockInput(true)
 {
@@ -81,11 +81,11 @@ ITriggerActivate::ITriggerActivate() // FUNCTION: SHH 0x104ee190
 	Sleep_Allow(false);
 }
 
-ITriggerActivate::~ITriggerActivate() // FUNCTION: SHH 0x104ee5a0
+ITriggerActivate::~ITriggerActivate() // FUNCTION: SHH 0x104ee5a0 // FUNCTION: SHH360 0x825181e0
 {
 }
 
-bool ITriggerActivate::Init() // FUNCTION: SHH 0x104ee840
+bool ITriggerActivate::Init() // FUNCTION: SHH 0x104ee840 // STUB: SHH360 0x82516060
 {
 	TMatrix4 world = Mtx_GetWorld();
 	if (!static_cast<TCommandManager*>(TCommandManager::GetSingleton())->StringToCommand((unsigned char*)&m_activateCommand, s_pCommandNames[m_activateCommand]))
@@ -114,14 +114,14 @@ bool ITriggerActivate::Init() // FUNCTION: SHH 0x104ee840
 		return false;
 }
 
-bool ITriggerActivate::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x104ee730
+bool ITriggerActivate::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x104ee730 // FUNCTION: SHH360 0x82515708
 {
 	if (!IObject::GetDebugWatchInfo(dList, mode, worldOrigin) && mode)
 		return false;
 	return true;
 }
 
-void ITriggerActivate::Prop_Serialize() // FUNCTION: SHH 0x104ef4a0
+void ITriggerActivate::Prop_Serialize() // FUNCTION: SHH 0x104ef4a0 // FUNCTION: SHH360 0x82518758
 {
 	Parent::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddMesh("MeshName", m_meshSpec.m_file.GetPath(), m_meshSpec, 0)->nSlayEdPropType = 2;
@@ -164,7 +164,7 @@ void ITriggerActivate::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) //
 		dList.Add(new TInstRenderDataDirection(TInstRenderDataDirection::showDir_zPos));
 }
 
-void ITriggerActivate::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104f13b0
+void ITriggerActivate::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104f13b0 // FUNCTION: SHH360 0x82517a78
 {
 	m_waitTriggerDelay -= params.elapsed;
 	if (!EnablerEnabled())
@@ -197,7 +197,7 @@ void ITriggerActivate::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104f1
 		SlideCharacter(params.elapsed);
 }
 
-void ITriggerActivate::Start(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0d30
+void ITriggerActivate::Start(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0d30 // STUB: SHH360 0x82517420
 {
 	pCharacter->Event_TriggerActivate(this);
 	if (!m_bImediateSequenceTrans)
@@ -223,7 +223,7 @@ void ITriggerActivate::Start(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0d30
 		_UI::IUIManager::Instance()->UntriggerText(m_textMessageToDisplay);
 }
 
-bool ITriggerActivate::CanApplyTo(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0b60
+bool ITriggerActivate::CanApplyTo(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0b60 // STUB: SHH360 0x82516348
 {
 	if (CanTrigger(false) && !pCharacter->m_script->m_scriptData->pState->IsCurCategory(_sqcat_fullycommitted)
 		&& SatisfyInventoryRequirements(pCharacter))
@@ -231,7 +231,7 @@ bool ITriggerActivate::CanApplyTo(ICharacter* pCharacter) // FUNCTION: SHH 0x104
 	return false;
 }
 
-void ITriggerActivate::Ghost() // FUNCTION: SHH 0x104efbc0
+void ITriggerActivate::Ghost() // FUNCTION: SHH 0x104efbc0 // FUNCTION: SHH360 0x82515840
 {
 	if (m_waitTime > 0.0)
 		m_bGhostAfterTrigger = true;
@@ -241,7 +241,7 @@ void ITriggerActivate::Ghost() // FUNCTION: SHH 0x104efbc0
 
 
 
-void ITriggerActivate::Trigger() // FUNCTION: SHH 0x104ef2b0
+void ITriggerActivate::Trigger() // FUNCTION: SHH 0x104ef2b0 // STUB: SHH360 0x825166b0
 {
 	if (!ShouldObjectRespondToTrigger())
 	{
@@ -273,7 +273,7 @@ void ITriggerActivate::Trigger() // FUNCTION: SHH 0x104ef2b0
 	ITrigger::Trigger();
 }
 
-void ITriggerActivate::Completed() // FUNCTION: SHH 0x104f1ab0
+void ITriggerActivate::Completed() // FUNCTION: SHH 0x104f1ab0 // STUB: SHH360 0x82517cd0
 {
 	TString empty;
 	TGO::Interface_DialogueEngine()->PlayDialog(m_pLastUseCharacter, m_strTypeSuccess, m_strLineTagSuccess, empty, empty, empty);
@@ -293,7 +293,7 @@ void ITriggerActivate::Completed() // FUNCTION: SHH 0x104f1ab0
 	m_pSlideCharacter = (ICharacter*)0;
 }
 
-void ITriggerActivate::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x104f1010
+void ITriggerActivate::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x104f1010 // STUB: SHH360 0x82517698
 {
 	SetManagerFlags(managerFlags | MANAGERFLAG_UNK8);
 	unsigned char inputStream = static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream);
@@ -317,7 +317,7 @@ void ITriggerActivate::Event_Touch(const TEventParams_Touch& params) // FUNCTION
 		_UI::IUIManager::Instance()->TriggerText(m_textMessageToDisplay);
 }
 
-void ITriggerActivate::Event_UnTouch(const TEventParams_UnTouch& params) // FUNCTION: SHH 0x104f12b0
+void ITriggerActivate::Event_UnTouch(const TEventParams_UnTouch& params) // FUNCTION: SHH 0x104f12b0 // FUNCTION: SHH360 0x82517940
 {
 	SetManagerFlags(managerFlags & ~MANAGERFLAG_UNK8);
 	for (int i = 0; i < m_dTriggerWhenTouched.Length(); ++i)
@@ -331,14 +331,14 @@ void ITriggerActivate::Event_UnTouch(const TEventParams_UnTouch& params) // FUNC
 	ITriggerBound::Event_UnTouch(params);
 }
 
-scripting::TSequence* ITriggerActivate::GetSequence(ICharacter* pCharacter) // FUNCTION: SHH 0x104f17f0
+scripting::TSequence* ITriggerActivate::GetSequence(ICharacter* pCharacter) // FUNCTION: SHH 0x104f17f0 // FUNCTION: SHH360 0x82515bb0
 {
 	TString sequence = GetSequenceName();
 	scripting::TSequence* pSequence = pCharacter->FindSequence(*sequence);
 	return pSequence;
 }
 
-void ITriggerActivate::GetAsTarget(TGTargetProspect& aProspect, const IObject* pTriggerer, const TGTargeterTransform& aTransform) const // FUNCTION: SHH 0x104f1520
+void ITriggerActivate::GetAsTarget(TGTargetProspect& aProspect, const IObject* pTriggerer, const TGTargeterTransform& aTransform) const // FUNCTION: SHH 0x104f1520 // FUNCTION: SHH360 0x82517b98
 {
 	if (!EnablerEnabled())
 		return;
@@ -359,7 +359,7 @@ void ITriggerActivate::GetAsTarget(TGTargetProspect& aProspect, const IObject* p
 	}
 }
 
-bool ITriggerActivate::ValidTouch(IObject* pRequiredMatch) // FUNCTION: SHH 0x104f02e0
+bool ITriggerActivate::ValidTouch(IObject* pRequiredMatch) // FUNCTION: SHH 0x104f02e0 // FUNCTION: SHH360 0x82516fb0
 {
 	for (int i = 0; i < m_dTouching.Length(); ++i)
 	{
@@ -372,7 +372,7 @@ bool ITriggerActivate::ValidTouch(IObject* pRequiredMatch) // FUNCTION: SHH 0x10
 	return false;
 }
 
-bool ITriggerActivate::ItemReady(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0c50
+bool ITriggerActivate::ItemReady(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0c50 // STUB: SHH360 0x82515980
 {
 	IPickup* pItemToEquip = ItemToEquip(pCharacter);
 	if (pItemToEquip && pCharacter->Inventory()->HeldItem() == pItemToEquip)
@@ -380,7 +380,7 @@ bool ITriggerActivate::ItemReady(ICharacter* pCharacter) // FUNCTION: SHH 0x104f
 	return false;
 }
 
-bool ITriggerActivate::FadeHeldItem(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0be0
+bool ITriggerActivate::FadeHeldItem(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0be0 // FUNCTION: SHH360 0x825163e8
 {
 	scripting::TSequence* pSequence = GetSequence(pCharacter);
 	if (pSequence && !pCharacter->m_script->m_scriptData->pState->IsCategory(pSequence, _sqcat_interaction))
@@ -390,7 +390,7 @@ bool ITriggerActivate::FadeHeldItem(ICharacter* pCharacter) // FUNCTION: SHH 0x1
 	return false;
 }
 
-IPickup* ITriggerActivate::RequireTakeOut(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0cb0
+IPickup* ITriggerActivate::RequireTakeOut(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0cb0 // STUB: SHH360 0x825159f8
 {
 	if (!m_bEquipItem)
 		return 0;
@@ -405,7 +405,7 @@ IPickup* ITriggerActivate::RequireTakeOut(ICharacter* pCharacter) // FUNCTION: S
 	return pItemToEquip;
 }
 
-void ITriggerActivate::Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigidBodies) // FUNCTION: SHH 0x104eeb90
+void ITriggerActivate::Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigidBodies) // FUNCTION: SHH 0x104eeb90 // FUNCTION: SHH360 0x825162c8
 {
 	IObject::Mtx_SetWorld(input, bUpdateRigidBodies);
 	if (m_pMesh)
@@ -415,7 +415,7 @@ void ITriggerActivate::Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigidBodi
 	}
 }
 
-TString ITriggerActivate::GetSequenceName() // FUNCTION: SHH 0x104f1670
+TString ITriggerActivate::GetSequenceName() // FUNCTION: SHH 0x104f1670 // FUNCTION: SHH360 0x82515a90
 {
 	TString sequence;
 	if (m_bActivated && !m_bAlwaysActivate)
@@ -427,31 +427,31 @@ TString ITriggerActivate::GetSequenceName() // FUNCTION: SHH 0x104f1670
 	return sequence;
 }
 
-void ITriggerActivate::RestoreItem(IPickup* pPickup) // FUNCTION: SHH 0x104f02b0
+void ITriggerActivate::RestoreItem(IPickup* pPickup) // FUNCTION: SHH 0x104f02b0 // FUNCTION: SHH360 0x82515940
 {
 	m_restoreItemID = pPickup->GetID();
 }
 
-void ITriggerActivate::SetMeshToTriggerMat(const TMatrix4& input) // FUNCTION: SHH 0x104ee7e0
+void ITriggerActivate::SetMeshToTriggerMat(const TMatrix4& input) // FUNCTION: SHH 0x104ee7e0 // FUNCTION: SHH360 0x825157a8
 {
 	m_meshToTriggerMat = input;
 }
 
-bool ITriggerActivate::Mesh_Get(TGMMeshSpec*& spec, TGMMesh*& mesh) // FUNCTION: SHH 0x104ee810
+bool ITriggerActivate::Mesh_Get(TGMMeshSpec*& spec, TGMMesh*& mesh) // FUNCTION: SHH 0x104ee810 // FUNCTION: SHH360 0x825157d0
 {
 	spec = &m_meshSpec;
 	mesh = m_pMesh;
 	return true;
 }
 
-void ITriggerActivate::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0x104eec50
+void ITriggerActivate::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0x104eec50 // FUNCTION: SHH360 0x825157f0
 {
 	controller.Serialize();
 	controllerDeactivate.Serialize();
 	IObject::SerializeProperties(aArchive);
 }
 
-void ITriggerActivate::GatherSequences(TSequenceUsageTracker* pSequences) // FUNCTION: SHH 0x104f1870
+void ITriggerActivate::GatherSequences(TSequenceUsageTracker* pSequences) // FUNCTION: SHH 0x104f1870 // FUNCTION: SHH360 0x82515c10
 {
 	IObject::GatherSequences(pSequences);
 
@@ -470,7 +470,7 @@ void ITriggerActivate::GatherSequences(TSequenceUsageTracker* pSequences) // FUN
 	}
 }
 
-void ITriggerActivate::Event_Delete() // FUNCTION: SHH 0x104ee770
+void ITriggerActivate::Event_Delete() // FUNCTION: SHH 0x104ee770 // FUNCTION: SHH360 0x82515750
 {
 	if (m_pMesh)
 	{
@@ -480,7 +480,7 @@ void ITriggerActivate::Event_Delete() // FUNCTION: SHH 0x104ee770
 	IObject::Event_Delete();
 }
 
-bool ITriggerActivate::SerializeSaveGame(TArchive& aArchive) // FUNCTION: SHH 0x104f1cd0
+bool ITriggerActivate::SerializeSaveGame(TArchive& aArchive) // FUNCTION: SHH 0x104f1cd0 // FUNCTION: SHH360 0x82515cc8
 {
 	if (!ITrigger::SerializeSaveGame(aArchive))
 		return false;
@@ -493,7 +493,7 @@ bool ITriggerActivate::SerializeSaveGame(TArchive& aArchive) // FUNCTION: SHH 0x
 	return true;
 }
 
-bool ITriggerActivate::ShouldObjectRespondToTrigger() // FUNCTION: SHH 0x104ef1e0
+bool ITriggerActivate::ShouldObjectRespondToTrigger() // FUNCTION: SHH 0x104ef1e0 // STUB: SHH360 0x825165f0
 {
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 
@@ -512,7 +512,7 @@ bool ITriggerActivate::ShouldObjectRespondToTrigger() // FUNCTION: SHH 0x104ef1e
 	return ITrigger::ShouldObjectRespondToTrigger();
 }
 
-void ITriggerActivate::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x104eeae0
+void ITriggerActivate::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x104eeae0 // FUNCTION: SHH360 0x82516248
 {
 	if (!m_pMesh)
 		return;
@@ -521,12 +521,12 @@ void ITriggerActivate::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 
 	m_pMesh->Update_Base(baseMatrix, params.elapsed, 1.0f, TVector::ZERO);
 }
 
-const char* ITriggerActivate::GetIconName() // FUNCTION: SHH 0x104f1d90
+const char* ITriggerActivate::GetIconName() // FUNCTION: SHH 0x104f1d90 // FUNCTION: SHH360 0x82515da8
 {
 	return "TriggerActivate";
 }
 
-void ITriggerActivate::Execute(ICharacter* pCharacter) // FUNCTION: SHH 0x104f1950
+void ITriggerActivate::Execute(ICharacter* pCharacter) // FUNCTION: SHH 0x104f1950 // FUNCTION: SHH360 0x82516478
 {
 	if (!m_bImediateSequenceTrans && GetSequence(pCharacter))
 		pCharacter->TriggerToSequence(GetSequence(pCharacter), 0.0f, 0, false, 1.0f);
@@ -545,7 +545,7 @@ void ITriggerActivate::Execute(ICharacter* pCharacter) // FUNCTION: SHH 0x104f19
 	}
 }
 
-IPickup* ITriggerActivate::ItemToEquip(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0070
+IPickup* ITriggerActivate::ItemToEquip(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0070 // STUB: SHH360 0x82516c68
 {
 	const TArray<IPickup*>& items = pCharacter->Inventory()->Items();
 	if (m_dSpecificObjects.Length() != 0)
@@ -571,7 +571,7 @@ IPickup* ITriggerActivate::ItemToEquip(ICharacter* pCharacter) // FUNCTION: SHH 
 	return 0;
 }
 
-bool ITriggerActivate::EquipItem(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0210
+bool ITriggerActivate::EquipItem(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0210 // STUB: SHH360 0x82515868
 {
 	IPickup* pItemToEquip = ItemToEquip(pCharacter);
 	if (pItemToEquip && pItemToEquip->CanEquip() && !pCharacter->Inventory()->IsHeld(pItemToEquip))
@@ -582,7 +582,7 @@ bool ITriggerActivate::EquipItem(ICharacter* pCharacter) // FUNCTION: SHH 0x104f
 	return false;
 }
 
-bool ITriggerActivate::SatisfyInventoryRequirements(ICharacter* pCharacter) // FUNCTION: SHH 0x104efc00
+bool ITriggerActivate::SatisfyInventoryRequirements(ICharacter* pCharacter) // FUNCTION: SHH 0x104efc00 // STUB: SHH360 0x82516850
 {
 	m_pLastUsedItem = (IPickup*)0;
 	if (m_requiredItemList.Length() == 0 && m_dSpecificObjects.Length() == 0 && m_tiRequiredHeldItem == TTypeInfoPrim())
@@ -631,7 +631,7 @@ bool ITriggerActivate::SatisfyInventoryRequirements(ICharacter* pCharacter) // F
 	return false;
 }
 
-void ITriggerActivate::SlideCharacter(float deltaTime) // FUNCTION: SHH 0x104f0390
+void ITriggerActivate::SlideCharacter(float deltaTime) // FUNCTION: SHH 0x104f0390 // STUB: SHH360 0x825170c0
 {
 	m_pSlideCharacter->pScriptData->nav.fScriptSpeed = 0.0f;
 	m_pSlideCharacter->pScriptData->nav.iScriptDir = 0;
@@ -690,15 +690,15 @@ void ITriggerActivate::SlideCharacter(float deltaTime) // FUNCTION: SHH 0x104f03
 		Execute(m_pSlideCharacter);
 }
 
-// FUNCTION: SHH 0x104f2f20 ??_EITriggerActivate@@UAEPAXI@Z
+// FUNCTION: SHH 0x104f2f20 ??_EITriggerActivate@@UAEPAXI@Z // FUNCTION: SHH360 0x825183a0
 
-// FUNCTION: SHH 0x104f2ff0 ?CreateInstance@?$TScriptDefTemplate@UITriggerActivate@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x104f3170 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerActivate@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x104f31a0 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerActivate@@@@MAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x104f3340 ??_G?$TScriptDefTemplate@UITriggerActivate@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x104f2ff0 ?CreateInstance@?$TScriptDefTemplate@UITriggerActivate@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82515e28
+// FUNCTION: SHH 0x104f3170 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerActivate@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x825165a8
+// FUNCTION: SHH 0x104f31a0 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerActivate@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x825182a8
+// FUNCTION: SHH 0x104f3340 ??_G?$TScriptDefTemplate@UITriggerActivate@@@@UAEPAXI@Z // STUB: SHH360 0x82515f00
 
 // FUNCTION: SHH 0x104f2fe0 ??1?$TControllerInterface@IUTSequenceControllerItem@@@@QAE@XZ
 template TControllerInterface<unsigned int, TSequenceControllerItem>::~TControllerInterface();
 
-// FUNCTION: SHH 0x104f2cd0 ??0TSequenceController@@QAE@XZ
+// FUNCTION: SHH 0x104f2cd0 ??0TSequenceController@@QAE@XZ // FUNCTION: SHH360 0x82515fb8
 // FUNCTION: SHH 0x104f2f60 ??1TSequenceController@@QAE@XZ

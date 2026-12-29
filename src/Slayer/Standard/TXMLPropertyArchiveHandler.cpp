@@ -19,20 +19,20 @@
 
 
 
-TXMLPropertyArchiveHandler::TXMLPropertyArchiveHandler() : m_fatalError(false), m_pRoot(0) // FUNCTION: SHH 0x10cb1e30
+TXMLPropertyArchiveHandler::TXMLPropertyArchiveHandler() : m_fatalError(false), m_pRoot(0) // FUNCTION: SHH 0x10cb1e30 // STUB: SHH360 0x82c42fc0
 {
 }
 
 
 
-TXMLPropertyArchiveHandler::~TXMLPropertyArchiveHandler() // FUNCTION: SHH 0x10cb1eb0
+TXMLPropertyArchiveHandler::~TXMLPropertyArchiveHandler() // FUNCTION: SHH 0x10cb1eb0 // STUB: SHH360 0x82c43030
 {
 	Cleanup();
 }
 
 
 
-void TXMLPropertyArchiveHandler::Cleanup() // FUNCTION: SHH 0x10cb1f30
+void TXMLPropertyArchiveHandler::Cleanup() // FUNCTION: SHH 0x10cb1f30 // STUB: SHH360 0x82c427c8
 {
 	delete m_pRoot;
 	m_pRoot = 0;
@@ -40,7 +40,7 @@ void TXMLPropertyArchiveHandler::Cleanup() // FUNCTION: SHH 0x10cb1f30
 
 
 
-bool TXMLPropertyArchiveHandler::Event_StartDocument() // FUNCTION: SHH 0x10cb1f80
+bool TXMLPropertyArchiveHandler::Event_StartDocument() // FUNCTION: SHH 0x10cb1f80 // STUB: SHH360 0x82c43320
 {
 	m_nodeStack.Clear();
 	ASSERTMSG(!m_pRoot, TString("Serializing new XML doc and previous tree in memory was never deallocated!"));
@@ -52,14 +52,14 @@ bool TXMLPropertyArchiveHandler::Event_StartDocument() // FUNCTION: SHH 0x10cb1f
 
 
 
-bool TXMLPropertyArchiveHandler::Event_EndDocument() // FUNCTION: SHH 0x10cb2110
+bool TXMLPropertyArchiveHandler::Event_EndDocument() // FUNCTION: SHH 0x10cb2110 // STUB: SHH360 0x82c42818
 {
 	return !m_fatalError;
 }
 
 
 
-bool TXMLPropertyArchiveHandler::Event_StartElement(const TSaxNode& node) // FUNCTION: SHH 0x10cb2130
+bool TXMLPropertyArchiveHandler::Event_StartElement(const TSaxNode& node) // FUNCTION: SHH 0x10cb2130 // STUB: SHH360 0x82c43450
 {
 	TXMLPropNodeLink* pNode = new TXMLPropNodeLink(node.GetQualifiedName());
 	m_nodeStack.Back()->AddChild(pNode);
@@ -75,7 +75,7 @@ bool TXMLPropertyArchiveHandler::Event_StartElement(const TSaxNode& node) // FUN
 
 
 
-bool TXMLPropertyArchiveHandler::Event_EndElement(const TString& name) // FUNCTION: SHH 0x10cb2400
+bool TXMLPropertyArchiveHandler::Event_EndElement(const TString& name) // FUNCTION: SHH 0x10cb2400 // STUB: SHH360 0x82c431e8
 {
 	m_nodeStack.Pop();
 
@@ -84,7 +84,7 @@ bool TXMLPropertyArchiveHandler::Event_EndElement(const TString& name) // FUNCTI
 
 
 
-bool TXMLPropertyArchiveHandler::Event_StringLiteral(const TString& stringLiteral) // FUNCTION: SHH 0x10cb2430
+bool TXMLPropertyArchiveHandler::Event_StringLiteral(const TString& stringLiteral) // FUNCTION: SHH 0x10cb2430 // STUB: SHH360 0x82c42a40
 {
 	m_nodeStack.Back()->SetValue(new TXMLPropValueLink(stringLiteral));
 
@@ -93,7 +93,7 @@ bool TXMLPropertyArchiveHandler::Event_StringLiteral(const TString& stringLitera
 
 
 
-void TXMLPropertyArchiveHandler::Event_Error(TSaxXMLHandlerInterface::ErrorCodes errorCode, const TString& errorString) // FUNCTION: SHH 0x10cb24f0
+void TXMLPropertyArchiveHandler::Event_Error(TSaxXMLHandlerInterface::ErrorCodes errorCode, const TString& errorString) // FUNCTION: SHH 0x10cb24f0 // STUB: SHH360 0x82c42ab8
 {
 	TString trace("XML Serialization failed: '%s'\n\nLast File: '%s'\nNode stack trace: \n", *errorString, *m_debugLastFile);
 	for (int i = m_nodeStack.Length() - 1; i >= 0; --i)
@@ -106,19 +106,19 @@ void TXMLPropertyArchiveHandler::Event_Error(TSaxXMLHandlerInterface::ErrorCodes
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10cb2890 ??_ETSaxXMLHandlerInterface@@UAEPAXI@Z
-// FUNCTION: SHH 0x10cb28d0 ??_ETXMLPropertyArchiveHandler@@UAEPAXI@Z
-// FUNCTION: SHH 0x10cb2c60 ??_G?$TArray@PAUTXMLPropNodeLink@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10cb28d0 ??_ETXMLPropertyArchiveHandler@@UAEPAXI@Z // STUB: SHH360 0x82c43198
+// FUNCTION: SHH 0x10cb2c60 ??_G?$TArray@PAUTXMLPropNodeLink@@@@UAEPAXI@Z // STUB: SHH360 0x82c42d20
 
-// FUNCTION: SHH 0x10cb2910 ??0?$TArray@PAUTXMLPropNodeLink@@@@QAE@XZ
-// FUNCTION: SHH 0x10cb2990 ??1?$TArray@PAUTXMLPropNodeLink@@@@UAE@XZ
-// FUNCTION: SHH 0x10cb2a80 ?Clear@?$TArray@PAUTXMLPropNodeLink@@@@QAEXXZ
-// FUNCTION: SHH 0x10cb2b00 ?OnHeapSwitch@?$TArray@PAUTXMLPropNodeLink@@@@UAEXXZ
-// FUNCTION: SHH 0x10cb2b40 ?OnHeapReset@?$TArray@PAUTXMLPropNodeLink@@@@UAEXXZ
-// FUNCTION: SHH 0x10cb2c00 ?Pop@?$TArray@PAUTXMLPropNodeLink@@@@QAEPAUTXMLPropNodeLink@@XZ
-// FUNCTION: SHH 0x10cb2ca0 ?At@?$TArray@PAUTXMLPropNodeLink@@@@QAEAAPAUTXMLPropNodeLink@@H@Z
-// FUNCTION: SHH 0x10cb2d90 ?Add@?$TArray@PAUTXMLPropNodeLink@@@@QAEHABQAUTXMLPropNodeLink@@@Z
-// FUNCTION: SHH 0x10cb2ef0 ?Erase@?$TArray@PAUTXMLPropNodeLink@@@@QAEXPAPAUTXMLPropNodeLink@@0@Z
-// FUNCTION: SHH 0x10cb2fd0 ?Expand@?$TArray@PAUTXMLPropNodeLink@@@@AAEXH@Z
-// FUNCTION: SHH 0x10cb3070 ?MoveToNewBuffer@?$TArray@PAUTXMLPropNodeLink@@@@AAEXXZ
-// FUNCTION: SHH 0x10cb3120 ?SetAllocLength@?$TArray@PAUTXMLPropNodeLink@@@@QAEXH@Z
-// FUNCTION: SHH 0x10cb32d0 ?Allocate@?$TArray@PAUTXMLPropNodeLink@@@@CAPAPAUTXMLPropNodeLink@@H@Z
+// FUNCTION: SHH 0x10cb2910 ??0?$TArray@PAUTXMLPropNodeLink@@@@QAE@XZ // STUB: SHH360 0x82c42828
+// FUNCTION: SHH 0x10cb2990 ??1?$TArray@PAUTXMLPropNodeLink@@@@UAE@XZ // STUB: SHH360 0x82c42bf8
+// FUNCTION: SHH 0x10cb2a80 ?Clear@?$TArray@PAUTXMLPropNodeLink@@@@QAEXXZ // STUB: SHH360 0x82c42c70
+// FUNCTION: SHH 0x10cb2b00 ?OnHeapSwitch@?$TArray@PAUTXMLPropNodeLink@@@@UAEXXZ // STUB: SHH360 0x82c42880
+// FUNCTION: SHH 0x10cb2b40 ?OnHeapReset@?$TArray@PAUTXMLPropNodeLink@@@@UAEXXZ // STUB: SHH360 0x82c42cb8
+// FUNCTION: SHH 0x10cb2c00 ?Pop@?$TArray@PAUTXMLPropNodeLink@@@@QAEPAUTXMLPropNodeLink@@XZ // STUB: SHH360 0x82c430a8
+// FUNCTION: SHH 0x10cb2ca0 ?At@?$TArray@PAUTXMLPropNodeLink@@@@QAEAAPAUTXMLPropNodeLink@@H@Z // STUB: SHH360 0x82c428c8
+// FUNCTION: SHH 0x10cb2d90 ?Add@?$TArray@PAUTXMLPropNodeLink@@@@QAEHABQAUTXMLPropNodeLink@@@Z // STUB: SHH360 0x82c43238
+// FUNCTION: SHH 0x10cb2ef0 ?Erase@?$TArray@PAUTXMLPropNodeLink@@@@QAEXPAPAUTXMLPropNodeLink@@0@Z // STUB: SHH360 0x82c42d70
+// FUNCTION: SHH 0x10cb2fd0 ?Expand@?$TArray@PAUTXMLPropNodeLink@@@@AAEXH@Z // STUB: SHH360 0x82c430f0
+// FUNCTION: SHH 0x10cb3070 ?MoveToNewBuffer@?$TArray@PAUTXMLPropNodeLink@@@@AAEXXZ // STUB: SHH360 0x82c42e18
+// FUNCTION: SHH 0x10cb3120 ?SetAllocLength@?$TArray@PAUTXMLPropNodeLink@@@@QAEXH@Z // STUB: SHH360 0x82c42ea8
+// FUNCTION: SHH 0x10cb32d0 ?Allocate@?$TArray@PAUTXMLPropNodeLink@@@@CAPAPAUTXMLPropNodeLink@@H@Z // STUB: SHH360 0x82c42968

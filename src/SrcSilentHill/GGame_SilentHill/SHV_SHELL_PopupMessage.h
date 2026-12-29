@@ -23,8 +23,8 @@ struct TUIPopupMessageScript : public TUIScript
 {
 	TUIPopupMessageScript(TUIScriptInterface* pMasterScript);
 	virtual ~TUIPopupMessageScript();
-	virtual TIDString GetScriptName() { return TIDStringLiteral("PopupMessageScript"); } // FUNCTION: SHH 0x10db8510
-	RTTI_DECLARE(TUIPopupMessageScript, TUIScript) // FUNCTION: SHH 0x10db8550 // FUNCTION: SHH 0x10db8580 // FUNCTION: SHH 0x10db8600 // FUNCTION: SHH 0x10db8630
+	virtual TIDString GetScriptName() { return TIDStringLiteral("PopupMessageScript"); } // FUNCTION: SHH 0x10db8510 // FUNCTION: SHH360 0x82add2f0
+	RTTI_DECLARE(TUIPopupMessageScript, TUIScript) // FUNCTION: SHH 0x10db8550 // FUNCTION: SHH 0x10db8580 // FUNCTION: SHH 0x10db8600 // FUNCTION: SHH 0x10db8630 // FUNCTION: SHH360 0x82add380 // FUNCTION: SHH360 0x82add3b8 // FUNCTION: SHH360 0x82add448 // FUNCTION: SHH360 0x82add338
 	virtual void Tick(float elapsed);
 	virtual void OnMapUnload();
 	void ForceRender();
@@ -70,7 +70,7 @@ struct TUIControllerPopupMessageTrigger : public _UI::TUIController /* +0x0 */ {
 	virtual ~TUIControllerPopupMessageTrigger(); // override, shv_shell_popupmessage.cpp:502
 	static const char* XML_GetName(); // shv_shell_popupmessage.h:80
 	virtual const char* XML_GetInstName() const; // override, shv_shell_popupmessage.h:80
-	RTTI_DECLARE(TUIControllerPopupMessageTrigger, _UI::TUIController) // FUNCTION: SHH 0x10db86b0 // FUNCTION: SHH 0x10db86e0 // FUNCTION: SHH 0x10db8760 // FUNCTION: SHH 0x10db8790
+	RTTI_DECLARE(TUIControllerPopupMessageTrigger, _UI::TUIController) // FUNCTION: SHH 0x10db86b0 // FUNCTION: SHH 0x10db86e0 // FUNCTION: SHH 0x10db8760 // FUNCTION: SHH 0x10db8790 // FUNCTION: SHH360 0x82adbce0 // FUNCTION: SHH360 0x82adbd18 // FUNCTION: SHH360 0x82adbda8 // FUNCTION: SHH360 0x82adb8e0
 	virtual void XML_Serialize(TXMLPropertyFormatter& f); // override, shv_shell_popupmessage.cpp:507
 	virtual void Trigger(_UI::TUIElement* pCaller); // override, shv_shell_popupmessage.cpp:518
 private:

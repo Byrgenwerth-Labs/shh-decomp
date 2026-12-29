@@ -36,7 +36,7 @@
 
 
 
-TConsoleWindow::TConsoleWindow(char* lpszName, TConsoleDebugDisplay* lpDisplay, unsigned int ulFlags, unsigned int ulKey1, bool fCtrl, bool fAlt) : m_ulFlags(ulFlags), m_fVisible(false), m_strName(lpszName), m_ulKey1(ulKey1), m_fCtrl(fCtrl), m_fAlt(fAlt), m_lpDisplay(lpDisplay), m_ulStyle(1), m_rgbaBackground(1.0f, 0.0f, 0.0f, 0.0f), m_rgbaForeground(0.8f, 0.0f, 0.0f, 0.0f) // FUNCTION: SHH 0x10f61310
+TConsoleWindow::TConsoleWindow(char* lpszName, TConsoleDebugDisplay* lpDisplay, unsigned int ulFlags, unsigned int ulKey1, bool fCtrl, bool fAlt) : m_ulFlags(ulFlags), m_fVisible(false), m_strName(lpszName), m_ulKey1(ulKey1), m_fCtrl(fCtrl), m_fAlt(fAlt), m_lpDisplay(lpDisplay), m_ulStyle(1), m_rgbaBackground(1.0f, 0.0f, 0.0f, 0.0f), m_rgbaForeground(0.8f, 0.0f, 0.0f, 0.0f) // FUNCTION: SHH 0x10f61310 // FUNCTION: SHH360 0x829ee0d0
 {
 	m_vOffset.Set(0.0f, 0.0f);
 	m_vExtent.Set(100.0f, 50.0f);
@@ -44,13 +44,13 @@ TConsoleWindow::TConsoleWindow(char* lpszName, TConsoleDebugDisplay* lpDisplay, 
 	m_strKeys.Set("%s%s%s", m_fAlt ? "ALT+" : "", m_fCtrl ? "CTRL+" : "", m_ulKey1 ? (g_rglpszKeys[m_ulKey1] ? g_rglpszKeys[m_ulKey1] : "?") : "");
 }
 
-TConsoleWindow::~TConsoleWindow() // FUNCTION: SHH 0x10f61530
+TConsoleWindow::~TConsoleWindow() // FUNCTION: SHH 0x10f61530 // FUNCTION: SHH360 0x829ee228
 {
 	delete m_lpDisplay;
 	m_lpDisplay = 0;
 }
 
-void TConsoleWindow::SetClientExtent(const TVector2& vExtent) // FUNCTION: SHH 0x10f615d0
+void TConsoleWindow::SetClientExtent(const TVector2& vExtent) // FUNCTION: SHH 0x10f615d0 // STUB: SHH360 0x829ee298
 {
 
 
@@ -84,7 +84,7 @@ void TConsoleWindow::SetClientExtent(const TVector2& vExtent) // FUNCTION: SHH 0
 }
 
 
-void TConsoleWindow::SetDocking(unsigned int ulDocking) // FUNCTION: SHH 0x10f617b0
+void TConsoleWindow::SetDocking(unsigned int ulDocking) // FUNCTION: SHH 0x10f617b0 // FUNCTION: SHH360 0x829ee440
 {
 	if (!ulDocking)
 	{
@@ -123,7 +123,7 @@ void TConsoleWindow::SetDocking(unsigned int ulDocking) // FUNCTION: SHH 0x10f61
 
 
 
-void TConsoleWindow::Dock() // FUNCTION: SHH 0x10f61890
+void TConsoleWindow::Dock() // FUNCTION: SHH 0x10f61890 // STUB: SHH360 0x829ee4e8
 {
 	TVector2 vCanvasExtent;
 	TVector2 vCanvasOffset;
@@ -158,7 +158,7 @@ void TConsoleWindow::Dock() // FUNCTION: SHH 0x10f61890
 }
 
 
-void TConsoleWindow::Render() // FUNCTION: SHH 0x10f61990
+void TConsoleWindow::Render() // FUNCTION: SHH 0x10f61990 // STUB: SHH360 0x829ee7e0
 {
 	enum { WINDOW_STYLE_BORDER = 1, WINDOW_STYLE_NO_FILL = 2, WINDOW_STYLE_NO_FRAME = 4 };
 	if (m_ulStyle & WINDOW_STYLE_NO_FRAME)
@@ -281,4 +281,4 @@ void TConsoleWindow::Render() // FUNCTION: SHH 0x10f61990
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10f62810 ??_GTConsoleWindow@@UAEPAXI@Z
+// FUNCTION: SHH 0x10f62810 ??_GTConsoleWindow@@UAEPAXI@Z // FUNCTION: SHH360 0x829ee750

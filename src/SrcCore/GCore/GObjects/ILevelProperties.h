@@ -23,7 +23,7 @@ struct TLevelPropertiesPersistent {
 }; // sizeof 0x20
 
 struct ILevelProperties : public IInstance /* +0x0 */ {
-	INSTANCE_DECLARE(ILevelProperties, IInstance, true) // FUNCTION: SHH 0x1035e800 // FUNCTION: SHH 0x1035e830 // FUNCTION: SHH 0x1035e8b0 // FUNCTION: SHH 0x1035e8e0 // FUNCTION: SHH 0x1035e900
+	INSTANCE_DECLARE(ILevelProperties, IInstance, true) // FUNCTION: SHH 0x1035e800 // FUNCTION: SHH 0x1035e830 // FUNCTION: SHH 0x1035e8b0 // FUNCTION: SHH 0x1035e8e0 // FUNCTION: SHH 0x1035e900 // STUB: SHH360 0x82418f20 // STUB: SHH360 0x82418f58 // STUB: SHH360 0x82418fe8 // STUB: SHH360 0x82418f08 // STUB: SHH360 0x82418f18
 	typedef IInstance Parent;
 	ILevelProperties(); // ilevelproperties.cpp:93
 	virtual ~ILevelProperties(); // override, ilevelproperties.cpp:123

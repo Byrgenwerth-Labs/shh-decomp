@@ -33,7 +33,7 @@
 
 
 
-TAISensorHearDisturbance::TAISensorHearDisturbance() // FUNCTION: SHH 0x10690190
+TAISensorHearDisturbance::TAISensorHearDisturbance() // FUNCTION: SHH 0x10690190 // FUNCTION: SHH360 0x82638ff8
 {
 
 }
@@ -47,7 +47,7 @@ TAISensorHearDisturbance::TAISensorHearDisturbance() // FUNCTION: SHH 0x10690190
 
 
 
-float TAISensorHearDisturbance::GetSenseDistSq(float fStimRadius) // FUNCTION: SHH 0x106901b0
+float TAISensorHearDisturbance::GetSenseDistSq(float fStimRadius) // FUNCTION: SHH 0x106901b0 // FUNCTION: SHH360 0x82639040
 {
 	float fSenseDist = m_pAI->GetHearingRange() + fStimRadius;
 	return fSenseDist * fSenseDist;
@@ -61,7 +61,7 @@ float TAISensorHearDisturbance::GetSenseDistSq(float fStimRadius) // FUNCTION: S
 
 
 
-TAIWMFact* TAISensorHearDisturbance::CreateWorkingMemoryFact(TAIStimulusRecord* pStimRecord) // FUNCTION: SHH 0x106901f0
+TAIWMFact* TAISensorHearDisturbance::CreateWorkingMemoryFact(TAIStimulusRecord* pStimRecord) // FUNCTION: SHH 0x106901f0 // STUB: SHH360 0x82639088
 {
 
 
@@ -113,7 +113,7 @@ TAIWMFact* TAISensorHearDisturbance::CreateWorkingMemoryFact(TAIStimulusRecord* 
 
 
 
-float TAISensorHearDisturbance::IncreaseStimulation(float fCurrentStim, float fRateModifier, TAIStimulusRecord* pStimRecord, TAIDB_StimulusRecord* pStimulus) // FUNCTION: SHH 0x106903d0
+float TAISensorHearDisturbance::IncreaseStimulation(float fCurrentStim, float fRateModifier, TAIStimulusRecord* pStimRecord, TAIDB_StimulusRecord* pStimulus) // FUNCTION: SHH 0x106903d0 // FUNCTION: SHH360 0x826391c0
 {
 
 
@@ -161,7 +161,7 @@ float TAISensorHearDisturbance::IncreaseStimulation(float fCurrentStim, float fR
 
 
 
-void TAISensorHearDisturbance::FindUnstimulatedWorkingMemoryFacts(TArray<TAIWMFact *>* pFactList) // FUNCTION: SHH 0x10690520
+void TAISensorHearDisturbance::FindUnstimulatedWorkingMemoryFacts(TArray<TAIWMFact *>* pFactList) // FUNCTION: SHH 0x10690520 // FUNCTION: SHH360 0x82639290
 {
 	if (!pFactList)
 	{
@@ -184,7 +184,7 @@ void TAISensorHearDisturbance::FindUnstimulatedWorkingMemoryFacts(TArray<TAIWMFa
 
 
 
-bool TAISensorHearDisturbance::DoComplexCheck(TAIStimulusRecord* pRecord, float& fRateModifier) // FUNCTION: SHH 0x10690590
+bool TAISensorHearDisturbance::DoComplexCheck(TAIStimulusRecord* pRecord, float& fRateModifier) // FUNCTION: SHH 0x10690590 // FUNCTION: SHH360 0x826392c0
 {
 
 
@@ -202,4 +202,4 @@ bool TAISensorHearDisturbance::DoComplexCheck(TAIStimulusRecord* pRecord, float&
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10690720 ??_ETAISensorHearDisturbance@@UAEPAXI@Z
+// FUNCTION: SHH 0x10690720 ??_ETAISensorHearDisturbance@@UAEPAXI@Z // FUNCTION: SHH360 0x82639340

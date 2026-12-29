@@ -24,7 +24,7 @@ static const char* g_OperatorTypeStrings[] = // GLOBAL: SHH 0x11900bac
 
 
 
-const char* TRndTextureOperator::GetStringFromType(TRndTextureOperatorType type) // FUNCTION: SHH 0x1106d590
+const char* TRndTextureOperator::GetStringFromType(TRndTextureOperatorType type) // FUNCTION: SHH 0x1106d590 // FUNCTION: SHH360 0x82882da0
 {
 	ASSERT(type < RND_TEXTUREOPERATOR_NUMTYPES);
 	return g_OperatorTypeStrings[type];
@@ -32,7 +32,7 @@ const char* TRndTextureOperator::GetStringFromType(TRndTextureOperatorType type)
 
 
 
-TRndTextureOperatorType TRndTextureOperator::GetTypeFromString(const char* strType) // FUNCTION: SHH 0x1106d5d0
+TRndTextureOperatorType TRndTextureOperator::GetTypeFromString(const char* strType) // FUNCTION: SHH 0x1106d5d0 // FUNCTION: SHH360 0x82882df8
 {
 	TString temp(strType);
 	// The original searches the full enum range even though the name table has two entries.
@@ -49,7 +49,7 @@ TRndTextureOperatorType TRndTextureOperator::GetTypeFromString(const char* strTy
 
 
 
-TRndTextureOperator* TRndTextureOperator::CreateOperator(TRndTextureOperatorType type) // FUNCTION: SHH 0x1106d6e0
+TRndTextureOperator* TRndTextureOperator::CreateOperator(TRndTextureOperatorType type) // FUNCTION: SHH 0x1106d6e0 // FUNCTION: SHH360 0x82882ed0
 {
 	TRndTextureOperator* pOperator = 0;
 

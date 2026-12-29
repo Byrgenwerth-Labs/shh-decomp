@@ -43,12 +43,12 @@
 
 
 
-TAIActivityCoverNow::TAIActivityCoverNow() : m_hKillTarget(0), m_hSuppressTarget(0), m_bOnlyCoverIfShotAt(false) // FUNCTION: SHH 0x106dece0
+TAIActivityCoverNow::TAIActivityCoverNow() : m_hKillTarget(0), m_hSuppressTarget(0), m_bOnlyCoverIfShotAt(false) // FUNCTION: SHH 0x106dece0 // FUNCTION: SHH360 0x8266c358
 {
 
 }
 
-TAIActivityCoverNow::~TAIActivityCoverNow() // FUNCTION: SHH 0x106ded60
+TAIActivityCoverNow::~TAIActivityCoverNow() // FUNCTION: SHH 0x106ded60 // FUNCTION: SHH360 0x8266c3c8
 {
 
 }
@@ -61,7 +61,7 @@ TAIActivityCoverNow::~TAIActivityCoverNow() // FUNCTION: SHH 0x106ded60
 
 
 
-bool TAIActivityCoverNow::InitializeSquad() // FUNCTION: SHH 0x106dedc0
+bool TAIActivityCoverNow::InitializeSquad() // FUNCTION: SHH 0x106dedc0 // FUNCTION: SHH360 0x8266bce8
 {
 	// The retail override always returns false.
 	if (!Parent::InitializeSquad())
@@ -83,7 +83,7 @@ bool TAIActivityCoverNow::InitializeSquad() // FUNCTION: SHH 0x106dedc0
 
 
 
-bool TAIActivityCoverNow::FindActivityParticipants() // FUNCTION: SHH 0x106dee00
+bool TAIActivityCoverNow::FindActivityParticipants() // FUNCTION: SHH 0x106dee00 // STUB: SHH360 0x8266c9f0
 {
 	m_dCoveringAI.Clear();
 	bool bRecentlySaw = m_pSquad->SquadRecentlySawTarget(TARGET_Character, 0);
@@ -224,7 +224,7 @@ bool TAIActivityCoverNow::FindActivityParticipants() // FUNCTION: SHH 0x106dee00
 
 
 
-bool TAIActivityCoverNow::Activate() // FUNCTION: SHH 0x106df380
+bool TAIActivityCoverNow::Activate() // FUNCTION: SHH 0x106df380 // FUNCTION: SHH360 0x8266bf98
 {
 	if (!Parent::Activate())
 	{
@@ -268,7 +268,7 @@ bool TAIActivityCoverNow::Activate() // FUNCTION: SHH 0x106df380
 
 
 
-void TAIActivityCoverNow::Deactivate() // FUNCTION: SHH 0x106df3f0
+void TAIActivityCoverNow::Deactivate() // FUNCTION: SHH 0x106df3f0 // FUNCTION: SHH360 0x8266bd30
 {
 	Parent::Deactivate();
 	m_hKillTarget = 0;
@@ -285,7 +285,7 @@ void TAIActivityCoverNow::Deactivate() // FUNCTION: SHH 0x106df3f0
 
 
 
-bool TAIActivityCoverNow::Update() // FUNCTION: SHH 0x106df420
+bool TAIActivityCoverNow::Update() // FUNCTION: SHH 0x106df420 // FUNCTION: SHH360 0x8266cd60
 {
 	if (!Parent::Update())
 		return false;
@@ -355,7 +355,7 @@ bool TAIActivityCoverNow::Update() // FUNCTION: SHH 0x106df420
 
 
 
-unsigned int TAIActivityCoverNow::SendCoverOrders() // FUNCTION: SHH 0x106df560
+unsigned int TAIActivityCoverNow::SendCoverOrders() // FUNCTION: SHH 0x106df560 // FUNCTION: SHH360 0x8266c478
 {
 
 
@@ -438,7 +438,7 @@ unsigned int TAIActivityCoverNow::SendCoverOrders() // FUNCTION: SHH 0x106df560
 
 
 
-unsigned int TAIActivityCoverNow::ClearCompleted() // FUNCTION: SHH 0x106df780
+unsigned int TAIActivityCoverNow::ClearCompleted() // FUNCTION: SHH 0x106df780 // FUNCTION: SHH360 0x8266c698
 {
 
 
@@ -486,7 +486,7 @@ unsigned int TAIActivityCoverNow::ClearCompleted() // FUNCTION: SHH 0x106df780
 
 
 
-unsigned int TAIActivityCoverNow::GetCurrentCoverNode(TAI* pAI, bool bMustHaveArrived) // FUNCTION: SHH 0x106dfac0
+unsigned int TAIActivityCoverNow::GetCurrentCoverNode(TAI* pAI, bool bMustHaveArrived) // FUNCTION: SHH 0x106dfac0 // FUNCTION: SHH360 0x8266c030
 {
 	if (!pAI)
 		return 0;
@@ -514,7 +514,7 @@ unsigned int TAIActivityCoverNow::GetCurrentCoverNode(TAI* pAI, bool bMustHaveAr
 
 
 
-void TAIActivityCoverNow::ClearCoverTasks(TAI* pAI) // FUNCTION: SHH 0x106dfb40
+void TAIActivityCoverNow::ClearCoverTasks(TAI* pAI) // FUNCTION: SHH 0x106dfb40 // FUNCTION: SHH360 0x8266bd68
 {
 	TAIWMFact factQuery;
 	factQuery.SetFactType(FACT_Task, 1.0f);
@@ -532,7 +532,7 @@ void TAIActivityCoverNow::ClearCoverTasks(TAI* pAI) // FUNCTION: SHH 0x106dfb40
 
 
 
-bool TAIActivityCoverNow::DestinationsStillValid() // FUNCTION: SHH 0x106dfbf0
+bool TAIActivityCoverNow::DestinationsStillValid() // FUNCTION: SHH 0x106dfbf0 // FUNCTION: SHH360 0x8266c0d8
 {
 
 
@@ -585,7 +585,7 @@ bool TAIActivityCoverNow::DestinationsStillValid() // FUNCTION: SHH 0x106dfbf0
 
 
 
-bool TAIActivityCoverNow::ValidParticipantsRemain() // FUNCTION: SHH 0x106dfe40
+bool TAIActivityCoverNow::ValidParticipantsRemain() // FUNCTION: SHH 0x106dfe40 // FUNCTION: SHH360 0x8266bf78
 {
 	return m_dCoveringAI.Length() > 0;
 }
@@ -598,7 +598,7 @@ bool TAIActivityCoverNow::ValidParticipantsRemain() // FUNCTION: SHH 0x106dfe40
 
 
 
-void TAIActivityCoverNow::ClearDeadMembers() // FUNCTION: SHH 0x106dfe60
+void TAIActivityCoverNow::ClearDeadMembers() // FUNCTION: SHH 0x106dfe60 // FUNCTION: SHH360 0x8266c8b0
 {
 	if (m_hKillTarget && TAITools::ObjectIsDead(m_hKillTarget))
 	{
@@ -630,7 +630,7 @@ void TAIActivityCoverNow::ClearDeadMembers() // FUNCTION: SHH 0x106dfe60
 
 
 
-void TAIActivityCoverNow::IgnoreMember(TAI* pAI) // FUNCTION: SHH 0x106dff60
+void TAIActivityCoverNow::IgnoreMember(TAI* pAI) // FUNCTION: SHH 0x106dff60 // FUNCTION: SHH360 0x8266c970
 {
 	Parent::IgnoreMember(pAI);
 
@@ -652,7 +652,7 @@ void TAIActivityCoverNow::IgnoreMember(TAI* pAI) // FUNCTION: SHH 0x106dff60
 
 
 
-void TAIActivityCoverNow::SetAllMembersAlert() // FUNCTION: SHH 0x106dffd0
+void TAIActivityCoverNow::SetAllMembersAlert() // FUNCTION: SHH 0x106dffd0 // FUNCTION: SHH360 0x8266c298
 {
 	for (int i = 0; i < m_dPotentialParticipants.Length(); ++i)
 	{
@@ -672,7 +672,7 @@ void TAIActivityCoverNow::SetAllMembersAlert() // FUNCTION: SHH 0x106dffd0
 
 
 
-TAIWMFact* TAIActivityCoverNow::FindValidCoverFact(TAI* pAI, unsigned int hTarget) // FUNCTION: SHH 0x106e0030
+TAIWMFact* TAIActivityCoverNow::FindValidCoverFact(TAI* pAI, unsigned int hTarget) // FUNCTION: SHH 0x106e0030 // FUNCTION: SHH360 0x8266bdf0
 {
 	// Needs the strict and fallback cover fact filters.
 	TAIWMFact* pFact = pAI->GetWorkingMemory()->FindFactHintMax(pAI, HINTTYPE_CoverPoint, 0, TACTICS_Strict, 0);
@@ -695,7 +695,7 @@ TAIWMFact* TAIActivityCoverNow::FindValidCoverFact(TAI* pAI, unsigned int hTarge
 
 
 
-unsigned int TAIActivityCoverNow::EnRouteToCover(TAI* pAI) // FUNCTION: SHH 0x106e0090
+unsigned int TAIActivityCoverNow::EnRouteToCover(TAI* pAI) // FUNCTION: SHH 0x106e0090 // FUNCTION: SHH360 0x8266be58
 {
 	if (!pAI)
 		return 0;
@@ -723,7 +723,7 @@ unsigned int TAIActivityCoverNow::EnRouteToCover(TAI* pAI) // FUNCTION: SHH 0x10
 
 
 
-bool TAIActivityCoverNow::IsCoverValid(TAI* pAI, unsigned int hNode, unsigned int hTarget) // FUNCTION: SHH 0x106e0180
+bool TAIActivityCoverNow::IsCoverValid(TAI* pAI, unsigned int hNode, unsigned int hTarget) // FUNCTION: SHH 0x106e0180 // FUNCTION: SHH360 0x8266bf08
 {
 	IAIHint* pHint = static_cast<IAIHint*>(TAITools::GetObject(hNode));
 	if (pHint)
@@ -736,4 +736,4 @@ bool TAIActivityCoverNow::IsCoverValid(TAI* pAI, unsigned int hNode, unsigned in
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x106e0700 ??_GTAIActivityCoverNow@@UAEPAXI@Z
+// FUNCTION: SHH 0x106e0700 ??_GTAIActivityCoverNow@@UAEPAXI@Z // FUNCTION: SHH360 0x8266c410

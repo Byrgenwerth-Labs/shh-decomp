@@ -3,7 +3,7 @@
 #include "../../Slayer/Standard/PC/StdMathMatrix_pc.hpp"
 #include "../../Slayer/Engine/eGraphics/Helpers/Rnd3DPrim.h"
 
-TVector TDebugGraph_Locator_Relative::GetRelativeAxisVecN() // FUNCTION: SHH 0x10872790
+TVector TDebugGraph_Locator_Relative::GetRelativeAxisVecN() // FUNCTION: SHH 0x10872790 // FUNCTION: SHH360 0x827898a0
 {
 	TMatrix4 parentMtx = m_parent.GetMatrix();
 	TVector axis(0.0f, 0.0f, 0.0f);
@@ -33,7 +33,7 @@ TVector TDebugGraph_Locator_Relative::GetRelativeAxisVecN() // FUNCTION: SHH 0x1
 	return axis;
 }
 
-void TDebugGraph_Locator_Relative::CalcRelativePos() // FUNCTION: SHH 0x10872aa0
+void TDebugGraph_Locator_Relative::CalcRelativePos() // FUNCTION: SHH 0x10872aa0 // STUB: SHH360 0x82789a48
 {
 	TMatrix4 parentMtx = m_parent.GetMatrix();
 	TVector dirVec = GetRelativeAxisVecN();
@@ -44,14 +44,14 @@ void TDebugGraph_Locator_Relative::CalcRelativePos() // FUNCTION: SHH 0x10872aa0
 	m_mtx.Set(parentMtx.Get_Matrix3()->rx, parentMtx.Get_Matrix3()->ry, parentMtx.Get_Matrix3()->rz, parentMtx.rl + dirVec);
 }
 
-void TDebugGraph_Bar::RenderNormalizedValue(float value) // FUNCTION: SHH 0x10872bf0
+void TDebugGraph_Bar::RenderNormalizedValue(float value) // FUNCTION: SHH 0x10872bf0 // FUNCTION: SHH360 0x82789c90
 {
 	value = MClamp(value, 0.0f, 1.0f);
 	RenderValue(value);
 }
 
 
-void TDebugGraph_Bar::RenderValue(float value) // FUNCTION: SHH 0x10872c70
+void TDebugGraph_Bar::RenderValue(float value) // FUNCTION: SHH 0x10872c70 // FUNCTION: SHH360 0x82789bc8
 {
 	TMatrix4 mtx = m_location.GetMatrix();
 	TVector VisRepPosFrom = mtx.rl;

@@ -42,7 +42,7 @@ static TRndImmGeometry* gs_pQuadArray[VFX_QUAD_ARRAY_SIZE];
 
 
 
-void TRndVFX::InitCommon() // FUNCTION: SHH 0x11173110
+void TRndVFX::InitCommon() // FUNCTION: SHH 0x11173110 // STUB: SHH360 0x82983ce0
 {
 	LoadShaders();
 	if (!gs_pQuadMesh)
@@ -201,7 +201,7 @@ void TRndVFX::InitCommon() // FUNCTION: SHH 0x11173110
 }
 
 
-void TRndVFX::DrawQuad(float minU, float minV, float maxU, float maxV) // FUNCTION: SHH 0x11173800
+void TRndVFX::DrawQuad(float minU, float minV, float maxU, float maxV) // FUNCTION: SHH 0x11173800 // STUB: SHH360 0x82984a58
 {
 	float uScale = maxU - minU;
 	float vScale = maxV - minV;
@@ -250,7 +250,7 @@ void TRndVFX::DrawQuad(float minU, float minV, float maxU, float maxV) // FUNCTI
 }
 
 
-void TRndVFX::DrawQuadArray(float minU, float minV, float maxU, float maxV) // FUNCTION: SHH 0x11173a40
+void TRndVFX::DrawQuadArray(float minU, float minV, float maxU, float maxV) // FUNCTION: SHH 0x11173a40 // STUB: SHH360 0x82984d10
 {
 	float uScale = maxU - minU;
 	float vScale = maxV - minV;
@@ -299,7 +299,7 @@ void TRndVFX::DrawQuadArray(float minU, float minV, float maxU, float maxV) // F
 
 
 
-void TRndVFX::CopyBuffer(TRndTexture* pSrc, TRndTexture* pDest, TRectangle* pSrcRect, TRectangle* pDestRect, unsigned int rtIdx) // FUNCTION: SHH 0x11173c30
+void TRndVFX::CopyBuffer(TRndTexture* pSrc, TRndTexture* pDest, TRectangle* pSrcRect, TRectangle* pDestRect, unsigned int rtIdx) // FUNCTION: SHH 0x11173c30 // STUB: SHH360 0x82984fc0
 {
 	TRndCameraState::PushCurrent(0);
 	TRndCameraState::BeginContext(0, false);
@@ -519,7 +519,7 @@ void TRndVFX::CopyBuffer(TRndTexture* pSrc, TRndTexture* pDest, TRectangle* pSrc
 }
 
 
-void TRndVFX::ReleaseCommon() // FUNCTION: SHH 0x11174320
+void TRndVFX::ReleaseCommon() // FUNCTION: SHH 0x11174320 // STUB: SHH360 0x82986650
 {
 	UnloadShaders();
 	if (gs_pQuadMesh)
@@ -530,7 +530,7 @@ void TRndVFX::ReleaseCommon() // FUNCTION: SHH 0x11174320
 
 }
 
-void TRndVFX::LoadShaders() // FUNCTION: SHH 0x11174350
+void TRndVFX::LoadShaders() // FUNCTION: SHH 0x11174350 // STUB: SHH360 0x82983898
 {
 	if (!gs_pCopyVertexShader && !gs_pCopyColorShader && !gs_pCopyDepthShader)
 	{
@@ -544,7 +544,7 @@ void TRndVFX::LoadShaders() // FUNCTION: SHH 0x11174350
 
 }
 
-void TRndVFX::UnloadShaders() // FUNCTION: SHH 0x111743c0
+void TRndVFX::UnloadShaders() // FUNCTION: SHH 0x111743c0 // STUB: SHH360 0x82983938
 {
 	if (gs_pCopyVertexShader)
 	{

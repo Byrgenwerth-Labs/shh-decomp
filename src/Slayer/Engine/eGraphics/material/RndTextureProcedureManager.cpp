@@ -26,18 +26,18 @@ enum { INITIAL_PROCEDURE_CAPACITY = 128 };
 
 
 
-TRndTextureProcedureManager::TRndTextureProcedureManager() : m_bInitialized(false) // FUNCTION: SHH 0x11070a10
+TRndTextureProcedureManager::TRndTextureProcedureManager() : m_bInitialized(false) // FUNCTION: SHH 0x11070a10 // STUB: SHH360 0x828881e0
 {
 
 }
 
-TRndTextureProcedureManager::~TRndTextureProcedureManager() // FUNCTION: SHH 0x11070a90
+TRndTextureProcedureManager::~TRndTextureProcedureManager() // FUNCTION: SHH 0x11070a90 // STUB: SHH360 0x82888340
 {
 
 }
 
 
-void TRndTextureProcedureManager::Initialize() // FUNCTION: SHH 0x11070b00
+void TRndTextureProcedureManager::Initialize() // FUNCTION: SHH 0x11070b00 // STUB: SHH360 0x82888868
 {
 	ASSERT(s_Instance.m_bInitialized == FALSE);
 	if (s_Instance.m_bInitialized)
@@ -59,7 +59,7 @@ void TRndTextureProcedureManager::Initialize() // FUNCTION: SHH 0x11070b00
 	s_Instance.m_bInitialized = true;
 }
 
-void TRndTextureProcedureManager::Deinitialize() // FUNCTION: SHH 0x11070bc0
+void TRndTextureProcedureManager::Deinitialize() // FUNCTION: SHH 0x11070bc0 // STUB: SHH360 0x82885d60
 {
 	ASSERT(s_Instance.m_bInitialized == TRUE);
 	if (!s_Instance.m_bInitialized)
@@ -71,7 +71,7 @@ void TRndTextureProcedureManager::Deinitialize() // FUNCTION: SHH 0x11070bc0
 
 
 
-TRndTextureProcedureList* TRndTextureProcedureManager::AddNewTextureProcedureList(TRndRenderable* renderable) // FUNCTION: SHH 0x11070c10
+TRndTextureProcedureList* TRndTextureProcedureManager::AddNewTextureProcedureList(TRndRenderable* renderable) // FUNCTION: SHH 0x11070c10 // STUB: SHH360 0x82888978
 {
 	TRndTextureProcedureList* newList = new TRndTextureProcedureList;
 
@@ -93,7 +93,7 @@ TRndTextureProcedureList* TRndTextureProcedureManager::AddNewTextureProcedureLis
 	++newList->m_ReferenceCount;
 	return newList;
 }
-void TRndTextureProcedureManager::AttachSharedTextureProcedureList(TRndTextureProcedureList* list, TRndRenderable* renderable) // FUNCTION: SHH 0x11070cf0
+void TRndTextureProcedureManager::AttachSharedTextureProcedureList(TRndTextureProcedureList* list, TRndRenderable* renderable) // FUNCTION: SHH 0x11070cf0 // STUB: SHH360 0x82888a28
 {
 
 
@@ -110,7 +110,7 @@ void TRndTextureProcedureManager::AttachSharedTextureProcedureList(TRndTexturePr
 	++list->m_ReferenceCount;
 }
 
-void TRndTextureProcedureManager::RemoveTextureProcedureList(TRndRenderable* renderable, TRndTextureProcedureList* list) // FUNCTION: SHH 0x11070d40
+void TRndTextureProcedureManager::RemoveTextureProcedureList(TRndRenderable* renderable, TRndTextureProcedureList* list) // FUNCTION: SHH 0x11070d40 // STUB: SHH360 0x828883a0
 {
 	if (!s_Instance.m_bInitialized)
 		return;
@@ -143,7 +143,7 @@ void TRndTextureProcedureManager::RemoveTextureProcedureList(TRndRenderable* ren
 
 }
 
-void TRndTextureProcedureManager::RegisterTextureProcedure(TRndTextureProcedure* procedure) // FUNCTION: SHH 0x11070e00
+void TRndTextureProcedureManager::RegisterTextureProcedure(TRndTextureProcedure* procedure) // FUNCTION: SHH 0x11070e00 // STUB: SHH360 0x82888580
 {
 
 	GetInstance().m_Procedures.Add(procedure);
@@ -152,7 +152,7 @@ void TRndTextureProcedureManager::RegisterTextureProcedure(TRndTextureProcedure*
 
 }
 
-TRndTextureProcedureList* TRndTextureProcedureManager::GetTextureProcedureList(const TRndRenderable* renderable, TRndTextureProcedureList* searchStart) // FUNCTION: SHH 0x11070e20
+TRndTextureProcedureList* TRndTextureProcedureManager::GetTextureProcedureList(const TRndRenderable* renderable, TRndTextureProcedureList* searchStart) // FUNCTION: SHH 0x11070e20 // STUB: SHH360 0x82886470
 {
 	if (!renderable)
 		return NULL;
@@ -180,7 +180,7 @@ TRndTextureProcedureList* TRndTextureProcedureManager::GetTextureProcedureList(c
 	return NULL;
 }
 
-void TRndTextureProcedureManager::UpdateInternal() // FUNCTION: SHH 0x11070ec0
+void TRndTextureProcedureManager::UpdateInternal() // FUNCTION: SHH 0x11070ec0 // STUB: SHH360 0x828868d0
 {
 	ASSERT(s_Instance.m_bInitialized);
 	if (!s_Instance.m_bInitialized)
@@ -275,7 +275,7 @@ void TRndTextureProcedureManager::UpdateInternal() // FUNCTION: SHH 0x11070ec0
 		(*it)->SetFlag(TRndTextureProcedure::EXECUTED_THIS_FRAME, true);
 }
 
-void TRndTextureProcedureManager::ReleaseTextureProcedureXMLTemplate(TRndMaterial* ownerMaterial) // FUNCTION: SHH 0x110712a0
+void TRndTextureProcedureManager::ReleaseTextureProcedureXMLTemplate(TRndMaterial* ownerMaterial) // FUNCTION: SHH 0x110712a0 // STUB: SHH360 0x82888a88
 {
 	ASSERT(ownerMaterial != NULL);
 
@@ -286,7 +286,7 @@ void TRndTextureProcedureManager::ReleaseTextureProcedureXMLTemplate(TRndMateria
 	}
 }
 
-void TRndTextureProcedureManager::LoadTextureProcedureXMLTemplate(const char* filename, TRndMaterial* ownerMaterial) // FUNCTION: SHH 0x11071340
+void TRndTextureProcedureManager::LoadTextureProcedureXMLTemplate(const char* filename, TRndMaterial* ownerMaterial) // FUNCTION: SHH 0x11071340 // STUB: SHH360 0x82888b98
 {
 	TIDString fileID(filename);
 
@@ -304,7 +304,7 @@ void TRndTextureProcedureManager::LoadTextureProcedureXMLTemplate(const char* fi
 }
 
 
-void TRndTextureProcedureManager::InstantiateTemplatesForModel(TRndModel* renderable) // FUNCTION: SHH 0x11071560
+void TRndTextureProcedureManager::InstantiateTemplatesForModel(TRndModel* renderable) // FUNCTION: SHH 0x11071560 // STUB: SHH360 0x82886c70
 {
 	for (int meshIndex = 0; meshIndex < renderable->GetNumMeshes(); ++meshIndex)
 	{
@@ -336,7 +336,7 @@ void TRndTextureProcedureManager::InstantiateTemplatesForModel(TRndModel* render
 
 
 
-void TRndTextureProcedureManager::SynchronizeForMultithreadingInternal() // FUNCTION: SHH 0x11071670
+void TRndTextureProcedureManager::SynchronizeForMultithreadingInternal() // FUNCTION: SHH 0x11071670 // STUB: SHH360 0x82888d28
 {
 }
 
@@ -408,7 +408,7 @@ void TRndTextureProcedureManager::SynchronizeForMultithreadingInternal() // FUNC
 
 
 
-void TRndTextureProcedureManager::BeginFrameInternal() // FUNCTION: SHH 0x11071680
+void TRndTextureProcedureManager::BeginFrameInternal() // FUNCTION: SHH 0x11071680 // STUB: SHH360 0x82886530
 {
 
 	for (TRndTextureProcedure** it = s_Instance.m_Procedures.Begin(); it != s_Instance.m_Procedures.End(); ++it)
@@ -426,56 +426,56 @@ void TRndTextureProcedureManager::OnMapUnload() // FUNCTION: SHH 0x110716d0
 	s_Instance.m_Procedures.Clear();
 }
 
-inline TRndTextureProcedureList::TRndTextureProcedureList() : m_ReferenceCount(0) // FUNCTION: SHH 0x11071b40
+inline TRndTextureProcedureList::TRndTextureProcedureList() : m_ReferenceCount(0) // FUNCTION: SHH 0x11071b40 // STUB: SHH360 0x82887700
 {
 }
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x11071c70 ??1ProcedureListTemplate@TRndTextureProcedureManager@@QAE@XZ
-// FUNCTION: SHH 0x11072910 ??_G?$TArray@UAssociation@TRndTextureProcedureManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x11072950 ??_E?$TArray@PAUTRndTextureProcedureList@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x11072990 ??_G?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x11071c70 ??1ProcedureListTemplate@TRndTextureProcedureManager@@QAE@XZ // STUB: SHH360 0x82885e00
+// FUNCTION: SHH 0x11072910 ??_G?$TArray@UAssociation@TRndTextureProcedureManager@@@@UAEPAXI@Z // STUB: SHH360 0x82887160
+// FUNCTION: SHH 0x11072950 ??_E?$TArray@PAUTRndTextureProcedureList@@@@UAEPAXI@Z // STUB: SHH360 0x828871b0
+// FUNCTION: SHH 0x11072990 ??_G?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@UAEPAXI@Z // STUB: SHH360 0x82887ae8
 
 // Out-of-line instances owned by this object.
-// FUNCTION: SHH 0x11071c90 ??0?$TArray@PAVTRndTextureProcedure@@@@QAE@XZ
-// FUNCTION: SHH 0x11071d10 ??0?$TArray@UAssociation@TRndTextureProcedureManager@@@@QAE@XZ
-// FUNCTION: SHH 0x11071d90 ??1?$TArray@UAssociation@TRndTextureProcedureManager@@@@UAE@XZ
-// FUNCTION: SHH 0x11071ea0 ?Clear@?$TArray@UAssociation@TRndTextureProcedureManager@@@@QAEXXZ
-// FUNCTION: SHH 0x11071f40 ?OnHeapSwitch@?$TArray@UAssociation@TRndTextureProcedureManager@@@@UAEXXZ
-// FUNCTION: SHH 0x11071f80 ?OnHeapReset@?$TArray@UAssociation@TRndTextureProcedureManager@@@@UAEXXZ
-// FUNCTION: SHH 0x11072060 ?Remove@?$TArray@UAssociation@TRndTextureProcedureManager@@@@QAE_NH@Z
-// FUNCTION: SHH 0x110720d0 ??0?$TArray@PAUTRndTextureProcedureList@@@@QAE@XZ
-// FUNCTION: SHH 0x11072150 ??1?$TArray@PAUTRndTextureProcedureList@@@@UAE@XZ
-// FUNCTION: SHH 0x11072240 ?Clear@?$TArray@PAUTRndTextureProcedureList@@@@QAEXXZ
-// FUNCTION: SHH 0x110722c0 ?OnHeapSwitch@?$TArray@PAUTRndTextureProcedureList@@@@UAEXXZ
-// FUNCTION: SHH 0x11072300 ?OnHeapReset@?$TArray@PAUTRndTextureProcedureList@@@@UAEXXZ
-// FUNCTION: SHH 0x110723c0 ?Remove@?$TArray@PAUTRndTextureProcedureList@@@@QAE_NH@Z
-// FUNCTION: SHH 0x11072430 ??0?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@QAE@XZ
-// FUNCTION: SHH 0x110724b0 ??1?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@UAE@XZ
-// FUNCTION: SHH 0x110725b0 ?OnHeapSwitch@?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@UAEXXZ
-// FUNCTION: SHH 0x110725f0 ?OnHeapReset@?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@UAEXXZ
-// FUNCTION: SHH 0x110726c0 ?Add@?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@QAEHABUProcedureListTemplate@TRndTextureProcedureManager@@@Z
-// FUNCTION: SHH 0x110728a0 ?Remove@?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@QAE_NH@Z
-// FUNCTION: SHH 0x110729d0 ?At@?$TArray@UAssociation@TRndTextureProcedureManager@@@@QAEAAUAssociation@TRndTextureProcedureManager@@H@Z
-// FUNCTION: SHH 0x11072ac0 ?Add@?$TArray@UAssociation@TRndTextureProcedureManager@@@@QAEHABUAssociation@TRndTextureProcedureManager@@@Z
-// FUNCTION: SHH 0x11072c30 ?Erase@?$TArray@UAssociation@TRndTextureProcedureManager@@@@QAEXPAUAssociation@TRndTextureProcedureManager@@0@Z
-// FUNCTION: SHH 0x11072d40 ?SetAllocLength@?$TArray@UAssociation@TRndTextureProcedureManager@@@@QAEXH@Z
-// FUNCTION: SHH 0x11072f80 ?At@?$TArray@PAUTRndTextureProcedureList@@@@QAEAAPAUTRndTextureProcedureList@@H@Z
-// FUNCTION: SHH 0x11073070 ?Add@?$TArray@PAUTRndTextureProcedureList@@@@QAEHABQAUTRndTextureProcedureList@@@Z
-// FUNCTION: SHH 0x110731d0 ?Erase@?$TArray@PAUTRndTextureProcedureList@@@@QAEXPAPAUTRndTextureProcedureList@@0@Z
-// FUNCTION: SHH 0x110732b0 ?SetAllocLength@?$TArray@PAUTRndTextureProcedureList@@@@QAEXH@Z
-// FUNCTION: SHH 0x11073460 ?At@?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@QAEAAUProcedureListTemplate@TRndTextureProcedureManager@@H@Z
-// FUNCTION: SHH 0x11073550 ?Erase@?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@QAEXPAUProcedureListTemplate@TRndTextureProcedureManager@@0@Z
-// FUNCTION: SHH 0x11073660 ?SetAllocLength@?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@QAEXH@Z
-// FUNCTION: SHH 0x11073840 ?Expand@?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@AAEXH@Z
-// FUNCTION: SHH 0x110738e0 ?MoveToNewBuffer@?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@AAEXXZ
-// FUNCTION: SHH 0x110739d0 ??$Destroy@PAUProcedureListTemplate@TRndTextureProcedureManager@@@opt@@YAXPAUProcedureListTemplate@TRndTextureProcedureManager@@0@Z
-// FUNCTION: SHH 0x11073a40 ?Expand@?$TArray@UAssociation@TRndTextureProcedureManager@@@@AAEXH@Z
-// FUNCTION: SHH 0x11073ae0 ?Allocate@?$TArray@UAssociation@TRndTextureProcedureManager@@@@CAPAUAssociation@TRndTextureProcedureManager@@H@Z
-// FUNCTION: SHH 0x11073b30 ?MoveToNewBuffer@?$TArray@UAssociation@TRndTextureProcedureManager@@@@AAEXXZ
-// FUNCTION: SHH 0x11073c10 ?Expand@?$TArray@PAUTRndTextureProcedureList@@@@AAEXH@Z
-// FUNCTION: SHH 0x11073cb0 ?Allocate@?$TArray@PAUTRndTextureProcedureList@@@@CAPAPAUTRndTextureProcedureList@@H@Z
-// FUNCTION: SHH 0x11073d00 ?MoveToNewBuffer@?$TArray@PAUTRndTextureProcedureList@@@@AAEXXZ
-// FUNCTION: SHH 0x11073db0 ?Allocate@?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@CAPAUProcedureListTemplate@TRndTextureProcedureManager@@H@Z
-// FUNCTION: SHH 0x11073e00 ??$Move@PAUProcedureListTemplate@TRndTextureProcedureManager@@PAU12@@opt@@YAXPAUProcedureListTemplate@TRndTextureProcedureManager@@00@Z
+// FUNCTION: SHH 0x11071c90 ??0?$TArray@PAVTRndTextureProcedure@@@@QAE@XZ // STUB: SHH360 0x82885e58
+// FUNCTION: SHH 0x11071d10 ??0?$TArray@UAssociation@TRndTextureProcedureManager@@@@QAE@XZ // STUB: SHH360 0x82885eb0
+// FUNCTION: SHH 0x11071d90 ??1?$TArray@UAssociation@TRndTextureProcedureManager@@@@UAE@XZ // STUB: SHH360 0x82886f10
+// FUNCTION: SHH 0x11071ea0 ?Clear@?$TArray@UAssociation@TRndTextureProcedureManager@@@@QAEXXZ // STUB: SHH360 0x82886f88
+// FUNCTION: SHH 0x11071f40 ?OnHeapSwitch@?$TArray@UAssociation@TRndTextureProcedureManager@@@@UAEXXZ // STUB: SHH360 0x82885f08
+// FUNCTION: SHH 0x11071f80 ?OnHeapReset@?$TArray@UAssociation@TRndTextureProcedureManager@@@@UAEXXZ // STUB: SHH360 0x82886fd0
+// FUNCTION: SHH 0x11072060 ?Remove@?$TArray@UAssociation@TRndTextureProcedureManager@@@@QAE_NH@Z // STUB: SHH360 0x828877e0
+// FUNCTION: SHH 0x110720d0 ??0?$TArray@PAUTRndTextureProcedureList@@@@QAE@XZ // STUB: SHH360 0x82885f58
+// FUNCTION: SHH 0x11072150 ??1?$TArray@PAUTRndTextureProcedureList@@@@UAE@XZ // STUB: SHH360 0x82887038
+// FUNCTION: SHH 0x11072240 ?Clear@?$TArray@PAUTRndTextureProcedureList@@@@QAEXXZ // STUB: SHH360 0x828870b0
+// FUNCTION: SHH 0x110722c0 ?OnHeapSwitch@?$TArray@PAUTRndTextureProcedureList@@@@UAEXXZ // STUB: SHH360 0x82885fb0
+// FUNCTION: SHH 0x11072300 ?OnHeapReset@?$TArray@PAUTRndTextureProcedureList@@@@UAEXXZ // STUB: SHH360 0x828870f8
+// FUNCTION: SHH 0x110723c0 ?Remove@?$TArray@PAUTRndTextureProcedureList@@@@QAE_NH@Z // STUB: SHH360 0x82887940
+// FUNCTION: SHH 0x11072430 ??0?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@QAE@XZ // STUB: SHH360 0x82885fd8
+// FUNCTION: SHH 0x110724b0 ??1?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@UAE@XZ // STUB: SHH360 0x828879a8
+// FUNCTION: SHH 0x110725b0 ?OnHeapSwitch@?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@UAEXXZ // STUB: SHH360 0x82886030
+// FUNCTION: SHH 0x110725f0 ?OnHeapReset@?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@UAEXXZ // STUB: SHH360 0x82887a50
+// FUNCTION: SHH 0x110726c0 ?Add@?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@QAEHABUProcedureListTemplate@TRndTextureProcedureManager@@@Z // STUB: SHH360 0x828886d8
+// FUNCTION: SHH 0x110728a0 ?Remove@?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@QAE_NH@Z // STUB: SHH360 0x82888800
+// FUNCTION: SHH 0x110729d0 ?At@?$TArray@UAssociation@TRndTextureProcedureManager@@@@QAEAAUAssociation@TRndTextureProcedureManager@@H@Z // STUB: SHH360 0x82886088
+// FUNCTION: SHH 0x11072ac0 ?Add@?$TArray@UAssociation@TRndTextureProcedureManager@@@@QAEHABUAssociation@TRndTextureProcedureManager@@@Z // STUB: SHH360 0x828885d8
+// FUNCTION: SHH 0x11072c30 ?Erase@?$TArray@UAssociation@TRndTextureProcedureManager@@@@QAEXPAUAssociation@TRndTextureProcedureManager@@0@Z // STUB: SHH360 0x82887200
+// FUNCTION: SHH 0x11072d40 ?SetAllocLength@?$TArray@UAssociation@TRndTextureProcedureManager@@@@QAEXH@Z // STUB: SHH360 0x82887b38
+// FUNCTION: SHH 0x11072f80 ?At@?$TArray@PAUTRndTextureProcedureList@@@@QAEAAPAUTRndTextureProcedureList@@H@Z // STUB: SHH360 0x82886138
+// FUNCTION: SHH 0x11073070 ?Add@?$TArray@PAUTRndTextureProcedureList@@@@QAEHABQAUTRndTextureProcedureList@@@Z // STUB: SHH360 0x82887860
+// FUNCTION: SHH 0x110731d0 ?Erase@?$TArray@PAUTRndTextureProcedureList@@@@QAEXPAPAUTRndTextureProcedureList@@0@Z // STUB: SHH360 0x828872c8
+// FUNCTION: SHH 0x110732b0 ?SetAllocLength@?$TArray@PAUTRndTextureProcedureList@@@@QAEXH@Z // STUB: SHH360 0x82887370
+// FUNCTION: SHH 0x11073460 ?At@?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@QAEAAUProcedureListTemplate@TRndTextureProcedureManager@@H@Z // STUB: SHH360 0x828861e8
+// FUNCTION: SHH 0x11073550 ?Erase@?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@QAEXPAUProcedureListTemplate@TRndTextureProcedureManager@@0@Z // STUB: SHH360 0x82887e18
+// FUNCTION: SHH 0x11073660 ?SetAllocLength@?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@QAEXH@Z // STUB: SHH360 0x82887f10
+// FUNCTION: SHH 0x11073840 ?Expand@?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@AAEXH@Z // STUB: SHH360 0x82888078
+// FUNCTION: SHH 0x110738e0 ?MoveToNewBuffer@?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@AAEXXZ // STUB: SHH360 0x82888120
+// FUNCTION: SHH 0x110739d0 ??$Destroy@PAUProcedureListTemplate@TRndTextureProcedureManager@@@opt@@YAXPAUProcedureListTemplate@TRndTextureProcedureManager@@0@Z // STUB: SHH360 0x828875c0
+// FUNCTION: SHH 0x11073a40 ?Expand@?$TArray@UAssociation@TRndTextureProcedureManager@@@@AAEXH@Z // STUB: SHH360 0x82887cb8
+// FUNCTION: SHH 0x11073ae0 ?Allocate@?$TArray@UAssociation@TRndTextureProcedureManager@@@@CAPAUAssociation@TRndTextureProcedureManager@@H@Z // STUB: SHH360 0x828862d0
+// FUNCTION: SHH 0x11073b30 ?MoveToNewBuffer@?$TArray@UAssociation@TRndTextureProcedureManager@@@@AAEXXZ // STUB: SHH360 0x82887d60
+// FUNCTION: SHH 0x11073c10 ?Expand@?$TArray@PAUTRndTextureProcedureList@@@@AAEXH@Z // STUB: SHH360 0x82887488
+// FUNCTION: SHH 0x11073cb0 ?Allocate@?$TArray@PAUTRndTextureProcedureList@@@@CAPAPAUTRndTextureProcedureList@@H@Z // STUB: SHH360 0x82886308
+// FUNCTION: SHH 0x11073d00 ?MoveToNewBuffer@?$TArray@PAUTRndTextureProcedureList@@@@AAEXXZ // STUB: SHH360 0x82887530
+// FUNCTION: SHH 0x11073db0 ?Allocate@?$TArray@UProcedureListTemplate@TRndTextureProcedureManager@@@@CAPAUProcedureListTemplate@TRndTextureProcedureManager@@H@Z // STUB: SHH360 0x82886338
+// FUNCTION: SHH 0x11073e00 ??$Move@PAUProcedureListTemplate@TRndTextureProcedureManager@@PAU12@@opt@@YAXPAUProcedureListTemplate@TRndTextureProcedureManager@@00@Z // STUB: SHH360 0x828876d0

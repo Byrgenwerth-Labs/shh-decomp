@@ -21,7 +21,7 @@
 
 struct ICharacter;
 struct ITeleportTarget : public IEntity /* +0x0 */ {
-	INSTANCE_DECLARE(ITeleportTarget, IEntity, true) // FUNCTION: SHH 0x10381ac0 // FUNCTION: SHH 0x10381af0 // FUNCTION: SHH 0x10381b80 // FUNCTION: SHH 0x10381bb0 // FUNCTION: SHH 0x10381bd0
+	INSTANCE_DECLARE(ITeleportTarget, IEntity, true) // FUNCTION: SHH 0x10381ac0 // FUNCTION: SHH 0x10381af0 // FUNCTION: SHH 0x10381b80 // FUNCTION: SHH 0x10381bb0 // FUNCTION: SHH 0x10381bd0 // FUNCTION: SHH360 0x82423f40 // FUNCTION: SHH360 0x82423f78 // FUNCTION: SHH360 0x82424008 // FUNCTION: SHH360 0x82423f28 // FUNCTION: SHH360 0x82423f38
 	bool m_affectRotation; /* +0x220 */
 	bool m_teleportCamera; /* +0x221 */
 	ITeleportTarget(); // iteleport.cpp:27

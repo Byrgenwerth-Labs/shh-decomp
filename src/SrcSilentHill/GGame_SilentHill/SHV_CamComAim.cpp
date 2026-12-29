@@ -56,17 +56,17 @@
 
 
 
-float GetPercentageOfRange(const TCamComAim::TSHVCamComAimPath& path, int index) // FUNCTION: SHH 0x10ceeb00
+float GetPercentageOfRange(const TCamComAim::TSHVCamComAimPath& path, int index) // FUNCTION: SHH 0x10ceeb00 // FUNCTION: SHH360 0x82a51b58
 {
 	return (path.m_dPath[index + 1].m_locationInRange - path.m_dPath[index].m_locationInRange) / (path.m_rangeMax - path.m_rangeMin);
 }
 
-float GetInterpT(const TCamComAim::TSHVCamComAimPath& path, int index) // FUNCTION: SHH 0x10ceeb60
+float GetInterpT(const TCamComAim::TSHVCamComAimPath& path, int index) // FUNCTION: SHH 0x10ceeb60 // FUNCTION: SHH360 0x82a51bb0
 {
 	return path.m_dPath[index + 1].m_locationInRange - path.m_dPath[index].m_locationInRange;
 }
 
-void SetUpInterp(TCameraInterpPRF& interp, const TCamComAim::TSHVCamComAimPath& path, const TArray<TCamComAim::TSHVCamComAimWaypoint> dWaypoints, int index) // FUNCTION: SHH 0x10ceebb0
+void SetUpInterp(TCameraInterpPRF& interp, const TCamComAim::TSHVCamComAimPath& path, const TArray<TCamComAim::TSHVCamComAimWaypoint> dWaypoints, int index) // FUNCTION: SHH 0x10ceebb0 // STUB: SHH360 0x82a53400
 {	TCameraPRF start;
 	TCameraPRF end;
 	TMatrix3 rotationMatrix;
@@ -86,7 +86,7 @@ void SetUpInterp(TCameraInterpPRF& interp, const TCamComAim::TSHVCamComAimPath& 
 
 
 
-TINTERPTYPE GetInterpTypeFromString(const TString& interType) // FUNCTION: SHH 0x10ceef20
+TINTERPTYPE GetInterpTypeFromString(const TString& interType) // FUNCTION: SHH 0x10ceef20 // FUNCTION: SHH360 0x82a50d90
 {
 	for (int i = 0; g_pInterpModes[i]; ++i)
 	{
@@ -100,7 +100,7 @@ TINTERPTYPE GetInterpTypeFromString(const TString& interType) // FUNCTION: SHH 0
 }
 
 
-int CompareSHVCamComAimPathEntry(const TCamComAim::TSHVCamComAimPathPoint* path1, const TCamComAim::TSHVCamComAimPathPoint* path2) // FUNCTION: SHH 0x10ceef80
+int CompareSHVCamComAimPathEntry(const TCamComAim::TSHVCamComAimPathPoint* path1, const TCamComAim::TSHVCamComAimPathPoint* path2) // FUNCTION: SHH 0x10ceef80 // FUNCTION: SHH360 0x82a50e00
 {
 	if (path1->m_locationInRange < path2->m_locationInRange)
 	{
@@ -160,7 +160,7 @@ int CompareSHVCamComAimPathEntry(const TCamComAim::TSHVCamComAimPathPoint* path1
 
 
 
-TCamComAim::TCamComAim() : m_path(0), m_defaultPath(-1), m_pathPointIndex(0), m_bRotatePlayerToFaceCamera(false), m_playerRotationTime(0.0f), m_timer(0.0f), m_scaledRotationTime(10.0f) // FUNCTION: SHH 0x10cef0a0
+TCamComAim::TCamComAim() : m_path(0), m_defaultPath(-1), m_pathPointIndex(0), m_bRotatePlayerToFaceCamera(false), m_playerRotationTime(0.0f), m_timer(0.0f), m_scaledRotationTime(10.0f) // FUNCTION: SHH 0x10cef0a0 // FUNCTION: SHH360 0x82a54830
 {
 }
 
@@ -168,7 +168,7 @@ TCamComAim::TCamComAim() : m_path(0), m_defaultPath(-1), m_pathPointIndex(0), m_
 
 
 
-TCamComAim::~TCamComAim() // FUNCTION: SHH 0x10cef180
+TCamComAim::~TCamComAim() // FUNCTION: SHH 0x10cef180 // FUNCTION: SHH360 0x82a54af0
 {
 }
 
@@ -176,7 +176,7 @@ TCamComAim::~TCamComAim() // FUNCTION: SHH 0x10cef180
 
 
 
-void TCamComAim::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10cef200
+void TCamComAim::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10cef200 // FUNCTION: SHH360 0x82a574a8
 {
 	f.XML_ElementList("Path", m_dPaths, INT_MAX);
 	f.XML_ElementList("Waypoint", m_dWaypoints, INT_MAX);
@@ -204,7 +204,7 @@ void TCamComAim::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10ce
 
 
 
-// FUNCTION: SHH 0x10cef270 ?ModifyCameraData@TCamComAim@@UAEXAAUTCamData@@AAUTControlInput@@_N@Z // MATCH-PENDING: R17, two code-free statements (line 237, after the rotation block) at X360 _d lines 240-244 (no code there; owner ruling 2026-12-11)
+// FUNCTION: SHH 0x10cef270 ?ModifyCameraData@TCamComAim@@UAEXAAUTCamData@@AAUTControlInput@@_N@Z // MATCH-PENDING: R17, two code-free statements (line 237, after the rotation block) at X360 _d lines 240-244 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x82a51bf8
 void TCamComAim::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime)
 {
 
@@ -531,7 +531,7 @@ void TCamComAim::ModifyCameraData(TCamData& modified, TControlInput& input, bool
 
 
 
-void TCamComAim::Trigger() // FUNCTION: SHH 0x10cefba0
+void TCamComAim::Trigger() // FUNCTION: SHH 0x10cefba0 // FUNCTION: SHH360 0x82a562e0
 {
 	ResetVariables();
 }
@@ -545,7 +545,7 @@ void TCamComAim::Trigger() // FUNCTION: SHH 0x10cefba0
 
 
 
-void TCamComAim::UnTrigger() // FUNCTION: SHH 0x10cefbc0
+void TCamComAim::UnTrigger() // FUNCTION: SHH 0x10cefbc0 // FUNCTION: SHH360 0x82a50ea8
 {
 }
 
@@ -558,7 +558,7 @@ void TCamComAim::UnTrigger() // FUNCTION: SHH 0x10cefbc0
 
 
 
-void TCamComAim::Reset(TCamData& camData, float resetTime) // FUNCTION: SHH 0x10cefbd0
+void TCamComAim::Reset(TCamData& camData, float resetTime) // FUNCTION: SHH 0x10cefbd0 // FUNCTION: SHH360 0x82a562e8
 {
 	ResetVariables();
 }
@@ -572,7 +572,7 @@ void TCamComAim::Reset(TCamData& camData, float resetTime) // FUNCTION: SHH 0x10
 
 
 
-void TCamComAim::ResetVariables() // FUNCTION: SHH 0x10cefbf0
+void TCamComAim::ResetVariables() // FUNCTION: SHH 0x10cefbf0 // STUB: SHH360 0x82a556a0
 {
 	ASSERT(m_dPaths.Length() > 0);
 	IObject* pObject = TGO::GetPlayer();
@@ -706,7 +706,7 @@ void TCamComAim::ResetVariables() // FUNCTION: SHH 0x10cefbf0
 
 
 
-void TCamComAim::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10cf07d0
+void TCamComAim::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10cf07d0 // STUB: SHH360 0x82a53ee0
 {
 	IObject* pPlayer = TGO::GetPlayer();
 	if (!pPlayer)
@@ -783,7 +783,7 @@ void TCamComAim::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SH
 
 
 
-void TCamComAim::BlendFinal(bool BlendingIn) // FUNCTION: SHH 0x10cf1730
+void TCamComAim::BlendFinal(bool BlendingIn) // FUNCTION: SHH 0x10cf1730 // FUNCTION: SHH360 0x82a50eb0
 {
 }
 
@@ -796,7 +796,7 @@ void TCamComAim::BlendFinal(bool BlendingIn) // FUNCTION: SHH 0x10cf1730
 
 
 
-void TCamComAim::ReceiveMessage(int MessageId, TScriptMessage* pScriptMessage) // FUNCTION: SHH 0x10cf1740
+void TCamComAim::ReceiveMessage(int MessageId, TScriptMessage* pScriptMessage) // FUNCTION: SHH 0x10cf1740 // STUB: SHH360 0x82a55c10
 {
 	if (pScriptMessage)
 	{
@@ -970,7 +970,7 @@ void TCamComAim::ReceiveMessage(int MessageId, TScriptMessage* pScriptMessage) /
 
 
 
-void TCamComAim::SwitchCameraSettings(const TIDString& SettingsName) // FUNCTION: SHH 0x10cf1e00
+void TCamComAim::SwitchCameraSettings(const TIDString& SettingsName) // FUNCTION: SHH 0x10cf1e00 // FUNCTION: SHH360 0x82a50eb8
 {
 }
 
@@ -993,7 +993,7 @@ void TCamComAim::SwitchCameraSettings(const TIDString& SettingsName) // FUNCTION
 
 
 
-void TCamComAim::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10cf1e10
+void TCamComAim::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10cf1e10 // STUB: SHH360 0x82a52bb8
 {
 	TCameraControlComponentBase::Init(pOwner);
 	for (int i = m_dPaths.Length() - 1; i >= 0; --i)
@@ -1015,7 +1015,7 @@ void TCamComAim::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10cf1e10
 
 
 
-void TCamComAim::TSHVCamComAimWaypoint::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10cf1fc0
+void TCamComAim::TSHVCamComAimWaypoint::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10cf1fc0 // FUNCTION: SHH360 0x82a56128
 {
 	f.XML_Attr("Name", m_name);
 	f.XML_Attr("Pitch", m_pitch);
@@ -1024,12 +1024,12 @@ void TCamComAim::TSHVCamComAimWaypoint::XML_Serialize(TXMLPropertyFormatter& f) 
 }
 
 
-TCamComAim::TSHVCamComAimWaypoint::TSHVCamComAimWaypoint() : m_name(""), m_offset(0.0f, 0.0f, 0.0f), m_pitch(0.0f), m_yaw(0.0f) // FUNCTION: SHH 0x10cf2030
+TCamComAim::TSHVCamComAimWaypoint::TSHVCamComAimWaypoint() : m_name(""), m_offset(0.0f, 0.0f, 0.0f), m_pitch(0.0f), m_yaw(0.0f) // FUNCTION: SHH 0x10cf2030 // FUNCTION: SHH360 0x82a518a0
 {
 }
 
 
-void TCamComAim::TSHVCamComAimPathPoint::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10cf20b0
+void TCamComAim::TSHVCamComAimPathPoint::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10cf20b0 // FUNCTION: SHH360 0x82a54b40
 {
 	f.XML_Attr("WaypointName", m_waypointName);
 	f.XML_Attr("PathLocationInRange", m_locationInRange);
@@ -1037,12 +1037,12 @@ void TCamComAim::TSHVCamComAimPathPoint::XML_Serialize(TXMLPropertyFormatter& f)
 }
 
 
-TCamComAim::TSHVCamComAimPathPoint::TSHVCamComAimPathPoint() : m_waypointName(""), m_locationInRange(0.0f), m_waypointIndex(-1), m_interpName("Linear"), m_eInterpType(ITP_NONE), m_bAlreadyChecked(false) // FUNCTION: SHH 0x10cf2100
+TCamComAim::TSHVCamComAimPathPoint::TSHVCamComAimPathPoint() : m_waypointName(""), m_locationInRange(0.0f), m_waypointIndex(-1), m_interpName("Linear"), m_eInterpType(ITP_NONE), m_bAlreadyChecked(false) // FUNCTION: SHH 0x10cf2100 // FUNCTION: SHH360 0x82a50ec0
 {
 }
 
 
-bool TCamComAim::TSHVCamComAimPathPoint::CheckPathPoint(TArray<TSHVCamComAimWaypoint>& dWaypoints) // FUNCTION: SHH 0x10cf2190
+bool TCamComAim::TSHVCamComAimPathPoint::CheckPathPoint(TArray<TSHVCamComAimWaypoint>& dWaypoints) // FUNCTION: SHH 0x10cf2190 // STUB: SHH360 0x82a52198
 {
 	if (m_bAlreadyChecked)
 		return true;
@@ -1080,7 +1080,7 @@ bool TCamComAim::TSHVCamComAimPathPoint::CheckPathPoint(TArray<TSHVCamComAimWayp
 
 
 
-void TCamComAim::TSHVCamComAimPath::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10cf2470
+void TCamComAim::TSHVCamComAimPath::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10cf2470 // FUNCTION: SHH360 0x82a562f0
 {
 	f.XML_ElementList("PathPoint", m_dPath, INT_MAX);
 	f.XML_Attr("WeaponName", m_weaponName);
@@ -1090,7 +1090,7 @@ void TCamComAim::TSHVCamComAimPath::XML_Serialize(TXMLPropertyFormatter& f) // F
 	f.XML_Attr("RangeMin", m_rangeMin);
 	f.XML_Attr("RangeMax", m_rangeMax);
 }
-bool TCamComAim::TSHVCamComAimPath::CheckPath(TArray<TSHVCamComAimWaypoint>& dWaypoints) // FUNCTION: SHH 0x10cf2510
+bool TCamComAim::TSHVCamComAimPath::CheckPath(TArray<TSHVCamComAimWaypoint>& dWaypoints) // FUNCTION: SHH 0x10cf2510 // FUNCTION: SHH360 0x82a523c0
 {
 	if (m_dPath.Length() == 0)
 	{
@@ -1165,146 +1165,146 @@ bool TCamComAim::TSHVCamComAimPath::CheckPath(TArray<TSHVCamComAimWaypoint>& dWa
 
 
 
-TCamComAim::TSHVCamComAimPath::TSHVCamComAimPath() : m_weaponName(""), m_rangeMin(0.0f), m_rangeMax(0.0f), m_lengthToTarget(1.0f), m_yawSmoothingTime(0.0f), m_collisionSmoothingTime(0.0f), m_bPathValid(true) // FUNCTION: SHH 0x10cf2b20
+TCamComAim::TSHVCamComAimPath::TSHVCamComAimPath() : m_weaponName(""), m_rangeMin(0.0f), m_rangeMax(0.0f), m_lengthToTarget(1.0f), m_yawSmoothingTime(0.0f), m_collisionSmoothingTime(0.0f), m_bPathValid(true) // FUNCTION: SHH 0x10cf2b20 // FUNCTION: SHH360 0x82a53688
 {
 }
 
 
 
 
-// FUNCTION: SHH 0x10cf3f50 ??_GTCamComAim@@UAEPAXI@Z // Body requires reconstruction. 
-// FUNCTION: SHH 0x10cf4d40 ??_G?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@UAEPAXI@Z // Body requires reconstruction. 
-// FUNCTION: SHH 0x10cf4e80 ??_E?$TArray@UTSHVCamComAimPath@TCamComAim@@@@UAEPAXI@Z // Body requires reconstruction. 
-// FUNCTION: SHH 0x10cf4ec0 ??_E?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@UAEPAXI@Z // Body requires reconstruction. 
-// FUNCTION: SHH 0x10cf6570 ??1TSHVCamComAimPath@TCamComAim@@QAE@XZ // Body requires reconstruction. 
-// FUNCTION: SHH 0x10cf65d0 ??1TSHVCamComAimWaypoint@TCamComAim@@QAE@XZ // Body requires reconstruction. 
-// FUNCTION: SHH 0x10cf65f0 ??1TSHVCamComAimPathPoint@TCamComAim@@QAE@XZ // Body requires reconstruction. 
-// FUNCTION: SHH 0x10cf6a50 ??0TSHVCamComAimPathPoint@TCamComAim@@QAE@ABU01@@Z // Body requires reconstruction. 
-// FUNCTION: SHH 0x10cf6b00 ??0TSHVCamComAimPath@TCamComAim@@QAE@ABU01@@Z // Body requires reconstruction. 
-// FUNCTION: SHH 0x10cf6bd0 ??0TSHVCamComAimWaypoint@TCamComAim@@QAE@ABU01@@Z // Body requires reconstruction. 
-// FUNCTION: SHH 0x10cf7ca0 ??4TSHVCamComAimPathPoint@TCamComAim@@QAEAAU01@ABU01@@Z // Body requires reconstruction. 
-// FUNCTION: SHH 0x10cf7d20 ??4TSHVCamComAimPath@TCamComAim@@QAEAAU01@ABU01@@Z // Body requires reconstruction. 
-// FUNCTION: SHH 0x10cf43e0 ??0?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10cf3f50 ??_GTCamComAim@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a54db8
+// FUNCTION: SHH 0x10cf4d40 ??_G?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a53000
+// FUNCTION: SHH 0x10cf4e80 ??_E?$TArray@UTSHVCamComAimPath@TCamComAim@@@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a54650
+// FUNCTION: SHH 0x10cf4ec0 ??_E?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a53050
+// FUNCTION: SHH 0x10cf6570 ??1TSHVCamComAimPath@TCamComAim@@QAE@XZ // Body requires reconstruction.  // FUNCTION: SHH360 0x82a530a0
+// FUNCTION: SHH 0x10cf65d0 ??1TSHVCamComAimWaypoint@TCamComAim@@QAE@XZ // Body requires reconstruction.  // FUNCTION: SHH360 0x82a51490
+// FUNCTION: SHH 0x10cf65f0 ??1TSHVCamComAimPathPoint@TCamComAim@@QAE@XZ // Body requires reconstruction.  // FUNCTION: SHH360 0x82a51498
+// FUNCTION: SHH 0x10cf6a50 ??0TSHVCamComAimPathPoint@TCamComAim@@QAE@ABU01@@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a514f8
+// FUNCTION: SHH 0x10cf6b00 ??0TSHVCamComAimPath@TCamComAim@@QAE@ABU01@@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a54c90
+// FUNCTION: SHH 0x10cf6bd0 ??0TSHVCamComAimWaypoint@TCamComAim@@QAE@ABU01@@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a519d8
+// FUNCTION: SHH 0x10cf7ca0 ??4TSHVCamComAimPathPoint@TCamComAim@@QAEAAU01@ABU01@@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a51640
+// FUNCTION: SHH 0x10cf7d20 ??4TSHVCamComAimPath@TCamComAim@@QAEAAU01@ABU01@@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a54d28
+// FUNCTION: SHH 0x10cf43e0 ??0?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82a54e28
 template TArray<TCamComAim::TSHVCamComAimWaypoint>::TArray(TArray<TCamComAim::TSHVCamComAimWaypoint> const&);
-// FUNCTION: SHH 0x10cf44b0 ??0?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@QAE@XZ
+// FUNCTION: SHH 0x10cf44b0 ??0?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@QAE@XZ // FUNCTION: SHH360 0x82a51028
 template TArray<TCamComAim::TSHVCamComAimWaypoint>::TArray();
-// FUNCTION: SHH 0x10cf4530 ??1?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@UAE@XZ
+// FUNCTION: SHH 0x10cf4530 ??1?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@UAE@XZ // FUNCTION: SHH360 0x82a52ec0
 template TArray<TCamComAim::TSHVCamComAimWaypoint>::~TArray();
-// FUNCTION: SHH 0x10cf4630 ?OnHeapSwitch@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@UAEXXZ
+// FUNCTION: SHH 0x10cf4630 ?OnHeapSwitch@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@UAEXXZ // FUNCTION: SHH360 0x82a51080
 template void TArray<TCamComAim::TSHVCamComAimWaypoint>::OnHeapSwitch();
-// FUNCTION: SHH 0x10cf4670 ?OnHeapReset@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@UAEXXZ
+// FUNCTION: SHH 0x10cf4670 ?OnHeapReset@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@UAEXXZ // FUNCTION: SHH360 0x82a52f68
 template void TArray<TCamComAim::TSHVCamComAimWaypoint>::OnHeapReset();
-// FUNCTION: SHH 0x10cf5440 ?At@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@QAEAAUTSHVCamComAimWaypoint@TCamComAim@@H@Z
+// FUNCTION: SHH 0x10cf5440 ?At@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@QAEAAUTSHVCamComAimWaypoint@TCamComAim@@H@Z // FUNCTION: SHH360 0x82a51370
 template TCamComAim::TSHVCamComAimWaypoint& TArray<TCamComAim::TSHVCamComAimWaypoint>::At(int);
-// FUNCTION: SHH 0x10cf5530 ?At@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@QBEABUTSHVCamComAimWaypoint@TCamComAim@@H@Z
+// FUNCTION: SHH 0x10cf5530 ?At@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@QBEABUTSHVCamComAimWaypoint@TCamComAim@@H@Z // FUNCTION: SHH360 0x82a51400
 template TCamComAim::TSHVCamComAimWaypoint const& TArray<TCamComAim::TSHVCamComAimWaypoint>::At(int) const;
-// FUNCTION: SHH 0x10cf5620 ?Add@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x10cf5620 ?Add@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82a54bb0
 template void TArray<TCamComAim::TSHVCamComAimWaypoint>::Add(TArray<TCamComAim::TSHVCamComAimWaypoint> const&);
-// FUNCTION: SHH 0x10cf68d0 ?SetLength@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@QAEXHABUTSHVCamComAimWaypoint@TCamComAim@@@Z
+// FUNCTION: SHH 0x10cf68d0 ?SetLength@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@QAEXHABUTSHVCamComAimWaypoint@TCamComAim@@@Z // FUNCTION: SHH360 0x82a53c88
 template void TArray<TCamComAim::TSHVCamComAimWaypoint>::SetLength(int, TCamComAim::TSHVCamComAimWaypoint const&);
-// FUNCTION: SHH 0x10cf7750 ?Add@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@QAEHABUTSHVCamComAimWaypoint@TCamComAim@@@Z
+// FUNCTION: SHH 0x10cf7750 ?Add@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@QAEHABUTSHVCamComAimWaypoint@TCamComAim@@@Z // FUNCTION: SHH360 0x82a53d90
 template int TArray<TCamComAim::TSHVCamComAimWaypoint>::Add(TCamComAim::TSHVCamComAimWaypoint const&);
-// FUNCTION: SHH 0x10cf7960 ?Erase@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@QAEXPAUTSHVCamComAimWaypoint@TCamComAim@@0@Z
+// FUNCTION: SHH 0x10cf7960 ?Erase@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@QAEXPAUTSHVCamComAimWaypoint@TCamComAim@@0@Z // FUNCTION: SHH360 0x82a52898
 template void TArray<TCamComAim::TSHVCamComAimWaypoint>::Erase(TCamComAim::TSHVCamComAimWaypoint*, TCamComAim::TSHVCamComAimWaypoint*);
-// FUNCTION: SHH 0x10cf7a90 ?SetAllocLength@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@QAEXH@Z // Record move/copy helper stack layout differs from retail.
+// FUNCTION: SHH 0x10cf7a90 ?SetAllocLength@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@QAEXH@Z // Record move/copy helper stack layout differs from retail. // FUNCTION: SHH360 0x82a53970
 template void TArray<TCamComAim::TSHVCamComAimWaypoint>::SetAllocLength(int);
-// FUNCTION: SHH 0x10cf7c00 ?Expand@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@AAEXH@Z
+// FUNCTION: SHH 0x10cf7c00 ?Expand@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@AAEXH@Z // STUB: SHH360 0x82a53a90
 template void TArray<TCamComAim::TSHVCamComAimWaypoint>::Expand(int);
-// FUNCTION: SHH 0x10cf8250 ?Allocate@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@CAPAUTSHVCamComAimWaypoint@TCamComAim@@H@Z
+// FUNCTION: SHH 0x10cf8250 ?Allocate@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@CAPAUTSHVCamComAimWaypoint@TCamComAim@@H@Z // FUNCTION: SHH360 0x82a51798
 template TCamComAim::TSHVCamComAimWaypoint* TArray<TCamComAim::TSHVCamComAimWaypoint>::Allocate(int);
-// FUNCTION: SHH 0x10cf82a0 ?MoveToNewBuffer@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@AAEXXZ
+// FUNCTION: SHH 0x10cf82a0 ?MoveToNewBuffer@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@AAEXXZ // FUNCTION: SHH360 0x82a53b38
 template void TArray<TCamComAim::TSHVCamComAimWaypoint>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10cf3f90 ??0?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAE@XZ
+// FUNCTION: SHH 0x10cf3f90 ??0?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAE@XZ // FUNCTION: SHH360 0x82a50f28
 template TArray<TCamComAim::TSHVCamComAimPathPoint>::TArray();
-// FUNCTION: SHH 0x10cf4010 ?OnHeapSwitch@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@UAEXXZ
+// FUNCTION: SHH 0x10cf4010 ?OnHeapSwitch@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@UAEXXZ // FUNCTION: SHH360 0x82a50f80
 template void TArray<TCamComAim::TSHVCamComAimPathPoint>::OnHeapSwitch();
-// FUNCTION: SHH 0x10cf4050 ?OnHeapReset@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@UAEXXZ
+// FUNCTION: SHH 0x10cf4050 ?OnHeapReset@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@UAEXXZ // FUNCTION: SHH360 0x82a52e28
 template void TArray<TCamComAim::TSHVCamComAimPathPoint>::OnHeapReset();
-// FUNCTION: SHH 0x10cf4120 ?Sort@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAEXP6AHPBUTSHVCamComAimPathPoint@TCamComAim@@0@Z@Z
+// FUNCTION: SHH 0x10cf4120 ?Sort@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAEXP6AHPBUTSHVCamComAimPathPoint@TCamComAim@@0@Z@Z // FUNCTION: SHH360 0x82a51908
 template void TArray<TCamComAim::TSHVCamComAimPathPoint>::Sort(int (*)(const TCamComAim::TSHVCamComAimPathPoint*, const TCamComAim::TSHVCamComAimPathPoint*));
-// FUNCTION: SHH 0x10cf4d80 ??1?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@UAE@XZ
+// FUNCTION: SHH 0x10cf4d80 ??1?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@UAE@XZ // FUNCTION: SHH360 0x82a52d80
 template TArray<TCamComAim::TSHVCamComAimPathPoint>::~TArray();
-// FUNCTION: SHH 0x10cf4f00 ?At@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAEAAUTSHVCamComAimPathPoint@TCamComAim@@H@Z
+// FUNCTION: SHH 0x10cf4f00 ?At@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAEAAUTSHVCamComAimPathPoint@TCamComAim@@H@Z // FUNCTION: SHH360 0x82a510d0
 template TCamComAim::TSHVCamComAimPathPoint& TArray<TCamComAim::TSHVCamComAimPathPoint>::At(int);
-// FUNCTION: SHH 0x10cf4ff0 ?At@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QBEABUTSHVCamComAimPathPoint@TCamComAim@@H@Z
+// FUNCTION: SHH 0x10cf4ff0 ?At@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QBEABUTSHVCamComAimPathPoint@TCamComAim@@H@Z // FUNCTION: SHH360 0x82a51160
 template TCamComAim::TSHVCamComAimPathPoint const& TArray<TCamComAim::TSHVCamComAimPathPoint>::At(int) const;
-// FUNCTION: SHH 0x10cf50e0 ?Sort@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAEXHHP6AHPBUTSHVCamComAimPathPoint@TCamComAim@@0@Z@Z
+// FUNCTION: SHH 0x10cf50e0 ?Sort@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAEXHHP6AHPBUTSHVCamComAimPathPoint@TCamComAim@@0@Z@Z // FUNCTION: SHH360 0x82a511f0
 template void TArray<TCamComAim::TSHVCamComAimPathPoint>::Sort(int, int, int (*)(const TCamComAim::TSHVCamComAimPathPoint*, const TCamComAim::TSHVCamComAimPathPoint*));
-// FUNCTION: SHH 0x10cf6650 ?SetLength@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAEXHABUTSHVCamComAimPathPoint@TCamComAim@@@Z
+// FUNCTION: SHH 0x10cf6650 ?SetLength@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAEXHABUTSHVCamComAimPathPoint@TCamComAim@@@Z // FUNCTION: SHH360 0x82a53728
 template void TArray<TCamComAim::TSHVCamComAimPathPoint>::SetLength(int, TCamComAim::TSHVCamComAimPathPoint const&);
-// FUNCTION: SHH 0x10cf6c60 ??0?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10cf6c60 ??0?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82a54720
 template TArray<TCamComAim::TSHVCamComAimPathPoint>::TArray(TArray<TCamComAim::TSHVCamComAimPathPoint> const&);
-// FUNCTION: SHH 0x10cf6d30 ?Add@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAEHABUTSHVCamComAimPathPoint@TCamComAim@@@Z
+// FUNCTION: SHH 0x10cf6d30 ?Add@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAEHABUTSHVCamComAimPathPoint@TCamComAim@@@Z // FUNCTION: SHH360 0x82a53888
 template int TArray<TCamComAim::TSHVCamComAimPathPoint>::Add(TCamComAim::TSHVCamComAimPathPoint const&);
-// FUNCTION: SHH 0x10cf6f10 ?Erase@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAEXPAUTSHVCamComAimPathPoint@TCamComAim@@0@Z
+// FUNCTION: SHH 0x10cf6f10 ?Erase@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAEXPAUTSHVCamComAimPathPoint@TCamComAim@@0@Z // FUNCTION: SHH360 0x82a52788
 template void TArray<TCamComAim::TSHVCamComAimPathPoint>::Erase(TCamComAim::TSHVCamComAimPathPoint*, TCamComAim::TSHVCamComAimPathPoint*);
-// FUNCTION: SHH 0x10cf7000 ?SetAllocLength@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAEXH@Z
+// FUNCTION: SHH 0x10cf7000 ?SetAllocLength@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAEXH@Z // FUNCTION: SHH360 0x82a53138
 template void TArray<TCamComAim::TSHVCamComAimPathPoint>::SetAllocLength(int);
-// FUNCTION: SHH 0x10cf7170 ?Expand@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@AAEXH@Z
+// FUNCTION: SHH 0x10cf7170 ?Expand@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@AAEXH@Z // STUB: SHH360 0x82a53258
 template void TArray<TCamComAim::TSHVCamComAimPathPoint>::Expand(int);
-// FUNCTION: SHH 0x10cf7dc0 ??4?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10cf7dc0 ??4?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82a54790
 template TArray<TCamComAim::TSHVCamComAimPathPoint>& TArray<TCamComAim::TSHVCamComAimPathPoint>::operator=(TArray<TCamComAim::TSHVCamComAimPathPoint> const&);
-// FUNCTION: SHH 0x10cf7ea0 ?Add@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x10cf7ea0 ?Add@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82a53e70
 template void TArray<TCamComAim::TSHVCamComAimPathPoint>::Add(TArray<TCamComAim::TSHVCamComAimPathPoint> const&);
-// FUNCTION: SHH 0x10cf7f30 ?Allocate@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@CAPAUTSHVCamComAimPathPoint@TCamComAim@@H@Z
+// FUNCTION: SHH 0x10cf7f30 ?Allocate@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@CAPAUTSHVCamComAimPathPoint@TCamComAim@@H@Z // FUNCTION: SHH360 0x82a51740
 template TCamComAim::TSHVCamComAimPathPoint* TArray<TCamComAim::TSHVCamComAimPathPoint>::Allocate(int);
-// FUNCTION: SHH 0x10cf7f80 ?MoveToNewBuffer@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@AAEXXZ
+// FUNCTION: SHH 0x10cf7f80 ?MoveToNewBuffer@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@AAEXXZ // FUNCTION: SHH360 0x82a53300
 template void TArray<TCamComAim::TSHVCamComAimPathPoint>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10cf83e0 ?Reset@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAEXXZ
+// FUNCTION: SHH 0x10cf83e0 ?Reset@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAEXXZ // FUNCTION: SHH360 0x82a52a08
 template void TArray<TCamComAim::TSHVCamComAimPathPoint>::Reset();
-// FUNCTION: SHH 0x10cf4150 ??0?$TArray@UTSHVCamComAimPath@TCamComAim@@@@QAE@XZ
+// FUNCTION: SHH 0x10cf4150 ??0?$TArray@UTSHVCamComAimPath@TCamComAim@@@@QAE@XZ // FUNCTION: SHH360 0x82a50fa8
 template TArray<TCamComAim::TSHVCamComAimPath>::TArray();
-// FUNCTION: SHH 0x10cf41d0 ??1?$TArray@UTSHVCamComAimPath@TCamComAim@@@@UAE@XZ
+// FUNCTION: SHH 0x10cf41d0 ??1?$TArray@UTSHVCamComAimPath@TCamComAim@@@@UAE@XZ // FUNCTION: SHH360 0x82a54520
 template TArray<TCamComAim::TSHVCamComAimPath>::~TArray();
-// FUNCTION: SHH 0x10cf42d0 ?OnHeapSwitch@?$TArray@UTSHVCamComAimPath@TCamComAim@@@@UAEXXZ
+// FUNCTION: SHH 0x10cf42d0 ?OnHeapSwitch@?$TArray@UTSHVCamComAimPath@TCamComAim@@@@UAEXXZ // FUNCTION: SHH360 0x82a51000
 template void TArray<TCamComAim::TSHVCamComAimPath>::OnHeapSwitch();
-// FUNCTION: SHH 0x10cf4310 ?OnHeapReset@?$TArray@UTSHVCamComAimPath@TCamComAim@@@@UAEXXZ
+// FUNCTION: SHH 0x10cf4310 ?OnHeapReset@?$TArray@UTSHVCamComAimPath@TCamComAim@@@@UAEXXZ // FUNCTION: SHH360 0x82a545c0
 template void TArray<TCamComAim::TSHVCamComAimPath>::OnHeapReset();
-// FUNCTION: SHH 0x10cf52a0 ?At@?$TArray@UTSHVCamComAimPath@TCamComAim@@@@QAEAAUTSHVCamComAimPath@TCamComAim@@H@Z
+// FUNCTION: SHH 0x10cf52a0 ?At@?$TArray@UTSHVCamComAimPath@TCamComAim@@@@QAEAAUTSHVCamComAimPath@TCamComAim@@H@Z // FUNCTION: SHH360 0x82a512c0
 template TCamComAim::TSHVCamComAimPath& TArray<TCamComAim::TSHVCamComAimPath>::At(int);
-// FUNCTION: SHH 0x10cf6790 ?SetLength@?$TArray@UTSHVCamComAimPath@TCamComAim@@@@QAEXHABUTSHVCamComAimPath@TCamComAim@@@Z
+// FUNCTION: SHH 0x10cf6790 ?SetLength@?$TArray@UTSHVCamComAimPath@TCamComAim@@@@QAEXHABUTSHVCamComAimPath@TCamComAim@@@Z // FUNCTION: SHH360 0x82a56fc0
 template void TArray<TCamComAim::TSHVCamComAimPath>::SetLength(int, TCamComAim::TSHVCamComAimPath const&);
-// FUNCTION: SHH 0x10cf7210 ?Add@?$TArray@UTSHVCamComAimPath@TCamComAim@@@@QAEHABUTSHVCamComAimPath@TCamComAim@@@Z
+// FUNCTION: SHH 0x10cf7210 ?Add@?$TArray@UTSHVCamComAimPath@TCamComAim@@@@QAEHABUTSHVCamComAimPath@TCamComAim@@@Z // FUNCTION: SHH360 0x82a57080
 template int TArray<TCamComAim::TSHVCamComAimPath>::Add(TCamComAim::TSHVCamComAimPath const&);
-// FUNCTION: SHH 0x10cf7450 ?Erase@?$TArray@UTSHVCamComAimPath@TCamComAim@@@@QAEXPAUTSHVCamComAimPath@TCamComAim@@0@Z
+// FUNCTION: SHH 0x10cf7450 ?Erase@?$TArray@UTSHVCamComAimPath@TCamComAim@@@@QAEXPAUTSHVCamComAimPath@TCamComAim@@0@Z // FUNCTION: SHH360 0x82a554e8
 template void TArray<TCamComAim::TSHVCamComAimPath>::Erase(TCamComAim::TSHVCamComAimPath*, TCamComAim::TSHVCamComAimPath*);
-// FUNCTION: SHH 0x10cf7540 ?SetAllocLength@?$TArray@UTSHVCamComAimPath@TCamComAim@@@@QAEXH@Z
+// FUNCTION: SHH 0x10cf7540 ?SetAllocLength@?$TArray@UTSHVCamComAimPath@TCamComAim@@@@QAEXH@Z // FUNCTION: SHH360 0x82a56a10
 template void TArray<TCamComAim::TSHVCamComAimPath>::SetAllocLength(int);
-// FUNCTION: SHH 0x10cf76b0 ?Expand@?$TArray@UTSHVCamComAimPath@TCamComAim@@@@AAEXH@Z
+// FUNCTION: SHH 0x10cf76b0 ?Expand@?$TArray@UTSHVCamComAimPath@TCamComAim@@@@AAEXH@Z // STUB: SHH360 0x82a56b28
 template void TArray<TCamComAim::TSHVCamComAimPath>::Expand(int);
-// FUNCTION: SHH 0x10cf80c0 ?Allocate@?$TArray@UTSHVCamComAimPath@TCamComAim@@@@CAPAUTSHVCamComAimPath@TCamComAim@@H@Z
+// FUNCTION: SHH 0x10cf80c0 ?Allocate@?$TArray@UTSHVCamComAimPath@TCamComAim@@@@CAPAUTSHVCamComAimPath@TCamComAim@@H@Z // FUNCTION: SHH360 0x82a51770
 template TCamComAim::TSHVCamComAimPath* TArray<TCamComAim::TSHVCamComAimPath>::Allocate(int);
-// FUNCTION: SHH 0x10cf8110 ?MoveToNewBuffer@?$TArray@UTSHVCamComAimPath@TCamComAim@@@@AAEXXZ
+// FUNCTION: SHH 0x10cf8110 ?MoveToNewBuffer@?$TArray@UTSHVCamComAimPath@TCamComAim@@@@AAEXXZ // FUNCTION: SHH360 0x82a56bd0
 template void TArray<TCamComAim::TSHVCamComAimPath>::MoveToNewBuffer();
 
 
-// FUNCTION: SHH 0x10cf4740 ??$XML_ElementList@UTSHVCamComAimPath@TCamComAim@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTSHVCamComAimPath@TCamComAim@@@@H@Z
-// FUNCTION: SHH 0x10cf4940 ??$XML_ElementList@UTSHVCamComAimWaypoint@TCamComAim@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@H@Z // Waypoint list formatter dispatch reserves 96 fewer frame bytes than retail.
-// FUNCTION: SHH 0x10cf4b40 ??$XML_ElementList@UTSHVCamComAimPathPoint@TCamComAim@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@H@Z
+// FUNCTION: SHH 0x10cf4740 ??$XML_ElementList@UTSHVCamComAimPath@TCamComAim@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTSHVCamComAimPath@TCamComAim@@@@H@Z // STUB: SHH360 0x82a57408
+// FUNCTION: SHH 0x10cf4940 ??$XML_ElementList@UTSHVCamComAimWaypoint@TCamComAim@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@H@Z // Waypoint list formatter dispatch reserves 96 fewer frame bytes than retail. // STUB: SHH360 0x82a56c60
+// FUNCTION: SHH 0x10cf4b40 ??$XML_ElementList@UTSHVCamComAimPathPoint@TCamComAim@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@H@Z // STUB: SHH360 0x82a561b8
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_ElementList<TCamComAim::TSHVCamComAimPathPoint>(char const*, TArray<TCamComAim::TSHVCamComAimPathPoint>&, int);
-// FUNCTION: SHH 0x10cf51f0 ??$Destroy@PAUTSHVCamComAimPathPoint@TCamComAim@@@opt@@YAXPAUTSHVCamComAimPathPoint@TCamComAim@@0@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10cf5390 ??$Destroy@PAUTSHVCamComAimPath@TCamComAim@@@opt@@YAXPAUTSHVCamComAimPath@TCamComAim@@0@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10cf56b0 ??$Destroy@PAUTSHVCamComAimWaypoint@TCamComAim@@@opt@@YAXPAUTSHVCamComAimWaypoint@TCamComAim@@0@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10cf5710 ??$XML_ElementList@UTSHVCamComAimPath@TCamComAim@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSHVCamComAimPath@TCamComAim@@@@H@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10cf58d0 ??$XML_ElementList@UTSHVCamComAimPath@TCamComAim@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSHVCamComAimPath@TCamComAim@@@@H@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10cf5a10 ??$XML_ElementList@UTSHVCamComAimPath@TCamComAim@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSHVCamComAimPath@TCamComAim@@@@H@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10cf5be0 ??$XML_ElementList@UTSHVCamComAimWaypoint@TCamComAim@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@H@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10cf5db0 ??$XML_ElementList@UTSHVCamComAimWaypoint@TCamComAim@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@H@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10cf5f00 ??$XML_ElementList@UTSHVCamComAimWaypoint@TCamComAim@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@H@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10cf60d0 ??$XML_ElementList@UTSHVCamComAimPathPoint@TCamComAim@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@H@Z // Not emitted by the reconstructed callers.
+// FUNCTION: SHH 0x10cf51f0 ??$Destroy@PAUTSHVCamComAimPathPoint@TCamComAim@@@opt@@YAXPAUTSHVCamComAimPathPoint@TCamComAim@@0@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a52728
+// FUNCTION: SHH 0x10cf5390 ??$Destroy@PAUTSHVCamComAimPath@TCamComAim@@@opt@@YAXPAUTSHVCamComAimPath@TCamComAim@@0@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a53c18
+// FUNCTION: SHH 0x10cf56b0 ??$Destroy@PAUTSHVCamComAimWaypoint@TCamComAim@@@opt@@YAXPAUTSHVCamComAimWaypoint@TCamComAim@@0@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a52758
+// FUNCTION: SHH 0x10cf5710 ??$XML_ElementList@UTSHVCamComAimPath@TCamComAim@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSHVCamComAimPath@TCamComAim@@@@H@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a572b8
+// FUNCTION: SHH 0x10cf58d0 ??$XML_ElementList@UTSHVCamComAimPath@TCamComAim@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSHVCamComAimPath@TCamComAim@@@@H@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a57158
+// FUNCTION: SHH 0x10cf5a10 ??$XML_ElementList@UTSHVCamComAimPath@TCamComAim@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSHVCamComAimPath@TCamComAim@@@@H@Z // Awaiting the owning inline or template body. // STUB: SHH360 0x82a56d00
+// FUNCTION: SHH 0x10cf5be0 ??$XML_ElementList@UTSHVCamComAimWaypoint@TCamComAim@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@H@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a563b8
+// FUNCTION: SHH 0x10cf5db0 ??$XML_ElementList@UTSHVCamComAimWaypoint@TCamComAim@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@H@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a565a0
+// FUNCTION: SHH 0x10cf5f00 ??$XML_ElementList@UTSHVCamComAimWaypoint@TCamComAim@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@H@Z // Awaiting the owning inline or template body. // STUB: SHH360 0x82a56748
+// FUNCTION: SHH 0x10cf60d0 ??$XML_ElementList@UTSHVCamComAimPathPoint@TCamComAim@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@H@Z // Not emitted by the reconstructed callers. // FUNCTION: SHH360 0x82a54e98
 template void TXMLPropertyTextStreamReader::XML_ElementList<TCamComAim::TSHVCamComAimPathPoint>(TXMLPropertyFormatter&, char const*, TArray<TCamComAim::TSHVCamComAimPathPoint>&, int);
-// FUNCTION: SHH 0x10cf6270 ??$XML_ElementList@UTSHVCamComAimPathPoint@TCamComAim@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@H@Z // Not emitted by the reconstructed callers.
+// FUNCTION: SHH 0x10cf6270 ??$XML_ElementList@UTSHVCamComAimPathPoint@TCamComAim@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@H@Z // Not emitted by the reconstructed callers. // FUNCTION: SHH360 0x82a55078
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TCamComAim::TSHVCamComAimPathPoint>(TXMLPropertyFormatter&, char const*, TArray<TCamComAim::TSHVCamComAimPathPoint>&, int);
-// FUNCTION: SHH 0x10cf63a0 ??$XML_ElementList@UTSHVCamComAimPathPoint@TCamComAim@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@H@Z // Not emitted by the reconstructed callers.
+// FUNCTION: SHH 0x10cf63a0 ??$XML_ElementList@UTSHVCamComAimPathPoint@TCamComAim@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@H@Z // Not emitted by the reconstructed callers. // STUB: SHH360 0x82a55210
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TCamComAim::TSHVCamComAimPathPoint>(TXMLPropertyFormatter&, char const*, TArray<TCamComAim::TSHVCamComAimPathPoint>&, int);
-// FUNCTION: SHH 0x10cf6a10 ??$Add@PBUTSHVCamComAimWaypoint@TCamComAim@@@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@QAEXPBUTSHVCamComAimWaypoint@TCamComAim@@0@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10cf8000 ??$UninitializedCopy@PAUTSHVCamComAimPathPoint@TCamComAim@@PAU12@@opt@@YAXPAUTSHVCamComAimPathPoint@TCamComAim@@00@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10cf8190 ??$UninitializedCopy@PAUTSHVCamComAimPath@TCamComAim@@PAU12@@opt@@YAXPAUTSHVCamComAimPath@TCamComAim@@00@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10cf8320 ??$UninitializedCopy@PAUTSHVCamComAimWaypoint@TCamComAim@@PAU12@@opt@@YAXPAUTSHVCamComAimWaypoint@TCamComAim@@00@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10cf84a0 ??$Add@PBUTSHVCamComAimPathPoint@TCamComAim@@@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAEXPBUTSHVCamComAimPathPoint@TCamComAim@@0@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10cf84e0 ??$MoveOpt@PAUTSHVCamComAimPathPoint@TCamComAim@@PAU12@@detail@opt@@YAXPAUTSHVCamComAimPathPoint@TCamComAim@@00U?$IsPODTag@$0A@@01@@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10cf85d0 ??$MoveOpt@PAUTSHVCamComAimPath@TCamComAim@@PAU12@@detail@opt@@YAXPAUTSHVCamComAimPath@TCamComAim@@00U?$IsPODTag@$0A@@01@@Z // Awaiting the owning inline or template body.
-// FUNCTION: SHH 0x10cf86c0 ??$MoveOpt@PAUTSHVCamComAimWaypoint@TCamComAim@@PAU12@@detail@opt@@YAXPAUTSHVCamComAimWaypoint@TCamComAim@@00U?$IsPODTag@$0A@@01@@Z // Awaiting the owning inline or template body.
+// FUNCTION: SHH 0x10cf6a10 ??$Add@PBUTSHVCamComAimWaypoint@TCamComAim@@@?$TArray@UTSHVCamComAimWaypoint@TCamComAim@@@@QAEXPBUTSHVCamComAimWaypoint@TCamComAim@@0@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a546e0
+// FUNCTION: SHH 0x10cf8000 ??$UninitializedCopy@PAUTSHVCamComAimPathPoint@TCamComAim@@PAU12@@opt@@YAXPAUTSHVCamComAimPathPoint@TCamComAim@@00@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a529a8
+// FUNCTION: SHH 0x10cf8190 ??$UninitializedCopy@PAUTSHVCamComAimPath@TCamComAim@@PAU12@@opt@@YAXPAUTSHVCamComAimPath@TCamComAim@@00@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a56260
+// FUNCTION: SHH 0x10cf8320 ??$UninitializedCopy@PAUTSHVCamComAimWaypoint@TCamComAim@@PAU12@@opt@@YAXPAUTSHVCamComAimWaypoint@TCamComAim@@00@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a533a0
+// FUNCTION: SHH 0x10cf84a0 ??$Add@PBUTSHVCamComAimPathPoint@TCamComAim@@@?$TArray@UTSHVCamComAimPathPoint@TCamComAim@@@@QAEXPBUTSHVCamComAimPathPoint@TCamComAim@@0@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a53bd8
+// FUNCTION: SHH 0x10cf84e0 ??$MoveOpt@PAUTSHVCamComAimPathPoint@TCamComAim@@PAU12@@detail@opt@@YAXPAUTSHVCamComAimPathPoint@TCamComAim@@00U?$IsPODTag@$0A@@01@@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a51ab8
+// FUNCTION: SHH 0x10cf85d0 ??$MoveOpt@PAUTSHVCamComAimPath@TCamComAim@@PAU12@@detail@opt@@YAXPAUTSHVCamComAimPath@TCamComAim@@00U?$IsPODTag@$0A@@01@@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a55640
+// FUNCTION: SHH 0x10cf86c0 ??$MoveOpt@PAUTSHVCamComAimWaypoint@TCamComAim@@PAU12@@detail@opt@@YAXPAUTSHVCamComAimWaypoint@TCamComAim@@00U?$IsPODTag@$0A@@01@@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a52b28
 
 // FUNCTION: SHH 0x10cf2bd0 static ValidateName

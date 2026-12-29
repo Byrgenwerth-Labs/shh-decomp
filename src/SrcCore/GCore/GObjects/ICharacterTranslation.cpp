@@ -49,12 +49,12 @@ static bool L_Debug_FloatDown() // FUNCTION: SHH 0x105851d0 static L_Debug_Float
 		(L_GamepadDebugMode() && IEngine()->Input()->GetDevice(INPUT_DEVICE_CONTROLLER, 0)->GetObjectState(INPUT_OBJECT_BUTTON, 0x11)->m_lOn);
 }
 
-bool ICharacter::IsInputDebugMode() const // FUNCTION: SHH 0x105845b0
+bool ICharacter::IsInputDebugMode() const // FUNCTION: SHH 0x105845b0 // FUNCTION: SHH360 0x825791e0
 {
 	return m_debugInputMode;
 }
 
-void ICharacter::ApplyAnimationDelta(TVector& translation, float& rotationAngle, float t) // FUNCTION: SHH 0x105845d0
+void ICharacter::ApplyAnimationDelta(TVector& translation, float& rotationAngle, float t) // FUNCTION: SHH 0x105845d0 // STUB: SHH360 0x82579758
 {
 	if (m_nTickZeroTranslation)
 	{

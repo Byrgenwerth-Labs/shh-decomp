@@ -9,7 +9,7 @@
 
 struct TArchive;
 
-inline float LinearInterpolate(float x, float a, float b) // FUNCTION: SHH 0x100f9000
+inline float LinearInterpolate(float x, float a, float b) // FUNCTION: SHH 0x100f9000 // FUNCTION: SHH360 0x827dbf30
 {
 	return (b - a) * x + a;
 }
@@ -36,7 +36,7 @@ public:
 	TSplineMaster();
 
 	virtual ~TSplineMaster();
-	virtual int GetType() { return 0; } // FUNCTION: SHH 0x100f8060
+	virtual int GetType() { return 0; } // FUNCTION: SHH 0x100f8060 // FUNCTION: SHH360 0x82c3da68
 	virtual TVector Interpolate(float fPortion, int nStartKnot);
 	void InterpolationAxis(unsigned char axis) { m_eAxisMode = axis; }
 	int GetKnotListSize() { return m_vKnotList.Length(); }
@@ -56,12 +56,12 @@ public:
 
 };
 
-inline bool TSplineMaster::IsEmpty() // FUNCTION: SHH 0x100f7100
+inline bool TSplineMaster::IsEmpty() // FUNCTION: SHH 0x100f7100 // STUB: SHH360 0x827da8b0
 {
 	return m_vKnotList.IsEmpty();
 }
 
-inline TArchive& operator<<(TArchive& archive, TTCBKnot& knot) // FUNCTION: SHH 0x100f9030
+inline TArchive& operator<<(TArchive& archive, TTCBKnot& knot) // FUNCTION: SHH 0x100f9030 // FUNCTION: SHH360 0x82c3e730
 {
 	archive << knot.x;
 	archive << knot.y;

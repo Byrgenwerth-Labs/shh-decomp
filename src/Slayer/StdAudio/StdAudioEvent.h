@@ -50,7 +50,7 @@ struct StdAudioEvent : public StdAudioItem
 	void Reset();
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 };
-inline const char* StdAudioEvent::XML_GetInstName() const // FUNCTION: SHH 0x10c39600
+inline const char* StdAudioEvent::XML_GetInstName() const // FUNCTION: SHH 0x10c39600 // FUNCTION: SHH360 0x82bbf668
 {
 	return XML_GetName();
 }

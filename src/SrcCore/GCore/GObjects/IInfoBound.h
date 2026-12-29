@@ -14,7 +14,7 @@ extern const char* g_dInfoBoundDesc[];
 
 
 struct IInfoBound : public ITriggerBound /* +0x0 */ {
-	INSTANCE_DECLARE(IInfoBound, ITriggerBound, true) // FUNCTION: SHH 0x1035bb80 // FUNCTION: SHH 0x1035bbb0 // FUNCTION: SHH 0x1035bd80 // FUNCTION: SHH 0x1035bdb0 // FUNCTION: SHH 0x1035bdd0
+	INSTANCE_DECLARE(IInfoBound, ITriggerBound, true) // FUNCTION: SHH 0x1035bb80 // FUNCTION: SHH 0x1035bbb0 // FUNCTION: SHH 0x1035bd80 // FUNCTION: SHH 0x1035bdb0 // FUNCTION: SHH 0x1035bdd0 // FUNCTION: SHH360 0x824175d8 // FUNCTION: SHH360 0x82417610 // FUNCTION: SHH360 0x824176a0 // FUNCTION: SHH360 0x82417110 // FUNCTION: SHH360 0x82417120
 	IInfoBound(); // iinfobound.cpp:71
 	virtual void Prop_Serialize(); // override, iinfobound.cpp:78
 	static bool IsInInfoBound(IObject* pObject, unsigned int type, TVector* pvGrabBoundFacing, int* pBoundID, TString* pBoundName); // iinfobound.cpp:86

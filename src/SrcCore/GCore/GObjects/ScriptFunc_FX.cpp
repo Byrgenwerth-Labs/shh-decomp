@@ -55,13 +55,13 @@ namespace scripting { TFXHandle* GetFXHandle(unsigned int& fx); }
 
 
 
-void scripting::TScriptCharacter::FX_ScreenShake(int type, float duration, float strength, float radius, float fallOff) // FUNCTION: SHH 0x105b5eb0
+void scripting::TScriptCharacter::FX_ScreenShake(int type, float duration, float strength, float radius, float fallOff) // FUNCTION: SHH 0x105b5eb0 // FUNCTION: SHH360 0x8259e018
 {
 	TVector zero(0.0f, 0.0f, 0.0f);
 	FX_ScreenShake_common(duration, strength, radius, fallOff, false, zero, zero);
 }
 
-void scripting::TScriptCharacter::FX_ScreenShake_common(float duration, float strength, float radius, float fallOff, bool useDirectionalBias, const TVector& characterRelativeDirectionalBias, const TVector& characterRelativeDirectionalMagnitude) // FUNCTION: SHH 0x105b5f20
+void scripting::TScriptCharacter::FX_ScreenShake_common(float duration, float strength, float radius, float fallOff, bool useDirectionalBias, const TVector& characterRelativeDirectionalBias, const TVector& characterRelativeDirectionalMagnitude) // FUNCTION: SHH 0x105b5f20 // FUNCTION: SHH360 0x8259d920
 {
 	if (ScriptFunc_GetStreamMode())
 		return;
@@ -95,33 +95,33 @@ void scripting::TScriptCharacter::FX_ScreenShake_common(float duration, float st
 
 
 
-void scripting::TScriptCharacter::FX_ScreenShake_directional(float duration, float strength, float radius, float fallOff, const TVector& characterRelativeDirectionalBias, const TVector& characterRelativeDirectionalMagnitude) // FUNCTION: SHH 0x105b6110
+void scripting::TScriptCharacter::FX_ScreenShake_directional(float duration, float strength, float radius, float fallOff, const TVector& characterRelativeDirectionalBias, const TVector& characterRelativeDirectionalMagnitude) // FUNCTION: SHH 0x105b6110 // FUNCTION: SHH360 0x8259da90
 {
 	FX_ScreenShake_common(duration, strength, radius, fallOff, true, characterRelativeDirectionalBias, characterRelativeDirectionalMagnitude);
 }
 
-void scripting::TScriptCharacter::FX_ScreenMotionBlur(float mag, bool instant) // FUNCTION: SHH 0x105b6150 ?FX_ScreenMotionBlur@TScriptCharacter@scripting@@QAEXM_N@Z
+void scripting::TScriptCharacter::FX_ScreenMotionBlur(float mag, bool instant) // FUNCTION: SHH 0x105b6150 ?FX_ScreenMotionBlur@TScriptCharacter@scripting@@QAEXM_N@Z // FUNCTION: SHH360 0x8259d1d8
 {
 	ScriptFunc_GetStreamMode(); // the retail body only makes this call; mag and instant are unused
 }
 
 
 
-void scripting::TScriptCharacter::FX_ScreenFocusBlur(float mag, bool instant) // FUNCTION: SHH 0x105b6170 ?FX_ScreenFocusBlur@TScriptCharacter@scripting@@QAEXM_N@Z
+void scripting::TScriptCharacter::FX_ScreenFocusBlur(float mag, bool instant) // FUNCTION: SHH 0x105b6170 ?FX_ScreenFocusBlur@TScriptCharacter@scripting@@QAEXM_N@Z // FUNCTION: SHH360 0x8259d1e0
 {
 	ScriptFunc_GetStreamMode(); // the retail body only makes this call; mag and instant are unused
 }
 
 
 
-void scripting::TScriptCharacter::FX_PushScreenLightBloom(float r, float g, float b, bool applyFullScreenBlooming, bool applyHighScaleBlooming, bool applyLuminosityCutoff, float luminosityCutoff, float tweenTime, float lifetime) // FUNCTION: SHH 0x105b6190 ?FX_PushScreenLightBloom@TScriptCharacter@scripting@@QAEXMMM_N00MMM@Z
+void scripting::TScriptCharacter::FX_PushScreenLightBloom(float r, float g, float b, bool applyFullScreenBlooming, bool applyHighScaleBlooming, bool applyLuminosityCutoff, float luminosityCutoff, float tweenTime, float lifetime) // FUNCTION: SHH 0x105b6190 ?FX_PushScreenLightBloom@TScriptCharacter@scripting@@QAEXMMM_N00MMM@Z // FUNCTION: SHH360 0x8259d1e8
 {
 	ScriptFunc_GetStreamMode(); // the retail body only makes this call; the parameters are unused
 }
 
 
 
-void scripting::TScriptCharacter::FX_PopScreenLightBloom(float tweenTime) // FUNCTION: SHH 0x105b61b0 ?FX_PopScreenLightBloom@TScriptCharacter@scripting@@QAEXM@Z
+void scripting::TScriptCharacter::FX_PopScreenLightBloom(float tweenTime) // FUNCTION: SHH 0x105b61b0 ?FX_PopScreenLightBloom@TScriptCharacter@scripting@@QAEXM@Z // FUNCTION: SHH360 0x8259d1f0
 {
 	ScriptFunc_GetStreamMode(); // the retail body only makes this call; tweenTime is unused
 }
@@ -129,7 +129,7 @@ void scripting::TScriptCharacter::FX_PopScreenLightBloom(float tweenTime) // FUN
 
 
 
-TFXHandle* scripting::GetFXHandle(unsigned int& fx) // FUNCTION: SHH 0x105b61d0
+TFXHandle* scripting::GetFXHandle(unsigned int& fx) // FUNCTION: SHH 0x105b61d0 // FUNCTION: SHH360 0x8259d1f8
 {
 	if (!fx)
 		return 0;
@@ -139,7 +139,7 @@ TFXHandle* scripting::GetFXHandle(unsigned int& fx) // FUNCTION: SHH 0x105b61d0
 	fx = 0;
 	return 0;
 }
-bool scripting::TScriptCharacter::FX_PreCache(const TIDString& fxId) // FUNCTION: SHH 0x105b6210
+bool scripting::TScriptCharacter::FX_PreCache(const TIDString& fxId) // FUNCTION: SHH 0x105b6210 // FUNCTION: SHH360 0x8259d248
 {
 	if (!IFXHandleManager::PreCacheEffect(fxId))
 	{
@@ -152,7 +152,7 @@ bool scripting::TScriptCharacter::FX_PreCache(const TIDString& fxId) // FUNCTION
 	return true;
 }
 
-bool scripting::TScriptCharacter::FX_SpawnTransient(unsigned int& fx, const TIDString& fxId) // FUNCTION: SHH 0x105b6310
+bool scripting::TScriptCharacter::FX_SpawnTransient(unsigned int& fx, const TIDString& fxId) // FUNCTION: SHH 0x105b6310 // FUNCTION: SHH360 0x8259d318
 {
 	TFXHandle* pOldHandle = GetFXHandle(fx);
 	if (pOldHandle)
@@ -169,7 +169,7 @@ bool scripting::TScriptCharacter::FX_SpawnTransient(unsigned int& fx, const TIDS
 
 
 
-bool scripting::TScriptCharacter::FX_SpawnOwned(unsigned int& fx, const TIDString& fxId) // FUNCTION: SHH 0x105b6380
+bool scripting::TScriptCharacter::FX_SpawnOwned(unsigned int& fx, const TIDString& fxId) // FUNCTION: SHH 0x105b6380 // FUNCTION: SHH360 0x8259d3a0
 {
 	TFXHandle* pOldHandle = GetFXHandle(fx);
 	if (pOldHandle)
@@ -186,7 +186,7 @@ bool scripting::TScriptCharacter::FX_SpawnOwned(unsigned int& fx, const TIDStrin
 
 
 
-void scripting::TScriptCharacter::FX_Destroy(unsigned int& fx) // FUNCTION: SHH 0x105b6400
+void scripting::TScriptCharacter::FX_Destroy(unsigned int& fx) // FUNCTION: SHH 0x105b6400 // FUNCTION: SHH360 0x8259d438
 {
 	TFXHandle* pHandle = GetFXHandle(fx);
 	if (pHandle)
@@ -205,7 +205,7 @@ void scripting::TScriptCharacter::FX_Destroy(unsigned int& fx) // FUNCTION: SHH 
 
 
 
-void scripting::TScriptCharacter::FX_Scale(unsigned int& fx, float scale) // FUNCTION: SHH 0x105b6440
+void scripting::TScriptCharacter::FX_Scale(unsigned int& fx, float scale) // FUNCTION: SHH 0x105b6440 // FUNCTION: SHH360 0x8259d4b0
 {
 	if (ScriptFunc_GetStreamMode())
 		return;
@@ -213,7 +213,7 @@ void scripting::TScriptCharacter::FX_Scale(unsigned int& fx, float scale) // FUN
 		handle->GetFXGroup()->Scale(scale);
 }
 
-void scripting::TScriptCharacter::FX_SendEvent(unsigned int& fx, EParticleEventMsg event) // FUNCTION: SHH 0x105b6490
+void scripting::TScriptCharacter::FX_SendEvent(unsigned int& fx, EParticleEventMsg event) // FUNCTION: SHH 0x105b6490 // FUNCTION: SHH360 0x8259d528
 {
 	if (ScriptFunc_GetStreamMode())
 		return;
@@ -221,7 +221,7 @@ void scripting::TScriptCharacter::FX_SendEvent(unsigned int& fx, EParticleEventM
 		handle->ProcEvent(TFXEvent(event));
 }
 
-void scripting::TScriptCharacter::FX_AttachMesh(unsigned int& fx, int objectId, const TIDString& meshName) // FUNCTION: SHH 0x105b64e0
+void scripting::TScriptCharacter::FX_AttachMesh(unsigned int& fx, int objectId, const TIDString& meshName) // FUNCTION: SHH 0x105b64e0 // FUNCTION: SHH360 0x8259d5a0
 {
 
 	if (TFXHandle* handle = GetFXHandle(fx))
@@ -233,7 +233,7 @@ void scripting::TScriptCharacter::FX_AttachMesh(unsigned int& fx, int objectId, 
 		}
 }
 
-void scripting::TScriptCharacter::FX_AttachBone(unsigned int& fx, const TIDString& boneName, bool boneOrientation, int relativeChar) // FUNCTION: SHH 0x105b6550
+void scripting::TScriptCharacter::FX_AttachBone(unsigned int& fx, const TIDString& boneName, bool boneOrientation, int relativeChar) // FUNCTION: SHH 0x105b6550 // FUNCTION: SHH360 0x8259e058
 {
 
 
@@ -262,7 +262,7 @@ void scripting::TScriptCharacter::FX_AttachBone(unsigned int& fx, const TIDStrin
 
 }
 
-void scripting::TScriptCharacter::FX_AttachAttachment(unsigned int& fx, int objectId, const TIDString& attachmentName) // FUNCTION: SHH 0x105b6690
+void scripting::TScriptCharacter::FX_AttachAttachment(unsigned int& fx, int objectId, const TIDString& attachmentName) // FUNCTION: SHH 0x105b6690 // FUNCTION: SHH360 0x8259d638
 {
 
 	if (TFXHandle* handle = GetFXHandle(fx))
@@ -274,19 +274,19 @@ void scripting::TScriptCharacter::FX_AttachAttachment(unsigned int& fx, int obje
 		}
 }
 
-void scripting::TScriptCharacter::FX_AttachStripAttachment(unsigned int& fx, const char* stripName, const TIDString& attachmentName, const char* bindingName) // FUNCTION: SHH 0x105b6700
+void scripting::TScriptCharacter::FX_AttachStripAttachment(unsigned int& fx, const char* stripName, const TIDString& attachmentName, const char* bindingName) // FUNCTION: SHH 0x105b6700 // FUNCTION: SHH360 0x8259d6c8
 {
 }
 
 
 
-void scripting::TScriptCharacter::FX_AttachStripBone(unsigned int& fx, const char* stripName, const TIDString& boneName, const char* bindingName) // FUNCTION: SHH 0x105b6710
+void scripting::TScriptCharacter::FX_AttachStripBone(unsigned int& fx, const char* stripName, const TIDString& boneName, const char* bindingName) // FUNCTION: SHH 0x105b6710 // FUNCTION: SHH360 0x8259d6d0
 {
 }
 
 
 
-void scripting::TScriptCharacter::FX_SetOffset(unsigned int& fx, float offsetX, float offsetY, float offsetZ, float yaw, float pitch, float roll, int axis) // FUNCTION: SHH 0x105b6720
+void scripting::TScriptCharacter::FX_SetOffset(unsigned int& fx, float offsetX, float offsetY, float offsetZ, float yaw, float pitch, float roll, int axis) // FUNCTION: SHH 0x105b6720 // FUNCTION: SHH360 0x8259daa0
 {
 	if (TFXHandle* handle = GetFXHandle(fx))
 	{
@@ -314,7 +314,7 @@ void scripting::TScriptCharacter::FX_SetOffset(unsigned int& fx, float offsetX, 
 
 
 
-void scripting::TScriptCharacter::FX_KillParticles(unsigned int& fx) // FUNCTION: SHH 0x105b6cb0
+void scripting::TScriptCharacter::FX_KillParticles(unsigned int& fx) // FUNCTION: SHH 0x105b6cb0 // FUNCTION: SHH360 0x8259d6d8
 {
 
 	if (TFXHandle* handle = GetFXHandle(fx))
@@ -322,7 +322,7 @@ void scripting::TScriptCharacter::FX_KillParticles(unsigned int& fx) // FUNCTION
 			handle->GetFXGroup()->KillParticles();
 }
 
-void scripting::TScriptCharacter::FX_SetProgram(unsigned int& fx, int programIndex, float value) // FUNCTION: SHH 0x105b6d00
+void scripting::TScriptCharacter::FX_SetProgram(unsigned int& fx, int programIndex, float value) // FUNCTION: SHH 0x105b6d00 // FUNCTION: SHH360 0x8259d748
 {
 	TFXHandle* pHandle = GetFXHandle(fx);
 	if (pHandle)
@@ -330,7 +330,7 @@ void scripting::TScriptCharacter::FX_SetProgram(unsigned int& fx, int programInd
 }
 
 
-void scripting::TScriptCharacter::Death_Play(int delayTicks) // FUNCTION: SHH 0x105b6d40
+void scripting::TScriptCharacter::Death_Play(int delayTicks) // FUNCTION: SHH 0x105b6d40 // FUNCTION: SHH360 0x8259d7b8
 {
 	if (ScriptFunc_GetStreamMode())
 		return;
@@ -355,7 +355,7 @@ void scripting::TScriptCharacter::Death_Play(int delayTicks) // FUNCTION: SHH 0x
 	m_scriptData->pCharacter->InstantKill(NULL);
 }
 
-void scripting::TScriptCharacter::StripFX_PreCache(const char* texture) // FUNCTION: SHH 0x105b6e00
+void scripting::TScriptCharacter::StripFX_PreCache(const char* texture) // FUNCTION: SHH 0x105b6e00 // FUNCTION: SHH360 0x8259d890
 {
 	if (!IStripFX::PreCache(texture, 0))
 	{
@@ -363,7 +363,7 @@ void scripting::TScriptCharacter::StripFX_PreCache(const char* texture) // FUNCT
 	}
 }
 
-void scripting::TScriptCharacter::StripFX_Trigger(int stripID) // FUNCTION: SHH 0x105b6e90
+void scripting::TScriptCharacter::StripFX_Trigger(int stripID) // FUNCTION: SHH 0x105b6e90 // FUNCTION: SHH360 0x8259e180
 {
 	if (ScriptFunc_GetStreamMode())
 		return;
@@ -374,7 +374,7 @@ void scripting::TScriptCharacter::StripFX_Trigger(int stripID) // FUNCTION: SHH 
 		pStrip->Trigger();
 }
 
-void scripting::TScriptCharacter::StripFX_UnTrigger(int stripID) // FUNCTION: SHH 0x105b6ee0
+void scripting::TScriptCharacter::StripFX_UnTrigger(int stripID) // FUNCTION: SHH 0x105b6ee0 // FUNCTION: SHH360 0x8259e1e0
 {
 	if (ScriptFunc_GetStreamMode())
 		return;
@@ -385,7 +385,7 @@ void scripting::TScriptCharacter::StripFX_UnTrigger(int stripID) // FUNCTION: SH
 		pStrip->UnTrigger();
 }
 
-void scripting::TScriptCharacter::StripFX_ShiftColor(int stripID, float a, float r, float g, float b, float time) // FUNCTION: SHH 0x105b6f30
+void scripting::TScriptCharacter::StripFX_ShiftColor(int stripID, float a, float r, float g, float b, float time) // FUNCTION: SHH 0x105b6f30 // FUNCTION: SHH360 0x8259e240
 {
 	if (ScriptFunc_GetStreamMode())
 		return;
@@ -577,14 +577,14 @@ void scripting::TScriptCharacter::StripFX_ShiftColor(int stripID, float a, float
 
 
 
-void scripting::TScriptCharacter::BindTriggerObjectToSequence(int objectID, scripting::TSequence* seq, int triggerAnimTick, int unTriggerAnimTick, bool triggerOnEnter, bool unTriggerOnExit) // FUNCTION: SHH 0x105b6fc0
+void scripting::TScriptCharacter::BindTriggerObjectToSequence(int objectID, scripting::TSequence* seq, int triggerAnimTick, int unTriggerAnimTick, bool triggerOnEnter, bool unTriggerOnExit) // FUNCTION: SHH 0x105b6fc0 // FUNCTION: SHH360 0x8259d910
 {
 	m_scriptData->pCharacter->BindSequenceTrigger(objectID, seq, triggerAnimTick, unTriggerAnimTick, triggerOnEnter, unTriggerOnExit);
 }
 
 
 
-bool scripting::TScriptCharacter::FX_CreateDecal(const char* templateName, const TAttachmentInfo& srcInfo, TXYZ projDir, float rayLength) // FUNCTION: SHH 0x105b7000
+bool scripting::TScriptCharacter::FX_CreateDecal(const char* templateName, const TAttachmentInfo& srcInfo, TXYZ projDir, float rayLength) // FUNCTION: SHH 0x105b7000 // STUB: SHH360 0x8259dde0
 {
 	TGObjectBind src(srcInfo);
 	if (src.GetType() == TGObjectBind::BT_None)
@@ -608,4 +608,4 @@ bool scripting::TScriptCharacter::FX_CreateDecal(const char* templateName, const
 
 
 
-// FUNCTION: SHH 0x105b77b0 ??$rtti_cast@UIStripFX@@@@YAPAUIStripFX@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x105b77b0 ??$rtti_cast@UIStripFX@@@@YAPAUIStripFX@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8259dfa8

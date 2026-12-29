@@ -47,7 +47,7 @@ struct TSilentHillOptions
 	TSilentHillOptions();
 };
 
-inline TSilentHillOptions::TSilentHillOptions() // FUNCTION: SHH 0x10dee1a0
+inline TSilentHillOptions::TSilentHillOptions() // FUNCTION: SHH 0x10dee1a0 // STUB: SHH360 0x82afdf78
 {
 	m_RenderAHO = false;
 	m_EnableMouseSmoothing = false;

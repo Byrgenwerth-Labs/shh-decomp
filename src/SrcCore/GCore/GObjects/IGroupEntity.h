@@ -4,7 +4,7 @@
 #include "IEntity.h"
 
 struct IGroupEntity : public IEntity /* +0x0 */ {
-	INSTANCE_DECLARE(IGroupEntity, IEntity, false) // FUNCTION: SHH 0x107b9fb0 // FUNCTION: SHH 0x107b9fe0 // FUNCTION: SHH 0x107ba010 // FUNCTION: SHH 0x107ba030
+	INSTANCE_DECLARE(IGroupEntity, IEntity, false) // FUNCTION: SHH 0x107b9fb0 // FUNCTION: SHH 0x107b9fe0 // FUNCTION: SHH 0x107ba010 // FUNCTION: SHH 0x107ba030 // FUNCTION: SHH360 0x826fac48 // FUNCTION: SHH360 0x826fac80 // FUNCTION: SHH360 0x826fa8e8 // FUNCTION: SHH360 0x826fa8f8
 	IGroupEntity(); // igroupentity.cpp:6
 	virtual ~IGroupEntity(); // override, igroupentity.cpp:10
 	virtual void Tick_PreProcess(); // vtbl slot 130, igroupentity.cpp:20

@@ -67,25 +67,25 @@ TIF_Standard* IStandard = &InstStandard;
 
 
 
-void _ErrorToUser(TErrorToUser errorCode, bool checkStandardFileCodes, const TString& userMessage) // FUNCTION: SHH 0x10097e50
+void _ErrorToUser(TErrorToUser errorCode, bool checkStandardFileCodes, const TString& userMessage) // FUNCTION: SHH 0x10097e50 // STUB: SHH360 0x827cb700
 {
 }
 
 
 
-void _Log(const char* pDesc) // FUNCTION: SHH 0x10097e60
+void _Log(const char* pDesc) // FUNCTION: SHH 0x10097e60 // STUB: SHH360 0x827cb708
 {
 }
-void _Trace(const char* pDesc) // FUNCTION: SHH 0x10097e70
+void _Trace(const char* pDesc) // FUNCTION: SHH 0x10097e70 // STUB: SHH360 0x827cb710
 {
 }
-void _Error(const char* pDesc) // FUNCTION: SHH 0x10097e80
+void _Error(const char* pDesc) // FUNCTION: SHH 0x10097e80 // STUB: SHH360 0x827cb718
 {
 }
-void _Warning(TWarningCategory, const char* pDesc) // FUNCTION: SHH 0x10097e90
+void _Warning(TWarningCategory, const char* pDesc) // FUNCTION: SHH 0x10097e90 // STUB: SHH360 0x827cb720
 {
 }
-void _NetLog(const char* category, const char* pDesc) // FUNCTION: SHH 0x10097ea0
+void _NetLog(const char* category, const char* pDesc) // FUNCTION: SHH 0x10097ea0 // STUB: SHH360 0x827cb728
 {
 }
 
@@ -93,7 +93,7 @@ void _NetLog(const char* category, const char* pDesc) // FUNCTION: SHH 0x10097ea
 
 
 
-bool _Abort(const char* pMessage) // FUNCTION: SHH 0x10097eb0
+bool _Abort(const char* pMessage) // FUNCTION: SHH 0x10097eb0 // STUB: SHH360 0x827cb730
 {
 	char buffer[256];
 	if (StrLen(pMessage) < 220)
@@ -117,17 +117,17 @@ bool _Abort(const char* pMessage) // FUNCTION: SHH 0x10097eb0
 
 
 
-const char* _GetRoot() // FUNCTION: SHH 0x10097f40
+const char* _GetRoot() // FUNCTION: SHH 0x10097f40 // STUB: SHH360 0x827cb7b0
 {
 	return rootComponent;
 }
 
-int _GetRootLength() // FUNCTION: SHH 0x10097f50
+int _GetRootLength() // FUNCTION: SHH 0x10097f50 // STUB: SHH360 0x827cb7c0
 {
 	return rootLength;
 }
 
-void _SetRoot(const char* path) // FUNCTION: SHH 0x10097f60
+void _SetRoot(const char* path) // FUNCTION: SHH 0x10097f60 // STUB: SHH360 0x827cb7d0
 {
 	if (rootLocked)
 		return;
@@ -137,7 +137,7 @@ void _SetRoot(const char* path) // FUNCTION: SHH 0x10097f60
 	rootLength = StrLen(rootComponent);
 }
 
-TCrcPathList* _GetPathList() // FUNCTION: SHH 0x10097fa0
+TCrcPathList* _GetPathList() // FUNCTION: SHH 0x10097fa0 // STUB: SHH360 0x827cb828
 {
 	return &tfilenamePathList;
 }
@@ -145,12 +145,12 @@ TCrcPathList* _GetPathList() // FUNCTION: SHH 0x10097fa0
 
 
 
-void _EnableCrashStack(bool bEnable) // FUNCTION: SHH 0x10097fb0
+void _EnableCrashStack(bool bEnable) // FUNCTION: SHH 0x10097fb0 // STUB: SHH360 0x827cb838
 {
 	IStandard->base.m_bEnableCrashStack = bEnable;
 }
 
-void _PushCrashDescription(TCrashDescriptionHelper* pCrashDescriptionHelper, const char* pszDesc, bool bTrace) // FUNCTION: SHH 0x10097fd0
+void _PushCrashDescription(TCrashDescriptionHelper* pCrashDescriptionHelper, const char* pszDesc, bool bTrace) // FUNCTION: SHH 0x10097fd0 // STUB: SHH360 0x827cb848
 {
 	TCriticalSectionLocker locker(TCriticalSection::StdCriticalSection(STD_CRITSEC_GLOBAL));
 
@@ -180,7 +180,7 @@ void _PushCrashDescription(TCrashDescriptionHelper* pCrashDescriptionHelper, con
 	}
 }
 
-void _PopCrashDescription(TCrashDescriptionHelper* pCrashDescriptionHelper) // FUNCTION: SHH 0x10098160
+void _PopCrashDescription(TCrashDescriptionHelper* pCrashDescriptionHelper) // FUNCTION: SHH 0x10098160 // STUB: SHH360 0x827cb958
 {
 	TCriticalSectionLocker locker(TCriticalSection::StdCriticalSection(STD_CRITSEC_GLOBAL));
 
@@ -202,23 +202,23 @@ void _PopCrashDescription(TCrashDescriptionHelper* pCrashDescriptionHelper) // F
 	}
 }
 
-int _GetCrashStackTotal() // FUNCTION: SHH 0x100982d0
+int _GetCrashStackTotal() // FUNCTION: SHH 0x100982d0 // STUB: SHH360 0x827cba50
 {
 	return IStandard->base.m_nCrashStackTotal;
 }
 
-TCrashDescriptionHelper* _GetCrashStackItem(int nIndex) // FUNCTION: SHH 0x100982e0
+TCrashDescriptionHelper* _GetCrashStackItem(int nIndex) // FUNCTION: SHH 0x100982e0 // STUB: SHH360 0x827cba60
 {
 	ASSERT((nIndex >= 0) && (nIndex < IStandard->base.m_nCrashStackTotal));
 	return IStandard->base.m_aCrashDescriptionStack[nIndex];
 }
 
-int _GetTraceStackTotal() // FUNCTION: SHH 0x10098360
+int _GetTraceStackTotal() // FUNCTION: SHH 0x10098360 // STUB: SHH360 0x827cbad8
 {
 	return IStandard->base.m_nTraceStackTotal;
 }
 
-const char* _GetTraceStackItem(int nIndex) // FUNCTION: SHH 0x10098370
+const char* _GetTraceStackItem(int nIndex) // FUNCTION: SHH 0x10098370 // STUB: SHH360 0x827cbae8
 {
 	ASSERT((nIndex >= 0) && (nIndex < TIF_BaseGlobal::eTraceDescriptionStack));
 	return IStandard->base.m_aTraceDescriptionStack[nIndex];
@@ -257,7 +257,7 @@ void _SetCurrentParentDescription(TProfilerDescription* pDescription) // FUNCTIO
 
 
 
-TIF_Standard::TIF_Standard(const TIF_Standard& source) // FUNCTION: SHH 0x100984b0
+TIF_Standard::TIF_Standard(const TIF_Standard& source) // FUNCTION: SHH 0x100984b0 // STUB: SHH360 0x827cbb50
 {
 	StrCpy(desc, source.desc);
 	version = source.version;
@@ -269,7 +269,7 @@ TIF_Standard::TIF_Standard(const TIF_Standard& source) // FUNCTION: SHH 0x100984
 }
 
 
-TIF_Standard::TIF_Standard(int _version, const char* _desc, unsigned int _flags, int strucSize) : fInterfaceLock(false) // FUNCTION: SHH 0x10099c70
+TIF_Standard::TIF_Standard(int _version, const char* _desc, unsigned int _flags, int strucSize) : fInterfaceLock(false) // FUNCTION: SHH 0x10099c70 // STUB: SHH360 0x827cd2c0
 {
 	ASSERTMSG(StrLen(_desc) < sizeof(desc), TString("Desc too long!"));
 	StrCpy(desc, _desc);
@@ -282,14 +282,14 @@ TIF_Standard::TIF_Standard(int _version, const char* _desc, unsigned int _flags,
 		StdInterfaceReset();
 }
 
-TIF_Standard::~TIF_Standard() // FUNCTION: SHH 0x10098520
+TIF_Standard::~TIF_Standard() // FUNCTION: SHH 0x10098520 // STUB: SHH360 0x827cbbc8
 {
 }
 
 
 
 
-bool CmpInterface(const TIF_Standard* i1, const TIF_Standard* i2) // FUNCTION: SHH 0x10098530
+bool CmpInterface(const TIF_Standard* i1, const TIF_Standard* i2) // FUNCTION: SHH 0x10098530 // STUB: SHH360 0x827cbbd8
 {
 	if (i1->version != i2->version)
 		return false;
@@ -297,7 +297,7 @@ bool CmpInterface(const TIF_Standard* i1, const TIF_Standard* i2) // FUNCTION: S
 		return false;
 	return StrCmp(i1->desc, i2->desc) == 0;
 }
-bool CmpInterface(const TIF_Standard* i1, const char* pDesc, int size, int ver) // FUNCTION: SHH 0x10098570
+bool CmpInterface(const TIF_Standard* i1, const char* pDesc, int size, int ver) // FUNCTION: SHH 0x10098570 // STUB: SHH360 0x827cbc40
 {
 	if (i1->version != ver)
 		return false;
@@ -307,19 +307,19 @@ bool CmpInterface(const TIF_Standard* i1, const char* pDesc, int size, int ver) 
 }
 
 
-const TIF_Standard* StdGetInterface() // FUNCTION: SHH 0x100985b0
+const TIF_Standard* StdGetInterface() // FUNCTION: SHH 0x100985b0 // STUB: SHH360 0x827cbc98
 {
 	return IStandard;
 }
-TIF_Standard* StdDupInterface() // FUNCTION: SHH 0x100985c0
+TIF_Standard* StdDupInterface() // FUNCTION: SHH 0x100985c0 // STUB: SHH360 0x827cbca8
 {
 	return new TIF_Standard(*IStandard);
 }
-void StdInterfaceLock(bool fLock) // FUNCTION: SHH 0x10098650
+void StdInterfaceLock(bool fLock) // FUNCTION: SHH 0x10098650 // STUB: SHH360 0x827cbd08
 {
 	IStandard->fInterfaceLock = fLock;
 }
-void StdInterfaceAssign(const TIF_BaseGlobal& source) // FUNCTION: SHH 0x10098670
+void StdInterfaceAssign(const TIF_BaseGlobal& source) // FUNCTION: SHH 0x10098670 // STUB: SHH360 0x827cbd18
 {
 	IStandard->base.m_threadId = Threading_GetCurrentThreadId();
 
@@ -389,7 +389,7 @@ void StdInterfaceAssign(const TIF_BaseGlobal& source) // FUNCTION: SHH 0x1009867
 	}
 }
 
-void StdInterfaceReset() // FUNCTION: SHH 0x10098a20
+void StdInterfaceReset() // FUNCTION: SHH 0x10098a20 // STUB: SHH360 0x827cbfe8
 {
 
 
@@ -443,7 +443,7 @@ void StdInterfaceReset() // FUNCTION: SHH 0x10098a20
 }
 
 
-void StdSetInterface(TIF_Standard* pSrc) // FUNCTION: SHH 0x10098ce0
+void StdSetInterface(TIF_Standard* pSrc) // FUNCTION: SHH 0x10098ce0 // STUB: SHH360 0x827cc1e8
 {
 	ASSERTMSG(pSrc != NULL, TString("Can't have NULL pointer"));
 	IStandard = pSrc;
@@ -551,7 +551,7 @@ namespace STD_UNIQUEID_BJ9000
 {
 // Bob Jenkins' lookup2 hash (public domain).
 #define mix(a,b,c) { a -= b; a -= c; a ^= (c>>13); b -= c; b -= a; b ^= (a<<8); c -= a; c -= b; c ^= (b>>13); a -= b; a -= c; a ^= (c>>12); b -= c; b -= a; b ^= (a<<16); c -= a; c -= b; c ^= (b>>5); a -= b; a -= c; a ^= (c>>3); b -= c; b -= a; b ^= (a<<10); c -= a; c -= b; c ^= (b>>15); }
-unsigned long hash(unsigned char* k, unsigned long length, unsigned long initval) // FUNCTION: SHH 0x10098df0
+unsigned long hash(unsigned char* k, unsigned long length, unsigned long initval) // FUNCTION: SHH 0x10098df0 // STUB: SHH360 0x827cc290
 {
 	register unsigned long a,b,c,len;
 
@@ -866,7 +866,7 @@ static void Permute(unsigned long* ABCD, const unsigned char* block) // FUNCTION
 
 
 
-unsigned char* md4Sum(unsigned char* dst, const unsigned char* src, const unsigned long len) // FUNCTION: SHH 0x10099300
+unsigned char* md4Sum(unsigned char* dst, const unsigned char* src, const unsigned long len) // FUNCTION: SHH 0x10099300 // STUB: SHH360 0x827cc838
 {
 	unsigned char block[64];
 	int j;
@@ -1336,7 +1336,7 @@ struct md5Ctx {
 
 
 
-md5Ctx* md5InitCtx(md5Ctx* ctx) // FUNCTION: SHH 0x10099780
+md5Ctx* md5InitCtx(md5Ctx* ctx) // FUNCTION: SHH 0x10099780 // STUB: SHH360 0x827ccd38
 {
 	ctx->len = 0;
 	ctx->b_used = 0;
@@ -1374,7 +1374,7 @@ md5Ctx* md5InitCtx(md5Ctx* ctx) // FUNCTION: SHH 0x10099780
 
 
 
-md5Ctx* md5SumCtx(md5Ctx* ctx, const unsigned char* src, const unsigned long len) // FUNCTION: SHH 0x100997c0
+md5Ctx* md5SumCtx(md5Ctx* ctx, const unsigned char* src, const unsigned long len) // FUNCTION: SHH 0x100997c0 // STUB: SHH360 0x827ccd78
 {
 	unsigned long i;
 
@@ -1420,7 +1420,7 @@ md5Ctx* md5SumCtx(md5Ctx* ctx, const unsigned char* src, const unsigned long len
 
 
 
-md5Ctx* md5CloseCtx(md5Ctx* ctx, unsigned char* dst) // FUNCTION: SHH 0x10099840
+md5Ctx* md5CloseCtx(md5Ctx* ctx, unsigned char* dst) // FUNCTION: SHH 0x10099840 // STUB: SHH360 0x827ccdf8
 {
 	int i;
 	unsigned long l;
@@ -1508,7 +1508,7 @@ md5Ctx* md5CloseCtx(md5Ctx* ctx, unsigned char* dst) // FUNCTION: SHH 0x10099840
 
 
 
-unsigned char* md5Sum(unsigned char* dst, const unsigned char* src, const unsigned long len) // FUNCTION: SHH 0x10099990
+unsigned char* md5Sum(unsigned char* dst, const unsigned char* src, const unsigned long len) // FUNCTION: SHH 0x10099990 // STUB: SHH360 0x827ccf88
 {
 	md5Ctx ctx[1];
 
@@ -1538,13 +1538,13 @@ unsigned char* md5Sum(unsigned char* dst, const unsigned char* src, const unsign
 
 
 
-unsigned int StdCreateUniqueId(const char* szInput) // FUNCTION: SHH 0x10099dc0
+unsigned int StdCreateUniqueId(const char* szInput) // FUNCTION: SHH 0x10099dc0 // STUB: SHH360 0x827cd3b0
 {
 	return StdCreateUniqueId((const unsigned char*)szInput, (int)strlen(szInput));
 }
 
 #define TUniqueIdInvalid 0xFFFFFFFF // the name is from the assert below; its home is not known
-unsigned int StdCreateUniqueId(const unsigned char* pInput, int nLength) // FUNCTION: SHH 0x10099a10
+unsigned int StdCreateUniqueId(const unsigned char* pInput, int nLength) // FUNCTION: SHH 0x10099a10 // STUB: SHH360 0x827cd018
 {
 	unsigned int destination[4];
 
@@ -1583,6 +1583,6 @@ unsigned int StdCreateUniqueId(const unsigned char* pInput, int nLength) // FUNC
 
 }
 
-// FUNCTION: SHH 0x10099b30 ??_ETCrc32@@UAEPAXI@Z
-// FUNCTION: SHH 0x10099c10 ??_GTCrcPathList@@UAEPAXI@Z
-// FUNCTION: SHH 0x10099c40 ??_ETIF_Standard@@UAEPAXI@Z
+// FUNCTION: SHH 0x10099b30 ??_ETCrc32@@UAEPAXI@Z // STUB: SHH360 0x827cd108
+// FUNCTION: SHH 0x10099c10 ??_GTCrcPathList@@UAEPAXI@Z // STUB: SHH360 0x827cd208
+// FUNCTION: SHH 0x10099c40 ??_ETIF_Standard@@UAEPAXI@Z // STUB: SHH360 0x827cd278

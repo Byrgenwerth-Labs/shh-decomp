@@ -48,12 +48,12 @@
 
 
 
-TFXStripTemplate::TFXStripTemplate() // FUNCTION: SHH 0x1101c9d0
+TFXStripTemplate::TFXStripTemplate() // FUNCTION: SHH 0x1101c9d0 // FUNCTION: SHH360 0x828476f0
 	: m_useSimpleTextureNamingConventions(false), m_stripColor(TColor(0xFFFFFFFF)), m_uvScrollSpeed(0.0f, 0.0f), m_stripAlpha(1.0f),
 	  m_fadeInTime(0.0f), m_fadeOutTime(0.0f), m_fadeInRatio(0.0f), m_fadeOutRatio(0.0f), m_texLength(0.0f), m_texFrameTime(0.2f),
 	  m_endPointAlpha(0.0f), m_baseAlpha(1.0f), m_tipAlpha(1.0f), m_lifetime(0.0f), m_segLifetime(2.0f), m_textureFrames(0),
 	  m_persistent(false), m_addMode(true), m_UseHeatHaze(false), m_lifetimeFade(true) {}
-bool TFXStripTemplate::PreCache() // FUNCTION: SHH 0x1101cc10
+bool TFXStripTemplate::PreCache() // FUNCTION: SHH 0x1101cc10 // FUNCTION: SHH360 0x82847cd8
 {
 	bool found = false;
 	if (m_useSimpleTextureNamingConventions)
@@ -163,7 +163,7 @@ bool TFXStripTemplate::PreCache() // FUNCTION: SHH 0x1101cc10
 
 
 
-bool TFXStripTemplate::GetBindingIndex(int& index, const char* bindName) const // FUNCTION: SHH 0x1101d0c0
+bool TFXStripTemplate::GetBindingIndex(int& index, const char* bindName) const // FUNCTION: SHH 0x1101d0c0 // STUB: SHH360 0x82846688
 {
 	int i = 0;
 	for (int count = GetBindingCount(); i < count; ++i)
@@ -179,7 +179,7 @@ bool TFXStripTemplate::GetBindingIndex(int& index, const char* bindName) const /
 
 
 
-void TFXStripTemplate::ClearTextures() // FUNCTION: SHH 0x1101d130
+void TFXStripTemplate::ClearTextures() // FUNCTION: SHH 0x1101d130 // FUNCTION: SHH360 0x82846e70
 {
 	m_textures.Clear();
 }
@@ -233,7 +233,7 @@ void TFXStripTemplate::ClearTextures() // FUNCTION: SHH 0x1101d130
 
 
 
-void TFXStripTemplate::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1101d150
+void TFXStripTemplate::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1101d150 // STUB: SHH360 0x82846eb8
 {
 	m_uvScrollSpeed.Serialize(aArchive);
 	m_stripAlpha.Serialize(aArchive);
@@ -295,7 +295,7 @@ void TFXStripTemplate::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1101d150
 
 
 
-TFXStripTemplate& TFXStripTemplate::operator=(const TFXStripTemplate& aSource) // FUNCTION: SHH 0x1101d430
+TFXStripTemplate& TFXStripTemplate::operator=(const TFXStripTemplate& aSource) // FUNCTION: SHH 0x1101d430 // FUNCTION: SHH360 0x82848500
 {
 	Copy(aSource);
 	return *this;
@@ -303,7 +303,7 @@ TFXStripTemplate& TFXStripTemplate::operator=(const TFXStripTemplate& aSource) /
 
 
 
-void TFXStripTemplate::Copy(const TFXStripTemplate& aSource) // FUNCTION: SHH 0x1101d450
+void TFXStripTemplate::Copy(const TFXStripTemplate& aSource) // FUNCTION: SHH 0x1101d450 // FUNCTION: SHH360 0x828480b8
 {
 	TFXTemplate::Copy(aSource);
 	m_stripColor = aSource.m_stripColor;
@@ -327,7 +327,7 @@ void TFXStripTemplate::Copy(const TFXStripTemplate& aSource) // FUNCTION: SHH 0x
 	m_lifetimeFade = aSource.m_lifetimeFade;
 	m_texturePath = aSource.m_texturePath;
 }
-void TFXStripTemplate::Setup() // FUNCTION: SHH 0x1101d660
+void TFXStripTemplate::Setup() // FUNCTION: SHH 0x1101d660 // FUNCTION: SHH360 0x82846a08
 {
 	TResourceManager::RegisterAssetType(RESOURCETYPE_STRIPFX_TEMPLATE, false, 0, 0, ResourceFree, 0, 0, 0);
 }
@@ -349,37 +349,37 @@ void TFXStripTemplate::Setup() // FUNCTION: SHH 0x1101d660
 
 
 
-void TFXStripTemplate::ResourceFree(void* pData) // FUNCTION: SHH 0x1101d680
+void TFXStripTemplate::ResourceFree(void* pData) // FUNCTION: SHH 0x1101d680 // FUNCTION: SHH360 0x82846718
 {
 	delete static_cast<TFXStripTemplate*>(pData);
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1101db90 ??_GTFXStripTemplate@@UAEPAXI@Z
-// FUNCTION: SHH 0x1101dbd0 ??4TFXModTexUVAttribute@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x1101cf00 ?FoundTexture@TInline@?9??PreCache@TFXStripTemplate@@UAE_NXZ@SA_NAAUTString@@@Z
-// FUNCTION: SHH 0x1101d040 ?StripTextureNumber@TInline@?9??PreCache@TFXStripTemplate@@UAE_NXZ@SAXAAUTString@@@Z
+// FUNCTION: SHH 0x1101db90 ??_GTFXStripTemplate@@UAEPAXI@Z // FUNCTION: SHH360 0x828478e0
+// FUNCTION: SHH 0x1101dbd0 ??4TFXModTexUVAttribute@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82847208
+// FUNCTION: SHH 0x1101cf00 ?FoundTexture@TInline@?9??PreCache@TFXStripTemplate@@UAE_NXZ@SA_NAAUTString@@@Z // FUNCTION: SHH360 0x82846930
+// FUNCTION: SHH 0x1101d040 ?StripTextureNumber@TInline@?9??PreCache@TFXStripTemplate@@UAE_NXZ@SAXAAUTString@@@Z // FUNCTION: SHH360 0x82846610
 // FUNCTION: SHH 0x1101d9f0 ??0TFXModMapper@@QAE@XZ
-// FUNCTION: SHH 0x1101da50 ??0TFXModAttribute@@QAE@M@Z
-// FUNCTION: SHH 0x1101daf0 ?GetTypeInfo@TFXStripTemplate@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1101db20 ?GetParentTypeInfo@TFXStripTemplate@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1101db50 ?GetTypeName@TFXStripTemplate@@UAEPBDXZ
-// FUNCTION: SHH 0x1101db70 ?CreateInstance@TFXStripTemplate@@UBEPAUTFXStripInstance@@AAU?$TResource@UTFXStripTemplate@@@@@Z
-// FUNCTION: SHH 0x1101dc10 ??4?$TArray@UTStripFXSineWave@@@@QAEAAU0@ABU0@@Z // The array assignment's helper stack frame differs from retail.
-// FUNCTION: SHH 0x1101dcf0 ??0?$TArray@U?$TResource@UTRndTexture@@@@@@QAE@XZ
-// FUNCTION: SHH 0x1101dd70 ?Clear@?$TArray@U?$TResource@UTRndTexture@@@@@@QAEXXZ
-// FUNCTION: SHH 0x1101de10 ?Add@?$TArray@U?$TResource@UTRndTexture@@@@@@QAEHABU?$TResource@UTRndTexture@@@@@Z
-// FUNCTION: SHH 0x1101df60 ?Reset@?$TArray@UTStripFXSineWave@@@@QAEXXZ
-// FUNCTION: SHH 0x1101e030 ?Add@?$TArray@UTStripFXSineWave@@@@QAEXABU1@@Z // The range Add helper's inline stack frame differs.
-// FUNCTION: SHH 0x1101e0c0 ?Add@?$TArray@UTStripFXSineWave@@@@QAEHABUTStripFXSineWave@@@Z
-// FUNCTION: SHH 0x1101e270 ?Erase@?$TArray@UTStripFXSineWave@@@@QAEXPAUTStripFXSineWave@@0@Z
-// FUNCTION: SHH 0x1101e390 ?Expand@?$TArray@U?$TResource@UTRndTexture@@@@@@AAEXH@Z
-// FUNCTION: SHH 0x1101e430 ?MoveToNewBuffer@?$TArray@U?$TResource@UTRndTexture@@@@@@AAEXXZ
-// FUNCTION: SHH 0x1101e500 ?Expand@?$TArray@UTStripFXSineWave@@@@AAEXH@Z
-// FUNCTION: SHH 0x1101e5a0 ?MoveToNewBuffer@?$TArray@UTStripFXSineWave@@@@AAEXXZ
-// FUNCTION: SHH 0x1101e6a0 ??$Add@PBUTStripFXSineWave@@@?$TArray@UTStripFXSineWave@@@@QAEXPBUTStripFXSineWave@@0@Z
-// FUNCTION: SHH 0x1101e6e0 ?SetAllocLength@?$TArray@U?$TResource@UTRndTexture@@@@@@QAEXH@Z
-// FUNCTION: SHH 0x1101e900 ?Allocate@?$TArray@U?$TResource@UTRndTexture@@@@@@CAPAU?$TResource@UTRndTexture@@@@H@Z
-// FUNCTION: SHH 0x1101e950 ?SetAllocLength@?$TArray@UTStripFXSineWave@@@@QAEXH@Z
-// FUNCTION: SHH 0x1101ebc0 ?Allocate@?$TArray@UTStripFXSineWave@@@@CAPAUTStripFXSineWave@@H@Z
-// FUNCTION: SHH 0x1101ec10 ?Erase@?$TArray@U?$TResource@UTRndTexture@@@@@@QAEXPAU?$TResource@UTRndTexture@@@@0@Z
+// FUNCTION: SHH 0x1101da50 ??0TFXModAttribute@@QAE@M@Z // FUNCTION: SHH360 0x82846868
+// FUNCTION: SHH 0x1101daf0 ?GetTypeInfo@TFXStripTemplate@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82847870
+// FUNCTION: SHH 0x1101db20 ?GetParentTypeInfo@TFXStripTemplate@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x828478a8
+// FUNCTION: SHH 0x1101db50 ?GetTypeName@TFXStripTemplate@@UAEPBDXZ // FUNCTION: SHH360 0x82847858
+// FUNCTION: SHH 0x1101db70 ?CreateInstance@TFXStripTemplate@@UBEPAUTFXStripInstance@@AAU?$TResource@UTFXStripTemplate@@@@@Z // FUNCTION: SHH360 0x82847868
+// FUNCTION: SHH 0x1101dc10 ??4?$TArray@UTStripFXSineWave@@@@QAEAAU0@ABU0@@Z // The array assignment's helper stack frame differs from retail. // FUNCTION: SHH360 0x82847fc0
+// FUNCTION: SHH 0x1101dcf0 ??0?$TArray@U?$TResource@UTRndTexture@@@@@@QAE@XZ // FUNCTION: SHH360 0x82846738
+// FUNCTION: SHH 0x1101dd70 ?Clear@?$TArray@U?$TResource@UTRndTexture@@@@@@QAEXXZ // FUNCTION: SHH360 0x82846be8
+// FUNCTION: SHH 0x1101de10 ?Add@?$TArray@U?$TResource@UTRndTexture@@@@@@QAEHABU?$TResource@UTRndTexture@@@@@Z // FUNCTION: SHH360 0x82847ac0
+// FUNCTION: SHH 0x1101df60 ?Reset@?$TArray@UTStripFXSineWave@@@@QAEXXZ // FUNCTION: SHH360 0x82846c30
+// FUNCTION: SHH 0x1101e030 ?Add@?$TArray@UTStripFXSineWave@@@@QAEXABU1@@Z // The range Add helper's inline stack frame differs. // FUNCTION: SHH360 0x82847f50
+// FUNCTION: SHH 0x1101e0c0 ?Add@?$TArray@UTStripFXSineWave@@@@QAEHABUTStripFXSineWave@@@Z // FUNCTION: SHH360 0x82847b78
+// FUNCTION: SHH 0x1101e270 ?Erase@?$TArray@UTStripFXSineWave@@@@QAEXPAUTStripFXSineWave@@0@Z // FUNCTION: SHH360 0x82846c98
+// FUNCTION: SHH 0x1101e390 ?Expand@?$TArray@U?$TResource@UTRndTexture@@@@@@AAEXH@Z // STUB: SHH360 0x82847958
+// FUNCTION: SHH 0x1101e430 ?MoveToNewBuffer@?$TArray@U?$TResource@UTRndTexture@@@@@@AAEXXZ // FUNCTION: SHH360 0x828472c8
+// FUNCTION: SHH 0x1101e500 ?Expand@?$TArray@UTStripFXSineWave@@@@AAEXH@Z // STUB: SHH360 0x82847a18
+// FUNCTION: SHH 0x1101e5a0 ?MoveToNewBuffer@?$TArray@UTStripFXSineWave@@@@AAEXXZ // FUNCTION: SHH360 0x82847360
+// FUNCTION: SHH 0x1101e6a0 ??$Add@PBUTStripFXSineWave@@@?$TArray@UTStripFXSineWave@@@@QAEXPBUTStripFXSineWave@@0@Z // FUNCTION: SHH360 0x82847c98
+// FUNCTION: SHH 0x1101e6e0 ?SetAllocLength@?$TArray@U?$TResource@UTRndTexture@@@@@@QAEXH@Z // FUNCTION: SHH360 0x82847420
+// FUNCTION: SHH 0x1101e900 ?Allocate@?$TArray@U?$TResource@UTRndTexture@@@@@@CAPAU?$TResource@UTRndTexture@@@@H@Z // FUNCTION: SHH360 0x828467b8
+// FUNCTION: SHH 0x1101e950 ?SetAllocLength@?$TArray@UTStripFXSineWave@@@@QAEXH@Z // FUNCTION: SHH360 0x82847558
+// FUNCTION: SHH 0x1101ebc0 ?Allocate@?$TArray@UTStripFXSineWave@@@@CAPAUTStripFXSineWave@@H@Z // FUNCTION: SHH360 0x828467e0
+// FUNCTION: SHH 0x1101ec10 ?Erase@?$TArray@U?$TResource@UTRndTexture@@@@@@QAEXPAU?$TResource@UTRndTexture@@@@0@Z // FUNCTION: SHH360 0x82846a50

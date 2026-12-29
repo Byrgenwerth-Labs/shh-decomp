@@ -10,15 +10,15 @@ struct IInstance;
 
 struct TCoreProperty_Object : public TPropertyTemplateValue<TCoreProperty_Object, IInstancePtr<IInstance>, TProperty, IInstancePtr<IInstance> >
 {
-	RTTI_DECLARE(TCoreProperty_Object, TParentTemplate) // FUNCTION: SHH 0x10323bd0 // FUNCTION: SHH 0x10323c00 // FUNCTION: SHH 0x10323c80 // FUNCTION: SHH 0x10323cb0
+	RTTI_DECLARE(TCoreProperty_Object, TParentTemplate) // FUNCTION: SHH 0x10323bd0 // FUNCTION: SHH 0x10323c00 // FUNCTION: SHH 0x10323c80 // FUNCTION: SHH 0x10323cb0 // FUNCTION: SHH360 0x823ebf88 // FUNCTION: SHH360 0x823ebfc0 // FUNCTION: SHH360 0x823ec050 // FUNCTION: SHH360 0x823ebf60
 	TArray<TTypeInfoPrim> aRuntimeIDList; /* +0x028 */
 	bool bKeepID; /* +0x048 */
-	TCoreProperty_Object() {} // FUNCTION: SHH 0x10323cd0
-	virtual ~TCoreProperty_Object() {} // FUNCTION: SHH 0x10323d60
+	TCoreProperty_Object() {} // FUNCTION: SHH 0x10323cd0 // FUNCTION: SHH360 0x823ebee8
+	virtual ~TCoreProperty_Object() {} // FUNCTION: SHH 0x10323d60 // FUNCTION: SHH360 0x823ec098
 	virtual void SetConstraints(const TArray<TTypeInfoPrim>& _aRuntimeIDList, bool _bKeepID);
 	virtual void InitProperty(const TProperty* pProperty);
-	virtual const char* GetPropTypeName() const { return "Object"; } // FUNCTION: SHH 0x10323dd0
-	virtual unsigned int GetPropType() const { return 0x15; } // FUNCTION: SHH 0x10323df0
+	virtual const char* GetPropTypeName() const { return "Object"; } // FUNCTION: SHH 0x10323dd0 // FUNCTION: SHH360 0x823ebf70
+	virtual unsigned int GetPropType() const { return 0x15; } // FUNCTION: SHH 0x10323df0 // FUNCTION: SHH360 0x823ebf80
 	virtual bool Equals(const TProperty* pProperty, bool bCompareDesc) const;
 	virtual void SetString(const TString& strValue, void* const aPropertyDataPtr, short nArrayIndex);
 	virtual TString GetString(void* const pCurrent, short nArrayIndex) const;
@@ -27,7 +27,7 @@ struct TCoreProperty_Object : public TPropertyTemplateValue<TCoreProperty_Object
 	virtual bool IsRef(void* const aPropertyDataPtr, unsigned char* nRef, int nRefType);
 	virtual void UpdateRef(void* const aPropertyDataPtr, unsigned char* nRefOld, unsigned char* nRefNew, int nRefType);
 	virtual void AccumulateRef(void* const aPropertyDataPtr, TArray<unsigned char *>& aRefArray, int nRefType);
-	virtual IInstancePtr<IInstance> GetUninitValue() const { return IInstancePtr<IInstance>((IInstance*)0); } // FUNCTION: SHH 0x10323e10
+	virtual IInstancePtr<IInstance> GetUninitValue() const { return IInstancePtr<IInstance>((IInstance*)0); } // FUNCTION: SHH 0x10323e10 // FUNCTION: SHH360 0x823ec088
 protected:
 	virtual void SerializeList(TArchive& aArchive, void* aPropertyDataPtr, void* aPropertyDataPtrDefault);
 	virtual void SerializeItem(TArchive& aArchive, void* aPropertyDataPtr, void* aPropertyDataPtrDefault, short nArrayIndex);

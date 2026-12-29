@@ -289,9 +289,9 @@ public:
 	float m_cosInnerAngle;
 	float m_cosOuterAngle;
 	void LoadFromArchive(TArchive& archive);
-	virtual void SyncFromRenderer() {} // FUNCTION: SHH 0x110ed270
-	virtual void SyncToRenderer(TRndCameraBase*) {} // FUNCTION: SHH 0x110ed280
-	virtual ~TRndVertexLight() {} // FUNCTION: SHH 0x110ed2e0
+	virtual void SyncFromRenderer() {} // FUNCTION: SHH 0x110ed270 // FUNCTION: SHH360 0x82913350
+	virtual void SyncToRenderer(TRndCameraBase*) {} // FUNCTION: SHH 0x110ed280 // FUNCTION: SHH360 0x82913358
+	virtual ~TRndVertexLight() {} // FUNCTION: SHH 0x110ed2e0 // STUB: SHH360 0x82913360
 public:
 	TRndVertexLight();
 	TRndVertexLight(TRndLightType ltype);
@@ -301,7 +301,7 @@ public:
 	void SetRange(float r); void SetOuter(float r); void SetInner(float r);
 	const TVector& GetPosition() { return m_matrix.rl; } const TVector& GetDirection() { return m_matrix.rz; }
 	float GetRange() { return GetFarClip(); } float GetOuter() { return GetFOV(); } float GetInner() { return m_innerAngle; }
-	virtual TRndLightTechnique GetTechnique() { return RND_LIGHT_TECHNIQUE_PERVERTEX; } // FUNCTION: SHH 0x110ed290
+	virtual TRndLightTechnique GetTechnique() { return RND_LIGHT_TECHNIQUE_PERVERTEX; } // FUNCTION: SHH 0x110ed290 // FUNCTION: SHH360 0x829133c0
 };
 struct TRndPixelLight : public TRndLight, public TRndCameraBase
 {
@@ -329,7 +329,7 @@ public:
 	TRndPixelLight();
 	TRndPixelLight(TRndLightType ltype);
 	void SetLightType(TRndLightType);
-	virtual unsigned int GetLightID() { return GetID(); } // FUNCTION: SHH 0x110ed4b0
+	virtual unsigned int GetLightID() { return GetID(); } // FUNCTION: SHH 0x110ed4b0 // STUB: SHH360 0x82915918
 	void SetPosition(const TVector& p);
 	void SetDirection(const TVector& p);
 	void SetRange(float r) { SetFarClip(r); }
@@ -342,7 +342,7 @@ public:
 	float GetOuter() { return GetFOV(); }
 	float GetInner() { return m_innerAngle; }
 	virtual void MarkForDeletion();
-	virtual TRndLightTechnique GetTechnique() { return RND_LIGHT_TECHNIQUE_PERPIXEL; } // FUNCTION: SHH 0x110ed500
+	virtual TRndLightTechnique GetTechnique() { return RND_LIGHT_TECHNIQUE_PERPIXEL; } // FUNCTION: SHH 0x110ed500 // FUNCTION: SHH360 0x82915960
 };
 
 

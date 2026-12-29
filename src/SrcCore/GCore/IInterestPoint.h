@@ -11,7 +11,7 @@ template <class T> struct TArray;
 struct TInstRenderData;
 struct IInterestPoint : public IAIHint
 {
-	INSTANCE_DECLARE(IInterestPoint, IAIHint, true) // FUNCTION: SHH 0x106c5070 // FUNCTION: SHH 0x106c50a0 // FUNCTION: SHH 0x106c5140 // FUNCTION: SHH 0x106c5170 // FUNCTION: SHH 0x106c5190
+	INSTANCE_DECLARE(IInterestPoint, IAIHint, true) // FUNCTION: SHH 0x106c5070 // FUNCTION: SHH 0x106c50a0 // FUNCTION: SHH 0x106c5140 // FUNCTION: SHH 0x106c5170 // FUNCTION: SHH 0x106c5190 // FUNCTION: SHH360 0x8265a030 // FUNCTION: SHH360 0x8265a068 // FUNCTION: SHH360 0x8265a0f8 // FUNCTION: SHH360 0x82659c88 // FUNCTION: SHH360 0x82659c98
 	IInterestPoint(); // iinterestpoint.cpp:39
 	virtual ~IInterestPoint(); // override, iinterestpoint.cpp:45
 	virtual void HandleUseComplete(TAI* pAI); // override, iinterestpoint.cpp:50

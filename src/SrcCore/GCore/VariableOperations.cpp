@@ -21,8 +21,8 @@ static const char* s_variableTestOpNames[] =
 
 
 
-INSTANCE_IMPLEMENT(IVariableTest, IEntity) // FUNCTION: SHH 0x10253e30 // FUNCTION: SHH 0x10253e40 // FUNCTION: SHH 0x10253e50 // FUNCTION: SHH 0x10253e60 // FUNCTION: SHH 0x10253e70
-INSTANCE_IMPLEMENT(IVariableUpdate, IEntity) // FUNCTION: SHH 0x10253eb0 // FUNCTION: SHH 0x10253ec0 // FUNCTION: SHH 0x10253ed0 // FUNCTION: SHH 0x10253ee0 // FUNCTION: SHH 0x10253ef0
+INSTANCE_IMPLEMENT(IVariableTest, IEntity) // FUNCTION: SHH 0x10253e30 // FUNCTION: SHH 0x10253e40 // FUNCTION: SHH 0x10253e50 // FUNCTION: SHH 0x10253e60 // FUNCTION: SHH 0x10253e70 // FUNCTION: SHH360 0x82347c90 // FUNCTION: SHH360 0x82347ca0 // FUNCTION: SHH360 0x82347cb0 // FUNCTION: SHH360 0x82347cb8 // STUB: SHH360 0x82347cc8
+INSTANCE_IMPLEMENT(IVariableUpdate, IEntity) // FUNCTION: SHH 0x10253eb0 // FUNCTION: SHH 0x10253ec0 // FUNCTION: SHH 0x10253ed0 // FUNCTION: SHH 0x10253ee0 // FUNCTION: SHH 0x10253ef0 // FUNCTION: SHH360 0x82347d00 // FUNCTION: SHH360 0x82347d10 // FUNCTION: SHH360 0x82347d20 // FUNCTION: SHH360 0x82347d28 // STUB: SHH360 0x82347d38
 
 
 
@@ -38,12 +38,12 @@ INSTANCE_IMPLEMENT(IVariableUpdate, IEntity) // FUNCTION: SHH 0x10253eb0 // FUNC
 
 
 
-TUpdateVariable::TUpdateVariable() // FUNCTION: SHH 0x10253f30
+TUpdateVariable::TUpdateVariable() // FUNCTION: SHH 0x10253f30 // FUNCTION: SHH360 0x82348358
 {
 	m_nTrait = 0;
 }
 
-TUpdateVariable::~TUpdateVariable() // FUNCTION: SHH 0x10253fa0
+TUpdateVariable::~TUpdateVariable() // FUNCTION: SHH 0x10253fa0 // FUNCTION: SHH360 0x82349518
 {
 	delete m_pData;
 	m_pData = 0;
@@ -60,19 +60,19 @@ TUpdateVariable::~TUpdateVariable() // FUNCTION: SHH 0x10253fa0
 
 
 
-void IVariableUpdate::Prop_Serialize() // FUNCTION: SHH 0x10254060
+void IVariableUpdate::Prop_Serialize() // FUNCTION: SHH 0x10254060 // FUNCTION: SHH360 0x8234a6f8
 {
 	Parent::Prop_Serialize();
 	m_varUpdate.Prop_Serialize(GetClassScriptDef());
 }
 
-void IVariableUpdate::Trigger() // FUNCTION: SHH 0x10254090
+void IVariableUpdate::Trigger() // FUNCTION: SHH 0x10254090 // FUNCTION: SHH360 0x82349580
 {
 	m_varUpdate.DoUpdate(0);
 }
 
 
-void IVariableUpdate::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0x102540b0
+void IVariableUpdate::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0x102540b0 // FUNCTION: SHH360 0x82349590
 {
 	Parent::SerializeProperties(aArchive);
 	m_varUpdate.UpdateProps();
@@ -81,12 +81,12 @@ void IVariableUpdate::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0
 
 
 
-TUpdateVariableController::TUpdateVariableController(const TIDString& varName) // FUNCTION: SHH 0x102540e0
+TUpdateVariableController::TUpdateVariableController(const TIDString& varName) // FUNCTION: SHH 0x102540e0 // FUNCTION: SHH360 0x823483e0
 	: m_eUpdateAction(UPDATEACTION_Set), m_bValue(false), m_pSubject(0)
 { m_varNameTemp = varName;
 }
 
-void TUpdateVariableController::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10254170
+void TUpdateVariableController::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10254170 // FUNCTION: SHH360 0x82349a68
 { TVariableDefinition varDef;
 	if (!TVariableSystem::GetInstance()->GetVariableDefinition(m_varNameTemp, varDef))
 	{
@@ -114,7 +114,7 @@ void TUpdateVariableController::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTI
 }
 
 
-void TUpdateVariable::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10254330
+void TUpdateVariable::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10254330 // FUNCTION: SHH360 0x82349fc8
 {	const TArray<TVariableDefinition>& dVariables = TVariableSystem::GetInstance()->GetDefinitionList();
 
 	pScriptDef->Prop_AddIDStr("___varUpdateHidden", m_varName, 2);
@@ -140,7 +140,7 @@ void TUpdateVariable::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x
 }
 
 
-void TUpdateVariable::UpdateProps() // FUNCTION: SHH 0x10254470
+void TUpdateVariable::UpdateProps() // FUNCTION: SHH 0x10254470 // FUNCTION: SHH360 0x82348928
 {
 	unsigned int nTrait = GetTrait();
 	if (nTrait > 0)
@@ -151,7 +151,7 @@ void TUpdateVariable::UpdateProps() // FUNCTION: SHH 0x10254470
 	}
 }
 
-void TUpdateVariableArray::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x102544c0
+void TUpdateVariableArray::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x102544c0 // FUNCTION: SHH360 0x8234a1b0
 {	pScriptDef->Prop_ControllerList_Begin_("Variable Effects", reinterpret_cast<TArray<TControllerInterface<int, void> >&>(*this), 256, 0, __FILE__, __LINE__);
 
 	const TArray<TVariableDefinition>& dVariables = TVariableSystem::GetInstance()->GetDefinitionList();
@@ -174,7 +174,7 @@ void TUpdateVariableArray::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: S
 }
 
 
-void TUpdateVariableArray::UpdateProps() // FUNCTION: SHH 0x102545e0
+void TUpdateVariableArray::UpdateProps() // FUNCTION: SHH 0x102545e0 // FUNCTION: SHH360 0x82347da8
 {
 }
 
@@ -193,7 +193,7 @@ void TUpdateVariableArray::UpdateProps() // FUNCTION: SHH 0x102545e0
 
 
 
-void TUpdateVariable::DoUpdate(ICharacter* pOverrideSubject) // FUNCTION: SHH 0x102545f0
+void TUpdateVariable::DoUpdate(ICharacter* pOverrideSubject) // FUNCTION: SHH 0x102545f0 // FUNCTION: SHH360 0x82348988
 {
 
 
@@ -311,12 +311,12 @@ void TUpdateVariable::DoUpdate(ICharacter* pOverrideSubject) // FUNCTION: SHH 0x
 
 
 
-TTestVariable::TTestVariable() // FUNCTION: SHH 0x10254af0
+TTestVariable::TTestVariable() // FUNCTION: SHH 0x10254af0 // FUNCTION: SHH360 0x82348430
 {
 	m_nTrait = 0;
 }
 
-TTestVariable::~TTestVariable() // FUNCTION: SHH 0x10254b60
+TTestVariable::~TTestVariable() // FUNCTION: SHH 0x10254b60 // FUNCTION: SHH360 0x82348480
 {
 }
 
@@ -330,24 +330,24 @@ TTestVariable::~TTestVariable() // FUNCTION: SHH 0x10254b60
 
 
 
-void IVariableTest::Trigger() // FUNCTION: SHH 0x10254bb0
+void IVariableTest::Trigger() // FUNCTION: SHH 0x10254bb0 // FUNCTION: SHH360 0x823495f8
 {
 	m_varTest.DoTest(0);
 }
 
-void IVariableTest::Prop_Serialize() // FUNCTION: SHH 0x10254bd0
+void IVariableTest::Prop_Serialize() // FUNCTION: SHH 0x10254bd0 // FUNCTION: SHH360 0x8234a738
 {
 	Parent::Prop_Serialize();
 	m_varTest.Prop_Serialize(GetClassScriptDef());
 }
 
-void IVariableTest::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0x10254c00
+void IVariableTest::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0x10254c00 // FUNCTION: SHH360 0x82349608
 {
 	Parent::SerializeProperties(aArchive);
 	m_varTest.UpdateProps();
 }
 
-void TTestVariable::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10254c30
+void TTestVariable::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10254c30 // FUNCTION: SHH360 0x8234a358
 {	const TArray<TVariableDefinition>& dVariables = TVariableSystem::GetInstance()->GetDefinitionList();
 
 	pScriptDef->Prop_AddIDStr("___varTestHidden", m_varName, 2);
@@ -373,7 +373,7 @@ void TTestVariable::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10
 }
 
 
-void TTestVariable::UpdateProps() // FUNCTION: SHH 0x10254d80
+void TTestVariable::UpdateProps() // FUNCTION: SHH 0x10254d80 // FUNCTION: SHH360 0x82348d20
 {
 	unsigned int nTrait = GetTrait();
 	if (nTrait > 0)
@@ -384,7 +384,7 @@ void TTestVariable::UpdateProps() // FUNCTION: SHH 0x10254d80
 	}
 }
 
-void TTestVariableArray::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10254dd0
+void TTestVariableArray::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10254dd0 // FUNCTION: SHH360 0x8234a548
 {	pScriptDef->Prop_ControllerList_Begin_("Variable Conditions", reinterpret_cast<TArray<TControllerInterface<int, void> >&>(*this), 256, 0, __FILE__, __LINE__);
 
 	const TArray<TVariableDefinition>& dVariables = TVariableSystem::GetInstance()->GetDefinitionList();
@@ -407,7 +407,7 @@ void TTestVariableArray::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH
 }
 
 
-void TTestVariableArray::UpdateProps() // FUNCTION: SHH 0x10254ef0
+void TTestVariableArray::UpdateProps() // FUNCTION: SHH 0x10254ef0 // FUNCTION: SHH360 0x82347db0
 {
 }
 
@@ -421,12 +421,12 @@ void TTestVariableArray::UpdateProps() // FUNCTION: SHH 0x10254ef0
 
 
 
-TTestVariableController::TTestVariableController(const TIDString& varName) // FUNCTION: SHH 0x10254f00
+TTestVariableController::TTestVariableController(const TIDString& varName) // FUNCTION: SHH 0x10254f00 // FUNCTION: SHH360 0x823484c0
 	: m_eOp(TESTOP_EqualTo), m_bTestValue(false), m_pSubject(0)
 { m_varNameTemp = varName;
 }
 
-void TTestVariableController::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10254f90
+void TTestVariableController::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10254f90 // FUNCTION: SHH360 0x82349c30
 { TVariableDefinition varDef;
 	if (!TVariableSystem::GetInstance()->GetVariableDefinition(m_varNameTemp, varDef))
 	{
@@ -464,7 +464,7 @@ void TTestVariableController::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION
 
 
 
-bool TTestVariable::DoTest(ICharacter* pOverrideSubject) // FUNCTION: SHH 0x10255150
+bool TTestVariable::DoTest(ICharacter* pOverrideSubject) // FUNCTION: SHH 0x10255150 // FUNCTION: SHH360 0x82348d80
 {
 
 
@@ -570,45 +570,45 @@ bool TTestVariable::DoTest(ICharacter* pOverrideSubject) // FUNCTION: SHH 0x1025
 	return false;
 }
 
-// FUNCTION: SHH 0x10256080 ??1TUpdateVariableController@@QAE@XZ // Emission depends on the controller destructor instantiation.
-// FUNCTION: SHH 0x102560f0 ??1TTestVariableController@@QAE@XZ // Emission depends on the controller destructor instantiation.
-// FUNCTION: SHH 0x10256170 ??1?$IInstancePtr@UICharacter@@@@QAE@XZ
+// FUNCTION: SHH 0x10256080 ??1TUpdateVariableController@@QAE@XZ // Emission depends on the controller destructor instantiation. // FUNCTION: SHH360 0x823483a8
+// FUNCTION: SHH 0x102560f0 ??1TTestVariableController@@QAE@XZ // Emission depends on the controller destructor instantiation. // FUNCTION: SHH360 0x82348488
+// FUNCTION: SHH 0x10256170 ??1?$IInstancePtr@UICharacter@@@@QAE@XZ // FUNCTION: SHH360 0x82348138
 template IInstancePtr<ICharacter>::~IInstancePtr();
-// FUNCTION: SHH 0x10256180 ??$Prop_AddInstPtr@UICharacter@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UICharacter@@@@G@Z
-// FUNCTION: SHH 0x10256630 ?At@?$TArray@UTVariableDefinition@@@@QBEABUTVariableDefinition@@H@Z
+// FUNCTION: SHH 0x10256180 ??$Prop_AddInstPtr@UICharacter@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UICharacter@@@@G@Z // FUNCTION: SHH360 0x823499c0
+// FUNCTION: SHH 0x10256630 ?At@?$TArray@UTVariableDefinition@@@@QBEABUTVariableDefinition@@H@Z // FUNCTION: SHH360 0x82348198
 template const TVariableDefinition& TArray<TVariableDefinition>::At(int) const;
-// FUNCTION: SHH 0x10256720 ??$Prop_Controller_Add__@UTUpdateVariableController@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTUpdateVariableController@@P6APAXXZP6AXPAX@Z0H@Z // Verify controller registration and sharing.
-// FUNCTION: SHH 0x10256820 ??$Prop_Controller_Add__@UTTestVariableController@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTTestVariableController@@P6APAXXZP6AXPAX@Z0H@Z // Verify controller registration and sharing.
-// FUNCTION: SHH 0x10256dc0 ??_E?$TScriptDefTemplate@UIVariableTest@@@@UAEPAXI@Z // Verify template deleting-destructor emission.
-// FUNCTION: SHH 0x10257330 ??_E?$TScriptDefTemplate@UIVariableUpdate@@@@UAEPAXI@Z // Verify template deleting-destructor emission.
-// FUNCTION: SHH 0x10256e10 ??_EIVariableTest@@UAEPAXI@Z
-// FUNCTION: SHH 0x10257380 ??_EIVariableUpdate@@UAEPAXI@Z
+// FUNCTION: SHH 0x10256720 ??$Prop_Controller_Add__@UTUpdateVariableController@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTUpdateVariableController@@P6APAXXZP6AXPAX@Z0H@Z // Verify controller registration and sharing. // FUNCTION: SHH360 0x82349df8
+// FUNCTION: SHH 0x10256820 ??$Prop_Controller_Add__@UTTestVariableController@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTTestVariableController@@P6APAXXZP6AXPAX@Z0H@Z // Verify controller registration and sharing. // FUNCTION: SHH360 0x82349eb8
+// FUNCTION: SHH 0x10256dc0 ??_E?$TScriptDefTemplate@UIVariableTest@@@@UAEPAXI@Z // Verify template deleting-destructor emission. // STUB: SHH360 0x82348088
+// FUNCTION: SHH 0x10257330 ??_E?$TScriptDefTemplate@UIVariableUpdate@@@@UAEPAXI@Z // Verify template deleting-destructor emission. // STUB: SHH360 0x823480d8
+// FUNCTION: SHH 0x10256e10 ??_EIVariableTest@@UAEPAXI@Z // FUNCTION: SHH360 0x82349418
+// FUNCTION: SHH 0x10257380 ??_EIVariableUpdate@@UAEPAXI@Z // FUNCTION: SHH360 0x82349948
 
-// FUNCTION: SHH 0x10256150 ??1?$TControllerInterface@IUTUpdateVariableController@@@@QAE@XZ
+// FUNCTION: SHH 0x10256150 ??1?$TControllerInterface@IUTUpdateVariableController@@@@QAE@XZ // FUNCTION: SHH360 0x82347dd0
 template TControllerInterface<unsigned int, TUpdateVariableController>::~TControllerInterface();
-// FUNCTION: SHH 0x10256160 ??1?$TControllerInterface@IUTTestVariableController@@@@QAE@XZ
+// FUNCTION: SHH 0x10256160 ??1?$TControllerInterface@IUTTestVariableController@@@@QAE@XZ // FUNCTION: SHH360 0x82347e08
 template TControllerInterface<unsigned int, TTestVariableController>::~TControllerInterface();
-// FUNCTION: SHH 0x10256240 ?PropConstructor@?$TControllerItemInterface@UTUpdateVariableController@@@@SAPAXXZ
+// FUNCTION: SHH 0x10256240 ?PropConstructor@?$TControllerItemInterface@UTUpdateVariableController@@@@SAPAXXZ // FUNCTION: SHH360 0x82349478
 template void* TControllerItemInterface<TUpdateVariableController>::PropConstructor();
-// FUNCTION: SHH 0x10256260 ?Destructor@?$TControllerItemInterface@UTUpdateVariableController@@@@SAXPAX@Z
+// FUNCTION: SHH 0x10256260 ?Destructor@?$TControllerItemInterface@UTUpdateVariableController@@@@SAXPAX@Z // FUNCTION: SHH360 0x82349480
 template void TControllerItemInterface<TUpdateVariableController>::Destructor(void*);
-// FUNCTION: SHH 0x10256310 ?PropConstructor@?$TControllerItemInterface@UTTestVariableController@@@@SAPAXXZ
+// FUNCTION: SHH 0x10256310 ?PropConstructor@?$TControllerItemInterface@UTTestVariableController@@@@SAPAXXZ // FUNCTION: SHH360 0x823494c8
 template void* TControllerItemInterface<TTestVariableController>::PropConstructor();
-// FUNCTION: SHH 0x10256330 ?Destructor@?$TControllerItemInterface@UTTestVariableController@@@@SAXPAX@Z
+// FUNCTION: SHH 0x10256330 ?Destructor@?$TControllerItemInterface@UTTestVariableController@@@@SAXPAX@Z // FUNCTION: SHH360 0x823494d0
 template void TControllerItemInterface<TTestVariableController>::Destructor(void*);
-// FUNCTION: SHH 0x102563e0 ?Constructor@?$TControllerItemInterface@UTUpdateVariableController@@@@SAPAUTUpdateVariableController@@XZ
+// FUNCTION: SHH 0x102563e0 ?Constructor@?$TControllerItemInterface@UTUpdateVariableController@@@@SAPAUTUpdateVariableController@@XZ // FUNCTION: SHH360 0x823487c8
 template TUpdateVariableController* TControllerItemInterface<TUpdateVariableController>::Constructor();
-// FUNCTION: SHH 0x10256510 ?Constructor@?$TControllerItemInterface@UTTestVariableController@@@@SAPAUTTestVariableController@@XZ
+// FUNCTION: SHH 0x10256510 ?Constructor@?$TControllerItemInterface@UTTestVariableController@@@@SAPAUTTestVariableController@@XZ // FUNCTION: SHH360 0x82348848
 template TTestVariableController* TControllerItemInterface<TTestVariableController>::Constructor();
-// FUNCTION: SHH 0x10256920 ?CreateInstance@?$TScriptDefTemplate@UIVariableTest@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10256920 ?CreateInstance@?$TScriptDefTemplate@UIVariableTest@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82347e80
 template IInstance* TScriptDefTemplate<IVariableTest>::CreateInstance();
-// FUNCTION: SHH 0x10256aa0 ?GetTypeInfo@?$TScriptDefTemplate@UIVariableTest@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10256aa0 ?GetTypeInfo@?$TScriptDefTemplate@UIVariableTest@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82348510
 template TTypeInfoPrim TScriptDefTemplate<IVariableTest>::GetTypeInfo();
-// FUNCTION: SHH 0x10256ad0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIVariableTest@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10256ad0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIVariableTest@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82349308
 template IInstance* TScriptDefTemplate<IVariableTest>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10256e90 ?CreateInstance@?$TScriptDefTemplate@UIVariableUpdate@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10256e90 ?CreateInstance@?$TScriptDefTemplate@UIVariableUpdate@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82347fb0
 template IInstance* TScriptDefTemplate<IVariableUpdate>::CreateInstance();
-// FUNCTION: SHH 0x10257010 ?GetTypeInfo@?$TScriptDefTemplate@UIVariableUpdate@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10257010 ?GetTypeInfo@?$TScriptDefTemplate@UIVariableUpdate@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82348548
 template TTypeInfoPrim TScriptDefTemplate<IVariableUpdate>::GetTypeInfo();
-// FUNCTION: SHH 0x10257040 ?CreateDefaultInstance@?$TScriptDefTemplate@UIVariableUpdate@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10257040 ?CreateDefaultInstance@?$TScriptDefTemplate@UIVariableUpdate@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82349838
 template IInstance* TScriptDefTemplate<IVariableUpdate>::CreateDefaultInstance();

@@ -42,7 +42,7 @@ TArray<TString> TGameManager::m_dCustomConstantCommand;
 
 
 
-void THavokUtilInterface::CreateHavokNativeFile(int type, TString, TString, bool, bool) // FUNCTION: SHH 0x10f6a510
+void THavokUtilInterface::CreateHavokNativeFile(int type, TString, TString, bool, bool) // FUNCTION: SHH 0x10f6a510 // STUB: SHH360 0x829f4888
 {
 }
 
@@ -52,13 +52,13 @@ void THavokUtilInterface::CreateHavokNativeFile(int type, TString, TString, bool
 
 
 
-void THavokUtilInterfaceGame::CreateHavokNativeFile(int type, TString source, TString destination, bool overwrite, bool compress) // FUNCTION: SHH 0x10f6aa90
+void THavokUtilInterfaceGame::CreateHavokNativeFile(int type, TString source, TString destination, bool overwrite, bool compress) // FUNCTION: SHH 0x10f6aa90 // STUB: SHH360 0x829f4b98
 {
 	_CreateHavokNativeFile(type, source, destination, overwrite, compress);
 }
 
 
-void TGameManager::InitDefaultModules() // FUNCTION: SHH 0x10f691b0
+void TGameManager::InitDefaultModules() // FUNCTION: SHH 0x10f691b0 // STUB: SHH360 0x829f43f8
 {
 
 
@@ -99,7 +99,7 @@ void TGameManager::InitDefaultModules() // FUNCTION: SHH 0x10f691b0
 }
 
 
-void TGameManager::Init(int argc, const char** argv) // FUNCTION: SHH 0x10f69500
+void TGameManager::Init(int argc, const char** argv) // FUNCTION: SHH 0x10f69500 // STUB: SHH360 0x829f4d18
 {
 	typedef bool Bool;
 
@@ -268,13 +268,13 @@ void TGameManager::Init(int argc, const char** argv) // FUNCTION: SHH 0x10f69500
 
 
 
-void TGameManager::ReInit() // FUNCTION: SHH 0x10f69d70
+void TGameManager::ReInit() // FUNCTION: SHH 0x10f69d70 // STUB: SHH360 0x829f48c0
 {
 	SetupGameSpecificModules();
 }
 
 
-void TGameManager::Destroy() // FUNCTION: SHH 0x10f69d80
+void TGameManager::Destroy() // FUNCTION: SHH 0x10f69d80 // STUB: SHH360 0x829f4c08
 {
 	if (IStandard->base.pIF->pStaticParams)
 	{
@@ -344,7 +344,7 @@ void TGameManager::Destroy() // FUNCTION: SHH 0x10f69d80
 
 
 
-bool TGameManager::Load(bool firstTime, const bool firstTimeLoad) // FUNCTION: SHH 0x10f69f00
+bool TGameManager::Load(bool firstTime, const bool firstTimeLoad) // FUNCTION: SHH 0x10f69f00 // STUB: SHH360 0x829f4980
 {
 	IStandard->base.pIF->pSaxParser = TSaxParser::CreateParser(SAX_PARSIFAL);
 	IStandard->base.pIF->pXMLPropertySystem = new TXMLPropertyArchiveHandler;
@@ -367,7 +367,7 @@ bool TGameManager::Load(bool firstTime, const bool firstTimeLoad) // FUNCTION: S
 
 
 
-bool TGameManager::Unload(bool done) // FUNCTION: SHH 0x10f69fd0
+bool TGameManager::Unload(bool done) // FUNCTION: SHH 0x10f69fd0 // STUB: SHH360 0x829f4a30
 {
 	TSaxParser::DestroyParser(IStandard->base.pIF->pSaxParser);
 	IStandard->base.pIF->pSaxParser = 0;
@@ -381,7 +381,7 @@ bool TGameManager::Unload(bool done) // FUNCTION: SHH 0x10f69fd0
 
 
 
-bool TGameManager::Frame() // FUNCTION: SHH 0x10f6a060
+bool TGameManager::Frame() // FUNCTION: SHH 0x10f6a060 // STUB: SHH360 0x829f4ad8
 {
 	enum { quitRequested = 0x01, stopFrameLoop = 0x20 };
 
@@ -419,11 +419,11 @@ bool TGameManager::CloseThreads() // FUNCTION: SHH 0x10f6a120
 	StdFile::ShutdownAsyncDiscAccessThread();
 	return true;
 }
-inline TDynamicParams::TDynamicParams() // FUNCTION: SHH 0x10f6a570
+inline TDynamicParams::TDynamicParams() // FUNCTION: SHH 0x10f6a570 // STUB: SHH360 0x829f4040
 {
 	Defaults();
 }
-inline TStaticParams::TStaticParams() // FUNCTION: SHH 0x10f6a620
+inline TStaticParams::TStaticParams() // FUNCTION: SHH 0x10f6a620 // STUB: SHH360 0x829f40d8
 	: pMathLib(0), pDataShare(0)
 {
 	pVersion_Name = 0;
@@ -437,7 +437,7 @@ inline TStaticParams::TStaticParams() // FUNCTION: SHH 0x10f6a620
 	strRenderDriver.Set("D3D");
 	streamingMemoryScale = 2.4f;
 }
-TStaticParams::~TStaticParams() // FUNCTION: SHH 0x10f6ab50
+TStaticParams::~TStaticParams() // FUNCTION: SHH 0x10f6ab50 // STUB: SHH360 0x829f4290
 {
 }
-// FUNCTION: SHH 0x10f6aed0 ??_GTDynamicParams@@IAEPAXI@Z
+// FUNCTION: SHH 0x10f6aed0 ??_GTDynamicParams@@IAEPAXI@Z // STUB: SHH360 0x829f4918

@@ -9,7 +9,7 @@ public:
 	TSplineCos();
 	virtual ~TSplineCos();
 	virtual TVector Interpolate(float fPortion, int nStartKnot);
-	virtual int GetType() { return 1; } // FUNCTION: SHH 0x10cae450
+	virtual int GetType() { return 1; } // FUNCTION: SHH 0x10cae450 // FUNCTION: SHH360 0x827dbff8
 };
 
 #endif

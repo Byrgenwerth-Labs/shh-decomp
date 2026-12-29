@@ -29,7 +29,7 @@ public:
 	void InitVolume();
 	bool UpdateVolume(const TMatrix4& cameraMatrix, float elapsedTime);
 	void SetBlockableByGeometryState(bool bBlockableState) { m_bBlockableByGeometry = bBlockableState; }
-	virtual void OnMapUnload() {} // FUNCTION: SHH 0x11182a70
+	virtual void OnMapUnload() {} // FUNCTION: SHH 0x11182a70 // FUNCTION: SHH360 0x829a11f0
 	virtual void OnMapLoad() {}
 };
 

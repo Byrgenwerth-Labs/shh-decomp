@@ -7,16 +7,16 @@
 
 
 
-TInstRenderData::TInstRenderData(ERenderFilter nFilter) // FUNCTION: SHH 0x10328710
+TInstRenderData::TInstRenderData(ERenderFilter nFilter) // FUNCTION: SHH 0x10328710 // FUNCTION: SHH360 0x823f2f98
 	: m_nFilter(nFilter), m_bUseOverrideColor(false), m_alwaysDraw(false), m_offset(0.0f, 0.0f, 0.0f), m_allowNonVertical(false), m_pToolData(0)
 {}
 
-TInstRenderData::~TInstRenderData() // FUNCTION: SHH 0x103287d0
+TInstRenderData::~TInstRenderData() // FUNCTION: SHH 0x103287d0 // FUNCTION: SHH360 0x823f2f88
 {
 }
 
 
-// FUNCTION: SHH 0x10328830 ?GetTypeInfo@TInstRenderData@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10328860 ?GetParentTypeInfo@TInstRenderData@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10328890 ?GetTypeName@TInstRenderData@@UAEPBDXZ
-// FUNCTION: SHH 0x103288b0 ??_ETInstRenderData@@UAEPAXI@Z
+// FUNCTION: SHH 0x10328830 ?GetTypeInfo@TInstRenderData@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x823f2ff8
+// FUNCTION: SHH 0x10328860 ?GetParentTypeInfo@TInstRenderData@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x823f3030
+// FUNCTION: SHH 0x10328890 ?GetTypeName@TInstRenderData@@UAEPBDXZ // FUNCTION: SHH360 0x823f2fe8
+// FUNCTION: SHH 0x103288b0 ??_ETInstRenderData@@UAEPAXI@Z // STUB: SHH360 0x823f3068

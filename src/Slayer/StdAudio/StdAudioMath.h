@@ -37,7 +37,7 @@ inline float StdAudioMath::RandomFloat()
 	NextSeed();
 	return static_cast<float>(m_iSeed / -2147483648.0);
 }
-inline float StdAudioMath::RandomFloat(float fMin, float fMax) // FUNCTION: SHH 0x10c3e9c0
+inline float StdAudioMath::RandomFloat(float fMin, float fMax) // FUNCTION: SHH 0x10c3e9c0 // STUB: SHH360 0x82bc1cf8
 {
 	float maxF = MMax(fMax, fMin);
 	float minF = MMin(fMax, fMin);

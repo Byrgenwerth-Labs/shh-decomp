@@ -25,12 +25,12 @@
 
 
 
-TAISensorBreakables::TAISensorBreakables() // FUNCTION: SHH 0x10df96a0
+TAISensorBreakables::TAISensorBreakables() // FUNCTION: SHH 0x10df96a0 // FUNCTION: SHH360 0x82b0b090
 {
 
 }
 
-TAISensorBreakables::~TAISensorBreakables() // FUNCTION: SHH 0x10df9700
+TAISensorBreakables::~TAISensorBreakables() // FUNCTION: SHH 0x10df9700 // FUNCTION: SHH360 0x82b0b108
 {
 
 }
@@ -42,7 +42,7 @@ TAISensorBreakables::~TAISensorBreakables() // FUNCTION: SHH 0x10df9700
 
 
 
-bool TAISensorBreakables::UpdateSensor() // FUNCTION: SHH 0x10df9760
+bool TAISensorBreakables::UpdateSensor() // FUNCTION: SHH 0x10df9760 // FUNCTION: SHH360 0x82b0b2f8
 {
 	m_dListTemp.Reserve(8);
 
@@ -70,7 +70,7 @@ bool TAISensorBreakables::UpdateSensor() // FUNCTION: SHH 0x10df9760
 
 
 
-void TAISensorBreakables::CreateBreakableMemoryFacts(const TArray<IObject *>& dList) // FUNCTION: SHH 0x10df9910
+void TAISensorBreakables::CreateBreakableMemoryFacts(const TArray<IObject *>& dList) // FUNCTION: SHH 0x10df9910 // FUNCTION: SHH360 0x82b0ae60
 {
 	IBreakable* pBreakable = 0;
 	float fMaxDistSq = 0.0f;
@@ -110,7 +110,7 @@ void TAISensorBreakables::CreateBreakableMemoryFacts(const TArray<IObject *>& dL
 
 
 
-void TAISensorBreakables::FilterBreakables(TArray<IObject *>& dList) // FUNCTION: SHH 0x10df9af0
+void TAISensorBreakables::FilterBreakables(TArray<IObject *>& dList) // FUNCTION: SHH 0x10df9af0 // STUB: SHH360 0x82b0b1b8
 {
 	IBreakable* pBreakable = 0;
 	float fSenseDistSq = powf(m_pAI->GetAttributes()->Get_HintSenseDistance_Other(), 2.0f);
@@ -142,4 +142,4 @@ void TAISensorBreakables::FilterBreakables(TArray<IObject *>& dList) // FUNCTION
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10df9de0 ??_ETAISensorBreakables@@UAEPAXI@Z
+// FUNCTION: SHH 0x10df9de0 ??_ETAISensorBreakables@@UAEPAXI@Z // FUNCTION: SHH360 0x82b0b150

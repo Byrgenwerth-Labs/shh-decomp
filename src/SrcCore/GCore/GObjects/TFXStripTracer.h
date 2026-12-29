@@ -6,7 +6,7 @@
 
 struct TFXStripTracerTemplate : public TFXStripTemplate
 {
-	RTTI_DECLARE_NO_ID(TFXStripTracerTemplate, TFXStripTemplate) // FUNCTION: SHH 0x104cdcc0 // FUNCTION: SHH 0x104cdcf0 // FUNCTION: SHH 0x104cde90 // FUNCTION: SHH 0x104cdec0
+	RTTI_DECLARE_NO_ID(TFXStripTracerTemplate, TFXStripTemplate) // FUNCTION: SHH 0x104cdcc0 // FUNCTION: SHH 0x104cdcf0 // FUNCTION: SHH 0x104cde90 // FUNCTION: SHH 0x104cdec0 // FUNCTION: SHH360 0x824fe998 // FUNCTION: SHH360 0x824fe9d0 // FUNCTION: SHH360 0x824fea60 // FUNCTION: SHH360 0x824fe7b8
 	TFXStripTracerTemplate() : m_numSegments(2) {}
 	virtual TFXStripInstance* CreateInstance(TResource<TFXStripTemplate>& pTemplate) const;
 
@@ -20,7 +20,7 @@ struct TFXStripTracerTemplate : public TFXStripTemplate
 
 struct TFXStripTracer : public TFXStripInstance
 {
-	RTTI_DECLARE_NO_ID(TFXStripTracer, TFXStripInstance) // FUNCTION: SHH 0x107c9810 // FUNCTION: SHH 0x107c9840 // FUNCTION: SHH 0x107c99e0 // FUNCTION: SHH 0x107c9a10
+	RTTI_DECLARE_NO_ID(TFXStripTracer, TFXStripInstance) // FUNCTION: SHH 0x107c9810 // FUNCTION: SHH 0x107c9840 // FUNCTION: SHH 0x107c99e0 // FUNCTION: SHH 0x107c9a10 // FUNCTION: SHH360 0x82704ea0 // FUNCTION: SHH360 0x82704ed8 // FUNCTION: SHH360 0x82704f68 // FUNCTION: SHH360 0x82704c50
 
 	TFXStripTracer(const TResource<TFXStripTracerTemplate>& pTemplate);
 	virtual bool Init(TResource<TFXTemplate>& pTemplate);

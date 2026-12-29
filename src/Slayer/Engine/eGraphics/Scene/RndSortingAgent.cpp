@@ -90,7 +90,7 @@ static unsigned int s_activeLightReceiverFlag; // GLOBAL: SHH 0x11e57c88
 
 struct TRndConcatenatedGeometry : public TRndGeometry
 {
-	TRndConcatenatedGeometry(TRndRenderable* pRenderable, TRndGeometry* pGeometry) // FUNCTION: SHH 0x1113e820
+	TRndConcatenatedGeometry(TRndRenderable* pRenderable, TRndGeometry* pGeometry) // FUNCTION: SHH 0x1113e820 // STUB: SHH360 0x82956668
 	{
 		m_pTransformParent = pRenderable->m_pTransformParent;
 		m_stateFlags = pRenderable->m_stateFlags;
@@ -110,7 +110,7 @@ struct TRndConcatenatedGeometry : public TRndGeometry
 		m_profileNumPolys = pGeometry->m_profileNumPolys;
 		m_visualHints[0].SetParent(&pRenderable->m_visualHints[0]);
 	}
-	virtual ~TRndConcatenatedGeometry() // FUNCTION: SHH 0x1113ea30 // FUNCTION: SHH 0x1113ea10 ??_GTRndConcatenatedGeometry@@UAEPAXI@Z
+	virtual ~TRndConcatenatedGeometry() // FUNCTION: SHH 0x1113ea30 // FUNCTION: SHH 0x1113ea10 ??_GTRndConcatenatedGeometry@@UAEPAXI@Z // STUB: SHH360 0x82956750 // STUB: SHH360 0x829567c0
 	{
 		m_pVtxFormat = 0;
 		m_pVtxStreams = 0;
@@ -132,13 +132,13 @@ struct TRndConcatenatedGeometry : public TRndGeometry
 	{
 		return TRndStackPool::Alloc(size, RND_MEM_ALIGN_16);
 	}
-	static void operator delete(void*) {} // FUNCTION: SHH 0x1113ea00
+	static void operator delete(void*) {} // FUNCTION: SHH 0x1113ea00 // STUB: SHH360 0x829567b8
 };
 
 
 static TRndSMData s_globalVisibility; // GLOBAL: SHH 0x11e57cb0
 
-inline void TRndSortNodeCategorized::Init(TRndMaterial* pMaterial) // FUNCTION: SHH 0x1113e780
+inline void TRndSortNodeCategorized::Init(TRndMaterial* pMaterial) // FUNCTION: SHH 0x1113e780 // STUB: SHH360 0x82956898
 {
 	TRndSceneLink* pLink = static_cast<TRndSceneLink*>(TRndStackPool::Alloc(sizeof(TRndSceneLink), RND_MEM_ALIGN_16));
 	pLink->m_pData = pMaterial;
@@ -163,7 +163,7 @@ static TRndSortNodeShader s_shaderGroups[RND_MATERIAL_NUMTYPES]; // GLOBAL: SHH 
 static unsigned int s_numFadeNodes; // GLOBAL: SHH 0x11e57c98
 static unsigned int s_defaultLightingFlags; // GLOBAL: SHH 0x11e57860
 unsigned int TRndSortingAgent::s_maxSortingNodes; // GLOBAL: SHH 0x11e57c8c
-TRndSortingAgent::TRndSortingAgent() // FUNCTION: SHH 0x111393f0
+TRndSortingAgent::TRndSortingAgent() // FUNCTION: SHH 0x111393f0 // STUB: SHH360 0x829569d0
 {
 	InitLists(RND_SORTINPUTLIST_MAX, RND_SORTLIST_MAX, RND_NUM_RENDERPASSES);
 	m_exclusionFlags = 0;
@@ -324,7 +324,7 @@ TRndSortingAgent::TRndSortingAgent() // FUNCTION: SHH 0x111393f0
 
 
 
-TRndSortingAgent::~TRndSortingAgent() // FUNCTION: SHH 0x111397b0
+TRndSortingAgent::~TRndSortingAgent() // FUNCTION: SHH 0x111397b0 // STUB: SHH360 0x82956cb8
 {
 	if (--s_refCounter == 0)
 	{
@@ -337,7 +337,7 @@ TRndSortingAgent::~TRndSortingAgent() // FUNCTION: SHH 0x111397b0
 }
 
 
-void TRndSortingAgent::SortTransparencies() // FUNCTION: SHH 0x11139840
+void TRndSortingAgent::SortTransparencies() // FUNCTION: SHH 0x11139840 // STUB: SHH360 0x82956d38
 {
 	if (!m_pCurrentLight)
 	{
@@ -525,7 +525,7 @@ void TRndSortingAgent::SortTransparencies() // FUNCTION: SHH 0x11139840
 }
 
 
-void TRndSortingAgent::SortOpaques() // FUNCTION: SHH 0x11139c20
+void TRndSortingAgent::SortOpaques() // FUNCTION: SHH 0x11139c20 // STUB: SHH360 0x82957540
 {
 	if (m_executionHintFlags & 8)
 	{
@@ -684,7 +684,7 @@ void TRndSortingAgent::SortOpaques() // FUNCTION: SHH 0x11139c20
 
 
 
-void TRndSortingAgent::AddPreviousBatchToRenderList() // FUNCTION: SHH 0x11139fa0
+void TRndSortingAgent::AddPreviousBatchToRenderList() // FUNCTION: SHH 0x11139fa0 // STUB: SHH360 0x82957aa8
 {
 	struct TTmpBatchStuff
 	{
@@ -830,7 +830,7 @@ void TRndSortingAgent::AddPreviousBatchToRenderList() // FUNCTION: SHH 0x11139fa
 }
 
 
-inline void TRndConcatBatch::AddMaterialAndGeometry(TRndMaterial* pMaterial, TRndRenderable* pRenderable, TRndGeometry* pGeometry) // FUNCTION: SHH 0x1113f360
+inline void TRndConcatBatch::AddMaterialAndGeometry(TRndMaterial* pMaterial, TRndRenderable* pRenderable, TRndGeometry* pGeometry) // FUNCTION: SHH 0x1113f360 // STUB: SHH360 0x829570c8
 {
 	TRndGeometryBatch** ppBatch = pGeometry->m_primitiveType == D3DPT_TRIANGLELIST ? &m_pTriListGeomBatch : &m_pTriStrippedGeomBatch;
 	TRndGeometryBatch* pBatch = *ppBatch;
@@ -863,7 +863,7 @@ inline void TRndConcatBatch::AddMaterialAndGeometry(TRndMaterial* pMaterial, TRn
 }
 
 
-inline void TRndSortingAgent::AddConcatenatedGeometry(TRndMaterial* pMaterial, TRndRenderable* pRenderable, TRndGeometry* pGeometry) // FUNCTION: SHH 0x1113f2d0
+inline void TRndSortingAgent::AddConcatenatedGeometry(TRndMaterial* pMaterial, TRndRenderable* pRenderable, TRndGeometry* pGeometry) // FUNCTION: SHH 0x1113f2d0 // STUB: SHH360 0x82957cb8
 {
 	const TRndDynamicRenderable* pTransformParent = pRenderable->m_pTransformParent;
 	if (pTransformParent != m_concatenationData.m_pTransformParent || m_concatenationData.m_currentVertexBuffer != pGeometry->m_pVtxStreams[0].m_pVertexBuffer)
@@ -880,7 +880,7 @@ inline void TRndSortingAgent::AddConcatenatedGeometry(TRndMaterial* pMaterial, T
 }
 
 
-void TRndSortingAgent::ProcessConcatenatedGeometry(TRndMaterial* pMaterial, TRndRenderable* pRenderable, TRndGeometry* pGeometry, TRndSceneList* pRenderListTranslucent) // FUNCTION: SHH 0x1113f1a0
+void TRndSortingAgent::ProcessConcatenatedGeometry(TRndMaterial* pMaterial, TRndRenderable* pRenderable, TRndGeometry* pGeometry, TRndSceneList* pRenderListTranslucent) // FUNCTION: SHH 0x1113f1a0 // STUB: SHH360 0x82957d30
 {
 	if ((m_executionHintFlags & 0x8000) && !pMaterial->PreProcessVisualHints(pRenderable))
 	{
@@ -923,7 +923,7 @@ void TRndSortingAgent::ProcessConcatenatedGeometry(TRndMaterial* pMaterial, TRnd
 
 
 
-void TRndSortingAgent::ProcessGeometry(TRndMaterial* pMaterial, TRndRenderable* pRenderable, TRndSortNodeBias depth, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, unsigned int sortingHint) // FUNCTION: SHH 0x1113eb20
+void TRndSortingAgent::ProcessGeometry(TRndMaterial* pMaterial, TRndRenderable* pRenderable, TRndSortNodeBias depth, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, unsigned int sortingHint) // FUNCTION: SHH 0x1113eb20 // STUB: SHH360 0x82957ee0
 {
 	if (!pMaterial->PreProcessVisualHints(pRenderable))
 		return;
@@ -1036,7 +1036,7 @@ void TRndSortingAgent::ProcessGeometry(TRndMaterial* pMaterial, TRndRenderable* 
 }
 #include "../Geometry/RndIMM.h"
 
-void TRndSortingAgent::ProcessIMMMesh(TRndStaticRenderable* pRenderable, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, TRndLight* pCurrentLight, const TMatrix4& camMtx, unsigned int sortingHint) // FUNCTION: SHH 0x1113a2b0
+void TRndSortingAgent::ProcessIMMMesh(TRndStaticRenderable* pRenderable, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, TRndLight* pCurrentLight, const TMatrix4& camMtx, unsigned int sortingHint) // FUNCTION: SHH 0x1113a2b0 // STUB: SHH360 0x82958268
 {
 	TRndImmGeometry* pGeometry = static_cast<TRndImmGeometry*>(pRenderable);
 	TRndMaterial* pMaterial = &*pGeometry->GetMaterial();
@@ -1067,7 +1067,7 @@ void TRndSortingAgent::ProcessIMMMesh(TRndStaticRenderable* pRenderable, TRndSce
 }
 
 
-void TRndSortingAgent::ProcessIMMInstanceMesh(TRndStaticRenderable* pRenderable, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, TRndLight* pCurrentLight, const TMatrix4& camMtx, unsigned int sortingHint) // FUNCTION: SHH 0x1113a660
+void TRndSortingAgent::ProcessIMMInstanceMesh(TRndStaticRenderable* pRenderable, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, TRndLight* pCurrentLight, const TMatrix4& camMtx, unsigned int sortingHint) // FUNCTION: SHH 0x1113a660 // STUB: SHH360 0x829587e0
 {
 	TRndInstancedImmGeometry* pInstance = static_cast<TRndInstancedImmGeometry*>(pRenderable);
 	TRndImmGeometry* pGeometry = pInstance->m_pTemplateGeometry;
@@ -1082,7 +1082,7 @@ void TRndSortingAgent::ProcessIMMInstanceMesh(TRndStaticRenderable* pRenderable,
 }
 #include "../Geometry/RndParticleGeom.h"
 #include "../../../Standard/StdDynArray.hpp"
-void TRndSortingAgent::ProcessParticleGroup(TRndStaticRenderable* pRenderable, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, TRndLight* pCurrentLight, const TMatrix4& camMtx, TRndSMData& camIDMask, TRndSMData& eyeMask, unsigned int sortingHint) // FUNCTION: SHH 0x1113a890
+void TRndSortingAgent::ProcessParticleGroup(TRndStaticRenderable* pRenderable, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, TRndLight* pCurrentLight, const TMatrix4& camMtx, TRndSMData& camIDMask, TRndSMData& eyeMask, unsigned int sortingHint) // FUNCTION: SHH 0x1113a890 // STUB: SHH360 0x82958cb8
 {
 	TRndParticleGroup* pParticleGroup = static_cast<TRndParticleGroup*>(pRenderable);
 	const unsigned int numParticleInstances = pParticleGroup->GetNumParticles();
@@ -1138,7 +1138,7 @@ void TRndSortingAgent::ProcessParticleGroup(TRndStaticRenderable* pRenderable, T
 }
 
 
-bool TRndSortingAgent::ProcessMeshLightAndLOD(TRndStaticRenderable* pRenderable, const unsigned int meshFlags, const unsigned int lodBitMask, TRndLight* pCurrentLight, const unsigned int shadowExclusion, const float sunStrength) // FUNCTION: SHH 0x1113acf0
+bool TRndSortingAgent::ProcessMeshLightAndLOD(TRndStaticRenderable* pRenderable, const unsigned int meshFlags, const unsigned int lodBitMask, TRndLight* pCurrentLight, const unsigned int shadowExclusion, const float sunStrength) // FUNCTION: SHH 0x1113acf0 // STUB: SHH360 0x82959410
 {
 	if ((pRenderable->m_stateFlags & s_activeLightReceiverFlag) && (meshFlags & 0x10) &&
 		(!(pCurrentLight->m_flags & 0x80) || (meshFlags & 0x60)) &&
@@ -1165,7 +1165,7 @@ bool TRndSortingAgent::ProcessMeshLightAndLOD(TRndStaticRenderable* pRenderable,
 }
 
 
-void TRndSortingAgent::ProcessMeshRef(TRndStaticRenderable* pRenderable, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, TRndLight* pCurrentLight, const TMatrix4& camMtx, unsigned int sortingHint) // FUNCTION: SHH 0x1113adb0
+void TRndSortingAgent::ProcessMeshRef(TRndStaticRenderable* pRenderable, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, TRndLight* pCurrentLight, const TMatrix4& camMtx, unsigned int sortingHint) // FUNCTION: SHH 0x1113adb0 // STUB: SHH360 0x82959550
 {
 	TRndMeshRef* pRefMesh = static_cast<TRndMeshRef*>(pRenderable);
 	const TRndMesh* pMesh = pRefMesh->m_pTemplate;
@@ -1202,7 +1202,7 @@ void TRndSortingAgent::ProcessMeshRef(TRndStaticRenderable* pRenderable, TRndSce
 }
 
 
-void TRndSortingAgent::ProcessMesh(TRndMeshStatic* pMesh, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, TRndLight* pCurrentLight, const TMatrix4& camMtx, unsigned int sortingHint, const unsigned int shadowExclusion) // FUNCTION: SHH 0x1113b120
+void TRndSortingAgent::ProcessMesh(TRndMeshStatic* pMesh, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, TRndLight* pCurrentLight, const TMatrix4& camMtx, unsigned int sortingHint, const unsigned int shadowExclusion) // FUNCTION: SHH 0x1113b120 // STUB: SHH360 0x82959c78
 {
 	bool bVisible = pMesh->IsStatic() ? pMesh->IsValidForCurrentCamera(TRndCameraState::GetCurrentBase()) : 1;
 	if (bVisible && ProcessMeshLightAndLOD(pMesh, pMesh->m_flags, pMesh->m_lodBitField, pCurrentLight, shadowExclusion, 1.0f))
@@ -1236,7 +1236,7 @@ void TRndSortingAgent::ProcessMesh(TRndMeshStatic* pMesh, TRndSceneList* pRender
 }
 #include "../Geometry/rndModel.h"
 #include "../system/RndMemory.h"
-void TRndSortingAgent::ProcessSkinnedModel(TRndModel* pModel, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, TRndLight* pCurrentLight, const TMatrix4& camMtx, const unsigned int shadowExclusion, const float sunStrength, unsigned int sortingHint) // FUNCTION: SHH 0x1113b4c0
+void TRndSortingAgent::ProcessSkinnedModel(TRndModel* pModel, TRndSceneList* pRenderListOpaque, TRndSceneList* pRenderListTranslucent, TRndLight* pCurrentLight, const TMatrix4& camMtx, const unsigned int shadowExclusion, const float sunStrength, unsigned int sortingHint) // FUNCTION: SHH 0x1113b4c0 // STUB: SHH360 0x8295a438
 {
 	struct TBoneSortGroup
 	{
@@ -1363,7 +1363,7 @@ void TRndSortingAgent::ProcessSkinnedModel(TRndModel* pModel, TRndSceneList* pRe
 }
 
 
-TRndLightBatchMeshAssociation* TRndSortingAgent::GetLightBatch(unsigned __int64 projectorKey, unsigned __int64 perPixelKey) // FUNCTION: SHH 0x1113bdc0
+TRndLightBatchMeshAssociation* TRndSortingAgent::GetLightBatch(unsigned __int64 projectorKey, unsigned __int64 perPixelKey) // FUNCTION: SHH 0x1113bdc0 // STUB: SHH360 0x82957190
 {
 	TRndLightBatchMeshAssociation* pBatch = m_pLightBatches->m_pNext;
 	while (pBatch)
@@ -1387,7 +1387,7 @@ TRndLightBatchMeshAssociation* TRndSortingAgent::GetLightBatch(unsigned __int64 
 }
 
 
-void TRndSortingAgent::InvalidateLightBatches() // FUNCTION: SHH 0x1113beb0
+void TRndSortingAgent::InvalidateLightBatches() // FUNCTION: SHH 0x1113beb0 // STUB: SHH360 0x82957230
 {
 	TRndLightBatchMeshAssociation* pBatch = m_pLightBatches;
 	while (pBatch)
@@ -1400,7 +1400,7 @@ void TRndSortingAgent::InvalidateLightBatches() // FUNCTION: SHH 0x1113beb0
 }
 
 
-void TRndSortingAgent::AssignLightBatch(TRndStaticRenderable* pRenderable) // FUNCTION: SHH 0x1113bef0
+void TRndSortingAgent::AssignLightBatch(TRndStaticRenderable* pRenderable) // FUNCTION: SHH 0x1113bef0 // STUB: SHH360 0x82957258
 {
 	TTimerManager::PushTimer(__FILE__, __LINE__, "\"AssignLightBatch\"");
 	TRndVisualHintT_LightBatch* pHint = static_cast<TRndVisualHintT_LightBatch*>(pRenderable->m_visualHints[0].GetFirstHintOfType(RND_VISUALHINT_LIGHTBATCH, RND_VISUALHINTLIFE_TEMPORARY));
@@ -1481,7 +1481,7 @@ void TRndSortingAgent::AssignLightBatch(TRndStaticRenderable* pRenderable) // FU
 }
 
 
-inline TRndLight* TRndSortingAgent::CalculateModelLightValidity(TRndDynamicRenderable* pParent, TRndLight* pValidLight, TRndLight* pDefaultCurrentLight, unsigned int lightExclusionFlags, const TRndSMData& zeroMask, float& sunStrength, unsigned int& shadowCasterExclusion) // FUNCTION: SHH 0x1113f5e0
+inline TRndLight* TRndSortingAgent::CalculateModelLightValidity(TRndDynamicRenderable* pParent, TRndLight* pValidLight, TRndLight* pDefaultCurrentLight, unsigned int lightExclusionFlags, const TRndSMData& zeroMask, float& sunStrength, unsigned int& shadowCasterExclusion) // FUNCTION: SHH 0x1113f5e0 // STUB: SHH360 0x829577f8
 {
 	const TRndSMData* pLightReceiverExclusionFlags = pParent->GetLightReceiverExclusionFlags();
 	const TRndSMData* pShadowCasterExclusionFlags = pParent->GetShadowCasterExclusionFlags();
@@ -1543,7 +1543,7 @@ struct TRndOcclusionGeometry
 
 
 
-void TRndSortingAgent::Execute() // FUNCTION: SHH 0x1113c220
+void TRndSortingAgent::Execute() // FUNCTION: SHH 0x1113c220 // STUB: SHH360 0x8295baf0
 {
 	ClearOutputLists();
 
@@ -2054,7 +2054,7 @@ void TRndSortingAgent::Execute() // FUNCTION: SHH 0x1113c220
 
 
 
-void TRndLightBatchMeshAssociation::AddRenderable(TRndSceneList* pRenderList, TRndMaterial* pMaterial, TRndRenderable* pRenderable) // FUNCTION: SHH 0x1113f080
+void TRndLightBatchMeshAssociation::AddRenderable(TRndSceneList* pRenderList, TRndMaterial* pMaterial, TRndRenderable* pRenderable) // FUNCTION: SHH 0x1113f080 // STUB: SHH360 0x82956580
 {
 	TRndRenderableBatchPass* pRenderableList = m_pRenderableList;
 	TRndRenderableBatchPass** ppRenderableList = &m_pRenderableList;
@@ -2085,7 +2085,7 @@ void TRndLightBatchMeshAssociation::AddRenderable(TRndSceneList* pRenderList, TR
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1113e740 ??_ETRndSortingAgent@@UAEPAXI@Z
+// FUNCTION: SHH 0x1113e740 ??_ETRndSortingAgent@@UAEPAXI@Z // STUB: SHH360 0x829574f0
 
 
 

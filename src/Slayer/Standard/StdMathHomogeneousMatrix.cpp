@@ -15,7 +15,7 @@ const TMatrix4x4 TMatrix4x4::IDENTITY(true);
 
 
 
-void TMatrix4x4::SetToRotation(const TVector& _axis, float rad) // FUNCTION: SHH 0x10079be0
+void TMatrix4x4::SetToRotation(const TVector& _axis, float rad) // FUNCTION: SHH 0x10079be0 // FUNCTION: SHH360 0x82bf7678
 {
 	TVector axis(_axis);
 	float s;
@@ -56,7 +56,7 @@ void TMatrix4x4::SetToRotation(const TVector& _axis, float rad) // FUNCTION: SHH
 
 
 
-void TMatrix4x4::SetToOrthoProjection(const TVector& leftBottomNear, const TVector& rightTopFar) // FUNCTION: SHH 0x10079f80
+void TMatrix4x4::SetToOrthoProjection(const TVector& leftBottomNear, const TVector& rightTopFar) // FUNCTION: SHH 0x10079f80 // FUNCTION: SHH360 0x82bf6c78
 {
 	rx.Set(2.0f / (rightTopFar.x - leftBottomNear.x), 0.0f, 0.0f, 0.0f);
 	ry.Set(0.0f, 2.0f / (rightTopFar.y - leftBottomNear.y), 0.0f, 0.0f);
@@ -70,18 +70,18 @@ void TMatrix4x4::SetToOrthoProjection(const TVector& leftBottomNear, const TVect
 
 
 
-bool TMatrix4x4Methods::BuildInverse(const TMatrix4x4& in, TMatrix4x4& tmInverse) // FUNCTION: SHH 0x1007a1c0
+bool TMatrix4x4Methods::BuildInverse(const TMatrix4x4& in, TMatrix4x4& tmInverse) // FUNCTION: SHH 0x1007a1c0 // FUNCTION: SHH360 0x82bf77a8
 {
 	struct TInline
 	{
-		static double Determinant22(double fA1, double fA2, double fB1, double fB2) // FUNCTION: SHH 0x1007a1e0
+		static double Determinant22(double fA1, double fA2, double fB1, double fB2) // FUNCTION: SHH 0x1007a1e0 // FUNCTION: SHH360 0x82bf6d78
 		{
 			return fA1 * fB2 - fA2 * fB1;
 		}
 
 		static double Determinant33(double fA1, double fA2, double fA3,
 			double fB1, double fB2, double fB3,
-			double fC1, double fC2, double fC3) // FUNCTION: SHH 0x1007a200
+			double fC1, double fC2, double fC3) // FUNCTION: SHH 0x1007a200 // FUNCTION: SHH360 0x82bf6d88
 		{
 			double determinant = fA1 * Determinant22(fB2, fB3, fC2, fC3);
 			determinant -= fB1 * Determinant22(fA2, fA3, fC2, fC3);
@@ -93,7 +93,7 @@ bool TMatrix4x4Methods::BuildInverse(const TMatrix4x4& in, TMatrix4x4& tmInverse
 			return determinant;
 		}
 
-		static double Determinant44(const TMatrix4x4& in) // FUNCTION: SHH 0x1007a300
+		static double Determinant44(const TMatrix4x4& in) // FUNCTION: SHH 0x1007a300 // FUNCTION: SHH360 0x82bf6dd0
 		{
 			double determinant = in.rx.x * Determinant33(in.ry.y, in.rz.y, in.rl.y,
 				in.ry.z, in.rz.z, in.rl.z,
@@ -114,7 +114,7 @@ bool TMatrix4x4Methods::BuildInverse(const TMatrix4x4& in, TMatrix4x4& tmInverse
 			return determinant;
 		}
 
-		static bool BuildInverse(const TMatrix4x4& in, TMatrix4x4& tmInverse) // FUNCTION: SHH 0x1007a600
+		static bool BuildInverse(const TMatrix4x4& in, TMatrix4x4& tmInverse) // FUNCTION: SHH 0x1007a600 // FUNCTION: SHH360 0x82bf6f70
 		{
 			bool success = false;
 			double determinant = Determinant44(in);

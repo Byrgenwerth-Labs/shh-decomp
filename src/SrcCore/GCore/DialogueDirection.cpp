@@ -34,7 +34,7 @@
 
 
 
-TString TDialogueEvent::Desc() // FUNCTION: SHH 0x1011df90
+TString TDialogueEvent::Desc() // FUNCTION: SHH 0x1011df90 // FUNCTION: SHH360 0x82265e90
 {
 	TDialogueEngine* engine = TGO::Interface_DialogueEngine();
 
@@ -69,7 +69,7 @@ TString TDialogueEvent::Desc() // FUNCTION: SHH 0x1011df90
 
 
 
-bool TDialogueEvent::IsEventMoreRecent(const TDialogueEvent* newEvent, const TDialogueEvent* oldEvent, float currentTime) // FUNCTION: SHH 0x1011e280
+bool TDialogueEvent::IsEventMoreRecent(const TDialogueEvent* newEvent, const TDialogueEvent* oldEvent, float currentTime) // FUNCTION: SHH 0x1011e280 // FUNCTION: SHH360 0x82265410
 {
 	if (!newEvent)
 		return false;
@@ -85,7 +85,7 @@ static inline int ClampStartWord(unsigned short startAfterWord, int lastWord)
 	return startAfterWord <= lastWord ? startAfterWord : lastWord;
 }
 
-void TDialogueEvent::QueryEvent(int index, float startTime, float currentTime, float delta, TDialogueEngine& engine) // FUNCTION: SHH 0x1011e300
+void TDialogueEvent::QueryEvent(int index, float startTime, float currentTime, float delta, TDialogueEngine& engine) // FUNCTION: SHH 0x1011e300 // STUB: SHH360 0x82266e08
 {
 	float elapsed = currentTime - startTime;
 
@@ -220,7 +220,7 @@ void TDialogueEvent::QueryEvent(int index, float startTime, float currentTime, f
 
 
 
-void TDialogueLine::TickDialogueLine(int index, float startTime, float currentTime, float delta, TDialogueEngine& engine) // FUNCTION: SHH 0x1011ecb0
+void TDialogueLine::TickDialogueLine(int index, float startTime, float currentTime, float delta, TDialogueEngine& engine) // FUNCTION: SHH 0x1011ecb0 // FUNCTION: SHH360 0x822673b8
 {
 	for (TSList<TDialogueEvent>::iterator iter = DialogueEvents.begin(); iter != DialogueEvents.end(); ++iter)
 		iter.pNode->item.QueryEvent(index, startTime, currentTime, delta, engine);
@@ -229,7 +229,7 @@ void TDialogueLine::TickDialogueLine(int index, float startTime, float currentTi
 
 
 
-void TAnimationDirection::Activate(TString& tag, TDialogueEngine& engine, float duration) const // FUNCTION: SHH 0x1011ed30
+void TAnimationDirection::Activate(TString& tag, TDialogueEngine& engine, float duration) const // FUNCTION: SHH 0x1011ed30 // STUB: SHH360 0x82266028
 {
 	float boneAnimDuration = 0.0f;
 
@@ -349,7 +349,7 @@ void TAnimationDirection::Activate(TString& tag, TDialogueEngine& engine, float 
 
 
 
-void TCameraDirection::Activate(TString& tag, TDialogueEngine& engine) const // FUNCTION: SHH 0x1011f120
+void TCameraDirection::Activate(TString& tag, TDialogueEngine& engine) const // FUNCTION: SHH 0x1011f120 // FUNCTION: SHH360 0x82265478
 {
 	engine.CurrentCameraDirection = const_cast<TCameraDirection*>(this);
 
@@ -357,14 +357,14 @@ void TCameraDirection::Activate(TString& tag, TDialogueEngine& engine) const // 
 
 
 
-void TSoundDirection::Activate(TString& tag, TDialogueEngine& engine) const // FUNCTION: SHH 0x1011f140
+void TSoundDirection::Activate(TString& tag, TDialogueEngine& engine) const // FUNCTION: SHH 0x1011f140 // FUNCTION: SHH360 0x82265480
 {
 	engine.CurrentSoundDirection = const_cast<TSoundDirection*>(this);
 
 
 }
 
-float GetFloatValueFromDOFArg(const TString& DOF_args, int& i) // FUNCTION: SHH 0x1011f160
+float GetFloatValueFromDOFArg(const TString& DOF_args, int& i) // FUNCTION: SHH 0x1011f160 // FUNCTION: SHH360 0x82265488
 {
 	++i; int startIndex = i;
 	int nLength = DOF_args.Length();
@@ -373,7 +373,7 @@ float GetFloatValueFromDOFArg(const TString& DOF_args, int& i) // FUNCTION: SHH 
 	return DOF_args.Mid(startIndex, i - startIndex).ToFloat();
 }
 
-int GetSlongValueFromDOFArg(const TString& DOF_args, int& i) // FUNCTION: SHH 0x1011f2d0
+int GetSlongValueFromDOFArg(const TString& DOF_args, int& i) // FUNCTION: SHH 0x1011f2d0 // FUNCTION: SHH360 0x82265590
 {
 	++i; int startIndex = i;
 	int nLength = DOF_args.Length();
@@ -384,7 +384,7 @@ int GetSlongValueFromDOFArg(const TString& DOF_args, int& i) // FUNCTION: SHH 0x
 
 
 
-void TEventDirection::Activate(TString& tag, TDialogueEngine& engine) const // FUNCTION: SHH 0x1011f420
+void TEventDirection::Activate(TString& tag, TDialogueEngine& engine) const // FUNCTION: SHH 0x1011f420 // STUB: SHH360 0x822662f0
 {
 	if (m_value == -1)
 	{
@@ -564,51 +564,51 @@ void TEventDirection::Activate(TString& tag, TDialogueEngine& engine) const // F
 
 
 
-TString TEventDirection::Desc() // FUNCTION: SHH 0x101202c0
+TString TEventDirection::Desc() // FUNCTION: SHH 0x101202c0 // FUNCTION: SHH360 0x82265688
 {
 	return TString("Event Direction: %s", *m_event);
 }
 
 
 
-TString TSoundDirection::Desc() // FUNCTION: SHH 0x10120300
+TString TSoundDirection::Desc() // FUNCTION: SHH 0x10120300 // FUNCTION: SHH360 0x822656c8
 {
 	return TString("Sound Direction:  volume:%.2f  range:%.2f  centered:%d", m_volume, m_range, m_bCentered);
 }
 
 
 
-TString TCameraDirection::Desc() // FUNCTION: SHH 0x10120360
+TString TCameraDirection::Desc() // FUNCTION: SHH 0x10120360 // FUNCTION: SHH360 0x82265720
 {
 	enum { kCameraDirectionValid = 0x10 };
 	return TString("Camera Direction: %4X V:%d P:(%.2f,%.2f,%.2f) R:(%.2f,%.2f,%.2f,%.2f) F:%.2f Z:%.2f D:%.2f T:(%.2f,%.2f,%.2f)", Flags, Flags & kCameraDirectionValid, Pos.x, Pos.y, Pos.z, Rot.x, Rot.y, Rot.z, Rot.w, FOV, Zoom, Dolly, TiltPanRoll.x, TiltPanRoll.y, TiltPanRoll.z);
 }
 
 
-TString TAnimationDirection::Desc() // FUNCTION: SHH 0x10120480
+TString TAnimationDirection::Desc() // FUNCTION: SHH 0x10120480 // FUNCTION: SHH360 0x82265d50
 {
 	return TString("Animation Direction: B:%s E:%d A:%d 1:%d 2:%d 3:%d 4:%d H:%s:%.2f", *m_animName, m_expression, m_action, m_morphs[0].m_frame, m_morphs[1].m_frame, m_morphs[2].m_frame, m_morphs[3].m_frame, *m_headTrackTag, m_headTrackTime);
 }
 
 
-// FUNCTION: SHH 0x10120e70 ??1TText@localization@@UAE@XZ
-// FUNCTION: SHH 0x10120ea0 ??_ETText@localization@@UAEPAXI@Z
+// FUNCTION: SHH 0x10120e70 ??1TText@localization@@UAE@XZ // FUNCTION: SHH360 0x82265388
+// FUNCTION: SHH 0x10120ea0 ??_ETText@localization@@UAEPAXI@Z // FUNCTION: SHH360 0x82265398
 
-// FUNCTION: SHH 0x10120ef0 ?IsSet@?$TBitField@$0GA@@@QBE_NI@Z
+// FUNCTION: SHH 0x10120ef0 ?IsSet@?$TBitField@$0GA@@@QBE_NI@Z // STUB: SHH360 0x822657e0
 template bool TBitField<96>::IsSet(unsigned int)const ;
-// FUNCTION: SHH 0x10120f70 ??$rtti_cast@UTTC_DialogDirectorControl@@@@YAPAUTTC_DialogDirectorControl@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10120f70 ??$rtti_cast@UTTC_DialogDirectorControl@@@@YAPAUTTC_DialogDirectorControl@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82265e20
 template TTC_DialogDirectorControl* rtti_cast<TTC_DialogDirectorControl>(TRTTI*);
-// FUNCTION: SHH 0x10120fe0 ?At@?$TArray@UTCameraDirection@@@@QAEAAUTCameraDirection@@H@Z
+// FUNCTION: SHH 0x10120fe0 ?At@?$TArray@UTCameraDirection@@@@QAEAAUTCameraDirection@@H@Z // FUNCTION: SHH360 0x82265940
 template TCameraDirection& TArray<TCameraDirection>::At(int);
-// FUNCTION: SHH 0x101210d0 ?At@?$TArray@UTAnimationDirection@@@@QAEAAUTAnimationDirection@@H@Z
+// FUNCTION: SHH 0x101210d0 ?At@?$TArray@UTAnimationDirection@@@@QAEAAUTAnimationDirection@@H@Z // FUNCTION: SHH360 0x822659d0
 template TAnimationDirection& TArray<TAnimationDirection>::At(int);
-// FUNCTION: SHH 0x101211c0 ?At@?$TArray@UTEventDirection@@@@QAEAAUTEventDirection@@H@Z
+// FUNCTION: SHH 0x101211c0 ?At@?$TArray@UTEventDirection@@@@QAEAAUTEventDirection@@H@Z // FUNCTION: SHH360 0x82265a60
 template TEventDirection& TArray<TEventDirection>::At(int);
-// FUNCTION: SHH 0x101212b0 ?At@?$TArray@UTSoundDirection@@@@QAEAAUTSoundDirection@@H@Z
+// FUNCTION: SHH 0x101212b0 ?At@?$TArray@UTSoundDirection@@@@QAEAAUTSoundDirection@@H@Z // FUNCTION: SHH360 0x82265ae8
 template TSoundDirection& TArray<TSoundDirection>::At(int);
-// FUNCTION: SHH 0x101213a0 ?At@?$TArray@UTDialogueName@@@@QAEAAUTDialogueName@@H@Z
+// FUNCTION: SHH 0x101213a0 ?At@?$TArray@UTDialogueName@@@@QAEAAUTDialogueName@@H@Z // FUNCTION: SHH360 0x82265b78
 template TDialogueName& TArray<TDialogueName>::At(int);
-// FUNCTION: SHH 0x10121490 ?At@?$TArray@UTDialogueLine@@@@QAEAAUTDialogueLine@@H@Z
+// FUNCTION: SHH 0x10121490 ?At@?$TArray@UTDialogueLine@@@@QAEAAUTDialogueLine@@H@Z // FUNCTION: SHH360 0x82265c00
 template TDialogueLine& TArray<TDialogueLine>::At(int);
-// FUNCTION: SHH 0x10121580 ?At@?$TArray@UTDialoguePlaying@@@@QAEAAUTDialoguePlaying@@H@Z
+// FUNCTION: SHH 0x10121580 ?At@?$TArray@UTDialoguePlaying@@@@QAEAAUTDialoguePlaying@@H@Z // FUNCTION: SHH360 0x82265c88
 template TDialoguePlaying& TArray<TDialoguePlaying>::At(int);

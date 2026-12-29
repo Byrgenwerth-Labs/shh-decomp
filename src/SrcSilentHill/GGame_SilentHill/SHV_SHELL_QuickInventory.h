@@ -26,7 +26,7 @@ struct TInventoryWheelNode
 	void TurnOff();
 	void Select();
 	bool IsAvailable() const;
-	IInstancePtr<IWeapon> GetWeapon() const { return m_pWeapon; } // FUNCTION: SHH 0x10dc0180
+	IInstancePtr<IWeapon> GetWeapon() const { return m_pWeapon; } // FUNCTION: SHH 0x10dc0180 // FUNCTION: SHH360 0x82adf040
 	TWeaponComponentSHVInfo* GetWeaponInfo() const { return m_pWeaponInfo; }
 	TUIScriptInterface* GetScriptInterface() const;
 private:
@@ -46,7 +46,7 @@ struct TInventoryHealthItem
 	void Clear();
 	void Reset();
 	bool IsAvailable() const;
-	IInstancePtr<IWeapon> GetWeapon() const { return m_pWeapon; } // FUNCTION: SHH 0x10dc0210
+	IInstancePtr<IWeapon> GetWeapon() const { return m_pWeapon; } // FUNCTION: SHH 0x10dc0210 // FUNCTION: SHH360 0x82adf050
 	TWeaponComponentSHVInfo* GetWeaponInfo() const { return m_pWeaponInfo; }
 	const char* GetPickupName() const { return *m_pickupName; }
 	TUIScriptInterface* GetScriptInterface() const;
@@ -61,8 +61,8 @@ struct TUIInventoryWheelScript : public TUISilentHillScript
 {
 	TUIInventoryWheelScript(TUISilentHillScriptInterface* pMasterScript);
 	virtual ~TUIInventoryWheelScript();
-	virtual TIDString GetScriptName() { return TIDStringLiteral("InventoryWheelScript"); } // FUNCTION: SHH 0x10dbfe90
-	RTTI_DECLARE(TUIInventoryWheelScript, TUISilentHillScript) // FUNCTION: SHH 0x10dbfed0 // FUNCTION: SHH 0x10dbff00 // FUNCTION: SHH 0x10dbff80 // FUNCTION: SHH 0x10dbffb0
+	virtual TIDString GetScriptName() { return TIDStringLiteral("InventoryWheelScript"); } // FUNCTION: SHH 0x10dbfe90 // FUNCTION: SHH360 0x82adfaf8
+	RTTI_DECLARE(TUIInventoryWheelScript, TUISilentHillScript) // FUNCTION: SHH 0x10dbfed0 // FUNCTION: SHH 0x10dbff00 // FUNCTION: SHH 0x10dbff80 // FUNCTION: SHH 0x10dbffb0 // FUNCTION: SHH360 0x82adfb88 // FUNCTION: SHH360 0x82adfbc0 // FUNCTION: SHH360 0x82adfc50 // FUNCTION: SHH360 0x82adfb40
 	virtual void InitInLevel();
 	virtual void Tick(float elapsed);
 	virtual void CleanupLevelData();

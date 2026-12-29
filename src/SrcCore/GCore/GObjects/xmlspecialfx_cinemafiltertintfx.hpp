@@ -5,10 +5,10 @@
 #include "StdColor.h"
 
 struct TCinemaFilterTintFX : public TXMLSpecialFX /* +0x0 */ {
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x103655c0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x103655c0 // FUNCTION: SHH360 0x82744728
 	static const char* XML_GetName() { return "CinemaFilterTint"; }
 
-	TCinemaFilterTintFX() // FUNCTION: SHH 0x103654f0
+	TCinemaFilterTintFX() // FUNCTION: SHH 0x103654f0 // FUNCTION: SHH360 0x827445e8
 		: TXMLSpecialFX(XML_SFX_CINEMAFILTERTINT),
 		  m_tintAmount(0.0f),
 		  m_tintColor(0.0f, 0.0f, 0.0f)
@@ -29,7 +29,7 @@ struct TCinemaFilterTintFX : public TXMLSpecialFX /* +0x0 */ {
 
 #include "../../../Slayer/Engine/eGraphics/ViewportFX/RndVFXCinemaFilters.h"
 
-inline void TCinemaFilterTintFX::InitRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10365740
+inline void TCinemaFilterTintFX::InitRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10365740 // FUNCTION: SHH360 0x82744808
 {
 	if (m_inited)
 		return;
@@ -39,7 +39,7 @@ inline void TCinemaFilterTintFX::InitRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x
 	pCF->Init();
 }
 
-inline void TCinemaFilterTintFX::Release(TRndVFX* pFX) // FUNCTION: SHH 0x10365780
+inline void TCinemaFilterTintFX::Release(TRndVFX* pFX) // FUNCTION: SHH 0x10365780 // FUNCTION: SHH360 0x82744828
 {
 	TRndVFXCinemaFilters* pCF = static_cast<TRndVFXCinemaFilters*>(pFX);
 	pCF->Release();
@@ -47,7 +47,7 @@ inline void TCinemaFilterTintFX::Release(TRndVFX* pFX) // FUNCTION: SHH 0x103657
 
 #include "StdMem_Track.h"
 
-inline TXMLSpecialFX* TCinemaFilterTintFX::CreateCopy() // FUNCTION: SHH 0x10365a60
+inline TXMLSpecialFX* TCinemaFilterTintFX::CreateCopy() // FUNCTION: SHH 0x10365a60 // FUNCTION: SHH360 0x82749a28
 {
 	Mem_PushCategory("XML SFXManager Data", MEMORYGROUP_FX_UI);
 	TCinemaFilterTintFX* pNewFx = new TCinemaFilterTintFX;
@@ -85,19 +85,19 @@ inline void TCinemaFilterTintFX::XML_SerializeCommon(T& f)
 		m_tintColor.b = MAX_TINT_COMPONENT;
 }
 
-inline void TCinemaFilterTintFX::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x103655e0
+inline void TCinemaFilterTintFX::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x103655e0 // FUNCTION: SHH360 0x8275a610
 {
 	TXMLSpecialFX::XML_Serialize(f);
 	XML_SerializeCommon(f);
 }
 
-inline void TCinemaFilterTintFX::Dbg_Serialize(TDbgXmlPropertyReader& f) // FUNCTION: SHH 0x10365620
+inline void TCinemaFilterTintFX::Dbg_Serialize(TDbgXmlPropertyReader& f) // FUNCTION: SHH 0x10365620 // FUNCTION: SHH360 0x827499e0
 {
 	TXMLSpecialFX::Dbg_Serialize(f);
 	XML_SerializeCommon(f);
 }
 
-inline void TCinemaFilterTintFX::SetRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10365650
+inline void TCinemaFilterTintFX::SetRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10365650 // STUB: SHH360 0x82744738
 {
 	TRndVFXCinemaFilters* pCF = static_cast<TRndVFXCinemaFilters*>(pFX);
 	pCF->SetActiveTint(m_enable);
@@ -105,7 +105,7 @@ inline void TCinemaFilterTintFX::SetRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x1
 	pCF->SetTintColor(m_tintColor.r / 255.0, m_tintColor.g / 255.0, m_tintColor.b / 255.0);
 }
 
-inline bool TCinemaFilterTintFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio) // FUNCTION: SHH 0x103657b0
+inline bool TCinemaFilterTintFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio) // FUNCTION: SHH 0x103657b0 // FUNCTION: SHH360 0x82744840
 {
 	if (MixRatio > 1.0)
 	{
@@ -124,7 +124,7 @@ inline bool TCinemaFilterTintFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXML
 	return true;
 }
 
-inline TXMLSpecialFX& TCinemaFilterTintFX::operator=(const TXMLSpecialFX& otherEffect) // FUNCTION: SHH 0x10365b30
+inline TXMLSpecialFX& TCinemaFilterTintFX::operator=(const TXMLSpecialFX& otherEffect) // FUNCTION: SHH 0x10365b30 // FUNCTION: SHH360 0x82744968
 {
 	AssertType(otherEffect.GetType());
 	TXMLSpecialFX::operator=(otherEffect);

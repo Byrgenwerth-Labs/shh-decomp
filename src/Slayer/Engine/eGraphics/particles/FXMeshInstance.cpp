@@ -16,11 +16,11 @@
 
 
 // TFXMeshInstance::TFXMeshInstance
-TFXMeshInstance::TFXMeshInstance() // FUNCTION: SHH 0x10ffc9b0
+TFXMeshInstance::TFXMeshInstance() // FUNCTION: SHH 0x10ffc9b0 // FUNCTION: SHH360 0x82836248
 {
 }
 // TFXMeshInstance::~TFXMeshInstance
-TFXMeshInstance::~TFXMeshInstance() // FUNCTION: SHH 0x10ffca00
+TFXMeshInstance::~TFXMeshInstance() // FUNCTION: SHH 0x10ffca00 // STUB: SHH360 0x82836cf8
 {
 	FreeData();
 
@@ -30,7 +30,7 @@ TFXMeshInstance::~TFXMeshInstance() // FUNCTION: SHH 0x10ffca00
 
 }
 // TFXMeshInstance::Init
-bool TFXMeshInstance::Init(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10ffcaf0
+bool TFXMeshInstance::Init(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10ffcaf0 // STUB: SHH360 0x82835de8
 {
 	m_fAge = 0.0f;
 	m_aColor.Set(1.0f, 1.0f, 1.0f, 1.0f);
@@ -41,7 +41,7 @@ bool TFXMeshInstance::Init(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0
 }
 
 // TFXMeshInstance::SetTemplate
-bool TFXMeshInstance::SetTemplate(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10ffcbe0
+bool TFXMeshInstance::SetTemplate(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10ffcbe0 // FUNCTION: SHH360 0x828366a8
 {
 	if (!TFXInstance::SetTemplate(pTemplate))
 		return false;
@@ -58,18 +58,18 @@ bool TFXMeshInstance::SetTemplate(TResource<TFXTemplate>& pTemplate) // FUNCTION
 
 
 // TFXMeshInstance::Reset
-void TFXMeshInstance::Reset(const TMatrix4& ptmParent) // FUNCTION: SHH 0x10ffccd0
+void TFXMeshInstance::Reset(const TMatrix4& ptmParent) // FUNCTION: SHH 0x10ffccd0 // FUNCTION: SHH360 0x82835e68
 {
 	TFXInstance::Reset(ptmParent);
 
 	m_fAge = 0.0f;
 }
 // TFXMeshInstance::SetRenderOptions
-void TFXMeshInstance::SetRenderOptions(unsigned int flgOptions) // FUNCTION: SHH 0x10ffcd00
+void TFXMeshInstance::SetRenderOptions(unsigned int flgOptions) // FUNCTION: SHH 0x10ffcd00 // FUNCTION: SHH360 0x82835ea0
 {
 }
 // TFXMeshInstance::Finish
-void TFXMeshInstance::Finish(float fTimeToFinish) // FUNCTION: SHH 0x10ffcd10
+void TFXMeshInstance::Finish(float fTimeToFinish) // FUNCTION: SHH 0x10ffcd10 // STUB: SHH360 0x82836d88
 {
 	FreeData();
 
@@ -77,21 +77,21 @@ void TFXMeshInstance::Finish(float fTimeToFinish) // FUNCTION: SHH 0x10ffcd10
 
 
 // TFXMeshInstance::IsFinished
-bool TFXMeshInstance::IsFinished() const // FUNCTION: SHH 0x10ffcd30
+bool TFXMeshInstance::IsFinished() const // FUNCTION: SHH 0x10ffcd30 // FUNCTION: SHH360 0x82835ea8
 { return TFXInstance::IsFinished(); }
 
 
 // TFXMeshInstance::ChangeState
-void TFXMeshInstance::ChangeState(unsigned char aState, float fTimeToChange) // FUNCTION: SHH 0x10ffcd50
+void TFXMeshInstance::ChangeState(unsigned char aState, float fTimeToChange) // FUNCTION: SHH 0x10ffcd50 // FUNCTION: SHH360 0x82835eb0
 { TFXInstance::ChangeState(aState, fTimeToChange); }
 
 
 // TFXMeshInstance::IsActive
-bool TFXMeshInstance::IsActive() const // FUNCTION: SHH 0x10ffcd70
+bool TFXMeshInstance::IsActive() const // FUNCTION: SHH 0x10ffcd70 // FUNCTION: SHH360 0x82835eb8
 {
 	return GetState() == FXACTIVE || m_aNextState == FXACTIVATE;
 }
-int TFXMeshInstance::Tick(float fTimeElapsed, const TMatrix4& ptmParent) // FUNCTION: SHH 0x10ffcdb0
+int TFXMeshInstance::Tick(float fTimeElapsed, const TMatrix4& ptmParent) // FUNCTION: SHH 0x10ffcdb0 // STUB: SHH360 0x82836790
 {
 	TFXInstance::Tick(fTimeElapsed, ptmParent);
 
@@ -195,7 +195,7 @@ int TFXMeshInstance::Tick(float fTimeElapsed, const TMatrix4& ptmParent) // FUNC
 }
 
 
-int TFXMeshInstance::Render(const TMatrix4& tmCamera, const TMatrix4& tmObject, float fFade) // FUNCTION: SHH 0x10ffd6b0
+int TFXMeshInstance::Render(const TMatrix4& tmCamera, const TMatrix4& tmObject, float fFade) // FUNCTION: SHH 0x10ffd6b0 // STUB: SHH360 0x82836400
 {
 	TResource<TFXMeshTemplate> pTemplate = m_pTemplate.m_pResBase;
 	if (pTemplate.IsPtrValid() && !m_bHidden)
@@ -264,14 +264,14 @@ int TFXMeshInstance::Render(const TMatrix4& tmCamera, const TMatrix4& tmObject, 
 
 
 // TFXMeshInstance::toString
-TString TFXMeshInstance::toString() const // FUNCTION: SHH 0x10ffda90
+TString TFXMeshInstance::toString() const // FUNCTION: SHH 0x10ffda90 // FUNCTION: SHH360 0x82835ee0
 {
 	TString str("Instance = TFXMeshInstance (0x%x)\n");
 	str = str + TFXInstance::toString();
 	return str;
 }
 // TFXMeshInstance::GetNormalizedAge
-float TFXMeshInstance::GetNormalizedAge() // FUNCTION: SHH 0x10ffdb60 // The typed resource conversion produces a different frame.
+float TFXMeshInstance::GetNormalizedAge() // FUNCTION: SHH 0x10ffdb60 // The typed resource conversion produces a different frame. // FUNCTION: SHH360 0x82836620
 {
 	TResource<TFXMeshTemplate> pMeshTemplate = m_pTemplate.m_pResBase;
 	if (pMeshTemplate.IsPtrValid())
@@ -298,9 +298,9 @@ void TFXMeshInstance::FreeData() // FUNCTION: SHH 0x10ffca60
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10ffe1a0 ??_GTFXMeshInstance@@UAEPAXI@Z
+// FUNCTION: SHH 0x10ffe1a0 ??_GTFXMeshInstance@@UAEPAXI@Z // STUB: SHH360 0x82836dd8
 
-// FUNCTION: SHH 0x10ffe1e0 ?Duplicate@TRndVisualHint_UVMod@@UAEPAUTRndVisualHint@@XZ
+// FUNCTION: SHH 0x10ffe1e0 ?Duplicate@TRndVisualHint_UVMod@@UAEPAUTRndVisualHint@@XZ // FUNCTION: SHH360 0x82836150
 // FUNCTION: SHH 0x10ffe280 ??1TRndVisualHint@@UAE@XZ // The visual-hint destructor and its emitting caller are unresolved.
-// FUNCTION: SHH 0x10ffe2a0 ?Init@TRndVisualHint_Tint@@QAEXMABUTRGBA@@0_N@Z
-// FUNCTION: SHH 0x10ffe410 ?SetOpacityStateFlag@TRndRenderable@@QAEXMI@Z
+// FUNCTION: SHH 0x10ffe2a0 ?Init@TRndVisualHint_Tint@@QAEXMABUTRGBA@@0_N@Z // FUNCTION: SHH360 0x82835c58
+// FUNCTION: SHH 0x10ffe410 ?SetOpacityStateFlag@TRndRenderable@@QAEXMI@Z // STUB: SHH360 0x828361b0

@@ -34,7 +34,7 @@ enum { EXTERNAL_TEXTURE_HASH_DIVISOR = 1001 };
 
 
 
-void TRndDynamicTextureManager::Initialize() // FUNCTION: SHH 0x1106ae40
+void TRndDynamicTextureManager::Initialize() // FUNCTION: SHH 0x1106ae40 // FUNCTION: SHH360 0x82882748
 {
 
 	ASSERT(m_bInitialized == FALSE);
@@ -53,7 +53,7 @@ void TRndDynamicTextureManager::Initialize() // FUNCTION: SHH 0x1106ae40
 
 
 
-void TRndDynamicTextureManager::Deinitialize() // FUNCTION: SHH 0x1106af20
+void TRndDynamicTextureManager::Deinitialize() // FUNCTION: SHH 0x1106af20 // FUNCTION: SHH360 0x82882c78
 {
 
 	ASSERT(m_bInitialized == TRUE);
@@ -82,7 +82,7 @@ void TRndDynamicTextureManager::Deinitialize() // FUNCTION: SHH 0x1106af20
 
 
 
-void TRndDynamicTextureManager::AllocatePools() // FUNCTION: SHH 0x1106b080
+void TRndDynamicTextureManager::AllocatePools() // FUNCTION: SHH 0x1106b080 // FUNCTION: SHH360 0x828821e0
 {
 
 	ASSERT(m_bPoolsInitialized == FALSE);
@@ -102,7 +102,7 @@ void TRndDynamicTextureManager::AllocatePools() // FUNCTION: SHH 0x1106b080
 
 
 
-void TRndDynamicTextureManager::DeallocatePools() // FUNCTION: SHH 0x1106b180
+void TRndDynamicTextureManager::DeallocatePools() // FUNCTION: SHH 0x1106b180 // FUNCTION: SHH360 0x82882be8
 {
 
 	ASSERT(m_bPoolsInitialized == TRUE);
@@ -120,7 +120,7 @@ void TRndDynamicTextureManager::DeallocatePools() // FUNCTION: SHH 0x1106b180
 
 
 
-TRndDynamicTexture* TRndDynamicTextureManager::LoadExternalTexture(const char* pFilename) // FUNCTION: SHH 0x1106b220
+TRndDynamicTexture* TRndDynamicTextureManager::LoadExternalTexture(const char* pFilename) // FUNCTION: SHH 0x1106b220 // STUB: SHH360 0x82882800
 {
 
 	ASSERT(pFilename != NULL);
@@ -156,7 +156,7 @@ TRndDynamicTexture* TRndDynamicTextureManager::LoadExternalTexture(const char* p
 
 
 
-void TRndDynamicTextureManager::DeleteExternalTexture(TRndDynamicTexture* pExternalTexture) // FUNCTION: SHH 0x1106b410
+void TRndDynamicTextureManager::DeleteExternalTexture(TRndDynamicTexture* pExternalTexture) // FUNCTION: SHH 0x1106b410 // FUNCTION: SHH360 0x82882960
 {
 
 	ASSERT(pExternalTexture != NULL);
@@ -184,7 +184,7 @@ void TRndDynamicTextureManager::DeleteExternalTexture(TRndDynamicTexture* pExter
 
 
 
-TRndDynamicTexture* TRndDynamicTextureManager::AcquireTexture(TRndDynamicTexture* pExistingProcTexture) // FUNCTION: SHH 0x1106b580
+TRndDynamicTexture* TRndDynamicTextureManager::AcquireTexture(TRndDynamicTexture* pExistingProcTexture) // FUNCTION: SHH 0x1106b580 // FUNCTION: SHH360 0x82881110
 {
 
 	ASSERT(pExistingProcTexture->GetReferenceCount() > 0);
@@ -198,7 +198,7 @@ TRndDynamicTexture* TRndDynamicTextureManager::AcquireTexture(TRndDynamicTexture
 
 
 
-TRndDynamicTexture* TRndDynamicTextureManager::AcquireTexture(TRndDynamicTextureFormat format) // FUNCTION: SHH 0x1106b5e0
+TRndDynamicTexture* TRndDynamicTextureManager::AcquireTexture(TRndDynamicTextureFormat format) // FUNCTION: SHH 0x1106b5e0 // FUNCTION: SHH360 0x82881e88
 {
 	TRndDynamicTexturePool* pPool = m_pTexturePool[format];
 	TRndDynamicTexture* pTexture = pPool->AcquireTexture(0);
@@ -215,7 +215,7 @@ TRndDynamicTexture* TRndDynamicTextureManager::AcquireTexture(TRndDynamicTexture
 
 
 
-TRndDynamicTexture* TRndDynamicTextureManager::AcquireTexture(TRndTexture* pInternalTexture) // FUNCTION: SHH 0x1106b620
+TRndDynamicTexture* TRndDynamicTextureManager::AcquireTexture(TRndTexture* pInternalTexture) // FUNCTION: SHH 0x1106b620 // FUNCTION: SHH360 0x82882a48
 {
 	unsigned int key = GetHashKey(pInternalTexture);
 	if (m_pExternalTextureHash->Contains(key))
@@ -243,7 +243,7 @@ TRndDynamicTexture* TRndDynamicTextureManager::AcquireTexture(TRndTexture* pInte
 
 
 
-TRndDynamicTexture* TRndDynamicTextureManager::AcquireTextureExclusive(TRndDynamicTextureFormat format, TRndDynamicTexture* pInternalTextureToExclude) // FUNCTION: SHH 0x1106b710
+TRndDynamicTexture* TRndDynamicTextureManager::AcquireTextureExclusive(TRndDynamicTextureFormat format, TRndDynamicTexture* pInternalTextureToExclude) // FUNCTION: SHH 0x1106b710 // FUNCTION: SHH360 0x82881ed8
 {
 	TRndDynamicTexturePool* pPool = m_pTexturePool[format];
 	TRndDynamicTexture* pTexture = pPool->AcquireTexture(pInternalTextureToExclude);
@@ -263,7 +263,7 @@ TRndDynamicTexture* TRndDynamicTextureManager::AcquireTextureExclusive(TRndDynam
 
 
 
-void TRndDynamicTextureManager::ReleaseTexture(TRndDynamicTexture* pProcTexture) // FUNCTION: SHH 0x1106b760
+void TRndDynamicTextureManager::ReleaseTexture(TRndDynamicTexture* pProcTexture) // FUNCTION: SHH 0x1106b760 // FUNCTION: SHH360 0x82881598
 {
 
 	ASSERT(pProcTexture != NULL);
@@ -284,7 +284,7 @@ void TRndDynamicTextureManager::ReleaseTexture(TRndDynamicTexture* pProcTexture)
 
 
 
-void TRndDynamicTextureManager::OnMapUnload() // FUNCTION: SHH 0x1106b7e0
+void TRndDynamicTextureManager::OnMapUnload() // FUNCTION: SHH 0x1106b7e0 // FUNCTION: SHH360 0x82882af0
 {
 	for (int i = 0; i < RND_PROCTEXTURE_FORMAT_NUMTYPES; ++i)
 	{
@@ -298,32 +298,32 @@ void TRndDynamicTextureManager::OnMapUnload() // FUNCTION: SHH 0x1106b7e0
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1106bb00 ??_G?$THash@PAUTRndDynamicTexture@@@@QAEPAXI@Z
-// FUNCTION: SHH 0x1106bde0 ??_GTRndDynamicTexturePool@@QAEPAXI@Z
-// FUNCTION: SHH 0x1106baa0 ??1TRndDynamicTexture@@AAE@XZ
-// FUNCTION: SHH 0x1106bb70 ??0TRndDynamicTexturePool@@QAE@W4TRndDynamicTextureFormat@@_NI@Z
-// FUNCTION: SHH 0x1106bd20 ??1TProcTextureNode@@QAE@XZ
-// FUNCTION: SHH 0x1106bea0 ?Deallocate@TRndDynamicTexturePool@@QAEXXZ
-// FUNCTION: SHH 0x1106c0a0 ?RemoveFromFreeList@TRndDynamicTexturePool@@AAEXPAUTProcTextureNode@@@Z
-// FUNCTION: SHH 0x1106c120 ?RemoveFromList@TRndDynamicTexturePool@@AAEXPAUTProcTextureNode@@@Z
-// FUNCTION: SHH 0x1106c250 ?RemoveFromUsedList@TRndDynamicTexturePool@@AAEXPAUTProcTextureNode@@@Z
-// FUNCTION: SHH 0x1106c2d0 ??0TRndDynamicTexture@@AAE@PAUTRndTexture@@W4TRndDynamicTextureType@@@Z // Recover the constructor's resource ownership initialization frame.
-// FUNCTION: SHH 0x1106c3d0 ?AcquireTexture@TRndDynamicTexturePool@@QAEPAUTRndDynamicTexture@@PAU2@@Z
-// FUNCTION: SHH 0x1106c590 ?CreateInternalTexture@TRndDynamicTexturePool@@AAEPAUTRndTexture@@W4TRndDynamicTextureFormat@@@Z
-// FUNCTION: SHH 0x1106c760 ?CreateNewNode@TRndDynamicTexturePool@@AAEPAUTProcTextureNode@@PAUTRndTexture@@_NW4TRndDynamicTextureMaskChannel@@@Z
-// FUNCTION: SHH 0x1106c840 ??0TProcTextureNode@@QAE@PAUTRndTexture@@_NW4TRndDynamicTextureMaskChannel@@@Z
-// FUNCTION: SHH 0x1106c970 ?AddToList@TRndDynamicTexturePool@@AAEXPAUTProcTextureNode@@0@Z
-// FUNCTION: SHH 0x1106ca40 ?ReleaseTexture@TRndDynamicTexturePool@@QAEXPAUTRndDynamicTexture@@@Z
-// FUNCTION: SHH 0x1106cb30 ?OnMapUnload@TRndDynamicTexturePool@@QAEXXZ
-// FUNCTION: SHH 0x1106cd50 ??Eiterator@?$THash@PAUTRndDynamicTexture@@@@QAEAAU01@XZ
-// FUNCTION: SHH 0x1106ce20 ??0iterator@?$THash@PAUTRndDynamicTexture@@@@QAE@PBU1@@Z
-// FUNCTION: SHH 0x1106ce70 ??Eiterator@?$THash@PAUTRndDynamicTexture@@@@QAE?AU01@H@Z
-// FUNCTION: SHH 0x1106cee0 ?SetDivisor@?$THash@PAUTRndDynamicTexture@@@@QAEXI@Z
-// FUNCTION: SHH 0x1106d0c0 ?Insert@?$THash@PAUTRndDynamicTexture@@@@QAE_NIPAUTRndDynamicTexture@@@Z
-// FUNCTION: SHH 0x1106d150 ?Contains@?$THash@PAUTRndDynamicTexture@@@@QAE_NI@Z
-// FUNCTION: SHH 0x1106d1d0 ?Find@?$THash@PAUTRndDynamicTexture@@@@QAEPAUTRndDynamicTexture@@I@Z
-// FUNCTION: SHH 0x1106d260 ?Remove@?$THash@PAUTRndDynamicTexture@@@@QAE_NI@Z
-// FUNCTION: SHH 0x1106d320 ?Clear@?$THash@PAUTRndDynamicTexture@@@@QAEXXZ
-// FUNCTION: SHH 0x1106d3c0 ?FindItem@?$THash@PAUTRndDynamicTexture@@@@QBE?AUiterator@1@I@Z
-// FUNCTION: SHH 0x1106d480 ?AllocNode@?$THash@PAUTRndDynamicTexture@@@@IAEPAUTHashNode@1@XZ
-// FUNCTION: SHH 0x1106d500 ?FreeNode@?$THash@PAUTRndDynamicTexture@@@@IAEXPAUTHashNode@1@@Z
+// FUNCTION: SHH 0x1106bb00 ??_G?$THash@PAUTRndDynamicTexture@@@@QAEPAXI@Z // FUNCTION: SHH360 0x82881e20
+// FUNCTION: SHH 0x1106bde0 ??_GTRndDynamicTexturePool@@QAEPAXI@Z // FUNCTION: SHH360 0x82882b88
+// FUNCTION: SHH 0x1106baa0 ??1TRndDynamicTexture@@AAE@XZ // FUNCTION: SHH360 0x82881b08
+// FUNCTION: SHH 0x1106bb70 ??0TRndDynamicTexturePool@@QAE@W4TRndDynamicTextureFormat@@_NI@Z // FUNCTION: SHH360 0x828820d0
+// FUNCTION: SHH 0x1106bd20 ??1TProcTextureNode@@QAE@XZ // FUNCTION: SHH360 0x82882040
+// FUNCTION: SHH 0x1106bea0 ?Deallocate@TRndDynamicTexturePool@@QAEXXZ // FUNCTION: SHH360 0x828823b0
+// FUNCTION: SHH 0x1106c0a0 ?RemoveFromFreeList@TRndDynamicTexturePool@@AAEXPAUTProcTextureNode@@@Z // FUNCTION: SHH360 0x82881020
+// FUNCTION: SHH 0x1106c120 ?RemoveFromList@TRndDynamicTexturePool@@AAEXPAUTProcTextureNode@@@Z // FUNCTION: SHH360 0x82880ee8
+// FUNCTION: SHH 0x1106c250 ?RemoveFromUsedList@TRndDynamicTexturePool@@AAEXPAUTProcTextureNode@@@Z // FUNCTION: SHH360 0x82881090
+// FUNCTION: SHH 0x1106c2d0 ??0TRndDynamicTexture@@AAE@PAUTRndTexture@@W4TRndDynamicTextureType@@@Z // Recover the constructor's resource ownership initialization frame. // FUNCTION: SHH360 0x828818d0
+// FUNCTION: SHH 0x1106c3d0 ?AcquireTexture@TRndDynamicTexturePool@@QAEPAUTRndDynamicTexture@@PAU2@@Z // FUNCTION: SHH360 0x82881bc8
+// FUNCTION: SHH 0x1106c590 ?CreateInternalTexture@TRndDynamicTexturePool@@AAEPAUTRndTexture@@W4TRndDynamicTextureFormat@@@Z // STUB: SHH360 0x82880d30
+// FUNCTION: SHH 0x1106c760 ?CreateNewNode@TRndDynamicTexturePool@@AAEPAUTProcTextureNode@@PAUTRndTexture@@_NW4TRndDynamicTextureMaskChannel@@@Z // FUNCTION: SHH360 0x82881a00
+// FUNCTION: SHH 0x1106c840 ??0TProcTextureNode@@QAE@PAUTRndTexture@@_NW4TRndDynamicTextureMaskChannel@@@Z // FUNCTION: SHH360 0x82881960
+// FUNCTION: SHH 0x1106c970 ?AddToList@TRndDynamicTexturePool@@AAEXPAUTProcTextureNode@@0@Z // FUNCTION: SHH360 0x82880e68
+// FUNCTION: SHH 0x1106ca40 ?ReleaseTexture@TRndDynamicTexturePool@@QAEXPAUTRndDynamicTexture@@@Z // FUNCTION: SHH360 0x828814d8
+// FUNCTION: SHH 0x1106cb30 ?OnMapUnload@TRndDynamicTexturePool@@QAEXXZ // FUNCTION: SHH360 0x828825c8
+// FUNCTION: SHH 0x1106cd50 ??Eiterator@?$THash@PAUTRndDynamicTexture@@@@QAEAAU01@XZ // FUNCTION: SHH360 0x82881180
+// FUNCTION: SHH 0x1106ce20 ??0iterator@?$THash@PAUTRndDynamicTexture@@@@QAE@PBU1@@Z // FUNCTION: SHH360 0x82881a80
+// FUNCTION: SHH 0x1106ce70 ??Eiterator@?$THash@PAUTRndDynamicTexture@@@@QAE?AU01@H@Z // FUNCTION: SHH360 0x82881608
+// FUNCTION: SHH 0x1106cee0 ?SetDivisor@?$THash@PAUTRndDynamicTexture@@@@QAEXI@Z // STUB: SHH360 0x82881288
+// FUNCTION: SHH 0x1106d0c0 ?Insert@?$THash@PAUTRndDynamicTexture@@@@QAE_NIPAUTRndDynamicTexture@@@Z // FUNCTION: SHH360 0x82881658
+// FUNCTION: SHH 0x1106d150 ?Contains@?$THash@PAUTRndDynamicTexture@@@@QAE_NI@Z // FUNCTION: SHH360 0x828822a0
+// FUNCTION: SHH 0x1106d1d0 ?Find@?$THash@PAUTRndDynamicTexture@@@@QAEPAUTRndDynamicTexture@@I@Z // FUNCTION: SHH360 0x82882320
+// FUNCTION: SHH 0x1106d260 ?Remove@?$THash@PAUTRndDynamicTexture@@@@QAE_NI@Z // FUNCTION: SHH360 0x82881708
+// FUNCTION: SHH 0x1106d320 ?Clear@?$THash@PAUTRndDynamicTexture@@@@QAEXXZ // FUNCTION: SHH360 0x828817c8
+// FUNCTION: SHH 0x1106d3c0 ?FindItem@?$THash@PAUTRndDynamicTexture@@@@QBE?AUiterator@1@I@Z // FUNCTION: SHH360 0x82881fb8
+// FUNCTION: SHH 0x1106d480 ?AllocNode@?$THash@PAUTRndDynamicTexture@@@@IAEPAUTHashNode@1@XZ // FUNCTION: SHH360 0x828813e0
+// FUNCTION: SHH 0x1106d500 ?FreeNode@?$THash@PAUTRndDynamicTexture@@@@IAEXPAUTHashNode@1@@Z // FUNCTION: SHH360 0x82881428

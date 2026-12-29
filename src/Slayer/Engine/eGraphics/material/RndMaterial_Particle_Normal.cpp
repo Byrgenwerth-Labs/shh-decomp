@@ -11,7 +11,7 @@
 
 
 
-TRndMaterial_Particle_Normal::TRndMaterial_Particle_Normal() // FUNCTION: SHH 0x110c6ce0
+TRndMaterial_Particle_Normal::TRndMaterial_Particle_Normal() // FUNCTION: SHH 0x110c6ce0 // FUNCTION: SHH360 0x828f01f0
 {
 	m_type = RND_MATERIAL_PARTICLE_NORMAL;
 	m_subTypeID = 0;
@@ -20,7 +20,7 @@ TRndMaterial_Particle_Normal::TRndMaterial_Particle_Normal() // FUNCTION: SHH 0x
 }
 
 
-TRndMaterial_Particle_Normal::~TRndMaterial_Particle_Normal() // FUNCTION: SHH 0x110c6d80
+TRndMaterial_Particle_Normal::~TRndMaterial_Particle_Normal() // FUNCTION: SHH 0x110c6d80 // FUNCTION: SHH360 0x828f0268
 {
 }
 
@@ -60,4 +60,4 @@ TRndMaterial_Particle_Normal::~TRndMaterial_Particle_Normal() // FUNCTION: SHH 0
 
 
 
-// FUNCTION: SHH 0x110c6df0 ??_GTRndMaterial_Particle_Normal@@UAEPAXI@Z
+// FUNCTION: SHH 0x110c6df0 ??_GTRndMaterial_Particle_Normal@@UAEPAXI@Z // FUNCTION: SHH360 0x828f0278

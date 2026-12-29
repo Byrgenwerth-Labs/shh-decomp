@@ -47,17 +47,17 @@ struct DecalWorkData
 #include "../../../Standard/StdTimer.h"
 #include <d3d9.h>
 #include "../../../Standard/StdStatistics.h"
-float Max3(float a, float b, float c) // FUNCTION: SHH 0x111029e0
+float Max3(float a, float b, float c) // FUNCTION: SHH 0x111029e0 // STUB: SHH360 0x82929138
 {
 	return MathMax(MathMax(a, b), c);
 
 }
-float Min3(float a, float b, float c) // FUNCTION: SHH 0x11102a40
+float Min3(float a, float b, float c) // FUNCTION: SHH 0x11102a40 // STUB: SHH360 0x82929160
 {
 	return MathMin(MathMin(a, b), c);
 
 }
-bool SpheresIntersect(const TVector& v1, const TVector& v2, float r1, float r2) // FUNCTION: SHH 0x11102aa0
+bool SpheresIntersect(const TVector& v1, const TVector& v2, float r1, float r2) // FUNCTION: SHH 0x11102aa0 // STUB: SHH360 0x829299a8
 {
 	return (v1 - v2).LengthSquared() < r1 * r1 + 2.0 * r1 * r2 + r2 * r2;
 }
@@ -169,7 +169,7 @@ static DecalVertexPool s_VertexScratchPool;
 
 #include "../Geometry/RndImm.h"
 
-bool DecalVertexPool::AddVertex(WorkFace::Vertex& vertex) // FUNCTION: SHH 0x1110b760
+bool DecalVertexPool::AddVertex(WorkFace::Vertex& vertex) // FUNCTION: SHH 0x1110b760 // STUB: SHH360 0x82929a38
 {
 	if (m_UsedVertexCount >= s_MaxVertices)
 		return false;
@@ -245,7 +245,7 @@ private:
 
 
 
-inline void VisibilityArray::Clear() // FUNCTION: SHH 0x1110bb80
+inline void VisibilityArray::Clear() // FUNCTION: SHH 0x1110bb80 // STUB: SHH360 0x829291b8
 {
 	for (int i = 0; i < BankCount; ++i)
 		m_Data[i] = 0;
@@ -261,7 +261,7 @@ inline bool VisibilityArray::Push(bool value)
 	return true;
 }
 
-inline void VisibilityArray::Set(unsigned int index, bool value) // FUNCTION: SHH 0x1110b4c0
+inline void VisibilityArray::Set(unsigned int index, bool value) // FUNCTION: SHH 0x1110b4c0 // STUB: SHH360 0x829291d8
 {
 
 
@@ -281,7 +281,7 @@ inline void VisibilityArray::Set(unsigned int index, bool value) // FUNCTION: SH
 
 
 
-inline bool VisibilityArray::Get(unsigned int index) // FUNCTION: SHH 0x1110bbd0
+inline bool VisibilityArray::Get(unsigned int index) // FUNCTION: SHH 0x1110bbd0 // STUB: SHH360 0x82929220
 {
 
 	if (index >= Capacity)
@@ -291,7 +291,7 @@ inline bool VisibilityArray::Get(unsigned int index) // FUNCTION: SHH 0x1110bbd0
 	return (m_Data[bank] & (1U << remainder)) != 0;
 }
 
-inline void VisibilityArray::UnitTest() // FUNCTION: SHH 0x1110ac80
+inline void VisibilityArray::UnitTest() // FUNCTION: SHH 0x1110ac80 // STUB: SHH360 0x82929d78
 {
 	VisibilityArray a;
 	a.Push(true);
@@ -330,7 +330,7 @@ inline void VisibilityArray::UnitTest() // FUNCTION: SHH 0x1110ac80
 
 
 
-DecalWorkData::DecalWorkData() : numberOfStreams(-1) // FUNCTION: SHH 0x1110bc30
+DecalWorkData::DecalWorkData() : numberOfStreams(-1) // FUNCTION: SHH 0x1110bc30 // STUB: SHH360 0x8292a018
 {
 	for (int i = 0; i < 8; ++i) { vertexSizes[i] = 0; }
 }
@@ -457,7 +457,7 @@ DecalWorkData::DecalWorkData() : numberOfStreams(-1) // FUNCTION: SHH 0x1110bc30
 
 
 
-TRndDecalAgent::TRndDecalAgent() // FUNCTION: SHH 0x11102b00
+TRndDecalAgent::TRndDecalAgent() // FUNCTION: SHH 0x11102b00 // STUB: SHH360 0x8292a0b8
 {
 	InitLists(1, 0, 1);
 	Log(TErrorString("Sizeof DecalAgent data is %d kb", (sizeof(m_Decals) + sizeof(s_VertexScratchPool)) / 1024));
@@ -476,7 +476,7 @@ TRndDecalAgent::TRndDecalAgent() // FUNCTION: SHH 0x11102b00
 
 }
 
-TRndDecalAgent::~TRndDecalAgent() // FUNCTION: SHH 0x11102bd0
+TRndDecalAgent::~TRndDecalAgent() // FUNCTION: SHH 0x11102bd0 // STUB: SHH360 0x82929278
 {
 
 
@@ -487,7 +487,7 @@ TRndDecalAgent::~TRndDecalAgent() // FUNCTION: SHH 0x11102bd0
 
 
 
-void TRndDecalAgent::Execute() // FUNCTION: SHH 0x11102c30
+void TRndDecalAgent::Execute() // FUNCTION: SHH 0x11102c30 // STUB: SHH360 0x8292d3e8
 {
 
 
@@ -676,12 +676,12 @@ static inline TResource<TRndTexture> GetGeometryLightmap(TRndGeometry* pRenderab
 
 }
 
-void TRndDecalAgent::OnMapUnload() // FUNCTION: SHH 0x11103370
+void TRndDecalAgent::OnMapUnload() // FUNCTION: SHH 0x11103370 // STUB: SHH360 0x829292c0
 {
 	ClearDecals();
 }
 
-void ExpandClippedVertices(const TRndDecalInterface::TDecal& decal, const WorkFace& face, WorkFace::Vertex* vertices, const int vertexCount) // FUNCTION: SHH 0x11103380
+void ExpandClippedVertices(const TRndDecalInterface::TDecal& decal, const WorkFace& face, WorkFace::Vertex* vertices, const int vertexCount) // FUNCTION: SHH 0x11103380 // STUB: SHH360 0x8292a1c0
 {
 
 
@@ -840,7 +840,7 @@ void ExpandClippedVertices(const TRndDecalInterface::TDecal& decal, const WorkFa
 
 
 
-bool CheckGeometryMiniBoundingBoxes(TTRndMiniBBox** miniBBoxes, unsigned int& numMiniBBoxes, TRndGeometry* geometry, TRndDecalInterface::TDecal& decal, TBoundBox& decalBoundingBox, VisibilityArray& visibilityCache) // FUNCTION: SHH 0x11104480
+bool CheckGeometryMiniBoundingBoxes(TTRndMiniBBox** miniBBoxes, unsigned int& numMiniBBoxes, TRndGeometry* geometry, TRndDecalInterface::TDecal& decal, TBoundBox& decalBoundingBox, VisibilityArray& visibilityCache) // FUNCTION: SHH 0x11104480 // STUB: SHH360 0x8292a928
 {
 
 
@@ -881,7 +881,7 @@ bool CheckGeometryMiniBoundingBoxes(TTRndMiniBBox** miniBBoxes, unsigned int& nu
 
 
 
-void CalculateTangentAndBinormal(const TRndDecalInterface::TDecal& decal, WorkFace& face) // FUNCTION: SHH 0x111046b0
+void CalculateTangentAndBinormal(const TRndDecalInterface::TDecal& decal, WorkFace& face) // FUNCTION: SHH 0x111046b0 // STUB: SHH360 0x8292ab38
 {
 
 	float reciprocalWidth = 1.0 / decal.m_width;
@@ -929,7 +929,7 @@ void CalculateTangentAndBinormal(const TRndDecalInterface::TDecal& decal, WorkFa
 
 
 
-TRndDecalInterface::DecalDataSet* DetermineDecalSet(TRndGeometry* geometry, TRndDecalInterface::TDecal& decal) // FUNCTION: SHH 0x11104a40
+TRndDecalInterface::DecalDataSet* DetermineDecalSet(TRndGeometry* geometry, TRndDecalInterface::TDecal& decal) // FUNCTION: SHH 0x11104a40 // STUB: SHH360 0x8292b610
 {
 	TResource<TRndTexture> pLightmapTexture = GetGeometryLightmap(geometry);
 	TRndDecalInterface::DecalDataSet* pDecalDataSet = 0;
@@ -958,7 +958,7 @@ TRndDecalInterface::DecalDataSet* DetermineDecalSet(TRndGeometry* geometry, TRnd
 
 }
 
-bool ReadVertexComponentOffsets(DecalWorkData& workData, const TRndGeometry* geometry) // FUNCTION: SHH 0x11104b50
+bool ReadVertexComponentOffsets(DecalWorkData& workData, const TRndGeometry* geometry) // FUNCTION: SHH 0x11104b50 // STUB: SHH360 0x829292c8
 {
 	workData.numberOfStreams = geometry->GetNumVtxStreams();
 	if (workData.numberOfStreams > static_cast<int>(sizeof(workData.vertexSizes) / sizeof(workData.vertexSizes[0])))
@@ -1032,7 +1032,7 @@ bool ReadVertexComponentOffsets(DecalWorkData& workData, const TRndGeometry* geo
 
 
 
-void ReadFaceVertexPositionsAndBases(const DecalWorkData& workData, WorkFace& face, unsigned char** vertexBuffers) // FUNCTION: SHH 0x11104d80
+void ReadFaceVertexPositionsAndBases(const DecalWorkData& workData, WorkFace& face, unsigned char** vertexBuffers) // FUNCTION: SHH 0x11104d80 // STUB: SHH360 0x8292add8
 {
 	for (int i = 0; i < workData.numberOfStreams; ++i)
 	{
@@ -1062,7 +1062,7 @@ void ReadFaceVertexPositionsAndBases(const DecalWorkData& workData, WorkFace& fa
 
 
 
-bool AngleCullTriangle(const TRndDecalInterface::TDecal& decal, const WorkFace& face) // FUNCTION: SHH 0x11104f50
+bool AngleCullTriangle(const TRndDecalInterface::TDecal& decal, const WorkFace& face) // FUNCTION: SHH 0x11104f50 // STUB: SHH360 0x8292afd8
 {
 	float faceDotNormal = face.m_faceNormal ^ -decal.m_decalMatrix.rz;
 	if (decal.m_includeNegativeTolerance)
@@ -1071,7 +1071,7 @@ bool AngleCullTriangle(const TRndDecalInterface::TDecal& decal, const WorkFace& 
 	}
 	return faceDotNormal <= decal.m_surfaceNormalACosTolerance;
 }
-bool SphereCullTriangle(const DecalWorkData& workData, const WorkFace& face) // FUNCTION: SHH 0x11105060
+bool SphereCullTriangle(const DecalWorkData& workData, const WorkFace& face) // FUNCTION: SHH 0x11105060 // STUB: SHH360 0x8292b038
 {
 	TVector min;
 	TVector max;
@@ -1107,7 +1107,7 @@ bool SphereCullTriangle(const DecalWorkData& workData, const WorkFace& face) // 
 
 
 
-void ReadFaceVertexComponents(const DecalWorkData& workData, WorkFace& face) // FUNCTION: SHH 0x11105270
+void ReadFaceVertexComponents(const DecalWorkData& workData, WorkFace& face) // FUNCTION: SHH 0x11105270 // STUB: SHH360 0x82929480
 {
 
 
@@ -1206,7 +1206,7 @@ void ReadFaceVertexComponents(const DecalWorkData& workData, WorkFace& face) // 
 
 
 
-void ClipTriangles(const DecalWorkData& workData, const WorkFace& face, WorkFace::Vertex* targetBuffer, unsigned int& finalNumberOfVertices) // FUNCTION: SHH 0x11105620
+void ClipTriangles(const DecalWorkData& workData, const WorkFace& face, WorkFace::Vertex* targetBuffer, unsigned int& finalNumberOfVertices) // FUNCTION: SHH 0x11105620 // STUB: SHH360 0x8292b1a8
 {
 	WorkFace::Vertex aBuffer[DecalWorkData::sizeOfClipedVertexBuffer * 3];
 	unsigned int aBufferUsed = 0;
@@ -1308,7 +1308,7 @@ void ClipTriangles(const DecalWorkData& workData, const WorkFace& face, WorkFace
 
 
 
-bool TRndDecalAgent::CalculateDecalVertexData(TRndDecalInterface::TDecal& decal) // FUNCTION: SHH 0x11105cb0
+bool TRndDecalAgent::CalculateDecalVertexData(TRndDecalInterface::TDecal& decal) // FUNCTION: SHH 0x11105cb0 // STUB: SHH360 0x8292b6f0
 {
 
 	decal.m_surfaceNormalACosTolerance = MMin(MMax(MathAbs(decal.m_surfaceNormalACosTolerance), 0.01), 1.0);
@@ -1775,7 +1775,7 @@ bool TRndDecalAgent::CalculateDecalVertexData(TRndDecalInterface::TDecal& decal)
 
 
 
-TRndImmGeometry* TRndDecalAgent::CreateImmGeometry(TRndDecalInterface::DecalDataSet& decalDataSet, TResource<TRndMaterial> rndMaterial) // FUNCTION: SHH 0x11108b20
+TRndImmGeometry* TRndDecalAgent::CreateImmGeometry(TRndDecalInterface::DecalDataSet& decalDataSet, TResource<TRndMaterial> rndMaterial) // FUNCTION: SHH 0x11108b20 // STUB: SHH360 0x8292c8d0
 {
 	if (decalDataSet.m_TriangleCount == 0)
 		return 0;
@@ -1916,9 +1916,9 @@ TRndImmGeometry* TRndDecalAgent::CreateImmGeometry(TRndDecalInterface::DecalData
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1110b560 ??_GTRndDecalAgent@@UAEPAXI@Z
-// FUNCTION: SHH 0x1110be00 ??0Vertex@WorkFace@@QAE@XZ
-// FUNCTION: SHH 0x1110bee0 ??0DecalVertexPool@@QAE@XZ
+// FUNCTION: SHH 0x1110b560 ??_GTRndDecalAgent@@UAEPAXI@Z // STUB: SHH360 0x8292a158
+// FUNCTION: SHH 0x1110be00 ??0Vertex@WorkFace@@QAE@XZ // STUB: SHH360 0x829297d0
+// FUNCTION: SHH 0x1110bee0 ??0DecalVertexPool@@QAE@XZ // STUB: SHH360 0x82929c58
 
 
 

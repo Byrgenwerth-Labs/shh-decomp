@@ -14,7 +14,7 @@ template <class T> struct TArray;
 struct TInstRenderData;
 struct ITriggerLookAt : public IBound
 {
-	INSTANCE_DECLARE(ITriggerLookAt, IBound, true) // FUNCTION: SHH 0x10e3b1a0 // FUNCTION: SHH 0x10e3b1d0 // FUNCTION: SHH 0x10e3b270 // FUNCTION: SHH 0x10e3b2a0 // FUNCTION: SHH 0x10e3b2c0
+	INSTANCE_DECLARE(ITriggerLookAt, IBound, true) // FUNCTION: SHH 0x10e3b1a0 // FUNCTION: SHH 0x10e3b1d0 // FUNCTION: SHH 0x10e3b270 // FUNCTION: SHH 0x10e3b2a0 // FUNCTION: SHH 0x10e3b2c0 // FUNCTION: SHH360 0x82b34588 // FUNCTION: SHH360 0x82b345c0 // FUNCTION: SHH360 0x82b34650 // FUNCTION: SHH360 0x82b34570 // FUNCTION: SHH360 0x82b34580
 protected:
 	float m_fFOV; /* +0x240 */
 	float m_fDelayBeforeLook; /* +0x244 */
@@ -41,7 +41,7 @@ template <class T> struct TArray;
 struct TInstRenderData;
 struct ICharHeadTracker : public IEntity
 {
-	INSTANCE_DECLARE(ICharHeadTracker, IEntity, true) // FUNCTION: SHH 0x10e3b310 // FUNCTION: SHH 0x10e3b340 // FUNCTION: SHH 0x10e3b3d0 // FUNCTION: SHH 0x10e3b400 // FUNCTION: SHH 0x10e3b420
+	INSTANCE_DECLARE(ICharHeadTracker, IEntity, true) // FUNCTION: SHH 0x10e3b310 // FUNCTION: SHH 0x10e3b340 // FUNCTION: SHH 0x10e3b3d0 // FUNCTION: SHH 0x10e3b400 // FUNCTION: SHH 0x10e3b420 // FUNCTION: SHH360 0x82b34718 // FUNCTION: SHH360 0x82b34750 // FUNCTION: SHH360 0x82b347e0 // FUNCTION: SHH360 0x82b34700 // FUNCTION: SHH360 0x82b34710
 protected:
 	float m_fFOV; /* +0x210 */
 	float m_fLookDuration; /* +0x214 */

@@ -29,22 +29,22 @@
 
 
 
-_UI::TUICostumeScript::TUICostumeScript(TUISilentHillScriptInterface* pMasterScript) : TUISilentHillScript(pMasterScript) // FUNCTION: SHH 0x10ee2850
+_UI::TUICostumeScript::TUICostumeScript(TUISilentHillScriptInterface* pMasterScript) : TUISilentHillScript(pMasterScript) // FUNCTION: SHH 0x10ee2850 // FUNCTION: SHH360 0x82ba4a10
 {
 
 }
 
-_UI::TUICostumeScript::~TUICostumeScript() // FUNCTION: SHH 0x10ee2880
+_UI::TUICostumeScript::~TUICostumeScript() // FUNCTION: SHH 0x10ee2880 // FUNCTION: SHH360 0x82ba4aa8
 {
 
 }
 
-void _UI::TUICostumeScript::Init() // FUNCTION: SHH 0x10ee28b0
+void _UI::TUICostumeScript::Init() // FUNCTION: SHH 0x10ee28b0 // FUNCTION: SHH360 0x82ba4ab8
 {
 
 }
 
-bool _UI::TUICostumeScript::Call(TIDString scriptMessage) // FUNCTION: SHH 0x10ee28c0
+bool _UI::TUICostumeScript::Call(TIDString scriptMessage) // FUNCTION: SHH 0x10ee28c0 // STUB: SHH360 0x82ba4ac0
 {
 	if (scriptMessage == TIDStringLiteral("AreCostumesAvailable"))
 	{
@@ -143,4 +143,4 @@ bool _UI::TUICostumeScript::Call(TIDString scriptMessage) // FUNCTION: SHH 0x10e
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10ee3de0 ??_ETUICostumeScript@_UI@@UAEPAXI@Z
+// FUNCTION: SHH 0x10ee3de0 ??_ETUICostumeScript@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82ba5390

@@ -83,17 +83,17 @@ static inline const char* GetBudgetMemoryGroupName(TMemoryGroup group)
 
 
 
-TMessage::TMessage(const char* pMessage) // FUNCTION: SHH 0x1020aa70
+TMessage::TMessage(const char* pMessage) // FUNCTION: SHH 0x1020aa70 // FUNCTION: SHH360 0x823132f8
 {
 	StrNCpy(message, pMessage, sizeof(message) - 1);
 	treatAsGameplayText = false;
 }
-TMessage::~TMessage() // FUNCTION: SHH 0x1020aaf0
+TMessage::~TMessage() // FUNCTION: SHH 0x1020aaf0 // FUNCTION: SHH360 0x82313368
 {
 }
 
 
-int TMessage::Format() // FUNCTION: SHH 0x1020ab50
+int TMessage::Format() // FUNCTION: SHH 0x1020ab50 // STUB: SHH360 0x82313bc0
 {
 	dDisplay.Clear();
 
@@ -161,7 +161,7 @@ int TMessage::Format() // FUNCTION: SHH 0x1020ab50
 
 
 
-TGameInterface::TGameInterface() // FUNCTION: SHH 0x1020ad80
+TGameInterface::TGameInterface() // FUNCTION: SHH 0x1020ad80 // FUNCTION: SHH360 0x82313d80
 {
 	pImmediate = NULL;
 	pTimed = NULL;
@@ -175,17 +175,17 @@ TGameInterface::TGameInterface() // FUNCTION: SHH 0x1020ad80
 	clocksAtLastFrame = 0;
 	Reset();
 }
-TGameInterface::~TGameInterface() // FUNCTION: SHH 0x1020aeb0
+TGameInterface::~TGameInterface() // FUNCTION: SHH 0x1020aeb0 // FUNCTION: SHH360 0x82313e90
 {
 	Reset();
 }
 
-void TGameInterface::OnMapUnload() // FUNCTION: SHH 0x1020af30
+void TGameInterface::OnMapUnload() // FUNCTION: SHH 0x1020af30 // FUNCTION: SHH360 0x82313f08
 {
 	Reset();
 }
 
-void TGameInterface::Reset() // FUNCTION: SHH 0x1020af50
+void TGameInterface::Reset() // FUNCTION: SHH 0x1020af50 // FUNCTION: SHH360 0x82313810
 {
 	while (pWatch)
 	{
@@ -233,7 +233,7 @@ void TGameInterface::Reset() // FUNCTION: SHH 0x1020af50
 
 
 
-void TGameInterface::Message_Timed(const char* message, float time, const TRGBA& color, bool treatAsGameplay) // FUNCTION: SHH 0x1020b0b0
+void TGameInterface::Message_Timed(const char* message, float time, const TRGBA& color, bool treatAsGameplay) // FUNCTION: SHH 0x1020b0b0 // FUNCTION: SHH360 0x82313468
 {
 	if (gGame && IStandard->base.pIF->pDynamicParams && IStandard->base.pIF->pDynamicParams->showNoText && !treatAsGameplay)
 		return;
@@ -250,7 +250,7 @@ void TGameInterface::Message_Timed(const char* message, float time, const TRGBA&
 
 
 
-void TGameInterface::Message_Warning(const char* message) // FUNCTION: SHH 0x1020b1d0
+void TGameInterface::Message_Warning(const char* message) // FUNCTION: SHH 0x1020b1d0 // FUNCTION: SHH360 0x82313548
 {
 	TRGBA color(1.0f, 1.0f, 0.0f, 0.0f);
 	Message_Timed(message, 5.0f, color, false);
@@ -258,7 +258,7 @@ void TGameInterface::Message_Warning(const char* message) // FUNCTION: SHH 0x102
 
 
 
-void TGameInterface::DrawStatusBar(const char* label, int position, float current, float max, const TStatusBarColorSet& color) // FUNCTION: SHH 0x1020b230
+void TGameInterface::DrawStatusBar(const char* label, int position, float current, float max, const TStatusBarColorSet& color) // FUNCTION: SHH 0x1020b230 // STUB: SHH360 0x823120b0
 {
 	float w, h;
 	TRndDeviceManager::GetCanvasResolution(w, h, NULL);
@@ -293,7 +293,7 @@ void TGameInterface::DrawStatusBar(const char* label, int position, float curren
 	TRnd2DPrim::Rectangle(rect, true, TColor((percent <= 0.2f) ? color.inner[1] : color.inner[0]), true, 0.0f, false, -1);
 }
 
-void TGameInterface::DrawOverlayInfo() // FUNCTION: SHH 0x1020b4c0
+void TGameInterface::DrawOverlayInfo() // FUNCTION: SHH 0x1020b4c0 // STUB: SHH360 0x823148e8
 {
 	int nScenePoly;
 	TOverlay overlay;
@@ -323,7 +323,7 @@ void TGameInterface::DrawOverlayInfo() // FUNCTION: SHH 0x1020b4c0
 		DrawOverlay_Misc(false, TRGBA(1.0f, 1.0f, 0.0f, 0.0f), overlay);
 	}
 }
-void TGameInterface::BeginFrame(float elapsed) // FUNCTION: SHH 0x1020b6e0
+void TGameInterface::BeginFrame(float elapsed) // FUNCTION: SHH 0x1020b6e0 // STUB: SHH360 0x823138e0
 {
 	TMessage* pPrev;
 	TMessage* pMsg;
@@ -435,7 +435,7 @@ void TGameInterface::BeginFrame(float elapsed) // FUNCTION: SHH 0x1020b6e0
 
 }
 
-void TGameInterface::Render(bool drawHUD) // FUNCTION: SHH 0x1020bbe0
+void TGameInterface::Render(bool drawHUD) // FUNCTION: SHH 0x1020bbe0 // FUNCTION: SHH360 0x82314ac8
 {
 	if (!IStandard->base.pIF->pDynamicParams->showNoText)
 	{
@@ -531,7 +531,7 @@ void TGameInterface::Render(bool drawHUD) // FUNCTION: SHH 0x1020bbe0
 
 }
 
-bool TGameInterface::RemoveWatch(const void* pAddress) // FUNCTION: SHH 0x1020c180
+bool TGameInterface::RemoveWatch(const void* pAddress) // FUNCTION: SHH 0x1020c180 // FUNCTION: SHH360 0x82312328
 {
 	TWatch* pCur = pWatch;
 	TWatch* pPrev = 0;
@@ -550,7 +550,7 @@ bool TGameInterface::RemoveWatch(const void* pAddress) // FUNCTION: SHH 0x1020c1
 	delete pCur;
 	return true;
 }
-void TGameInterface::AddReaction(const TReactionDesc& desc) // FUNCTION: SHH 0x1020c230
+void TGameInterface::AddReaction(const TReactionDesc& desc) // FUNCTION: SHH 0x1020c230 // FUNCTION: SHH360 0x82314ed0
 {
 	if (nReaction < 3)
 		dReaction[nReaction++] = desc;
@@ -564,7 +564,7 @@ void TGameInterface::AddReaction(const TReactionDesc& desc) // FUNCTION: SHH 0x1
 
 
 
-bool TGameInterface::InsertWatch(const void* address, int type, const TString& desc) // FUNCTION: SHH 0x1020c2e0
+bool TGameInterface::InsertWatch(const void* address, int type, const TString& desc) // FUNCTION: SHH 0x1020c2e0 // FUNCTION: SHH360 0x823123c0
 {
 	for (TWatch* pCur = pWatch; pCur; pCur = pCur->pNext)
 		if (pCur->pAddress == address) return false;
@@ -579,7 +579,7 @@ bool TGameInterface::InsertWatch(const void* address, int type, const TString& d
 
 
 }
-void TGameInterface::Render_Messages(bool onlyGameplay) // FUNCTION: SHH 0x1020c3c0
+void TGameInterface::Render_Messages(bool onlyGameplay) // FUNCTION: SHH 0x1020c3c0 // STUB: SHH360 0x82313f10
 {
 	int nLinesTimed = 0;
 	int nLinesImmediate = 0;
@@ -660,7 +660,7 @@ void TGameInterface::Render_Messages(bool onlyGameplay) // FUNCTION: SHH 0x1020c
 
 
 }
-void TGameInterface::Render_Watches() // FUNCTION: SHH 0x1020ca90
+void TGameInterface::Render_Watches() // FUNCTION: SHH 0x1020ca90 // STUB: SHH360 0x82310fa0
 {
 	TWatch* pW = pWatch;
 	float w, h;
@@ -695,13 +695,13 @@ void TGameInterface::Render_Watches() // FUNCTION: SHH 0x1020ca90
 	}
 }
 
-void TGameInterface::Render_HUD() // FUNCTION: SHH 0x1020cd80
+void TGameInterface::Render_HUD() // FUNCTION: SHH 0x1020cd80 // FUNCTION: SHH360 0x823111f8
 {
 	// The PC build's body is empty.
 }
 
 
-void TGameInterface::DeleteList(TMessage*& pList) // FUNCTION: SHH 0x1020cd90
+void TGameInterface::DeleteList(TMessage*& pList) // FUNCTION: SHH 0x1020cd90 // FUNCTION: SHH360 0x823135f8
 {
 	while (pList)
 	{
@@ -712,7 +712,7 @@ void TGameInterface::DeleteList(TMessage*& pList) // FUNCTION: SHH 0x1020cd90
 }
 
 
-void TGameInterface::DrawSpikeWarnings() // FUNCTION: SHH 0x1020ce00
+void TGameInterface::DrawSpikeWarnings() // FUNCTION: SHH 0x1020ce00 // STUB: SHH360 0x82311200
 {
 	int x = 0;
 	int y = 0;
@@ -950,7 +950,7 @@ void TGameInterface::DrawSpikeWarnings() // FUNCTION: SHH 0x1020ce00
 }
 
 
-void TGameInterface::DrawBudgetWarnings() // FUNCTION: SHH 0x1020dbe0
+void TGameInterface::DrawBudgetWarnings() // FUNCTION: SHH 0x1020dbe0 // STUB: SHH360 0x82311be0
 {
 	enum { MaxMemCategoryNum = 256 };
 	const TMemoryCategory* dCategory[MaxMemCategoryNum];
@@ -989,7 +989,7 @@ void TGameInterface::DrawBudgetWarnings() // FUNCTION: SHH 0x1020dbe0
 	}
 }
 
-void TGameInterface::DrawOverlay_Gameplay(const char* string, TGameInterface::TOverlay& overlay) // FUNCTION: SHH 0x1020df10
+void TGameInterface::DrawOverlay_Gameplay(const char* string, TGameInterface::TOverlay& overlay) // FUNCTION: SHH 0x1020df10 // STUB: SHH360 0x82314548
 {
 	float ScreenWidth, ScreenHeight;
 	TRndDeviceManager::GetCanvasResolution(ScreenWidth, ScreenHeight, 0);
@@ -1150,7 +1150,7 @@ void TGameInterface::DrawOverlay_Gameplay(const char* string, TGameInterface::TO
 
 
 
-void TGameInterface::DrawOverlay_Misc(bool left, const TRGBA& color, TGameInterface::TOverlay& overlay) // FUNCTION: SHH 0x1020e670
+void TGameInterface::DrawOverlay_Misc(bool left, const TRGBA& color, TGameInterface::TOverlay& overlay) // FUNCTION: SHH 0x1020e670 // FUNCTION: SHH360 0x82312810
 {
 	if (IStandard->base.pIF->pDynamicParams->drawFPS)
 	{
@@ -1242,7 +1242,7 @@ void TGameInterface::DrawOverlay_Misc(bool left, const TRGBA& color, TGameInterf
 
 
 
-void TGameInterface::DrawOverlay_String(const char* value, const TRGBA& color, bool leftSide, TGameInterface::TOverlay& overlay, int indent, bool large) // FUNCTION: SHH 0x1020ec30
+void TGameInterface::DrawOverlay_String(const char* value, const TRGBA& color, bool leftSide, TGameInterface::TOverlay& overlay, int indent, bool large) // FUNCTION: SHH 0x1020ec30 // STUB: SHH360 0x82312470
 {
 	float scale = IStandard->base.pIF->pDynamicParams->drawScreenText;
 	if (scale == 0.0)
@@ -1269,22 +1269,22 @@ void TGameInterface::DrawOverlay_String(const char* value, const TRGBA& color, b
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10210390 ??1TReactionDescDetailed@@QAE@XZ
-// FUNCTION: SHH 0x10210490 ??1TReactionDesc@@QAE@XZ
-// FUNCTION: SHH 0x10210540 ??4TReactionDesc@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x10210650 ??1?$TArray@PAUTMessage@@@@UAE@XZ
-// FUNCTION: SHH 0x10210740 ?Clear@?$TArray@PAUTMessage@@@@QAEXXZ
-// FUNCTION: SHH 0x102107c0 ?OnHeapSwitch@?$TArray@PAUTMessage@@@@UAEXXZ
-// FUNCTION: SHH 0x10210800 ?OnHeapReset@?$TArray@PAUTMessage@@@@UAEXXZ
-// FUNCTION: SHH 0x102108c0 ?Add@?$TArray@PAUTMessage@@@@QAEHABQAUTMessage@@@Z
-// FUNCTION: SHH 0x10210a20 ??_E?$TArray@PAUTMessage@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10210a60 ?At@?$TArray@PAUTString@@@@QAEAAPAUTString@@H@Z
-// FUNCTION: SHH 0x10210c40 ?At@?$TArray@PAUTMessage@@@@QAEAAPAUTMessage@@H@Z
-// FUNCTION: SHH 0x10210d30 ?Expand@?$TArray@PAUTMessage@@@@AAEXH@Z
-// FUNCTION: SHH 0x10210dd0 ?MoveToNewBuffer@?$TArray@PAUTMessage@@@@AAEXXZ
-// FUNCTION: SHH 0x10210e80 ?SetAllocLength@?$TArray@PAUTMessage@@@@QAEXH@Z
-// FUNCTION: SHH 0x10211030 ?Allocate@?$TArray@PAUTMessage@@@@CAPAPAUTMessage@@H@Z
-// FUNCTION: SHH 0x10211080 ?Erase@?$TArray@PAUTMessage@@@@QAEXPAPAUTMessage@@0@Z
+// FUNCTION: SHH 0x10210390 ??1TReactionDescDetailed@@QAE@XZ // FUNCTION: SHH360 0x823133a0
+// FUNCTION: SHH 0x10210490 ??1TReactionDesc@@QAE@XZ // FUNCTION: SHH360 0x82313410
+// FUNCTION: SHH 0x10210540 ??4TReactionDesc@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82314e18
+// FUNCTION: SHH 0x10210650 ??1?$TArray@PAUTMessage@@@@UAE@XZ // FUNCTION: SHH360 0x82312db8
+// FUNCTION: SHH 0x10210740 ?Clear@?$TArray@PAUTMessage@@@@QAEXXZ // FUNCTION: SHH360 0x82312e30
+// FUNCTION: SHH 0x102107c0 ?OnHeapSwitch@?$TArray@PAUTMessage@@@@UAEXXZ // FUNCTION: SHH360 0x82311dd8
+// FUNCTION: SHH 0x10210800 ?OnHeapReset@?$TArray@PAUTMessage@@@@UAEXXZ // FUNCTION: SHH360 0x82312e78
+// FUNCTION: SHH 0x102108c0 ?Add@?$TArray@PAUTMessage@@@@QAEHABQAUTMessage@@@Z // FUNCTION: SHH360 0x82313658
+// FUNCTION: SHH 0x10210a20 ??_E?$TArray@PAUTMessage@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82312ee0
+// FUNCTION: SHH 0x10210a60 ?At@?$TArray@PAUTString@@@@QAEAAPAUTString@@H@Z // FUNCTION: SHH360 0x82311e10
+// FUNCTION: SHH 0x10210c40 ?At@?$TArray@PAUTMessage@@@@QAEAAPAUTMessage@@H@Z // FUNCTION: SHH360 0x82311f48
+// FUNCTION: SHH 0x10210d30 ?Expand@?$TArray@PAUTMessage@@@@AAEXH@Z // STUB: SHH360 0x823130d8
+// FUNCTION: SHH 0x10210dd0 ?MoveToNewBuffer@?$TArray@PAUTMessage@@@@AAEXXZ // FUNCTION: SHH360 0x82312f30
+// FUNCTION: SHH 0x10210e80 ?SetAllocLength@?$TArray@PAUTMessage@@@@QAEXH@Z // FUNCTION: SHH360 0x82312fc0
+// FUNCTION: SHH 0x10211030 ?Allocate@?$TArray@PAUTMessage@@@@CAPAPAUTMessage@@H@Z // FUNCTION: SHH360 0x82311fd0
+// FUNCTION: SHH 0x10211080 ?Erase@?$TArray@PAUTMessage@@@@QAEXPAPAUTMessage@@0@Z // FUNCTION: SHH360 0x823126f0
 
 template TArray<TMessage*>::~TArray();
 template void TArray<TMessage*>::Clear();
@@ -1300,5 +1300,5 @@ template TMessage** TArray<TMessage*>::Allocate(int);
 template void TArray<TMessage*>::Erase(TMessage**, TMessage**);
 
 #include "TargetFinder.h"
-// FUNCTION: SHH 0x10210b50 ?At@?$TArray@UTGTargetProspect@@@@QBEABUTGTargetProspect@@H@Z
+// FUNCTION: SHH 0x10210b50 ?At@?$TArray@UTGTargetProspect@@@@QBEABUTGTargetProspect@@H@Z // FUNCTION: SHH360 0x82311e98
 template TGTargetProspect const& TArray<TGTargetProspect>::At(int)const ;

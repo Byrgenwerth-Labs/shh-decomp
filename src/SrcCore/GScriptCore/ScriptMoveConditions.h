@@ -89,7 +89,7 @@
 
 
 
-inline unsigned int MoveCondition_Get(const char* pName) // FUNCTION: SHH 0x106fd100
+inline unsigned int MoveCondition_Get(const char* pName) // FUNCTION: SHH 0x106fd100 // FUNCTION: SHH360 0x8267a4e8
 {
 	if (StrICmp(pName, "CRITICAL") == 0) return 0x1;
 

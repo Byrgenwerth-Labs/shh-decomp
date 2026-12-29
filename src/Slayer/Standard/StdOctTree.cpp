@@ -27,7 +27,7 @@ unsigned int L_IndexMapper(unsigned int xc, unsigned int yc, unsigned int zc);
 
 
 
-TOctTreeNode::TOctTreeNode() // FUNCTION: SHH 0x1009ec70
+TOctTreeNode::TOctTreeNode() // FUNCTION: SHH 0x1009ec70 // FUNCTION: SHH360 0x82c069b0
 	: m_depth(0), m_id(s_nextNodeId++), m_numObjects(0), m_clipCoherency(0xff), m_rootedObjects(0), m_dObjects(0)
 {
 	MemSet(m_children, 0, sizeof(m_children));
@@ -42,7 +42,7 @@ TOctTreeNode::TOctTreeNode() // FUNCTION: SHH 0x1009ec70
 
 
 
-TOctTreeNode::TOctTreeNode(unsigned int depth, const TVector& centerOffset, float worldSize, TOctTreeObjectAllocator* pAllocator) // FUNCTION: SHH 0x1009eda0
+TOctTreeNode::TOctTreeNode(unsigned int depth, const TVector& centerOffset, float worldSize, TOctTreeObjectAllocator* pAllocator) // FUNCTION: SHH 0x1009eda0 // FUNCTION: SHH360 0x82c06e28
 	: m_depth(depth), m_worldSize(worldSize), m_id(s_nextNodeId++), m_numObjects(0), m_clipCoherency(0xff), m_rootedObjects(0), m_dObjects(0)
 {
 	MemSet(m_children, 0, sizeof(m_children));
@@ -51,7 +51,7 @@ TOctTreeNode::TOctTreeNode(unsigned int depth, const TVector& centerOffset, floa
 
 
 
-TOctTreeNode::~TOctTreeNode() // FUNCTION: SHH 0x1009eef0
+TOctTreeNode::~TOctTreeNode() // FUNCTION: SHH 0x1009eef0 // FUNCTION: SHH360 0x82c060b8
 {
 	for (unsigned int i = 0; i < 8; ++i)
 	{
@@ -65,7 +65,7 @@ TOctTreeNode::~TOctTreeNode() // FUNCTION: SHH 0x1009eef0
 
 
 
-unsigned int L_IndexMapper(unsigned int xc, unsigned int yc, unsigned int zc) // FUNCTION: SHH 0x1009ef70
+unsigned int L_IndexMapper(unsigned int xc, unsigned int yc, unsigned int zc) // FUNCTION: SHH 0x1009ef70 // FUNCTION: SHH360 0x82c06158
 {
 	struct IndexMap { unsigned int x, y, z; };
 	IndexMap mapTbl[8] = { {0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {1, 1, 0}, {0, 0, 1}, {1, 0, 1}, {0, 1, 1}, {1, 1, 1} };
@@ -83,7 +83,7 @@ unsigned int L_IndexMapper(unsigned int xc, unsigned int yc, unsigned int zc) //
 
 
 
-TOctTreeNode* TOctTreeNode::CreateChild(TOctTreeNode* pNode, unsigned int indxX, unsigned int indxY, unsigned int indxZ, TOctTreeObjectAllocator* pAllocator) // FUNCTION: SHH 0x1009f070
+TOctTreeNode* TOctTreeNode::CreateChild(TOctTreeNode* pNode, unsigned int indxX, unsigned int indxY, unsigned int indxZ, TOctTreeObjectAllocator* pAllocator) // FUNCTION: SHH 0x1009f070 // STUB: SHH360 0x82c06ee8
 {
 	float offset = pNode->m_worldSize / (float)(2 << pNode->m_depth) / 2.0;
 	TVector center = pNode->m_cubeBound.GetCenter();
@@ -108,7 +108,7 @@ TOctTreeNode* TOctTreeNode::CreateChild(TOctTreeNode* pNode, unsigned int indxX,
 
 
 
-void TOctTreeNode::CreateAllChildNodes(TOctTreeNode* pNode, TOctTreeObjectAllocator* pAllocator) // FUNCTION: SHH 0x1009f420
+void TOctTreeNode::CreateAllChildNodes(TOctTreeNode* pNode, TOctTreeObjectAllocator* pAllocator) // FUNCTION: SHH 0x1009f420 // FUNCTION: SHH360 0x82c070f8
 {
 	for (unsigned int indxX = 0; indxX < 2; ++indxX)
 	{
@@ -123,7 +123,7 @@ void TOctTreeNode::CreateAllChildNodes(TOctTreeNode* pNode, TOctTreeObjectAlloca
 
 
 
-void TOctTreeNode::ComputeExplicitBoundingVolumes(const TVector& cubeOffset, TOctTreeObjectAllocator* pAllocator) // FUNCTION: SHH 0x1009f4a0
+void TOctTreeNode::ComputeExplicitBoundingVolumes(const TVector& cubeOffset, TOctTreeObjectAllocator* pAllocator) // FUNCTION: SHH 0x1009f4a0 // STUB: SHH360 0x82c06a60
 {
 	float halfWidth = pAllocator->LoosenedHalfWidth(this);
 	TVector extent(halfWidth, halfWidth, halfWidth);
@@ -136,7 +136,7 @@ void TOctTreeNode::ComputeExplicitBoundingVolumes(const TVector& cubeOffset, TOc
 
 
 
-bool TOctTreeNode::InsertObjectIntoTree(TOctTreeNode* pNode, TOctTreeDataInterface* pObject, TOctTreeObjectAllocator* pAllocator) // FUNCTION: SHH 0x1009f5c0
+bool TOctTreeNode::InsertObjectIntoTree(TOctTreeNode* pNode, TOctTreeDataInterface* pObject, TOctTreeObjectAllocator* pAllocator) // FUNCTION: SHH 0x1009f5c0 // FUNCTION: SHH360 0x82c07ca8
 {
 	if (pAllocator->ObjectBelongsInChildNode(pNode, pObject))
 	{
@@ -180,7 +180,7 @@ bool TOctTreeNode::InsertObjectIntoTree(TOctTreeNode* pNode, TOctTreeDataInterfa
 
 
 
-TOctTreeNode* TOctTreeNode::CreateFromObjectList(const TArray<TOctTreeDataInterface*>& dArray, TOctTreeObjectAllocator* pAllocator) // FUNCTION: SHH 0x1009f860
+TOctTreeNode* TOctTreeNode::CreateFromObjectList(const TArray<TOctTreeDataInterface*>& dArray, TOctTreeObjectAllocator* pAllocator) // FUNCTION: SHH 0x1009f860 // STUB: SHH360 0x82c07ec8
 {
 	TBoundBox box;
 	for (unsigned int i = 0; i < (unsigned int)dArray.Length(); ++i)
@@ -205,7 +205,7 @@ TOctTreeNode* TOctTreeNode::CreateFromObjectList(const TArray<TOctTreeDataInterf
 
 
 
-bool TOctTreeNode::PostProcessTree(TOctTreeNode* pRoot) // FUNCTION: SHH 0x1009fbd0
+bool TOctTreeNode::PostProcessTree(TOctTreeNode* pRoot) // FUNCTION: SHH 0x1009fbd0 // FUNCTION: SHH360 0x82c06b40
 {
 	ComputeNumObjectsRootedAtNode(pRoot);
 	if (!pRoot->m_rootedObjects)
@@ -223,7 +223,7 @@ bool TOctTreeNode::PostProcessTree(TOctTreeNode* pRoot) // FUNCTION: SHH 0x1009f
 
 
 
-void TOctTreeNode::TightenBounds(TOctTreeNode* pNode) // FUNCTION: SHH 0x1009fc00
+void TOctTreeNode::TightenBounds(TOctTreeNode* pNode) // FUNCTION: SHH 0x1009fc00 // FUNCTION: SHH360 0x82c07160
 {
 	TBoundBox thisNodeBound;
 	for (unsigned int i = 0; i < 8; ++i)
@@ -249,7 +249,7 @@ void TOctTreeNode::TightenBounds(TOctTreeNode* pNode) // FUNCTION: SHH 0x1009fc0
 
 
 
-void TOctTreeNode::PostProcessNode(TOctTreeNode* pNode) // FUNCTION: SHH 0x1009fe80
+void TOctTreeNode::PostProcessNode(TOctTreeNode* pNode) // FUNCTION: SHH 0x1009fe80 // FUNCTION: SHH360 0x82c06208
 {
 	for (unsigned int i = 0; i < 8; ++i)
 	{
@@ -269,7 +269,7 @@ void TOctTreeNode::PostProcessNode(TOctTreeNode* pNode) // FUNCTION: SHH 0x1009f
 
 
 
-unsigned int TOctTreeNode::ComputeNumObjectsRootedAtNode(TOctTreeNode* pNode) // FUNCTION: SHH 0x1009ff40
+unsigned int TOctTreeNode::ComputeNumObjectsRootedAtNode(TOctTreeNode* pNode) // FUNCTION: SHH 0x1009ff40 // FUNCTION: SHH360 0x82c06270
 {
 	unsigned int count = pNode->m_numObjects;
 	for (unsigned int i = 0; i < 8; ++i)
@@ -287,7 +287,7 @@ unsigned int TOctTreeNode::ComputeNumObjectsRootedAtNode(TOctTreeNode* pNode) //
 
 
 
-bool TOctTreeNode::GatherNodesRootedAtNode(const TOctTreeNode* pNode, TArray<const TOctTreeNode*>& dNodeArray) // FUNCTION: SHH 0x1009ffa0
+bool TOctTreeNode::GatherNodesRootedAtNode(const TOctTreeNode* pNode, TArray<const TOctTreeNode*>& dNodeArray) // FUNCTION: SHH 0x1009ffa0 // FUNCTION: SHH360 0x82c082b8
 {
 	if (pNode->m_dObjects && pNode->m_dObjects->Length() > 0)
 		dNodeArray.Add(pNode);
@@ -304,7 +304,7 @@ bool TOctTreeNode::GatherNodesRootedAtNode(const TOctTreeNode* pNode, TArray<con
 
 
 
-bool TOctTreeNode::GatherObjectsRootedAtNode(const TOctTreeNode* pNode, TArray<TOctTreeDataInterface*>& dObjectArray) // FUNCTION: SHH 0x100a0030
+bool TOctTreeNode::GatherObjectsRootedAtNode(const TOctTreeNode* pNode, TArray<TOctTreeDataInterface*>& dObjectArray) // FUNCTION: SHH 0x100a0030 // FUNCTION: SHH360 0x82c08488
 {
 	if (pNode->m_dObjects && pNode->m_dObjects->Length() > 0)
 		dObjectArray.Add(*pNode->m_dObjects);
@@ -324,7 +324,7 @@ bool TOctTreeNode::GatherObjectsRootedAtNode(const TOctTreeNode* pNode, TArray<T
 
 
 
-bool TOctTreeNode::ProcessAllNodesRootedAtNode(const TOctTreeNode* pNode, TOctTreeQueryFilter* pFilter, unsigned int& count) // FUNCTION: SHH 0x100a00c0
+bool TOctTreeNode::ProcessAllNodesRootedAtNode(const TOctTreeNode* pNode, TOctTreeQueryFilter* pFilter, unsigned int& count) // FUNCTION: SHH 0x100a00c0 // FUNCTION: SHH360 0x82c062c0
 {
 	if (!pNode)
 		return count > 0;
@@ -344,7 +344,7 @@ bool TOctTreeNode::ProcessAllNodesRootedAtNode(const TOctTreeNode* pNode, TOctTr
 
 
 
-bool TOctTreeNode::GetAllNodes_Filtered(const TOctTreeNode* pNode, const TOctTreeQueryFilter* pFilter, TArray<const TOctTreeNode*>& dNodeArray) // FUNCTION: SHH 0x100a0150
+bool TOctTreeNode::GetAllNodes_Filtered(const TOctTreeNode* pNode, const TOctTreeQueryFilter* pFilter, TArray<const TOctTreeNode*>& dNodeArray) // FUNCTION: SHH 0x100a0150 // FUNCTION: SHH360 0x82c08348
 {
 	if (!pNode)
 		return dNodeArray.Length() > 0;
@@ -383,7 +383,7 @@ bool TOctTreeNode::GetAllNodes_Filtered(const TOctTreeNode* pNode, const TOctTre
 
 
 
-bool TOctTreeNode::GetAllObjects_Filtered(const TOctTreeNode* pNode, const TOctTreeQueryFilter* pFilter, TArray<TOctTreeDataInterface*>& dObjectArray) // FUNCTION: SHH 0x100a0230
+bool TOctTreeNode::GetAllObjects_Filtered(const TOctTreeNode* pNode, const TOctTreeQueryFilter* pFilter, TArray<TOctTreeDataInterface*>& dObjectArray) // FUNCTION: SHH 0x100a0230 // FUNCTION: SHH360 0x82c08508
 {
 	if (!pNode)
 		return dObjectArray.Length() > 0;
@@ -424,12 +424,12 @@ bool TOctTreeNode::GetAllObjects_Filtered(const TOctTreeNode* pNode, const TOctT
 
 
 
-bool TOctTreeNode::ProcessNodes(const TOctTreeNode* pNode, TOctTreeQueryFilter* pFilter) // FUNCTION: SHH 0x100a0310
+bool TOctTreeNode::ProcessNodes(const TOctTreeNode* pNode, TOctTreeQueryFilter* pFilter) // FUNCTION: SHH 0x100a0310 // FUNCTION: SHH360 0x82c06b90
 {
 	unsigned int count = 0;
 	return ProcessNodes(pNode, pFilter, count); }
 
-bool TOctTreeNode::ProcessNodes(const TOctTreeNode* pNode, TOctTreeQueryFilter* pFilter, unsigned int& count) // FUNCTION: SHH 0x100a0340
+bool TOctTreeNode::ProcessNodes(const TOctTreeNode* pNode, TOctTreeQueryFilter* pFilter, unsigned int& count) // FUNCTION: SHH 0x100a0340 // FUNCTION: SHH360 0x82c06360
 {
 	if (!pNode)
 		return count > 0;
@@ -464,7 +464,7 @@ bool TOctTreeNode::ProcessNodes(const TOctTreeNode* pNode, TOctTreeQueryFilter* 
 
 
 
-unsigned int TOctTreeNode::GetMaxNumObjectsContainedInSubtree(const TOctTreeNode* pNode) // FUNCTION: SHH 0x100a0420
+unsigned int TOctTreeNode::GetMaxNumObjectsContainedInSubtree(const TOctTreeNode* pNode) // FUNCTION: SHH 0x100a0420 // FUNCTION: SHH360 0x82c06438
 {
 	unsigned int count = 0;
 	if (pNode->m_numObjects > count)
@@ -486,7 +486,7 @@ unsigned int TOctTreeNode::GetMaxNumObjectsContainedInSubtree(const TOctTreeNode
 
 
 
-unsigned int TOctTreeNode::GetNodeCount(const TOctTreeNode* pNode) // FUNCTION: SHH 0x100a04a0
+unsigned int TOctTreeNode::GetNodeCount(const TOctTreeNode* pNode) // FUNCTION: SHH 0x100a04a0 // FUNCTION: SHH360 0x82c06498
 {
 	unsigned int count = 1;
 	for (unsigned int i = 0; i < 8; ++i)
@@ -501,7 +501,7 @@ unsigned int TOctTreeNode::GetNodeCount(const TOctTreeNode* pNode) // FUNCTION: 
 
 
 
-unsigned int TOctTreeNode::GetMaxDepth(const TOctTreeNode* pNode) // FUNCTION: SHH 0x100a0500
+unsigned int TOctTreeNode::GetMaxDepth(const TOctTreeNode* pNode) // FUNCTION: SHH 0x100a0500 // FUNCTION: SHH360 0x82c064e0
 {
 	unsigned int subtreeDepth;
 	unsigned int maxDepth = pNode->Depth();
@@ -524,7 +524,7 @@ unsigned int TOctTreeNode::GetMaxDepth(const TOctTreeNode* pNode) // FUNCTION: S
 
 
 
-float TOctTreeObjectAllocator::LoosenedHalfWidth(TOctTreeNode* pNode) const // FUNCTION: SHH 0x100a0570
+float TOctTreeObjectAllocator::LoosenedHalfWidth(TOctTreeNode* pNode) const // FUNCTION: SHH 0x100a0570 // FUNCTION: SHH360 0x82c06530
 {
 	return m_treeFatness * pNode->m_worldSize / (2 << pNode->m_depth);
 }
@@ -534,17 +534,17 @@ float TOctTreeObjectAllocator::LoosenedHalfWidth(TOctTreeNode* pNode) const // F
 
 
 
-bool TOctTreeMaxDepthAllocator::ObjectBelongsInChildNode(TOctTreeNode* pNode, TOctTreeDataInterface* pObject) // FUNCTION: SHH 0x100a05b0
+bool TOctTreeMaxDepthAllocator::ObjectBelongsInChildNode(TOctTreeNode* pNode, TOctTreeDataInterface* pObject) // FUNCTION: SHH 0x100a05b0 // FUNCTION: SHH360 0x82c06568
 {
 	return pNode->Depth() + 1 < m_maxDepth; }
 
 
 
 
-TOctTreeSphereIntersectionFilter::TOctTreeSphereIntersectionFilter(const TBoundSphere& inpSphere) { Set(inpSphere); } // FUNCTION: SHH 0x100a05e0
-TOctTreeSphereIntersectionFilter::~TOctTreeSphereIntersectionFilter() {} // FUNCTION: SHH 0x100a0690
+TOctTreeSphereIntersectionFilter::TOctTreeSphereIntersectionFilter(const TBoundSphere& inpSphere) { Set(inpSphere); } // FUNCTION: SHH 0x100a05e0 // FUNCTION: SHH360 0x82c06bc0
+TOctTreeSphereIntersectionFilter::~TOctTreeSphereIntersectionFilter() {} // FUNCTION: SHH 0x100a0690 // FUNCTION: SHH360 0x82c06588
 
-void TOctTreeSphereIntersectionFilter::Set(const TBoundSphere& inpSphere) // FUNCTION: SHH 0x100a06b0
+void TOctTreeSphereIntersectionFilter::Set(const TBoundSphere& inpSphere) // FUNCTION: SHH 0x100a06b0 // FUNCTION: SHH360 0x82c06598
 {
 	m_testSphere = inpSphere;
 }
@@ -553,7 +553,7 @@ void TOctTreeSphereIntersectionFilter::Set(const TBoundSphere& inpSphere) // FUN
 
 
 
-TOctTreeQueryFilter::EOctFilterResult TOctTreeSphereIntersectionFilter::FilterNode(const TOctTreeNode* inpNode) const // FUNCTION: SHH 0x100a0700
+TOctTreeQueryFilter::EOctFilterResult TOctTreeSphereIntersectionFilter::FilterNode(const TOctTreeNode* inpNode) const // FUNCTION: SHH 0x100a0700 // FUNCTION: SHH360 0x82c065c8
 {
 	if (!inpNode)
 		return REJECT_NODE;
@@ -568,16 +568,16 @@ TOctTreeQueryFilter::EOctFilterResult TOctTreeSphereIntersectionFilter::FilterNo
 
 
 
-TOctTreePointFilter::TOctTreePointFilter(const TVector& inpPoint) { Set(inpPoint); } // FUNCTION: SHH 0x100a07a0
-TOctTreePointFilter::~TOctTreePointFilter() {} // FUNCTION: SHH 0x100a0800
-void TOctTreePointFilter::Set(const TVector& inpPoint) { m_point = inpPoint; } // FUNCTION: SHH 0x100a0820
+TOctTreePointFilter::TOctTreePointFilter(const TVector& inpPoint) { Set(inpPoint); } // FUNCTION: SHH 0x100a07a0 // FUNCTION: SHH360 0x82c06c60
+TOctTreePointFilter::~TOctTreePointFilter() {} // FUNCTION: SHH 0x100a0800 // FUNCTION: SHH360 0x82c06628
+void TOctTreePointFilter::Set(const TVector& inpPoint) { m_point = inpPoint; } // FUNCTION: SHH 0x100a0820 // FUNCTION: SHH360 0x82c06638
 
 
 
 
 
 
-TOctTreeQueryFilter::EOctFilterResult TOctTreePointFilter::FilterNode(const TOctTreeNode* inpNode) const // FUNCTION: SHH 0x100a0850
+TOctTreeQueryFilter::EOctFilterResult TOctTreePointFilter::FilterNode(const TOctTreeNode* inpNode) const // FUNCTION: SHH 0x100a0850 // FUNCTION: SHH360 0x82c06650
 {
 	if (!inpNode)
 		return REJECT_NODE;
@@ -606,29 +606,29 @@ template void TArray<const TOctTreeNode*>::SetAllocLength(int);
 
 
 // FUNCTION: SHH 0x100a1140 ?GetMaxRadius@TBoundBox@@QBEMXZ // The two maximum comparisons use different temporary slots and branch joins.
-// FUNCTION: SHH 0x100a1240 ??1TOctTreeQueryFilter@@UAE@XZ
-// FUNCTION: SHH 0x100a1260 ?ProcessNode@TOctTreeQueryFilter@@UAE_NPBUTOctTreeNode@@W4EOctFilterResult@1@@Z
-// FUNCTION: SHH 0x100a1280 ??_GTOctTreeQueryFilter@@UAEPAXI@Z
-// FUNCTION: SHH 0x100a12c0 ??_GTOctTreeSphereIntersectionFilter@@UAEPAXI@Z
-// FUNCTION: SHH 0x100a1300 ??_ETOctTreePointFilter@@UAEPAXI@Z
-// FUNCTION: SHH 0x100a1340 ??0?$TArray@PAUTOctTreeDataInterface@@@@QAE@XZ
-// FUNCTION: SHH 0x100a13c0 ?OnHeapSwitch@?$TArray@PAUTOctTreeDataInterface@@@@UAEXXZ
-// FUNCTION: SHH 0x100a1400 ?OnHeapReset@?$TArray@PAUTOctTreeDataInterface@@@@UAEXXZ
-// FUNCTION: SHH 0x100a14c0 ?Add@?$TArray@PAUTOctTreeDataInterface@@@@QAEXABU1@@Z // The shared array append has a different range-copy schedule.
-// FUNCTION: SHH 0x100a1550 ?Add@?$TArray@PAUTOctTreeDataInterface@@@@QAEHABQAUTOctTreeDataInterface@@@Z
-// FUNCTION: SHH 0x100a16b0 ?SetAllocLength@?$TArray@PAUTOctTreeDataInterface@@@@QAEXH@Z
-// FUNCTION: SHH 0x100a1860 ?Add@?$TArray@PBUTOctTreeNode@@@@QAEHABQBUTOctTreeNode@@@Z
-// FUNCTION: SHH 0x100a19c0 ??_G?$TArray@PAUTOctTreeDataInterface@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x100a1a00 ??1?$TArray@PAUTOctTreeDataInterface@@@@UAE@XZ
-// FUNCTION: SHH 0x100a1af0 ?At@?$TArray@PAUTOctTreeDataInterface@@@@QAEAAPAUTOctTreeDataInterface@@H@Z
-// FUNCTION: SHH 0x100a1be0 ?At@?$TArray@PAUTOctTreeDataInterface@@@@QBEABQAUTOctTreeDataInterface@@H@Z
-// FUNCTION: SHH 0x100a1cd0 ?Erase@?$TArray@PAUTOctTreeDataInterface@@@@QAEXPAPAUTOctTreeDataInterface@@0@Z
-// FUNCTION: SHH 0x100a1db0 ?Expand@?$TArray@PAUTOctTreeDataInterface@@@@AAEXH@Z
-// FUNCTION: SHH 0x100a1e50 ?Allocate@?$TArray@PAUTOctTreeDataInterface@@@@CAPAPAUTOctTreeDataInterface@@H@Z
-// FUNCTION: SHH 0x100a1ea0 ?MoveToNewBuffer@?$TArray@PAUTOctTreeDataInterface@@@@AAEXXZ
-// FUNCTION: SHH 0x100a1f50 ??$Add@PBQAUTOctTreeDataInterface@@@?$TArray@PAUTOctTreeDataInterface@@@@QAEXPBQAUTOctTreeDataInterface@@0@Z
-// FUNCTION: SHH 0x100a1f90 ?Expand@?$TArray@PBUTOctTreeNode@@@@AAEXH@Z
-// FUNCTION: SHH 0x100a2030 ?MoveToNewBuffer@?$TArray@PBUTOctTreeNode@@@@AAEXXZ
-// FUNCTION: SHH 0x100a20e0 ?SetAllocLength@?$TArray@PBUTOctTreeNode@@@@QAEXH@Z
-// FUNCTION: SHH 0x100a2290 ?Allocate@?$TArray@PBUTOctTreeNode@@@@CAPAPBUTOctTreeNode@@H@Z
-// FUNCTION: SHH 0x100a22e0 ?Erase@?$TArray@PBUTOctTreeNode@@@@QAEXPAPBUTOctTreeNode@@0@Z
+// FUNCTION: SHH 0x100a1240 ??1TOctTreeQueryFilter@@UAE@XZ // FUNCTION: SHH360 0x82c06058
+// FUNCTION: SHH 0x100a1260 ?ProcessNode@TOctTreeQueryFilter@@UAE_NPBUTOctTreeNode@@W4EOctFilterResult@1@@Z // FUNCTION: SHH360 0x82c06068
+// FUNCTION: SHH 0x100a1280 ??_GTOctTreeQueryFilter@@UAEPAXI@Z // FUNCTION: SHH360 0x82c06070
+// FUNCTION: SHH 0x100a12c0 ??_GTOctTreeSphereIntersectionFilter@@UAEPAXI@Z // FUNCTION: SHH360 0x82c06c18
+// FUNCTION: SHH 0x100a1300 ??_ETOctTreePointFilter@@UAEPAXI@Z // FUNCTION: SHH360 0x82c06c88
+// FUNCTION: SHH 0x100a1340 ??0?$TArray@PAUTOctTreeDataInterface@@@@QAE@XZ // FUNCTION: SHH360 0x82c066a8
+// FUNCTION: SHH 0x100a13c0 ?OnHeapSwitch@?$TArray@PAUTOctTreeDataInterface@@@@UAEXXZ // FUNCTION: SHH360 0x82c06700
+// FUNCTION: SHH 0x100a1400 ?OnHeapReset@?$TArray@PAUTOctTreeDataInterface@@@@UAEXXZ // FUNCTION: SHH360 0x82c07490
+// FUNCTION: SHH 0x100a14c0 ?Add@?$TArray@PAUTOctTreeDataInterface@@@@QAEXABU1@@Z // The shared array append has a different range-copy schedule. // FUNCTION: SHH360 0x82c08420
+// FUNCTION: SHH 0x100a1550 ?Add@?$TArray@PAUTOctTreeDataInterface@@@@QAEHABQAUTOctTreeDataInterface@@@Z // FUNCTION: SHH360 0x82c07aa8
+// FUNCTION: SHH 0x100a16b0 ?SetAllocLength@?$TArray@PAUTOctTreeDataInterface@@@@QAEXH@Z // FUNCTION: SHH360 0x82c07828
+// FUNCTION: SHH 0x100a1860 ?Add@?$TArray@PBUTOctTreeNode@@@@QAEHABQBUTOctTreeNode@@@Z // FUNCTION: SHH360 0x82c07b88
+// FUNCTION: SHH 0x100a19c0 ??_G?$TArray@PAUTOctTreeDataInterface@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82c074f8
+// FUNCTION: SHH 0x100a1a00 ??1?$TArray@PAUTOctTreeDataInterface@@@@UAE@XZ // FUNCTION: SHH360 0x82c07418
+// FUNCTION: SHH 0x100a1af0 ?At@?$TArray@PAUTOctTreeDataInterface@@@@QAEAAPAUTOctTreeDataInterface@@H@Z // FUNCTION: SHH360 0x82c06790
+// FUNCTION: SHH 0x100a1be0 ?At@?$TArray@PAUTOctTreeDataInterface@@@@QBEABQAUTOctTreeDataInterface@@H@Z // FUNCTION: SHH360 0x82c06818
+// FUNCTION: SHH 0x100a1cd0 ?Erase@?$TArray@PAUTOctTreeDataInterface@@@@QAEXPAPAUTOctTreeDataInterface@@0@Z // FUNCTION: SHH360 0x82c07548
+// FUNCTION: SHH 0x100a1db0 ?Expand@?$TArray@PAUTOctTreeDataInterface@@@@AAEXH@Z // STUB: SHH360 0x82c07958
+// FUNCTION: SHH 0x100a1e50 ?Allocate@?$TArray@PAUTOctTreeDataInterface@@@@CAPAPAUTOctTreeDataInterface@@H@Z // FUNCTION: SHH360 0x82c068a0
+// FUNCTION: SHH 0x100a1ea0 ?MoveToNewBuffer@?$TArray@PAUTOctTreeDataInterface@@@@AAEXXZ // FUNCTION: SHH360 0x82c075f0
+// FUNCTION: SHH 0x100a1f50 ??$Add@PBQAUTOctTreeDataInterface@@@?$TArray@PAUTOctTreeDataInterface@@@@QAEXPBQAUTOctTreeDataInterface@@0@Z // FUNCTION: SHH360 0x82c07c68
+// FUNCTION: SHH 0x100a1f90 ?Expand@?$TArray@PBUTOctTreeNode@@@@AAEXH@Z // STUB: SHH360 0x82c07a00
+// FUNCTION: SHH 0x100a2030 ?MoveToNewBuffer@?$TArray@PBUTOctTreeNode@@@@AAEXXZ // FUNCTION: SHH360 0x82c07680
+// FUNCTION: SHH 0x100a20e0 ?SetAllocLength@?$TArray@PBUTOctTreeNode@@@@QAEXH@Z // FUNCTION: SHH360 0x82c07710
+// FUNCTION: SHH 0x100a2290 ?Allocate@?$TArray@PBUTOctTreeNode@@@@CAPAPBUTOctTreeNode@@H@Z // FUNCTION: SHH360 0x82c06938
+// FUNCTION: SHH 0x100a22e0 ?Erase@?$TArray@PBUTOctTreeNode@@@@QAEXPAPBUTOctTreeNode@@0@Z // FUNCTION: SHH360 0x82c06d60

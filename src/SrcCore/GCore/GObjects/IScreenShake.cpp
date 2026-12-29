@@ -44,14 +44,14 @@ enum { MANAGERFLAG_UNK2000 = 0x2000, MANAGERFLAG_UNK80000 = 0x80000 };
 
 bool IScreenShake::m_globalEnable = true;
 
-INSTANCE_IMPLEMENT(IScreenShake, IEntity) // FUNCTION: SHH 0x104ab1f0 // FUNCTION: SHH 0x104ab200 // FUNCTION: SHH 0x104ab210 // FUNCTION: SHH 0x104ab220 // FUNCTION: SHH 0x104ab230
+INSTANCE_IMPLEMENT(IScreenShake, IEntity) // FUNCTION: SHH 0x104ab1f0 // FUNCTION: SHH 0x104ab200 // FUNCTION: SHH 0x104ab210 // FUNCTION: SHH 0x104ab220 // FUNCTION: SHH 0x104ab230 // FUNCTION: SHH360 0x824eac40 // FUNCTION: SHH360 0x824eac50 // FUNCTION: SHH360 0x824eac60 // FUNCTION: SHH360 0x824eac68 // STUB: SHH360 0x824eac78
 
-void IScreenShake::SetGlobalEnable(bool status) // FUNCTION: SHH 0x104ab270
+void IScreenShake::SetGlobalEnable(bool status) // FUNCTION: SHH 0x104ab270 // FUNCTION: SHH360 0x824eaca8
 {
 	m_globalEnable = status;
 }
 
-IScreenShake::IScreenShake() // FUNCTION: SHH 0x104ab280
+IScreenShake::IScreenShake() // FUNCTION: SHH 0x104ab280 // FUNCTION: SHH360 0x824eacb8
 {
 
 
@@ -93,12 +93,12 @@ IScreenShake::IScreenShake() // FUNCTION: SHH 0x104ab280
 	Sleep_Allow(false);
 }
 
-IScreenShake::~IScreenShake() // FUNCTION: SHH 0x104ab530
+IScreenShake::~IScreenShake() // FUNCTION: SHH 0x104ab530 // FUNCTION: SHH360 0x824eb3b8
 {
 	delete m_pPerlin1D;
 }
 
-bool IScreenShake::Init() // FUNCTION: SHH 0x104ab5e0
+bool IScreenShake::Init() // FUNCTION: SHH 0x104ab5e0 // FUNCTION: SHH360 0x824eaf00
 {
 	if (!IEntity::Init())
 		return false;
@@ -118,14 +118,14 @@ bool IScreenShake::Init() // FUNCTION: SHH 0x104ab5e0
 	return true;
 }
 
-void IScreenShake::Prop_Serialize() // FUNCTION: SHH 0x104ab6e0
+void IScreenShake::Prop_Serialize() // FUNCTION: SHH 0x104ab6e0 // FUNCTION: SHH360 0x824ebf80
 {
 	IEntity::Prop_Serialize();
 	Prop_Serialize(GetClassScriptDef());
 
 }
 
-void IScreenShake::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x104ab710
+void IScreenShake::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x104ab710 // FUNCTION: SHH360 0x824eb710
 {
 	pDef->Prop_AddBool("Perlin Noise?(Otherwise Random)", m_usePerlin, 0);
 	pDef->Prop_AddDrp("Noise Type", m_perlinSpec.m_noiseType, 0, noiseTypeList, 3);
@@ -150,7 +150,7 @@ void IScreenShake::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x104ab710
 	pDef->Prop_AddBool("Disable Shaking", m_bDisableShake, 0)->SetHelpText("Setting this to true will prevent the screen from shaking.  Use this in combination with Rumble to cause vibration with no screen shaking");
 }
 
-void IScreenShake::Trigger() // FUNCTION: SHH 0x104abb00
+void IScreenShake::Trigger() // FUNCTION: SHH 0x104abb00 // STUB: SHH360 0x824ebb10
 {
 	m_noiseRndSeed = TGO::Rand(1.0f) * 100.0;
 	m_bPlaying = true;
@@ -189,7 +189,7 @@ void IScreenShake::Trigger() // FUNCTION: SHH 0x104abb00
 	}
 }
 
-void IScreenShake::UnTrigger() // FUNCTION: SHH 0x104abd50
+void IScreenShake::UnTrigger() // FUNCTION: SHH 0x104abd50 // STUB: SHH360 0x824ebc78
 {
 	m_bPlaying = false;
 	mSound.Stop();
@@ -216,12 +216,12 @@ void IScreenShake::SlayEd_Trigger() // FUNCTION: SHH 0x104abe00
 }
 
 
-void IScreenShake::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104abe20
+void IScreenShake::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104abe20 // FUNCTION: SHH360 0x824ebfc0
 {
 	DoTick(params.elapsed);
 }
 
-void IScreenShake::DoTick(float fElapsed) // FUNCTION: SHH 0x104abe40
+void IScreenShake::DoTick(float fElapsed) // FUNCTION: SHH 0x104abe40 // STUB: SHH360 0x824ebd28
 {
 
 	if (IStreamedCinematicManager::IsStreamingCinePlaying())
@@ -294,7 +294,7 @@ int IScreenShake::SlayEd_Tick(float fElapsed) // FUNCTION: SHH 0x104ac260
 
 }
 
-bool IScreenShake::UpdateCamera(TMatrix4& matrix) // FUNCTION: SHH 0x104ac290
+bool IScreenShake::UpdateCamera(TMatrix4& matrix) // FUNCTION: SHH 0x104ac290 // FUNCTION: SHH360 0x824eb420
 {
 	if (!m_globalEnable)
 		return false;
@@ -324,7 +324,7 @@ bool IScreenShake::UpdateCamera(TMatrix4& matrix) // FUNCTION: SHH 0x104ac290
 
 
 
-void IScreenShake::UpdatePlayMagnitude() // FUNCTION: SHH 0x104ac400
+void IScreenShake::UpdatePlayMagnitude() // FUNCTION: SHH 0x104ac400 // STUB: SHH360 0x824eb530
 {
 	m_fPlayMagnitude = m_fMagnitude;
 
@@ -378,14 +378,14 @@ void IScreenShake::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUN
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x104acee0 ??_GIScreenShake@@UAEPAXI@Z
-// FUNCTION: SHH 0x104ad320 ??_G?$TScriptDefTemplate@UIScreenShake@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x104acdc0 ?GetTypeInfo@IScreenShake@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x104acdf0 ?IsTypeOf@IScreenShake@@UBE_NUTTypeInfoPrim@@@Z // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x104ace80 ?GetParentTypeInfo@IScreenShake@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x104aceb0 ?GetTypeName@IScreenShake@@UAEPBDXZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x104aced0 ?IsEditorType@IScreenShake@@UBE_NXZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x104acf20 ??DTVector@@QBE?AU0@ABU0@@Z
-// FUNCTION: SHH 0x104acfd0 ?CreateInstance@?$TScriptDefTemplate@UIScreenShake@@@@UAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x104ad150 ?GetTypeInfo@?$TScriptDefTemplate@UIScreenShake@@@@UAE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x104ad180 ?CreateDefaultInstance@?$TScriptDefTemplate@UIScreenShake@@@@MAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller.
+// FUNCTION: SHH 0x104acee0 ??_GIScreenShake@@UAEPAXI@Z // FUNCTION: SHH360 0x824eb6a0
+// FUNCTION: SHH 0x104ad320 ??_G?$TScriptDefTemplate@UIScreenShake@@@@UAEPAXI@Z // STUB: SHH360 0x824eb1f8
+// FUNCTION: SHH 0x104acdc0 ?GetTypeInfo@IScreenShake@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824eb2b8
+// FUNCTION: SHH 0x104acdf0 ?IsTypeOf@IScreenShake@@UBE_NUTTypeInfoPrim@@@Z // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824eb2f0
+// FUNCTION: SHH 0x104ace80 ?GetParentTypeInfo@IScreenShake@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824eb380
+// FUNCTION: SHH 0x104aceb0 ?GetTypeName@IScreenShake@@UAEPBDXZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824eae98
+// FUNCTION: SHH 0x104aced0 ?IsEditorType@IScreenShake@@UBE_NXZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824eaea8
+// FUNCTION: SHH 0x104acf20 ??DTVector@@QBE?AU0@ABU0@@Z // FUNCTION: SHH360 0x824eb248
+// FUNCTION: SHH 0x104acfd0 ?CreateInstance@?$TScriptDefTemplate@UIScreenShake@@@@UAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // STUB: SHH360 0x824eb028
+// FUNCTION: SHH 0x104ad150 ?GetTypeInfo@?$TScriptDefTemplate@UIScreenShake@@@@UAE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824eb668
+// FUNCTION: SHH 0x104ad180 ?CreateDefaultInstance@?$TScriptDefTemplate@UIScreenShake@@@@MAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // STUB: SHH360 0x824eb100

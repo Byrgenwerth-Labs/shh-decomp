@@ -22,7 +22,7 @@
 
 
 
-bool TGCoreInterface::CoreInterfaceCreate(TIF_Standard* pIStandard) // FUNCTION: SHH 0x101bd790
+bool TGCoreInterface::CoreInterfaceCreate(TIF_Standard* pIStandard) // FUNCTION: SHH 0x101bd790 // FUNCTION: SHH360 0x822d97d8
 {
 	TIF_BaseGlobal setInterface = pIStandard->base;
 	TGame::EngineWarning = setInterface.pWarning;
@@ -36,7 +36,7 @@ bool TGCoreInterface::CoreInterfaceCreate(TIF_Standard* pIStandard) // FUNCTION:
 	return true;
 }
 
-bool TGCoreInterface::CoreInterfaceDestroy() // FUNCTION: SHH 0x101bd810
+bool TGCoreInterface::CoreInterfaceDestroy() // FUNCTION: SHH 0x101bd810 // FUNCTION: SHH360 0x822d98a0
 {
 	gGame->m_pManager_Map->m_performanceTracker.LogOutput();
 	delete gGame;

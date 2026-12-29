@@ -36,7 +36,7 @@
 
 
 
-TAIActionTargetDisturbance::TAIActionTargetDisturbance() // FUNCTION: SHH 0x10681f70
+TAIActionTargetDisturbance::TAIActionTargetDisturbance() // FUNCTION: SHH 0x10681f70 // FUNCTION: SHH360 0x8262f8e8
 {
 
 }
@@ -49,7 +49,7 @@ TAIActionTargetDisturbance::TAIActionTargetDisturbance() // FUNCTION: SHH 0x1068
 
 
 
-bool TAIActionTargetDisturbance::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10681f90
+bool TAIActionTargetDisturbance::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10681f90 // FUNCTION: SHH360 0x8262f930
 {
 
 
@@ -76,7 +76,7 @@ bool TAIActionTargetDisturbance::ValidateContextPreconditions(TAI* pAI, TAIWorld
 
 
 
-void TAIActionTargetDisturbance::ActivateAction(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x10681fd0
+void TAIActionTargetDisturbance::ActivateAction(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x10681fd0 // FUNCTION: SHH360 0x8262fab0
 {
 
 
@@ -116,7 +116,7 @@ void TAIActionTargetDisturbance::ActivateAction(TAI* pAI, TAIWorldState& worldSt
 
 
 
-TAIWMFact* TAIActionTargetDisturbance::FindValidTarget(TAI* pAI) // FUNCTION: SHH 0x10682060
+TAIWMFact* TAIActionTargetDisturbance::FindValidTarget(TAI* pAI) // FUNCTION: SHH 0x10682060 // STUB: SHH360 0x8262fb20
 {
 
 
@@ -148,7 +148,7 @@ TAIWMFact* TAIActionTargetDisturbance::FindValidTarget(TAI* pAI) // FUNCTION: SH
 
 
 
-void TAIActionTargetDisturbance::TargetDisturbance(TAI* pAI, TAIWMFact* pFact) // FUNCTION: SHH 0x106820d0
+void TAIActionTargetDisturbance::TargetDisturbance(TAI* pAI, TAIWMFact* pFact) // FUNCTION: SHH 0x106820d0 // FUNCTION: SHH360 0x8262f968
 {
 	if (!pAI)
 		return;
@@ -209,7 +209,7 @@ void TAIActionTargetDisturbance::TargetDisturbance(TAI* pAI, TAIWMFact* pFact) /
 
 
 
-bool TAIActionTargetDisturbance::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10682270
+bool TAIActionTargetDisturbance::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10682270 // STUB: SHH360 0x8262fba8
 {
 
 
@@ -259,4 +259,4 @@ bool TAIActionTargetDisturbance::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x106
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10682580 ??_GTAIActionTargetDisturbance@@UAEPAXI@Z
+// FUNCTION: SHH 0x10682580 ??_GTAIActionTargetDisturbance@@UAEPAXI@Z // FUNCTION: SHH360 0x8262fa60

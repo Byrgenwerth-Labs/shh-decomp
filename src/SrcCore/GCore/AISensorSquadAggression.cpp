@@ -25,7 +25,7 @@
 
 
 
-TAISensorSquadAggression::TAISensorSquadAggression() : m_ePrevSquadAggression(AGGRESSION_INVALID) // FUNCTION: SHH 0x106940f0
+TAISensorSquadAggression::TAISensorSquadAggression() : m_ePrevSquadAggression(AGGRESSION_INVALID) // FUNCTION: SHH 0x106940f0 // FUNCTION: SHH360 0x8263bb68
 {
 
 }
@@ -38,7 +38,7 @@ TAISensorSquadAggression::TAISensorSquadAggression() : m_ePrevSquadAggression(AG
 
 
 
-bool TAISensorSquadAggression::UpdateSensor() // FUNCTION: SHH 0x10694120
+bool TAISensorSquadAggression::UpdateSensor() // FUNCTION: SHH 0x10694120 // FUNCTION: SHH360 0x8263bbb8
 {
 	TAISquad* pSquad = m_pAI->GetCurrentSquad();
 	if (pSquad)
@@ -63,4 +63,4 @@ bool TAISensorSquadAggression::UpdateSensor() // FUNCTION: SHH 0x10694120
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10694230 ??_GTAISensorSquadAggression@@UAEPAXI@Z
+// FUNCTION: SHH 0x10694230 ??_GTAISensorSquadAggression@@UAEPAXI@Z // FUNCTION: SHH360 0x8263bc88

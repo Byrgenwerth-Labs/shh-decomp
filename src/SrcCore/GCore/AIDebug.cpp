@@ -34,7 +34,7 @@ inline TAIDebugMsg::TAIDebugMsg(int nDebugLevel, TAI* pAI, char* category, const
 	m_pAI = pAI;
 	m_fTime = TAITools::GetElapsedTime();
 }
-void TAIDebugMgr::Cleanup() // FUNCTION: SHH 0x1066d710
+void TAIDebugMgr::Cleanup() // FUNCTION: SHH 0x1066d710 // FUNCTION: SHH360 0x826234e0
 {
 	ClearMessages();
 
@@ -45,12 +45,12 @@ void TAIDebugMgr::Cleanup() // FUNCTION: SHH 0x1066d710
 	}
 }
 
-void TAIDebugMgr::OnMapUnload() // FUNCTION: SHH 0x1066d7b0
+void TAIDebugMgr::OnMapUnload() // FUNCTION: SHH 0x1066d7b0 // FUNCTION: SHH360 0x82623540
 { ClearMessages();
 }
 
 
-void TAIDebugMgr::Initialize(unsigned int msgHashSize, char* logFileName) // FUNCTION: SHH 0x1066d7c0
+void TAIDebugMgr::Initialize(unsigned int msgHashSize, char* logFileName) // FUNCTION: SHH 0x1066d7c0 // FUNCTION: SHH360 0x82621cd8
 {
 
 
@@ -59,7 +59,7 @@ void TAIDebugMgr::Initialize(unsigned int msgHashSize, char* logFileName) // FUN
 	m_logFilename = logFileName;
 }
 
-void TAIDebugMgr::Update() // FUNCTION: SHH 0x1066d860
+void TAIDebugMgr::Update() // FUNCTION: SHH 0x1066d860 // FUNCTION: SHH360 0x82622418
 {
 	IObject* pCamera = TGO::GetCamera(); // original dead store: the camera is not used
 
@@ -105,7 +105,7 @@ void TAIDebugMgr::Update() // FUNCTION: SHH 0x1066d860
 
 
 
-void TAIDebugMgr::AddMessage(unsigned int debugLevel, TAI* pAI, char* category, const TString& msg, char* fileName, int lineNum) // FUNCTION: SHH 0x1066da30
+void TAIDebugMgr::AddMessage(unsigned int debugLevel, TAI* pAI, char* category, const TString& msg, char* fileName, int lineNum) // FUNCTION: SHH 0x1066da30 // FUNCTION: SHH360 0x82622b58
 {
 	if (!(m_nDebugLevelFlags & debugLevel))
 		return;
@@ -119,7 +119,7 @@ void TAIDebugMgr::AddMessage(unsigned int debugLevel, TAI* pAI, char* category, 
 
 }
 
-void TAIDebugMgr::AddMessage(unsigned int debugLevel, TAI* pAI, char* category, char* pMsg, char* fileName, int lineNum) // FUNCTION: SHH 0x1066db60
+void TAIDebugMgr::AddMessage(unsigned int debugLevel, TAI* pAI, char* category, char* pMsg, char* fileName, int lineNum) // FUNCTION: SHH 0x1066db60 // FUNCTION: SHH360 0x82622c20
 {
 
 	if (!(m_nDebugLevelFlags & debugLevel))
@@ -135,7 +135,7 @@ void TAIDebugMgr::AddMessage(unsigned int debugLevel, TAI* pAI, char* category, 
 }
 
 
-void TAIDebugMgr::InsertMessage(TAIDebugMsg* pMsg) // FUNCTION: SHH 0x1066dc90
+void TAIDebugMgr::InsertMessage(TAIDebugMsg* pMsg) // FUNCTION: SHH 0x1066dc90 // FUNCTION: SHH360 0x82622628
 {
 	if (pMsg)
 	{
@@ -165,7 +165,7 @@ void TAIDebugMgr::InsertMessage(TAIDebugMsg* pMsg) // FUNCTION: SHH 0x1066dc90
 
 
 
-void TAIDebugMgr::ClearMessages() // FUNCTION: SHH 0x1066dd20
+void TAIDebugMgr::ClearMessages() // FUNCTION: SHH 0x1066dd20 // FUNCTION: SHH360 0x82622ce8
 {
 
 
@@ -201,7 +201,7 @@ void TAIDebugMgr::ClearMessages() // FUNCTION: SHH 0x1066dd20
 
 
 
-void TAIDebugMgr::ClearMessages(TAI* pAI) // FUNCTION: SHH 0x1066de30
+void TAIDebugMgr::ClearMessages(TAI* pAI) // FUNCTION: SHH 0x1066de30 // FUNCTION: SHH360 0x82621d48
 {
 	unsigned int hAIObject = pAI ? pAI->GetHOBJECT() : 0; // original dead store: the handle is not used
 
@@ -245,7 +245,7 @@ void TAIDebugMgr::ClearMessages(TAI* pAI) // FUNCTION: SHH 0x1066de30
 
 
 
-int TAIDebugMgr::GetNumMessages(TAI* pAI) // FUNCTION: SHH 0x1066df00
+int TAIDebugMgr::GetNumMessages(TAI* pAI) // FUNCTION: SHH 0x1066df00 // FUNCTION: SHH360 0x826216a0
 {
 	int nCount = 0;
 	TAIDebugMsg* pMsg = 0;
@@ -274,7 +274,7 @@ int TAIDebugMgr::GetNumMessages(TAI* pAI) // FUNCTION: SHH 0x1066df00
 
 
 
-TAIDebugMsg* TAIDebugMgr::GetMessages(TAI* pAI) // FUNCTION: SHH 0x1066df50
+TAIDebugMsg* TAIDebugMgr::GetMessages(TAI* pAI) // FUNCTION: SHH 0x1066df50 // FUNCTION: SHH360 0x82621710
 {
 	TAIDebugMsg* pMsg = 0;
 
@@ -297,7 +297,7 @@ TAIDebugMsg* TAIDebugMgr::GetMessages(TAI* pAI) // FUNCTION: SHH 0x1066df50
 
 
 
-void TAIDebugMgr::DeleteOldMessages(float fSecondsOld, TAI* pAI, unsigned int nMaxNumMessages) // FUNCTION: SHH 0x1066df90
+void TAIDebugMgr::DeleteOldMessages(float fSecondsOld, TAI* pAI, unsigned int nMaxNumMessages) // FUNCTION: SHH 0x1066df90 // FUNCTION: SHH360 0x826226b8
 {
 	TAIDebugMsg* pMsg = 0;
 	TAIDebugMsg* pLastMsg = 0;
@@ -362,7 +362,7 @@ void TAIDebugMgr::DeleteOldMessages(float fSecondsOld, TAI* pAI, unsigned int nM
 
 
 
-void TAIDebugMgr::DumpMessagesToFile(TAI* pAI) // FUNCTION: SHH 0x1066e120
+void TAIDebugMgr::DumpMessagesToFile(TAI* pAI) // FUNCTION: SHH 0x1066e120 // STUB: SHH360 0x82622e88
 {
 	unsigned int hAIObject = pAI ? pAI->GetHOBJECT() : 0;
 
@@ -429,7 +429,7 @@ void TAIDebugMgr::DumpMessagesToFile(TAI* pAI) // FUNCTION: SHH 0x1066e120
 		ClearMessages();
 
 }
-void TAIDebugMgr::RegisterDebugRenderObject(TAIObjectBase* pObject) // FUNCTION: SHH 0x1066e580
+void TAIDebugMgr::RegisterDebugRenderObject(TAIObjectBase* pObject) // FUNCTION: SHH 0x1066e580 // FUNCTION: SHH360 0x826227e8
 {
 	TAIObjectBase* pTmp;
 	if (!m_dDebugRenderObjects.Get(pObject, pTmp))
@@ -438,7 +438,7 @@ void TAIDebugMgr::RegisterDebugRenderObject(TAIObjectBase* pObject) // FUNCTION:
 	}
 }
 
-void TAIDebugMgr::RegisterDebugTextObject(TAIObjectBase* pObject) // FUNCTION: SHH 0x1066e5d0
+void TAIDebugMgr::RegisterDebugTextObject(TAIObjectBase* pObject) // FUNCTION: SHH 0x1066e5d0 // FUNCTION: SHH360 0x82622860
 {
 	TAIObjectBase* pTmp;
 	if (!m_dDebugTextObjects.Get(pObject, pTmp))
@@ -447,7 +447,7 @@ void TAIDebugMgr::RegisterDebugTextObject(TAIObjectBase* pObject) // FUNCTION: S
 	}
 }
 
-void TAIDebugMgr::UnregisterDebugRenderObject(TAIObjectBase* pObject) // FUNCTION: SHH 0x1066e620
+void TAIDebugMgr::UnregisterDebugRenderObject(TAIObjectBase* pObject) // FUNCTION: SHH 0x1066e620 // FUNCTION: SHH360 0x82621dd0
 {
 	TAIObjectBase* pTmp;
 	if (m_dDebugRenderObjects.Get(pObject, pTmp))
@@ -456,7 +456,7 @@ void TAIDebugMgr::UnregisterDebugRenderObject(TAIObjectBase* pObject) // FUNCTIO
 	}
 }
 
-void TAIDebugMgr::UnregisterDebugTextObject(TAIObjectBase* pObject) // FUNCTION: SHH 0x1066e660
+void TAIDebugMgr::UnregisterDebugTextObject(TAIObjectBase* pObject) // FUNCTION: SHH 0x1066e660 // FUNCTION: SHH360 0x82621e38
 {
 	TAIObjectBase* pTmp;
 	if (m_dDebugTextObjects.Get(pObject, pTmp))
@@ -465,7 +465,7 @@ void TAIDebugMgr::UnregisterDebugTextObject(TAIObjectBase* pObject) // FUNCTION:
 	}
 }
 
-TString TAIDebugMgr::GetAIDebugSummary() // FUNCTION: SHH 0x1066e6a0
+TString TAIDebugMgr::GetAIDebugSummary() // FUNCTION: SHH 0x1066e6a0 // FUNCTION: SHH360 0x82623140
 {
 
 
@@ -492,7 +492,7 @@ TString TAIDebugMgr::GetAIDebugSummary() // FUNCTION: SHH 0x1066e6a0
 	return summary;
 }
 
-void TAIDebugMgr::RenderDebug() // FUNCTION: SHH 0x1066e800
+void TAIDebugMgr::RenderDebug() // FUNCTION: SHH 0x1066e800 // FUNCTION: SHH360 0x826233c0
 {
 
 
@@ -506,7 +506,7 @@ void TAIDebugMgr::RenderDebug() // FUNCTION: SHH 0x1066e800
 }
 
 
-TString TAIDebugMgr::TimeAsString(__int64 time, bool bIncludeDate) // FUNCTION: SHH 0x1066e880
+TString TAIDebugMgr::TimeAsString(__int64 time, bool bIncludeDate) // FUNCTION: SHH 0x1066e880 // FUNCTION: SHH360 0x82620850
 {
 
 
@@ -543,56 +543,56 @@ TString TAIDebugMgr::TimeAsString(__int64 time, bool bIncludeDate) // FUNCTION: 
 
 
 
-void TAIDebugMgr::IncrementPathCounter(TAI* pAI) // FUNCTION: SHH 0x1066e9b0
+void TAIDebugMgr::IncrementPathCounter(TAI* pAI) // FUNCTION: SHH 0x1066e9b0 // FUNCTION: SHH360 0x826228d8
 {
 	unsigned int nExisting = 0;
 	m_dPathCounts.Get(pAI, nExisting);
 	m_dPathCounts.Set(pAI, nExisting + 1);
 }
 
-void TAIDebugMgr::IncrementPlanCounter(TAI* pAI) // FUNCTION: SHH 0x1066e9f0
+void TAIDebugMgr::IncrementPlanCounter(TAI* pAI) // FUNCTION: SHH 0x1066e9f0 // FUNCTION: SHH360 0x82622940
 {
 	unsigned int nExisting = 0;
 	m_dPlanCounts.Get(pAI, nExisting);
 	m_dPlanCounts.Set(pAI, nExisting + 1);
 }
 
-void TAIDebugMgr::IncrementClosestNodesCounter(TAI* pAI) // FUNCTION: SHH 0x1066ea30
+void TAIDebugMgr::IncrementClosestNodesCounter(TAI* pAI) // FUNCTION: SHH 0x1066ea30 // FUNCTION: SHH360 0x826229a8
 {
 	unsigned int nExisting = 0;
 	m_dCloseNodeCounts.Get(pAI, nExisting);
 	m_dCloseNodeCounts.Set(pAI, nExisting + 1);
 }
 
-void TAIDebugMgr::IncrementWalkableCounter(TAI* pAI) // FUNCTION: SHH 0x1066ea70
+void TAIDebugMgr::IncrementWalkableCounter(TAI* pAI) // FUNCTION: SHH 0x1066ea70 // FUNCTION: SHH360 0x82622a10
 {
 	unsigned int nExisting = 0;
 	m_dWalkableCounts.Get(pAI, nExisting);
 	m_dWalkableCounts.Set(pAI, nExisting + 1);
 }
 
-unsigned int TAIDebugMgr::GetNumClosestNodes(TAI* pAI) // FUNCTION: SHH 0x1066eab0
+unsigned int TAIDebugMgr::GetNumClosestNodes(TAI* pAI) // FUNCTION: SHH 0x1066eab0 // FUNCTION: SHH360 0x82620f08
 {
 	unsigned int nExisting = 0;
 	m_dCloseNodeCounts.Get(pAI, nExisting);
 	return nExisting;
 }
 
-unsigned int TAIDebugMgr::GetNumPaths(TAI* pAI) // FUNCTION: SHH 0x1066eae0
+unsigned int TAIDebugMgr::GetNumPaths(TAI* pAI) // FUNCTION: SHH 0x1066eae0 // FUNCTION: SHH360 0x82620f48
 {
 	unsigned int nExisting = 0;
 	m_dPathCounts.Get(pAI, nExisting);
 	return nExisting;
 }
 
-unsigned int TAIDebugMgr::GetNumPlans(TAI* pAI) // FUNCTION: SHH 0x1066eb10
+unsigned int TAIDebugMgr::GetNumPlans(TAI* pAI) // FUNCTION: SHH 0x1066eb10 // FUNCTION: SHH360 0x82620f88
 {
 	unsigned int nExisting = 0;
 	m_dPlanCounts.Get(pAI, nExisting);
 	return nExisting;
 }
 
-unsigned int TAIDebugMgr::GetNumWalkable(TAI* pAI) // FUNCTION: SHH 0x1066eb40
+unsigned int TAIDebugMgr::GetNumWalkable(TAI* pAI) // FUNCTION: SHH 0x1066eb40 // FUNCTION: SHH360 0x82620fc8
 {
 	unsigned int nExisting = 0;
 	m_dWalkableCounts.Get(pAI, nExisting);
@@ -603,29 +603,29 @@ unsigned int TAIDebugMgr::GetNumWalkable(TAI* pAI) // FUNCTION: SHH 0x1066eb40
 
 
 
-// FUNCTION: SHH 0x1066f080 ??0?$TArray@PAUTAIObjectBase@@@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x1066f3b0 ??0?$TArray@PAUTAIDebugMsg@@@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x1066f710 ?Add@?$TArray@PAX@@QAEHABQAX@Z
-// FUNCTION: SHH 0x1066f870 ?Remove@?$TArray@PAX@@QAE_NH@Z
-// FUNCTION: SHH 0x1066f970 ?Remove@?$TArray@PAUTAIObjectBase@@@@QAE_NH@Z
-// FUNCTION: SHH 0x1066f9e0 ?Clear@?$TArray@PAUTAI@@@@QAEXXZ
-// FUNCTION: SHH 0x1066fa60 ?Clear@?$TArray@PAUTAIDebugMsg@@@@QAEXXZ
-// FUNCTION: SHH 0x1066fb70 ?Remove@?$TArray@PAUTAIDebugMsg@@@@QAE_NH@Z
-// FUNCTION: SHH 0x1066fbe0 ?At@?$TArray@PAX@@QAEAAPAXH@Z
-// FUNCTION: SHH 0x1066fcd0 ?Erase@?$TArray@PAX@@QAEXPAPAX0@Z
-// FUNCTION: SHH 0x1066fdb0 ?Expand@?$TArray@PAX@@AAEXH@Z
-// FUNCTION: SHH 0x1066fe50 ?MoveToNewBuffer@?$TArray@PAX@@AAEXXZ
-// FUNCTION: SHH 0x1066ff00 ?At@?$TArray@PAUTAIObjectBase@@@@QBEABQAUTAIObjectBase@@H@Z
-// FUNCTION: SHH 0x1066fff0 ??$Add@PBQAUTAIObjectBase@@@?$TArray@PAUTAIObjectBase@@@@QAEXPBQAUTAIObjectBase@@0@Z
-// FUNCTION: SHH 0x10670030 ?At@?$TArray@PAUTAIDebugMsg@@@@QBEABQAUTAIDebugMsg@@H@Z
-// FUNCTION: SHH 0x10670120 ??$Add@PBQAUTAIDebugMsg@@@?$TArray@PAUTAIDebugMsg@@@@QAEXPBQAUTAIDebugMsg@@0@Z
-// FUNCTION: SHH 0x10670160 ?SetAllocLength@?$TArray@PAX@@QAEXH@Z
-// FUNCTION: SHH 0x10670310 ?Allocate@?$TArray@PAX@@CAPAPAXH@Z
-// FUNCTION: SHH 0x10670360 ??0?$TArray@PAX@@QAE@XZ
-// FUNCTION: SHH 0x106703e0 ??1?$TArray@PAX@@UAE@XZ
-// FUNCTION: SHH 0x106704d0 ?OnHeapSwitch@?$TArray@PAX@@UAEXXZ
-// FUNCTION: SHH 0x10670510 ?OnHeapReset@?$TArray@PAX@@UAEXXZ
-// FUNCTION: SHH 0x106705d0 ??_E?$TArray@PAX@@UAEPAXI@Z
+// FUNCTION: SHH 0x1066f080 ??0?$TArray@PAUTAIObjectBase@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82622a78
+// FUNCTION: SHH 0x1066f3b0 ??0?$TArray@PAUTAIDebugMsg@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82622ae8
+// FUNCTION: SHH 0x1066f710 ?Add@?$TArray@PAX@@QAEHABQAX@Z // FUNCTION: SHH360 0x82621ee8
+// FUNCTION: SHH 0x1066f870 ?Remove@?$TArray@PAX@@QAE_NH@Z // FUNCTION: SHH360 0x826212d8
+// FUNCTION: SHH 0x1066f970 ?Remove@?$TArray@PAUTAIObjectBase@@@@QAE_NH@Z // FUNCTION: SHH360 0x82621338
+// FUNCTION: SHH 0x1066f9e0 ?Clear@?$TArray@PAUTAI@@@@QAEXXZ // FUNCTION: SHH360 0x82621398
+// FUNCTION: SHH 0x1066fa60 ?Clear@?$TArray@PAUTAIDebugMsg@@@@QAEXXZ // FUNCTION: SHH360 0x826213e0
+// FUNCTION: SHH 0x1066fb70 ?Remove@?$TArray@PAUTAIDebugMsg@@@@QAE_NH@Z // FUNCTION: SHH360 0x82621428
+// FUNCTION: SHH 0x1066fbe0 ?At@?$TArray@PAX@@QAEAAPAXH@Z // FUNCTION: SHH360 0x82620a88
+// FUNCTION: SHH 0x1066fcd0 ?Erase@?$TArray@PAX@@QAEXPAPAX0@Z // FUNCTION: SHH360 0x82620e18
+// FUNCTION: SHH 0x1066fdb0 ?Expand@?$TArray@PAX@@AAEXH@Z // STUB: SHH360 0x82621ba0
+// FUNCTION: SHH 0x1066fe50 ?MoveToNewBuffer@?$TArray@PAX@@AAEXXZ // FUNCTION: SHH360 0x82621488
+// FUNCTION: SHH 0x1066ff00 ?At@?$TArray@PAUTAIObjectBase@@@@QBEABQAUTAIObjectBase@@H@Z // FUNCTION: SHH360 0x82620b38
+// FUNCTION: SHH 0x1066fff0 ??$Add@PBQAUTAIObjectBase@@@?$TArray@PAUTAIObjectBase@@@@QAEXPBQAUTAIObjectBase@@0@Z // FUNCTION: SHH360 0x82621fc8
+// FUNCTION: SHH 0x10670030 ?At@?$TArray@PAUTAIDebugMsg@@@@QBEABQAUTAIDebugMsg@@H@Z // FUNCTION: SHH360 0x82620be0
+// FUNCTION: SHH 0x10670120 ??$Add@PBQAUTAIDebugMsg@@@?$TArray@PAUTAIDebugMsg@@@@QAEXPBQAUTAIDebugMsg@@0@Z // FUNCTION: SHH360 0x82622008
+// FUNCTION: SHH 0x10670160 ?SetAllocLength@?$TArray@PAX@@QAEXH@Z // FUNCTION: SHH360 0x82621518
+// FUNCTION: SHH 0x10670310 ?Allocate@?$TArray@PAX@@CAPAPAXH@Z // FUNCTION: SHH360 0x82620c68
+// FUNCTION: SHH 0x10670360 ??0?$TArray@PAX@@QAE@XZ // FUNCTION: SHH360 0x826209b8
+// FUNCTION: SHH 0x106703e0 ??1?$TArray@PAX@@UAE@XZ // FUNCTION: SHH360 0x82621008
+// FUNCTION: SHH 0x106704d0 ?OnHeapSwitch@?$TArray@PAX@@UAEXXZ // FUNCTION: SHH360 0x82620a10
+// FUNCTION: SHH 0x10670510 ?OnHeapReset@?$TArray@PAX@@UAEXXZ // FUNCTION: SHH360 0x82621080
+// FUNCTION: SHH 0x106705d0 ??_E?$TArray@PAX@@UAEPAXI@Z // FUNCTION: SHH360 0x82621288
 
 template TArray<TAIObjectBase*>::TArray(TArray<TAIObjectBase*> const&);
 template TArray<TAIDebugMsg*>::TArray(TArray<TAIDebugMsg*> const&);
@@ -649,11 +649,11 @@ template TArray<void*>::TArray();
 template TArray<void*>::~TArray();
 template void TArray<void*>::OnHeapSwitch();
 template void TArray<void*>::OnHeapReset();
-// FUNCTION: SHH 0x1066f650 ?Clear@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QAEXXZ
+// FUNCTION: SHH 0x1066f650 ?Clear@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QAEXXZ // FUNCTION: SHH360 0x82621ea0
 template void TArray<IInstancePtr<IAIHint> >::Clear();
-// FUNCTION: SHH 0x1066f8e0 ?Add@?$TArray@PAUTAIObjectBase@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x1066f8e0 ?Add@?$TArray@PAUTAIObjectBase@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82622348
 template void TArray<TAIObjectBase*>::Add(TArray<TAIObjectBase*> const&);
-// FUNCTION: SHH 0x1066fae0 ?Add@?$TArray@PAUTAIDebugMsg@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x1066fae0 ?Add@?$TArray@PAUTAIDebugMsg@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x826223b0
 template void TArray<TAIDebugMsg*>::Add(TArray<TAIDebugMsg*> const&);
 // GLOBAL: SHH 0x11a9d800
 TMap<TAI*, unsigned int> TAIDebugMgr::m_dPathCounts;
@@ -684,17 +684,17 @@ TMap<void*, TAIObjectBase*> TAIDebugMgr::m_dDebugRenderObjects;
 // GLOBAL: SHH 0x11a9d8c0
 TMap<void*, TAIObjectBase*> TAIDebugMgr::m_dDebugTextObjects;
 
-// FUNCTION: SHH 0x1066f150 ?Get@?$TMap@PAXPAUTAIObjectBase@@@@QBE_NABQAXAAPAUTAIObjectBase@@@Z
+// FUNCTION: SHH 0x1066f150 ?Get@?$TMap@PAXPAUTAIObjectBase@@@@QBE_NABQAXAAPAUTAIObjectBase@@@Z // FUNCTION: SHH360 0x826210e8
 template bool TMap<void*, TAIObjectBase*>::Get(void* const&, TAIObjectBase*&) const;
-// FUNCTION: SHH 0x1066f1e0 ?ClearAt@?$TMap@PAXPAUTAIObjectBase@@@@QAEXABQAX@Z
+// FUNCTION: SHH 0x1066f1e0 ?ClearAt@?$TMap@PAXPAUTAIObjectBase@@@@QAEXABQAX@Z // FUNCTION: SHH360 0x82621900
 template void TMap<void*, TAIObjectBase*>::ClearAt(void* const&);
-// FUNCTION: SHH 0x1066f270 ?Get@?$TMap@PAUTAI@@I@@QBE_NABQAUTAI@@AAI@Z
+// FUNCTION: SHH 0x1066f270 ?Get@?$TMap@PAUTAI@@I@@QBE_NABQAUTAI@@AAI@Z // FUNCTION: SHH360 0x82620d28
 template bool TMap<TAI*, unsigned int>::Get(TAI* const&, unsigned int&) const;
-// FUNCTION: SHH 0x1066f300 ?Set@?$TMap@PAUTAI@@I@@QAEXABQAUTAI@@ABI@Z
+// FUNCTION: SHH 0x1066f300 ?Set@?$TMap@PAUTAI@@I@@QAEXABQAUTAI@@ABI@Z // FUNCTION: SHH360 0x82622090
 template void TMap<TAI*, unsigned int>::Set(TAI* const&, unsigned int const&);
-// FUNCTION: SHH 0x1066f480 ?Get@?$TMap@PAUTAI@@PAUTAIDebugMsg@@@@QBE_NABQAUTAI@@AAPAUTAIDebugMsg@@@Z
+// FUNCTION: SHH 0x1066f480 ?Get@?$TMap@PAUTAI@@PAUTAIDebugMsg@@@@QBE_NABQAUTAI@@AAPAUTAIDebugMsg@@@Z // FUNCTION: SHH360 0x826211b8
 template bool TMap<TAI*, TAIDebugMsg*>::Get(TAI* const&, TAIDebugMsg*&) const;
-// FUNCTION: SHH 0x1066f510 ?Set@?$TMap@PAUTAI@@PAUTAIDebugMsg@@@@QAEXABQAUTAI@@ABQAUTAIDebugMsg@@@Z
+// FUNCTION: SHH 0x1066f510 ?Set@?$TMap@PAUTAI@@PAUTAIDebugMsg@@@@QAEXABQAUTAI@@ABQAUTAIDebugMsg@@@Z // FUNCTION: SHH360 0x82622210
 template void TMap<TAI*, TAIDebugMsg*>::Set(TAI* const&, TAIDebugMsg* const&);
-// FUNCTION: SHH 0x1066f5c0 ?ClearAt@?$TMap@PAUTAI@@PAUTAIDebugMsg@@@@QAEXABQAUTAI@@@Z
+// FUNCTION: SHH 0x1066f5c0 ?ClearAt@?$TMap@PAUTAI@@PAUTAIDebugMsg@@@@QAEXABQAUTAI@@@Z // FUNCTION: SHH360 0x82621a18
 template void TMap<TAI*, TAIDebugMsg*>::ClearAt(TAI* const&);

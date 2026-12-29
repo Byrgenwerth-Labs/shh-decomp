@@ -30,17 +30,17 @@
 
 
 
-TAIGoalAcquireWeapon::TAIGoalAcquireWeapon() : m_pTask(0), m_bScripted(false) // FUNCTION: SHH 0x10683e70
+TAIGoalAcquireWeapon::TAIGoalAcquireWeapon() : m_pTask(0), m_bScripted(false) // FUNCTION: SHH 0x10683e70 // FUNCTION: SHH360 0x82631160
 {
 
 }
 
-TAIGoalAcquireWeapon::~TAIGoalAcquireWeapon() // FUNCTION: SHH 0x10683ee0
+TAIGoalAcquireWeapon::~TAIGoalAcquireWeapon() // FUNCTION: SHH 0x10683ee0 // FUNCTION: SHH360 0x826311d8
 {
 
 }
 
-void TAIGoalAcquireWeapon::CalculateGoalRelevance() // FUNCTION: SHH 0x10683f40
+void TAIGoalAcquireWeapon::CalculateGoalRelevance() // FUNCTION: SHH 0x10683f40 // FUNCTION: SHH360 0x826315f0
 {
 
 
@@ -81,7 +81,7 @@ void TAIGoalAcquireWeapon::CalculateGoalRelevance() // FUNCTION: SHH 0x10683f40
 	ClearGoalRelevance();
 }
 
-bool TAIGoalAcquireWeapon::ReplanRequired() // FUNCTION: SHH 0x10684180
+bool TAIGoalAcquireWeapon::ReplanRequired() // FUNCTION: SHH 0x10684180 // FUNCTION: SHH360 0x82630fd8
 {
 
 
@@ -96,7 +96,7 @@ bool TAIGoalAcquireWeapon::ReplanRequired() // FUNCTION: SHH 0x10684180
 	return false;
 }
 
-void TAIGoalAcquireWeapon::ActivateGoal() // FUNCTION: SHH 0x106841b0
+void TAIGoalAcquireWeapon::ActivateGoal() // FUNCTION: SHH 0x106841b0 // FUNCTION: SHH360 0x82631018
 {
 	Parent::ActivateGoal();
 
@@ -106,7 +106,7 @@ void TAIGoalAcquireWeapon::ActivateGoal() // FUNCTION: SHH 0x106841b0
 	m_pAI->GetBrain()->Set_DestDistanceThreshold(24.0f);
 	ClaimWeapon(m_hWeaponToPickup);
 }
-void TAIGoalAcquireWeapon::DeactivateGoal() // FUNCTION: SHH 0x10684210
+void TAIGoalAcquireWeapon::DeactivateGoal() // FUNCTION: SHH 0x10684210 // FUNCTION: SHH360 0x82631098
 {
 	Parent::DeactivateGoal();
 
@@ -117,13 +117,13 @@ void TAIGoalAcquireWeapon::DeactivateGoal() // FUNCTION: SHH 0x10684210
 	ReleaseWeapon(m_hWeaponToPickup);
 }
 
-void TAIGoalAcquireWeapon::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x10684250
+void TAIGoalAcquireWeapon::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x10684250 // FUNCTION: SHH360 0x82630c78
 {
 	TAI* pAI = m_pAI;
 	unsigned int subjectID = TAITools::GetAIObjectID(pAI);
 	worldState.SetWSProp(WSK_ObjectUsed, subjectID, WST_HObject, m_hWeaponToPickup);
 }
-bool TAIGoalAcquireWeapon::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x10684290
+bool TAIGoalAcquireWeapon::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x10684290 // STUB: SHH360 0x82630cd0
 {
 	if (TAIWeaponTools::HasWeaponOfSameType(m_pAI, m_hWeaponToPickup))
 	{
@@ -134,7 +134,7 @@ bool TAIGoalAcquireWeapon::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION:
 	return false;
 }
 
-void TAIGoalAcquireWeapon::UpdateTaskStatus() // FUNCTION: SHH 0x10684320
+void TAIGoalAcquireWeapon::UpdateTaskStatus() // FUNCTION: SHH 0x10684320 // FUNCTION: SHH360 0x826310f0
 {
 	if (IsWSSatisfied(*m_pAI->GetWorldState()))
 	{
@@ -143,7 +143,7 @@ void TAIGoalAcquireWeapon::UpdateTaskStatus() // FUNCTION: SHH 0x10684320
 	}
 }
 
-void TAIGoalAcquireWeapon::HandleBuildPlanFailure() // FUNCTION: SHH 0x10684360
+void TAIGoalAcquireWeapon::HandleBuildPlanFailure() // FUNCTION: SHH 0x10684360 // FUNCTION: SHH360 0x82631148
 {
 	m_fGoalRelevance = 0.0f;
 	ClearTasks(true);
@@ -151,7 +151,7 @@ void TAIGoalAcquireWeapon::HandleBuildPlanFailure() // FUNCTION: SHH 0x10684360
 }
 
 
-void TAIGoalAcquireWeapon::ClearTasks(bool bForceClear) // FUNCTION: SHH 0x10684390
+void TAIGoalAcquireWeapon::ClearTasks(bool bForceClear) // FUNCTION: SHH 0x10684390 // FUNCTION: SHH360 0x82630d70
 {
 	if (bForceClear || !m_bScripted)
 	{
@@ -164,7 +164,7 @@ void TAIGoalAcquireWeapon::ClearTasks(bool bForceClear) // FUNCTION: SHH 0x10684
 
 static TAI* __pAI = 0;
 
-int CompareWeaponConfidence(TAIWMFact* const* ppFact1, TAIWMFact* const* ppFact2) // FUNCTION: SHH 0x10684450
+int CompareWeaponConfidence(TAIWMFact* const* ppFact1, TAIWMFact* const* ppFact2) // FUNCTION: SHH 0x10684450 // FUNCTION: SHH360 0x82630e00
 {
 	if (!ppFact1 || !ppFact2)
 	{
@@ -182,7 +182,7 @@ int CompareWeaponConfidence(TAIWMFact* const* ppFact1, TAIWMFact* const* ppFact2
 	return 1;
 }
 
-TAIWMFact* TAIGoalAcquireWeapon::FindBetterWeapon() // FUNCTION: SHH 0x106844b0
+TAIWMFact* TAIGoalAcquireWeapon::FindBetterWeapon() // FUNCTION: SHH 0x106844b0 // STUB: SHH360 0x826312a0
 {
 
 
@@ -291,7 +291,7 @@ TAIWMFact* TAIGoalAcquireWeapon::FindBetterWeapon() // FUNCTION: SHH 0x106844b0
 	return 0;
 }
 
-void TAIGoalAcquireWeapon::ClaimWeapon(unsigned int hWeapon) // FUNCTION: SHH 0x106846f0
+void TAIGoalAcquireWeapon::ClaimWeapon(unsigned int hWeapon) // FUNCTION: SHH 0x106846f0 // FUNCTION: SHH360 0x82630e78
 {
 	IWeapon* pWeapon = static_cast<IWeapon*>(TGO::GetObject(hWeapon, false));
 	if (!pWeapon)
@@ -302,7 +302,7 @@ void TAIGoalAcquireWeapon::ClaimWeapon(unsigned int hWeapon) // FUNCTION: SHH 0x
 	pWeapon->m_ClaimedID = TAITools::GetAIObjectID(m_pAI);
 }
 
-void TAIGoalAcquireWeapon::ReleaseWeapon(unsigned int hWeapon) // FUNCTION: SHH 0x10684730
+void TAIGoalAcquireWeapon::ReleaseWeapon(unsigned int hWeapon) // FUNCTION: SHH 0x10684730 // FUNCTION: SHH360 0x82630ed0
 {
 	IWeapon* pWeapon = static_cast<IWeapon*>(TGO::GetObject(hWeapon, false));
 	if (!pWeapon)
@@ -313,7 +313,7 @@ void TAIGoalAcquireWeapon::ReleaseWeapon(unsigned int hWeapon) // FUNCTION: SHH 
 	pWeapon->m_ClaimedID = 0;
 }
 
-bool TAIGoalAcquireWeapon::IsWeaponOwned(unsigned int hWeapon) // FUNCTION: SHH 0x10684770
+bool TAIGoalAcquireWeapon::IsWeaponOwned(unsigned int hWeapon) // FUNCTION: SHH 0x10684770 // STUB: SHH360 0x82630f08
 {
 	IWeapon* pWeapon = static_cast<IWeapon*>(TGO::GetObject(hWeapon, false));
 	if (!pWeapon)
@@ -339,6 +339,6 @@ bool TAIGoalAcquireWeapon::IsWeaponOwned(unsigned int hWeapon) // FUNCTION: SHH 
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10684ab0 ??_ETAIGoalAcquireWeapon@@UAEPAXI@Z
+// FUNCTION: SHH 0x10684ab0 ??_ETAIGoalAcquireWeapon@@UAEPAXI@Z // FUNCTION: SHH360 0x82631238
 
-// FUNCTION: SHH 0x10684a90 ?GetNextRecalcTime@TAIGoalBase@@UAEMXZ
+// FUNCTION: SHH 0x10684a90 ?GetNextRecalcTime@TAIGoalBase@@UAEMXZ // FUNCTION: SHH360 0x826311c8

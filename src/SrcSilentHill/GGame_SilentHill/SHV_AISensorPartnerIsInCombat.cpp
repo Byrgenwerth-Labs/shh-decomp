@@ -33,7 +33,7 @@
 
 
 
-TAISensorPartnerIsInCombat::TAISensorPartnerIsInCombat() // FUNCTION: SHH 0x10dfedd0
+TAISensorPartnerIsInCombat::TAISensorPartnerIsInCombat() // FUNCTION: SHH 0x10dfedd0 // FUNCTION: SHH360 0x82b0d9b8
 {
 	m_nFleeDesireMemFactID = static_cast<unsigned int>(-1);
 }
@@ -46,7 +46,7 @@ TAISensorPartnerIsInCombat::TAISensorPartnerIsInCombat() // FUNCTION: SHH 0x10df
 
 
 
-bool TAISensorPartnerIsInCombat::UpdateSensor() // FUNCTION: SHH 0x10dfee00
+bool TAISensorPartnerIsInCombat::UpdateSensor() // FUNCTION: SHH 0x10dfee00 // FUNCTION: SHH360 0x82b0dbb8
 {
 	bool bIsInCombat = false;
 	unsigned int hPartner = m_pAI->GetBrain()->Get_PrimaryPartner();
@@ -87,7 +87,7 @@ bool TAISensorPartnerIsInCombat::UpdateSensor() // FUNCTION: SHH 0x10dfee00
 
 
 
-void TAISensorPartnerIsInCombat::CreateFleeDesire() // FUNCTION: SHH 0x10dfef40
+void TAISensorPartnerIsInCombat::CreateFleeDesire() // FUNCTION: SHH 0x10dfef40 // FUNCTION: SHH360 0x82b0da08
 {
 	TAIWMFact factQuery;
 	factQuery.SetFactType(FACT_Desire, 1.0f);
@@ -109,7 +109,7 @@ void TAISensorPartnerIsInCombat::CreateFleeDesire() // FUNCTION: SHH 0x10dfef40
 
 
 
-void TAISensorPartnerIsInCombat::ClearFleeDesire() // FUNCTION: SHH 0x10dff040
+void TAISensorPartnerIsInCombat::ClearFleeDesire() // FUNCTION: SHH 0x10dff040 // FUNCTION: SHH360 0x82b0dac0
 {
 	TAIWMFact factQuery;
 	factQuery.SetFactType(FACT_Desire, 1.0f);
@@ -128,4 +128,4 @@ void TAISensorPartnerIsInCombat::ClearFleeDesire() // FUNCTION: SHH 0x10dff040
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10dff250 ??_ETAISensorPartnerIsInCombat@@UAEPAXI@Z
+// FUNCTION: SHH 0x10dff250 ??_ETAISensorPartnerIsInCombat@@UAEPAXI@Z // FUNCTION: SHH360 0x82b0db68

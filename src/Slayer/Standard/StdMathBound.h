@@ -48,19 +48,19 @@ namespace opt
 	template <> struct IsPOD<TBoundBox> : public detail::IsPODTrue {};
 }
 
-inline void TBoundBox::Reset() // FUNCTION: SHH 0x10092ba0
+inline void TBoundBox::Reset() // FUNCTION: SHH 0x10092ba0 // FUNCTION: SHH360 0x82320728
 {
 	m_vMin.Set(1.0e38f, 1.0e38f, 1.0e38f);
 	m_vMax.Set(-1.0e38f, -1.0e38f, -1.0e38f);
 }
 
-inline void TBoundBox::SetOrigin(const TVector& vOrigin) // FUNCTION: SHH 0x1103c510
+inline void TBoundBox::SetOrigin(const TVector& vOrigin) // FUNCTION: SHH 0x1103c510 // FUNCTION: SHH360 0x82851978
 {
 	m_vMax += vOrigin;
 	m_vMin += vOrigin;
 }
 
-inline void TBoundBox::Scale(const TVector& vScale) // FUNCTION: SHH 0x103314c0
+inline void TBoundBox::Scale(const TVector& vScale) // FUNCTION: SHH 0x103314c0 // FUNCTION: SHH360 0x823f7898
 {
 	TVector vCenter = GetCenter();
 	*this -= vCenter;
@@ -69,27 +69,27 @@ inline void TBoundBox::Scale(const TVector& vScale) // FUNCTION: SHH 0x103314c0
 	*this += vCenter;
 }
 
-inline TBoundBox& TBoundBox::operator+=(const TVector& vOffset) // FUNCTION: SHH 0x10331660
+inline TBoundBox& TBoundBox::operator+=(const TVector& vOffset) // FUNCTION: SHH 0x10331660 // FUNCTION: SHH360 0x823f6618
 {
 	m_vMin += vOffset;
 	m_vMax += vOffset;
 	return *this;
 }
 
-inline TBoundBox& TBoundBox::operator-=(const TVector& vOffset) // FUNCTION: SHH 0x10331790
+inline TBoundBox& TBoundBox::operator-=(const TVector& vOffset) // FUNCTION: SHH 0x10331790 // FUNCTION: SHH360 0x823f6680
 {
 	m_vMin -= vOffset;
 	m_vMax -= vOffset;
 	return *this;
 }
 
-inline bool TBoundBox::Contains2D_XZ(const TBoundBox& bb, float fExtend) const // FUNCTION: SHH 0x103327e0
+inline bool TBoundBox::Contains2D_XZ(const TBoundBox& bb, float fExtend) const // FUNCTION: SHH 0x103327e0 // FUNCTION: SHH360 0x823f66e8
 {
 	return bb.m_vMin.x >= m_vMin.x - fExtend && bb.m_vMin.z >= m_vMin.z - fExtend &&
 		bb.m_vMax.x <= m_vMax.x + fExtend && bb.m_vMax.z <= m_vMax.z + fExtend;
 }
 
-inline void TBoundBox::GenerateCornerVectors(TVector* pDst) const // FUNCTION: SHH 0x10346be0
+inline void TBoundBox::GenerateCornerVectors(TVector* pDst) const // FUNCTION: SHH 0x10346be0 // STUB: SHH360 0x823fdf00
 {
 	pDst[0].Set(m_vMin.x, m_vMin.y, m_vMin.z);
 	pDst[1].Set(m_vMin.x, m_vMin.y, m_vMax.z);
@@ -106,7 +106,7 @@ struct TBoundSphere
 	TVectorP m_center;
 	float m_radius;
 
-	TBoundSphere() : m_center(0.0f, 0.0f, 0.0f), m_radius(0.0f) {} // FUNCTION: SHH 0x10092a50
+	TBoundSphere() : m_center(0.0f, 0.0f, 0.0f), m_radius(0.0f) {} // FUNCTION: SHH 0x10092a50 // FUNCTION: SHH360 0x82315418
 	TBoundSphere(const TVector& center, float radius) : m_center(center), m_radius(radius) {}
 	TBoundSphere(const TBoundSphere& copy) : m_center(copy.m_center), m_radius(copy.m_radius) {}
 	TBoundSphere& operator=(const TBoundSphere& copy)
@@ -123,12 +123,12 @@ struct TBoundSphere
 	float GetRadius() const { return m_radius; }
 };
 
-inline TBoundBox::TBoundBox() // FUNCTION: SHH 0x10093320
+inline TBoundBox::TBoundBox() // FUNCTION: SHH 0x10093320 // FUNCTION: SHH360 0x823f6f58
 {
 	Reset();
 }
 
-inline TBoundBox::TBoundBox(const TBoundBox& bb) // FUNCTION: SHH 0x10092a70
+inline TBoundBox::TBoundBox(const TBoundBox& bb) // FUNCTION: SHH 0x10092a70 // FUNCTION: SHH360 0x823f65d8
 {
 	m_vMin = bb.m_vMin;
 	m_vMax = bb.m_vMax;
@@ -144,14 +144,14 @@ inline void TBoundBox::AddPoint(const TVector& vPoint)
 	m_vMax.z = MMax(m_vMax.z, vPoint.z);
 }
 
-inline TBoundBox::TBoundBox(const TVector& vMin, const TVector& vMax) // FUNCTION: SHH 0x10093360
+inline TBoundBox::TBoundBox(const TVector& vMin, const TVector& vMax) // FUNCTION: SHH 0x10093360 // STUB: SHH360 0x82653490
 {
 	Reset();
 	AddPoint(vMin);
 	AddPoint(vMax);
 }
 
-inline TBoundBox& TBoundBox::operator+=(const TBoundBox& bb) // FUNCTION: SHH 0x10092ab0
+inline TBoundBox& TBoundBox::operator+=(const TBoundBox& bb) // FUNCTION: SHH 0x10092ab0 // FUNCTION: SHH360 0x8266dc08
 {
 	m_vMin.x = MMin(m_vMin.x, bb.m_vMin.x);
 	m_vMin.y = MMin(m_vMin.y, bb.m_vMin.y);
@@ -162,27 +162,27 @@ inline TBoundBox& TBoundBox::operator+=(const TBoundBox& bb) // FUNCTION: SHH 0x
 	return *this;
 }
 
-inline TBoundBox TBoundBox::operator+(const TBoundBox& bb) // FUNCTION: SHH 0x10093570
+inline TBoundBox TBoundBox::operator+(const TBoundBox& bb) // FUNCTION: SHH 0x10093570 // FUNCTION: SHH360 0x827c5f68
 {
 	TBoundBox box(*this);
 	box += bb;
 	return box;
 }
 
-inline bool TBoundBox::Contains(const TVector& vPoint, float fExtend) const // FUNCTION: SHH 0x10092be0
+inline bool TBoundBox::Contains(const TVector& vPoint, float fExtend) const // FUNCTION: SHH 0x10092be0 // FUNCTION: SHH360 0x827c5a70
 {
 	return vPoint.x >= m_vMin.x - fExtend && vPoint.x <= m_vMax.x + fExtend
 		&& vPoint.y >= m_vMin.y - fExtend && vPoint.y <= m_vMax.y + fExtend
 		&& vPoint.z >= m_vMin.z - fExtend && vPoint.z <= m_vMax.z + fExtend;
 }
 
-inline bool TBoundBox::Contains(const TBoundBox& bb, float fExtend) const // FUNCTION: SHH 0x100a1020
+inline bool TBoundBox::Contains(const TBoundBox& bb, float fExtend) const // FUNCTION: SHH 0x100a1020 // FUNCTION: SHH360 0x829ceba0
 {
 	return bb.m_vMin.x >= m_vMin.x - fExtend && bb.m_vMin.y >= m_vMin.y - fExtend && bb.m_vMin.z >= m_vMin.z - fExtend
 		&& bb.m_vMax.x <= m_vMax.x + fExtend && bb.m_vMax.y <= m_vMax.y + fExtend && bb.m_vMax.z <= m_vMax.z + fExtend;
 }
 
-inline TVector TBoundBox::GetCenter() const // FUNCTION: SHH 0x10093680
+inline TVector TBoundBox::GetCenter() const // FUNCTION: SHH 0x10093680 // FUNCTION: SHH360 0x823f6f88
 {
 	return TVector((m_vMax + m_vMin) * 0.5f);
 }
@@ -199,13 +199,13 @@ inline float TBoundBox::GetMaxRadius() const
 
 
 
-inline void TBoundBox::ToSphere(TBoundSphere& sphere) const // FUNCTION: SHH 0x10093730
+inline void TBoundBox::ToSphere(TBoundSphere& sphere) const // FUNCTION: SHH 0x10093730 // FUNCTION: SHH360 0x827c5fd8
 {
 	sphere.m_center = GetCenter();
 	sphere.m_radius = (m_vMax - m_vMin).Length() * 0.5f;
 }
 
-inline void TBoundBox::FromBoxes(TBoundBox* boxes, unsigned int numBoxes) // FUNCTION: SHH 0x10093890
+inline void TBoundBox::FromBoxes(TBoundBox* boxes, unsigned int numBoxes) // FUNCTION: SHH 0x10093890 // FUNCTION: SHH360 0x827c60a8
 {
 	TBoundBox box;
 	box = boxes[0];
@@ -213,7 +213,7 @@ inline void TBoundBox::FromBoxes(TBoundBox* boxes, unsigned int numBoxes) // FUN
 	m_vMin = box.m_vMin;
 	m_vMax = box.m_vMax;
 }
-inline void TBoundBox::SplitQuad(TBoundBox* box) const // FUNCTION: SHH 0x10093a70
+inline void TBoundBox::SplitQuad(TBoundBox* box) const // FUNCTION: SHH 0x10093a70 // FUNCTION: SHH360 0x827c6208
 {
 	TVector center = GetCenter();
 	TVector vMax(m_vMax);
@@ -224,7 +224,7 @@ inline void TBoundBox::SplitQuad(TBoundBox* box) const // FUNCTION: SHH 0x10093a
 	box[3] = TBoundBox(TVector(center.x, vMin.y, vMin.z), TVector(vMax.x, vMax.y, center.z));
 }
 
-inline void TBoundBox::SplitOct(TBoundBox* box) const // FUNCTION: SHH 0x108a0360
+inline void TBoundBox::SplitOct(TBoundBox* box) const // FUNCTION: SHH 0x108a0360 // FUNCTION: SHH360 0x829cf2d0
 {
 	TVector cent = GetCenter();
 	TVector emax(m_vMax);
@@ -240,24 +240,24 @@ inline void TBoundBox::SplitOct(TBoundBox* box) const // FUNCTION: SHH 0x108a036
 	box[7] = TBoundBox(TVector(cent.x, cent.y, cent.z), TVector(emin.x, emin.y, emin.z));
 }
 
-inline void TBoundSphere::ToBoundBox(TBoundBox& retVal) const // FUNCTION: SHH 0x100a48b0
+inline void TBoundSphere::ToBoundBox(TBoundBox& retVal) const // FUNCTION: SHH 0x100a48b0 // FUNCTION: SHH360 0x82c08a88
 {
 	TVector radius(m_radius, m_radius, m_radius);
 	retVal.m_vMin = m_center - radius;
 	retVal.m_vMax = m_center + radius;
 }
 
-inline bool TBoundBox::operator==(const TBoundBox& bb) // FUNCTION: SHH 0x10072280
+inline bool TBoundBox::operator==(const TBoundBox& bb) // FUNCTION: SHH 0x10072280 // FUNCTION: SHH360 0x829ceb08
 {
 	return m_vMin == bb.m_vMin && m_vMax == bb.m_vMax;
 }
 
-inline bool TBoundBox::IsValid() const // FUNCTION: SHH 0x106e2f10
+inline bool TBoundBox::IsValid() const // FUNCTION: SHH 0x106e2f10 // FUNCTION: SHH360 0x8266dca0
 {
 	return m_vMin.x <= m_vMax.x && m_vMin.y <= m_vMax.y && m_vMin.z <= m_vMax.z;
 }
 
-inline bool TBoundBox::CollidesWith2D_XZ(const TBoundBox& other, float fExtend) const // FUNCTION: SHH 0x105e38d0
+inline bool TBoundBox::CollidesWith2D_XZ(const TBoundBox& other, float fExtend) const // FUNCTION: SHH 0x105e38d0 // STUB: SHH360 0x825bc238
 {
 	return other.m_vMax.x + fExtend >= m_vMin.x
 		&& other.m_vMax.z + fExtend >= m_vMin.z
@@ -265,7 +265,7 @@ inline bool TBoundBox::CollidesWith2D_XZ(const TBoundBox& other, float fExtend) 
 		&& other.m_vMin.z - fExtend <= m_vMax.z;
 }
 
-inline bool TBoundBox::CollidesWith(const TBoundBox& other, float fExtend) const // FUNCTION: SHH 0x106cda50
+inline bool TBoundBox::CollidesWith(const TBoundBox& other, float fExtend) const // FUNCTION: SHH 0x106cda50 // STUB: SHH360 0x8265e058
 {
 	return other.m_vMax.x + fExtend >= m_vMin.x
 		&& other.m_vMax.y + fExtend >= m_vMin.y

@@ -43,7 +43,7 @@ struct TGameStatus
 	float timeScale; /* +0x00C */
 	bool input_holdingControl; /* +0x010 */
 	bool input_holdingAlt; /* +0x011 */
-	TGameStatus() // FUNCTION: SHH 0x101dde20
+	TGameStatus() // FUNCTION: SHH 0x101dde20 // STUB: SHH360 0x822d9b00
 		: renderGame(true), mapLoaded(false), gamePaused(false), timeScale(1.0f), input_holdingControl(false), input_holdingAlt(false)
 	{
 	}
@@ -65,27 +65,27 @@ struct TManager_Base {
 	// vfptr /* +0x000 */, 22-slot vtable
 	TManager_Base(TGameStatus* pStatus); // manager_base.cpp:202
 	virtual ~TManager_Base(); // vtbl slot 0, manager_base.cpp:211
-	virtual void Startup(TStartupParameters& params) {} // FUNCTION: SHH 0x1023da10
-	virtual void PreShutdown() {} // FUNCTION: SHH 0x1023da20
-	virtual void Shutdown() {} // FUNCTION: SHH 0x1023da30
-	virtual void Map_PreLoad() {} // FUNCTION: SHH 0x1023da40
-	virtual void Map_ManageInstances(TMapSetParameters& params) {} // FUNCTION: SHH 0x1023da50
-	virtual void Map_InstancesSet(TMapSetParameters& params) {} // FUNCTION: SHH 0x1023da60
-	virtual void Map_Loaded(TMapSetParameters& params) {} // FUNCTION: SHH 0x1023da70
-	virtual void Map_PreInitInLevel() {} // FUNCTION: SHH 0x1023da80
-	virtual void Map_PostInitInLevel() {} // FUNCTION: SHH 0x1023da90
-	virtual void Map_PreInit() {} // FUNCTION: SHH 0x1023daa0
-	virtual void Map_PostInit() {} // FUNCTION: SHH 0x1023dab0
-	virtual void Map_PreUnload() {} // FUNCTION: SHH 0x1023dac0
-	virtual void Map_Unloaded() {} // FUNCTION: SHH 0x1023dad0
-	virtual void Map_Completed() {} // FUNCTION: SHH 0x1023dae0
-	virtual void Map_Ended() {} // FUNCTION: SHH 0x1023daf0
-	virtual void Frame_Enter(float& elapsed) {} // FUNCTION: SHH 0x1023db00
-	virtual void Frame_PreRender() {} // FUNCTION: SHH 0x1023db10
-	virtual void Frame_Render() {} // FUNCTION: SHH 0x1023db20
-	virtual void Frame_PostRender() {} // FUNCTION: SHH 0x1023db30
-	virtual void Frame_Cleanup() {} // FUNCTION: SHH 0x1023db40
-	virtual void Frame_Tick(float elapsed) {} // FUNCTION: SHH 0x1023db50
+	virtual void Startup(TStartupParameters& params) {} // FUNCTION: SHH 0x1023da10 // FUNCTION: SHH360 0x82336258
+	virtual void PreShutdown() {} // FUNCTION: SHH 0x1023da20 // FUNCTION: SHH360 0x82336260
+	virtual void Shutdown() {} // FUNCTION: SHH 0x1023da30 // FUNCTION: SHH360 0x82336268
+	virtual void Map_PreLoad() {} // FUNCTION: SHH 0x1023da40 // FUNCTION: SHH360 0x82336270
+	virtual void Map_ManageInstances(TMapSetParameters& params) {} // FUNCTION: SHH 0x1023da50 // FUNCTION: SHH360 0x82336278
+	virtual void Map_InstancesSet(TMapSetParameters& params) {} // FUNCTION: SHH 0x1023da60 // FUNCTION: SHH360 0x82336280
+	virtual void Map_Loaded(TMapSetParameters& params) {} // FUNCTION: SHH 0x1023da70 // FUNCTION: SHH360 0x82336288
+	virtual void Map_PreInitInLevel() {} // FUNCTION: SHH 0x1023da80 // FUNCTION: SHH360 0x82336290
+	virtual void Map_PostInitInLevel() {} // FUNCTION: SHH 0x1023da90 // FUNCTION: SHH360 0x82336298
+	virtual void Map_PreInit() {} // FUNCTION: SHH 0x1023daa0 // FUNCTION: SHH360 0x823362a0
+	virtual void Map_PostInit() {} // FUNCTION: SHH 0x1023dab0 // FUNCTION: SHH360 0x823362a8
+	virtual void Map_PreUnload() {} // FUNCTION: SHH 0x1023dac0 // FUNCTION: SHH360 0x823362b0
+	virtual void Map_Unloaded() {} // FUNCTION: SHH 0x1023dad0 // FUNCTION: SHH360 0x823362b8
+	virtual void Map_Completed() {} // FUNCTION: SHH 0x1023dae0 // FUNCTION: SHH360 0x823362c0
+	virtual void Map_Ended() {} // FUNCTION: SHH 0x1023daf0 // FUNCTION: SHH360 0x823362c8
+	virtual void Frame_Enter(float& elapsed) {} // FUNCTION: SHH 0x1023db00 // FUNCTION: SHH360 0x823362d0
+	virtual void Frame_PreRender() {} // FUNCTION: SHH 0x1023db10 // FUNCTION: SHH360 0x823362d8
+	virtual void Frame_Render() {} // FUNCTION: SHH 0x1023db20 // FUNCTION: SHH360 0x823362e0
+	virtual void Frame_PostRender() {} // FUNCTION: SHH 0x1023db30 // FUNCTION: SHH360 0x823362e8
+	virtual void Frame_Cleanup() {} // FUNCTION: SHH 0x1023db40 // FUNCTION: SHH360 0x823362f0
+	virtual void Frame_Tick(float elapsed) {} // FUNCTION: SHH 0x1023db50 // FUNCTION: SHH360 0x823362f8
 	static void LoadMapSequencer();
 	static bool ConvertMapName(const TString& inputName, TFileName& outputName); // manager_base.cpp:239
 	static void Game_SetManager(TManager_Base* pValue); // manager_base.cpp:282

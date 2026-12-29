@@ -135,7 +135,7 @@ public:
 	TRndModel();
 	virtual ~TRndModel();
 	virtual void Render();
-	virtual void PrepareRender() {} // FUNCTION: SHH 0x110594e0
+	virtual void PrepareRender() {} // FUNCTION: SHH 0x110594e0 // STUB: SHH360 0x82872728
 	virtual void MapUnloadCleanup();
 	virtual void SynchronizeForMultiThreading();
 	virtual void AddVisualHintToMaterial(const TResource<TRndMaterial>& pMaterial, TRndVisualHint* pHint);
@@ -148,8 +148,8 @@ public:
 	static void* operator new(unsigned int, const char*, int); static void* operator new(unsigned int s); static void* operator new(unsigned int s, void* addr);
 	virtual void ClearTemporaryFlags();
 	virtual void ClearSceneManagementFlags();
-	virtual const TRndSMData* GetLightReceiverExclusionFlags() { return &m_lightReceiverExclusionFlags; } // FUNCTION: SHH 0x110594a0
-	virtual const TRndSMData* GetShadowCasterExclusionFlags() { return &m_shadowCasterExclusionFlags; } // FUNCTION: SHH 0x110594c0
+	virtual const TRndSMData* GetLightReceiverExclusionFlags() { return &m_lightReceiverExclusionFlags; } // FUNCTION: SHH 0x110594a0 // STUB: SHH360 0x82872718
+	virtual const TRndSMData* GetShadowCasterExclusionFlags() { return &m_shadowCasterExclusionFlags; } // FUNCTION: SHH 0x110594c0 // STUB: SHH360 0x82872720
 	virtual void CalculateLODAndBlendScale(const TMatrix4& camMtx, float verticalScale);
 	virtual void VisualHint_Light(const TRndLight* pLight, TRndProjectorLightShaderConstants* pProjectorConstants);
 	virtual void SetAsCharacter();
@@ -162,7 +162,7 @@ public:
 	void GetMeshEntries(TArray<TRndMeshEntry>& dList) const;
 	unsigned short GetNumMeshes() const;
 	void CreateFromTemplate(TResource<TRndModel>& pTemplate, char* pszName);
-	TRndMeshStatic* GetMesh(unsigned short meshIdx) const; TRndCapsule* GetCapsule(unsigned short capsuleIdx) const { ASSERT(capsuleIdx < m_numCapsules); return &m_pCapsules[capsuleIdx]; } // FUNCTION: SHH 0x1103c5b0
+	TRndMeshStatic* GetMesh(unsigned short meshIdx) const; TRndCapsule* GetCapsule(unsigned short capsuleIdx) const { ASSERT(capsuleIdx < m_numCapsules); return &m_pCapsules[capsuleIdx]; } // FUNCTION: SHH 0x1103c5b0 // STUB: SHH360 0x82851a70
 	bool GetMesh(const TIDString& name, unsigned short& meshOut) const;
 	void GetRenderableMeshes(unsigned short baseIndex, TArray<unsigned short>& dOut) const;
 	bool AddToRenderList(unsigned int groupBitVector, unsigned int addPerFrame);

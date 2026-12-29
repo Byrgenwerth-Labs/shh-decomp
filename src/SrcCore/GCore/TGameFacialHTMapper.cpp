@@ -22,7 +22,7 @@ float dAnimPitchAngle[10] = { 0.0f, 45.0f, 45.0f, 45.0f, 0.0f, -48.0f, -45.0f, -
 
 
 
-void GetSegmentEndPoints(int nSeg, TVector& start, TVector& end) // FUNCTION: SHH 0x108829d0 ?GetSegmentEndPoints@@YAXHAAUTVector@@0@Z
+void GetSegmentEndPoints(int nSeg, TVector& start, TVector& end) // FUNCTION: SHH 0x108829d0 ?GetSegmentEndPoints@@YAXHAAUTVector@@0@Z // FUNCTION: SHH360 0x82794098
 {
 	if (nSeg > 7) nSeg %= 8;
 
@@ -32,7 +32,7 @@ void GetSegmentEndPoints(int nSeg, TVector& start, TVector& end) // FUNCTION: SH
 
 
 
-void GetPitchAndYaw(TVector& LocalToTarget, float& fPitchAngleDeg, float& fYawAngleDeg) // FUNCTION: SHH 0x10882a90
+void GetPitchAndYaw(TVector& LocalToTarget, float& fPitchAngleDeg, float& fYawAngleDeg) // FUNCTION: SHH 0x10882a90 // FUNCTION: SHH360 0x82794178
 {
 
 
@@ -57,7 +57,7 @@ void GetPitchAndYaw(TVector& LocalToTarget, float& fPitchAngleDeg, float& fYawAn
 
 
 
-void GetFrameAndWeight(TVector& LocalVecToTarget, float& fFrame, float& fWeight) // FUNCTION: SHH 0x10882b80
+void GetFrameAndWeight(TVector& LocalVecToTarget, float& fFrame, float& fWeight) // FUNCTION: SHH 0x10882b80 // FUNCTION: SHH360 0x82794290
 {
 
 

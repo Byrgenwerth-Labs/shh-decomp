@@ -26,7 +26,7 @@
 #include "misc.h"
 #include "os.h"
 
-void res_clear_info(vorbis_info_residue *info){ // FUNCTION: SHH 0x10c70920
+void res_clear_info(vorbis_info_residue *info){ // FUNCTION: SHH 0x10c70920 // STUB: SHH360 0x82be4990
   if(info){
     if(info->stagemasks)_ogg_free(info->stagemasks);
     if(info->stagebooks)_ogg_free(info->stagebooks);
@@ -36,7 +36,7 @@ void res_clear_info(vorbis_info_residue *info){ // FUNCTION: SHH 0x10c70920
 
 
 /* vorbis_info is for range checking */
-int res_unpack(vorbis_info_residue *info, // FUNCTION: SHH 0x10c70980
+int res_unpack(vorbis_info_residue *info, // FUNCTION: SHH 0x10c70980 // STUB: SHH360 0x82be4a00
 		vorbis_info *vi,oggpack_buffer *opb){
   int j,k;
   codec_setup_info     *ci=(codec_setup_info *)vi->codec_setup;
@@ -81,7 +81,7 @@ int res_unpack(vorbis_info_residue *info, // FUNCTION: SHH 0x10c70980
   return 1;
 }
 
-int res_inverse(vorbis_dsp_state *vd,vorbis_info_residue *info, // FUNCTION: SHH 0x10c70be0
+int res_inverse(vorbis_dsp_state *vd,vorbis_info_residue *info, // FUNCTION: SHH 0x10c70be0 // STUB: SHH360 0x82be4c68
 		ogg_int32_t **in,int *nonzero,int ch){
   
   int i,j,k,s,used=0;

@@ -19,7 +19,7 @@ struct IEventDialogue : public IEntity
 
 
 
-	INSTANCE_DECLARE(IEventDialogue, IEntity, true) // FUNCTION: SHH 0x104bafb0 // FUNCTION: SHH 0x104bafe0 // FUNCTION: SHH 0x104bb070 // FUNCTION: SHH 0x104bb0a0 // FUNCTION: SHH 0x104bb0c0
+	INSTANCE_DECLARE(IEventDialogue, IEntity, true) // FUNCTION: SHH 0x104bafb0 // FUNCTION: SHH 0x104bafe0 // FUNCTION: SHH 0x104bb070 // FUNCTION: SHH 0x104bb0a0 // FUNCTION: SHH 0x104bb0c0 // FUNCTION: SHH360 0x824f4a30 // FUNCTION: SHH360 0x824f4a68 // FUNCTION: SHH360 0x824f4af8 // FUNCTION: SHH360 0x824f4a18 // FUNCTION: SHH360 0x824f4a28
 	IInstancePtr<IObject> m_pObject; /* +0x220 */
 	TString m_strType; /* +0x224 */
 	TString m_strSpeakerTag; /* +0x228 */

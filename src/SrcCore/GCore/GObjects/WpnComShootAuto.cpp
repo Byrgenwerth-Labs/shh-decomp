@@ -30,18 +30,18 @@
 
 
 
-TWeaponComponentShootAuto::TWeaponComponentShootAuto() // FUNCTION: SHH 0x10469f90
+TWeaponComponentShootAuto::TWeaponComponentShootAuto() // FUNCTION: SHH 0x10469f90 // FUNCTION: SHH360 0x824bf4a0
 { m_WindUpSpeed = 1.0f; m_WindUpPercent = 0.0f; m_AutomaticInaccuracy = 0.0f; m_AutomaticMaximumInaccuracy = 0.0f; m_AutomaticFireAccuracyDecrementRate = 1.0f; m_AutomaticFireAccuracyDecrementAmount = 0.0f; m_AutomaticFireAccuracyRegenRate = 1.0f; roundsPerSec = 1.0f; }
 // }
 
-TWeaponComponentShootAuto::~TWeaponComponentShootAuto() // FUNCTION: SHH 0x1046a0a0
+TWeaponComponentShootAuto::~TWeaponComponentShootAuto() // FUNCTION: SHH 0x1046a0a0 // FUNCTION: SHH360 0x824bf520
 {
 }
 
 
 
 
-bool TWeaponComponentShootAuto::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x1046a110
+bool TWeaponComponentShootAuto::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x1046a110 // STUB: SHH360 0x824bf570
 {
 	int fireGroup;
 	switch (actionToFulfill)
@@ -104,7 +104,7 @@ bool TWeaponComponentShootAuto::BeginAction(const int actionToFulfill, void* act
 
 
 
-bool TWeaponComponentShootAuto::EndAction(const int actionFinished) // FUNCTION: SHH 0x1046a3b0
+bool TWeaponComponentShootAuto::EndAction(const int actionFinished) // FUNCTION: SHH 0x1046a3b0 // STUB: SHH360 0x824bf710
 {
 	switch (actionFinished)
 	{
@@ -122,12 +122,12 @@ bool TWeaponComponentShootAuto::EndAction(const int actionFinished) // FUNCTION:
 }
 
 
-void TWeaponComponentShootAuto::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x1046a420
+void TWeaponComponentShootAuto::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x1046a420 // FUNCTION: SHH360 0x824bf780
 {
 }
 
 
-bool TWeaponComponentShootAuto::HasActionAvailable(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x1046a430
+bool TWeaponComponentShootAuto::HasActionAvailable(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x1046a430 // FUNCTION: SHH360 0x824bf788
 {
 	if (actionToFulfill == WEAPON_ACTION_SHOOT_AUTO)
 	{
@@ -147,7 +147,7 @@ bool TWeaponComponentShootAuto::HasActionAvailable(const int actionToFulfill, vo
 
 
 
-bool TWeaponComponentShootAuto::Init(IWeapon* owner) // FUNCTION: SHH 0x1046a490
+bool TWeaponComponentShootAuto::Init(IWeapon* owner) // FUNCTION: SHH 0x1046a490 // FUNCTION: SHH360 0x824bf7c0
 {
 	TWeaponComponentShoot::Init(owner);
 	return true;
@@ -157,12 +157,12 @@ bool TWeaponComponentShootAuto::Init(IWeapon* owner) // FUNCTION: SHH 0x1046a490
 
 }
 
-void TWeaponComponentShootAuto::InitInLevel() // FUNCTION: SHH 0x1046a4b0
+void TWeaponComponentShootAuto::InitInLevel() // FUNCTION: SHH 0x1046a4b0 // FUNCTION: SHH360 0x824bf7e8
 {
 	TWeaponComponentShoot::InitInLevel();
 }
 
-bool TWeaponComponentShootAuto::Question(eWeaponQuestions questionAsked, void* questionData) // FUNCTION: SHH 0x1046a4d0
+bool TWeaponComponentShootAuto::Question(eWeaponQuestions questionAsked, void* questionData) // FUNCTION: SHH 0x1046a4d0 // STUB: SHH360 0x824bf7f0
 {
 	switch (questionAsked)
 	{
@@ -224,18 +224,18 @@ bool TWeaponComponentShootAuto::Question(eWeaponQuestions questionAsked, void* q
 
 
 
-bool TWeaponComponentShootAuto::ReInitialize() // FUNCTION: SHH 0x1046a630
+bool TWeaponComponentShootAuto::ReInitialize() // FUNCTION: SHH 0x1046a630 // FUNCTION: SHH360 0x824bf910
 {
 	return true;
 }
 
-bool TWeaponComponentShootAuto::SerializeSaveGame(TArchive& archive) // FUNCTION: SHH 0x1046a640
+bool TWeaponComponentShootAuto::SerializeSaveGame(TArchive& archive) // FUNCTION: SHH 0x1046a640 // FUNCTION: SHH360 0x824bf918
 {
 	return true;
 
 }
 
-void TWeaponComponentShootAuto::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1046a650
+void TWeaponComponentShootAuto::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1046a650 // FUNCTION: SHH360 0x824bf920
 {
 
 	if (m_AutomaticFireLastShotElapsed <= m_AutomaticFireAccuracyDecrementRate)
@@ -257,23 +257,23 @@ void TWeaponComponentShootAuto::Tick(const TGTickParams& params) // FUNCTION: SH
 
 
 
-void TWeaponComponentShootAuto::WeaponStateEntering(const eWeaponStates) // FUNCTION: SHH 0x1046a730
+void TWeaponComponentShootAuto::WeaponStateEntering(const eWeaponStates) // FUNCTION: SHH 0x1046a730 // FUNCTION: SHH360 0x824bf978
 {
 }
 
 
-void TWeaponComponentShootAuto::WeaponStateExiting() // FUNCTION: SHH 0x1046a740
+void TWeaponComponentShootAuto::WeaponStateExiting() // FUNCTION: SHH 0x1046a740 // FUNCTION: SHH360 0x824bf980
 {
 }
 
-void TWeaponComponentShootAuto::PreCache(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1046a750
+void TWeaponComponentShootAuto::PreCache(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1046a750 // FUNCTION: SHH360 0x824bf988
 {
 	TWeaponComponentShoot::PreCache(f);
 }
 
 
 
-void TWeaponComponentShootAuto::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1046a770
+void TWeaponComponentShootAuto::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1046a770 // FUNCTION: SHH360 0x824bf990
 {
 	f.XML_Attr("WindUpSpeed", m_WindUpSpeed);
 	f.XML_Attr("AccuracyDecrementRate", roundsPerSec);

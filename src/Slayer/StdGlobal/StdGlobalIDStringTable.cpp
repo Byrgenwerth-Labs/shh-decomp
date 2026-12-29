@@ -75,15 +75,15 @@ void SkipWhiteSpace(const unsigned short*& i, const unsigned short* end) // FUNC
 }
 }
 
-TTextTable::TTextTable() // FUNCTION: SHH 0x10ef2360
+TTextTable::TTextTable() // FUNCTION: SHH 0x10ef2360 // FUNCTION: SHH360 0x82a03388
 {
 }
 
-TTextTable::~TTextTable() // FUNCTION: SHH 0x10ef23b0
+TTextTable::~TTextTable() // FUNCTION: SHH 0x10ef23b0 // FUNCTION: SHH360 0x82a03400
 {
 }
 
-void SwapEndian(unsigned short& var) // FUNCTION: SHH 0x10ef2400
+void SwapEndian(unsigned short& var) // FUNCTION: SHH 0x10ef2400 // FUNCTION: SHH360 0x829fedb0
 {
 	unsigned char* bytes = reinterpret_cast<unsigned char*>(&var);
 	unsigned char temp = bytes[1];
@@ -91,25 +91,25 @@ void SwapEndian(unsigned short& var) // FUNCTION: SHH 0x10ef2400
 	bytes[0] = temp;
 }
 
-TTextTable* TTextTable::Create(TArchive& a, int length, const TFileName& fn) // FUNCTION: SHH 0x10ef2dd0
+TTextTable* TTextTable::Create(TArchive& a, int length, const TFileName& fn) // FUNCTION: SHH 0x10ef2dd0 // FUNCTION: SHH360 0x82a05140
 {
 	TTextTable* t = new TTextTable;
 	if (length)
 		t->Append(a, length, fn);
 	return t;
 }
-void TTextTable::Destroy(TTextTable* t) // FUNCTION: SHH 0x10ef2e60
+void TTextTable::Destroy(TTextTable* t) // FUNCTION: SHH 0x10ef2e60 // FUNCTION: SHH360 0x82a03d78
 {
 	delete t;
 }
 
-void* ResourceSerializeTextTable(TArchive& a, int archiveLength, const TFileName& fn, void*) // FUNCTION: SHH 0x10ef3150
+void* ResourceSerializeTextTable(TArchive& a, int archiveLength, const TFileName& fn, void*) // FUNCTION: SHH 0x10ef3150 // FUNCTION: SHH360 0x82a051b0
 {
 	TTextTable* t = TTextTable::Create(a, archiveLength, fn);
 	return t;
 }
 
-void ResourceFreeTextTable(void* p) // FUNCTION: SHH 0x10ef3180
+void ResourceFreeTextTable(void* p) // FUNCTION: SHH 0x10ef3180 // FUNCTION: SHH360 0x82a03dc0
 {
 	TTextTable::Destroy(static_cast<TTextTable*>(p));
 }
@@ -199,7 +199,7 @@ namespace
 TIDString ParseTextTableEntry(const unsigned short* const lineBegin, const unsigned short* const lineEnd, const unsigned short*& textBegin, bool& bReplace);
 }
 
-void TTextTable::Append(TArchive& a, int length, const TFileName& fn) // FUNCTION: SHH 0x10ef2430
+void TTextTable::Append(TArchive& a, int length, const TFileName& fn) // FUNCTION: SHH 0x10ef2430 // STUB: SHH360 0x82a04a08
 {
 	ASSERT(a.IsReading());
 
@@ -323,7 +323,7 @@ void TTextTable::Append(TArchive& a, int length, const TFileName& fn) // FUNCTIO
 }
 namespace localization
 {
-TText TTextTable::operator[](const TIDString& id) const // FUNCTION: SHH 0x10ef2eb0
+TText TTextTable::operator[](const TIDString& id) const // FUNCTION: SHH 0x10ef2eb0 // STUB: SHH360 0x82a00b80
 {
 	unsigned int length = m_Text.Length();
 	unsigned int i = 0;
@@ -762,13 +762,13 @@ void TStringTable_Implementation::GetNameTableNames(TArray<const char*>& dst) co
 
 
 
-TStringTable::~TStringTable() // FUNCTION: SHH 0x10ef3cc0
+TStringTable::~TStringTable() // FUNCTION: SHH 0x10ef3cc0 // FUNCTION: SHH360 0x829ff198
 {
 }
 
 
 
-void TStringTable::Init() // FUNCTION: SHH 0x10ef3ce0
+void TStringTable::Init() // FUNCTION: SHH 0x10ef3ce0 // STUB: SHH360 0x82a034d0
 {
 	IStandard->base.pIF->pStringTable = new TStringTable_Implementation;
 
@@ -781,7 +781,7 @@ void TStringTable::Init() // FUNCTION: SHH 0x10ef3ce0
 
 
 
-void TStringTable::Reload() // FUNCTION: SHH 0x10ef3dc0
+void TStringTable::Reload() // FUNCTION: SHH 0x10ef3dc0 // FUNCTION: SHH360 0x82a03598
 {
 	TArray<const char*> dst;
 	IStandard->base.pIF->pStringTable->GetNameTableNames(dst);
@@ -837,26 +837,26 @@ template void TArray<char>::SetAllocLength(int);
 template char* TArray<char>::Allocate(int);
 
 
-// FUNCTION: SHH 0x10ef46c0 ??1TRecord@TTextTable@localization@@QAE@XZ
+// FUNCTION: SHH 0x10ef46c0 ??1TRecord@TTextTable@localization@@QAE@XZ // FUNCTION: SHH360 0x829fedc8
 // FUNCTION: SHH 0x10ef5100 ??1TEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@QAE@XZ
 // FUNCTION: SHH 0x10ef53d0 ??D?$TResource@UTTextReader@@@@QAEAAUTTextReader@@XZ // The shared TResource dereference template still needs its canonical definition and PC assertion site.
-// FUNCTION: SHH 0x10ef5480 ??0?$TArray@E@@QAE@H@Z
-// FUNCTION: SHH 0x10ef5560 ??0?$TArray@UTRecord@TTextTable@localization@@@@QAE@XZ
-// FUNCTION: SHH 0x10ef55e0 ??1?$TArray@UTRecord@TTextTable@localization@@@@UAE@XZ
-// FUNCTION: SHH 0x10ef56e0 ?OnHeapSwitch@?$TArray@UTRecord@TTextTable@localization@@@@UAEXXZ
-// FUNCTION: SHH 0x10ef5720 ?OnHeapReset@?$TArray@UTRecord@TTextTable@localization@@@@UAEXXZ
-// FUNCTION: SHH 0x10ef57f0 ?Add@?$TArray@UTRecord@TTextTable@localization@@@@QAEHABUTRecord@TTextTable@localization@@@Z
-// FUNCTION: SHH 0x10ef59d0 ?SetAllocLength@?$TArray@UTRecord@TTextTable@localization@@@@QAEXH@Z
+// FUNCTION: SHH 0x10ef5480 ??0?$TArray@E@@QAE@H@Z // FUNCTION: SHH360 0x82a04410
+// FUNCTION: SHH 0x10ef5560 ??0?$TArray@UTRecord@TTextTable@localization@@@@QAE@XZ // FUNCTION: SHH360 0x829ff200
+// FUNCTION: SHH 0x10ef55e0 ??1?$TArray@UTRecord@TTextTable@localization@@@@UAE@XZ // FUNCTION: SHH360 0x82a01b70
+// FUNCTION: SHH 0x10ef56e0 ?OnHeapSwitch@?$TArray@UTRecord@TTextTable@localization@@@@UAEXXZ // FUNCTION: SHH360 0x829ff258
+// FUNCTION: SHH 0x10ef5720 ?OnHeapReset@?$TArray@UTRecord@TTextTable@localization@@@@UAEXXZ // FUNCTION: SHH360 0x82a01c18
+// FUNCTION: SHH 0x10ef57f0 ?Add@?$TArray@UTRecord@TTextTable@localization@@@@QAEHABUTRecord@TTextTable@localization@@@Z // FUNCTION: SHH360 0x82a044a0
+// FUNCTION: SHH 0x10ef59d0 ?SetAllocLength@?$TArray@UTRecord@TTextTable@localization@@@@QAEXH@Z // FUNCTION: SHH360 0x82a03720
 // FUNCTION: SHH 0x10ef5bb0 ??0?$TArray@PAUTNameTable@TStringTable_Implementation@?A0x04dfec78@@@@QAE@XZ
 // FUNCTION: SHH 0x10ef5c30 ??1?$TArray@PAUTNameTable@TStringTable_Implementation@?A0x04dfec78@@@@UAE@XZ
 // FUNCTION: SHH 0x10ef5d20 ?OnHeapSwitch@?$TArray@PAUTNameTable@TStringTable_Implementation@?A0x04dfec78@@@@UAEXXZ
 // FUNCTION: SHH 0x10ef5d60 ?OnHeapReset@?$TArray@PAUTNameTable@TStringTable_Implementation@?A0x04dfec78@@@@UAEXXZ
 // FUNCTION: SHH 0x10ef5e20 ?Add@?$TArray@PAUTNameTable@TStringTable_Implementation@?A0x04dfec78@@@@QAEHABQAUTNameTable@TStringTable_Implementation@?A0x04dfec78@@@Z
-// FUNCTION: SHH 0x10ef5f80 ??0?$TArray@PAUTTextTable@localization@@@@QAE@XZ
-// FUNCTION: SHH 0x10ef6000 ??1?$TArray@PAUTTextTable@localization@@@@UAE@XZ
-// FUNCTION: SHH 0x10ef60f0 ?OnHeapSwitch@?$TArray@PAUTTextTable@localization@@@@UAEXXZ
-// FUNCTION: SHH 0x10ef6130 ?OnHeapReset@?$TArray@PAUTTextTable@localization@@@@UAEXXZ
-// FUNCTION: SHH 0x10ef61f0 ?Add@?$TArray@PAUTTextTable@localization@@@@QAEHABQAUTTextTable@localization@@@Z
+// FUNCTION: SHH 0x10ef5f80 ??0?$TArray@PAUTTextTable@localization@@@@QAE@XZ // FUNCTION: SHH360 0x829ff328
+// FUNCTION: SHH 0x10ef6000 ??1?$TArray@PAUTTextTable@localization@@@@UAE@XZ // FUNCTION: SHH360 0x82a00f00
+// FUNCTION: SHH 0x10ef60f0 ?OnHeapSwitch@?$TArray@PAUTTextTable@localization@@@@UAEXXZ // FUNCTION: SHH360 0x829ff380
+// FUNCTION: SHH 0x10ef6130 ?OnHeapReset@?$TArray@PAUTTextTable@localization@@@@UAEXXZ // FUNCTION: SHH360 0x82a00f78
+// FUNCTION: SHH 0x10ef61f0 ?Add@?$TArray@PAUTTextTable@localization@@@@QAEHABQAUTTextTable@localization@@@Z // FUNCTION: SHH360 0x82a03968
 // FUNCTION: SHH 0x10ef6350 ??0?$TArray@UTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@@@QAE@XZ
 // FUNCTION: SHH 0x10ef63d0 ??1?$TArray@UTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@@@UAE@XZ
 // FUNCTION: SHH 0x10ef64d0 ?OnHeapSwitch@?$TArray@UTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@@@UAEXXZ
@@ -866,44 +866,44 @@ template char* TArray<char>::Allocate(int);
 // FUNCTION: SHH 0x10ef6820 ??1?$TArray@D@@UAE@XZ
 // FUNCTION: SHH 0x10ef6910 ?OnHeapSwitch@?$TArray@D@@UAEXXZ
 // FUNCTION: SHH 0x10ef6950 ?OnHeapReset@?$TArray@D@@UAEXXZ
-// FUNCTION: SHH 0x10ef6a00 ?SetLength@?$TArray@D@@QAEXHABD@Z
+// FUNCTION: SHH 0x10ef6a00 ?SetLength@?$TArray@D@@QAEXHABD@Z // FUNCTION: SHH360 0x82a03b78
 // FUNCTION: SHH 0x10ef6af0 ?Add@?$TArray@D@@QAEHABD@Z
-// FUNCTION: SHH 0x10ef6c20 ??_E?$TArray@UTRecord@TTextTable@localization@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10ef6c20 ??_E?$TArray@UTRecord@TTextTable@localization@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82a01de0
 // FUNCTION: SHH 0x10ef6c60 ??_E?$TArray@PAUTNameTable@TStringTable_Implementation@?A0x04dfec78@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10ef6ca0 ??_G?$TArray@PAUTTextTable@localization@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10ef6ca0 ??_G?$TArray@PAUTTextTable@localization@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82a01030
 // FUNCTION: SHH 0x10ef6ce0 ??_G?$TArray@UTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@@@UAEPAXI@Z
 // FUNCTION: SHH 0x10ef6d20 ??_G?$TArray@D@@UAEPAXI@Z
 // FUNCTION: SHH 0x10ef6d60 ?At@?$TArray@UTRecord@TTextTable@localization@@@@QAEAAUTRecord@TTextTable@localization@@H@Z
-// FUNCTION: SHH 0x10ef6e50 ?At@?$TArray@UTRecord@TTextTable@localization@@@@QBEABUTRecord@TTextTable@localization@@H@Z
-// FUNCTION: SHH 0x10ef6f40 ?Erase@?$TArray@UTRecord@TTextTable@localization@@@@QAEXPAUTRecord@TTextTable@localization@@0@Z
-// FUNCTION: SHH 0x10ef7040 ?Expand@?$TArray@UTRecord@TTextTable@localization@@@@AAEXH@Z
-// FUNCTION: SHH 0x10ef70e0 ?Allocate@?$TArray@UTRecord@TTextTable@localization@@@@CAPAUTRecord@TTextTable@localization@@H@Z
-// FUNCTION: SHH 0x10ef7130 ?MoveToNewBuffer@?$TArray@UTRecord@TTextTable@localization@@@@AAEXXZ
-// FUNCTION: SHH 0x10ef7220 ??$Destroy@PAUTRecord@TTextTable@localization@@@opt@@YAXPAUTRecord@TTextTable@localization@@0@Z
-// FUNCTION: SHH 0x10ef7280 ??$Move@PAUTRecord@TTextTable@localization@@PAU123@@opt@@YAXPAUTRecord@TTextTable@localization@@00@Z
+// FUNCTION: SHH 0x10ef6e50 ?At@?$TArray@UTRecord@TTextTable@localization@@@@QBEABUTRecord@TTextTable@localization@@H@Z // FUNCTION: SHH360 0x829ff4a8
+// FUNCTION: SHH 0x10ef6f40 ?Erase@?$TArray@UTRecord@TTextTable@localization@@@@QAEXPAUTRecord@TTextTable@localization@@0@Z // FUNCTION: SHH360 0x82a01e80
+// FUNCTION: SHH 0x10ef7040 ?Expand@?$TArray@UTRecord@TTextTable@localization@@@@AAEXH@Z // STUB: SHH360 0x82a03c18
+// FUNCTION: SHH 0x10ef70e0 ?Allocate@?$TArray@UTRecord@TTextTable@localization@@@@CAPAUTRecord@TTextTable@localization@@H@Z // FUNCTION: SHH360 0x829ff538
+// FUNCTION: SHH 0x10ef7130 ?MoveToNewBuffer@?$TArray@UTRecord@TTextTable@localization@@@@AAEXXZ // FUNCTION: SHH360 0x82a01f78
+// FUNCTION: SHH 0x10ef7220 ??$Destroy@PAUTRecord@TTextTable@localization@@@opt@@YAXPAUTRecord@TTextTable@localization@@0@Z // FUNCTION: SHH360 0x82a01080
+// FUNCTION: SHH 0x10ef7280 ??$Move@PAUTRecord@TTextTable@localization@@PAU123@@opt@@YAXPAUTRecord@TTextTable@localization@@00@Z // FUNCTION: SHH360 0x82a01100
 // FUNCTION: SHH 0x10ef7340 ?At@?$TArray@PAUTNameTable@TStringTable_Implementation@?A0x04dfec78@@@@QAEAAPAUTNameTable@TStringTable_Implementation@?A0x04dfec78@@H@Z
 // FUNCTION: SHH 0x10ef7430 ?At@?$TArray@PAUTNameTable@TStringTable_Implementation@?A0x04dfec78@@@@QBEABQAUTNameTable@TStringTable_Implementation@?A0x04dfec78@@H@Z
 // FUNCTION: SHH 0x10ef7520 ?Expand@?$TArray@PAUTNameTable@TStringTable_Implementation@?A0x04dfec78@@@@AAEXH@Z
 // FUNCTION: SHH 0x10ef75c0 ?MoveToNewBuffer@?$TArray@PAUTNameTable@TStringTable_Implementation@?A0x04dfec78@@@@AAEXXZ
-// FUNCTION: SHH 0x10ef7670 ?At@?$TArray@PAUTTextTable@localization@@@@QAEAAPAUTTextTable@localization@@H@Z
-// FUNCTION: SHH 0x10ef7760 ?At@?$TArray@PAUTTextTable@localization@@@@QBEABQAUTTextTable@localization@@H@Z
-// FUNCTION: SHH 0x10ef7850 ?Expand@?$TArray@PAUTTextTable@localization@@@@AAEXH@Z
-// FUNCTION: SHH 0x10ef78f0 ?MoveToNewBuffer@?$TArray@PAUTTextTable@localization@@@@AAEXXZ
+// FUNCTION: SHH 0x10ef7670 ?At@?$TArray@PAUTTextTable@localization@@@@QAEAAPAUTTextTable@localization@@H@Z // FUNCTION: SHH360 0x829ff6b8
+// FUNCTION: SHH 0x10ef7760 ?At@?$TArray@PAUTTextTable@localization@@@@QBEABQAUTTextTable@localization@@H@Z // FUNCTION: SHH360 0x829ff740
+// FUNCTION: SHH 0x10ef7850 ?Expand@?$TArray@PAUTTextTable@localization@@@@AAEXH@Z // STUB: SHH360 0x82a020e0
+// FUNCTION: SHH 0x10ef78f0 ?MoveToNewBuffer@?$TArray@PAUTTextTable@localization@@@@AAEXXZ // FUNCTION: SHH360 0x82a011c0
 // FUNCTION: SHH 0x10ef79a0 ?At@?$TArray@UTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@@@QAEAAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@H@Z
 // FUNCTION: SHH 0x10ef7a90 ?SetAllocLength@?$TArray@UTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@@@QAEXH@Z
 // FUNCTION: SHH 0x10ef7c70 ?Expand@?$TArray@UTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@@@AAEXH@Z
 // FUNCTION: SHH 0x10ef7d10 ?MoveToNewBuffer@?$TArray@UTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@@@AAEXXZ
 // FUNCTION: SHH 0x10ef7e00 ??$Destroy@PAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@@opt@@YAXPAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@0@Z
-// FUNCTION: SHH 0x10ef7e60 ?At@?$TArray@D@@QAEAADH@Z
+// FUNCTION: SHH 0x10ef7e60 ?At@?$TArray@D@@QAEAADH@Z // FUNCTION: SHH360 0x829ff850
 // FUNCTION: SHH 0x10ef7f50 ?At@?$TArray@D@@QBEABDH@Z
 // FUNCTION: SHH 0x10ef8040 ?Erase@?$TArray@D@@QAEXPAD0@Z
 // FUNCTION: SHH 0x10ef8110 ?Expand@?$TArray@D@@AAEXH@Z
 // FUNCTION: SHH 0x10ef81b0 ?MoveToNewBuffer@?$TArray@D@@AAEXXZ
-// FUNCTION: SHH 0x10ef8260 ??$_Sort@PAUTRecord@TTextTable@localization@@H@std@@YAXPAUTRecord@TTextTable@localization@@0H@Z
+// FUNCTION: SHH 0x10ef8260 ??$_Sort@PAUTRecord@TTextTable@localization@@H@std@@YAXPAUTRecord@TTextTable@localization@@0H@Z // FUNCTION: SHH360 0x82a047a8
 // FUNCTION: SHH 0x10ef83d0 ?SetAllocLength@?$TArray@PAUTNameTable@TStringTable_Implementation@?A0x04dfec78@@@@QAEXH@Z
 // FUNCTION: SHH 0x10ef8580 ?Allocate@?$TArray@PAUTNameTable@TStringTable_Implementation@?A0x04dfec78@@@@CAPAPAUTNameTable@TStringTable_Implementation@?A0x04dfec78@@H@Z
-// FUNCTION: SHH 0x10ef85d0 ?SetAllocLength@?$TArray@PAUTTextTable@localization@@@@QAEXH@Z
-// FUNCTION: SHH 0x10ef8780 ?Allocate@?$TArray@PAUTTextTable@localization@@@@CAPAPAUTTextTable@localization@@H@Z
+// FUNCTION: SHH 0x10ef85d0 ?SetAllocLength@?$TArray@PAUTTextTable@localization@@@@QAEXH@Z // FUNCTION: SHH360 0x82a01398
+// FUNCTION: SHH 0x10ef8780 ?Allocate@?$TArray@PAUTTextTable@localization@@@@CAPAPAUTTextTable@localization@@H@Z // FUNCTION: SHH360 0x829ff958
 // FUNCTION: SHH 0x10ef87d0 ?Erase@?$TArray@UTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@@@QAEXPAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@0@Z
 // FUNCTION: SHH 0x10ef88c0 ?Allocate@?$TArray@UTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@@@CAPAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@H@Z
 // FUNCTION: SHH 0x10ef8910 ??$Move@PAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@PAU1234@@opt@@YAXPAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@00@Z
@@ -911,30 +911,30 @@ template char* TArray<char>::Allocate(int);
 // FUNCTION: SHH 0x10ef8b70 ?Allocate@?$TArray@D@@CAPADH@Z
 // FUNCTION: SHH 0x10ef8bc0 ??$_Sort@PAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@H@std@@YAXPAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@0H@Z
 // FUNCTION: SHH 0x10ef8d10 ??$_Lower_bound@PBUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@U1234@H@std@@YAPBUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@PBU1234@0ABU1234@PAH@Z
-// FUNCTION: SHH 0x10ef8e80 ??$_Unguarded_partition@PAUTRecord@TTextTable@localization@@@std@@YA?AU?$pair@PAUTRecord@TTextTable@localization@@PAU123@@0@PAUTRecord@TTextTable@localization@@0@Z
-// FUNCTION: SHH 0x10ef9760 ??4TRecord@TTextTable@localization@@QAEAAU012@ABU012@@Z
-// FUNCTION: SHH 0x10ef97b0 ??$make_heap@PAUTRecord@TTextTable@localization@@@std@@YAXPAUTRecord@TTextTable@localization@@0@Z
+// FUNCTION: SHH 0x10ef8e80 ??$_Unguarded_partition@PAUTRecord@TTextTable@localization@@@std@@YA?AU?$pair@PAUTRecord@TTextTable@localization@@PAU123@@0@PAUTRecord@TTextTable@localization@@0@Z // STUB: SHH360 0x82a02420
+// FUNCTION: SHH 0x10ef9760 ??4TRecord@TTextTable@localization@@QAEAAU012@ABU012@@Z // FUNCTION: SHH360 0x829ff8d8
+// FUNCTION: SHH 0x10ef97b0 ??$make_heap@PAUTRecord@TTextTable@localization@@@std@@YAXPAUTRecord@TTextTable@localization@@0@Z // FUNCTION: SHH360 0x82a02af8
 // FUNCTION: SHH 0x10ef9910 ?Erase@?$TArray@PAUTNameTable@TStringTable_Implementation@?A0x04dfec78@@@@QAEXPAPAUTNameTable@TStringTable_Implementation@?A0x04dfec78@@0@Z
-// FUNCTION: SHH 0x10ef99f0 ?Erase@?$TArray@PAUTTextTable@localization@@@@QAEXPAPAUTTextTable@localization@@0@Z
+// FUNCTION: SHH 0x10ef99f0 ?Erase@?$TArray@PAUTTextTable@localization@@@@QAEXPAPAUTTextTable@localization@@0@Z // FUNCTION: SHH360 0x82a00310
 // FUNCTION: SHH 0x10ef9ad0 ??$_Unguarded_partition@PAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@@std@@YA?AU?$pair@PAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@PAU1234@@0@PAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@0@Z
 // FUNCTION: SHH 0x10ef9f10 ??$make_heap@PAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@@std@@YAXPAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@0@Z
-// FUNCTION: SHH 0x10efa050 ??$_Median@PAUTRecord@TTextTable@localization@@@std@@YAXPAUTRecord@TTextTable@localization@@00@Z
-// FUNCTION: SHH 0x10efa170 ??$_Sort_heap@PAUTRecord@TTextTable@localization@@@std@@YAXPAUTRecord@TTextTable@localization@@0@Z
-// FUNCTION: SHH 0x10efa1f0 ??$_Insertion_sort1@PAUTRecord@TTextTable@localization@@U123@@std@@YAXPAUTRecord@TTextTable@localization@@00@Z
-// FUNCTION: SHH 0x10efa3a0 ??Mlocalization@@YA_NABUTRecord@TTextTable@0@0@Z
+// FUNCTION: SHH 0x10efa050 ??$_Median@PAUTRecord@TTextTable@localization@@@std@@YAXPAUTRecord@TTextTable@localization@@00@Z // FUNCTION: SHH360 0x82a01680
+// FUNCTION: SHH 0x10efa170 ??$_Sort_heap@PAUTRecord@TTextTable@localization@@@std@@YAXPAUTRecord@TTextTable@localization@@0@Z // FUNCTION: SHH360 0x82a03cd0
+// FUNCTION: SHH 0x10efa1f0 ??$_Insertion_sort1@PAUTRecord@TTextTable@localization@@U123@@std@@YAXPAUTRecord@TTextTable@localization@@00@Z // STUB: SHH360 0x82a03008
+// FUNCTION: SHH 0x10efa3a0 ??Mlocalization@@YA_NABUTRecord@TTextTable@0@0@Z // STUB: SHH360 0x829fead8
 // FUNCTION: SHH 0x10efa400 ??$_Median@PAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@@std@@YAXPAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@00@Z
 // FUNCTION: SHH 0x10efa510 ??$_Sort_heap@PAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@@std@@YAXPAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@0@Z
 // FUNCTION: SHH 0x10efa580 ??$_Insertion_sort1@PAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@U1234@@std@@YAXPAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@00@Z
-// FUNCTION: SHH 0x10efa850 ??$_Med3@PAUTRecord@TTextTable@localization@@@std@@YAXPAUTRecord@TTextTable@localization@@00@Z
-// FUNCTION: SHH 0x10efa9b0 ??$swap@UTRecord@TTextTable@localization@@@std@@YAXAAUTRecord@TTextTable@localization@@0@Z
-// FUNCTION: SHH 0x10efaa80 ??$_Adjust_heap@PAUTRecord@TTextTable@localization@@HU123@@std@@YAXPAUTRecord@TTextTable@localization@@HHU123@@Z
-// FUNCTION: SHH 0x10efac40 ??$unchecked_copy_backward@PAUTRecord@TTextTable@localization@@PAU123@@stdext@@YAPAUTRecord@TTextTable@localization@@PAU123@00@Z
+// FUNCTION: SHH 0x10efa850 ??$_Med3@PAUTRecord@TTextTable@localization@@@std@@YAXPAUTRecord@TTextTable@localization@@00@Z // STUB: SHH360 0x82a004c8
+// FUNCTION: SHH 0x10efa9b0 ??$swap@UTRecord@TTextTable@localization@@@std@@YAXAAUTRecord@TTextTable@localization@@0@Z // FUNCTION: SHH360 0x829ffc50
+// FUNCTION: SHH 0x10efaa80 ??$_Adjust_heap@PAUTRecord@TTextTable@localization@@HU123@@std@@YAXPAUTRecord@TTextTable@localization@@HHU123@@Z // STUB: SHH360 0x82a00650
+// FUNCTION: SHH 0x10efac40 ??$unchecked_copy_backward@PAUTRecord@TTextTable@localization@@PAU123@@stdext@@YAPAUTRecord@TTextTable@localization@@PAU123@00@Z // FUNCTION: SHH360 0x82a01900
 // FUNCTION: SHH 0x10efaca0 ??$_Med3@PAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@@std@@YAXPAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@00@Z
 // FUNCTION: SHH 0x10efad40 ??$swap@UTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@@std@@YAXAAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@0@Z
 // FUNCTION: SHH 0x10efadf0 ??$_Adjust_heap@PAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@HU1234@@std@@YAXPAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@HHU1234@@Z
-// FUNCTION: SHH 0x10efb020 ??$_Push_heap@PAUTRecord@TTextTable@localization@@HU123@@std@@YAXPAUTRecord@TTextTable@localization@@HHU123@@Z
-// FUNCTION: SHH 0x10efb150 ??$_Pop_heap_0@PAUTRecord@TTextTable@localization@@U123@@std@@YAXPAUTRecord@TTextTable@localization@@00@Z
-// FUNCTION: SHH 0x10efb2c0 ??$_Copy_backward_opt@PAUTRecord@TTextTable@localization@@PAU123@@std@@YAPAUTRecord@TTextTable@localization@@PAU123@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+// FUNCTION: SHH 0x10efb020 ??$_Push_heap@PAUTRecord@TTextTable@localization@@HU123@@std@@YAXPAUTRecord@TTextTable@localization@@HHU123@@Z // STUB: SHH360 0x829ffd68
+// FUNCTION: SHH 0x10efb150 ??$_Pop_heap_0@PAUTRecord@TTextTable@localization@@U123@@std@@YAXPAUTRecord@TTextTable@localization@@00@Z // FUNCTION: SHH360 0x82a01970
+// FUNCTION: SHH 0x10efb2c0 ??$_Copy_backward_opt@PAUTRecord@TTextTable@localization@@PAU123@@std@@YAPAUTRecord@TTextTable@localization@@PAU123@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z // FUNCTION: SHH360 0x82a009d0
 // FUNCTION: SHH 0x10efb370 ??$_Push_heap@PAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@HU1234@@std@@YAXPAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@HHU1234@@Z
 // FUNCTION: SHH 0x10efb510 ??$_Pop_heap_0@PAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@U1234@@std@@YAXPAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@00@Z
 // FUNCTION: SHH 0x10efb650 ??$_Copy_backward_opt@PAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@PAU1234@@std@@YAPAUTEntry@TNameTable@TStringTable_Implementation@?A0x04dfec78@@PAU1234@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z

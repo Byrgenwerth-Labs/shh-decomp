@@ -3,7 +3,7 @@
 #include "../Geometry/RndRenderable.h"
 #include "../../../Standard/StdAssert.h"
 #include "../../../Standard/StdMem_Track.h"
-TRndAgent::TRndAgent() // FUNCTION: SHH 0x110dd680
+TRndAgent::TRndAgent() // FUNCTION: SHH 0x110dd680 // FUNCTION: SHH360 0x8290b0c0
 {
 	m_numInputLists = 0;
 	m_numOutputLists = 0;
@@ -24,7 +24,7 @@ TRndAgent::TRndAgent() // FUNCTION: SHH 0x110dd680
 
 
 
-TRndAgent::~TRndAgent() // FUNCTION: SHH 0x110dd740
+TRndAgent::~TRndAgent() // FUNCTION: SHH 0x110dd740 // FUNCTION: SHH360 0x8290b110
 {
 	for (unsigned int i = 0; i < m_numOutputPasses; ++i)
 	{
@@ -38,7 +38,7 @@ TRndAgent::~TRndAgent() // FUNCTION: SHH 0x110dd740
 
 
 
-void TRndAgent::InitLists(unsigned int numInputLists, unsigned int numOutputLists, unsigned int numOutputPasses) // FUNCTION: SHH 0x110dd800
+void TRndAgent::InitLists(unsigned int numInputLists, unsigned int numOutputLists, unsigned int numOutputPasses) // FUNCTION: SHH 0x110dd800 // FUNCTION: SHH360 0x8290b1b0
 {
 	m_numInputLists = static_cast<unsigned short>(numInputLists);
 	m_numOutputLists = 0;
@@ -65,7 +65,7 @@ void TRndAgent::InitLists(unsigned int numInputLists, unsigned int numOutputList
 
 
 
-void TRndAgent::ClearInputLists() // FUNCTION: SHH 0x110dda20
+void TRndAgent::ClearInputLists() // FUNCTION: SHH 0x110dda20 // FUNCTION: SHH360 0x8290b340
 {
 	for (unsigned short i = 0; i < m_numInputLists; ++i)
 	{
@@ -75,7 +75,7 @@ void TRndAgent::ClearInputLists() // FUNCTION: SHH 0x110dda20
 
 
 
-void TRndAgent::ClearOutputLists() // FUNCTION: SHH 0x110dda70
+void TRndAgent::ClearOutputLists() // FUNCTION: SHH 0x110dda70 // FUNCTION: SHH360 0x8290b380
 {
 	for (unsigned int i = 0; i < m_numOutputPasses; ++i)
 	{
@@ -85,11 +85,11 @@ void TRndAgent::ClearOutputLists() // FUNCTION: SHH 0x110dda70
 }
 
 
-unsigned short TRndAgent::GetNumInputLists() // FUNCTION: SHH 0x110ddae0
+unsigned short TRndAgent::GetNumInputLists() // FUNCTION: SHH 0x110ddae0 // FUNCTION: SHH360 0x8290b3f0
 {
 	return m_numInputLists;
 }
-void TRndAgent::SetInputList(unsigned short inputListIdx, TRndSceneList* pList) // FUNCTION: SHH 0x110ddb00
+void TRndAgent::SetInputList(unsigned short inputListIdx, TRndSceneList* pList) // FUNCTION: SHH 0x110ddb00 // FUNCTION: SHH360 0x8290b3f8
 {
 	ASSERTMSG(inputListIdx < m_numInputLists, TString("Trying to access out-of-range agent input list"));
 	m_pInputLists[inputListIdx] = pList;
@@ -97,14 +97,14 @@ void TRndAgent::SetInputList(unsigned short inputListIdx, TRndSceneList* pList) 
 
 
 
-unsigned short TRndAgent::GetNumOutputLists() // FUNCTION: SHH 0x110ddbf0
+unsigned short TRndAgent::GetNumOutputLists() // FUNCTION: SHH 0x110ddbf0 // FUNCTION: SHH360 0x8290b498
 {
 	return m_numOutputLists;
 }
 
 
 
-TRndSceneList* TRndAgent::GetOutputList(unsigned short outputListIdx, unsigned short outputPassIdx) // FUNCTION: SHH 0x110ddc10
+TRndSceneList* TRndAgent::GetOutputList(unsigned short outputListIdx, unsigned short outputPassIdx) // FUNCTION: SHH 0x110ddc10 // FUNCTION: SHH360 0x8290b4a0
 {
 	ASSERTMSG(outputPassIdx < m_numOutputPasses, TString("Trying to access out-of-range agent output pass"));
 	ASSERTMSG(outputListIdx < m_numOutputLists, TString("Trying to access out-of-range agent output list"));
@@ -113,7 +113,7 @@ TRndSceneList* TRndAgent::GetOutputList(unsigned short outputListIdx, unsigned s
 }
 
 
-void TRndAgent::CleanTemporaryRenderableFlags() // FUNCTION: SHH 0x110dddb0
+void TRndAgent::CleanTemporaryRenderableFlags() // FUNCTION: SHH 0x110dddb0 // FUNCTION: SHH360 0x8290b5b8
 {
 	for (unsigned int i = 0; i < m_numInputLists; ++i)
 	{
@@ -131,7 +131,7 @@ void TRndAgent::CleanTemporaryRenderableFlags() // FUNCTION: SHH 0x110dddb0
 
 
 
-void TRndAgent::GetTransformParentLODSMFlags(TRndCameraBase* pCamera, TRndSMData& throwOutFlags) // FUNCTION: SHH 0x110dde20
+void TRndAgent::GetTransformParentLODSMFlags(TRndCameraBase* pCamera, TRndSMData& throwOutFlags) // FUNCTION: SHH 0x110dde20 // FUNCTION: SHH360 0x8290b630
 {
 	throwOutFlags.SetBits(0);
 	throwOutFlags.SetBit(pCamera->GetID());
@@ -161,7 +161,7 @@ void TRndAgent::GetTransformParentLODSMFlags(TRndCameraBase* pCamera, TRndSMData
 
 
 
-void TRndAgent::GetMeshLODSMFlags(TRndCameraBase* pCamera, const TRndStaticRenderable* pTransformParent, const TRndSMData& cameraThrowoutFlags, TRndSMData& throwOutFlags, unsigned int& lodActive) // FUNCTION: SHH 0x110ddf20
+void TRndAgent::GetMeshLODSMFlags(TRndCameraBase* pCamera, const TRndStaticRenderable* pTransformParent, const TRndSMData& cameraThrowoutFlags, TRndSMData& throwOutFlags, unsigned int& lodActive) // FUNCTION: SHH 0x110ddf20 // STUB: SHH360 0x8290b728
 {
 	if (pCamera->IsProjector())
 	{
@@ -203,4 +203,4 @@ void TRndAgent::GetMeshLODSMFlags(TRndCameraBase* pCamera, const TRndStaticRende
 
 
 
-// FUNCTION: SHH 0x110de2f0
+// FUNCTION: SHH 0x110de2f0 // FUNCTION: SHH360 0x8290b888

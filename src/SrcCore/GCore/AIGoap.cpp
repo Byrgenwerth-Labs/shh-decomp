@@ -57,7 +57,7 @@ TVector TAI::m_vTestTo;
 
 
 
-void TAI::UpdateSensingMembers() // FUNCTION: SHH 0x106005f0
+void TAI::UpdateSensingMembers() // FUNCTION: SHH 0x106005f0 // FUNCTION: SHH360 0x825d10b0
 {
 
 }
@@ -70,7 +70,7 @@ void TAI::UpdateSensingMembers() // FUNCTION: SHH 0x106005f0
 
 
 
-bool TAI::IsSensing() // FUNCTION: SHH 0x10600600
+bool TAI::IsSensing() // FUNCTION: SHH 0x10600600 // FUNCTION: SHH360 0x825d10b8
 {
 
 
@@ -102,7 +102,7 @@ bool TAI::IsSensing() // FUNCTION: SHH 0x10600600
 
 
 
-bool TAI::GetDoneProcessingStimuli() // FUNCTION: SHH 0x10600660
+bool TAI::GetDoneProcessingStimuli() // FUNCTION: SHH 0x10600660 // FUNCTION: SHH360 0x825d1118
 {
 	if (m_pSensorMgr)
 	{
@@ -120,7 +120,7 @@ bool TAI::GetDoneProcessingStimuli() // FUNCTION: SHH 0x10600660
 
 
 
-void TAI::SetDoneProcessingStimuli(bool bDone) // FUNCTION: SHH 0x10600690
+void TAI::SetDoneProcessingStimuli(bool bDone) // FUNCTION: SHH 0x10600690 // FUNCTION: SHH360 0x825d1138
 {
 	if (m_pSensorMgr)
 	{
@@ -136,7 +136,7 @@ void TAI::SetDoneProcessingStimuli(bool bDone) // FUNCTION: SHH 0x10600690
 
 
 
-void TAI::ClearProcessedStimuli() // FUNCTION: SHH 0x106006c0
+void TAI::ClearProcessedStimuli() // FUNCTION: SHH 0x106006c0 // FUNCTION: SHH360 0x825d1150
 {
 	if (m_pSensorMgr)
 	{
@@ -152,7 +152,7 @@ void TAI::ClearProcessedStimuli() // FUNCTION: SHH 0x106006c0
 
 
 
-bool TAI::ProcessStimulus(TAIStimulusRecord* pRecord) // FUNCTION: SHH 0x106006e0
+bool TAI::ProcessStimulus(TAIStimulusRecord* pRecord) // FUNCTION: SHH 0x106006e0 // FUNCTION: SHH360 0x825d1168
 {
 	if (m_pSensorMgr)
 	{
@@ -170,7 +170,7 @@ bool TAI::ProcessStimulus(TAIStimulusRecord* pRecord) // FUNCTION: SHH 0x106006e
 
 
 
-int TAI::GetRayCastCount() // FUNCTION: SHH 0x10600710
+int TAI::GetRayCastCount() // FUNCTION: SHH 0x10600710 // FUNCTION: SHH360 0x825d1180
 {
 	if (m_pSensorMgr)
 	{
@@ -180,7 +180,7 @@ int TAI::GetRayCastCount() // FUNCTION: SHH 0x10600710
 	return 0;
 }
 
-void TAI::ClearRayCastCount() // FUNCTION: SHH 0x10600740
+void TAI::ClearRayCastCount() // FUNCTION: SHH 0x10600740 // FUNCTION: SHH360 0x825d1198
 {
 	if (m_pSensorMgr)
 	{
@@ -189,7 +189,7 @@ void TAI::ClearRayCastCount() // FUNCTION: SHH 0x10600740
 }
 
 
-void TAI::IncrementRayCastCount() // FUNCTION: SHH 0x10600760
+void TAI::IncrementRayCastCount() // FUNCTION: SHH 0x10600760 // FUNCTION: SHH360 0x825d11b0
 {
 	if (m_pSensorMgr)
 	{
@@ -205,7 +205,7 @@ void TAI::IncrementRayCastCount() // FUNCTION: SHH 0x10600760
 
 
 
-bool TAI::HandleSenseRecord(TAIStimulusRecord* pStimRecord, unsigned int nCycle) // FUNCTION: SHH 0x10600780
+bool TAI::HandleSenseRecord(TAIStimulusRecord* pStimRecord, unsigned int nCycle) // FUNCTION: SHH 0x10600780 // FUNCTION: SHH360 0x825d11c8
 {
 	if (m_pSensorMgr)
 	{
@@ -215,7 +215,7 @@ bool TAI::HandleSenseRecord(TAIStimulusRecord* pStimRecord, unsigned int nCycle)
 	return false;
 }
 
-void TAI::HandleSenses(unsigned int nCycle) // FUNCTION: SHH 0x106007b0
+void TAI::HandleSenses(unsigned int nCycle) // FUNCTION: SHH 0x106007b0 // FUNCTION: SHH360 0x825d11e0
 {
 	if (m_pSensorMgr)
 	{
@@ -231,7 +231,7 @@ void TAI::HandleSenses(unsigned int nCycle) // FUNCTION: SHH 0x106007b0
 
 
 
-void TAI::InitInLevel() // FUNCTION: SHH 0x106007e0
+void TAI::InitInLevel() // FUNCTION: SHH 0x106007e0 // FUNCTION: SHH360 0x825d11f8
 {
 	GetBrain()->Set_NavMeshFace(TNMFaceLocater());
 	GetWorkingMemory()->ResetWorkingMemory();
@@ -248,7 +248,7 @@ void TAI::InitInLevel() // FUNCTION: SHH 0x106007e0
 
 
 
-void TAI::OnMapUnload() // FUNCTION: SHH 0x10600850
+void TAI::OnMapUnload() // FUNCTION: SHH 0x10600850 // FUNCTION: SHH360 0x825d2288
 {
 
 
@@ -288,7 +288,7 @@ void TAI::OnMapUnload() // FUNCTION: SHH 0x10600850
 
 
 
-void TAI::CleanupLevelData() // FUNCTION: SHH 0x10600990
+void TAI::CleanupLevelData() // FUNCTION: SHH 0x10600990 // FUNCTION: SHH360 0x825d24d0
 {
 
 
@@ -323,7 +323,7 @@ void TAI::CleanupLevelData() // FUNCTION: SHH 0x10600990
 
 
 
-void TAI::UpdateNavMeshPoly() // FUNCTION: SHH 0x10600b20
+void TAI::UpdateNavMeshPoly() // FUNCTION: SHH 0x10600b20 // FUNCTION: SHH360 0x825d1260
 {
 	const TNMFaceLocater& faceLocator = m_pCharacter->GetNearestFace();
 	if (faceLocator.IsValid())
@@ -344,7 +344,7 @@ void TAI::UpdateNavMeshPoly() // FUNCTION: SHH 0x10600b20
 
 
 
-void TAI::TickGoap(float fElapsed) // FUNCTION: SHH 0x10600bd0
+void TAI::TickGoap(float fElapsed) // FUNCTION: SHH 0x10600bd0 // STUB: SHH360 0x825d26e8
 {
 
 
@@ -508,7 +508,7 @@ void TAI::TickGoap(float fElapsed) // FUNCTION: SHH 0x10600bd0
 
 
 
-void TAI::UpdateOrientationPlane() // FUNCTION: SHH 0x10600ee0
+void TAI::UpdateOrientationPlane() // FUNCTION: SHH 0x10600ee0 // STUB: SHH360 0x825d1ef8
 {
 
 
@@ -529,7 +529,7 @@ void TAI::UpdateOrientationPlane() // FUNCTION: SHH 0x10600ee0
 
 
 
-void TAI::UpdateConfidence(float fElapsed) // FUNCTION: SHH 0x10600fd0
+void TAI::UpdateConfidence(float fElapsed) // FUNCTION: SHH 0x10600fd0 // FUNCTION: SHH360 0x825d1ff8
 {
 	int nAggression = GetBrain()->Get_AggressionLevel();
 	float fConfidence = GetBrain()->Get_Confidence();
@@ -574,7 +574,7 @@ void TAI::UpdateConfidence(float fElapsed) // FUNCTION: SHH 0x10600fd0
 
 
 
-void TAI::PostInitValidate(ICharacter* pCharacter) // FUNCTION: SHH 0x106011b0
+void TAI::PostInitValidate(ICharacter* pCharacter) // FUNCTION: SHH 0x106011b0 // STUB: SHH360 0x825d29a0
 {
 	m_pCharacter = pCharacter;
 	ASSERT(pCharacter);
@@ -655,7 +655,7 @@ void TAI::PostInitValidate(ICharacter* pCharacter) // FUNCTION: SHH 0x106011b0
 
 
 
-void TAI::DetermineOptimizationDelayFactor() // FUNCTION: SHH 0x10601650
+void TAI::DetermineOptimizationDelayFactor() // FUNCTION: SHH 0x10601650 // FUNCTION: SHH360 0x825d12e8
 {
 
 
@@ -684,7 +684,7 @@ void TAI::DetermineOptimizationDelayFactor() // FUNCTION: SHH 0x10601650
 	GetBrain()->Set_OptimizationDelayFactor(unk1);
 }
 
-TAIStateBase* TAI::GetActiveState(EAIState eState) const // FUNCTION: SHH 0x106016c0
+TAIStateBase* TAI::GetActiveState(EAIState eState) const // FUNCTION: SHH 0x106016c0 // FUNCTION: SHH360 0x825d2b90
 {
 	if (m_dActiveStates.Length() <= eState)
 	{
@@ -699,12 +699,12 @@ TAIStateBase* TAI::GetActiveState(EAIState eState) const // FUNCTION: SHH 0x1060
 	return 0;
 }
 
-bool TAI::FindState(EAIState eState) const // FUNCTION: SHH 0x10601710
+bool TAI::FindState(EAIState eState) const // FUNCTION: SHH 0x10601710 // FUNCTION: SHH360 0x825d2be0
 {
 	return m_dActiveStates[eState] || m_dInactiveStates[eState];
 }
 
-bool TAI::NameState(EAIState eState, TIDString unk1) // FUNCTION: SHH 0x10601770
+bool TAI::NameState(EAIState eState, TIDString unk1) // FUNCTION: SHH 0x10601770 // FUNCTION: SHH360 0x825d2c50
 {
 	if (eState < m_dStateNames.Length() && eState != STATE_INVALID)
 	{
@@ -726,7 +726,7 @@ bool TAI::NameState(EAIState eState, TIDString unk1) // FUNCTION: SHH 0x10601770
 	return false;
 }
 
-TIDString TAI::GetStateName(EAIState eState) // FUNCTION: SHH 0x10601820
+TIDString TAI::GetStateName(EAIState eState) // FUNCTION: SHH 0x10601820 // FUNCTION: SHH360 0x825d2ce8
 {
 	if (eState < m_dStateNames.Length() && eState != STATE_INVALID)
 
@@ -736,7 +736,7 @@ TIDString TAI::GetStateName(EAIState eState) // FUNCTION: SHH 0x10601820
 	return TIDStringLiteral("");
 }
 
-TAIStateBase* TAI::AllocateState(EAIState eState) // FUNCTION: SHH 0x106018b0
+TAIStateBase* TAI::AllocateState(EAIState eState) // FUNCTION: SHH 0x106018b0 // STUB: SHH360 0x825d2d68
 {
 	if (eState < m_dInactiveStates.Length() && eState != STATE_INVALID)
 	{
@@ -758,7 +758,7 @@ TAIStateBase* TAI::AllocateState(EAIState eState) // FUNCTION: SHH 0x106018b0
 }
 
 
-void TAI::DestroyState(TAIStateBase* pState) // FUNCTION: SHH 0x106019d0
+void TAI::DestroyState(TAIStateBase* pState) // FUNCTION: SHH 0x106019d0 // FUNCTION: SHH360 0x825d1310
 {
 	if (pState)
 		delete pState;
@@ -774,7 +774,7 @@ void TAI::DestroyState(TAIStateBase* pState) // FUNCTION: SHH 0x106019d0
 
 
 
-void TAI::LayerState(EAIState eState) // FUNCTION: SHH 0x10601a20
+void TAI::LayerState(EAIState eState) // FUNCTION: SHH 0x10601a20 // FUNCTION: SHH360 0x825d35c8
 {
 	if (eState < 0 || eState >= TAITools::GetNumStates())
 		return;
@@ -806,7 +806,7 @@ void TAI::LayerState(EAIState eState) // FUNCTION: SHH 0x10601a20
 
 }
 
-void TAI::SetState(EAIState eState) // FUNCTION: SHH 0x10601c30
+void TAI::SetState(EAIState eState) // FUNCTION: SHH 0x10601c30 // FUNCTION: SHH360 0x825d3770
 {
 	if (eState < 0 || eState >= TAITools::GetNumStates())
 		return;
@@ -856,7 +856,7 @@ void TAI::SetState(EAIState eState) // FUNCTION: SHH 0x10601c30
 
 
 
-void TAI::GetTargetProspects(unsigned int nGCharType, TArray<unsigned int>& dList) // FUNCTION: SHH 0x10601e60
+void TAI::GetTargetProspects(unsigned int nGCharType, TArray<unsigned int>& dList) // FUNCTION: SHH 0x10601e60 // FUNCTION: SHH360 0x825d3f08
 {
 
 	TAIWMFact* pFact = 0;
@@ -919,7 +919,7 @@ void TAI::GetTargetProspects(unsigned int nGCharType, TArray<unsigned int>& dLis
 
 
 
-void TAI::CreateObjects() // FUNCTION: SHH 0x10601f90
+void TAI::CreateObjects() // FUNCTION: SHH 0x10601f90 // FUNCTION: SHH360 0x825d1338
 {
 	m_pPathKnowledgeMgr = new TAIPathKnowledgeMgr;
 	m_pWorkingMemory = new TAIWorkingMemory;
@@ -953,7 +953,7 @@ void TAI::CreateObjects() // FUNCTION: SHH 0x10601f90
 
 
 
-bool TAI::InitObjects() // FUNCTION: SHH 0x10602360
+bool TAI::InitObjects() // FUNCTION: SHH 0x10602360 // FUNCTION: SHH360 0x825d1580
 {
 	m_pPathKnowledgeMgr->Initialize(this);
 	m_pSensorMgr->Initialize(this);
@@ -991,7 +991,7 @@ bool TAI::InitObjects() // FUNCTION: SHH 0x10602360
 
 
 
-void TAI::InitData() // FUNCTION: SHH 0x10602420
+void TAI::InitData() // FUNCTION: SHH 0x10602420 // FUNCTION: SHH360 0x825d40f0
 {
 
 
@@ -1113,7 +1113,7 @@ void TAI::InitData() // FUNCTION: SHH 0x10602420
 
 
 
-void TAI::DestroyObjects() // FUNCTION: SHH 0x10602a30
+void TAI::DestroyObjects() // FUNCTION: SHH 0x10602a30 // FUNCTION: SHH360 0x825d3920
 {
 	if (m_bRegistered)
 	{
@@ -1195,7 +1195,7 @@ void TAI::DestroyObjects() // FUNCTION: SHH 0x10602a30
 
 }
 
-void TAI::ClearState(EAIState eState) // FUNCTION: SHH 0x10602e40
+void TAI::ClearState(EAIState eState) // FUNCTION: SHH 0x10602e40 // FUNCTION: SHH360 0x825d2e48
 {
 	for (unsigned int i = 0; i < m_dActiveStates.Length(); i++)
 	{
@@ -1209,7 +1209,7 @@ void TAI::ClearState(EAIState eState) // FUNCTION: SHH 0x10602e40
 	}
 }
 
-void TAI::FlushStates() // FUNCTION: SHH 0x10602ef0
+void TAI::FlushStates() // FUNCTION: SHH 0x10602ef0 // FUNCTION: SHH360 0x825d2f58
 {
 	for (unsigned int i = 0; i < m_dActiveStates.Length(); i++)
 	{
@@ -1231,27 +1231,27 @@ void TAI::FlushStates() // FUNCTION: SHH 0x10602ef0
 	}
 }
 
-const TVector& TAI::GetPosition() // FUNCTION: SHH 0x10603030
+const TVector& TAI::GetPosition() // FUNCTION: SHH 0x10603030 // FUNCTION: SHH360 0x825d17c8
 {
 	return m_pCharacter->Mtx_GetWorld().rl;
 }
 
-const TVector& TAI::GetSensingPosition() // FUNCTION: SHH 0x10603050
+const TVector& TAI::GetSensingPosition() // FUNCTION: SHH 0x10603050 // FUNCTION: SHH360 0x825d17f0
 {
 	return GetPosition();
 }
 
-float TAI::GetSightRange() const // FUNCTION: SHH 0x10603070
+float TAI::GetSightRange() const // FUNCTION: SHH 0x10603070 // FUNCTION: SHH360 0x825d1818
 {
 	return GetAttributes()->Get_SightRadius();
 }
 
-float TAI::GetHearingRange() const // FUNCTION: SHH 0x106030a0
+float TAI::GetHearingRange() const // FUNCTION: SHH 0x106030a0 // FUNCTION: SHH360 0x825d1828
 {
 	return GetAttributes()->Get_HearingRadius();
 }
 
-void TAI::ProcOrder_ClearTasks() // FUNCTION: SHH 0x106030d0
+void TAI::ProcOrder_ClearTasks() // FUNCTION: SHH 0x106030d0 // FUNCTION: SHH360 0x825d1838
 {
 
 
@@ -1260,7 +1260,7 @@ void TAI::ProcOrder_ClearTasks() // FUNCTION: SHH 0x106030d0
 	GetWorkingMemory()->ClearWMFacts(factQuery);
 }
 
-void TAI::ProcOrder_Patrol(IPatrolPath* pPatrolPath, bool bScripted) // FUNCTION: SHH 0x10603160
+void TAI::ProcOrder_Patrol(IPatrolPath* pPatrolPath, bool bScripted) // FUNCTION: SHH 0x10603160 // FUNCTION: SHH360 0x825d1890
 {
 	ASSERT(pPatrolPath);
 
@@ -1289,7 +1289,7 @@ void TAI::ProcOrder_Patrol(IPatrolPath* pPatrolPath, bool bScripted) // FUNCTION
 	GetBrain()->Set_SelectAction(true);
 }
 
-void TAI::ProcOrder_GotoEntity(IEntity* pEntity, EAINodeType eNodeType, bool bScripted) // FUNCTION: SHH 0x106032d0
+void TAI::ProcOrder_GotoEntity(IEntity* pEntity, EAINodeType eNodeType, bool bScripted) // FUNCTION: SHH 0x106032d0 // FUNCTION: SHH360 0x825d1990
 {
 
 	if (!pEntity)
@@ -1329,7 +1329,7 @@ void TAI::ProcOrder_GotoEntity(IEntity* pEntity, EAINodeType eNodeType, bool bSc
 
 
 
-void TAI::ProcOrder_UseHint(EAIHintType eHintType, EAIMemoryFactTask eTaskType, bool bForceSquadTarget, EAIMemoryFactFlag eTaskFlags, unsigned int nHintSpecifier) // FUNCTION: SHH 0x10603440
+void TAI::ProcOrder_UseHint(EAIHintType eHintType, EAIMemoryFactTask eTaskType, bool bForceSquadTarget, EAIMemoryFactFlag eTaskFlags, unsigned int nHintSpecifier) // FUNCTION: SHH 0x10603440 // FUNCTION: SHH360 0x825d3b00
 {
 
 	TAIWMFact* pFact = 0;
@@ -1447,7 +1447,7 @@ void TAI::ProcOrder_UseHint(EAIHintType eHintType, EAIMemoryFactTask eTaskType, 
 
 }
 
-void TAI::SetPlan(TAIPlan* pPlan) // FUNCTION: SHH 0x10603a70
+void TAI::SetPlan(TAIPlan* pPlan) // FUNCTION: SHH 0x10603a70 // FUNCTION: SHH360 0x825d1a98
 {
 	if (m_pBrain->Get_CurrentPlan())
 	{
@@ -1457,7 +1457,7 @@ void TAI::SetPlan(TAIPlan* pPlan) // FUNCTION: SHH 0x10603a70
 	m_pBrain->Set_CurrentPlan(pPlan);
 }
 
-void TAI::UpdateStalkTarget(unsigned int hTarget) // FUNCTION: SHH 0x10603ae0
+void TAI::UpdateStalkTarget(unsigned int hTarget) // FUNCTION: SHH 0x10603ae0 // FUNCTION: SHH360 0x825d1af8
 {
 	TAIWMFact factAttackerQuery;
 	factAttackerQuery.SetFactType(FACT_Knowledge, 1.0f);
@@ -1475,7 +1475,7 @@ void TAI::UpdateStalkTarget(unsigned int hTarget) // FUNCTION: SHH 0x10603ae0
 
 }
 
-bool TAI::CanUseCover() // FUNCTION: SHH 0x10603c10
+bool TAI::CanUseCover() // FUNCTION: SHH 0x10603c10 // FUNCTION: SHH360 0x825d1bd0
 {
 
 	if (!GetAttributes()->GoalInSet(GOALTYPE_UseHintCoverPoint) && !GetAttributes()->GoalInSet(GOALTYPE_UseHintCoverRegion))
@@ -1494,7 +1494,7 @@ bool TAI::CanUseCover() // FUNCTION: SHH 0x10603c10
 
 
 
-IAIHint* TAI::GetCurrentHint(bool bMustBeUsing) // FUNCTION: SHH 0x10603c90
+IAIHint* TAI::GetCurrentHint(bool bMustBeUsing) // FUNCTION: SHH 0x10603c90 // FUNCTION: SHH360 0x825d3280
 {
 
 
@@ -1522,7 +1522,7 @@ IAIHint* TAI::GetCurrentHint(bool bMustBeUsing) // FUNCTION: SHH 0x10603c90
 
 
 
-bool TAI::HintUsageInProgress() // FUNCTION: SHH 0x10603d30
+bool TAI::HintUsageInProgress() // FUNCTION: SHH 0x10603d30 // FUNCTION: SHH360 0x825d3320
 {
 
 	TAIStateBase* pState = GetActiveState(STATE_UseHint);
@@ -1543,7 +1543,7 @@ bool TAI::HintUsageInProgress() // FUNCTION: SHH 0x10603d30
 
 
 
-TAISquad* TAI::GetCurrentSquad() // FUNCTION: SHH 0x10603d70
+TAISquad* TAI::GetCurrentSquad() // FUNCTION: SHH 0x10603d70 // FUNCTION: SHH360 0x825d1c70
 {
 
 
@@ -1567,7 +1567,7 @@ TAISquad* TAI::GetCurrentSquad() // FUNCTION: SHH 0x10603d70
 
 
 
-void TAI::Script_Setup() // FUNCTION: SHH 0x10603dc0
+void TAI::Script_Setup() // FUNCTION: SHH 0x10603dc0 // FUNCTION: SHH360 0x825d1cd0
 {
 
 
@@ -1606,15 +1606,15 @@ struct TRTTI;
 
 struct TAIStateBase;
 
-// FUNCTION: SHH 0x10604bc0 ?Clear@?$TArray@PAUTAIStateBase@@@@QAEXXZ
-// FUNCTION: SHH 0x10604c40 ?Add@?$TArray@PAUTAIStateBase@@@@QAEHABQAUTAIStateBase@@@Z
-// FUNCTION: SHH 0x10604f00 ?At@?$TArray@PAUTAIStateBase@@@@QAEAAPAUTAIStateBase@@H@Z
-// FUNCTION: SHH 0x10604ff0 ?At@?$TArray@PAUTAIStateBase@@@@QBEABQAUTAIStateBase@@H@Z
-// FUNCTION: SHH 0x106050e0 ?Expand@?$TArray@PAUTAIStateBase@@@@AAEXH@Z
-// FUNCTION: SHH 0x10605180 ?MoveToNewBuffer@?$TArray@PAUTAIStateBase@@@@AAEXXZ
-// FUNCTION: SHH 0x10605230 ?SetAllocLength@?$TArray@PAUTAIStateBase@@@@QAEXH@Z
-// FUNCTION: SHH 0x106053e0 ?Allocate@?$TArray@PAUTAIStateBase@@@@CAPAPAUTAIStateBase@@H@Z
-// FUNCTION: SHH 0x10605430 ?Erase@?$TArray@PAUTAIStateBase@@@@QAEXPAPAUTAIStateBase@@0@Z
+// FUNCTION: SHH 0x10604bc0 ?Clear@?$TArray@PAUTAIStateBase@@@@QAEXXZ // FUNCTION: SHH360 0x825d33d8
+// FUNCTION: SHH 0x10604c40 ?Add@?$TArray@PAUTAIStateBase@@@@QAEHABQAUTAIStateBase@@@Z // FUNCTION: SHH360 0x825d4010
+// FUNCTION: SHH 0x10604f00 ?At@?$TArray@PAUTAIStateBase@@@@QAEAAPAUTAIStateBase@@H@Z // FUNCTION: SHH360 0x825d1d78
+// FUNCTION: SHH 0x10604ff0 ?At@?$TArray@PAUTAIStateBase@@@@QBEABQAUTAIStateBase@@H@Z // FUNCTION: SHH360 0x825d1e00
+// FUNCTION: SHH 0x106050e0 ?Expand@?$TArray@PAUTAIStateBase@@@@AAEXH@Z // STUB: SHH360 0x825d3e60
+// FUNCTION: SHH 0x10605180 ?MoveToNewBuffer@?$TArray@PAUTAIStateBase@@@@AAEXXZ // FUNCTION: SHH360 0x825d3420
+// FUNCTION: SHH 0x10605230 ?SetAllocLength@?$TArray@PAUTAIStateBase@@@@QAEXH@Z // FUNCTION: SHH360 0x825d34b0
+// FUNCTION: SHH 0x106053e0 ?Allocate@?$TArray@PAUTAIStateBase@@@@CAPAPAUTAIStateBase@@H@Z // FUNCTION: SHH360 0x825d1e88
+// FUNCTION: SHH 0x10605430 ?Erase@?$TArray@PAUTAIStateBase@@@@QAEXPAPAUTAIStateBase@@0@Z // FUNCTION: SHH360 0x825d21c0
 
 template void TArray<TAIStateBase*>::Clear();
 template int TArray<TAIStateBase*>::Add(TAIStateBase* const&);
@@ -1626,8 +1626,8 @@ template void TArray<TAIStateBase*>::SetAllocLength(int);
 template TAIStateBase** TArray<TAIStateBase*>::Allocate(int);
 template void TArray<TAIStateBase*>::Erase(TAIStateBase**, TAIStateBase**);
 
-// FUNCTION: SHH 0x10604da0 ??$rtti_cast@UIAIHint@@@@YAPAUIAIHint@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10604da0 ??$rtti_cast@UIAIHint@@@@YAPAUIAIHint@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x825d2128
 template IAIHint* rtti_cast<IAIHint>(TRTTI*);
 
-// FUNCTION: SHH 0x10604e10 ?At@?$TArray@W4EAISensorType@@@@QBEABW4EAISensorType@@H@Z
+// FUNCTION: SHH 0x10604e10 ?At@?$TArray@W4EAISensorType@@@@QBEABW4EAISensorType@@H@Z // FUNCTION: SHH360 0x825d1cf0
 template EAISensorType const& TArray<EAISensorType>::At(int) const;

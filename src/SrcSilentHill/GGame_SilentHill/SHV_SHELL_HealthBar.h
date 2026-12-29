@@ -27,8 +27,8 @@ struct TUIHealthBarScript : public TUISilentHillScript
 {
 	TUIHealthBarScript(TUISilentHillScriptInterface* pMasterScript);
 	virtual ~TUIHealthBarScript();
-	virtual TIDString GetScriptName() { return TIDStringLiteral("HealthBarScript"); } // FUNCTION: SHH 0x10d90f00
-	RTTI_DECLARE(TUIHealthBarScript, TUISilentHillScript) // FUNCTION: SHH 0x10d90f40 // FUNCTION: SHH 0x10d90f70 // FUNCTION: SHH 0x10d90ff0 // FUNCTION: SHH 0x10d91020
+	virtual TIDString GetScriptName() { return TIDStringLiteral("HealthBarScript"); } // FUNCTION: SHH 0x10d90f00 // FUNCTION: SHH360 0x82ac40a0
+	RTTI_DECLARE(TUIHealthBarScript, TUISilentHillScript) // FUNCTION: SHH 0x10d90f40 // FUNCTION: SHH 0x10d90f70 // FUNCTION: SHH 0x10d90ff0 // FUNCTION: SHH 0x10d91020 // FUNCTION: SHH360 0x82ac48e8 // FUNCTION: SHH360 0x82ac4920 // FUNCTION: SHH360 0x82ac49b0 // FUNCTION: SHH360 0x82ac40e8
 	virtual void Init();
 	virtual void InitInLevel();
 	virtual void Tick(float elapsed);

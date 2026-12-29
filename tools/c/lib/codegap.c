@@ -140,6 +140,21 @@ bool codegap_walk(const PeImage *pe, const MapFile *map, size_t i, GapFuncs *out
 
 uint32_t codegap_extent(const PeImage *pe, const MapFile *map, uint32_t va, bool *sure)
 {
+    if (pe_is_ppc(pe)) {
+        uint32_t pds = pe_pdata_size(pe, va);
+        if (pds) { *sure = true; return pds; }
+        uint32_t next = map_next_va(map, va);
+        const PeSection *sec = pe_section_of(pe, va);
+        if (!sec || !(sec->flags & 0x20000000u) || va - sec->va >= sec->raw_size) { *sure = false; return 0; }
+        uint32_t lim = sec->va + sec->raw_size;
+        if (next && next < lim) lim = next;
+        int64_t off = pe_va_to_off(pe, va);
+        if (off < 0 || lim <= va) { *sure = false; return 0; }
+        uint32_t n = lim - va;
+        while (n >= 8 && pe_rd32(pe, pe->data + off + n - 4) == 0) n -= 4;
+        *sure = true;
+        return n;
+    }
     Sweep s;
     *sure = false;
     if (!sweep_open(&s, pe, va)) return 0;
@@ -164,6 +179,15 @@ bool codegap_check(const PeImage *pe, const MapFile *map, uint32_t va, char *why
     if (at >= 0) {
         snprintf(why, n, "0x%08x is the map symbol %s: that function has a name, use the normal marker", va,
                  map->sym[at].name);
+        return false;
+    }
+    if (pe_is_ppc(pe)) {
+        if (va & 3) { snprintf(why, n, "0x%08x is not 4-byte aligned", va); return false; }
+        if (!pe_is_code(pe, va)) { snprintf(why, n, "0x%08x is not in a code section of the image", va); return false; }
+        if (pe_pdata_size(pe, va)) return true;
+        int64_t off = pe_va_to_off(pe, va - 4);
+        if (off >= 0 && pe_rd32(pe, pe->data + off) == 0) return true;
+        snprintf(why, n, "no .pdata entry or zero-word padding before 0x%08x", va);
         return false;
     }
     Sweep s;

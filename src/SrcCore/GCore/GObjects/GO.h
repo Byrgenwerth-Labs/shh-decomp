@@ -341,7 +341,7 @@ T TGO::InterpolateArbitrary(const T& from, const T& to, float t)
 
 #include "../../../Slayer/Standard/StdMathTrig.h"
 
-inline bool TProximity::InProximity(const TVector& pos) const // FUNCTION: SHH 0x1021c080
+inline bool TProximity::InProximity(const TVector& pos) const // FUNCTION: SHH 0x1021c080 // FUNCTION: SHH360 0x823185a0
 {
 	if (!ignoreProximity)
 	{

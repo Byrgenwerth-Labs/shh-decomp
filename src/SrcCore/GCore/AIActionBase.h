@@ -49,7 +49,7 @@ struct TAIActionBase : public TAIObjectBase
 
 	virtual void ActivateAction(TAI* pAI, TAIWorldState& worldStateGoal);
 	virtual void DeactivateAction(TAI* pAI);
-	virtual bool IsActionComplete(TAI* pAI) { return false; } // FUNCTION: SHH 0x1067a0f0
+	virtual bool IsActionComplete(TAI* pAI) { return false; } // FUNCTION: SHH 0x1067a0f0 // FUNCTION: SHH360 0x826294c8
 	virtual void ApplyContextEffect(TAI* pAI, TAIWorldState* pWorldStateCur, TAIWorldState* pWorldStateGoal) {}
 
 	bool IsActionInterruptible(TAI* pAI);

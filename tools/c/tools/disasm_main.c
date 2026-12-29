@@ -38,7 +38,7 @@ int main(int argc, char **argv)
             int64_t off = pe_va_to_off(&pe, s->va);
             if (off < 0 || !n) continue;
             InsnVec v = {0};
-            disasm_x86(pe.data + off, n, s->va, NULL, &v);
+            disasm_code(&pe, pe.data + off, n, s->va, NULL, &v);
             for (size_t k = 0; k < v.len; k++)
                 if (v.data[k].target == target || v.data[k].target == thunk) printf("%08x\t%s+0x%x\t%s\n", v.data[k].va, s->name, v.data[k].va - s->va, s->owner);
             VEC_FREE(v);
@@ -57,7 +57,7 @@ int main(int argc, char **argv)
     int64_t i = map_find_va(&map, va);
     if (i >= 0) printf("; %s  (%s)\n", map.sym[i].name, map.sym[i].owner);
     InsnVec v = {0};
-    disasm_x86(pe.data + off, size, va, &map, &v);
+    disasm_code(&pe, pe.data + off, size, va, &map, &v);
     disasm_print(stdout, &v);
     return 0;
 }

@@ -17,7 +17,7 @@
 
 
 
-TRndMaterial_Specular::TRndMaterial_Specular() // FUNCTION: SHH 0x110d45e0
+TRndMaterial_Specular::TRndMaterial_Specular() // FUNCTION: SHH 0x110d45e0 // STUB: SHH360 0x829014d8
 {
 	m_type = RND_MATERIAL_SPECULAR;
 	m_subTypeID = 0;
@@ -31,14 +31,14 @@ TRndMaterial_Specular::TRndMaterial_Specular() // FUNCTION: SHH 0x110d45e0
 
 
 
-TRndMaterial_Specular::~TRndMaterial_Specular() // FUNCTION: SHH 0x110d4730
+TRndMaterial_Specular::~TRndMaterial_Specular() // FUNCTION: SHH 0x110d4730 // STUB: SHH360 0x82901578
 {
 
 }
 
 
 
-void TRndMaterial_Specular::LoadShaders() // FUNCTION: SHH 0x110d4750
+void TRndMaterial_Specular::LoadShaders() // FUNCTION: SHH 0x110d4750 // STUB: SHH360 0x82901d18
 {
 	LoadMaterialShaders("M_S");
 }
@@ -46,14 +46,14 @@ void TRndMaterial_Specular::LoadShaders() // FUNCTION: SHH 0x110d4750
 
 
 
-void TRndMaterial_Specular::UnloadShaders() // FUNCTION: SHH 0x110d5300
+void TRndMaterial_Specular::UnloadShaders() // FUNCTION: SHH 0x110d5300 // STUB: SHH360 0x82901588
 {
 	UnloadMaterialShaders();
 }
 
 
 
-void TRndMaterial_Specular::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110d5500
+void TRndMaterial_Specular::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110d5500 // STUB: SHH360 0x82901590
 {
 
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
@@ -73,7 +73,7 @@ void TRndMaterial_Specular::LoadFromArchive(TArchive& archive, bool ignoreTextur
 	delete[] static_cast<char*>(pParameterBlock);
 }
 
-void TRndMaterial_Specular::Enable() // FUNCTION: SHH 0x110d5680
+void TRndMaterial_Specular::Enable() // FUNCTION: SHH 0x110d5680 // STUB: SHH360 0x82901d28
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 	float normalAndParallaxScale[2];
@@ -129,7 +129,7 @@ void TRndMaterial_Specular::Enable() // FUNCTION: SHH 0x110d5680
 
 
 
-void TRndMaterial_Specular::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110d59f0
+void TRndMaterial_Specular::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110d59f0 // STUB: SHH360 0x82901670
 {
 	AttachCommonToRenderable(pRenderable);
 }
@@ -137,21 +137,21 @@ void TRndMaterial_Specular::AttachToRenderable(TRndRenderable* pRenderable) // F
 
 
 
-void TRndMaterial_Specular::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110d5a10
+void TRndMaterial_Specular::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110d5a10 // STUB: SHH360 0x82901678
 {
 
 }
 
 
 
-inline void TRndMaterial_Specular::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110d61d0
+inline void TRndMaterial_Specular::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110d61d0 // STUB: SHH360 0x82902a20
 {
 #include "RndVisualHintProcess.hpp"
 }
 
 
 
-void TRndMaterial_Specular::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110d5a20
+void TRndMaterial_Specular::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110d5a20 // STUB: SHH360 0x82903c00
 {
 	const TRndRenderableType renderableType = pRenderable->GetRenderableType();
 	const TRndMode mode = TRndDriver::GetRenderMode();
@@ -201,7 +201,7 @@ void TRndMaterial_Specular::Render(TRndRenderable* pRenderable) // FUNCTION: SHH
 
 
 
-// FUNCTION: SHH 0x110d6190 ??_GTRndMaterial_Specular@@UAEPAXI@Z
+// FUNCTION: SHH 0x110d6190 ??_GTRndMaterial_Specular@@UAEPAXI@Z // STUB: SHH360 0x82901cb8
 
 // FUNCTION: SHH 0x110d4770 static LoadMaterialShaders
 // FUNCTION: SHH 0x110d5310 static UnloadMaterialShaders

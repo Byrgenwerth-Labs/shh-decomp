@@ -343,7 +343,7 @@ private: friend struct TRndImm;
 	virtual void Enable() = 0; // vtbl slot 7
 }; // sizeof 0x94
 
-inline TResource<TRndTexture>& TRndMaterial::GetTexture(unsigned short textureIdx) const // FUNCTION: SHH 0x102e1e70
+inline TResource<TRndTexture>& TRndMaterial::GetTexture(unsigned short textureIdx) const // FUNCTION: SHH 0x102e1e70 // FUNCTION: SHH360 0x8239b8b8
 {
 	ASSERTMSG(textureIdx < m_numTextures, TString("Out of range texture slot while trying to get texture"));
 	return m_pTextures[textureIdx];
@@ -351,7 +351,7 @@ inline TResource<TRndTexture>& TRndMaterial::GetTexture(unsigned short textureId
 
 
 
-inline void TRndMaterial::SetTexture(unsigned short textureIdx, TResource<TRndTexture> pTexture) // FUNCTION: SHH 0x103835d0
+inline void TRndMaterial::SetTexture(unsigned short textureIdx, TResource<TRndTexture> pTexture) // FUNCTION: SHH 0x103835d0 // FUNCTION: SHH360 0x82424920
 {
 	ASSERTMSG(textureIdx < m_numTextures, TString("Out of range texture slot while trying to set texture"));
 	m_pTextures[textureIdx] = pTexture;

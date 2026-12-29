@@ -10,12 +10,12 @@
 
 struct TPuzzleControllerMessage : public TRTTI
 {
-	RTTI_DECLARE_NO_ID(TPuzzleControllerMessage, TRTTI) // FUNCTION: SHH 0x10e64390 // FUNCTION: SHH 0x10e643c0 // FUNCTION: SHH 0x10e64460 // FUNCTION: SHH 0x10e64490
+	RTTI_DECLARE_NO_ID(TPuzzleControllerMessage, TRTTI) // FUNCTION: SHH 0x10e64390 // FUNCTION: SHH 0x10e643c0 // FUNCTION: SHH 0x10e64460 // FUNCTION: SHH 0x10e64490 // FUNCTION: SHH360 0x82b51ea8 // FUNCTION: SHH360 0x82b51ee0 // FUNCTION: SHH360 0x82b51f78 // FUNCTION: SHH360 0x82b51860
 };
 
 struct TFocusPointGridLocationMessage : public TPuzzleControllerMessage
 {
-	RTTI_DECLARE_NO_ID(TFocusPointGridLocationMessage, TPuzzleControllerMessage) // FUNCTION: SHH 0x10e644b0 // FUNCTION: SHH 0x10e644e0 // FUNCTION: SHH 0x10e64560 // FUNCTION: SHH 0x10e64590
+	RTTI_DECLARE_NO_ID(TFocusPointGridLocationMessage, TPuzzleControllerMessage) // FUNCTION: SHH 0x10e644b0 // FUNCTION: SHH 0x10e644e0 // FUNCTION: SHH 0x10e64560 // FUNCTION: SHH 0x10e64590 // FUNCTION: SHH360 0x82b52028 // FUNCTION: SHH360 0x82b52060 // FUNCTION: SHH360 0x82b520f0 // FUNCTION: SHH360 0x82b51fe0
 	TXML2DGridLocation m_location;
 };
 
@@ -54,7 +54,7 @@ struct TPuzzleStateMachineMessage;
 
 struct IInvestigationPuzzleController : public IEntity
 {
-	INSTANCE_DECLARE(IInvestigationPuzzleController, IEntity, true) // FUNCTION: SHH 0x10e7caf0 // FUNCTION: SHH 0x10e7c580 // FUNCTION: SHH 0x10e7cb20 // FUNCTION: SHH 0x10e7cb50 // FUNCTION: SHH 0x10e7cb70
+	INSTANCE_DECLARE(IInvestigationPuzzleController, IEntity, true) // FUNCTION: SHH 0x10e7caf0 // FUNCTION: SHH 0x10e7c580 // FUNCTION: SHH 0x10e7cb20 // FUNCTION: SHH 0x10e7cb50 // FUNCTION: SHH 0x10e7cb70 // STUB: SHH360 0x82afb948 // STUB: SHH360 0x82afb980 // STUB: SHH360 0x82afba10 // STUB: SHH360 0x82afb858 // STUB: SHH360 0x82afb868
 	IInvestigationPuzzleController();
 	virtual ~IInvestigationPuzzleController();
 	virtual void PreCache();
@@ -65,7 +65,7 @@ struct IInvestigationPuzzleController : public IEntity
 	virtual bool Init();
 	virtual void InitInLevel();
 	virtual void Reset();
-	virtual void Tick() {} // FUNCTION: SHH 0x10e7c480
+	virtual void Tick() {} // FUNCTION: SHH 0x10e7c480 // STUB: SHH360 0x82afb870
 	virtual void Tick(const TGTickParams& params);
 	virtual void Start();
 	virtual void End();
@@ -77,7 +77,7 @@ struct IInvestigationPuzzleController : public IEntity
 	virtual int SlayEd_Tick(float elapsed);
 	virtual bool SerializePersistentData(TArchive& aArchive);
 	virtual void Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigidBodies);
-	virtual void UpdateFPLocations(const TMatrix4& input) {} // FUNCTION: SHH 0x10e7cb80
+	virtual void UpdateFPLocations(const TMatrix4& input) {} // FUNCTION: SHH 0x10e7cb80 // STUB: SHH360 0x82afb878
 	virtual void SendActivateFPTriggers();
 	virtual void SendDeactivateFPTriggers();
 	virtual void SendSuccessTriggers();
@@ -86,11 +86,11 @@ struct IInvestigationPuzzleController : public IEntity
 	virtual void PerformSelectionAction();
 	virtual void DisplaySelection();
 	virtual bool IsSolved();
-	virtual bool TestForSolution() { return false; } // FUNCTION: SHH 0x10e7cb90
-	virtual bool IsThisInputConsumed(TInvestigationInputEnum input) { return false; } // FUNCTION: SHH 0x10e7cba0
-	virtual bool DoesThisInputCauseAction(TInvestigationInputEnum input) { return false; } // FUNCTION: SHH 0x10e7cbc0
-	virtual void ActionStart() {} // FUNCTION: SHH 0x10e7cbe0
-	virtual bool ActionTick(float elapsed) { return false; } // FUNCTION: SHH 0x10e7cbf0
+	virtual bool TestForSolution() { return false; } // FUNCTION: SHH 0x10e7cb90 // STUB: SHH360 0x82afb880
+	virtual bool IsThisInputConsumed(TInvestigationInputEnum input) { return false; } // FUNCTION: SHH 0x10e7cba0 // STUB: SHH360 0x82afb888
+	virtual bool DoesThisInputCauseAction(TInvestigationInputEnum input) { return false; } // FUNCTION: SHH 0x10e7cbc0 // STUB: SHH360 0x82afb890
+	virtual void ActionStart() {} // FUNCTION: SHH 0x10e7cbe0 // STUB: SHH360 0x82afb898
+	virtual bool ActionTick(float elapsed) { return false; } // FUNCTION: SHH 0x10e7cbf0 // STUB: SHH360 0x82afb8a0
 	bool m_bSolved;
 	bool m_bDisableOnSuccess;
 	bool m_bTickAlways;
@@ -129,10 +129,10 @@ struct IInvestigationPuzzleController : public IEntity
 	bool AMeshIsFading() { return m_dMeshFadeData.Length() > 0; } // shv_iinvestigationpuzzlecontroller.h:240
 	void SetFadePaused(bool);
 	bool GetFadePaused();
-	virtual void PuzzleStateMachineMessage(TPuzzleStateMachineMessage* pMessage) {} // FUNCTION: SHH 0x10e7cc10
+	virtual void PuzzleStateMachineMessage(TPuzzleStateMachineMessage* pMessage) {} // FUNCTION: SHH 0x10e7cc10 // STUB: SHH360 0x82afb8a8
 	void SetInvestigationObject(IInstancePtr<IInvestigation> pInvestigation);
 	static void ConvertToScreenBounds(TBoundBox& bounds, TVector2& min, TVector2& max);
-	IInstancePtr<IInvestigation> GetInvestigationPtr() { return m_pInvestigation; } // FUNCTION: SHH 0x10e7c6b0
+	IInstancePtr<IInvestigation> GetInvestigationPtr() { return m_pInvestigation; } // FUNCTION: SHH 0x10e7c6b0 // STUB: SHH360 0x82b5f6e0
 	virtual void SetFocusPoints(const TArray<IInstancePtr<IInvestigationFocusPoint> >& dPuzzleFPList);
 	virtual bool IsCursorInBounds(IInvestigationFocusPoint*) { return false; } // FUNCTION: SHH 0x10e7cc20
 protected:
@@ -150,13 +150,13 @@ protected:
 	bool unk330;
 	bool unk331;
 	IInstancePtr<IInvestigation> m_pInvestigation;
-	virtual const char* GetIconName() { return "Director"; } // FUNCTION: SHH 0x10e7c490
+	virtual const char* GetIconName() { return "Director"; } // FUNCTION: SHH 0x10e7c490 // STUB: SHH360 0x82afb8b0
 public:
 	static bool m_bDrawDebug;
 	TXMLPuzzleControllerDebugInfo* m_pDebugInfo;
 };
 
-inline IInvestigationPuzzleController::IInvestigationPuzzleController() // FUNCTION: SHH 0x10e7c880
+inline IInvestigationPuzzleController::IInvestigationPuzzleController() // FUNCTION: SHH 0x10e7c880 // STUB: SHH360 0x82afb658
 	: m_bSolved(false), m_bDisableOnSuccess(true), m_bTickAlways(false),
 	  m_bAlreadySolved(false), m_bPuzzleValid(false), m_pXMLData(0),
 	  m_bMeshMovementPaused(false), m_bMeshFadeOutPaused(false),

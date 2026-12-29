@@ -12,7 +12,7 @@ struct TInstRenderData;
 struct TSilentHillRP_Mode {
 	// vfptr /* +0x000 */, 1-slot vtable
 	TSilentHillRP_Mode(); // shv_ixboxpresence.cpp:274
-	virtual const char* XML_GetInstName() const { return "Entry"; } // FUNCTION: SHH 0x10e458a0 // vtbl slot 0, shv_ixboxpresence.h:34
+	virtual const char* XML_GetInstName() const { return "Entry"; } // FUNCTION: SHH 0x10e458a0 // vtbl slot 0, shv_ixboxpresence.h:34 // FUNCTION: SHH360 0x82b3bef0
 	static const char* XML_GetName();
 	void XML_Serialize(TXMLPropertyFormatter& f); // shv_ixboxpresence.cpp:281
 	const char* GetName() { return *m_Name; } // shv_ixboxpresence.h:38
@@ -25,7 +25,7 @@ struct TSilentHillRP_Mode {
 struct TSilentHillRP_LocationEntry {
 	// vfptr /* +0x000 */, 1-slot vtable
 	TSilentHillRP_LocationEntry(); // shv_ixboxpresence.cpp:304
-	virtual const char* XML_GetInstName() const { return "Entry"; } // FUNCTION: SHH 0x10e458c0 // vtbl slot 0, shv_ixboxpresence.h:16
+	virtual const char* XML_GetInstName() const { return "Entry"; } // FUNCTION: SHH 0x10e458c0 // vtbl slot 0, shv_ixboxpresence.h:16 // FUNCTION: SHH360 0x82b3bf80
 	static const char* XML_GetName();
 	void XML_Serialize(TXMLPropertyFormatter& f); // shv_ixboxpresence.cpp:311
 	const char* GetName() { return *m_Name; } // shv_ixboxpresence.h:20
@@ -37,7 +37,7 @@ struct TSilentHillRP_LocationEntry {
 
 struct TSilentHillRichPresenceDatabase {
 	TSilentHillRichPresenceDatabase(); // shv_ixboxpresence.cpp:335
-	virtual const char* XML_GetInstName() const { return "RichPresence"; } // FUNCTION: SHH 0x10e458e0 // vtbl slot 0, shv_ixboxpresence.h:52
+	virtual const char* XML_GetInstName() const { return "RichPresence"; } // FUNCTION: SHH 0x10e458e0 // vtbl slot 0, shv_ixboxpresence.h:52 // FUNCTION: SHH360 0x82b3df50
 	static const char* XML_GetName();
 	void XML_Serialize(TXMLPropertyFormatter& f); // shv_ixboxpresence.cpp:344
 	void Set(unsigned int modeId, unsigned int locationId, bool bNightmare); // shv_ixboxpresence.cpp:381

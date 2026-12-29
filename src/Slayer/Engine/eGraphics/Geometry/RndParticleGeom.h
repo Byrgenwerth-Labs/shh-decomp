@@ -112,7 +112,7 @@ struct TRndParticleGroup : public TRndDynamicRenderable
 	void AddToGroup(TRndParticleGeom* pGeom, unsigned short renderList);
 };
 
-inline TRndParticleGroup::TRndParticleGroup() // FUNCTION: SHH 0x10ff6e20
+inline TRndParticleGroup::TRndParticleGroup() // FUNCTION: SHH 0x10ff6e20 // STUB: SHH360 0x82831890
 {
 	m_type = RND_RENDERABLE_PARTICLEGROUP;
 	ClearCalcRadianceAndLightingFlag();
@@ -122,17 +122,17 @@ inline TRndParticleGroup::TRndParticleGroup() // FUNCTION: SHH 0x10ff6e20
 	SetAsParticle();
 }
 
-inline void TRndParticleGroup::Render() {} // FUNCTION: SHH 0x10ff6f40
-inline void TRndParticleGroup::PrepareRender() {} // FUNCTION: SHH 0x10ff6f50
+inline void TRndParticleGroup::Render() {} // FUNCTION: SHH 0x10ff6f40 // FUNCTION: SHH360 0x828319f8
+inline void TRndParticleGroup::PrepareRender() {} // FUNCTION: SHH 0x10ff6f50 // FUNCTION: SHH360 0x82831a00
 inline TRndParticleGroup::~TRndParticleGroup() {}
 
-inline void TRndParticleGroup::SetLength(unsigned int length) // FUNCTION: SHH 0x10ff7000
+inline void TRndParticleGroup::SetLength(unsigned int length) // FUNCTION: SHH 0x10ff7000 // STUB: SHH360 0x82832840
 {
 	for (int i = 0; i < static_cast<int>(sizeof(m_particle) / sizeof(m_particle[0])); ++i)
 		m_particle[i].SetAllocLength(length);
 }
 
-inline void TRndParticleGeom::operator delete(void* p) // FUNCTION: SHH 0x1105b700
+inline void TRndParticleGeom::operator delete(void* p) // FUNCTION: SHH 0x1105b700 // FUNCTION: SHH360 0x828744d8
 {
 	Mem_Free(p);
 }

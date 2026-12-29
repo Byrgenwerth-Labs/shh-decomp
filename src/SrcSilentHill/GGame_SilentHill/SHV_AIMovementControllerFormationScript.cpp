@@ -29,7 +29,7 @@
 
 
 
-void TAIMovementControllerFormationScript::DefineFormation() // FUNCTION: SHH 0x10e0c3d0
+void TAIMovementControllerFormationScript::DefineFormation() // FUNCTION: SHH 0x10e0c3d0 // STUB: SHH360 0x82b16ea0
 {
 
 
@@ -78,21 +78,21 @@ void TAIMovementControllerFormationScript::DefineFormation() // FUNCTION: SHH 0x
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10e0c8e0 ??1TScriptData_FormationSector@@QAE@XZ
+// FUNCTION: SHH 0x10e0c8e0 ??1TScriptData_FormationSector@@QAE@XZ // FUNCTION: SHH360 0x82b16858
 
 #include "StdDynArray.hpp"
 
-// FUNCTION: SHH 0x10e0c900
+// FUNCTION: SHH 0x10e0c900 // FUNCTION: SHH360 0x82b16d60
 template int TArray<TAIMovementControllerFormationBase::TFormationSector>::Add(const TAIMovementControllerFormationBase::TFormationSector&);
-// FUNCTION: SHH 0x10e0cb10
+// FUNCTION: SHH 0x10e0cb10 // STUB: SHH360 0x82b16cb8
 template void TArray<TAIMovementControllerFormationBase::TFormationSector>::Expand(int);
-// FUNCTION: SHH 0x10e0cbb0
+// FUNCTION: SHH 0x10e0cbb0 // FUNCTION: SHH360 0x82b16b30
 template void TArray<TAIMovementControllerFormationBase::TFormationSector>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10e0cc30
+// FUNCTION: SHH 0x10e0cc30 // FUNCTION: SHH360 0x82b16bc0
 template void TArray<TAIMovementControllerFormationBase::TFormationSector>::SetAllocLength(int);
-// FUNCTION: SHH 0x10e0cd90
+// FUNCTION: SHH 0x10e0cd90 // FUNCTION: SHH360 0x82b16870
 template TAIMovementControllerFormationBase::TFormationSector* TArray<TAIMovementControllerFormationBase::TFormationSector>::Allocate(int);
-// FUNCTION: SHH 0x10e0cde0
-// FUNCTION: SHH 0x10e0cea0
+// FUNCTION: SHH 0x10e0cde0 // FUNCTION: SHH360 0x82b16ad0
+// FUNCTION: SHH 0x10e0cea0 // FUNCTION: SHH360 0x82b16898
 template void TArray<TAIMovementControllerFormationBase::TFormationSector>::Erase(TAIMovementControllerFormationBase::TFormationSector*, TAIMovementControllerFormationBase::TFormationSector*);
-// FUNCTION: SHH 0x10e0cfa0
+// FUNCTION: SHH 0x10e0cfa0 // FUNCTION: SHH360 0x82b16b00

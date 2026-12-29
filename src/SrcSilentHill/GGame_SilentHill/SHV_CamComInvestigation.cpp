@@ -49,19 +49,19 @@ bool TCamComInvestigation::m_bKeepLowerBodyHidden = true;
 
 
 
-TCamComInvestigation::TCamComInvestigation() // FUNCTION: SHH 0x10d29500
+TCamComInvestigation::TCamComInvestigation() // FUNCTION: SHH 0x10d29500 // FUNCTION: SHH360 0x82a79b48
 	: bStateOn(false), m_fFOVTarget(45.0f), m_bBonesAcquired(false), m_sightbone(-1)
 {
 	m_eyes[0] = -1;
 	m_eyes[1] = -1;
 	m_bKeepLowerBodyHidden = true;
 }
-TCamComInvestigation::~TCamComInvestigation() // FUNCTION: SHH 0x10d29640
+TCamComInvestigation::~TCamComInvestigation() // FUNCTION: SHH 0x10d29640 // FUNCTION: SHH360 0x82a79c40
 {
 }
 
 
-void TCamComInvestigation::Trigger() // FUNCTION: SHH 0x10d29730
+void TCamComInvestigation::Trigger() // FUNCTION: SHH 0x10d29730 // FUNCTION: SHH360 0x82a7a5b0
 {
 	bStateOn = true;
 
@@ -79,7 +79,7 @@ void TCamComInvestigation::Trigger() // FUNCTION: SHH 0x10d29730
 }
 
 
-void TCamComInvestigation::UnTrigger() // FUNCTION: SHH 0x10d29790
+void TCamComInvestigation::UnTrigger() // FUNCTION: SHH 0x10d29790 // FUNCTION: SHH360 0x82a7a610
 {
 	bStateOn = false;
 	RestoreMeshes();
@@ -88,12 +88,12 @@ void TCamComInvestigation::UnTrigger() // FUNCTION: SHH 0x10d29790
 
 
 
-void TCamComInvestigation::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d297c0
+void TCamComInvestigation::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d297c0 // FUNCTION: SHH360 0x82a79cc8
 {
 	TCameraControlComponentBase::Prop_Serialize(pScriptDef);
 }
 
-void TCamComInvestigation::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d297e0
+void TCamComInvestigation::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d297e0 // FUNCTION: SHH360 0x82a7a910
 {
 	f.XML_Attr("HeadMesh", m_HeadMeshName);
 	f.XML_Attr("HairMesh", m_HairMeshName);
@@ -108,7 +108,7 @@ void TCamComInvestigation::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: 
 
 
 
-void TCamComInvestigation::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10d298c0
+void TCamComInvestigation::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10d298c0 // STUB: SHH360 0x82a7a650
 {
 	if (bFirstTime)
 		m_fSaveFOV = 45.0f;
@@ -147,7 +147,7 @@ void TCamComInvestigation::ModifyCameraData(TCamData& modified, TControlInput& i
 
 
 
-void TCamComInvestigation::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10d29b40
+void TCamComInvestigation::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10d29b40 // FUNCTION: SHH360 0x82a7a898
 {
 	dStrings.Add(TColorString(g_colorCyan, "    << INVESTIGATION >>"));
 }
@@ -158,7 +158,7 @@ void TCamComInvestigation::GetDebugStrings(TArray<TColorString>& dStrings) // FU
 
 
 
-void TCamComInvestigation::GetCharacterThirdEyeLoc() // FUNCTION: SHH 0x10d29bf0
+void TCamComInvestigation::GetCharacterThirdEyeLoc() // FUNCTION: SHH 0x10d29bf0 // FUNCTION: SHH360 0x82a7a078
 {
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 	TMatrix4 sightTM(true);
@@ -174,7 +174,7 @@ void TCamComInvestigation::GetCharacterThirdEyeLoc() // FUNCTION: SHH 0x10d29bf0
 	m_thirdEye = sightTM;
 }
 
-void TCamComInvestigation::GetBoneIndices(IObject* pPlayer) // FUNCTION: SHH 0x10d29cf0
+void TCamComInvestigation::GetBoneIndices(IObject* pPlayer) // FUNCTION: SHH 0x10d29cf0 // FUNCTION: SHH360 0x82a79cd0
 {
 	m_eyes[0] = TAnimationAPI::Skel_GetBoneIndex(pPlayer->Mesh()->GetSkelInst(), m_eyeLName);
 	m_eyes[1] = TAnimationAPI::Skel_GetBoneIndex(pPlayer->Mesh()->GetSkelInst(), m_eyeRName);
@@ -188,7 +188,7 @@ void TCamComInvestigation::GetBoneIndices(IObject* pPlayer) // FUNCTION: SHH 0x1
 
 
 
-void TCamComInvestigation::GetMeshPointers(IObject* pPlayer) // FUNCTION: SHH 0x10d29df0
+void TCamComInvestigation::GetMeshPointers(IObject* pPlayer) // FUNCTION: SHH 0x10d29df0 // FUNCTION: SHH360 0x82a7a208
 {
 	m_HeadMeshIndex = 0xFFFF;
 	pPlayer->Mesh()->m_pModel->GetMesh(m_HeadMeshName, m_HeadMeshIndex);
@@ -205,7 +205,7 @@ void TCamComInvestigation::GetMeshPointers(IObject* pPlayer) // FUNCTION: SHH 0x
 
 
 
-void TCamComInvestigation::HideMeshes() // FUNCTION: SHH 0x10d29f40
+void TCamComInvestigation::HideMeshes() // FUNCTION: SHH 0x10d29f40 // STUB: SHH360 0x82a7a338
 {
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 	pPlayer->Set_FadeOpacity(0.0f, 0);
@@ -217,7 +217,7 @@ void TCamComInvestigation::HideMeshes() // FUNCTION: SHH 0x10d29f40
 
 
 
-void TCamComInvestigation::RestoreMeshes() // FUNCTION: SHH 0x10d29fe0
+void TCamComInvestigation::RestoreMeshes() // FUNCTION: SHH 0x10d29fe0 // STUB: SHH360 0x82a7a428
 {
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 	pPlayer->Set_FadeOpacity(1.0f, 0);
@@ -230,7 +230,7 @@ void TCamComInvestigation::RestoreMeshes() // FUNCTION: SHH 0x10d29fe0
 
 
 
-void TCamComInvestigation::ForceCharacterToRestore() // FUNCTION: SHH 0x10d2a080
+void TCamComInvestigation::ForceCharacterToRestore() // FUNCTION: SHH 0x10d2a080 // FUNCTION: SHH360 0x82a7a518
 {
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 	pPlayer->Set_FadeOpacity(1.0f, 0);
@@ -238,13 +238,13 @@ void TCamComInvestigation::ForceCharacterToRestore() // FUNCTION: SHH 0x10d2a080
 }
 
 
-const TVector TCamComInvestigation::GetAimSource() // FUNCTION: SHH 0x10d2a0c0
+const TVector TCamComInvestigation::GetAimSource() // FUNCTION: SHH 0x10d2a0c0 // FUNCTION: SHH360 0x82a79ff8
 {
 	return m_thirdEye.GetTranslation();
 }
 
 
-const TVector TCamComInvestigation::GetAimFocus() // FUNCTION: SHH 0x10d2a100
+const TVector TCamComInvestigation::GetAimFocus() // FUNCTION: SHH 0x10d2a100 // FUNCTION: SHH360 0x82a7a018
 {
 	TVector vFocus;
 	vFocus = m_thirdEye.GetTranslation() + m_thirdEye.rz * 50.0f;
@@ -254,12 +254,12 @@ const TVector TCamComInvestigation::GetAimFocus() // FUNCTION: SHH 0x10d2a100
 
 
 
-void TCamComInvestigation::SetFOV(float fov, float filterRatio) // FUNCTION: SHH 0x10d2a190
+void TCamComInvestigation::SetFOV(float fov, float filterRatio) // FUNCTION: SHH 0x10d2a190 // FUNCTION: SHH360 0x82a79dc8
 {
 	m_fFOVTarget = fov;
 }
 
-void TCamComInvestigation::RestoreFlashlight() // FUNCTION: SHH 0x10d2a1b0
+void TCamComInvestigation::RestoreFlashlight() // FUNCTION: SHH 0x10d2a1b0 // FUNCTION: SHH360 0x82a79dd0
 {
 	char_script_Alex* pAlexScript = static_cast<char_script_Alex*>(static_cast<ICharacter*>(TGO::GetPlayer())->m_script);
 
@@ -269,6 +269,6 @@ void TCamComInvestigation::RestoreFlashlight() // FUNCTION: SHH 0x10d2a1b0
 
 
 
-// FUNCTION: SHH 0x10d2a7d0 ??_GTCamComInvestigation@@UAEPAXI@Z // Body requires reconstruction. 
+// FUNCTION: SHH 0x10d2a7d0 ??_GTCamComInvestigation@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a79fa8
 
 // FUNCTION: SHH 0x10d2a1e0 static ValidateName

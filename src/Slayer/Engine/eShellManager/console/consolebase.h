@@ -80,9 +80,9 @@ struct TConsoleBase : public TConsoleInterface
 
 
 
-		virtual void GetList(TArray<TString>& outList) const {} // FUNCTION: SHH 0x10f58810
-		virtual void GetByPattern(const char* const pattern, TArray<TString>& outList) {} // FUNCTION: SHH 0x10f58820
-		virtual bool SetOrPrint(const char* const name, const char* const value) { return false; } // FUNCTION: SHH 0x10f58830
+		virtual void GetList(TArray<TString>& outList) const {} // FUNCTION: SHH 0x10f58810 // STUB: SHH360 0x829e77c8
+		virtual void GetByPattern(const char* const pattern, TArray<TString>& outList) {} // FUNCTION: SHH 0x10f58820 // STUB: SHH360 0x829e77d0
+		virtual bool SetOrPrint(const char* const name, const char* const value) { return false; } // FUNCTION: SHH 0x10f58830 // STUB: SHH360 0x829e77d8
 		virtual void GetSortedList(TArray<TString>* lpdVariables) const;
 		void Insert(const char* const name, cvar* value);
 		bool Exists(const char* const name) const;
@@ -115,7 +115,7 @@ struct TConsoleBase : public TConsoleInterface
 
 
 
-		virtual void GetCommandStrings(TArray<TString>& outStrings) const {} // FUNCTION: SHH 0x10f58740
+		virtual void GetCommandStrings(TArray<TString>& outStrings) const {} // FUNCTION: SHH 0x10f58740 // STUB: SHH360 0x829e69b8
 	protected:
 		THashString<TConsoleCommand *,37> m_Commands;
 	};
@@ -142,55 +142,55 @@ struct TConsoleBase : public TConsoleInterface
 
 
 
-	virtual void ProcessInput() {} // FUNCTION: SHH 0x10f59580
+	virtual void ProcessInput() {} // FUNCTION: SHH 0x10f59580 // STUB: SHH360 0x829df968
 
-	virtual void Render() { ASSERTMSG(FALSE, "Don't want this to hit!"); } // FUNCTION: SHH 0x10f59590
-	virtual void RenderWindows() { ASSERTMSG(FALSE, "Don't want this to hit!"); } // FUNCTION: SHH 0x10f59650
+	virtual void Render() { ASSERTMSG(FALSE, "Don't want this to hit!"); } // FUNCTION: SHH 0x10f59590 // STUB: SHH360 0x829df970
+	virtual void RenderWindows() { ASSERTMSG(FALSE, "Don't want this to hit!"); } // FUNCTION: SHH 0x10f59650 // STUB: SHH360 0x829df9e0
 
-	virtual void ScriptStartup() {} // FUNCTION: SHH 0x10f59710
+	virtual void ScriptStartup() {} // FUNCTION: SHH 0x10f59710 // STUB: SHH360 0x829dfa50
 	virtual void ScriptShutdown();
 	virtual void ReportUnprocessed();
 
 
-	virtual TConsoleWindow* GetDebugWindow(const char*) { ASSERTMSG(FALSE, "Don't want this to hit!"); return 0; } // FUNCTION: SHH 0x10f59720
-	virtual TConsoleDebugDisplay* GetDebugWindowDisplay(const char* pWindowName) { ASSERTMSG(FALSE, "Don't want this to hit!"); return 0; } // FUNCTION: SHH 0x10f597e0
+	virtual TConsoleWindow* GetDebugWindow(const char*) { ASSERTMSG(FALSE, "Don't want this to hit!"); return 0; } // FUNCTION: SHH 0x10f59720 // STUB: SHH360 0x829dfa58
+	virtual TConsoleDebugDisplay* GetDebugWindowDisplay(const char* pWindowName) { ASSERTMSG(FALSE, "Don't want this to hit!"); return 0; } // FUNCTION: SHH 0x10f597e0 // STUB: SHH360 0x829dfad0
 
-	virtual void* AddDebugDisplay(char* lpszName, TConsoleDebugDisplay* lpDisplay, unsigned int ulFlags, unsigned int ulKey1, bool fCtrl, bool fAlt) { ASSERTMSG(FALSE, "Don't want this to hit!"); return 0; } // FUNCTION: SHH 0x10f598a0
-	virtual void RemoveDebugDisplayAndFreeMemoryAndFreeMemory(TConsoleDebugDisplay* lpDisplay) { ASSERTMSG(FALSE, "Don't want this to hit!"); } // FUNCTION: SHH 0x10f59960
-	virtual bool VisibleDebugDisplay(void*) { ASSERTMSG(FALSE, "Don't want this to hit!"); return false; } // FUNCTION: SHH 0x10f59a20
-	virtual void ShowDebugDisplay(void*, bool) { ASSERTMSG(FALSE, "Don't want this to hit!"); } // FUNCTION: SHH 0x10f59ae0
-	virtual void SizeDebugDisplay(void*, int, int) { ASSERTMSG(FALSE, "Don't want this to hit!"); } // FUNCTION: SHH 0x10f59ba0
-	virtual void MoveDebugDisplay(void*, int, int) { ASSERTMSG(FALSE, "Don't want this to hit!"); } // FUNCTION: SHH 0x10f59c60
-	virtual void DockDebugDisplay(void*, unsigned int) { ASSERTMSG(FALSE, "Don't want this to hit!"); } // FUNCTION: SHH 0x10f59d20
-	virtual void DrawDebugString(void*, const char*, const TVector2&, const TColor&, DBGALIGN) { ASSERTMSG(FALSE, "Don't want this to hit!"); } // FUNCTION: SHH 0x10f59de0
-	virtual bool DrawRectangle(const TRectangle* pRect, bool fill, TColor& color, bool alphaBlend, float depth, bool ignoreDepthRead) { ASSERTMSG(FALSE, "Don't want this to hit!"); return false; } // FUNCTION: SHH 0x10f59ea0
-	virtual bool DrawRectangles(TRectangle* pRects, TColor* rgColors, int nRects) { ASSERTMSG(FALSE, "Don't want this to hit!"); return false; } // FUNCTION: SHH 0x10f59f60
-	virtual void SetStyle(void*, unsigned int) { ASSERTMSG(FALSE, "Don't want this to hit!"); } // FUNCTION: SHH 0x10f5a020
+	virtual void* AddDebugDisplay(char* lpszName, TConsoleDebugDisplay* lpDisplay, unsigned int ulFlags, unsigned int ulKey1, bool fCtrl, bool fAlt) { ASSERTMSG(FALSE, "Don't want this to hit!"); return 0; } // FUNCTION: SHH 0x10f598a0 // STUB: SHH360 0x829dfb48
+	virtual void RemoveDebugDisplayAndFreeMemoryAndFreeMemory(TConsoleDebugDisplay* lpDisplay) { ASSERTMSG(FALSE, "Don't want this to hit!"); } // FUNCTION: SHH 0x10f59960 // STUB: SHH360 0x829dfbc0
+	virtual bool VisibleDebugDisplay(void*) { ASSERTMSG(FALSE, "Don't want this to hit!"); return false; } // FUNCTION: SHH 0x10f59a20 // STUB: SHH360 0x829dfc30
+	virtual void ShowDebugDisplay(void*, bool) { ASSERTMSG(FALSE, "Don't want this to hit!"); } // FUNCTION: SHH 0x10f59ae0 // STUB: SHH360 0x829dfca8
+	virtual void SizeDebugDisplay(void*, int, int) { ASSERTMSG(FALSE, "Don't want this to hit!"); } // FUNCTION: SHH 0x10f59ba0 // STUB: SHH360 0x829dfd18
+	virtual void MoveDebugDisplay(void*, int, int) { ASSERTMSG(FALSE, "Don't want this to hit!"); } // FUNCTION: SHH 0x10f59c60 // STUB: SHH360 0x829dfd88
+	virtual void DockDebugDisplay(void*, unsigned int) { ASSERTMSG(FALSE, "Don't want this to hit!"); } // FUNCTION: SHH 0x10f59d20 // STUB: SHH360 0x829dfdf8
+	virtual void DrawDebugString(void*, const char*, const TVector2&, const TColor&, DBGALIGN) { ASSERTMSG(FALSE, "Don't want this to hit!"); } // FUNCTION: SHH 0x10f59de0 // STUB: SHH360 0x829dfe68
+	virtual bool DrawRectangle(const TRectangle* pRect, bool fill, TColor& color, bool alphaBlend, float depth, bool ignoreDepthRead) { ASSERTMSG(FALSE, "Don't want this to hit!"); return false; } // FUNCTION: SHH 0x10f59ea0 // STUB: SHH360 0x829dfed8
+	virtual bool DrawRectangles(TRectangle* pRects, TColor* rgColors, int nRects) { ASSERTMSG(FALSE, "Don't want this to hit!"); return false; } // FUNCTION: SHH 0x10f59f60 // STUB: SHH360 0x829dff50
+	virtual void SetStyle(void*, unsigned int) { ASSERTMSG(FALSE, "Don't want this to hit!"); } // FUNCTION: SHH 0x10f5a020 // STUB: SHH360 0x829dffc8
 
-	virtual void printf(const char*) {} // FUNCTION: SHH 0x10f5a0e0
-	virtual void printf(const TString& str) {} // FUNCTION: SHH 0x10f5a0f0
+	virtual void printf(const char*) {} // FUNCTION: SHH 0x10f5a0e0 // STUB: SHH360 0x829e0038
+	virtual void printf(const TString& str) {} // FUNCTION: SHH 0x10f5a0f0 // STUB: SHH360 0x829e0040
 
-	virtual bool GetActive() { return false; } // FUNCTION: SHH 0x10f5a100
-	virtual bool GetMini() { return false; } // FUNCTION: SHH 0x10f5a110
-	virtual TVector2 GetTextExtents() const { return TVector2(0.0f, 0.0f); } // FUNCTION: SHH 0x10f5a120
-	virtual void SetActive(bool, bool bMini) {} // FUNCTION: SHH 0x10f5a160
+	virtual bool GetActive() { return false; } // FUNCTION: SHH 0x10f5a100 // STUB: SHH360 0x829e0048
+	virtual bool GetMini() { return false; } // FUNCTION: SHH 0x10f5a110 // STUB: SHH360 0x829e0050
+	virtual TVector2 GetTextExtents() const { return TVector2(0.0f, 0.0f); } // FUNCTION: SHH 0x10f5a120 // STUB: SHH360 0x829e0058
+	virtual void SetActive(bool, bool bMini) {} // FUNCTION: SHH 0x10f5a160 // STUB: SHH360 0x829e0070
 	virtual void SavePreferences();
 	virtual void SaveVariables();
 	virtual void LoadVariables();
 	virtual void ReloadVariables();
 
 
-	virtual void SetCommandLine(const char* commandLine) {} // FUNCTION: SHH 0x10f5a170
+	virtual void SetCommandLine(const char* commandLine) {} // FUNCTION: SHH 0x10f5a170 // STUB: SHH360 0x829e0078
 	virtual void ParseCommandLine(const TArray<TString>& dArg);
 	virtual void OnVariableChange(cvar* lpcv);
 
 
-	virtual TConsoleWindow* GetMovingWindow() const { ASSERTMSG(FALSE, "Don't want this to hit!"); return 0; } // FUNCTION: SHH 0x10f5a180
-	virtual void SetMovingWindow(TConsoleWindow* lpControl) { ASSERTMSG(FALSE, "Don't want this to hit!"); } // FUNCTION: SHH 0x10f5a240
-	virtual TConsoleWindow* GetSizingWindow() const { ASSERTMSG(FALSE, "Don't want this to hit!"); return 0; } // FUNCTION: SHH 0x10f5a300
-	virtual void SetSizingWindow(TConsoleWindow* lpControl) { ASSERTMSG(FALSE, "Don't want this to hit!"); } // FUNCTION: SHH 0x10f5a3c0
+	virtual TConsoleWindow* GetMovingWindow() const { ASSERTMSG(FALSE, "Don't want this to hit!"); return 0; } // FUNCTION: SHH 0x10f5a180 // STUB: SHH360 0x829e0080
+	virtual void SetMovingWindow(TConsoleWindow* lpControl) { ASSERTMSG(FALSE, "Don't want this to hit!"); } // FUNCTION: SHH 0x10f5a240 // STUB: SHH360 0x829e00f8
+	virtual TConsoleWindow* GetSizingWindow() const { ASSERTMSG(FALSE, "Don't want this to hit!"); return 0; } // FUNCTION: SHH 0x10f5a300 // STUB: SHH360 0x829e0168
+	virtual void SetSizingWindow(TConsoleWindow* lpControl) { ASSERTMSG(FALSE, "Don't want this to hit!"); } // FUNCTION: SHH 0x10f5a3c0 // STUB: SHH360 0x829e01e0
 
-	virtual TConsoleWindow* GetConsoleWindow() { return 0; } // FUNCTION: SHH 0x10f5a480
+	virtual TConsoleWindow* GetConsoleWindow() { return 0; } // FUNCTION: SHH 0x10f5a480 // STUB: SHH360 0x829e0250
 	void Initialize();
 protected:
 
@@ -198,7 +198,7 @@ protected:
 
 
 
-	virtual void SaveWindowSettings(_iobuf*, TConsoleWindow*) {} // FUNCTION: SHH 0x10f5a490
+	virtual void SaveWindowSettings(_iobuf*, TConsoleWindow*) {} // FUNCTION: SHH 0x10f5a490 // STUB: SHH360 0x829e0258
 	int m_iStepping;
 	bool m_fInFile;
 	TString m_relativeVarsPath;

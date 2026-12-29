@@ -184,7 +184,7 @@ static TRndPShader* GetFinalCombineShader(bool toneMap, bool colorTint, bool bri
 
 
 // The cinema-filter shader selection helper needs recovery.
-void TRndVFXCinemaFilters::PreAllocateTextures() // FUNCTION: SHH 0x1115b830
+void TRndVFXCinemaFilters::PreAllocateTextures() // FUNCTION: SHH 0x1115b830 // STUB: SHH360 0x82975578
 {
 	ASSERTMSG(!s_pRenderTargetGroup, "We already have a texture group!");
 	unsigned int width = TRndDisplayManager::GetBackBufferRenderTarget()->Width();
@@ -281,7 +281,7 @@ void TRndVFXCinemaFilters::PreAllocateTextures() // FUNCTION: SHH 0x1115b830
 
 
 
-void TRndVFXCinemaFilters::Init() // FUNCTION: SHH 0x1115bc60
+void TRndVFXCinemaFilters::Init() // FUNCTION: SHH 0x1115bc60 // STUB: SHH360 0x82975200
 {
 	if (!s_referenceCount)
 	{
@@ -309,7 +309,7 @@ void TRndVFXCinemaFilters::Init() // FUNCTION: SHH 0x1115bc60
 
 }
 
-void TRndVFXCinemaFilters::LoadShaders() // FUNCTION: SHH 0x1115bdc0
+void TRndVFXCinemaFilters::LoadShaders() // FUNCTION: SHH 0x1115bdc0 // STUB: SHH360 0x82975380
 {
 	for (unsigned short i = 0; i < 1; ++i)
 		s_pVShaders[i] = TRndShaderLib::GetVShaderByName("M_Common", s_vShaderNames[i]);
@@ -320,7 +320,7 @@ void TRndVFXCinemaFilters::LoadShaders() // FUNCTION: SHH 0x1115bdc0
 
 }
 
-void TRndVFXCinemaFilters::UnloadShaders() // FUNCTION: SHH 0x1115bea0
+void TRndVFXCinemaFilters::UnloadShaders() // FUNCTION: SHH 0x1115bea0 // STUB: SHH360 0x82975448
 {
 	for (unsigned short i = 0; i < 1; ++i)
 	{
@@ -351,7 +351,7 @@ void TRndVFXCinemaFilters::UnloadShaders() // FUNCTION: SHH 0x1115bea0
 
 
 
-TRndVFXCinemaFilters::TRndVFXCinemaFilters() // FUNCTION: SHH 0x1115bfa0
+TRndVFXCinemaFilters::TRndVFXCinemaFilters() // FUNCTION: SHH 0x1115bfa0 // STUB: SHH360 0x829758f0
 {
 	m_type = RND_VFX_CINEMAFILTERS;
 	m_bIsEnabled = false;
@@ -392,7 +392,7 @@ TRndVFXCinemaFilters::TRndVFXCinemaFilters() // FUNCTION: SHH 0x1115bfa0
 
 
 
-void TRndVFXCinemaFilters::PreRenderUpdateState() // FUNCTION: SHH 0x1115c1b0
+void TRndVFXCinemaFilters::PreRenderUpdateState() // FUNCTION: SHH 0x1115c1b0 // STUB: SHH360 0x829754f8
 {
 	m_grainTimer += TRndDeviceManager::GetTimeDeltaSecs();
 	if (m_grainTimer > m_grainFrameTime)
@@ -407,7 +407,7 @@ void TRndVFXCinemaFilters::PreRenderUpdateState() // FUNCTION: SHH 0x1115c1b0
 
 
 
-void TRndVFXCinemaFilters::Release() // FUNCTION: SHH 0x1115c240
+void TRndVFXCinemaFilters::Release() // FUNCTION: SHH 0x1115c240 // STUB: SHH360 0x82975a28
 {
 	if (s_referenceCount)
 		--s_referenceCount;
@@ -489,7 +489,7 @@ void TRndVFXCinemaFilters::Release() // FUNCTION: SHH 0x1115c240
 
 
 
-void TRndVFXCinemaFilters::SetFilmGrainParams(TResource<TRndTexture>& noiseTexture, float intensity, float xScale, float yScale, float frameRate) // FUNCTION: SHH 0x1115c440
+void TRndVFXCinemaFilters::SetFilmGrainParams(TResource<TRndTexture>& noiseTexture, float intensity, float xScale, float yScale, float frameRate) // FUNCTION: SHH 0x1115c440 // STUB: SHH360 0x82975548
 {
 	m_grainIntensity = intensity;
 	m_pFilmGrainNoiseTexture = noiseTexture;
@@ -500,7 +500,7 @@ void TRndVFXCinemaFilters::SetFilmGrainParams(TResource<TRndTexture>& noiseTextu
 
 
 
-void TRndVFXCinemaFilters::CalculateBloomTexturesAndCombine() // FUNCTION: SHH 0x1115c4d0
+void TRndVFXCinemaFilters::CalculateBloomTexturesAndCombine() // FUNCTION: SHH 0x1115c4d0 // STUB: SHH360 0x82975bc0
 {
 	if (m_enableBloom)
 	{
@@ -598,7 +598,7 @@ void TRndVFXCinemaFilters::CalculateBloomTexturesAndCombine() // FUNCTION: SHH 0
 
 
 
-void TRndVFXCinemaFilters::CalculateAverageLuminanceTexture() // FUNCTION: SHH 0x1115c910
+void TRndVFXCinemaFilters::CalculateAverageLuminanceTexture() // FUNCTION: SHH 0x1115c910 // STUB: SHH360 0x82977658
 {
 	unsigned int firstBandID = 3;
 	TRndProfile::BeginGPUSample("Tonemap_Downsample");
@@ -731,7 +731,7 @@ void TRndVFXCinemaFilters::CalculateAverageLuminanceTexture() // FUNCTION: SHH 0
 
 
 
-void TRndVFXCinemaFilters::Render() // FUNCTION: SHH 0x1115cd80
+void TRndVFXCinemaFilters::Render() // FUNCTION: SHH 0x1115cd80 // STUB: SHH360 0x82979030
 {
 	float params[4];
 	if (s_bRefreshAll)

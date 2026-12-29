@@ -34,12 +34,12 @@ inline void TAIBrain::Set_PatrolPath(IPatrolPath* pPath) { m_pPatrolPath = pPath
 
 
 
-TAIGoalPatrol::TAIGoalPatrol() // FUNCTION: SHH 0x10688340
+TAIGoalPatrol::TAIGoalPatrol() // FUNCTION: SHH 0x10688340 // FUNCTION: SHH360 0x82633d10
 {
 	m_iPatrolNode = 0; m_bReverse = false; m_pCurrentPath = 0;
 }
 
-TAIGoalPatrol::~TAIGoalPatrol() // FUNCTION: SHH 0x10688380
+TAIGoalPatrol::~TAIGoalPatrol() // FUNCTION: SHH 0x10688380 // FUNCTION: SHH360 0x82633d60
 {
 
 }
@@ -52,7 +52,7 @@ TAIGoalPatrol::~TAIGoalPatrol() // FUNCTION: SHH 0x10688380
 
 
 
-void TAIGoalPatrol::CalculateGoalRelevance() // FUNCTION: SHH 0x106883a0
+void TAIGoalPatrol::CalculateGoalRelevance() // FUNCTION: SHH 0x106883a0 // FUNCTION: SHH360 0x82634200
 {
 	TAIWMFact factQuery;
 	factQuery.SetFactType(FACT_Task, 1.0f);
@@ -219,7 +219,7 @@ void TAIGoalPatrol::CalculateGoalRelevance() // FUNCTION: SHH 0x106883a0
 
 
 
-bool TAIGoalPatrol::ReplanRequired() // FUNCTION: SHH 0x10688950
+bool TAIGoalPatrol::ReplanRequired() // FUNCTION: SHH 0x10688950 // FUNCTION: SHH360 0x82633d70
 {
 	return false;
 }
@@ -232,7 +232,7 @@ bool TAIGoalPatrol::ReplanRequired() // FUNCTION: SHH 0x10688950
 
 
 
-void TAIGoalPatrol::ActivateGoal() // FUNCTION: SHH 0x10688960
+void TAIGoalPatrol::ActivateGoal() // FUNCTION: SHH 0x10688960 // FUNCTION: SHH360 0x82634028
 {
 	Parent::ActivateGoal();
 
@@ -250,7 +250,7 @@ void TAIGoalPatrol::ActivateGoal() // FUNCTION: SHH 0x10688960
 
 
 
-void TAIGoalPatrol::DeactivateGoal() // FUNCTION: SHH 0x106889e0
+void TAIGoalPatrol::DeactivateGoal() // FUNCTION: SHH 0x106889e0 // FUNCTION: SHH360 0x82634098
 {
 	Parent::DeactivateGoal();
 
@@ -268,7 +268,7 @@ void TAIGoalPatrol::DeactivateGoal() // FUNCTION: SHH 0x106889e0
 
 
 
-void TAIGoalPatrol::HandleBuildPlanFailure() // FUNCTION: SHH 0x10688a60
+void TAIGoalPatrol::HandleBuildPlanFailure() // FUNCTION: SHH 0x10688a60 // FUNCTION: SHH360 0x826344e8
 {
 	Parent::HandleBuildPlanFailure();
 
@@ -288,7 +288,7 @@ void TAIGoalPatrol::HandleBuildPlanFailure() // FUNCTION: SHH 0x10688a60
 
 
 
-bool TAIGoalPatrol::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x10688ab0
+bool TAIGoalPatrol::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x10688ab0 // FUNCTION: SHH360 0x82634568
 {
 	TAIStateBase* pState = m_pAI->GetActiveState(STATE_UseHint);
 	bool bComplete = (!pState || pState->GetStatus() == STATESTATUS_Complete);
@@ -347,7 +347,7 @@ bool TAIGoalPatrol::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x
 
 
 
-void TAIGoalPatrol::ClearPatrolTasks(bool bForceClear) // FUNCTION: SHH 0x10688c60
+void TAIGoalPatrol::ClearPatrolTasks(bool bForceClear) // FUNCTION: SHH 0x10688c60 // FUNCTION: SHH360 0x82633d78
 {
 
 
@@ -370,7 +370,7 @@ void TAIGoalPatrol::ClearPatrolTasks(bool bForceClear) // FUNCTION: SHH 0x10688c
 
 
 
-bool TAIGoalPatrol::ClaimNode(IPatrolPath* pPath, int iNode) // FUNCTION: SHH 0x10688d20
+bool TAIGoalPatrol::ClaimNode(IPatrolPath* pPath, int iNode) // FUNCTION: SHH 0x10688d20 // FUNCTION: SHH360 0x82634108
 {
 
 	if (!pPath || iNode < 0 || iNode >= pPath->GetNumNodes())
@@ -390,7 +390,7 @@ bool TAIGoalPatrol::ClaimNode(IPatrolPath* pPath, int iNode) // FUNCTION: SHH 0x
 
 
 
-void TAIGoalPatrol::ReleaseNode(IPatrolPath* pPath, int iNode) // FUNCTION: SHH 0x10688d90
+void TAIGoalPatrol::ReleaseNode(IPatrolPath* pPath, int iNode) // FUNCTION: SHH 0x10688d90 // FUNCTION: SHH360 0x82634190
 {
 
 	if (!pPath || iNode < 0 || iNode >= pPath->GetNumNodes())
@@ -403,9 +403,9 @@ void TAIGoalPatrol::ReleaseNode(IPatrolPath* pPath, int iNode) // FUNCTION: SHH 
 
 
 
-// FUNCTION: SHH 0x106890b0 ??_GTAIGoalPatrol@@UAEPAXI@Z
+// FUNCTION: SHH 0x106890b0 ??_GTAIGoalPatrol@@UAEPAXI@Z // FUNCTION: SHH360 0x82633f70
 
 struct IPatrolNode;
 
-// FUNCTION: SHH 0x106890f0 ?At@?$TArray@U?$IInstancePtr@UIPatrolNode@@@@@@QAEAAU?$IInstancePtr@UIPatrolNode@@@@H@Z
+// FUNCTION: SHH 0x106890f0 ?At@?$TArray@U?$IInstancePtr@UIPatrolNode@@@@@@QAEAAU?$IInstancePtr@UIPatrolNode@@@@H@Z // FUNCTION: SHH360 0x82633e70
 template IInstancePtr<IPatrolNode>& TArray<IInstancePtr<IPatrolNode> >::At(int);

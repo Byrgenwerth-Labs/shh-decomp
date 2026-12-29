@@ -46,7 +46,7 @@ struct TStyle
 
 
 
-	TStyle() { Reset(true); } // FUNCTION: SHH 0x111b42a0
+	TStyle() { Reset(true); } // FUNCTION: SHH 0x111b42a0 // FUNCTION: SHH360 0x827f45a0
 	~TStyle();
 	void Reset(bool clearrefs);
 	void LoadAnimations(const char* names);

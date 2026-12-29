@@ -28,18 +28,18 @@
 
 
 
-TWeaponComponentEquip::TWeaponComponentEquip() : m_handedness(0), m_CharacterLocked(false), m_MainHandAttachment(0), m_UseSecondary(false), m_bHeldPositionUpdated(false) // FUNCTION: SHH 0x1045cb90
+TWeaponComponentEquip::TWeaponComponentEquip() : m_handedness(0), m_CharacterLocked(false), m_MainHandAttachment(0), m_UseSecondary(false), m_bHeldPositionUpdated(false) // FUNCTION: SHH 0x1045cb90 // FUNCTION: SHH360 0x824b7770
 {
 }
 
-TWeaponComponentEquip::~TWeaponComponentEquip() // FUNCTION: SHH 0x1045cbe0
+TWeaponComponentEquip::~TWeaponComponentEquip() // FUNCTION: SHH 0x1045cbe0 // FUNCTION: SHH360 0x824b77c8
 {
 }
 
 
 
 
-bool TWeaponComponentEquip::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x1045cc00
+bool TWeaponComponentEquip::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x1045cc00 // STUB: SHH360 0x824b7e20
 {
 	if (actionToFulfill == WEAPON_ACTION_EQUIP)
 	{
@@ -168,7 +168,7 @@ bool TWeaponComponentEquip::BeginAction(const int actionToFulfill, void* actionD
 }
 
 
-bool TWeaponComponentEquip::EndAction(const int actionToFinish) // FUNCTION: SHH 0x1045d920
+bool TWeaponComponentEquip::EndAction(const int actionToFinish) // FUNCTION: SHH 0x1045d920 // STUB: SHH360 0x824b77d8
 {
 	if (actionToFinish == WEAPON_ACTION_EQUIP)
 	{
@@ -191,7 +191,7 @@ bool TWeaponComponentEquip::EndAction(const int actionToFinish) // FUNCTION: SHH
 }
 
 
-void TWeaponComponentEquip::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x1045d9c0
+void TWeaponComponentEquip::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x1045d9c0 // FUNCTION: SHH360 0x824b7838
 {
 	bool inUse = GetInUse();
 	if (!inUse)
@@ -200,7 +200,7 @@ void TWeaponComponentEquip::Event_Bump(const TEventParams_Bump& params, TEventOu
 }
 
 
-bool TWeaponComponentEquip::HasActionAvailable(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x1045d9f0
+bool TWeaponComponentEquip::HasActionAvailable(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x1045d9f0 // FUNCTION: SHH360 0x824b7840
 {
 	if (actionToFulfill == WEAPON_ACTION_EQUIP)
 		return true;
@@ -209,7 +209,7 @@ bool TWeaponComponentEquip::HasActionAvailable(const int actionToFulfill, void* 
 }
 
 
-bool TWeaponComponentEquip::Init(IWeapon* owner) // FUNCTION: SHH 0x1045da10
+bool TWeaponComponentEquip::Init(IWeapon* owner) // FUNCTION: SHH 0x1045da10 // FUNCTION: SHH360 0x824b7850
 {
 	TWeaponComponentBase::Init(owner);
 	owner->SetHandedness(m_handedness);
@@ -233,27 +233,27 @@ bool TWeaponComponentEquip::Init(IWeapon* owner) // FUNCTION: SHH 0x1045da10
 
 }
 
-void TWeaponComponentEquip::InitInLevel() // FUNCTION: SHH 0x1045db70
+void TWeaponComponentEquip::InitInLevel() // FUNCTION: SHH 0x1045db70 // FUNCTION: SHH360 0x824b7928
 {
 }
 
-bool TWeaponComponentEquip::Question(eWeaponQuestions questionAsked, void* questionData) // FUNCTION: SHH 0x1045db80
+bool TWeaponComponentEquip::Question(eWeaponQuestions questionAsked, void* questionData) // FUNCTION: SHH 0x1045db80 // FUNCTION: SHH360 0x824b7930
 {
 	return false;
 }
 
-bool TWeaponComponentEquip::ReInitialize() // FUNCTION: SHH 0x1045db90
+bool TWeaponComponentEquip::ReInitialize() // FUNCTION: SHH 0x1045db90 // FUNCTION: SHH360 0x824b7938
 {
 	return true;
 }
 
-bool TWeaponComponentEquip::SerializeSaveGame(TArchive& archive) // FUNCTION: SHH 0x1045dba0
+bool TWeaponComponentEquip::SerializeSaveGame(TArchive& archive) // FUNCTION: SHH 0x1045dba0 // FUNCTION: SHH360 0x824b7940
 {
 	return true;
 
 }
 
-void TWeaponComponentEquip::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1045dbb0
+void TWeaponComponentEquip::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1045dbb0 // FUNCTION: SHH360 0x824b8408
 {
 	if (GetInUse() && !m_bHeldPositionUpdated)
 		UpdateHeldPosition();
@@ -263,7 +263,7 @@ void TWeaponComponentEquip::Tick(const TGTickParams& params) // FUNCTION: SHH 0x
 
 }
 
-TMatrix4 TWeaponComponentEquip::UpdateHeldPosition() // FUNCTION: SHH 0x1045dc00
+TMatrix4 TWeaponComponentEquip::UpdateHeldPosition() // FUNCTION: SHH 0x1045dc00 // STUB: SHH360 0x824b7958
 {
 	m_bHeldPositionUpdated = true;
 	TMatrix4 tmReturn(GetOwner()->Mtx_GetWorld());
@@ -333,12 +333,12 @@ TMatrix4 TWeaponComponentEquip::UpdateHeldPosition() // FUNCTION: SHH 0x1045dc00
 
 
 
-void TWeaponComponentEquip::WeaponStateEntering(const eWeaponStates) // FUNCTION: SHH 0x1045e3f0
+void TWeaponComponentEquip::WeaponStateEntering(const eWeaponStates) // FUNCTION: SHH 0x1045e3f0 // FUNCTION: SHH360 0x824b7948
 {
 }
 
 
-void TWeaponComponentEquip::WeaponStateExiting() // FUNCTION: SHH 0x1045e400
+void TWeaponComponentEquip::WeaponStateExiting() // FUNCTION: SHH 0x1045e400 // FUNCTION: SHH360 0x824b7950
 {
 	bool inUse = GetInUse();
 	if (inUse == true)
@@ -348,10 +348,10 @@ void TWeaponComponentEquip::WeaponStateExiting() // FUNCTION: SHH 0x1045e400
 }
 
 
-void TWeaponComponentEquip::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1045e430
+void TWeaponComponentEquip::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1045e430 // FUNCTION: SHH360 0x824b8460
 {
 	f.XML_Attr("Handedness", m_handedness);
 	f.XML_Attr("LockCharacter", m_CharacterLocked);
 }
-// FUNCTION: SHH 0x1045ec20 ?GetRightWeaponAttachment@ICharacter@@QAE?AUTIDString@@XZ
-// FUNCTION: SHH 0x1045ecc0 ?GetLeftWeaponAttachment@ICharacter@@QAE?AUTIDString@@XZ
+// FUNCTION: SHH 0x1045ec20 ?GetRightWeaponAttachment@ICharacter@@QAE?AUTIDString@@XZ // FUNCTION: SHH360 0x824b7670
+// FUNCTION: SHH 0x1045ecc0 ?GetLeftWeaponAttachment@ICharacter@@QAE?AUTIDString@@XZ // FUNCTION: SHH360 0x824b76f0

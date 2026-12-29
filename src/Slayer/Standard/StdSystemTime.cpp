@@ -19,19 +19,19 @@
 
 
 
-TSystemTime::TSystemTime() // FUNCTION: SHH 0x10c9a9a0
+TSystemTime::TSystemTime() // FUNCTION: SHH 0x10c9a9a0 // FUNCTION: SHH360 0x82c05960
 {
 	Get();
 }
 
 
-void TSystemTime::Get() // FUNCTION: SHH 0x10c9a9c0
+void TSystemTime::Get() // FUNCTION: SHH 0x10c9a9c0 // FUNCTION: SHH360 0x82c059a0
 {
 	systime = static_cast<unsigned int>(time(0));
 }
 
 
-void TSystemTime::ToString(TString& dst) // FUNCTION: SHH 0x10c9a9e0
+void TSystemTime::ToString(TString& dst) // FUNCTION: SHH 0x10c9a9e0 // FUNCTION: SHH360 0x82c059d8
 {
 
 	time_t t = systime;

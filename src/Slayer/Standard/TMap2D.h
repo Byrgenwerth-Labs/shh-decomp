@@ -273,14 +273,14 @@ struct TMap2DBit
 
 
 
-inline bool TMap2DBit::Contains(int nX, int nY) // FUNCTION: SHH 0x10c9b6d0
+inline bool TMap2DBit::Contains(int nX, int nY) // FUNCTION: SHH 0x10c9b6d0 // FUNCTION: SHH360 0x82c0ad10
 {
 	return (unsigned int)nX < (unsigned int)m_nWidth && (unsigned int)nY < (unsigned int)m_nHeight;
 }
 
 
 
-inline int TMap2DBit::Index(int nX, int nY) // FUNCTION: SHH 0x10c9b700
+inline int TMap2DBit::Index(int nX, int nY) // FUNCTION: SHH 0x10c9b700 // FUNCTION: SHH360 0x82c0ad38
 {
 	ASSERT(Contains( nX, nY ));
 	return nX * m_nHeight + nY;
@@ -290,7 +290,7 @@ inline int TMap2DBit::Index(int nX, int nY) // FUNCTION: SHH 0x10c9b700
 
 
 
-inline unsigned char* TMap2DBit::GetData() // FUNCTION: SHH 0x10c9b760
+inline unsigned char* TMap2DBit::GetData() // FUNCTION: SHH 0x10c9b760 // FUNCTION: SHH360 0x82c0ada8
 {
 	return m_pData;
 }
@@ -307,7 +307,7 @@ inline unsigned char* TMap2DBit::GetData() // FUNCTION: SHH 0x10c9b760
 
 
 
-inline int TMap2DBit::GetBytes() // FUNCTION: SHH 0x10c9b770
+inline int TMap2DBit::GetBytes() // FUNCTION: SHH 0x10c9b770 // FUNCTION: SHH360 0x82c0adb0
 {
 	return m_nCells;
 }

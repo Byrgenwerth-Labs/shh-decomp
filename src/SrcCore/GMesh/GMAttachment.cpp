@@ -17,7 +17,7 @@
 
 
 
-TGMAttachment::TGMAttachment(const TIDString& strName, const TIDString& strBone, const TMatrix4& mOffset, bool bMayaTransform) // FUNCTION: SHH 0x10bfde20
+TGMAttachment::TGMAttachment(const TIDString& strName, const TIDString& strBone, const TMatrix4& mOffset, bool bMayaTransform) // FUNCTION: SHH 0x10bfde20 // FUNCTION: SHH360 0x82e97158
 	: m_pmBase(0), m_name(strName), m_fScale(1.0f), m_bone(strBone),
 	  m_hAnim(0), m_BoneIndex(-1), m_bMayaTransform(bMayaTransform), m_bDelete(false)
 
@@ -33,7 +33,7 @@ TGMAttachment::TGMAttachment(const TIDString& strName, const TIDString& strBone,
 
 
 
-TGMAttachment::TGMAttachment(TGMAttachment* pAttachment, const TMatrix4* pmBase) // FUNCTION: SHH 0x10bfdf20
+TGMAttachment::TGMAttachment(TGMAttachment* pAttachment, const TMatrix4* pmBase) // FUNCTION: SHH 0x10bfdf20 // FUNCTION: SHH360 0x82e97218
 	: m_offsetRot(pAttachment->m_offsetRot), m_offsetPos(pAttachment->m_offsetPos), m_pmBase(pmBase), m_name(pAttachment->m_name), m_fScale(1.0f),
 	  m_bone(pAttachment->m_bone), m_hAnim(0), m_BoneIndex(-1), m_bMayaTransform(pAttachment->m_bMayaTransform), m_bDelete(false)
 {
@@ -44,7 +44,7 @@ TGMAttachment::TGMAttachment(TGMAttachment* pAttachment, const TMatrix4* pmBase)
 
 
 
-TGMAttachment::TGMAttachment(const TIDString& strName, const TMatrix4& mOffset, const TMatrix4* pmBase, bool bMayaTransform) // FUNCTION: SHH 0x10bfe010
+TGMAttachment::TGMAttachment(const TIDString& strName, const TMatrix4& mOffset, const TMatrix4* pmBase, bool bMayaTransform) // FUNCTION: SHH 0x10bfe010 // FUNCTION: SHH360 0x82e972c0
 	: m_pmBase(pmBase), m_name(strName), m_fScale(1.0f),
 	  m_hAnim(0), m_BoneIndex(-1), m_bMayaTransform(bMayaTransform), m_bDelete(false)
 {
@@ -57,14 +57,14 @@ TGMAttachment::TGMAttachment(const TIDString& strName, const TMatrix4& mOffset, 
 
 
 
-TGMAttachment::TGMAttachment(const TIDString& name, const TIDString& boneName, const TMatrix4& offset, const TMatrix4* pBase, bool mayaTransform) // FUNCTION: SHH 0x10bfe100
+TGMAttachment::TGMAttachment(const TIDString& name, const TIDString& boneName, const TMatrix4& offset, const TMatrix4* pBase, bool mayaTransform) // FUNCTION: SHH 0x10bfe100 // FUNCTION: SHH360 0x82e97368
 	: m_pmBase(pBase), m_name(name), m_fScale(1.0f), m_bone(boneName),
 	  m_hAnim(0), m_BoneIndex(-1), m_bMayaTransform(mayaTransform), m_bDelete(false)
 {
 	SetOffset(offset);
 }
 
-TMatrix4 TGMAttachment::GetWorld() const // FUNCTION: SHH 0x10bfe200
+TMatrix4 TGMAttachment::GetWorld() const // FUNCTION: SHH 0x10bfe200 // FUNCTION: SHH360 0x82e974f0
 {
 
 
@@ -100,7 +100,7 @@ TMatrix4 TGMAttachment::GetWorld() const // FUNCTION: SHH 0x10bfe200
 	}
 }
 
-TMatrix4 TGMAttachment::GetModelTransform() const // FUNCTION: SHH 0x10bfe450
+TMatrix4 TGMAttachment::GetModelTransform() const // FUNCTION: SHH 0x10bfe450 // FUNCTION: SHH360 0x82e976e0
 {
 	if (m_hAnim && m_BoneIndex != -1)
 	{
@@ -122,12 +122,12 @@ TMatrix4 TGMAttachment::GetModelTransform() const // FUNCTION: SHH 0x10bfe450
 	return GetOffset();
 }
 
-void TGMAttachment::SetOffset(const TMatrix4& offset) // FUNCTION: SHH 0x10bfe610
+void TGMAttachment::SetOffset(const TMatrix4& offset) // FUNCTION: SHH 0x10bfe610 // FUNCTION: SHH360 0x82e96fb8
 {
 	m_offsetRot = MQuatFromMatrix(offset);
 	m_offsetPos = offset.GetTranslation();
 }
-TMatrix4 TGMAttachment::GetOffset() const // FUNCTION: SHH 0x10bfe680
+TMatrix4 TGMAttachment::GetOffset() const // FUNCTION: SHH 0x10bfe680 // FUNCTION: SHH360 0x82e97428
 {
 	TMatrix4 offset;
 	m_offsetRot.MakeMatrix(offset);
@@ -136,7 +136,7 @@ TMatrix4 TGMAttachment::GetOffset() const // FUNCTION: SHH 0x10bfe680
 }
 
 
-TMatrix4 TGMAttachment::GetOffsetInverse() const // FUNCTION: SHH 0x10bfe6e0
+TMatrix4 TGMAttachment::GetOffsetInverse() const // FUNCTION: SHH 0x10bfe6e0 // FUNCTION: SHH360 0x82e97488
 {
 	TMatrix4 inverse;
 	TMatrix4 mForward = GetOffset();
@@ -145,7 +145,7 @@ TMatrix4 TGMAttachment::GetOffsetInverse() const // FUNCTION: SHH 0x10bfe6e0
 }
 
 
-void TGMAttachment::SetupBone(void* hAnim, TIDString pBoneName) // FUNCTION: SHH 0x10bfe730
+void TGMAttachment::SetupBone(void* hAnim, TIDString pBoneName) // FUNCTION: SHH 0x10bfe730 // FUNCTION: SHH360 0x82e97020
 {
 	if (pBoneName.IsEmpty())
 		pBoneName = m_bone;
@@ -166,7 +166,7 @@ void TGMAttachment::SetupBone(void* hAnim, TIDString pBoneName) // FUNCTION: SHH
 		const_cast<TMatrix4*>(m_pmBase)->Set(M);
 	}
 }
-void TGMAttachment::SetupBone(void* hAnim) // FUNCTION: SHH 0x10bfe8c0
+void TGMAttachment::SetupBone(void* hAnim) // FUNCTION: SHH 0x10bfe8c0 // FUNCTION: SHH360 0x82e97140
 {
 	SetupBone(hAnim, m_bone);
 }

@@ -4,9 +4,9 @@
 static scripting::TScriptCharacterDefImpl<char_script_Judge> tmp_cs_Judge_("Judge");
 #include "AutoGenCharSeq.h"
 bool char_script_Judge::m_unDeadStripped;
-// FUNCTION: SHH 0x10928710 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Judge@@@scripting@@UAEPAUTScriptCharacter@2@XZ
+// FUNCTION: SHH 0x10928710 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Judge@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82cafd78
 
-SCRIPT_CHARACTER_CLASS_INFO(char_script_Judge) // FUNCTION: SHH 0x10927e70 // FUNCTION: SHH 0x10927ef0
+SCRIPT_CHARACTER_CLASS_INFO(char_script_Judge) // FUNCTION: SHH 0x10927e70 // FUNCTION: SHH 0x10927ef0 // FUNCTION: SHH360 0x82cafb18 // FUNCTION: SHH360 0x82cafee0
 
 	m_classInfo->m_reactionTable.Add("r_projectile");
 	m_classInfo->m_bodyTable = "b_HumanFemale";
@@ -41,16 +41,16 @@ SCRIPT_CHARACTER_CLASS_INFO(char_script_Judge) // FUNCTION: SHH 0x10927e70 // FU
 	FacialAnimation_Setup("margaretholloway_MeshAnim_EyeBalls", "margaretholloway_MeshAnim_EyeBrows", "margaretholloway_MeshAnim_Eyes", "margaretholloway_MeshAnim_Mouth", "alex_MeshAnim_Head");
 
 }
-void char_script_Judge::AddStates() // FUNCTION: SHH 0x10928050
+void char_script_Judge::AddStates() // FUNCTION: SHH 0x10928050 // FUNCTION: SHH360 0x82caf818
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Judge); parent::AddStates();
 }
 
 // PreCache
-void char_script_Judge::PreCache() // FUNCTION: SHH 0x10928070
+void char_script_Judge::PreCache() // FUNCTION: SHH 0x10928070 // FUNCTION: SHH360 0x82caf820
 { parent::PreCache(); SCRIPT_CHARACTER_CONTEXT(char_script_Judge); }
 // InitScript
-void char_script_Judge::InitScript() // FUNCTION: SHH 0x10928090
+void char_script_Judge::InitScript() // FUNCTION: SHH 0x10928090 // STUB: SHH360 0x82caf828
 {
 	parent::InitScript();
 	SCRIPT_CHARACTER_CONTEXT(char_script_Judge);
@@ -101,34 +101,34 @@ void char_script_Judge::InitScript() // FUNCTION: SHH 0x10928090
 	c.sStun = sq_idx_Female_Idle;
 
 	c.sDeath = sq_idx_Female_Death; }
-void char_script_Judge::InitInLevel() // FUNCTION: SHH 0x109281d0
+void char_script_Judge::InitInLevel() // FUNCTION: SHH 0x109281d0 // FUNCTION: SHH360 0x82caf910
 { parent::InitInLevel(); SCRIPT_CHARACTER_CONTEXT(char_script_Judge); }
 // StartFX
-void char_script_Judge::StartFX() // FUNCTION: SHH 0x109281f0
+void char_script_Judge::StartFX() // FUNCTION: SHH 0x109281f0 // FUNCTION: SHH360 0x82caf918
 { parent::StartFX(); SCRIPT_CHARACTER_CONTEXT(char_script_Judge); }
 // StopFX
-void char_script_Judge::StopFX() // FUNCTION: SHH 0x10928210
+void char_script_Judge::StopFX() // FUNCTION: SHH 0x10928210 // FUNCTION: SHH360 0x82caf920
 { parent::StopFX(); SCRIPT_CHARACTER_CONTEXT(char_script_Judge); }
 // TickScript
-void char_script_Judge::TickScript(float elapsed) // FUNCTION: SHH 0x10928230
+void char_script_Judge::TickScript(float elapsed) // FUNCTION: SHH 0x10928230 // FUNCTION: SHH360 0x82caf928
 { parent::TickScript(elapsed); SCRIPT_CHARACTER_CONTEXT(char_script_Judge); }
 // IsMoveConditionMet
-bool char_script_Judge::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x10928260
+bool char_script_Judge::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x10928260 // FUNCTION: SHH360 0x82caf930
 { SCRIPT_CHARACTER_CONTEXT(char_script_Judge); bool pass = true;
 	pass &= parent::IsMoveConditionMet(moveCondition, damage, hitLocation, stun); return pass; }
-void char_script_Judge::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x109282b0
+void char_script_Judge::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x109282b0 // FUNCTION: SHH360 0x82caf958
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Judge); parent::ExecuteCommonMoves(elapsed);
 }
 
 // CheckActionPreconditions
-bool char_script_Judge::CheckActionPreconditions(EAIActionType action, TAIBrain& Brain) // FUNCTION: SHH 0x109282e0
+bool char_script_Judge::CheckActionPreconditions(EAIActionType action, TAIBrain& Brain) // FUNCTION: SHH 0x109282e0 // FUNCTION: SHH360 0x82caf960
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Judge);
 	switch (action) { default: return parent::CheckActionPreconditions(action, Brain); }
 
 }
-void char_script_Judge::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10928310
+void char_script_Judge::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10928310 // FUNCTION: SHH360 0x82caf968
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Judge);
 	switch (action)
@@ -136,14 +136,14 @@ void char_script_Judge::HandleAction(EAIActionType action, EAIScriptEvent event,
 	case ACTIONTYPE_INVALID: switch (event) { default: break; } break;
 	default: parent::HandleAction(action, event, timeInAction, elapsedFrame, Brain, interrupted); break;
 	} }
-bool char_script_Judge::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10928370
+bool char_script_Judge::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10928370 // FUNCTION: SHH360 0x82caf978
 { SCRIPT_CHARACTER_CONTEXT(char_script_Judge); return parent::Script_ExecuteScript(ScriptName, __pOptionalData);
 
 }
-void char_script_Judge::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x109283a0
+void char_script_Judge::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x109283a0 // FUNCTION: SHH360 0x82caf980
 { SCRIPT_CHARACTER_CONTEXT(char_script_Judge); if (!bHandled)
 	parent::DetermineWoundDamageType(bHandled, attackerCharacterClass, weaponName, hitLocation, damageType, boneIndex, impactPos, impactNormal, powerLevel); }
-void char_script_Judge::HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x109283f0
+void char_script_Judge::HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x109283f0 // FUNCTION: SHH360 0x82caf9c0
 { SCRIPT_CHARACTER_CONTEXT(char_script_Judge); if (!bHandled)
 	parent::HandleWoundDamageType(bHandled, attackerCharacterClass, weaponName, hitLocation, damageType, boneIndex, impactPos, impactNormal, powerLevel); }
 
@@ -153,7 +153,7 @@ void char_script_Judge::HandleWoundDamageType(bool& bHandled, EAICharClass& atta
 
 
 // TickStateManager
-void char_script_Judge::TickStateManager(float elapsed) // FUNCTION: SHH 0x10928440
+void char_script_Judge::TickStateManager(float elapsed) // FUNCTION: SHH 0x10928440 // STUB: SHH360 0x82cafa00
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Judge);
 
@@ -170,7 +170,7 @@ void char_script_Judge::TickStateManager(float elapsed) // FUNCTION: SHH 0x10928
 
 
 // UpdateVariables
-void char_script_Judge::UpdateVariables(float elapsed) // FUNCTION: SHH 0x109284c0
+void char_script_Judge::UpdateVariables(float elapsed) // FUNCTION: SHH 0x109284c0 // FUNCTION: SHH360 0x82cafa90
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Judge);
 	parent::UpdateVariables(elapsed);
@@ -182,7 +182,7 @@ void char_script_Judge::UpdateVariables(float elapsed) // FUNCTION: SHH 0x109284
 
 
 // ExecuteFirstScriptTick
-void char_script_Judge::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x109284f0
+void char_script_Judge::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x109284f0 // FUNCTION: SHH360 0x82cafa98
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Judge);
 	parent::ExecuteFirstScriptTick(elapsed);
@@ -193,7 +193,7 @@ void char_script_Judge::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0
 
 
 // ExecuteConditionalScripts
-void char_script_Judge::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x10928520
+void char_script_Judge::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x10928520 // FUNCTION: SHH360 0x82cafaa0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Judge);
 
@@ -227,4 +227,4 @@ void char_script_Judge::ExecuteConditionalScripts(float elapsed) // FUNCTION: SH
 
 
 // Deleting destructor frame differs around the inlined base destructors.
-// FUNCTION: SHH 0x10928990 ??_Gchar_script_Judge@@UAEPAXI@Z
+// FUNCTION: SHH 0x10928990 ??_Gchar_script_Judge@@UAEPAXI@Z // STUB: SHH360 0x82cafdf0

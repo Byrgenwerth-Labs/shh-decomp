@@ -119,14 +119,14 @@ char* tableEntry_Names[TABLEENTRY_number_of_enums] = {
 
 
 
-TReactionTable::TReactionTable() // FUNCTION: SHH 0x10704ad0
+TReactionTable::TReactionTable() // FUNCTION: SHH 0x10704ad0 // FUNCTION: SHH360 0x82688a88
 {
 	m_pTableData = 0;
 	pLockInfo = 0;
 }
 
 
-TReactionTable::~TReactionTable() // FUNCTION: SHH 0x10704b70
+TReactionTable::~TReactionTable() // FUNCTION: SHH 0x10704b70 // FUNCTION: SHH360 0x82688b50
 {
 	if (m_pTableData)
 	{
@@ -141,7 +141,7 @@ TReactionTable::~TReactionTable() // FUNCTION: SHH 0x10704b70
 }
 
 
-void TReactionTable::InitAfterLoad() // FUNCTION: SHH 0x10704c80
+void TReactionTable::InitAfterLoad() // FUNCTION: SHH 0x10704c80 // FUNCTION: SHH360 0x8268b130
 {
 	dSound.Clear();
 	int i = 0;
@@ -170,7 +170,7 @@ void TReactionTable::InitAfterLoad() // FUNCTION: SHH 0x10704c80
 
 
 
-bool TReactionTable::Detect(const TAttackCollision& attackData, TReaction& dst, unsigned int& testHitLocation, const TBitField<96>& testCategory, const TBitField<96>* pAttackerCategory, TArray<TString>& dAttackerClass, const TArray<TString>& dDefenderClass, const TAttackInfo* attackInfo, const TGReactionConditionChecker& aCondChecker) // FUNCTION: SHH 0x10704d80
+bool TReactionTable::Detect(const TAttackCollision& attackData, TReaction& dst, unsigned int& testHitLocation, const TBitField<96>& testCategory, const TBitField<96>* pAttackerCategory, TArray<TString>& dAttackerClass, const TArray<TString>& dDefenderClass, const TAttackInfo* attackInfo, const TGReactionConditionChecker& aCondChecker) // FUNCTION: SHH 0x10704d80 // STUB: SHH360 0x82689190
 {
 	int i;
 	int j;
@@ -698,7 +698,7 @@ bool TReactionTable::Detect(const TAttackCollision& attackData, TReaction& dst, 
 	return false;
 }
 
-short TReactionTable::Find_StringIndex(const TString& compare) const // FUNCTION: SHH 0x10706ef0
+short TReactionTable::Find_StringIndex(const TString& compare) const // FUNCTION: SHH 0x10706ef0 // FUNCTION: SHH360 0x82685878
 {
 	const char* pCompare = compare.GetBufPtr();
 	short l = 1;
@@ -736,7 +736,7 @@ short TReactionTable::Find_StringIndex(const TString& compare) const // FUNCTION
 	}
 }
 
-bool TReactionTable::ReCache(const char* baseFilename) // FUNCTION: SHH 0x107070c0
+bool TReactionTable::ReCache(const char* baseFilename) // FUNCTION: SHH 0x107070c0 // FUNCTION: SHH360 0x8268f3b8
 {
 	TReactionTable* pTable = NULL;
 	for (TReactionTable* pScan = g_pReactionTableList; pScan; pScan = pScan->pNext)
@@ -786,7 +786,7 @@ bool TReactionTable::ReCache(const char* baseFilename) // FUNCTION: SHH 0x107070
 	return true;
 }
 
-TReactionTable* TReactionTable::Cache(const char* baseFilename, int tableType) // FUNCTION: SHH 0x10707530
+TReactionTable* TReactionTable::Cache(const char* baseFilename, int tableType) // FUNCTION: SHH 0x10707530 // FUNCTION: SHH360 0x8268f100
 {
 	if (!baseFilename)
 		return NULL;
@@ -828,7 +828,7 @@ TReactionTable* TReactionTable::Cache(const char* baseFilename, int tableType) /
 	return pTable;
 }
 
-void TReactionTable::Uncache(TReactionTable* pTable, bool bDeleteIfNoRefs) // FUNCTION: SHH 0x107078b0
+void TReactionTable::Uncache(TReactionTable* pTable, bool bDeleteIfNoRefs) // FUNCTION: SHH 0x107078b0 // FUNCTION: SHH360 0x826859d8
 {
 	if (!pTable)
 		return;
@@ -969,14 +969,14 @@ void TReactionTable::Uncache(TReactionTable* pTable, bool bDeleteIfNoRefs) // FU
 
 
 
-inline reaction::TStringArray::TStringArray() : pStrTable(0) // FUNCTION: SHH 0x1070f3d0
+inline reaction::TStringArray::TStringArray() : pStrTable(0) // FUNCTION: SHH 0x1070f3d0 // FUNCTION: SHH360 0x82688148
 {
 }
-inline reaction::TStringArray::~TStringArray() // FUNCTION: SHH 0x1070f400
+inline reaction::TStringArray::~TStringArray() // FUNCTION: SHH 0x1070f400 // FUNCTION: SHH360 0x826881a8
 {
 	delete pStrTable;
 }
-inline void reaction::TStringArray::InitializeFromDelimitedData(const char* pInput, char* delimiter) // FUNCTION: SHH 0x1070f490
+inline void reaction::TStringArray::InitializeFromDelimitedData(const char* pInput, char* delimiter) // FUNCTION: SHH 0x1070f490 // FUNCTION: SHH360 0x8268aaa0
 {
 	pStrTable = new TStrTable(StrLen(pInput) + 1, 64);
 	int nString = TOpCharArray::GetDelimited_Count(pInput, delimiter);
@@ -990,7 +990,7 @@ inline void reaction::TStringArray::InitializeFromDelimitedData(const char* pInp
 		dEntry[i] = (*pStrTable)[idx];
 	}
 }
-inline void reaction::TStringArray::MustOwnData() // FUNCTION: SHH 0x1070f7d0
+inline void reaction::TStringArray::MustOwnData() // FUNCTION: SHH 0x1070f7d0 // STUB: SHH360 0x8268a7e8
 {
 	if (pStrTable)
 		return;
@@ -1006,7 +1006,7 @@ inline void reaction::TStringArray::MustOwnData() // FUNCTION: SHH 0x1070f7d0
 		dEntry[i] = (*pStrTable)[idx];
 	}
 }
-inline void reaction::TStringArray::RemoveChar(char ch, int index) // FUNCTION: SHH 0x1070f6d0
+inline void reaction::TStringArray::RemoveChar(char ch, int index) // FUNCTION: SHH 0x1070f6d0 // FUNCTION: SHH360 0x8268aca8
 {
 	MustOwnData();
 	for (int i = 0; i < dEntry.Length(); ++i)
@@ -1029,7 +1029,7 @@ inline void reaction::TStringArray::RemoveChar(char ch, int index) // FUNCTION: 
 	}
 }
 
-inline TSubtable_Rule::TSubtable_Rule() // FUNCTION: SHH 0x1070f9b0
+inline TSubtable_Rule::TSubtable_Rule() // FUNCTION: SHH 0x1070f9b0 // FUNCTION: SHH360 0x826881f8
 {
 	attackPowerLevel = 0;
 	attackRankFlags = 0;
@@ -1046,8 +1046,8 @@ inline TSubtable_Rule::TSubtable_Rule() // FUNCTION: SHH 0x1070f9b0
 	minRange = 0xffff; maxRange = 0xffff;
 	attackerAngleMin = 65535.0f; attackerAngleMax = 65535.0f;
 }
-inline TSubtable::TSubtable() : defaultHandler(false) {} // FUNCTION: SHH 0x1070feb0
-inline TSubtable::~TSubtable() { ClearAndDelete(dMove); ClearAndDelete(dRule); } // FUNCTION: SHH 0x1070ff20
+inline TSubtable::TSubtable() : defaultHandler(false) {} // FUNCTION: SHH 0x1070feb0 // FUNCTION: SHH360 0x826883d0
+inline TSubtable::~TSubtable() { ClearAndDelete(dMove); ClearAndDelete(dRule); } // FUNCTION: SHH 0x1070ff20 // FUNCTION: SHH360 0x8268b1e0
 
 static void GetIntPair(int* p1, int* p2, const char* sourceIn) // FUNCTION: SHH 0x1070c870 static GetIntPair
 {
@@ -1147,7 +1147,7 @@ static void GetIntTriplet(int* x, int* y, int* z, const char* sourceIn) // FUNCT
 	}
 }
 
-void TReactionTable::GetSoundEntry(TSubtable_Rule* pRule, TReactionRule& rule, const TString& baseFileName, TCSVTable& csv, TCSVStringTable& soundTable) // FUNCTION: SHH 0x10707990
+void TReactionTable::GetSoundEntry(TSubtable_Rule* pRule, TReactionRule& rule, const TString& baseFileName, TCSVTable& csv, TCSVStringTable& soundTable) // FUNCTION: SHH 0x10707990 // STUB: SHH360 0x82685da8
 {
 	if (StrICmp(*pRule->sound, "None") == 0)
 		rule.tbl_sound = (unsigned short)-1;
@@ -1160,7 +1160,7 @@ void TReactionTable::GetSoundEntry(TSubtable_Rule* pRule, TReactionRule& rule, c
 	rule.tbl_pitchVariation = pRule->pitchVariation;
 }
 
-TReactionTable* TReactionTable::LoadReactions(const TString& baseFilename, int tableType) // FUNCTION: SHH 0x10707a70
+TReactionTable* TReactionTable::LoadReactions(const TString& baseFilename, int tableType) // FUNCTION: SHH 0x10707a70 // STUB: SHH360 0x8268b558
 {
 
 
@@ -2309,7 +2309,7 @@ TReactionTable* TReactionTable::LoadReactions(const TString& baseFilename, int t
 	return pDst;
 }
 
-int TReactionTable::Constrain(int value, int min, int max, const char* desc) // FUNCTION: SHH 0x1070cb80
+int TReactionTable::Constrain(int value, int min, int max, const char* desc) // FUNCTION: SHH 0x1070cb80 // FUNCTION: SHH360 0x82685e90
 {
 	if (value >= min && value <= max)
 		return value;
@@ -2379,45 +2379,45 @@ int TReactionTable::Constrain(int value, int min, int max, const char* desc) // 
 
 
 
-// FUNCTION: SHH 0x10710b90 ??0?$TArray@PAUTSubtable_Move@@@@QAE@XZ
-// FUNCTION: SHH 0x10710c10 ??1?$TArray@PAUTSubtable_Move@@@@UAE@XZ
-// FUNCTION: SHH 0x10710d00 ?OnHeapSwitch@?$TArray@PAUTSubtable_Move@@@@UAEXXZ
-// FUNCTION: SHH 0x10710d40 ?OnHeapReset@?$TArray@PAUTSubtable_Move@@@@UAEXXZ
-// FUNCTION: SHH 0x10710e00 ?Add@?$TArray@PAUTSubtable_Move@@@@QAEHABQAUTSubtable_Move@@@Z
-// FUNCTION: SHH 0x10710f60 ??0?$TArray@PAUTSubtable_Rule@@@@QAE@XZ
-// FUNCTION: SHH 0x10710fe0 ??1?$TArray@PAUTSubtable_Rule@@@@UAE@XZ
-// FUNCTION: SHH 0x107110d0 ?OnHeapSwitch@?$TArray@PAUTSubtable_Rule@@@@UAEXXZ
-// FUNCTION: SHH 0x10711110 ?OnHeapReset@?$TArray@PAUTSubtable_Rule@@@@UAEXXZ
-// FUNCTION: SHH 0x107111d0 ?Add@?$TArray@PAUTSubtable_Rule@@@@QAEHABQAUTSubtable_Rule@@@Z
-// FUNCTION: SHH 0x107114f0 ??0?$TArray@PAUTSubtable@@@@QAE@XZ
-// FUNCTION: SHH 0x10711570 ??1?$TArray@PAUTSubtable@@@@UAE@XZ
-// FUNCTION: SHH 0x10711660 ?OnHeapSwitch@?$TArray@PAUTSubtable@@@@UAEXXZ
-// FUNCTION: SHH 0x107116a0 ?OnHeapReset@?$TArray@PAUTSubtable@@@@UAEXXZ
-// FUNCTION: SHH 0x10711760 ?Add@?$TArray@PAUTSubtable@@@@QAEHABQAUTSubtable@@@Z
-// FUNCTION: SHH 0x10711e30 ??_G?$TArray@PAUTSubtable_Move@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10711e70 ??_G?$TArray@PAUTSubtable_Rule@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10711eb0 ??_E?$TArray@PAUTSubtable@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x107129d0 ?Clear@?$TArray@PAUTSubtable_Move@@@@QAEXXZ
-// FUNCTION: SHH 0x10712a50 ?At@?$TArray@PAUTSubtable_Move@@@@QAEAAPAUTSubtable_Move@@H@Z
-// FUNCTION: SHH 0x10712b40 ?Expand@?$TArray@PAUTSubtable_Move@@@@AAEXH@Z
-// FUNCTION: SHH 0x10712be0 ?MoveToNewBuffer@?$TArray@PAUTSubtable_Move@@@@AAEXXZ
-// FUNCTION: SHH 0x10712c90 ?Clear@?$TArray@PAUTSubtable_Rule@@@@QAEXXZ
-// FUNCTION: SHH 0x10712d10 ?At@?$TArray@PAUTSubtable_Rule@@@@QAEAAPAUTSubtable_Rule@@H@Z
-// FUNCTION: SHH 0x10712e00 ?Expand@?$TArray@PAUTSubtable_Rule@@@@AAEXH@Z
-// FUNCTION: SHH 0x10712ea0 ?MoveToNewBuffer@?$TArray@PAUTSubtable_Rule@@@@AAEXXZ
-// FUNCTION: SHH 0x10712f50 ?Clear@?$TArray@PAUTSubtable@@@@QAEXXZ
-// FUNCTION: SHH 0x10712fd0 ?At@?$TArray@PAUTSubtable@@@@QAEAAPAUTSubtable@@H@Z
-// FUNCTION: SHH 0x107130c0 ?Expand@?$TArray@PAUTSubtable@@@@AAEXH@Z
-// FUNCTION: SHH 0x10713160 ?MoveToNewBuffer@?$TArray@PAUTSubtable@@@@AAEXXZ
-// FUNCTION: SHH 0x107137c0 ?SetAllocLength@?$TArray@PAUTSubtable_Move@@@@QAEXH@Z
-// FUNCTION: SHH 0x10713970 ?Allocate@?$TArray@PAUTSubtable_Move@@@@CAPAPAUTSubtable_Move@@H@Z
-// FUNCTION: SHH 0x107139c0 ?SetAllocLength@?$TArray@PAUTSubtable_Rule@@@@QAEXH@Z
-// FUNCTION: SHH 0x10713b70 ?Allocate@?$TArray@PAUTSubtable_Rule@@@@CAPAPAUTSubtable_Rule@@H@Z
-// FUNCTION: SHH 0x10713bc0 ?SetAllocLength@?$TArray@PAUTSubtable@@@@QAEXH@Z
-// FUNCTION: SHH 0x10713d70 ?Allocate@?$TArray@PAUTSubtable@@@@CAPAPAUTSubtable@@H@Z
-// FUNCTION: SHH 0x10713e90 ?Erase@?$TArray@PAUTSubtable_Move@@@@QAEXPAPAUTSubtable_Move@@0@Z
-// FUNCTION: SHH 0x10713f70 ?Erase@?$TArray@PAUTSubtable_Rule@@@@QAEXPAPAUTSubtable_Rule@@0@Z
-// FUNCTION: SHH 0x10714050 ?Erase@?$TArray@PAUTSubtable@@@@QAEXPAPAUTSubtable@@0@Z
+// FUNCTION: SHH 0x10710b90 ??0?$TArray@PAUTSubtable_Move@@@@QAE@XZ // FUNCTION: SHH360 0x826861a0
+// FUNCTION: SHH 0x10710c10 ??1?$TArray@PAUTSubtable_Move@@@@UAE@XZ // FUNCTION: SHH360 0x82687400
+// FUNCTION: SHH 0x10710d00 ?OnHeapSwitch@?$TArray@PAUTSubtable_Move@@@@UAEXXZ // FUNCTION: SHH360 0x826861f8
+// FUNCTION: SHH 0x10710d40 ?OnHeapReset@?$TArray@PAUTSubtable_Move@@@@UAEXXZ // FUNCTION: SHH360 0x82687478
+// FUNCTION: SHH 0x10710e00 ?Add@?$TArray@PAUTSubtable_Move@@@@QAEHABQAUTSubtable_Move@@@Z // FUNCTION: SHH360 0x82688bd0
+// FUNCTION: SHH 0x10710f60 ??0?$TArray@PAUTSubtable_Rule@@@@QAE@XZ // FUNCTION: SHH360 0x82686220
+// FUNCTION: SHH 0x10710fe0 ??1?$TArray@PAUTSubtable_Rule@@@@UAE@XZ // FUNCTION: SHH360 0x826874e0
+// FUNCTION: SHH 0x107110d0 ?OnHeapSwitch@?$TArray@PAUTSubtable_Rule@@@@UAEXXZ // FUNCTION: SHH360 0x82686278
+// FUNCTION: SHH 0x10711110 ?OnHeapReset@?$TArray@PAUTSubtable_Rule@@@@UAEXXZ // FUNCTION: SHH360 0x82687558
+// FUNCTION: SHH 0x107111d0 ?Add@?$TArray@PAUTSubtable_Rule@@@@QAEHABQAUTSubtable_Rule@@@Z // FUNCTION: SHH360 0x82688cb0
+// FUNCTION: SHH 0x107114f0 ??0?$TArray@PAUTSubtable@@@@QAE@XZ // FUNCTION: SHH360 0x826862a0
+// FUNCTION: SHH 0x10711570 ??1?$TArray@PAUTSubtable@@@@UAE@XZ // FUNCTION: SHH360 0x826875c0
+// FUNCTION: SHH 0x10711660 ?OnHeapSwitch@?$TArray@PAUTSubtable@@@@UAEXXZ // FUNCTION: SHH360 0x826862f8
+// FUNCTION: SHH 0x107116a0 ?OnHeapReset@?$TArray@PAUTSubtable@@@@UAEXXZ // FUNCTION: SHH360 0x82687638
+// FUNCTION: SHH 0x10711760 ?Add@?$TArray@PAUTSubtable@@@@QAEHABQAUTSubtable@@@Z // FUNCTION: SHH360 0x82688d90
+// FUNCTION: SHH 0x10711e30 ??_G?$TArray@PAUTSubtable_Move@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82687740
+// FUNCTION: SHH 0x10711e70 ??_G?$TArray@PAUTSubtable_Rule@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82687790
+// FUNCTION: SHH 0x10711eb0 ??_E?$TArray@PAUTSubtable@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826877e0
+// FUNCTION: SHH 0x107129d0 ?Clear@?$TArray@PAUTSubtable_Move@@@@QAEXXZ // FUNCTION: SHH360 0x82687a38
+// FUNCTION: SHH 0x10712a50 ?At@?$TArray@PAUTSubtable_Move@@@@QAEAAPAUTSubtable_Move@@H@Z // FUNCTION: SHH360 0x82686520
+// FUNCTION: SHH 0x10712b40 ?Expand@?$TArray@PAUTSubtable_Move@@@@AAEXH@Z // STUB: SHH360 0x82688700
+// FUNCTION: SHH 0x10712be0 ?MoveToNewBuffer@?$TArray@PAUTSubtable_Move@@@@AAEXXZ // FUNCTION: SHH360 0x82687a80
+// FUNCTION: SHH 0x10712c90 ?Clear@?$TArray@PAUTSubtable_Rule@@@@QAEXXZ // FUNCTION: SHH360 0x82687b10
+// FUNCTION: SHH 0x10712d10 ?At@?$TArray@PAUTSubtable_Rule@@@@QAEAAPAUTSubtable_Rule@@H@Z // FUNCTION: SHH360 0x826865c8
+// FUNCTION: SHH 0x10712e00 ?Expand@?$TArray@PAUTSubtable_Rule@@@@AAEXH@Z // STUB: SHH360 0x826887a8
+// FUNCTION: SHH 0x10712ea0 ?MoveToNewBuffer@?$TArray@PAUTSubtable_Rule@@@@AAEXXZ // FUNCTION: SHH360 0x82687b58
+// FUNCTION: SHH 0x10712f50 ?Clear@?$TArray@PAUTSubtable@@@@QAEXXZ // FUNCTION: SHH360 0x82687be8
+// FUNCTION: SHH 0x10712fd0 ?At@?$TArray@PAUTSubtable@@@@QAEAAPAUTSubtable@@H@Z // FUNCTION: SHH360 0x82686670
+// FUNCTION: SHH 0x107130c0 ?Expand@?$TArray@PAUTSubtable@@@@AAEXH@Z // STUB: SHH360 0x82688850
+// FUNCTION: SHH 0x10713160 ?MoveToNewBuffer@?$TArray@PAUTSubtable@@@@AAEXXZ // FUNCTION: SHH360 0x82687c30
+// FUNCTION: SHH 0x107137c0 ?SetAllocLength@?$TArray@PAUTSubtable_Move@@@@QAEXH@Z // FUNCTION: SHH360 0x82687d10
+// FUNCTION: SHH 0x10713970 ?Allocate@?$TArray@PAUTSubtable_Move@@@@CAPAPAUTSubtable_Move@@H@Z // FUNCTION: SHH360 0x82686760
+// FUNCTION: SHH 0x107139c0 ?SetAllocLength@?$TArray@PAUTSubtable_Rule@@@@QAEXH@Z // FUNCTION: SHH360 0x82687e28
+// FUNCTION: SHH 0x10713b70 ?Allocate@?$TArray@PAUTSubtable_Rule@@@@CAPAPAUTSubtable_Rule@@H@Z // FUNCTION: SHH360 0x82686790
+// FUNCTION: SHH 0x10713bc0 ?SetAllocLength@?$TArray@PAUTSubtable@@@@QAEXH@Z // FUNCTION: SHH360 0x82687f40
+// FUNCTION: SHH 0x10713d70 ?Allocate@?$TArray@PAUTSubtable@@@@CAPAPAUTSubtable@@H@Z // FUNCTION: SHH360 0x826867c0
+// FUNCTION: SHH 0x10713e90 ?Erase@?$TArray@PAUTSubtable_Move@@@@QAEXPAPAUTSubtable_Move@@0@Z // FUNCTION: SHH360 0x82686ef0
+// FUNCTION: SHH 0x10713f70 ?Erase@?$TArray@PAUTSubtable_Rule@@@@QAEXPAPAUTSubtable_Rule@@0@Z // FUNCTION: SHH360 0x82686fb8
+// FUNCTION: SHH 0x10714050 ?Erase@?$TArray@PAUTSubtable@@@@QAEXPAPAUTSubtable@@0@Z // FUNCTION: SHH360 0x82687080
 
 template TArray<TSubtable_Move*>::TArray();
 template TArray<TSubtable_Move*>::~TArray();
@@ -2455,87 +2455,87 @@ template TSubtable** TArray<TSubtable*>::Allocate(int);
 template void TArray<TSubtable_Move*>::Erase(TSubtable_Move**, TSubtable_Move**);
 template void TArray<TSubtable_Rule*>::Erase(TSubtable_Rule**, TSubtable_Rule**);
 template void TArray<TSubtable*>::Erase(TSubtable**, TSubtable**);
-// FUNCTION: SHH 0x1070fe00 ??0TReactionRule@@QAE@XZ
-// FUNCTION: SHH 0x107119e0 ??0TReactionRule@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x10711ef0 ??1TSubtable_Rule@@QAE@XZ
+// FUNCTION: SHH 0x1070fe00 ??0TReactionRule@@QAE@XZ // FUNCTION: SHH360 0x826871c0
+// FUNCTION: SHH 0x107119e0 ??0TReactionRule@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82686b90
+// FUNCTION: SHH 0x10711ef0 ??1TSubtable_Rule@@QAE@XZ // FUNCTION: SHH360 0x82688598
 
-// FUNCTION: SHH 0x10710040 ??0?$TArray@UTReactionRule@@@@QAE@XZ
+// FUNCTION: SHH 0x10710040 ??0?$TArray@UTReactionRule@@@@QAE@XZ // FUNCTION: SHH360 0x826860a8
 template TArray<TReactionRule>::TArray();
-// FUNCTION: SHH 0x107100c0 ??1?$TArray@UTReactionRule@@@@UAE@XZ
+// FUNCTION: SHH 0x107100c0 ??1?$TArray@UTReactionRule@@@@UAE@XZ // FUNCTION: SHH360 0x82687240
 template TArray<TReactionRule>::~TArray();
-// FUNCTION: SHH 0x107101d0 ??4?$TArray@UTReactionRule@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x107101d0 ??4?$TArray@UTReactionRule@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8268f328
 template TArray<TReactionRule>& TArray<TReactionRule>::operator=(TArray<TReactionRule> const&);
-// FUNCTION: SHH 0x107102b0 ?OnHeapSwitch@?$TArray@UTReactionRule@@@@UAEXXZ
+// FUNCTION: SHH 0x107102b0 ?OnHeapSwitch@?$TArray@UTReactionRule@@@@UAEXXZ // FUNCTION: SHH360 0x82686100
 template void TArray<TReactionRule>::OnHeapSwitch();
-// FUNCTION: SHH 0x107102f0 ?OnHeapReset@?$TArray@UTReactionRule@@@@UAEXXZ
+// FUNCTION: SHH 0x107102f0 ?OnHeapReset@?$TArray@UTReactionRule@@@@UAEXXZ // FUNCTION: SHH360 0x826872b8
 template void TArray<TReactionRule>::OnHeapReset();
-// FUNCTION: SHH 0x107103d0 ?Add@?$TArray@UTReactionRule@@@@QAEHABUTReactionRule@@@Z
+// FUNCTION: SHH 0x107103d0 ?Add@?$TArray@UTReactionRule@@@@QAEHABUTReactionRule@@@Z // FUNCTION: SHH360 0x8268b288
 template int TArray<TReactionRule>::Add(TReactionRule const&);
-// FUNCTION: SHH 0x10710630 ??0?$TArray@UTReactionSubtable@@@@QAE@XZ
+// FUNCTION: SHH 0x10710630 ??0?$TArray@UTReactionSubtable@@@@QAE@XZ // FUNCTION: SHH360 0x82686120
 template TArray<TReactionSubtable>::TArray();
-// FUNCTION: SHH 0x107106b0 ??1?$TArray@UTReactionSubtable@@@@UAE@XZ
+// FUNCTION: SHH 0x107106b0 ??1?$TArray@UTReactionSubtable@@@@UAE@XZ // FUNCTION: SHH360 0x82687320
 template TArray<TReactionSubtable>::~TArray();
-// FUNCTION: SHH 0x107107c0 ??4?$TArray@UTReactionSubtable@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x107107c0 ??4?$TArray@UTReactionSubtable@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8268f008
 template TArray<TReactionSubtable>& TArray<TReactionSubtable>::operator=(TArray<TReactionSubtable> const&);
-// FUNCTION: SHH 0x107108a0 ?OnHeapSwitch@?$TArray@UTReactionSubtable@@@@UAEXXZ
+// FUNCTION: SHH 0x107108a0 ?OnHeapSwitch@?$TArray@UTReactionSubtable@@@@UAEXXZ // FUNCTION: SHH360 0x82686178
 template void TArray<TReactionSubtable>::OnHeapSwitch();
-// FUNCTION: SHH 0x107108e0 ?OnHeapReset@?$TArray@UTReactionSubtable@@@@UAEXXZ
+// FUNCTION: SHH 0x107108e0 ?OnHeapReset@?$TArray@UTReactionSubtable@@@@UAEXXZ // FUNCTION: SHH360 0x82687398
 template void TArray<TReactionSubtable>::OnHeapReset();
-// FUNCTION: SHH 0x107109c0 ?Add@?$TArray@UTReactionSubtable@@@@QAEHABUTReactionSubtable@@@Z
+// FUNCTION: SHH 0x107109c0 ?Add@?$TArray@UTReactionSubtable@@@@QAEHABUTReactionSubtable@@@Z // FUNCTION: SHH360 0x8268ae08
 template int TArray<TReactionSubtable>::Add(TReactionSubtable const&);
-// FUNCTION: SHH 0x10711330 ??$ClearAndDelete@U?$TArray@PAUTSubtable_Move@@@@@@YAXAAU?$TArray@PAUTSubtable_Move@@@@@Z
+// FUNCTION: SHH 0x10711330 ??$ClearAndDelete@U?$TArray@PAUTSubtable_Move@@@@@@YAXAAU?$TArray@PAUTSubtable_Move@@@@@Z // FUNCTION: SHH360 0x82688450
 template void ClearAndDelete<TArray<TSubtable_Move*> >(TArray<TSubtable_Move*>&);
-// FUNCTION: SHH 0x10711410 ??$ClearAndDelete@U?$TArray@PAUTSubtable_Rule@@@@@@YAXAAU?$TArray@PAUTSubtable_Rule@@@@@Z
+// FUNCTION: SHH 0x10711410 ??$ClearAndDelete@U?$TArray@PAUTSubtable_Rule@@@@@@YAXAAU?$TArray@PAUTSubtable_Rule@@@@@Z // FUNCTION: SHH360 0x8268aee8
 template void ClearAndDelete<TArray<TSubtable_Rule*> >(TArray<TSubtable_Rule*>&);
-// FUNCTION: SHH 0x107118c0 ??$ClearAndDelete@U?$TArray@PAUTSubtable@@@@@@YAXAAU?$TArray@PAUTSubtable@@@@@Z
+// FUNCTION: SHH 0x107118c0 ??$ClearAndDelete@U?$TArray@PAUTSubtable@@@@@@YAXAAU?$TArray@PAUTSubtable@@@@@Z // FUNCTION: SHH360 0x8268b348
 template void ClearAndDelete<TArray<TSubtable*> >(TArray<TSubtable*>&);
-// FUNCTION: SHH 0x107119a0 ??_E?$TArray@UTReactionRule@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10711df0 ??_E?$TArray@UTReactionSubtable@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10712000 ?Reset@?$TArray@UTReactionRule@@@@QAEXXZ
+// FUNCTION: SHH 0x107119a0 ??_E?$TArray@UTReactionRule@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826876a0
+// FUNCTION: SHH 0x10711df0 ??_E?$TArray@UTReactionSubtable@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826876f0
+// FUNCTION: SHH 0x10712000 ?Reset@?$TArray@UTReactionRule@@@@QAEXXZ // FUNCTION: SHH360 0x82687830
 template void TArray<TReactionRule>::Reset();
-// FUNCTION: SHH 0x107120e0 ?At@?$TArray@UTReactionRule@@@@QAEAAUTReactionRule@@H@Z
+// FUNCTION: SHH 0x107120e0 ?At@?$TArray@UTReactionRule@@@@QAEAAUTReactionRule@@H@Z // FUNCTION: SHH360 0x826863b0
 template TReactionRule& TArray<TReactionRule>::At(int);
-// FUNCTION: SHH 0x107121e0 ?Add@?$TArray@UTReactionRule@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x107121e0 ?Add@?$TArray@UTReactionRule@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x8268f098
 template void TArray<TReactionRule>::Add(TArray<TReactionRule> const&);
-// FUNCTION: SHH 0x10712280 ?Erase@?$TArray@UTReactionRule@@@@QAEXPAUTReactionRule@@0@Z
+// FUNCTION: SHH 0x10712280 ?Erase@?$TArray@UTReactionRule@@@@QAEXPAUTReactionRule@@0@Z // FUNCTION: SHH360 0x82687898
 template void TArray<TReactionRule>::Erase(TReactionRule*, TReactionRule*);
-// FUNCTION: SHH 0x10712390 ?Expand@?$TArray@UTReactionRule@@@@AAEXH@Z
+// FUNCTION: SHH 0x10712390 ?Expand@?$TArray@UTReactionRule@@@@AAEXH@Z // STUB: SHH360 0x8268b030
 template void TArray<TReactionRule>::Expand(int);
-// FUNCTION: SHH 0x10712430 ?MoveToNewBuffer@?$TArray@UTReactionRule@@@@AAEXXZ
+// FUNCTION: SHH 0x10712430 ?MoveToNewBuffer@?$TArray@UTReactionRule@@@@AAEXXZ // FUNCTION: SHH360 0x82688ec0
 template void TArray<TReactionRule>::MoveToNewBuffer();
-// FUNCTION: SHH 0x107124b0 ?Reset@?$TArray@UTReactionSubtable@@@@QAEXXZ
+// FUNCTION: SHH 0x107124b0 ?Reset@?$TArray@UTReactionSubtable@@@@QAEXXZ // FUNCTION: SHH360 0x82687930
 template void TArray<TReactionSubtable>::Reset();
-// FUNCTION: SHH 0x10712590 ?At@?$TArray@UTReactionSubtable@@@@QAEAAUTReactionSubtable@@H@Z
+// FUNCTION: SHH 0x10712590 ?At@?$TArray@UTReactionSubtable@@@@QAEAAUTReactionSubtable@@H@Z // FUNCTION: SHH360 0x82686478
 template TReactionSubtable& TArray<TReactionSubtable>::At(int);
-// FUNCTION: SHH 0x10712690 ?Add@?$TArray@UTReactionSubtable@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x10712690 ?Add@?$TArray@UTReactionSubtable@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x8268b4b0
 template void TArray<TReactionSubtable>::Add(TArray<TReactionSubtable> const&);
-// FUNCTION: SHH 0x10712730 ?Erase@?$TArray@UTReactionSubtable@@@@QAEXPAUTReactionSubtable@@0@Z
+// FUNCTION: SHH 0x10712730 ?Erase@?$TArray@UTReactionSubtable@@@@QAEXPAUTReactionSubtable@@0@Z // FUNCTION: SHH360 0x82687998
 template void TArray<TReactionSubtable>::Erase(TReactionSubtable*, TReactionSubtable*);
-// FUNCTION: SHH 0x10712850 ?Expand@?$TArray@UTReactionSubtable@@@@AAEXH@Z
+// FUNCTION: SHH 0x10712850 ?Expand@?$TArray@UTReactionSubtable@@@@AAEXH@Z // STUB: SHH360 0x82688f50
 template void TArray<TReactionSubtable>::Expand(int);
-// FUNCTION: SHH 0x107128f0 ?MoveToNewBuffer@?$TArray@UTReactionSubtable@@@@AAEXXZ
+// FUNCTION: SHH 0x107128f0 ?MoveToNewBuffer@?$TArray@UTReactionSubtable@@@@AAEXXZ // FUNCTION: SHH360 0x82688680
 template void TArray<TReactionSubtable>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10713210 ?SetAllocLength@?$TArray@UTReactionRule@@@@QAEXH@Z
+// FUNCTION: SHH 0x10713210 ?SetAllocLength@?$TArray@UTReactionRule@@@@QAEXH@Z // FUNCTION: SHH360 0x82688ff8
 template void TArray<TReactionRule>::SetAllocLength(int);
-// FUNCTION: SHH 0x10713380 ?Allocate@?$TArray@UTReactionRule@@@@CAPAUTReactionRule@@H@Z
+// FUNCTION: SHH 0x10713380 ?Allocate@?$TArray@UTReactionRule@@@@CAPAUTReactionRule@@H@Z // FUNCTION: SHH360 0x82686700
 template TReactionRule* TArray<TReactionRule>::Allocate(int);
-// FUNCTION: SHH 0x107133d0 ??$Add@PBUTReactionRule@@@?$TArray@UTReactionRule@@@@QAEXPBUTReactionRule@@0@Z
+// FUNCTION: SHH 0x107133d0 ??$Add@PBUTReactionRule@@@?$TArray@UTReactionRule@@@@QAEXPBUTReactionRule@@0@Z // FUNCTION: SHH360 0x8268b518
 template void TArray<TReactionRule>::Add<TReactionRule const*>(TReactionRule const*, TReactionRule const*);
-// FUNCTION: SHH 0x107134e0 ?SetAllocLength@?$TArray@UTReactionSubtable@@@@QAEXH@Z
+// FUNCTION: SHH 0x107134e0 ?SetAllocLength@?$TArray@UTReactionSubtable@@@@QAEXH@Z // FUNCTION: SHH360 0x82688948
 template void TArray<TReactionSubtable>::SetAllocLength(int);
-// FUNCTION: SHH 0x10713730 ?Allocate@?$TArray@UTReactionSubtable@@@@CAPAUTReactionSubtable@@H@Z
+// FUNCTION: SHH 0x10713730 ?Allocate@?$TArray@UTReactionSubtable@@@@CAPAUTReactionSubtable@@H@Z // FUNCTION: SHH360 0x82686730
 template TReactionSubtable* TArray<TReactionSubtable>::Allocate(int);
-// FUNCTION: SHH 0x10713780 ??$Add@PBUTReactionSubtable@@@?$TArray@UTReactionSubtable@@@@QAEXPBUTReactionSubtable@@0@Z
+// FUNCTION: SHH 0x10713780 ??$Add@PBUTReactionSubtable@@@?$TArray@UTReactionSubtable@@@@QAEXPBUTReactionSubtable@@0@Z // FUNCTION: SHH360 0x8268b0f0
 template void TArray<TReactionSubtable>::Add<TReactionSubtable const*>(TReactionSubtable const*, TReactionSubtable const*);
 
-void TReactionTable::Term() // FUNCTION: SHH 0x1070cc40
+void TReactionTable::Term() // FUNCTION: SHH 0x1070cc40 // FUNCTION: SHH360 0x82685f48
 {
 	g_pReactionTableList = 0;
 }
-// FUNCTION: SHH 0x1070ece0 ??_GTReactionGenericTable@@UAEPAXI@Z
-// FUNCTION: SHH 0x1070ed30 ??_GTReactionTable@@UAEPAXI@Z
+// FUNCTION: SHH 0x1070ece0 ??_GTReactionGenericTable@@UAEPAXI@Z // FUNCTION: SHH360 0x82686b20
+// FUNCTION: SHH 0x1070ed30 ??_GTReactionTable@@UAEPAXI@Z // FUNCTION: SHH360 0x82689140
 
-// FUNCTION: SHH 0x10713410 ??$UninitializedCopy@PAUTReactionRule@@PAU1@@opt@@YAXPAUTReactionRule@@00@Z
-// FUNCTION: SHH 0x10713dc0 ??$Move@PAUTReactionRule@@PAU1@@opt@@YAXPAUTReactionRule@@00@Z
-// FUNCTION: SHH 0x1070ffb0 ?Unset@?$TBitField@$0GA@@@QAEXI@Z
+// FUNCTION: SHH 0x10713410 ??$UninitializedCopy@PAUTReactionRule@@PAU1@@opt@@YAXPAUTReactionRule@@00@Z // FUNCTION: SHH360 0x826888f8
+// FUNCTION: SHH 0x10713dc0 ??$Move@PAUTReactionRule@@PAU1@@opt@@YAXPAUTReactionRule@@00@Z // FUNCTION: SHH360 0x82688a38
+// FUNCTION: SHH 0x1070ffb0 ?Unset@?$TBitField@$0GA@@@QAEXI@Z // STUB: SHH360 0x82685f98
 template void TBitField<96>::Unset(unsigned int);

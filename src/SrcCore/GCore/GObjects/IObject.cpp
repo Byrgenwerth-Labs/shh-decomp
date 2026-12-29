@@ -139,7 +139,7 @@ enum { MANAGERFLAG_UNK4000 = 0x4000 };
 
 
 
-INSTANCE_IMPLEMENT(IObject, IInstance) // FUNCTION: SHH 0x10339370 // FUNCTION: SHH 0x10339380 // FUNCTION: SHH 0x10339390 // FUNCTION: SHH 0x103393a0 // FUNCTION: SHH 0x103393b0
+INSTANCE_IMPLEMENT(IObject, IInstance) // FUNCTION: SHH 0x10339370 // FUNCTION: SHH 0x10339380 // FUNCTION: SHH 0x10339390 // FUNCTION: SHH 0x103393a0 // FUNCTION: SHH 0x103393b0 // STUB: SHH360 0x823fe640 // STUB: SHH360 0x823fe650 // STUB: SHH360 0x823fe660 // STUB: SHH360 0x823fe668 // STUB: SHH360 0x823fe678
 
 
 
@@ -165,7 +165,7 @@ INSTANCE_IMPLEMENT(IObject, IInstance) // FUNCTION: SHH 0x10339370 // FUNCTION: 
 
 
 
-IObject::IObject() // FUNCTION: SHH 0x103393f0
+IObject::IObject() // FUNCTION: SHH 0x103393f0 // STUB: SHH360 0x82406db0
 	: m_pClassSpawnedBy(0), m_bDisallowBlocking(true), m_pNavMeshBlocker(0), m_initialized(false), m_fTickDuringStreamedCinematic(false), m_WasTickingWhenDisabled(false), m_health(0.0f), m_DEBUG_TriggerFilter(0), m_pMatrixRelativeToParent(0), m_registeredWithObjectManager(false), m_fPlayingCinematic(false)
 {
 	m_fadeOpacity = 1.0f;
@@ -239,7 +239,7 @@ IObject::IObject() // FUNCTION: SHH 0x103393f0
 
 
 
-TObjectTickData::TObjectTickData() // FUNCTION: SHH 0x10339ca0
+TObjectTickData::TObjectTickData() // FUNCTION: SHH 0x10339ca0 // STUB: SHH360 0x823fe6a8
 {
 	m_instantaniousVelocity.Zero();
 	m_averagevelocity.Zero();
@@ -247,7 +247,7 @@ TObjectTickData::TObjectTickData() // FUNCTION: SHH 0x10339ca0
 	m_oldLocation.x = 1.0e38f;
 }
 
-IObject::~IObject() // FUNCTION: SHH 0x10339d60
+IObject::~IObject() // FUNCTION: SHH 0x10339d60 // STUB: SHH360 0x82407148
 {
 	GetScriptDef()->Object_Remove(this);
 
@@ -296,7 +296,7 @@ IObject::~IObject() // FUNCTION: SHH 0x10339d60
 }
 
 
-void IObject::Set_FadeOpacity(float opacity, TArray<IObject *>* pdLinkedObjects) // FUNCTION: SHH 0x1033a100
+void IObject::Set_FadeOpacity(float opacity, TArray<IObject *>* pdLinkedObjects) // FUNCTION: SHH 0x1033a100 // STUB: SHH360 0x824072f0
 {
 	if (pdLinkedObjects)
 	{
@@ -318,12 +318,12 @@ void IObject::Set_FadeOpacity(float opacity, TArray<IObject *>* pdLinkedObjects)
 	m_fadeOpacity = opacity;
 }
 
-void IObject::Object_Add() // FUNCTION: SHH 0x1033a1c0
+void IObject::Object_Add() // FUNCTION: SHH 0x1033a1c0 // STUB: SHH360 0x823fe788
 {
 	GetScriptDef()->Object_Add(this);
 }
 
-void IObject::Object_Remove() // FUNCTION: SHH 0x1033a200
+void IObject::Object_Remove() // FUNCTION: SHH 0x1033a200 // STUB: SHH360 0x823fe7d8
 {
 	if (!Mem_DataIsInGlobalHeap(m_pObjectTickData))
 	{
@@ -332,12 +332,12 @@ void IObject::Object_Remove() // FUNCTION: SHH 0x1033a200
 	}
 }
 
-void IObject::Object_QueryList(TArray<IObject*>& aObjectList, bool bIncludeChildren) // FUNCTION: SHH 0x1033a250
+void IObject::Object_QueryList(TArray<IObject*>& aObjectList, bool bIncludeChildren) // FUNCTION: SHH 0x1033a250 // STUB: SHH360 0x823fe828
 {
 	GetScriptDef()->Object_QueryList(aObjectList, bIncludeChildren);
 }
 
-void IObject::Object_QueryList(TArray<IObject*>& aObjectList, TTypeInfoPrim runTimeTypeID, bool bIncludeChildren) // FUNCTION: SHH 0x1033a290
+void IObject::Object_QueryList(TArray<IObject*>& aObjectList, TTypeInfoPrim runTimeTypeID, bool bIncludeChildren) // FUNCTION: SHH 0x1033a290 // STUB: SHH360 0x823fe888
 {
 	TScriptDef* pDef = TInstanceManager::FindScriptDef(runTimeTypeID);
 	if (!pDef)
@@ -346,20 +346,20 @@ void IObject::Object_QueryList(TArray<IObject*>& aObjectList, TTypeInfoPrim runT
 	}
 	pDef->Object_QueryList(aObjectList, bIncludeChildren);
 }
-void IObject::Object_QueryList(TArray<IObject *>& aObjectList, TScriptDef* pDef, bool bIncludeChildren) // FUNCTION: SHH 0x1033a2e0
+void IObject::Object_QueryList(TArray<IObject *>& aObjectList, TScriptDef* pDef, bool bIncludeChildren) // FUNCTION: SHH 0x1033a2e0 // STUB: SHH360 0x823fe8e8
 {
 	ASSERT(pDef);
 	pDef->Object_QueryList(aObjectList, bIncludeChildren);
 }
 
-void IObject::SetManagerFlags(unsigned int newManagerFlags) // FUNCTION: SHH 0x1033a330
+void IObject::SetManagerFlags(unsigned int newManagerFlags) // FUNCTION: SHH 0x1033a330 // STUB: SHH360 0x823fe948
 {
 	managerFlags = newManagerFlags;
 	TGO::Object_UpdateManagerFlags(this, false);
 }
 
 
-TGMMesh* IObject::Mesh() // FUNCTION: SHH 0x1033a360
+TGMMesh* IObject::Mesh() // FUNCTION: SHH 0x1033a360 // STUB: SHH360 0x823fe958
 {
 	TGMMeshSpec* spec = 0;
 	TGMMesh* mesh = 0;
@@ -397,7 +397,7 @@ void IObject::SlayEd_Transform(TMatrix4x4& tm) // FUNCTION: SHH 0x1033abb0
 
 
 
-void IObject::SetupNavMeshOccupier() // FUNCTION: SHH 0x1033abf0
+void IObject::SetupNavMeshOccupier() // FUNCTION: SHH 0x1033abf0 // STUB: SHH360 0x823fe9c0
 {
 	if (m_pNavMeshBlocker)
 		return;
@@ -425,12 +425,12 @@ void IObject::SetupNavMeshOccupier() // FUNCTION: SHH 0x1033abf0
 
 }
 
-bool IObject::InitRequest() // FUNCTION: SHH 0x1033ada0
+bool IObject::InitRequest() // FUNCTION: SHH 0x1033ada0 // STUB: SHH360 0x823feb08
 {
 	return Init();
 }
 
-bool IObject::Init() // FUNCTION: SHH 0x1033adc0
+bool IObject::Init() // FUNCTION: SHH 0x1033adc0 // STUB: SHH360 0x82404610
 {
 
 	m_matrix.Normalize();
@@ -504,7 +504,7 @@ bool IObject::Init() // FUNCTION: SHH 0x1033adc0
 
 	return true;
 }
-void IObject::SetRenderEnabled(bool value) // FUNCTION: SHH 0x1033b040
+void IObject::SetRenderEnabled(bool value) // FUNCTION: SHH 0x1033b040 // STUB: SHH360 0x824022a0
 {
 	TGMMesh* pMesh = Mesh();
 	if (pMesh && pMesh->m_pModel.IsPtrValid())
@@ -512,7 +512,7 @@ void IObject::SetRenderEnabled(bool value) // FUNCTION: SHH 0x1033b040
 }
 
 
-void IObject::InitInLevel() // FUNCTION: SHH 0x1033b0f0
+void IObject::InitInLevel() // FUNCTION: SHH 0x1033b0f0 // STUB: SHH360 0x824023c0
 {
 	if (m_pCinematics) m_pCinematics->InitInLevel();
 
@@ -536,13 +536,13 @@ void IObject::InitInLevel() // FUNCTION: SHH 0x1033b0f0
 	}
 }
 
-void IObject::PreFirstFrame() // FUNCTION: SHH 0x1033b1e0
+void IObject::PreFirstFrame() // FUNCTION: SHH 0x1033b1e0 // STUB: SHH360 0x823feb18
 {
 	if ((m_triggerFlags & TriggerAtStartup) && IStandard->base.pIF->pStaticParams->checkpoint == -1) SendTrigger(this, false);
 }
 
 
-void IObject::ResetIntoNewLevel() // FUNCTION: SHH 0x1033b230
+void IObject::ResetIntoNewLevel() // FUNCTION: SHH 0x1033b230 // STUB: SHH360 0x82404810
 {
 	m_dTouching.Clear();
 }
@@ -556,7 +556,7 @@ void IObject::ResetIntoNewLevel() // FUNCTION: SHH 0x1033b230
 
 
 
-bool IObject::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x1033b250
+bool IObject::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x1033b250 // STUB: SHH360 0x82409588
 {
 
 
@@ -652,7 +652,7 @@ bool IObject::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TV
 	}
 }
 
-void IObject::XML_Serialize(InstanceTemplates::TXMLPropertyTemplate& t) // FUNCTION: SHH 0x1033bbc0
+void IObject::XML_Serialize(InstanceTemplates::TXMLPropertyTemplate& t) // FUNCTION: SHH 0x1033bbc0 // STUB: SHH360 0x82409b28
 {
 	t.AddProp("GravityScale", m_scaleGravity);
 	t.AddProp("CanSleep", m_bCanSleep);
@@ -660,7 +660,7 @@ void IObject::XML_Serialize(InstanceTemplates::TXMLPropertyTemplate& t) // FUNCT
 
 
 
-void IObject::Script_Setup() // FUNCTION: SHH 0x1033bc00
+void IObject::Script_Setup() // FUNCTION: SHH 0x1033bc00 // STUB: SHH360 0x823feb60
 {
 }
 
@@ -674,7 +674,7 @@ void IObject::Script_Setup() // FUNCTION: SHH 0x1033bc00
 
 
 
-void IObject::Prop_Serialize() // FUNCTION: SHH 0x1033bc10
+void IObject::Prop_Serialize() // FUNCTION: SHH 0x1033bc10 // STUB: SHH360 0x8240ae10
 {
 	IInstance::Prop_Serialize();
 
@@ -744,11 +744,11 @@ void IObject::Prop_Serialize() // FUNCTION: SHH 0x1033bc10
 	GetClassScriptDef()->Prop_AddInstPtr("Parent", m_pParent, 0)->SetHelpText("Parent of this Object.");
 }
 
-void IObject::GatherSequences(TSequenceUsageTracker* pUsageTracker) // FUNCTION: SHH 0x1033c430
+void IObject::GatherSequences(TSequenceUsageTracker* pUsageTracker) // FUNCTION: SHH 0x1033c430 // STUB: SHH360 0x823feb68
 {
 }
 
-void IObject::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1033c440
+void IObject::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1033c440 // STUB: SHH360 0x823feb70
 {
 	IInstance::Serialize(aArchive);
 	SerializeHierarchy(aArchive);
@@ -759,7 +759,7 @@ void IObject::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1033c440
 
 
 
-void IObject::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0x1033c480
+void IObject::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0x1033c480 // STUB: SHH360 0x823febd8
 {
 	Mem_PushCategory("Serialized Properties", MEMORYGROUP_PROGRAMMING);
 
@@ -779,7 +779,7 @@ void IObject::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0x1033c48
 	Mem_PopCategory("Serialized Properties");
 }
 
-void IObject::SerializeHierarchy(TArchive& aArchive) // FUNCTION: SHH 0x1033c500
+void IObject::SerializeHierarchy(TArchive& aArchive) // FUNCTION: SHH 0x1033c500 // STUB: SHH360 0x82409b88
 {
 	if (aArchive.version > 0x42004)
 	{
@@ -801,7 +801,7 @@ void IObject::SerializeHierarchy(TArchive& aArchive) // FUNCTION: SHH 0x1033c500
 	}
 }
 
-void IObject::SerializeClass(TArchive& aArchive) // FUNCTION: SHH 0x1033c610
+void IObject::SerializeClass(TArchive& aArchive) // FUNCTION: SHH 0x1033c610 // STUB: SHH360 0x82409c68
 {
 	IInstance::SerializeClass(aArchive);
 	if (aArchive.version < 0x42002)
@@ -922,7 +922,7 @@ void IObject::SerializeClass(TArchive& aArchive) // FUNCTION: SHH 0x1033c610
 
 
 
-void IObject::FixupInstancePtrs() // FUNCTION: SHH 0x1033cae0
+void IObject::FixupInstancePtrs() // FUNCTION: SHH 0x1033cae0 // STUB: SHH360 0x823fec68
 {
 	IInstance::FixupInstancePtrs();
 }
@@ -931,7 +931,7 @@ void IObject::FixupInstancePtrs() // FUNCTION: SHH 0x1033cae0
 
 
 
-void IObject::UpdateIDLinks(TIDLinkHash& aIDLinkHash, unsigned int nUpdateTypes) // FUNCTION: SHH 0x1033cb00
+void IObject::UpdateIDLinks(TIDLinkHash& aIDLinkHash, unsigned int nUpdateTypes) // FUNCTION: SHH 0x1033cb00 // STUB: SHH360 0x8240a8b8
 {
 	IInstance::UpdateIDLinks(aIDLinkHash, nUpdateTypes);
 
@@ -968,7 +968,7 @@ void IObject::UpdateIDLinks(TIDLinkHash& aIDLinkHash, unsigned int nUpdateTypes)
 
 
 
-bool IObject::IsInstanceRef(IInstance* pInstance, unsigned int nUpdateTypes) // FUNCTION: SHH 0x1033cd10
+bool IObject::IsInstanceRef(IInstance* pInstance, unsigned int nUpdateTypes) // FUNCTION: SHH 0x1033cd10 // STUB: SHH360 0x82402508
 {
 	bool bIsRef = false;
 	if (nUpdateTypes & UpdateHierarchy)
@@ -983,7 +983,7 @@ bool IObject::IsInstanceRef(IInstance* pInstance, unsigned int nUpdateTypes) // 
 
 
 
-void IObject::UpdateInstanceRef(IInstance* pInstanceOld, IInstance* pInstanceNew, unsigned int nUpdateTypes) // FUNCTION: SHH 0x1033cda0
+void IObject::UpdateInstanceRef(IInstance* pInstanceOld, IInstance* pInstanceNew, unsigned int nUpdateTypes) // FUNCTION: SHH 0x1033cda0 // STUB: SHH360 0x824025a0
 {
 	if (nUpdateTypes & UpdateHierarchy)
 	{
@@ -1011,7 +1011,7 @@ void IObject::UpdateInstanceRef(IInstance* pInstanceOld, IInstance* pInstanceNew
 	IInstance::UpdateInstanceRef(pInstanceOld, pInstanceNew, nUpdateTypes);
 }
 
-void IObject::AccumulateInstanceRef(TArray<IInstance *>& aInstanceArray, unsigned int nUpdateTypes) // FUNCTION: SHH 0x1033cf00
+void IObject::AccumulateInstanceRef(TArray<IInstance *>& aInstanceArray, unsigned int nUpdateTypes) // FUNCTION: SHH 0x1033cf00 // STUB: SHH360 0x8240a050
 {
 	if (nUpdateTypes & UpdateHierarchy)
 	{
@@ -1026,7 +1026,7 @@ void IObject::AccumulateInstanceRef(TArray<IInstance *>& aInstanceArray, unsigne
 	IInstance::AccumulateInstanceRef(aInstanceArray, nUpdateTypes);
 }
 
-float IObject::QueryRenderAlpha(bool applyNearFade) // FUNCTION: SHH 0x1033cfb0
+float IObject::QueryRenderAlpha(bool applyNearFade) // FUNCTION: SHH 0x1033cfb0 // STUB: SHH360 0x824008a8
 {
 	float alpha = m_ambient.a;
 
@@ -1044,7 +1044,7 @@ float IObject::QueryRenderAlpha(bool applyNearFade) // FUNCTION: SHH 0x1033cfb0
 
 	return alpha;
 }
-float IObject::CinematicsAlpha() // FUNCTION: SHH 0x1033d0d0
+float IObject::CinematicsAlpha() // FUNCTION: SHH 0x1033d0d0 // STUB: SHH360 0x823fec70
 {
 	if (m_pCinematics != 0 && Cine_IsPlaying())
 		return m_pCinematics->GetCurrentCinematic()->GetAlpha(m_pCinematics->GetTime());
@@ -1069,16 +1069,16 @@ float IObject::CinematicsAlpha() // FUNCTION: SHH 0x1033d0d0
 
 
 
-void IObject::Trigger() // FUNCTION: SHH 0x1033d140
+void IObject::Trigger() // FUNCTION: SHH 0x1033d140 // STUB: SHH360 0x823fed00
 {
 }
 
-void IObject::UnTrigger() // FUNCTION: SHH 0x1033d150
+void IObject::UnTrigger() // FUNCTION: SHH 0x1033d150 // STUB: SHH360 0x823fed08
 {
 }
 
 
-CINESTATE IObject::Cine_Play(CINESTATE nNewState, bool bRelative) // FUNCTION: SHH 0x1033d160
+CINESTATE IObject::Cine_Play(CINESTATE nNewState, bool bRelative) // FUNCTION: SHH 0x1033d160 // STUB: SHH360 0x82407888
 {
 
 
@@ -1185,7 +1185,7 @@ CINESTATE IObject::Cine_Play(CINESTATE nNewState, bool bRelative) // FUNCTION: S
 
 	return nOldState;
 }
-void IObject::CinematicsTrigger(const TString& strSequence, bool bRelative, CINESTATE eCineState) // FUNCTION: SHH 0x1033d540
+void IObject::CinematicsTrigger(const TString& strSequence, bool bRelative, CINESTATE eCineState) // FUNCTION: SHH 0x1033d540 // STUB: SHH360 0x824009f8
 {
 	if (m_pCinematics)
 	{
@@ -1208,7 +1208,7 @@ void IObject::CinematicsTrigger(const TString& strSequence, bool bRelative, CINE
 
 }
 
-void IObject::Ghost() // FUNCTION: SHH 0x1033d6a0
+void IObject::Ghost() // FUNCTION: SHH 0x1033d6a0 // STUB: SHH360 0x824027b8
 {
 	if (Ghosted()) return;
 
@@ -1231,7 +1231,7 @@ void IObject::Ghost() // FUNCTION: SHH 0x1033d6a0
 		m_pNavMeshBlocker->UnBlockNavMesh(this);
 }
 
-void IObject::UnGhost() // FUNCTION: SHH 0x1033d770
+void IObject::UnGhost() // FUNCTION: SHH 0x1033d770 // STUB: SHH360 0x82402850
 {
 	if (!Ghosted()) return;
 
@@ -1259,7 +1259,7 @@ void IObject::UnGhost() // FUNCTION: SHH 0x1033d770
 	for (unsigned int i = 0, nEffects = m_dLightEffects.Length(); i < nEffects; i++)
 		m_dLightEffects[i].UnGhost();
 }
-bool IObject::GlobalSendTrigger(IObject* pObject, bool unTrigger, IObject* pFrom, bool _bCinematicsTrigger, const TString* pCinematicName, bool bRelative) // FUNCTION: SHH 0x1033d860
+bool IObject::GlobalSendTrigger(IObject* pObject, bool unTrigger, IObject* pFrom, bool _bCinematicsTrigger, const TString* pCinematicName, bool bRelative) // FUNCTION: SHH 0x1033d860 // STUB: SHH360 0x82404908
 {
 	bool bReturn = true;
 	int ErrorCode = 0;
@@ -1489,7 +1489,7 @@ bool IObject::GlobalSendTrigger(IObject* pObject, bool unTrigger, IObject* pFrom
 
 
 
-bool IObject::SendTrigger(IObject* pObject, bool unTrigger) // FUNCTION: SHH 0x1033e470
+bool IObject::SendTrigger(IObject* pObject, bool unTrigger) // FUNCTION: SHH 0x1033e470 // STUB: SHH360 0x824051d0
 {
 	if (!pObject) return false;
 	return GlobalSendTrigger(pObject, unTrigger, this, (m_triggerFlags & CinematicTrigger) != 0,
@@ -1497,7 +1497,7 @@ bool IObject::SendTrigger(IObject* pObject, bool unTrigger) // FUNCTION: SHH 0x1
 }
 
 
-bool IObject::EnablerEnabled() const // FUNCTION: SHH 0x1033e4c0
+bool IObject::EnablerEnabled() const // FUNCTION: SHH 0x1033e4c0 // STUB: SHH360 0x82402910
 {
 	return !m_pEnabler || m_pEnabler->EnabledState();
 }
@@ -1522,15 +1522,15 @@ bool IObject::EnablerEnabled() const // FUNCTION: SHH 0x1033e4c0
 
 
 
-void IObject::InstantKill(IObject* pAttacker) // FUNCTION: SHH 0x1033e530
+void IObject::InstantKill(IObject* pAttacker) // FUNCTION: SHH 0x1033e530 // STUB: SHH360 0x823fed10
 {
 	TGO::Object_Destroy(this, pAttacker, TGDamage(), false);
 }
-bool IObject::Sleep_AttemptToSleep() // FUNCTION: SHH 0x1033e560
+bool IObject::Sleep_AttemptToSleep() // FUNCTION: SHH 0x1033e560 // STUB: SHH360 0x823fed70
 {
 	return true;
 }
-void IObject::Sleep_Allow(bool bAllow) // FUNCTION: SHH 0x1033e570
+void IObject::Sleep_Allow(bool bAllow) // FUNCTION: SHH 0x1033e570 // STUB: SHH360 0x82400af8
 {
 	if (bAllow)
 		m_sleepData.neverSleep = false;
@@ -1541,7 +1541,7 @@ void IObject::Sleep_Allow(bool bAllow) // FUNCTION: SHH 0x1033e570
 	}
 }
 
-void IObject::Sleep_Set(bool bSleep) // FUNCTION: SHH 0x1033e5b0
+void IObject::Sleep_Set(bool bSleep) // FUNCTION: SHH 0x1033e5b0 // STUB: SHH360 0x823fed78
 {
 	// The PC build forces objects awake regardless of the requested sleep state.
 	bSleep = false;
@@ -1552,7 +1552,7 @@ void IObject::Sleep_Set(bool bSleep) // FUNCTION: SHH 0x1033e5b0
 		gGame->m_pManagerObject->AddToDirtySectorList(this);
 }
 
-bool IObject::Cine_IsEventTypeSupported(int nType) // FUNCTION: SHH 0x1033e600
+bool IObject::Cine_IsEventTypeSupported(int nType) // FUNCTION: SHH 0x1033e600 // STUB: SHH360 0x823fedb0
 {
 	switch (nType)
 	{
@@ -1569,7 +1569,7 @@ bool IObject::Cine_IsEventTypeSupported(int nType) // FUNCTION: SHH 0x1033e600
 }
 
 
-bool IObject::Cine_Select(const TString& desc) // FUNCTION: SHH 0x1033e660
+bool IObject::Cine_Select(const TString& desc) // FUNCTION: SHH 0x1033e660 // STUB: SHH360 0x82400b48
 {
 	bool bSelected = false;
 	if (m_pCinematics)
@@ -1581,7 +1581,7 @@ bool IObject::Cine_Select(const TString& desc) // FUNCTION: SHH 0x1033e660
 
 
 
-bool IObject::Cine_Select(int nIndex) // FUNCTION: SHH 0x1033e6b0
+bool IObject::Cine_Select(int nIndex) // FUNCTION: SHH 0x1033e6b0 // STUB: SHH360 0x823fedf8
 {
 	bool bSelected = false;
 	if (m_pCinematics)
@@ -1598,7 +1598,7 @@ bool IObject::Cine_Select(int nIndex) // FUNCTION: SHH 0x1033e6b0
 
 
 
-void IObject::Cine_ResetTime() // FUNCTION: SHH 0x1033e710
+void IObject::Cine_ResetTime() // FUNCTION: SHH 0x1033e710 // STUB: SHH360 0x823fee50
 {
 	if (m_pCinematics)
 		m_pCinematics->SetTime(0.0f);
@@ -1607,7 +1607,7 @@ void IObject::Cine_ResetTime() // FUNCTION: SHH 0x1033e710
 
 
 
-void IObject::Cine_CalculateDeltaMatrix(TMatrix4* pDeltaMatrix, float fElapsed) // FUNCTION: SHH 0x1033e740
+void IObject::Cine_CalculateDeltaMatrix(TMatrix4* pDeltaMatrix, float fElapsed) // FUNCTION: SHH 0x1033e740 // STUB: SHH360 0x82407b18
 {
 	if (m_pCinematics && m_pCinematics->IsTransformationApplicable())
 	{
@@ -1622,7 +1622,7 @@ void IObject::Cine_CalculateDeltaMatrix(TMatrix4* pDeltaMatrix, float fElapsed) 
 	else
 		pDeltaMatrix->Identity();
 }
-void IObject::Cine_Tick(float fElapsed) // FUNCTION: SHH 0x1033e860
+void IObject::Cine_Tick(float fElapsed) // FUNCTION: SHH 0x1033e860 // STUB: SHH360 0x82407c28
 {
 	if (m_pCinematics)
 	{
@@ -1750,17 +1750,17 @@ void IObject::Cine_Tick(float fElapsed) // FUNCTION: SHH 0x1033e860
 
 }
 
-bool IObject::Cine_IsPlaying() // FUNCTION: SHH 0x1033ee60
+bool IObject::Cine_IsPlaying() // FUNCTION: SHH 0x1033ee60 // STUB: SHH360 0x823fee70
 {
 	return m_pCinematics != 0 && m_nCineState != 0;
 }
 
-bool IObject::Cine_IsOnSpline() // FUNCTION: SHH 0x1033eea0
+bool IObject::Cine_IsOnSpline() // FUNCTION: SHH 0x1033eea0 // STUB: SHH360 0x823fee98
 {
 	return Cine_IsPlaying() && m_pCinematics && m_pCinematics->IsTransformationApplicable();
 }
 
-bool IObject::Cine_SetTimeScale(float fScale) // FUNCTION: SHH 0x1033ef00
+bool IObject::Cine_SetTimeScale(float fScale) // FUNCTION: SHH 0x1033ef00 // STUB: SHH360 0x823fef08
 {
 
 
@@ -1780,7 +1780,7 @@ bool IObject::Cine_SetTimeScale(float fScale) // FUNCTION: SHH 0x1033ef00
 	return bResult;
 }
 
-float IObject::Cine_GetTimeScale() // FUNCTION: SHH 0x1033f080
+float IObject::Cine_GetTimeScale() // FUNCTION: SHH 0x1033f080 // STUB: SHH360 0x823ff000
 {
 	float fTimeScale = 0.0f;
 	if (m_pCinematics)
@@ -1792,12 +1792,12 @@ float IObject::Cine_GetTimeScale() // FUNCTION: SHH 0x1033f080
 
 
 
-float IObject::Cine_GetTime() // FUNCTION: SHH 0x1033f0c0
+float IObject::Cine_GetTime() // FUNCTION: SHH 0x1033f0c0 // STUB: SHH360 0x823ff020
 {
 	return m_pCinematics ? m_pCinematics->GetTime() : 0.0f;
 }
 
-bool IObject::Cine_SetTime(float fTime) // FUNCTION: SHH 0x1033f100
+bool IObject::Cine_SetTime(float fTime) // FUNCTION: SHH 0x1033f100 // STUB: SHH360 0x823ff040
 {
 
 
@@ -1817,7 +1817,7 @@ bool IObject::Cine_SetTime(float fTime) // FUNCTION: SHH 0x1033f100
 	return bResult;
 }
 
-float IObject::Cine_GetLastEventTime() // FUNCTION: SHH 0x1033f270
+float IObject::Cine_GetLastEventTime() // FUNCTION: SHH 0x1033f270 // STUB: SHH360 0x823ff150
 {
 	float fTime = 0.0f;
 	if (m_pCinematics)
@@ -1829,7 +1829,7 @@ float IObject::Cine_GetLastEventTime() // FUNCTION: SHH 0x1033f270
 
 
 
-bool IObject::Cine_IsFinished() // FUNCTION: SHH 0x1033f2c0
+bool IObject::Cine_IsFinished() // FUNCTION: SHH 0x1033f2c0 // STUB: SHH360 0x82402968
 {
 	bool bFinished = true;
 	switch (m_nCineState)
@@ -1858,7 +1858,7 @@ bool IObject::Cine_IsFinished() // FUNCTION: SHH 0x1033f2c0
 
 
 
-void IObject::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1033f3a0
+void IObject::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1033f3a0 // STUB: SHH360 0x82402a20
 {
 	if (m_useTickVelocities)
 	{
@@ -1962,7 +1962,7 @@ void IObject::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1033f3a0
 	}
 }
 
-void IObject::Render_DebugAttachments(const TDebugDrawOptions& options) // FUNCTION: SHH 0x1033f8e0
+void IObject::Render_DebugAttachments(const TDebugDrawOptions& options) // FUNCTION: SHH 0x1033f8e0 // STUB: SHH360 0x82402e58
 {
 
 	TGMMesh* pMesh = Mesh();
@@ -1984,7 +1984,7 @@ void IObject::Render_DebugAttachments(const TDebugDrawOptions& options) // FUNCT
 		}
 	}
 }
-void IObject::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x1033fa30
+void IObject::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x1033fa30 // STUB: SHH360 0x82407fb0
 {
 
 	if (options.drawBoundingSpheres && Mesh() && Mesh()->m_pModel.IsPtrValid())
@@ -2026,7 +2026,7 @@ void IObject::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x
 
 
 
-float IObject::Render_ComputeAlphaFadeDistance(const TMatrix4& cameraMatrix) // FUNCTION: SHH 0x10340040
+float IObject::Render_ComputeAlphaFadeDistance(const TMatrix4& cameraMatrix) // FUNCTION: SHH 0x10340040 // STUB: SHH360 0x82400bc0
 {
 
 	TVector vDelta = cameraMatrix.rl - m_matrix.rl;
@@ -2054,12 +2054,12 @@ float IObject::Render_ComputeAlphaFadeDistance(const TMatrix4& cameraMatrix) // 
 	return 1.0f;
 }
 
-void IObject::Event_Bump(const TEventParams_Bump& bump, TEventOutput_Bump& output) // FUNCTION: SHH 0x103401c0
+void IObject::Event_Bump(const TEventParams_Bump& bump, TEventOutput_Bump& output) // FUNCTION: SHH 0x103401c0 // STUB: SHH360 0x823ff188
 {
 }
 
 
-void IObject::Event_InitiateDeath(TEventParams_InitiateDeath& params) // FUNCTION: SHH 0x103401d0
+void IObject::Event_InitiateDeath(TEventParams_InitiateDeath& params) // FUNCTION: SHH 0x103401d0 // STUB: SHH360 0x823ff190
 {
 	m_isDeathInitiated = true;
 	if (TGO::GetPrimaryCharacter() == this && TGO::GodMode())
@@ -2067,7 +2067,7 @@ void IObject::Event_InitiateDeath(TEventParams_InitiateDeath& params) // FUNCTIO
 }
 
 
-void IObject::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x10340210
+void IObject::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x10340210 // STUB: SHH360 0x8240a148
 {
 
 
@@ -2095,7 +2095,7 @@ void IObject::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x10340210
 	}
 }
 
-bool IObject::Event_GainParent(const TEventParams_GainParent& params) // FUNCTION: SHH 0x10340310
+bool IObject::Event_GainParent(const TEventParams_GainParent& params) // FUNCTION: SHH 0x10340310 // STUB: SHH360 0x82400ca0
 {
 	if (m_pCinematics)
 		m_pCinematics->SetInitialParentPosition(params.m_pObject->Mtx_GetWorld().rl);
@@ -2105,7 +2105,7 @@ bool IObject::Event_GainParent(const TEventParams_GainParent& params) // FUNCTIO
 
 
 
-void IObject::Event_LoseParent(const TEventParams_LoseParent& params) // FUNCTION: SHH 0x10340350
+void IObject::Event_LoseParent(const TEventParams_LoseParent& params) // FUNCTION: SHH 0x10340350 // STUB: SHH360 0x82400cd8
 {
 	if (m_pCinematics)
 		m_pCinematics->SetInitialParentPosition(TVector(0.0f, 0.0f, 0.0f));
@@ -2113,7 +2113,7 @@ void IObject::Event_LoseParent(const TEventParams_LoseParent& params) // FUNCTIO
 
 
 
-void IObject::Event_LoseChild(const TEventParams_LoseChild& loseChild) // FUNCTION: SHH 0x103403b0
+void IObject::Event_LoseChild(const TEventParams_LoseChild& loseChild) // FUNCTION: SHH 0x103403b0 // STUB: SHH360 0x823ff1d8
 {
 }
 
@@ -2138,7 +2138,7 @@ void IObject::Event_LoseChild(const TEventParams_LoseChild& loseChild) // FUNCTI
 
 
 
-void IObject::Event_Delete() // FUNCTION: SHH 0x103403c0
+void IObject::Event_Delete() // FUNCTION: SHH 0x103403c0 // STUB: SHH360 0x82402fa0
 {
 
 
@@ -2168,11 +2168,11 @@ void IObject::Event_Delete() // FUNCTION: SHH 0x103403c0
 
 
 
-const TMatrix4& IObject::Mtx_GetAbsolute() const // FUNCTION: SHH 0x10340470
+const TMatrix4& IObject::Mtx_GetAbsolute() const // FUNCTION: SHH 0x10340470 // STUB: SHH360 0x823ff1e0
 {
 	return m_matrix;
 }
-const TMatrix4& IObject::Mtx_GetWorld() const // FUNCTION: SHH 0x10340490
+const TMatrix4& IObject::Mtx_GetWorld() const // FUNCTION: SHH 0x10340490 // STUB: SHH360 0x823ff1e8
 {
 	return m_matrix;
 }
@@ -2183,7 +2183,7 @@ const TMatrix4& IObject::Mtx_GetWorld() const // FUNCTION: SHH 0x10340490
 
 
 
-TMatrix4 IObject::Mtx_GetKeyframeWorld() const // FUNCTION: SHH 0x103404b0
+TMatrix4 IObject::Mtx_GetKeyframeWorld() const // FUNCTION: SHH 0x103404b0 // STUB: SHH360 0x82405fe0
 {
 	TMatrix4 hier;
 
@@ -2237,7 +2237,7 @@ TMatrix4 IObject::Mtx_GetKeyframeWorld() const // FUNCTION: SHH 0x103404b0
 
 
 
-TMatrix4 IObject::Mtx_GetKeyframeWorld(float fTime) const // FUNCTION: SHH 0x10340730
+TMatrix4 IObject::Mtx_GetKeyframeWorld(float fTime) const // FUNCTION: SHH 0x10340730 // STUB: SHH360 0x82405200
 {
 	if (m_pCinematics)
 	{
@@ -2251,7 +2251,7 @@ TMatrix4 IObject::Mtx_GetKeyframeWorld(float fTime) const // FUNCTION: SHH 0x103
 	}
 	return m_matrix * Mtx_GetKeyframeHierarchyRelative(fTime, 0);
 }
-float IObject::Cine_GetTimeFromClosestPosition(const TVector& pos) // FUNCTION: SHH 0x10340910
+float IObject::Cine_GetTimeFromClosestPosition(const TVector& pos) // FUNCTION: SHH 0x10340910 // STUB: SHH360 0x82400d20
 {
 	if (m_pCinematics)
 	{
@@ -2273,7 +2273,7 @@ float IObject::Cine_GetTimeFromClosestPosition(const TVector& pos) // FUNCTION: 
 }
 
 
-float IObject::Cine_GetTimeFromClosestPosition(const TVector& pos, float SearchPasses) // FUNCTION: SHH 0x10340980
+float IObject::Cine_GetTimeFromClosestPosition(const TVector& pos, float SearchPasses) // FUNCTION: SHH 0x10340980 // STUB: SHH360 0x82400db0
 {
 	if (m_pCinematics)
 	{
@@ -2287,13 +2287,13 @@ float IObject::Cine_GetTimeFromClosestPosition(const TVector& pos, float SearchP
 	return 0.0f;
 }
 
-const char* IObject::Cine_GetScriptName() // FUNCTION: SHH 0x10340a00
+const char* IObject::Cine_GetScriptName() // FUNCTION: SHH 0x10340a00 // STUB: SHH360 0x823ff1f0
 {
 	return "";
 }
 
 
-bool IObject::Mtx_GetKeyframeLocal(TMatrix4& output) const // FUNCTION: SHH 0x10340a10
+bool IObject::Mtx_GetKeyframeLocal(TMatrix4& output) const // FUNCTION: SHH 0x10340a10 // STUB: SHH360 0x823ff200
 {
 	if (m_pCinematics)
 	{
@@ -2307,7 +2307,7 @@ bool IObject::Mtx_GetKeyframeLocal(TMatrix4& output) const // FUNCTION: SHH 0x10
 }
 
 
-TMatrix4 IObject::Mtx_GetKeyframeLocal(TCinematic* pCinematic) const // FUNCTION: SHH 0x10340a70
+TMatrix4 IObject::Mtx_GetKeyframeLocal(TCinematic* pCinematic) const // FUNCTION: SHH 0x10340a70 // STUB: SHH360 0x82400e58
 {
 	TMatrix4 matrix;
 
@@ -2327,7 +2327,7 @@ TMatrix4 IObject::Mtx_GetKeyframeLocal(TCinematic* pCinematic) const // FUNCTION
 	return matrix;
 }
 
-TMatrix4 IObject::Mtx_GetKeyframeLocal(float fTime, TCinematic* pCinematic) const // FUNCTION: SHH 0x10340b40
+TMatrix4 IObject::Mtx_GetKeyframeLocal(float fTime, TCinematic* pCinematic) const // FUNCTION: SHH 0x10340b40 // STUB: SHH360 0x82400f68
 {
 	TMatrix4 matrix;
 
@@ -2347,7 +2347,7 @@ TMatrix4 IObject::Mtx_GetKeyframeLocal(float fTime, TCinematic* pCinematic) cons
 	return matrix;
 }
 
-bool IObject::Mtx_GetKeyframeHierarchyRelative(TMatrix4& output) const // FUNCTION: SHH 0x10340bf0
+bool IObject::Mtx_GetKeyframeHierarchyRelative(TMatrix4& output) const // FUNCTION: SHH 0x10340bf0 // STUB: SHH360 0x824052e8
 {
 	if (m_pCinematics)
 	{
@@ -2365,7 +2365,7 @@ bool IObject::Mtx_GetKeyframeHierarchyRelative(TMatrix4& output) const // FUNCTI
 	return true;
 }
 
-TMatrix4 IObject::Mtx_GetKeyframeHierarchyRelative(TCinematic* pCinematic) const // FUNCTION: SHH 0x10340ca0
+TMatrix4 IObject::Mtx_GetKeyframeHierarchyRelative(TCinematic* pCinematic) const // FUNCTION: SHH 0x10340ca0 // STUB: SHH360 0x824030b0
 {
 	TMatrix4 matrix;
 
@@ -2387,7 +2387,7 @@ TMatrix4 IObject::Mtx_GetKeyframeHierarchyRelative(TCinematic* pCinematic) const
 	}
 
 	return matrix;
-}TMatrix4 IObject::Mtx_GetKeyframeHierarchyRelative(float fTime, TCinematic* pCinematic) const // FUNCTION: SHH 0x10340dc0
+}TMatrix4 IObject::Mtx_GetKeyframeHierarchyRelative(float fTime, TCinematic* pCinematic) const // FUNCTION: SHH 0x10340dc0 // STUB: SHH360 0x82403210
 {
 	TMatrix4 tmReturn;
 
@@ -2425,7 +2425,7 @@ TMatrix4 IObject::Mtx_GetKeyframeHierarchyRelative(TCinematic* pCinematic) const
 
 
 
-void IObject::SynchronizeRigidBodies(const TMatrix4& mNewWorld, bool bTeleportBodies) // FUNCTION: SHH 0x10340f80
+void IObject::SynchronizeRigidBodies(const TMatrix4& mNewWorld, bool bTeleportBodies) // FUNCTION: SHH 0x10340f80 // STUB: SHH360 0x824033d0
 {
 
 	if (m_physicsRep)
@@ -2460,7 +2460,7 @@ void IObject::SynchronizeRigidBodies(const TMatrix4& mNewWorld, bool bTeleportBo
 		}
 	}
 }
-void IObject::SetVelocity(const TVector& incoming) // FUNCTION: SHH 0x10341160
+void IObject::SetVelocity(const TVector& incoming) // FUNCTION: SHH 0x10341160 // STUB: SHH360 0x823ff280
 {
 
 	if (!incoming.ValidNumbers())
@@ -2474,13 +2474,13 @@ void IObject::SetVelocity(const TVector& incoming) // FUNCTION: SHH 0x10341160
 		m_velocity = incoming;
 	}
 }
-void IObject::SetAverageVelocity(const TVector& v) // FUNCTION: SHH 0x10341330
+void IObject::SetAverageVelocity(const TVector& v) // FUNCTION: SHH 0x10341330 // STUB: SHH360 0x82401058
 {
 	AllocateTickData();
 	m_pObjectTickData->m_averagevelocity = v;
 }
 
-void IObject::Mtx_SetRelative(const TMatrix4& relative) // FUNCTION: SHH 0x10341370
+void IObject::Mtx_SetRelative(const TMatrix4& relative) // FUNCTION: SHH 0x10341370 // STUB: SHH360 0x824053b8
 {
 	if (m_pParent && m_pMatrixRelativeToParent)
 	{
@@ -2499,10 +2499,10 @@ void IObject::Mtx_SetRelative(const TMatrix4& relative) // FUNCTION: SHH 0x10341
 	}
 }
 
-void IObject::Mtx_MeshVersionCorrect() // FUNCTION: SHH 0x103414e0
+void IObject::Mtx_MeshVersionCorrect() // FUNCTION: SHH 0x103414e0 // STUB: SHH360 0x823ff438
 {
 }
-void IObject::MatrixNormalize(TMatrix4& matrix) // FUNCTION: SHH 0x103414f0
+void IObject::MatrixNormalize(TMatrix4& matrix) // FUNCTION: SHH 0x103414f0 // STUB: SHH360 0x82403560
 {
 	matrix.rx.Normalize();
 	TVector vZ = matrix.rx % matrix.ry;
@@ -2510,7 +2510,7 @@ void IObject::MatrixNormalize(TMatrix4& matrix) // FUNCTION: SHH 0x103414f0
 	TVector vY = matrix.rz % matrix.rx;
 	matrix.ry = vY;
 }
-void IObject::Hier_SetParent(IObject* pParent) // FUNCTION: SHH 0x10341580
+void IObject::Hier_SetParent(IObject* pParent) // FUNCTION: SHH 0x10341580 // STUB: SHH360 0x823ff440
 {
 	if (pParent)
 	{
@@ -2525,19 +2525,19 @@ void IObject::Hier_SetParent(IObject* pParent) // FUNCTION: SHH 0x10341580
 	TGO::Hier_SetParent(pParent, this);
 }
 
-void IObject::Hier_Reorder(IObject* pObject, IObject* pAfter) // FUNCTION: SHH 0x10341640
+void IObject::Hier_Reorder(IObject* pObject, IObject* pAfter) // FUNCTION: SHH 0x10341640 // STUB: SHH360 0x8240a2c0
 {
 	m_dChildren.RemoveItem(pObject);
 	m_dChildren.InsertAtIndex(m_dChildren.Idx(pAfter) + 1, pObject);
 }
 
-void IObject::Hier_ReorderLast(IObject* pObject) // FUNCTION: SHH 0x10341770
+void IObject::Hier_ReorderLast(IObject* pObject) // FUNCTION: SHH 0x10341770 // STUB: SHH360 0x8240a390
 {
 	m_dChildren.RemoveItem(pObject);
 	m_dChildren.InsertAtIndex(m_dChildren.Length(), pObject);
 }
 
-void IObject::GetAsTarget(TGTargetProspect& aProspect, const IObject* pTriggerer, const TGTargeterTransform& aTransform) const // FUNCTION: SHH 0x10341860
+void IObject::GetAsTarget(TGTargetProspect& aProspect, const IObject* pTriggerer, const TGTargeterTransform& aTransform) const // FUNCTION: SHH 0x10341860 // STUB: SHH360 0x824010a8
 {
 	TTimerManager::PushTimer(__FILE__, __LINE__, "GetAsTarget");
 	aProspect.id = id;
@@ -2574,7 +2574,7 @@ void IObject::GetAsTarget(TGTargetProspect& aProspect, const IObject* pTriggerer
 
 
 
-void IObject::ObjLog(const TString& string) // FUNCTION: SHH 0x10341a60
+void IObject::ObjLog(const TString& string) // FUNCTION: SHH 0x10341a60 // STUB: SHH360 0x823ff4d0
 {
 	m_LogCount++;
 	Log(string);
@@ -2588,14 +2588,14 @@ void IObject::ObjLog(const TString& string) // FUNCTION: SHH 0x10341a60
 
 
 
-void IObject::ObjWarning(TWarningCategory category, const TString& string) // FUNCTION: SHH 0x10341af0
+void IObject::ObjWarning(TWarningCategory category, const TString& string) // FUNCTION: SHH 0x10341af0 // STUB: SHH360 0x823ff568
 {
 	m_WarningCount++;
 	Warning(category, string);
 }
 
 
-TGMAttachment* IObject::Attachment_Get(const TIDString& name, bool fCreateIfNotFound) // FUNCTION: SHH 0x10341ba0
+TGMAttachment* IObject::Attachment_Get(const TIDString& name, bool fCreateIfNotFound) // FUNCTION: SHH 0x10341ba0 // STUB: SHH360 0x8240a420
 {
 	TGMMesh* pMesh = Mesh();
 	ASSERTMSG(pMesh, TErrorString("Attachment_Get called for object of type '%s', which doesn't have a mesh (attachment name %s!", GetScriptName(), name.ToCharPtr()));
@@ -2619,7 +2619,7 @@ TGMAttachment* IObject::Attachment_Get(const TIDString& name, bool fCreateIfNotF
 	return 0;
 }
 
-int IObject::Attachment_GetIndex(const TIDString& name) // FUNCTION: SHH 0x10341e20
+int IObject::Attachment_GetIndex(const TIDString& name) // FUNCTION: SHH 0x10341e20 // STUB: SHH360 0x82403698
 {
 	TGMMesh* pMesh = Mesh();
 	ASSERTMSG(pMesh, TErrorString("Attachment_GetIndex called for object of type '%s', which doesn't have a mesh (attachment name %s!", GetScriptName(), name.ToCharPtr()));
@@ -2634,7 +2634,7 @@ int IObject::Attachment_GetIndex(const TIDString& name) // FUNCTION: SHH 0x10341
 	return -1;
 }
 
-TGMAttachment* IObject::Attachment_Add(const TIDString& strName, const TMatrix4& worldPosition) // FUNCTION: SHH 0x10341fd0
+TGMAttachment* IObject::Attachment_Add(const TIDString& strName, const TMatrix4& worldPosition) // FUNCTION: SHH 0x10341fd0 // STUB: SHH360 0x82408580
 {
 	TMatrix4 offset;
 
@@ -2671,7 +2671,7 @@ TGMAttachment* IObject::Attachment_Add(const TIDString& strName, const TMatrix4&
 }
 
 
-void IObject::Attachment_Release(TGMAttachment* pAttachment) // FUNCTION: SHH 0x10342240
+void IObject::Attachment_Release(TGMAttachment* pAttachment) // FUNCTION: SHH 0x10342240 // STUB: SHH360 0x82403870
 {
 	if (!pAttachment || !pAttachment->m_bDelete) return;
 
@@ -2689,7 +2689,7 @@ void IObject::Attachment_Release(TGMAttachment* pAttachment) // FUNCTION: SHH 0x
 	delete pAttachment;
 }
 
-void IObject::Mtx_SetWorld(const TMatrix4& _input, bool bUpdateRigidBodies) // FUNCTION: SHH 0x10342350
+void IObject::Mtx_SetWorld(const TMatrix4& _input, bool bUpdateRigidBodies) // FUNCTION: SHH 0x10342350 // STUB: SHH360 0x824054d0
 {
 
 
@@ -2775,7 +2775,7 @@ void IObject::Mtx_SetWorld(const TMatrix4& _input, bool bUpdateRigidBodies) // F
 
 }
 
-void IObject::RelinkChildren() // FUNCTION: SHH 0x103427f0
+void IObject::RelinkChildren() // FUNCTION: SHH 0x103427f0 // STUB: SHH360 0x82403918
 {
 	for (int i = 0, n = m_dChildren.Length(); i < n; i++)
 	{
@@ -2814,7 +2814,7 @@ void IObject::RelinkChildren() // FUNCTION: SHH 0x103427f0
 
 
 
-bool IObject::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10342890
+bool IObject::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10342890 // STUB: SHH360 0x824039f8
 {
 	aArchive << m_ghosted;
 
@@ -2833,7 +2833,7 @@ bool IObject::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x103
 
 
 
-bool IObject::SerializeSaveGame(TArchive& aArchive) // FUNCTION: SHH 0x10342900
+bool IObject::SerializeSaveGame(TArchive& aArchive) // FUNCTION: SHH 0x10342900 // STUB: SHH360 0x823ff640
 {
 
 	if (aArchive.IsReading())
@@ -2860,17 +2860,17 @@ bool IObject::SerializeSaveGame(TArchive& aArchive) // FUNCTION: SHH 0x10342900
 	return true;
 }
 
-void IObject::SetPlayingCinematic(bool bPlaying) // FUNCTION: SHH 0x103429b0
+void IObject::SetPlayingCinematic(bool bPlaying) // FUNCTION: SHH 0x103429b0 // STUB: SHH360 0x82401250
 {
 	m_fPlayingCinematic = bPlaying;
 	Set_TickDisabled();
 }
-void IObject::SetWaitingForDeletion() // FUNCTION: SHH 0x103429e0
+void IObject::SetWaitingForDeletion() // FUNCTION: SHH 0x103429e0 // STUB: SHH360 0x82401258
 {
 	m_waitingForDeletion = true;
 	Set_TickDisabled();
 }
-void IObject::SetDisabled(unsigned char state) // FUNCTION: SHH 0x10342a00
+void IObject::SetDisabled(unsigned char state) // FUNCTION: SHH 0x10342a00 // STUB: SHH360 0x82401268
 {
 	m_disabled = state;
 	if (state)
@@ -2878,7 +2878,7 @@ void IObject::SetDisabled(unsigned char state) // FUNCTION: SHH 0x10342a00
 	Set_TickDisabled();
 }
 
-void IObject::Set_TickDisabled() // FUNCTION: SHH 0x10342a40
+void IObject::Set_TickDisabled() // FUNCTION: SHH 0x10342a40 // STUB: SHH360 0x823ff718
 {
 
 
@@ -2905,7 +2905,7 @@ void IObject::Set_TickDisabled() // FUNCTION: SHH 0x10342a40
 
 
 
-void IObject::Event_CineStart(IStreamedCinematicManager* pStrmCinMgr) // FUNCTION: SHH 0x10342b40
+void IObject::Event_CineStart(IStreamedCinematicManager* pStrmCinMgr) // FUNCTION: SHH 0x10342b40 // STUB: SHH360 0x823ff818
 {
 	m_WasTickingBeforeCinematic = (managerFlags & 8) == 8;
 	SetManagerFlags(managerFlags | 8);
@@ -2915,7 +2915,7 @@ void IObject::Event_CineStart(IStreamedCinematicManager* pStrmCinMgr) // FUNCTIO
 
 
 
-void IObject::Event_CineEnd() // FUNCTION: SHH 0x10342b80
+void IObject::Event_CineEnd() // FUNCTION: SHH 0x10342b80 // STUB: SHH360 0x823ff838
 {
 	if (!m_WasTickingBeforeCinematic)
 	{
@@ -2959,7 +2959,7 @@ void IObject::Event_CineEnd() // FUNCTION: SHH 0x10342b80
 
 
 
-bool IObject::Phys_GetAABB(TBoundBox& bound) // FUNCTION: SHH 0x10342bb0
+bool IObject::Phys_GetAABB(TBoundBox& bound) // FUNCTION: SHH 0x10342bb0 // STUB: SHH360 0x82405908
 {
 
 	TGMMesh* pMesh = Mesh();
@@ -2990,7 +2990,7 @@ bool IObject::Phys_GetAABB(TBoundBox& bound) // FUNCTION: SHH 0x10342bb0
 	return false;
 }
 // The second product goes through an explicit TVector temporary (X360 _d line 3000 is 4 instructions longer than 2999).
-bool IObject::Phys_GetOBB(TBoundBox& bound) // FUNCTION: SHH 0x10342db0
+bool IObject::Phys_GetOBB(TBoundBox& bound) // FUNCTION: SHH 0x10342db0 // STUB: SHH360 0x82401288
 {
 	TGMMesh* pMesh = Mesh();
 	if (pMesh && pMesh->m_pModel != NULL)
@@ -3007,12 +3007,12 @@ bool IObject::Phys_GetOBB(TBoundBox& bound) // FUNCTION: SHH 0x10342db0
 
 
 
-const TMatrix4& IObject::GetSoundPosition(const TMatrix4& m4Camera, GSound* pGSound) // FUNCTION: SHH 0x10343060
+const TMatrix4& IObject::GetSoundPosition(const TMatrix4& m4Camera, GSound* pGSound) // FUNCTION: SHH 0x10343060 // STUB: SHH360 0x823ff860
 {
 	return Mtx_GetWorld();
 }
 
-bool IObject::AddLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x10343080
+bool IObject::AddLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x10343080 // STUB: SHH360 0x824089a8
 {
 	TGMMesh* pMesh = Mesh();
 
@@ -3027,7 +3027,7 @@ bool IObject::AddLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x10343080
 	return false;
 }
 
-bool IObject::RemoveLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x10343120
+bool IObject::RemoveLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x10343120 // STUB: SHH360 0x82406180
 {
 	TGMMesh* pMesh = Mesh();
 
@@ -3045,7 +3045,7 @@ bool IObject::RemoveLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x1034312
 	return false;
 }
 
-bool IObject::RemoveAllExclusions() // FUNCTION: SHH 0x10343210
+bool IObject::RemoveAllExclusions() // FUNCTION: SHH 0x10343210 // STUB: SHH360 0x82405ac8
 {
 	TGMMesh* pMesh = Mesh();
 
@@ -3057,7 +3057,7 @@ bool IObject::RemoveAllExclusions() // FUNCTION: SHH 0x10343210
 	return false;
 }
 
-bool IObject::ReplicateObjectExclusions(IObject* pObj) // FUNCTION: SHH 0x10343290
+bool IObject::ReplicateObjectExclusions(IObject* pObj) // FUNCTION: SHH 0x10343290 // STUB: SHH360 0x82403a90
 {
 	if (!pObj) return false;
 	TGMMesh* pMesh = pObj->Mesh();
@@ -3074,7 +3074,7 @@ bool IObject::ReplicateObjectExclusions(IObject* pObj) // FUNCTION: SHH 0x103432
 }
 
 
-bool IObject::IsLightExcluded(TRndLight* pLight) // FUNCTION: SHH 0x10343380
+bool IObject::IsLightExcluded(TRndLight* pLight) // FUNCTION: SHH 0x10343380 // STUB: SHH360 0x82401550
 {
 	TGMMesh* pMesh = Mesh();
 
@@ -3088,7 +3088,7 @@ bool IObject::IsLightExcluded(TRndLight* pLight) // FUNCTION: SHH 0x10343380
 	return false;
 }
 
-int IObject::GetStreamGroupIndexForObject(IObject* pObject) // FUNCTION: SHH 0x10343440
+int IObject::GetStreamGroupIndexForObject(IObject* pObject) // FUNCTION: SHH 0x10343440 // STUB: SHH360 0x82403b70
 {
 	int nIndex = -1;
 
@@ -3158,11 +3158,11 @@ int IObject::GetStreamGroupIndexForObject(IObject* pObject) // FUNCTION: SHH 0x1
 
 
 
-// FUNCTION: SHH 0x10345d90 ?GetTypeInfo@IObject@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10345dc0 ?GetParentTypeInfo@IObject@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10345df0 ?GetTypeName@IObject@@UAEPBDXZ
-// FUNCTION: SHH 0x10345e10 ?IsEditorType@IObject@@UBE_NXZ
-// FUNCTION: SHH 0x10345e20 ??_EIObject@@UAEPAXI@Z
+// FUNCTION: SHH 0x10345d90 ?GetTypeInfo@IObject@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x824070d8
+// FUNCTION: SHH 0x10345dc0 ?GetParentTypeInfo@IObject@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82407110
+// FUNCTION: SHH 0x10345df0 ?GetTypeName@IObject@@UAEPBDXZ // STUB: SHH360 0x824070c0
+// FUNCTION: SHH 0x10345e10 ?IsEditorType@IObject@@UBE_NXZ // STUB: SHH360 0x824070d0
+// FUNCTION: SHH 0x10345e20 ??_EIObject@@UAEPAXI@Z // STUB: SHH360 0x82409538
 struct TArchive;
 struct TProperty;
 struct TRTTI;
@@ -3175,48 +3175,48 @@ struct IInstance;
 namespace physics { struct TPhantom; }
 struct TLightEffectInfo;
 
-// FUNCTION: SHH 0x10346f50 ?InsertAtIndex@?$TArray@U?$IInstancePtr@UIObject@@@@@@QAEXHABU?$IInstancePtr@UIObject@@@@@Z
-// FUNCTION: SHH 0x10347050 ??1?$IInstancePtr@UISectorInfo@@@@QAE@XZ
-// FUNCTION: SHH 0x10347060 ??1?$IInstancePtr@UIStreamGroup@@@@QAE@XZ
-// FUNCTION: SHH 0x10347070 ??1?$IInstancePtr@UIEnabler@@@@QAE@XZ
-// FUNCTION: SHH 0x10347080 ??0?$TArray@UTOverlapData@@@@QAE@XZ
-// FUNCTION: SHH 0x10347100 ??1?$TArray@UTOverlapData@@@@UAE@XZ
-// FUNCTION: SHH 0x10347210 ?Clear@?$TArray@UTOverlapData@@@@QAEXXZ
-// FUNCTION: SHH 0x103472b0 ?OnHeapSwitch@?$TArray@UTOverlapData@@@@UAEXXZ
-// FUNCTION: SHH 0x103472f0 ?OnHeapReset@?$TArray@UTOverlapData@@@@UAEXXZ
-// FUNCTION: SHH 0x103473d0 ??0?$TArray@UTLightEffectInfo@@@@QAE@XZ
-// FUNCTION: SHH 0x10347450 ??1?$TArray@UTLightEffectInfo@@@@UAE@XZ
-// FUNCTION: SHH 0x10347570 ?OnHeapSwitch@?$TArray@UTLightEffectInfo@@@@UAEXXZ
-// FUNCTION: SHH 0x103475b0 ?OnHeapReset@?$TArray@UTLightEffectInfo@@@@UAEXXZ
-// FUNCTION: SHH 0x103476a0 ?Add@?$TArray@PAUTGMAttachment@@@@QAEHABQAUTGMAttachment@@@Z
-// FUNCTION: SHH 0x10347800 ??1?$TArray@PAUTKeyframe@@@@UAE@XZ
-// FUNCTION: SHH 0x103478f0 ?OnHeapSwitch@?$TArray@PAUTKeyframe@@@@UAEXXZ
-// FUNCTION: SHH 0x10347930 ?OnHeapReset@?$TArray@PAUTKeyframe@@@@UAEXXZ
-// FUNCTION: SHH 0x10347a80 ??0?$TArray@PAUTCinematic@@@@QAE@XZ
-// FUNCTION: SHH 0x10347b00 ??1?$TArray@PAUTCinematic@@@@UAE@XZ
-// FUNCTION: SHH 0x10347bf0 ?OnHeapSwitch@?$TArray@PAUTCinematic@@@@UAEXXZ
-// FUNCTION: SHH 0x10347c30 ?OnHeapReset@?$TArray@PAUTCinematic@@@@UAEXXZ
-// FUNCTION: SHH 0x10347cf0 ?Clear@?$TArray@PAUTRndLight@@@@QAEXXZ
-// FUNCTION: SHH 0x10348660 ??_G?$TArray@UTOverlapData@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x103486a0 ??_E?$TArray@UTLightEffectInfo@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x103486e0 ??_E?$TArray@PAUTKeyframe@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10348720 ??_G?$TArray@PAUTCinematic@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x103491e0 ??0iterator@?$THash@PAUIInstance@@@@QAE@PBU1@@Z
-// FUNCTION: SHH 0x10349230 ??Eiterator@?$THash@PAUIInstance@@@@QAE?AU01@H@Z
-// FUNCTION: SHH 0x103492a0 ??Eiterator@?$THash@PAUIInstance@@@@QAEAAU01@XZ
-// FUNCTION: SHH 0x10349600 ?At@?$TArray@UTLightEffectInfo@@@@QAEAAUTLightEffectInfo@@H@Z
-// FUNCTION: SHH 0x103496f0 ?At@?$TArray@PAUTGMAttachment@@@@QAEAAPAUTGMAttachment@@H@Z
-// FUNCTION: SHH 0x103497e0 ?Expand@?$TArray@PAUTGMAttachment@@@@AAEXH@Z
-// FUNCTION: SHH 0x10349880 ?MoveToNewBuffer@?$TArray@PAUTGMAttachment@@@@AAEXXZ
-// FUNCTION: SHH 0x10349930 ?At@?$TArray@PAUTKeyframe@@@@QAEAAPAUTKeyframe@@H@Z
-// FUNCTION: SHH 0x10349ae0 ?At@?$TArray@PAUTPhantom@physics@@@@QBEABQAUTPhantom@physics@@H@Z
-// FUNCTION: SHH 0x1034adf0 ?Remove@?$TArray@UTLightEffectInfo@@@@QAE_NH@Z
-// FUNCTION: SHH 0x1034ae60 ?SetAllocLength@?$TArray@PAUTGMAttachment@@@@QAEXH@Z
-// FUNCTION: SHH 0x1034b010 ?Allocate@?$TArray@PAUTGMAttachment@@@@CAPAPAUTGMAttachment@@H@Z
-// FUNCTION: SHH 0x1034b0d0 ?Erase@?$TArray@PAUTGMAttachment@@@@QAEXPAPAUTGMAttachment@@0@Z
-// FUNCTION: SHH 0x1034b1b0 ?CreateInstance@?$TScriptDefTemplate@UIObject@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x1034b330 ?GetTypeInfo@?$TScriptDefTemplate@UIObject@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1034b360 ?CreateDefaultInstance@?$TScriptDefTemplate@UIObject@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10346f50 ?InsertAtIndex@?$TArray@U?$IInstancePtr@UIObject@@@@@@QAEXHABU?$IInstancePtr@UIObject@@@@@Z // STUB: SHH360 0x82408b60
+// FUNCTION: SHH 0x10347050 ??1?$IInstancePtr@UISectorInfo@@@@QAE@XZ // STUB: SHH360 0x823ff9e8
+// FUNCTION: SHH 0x10347060 ??1?$IInstancePtr@UIStreamGroup@@@@QAE@XZ // STUB: SHH360 0x823ffa58
+// FUNCTION: SHH 0x10347070 ??1?$IInstancePtr@UIEnabler@@@@QAE@XZ // STUB: SHH360 0x823ffac8
+// FUNCTION: SHH 0x10347080 ??0?$TArray@UTOverlapData@@@@QAE@XZ // STUB: SHH360 0x823ffb28
+// FUNCTION: SHH 0x10347100 ??1?$TArray@UTOverlapData@@@@UAE@XZ // STUB: SHH360 0x82403c38
+// FUNCTION: SHH 0x10347210 ?Clear@?$TArray@UTOverlapData@@@@QAEXXZ // STUB: SHH360 0x82403cb0
+// FUNCTION: SHH 0x103472b0 ?OnHeapSwitch@?$TArray@UTOverlapData@@@@UAEXXZ // STUB: SHH360 0x823ffb80
+// FUNCTION: SHH 0x103472f0 ?OnHeapReset@?$TArray@UTOverlapData@@@@UAEXXZ // STUB: SHH360 0x82403cf8
+// FUNCTION: SHH 0x103473d0 ??0?$TArray@UTLightEffectInfo@@@@QAE@XZ // STUB: SHH360 0x823ffba0
+// FUNCTION: SHH 0x10347450 ??1?$TArray@UTLightEffectInfo@@@@UAE@XZ // STUB: SHH360 0x82406268
+// FUNCTION: SHH 0x10347570 ?OnHeapSwitch@?$TArray@UTLightEffectInfo@@@@UAEXXZ // STUB: SHH360 0x823ffbf8
+// FUNCTION: SHH 0x103475b0 ?OnHeapReset@?$TArray@UTLightEffectInfo@@@@UAEXXZ // STUB: SHH360 0x82406310
+// FUNCTION: SHH 0x103476a0 ?Add@?$TArray@PAUTGMAttachment@@@@QAEHABQAUTGMAttachment@@@Z // STUB: SHH360 0x824063a8
+// FUNCTION: SHH 0x10347800 ??1?$TArray@PAUTKeyframe@@@@UAE@XZ // STUB: SHH360 0x82403d60
+// FUNCTION: SHH 0x103478f0 ?OnHeapSwitch@?$TArray@PAUTKeyframe@@@@UAEXXZ // STUB: SHH360 0x823ffc80
+// FUNCTION: SHH 0x10347930 ?OnHeapReset@?$TArray@PAUTKeyframe@@@@UAEXXZ // STUB: SHH360 0x82403dd8
+// FUNCTION: SHH 0x10347a80 ??0?$TArray@PAUTCinematic@@@@QAE@XZ // STUB: SHH360 0x823ffca8
+// FUNCTION: SHH 0x10347b00 ??1?$TArray@PAUTCinematic@@@@UAE@XZ // STUB: SHH360 0x82403e40
+// FUNCTION: SHH 0x10347bf0 ?OnHeapSwitch@?$TArray@PAUTCinematic@@@@UAEXXZ // STUB: SHH360 0x823ffd00
+// FUNCTION: SHH 0x10347c30 ?OnHeapReset@?$TArray@PAUTCinematic@@@@UAEXXZ // STUB: SHH360 0x82403eb8
+// FUNCTION: SHH 0x10347cf0 ?Clear@?$TArray@PAUTRndLight@@@@QAEXXZ // STUB: SHH360 0x82403f20
+// FUNCTION: SHH 0x10348660 ??_G?$TArray@UTOverlapData@@@@UAEPAXI@Z // STUB: SHH360 0x82404068
+// FUNCTION: SHH 0x103486a0 ??_E?$TArray@UTLightEffectInfo@@@@UAEPAXI@Z // STUB: SHH360 0x82406518
+// FUNCTION: SHH 0x103486e0 ??_E?$TArray@PAUTKeyframe@@@@UAEPAXI@Z // STUB: SHH360 0x824040b8
+// FUNCTION: SHH 0x10348720 ??_G?$TArray@PAUTCinematic@@@@UAEPAXI@Z // STUB: SHH360 0x82404108
+// FUNCTION: SHH 0x103491e0 ??0iterator@?$THash@PAUIInstance@@@@QAE@PBU1@@Z // STUB: SHH360 0x82404220
+// FUNCTION: SHH 0x10349230 ??Eiterator@?$THash@PAUIInstance@@@@QAE?AU01@H@Z // STUB: SHH360 0x82401d38
+// FUNCTION: SHH 0x103492a0 ??Eiterator@?$THash@PAUIInstance@@@@QAEAAU01@XZ // STUB: SHH360 0x823fff68
+// FUNCTION: SHH 0x10349600 ?At@?$TArray@UTLightEffectInfo@@@@QAEAAUTLightEffectInfo@@H@Z // STUB: SHH360 0x82400030
+// FUNCTION: SHH 0x103496f0 ?At@?$TArray@PAUTGMAttachment@@@@QAEAAPAUTGMAttachment@@H@Z // STUB: SHH360 0x824000e0
+// FUNCTION: SHH 0x103497e0 ?Expand@?$TArray@PAUTGMAttachment@@@@AAEXH@Z // STUB: SHH360 0x82405bf8
+// FUNCTION: SHH 0x10349880 ?MoveToNewBuffer@?$TArray@PAUTGMAttachment@@@@AAEXXZ // STUB: SHH360 0x82404268
+// FUNCTION: SHH 0x10349930 ?At@?$TArray@PAUTKeyframe@@@@QAEAAPAUTKeyframe@@H@Z // STUB: SHH360 0x82400188
+// FUNCTION: SHH 0x10349ae0 ?At@?$TArray@PAUTPhantom@physics@@@@QBEABQAUTPhantom@physics@@H@Z // STUB: SHH360 0x82400230
+// FUNCTION: SHH 0x1034adf0 ?Remove@?$TArray@UTLightEffectInfo@@@@QAE_NH@Z // STUB: SHH360 0x82406b68
+// FUNCTION: SHH 0x1034ae60 ?SetAllocLength@?$TArray@PAUTGMAttachment@@@@QAEXH@Z // STUB: SHH360 0x82404388
+// FUNCTION: SHH 0x1034b010 ?Allocate@?$TArray@PAUTGMAttachment@@@@CAPAPAUTGMAttachment@@H@Z // STUB: SHH360 0x82400368
+// FUNCTION: SHH 0x1034b0d0 ?Erase@?$TArray@PAUTGMAttachment@@@@QAEXPAPAUTGMAttachment@@0@Z // STUB: SHH360 0x82402040
+// FUNCTION: SHH 0x1034b1b0 ?CreateInstance@?$TScriptDefTemplate@UIObject@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x823ff8b0
+// FUNCTION: SHH 0x1034b330 ?GetTypeInfo@?$TScriptDefTemplate@UIObject@@@@UAE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82401610
+// FUNCTION: SHH 0x1034b360 ?CreateDefaultInstance@?$TScriptDefTemplate@UIObject@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82408a68
 
 template void TArray<IInstancePtr<IObject> >::InsertAtIndex(int, IInstancePtr<IObject> const&);
 template IInstancePtr<ISectorInfo>::~IInstancePtr();
@@ -3257,111 +3257,111 @@ template IInstance* TScriptDefTemplate<IObject>::CreateInstance();
 template TTypeInfoPrim TScriptDefTemplate<IObject>::GetTypeInfo();
 template IInstance* TScriptDefTemplate<IObject>::CreateDefaultInstance();
 
-// FUNCTION: SHH 0x10349f90 ??1?$TProperty_GroupList@UTLightEffectInfo@@@@UAE@XZ
+// FUNCTION: SHH 0x10349f90 ??1?$TProperty_GroupList@UTLightEffectInfo@@@@UAE@XZ // STUB: SHH360 0x82408f20
 template TProperty_GroupList<TLightEffectInfo>::~TProperty_GroupList();
-// FUNCTION: SHH 0x10349fb0 ?GetTypeInfo@?$TProperty_GroupList@UTLightEffectInfo@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10349fb0 ?GetTypeInfo@?$TProperty_GroupList@UTLightEffectInfo@@@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82409160
 template TTypeInfoPrim TProperty_GroupList<TLightEffectInfo>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x10349fe0 ?IsTypeOf@?$TProperty_GroupList@UTLightEffectInfo@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x10349fe0 ?IsTypeOf@?$TProperty_GroupList@UTLightEffectInfo@@@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82409198
 template bool TProperty_GroupList<TLightEffectInfo>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x1034a060 ?GetParentTypeInfo@?$TProperty_GroupList@UTLightEffectInfo@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x1034a060 ?GetParentTypeInfo@?$TProperty_GroupList@UTLightEffectInfo@@@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82409128
 template TTypeInfoPrim TProperty_GroupList<TLightEffectInfo>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x1034a090 ?GetTypeName@?$TProperty_GroupList@UTLightEffectInfo@@@@UAEPBDXZ
+// FUNCTION: SHH 0x1034a090 ?GetTypeName@?$TProperty_GroupList@UTLightEffectInfo@@@@UAEPBDXZ // STUB: SHH360 0x82408fb8
 template char const* TProperty_GroupList<TLightEffectInfo>::GetTypeName();
-// FUNCTION: SHH 0x1034a0b0 ?NewProperty@?$TProperty_GroupList@UTLightEffectInfo@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x1034a0b0 ?NewProperty@?$TProperty_GroupList@UTLightEffectInfo@@@@UBEPAUTProperty@@XZ // STUB: SHH360 0x824092c0
 template TProperty* TProperty_GroupList<TLightEffectInfo>::NewProperty()const ;
-// FUNCTION: SHH 0x1034a190 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTLightEffectInfo@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x1034a190 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTLightEffectInfo@@@@UBEPAXQAXF@Z // STUB: SHH360 0x82408fc8
 template void* TProperty_GroupList<TLightEffectInfo>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x1034a1c0 ?GetValue@?$TProperty_GroupList@UTLightEffectInfo@@@@UBEPAUTLightEffectInfo@@QAXF@Z
+// FUNCTION: SHH 0x1034a1c0 ?GetValue@?$TProperty_GroupList@UTLightEffectInfo@@@@UBEPAUTLightEffectInfo@@QAXF@Z // STUB: SHH360 0x82408fd8
 template TLightEffectInfo* TProperty_GroupList<TLightEffectInfo>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x1034a260 ?SetValue@?$TProperty_GroupList@UTLightEffectInfo@@@@UAEXPAXABQAUTLightEffectInfo@@F@Z
+// FUNCTION: SHH 0x1034a260 ?SetValue@?$TProperty_GroupList@UTLightEffectInfo@@@@UAEXPAXABQAUTLightEffectInfo@@F@Z // STUB: SHH360 0x82409228
 template void TProperty_GroupList<TLightEffectInfo>::SetValue(void*, TLightEffectInfo* const&, short);
-// FUNCTION: SHH 0x1034a3c0 ?SerializeList@?$TProperty_GroupList@UTLightEffectInfo@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x1034a3c0 ?SerializeList@?$TProperty_GroupList@UTLightEffectInfo@@@@MAEXAAUTArchive@@PAX1@Z // STUB: SHH360 0x8240ac70
 template void TProperty_GroupList<TLightEffectInfo>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x1034a570 ?SerializeItem@?$TProperty_GroupList@UTLightEffectInfo@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x1034a570 ?SerializeItem@?$TProperty_GroupList@UTLightEffectInfo@@@@MAEXAAUTArchive@@PAX1F@Z // STUB: SHH360 0x82409070
 template void TProperty_GroupList<TLightEffectInfo>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x1034a5d0 ?ConstrainItem@?$TProperty_GroupList@UTLightEffectInfo@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x1034a5d0 ?ConstrainItem@?$TProperty_GroupList@UTLightEffectInfo@@@@MAEXPAXF@Z // STUB: SHH360 0x824090e0
 template void TProperty_GroupList<TLightEffectInfo>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x1034a610 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x1034a610 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ // STUB: SHH360 0x8240a690
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<TLightEffectInfo>, TLightEffectInfo, TProperty_GroupInterface, TLightEffectInfo*>::NewProperty()const ;
-// FUNCTION: SHH 0x1034a6c0 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x1034a6c0 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z // STUB: SHH360 0x8240ad78
 template int TPropertyTemplateBase<TProperty_GroupList<TLightEffectInfo>, TLightEffectInfo, TProperty_GroupInterface, TLightEffectInfo*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x1034a7e0 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x1034a7e0 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z // STUB: SHH360 0x82409330
 template void TPropertyTemplateBase<TProperty_GroupList<TLightEffectInfo>, TLightEffectInfo, TProperty_GroupInterface, TLightEffectInfo*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x1034a820 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z
+// FUNCTION: SHH 0x1034a820 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z // STUB: SHH360 0x82406728
 template int TPropertyTemplateBase<TProperty_GroupList<TLightEffectInfo>, TLightEffectInfo, TProperty_GroupInterface, TLightEffectInfo*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x1034a860 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x1034a860 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z // STUB: SHH360 0x82406758
 template void TPropertyTemplateBase<TProperty_GroupList<TLightEffectInfo>, TLightEffectInfo, TProperty_GroupInterface, TLightEffectInfo*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x1034a8c0 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x1034a8c0 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z // STUB: SHH360 0x824067b8
 template void TPropertyTemplateBase<TProperty_GroupList<TLightEffectInfo>, TLightEffectInfo, TProperty_GroupInterface, TLightEffectInfo*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x1034a940 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x1034a940 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // STUB: SHH360 0x824067f0
 template void TPropertyTemplateBase<TProperty_GroupList<TLightEffectInfo>, TLightEffectInfo, TProperty_GroupInterface, TLightEffectInfo*>::Constrain(void*, short);
-// FUNCTION: SHH 0x1034a9f0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTLightEffectInfo@@@@QAX@Z
+// FUNCTION: SHH 0x1034a9f0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTLightEffectInfo@@@@QAX@Z // STUB: SHH360 0x82406890
 template TArray<TLightEffectInfo>& TPropertyTemplateBase<TProperty_GroupList<TLightEffectInfo>, TLightEffectInfo, TProperty_GroupInterface, TLightEffectInfo*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x1034aa50 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTLightEffectInfo@@QAXF@Z
+// FUNCTION: SHH 0x1034aa50 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTLightEffectInfo@@QAXF@Z // STUB: SHH360 0x82406910
 template TLightEffectInfo& TPropertyTemplateBase<TProperty_GroupList<TLightEffectInfo>, TLightEffectInfo, TProperty_GroupInterface, TLightEffectInfo*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x1034ab10 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x1034ab10 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // STUB: SHH360 0x82406a38
 template bool TPropertyTemplateBase<TProperty_GroupList<TLightEffectInfo>, TLightEffectInfo, TProperty_GroupInterface, TLightEffectInfo*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x1034b060 ??$rtti_cast@U?$TProperty_GroupList@UTLightEffectInfo@@@@@@YAPAU?$TProperty_GroupList@UTLightEffectInfo@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1034b060 ??$rtti_cast@U?$TProperty_GroupList@UTLightEffectInfo@@@@@@YAPAU?$TProperty_GroupList@UTLightEffectInfo@@@@PAUTRTTI@@@Z // STUB: SHH360 0x824069c8
 template TProperty_GroupList<TLightEffectInfo>* rtti_cast<TProperty_GroupList<TLightEffectInfo> >(TRTTI*);
-// FUNCTION: SHH 0x1034ab90 ??_E?$TProperty_GroupList@UTLightEffectInfo@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x1034ab90 ??_E?$TProperty_GroupList@UTLightEffectInfo@@@@UAEPAXI@Z // STUB: SHH360 0x82409398
 
-// FUNCTION: SHH 0x1034acb0 ?SetLength@?$TArray@UTLightEffectInfo@@@@QAEXHABUTLightEffectInfo@@@Z
+// FUNCTION: SHH 0x1034acb0 ?SetLength@?$TArray@UTLightEffectInfo@@@@QAEXHABUTLightEffectInfo@@@Z // STUB: SHH360 0x8240a708
 template void TArray<TLightEffectInfo>::SetLength(int, TLightEffectInfo const&);
 
-// FUNCTION: SHH 0x103484e0 ??$Prop_AddInstPtr@UIStreamGroup@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIStreamGroup@@@@G@Z
+// FUNCTION: SHH 0x103484e0 ??$Prop_AddInstPtr@UIStreamGroup@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIStreamGroup@@@@G@Z // STUB: SHH360 0x82408dd0
 template TProperty* TScriptDef::Prop_AddInstPtr<IStreamGroup>(const char*, IInstancePtr<IStreamGroup>&, unsigned short);
-// FUNCTION: SHH 0x103485a0 ??$Prop_AddInstPtr@UIEnabler@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIEnabler@@@@G@Z
+// FUNCTION: SHH 0x103485a0 ??$Prop_AddInstPtr@UIEnabler@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIEnabler@@@@G@Z // STUB: SHH360 0x82408e78
 template TProperty* TScriptDef::Prop_AddInstPtr<IEnabler>(const char*, IInstancePtr<IEnabler>&, unsigned short);
-// FUNCTION: SHH 0x10349bd0 ??$Prop_AddGrpList__@UTLightEffectInfo@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTLightEffectInfo@@@@FG0H@Z
+// FUNCTION: SHH 0x10349bd0 ??$Prop_AddGrpList__@UTLightEffectInfo@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTLightEffectInfo@@@@FG0H@Z // STUB: SHH360 0x8240aa60
 template TProperty* TPropertySystem::Prop_AddGrpList__<TLightEffectInfo, TScriptDef>(const char*, TArray<TLightEffectInfo>&, short, unsigned short, const char*, int);
 
-// FUNCTION: SHH 0x10347d70 ??$AddProp@M@TXMLPropertyTemplate@InstanceTemplates@@QAEXPBDAAM@Z
-// FUNCTION: SHH 0x103480c0 ??$AddProp@_N@TXMLPropertyTemplate@InstanceTemplates@@QAEXPBDAA_N@Z
-// FUNCTION: SHH 0x10348760 ?XML_Serialize@?$TXMLPropertyChildValue@M@InstanceTemplates@@UAEXAAUTXMLPropertyFormatter@@@Z
-// FUNCTION: SHH 0x103487a0 ?SetData@?$TXMLPropertyImpl@M@InstanceTemplates@@UBEXQAX@Z
-// FUNCTION: SHH 0x103487e0 ?SetDefault@?$TXMLPropertyImpl@M@InstanceTemplates@@UBEXQAX0@Z
-// FUNCTION: SHH 0x10348830 ?IsEqual@?$TXMLPropertyImpl@M@InstanceTemplates@@UBE_NQAX@Z
-// FUNCTION: SHH 0x10348890 ?XML_Serialize@?$TXMLPropertyChildValue@_N@InstanceTemplates@@UAEXAAUTXMLPropertyFormatter@@@Z
-// FUNCTION: SHH 0x103488d0 ?SetData@?$TXMLPropertyImpl@_N@InstanceTemplates@@UBEXQAX@Z
-// FUNCTION: SHH 0x10348910 ?SetDefault@?$TXMLPropertyImpl@_N@InstanceTemplates@@UBEXQAX0@Z
-// FUNCTION: SHH 0x10348960 ?IsEqual@?$TXMLPropertyImpl@_N@InstanceTemplates@@UBE_NQAX@Z
+// FUNCTION: SHH 0x10347d70 ??$AddProp@M@TXMLPropertyTemplate@InstanceTemplates@@QAEXPBDAAM@Z // STUB: SHH360 0x82408c00
+// FUNCTION: SHH 0x103480c0 ??$AddProp@_N@TXMLPropertyTemplate@InstanceTemplates@@QAEXPBDAA_N@Z // STUB: SHH360 0x82408ce8
+// FUNCTION: SHH 0x10348760 ?XML_Serialize@?$TXMLPropertyChildValue@M@InstanceTemplates@@UAEXAAUTXMLPropertyFormatter@@@Z // STUB: SHH360 0x82406568
+// FUNCTION: SHH 0x103487a0 ?SetData@?$TXMLPropertyImpl@M@InstanceTemplates@@UBEXQAX@Z // STUB: SHH360 0x823ffe88
+// FUNCTION: SHH 0x103487e0 ?SetDefault@?$TXMLPropertyImpl@M@InstanceTemplates@@UBEXQAX0@Z // STUB: SHH360 0x823ffea0
+// FUNCTION: SHH 0x10348830 ?IsEqual@?$TXMLPropertyImpl@M@InstanceTemplates@@UBE_NQAX@Z // STUB: SHH360 0x823ffeb8
+// FUNCTION: SHH 0x10348890 ?XML_Serialize@?$TXMLPropertyChildValue@_N@InstanceTemplates@@UAEXAAUTXMLPropertyFormatter@@@Z // STUB: SHH360 0x82406580
+// FUNCTION: SHH 0x103488d0 ?SetData@?$TXMLPropertyImpl@_N@InstanceTemplates@@UBEXQAX@Z // STUB: SHH360 0x823ffef8
+// FUNCTION: SHH 0x10348910 ?SetDefault@?$TXMLPropertyImpl@_N@InstanceTemplates@@UBEXQAX0@Z // STUB: SHH360 0x823fff10
+// FUNCTION: SHH 0x10348960 ?IsEqual@?$TXMLPropertyImpl@_N@InstanceTemplates@@UBE_NQAX@Z // STUB: SHH360 0x823fff28
 
-// FUNCTION: SHH 0x1034abd0 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1034b500 ??_G?$TScriptDefTemplate@UIObject@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x1034abd0 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLightEffectInfo@@@@UTLightEffectInfo@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // STUB: SHH360 0x82406ae8
+// FUNCTION: SHH 0x1034b500 ??_G?$TScriptDefTemplate@UIObject@@@@UAEPAXI@Z // STUB: SHH360 0x823ff988
 
-// FUNCTION: SHH 0x103479f0 ?Find@?$THash@PAUIInstance@@@@QAEPAUIInstance@@I@Z
+// FUNCTION: SHH 0x103479f0 ?Find@?$THash@PAUIInstance@@@@QAEPAUIInstance@@I@Z // STUB: SHH360 0x82406488
 template IInstance* THash<IInstance*>::Find(unsigned int);
-// FUNCTION: SHH 0x10349370 ?Insert@?$TArray@U?$IInstancePtr@UIObject@@@@@@QAEPAU?$IInstancePtr@UIObject@@@@PAU2@ABU2@@Z
+// FUNCTION: SHH 0x10349370 ?Insert@?$TArray@U?$IInstancePtr@UIObject@@@@@@QAEPAU?$IInstancePtr@UIObject@@@@PAU2@ABU2@@Z // STUB: SHH360 0x82406598
 template IInstancePtr<IObject>* TArray<IInstancePtr<IObject> >::Insert(IInstancePtr<IObject>*, IInstancePtr<IObject> const&);
-// FUNCTION: SHH 0x10349a20 ?FindItem@?$THash@PAUIInstance@@@@QBE?AUiterator@1@I@Z
+// FUNCTION: SHH 0x10349a20 ?FindItem@?$THash@PAUIInstance@@@@QBE?AUiterator@1@I@Z // STUB: SHH360 0x82405ca0
 template THash<IInstance*>::iterator THash<IInstance*>::FindItem(unsigned int)const ;
 
-// FUNCTION: SHH 0x10348240 ??$Prop_AddDataPtr@UTCinematics@@@TPropertySystem@@QAEPAUTProperty@@PBDAAPAUTCinematics@@G@Z
-// FUNCTION: SHH 0x103483e0 ?GetTypeInfo@TProperty_DataInterface@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10348410 ?IsTypeOf@TProperty_DataInterface@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10348490 ?GetParentTypeInfo@TProperty_DataInterface@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x103484c0 ?GetTypeName@TProperty_DataInterface@@UAEPBDXZ
-// FUNCTION: SHH 0x103489b0 ?GetTypeInfo@?$TProperty_DataPtr@UTCinematics@@@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x103489e0 ?IsTypeOf@?$TProperty_DataPtr@UTCinematics@@@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10348a60 ?GetParentTypeInfo@?$TProperty_DataPtr@UTCinematics@@@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10348a90 ?GetTypeName@?$TProperty_DataPtr@UTCinematics@@@@UAEPBDXZ
-// FUNCTION: SHH 0x10348ab0 ??1?$TProperty_DataPtr@UTCinematics@@@@UAE@XZ
-// FUNCTION: SHH 0x10348ae0 ?NewProperty@?$TProperty_DataPtr@UTCinematics@@@@UBEPAUTProperty@@XZ
-// FUNCTION: SHH 0x10348b90 ?GetPropType@?$TProperty_DataPtr@UTCinematics@@@@UBEIXZ
-// FUNCTION: SHH 0x10348bb0 ?GetPropTypeName@?$TProperty_DataPtr@UTCinematics@@@@UBEPBDXZ
-// FUNCTION: SHH 0x10348bd0 ?SetString@?$TProperty_DataPtr@UTCinematics@@@@UAEXABUTString@@QAXF@Z
-// FUNCTION: SHH 0x10348cd0 ?GetString@?$TProperty_DataPtr@UTCinematics@@@@UBE?AUTString@@QAXF@Z
-// FUNCTION: SHH 0x10348d10 ?GetListLength@?$TProperty_DataPtr@UTCinematics@@@@UBEHQAX@Z
-// FUNCTION: SHH 0x10348e20 ?GetValue@?$TProperty_DataPtr@UTCinematics@@@@MBEAAPAUTCinematics@@QAXF@Z
-// FUNCTION: SHH 0x10348f40 ?Serialize@?$TProperty_DataPtr@UTCinematics@@@@MAEXAAUTArchive@@PAX1F@Z
-// FUNCTION: SHH 0x10348fa0 ?Constrain@?$TProperty_DataPtr@UTCinematics@@@@MAEXPAXF@Z
-// FUNCTION: SHH 0x10348fb0 ?UpdateRefLinks@?$TProperty_DataPtr@UTCinematics@@@@MAEXQAXAAU?$THash@PAE@@H@Z
-// FUNCTION: SHH 0x10349010 ?IsRef@?$TProperty_DataPtr@UTCinematics@@@@MAE_NQAXPAEH@Z
-// FUNCTION: SHH 0x10349090 ?UpdateRef@?$TProperty_DataPtr@UTCinematics@@@@MAEXQAXPAE1H@Z
-// FUNCTION: SHH 0x103490f0 ?AccumulateRef@?$TProperty_DataPtr@UTCinematics@@@@MAEXQAXAAU?$TArray@PAE@@H@Z
-// FUNCTION: SHH 0x10349150 ??_G?$TProperty_DataPtr@UTCinematics@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x103491a0 ??_GTProperty_DataInterface@@UAEPAXI@Z
-// FUNCTION: SHH 0x1034ac10 ??$MoveBackwards@PAU?$IInstancePtr@UIObject@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UIObject@@@@00@Z
-// FUNCTION: SHH 0x10346190 ??0TTriggerInfo@@QAE@XZ
-// FUNCTION: SHH 0x10346270 ??0TTriggerInfo@@QAE@ABUTString@@0_NH11PBU1@1H@Z
-// FUNCTION: SHH 0x10346390 ??4TBoundSphere@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10348240 ??$Prop_AddDataPtr@UTCinematics@@@TPropertySystem@@QAEPAUTProperty@@PBDAAPAUTCinematics@@G@Z // STUB: SHH360 0x82403f68
+// FUNCTION: SHH 0x103483e0 ?GetTypeInfo@TProperty_DataInterface@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82400490
+// FUNCTION: SHH 0x10348410 ?IsTypeOf@TProperty_DataInterface@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x824004c8
+// FUNCTION: SHH 0x10348490 ?GetParentTypeInfo@TProperty_DataInterface@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82400558
+// FUNCTION: SHH 0x103484c0 ?GetTypeName@TProperty_DataInterface@@UAEPBDXZ // STUB: SHH360 0x823ffdf8
+// FUNCTION: SHH 0x103489b0 ?GetTypeInfo@?$TProperty_DataPtr@UTCinematics@@@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82404158
+// FUNCTION: SHH 0x103489e0 ?IsTypeOf@?$TProperty_DataPtr@UTCinematics@@@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82404190
+// FUNCTION: SHH 0x10348a60 ?GetParentTypeInfo@?$TProperty_DataPtr@UTCinematics@@@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82401be0
+// FUNCTION: SHH 0x10348a90 ?GetTypeName@?$TProperty_DataPtr@UTCinematics@@@@UAEPBDXZ // STUB: SHH360 0x82401758
+// FUNCTION: SHH 0x10348ab0 ??1?$TProperty_DataPtr@UTCinematics@@@@UAE@XZ // STUB: SHH360 0x82401c18
+// FUNCTION: SHH 0x10348ae0 ?NewProperty@?$TProperty_DataPtr@UTCinematics@@@@UBEPAUTProperty@@XZ // STUB: SHH360 0x82401c28
+// FUNCTION: SHH 0x10348b90 ?GetPropType@?$TProperty_DataPtr@UTCinematics@@@@UBEIXZ // STUB: SHH360 0x82401768
+// FUNCTION: SHH 0x10348bb0 ?GetPropTypeName@?$TProperty_DataPtr@UTCinematics@@@@UBEPBDXZ // STUB: SHH360 0x82401770
+// FUNCTION: SHH 0x10348bd0 ?SetString@?$TProperty_DataPtr@UTCinematics@@@@UAEXABUTString@@QAXF@Z // STUB: SHH360 0x82401780
+// FUNCTION: SHH 0x10348cd0 ?GetString@?$TProperty_DataPtr@UTCinematics@@@@UBE?AUTString@@QAXF@Z // STUB: SHH360 0x82401820
+// FUNCTION: SHH 0x10348d10 ?GetListLength@?$TProperty_DataPtr@UTCinematics@@@@UBEHQAX@Z // STUB: SHH360 0x82401858
+// FUNCTION: SHH 0x10348e20 ?GetValue@?$TProperty_DataPtr@UTCinematics@@@@MBEAAPAUTCinematics@@QAXF@Z // STUB: SHH360 0x824018e8
+// FUNCTION: SHH 0x10348f40 ?Serialize@?$TProperty_DataPtr@UTCinematics@@@@MAEXAAUTArchive@@PAX1F@Z // STUB: SHH360 0x82401990
+// FUNCTION: SHH 0x10348fa0 ?Constrain@?$TProperty_DataPtr@UTCinematics@@@@MAEXPAXF@Z // STUB: SHH360 0x82401a00
+// FUNCTION: SHH 0x10348fb0 ?UpdateRefLinks@?$TProperty_DataPtr@UTCinematics@@@@MAEXQAXAAU?$THash@PAE@@H@Z // STUB: SHH360 0x82401a08
+// FUNCTION: SHH 0x10349010 ?IsRef@?$TProperty_DataPtr@UTCinematics@@@@MAE_NQAXPAEH@Z // STUB: SHH360 0x82401a78
+// FUNCTION: SHH 0x10349090 ?UpdateRef@?$TProperty_DataPtr@UTCinematics@@@@MAEXQAXPAE1H@Z // STUB: SHH360 0x82401b00
+// FUNCTION: SHH 0x103490f0 ?AccumulateRef@?$TProperty_DataPtr@UTCinematics@@@@MAEXQAXAAU?$TArray@PAE@@H@Z // STUB: SHH360 0x82401b60
+// FUNCTION: SHH 0x10349150 ??_G?$TProperty_DataPtr@UTCinematics@@@@UAEPAXI@Z // STUB: SHH360 0x82401ca0
+// FUNCTION: SHH 0x103491a0 ??_GTProperty_DataInterface@@UAEPAXI@Z // STUB: SHH360 0x823ffe10
+// FUNCTION: SHH 0x1034ac10 ??$MoveBackwards@PAU?$IInstancePtr@UIObject@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UIObject@@@@00@Z // STUB: SHH360 0x824042f8
+// FUNCTION: SHH 0x10346190 ??0TTriggerInfo@@QAE@XZ // STUB: SHH360 0x823fe018
+// FUNCTION: SHH 0x10346270 ??0TTriggerInfo@@QAE@ABUTString@@0_NH11PBU1@1H@Z // STUB: SHH360 0x823fe090
+// FUNCTION: SHH 0x10346390 ??4TBoundSphere@@QAEAAU0@ABU0@@Z // STUB: SHH360 0x823fded0

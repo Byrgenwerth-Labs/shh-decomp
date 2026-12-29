@@ -19,7 +19,7 @@
 
 
 
-void TInvestigationFocusState_PuzzleDigitLock::Init() // FUNCTION: SHH 0x10e6ece0
+void TInvestigationFocusState_PuzzleDigitLock::Init() // FUNCTION: SHH 0x10e6ece0 // STUB: SHH360 0x82b5bea8
 {
 	TString mapName;
 	TGO::Map_QueryName(mapName);
@@ -57,7 +57,7 @@ void TInvestigationFocusState_PuzzleDigitLock::Init() // FUNCTION: SHH 0x10e6ece
 	}
 }
 
-void TInvestigationFocusState_PuzzleDigitLock::StartState() // FUNCTION: SHH 0x10e6f1a0
+void TInvestigationFocusState_PuzzleDigitLock::StartState() // FUNCTION: SHH 0x10e6f1a0 // STUB: SHH360 0x82b5c198
 {
 	if (!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 	{
@@ -111,16 +111,16 @@ void TInvestigationFocusState_PuzzleDigitLock::StartState() // FUNCTION: SHH 0x1
 	}
 }
 
-void TInvestigationFocusState_PuzzleDigitLock::NextState(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e6f3c0
+void TInvestigationFocusState_PuzzleDigitLock::NextState(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e6f3c0 // FUNCTION: SHH360 0x82b5a240
 {
 }
 
-bool TInvestigationFocusState_PuzzleDigitLock::ProcessInterrupt() // FUNCTION: SHH 0x10e6f3d0
+bool TInvestigationFocusState_PuzzleDigitLock::ProcessInterrupt() // FUNCTION: SHH 0x10e6f3d0 // FUNCTION: SHH360 0x82b5a248
 {
 	return true;
 }
 
-void TInvestigationFocusState_PuzzleDigitLock::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10e6f3e0
+void TInvestigationFocusState_PuzzleDigitLock::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10e6f3e0 // STUB: SHH360 0x82b5c258
 {
 	if (input == INPUT_INTERRUPT)
 		UpdateLockMechanism(m_timer);
@@ -128,7 +128,7 @@ void TInvestigationFocusState_PuzzleDigitLock::ProcessState(TInvestigationInputE
 		UpdateLockMechanism(elapsed);
 }
 
-void TInvestigationFocusState_PuzzleDigitLock::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x10e6f420
+void TInvestigationFocusState_PuzzleDigitLock::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x10e6f420 // STUB: SHH360 0x82b5c270
 {
 	TProperty* pProp = 0;
 	pDef->Prop_AddFltrGrp_Label("Digit Lock Puzzle");
@@ -164,7 +164,7 @@ void TInvestigationFocusState_PuzzleDigitLock::Prop_Serialize(TScriptDef* pDef) 
 	pProp->SetHelpText("Generic sound triggered with initial movement.");
 }
 
-bool TInvestigationFocusState_PuzzleDigitLock::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e6f660
+bool TInvestigationFocusState_PuzzleDigitLock::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e6f660 // STUB: SHH360 0x82b5a250
 {
 	IInvestigationFocusState::SerializePersistentData(aArchive);
 	aArchive << m_currentSlot;
@@ -176,7 +176,7 @@ bool TInvestigationFocusState_PuzzleDigitLock::SerializePersistentData(TArchive&
 	return aArchive.errorMessage == 0;
 }
 
-bool TInvestigationFocusState_PuzzleDigitLock::IsDone() // FUNCTION: SHH 0x10e6f700
+bool TInvestigationFocusState_PuzzleDigitLock::IsDone() // FUNCTION: SHH 0x10e6f700 // STUB: SHH360 0x82b5a320
 {
 	return unk120 > m_timer;
 }
@@ -185,12 +185,12 @@ void TInvestigationFocusState_PuzzleDigitLock::SlayEd_QueryDrawInfo(TArray<TInst
 {
 }
 
-void TInvestigationFocusState_PuzzleDigitLock::PuzzleControllerMessage(TPuzzleControllerMessage* pMessage) // FUNCTION: SHH 0x10e6f750
+void TInvestigationFocusState_PuzzleDigitLock::PuzzleControllerMessage(TPuzzleControllerMessage* pMessage) // FUNCTION: SHH 0x10e6f750 // FUNCTION: SHH360 0x82b5a348
 {
 	IInvestigationFocusState::PuzzleControllerMessage(pMessage);
 }
 
-bool TInvestigationFocusState_PuzzleDigitLock::IsThisInputConsumed(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e6f770
+bool TInvestigationFocusState_PuzzleDigitLock::IsThisInputConsumed(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e6f770 // STUB: SHH360 0x82b5a350
 {
 	if (static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) && !static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 	{
@@ -249,7 +249,7 @@ void TInvestigationFocusState_PuzzleDigitLock::TurnLockMechanism(int nSlots) // 
 	}
 }
 
-void TInvestigationFocusState_PuzzleDigitLock::UpdateLockMechanism(float elapsed) // FUNCTION: SHH 0x10e6fa20
+void TInvestigationFocusState_PuzzleDigitLock::UpdateLockMechanism(float elapsed) // FUNCTION: SHH 0x10e6fa20 // STUB: SHH360 0x82b5bb00
 {
 	if (unk120 <= m_timer)
 	{
@@ -277,11 +277,11 @@ void TInvestigationFocusState_PuzzleDigitLock::UpdateLockMechanism(float elapsed
 	}
 }
 
-void TInvestigationFocusState_PuzzleKeyPad::Init() // FUNCTION: SHH 0x10e70d70
+void TInvestigationFocusState_PuzzleKeyPad::Init() // FUNCTION: SHH 0x10e70d70 // FUNCTION: SHH360 0x82b5a4a0
 {
 }
 
-void TInvestigationFocusState_PuzzleKeyPad::StartState() // FUNCTION: SHH 0x10e70d80
+void TInvestigationFocusState_PuzzleKeyPad::StartState() // FUNCTION: SHH 0x10e70d80 // STUB: SHH360 0x82b5b410
 {
 	TPuzzleWireSwapActionMessage message;
 	message.m_location = GetLocation();
@@ -294,16 +294,16 @@ void TInvestigationFocusState_PuzzleKeyPad::StartState() // FUNCTION: SHH 0x10e7
 	}
 }
 
-void TInvestigationFocusState_PuzzleKeyPad::NextState(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e70eb0
+void TInvestigationFocusState_PuzzleKeyPad::NextState(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e70eb0 // FUNCTION: SHH360 0x82b5a4a8
 {
 }
 
-bool TInvestigationFocusState_PuzzleKeyPad::ProcessInterrupt() // FUNCTION: SHH 0x10e70ec0
+bool TInvestigationFocusState_PuzzleKeyPad::ProcessInterrupt() // FUNCTION: SHH 0x10e70ec0 // FUNCTION: SHH360 0x82b5a4b0
 {
 	return true;
 }
 
-void TInvestigationFocusState_PuzzleKeyPad::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10e70ed0
+void TInvestigationFocusState_PuzzleKeyPad::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10e70ed0 // STUB: SHH360 0x82b5b4c0
 {
 	ProcessActionDelay(elapsed);
 	if (ActionDelayOver())
@@ -313,23 +313,23 @@ void TInvestigationFocusState_PuzzleKeyPad::ProcessState(TInvestigationInputEnum
 	}
 }
 
-void TInvestigationFocusState_PuzzleKeyPad::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x10e70fb0
+void TInvestigationFocusState_PuzzleKeyPad::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x10e70fb0 // FUNCTION: SHH360 0x82b5a540
 {
 	pDef->Prop_AddFltrGrp_Label("Keypad Puzzle");
 }
 
-bool TInvestigationFocusState_PuzzleKeyPad::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e70fe0
+bool TInvestigationFocusState_PuzzleKeyPad::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e70fe0 // FUNCTION: SHH360 0x82b5a560
 {
 	IInvestigationFocusState::SerializePersistentData(aArchive);
 	return aArchive.errorMessage == 0;
 }
 
-bool TInvestigationFocusState_PuzzleKeyPad::IsDone() // FUNCTION: SHH 0x10e71010
+bool TInvestigationFocusState_PuzzleKeyPad::IsDone() // FUNCTION: SHH 0x10e71010 // STUB: SHH360 0x82b5a598
 {
 	return m_bMoveDone;
 }
 
-void TInvestigationFocusState_PuzzleKeyPad::PuzzleControllerMessage(TPuzzleControllerMessage* pMessage) // FUNCTION: SHH 0x10e71030
+void TInvestigationFocusState_PuzzleKeyPad::PuzzleControllerMessage(TPuzzleControllerMessage* pMessage) // FUNCTION: SHH 0x10e71030 // STUB: SHH360 0x82b5bc78
 {
 	IInvestigationFocusState::PuzzleControllerMessage(pMessage);
 	TWireSwapMessageActionOver* pActionOver = rtti_cast<TWireSwapMessageActionOver>(pMessage);
@@ -340,18 +340,18 @@ void TInvestigationFocusState_PuzzleKeyPad::PuzzleControllerMessage(TPuzzleContr
 		m_pFP->GetInvestigationObject()->GetPuzzleController()->TestForSolution();
 }
 
-void TInvestigationFocusState_PuzzleKeyPad::Highlight() // FUNCTION: SHH 0x10e710d0
+void TInvestigationFocusState_PuzzleKeyPad::Highlight() // FUNCTION: SHH 0x10e710d0 // STUB: SHH360 0x82b5b548
 {
 	TPuzzleWireSwapHighlightMessage message;
 	message.m_location = GetLocation();
 	m_pFP->GetInvestigationObject()->GetPuzzleController()->PuzzleStateMachineMessage(&message);
 }
 
-void TInvestigationFocusState_PuzzleBlockSlider::Init() // FUNCTION: SHH 0x10e711a0
+void TInvestigationFocusState_PuzzleBlockSlider::Init() // FUNCTION: SHH 0x10e711a0 // FUNCTION: SHH360 0x82b5a638
 {
 }
 
-void TInvestigationFocusState_PuzzleBlockSlider::StartState() // FUNCTION: SHH 0x10e711b0
+void TInvestigationFocusState_PuzzleBlockSlider::StartState() // FUNCTION: SHH 0x10e711b0 // STUB: SHH360 0x82b5a640
 {
 	m_fActionDelay = 0.0f;
 	StartActionDelay();
@@ -359,11 +359,11 @@ void TInvestigationFocusState_PuzzleBlockSlider::StartState() // FUNCTION: SHH 0
 	m_bInAction = true;
 }
 
-void TInvestigationFocusState_PuzzleBlockSlider::NextState(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e71200
+void TInvestigationFocusState_PuzzleBlockSlider::NextState(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e71200 // FUNCTION: SHH360 0x82b5a668
 {
 }
 
-bool TInvestigationFocusState_PuzzleBlockSlider::ProcessInterrupt() // FUNCTION: SHH 0x10e71210
+bool TInvestigationFocusState_PuzzleBlockSlider::ProcessInterrupt() // FUNCTION: SHH 0x10e71210 // STUB: SHH360 0x82b5b5a8
 {
 	TPuzzleBlockSliderInteruptStateMachineMessage message;
 	m_pFP->GetInvestigationObject()->GetPuzzleController()->PuzzleStateMachineMessage(&message);
@@ -765,7 +765,7 @@ bool TInvestigationFocusState_PuzzleBlockSlider::ProcessInterrupt() // FUNCTION:
 
 
 
-void TInvestigationFocusState_PuzzleBlockSlider::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10e712c0
+void TInvestigationFocusState_PuzzleBlockSlider::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10e712c0 // STUB: SHH360 0x82b5b600
 {
 	ProcessActionDelay(elapsed);
 	if (ActionDelayOver() && m_bInAction)
@@ -801,19 +801,19 @@ void TInvestigationFocusState_PuzzleBlockSlider::ProcessState(TInvestigationInpu
 	}
 }
 
-bool TInvestigationFocusState_PuzzleBlockSlider::IsDone() // FUNCTION: SHH 0x10e71530
+bool TInvestigationFocusState_PuzzleBlockSlider::IsDone() // FUNCTION: SHH 0x10e71530 // STUB: SHH360 0x82b5a798
 {
 	if (m_bDone && m_fExitDelay == 0.0)
 		return true;
 	return false;
 }
 
-void TInvestigationFocusState_PuzzleBlockSlider::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x10e71570
+void TInvestigationFocusState_PuzzleBlockSlider::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x10e71570 // FUNCTION: SHH360 0x82b5a7c8
 {
 	pDef->Prop_AddFltrGrp_Label("Block Slider");
 }
 
-bool TInvestigationFocusState_PuzzleBlockSlider::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e715a0
+bool TInvestigationFocusState_PuzzleBlockSlider::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e715a0 // STUB: SHH360 0x82b5a7e8
 {
 	IInvestigationFocusState::SerializePersistentData(aArchive);
 	aArchive << m_bDone;
@@ -824,7 +824,7 @@ void TInvestigationFocusState_PuzzleBlockSlider::SlayEd_QueryDrawInfo(TArray<TIn
 {
 }
 
-void TInvestigationFocusState_PuzzleBlockSlider::PuzzleControllerMessage(TPuzzleControllerMessage* pMessage) // FUNCTION: SHH 0x10e715f0
+void TInvestigationFocusState_PuzzleBlockSlider::PuzzleControllerMessage(TPuzzleControllerMessage* pMessage) // FUNCTION: SHH 0x10e715f0 // STUB: SHH360 0x82b5bd50
 {
 	IInvestigationFocusState::PuzzleControllerMessage(pMessage);
 	TBlockSliderMessageDoneMoving* pDoneMoving = rtti_cast<TBlockSliderMessageDoneMoving>(pMessage);
@@ -832,7 +832,7 @@ void TInvestigationFocusState_PuzzleBlockSlider::PuzzleControllerMessage(TPuzzle
 		m_bDone = true;
 }
 
-bool TInvestigationFocusState_PuzzleBlockSlider::IsThisInputConsumed(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e71630
+bool TInvestigationFocusState_PuzzleBlockSlider::IsThisInputConsumed(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e71630 // STUB: SHH360 0x82b5a850
 {
 	switch (input)
 	{
@@ -849,7 +849,7 @@ bool TInvestigationFocusState_PuzzleBlockSlider::IsThisInputConsumed(TInvestigat
 	return false;
 }
 
-bool TInvestigationFocusState_PuzzleBlockSlider::DoesThisInputActivateThisFocusPoint() // FUNCTION: SHH 0x10e71680
+bool TInvestigationFocusState_PuzzleBlockSlider::DoesThisInputActivateThisFocusPoint() // FUNCTION: SHH 0x10e71680 // STUB: SHH360 0x82b5a878
 {
 	switch (m_eInput)
 	{
@@ -862,24 +862,24 @@ bool TInvestigationFocusState_PuzzleBlockSlider::DoesThisInputActivateThisFocusP
 	return false;
 }
 
-void TInvestigationFocusState_PuzzleWirePlacement::Init() // FUNCTION: SHH 0x10e716b0
+void TInvestigationFocusState_PuzzleWirePlacement::Init() // FUNCTION: SHH 0x10e716b0 // FUNCTION: SHH360 0x82b5a890
 {
 }
 
-void TInvestigationFocusState_PuzzleWirePlacement::StartState() // FUNCTION: SHH 0x10e716c0
+void TInvestigationFocusState_PuzzleWirePlacement::StartState() // FUNCTION: SHH 0x10e716c0 // FUNCTION: SHH360 0x82b5a898
 {
 }
 
-void TInvestigationFocusState_PuzzleWirePlacement::NextState(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e716d0
+void TInvestigationFocusState_PuzzleWirePlacement::NextState(TInvestigationInputEnum input) // FUNCTION: SHH 0x10e716d0 // FUNCTION: SHH360 0x82b5a8a0
 {
 }
 
-bool TInvestigationFocusState_PuzzleWirePlacement::ProcessInterrupt() // FUNCTION: SHH 0x10e716e0
+bool TInvestigationFocusState_PuzzleWirePlacement::ProcessInterrupt() // FUNCTION: SHH 0x10e716e0 // FUNCTION: SHH360 0x82b5a8a8
 {
 	return true;
 }
 
-void TInvestigationFocusState_PuzzleWirePlacement::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10e716f0
+void TInvestigationFocusState_PuzzleWirePlacement::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10e716f0 // STUB: SHH360 0x82b5b790
 {
 	ProcessActionDelay(elapsed);
 	if (ActionDelayOver())
@@ -889,23 +889,23 @@ void TInvestigationFocusState_PuzzleWirePlacement::ProcessState(TInvestigationIn
 	}
 }
 
-void TInvestigationFocusState_PuzzleWirePlacement::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x10e717d0
+void TInvestigationFocusState_PuzzleWirePlacement::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x10e717d0 // FUNCTION: SHH360 0x82b5a8b0
 {
 	pDef->Prop_AddFltrGrp_Label("Wire Swap");
 }
 
-bool TInvestigationFocusState_PuzzleWirePlacement::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e71800
+bool TInvestigationFocusState_PuzzleWirePlacement::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e71800 // FUNCTION: SHH360 0x82b5a8d0
 {
 	IInvestigationFocusState::SerializePersistentData(aArchive);
 	return aArchive.errorMessage == 0;
 }
 
-bool TInvestigationFocusState_PuzzleWirePlacement::IsDone() // FUNCTION: SHH 0x10e71830
+bool TInvestigationFocusState_PuzzleWirePlacement::IsDone() // FUNCTION: SHH 0x10e71830 // STUB: SHH360 0x82b5a908
 {
 	return m_bMoveDone;
 }
 
-void TInvestigationFocusState_PuzzleWirePlacement::PuzzleControllerMessage(TPuzzleControllerMessage* pMessage) // FUNCTION: SHH 0x10e71850
+void TInvestigationFocusState_PuzzleWirePlacement::PuzzleControllerMessage(TPuzzleControllerMessage* pMessage) // FUNCTION: SHH 0x10e71850 // STUB: SHH360 0x82b5bdd0
 {
 	IInvestigationFocusState::PuzzleControllerMessage(pMessage);
 	TWireSwapMessageActionOver* pActionOver = rtti_cast<TWireSwapMessageActionOver>(pMessage);
@@ -916,7 +916,7 @@ void TInvestigationFocusState_PuzzleWirePlacement::PuzzleControllerMessage(TPuzz
 		pTestSolution->unk4 = m_pFP->GetInvestigationObject()->GetPuzzleController()->TestForSolution();
 }
 
-void TInvestigationFocusState_PuzzleWirePlacement::Highlight() // FUNCTION: SHH 0x10e718f0
+void TInvestigationFocusState_PuzzleWirePlacement::Highlight() // FUNCTION: SHH 0x10e718f0 // STUB: SHH360 0x82b5b818
 {
 	TPuzzleWireSwapHighlightMessage message;
 	message.m_location = GetLocation();
@@ -924,60 +924,60 @@ void TInvestigationFocusState_PuzzleWirePlacement::Highlight() // FUNCTION: SHH 
 }
 
 // Header/compiler-generated RTTI message methods owned by this object:
-// FUNCTION: SHH 0x10e72500 ?GetTypeInfo@TPuzzleStateMachineMessage@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e72530 ?IsTypeOf@TPuzzleStateMachineMessage@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10e725d0 ?GetParentTypeInfo@TPuzzleStateMachineMessage@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e72600 ?GetTypeName@TPuzzleStateMachineMessage@@UAEPBDXZ
-// FUNCTION: SHH 0x10e72620 ?GetTypeInfo@TPuzzleDigitLockStateMachineMessage@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e72650 ?IsTypeOf@TPuzzleDigitLockStateMachineMessage@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10e726d0 ?GetParentTypeInfo@TPuzzleDigitLockStateMachineMessage@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e72700 ?GetTypeName@TPuzzleDigitLockStateMachineMessage@@UAEPBDXZ
-// FUNCTION: SHH 0x10e72720 ?GetTypeInfo@TPuzzleDigitLockStateMachineMessageRequestID@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e72750 ?IsTypeOf@TPuzzleDigitLockStateMachineMessageRequestID@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10e727d0 ?GetParentTypeInfo@TPuzzleDigitLockStateMachineMessageRequestID@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e72800 ?GetTypeName@TPuzzleDigitLockStateMachineMessageRequestID@@UAEPBDXZ
-// FUNCTION: SHH 0x10e72820 ??_GTPuzzleStateMachineMessage@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e72860 ??1TPuzzleDigitLockStateMachineMessageRequestID@@UAE@XZ
-// FUNCTION: SHH 0x10e72880 ??1TPuzzleDigitLockStateMachineMessage@@UAE@XZ
-// FUNCTION: SHH 0x10e728a0 ??_GTPuzzleDigitLockStateMachineMessageRequestID@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e728e0 ??_GTPuzzleDigitLockStateMachineMessage@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e72920 ?GetTypeInfo@TPuzzleWireSwapActionMessage@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e72950 ?IsTypeOf@TPuzzleWireSwapActionMessage@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10e729d0 ?GetParentTypeInfo@TPuzzleWireSwapActionMessage@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e72a00 ?GetTypeName@TPuzzleWireSwapActionMessage@@UAEPBDXZ
-// FUNCTION: SHH 0x10e72a20 ??_GTPuzzleWireSwapActionMessage@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e72a60 ??1TPuzzleWireSwapActionMessage@@UAE@XZ
-// FUNCTION: SHH 0x10e72a80 ?GetTypeInfo@TPuzzleWireSwapActionDelayOverMessage@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e72ab0 ?IsTypeOf@TPuzzleWireSwapActionDelayOverMessage@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10e72b30 ?GetParentTypeInfo@TPuzzleWireSwapActionDelayOverMessage@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e72b60 ?GetTypeName@TPuzzleWireSwapActionDelayOverMessage@@UAEPBDXZ
-// FUNCTION: SHH 0x10e72b80 ??1TPuzzleWireSwapActionDelayOverMessage@@UAE@XZ
-// FUNCTION: SHH 0x10e72ba0 ??_GTPuzzleWireSwapActionDelayOverMessage@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e72be0 ?GetTypeInfo@TPuzzleWireSwapHighlightMessage@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e72c10 ?IsTypeOf@TPuzzleWireSwapHighlightMessage@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10e72c90 ?GetParentTypeInfo@TPuzzleWireSwapHighlightMessage@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e72cc0 ?GetTypeName@TPuzzleWireSwapHighlightMessage@@UAEPBDXZ
-// FUNCTION: SHH 0x10e72ce0 ??1TPuzzleWireSwapHighlightMessage@@UAE@XZ
-// FUNCTION: SHH 0x10e72d00 ??_GTPuzzleWireSwapHighlightMessage@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e72d40 ?GetTypeInfo@TPuzzleBlockSliderInteruptStateMachineMessage@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e72d70 ?IsTypeOf@TPuzzleBlockSliderInteruptStateMachineMessage@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10e72df0 ?GetParentTypeInfo@TPuzzleBlockSliderInteruptStateMachineMessage@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e72e20 ?GetTypeName@TPuzzleBlockSliderInteruptStateMachineMessage@@UAEPBDXZ
-// FUNCTION: SHH 0x10e72e40 ??1TPuzzleBlockSliderInteruptStateMachineMessage@@UAE@XZ
-// FUNCTION: SHH 0x10e72e60 ??_ETPuzzleBlockSliderInteruptStateMachineMessage@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e72ea0 ??0TPuzzleBlockSliderStateMachineMessage@@QAE@XZ
-// FUNCTION: SHH 0x10e72f20 ?GetTypeInfo@TPuzzleBlockSliderStateMachineMessage@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e72f50 ?IsTypeOf@TPuzzleBlockSliderStateMachineMessage@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10e72fd0 ?GetParentTypeInfo@TPuzzleBlockSliderStateMachineMessage@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e73000 ?GetTypeName@TPuzzleBlockSliderStateMachineMessage@@UAEPBDXZ
-// FUNCTION: SHH 0x10e73020 ??1TPuzzleBlockSliderStateMachineMessage@@UAE@XZ
-// FUNCTION: SHH 0x10e73040 ??_GTPuzzleBlockSliderStateMachineMessage@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e72500 ?GetTypeInfo@TPuzzleStateMachineMessage@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b5a948
+// FUNCTION: SHH 0x10e72530 ?IsTypeOf@TPuzzleStateMachineMessage@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82b5a980
+// FUNCTION: SHH 0x10e725d0 ?GetParentTypeInfo@TPuzzleStateMachineMessage@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b5aa18
+// FUNCTION: SHH 0x10e72600 ?GetTypeName@TPuzzleStateMachineMessage@@UAEPBDXZ // FUNCTION: SHH360 0x82b5a088
+// FUNCTION: SHH 0x10e72620 ?GetTypeInfo@TPuzzleDigitLockStateMachineMessage@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b5aa88
+// FUNCTION: SHH 0x10e72650 ?IsTypeOf@TPuzzleDigitLockStateMachineMessage@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82b5aac0
+// FUNCTION: SHH 0x10e726d0 ?GetParentTypeInfo@TPuzzleDigitLockStateMachineMessage@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b5ab50
+// FUNCTION: SHH 0x10e72700 ?GetTypeName@TPuzzleDigitLockStateMachineMessage@@UAEPBDXZ // FUNCTION: SHH360 0x82b5a190
+// FUNCTION: SHH 0x10e72720 ?GetTypeInfo@TPuzzleDigitLockStateMachineMessageRequestID@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b5abc0
+// FUNCTION: SHH 0x10e72750 ?IsTypeOf@TPuzzleDigitLockStateMachineMessageRequestID@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82b5abf8
+// FUNCTION: SHH 0x10e727d0 ?GetParentTypeInfo@TPuzzleDigitLockStateMachineMessageRequestID@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b5ac88
+// FUNCTION: SHH 0x10e72800 ?GetTypeName@TPuzzleDigitLockStateMachineMessageRequestID@@UAEPBDXZ // FUNCTION: SHH360 0x82b5a150
+// FUNCTION: SHH 0x10e72820 ??_GTPuzzleStateMachineMessage@@UAEPAXI@Z // FUNCTION: SHH360 0x82b5a0b8
+// FUNCTION: SHH 0x10e72860 ??1TPuzzleDigitLockStateMachineMessageRequestID@@UAE@XZ // FUNCTION: SHH360 0x82b5a160
+// FUNCTION: SHH 0x10e72880 ??1TPuzzleDigitLockStateMachineMessage@@UAE@XZ // FUNCTION: SHH360 0x82b5a1a0
+// FUNCTION: SHH 0x10e728a0 ??_GTPuzzleDigitLockStateMachineMessageRequestID@@UAEPAXI@Z // FUNCTION: SHH360 0x82b5a1b0
+// FUNCTION: SHH 0x10e728e0 ??_GTPuzzleDigitLockStateMachineMessage@@UAEPAXI@Z // FUNCTION: SHH360 0x82b5a1f8
+// FUNCTION: SHH 0x10e72920 ?GetTypeInfo@TPuzzleWireSwapActionMessage@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b5ad40
+// FUNCTION: SHH 0x10e72950 ?IsTypeOf@TPuzzleWireSwapActionMessage@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82b5ad78
+// FUNCTION: SHH 0x10e729d0 ?GetParentTypeInfo@TPuzzleWireSwapActionMessage@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b5ae08
+// FUNCTION: SHH 0x10e72a00 ?GetTypeName@TPuzzleWireSwapActionMessage@@UAEPBDXZ // FUNCTION: SHH360 0x82b5acf8
+// FUNCTION: SHH 0x10e72a20 ??_GTPuzzleWireSwapActionMessage@@UAEPAXI@Z // FUNCTION: SHH360 0x82b5ae40
+// FUNCTION: SHH 0x10e72a60 ??1TPuzzleWireSwapActionMessage@@UAE@XZ // FUNCTION: SHH360 0x82b5a0a8
+// FUNCTION: SHH 0x10e72a80 ?GetTypeInfo@TPuzzleWireSwapActionDelayOverMessage@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b5aec0
+// FUNCTION: SHH 0x10e72ab0 ?IsTypeOf@TPuzzleWireSwapActionDelayOverMessage@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82b5aef8
+// FUNCTION: SHH 0x10e72b30 ?GetParentTypeInfo@TPuzzleWireSwapActionDelayOverMessage@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b5af88
+// FUNCTION: SHH 0x10e72b60 ?GetTypeName@TPuzzleWireSwapActionDelayOverMessage@@UAEPBDXZ // FUNCTION: SHH360 0x82b5a4d8
+// FUNCTION: SHH 0x10e72b80 ??1TPuzzleWireSwapActionDelayOverMessage@@UAE@XZ // FUNCTION: SHH360 0x82b5a4e8
+// FUNCTION: SHH 0x10e72ba0 ??_GTPuzzleWireSwapActionDelayOverMessage@@UAEPAXI@Z // FUNCTION: SHH360 0x82b5a4f8
+// FUNCTION: SHH 0x10e72be0 ?GetTypeInfo@TPuzzleWireSwapHighlightMessage@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b5aff8
+// FUNCTION: SHH 0x10e72c10 ?IsTypeOf@TPuzzleWireSwapHighlightMessage@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82b5b030
+// FUNCTION: SHH 0x10e72c90 ?GetParentTypeInfo@TPuzzleWireSwapHighlightMessage@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b5b0c0
+// FUNCTION: SHH 0x10e72cc0 ?GetTypeName@TPuzzleWireSwapHighlightMessage@@UAEPBDXZ // FUNCTION: SHH360 0x82b5a5d0
+// FUNCTION: SHH 0x10e72ce0 ??1TPuzzleWireSwapHighlightMessage@@UAE@XZ // FUNCTION: SHH360 0x82b5a5e0
+// FUNCTION: SHH 0x10e72d00 ??_GTPuzzleWireSwapHighlightMessage@@UAEPAXI@Z // FUNCTION: SHH360 0x82b5a5f0
+// FUNCTION: SHH 0x10e72d40 ?GetTypeInfo@TPuzzleBlockSliderInteruptStateMachineMessage@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b5b268
+// FUNCTION: SHH 0x10e72d70 ?IsTypeOf@TPuzzleBlockSliderInteruptStateMachineMessage@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82b5b2a0
+// FUNCTION: SHH 0x10e72df0 ?GetParentTypeInfo@TPuzzleBlockSliderInteruptStateMachineMessage@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b5b330
+// FUNCTION: SHH 0x10e72e20 ?GetTypeName@TPuzzleBlockSliderInteruptStateMachineMessage@@UAEPBDXZ // FUNCTION: SHH360 0x82b5a690
+// FUNCTION: SHH 0x10e72e40 ??1TPuzzleBlockSliderInteruptStateMachineMessage@@UAE@XZ // FUNCTION: SHH360 0x82b5a6a0
+// FUNCTION: SHH 0x10e72e60 ??_ETPuzzleBlockSliderInteruptStateMachineMessage@@UAEPAXI@Z // FUNCTION: SHH360 0x82b5a6b0
+// FUNCTION: SHH 0x10e72ea0 ??0TPuzzleBlockSliderStateMachineMessage@@QAE@XZ // FUNCTION: SHH360 0x82b5a6f8
+// FUNCTION: SHH 0x10e72f20 ?GetTypeInfo@TPuzzleBlockSliderStateMachineMessage@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b5b130
+// FUNCTION: SHH 0x10e72f50 ?IsTypeOf@TPuzzleBlockSliderStateMachineMessage@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82b5b168
+// FUNCTION: SHH 0x10e72fd0 ?GetParentTypeInfo@TPuzzleBlockSliderStateMachineMessage@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b5b1f8
+// FUNCTION: SHH 0x10e73000 ?GetTypeName@TPuzzleBlockSliderStateMachineMessage@@UAEPBDXZ // FUNCTION: SHH360 0x82b5a730
+// FUNCTION: SHH 0x10e73020 ??1TPuzzleBlockSliderStateMachineMessage@@UAE@XZ // FUNCTION: SHH360 0x82b5a740
+// FUNCTION: SHH 0x10e73040 ??_GTPuzzleBlockSliderStateMachineMessage@@UAEPAXI@Z // FUNCTION: SHH360 0x82b5a750
 
-// FUNCTION: SHH 0x10e73080 ??$rtti_cast@UTWireSwapMessageActionOver@@@@YAPAUTWireSwapMessageActionOver@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10e73080 ??$rtti_cast@UTWireSwapMessageActionOver@@@@YAPAUTWireSwapMessageActionOver@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82b5b878
 template TWireSwapMessageActionOver* rtti_cast<TWireSwapMessageActionOver>(TRTTI*);
-// FUNCTION: SHH 0x10e730f0 ??$rtti_cast@UTWireSwapMessageTestSolution@@@@YAPAUTWireSwapMessageTestSolution@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10e730f0 ??$rtti_cast@UTWireSwapMessageTestSolution@@@@YAPAUTWireSwapMessageTestSolution@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82b5b8e8
 template TWireSwapMessageTestSolution* rtti_cast<TWireSwapMessageTestSolution>(TRTTI*);
-// FUNCTION: SHH 0x10e73160 ??$rtti_cast@UTBlockSliderMessageDoneMoving@@@@YAPAUTBlockSliderMessageDoneMoving@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10e73160 ??$rtti_cast@UTBlockSliderMessageDoneMoving@@@@YAPAUTBlockSliderMessageDoneMoving@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82b5b958
 template TBlockSliderMessageDoneMoving* rtti_cast<TBlockSliderMessageDoneMoving>(TRTTI*);
 
 static bool s_bMouseCrapCalculated = false;
@@ -1086,7 +1086,7 @@ void CalculateBullshitMouseCrap() // FUNCTION: SHH 0x10e6fe00
 	}
 }
 static inline int RoundToInt(float fValue) { return (int)(fValue + 0.5); } // The original rounding inline; its name is not recorded.
-bool TInvestigationFocusState_PuzzleDigitLock::DoesThisInputActivateThisFocusPoint() // FUNCTION: SHH 0x10e70540
+bool TInvestigationFocusState_PuzzleDigitLock::DoesThisInputActivateThisFocusPoint() // FUNCTION: SHH 0x10e70540 // STUB: SHH360 0x82b5a408
 {
 	if (!static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream) ||
 		static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())

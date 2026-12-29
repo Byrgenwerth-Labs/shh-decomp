@@ -13,7 +13,7 @@
 struct TAIObjectBase;
 struct TAIDB_AttributeSetRecord : public TXMLCustomFieldContainer
 {
-	TAIDB_AttributeSetRecord() // FUNCTION: SHH 0x1088b2f0
+	TAIDB_AttributeSetRecord() // FUNCTION: SHH 0x1088b2f0 // FUNCTION: SHH360 0x8279b5e0
 	{
 		attribSetID = ~0u;
 	}
@@ -23,7 +23,7 @@ struct TAIDB_AttributeSetRecord : public TXMLCustomFieldContainer
 	TAIXMLUseSensorsList useSensorList;
 	TString charClassName;
 	TAIAttributes::TAIAttributes_Data attributeData;
-	virtual void CopyFrom(const TAIDB_AttributeSetRecord& record) // FUNCTION: SHH 0x1088b420
+	virtual void CopyFrom(const TAIDB_AttributeSetRecord& record) // FUNCTION: SHH 0x1088b420 // FUNCTION: SHH360 0x827a1500
 	{
 		attribSetID = record.attribSetID;
 		attribSetName = record.attribSetName;
@@ -286,22 +286,22 @@ protected:
 	static bool DeserializeRecords(const char* szFilename, const char* szDirName, const char* szRootName, T& xmlData);
 };
 
-inline void TAIDB_ConstantsRecord::TDBInterestPointType::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x106539b0 // The compiler-generated special member still differs from retail.
+inline void TAIDB_ConstantsRecord::TDBInterestPointType::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x106539b0 // The compiler-generated special member still differs from retail. // FUNCTION: SHH360 0x8279e1c8
 {
 	f.XML_Attr("Type", typeName);
 }
 
-inline void TAIDB_ConstantsRecord::TDBAggressionLevel::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10653fc0 // The compiler-generated special member still differs from retail.
+inline void TAIDB_ConstantsRecord::TDBAggressionLevel::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10653fc0 // The compiler-generated special member still differs from retail. // FUNCTION: SHH360 0x8279e1e0
 {
 	f.XML_Attr("Name", aggressionLevelName);
 }
 
-inline TAIDB_ActivitySetRecord::TAIDB_ActivitySetRecord(TAIXMLActivitySet& data) // FUNCTION: SHH 0x106303d0
+inline TAIDB_ActivitySetRecord::TAIDB_ActivitySetRecord(TAIXMLActivitySet& data) // FUNCTION: SHH 0x106303d0 // FUNCTION: SHH360 0x826009f0
 {
 	InitFromXmlData(data);
 }
 
-inline TAIDB_ActionRecord::TAIDB_ActionRecord(TAIXMLAction& data) // FUNCTION: SHH 0x10630b70 // Verify the string-to-enum call arguments and frame.
+inline TAIDB_ActionRecord::TAIDB_ActionRecord(TAIXMLAction& data) // FUNCTION: SHH 0x10630b70 // Verify the string-to-enum call arguments and frame. // FUNCTION: SHH360 0x82604bb0
 {
 	eActionType = TAITools::ActionNameToEnum(*data.typeName);
 	eActionClass = TAITools::ActionNameToEnum(*data.className);
@@ -320,7 +320,7 @@ inline TAIDB_ActionRecord::TAIDB_ActionRecord(TAIXMLAction& data) // FUNCTION: S
 	m_dCustomFields = data.m_dCustomFields;
 }
 
-inline TAIDB_StimulusRecord::TAIDB_StimulusRecord(TAIXMLStimulusType& data) // FUNCTION: SHH 0x10630da0 // Verify the string-to-enum call arguments and frame.
+inline TAIDB_StimulusRecord::TAIDB_StimulusRecord(TAIXMLStimulusType& data) // FUNCTION: SHH 0x10630da0 // Verify the string-to-enum call arguments and frame. // FUNCTION: SHH360 0x82604cf8
 {
 	eStimulusType = TAITools::StimulusNameToEnum(*data.stimulusName);
 	eSenseType = TAITools::SenseTypeToEnum(*data.senseType);
@@ -342,7 +342,7 @@ inline TAIDB_StimulusRecord::TAIDB_StimulusRecord(TAIXMLStimulusType& data) // F
 	m_dCustomFields = data.m_dCustomFields;
 }
 
-inline TAIDB_SensorRecord::TAIDB_SensorRecord(TAIXMLSensor& data) // FUNCTION: SHH 0x10630fa0
+inline TAIDB_SensorRecord::TAIDB_SensorRecord(TAIXMLSensor& data) // FUNCTION: SHH 0x10630fa0 // FUNCTION: SHH360 0x82604e28
 {
 	eSensorType = TAITools::SensorTypeNameToEnum(*data.sensorType);
 	eSensorClass = TAITools::SensorTypeNameToEnum(*data.sensorClass);
@@ -360,7 +360,7 @@ inline TAIDB_SensorRecord::TAIDB_SensorRecord(TAIXMLSensor& data) // FUNCTION: S
 	}
 }
 
-inline TAIDB_GoalRecord::TAIDB_GoalRecord(TAIXMLGoal& data) // FUNCTION: SHH 0x10630800
+inline TAIDB_GoalRecord::TAIDB_GoalRecord(TAIXMLGoal& data) // FUNCTION: SHH 0x10630800 // FUNCTION: SHH360 0x82604fb8
 {
 	eGoalType = TAITools::GoalTypeNameToEnum(*data.goalTypeName);
 	eGoalClass = TAITools::GoalTypeNameToEnum(*data.goalClassName);
@@ -387,7 +387,7 @@ inline TAIDB_GoalRecord::TAIDB_GoalRecord(TAIXMLGoal& data) // FUNCTION: SHH 0x1
 	}
 }
 
-inline TAIDB_ActionSetRecord::TAIDB_ActionSetRecord(TAIXMLActionSet& data) // FUNCTION: SHH 0x10630530
+inline TAIDB_ActionSetRecord::TAIDB_ActionSetRecord(TAIXMLActionSet& data) // FUNCTION: SHH 0x10630530 // FUNCTION: SHH360 0x826006f0
 {
 	actionSetName = data.setName;
 	for (int i = 0; i < data.actionList.dActionList.Length(); i++)
@@ -399,7 +399,7 @@ inline TAIDB_ActionSetRecord::TAIDB_ActionSetRecord(TAIXMLActionSet& data) // FU
 	}
 }
 
-inline TAIDB_GoalSetRecord::TAIDB_GoalSetRecord(TAIXMLGoalSet& data) // FUNCTION: SHH 0x10630650
+inline TAIDB_GoalSetRecord::TAIDB_GoalSetRecord(TAIXMLGoalSet& data) // FUNCTION: SHH 0x10630650 // FUNCTION: SHH360 0x82600800
 {
 	goalSetName = data.setName;
 	for (int i = 0; i < data.goalList.dGoalList.Length(); i++)
@@ -411,7 +411,7 @@ inline TAIDB_GoalSetRecord::TAIDB_GoalSetRecord(TAIXMLGoalSet& data) // FUNCTION
 	}
 }
 
-inline void TAIDB_ActivitySetRecord::InitFromXmlData(TAIXMLActivitySet& data) // FUNCTION: SHH 0x10630460
+inline void TAIDB_ActivitySetRecord::InitFromXmlData(TAIXMLActivitySet& data) // FUNCTION: SHH 0x10630460 // FUNCTION: SHH360 0x82600918
 {
 	activitySetName = data.setName;
 	for (int i = 0; i < data.activityList.dActivities.Length(); i++)
@@ -423,7 +423,7 @@ inline void TAIDB_ActivitySetRecord::InitFromXmlData(TAIXMLActivitySet& data) //
 	}
 }
 
-inline void TAIDB_ActivityRecord::InitFromXmlData(TAIXMLActivity& data) // FUNCTION: SHH 0x10630770
+inline void TAIDB_ActivityRecord::InitFromXmlData(TAIXMLActivity& data) // FUNCTION: SHH 0x10630770 // FUNCTION: SHH360 0x826051e0
 {
 	eActivity = data.eActivity;
 	nPriority = data.nPriority;
@@ -432,7 +432,7 @@ inline void TAIDB_ActivityRecord::InitFromXmlData(TAIXMLActivity& data) // FUNCT
 	m_dCustomFields = data.m_dCustomFields;
 }
 
-inline TAIDB_NavMeshFlagsRecord::TAIDB_NavMeshFlagsRecord() // FUNCTION: SHH 0x10631160
+inline TAIDB_NavMeshFlagsRecord::TAIDB_NavMeshFlagsRecord() // FUNCTION: SHH 0x10631160 // FUNCTION: SHH360 0x825fe938
 {
 }
 
@@ -581,7 +581,7 @@ inline TAIDB_ActivityRecord::TAIDB_ActivityRecord(TAIXMLActivity& data)
 	InitFromXmlData(data);
 }
 
-inline TAIDatabaseMgr* TAIDatabaseMgr::GetInstance() // FUNCTION: SHH 0x101587e0
+inline TAIDatabaseMgr* TAIDatabaseMgr::GetInstance() // FUNCTION: SHH 0x101587e0 // FUNCTION: SHH360 0x822887e0
 {
 	if (!s_pDBMGR)
 	{
@@ -592,7 +592,7 @@ inline TAIDatabaseMgr* TAIDatabaseMgr::GetInstance() // FUNCTION: SHH 0x101587e0
 	return s_pDBMGR;
 }
 
-inline void TAIDatabaseMgr::Destroy() // FUNCTION: SHH 0x10606960
+inline void TAIDatabaseMgr::Destroy() // FUNCTION: SHH 0x10606960 // FUNCTION: SHH360 0x825d4b58
 {
 	if (s_pDBMGR)
 		delete s_pDBMGR;
@@ -671,7 +671,7 @@ inline int TAIDatabaseMgr::GetNumActivities() { return m_nNumActivities; }
 
 
 
-inline void TAIDB_NavMeshFlagsRecord::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10667ea0
+inline void TAIDB_NavMeshFlagsRecord::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10667ea0 // STUB: SHH360 0x82610170
 {
 	TXMLCustomFieldContainer::XML_Serialize(f);
 
@@ -901,8 +901,8 @@ inline void TAIDB_NavMeshFlagsRecord::XML_Serialize(TXMLPropertyFormatter& f) //
 
 
 
-inline TAIDB_ConstantsRecord* TAIDatabaseMgr::GetConstantsRecord() { ASSERTMSG(m_pConstantsRecord, "AIDatabase constants record has not been loaded or found."); return m_pConstantsRecord; } // FUNCTION: SHH 0x101978a0
-inline TAIDB_NavMeshFlagsRecord* TAIDatabaseMgr::GetNavMeshFlagsRecord() { ASSERTMSG(m_pNavMeshFlagsRecord, "AIDatabase navmesh record has not been loaded or found."); return m_pNavMeshFlagsRecord; } // FUNCTION: SHH 0x106c68f0
+inline TAIDB_ConstantsRecord* TAIDatabaseMgr::GetConstantsRecord() { ASSERTMSG(m_pConstantsRecord, "AIDatabase constants record has not been loaded or found."); return m_pConstantsRecord; } // FUNCTION: SHH 0x101978a0 // STUB: SHH360 0x82298828
+inline TAIDB_NavMeshFlagsRecord* TAIDatabaseMgr::GetNavMeshFlagsRecord() { ASSERTMSG(m_pNavMeshFlagsRecord, "AIDatabase navmesh record has not been loaded or found."); return m_pNavMeshFlagsRecord; } // FUNCTION: SHH 0x106c68f0 // FUNCTION: SHH360 0x8265a238
 
 
 #endif

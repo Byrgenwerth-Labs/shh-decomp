@@ -14,9 +14,9 @@ static const char* s_effectNames[XML_SFX_COUNT] = {
 	"SFX_WeatherFog", "SFX_WeatherParticleFog", "SFX_CinemaFilterTint", "SFX_CinemaFilterBrightness", "SFX_CinemaFilterToneMap",
 	"SFX_CinemaFilterBloom", "SFX_CinemaFilterGrain", "SFX_CinemaFilterDepthOfField", "SFX_MotionBlur", "SFX_HeatHaze"
 };
-INSTANCE_IMPLEMENT(TXMLSpecialFXManager, IObject) // FUNCTION: SHH 0x10818060 // FUNCTION: SHH 0x10818070 // FUNCTION: SHH 0x10818080 // FUNCTION: SHH 0x10818090 // FUNCTION: SHH 0x108180a0
+INSTANCE_IMPLEMENT(TXMLSpecialFXManager, IObject) // FUNCTION: SHH 0x10818060 // FUNCTION: SHH 0x10818070 // FUNCTION: SHH 0x10818080 // FUNCTION: SHH 0x10818090 // FUNCTION: SHH 0x108180a0 // FUNCTION: SHH360 0x82746c88 // FUNCTION: SHH360 0x82746c98 // FUNCTION: SHH360 0x82746ca8 // FUNCTION: SHH360 0x82746cb0 // STUB: SHH360 0x82746cc0
 // include: c:\slayer\pc\slayer\engine\egraphics\scene
-XMLSpecialFXType GetEffectEnumeration(const char* pEffectTypeName) // FUNCTION: SHH 0x108180e0
+XMLSpecialFXType GetEffectEnumeration(const char* pEffectTypeName) // FUNCTION: SHH 0x108180e0 // FUNCTION: SHH360 0x82746cf0
 {
 
 	for (int i = XML_SFX_FIRST; i < XML_SFX_COUNT; ++i)
@@ -26,7 +26,7 @@ XMLSpecialFXType GetEffectEnumeration(const char* pEffectTypeName) // FUNCTION: 
 	return XML_SFX_NONE;
 }
 // include: c:\slayer\PC
-int GetEffectsGroup(const char* pLabel, const TXMLEffectsGroupManager& groupManger) // FUNCTION: SHH 0x10818130
+int GetEffectsGroup(const char* pLabel, const TXMLEffectsGroupManager& groupManger) // FUNCTION: SHH 0x10818130 // FUNCTION: SHH360 0x82752f68
 {
 
 	int numEffectsGroups = groupManger.m_effectsGroup.Length();
@@ -42,14 +42,14 @@ int GetEffectsGroup(const char* pLabel, const TXMLEffectsGroupManager& groupMang
 	}
 	return groupIdx;
 }
-TXMLSpecialFXManager::TXMLSpecialFXManager() // FUNCTION: SHH 0x108181a0
+TXMLSpecialFXManager::TXMLSpecialFXManager() // FUNCTION: SHH 0x108181a0 // FUNCTION: SHH360 0x82757d60
 {	TPersistentData<TXMLStateManager>::Init_(__FILE__, __LINE__);
 	managerFlags |= MANAGERFLAG_SINGLETON | 0x400 | MANAGERFLAG_UNK8;
 	m_timerGroup = 1;
 }
 
 
-TXMLSpecialFXManager::~TXMLSpecialFXManager() // FUNCTION: SHH 0x10818260
+TXMLSpecialFXManager::~TXMLSpecialFXManager() // FUNCTION: SHH 0x10818260 // STUB: SHH360 0x82758cf8
 {	TPersistentData<TXMLStateManager>::Deinit_(__FILE__, __LINE__);
 }
 
@@ -64,7 +64,7 @@ TXMLSpecialFXManager::~TXMLSpecialFXManager() // FUNCTION: SHH 0x10818260
 
 
 
-void TXMLSpecialFXManager::BeginSerialization() // FUNCTION: SHH 0x10818300
+void TXMLSpecialFXManager::BeginSerialization() // FUNCTION: SHH 0x10818300 // FUNCTION: SHH360 0x82755e08
 {
 
 	m_effectsGroupMgr.m_effectsGroup.Reset();
@@ -81,7 +81,7 @@ void TXMLSpecialFXManager::BeginSerialization() // FUNCTION: SHH 0x10818300
 
 
 
-bool TXMLSpecialFXManager::MergeEffectSubGroups(const char* pGroupName, TXMLEffectsGroupManager& targetGroup, const TXMLEffectsGroupManager& sourceGroup) // FUNCTION: SHH 0x10818330
+bool TXMLSpecialFXManager::MergeEffectSubGroups(const char* pGroupName, TXMLEffectsGroupManager& targetGroup, const TXMLEffectsGroupManager& sourceGroup) // FUNCTION: SHH 0x10818330 // STUB: SHH360 0x82757160
 {
 
 	int idx = GetEffectsGroup(pGroupName, sourceGroup);
@@ -151,7 +151,7 @@ bool TXMLSpecialFXManager::MergeEffectSubGroups(const char* pGroupName, TXMLEffe
 
 
 
-bool TXMLSpecialFXManager::SerializeDataFromXML(const char* pFilename, bool reload) // FUNCTION: SHH 0x108186c0
+bool TXMLSpecialFXManager::SerializeDataFromXML(const char* pFilename, bool reload) // FUNCTION: SHH 0x108186c0 // STUB: SHH360 0x8275b920
 {
 	TFileName path(pFilename, LOWERCASE);
 
@@ -194,7 +194,7 @@ bool TXMLSpecialFXManager::SerializeDataFromXML(const char* pFilename, bool relo
 }
 
 
-void TXMLSpecialFXManager::EndSerialization() // FUNCTION: SHH 0x10818920
+void TXMLSpecialFXManager::EndSerialization() // FUNCTION: SHH 0x10818920 // FUNCTION: SHH360 0x82753040
 {
 
 	int count = m_effectsGroupMgr.m_effectsGroup.Length();
@@ -217,7 +217,7 @@ void TXMLSpecialFXManager::EndSerialization() // FUNCTION: SHH 0x10818920
 	Mem_PopCategory("XML SFXManager Data");
 }
 
-void TXMLSpecialFXManager::CleanupSingleton() // FUNCTION: SHH 0x108189e0
+void TXMLSpecialFXManager::CleanupSingleton() // FUNCTION: SHH 0x108189e0 // FUNCTION: SHH360 0x82755e80
 {	TXMLStateManager& stateMgr = TPersistentData<TXMLStateManager>::Get_(__FILE__, __LINE__);
 
 	stateMgr.Reset();
@@ -246,12 +246,12 @@ void TXMLSpecialFXManager::CleanupSingleton() // FUNCTION: SHH 0x108189e0
 
 
 
-void TXMLSpecialFXManager::BeginPreCache() // FUNCTION: SHH 0x10818b50
+void TXMLSpecialFXManager::BeginPreCache() // FUNCTION: SHH 0x10818b50 // FUNCTION: SHH360 0x82746d50
 {
 }
 
 
-void TXMLSpecialFXManager::PreCacheDataFromXML(const char* pFilename) // FUNCTION: SHH 0x10818b60
+void TXMLSpecialFXManager::PreCacheDataFromXML(const char* pFilename) // FUNCTION: SHH 0x10818b60 // STUB: SHH360 0x8275bb00
 {
 	TFileName xmlFile(pFilename, LOWERCASE);
 
@@ -281,7 +281,7 @@ void TXMLSpecialFXManager::PreCacheDataFromXML(const char* pFilename) // FUNCTIO
 	}
 }
 
-void TXMLSpecialFXManager::EndPreCache() // FUNCTION: SHH 0x10818e20
+void TXMLSpecialFXManager::EndPreCache() // FUNCTION: SHH 0x10818e20 // FUNCTION: SHH360 0x82746d58
 {
 }
 
@@ -296,14 +296,14 @@ void TXMLSpecialFXManager::EndPreCache() // FUNCTION: SHH 0x10818e20
 
 
 
-bool TXMLSpecialFXManager::SetTriggerableEffect(const char* effectTypeName, const char* effectName, int channel) // FUNCTION: SHH 0x10818e30
+bool TXMLSpecialFXManager::SetTriggerableEffect(const char* effectTypeName, const char* effectName, int channel) // FUNCTION: SHH 0x10818e30 // FUNCTION: SHH360 0x82758d68
 {
 	return SetEffect(TTriggerableEffectsList::XML_GetName(), effectTypeName, effectName, channel);
 }
 
 
 
-bool TXMLSpecialFXManager::SetEffect(const char* groupName, const char* effectTypeName, const char* effectName, int channel) // FUNCTION: SHH 0x10818e60
+bool TXMLSpecialFXManager::SetEffect(const char* groupName, const char* effectTypeName, const char* effectName, int channel) // FUNCTION: SHH 0x10818e60 // FUNCTION: SHH360 0x82757ef8
 {
 	int subGroupID = GetEffectsGroup(groupName, m_effectsGroupMgr);
 	if (subGroupID == -1)
@@ -334,7 +334,7 @@ bool TXMLSpecialFXManager::SetEffect(const char* groupName, const char* effectTy
 
 
 
-bool TXMLSpecialFXManager::ResetTriggerableEffect(const char* effectTypeName, bool firstTime) // FUNCTION: SHH 0x10819100
+bool TXMLSpecialFXManager::ResetTriggerableEffect(const char* effectTypeName, bool firstTime) // FUNCTION: SHH 0x10819100 // FUNCTION: SHH360 0x82758238
 {
 
 	XMLSpecialFXType type = GetEffectEnumeration(effectTypeName);
@@ -365,7 +365,7 @@ bool TXMLSpecialFXManager::ResetTriggerableEffect(const char* effectTypeName, bo
 }
 
 
-bool TXMLSpecialFXManager::Init() // FUNCTION: SHH 0x10819320
+bool TXMLSpecialFXManager::Init() // FUNCTION: SHH 0x10819320 // FUNCTION: SHH360 0x82746d60
 {
 	return true;
 }
@@ -373,7 +373,7 @@ bool TXMLSpecialFXManager::Init() // FUNCTION: SHH 0x10819320
 
 
 
-void TXMLSpecialFXManager::ReInitEffects() // FUNCTION: SHH 0x10819330
+void TXMLSpecialFXManager::ReInitEffects() // FUNCTION: SHH 0x10819330 // FUNCTION: SHH360 0x82753198
 {
 	TXMLStateManager& stateMgr = TPersistentData<TXMLStateManager>::Get_(__FILE__, __LINE__);
 	int count = m_effectsGroupMgr.m_effectsGroup.Length();
@@ -394,17 +394,17 @@ void TXMLSpecialFXManager::ReInitEffects() // FUNCTION: SHH 0x10819330
 
 
 
-void TXMLSpecialFXManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10819410
+void TXMLSpecialFXManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10819410 // FUNCTION: SHH360 0x82753368
 {	TPersistentData<TXMLStateManager>::Get_(__FILE__, __LINE__).Tick(params.elapsed);
 }
 
 
-void TXMLSpecialFXManager::ClearEffectChannel(int channel) // FUNCTION: SHH 0x10819450
+void TXMLSpecialFXManager::ClearEffectChannel(int channel) // FUNCTION: SHH 0x10819450 // FUNCTION: SHH360 0x82756088
 {	TPersistentData<TXMLStateManager>::Get_(__FILE__, __LINE__).ClearChannel(channel);
 }
 
 
-void TXMLSpecialFXManager::GetEffectInGroup(TXMLEffectsGroup* pGroup, const char* groupName, const char* effectName, TArray<int>& indices) // FUNCTION: SHH 0x10819490
+void TXMLSpecialFXManager::GetEffectInGroup(TXMLEffectsGroup* pGroup, const char* groupName, const char* effectName, TArray<int>& indices) // FUNCTION: SHH 0x10819490 // FUNCTION: SHH360 0x827574e0
 {
 
 	XMLSpecialFXType effectType = GetEffectEnumeration(groupName);
@@ -431,12 +431,12 @@ void TXMLSpecialFXManager::GetEffectInGroup(TXMLEffectsGroup* pGroup, const char
 
 
 // TXMLSpecialFXManager::SerializeConsoleDbgInfo
-void TXMLSpecialFXManager::SerializeConsoleDbgInfo(TDbgXmlPropertyReader& f) // FUNCTION: SHH 0x10819590
+void TXMLSpecialFXManager::SerializeConsoleDbgInfo(TDbgXmlPropertyReader& f) // FUNCTION: SHH 0x10819590 // FUNCTION: SHH360 0x82746d68
 {
 	f.SerializeFXGroup(&m_effectsGroupMgr);
 }
 
-bool TXMLSpecialFXManager::SetEditorEffect(bool triggerable, const char* groupName, const char* effectName) // FUNCTION: SHH 0x108195b0
+bool TXMLSpecialFXManager::SetEditorEffect(bool triggerable, const char* groupName, const char* effectName) // FUNCTION: SHH 0x108195b0 // FUNCTION: SHH360 0x82757628
 {
 	int subGroupID;
 	if (triggerable)
@@ -466,7 +466,7 @@ bool TXMLSpecialFXManager::SetEditorEffect(bool triggerable, const char* groupNa
 }
 
 
-TXMLSpecialFX* TXMLSpecialFXManager::CreateNewFX(bool triggerable, const char* groupName, const char* effectName) // FUNCTION: SHH 0x10819700
+TXMLSpecialFX* TXMLSpecialFXManager::CreateNewFX(bool triggerable, const char* groupName, const char* effectName) // FUNCTION: SHH 0x10819700 // FUNCTION: SHH360 0x82757898
 {
 	int groupIdx;
 	if (triggerable)
@@ -549,7 +549,7 @@ TXMLSpecialFX* TXMLSpecialFXManager::CreateNewFX(bool triggerable, const char* g
 
 
 
-bool TXMLSpecialFXManager::IsActiveFX(TXMLSpecialFX* fx) // FUNCTION: SHH 0x10819df0
+bool TXMLSpecialFXManager::IsActiveFX(TXMLSpecialFX* fx) // FUNCTION: SHH 0x10819df0 // FUNCTION: SHH360 0x827533c8
 {	TXMLStateManager& stateMgr = TPersistentData<TXMLStateManager>::Get_(__FILE__, __LINE__); return stateMgr.IsCurrentTarget(fx);
 }
 
@@ -571,7 +571,7 @@ const char* TXMLSpecialFXManager::GetEffectGroupNameByType(int type) // FUNCTION
 
 
 
-void TXMLSpecialFXManager::SHVDOFHackFunction(float Near, float FocusPoint, float Far, float Power, bool bEnabled, float rampTime, int channel) // FUNCTION: SHH 0x10819e80
+void TXMLSpecialFXManager::SHVDOFHackFunction(float Near, float FocusPoint, float Far, float Power, bool bEnabled, float rampTime, int channel) // FUNCTION: SHH 0x10819e80 // FUNCTION: SHH360 0x827560e8
 {
 	if (bEnabled)
 	{
@@ -607,246 +607,246 @@ void TXMLSpecialFXManager::SHVDOFHackFunction(float Near, float FocusPoint, floa
 struct TXMLSpecialFX;
 struct TXMLEffectsGroup;
 
-// FUNCTION: SHH 0x10825180 ?Reset@?$TArray@PAUTXMLSpecialFX@@@@QAEXXZ
-// FUNCTION: SHH 0x10826700 ?At@?$TArray@PAUTXMLEffectsGroup@@@@QBEABQAUTXMLEffectsGroup@@H@Z
+// FUNCTION: SHH 0x10825180 ?Reset@?$TArray@PAUTXMLSpecialFX@@@@QAEXXZ // FUNCTION: SHH360 0x82754ac8
+// FUNCTION: SHH 0x10826700 ?At@?$TArray@PAUTXMLEffectsGroup@@@@QBEABQAUTXMLEffectsGroup@@H@Z // FUNCTION: SHH360 0x82748ad0
 
 template void TArray<TXMLSpecialFX*>::Reset();
 template TXMLEffectsGroup* const& TArray<TXMLEffectsGroup*>::At(int)const ;
 
-// FUNCTION: SHH 0x108267f0 ?CreateInstance@?$TScriptDefTemplate@UTXMLSpecialFXManager@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x108267f0 ?CreateInstance@?$TScriptDefTemplate@UTXMLSpecialFXManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82746f80
 template IInstance* TScriptDefTemplate<TXMLSpecialFXManager>::CreateInstance();
-// FUNCTION: SHH 0x10826970 ?GetTypeInfo@?$TScriptDefTemplate@UTXMLSpecialFXManager@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10826970 ?GetTypeInfo@?$TScriptDefTemplate@UTXMLSpecialFXManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82750ad8
 template TTypeInfoPrim TScriptDefTemplate<TXMLSpecialFXManager>::GetTypeInfo();
-// FUNCTION: SHH 0x108269a0 ?CreateDefaultInstance@?$TScriptDefTemplate@UTXMLSpecialFXManager@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x108269a0 ?CreateDefaultInstance@?$TScriptDefTemplate@UTXMLSpecialFXManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x827583d0
 template IInstance* TScriptDefTemplate<TXMLSpecialFXManager>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10826b40
+// FUNCTION: SHH 0x10826b40 // STUB: SHH360 0x827473e8
 // FUNCTION: SHH 0x10819fb0 static ValidateName
-// FUNCTION: SHH 0x1081ab40 ??1TDepthOfFieldFX@@UAE@XZ
-// FUNCTION: SHH 0x1081ac80 ??_GTXMLSpecialFXManager@@UAEPAXI@Z
-// FUNCTION: SHH 0x1081ad20 ?Init@?$TPersistentData@UTXMLStateManager@@@@SA_NXZ
-// FUNCTION: SHH 0x1081b250 ??1TRndVFXFog@@UAE@XZ
-// FUNCTION: SHH 0x1081b2b0 ??_GTRndVFXFog@@UAEPAXI@Z
-// FUNCTION: SHH 0x1081b300 ??1TRndVFXCinemaFilters@@UAE@XZ
-// FUNCTION: SHH 0x1081b330 ??_ETRndVFXCinemaFilters@@UAEPAXI@Z
-// FUNCTION: SHH 0x1081b380 ??1TRndVFXDepthOfField@@UAE@XZ
-// FUNCTION: SHH 0x1081b3b0 ??_GTRndVFXDepthOfField@@UAEPAXI@Z
-// FUNCTION: SHH 0x1081b4c0 ??1?$DisplayObjectBase@UTWeatherFXTextures@@@@QAE@XZ
-// FUNCTION: SHH 0x1081b5b0 ??1?$DisplayObjectBase@UTWeatherFogFX@@@@QAE@XZ
-// FUNCTION: SHH 0x1081b6a0 ??1TWeatherFogFX@@UAE@XZ
-// FUNCTION: SHH 0x1081b720 ??1?$DisplayObjectBase@UTWeatherParticleFogFX@@@@QAE@XZ
-// FUNCTION: SHH 0x1081b820 ??1?$DisplayObjectBase@UTWeatherRainFX@@@@QAE@XZ
-// FUNCTION: SHH 0x1081b950 ??1TWeatherRainFX@@UAE@XZ
-// FUNCTION: SHH 0x1081ba10 ??1?$DisplayObjectBase@UTWeatherSnowFX@@@@QAE@XZ
-// FUNCTION: SHH 0x1081baf0 ??1TWeatherSnowFX@@UAE@XZ
-// FUNCTION: SHH 0x1081bb50 ??0?$DisplayObjectBase@UTWeatherFXTextures@@@@QAE@XZ
-// FUNCTION: SHH 0x1081bc70 ?ClearChannel@?$DisplayObjectBase@UTWeatherFXTextures@@@@UAEXH@Z
-// FUNCTION: SHH 0x1081bd20 ?PushNewState@?$DisplayObjectBase@UTWeatherFXTextures@@@@UAEXPBUTXMLSpecialFX@@H@Z
-// FUNCTION: SHH 0x1081bed0 ?Tick@?$DisplayObjectBase@UTWeatherFXTextures@@@@UAE_NM@Z
-// FUNCTION: SHH 0x1081c020 ?Reset@?$DisplayObjectBase@UTWeatherFXTextures@@@@UAEXXZ
-// FUNCTION: SHH 0x1081c0f0 ?OnMapUnload@?$DisplayObjectBase@UTWeatherFXTextures@@@@UAEXXZ
-// FUNCTION: SHH 0x1081c170 ??0?$DisplayObjectBase@UTWeatherFogFX@@@@QAE@XZ
-// FUNCTION: SHH 0x1081c2a0 ?ClearChannel@?$DisplayObjectBase@UTWeatherFogFX@@@@UAEXH@Z
-// FUNCTION: SHH 0x1081c350 ?PushNewState@?$DisplayObjectBase@UTWeatherFogFX@@@@UAEXPBUTXMLSpecialFX@@H@Z
-// FUNCTION: SHH 0x1081c510 ?Tick@?$DisplayObjectBase@UTWeatherFogFX@@@@UAE_NM@Z
-// FUNCTION: SHH 0x1081c680 ?Reset@?$DisplayObjectBase@UTWeatherFogFX@@@@UAEXXZ
-// FUNCTION: SHH 0x1081c750 ?OnMapUnload@?$DisplayObjectBase@UTWeatherFogFX@@@@UAEXXZ
-// FUNCTION: SHH 0x1081c7d0 ??0?$DisplayObjectBase@UTWeatherParticleFogFX@@@@QAE@XZ
-// FUNCTION: SHH 0x1081c900 ?ClearChannel@?$DisplayObjectBase@UTWeatherParticleFogFX@@@@UAEXH@Z
-// FUNCTION: SHH 0x1081c9b0 ?Tick@?$DisplayObjectBase@UTWeatherParticleFogFX@@@@UAE_NM@Z
-// FUNCTION: SHH 0x1081cb20 ?Reset@?$DisplayObjectBase@UTWeatherParticleFogFX@@@@UAEXXZ
-// FUNCTION: SHH 0x1081cbf0 ?OnMapUnload@?$DisplayObjectBase@UTWeatherParticleFogFX@@@@UAEXXZ
-// FUNCTION: SHH 0x1081cc70 ??0?$DisplayObjectBase@UTWeatherRainFX@@@@QAE@XZ
-// FUNCTION: SHH 0x1081cd90 ?ClearChannel@?$DisplayObjectBase@UTWeatherRainFX@@@@UAEXH@Z
-// FUNCTION: SHH 0x1081ce40 ?Tick@?$DisplayObjectBase@UTWeatherRainFX@@@@UAE_NM@Z
-// FUNCTION: SHH 0x1081cf90 ?Reset@?$DisplayObjectBase@UTWeatherRainFX@@@@UAEXXZ
-// FUNCTION: SHH 0x1081d060 ?OnMapUnload@?$DisplayObjectBase@UTWeatherRainFX@@@@UAEXXZ
-// FUNCTION: SHH 0x1081d0e0 ??0?$DisplayObjectBase@UTWeatherSnowFX@@@@QAE@XZ
-// FUNCTION: SHH 0x1081d200 ?ClearChannel@?$DisplayObjectBase@UTWeatherSnowFX@@@@UAEXH@Z
-// FUNCTION: SHH 0x1081d2b0 ?Tick@?$DisplayObjectBase@UTWeatherSnowFX@@@@UAE_NM@Z
-// FUNCTION: SHH 0x1081d400 ?Reset@?$DisplayObjectBase@UTWeatherSnowFX@@@@UAEXXZ
-// FUNCTION: SHH 0x1081d4d0 ?OnMapUnload@?$DisplayObjectBase@UTWeatherSnowFX@@@@UAEXXZ
-// FUNCTION: SHH 0x1081d550 ??0?$DisplayObjectBase@UTMotionBlurFX@@@@QAE@XZ
-// FUNCTION: SHH 0x1081d670 ??1TMotionBlurFX@@UAE@XZ
-// FUNCTION: SHH 0x1081d6a0 ?ClearChannel@?$DisplayObjectBase@UTMotionBlurFX@@@@UAEXH@Z
-// FUNCTION: SHH 0x1081d750 ?PushNewState@?$DisplayObjectBase@UTMotionBlurFX@@@@UAEXPBUTXMLSpecialFX@@H@Z
-// FUNCTION: SHH 0x1081d8f0 ?Reset@?$DisplayObjectBase@UTMotionBlurFX@@@@UAEXXZ
-// FUNCTION: SHH 0x1081d9b0 ?OnMapUnload@?$DisplayObjectBase@UTMotionBlurFX@@@@UAEXXZ
-// FUNCTION: SHH 0x1081da30 ??0?$DisplayObjectBase@UTHeatHazeFX@@@@QAE@XZ
-// FUNCTION: SHH 0x1081db50 ??1THeatHazeFX@@UAE@XZ
-// FUNCTION: SHH 0x1081db80 ?ClearChannel@?$DisplayObjectBase@UTHeatHazeFX@@@@UAEXH@Z
-// FUNCTION: SHH 0x1081dc30 ?PushNewState@?$DisplayObjectBase@UTHeatHazeFX@@@@UAEXPBUTXMLSpecialFX@@H@Z
-// FUNCTION: SHH 0x1081ddd0 ?Reset@?$DisplayObjectBase@UTHeatHazeFX@@@@UAEXXZ
-// FUNCTION: SHH 0x1081de90 ?OnMapUnload@?$DisplayObjectBase@UTHeatHazeFX@@@@UAEXXZ
-// FUNCTION: SHH 0x1081df10 ??1?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXDepthOfField@@UTDepthOfFieldFX@@$00@@QAE@XZ
-// FUNCTION: SHH 0x1081df40 ?IsCurrentTarget@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXDepthOfField@@UTDepthOfFieldFX@@$00@@UAE_NPBUTXMLSpecialFX@@@Z
-// FUNCTION: SHH 0x1081df60 ?ClearChannel@?$DisplayObjectBase@UTDepthOfFieldFX@@@@UAEXH@Z
-// FUNCTION: SHH 0x1081e010 ?PushNewState@?$DisplayObjectBase@UTDepthOfFieldFX@@@@UAEXPBUTXMLSpecialFX@@H@Z
-// FUNCTION: SHH 0x1081e1b0 ?Tick@?$DisplayObjectBase@UTDepthOfFieldFX@@@@UAE_NM@Z
-// FUNCTION: SHH 0x1081e300 ?Reset@?$DisplayObjectBase@UTDepthOfFieldFX@@@@UAEXXZ
-// FUNCTION: SHH 0x1081e3c0 ?OnMapUnload@?$DisplayObjectBase@UTDepthOfFieldFX@@@@UAEXXZ
-// FUNCTION: SHH 0x1081e440 ??1?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXFog@@UTFogFX@@$0A@@@QAE@XZ
-// FUNCTION: SHH 0x1081e470 ?IsCurrentTarget@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXFog@@UTFogFX@@$0A@@@UAE_NPBUTXMLSpecialFX@@@Z
-// FUNCTION: SHH 0x1081e490 ?ClearChannel@?$DisplayObjectBase@UTFogFX@@@@UAEXH@Z
-// FUNCTION: SHH 0x1081e540 ?PushNewState@?$DisplayObjectBase@UTFogFX@@@@UAEXPBUTXMLSpecialFX@@H@Z
-// FUNCTION: SHH 0x1081e6e0 ?Tick@?$DisplayObjectBase@UTFogFX@@@@UAE_NM@Z
-// FUNCTION: SHH 0x1081e830 ?Reset@?$DisplayObjectBase@UTFogFX@@@@UAEXXZ
-// FUNCTION: SHH 0x1081e8f0 ?OnMapUnload@?$DisplayObjectBase@UTFogFX@@@@UAEXXZ
-// FUNCTION: SHH 0x1081e970 ??1?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterTintFX@@$00@@QAE@XZ
-// FUNCTION: SHH 0x1081e9a0 ?IsCurrentTarget@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterTintFX@@$00@@UAE_NPBUTXMLSpecialFX@@@Z
-// FUNCTION: SHH 0x1081e9c0 ?ClearChannel@?$DisplayObjectBase@UTCinemaFilterTintFX@@@@UAEXH@Z
-// FUNCTION: SHH 0x1081ea70 ?PushNewState@?$DisplayObjectBase@UTCinemaFilterTintFX@@@@UAEXPBUTXMLSpecialFX@@H@Z
-// FUNCTION: SHH 0x1081ec10 ?Tick@?$DisplayObjectBase@UTCinemaFilterTintFX@@@@UAE_NM@Z
-// FUNCTION: SHH 0x1081ed60 ?Reset@?$DisplayObjectBase@UTCinemaFilterTintFX@@@@UAEXXZ
-// FUNCTION: SHH 0x1081ee20 ?OnMapUnload@?$DisplayObjectBase@UTCinemaFilterTintFX@@@@UAEXXZ
-// FUNCTION: SHH 0x1081eea0 ??1?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXHeatHaze@@UTHeatHazeFX@@$00@@QAE@XZ
-// FUNCTION: SHH 0x1081eed0 ??1?$DisplayObjectBase@UTHeatHazeFX@@@@QAE@XZ
-// FUNCTION: SHH 0x1081efb0 ?IsCurrentTarget@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXHeatHaze@@UTHeatHazeFX@@$00@@UAE_NPBUTXMLSpecialFX@@@Z
-// FUNCTION: SHH 0x1081efd0 ??1?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterBrightnessFX@@$00@@QAE@XZ
-// FUNCTION: SHH 0x1081f000 ?IsCurrentTarget@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterBrightnessFX@@$00@@UAE_NPBUTXMLSpecialFX@@@Z
-// FUNCTION: SHH 0x1081f020 ?ClearChannel@?$DisplayObjectBase@UTCinemaFilterBrightnessFX@@@@UAEXH@Z
-// FUNCTION: SHH 0x1081f0d0 ?PushNewState@?$DisplayObjectBase@UTCinemaFilterBrightnessFX@@@@UAEXPBUTXMLSpecialFX@@H@Z
-// FUNCTION: SHH 0x1081f270 ?Tick@?$DisplayObjectBase@UTCinemaFilterBrightnessFX@@@@UAE_NM@Z
-// FUNCTION: SHH 0x1081f3c0 ?Reset@?$DisplayObjectBase@UTCinemaFilterBrightnessFX@@@@UAEXXZ
-// FUNCTION: SHH 0x1081f480 ?OnMapUnload@?$DisplayObjectBase@UTCinemaFilterBrightnessFX@@@@UAEXXZ
-// FUNCTION: SHH 0x1081f500 ??1?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterToneMapFX@@$00@@QAE@XZ
-// FUNCTION: SHH 0x1081f530 ?IsCurrentTarget@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterToneMapFX@@$00@@UAE_NPBUTXMLSpecialFX@@@Z
-// FUNCTION: SHH 0x1081f550 ?ClearChannel@?$DisplayObjectBase@UTCinemaFilterToneMapFX@@@@UAEXH@Z
-// FUNCTION: SHH 0x1081f600 ?PushNewState@?$DisplayObjectBase@UTCinemaFilterToneMapFX@@@@UAEXPBUTXMLSpecialFX@@H@Z
-// FUNCTION: SHH 0x1081f7a0 ?Tick@?$DisplayObjectBase@UTCinemaFilterToneMapFX@@@@UAE_NM@Z
-// FUNCTION: SHH 0x1081f8f0 ?Reset@?$DisplayObjectBase@UTCinemaFilterToneMapFX@@@@UAEXXZ
-// FUNCTION: SHH 0x1081f9b0 ?OnMapUnload@?$DisplayObjectBase@UTCinemaFilterToneMapFX@@@@UAEXXZ
-// FUNCTION: SHH 0x1081fa30 ??1?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterBloomFX@@$00@@QAE@XZ
-// FUNCTION: SHH 0x1081fa60 ?IsCurrentTarget@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterBloomFX@@$00@@UAE_NPBUTXMLSpecialFX@@@Z
-// FUNCTION: SHH 0x1081fa80 ?ClearChannel@?$DisplayObjectBase@UTCinemaFilterBloomFX@@@@UAEXH@Z
-// FUNCTION: SHH 0x1081fb30 ?PushNewState@?$DisplayObjectBase@UTCinemaFilterBloomFX@@@@UAEXPBUTXMLSpecialFX@@H@Z
-// FUNCTION: SHH 0x1081fcd0 ?Tick@?$DisplayObjectBase@UTCinemaFilterBloomFX@@@@UAE_NM@Z
-// FUNCTION: SHH 0x1081fe20 ?Reset@?$DisplayObjectBase@UTCinemaFilterBloomFX@@@@UAEXXZ
-// FUNCTION: SHH 0x1081fee0 ?OnMapUnload@?$DisplayObjectBase@UTCinemaFilterBloomFX@@@@UAEXXZ
-// FUNCTION: SHH 0x1081ff60 ??1?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterDepthOfFieldFX@@$00@@QAE@XZ
-// FUNCTION: SHH 0x1081ff90 ?IsCurrentTarget@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterDepthOfFieldFX@@$00@@UAE_NPBUTXMLSpecialFX@@@Z
-// FUNCTION: SHH 0x1081ffb0 ?ClearChannel@?$DisplayObjectBase@UTCinemaFilterDepthOfFieldFX@@@@UAEXH@Z
-// FUNCTION: SHH 0x10820060 ?PushNewState@?$DisplayObjectBase@UTCinemaFilterDepthOfFieldFX@@@@UAEXPBUTXMLSpecialFX@@H@Z
-// FUNCTION: SHH 0x10820200 ?Tick@?$DisplayObjectBase@UTCinemaFilterDepthOfFieldFX@@@@UAE_NM@Z
-// FUNCTION: SHH 0x10820350 ?Reset@?$DisplayObjectBase@UTCinemaFilterDepthOfFieldFX@@@@UAEXXZ
-// FUNCTION: SHH 0x10820410 ?OnMapUnload@?$DisplayObjectBase@UTCinemaFilterDepthOfFieldFX@@@@UAEXXZ
-// FUNCTION: SHH 0x10820490 ??1?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterGrainFX@@$00@@QAE@XZ
-// FUNCTION: SHH 0x108204c0 ?IsCurrentTarget@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterGrainFX@@$00@@UAE_NPBUTXMLSpecialFX@@@Z
-// FUNCTION: SHH 0x108204e0 ?ClearChannel@?$DisplayObjectBase@UTCinemaFilterGrainFX@@@@UAEXH@Z
-// FUNCTION: SHH 0x10820590 ?PushNewState@?$DisplayObjectBase@UTCinemaFilterGrainFX@@@@UAEXPBUTXMLSpecialFX@@H@Z
-// FUNCTION: SHH 0x10820730 ?Tick@?$DisplayObjectBase@UTCinemaFilterGrainFX@@@@UAE_NM@Z
-// FUNCTION: SHH 0x10820880 ?Reset@?$DisplayObjectBase@UTCinemaFilterGrainFX@@@@UAEXXZ
-// FUNCTION: SHH 0x10820940 ?OnMapUnload@?$DisplayObjectBase@UTCinemaFilterGrainFX@@@@UAEXXZ
-// FUNCTION: SHH 0x108209c0 ??1?$DisplayObjectBase@UTDepthOfFieldFX@@@@QAE@XZ
-// FUNCTION: SHH 0x10820aa0 ??1?$DisplayObjectBase@UTFogFX@@@@QAE@XZ
-// FUNCTION: SHH 0x10820b80 ??1TFogFX@@UAE@XZ
-// FUNCTION: SHH 0x10820bb0 ??1?$DisplayObjectBase@UTCinemaFilterTintFX@@@@QAE@XZ
-// FUNCTION: SHH 0x10820c90 ??1TCinemaFilterTintFX@@UAE@XZ
-// FUNCTION: SHH 0x10820cc0 ??1?$DisplayObjectBase@UTCinemaFilterBrightnessFX@@@@QAE@XZ
-// FUNCTION: SHH 0x10820da0 ??1TCinemaFilterBrightnessFX@@UAE@XZ
-// FUNCTION: SHH 0x10820dd0 ??1?$DisplayObjectBase@UTCinemaFilterToneMapFX@@@@QAE@XZ
-// FUNCTION: SHH 0x10820eb0 ??1TCinemaFilterToneMapFX@@UAE@XZ
-// FUNCTION: SHH 0x10820ee0 ??1?$DisplayObjectBase@UTCinemaFilterBloomFX@@@@QAE@XZ
-// FUNCTION: SHH 0x10820fc0 ??1TCinemaFilterBloomFX@@UAE@XZ
-// FUNCTION: SHH 0x10820ff0 ??1?$DisplayObjectBase@UTCinemaFilterDepthOfFieldFX@@@@QAE@XZ
-// FUNCTION: SHH 0x108210d0 ??1TCinemaFilterDepthOfFieldFX@@UAE@XZ
-// FUNCTION: SHH 0x10821100 ??1?$DisplayObjectBase@UTCinemaFilterGrainFX@@@@QAE@XZ
-// FUNCTION: SHH 0x108211a0 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTWeatherFXTextures@@@@IAEHXZ
-// FUNCTION: SHH 0x10821250 ?EnableChannel@?$DisplayObjectBase@UTWeatherFXTextures@@@@IAEXH@Z
-// FUNCTION: SHH 0x108212e0 ?DisableChannel@?$DisplayObjectBase@UTWeatherFXTextures@@@@IAEXH@Z
-// FUNCTION: SHH 0x10821370 ?SetupTransitionToChannel@?$DisplayObjectBase@UTWeatherFXTextures@@@@IAEXH@Z
-// FUNCTION: SHH 0x10821470 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTWeatherFXTextures@@@@IAEMXZ
-// FUNCTION: SHH 0x108215a0 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTWeatherFogFX@@@@IAEHXZ
-// FUNCTION: SHH 0x10821650 ?EnableChannel@?$DisplayObjectBase@UTWeatherFogFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x108216e0 ?DisableChannel@?$DisplayObjectBase@UTWeatherFogFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10821770 ?SetupTransitionToChannel@?$DisplayObjectBase@UTWeatherFogFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10821880 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTWeatherFogFX@@@@IAEMXZ
-// FUNCTION: SHH 0x108219b0 ?DisableChannel@?$DisplayObjectBase@UTWeatherParticleFogFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10821a40 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTWeatherParticleFogFX@@@@IAEMXZ
-// FUNCTION: SHH 0x10821b70 ?DisableChannel@?$DisplayObjectBase@UTWeatherRainFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10821c00 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTWeatherRainFX@@@@IAEMXZ
-// FUNCTION: SHH 0x10821d30 ?DisableChannel@?$DisplayObjectBase@UTWeatherSnowFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10821dc0 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTWeatherSnowFX@@@@IAEMXZ
-// FUNCTION: SHH 0x10821ef0 ?EnableChannel@?$DisplayObjectBase@UTMotionBlurFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10821f80 ?DisableChannel@?$DisplayObjectBase@UTMotionBlurFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10822010 ?SetupTransitionToChannel@?$DisplayObjectBase@UTMotionBlurFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10822110 ?EnableChannel@?$DisplayObjectBase@UTHeatHazeFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x108221a0 ?DisableChannel@?$DisplayObjectBase@UTHeatHazeFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10822230 ?SetupTransitionToChannel@?$DisplayObjectBase@UTHeatHazeFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10822330 ??0?$DisplayObjectBase@UTDepthOfFieldFX@@@@QAE@XZ
-// FUNCTION: SHH 0x10822450 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTDepthOfFieldFX@@@@IAEHXZ
-// FUNCTION: SHH 0x10822500 ?EnableChannel@?$DisplayObjectBase@UTDepthOfFieldFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10822590 ?DisableChannel@?$DisplayObjectBase@UTDepthOfFieldFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10822620 ?SetupTransitionToChannel@?$DisplayObjectBase@UTDepthOfFieldFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10822720 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTDepthOfFieldFX@@@@IAEMXZ
-// FUNCTION: SHH 0x10822850 ??0?$DisplayObjectBase@UTFogFX@@@@QAE@XZ
-// FUNCTION: SHH 0x10822970 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTFogFX@@@@IAEHXZ
-// FUNCTION: SHH 0x10822a20 ?EnableChannel@?$DisplayObjectBase@UTFogFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10822ab0 ?DisableChannel@?$DisplayObjectBase@UTFogFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10822b40 ?SetupTransitionToChannel@?$DisplayObjectBase@UTFogFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10822c40 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTFogFX@@@@IAEMXZ
-// FUNCTION: SHH 0x10822d70 ??0?$DisplayObjectBase@UTCinemaFilterTintFX@@@@QAE@XZ
-// FUNCTION: SHH 0x10822e90 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTCinemaFilterTintFX@@@@IAEHXZ
-// FUNCTION: SHH 0x10822f40 ?EnableChannel@?$DisplayObjectBase@UTCinemaFilterTintFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10822fd0 ?DisableChannel@?$DisplayObjectBase@UTCinemaFilterTintFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10823060 ?SetupTransitionToChannel@?$DisplayObjectBase@UTCinemaFilterTintFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10823160 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTCinemaFilterTintFX@@@@IAEMXZ
-// FUNCTION: SHH 0x10823290 ??0?$DisplayObjectBase@UTCinemaFilterBrightnessFX@@@@QAE@XZ
-// FUNCTION: SHH 0x108233b0 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTCinemaFilterBrightnessFX@@@@IAEHXZ
-// FUNCTION: SHH 0x10823460 ?EnableChannel@?$DisplayObjectBase@UTCinemaFilterBrightnessFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x108234f0 ?DisableChannel@?$DisplayObjectBase@UTCinemaFilterBrightnessFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10823580 ?SetupTransitionToChannel@?$DisplayObjectBase@UTCinemaFilterBrightnessFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10823680 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTCinemaFilterBrightnessFX@@@@IAEMXZ
-// FUNCTION: SHH 0x108237b0 ??0?$DisplayObjectBase@UTCinemaFilterToneMapFX@@@@QAE@XZ
-// FUNCTION: SHH 0x108238d0 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTCinemaFilterToneMapFX@@@@IAEHXZ
-// FUNCTION: SHH 0x10823980 ?EnableChannel@?$DisplayObjectBase@UTCinemaFilterToneMapFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10823a10 ?DisableChannel@?$DisplayObjectBase@UTCinemaFilterToneMapFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10823aa0 ?SetupTransitionToChannel@?$DisplayObjectBase@UTCinemaFilterToneMapFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10823ba0 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTCinemaFilterToneMapFX@@@@IAEMXZ
-// FUNCTION: SHH 0x10823cd0 ??0?$DisplayObjectBase@UTCinemaFilterBloomFX@@@@QAE@XZ
-// FUNCTION: SHH 0x10823df0 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTCinemaFilterBloomFX@@@@IAEHXZ
-// FUNCTION: SHH 0x10823ea0 ?EnableChannel@?$DisplayObjectBase@UTCinemaFilterBloomFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10823f30 ?DisableChannel@?$DisplayObjectBase@UTCinemaFilterBloomFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10823fc0 ?SetupTransitionToChannel@?$DisplayObjectBase@UTCinemaFilterBloomFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x108240c0 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTCinemaFilterBloomFX@@@@IAEMXZ
-// FUNCTION: SHH 0x108241f0 ??0?$DisplayObjectBase@UTCinemaFilterDepthOfFieldFX@@@@QAE@XZ
-// FUNCTION: SHH 0x10824310 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTCinemaFilterDepthOfFieldFX@@@@IAEHXZ
-// FUNCTION: SHH 0x108243c0 ?EnableChannel@?$DisplayObjectBase@UTCinemaFilterDepthOfFieldFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10824450 ?DisableChannel@?$DisplayObjectBase@UTCinemaFilterDepthOfFieldFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x108244e0 ?SetupTransitionToChannel@?$DisplayObjectBase@UTCinemaFilterDepthOfFieldFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x108245e0 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTCinemaFilterDepthOfFieldFX@@@@IAEMXZ
-// FUNCTION: SHH 0x10824710 ??0?$DisplayObjectBase@UTCinemaFilterGrainFX@@@@QAE@XZ
-// FUNCTION: SHH 0x10824830 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTCinemaFilterGrainFX@@@@IAEHXZ
-// FUNCTION: SHH 0x108248e0 ?EnableChannel@?$DisplayObjectBase@UTCinemaFilterGrainFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10824970 ?DisableChannel@?$DisplayObjectBase@UTCinemaFilterGrainFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10824a00 ?SetupTransitionToChannel@?$DisplayObjectBase@UTCinemaFilterGrainFX@@@@IAEXH@Z
-// FUNCTION: SHH 0x10824b00 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTCinemaFilterGrainFX@@@@IAEMXZ
-// FUNCTION: SHH 0x10824c30 ?Deinit@?$TPersistentData@UTXMLStateManager@@@@SA_NXZ
-// FUNCTION: SHH 0x10824cd0 ??1TXMLStateManager@@QAE@XZ
-// FUNCTION: SHH 0x108250a0 ??1?$DisplayObjectBase@UTMotionBlurFX@@@@QAE@XZ
-// FUNCTION: SHH 0x10825230 ?Init@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXDepthOfField@@UTDepthOfFieldFX@@$00@@UAEXPBUTXMLSpecialFX@@@Z
-// FUNCTION: SHH 0x108252b0 ?Release@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXDepthOfField@@UTDepthOfFieldFX@@$00@@UAEXXZ
-// FUNCTION: SHH 0x10825340 ?UpdateEffect@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXDepthOfField@@UTDepthOfFieldFX@@$00@@EAEXXZ
-// FUNCTION: SHH 0x10825480 ?Init@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXFog@@UTFogFX@@$0A@@@UAEXPBUTXMLSpecialFX@@@Z
-// FUNCTION: SHH 0x10825500 ?Release@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXFog@@UTFogFX@@$0A@@@UAEXXZ
-// FUNCTION: SHH 0x10825590 ?UpdateEffect@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXFog@@UTFogFX@@$0A@@@EAEXXZ
-// FUNCTION: SHH 0x108256d0 ?Init@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterTintFX@@$00@@UAEXPBUTXMLSpecialFX@@@Z
-// FUNCTION: SHH 0x10825750 ?Release@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterTintFX@@$00@@UAEXXZ
-// FUNCTION: SHH 0x108257e0 ?UpdateEffect@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterTintFX@@$00@@EAEXXZ
-// FUNCTION: SHH 0x10825920 ?Init@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXHeatHaze@@UTHeatHazeFX@@$00@@UAEXPBUTXMLSpecialFX@@@Z
-// FUNCTION: SHH 0x108259a0 ?Release@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXHeatHaze@@UTHeatHazeFX@@$00@@UAEXXZ
-// FUNCTION: SHH 0x10825a30 ?UpdateEffect@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXHeatHaze@@UTHeatHazeFX@@$00@@EAEXXZ
-// FUNCTION: SHH 0x10825b70 ?Init@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterBrightnessFX@@$00@@UAEXPBUTXMLSpecialFX@@@Z
-// FUNCTION: SHH 0x10825bf0 ?Release@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterBrightnessFX@@$00@@UAEXXZ
-// FUNCTION: SHH 0x10825c80 ?UpdateEffect@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterBrightnessFX@@$00@@EAEXXZ
-// FUNCTION: SHH 0x10825dc0 ?Init@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterToneMapFX@@$00@@UAEXPBUTXMLSpecialFX@@@Z
-// FUNCTION: SHH 0x10825e40 ?Release@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterToneMapFX@@$00@@UAEXXZ
-// FUNCTION: SHH 0x10825ed0 ?UpdateEffect@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterToneMapFX@@$00@@EAEXXZ
-// FUNCTION: SHH 0x10826010 ?Init@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterBloomFX@@$00@@UAEXPBUTXMLSpecialFX@@@Z
-// FUNCTION: SHH 0x10826090 ?Release@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterBloomFX@@$00@@UAEXXZ
-// FUNCTION: SHH 0x10826120 ?UpdateEffect@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterBloomFX@@$00@@EAEXXZ
-// FUNCTION: SHH 0x10826260 ?Init@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterDepthOfFieldFX@@$00@@UAEXPBUTXMLSpecialFX@@@Z
-// FUNCTION: SHH 0x108262e0 ?Release@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterDepthOfFieldFX@@$00@@UAEXXZ
-// FUNCTION: SHH 0x10826370 ?UpdateEffect@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterDepthOfFieldFX@@$00@@EAEXXZ
-// FUNCTION: SHH 0x108264b0 ?Init@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterGrainFX@@$00@@UAEXPBUTXMLSpecialFX@@@Z
-// FUNCTION: SHH 0x10826530 ?Release@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterGrainFX@@$00@@UAEXXZ
-// FUNCTION: SHH 0x108265c0 ?UpdateEffect@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterGrainFX@@$00@@EAEXXZ
+// FUNCTION: SHH 0x1081ab40 ??1TDepthOfFieldFX@@UAE@XZ // FUNCTION: SHH360 0x82745298
+// FUNCTION: SHH 0x1081ac80 ??_GTXMLSpecialFXManager@@UAEPAXI@Z // STUB: SHH360 0x82759db0
+// FUNCTION: SHH 0x1081ad20 ?Init@?$TPersistentData@UTXMLStateManager@@@@SA_NXZ // FUNCTION: SHH360 0x82756d50
+// FUNCTION: SHH 0x1081b250 ??1TRndVFXFog@@UAE@XZ // FUNCTION: SHH360 0x827435e8
+// FUNCTION: SHH 0x1081b2b0 ??_GTRndVFXFog@@UAEPAXI@Z // FUNCTION: SHH360 0x82743610
+// FUNCTION: SHH 0x1081b300 ??1TRndVFXCinemaFilters@@UAE@XZ // FUNCTION: SHH360 0x82743670
+// FUNCTION: SHH 0x1081b330 ??_ETRndVFXCinemaFilters@@UAEPAXI@Z // FUNCTION: SHH360 0x82743680
+// FUNCTION: SHH 0x1081b380 ??1TRndVFXDepthOfField@@UAE@XZ // FUNCTION: SHH360 0x827436e0
+// FUNCTION: SHH 0x1081b3b0 ??_GTRndVFXDepthOfField@@UAEPAXI@Z // FUNCTION: SHH360 0x827436f0
+// FUNCTION: SHH 0x1081b4c0 ??1?$DisplayObjectBase@UTWeatherFXTextures@@@@QAE@XZ // FUNCTION: SHH360 0x827524e0
+// FUNCTION: SHH 0x1081b5b0 ??1?$DisplayObjectBase@UTWeatherFogFX@@@@QAE@XZ // FUNCTION: SHH360 0x82746938
+// FUNCTION: SHH 0x1081b6a0 ??1TWeatherFogFX@@UAE@XZ // FUNCTION: SHH360 0x82745940
+// FUNCTION: SHH 0x1081b720 ??1?$DisplayObjectBase@UTWeatherParticleFogFX@@@@QAE@XZ // FUNCTION: SHH360 0x82752738
+// FUNCTION: SHH 0x1081b820 ??1?$DisplayObjectBase@UTWeatherRainFX@@@@QAE@XZ // FUNCTION: SHH360 0x827469b0
+// FUNCTION: SHH 0x1081b950 ??1TWeatherRainFX@@UAE@XZ // FUNCTION: SHH360 0x82745e70
+// FUNCTION: SHH 0x1081ba10 ??1?$DisplayObjectBase@UTWeatherSnowFX@@@@QAE@XZ // FUNCTION: SHH360 0x82746a48
+// FUNCTION: SHH 0x1081baf0 ??1TWeatherSnowFX@@UAE@XZ // FUNCTION: SHH360 0x82746338
+// FUNCTION: SHH 0x1081bb50 ??0?$DisplayObjectBase@UTWeatherFXTextures@@@@QAE@XZ // FUNCTION: SHH360 0x82753428
+// FUNCTION: SHH 0x1081bc70 ?ClearChannel@?$DisplayObjectBase@UTWeatherFXTextures@@@@UAEXH@Z // FUNCTION: SHH360 0x827537a0
+// FUNCTION: SHH 0x1081bd20 ?PushNewState@?$DisplayObjectBase@UTWeatherFXTextures@@@@UAEXPBUTXMLSpecialFX@@H@Z // FUNCTION: SHH360 0x82753820
+// FUNCTION: SHH 0x1081bed0 ?Tick@?$DisplayObjectBase@UTWeatherFXTextures@@@@UAE_NM@Z // FUNCTION: SHH360 0x82753940
+// FUNCTION: SHH 0x1081c020 ?Reset@?$DisplayObjectBase@UTWeatherFXTextures@@@@UAEXXZ // FUNCTION: SHH360 0x827534b8
+// FUNCTION: SHH 0x1081c0f0 ?OnMapUnload@?$DisplayObjectBase@UTWeatherFXTextures@@@@UAEXXZ // FUNCTION: SHH360 0x82753a18
+// FUNCTION: SHH 0x1081c170 ??0?$DisplayObjectBase@UTWeatherFogFX@@@@QAE@XZ // FUNCTION: SHH360 0x8274c9e8
+// FUNCTION: SHH 0x1081c2a0 ?ClearChannel@?$DisplayObjectBase@UTWeatherFogFX@@@@UAEXH@Z // FUNCTION: SHH360 0x8274cab0
+// FUNCTION: SHH 0x1081c350 ?PushNewState@?$DisplayObjectBase@UTWeatherFogFX@@@@UAEXPBUTXMLSpecialFX@@H@Z // FUNCTION: SHH360 0x8274cb30
+// FUNCTION: SHH 0x1081c510 ?Tick@?$DisplayObjectBase@UTWeatherFogFX@@@@UAE_NM@Z // FUNCTION: SHH360 0x8274cc50
+// FUNCTION: SHH 0x1081c680 ?Reset@?$DisplayObjectBase@UTWeatherFogFX@@@@UAEXXZ // FUNCTION: SHH360 0x8274bbf0
+// FUNCTION: SHH 0x1081c750 ?OnMapUnload@?$DisplayObjectBase@UTWeatherFogFX@@@@UAEXXZ // FUNCTION: SHH360 0x8274cd28
+// FUNCTION: SHH 0x1081c7d0 ??0?$DisplayObjectBase@UTWeatherParticleFogFX@@@@QAE@XZ // FUNCTION: SHH360 0x82753a80
+// FUNCTION: SHH 0x1081c900 ?ClearChannel@?$DisplayObjectBase@UTWeatherParticleFogFX@@@@UAEXH@Z // FUNCTION: SHH360 0x82753d70
+// FUNCTION: SHH 0x1081c9b0 ?Tick@?$DisplayObjectBase@UTWeatherParticleFogFX@@@@UAE_NM@Z // FUNCTION: SHH360 0x82753df0
+// FUNCTION: SHH 0x1081cb20 ?Reset@?$DisplayObjectBase@UTWeatherParticleFogFX@@@@UAEXXZ // FUNCTION: SHH360 0x82753b58
+// FUNCTION: SHH 0x1081cbf0 ?OnMapUnload@?$DisplayObjectBase@UTWeatherParticleFogFX@@@@UAEXXZ // FUNCTION: SHH360 0x82753ec8
+// FUNCTION: SHH 0x1081cc70 ??0?$DisplayObjectBase@UTWeatherRainFX@@@@QAE@XZ // FUNCTION: SHH360 0x8274cd90
+// FUNCTION: SHH 0x1081cd90 ?ClearChannel@?$DisplayObjectBase@UTWeatherRainFX@@@@UAEXH@Z // FUNCTION: SHH360 0x8274ce20
+// FUNCTION: SHH 0x1081ce40 ?Tick@?$DisplayObjectBase@UTWeatherRainFX@@@@UAE_NM@Z // FUNCTION: SHH360 0x8274cea0
+// FUNCTION: SHH 0x1081cf90 ?Reset@?$DisplayObjectBase@UTWeatherRainFX@@@@UAEXXZ // FUNCTION: SHH360 0x8274bf90
+// FUNCTION: SHH 0x1081d060 ?OnMapUnload@?$DisplayObjectBase@UTWeatherRainFX@@@@UAEXXZ // FUNCTION: SHH360 0x8274cf80
+// FUNCTION: SHH 0x1081d0e0 ??0?$DisplayObjectBase@UTWeatherSnowFX@@@@QAE@XZ // FUNCTION: SHH360 0x8274cfe8
+// FUNCTION: SHH 0x1081d200 ?ClearChannel@?$DisplayObjectBase@UTWeatherSnowFX@@@@UAEXH@Z // FUNCTION: SHH360 0x8274d078
+// FUNCTION: SHH 0x1081d2b0 ?Tick@?$DisplayObjectBase@UTWeatherSnowFX@@@@UAE_NM@Z // FUNCTION: SHH360 0x8274d0f8
+// FUNCTION: SHH 0x1081d400 ?Reset@?$DisplayObjectBase@UTWeatherSnowFX@@@@UAEXXZ // FUNCTION: SHH360 0x8274c0f8
+// FUNCTION: SHH 0x1081d4d0 ?OnMapUnload@?$DisplayObjectBase@UTWeatherSnowFX@@@@UAEXXZ // FUNCTION: SHH360 0x8274d1d8
+// FUNCTION: SHH 0x1081d550 ??0?$DisplayObjectBase@UTMotionBlurFX@@@@QAE@XZ // FUNCTION: SHH360 0x8274d240
+// FUNCTION: SHH 0x1081d670 ??1TMotionBlurFX@@UAE@XZ // FUNCTION: SHH360 0x827465b0
+// FUNCTION: SHH 0x1081d6a0 ?ClearChannel@?$DisplayObjectBase@UTMotionBlurFX@@@@UAEXH@Z // FUNCTION: SHH360 0x8274d310
+// FUNCTION: SHH 0x1081d750 ?PushNewState@?$DisplayObjectBase@UTMotionBlurFX@@@@UAEXPBUTXMLSpecialFX@@H@Z // FUNCTION: SHH360 0x8274d390
+// FUNCTION: SHH 0x1081d8f0 ?Reset@?$DisplayObjectBase@UTMotionBlurFX@@@@UAEXXZ // FUNCTION: SHH360 0x8274c268
+// FUNCTION: SHH 0x1081d9b0 ?OnMapUnload@?$DisplayObjectBase@UTMotionBlurFX@@@@UAEXXZ // FUNCTION: SHH360 0x8274d4b8
+// FUNCTION: SHH 0x1081da30 ??0?$DisplayObjectBase@UTHeatHazeFX@@@@QAE@XZ // FUNCTION: SHH360 0x8274d520
+// FUNCTION: SHH 0x1081db50 ??1THeatHazeFX@@UAE@XZ // FUNCTION: SHH360 0x82746920
+// FUNCTION: SHH 0x1081db80 ?ClearChannel@?$DisplayObjectBase@UTHeatHazeFX@@@@UAEXH@Z // FUNCTION: SHH360 0x8274d5b0
+// FUNCTION: SHH 0x1081dc30 ?PushNewState@?$DisplayObjectBase@UTHeatHazeFX@@@@UAEXPBUTXMLSpecialFX@@H@Z // FUNCTION: SHH360 0x8274d630
+// FUNCTION: SHH 0x1081ddd0 ?Reset@?$DisplayObjectBase@UTHeatHazeFX@@@@UAEXXZ // FUNCTION: SHH360 0x82746db8
+// FUNCTION: SHH 0x1081de90 ?OnMapUnload@?$DisplayObjectBase@UTHeatHazeFX@@@@UAEXXZ // FUNCTION: SHH360 0x8274d750
+// FUNCTION: SHH 0x1081df10 ??1?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXDepthOfField@@UTDepthOfFieldFX@@$00@@QAE@XZ // FUNCTION: SHH360 0x8274d7b8
+// FUNCTION: SHH 0x1081df40 ?IsCurrentTarget@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXDepthOfField@@UTDepthOfFieldFX@@$00@@UAE_NPBUTXMLSpecialFX@@@Z // FUNCTION: SHH360 0x8274d7c8
+// FUNCTION: SHH 0x1081df60 ?ClearChannel@?$DisplayObjectBase@UTDepthOfFieldFX@@@@UAEXH@Z // FUNCTION: SHH360 0x8274dc08
+// FUNCTION: SHH 0x1081e010 ?PushNewState@?$DisplayObjectBase@UTDepthOfFieldFX@@@@UAEXPBUTXMLSpecialFX@@H@Z // FUNCTION: SHH360 0x8274dc88
+// FUNCTION: SHH 0x1081e1b0 ?Tick@?$DisplayObjectBase@UTDepthOfFieldFX@@@@UAE_NM@Z // FUNCTION: SHH360 0x8274ddb0
+// FUNCTION: SHH 0x1081e300 ?Reset@?$DisplayObjectBase@UTDepthOfFieldFX@@@@UAEXXZ // FUNCTION: SHH360 0x8274d7d0
+// FUNCTION: SHH 0x1081e3c0 ?OnMapUnload@?$DisplayObjectBase@UTDepthOfFieldFX@@@@UAEXXZ // FUNCTION: SHH360 0x8274de90
+// FUNCTION: SHH 0x1081e440 ??1?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXFog@@UTFogFX@@$0A@@@QAE@XZ // FUNCTION: SHH360 0x8274def8
+// FUNCTION: SHH 0x1081e470 ?IsCurrentTarget@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXFog@@UTFogFX@@$0A@@@UAE_NPBUTXMLSpecialFX@@@Z // FUNCTION: SHH360 0x8274df08
+// FUNCTION: SHH 0x1081e490 ?ClearChannel@?$DisplayObjectBase@UTFogFX@@@@UAEXH@Z // FUNCTION: SHH360 0x8274e380
+// FUNCTION: SHH 0x1081e540 ?PushNewState@?$DisplayObjectBase@UTFogFX@@@@UAEXPBUTXMLSpecialFX@@H@Z // FUNCTION: SHH360 0x8274e400
+// FUNCTION: SHH 0x1081e6e0 ?Tick@?$DisplayObjectBase@UTFogFX@@@@UAE_NM@Z // FUNCTION: SHH360 0x8274e520
+// FUNCTION: SHH 0x1081e830 ?Reset@?$DisplayObjectBase@UTFogFX@@@@UAEXXZ // FUNCTION: SHH360 0x8274df10
+// FUNCTION: SHH 0x1081e8f0 ?OnMapUnload@?$DisplayObjectBase@UTFogFX@@@@UAEXXZ // FUNCTION: SHH360 0x8274e5f8
+// FUNCTION: SHH 0x1081e970 ??1?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterTintFX@@$00@@QAE@XZ // FUNCTION: SHH360 0x8274e660
+// FUNCTION: SHH 0x1081e9a0 ?IsCurrentTarget@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterTintFX@@$00@@UAE_NPBUTXMLSpecialFX@@@Z // FUNCTION: SHH360 0x8274e670
+// FUNCTION: SHH 0x1081e9c0 ?ClearChannel@?$DisplayObjectBase@UTCinemaFilterTintFX@@@@UAEXH@Z // FUNCTION: SHH360 0x8274eac0
+// FUNCTION: SHH 0x1081ea70 ?PushNewState@?$DisplayObjectBase@UTCinemaFilterTintFX@@@@UAEXPBUTXMLSpecialFX@@H@Z // FUNCTION: SHH360 0x8274eb40
+// FUNCTION: SHH 0x1081ec10 ?Tick@?$DisplayObjectBase@UTCinemaFilterTintFX@@@@UAE_NM@Z // FUNCTION: SHH360 0x8274ec68
+// FUNCTION: SHH 0x1081ed60 ?Reset@?$DisplayObjectBase@UTCinemaFilterTintFX@@@@UAEXXZ // FUNCTION: SHH360 0x8274e678
+// FUNCTION: SHH 0x1081ee20 ?OnMapUnload@?$DisplayObjectBase@UTCinemaFilterTintFX@@@@UAEXXZ // FUNCTION: SHH360 0x8274ed48
+// FUNCTION: SHH 0x1081eea0 ??1?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXHeatHaze@@UTHeatHazeFX@@$00@@QAE@XZ // FUNCTION: SHH360 0x82746d78
+// FUNCTION: SHH 0x1081eed0 ??1?$DisplayObjectBase@UTHeatHazeFX@@@@QAE@XZ // FUNCTION: SHH360 0x82746b38
+// FUNCTION: SHH 0x1081efb0 ?IsCurrentTarget@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXHeatHaze@@UTHeatHazeFX@@$00@@UAE_NPBUTXMLSpecialFX@@@Z // FUNCTION: SHH360 0x82746f20
+// FUNCTION: SHH 0x1081efd0 ??1?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterBrightnessFX@@$00@@QAE@XZ // FUNCTION: SHH360 0x8274ee08
+// FUNCTION: SHH 0x1081f000 ?IsCurrentTarget@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterBrightnessFX@@$00@@UAE_NPBUTXMLSpecialFX@@@Z // FUNCTION: SHH360 0x8274ee18
+// FUNCTION: SHH 0x1081f020 ?ClearChannel@?$DisplayObjectBase@UTCinemaFilterBrightnessFX@@@@UAEXH@Z // FUNCTION: SHH360 0x8274f238
+// FUNCTION: SHH 0x1081f0d0 ?PushNewState@?$DisplayObjectBase@UTCinemaFilterBrightnessFX@@@@UAEXPBUTXMLSpecialFX@@H@Z // FUNCTION: SHH360 0x8274f2b8
+// FUNCTION: SHH 0x1081f270 ?Tick@?$DisplayObjectBase@UTCinemaFilterBrightnessFX@@@@UAE_NM@Z // FUNCTION: SHH360 0x8274f3d8
+// FUNCTION: SHH 0x1081f3c0 ?Reset@?$DisplayObjectBase@UTCinemaFilterBrightnessFX@@@@UAEXXZ // FUNCTION: SHH360 0x8274ee20
+// FUNCTION: SHH 0x1081f480 ?OnMapUnload@?$DisplayObjectBase@UTCinemaFilterBrightnessFX@@@@UAEXXZ // FUNCTION: SHH360 0x8274f4b0
+// FUNCTION: SHH 0x1081f500 ??1?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterToneMapFX@@$00@@QAE@XZ // FUNCTION: SHH360 0x8274f518
+// FUNCTION: SHH 0x1081f530 ?IsCurrentTarget@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterToneMapFX@@$00@@UAE_NPBUTXMLSpecialFX@@@Z // FUNCTION: SHH360 0x8274f528
+// FUNCTION: SHH 0x1081f550 ?ClearChannel@?$DisplayObjectBase@UTCinemaFilterToneMapFX@@@@UAEXH@Z // FUNCTION: SHH360 0x8274f980
+// FUNCTION: SHH 0x1081f600 ?PushNewState@?$DisplayObjectBase@UTCinemaFilterToneMapFX@@@@UAEXPBUTXMLSpecialFX@@H@Z // FUNCTION: SHH360 0x8274fa00
+// FUNCTION: SHH 0x1081f7a0 ?Tick@?$DisplayObjectBase@UTCinemaFilterToneMapFX@@@@UAE_NM@Z // FUNCTION: SHH360 0x8274fb28
+// FUNCTION: SHH 0x1081f8f0 ?Reset@?$DisplayObjectBase@UTCinemaFilterToneMapFX@@@@UAEXXZ // FUNCTION: SHH360 0x8274f530
+// FUNCTION: SHH 0x1081f9b0 ?OnMapUnload@?$DisplayObjectBase@UTCinemaFilterToneMapFX@@@@UAEXXZ // FUNCTION: SHH360 0x8274fc08
+// FUNCTION: SHH 0x1081fa30 ??1?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterBloomFX@@$00@@QAE@XZ // FUNCTION: SHH360 0x8274fc70
+// FUNCTION: SHH 0x1081fa60 ?IsCurrentTarget@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterBloomFX@@$00@@UAE_NPBUTXMLSpecialFX@@@Z // FUNCTION: SHH360 0x8274fc80
+// FUNCTION: SHH 0x1081fa80 ?ClearChannel@?$DisplayObjectBase@UTCinemaFilterBloomFX@@@@UAEXH@Z // FUNCTION: SHH360 0x827500d8
+// FUNCTION: SHH 0x1081fb30 ?PushNewState@?$DisplayObjectBase@UTCinemaFilterBloomFX@@@@UAEXPBUTXMLSpecialFX@@H@Z // FUNCTION: SHH360 0x82750158
+// FUNCTION: SHH 0x1081fcd0 ?Tick@?$DisplayObjectBase@UTCinemaFilterBloomFX@@@@UAE_NM@Z // FUNCTION: SHH360 0x82750280
+// FUNCTION: SHH 0x1081fe20 ?Reset@?$DisplayObjectBase@UTCinemaFilterBloomFX@@@@UAEXXZ // FUNCTION: SHH360 0x8274fc88
+// FUNCTION: SHH 0x1081fee0 ?OnMapUnload@?$DisplayObjectBase@UTCinemaFilterBloomFX@@@@UAEXXZ // FUNCTION: SHH360 0x82750360
+// FUNCTION: SHH 0x1081ff60 ??1?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterDepthOfFieldFX@@$00@@QAE@XZ // FUNCTION: SHH360 0x827503c8
+// FUNCTION: SHH 0x1081ff90 ?IsCurrentTarget@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterDepthOfFieldFX@@$00@@UAE_NPBUTXMLSpecialFX@@@Z // FUNCTION: SHH360 0x827503d8
+// FUNCTION: SHH 0x1081ffb0 ?ClearChannel@?$DisplayObjectBase@UTCinemaFilterDepthOfFieldFX@@@@UAEXH@Z // FUNCTION: SHH360 0x827507f8
+// FUNCTION: SHH 0x10820060 ?PushNewState@?$DisplayObjectBase@UTCinemaFilterDepthOfFieldFX@@@@UAEXPBUTXMLSpecialFX@@H@Z // FUNCTION: SHH360 0x82750878
+// FUNCTION: SHH 0x10820200 ?Tick@?$DisplayObjectBase@UTCinemaFilterDepthOfFieldFX@@@@UAE_NM@Z // FUNCTION: SHH360 0x82750998
+// FUNCTION: SHH 0x10820350 ?Reset@?$DisplayObjectBase@UTCinemaFilterDepthOfFieldFX@@@@UAEXXZ // FUNCTION: SHH360 0x827503e0
+// FUNCTION: SHH 0x10820410 ?OnMapUnload@?$DisplayObjectBase@UTCinemaFilterDepthOfFieldFX@@@@UAEXXZ // FUNCTION: SHH360 0x82750a70
+// FUNCTION: SHH 0x10820490 ??1?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterGrainFX@@$00@@QAE@XZ // FUNCTION: SHH360 0x827564e8
+// FUNCTION: SHH 0x108204c0 ?IsCurrentTarget@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterGrainFX@@$00@@UAE_NPBUTXMLSpecialFX@@@Z // FUNCTION: SHH360 0x82756230
+// FUNCTION: SHH 0x108204e0 ?ClearChannel@?$DisplayObjectBase@UTCinemaFilterGrainFX@@@@UAEXH@Z // FUNCTION: SHH360 0x82754728
+// FUNCTION: SHH 0x10820590 ?PushNewState@?$DisplayObjectBase@UTCinemaFilterGrainFX@@@@UAEXPBUTXMLSpecialFX@@H@Z // FUNCTION: SHH360 0x827547a8
+// FUNCTION: SHH 0x10820730 ?Tick@?$DisplayObjectBase@UTCinemaFilterGrainFX@@@@UAE_NM@Z // FUNCTION: SHH360 0x827548c8
+// FUNCTION: SHH 0x10820880 ?Reset@?$DisplayObjectBase@UTCinemaFilterGrainFX@@@@UAEXXZ // FUNCTION: SHH360 0x82754348
+// FUNCTION: SHH 0x10820940 ?OnMapUnload@?$DisplayObjectBase@UTCinemaFilterGrainFX@@@@UAEXXZ // FUNCTION: SHH360 0x827549a0
+// FUNCTION: SHH 0x108209c0 ??1?$DisplayObjectBase@UTDepthOfFieldFX@@@@QAE@XZ // FUNCTION: SHH360 0x827470a0
+// FUNCTION: SHH 0x10820aa0 ??1?$DisplayObjectBase@UTFogFX@@@@QAE@XZ // FUNCTION: SHH360 0x82747118
+// FUNCTION: SHH 0x10820b80 ??1TFogFX@@UAE@XZ // FUNCTION: SHH360 0x82745768
+// FUNCTION: SHH 0x10820bb0 ??1?$DisplayObjectBase@UTCinemaFilterTintFX@@@@QAE@XZ // FUNCTION: SHH360 0x82747190
+// FUNCTION: SHH 0x10820c90 ??1TCinemaFilterTintFX@@UAE@XZ // FUNCTION: SHH360 0x82744aa0
+// FUNCTION: SHH 0x10820cc0 ??1?$DisplayObjectBase@UTCinemaFilterBrightnessFX@@@@QAE@XZ // FUNCTION: SHH360 0x82747208
+// FUNCTION: SHH 0x10820da0 ??1TCinemaFilterBrightnessFX@@UAE@XZ // FUNCTION: SHH360 0x827441f0
+// FUNCTION: SHH 0x10820dd0 ??1?$DisplayObjectBase@UTCinemaFilterToneMapFX@@@@QAE@XZ // FUNCTION: SHH360 0x82747280
+// FUNCTION: SHH 0x10820eb0 ??1TCinemaFilterToneMapFX@@UAE@XZ // FUNCTION: SHH360 0x82744f00
+// FUNCTION: SHH 0x10820ee0 ??1?$DisplayObjectBase@UTCinemaFilterBloomFX@@@@QAE@XZ // FUNCTION: SHH360 0x827472f8
+// FUNCTION: SHH 0x10820fc0 ??1TCinemaFilterBloomFX@@UAE@XZ // FUNCTION: SHH360 0x82743dc0
+// FUNCTION: SHH 0x10820ff0 ??1?$DisplayObjectBase@UTCinemaFilterDepthOfFieldFX@@@@QAE@XZ // FUNCTION: SHH360 0x82747370
+// FUNCTION: SHH 0x108210d0 ??1TCinemaFilterDepthOfFieldFX@@UAE@XZ // FUNCTION: SHH360 0x827445b0
+// FUNCTION: SHH 0x10821100 ??1?$DisplayObjectBase@UTCinemaFilterGrainFX@@@@QAE@XZ // FUNCTION: SHH360 0x82754198
+// FUNCTION: SHH 0x108211a0 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTWeatherFXTextures@@@@IAEHXZ // FUNCTION: SHH360 0x82753538
+// FUNCTION: SHH 0x10821250 ?EnableChannel@?$DisplayObjectBase@UTWeatherFXTextures@@@@IAEXH@Z // FUNCTION: SHH360 0x827535a0
+// FUNCTION: SHH 0x108212e0 ?DisableChannel@?$DisplayObjectBase@UTWeatherFXTextures@@@@IAEXH@Z // FUNCTION: SHH360 0x82753618
+// FUNCTION: SHH 0x10821370 ?SetupTransitionToChannel@?$DisplayObjectBase@UTWeatherFXTextures@@@@IAEXH@Z // FUNCTION: SHH360 0x82753690
+// FUNCTION: SHH 0x10821470 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTWeatherFXTextures@@@@IAEMXZ // FUNCTION: SHH360 0x82753748
+// FUNCTION: SHH 0x108215a0 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTWeatherFogFX@@@@IAEHXZ // FUNCTION: SHH360 0x8274bcf8
+// FUNCTION: SHH 0x10821650 ?EnableChannel@?$DisplayObjectBase@UTWeatherFogFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274bd60
+// FUNCTION: SHH 0x108216e0 ?DisableChannel@?$DisplayObjectBase@UTWeatherFogFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274bdd8
+// FUNCTION: SHH 0x10821770 ?SetupTransitionToChannel@?$DisplayObjectBase@UTWeatherFogFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274be50
+// FUNCTION: SHH 0x10821880 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTWeatherFogFX@@@@IAEMXZ // FUNCTION: SHH360 0x8274bf20
+// FUNCTION: SHH 0x108219b0 ?DisableChannel@?$DisplayObjectBase@UTWeatherParticleFogFX@@@@IAEXH@Z // FUNCTION: SHH360 0x82753ca0
+// FUNCTION: SHH 0x10821a40 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTWeatherParticleFogFX@@@@IAEMXZ // FUNCTION: SHH360 0x82753d18
+// FUNCTION: SHH 0x10821b70 ?DisableChannel@?$DisplayObjectBase@UTWeatherRainFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274c010
+// FUNCTION: SHH 0x10821c00 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTWeatherRainFX@@@@IAEMXZ // FUNCTION: SHH360 0x8274c088
+// FUNCTION: SHH 0x10821d30 ?DisableChannel@?$DisplayObjectBase@UTWeatherSnowFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274c178
+// FUNCTION: SHH 0x10821dc0 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTWeatherSnowFX@@@@IAEMXZ // FUNCTION: SHH360 0x8274c1f0
+// FUNCTION: SHH 0x10821ef0 ?EnableChannel@?$DisplayObjectBase@UTMotionBlurFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274c358
+// FUNCTION: SHH 0x10821f80 ?DisableChannel@?$DisplayObjectBase@UTMotionBlurFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274c3d0
+// FUNCTION: SHH 0x10822010 ?SetupTransitionToChannel@?$DisplayObjectBase@UTMotionBlurFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274c448
+// FUNCTION: SHH 0x10822110 ?EnableChannel@?$DisplayObjectBase@UTHeatHazeFX@@@@IAEXH@Z // FUNCTION: SHH360 0x82747588
+// FUNCTION: SHH 0x108221a0 ?DisableChannel@?$DisplayObjectBase@UTHeatHazeFX@@@@IAEXH@Z // FUNCTION: SHH360 0x82747600
+// FUNCTION: SHH 0x10822230 ?SetupTransitionToChannel@?$DisplayObjectBase@UTHeatHazeFX@@@@IAEXH@Z // FUNCTION: SHH360 0x82747678
+// FUNCTION: SHH 0x10822330 ??0?$DisplayObjectBase@UTDepthOfFieldFX@@@@QAE@XZ // FUNCTION: SHH360 0x82750b10
+// FUNCTION: SHH 0x10822450 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTDepthOfFieldFX@@@@IAEHXZ // FUNCTION: SHH360 0x8274d908
+// FUNCTION: SHH 0x10822500 ?EnableChannel@?$DisplayObjectBase@UTDepthOfFieldFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274d970
+// FUNCTION: SHH 0x10822590 ?DisableChannel@?$DisplayObjectBase@UTDepthOfFieldFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274d9e8
+// FUNCTION: SHH 0x10822620 ?SetupTransitionToChannel@?$DisplayObjectBase@UTDepthOfFieldFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274da60
+// FUNCTION: SHH 0x10822720 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTDepthOfFieldFX@@@@IAEMXZ // FUNCTION: SHH360 0x8274db20
+// FUNCTION: SHH 0x10822850 ??0?$DisplayObjectBase@UTFogFX@@@@QAE@XZ // FUNCTION: SHH360 0x82750bf8
+// FUNCTION: SHH 0x10822970 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTFogFX@@@@IAEHXZ // FUNCTION: SHH360 0x8274e088
+// FUNCTION: SHH 0x10822a20 ?EnableChannel@?$DisplayObjectBase@UTFogFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274e0f0
+// FUNCTION: SHH 0x10822ab0 ?DisableChannel@?$DisplayObjectBase@UTFogFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274e168
+// FUNCTION: SHH 0x10822b40 ?SetupTransitionToChannel@?$DisplayObjectBase@UTFogFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274e1e0
+// FUNCTION: SHH 0x10822c40 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTFogFX@@@@IAEMXZ // FUNCTION: SHH360 0x8274e298
+// FUNCTION: SHH 0x10822d70 ??0?$DisplayObjectBase@UTCinemaFilterTintFX@@@@QAE@XZ // FUNCTION: SHH360 0x82750c88
+// FUNCTION: SHH 0x10822e90 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTCinemaFilterTintFX@@@@IAEHXZ // FUNCTION: SHH360 0x8274e7c0
+// FUNCTION: SHH 0x10822f40 ?EnableChannel@?$DisplayObjectBase@UTCinemaFilterTintFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274e828
+// FUNCTION: SHH 0x10822fd0 ?DisableChannel@?$DisplayObjectBase@UTCinemaFilterTintFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274e8a0
+// FUNCTION: SHH 0x10823060 ?SetupTransitionToChannel@?$DisplayObjectBase@UTCinemaFilterTintFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274e918
+// FUNCTION: SHH 0x10823160 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTCinemaFilterTintFX@@@@IAEMXZ // FUNCTION: SHH360 0x8274e9d8
+// FUNCTION: SHH 0x10823290 ??0?$DisplayObjectBase@UTCinemaFilterBrightnessFX@@@@QAE@XZ // FUNCTION: SHH360 0x82750d60
+// FUNCTION: SHH 0x108233b0 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTCinemaFilterBrightnessFX@@@@IAEHXZ // FUNCTION: SHH360 0x8274ef28
+// FUNCTION: SHH 0x10823460 ?EnableChannel@?$DisplayObjectBase@UTCinemaFilterBrightnessFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274ef90
+// FUNCTION: SHH 0x108234f0 ?DisableChannel@?$DisplayObjectBase@UTCinemaFilterBrightnessFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274f008
+// FUNCTION: SHH 0x10823580 ?SetupTransitionToChannel@?$DisplayObjectBase@UTCinemaFilterBrightnessFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274f080
+// FUNCTION: SHH 0x10823680 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTCinemaFilterBrightnessFX@@@@IAEMXZ // FUNCTION: SHH360 0x8274f150
+// FUNCTION: SHH 0x108237b0 ??0?$DisplayObjectBase@UTCinemaFilterToneMapFX@@@@QAE@XZ // FUNCTION: SHH360 0x82750e28
+// FUNCTION: SHH 0x108238d0 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTCinemaFilterToneMapFX@@@@IAEHXZ // FUNCTION: SHH360 0x8274f680
+// FUNCTION: SHH 0x10823980 ?EnableChannel@?$DisplayObjectBase@UTCinemaFilterToneMapFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274f6e8
+// FUNCTION: SHH 0x10823a10 ?DisableChannel@?$DisplayObjectBase@UTCinemaFilterToneMapFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274f760
+// FUNCTION: SHH 0x10823aa0 ?SetupTransitionToChannel@?$DisplayObjectBase@UTCinemaFilterToneMapFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274f7d8
+// FUNCTION: SHH 0x10823ba0 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTCinemaFilterToneMapFX@@@@IAEMXZ // FUNCTION: SHH360 0x8274f898
+// FUNCTION: SHH 0x10823cd0 ??0?$DisplayObjectBase@UTCinemaFilterBloomFX@@@@QAE@XZ // FUNCTION: SHH360 0x82750f00
+// FUNCTION: SHH 0x10823df0 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTCinemaFilterBloomFX@@@@IAEHXZ // FUNCTION: SHH360 0x8274fdd8
+// FUNCTION: SHH 0x10823ea0 ?EnableChannel@?$DisplayObjectBase@UTCinemaFilterBloomFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274fe40
+// FUNCTION: SHH 0x10823f30 ?DisableChannel@?$DisplayObjectBase@UTCinemaFilterBloomFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274feb8
+// FUNCTION: SHH 0x10823fc0 ?SetupTransitionToChannel@?$DisplayObjectBase@UTCinemaFilterBloomFX@@@@IAEXH@Z // FUNCTION: SHH360 0x8274ff30
+// FUNCTION: SHH 0x108240c0 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTCinemaFilterBloomFX@@@@IAEMXZ // FUNCTION: SHH360 0x8274fff0
+// FUNCTION: SHH 0x108241f0 ??0?$DisplayObjectBase@UTCinemaFilterDepthOfFieldFX@@@@QAE@XZ // FUNCTION: SHH360 0x82750f90
+// FUNCTION: SHH 0x10824310 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTCinemaFilterDepthOfFieldFX@@@@IAEHXZ // FUNCTION: SHH360 0x827504e8
+// FUNCTION: SHH 0x108243c0 ?EnableChannel@?$DisplayObjectBase@UTCinemaFilterDepthOfFieldFX@@@@IAEXH@Z // FUNCTION: SHH360 0x82750550
+// FUNCTION: SHH 0x10824450 ?DisableChannel@?$DisplayObjectBase@UTCinemaFilterDepthOfFieldFX@@@@IAEXH@Z // FUNCTION: SHH360 0x827505c8
+// FUNCTION: SHH 0x108244e0 ?SetupTransitionToChannel@?$DisplayObjectBase@UTCinemaFilterDepthOfFieldFX@@@@IAEXH@Z // FUNCTION: SHH360 0x82750640
+// FUNCTION: SHH 0x108245e0 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTCinemaFilterDepthOfFieldFX@@@@IAEMXZ // FUNCTION: SHH360 0x82750710
+// FUNCTION: SHH 0x10824710 ??0?$DisplayObjectBase@UTCinemaFilterGrainFX@@@@QAE@XZ // FUNCTION: SHH360 0x827542b8
+// FUNCTION: SHH 0x10824830 ?GetHightestEnabledChannel@?$DisplayObjectBase@UTCinemaFilterGrainFX@@@@IAEHXZ // FUNCTION: SHH360 0x827544c0
+// FUNCTION: SHH 0x108248e0 ?EnableChannel@?$DisplayObjectBase@UTCinemaFilterGrainFX@@@@IAEXH@Z // FUNCTION: SHH360 0x82754528
+// FUNCTION: SHH 0x10824970 ?DisableChannel@?$DisplayObjectBase@UTCinemaFilterGrainFX@@@@IAEXH@Z // FUNCTION: SHH360 0x827545a0
+// FUNCTION: SHH 0x10824a00 ?SetupTransitionToChannel@?$DisplayObjectBase@UTCinemaFilterGrainFX@@@@IAEXH@Z // FUNCTION: SHH360 0x82754618
+// FUNCTION: SHH 0x10824b00 ?CalculateNormalizedInterpolant@?$DisplayObjectBase@UTCinemaFilterGrainFX@@@@IAEMXZ // FUNCTION: SHH360 0x827546d0
+// FUNCTION: SHH 0x10824c30 ?Deinit@?$TPersistentData@UTXMLStateManager@@@@SA_NXZ // STUB: SHH360 0x82757c58
+// FUNCTION: SHH 0x10824cd0 ??1TXMLStateManager@@QAE@XZ // FUNCTION: SHH360 0x827564f8
+// FUNCTION: SHH 0x108250a0 ??1?$DisplayObjectBase@UTMotionBlurFX@@@@QAE@XZ // FUNCTION: SHH360 0x82746ac0
+// FUNCTION: SHH 0x10825230 ?Init@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXDepthOfField@@UTDepthOfFieldFX@@$00@@UAEXPBUTXMLSpecialFX@@@Z // FUNCTION: SHH360 0x82751060
+// FUNCTION: SHH 0x108252b0 ?Release@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXDepthOfField@@UTDepthOfFieldFX@@$00@@UAEXXZ // FUNCTION: SHH360 0x8274db78
+// FUNCTION: SHH 0x10825340 ?UpdateEffect@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXDepthOfField@@UTDepthOfFieldFX@@$00@@EAEXXZ // FUNCTION: SHH360 0x82754d28
+// FUNCTION: SHH 0x10825480 ?Init@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXFog@@UTFogFX@@$0A@@@UAEXPBUTXMLSpecialFX@@@Z // FUNCTION: SHH360 0x82751178
+// FUNCTION: SHH 0x10825500 ?Release@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXFog@@UTFogFX@@$0A@@@UAEXXZ // FUNCTION: SHH360 0x8274e2f0
+// FUNCTION: SHH 0x10825590 ?UpdateEffect@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXFog@@UTFogFX@@$0A@@@EAEXXZ // FUNCTION: SHH360 0x82754e30
+// FUNCTION: SHH 0x108256d0 ?Init@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterTintFX@@$00@@UAEXPBUTXMLSpecialFX@@@Z // FUNCTION: SHH360 0x82751290
+// FUNCTION: SHH 0x10825750 ?Release@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterTintFX@@$00@@UAEXXZ // FUNCTION: SHH360 0x8274ea30
+// FUNCTION: SHH 0x108257e0 ?UpdateEffect@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterTintFX@@$00@@EAEXXZ // FUNCTION: SHH360 0x82754f38
+// FUNCTION: SHH 0x10825920 ?Init@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXHeatHaze@@UTHeatHazeFX@@$00@@UAEXPBUTXMLSpecialFX@@@Z // FUNCTION: SHH360 0x827513a8
+// FUNCTION: SHH 0x108259a0 ?Release@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXHeatHaze@@UTHeatHazeFX@@$00@@UAEXXZ // FUNCTION: SHH360 0x827489f0
+// FUNCTION: SHH 0x10825a30 ?UpdateEffect@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXHeatHaze@@UTHeatHazeFX@@$00@@EAEXXZ // FUNCTION: SHH360 0x82755040
+// FUNCTION: SHH 0x10825b70 ?Init@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterBrightnessFX@@$00@@UAEXPBUTXMLSpecialFX@@@Z // FUNCTION: SHH360 0x827514c0
+// FUNCTION: SHH 0x10825bf0 ?Release@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterBrightnessFX@@$00@@UAEXXZ // FUNCTION: SHH360 0x8274f1a8
+// FUNCTION: SHH 0x10825c80 ?UpdateEffect@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterBrightnessFX@@$00@@EAEXXZ // FUNCTION: SHH360 0x82755148
+// FUNCTION: SHH 0x10825dc0 ?Init@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterToneMapFX@@$00@@UAEXPBUTXMLSpecialFX@@@Z // FUNCTION: SHH360 0x827515d8
+// FUNCTION: SHH 0x10825e40 ?Release@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterToneMapFX@@$00@@UAEXXZ // FUNCTION: SHH360 0x8274f8f0
+// FUNCTION: SHH 0x10825ed0 ?UpdateEffect@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterToneMapFX@@$00@@EAEXXZ // FUNCTION: SHH360 0x82755250
+// FUNCTION: SHH 0x10826010 ?Init@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterBloomFX@@$00@@UAEXPBUTXMLSpecialFX@@@Z // FUNCTION: SHH360 0x827516f0
+// FUNCTION: SHH 0x10826090 ?Release@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterBloomFX@@$00@@UAEXXZ // FUNCTION: SHH360 0x82750048
+// FUNCTION: SHH 0x10826120 ?UpdateEffect@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterBloomFX@@$00@@EAEXXZ // FUNCTION: SHH360 0x82755358
+// FUNCTION: SHH 0x10826260 ?Init@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterDepthOfFieldFX@@$00@@UAEXPBUTXMLSpecialFX@@@Z // FUNCTION: SHH360 0x82751808
+// FUNCTION: SHH 0x108262e0 ?Release@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterDepthOfFieldFX@@$00@@UAEXXZ // FUNCTION: SHH360 0x82750768
+// FUNCTION: SHH 0x10826370 ?UpdateEffect@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterDepthOfFieldFX@@$00@@EAEXXZ // FUNCTION: SHH360 0x82755460
+// FUNCTION: SHH 0x108264b0 ?Init@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterGrainFX@@$00@@UAEXPBUTXMLSpecialFX@@@Z // FUNCTION: SHH360 0x827562c8
+// FUNCTION: SHH 0x10826530 ?Release@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterGrainFX@@$00@@UAEXXZ // FUNCTION: SHH360 0x82756238
+// FUNCTION: SHH 0x108265c0 ?UpdateEffect@?$TXML_SFX_SharedRNDVFX_DisplayObj@UTRndVFXCinemaFilters@@UTCinemaFilterGrainFX@@$00@@EAEXXZ // FUNCTION: SHH360 0x827563e0

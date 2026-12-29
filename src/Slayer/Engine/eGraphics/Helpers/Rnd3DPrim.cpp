@@ -21,24 +21,24 @@ namespace TRnd3DPrim
 
 
 
-void TRnd3DPrim::SetDefaultRenderList(const int listID) // FUNCTION: SHH 0x10fd5030
+void TRnd3DPrim::SetDefaultRenderList(const int listID) // FUNCTION: SHH 0x10fd5030 // FUNCTION: SHH360 0x8280dce8
 {
 	ASSERTMSG((listID > -1) && (listID < Int(TRndScene::GetNumActiveLists())), TString("Invalid render list!"));
 
 	s_defaultRenderList = listID;
 }
 
-int TRnd3DPrim::GetDefaultRenderList() // FUNCTION: SHH 0x10fd5110
+int TRnd3DPrim::GetDefaultRenderList() // FUNCTION: SHH 0x10fd5110 // FUNCTION: SHH360 0x8280dda0
 {
 	return s_defaultRenderList;
 }
 
-void TRnd3DPrim::SetIgnoreZBuffer(bool bIgnoreZBuffer) // FUNCTION: SHH 0x10fd5120
+void TRnd3DPrim::SetIgnoreZBuffer(bool bIgnoreZBuffer) // FUNCTION: SHH 0x10fd5120 // FUNCTION: SHH360 0x8280ddb0
 {
 	s_bIgnoreZBuffer = bIgnoreZBuffer;
 }
 
-bool TRnd3DPrim::GetIgnoreZBuffer() // FUNCTION: SHH 0x10fd5130
+bool TRnd3DPrim::GetIgnoreZBuffer() // FUNCTION: SHH 0x10fd5130 // FUNCTION: SHH360 0x8280ddc0
 {
 	return s_bIgnoreZBuffer;
 }
@@ -47,7 +47,7 @@ bool TRnd3DPrim::GetIgnoreZBuffer() // FUNCTION: SHH 0x10fd5130
 
 
 
-void TRnd3DPrim::SphereCoord(float radius, float theta, float phi, TVector& coord) // FUNCTION: SHH 0x10fdc3e0
+void TRnd3DPrim::SphereCoord(float radius, float theta, float phi, TVector& coord) // FUNCTION: SHH 0x10fdc3e0 // FUNCTION: SHH360 0x8280ddd0
 {
 	float r = radius * sinf(theta);
 	coord.x = r * cosf(phi);
@@ -58,7 +58,7 @@ void TRnd3DPrim::SphereCoord(float radius, float theta, float phi, TVector& coor
 }
 
 
-void TRnd3DPrim::Sphere(const TMatrix4& matrix, float radius, const TRGBA& color, int nCross, int nRadial, bool wireframe, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd5140
+void TRnd3DPrim::Sphere(const TMatrix4& matrix, float radius, const TRGBA& color, int nCross, int nRadial, bool wireframe, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd5140 // STUB: SHH360 0x8280e410
 {
 	unsigned int nMaterialType = 0;
 	if (ignoreZbuffer || s_bIgnoreZBuffer)
@@ -138,12 +138,12 @@ void TRnd3DPrim::Sphere(const TMatrix4& matrix, float radius, const TRGBA& color
 }
 
 
-void TRnd3DPrim::Sphere(float radius, const TRGBA& color, int nCross, int nRadial, bool wireframe, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd59e0
+void TRnd3DPrim::Sphere(float radius, const TRGBA& color, int nCross, int nRadial, bool wireframe, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd59e0 // FUNCTION: SHH360 0x82810208
 {
 	Sphere(TMatrix4::IDENTITY, radius, color, nCross, nRadial, wireframe, ignoreZbuffer, renderList);
 }
 
-void TRnd3DPrim::Sphere(const TVector& position, float radius, const TRGBA& color, int nCross, int nRadial, bool wireframe, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd5a20
+void TRnd3DPrim::Sphere(const TVector& position, float radius, const TRGBA& color, int nCross, int nRadial, bool wireframe, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd5a20 // FUNCTION: SHH360 0x82810230
 {
 	TMatrix4 mtx(true);
 	mtx.rl = position;
@@ -165,7 +165,7 @@ void TRnd3DPrim::SwapFloat(float& a, float& b) // static: not in the PC map
 	b = t;
 }
 
-void TRnd3DPrim::Capsule(const TVector& position0, const TVector& position1, float radius0, float radius1, const TRGBA& color, int nCross, int nRadial, bool wireframe, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd5a90
+void TRnd3DPrim::Capsule(const TVector& position0, const TVector& position1, float radius0, float radius1, const TRGBA& color, int nCross, int nRadial, bool wireframe, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd5a90 // STUB: SHH360 0x828102a8
 {
 	unsigned int nMaterialType = 0;
 	if (ignoreZbuffer || s_bIgnoreZBuffer)
@@ -348,7 +348,7 @@ void TRnd3DPrim::Capsule(const TVector& position0, const TVector& position1, flo
 }
 
 
-void TRnd3DPrim::Box(const TMatrix4* pMtx, const TBoundBox& bound, const TRGBA& color, bool wireframe, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd6ed0
+void TRnd3DPrim::Box(const TMatrix4* pMtx, const TBoundBox& bound, const TRGBA& color, bool wireframe, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd6ed0 // STUB: SHH360 0x828131b0
 {
 	TVector boxCorner[8];
 	TColor vtxColor;
@@ -475,7 +475,7 @@ void TRnd3DPrim::Box(const TMatrix4* pMtx, const TBoundBox& bound, const TRGBA& 
 }
 
 
-void TRnd3DPrim::Box(const TMatrix4& matrix, float dx, float dy, float dz, const TRGBA& color, bool wireframe, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd7750
+void TRnd3DPrim::Box(const TMatrix4& matrix, float dx, float dy, float dz, const TRGBA& color, bool wireframe, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd7750 // FUNCTION: SHH360 0x82814578
 {
 	TBoundBox bound;
 	dx *= 0.5f;
@@ -495,7 +495,7 @@ void TRnd3DPrim::Box(const TMatrix4& matrix, float dx, float dy, float dz, const
 }
 
 
-void TRnd3DPrim::Box(float dx, float dy, float dz, const TRGBA& color, bool wireframe, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd7820
+void TRnd3DPrim::Box(float dx, float dy, float dz, const TRGBA& color, bool wireframe, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd7820 // FUNCTION: SHH360 0x828145e8
 {
 	TBoundBox bound;
 	dx *= 0.5f;
@@ -515,7 +515,7 @@ void TRnd3DPrim::Box(float dx, float dy, float dz, const TRGBA& color, bool wire
 }
 
 
-void TRnd3DPrim::Cone(const TMatrix4& matrix, float radius, float height, const TRGBA& color, int nCross, int nRadial, bool wireframe, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd78f0
+void TRnd3DPrim::Cone(const TMatrix4& matrix, float radius, float height, const TRGBA& color, int nCross, int nRadial, bool wireframe, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd78f0 // STUB: SHH360 0x82814658
 {
 	if (nCross <= 0)
 		return;
@@ -574,14 +574,14 @@ void TRnd3DPrim::Cone(const TMatrix4& matrix, float radius, float height, const 
 }
 
 
-void TRnd3DPrim::Cone(float radius, float height, const TRGBA& color, int nCross, int nRadial, bool wireframe, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd7fa0
+void TRnd3DPrim::Cone(float radius, float height, const TRGBA& color, int nCross, int nRadial, bool wireframe, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd7fa0 // FUNCTION: SHH360 0x82815fb0
 {
 	Cone(TMatrix4::IDENTITY, radius, height, color, nCross, nRadial, wireframe, ignoreZbuffer, renderList);
 }
 
 
 
-void TRnd3DPrim::Cylinder(const TMatrix4& matrix, float radius, float height, const TRGBA& color, int nCross, int nRadial, bool wireframe, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd7fe0
+void TRnd3DPrim::Cylinder(const TMatrix4& matrix, float radius, float height, const TRGBA& color, int nCross, int nRadial, bool wireframe, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd7fe0 // STUB: SHH360 0x82815ff0
 {
 	if (nCross <= 0)
 		return;
@@ -669,13 +669,13 @@ void TRnd3DPrim::Cylinder(const TMatrix4& matrix, float radius, float height, co
 }
 
 
-void TRnd3DPrim::Cylinder(float radius, float height, const TRGBA& color, int nCross, int nRadial, bool wireframe, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd8960
+void TRnd3DPrim::Cylinder(float radius, float height, const TRGBA& color, int nCross, int nRadial, bool wireframe, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd8960 // FUNCTION: SHH360 0x82817c08
 {
 	Cylinder(TMatrix4::IDENTITY, radius, height, color, nCross, nRadial, wireframe, ignoreZbuffer, renderList);
 }
 
 
-void TRnd3DPrim::Tube(const TMatrix4& matrix, const TVector& p1, const TVector& p2, float thickness, const TRGBA& color, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd89a0
+void TRnd3DPrim::Tube(const TMatrix4& matrix, const TVector& p1, const TVector& p2, float thickness, const TRGBA& color, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd89a0 // STUB: SHH360 0x82817c48
 {
 	TMatrix4 mat;
 	mat.Identity();
@@ -727,25 +727,25 @@ void TRnd3DPrim::Tube(const TMatrix4& matrix, const TVector& p1, const TVector& 
 	Cylinder(tmp, thickness, Dist.Length(), color, 1, 3, false, ignoreZbuffer, renderList);
 }
 
-void TRnd3DPrim::Tube(const TVector& p1, const TVector& p2, float thickness, const TRGBA& color, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd8dc0
+void TRnd3DPrim::Tube(const TVector& p1, const TVector& p2, float thickness, const TRGBA& color, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd8dc0 // FUNCTION: SHH360 0x82817f68
 {
 	Tube(TMatrix4::IDENTITY, p1, p2, thickness, color, ignoreZbuffer, renderList);
 }
 
 
-void TRnd3DPrim::Line(const TMatrix4& matrix, const TVector& p1, const TVector& p2, float thickness, const TRGBA& color, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd8df0
+void TRnd3DPrim::Line(const TMatrix4& matrix, const TVector& p1, const TVector& p2, float thickness, const TRGBA& color, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd8df0 // FUNCTION: SHH360 0x82817f90
 {
 	Tube(matrix, p1, p2, thickness, color, ignoreZbuffer, renderList);
 }
 
 
-void TRnd3DPrim::Line(const TVector& p1, const TVector& p2, float thickness, const TRGBA& color, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd8e20
+void TRnd3DPrim::Line(const TVector& p1, const TVector& p2, float thickness, const TRGBA& color, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd8e20 // FUNCTION: SHH360 0x82817f98
 {
 	Tube(TMatrix4::IDENTITY, p1, p2, thickness, color, ignoreZbuffer, renderList);
 }
 
 
-void TRnd3DPrim::RealLine(const TMatrix4& matrix, const TVector& p1, const TVector& p2, const TRGBA& color, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd8e50
+void TRnd3DPrim::RealLine(const TMatrix4& matrix, const TVector& p1, const TVector& p2, const TRGBA& color, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd8e50 // STUB: SHH360 0x82817fc0
 {
 
 	enum { IgnoreDepthTest = 1, DisableDepthWrite = 2, LineList = 2, PositionAndColor = 1 };
@@ -778,13 +778,13 @@ void TRnd3DPrim::RealLine(const TMatrix4& matrix, const TVector& p1, const TVect
 }
 
 
-void TRnd3DPrim::RealLine(const TVector& p1, const TVector& p2, const TRGBA& color, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd8f80
+void TRnd3DPrim::RealLine(const TVector& p1, const TVector& p2, const TRGBA& color, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd8f80 // FUNCTION: SHH360 0x82818740
 {
 	RealLine(TMatrix4::IDENTITY, p1, p2, color, ignoreZbuffer, renderList);
 }
 
 
-void TRnd3DPrim::List(const TMatrix4& matrix, TArray<TVector>& dPoint, eHelperPrimType type, const TRGBA& color, float width, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd8fb0
+void TRnd3DPrim::List(const TMatrix4& matrix, TArray<TVector>& dPoint, eHelperPrimType type, const TRGBA& color, float width, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd8fb0 // STUB: SHH360 0x82818768
 {
 	if (dPoint.Length() <= 0)
 		return;
@@ -847,13 +847,13 @@ void TRnd3DPrim::List(const TMatrix4& matrix, TArray<TVector>& dPoint, eHelperPr
 }
 
 
-void TRnd3DPrim::List(TArray<TVector>& dPoint, eHelperPrimType type, const TRGBA& color, float width, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd94c0
+void TRnd3DPrim::List(TArray<TVector>& dPoint, eHelperPrimType type, const TRGBA& color, float width, bool ignoreZbuffer, int renderList) // FUNCTION: SHH 0x10fd94c0 // FUNCTION: SHH360 0x828195b0
 {
 	List(TMatrix4::IDENTITY, dPoint, type, color, width, ignoreZbuffer, renderList);
 }
 
 
-void TRnd3DPrim::Matrix(const TMatrix4& mat, float lineLen, float thickness) // FUNCTION: SHH 0x10fd94f0
+void TRnd3DPrim::Matrix(const TMatrix4& mat, float lineLen, float thickness) // FUNCTION: SHH 0x10fd94f0 // FUNCTION: SHH360 0x828195d8
 {
 	static TMatrix4 identity(true);
 
@@ -863,7 +863,7 @@ void TRnd3DPrim::Matrix(const TMatrix4& mat, float lineLen, float thickness) // 
 }
 
 
-void TRnd3DPrim::CoordinateSystem(const TMatrix4& csToRender, const TVector& lengths, const TVector& negLengths, float width, bool ignoreZbuffer, const TRGBA& colorX, const TRGBA& colorY, const TRGBA& colorZ, int renderList) // FUNCTION: SHH 0x10fd9a20
+void TRnd3DPrim::CoordinateSystem(const TMatrix4& csToRender, const TVector& lengths, const TVector& negLengths, float width, bool ignoreZbuffer, const TRGBA& colorX, const TRGBA& colorY, const TRGBA& colorZ, int renderList) // FUNCTION: SHH 0x10fd9a20 // FUNCTION: SHH360 0x8281a200
 {
 	TArray<TVector> dPoint;
 	dPoint.SetLength(2, TVector());
@@ -884,7 +884,7 @@ void TRnd3DPrim::CoordinateSystem(const TMatrix4& csToRender, const TVector& len
 
 }
 
-void TRnd3DPrim::Polygon(const TMatrix4& matrix, TArray<TVector>& dPoint, const TRGBA& color, bool ignoreZbuffer, int renderList, bool backfaceCull) // FUNCTION: SHH 0x10fd9d00
+void TRnd3DPrim::Polygon(const TMatrix4& matrix, TArray<TVector>& dPoint, const TRGBA& color, bool ignoreZbuffer, int renderList, bool backfaceCull) // FUNCTION: SHH 0x10fd9d00 // STUB: SHH360 0x828197b8
 {
 	if (dPoint.Length() < 3)
 		return;
@@ -917,17 +917,17 @@ void TRnd3DPrim::Polygon(const TMatrix4& matrix, TArray<TVector>& dPoint, const 
 	}
 }
 
-void TRnd3DPrim::Polygon(TArray<TVector>& dPoint, const TRGBA& color, bool ignoreZbuffer, int renderList, bool backfaceCull) // FUNCTION: SHH 0x10fd9ef0
+void TRnd3DPrim::Polygon(TArray<TVector>& dPoint, const TRGBA& color, bool ignoreZbuffer, int renderList, bool backfaceCull) // FUNCTION: SHH 0x10fd9ef0 // FUNCTION: SHH360 0x8281a1d8
 {
 	Polygon(TMatrix4::IDENTITY, dPoint, color, ignoreZbuffer, renderList, backfaceCull);
 }
 
 
-void TRnd3DPrim::QuadTextured(const TRndQuadPrim& aRndQuad, const TRGBA& color, int renderList) // FUNCTION: SHH 0x10fd9f20
+void TRnd3DPrim::QuadTextured(const TRndQuadPrim& aRndQuad, const TRGBA& color, int renderList) // FUNCTION: SHH 0x10fd9f20 // STUB: SHH360 0x8280e160
 {
 	struct TInline
 	{
-		static void SetPolyPoint(TRndImmStreamAPI* pStream, const TRndQuadPrim& aRndQuad, const TRGBA& color, int index) // FUNCTION: SHH 0x10fd9fc0
+		static void SetPolyPoint(TRndImmStreamAPI* pStream, const TRndQuadPrim& aRndQuad, const TRGBA& color, int index) // FUNCTION: SHH 0x10fd9fc0 // STUB: SHH360 0x8280de98
 		{
 			pStream->SetPosition(aRndQuad.m_dVertex[index]);
 
@@ -956,7 +956,7 @@ void TRnd3DPrim::QuadTextured(const TRndQuadPrim& aRndQuad, const TRGBA& color, 
 		TRndImm::End();
 	}
 }
-void TRnd3DPrim::Arrow(const TMatrix4& matrix, float length, float thickness, const TRGBA& color, bool ignoreZbuffer, int renderList, const TVector& normal) // FUNCTION: SHH 0x10fda040
+void TRnd3DPrim::Arrow(const TMatrix4& matrix, float length, float thickness, const TRGBA& color, bool ignoreZbuffer, int renderList, const TVector& normal) // FUNCTION: SHH 0x10fda040 // STUB: SHH360 0x8281a520
 {
 	TArray<TVector> points;
 	points.SetLength(7, TVector());
@@ -987,4 +987,4 @@ void TRnd3DPrim::Arrow(const TMatrix4& matrix, float length, float thickness, co
 
 }
 
-// FUNCTION: SHH 0x10fdc370 ?SetDebugVisualHintWireFrame@TRndImm@@SAX_N@Z
+// FUNCTION: SHH 0x10fdc370 ?SetDebugVisualHintWireFrame@TRndImm@@SAX_N@Z // STUB: SHH360 0x8280dc48

@@ -18,20 +18,20 @@ enum { INVALID_HASHID = -1 };
 
 
 
-TCharScriptProfiler::TCharScriptProfiler() : m_entryIDHash(101) // FUNCTION: SHH 0x10593040
+TCharScriptProfiler::TCharScriptProfiler() : m_entryIDHash(101) // FUNCTION: SHH 0x10593040 // FUNCTION: SHH360 0x82584f10
 {
 }
 
 
 
-TCharScriptProfiler::~TCharScriptProfiler() // FUNCTION: SHH 0x105930a0
+TCharScriptProfiler::~TCharScriptProfiler() // FUNCTION: SHH 0x105930a0 // FUNCTION: SHH360 0x82584f88
 {
 	ClearAndDelete(m_profilers);
 }
 
 
 
-int TCharScriptProfiler::BeginProfiler(const char* name) // FUNCTION: SHH 0x10593130
+int TCharScriptProfiler::BeginProfiler(const char* name) // FUNCTION: SHH 0x10593130 // FUNCTION: SHH360 0x82585140
 {
 
 
@@ -46,7 +46,7 @@ int TCharScriptProfiler::BeginProfiler(const char* name) // FUNCTION: SHH 0x1059
 
 
 
-void TCharScriptProfiler::EndProfiler(const char* name) // FUNCTION: SHH 0x105931a0
+void TCharScriptProfiler::EndProfiler(const char* name) // FUNCTION: SHH 0x105931a0 // FUNCTION: SHH360 0x825851b8
 {
 
 
@@ -59,7 +59,7 @@ void TCharScriptProfiler::EndProfiler(const char* name) // FUNCTION: SHH 0x10593
 
 
 
-void TCharScriptProfiler::EndProfiler(int idx) // FUNCTION: SHH 0x105931f0
+void TCharScriptProfiler::EndProfiler(int idx) // FUNCTION: SHH 0x105931f0 // FUNCTION: SHH360 0x82584d48
 {
 
 
@@ -70,7 +70,7 @@ void TCharScriptProfiler::EndProfiler(int idx) // FUNCTION: SHH 0x105931f0
 
 
 
-int TCharScriptProfiler::Find(const char* key, bool insertIfNotFound) // FUNCTION: SHH 0x10593220
+int TCharScriptProfiler::Find(const char* key, bool insertIfNotFound) // FUNCTION: SHH 0x10593220 // FUNCTION: SHH360 0x82585078
 {
 	int id = INVALID_HASHID;
 	if (!m_entryIDHash.Find(id, reinterpret_cast<unsigned int>(key)) && insertIfNotFound)
@@ -83,13 +83,13 @@ int TCharScriptProfiler::Find(const char* key, bool insertIfNotFound) // FUNCTIO
 }
 
 
-// FUNCTION: SHH 0x105933c0 ??0?$THash@H@@QAE@I@Z
-// FUNCTION: SHH 0x10593490 ?Insert@?$THash@H@@QAE_NIH@Z
-// FUNCTION: SHH 0x10593520 ?Find@?$THash@H@@QAE_NAAHI@Z
-// FUNCTION: SHH 0x10593680 ??Eiterator@?$THash@H@@QAE?AU01@H@Z
-// FUNCTION: SHH 0x105937c0 ?SetDivisor@?$THash@H@@QAEXI@Z
-// FUNCTION: SHH 0x105939a0 ?FindItem@?$THash@H@@QBE?AUiterator@1@I@Z
-// FUNCTION: SHH 0x10593a60 ?AllocNode@?$THash@H@@IAEPAUTHashNode@1@XZ
+// FUNCTION: SHH 0x105933c0 ??0?$THash@H@@QAE@I@Z // FUNCTION: SHH360 0x82584b28
+// FUNCTION: SHH 0x10593490 ?Insert@?$THash@H@@QAE_NIH@Z // FUNCTION: SHH360 0x82584b80
+// FUNCTION: SHH 0x10593520 ?Find@?$THash@H@@QAE_NAAHI@Z // FUNCTION: SHH360 0x82584fe8
+// FUNCTION: SHH 0x10593680 ??Eiterator@?$THash@H@@QAE?AU01@H@Z // FUNCTION: SHH360 0x82584c30
+// FUNCTION: SHH 0x105937c0 ?SetDivisor@?$THash@H@@QAEXI@Z // STUB: SHH360 0x82584920
+// FUNCTION: SHH 0x105939a0 ?FindItem@?$THash@H@@QBE?AUiterator@1@I@Z // FUNCTION: SHH360 0x82584e88
+// FUNCTION: SHH 0x10593a60 ?AllocNode@?$THash@H@@IAEPAUTHashNode@1@XZ // FUNCTION: SHH360 0x82584a48
 template THash<int>::THash(unsigned int);
 template bool THash<int>::Insert(unsigned int, int);
 template bool THash<int>::Find(int&, unsigned int);
@@ -98,12 +98,12 @@ template void THash<int>::SetDivisor(unsigned int);
 template THash<int>::iterator THash<int>::FindItem(unsigned int) const;
 template THash<int>::THashNode* THash<int>::AllocNode();
 
-// FUNCTION: SHH 0x10593440 ??1?$THash@H@@QAE@XZ
+// FUNCTION: SHH 0x10593440 ??1?$THash@H@@QAE@XZ // FUNCTION: SHH360 0x82584e00
 // FUNCTION: SHH 0x105935b0 ??0?$TArray@PAUTProfiler@@@@QAE@XZ
-// FUNCTION: SHH 0x10593630 ??0iterator@?$THash@H@@QAE@PBU1@@Z
-// FUNCTION: SHH 0x105936f0 ??Eiterator@?$THash@H@@QAEAAU01@XZ
-// FUNCTION: SHH 0x10593ae0 ?Clear@?$THash@H@@QAEXXZ
-// FUNCTION: SHH 0x10593b80 ?FreeNode@?$THash@H@@IAEXPAUTHashNode@1@@Z
+// FUNCTION: SHH 0x10593630 ??0iterator@?$THash@H@@QAE@PBU1@@Z // FUNCTION: SHH360 0x82584d78
+// FUNCTION: SHH 0x105936f0 ??Eiterator@?$THash@H@@QAEAAU01@XZ // FUNCTION: SHH360 0x82584890
+// FUNCTION: SHH 0x10593ae0 ?Clear@?$THash@H@@QAEXXZ // FUNCTION: SHH360 0x82584c80
+// FUNCTION: SHH 0x10593b80 ?FreeNode@?$THash@H@@IAEXPAUTHashNode@1@@Z // FUNCTION: SHH360 0x82584aa0
 
 template THash<int>::~THash();
 template TArray<TProfiler*>::TArray();

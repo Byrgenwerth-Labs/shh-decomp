@@ -32,19 +32,19 @@
 
 
 
-TAIGoalFollow::TAIGoalFollow() // FUNCTION: SHH 0x10e04a50
+TAIGoalFollow::TAIGoalFollow() // FUNCTION: SHH 0x10e04a50 // FUNCTION: SHH360 0x82b11af0
 	: m_hFollowPartner(0), m_fFollowDistOuter(160.0f), m_fFollowDistInner(120.0f),
 	  m_fFollowDistOuter_NoSight(120.0f), m_fFollowDistInner_NoSight(90.0f), m_fCurrentFollowDistInner(m_fFollowDistInner)
 {
 }
-void TAIGoalFollow::InitGoal(TAI* pAI, EAIGoalType eGoalType, TAIDB_GoalRecord* pRecord) // FUNCTION: SHH 0x10e04ad0
+void TAIGoalFollow::InitGoal(TAI* pAI, EAIGoalType eGoalType, TAIDB_GoalRecord* pRecord) // FUNCTION: SHH 0x10e04ad0 // FUNCTION: SHH360 0x82b11b68
 {
 	Parent::InitGoal(pAI, eGoalType, pRecord);
 
 	NotifyDatabaseRefreshed();
 }
 
-void TAIGoalFollow::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10e04b00
+void TAIGoalFollow::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10e04b00 // FUNCTION: SHH360 0x82b11ef0
 {
 	Parent::NotifyDatabaseRefreshed();
 
@@ -76,7 +76,7 @@ void TAIGoalFollow::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10e04b00
 
 
 
-void TAIGoalFollow::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x10e04ee0
+void TAIGoalFollow::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x10e04ee0 // FUNCTION: SHH360 0x82b11ba8
 {
 	worldState.SetWSProp(WSK_AtObjectPos, 0, WST_HObject, m_hFollowPartner);
 }
@@ -90,7 +90,7 @@ void TAIGoalFollow::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SH
 
 
 
-void TAIGoalFollow::CalculateGoalRelevance() // FUNCTION: SHH 0x10e04f10
+void TAIGoalFollow::CalculateGoalRelevance() // FUNCTION: SHH 0x10e04f10 // STUB: SHH360 0x82b11cb0
 {
 	if (m_pAI->GetBrain()->Get_PrimaryPartner())
 	{
@@ -169,7 +169,7 @@ void TAIGoalFollow::CalculateGoalRelevance() // FUNCTION: SHH 0x10e04f10
 
 
 
-void TAIGoalFollow::ActivateGoal() // FUNCTION: SHH 0x10e05370
+void TAIGoalFollow::ActivateGoal() // FUNCTION: SHH 0x10e05370 // FUNCTION: SHH360 0x82b11bc8
 {
 	Parent::ActivateGoal();
 
@@ -185,13 +185,13 @@ void TAIGoalFollow::ActivateGoal() // FUNCTION: SHH 0x10e05370
 
 
 
-void TAIGoalFollow::DeactivateGoal() // FUNCTION: SHH 0x10e053d0
+void TAIGoalFollow::DeactivateGoal() // FUNCTION: SHH 0x10e053d0 // FUNCTION: SHH360 0x82b11c18
 {
 	Parent::DeactivateGoal();
 }
 
 
-bool TAIGoalFollow::ReplanRequired() // FUNCTION: SHH 0x10e053f0
+bool TAIGoalFollow::ReplanRequired() // FUNCTION: SHH 0x10e053f0 // FUNCTION: SHH360 0x82b11c20
 {
 	if (Parent::ReplanRequired())
 		return true;
@@ -207,4 +207,4 @@ bool TAIGoalFollow::ReplanRequired() // FUNCTION: SHH 0x10e053f0
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10e056b0 ??_ETAIGoalFollow@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e056b0 ??_ETAIGoalFollow@@UAEPAXI@Z // FUNCTION: SHH360 0x82b11c60

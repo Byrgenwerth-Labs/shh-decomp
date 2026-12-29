@@ -16,7 +16,7 @@ struct TBlurJitter;
 
 struct IInvestigationFocusState
 {
-	inline IInvestigationFocusState(); // FUNCTION: SHH 0x10e614d0
+	inline IInvestigationFocusState(); // FUNCTION: SHH 0x10e614d0 // STUB: SHH360 0x82b50660
 	TIDString* GetInvitationTID() { return &m_tidInvitation; }
 	void SetInvitationTID(TIDString tid) { m_tidInvitation = tid; }
 	void SetFocusPoint(IInvestigationFocusPoint* pFP) { m_pFP = pFP; }
@@ -29,11 +29,11 @@ struct IInvestigationFocusState
 	virtual void NextState(TInvestigationInputEnum) = 0;
 	virtual bool ProcessInterrupt() = 0;
 	virtual void ProcessState(TInvestigationInputEnum, float) = 0;
-	virtual bool IsDone() { return true; } // FUNCTION: SHH 0x10e616a0
+	virtual bool IsDone() { return true; } // FUNCTION: SHH 0x10e616a0 // FUNCTION: SHH360 0x82b507d0
 	virtual void Prop_Serialize(TScriptDef*) = 0;
 	virtual bool SerializePersistentData(TArchive& aArchive);
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
-	virtual bool CheckForExternalActions() { return false; } // FUNCTION: SHH 0x10e616b0
+	virtual bool CheckForExternalActions() { return false; } // FUNCTION: SHH 0x10e616b0 // FUNCTION: SHH360 0x82b507d8
 	virtual void SendActivateFPTriggers();
 	virtual void SendDeactivateFPTriggers();
 	virtual void SendSuccessTriggers();
@@ -41,12 +41,12 @@ struct IInvestigationFocusState
 	virtual void Display_InvitationTID();
 	virtual void Remove_InvitationTID();
 	virtual void Remove_AllMessageTIDs();
-	virtual void Highlight() {} // FUNCTION: SHH 0x10e616c0
+	virtual void Highlight() {} // FUNCTION: SHH 0x10e616c0 // FUNCTION: SHH360 0x82b507e0
 	void SetPerformAction(bool bPerformAction) { m_bPerformAction = bPerformAction; }
 	virtual void PuzzleControllerMessage(TPuzzleControllerMessage* pMessage);
 	void ReplicateTriggerList(TArray<IInstancePtr<IObject> >& dSrcTriggerList);
-	virtual bool IsThisInputConsumed(TInvestigationInputEnum) { return false; } // FUNCTION: SHH 0x10e616d0
-	virtual bool DoesThisInputActivateThisFocusPoint() { return false; } // FUNCTION: SHH 0x10e616f0
+	virtual bool IsThisInputConsumed(TInvestigationInputEnum) { return false; } // FUNCTION: SHH 0x10e616d0 // FUNCTION: SHH360 0x82b507e8
+	virtual bool DoesThisInputActivateThisFocusPoint() { return false; } // FUNCTION: SHH 0x10e616f0 // FUNCTION: SHH360 0x82b507f0
 	virtual bool IsCursorInBounds(int) { return false; } // FUNCTION: SHH 0x10e61700
 	void SetActionDelay(float actionDelay) { m_fActionDelay = actionDelay; m_fDelayTimer = actionDelay; }
 	void SetExitDelay(float exitDelay) { m_fExitDelay = exitDelay; m_fDelayTimer = exitDelay; }

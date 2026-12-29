@@ -17,7 +17,7 @@
 
 
 
-void TTargetConditionBase::RenderDebug(int nDebugLine) // FUNCTION: SHH 0x106f0610
+void TTargetConditionBase::RenderDebug(int nDebugLine) // FUNCTION: SHH 0x106f0610 // STUB: SHH360 0x826779c0
 {
 	if (IsConditionGood())
 	{
@@ -39,7 +39,7 @@ void TTargetConditionBase::RenderDebug(int nDebugLine) // FUNCTION: SHH 0x106f06
 
 
 
-void TTC_CheckPlayerHealth::UpdateCondition(ICharacter* pChar, float elapsed) // FUNCTION: SHH 0x106f0730
+void TTC_CheckPlayerHealth::UpdateCondition(ICharacter* pChar, float elapsed) // FUNCTION: SHH 0x106f0730 // FUNCTION: SHH360 0x826773f0
 {
 	bNotHealthy = pChar->Health_Get() <= 0.0f;
 }
@@ -53,17 +53,17 @@ void TTC_CheckPlayerHealth::UpdateCondition(ICharacter* pChar, float elapsed) //
 
 
 
-void TTC_CinematicSelector::Reset() // FUNCTION: SHH 0x106f0770
+void TTC_CinematicSelector::Reset() // FUNCTION: SHH 0x106f0770 // FUNCTION: SHH360 0x82677440
 {
 	m_bInCinematic = false;
 }
 
-void TTC_CinematicSelector::UpdateCondition(ICharacter* pChar, float elapsed) // FUNCTION: SHH 0x106f0790
+void TTC_CinematicSelector::UpdateCondition(ICharacter* pChar, float elapsed) // FUNCTION: SHH 0x106f0790 // FUNCTION: SHH360 0x82677450
 {
 	m_bInCinematic = IStreamedCinematicManager::IsStreamingCinePlaying() != 0;
 }
 
-bool TTC_CinematicSelector::IsConditionGood() // FUNCTION: SHH 0x106f07b0
+bool TTC_CinematicSelector::IsConditionGood() // FUNCTION: SHH 0x106f07b0 // FUNCTION: SHH360 0x82677490
 {
 	return m_bInCinematic;
 }
@@ -75,12 +75,12 @@ bool TTC_CinematicSelector::IsConditionGood() // FUNCTION: SHH 0x106f07b0
 
 
 
-void TTC_AnimStateDisabler::Reset() // FUNCTION: SHH 0x106f07d0
+void TTC_AnimStateDisabler::Reset() // FUNCTION: SHH 0x106f07d0 // FUNCTION: SHH360 0x82677498
 {
 	m_bAnimStateIsBlockingTargeting = false;
 }
 
-void TTC_AnimStateDisabler::UpdateCondition(ICharacter* pChar, float elapsed) // FUNCTION: SHH 0x106f07f0
+void TTC_AnimStateDisabler::UpdateCondition(ICharacter* pChar, float elapsed) // FUNCTION: SHH 0x106f07f0 // STUB: SHH360 0x82677af0
 {
 	Reset();
 	if (!pChar)
@@ -94,7 +94,7 @@ void TTC_AnimStateDisabler::UpdateCondition(ICharacter* pChar, float elapsed) //
 	}
 }
 
-bool TTC_AnimStateDisabler::IsConditionGood() // FUNCTION: SHH 0x106f08a0
+bool TTC_AnimStateDisabler::IsConditionGood() // FUNCTION: SHH 0x106f08a0 // FUNCTION: SHH360 0x826774a8
 {
 	return m_bAnimStateIsBlockingTargeting;
 }
@@ -106,12 +106,12 @@ bool TTC_AnimStateDisabler::IsConditionGood() // FUNCTION: SHH 0x106f08a0
 
 
 
-void TTC_DialogDirectorControl::Reset() // FUNCTION: SHH 0x106f08c0
+void TTC_DialogDirectorControl::Reset() // FUNCTION: SHH 0x106f08c0 // FUNCTION: SHH360 0x82677b90
 {
 	TurnOff();
 }
 
-void TTC_DialogDirectorControl::UpdateCondition(ICharacter* pChar, float elapsed) // FUNCTION: SHH 0x106f08e0
+void TTC_DialogDirectorControl::UpdateCondition(ICharacter* pChar, float elapsed) // FUNCTION: SHH 0x106f08e0 // FUNCTION: SHH360 0x826774b0
 {
 	if (!m_bDialogTree && m_pTarget)
 	{
@@ -132,7 +132,7 @@ void TTC_DialogDirectorControl::UpdateCondition(ICharacter* pChar, float elapsed
 	}
 }
 
-bool TTC_DialogDirectorControl::IsConditionGood() // FUNCTION: SHH 0x106f09a0
+bool TTC_DialogDirectorControl::IsConditionGood() // FUNCTION: SHH 0x106f09a0 // FUNCTION: SHH360 0x82677568
 {
 	if (m_pTarget)
 		return true;
@@ -140,7 +140,7 @@ bool TTC_DialogDirectorControl::IsConditionGood() // FUNCTION: SHH 0x106f09a0
 	return false;
 }
 
-IObject* TTC_DialogDirectorControl::GetTarget(ICharacter* pChar) // FUNCTION: SHH 0x106f09c0
+IObject* TTC_DialogDirectorControl::GetTarget(ICharacter* pChar) // FUNCTION: SHH 0x106f09c0 // FUNCTION: SHH360 0x82678290
 {
 	if (m_bBlocked || m_pTarget == pChar || !TargetInTrackingRange(pChar, m_pTarget) || !TargetInFOV(pChar, m_pTarget))
 		return 0;
@@ -149,22 +149,22 @@ IObject* TTC_DialogDirectorControl::GetTarget(ICharacter* pChar) // FUNCTION: SH
 
 }
 
-void TTC_DialogDirectorControl::ActiveConditionChanged(TTargetConditionBase* pCondition) // FUNCTION: SHH 0x106f0a30
+void TTC_DialogDirectorControl::ActiveConditionChanged(TTargetConditionBase* pCondition) // FUNCTION: SHH 0x106f0a30 // FUNCTION: SHH360 0x82677580
 {
 	if (pCondition != this)
 		Reset();
 
 }
 
-void TTC_DialogDirectorControl::RenderDebug(int nDebugLine) // FUNCTION: SHH 0x106f0a60
+void TTC_DialogDirectorControl::RenderDebug(int nDebugLine) // FUNCTION: SHH 0x106f0a60 // FUNCTION: SHH360 0x826775a0
 { }
 
-void TTC_DialogDirectorControl::TurnOn(IObject* pTarget) // FUNCTION: SHH 0x106f0a70
+void TTC_DialogDirectorControl::TurnOn(IObject* pTarget) // FUNCTION: SHH 0x106f0a70 // FUNCTION: SHH360 0x826775a8
 {
 	m_pTarget = pTarget;
 }
 
-void TTC_DialogDirectorControl::TurnOff() // FUNCTION: SHH 0x106f0a90
+void TTC_DialogDirectorControl::TurnOff() // FUNCTION: SHH 0x106f0a90 // FUNCTION: SHH360 0x826775b0
 {
 	m_bBlocked = false;
 	m_fBlockedTimer = 1.0e38f;
@@ -172,14 +172,14 @@ void TTC_DialogDirectorControl::TurnOff() // FUNCTION: SHH 0x106f0a90
 	m_bDialogTree = false;
 }
 
-void TTC_DialogDirectorControl::DisableForExpressiveHeadMovement(bool bState, float fTimer) // FUNCTION: SHH 0x106f0ad0
+void TTC_DialogDirectorControl::DisableForExpressiveHeadMovement(bool bState, float fTimer) // FUNCTION: SHH 0x106f0ad0 // FUNCTION: SHH360 0x826775d0
 {
 	m_bBlocked = bState;
 	m_fBlockedTimer = fTimer;
 
 }
 
-bool TTC_DialogDirectorControl::TargetInTrackingRange(IObject* pPlayer, IObject* pTarget) // FUNCTION: SHH 0x106f0b00
+bool TTC_DialogDirectorControl::TargetInTrackingRange(IObject* pPlayer, IObject* pTarget) // FUNCTION: SHH 0x106f0b00 // FUNCTION: SHH360 0x82677bb0
 {
 	if (!pPlayer || !pTarget)
 		return false;
@@ -194,7 +194,7 @@ bool TTC_DialogDirectorControl::TargetInTrackingRange(IObject* pPlayer, IObject*
 	return false;
 }
 
-bool TTC_DialogDirectorControl::TargetInFOV(IObject* pPlayer, IObject* pTarget) // FUNCTION: SHH 0x106f0c00
+bool TTC_DialogDirectorControl::TargetInFOV(IObject* pPlayer, IObject* pTarget) // FUNCTION: SHH 0x106f0c00 // FUNCTION: SHH360 0x82677c58
 {
 	if (!pPlayer || !pTarget)
 		return false;
@@ -232,7 +232,7 @@ bool TTC_DialogDirectorControl::TargetInFOV(IObject* pPlayer, IObject* pTarget) 
 
 
 
-void TTC_DialogTalkerListener::Reset() // FUNCTION: SHH 0x106f0de0
+void TTC_DialogTalkerListener::Reset() // FUNCTION: SHH 0x106f0de0 // FUNCTION: SHH360 0x826775e0
 {
 	m_state.Reset();
 	m_lastState.Reset();
@@ -243,7 +243,7 @@ void TTC_DialogTalkerListener::Reset() // FUNCTION: SHH 0x106f0de0
 
 }
 
-void TTC_DialogTalkerListener::UpdateCondition(ICharacter* pChar, float elapsed) // FUNCTION: SHH 0x106f0e30
+void TTC_DialogTalkerListener::UpdateCondition(ICharacter* pChar, float elapsed) // FUNCTION: SHH 0x106f0e30 // FUNCTION: SHH360 0x82678318
 {
 	Reset();
 	if (!pChar)
@@ -289,7 +289,7 @@ void TTC_DialogTalkerListener::UpdateCondition(ICharacter* pChar, float elapsed)
 	}
 }
 
-void TTC_DialogTalkerListener::RenderDebug(int nDebugLine) // FUNCTION: SHH 0x106f10d0
+void TTC_DialogTalkerListener::RenderDebug(int nDebugLine) // FUNCTION: SHH 0x106f10d0 // STUB: SHH360 0x82677de8
 {
 	bool bDelayed = m_DelayReleaseTarget > 0.0f && m_lastState.m_bInvolvedInConversation;
 	bool bActive = m_state.m_bInvolvedInConversation || bDelayed;
@@ -319,7 +319,7 @@ void TTC_DialogTalkerListener::RenderDebug(int nDebugLine) // FUNCTION: SHH 0x10
 	}
 }
 
-bool TTC_DialogTalkerListener::IsConditionGood() // FUNCTION: SHH 0x106f13b0
+bool TTC_DialogTalkerListener::IsConditionGood() // FUNCTION: SHH 0x106f13b0 // FUNCTION: SHH360 0x82677638
 {
 	bool bUseLast = m_DelayReleaseTarget > 0.0f && m_lastState.m_bInvolvedInConversation;
 	bool bGood = m_state.m_bInvolvedInConversation || bUseLast;
@@ -349,7 +349,7 @@ bool TTC_DialogTalkerListener::IsConditionGood() // FUNCTION: SHH 0x106f13b0
 	return bGood;
 }
 
-IObject* TTC_DialogTalkerListener::GetTarget(ICharacter* pChar) // FUNCTION: SHH 0x106f1480
+IObject* TTC_DialogTalkerListener::GetTarget(ICharacter* pChar) // FUNCTION: SHH 0x106f1480 // FUNCTION: SHH360 0x82678028
 {
 	TTalkerState* pState = &m_state;
 	if (!m_state.m_bInvolvedInConversation && m_lastState.m_bInvolvedInConversation)
@@ -388,14 +388,14 @@ IObject* TTC_DialogTalkerListener::GetTarget(ICharacter* pChar) // FUNCTION: SHH
 	return pBestTarget;
 }
 
-void TTC_DialogTalkerListener::ActiveConditionChanged(TTargetConditionBase* pCondition) // FUNCTION: SHH 0x106f15d0
+void TTC_DialogTalkerListener::ActiveConditionChanged(TTargetConditionBase* pCondition) // FUNCTION: SHH 0x106f15d0 // FUNCTION: SHH360 0x82678158
 {
 	if (pCondition != this)
 		ClearTarget();
 }
 
 
-IObject* TTC_DialogTalkerListener::RandomSwitchBetweenTalkerAndListener(ICharacter* pChar, float fMaxRange, float fMaxFOV) // FUNCTION: SHH 0x106f15f0
+IObject* TTC_DialogTalkerListener::RandomSwitchBetweenTalkerAndListener(ICharacter* pChar, float fMaxRange, float fMaxFOV) // FUNCTION: SHH 0x106f15f0 // FUNCTION: SHH360 0x826776d0
 {
 	float fTalker = pChar->HowWellCanISeeObject(m_state.m_pTalker, fMaxRange, fMaxFOV, false);
 	float fVisListener = pChar->HowWellCanISeeObject(m_state.m_pListener, fMaxRange, fMaxFOV, false);
@@ -423,19 +423,19 @@ IObject* TTC_DialogTalkerListener::RandomSwitchBetweenTalkerAndListener(ICharact
 	return pTargetPtr;
 }
 
-void TTC_DialogTalkerListener::SetNewTarget(IObject* pTarget) // FUNCTION: SHH 0x106f1740
+void TTC_DialogTalkerListener::SetNewTarget(IObject* pTarget) // FUNCTION: SHH 0x106f1740 // FUNCTION: SHH360 0x826777f8
 {
 	float fDelay = TGO::Rand(0.1f) + 0.2f;
 	m_SwitchTargetTimer = TGO::GetTotalElapsedGameTime() + fDelay + 0.05f;
 }
 
-void TTC_DialogTalkerListener::ClearTarget() // FUNCTION: SHH 0x106f1780
+void TTC_DialogTalkerListener::ClearTarget() // FUNCTION: SHH 0x106f1780 // FUNCTION: SHH360 0x82677858
 {
 	float fDelay = TGO::Rand(0.1f) + 0.2f;
 	m_SwitchTargetTimer = TGO::GetTotalElapsedGameTime() + fDelay + 0.05f;
 }
 
-bool TTC_DialogTalkerListener::TargetInFOV(IObject* pChar, IObject* pTarget) // FUNCTION: SHH 0x106f17c0
+bool TTC_DialogTalkerListener::TargetInFOV(IObject* pChar, IObject* pTarget) // FUNCTION: SHH 0x106f17c0 // FUNCTION: SHH360 0x82678168
 {
 	if (!pChar || !pTarget)
 		return false;
@@ -454,8 +454,8 @@ bool TTC_DialogTalkerListener::TargetInFOV(IObject* pChar, IObject* pTarget) // 
 
 	return false;
 }
-// FUNCTION: SHH 0x106f1fb0 ?Reset@TTalkerState@TTC_DialogTalkerListener@@QAEXXZ
+// FUNCTION: SHH 0x106f1fb0 ?Reset@TTalkerState@TTC_DialogTalkerListener@@QAEXXZ // FUNCTION: SHH360 0x826772e0
 
-// FUNCTION: SHH 0x106f1e70 ?Set@TRotator@@QAEXPBUTVector@@@Z // Frame 0x1c vs 0x20: TVector::LengthHoriz has no inline body in StdMathVector.h.
-// FUNCTION: SHH 0x106f1f10 ??0TUtilityMatrix@@QAE@XZ
-// FUNCTION: SHH 0x106f1fa0 ??1TUtilityMatrix@@QAE@XZ
+// FUNCTION: SHH 0x106f1e70 ?Set@TRotator@@QAEXPBUTVector@@@Z // Frame 0x1c vs 0x20: TVector::LengthHoriz has no inline body in StdMathVector.h. // FUNCTION: SHH360 0x82677370
+// FUNCTION: SHH 0x106f1f10 ??0TUtilityMatrix@@QAE@XZ // FUNCTION: SHH360 0x826778e8
+// FUNCTION: SHH 0x106f1fa0 ??1TUtilityMatrix@@QAE@XZ // FUNCTION: SHH360 0x82677950

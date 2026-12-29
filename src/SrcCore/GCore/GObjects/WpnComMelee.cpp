@@ -2,14 +2,14 @@
 #include "WpnComMelee.h"
 struct TAttackTable;
 
-// FUNCTION: SHH 0x10465700 ?At@?$TArray@PAUTAttackTable@@@@QBEABQAUTAttackTable@@H@Z
+// FUNCTION: SHH 0x10465700 ?At@?$TArray@PAUTAttackTable@@@@QBEABQAUTAttackTable@@H@Z // FUNCTION: SHH360 0x824b9ed0
 
 template TAttackTable* const& TArray<TAttackTable*>::At(int)const ;
 
 #include "../../GHavokPhysics/HavokRigidBody.h"
 #include "StdRTTI.h"
 
-// FUNCTION: SHH 0x10465410 ??$rtti_cast@UTRigidBody@physics@@@@YAPAUTRigidBody@physics@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10465410 ??$rtti_cast@UTRigidBody@physics@@@@YAPAUTRigidBody@physics@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x824ba0e0
 template physics::TRigidBody* rtti_cast<physics::TRigidBody>(TRTTI*);
 #include "XMLDataLoader.hpp"
 #include "ICharacter.h"
@@ -63,19 +63,19 @@ bool TWeaponComponentMelee::s_bUseOldCollisionMethod = false;
 
 
 
-TWeaponComponentMelee::TWeaponComponentMelee() // FUNCTION: SHH 0x10460800
+TWeaponComponentMelee::TWeaponComponentMelee() // FUNCTION: SHH 0x10460800 // FUNCTION: SHH360 0x824ba698
 : m_DmgType(MELEE_DMG_TYPE_NONE), m_AttackTrample(0.0f), m_WeaponBlockThreshold(0.0f), m_WpnAtkHitSelfDamage(0.0f), m_WpnAtkMissSelfDamage(0.0f), m_WpnClassAtkPower(0), m_WpnClassBlkPower(0), m_MeleeHandedness(0), m_MeleeWpnRating(0), m_PowerLevel(0.0f), m_HitSomething(false), m_lastPosition(0.0f, 0.0f, 0.0f), m_bOnMoreTick(false), dmgType(0)
 {
 }
 
-TWeaponComponentMelee::~TWeaponComponentMelee() // FUNCTION: SHH 0x10460950
+TWeaponComponentMelee::~TWeaponComponentMelee() // FUNCTION: SHH 0x10460950 // FUNCTION: SHH360 0x824ba788
 {
 }
 
 
 
 
-bool TWeaponComponentMelee::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x104609b0
+bool TWeaponComponentMelee::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x104609b0 // STUB: SHH360 0x824ba7d0
 {
 	if (actionToFulfill == WEAPON_ACTION_MELEE)
 	{
@@ -115,7 +115,7 @@ bool TWeaponComponentMelee::BeginAction(const int actionToFulfill, void* actionD
 
 
 
-bool TWeaponComponentMelee::EndAction(const int actionToFinish) // FUNCTION: SHH 0x10460af0
+bool TWeaponComponentMelee::EndAction(const int actionToFinish) // FUNCTION: SHH 0x10460af0 // STUB: SHH360 0x824b9ca0
 {
 	if (actionToFinish == WEAPON_ACTION_MELEE)
 	{
@@ -143,7 +143,7 @@ bool TWeaponComponentMelee::EndAction(const int actionToFinish) // FUNCTION: SHH
 
 
 
-void TWeaponComponentMelee::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x10460b50
+void TWeaponComponentMelee::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x10460b50 // STUB: SHH360 0x824ba8c8
 {
 	if (m_bOnMoreTick || (GetInUse() && GetOwner()->m_currentState == WEAPONSTATE_USE))
 	{
@@ -384,7 +384,7 @@ void TWeaponComponentMelee::Event_Bump(const TEventParams_Bump& params, TEventOu
 
 
 
-bool TWeaponComponentMelee::HasActionAvailable(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10461d20
+bool TWeaponComponentMelee::HasActionAvailable(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10461d20 // FUNCTION: SHH360 0x824b9d50
 {
 	if (actionToFulfill == WEAPON_ACTION_MELEE)
 		return true;
@@ -393,7 +393,7 @@ bool TWeaponComponentMelee::HasActionAvailable(const int actionToFulfill, void* 
 }
 
 
-bool TWeaponComponentMelee::Ignores(const IObject* pObj) // FUNCTION: SHH 0x10461d40
+bool TWeaponComponentMelee::Ignores(const IObject* pObj) // FUNCTION: SHH 0x10461d40 // FUNCTION: SHH360 0x824ba328
 {
 	for (int i = 0; i < m_HitObjectIDs.Length(); ++i)
 	{
@@ -416,7 +416,7 @@ bool TWeaponComponentMelee::Ignores(const IObject* pObj) // FUNCTION: SHH 0x1046
 
 
 
-bool TWeaponComponentMelee::Init(IWeapon* owner) // FUNCTION: SHH 0x10461de0
+bool TWeaponComponentMelee::Init(IWeapon* owner) // FUNCTION: SHH 0x10461de0 // FUNCTION: SHH360 0x824ba888
 {
 	TWeaponComponentBase::Init(owner);
 
@@ -429,12 +429,12 @@ bool TWeaponComponentMelee::Init(IWeapon* owner) // FUNCTION: SHH 0x10461de0
 }
 
 
-void TWeaponComponentMelee::InitInLevel() // FUNCTION: SHH 0x10461e20
+void TWeaponComponentMelee::InitInLevel() // FUNCTION: SHH 0x10461e20 // FUNCTION: SHH360 0x824b9d60
 {
 }
 
 
-bool TWeaponComponentMelee::Question(eWeaponQuestions questionAsked, void* questionData) // FUNCTION: SHH 0x10461e30
+bool TWeaponComponentMelee::Question(eWeaponQuestions questionAsked, void* questionData) // FUNCTION: SHH 0x10461e30 // FUNCTION: SHH360 0x824b9d68
 {
 	switch (questionAsked)
 	{
@@ -472,16 +472,16 @@ bool TWeaponComponentMelee::Question(eWeaponQuestions questionAsked, void* quest
 
 
 
-bool TWeaponComponentMelee::ReInitialize() // FUNCTION: SHH 0x10461ec0
+bool TWeaponComponentMelee::ReInitialize() // FUNCTION: SHH 0x10461ec0 // FUNCTION: SHH360 0x824b9dc0
 {
 	return true;
 }
 
-bool TWeaponComponentMelee::SerializeSaveGame(TArchive& archive) // FUNCTION: SHH 0x10461ed0
+bool TWeaponComponentMelee::SerializeSaveGame(TArchive& archive) // FUNCTION: SHH 0x10461ed0 // FUNCTION: SHH360 0x824b9dc8
 {
 	return true;
 }
-void TWeaponComponentMelee::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10461ee0
+void TWeaponComponentMelee::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10461ee0 // STUB: SHH360 0x824bb258
 {
 
 	if (m_bOnMoreTick || (GetInUse() && GetOwner()->m_currentState == WEAPONSTATE_USE))
@@ -628,13 +628,13 @@ void TWeaponComponentMelee::Tick(const TGTickParams& params) // FUNCTION: SHH 0x
 
 
 
-void TWeaponComponentMelee::WeaponStateEntering(const eWeaponStates) // FUNCTION: SHH 0x104637a0
+void TWeaponComponentMelee::WeaponStateEntering(const eWeaponStates) // FUNCTION: SHH 0x104637a0 // FUNCTION: SHH360 0x824b9dd0
 {
 }
 
 
 
-void TWeaponComponentMelee::WeaponStateExiting() // FUNCTION: SHH 0x104637b0
+void TWeaponComponentMelee::WeaponStateExiting() // FUNCTION: SHH 0x104637b0 // FUNCTION: SHH360 0x824b9dd8
 {
 	if (m_bOnMoreTick || (GetInUse() == true && GetOwner()->m_currentState == WEAPONSTATE_USE))
 	{
@@ -654,7 +654,7 @@ void TWeaponComponentMelee::WeaponStateExiting() // FUNCTION: SHH 0x104637b0
 
 
 
-void TWeaponComponentMelee::ScaleAttackRadius(float fScaleRadius, float fScaleLength) // FUNCTION: SHH 0x10463870
+void TWeaponComponentMelee::ScaleAttackRadius(float fScaleRadius, float fScaleLength) // FUNCTION: SHH 0x10463870 // FUNCTION: SHH360 0x824b9e88
 {
 	m_AttackCapsule.m_scaleRadiusOverride = fScaleRadius;
 	m_AttackCapsule.m_scaleLengthOverride = fScaleLength;
@@ -664,7 +664,7 @@ void TWeaponComponentMelee::ScaleAttackRadius(float fScaleRadius, float fScaleLe
 
 
 
-void TWeaponComponentMelee::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104638a0
+void TWeaponComponentMelee::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104638a0 // FUNCTION: SHH360 0x824bc260
 {
 	f.XML_EnumAttr("DamageType", dmgType, damageTypeStrings);
 	if (f.XML_IsReading())
@@ -685,7 +685,7 @@ void TWeaponComponentMelee::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION:
 
 
 
-TWeaponAttackCapsule::TWeaponAttackCapsule() // FUNCTION: SHH 0x104639d0
+TWeaponAttackCapsule::TWeaponAttackCapsule() // FUNCTION: SHH 0x104639d0 // FUNCTION: SHH360 0x824ba068
 : m_originOffset(0.0f, 0.0f, 0.0f), m_endPoint(0.0f, 0.0f, 0.0f), m_radius(0.0f), m_autoGen(true), m_scaleRadiusOverride(0.0f), m_scaleLengthOverride(0.0f)
 {
 }
@@ -698,7 +698,7 @@ TWeaponAttackCapsule::TWeaponAttackCapsule() // FUNCTION: SHH 0x104639d0
 
 
 
-void TWeaponAttackCapsule::Init(IWeapon* weapon) // FUNCTION: SHH 0x10463a80
+void TWeaponAttackCapsule::Init(IWeapon* weapon) // FUNCTION: SHH 0x10463a80 // STUB: SHH360 0x824ba448
 {
 	if (m_autoGen) {
 		TGMMesh* mesh = weapon->Mesh();
@@ -735,7 +735,7 @@ void TWeaponAttackCapsule::Init(IWeapon* weapon) // FUNCTION: SHH 0x10463a80
 
 
 
-void TWeaponAttackCapsule::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10463fa0
+void TWeaponAttackCapsule::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10463fa0 // FUNCTION: SHH360 0x824bbe60
 {
 	f.XML_Attr("OriginOffsetX", m_originOffset.x);
 	f.XML_Attr("OriginOffsetY", m_originOffset.y);
@@ -749,13 +749,13 @@ void TWeaponAttackCapsule::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: 
 	f.XML_Attr("ScaleRadiusOverride", m_scaleRadiusOverride);
 }
 
-// FUNCTION: SHH 0x10465480 ??$XML_EnumAttr@H@TXMLPropertyFormatter@@QAE_NPBDAAHPBQBD@Z
+// FUNCTION: SHH 0x10465480 ??$XML_EnumAttr@H@TXMLPropertyFormatter@@QAE_NPBDAAHPBQBD@Z // STUB: SHH360 0x824bbd58
 template bool TXMLPropertyFormatter::XML_EnumAttr<int>(char const*, int&, char const* const*);
-// FUNCTION: SHH 0x104655c0 ??$XML_Element@UTWeaponAttackCapsule@@@TXMLPropertyFormatter@@QAEXPBDAAUTWeaponAttackCapsule@@00@Z
+// FUNCTION: SHH 0x104655c0 ??$XML_Element@UTWeaponAttackCapsule@@@TXMLPropertyFormatter@@QAEXPBDAAUTWeaponAttackCapsule@@00@Z // STUB: SHH360 0x824bc180
 template void TXMLPropertyFormatter::XML_Element<TWeaponAttackCapsule>(char const*, TWeaponAttackCapsule&, char const*, char const*);
-// FUNCTION: SHH 0x104657f0 ??$XML_EnumAttr@H@TXMLPropertyTextStreamReader@@QAE_NAAUTXMLPropertyFormatter@@PBDAAHPBQBD@Z
+// FUNCTION: SHH 0x104657f0 ??$XML_EnumAttr@H@TXMLPropertyTextStreamReader@@QAE_NAAUTXMLPropertyFormatter@@PBDAAHPBQBD@Z // FUNCTION: SHH360 0x824ba150
 template bool TXMLPropertyTextStreamReader::XML_EnumAttr<int>(TXMLPropertyFormatter&, char const*, int&, char const* const*);
-// FUNCTION: SHH 0x10465980 ??$XML_EnumAttr@H@TXMLPropertyTextStreamWriter@@QAE_NAAUTXMLPropertyFormatter@@PBDAAHPBQBD@Z
+// FUNCTION: SHH 0x10465980 ??$XML_EnumAttr@H@TXMLPropertyTextStreamWriter@@QAE_NAAUTXMLPropertyFormatter@@PBDAAHPBQBD@Z // FUNCTION: SHH360 0x824bbc70
 template bool TXMLPropertyTextStreamWriter::XML_EnumAttr<int>(TXMLPropertyFormatter&, char const*, int&, char const* const*);
-// FUNCTION: SHH 0x10465ae0 ??$XML_Element@UTWeaponAttackCapsule@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTWeaponAttackCapsule@@11@Z
+// FUNCTION: SHH 0x10465ae0 ??$XML_Element@UTWeaponAttackCapsule@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTWeaponAttackCapsule@@11@Z // FUNCTION: SHH360 0x824bbfc8
 template void TXMLPropertyTextStreamWriter::XML_Element<TWeaponAttackCapsule>(TXMLPropertyFormatter&, char const*, TWeaponAttackCapsule&, char const*, char const*);

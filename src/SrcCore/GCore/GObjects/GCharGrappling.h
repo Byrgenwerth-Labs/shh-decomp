@@ -63,19 +63,19 @@ private:
 struct TCommit_GrappleFollow : public TCommitCharacterPhysics /* +0x0 */
 {
 	friend struct TGrappleManager;
-	RTTI_DECLARE(TCommit_GrappleFollow, TCommitCharacterPhysics) // FUNCTION: SHH 0x106e9bf0 // FUNCTION: SHH 0x106e9c20 // FUNCTION: SHH 0x106e9ca0 // FUNCTION: SHH 0x106e9cd0
+	RTTI_DECLARE(TCommit_GrappleFollow, TCommitCharacterPhysics) // FUNCTION: SHH 0x106e9bf0 // FUNCTION: SHH 0x106e9c20 // FUNCTION: SHH 0x106e9ca0 // FUNCTION: SHH 0x106e9cd0 // FUNCTION: SHH360 0x82671080 // FUNCTION: SHH360 0x826710b8 // FUNCTION: SHH360 0x82671148 // FUNCTION: SHH360 0x82670e18
 
 	TCommit_GrappleFollow(ICharacter* owner);
 protected:
 	virtual ~TCommit_GrappleFollow();
 	virtual bool Tick(float elapsed);
 
-	virtual bool Removed() { return false; } // FUNCTION: SHH 0x106e9cf0
-	virtual const char* Desc() { return "Grapple Follow"; } // FUNCTION: SHH 0x106e9d00
-	virtual TGCommitCharacterPhysicsType GetType() const { return GCOMMIT_GRAPPLEDEFEND; } // FUNCTION: SHH 0x106e9d20
+	virtual bool Removed() { return false; } // FUNCTION: SHH 0x106e9cf0 // FUNCTION: SHH360 0x82670e28
+	virtual const char* Desc() { return "Grapple Follow"; } // FUNCTION: SHH 0x106e9d00 // FUNCTION: SHH360 0x82670e30
+	virtual TGCommitCharacterPhysicsType GetType() const { return GCOMMIT_GRAPPLEDEFEND; } // FUNCTION: SHH 0x106e9d20 // FUNCTION: SHH360 0x82670e40
 	virtual void SetDriver(ICharacter* driver);
-	virtual bool RequiresFixedTick() { return true; } // FUNCTION: SHH 0x106e9d40
-	virtual bool RequiresBoneUpdates() { return true; } // FUNCTION: SHH 0x106e9d50
+	virtual bool RequiresFixedTick() { return true; } // FUNCTION: SHH 0x106e9d40 // FUNCTION: SHH360 0x82670e48
+	virtual bool RequiresBoneUpdates() { return true; } // FUNCTION: SHH 0x106e9d50 // FUNCTION: SHH360 0x82670e50
 	virtual void Event_PostPhysics(TEventParams_PostPhysics& params);
 
 	void DisablePositioningForThisFrameOnly() { m_bDisableForThisFrameOnly = true; }

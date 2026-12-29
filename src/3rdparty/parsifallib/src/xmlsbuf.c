@@ -35,7 +35,7 @@ else if ((sbuf->len + (l)) > sbuf->capacity) { \
   if (!sbuf->str) return ((XMLCH*)NULL); \
 }
 
-XMLCH XMLAPI *XMLStringbuf_Append(LPXMLSTRINGBUF sbuf, XMLCH *str, int len) // FUNCTION: SHH 0x10cc7af0
+XMLCH XMLAPI *XMLStringbuf_Append(LPXMLSTRINGBUF sbuf, XMLCH *str, int len) // FUNCTION: SHH 0x10cc7af0 // FUNCTION: SHH360 0x82c51468
 {
 	XMLCH *dest;
 	GROWSBUF(len);
@@ -46,7 +46,7 @@ XMLCH XMLAPI *XMLStringbuf_Append(LPXMLSTRINGBUF sbuf, XMLCH *str, int len) // F
 	return (sbuf->str);
 }
 
-XMLCH XMLAPI *XMLStringbuf_AppendCh(LPXMLSTRINGBUF sbuf, XMLCH c) // FUNCTION: SHH 0x10cc7cc0
+XMLCH XMLAPI *XMLStringbuf_AppendCh(LPXMLSTRINGBUF sbuf, XMLCH c) // FUNCTION: SHH 0x10cc7cc0 // FUNCTION: SHH360 0x82c515f8
 {
 	GROWSBUF(1);
 	sbuf->str[sbuf->len] = c;
@@ -54,7 +54,7 @@ XMLCH XMLAPI *XMLStringbuf_AppendCh(LPXMLSTRINGBUF sbuf, XMLCH c) // FUNCTION: S
 	return (sbuf->str);
 }
 
-XMLCH XMLAPI *XMLStringbuf_Init(LPXMLSTRINGBUF sbuf, int blockSize, int initSize) // FUNCTION: SHH 0x10cc7e70
+XMLCH XMLAPI *XMLStringbuf_Init(LPXMLSTRINGBUF sbuf, int blockSize, int initSize) // FUNCTION: SHH 0x10cc7e70 // FUNCTION: SHH360 0x82c51778
 {
 	sbuf->len = 0;
 	sbuf->blocksize = blockSize;
@@ -72,7 +72,7 @@ XMLCH XMLAPI *XMLStringbuf_Init(LPXMLSTRINGBUF sbuf, int blockSize, int initSize
 	}
 }
 
-void XMLAPI XMLStringbuf_Free(LPXMLSTRINGBUF sbuf) // FUNCTION: SHH 0x10cc7ef0
+void XMLAPI XMLStringbuf_Free(LPXMLSTRINGBUF sbuf) // FUNCTION: SHH 0x10cc7ef0 // FUNCTION: SHH360 0x82c517e0
 {
 	sbuf->len = sbuf->capacity = 0;
 	if (!sbuf->useStatic) {
@@ -85,7 +85,7 @@ void XMLAPI XMLStringbuf_Free(LPXMLSTRINGBUF sbuf) // FUNCTION: SHH 0x10cc7ef0
    initialize buffer to be reused (setting length to 0).
   _SetLength adjusts stringbuffer capacity unlike setting sbuf.len member directly.
   note: SetLength returns TRUE on success, FALSE on failure (mem alloc problem) */
-int XMLAPI XMLStringbuf_SetLength(LPXMLSTRINGBUF sbuf, int len) // FUNCTION: SHH 0x10cc7f40
+int XMLAPI XMLStringbuf_SetLength(LPXMLSTRINGBUF sbuf, int len) // FUNCTION: SHH 0x10cc7f40 // FUNCTION: SHH360 0x82c51840
 {
 	if (sbuf->useStatic) {
 		if (len > XMLSTRINGBUF_STATICSIZE) return 0;
@@ -103,7 +103,7 @@ int XMLAPI XMLStringbuf_SetLength(LPXMLSTRINGBUF sbuf, int len) // FUNCTION: SHH
 	return -1;
 }
 
-XMLCH XMLAPI *XMLStringbuf_ToString(LPXMLSTRINGBUF sbuf) // FUNCTION: SHH 0x10cc8040
+XMLCH XMLAPI *XMLStringbuf_ToString(LPXMLSTRINGBUF sbuf) // FUNCTION: SHH 0x10cc8040 // FUNCTION: SHH360 0x82c51948
 {
 	GROWSBUF(1);
 	if (sbuf->str[sbuf->len]) sbuf->str[sbuf->len] = '\0';

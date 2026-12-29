@@ -103,7 +103,7 @@ protected:
 		RenderFunc = 0;
 	}
 public:
-	TSimpleParticleMaterial(TResource<TRndMaterial>& pMaterial, TResource<TRndTexture>& pTexture, TRndImmGeometry* pGeometry, unsigned int renderList, TSimpleParticleSystem* pSystem) // FUNCTION: SHH 0x10feaa10
+	TSimpleParticleMaterial(TResource<TRndMaterial>& pMaterial, TResource<TRndTexture>& pTexture, TRndImmGeometry* pGeometry, unsigned int renderList, TSimpleParticleSystem* pSystem) // FUNCTION: SHH 0x10feaa10 // FUNCTION: SHH360 0x8282aca8
 	{
 		Init(pMaterial, pTexture, pGeometry, pSystem);
 		m_pNextInSystem = pSystem->m_pMaterials;

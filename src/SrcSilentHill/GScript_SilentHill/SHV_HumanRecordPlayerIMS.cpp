@@ -3,7 +3,7 @@
 #include "SHV_BaseCharacter.h"
 #include "../../Slayer/Standard/StdMathTrig.h"
 
-void RecordPlayerVariables::UptateRotation(bool bGoingBackward) // FUNCTION: SHH 0x10bc2e20
+void RecordPlayerVariables::UptateRotation(bool bGoingBackward) // FUNCTION: SHH 0x10bc2e20 // STUB: SHH360 0x82e870a0
 {
 	char_script_BaseCharacter* c = (char_script_BaseCharacter*)this; // RULE-EXCEPTION: R36, original casts this to script character to call grCtrlAngle
 

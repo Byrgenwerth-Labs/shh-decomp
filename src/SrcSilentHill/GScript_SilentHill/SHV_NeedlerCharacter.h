@@ -11,11 +11,11 @@ struct TVector;
 struct GSound;
 struct char_script_Needler : public char_script_Nightmare
 {
-	SCRIPT_RTTI_DECLARE(char_script_Needler, char_script_Nightmare) // FUNCTION: SHH 0x109f9350 // FUNCTION: SHH 0x109f9380 // FUNCTION: SHH 0x109f9400 // FUNCTION: SHH 0x109f9430
+	SCRIPT_RTTI_DECLARE(char_script_Needler, char_script_Nightmare) // FUNCTION: SHH 0x109f9350 // FUNCTION: SHH 0x109f9380 // FUNCTION: SHH 0x109f9400 // FUNCTION: SHH 0x109f9430 // FUNCTION: SHH360 0x82d46220 // FUNCTION: SHH360 0x82d46258 // FUNCTION: SHH360 0x82d462e8 // FUNCTION: SHH360 0x82d46088
 	typedef char_script_Nightmare parent;
-	char_script_Needler(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x109f91d0
-	virtual const char* GetScriptName() const { return "Needler"; } // FUNCTION: SHH 0x109f9450
-	virtual void GetHierarchyNames(TArray<char const *>& names) // FUNCTION: SHH 0x109f9470
+	char_script_Needler(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x109f91d0 // STUB: SHH360 0x82d46010
+	virtual const char* GetScriptName() const { return "Needler"; } // FUNCTION: SHH 0x109f9450 // FUNCTION: SHH360 0x82d46098
+	virtual void GetHierarchyNames(TArray<char const *>& names) // FUNCTION: SHH 0x109f9470 // FUNCTION: SHH360 0x82d480c8
 	{
 		
 names.Add("Needler"); names.Add("Nightmare"); names.Add("BaseCharacter"); names.Add("base");
@@ -67,7 +67,7 @@ names.Add("Needler"); names.Add("Nightmare"); names.Add("BaseCharacter"); names.
 	int m_onFallingBoundHandle;
 	int m_leftBladeBoundHandle;
 	int m_rightBladeBoundHandle;
-	virtual void InitLocals() // FUNCTION: SHH 0x109f94f0
+	virtual void InitLocals() // FUNCTION: SHH 0x109f94f0 // STUB: SHH360 0x82d46320
 	{
 		parent::InitLocals();
 		bCeilingNavIntended = false;

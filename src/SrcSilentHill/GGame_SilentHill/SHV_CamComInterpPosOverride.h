@@ -15,8 +15,8 @@ struct TCamComInterpPosOverride : public TCameraControlComponentBase /* +0x0 */,
 
 
 
-	RTTI_DECLARE(TCamComInterpPosOverride, TCameraControlComponentBase) // FUNCTION: SHH 0x10d29380 // FUNCTION: SHH 0x10d293b0 // FUNCTION: SHH 0x10d29430 // FUNCTION: SHH 0x10d29460 // shv_camcominterpposoverride.h:18
-    CAMERA_COMPONENT_XML_DECLARE("ComponentInterpPosOverride") // override, shv_camcominterpposoverride.h:19 // FUNCTION: SHH 0x10d29480
+	RTTI_DECLARE(TCamComInterpPosOverride, TCameraControlComponentBase) // FUNCTION: SHH 0x10d29380 // FUNCTION: SHH 0x10d293b0 // FUNCTION: SHH 0x10d29430 // FUNCTION: SHH 0x10d29460 // shv_camcominterpposoverride.h:18 // FUNCTION: SHH360 0x82a79768 // FUNCTION: SHH360 0x82a797a0 // FUNCTION: SHH360 0x82a79830 // FUNCTION: SHH360 0x82a79600
+    CAMERA_COMPONENT_XML_DECLARE("ComponentInterpPosOverride") // override, shv_camcominterpposoverride.h:19 // FUNCTION: SHH 0x10d29480 // FUNCTION: SHH360 0x82a79610
     TCamComInterpPosOverride(); // shv_camcominterpposoverride.cpp:19
     virtual ~TCamComInterpPosOverride(); // override, shv_camcominterpposoverride.cpp:28
     virtual void Prop_Serialize(TScriptDef* pScriptDef); // override, shv_camcominterpposoverride.cpp:36
@@ -24,7 +24,7 @@ struct TCamComInterpPosOverride : public TCameraControlComponentBase /* +0x0 */,
 
 
 
-    virtual int GetComponentId() const { return 0x1d; } // override, shv_camcominterpposoverride.h:27 // FUNCTION: SHH 0x10d294a0
+    virtual int GetComponentId() const { return 0x1d; } // override, shv_camcominterpposoverride.h:27 // FUNCTION: SHH 0x10d294a0 // FUNCTION: SHH360 0x82a79620
     virtual void ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime); // override, shv_camcominterpposoverride.cpp:55
     virtual void GetDebugStrings(TArray<TColorString>& dStrings); // override, shv_camcominterpposoverride.cpp:90
     virtual void Trigger(); // override, shv_camcominterpposoverride.cpp:76

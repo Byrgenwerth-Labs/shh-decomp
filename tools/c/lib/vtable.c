@@ -5,8 +5,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-static uint32_t rd32(const uint8_t *p) { return (uint32_t)(p[0] | p[1] << 8 | p[2] << 16 | (uint32_t)p[3] << 24); }
-
 bool vtable_is_symbol(const char *name) { return name && starts_with(name, "??_7") && strstr(name, "@@6B"); }
 
 bool vtable_is_of_class(const char *name, const char *cls)
@@ -74,7 +72,7 @@ void vtable_from_retail(const PeImage *pe, const MapFile *map, const MapSym *ms,
         int64_t off = pe_va_to_off(pe, a);
         if (off < 0 || !pe_has_reloc(pe, a)) break;
         VtSlot slot = {0};
-        slot.raw = rd32(pe->data + off);
+        slot.raw = pe_rd32(pe, pe->data + off);
         if (!pe_is_code(pe, slot.raw)) break;
         uint32_t t = pe_thunk_target(pe, slot.raw);
         slot.target = t ? t : slot.raw;
@@ -88,7 +86,7 @@ void vtable_from_retail(const PeImage *pe, const MapFile *map, const MapSym *ms,
     }
     int64_t off = pe_va_to_off(pe, ms->va - 4);
     if (off >= 0 && pe_has_reloc(pe, ms->va - 4)) {
-        uint32_t loc = rd32(pe->data + off);
+        uint32_t loc = pe_rd32(pe, pe->data + off);
         for (int64_t i = map_find_va(map, loc); i >= 0 && (size_t)i < map->nsym && map->sym[i].va == loc; i++)
             if (starts_with(map->sym[i].name, "??_R4")) { out->rtti = map->sym[i].name; break; }
     }

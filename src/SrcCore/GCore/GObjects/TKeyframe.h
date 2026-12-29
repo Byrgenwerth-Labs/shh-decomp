@@ -32,7 +32,7 @@ struct TKeyData
 
 	}
 
-	void Init() // FUNCTION: SHH 0x1032ad60
+	void Init() // FUNCTION: SHH 0x1032ad60 // FUNCTION: SHH360 0x823f3180
 	{
 		m_vPosition.Zero();
 		m_vAngle.Zero();
@@ -41,7 +41,7 @@ struct TKeyData
 	}
 
 
-	void Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1032bc00
+	void Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1032bc00 // FUNCTION: SHH360 0x823f31b8
 	{ aArchive << m_vPosition;
 		aArchive << m_vAngle;
 		aArchive << m_fTime;
@@ -147,42 +147,42 @@ struct TKeyframe
 	virtual void InsertKey(const TKeyData& aKeyData);
 
 
-	virtual void InsertKey() { TKeyData aKeyData; GetKeyframeData(aKeyData); InsertKey(aKeyData); } // FUNCTION: SHH 0x1032ad10 // Verify the inline virtual and its PC member layout.
+	virtual void InsertKey() { TKeyData aKeyData; GetKeyframeData(aKeyData); InsertKey(aKeyData); } // FUNCTION: SHH 0x1032ad10 // Verify the inline virtual and its PC member layout. // FUNCTION: SHH360 0x823f59f0
 
 	virtual void Normalize();
 	virtual void AdjustKey(float fTime, float fTimeAdjust, bool bAdjustFollowingKeys);
 
-	virtual void SetKeyframeTime(float fTime) { m_fTime = fTime; } // FUNCTION: SHH 0x1032ae20 // Verify the inline virtual and its PC member layout.
-	virtual float GetKeyframeTime() { return m_fTime; } // FUNCTION: SHH 0x1032ae50 // Verify the inline virtual and its PC member layout.
+	virtual void SetKeyframeTime(float fTime) { m_fTime = fTime; } // FUNCTION: SHH 0x1032ae20 // Verify the inline virtual and its PC member layout. // FUNCTION: SHH360 0x823f5900
+	virtual float GetKeyframeTime() { return m_fTime; } // FUNCTION: SHH 0x1032ae50 // Verify the inline virtual and its PC member layout. // FUNCTION: SHH360 0x823f5908
 	virtual void SetTotalTime(float fTime, bool bCrop);
 
-	virtual float GetTotalTime() { return m_fTotalTime; } // FUNCTION: SHH 0x1032ae70 // Verify the inline virtual and its PC member layout.
+	virtual float GetTotalTime() { return m_fTotalTime; } // FUNCTION: SHH 0x1032ae70 // Verify the inline virtual and its PC member layout. // FUNCTION: SHH360 0x823f5910
 
 	virtual void RemoveKey(float fTime);
-	virtual void RemoveKey() { RemoveKey(m_fTime); } // FUNCTION: SHH 0x1032ae90 // Verify the inline virtual and its PC member layout.
+	virtual void RemoveKey() { RemoveKey(m_fTime); } // FUNCTION: SHH 0x1032ae90 // Verify the inline virtual and its PC member layout. // FUNCTION: SHH360 0x823f5918
 
-	virtual int GetKeyframeCount() { return m_aKeyDataList.Length(); } // FUNCTION: SHH 0x1032aec0 // Verify the inline virtual and its PC member layout.
-	virtual float GetKeyframeDataTime(int nIndex) { return m_aKeyDataList.Length() ? m_aKeyDataList[MClamp(0, nIndex, m_aKeyDataList.Length() - 1)].m_fTime : 0.0f; } // FUNCTION: SHH 0x1032aef0
-	virtual TKeyData* GetRefKeyframeData(int index) { return &m_aKeyDataList[index]; } // FUNCTION: SHH 0x1032afb0 // Verify the inline virtual and its PC member layout.
+	virtual int GetKeyframeCount() { return m_aKeyDataList.Length(); } // FUNCTION: SHH 0x1032aec0 // Verify the inline virtual and its PC member layout. // FUNCTION: SHH360 0x823f5a78
+	virtual float GetKeyframeDataTime(int nIndex) { return m_aKeyDataList.Length() ? m_aKeyDataList[MClamp(0, nIndex, m_aKeyDataList.Length() - 1)].m_fTime : 0.0f; } // FUNCTION: SHH 0x1032aef0 // FUNCTION: SHH360 0x823f5a80
+	virtual TKeyData* GetRefKeyframeData(int index) { return &m_aKeyDataList[index]; } // FUNCTION: SHH 0x1032afb0 // Verify the inline virtual and its PC member layout. // FUNCTION: SHH360 0x823f5ae8
 
 	virtual void GetKeyframeData(TKeyData& aKeyData, float fTime);
-	virtual void GetKeyframeData(TKeyData& aKeyData, int nIndex) { GetKeyframeData(aKeyData, GetKeyframeDataTime(nIndex)); } // FUNCTION: SHH 0x1032afe0 // Verify the inline virtual and its PC member layout.
-	virtual void GetKeyframeData(TKeyData& aKeyData) { GetKeyframeData(aKeyData, m_fTime); } // FUNCTION: SHH 0x1032b020 // Verify the inline virtual and its PC member layout.
+	virtual void GetKeyframeData(TKeyData& aKeyData, int nIndex) { GetKeyframeData(aKeyData, GetKeyframeDataTime(nIndex)); } // FUNCTION: SHH 0x1032afe0 // Verify the inline virtual and its PC member layout. // FUNCTION: SHH360 0x823f5930
+	virtual void GetKeyframeData(TKeyData& aKeyData) { GetKeyframeData(aKeyData, m_fTime); } // FUNCTION: SHH 0x1032b020 // Verify the inline virtual and its PC member layout. // FUNCTION: SHH360 0x823f5978
 
 	virtual void GetKeyframeAnimation(TMatrix4& aMatrix, float fTimeDelta);
 
 
-	virtual void GetKeyframeAnimation(TMatrix4& aMatrix) { GetKeyframeAnimation(aMatrix, 0.0f); } // FUNCTION: SHH 0x1032b060 // Verify the inline virtual and its PC member layout.
+	virtual void GetKeyframeAnimation(TMatrix4& aMatrix) { GetKeyframeAnimation(aMatrix, 0.0f); } // FUNCTION: SHH 0x1032b060 // Verify the inline virtual and its PC member layout. // FUNCTION: SHH360 0x823f5990
 	virtual void GetKeyframeAnimation(TMatrix4& aMatrix, TKeyData& aKeyData);
 
 	virtual int GetNextKeyIndex(float fTime);
-	virtual int GetNextKeyIndex() { return GetNextKeyIndex(m_fTime); } // FUNCTION: SHH 0x1032b090 // Verify the inline virtual and its PC member layout.
+	virtual int GetNextKeyIndex() { return GetNextKeyIndex(m_fTime); } // FUNCTION: SHH 0x1032b090 // Verify the inline virtual and its PC member layout. // FUNCTION: SHH360 0x823f59a8
 
 	virtual int GetCurrentKeyIndex(float fTime);
-	virtual int GetCurrentKeyIndex() { return GetCurrentKeyIndex(m_fTime); } // FUNCTION: SHH 0x1032b0c0 // Verify the inline virtual and its PC member layout.
+	virtual int GetCurrentKeyIndex() { return GetCurrentKeyIndex(m_fTime); } // FUNCTION: SHH 0x1032b0c0 // Verify the inline virtual and its PC member layout. // FUNCTION: SHH360 0x823f59c0
 
 	virtual int GetPrevKeyIndex(float fTime);
-	virtual int GetPrevKeyIndex() { return GetPrevKeyIndex(m_fTime); } // FUNCTION: SHH 0x1032b0f0 // Verify the inline virtual and its PC member layout.
+	virtual int GetPrevKeyIndex() { return GetPrevKeyIndex(m_fTime); } // FUNCTION: SHH 0x1032b0f0 // Verify the inline virtual and its PC member layout. // FUNCTION: SHH360 0x823f59d8
 	virtual bool IsDonePlaying();
 	virtual void ResetToBeginning();
 	virtual void Serialize(TArchive& aArchive);
@@ -210,8 +210,8 @@ protected:
 	TKBPosSpline m_aPosSpline;
 };
 
-// FUNCTION: SHH 0x10346040
-// FUNCTION: SHH 0x10346060
+// FUNCTION: SHH 0x10346040 // STUB: SHH360 0x824048b0
+// FUNCTION: SHH 0x10346060 // STUB: SHH360 0x824048b8
 struct TKeyframeList : public TArray<TKeyframe *>
 {
 };

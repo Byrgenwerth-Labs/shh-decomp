@@ -10,20 +10,20 @@
 #include "GameCharState.h"
 #include "../../SrcCore/GScriptCore/ScriptCharacter.h"
 #include <math.h>
-TCamComRunBob::TCamComRunBob() : m_ctrlSpeed(0.0f), m_period(50.0f), m_amplitude(5.0f), m_cumulative(0.0f) // FUNCTION: SHH 0x10d31a10
+TCamComRunBob::TCamComRunBob() : m_ctrlSpeed(0.0f), m_period(50.0f), m_amplitude(5.0f), m_cumulative(0.0f) // FUNCTION: SHH 0x10d31a10 // FUNCTION: SHH360 0x82a7e988
 {
 }
 
-TCamComRunBob::~TCamComRunBob() // FUNCTION: SHH 0x10d31a70
+TCamComRunBob::~TCamComRunBob() // FUNCTION: SHH 0x10d31a70 // FUNCTION: SHH360 0x82a7ea28
 {
 }
 
-void TCamComRunBob::Trigger() // FUNCTION: SHH 0x10d31a90
+void TCamComRunBob::Trigger() // FUNCTION: SHH 0x10d31a90 // FUNCTION: SHH360 0x82a7ea38
 {
 	m_cumulative = 0.0f;
 }
 
-void TCamComRunBob::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d31ab0
+void TCamComRunBob::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d31ab0 // FUNCTION: SHH360 0x82a7ef00
 {
 	f.XML_Attr("Period", m_period);
 	f.XML_Attr("Amplitude", m_amplitude);
@@ -31,7 +31,7 @@ void TCamComRunBob::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1
 }
 
 
-void TCamComRunBob::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10d31af0
+void TCamComRunBob::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10d31af0 // STUB: SHH360 0x82a7ebe0
 {
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 	TMatrix4 playerTM(pPlayer->Mtx_GetWorld());
@@ -45,7 +45,7 @@ void TCamComRunBob::ModifyCameraData(TCamData& modified, TControlInput& input, b
 		modified.m_pos.y += m_curHeight;
 	}
 }
-void TCamComRunBob::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10d31c80
+void TCamComRunBob::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10d31c80 // FUNCTION: SHH360 0x82a7ece0
 {
 	dStrings.Add(TColorString(g_colorCyan, "    << RUNBOB >>"));
 	{
@@ -74,6 +74,6 @@ void TCamComRunBob::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION:
 
 
 
-// FUNCTION: SHH 0x10d32510 ??_GTCamComRunBob@@UAEPAXI@Z // Body requires reconstruction. 
+// FUNCTION: SHH 0x10d32510 ??_GTCamComRunBob@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a7eb80
 
 // FUNCTION: SHH 0x10d320b0 static ValidateName

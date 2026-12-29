@@ -107,16 +107,16 @@ struct THavokUtilInterface
 	virtual void CreateHavokNativeFile(int type, TString, TString, bool, bool);
 };
 
-inline TCrashDataContext::TCrashDataContext() // FUNCTION: SHH 0x1118bda0
+inline TCrashDataContext::TCrashDataContext() // FUNCTION: SHH 0x1118bda0 // STUB: SHH360 0x82808cc0
 {
 }
 
-inline TCrashDataContext::TCrashDataContext(TCrashArea crashArea, int crashId, const char* pCrashData) // FUNCTION: SHH 0x1118bdb0
+inline TCrashDataContext::TCrashDataContext(TCrashArea crashArea, int crashId, const char* pCrashData) // FUNCTION: SHH 0x1118bdb0 // FUNCTION: SHH360 0x82315438
 	: m_crashArea(crashArea), m_crashId(crashId), m_pCrashData(pCrashData)
 {
 }
 
-inline void TEInterface::SetCrashInfo(TCrashArea area, const char* pIdentifier, int id) // FUNCTION: SHH 0x1118bdd0
+inline void TEInterface::SetCrashInfo(TCrashArea area, const char* pIdentifier, int id) // FUNCTION: SHH 0x1118bdd0 // FUNCTION: SHH360 0x822fc220
 {
 	context.m_crashArea = area;
 	context.m_crashId = id;
@@ -124,19 +124,19 @@ inline void TEInterface::SetCrashInfo(TCrashArea area, const char* pIdentifier, 
 	saveContext = context;
 }
 
-inline TCrashDataContext TEInterface::PushCrashDataContext(const TCrashDataContext& _context) // FUNCTION: SHH 0x1118be20
+inline TCrashDataContext TEInterface::PushCrashDataContext(const TCrashDataContext& _context) // FUNCTION: SHH 0x1118be20 // FUNCTION: SHH360 0x82315448
 {
 	TCrashDataContext oldContext = context;
 	context = _context;
 	return oldContext;
 }
 
-inline void TEInterface::PopCrashDataContext(const TCrashDataContext& _context) // FUNCTION: SHH 0x1118be70
+inline void TEInterface::PopCrashDataContext(const TCrashDataContext& _context) // FUNCTION: SHH 0x1118be70 // FUNCTION: SHH360 0x82315480
 {
 	context = _context;
 }
 
-inline TEInterface::TEInterface() // FUNCTION: SHH 0x1118bea0
+inline TEInterface::TEInterface() // FUNCTION: SHH 0x1118bea0 // STUB: SHH360 0x82808cc8
 {
 	pHavokUtilInterface = 0;
 	pStaticParams = 0;
@@ -171,7 +171,7 @@ inline TEInterface::TEInterface() // FUNCTION: SHH 0x1118bea0
 	pTickCrashName = 0;
 }
 
-inline TEInterface::~TEInterface() // FUNCTION: SHH 0x1118bf40
+inline TEInterface::~TEInterface() // FUNCTION: SHH 0x1118bf40 // STUB: SHH360 0x82808d60
 {
 }
 

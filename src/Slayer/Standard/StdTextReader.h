@@ -80,40 +80,40 @@ protected:
 
 };
 
-inline const char* TTextReaderParams::GetSeparators() const // FUNCTION: SHH 0x100bc080
+inline const char* TTextReaderParams::GetSeparators() const // FUNCTION: SHH 0x100bc080 // FUNCTION: SHH360 0x82c15fb0
 {
 	return *strFullSet;
 }
 
-inline bool TTextReaderParams::IsSeparator(char cChar) const // FUNCTION: SHH 0x100bc090
+inline bool TTextReaderParams::IsSeparator(char cChar) const // FUNCTION: SHH 0x100bc090 // FUNCTION: SHH360 0x82c15fb8
 {
 	if (!cChar)
 		return true;
 	return StrChr(*strFullSet, cChar) != 0;
 }
 
-inline bool TTextReaderParams::IsWhitespace(char cChar) const // FUNCTION: SHH 0x100bc0c0
+inline bool TTextReaderParams::IsWhitespace(char cChar) const // FUNCTION: SHH 0x100bc0c0 // FUNCTION: SHH360 0x82c16008
 {
 	if (!cChar)
 		return false;
 	return StrChr(*strWhitespace, cChar) != 0;
 }
 
-inline bool TTextReaderParams::IsDelimiter(char cChar) const // FUNCTION: SHH 0x100bc0f0
+inline bool TTextReaderParams::IsDelimiter(char cChar) const // FUNCTION: SHH 0x100bc0f0 // FUNCTION: SHH360 0x82c16058
 {
 	if (!cChar)
 		return false;
 	return StrChr(*strDelimiters, cChar) != 0;
 }
 
-inline bool TTextReaderParams::IsCommentor(char cChar) const // FUNCTION: SHH 0x100bc120
+inline bool TTextReaderParams::IsCommentor(char cChar) const // FUNCTION: SHH 0x100bc120 // FUNCTION: SHH360 0x82c160a8
 {
 	if (!cChar)
 		return false;
 	return StrChr(*strCommentors, cChar) != 0;
 }
 
-inline TTextReader::TTextReader() // FUNCTION: SHH 0x100bd040
+inline TTextReader::TTextReader() // FUNCTION: SHH 0x100bd040 // FUNCTION: SHH360 0x82c16ef0
 {
 	Zero();
 }

@@ -65,7 +65,7 @@ struct TInstRenderDataDefault : public TInstRenderData /* +0x0 */ {
 
 struct IInstance;
 struct TInstRenderDataLink : public TInstRenderData /* +0x0 */ {
-	RTTI_DECLARE(TInstRenderDataLink, TInstRenderData) // FUNCTION: SHH 0x10114510 // FUNCTION: SHH 0x10114540 // FUNCTION: SHH 0x10114660 // FUNCTION: SHH 0x10114690
+	RTTI_DECLARE(TInstRenderDataLink, TInstRenderData) // FUNCTION: SHH 0x10114510 // FUNCTION: SHH 0x10114540 // FUNCTION: SHH 0x10114660 // FUNCTION: SHH 0x10114690 // FUNCTION: SHH360 0x8236f108 // FUNCTION: SHH360 0x8236f140 // FUNCTION: SHH360 0x8236f1d0 // FUNCTION: SHH360 0x8236f0c0
 	IInstancePtr<IInstance> pInstanceFrom; /* +0x040 */
 	IInstancePtr<IInstance> pInstanceTo; /* +0x044 */
 	TVector vFrom; /* +0x050 */
@@ -78,7 +78,7 @@ struct TInstRenderDataLink : public TInstRenderData /* +0x0 */ {
 	TVector offsetTo; /* +0x090 */
 	char bindToBonename[32]; /* +0x0A0 */
 	TInstRenderDataLink(const IInstancePtr<IInstance>&, const IInstancePtr<IInstance>&, const TVector&, const TVector&, const TRGB&, bool, float, bool);
-	TInstRenderDataLink(const IInstancePtr<IInstance>& _pInstanceFrom, const IInstancePtr<IInstance>& _pInstanceTo, const TRGB& _rgbColor, bool _bDirectional, float _fArrowDist, bool alwaysDraw) // tinstrenderdata.h:526 // FUNCTION: SHH 0x10114380
+	TInstRenderDataLink(const IInstancePtr<IInstance>& _pInstanceFrom, const IInstancePtr<IInstance>& _pInstanceTo, const TRGB& _rgbColor, bool _bDirectional, float _fArrowDist, bool alwaysDraw) // tinstrenderdata.h:526 // FUNCTION: SHH 0x10114380 // FUNCTION: SHH360 0x8236efe0
 		: TInstRenderData(RENDER_DEFAULT), rgbColor(1.0f, 1.0f, 1.0f), m_alwaysDraw(alwaysDraw)
 	{
 		m_nFilter = RENDER_LINK;
@@ -113,7 +113,7 @@ struct TInstRenderDataSphere : public TInstRenderData /* +0x0 */ {
 }; // sizeof 0x60
 
 struct TInstRenderDataLine : public TInstRenderData /* +0x0 */ {
-	RTTI_DECLARE(TInstRenderDataLine, TInstRenderData) // FUNCTION: SHH 0x1030c2e0 // FUNCTION: SHH 0x1030c310 // FUNCTION: SHH 0x1030c390 // FUNCTION: SHH 0x1030c3c0
+	RTTI_DECLARE(TInstRenderDataLine, TInstRenderData) // FUNCTION: SHH 0x1030c2e0 // FUNCTION: SHH 0x1030c310 // FUNCTION: SHH 0x1030c390 // FUNCTION: SHH 0x1030c3c0 // FUNCTION: SHH360 0x823d35c8 // FUNCTION: SHH360 0x823d3600 // FUNCTION: SHH360 0x823d3690 // FUNCTION: SHH360 0x823d21f8
 	TVector v1; /* +0x040 */
 	TVector v2; /* +0x050 */
 	TInstRenderDataLine(const TVector& _v1, const TVector& _v2)
@@ -134,7 +134,7 @@ struct TInstRenderDataBox : public TInstRenderData
 	bool originaAtBase;
 
 	TInstRenderDataBox(const TVector& _vSize, const TVector& _vOffset, bool _useBaseOrigin = false) : TInstRenderData(RENDER_DEFAULT) { vSize = _vSize; m_offset = _vOffset; originaAtBase = _useBaseOrigin; }
-	TInstRenderDataBox(const TVector& _vSize, bool _useBaseOrigin, const TVector& _vOffset) // FUNCTION: SHH 0x1021fa90
+	TInstRenderDataBox(const TVector& _vSize, bool _useBaseOrigin, const TVector& _vOffset) // FUNCTION: SHH 0x1021fa90 // FUNCTION: SHH360 0x8236d358
 		: TInstRenderData(RENDER_DEFAULT)
 	{
 		vSize = _vSize;
@@ -182,7 +182,7 @@ struct TInstRenderDataHandler : public TInstRenderData
 {
 	RTTI_DECLARE(TInstRenderDataHandler, TInstRenderData)
 
-	TInstRenderDataHandler() : TInstRenderData(RENDER_DEFAULT) {} // FUNCTION: SHH 0x10221580
+	TInstRenderDataHandler() : TInstRenderData(RENDER_DEFAULT) {} // FUNCTION: SHH 0x10221580 // FUNCTION: SHH360 0x8236bef8
 	virtual ~TInstRenderDataHandler();
 	virtual bool OnHandleUpdate(TInstHandleData* pInstHandleData) { return false; }
 
@@ -222,7 +222,7 @@ struct TInstRenderDataLightFan : public TInstRenderData
 
 struct TInstRenderDataLensFlare : public TInstRenderData
 {
-	RTTI_DECLARE(TInstRenderDataLensFlare, TInstRenderData) // FUNCTION: SHH 0x1073acb0 // FUNCTION: SHH 0x1073ace0 // FUNCTION: SHH 0x1073ad60 // FUNCTION: SHH 0x1073ad90
+	RTTI_DECLARE(TInstRenderDataLensFlare, TInstRenderData) // FUNCTION: SHH 0x1073acb0 // FUNCTION: SHH 0x1073ace0 // FUNCTION: SHH 0x1073ad60 // FUNCTION: SHH 0x1073ad90 // FUNCTION: SHH360 0x826adbe8 // FUNCTION: SHH360 0x826adc20 // FUNCTION: SHH360 0x826adcb0 // FUNCTION: SHH360 0x826ad5a8
 	enum { erLensFlare, erLensGlow } m_aRenderMode;
 	TLensFlare* m_pLensFlare;
 	TGlow* m_pLensGlow;
@@ -261,13 +261,13 @@ struct TInstRenderDataLensFlare : public TInstRenderData
 
 struct TInstRenderData3DText : public TInstRenderData
 {
-	RTTI_DECLARE(TInstRenderData3DText, TInstRenderData) // FUNCTION: SHH 0x103d81c0 // FUNCTION: SHH 0x103d81f0 // FUNCTION: SHH 0x103d8270 // FUNCTION: SHH 0x103d82a0
+	RTTI_DECLARE(TInstRenderData3DText, TInstRenderData) // FUNCTION: SHH 0x103d81c0 // FUNCTION: SHH 0x103d81f0 // FUNCTION: SHH 0x103d8270 // FUNCTION: SHH 0x103d82a0 // FUNCTION: SHH360 0x82b6dcc0 // FUNCTION: SHH360 0x82b6dcf8 // FUNCTION: SHH360 0x82b6dd88 // FUNCTION: SHH360 0x82b6dc40
 
 	TString m_strText;
 	TVector m_vPosition;
 	TVector2 m_vOffset;
 
-	TInstRenderData3DText(const TString& strText, const TVector2& vOffset) : TInstRenderData(RENDER_DEFAULT), m_strText(strText), m_vPosition(0.0f, 0.0f, 0.0f), m_vOffset(vOffset) {} // FUNCTION: SHH 0x10e97070
+	TInstRenderData3DText(const TString& strText, const TVector2& vOffset) : TInstRenderData(RENDER_DEFAULT), m_strText(strText), m_vPosition(0.0f, 0.0f, 0.0f), m_vOffset(vOffset) {} // FUNCTION: SHH 0x10e97070 // FUNCTION: SHH360 0x82b6dbc8
 	TInstRenderData3DText(const char* strText, const TVector2& vOffset);
 	void UpdatePosition(const TVector& vPosition);
 };

@@ -6,6 +6,9 @@
 
 static uint16_t rd16(const uint8_t *p) { return (uint16_t)(p[0] | p[1] << 8); }
 static uint32_t rd32(const uint8_t *p) { return (uint32_t)(p[0] | p[1] << 8 | p[2] << 16 | (uint32_t)p[3] << 24); }
+static uint32_t rd32be(const uint8_t *p) { return ((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) | ((uint32_t)p[2] << 8) | p[3]; }
+
+bool coff_is_ppc(const CoffObj *o) { return o && o->machine == 0x1f2; }
 
 static int cmp_reloc_va(const void *a, const void *b)
 {
@@ -21,7 +24,11 @@ bool coff_load(CoffObj *o, const char *path, char *err, size_t errsize)
     const uint8_t *d = o->data;
     if (o->size < 20) { snprintf(err, errsize, "%s: too small", path); return false; }
     uint16_t machine = rd16(d);
-    if (machine != 0x14c) { snprintf(err, errsize, "%s: machine 0x%x is not i386 (bigobj?)", path, machine); return false; }
+    if (machine != 0x14c && machine != 0x1f2) {
+        snprintf(err, errsize, "%s: machine 0x%x is not i386 or PowerPC-BE (bigobj?)", path, machine);
+        return false;
+    }
+    o->machine = machine;
     o->nsec = rd16(d + 2);
     uint32_t symoff = rd32(d + 8);
     o->nsym = rd32(d + 12);
@@ -37,17 +44,31 @@ bool coff_load(CoffObj *o, const char *path, char *err, size_t errsize)
         s->name = nm[0] == '/' ? xstrdup(strtab + atoi(nm + 1)) : xstrdup(nm);
         s->size = rd32(sh + 16);
         uint32_t raw = rd32(sh + 20), relp = rd32(sh + 24);
-        s->nrel = rd16(sh + 32);
+        uint32_t raw_nrel = rd16(sh + 32), start_k = 0;
         s->flags = rd32(sh + 36);
         s->data = raw ? d + raw : NULL;
-        if (s->nrel == 0xffff && (s->flags & 0x01000000)) { snprintf(err, errsize, "%s: extended relocations", path); return false; }
-        s->rel = xcalloc(s->nrel, sizeof(CoffReloc));
-        for (uint32_t k = 0; k < s->nrel; k++) {
-            const uint8_t *r = d + relp + 10 * k;
-            s->rel[k].va = rd32(r);
-            s->rel[k].sym = rd32(r + 4);
-            s->rel[k].type = rd16(r + 8);
+        if (raw_nrel == 0xffff && (s->flags & 0x01000000)) {
+            if (!relp || (uint64_t)relp + 10 > o->size) { snprintf(err, errsize, "%s: bad extended relocations", path); return false; }
+            raw_nrel = rd32(d + relp);
+            start_k = 1;
         }
+        s->rel = xcalloc(raw_nrel ? raw_nrel : 1, sizeof(CoffReloc));
+        uint32_t out_n = 0;
+        for (uint32_t k = start_k; k < raw_nrel; k++) {
+            const uint8_t *r = d + relp + 10 * k;
+            uint32_t rva = rd32(r), rsym = rd32(r + 4);
+            uint16_t rtype = rd16(r + 8);
+            if (machine == 0x1f2 && rtype == REL_PPC_PAIR && out_n > 0 && s->rel[out_n - 1].va == rva) {
+                s->rel[out_n - 1].has_pair = true;
+                s->rel[out_n - 1].pair_val = rsym;
+                continue;
+            }
+            s->rel[out_n].va = rva;
+            s->rel[out_n].sym = rsym;
+            s->rel[out_n].type = rtype;
+            out_n++;
+        }
+        s->nrel = out_n;
         if (s->nrel > 1) qsort(s->rel, s->nrel, sizeof(*s->rel), cmp_reloc_va);
     }
     o->sym = xcalloc(o->nsym, sizeof(CoffSym));
@@ -117,6 +138,6 @@ bool coff_sym_u32(const CoffObj *o, const char *name, uint32_t *out)
     if (y->section > o->nsec) return false;
     const CoffSection *s = &o->sec[y->section - 1];
     if (!s->data || (uint64_t)y->value + 4 > s->size) return false;
-    *out = rd32(s->data + y->value);
+    *out = coff_is_ppc(o) ? rd32be(s->data + y->value) : rd32(s->data + y->value);
     return true;
 }

@@ -11,8 +11,8 @@ struct TXMLPropertyFormatter;
 
 struct TWeaponComponentPack : public TWeaponComponentBase {
 	static const char* XML_GetName() { return "Pack"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10441950
-	RTTI_DECLARE(TWeaponComponentPack, TWeaponComponentBase) // FUNCTION: SHH 0x10441970 // FUNCTION: SHH 0x104419a0 // FUNCTION: SHH 0x10441a20 // FUNCTION: SHH 0x10441a50
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10441950 // FUNCTION: SHH360 0x824a20e8
+	RTTI_DECLARE(TWeaponComponentPack, TWeaponComponentBase) // FUNCTION: SHH 0x10441970 // FUNCTION: SHH 0x104419a0 // FUNCTION: SHH 0x10441a20 // FUNCTION: SHH 0x10441a50 // FUNCTION: SHH360 0x824a21a0 // FUNCTION: SHH360 0x824a21d8 // FUNCTION: SHH360 0x824a2268 // FUNCTION: SHH360 0x824a2108
 private:
 	int m_MaxNumberPacked; /* +0x010 */
 	bool m_MaxPackedIncludesHeld; /* +0x014 */

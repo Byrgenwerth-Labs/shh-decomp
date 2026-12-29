@@ -16,7 +16,7 @@
 
 
 
-TRndMaterial_MoviePlayback::TRndMaterial_MoviePlayback() // FUNCTION: SHH 0x110b9d10
+TRndMaterial_MoviePlayback::TRndMaterial_MoviePlayback() // FUNCTION: SHH 0x110b9d10 // FUNCTION: SHH360 0x828e1120
 {
 	m_pMoviePlayer = 0;
 	bIsDirty = false;
@@ -29,21 +29,13 @@ TRndMaterial_MoviePlayback::TRndMaterial_MoviePlayback() // FUNCTION: SHH 0x110b
 }
 
 
-TRndMaterial_MoviePlayback::~TRndMaterial_MoviePlayback() // FUNCTION: SHH 0x110b9de0
+TRndMaterial_MoviePlayback::~TRndMaterial_MoviePlayback() // FUNCTION: SHH 0x110b9de0 // FUNCTION: SHH360 0x828e11b0
 {
 }
 
 
 
-void TRndMaterial_MoviePlayback::LoadShaders() // FUNCTION: SHH 0x110b9e00
-{
-
-
-}
-
-
-
-void TRndMaterial_MoviePlayback::UnloadShaders() // FUNCTION: SHH 0x110b9e10
+void TRndMaterial_MoviePlayback::LoadShaders() // FUNCTION: SHH 0x110b9e00 // FUNCTION: SHH360 0x828e11c0
 {
 
 
@@ -51,7 +43,7 @@ void TRndMaterial_MoviePlayback::UnloadShaders() // FUNCTION: SHH 0x110b9e10
 
 
 
-void TRndMaterial_MoviePlayback::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110b9e20
+void TRndMaterial_MoviePlayback::UnloadShaders() // FUNCTION: SHH 0x110b9e10 // FUNCTION: SHH360 0x828e11c8
 {
 
 
@@ -59,7 +51,15 @@ void TRndMaterial_MoviePlayback::LoadFromArchive(TArchive& archive, bool ignoreT
 
 
 
-void TRndMaterial_MoviePlayback::Enable() // FUNCTION: SHH 0x110b9e30
+void TRndMaterial_MoviePlayback::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110b9e20 // FUNCTION: SHH360 0x828e11d0
+{
+
+
+}
+
+
+
+void TRndMaterial_MoviePlayback::Enable() // FUNCTION: SHH 0x110b9e30 // FUNCTION: SHH360 0x828e11d8
 {
 
 	bIsDirty = true;
@@ -67,7 +67,7 @@ void TRndMaterial_MoviePlayback::Enable() // FUNCTION: SHH 0x110b9e30
 
 
 
-void TRndMaterial_MoviePlayback::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b9e50
+void TRndMaterial_MoviePlayback::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b9e50 // STUB: SHH360 0x828e12b0
 {
 	AttachCommonToRenderable(pRenderable);
 
@@ -77,7 +77,7 @@ void TRndMaterial_MoviePlayback::AttachToRenderable(TRndRenderable* pRenderable)
 
 
 
-void TRndMaterial_MoviePlayback::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b9e90
+void TRndMaterial_MoviePlayback::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b9e90 // FUNCTION: SHH360 0x828e11e8
 {
 
 }
@@ -90,7 +90,7 @@ void TRndMaterial_MoviePlayback::DetachFromRenderable(TRndRenderable* pRenderabl
 
 
 
-void TRndMaterial_MoviePlayback::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b9ea0
+void TRndMaterial_MoviePlayback::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b9ea0 // FUNCTION: SHH360 0x828e11f0
 {
 	if (bIsDirty && m_pMoviePlayer && pRenderable)
 	{
@@ -100,4 +100,4 @@ void TRndMaterial_MoviePlayback::Render(TRndRenderable* pRenderable) // FUNCTION
 }
 
 
-// FUNCTION: SHH 0x110b9f90 ??_GTRndMaterial_MoviePlayback@@UAEPAXI@Z
+// FUNCTION: SHH 0x110b9f90 ??_GTRndMaterial_MoviePlayback@@UAEPAXI@Z // FUNCTION: SHH360 0x828e1250

@@ -8,18 +8,18 @@
 
 
 
-TModulatorTable::TModulatorTable() // FUNCTION: SHH 0x100f78e0
+TModulatorTable::TModulatorTable() // FUNCTION: SHH 0x100f78e0 // FUNCTION: SHH360 0x82c3cde8
 {
 
 	StrCpy(m_pszName, "Unnamed");
 }
 
-TModulatorTable::~TModulatorTable() // FUNCTION: SHH 0x100f7950
+TModulatorTable::~TModulatorTable() // FUNCTION: SHH 0x100f7950 // FUNCTION: SHH360 0x82c3ce38
 {
 }
 
 
-float TModulatorTable::GetValue(float aTime) // FUNCTION: SHH 0x100f7960
+float TModulatorTable::GetValue(float aTime) // FUNCTION: SHH 0x100f7960 // FUNCTION: SHH360 0x82c3ce48
 {
 
 	float fIndex = aTime * (sizeof(m_LookupTable) - 2);
@@ -37,7 +37,7 @@ float TModulatorTable::GetValue(float aTime) // FUNCTION: SHH 0x100f7960
 
 }
 
-void TModulatorTable::GetValueList(int count, float* list) // FUNCTION: SHH 0x100f7b10
+void TModulatorTable::GetValueList(int count, float* list) // FUNCTION: SHH 0x100f7b10 // FUNCTION: SHH360 0x82c3cf70
 {
 
 	for (int i = 0; i < count; ++i)
@@ -52,7 +52,7 @@ void TModulatorTable::GetValueList(int count, float* list) // FUNCTION: SHH 0x10
 
 
 }
-bool TModulatorTable::SetName(const char* pszName) // FUNCTION: SHH 0x100f7c00
+bool TModulatorTable::SetName(const char* pszName) // FUNCTION: SHH 0x100f7c00 // FUNCTION: SHH360 0x82c3d228
 {
 	ASSERT(pszName);
 
@@ -72,24 +72,24 @@ bool TModulatorTable::SetName(const char* pszName) // FUNCTION: SHH 0x100f7c00
 	return true;
 }
 
-bool TModulatorTable::SetName(TString name) // FUNCTION: SHH 0x100f7eb0
+bool TModulatorTable::SetName(TString name) // FUNCTION: SHH 0x100f7eb0 // FUNCTION: SHH360 0x82c3d568
 {
 	return SetName(*name);
 }
 
-const char* TModulatorTable::GetName() // FUNCTION: SHH 0x100f7ca0
+const char* TModulatorTable::GetName() // FUNCTION: SHH 0x100f7ca0 // FUNCTION: SHH360 0x82c3d2c0
 {
 	return m_pszName;
 }
 
 
-bool TModulatorTable::IsName(const char* isname) // FUNCTION: SHH 0x100f7cb0
+bool TModulatorTable::IsName(const char* isname) // FUNCTION: SHH 0x100f7cb0 // FUNCTION: SHH360 0x82c3d2c8
 {
 	if (StrCmp(m_pszName, isname) == 0)
 		return true;
 	return false;
 }
-void TModulatorTable::CopyArchive(TModulatorTableArchive* pSrc) // FUNCTION: SHH 0x100f7cd0
+void TModulatorTable::CopyArchive(TModulatorTableArchive* pSrc) // FUNCTION: SHH 0x100f7cd0 // FUNCTION: SHH360 0x82c3d2f8
 {
 	ASSERT(pSrc);
 
@@ -103,7 +103,7 @@ void TModulatorTable::CopyArchive(TModulatorTableArchive* pSrc) // FUNCTION: SHH
 
 }
 
-bool TModulatorTable::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x100f7d50
+bool TModulatorTable::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x100f7d50 // FUNCTION: SHH360 0x82c3d380
 {
 
 
@@ -126,7 +126,7 @@ bool TModulatorTable::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x100f7d50
 
 
 
-void TModulatorTableArchive::Copy(TModulatorTable* pSrc) // FUNCTION: SHH 0x100f7dd0
+void TModulatorTableArchive::Copy(TModulatorTable* pSrc) // FUNCTION: SHH 0x100f7dd0 // FUNCTION: SHH360 0x82c3d430
 {
 	ASSERT(pSrc);
 	StrCpy(m_pszName, pSrc->GetName());
@@ -137,7 +137,7 @@ void TModulatorTableArchive::Copy(TModulatorTable* pSrc) // FUNCTION: SHH 0x100f
 
 }
 
-bool TModulatorTableArchive::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x100f7f20
+bool TModulatorTableArchive::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x100f7f20 // FUNCTION: SHH360 0x82c3d5c0
 {
 
 
@@ -162,7 +162,7 @@ bool TModulatorTableArchive::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10
 	return true;
 }
 
-TArchive& operator<<(TArchive& archive, TModulatorTableArchive& aModulatorTableArchive) // FUNCTION: SHH 0x100f7e60
+TArchive& operator<<(TArchive& archive, TModulatorTableArchive& aModulatorTableArchive) // FUNCTION: SHH 0x100f7e60 // FUNCTION: SHH360 0x82c3d4c0
 {
 	aModulatorTableArchive.Serialize(archive);
 	return archive;
@@ -170,4 +170,4 @@ TArchive& operator<<(TArchive& archive, TModulatorTableArchive& aModulatorTableA
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x100f7e80 ??_ETModulatorTable@@UAEPAXI@Z
+// FUNCTION: SHH 0x100f7e80 ??_ETModulatorTable@@UAEPAXI@Z // FUNCTION: SHH360 0x82c3d508

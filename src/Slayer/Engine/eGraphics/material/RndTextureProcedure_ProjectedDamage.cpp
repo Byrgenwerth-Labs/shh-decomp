@@ -18,7 +18,7 @@
 
 
 
-TRndTextureProcedure_ProjectedDamage::TRndTextureProcedure_ProjectedDamage() // FUNCTION: SHH 0x1107bc60
+TRndTextureProcedure_ProjectedDamage::TRndTextureProcedure_ProjectedDamage() // FUNCTION: SHH 0x1107bc60 // STUB: SHH360 0x82897240
 	: TRndTextureProcedure(TYPE_PROJECTEDDAMAGE, 1, TIDString("UnNamed")), m_ResultRenderTarget(0), m_RenderInstructionsIndex(0)
 {
 }
@@ -26,7 +26,7 @@ TRndTextureProcedure_ProjectedDamage::TRndTextureProcedure_ProjectedDamage() // 
 
 
 
-TRndTextureProcedure_ProjectedDamage::TRndTextureProcedure_ProjectedDamage(TResource<TRndModel> model, TRndDynamicTexture* renderTarget) // FUNCTION: SHH 0x1107bd70
+TRndTextureProcedure_ProjectedDamage::TRndTextureProcedure_ProjectedDamage(TResource<TRndModel> model, TRndDynamicTexture* renderTarget) // FUNCTION: SHH 0x1107bd70 // STUB: SHH360 0x82897458
 	: TRndTextureProcedure(TYPE_PROJECTEDDAMAGE, 1, TIDString("UnNamed")), m_Model(model), m_ResultRenderTarget(renderTarget), m_RenderInstructionsIndex(0)
 {
 }
@@ -36,18 +36,18 @@ TRndTextureProcedure_ProjectedDamage::TRndTextureProcedure_ProjectedDamage(TReso
 
 
 
-TRndTextureProcedure_ProjectedDamage::TRndTextureProcedure_ProjectedDamage(TResource<TRndModel> model, TArray<int> meshIndices, TArray<int> materialIndices, TRndDynamicTexture* renderTarget) // FUNCTION: SHH 0x1107be70
+TRndTextureProcedure_ProjectedDamage::TRndTextureProcedure_ProjectedDamage(TResource<TRndModel> model, TArray<int> meshIndices, TArray<int> materialIndices, TRndDynamicTexture* renderTarget) // FUNCTION: SHH 0x1107be70 // STUB: SHH360 0x82897b20
 	: TRndTextureProcedure(TYPE_PROJECTEDDAMAGE, 1, TIDString("UnNamed")), m_Model(model), m_MeshIndices(meshIndices), m_MaterialIndices(materialIndices), m_ResultRenderTarget(renderTarget), m_RenderInstructionsIndex(0)
 {
 }
 
-TRndTextureProcedure_ProjectedDamage::~TRndTextureProcedure_ProjectedDamage() // FUNCTION: SHH 0x1107bf90
+TRndTextureProcedure_ProjectedDamage::~TRndTextureProcedure_ProjectedDamage() // FUNCTION: SHH 0x1107bf90 // STUB: SHH360 0x82897578
 {
 }
 
 
 
-void TRndTextureProcedure_ProjectedDamage::SynchronizeForMultithreadingInternal() // FUNCTION: SHH 0x1107c030
+void TRndTextureProcedure_ProjectedDamage::SynchronizeForMultithreadingInternal() // FUNCTION: SHH 0x1107c030 // STUB: SHH360 0x828956e0
 {
 
 
@@ -56,7 +56,7 @@ void TRndTextureProcedure_ProjectedDamage::SynchronizeForMultithreadingInternal(
 
 
 
-void TRndTextureProcedure_ProjectedDamage::ExecuteInstructionClear(const TRndTextureProcedure_ProjectedDamage::Instruction& instruction) // FUNCTION: SHH 0x1107c040
+void TRndTextureProcedure_ProjectedDamage::ExecuteInstructionClear(const TRndTextureProcedure_ProjectedDamage::Instruction& instruction) // FUNCTION: SHH 0x1107c040 // STUB: SHH360 0x82895990
 {
 	static TRndCamera camera2D(0xC);
 	TRndCameraState::PushCurrent(&camera2D);
@@ -70,7 +70,7 @@ void TRndTextureProcedure_ProjectedDamage::ExecuteInstructionClear(const TRndTex
 
 
 
-void TRndTextureProcedure_ProjectedDamage::ExecuteInstructionRectangle(TRndTextureProcedure_ProjectedDamage::Instruction& instruction) // FUNCTION: SHH 0x1107c140
+void TRndTextureProcedure_ProjectedDamage::ExecuteInstructionRectangle(TRndTextureProcedure_ProjectedDamage::Instruction& instruction) // FUNCTION: SHH 0x1107c140 // STUB: SHH360 0x828961e8
 {
 	static TRndCamera camera2D(0xC);
 	TRndCameraState::PushCurrent(&camera2D);
@@ -113,7 +113,7 @@ void TRndTextureProcedure_ProjectedDamage::ExecuteInstructionRectangle(TRndTextu
 
 
 
-void TRndTextureProcedure_ProjectedDamage::ExecuteInstructionProjection(TRndTextureProcedure_ProjectedDamage::Instruction& instruction) // FUNCTION: SHH 0x1107c560
+void TRndTextureProcedure_ProjectedDamage::ExecuteInstructionProjection(TRndTextureProcedure_ProjectedDamage::Instruction& instruction) // FUNCTION: SHH 0x1107c560 // STUB: SHH360 0x82896da0
 {
 	ASSERTMSG(m_Model.IsPtrValid(), "Attempted to execute a TRndTextureProcedure_ProjectedDamage Projection instruction without a valid model");
 	if (!m_Model.IsPtrValid())
@@ -129,7 +129,7 @@ void TRndTextureProcedure_ProjectedDamage::ExecuteInstructionProjection(TRndText
 
 
 
-void TRndTextureProcedure_ProjectedDamage::ExecuteUpdate() // FUNCTION: SHH 0x1107c770
+void TRndTextureProcedure_ProjectedDamage::ExecuteUpdate() // FUNCTION: SHH 0x1107c770 // STUB: SHH360 0x82897628
 {
 	ASSERTMSG(m_ResultRenderTarget != NULL, "TRndTextureProcedure_ProjectedDamage asked to execute without a valid render target");
 
@@ -160,7 +160,7 @@ void TRndTextureProcedure_ProjectedDamage::ExecuteUpdate() // FUNCTION: SHH 0x11
 }
 
 
-void TRndTextureProcedure_ProjectedDamage::PushInstruction(const TRndTextureProcedure_ProjectedDamage::Instruction& instruction) // FUNCTION: SHH 0x1107c8e0
+void TRndTextureProcedure_ProjectedDamage::PushInstruction(const TRndTextureProcedure_ProjectedDamage::Instruction& instruction) // FUNCTION: SHH 0x1107c8e0 // STUB: SHH360 0x82897c70
 {
 	int index = m_RenderInstructionsIndex;
 	
@@ -176,21 +176,21 @@ void TRndTextureProcedure_ProjectedDamage::PushInstruction(const TRndTextureProc
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1107ced0 ??_ETRndTextureProcedure_ProjectedDamage@@UAEPAXI@Z
-// FUNCTION: SHH 0x1107d7a0 ??_E?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x1107ced0 ??_ETRndTextureProcedure_ProjectedDamage@@UAEPAXI@Z // STUB: SHH360 0x828977e0
+// FUNCTION: SHH 0x1107d7a0 ??_E?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@UAEPAXI@Z // STUB: SHH360 0x82897050
 
-// FUNCTION: SHH 0x1107d050 ??0?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@QAE@XZ
-// FUNCTION: SHH 0x1107d0d0 ??1?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@UAE@XZ
-// FUNCTION: SHH 0x1107d1e0 ?Clear@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@QAEXXZ
-// FUNCTION: SHH 0x1107d280 ?OnHeapSwitch@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@UAEXXZ
-// FUNCTION: SHH 0x1107d2c0 ?OnHeapReset@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@UAEXXZ
-// FUNCTION: SHH 0x1107d3a0 ?Add@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@QAEHABVInstruction@TRndTextureProcedure_ProjectedDamage@@@Z
-// FUNCTION: SHH 0x1107d7e0 ?Expand@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@AAEXH@Z
-// FUNCTION: SHH 0x1107d880 ?MoveToNewBuffer@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@AAEXXZ
-// FUNCTION: SHH 0x1107d900 ?SetAllocLength@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@QAEXH@Z
-// FUNCTION: SHH 0x1107da60 ?Allocate@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@CAPAVInstruction@TRndTextureProcedure_ProjectedDamage@@H@Z
-// FUNCTION: SHH 0x1107dab0 ??$UninitializedCopy@PAVInstruction@TRndTextureProcedure_ProjectedDamage@@PAV12@@opt@@YAXPAVInstruction@TRndTextureProcedure_ProjectedDamage@@00@Z
-// FUNCTION: SHH 0x1107dc40 ?Erase@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@QAEXPAVInstruction@TRndTextureProcedure_ProjectedDamage@@0@Z
-// FUNCTION: SHH 0x1107dd50 ??$Move@PAVInstruction@TRndTextureProcedure_ProjectedDamage@@PAV12@@opt@@YAXPAVInstruction@TRndTextureProcedure_ProjectedDamage@@00@Z
+// FUNCTION: SHH 0x1107d050 ??0?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@QAE@XZ // STUB: SHH360 0x828956f8
+// FUNCTION: SHH 0x1107d0d0 ??1?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@UAE@XZ // STUB: SHH360 0x82896f28
+// FUNCTION: SHH 0x1107d1e0 ?Clear@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@QAEXXZ // STUB: SHH360 0x82896fa0
+// FUNCTION: SHH 0x1107d280 ?OnHeapSwitch@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@UAEXXZ // STUB: SHH360 0x82895750
+// FUNCTION: SHH 0x1107d2c0 ?OnHeapReset@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@UAEXXZ // STUB: SHH360 0x82896fe8
+// FUNCTION: SHH 0x1107d3a0 ?Add@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@QAEHABVInstruction@TRndTextureProcedure_ProjectedDamage@@@Z // STUB: SHH360 0x82897a60
+// FUNCTION: SHH 0x1107d7e0 ?Expand@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@AAEXH@Z // STUB: SHH360 0x828979b8
+// FUNCTION: SHH 0x1107d880 ?MoveToNewBuffer@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@AAEXXZ // STUB: SHH360 0x82897830
+// FUNCTION: SHH 0x1107d900 ?SetAllocLength@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@QAEXH@Z // STUB: SHH360 0x828978c0
+// FUNCTION: SHH 0x1107da60 ?Allocate@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@CAPAVInstruction@TRndTextureProcedure_ProjectedDamage@@H@Z // STUB: SHH360 0x828957a8
+// FUNCTION: SHH 0x1107dab0 ??$UninitializedCopy@PAVInstruction@TRndTextureProcedure_ProjectedDamage@@PAV12@@opt@@YAXPAVInstruction@TRndTextureProcedure_ProjectedDamage@@00@Z // STUB: SHH360 0x82897780
+// FUNCTION: SHH 0x1107dc40 ?Erase@?$TArray@VInstruction@TRndTextureProcedure_ProjectedDamage@@@@QAEXPAVInstruction@TRndTextureProcedure_ProjectedDamage@@0@Z // STUB: SHH360 0x82896108
+// FUNCTION: SHH 0x1107dd50 ??$Move@PAVInstruction@TRndTextureProcedure_ProjectedDamage@@PAV12@@opt@@YAXPAVInstruction@TRndTextureProcedure_ProjectedDamage@@00@Z // STUB: SHH360 0x828977b0
 
 

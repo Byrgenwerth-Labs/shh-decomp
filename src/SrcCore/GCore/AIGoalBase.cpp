@@ -39,13 +39,13 @@
 
 
 
-TAIGoalBase::TAIGoalBase() // FUNCTION: SHH 0x10685940
+TAIGoalBase::TAIGoalBase() // FUNCTION: SHH 0x10685940 // FUNCTION: SHH360 0x826320e8
 	: m_pAI(0), m_fGoalRelevance(0.0f), m_pGoalRecord(0), m_fNextRecalcTime(0.0), m_fActivationTime(0.0), m_bScripted(false), m_eGoalType(GOALTYPE_INVALID)
 {
 	TAIDatabaseMgr::GetInstance()->RegisterNotifyOnRefresh(this);
 }
 
-TAIGoalBase::~TAIGoalBase() // FUNCTION: SHH 0x10685a00
+TAIGoalBase::~TAIGoalBase() // FUNCTION: SHH 0x10685a00 // FUNCTION: SHH360 0x82632178
 {
 	TAIDatabaseMgr::GetInstance()->UnRegisterNotifyOnRefresh(this);
 }
@@ -58,12 +58,12 @@ TAIGoalBase::~TAIGoalBase() // FUNCTION: SHH 0x10685a00
 
 
 
-void TAIGoalBase::Save() // FUNCTION: SHH 0x10685a60
+void TAIGoalBase::Save() // FUNCTION: SHH 0x10685a60 // FUNCTION: SHH360 0x826321c8
 {
 
 }
 
-void TAIGoalBase::Load() // FUNCTION: SHH 0x10685a70
+void TAIGoalBase::Load() // FUNCTION: SHH 0x10685a70 // FUNCTION: SHH360 0x826321d0
 {
 
 }
@@ -76,7 +76,7 @@ void TAIGoalBase::Load() // FUNCTION: SHH 0x10685a70
 
 
 
-void TAIGoalBase::InitGoal(TAI* pAI, EAIGoalType eGoalType, TAIDB_GoalRecord* pRecord) // FUNCTION: SHH 0x10685a80
+void TAIGoalBase::InitGoal(TAI* pAI, EAIGoalType eGoalType, TAIDB_GoalRecord* pRecord) // FUNCTION: SHH 0x10685a80 // FUNCTION: SHH360 0x82632738
 {
 
 
@@ -107,7 +107,7 @@ void TAIGoalBase::InitGoal(TAI* pAI, EAIGoalType eGoalType, TAIDB_GoalRecord* pR
 
 
 
-void TAIGoalBase::TermGoal() // FUNCTION: SHH 0x10685b30
+void TAIGoalBase::TermGoal() // FUNCTION: SHH 0x10685b30 // FUNCTION: SHH360 0x82632830
 {
 
 
@@ -123,14 +123,14 @@ void TAIGoalBase::TermGoal() // FUNCTION: SHH 0x10685b30
 
 
 
-bool TAIGoalBase::GetReEvalOnSatisfaction() const // FUNCTION: SHH 0x10685ba0
+bool TAIGoalBase::GetReEvalOnSatisfaction() const // FUNCTION: SHH 0x10685ba0 // FUNCTION: SHH360 0x826321d8
 {
 	return m_pGoalRecord->bReEvalOnSatisfaction;
 }
 
 
 
-void TAIGoalBase::ActivateGoal() // FUNCTION: SHH 0x10685bc0
+void TAIGoalBase::ActivateGoal() // FUNCTION: SHH 0x10685bc0 // FUNCTION: SHH360 0x826321e8
 {
 	m_fActivationTime = TAITools::GetElapsedTime();
 
@@ -144,7 +144,7 @@ void TAIGoalBase::ActivateGoal() // FUNCTION: SHH 0x10685bc0
 
 
 
-void TAIGoalBase::DeactivateGoal() // FUNCTION: SHH 0x10685c10
+void TAIGoalBase::DeactivateGoal() // FUNCTION: SHH 0x10685c10 // FUNCTION: SHH360 0x82632238
 {
 	if (m_pGoalRecord->fFrequency > 0.0)
 	{
@@ -161,7 +161,7 @@ void TAIGoalBase::DeactivateGoal() // FUNCTION: SHH 0x10685c10
 
 
 
-void TAIGoalBase::SetNextRecalcTime() // FUNCTION: SHH 0x10685c90
+void TAIGoalBase::SetNextRecalcTime() // FUNCTION: SHH 0x10685c90 // FUNCTION: SHH360 0x826322b0
 {
 	if (m_pGoalRecord->fRecalcRateMax > 0.0)
 	{
@@ -171,14 +171,14 @@ void TAIGoalBase::SetNextRecalcTime() // FUNCTION: SHH 0x10685c90
 
 
 
-float TAIGoalBase::GetActivateChance() const // FUNCTION: SHH 0x10685cf0
+float TAIGoalBase::GetActivateChance() const // FUNCTION: SHH 0x10685cf0 // FUNCTION: SHH360 0x82632310
 {
 	return m_pGoalRecord->fActivateChance;
 }
 
 
 
-float TAIGoalBase::GetInterruptPriority() const // FUNCTION: SHH 0x10685d10
+float TAIGoalBase::GetInterruptPriority() const // FUNCTION: SHH 0x10685d10 // FUNCTION: SHH360 0x82632320
 {
 	return m_pGoalRecord->fInterruptPriority;
 }
@@ -188,7 +188,7 @@ float TAIGoalBase::GetInterruptPriority() const // FUNCTION: SHH 0x10685d10
 
 
 
-bool TAIGoalBase::BuildPlan() // FUNCTION: SHH 0x10685d30
+bool TAIGoalBase::BuildPlan() // FUNCTION: SHH 0x10685d30 // STUB: SHH360 0x82632330
 {
 
 
@@ -212,7 +212,7 @@ bool TAIGoalBase::BuildPlan() // FUNCTION: SHH 0x10685d30
 
 
 
-void TAIGoalBase::SetAIPlan(TAIPlan* pPlan) // FUNCTION: SHH 0x10685db0
+void TAIGoalBase::SetAIPlan(TAIPlan* pPlan) // FUNCTION: SHH 0x10685db0 // FUNCTION: SHH360 0x826323c8
 {
 	if (!pPlan)
 	{
@@ -231,7 +231,7 @@ void TAIGoalBase::SetAIPlan(TAIPlan* pPlan) // FUNCTION: SHH 0x10685db0
 
 
 
-void TAIGoalBase::ActivatePlan() // FUNCTION: SHH 0x10685de0
+void TAIGoalBase::ActivatePlan() // FUNCTION: SHH 0x10685de0 // FUNCTION: SHH360 0x826323e0
 {
 	TAIPlan* pPlan = m_pAI->GetPlan();
 	if (pPlan)
@@ -250,7 +250,7 @@ void TAIGoalBase::ActivatePlan() // FUNCTION: SHH 0x10685de0
 
 
 
-bool TAIGoalBase::UpdateGoal() // FUNCTION: SHH 0x10685e20
+bool TAIGoalBase::UpdateGoal() // FUNCTION: SHH 0x10685e20 // FUNCTION: SHH360 0x82632400
 {
 	TAIPlan* pPlan = m_pAI->GetPlan();
 	if (!pPlan)
@@ -286,7 +286,7 @@ bool TAIGoalBase::UpdateGoal() // FUNCTION: SHH 0x10685e20
 
 
 
-bool TAIGoalBase::IsPlanValid() // FUNCTION: SHH 0x10685e90
+bool TAIGoalBase::IsPlanValid() // FUNCTION: SHH 0x10685e90 // FUNCTION: SHH360 0x826324a0
 {
 	TAIPlan* pPlan = m_pAI->GetPlan();
 	if (!pPlan)
@@ -305,7 +305,7 @@ bool TAIGoalBase::IsPlanValid() // FUNCTION: SHH 0x10685e90
 
 
 
-void TAIGoalBase::ClearPlan() // FUNCTION: SHH 0x10685ed0
+void TAIGoalBase::ClearPlan() // FUNCTION: SHH 0x10685ed0 // FUNCTION: SHH360 0x826324c0
 {
 	m_pAI->SetPlan(0);
 }
@@ -319,7 +319,7 @@ void TAIGoalBase::ClearPlan() // FUNCTION: SHH 0x10685ed0
 
 
 
-bool TAIGoalBase::IsPlanInterruptible() // FUNCTION: SHH 0x10685ef0
+bool TAIGoalBase::IsPlanInterruptible() // FUNCTION: SHH 0x10685ef0 // FUNCTION: SHH360 0x826324d0
 {
 	TAIPlan* pPlan = m_pAI->GetPlan();
 	if (pPlan)
@@ -338,7 +338,7 @@ bool TAIGoalBase::IsPlanInterruptible() // FUNCTION: SHH 0x10685ef0
 
 
 
-TAIActionBase* TAIGoalBase::GetCurrentAction() // FUNCTION: SHH 0x10685f30
+TAIActionBase* TAIGoalBase::GetCurrentAction() // FUNCTION: SHH 0x10685f30 // FUNCTION: SHH360 0x826324f0
 {
 	TAIPlan* pPlan = m_pAI->GetPlan();
 	if (pPlan)
@@ -364,7 +364,7 @@ TAIActionBase* TAIGoalBase::GetCurrentAction() // FUNCTION: SHH 0x10685f30
 
 
 
-bool TAIGoalBase::IsAwarenessValid() // FUNCTION: SHH 0x10685f70
+bool TAIGoalBase::IsAwarenessValid() // FUNCTION: SHH 0x10685f70 // FUNCTION: SHH360 0x82632510
 {
 	EAIAwareness eCurrentAwareness = m_pAI->GetBrain()->Get_Awareness();
 
@@ -395,7 +395,7 @@ bool TAIGoalBase::IsAwarenessValid() // FUNCTION: SHH 0x10685f70
 
 
 
-bool TAIGoalBase::IsAggressionValid() // FUNCTION: SHH 0x10685fe0
+bool TAIGoalBase::IsAggressionValid() // FUNCTION: SHH 0x10685fe0 // FUNCTION: SHH360 0x82632558
 {
 	EAIAggressionLevel eCurrentAggression = m_pAI->GetBrain()->Get_AggressionLevel();
 	EAIAggressionLevel eMinAggression = TAITools::GetAggressionIndex(m_pGoalRecord->minAggression);
@@ -411,7 +411,7 @@ bool TAIGoalBase::IsAggressionValid() // FUNCTION: SHH 0x10685fe0
 	return true;
 }
 
-void TAIGoalBase::DebugText(TArray<TString>& text, TAI* pAI) const // FUNCTION: SHH 0x10686060
+void TAIGoalBase::DebugText(TArray<TString>& text, TAI* pAI) const // FUNCTION: SHH 0x10686060 // FUNCTION: SHH360 0x826328f0
 {
 	TString debugMsg;
 
@@ -430,7 +430,7 @@ void TAIGoalBase::DebugText(TArray<TString>& text, TAI* pAI) const // FUNCTION: 
 
 
 
-void TAIGoalBase::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x106860e0
+void TAIGoalBase::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x106860e0 // FUNCTION: SHH360 0x826325e0
 {
 	m_pGoalRecord = TAIDatabaseMgr::GetInstance()->GetGoalRecord(m_eGoalType);
 }
@@ -443,14 +443,14 @@ void TAIGoalBase::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x106860e0
 
 
 
-void TAIGoalBase::OnMapUnload() // FUNCTION: SHH 0x10686110
+void TAIGoalBase::OnMapUnload() // FUNCTION: SHH 0x10686110 // FUNCTION: SHH360 0x82632628
 {
 	m_fGoalRelevance = 0.0f;
 }
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10686370 ??_GTAIGoalBase@@UAEPAXI@Z
+// FUNCTION: SHH 0x10686370 ??_GTAIGoalBase@@UAEPAXI@Z // FUNCTION: SHH360 0x826326c0
 
-// FUNCTION: SHH 0x106863b0 ?At@?$TArray@W4EAISensorType@@@@QAEAAW4EAISensorType@@H@Z
+// FUNCTION: SHH 0x106863b0 ?At@?$TArray@W4EAISensorType@@@@QAEAAW4EAISensorType@@H@Z // FUNCTION: SHH360 0x82632638
 template EAISensorType& TArray<EAISensorType>::At(int);

@@ -19,7 +19,7 @@ enum StreamTriggerState
 
 struct ISilentHillStreamTrigger : public ITrigger
 {
-	INSTANCE_DECLARE(ISilentHillStreamTrigger, ITrigger, true) // FUNCTION: SHH 0x10ee1850 // FUNCTION: SHH 0x10ee1880 // FUNCTION: SHH 0x10ee1920 // FUNCTION: SHH 0x10ee1950 // FUNCTION: SHH 0x10ee1970
+	INSTANCE_DECLARE(ISilentHillStreamTrigger, ITrigger, true) // FUNCTION: SHH 0x10ee1850 // FUNCTION: SHH 0x10ee1880 // FUNCTION: SHH 0x10ee1920 // FUNCTION: SHH 0x10ee1950 // FUNCTION: SHH 0x10ee1970 // FUNCTION: SHH360 0x82ba38d0 // FUNCTION: SHH360 0x82ba3908 // FUNCTION: SHH360 0x82ba3998 // FUNCTION: SHH360 0x82ba38b8 // FUNCTION: SHH360 0x82ba38c8
 	ISilentHillStreamTrigger();
 	virtual bool Init();
 	virtual void Trigger();

@@ -44,7 +44,7 @@ struct TFXStripWaveDeformer
 	TVector m_upDir;
 protected:
 	float DeformSegment(TFXStripSegment& thisSeg, const TFXStripSegment& nextSeg, const TVector& up, float lenFromStart, float dirtyT, float totalTimeElapsed);
-	TVector CalcUp(const TVector& forward) { TVector side = (m_upDir % forward).Normal(); return (forward % side).Normal(); } // FUNCTION: SHH 0x110278d0
+	TVector CalcUp(const TVector& forward) { TVector side = (m_upDir % forward).Normal(); return (forward % side).Normal(); } // FUNCTION: SHH 0x110278d0 // FUNCTION: SHH360 0x8284dca0
 	TArray<TStripFXSineWave> m_waveList;
 
 

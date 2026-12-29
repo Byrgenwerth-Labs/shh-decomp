@@ -11,12 +11,12 @@
 
 
 
-TAnimPreviewData::TAnimPreviewData() // FUNCTION: SHH 0x10260c20
+TAnimPreviewData::TAnimPreviewData() // FUNCTION: SHH 0x10260c20 // FUNCTION: SHH360 0x82351338
 {
 	Clear();
 }
 
-void TAnimPreviewData::Clear() // FUNCTION: SHH 0x10260c70
+void TAnimPreviewData::Clear() // FUNCTION: SHH 0x10260c70 // FUNCTION: SHH360 0x823510f8
 {
 	m_strAnimPreview = "--idle--";
 	m_nAnimPreviewLength = 0;
@@ -26,7 +26,7 @@ void TAnimPreviewData::Clear() // FUNCTION: SHH 0x10260c70
 	m_nAnimPreviewMode = 0;
 }
 
-void TAnimPreviewData::Tick(float fElapsed) // FUNCTION: SHH 0x10260cd0
+void TAnimPreviewData::Tick(float fElapsed) // FUNCTION: SHH 0x10260cd0 // FUNCTION: SHH360 0x82351158
 {
 
 	m_fAnimPreviewElapsed += fElapsed * m_fAnimScaleSpeed;
@@ -40,13 +40,13 @@ void TAnimPreviewData::Tick(float fElapsed) // FUNCTION: SHH 0x10260cd0
 
 
 
-TAnimPreview::TAnimPreview() // FUNCTION: SHH 0x10260d90
+TAnimPreview::TAnimPreview() // FUNCTION: SHH 0x10260d90 // FUNCTION: SHH360 0x82351618
 {
 	m_nPreviewMode = 0;
 	m_bEnableAnimation = true;
 }
 
-void TAnimPreview::Tick(float fElapsed) // FUNCTION: SHH 0x10260df0
+void TAnimPreview::Tick(float fElapsed) // FUNCTION: SHH 0x10260df0 // FUNCTION: SHH360 0x82351248
 {
 	if (m_bEnableAnimation)
 	{
@@ -59,11 +59,11 @@ void TAnimPreview::Tick(float fElapsed) // FUNCTION: SHH 0x10260df0
 
 
 
-void TAnimPreview::Prop_Serialize(TScriptDef* pDef, const TString& scriptName) // FUNCTION: SHH 0x10260e40
+void TAnimPreview::Prop_Serialize(TScriptDef* pDef, const TString& scriptName) // FUNCTION: SHH 0x10260e40 // FUNCTION: SHH360 0x823513b0
 {
 	struct TInline
 	{
-		static int StringCompare(const TString* p1, const TString* p2) // FUNCTION: SHH 0x10261040
+		static int StringCompare(const TString* p1, const TString* p2) // FUNCTION: SHH 0x10261040 // FUNCTION: SHH360 0x82351278
 		{
 			return StrICmp(p1->GetBufPtr(), p2->GetBufPtr());
 		}
@@ -98,9 +98,9 @@ void TAnimPreview::Prop_Serialize(TScriptDef* pDef, const TString& scriptName) /
 	pDef->Prop_AddFlt("Animation preview speed", m_fAnimScaleSpeed, 0, 0.0f, 10.0f)->SetHelpText("Modifies the speed of animation playback");
 }
 
-// FUNCTION: SHH 0x102611f0 ??1TAnimPreviewData@@QAE@XZ
-// FUNCTION: SHH 0x10261210 ?Sort@?$TArray@UTString@@@@QAEXP6AHPBUTString@@0@Z@Z
-// FUNCTION: SHH 0x10261240 ?Sort@?$TArray@UTString@@@@QAEXHHP6AHPBUTString@@0@Z@Z
+// FUNCTION: SHH 0x102611f0 ??1TAnimPreviewData@@QAE@XZ // FUNCTION: SHH360 0x82351240
+// FUNCTION: SHH 0x10261210 ?Sort@?$TArray@UTString@@@@QAEXP6AHPBUTString@@0@Z@Z // FUNCTION: SHH360 0x823513a0
+// FUNCTION: SHH 0x10261240 ?Sort@?$TArray@UTString@@@@QAEXHHP6AHPBUTString@@0@Z@Z // FUNCTION: SHH360 0x82351288
 
 template void TArray<TString>::Sort(int (__cdecl*)(TString const*, TString const*));
 template void TArray<TString>::Sort(int, int, int (__cdecl*)(TString const*, TString const*));

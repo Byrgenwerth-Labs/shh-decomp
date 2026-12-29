@@ -18,7 +18,7 @@
 #include "../../../Slayer/StdGlobal/StdGlobalResource.h"
 #include "ICinematicsManager.h"
 #include "TInstRenderData.h"
-int TDirectorItem::TItemList::ChildIdx(IObject* pObject, const char* pszName) // FUNCTION: SHH 0x10761b90
+int TDirectorItem::TItemList::ChildIdx(IObject* pObject, const char* pszName) // FUNCTION: SHH 0x10761b90 // FUNCTION: SHH360 0x826cb300
 {
 	int nReturn = -1;
 
@@ -40,13 +40,13 @@ int TDirectorItem::TItemList::ChildIdx(IObject* pObject, const char* pszName) //
 	return nReturn;
 }
 
-void TDirectorItem::TItemList::RemoveChild(int nIndex) // FUNCTION: SHH 0x10761c20
+void TDirectorItem::TItemList::RemoveChild(int nIndex) // FUNCTION: SHH 0x10761c20 // FUNCTION: SHH360 0x826cd318
 {
 	delete (*this)[nIndex];
 	Remove(nIndex);
 }
 
-void TDirectorItem::TItemList::Init(TDirectorItem::TItemList& aRuntimeList) // FUNCTION: SHH 0x10761c90
+void TDirectorItem::TItemList::Init(TDirectorItem::TItemList& aRuntimeList) // FUNCTION: SHH 0x10761c90 // FUNCTION: SHH360 0x826cd3a0
 {
 	for (int ii = 0, nTotal = Length(); ii < nTotal; ++ii)
 	{
@@ -67,7 +67,7 @@ void TDirectorItem::TItemList::Init(TDirectorItem::TItemList& aRuntimeList) // F
 	}
 }
 
-void TDirectorItem::TItemList::Reorder(TDirectorItem* pItemChild, TDirectorItem* pItemAfter) // FUNCTION: SHH 0x10761d50
+void TDirectorItem::TItemList::Reorder(TDirectorItem* pItemChild, TDirectorItem* pItemAfter) // FUNCTION: SHH 0x10761d50 // STUB: SHH360 0x826ce8b8
 {
 	Remove(Idx(pItemChild));
 	InsertAtIndex(Idx(pItemAfter) + 1, pItemChild);
@@ -79,7 +79,7 @@ void TDirectorItem::TItemList::Reorder(TDirectorItem* pItemChild, TDirectorItem*
 
 
 
-TDirectorItem::TDirectorItem(IObject* pObject, const char* pszName) // FUNCTION: SHH 0x10761d90
+TDirectorItem::TDirectorItem(IObject* pObject, const char* pszName) // FUNCTION: SHH 0x10761d90 // FUNCTION: SHH360 0x826cccc0
 {
 	m_pObject = pObject;
 	m_strName = pszName;
@@ -88,7 +88,7 @@ TDirectorItem::TDirectorItem(IObject* pObject, const char* pszName) // FUNCTION:
 
 }
 
-TDirectorItem::TDirectorItem(const TDirectorItem& aItem) // FUNCTION: SHH 0x10761e80
+TDirectorItem::TDirectorItem(const TDirectorItem& aItem) // FUNCTION: SHH 0x10761e80 // FUNCTION: SHH360 0x826cf3a0
 {
 	m_pObject = aItem.m_pObject;
 	m_strName = aItem.m_strName;
@@ -100,11 +100,11 @@ TDirectorItem::TDirectorItem(const TDirectorItem& aItem) // FUNCTION: SHH 0x1076
 	Init();
 }
 
-TDirectorItem::~TDirectorItem() // FUNCTION: SHH 0x10761f70
+TDirectorItem::~TDirectorItem() // FUNCTION: SHH 0x10761f70 // FUNCTION: SHH360 0x826cc950
 {
 	ClearAndDelete(m_aItemList);
 }
-void TDirectorItem::Init() // FUNCTION: SHH 0x10761ff0
+void TDirectorItem::Init() // FUNCTION: SHH 0x10761ff0 // FUNCTION: SHH360 0x826cb3f0
 {
 	if (m_pObject && m_pObject->m_pCinematics)
 	{
@@ -115,7 +115,7 @@ void TDirectorItem::Init() // FUNCTION: SHH 0x10761ff0
 	}
 }
 
-TCinematic* TDirectorItem::GetCinematic() // FUNCTION: SHH 0x10762180
+TCinematic* TDirectorItem::GetCinematic() // FUNCTION: SHH 0x10762180 // FUNCTION: SHH360 0x826cb4e0
 {
 
 
@@ -138,7 +138,7 @@ TCinematic* TDirectorItem::GetCinematic() // FUNCTION: SHH 0x10762180
 	}
 	return pCinematic;
 }
-void TDirectorItem::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10762240
+void TDirectorItem::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10762240 // FUNCTION: SHH360 0x826ce940
 {
 	int nID;
 	if (!aArchive.IsReading())
@@ -163,7 +163,7 @@ void TDirectorItem::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10762240
 	aArchive << m_aItemList;
 }
 
-bool TDirectorItem::UpdateRefLinks(THash<unsigned char *>& aRefLinkHash, int nRefType) // FUNCTION: SHH 0x10762340
+bool TDirectorItem::UpdateRefLinks(THash<unsigned char *>& aRefLinkHash, int nRefType) // FUNCTION: SHH 0x10762340 // FUNCTION: SHH360 0x826cd4f8
 {
 	bool bReturn = false;
 
@@ -213,7 +213,7 @@ bool TDirectorItem::UpdateRefLinks(THash<unsigned char *>& aRefLinkHash, int nRe
 	return bReturn;
 }
 
-bool TDirectorItem::IsRef(unsigned char* nRef, int nRefType) // FUNCTION: SHH 0x10762470
+bool TDirectorItem::IsRef(unsigned char* nRef, int nRefType) // FUNCTION: SHH 0x10762470 // FUNCTION: SHH360 0x826cb580
 {
 	bool bReturn = false;
 
@@ -242,7 +242,7 @@ bool TDirectorItem::IsRef(unsigned char* nRef, int nRefType) // FUNCTION: SHH 0x
 	return bReturn;
 }
 
-bool TDirectorItem::UpdateRef(unsigned char* nRefOld, unsigned char* nRefNew, int nRefType) // FUNCTION: SHH 0x10762520
+bool TDirectorItem::UpdateRef(unsigned char* nRefOld, unsigned char* nRefNew, int nRefType) // FUNCTION: SHH 0x10762520 // FUNCTION: SHH360 0x826cd5d0
 {
 
 
@@ -286,7 +286,7 @@ bool TDirectorItem::UpdateRef(unsigned char* nRefOld, unsigned char* nRefNew, in
 }
 
 
-void TDirectorItem::AccumulateRef(TArray<unsigned char *>& aRefArray, int nRefType) // FUNCTION: SHH 0x107626f0
+void TDirectorItem::AccumulateRef(TArray<unsigned char *>& aRefArray, int nRefType) // FUNCTION: SHH 0x107626f0 // FUNCTION: SHH360 0x826cea50
 {
 	if (nRefType == 1) // ertiInstance
 	{
@@ -303,7 +303,7 @@ void TDirectorItem::AccumulateRef(TArray<unsigned char *>& aRefArray, int nRefTy
 	}
 }
 
-void TDirectorItem::UpdateCinematicTree() // FUNCTION: SHH 0x107627d0
+void TDirectorItem::UpdateCinematicTree() // FUNCTION: SHH 0x107627d0 // FUNCTION: SHH360 0x826cf0a8
 {
 	if (m_pObject)
 	{
@@ -348,7 +348,7 @@ void TDirectorItem::UpdateCinematicTree() // FUNCTION: SHH 0x107627d0
 
 
 
-void TDirectorItem::Run(float fTime) // FUNCTION: SHH 0x107629b0
+void TDirectorItem::Run(float fTime) // FUNCTION: SHH 0x107629b0 // FUNCTION: SHH360 0x826cb620
 {
 	IObject* pObject = m_pObject;
 	float fCurrentTime = pObject->Cine_GetTime();
@@ -380,7 +380,7 @@ void TDirectorItem::Run(float fTime) // FUNCTION: SHH 0x107629b0
 
 
 
-TArchive& operator<<(TArchive& aArchive, TDirectorItem*& pItem) // FUNCTION: SHH 0x10762b10
+TArchive& operator<<(TArchive& aArchive, TDirectorItem*& pItem) // FUNCTION: SHH 0x10762b10 // FUNCTION: SHH360 0x826ccd78
 {
 	if (aArchive.IsReading())
 	{
@@ -399,7 +399,7 @@ TArchive& operator<<(TArchive& aArchive, TDirectorItem*& pItem) // FUNCTION: SHH
 
 
 
-void TDirectorItemListImpl::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10762bc0
+void TDirectorItemListImpl::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10762bc0 // FUNCTION: SHH360 0x826cebb0
 {
 	if (aArchive.IsReading())
 	{
@@ -412,7 +412,7 @@ void TDirectorItemListImpl::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x107
 
 }
 
-void TDirectorItemListImpl::UpdateRefLinks(THash<unsigned char *>& aRefLinkHash, int nRefType) // FUNCTION: SHH 0x10762c10
+void TDirectorItemListImpl::UpdateRefLinks(THash<unsigned char *>& aRefLinkHash, int nRefType) // FUNCTION: SHH 0x10762c10 // FUNCTION: SHH360 0x826cd728
 {
 	for (int ii = Length() - 1; ii >= 0; --ii)
 	{
@@ -425,7 +425,7 @@ void TDirectorItemListImpl::UpdateRefLinks(THash<unsigned char *>& aRefLinkHash,
 	}
 }
 
-bool TDirectorItemListImpl::IsRef(unsigned char* nRef, int nRefType) // FUNCTION: SHH 0x10762c80
+bool TDirectorItemListImpl::IsRef(unsigned char* nRef, int nRefType) // FUNCTION: SHH 0x10762c80 // FUNCTION: SHH360 0x826cb730
 {
 	bool bReturn = false;
 
@@ -441,7 +441,7 @@ bool TDirectorItemListImpl::IsRef(unsigned char* nRef, int nRefType) // FUNCTION
 	return bReturn;
 }
 
-void TDirectorItemListImpl::UpdateRef(unsigned char* nRefOld, unsigned char* nRefNew, int nRefType) // FUNCTION: SHH 0x10762d00
+void TDirectorItemListImpl::UpdateRef(unsigned char* nRefOld, unsigned char* nRefNew, int nRefType) // FUNCTION: SHH 0x10762d00 // FUNCTION: SHH360 0x826cd8a8
 {
 	for (int ii = Length() - 1; ii >= 0; --ii)
 	{
@@ -452,7 +452,7 @@ void TDirectorItemListImpl::UpdateRef(unsigned char* nRefOld, unsigned char* nRe
 	}
 }
 
-void TDirectorItemListImpl::AccumulateRef(TArray<unsigned char *>& aRefArray, int nRefType) // FUNCTION: SHH 0x10762d80
+void TDirectorItemListImpl::AccumulateRef(TArray<unsigned char *>& aRefArray, int nRefType) // FUNCTION: SHH 0x10762d80 // FUNCTION: SHH360 0x826cb818
 {
 	for (int ii = 0, iTotal = Length(); ii < iTotal; ++ii)
 	{
@@ -466,7 +466,7 @@ void TDirectorItemListImpl::AccumulateRef(TArray<unsigned char *>& aRefArray, in
 
 
 
-INSTANCE_IMPLEMENT(IDirector, IStreamedCinematicManager) // FUNCTION: SHH 0x10762de0 // FUNCTION: SHH 0x10762df0 // FUNCTION: SHH 0x10762e00 // FUNCTION: SHH 0x10762e10 // FUNCTION: SHH 0x10762e20
+INSTANCE_IMPLEMENT(IDirector, IStreamedCinematicManager) // FUNCTION: SHH 0x10762de0 // FUNCTION: SHH 0x10762df0 // FUNCTION: SHH 0x10762e00 // FUNCTION: SHH 0x10762e10 // FUNCTION: SHH 0x10762e20 // FUNCTION: SHH360 0x826ca300 // FUNCTION: SHH360 0x826ca310 // STUB: SHH360 0x826ca320 // FUNCTION: SHH360 0x826ca328 // STUB: SHH360 0x826ca338
 
 
 
@@ -500,7 +500,7 @@ INSTANCE_IMPLEMENT(IDirector, IStreamedCinematicManager) // FUNCTION: SHH 0x1076
 
 
 
-IDirector::IDirector() // FUNCTION: SHH 0x10762e60
+IDirector::IDirector() // FUNCTION: SHH 0x10762e60 // STUB: SHH360 0x826cda30
 {
 	m_bDirectChildren = true;
 	m_bElapseToEndNextTick = false;
@@ -525,12 +525,12 @@ IDirector::IDirector() // FUNCTION: SHH 0x10762e60
 	Sleep_Allow(false);
 }
 
-IDirector::~IDirector() // FUNCTION: SHH 0x107631e0
+IDirector::~IDirector() // FUNCTION: SHH 0x107631e0 // STUB: SHH360 0x826cde98
 {
 	ClearAndDelete(m_aItemList);
 }
 
-bool IDirector::Init() // FUNCTION: SHH 0x107632c0
+bool IDirector::Init() // FUNCTION: SHH 0x107632c0 // STUB: SHH360 0x826cdf08
 {
 	UpdateCinematicTree();
 
@@ -612,7 +612,7 @@ void IDirector::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTIO
 
 static const char* s_aszCineStateNames[] = { "CINESTATE_STOP", "CINESTATE_PLAY", "CINESTATE_RESUME" };
 
-void IDirector::Prop_Serialize() // FUNCTION: SHH 0x10763600
+void IDirector::Prop_Serialize() // FUNCTION: SHH 0x10763600 // STUB: SHH360 0x826cec68
 {
 	IStreamedCinematicManager::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddBool("Play If Player Is Dead?", m_playIfPlayerIsDead, 0)->SetHelpText("If true, the cinematic will play even if the player is dead");
@@ -633,7 +633,7 @@ void IDirector::Prop_Serialize() // FUNCTION: SHH 0x10763600
 	GetClassScriptDef()->Prop_AddDrp("State When UnTriggered", *(unsigned int*)&m_eStateWhenUntriggered, 0, s_aszCineStateNames, 3);
 }
 
-void IDirector::Trigger() // FUNCTION: SHH 0x10763a20
+void IDirector::Trigger() // FUNCTION: SHH 0x10763a20 // STUB: SHH360 0x826ca368
 {
 	if (!m_playIfPlayerIsDead && TGO::GetPlayer() && TGO::GetPlayer()->m_health.current <= 0.0f)
 	{
@@ -664,13 +664,13 @@ void IDirector::Trigger() // FUNCTION: SHH 0x10763a20
 		Warning(WARNING_LevelDesign, TString("IDirector triggered but it has no cinematics"));
 	}
 }
-void IDirector::UnTrigger() // FUNCTION: SHH 0x10763cb0
+void IDirector::UnTrigger() // FUNCTION: SHH 0x10763cb0 // STUB: SHH360 0x826ca530
 {
 	IObject::UnTrigger();
 	Cine_Play(m_eStateWhenUntriggered, false);
 }
 
-void IDirector::StartRunning(TDirectorItem* pItem, float fSplitTime) // FUNCTION: SHH 0x10763ce0
+void IDirector::StartRunning(TDirectorItem* pItem, float fSplitTime) // FUNCTION: SHH 0x10763ce0 // FUNCTION: SHH360 0x826cb8e0
 {
 	fSplitTime = MMax(pItem->GetObject()->Cine_GetTime(), fSplitTime);
 
@@ -678,12 +678,12 @@ void IDirector::StartRunning(TDirectorItem* pItem, float fSplitTime) // FUNCTION
 	pItem->GetObject()->Cine_SetTime(fSplitTime);
 }
 
-void IDirector::StopRunning(TDirectorItem* pItem, float fSplitTime) // FUNCTION: SHH 0x10763d80
+void IDirector::StopRunning(TDirectorItem* pItem, float fSplitTime) // FUNCTION: SHH 0x10763d80 // FUNCTION: SHH360 0x826cb950
 {
 	pItem->Run(fSplitTime);
 }
 
-void IDirector::Cine_Tick(float fElapsed) // FUNCTION: SHH 0x10763da0
+void IDirector::Cine_Tick(float fElapsed) // FUNCTION: SHH 0x10763da0 // STUB: SHH360 0x826cb958
 {
 	if (m_bDirectChildren)
 	{
@@ -850,7 +850,7 @@ void IDirector::Cine_Tick(float fElapsed) // FUNCTION: SHH 0x10763da0
 
 
 
-float IDirector::GetLastEventTime() // FUNCTION: SHH 0x107642c0 (x87 divide operand order)
+float IDirector::GetLastEventTime() // FUNCTION: SHH 0x107642c0 (x87 divide operand order) // STUB: SHH360 0x826ca578
 {
 
 
@@ -876,7 +876,7 @@ float IDirector::GetLastEventTime() // FUNCTION: SHH 0x107642c0 (x87 divide oper
 	return TTickTime::TicksToTime(GetStreamedCinematicLength());
 }
 
-void IDirector::ElapseToEnd() // FUNCTION: SHH 0x107642f0
+void IDirector::ElapseToEnd() // FUNCTION: SHH 0x107642f0 // STUB: SHH360 0x826ca5d8
 {
 
 
@@ -891,7 +891,7 @@ void IDirector::ElapseToEnd() // FUNCTION: SHH 0x107642f0
 		m_pStreamingCinToSkipIfSkipped->m_abortedCinematicByPredecessor = true;
 }
 
-void IDirector::Event_CineStart(IStreamedCinematicManager* cine) // FUNCTION: SHH 0x10764340
+void IDirector::Event_CineStart(IStreamedCinematicManager* cine) // FUNCTION: SHH 0x10764340 // STUB: SHH360 0x826cdfd0
 {
 	if (m_bDirectChildren)
 	{
@@ -931,7 +931,7 @@ void IDirector::Event_CineStart(IStreamedCinematicManager* cine) // FUNCTION: SH
 	m_played = true;
 	IObject::Event_CineStart(cine);
 }
-void IDirector::Event_CineEnd() // FUNCTION: SHH 0x10764560
+void IDirector::Event_CineEnd() // FUNCTION: SHH 0x10764560 // STUB: SHH360 0x826cbd18
 {
 	if (m_bDirectChildren)
 	{
@@ -959,7 +959,7 @@ void IDirector::Event_CineEnd() // FUNCTION: SHH 0x10764560
 	m_isPlaying = false;
 }
 
-bool IDirector::Cine_IsEventTypeSupported(int nType) // FUNCTION: SHH 0x107646a0
+bool IDirector::Cine_IsEventTypeSupported(int nType) // FUNCTION: SHH 0x107646a0 // FUNCTION: SHH360 0x826ca608
 {
 	bool bReturn = false;
 
@@ -981,7 +981,7 @@ bool IDirector::Cine_IsEventTypeSupported(int nType) // FUNCTION: SHH 0x107646a0
 	return bReturn;
 }
 
-bool IDirector::Cine_IsFinished() // FUNCTION: SHH 0x10764700
+bool IDirector::Cine_IsFinished() // FUNCTION: SHH 0x10764700 // STUB: SHH360 0x826cbe98
 {
 
 
@@ -1011,13 +1011,13 @@ bool IDirector::Cine_IsFinished() // FUNCTION: SHH 0x10764700
 
 
 
-float IDirector::Cine_GetLastEventTime() // FUNCTION: SHH 0x10764800
+float IDirector::Cine_GetLastEventTime() // FUNCTION: SHH 0x10764800 // STUB: SHH360 0x826ca648
 {
 	return GetLastEventTime();
 }
 
 
-void IDirector::UpdateCinematicTree() // FUNCTION: SHH 0x10764820
+void IDirector::UpdateCinematicTree() // FUNCTION: SHH 0x10764820 // STUB: SHH360 0x826cf2f0
 {
 	for (int ii = 0, iTotal = m_aItemList.Length(); ii < iTotal; ++ii)
 	{
@@ -1025,12 +1025,12 @@ void IDirector::UpdateCinematicTree() // FUNCTION: SHH 0x10764820
 	}
 }
 
-TDirectorItem::TItemList& IDirector::GetItemList(TDirectorItem* pItem) // FUNCTION: SHH 0x10764880
+TDirectorItem::TItemList& IDirector::GetItemList(TDirectorItem* pItem) // FUNCTION: SHH 0x10764880 // STUB: SHH360 0x826ca658
 {
 	return pItem ? pItem->GetItemList() : m_aItemList;
 }
 
-TDirectorItem* IDirector::AddCinematicItem(TDirectorItem* pItem, const char* pszName, IObject* pObject, TDirectorItem* pItemAfter) // FUNCTION: SHH 0x107648c0
+TDirectorItem* IDirector::AddCinematicItem(TDirectorItem* pItem, const char* pszName, IObject* pObject, TDirectorItem* pItemAfter) // FUNCTION: SHH 0x107648c0 // STUB: SHH360 0x826cef28
 {
 	TDirectorItem* pReturn = new TDirectorItem(pObject, pszName);
 	TDirectorItem::TItemList& aList = GetItemList(pItem);
@@ -1040,7 +1040,7 @@ TDirectorItem* IDirector::AddCinematicItem(TDirectorItem* pItem, const char* psz
 	return pReturn;
 }
 
-void IDirector::RemoveCinematicItem(TDirectorItem* pItemParent, TDirectorItem* pItem) // FUNCTION: SHH 0x10764980
+void IDirector::RemoveCinematicItem(TDirectorItem* pItemParent, TDirectorItem* pItem) // FUNCTION: SHH 0x10764980 // STUB: SHH360 0x826ce158
 {
 	GetItemList(pItemParent).RemoveChild(GetItemList(pItemParent).Idx(pItem));
 }
@@ -1050,7 +1050,7 @@ void IDirector::SlayEd_Init() // FUNCTION: SHH 0x10763370
 	UpdateCinematicTree();
 }
 
-void IDirector::Tick(const TGTickParams& params) // FUNCTION: SHH 0x107649d0
+void IDirector::Tick(const TGTickParams& params) // FUNCTION: SHH 0x107649d0 // STUB: SHH360 0x826ce1e8
 {
 	if (m_bFadeOnEnd)
 	{
@@ -1112,7 +1112,7 @@ void IDirector::Tick(const TGTickParams& params) // FUNCTION: SHH 0x107649d0
 	IStreamedCinematicManager::Tick(params);
 }
 
-void IDirector::StopStreamedCinematic(bool skipAll, bool allowLoop, bool bDeleting) // FUNCTION: SHH 0x10764fc0
+void IDirector::StopStreamedCinematic(bool skipAll, bool allowLoop, bool bDeleting) // FUNCTION: SHH 0x10764fc0 // STUB: SHH360 0x826cbf90
 {
 	if (m_bFadeOnEnd && HasCinematic() && IsPlaying() && !m_bIsFadingOnEnd && !m_looping && !m_pCinematics->IsLooping() && !m_skipStream)
 	{
@@ -1130,25 +1130,25 @@ void IDirector::StopStreamedCinematic(bool skipAll, bool allowLoop, bool bDeleti
 	IStreamedCinematicManager::StopStreamedCinematic(skipAll, allowLoop, bDeleting);
 }
 
-// FUNCTION: SHH 0x107662c0 ??0?$TArray@PAUTDirectorItem@@@@QAE@XZ
-// FUNCTION: SHH 0x10766340 ??1?$TArray@PAUTDirectorItem@@@@UAE@XZ
-// FUNCTION: SHH 0x10766510 ?Clear@?$TArray@PAUTDirectorItem@@@@QAEXXZ
-// FUNCTION: SHH 0x10766590 ?OnHeapSwitch@?$TArray@PAUTDirectorItem@@@@UAEXXZ
-// FUNCTION: SHH 0x107665d0 ?OnHeapReset@?$TArray@PAUTDirectorItem@@@@UAEXXZ
-// FUNCTION: SHH 0x10766690 ?Add@?$TArray@PAUTDirectorItem@@@@QAEHABQAUTDirectorItem@@@Z
-// FUNCTION: SHH 0x107667f0 ?InsertAtIndex@?$TArray@PAUTDirectorItem@@@@QAEXHABQAUTDirectorItem@@@Z
-// FUNCTION: SHH 0x107668f0 ?Remove@?$TArray@PAUTDirectorItem@@@@QAE_NH@Z
-// FUNCTION: SHH 0x10766960 ?Idx@?$TArray@PAUTDirectorItem@@@@QBEHABQAUTDirectorItem@@@Z
-// FUNCTION: SHH 0x10766e40 ??_G?$TArray@PAUTDirectorItem@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10767630 ?Reset@?$TArray@PAUTDirectorItem@@@@QAEXXZ
-// FUNCTION: SHH 0x107676e0 ?SetLength@?$TArray@PAUTDirectorItem@@@@QAEXHABQAUTDirectorItem@@@Z
-// FUNCTION: SHH 0x107677e0 ?At@?$TArray@PAUTDirectorItem@@@@QAEAAPAUTDirectorItem@@H@Z
-// FUNCTION: SHH 0x10767c20 ?Erase@?$TArray@PAUTDirectorItem@@@@QAEXPAPAUTDirectorItem@@0@Z
-// FUNCTION: SHH 0x10767d00 ?Expand@?$TArray@PAUTDirectorItem@@@@AAEXH@Z
-// FUNCTION: SHH 0x10767da0 ?MoveToNewBuffer@?$TArray@PAUTDirectorItem@@@@AAEXXZ
-// FUNCTION: SHH 0x10767f10 ?SetAllocLength@?$TArray@PAUTDirectorItem@@@@QAEXH@Z
-// FUNCTION: SHH 0x107680c0 ?Allocate@?$TArray@PAUTDirectorItem@@@@CAPAPAUTDirectorItem@@H@Z
-// FUNCTION: SHH 0x10768110 ??$Add@PBQAUTDirectorItem@@@?$TArray@PAUTDirectorItem@@@@QAEXPBQAUTDirectorItem@@0@Z
+// FUNCTION: SHH 0x107662c0 ??0?$TArray@PAUTDirectorItem@@@@QAE@XZ // FUNCTION: SHH360 0x826ca7e0
+// FUNCTION: SHH 0x10766340 ??1?$TArray@PAUTDirectorItem@@@@UAE@XZ // FUNCTION: SHH360 0x826cc120
+// FUNCTION: SHH 0x10766510 ?Clear@?$TArray@PAUTDirectorItem@@@@QAEXXZ // FUNCTION: SHH360 0x826cc198
+// FUNCTION: SHH 0x10766590 ?OnHeapSwitch@?$TArray@PAUTDirectorItem@@@@UAEXXZ // FUNCTION: SHH360 0x826ca838
+// FUNCTION: SHH 0x107665d0 ?OnHeapReset@?$TArray@PAUTDirectorItem@@@@UAEXXZ // FUNCTION: SHH360 0x826cc1e0
+// FUNCTION: SHH 0x10766690 ?Add@?$TArray@PAUTDirectorItem@@@@QAEHABQAUTDirectorItem@@@Z // FUNCTION: SHH360 0x826cce88
+// FUNCTION: SHH 0x107667f0 ?InsertAtIndex@?$TArray@PAUTDirectorItem@@@@QAEXHABQAUTDirectorItem@@@Z // FUNCTION: SHH360 0x826ce5b0
+// FUNCTION: SHH 0x107668f0 ?Remove@?$TArray@PAUTDirectorItem@@@@QAE_NH@Z // FUNCTION: SHH360 0x826cca70
+// FUNCTION: SHH 0x10766960 ?Idx@?$TArray@PAUTDirectorItem@@@@QBEHABQAUTDirectorItem@@@Z // FUNCTION: SHH360 0x826ca860
+// FUNCTION: SHH 0x10766e40 ??_G?$TArray@PAUTDirectorItem@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826cc490
+// FUNCTION: SHH 0x10767630 ?Reset@?$TArray@PAUTDirectorItem@@@@QAEXXZ // FUNCTION: SHH360 0x826cc5a8
+// FUNCTION: SHH 0x107676e0 ?SetLength@?$TArray@PAUTDirectorItem@@@@QAEXHABQAUTDirectorItem@@@Z // FUNCTION: SHH360 0x826cd0d0
+// FUNCTION: SHH 0x107677e0 ?At@?$TArray@PAUTDirectorItem@@@@QAEAAPAUTDirectorItem@@H@Z // FUNCTION: SHH360 0x826ca920
+// FUNCTION: SHH 0x10767c20 ?Erase@?$TArray@PAUTDirectorItem@@@@QAEXPAPAUTDirectorItem@@0@Z // FUNCTION: SHH360 0x826cc610
+// FUNCTION: SHH 0x10767d00 ?Expand@?$TArray@PAUTDirectorItem@@@@AAEXH@Z // STUB: SHH360 0x826ccba0
+// FUNCTION: SHH 0x10767da0 ?MoveToNewBuffer@?$TArray@PAUTDirectorItem@@@@AAEXXZ // FUNCTION: SHH360 0x826cc6b8
+// FUNCTION: SHH 0x10767f10 ?SetAllocLength@?$TArray@PAUTDirectorItem@@@@QAEXH@Z // FUNCTION: SHH360 0x826cc788
+// FUNCTION: SHH 0x107680c0 ?Allocate@?$TArray@PAUTDirectorItem@@@@CAPAPAUTDirectorItem@@H@Z // FUNCTION: SHH360 0x826ca9b0
+// FUNCTION: SHH 0x10768110 ??$Add@PBQAUTDirectorItem@@@?$TArray@PAUTDirectorItem@@@@QAEXPBQAUTDirectorItem@@0@Z // FUNCTION: SHH360 0x826cd2d8
 
 template TArray<TDirectorItem*>::TArray();
 template TArray<TDirectorItem*>::~TArray();
@@ -1168,63 +1168,63 @@ template void TArray<TDirectorItem*>::MoveToNewBuffer();
 template void TArray<TDirectorItem*>::SetAllocLength(int);
 template TDirectorItem** TArray<TDirectorItem*>::Allocate(int);
 template void TArray<TDirectorItem*>::Add<TDirectorItem* const*>(TDirectorItem* const*, TDirectorItem* const*);
-// FUNCTION: SHH 0x10768150 ?Clear@?$THash@PAUTDirectorItem@@@@QAEXXZ
+// FUNCTION: SHH 0x10768150 ?Clear@?$THash@PAUTDirectorItem@@@@QAEXXZ // FUNCTION: SHH360 0x826cb210
 template void THash<TDirectorItem*>::Clear();
-// FUNCTION: SHH 0x107681f0 ?FreeNode@?$THash@PAUTDirectorItem@@@@IAEXPAUTHashNode@1@@Z
+// FUNCTION: SHH 0x107681f0 ?FreeNode@?$THash@PAUTDirectorItem@@@@IAEXPAUTHashNode@1@@Z // FUNCTION: SHH360 0x826caa30
 template void THash<TDirectorItem*>::FreeNode(THash<TDirectorItem*>::THashNode*);
-// FUNCTION: SHH 0x107678d0 ?Add@?$TArray@PAUTDirectorItem@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x107678d0 ?Add@?$TArray@PAUTDirectorItem@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x826ce850
 template void TArray<TDirectorItem*>::Add(TArray<TDirectorItem*> const&);
-// FUNCTION: SHH 0x10766430 ??4?$TArray@PAUTDirectorItem@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10766430 ??4?$TArray@PAUTDirectorItem@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x826cefe8
 template TArray<TDirectorItem*>& TArray<TDirectorItem*>::operator=(TArray<TDirectorItem*> const&);
 
-// FUNCTION: SHH 0x107669c0 ??$ClearAndDelete@UTItemList@TDirectorItem@@@@YAXAAUTItemList@TDirectorItem@@@Z
+// FUNCTION: SHH 0x107669c0 ??$ClearAndDelete@UTItemList@TDirectorItem@@@@YAXAAUTItemList@TDirectorItem@@@Z // FUNCTION: SHH360 0x826cc248
 template void ClearAndDelete<TDirectorItem::TItemList>(TDirectorItem::TItemList&);
 
-// FUNCTION: SHH 0x10766bc0 ??$ClearAndDelete@UTDirectorItemListImpl@@@@YAXAAUTDirectorItemListImpl@@@Z
+// FUNCTION: SHH 0x10766bc0 ??$ClearAndDelete@UTDirectorItemListImpl@@@@YAXAAUTDirectorItemListImpl@@@Z // FUNCTION: SHH360 0x826ccf68
 template void ClearAndDelete<TDirectorItemListImpl>(TDirectorItemListImpl&);
-// FUNCTION: SHH 0x10768280 ?CreateInstance@?$TScriptDefTemplate@UIDirector@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10768280 ?CreateInstance@?$TScriptDefTemplate@UIDirector@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826ca6b8
 template IInstance* TScriptDefTemplate<IDirector>::CreateInstance();
-// FUNCTION: SHH 0x10768400 ?GetTypeInfo@?$TScriptDefTemplate@UIDirector@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10768400 ?GetTypeInfo@?$TScriptDefTemplate@UIDirector@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826caad8
 template TTypeInfoPrim TScriptDefTemplate<IDirector>::GetTypeInfo();
-// FUNCTION: SHH 0x10768430 ?CreateDefaultInstance@?$TScriptDefTemplate@UIDirector@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10768430 ?CreateDefaultInstance@?$TScriptDefTemplate@UIDirector@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826ce4b8
 template IInstance* TScriptDefTemplate<IDirector>::CreateDefaultInstance();
 
-// FUNCTION: SHH 0x10766ca0 ??$Prop_AddData@UTDirectorItemListImpl@@@TPropertySystem@@QAEPAUTProperty@@PBDAAUTDirectorItemListImpl@@G@Z
+// FUNCTION: SHH 0x10766ca0 ??$Prop_AddData@UTDirectorItemListImpl@@@TPropertySystem@@QAEPAUTProperty@@PBDAAUTDirectorItemListImpl@@G@Z // STUB: SHH360 0x826cc390
 template TProperty* TPropertySystem::Prop_AddData<TDirectorItemListImpl>(const char*, TDirectorItemListImpl&, unsigned short);
-// FUNCTION: SHH 0x10766e80 ?GetTypeInfo@?$TProperty_Data@UTDirectorItemListImpl@@@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10766eb0 ?IsTypeOf@?$TProperty_Data@UTDirectorItemListImpl@@@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10766f30 ?GetParentTypeInfo@?$TProperty_Data@UTDirectorItemListImpl@@@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10766f60 ?GetTypeName@?$TProperty_Data@UTDirectorItemListImpl@@@@UAEPBDXZ
-// FUNCTION: SHH 0x10766f80 ??1?$TProperty_Data@UTDirectorItemListImpl@@@@UAE@XZ
-// FUNCTION: SHH 0x10766fb0 ?NewProperty@?$TProperty_Data@UTDirectorItemListImpl@@@@UBEPAUTProperty@@XZ
-// FUNCTION: SHH 0x10767060 ?GetPropType@?$TProperty_Data@UTDirectorItemListImpl@@@@UBEIXZ
-// FUNCTION: SHH 0x10767080 ?GetPropTypeName@?$TProperty_Data@UTDirectorItemListImpl@@@@UBEPBDXZ
+// FUNCTION: SHH 0x10766e80 ?GetTypeInfo@?$TProperty_Data@UTDirectorItemListImpl@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826cc4e0
+// FUNCTION: SHH 0x10766eb0 ?IsTypeOf@?$TProperty_Data@UTDirectorItemListImpl@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826cc518
+// FUNCTION: SHH 0x10766f30 ?GetParentTypeInfo@?$TProperty_Data@UTDirectorItemListImpl@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826caf98
+// FUNCTION: SHH 0x10766f60 ?GetTypeName@?$TProperty_Data@UTDirectorItemListImpl@@@@UAEPBDXZ // FUNCTION: SHH360 0x826cab58
+// FUNCTION: SHH 0x10766f80 ??1?$TProperty_Data@UTDirectorItemListImpl@@@@UAE@XZ // FUNCTION: SHH360 0x826cafd0
+// FUNCTION: SHH 0x10766fb0 ?NewProperty@?$TProperty_Data@UTDirectorItemListImpl@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x826cafe0
+// FUNCTION: SHH 0x10767060 ?GetPropType@?$TProperty_Data@UTDirectorItemListImpl@@@@UBEIXZ // FUNCTION: SHH360 0x826cab68
+// FUNCTION: SHH 0x10767080 ?GetPropTypeName@?$TProperty_Data@UTDirectorItemListImpl@@@@UBEPBDXZ // FUNCTION: SHH360 0x826cab70
 
-// FUNCTION: SHH 0x107671a0 ?GetString@?$TProperty_Data@UTDirectorItemListImpl@@@@UBE?AUTString@@QAXF@Z
-// FUNCTION: SHH 0x107671e0 ?GetListLength@?$TProperty_Data@UTDirectorItemListImpl@@@@UBEHQAX@Z
-// FUNCTION: SHH 0x107672f0 ?GetValue@?$TProperty_Data@UTDirectorItemListImpl@@@@MBEAAUTDirectorItemListImpl@@QAXF@Z
-// FUNCTION: SHH 0x10767410 ?Serialize@?$TProperty_Data@UTDirectorItemListImpl@@@@MAEXAAUTArchive@@PAX1F@Z
-// FUNCTION: SHH 0x10767480 ?Constrain@?$TProperty_Data@UTDirectorItemListImpl@@@@MAEXPAXF@Z
-// FUNCTION: SHH 0x10767490 ?UpdateRefLinks@?$TProperty_Data@UTDirectorItemListImpl@@@@MAEXQAXAAU?$THash@PAE@@H@Z
-// FUNCTION: SHH 0x107674e0 ?IsRef@?$TProperty_Data@UTDirectorItemListImpl@@@@MAE_NQAXPAEH@Z
-// FUNCTION: SHH 0x10767530 ?UpdateRef@?$TProperty_Data@UTDirectorItemListImpl@@@@MAEXQAXPAE1H@Z
-// FUNCTION: SHH 0x10767590 ?AccumulateRef@?$TProperty_Data@UTDirectorItemListImpl@@@@MAEXQAXAAU?$TArray@PAE@@H@Z
-// FUNCTION: SHH 0x107675e0 ??_G?$TProperty_Data@UTDirectorItemListImpl@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x107671a0 ?GetString@?$TProperty_Data@UTDirectorItemListImpl@@@@UBE?AUTString@@QAXF@Z // FUNCTION: SHH360 0x826cac20
+// FUNCTION: SHH 0x107671e0 ?GetListLength@?$TProperty_Data@UTDirectorItemListImpl@@@@UBEHQAX@Z // STUB: SHH360 0x826cac58
+// FUNCTION: SHH 0x107672f0 ?GetValue@?$TProperty_Data@UTDirectorItemListImpl@@@@MBEAAUTDirectorItemListImpl@@QAXF@Z // STUB: SHH360 0x826cace8
+// FUNCTION: SHH 0x10767410 ?Serialize@?$TProperty_Data@UTDirectorItemListImpl@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x826cad90
+// FUNCTION: SHH 0x10767480 ?Constrain@?$TProperty_Data@UTDirectorItemListImpl@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x826cae10
+// FUNCTION: SHH 0x10767490 ?UpdateRefLinks@?$TProperty_Data@UTDirectorItemListImpl@@@@MAEXQAXAAU?$THash@PAE@@H@Z // FUNCTION: SHH360 0x826cae18
+// FUNCTION: SHH 0x107674e0 ?IsRef@?$TProperty_Data@UTDirectorItemListImpl@@@@MAE_NQAXPAEH@Z // FUNCTION: SHH360 0x826cae78
+// FUNCTION: SHH 0x10767530 ?UpdateRef@?$TProperty_Data@UTDirectorItemListImpl@@@@MAEXQAXPAE1H@Z // FUNCTION: SHH360 0x826caed8
+// FUNCTION: SHH 0x10767590 ?AccumulateRef@?$TProperty_Data@UTDirectorItemListImpl@@@@MAEXQAXAAU?$TArray@PAE@@H@Z // FUNCTION: SHH360 0x826caf28
+// FUNCTION: SHH 0x107675e0 ??_G?$TProperty_Data@UTDirectorItemListImpl@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826cb058
 
-// FUNCTION: SHH 0x10765f90 ??1TItemList@TDirectorItem@@UAE@XZ
-// FUNCTION: SHH 0x10765fb0 ??_ETItemList@TDirectorItem@@UAEPAXI@Z
-// FUNCTION: SHH 0x10765ff0 ?Played@IStreamedCinematicManager@@UAE_NXZ
-// FUNCTION: SHH 0x10766010 ?GetTypeInfo@IDirector@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10766040 ?IsTypeOf@IDirector@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x107660e0 ?IsTypeOf@IStreamedCinematicManager@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10766170 ?GetParentTypeInfo@IDirector@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x107661a0 ?GetTypeName@IDirector@@UAEPBDXZ
-// FUNCTION: SHH 0x107661c0 ?IsEditorType@IDirector@@UBE_NXZ
-// FUNCTION: SHH 0x107661d0 ??_EIDirector@@UAEPAXI@Z
-// FUNCTION: SHH 0x10766210 ??1TDirectorItemListImpl@@UAE@XZ
-// FUNCTION: SHH 0x10766230 ??1TDirectorItemHash@@QAE@XZ
-// FUNCTION: SHH 0x10766280 ??_ETDirectorItemListImpl@@UAEPAXI@Z
-// FUNCTION: SHH 0x10766aa0 ??$?6PAUTDirectorItem@@@@YAAAUTArchive@@AAU0@AAU?$TArray@PAUTDirectorItem@@@@@Z
-// FUNCTION: SHH 0x10767960 ?Insert@?$TArray@PAUTDirectorItem@@@@QAEPAPAUTDirectorItem@@PAPAU2@ABQAU2@@Z
-// FUNCTION: SHH 0x10767e50 ??$WriteArrayHeader@PAUTDirectorItem@@@detail@@YAXAAUTArchive@@ABU?$TArray@PAUTDirectorItem@@@@@Z
-// FUNCTION: SHH 0x107685d0 ??_E?$TScriptDefTemplate@UIDirector@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10765f90 ??1TItemList@TDirectorItem@@UAE@XZ // FUNCTION: SHH360 0x826cc8f8
+// FUNCTION: SHH 0x10765fb0 ??_ETItemList@TDirectorItem@@UAEPAXI@Z // FUNCTION: SHH360 0x826cc900
+// FUNCTION: SHH 0x10765ff0 ?Played@IStreamedCinematicManager@@UAE_NXZ // STUB: SHH360 0x826cdcb0
+// FUNCTION: SHH 0x10766010 ?GetTypeInfo@IDirector@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826cdd98
+// FUNCTION: SHH 0x10766040 ?IsTypeOf@IDirector@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826cddd0
+// FUNCTION: SHH 0x107660e0 ?IsTypeOf@IStreamedCinematicManager@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826cdd08
+// FUNCTION: SHH 0x10766170 ?GetParentTypeInfo@IDirector@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826cde60
+// FUNCTION: SHH 0x107661a0 ?GetTypeName@IDirector@@UAEPBDXZ // FUNCTION: SHH360 0x826cdcb8
+// FUNCTION: SHH 0x107661c0 ?IsEditorType@IDirector@@UBE_NXZ // FUNCTION: SHH360 0x826cdcc8
+// FUNCTION: SHH 0x107661d0 ??_EIDirector@@UAEPAXI@Z // FUNCTION: SHH360 0x826cec18
+// FUNCTION: SHH 0x10766210 ??1TDirectorItemListImpl@@UAE@XZ // FUNCTION: SHH360 0x826cca18
+// FUNCTION: SHH 0x10766230 ??1TDirectorItemHash@@QAE@XZ // FUNCTION: SHH360 0x826cce48
+// FUNCTION: SHH 0x10766280 ??_ETDirectorItemListImpl@@UAEPAXI@Z // FUNCTION: SHH360 0x826cca20
+// FUNCTION: SHH 0x10766aa0 ??$?6PAUTDirectorItem@@@@YAAAUTArchive@@AAU0@AAU?$TArray@PAUTDirectorItem@@@@@Z // FUNCTION: SHH360 0x826ce648
+// FUNCTION: SHH 0x10767960 ?Insert@?$TArray@PAUTDirectorItem@@@@QAEPAPAUTDirectorItem@@PAPAU2@ABQAU2@@Z // FUNCTION: SHH360 0x826cd178
+// FUNCTION: SHH 0x10767e50 ??$WriteArrayHeader@PAUTDirectorItem@@@detail@@YAXAAUTArchive@@ABU?$TArray@PAUTDirectorItem@@@@@Z // FUNCTION: SHH360 0x826cb0f8
+// FUNCTION: SHH 0x107685d0 ??_E?$TScriptDefTemplate@UIDirector@@@@UAEPAXI@Z // STUB: SHH360 0x826ca790

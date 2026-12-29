@@ -355,61 +355,61 @@ const char* g_rgpszBindKeys[] =
 
 
 
-const char** GetInpuDevicesStringArray() // FUNCTION: SHH 0x10108830
+const char** GetInpuDevicesStringArray() // FUNCTION: SHH 0x10108830 // FUNCTION: SHH360 0x82256138
 {
 	return g_rgpszInputDevices;
 }
 
 
-const char** GetInpuCommandsStringArray() // FUNCTION: SHH 0x10108840
+const char** GetInpuCommandsStringArray() // FUNCTION: SHH 0x10108840 // FUNCTION: SHH360 0x82256148
 {
 	return g_rgpszCommands;
 }
 
 
-const char** GetBindAxesStringArray() // FUNCTION: SHH 0x10108850
+const char** GetBindAxesStringArray() // FUNCTION: SHH 0x10108850 // FUNCTION: SHH360 0x82256158
 {
 	return g_rgpszBindAxes;
 }
 
 
-const char** GetBindButtonsStringArray() // FUNCTION: SHH 0x10108860
+const char** GetBindButtonsStringArray() // FUNCTION: SHH 0x10108860 // FUNCTION: SHH360 0x82256168
 {
 	return g_rgpszBindButtons;
 }
 
 
-const char** GetBindKeysStringArray() // FUNCTION: SHH 0x10108870
+const char** GetBindKeysStringArray() // FUNCTION: SHH 0x10108870 // FUNCTION: SHH360 0x82256178
 {
 	return g_rgpszBindKeys;
 }
 
 
-int GetSizeOfInpuDevicesStringArray() // FUNCTION: SHH 0x10108880
+int GetSizeOfInpuDevicesStringArray() // FUNCTION: SHH 0x10108880 // STUB: SHH360 0x82256188
 {
 	return sizeof(g_rgpszInputDevices);
 }
 
 
-int GetSizeOfInpuCommandsStringArray() // FUNCTION: SHH 0x10108890
+int GetSizeOfInpuCommandsStringArray() // FUNCTION: SHH 0x10108890 // STUB: SHH360 0x82256190
 {
 	return sizeof(g_rgpszCommands);
 }
 
 
-int GetSizeOfBindAxesStringArray() // FUNCTION: SHH 0x101088a0
+int GetSizeOfBindAxesStringArray() // FUNCTION: SHH 0x101088a0 // STUB: SHH360 0x82256198
 {
 	return sizeof(g_rgpszBindAxes);
 }
 
 
-int GetSizeOfBindButtonsStringArray() // FUNCTION: SHH 0x101088b0
+int GetSizeOfBindButtonsStringArray() // FUNCTION: SHH 0x101088b0 // STUB: SHH360 0x822561a0
 {
 	return sizeof(g_rgpszBindButtons);
 }
 
 
-int GetSizeOfBindKeysStringArray() // FUNCTION: SHH 0x101088c0
+int GetSizeOfBindKeysStringArray() // FUNCTION: SHH 0x101088c0 // STUB: SHH360 0x822561a8
 {
 	return sizeof(g_rgpszBindKeys);
 }

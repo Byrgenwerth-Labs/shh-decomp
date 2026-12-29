@@ -16,7 +16,7 @@
 
 
 
-TRndMaterial_Particle_PointSprite::TRndMaterial_Particle_PointSprite() // FUNCTION: SHH 0x110c6e30
+TRndMaterial_Particle_PointSprite::TRndMaterial_Particle_PointSprite() // FUNCTION: SHH 0x110c6e30 // STUB: SHH360 0x828f0848
 {
 	m_type = RND_MATERIAL_PARTICLE_POINTSPRITE;
 	m_subTypeID = 0;
@@ -37,13 +37,13 @@ TRndMaterial_Particle_PointSprite::TRndMaterial_Particle_PointSprite() // FUNCTI
 
 
 
-TRndMaterial_Particle_PointSprite::~TRndMaterial_Particle_PointSprite() // FUNCTION: SHH 0x110c6f30
+TRndMaterial_Particle_PointSprite::~TRndMaterial_Particle_PointSprite() // FUNCTION: SHH 0x110c6f30 // STUB: SHH360 0x828f0910
 {
 }
 
 
 
-void TRndMaterial_Particle_PointSprite::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110c6f50
+void TRndMaterial_Particle_PointSprite::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110c6f50 // STUB: SHH360 0x828f0920
 {
 
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
@@ -54,7 +54,7 @@ void TRndMaterial_Particle_PointSprite::LoadFromArchive(TArchive& archive, bool 
 
 
 
-void TRndMaterial_Particle_PointSprite::Enable() // FUNCTION: SHH 0x110c6f80
+void TRndMaterial_Particle_PointSprite::Enable() // FUNCTION: SHH 0x110c6f80 // STUB: SHH360 0x828f0a28
 {
 	if (TRndDriver::GetRenderMode() == RND_MODE_NORMAL)
 	{
@@ -90,7 +90,7 @@ void TRndMaterial_Particle_PointSprite::Enable() // FUNCTION: SHH 0x110c6f80
 
 
 
-void TRndMaterial_Particle_PointSprite::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c7160
+void TRndMaterial_Particle_PointSprite::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c7160 // STUB: SHH360 0x828f0968
 {
 	AttachCommonToRenderable(pRenderable);
 	if (pRenderable->GetRenderableType() == RND_RENDERABLE_IMMBATCH)
@@ -104,7 +104,7 @@ void TRndMaterial_Particle_PointSprite::AttachToRenderable(TRndRenderable* pRend
 
 
 
-void TRndMaterial_Particle_PointSprite::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c71a0
+void TRndMaterial_Particle_PointSprite::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c71a0 // STUB: SHH360 0x828f09b8
 {
 
 }
@@ -118,14 +118,14 @@ void TRndMaterial_Particle_PointSprite::DetachFromRenderable(TRndRenderable* pRe
 
 
 
-void TRndMaterial_PSprt_SetConstant() // FUNCTION: SHH 0x110c71b0
+void TRndMaterial_PSprt_SetConstant() // FUNCTION: SHH 0x110c71b0 // STUB: SHH360 0x828f09c0
 {
 
 }
 
 
 
-void TRndMaterial_Particle_PointSprite::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c71c0
+void TRndMaterial_Particle_PointSprite::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c71c0 // STUB: SHH360 0x828f1470
 {
 	if (TRndDriver::GetRenderMode() == RND_MODE_NORMAL)
 	{
@@ -240,9 +240,9 @@ void TRndMaterial_Particle_PointSprite::Render(TRndRenderable* pRenderable) // F
 
 
 
-// FUNCTION: SHH 0x110c7720 ??_GTRndMaterial_Particle_PointSprite@@UAEPAXI@Z
+// FUNCTION: SHH 0x110c7720 ??_GTRndMaterial_Particle_PointSprite@@UAEPAXI@Z // STUB: SHH360 0x828f09c8
 
-inline void TRndMaterial_Particle_PointSprite::ProcessVisualHints(TRndRenderable* pRenderable, unsigned int& pixLightingMode, unsigned int& vtxLightingMode) // FUNCTION: SHH 0x110c77e0
+inline void TRndMaterial_Particle_PointSprite::ProcessVisualHints(TRndRenderable* pRenderable, unsigned int& pixLightingMode, unsigned int& vtxLightingMode) // FUNCTION: SHH 0x110c77e0 // STUB: SHH360 0x828f1050
 {
 	enum { VS_WEATHER_OFFSETS = 243, VS_WEATHER_PROJECTION = 244, VS_WEATHER_DEPTH_TO_WORLD = 248, WEATHER_TEXTURE_STAGE = 0 };
 	TResource<TRndTexture> pTexture = m_pTextures ? m_pTextures[0] : TResource<TRndTexture>::Null;

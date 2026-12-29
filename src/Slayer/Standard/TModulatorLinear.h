@@ -13,7 +13,7 @@ public:
 	TModulatorLinear();
 	virtual ~TModulatorLinear();
 	float GetSplineValue(float aTime);
-	virtual int GetType() { return 5; } // FUNCTION: SHH 0x100f7470
+	virtual int GetType() { return 5; } // FUNCTION: SHH 0x100f7470 // FUNCTION: SHH360 0x82c3c9f0
 	virtual void GenerateTable();
 	virtual void AppendKnot(int nKnot, float x, float y);
 	virtual int GetKnotCount();

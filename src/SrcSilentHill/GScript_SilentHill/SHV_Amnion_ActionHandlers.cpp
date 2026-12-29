@@ -8,7 +8,7 @@
 
 
 
-void char_script_Amnion::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10a874d0
+void char_script_Amnion::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10a874d0 // FUNCTION: SHH360 0x82dacd68
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Amnion);
 	switch (action)

@@ -18,7 +18,7 @@ const float s_DefaultMode = 0.0f;
 const float s_DefaultRoomSize = 0.5f;
 const float s_DefaultDamp = 0.5f;
 }
-StdAudio::StdAudioReverbFree::StdAudioReverbFree() // FUNCTION: SHH 0x10c57940
+StdAudio::StdAudioReverbFree::StdAudioReverbFree() // FUNCTION: SHH 0x10c57940 // STUB: SHH360 0x82bd4f98
 {
 	m_ppfInput = 0;
 	m_ppOutput = 0;
@@ -41,7 +41,7 @@ StdAudio::StdAudioReverbFree::StdAudioReverbFree() // FUNCTION: SHH 0x10c57940
 
 }
 
-StdAudio::StdAudioReverbFree::~StdAudioReverbFree() // FUNCTION: SHH 0x10c57ac0
+StdAudio::StdAudioReverbFree::~StdAudioReverbFree() // FUNCTION: SHH 0x10c57ac0 // STUB: SHH360 0x82bd4068
 {
 	if (pReverbEngine)
 		delete pReverbEngine;
@@ -54,7 +54,7 @@ StdAudio::StdAudioReverbFree::~StdAudioReverbFree() // FUNCTION: SHH 0x10c57ac0
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioReverbFree::Attach() // FUNCTION: SHH 0x10c57ba0
+StdAudio::SA_ERROR StdAudio::StdAudioReverbFree::Attach() // FUNCTION: SHH 0x10c57ba0 // STUB: SHH360 0x82bd40f8
 {
 	m_ppfInput = CacheInputPatch<StdAudioPatchFloat>("Input");
 	if (!m_ppfInput)
@@ -70,7 +70,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioReverbFree::Attach() // FUNCTION: SHH 0x10c
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioReverbFree::Detach() // FUNCTION: SHH 0x10c57cf0
+StdAudio::SA_ERROR StdAudio::StdAudioReverbFree::Detach() // FUNCTION: SHH 0x10c57cf0 // STUB: SHH360 0x82bd4248
 {
 	m_ppfInput = 0;
 	m_ppfDamp = 0;
@@ -81,7 +81,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioReverbFree::Detach() // FUNCTION: SHH 0x10c
 	m_ppfDry = 0;
 	return StdAudioPipe::Detach();
 }
-StdAudio::SA_ERROR StdAudio::StdAudioReverbFree::PollControlPatches() // FUNCTION: SHH 0x10c57d60
+StdAudio::SA_ERROR StdAudio::StdAudioReverbFree::PollControlPatches() // FUNCTION: SHH 0x10c57d60 // STUB: SHH360 0x82bd4270
 { // The room-size and damping calls still use different registers.
 	if (PollControlPatch(m_ppfDry, m_Params.m_fDry))
 		pReverbEngine->setdry(m_Params.m_fDry);
@@ -117,12 +117,12 @@ StdAudio::SA_ERROR StdAudio::StdAudioReverbFree::PollControlPatches() // FUNCTIO
 
 }
 
-unsigned int StdAudio::StdAudioReverbFree::CalculateRequestedInputSamples(unsigned int nActualOutputSamples) // FUNCTION: SHH 0x10c57ed0
+unsigned int StdAudio::StdAudioReverbFree::CalculateRequestedInputSamples(unsigned int nActualOutputSamples) // FUNCTION: SHH 0x10c57ed0 // FUNCTION: SHH360 0x82bd43d8
 {
 	return nActualOutputSamples;
 }
 
-unsigned int StdAudio::StdAudioReverbFree::CalculateRequestedOutputSamples(const double& timeToWork) // FUNCTION: SHH 0x10c57ee0
+unsigned int StdAudio::StdAudioReverbFree::CalculateRequestedOutputSamples(const double& timeToWork) // FUNCTION: SHH 0x10c57ee0 // STUB: SHH360 0x82bd43e0
 {
 	if (!m_bIsBusProcess)
 		return DetermineFramesToProcess(timeToWork) * m_MinorType.m_NumChannels;
@@ -131,7 +131,7 @@ unsigned int StdAudio::StdAudioReverbFree::CalculateRequestedOutputSamples(const
 }
 
 
-void StdAudio::StdAudioReverbFree::Render(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c58770
+void StdAudio::StdAudioReverbFree::Render(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c58770 // STUB: SHH360 0x82bd4458
 {
 	switch (m_MinorType.m_NumChannels)
 	{
@@ -261,7 +261,7 @@ void StdAudio::StdAudioReverbFree::Render(unsigned int& nActualInputSamples, flo
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioReverbFree::CreatePatches() // FUNCTION: SHH 0x10c58850
+StdAudio::SA_ERROR StdAudio::StdAudioReverbFree::CreatePatches() // FUNCTION: SHH 0x10c58850 // STUB: SHH360 0x82bd4760
 {
 	SA_ERROR error = StdAudioPipe::CreatePatches();
 	if (IsError(error))
@@ -293,7 +293,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioReverbFree::CreatePatches() // FUNCTION: SH
 
 	return SA_ERROR_OK;
 }
-StdAudio::SA_ERROR StdAudio::StdAudioReverbFree::CreatePlugs() // FUNCTION: SHH 0x10c58a30
+StdAudio::SA_ERROR StdAudio::StdAudioReverbFree::CreatePlugs() // FUNCTION: SHH 0x10c58a30 // STUB: SHH360 0x82bd48d8
 {
 	SA_ERROR error = StdAudioPipe::CreatePlugs();
 	if (IsError(error))
@@ -321,7 +321,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioReverbFree::CreatePlugs() // FUNCTION: SHH 
 
 }
 
-float StdAudio::StdAudioReverbFree::GetPlugControlVariable(StdAudio::StdAudioString plugName) const // FUNCTION: SHH 0x10c58bc0
+float StdAudio::StdAudioReverbFree::GetPlugControlVariable(StdAudio::StdAudioString plugName) const // FUNCTION: SHH 0x10c58bc0 // STUB: SHH360 0x82bd4a40
 {
 	if (plugName == "Dry")
 		return m_Params.m_fDry;
@@ -339,7 +339,7 @@ float StdAudio::StdAudioReverbFree::GetPlugControlVariable(StdAudio::StdAudioStr
 
 }
 
-void StdAudio::StdAudioReverbFree::SetPlugControlVariable(StdAudio::StdAudioString plugName, float fValue) // FUNCTION: SHH 0x10c58d80
+void StdAudio::StdAudioReverbFree::SetPlugControlVariable(StdAudio::StdAudioString plugName, float fValue) // FUNCTION: SHH 0x10c58d80 // STUB: SHH360 0x82bd4b80
 {
 	if (plugName == "Dry")
 	{
@@ -374,7 +374,7 @@ void StdAudio::StdAudioReverbFree::SetPlugControlVariable(StdAudio::StdAudioStri
 		StdAudioProcess::SetPlugControlVariable(plugName, fValue);
 }
 
-void StdAudio::StdAudioReverbFree::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c58f40
+void StdAudio::StdAudioReverbFree::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c58f40 // STUB: SHH360 0x82bd5178
 {
 	StdAudioProcess::XML_Serialize(f);
 	f.XML_Attr("Dry", m_Params.m_fDry);
@@ -393,7 +393,7 @@ void StdAudio::StdAudioReverbFree::XML_Serialize(TXMLPropertyFormatter& f) // FU
 		pReverbEngine->setdamp(m_Params.m_fDamp);
 	}
 }
-void StdAudio::StdAudioReverbFree::SerializeProperties(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c59080
+void StdAudio::StdAudioReverbFree::SerializeProperties(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c59080 // STUB: SHH360 0x82bd5288
 {
 	bool bSerializeDefaults = f.XML_IsReading() || f.XML_IsBinary();
 
@@ -420,7 +420,7 @@ void StdAudio::StdAudioReverbFree::SerializeProperties(TXMLPropertyFormatter& f)
 	}
 }
 
-long StdAudio::StdAudioReverbFree::SetProperties(const char* pProperties) // FUNCTION: SHH 0x10c592e0
+long StdAudio::StdAudioReverbFree::SetProperties(const char* pProperties) // FUNCTION: SHH 0x10c592e0 // STUB: SHH360 0x82bd4cf8
 {
 	const StdAudioReverbParams* pParams = reinterpret_cast<const StdAudioReverbParams*>(pProperties);
 	m_Params = *pParams;
@@ -436,7 +436,7 @@ long StdAudio::StdAudioReverbFree::SetProperties(const char* pProperties) // FUN
 
 }
 
-long StdAudio::StdAudioReverbFree::GetProperties(char* pProperties, bool bSwapEndian) const // FUNCTION: SHH 0x10c593b0
+long StdAudio::StdAudioReverbFree::GetProperties(char* pProperties, bool bSwapEndian) const // FUNCTION: SHH 0x10c593b0 // STUB: SHH360 0x82bd5118
 {
 	StdAudioReverbParams* pParams = reinterpret_cast<StdAudioReverbParams*>(pProperties);
 	*pParams = m_Params;
@@ -448,7 +448,7 @@ long StdAudio::StdAudioReverbFree::GetProperties(char* pProperties, bool bSwapEn
 }
 
 
-StdAudio::StdAudioReverbParams::StdAudioReverbParams() // FUNCTION: SHH 0x10c59410
+StdAudio::StdAudioReverbParams::StdAudioReverbParams() // FUNCTION: SHH 0x10c59410 // STUB: SHH360 0x82bd4d98
 {
 	m_fWet = initialwet;
 	m_fDry = s_DefaultDry;
@@ -458,7 +458,7 @@ StdAudio::StdAudioReverbParams::StdAudioReverbParams() // FUNCTION: SHH 0x10c594
 	m_fDamp = s_DefaultDamp;
 }
 
-bool StdAudio::StdAudioReverbParams::operator==(const StdAudio::StdAudioReverbParams& ref) const // FUNCTION: SHH 0x10c59480
+bool StdAudio::StdAudioReverbParams::operator==(const StdAudio::StdAudioReverbParams& ref) const // FUNCTION: SHH 0x10c59480 // FUNCTION: SHH360 0x82bd4dd8
 {
 	return m_fDry == ref.m_fDry &&
 		m_fWet == ref.m_fWet &&
@@ -467,12 +467,12 @@ bool StdAudio::StdAudioReverbParams::operator==(const StdAudio::StdAudioReverbPa
 		m_fRoomSize == ref.m_fRoomSize &&
 		m_fDamp == ref.m_fDamp;
 }
-bool StdAudio::StdAudioReverbParams::operator!=(const StdAudio::StdAudioReverbParams& ref) const // FUNCTION: SHH 0x10c59540
+bool StdAudio::StdAudioReverbParams::operator!=(const StdAudio::StdAudioReverbParams& ref) const // FUNCTION: SHH 0x10c59540 // FUNCTION: SHH360 0x82bd4e48
 {
 	return !(*this == ref);
 }
 
-void StdAudio::StdAudioReverbParams::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10c59570 // The existing XML_Attr dispatch expands differently from the retail stream helpers.
+void StdAudio::StdAudioReverbParams::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10c59570 // The existing XML_Attr dispatch expands differently from the retail stream helpers. // FUNCTION: SHH360 0x82bd54a0
 {
 	formatter.XML_Attr("Dry", m_fDry);
 	formatter.XML_Attr("Wet", m_fWet);
@@ -482,7 +482,7 @@ void StdAudio::StdAudioReverbParams::XML_Serialize(TXMLPropertyFormatter& format
 	formatter.XML_Attr("Damp", m_fDamp);
 }
 
-void StdAudio::StdAudioReverbParams::SwapEndian() // FUNCTION: SHH 0x10c59600
+void StdAudio::StdAudioReverbParams::SwapEndian() // FUNCTION: SHH 0x10c59600 // FUNCTION: SHH360 0x82bd4ec0
 {
 	SA_SWAP_PROPERTY_ENDIAN(reinterpret_cast<char*>(&m_fDry));
 	SwapPropertyEndian(reinterpret_cast<char*>(&m_fWet));
@@ -605,4 +605,4 @@ void StdAudio::StdAudioReverbFree::Render8Channel(unsigned int& nActualInputSamp
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10c5a0d0 ??_GStdAudioReverbFree@StdAudio@@UAEPAXI@Z
+// FUNCTION: SHH 0x10c5a0d0 ??_GStdAudioReverbFree@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bd50c8

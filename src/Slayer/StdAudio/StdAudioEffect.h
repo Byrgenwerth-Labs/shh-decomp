@@ -45,7 +45,7 @@ struct StdAudioPitchGain : public StdAudioEffect
 {
 	StdAudioPitchGain();
 	virtual ~StdAudioPitchGain();
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c4c4b0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c4c4b0 // FUNCTION: SHH360 0x82bcc288
 	static const char* XML_GetName() { return "StdAudioPitchGain"; }
 	virtual SA_ERROR Attach();
 	virtual SA_ERROR Detach();
@@ -100,7 +100,7 @@ struct StdAudioPitchGainStripped : public StdAudioPitchGain
 {
 	StdAudioPitchGainStripped();
 	virtual ~StdAudioPitchGainStripped();
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c4c920
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c4c920 // FUNCTION: SHH360 0x82bcc588
 	static const char* XML_GetName() { return "StdAudioPitchGainStripped"; }
 	virtual SA_ERROR Attach();
 	virtual SA_ERROR CreatePlugs();
@@ -113,7 +113,7 @@ struct StdAudioReverbSimple : public StdAudioEffect
 {
 	StdAudioReverbSimple();
 	virtual ~StdAudioReverbSimple();
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c5b000
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c5b000 // FUNCTION: SHH360 0x82bd59f8
 	static const char* XML_GetName() { return "StdAudioReverb"; }
 	virtual SA_ERROR Attach();
 	virtual SA_ERROR Detach();
@@ -137,7 +137,7 @@ struct StdAudioFunction : public StdAudioEffect
 {
 	StdAudioFunction();
 	virtual ~StdAudioFunction();
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c3cfd0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c3cfd0 // FUNCTION: SHH360 0x82bc08e0
 	static const char* XML_GetName() { return "StdAudioFunction"; }
 	virtual SA_ERROR Attach();
 	virtual SA_ERROR Detach();
@@ -165,7 +165,7 @@ struct StdAudioGain : public StdAudioEffect
 	StdAudioGain();
 
 	virtual ~StdAudioGain();
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c3e960
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c3e960 // FUNCTION: SHH360 0x82bc1398
 	static const char* XML_GetName() { return "StdAudioGain"; }
 	virtual SA_ERROR Attach();
 	virtual SA_ERROR Detach();
@@ -204,7 +204,7 @@ struct StdAudioPitchShifter : public StdAudioEffect
 	StdAudioPitchShifter();
 
 	virtual ~StdAudioPitchShifter();
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c4dd10
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c4dd10 // FUNCTION: SHH360 0x82bcd310
 	static const char* XML_GetName() { return "StdAudioPitchShifter"; }
 	virtual SA_ERROR Attach();
 	virtual SA_ERROR Detach();
@@ -248,7 +248,7 @@ struct StdAudioStateVariableFilter : public StdAudioEffect
 	};
 	StdAudioStateVariableFilter();
 	virtual ~StdAudioStateVariableFilter();
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c5f8d0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c5f8d0 // FUNCTION: SHH360 0x82bd85b0
 	static const char* XML_GetName() { return "StdAudioStateVariableFilter"; }
 	virtual SA_ERROR Attach();
 	virtual SA_ERROR Detach();
@@ -296,7 +296,7 @@ struct StdAudioReverbFree : public StdAudioEffect
 {
 	StdAudioReverbFree();
 	virtual ~StdAudioReverbFree();
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c5a0b0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c5a0b0 // FUNCTION: SHH360 0x82bd40e8
 	static const char* XML_GetName() { return "StdAudioReverbFree"; }
 	virtual SA_ERROR Attach();
 	virtual SA_ERROR Detach();

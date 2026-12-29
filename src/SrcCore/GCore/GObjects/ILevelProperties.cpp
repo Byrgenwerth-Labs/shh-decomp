@@ -84,12 +84,12 @@ inline TSystemsManagerItemBase* TLevelPropertiesData::GetSystemsManagerItemBase(
 
 
 
-INSTANCE_IMPLEMENT(ILevelProperties, IInstance) // FUNCTION: SHH 0x1035c2b0 // FUNCTION: SHH 0x1035c2c0 // FUNCTION: SHH 0x1035c2d0 // FUNCTION: SHH 0x1035c2e0 // FUNCTION: SHH 0x1035c2f0
+INSTANCE_IMPLEMENT(ILevelProperties, IInstance) // FUNCTION: SHH 0x1035c2b0 // FUNCTION: SHH 0x1035c2c0 // FUNCTION: SHH 0x1035c2d0 // FUNCTION: SHH 0x1035c2e0 // FUNCTION: SHH 0x1035c2f0 // STUB: SHH360 0x82417c68 // STUB: SHH360 0x82417c78 // STUB: SHH360 0x82417c88 // STUB: SHH360 0x82417c90 // STUB: SHH360 0x82417ca0
 
 
 
 
-ILevelProperties::ILevelProperties() : clipDepth(16000.0f), m_defaultSpawnPointID(-1), m_sequentialExportID(0) // FUNCTION: SHH 0x1035c330
+ILevelProperties::ILevelProperties() : clipDepth(16000.0f), m_defaultSpawnPointID(-1), m_sequentialExportID(0) // FUNCTION: SHH 0x1035c330 // STUB: SHH360 0x82418d08
 {
 	m_pXactInfoReader = 0;
 	managerFlags |= MANAGERFLAG_UNK8 | 0x800;
@@ -121,7 +121,7 @@ ILevelProperties::ILevelProperties() : clipDepth(16000.0f), m_defaultSpawnPointI
 	m_HavokBroadPhaseSize = 118000.0f;
 }
 
-ILevelProperties::~ILevelProperties() // FUNCTION: SHH 0x1035c7d0
+ILevelProperties::~ILevelProperties() // FUNCTION: SHH 0x1035c7d0 // STUB: SHH360 0x82419020
 {
 	TReactionTable::Uncache(m_pReactionTable, true);
 	TReactionTable::Uncache(m_pProjectileTable, true);
@@ -131,7 +131,7 @@ ILevelProperties::~ILevelProperties() // FUNCTION: SHH 0x1035c7d0
 
 
 
-void ILevelProperties::PreCache() // FUNCTION: SHH 0x1035c900
+void ILevelProperties::PreCache() // FUNCTION: SHH 0x1035c900 // STUB: SHH360 0x82417cd0
 {
 	IEngine()->pRes->PreCache(static_cast<const TFileName&>("r_environment"), RESOURCETYPE_CSVFILE, 0);
 	IEngine()->pRes->PreCache(static_cast<const TFileName&>("R_Projectile"), RESOURCETYPE_CSVFILE, 0);
@@ -139,7 +139,7 @@ void ILevelProperties::PreCache() // FUNCTION: SHH 0x1035c900
 }
 
 
-void ILevelProperties::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0x1035ca10
+void ILevelProperties::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0x1035ca10 // STUB: SHH360 0x82417d88
 {
 
 	if (!aArchive.IsReading())
@@ -148,7 +148,7 @@ void ILevelProperties::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 
 	}
 	IInstance::SerializeProperties(aArchive);
 }
-bool ILevelProperties::Init() // FUNCTION: SHH 0x1035ca60
+bool ILevelProperties::Init() // FUNCTION: SHH 0x1035ca60 // STUB: SHH360 0x824187e0
 {
 	Mem_PushCategory("Global reaction tables", MEMORYGROUP_PROGRAMMING);
 	TTimerManager::PushTimer(__FILE__, __LINE__, "LoadLevelReactionTables");
@@ -308,14 +308,14 @@ void ILevelProperties::GetSoundCategory(TString& soundBank, TString& cue, TStrin
 
 
 
-void ILevelProperties::SetActionLevel(bool bOn) // FUNCTION: SHH 0x1035d610
+void ILevelProperties::SetActionLevel(bool bOn) // FUNCTION: SHH 0x1035d610 // STUB: SHH360 0x82417df8
 {
 	m_noActionLevel = bOn;
 	((TCommandManager*)TCommandManager::GetSingleton())->LockCommand(0, 4, bOn);
 	((TCommandManager*)TCommandManager::GetSingleton())->LockCommand(0, 5, bOn);
 }
 
-void ILevelProperties::InitLevelLoaded() // FUNCTION: SHH 0x1035d660
+void ILevelProperties::InitLevelLoaded() // FUNCTION: SHH 0x1035d660 // STUB: SHH360 0x82418ab8
 {
 	SetActionLevel(m_noActionLevel);
 	if (IStandard->base.pIF->pStaticParams->enableStreaming)
@@ -336,7 +336,7 @@ void ILevelProperties::InitLevelLoaded() // FUNCTION: SHH 0x1035d660
 
 
 
-void ILevelProperties::Prop_Serialize() // FUNCTION: SHH 0x1035d720
+void ILevelProperties::Prop_Serialize() // FUNCTION: SHH 0x1035d720 // STUB: SHH360 0x82417e50
 {
 	IInstance::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddRes("Scene file", "Levels\\", "Levels\\", ".mys", m_strMYSFile, 0)->SetHelpText("The level's MYS scene file for automatically loading sector meshes");
@@ -368,7 +368,7 @@ void ILevelProperties::Prop_Serialize() // FUNCTION: SHH 0x1035d720
 
 
 
-void ILevelProperties::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1035db90
+void ILevelProperties::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1035db90 // STUB: SHH360 0x824186e8
 {
 
 
@@ -515,7 +515,7 @@ void ILevelProperties::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1035d
 	if (m_blendScreen.a != 0.0)
 		TRnd2DPrim::FullScreenRectangle(TColor(m_blendScreen), true, 0.0f, false, TRndScene::GetDefaultUI2DListID());
 }
-void ILevelProperties::UpdatePlayerSegment() // FUNCTION: SHH 0x1035dbf0
+void ILevelProperties::UpdatePlayerSegment() // FUNCTION: SHH 0x1035dbf0 // STUB: SHH360 0x82418978
 {
 	IObject* pPlayer = TGO::GetPlayer();
 	if (pPlayer)
@@ -530,7 +530,7 @@ void ILevelProperties::UpdatePlayerSegment() // FUNCTION: SHH 0x1035dbf0
 		}
 	}
 }
-void ILevelProperties::Segment_SkipDebugDelay() // FUNCTION: SHH 0x1035dc60
+void ILevelProperties::Segment_SkipDebugDelay() // FUNCTION: SHH 0x1035dc60 // STUB: SHH360 0x82418200
 {
 
 
@@ -545,7 +545,7 @@ void ILevelProperties::Segment_SkipDebugDelay() // FUNCTION: SHH 0x1035dc60
 
 
 }
-void ILevelProperties::QueryStreamInfo(TArray<TString>& dString, TArray<bool>& dActive) // FUNCTION: SHH 0x1035dc70
+void ILevelProperties::QueryStreamInfo(TArray<TString>& dString, TArray<bool>& dActive) // FUNCTION: SHH 0x1035dc70 // STUB: SHH360 0x82418208
 {
 }
 
@@ -589,7 +589,7 @@ void ILevelProperties::QueryStreamInfo(TArray<TString>& dString, TArray<bool>& d
 
 
 
-TRGBA ILevelProperties::QueryBufferClearColor(const TRGB* fogColor) // FUNCTION: SHH 0x1035dc80
+TRGBA ILevelProperties::QueryBufferClearColor(const TRGB* fogColor) // FUNCTION: SHH 0x1035dc80 // STUB: SHH360 0x82418210
 {
 	if (!fogColor)
 		return TRGBA(1.0f, 0.0f, 0.0f, 0.0f);
@@ -598,7 +598,7 @@ TRGBA ILevelProperties::QueryBufferClearColor(const TRGB* fogColor) // FUNCTION:
 }
 
 
-TArray<TString>& ILevelProperties::GetXMLEffectsList() // FUNCTION: SHH 0x1035dd70
+TArray<TString>& ILevelProperties::GetXMLEffectsList() // FUNCTION: SHH 0x1035dd70 // STUB: SHH360 0x82418748
 {
 	return TPersistentData<TLevelPropertiesPersistent>::Get_(__FILE__, __LINE__).m_xmlEffectsList;
 }
@@ -633,14 +633,14 @@ void ParseXMLFile(TString filename, TArray<TString>& effects) // FUNCTION: SHH 0
 }
 
 // FUNCTION: SHH 0x1035eb60 ?Contains@?$TArray@UTString@@@@QBE_NABUTString@@@Z
-// FUNCTION: SHH 0x1035ec00 ??0?$TArray@U?$IInstancePtr@UIStreamGroup@@@@@@QAE@XZ
-// FUNCTION: SHH 0x1035ec80 ??1?$TArray@U?$IInstancePtr@UIStreamGroup@@@@@@UAE@XZ
-// FUNCTION: SHH 0x1035edb0 ?OnHeapSwitch@?$TArray@U?$IInstancePtr@UIStreamGroup@@@@@@UAEXXZ
-// FUNCTION: SHH 0x1035edf0 ?OnHeapReset@?$TArray@U?$IInstancePtr@UIStreamGroup@@@@@@UAEXXZ
-// FUNCTION: SHH 0x1035eef0 ??0?$TArray@F@@QAE@XZ
-// FUNCTION: SHH 0x1035ef70 ??1?$TArray@F@@UAE@XZ
-// FUNCTION: SHH 0x1035f060 ?OnHeapSwitch@?$TArray@F@@UAEXXZ
-// FUNCTION: SHH 0x1035f0a0 ?OnHeapReset@?$TArray@F@@UAEXXZ
+// FUNCTION: SHH 0x1035ec00 ??0?$TArray@U?$IInstancePtr@UIStreamGroup@@@@@@QAE@XZ // STUB: SHH360 0x824184d8
+// FUNCTION: SHH 0x1035ec80 ??1?$TArray@U?$IInstancePtr@UIStreamGroup@@@@@@UAE@XZ // STUB: SHH360 0x82418b78
+// FUNCTION: SHH 0x1035edb0 ?OnHeapSwitch@?$TArray@U?$IInstancePtr@UIStreamGroup@@@@@@UAEXXZ // STUB: SHH360 0x82418530
+// FUNCTION: SHH 0x1035edf0 ?OnHeapReset@?$TArray@U?$IInstancePtr@UIStreamGroup@@@@@@UAEXXZ // STUB: SHH360 0x82418bf0
+// FUNCTION: SHH 0x1035eef0 ??0?$TArray@F@@QAE@XZ // STUB: SHH360 0x82418558
+// FUNCTION: SHH 0x1035ef70 ??1?$TArray@F@@UAE@XZ // STUB: SHH360 0x82418980
+// FUNCTION: SHH 0x1035f060 ?OnHeapSwitch@?$TArray@F@@UAEXXZ // STUB: SHH360 0x824185b0
+// FUNCTION: SHH 0x1035f0a0 ?OnHeapReset@?$TArray@F@@UAEXXZ // STUB: SHH360 0x824189f8
 // FUNCTION: SHH 0x1035f160 ??1?$TArray@PAUTXMLSpecialFX@@@@UAE@XZ
 // FUNCTION: SHH 0x1035f250 ?Clear@?$TArray@PAUTXMLSpecialFX@@@@QAEXXZ
 // FUNCTION: SHH 0x1035f2d0 ?OnHeapSwitch@?$TArray@PAUTXMLSpecialFX@@@@UAEXXZ
@@ -650,8 +650,8 @@ void ParseXMLFile(TString filename, TArray<TString>& effects) // FUNCTION: SHH 0
 // FUNCTION: SHH 0x1035f540 ?Clear@?$TArray@PAUTXMLEffectsGroup@@@@QAEXXZ
 // FUNCTION: SHH 0x1035f5c0 ?OnHeapSwitch@?$TArray@PAUTXMLEffectsGroup@@@@UAEXXZ
 // FUNCTION: SHH 0x1035f600 ?OnHeapReset@?$TArray@PAUTXMLEffectsGroup@@@@UAEXXZ
-// FUNCTION: SHH 0x10360480 ??_E?$TArray@U?$IInstancePtr@UIStreamGroup@@@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x103604c0 ??_G?$TArray@F@@UAEPAXI@Z
+// FUNCTION: SHH 0x10360480 ??_E?$TArray@U?$IInstancePtr@UIStreamGroup@@@@@@UAEPAXI@Z // STUB: SHH360 0x82418c58
+// FUNCTION: SHH 0x103604c0 ??_G?$TArray@F@@UAEPAXI@Z // STUB: SHH360 0x82418a60
 // FUNCTION: SHH 0x10360500 ??_E?$TArray@PAUTXMLSpecialFX@@@@UAEPAXI@Z
 // FUNCTION: SHH 0x10360540 ??_G?$TArray@PAUTXMLEffectsGroup@@@@UAEPAXI@Z
 // FUNCTION: SHH 0x10360580 ?At@?$TArray@PAUTXMLSpecialFX@@@@QAEAAPAUTXMLSpecialFX@@H@Z
@@ -712,22 +712,22 @@ template void TArray<TXMLEffectsGroup*>::Add(TArray<TXMLEffectsGroup*> const&);
 // FUNCTION: SHH 0x103611a0 ??4?$TArray@PAUTXMLEffectsGroup@@@@QAEAAU0@ABU0@@Z
 template TArray<TXMLEffectsGroup*>& TArray<TXMLEffectsGroup*>::operator=(TArray<TXMLEffectsGroup*> const&);
 
-// FUNCTION: SHH 0x10371e30 ?SystemInit@?$TSystemsManagerItem@UTLevelPropertiesData@@U1@@@UAEXXZ
-// FUNCTION: SHH 0x10371e50 ?SystemDeinit@?$TSystemsManagerItem@UTLevelPropertiesData@@U1@@@UAEXXZ
-// FUNCTION: SHH 0x10371e70 ?GetInitAfter@?$TSystemsManagerItem@UTLevelPropertiesData@@U1@@@MAEPAUTSystemsManagerItemBase@@XZ
-// FUNCTION: SHH 0x10371e90 ??_E?$TSystemsManagerItem@UTLevelPropertiesData@@U1@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10371ed0 ?Init@?$TPersistentData@UTLevelPropertiesPersistent@@@@SA_NXZ
+// FUNCTION: SHH 0x10371e30 ?SystemInit@?$TSystemsManagerItem@UTLevelPropertiesData@@U1@@@UAEXXZ // STUB: SHH360 0x824192f0
+// FUNCTION: SHH 0x10371e50 ?SystemDeinit@?$TSystemsManagerItem@UTLevelPropertiesData@@U1@@@UAEXXZ // STUB: SHH360 0x82419438
+// FUNCTION: SHH 0x10371e70 ?GetInitAfter@?$TSystemsManagerItem@UTLevelPropertiesData@@U1@@@MAEPAUTSystemsManagerItemBase@@XZ // STUB: SHH360 0x82418308
+// FUNCTION: SHH 0x10371e90 ??_E?$TSystemsManagerItem@UTLevelPropertiesData@@U1@@@UAEPAXI@Z // STUB: SHH360 0x82418438
+// FUNCTION: SHH 0x10371ed0 ?Init@?$TPersistentData@UTLevelPropertiesPersistent@@@@SA_NXZ // STUB: SHH360 0x824191b8
 template bool TPersistentData<TLevelPropertiesPersistent>::Init();
-// FUNCTION: SHH 0x10371fb0 ?Deinit@?$TPersistentData@UTLevelPropertiesPersistent@@@@SA_NXZ
+// FUNCTION: SHH 0x10371fb0 ?Deinit@?$TPersistentData@UTLevelPropertiesPersistent@@@@SA_NXZ // STUB: SHH360 0x824192f8
 template bool TPersistentData<TLevelPropertiesPersistent>::Deinit();
-// FUNCTION: SHH 0x10372040 ?CreateInstance@?$TScriptDefTemplate@UILevelProperties@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10372040 ?CreateInstance@?$TScriptDefTemplate@UILevelProperties@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82418360
 template IInstance* TScriptDefTemplate<ILevelProperties>::CreateInstance();
-// FUNCTION: SHH 0x103721c0 ?GetTypeInfo@?$TScriptDefTemplate@UILevelProperties@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x103721c0 ?GetTypeInfo@?$TScriptDefTemplate@UILevelProperties@@@@UAE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82418790
 template TTypeInfoPrim TScriptDefTemplate<ILevelProperties>::GetTypeInfo();
-// FUNCTION: SHH 0x103721f0 ?CreateDefaultInstance@?$TScriptDefTemplate@UILevelProperties@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x103721f0 ?CreateDefaultInstance@?$TScriptDefTemplate@UILevelProperties@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x824190c0
 template IInstance* TScriptDefTemplate<ILevelProperties>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10372390
-// FUNCTION: SHH 0x1035e910
+// FUNCTION: SHH 0x10372390 // STUB: SHH360 0x82418488
+// FUNCTION: SHH 0x1035e910 // STUB: SHH360 0x824192a0
 
 // FUNCTION: SHH 0x10361d40
 template void TXMLPropertyFormatter::XML_ElementInstanceList(const TXMLEffectsGroupList&, TArray<TXMLEffectsGroup*>&, int);
@@ -738,7 +738,7 @@ template void TXMLPropertyFormatter::XML_ElementInstanceList(const TXMLSpecialFX
 // FUNCTION: SHH 0x10362460
 template void TXMLPropertyTextStreamReader::XML_ElementInstanceList(TXMLPropertyFormatter&, const TXMLSpecialFXGroupList&, TArray<TXMLSpecialFX*>&, int);
 
-void ILevelProperties::GetScriptDefNames(TArray<TString>& nameArray, TScriptDef* pScriptDef) // FUNCTION: SHH 0x1035dda0
+void ILevelProperties::GetScriptDefNames(TArray<TString>& nameArray, TScriptDef* pScriptDef) // FUNCTION: SHH 0x1035dda0 // STUB: SHH360 0x824194a8
 {
 	if (pScriptDef)
 	{

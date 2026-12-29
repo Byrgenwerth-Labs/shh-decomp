@@ -17,7 +17,7 @@
 
 
 
-void TPackFile::SwapEndian() // FUNCTION: SHH 0x10c9eca0
+void TPackFile::SwapEndian() // FUNCTION: SHH 0x10c9eca0 // STUB: SHH360 0x827d7568
 {
 	TPackHeader* pHeader = GetHeader();
 	::SwapEndian(pHeader->m_version);
@@ -44,7 +44,7 @@ void TPackFile::SwapEndian() // FUNCTION: SHH 0x10c9eca0
 
 
 
-int TPackFile::GetIndex(const char* fileName) // FUNCTION: SHH 0x10c9edc0
+int TPackFile::GetIndex(const char* fileName) // FUNCTION: SHH 0x10c9edc0 // FUNCTION: SHH360 0x827d76b0
 {
 	int low = 0;
 	int high = GetHeader()->m_count - 1;
@@ -65,7 +65,7 @@ int TPackFile::GetIndex(const char* fileName) // FUNCTION: SHH 0x10c9edc0
 
 
 
-void* TPackFile::GetData(const char* fileName) // FUNCTION: SHH 0x10c9ee30
+void* TPackFile::GetData(const char* fileName) // FUNCTION: SHH 0x10c9ee30 // FUNCTION: SHH360 0x827d7740
 {
 	int index = GetIndex(fileName);
 	if (index == -1)
@@ -76,7 +76,7 @@ void* TPackFile::GetData(const char* fileName) // FUNCTION: SHH 0x10c9ee30
 
 
 
-void TPackFile::VerifyData() // FUNCTION: SHH 0x10c9ee70
+void TPackFile::VerifyData() // FUNCTION: SHH 0x10c9ee70 // STUB: SHH360 0x827d77a0
 {
 	TPackHeader* pHeader = GetHeader();
 

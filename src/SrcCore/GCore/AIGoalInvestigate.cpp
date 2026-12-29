@@ -34,30 +34,12 @@
 
 
 
-TAIGoalInvestigate::TAIGoalInvestigate() : m_hTarget(0) // FUNCTION: SHH 0x106876b0
+TAIGoalInvestigate::TAIGoalInvestigate() : m_hTarget(0) // FUNCTION: SHH 0x106876b0 // FUNCTION: SHH360 0x82633540
 {
 
 }
 
-TAIGoalInvestigate::~TAIGoalInvestigate() // FUNCTION: SHH 0x106876e0
-{
-
-}
-
-
-
-
-
-
-
-
-
-void TAIGoalInvestigate::Save() // FUNCTION: SHH 0x10687700
-{
-
-}
-
-void TAIGoalInvestigate::Load() // FUNCTION: SHH 0x10687710
+TAIGoalInvestigate::~TAIGoalInvestigate() // FUNCTION: SHH 0x106876e0 // FUNCTION: SHH360 0x82633588
 {
 
 }
@@ -70,7 +52,25 @@ void TAIGoalInvestigate::Load() // FUNCTION: SHH 0x10687710
 
 
 
-void TAIGoalInvestigate::CalculateGoalRelevance() // FUNCTION: SHH 0x10687720
+void TAIGoalInvestigate::Save() // FUNCTION: SHH 0x10687700 // FUNCTION: SHH360 0x82633598
+{
+
+}
+
+void TAIGoalInvestigate::Load() // FUNCTION: SHH 0x10687710 // FUNCTION: SHH360 0x826335a0
+{
+
+}
+
+
+
+
+
+
+
+
+
+void TAIGoalInvestigate::CalculateGoalRelevance() // FUNCTION: SHH 0x10687720 // FUNCTION: SHH360 0x826335a8
 {
 
 
@@ -93,7 +93,7 @@ void TAIGoalInvestigate::CalculateGoalRelevance() // FUNCTION: SHH 0x10687720
 
 
 
-bool TAIGoalInvestigate::ReplanRequired() // FUNCTION: SHH 0x10687780
+bool TAIGoalInvestigate::ReplanRequired() // FUNCTION: SHH 0x10687780 // STUB: SHH360 0x82633700
 {
 
 
@@ -136,7 +136,7 @@ bool TAIGoalInvestigate::ReplanRequired() // FUNCTION: SHH 0x10687780
 
 
 
-void TAIGoalInvestigate::ActivateGoal() // FUNCTION: SHH 0x10687a80
+void TAIGoalInvestigate::ActivateGoal() // FUNCTION: SHH 0x10687a80 // STUB: SHH360 0x82633870
 {
 	Parent::ActivateGoal();
 
@@ -168,7 +168,7 @@ void TAIGoalInvestigate::ActivateGoal() // FUNCTION: SHH 0x10687a80
 
 
 
-void TAIGoalInvestigate::DeactivateGoal() // FUNCTION: SHH 0x10687c00
+void TAIGoalInvestigate::DeactivateGoal() // FUNCTION: SHH 0x10687c00 // FUNCTION: SHH360 0x826335e8
 {
 	Parent::DeactivateGoal();
 	m_hTarget = 0;
@@ -183,7 +183,7 @@ void TAIGoalInvestigate::DeactivateGoal() // FUNCTION: SHH 0x10687c00
 
 
 
-void TAIGoalInvestigate::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x10687c20
+void TAIGoalInvestigate::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x10687c20 // FUNCTION: SHH360 0x82633620
 {
 	TAI* pAI = m_pAI;
 	worldState.SetWSProp(WSK_SurveyedArea, TAITools::GetAIObjectID(pAI), WST_Int, 1);
@@ -196,7 +196,7 @@ void TAIGoalInvestigate::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTIO
 
 
 
-void TAIGoalInvestigate::HandleBuildPlanFailure() // FUNCTION: SHH 0x10687c60
+void TAIGoalInvestigate::HandleBuildPlanFailure() // FUNCTION: SHH 0x10687c60 // FUNCTION: SHH360 0x82633940
 {
 	m_fGoalRelevance = 0.0f;
 	m_hTarget = 0;
@@ -211,7 +211,7 @@ void TAIGoalInvestigate::HandleBuildPlanFailure() // FUNCTION: SHH 0x10687c60
 
 
 
-void TAIGoalInvestigate::OnMapUnload() // FUNCTION: SHH 0x10687c90
+void TAIGoalInvestigate::OnMapUnload() // FUNCTION: SHH 0x10687c90 // FUNCTION: SHH360 0x82633668
 {
 	Parent::OnMapUnload();
 	m_hTarget = 0;
@@ -220,4 +220,4 @@ void TAIGoalInvestigate::OnMapUnload() // FUNCTION: SHH 0x10687c90
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10687e30 ??_ETAIGoalInvestigate@@UAEPAXI@Z
+// FUNCTION: SHH 0x10687e30 ??_ETAIGoalInvestigate@@UAEPAXI@Z // FUNCTION: SHH360 0x826336a0

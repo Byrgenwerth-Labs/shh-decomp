@@ -52,7 +52,7 @@
 
 
 
-TContainerQuadTree::TContainerQuadTree() : m_data(0), m_nodeType(QUADTREE_NOT_INIT), m_numObjectsManaged(0), m_maxDepth(0), m_maxObjectsAtLeaf(0) // FUNCTION: SHH 0x100a23c0
+TContainerQuadTree::TContainerQuadTree() : m_data(0), m_nodeType(QUADTREE_NOT_INIT), m_numObjectsManaged(0), m_maxDepth(0), m_maxObjectsAtLeaf(0) // FUNCTION: SHH 0x100a23c0 // FUNCTION: SHH360 0x82c08b10
 {
 	for (unsigned int i = 0; i < 4; ++i)
 		m_nodes[i] = 0;
@@ -61,7 +61,7 @@ TContainerQuadTree::TContainerQuadTree() : m_data(0), m_nodeType(QUADTREE_NOT_IN
 
 
 
-TContainerQuadTree::~TContainerQuadTree() // FUNCTION: SHH 0x100a25a0
+TContainerQuadTree::~TContainerQuadTree() // FUNCTION: SHH 0x100a25a0 // FUNCTION: SHH360 0x82c09918
 {
 	ClearNode();
 	if (m_data)
@@ -77,7 +77,7 @@ TContainerQuadTree::~TContainerQuadTree() // FUNCTION: SHH 0x100a25a0
 
 
 
-unsigned int TContainerQuadTree::CreateNode(unsigned int level, const TArray<TQuadTreeDataInterface *>& dArray, const QuadTreeSubdivisionStrategy* pDivisionStrategy) // FUNCTION: SHH 0x100a2600
+unsigned int TContainerQuadTree::CreateNode(unsigned int level, const TArray<TQuadTreeDataInterface *>& dArray, const QuadTreeSubdivisionStrategy* pDivisionStrategy) // FUNCTION: SHH 0x100a2600 // FUNCTION: SHH360 0x82c09ef0
 {
 	unsigned int numObjects = 0;
 	TArray<TQuadTreeDataInterface*> assignedObjects;
@@ -167,7 +167,7 @@ unsigned int TContainerQuadTree::CreateNode(unsigned int level, const TArray<TQu
 
 
 
-void TContainerQuadTree::ClearNode() // FUNCTION: SHH 0x100a2c50
+void TContainerQuadTree::ClearNode() // FUNCTION: SHH 0x100a2c50 // FUNCTION: SHH360 0x82c09c50
 {
 	for (unsigned int i = 0; i < 4; ++i)
 	{
@@ -183,7 +183,7 @@ void TContainerQuadTree::ClearNode() // FUNCTION: SHH 0x100a2c50
 
 
 
-void TContainerQuadTree::RemoveEmptyNodes(TContainerQuadTree* node) // FUNCTION: SHH 0x100a2cf0
+void TContainerQuadTree::RemoveEmptyNodes(TContainerQuadTree* node) // FUNCTION: SHH 0x100a2cf0 // FUNCTION: SHH360 0x82c09cb0
 {
 	if (!node)
 		return;
@@ -208,7 +208,7 @@ void TContainerQuadTree::RemoveEmptyNodes(TContainerQuadTree* node) // FUNCTION:
 
 
 
-void TContainerQuadTree::CalculateNodeObjects(TContainerQuadTree* node) // FUNCTION: SHH 0x100a2dc0
+void TContainerQuadTree::CalculateNodeObjects(TContainerQuadTree* node) // FUNCTION: SHH 0x100a2dc0 // FUNCTION: SHH360 0x82c085d0
 {
 	unsigned int numObjects = 0;
 	if (node->m_nodeType == QUADTREE_LEAF)
@@ -230,7 +230,7 @@ void TContainerQuadTree::CalculateNodeObjects(TContainerQuadTree* node) // FUNCT
 
 }
 
-void TContainerQuadTree::ComputeLeafBound(TContainerQuadTree* node) // FUNCTION: SHH 0x100a2e40
+void TContainerQuadTree::ComputeLeafBound(TContainerQuadTree* node) // FUNCTION: SHH 0x100a2e40 // FUNCTION: SHH360 0x82c08d08
 {
 	if (node->m_data->Length() == 1)
 	{
@@ -310,7 +310,7 @@ void TContainerQuadTree::ComputeLeafBound(TContainerQuadTree* node) // FUNCTION:
 
 
 
-void TContainerQuadTree::RecalculateNodesBBox(TContainerQuadTree* node) // FUNCTION: SHH 0x100a34b0
+void TContainerQuadTree::RecalculateNodesBBox(TContainerQuadTree* node) // FUNCTION: SHH 0x100a34b0 // FUNCTION: SHH360 0x82c092e8
 {
 	TBoundBox boxes[4];
 	unsigned int numBoxes = 0;
@@ -353,7 +353,7 @@ void TContainerQuadTree::RecalculateNodesBBox(TContainerQuadTree* node) // FUNCT
 
 
 
-TContainerQuadTree* TContainerQuadTree::CreateFromObjectList(const TArray<TQuadTreeDataInterface *>& dArray, const QuadTreeSubdivisionStrategy* pDivisionStrategy) // FUNCTION: SHH 0x100a3740
+TContainerQuadTree* TContainerQuadTree::CreateFromObjectList(const TArray<TQuadTreeDataInterface *>& dArray, const QuadTreeSubdivisionStrategy* pDivisionStrategy) // FUNCTION: SHH 0x100a3740 // FUNCTION: SHH360 0x82c0a570
 {
 	if (!dArray.Length())
 		return 0;
@@ -413,7 +413,7 @@ TContainerQuadTree* TContainerQuadTree::CreateFromObjectList(const TArray<TQuadT
 
 
 
-bool TContainerQuadTree::GetAllNodes_Filtered(const TContainerQuadTree* node, const QuadTreeQueryFilter* pFilter, TArray<TContainerQuadTree const *>& outputArray) // FUNCTION: SHH 0x100a3d00
+bool TContainerQuadTree::GetAllNodes_Filtered(const TContainerQuadTree* node, const QuadTreeQueryFilter* pFilter, TArray<TContainerQuadTree const *>& outputArray) // FUNCTION: SHH 0x100a3d00 // FUNCTION: SHH360 0x82c0ab58
 {
 	if (!node)
 		return outputArray.Length() > 0;
@@ -456,7 +456,7 @@ bool TContainerQuadTree::GetAllNodes_Filtered(const TContainerQuadTree* node, co
 
 
 
-const TContainerQuadTree* TContainerQuadTree::GetFirstNode_Filtered(const TContainerQuadTree* node, const QuadTreeQueryFilter* pFilter) // FUNCTION: SHH 0x100a3dd0
+const TContainerQuadTree* TContainerQuadTree::GetFirstNode_Filtered(const TContainerQuadTree* node, const QuadTreeQueryFilter* pFilter) // FUNCTION: SHH 0x100a3dd0 // FUNCTION: SHH360 0x82c08640
 {
 	if (!node)
 		return 0;
@@ -483,7 +483,7 @@ const TContainerQuadTree* TContainerQuadTree::GetFirstNode_Filtered(const TConta
 
 
 
-void TContainerQuadTree::GetAllLeafNodes(const TContainerQuadTree* node, TArray<TContainerQuadTree const *>& outputArray) // FUNCTION: SHH 0x100a3e50
+void TContainerQuadTree::GetAllLeafNodes(const TContainerQuadTree* node, TArray<TContainerQuadTree const *>& outputArray) // FUNCTION: SHH 0x100a3e50 // FUNCTION: SHH360 0x82c0aa50
 {
 	if (!node)
 		return;
@@ -505,7 +505,7 @@ void TContainerQuadTree::GetAllLeafNodes(const TContainerQuadTree* node, TArray<
 
 
 
-bool TContainerQuadTree::GetAllObjects_Filtered(const TContainerQuadTree* node, const QuadTreeQueryFilter* pFilter, TArray<TQuadTreeDataInterface *>& outputArray) // FUNCTION: SHH 0x100a3eb0
+bool TContainerQuadTree::GetAllObjects_Filtered(const TContainerQuadTree* node, const QuadTreeQueryFilter* pFilter, TArray<TQuadTreeDataInterface *>& outputArray) // FUNCTION: SHH 0x100a3eb0 // FUNCTION: SHH360 0x82c0ac18
 {
 	if (!node)
 		return outputArray.Length() > 0;
@@ -554,7 +554,7 @@ bool TContainerQuadTree::GetAllObjects_Filtered(const TContainerQuadTree* node, 
 
 
 
-void TContainerQuadTree::GetAllLeafObjects(const TContainerQuadTree* node, TArray<TQuadTreeDataInterface *>& outputArray) // FUNCTION: SHH 0x100a3fc0
+void TContainerQuadTree::GetAllLeafObjects(const TContainerQuadTree* node, TArray<TQuadTreeDataInterface *>& outputArray) // FUNCTION: SHH 0x100a3fc0 // FUNCTION: SHH360 0x82c0aab8
 {
 	if (!node)
 		return;
@@ -578,7 +578,7 @@ void TContainerQuadTree::GetAllLeafObjects(const TContainerQuadTree* node, TArra
 
 
 
-void TContainerQuadTree::ComputeMaxDepth(const TContainerQuadTree* node, unsigned int level, unsigned int& currMax) // FUNCTION: SHH 0x100a4070
+void TContainerQuadTree::ComputeMaxDepth(const TContainerQuadTree* node, unsigned int level, unsigned int& currMax) // FUNCTION: SHH 0x100a4070 // FUNCTION: SHH360 0x82c086c8
 {
 	if (!node)
 		return;
@@ -599,7 +599,7 @@ void TContainerQuadTree::ComputeMaxDepth(const TContainerQuadTree* node, unsigne
 
 
 
-void TContainerQuadTree::ComputeMaxLeafObject(const TContainerQuadTree* node, unsigned int& currLeafMax) // FUNCTION: SHH 0x100a40e0
+void TContainerQuadTree::ComputeMaxLeafObject(const TContainerQuadTree* node, unsigned int& currLeafMax) // FUNCTION: SHH 0x100a40e0 // FUNCTION: SHH360 0x82c08738
 {
 	if (!node)
 		return;
@@ -619,25 +619,25 @@ void TContainerQuadTree::ComputeMaxLeafObject(const TContainerQuadTree* node, un
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x100a5150 ??_E?$TArray@PAUTQuadTreeDataInterface@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x100a5150 ??_E?$TArray@PAUTQuadTreeDataInterface@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82c095e8
 
 
-// FUNCTION: SHH 0x100a49f0 ??0?$TArray@PAUTQuadTreeDataInterface@@@@QAE@XZ
-// FUNCTION: SHH 0x100a4a70 ??1?$TArray@PAUTQuadTreeDataInterface@@@@UAE@XZ
-// FUNCTION: SHH 0x100a4b60 ?Clear@?$TArray@PAUTQuadTreeDataInterface@@@@QAEXXZ
-// FUNCTION: SHH 0x100a4be0 ?OnHeapSwitch@?$TArray@PAUTQuadTreeDataInterface@@@@UAEXXZ
-// FUNCTION: SHH 0x100a4c20 ?OnHeapReset@?$TArray@PAUTQuadTreeDataInterface@@@@UAEXXZ
-// FUNCTION: SHH 0x100a4ce0 ?Add@?$TArray@PAUTQuadTreeDataInterface@@@@QAEHABQAUTQuadTreeDataInterface@@@Z
-// FUNCTION: SHH 0x100a4e40 ?SetAllocLength@?$TArray@PAUTQuadTreeDataInterface@@@@QAEXH@Z
-// FUNCTION: SHH 0x100a4ff0 ?Add@?$TArray@PBUTContainerQuadTree@@@@QAEHABQBUTContainerQuadTree@@@Z
-// FUNCTION: SHH 0x100a5190 ?At@?$TArray@PAUTQuadTreeDataInterface@@@@QAEAAPAUTQuadTreeDataInterface@@H@Z
-// FUNCTION: SHH 0x100a5280 ?At@?$TArray@PAUTQuadTreeDataInterface@@@@QBEABQAUTQuadTreeDataInterface@@H@Z
-// FUNCTION: SHH 0x100a5370 ?Erase@?$TArray@PAUTQuadTreeDataInterface@@@@QAEXPAPAUTQuadTreeDataInterface@@0@Z
-// FUNCTION: SHH 0x100a5450 ?Expand@?$TArray@PAUTQuadTreeDataInterface@@@@AAEXH@Z
-// FUNCTION: SHH 0x100a54f0 ?Allocate@?$TArray@PAUTQuadTreeDataInterface@@@@CAPAPAUTQuadTreeDataInterface@@H@Z
-// FUNCTION: SHH 0x100a5540 ?MoveToNewBuffer@?$TArray@PAUTQuadTreeDataInterface@@@@AAEXXZ
-// FUNCTION: SHH 0x100a55f0 ?Expand@?$TArray@PBUTContainerQuadTree@@@@AAEXH@Z
-// FUNCTION: SHH 0x100a5690 ?MoveToNewBuffer@?$TArray@PBUTContainerQuadTree@@@@AAEXXZ
-// FUNCTION: SHH 0x100a5740 ?SetAllocLength@?$TArray@PBUTContainerQuadTree@@@@QAEXH@Z
-// FUNCTION: SHH 0x100a58f0 ?Allocate@?$TArray@PBUTContainerQuadTree@@@@CAPAPBUTContainerQuadTree@@H@Z
-// FUNCTION: SHH 0x100a5940 ?Erase@?$TArray@PBUTContainerQuadTree@@@@QAEXPAPBUTContainerQuadTree@@0@Z
+// FUNCTION: SHH 0x100a49f0 ??0?$TArray@PAUTQuadTreeDataInterface@@@@QAE@XZ // FUNCTION: SHH360 0x82c087a8
+// FUNCTION: SHH 0x100a4a70 ??1?$TArray@PAUTQuadTreeDataInterface@@@@UAE@XZ // FUNCTION: SHH360 0x82c094c0
+// FUNCTION: SHH 0x100a4b60 ?Clear@?$TArray@PAUTQuadTreeDataInterface@@@@QAEXXZ // FUNCTION: SHH360 0x82c09538
+// FUNCTION: SHH 0x100a4be0 ?OnHeapSwitch@?$TArray@PAUTQuadTreeDataInterface@@@@UAEXXZ // FUNCTION: SHH360 0x82c08800
+// FUNCTION: SHH 0x100a4c20 ?OnHeapReset@?$TArray@PAUTQuadTreeDataInterface@@@@UAEXXZ // FUNCTION: SHH360 0x82c09580
+// FUNCTION: SHH 0x100a4ce0 ?Add@?$TArray@PAUTQuadTreeDataInterface@@@@QAEHABQAUTQuadTreeDataInterface@@@Z // FUNCTION: SHH360 0x82c09d30
+// FUNCTION: SHH 0x100a4e40 ?SetAllocLength@?$TArray@PAUTQuadTreeDataInterface@@@@QAEXH@Z // FUNCTION: SHH360 0x82c099e8
+// FUNCTION: SHH 0x100a4ff0 ?Add@?$TArray@PBUTContainerQuadTree@@@@QAEHABQBUTContainerQuadTree@@@Z // FUNCTION: SHH360 0x82c09e10
+// FUNCTION: SHH 0x100a5190 ?At@?$TArray@PAUTQuadTreeDataInterface@@@@QAEAAPAUTQuadTreeDataInterface@@H@Z // FUNCTION: SHH360 0x82c08868
+// FUNCTION: SHH 0x100a5280 ?At@?$TArray@PAUTQuadTreeDataInterface@@@@QBEABQAUTQuadTreeDataInterface@@H@Z // FUNCTION: SHH360 0x82c088f0
+// FUNCTION: SHH 0x100a5370 ?Erase@?$TArray@PAUTQuadTreeDataInterface@@@@QAEXPAPAUTQuadTreeDataInterface@@0@Z // FUNCTION: SHH360 0x82c09638
+// FUNCTION: SHH 0x100a5450 ?Expand@?$TArray@PAUTQuadTreeDataInterface@@@@AAEXH@Z // STUB: SHH360 0x82c09b00
+// FUNCTION: SHH 0x100a54f0 ?Allocate@?$TArray@PAUTQuadTreeDataInterface@@@@CAPAPAUTQuadTreeDataInterface@@H@Z // FUNCTION: SHH360 0x82c08978
+// FUNCTION: SHH 0x100a5540 ?MoveToNewBuffer@?$TArray@PAUTQuadTreeDataInterface@@@@AAEXXZ // FUNCTION: SHH360 0x82c096e0
+// FUNCTION: SHH 0x100a55f0 ?Expand@?$TArray@PBUTContainerQuadTree@@@@AAEXH@Z // STUB: SHH360 0x82c09ba8
+// FUNCTION: SHH 0x100a5690 ?MoveToNewBuffer@?$TArray@PBUTContainerQuadTree@@@@AAEXXZ // FUNCTION: SHH360 0x82c09770
+// FUNCTION: SHH 0x100a5740 ?SetAllocLength@?$TArray@PBUTContainerQuadTree@@@@QAEXH@Z // FUNCTION: SHH360 0x82c09800
+// FUNCTION: SHH 0x100a58f0 ?Allocate@?$TArray@PBUTContainerQuadTree@@@@CAPAPBUTContainerQuadTree@@H@Z // FUNCTION: SHH360 0x82c08a10
+// FUNCTION: SHH 0x100a5940 ?Erase@?$TArray@PBUTContainerQuadTree@@@@QAEXPAPBUTContainerQuadTree@@0@Z // FUNCTION: SHH360 0x82c08c40

@@ -12,7 +12,7 @@
 #include "../../../Slayer/Engine/eGraphics/Geometry/RndModel.hpp"
 #include "StdMathInclude.h"
 
-INSTANCE_IMPLEMENT(ILightControl, IEntity) // FUNCTION: SHH 0x1029ef20 // FUNCTION: SHH 0x1029ef30 // FUNCTION: SHH 0x1029ef40 // FUNCTION: SHH 0x1029ef50 // FUNCTION: SHH 0x1029ef60
+INSTANCE_IMPLEMENT(ILightControl, IEntity) // FUNCTION: SHH 0x1029ef20 // FUNCTION: SHH 0x1029ef30 // FUNCTION: SHH 0x1029ef40 // FUNCTION: SHH 0x1029ef50 // FUNCTION: SHH 0x1029ef60 // FUNCTION: SHH360 0x823823a8 // FUNCTION: SHH360 0x823823b8 // FUNCTION: SHH360 0x823823c8 // FUNCTION: SHH360 0x823823d0 // STUB: SHH360 0x823823e0
 
 
 
@@ -31,7 +31,7 @@ const char* g_LightControlString[2] = { "Light Control", "Light Projector Exclus
 
 
 
-TResource<TRndWorld> GetRndWorld() // FUNCTION: SHH 0x1029efa0
+TResource<TRndWorld> GetRndWorld() // FUNCTION: SHH 0x1029efa0 // STUB: SHH360 0x82382410
 {
 	if (TGO::RunningEditor())
 		return TRndWorld::GetWorld();
@@ -55,7 +55,7 @@ TResource<TRndWorld> GetRndWorld() // FUNCTION: SHH 0x1029efa0
 
 
 
-ILightControl::ILightControl() // FUNCTION: SHH 0x1029efd0
+ILightControl::ILightControl() // FUNCTION: SHH 0x1029efd0 // FUNCTION: SHH360 0x82389c88
 	: m_LightControlMode(0)
 {
 }
@@ -63,7 +63,7 @@ ILightControl::ILightControl() // FUNCTION: SHH 0x1029efd0
 
 
 
-ILightControl::~ILightControl() // FUNCTION: SHH 0x1029f050
+ILightControl::~ILightControl() // FUNCTION: SHH 0x1029f050 // FUNCTION: SHH360 0x82389e38
 {
 }
 
@@ -93,7 +93,7 @@ void ILightControl::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& renderList) /
 
 
 
-void ILightControl::Prop_Serialize() // FUNCTION: SHH 0x1029f270
+void ILightControl::Prop_Serialize() // FUNCTION: SHH 0x1029f270 // FUNCTION: SHH360 0x8238b138
 {
 	IObject::Prop_Serialize();
 
@@ -117,7 +117,7 @@ void ILightControl::Prop_Serialize() // FUNCTION: SHH 0x1029f270
 
 
 
-bool ILightControl::Init() // FUNCTION: SHH 0x1029f410
+bool ILightControl::Init() // FUNCTION: SHH 0x1029f410 // FUNCTION: SHH360 0x82382430
 {
 	if (!IEntity::Init())
 		return false;
@@ -129,7 +129,7 @@ bool ILightControl::Init() // FUNCTION: SHH 0x1029f410
 
 
 
-void ILightControl::InitInLevel() // FUNCTION: SHH 0x1029f430
+void ILightControl::InitInLevel() // FUNCTION: SHH 0x1029f430 // FUNCTION: SHH360 0x82385c50
 {
 	IEntity::InitInLevel();
 	LinkSectors();
@@ -140,7 +140,7 @@ void ILightControl::InitInLevel() // FUNCTION: SHH 0x1029f430
 
 
 
-void ILightControl::LinkSectors() // FUNCTION: SHH 0x1029f450
+void ILightControl::LinkSectors() // FUNCTION: SHH 0x1029f450 // FUNCTION: SHH360 0x82385370
 {
 	for (int i = 0, Count = m_dLights.Length(); i < Count; i++)
 	{
@@ -151,7 +151,7 @@ void ILightControl::LinkSectors() // FUNCTION: SHH 0x1029f450
 
 
 
-void ILightControl::LinkSectors(TControlledLight& light, IObject* pCaller) // FUNCTION: SHH 0x1029f4b0
+void ILightControl::LinkSectors(TControlledLight& light, IObject* pCaller) // FUNCTION: SHH 0x1029f4b0 // STUB: SHH360 0x82383d28
 {
 	TResource<TRndWorld> World = GetRndWorld();
 	if (!World.IsPtrValid())
@@ -212,7 +212,7 @@ void ILightControl::LinkSectors(TControlledLight& light, IObject* pCaller) // FU
 
 
 
-void ILightControl::LinkResources() // FUNCTION: SHH 0x1029fa50
+void ILightControl::LinkResources() // FUNCTION: SHH 0x1029fa50 // FUNCTION: SHH360 0x82385420
 {
 	for (int i = 0, Count = m_dLights.Length(); i < Count; i++)
 	{
@@ -222,7 +222,7 @@ void ILightControl::LinkResources() // FUNCTION: SHH 0x1029fa50
 }
 
 
-void ILightControl::LinkResources(TControlledLight& light, IObject* pCaller, bool bActivate) // FUNCTION: SHH 0x1029fab0
+void ILightControl::LinkResources(TControlledLight& light, IObject* pCaller, bool bActivate) // FUNCTION: SHH 0x1029fab0 // STUB: SHH360 0x82384090
 {
 	TResource<TRndWorld> World = GetRndWorld();
 	if (!World.IsPtrValid())
@@ -270,7 +270,7 @@ void ILightControl::LinkResources(TControlledLight& light, IObject* pCaller, boo
 
 
 
-void ILightControl::ProcessLightExclusion() // FUNCTION: SHH 0x1029fdd0
+void ILightControl::ProcessLightExclusion() // FUNCTION: SHH 0x1029fdd0 // STUB: SHH360 0x82387670
 {
 	TResource<TRndWorld> World = GetRndWorld();
 	if (!World.IsPtrValid())
@@ -365,7 +365,7 @@ void ILightControl::ProcessLightExclusion() // FUNCTION: SHH 0x1029fdd0
 
 
 
-TRndMeshStatic* ILightControl::GetMesh(const TString& MeshName) // FUNCTION: SHH 0x102a06c0
+TRndMeshStatic* ILightControl::GetMesh(const TString& MeshName) // FUNCTION: SHH 0x102a06c0 // STUB: SHH360 0x823842e8
 {
 	char* pName = StrChr(*MeshName, ':');
 	TResource<TRndWorld> World = GetRndWorld();
@@ -406,7 +406,7 @@ TRndMeshStatic* ILightControl::GetMesh(const TString& MeshName) // FUNCTION: SHH
 
 
 
-TRndLight* ILightControl::GetLight(const TIDString& LightName, TRndSector* pSector) // FUNCTION: SHH 0x102a0930
+TRndLight* ILightControl::GetLight(const TIDString& LightName, TRndSector* pSector) // FUNCTION: SHH 0x102a0930 // STUB: SHH360 0x82382460
 {
 	TRndLight* pRndLight = 0;
 
@@ -444,7 +444,7 @@ TRndLight* ILightControl::GetLight(const TIDString& LightName, TRndSector* pSect
 
 
 
-TRndLight* ILightControl::GetLight(const TString& LightName) // FUNCTION: SHH 0x102a0a00
+TRndLight* ILightControl::GetLight(const TString& LightName) // FUNCTION: SHH 0x102a0a00 // STUB: SHH360 0x82383388
 {
 	TRndLight* pResult = 0;
 	char* pColon = StrChr(*LightName, ':');
@@ -510,7 +510,7 @@ TRndLight* ILightControl::GetLight(const TString& LightName) // FUNCTION: SHH 0x
 
 
 
-void ILightControl::Tick(const TGTickParams& params) // FUNCTION: SHH 0x102a0df0
+void ILightControl::Tick(const TGTickParams& params) // FUNCTION: SHH 0x102a0df0 // STUB: SHH360 0x82384590
 {
 	IObject::Tick(params);
 
@@ -594,7 +594,7 @@ void ILightControl::Tick(const TGTickParams& params) // FUNCTION: SHH 0x102a0df0
 
 
 
-void ILightControl::Trigger() // FUNCTION: SHH 0x102a1450
+void ILightControl::Trigger() // FUNCTION: SHH 0x102a1450 // STUB: SHH360 0x82387f58
 {
 	IObject::Trigger();
 	LinkResources();
@@ -621,7 +621,7 @@ void ILightControl::Trigger() // FUNCTION: SHH 0x102a1450
 	}
 }
 
-void ILightControl::UnTrigger() // FUNCTION: SHH 0x102a15c0
+void ILightControl::UnTrigger() // FUNCTION: SHH 0x102a15c0 // STUB: SHH360 0x82384960
 {
 	IObject::UnTrigger();
 	SetManagerFlags(managerFlags | MANAGERFLAG_UNK8);
@@ -680,7 +680,7 @@ void ILightControl::UnTrigger() // FUNCTION: SHH 0x102a15c0
 
 
 
-ILightControl::TControlledLight::TControlledLight() // FUNCTION: SHH 0x102a16e0
+ILightControl::TControlledLight::TControlledLight() // FUNCTION: SHH 0x102a16e0 // FUNCTION: SHH360 0x823835b8
 	: m_pRndLight(0), m_DestIntensity(1.0f), m_LerpTime(0.0f),
 	  m_LerpTimeReverse(0.0f), m_Timer(0.0f), m_SectorIndex(-1), m_IsChanging(false), m_bLightInitialized(false)
 {
@@ -688,7 +688,7 @@ ILightControl::TControlledLight::TControlledLight() // FUNCTION: SHH 0x102a16e0
 
 
 
-void ILightControl::TControlledLight::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x102a1860
+void ILightControl::TControlledLight::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x102a1860 // FUNCTION: SHH360 0x82389288
 {
 	TProperty* pProp = 0; // The original assigns the returned properties to this local without reading it.
 
@@ -713,7 +713,7 @@ void ILightControl::TControlledLight::Prop_Serialize(TScriptDef* pScriptDef) // 
 
 
 
-ILightControl::TControlledLightExclusion::TControlledLightExclusion() // FUNCTION: SHH 0x102a1970
+ILightControl::TControlledLightExclusion::TControlledLightExclusion() // FUNCTION: SHH 0x102a1970 // FUNCTION: SHH360 0x82385c88
 	: m_ExcludeAllButThese(false)
 {
 }
@@ -721,7 +721,7 @@ ILightControl::TControlledLightExclusion::TControlledLightExclusion() // FUNCTIO
 
 
 
-void ILightControl::TControlledLightExclusion::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x102a19e0
+void ILightControl::TControlledLightExclusion::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x102a19e0 // FUNCTION: SHH360 0x823893d0
 {
 	TProperty* pProperty = 0;
 	pProperty = pScriptDef->Prop_AddBool("Exclude all but these", m_ExcludeAllButThese, 0);
@@ -742,18 +742,18 @@ void ILightControl::TControlledLightExclusion::Prop_Serialize(TScriptDef* pScrip
 
 
 
-INSTANCE_IMPLEMENT(ISectorControl, IEntity) // FUNCTION: SHH 0x102a1a80 // FUNCTION: SHH 0x102a1a90 // FUNCTION: SHH 0x102a1aa0 // FUNCTION: SHH 0x102a1ab0 // FUNCTION: SHH 0x102a1ac0
-ISectorControl::ISectorControl() // FUNCTION: SHH 0x102a1b00
+INSTANCE_IMPLEMENT(ISectorControl, IEntity) // FUNCTION: SHH 0x102a1a80 // FUNCTION: SHH 0x102a1a90 // FUNCTION: SHH 0x102a1aa0 // FUNCTION: SHH 0x102a1ab0 // FUNCTION: SHH 0x102a1ac0 // FUNCTION: SHH360 0x82382568 // FUNCTION: SHH360 0x82382578 // FUNCTION: SHH360 0x82382588 // FUNCTION: SHH360 0x82382590 // STUB: SHH360 0x823825a0
+ISectorControl::ISectorControl() // FUNCTION: SHH 0x102a1b00 // FUNCTION: SHH360 0x82385d38
 {
 }
-void ISectorControl::Prop_Serialize() // FUNCTION: SHH 0x102a1b60
+void ISectorControl::Prop_Serialize() // FUNCTION: SHH 0x102a1b60 // FUNCTION: SHH360 0x8238a3f8
 {
 	IObject::Prop_Serialize();
 	GetScriptDef()->Prop_AddGrpList_("Sectors", m_sectors, 16, 0, __FILE__, __LINE__);
 }
 
 
-bool ISectorControl::Init() // FUNCTION: SHH 0x102a1bd0
+bool ISectorControl::Init() // FUNCTION: SHH 0x102a1bd0 // FUNCTION: SHH360 0x82385f00
 {
 	if (!IObject::Init())
 		return false;
@@ -774,7 +774,7 @@ bool ISectorControl::Init() // FUNCTION: SHH 0x102a1bd0
 
 
 
-TRndSector* ISectorControl::GetSector(const char* name) // FUNCTION: SHH 0x102a1d00
+TRndSector* ISectorControl::GetSector(const char* name) // FUNCTION: SHH 0x102a1d00 // STUB: SHH360 0x82383648
 {
 	TString lowerName(name);
 	lowerName.ToLower();
@@ -795,7 +795,7 @@ TRndSector* ISectorControl::GetSector(const char* name) // FUNCTION: SHH 0x102a1
 }
 
 
-void ISectorControl::Trigger() // FUNCTION: SHH 0x102a2030
+void ISectorControl::Trigger() // FUNCTION: SHH 0x102a2030 // FUNCTION: SHH360 0x82384ad8
 {
 	IObject::Trigger();
 
@@ -807,7 +807,7 @@ void ISectorControl::Trigger() // FUNCTION: SHH 0x102a2030
 			pRndSector->AdjustAmbientLight(aSector.m_ambientTint, TRGB(0.0f, 0.0f, 0.0f));
 	}
 }
-void ISectorControl::UnTrigger() // FUNCTION: SHH 0x102a20e0
+void ISectorControl::UnTrigger() // FUNCTION: SHH 0x102a20e0 // FUNCTION: SHH360 0x82384bc0
 {
 	IObject::UnTrigger();
 
@@ -819,7 +819,7 @@ void ISectorControl::UnTrigger() // FUNCTION: SHH 0x102a20e0
 			pRndSector->AdjustAmbientLight(TRGB(1.0f, 1.0f, 1.0f), TRGB(0.0f, 0.0f, 0.0f));
 	}
 }
-void ISectorControl::TSector::Prop_Serialize(TScriptDef* scriptDef) // FUNCTION: SHH 0x102a21c0
+void ISectorControl::TSector::Prop_Serialize(TScriptDef* scriptDef) // FUNCTION: SHH 0x102a21c0 // FUNCTION: SHH360 0x823825d0
 {
 	scriptDef->Prop_AddComp("Name", m_sectorName, 0, esctSector);
 	scriptDef->Prop_AddClr("Ambient Tint", m_ambientTint, 0);
@@ -827,27 +827,27 @@ void ISectorControl::TSector::Prop_Serialize(TScriptDef* scriptDef) // FUNCTION:
 
 
 
-// FUNCTION: SHH 0x102a2ff0
-// FUNCTION: SHH 0x102a32b0
-// FUNCTION: SHH 0x102a5260
-// FUNCTION: SHH 0x102a52f0
-// FUNCTION: SHH 0x102a8880
-// FUNCTION: SHH 0x102a8a70
-// FUNCTION: SHH 0x102a8b20
+// FUNCTION: SHH 0x102a2ff0 // FUNCTION: SHH360 0x8238a388
+// FUNCTION: SHH 0x102a32b0 // FUNCTION: SHH360 0x82388108
+// FUNCTION: SHH 0x102a5260 // FUNCTION: SHH360 0x82382e30
+// FUNCTION: SHH 0x102a52f0 // FUNCTION: SHH360 0x823858e0
+// FUNCTION: SHH 0x102a8880 // FUNCTION: SHH360 0x82383af8
+// FUNCTION: SHH 0x102a8a70 // FUNCTION: SHH360 0x8238a4d0
+// FUNCTION: SHH 0x102a8b20 // FUNCTION: SHH360 0x823859e0
 
-// FUNCTION: SHH 0x102a3b40 ??0?$TArray@PAUTRndLight@@@@QAE@XZ
-// FUNCTION: SHH 0x102a3bc0 ??1?$TArray@PAUTRndLight@@@@UAE@XZ
-// FUNCTION: SHH 0x102a3cb0 ?OnHeapSwitch@?$TArray@PAUTRndLight@@@@UAEXXZ
-// FUNCTION: SHH 0x102a3cf0 ?OnHeapReset@?$TArray@PAUTRndLight@@@@UAEXXZ
-// FUNCTION: SHH 0x102a3db0 ?Add@?$TArray@PAUTRndLight@@@@QAEHABQAUTRndLight@@@Z
-// FUNCTION: SHH 0x102a3f10 ?Remove@?$TArray@PAUTRndLight@@@@QAE_NH@Z
-// FUNCTION: SHH 0x102a4100 ??_E?$TArray@PAUTRndLight@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x102a4520 ?At@?$TArray@PAUTRndLight@@@@QAEAAPAUTRndLight@@H@Z
-// FUNCTION: SHH 0x102a4610 ?Erase@?$TArray@PAUTRndLight@@@@QAEXPAPAUTRndLight@@0@Z
-// FUNCTION: SHH 0x102a46f0 ?Expand@?$TArray@PAUTRndLight@@@@AAEXH@Z
-// FUNCTION: SHH 0x102a4790 ?MoveToNewBuffer@?$TArray@PAUTRndLight@@@@AAEXXZ
-// FUNCTION: SHH 0x102a8530 ?SetAllocLength@?$TArray@PAUTRndLight@@@@QAEXH@Z
-// FUNCTION: SHH 0x102a86e0 ?Allocate@?$TArray@PAUTRndLight@@@@CAPAPAUTRndLight@@H@Z
+// FUNCTION: SHH 0x102a3b40 ??0?$TArray@PAUTRndLight@@@@QAE@XZ // FUNCTION: SHH360 0x82382ae8
+// FUNCTION: SHH 0x102a3bc0 ??1?$TArray@PAUTRndLight@@@@UAE@XZ // FUNCTION: SHH360 0x82384cc0
+// FUNCTION: SHH 0x102a3cb0 ?OnHeapSwitch@?$TArray@PAUTRndLight@@@@UAEXXZ // FUNCTION: SHH360 0x82382b40
+// FUNCTION: SHH 0x102a3cf0 ?OnHeapReset@?$TArray@PAUTRndLight@@@@UAEXXZ // FUNCTION: SHH360 0x82384d38
+// FUNCTION: SHH 0x102a3db0 ?Add@?$TArray@PAUTRndLight@@@@QAEHABQAUTRndLight@@@Z // FUNCTION: SHH360 0x823861c0
+// FUNCTION: SHH 0x102a3f10 ?Remove@?$TArray@PAUTRndLight@@@@QAE_NH@Z // FUNCTION: SHH360 0x82385738
+// FUNCTION: SHH 0x102a4100 ??_E?$TArray@PAUTRndLight@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82384da0
+// FUNCTION: SHH 0x102a4520 ?At@?$TArray@PAUTRndLight@@@@QAEAAPAUTRndLight@@H@Z // FUNCTION: SHH360 0x82382da8
+// FUNCTION: SHH 0x102a4610 ?Erase@?$TArray@PAUTRndLight@@@@QAEXPAPAUTRndLight@@0@Z // FUNCTION: SHH360 0x82384e50
+// FUNCTION: SHH 0x102a46f0 ?Expand@?$TArray@PAUTRndLight@@@@AAEXH@Z // STUB: SHH360 0x82385838
+// FUNCTION: SHH 0x102a4790 ?MoveToNewBuffer@?$TArray@PAUTRndLight@@@@AAEXXZ // FUNCTION: SHH360 0x82384ef8
+// FUNCTION: SHH 0x102a8530 ?SetAllocLength@?$TArray@PAUTRndLight@@@@QAEXH@Z // FUNCTION: SHH360 0x82384f88
+// FUNCTION: SHH 0x102a86e0 ?Allocate@?$TArray@PAUTRndLight@@@@CAPAPAUTRndLight@@H@Z // FUNCTION: SHH360 0x82383078
 
 template TArray<TRndLight*>::TArray();
 template TArray<TRndLight*>::~TArray();
@@ -861,245 +861,245 @@ template void TArray<TRndLight*>::Expand(int);
 template void TArray<TRndLight*>::MoveToNewBuffer();
 template void TArray<TRndLight*>::SetAllocLength(int);
 template TRndLight** TArray<TRndLight*>::Allocate(int);
-// FUNCTION: SHH 0x102a3340 ??1?$IInstancePtr@UIDynamicLight@@@@QAE@XZ
+// FUNCTION: SHH 0x102a3340 ??1?$IInstancePtr@UIDynamicLight@@@@QAE@XZ // FUNCTION: SHH360 0x82382960
 template IInstancePtr<IDynamicLight>::~IInstancePtr();
 
-// FUNCTION: SHH 0x102a3350 ??0?$TArray@UTControlledLight@ILightControl@@@@QAE@XZ
+// FUNCTION: SHH 0x102a3350 ??0?$TArray@UTControlledLight@ILightControl@@@@QAE@XZ // FUNCTION: SHH360 0x82382968
 template TArray<ILightControl::TControlledLight>::TArray();
-// FUNCTION: SHH 0x102a33d0 ??1?$TArray@UTControlledLight@ILightControl@@@@UAE@XZ
+// FUNCTION: SHH 0x102a33d0 ??1?$TArray@UTControlledLight@ILightControl@@@@UAE@XZ // FUNCTION: SHH360 0x823854d8
 template TArray<ILightControl::TControlledLight>::~TArray();
-// FUNCTION: SHH 0x102a34d0 ?OnHeapSwitch@?$TArray@UTControlledLight@ILightControl@@@@UAEXXZ
+// FUNCTION: SHH 0x102a34d0 ?OnHeapSwitch@?$TArray@UTControlledLight@ILightControl@@@@UAEXXZ // FUNCTION: SHH360 0x823829c0
 template void TArray<ILightControl::TControlledLight>::OnHeapSwitch();
-// FUNCTION: SHH 0x102a3510 ?OnHeapReset@?$TArray@UTControlledLight@ILightControl@@@@UAEXXZ
+// FUNCTION: SHH 0x102a3510 ?OnHeapReset@?$TArray@UTControlledLight@ILightControl@@@@UAEXXZ // FUNCTION: SHH360 0x82385578
 template void TArray<ILightControl::TControlledLight>::OnHeapReset();
-// FUNCTION: SHH 0x102a35e0 ??0?$TArray@UTControlledLightExclusion@ILightControl@@@@QAE@XZ
+// FUNCTION: SHH 0x102a35e0 ??0?$TArray@UTControlledLightExclusion@ILightControl@@@@QAE@XZ // FUNCTION: SHH360 0x823829e8
 template TArray<ILightControl::TControlledLightExclusion>::TArray();
-// FUNCTION: SHH 0x102a3660 ??1?$TArray@UTControlledLightExclusion@ILightControl@@@@UAE@XZ
+// FUNCTION: SHH 0x102a3660 ??1?$TArray@UTControlledLightExclusion@ILightControl@@@@UAE@XZ // FUNCTION: SHH360 0x82389470
 template TArray<ILightControl::TControlledLightExclusion>::~TArray();
-// FUNCTION: SHH 0x102a3780 ?OnHeapSwitch@?$TArray@UTControlledLightExclusion@ILightControl@@@@UAEXXZ
+// FUNCTION: SHH 0x102a3780 ?OnHeapSwitch@?$TArray@UTControlledLightExclusion@ILightControl@@@@UAEXXZ // FUNCTION: SHH360 0x82382a40
 template void TArray<ILightControl::TControlledLightExclusion>::OnHeapSwitch();
-// FUNCTION: SHH 0x102a37c0 ?OnHeapReset@?$TArray@UTControlledLightExclusion@ILightControl@@@@UAEXXZ
+// FUNCTION: SHH 0x102a37c0 ?OnHeapReset@?$TArray@UTControlledLightExclusion@ILightControl@@@@UAEXXZ // FUNCTION: SHH360 0x82389510
 template void TArray<ILightControl::TControlledLightExclusion>::OnHeapReset();
-// FUNCTION: SHH 0x102a38b0 ??0?$TArray@UTSector@ISectorControl@@@@QAE@XZ
+// FUNCTION: SHH 0x102a38b0 ??0?$TArray@UTSector@ISectorControl@@@@QAE@XZ // FUNCTION: SHH360 0x82382a68
 template TArray<ISectorControl::TSector>::TArray();
-// FUNCTION: SHH 0x102a3930 ??1?$TArray@UTSector@ISectorControl@@@@UAE@XZ
+// FUNCTION: SHH 0x102a3930 ??1?$TArray@UTSector@ISectorControl@@@@UAE@XZ // FUNCTION: SHH360 0x82385608
 template TArray<ISectorControl::TSector>::~TArray();
-// FUNCTION: SHH 0x102a3a30 ?OnHeapSwitch@?$TArray@UTSector@ISectorControl@@@@UAEXXZ
+// FUNCTION: SHH 0x102a3a30 ?OnHeapSwitch@?$TArray@UTSector@ISectorControl@@@@UAEXXZ // FUNCTION: SHH360 0x82382ac0
 template void TArray<ISectorControl::TSector>::OnHeapSwitch();
-// FUNCTION: SHH 0x102a3a70 ?OnHeapReset@?$TArray@UTSector@ISectorControl@@@@UAEXXZ
+// FUNCTION: SHH 0x102a3a70 ?OnHeapReset@?$TArray@UTSector@ISectorControl@@@@UAEXXZ // FUNCTION: SHH360 0x823856a8
 template void TArray<ISectorControl::TSector>::OnHeapReset();
-// FUNCTION: SHH 0x102a4040 ??_G?$TArray@UTControlledLight@ILightControl@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x102a4080 ??_G?$TArray@UTControlledLightExclusion@ILightControl@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x102a40c0 ??_E?$TArray@UTSector@ISectorControl@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x102a4140 ?At@?$TArray@UTControlledLight@ILightControl@@@@QAEAAUTControlledLight@ILightControl@@H@Z
+// FUNCTION: SHH 0x102a4040 ??_G?$TArray@UTControlledLight@ILightControl@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82385798
+// FUNCTION: SHH 0x102a4080 ??_G?$TArray@UTControlledLightExclusion@ILightControl@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823895a0
+// FUNCTION: SHH 0x102a40c0 ??_E?$TArray@UTSector@ISectorControl@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823857e8
+// FUNCTION: SHH 0x102a4140 ?At@?$TArray@UTControlledLight@ILightControl@@@@QAEAAUTControlledLight@ILightControl@@H@Z // FUNCTION: SHH360 0x82382bb0
 template ILightControl::TControlledLight& TArray<ILightControl::TControlledLight>::At(int);
-// FUNCTION: SHH 0x102a4230 ??$Destroy@PAUTControlledLight@ILightControl@@@opt@@YAXPAUTControlledLight@ILightControl@@0@Z
+// FUNCTION: SHH 0x102a4230 ??$Destroy@PAUTControlledLight@ILightControl@@@opt@@YAXPAUTControlledLight@ILightControl@@0@Z // FUNCTION: SHH360 0x82384df0
 template void opt::Destroy<ILightControl::TControlledLight*>(ILightControl::TControlledLight*, ILightControl::TControlledLight*);
-// FUNCTION: SHH 0x102a42e0 ?At@?$TArray@UTControlledLightExclusion@ILightControl@@@@QAEAAUTControlledLightExclusion@ILightControl@@H@Z
+// FUNCTION: SHH 0x102a42e0 ?At@?$TArray@UTControlledLightExclusion@ILightControl@@@@QAEAAUTControlledLightExclusion@ILightControl@@H@Z // FUNCTION: SHH360 0x82382c58
 template ILightControl::TControlledLightExclusion& TArray<ILightControl::TControlledLightExclusion>::At(int);
-// FUNCTION: SHH 0x102a43d0 ?At@?$TArray@UTSector@ISectorControl@@@@QAEAAUTSector@ISectorControl@@H@Z
+// FUNCTION: SHH 0x102a43d0 ?At@?$TArray@UTSector@ISectorControl@@@@QAEAAUTSector@ISectorControl@@H@Z // FUNCTION: SHH360 0x82382d00
 template ISectorControl::TSector& TArray<ISectorControl::TSector>::At(int);
-// FUNCTION: SHH 0x102a44c0 ??$Destroy@PAUTSector@ISectorControl@@@opt@@YAXPAUTSector@ISectorControl@@0@Z
+// FUNCTION: SHH 0x102a44c0 ??$Destroy@PAUTSector@ISectorControl@@@opt@@YAXPAUTSector@ISectorControl@@0@Z // FUNCTION: SHH360 0x82384e20
 template void opt::Destroy<ISectorControl::TSector*>(ISectorControl::TSector*, ISectorControl::TSector*);
-// FUNCTION: SHH 0x102a5240 ??1?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UAE@XZ
+// FUNCTION: SHH 0x102a5240 ??1?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UAE@XZ // FUNCTION: SHH360 0x82388240
 template TProperty_GroupList<ILightControl::TControlledLight>::~TProperty_GroupList();
-// FUNCTION: SHH 0x102a52d0 ??1?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UAE@XZ
+// FUNCTION: SHH 0x102a52d0 ??1?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UAE@XZ // FUNCTION: SHH360 0x82388298
 template TProperty_GroupList<ILightControl::TControlledLightExclusion>::~TProperty_GroupList();
-// FUNCTION: SHH 0x102a5370 ??1?$TProperty_GroupList@UTSector@ISectorControl@@@@UAE@XZ
+// FUNCTION: SHH 0x102a5370 ??1?$TProperty_GroupList@UTSector@ISectorControl@@@@UAE@XZ // FUNCTION: SHH360 0x823882f0
 template TProperty_GroupList<ISectorControl::TSector>::~TProperty_GroupList();
-// FUNCTION: SHH 0x102a53b0 ?GetTypeInfo@?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x102a53b0 ?GetTypeInfo@?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82388530
 template TTypeInfoPrim TProperty_GroupList<ILightControl::TControlledLight>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x102a53e0 ?IsTypeOf@?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x102a53e0 ?IsTypeOf@?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82388568
 template bool TProperty_GroupList<ILightControl::TControlledLight>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x102a5460 ?GetParentTypeInfo@?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x102a5460 ?GetParentTypeInfo@?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x823884f8
 template TTypeInfoPrim TProperty_GroupList<ILightControl::TControlledLight>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x102a5490 ?GetTypeName@?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UAEPBDXZ
+// FUNCTION: SHH 0x102a5490 ?GetTypeName@?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UAEPBDXZ // FUNCTION: SHH360 0x82388388
 template char const* TProperty_GroupList<ILightControl::TControlledLight>::GetTypeName();
-// FUNCTION: SHH 0x102a54b0 ?NewProperty@?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x102a54b0 ?NewProperty@?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82388688
 template TProperty* TProperty_GroupList<ILightControl::TControlledLight>::NewProperty()const ;
-// FUNCTION: SHH 0x102a5590 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x102a5590 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x82388398
 template void* TProperty_GroupList<ILightControl::TControlledLight>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x102a55c0 ?GetValue@?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UBEPAUTControlledLight@ILightControl@@QAXF@Z
+// FUNCTION: SHH 0x102a55c0 ?GetValue@?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UBEPAUTControlledLight@ILightControl@@QAXF@Z // FUNCTION: SHH360 0x823883a8
 template ILightControl::TControlledLight* TProperty_GroupList<ILightControl::TControlledLight>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x102a5660 ?SetValue@?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UAEXPAXABQAUTControlledLight@ILightControl@@F@Z
+// FUNCTION: SHH 0x102a5660 ?SetValue@?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UAEXPAXABQAUTControlledLight@ILightControl@@F@Z // FUNCTION: SHH360 0x823885f8
 template void TProperty_GroupList<ILightControl::TControlledLight>::SetValue(void*, ILightControl::TControlledLight* const&, short);
-// FUNCTION: SHH 0x102a5760 ?SerializeList@?$TProperty_GroupList@UTControlledLight@ILightControl@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x102a5760 ?SerializeList@?$TProperty_GroupList@UTControlledLight@ILightControl@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x8238a190
 template void TProperty_GroupList<ILightControl::TControlledLight>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x102a58b0 ?SerializeItem@?$TProperty_GroupList@UTControlledLight@ILightControl@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x102a58b0 ?SerializeItem@?$TProperty_GroupList@UTControlledLight@ILightControl@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82388440
 template void TProperty_GroupList<ILightControl::TControlledLight>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x102a5910 ?ConstrainItem@?$TProperty_GroupList@UTControlledLight@ILightControl@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x102a5910 ?ConstrainItem@?$TProperty_GroupList@UTControlledLight@ILightControl@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x823884b0
 template void TProperty_GroupList<ILightControl::TControlledLight>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x102a5950 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UTControlledLight@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x102a5950 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UTControlledLight@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82389808
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<ILightControl::TControlledLight>, ILightControl::TControlledLight, TProperty_GroupInterface, ILightControl::TControlledLight*>::NewProperty()const ;
-// FUNCTION: SHH 0x102a5a00 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UTControlledLight@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x102a5a00 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UTControlledLight@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAEHQAX0@Z // FUNCTION: SHH360 0x8238a290
 template int TPropertyTemplateBase<TProperty_GroupList<ILightControl::TControlledLight>, ILightControl::TControlledLight, TProperty_GroupInterface, ILightControl::TControlledLight*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x102a5ad0 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UTControlledLight@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x102a5ad0 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UTControlledLight@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAEXQAXF@Z // FUNCTION: SHH360 0x823867a8
 template void TPropertyTemplateBase<TProperty_GroupList<ILightControl::TControlledLight>, ILightControl::TControlledLight, TProperty_GroupInterface, ILightControl::TControlledLight*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x102a5b10 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UTControlledLight@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UBEHQAX@Z
+// FUNCTION: SHH 0x102a5b10 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UTControlledLight@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UBEHQAX@Z // FUNCTION: SHH360 0x823863e8
 template int TPropertyTemplateBase<TProperty_GroupList<ILightControl::TControlledLight>, ILightControl::TControlledLight, TProperty_GroupInterface, ILightControl::TControlledLight*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x102a5b50 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UTControlledLight@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x102a5b50 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UTControlledLight@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x82386418
 template void TPropertyTemplateBase<TProperty_GroupList<ILightControl::TControlledLight>, ILightControl::TControlledLight, TProperty_GroupInterface, ILightControl::TControlledLight*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x102a5bb0 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UTControlledLight@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x102a5bb0 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UTControlledLight@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82386478
 template void TPropertyTemplateBase<TProperty_GroupList<ILightControl::TControlledLight>, ILightControl::TControlledLight, TProperty_GroupInterface, ILightControl::TControlledLight*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x102a5c30 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UTControlledLight@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x102a5c30 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UTControlledLight@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAEXPAXF@Z // FUNCTION: SHH360 0x823864b0
 template void TPropertyTemplateBase<TProperty_GroupList<ILightControl::TControlledLight>, ILightControl::TControlledLight, TProperty_GroupInterface, ILightControl::TControlledLight*>::Constrain(void*, short);
-// FUNCTION: SHH 0x102a5ce0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UTControlledLight@ILightControl@@UTProperty_GroupInterface@@PAU23@@@MBEAAU?$TArray@UTControlledLight@ILightControl@@@@QAX@Z
+// FUNCTION: SHH 0x102a5ce0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UTControlledLight@ILightControl@@UTProperty_GroupInterface@@PAU23@@@MBEAAU?$TArray@UTControlledLight@ILightControl@@@@QAX@Z // STUB: SHH360 0x82386550
 template TArray<ILightControl::TControlledLight>& TPropertyTemplateBase<TProperty_GroupList<ILightControl::TControlledLight>, ILightControl::TControlledLight, TProperty_GroupInterface, ILightControl::TControlledLight*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x102a5d40 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UTControlledLight@ILightControl@@UTProperty_GroupInterface@@PAU23@@@MBEAAUTControlledLight@ILightControl@@QAXF@Z
+// FUNCTION: SHH 0x102a5d40 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UTControlledLight@ILightControl@@UTProperty_GroupInterface@@PAU23@@@MBEAAUTControlledLight@ILightControl@@QAXF@Z // STUB: SHH360 0x823865d0
 template ILightControl::TControlledLight& TPropertyTemplateBase<TProperty_GroupList<ILightControl::TControlledLight>, ILightControl::TControlledLight, TProperty_GroupInterface, ILightControl::TControlledLight*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x102a5e00 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UTControlledLight@ILightControl@@UTProperty_GroupInterface@@PAU23@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x102a5e00 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UTControlledLight@ILightControl@@UTProperty_GroupInterface@@PAU23@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x823866f8
 template bool TPropertyTemplateBase<TProperty_GroupList<ILightControl::TControlledLight>, ILightControl::TControlledLight, TProperty_GroupInterface, ILightControl::TControlledLight*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x102a5e80 ?GetTypeInfo@?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x102a5e80 ?GetTypeInfo@?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x823888e0
 template TTypeInfoPrim TProperty_GroupList<ILightControl::TControlledLightExclusion>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x102a5eb0 ?IsTypeOf@?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x102a5eb0 ?IsTypeOf@?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82388918
 template bool TProperty_GroupList<ILightControl::TControlledLightExclusion>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x102a5f30 ?GetParentTypeInfo@?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x102a5f30 ?GetParentTypeInfo@?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x823888a8
 template TTypeInfoPrim TProperty_GroupList<ILightControl::TControlledLightExclusion>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x102a5f60 ?GetTypeName@?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UAEPBDXZ
+// FUNCTION: SHH 0x102a5f60 ?GetTypeName@?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UAEPBDXZ // FUNCTION: SHH360 0x82388738
 template char const* TProperty_GroupList<ILightControl::TControlledLightExclusion>::GetTypeName();
-// FUNCTION: SHH 0x102a5f80 ?NewProperty@?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x102a5f80 ?NewProperty@?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x823889a8
 template TProperty* TProperty_GroupList<ILightControl::TControlledLightExclusion>::NewProperty()const ;
-// FUNCTION: SHH 0x102a6060 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x102a6060 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x82388748
 template void* TProperty_GroupList<ILightControl::TControlledLightExclusion>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x102a6090 ?GetValue@?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UBEPAUTControlledLightExclusion@ILightControl@@QAXF@Z
+// FUNCTION: SHH 0x102a6090 ?GetValue@?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UBEPAUTControlledLightExclusion@ILightControl@@QAXF@Z // FUNCTION: SHH360 0x82388758
 template ILightControl::TControlledLightExclusion* TProperty_GroupList<ILightControl::TControlledLightExclusion>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x102a6130 ?SetValue@?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UAEXPAXABQAUTControlledLightExclusion@ILightControl@@F@Z
+// FUNCTION: SHH 0x102a6130 ?SetValue@?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UAEXPAXABQAUTControlledLightExclusion@ILightControl@@F@Z // FUNCTION: SHH360 0x8238a6b0
 template void TProperty_GroupList<ILightControl::TControlledLightExclusion>::SetValue(void*, ILightControl::TControlledLightExclusion* const&, short);
-// FUNCTION: SHH 0x102a6270 ?SerializeList@?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x102a6270 ?SerializeList@?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x8238af98
 template void TProperty_GroupList<ILightControl::TControlledLightExclusion>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x102a63f0 ?SerializeItem@?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x102a63f0 ?SerializeItem@?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x823887f0
 template void TProperty_GroupList<ILightControl::TControlledLightExclusion>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x102a6450 ?ConstrainItem@?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x102a6450 ?ConstrainItem@?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x82388860
 template void TProperty_GroupList<ILightControl::TControlledLightExclusion>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x102a6490 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UTControlledLightExclusion@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x102a6490 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UTControlledLightExclusion@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82389880
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<ILightControl::TControlledLightExclusion>, ILightControl::TControlledLightExclusion, TProperty_GroupInterface, ILightControl::TControlledLightExclusion*>::NewProperty()const ;
-// FUNCTION: SHH 0x102a6540 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UTControlledLightExclusion@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x102a6540 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UTControlledLightExclusion@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAEHQAX0@Z // FUNCTION: SHH360 0x8238b0a0
 template int TPropertyTemplateBase<TProperty_GroupList<ILightControl::TControlledLightExclusion>, ILightControl::TControlledLightExclusion, TProperty_GroupInterface, ILightControl::TControlledLightExclusion*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x102a6640 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UTControlledLightExclusion@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x102a6640 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UTControlledLightExclusion@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAEXQAXF@Z // FUNCTION: SHH360 0x8238a8d0
 template void TPropertyTemplateBase<TProperty_GroupList<ILightControl::TControlledLightExclusion>, ILightControl::TControlledLightExclusion, TProperty_GroupInterface, ILightControl::TControlledLightExclusion*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x102a6680 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UTControlledLightExclusion@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UBEHQAX@Z
+// FUNCTION: SHH 0x102a6680 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UTControlledLightExclusion@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UBEHQAX@Z // FUNCTION: SHH360 0x82386848
 template int TPropertyTemplateBase<TProperty_GroupList<ILightControl::TControlledLightExclusion>, ILightControl::TControlledLightExclusion, TProperty_GroupInterface, ILightControl::TControlledLightExclusion*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x102a66c0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UTControlledLightExclusion@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x102a66c0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UTControlledLightExclusion@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x82386878
 template void TPropertyTemplateBase<TProperty_GroupList<ILightControl::TControlledLightExclusion>, ILightControl::TControlledLightExclusion, TProperty_GroupInterface, ILightControl::TControlledLightExclusion*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x102a6720 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UTControlledLightExclusion@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x102a6720 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UTControlledLightExclusion@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x823868d8
 template void TPropertyTemplateBase<TProperty_GroupList<ILightControl::TControlledLightExclusion>, ILightControl::TControlledLightExclusion, TProperty_GroupInterface, ILightControl::TControlledLightExclusion*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x102a67a0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UTControlledLightExclusion@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x102a67a0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UTControlledLightExclusion@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82386910
 template void TPropertyTemplateBase<TProperty_GroupList<ILightControl::TControlledLightExclusion>, ILightControl::TControlledLightExclusion, TProperty_GroupInterface, ILightControl::TControlledLightExclusion*>::Constrain(void*, short);
-// FUNCTION: SHH 0x102a6850 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UTControlledLightExclusion@ILightControl@@UTProperty_GroupInterface@@PAU23@@@MBEAAU?$TArray@UTControlledLightExclusion@ILightControl@@@@QAX@Z
+// FUNCTION: SHH 0x102a6850 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UTControlledLightExclusion@ILightControl@@UTProperty_GroupInterface@@PAU23@@@MBEAAU?$TArray@UTControlledLightExclusion@ILightControl@@@@QAX@Z // STUB: SHH360 0x823869b0
 template TArray<ILightControl::TControlledLightExclusion>& TPropertyTemplateBase<TProperty_GroupList<ILightControl::TControlledLightExclusion>, ILightControl::TControlledLightExclusion, TProperty_GroupInterface, ILightControl::TControlledLightExclusion*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x102a68b0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UTControlledLightExclusion@ILightControl@@UTProperty_GroupInterface@@PAU23@@@MBEAAUTControlledLightExclusion@ILightControl@@QAXF@Z
+// FUNCTION: SHH 0x102a68b0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UTControlledLightExclusion@ILightControl@@UTProperty_GroupInterface@@PAU23@@@MBEAAUTControlledLightExclusion@ILightControl@@QAXF@Z // STUB: SHH360 0x82386a30
 template ILightControl::TControlledLightExclusion& TPropertyTemplateBase<TProperty_GroupList<ILightControl::TControlledLightExclusion>, ILightControl::TControlledLightExclusion, TProperty_GroupInterface, ILightControl::TControlledLightExclusion*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x102a6970 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UTControlledLightExclusion@ILightControl@@UTProperty_GroupInterface@@PAU23@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x102a6970 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UTControlledLightExclusion@ILightControl@@UTProperty_GroupInterface@@PAU23@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82386b58
 template bool TPropertyTemplateBase<TProperty_GroupList<ILightControl::TControlledLightExclusion>, ILightControl::TControlledLightExclusion, TProperty_GroupInterface, ILightControl::TControlledLightExclusion*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x102a69f0 ?GetTypeInfo@?$TProperty_GroupList@UTSector@ISectorControl@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x102a69f0 ?GetTypeInfo@?$TProperty_GroupList@UTSector@ISectorControl@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82388cb8
 template TTypeInfoPrim TProperty_GroupList<ISectorControl::TSector>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x102a6a20 ?IsTypeOf@?$TProperty_GroupList@UTSector@ISectorControl@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x102a6a20 ?IsTypeOf@?$TProperty_GroupList@UTSector@ISectorControl@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82388cf0
 template bool TProperty_GroupList<ISectorControl::TSector>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x102a6aa0 ?GetParentTypeInfo@?$TProperty_GroupList@UTSector@ISectorControl@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x102a6aa0 ?GetParentTypeInfo@?$TProperty_GroupList@UTSector@ISectorControl@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82388bc8
 template TTypeInfoPrim TProperty_GroupList<ISectorControl::TSector>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x102a6ad0 ?GetTypeName@?$TProperty_GroupList@UTSector@ISectorControl@@@@UAEPBDXZ
+// FUNCTION: SHH 0x102a6ad0 ?GetTypeName@?$TProperty_GroupList@UTSector@ISectorControl@@@@UAEPBDXZ // FUNCTION: SHH360 0x82388a58
 template char const* TProperty_GroupList<ISectorControl::TSector>::GetTypeName();
-// FUNCTION: SHH 0x102a6af0 ?NewProperty@?$TProperty_GroupList@UTSector@ISectorControl@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x102a6af0 ?NewProperty@?$TProperty_GroupList@UTSector@ISectorControl@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82388d80
 template TProperty* TProperty_GroupList<ISectorControl::TSector>::NewProperty()const ;
-// FUNCTION: SHH 0x102a6bd0 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTSector@ISectorControl@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x102a6bd0 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTSector@ISectorControl@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x82388a68
 template void* TProperty_GroupList<ISectorControl::TSector>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x102a6c00 ?GetValue@?$TProperty_GroupList@UTSector@ISectorControl@@@@UBEPAUTSector@ISectorControl@@QAXF@Z
+// FUNCTION: SHH 0x102a6c00 ?GetValue@?$TProperty_GroupList@UTSector@ISectorControl@@@@UBEPAUTSector@ISectorControl@@QAXF@Z // FUNCTION: SHH360 0x82388a78
 template ISectorControl::TSector* TProperty_GroupList<ISectorControl::TSector>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x102a6ca0 ?SetValue@?$TProperty_GroupList@UTSector@ISectorControl@@@@UAEXPAXABQAUTSector@ISectorControl@@F@Z
+// FUNCTION: SHH 0x102a6ca0 ?SetValue@?$TProperty_GroupList@UTSector@ISectorControl@@@@UAEXPAXABQAUTSector@ISectorControl@@F@Z // FUNCTION: SHH360 0x82388c00
 template void TProperty_GroupList<ISectorControl::TSector>::SetValue(void*, ISectorControl::TSector* const&, short);
-// FUNCTION: SHH 0x102a6df0 ?SerializeList@?$TProperty_GroupList@UTSector@ISectorControl@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x102a6df0 ?SerializeList@?$TProperty_GroupList@UTSector@ISectorControl@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x823898f8
 template void TProperty_GroupList<ISectorControl::TSector>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x102a6f60 ?SerializeItem@?$TProperty_GroupList@UTSector@ISectorControl@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x102a6f60 ?SerializeItem@?$TProperty_GroupList@UTSector@ISectorControl@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82388b10
 template void TProperty_GroupList<ISectorControl::TSector>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x102a6fc0 ?ConstrainItem@?$TProperty_GroupList@UTSector@ISectorControl@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x102a6fc0 ?ConstrainItem@?$TProperty_GroupList@UTSector@ISectorControl@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x82388b80
 template void TProperty_GroupList<ISectorControl::TSector>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x102a7000 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSector@ISectorControl@@@@UTSector@ISectorControl@@UTProperty_GroupInterface@@PAU23@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x102a7000 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSector@ISectorControl@@@@UTSector@ISectorControl@@UTProperty_GroupInterface@@PAU23@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82389a00
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<ISectorControl::TSector>, ISectorControl::TSector, TProperty_GroupInterface, ISectorControl::TSector*>::NewProperty()const ;
-// FUNCTION: SHH 0x102a70b0 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSector@ISectorControl@@@@UTSector@ISectorControl@@UTProperty_GroupInterface@@PAU23@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x102a70b0 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSector@ISectorControl@@@@UTSector@ISectorControl@@UTProperty_GroupInterface@@PAU23@@@UAEHQAX0@Z // FUNCTION: SHH360 0x82389a78
 template int TPropertyTemplateBase<TProperty_GroupList<ISectorControl::TSector>, ISectorControl::TSector, TProperty_GroupInterface, ISectorControl::TSector*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x102a71b0 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSector@ISectorControl@@@@UTSector@ISectorControl@@UTProperty_GroupInterface@@PAU23@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x102a71b0 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSector@ISectorControl@@@@UTSector@ISectorControl@@UTProperty_GroupInterface@@PAU23@@@UAEXQAXF@Z // FUNCTION: SHH360 0x82387008
 template void TPropertyTemplateBase<TProperty_GroupList<ISectorControl::TSector>, ISectorControl::TSector, TProperty_GroupInterface, ISectorControl::TSector*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x102a71f0 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSector@ISectorControl@@@@UTSector@ISectorControl@@UTProperty_GroupInterface@@PAU23@@@UBEHQAX@Z
+// FUNCTION: SHH 0x102a71f0 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSector@ISectorControl@@@@UTSector@ISectorControl@@UTProperty_GroupInterface@@PAU23@@@UBEHQAX@Z // FUNCTION: SHH360 0x82386c48
 template int TPropertyTemplateBase<TProperty_GroupList<ISectorControl::TSector>, ISectorControl::TSector, TProperty_GroupInterface, ISectorControl::TSector*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x102a7230 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSector@ISectorControl@@@@UTSector@ISectorControl@@UTProperty_GroupInterface@@PAU23@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x102a7230 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSector@ISectorControl@@@@UTSector@ISectorControl@@UTProperty_GroupInterface@@PAU23@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x82386c78
 template void TPropertyTemplateBase<TProperty_GroupList<ISectorControl::TSector>, ISectorControl::TSector, TProperty_GroupInterface, ISectorControl::TSector*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x102a7290 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSector@ISectorControl@@@@UTSector@ISectorControl@@UTProperty_GroupInterface@@PAU23@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x102a7290 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSector@ISectorControl@@@@UTSector@ISectorControl@@UTProperty_GroupInterface@@PAU23@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82386cd8
 template void TPropertyTemplateBase<TProperty_GroupList<ISectorControl::TSector>, ISectorControl::TSector, TProperty_GroupInterface, ISectorControl::TSector*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x102a7310 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSector@ISectorControl@@@@UTSector@ISectorControl@@UTProperty_GroupInterface@@PAU23@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x102a7310 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSector@ISectorControl@@@@UTSector@ISectorControl@@UTProperty_GroupInterface@@PAU23@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82386d10
 template void TPropertyTemplateBase<TProperty_GroupList<ISectorControl::TSector>, ISectorControl::TSector, TProperty_GroupInterface, ISectorControl::TSector*>::Constrain(void*, short);
-// FUNCTION: SHH 0x102a73c0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSector@ISectorControl@@@@UTSector@ISectorControl@@UTProperty_GroupInterface@@PAU23@@@MBEAAU?$TArray@UTSector@ISectorControl@@@@QAX@Z
+// FUNCTION: SHH 0x102a73c0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSector@ISectorControl@@@@UTSector@ISectorControl@@UTProperty_GroupInterface@@PAU23@@@MBEAAU?$TArray@UTSector@ISectorControl@@@@QAX@Z // STUB: SHH360 0x82386db0
 template TArray<ISectorControl::TSector>& TPropertyTemplateBase<TProperty_GroupList<ISectorControl::TSector>, ISectorControl::TSector, TProperty_GroupInterface, ISectorControl::TSector*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x102a7420 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSector@ISectorControl@@@@UTSector@ISectorControl@@UTProperty_GroupInterface@@PAU23@@@MBEAAUTSector@ISectorControl@@QAXF@Z
+// FUNCTION: SHH 0x102a7420 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSector@ISectorControl@@@@UTSector@ISectorControl@@UTProperty_GroupInterface@@PAU23@@@MBEAAUTSector@ISectorControl@@QAXF@Z // STUB: SHH360 0x82386e30
 template ISectorControl::TSector& TPropertyTemplateBase<TProperty_GroupList<ISectorControl::TSector>, ISectorControl::TSector, TProperty_GroupInterface, ISectorControl::TSector*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x102a74e0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSector@ISectorControl@@@@UTSector@ISectorControl@@UTProperty_GroupInterface@@PAU23@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x102a74e0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSector@ISectorControl@@@@UTSector@ISectorControl@@UTProperty_GroupInterface@@PAU23@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82386f58
 template bool TPropertyTemplateBase<TProperty_GroupList<ISectorControl::TSector>, ISectorControl::TSector, TProperty_GroupInterface, ISectorControl::TSector*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x102a7560 ??_E?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x102a76f0 ??_E?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x102a77a0 ??_E?$TProperty_GroupList@UTSector@ISectorControl@@@@UAEPAXI@Z// FUNCTION: SHH 0x102a78a0 ?SetLength@?$TArray@UTControlledLight@ILightControl@@@@QAEXHABUTControlledLight@ILightControl@@@Z
+// FUNCTION: SHH 0x102a7560 ??_E?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82388df0
+// FUNCTION: SHH 0x102a76f0 ??_E?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82388e70
+// FUNCTION: SHH 0x102a77a0 ??_E?$TProperty_GroupList@UTSector@ISectorControl@@@@UAEPAXI@Z// FUNCTION: SHH 0x102a78a0 ?SetLength@?$TArray@UTControlledLight@ILightControl@@@@QAEXHABUTControlledLight@ILightControl@@@Z // FUNCTION: SHH360 0x82388ef0 // FUNCTION: SHH360 0x82389b08
 template void TArray<ILightControl::TControlledLight>::SetLength(int, ILightControl::TControlledLight const&);
-// FUNCTION: SHH 0x102a79e0 ?Add@?$TArray@UTControlledLight@ILightControl@@@@QAEHABUTControlledLight@ILightControl@@@Z
+// FUNCTION: SHH 0x102a79e0 ?Add@?$TArray@UTControlledLight@ILightControl@@@@QAEHABUTControlledLight@ILightControl@@@Z // FUNCTION: SHH360 0x82389bb0
 template int TArray<ILightControl::TControlledLight>::Add(ILightControl::TControlledLight const&);
-// FUNCTION: SHH 0x102a7c20 ?Remove@?$TArray@UTControlledLight@ILightControl@@@@QAE_NH@Z
+// FUNCTION: SHH 0x102a7c20 ?Remove@?$TArray@UTControlledLight@ILightControl@@@@QAE_NH@Z // FUNCTION: SHH360 0x82385920
 template bool TArray<ILightControl::TControlledLight>::Remove(int);
-// FUNCTION: SHH 0x102a7c90 ?SetLength@?$TArray@UTControlledLightExclusion@ILightControl@@@@QAEXHABUTControlledLightExclusion@ILightControl@@@Z
+// FUNCTION: SHH 0x102a7c90 ?SetLength@?$TArray@UTControlledLightExclusion@ILightControl@@@@QAEXHABUTControlledLightExclusion@ILightControl@@@Z // FUNCTION: SHH360 0x8238ac00
 template void TArray<ILightControl::TControlledLightExclusion>::SetLength(int, ILightControl::TControlledLightExclusion const&);
-// FUNCTION: SHH 0x102a7dd0 ?Add@?$TArray@UTControlledLightExclusion@ILightControl@@@@QAEHABUTControlledLightExclusion@ILightControl@@@Z
+// FUNCTION: SHH 0x102a7dd0 ?Add@?$TArray@UTControlledLightExclusion@ILightControl@@@@QAEHABUTControlledLightExclusion@ILightControl@@@Z // FUNCTION: SHH360 0x8238aca8
 template int TArray<ILightControl::TControlledLightExclusion>::Add(ILightControl::TControlledLightExclusion const&);
-// FUNCTION: SHH 0x102a8030 ?Remove@?$TArray@UTControlledLightExclusion@ILightControl@@@@QAE_NH@Z
+// FUNCTION: SHH 0x102a8030 ?Remove@?$TArray@UTControlledLightExclusion@ILightControl@@@@QAE_NH@Z // FUNCTION: SHH360 0x8238a768
 template bool TArray<ILightControl::TControlledLightExclusion>::Remove(int);
-// FUNCTION: SHH 0x102a80a0 ?SetLength@?$TArray@UTSector@ISectorControl@@@@QAEXHABUTSector@ISectorControl@@@Z
+// FUNCTION: SHH 0x102a80a0 ?SetLength@?$TArray@UTSector@ISectorControl@@@@QAEXHABUTSector@ISectorControl@@@Z // FUNCTION: SHH360 0x82389030
 template void TArray<ISectorControl::TSector>::SetLength(int, ISectorControl::TSector const&);
-// FUNCTION: SHH 0x102a8230 ?Add@?$TArray@UTSector@ISectorControl@@@@QAEHABUTSector@ISectorControl@@@Z
+// FUNCTION: SHH 0x102a8230 ?Add@?$TArray@UTSector@ISectorControl@@@@QAEHABUTSector@ISectorControl@@@Z // FUNCTION: SHH360 0x823890f8
 template int TArray<ISectorControl::TSector>::Add(ISectorControl::TSector const&);
-// FUNCTION: SHH 0x102a84c0 ?Remove@?$TArray@UTSector@ISectorControl@@@@QAE_NH@Z
+// FUNCTION: SHH 0x102a84c0 ?Remove@?$TArray@UTSector@ISectorControl@@@@QAE_NH@Z // FUNCTION: SHH360 0x82385980
 template bool TArray<ISectorControl::TSector>::Remove(int);
-// FUNCTION: SHH 0x102a8730 ??$rtti_cast@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@@@YAPAU?$TProperty_GroupList@UTControlledLight@ILightControl@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x102a8730 ??$rtti_cast@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@@@YAPAU?$TProperty_GroupList@UTControlledLight@ILightControl@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82386688
 template TProperty_GroupList<ILightControl::TControlledLight>* rtti_cast<TProperty_GroupList<ILightControl::TControlledLight> >(TRTTI*);
-// FUNCTION: SHH 0x102a87a0 ??$rtti_cast@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@@@YAPAU?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x102a87a0 ??$rtti_cast@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@@@YAPAU?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82386ae8
 template TProperty_GroupList<ILightControl::TControlledLightExclusion>* rtti_cast<TProperty_GroupList<ILightControl::TControlledLightExclusion> >(TRTTI*);
-// FUNCTION: SHH 0x102a8810 ??$rtti_cast@U?$TProperty_GroupList@UTSector@ISectorControl@@@@@@YAPAU?$TProperty_GroupList@UTSector@ISectorControl@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x102a8810 ??$rtti_cast@U?$TProperty_GroupList@UTSector@ISectorControl@@@@@@YAPAU?$TProperty_GroupList@UTSector@ISectorControl@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82386ee8
 template TProperty_GroupList<ISectorControl::TSector>* rtti_cast<TProperty_GroupList<ISectorControl::TSector> >(TRTTI*);
-// FUNCTION: SHH 0x102a8bc0 ?Erase@?$TArray@UTControlledLight@ILightControl@@@@QAEXPAUTControlledLight@ILightControl@@0@Z
+// FUNCTION: SHH 0x102a8bc0 ?Erase@?$TArray@UTControlledLight@ILightControl@@@@QAEXPAUTControlledLight@ILightControl@@0@Z // FUNCTION: SHH360 0x823850a0
 template void TArray<ILightControl::TControlledLight>::Erase(ILightControl::TControlledLight*, ILightControl::TControlledLight*);
-// FUNCTION: SHH 0x102a8cb0 ?Expand@?$TArray@UTControlledLight@ILightControl@@@@AAEXH@Z
+// FUNCTION: SHH 0x102a8cb0 ?Expand@?$TArray@UTControlledLight@ILightControl@@@@AAEXH@Z // STUB: SHH360 0x823891e0
 template void TArray<ILightControl::TControlledLight>::Expand(int);
-// FUNCTION: SHH 0x102a8d50 ?MoveToNewBuffer@?$TArray@UTControlledLight@ILightControl@@@@AAEXXZ
+// FUNCTION: SHH 0x102a8d50 ?MoveToNewBuffer@?$TArray@UTControlledLight@ILightControl@@@@AAEXXZ // FUNCTION: SHH360 0x82387288
 template void TArray<ILightControl::TControlledLight>::MoveToNewBuffer();
-// FUNCTION: SHH 0x102a8dd0 ?Erase@?$TArray@UTControlledLightExclusion@ILightControl@@@@QAEXPAUTControlledLightExclusion@ILightControl@@0@Z
+// FUNCTION: SHH 0x102a8dd0 ?Erase@?$TArray@UTControlledLightExclusion@ILightControl@@@@QAEXPAUTControlledLightExclusion@ILightControl@@0@Z // FUNCTION: SHH360 0x8238a5a8
 template void TArray<ILightControl::TControlledLightExclusion>::Erase(ILightControl::TControlledLightExclusion*, ILightControl::TControlledLightExclusion*);
-// FUNCTION: SHH 0x102a8ef0 ?Expand@?$TArray@UTControlledLightExclusion@ILightControl@@@@AAEXH@Z
+// FUNCTION: SHH 0x102a8ef0 ?Expand@?$TArray@UTControlledLightExclusion@ILightControl@@@@AAEXH@Z // STUB: SHH360 0x8238ab58
 template void TArray<ILightControl::TControlledLightExclusion>::Expand(int);
-// FUNCTION: SHH 0x102a8f90 ?MoveToNewBuffer@?$TArray@UTControlledLightExclusion@ILightControl@@@@AAEXXZ
+// FUNCTION: SHH 0x102a8f90 ?MoveToNewBuffer@?$TArray@UTControlledLightExclusion@ILightControl@@@@AAEXXZ // FUNCTION: SHH360 0x8238a9b0
 template void TArray<ILightControl::TControlledLightExclusion>::MoveToNewBuffer();
-// FUNCTION: SHH 0x102a9010 ?Erase@?$TArray@UTSector@ISectorControl@@@@QAEXPAUTSector@ISectorControl@@0@Z
+// FUNCTION: SHH 0x102a9010 ?Erase@?$TArray@UTSector@ISectorControl@@@@QAEXPAUTSector@ISectorControl@@0@Z // FUNCTION: SHH360 0x82385170
 template void TArray<ISectorControl::TSector>::Erase(ISectorControl::TSector*, ISectorControl::TSector*);
-// FUNCTION: SHH 0x102a9110 ?Expand@?$TArray@UTSector@ISectorControl@@@@AAEXH@Z
+// FUNCTION: SHH 0x102a9110 ?Expand@?$TArray@UTSector@ISectorControl@@@@AAEXH@Z // STUB: SHH360 0x82387318
 template void TArray<ISectorControl::TSector>::Expand(int);
-// FUNCTION: SHH 0x102a91b0 ?MoveToNewBuffer@?$TArray@UTSector@ISectorControl@@@@AAEXXZ
+// FUNCTION: SHH 0x102a91b0 ?MoveToNewBuffer@?$TArray@UTSector@ISectorControl@@@@AAEXXZ // FUNCTION: SHH360 0x82385a48
 template void TArray<ISectorControl::TSector>::MoveToNewBuffer();
-// FUNCTION: SHH 0x102a9270 ?SetAllocLength@?$TArray@UTControlledLight@ILightControl@@@@QAEXH@Z
+// FUNCTION: SHH 0x102a9270 ?SetAllocLength@?$TArray@UTControlledLight@ILightControl@@@@QAEXH@Z // FUNCTION: SHH360 0x823873c0
 template void TArray<ILightControl::TControlledLight>::SetAllocLength(int);
-// FUNCTION: SHH 0x102a93e0 ?Allocate@?$TArray@UTControlledLight@ILightControl@@@@CAPAUTControlledLight@ILightControl@@H@Z
+// FUNCTION: SHH 0x102a93e0 ?Allocate@?$TArray@UTControlledLight@ILightControl@@@@CAPAUTControlledLight@ILightControl@@H@Z // FUNCTION: SHH360 0x82383218
 template ILightControl::TControlledLight* TArray<ILightControl::TControlledLight>::Allocate(int);
-// FUNCTION: SHH 0x102a94f0 ?SetAllocLength@?$TArray@UTControlledLightExclusion@ILightControl@@@@QAEXH@Z
+// FUNCTION: SHH 0x102a94f0 ?SetAllocLength@?$TArray@UTControlledLightExclusion@ILightControl@@@@QAEXH@Z // FUNCTION: SHH360 0x8238aa40
 template void TArray<ILightControl::TControlledLightExclusion>::SetAllocLength(int);
-// FUNCTION: SHH 0x102a96a0 ?Allocate@?$TArray@UTControlledLightExclusion@ILightControl@@@@CAPAUTControlledLightExclusion@ILightControl@@H@Z
+// FUNCTION: SHH 0x102a96a0 ?Allocate@?$TArray@UTControlledLightExclusion@ILightControl@@@@CAPAUTControlledLightExclusion@ILightControl@@H@Z // FUNCTION: SHH360 0x82383240
 template ILightControl::TControlledLightExclusion* TArray<ILightControl::TControlledLightExclusion>::Allocate(int);
-// FUNCTION: SHH 0x102a97b0 ?SetAllocLength@?$TArray@UTSector@ISectorControl@@@@QAEXH@Z
+// FUNCTION: SHH 0x102a97b0 ?SetAllocLength@?$TArray@UTSector@ISectorControl@@@@QAEXH@Z // FUNCTION: SHH360 0x82385b28
 template void TArray<ISectorControl::TSector>::SetAllocLength(int);
-// FUNCTION: SHH 0x102a9910 ?Allocate@?$TArray@UTSector@ISectorControl@@@@CAPAUTSector@ISectorControl@@H@Z
+// FUNCTION: SHH 0x102a9910 ?Allocate@?$TArray@UTSector@ISectorControl@@@@CAPAUTSector@ISectorControl@@H@Z // FUNCTION: SHH360 0x82383268
 template ISectorControl::TSector* TArray<ISectorControl::TSector>::Allocate(int);
-// FUNCTION: SHH 0x102a9cf0 ?CreateInstance@?$TScriptDefTemplate@UILightControl@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x102a9cf0 ?CreateInstance@?$TScriptDefTemplate@UILightControl@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x823826a8
 template IInstance* TScriptDefTemplate<ILightControl>::CreateInstance();
-// FUNCTION: SHH 0x102a9e70 ?GetTypeInfo@?$TScriptDefTemplate@UILightControl@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x102a9e70 ?GetTypeInfo@?$TScriptDefTemplate@UILightControl@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82383880
 template TTypeInfoPrim TScriptDefTemplate<ILightControl>::GetTypeInfo();
-// FUNCTION: SHH 0x102a9ea0 ?CreateDefaultInstance@?$TScriptDefTemplate@UILightControl@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x102a9ea0 ?CreateDefaultInstance@?$TScriptDefTemplate@UILightControl@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82389e88
 template IInstance* TScriptDefTemplate<ILightControl>::CreateDefaultInstance();
-// FUNCTION: SHH 0x102aa090 ?CreateInstance@?$TScriptDefTemplate@UISectorControl@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x102aa090 ?CreateInstance@?$TScriptDefTemplate@UISectorControl@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x823827d8
 template IInstance* TScriptDefTemplate<ISectorControl>::CreateInstance();
-// FUNCTION: SHH 0x102aa210 ?GetTypeInfo@?$TScriptDefTemplate@UISectorControl@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x102aa210 ?GetTypeInfo@?$TScriptDefTemplate@UISectorControl@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x823838b8
 template TTypeInfoPrim TScriptDefTemplate<ISectorControl>::GetTypeInfo();
-// FUNCTION: SHH 0x102aa240 ?CreateDefaultInstance@?$TScriptDefTemplate@UISectorControl@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x102aa240 ?CreateDefaultInstance@?$TScriptDefTemplate@UISectorControl@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x823860c8
 template IInstance* TScriptDefTemplate<ISectorControl>::CreateDefaultInstance();
 
 // Remaining functions owned by this object.
@@ -1113,27 +1113,27 @@ template IInstance* TScriptDefTemplate<ISectorControl>::CreateDefaultInstance();
 
 
 
-// FUNCTION: SHH 0x102a3030 ??HTRGB@@QBE?AU0@ABU0@@Z
-// FUNCTION: SHH 0x102a30e0 ??GTRGB@@QBE?AU0@ABU0@@Z
-// FUNCTION: SHH 0x102a3f80 ??$Prop_AddInstPtr@UIDynamicLight@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIDynamicLight@@@@G@Z
+// FUNCTION: SHH 0x102a3030 ??HTRGB@@QBE?AU0@ABU0@@Z // FUNCTION: SHH360 0x823821d8
+// FUNCTION: SHH 0x102a30e0 ??GTRGB@@QBE?AU0@ABU0@@Z // FUNCTION: SHH360 0x82382210
+// FUNCTION: SHH 0x102a3f80 ??$Prop_AddInstPtr@UIDynamicLight@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIDynamicLight@@@@G@Z // FUNCTION: SHH360 0x82388168
 template TProperty* TScriptDef::Prop_AddInstPtr<IDynamicLight>(const char*, IInstancePtr<IDynamicLight>&, unsigned short);
-// FUNCTION: SHH 0x102a4840 ??$Prop_AddGrpList__@UTControlledLight@ILightControl@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTControlledLight@ILightControl@@@@FG0H@Z
+// FUNCTION: SHH 0x102a4840 ??$Prop_AddGrpList__@UTControlledLight@ILightControl@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTControlledLight@ILightControl@@@@FG0H@Z // STUB: SHH360 0x82389f88
 template TProperty* TPropertySystem::Prop_AddGrpList__<ILightControl::TControlledLight, TScriptDef>(const char*, TArray<ILightControl::TControlledLight>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x102a4b80 ??$Prop_AddGrpList__@UTControlledLightExclusion@ILightControl@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTControlledLightExclusion@ILightControl@@@@FG0H@Z
+// FUNCTION: SHH 0x102a4b80 ??$Prop_AddGrpList__@UTControlledLightExclusion@ILightControl@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTControlledLightExclusion@ILightControl@@@@FG0H@Z // STUB: SHH360 0x8238ad88
 template TProperty* TPropertySystem::Prop_AddGrpList__<ILightControl::TControlledLightExclusion, TScriptDef>(const char*, TArray<ILightControl::TControlledLightExclusion>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x102a4ed0 ??$Prop_AddGrpList__@UTSector@ISectorControl@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTSector@ISectorControl@@@@FG0H@Z
-// FUNCTION: SHH 0x102a5390 ??1TSector@ISectorControl@@QAE@XZ
-// FUNCTION: SHH 0x102a75a0 ??4TControlledLight@ILightControl@@QAEAAU01@ABU01@@Z
-// FUNCTION: SHH 0x102a7730 ??4TControlledLightExclusion@ILightControl@@QAEAAU01@ABU01@@Z
-// FUNCTION: SHH 0x102a77e0 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UTControlledLight@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAEPAXI@Z
-// FUNCTION: SHH 0x102a7820 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UTControlledLightExclusion@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAEPAXI@Z
-// FUNCTION: SHH 0x102a7860 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSector@ISectorControl@@@@UTSector@ISectorControl@@UTProperty_GroupInterface@@PAU23@@@UAEPAXI@Z
-// FUNCTION: SHH 0x102a9430 ??$UninitializedCopy@PAUTControlledLight@ILightControl@@PAU12@@opt@@YAXPAUTControlledLight@ILightControl@@00@Z
-// FUNCTION: SHH 0x102a96f0 ??$UninitializedCopy@PAUTControlledLightExclusion@ILightControl@@PAU12@@opt@@YAXPAUTControlledLightExclusion@ILightControl@@00@Z
-// FUNCTION: SHH 0x102a9960 ??$UninitializedCopy@PAUTSector@ISectorControl@@PAU12@@opt@@YAXPAUTSector@ISectorControl@@00@Z
-// FUNCTION: SHH 0x102a99d0 ??$Move@PAUTControlledLightExclusion@ILightControl@@PAU12@@opt@@YAXPAUTControlledLightExclusion@ILightControl@@00@Z
-// FUNCTION: SHH 0x102a9aa0 ??$Move@PAUTSector@ISectorControl@@PAU12@@opt@@YAXPAUTSector@ISectorControl@@00@Z
-// FUNCTION: SHH 0x102a9b30 ??$MoveOpt@PAUTControlledLight@ILightControl@@PAU12@@detail@opt@@YAXPAUTControlledLight@ILightControl@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x102a9c20 ??$placement_new@UTSector@ISectorControl@@U12@@@YAPAUTSector@ISectorControl@@PAXABU01@@Z
-// FUNCTION: SHH 0x102aa040 ??_G?$TScriptDefTemplate@UILightControl@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x102aa3e0 ??_E?$TScriptDefTemplate@UISectorControl@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x102a4ed0 ??$Prop_AddGrpList__@UTSector@ISectorControl@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTSector@ISectorControl@@@@FG0H@Z // STUB: SHH360 0x823895f0
+// FUNCTION: SHH 0x102a5390 ??1TSector@ISectorControl@@QAE@XZ // FUNCTION: SHH360 0x82382e68
+// FUNCTION: SHH 0x102a75a0 ??4TControlledLight@ILightControl@@QAEAAU01@ABU01@@Z // FUNCTION: SHH360 0x82383928
+// FUNCTION: SHH 0x102a7730 ??4TControlledLightExclusion@ILightControl@@QAEAAU01@ABU01@@Z // FUNCTION: SHH360 0x8238a468
+// FUNCTION: SHH 0x102a77e0 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLight@ILightControl@@@@UTControlledLight@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAEPAXI@Z // FUNCTION: SHH360 0x82387068
+// FUNCTION: SHH 0x102a7820 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTControlledLightExclusion@ILightControl@@@@UTControlledLightExclusion@ILightControl@@UTProperty_GroupInterface@@PAU23@@@UAEPAXI@Z // FUNCTION: SHH360 0x823870e8
+// FUNCTION: SHH 0x102a7860 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSector@ISectorControl@@@@UTSector@ISectorControl@@UTProperty_GroupInterface@@PAU23@@@UAEPAXI@Z // FUNCTION: SHH360 0x82387168
+// FUNCTION: SHH 0x102a9430 ??$UninitializedCopy@PAUTControlledLight@ILightControl@@PAU12@@opt@@YAXPAUTControlledLight@ILightControl@@00@Z // FUNCTION: SHH360 0x82385ad8
+// FUNCTION: SHH 0x102a96f0 ??$UninitializedCopy@PAUTControlledLightExclusion@ILightControl@@PAU12@@opt@@YAXPAUTControlledLightExclusion@ILightControl@@00@Z // FUNCTION: SHH360 0x8238a930
+// FUNCTION: SHH 0x102a9960 ??$UninitializedCopy@PAUTSector@ISectorControl@@PAU12@@opt@@YAXPAUTSector@ISectorControl@@00@Z // FUNCTION: SHH360 0x82385260
+// FUNCTION: SHH 0x102a99d0 ??$Move@PAUTControlledLightExclusion@ILightControl@@PAU12@@opt@@YAXPAUTControlledLightExclusion@ILightControl@@00@Z // FUNCTION: SHH360 0x8238a980
+// FUNCTION: SHH 0x102a9aa0 ??$Move@PAUTSector@ISectorControl@@PAU12@@opt@@YAXPAUTSector@ISectorControl@@00@Z // FUNCTION: SHH360 0x823852e0
+// FUNCTION: SHH 0x102a9b30 ??$MoveOpt@PAUTControlledLight@ILightControl@@PAU12@@detail@opt@@YAXPAUTControlledLight@ILightControl@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82385310
+// FUNCTION: SHH 0x102a9c20 ??$placement_new@UTSector@ISectorControl@@U12@@@YAPAUTSector@ISectorControl@@PAXABU01@@Z // FUNCTION: SHH360 0x823832b0
+// FUNCTION: SHH 0x102aa040 ??_G?$TScriptDefTemplate@UILightControl@@@@UAEPAXI@Z // STUB: SHH360 0x823828b0
+// FUNCTION: SHH 0x102aa3e0 ??_E?$TScriptDefTemplate@UISectorControl@@@@UAEPAXI@Z // STUB: SHH360 0x82382900

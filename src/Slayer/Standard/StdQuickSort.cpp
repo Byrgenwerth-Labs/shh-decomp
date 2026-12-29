@@ -10,18 +10,18 @@
 
 #define QUICKSORT_STACK_RESERVE 16 // the name is not recorded; invented
 
-TQuickSortImpl::TQuickSortImpl(int nSize) : m_nSize(nSize) // FUNCTION: SHH 0x10096fb0
+TQuickSortImpl::TQuickSortImpl(int nSize) : m_nSize(nSize) // FUNCTION: SHH 0x10096fb0 // FUNCTION: SHH360 0x827ca718
 {
 
 	m_pTemp = new unsigned char[nSize];
 }
 
-TQuickSortImpl::~TQuickSortImpl() // FUNCTION: SHH 0x10096ff0
+TQuickSortImpl::~TQuickSortImpl() // FUNCTION: SHH 0x10096ff0 // FUNCTION: SHH360 0x827ca778
 {
 	delete[] m_pTemp;
 }
 
-void TQuickSortImpl::SwapImpl(unsigned char* pItem1, unsigned char* pItem2) // FUNCTION: SHH 0x10097010
+void TQuickSortImpl::SwapImpl(unsigned char* pItem1, unsigned char* pItem2) // FUNCTION: SHH 0x10097010 // FUNCTION: SHH360 0x827ca790
 {
 	MemCpy(m_pTemp, pItem1, m_nSize);
 	MemCpy(pItem1, pItem2, m_nSize);
@@ -31,14 +31,14 @@ void TQuickSortImpl::SwapImpl(unsigned char* pItem1, unsigned char* pItem2) // F
 // A range of items still to sort.
 struct TStackRange
 {
-	TStackRange(int nFirst, int nLast) : m_nFirst(nFirst), m_nLast(nLast) // FUNCTION: SHH 0x10097060
+	TStackRange(int nFirst, int nLast) : m_nFirst(nFirst), m_nLast(nLast) // FUNCTION: SHH 0x10097060 // FUNCTION: SHH360 0x827ca7e0
 	{ }
 	int m_nFirst; /* +0x000 */
 	int m_nLast; /* +0x004 */
 }; // sizeof 0x8
 
 
-void TQuickSortImpl::SortImpl(unsigned char* pData, int nFirst, int nLast) // FUNCTION: SHH 0x10097aa0
+void TQuickSortImpl::SortImpl(unsigned char* pData, int nFirst, int nLast) // FUNCTION: SHH 0x10097aa0 // STUB: SHH360 0x827cb350
 {
 	if (nFirst >= nLast)
 		return;
@@ -87,7 +87,7 @@ void TQuickSortImpl::SortImpl(unsigned char* pData, int nFirst, int nLast) // FU
 
 
 
-int TQuickSortImpl::SortImplPrim(unsigned char* pData, int nFirst, int nLast) // FUNCTION: SHH 0x10097080
+int TQuickSortImpl::SortImplPrim(unsigned char* pData, int nFirst, int nLast) // FUNCTION: SHH 0x10097080 // FUNCTION: SHH360 0x827ca7f0
 {
 	int nResult = -1;
 
@@ -142,7 +142,7 @@ int TQuickSortImpl::SortImplPrim(unsigned char* pData, int nFirst, int nLast) //
 
 
 
-inline void SwapData(void* pTmpData, void* pDest, void* pSrc, unsigned int dataSize) // FUNCTION: SHH 0x10097220
+inline void SwapData(void* pTmpData, void* pDest, void* pSrc, unsigned int dataSize) // FUNCTION: SHH 0x10097220 // FUNCTION: SHH360 0x827ca9a0
 {
 	if (pDest != pSrc)
 	{
@@ -155,7 +155,7 @@ inline void SwapData(void* pTmpData, void* pDest, void* pSrc, unsigned int dataS
 }
 
 
-inline unsigned char* TStdContainerManager::QSort_Partition(const TStdContainerManager::TQSortData& tmpData, unsigned char* pLeft, unsigned char* pRight, unsigned char* pPivot) // FUNCTION: SHH 0x10097270
+inline unsigned char* TStdContainerManager::QSort_Partition(const TStdContainerManager::TQSortData& tmpData, unsigned char* pLeft, unsigned char* pRight, unsigned char* pPivot) // FUNCTION: SHH 0x10097270 // FUNCTION: SHH360 0x827ca9f8
 {
 
 	// The pivot's value stays in m_pTmpPivotValue for the comparisons below.
@@ -182,7 +182,7 @@ inline unsigned char* TStdContainerManager::QSort_Partition(const TStdContainerM
 }
 
 
-void TStdContainerManager::QSort_RecursePartition(const TStdContainerManager::TQSortData& tmpData, unsigned char* pLeft, unsigned char* pRight) // FUNCTION: SHH 0x10097360
+void TStdContainerManager::QSort_RecursePartition(const TStdContainerManager::TQSortData& tmpData, unsigned char* pLeft, unsigned char* pRight) // FUNCTION: SHH 0x10097360 // FUNCTION: SHH360 0x827cab20
 {
 	if (pRight > pLeft)
 	{
@@ -193,4 +193,4 @@ void TStdContainerManager::QSort_RecursePartition(const TStdContainerManager::TQ
 	}
 }
 
-// FUNCTION: SHH 0x10097640 ??_E?$TArray@UTStackRange@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10097640 ??_E?$TArray@UTStackRange@@@@UAEPAXI@Z // FUNCTION: SHH360 0x827cae08

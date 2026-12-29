@@ -29,14 +29,14 @@ static inline TEInterface* IEngine()
 
 
 // TFXEventMap::Clear
-void TFXEventMap::Clear() // FUNCTION: SHH 0x1101ef60
+void TFXEventMap::Clear() // FUNCTION: SHH 0x1101ef60 // FUNCTION: SHH360 0x82848760
 {
 	m_nMsg = PEM_NONE;
 	m_nSubMsg = 0;
 	m_fTime = 0.0f;
 }
 // TFXEventMap::GetEventMsgName
-void TFXEventMap::GetEventMsgName(EParticleEventMsg aMsg, TString& strMsgName) // FUNCTION: SHH 0x1101ef90
+void TFXEventMap::GetEventMsgName(EParticleEventMsg aMsg, TString& strMsgName) // FUNCTION: SHH 0x1101ef90 // FUNCTION: SHH360 0x82848780
 { switch (aMsg) { 	case PEM_NONE: 		strMsgName.Set("None"); 		break; 	case PEM_CREATION: 		strMsgName.Set("Creation"); 		break; 	case PEM_IDLE: 		strMsgName.Set("Idle"); 		break; 	case PEM_TRIGGER: 		strMsgName.Set("Trigger"); 		break; 	case PEM_UNTRIGGER: 		strMsgName.Set("Untrigger"); 		break; 	case PEM_DESTRUCTION: 		strMsgName.Set("Destruction"); 		break; 	case PEM_PICKUP: 		strMsgName.Set("Pickup"); 		break; 	case PEM_THROW: 		strMsgName.Set("Throw"); 		break; 	case PEM_DROP: 		strMsgName.Set("Drop"); 		break; 	case PEM_COLLISIONBOUNCE: 		strMsgName.Set("Collision Bounce"); 		break; 	case PEM_COLLISIONSTICK: 		strMsgName.Set("Collsion Stick"); 		break; 	case PEM_IMPACT: 		strMsgName.Set("Impact"); 		break; 	case PEM_DAMAGE: 		strMsgName.Set("Damage"); 		break; 	case PEM_TIME: 		strMsgName.Set("Time"); 		break; 	case PEM_DETONATE: 		strMsgName.Set("Detonate"); 		break; 	case PEM_FINISH: 		strMsgName.Set("Finish"); 		break; } }
 
 
@@ -93,7 +93,7 @@ void TFXEventMap::GetEventMsgName(EParticleEventMsg aMsg, TString& strMsgName) /
 
 
 // TFXEventMap::GetEventMsgID
-EParticleEventMsg TFXEventMap::GetEventMsgID(const TString& strName) // FUNCTION: SHH 0x1101f150
+EParticleEventMsg TFXEventMap::GetEventMsgID(const TString& strName) // FUNCTION: SHH 0x1101f150 // STUB: SHH360 0x82848a58
 {
 	EParticleEventMsg aResult = PEM_NONE;
 	TString strMsgName;
@@ -120,16 +120,16 @@ EParticleEventMsg TFXEventMap::GetEventMsgID(const TString& strName) // FUNCTION
 
 
 // TFXEventMapper::TFXEventMapper
-TFXEventMapper::TFXEventMapper() // FUNCTION: SHH 0x1101f220
+TFXEventMapper::TFXEventMapper() // FUNCTION: SHH 0x1101f220 // FUNCTION: SHH360 0x82848ad8
 { m_nParentIndex = 0; Clear(); }
 
 
 // TFXEventMapper::~TFXEventMapper
-TFXEventMapper::~TFXEventMapper() // FUNCTION: SHH 0x1101f2f0
+TFXEventMapper::~TFXEventMapper() // FUNCTION: SHH 0x1101f2f0 // FUNCTION: SHH360 0x828488b0
 {
 }
 // TFXEventMapper::Clear
-void TFXEventMapper::Clear() // FUNCTION: SHH 0x1101f350
+void TFXEventMapper::Clear() // FUNCTION: SHH 0x1101f350 // FUNCTION: SHH360 0x828488f8
 {
 	m_strTemplateName.Empty();
 	m_Start.Clear();
@@ -143,7 +143,7 @@ void TFXEventMapper::Clear() // FUNCTION: SHH 0x1101f350
 	m_pszEventLayerName[0] = 0;
 }
 
-bool TFXEventMapper::UpdateOffset() // FUNCTION: SHH 0x1101f410
+bool TFXEventMapper::UpdateOffset() // FUNCTION: SHH 0x1101f410 // FUNCTION: SHH360 0x82848bd8
 {
 	m_bHasOffset = true;
 	if (m_tmOffset.rl.x == 0.0 && m_tmOffset.rl.y == 0.0 && m_tmOffset.rl.z == 0.0 && m_vRotation == m_tmOffset.rl)
@@ -183,23 +183,23 @@ bool TFXEventMapper::UpdateOffset() // FUNCTION: SHH 0x1101f410
 
 
 // TFXEventMapper::SetEventLayerName
-void TFXEventMapper::SetEventLayerName(const char* pszName) // FUNCTION: SHH 0x1101f780
+void TFXEventMapper::SetEventLayerName(const char* pszName) // FUNCTION: SHH 0x1101f780 // FUNCTION: SHH360 0x828489c0
 {
 	StrNCpy(m_pszEventLayerName, pszName, sizeof(m_pszEventLayerName));
 	m_pszEventLayerName[sizeof(m_pszEventLayerName) - 1] = 0;
 }
 // TFXEventMapper::GetEventLayerName
-const char* TFXEventMapper::GetEventLayerName() // FUNCTION: SHH 0x1101f7b0
+const char* TFXEventMapper::GetEventLayerName() // FUNCTION: SHH 0x1101f7b0 // FUNCTION: SHH360 0x82848a00
 {
 	return m_pszEventLayerName;
 }
 // TFXEventMapper::IsEventLayerNamed
-bool TFXEventMapper::IsEventLayerNamed(const char* pszName) // FUNCTION: SHH 0x1101f7d0
+bool TFXEventMapper::IsEventLayerNamed(const char* pszName) // FUNCTION: SHH 0x1101f7d0 // FUNCTION: SHH360 0x82848a08
 {
 	return static_cast<bool>(StrICmp(m_pszEventLayerName, pszName) == 0);
 }
 
-bool TFXEventMapper::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1101f800
+bool TFXEventMapper::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1101f800 // FUNCTION: SHH360 0x82848da8
 {
 	bool bResult = false;
 	int nVer = 0;
@@ -448,5 +448,5 @@ bool TFXEventMapper::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1101f800
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x110201b0 ??_ETFXEventMapper@@UAEPAXI@Z
+// FUNCTION: SHH 0x110201b0 ??_ETFXEventMapper@@UAEPAXI@Z // FUNCTION: SHH360 0x82848b70
 

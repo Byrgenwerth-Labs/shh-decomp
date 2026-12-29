@@ -13,10 +13,10 @@
 
 
 
-INSTANCE_IMPLEMENT(IAudioBound, IEntity) // FUNCTION: SHH 0x104b5190 // FUNCTION: SHH 0x104b51a0 // FUNCTION: SHH 0x104b51b0 // FUNCTION: SHH 0x104b51c0 // FUNCTION: SHH 0x104b51d0
+INSTANCE_IMPLEMENT(IAudioBound, IEntity) // FUNCTION: SHH 0x104b5190 // FUNCTION: SHH 0x104b51a0 // FUNCTION: SHH 0x104b51b0 // FUNCTION: SHH 0x104b51c0 // FUNCTION: SHH 0x104b51d0 // FUNCTION: SHH360 0x824f0e88 // FUNCTION: SHH360 0x824f0e98 // FUNCTION: SHH360 0x824f0ea8 // FUNCTION: SHH360 0x824f0eb0 // STUB: SHH360 0x824f0ec0
 
 
-bool IAudioBound::Init() // FUNCTION: SHH 0x104b5210
+bool IAudioBound::Init() // FUNCTION: SHH 0x104b5210 // FUNCTION: SHH360 0x824f0ef0
 {
 	mBound.SetOwner(this);
 	return true;
@@ -37,7 +37,7 @@ void IAudioBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNC
 }
 
 
-void IAudioBound::Prop_Serialize() // FUNCTION: SHH 0x104b5380
+void IAudioBound::Prop_Serialize() // FUNCTION: SHH 0x104b5380 // FUNCTION: SHH360 0x824f0f18
 {
 	TScriptDef* pDef = GetClassScriptDef(); mBound.Prop_Serialize(pDef);
 	IEntity::Prop_Serialize();
@@ -45,7 +45,7 @@ void IAudioBound::Prop_Serialize() // FUNCTION: SHH 0x104b5380
 // }
 
 
-IAudioBound::IAudioBound() // FUNCTION: SHH 0x104b53b0
+IAudioBound::IAudioBound() // FUNCTION: SHH 0x104b53b0 // FUNCTION: SHH360 0x824f0f58
 {
 	mBound.m_type = TCollisionBound::CB_BOX;
 	mBound.m_height = 500.0f;
@@ -54,7 +54,7 @@ IAudioBound::IAudioBound() // FUNCTION: SHH 0x104b53b0
 }
 
 
-void IAudioBound::DisplayDebugInfo() // FUNCTION: SHH 0x104b5450
+void IAudioBound::DisplayDebugInfo() // FUNCTION: SHH 0x104b5450 // FUNCTION: SHH360 0x824f0fb8
 {
 	switch (mBound.m_type)
 	{
@@ -75,12 +75,12 @@ void IAudioBound::DisplayDebugInfo() // FUNCTION: SHH 0x104b5450
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x104b5750 ??_EIAudioBound@@UAEPAXI@Z
-// FUNCTION: SHH 0x104b5af0 ??_E?$TScriptDefTemplate@UIAudioBound@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x104b5af0 ??_E?$TScriptDefTemplate@UIAudioBound@@@@UAEPAXI@Z // STUB: SHH360 0x824f12d8
 // FUNCTION: SHH 0x104b5620 ?GetTypeInfo@IAudioBound@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller.
 // FUNCTION: SHH 0x104b5650 ?IsTypeOf@IAudioBound@@UBE_NUTTypeInfoPrim@@@Z // Needs the corresponding declaration, inline body or caller.
 // FUNCTION: SHH 0x104b56e0 ?GetParentTypeInfo@IAudioBound@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller.
 // FUNCTION: SHH 0x104b5710 ?GetTypeName@IAudioBound@@UAEPBDXZ // Needs the corresponding declaration, inline body or caller.
 // FUNCTION: SHH 0x104b5730 ?IsEditorType@IAudioBound@@UBE_NXZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x104b57a0 ?CreateInstance@?$TScriptDefTemplate@UIAudioBound@@@@UAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x104b5920 ?GetTypeInfo@?$TScriptDefTemplate@UIAudioBound@@@@UAE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x104b5950 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAudioBound@@@@MAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller.
+// FUNCTION: SHH 0x104b57a0 ?CreateInstance@?$TScriptDefTemplate@UIAudioBound@@@@UAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // STUB: SHH360 0x824f1108
+// FUNCTION: SHH 0x104b5920 ?GetTypeInfo@?$TScriptDefTemplate@UIAudioBound@@@@UAE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824f1328
+// FUNCTION: SHH 0x104b5950 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAudioBound@@@@MAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // STUB: SHH360 0x824f11e0

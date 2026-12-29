@@ -20,7 +20,7 @@ TVector TFXParticleEmitter::s_DirVector;
 
 
 // TFXParticleEmitter::TFXParticleEmitter
-TFXParticleEmitter::TFXParticleEmitter() // FUNCTION: SHH 0x10feab10
+TFXParticleEmitter::TFXParticleEmitter() // FUNCTION: SHH 0x10feab10 // FUNCTION: SHH360 0x8282b320
 {
 	m_nEmissionCap = 0;
 	m_fEmissionRate.SetAttribute(5.0f, 0.0f);
@@ -31,12 +31,12 @@ TFXParticleEmitter::TFXParticleEmitter() // FUNCTION: SHH 0x10feab10
 	m_tmParent.Identity();
 }
 // TFXParticleEmitter::~TFXParticleEmitter
-TFXParticleEmitter::~TFXParticleEmitter() // FUNCTION: SHH 0x10feabe0
+TFXParticleEmitter::~TFXParticleEmitter() // FUNCTION: SHH 0x10feabe0 // FUNCTION: SHH360 0x8282b170
 {
 
 }
 // TFXParticleEmitter::Copy
-void TFXParticleEmitter::Copy(TFXParticleEmitter* pSrcEmitter) // FUNCTION: SHH 0x10feac00
+void TFXParticleEmitter::Copy(TFXParticleEmitter* pSrcEmitter) // FUNCTION: SHH 0x10feac00 // FUNCTION: SHH360 0x8282b4e8
 {
 	if (pSrcEmitter)
 	{
@@ -52,7 +52,7 @@ void TFXParticleEmitter::Copy(TFXParticleEmitter* pSrcEmitter) // FUNCTION: SHH 
 
 }
 // TFXParticleEmitter::Serialize
-void TFXParticleEmitter::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10feacd0
+void TFXParticleEmitter::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10feacd0 // FUNCTION: SHH360 0x8282b180
 {
 	aArchive << m_nEmissionCap;
 	if (aArchive.version >= 0xB0025)
@@ -83,5 +83,5 @@ void TFXParticleEmitter::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10feac
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10feaec0 ??_ETFXParticleEmitter@@UAEPAXI@Z
-// FUNCTION: SHH 0x10feaf00 ??4TFXModAttribute@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10feaec0 ??_ETFXParticleEmitter@@UAEPAXI@Z // FUNCTION: SHH360 0x8282b440
+// FUNCTION: SHH 0x10feaf00 ??4TFXModAttribute@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8282b488

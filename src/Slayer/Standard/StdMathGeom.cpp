@@ -16,7 +16,7 @@
 
 
 
-void LogInput(TArray<int>& dHullVecIndex, const TArray<TVector>& dVector, const TPlane& plane, float EPS) // FUNCTION: SHH 0x10c921b0
+void LogInput(TArray<int>& dHullVecIndex, const TArray<TVector>& dVector, const TPlane& plane, float EPS) // FUNCTION: SHH 0x10c921b0 // FUNCTION: SHH360 0x827c70b0
 {
 	Log(TString("*** Plane (%7.4f, %7.4f, %7.4f), %9.4f", plane.n.x, plane.n.y, plane.n.z, plane.d));
 
@@ -29,7 +29,7 @@ void LogInput(TArray<int>& dHullVecIndex, const TArray<TVector>& dVector, const 
 }
 
 
-void Geom_ConvexHull(TArray<int>& dHullVecIndex, const TArray<TVector>& dVector, const TPlane& plane, float EPS) // FUNCTION: SHH 0x10c93030
+void Geom_ConvexHull(TArray<int>& dHullVecIndex, const TArray<TVector>& dVector, const TPlane& plane, float EPS) // FUNCTION: SHH 0x10c93030 // STUB: SHH360 0x827c7c48
 {
 	ASSERT(dVector.Length()>= 3);
 
@@ -310,7 +310,7 @@ void Geom_ConvexHull(TArray<int>& dHullVecIndex, const TArray<TVector>& dVector,
 
 
 
-void Geom_ConvexHull(TArray<int>& dHullVecIndex, const TArray<TVector>& dVector, const TArray<int>& dSourceIndex, const TPlane& plane, float EPS) // FUNCTION: SHH 0x10c942e0
+void Geom_ConvexHull(TArray<int>& dHullVecIndex, const TArray<TVector>& dVector, const TArray<int>& dSourceIndex, const TPlane& plane, float EPS) // FUNCTION: SHH 0x10c942e0 // STUB: SHH360 0x827c8cb8
 {
 
 	TArray<TVector> dMinVector;
@@ -335,7 +335,7 @@ void Geom_ConvexHull(TArray<int>& dHullVecIndex, const TArray<TVector>& dVector,
 
 
 }
-float Geom_PolyArea(const TArray<TVector>& dVector) // FUNCTION: SHH 0x10c92540
+float Geom_PolyArea(const TArray<TVector>& dVector) // FUNCTION: SHH 0x10c92540 // STUB: SHH360 0x827c7410
 {
 	float fArea = 0.0f;
 	
@@ -373,7 +373,7 @@ float Geom_PolyArea(const TArray<TVector>& dVector) // FUNCTION: SHH 0x10c92540
 
 
 }
-float Geom_PolyArea(const TArray<TVector>& dVector, const TArray<int>& dIndex) // FUNCTION: SHH 0x10c92770
+float Geom_PolyArea(const TArray<TVector>& dVector, const TArray<int>& dIndex) // FUNCTION: SHH 0x10c92770 // STUB: SHH360 0x827c7578
 {
 	float fArea = 0.0f;
 	const TVector& vFirst = dVector[dIndex[0]];
@@ -415,7 +415,7 @@ float Geom_PolyArea(const TArray<TVector>& dVector, const TArray<int>& dIndex) /
 
 }
 
-TPlane Geom_GetBestPlane(const TArray<TVector>& dVector, const TArray<int>& dIndex) // FUNCTION: SHH 0x10c929d0
+TPlane Geom_GetBestPlane(const TArray<TVector>& dVector, const TArray<int>& dIndex) // FUNCTION: SHH 0x10c929d0 // FUNCTION: SHH360 0x827c7748
 {
 	TPlane plane;
 
@@ -459,7 +459,7 @@ TPlane Geom_GetBestPlane(const TArray<TVector>& dVector, const TArray<int>& dInd
 
 
 }
-TPlane Geom_GetBestPlane(const TArray<TVector>& dVector) // FUNCTION: SHH 0x10c92d20
+TPlane Geom_GetBestPlane(const TArray<TVector>& dVector) // FUNCTION: SHH 0x10c92d20 // STUB: SHH360 0x827c7a50
 {
 	TPlane plane;
 
@@ -504,14 +504,14 @@ TPlane Geom_GetBestPlane(const TArray<TVector>& dVector) // FUNCTION: SHH 0x10c9
 
 }
 
-float Geom_TriangleArea(const TVector& a, const TVector& b, const TVector& c) // FUNCTION: SHH 0x10c919b0
+float Geom_TriangleArea(const TVector& a, const TVector& b, const TVector& c) // FUNCTION: SHH 0x10c919b0 // FUNCTION: SHH360 0x827c6da0
 {
 	return a.x * b.y * c.z - a.x * b.z * c.y
 	     - b.x * a.y * c.z + b.z * a.y * c.x
 	     + b.x * a.z * c.y - a.z * b.y * c.x;
 }
 
-int Geom_LineAndPointDistance(const TVector& ps, const TVector& pe, const TVector& point, float& distance, TVector& minDistPointOnLine) // FUNCTION: SHH 0x10c91ab0 // MATCH-PENDING: R17, the unused `TVector line = pe - ps;` sits on X360 r lines 316-322, which hold no code; StdMathGeom.obj has no X360 _d body to show what the original statement was. Without it the function drops to 19.1%.
+int Geom_LineAndPointDistance(const TVector& ps, const TVector& pe, const TVector& point, float& distance, TVector& minDistPointOnLine) // FUNCTION: SHH 0x10c91ab0 // MATCH-PENDING: R17, the unused `TVector line = pe - ps;` sits on X360 r lines 316-322, which hold no code; StdMathGeom.obj has no X360 _d body to show what the original statement was. Without it the function drops to 19.1%. // STUB: SHH360 0x827c6e88
 {
 	TVector v1 = pe - ps;
 	float length = v1.Length();
@@ -554,6 +554,6 @@ int Geom_LineAndPointDistance(const TVector& ps, const TVector& pe, const TVecto
 
 
 
-// FUNCTION: SHH 0x10c91aa0
+// FUNCTION: SHH 0x10c91aa0 // FUNCTION: SHH360 0x827c6df8
 // FUNCTION: SHH 0x10c92190
-// FUNCTION: SHH 0x10c921a0
+// FUNCTION: SHH 0x10c921a0 // FUNCTION: SHH360 0x827c70a8

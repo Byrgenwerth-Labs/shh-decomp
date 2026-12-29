@@ -39,7 +39,7 @@ bool IAnimCamManager::m_isCamLockedToCharAnimTimeScale = true;
 
 
 
-ICharacter* TCameraPlaying::GetCharacterYouAreRelativeTo() const // FUNCTION: SHH 0x10489650
+ICharacter* TCameraPlaying::GetCharacterYouAreRelativeTo() const // FUNCTION: SHH 0x10489650 // FUNCTION: SHH360 0x824d5690
 {
 	ICharacter* pChar = rtti_cast<ICharacter>(TGO::GetPlayer());
 	if (m_relativeToCharacterID)
@@ -147,43 +147,43 @@ ICharacter* TCameraPlaying::GetCharacterYouAreRelativeTo() const // FUNCTION: SH
 
 
 
-INSTANCE_IMPLEMENT(IAnimCamManager, IEntity) // FUNCTION: SHH 0x104896d0 // FUNCTION: SHH 0x104896e0 // FUNCTION: SHH 0x104896f0 // FUNCTION: SHH 0x10489700 // FUNCTION: SHH 0x10489710
+INSTANCE_IMPLEMENT(IAnimCamManager, IEntity) // FUNCTION: SHH 0x104896d0 // FUNCTION: SHH 0x104896e0 // FUNCTION: SHH 0x104896f0 // FUNCTION: SHH 0x10489700 // FUNCTION: SHH 0x10489710 // FUNCTION: SHH360 0x824d4928 // FUNCTION: SHH360 0x824d4938 // FUNCTION: SHH360 0x824d4948 // FUNCTION: SHH360 0x824d4950 // STUB: SHH360 0x824d4960
 
 
 
 
 
 
-IAnimCamManager::IAnimCamManager() // FUNCTION: SHH 0x10489750
+IAnimCamManager::IAnimCamManager() // FUNCTION: SHH 0x10489750 // FUNCTION: SHH360 0x824d6350
 	: m_lastPathSet(0), m_lastPotentialPathToPlay(0)
 {
 	managerFlags |= MANAGERFLAG_SINGLETON;
 }
 
 
-IAnimCamManager::~IAnimCamManager() // FUNCTION: SHH 0x104897e0
+IAnimCamManager::~IAnimCamManager() // FUNCTION: SHH 0x104897e0 // FUNCTION: SHH360 0x824d64e8
 {
 	CleanupSingleton();
 }
 
-void IAnimCamManager::PreCache() // FUNCTION: SHH 0x10489870
+void IAnimCamManager::PreCache() // FUNCTION: SHH 0x10489870 // FUNCTION: SHH360 0x824d4990
 {}
 
 
 
 
-bool IAnimCamManager::Init() // FUNCTION: SHH 0x10489880
+bool IAnimCamManager::Init() // FUNCTION: SHH 0x10489880 // FUNCTION: SHH360 0x824d4998
 {
 	return IEntity::Init();
 }
 
 
 
-void IAnimCamManager::CleanupSingleton() // FUNCTION: SHH 0x104898a0
+void IAnimCamManager::CleanupSingleton() // FUNCTION: SHH 0x104898a0 // FUNCTION: SHH360 0x824d49a0
 {}
 
 
-void IAnimCamManager::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEvent, unsigned int flags) // FUNCTION: SHH 0x104898b0
+void IAnimCamManager::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEvent, unsigned int flags) // FUNCTION: SHH 0x104898b0 // FUNCTION: SHH360 0x824d67a0
 {
 	if (eEvent == MAPEVENT_Unload)
 	{
@@ -201,12 +201,12 @@ void IAnimCamManager::Singleton_OnMapEvent(const char* szMapName, IObject::EMapE
 
 
 
-void IAnimCamManager::TCamAnim::PreCache() // FUNCTION: SHH 0x10489940
+void IAnimCamManager::TCamAnim::PreCache() // FUNCTION: SHH 0x10489940 // FUNCTION: SHH360 0x824d49a8
 {
 	IStandard->base.pIF->Res()->PreCache(m_filename, RESOURCETYPE_SKELETON_ANIM, 0);
 }
 
-void IAnimCamManager::TCamAnim::Load() // FUNCTION: SHH 0x104899b0
+void IAnimCamManager::TCamAnim::Load() // FUNCTION: SHH 0x104899b0 // FUNCTION: SHH360 0x824d5748
 {
 	ASSERT(m_isLoaded == FALSE);
 	IStandard->base.pIF->Res()->GetResource(m_animHandle, m_filename, RESOURCETYPE_SKELETON_ANIM);
@@ -219,7 +219,7 @@ void IAnimCamManager::TCamAnim::Load() // FUNCTION: SHH 0x104899b0
 }
 
 
-bool IAnimCamManager::TCamAnim::Unload() // FUNCTION: SHH 0x10489bb0
+bool IAnimCamManager::TCamAnim::Unload() // FUNCTION: SHH 0x10489bb0 // FUNCTION: SHH360 0x824d5228
 {
 	if (!Mem_IsInLevelHeap())
 		return false;
@@ -229,7 +229,7 @@ bool IAnimCamManager::TCamAnim::Unload() // FUNCTION: SHH 0x10489bb0
 	return true;
 }
 
-bool IAnimCamManager::PreCacheAnim(const char* fileName) // FUNCTION: SHH 0x10489c00
+bool IAnimCamManager::PreCacheAnim(const char* fileName) // FUNCTION: SHH 0x10489c00 // FUNCTION: SHH360 0x824d49f8
 {
 	bool bRet = false;
 	if (IStandard->base.pIF->Res()->QueryResourceExists(fileName, RESOURCETYPE_SKELETON_ANIM))
@@ -243,7 +243,7 @@ bool IAnimCamManager::PreCacheAnim(const char* fileName) // FUNCTION: SHH 0x1048
 
 
 
-int IAnimCamManager::Load(const char* fileName) // FUNCTION: SHH 0x10489cd0
+int IAnimCamManager::Load(const char* fileName) // FUNCTION: SHH 0x10489cd0 // FUNCTION: SHH360 0x824d6ff8
 {
 	int index = -1;
 
@@ -262,7 +262,7 @@ int IAnimCamManager::Load(const char* fileName) // FUNCTION: SHH 0x10489cd0
 }
 
 
-int IAnimCamManager::GetCameraIndex(const char* fileName) // FUNCTION: SHH 0x10489ec0
+int IAnimCamManager::GetCameraIndex(const char* fileName) // FUNCTION: SHH 0x10489ec0 // FUNCTION: SHH360 0x824d52a0
 {
 
 
@@ -280,7 +280,7 @@ int IAnimCamManager::GetCameraIndex(const char* fileName) // FUNCTION: SHH 0x104
 
 
 
-int IAnimCamManager::Choose(const TAnimatedCameraPotentialPathSet& pathSet) // FUNCTION: SHH 0x10489f50
+int IAnimCamManager::Choose(const TAnimatedCameraPotentialPathSet& pathSet) // FUNCTION: SHH 0x10489f50 // STUB: SHH360 0x824d7130
 {
 	if (!ValidHandle(pathSet.GetAnimCamHandle()))
 	{
@@ -489,7 +489,7 @@ int IAnimCamManager::Choose(const TAnimatedCameraPotentialPathSet& pathSet) // F
 
 
 
-bool IAnimCamManager::PlayPath(int animCamHandle, int pathNdx, float blendIn, float blendOut, bool bMoveWhileTweening, TINTERPTYPE interpType, int relativeToCharacterID, float startAtTime) // FUNCTION: SHH 0x1048aab0
+bool IAnimCamManager::PlayPath(int animCamHandle, int pathNdx, float blendIn, float blendOut, bool bMoveWhileTweening, TINTERPTYPE interpType, int relativeToCharacterID, float startAtTime) // FUNCTION: SHH 0x1048aab0 // FUNCTION: SHH360 0x824d58a0
 {
 	TCameraPlaying newCam;
 	newCam.m_camAnim = animCamHandle;
@@ -532,7 +532,7 @@ bool IAnimCamManager::PlayPath(int animCamHandle, int pathNdx, float blendIn, fl
 
 
 
-int IAnimCamManager::Play(const TAnimatedCameraPotentialPathSet& pathSet) // FUNCTION: SHH 0x1048aca0
+int IAnimCamManager::Play(const TAnimatedCameraPotentialPathSet& pathSet) // FUNCTION: SHH 0x1048aca0 // FUNCTION: SHH360 0x824d4ae8
 {
 	m_lastPathSet = pathSet;
 	int potentialPathToPlay = Choose(pathSet);
@@ -544,7 +544,7 @@ int IAnimCamManager::Play(const TAnimatedCameraPotentialPathSet& pathSet) // FUN
 	return potentialPathToPlay;
 }
 
-int IAnimCamManager::PlayLast() // FUNCTION: SHH 0x1048ada0
+int IAnimCamManager::PlayLast() // FUNCTION: SHH 0x1048ada0 // FUNCTION: SHH360 0x824d4b90
 {
 	const TAnimatedCameraPotentialPath& path = m_lastPathSet.GetPotentialPathConst(m_lastPotentialPathToPlay);
 	PlayPath(m_lastPathSet.GetAnimCamHandle(), path.m_pathNdx, path.m_blendInSecs, path.m_blendOutSecs, path.m_bMoveWhileTweening, path.m_interpType, m_lastPathSet.GetRelativeToCharacterID(), 0.0f);
@@ -561,7 +561,7 @@ int IAnimCamManager::PlayLast() // FUNCTION: SHH 0x1048ada0
 
 
 
-void IAnimCamManager::StopAll() // FUNCTION: SHH 0x1048ae80
+void IAnimCamManager::StopAll() // FUNCTION: SHH 0x1048ae80 // FUNCTION: SHH360 0x824d5aa0
 {
 	ICameraControlManager* pManager = TGO::GetCameraManager();
 	ASSERT(pManager);
@@ -577,7 +577,7 @@ void IAnimCamManager::StopAll() // FUNCTION: SHH 0x1048ae80
 
 
 
-int IAnimCamManager::WhatQuadIsAnimCamInAtTime(int cam, int path, float time) // FUNCTION: SHH 0x1048af70
+int IAnimCamManager::WhatQuadIsAnimCamInAtTime(int cam, int path, float time) // FUNCTION: SHH 0x1048af70 // FUNCTION: SHH360 0x824d5360
 {
 	TMatrix4 outMtx;
 	float dummy_fov = 0.0f;
@@ -585,7 +585,7 @@ int IAnimCamManager::WhatQuadIsAnimCamInAtTime(int cam, int path, float time) //
 	return VectorToQuadrant(outMtx.GetTranslation());
 }
 
-float IAnimCamManager::GetDuration(int cam) // FUNCTION: SHH 0x1048b210
+float IAnimCamManager::GetDuration(int cam) // FUNCTION: SHH 0x1048b210 // FUNCTION: SHH360 0x824d5ce0
 {
 	if (ValidHandle(cam))
 		return TAnimationAPI::Anim_GetLength(m_camAnims[cam].GetHandle());
@@ -609,7 +609,7 @@ float IAnimCamManager::GetDuration(int cam) // FUNCTION: SHH 0x1048b210
 
 
 
-bool IAnimCamManager::GetTimeData(int cam, float time, TMatrix4& out, float& fov, int path) // FUNCTION: SHH 0x1048afd0
+bool IAnimCamManager::GetTimeData(int cam, float time, TMatrix4& out, float& fov, int path) // FUNCTION: SHH 0x1048afd0 // FUNCTION: SHH360 0x824d5bb8
 {
 	if (ValidHandle(cam))
 	{
@@ -626,7 +626,7 @@ bool IAnimCamManager::GetTimeData(int cam, float time, TMatrix4& out, float& fov
 	return false;
 }
 
-bool IAnimCamManager::IsPlaying() // FUNCTION: SHH 0x1048b2c0
+bool IAnimCamManager::IsPlaying() // FUNCTION: SHH 0x1048b2c0 // FUNCTION: SHH360 0x824d5d58
 {
 	ICameraControlManager* pManager = TGO::GetCameraManager();
 	ASSERT(pManager);
@@ -637,7 +637,7 @@ bool IAnimCamManager::IsPlaying() // FUNCTION: SHH 0x1048b2c0
 		return pCamera->IsPlaying();
 	return false;
 }
-bool IAnimCamManager::IsObscured(int cam, int camAnimNdx, ICharacter* pCharacter, float obscureEpsilon, float rayLength) // FUNCTION: SHH 0x1048b330
+bool IAnimCamManager::IsObscured(int cam, int camAnimNdx, ICharacter* pCharacter, float obscureEpsilon, float rayLength) // FUNCTION: SHH 0x1048b330 // FUNCTION: SHH360 0x824d7888
 {
 	return GetTotalObscuredTime(cam, camAnimNdx, pCharacter, rayLength) >= obscureEpsilon;
 }
@@ -646,7 +646,7 @@ bool IAnimCamManager::IsObscured(int cam, int camAnimNdx, ICharacter* pCharacter
 
 
 
-float IAnimCamManager::GetTotalObscuredTime(int cam, int camAnimNdx, ICharacter* pCharacter, float rayLength) // FUNCTION: SHH 0x1048b380
+float IAnimCamManager::GetTotalObscuredTime(int cam, int camAnimNdx, ICharacter* pCharacter, float rayLength) // FUNCTION: SHH 0x1048b380 // STUB: SHH360 0x824d6878
 {
 	if (camAnimNdx > GetNumPaths(cam))
 	{ ASSERTMSG(FALSE, "IAnimCamManager::GetTotalObscuredTime: out of range path.");
@@ -703,7 +703,7 @@ float IAnimCamManager::GetTotalObscuredTime(int cam, int camAnimNdx, ICharacter*
 	}
 	return totalObscured;
 }
-int IAnimCamManager::VectorToQuadrant(const TVector& fromVec) // FUNCTION: SHH 0x1048bb50
+int IAnimCamManager::VectorToQuadrant(const TVector& fromVec) // FUNCTION: SHH 0x1048bb50 // FUNCTION: SHH360 0x824d4c28
 {
 	if (fromVec.x < 0.0)
 	{
@@ -720,7 +720,7 @@ int IAnimCamManager::VectorToQuadrant(const TVector& fromVec) // FUNCTION: SHH 0
 			return 3;
 	}
 }
-int IAnimCamManager::GetCurrentCameraQuadrant() // FUNCTION: SHH 0x1048bbb0
+int IAnimCamManager::GetCurrentCameraQuadrant() // FUNCTION: SHH 0x1048bbb0 // STUB: SHH360 0x824d5408
 {
 	TMatrix4 playerMtx(TGO::GetPlayer()->Mtx_GetWorld());
 	playerMtx.rl.x = 0.0f;
@@ -734,44 +734,44 @@ int IAnimCamManager::GetCurrentCameraQuadrant() // FUNCTION: SHH 0x1048bbb0
 	return VectorToQuadrant(camToPlayer);
 
 }
-int IAnimCamManager::GetNumPaths(int cam) // FUNCTION: SHH 0x1048bca0
+int IAnimCamManager::GetNumPaths(int cam) // FUNCTION: SHH 0x1048bca0 // FUNCTION: SHH360 0x824d5e18
 {
 	return TAnimationAPI::Anim_GetNumCameraPaths(m_camAnims[cam].GetHandle());
 }
-void IAnimCamManager::SetLooping(bool bLooping) // FUNCTION: SHH 0x1048bd10
+void IAnimCamManager::SetLooping(bool bLooping) // FUNCTION: SHH 0x1048bd10 // FUNCTION: SHH360 0x824d4c70
 {
 	TCamComAnimatedCamera::SetLooping(bLooping);
 }
 // FUNCTION: SHH 0x1048c980 ??1TSortPathsList@?6??Choose@IAnimCamManager@@UAEHABUTAnimatedCameraPotentialPathSet@@@Z@QAE@XZ
-// FUNCTION: SHH 0x1048c9a0 ?OnSortItemImpl@?$TQuickSort@PBUTAnimatedCameraPotentialPath@@@@MAE_NPAE0@Z
-// FUNCTION: SHH 0x1048c6e0 ??0TAnimatedCameraPotentialPathSet@@QAE@H@Z
-// FUNCTION: SHH 0x1048c760 ??1TAnimatedCameraPotentialPath@@QAE@XZ
-// FUNCTION: SHH 0x1048c770 ??0TAnimatedCameraPotentialPath@@AAE@XZ
-// FUNCTION: SHH 0x1048c7d0 ??1TAnimatedCameraPotentialPathSet@@QAE@XZ
-// FUNCTION: SHH 0x1048c800 ?GetTypeInfo@IAnimCamManager@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1048c830 ?IsTypeOf@IAnimCamManager@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x1048c8c0 ?GetParentTypeInfo@IAnimCamManager@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1048c8f0 ?GetTypeName@IAnimCamManager@@UAEPBDXZ
-// FUNCTION: SHH 0x1048c910 ?IsEditorType@IAnimCamManager@@UBE_NXZ
-// FUNCTION: SHH 0x1048c920 ??_EIAnimCamManager@@UAEPAXI@Z
-// FUNCTION: SHH 0x1048c960 ??1TCamAnim@IAnimCamManager@@QAE@XZ
-// FUNCTION: SHH 0x1048c9d0 ??0?$TArray@UTCamAnim@IAnimCamManager@@@@QAE@XZ
-// FUNCTION: SHH 0x1048ca50 ??1?$TArray@UTCamAnim@IAnimCamManager@@@@UAE@XZ
-// FUNCTION: SHH 0x1048cb50 ?OnHeapSwitch@?$TArray@UTCamAnim@IAnimCamManager@@@@UAEXXZ
-// FUNCTION: SHH 0x1048cb90 ?OnHeapReset@?$TArray@UTCamAnim@IAnimCamManager@@@@UAEXXZ
-// FUNCTION: SHH 0x1048cc60 ?Add@?$TArray@UTCamAnim@IAnimCamManager@@@@QAEHABUTCamAnim@IAnimCamManager@@@Z
-// FUNCTION: SHH 0x1048ce80 ?Remove@?$TArray@UTCamAnim@IAnimCamManager@@@@QAE_NH@Z
-// FUNCTION: SHH 0x1048cef0 ??_E?$TArray@UTCamAnim@IAnimCamManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1048cf30 ?At@?$TArray@UTCamAnim@IAnimCamManager@@@@QAEAAUTCamAnim@IAnimCamManager@@H@Z
-// FUNCTION: SHH 0x1048d020 ?Erase@?$TArray@UTCamAnim@IAnimCamManager@@@@QAEXPAUTCamAnim@IAnimCamManager@@0@Z
-// FUNCTION: SHH 0x1048d120 ?Expand@?$TArray@UTCamAnim@IAnimCamManager@@@@AAEXH@Z
-// FUNCTION: SHH 0x1048d1c0 ?MoveToNewBuffer@?$TArray@UTCamAnim@IAnimCamManager@@@@AAEXXZ
-// FUNCTION: SHH 0x1048d240 ??$Destroy@PAUTCamAnim@IAnimCamManager@@@opt@@YAXPAUTCamAnim@IAnimCamManager@@0@Z
-// FUNCTION: SHH 0x1048d2a0 ?SetAllocLength@?$TArray@UTCamAnim@IAnimCamManager@@@@QAEXH@Z
-// FUNCTION: SHH 0x1048d410 ?Allocate@?$TArray@UTCamAnim@IAnimCamManager@@@@CAPAUTCamAnim@IAnimCamManager@@H@Z
-// FUNCTION: SHH 0x1048d460 ??$UninitializedCopy@PAUTCamAnim@IAnimCamManager@@PAU12@@opt@@YAXPAUTCamAnim@IAnimCamManager@@00@Z
-// FUNCTION: SHH 0x1048d540 ??$MoveOpt@PAUTCamAnim@IAnimCamManager@@PAU12@@detail@opt@@YAXPAUTCamAnim@IAnimCamManager@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x1048d630 ?CreateInstance@?$TScriptDefTemplate@UIAnimCamManager@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x1048d7b0 ?GetTypeInfo@?$TScriptDefTemplate@UIAnimCamManager@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1048d7e0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAnimCamManager@@@@MAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x1048d980 ??_G?$TScriptDefTemplate@UIAnimCamManager@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x1048c9a0 ?OnSortItemImpl@?$TQuickSort@PBUTAnimatedCameraPotentialPath@@@@MAE_NPAE0@Z // FUNCTION: SHH360 0x824d4df8
+// FUNCTION: SHH 0x1048c6e0 ??0TAnimatedCameraPotentialPathSet@@QAE@H@Z // FUNCTION: SHH360 0x824d5120
+// FUNCTION: SHH 0x1048c760 ??1TAnimatedCameraPotentialPath@@QAE@XZ // FUNCTION: SHH360 0x824d47a8
+// FUNCTION: SHH 0x1048c770 ??0TAnimatedCameraPotentialPath@@AAE@XZ // FUNCTION: SHH360 0x824d47b0
+// FUNCTION: SHH 0x1048c7d0 ??1TAnimatedCameraPotentialPathSet@@QAE@XZ // FUNCTION: SHH360 0x824d5180
+// FUNCTION: SHH 0x1048c800 ?GetTypeInfo@IAnimCamManager@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x824d63e8
+// FUNCTION: SHH 0x1048c830 ?IsTypeOf@IAnimCamManager@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x824d6420
+// FUNCTION: SHH 0x1048c8c0 ?GetParentTypeInfo@IAnimCamManager@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x824d64b0
+// FUNCTION: SHH 0x1048c8f0 ?GetTypeName@IAnimCamManager@@UAEPBDXZ // FUNCTION: SHH360 0x824d63d0
+// FUNCTION: SHH 0x1048c910 ?IsEditorType@IAnimCamManager@@UBE_NXZ // FUNCTION: SHH360 0x824d63e0
+// FUNCTION: SHH 0x1048c920 ??_EIAnimCamManager@@UAEPAXI@Z // FUNCTION: SHH360 0x824d6738
+// FUNCTION: SHH 0x1048c960 ??1TCamAnim@IAnimCamManager@@QAE@XZ // FUNCTION: SHH360 0x824d4a88
+// FUNCTION: SHH 0x1048c9d0 ??0?$TArray@UTCamAnim@IAnimCamManager@@@@QAE@XZ // FUNCTION: SHH360 0x824d4e58
+// FUNCTION: SHH 0x1048ca50 ??1?$TArray@UTCamAnim@IAnimCamManager@@@@UAE@XZ // FUNCTION: SHH360 0x824d5f08
+// FUNCTION: SHH 0x1048cb50 ?OnHeapSwitch@?$TArray@UTCamAnim@IAnimCamManager@@@@UAEXXZ // FUNCTION: SHH360 0x824d4eb0
+// FUNCTION: SHH 0x1048cb90 ?OnHeapReset@?$TArray@UTCamAnim@IAnimCamManager@@@@UAEXXZ // FUNCTION: SHH360 0x824d5fb0
+// FUNCTION: SHH 0x1048cc60 ?Add@?$TArray@UTCamAnim@IAnimCamManager@@@@QAEHABUTCamAnim@IAnimCamManager@@@Z // FUNCTION: SHH360 0x824d6ee8
+// FUNCTION: SHH 0x1048ce80 ?Remove@?$TArray@UTCamAnim@IAnimCamManager@@@@QAE_NH@Z // FUNCTION: SHH360 0x824d6628
+// FUNCTION: SHH 0x1048cef0 ??_E?$TArray@UTCamAnim@IAnimCamManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824d6048
+// FUNCTION: SHH 0x1048cf30 ?At@?$TArray@UTCamAnim@IAnimCamManager@@@@QAEAAUTCamAnim@IAnimCamManager@@H@Z // FUNCTION: SHH360 0x824d4f60
+// FUNCTION: SHH 0x1048d020 ?Erase@?$TArray@UTCamAnim@IAnimCamManager@@@@QAEXPAUTCamAnim@IAnimCamManager@@0@Z // FUNCTION: SHH360 0x824d6098
+// FUNCTION: SHH 0x1048d120 ?Expand@?$TArray@UTCamAnim@IAnimCamManager@@@@AAEXH@Z // STUB: SHH360 0x824d6690
+// FUNCTION: SHH 0x1048d1c0 ?MoveToNewBuffer@?$TArray@UTCamAnim@IAnimCamManager@@@@AAEXXZ // FUNCTION: SHH360 0x824d6190
+// FUNCTION: SHH 0x1048d240 ??$Destroy@PAUTCamAnim@IAnimCamManager@@@opt@@YAXPAUTCamAnim@IAnimCamManager@@0@Z // FUNCTION: SHH360 0x824d5e78
+// FUNCTION: SHH 0x1048d2a0 ?SetAllocLength@?$TArray@UTCamAnim@IAnimCamManager@@@@QAEXH@Z // FUNCTION: SHH360 0x824d6230
+// FUNCTION: SHH 0x1048d410 ?Allocate@?$TArray@UTCamAnim@IAnimCamManager@@@@CAPAUTCamAnim@IAnimCamManager@@H@Z // FUNCTION: SHH360 0x824d5040
+// FUNCTION: SHH 0x1048d460 ??$UninitializedCopy@PAUTCamAnim@IAnimCamManager@@PAU12@@opt@@YAXPAUTCamAnim@IAnimCamManager@@00@Z // FUNCTION: SHH360 0x824d5ea8
+// FUNCTION: SHH 0x1048d540 ??$MoveOpt@PAUTCamAnim@IAnimCamManager@@PAU12@@detail@opt@@YAXPAUTCamAnim@IAnimCamManager@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x824d5628
+// FUNCTION: SHH 0x1048d630 ?CreateInstance@?$TScriptDefTemplate@UIAnimCamManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x824d4cd8
+// FUNCTION: SHH 0x1048d7b0 ?GetTypeInfo@?$TScriptDefTemplate@UIAnimCamManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x824d5538
+// FUNCTION: SHH 0x1048d7e0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAnimCamManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x824d6530
+// FUNCTION: SHH 0x1048d980 ??_G?$TScriptDefTemplate@UIAnimCamManager@@@@UAEPAXI@Z // STUB: SHH360 0x824d4e08

@@ -25,7 +25,7 @@ static inline bool IsDebugRenderModeSkipping(TRndCameraBase* pCamera, TRndDebugM
 
 
 
-TRndKDTreeAgent::TRndKDTreeAgent() // FUNCTION: SHH 0x1110bf80
+TRndKDTreeAgent::TRndKDTreeAgent() // FUNCTION: SHH 0x1110bf80 // FUNCTION: SHH360 0x8292db08
 {
 	InitLists(1, 3, 1);
 	m_pPortalAgent = 0;
@@ -33,12 +33,12 @@ TRndKDTreeAgent::TRndKDTreeAgent() // FUNCTION: SHH 0x1110bf80
 
 
 
-TRndKDTreeAgent::~TRndKDTreeAgent() // FUNCTION: SHH 0x1110bff0
+TRndKDTreeAgent::~TRndKDTreeAgent() // FUNCTION: SHH 0x1110bff0 // FUNCTION: SHH360 0x8292db60
 {
 }
 
 
-void TRndKDTreeAgent::Execute() // FUNCTION: SHH 0x1110c010
+void TRndKDTreeAgent::Execute() // FUNCTION: SHH 0x1110c010 // STUB: SHH360 0x8292dcb8
 {
 
 	ASSERT(m_pPortalAgent);
@@ -612,4 +612,4 @@ void TRndKDTreeAgent::Execute() // FUNCTION: SHH 0x1110c010
 
 
 
-// FUNCTION: SHH 0x1110d850
+// FUNCTION: SHH 0x1110d850 // FUNCTION: SHH360 0x8292db70

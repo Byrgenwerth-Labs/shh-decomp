@@ -68,6 +68,68 @@ void disasm_x86(const uint8_t *code, uint32_t size, uint32_t va, const MapFile *
     cs_close(&h);
 }
 
+void disasm_ppc(const uint8_t *code, uint32_t size, uint32_t va, const MapFile *map, InsnVec *out)
+{
+    csh h;
+    if (cs_open(CS_ARCH_PPC, CS_MODE_32 | CS_MODE_BIG_ENDIAN, &h) != CS_ERR_OK) die("capstone: cs_open PPC failed");
+    cs_option(h, CS_OPT_DETAIL, CS_OPT_ON);
+    cs_insn *ins = cs_malloc(h);
+    const uint8_t *p = code;
+    size_t left = size;
+    uint64_t addr = va;
+    while (left >= 4) {
+        Insn o = {0};
+        o.va = (uint32_t)addr;
+        uint32_t word = ((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) | ((uint32_t)p[2] << 8) | p[3];
+        const uint8_t *q = p;
+        size_t qleft = 4;
+        uint64_t qaddr = addr;
+        if (!cs_disasm_iter(h, &q, &qleft, &qaddr, ins)) {
+            o.size = 4;
+            memcpy(o.bytes, p, 4);
+            snprintf(o.text, sizeof(o.text), ".long  0x%08x", word);
+            p += 4; left -= 4; addr += 4;
+            VEC_PUSH(*out, o);
+            continue;
+        }
+        o.size = 4;
+        memcpy(o.bytes, p, 4);
+        p += 4; left -= 4; addr += 4;
+        cs_ppc *px = &ins->detail->ppc;
+        if (cs_insn_group(h, ins, CS_GRP_JUMP) || cs_insn_group(h, ins, CS_GRP_CALL) || cs_insn_group(h, ins, CS_GRP_BRANCH_RELATIVE)) {
+            for (int k = 0; k < px->op_count; k++)
+                if (px->operands[k].type == PPC_OP_IMM) o.target = (uint32_t)px->operands[k].imm;
+        }
+        if (!o.target && g_image && pe_is_ppc(g_image)) {
+            const PePpcReloc *pr = pe_find_ppc_reloc(g_image, o.va);
+            if (pr && pr->type == 4) o.target = ((uint32_t)(word & 0xffffu) << 16) + (int32_t)pr->adj_lo;
+        }
+        uint32_t d = 0;
+        const char *nm = sym_name(map, o.target, &d);
+        if (nm && d) snprintf(o.text, sizeof(o.text), "%-7s %s  ; %s+0x%x", ins->mnemonic, ins->op_str, nm, d);
+        else if (nm) snprintf(o.text, sizeof(o.text), "%-7s %s  ; %s", ins->mnemonic, ins->op_str, nm);
+        else snprintf(o.text, sizeof(o.text), "%-7s %s", ins->mnemonic, ins->op_str);
+        VEC_PUSH(*out, o);
+    }
+    while (left) {
+        Insn o = {0};
+        o.va = (uint32_t)addr;
+        o.size = 1;
+        o.bytes[0] = *p;
+        snprintf(o.text, sizeof(o.text), "db     0x%02x", *p);
+        p++; left--; addr++;
+        VEC_PUSH(*out, o);
+    }
+    cs_free(ins, 1);
+    cs_close(&h);
+}
+
+void disasm_code(const PeImage *pe, const uint8_t *code, uint32_t size, uint32_t va, const MapFile *map, InsnVec *out)
+{
+    if (pe_is_ppc(pe)) disasm_ppc(code, size, va, map, out);
+    else disasm_x86(code, size, va, map, out);
+}
+
 static void hexbytes(char *buf, size_t n, const Insn *i)
 {
     buf[0] = 0;

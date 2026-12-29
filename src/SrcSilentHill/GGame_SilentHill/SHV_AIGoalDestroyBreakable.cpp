@@ -26,29 +26,29 @@
 
 
 
-TAIGoalDestroyBreakable::TAIGoalDestroyBreakable() // FUNCTION: SHH 0x10e02e00
+TAIGoalDestroyBreakable::TAIGoalDestroyBreakable() // FUNCTION: SHH 0x10e02e00 // FUNCTION: SHH360 0x82b105c8
 	: m_hBestBreakable(0), m_distanceThreshold(0.0f), m_maxAcceptableAngle(45.0f), m_maxAcceptableDistance(360.0f)
 {
 }
 
-TAIGoalDestroyBreakable::~TAIGoalDestroyBreakable() // FUNCTION: SHH 0x10e02e60
+TAIGoalDestroyBreakable::~TAIGoalDestroyBreakable() // FUNCTION: SHH 0x10e02e60 // FUNCTION: SHH360 0x82b10630
 {
 
 }
 
-void TAIGoalDestroyBreakable::InitGoal(TAI* pAI, EAIGoalType eGoalType, TAIDB_GoalRecord* pRecord) // FUNCTION: SHH 0x10e02e80
+void TAIGoalDestroyBreakable::InitGoal(TAI* pAI, EAIGoalType eGoalType, TAIDB_GoalRecord* pRecord) // FUNCTION: SHH 0x10e02e80 // FUNCTION: SHH360 0x82b11208
 {
 	Parent::InitGoal(pAI, eGoalType, pRecord);
 	GetCustomXMLData();
 }
 
-void TAIGoalDestroyBreakable::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10e02eb0
+void TAIGoalDestroyBreakable::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10e02eb0 // FUNCTION: SHH360 0x82b11240
 {
 	Parent::NotifyDatabaseRefreshed();
 	GetCustomXMLData();
 }
 
-void TAIGoalDestroyBreakable::GetCustomXMLData() // FUNCTION: SHH 0x10e02ed0
+void TAIGoalDestroyBreakable::GetCustomXMLData() // FUNCTION: SHH 0x10e02ed0 // FUNCTION: SHH360 0x82b11038
 {
 	const TXMLCustomField* pFieldDistanceThreshold = m_pGoalRecord->GetCustomField(TIDStringLiteral("DistanceThreshold"));
 	const TXMLCustomField* pFieldMaxAcceptableAngle = m_pGoalRecord->GetCustomField(TIDStringLiteral("MaxAcceptableAngle"));
@@ -70,7 +70,7 @@ void TAIGoalDestroyBreakable::GetCustomXMLData() // FUNCTION: SHH 0x10e02ed0
 	}
 }
 
-void TAIGoalDestroyBreakable::ActivateGoal() // FUNCTION: SHH 0x10e03100
+void TAIGoalDestroyBreakable::ActivateGoal() // FUNCTION: SHH 0x10e03100 // FUNCTION: SHH360 0x82b10640
 {
 	Parent::ActivateGoal();
 
@@ -80,7 +80,7 @@ void TAIGoalDestroyBreakable::ActivateGoal() // FUNCTION: SHH 0x10e03100
 	m_pAI->GetBrain()->Set_InvalidateTarget(true);
 }
 
-void TAIGoalDestroyBreakable::DeactivateGoal() // FUNCTION: SHH 0x10e03190
+void TAIGoalDestroyBreakable::DeactivateGoal() // FUNCTION: SHH 0x10e03190 // FUNCTION: SHH360 0x82b106b0
 {
 	Parent::DeactivateGoal();
 
@@ -89,7 +89,7 @@ void TAIGoalDestroyBreakable::DeactivateGoal() // FUNCTION: SHH 0x10e03190
 	m_pAI->GetBrain()->Set_InvalidateTarget(true);
 }
 
-void TAIGoalDestroyBreakable::CalculateGoalRelevance() // FUNCTION: SHH 0x10e031f0
+void TAIGoalDestroyBreakable::CalculateGoalRelevance() // FUNCTION: SHH 0x10e031f0 // FUNCTION: SHH360 0x82b117a0
 {
 	IBreakable* pBreakable = GetBestBlockingBreakable();
 
@@ -105,12 +105,12 @@ void TAIGoalDestroyBreakable::CalculateGoalRelevance() // FUNCTION: SHH 0x10e031
 	}
 }
 
-void TAIGoalDestroyBreakable::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x10e03270
+void TAIGoalDestroyBreakable::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x10e03270 // FUNCTION: SHH360 0x82b10708
 {
 	worldState.SetWSProp(static_cast<EAIWorldStatePropKey>(WSK_BreakableDestroyed), 0, WST_HObject, m_hBestBreakable);
 }
 
-bool TAIGoalDestroyBreakable::ReplanRequired() // FUNCTION: SHH 0x10e032a0
+bool TAIGoalDestroyBreakable::ReplanRequired() // FUNCTION: SHH 0x10e032a0 // FUNCTION: SHH360 0x82b10c90
 {
 
 
@@ -132,7 +132,7 @@ bool TAIGoalDestroyBreakable::ReplanRequired() // FUNCTION: SHH 0x10e032a0
 	return false;
 }
 
-void TAIGoalDestroyBreakable::GetBreakableFactList(TArray<TAIWMFact *>& dBreakableFactList) // FUNCTION: SHH 0x10e03320
+void TAIGoalDestroyBreakable::GetBreakableFactList(TArray<TAIWMFact *>& dBreakableFactList) // FUNCTION: SHH 0x10e03320 // STUB: SHH360 0x82b11358
 {
 	const TArray<TAIWMFact *>& dFacts = m_pAI->GetWorkingMemory()->GetFactList();
 
@@ -145,7 +145,7 @@ void TAIGoalDestroyBreakable::GetBreakableFactList(TArray<TAIWMFact *>& dBreakab
 	}
 }
 
-void TAIGoalDestroyBreakable::GetBlockingBreakableList(TArray<IBreakable *>& dBlockingBreakableList) // FUNCTION: SHH 0x10e033d0
+void TAIGoalDestroyBreakable::GetBlockingBreakableList(TArray<IBreakable *>& dBlockingBreakableList) // FUNCTION: SHH 0x10e033d0 // FUNCTION: SHH360 0x82b11498
 {
 
 	TArray<TAIWMFact *> dBreakableFactList;
@@ -164,7 +164,7 @@ void TAIGoalDestroyBreakable::GetBlockingBreakableList(TArray<IBreakable *>& dBl
 		}
 	}
 }
-IBreakable* TAIGoalDestroyBreakable::GetBestBlockingBreakable() // FUNCTION: SHH 0x10e034b0
+IBreakable* TAIGoalDestroyBreakable::GetBestBlockingBreakable() // FUNCTION: SHH 0x10e034b0 // FUNCTION: SHH360 0x82b11678
 {
 
 	if (!m_pAI->GetBrain()->Get_TargetObject())
@@ -194,7 +194,7 @@ IBreakable* TAIGoalDestroyBreakable::GetBestBlockingBreakable() // FUNCTION: SHH
 	return dBlockingBreakableList.At(bestIndex);
 }
 
-IBreakable* TAIGoalDestroyBreakable::GetBreakableFromFact(TAIWMFact* pFact) // FUNCTION: SHH 0x10e03600
+IBreakable* TAIGoalDestroyBreakable::GetBreakableFromFact(TAIWMFact* pFact) // FUNCTION: SHH 0x10e03600 // FUNCTION: SHH360 0x82b10d18
 {
 	unsigned int hObject = pFact->GetTargetObject();
 
@@ -204,7 +204,7 @@ IBreakable* TAIGoalDestroyBreakable::GetBreakableFromFact(TAIWMFact* pFact) // F
 	return rtti_cast<IBreakable>(TGO::GetObject(hObject, false));
 }
 
-bool TAIGoalDestroyBreakable::IsBreakableBlockingTarget(IBreakable* pBreakable) // FUNCTION: SHH 0x10e03640
+bool TAIGoalDestroyBreakable::IsBreakableBlockingTarget(IBreakable* pBreakable) // FUNCTION: SHH 0x10e03640 // STUB: SHH360 0x82b10938
 {
 	ASSERT(pBreakable);
 
@@ -244,7 +244,7 @@ bool TAIGoalDestroyBreakable::IsBreakableBlockingTarget(IBreakable* pBreakable) 
 		return false;
 	return true;
 }
-float TAIGoalDestroyBreakable::GetBreakableScore(IBreakable* pBreakable) // FUNCTION: SHH 0x10e03900
+float TAIGoalDestroyBreakable::GetBreakableScore(IBreakable* pBreakable) // FUNCTION: SHH 0x10e03900 // FUNCTION: SHH360 0x82b10b00
 {
 	TVector vPos = m_pAI->GetCharacter()->Mtx_GetWorld().rl;
 	TVector vBreakablePos = pBreakable->Mtx_GetWorld().rl;
@@ -255,21 +255,21 @@ float TAIGoalDestroyBreakable::GetBreakableScore(IBreakable* pBreakable) // FUNC
 }
 
 
-// FUNCTION: SHH 0x10e03cb0 ??_GTAIGoalDestroyBreakable@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e03cb0 ??_GTAIGoalDestroyBreakable@@UAEPAXI@Z // FUNCTION: SHH360 0x82b108d8
 
 
-// FUNCTION: SHH 0x10e03cf0 ??0?$TArray@PAUIBreakable@@@@QAE@XZ
-// FUNCTION: SHH 0x10e03d70 ??1?$TArray@PAUIBreakable@@@@UAE@XZ
-// FUNCTION: SHH 0x10e03e60 ?OnHeapSwitch@?$TArray@PAUIBreakable@@@@UAEXXZ
-// FUNCTION: SHH 0x10e03ea0 ?OnHeapReset@?$TArray@PAUIBreakable@@@@UAEXXZ
-// FUNCTION: SHH 0x10e03f60 ?Add@?$TArray@PAUIBreakable@@@@QAEHABQAUIBreakable@@@Z
-// FUNCTION: SHH 0x10e040c0 ??_E?$TArray@PAUIBreakable@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e04100 ?At@?$TArray@PAUIBreakable@@@@QAEAAPAUIBreakable@@H@Z
-// FUNCTION: SHH 0x10e041f0 ?Expand@?$TArray@PAUIBreakable@@@@AAEXH@Z
-// FUNCTION: SHH 0x10e04290 ?MoveToNewBuffer@?$TArray@PAUIBreakable@@@@AAEXXZ
-// FUNCTION: SHH 0x10e04340 ?SetAllocLength@?$TArray@PAUIBreakable@@@@QAEXH@Z
-// FUNCTION: SHH 0x10e044f0 ?Allocate@?$TArray@PAUIBreakable@@@@CAPAPAUIBreakable@@H@Z
-// FUNCTION: SHH 0x10e04540 ?Erase@?$TArray@PAUIBreakable@@@@QAEXPAPAUIBreakable@@0@Z
+// FUNCTION: SHH 0x10e03cf0 ??0?$TArray@PAUIBreakable@@@@QAE@XZ // FUNCTION: SHH360 0x82b10728
+// FUNCTION: SHH 0x10e03d70 ??1?$TArray@PAUIBreakable@@@@UAE@XZ // FUNCTION: SHH360 0x82b10d60
+// FUNCTION: SHH 0x10e03e60 ?OnHeapSwitch@?$TArray@PAUIBreakable@@@@UAEXXZ // FUNCTION: SHH360 0x82b10780
+// FUNCTION: SHH 0x10e03ea0 ?OnHeapReset@?$TArray@PAUIBreakable@@@@UAEXXZ // FUNCTION: SHH360 0x82b10dd8
+// FUNCTION: SHH 0x10e03f60 ?Add@?$TArray@PAUIBreakable@@@@QAEHABQAUIBreakable@@@Z // FUNCTION: SHH360 0x82b11278
+// FUNCTION: SHH 0x10e040c0 ??_E?$TArray@PAUIBreakable@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b10e40
+// FUNCTION: SHH 0x10e04100 ?At@?$TArray@PAUIBreakable@@@@QAEAAPAUIBreakable@@H@Z // FUNCTION: SHH360 0x82b107d8
+// FUNCTION: SHH 0x10e041f0 ?Expand@?$TArray@PAUIBreakable@@@@AAEXH@Z // STUB: SHH360 0x82b11160
+// FUNCTION: SHH 0x10e04290 ?MoveToNewBuffer@?$TArray@PAUIBreakable@@@@AAEXXZ // FUNCTION: SHH360 0x82b10e90
+// FUNCTION: SHH 0x10e04340 ?SetAllocLength@?$TArray@PAUIBreakable@@@@QAEXH@Z // FUNCTION: SHH360 0x82b10f20
+// FUNCTION: SHH 0x10e044f0 ?Allocate@?$TArray@PAUIBreakable@@@@CAPAPAUIBreakable@@H@Z // FUNCTION: SHH360 0x82b10860
+// FUNCTION: SHH 0x10e04540 ?Erase@?$TArray@PAUIBreakable@@@@QAEXPAPAUIBreakable@@0@Z // FUNCTION: SHH360 0x82b10bc8
 
 template TArray<IBreakable*>::TArray();
 template TArray<IBreakable*>::~TArray();

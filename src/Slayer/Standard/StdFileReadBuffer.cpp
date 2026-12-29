@@ -36,7 +36,7 @@ TDiscAccessBufferBlock TDiscAccessBufferPool::m_pool[BUFFER_NUM_BLOCKS];
 
 
 
-TDiscAccessBufferBlock::TDiscAccessBufferBlock() // FUNCTION: SHH 0x10c9e870
+TDiscAccessBufferBlock::TDiscAccessBufferBlock() // FUNCTION: SHH 0x10c9e870 // FUNCTION: SHH360 0x827d72e8
 	: m_pNextFree(0), m_id(-1)
 {
 }
@@ -45,7 +45,7 @@ TDiscAccessBufferBlock::TDiscAccessBufferBlock() // FUNCTION: SHH 0x10c9e870
 
 
 
-void TDiscAccessBufferBlock::Reserve(unsigned int id) // FUNCTION: SHH 0x10c9e8a0
+void TDiscAccessBufferBlock::Reserve(unsigned int id) // FUNCTION: SHH 0x10c9e8a0 // FUNCTION: SHH360 0x827d7300
 {
 	m_id = id;
 }
@@ -54,7 +54,7 @@ void TDiscAccessBufferBlock::Reserve(unsigned int id) // FUNCTION: SHH 0x10c9e8a
 
 
 
-void TDiscAccessBufferBlock::Release() // FUNCTION: SHH 0x10c9e8c0
+void TDiscAccessBufferBlock::Release() // FUNCTION: SHH 0x10c9e8c0 // FUNCTION: SHH360 0x827d7308
 {
 	m_id = -1;
 }
@@ -64,7 +64,7 @@ void TDiscAccessBufferBlock::Release() // FUNCTION: SHH 0x10c9e8c0
 
 
 
-TDiscAccessBufferPool::TDiscAccessBufferPool() // FUNCTION: SHH 0x10c9e8e0
+TDiscAccessBufferPool::TDiscAccessBufferPool() // FUNCTION: SHH 0x10c9e8e0 // STUB: SHH360 0x827d7318
 {
 	m_pFreeList = m_pool;
 	TDiscAccessBufferBlock* block = m_pool;
@@ -83,7 +83,7 @@ TDiscAccessBufferPool::TDiscAccessBufferPool() // FUNCTION: SHH 0x10c9e8e0
 
 
 
-unsigned char* TDiscAccessBufferPool::RequestBlock(int& id) // FUNCTION: SHH 0x10c9e960
+unsigned char* TDiscAccessBufferPool::RequestBlock(int& id) // FUNCTION: SHH 0x10c9e960 // STUB: SHH360 0x827d7378
 {
 
 	ASSERTMSG(m_pFreeList!=NULL, "Hit free block limit, increase BUFFER_POOL_SIZE!");
@@ -101,7 +101,7 @@ unsigned char* TDiscAccessBufferPool::RequestBlock(int& id) // FUNCTION: SHH 0x1
 
 
 
-void TDiscAccessBufferPool::ReleaseBlock(int id) // FUNCTION: SHH 0x10c9ea60
+void TDiscAccessBufferPool::ReleaseBlock(int id) // FUNCTION: SHH 0x10c9ea60 // STUB: SHH360 0x827d7410
 {
 	if (id == -1)
 	{

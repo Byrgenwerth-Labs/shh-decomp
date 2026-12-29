@@ -6,7 +6,7 @@
 #include "TInstRenderData.h"
 #include "StdDynArray.hpp"
 #include <limits.h>
-INSTANCE_IMPLEMENT(IInventoryQuery, IEntity) // FUNCTION: SHH 0x10848140 // FUNCTION: SHH 0x10848150 // FUNCTION: SHH 0x10848160 // FUNCTION: SHH 0x10848170 // FUNCTION: SHH 0x10848180
+INSTANCE_IMPLEMENT(IInventoryQuery, IEntity) // FUNCTION: SHH 0x10848140 // FUNCTION: SHH 0x10848150 // FUNCTION: SHH 0x10848160 // FUNCTION: SHH 0x10848170 // FUNCTION: SHH 0x10848180 // FUNCTION: SHH360 0x82770038 // FUNCTION: SHH360 0x82770048 // FUNCTION: SHH360 0x82770058 // FUNCTION: SHH360 0x82770060 // STUB: SHH360 0x82770070
 #include "CharacterInventory.h"
 #include "GO.h"
 #include "../../GScriptCore/ScriptCharacter.h"
@@ -50,7 +50,7 @@ const unsigned short INVENTORY_QUERY_EDITOR_TYPE = 0x102;
 
 
 
-IInventoryQuery::IInventoryQuery() : m_ShouldEquip(false), m_VariableQueryType(0), m_ItemCount(1), m_pCharacter(0), m_pPickup(0), m_bPickupInteractive(false) // FUNCTION: SHH 0x108481c0
+IInventoryQuery::IInventoryQuery() : m_ShouldEquip(false), m_VariableQueryType(0), m_ItemCount(1), m_pCharacter(0), m_pPickup(0), m_bPickupInteractive(false) // FUNCTION: SHH 0x108481c0 // FUNCTION: SHH360 0x827711b8
 {
 }
 
@@ -58,7 +58,7 @@ IInventoryQuery::IInventoryQuery() : m_ShouldEquip(false), m_VariableQueryType(0
 
 
 
-IInventoryQuery::~IInventoryQuery() // FUNCTION: SHH 0x108482c0
+IInventoryQuery::~IInventoryQuery() // FUNCTION: SHH 0x108482c0 // FUNCTION: SHH360 0x82771388
 {
 }
 
@@ -102,7 +102,7 @@ void IInventoryQuery::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // F
 
 
 
-void IInventoryQuery::Prop_Serialize() // FUNCTION: SHH 0x10848d20
+void IInventoryQuery::Prop_Serialize() // FUNCTION: SHH 0x10848d20 // FUNCTION: SHH360 0x827715f8
 {
 	Parent::Prop_Serialize();
 	// Query modes supply separate property groups for tests, transfers, and spawning.
@@ -214,7 +214,7 @@ void IInventoryQuery::Prop_Serialize() // FUNCTION: SHH 0x10848d20
 
 
 
-void IInventoryQuery::PreCache() // FUNCTION: SHH 0x10849700
+void IInventoryQuery::PreCache() // FUNCTION: SHH 0x10849700 // FUNCTION: SHH360 0x82770268
 {
 	switch (m_VariableQueryType)
 	{
@@ -229,7 +229,7 @@ void IInventoryQuery::PreCache() // FUNCTION: SHH 0x10849700
 
 
 
-void IInventoryQuery::Trigger() // FUNCTION: SHH 0x10849750
+void IInventoryQuery::Trigger() // FUNCTION: SHH 0x10849750 // STUB: SHH360 0x827702e8
 {
 
 
@@ -450,5 +450,5 @@ void IInventoryQuery::Trigger() // FUNCTION: SHH 0x10849750
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1084bfb0 ??_EIInventoryQuery@@UAEPAXI@Z
-// FUNCTION: SHH 0x1084c400 ??_G?$TScriptDefTemplate@UIInventoryQuery@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x1084bfb0 ??_EIInventoryQuery@@UAEPAXI@Z // FUNCTION: SHH360 0x827714d8
+// FUNCTION: SHH 0x1084c400 ??_G?$TScriptDefTemplate@UIInventoryQuery@@@@UAEPAXI@Z // STUB: SHH360 0x827701d8

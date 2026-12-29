@@ -56,7 +56,7 @@ unsigned short TRndDisplayManager::s_currentFrameCount;
 
 
 
-TRndDisplayManager::TRndDisplayManager() // FUNCTION: SHH 0x1114bfe0
+TRndDisplayManager::TRndDisplayManager() // FUNCTION: SHH 0x1114bfe0 // STUB: SHH360 0x8296a0f0
 {
 	m_ClearColor = TColor(0, 0, 0, 0);
 	m_pDefaultBackBuffer = 0;
@@ -79,7 +79,7 @@ TRndDisplayManager::TRndDisplayManager() // FUNCTION: SHH 0x1114bfe0
 }
 
 
-TRndDisplayManager::~TRndDisplayManager() // FUNCTION: SHH 0x1114c0b0
+TRndDisplayManager::~TRndDisplayManager() // FUNCTION: SHH 0x1114c0b0 // STUB: SHH360 0x829696a0
 {
 	s_pRenderTargetGroup = 0;
 	s_pBlurShader = 0;
@@ -87,7 +87,7 @@ TRndDisplayManager::~TRndDisplayManager() // FUNCTION: SHH 0x1114c0b0
 }
 
 
-void TRndDisplayManager::InitDefaultCameras() // FUNCTION: SHH 0x1114c0e0
+void TRndDisplayManager::InitDefaultCameras() // FUNCTION: SHH 0x1114c0e0 // STUB: SHH360 0x829696c0
 {
 	float screenWidth, screenHeight;
 	TRndDeviceManager::GetDisplayResolution(screenWidth, screenHeight, 0);
@@ -104,7 +104,7 @@ void TRndDisplayManager::InitDefaultCameras() // FUNCTION: SHH 0x1114c0e0
 
 
 
-void TRndDisplayManager::CreateDebugTextures() // FUNCTION: SHH 0x1114c130
+void TRndDisplayManager::CreateDebugTextures() // FUNCTION: SHH 0x1114c130 // STUB: SHH360 0x8296a1c8
 {
 	Mem_PushCategory("debug texture", MEMORYGROUP_RENDERER_SYSTEM);
 
@@ -125,7 +125,7 @@ void TRndDisplayManager::CreateDebugTextures() // FUNCTION: SHH 0x1114c130
 	Mem_PopCategory("debug texture");
 }
 
-void TRndDisplayManager::DeleteDebugTextures() // FUNCTION: SHH 0x1114c6e0
+void TRndDisplayManager::DeleteDebugTextures() // FUNCTION: SHH 0x1114c6e0 // STUB: SHH360 0x8296bc00
 {
 	if (TResourceManager::s_bUseResourceManager)
 	{
@@ -145,7 +145,7 @@ void TRndDisplayManager::DeleteDebugTextures() // FUNCTION: SHH 0x1114c6e0
 	}
 }
 
-void TRndDisplayManager::LoadShaders() // FUNCTION: SHH 0x1114c7e0
+void TRndDisplayManager::LoadShaders() // FUNCTION: SHH 0x1114c7e0 // STUB: SHH360 0x829697d8
 {
 	s_pBlurShader = TRndShaderLib::GetPShaderByName("BFX_CinemaFilters", "PS_Blur8Tap");
 
@@ -158,7 +158,7 @@ void TRndDisplayManager::LoadShaders() // FUNCTION: SHH 0x1114c7e0
 }
 
 
-void TRndDisplayManager::UnloadShaders() // FUNCTION: SHH 0x1114c800
+void TRndDisplayManager::UnloadShaders() // FUNCTION: SHH 0x1114c800 // STUB: SHH360 0x82969810
 {
 	TRndShaderLib::ReleasePShader(s_pBlurShader);
 	s_pBlurShader = 0;
@@ -174,7 +174,7 @@ void TRndDisplayManager::UnloadShaders() // FUNCTION: SHH 0x1114c800
 }
 
 
-void TRndDisplayManager::PreAllocateTextures() // FUNCTION: SHH 0x1114c820
+void TRndDisplayManager::PreAllocateTextures() // FUNCTION: SHH 0x1114c820 // STUB: SHH360 0x82969848
 {
 
 
@@ -194,7 +194,7 @@ void TRndDisplayManager::PreAllocateTextures() // FUNCTION: SHH 0x1114c820
 }
 
 
-void TRndDisplayManager::DeallocateTextures() // FUNCTION: SHH 0x1114c830
+void TRndDisplayManager::DeallocateTextures() // FUNCTION: SHH 0x1114c830 // STUB: SHH360 0x8296a098
 {
 	if (s_pRenderTargetGroup)
 	{
@@ -204,7 +204,7 @@ void TRndDisplayManager::DeallocateTextures() // FUNCTION: SHH 0x1114c830
 }
 
 
-void TRndDisplayManager::SynchronizeForMultithreading() // FUNCTION: SHH 0x1114c890
+void TRndDisplayManager::SynchronizeForMultithreading() // FUNCTION: SHH 0x1114c890 // STUB: SHH360 0x82969850
 {
 	// The PC renderer uses one slot for the game and render thread.
 	s_bRequestedBlurredBackBufferBands[RENDER_THREAD_INDEX] = s_bRequestedBlurredBackBufferBands[GAME_THREAD_INDEX];
@@ -214,7 +214,7 @@ void TRndDisplayManager::SynchronizeForMultithreading() // FUNCTION: SHH 0x1114c
 }
 
 
-void TRndDisplayManager::CreateBlurredBackBufferBands() // FUNCTION: SHH 0x1114c8b0
+void TRndDisplayManager::CreateBlurredBackBufferBands() // FUNCTION: SHH 0x1114c8b0 // STUB: SHH360 0x82969870
 {
 	unsigned int rtWidth = GetBackBufferRenderTarget()->Width();
 	unsigned int rtHeight = GetBackBufferRenderTarget()->Height();
@@ -252,7 +252,7 @@ void TRndDisplayManager::CreateBlurredBackBufferBands() // FUNCTION: SHH 0x1114c
 
 
 
-void TRndDisplayManager::DeleteBlurredBackBufferBands() // FUNCTION: SHH 0x1114ca30
+void TRndDisplayManager::DeleteBlurredBackBufferBands() // FUNCTION: SHH 0x1114ca30 // STUB: SHH360 0x82969930
 {
 	for (unsigned int band = 0; band < RND_MAX_BLURRED_BACKBUFFER_BANDS; ++band)
 	{
@@ -271,7 +271,7 @@ void TRndDisplayManager::DeleteBlurredBackBufferBands() // FUNCTION: SHH 0x1114c
 
 
 
-void TRndDisplayManager::RenderPoissonBands(TRndTexture* pInitialSamplingTexture, TRndTexture** ppBandRenderTargets, unsigned int numBands) // FUNCTION: SHH 0x1114caf0
+void TRndDisplayManager::RenderPoissonBands(TRndTexture* pInitialSamplingTexture, TRndTexture** ppBandRenderTargets, unsigned int numBands) // FUNCTION: SHH 0x1114caf0 // STUB: SHH360 0x8296a5a0
 {
 	static const TVector2 poissonConstants[8] =
 	{
@@ -356,7 +356,7 @@ void TRndDisplayManager::RenderPoissonBands(TRndTexture* pInitialSamplingTexture
 
 
 
-void TRndDisplayManager::RenderBlurredBackBufferBands() // FUNCTION: SHH 0x1114cfd0
+void TRndDisplayManager::RenderBlurredBackBufferBands() // FUNCTION: SHH 0x1114cfd0 // STUB: SHH360 0x8296b4b0
 {
 	if (s_bBlurredBandsDirty && s_bRequestedBlurredBackBufferBands[0])
 	{
@@ -384,7 +384,7 @@ void TRndDisplayManager::RenderBlurredBackBufferBands() // FUNCTION: SHH 0x1114c
 }
 
 
-void TRndDisplayManager::GenerateDepthContrastMask() // FUNCTION: SHH 0x1114d020
+void TRndDisplayManager::GenerateDepthContrastMask() // FUNCTION: SHH 0x1114d020 // STUB: SHH360 0x829699b8
 {
 
 
@@ -484,7 +484,7 @@ void TRndDisplayManager::GenerateDepthContrastMask() // FUNCTION: SHH 0x1114d020
 
 
 }
-bool TRndDisplayManager::BeginRendering() // FUNCTION: SHH 0x1114d030
+bool TRndDisplayManager::BeginRendering() // FUNCTION: SHH 0x1114d030 // STUB: SHH360 0x829699c0
 {
 	ASSERTMSG(TRndDeviceManager::IsReadyForRendering()==TRUE, "Cannot begin rendering outside of BeginFrame!");
 	s_bIsRendering = true;
@@ -540,7 +540,7 @@ bool TRndDisplayManager::BeginRendering() // FUNCTION: SHH 0x1114d030
 
 
 
-void TRndDisplayManager::Present() // FUNCTION: SHH 0x1114d280
+void TRndDisplayManager::Present() // FUNCTION: SHH 0x1114d280 // STUB: SHH360 0x82969af0
 {
 	TCriticalSection::StdCriticalSection((STD_CRITSEC_CATEGORY)0x16).Enter();
 
@@ -590,7 +590,7 @@ void TRndDisplayManager::Present() // FUNCTION: SHH 0x1114d280
 
 
 
-bool TRndDisplayManager::SaveTGAToFile(unsigned char* pImage, unsigned int width, unsigned int height, const TFileName& name) // FUNCTION: SHH 0x1114d3e0
+bool TRndDisplayManager::SaveTGAToFile(unsigned char* pImage, unsigned int width, unsigned int height, const TFileName& name) // FUNCTION: SHH 0x1114d3e0 // STUB: SHH360 0x82969cf8
 {
 	struct TGA_HEADER
 	{
@@ -659,7 +659,7 @@ bool TRndDisplayManager::SaveTGAToFile(unsigned char* pImage, unsigned int width
 
 
 
-bool TRndDisplayManager::CaptureScreen(const TFileName& fn) // FUNCTION: SHH 0x1114d5d0
+bool TRndDisplayManager::CaptureScreen(const TFileName& fn) // FUNCTION: SHH 0x1114d5d0 // STUB: SHH360 0x82969eb0
 {
 
 
@@ -684,7 +684,7 @@ bool TRndDisplayManager::CaptureScreen(const TFileName& fn) // FUNCTION: SHH 0x1
 
 
 
-bool TRndDisplayManager::CaptureScreenHighResolution(const TFileName& name, unsigned int multiples) // FUNCTION: SHH 0x1114d6e0
+bool TRndDisplayManager::CaptureScreenHighResolution(const TFileName& name, unsigned int multiples) // FUNCTION: SHH 0x1114d6e0 // STUB: SHH360 0x8296b530
 {
 	bool cc = !DebugRenderModeEnabled(RND_DEBUGMODE_NOCOLORCONTROL);
 	bool hdr = !DebugRenderModeEnabled(RND_DEBUGMODE_NOHDR);
@@ -779,7 +779,7 @@ bool TRndDisplayManager::CaptureScreenHighResolution(const TFileName& name, unsi
 
 
 
-unsigned int TRndDisplayManager::GetFrameDataSize() // FUNCTION: SHH 0x1114db70
+unsigned int TRndDisplayManager::GetFrameDataSize() // FUNCTION: SHH 0x1114db70 // STUB: SHH360 0x82969f78
 {
 	ASSERT(m_pDefaultBackBuffer);
 	ASSERT(m_pDefaultBackBuffer->PixelFormat()==RND_PIXELFORMAT_32BIT_INTEGER);
@@ -793,7 +793,7 @@ unsigned int TRndDisplayManager::GetFrameDataSize() // FUNCTION: SHH 0x1114db70
 
 
 
-void TRndDisplayManager::GetFrameBuffer(unsigned char* pData) // FUNCTION: SHH 0x1114dc10
+void TRndDisplayManager::GetFrameBuffer(unsigned char* pData) // FUNCTION: SHH 0x1114dc10 // STUB: SHH360 0x8296a008
 {
 	ASSERT(m_pDefaultBackBuffer);
 	ASSERT(m_pDefaultBackBuffer->PixelFormat()==RND_PIXELFORMAT_32BIT_INTEGER);
@@ -802,11 +802,11 @@ void TRndDisplayManager::GetFrameBuffer(unsigned char* pData) // FUNCTION: SHH 0
 
 
 
-void TRndDisplayManager::SetLightmappingEnabled(bool enabled) // FUNCTION: SHH 0x1114dca0
+void TRndDisplayManager::SetLightmappingEnabled(bool enabled) // FUNCTION: SHH 0x1114dca0 // STUB: SHH360 0x8296a080
 {
 	s_useLightmaps = enabled;
 }
 
-void TRndDisplayManager::OnMapUnload() // FUNCTION: SHH 0x1114dcb0
+void TRndDisplayManager::OnMapUnload() // FUNCTION: SHH 0x1114dcb0 // STUB: SHH360 0x8296a090
 {
 }

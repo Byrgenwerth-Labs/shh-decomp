@@ -8,15 +8,15 @@
 
 
 
-MXMLProfile::MXMLProfile() : m_pBranch(0), m_bDebug(false), m_bSettingsCreated(false) // FUNCTION: SHH 0x10104960
+MXMLProfile::MXMLProfile() : m_pBranch(0), m_bDebug(false), m_bSettingsCreated(false) // FUNCTION: SHH 0x10104960 // FUNCTION: SHH360 0x827e5318
 {
 }
 
-MXMLProfile::~MXMLProfile() // FUNCTION: SHH 0x101049e0
+MXMLProfile::~MXMLProfile() // FUNCTION: SHH 0x101049e0 // FUNCTION: SHH360 0x827e5380
 {
 }
 
-void MXMLProfile::ByteToHex(char* hex, unsigned char value) // FUNCTION: SHH 0x10104a50
+void MXMLProfile::ByteToHex(char* hex, unsigned char value) // FUNCTION: SHH 0x10104a50 // FUNCTION: SHH360 0x827e53c8
 {
 	hex[0] = value / 16;
 	if (hex[0] < 10)
@@ -29,7 +29,7 @@ void MXMLProfile::ByteToHex(char* hex, unsigned char value) // FUNCTION: SHH 0x1
 	else
 		hex[1] += 'A' - 10;
 }
-unsigned char MXMLProfile::HexToByte(const char* hex) // FUNCTION: SHH 0x10104ab0
+unsigned char MXMLProfile::HexToByte(const char* hex) // FUNCTION: SHH 0x10104ab0 // FUNCTION: SHH360 0x827e5420
 {
 	unsigned char hi = 0;
 	unsigned char lo = 0;
@@ -58,12 +58,12 @@ unsigned char MXMLProfile::HexToByte(const char* hex) // FUNCTION: SHH 0x10104ab
 
 }
 
-void MXMLProfile::SetGeneralBranch() // FUNCTION: SHH 0x10104b20
+void MXMLProfile::SetGeneralBranch() // FUNCTION: SHH 0x10104b20 // FUNCTION: SHH360 0x827e54d0
 {
 	ChooseBranch("General", true);
 }
 
-bool MXMLProfile::Open(const char* pszFilename) // FUNCTION: SHH 0x10105630
+bool MXMLProfile::Open(const char* pszFilename) // FUNCTION: SHH 0x10105630 // FUNCTION: SHH360 0x827e6088
 {
 	m_strFilename = pszFilename;
 	m_pBranch = GetRoot();
@@ -83,22 +83,22 @@ bool MXMLProfile::Open(const char* pszFilename) // FUNCTION: SHH 0x10105630
 
 }
 
-bool MXMLProfile::SaveAs(const char* pszFilename, const char* pszComment) // FUNCTION: SHH 0x10104b40
+bool MXMLProfile::SaveAs(const char* pszFilename, const char* pszComment) // FUNCTION: SHH 0x10104b40 // FUNCTION: SHH360 0x827e54f0
 {
 	return Save(pszFilename, pszComment);
 }
 
-bool MXMLProfile::Commit(const char* pszComment) // FUNCTION: SHH 0x10105670
+bool MXMLProfile::Commit(const char* pszComment) // FUNCTION: SHH 0x10105670 // FUNCTION: SHH360 0x827e60d8
 {
 	return Save(*m_strFilename, pszComment);
 }
 
-int MXMLProfile::BranchCount() // FUNCTION: SHH 0x10104b50
+int MXMLProfile::BranchCount() // FUNCTION: SHH 0x10104b50 // FUNCTION: SHH360 0x827e54f8
 {
 	return GetRoot()->ChildCount();
 }
 
-TString MXMLProfile::GetBranchName(int nBranchIndex) // FUNCTION: SHH 0x10104b60
+TString MXMLProfile::GetBranchName(int nBranchIndex) // FUNCTION: SHH 0x10104b60 // FUNCTION: SHH360 0x827e5500
 {
 	TString strBranch;
 	if (nBranchIndex >= 0 && nBranchIndex < BranchCount())
@@ -115,7 +115,7 @@ TString MXMLProfile::GetBranchName(int nBranchIndex) // FUNCTION: SHH 0x10104b60
 
 }
 
-bool MXMLProfile::ChooseBranch(const char* pszBranchName, bool bCreate) // FUNCTION: SHH 0x10104c30
+bool MXMLProfile::ChooseBranch(const char* pszBranchName, bool bCreate) // FUNCTION: SHH 0x10104c30 // FUNCTION: SHH360 0x827e5580
 {
 	CXMLTree* pRoot = GetRoot();
 	CXMLTree* pBranchNode;
@@ -146,7 +146,7 @@ bool MXMLProfile::ChooseBranch(const char* pszBranchName, bool bCreate) // FUNCT
 	return bFound;
 }
 
-bool MXMLProfile::ChooseBranch(int nBranchIndex) // FUNCTION: SHH 0x10104cd0
+bool MXMLProfile::ChooseBranch(int nBranchIndex) // FUNCTION: SHH 0x10104cd0 // FUNCTION: SHH360 0x827e5670
 {
 	bool bSuccess = false;
 	if (nBranchIndex >= 0 && nBranchIndex < BranchCount())
@@ -160,7 +160,7 @@ bool MXMLProfile::ChooseBranch(int nBranchIndex) // FUNCTION: SHH 0x10104cd0
 
 }
 
-CXMLTree* MXMLProfile::GetKey(const char* pszSection, const char* pszEntry) // FUNCTION: SHH 0x10104d20
+CXMLTree* MXMLProfile::GetKey(const char* pszSection, const char* pszEntry) // FUNCTION: SHH 0x10104d20 // FUNCTION: SHH360 0x827e56d0
 {
 	CXMLTree* pNode = 0;
 	int nSection = m_pBranch->HasChildKey(pszSection);
@@ -193,7 +193,7 @@ CXMLTree* MXMLProfile::GetKey(const char* pszSection, const char* pszEntry) // F
 
 }
 
-CXMLTree* MXMLProfile::CreateKey(const char* pszSection, const char* pszEntry) // FUNCTION: SHH 0x10104dc0
+CXMLTree* MXMLProfile::CreateKey(const char* pszSection, const char* pszEntry) // FUNCTION: SHH 0x10104dc0 // FUNCTION: SHH360 0x827e5780
 {
 	if (!pszEntry)
 		return 0;
@@ -231,12 +231,12 @@ CXMLTree* MXMLProfile::CreateKey(const char* pszSection, const char* pszEntry) /
 
 }
 
-CXMLTree* MXMLProfile::GetEntry(const char* pszSection, const char* pszEntry, bool bCreate) // FUNCTION: SHH 0x10104e70
+CXMLTree* MXMLProfile::GetEntry(const char* pszSection, const char* pszEntry, bool bCreate) // FUNCTION: SHH 0x10104e70 // FUNCTION: SHH360 0x827e5850
 {
 	return GetEntry("General", pszSection, pszEntry, bCreate);
 }
 
-CXMLTree* MXMLProfile::GetEntry(const char* pszBranch, const char* pszSection, const char* pszEntry, bool bCreate) // FUNCTION: SHH 0x10104ea0
+CXMLTree* MXMLProfile::GetEntry(const char* pszBranch, const char* pszSection, const char* pszEntry, bool bCreate) // FUNCTION: SHH 0x10104ea0 // FUNCTION: SHH360 0x827e5878
 {
 	CXMLTree* pEntry = 0;
 	if (ChooseBranch(pszBranch, bCreate))
@@ -251,14 +251,14 @@ CXMLTree* MXMLProfile::GetEntry(const char* pszBranch, const char* pszSection, c
 
 
 }
-bool MXMLProfile::HasSection(const char* pszSection) // FUNCTION: SHH 0x10104f10
+bool MXMLProfile::HasSection(const char* pszSection) // FUNCTION: SHH 0x10104f10 // FUNCTION: SHH360 0x827e5918
 {
 	bool bHasSection = false;
 	if (ChooseBranch("General", false))
 		bHasSection = m_pBranch->HasChildKey(pszSection) != -1;
 	return bHasSection;
 }
-void MXMLProfile::DeleteSection(const char* pszBranch, const char* pszSection) // FUNCTION: SHH 0x10104f60
+void MXMLProfile::DeleteSection(const char* pszBranch, const char* pszSection) // FUNCTION: SHH 0x10104f60 // FUNCTION: SHH360 0x827e5988
 {
 
 
@@ -281,7 +281,7 @@ void MXMLProfile::DeleteSection(const char* pszBranch, const char* pszSection) /
 
 }
 
-bool MXMLProfile::DeleteSection(const char* pszSection) // FUNCTION: SHH 0x101050b0
+bool MXMLProfile::DeleteSection(const char* pszSection) // FUNCTION: SHH 0x101050b0 // FUNCTION: SHH360 0x827e5a80
 {
 	if (ChooseBranch("General", false))
 	{
@@ -301,87 +301,87 @@ bool MXMLProfile::DeleteSection(const char* pszSection) // FUNCTION: SHH 0x10105
 
 }
 
-bool MXMLProfile::GetBool(const char* pszSection, const char* pszEntry, bool bDefault) // FUNCTION: SHH 0x10105120
+bool MXMLProfile::GetBool(const char* pszSection, const char* pszEntry, bool bDefault) // FUNCTION: SHH 0x10105120 // FUNCTION: SHH360 0x827e5b28
 {
 	if (GetInt(pszSection, pszEntry, bDefault))
 		return true;
 	return false;
 }
-void MXMLProfile::WriteBool(const char* pszSection, const char* pszEntry, bool bValue) // FUNCTION: SHH 0x10105150
+void MXMLProfile::WriteBool(const char* pszSection, const char* pszEntry, bool bValue) // FUNCTION: SHH 0x10105150 // FUNCTION: SHH360 0x827e5b68
 {
 	WriteInt(pszSection, pszEntry, bValue);
 }
 
-int MXMLProfile::GetInt(const char* pszSection, const char* pszEntry, int nDefault) // FUNCTION: SHH 0x10105170
+int MXMLProfile::GetInt(const char* pszSection, const char* pszEntry, int nDefault) // FUNCTION: SHH 0x10105170 // FUNCTION: SHH360 0x827e5b80
 {
 	return GetInt("General", pszSection, pszEntry, nDefault);
 }
 
-void MXMLProfile::WriteInt(const char* pszSection, const char* pszEntry, int nValue) // FUNCTION: SHH 0x101051a0
+void MXMLProfile::WriteInt(const char* pszSection, const char* pszEntry, int nValue) // FUNCTION: SHH 0x101051a0 // FUNCTION: SHH360 0x827e5ba8
 {
 	WriteInt("General", pszSection, pszEntry, nValue);
 }
 
-TString MXMLProfile::GetString(const char* pszSection, const char* pszEntry, const char* pszDefault) // FUNCTION: SHH 0x101051d0
+TString MXMLProfile::GetString(const char* pszSection, const char* pszEntry, const char* pszDefault) // FUNCTION: SHH 0x101051d0 // FUNCTION: SHH360 0x827e5bd0
 {
 	return GetString("General", pszSection, pszEntry, pszDefault);
 }
 
-void MXMLProfile::WriteString(const char* pszSection, const char* pszEntry, const char* pszValue) // FUNCTION: SHH 0x10105210
+void MXMLProfile::WriteString(const char* pszSection, const char* pszEntry, const char* pszValue) // FUNCTION: SHH 0x10105210 // FUNCTION: SHH360 0x827e5c28
 {
 	WriteString("General", pszSection, pszEntry, pszValue);
 }
 
-float MXMLProfile::GetFloat(const char* pszSection, const char* pszEntry, float fDefault) // FUNCTION: SHH 0x10105240
+float MXMLProfile::GetFloat(const char* pszSection, const char* pszEntry, float fDefault) // FUNCTION: SHH 0x10105240 // FUNCTION: SHH360 0x827e5c50
 {
 	return GetFloat("General", pszSection, pszEntry, fDefault);
 }
 
-void MXMLProfile::WriteFloat(const char* pszSection, const char* pszEntry, float fValue) // FUNCTION: SHH 0x10105270
+void MXMLProfile::WriteFloat(const char* pszSection, const char* pszEntry, float fValue) // FUNCTION: SHH 0x10105270 // FUNCTION: SHH360 0x827e5c78
 {
 	WriteFloat("General", pszSection, pszEntry, fValue);
 }
 
-bool MXMLProfile::GetData(const char* pszSection, const char* pszEntry, unsigned char** ppData, unsigned int* pBytes) // FUNCTION: SHH 0x101052a0
+bool MXMLProfile::GetData(const char* pszSection, const char* pszEntry, unsigned char** ppData, unsigned int* pBytes) // FUNCTION: SHH 0x101052a0 // FUNCTION: SHH360 0x827e5ca0
 {
 	return GetData("General", pszSection, pszEntry, ppData, pBytes);
 }
 
-bool MXMLProfile::WriteData(const char* pszSection, const char* pszEntry, unsigned char* pData, unsigned int nBytes) // FUNCTION: SHH 0x101052d0
+bool MXMLProfile::WriteData(const char* pszSection, const char* pszEntry, unsigned char* pData, unsigned int nBytes) // FUNCTION: SHH 0x101052d0 // FUNCTION: SHH360 0x827e5cd0
 {
 	return WriteData("General", pszSection, pszEntry, pData, nBytes);
 }
 
 
 
-bool MXMLProfile::GetBool(const char* pszBranch, const char* pszSection, const char* pszEntry, bool bDefault) // FUNCTION: SHH 0x10105300
+bool MXMLProfile::GetBool(const char* pszBranch, const char* pszSection, const char* pszEntry, bool bDefault) // FUNCTION: SHH 0x10105300 // FUNCTION: SHH360 0x827e5d00
 {
 	if (GetInt(pszBranch, pszSection, pszEntry, bDefault))
 		return true;
 	return false;
 }
-void MXMLProfile::WriteBool(const char* pszBranch, const char* pszSection, const char* pszEntry, bool bValue) // FUNCTION: SHH 0x10105330
+void MXMLProfile::WriteBool(const char* pszBranch, const char* pszSection, const char* pszEntry, bool bValue) // FUNCTION: SHH 0x10105330 // FUNCTION: SHH360 0x827e5d40
 {
 	WriteInt(pszBranch, pszSection, pszEntry, bValue);
 }
 
-int MXMLProfile::GetInt(const char* pszBranch, const char* pszSection, const char* pszEntry, int nDefault) // FUNCTION: SHH 0x10105690
+int MXMLProfile::GetInt(const char* pszBranch, const char* pszSection, const char* pszEntry, int nDefault) // FUNCTION: SHH 0x10105690 // FUNCTION: SHH360 0x827e60e8
 {
 	return GetString(pszBranch, pszSection, pszEntry, *TString("%d", nDefault)).ToInt();
 }
 
-void MXMLProfile::WriteInt(const char* pszBranch, const char* pszSection, const char* pszEntry, int nValue) // FUNCTION: SHH 0x10105750
+void MXMLProfile::WriteInt(const char* pszBranch, const char* pszSection, const char* pszEntry, int nValue) // FUNCTION: SHH 0x10105750 // FUNCTION: SHH360 0x827e6168
 {
 	WriteString(pszBranch, pszSection, pszEntry, *TString("%d", nValue));
 }
 
-TString MXMLProfile::GetString(const char* pszBranch, const char* pszSection, const char* pszEntry, const char* pszDefault) // FUNCTION: SHH 0x10105350
+TString MXMLProfile::GetString(const char* pszBranch, const char* pszSection, const char* pszEntry, const char* pszDefault) // FUNCTION: SHH 0x10105350 // FUNCTION: SHH360 0x827e5d58
 {
 	CXMLTree* pEntry = GetEntry(pszBranch, pszSection, pszEntry, false);
 	return pEntry ? pEntry->GetValue() : TString(pszDefault);
 }
 
-void MXMLProfile::WriteString(const char* pszBranch, const char* pszSection, const char* pszEntry, const char* pszValue) // FUNCTION: SHH 0x10105450
+void MXMLProfile::WriteString(const char* pszBranch, const char* pszSection, const char* pszEntry, const char* pszValue) // FUNCTION: SHH 0x10105450 // FUNCTION: SHH360 0x827e5e28
 {
 	if (pszEntry)
 	{
@@ -400,17 +400,17 @@ void MXMLProfile::WriteString(const char* pszBranch, const char* pszSection, con
 
 }
 
-float MXMLProfile::GetFloat(const char* pszBranch, const char* pszSection, const char* pszEntry, float fDefault) // FUNCTION: SHH 0x101057f0
+float MXMLProfile::GetFloat(const char* pszBranch, const char* pszSection, const char* pszEntry, float fDefault) // FUNCTION: SHH 0x101057f0 // FUNCTION: SHH360 0x827e61d0
 {
 	return GetString(pszBranch, pszSection, pszEntry, *TString("%f", fDefault)).ToFloat();
 }
 
-void MXMLProfile::WriteFloat(const char* pszBranch, const char* pszSection, const char* pszEntry, float fValue) // FUNCTION: SHH 0x101058d0
+void MXMLProfile::WriteFloat(const char* pszBranch, const char* pszSection, const char* pszEntry, float fValue) // FUNCTION: SHH 0x101058d0 // FUNCTION: SHH360 0x827e6260
 {
 	WriteString(pszBranch, pszSection, pszEntry, *TString("%f", fValue));
 }
 
-bool MXMLProfile::GetData(const char* pszBranch, const char* pszSection, const char* pszEntry, unsigned char** ppData, unsigned int* pBytes) // FUNCTION: SHH 0x10105980
+bool MXMLProfile::GetData(const char* pszBranch, const char* pszSection, const char* pszEntry, unsigned char** ppData, unsigned int* pBytes) // FUNCTION: SHH 0x10105980 // FUNCTION: SHH360 0x827e62d0
 {
 	bool bResult = false;
 	if (ChooseBranch(pszBranch, false))
@@ -453,7 +453,7 @@ bool MXMLProfile::GetData(const char* pszBranch, const char* pszSection, const c
 
 }
 
-bool MXMLProfile::WriteData(const char* pszBranch, const char* pszSection, const char* pszEntry, unsigned char* pData, unsigned int nBytes) // FUNCTION: SHH 0x101054d0
+bool MXMLProfile::WriteData(const char* pszBranch, const char* pszSection, const char* pszEntry, unsigned char* pData, unsigned int nBytes) // FUNCTION: SHH 0x101054d0 // FUNCTION: SHH360 0x827e5eb8
 {
 	bool bResult = false;
 	if (ChooseBranch(pszBranch, true))
@@ -490,7 +490,7 @@ bool MXMLProfile::WriteData(const char* pszBranch, const char* pszSection, const
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10105600 ??_GMXMLProfile@@UAEPAXI@Z
+// FUNCTION: SHH 0x10105600 ??_GMXMLProfile@@UAEPAXI@Z // FUNCTION: SHH360 0x827e6020
 
 
 

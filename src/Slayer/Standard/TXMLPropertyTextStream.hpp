@@ -220,7 +220,7 @@ template <class T, class Factory> inline void TXMLPropertyTextStreamReader::XML_
 	}
 }
 // Inline, but VC8 /Ob1 keeps the loop out of line; its callers reserve its locals.
-inline const TXMLPropNodeLink* TXMLPropertyTextStream::FindChild(const char* name, const char* attrName, const char* attrValue) const // FUNCTION: SHH 0x101b2e50
+inline const TXMLPropNodeLink* TXMLPropertyTextStream::FindChild(const char* name, const char* attrName, const char* attrValue) const // FUNCTION: SHH 0x101b2e50 // FUNCTION: SHH360 0x82220608
 {
 	for (const TXMLPropNodeLink* pChild = GetCurrentNode()->GetChild(); pChild; pChild = pChild->GetSibling())
 		if (pChild->MeetsCriteria(name, attrName, attrValue))

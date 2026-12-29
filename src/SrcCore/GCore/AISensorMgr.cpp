@@ -2,19 +2,19 @@
 #include "StdDynArray.hpp"
 struct TAISensorBase;
 #include "AITools.h"
-// FUNCTION: SHH 0x1060b520 ??0?$TArray@PAUTAISensorBase@@@@QAE@XZ
-// FUNCTION: SHH 0x1060b5a0 ??1?$TArray@PAUTAISensorBase@@@@UAE@XZ
-// FUNCTION: SHH 0x1060b690 ?Clear@?$TArray@PAUTAISensorBase@@@@QAEXXZ
-// FUNCTION: SHH 0x1060b710 ?OnHeapSwitch@?$TArray@PAUTAISensorBase@@@@UAEXXZ
-// FUNCTION: SHH 0x1060b750 ?OnHeapReset@?$TArray@PAUTAISensorBase@@@@UAEXXZ
-// FUNCTION: SHH 0x1060b810 ?Add@?$TArray@PAUTAISensorBase@@@@QAEHABQAUTAISensorBase@@@Z
-// FUNCTION: SHH 0x1060b970 ??_E?$TArray@PAUTAISensorBase@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1060b9b0 ?At@?$TArray@PAUTAISensorBase@@@@QAEAAPAUTAISensorBase@@H@Z
-// FUNCTION: SHH 0x1060baa0 ?Erase@?$TArray@PAUTAISensorBase@@@@QAEXPAPAUTAISensorBase@@0@Z
-// FUNCTION: SHH 0x1060bb80 ?Expand@?$TArray@PAUTAISensorBase@@@@AAEXH@Z
-// FUNCTION: SHH 0x1060bc20 ?MoveToNewBuffer@?$TArray@PAUTAISensorBase@@@@AAEXXZ
-// FUNCTION: SHH 0x1060bcd0 ?SetAllocLength@?$TArray@PAUTAISensorBase@@@@QAEXH@Z
-// FUNCTION: SHH 0x1060be80 ?Allocate@?$TArray@PAUTAISensorBase@@@@CAPAPAUTAISensorBase@@H@Z
+// FUNCTION: SHH 0x1060b520 ??0?$TArray@PAUTAISensorBase@@@@QAE@XZ // FUNCTION: SHH360 0x825d8c68
+// FUNCTION: SHH 0x1060b5a0 ??1?$TArray@PAUTAISensorBase@@@@UAE@XZ // FUNCTION: SHH360 0x825d9050
+// FUNCTION: SHH 0x1060b690 ?Clear@?$TArray@PAUTAISensorBase@@@@QAEXXZ // FUNCTION: SHH360 0x825d90c8
+// FUNCTION: SHH 0x1060b710 ?OnHeapSwitch@?$TArray@PAUTAISensorBase@@@@UAEXXZ // FUNCTION: SHH360 0x825d8cc0
+// FUNCTION: SHH 0x1060b750 ?OnHeapReset@?$TArray@PAUTAISensorBase@@@@UAEXXZ // FUNCTION: SHH360 0x825d9110
+// FUNCTION: SHH 0x1060b810 ?Add@?$TArray@PAUTAISensorBase@@@@QAEHABQAUTAISensorBase@@@Z // FUNCTION: SHH360 0x825d9a48
+// FUNCTION: SHH 0x1060b970 ??_E?$TArray@PAUTAISensorBase@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825d9178
+// FUNCTION: SHH 0x1060b9b0 ?At@?$TArray@PAUTAISensorBase@@@@QAEAAPAUTAISensorBase@@H@Z // FUNCTION: SHH360 0x825d8d18
+// FUNCTION: SHH 0x1060baa0 ?Erase@?$TArray@PAUTAISensorBase@@@@QAEXPAPAUTAISensorBase@@0@Z // FUNCTION: SHH360 0x825d91c8
+// FUNCTION: SHH 0x1060bb80 ?Expand@?$TArray@PAUTAISensorBase@@@@AAEXH@Z // STUB: SHH360 0x825d9618
+// FUNCTION: SHH 0x1060bc20 ?MoveToNewBuffer@?$TArray@PAUTAISensorBase@@@@AAEXXZ // FUNCTION: SHH360 0x825d9270
+// FUNCTION: SHH 0x1060bcd0 ?SetAllocLength@?$TArray@PAUTAISensorBase@@@@QAEXH@Z // FUNCTION: SHH360 0x825d9300
+// FUNCTION: SHH 0x1060be80 ?Allocate@?$TArray@PAUTAISensorBase@@@@CAPAPAUTAISensorBase@@H@Z // FUNCTION: SHH360 0x825d8da0
 #include "AIDatabase.h"
 template TArray<TAISensorBase*>::TArray();
 template TArray<TAISensorBase*>::~TArray();
@@ -34,12 +34,12 @@ template TAISensorBase** TArray<TAISensorBase*>::Allocate(int);
 #include "GObjects/AI.h"
 #include "AIBrain.h"
 #include "AIMgr.h"
-TAISensorMgr::TAISensorMgr() // FUNCTION: SHH 0x1060a8e0
+TAISensorMgr::TAISensorMgr() // FUNCTION: SHH 0x1060a8e0 // FUNCTION: SHH360 0x825d9418
 	: m_pAI(0), m_iSensorToUpdate(0), m_bSensorDeleted(false), m_fStimulusListNewIterationTime(0.0), m_bDoneProcessingStimuli(true), m_nRayCastCount(0)
 {
 }
 
-TAISensorMgr::~TAISensorMgr() // FUNCTION: SHH 0x1060a990
+TAISensorMgr::~TAISensorMgr() // FUNCTION: SHH 0x1060a990 // FUNCTION: SHH360 0x825d96c0
 {
 	Terminate();
 }
@@ -53,12 +53,12 @@ TAISensorMgr::~TAISensorMgr() // FUNCTION: SHH 0x1060a990
 
 
 
-void TAISensorMgr::Load() // FUNCTION: SHH 0x1060aa10
+void TAISensorMgr::Load() // FUNCTION: SHH 0x1060aa10 // FUNCTION: SHH360 0x825d8b78
 {
 
 }
 
-void TAISensorMgr::Save() // FUNCTION: SHH 0x1060aa20
+void TAISensorMgr::Save() // FUNCTION: SHH 0x1060aa20 // FUNCTION: SHH360 0x825d8b80
 {
 
 }
@@ -71,7 +71,7 @@ void TAISensorMgr::Save() // FUNCTION: SHH 0x1060aa20
 
 
 
-void TAISensorMgr::Initialize(TAI* pAI) // FUNCTION: SHH 0x1060aa30
+void TAISensorMgr::Initialize(TAI* pAI) // FUNCTION: SHH 0x1060aa30 // FUNCTION: SHH360 0x825d8b88
 {
 	m_pAI = pAI;
 }
@@ -84,7 +84,7 @@ void TAISensorMgr::Initialize(TAI* pAI) // FUNCTION: SHH 0x1060aa30
 
 
 
-void TAISensorMgr::Terminate() // FUNCTION: SHH 0x1060aa50
+void TAISensorMgr::Terminate() // FUNCTION: SHH 0x1060aa50 // FUNCTION: SHH360 0x825d94c8
 {
 	for (TAISensorBase** it = m_dAISensors.Begin(); it != m_dAISensors.End(); ++it)
 	{
@@ -107,7 +107,7 @@ void TAISensorMgr::Terminate() // FUNCTION: SHH 0x1060aa50
 
 
 
-TAISensorBase* TAISensorMgr::AddAISensor(EAISensorType eSensorType) // FUNCTION: SHH 0x1060aae0
+TAISensorBase* TAISensorMgr::AddAISensor(EAISensorType eSensorType) // FUNCTION: SHH 0x1060aae0 // FUNCTION: SHH360 0x825d9ba0
 {
 
 
@@ -147,7 +147,7 @@ TAISensorBase* TAISensorMgr::AddAISensor(EAISensorType eSensorType) // FUNCTION:
 
 
 
-void TAISensorMgr::RemoveAISensor(EAISensorType eSensorType) // FUNCTION: SHH 0x1060ac50
+void TAISensorMgr::RemoveAISensor(EAISensorType eSensorType) // FUNCTION: SHH 0x1060ac50 // FUNCTION: SHH360 0x825d9570
 {
 	TAISensorBase* pSensor = FindSensor(eSensorType);
 	if (pSensor)
@@ -170,7 +170,7 @@ void TAISensorMgr::RemoveAISensor(EAISensorType eSensorType) // FUNCTION: SHH 0x
 
 
 
-bool TAISensorMgr::DeleteAISensor(EAISensorType eSensorType) // FUNCTION: SHH 0x1060aca0
+bool TAISensorMgr::DeleteAISensor(EAISensorType eSensorType) // FUNCTION: SHH 0x1060aca0 // FUNCTION: SHH360 0x825d9718
 {
 	for (TAISensorBase** it = m_dAISensors.Begin(); it != m_dAISensors.End(); ++it)
 	{
@@ -198,7 +198,7 @@ bool TAISensorMgr::DeleteAISensor(EAISensorType eSensorType) // FUNCTION: SHH 0x
 
 
 
-TAISensorBase* TAISensorMgr::FindSensor(EAISensorType eSensorType) // FUNCTION: SHH 0x1060ad50
+TAISensorBase* TAISensorMgr::FindSensor(EAISensorType eSensorType) // FUNCTION: SHH 0x1060ad50 // FUNCTION: SHH360 0x825d8f88
 {
 	TAISensorBase* pSensor;
 	for (int i = 0; i < m_dAISensors.Length(); ++i)
@@ -224,7 +224,7 @@ TAISensorBase* TAISensorMgr::FindSensor(EAISensorType eSensorType) // FUNCTION: 
 
 
 
-TAISensorBase* TAISensorMgr::AllocateSensor(EAISensorType eSensorType) // FUNCTION: SHH 0x1060adc0
+TAISensorBase* TAISensorMgr::AllocateSensor(EAISensorType eSensorType) // FUNCTION: SHH 0x1060adc0 // STUB: SHH360 0x825d8b90
 {
 	TAISensorBase* pSensor = TGCoreInterface::GetGCoreInterface()->AI_AllocateSensor(eSensorType);
 	if (!pSensor)
@@ -246,7 +246,7 @@ TAISensorBase* TAISensorMgr::AllocateSensor(EAISensorType eSensorType) // FUNCTI
 
 
 
-bool TAISensorMgr::UpdateSensors(bool bUpdateDistributedSensors) // FUNCTION: SHH 0x1060aed0
+bool TAISensorMgr::UpdateSensors(bool bUpdateDistributedSensors) // FUNCTION: SHH 0x1060aed0 // STUB: SHH360 0x825d97c0
 {
 	TAISensorBase* pSensor;
 	float fUpdateRate;
@@ -355,7 +355,7 @@ bool TAISensorMgr::UpdateSensors(bool bUpdateDistributedSensors) // FUNCTION: SH
 
 
 
-bool TAISensorMgr::StimulateSensors(TAIStimulusRecord* pStimulusRecord) // FUNCTION: SHH 0x1060b080
+bool TAISensorMgr::StimulateSensors(TAIStimulusRecord* pStimulusRecord) // FUNCTION: SHH 0x1060b080 // FUNCTION: SHH360 0x825d8e18
 {
 	TAISensorBase** it;
 	bool bStimulated = false;
@@ -383,7 +383,7 @@ bool TAISensorMgr::StimulateSensors(TAIStimulusRecord* pStimulusRecord) // FUNCT
 
 
 
-void TAISensorMgr::HandlesSense(unsigned int nCycle) // FUNCTION: SHH 0x1060b100
+void TAISensorMgr::HandlesSense(unsigned int nCycle) // FUNCTION: SHH 0x1060b100 // FUNCTION: SHH360 0x825d8ea8
 {
 	for (TAISensorBase** it = m_dAISensors.Begin(); it != m_dAISensors.End(); ++it)
 	{
@@ -403,7 +403,7 @@ void TAISensorMgr::HandlesSense(unsigned int nCycle) // FUNCTION: SHH 0x1060b100
 
 
 
-void TAISensorMgr::ClearProcessedStimuli() // FUNCTION: SHH 0x1060b170
+void TAISensorMgr::ClearProcessedStimuli() // FUNCTION: SHH 0x1060b170 // FUNCTION: SHH360 0x825d95c0
 {
 	m_dProcessedStimuli.Clear();
 	m_fStimulusListNewIterationTime = TAITools::GetElapsedTime();
@@ -418,7 +418,7 @@ void TAISensorMgr::ClearProcessedStimuli() // FUNCTION: SHH 0x1060b170
 
 
 
-bool TAISensorMgr::ProcessStimulus(TAIStimulusRecord* pRecord) // FUNCTION: SHH 0x1060b1a0
+bool TAISensorMgr::ProcessStimulus(TAIStimulusRecord* pRecord) // FUNCTION: SHH 0x1060b1a0 // FUNCTION: SHH360 0x825d99b8
 {
 	// A stimulus is processed once per iteration of the stimulus list.
 	for (unsigned int* it = m_dProcessedStimuli.Begin(); it != m_dProcessedStimuli.End(); ++it)
@@ -443,17 +443,17 @@ bool TAISensorMgr::ProcessStimulus(TAIStimulusRecord* pRecord) // FUNCTION: SHH 
 
 
 
-int TAISensorMgr::GetRayCastCount() const // FUNCTION: SHH 0x1060b220
+int TAISensorMgr::GetRayCastCount() const // FUNCTION: SHH 0x1060b220 // FUNCTION: SHH360 0x825d8c40
 {
 	return m_nRayCastCount;
 }
 
-void TAISensorMgr::ClearRayCastCount() // FUNCTION: SHH 0x1060b240
+void TAISensorMgr::ClearRayCastCount() // FUNCTION: SHH 0x1060b240 // FUNCTION: SHH360 0x825d8c48
 {
 	m_nRayCastCount = 0;
 }
 
-void TAISensorMgr::IncrementRayCastCount() // FUNCTION: SHH 0x1060b260
+void TAISensorMgr::IncrementRayCastCount() // FUNCTION: SHH 0x1060b260 // FUNCTION: SHH360 0x825d8c58
 {
 	m_nRayCastCount++;
 }
@@ -462,4 +462,4 @@ void TAISensorMgr::IncrementRayCastCount() // FUNCTION: SHH 0x1060b260
 
 
 
-// FUNCTION: SHH 0x1060b4e0 ??_ETAISensorMgr@@UAEPAXI@Z
+// FUNCTION: SHH 0x1060b4e0 ??_ETAISensorMgr@@UAEPAXI@Z // FUNCTION: SHH360 0x825d9b28

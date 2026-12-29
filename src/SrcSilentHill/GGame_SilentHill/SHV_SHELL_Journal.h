@@ -17,8 +17,8 @@ struct TUIObjectiveScript : public TUISilentHillScript
 {
 	TUIObjectiveScript(TUISilentHillScriptInterface* pMasterScript);
 	virtual ~TUIObjectiveScript();
-	virtual TIDString GetScriptName() { return TIDStringLiteral("ObjectiveScript"); } // FUNCTION: SHH 0x10d93f70
-	RTTI_DECLARE(TUIObjectiveScript, TUISilentHillScript) // FUNCTION: SHH 0x10d93fb0 // FUNCTION: SHH 0x10d93fe0 // FUNCTION: SHH 0x10d94060 // FUNCTION: SHH 0x10d94090
+	virtual TIDString GetScriptName() { return TIDStringLiteral("ObjectiveScript"); } // FUNCTION: SHH 0x10d93f70 // FUNCTION: SHH360 0x82ac7618
+	RTTI_DECLARE(TUIObjectiveScript, TUISilentHillScript) // FUNCTION: SHH 0x10d93fb0 // FUNCTION: SHH 0x10d93fe0 // FUNCTION: SHH 0x10d94060 // FUNCTION: SHH 0x10d94090 // FUNCTION: SHH360 0x82ac76a8 // FUNCTION: SHH360 0x82ac76e0 // FUNCTION: SHH360 0x82ac7770 // FUNCTION: SHH360 0x82ac7660
 	void Activate();
 	void Deactivate();
 	bool IsActive() const { return m_bActive; }
@@ -55,8 +55,8 @@ struct TUIJournalScript : public TUISilentHillScript
 {
 	TUIJournalScript(TUISilentHillScriptInterface* pMasterScript);
 	virtual ~TUIJournalScript();
-	virtual TIDString GetScriptName() { return TIDStringLiteral("JournalScript"); } // FUNCTION: SHH 0x10d94140
-	RTTI_DECLARE(TUIJournalScript, TUISilentHillScript) // FUNCTION: SHH 0x10d94180 // FUNCTION: SHH 0x10d941b0 // FUNCTION: SHH 0x10d94230 // FUNCTION: SHH 0x10d94260
+	virtual TIDString GetScriptName() { return TIDStringLiteral("JournalScript"); } // FUNCTION: SHH 0x10d94140 // FUNCTION: SHH360 0x82ac7898
+	RTTI_DECLARE(TUIJournalScript, TUISilentHillScript) // FUNCTION: SHH 0x10d94180 // FUNCTION: SHH 0x10d941b0 // FUNCTION: SHH 0x10d94230 // FUNCTION: SHH 0x10d94260 // FUNCTION: SHH360 0x82ac7928 // FUNCTION: SHH360 0x82ac7960 // FUNCTION: SHH360 0x82ac79f0 // FUNCTION: SHH360 0x82ac78e0
 	virtual void Tick(float elapsed);
 	virtual bool Call(TIDString);
 	virtual void OnMapUnload();

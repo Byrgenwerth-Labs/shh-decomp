@@ -13,7 +13,7 @@
 
 
 
-void getPolyCenter(TVectorP* pos, unsigned int nside, TVector& center) // FUNCTION: SHH 0x10092e30
+void getPolyCenter(TVectorP* pos, unsigned int nside, TVector& center) // FUNCTION: SHH 0x10092e30 // FUNCTION: SHH360 0x827c5cb0
 {
 	center.Zero();
 
@@ -31,7 +31,7 @@ void getPolyCenter(TVectorP* pos, unsigned int nside, TVector& center) // FUNCTI
 }
 
 
-void TQuadTree::GetQuadCenter(TVector* pos, TVector& center) // FUNCTION: SHH 0x10093110
+void TQuadTree::GetQuadCenter(TVector* pos, TVector& center) // FUNCTION: SHH 0x10093110 // FUNCTION: SHH360 0x827c5e60
 {
 	center.x = (pos[0].x + pos[1].x + pos[2].x + pos[3].x) * 0.25f;
 	center.y = (pos[0].y + pos[1].y + pos[2].y + pos[3].y) * 0.25f;
@@ -39,7 +39,7 @@ void TQuadTree::GetQuadCenter(TVector* pos, TVector& center) // FUNCTION: SHH 0x
 }
 
 
-TQuadTree* TQuadTree::IsPointIn(TQuadTree* node, TVector& v) // FUNCTION: SHH 0x10093200
+TQuadTree* TQuadTree::IsPointIn(TQuadTree* node, TVector& v) // FUNCTION: SHH 0x10093200 // FUNCTION: SHH360 0x827c5ed8
 {
 	if (node->m_Type != LEAF_NODE)
 	{
@@ -116,7 +116,7 @@ TQuadTree* TQuadTree::IsPointIn(TQuadTree* node, TVector& v) // FUNCTION: SHH 0x
 
 
 
-TQuadTree* TQuadTree::CreateFromList(TVectorP* pos, unsigned int numVerts, unsigned int numFaces, unsigned int numLevel) // FUNCTION: SHH 0x100945c0
+TQuadTree* TQuadTree::CreateFromList(TVectorP* pos, unsigned int numVerts, unsigned int numFaces, unsigned int numLevel) // FUNCTION: SHH 0x100945c0 // FUNCTION: SHH360 0x827c6968
 {
 	TVector center;
 	TBoundBox box(pos[0], pos[0]);
@@ -159,4 +159,4 @@ TQuadTree* TQuadTree::CreateFromList(TVectorP* pos, unsigned int numVerts, unsig
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10092de0 ??_GTQuadTree@@QAEPAXI@Z
+// FUNCTION: SHH 0x10092de0 ??_GTQuadTree@@QAEPAXI@Z // FUNCTION: SHH360 0x827c5c38

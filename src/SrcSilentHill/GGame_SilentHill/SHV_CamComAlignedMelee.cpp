@@ -34,14 +34,14 @@
 
 
 
-TCamComAlignedMelee::TCamComAlignedMelee() : m_horzOffsetDeg(0.0f), m_vertOffsetDeg(0.0f), m_horzRotSpeedDegPerSec(45.0f), m_vertRotSpeedDegPerSec(45.0f), m_farDist(50.0f), m_nearDist(10.0f), m_curDist(0.0f), m_scriptedOffset(0.0f, 0.0f, 0.0f), m_scriptedOffsetInterpSecs(0.0f), m_scriptedOffsetCurTime(0.0f), m_lockedTargetID(0) // FUNCTION: SHH 0x10cf8780
+TCamComAlignedMelee::TCamComAlignedMelee() : m_horzOffsetDeg(0.0f), m_vertOffsetDeg(0.0f), m_horzRotSpeedDegPerSec(45.0f), m_vertRotSpeedDegPerSec(45.0f), m_farDist(50.0f), m_nearDist(10.0f), m_curDist(0.0f), m_scriptedOffset(0.0f, 0.0f, 0.0f), m_scriptedOffsetInterpSecs(0.0f), m_scriptedOffsetCurTime(0.0f), m_lockedTargetID(0) // FUNCTION: SHH 0x10cf8780 // FUNCTION: SHH360 0x82a57850
 {
 }
 
 
 
 
-TCamComAlignedMelee::~TCamComAlignedMelee() // FUNCTION: SHH 0x10cf8880
+TCamComAlignedMelee::~TCamComAlignedMelee() // FUNCTION: SHH 0x10cf8880 // FUNCTION: SHH360 0x82a57608
 {
 }
 
@@ -49,7 +49,7 @@ TCamComAlignedMelee::~TCamComAlignedMelee() // FUNCTION: SHH 0x10cf8880
 
 
 
-void TCamComAlignedMelee::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10cf88a0
+void TCamComAlignedMelee::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10cf88a0 // FUNCTION: SHH360 0x82a57650
 {
 	Parent::Prop_Serialize(pScriptDef);
 }
@@ -58,7 +58,7 @@ void TCamComAlignedMelee::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SH
 
 
 
-void TCamComAlignedMelee::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10cf88c0
+void TCamComAlignedMelee::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10cf88c0 // FUNCTION: SHH360 0x82a58918
 {
 	formatter.XML_Element("OffsetNear", m_relativeOffsetNear, 0, "id");
 	formatter.XML_Element("OffsetFar", m_relativeOffsetFar, 0, "id");
@@ -83,7 +83,7 @@ void TCamComAlignedMelee::XML_Serialize(TXMLPropertyFormatter& formatter) // FUN
 
 
 
-void TCamComAlignedMelee::InterpRelOffsets() // FUNCTION: SHH 0x10cf89c0
+void TCamComAlignedMelee::InterpRelOffsets() // FUNCTION: SHH 0x10cf89c0 // FUNCTION: SHH360 0x82a579b8
 {
 
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
@@ -127,7 +127,7 @@ void TCamComAlignedMelee::InterpRelOffsets() // FUNCTION: SHH 0x10cf89c0
 }
 
 
-void TCamComAlignedMelee::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10cf8e00 // MATCH-PENDING: R17, one code-free statement (line 139) at X360 _d lines 139-142 (no code there; owner ruling 2026-12-11)
+void TCamComAlignedMelee::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10cf8e00 // MATCH-PENDING: R17, one code-free statement (line 139) at X360 _d lines 139-142 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x82a57cc0
 {
 	if (m_pOwner && !m_pOwner->m_bTriggered)
 		return;
@@ -183,14 +183,14 @@ void TCamComAlignedMelee::ModifyCameraData(TCamData& modified, TControlInput& in
 
 
 
-void TCamComAlignedMelee::Trigger() // FUNCTION: SHH 0x10cf91b0
+void TCamComAlignedMelee::Trigger() // FUNCTION: SHH 0x10cf91b0 // FUNCTION: SHH360 0x82a57658
 {
 
 	m_horzOffsetDeg = m_vertOffsetDeg = 0.0f;
 	m_lastScriptedOffset.Zero();
 	m_lockedTargetID = 0;
 }
-void TCamComAlignedMelee::UnTrigger() // FUNCTION: SHH 0x10cf9230
+void TCamComAlignedMelee::UnTrigger() // FUNCTION: SHH 0x10cf9230 // STUB: SHH360 0x82a57f58
 {
 	TCamComInterpPosOverride* pInterpPosOverrideComponent = rtti_cast<TCamComInterpPosOverride>(TGO::GetCameraManager()->GetPrimaryCamera()->FindComponent(0x1d));
 	if (pInterpPosOverrideComponent)
@@ -211,7 +211,7 @@ void TCamComAlignedMelee::UnTrigger() // FUNCTION: SHH 0x10cf9230
 
 		pInterpPosOverrideComponent->SetStartPosAndFoc(outOffsetXform, foc);
 	}
-}void TCamComAlignedMelee::Move(const TVector& offset, float seconds) // FUNCTION: SHH 0x10cf9350
+}void TCamComAlignedMelee::Move(const TVector& offset, float seconds) // FUNCTION: SHH 0x10cf9350 // FUNCTION: SHH360 0x82a57680
 {
 	if (m_scriptedOffsetInterpSecs != 0.0)
 	{
@@ -221,12 +221,12 @@ void TCamComAlignedMelee::UnTrigger() // FUNCTION: SHH 0x10cf9230
 	m_scriptedOffsetInterpSecs = seconds;
 }
 
-void TCamComAlignedMelee::LockTo(int objectID) // FUNCTION: SHH 0x10cf93d0
+void TCamComAlignedMelee::LockTo(int objectID) // FUNCTION: SHH 0x10cf93d0 // FUNCTION: SHH360 0x82a576c8
 {
 	m_lockedTargetID = objectID;
 }
 
-void TCamComAlignedMelee::UnlockTarget() // FUNCTION: SHH 0x10cf93f0
+void TCamComAlignedMelee::UnlockTarget() // FUNCTION: SHH 0x10cf93f0 // FUNCTION: SHH360 0x82a576d0
 {
 	m_lockedTargetID = 0;
 }
@@ -235,7 +235,7 @@ void TCamComAlignedMelee::UnlockTarget() // FUNCTION: SHH 0x10cf93f0
 
 
 
-void TCamComAlignedMelee::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10cf9410
+void TCamComAlignedMelee::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10cf9410 // FUNCTION: SHH360 0x82a580d0
 {
 	dStrings.Add(TColorString(g_colorCyan, "    << ALIGNED MELEE >>"));
 	dStrings.Add(TColorString(g_colorWhite, TString("      horz: %.3f vert: %.3f", m_horzOffsetDeg, m_vertOffsetDeg).GetBufPtr()));
@@ -263,11 +263,11 @@ void TCamComAlignedMelee::GetDebugStrings(TArray<TColorString>& dStrings) // FUN
 
 
 
-// FUNCTION: SHH 0x10cfb0d0 ??_GTCamComAlignedMelee@@UAEPAXI@Z // Body requires reconstruction. 
+// FUNCTION: SHH 0x10cfb0d0 ??_GTCamComAlignedMelee@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a578e8
 
 struct TRTTI;
 
-// FUNCTION: SHH 0x10cfb110 ??$rtti_cast@UTCamComInterpPosOverride@@@@YAPAUTCamComInterpPosOverride@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10cfb110 ??$rtti_cast@UTCamComInterpPosOverride@@@@YAPAUTCamComInterpPosOverride@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82a57948
 template TCamComInterpPosOverride* rtti_cast<TCamComInterpPosOverride>(TRTTI*);
 
 // FUNCTION: SHH 0x10cfa660 static ValidateName

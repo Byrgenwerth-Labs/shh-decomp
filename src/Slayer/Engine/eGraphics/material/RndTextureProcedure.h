@@ -156,7 +156,7 @@ inline TRndDynamicTexture* TRndTextureProcedure::InputMapping::GetTexture()
 
 
 
-inline TRndTextureProcedure::InputMapping& TRndTextureProcedure::GetInputMapping(int index) // FUNCTION: SHH 0x11079840
+inline TRndTextureProcedure::InputMapping& TRndTextureProcedure::GetInputMapping(int index) // FUNCTION: SHH 0x11079840 // FUNCTION: SHH360 0x828909f0
 {
 	ASSERT(index < m_InputMapping.Length());
 	if (index >= m_InputMapping.Length())
@@ -170,7 +170,7 @@ inline TRndTextureProcedure::InputMapping::InputMapping() : procedure(0), output
 }
 
 inline const char* TRndTextureProcedure::XML_GetName() { return "TRndTextureProcedure"; }
-inline const char* TRndTextureProcedure::XML_GetInstName() const // FUNCTION: SHH 0x1106de50
+inline const char* TRndTextureProcedure::XML_GetInstName() const // FUNCTION: SHH 0x1106de50 // FUNCTION: SHH360 0x828836b0
 {
 	return XML_GetName();
 }

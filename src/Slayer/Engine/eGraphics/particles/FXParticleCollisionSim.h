@@ -16,7 +16,7 @@ enum EFXPCollisionAngle
 struct TFXParticleCollisionSim : public TFXParticleSim
 {
 	static float sm_fCollisionDistanceScale;
-	RTTI_DECLARE_NO_ID(TFXParticleCollisionSim, TFXParticleSim) // FUNCTION: SHH 0x11026790 // FUNCTION: SHH 0x110267c0 // FUNCTION: SHH 0x110268e0 // FUNCTION: SHH 0x11026910
+	RTTI_DECLARE_NO_ID(TFXParticleCollisionSim, TFXParticleSim) // FUNCTION: SHH 0x11026790 // FUNCTION: SHH 0x110267c0 // FUNCTION: SHH 0x110268e0 // FUNCTION: SHH 0x11026910 // FUNCTION: SHH360 0x8284d3e0 // FUNCTION: SHH360 0x8284d418 // FUNCTION: SHH360 0x8284d4a8 // FUNCTION: SHH360 0x8284d198
 private:
 	int m_nVersion;
 public:
@@ -33,7 +33,7 @@ public:
 	virtual void BindCollisionProps(int& nCollisionAngle, float& fRebound, int& nSampleRate, int& aPhysObj);
 	virtual EFXPCollisionAngle GetCollisionAngle();
 	virtual bool Simulate(TParticle* pParticle);
-	virtual int GetClassID() { return 0; } // FUNCTION: SHH 0x11026930
+	virtual int GetClassID() { return 0; } // FUNCTION: SHH 0x11026930 // FUNCTION: SHH360 0x8284d1a8
 	virtual void Serialize(TArchive& aArchive);
 
 

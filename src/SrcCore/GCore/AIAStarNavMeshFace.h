@@ -19,8 +19,8 @@ struct TAIAStarGetNeighborCallback;
 
 struct TAIAStarNodeNavMeshFace : public TAIAStarNodeBase
 {
-	TAIAStarNodeNavMeshFace() : m_bActive(false), m_FaceNode(), m_Flags(0) {} // FUNCTION: SHH 0x105de3c0
-	virtual ~TAIAStarNodeNavMeshFace() {} // FUNCTION: SHH 0x105de4a0
+	TAIAStarNodeNavMeshFace() : m_bActive(false), m_FaceNode(), m_Flags(0) {} // FUNCTION: SHH 0x105de3c0 // FUNCTION: SHH360 0x825b7688
+	virtual ~TAIAStarNodeNavMeshFace() {} // FUNCTION: SHH 0x105de4a0 // FUNCTION: SHH360 0x825b76e8
 	void Set(TNMFaceLocater& faceNode);
 	void Reset();
 	bool m_bActive; /* +0x020 */
@@ -91,7 +91,7 @@ struct TAIAStarStorageNavMeshFace : public TAIAStarStorageLinkedList<TAIAStarNod
 {
 	static const unsigned int s_nodeCacheSize = 64;
 	void InitAStarStoragePlanner(TAIAStarNavMeshFace* pAStarNM);
-	TAIAStarStorageNavMeshFace() : m_pMap(0), m_iNextFreeNode(0) { ReserveCache(s_nodeCacheSize); } // FUNCTION: SHH 0x106a5bb0
+	TAIAStarStorageNavMeshFace() : m_pMap(0), m_iNextFreeNode(0) { ReserveCache(s_nodeCacheSize); } // FUNCTION: SHH 0x106a5bb0 // FUNCTION: SHH360 0x82647810
 	virtual TAIAStarNodeNavMeshFace* CreateAStarNode(unsigned int AStarNodeID);
 	virtual void DestroyAStarNode(TAIAStarNodeNavMeshFace* pAStarNode);
 	void SetMap(TAIAStarMapNavMeshFace* pMap) { m_pMap = pMap; }
@@ -112,7 +112,7 @@ struct TAIAStarMapNavMeshFaceStraightPath : public TAIAStarMapNavMeshFace
 
 struct TAIAStarGoalNavMeshFaceStraightPath : public TAIAStarGoalNavMeshFace
 {
-	TAIAStarGoalNavMeshFaceStraightPath() : m_nStartNodeID(0) { m_vStart.Zero(); m_vEnd.Zero(); } // FUNCTION: SHH 0x106aaa00
+	TAIAStarGoalNavMeshFaceStraightPath() : m_nStartNodeID(0) { m_vStart.Zero(); m_vEnd.Zero(); } // FUNCTION: SHH 0x106aaa00 // FUNCTION: SHH360 0x82647e90
 	void Initialize(TAIAStarMapNavMeshFace* pMap, const TVector& vStart, const TVector& vEnd, int nStartNodeID, int nEndNodeID)
 	{
 		m_pMap = pMap;

@@ -237,6 +237,6 @@ private:
 
 
 #include "../../../Standard/StdAssert.h"
-inline TRndTexture* TRndDisplayManager::GetBlurredBackBuffer(unsigned int band) { ASSERT(band < RND_MAX_BLURRED_BACKBUFFER_BANDS); ASSERT(s_bBlurredBandsInitialized); return m_pBlurredBackBufferBands[band]; } // FUNCTION: SHH 0x110c5340
+inline TRndTexture* TRndDisplayManager::GetBlurredBackBuffer(unsigned int band) { ASSERT(band < RND_MAX_BLURRED_BACKBUFFER_BANDS); ASSERT(s_bBlurredBandsInitialized); return m_pBlurredBackBufferBands[band]; } // FUNCTION: SHH 0x110c5340 // STUB: SHH360 0x828ec940
 
 #endif

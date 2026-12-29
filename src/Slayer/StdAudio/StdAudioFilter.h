@@ -121,7 +121,7 @@ struct StdAudioTrimmer : public StdAudioEmitter
 	StdAudioTrimmer();
 
 	virtual ~StdAudioTrimmer();
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c645d0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c645d0 // FUNCTION: SHH360 0x82bdb818
 	static const char* XML_GetName() { return "StdAudioTrimmer"; }
 	virtual SA_ERROR CreatePossessions();
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);

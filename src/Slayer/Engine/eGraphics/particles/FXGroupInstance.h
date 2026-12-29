@@ -147,7 +147,7 @@ struct TParticleGroupAssetTrack
 };
 
 inline void TFXGroupInstance::SetGroupID(TIDString id) { m_id = id; }
-inline TIDString TFXGroupInstance::GetGroupID() { return m_id; } // FUNCTION: SHH 0x10740530
+inline TIDString TFXGroupInstance::GetGroupID() { return m_id; } // FUNCTION: SHH 0x10740530 // FUNCTION: SHH360 0x826b0550
 inline float TFXGroupInstance::GetBoundSphereRadius() { return m_boundSphere.m_radius; }
 inline void TFXGroupInstance::Enable(bool bEnabled) { m_bEnabled = bEnabled; }
 inline int TFXGroupInstance::GetInstanceCount() { return m_dInstanceArray.Length(); }

@@ -57,7 +57,7 @@ TResource<TRndMaterial> TRndFont::s_pMaterial;
 // GLOBAL: SHH 0x11900774
 int TRndFont::s_currentRenderList = -1;
 TRndFont* TRndFont::s_lastFont;
-inline bool TRndFont::TUnicodeMap::InitASCIIMap(unsigned char (&asciiMap)[128]) const // FUNCTION: SHH 0x10fdee00
+inline bool TRndFont::TUnicodeMap::InitASCIIMap(unsigned char (&asciiMap)[128]) const // FUNCTION: SHH 0x10fdee00 // FUNCTION: SHH360 0x8281e9e8
 {
 	std::fill(asciiMap, asciiMap + TRndFont::m_asciiMapSize, 0);
 	int count = 0;
@@ -76,7 +76,7 @@ inline bool TRndFont::TUnicodeMap::InitASCIIMap(unsigned char (&asciiMap)[128]) 
 }
 
 
-inline int TRndFont::TUnicodeMap::Lookup(unsigned short c) const // FUNCTION: SHH 0x10fded20
+inline int TRndFont::TUnicodeMap::Lookup(unsigned short c) const // FUNCTION: SHH 0x10fded20 // FUNCTION: SHH360 0x8281f0c0
 {
 	const TUnicodeMapRec* i = std::lower_bound(m_map.Begin(), m_map.End(), TUnicodeMapRec(c, 0));
 	if (m_map.End() != i && i->unicode == c)
@@ -90,7 +90,7 @@ inline int TRndFont::TUnicodeMap::Lookup(unsigned short c) const // FUNCTION: SH
 
 
 
-inline TRndFont::TUnicodeMap::TUnicodeMap(int numChars) // FUNCTION: SHH 0x10fdf110
+inline TRndFont::TUnicodeMap::TUnicodeMap(int numChars) // FUNCTION: SHH 0x10fdf110 // FUNCTION: SHH360 0x82824718
 {
 	m_refCounter = 1;
 	m_map.Reserve(numChars);
@@ -108,7 +108,7 @@ inline TRndFont::TUnicodeMap::TUnicodeMap(int numChars) // FUNCTION: SHH 0x10fdf
 
 
 
-inline void TRndFont::TUnicodeMap::RemapLowerToUpperCase() // FUNCTION: SHH 0x10fdf220
+inline void TRndFont::TUnicodeMap::RemapLowerToUpperCase() // FUNCTION: SHH 0x10fdf220 // FUNCTION: SHH360 0x82824510
 {
 	static const unsigned short s_pRemap[][2] =
 	{
@@ -240,7 +240,7 @@ inline TUnicodeMapFactory::~TUnicodeMapFactory() // FUNCTION: SHH 0x10fdf740
 
 
 
-TRndFont::TNormalizedCharCoords::TNormalizedCharCoords(const TCharCoords& c, int imageWidth, int imageHeight) // FUNCTION: SHH 0x10fdc480
+TRndFont::TNormalizedCharCoords::TNormalizedCharCoords(const TCharCoords& c, int imageWidth, int imageHeight) // FUNCTION: SHH 0x10fdc480 // FUNCTION: SHH360 0x8281aab8
 {
 	coords[0] = (static_cast<float>(c[0]) + 0.5f) / static_cast<float>(imageWidth);
 	coords[1] = (static_cast<float>(c[1]) + 0.5f) / static_cast<float>(imageHeight);
@@ -253,7 +253,7 @@ TRndFont::TNormalizedCharCoords::TNormalizedCharCoords(const TCharCoords& c, int
 }
 
 
-int TRndFont::UnicodeCharLookup(unsigned short c) const // FUNCTION: SHH 0x10fdc6b0
+int TRndFont::UnicodeCharLookup(unsigned short c) const // FUNCTION: SHH 0x10fdc6b0 // FUNCTION: SHH360 0x8281f2c8
 {
 	if (m_unicodeMap)
 		return m_unicodeMap->Lookup(c);
@@ -262,7 +262,7 @@ int TRndFont::UnicodeCharLookup(unsigned short c) const // FUNCTION: SHH 0x10fdc
 
 
 
-void TRndFont::Set(TResource<TRndTexture>& pTexture, float kerning, float masterScale, unsigned int id, int numChars, int charWidth, int charHeight, int numCharsPerLine) // FUNCTION: SHH 0x10fdc6e0
+void TRndFont::Set(TResource<TRndTexture>& pTexture, float kerning, float masterScale, unsigned int id, int numChars, int charWidth, int charHeight, int numCharsPerLine) // FUNCTION: SHH 0x10fdc6e0 // FUNCTION: SHH360 0x82824950
 {
 	if (!pTexture.IsPtrValid())
 		return;
@@ -298,7 +298,7 @@ void TRndFont::Set(TResource<TRndTexture>& pTexture, float kerning, float master
 
 
 
-void TRndFont::Set(TResource<TRndTexture>& pTexture, float kerning, float masterScale, unsigned int id, int numChars, int charWidth, int charHeight, TCharCoords* characterUV, const unsigned short* characterMap) // FUNCTION: SHH 0x10fdc970
+void TRndFont::Set(TResource<TRndTexture>& pTexture, float kerning, float masterScale, unsigned int id, int numChars, int charWidth, int charHeight, TCharCoords* characterUV, const unsigned short* characterMap) // FUNCTION: SHH 0x10fdc970 // FUNCTION: SHH360 0x82824b08
 {
 	if (!m_pTexture.IsPtrValid()) // Retail tests the current texture before assigning the supplied one.
 		return;
@@ -329,7 +329,7 @@ void TRndFont::Set(TResource<TRndTexture>& pTexture, float kerning, float master
 	s_fonts.Add(this);
 }
 
-TRndFont::~TRndFont() // FUNCTION: SHH 0x10fdcbb0
+TRndFont::~TRndFont() // FUNCTION: SHH 0x10fdcbb0 // FUNCTION: SHH360 0x8281f2e0
 {
 	if (m_unicodeMap)
 		gpUnicodeMapFactory->DestroyUnicodeMap(m_unicodeMap);
@@ -339,7 +339,7 @@ TRndFont::~TRndFont() // FUNCTION: SHH 0x10fdcbb0
 
 
 
-inline void TRndFont::CreateFontMaterial() // FUNCTION: SHH 0x10fdf830
+inline void TRndFont::CreateFontMaterial() // FUNCTION: SHH 0x10fdf830 // STUB: SHH360 0x8281c520
 {
 	if (!s_pMaterial.IsPtrValid())
 	{
@@ -361,7 +361,7 @@ inline void TRndFont::CreateFontMaterial() // FUNCTION: SHH 0x10fdf830
 
 
 
-void TRndFont::Init() // FUNCTION: SHH 0x10fdccd0
+void TRndFont::Init() // FUNCTION: SHH 0x10fdccd0 // FUNCTION: SHH360 0x82825f48
 {
 	gpUnicodeMapFactory = new TUnicodeMapFactory;
 	if (s_defaultFont)
@@ -375,7 +375,7 @@ void TRndFont::Init() // FUNCTION: SHH 0x10fdccd0
 
 }
 
-void TRndFont::ShutDown() // FUNCTION: SHH 0x10fdcdc0
+void TRndFont::ShutDown() // FUNCTION: SHH 0x10fdcdc0 // FUNCTION: SHH360 0x8281f540
 {
 	s_pMaterial.Free(false);
 	if (s_defaultFont)
@@ -391,7 +391,7 @@ void TRndFont::ShutDown() // FUNCTION: SHH 0x10fdcdc0
 }
 
 
-TRndFont::TRndFont(TResource<TRndTexture>& pTexture, float kerning, float masterScale, int numChars, int charWidth, int charHeight, int numCharsPerLine) // FUNCTION: SHH 0x10fdce90 // Font construction needs the retail material helper and initializer frame.
+TRndFont::TRndFont(TResource<TRndTexture>& pTexture, float kerning, float masterScale, int numChars, int charWidth, int charHeight, int numCharsPerLine) // FUNCTION: SHH 0x10fdce90 // Font construction needs the retail material helper and initializer frame. // STUB: SHH360 0x82824c78
 {
 	CreateFontMaterial();
 	Set(pTexture, kerning, masterScale, s_fonts.Length(), numChars, charWidth, charHeight, numCharsPerLine);
@@ -399,7 +399,7 @@ TRndFont::TRndFont(TResource<TRndTexture>& pTexture, float kerning, float master
 }
 
 
-TRndFont::TRndFont(TResource<TRndTexture>& pTexture, const char* pFilename, float masterScale) // FUNCTION: SHH 0x10fdcf40
+TRndFont::TRndFont(TResource<TRndTexture>& pTexture, const char* pFilename, float masterScale) // FUNCTION: SHH 0x10fdcf40 // STUB: SHH360 0x82824ee0
 {
 
 	TTextReaderParams textparams(" ", "", " ", "");
@@ -473,7 +473,7 @@ TRndFont::TRndFont(TResource<TRndTexture>& pTexture, const char* pFilename, floa
 }
 
 
-void TRndFont::DestroyDefault() // FUNCTION: SHH 0x10fdd9e0
+void TRndFont::DestroyDefault() // FUNCTION: SHH 0x10fdd9e0 // FUNCTION: SHH360 0x8281f410
 {
 	if (s_defaultFont)
 	{
@@ -484,12 +484,12 @@ void TRndFont::DestroyDefault() // FUNCTION: SHH 0x10fdd9e0
 }
 
 
-TRndFont* TRndFont::CreateDefault(TResource<TRndTexture>& pTexture) // FUNCTION: SHH 0x10fdda50
+TRndFont* TRndFont::CreateDefault(TResource<TRndTexture>& pTexture) // FUNCTION: SHH 0x10fdda50 // FUNCTION: SHH360 0x82825768
 {
 	return new TRndFont(pTexture, 0.0f, 1.0f, DEFAULT_FONT_NUM_CHARS, DEFAULT_FONT_CHAR_WIDTH, DEFAULT_FONT_CHAR_HEIGHT, DEFAULT_FONT_CHARS_PER_LINE);
 }
 
-void TRndFont::LoadSelectDefault() // FUNCTION: SHH 0x10fddae0
+void TRndFont::LoadSelectDefault() // FUNCTION: SHH 0x10fddae0 // FUNCTION: SHH360 0x82826010
 {
 	SetFont(0);
 }
@@ -513,7 +513,7 @@ void TRndFont::LoadSelectDefault() // FUNCTION: SHH 0x10fddae0
 
 
 
-bool TRndFont::SetFont(void* fontHandle) // FUNCTION: SHH 0x10fddaf0
+bool TRndFont::SetFont(void* fontHandle) // FUNCTION: SHH 0x10fddaf0 // FUNCTION: SHH360 0x828257f0
 {
 	if (fontHandle)
 	{
@@ -543,7 +543,7 @@ bool TRndFont::SetFont(void* fontHandle) // FUNCTION: SHH 0x10fddaf0
 
 
 
-bool TRndFont::SetDefault(void* fontHandle) // FUNCTION: SHH 0x10fddd40
+bool TRndFont::SetDefault(void* fontHandle) // FUNCTION: SHH 0x10fddd40 // FUNCTION: SHH360 0x8281ac78
 {
 	s_defaultFont = static_cast<TRndFont*>(fontHandle);
 	return true;
@@ -551,7 +551,7 @@ bool TRndFont::SetDefault(void* fontHandle) // FUNCTION: SHH 0x10fddd40
 }
 
 
-float TRndFont::GetDesiredScaleX(void* fontHandle, int desiredCharWidth) // FUNCTION: SHH 0x10fddd50
+float TRndFont::GetDesiredScaleX(void* fontHandle, int desiredCharWidth) // FUNCTION: SHH 0x10fddd50 // FUNCTION: SHH360 0x82825960
 {
 	if (!fontHandle)
 	{
@@ -568,7 +568,7 @@ float TRndFont::GetDesiredScaleX(void* fontHandle, int desiredCharWidth) // FUNC
 
 }
 
-float TRndFont::GetDesiredScaleY(void* fontHandle, int desiredCharHeight) // FUNCTION: SHH 0x10fdddc0
+float TRndFont::GetDesiredScaleY(void* fontHandle, int desiredCharHeight) // FUNCTION: SHH 0x10fdddc0 // FUNCTION: SHH360 0x828259e8
 {
 	if (!fontHandle)
 	{
@@ -584,7 +584,7 @@ float TRndFont::GetDesiredScaleY(void* fontHandle, int desiredCharHeight) // FUN
 }
 
 
-float TRndFont::GetHeight(void* fontHandle, float scaleY) // FUNCTION: SHH 0x10fdde30
+float TRndFont::GetHeight(void* fontHandle, float scaleY) // FUNCTION: SHH 0x10fdde30 // FUNCTION: SHH360 0x82825a70
 {
 	if (!fontHandle)
 	{
@@ -599,7 +599,7 @@ float TRndFont::GetHeight(void* fontHandle, float scaleY) // FUNCTION: SHH 0x10f
 }
 
 
-float TRndFont::GetStringWidth(void* fontHandle, const unsigned short* string, float scaleX) // FUNCTION: SHH 0x10fdde80
+float TRndFont::GetStringWidth(void* fontHandle, const unsigned short* string, float scaleX) // FUNCTION: SHH 0x10fdde80 // FUNCTION: SHH360 0x82825ae8
 {
 	if (!fontHandle)
 	{
@@ -625,7 +625,7 @@ float TRndFont::GetStringWidth(void* fontHandle, const unsigned short* string, f
 
 }
 
-float TRndFont::GetASCIIStringWidth(void* fontHandle, const char* string, float scaleX) // FUNCTION: SHH 0x10fddfa0
+float TRndFont::GetASCIIStringWidth(void* fontHandle, const char* string, float scaleX) // FUNCTION: SHH 0x10fddfa0 // FUNCTION: SHH360 0x82825c68
 {
 	if (!fontHandle)
 	{
@@ -666,7 +666,7 @@ namespace
 }
 
 template <class T>
-inline bool TRndFont::RenderString(const TVector2& position, const T* string, const TColor& color, float scaleX, float scaleY, int nChars, eRndCoordSystem coordSystem, int renderList) // FUNCTION: SHH 0x10fe1300 // FUNCTION: SHH 0x10fe1b70
+inline bool TRndFont::RenderString(const TVector2& position, const T* string, const TColor& color, float scaleX, float scaleY, int nChars, eRndCoordSystem coordSystem, int renderList) // FUNCTION: SHH 0x10fe1300 // FUNCTION: SHH 0x10fe1b70 // STUB: SHH360 0x8281f618 // STUB: SHH360 0x82820288
 {
 	// Static font drawing can dispatch through a null current font.
 	if (!this)
@@ -759,13 +759,13 @@ inline bool TRndFont::RenderString(const TVector2& position, const T* string, co
 
 
 
-bool TRndFont::DrawString(float x, float y, const unsigned short* string, const TColor& color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde0c0
+bool TRndFont::DrawString(float x, float y, const unsigned short* string, const TColor& color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde0c0 // STUB: SHH360 0x82821058
 {
 	return s_currentFont->RenderString(TVector2(x, y), string, color, scaleX, scaleY, nChars, RND2DCOORD_VIRTUAL, renderList);
 }
 
 
-bool TRndFont::DrawStringList(float x, float y, int yDelta, const unsigned short** string, int nString, TColor color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde110
+bool TRndFont::DrawStringList(float x, float y, int yDelta, const unsigned short** string, int nString, TColor color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde110 // STUB: SHH360 0x82821cc8
 {
 	for (int i = 0; i < nString; ++i)
 	{
@@ -776,13 +776,13 @@ bool TRndFont::DrawStringList(float x, float y, int yDelta, const unsigned short
 }
 
 
-bool TRndFont::DrawASCIIString(float x, float y, const char* string, const TColor& color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde190
+bool TRndFont::DrawASCIIString(float x, float y, const char* string, const TColor& color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde190 // STUB: SHH360 0x82821d68
 {
 	return s_currentFont->RenderString(TVector2(x, y), string, color, scaleX, scaleY, nChars, RND2DCOORD_VIRTUAL, renderList);
 }
 
 
-bool TRndFont::DrawASCIIStringList(float x, float y, int yDelta, const char** string, int nString, TColor color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde1e0
+bool TRndFont::DrawASCIIStringList(float x, float y, int yDelta, const char** string, int nString, TColor color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde1e0 // STUB: SHH360 0x828229e0
 {
 	for (int i = 0; i < nString; ++i)
 	{
@@ -795,13 +795,13 @@ bool TRndFont::DrawASCIIStringList(float x, float y, int yDelta, const char** st
 
 
 
-bool TRndFont::DrawStringAbsolute(float x, float y, const unsigned short* string, const TColor& color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde260
+bool TRndFont::DrawStringAbsolute(float x, float y, const unsigned short* string, const TColor& color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde260 // STUB: SHH360 0x82822a80
 {
 	return s_currentFont->RenderString(TVector2(x, y), string, color, scaleX, scaleY, nChars, RND2DCOORD_ABSOLUTE, renderList);
 }
 
 
-bool TRndFont::DrawStringAbsoluteList(float x, float y, int yDelta, const unsigned short** string, int nString, TColor color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde2b0
+bool TRndFont::DrawStringAbsoluteList(float x, float y, int yDelta, const unsigned short** string, int nString, TColor color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde2b0 // STUB: SHH360 0x828236f0
 {
 	for (int i = 0; i < nString; ++i)
 	{
@@ -812,13 +812,13 @@ bool TRndFont::DrawStringAbsoluteList(float x, float y, int yDelta, const unsign
 }
 
 
-bool TRndFont::DrawASCIIStringAbsolute(float x, float y, const char* string, const TColor& color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde330
+bool TRndFont::DrawASCIIStringAbsolute(float x, float y, const char* string, const TColor& color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde330 // STUB: SHH360 0x82823790
 {
 	return s_currentFont->RenderString(TVector2(x, y), string, color, scaleX, scaleY, nChars, RND2DCOORD_ABSOLUTE, renderList);
 }
 
 
-bool TRndFont::DrawASCIIStringAbsoluteList(float x, float y, int yDelta, const char** string, int nString, TColor color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde380
+bool TRndFont::DrawASCIIStringAbsoluteList(float x, float y, int yDelta, const char** string, int nString, TColor color, float scaleX, float scaleY, int nChars, int renderList) // FUNCTION: SHH 0x10fde380 // STUB: SHH360 0x82824408
 {
 	for (int i = 0; i < nString; ++i)
 	{
@@ -831,7 +831,7 @@ bool TRndFont::DrawASCIIStringAbsoluteList(float x, float y, int yDelta, const c
 
 
 
-void TRndFont::DebugText3D(TRndCamera* pCamera, int nMessages, const char** messages, const TVector& position, const TRGBA& color) // FUNCTION: SHH 0x10fde400
+void TRndFont::DebugText3D(TRndCamera* pCamera, int nMessages, const char** messages, const TVector& position, const TRGBA& color) // FUNCTION: SHH 0x10fde400 // STUB: SHH360 0x82825df0
 {
 	TVector2 screenPos;
 	if (pCamera->ProjectWorld2Screen(screenPos, position, false))
@@ -907,71 +907,71 @@ void TRndFont::DebugText3D(TRndCamera* pCamera, int nMessages, const char** mess
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10fe19c0 ??_ETRndVisualHint@@UAEPAXI@Z
-// FUNCTION: SHH 0x10fe2100 ??_G?$TArray@UTNormalizedCharCoords@TRndFont@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10fe19c0 ??_ETRndVisualHint@@UAEPAXI@Z // FUNCTION: SHH360 0x8281a998
+// FUNCTION: SHH 0x10fe2100 ??_G?$TArray@UTNormalizedCharCoords@TRndFont@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8281cde8
 // FUNCTION: SHH 0x10fe2140 ??_G?$TArray@UTUnicodeMapRec@?A0x504ec43a@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10fe2180 ??_E?$TArray@PAUTUnicodeMap@TRndFont@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10fe21c0 ??_E?$TArray@UTCharCoords@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10fe4f40 ??_E?$TArray@PAUTRndFont@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10fe2180 ??_E?$TArray@PAUTUnicodeMap@TRndFont@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8281cf28
+// FUNCTION: SHH 0x10fe21c0 ??_E?$TArray@UTCharCoords@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8281cf78
+// FUNCTION: SHH 0x10fe4f40 ??_E?$TArray@PAUTRndFont@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8281ce88
 
-// FUNCTION: SHH 0x10fdf9e0 ?SetNumTextures@TRndMaterial@@QAEXG@Z
-// FUNCTION: SHH 0x10fdfbc0
-// FUNCTION: SHH 0x10fdfd00
-// FUNCTION: SHH 0x10fdffa0 ??0?$TArray@UTNormalizedCharCoords@TRndFont@@@@QAE@XZ
-// FUNCTION: SHH 0x10fe0020 ??1?$TArray@UTNormalizedCharCoords@TRndFont@@@@UAE@XZ
-// FUNCTION: SHH 0x10fe0130 ?OnHeapSwitch@?$TArray@UTNormalizedCharCoords@TRndFont@@@@UAEXXZ
-// FUNCTION: SHH 0x10fe0170 ?OnHeapReset@?$TArray@UTNormalizedCharCoords@TRndFont@@@@UAEXXZ
-// FUNCTION: SHH 0x10fe0250 ?Add@?$TArray@UTNormalizedCharCoords@TRndFont@@@@QAEHABUTNormalizedCharCoords@TRndFont@@@Z
-// FUNCTION: SHH 0x10fe03d0 ?Add@?$TArray@PAUTRndFont@@@@QAEHABQAUTRndFont@@@Z
-// FUNCTION: SHH 0x10fe0530 ?SetAllocLength@?$TArray@PAUTRndFont@@@@QAEXH@Z
-// FUNCTION: SHH 0x10fe06e0 ?SetAllocLengthAndClear@?$TArray@PAUTRndFont@@@@QAEXH@Z
+// FUNCTION: SHH 0x10fdf9e0 ?SetNumTextures@TRndMaterial@@QAEXG@Z // FUNCTION: SHH360 0x8281c3a8
+// FUNCTION: SHH 0x10fdfbc0 // STUB: SHH360 0x8281ba48
+// FUNCTION: SHH 0x10fdfd00 // STUB: SHH360 0x8281c6c0
+// FUNCTION: SHH 0x10fdffa0 ??0?$TArray@UTNormalizedCharCoords@TRndFont@@@@QAE@XZ // FUNCTION: SHH360 0x8281ac98
+// FUNCTION: SHH 0x10fe0020 ??1?$TArray@UTNormalizedCharCoords@TRndFont@@@@UAE@XZ // FUNCTION: SHH360 0x8281c810
+// FUNCTION: SHH 0x10fe0130 ?OnHeapSwitch@?$TArray@UTNormalizedCharCoords@TRndFont@@@@UAEXXZ // FUNCTION: SHH360 0x8281acf0
+// FUNCTION: SHH 0x10fe0170 ?OnHeapReset@?$TArray@UTNormalizedCharCoords@TRndFont@@@@UAEXXZ // FUNCTION: SHH360 0x8281c888
+// FUNCTION: SHH 0x10fe0250 ?Add@?$TArray@UTNormalizedCharCoords@TRndFont@@@@QAEHABUTNormalizedCharCoords@TRndFont@@@Z // FUNCTION: SHH360 0x8281eb70
+// FUNCTION: SHH 0x10fe03d0 ?Add@?$TArray@PAUTRndFont@@@@QAEHABQAUTRndFont@@@Z // FUNCTION: SHH360 0x8281ec80
+// FUNCTION: SHH 0x10fe0530 ?SetAllocLength@?$TArray@PAUTRndFont@@@@QAEXH@Z // FUNCTION: SHH360 0x8281da78
+// FUNCTION: SHH 0x10fe06e0 ?SetAllocLengthAndClear@?$TArray@PAUTRndFont@@@@QAEXH@Z // FUNCTION: SHH360 0x8281cab0
 template void TArray<TRndFont*>::SetAllocLengthAndClear(int);
-// FUNCTION: SHH 0x10fe0ba0 ??0?$TArray@PAUTUnicodeMap@TRndFont@@@@QAE@XZ
-// FUNCTION: SHH 0x10fe0c20 ??1?$TArray@PAUTUnicodeMap@TRndFont@@@@UAE@XZ
-// FUNCTION: SHH 0x10fe0d10 ?OnHeapSwitch@?$TArray@PAUTUnicodeMap@TRndFont@@@@UAEXXZ
-// FUNCTION: SHH 0x10fe0d50 ?OnHeapReset@?$TArray@PAUTUnicodeMap@TRndFont@@@@UAEXXZ
-// FUNCTION: SHH 0x10fe0e10 ?Add@?$TArray@PAUTUnicodeMap@TRndFont@@@@QAEHABQAUTUnicodeMap@TRndFont@@@Z
-// FUNCTION: SHH 0x10fe0f70 ??1?$TArray@UTCharCoords@@@@UAE@XZ
+// FUNCTION: SHH 0x10fe0ba0 ??0?$TArray@PAUTUnicodeMap@TRndFont@@@@QAE@XZ // FUNCTION: SHH360 0x8281aee8
+// FUNCTION: SHH 0x10fe0c20 ??1?$TArray@PAUTUnicodeMap@TRndFont@@@@UAE@XZ // FUNCTION: SHH360 0x8281cc28
+// FUNCTION: SHH 0x10fe0d10 ?OnHeapSwitch@?$TArray@PAUTUnicodeMap@TRndFont@@@@UAEXXZ // FUNCTION: SHH360 0x8281af40
+// FUNCTION: SHH 0x10fe0d50 ?OnHeapReset@?$TArray@PAUTUnicodeMap@TRndFont@@@@UAEXXZ // FUNCTION: SHH360 0x8281cca0
+// FUNCTION: SHH 0x10fe0e10 ?Add@?$TArray@PAUTUnicodeMap@TRndFont@@@@QAEHABQAUTUnicodeMap@TRndFont@@@Z // FUNCTION: SHH360 0x8281ee40
+// FUNCTION: SHH 0x10fe0f70 ??1?$TArray@UTCharCoords@@@@UAE@XZ // FUNCTION: SHH360 0x8281cd08
 template TArray<TCharCoords>::~TArray();
-// FUNCTION: SHH 0x10fe1080 ?OnHeapSwitch@?$TArray@UTCharCoords@@@@UAEXXZ
+// FUNCTION: SHH 0x10fe1080 ?OnHeapSwitch@?$TArray@UTCharCoords@@@@UAEXXZ // FUNCTION: SHH360 0x8281afe0
 template void TArray<TCharCoords>::OnHeapSwitch();
-// FUNCTION: SHH 0x10fe10c0 ?OnHeapReset@?$TArray@UTCharCoords@@@@UAEXXZ
+// FUNCTION: SHH 0x10fe10c0 ?OnHeapReset@?$TArray@UTCharCoords@@@@UAEXXZ // FUNCTION: SHH360 0x8281cd80
 template void TArray<TCharCoords>::OnHeapReset();
-// FUNCTION: SHH 0x10fe11a0 ?Add@?$TArray@UTCharCoords@@@@QAEHABUTCharCoords@@@Z
+// FUNCTION: SHH 0x10fe11a0 ?Add@?$TArray@UTCharCoords@@@@QAEHABUTCharCoords@@@Z // STUB: SHH360 0x8281ef38
 template int TArray<TCharCoords>::Add(const TCharCoords&);
-// FUNCTION: SHH 0x10fe1880 ?SetTextureOverride@TRndImm@@SAXAAU?$TResource@UTRndTexture@@@@@Z
-// FUNCTION: SHH 0x10fe19a0 ?Duplicate@TRndVisualHint@@UAEPAU1@XZ
-// FUNCTION: SHH 0x10fe1a00 ?Duplicate@TRndVisualHintP_Texture@@UAEPAUTRndVisualHint@@XZ
-// FUNCTION: SHH 0x10fe1ab0 ?Duplicate@TRndVisualHintT_Texture@@UAEPAUTRndVisualHint@@XZ
-// FUNCTION: SHH 0x10fe2200 ?At@?$TArray@UTNormalizedCharCoords@TRndFont@@@@QBEABUTNormalizedCharCoords@TRndFont@@H@Z
-// FUNCTION: SHH 0x10fe22f0 ?SetAllocLength@?$TArray@UTNormalizedCharCoords@TRndFont@@@@QAEXH@Z
-// FUNCTION: SHH 0x10fe2540 ?Expand@?$TArray@UTNormalizedCharCoords@TRndFont@@@@AAEXH@Z
-// FUNCTION: SHH 0x10fe25e0 ?MoveToNewBuffer@?$TArray@UTNormalizedCharCoords@TRndFont@@@@AAEXXZ
-// FUNCTION: SHH 0x10fe26d0 ?Erase@?$TArray@PAUTRndFont@@@@QAEXPAPAUTRndFont@@0@Z
-// FUNCTION: SHH 0x10fe27b0 ?Expand@?$TArray@PAUTRndFont@@@@AAEXH@Z
-// FUNCTION: SHH 0x10fe2850 ?Allocate@?$TArray@PAUTRndFont@@@@CAPAPAUTRndFont@@H@Z
-// FUNCTION: SHH 0x10fe28a0 ?MoveToNewBuffer@?$TArray@PAUTRndFont@@@@AAEXXZ
-// FUNCTION: SHH 0x10fe2dd0 ?At@?$TArray@PAUTUnicodeMap@TRndFont@@@@QAEAAPAUTUnicodeMap@TRndFont@@H@Z
-// FUNCTION: SHH 0x10fe2ec0 ?Erase@?$TArray@PAUTUnicodeMap@TRndFont@@@@QAEXPAPAUTUnicodeMap@TRndFont@@0@Z
-// FUNCTION: SHH 0x10fe2fa0 ?Expand@?$TArray@PAUTUnicodeMap@TRndFont@@@@AAEXH@Z
-// FUNCTION: SHH 0x10fe3040 ?MoveToNewBuffer@?$TArray@PAUTUnicodeMap@TRndFont@@@@AAEXXZ
-// FUNCTION: SHH 0x10fe30f0 ?At@?$TArray@UTCharCoords@@@@QAEAAUTCharCoords@@H@Z
+// FUNCTION: SHH 0x10fe1880 ?SetTextureOverride@TRndImm@@SAXAAU?$TResource@UTRndTexture@@@@@Z // STUB: SHH360 0x8281b9a8
+// FUNCTION: SHH 0x10fe19a0 ?Duplicate@TRndVisualHint@@UAEPAU1@XZ // FUNCTION: SHH360 0x8281a980
+// FUNCTION: SHH 0x10fe1a00 ?Duplicate@TRndVisualHintP_Texture@@UAEPAUTRndVisualHint@@XZ // FUNCTION: SHH360 0x8281b830
+// FUNCTION: SHH 0x10fe1ab0 ?Duplicate@TRndVisualHintT_Texture@@UAEPAUTRndVisualHint@@XZ // FUNCTION: SHH360 0x8281b8e0
+// FUNCTION: SHH 0x10fe2200 ?At@?$TArray@UTNormalizedCharCoords@TRndFont@@@@QBEABUTNormalizedCharCoords@TRndFont@@H@Z // FUNCTION: SHH360 0x8281b080
+// FUNCTION: SHH 0x10fe22f0 ?SetAllocLength@?$TArray@UTNormalizedCharCoords@TRndFont@@@@QAEXH@Z // FUNCTION: SHH360 0x8281dbd0
+// FUNCTION: SHH 0x10fe2540 ?Expand@?$TArray@UTNormalizedCharCoords@TRndFont@@@@AAEXH@Z // STUB: SHH360 0x8281dd38
+// FUNCTION: SHH 0x10fe25e0 ?MoveToNewBuffer@?$TArray@UTNormalizedCharCoords@TRndFont@@@@AAEXXZ // FUNCTION: SHH360 0x8281dde0
+// FUNCTION: SHH 0x10fe26d0 ?Erase@?$TArray@PAUTRndFont@@@@QAEXPAPAUTRndFont@@0@Z // FUNCTION: SHH360 0x8281d1f8
+// FUNCTION: SHH 0x10fe27b0 ?Expand@?$TArray@PAUTRndFont@@@@AAEXH@Z // STUB: SHH360 0x8281de90
+// FUNCTION: SHH 0x10fe2850 ?Allocate@?$TArray@PAUTRndFont@@@@CAPAPAUTRndFont@@H@Z // FUNCTION: SHH360 0x8281b198
+// FUNCTION: SHH 0x10fe28a0 ?MoveToNewBuffer@?$TArray@PAUTRndFont@@@@AAEXXZ // FUNCTION: SHH360 0x8281d2a0
+// FUNCTION: SHH 0x10fe2dd0 ?At@?$TArray@PAUTUnicodeMap@TRndFont@@@@QAEAAPAUTUnicodeMap@TRndFont@@H@Z // FUNCTION: SHH360 0x8281b248
+// FUNCTION: SHH 0x10fe2ec0 ?Erase@?$TArray@PAUTUnicodeMap@TRndFont@@@@QAEXPAPAUTUnicodeMap@TRndFont@@0@Z // FUNCTION: SHH360 0x8281d340
+// FUNCTION: SHH 0x10fe2fa0 ?Expand@?$TArray@PAUTUnicodeMap@TRndFont@@@@AAEXH@Z // STUB: SHH360 0x8281e1d0
+// FUNCTION: SHH 0x10fe3040 ?MoveToNewBuffer@?$TArray@PAUTUnicodeMap@TRndFont@@@@AAEXXZ // FUNCTION: SHH360 0x8281d3e8
+// FUNCTION: SHH 0x10fe30f0 ?At@?$TArray@UTCharCoords@@@@QAEAAUTCharCoords@@H@Z // FUNCTION: SHH360 0x8281b330
 template TCharCoords& TArray<TCharCoords>::At(int);
-// FUNCTION: SHH 0x10fe31e0 ?SetAllocLength@?$TArray@UTCharCoords@@@@QAEXH@Z
+// FUNCTION: SHH 0x10fe31e0 ?SetAllocLength@?$TArray@UTCharCoords@@@@QAEXH@Z // FUNCTION: SHH360 0x8281e278
 template void TArray<TCharCoords>::SetAllocLength(int);
-// FUNCTION: SHH 0x10fe3410 ?Expand@?$TArray@UTCharCoords@@@@AAEXH@Z
+// FUNCTION: SHH 0x10fe3410 ?Expand@?$TArray@UTCharCoords@@@@AAEXH@Z // STUB: SHH360 0x8281e3e0
 template void TArray<TCharCoords>::Expand(int);
-// FUNCTION: SHH 0x10fe34b0 ?MoveToNewBuffer@?$TArray@UTCharCoords@@@@AAEXXZ
+// FUNCTION: SHH 0x10fe34b0 ?MoveToNewBuffer@?$TArray@UTCharCoords@@@@AAEXXZ // FUNCTION: SHH360 0x8281e488
 template void TArray<TCharCoords>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10fe3590 ?Erase@?$TArray@UTNormalizedCharCoords@TRndFont@@@@QAEXPAUTNormalizedCharCoords@TRndFont@@0@Z
-// FUNCTION: SHH 0x10fe36a0 ?Allocate@?$TArray@UTNormalizedCharCoords@TRndFont@@@@CAPAUTNormalizedCharCoords@TRndFont@@H@Z
-// FUNCTION: SHH 0x10fe3aa0 ?SetAllocLength@?$TArray@PAUTUnicodeMap@TRndFont@@@@QAEXH@Z
-// FUNCTION: SHH 0x10fe3c50 ?Allocate@?$TArray@PAUTUnicodeMap@TRndFont@@@@CAPAPAUTUnicodeMap@TRndFont@@H@Z
-// FUNCTION: SHH 0x10fe3ca0 ?Erase@?$TArray@UTCharCoords@@@@QAEXPAUTCharCoords@@0@Z
+// FUNCTION: SHH 0x10fe3590 ?Erase@?$TArray@UTNormalizedCharCoords@TRndFont@@@@QAEXPAUTNormalizedCharCoords@TRndFont@@0@Z // FUNCTION: SHH360 0x8281bc38
+// FUNCTION: SHH 0x10fe36a0 ?Allocate@?$TArray@UTNormalizedCharCoords@TRndFont@@@@CAPAUTNormalizedCharCoords@TRndFont@@H@Z // FUNCTION: SHH360 0x8281b3c0
+// FUNCTION: SHH 0x10fe3aa0 ?SetAllocLength@?$TArray@PAUTUnicodeMap@TRndFont@@@@QAEXH@Z // FUNCTION: SHH360 0x8281d620
+// FUNCTION: SHH 0x10fe3c50 ?Allocate@?$TArray@PAUTUnicodeMap@TRndFont@@@@CAPAPAUTUnicodeMap@TRndFont@@H@Z // FUNCTION: SHH360 0x8281b4d0
+// FUNCTION: SHH 0x10fe3ca0 ?Erase@?$TArray@UTCharCoords@@@@QAEXPAUTCharCoords@@0@Z // FUNCTION: SHH360 0x8281bed8
 template void TArray<TCharCoords>::Erase(TCharCoords*, TCharCoords*);
-// FUNCTION: SHH 0x10fe3da0 ?Allocate@?$TArray@UTCharCoords@@@@CAPAUTCharCoords@@H@Z
+// FUNCTION: SHH 0x10fe3da0 ?Allocate@?$TArray@UTCharCoords@@@@CAPAUTCharCoords@@H@Z // FUNCTION: SHH360 0x8281b538
 template TCharCoords* TArray<TCharCoords>::Allocate(int);
-// FUNCTION: SHH 0x10fe4dc0 ??0?$TArray@PAUTRndFont@@@@QAE@XZ
-// FUNCTION: SHH 0x10fe4e40 ?OnHeapSwitch@?$TArray@PAUTRndFont@@@@UAEXXZ
-// FUNCTION: SHH 0x10fe4e80 ?OnHeapReset@?$TArray@PAUTRndFont@@@@UAEXXZ
-// FUNCTION: SHH 0x10fe4f80 ??1?$TArray@PAUTRndFont@@@@UAE@XZ
+// FUNCTION: SHH 0x10fe4dc0 ??0?$TArray@PAUTRndFont@@@@QAE@XZ // FUNCTION: SHH360 0x8281ad88
+// FUNCTION: SHH 0x10fe4e40 ?OnHeapSwitch@?$TArray@PAUTRndFont@@@@UAEXXZ // FUNCTION: SHH360 0x8281ade0
+// FUNCTION: SHH 0x10fe4e80 ?OnHeapReset@?$TArray@PAUTRndFont@@@@UAEXXZ // FUNCTION: SHH360 0x8281ca48
+// FUNCTION: SHH 0x10fe4f80 ??1?$TArray@PAUTRndFont@@@@UAE@XZ // FUNCTION: SHH360 0x8281c9d0

@@ -47,11 +47,11 @@ struct TModulatorTableArchive
 
 TArchive& operator<<(TArchive& archive, TModulatorTableArchive& aModulatorTableArchive);
 
-inline void TModulatorTable::SetProgramValue(float fValue) // FUNCTION: SHH 0x100f6ee0
+inline void TModulatorTable::SetProgramValue(float fValue) // FUNCTION: SHH 0x100f6ee0 // FUNCTION: SHH360 0x827da698
 {
 }
 
-inline unsigned char TModulatorTable::GetTableEntry(int nIndex) // FUNCTION: SHH 0x100f6ef0
+inline unsigned char TModulatorTable::GetTableEntry(int nIndex) // FUNCTION: SHH 0x100f6ef0 // FUNCTION: SHH360 0x827da6a0
 {
 	return m_LookupTable[nIndex];
 }

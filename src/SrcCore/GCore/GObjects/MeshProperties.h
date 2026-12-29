@@ -17,14 +17,14 @@ struct TPropertiesBase {
 }; // sizeof 0x4
 
 struct TPropertiesBaseContainer : public TRTTI /* +0x0 */ {
-	RTTI_DECLARE_NO_ID(TPropertiesBaseContainer, TRTTI) // FUNCTION: SHH 0x10308ed0 // FUNCTION: SHH 0x10308f00 // FUNCTION: SHH 0x10308fa0 // FUNCTION: SHH 0x10308fd0
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10308ff0
+	RTTI_DECLARE_NO_ID(TPropertiesBaseContainer, TRTTI) // FUNCTION: SHH 0x10308ed0 // FUNCTION: SHH 0x10308f00 // FUNCTION: SHH 0x10308fa0 // FUNCTION: SHH 0x10308fd0 // FUNCTION: SHH360 0x823d1080 // FUNCTION: SHH360 0x823d10b8 // FUNCTION: SHH360 0x823d1150 // FUNCTION: SHH360 0x823d0fa8
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10308ff0 // FUNCTION: SHH360 0x823d0fb8
 	static const char* XML_GetName() { return "MeshInfo"; }
-	TPropertiesBaseContainer() : m_parent(0) {} // FUNCTION: SHH 0x10308e30
+	TPropertiesBaseContainer() : m_parent(0) {} // FUNCTION: SHH 0x10308e30 // FUNCTION: SHH360 0x823d0f40
 	virtual void XML_Serialize(TXMLPropertyFormatter& f); // meshproperties.cpp:299
 	virtual void Prop_Serialize(TScriptDef* scriptDef); // meshproperties.cpp:306
-	void Inherit() { if (m_parent) { m_parent->Inherit(); Copy(m_parent); } } // FUNCTION: SHH 0x103089e0
-	virtual void Copy(mesh::TPropertiesBaseContainer* container) { m_props = container->m_props; } // FUNCTION: SHH 0x10309010
+	void Inherit() { if (m_parent) { m_parent->Inherit(); Copy(m_parent); } } // FUNCTION: SHH 0x103089e0 // FUNCTION: SHH360 0x823d0748
+	virtual void Copy(mesh::TPropertiesBaseContainer* container) { m_props = container->m_props; } // FUNCTION: SHH 0x10309010 // FUNCTION: SHH360 0x823d1188
 	mesh::TPropertiesBase m_props; /* +0x004 */
 	mesh::TPropertiesBaseContainer* m_parent; /* +0x008 */
 	TString m_name; /* +0x00C */

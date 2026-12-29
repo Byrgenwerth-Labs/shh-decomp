@@ -1,17 +1,21 @@
 #ifndef RNDMATERIAL_HPP
 #define RNDMATERIAL_HPP
+#ifdef _XBOX
+#include <xtl.h>
+#else
 #include <d3d9.h>
+#endif
 #include "RndMaterial.h"
 #include "../RndColor.h"
 #include "../platform_specific/dx9/RndDriver_DX9.h"
 #include "../Geometry/RndIMM.h"
 #include "../system/RndCameraState.h"
-inline bool TRndMaterial::PreProcessVisualHints(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11066ee0
+inline bool TRndMaterial::PreProcessVisualHints(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11066ee0 // STUB: SHH360 0x8287afa0
 {
 	return !pRenderable->IsInvisible();
 }
 #include "../system/rndDeviceManager.h"
-inline void TRndMaterial::SetBlendMode(const TRndFinalBlendType blendMode) // FUNCTION: SHH 0x11067770
+inline void TRndMaterial::SetBlendMode(const TRndFinalBlendType blendMode) // FUNCTION: SHH 0x11067770 // STUB: SHH360 0x82879978
 {
 	const TRndMaterialBlendParams& blendParams = s_blendParams[blendMode];
 	TRndDriver::BlendEnable_Set(blendMode != RND_FINALBLEND_REPLACE);
@@ -21,7 +25,7 @@ inline void TRndMaterial::SetBlendMode(const TRndFinalBlendType blendMode) // FU
 #include <math.h>
 
 
-inline void TRndMaterial::ProcessUVModMapper() // FUNCTION: SHH 0x110677d0
+inline void TRndMaterial::ProcessUVModMapper() // FUNCTION: SHH 0x110677d0 // STUB: SHH360 0x82879b30
 {
 	float time = TRndDeviceManager::s_currentTimeMs * 0.001f;
 
@@ -50,7 +54,7 @@ inline void TRndMaterial::ProcessUVModMapper() // FUNCTION: SHH 0x110677d0
 #include "../Scene/RndCamera.hpp"
 #include "../system/RndCameraState.hpp"
 
-inline void TRndMaterial::PrepareForShadowMappingRender(const unsigned int mode, const unsigned int const_shadowScale, const unsigned int const_shadowBias, const unsigned int const_shadowPixTest, const unsigned int const_uvBias) // FUNCTION: SHH 0x1107ff80
+inline void TRndMaterial::PrepareForShadowMappingRender(const unsigned int mode, const unsigned int const_shadowScale, const unsigned int const_shadowBias, const unsigned int const_shadowPixTest, const unsigned int const_uvBias) // FUNCTION: SHH 0x1107ff80 // STUB: SHH360 0x828994f8
 {
 	TRndDriver::DisableTexture(14);
 	TRndDriver::DisableTexture(15);
@@ -113,7 +117,7 @@ inline void TRndMaterial::PrepareForShadowMappingRender(const unsigned int mode,
 
 
 
-inline void TRndMaterial::SetCommonDepthCoefficients(const unsigned int commonDepthCoefficientsReg) // FUNCTION: SHH 0x110806a0
+inline void TRndMaterial::SetCommonDepthCoefficients(const unsigned int commonDepthCoefficientsReg) // FUNCTION: SHH 0x110806a0 // STUB: SHH360 0x82898ba0
 {
 	float depthCoefficients[4];
 	TRndCameraState::GetDepthCoefficientsForDepthTextureRendering(depthCoefficients[0], depthCoefficients[1], depthCoefficients[2], depthCoefficients[3]);
@@ -123,7 +127,7 @@ inline void TRndMaterial::SetCommonDepthCoefficients(const unsigned int commonDe
 
 
 
-inline TRndMaterialGeomHint TRndMaterial::ObjectMode(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110807d0
+inline TRndMaterialGeomHint TRndMaterial::ObjectMode(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110807d0 // STUB: SHH360 0x82899968
 {
 	// Name inferred from the flag's precedence over geometry type.
 	enum { FORCE_DYNAMIC_LIGHTING = 0x800 };
@@ -159,7 +163,7 @@ inline TRndMaterialGeomHint TRndMaterial::ObjectMode(TRndRenderable* pRenderable
 
 
 inline void TRndMaterial::ApplyDebugLighting(const bool bDisableLighting, const unsigned int ambientTintAndLerp,
-	const unsigned int ambientAdd, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels) // FUNCTION: SHH 0x11080890
+	const unsigned int ambientAdd, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels) // FUNCTION: SHH 0x11080890 // STUB: SHH360 0x82898c40
 {
 	if (bDisableLighting)
 	{
@@ -178,7 +182,11 @@ inline void TRndMaterial::ApplyDebugLighting(const bool bDisableLighting, const 
 }
 
 
+#ifdef _XBOX
+#include <xtl.h>
+#else
 #include <d3d9.h>
+#endif
 #include "RndTexture.hpp"
 #include "../system/RndDisplayManager.h"
 #include "../platform_specific/dx9/RndDriver_DX9.hpp"
@@ -361,7 +369,7 @@ inline void TRndMaterial::SetTextureCube(unsigned int textureID, TRndTexture* pT
 #include "../Scene/RndPortalAgent.h"
 #include "../Scene/RndSector.h"
 
-inline void TRndMaterial::SetTextureDynamicCubemap(unsigned int textureID, TRndRenderable* pRenderable) // FUNCTION: SHH 0x11094700
+inline void TRndMaterial::SetTextureDynamicCubemap(unsigned int textureID, TRndRenderable* pRenderable) // FUNCTION: SHH 0x11094700 // STUB: SHH360 0x828b1168
 {
 	TRndDynamicRenderable* pParent = const_cast<TRndDynamicRenderable*>(pRenderable->GetTransformParent());
 	if (pParent && !pParent->IsStatic())

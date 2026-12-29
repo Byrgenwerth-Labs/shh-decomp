@@ -28,12 +28,12 @@
 
 
 
-TAIPathKnowledgeMgr::TAIPathKnowledgeMgr() : m_pAI(0), m_nCachedPathStart(-1), m_nCachedPathEnd(-1) // FUNCTION: SHH 0x106acce0
+TAIPathKnowledgeMgr::TAIPathKnowledgeMgr() : m_pAI(0), m_nCachedPathStart(-1), m_nCachedPathEnd(-1) // FUNCTION: SHH 0x106acce0 // FUNCTION: SHH360 0x8264bb18
 {
 
 }
 
-TAIPathKnowledgeMgr::~TAIPathKnowledgeMgr() // FUNCTION: SHH 0x106acd70
+TAIPathKnowledgeMgr::~TAIPathKnowledgeMgr() // FUNCTION: SHH 0x106acd70 // FUNCTION: SHH360 0x8264b7c0
 {
 
 }
@@ -46,7 +46,7 @@ TAIPathKnowledgeMgr::~TAIPathKnowledgeMgr() // FUNCTION: SHH 0x106acd70
 
 
 
-bool TAIPathKnowledgeMgr::Initialize(TAI* pAI) // FUNCTION: SHH 0x106acdf0
+bool TAIPathKnowledgeMgr::Initialize(TAI* pAI) // FUNCTION: SHH 0x106acdf0 // FUNCTION: SHH360 0x8264b188
 {
 	m_pAI = pAI;
 	if (!m_pAI)
@@ -66,7 +66,7 @@ bool TAIPathKnowledgeMgr::Initialize(TAI* pAI) // FUNCTION: SHH 0x106acdf0
 
 
 
-void TAIPathKnowledgeMgr::RegisterPathKnowledge(int nStartNodeID, int nEndNodeID, EAIPathType ePathType, EAIPathResult ePathResult) // FUNCTION: SHH 0x106ace20
+void TAIPathKnowledgeMgr::RegisterPathKnowledge(int nStartNodeID, int nEndNodeID, EAIPathType ePathType, EAIPathResult ePathResult) // FUNCTION: SHH 0x106ace20 // FUNCTION: SHH360 0x8264be68
 {
 	unsigned int nHash = GetPairHash(nStartNodeID, nEndNodeID, ePathType);
 	m_dCacheMap.Set(nHash, ePathResult);
@@ -86,7 +86,7 @@ void TAIPathKnowledgeMgr::RegisterPathKnowledge(int nStartNodeID, int nEndNodeID
 
 
 
-EAIPathResult TAIPathKnowledgeMgr::GetPathKnowledge(int nStartNodeID, int nEndNodeID, EAIPathType ePathType) // FUNCTION: SHH 0x106ace60
+EAIPathResult TAIPathKnowledgeMgr::GetPathKnowledge(int nStartNodeID, int nEndNodeID, EAIPathType ePathType) // FUNCTION: SHH 0x106ace60 // FUNCTION: SHH360 0x8264b808
 {
 	unsigned int nHash = GetPairHash(nStartNodeID, nEndNodeID, ePathType);
 	EAIPathResult eResult;
@@ -110,7 +110,7 @@ EAIPathResult TAIPathKnowledgeMgr::GetPathKnowledge(int nStartNodeID, int nEndNo
 
 
 
-void TAIPathKnowledgeMgr::ClearPathKnowledge() // FUNCTION: SHH 0x106aceb0
+void TAIPathKnowledgeMgr::ClearPathKnowledge() // FUNCTION: SHH 0x106aceb0 // FUNCTION: SHH360 0x8264bb68
 {
 	m_dCacheMap.Clear();
 	m_nCachedPathEnd = -1;
@@ -124,7 +124,7 @@ void TAIPathKnowledgeMgr::ClearPathKnowledge() // FUNCTION: SHH 0x106aceb0
 
 
 
-unsigned int TAIPathKnowledgeMgr::GetPairHash(int nStartNodeID, int nEndNodeID, EAIPathType ePathType) // FUNCTION: SHH 0x106acf00
+unsigned int TAIPathKnowledgeMgr::GetPairHash(int nStartNodeID, int nEndNodeID, EAIPathType ePathType) // FUNCTION: SHH 0x106acf00 // FUNCTION: SHH360 0x8264b1a0
 {
 
 
@@ -143,21 +143,21 @@ unsigned int TAIPathKnowledgeMgr::GetPairHash(int nStartNodeID, int nEndNodeID, 
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x106acfc0 ??1?$TMap@IW4EAIPathResult@@@@QAE@XZ
-// FUNCTION: SHH 0x106ad020 ??0?$TArray@W4EAIPathResult@@@@QAE@XZ
-// FUNCTION: SHH 0x106ad0a0 ??1?$TArray@W4EAIPathResult@@@@UAE@XZ
-// FUNCTION: SHH 0x106ad1b0 ?OnHeapSwitch@?$TArray@W4EAIPathResult@@@@UAEXXZ
-// FUNCTION: SHH 0x106ad1f0 ?OnHeapReset@?$TArray@W4EAIPathResult@@@@UAEXXZ
-// FUNCTION: SHH 0x106ad2d0 ?Get@?$TMap@IW4EAIPathResult@@@@QBE_NABIAAW4EAIPathResult@@@Z
+// FUNCTION: SHH 0x106acfc0 ??1?$TMap@IW4EAIPathResult@@@@QAE@XZ // FUNCTION: SHH360 0x8264b788
+// FUNCTION: SHH 0x106ad020 ??0?$TArray@W4EAIPathResult@@@@QAE@XZ // FUNCTION: SHH360 0x8264b1b0
+// FUNCTION: SHH 0x106ad0a0 ??1?$TArray@W4EAIPathResult@@@@UAE@XZ // FUNCTION: SHH360 0x8264b4e0
+// FUNCTION: SHH 0x106ad1b0 ?OnHeapSwitch@?$TArray@W4EAIPathResult@@@@UAEXXZ // FUNCTION: SHH360 0x8264b208
+// FUNCTION: SHH 0x106ad1f0 ?OnHeapReset@?$TArray@W4EAIPathResult@@@@UAEXXZ // FUNCTION: SHH360 0x8264b558
+// FUNCTION: SHH 0x106ad2d0 ?Get@?$TMap@IW4EAIPathResult@@@@QBE_NABIAAW4EAIPathResult@@@Z // FUNCTION: SHH360 0x8264b5c0
 template bool TMap<unsigned int, EAIPathResult>::Get(const unsigned int&, EAIPathResult&) const;
-// FUNCTION: SHH 0x106ad360 ?Set@?$TMap@IW4EAIPathResult@@@@QAEXABIABW4EAIPathResult@@@Z
-// FUNCTION: SHH 0x106ad410 ??_G?$TArray@W4EAIPathResult@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x106ad450 ?Clear@?$TArray@W4EAIPathResult@@@@QAEXXZ
-// FUNCTION: SHH 0x106ad4f0 ?Add@?$TArray@W4EAIPathResult@@@@QAEHABW4EAIPathResult@@@Z
-// FUNCTION: SHH 0x106ad640 ?At@?$TArray@W4EAIPathResult@@@@QAEAAW4EAIPathResult@@H@Z
-// FUNCTION: SHH 0x106ad730 ?At@?$TArray@W4EAIPathResult@@@@QBEABW4EAIPathResult@@H@Z
-// FUNCTION: SHH 0x106ad820 ?Expand@?$TArray@W4EAIPathResult@@@@AAEXH@Z
-// FUNCTION: SHH 0x106ad8c0 ?MoveToNewBuffer@?$TArray@W4EAIPathResult@@@@AAEXXZ
-// FUNCTION: SHH 0x106ad990 ?SetAllocLength@?$TArray@W4EAIPathResult@@@@QAEXH@Z
-// FUNCTION: SHH 0x106adbb0 ?Allocate@?$TArray@W4EAIPathResult@@@@CAPAW4EAIPathResult@@H@Z
-// FUNCTION: SHH 0x106adc00 ?Erase@?$TArray@W4EAIPathResult@@@@QAEXPAW4EAIPathResult@@0@Z
+// FUNCTION: SHH 0x106ad360 ?Set@?$TMap@IW4EAIPathResult@@@@QAEXABIABW4EAIPathResult@@@Z // FUNCTION: SHH360 0x8264bd30
+// FUNCTION: SHH 0x106ad410 ??_G?$TArray@W4EAIPathResult@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8264b690
+// FUNCTION: SHH 0x106ad450 ?Clear@?$TArray@W4EAIPathResult@@@@QAEXXZ // FUNCTION: SHH360 0x8264b6e0
+// FUNCTION: SHH 0x106ad4f0 ?Add@?$TArray@W4EAIPathResult@@@@QAEHABW4EAIPathResult@@@Z // FUNCTION: SHH360 0x8264bc78
+// FUNCTION: SHH 0x106ad640 ?At@?$TArray@W4EAIPathResult@@@@QAEAAW4EAIPathResult@@H@Z // FUNCTION: SHH360 0x8264b248
+// FUNCTION: SHH 0x106ad730 ?At@?$TArray@W4EAIPathResult@@@@QBEABW4EAIPathResult@@H@Z // FUNCTION: SHH360 0x8264b2d0
+// FUNCTION: SHH 0x106ad820 ?Expand@?$TArray@W4EAIPathResult@@@@AAEXH@Z // STUB: SHH360 0x8264bbd0
+// FUNCTION: SHH 0x106ad8c0 ?MoveToNewBuffer@?$TArray@W4EAIPathResult@@@@AAEXXZ // FUNCTION: SHH360 0x8264b948
+// FUNCTION: SHH 0x106ad990 ?SetAllocLength@?$TArray@W4EAIPathResult@@@@QAEXH@Z // FUNCTION: SHH360 0x8264b9e0
+// FUNCTION: SHH 0x106adbb0 ?Allocate@?$TArray@W4EAIPathResult@@@@CAPAW4EAIPathResult@@H@Z // FUNCTION: SHH360 0x8264b360
+// FUNCTION: SHH 0x106adc00 ?Erase@?$TArray@W4EAIPathResult@@@@QAEXPAW4EAIPathResult@@0@Z // FUNCTION: SHH360 0x8264b3d8

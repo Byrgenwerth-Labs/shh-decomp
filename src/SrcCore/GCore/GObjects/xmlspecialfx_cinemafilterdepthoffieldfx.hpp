@@ -4,10 +4,10 @@
 #include "XMLSpecialFXObjects.h"
 #include "../../../Slayer/Engine/eGraphics/ViewportFX/RndVFXCinemaFilters.h"
 struct TCinemaFilterDepthOfFieldFX : public TXMLSpecialFX /* +0x0 */ {
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10364480
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10364480 // FUNCTION: SHH360 0x82744308
 	static const char* XML_GetName() { return "CinemaFilterDepthOfField"; }
 
-	TCinemaFilterDepthOfFieldFX() // FUNCTION: SHH 0x103643f0
+	TCinemaFilterDepthOfFieldFX() // FUNCTION: SHH 0x103643f0 // FUNCTION: SHH360 0x82744218
 		: TXMLSpecialFX(XML_SFX_CINEMAFILTERDEPTHOFFIELD),
 		  m_near(0.0f),
 		  m_far(0.0f)
@@ -26,7 +26,7 @@ struct TCinemaFilterDepthOfFieldFX : public TXMLSpecialFX /* +0x0 */ {
 	float m_far; /* +0x018 */
 }; // sizeof 0x1C
 
-inline void TCinemaFilterDepthOfFieldFX::InitRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10364530
+inline void TCinemaFilterDepthOfFieldFX::InitRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10364530 // FUNCTION: SHH360 0x82744318
 {
 	if (m_inited)
 		return;
@@ -36,7 +36,7 @@ inline void TCinemaFilterDepthOfFieldFX::InitRnDEffect(TRndVFX* pFX) // FUNCTION
 	pCF->Init();
 }
 
-inline void TCinemaFilterDepthOfFieldFX::Release(TRndVFX* pFX) // FUNCTION: SHH 0x103645f0
+inline void TCinemaFilterDepthOfFieldFX::Release(TRndVFX* pFX) // FUNCTION: SHH 0x103645f0 // FUNCTION: SHH360 0x827443e8
 {
 	TRndVFXCinemaFilters* pCF = static_cast<TRndVFXCinemaFilters*>(pFX);
 	pCF->Release();
@@ -44,7 +44,7 @@ inline void TCinemaFilterDepthOfFieldFX::Release(TRndVFX* pFX) // FUNCTION: SHH 
 
 #include "StdMem_Track.h"
 
-inline TXMLSpecialFX* TCinemaFilterDepthOfFieldFX::CreateCopy() // FUNCTION: SHH 0x10364750
+inline TXMLSpecialFX* TCinemaFilterDepthOfFieldFX::CreateCopy() // FUNCTION: SHH 0x10364750 // FUNCTION: SHH360 0x82749268
 {
 	Mem_PushCategory("XML SFXManager Data", MEMORYGROUP_FX_UI);
 	TCinemaFilterDepthOfFieldFX* pNewFx = new TCinemaFilterDepthOfFieldFX;
@@ -53,7 +53,7 @@ inline TXMLSpecialFX* TCinemaFilterDepthOfFieldFX::CreateCopy() // FUNCTION: SHH
 	return pNewFx;
 }
 
-inline bool TCinemaFilterDepthOfFieldFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio) // FUNCTION: SHH 0x10364620
+inline bool TCinemaFilterDepthOfFieldFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio) // FUNCTION: SHH 0x10364620 // FUNCTION: SHH360 0x82744400
 {
 	if (MixRatio > 1.0)
 	{
@@ -76,26 +76,26 @@ inline void TCinemaFilterDepthOfFieldFX::XML_SerializeCommon(T& f)
 	f.XML_Attr("Far", m_far);
 }
 
-inline void TCinemaFilterDepthOfFieldFX::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x103644a0
+inline void TCinemaFilterDepthOfFieldFX::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x103644a0 // FUNCTION: SHH360 0x82759a68
 {
 	TXMLSpecialFX::XML_Serialize(f);
 	XML_SerializeCommon(f);
 }
 
-inline void TCinemaFilterDepthOfFieldFX::Dbg_Serialize(TDbgXmlPropertyReader& f) // FUNCTION: SHH 0x10364500
+inline void TCinemaFilterDepthOfFieldFX::Dbg_Serialize(TDbgXmlPropertyReader& f) // FUNCTION: SHH 0x10364500 // FUNCTION: SHH360 0x82749220
 {
 	TXMLSpecialFX::Dbg_Serialize(f);
 	XML_SerializeCommon(f);
 }
 
-inline void TCinemaFilterDepthOfFieldFX::SetRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10364570
+inline void TCinemaFilterDepthOfFieldFX::SetRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10364570 // FUNCTION: SHH360 0x82744338
 {
 	TRndVFXCinemaFilters* pCF = static_cast<TRndVFXCinemaFilters*>(pFX);
 	pCF->SetActiveDepthOfField(m_enable);
 	pCF->SetDOFNearFarPlane(m_near, m_far);
 }
 
-inline TXMLSpecialFX& TCinemaFilterDepthOfFieldFX::operator=(const TXMLSpecialFX& otherEffect) // FUNCTION: SHH 0x10364820
+inline TXMLSpecialFX& TCinemaFilterDepthOfFieldFX::operator=(const TXMLSpecialFX& otherEffect) // FUNCTION: SHH 0x10364820 // FUNCTION: SHH360 0x827444a8
 {
 	AssertType(otherEffect.GetType());
 	TXMLSpecialFX::operator=(otherEffect);

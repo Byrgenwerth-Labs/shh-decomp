@@ -105,7 +105,7 @@ static float s_zMinForDepthTextureRendering = 0.1f;
 
 
 
-void TRndCameraState::Init() // FUNCTION: SHH 0x11143ab0
+void TRndCameraState::Init() // FUNCTION: SHH 0x11143ab0 // STUB: SHH360 0x82962248
 {
 	s_worldMtx.Identity();
 	s_worldViewMtx.Identity();
@@ -175,7 +175,7 @@ void TRndCameraState::Init() // FUNCTION: SHH 0x11143ab0
 }
 
 
-void TRndCameraState::Clean() // FUNCTION: SHH 0x11143cd0
+void TRndCameraState::Clean() // FUNCTION: SHH 0x11143cd0 // STUB: SHH360 0x82961d00
 {
 	s_pCurrentCamera = 0;
 	s_ppCurrentCamera = s_ppCameraStack;
@@ -183,12 +183,12 @@ void TRndCameraState::Clean() // FUNCTION: SHH 0x11143cd0
 }
 
 
-void TRndCameraState::ShutDown() // FUNCTION: SHH 0x11143cf0
+void TRndCameraState::ShutDown() // FUNCTION: SHH 0x11143cf0 // STUB: SHH360 0x82961d20
 {
 }
 
 
-void TRndCameraState::Update() // FUNCTION: SHH 0x11143d00
+void TRndCameraState::Update() // FUNCTION: SHH 0x11143d00 // STUB: SHH360 0x829627c0
 {
 	// The precedence groups the view flag alone, so the 4 always passes: the original's quirk.
 	if (s_mtxDirty & 2 | 4)
@@ -251,7 +251,7 @@ void TRndCameraState::Update() // FUNCTION: SHH 0x11143d00
 }
 
 
-void TRndCameraState::BeginContext(unsigned int defaultClearFlags, bool bEnableAntiAliasing) // FUNCTION: SHH 0x11143ff0
+void TRndCameraState::BeginContext(unsigned int defaultClearFlags, bool bEnableAntiAliasing) // FUNCTION: SHH 0x11143ff0 // STUB: SHH360 0x82963518
 {
 	if (TRndDisplayManager::DebugRenderModeEnabled(RND_DEBUGMODE_GPUPROFILER))
 		bEnableAntiAliasing = false;
@@ -432,7 +432,7 @@ void TRndCameraState::BeginContext(unsigned int defaultClearFlags, bool bEnableA
 }
 
 
-void TRndCameraState::EndContext() // FUNCTION: SHH 0x11144a90
+void TRndCameraState::EndContext() // FUNCTION: SHH 0x11144a90 // STUB: SHH360 0x82961d28
 {
 	TRndDriver::SetStreamSource(0, 0, 0, 0);
 	TRndDriver::SetStreamSource(1, 0, 0, 0);
@@ -514,7 +514,7 @@ void TRndCameraState::EndContext() // FUNCTION: SHH 0x11144a90
 
 
 
-unsigned int TRndCameraState::GetViewportProjectionFudgeMatrix(TMatrix4x4& fudgeMtx, TRectangle& correctedViewport, const TRectangle& scissorBound, const TRectangle& viewport, const bool bScissoredViewport) // FUNCTION: SHH 0x11144b20
+unsigned int TRndCameraState::GetViewportProjectionFudgeMatrix(TMatrix4x4& fudgeMtx, TRectangle& correctedViewport, const TRectangle& scissorBound, const TRectangle& viewport, const bool bScissoredViewport) // FUNCTION: SHH 0x11144b20 // STUB: SHH360 0x82961f28
 {
 	float vpx, vpy, vpw, vph;
 	float bufferMinX = scissorBound.x;
@@ -732,7 +732,7 @@ unsigned int TRndCameraState::GetViewportProjectionFudgeMatrix(TMatrix4x4& fudge
 }
 
 
-void TRndCameraState::UpdateInternal() // FUNCTION: SHH 0x11144f40
+void TRndCameraState::UpdateInternal() // FUNCTION: SHH 0x11144f40 // STUB: SHH360 0x82963180
 {
 	if (s_hwDirty & 0x23)
 	{
@@ -843,7 +843,7 @@ void TRndCameraState::UpdateInternal() // FUNCTION: SHH 0x11144f40
 }
 
 
-void TRndCameraState::SetDepthMinMax(const float minz, const float maxz) // FUNCTION: SHH 0x11145340
+void TRndCameraState::SetDepthMinMax(const float minz, const float maxz) // FUNCTION: SHH 0x11145340 // STUB: SHH360 0x82962fe0
 {
 	s_zMin = minz;
 	s_zMax = maxz;
@@ -869,7 +869,7 @@ void TRndCameraState::SetDepthMinMax(const float minz, const float maxz) // FUNC
 }
 
 
-void TRndCameraState::GetDepthCoefficients(float& zMul, float& zAdd, float& minz, float& maxz) // FUNCTION: SHH 0x11145410
+void TRndCameraState::GetDepthCoefficients(float& zMul, float& zAdd, float& minz, float& maxz) // FUNCTION: SHH 0x11145410 // STUB: SHH360 0x829620e8
 {
 	minz = s_zMin;
 	maxz = s_zMax;
@@ -884,7 +884,7 @@ void TRndCameraState::GetDepthCoefficients(float& zMul, float& zAdd, float& minz
 }
 
 
-void TRndCameraState::GetDepthCoefficientsForDepthTextureRendering(float& zMul, float& zAdd, float& minz, float& maxz) // FUNCTION: SHH 0x11145460
+void TRndCameraState::GetDepthCoefficientsForDepthTextureRendering(float& zMul, float& zAdd, float& minz, float& maxz) // FUNCTION: SHH 0x11145460 // STUB: SHH360 0x82962130
 {
 	minz = s_zMin;
 	maxz = s_zMax;

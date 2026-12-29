@@ -10,15 +10,15 @@ struct TAIDB_AttributeSetRecordSHV : public TAIDB_AttributeSetRecord
 
 	TAIAttributesSHV::TAIAttributeDataSHV m_DataSHV;
 
-	TAIDB_AttributeSetRecordSHV() {} // FUNCTION: SHH 0x10dee6c0
+	TAIDB_AttributeSetRecordSHV() {} // FUNCTION: SHH 0x10dee6c0 // FUNCTION: SHH360 0x82b034a0
 
-	virtual void CopyFrom(const TAIDB_AttributeSetRecord& record) // FUNCTION: SHH 0x10dee740
+	virtual void CopyFrom(const TAIDB_AttributeSetRecord& record) // FUNCTION: SHH 0x10dee740 // FUNCTION: SHH360 0x82b04518
 	{
 		Parent::CopyFrom(record);
 		m_DataSHV = static_cast<const TAIDB_AttributeSetRecordSHV&>(record).m_DataSHV;
 	}
 
-	virtual void XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10dee7a0
+	virtual void XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10dee7a0 // FUNCTION: SHH360 0x82b043b0
 	{
 		Parent::XML_Serialize(f);
 		f.XML_ChildValue("FlyingCharacter", m_DataSHV.m_bFlyingCharacter);
@@ -46,7 +46,7 @@ struct TAIDB_ConstantsRecordSHV : public TAIDB_ConstantsRecord
 	{
 	}
 
-	virtual void XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10dee840
+	virtual void XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10dee840 // FUNCTION: SHH360 0x82b04148
 	{
 		Parent::XML_Serialize(f);
 		f.XML_ChildValue("EnemyVisiblePositionIterations", m_nIterationsForEnemyVisiblePosition);

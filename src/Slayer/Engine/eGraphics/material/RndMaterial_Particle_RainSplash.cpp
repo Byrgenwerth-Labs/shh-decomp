@@ -12,7 +12,7 @@
 
 
 
-TRndMaterial_Particle_RainSplash::TRndMaterial_Particle_RainSplash() // FUNCTION: SHH 0x110c7db0
+TRndMaterial_Particle_RainSplash::TRndMaterial_Particle_RainSplash() // FUNCTION: SHH 0x110c7db0 // FUNCTION: SHH360 0x828f1870
 {
 	m_type = RND_MATERIAL_PARTICLE_RAINSPLASH;
 	m_name = EnumToString(m_type);
@@ -21,7 +21,7 @@ TRndMaterial_Particle_RainSplash::TRndMaterial_Particle_RainSplash() // FUNCTION
 
 
 
-TRndMaterial_Particle_RainSplash::~TRndMaterial_Particle_RainSplash() // FUNCTION: SHH 0x110c7e60
+TRndMaterial_Particle_RainSplash::~TRndMaterial_Particle_RainSplash() // FUNCTION: SHH 0x110c7e60 // FUNCTION: SHH360 0x828f18e8
 {
 }
 
@@ -60,4 +60,4 @@ TRndMaterial_Particle_RainSplash::~TRndMaterial_Particle_RainSplash() // FUNCTIO
 
 
 
-// FUNCTION: SHH 0x110c7ed0 ??_ETRndMaterial_Particle_RainSplash@@UAEPAXI@Z
+// FUNCTION: SHH 0x110c7ed0 ??_ETRndMaterial_Particle_RainSplash@@UAEPAXI@Z // FUNCTION: SHH360 0x828f18f8

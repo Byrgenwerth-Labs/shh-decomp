@@ -46,12 +46,12 @@
 
 
 
-TAIStateGoto::TAIStateGoto() // FUNCTION: SHH 0x106d56d0
+TAIStateGoto::TAIStateGoto() // FUNCTION: SHH 0x106d56d0 // FUNCTION: SHH360 0x82665b08
 	: m_hDestHint(0), m_hDestObject(0), m_bStateAllowAttacking(false), m_bActionAllowAttacking(true), m_fNextTacticsCheckTime(0.0f) {
 
 }
 
-TAIStateGoto::~TAIStateGoto() // FUNCTION: SHH 0x106d5730
+TAIStateGoto::~TAIStateGoto() // FUNCTION: SHH 0x106d5730 // FUNCTION: SHH360 0x82665b68
 {
 }
 
@@ -63,7 +63,7 @@ TAIStateGoto::~TAIStateGoto() // FUNCTION: SHH 0x106d5730
 
 
 
-bool TAIStateGoto::Initialize(TAI* pAI) // FUNCTION: SHH 0x106d5790
+bool TAIStateGoto::Initialize(TAI* pAI) // FUNCTION: SHH 0x106d5790 // FUNCTION: SHH360 0x82665e58
 {
 	if (!Parent::Initialize(pAI))
 		return false;
@@ -86,7 +86,7 @@ bool TAIStateGoto::Initialize(TAI* pAI) // FUNCTION: SHH 0x106d5790
 
 
 
-void TAIStateGoto::Uninitialize() // FUNCTION: SHH 0x106d5820
+void TAIStateGoto::Uninitialize() // FUNCTION: SHH 0x106d5820 // FUNCTION: SHH360 0x82665ec8
 {
 	m_pAI->GetBrain()->Set_NavStatus(NAV_Unset);
 	m_pAI->GetBrain()->Set_DestIsDynamic(false);
@@ -104,7 +104,7 @@ void TAIStateGoto::Uninitialize() // FUNCTION: SHH 0x106d5820
 
 
 
-void TAIStateGoto::Update() // FUNCTION: SHH 0x106d58b0
+void TAIStateGoto::Update() // FUNCTION: SHH 0x106d58b0 // STUB: SHH360 0x82665ef8
 {
 
 
@@ -225,14 +225,14 @@ void TAIStateGoto::Update() // FUNCTION: SHH 0x106d58b0
 
 
 
-TAIStateBase* TAIStateGoto::Clone() // FUNCTION: SHH 0x106d5de0
+TAIStateBase* TAIStateGoto::Clone() // FUNCTION: SHH 0x106d5de0 // FUNCTION: SHH360 0x82665bb0
 {
 
 	TAIStateGoto* pState = new TAIStateGoto;
 	return pState;
 }
 
-void TAIStateGoto::SetDestHint(unsigned int hHint) // FUNCTION: SHH 0x106d5e60
+void TAIStateGoto::SetDestHint(unsigned int hHint) // FUNCTION: SHH 0x106d5e60 // FUNCTION: SHH360 0x826663c0
 {
 
 
@@ -291,7 +291,7 @@ void TAIStateGoto::SetDestHint(unsigned int hHint) // FUNCTION: SHH 0x106d5e60
 		}
 	} }
 
-void TAIStateGoto::SetAllowAttacking(bool bAllow) // FUNCTION: SHH 0x106d60e0
+void TAIStateGoto::SetAllowAttacking(bool bAllow) // FUNCTION: SHH 0x106d60e0 // FUNCTION: SHH360 0x826661a8
 {
 	m_bActionAllowAttacking = bAllow;
 
@@ -301,7 +301,7 @@ void TAIStateGoto::SetAllowAttacking(bool bAllow) // FUNCTION: SHH 0x106d60e0
 	m_bStateAllowAttacking = AllowAttackMovement(pHint);
 }
 
-void TAIStateGoto::SetDestHintCombat(unsigned int hCover, unsigned int coverFlags, bool bStillInHint) // FUNCTION: SHH 0x106d6120
+void TAIStateGoto::SetDestHintCombat(unsigned int hCover, unsigned int coverFlags, bool bStillInHint) // FUNCTION: SHH 0x106d6120 // FUNCTION: SHH360 0x826665b8
 {
 
 	TAIWorldStateProperty* pPropAtHint = m_pAI->GetWorldState()->GetWSProp(WSK_AtNode);
@@ -409,12 +409,12 @@ void TAIStateGoto::SetDestHintCombat(unsigned int hCover, unsigned int coverFlag
 		}
 	} }
 
-void TAIStateGoto::SetUrgency(EAIMoveUrgency eUrgency) // FUNCTION: SHH 0x106d64f0
+void TAIStateGoto::SetUrgency(EAIMoveUrgency eUrgency) // FUNCTION: SHH 0x106d64f0 // FUNCTION: SHH360 0x82665c08
 {
 	m_pAI->GetBrain()->Set_MovementUrgency(eUrgency);
 }
 
-void TAIStateGoto::SetEnforceFacing(bool bEnforceFacing) // FUNCTION: SHH 0x106d6520
+void TAIStateGoto::SetEnforceFacing(bool bEnforceFacing) // FUNCTION: SHH 0x106d6520 // FUNCTION: SHH360 0x82665c18
 {
 	if (bEnforceFacing)
 	{
@@ -429,7 +429,7 @@ void TAIStateGoto::SetEnforceFacing(bool bEnforceFacing) // FUNCTION: SHH 0x106d
 	}
 }
 
-void TAIStateGoto::SetDestPosition(const TVector& vDest, const TVector& vOffset, bool bStillInHint) // FUNCTION: SHH 0x106d65b0
+void TAIStateGoto::SetDestPosition(const TVector& vDest, const TVector& vOffset, bool bStillInHint) // FUNCTION: SHH 0x106d65b0 // FUNCTION: SHH360 0x826661f8
 {
 
 
@@ -458,7 +458,7 @@ void TAIStateGoto::SetDestPosition(const TVector& vDest, const TVector& vOffset,
 	m_bStateAllowAttacking = AllowAttackMovement(0);
 }
 
-void TAIStateGoto::SetDestObject(unsigned int hObject, const TVector& vOffset) // FUNCTION: SHH 0x106d6680
+void TAIStateGoto::SetDestObject(unsigned int hObject, const TVector& vOffset) // FUNCTION: SHH 0x106d6680 // FUNCTION: SHH360 0x826662f8
 {
 
 	if (TAITools::GetObjectPosition(hObject, m_vDestPos))
@@ -487,7 +487,7 @@ void TAIStateGoto::SetDestObject(unsigned int hObject, const TVector& vOffset) /
 	}
 }
 
-void TAIStateGoto::NotifyHintOfArrival() // FUNCTION: SHH 0x106d6750
+void TAIStateGoto::NotifyHintOfArrival() // FUNCTION: SHH 0x106d6750 // FUNCTION: SHH360 0x82665c68
 {
 
 
@@ -513,12 +513,12 @@ void TAIStateGoto::NotifyHintOfArrival() // FUNCTION: SHH 0x106d6750
 
 
 
-void TAIStateGoto::SetDynamicRepathThreshold(float fThreshold) // FUNCTION: SHH 0x106d67a0
+void TAIStateGoto::SetDynamicRepathThreshold(float fThreshold) // FUNCTION: SHH 0x106d67a0 // FUNCTION: SHH360 0x82665cc0
 {
 	m_pAI->GetBrain()->Set_DynamicRepathThreshold(fThreshold);
 }
 
-void TAIStateGoto::SetDistanceThreshold(float fThreshold) // FUNCTION: SHH 0x106d67d0
+void TAIStateGoto::SetDistanceThreshold(float fThreshold) // FUNCTION: SHH 0x106d67d0 // FUNCTION: SHH360 0x82665cd0
 {
 	m_pAI->GetBrain()->Set_DestDistanceThreshold(fThreshold);
 }
@@ -532,12 +532,12 @@ void TAIStateGoto::SetDistanceThreshold(float fThreshold) // FUNCTION: SHH 0x106
 
 
 
-bool TAIStateGoto::IsAtDest(const TVector& vDest, float fThreshold) // FUNCTION: SHH 0x106d6800
+bool TAIStateGoto::IsAtDest(const TVector& vDest, float fThreshold) // FUNCTION: SHH 0x106d6800 // FUNCTION: SHH360 0x82665ce0
 {
 	return TAITools::DistanceWithinThreshold(m_pAI, m_pAI->GetPosition(), vDest, fThreshold);
 }
 
-void TAIStateGoto::NotifyActionComplete() // FUNCTION: SHH 0x106d6840
+void TAIStateGoto::NotifyActionComplete() // FUNCTION: SHH 0x106d6840 // FUNCTION: SHH360 0x82665d40
 {
 
 }
@@ -552,7 +552,7 @@ void TAIStateGoto::NotifyActionComplete() // FUNCTION: SHH 0x106d6840
 
 
 
-bool TAIStateGoto::AllowAttackMovement(IAIHint* pHint) const // FUNCTION: SHH 0x106d6850
+bool TAIStateGoto::AllowAttackMovement(IAIHint* pHint) const // FUNCTION: SHH 0x106d6850 // FUNCTION: SHH360 0x82665d48
 {
 
 
@@ -580,4 +580,4 @@ bool TAIStateGoto::AllowAttackMovement(IAIHint* pHint) const // FUNCTION: SHH 0x
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x106d6d90 ??_ETAIStateGoto@@UAEPAXI@Z
+// FUNCTION: SHH 0x106d6d90 ??_ETAIStateGoto@@UAEPAXI@Z // FUNCTION: SHH360 0x82665de8

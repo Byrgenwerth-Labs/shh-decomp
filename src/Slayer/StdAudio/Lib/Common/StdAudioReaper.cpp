@@ -18,7 +18,7 @@
 
 
 
-StdAudio::StdAudioReaper::StdAudioReaper() // FUNCTION: SHH 0x10c574c0
+StdAudio::StdAudioReaper::StdAudioReaper() // FUNCTION: SHH 0x10c574c0 // STUB: SHH360 0x82bd3bf8
 {
 	m_Type = SA_ITEM_REAPER;
 	m_Size = sizeof(StdAudioReaper);
@@ -26,17 +26,17 @@ StdAudio::StdAudioReaper::StdAudioReaper() // FUNCTION: SHH 0x10c574c0
 	m_nMaxReap = 4;
 }
 
-StdAudio::StdAudioReaper::~StdAudioReaper() // FUNCTION: SHH 0x10c57510
+StdAudio::StdAudioReaper::~StdAudioReaper() // FUNCTION: SHH 0x10c57510 // FUNCTION: SHH360 0x82bd3c58
 {
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioReaper::Reap() // FUNCTION: SHH 0x10c57530
+StdAudio::SA_ERROR StdAudio::StdAudioReaper::Reap() // FUNCTION: SHH 0x10c57530 // FUNCTION: SHH360 0x82bd3f90
 {
 	return StdAudioReaper::ProcessEvents();
 }
 
-bool StdAudio::StdAudioReaper::IsSpeakerTooHungry() // FUNCTION: SHH 0x10c57550
+bool StdAudio::StdAudioReaper::IsSpeakerTooHungry() // FUNCTION: SHH 0x10c57550 // STUB: SHH360 0x82bd3c68
 {
 	if (!m_pContext)
 		return true;
@@ -44,7 +44,7 @@ bool StdAudio::StdAudioReaper::IsSpeakerTooHungry() // FUNCTION: SHH 0x10c57550
 
 	return m_pContext->GetDefaultOutput()->GetHunger() < 120;
 }
-StdAudio::SA_ERROR StdAudio::StdAudioReaper::ProcessEvents() // FUNCTION: SHH 0x10c57590
+StdAudio::SA_ERROR StdAudio::StdAudioReaper::ProcessEvents() // FUNCTION: SHH 0x10c57590 // STUB: SHH360 0x82bd3d98
 {
 	StdAudioEvent* pCurrentEvent;
 	int result;
@@ -86,7 +86,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioReaper::ProcessEvents() // FUNCTION: SHH 0x
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioReaper::ProcessEvent(StdAudio::StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c57630
+StdAudio::SA_ERROR StdAudio::StdAudioReaper::ProcessEvent(StdAudio::StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c57630 // STUB: SHH360 0x82bd3e58
 {
 
 	StdAudioItem* pItemToDestroy;
@@ -151,7 +151,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioReaper::ProcessEvent(StdAudio::StdAudioEven
 	}
 	return StdAudioProcess::ProcessEvent(pCurrentEvent);
 }
-StdAudio::SA_ERROR StdAudio::StdAudioReaper::Destroy(int idItemToDestroy) // FUNCTION: SHH 0x10c577c0
+StdAudio::SA_ERROR StdAudio::StdAudioReaper::Destroy(int idItemToDestroy) // FUNCTION: SHH 0x10c577c0 // STUB: SHH360 0x82bd3cc8
 {
 
 
@@ -168,4 +168,4 @@ StdAudio::SA_ERROR StdAudio::StdAudioReaper::Destroy(int idItemToDestroy) // FUN
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10c57900 ??_GStdAudioReaper@StdAudio@@UAEPAXI@Z
+// FUNCTION: SHH 0x10c57900 ??_GStdAudioReaper@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bd3d38

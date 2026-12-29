@@ -34,12 +34,12 @@
 
 
 
-TAIActionGotoDisturbance::TAIActionGotoDisturbance() // FUNCTION: SHH 0x1067b410
+TAIActionGotoDisturbance::TAIActionGotoDisturbance() // FUNCTION: SHH 0x1067b410 // FUNCTION: SHH360 0x8262b3e8
 {
 
 }
 
-TAIActionGotoDisturbance::~TAIActionGotoDisturbance() // FUNCTION: SHH 0x1067b430
+TAIActionGotoDisturbance::~TAIActionGotoDisturbance() // FUNCTION: SHH 0x1067b430 // FUNCTION: SHH360 0x8262b428
 {
 
 }
@@ -52,7 +52,7 @@ TAIActionGotoDisturbance::~TAIActionGotoDisturbance() // FUNCTION: SHH 0x1067b43
 
 
 
-void TAIActionGotoDisturbance::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x1067b450
+void TAIActionGotoDisturbance::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x1067b450 // FUNCTION: SHH360 0x8262b438
 {
 	Parent::InitAction(pActionRecord);
 
@@ -78,7 +78,7 @@ void TAIActionGotoDisturbance::InitAction(TAIDB_ActionRecord* pActionRecord) // 
 
 
 
-void TAIActionGotoDisturbance::SetDynPlanWSPreconditions(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x1067b480
+void TAIActionGotoDisturbance::SetDynPlanWSPreconditions(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x1067b480 // FUNCTION: SHH360 0x8262b640
 {
 	Parent::SetDynPlanWSPreconditions(pAI, worldStateGoal);
 
@@ -97,14 +97,14 @@ void TAIActionGotoDisturbance::SetDynPlanWSPreconditions(TAI* pAI, TAIWorldState
 
 
 
-float GetDisturbanceDistanceThreshold(TAI* pAI) // FUNCTION: SHH 0x1067b500
+float GetDisturbanceDistanceThreshold(TAI* pAI) // FUNCTION: SHH 0x1067b500 // STUB: SHH360 0x8262b480
 {
 	float fThreshold = (MMax((float)(pAI->m_pCharacter->GetPrimaryBoundRadius() * 4.0), 48.0f));
 	return fThreshold;
 
 }
 
-void TAIActionGotoDisturbance::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067b570
+void TAIActionGotoDisturbance::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067b570 // STUB: SHH360 0x8262b6d8
 {
 	Parent::ActivateAction(pAI, worldState);
 
@@ -137,7 +137,7 @@ void TAIActionGotoDisturbance::ActivateAction(TAI* pAI, TAIWorldState& worldStat
 	Parent::ActivateAction(pAI, worldState);
 }
 
-void TAIActionGotoDisturbance::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x1067b720
+void TAIActionGotoDisturbance::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x1067b720 // FUNCTION: SHH360 0x8262b4d0
 {
 
 
@@ -158,7 +158,7 @@ void TAIActionGotoDisturbance::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x106
 
 
 
-bool TAIActionGotoDisturbance::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067b760
+bool TAIActionGotoDisturbance::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067b760 // STUB: SHH360 0x8262b820
 {
 
 
@@ -229,7 +229,7 @@ bool TAIActionGotoDisturbance::ValidateContextPreconditions(TAI* pAI, TAIWorldSt
 
 
 
-bool TAIActionGotoDisturbance::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067ba30
+bool TAIActionGotoDisturbance::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067ba30 // FUNCTION: SHH360 0x8262b530
 {
 	if (!Parent::ValidateAction(pAI))
 	{
@@ -263,7 +263,7 @@ bool TAIActionGotoDisturbance::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067b
 
 
 
-bool TAIActionGotoDisturbance::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067ba90
+bool TAIActionGotoDisturbance::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067ba90 // STUB: SHH360 0x8262b5a8
 {
 	if (StateComplete(pAI, STATE_Goto))
 	{
@@ -285,4 +285,4 @@ bool TAIActionGotoDisturbance::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x106
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1067bd80 ??_ETAIActionGotoDisturbance@@UAEPAXI@Z
+// FUNCTION: SHH 0x1067bd80 ??_ETAIActionGotoDisturbance@@UAEPAXI@Z // FUNCTION: SHH360 0x8262b5e0

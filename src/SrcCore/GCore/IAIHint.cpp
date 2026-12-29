@@ -28,7 +28,7 @@ struct TArchive;
 struct TProperty;
 struct TRTTI;
 
-// FUNCTION: SHH 0x106b4860 ?FindItem@?$TArray@I@@QBE_NABIAAH@Z
+// FUNCTION: SHH 0x106b4860 ?FindItem@?$TArray@I@@QBE_NABIAAH@Z // FUNCTION: SHH360 0x8264cd08
 template bool TArray<unsigned int>::FindItem(unsigned int const&, int&)const ;
 #include "../../Slayer/Tools/HavokTools/GNavMesh/tnavmesh.h"
 #include "AIAttributes.h"
@@ -50,7 +50,7 @@ static const char* s_playModeValues[] = {
 
 
 
-INSTANCE_IMPLEMENT(IAIHint, IEntity) // FUNCTION: SHH 0x106add00 // FUNCTION: SHH 0x106add10 // FUNCTION: SHH 0x106add20 // FUNCTION: SHH 0x106add30 // FUNCTION: SHH 0x106add40
+INSTANCE_IMPLEMENT(IAIHint, IEntity) // FUNCTION: SHH 0x106add00 // FUNCTION: SHH 0x106add10 // FUNCTION: SHH 0x106add20 // FUNCTION: SHH 0x106add30 // FUNCTION: SHH 0x106add40 // FUNCTION: SHH360 0x8264bfa0 // FUNCTION: SHH360 0x8264bfb0 // FUNCTION: SHH360 0x8264bfc0 // FUNCTION: SHH360 0x8264bfc8 // STUB: SHH360 0x8264bfd8
 
 
 
@@ -81,11 +81,11 @@ INSTANCE_IMPLEMENT(IAIHint, IEntity) // FUNCTION: SHH 0x106add00 // FUNCTION: SH
 
 
 
-IAIHint::IAIHint() // FUNCTION: SHH 0x106add80
+IAIHint::IAIHint() // FUNCTION: SHH 0x106add80 // FUNCTION: SHH360 0x8264f1a0
 	: m_bAlignToGround(true), m_bEnabled(true), m_eHintType(HINTTYPE_INVALID), m_fOffset(12.0f), m_bAllCharacters(true), m_bOneAtATime(true), m_bObeyFacing(true), m_bRequiresArmedWeapon(false), m_bUseAutonomously(true), m_eUrgency(1), m_taskFlags(TASKFLAG_None), m_bTriggerOnce(false), m_bTriggered(false), m_fProhibitTimeAfterCompletionAll(0.0f), m_fProhibitTimeAfterCompletionMe(0.0f), m_fDisabledUntil(0.0f)
 {
 }
-IAIHint::~IAIHint() // FUNCTION: SHH 0x106adf40
+IAIHint::~IAIHint() // FUNCTION: SHH 0x106adf40 // FUNCTION: SHH360 0x8264f500
 {
 }
 
@@ -99,7 +99,7 @@ IAIHint::~IAIHint() // FUNCTION: SHH 0x106adf40
 
 
 
-bool IAIHint::Init() // FUNCTION: SHH 0x106ae040
+bool IAIHint::Init() // FUNCTION: SHH 0x106ae040 // FUNCTION: SHH360 0x8264d208
 {
 	if (!IObject::Init())
 		return false;
@@ -124,7 +124,7 @@ bool IAIHint::Init() // FUNCTION: SHH 0x106ae040
 
 
 
-void IAIHint::Tick(const TGTickParams& params) // FUNCTION: SHH 0x106ae090
+void IAIHint::Tick(const TGTickParams& params) // FUNCTION: SHH 0x106ae090 // FUNCTION: SHH360 0x8264d2b0
 {
 	IObject::Tick(params);
 	for (unsigned int* it = m_dCharactersUsingNode.Begin(); it != m_dCharactersUsingNode.End(); it++)
@@ -150,7 +150,7 @@ void IAIHint::Tick(const TGTickParams& params) // FUNCTION: SHH 0x106ae090
 
 
 
-void IAIHint::InitInLevel() // FUNCTION: SHH 0x106ae130
+void IAIHint::InitInLevel() // FUNCTION: SHH 0x106ae130 // FUNCTION: SHH360 0x8264d388
 {
 	IObject::InitInLevel();
 
@@ -223,7 +223,7 @@ void IAIHint::InitInLevel() // FUNCTION: SHH 0x106ae130
 
 
 
-const TVector& IAIHint::Facing() const // FUNCTION: SHH 0x106aea80
+const TVector& IAIHint::Facing() const // FUNCTION: SHH 0x106aea80 // FUNCTION: SHH360 0x8264c008
 {
 	return Mtx_GetWorld().rz;
 }
@@ -237,7 +237,7 @@ const TVector& IAIHint::Facing() const // FUNCTION: SHH 0x106aea80
 
 
 
-bool IAIHint::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest, THintUsageResponse* pResponse, EAITacticsStrictnessLevel eStrictness) // FUNCTION: SHH 0x106aeaa0
+bool IAIHint::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest, THintUsageResponse* pResponse, EAITacticsStrictnessLevel eStrictness) // FUNCTION: SHH 0x106aeaa0 // STUB: SHH360 0x8264edd0
 {
 	if (!pAI)
 	{
@@ -293,7 +293,7 @@ bool IAIHint::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest, THi
 
 
 
-bool IAIHint::VerifyLiveObjects() // FUNCTION: SHH 0x106aebf0
+bool IAIHint::VerifyLiveObjects() // FUNCTION: SHH 0x106aebf0 // FUNCTION: SHH360 0x8264e230
 {
 	for (TLiveObjectData* it = m_dLiveObjects.Begin(); it != m_dLiveObjects.End(); it++)
 	{
@@ -343,7 +343,7 @@ bool IAIHint::VerifyLiveObjects() // FUNCTION: SHH 0x106aebf0
 
 
 
-bool IAIHint::GetUsageParams(TAI* pAI, const THintUsageRequest& request, THintUsageResponse& response) // FUNCTION: SHH 0x106aecb0
+bool IAIHint::GetUsageParams(TAI* pAI, const THintUsageRequest& request, THintUsageResponse& response) // FUNCTION: SHH 0x106aecb0 // FUNCTION: SHH360 0x8264d810
 {
 	TVector vPosition = GetHintUsePosition(pAI);
 	response.m_coverFlags = 0;
@@ -363,7 +363,7 @@ bool IAIHint::GetUsageParams(TAI* pAI, const THintUsageRequest& request, THintUs
 
 
 
-void IAIHint::HandleArrival(TAI* pAI) // FUNCTION: SHH 0x106aed50
+void IAIHint::HandleArrival(TAI* pAI) // FUNCTION: SHH 0x106aed50 // FUNCTION: SHH360 0x8264e2f0
 {
 
 
@@ -391,12 +391,12 @@ void IAIHint::HandleArrival(TAI* pAI) // FUNCTION: SHH 0x106aed50
 	AI_DEBUG_MSG(AIDEBUG_FLAG_ALL, pAI, "\"Hint\"", TString("Arrived at hint %d", GetID()));
 }
 
-void IAIHint::HandleUseBegin(TAI* pAI) // FUNCTION: SHH 0x106aeed0
+void IAIHint::HandleUseBegin(TAI* pAI) // FUNCTION: SHH 0x106aeed0 // FUNCTION: SHH360 0x8264c030
 {
 }
 
 
-void IAIHint::HandleUseComplete(TAI* pAI) // FUNCTION: SHH 0x106aeee0
+void IAIHint::HandleUseComplete(TAI* pAI) // FUNCTION: SHH 0x106aeee0 // FUNCTION: SHH360 0x8264e498
 {
 	pAI->GetWorldState()->SetWSProp(WSK_UsingNode, TAITools::GetAIObjectID(pAI), WST_HObject, id);
 
@@ -444,7 +444,7 @@ void IAIHint::HandleUseComplete(TAI* pAI) // FUNCTION: SHH 0x106aeee0
 
 
 
-const TVector& IAIHint::GetHintUsePosition(TAI* pAI) // FUNCTION: SHH 0x106af0d0
+const TVector& IAIHint::GetHintUsePosition(TAI* pAI) // FUNCTION: SHH 0x106af0d0 // FUNCTION: SHH360 0x8264c038
 {
 	return Mtx_GetPosition();
 }
@@ -457,7 +457,7 @@ const TVector& IAIHint::GetHintUsePosition(TAI* pAI) // FUNCTION: SHH 0x106af0d0
 
 
 
-bool IAIHint::IsClaimedBy(TAI* pAI) // FUNCTION: SHH 0x106af0f0
+bool IAIHint::IsClaimedBy(TAI* pAI) // FUNCTION: SHH 0x106af0f0 // FUNCTION: SHH360 0x8264d8a0
 {
 	return m_dCharactersUsingNode.Contains(pAI->m_pCharacter->GetID());
 }
@@ -471,7 +471,7 @@ bool IAIHint::IsClaimedBy(TAI* pAI) // FUNCTION: SHH 0x106af0f0
 
 
 
-bool IAIHint::ClaimHint(TAI* pAI) // FUNCTION: SHH 0x106af140
+bool IAIHint::ClaimHint(TAI* pAI) // FUNCTION: SHH 0x106af140 // FUNCTION: SHH360 0x8264f580
 {
 	if (!ValidForCharacter(pAI->m_pCharacter))
 		return false;
@@ -490,7 +490,7 @@ bool IAIHint::ClaimHint(TAI* pAI) // FUNCTION: SHH 0x106af140
 
 
 
-void IAIHint::UnclaimHint(TAI* pAI) // FUNCTION: SHH 0x106af1d0
+void IAIHint::UnclaimHint(TAI* pAI) // FUNCTION: SHH 0x106af1d0 // FUNCTION: SHH360 0x8264f628
 {
 	int index = 0;
 	if (m_dCharactersUsingNode.FindItem(pAI->m_pCharacter->GetID(), index))
@@ -510,7 +510,7 @@ void IAIHint::UnclaimHint(TAI* pAI) // FUNCTION: SHH 0x106af1d0
 
 
 
-void IAIHint::HandleDeparture(TAI* pAI) // FUNCTION: SHH 0x106af260
+void IAIHint::HandleDeparture(TAI* pAI) // FUNCTION: SHH 0x106af260 // FUNCTION: SHH360 0x8264c040
 {
 	UnclaimHint(pAI);
 
@@ -553,7 +553,7 @@ void IAIHint::HandleDeparture(TAI* pAI) // FUNCTION: SHH 0x106af260
 
 
 
-bool IAIHint::VariableConditionsMet(TAI* pAI) // FUNCTION: SHH 0x106af560
+bool IAIHint::VariableConditionsMet(TAI* pAI) // FUNCTION: SHH 0x106af560 // FUNCTION: SHH360 0x8264e648
 {
 	if (!m_driveVars.VariableConditionsMet(pAI))
 		return false;
@@ -576,12 +576,12 @@ bool IAIHint::VariableConditionsMet(TAI* pAI) // FUNCTION: SHH 0x106af560
 
 
 
-bool IAIHint::SatisfiesVariables(TAI* pAI) // FUNCTION: SHH 0x106af5f0
+bool IAIHint::SatisfiesVariables(TAI* pAI) // FUNCTION: SHH 0x106af5f0 // FUNCTION: SHH360 0x8264d928
 {
 	return m_driveVars.SatisfiesVariables(pAI);
 }
 
-bool IAIHint::DisatisfiesVariables(TAI* pAI) // FUNCTION: SHH 0x106af610
+bool IAIHint::DisatisfiesVariables(TAI* pAI) // FUNCTION: SHH 0x106af610 // FUNCTION: SHH360 0x8264d930
 {
 	return m_driveVars.DisatisfiesVariables(pAI);
 }
@@ -595,7 +595,7 @@ bool IAIHint::DisatisfiesVariables(TAI* pAI) // FUNCTION: SHH 0x106af610
 
 
 
-bool IAIHint::ValidForCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x106af630
+bool IAIHint::ValidForCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x106af630 // STUB: SHH360 0x8264f6b8
 {
 
 
@@ -687,7 +687,7 @@ bool IAIHint::ValidForCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x106af
 
 
 
-bool IAIHint::ValidForClass(EAICharClass eClass) // FUNCTION: SHH 0x106afb20
+bool IAIHint::ValidForClass(EAICharClass eClass) // FUNCTION: SHH 0x106afb20 // FUNCTION: SHH360 0x8264c258
 {
 	if (AllCharactersAllowed())
 		return true;
@@ -707,12 +707,12 @@ bool IAIHint::ValidForClass(EAICharClass eClass) // FUNCTION: SHH 0x106afb20
 
 
 
-void IAIHint::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0x106afb50
+void IAIHint::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0x106afb50 // FUNCTION: SHH360 0x8264c270
 {
 	IObject::SerializeProperties(aArchive);
 }
 
-void IAIHint::Prop_Serialize() // FUNCTION: SHH 0x106afb70
+void IAIHint::Prop_Serialize() // FUNCTION: SHH 0x106afb70 // FUNCTION: SHH360 0x82652b10
 {
 	IObject::Prop_Serialize();
 
@@ -762,7 +762,7 @@ void IAIHint::Prop_Serialize() // FUNCTION: SHH 0x106afb70
 	GetClassScriptDef()->Prop_AddGrpList_("Live Objects", m_dLiveObjects, 0x10, 0, __FILE__, __LINE__)->SetHelpText("For this hint to be valid, all attached objects must be 'alive' (Applies to Multi-Stage Chunks Only).");
 }
 
-void IAIHint::TLiveObjectData::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x106b02d0 // The property registration and its cleanup need original-path comparison.
+void IAIHint::TLiveObjectData::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x106b02d0 // The property registration and its cleanup need original-path comparison. // FUNCTION: SHH360 0x826511d8
 {
 	TArray<TTypeInfoPrim> dTypes;
 	dTypes.Add(IMesh::GetRTTI());
@@ -776,7 +776,7 @@ void IAIHint::TLiveObjectData::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTIO
 
 
 
-void IAIHint::Script_Setup() // FUNCTION: SHH 0x106b03a0
+void IAIHint::Script_Setup() // FUNCTION: SHH 0x106b03a0 // FUNCTION: SHH360 0x8264c278
 {
 }
 
@@ -818,7 +818,7 @@ void IAIHint::SlayEd_Select(bool bSelected) // FUNCTION: SHH 0x106b03d0
 
 
 
-void IAIHint::SlayEdRefresh() // FUNCTION: SHH 0x106b03f0
+void IAIHint::SlayEdRefresh() // FUNCTION: SHH 0x106b03f0 // STUB: SHH360 0x8264c280
 {
 	if (TGO::RunningEditor())
 	{
@@ -921,7 +921,7 @@ const char* IAIHint::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106b1020
 
 
 
-void IAIHint::RenderDebug() // FUNCTION: SHH 0x106b1030
+void IAIHint::RenderDebug() // FUNCTION: SHH 0x106b1030 // FUNCTION: SHH360 0x8264e730
 {
 	ICameraControlManager* pCameraMgr = rtti_cast<ICameraControlManager>(TGO::GetCamera());
 	const TMatrix4& mWorld = Mtx_GetWorld();
@@ -952,7 +952,7 @@ void IAIHint::RenderDebug() // FUNCTION: SHH 0x106b1030
 
 
 
-void IAIHint::Trigger() // FUNCTION: SHH 0x106b1140
+void IAIHint::Trigger() // FUNCTION: SHH 0x106b1140 // FUNCTION: SHH360 0x8264e868
 {
 	IObject::Trigger();
 	if (m_bTriggerOnce && m_bTriggered)
@@ -980,7 +980,7 @@ void IAIHint::Trigger() // FUNCTION: SHH 0x106b1140
 
 
 
-void IAIHint::TriggerCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x106b11f0
+void IAIHint::TriggerCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x106b11f0 // FUNCTION: SHH360 0x8264c2a0
 {
 	if (pCharacter)
 	{
@@ -1000,7 +1000,7 @@ void IAIHint::TriggerCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x106b11
 
 
 
-void IAIHint::UnTrigger() // FUNCTION: SHH 0x106b1270
+void IAIHint::UnTrigger() // FUNCTION: SHH 0x106b1270 // FUNCTION: SHH360 0x8264e958
 {
 	IObject::UnTrigger();
 	for (unsigned int i = 0; i < m_dTaskCharacters.Length(); i++)
@@ -1021,7 +1021,7 @@ void IAIHint::UnTrigger() // FUNCTION: SHH 0x106b1270
 
 
 
-void IAIHint::UnTriggerCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x106b1300
+void IAIHint::UnTriggerCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x106b1300 // FUNCTION: SHH360 0x8264c318
 {
 	if (pCharacter)
 	{
@@ -1048,7 +1048,7 @@ void IAIHint::UnTriggerCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x106b
 
 
 
-bool IAIHint::IsPointTacticallyValid(const IAIHint* pHint, float fSafetyRadius, float fHintFOV, TAI* pAI, const TVector& vPos, EAITacticsStrictnessLevel eStrictness) // FUNCTION: SHH 0x106b1420
+bool IAIHint::IsPointTacticallyValid(const IAIHint* pHint, float fSafetyRadius, float fHintFOV, TAI* pAI, const TVector& vPos, EAITacticsStrictnessLevel eStrictness) // FUNCTION: SHH 0x106b1420 // STUB: SHH360 0x8264d948
 {
 	if (eStrictness == TACTICS_None)
 
@@ -1153,7 +1153,7 @@ bool IAIHint::IsPointTacticallyValid(const IAIHint* pHint, float fSafetyRadius, 
 
 
 
-bool IAIHint::IsCombatHint() // FUNCTION: SHH 0x106b1770
+bool IAIHint::IsCombatHint() // FUNCTION: SHH 0x106b1770 // FUNCTION: SHH360 0x8264c3c0
 {
 	if (m_eHintType == HINTTYPE_CoverPoint ||
 		m_eHintType == HINTTYPE_CoverRegion ||
@@ -1171,17 +1171,17 @@ bool IAIHint::IsCombatHint() // FUNCTION: SHH 0x106b1770
 
 
 
-TAIHintDependency::TAIHintDependency() // FUNCTION: SHH 0x106b17b0
+TAIHintDependency::TAIHintDependency() // FUNCTION: SHH 0x106b17b0 // FUNCTION: SHH360 0x82651928
 {
 	SetTrait(HINTDEP_None);
 }
 
-TAIHintDependency::~TAIHintDependency() // FUNCTION: SHH 0x106b1830
+TAIHintDependency::~TAIHintDependency() // FUNCTION: SHH 0x106b1830 // FUNCTION: SHH360 0x826519f0
 {
 	SetTrait(HINTDEP_None);
 }
 
-void TAIHintDependency::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x106b18b0
+void TAIHintDependency::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x106b18b0 // FUNCTION: SHH360 0x82651e58
 {
 	pScriptDef->Prop_Controller_Begin_("Dependency", *GetController(), 0, __FILE__, __LINE__);
 	pScriptDef->Prop_Controller_AddNull("None");
@@ -1194,7 +1194,7 @@ void TAIHintDependency::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 
 	pScriptDef->Prop_AddGrpList_("Conditions", m_dConditions, 0x100, 0, __FILE__, __LINE__)->SetHelpText("Conditions that must succeed for this dependency to run.");
 }
 
-void TAIHintDependency::SerializeControllers(TScriptDef* pScriptDef) // FUNCTION: SHH 0x106b1960
+void TAIHintDependency::SerializeControllers(TScriptDef* pScriptDef) // FUNCTION: SHH 0x106b1960 // FUNCTION: SHH360 0x826512b0
 {
 
 
@@ -1211,7 +1211,7 @@ void TAIHintDependency::SerializeControllers(TScriptDef* pScriptDef) // FUNCTION
 
 }
 
-void TAIHintDependency::SetTrait(EAIHintDependencyType eTrait) // FUNCTION: SHH 0x106b1aa0
+void TAIHintDependency::SetTrait(EAIHintDependencyType eTrait) // FUNCTION: SHH 0x106b1aa0 // FUNCTION: SHH360 0x826513e0
 {
 	switch (m_nTrait) {
 	case HINTDEP_None: m_pData = 0; break;
@@ -1228,7 +1228,7 @@ void TAIHintDependency::SetTrait(EAIHintDependencyType eTrait) // FUNCTION: SHH 
 	default: m_pData = 0; break;
 	}
 }
-void TAIHintDependency::UpdateProperties() // FUNCTION: SHH 0x106b1bf0
+void TAIHintDependency::UpdateProperties() // FUNCTION: SHH 0x106b1bf0 // FUNCTION: SHH360 0x8264dc20
 {
 	if (GetData())
 	{
@@ -1238,19 +1238,19 @@ void TAIHintDependency::UpdateProperties() // FUNCTION: SHH 0x106b1bf0
 
 
 
-void TAIHintDependency::TAIHintDependencyInfo_PlaySequence::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x106b1c30 // The play-mode table's data relocation needs verification.
+void TAIHintDependency::TAIHintDependencyInfo_PlaySequence::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x106b1c30 // The play-mode table's data relocation needs verification. // FUNCTION: SHH360 0x8264c3e8
 {
 	m_seqController.Prop_SerializeSequenceController(pScriptDef, "Animation", "controller");
 	pScriptDef->Prop_AddDrp("Play Mode", m_ePlayMode, 0, s_playModeValues, 2);
 }
 
-void TAIHintDependency::TAIHintDependencyInfo_Pause::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x106b1c80
+void TAIHintDependency::TAIHintDependencyInfo_Pause::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x106b1c80 // FUNCTION: SHH360 0x8264c468
 {
 	pScriptDef->Prop_AddFlt("Pause Time Min", m_fPauseTimeMin, 0, 0.0f, 1.0e38f)
 		->SetHelpText("Actual pause time will be random, but between these min and max values.");
 	pScriptDef->Prop_AddFlt("Pause Time Max", m_fPauseTimeMax, 0, 0.0f, 1.0e38f);
 }
-void TAIHintDependency::TAIHintDependencyInfo_Interact::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x106b1cf0
+void TAIHintDependency::TAIHintDependencyInfo_Interact::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x106b1cf0 // FUNCTION: SHH360 0x826514d0
 {
 	pScriptDef->Prop_AddInstPtr("Interactive Mesh", m_pInteractiveMesh, 0);
 
@@ -1266,13 +1266,13 @@ void TAIHintDependency::TAIHintDependencyInfo_Interact::Prop_Serialize(TScriptDe
 	pScriptDef->Prop_AddBool("Force Align to Hint", m_bForceAlignToHint, 0)->SetHelpText("If set, AI will align to hint prior to engaging IMS");
 }
 
-void TAIHintDependency::TAIHintDependencyInfo_PlaySequence::UpdateProperties() // FUNCTION: SHH 0x106b1e50
+void TAIHintDependency::TAIHintDependencyInfo_PlaySequence::UpdateProperties() // FUNCTION: SHH 0x106b1e50 // FUNCTION: SHH360 0x8264c518
 {
 	m_seqController.Serialize();
 }
 
 
-void TAIHintDependency::TAIHintDependencyInfo_Interact::UpdateProperties() // FUNCTION: SHH 0x106b1e70
+void TAIHintDependency::TAIHintDependencyInfo_Interact::UpdateProperties() // FUNCTION: SHH 0x106b1e70 // STUB: SHH360 0x8264c520
 {
 	if (TGO::RunningEditor())
 	{
@@ -1290,7 +1290,7 @@ void TAIHintDependency::TAIHintDependencyInfo_Interact::UpdateProperties() // FU
 
 
 
-void TAIHintDependency::TAIHintDependencyInfo_Interact::UpdateStates() // FUNCTION: SHH 0x106b1ef0
+void TAIHintDependency::TAIHintDependencyInfo_Interact::UpdateStates() // FUNCTION: SHH 0x106b1ef0 // STUB: SHH360 0x8264c528
 {
 	static TIDString s_none = TIDStringLiteral("(None)");
 	m_dStates.Clear();
@@ -1316,7 +1316,7 @@ void TAIHintDependency::TAIHintDependencyInfo_Interact::UpdateStates() // FUNCTI
 
 
 
-void TDriveVariables::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x106b1ff0
+void TDriveVariables::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x106b1ff0 // FUNCTION: SHH360 0x8264c530
 {
 	pScriptDef->Prop_AddFlt("Alpha Delta", m_fAlphaDelta, 0, -1.0e38f, 1.0e38f)->SetHelpText("Alpha will change by this amount once hint usage is complete.");
 	pScriptDef->Prop_AddFlt("Beta Delta", m_fBetaDelta, 0, -1.0e38f, 1.0e38f)->SetHelpText("Beta will change by this amount once hint usage is complete.");
@@ -1340,7 +1340,7 @@ void TDriveVariables::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x
 
 }
 
-bool TDriveVariables::VariableConditionsMet(TAI* pAI) // FUNCTION: SHH 0x106b2370
+bool TDriveVariables::VariableConditionsMet(TAI* pAI) // FUNCTION: SHH 0x106b2370 // FUNCTION: SHH360 0x8264c818
 {
 	float fAlpha = pAI->GetBrain()->Get_AlphaDrive();
 	float fBeta = pAI->GetBrain()->Get_BetaDrive();
@@ -1367,7 +1367,7 @@ bool TDriveVariables::VariableConditionsMet(TAI* pAI) // FUNCTION: SHH 0x106b237
 
 
 
-void TDriveVariables::UpdateVariables_Complete(TAI* pAI) // FUNCTION: SHH 0x106b2450
+void TDriveVariables::UpdateVariables_Complete(TAI* pAI) // FUNCTION: SHH 0x106b2450 // FUNCTION: SHH360 0x8264c880
 {
 
 
@@ -1414,7 +1414,7 @@ void TDriveVariables::UpdateVariables_Complete(TAI* pAI) // FUNCTION: SHH 0x106b
 }
 
 
-void TDriveVariables::UpdateVariables_Tick(TAI* pAI, float fElapsed) // FUNCTION: SHH 0x106b27b0
+void TDriveVariables::UpdateVariables_Tick(TAI* pAI, float fElapsed) // FUNCTION: SHH 0x106b27b0 // FUNCTION: SHH360 0x8264c980
 {
 	float fAlpha = pAI->GetBrain()->Get_AlphaDrive();
 	float fBeta = pAI->GetBrain()->Get_BetaDrive();
@@ -1440,7 +1440,7 @@ void TDriveVariables::UpdateVariables_Tick(TAI* pAI, float fElapsed) // FUNCTION
 
 
 
-bool TDriveVariables::SatisfiesVariables(TAI* pAI) // FUNCTION: SHH 0x106b2900
+bool TDriveVariables::SatisfiesVariables(TAI* pAI) // FUNCTION: SHH 0x106b2900 // FUNCTION: SHH360 0x8264c9e0
 {
 	if (pAI->GetBrain()->Get_AlphaDrive() > 0.0f && (m_fAlphaDelta < 0.0f || m_fAlphaInstant < pAI->GetBrain()->Get_AlphaDrive() || m_fAlphaChangeRate < 0.0f))
 		return true;
@@ -1466,7 +1466,7 @@ bool TDriveVariables::SatisfiesVariables(TAI* pAI) // FUNCTION: SHH 0x106b2900
 
 
 
-bool TDriveVariables::DisatisfiesVariables(TAI* pAI) // FUNCTION: SHH 0x106b2ab0
+bool TDriveVariables::DisatisfiesVariables(TAI* pAI) // FUNCTION: SHH 0x106b2ab0 // FUNCTION: SHH360 0x8264ca90
 {
 	if (m_fAlphaDelta > 0.0f || m_fAlphaInstant > pAI->GetBrain()->Get_AlphaDrive() || m_fAlphaChangeRate > 0.0f)
 		return true;
@@ -1488,7 +1488,7 @@ bool TDriveVariables::DisatisfiesVariables(TAI* pAI) // FUNCTION: SHH 0x106b2ab0
 
 
 
-bool TDriveVariables::ShouldTick() // FUNCTION: SHH 0x106b2bc0
+bool TDriveVariables::ShouldTick() // FUNCTION: SHH 0x106b2bc0 // FUNCTION: SHH360 0x8264cb20
 {
 	if (m_fAlphaChangeRate > 0.0f || m_fBetaChangeRate > 0.0f || m_fGammaChangeRate > 0.0f)
 		return true;
@@ -1496,205 +1496,205 @@ bool TDriveVariables::ShouldTick() // FUNCTION: SHH 0x106b2bc0
 }
 
 // Header-owned and compiler-generated functions in IAIHint.obj:
-// FUNCTION: SHH 0x106b3fd0 ??0TDriveVariables@@QAE@XZ
-// FUNCTION: SHH 0x106b4110 ?GetTypeInfo@IAIHint@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x106b4140 ?IsTypeOf@IAIHint@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x106b41d0 ?GetParentTypeInfo@IAIHint@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x106b4200 ?GetTypeName@IAIHint@@UAEPBDXZ
-// FUNCTION: SHH 0x106b4220 ?IsEditorType@IAIHint@@UBE_NXZ
-// FUNCTION: SHH 0x106b4270 ??_EIAIHint@@UAEPAXI@Z
-// FUNCTION: SHH 0x106b42b0 ??_ETAIHintDependency@@UAEPAXI@Z
-// FUNCTION: SHH 0x106b42f0 ?Prop_Serialize@TAIHintDependencyInfo@@UAEXPAUTScriptDef@@@Z
-// FUNCTION: SHH 0x106b4300 ?UpdateProperties@TAIHintDependencyInfo@@UAEXXZ
-// FUNCTION: SHH 0x106b4310 ??0TAIHintDependencyInfo_Interact@TAIHintDependency@@QAE@XZ
-// FUNCTION: SHH 0x106b4400 ??1TAIHintDependencyInfo_PlaySequence@TAIHintDependency@@QAE@XZ
-// FUNCTION: SHH 0x106b4490 ??1TAIHintDependencyInfo_Interact@TAIHintDependency@@QAE@XZ
-// FUNCTION: SHH 0x106b4510 ??1?$TControllerInterface@W4EAIHintDependencyType@@UTAIHintDependencyInfo@@@@QAE@XZ
-// FUNCTION: SHH 0x106b4520 ?Constructor@?$TControllerItemInterface@UTAIHintDependencyInfo_PlaySequence@TAIHintDependency@@@@SAPAUTAIHintDependencyInfo_PlaySequence@TAIHintDependency@@XZ
-// FUNCTION: SHH 0x106b45e0 ?Destructor@?$TControllerItemInterface@UTAIHintDependencyInfo_PlaySequence@TAIHintDependency@@@@SAXPAX@Z
-// FUNCTION: SHH 0x106b4640 ?Constructor@?$TControllerItemInterface@UTAIHintDependencyInfo_Pause@TAIHintDependency@@@@SAPAUTAIHintDependencyInfo_Pause@TAIHintDependency@@XZ
-// FUNCTION: SHH 0x106b46d0 ?Destructor@?$TControllerItemInterface@UTAIHintDependencyInfo_Pause@TAIHintDependency@@@@SAXPAX@Z // The explicit controller destructor instance needs original-path comparison.
+// FUNCTION: SHH 0x106b3fd0 ??0TDriveVariables@@QAE@XZ // FUNCTION: SHH360 0x8264bf38
+// FUNCTION: SHH 0x106b4110 ?GetTypeInfo@IAIHint@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8264f400
+// FUNCTION: SHH 0x106b4140 ?IsTypeOf@IAIHint@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8264f438
+// FUNCTION: SHH 0x106b41d0 ?GetParentTypeInfo@IAIHint@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8264f4c8
+// FUNCTION: SHH 0x106b4200 ?GetTypeName@IAIHint@@UAEPBDXZ // FUNCTION: SHH360 0x8264f3d8
+// FUNCTION: SHH 0x106b4220 ?IsEditorType@IAIHint@@UBE_NXZ // FUNCTION: SHH360 0x8264f3e8
+// FUNCTION: SHH 0x106b4270 ??_EIAIHint@@UAEPAXI@Z // FUNCTION: SHH360 0x82650788
+// FUNCTION: SHH 0x106b42b0 ??_ETAIHintDependency@@UAEPAXI@Z // FUNCTION: SHH360 0x82651e08
+// FUNCTION: SHH 0x106b42f0 ?Prop_Serialize@TAIHintDependencyInfo@@UAEXPAUTScriptDef@@@Z // FUNCTION: SHH360 0x8264bf28
+// FUNCTION: SHH 0x106b4300 ?UpdateProperties@TAIHintDependencyInfo@@UAEXXZ // FUNCTION: SHH360 0x8264bf30
+// FUNCTION: SHH 0x106b4310 ??0TAIHintDependencyInfo_Interact@TAIHintDependency@@QAE@XZ // FUNCTION: SHH360 0x8264f118
+// FUNCTION: SHH 0x106b4400 ??1TAIHintDependencyInfo_PlaySequence@TAIHintDependency@@QAE@XZ // FUNCTION: SHH360 0x8264dbe0
+// FUNCTION: SHH 0x106b4490 ??1TAIHintDependencyInfo_Interact@TAIHintDependency@@QAE@XZ // FUNCTION: SHH360 0x8264f930
+// FUNCTION: SHH 0x106b4510 ??1?$TControllerInterface@W4EAIHintDependencyType@@UTAIHintDependencyInfo@@@@QAE@XZ // FUNCTION: SHH360 0x8264cb70
+// FUNCTION: SHH 0x106b4520 ?Constructor@?$TControllerItemInterface@UTAIHintDependencyInfo_PlaySequence@TAIHintDependency@@@@SAPAUTAIHintDependencyInfo_PlaySequence@TAIHintDependency@@XZ // FUNCTION: SHH360 0x8264ea28
+// FUNCTION: SHH 0x106b45e0 ?Destructor@?$TControllerItemInterface@UTAIHintDependencyInfo_PlaySequence@TAIHintDependency@@@@SAXPAX@Z // FUNCTION: SHH360 0x8264eaa8
+// FUNCTION: SHH 0x106b4640 ?Constructor@?$TControllerItemInterface@UTAIHintDependencyInfo_Pause@TAIHintDependency@@@@SAPAUTAIHintDependencyInfo_Pause@TAIHintDependency@@XZ // FUNCTION: SHH360 0x8264dc40
+// FUNCTION: SHH 0x106b46d0 ?Destructor@?$TControllerItemInterface@UTAIHintDependencyInfo_Pause@TAIHintDependency@@@@SAXPAX@Z // The explicit controller destructor instance needs original-path comparison. // FUNCTION: SHH360 0x8264cb88
 template void TControllerItemInterface<TAIHintDependency::TAIHintDependencyInfo_Pause>::Destructor(void*);
-// FUNCTION: SHH 0x106b46f0 ?Constructor@?$TControllerItemInterface@UTAIHintDependencyInfo_Interact@TAIHintDependency@@@@SAPAUTAIHintDependencyInfo_Interact@TAIHintDependency@@XZ
-// FUNCTION: SHH 0x106b4780 ?Destructor@?$TControllerItemInterface@UTAIHintDependencyInfo_Interact@TAIHintDependency@@@@SAXPAX@Z // The explicit controller destructor instance needs original-path comparison.
+// FUNCTION: SHH 0x106b46f0 ?Constructor@?$TControllerItemInterface@UTAIHintDependencyInfo_Interact@TAIHintDependency@@@@SAPAUTAIHintDependencyInfo_Interact@TAIHintDependency@@XZ // FUNCTION: SHH360 0x8264f970
+// FUNCTION: SHH 0x106b4780 ?Destructor@?$TControllerItemInterface@UTAIHintDependencyInfo_Interact@TAIHintDependency@@@@SAXPAX@Z // The explicit controller destructor instance needs original-path comparison. // FUNCTION: SHH360 0x826507d8
 template void TControllerItemInterface<TAIHintDependency::TAIHintDependencyInfo_Interact>::Destructor(void*);
-// FUNCTION: SHH 0x106b47c0 ??_GTAIHintDependencyInfo_Interact@TAIHintDependency@@QAEPAXI@Z
-// FUNCTION: SHH 0x106b89b0 ??_E?$TScriptDefTemplate@UIAIHint@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x106b47c0 ??_GTAIHintDependencyInfo_Interact@TAIHintDependency@@QAEPAXI@Z // FUNCTION: SHH360 0x8264fac0
+// FUNCTION: SHH 0x106b89b0 ??_E?$TScriptDefTemplate@UIAIHint@@@@UAEPAXI@Z // STUB: SHH360 0x8264ccb8
 
-// FUNCTION: SHH 0x106b48d0 ?Contains@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QBE_NABU?$IInstancePtr@UICharacter@@@@@Z
+// FUNCTION: SHH 0x106b48d0 ?Contains@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QBE_NABU?$IInstancePtr@UICharacter@@@@@Z // FUNCTION: SHH360 0x8264dd38
 template bool TArray<IInstancePtr<ICharacter> >::Contains(IInstancePtr<ICharacter> const&)const ;
-// FUNCTION: SHH 0x106b4960 ??0?$TArray@UTAIHintDependency@@@@QAE@XZ
+// FUNCTION: SHH 0x106b4960 ??0?$TArray@UTAIHintDependency@@@@QAE@XZ // FUNCTION: SHH360 0x8264cdb8
 template TArray<TAIHintDependency>::TArray();
-// FUNCTION: SHH 0x106b49e0 ??1?$TArray@UTAIHintDependency@@@@UAE@XZ
+// FUNCTION: SHH 0x106b49e0 ??1?$TArray@UTAIHintDependency@@@@UAE@XZ // FUNCTION: SHH360 0x8264eb08
 template TArray<TAIHintDependency>::~TArray();
-// FUNCTION: SHH 0x106b4b10 ?OnHeapSwitch@?$TArray@UTAIHintDependency@@@@UAEXXZ
+// FUNCTION: SHH 0x106b4b10 ?OnHeapSwitch@?$TArray@UTAIHintDependency@@@@UAEXXZ // FUNCTION: SHH360 0x8264ce10
 template void TArray<TAIHintDependency>::OnHeapSwitch();
-// FUNCTION: SHH 0x106b4b50 ?OnHeapReset@?$TArray@UTAIHintDependency@@@@UAEXXZ
+// FUNCTION: SHH 0x106b4b50 ?OnHeapReset@?$TArray@UTAIHintDependency@@@@UAEXXZ // FUNCTION: SHH360 0x8264eba8
 template void TArray<TAIHintDependency>::OnHeapReset();
-// FUNCTION: SHH 0x106b4c50 ??0?$TArray@UTLiveObjectData@IAIHint@@@@QAE@XZ
+// FUNCTION: SHH 0x106b4c50 ??0?$TArray@UTLiveObjectData@IAIHint@@@@QAE@XZ // FUNCTION: SHH360 0x8264ce30
 template TArray<IAIHint::TLiveObjectData>::TArray();
-// FUNCTION: SHH 0x106b4cd0 ??1?$TArray@UTLiveObjectData@IAIHint@@@@UAE@XZ
+// FUNCTION: SHH 0x106b4cd0 ??1?$TArray@UTLiveObjectData@IAIHint@@@@UAE@XZ // FUNCTION: SHH360 0x8264eec8
 template TArray<IAIHint::TLiveObjectData>::~TArray();
-// FUNCTION: SHH 0x106b4e00 ?OnHeapSwitch@?$TArray@UTLiveObjectData@IAIHint@@@@UAEXXZ
+// FUNCTION: SHH 0x106b4e00 ?OnHeapSwitch@?$TArray@UTLiveObjectData@IAIHint@@@@UAEXXZ // FUNCTION: SHH360 0x8264ce88
 template void TArray<IAIHint::TLiveObjectData>::OnHeapSwitch();
-// FUNCTION: SHH 0x106b4e40 ?OnHeapReset@?$TArray@UTLiveObjectData@IAIHint@@@@UAEXXZ
+// FUNCTION: SHH 0x106b4e40 ?OnHeapReset@?$TArray@UTLiveObjectData@IAIHint@@@@UAEXXZ // FUNCTION: SHH360 0x8264ef40
 template void TArray<IAIHint::TLiveObjectData>::OnHeapReset();
-// FUNCTION: SHH 0x106b5020 ?At@?$TArray@UTAIHintDependency@@@@QAEAAUTAIHintDependency@@H@Z
+// FUNCTION: SHH 0x106b5020 ?At@?$TArray@UTAIHintDependency@@@@QAEAAUTAIHintDependency@@H@Z // FUNCTION: SHH360 0x8264d070
 template TAIHintDependency& TArray<TAIHintDependency>::At(int);
-// FUNCTION: SHH 0x106b5770 ??1?$TProperty_GroupList@UTAIHintDependency@@@@UAE@XZ
+// FUNCTION: SHH 0x106b5770 ??1?$TProperty_GroupList@UTAIHintDependency@@@@UAE@XZ // FUNCTION: SHH360 0x82650848
 template TProperty_GroupList<TAIHintDependency>::~TProperty_GroupList();
-// FUNCTION: SHH 0x106b5790 ??1?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UAE@XZ
+// FUNCTION: SHH 0x106b5790 ??1?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UAE@XZ // FUNCTION: SHH360 0x826508a0
 template TProperty_GroupList<IAIHint::TLiveObjectData>::~TProperty_GroupList();
-// FUNCTION: SHH 0x106b57c0 ?GetTypeInfo@?$TProperty_GroupList@UTAIHintDependency@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x106b57c0 ?GetTypeInfo@?$TProperty_GroupList@UTAIHintDependency@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82650ae0
 template TTypeInfoPrim TProperty_GroupList<TAIHintDependency>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x106b57f0 ?IsTypeOf@?$TProperty_GroupList@UTAIHintDependency@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x106b57f0 ?IsTypeOf@?$TProperty_GroupList@UTAIHintDependency@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82650b18
 template bool TProperty_GroupList<TAIHintDependency>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x106b5870 ?GetParentTypeInfo@?$TProperty_GroupList@UTAIHintDependency@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x106b5870 ?GetParentTypeInfo@?$TProperty_GroupList@UTAIHintDependency@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82650aa8
 template TTypeInfoPrim TProperty_GroupList<TAIHintDependency>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x106b58a0 ?GetTypeName@?$TProperty_GroupList@UTAIHintDependency@@@@UAEPBDXZ
+// FUNCTION: SHH 0x106b58a0 ?GetTypeName@?$TProperty_GroupList@UTAIHintDependency@@@@UAEPBDXZ // FUNCTION: SHH360 0x82650938
 template char const* TProperty_GroupList<TAIHintDependency>::GetTypeName();
-// FUNCTION: SHH 0x106b58c0 ?NewProperty@?$TProperty_GroupList@UTAIHintDependency@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x106b58c0 ?NewProperty@?$TProperty_GroupList@UTAIHintDependency@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82650ba8
 template TProperty* TProperty_GroupList<TAIHintDependency>::NewProperty()const ;
-// FUNCTION: SHH 0x106b59a0 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTAIHintDependency@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x106b59a0 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTAIHintDependency@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x82650948
 template void* TProperty_GroupList<TAIHintDependency>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x106b59d0 ?GetValue@?$TProperty_GroupList@UTAIHintDependency@@@@UBEPAUTAIHintDependency@@QAXF@Z
+// FUNCTION: SHH 0x106b59d0 ?GetValue@?$TProperty_GroupList@UTAIHintDependency@@@@UBEPAUTAIHintDependency@@QAXF@Z // FUNCTION: SHH360 0x82650958
 template TAIHintDependency* TProperty_GroupList<TAIHintDependency>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x106b5a70 ?SetValue@?$TProperty_GroupList@UTAIHintDependency@@@@UAEXPAXABQAUTAIHintDependency@@F@Z
+// FUNCTION: SHH 0x106b5a70 ?SetValue@?$TProperty_GroupList@UTAIHintDependency@@@@UAEXPAXABQAUTAIHintDependency@@F@Z // FUNCTION: SHH360 0x82652108
 template void TProperty_GroupList<TAIHintDependency>::SetValue(void*, TAIHintDependency* const&, short);
-// FUNCTION: SHH 0x106b5b90 ?SerializeList@?$TProperty_GroupList@UTAIHintDependency@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x106b5b90 ?SerializeList@?$TProperty_GroupList@UTAIHintDependency@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x82652990
 template void TProperty_GroupList<TAIHintDependency>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x106b5cc0 ?SerializeItem@?$TProperty_GroupList@UTAIHintDependency@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x106b5cc0 ?SerializeItem@?$TProperty_GroupList@UTAIHintDependency@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x826509f0
 template void TProperty_GroupList<TAIHintDependency>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x106b5d20 ?ConstrainItem@?$TProperty_GroupList@UTAIHintDependency@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x106b5d20 ?ConstrainItem@?$TProperty_GroupList@UTAIHintDependency@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x82650a60
 template void TProperty_GroupList<TAIHintDependency>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x106b5d60 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIHintDependency@@@@UTAIHintDependency@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x106b5d60 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIHintDependency@@@@UTAIHintDependency@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82651608
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<TAIHintDependency>, TAIHintDependency, TProperty_GroupInterface, TAIHintDependency*>::NewProperty()const ;
-// FUNCTION: SHH 0x106b5e10 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIHintDependency@@@@UTAIHintDependency@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x106b5e10 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIHintDependency@@@@UTAIHintDependency@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z // FUNCTION: SHH360 0x82652a88
 template int TPropertyTemplateBase<TProperty_GroupList<TAIHintDependency>, TAIHintDependency, TProperty_GroupInterface, TAIHintDependency*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x106b5ed0 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIHintDependency@@@@UTAIHintDependency@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x106b5ed0 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIHintDependency@@@@UTAIHintDependency@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z // FUNCTION: SHH360 0x826522d0
 template void TPropertyTemplateBase<TProperty_GroupList<TAIHintDependency>, TAIHintDependency, TProperty_GroupInterface, TAIHintDependency*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x106b5f10 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIHintDependency@@@@UTAIHintDependency@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z
+// FUNCTION: SHH 0x106b5f10 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIHintDependency@@@@UTAIHintDependency@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z // FUNCTION: SHH360 0x8264fe28
 template int TPropertyTemplateBase<TProperty_GroupList<TAIHintDependency>, TAIHintDependency, TProperty_GroupInterface, TAIHintDependency*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x106b5f50 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIHintDependency@@@@UTAIHintDependency@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x106b5f50 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIHintDependency@@@@UTAIHintDependency@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x8264fc70
 template void TPropertyTemplateBase<TProperty_GroupList<TAIHintDependency>, TAIHintDependency, TProperty_GroupInterface, TAIHintDependency*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x106b5fb0 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIHintDependency@@@@UTAIHintDependency@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x106b5fb0 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIHintDependency@@@@UTAIHintDependency@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x8264fcd0
 template void TPropertyTemplateBase<TProperty_GroupList<TAIHintDependency>, TAIHintDependency, TProperty_GroupInterface, TAIHintDependency*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x106b6030 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIHintDependency@@@@UTAIHintDependency@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x106b6030 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIHintDependency@@@@UTAIHintDependency@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x8264fd08
 template void TPropertyTemplateBase<TProperty_GroupList<TAIHintDependency>, TAIHintDependency, TProperty_GroupInterface, TAIHintDependency*>::Constrain(void*, short);
-// FUNCTION: SHH 0x106b60e0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIHintDependency@@@@UTAIHintDependency@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTAIHintDependency@@@@QAX@Z
+// FUNCTION: SHH 0x106b60e0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIHintDependency@@@@UTAIHintDependency@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTAIHintDependency@@@@QAX@Z // STUB: SHH360 0x8264fda8
 template TArray<TAIHintDependency>& TPropertyTemplateBase<TProperty_GroupList<TAIHintDependency>, TAIHintDependency, TProperty_GroupInterface, TAIHintDependency*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x106b6140 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIHintDependency@@@@UTAIHintDependency@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTAIHintDependency@@QAXF@Z
+// FUNCTION: SHH 0x106b6140 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIHintDependency@@@@UTAIHintDependency@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTAIHintDependency@@QAXF@Z // STUB: SHH360 0x8264ff08
 template TAIHintDependency& TPropertyTemplateBase<TProperty_GroupList<TAIHintDependency>, TAIHintDependency, TProperty_GroupInterface, TAIHintDependency*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x106b6200 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIHintDependency@@@@UTAIHintDependency@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x106b6200 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIHintDependency@@@@UTAIHintDependency@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x8264ff88
 template bool TPropertyTemplateBase<TProperty_GroupList<TAIHintDependency>, TAIHintDependency, TProperty_GroupInterface, TAIHintDependency*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x106b6280 ?GetTypeInfo@?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x106b6280 ?GetTypeInfo@?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82650e00
 template TTypeInfoPrim TProperty_GroupList<IAIHint::TLiveObjectData>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x106b62b0 ?IsTypeOf@?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x106b62b0 ?IsTypeOf@?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82650e38
 template bool TProperty_GroupList<IAIHint::TLiveObjectData>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x106b6330 ?GetParentTypeInfo@?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x106b6330 ?GetParentTypeInfo@?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82650dc8
 template TTypeInfoPrim TProperty_GroupList<IAIHint::TLiveObjectData>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x106b6360 ?GetTypeName@?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UAEPBDXZ
+// FUNCTION: SHH 0x106b6360 ?GetTypeName@?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UAEPBDXZ // FUNCTION: SHH360 0x82650c58
 template char const* TProperty_GroupList<IAIHint::TLiveObjectData>::GetTypeName();
-// FUNCTION: SHH 0x106b6380 ?NewProperty@?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x106b6380 ?NewProperty@?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82650f40
 template TProperty* TProperty_GroupList<IAIHint::TLiveObjectData>::NewProperty()const ;
-// FUNCTION: SHH 0x106b6460 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x106b6460 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x82650c68
 template void* TProperty_GroupList<IAIHint::TLiveObjectData>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x106b6490 ?GetValue@?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UBEPAUTLiveObjectData@IAIHint@@QAXF@Z
+// FUNCTION: SHH 0x106b6490 ?GetValue@?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UBEPAUTLiveObjectData@IAIHint@@QAXF@Z // FUNCTION: SHH360 0x82650c78
 template IAIHint::TLiveObjectData* TProperty_GroupList<IAIHint::TLiveObjectData>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x106b6530 ?SetValue@?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UAEXPAXABQAUTLiveObjectData@IAIHint@@F@Z
+// FUNCTION: SHH 0x106b6530 ?SetValue@?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UAEXPAXABQAUTLiveObjectData@IAIHint@@F@Z // FUNCTION: SHH360 0x82650ec8
 template void TProperty_GroupList<IAIHint::TLiveObjectData>::SetValue(void*, IAIHint::TLiveObjectData* const&, short);
-// FUNCTION: SHH 0x106b6630 ?SerializeList@?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x106b6630 ?SerializeList@?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x82651c98
 template void TProperty_GroupList<IAIHint::TLiveObjectData>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x106b6760 ?SerializeItem@?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x106b6760 ?SerializeItem@?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82650d10
 template void TProperty_GroupList<IAIHint::TLiveObjectData>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x106b67c0 ?ConstrainItem@?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x106b67c0 ?ConstrainItem@?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x82650d80
 template void TProperty_GroupList<IAIHint::TLiveObjectData>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x106b6800 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UTLiveObjectData@IAIHint@@UTProperty_GroupInterface@@PAU23@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x106b6800 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UTLiveObjectData@IAIHint@@UTProperty_GroupInterface@@PAU23@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82651680
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<IAIHint::TLiveObjectData>, IAIHint::TLiveObjectData, TProperty_GroupInterface, IAIHint::TLiveObjectData*>::NewProperty()const ;
-// FUNCTION: SHH 0x106b68b0 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UTLiveObjectData@IAIHint@@UTProperty_GroupInterface@@PAU23@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x106b68b0 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UTLiveObjectData@IAIHint@@UTProperty_GroupInterface@@PAU23@@@UAEHQAX0@Z // FUNCTION: SHH360 0x82651d90
 template int TPropertyTemplateBase<TProperty_GroupList<IAIHint::TLiveObjectData>, IAIHint::TLiveObjectData, TProperty_GroupInterface, IAIHint::TLiveObjectData*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x106b6970 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UTLiveObjectData@IAIHint@@UTProperty_GroupInterface@@PAU23@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x106b6970 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UTLiveObjectData@IAIHint@@UTProperty_GroupInterface@@PAU23@@@UAEXQAXF@Z // FUNCTION: SHH360 0x82650440
 template void TPropertyTemplateBase<TProperty_GroupList<IAIHint::TLiveObjectData>, IAIHint::TLiveObjectData, TProperty_GroupInterface, IAIHint::TLiveObjectData*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x106b69b0 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UTLiveObjectData@IAIHint@@UTProperty_GroupInterface@@PAU23@@@UBEHQAX@Z
+// FUNCTION: SHH 0x106b69b0 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UTLiveObjectData@IAIHint@@UTProperty_GroupInterface@@PAU23@@@UBEHQAX@Z // FUNCTION: SHH360 0x82650078
 template int TPropertyTemplateBase<TProperty_GroupList<IAIHint::TLiveObjectData>, IAIHint::TLiveObjectData, TProperty_GroupInterface, IAIHint::TLiveObjectData*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x106b69f0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UTLiveObjectData@IAIHint@@UTProperty_GroupInterface@@PAU23@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x106b69f0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UTLiveObjectData@IAIHint@@UTProperty_GroupInterface@@PAU23@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x826500a8
 template void TPropertyTemplateBase<TProperty_GroupList<IAIHint::TLiveObjectData>, IAIHint::TLiveObjectData, TProperty_GroupInterface, IAIHint::TLiveObjectData*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x106b6a50 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UTLiveObjectData@IAIHint@@UTProperty_GroupInterface@@PAU23@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x106b6a50 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UTLiveObjectData@IAIHint@@UTProperty_GroupInterface@@PAU23@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82650108
 template void TPropertyTemplateBase<TProperty_GroupList<IAIHint::TLiveObjectData>, IAIHint::TLiveObjectData, TProperty_GroupInterface, IAIHint::TLiveObjectData*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x106b6ad0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UTLiveObjectData@IAIHint@@UTProperty_GroupInterface@@PAU23@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x106b6ad0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UTLiveObjectData@IAIHint@@UTProperty_GroupInterface@@PAU23@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82650140
 template void TPropertyTemplateBase<TProperty_GroupList<IAIHint::TLiveObjectData>, IAIHint::TLiveObjectData, TProperty_GroupInterface, IAIHint::TLiveObjectData*>::Constrain(void*, short);
-// FUNCTION: SHH 0x106b6b80 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UTLiveObjectData@IAIHint@@UTProperty_GroupInterface@@PAU23@@@MBEAAU?$TArray@UTLiveObjectData@IAIHint@@@@QAX@Z
+// FUNCTION: SHH 0x106b6b80 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UTLiveObjectData@IAIHint@@UTProperty_GroupInterface@@PAU23@@@MBEAAU?$TArray@UTLiveObjectData@IAIHint@@@@QAX@Z // STUB: SHH360 0x826501e0
 template TArray<IAIHint::TLiveObjectData>& TPropertyTemplateBase<TProperty_GroupList<IAIHint::TLiveObjectData>, IAIHint::TLiveObjectData, TProperty_GroupInterface, IAIHint::TLiveObjectData*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x106b6be0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UTLiveObjectData@IAIHint@@UTProperty_GroupInterface@@PAU23@@@MBEAAUTLiveObjectData@IAIHint@@QAXF@Z
+// FUNCTION: SHH 0x106b6be0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UTLiveObjectData@IAIHint@@UTProperty_GroupInterface@@PAU23@@@MBEAAUTLiveObjectData@IAIHint@@QAXF@Z // STUB: SHH360 0x82650310
 template IAIHint::TLiveObjectData& TPropertyTemplateBase<TProperty_GroupList<IAIHint::TLiveObjectData>, IAIHint::TLiveObjectData, TProperty_GroupInterface, IAIHint::TLiveObjectData*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x106b6ca0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UTLiveObjectData@IAIHint@@UTProperty_GroupInterface@@PAU23@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x106b6ca0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UTLiveObjectData@IAIHint@@UTProperty_GroupInterface@@PAU23@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82650390
 template bool TPropertyTemplateBase<TProperty_GroupList<IAIHint::TLiveObjectData>, IAIHint::TLiveObjectData, TProperty_GroupInterface, IAIHint::TLiveObjectData*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x106b6e20 ?SetLength@?$TArray@UTAIHintDependency@@@@QAEXHABUTAIHintDependency@@@Z
+// FUNCTION: SHH 0x106b6e20 ?SetLength@?$TArray@UTAIHintDependency@@@@QAEXHABUTAIHintDependency@@@Z // FUNCTION: SHH360 0x82652600
 template void TArray<TAIHintDependency>::SetLength(int, TAIHintDependency const&);
-// FUNCTION: SHH 0x106b6fc0 ?Add@?$TArray@UTAIHintDependency@@@@QAEHABUTAIHintDependency@@@Z
+// FUNCTION: SHH 0x106b6fc0 ?Add@?$TArray@UTAIHintDependency@@@@QAEHABUTAIHintDependency@@@Z // FUNCTION: SHH360 0x826526a8
 template int TArray<TAIHintDependency>::Add(TAIHintDependency const&);
-// FUNCTION: SHH 0x106b7270 ?Remove@?$TArray@UTAIHintDependency@@@@QAE_NH@Z
+// FUNCTION: SHH 0x106b7270 ?Remove@?$TArray@UTAIHintDependency@@@@QAE_NH@Z // FUNCTION: SHH360 0x826521b8
 template bool TArray<TAIHintDependency>::Remove(int);
-// FUNCTION: SHH 0x106b72e0 ?SetLength@?$TArray@UTLiveObjectData@IAIHint@@@@QAEXHABUTLiveObjectData@IAIHint@@@Z
+// FUNCTION: SHH 0x106b72e0 ?SetLength@?$TArray@UTLiveObjectData@IAIHint@@@@QAEXHABUTLiveObjectData@IAIHint@@@Z // FUNCTION: SHH360 0x826516f8
 template void TArray<IAIHint::TLiveObjectData>::SetLength(int, IAIHint::TLiveObjectData const&);
-// FUNCTION: SHH 0x106b7400 ?Add@?$TArray@UTLiveObjectData@IAIHint@@@@QAEHABUTLiveObjectData@IAIHint@@@Z
+// FUNCTION: SHH 0x106b7400 ?Add@?$TArray@UTLiveObjectData@IAIHint@@@@QAEHABUTLiveObjectData@IAIHint@@@Z // FUNCTION: SHH360 0x82651870
 template int TArray<IAIHint::TLiveObjectData>::Add(IAIHint::TLiveObjectData const&);
-// FUNCTION: SHH 0x106b75d0 ?Remove@?$TArray@UTLiveObjectData@IAIHint@@@@QAE_NH@Z
+// FUNCTION: SHH 0x106b75d0 ?Remove@?$TArray@UTLiveObjectData@IAIHint@@@@QAE_NH@Z // FUNCTION: SHH360 0x8264f038
 template bool TArray<IAIHint::TLiveObjectData>::Remove(int);
-// FUNCTION: SHH 0x106b7940 ??$rtti_cast@U?$TProperty_GroupList@UTAIHintDependency@@@@@@YAPAU?$TProperty_GroupList@UTAIHintDependency@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x106b7940 ??$rtti_cast@U?$TProperty_GroupList@UTAIHintDependency@@@@@@YAPAU?$TProperty_GroupList@UTAIHintDependency@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8264fe98
 template TProperty_GroupList<TAIHintDependency>* rtti_cast<TProperty_GroupList<TAIHintDependency> >(TRTTI*);
-// FUNCTION: SHH 0x106b79b0 ??$rtti_cast@U?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@@@YAPAU?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x106b79b0 ??$rtti_cast@U?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@@@YAPAU?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826502a0
 template TProperty_GroupList<IAIHint::TLiveObjectData>* rtti_cast<TProperty_GroupList<IAIHint::TLiveObjectData> >(TRTTI*);
-// FUNCTION: SHH 0x106b7a20 ?Erase@?$TArray@UTAIHintDependency@@@@QAEXPAUTAIHintDependency@@0@Z
+// FUNCTION: SHH 0x106b7a20 ?Erase@?$TArray@UTAIHintDependency@@@@QAEXPAUTAIHintDependency@@0@Z // FUNCTION: SHH360 0x82652000
 template void TArray<TAIHintDependency>::Erase(TAIHintDependency*, TAIHintDependency*);
-// FUNCTION: SHH 0x106b7b80 ?Expand@?$TArray@UTAIHintDependency@@@@AAEXH@Z
+// FUNCTION: SHH 0x106b7b80 ?Expand@?$TArray@UTAIHintDependency@@@@AAEXH@Z // STUB: SHH360 0x82652558
 template void TArray<TAIHintDependency>::Expand(int);
-// FUNCTION: SHH 0x106b7c20 ?MoveToNewBuffer@?$TArray@UTAIHintDependency@@@@AAEXXZ
+// FUNCTION: SHH 0x106b7c20 ?MoveToNewBuffer@?$TArray@UTAIHintDependency@@@@AAEXXZ // FUNCTION: SHH360 0x826523b0
 template void TArray<TAIHintDependency>::MoveToNewBuffer();
-// FUNCTION: SHH 0x106b7ce0 ?At@?$TArray@UTLiveObjectData@IAIHint@@@@QAEAAUTLiveObjectData@IAIHint@@H@Z
+// FUNCTION: SHH 0x106b7ce0 ?At@?$TArray@UTLiveObjectData@IAIHint@@@@QAEAAUTLiveObjectData@IAIHint@@H@Z // FUNCTION: SHH360 0x8264d0f8
 template IAIHint::TLiveObjectData& TArray<IAIHint::TLiveObjectData>::At(int);
-// FUNCTION: SHH 0x106b7dd0 ?Erase@?$TArray@UTLiveObjectData@IAIHint@@@@QAEXPAUTLiveObjectData@IAIHint@@0@Z
+// FUNCTION: SHH 0x106b7dd0 ?Erase@?$TArray@UTLiveObjectData@IAIHint@@@@QAEXPAUTLiveObjectData@IAIHint@@0@Z // FUNCTION: SHH360 0x8264ecb0
 template void TArray<IAIHint::TLiveObjectData>::Erase(IAIHint::TLiveObjectData*, IAIHint::TLiveObjectData*);
-// FUNCTION: SHH 0x106b7f00 ?Expand@?$TArray@UTLiveObjectData@IAIHint@@@@AAEXH@Z
+// FUNCTION: SHH 0x106b7f00 ?Expand@?$TArray@UTLiveObjectData@IAIHint@@@@AAEXH@Z // STUB: SHH360 0x82651130
 template void TArray<IAIHint::TLiveObjectData>::Expand(int);
-// FUNCTION: SHH 0x106b7fa0 ?MoveToNewBuffer@?$TArray@UTLiveObjectData@IAIHint@@@@AAEXXZ
+// FUNCTION: SHH 0x106b7fa0 ?MoveToNewBuffer@?$TArray@UTLiveObjectData@IAIHint@@@@AAEXXZ // FUNCTION: SHH360 0x826505a0
 template void TArray<IAIHint::TLiveObjectData>::MoveToNewBuffer();
-// FUNCTION: SHH 0x106b8020 ?SetAllocLength@?$TArray@UTAIHintDependency@@@@QAEXH@Z
+// FUNCTION: SHH 0x106b8020 ?SetAllocLength@?$TArray@UTAIHintDependency@@@@QAEXH@Z // FUNCTION: SHH360 0x82652440
 template void TArray<TAIHintDependency>::SetAllocLength(int);
-// FUNCTION: SHH 0x106b81c0 ?Allocate@?$TArray@UTAIHintDependency@@@@CAPAUTAIHintDependency@@H@Z
+// FUNCTION: SHH 0x106b81c0 ?Allocate@?$TArray@UTAIHintDependency@@@@CAPAUTAIHintDependency@@H@Z // FUNCTION: SHH360 0x8264d180
 template TAIHintDependency* TArray<TAIHintDependency>::Allocate(int);
-// FUNCTION: SHH 0x106b8210 ?SetAllocLength@?$TArray@UTLiveObjectData@IAIHint@@@@QAEXH@Z
+// FUNCTION: SHH 0x106b8210 ?SetAllocLength@?$TArray@UTLiveObjectData@IAIHint@@@@QAEXH@Z // FUNCTION: SHH360 0x82650640
 template void TArray<IAIHint::TLiveObjectData>::SetAllocLength(int);
-// FUNCTION: SHH 0x106b8370 ?Allocate@?$TArray@UTLiveObjectData@IAIHint@@@@CAPAUTLiveObjectData@IAIHint@@H@Z
+// FUNCTION: SHH 0x106b8370 ?Allocate@?$TArray@UTLiveObjectData@IAIHint@@@@CAPAUTLiveObjectData@IAIHint@@H@Z // FUNCTION: SHH360 0x8264d1a8
 template IAIHint::TLiveObjectData* TArray<IAIHint::TLiveObjectData>::Allocate(int);
-// FUNCTION: SHH 0x106b8660 ?CreateInstance@?$TScriptDefTemplate@UIAIHint@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x106b8660 ?CreateInstance@?$TScriptDefTemplate@UIAIHint@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8264cbe0
 template IInstance* TScriptDefTemplate<IAIHint>::CreateInstance();
-// FUNCTION: SHH 0x106b87e0 ?GetTypeInfo@?$TScriptDefTemplate@UIAIHint@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x106b87e0 ?GetTypeInfo@?$TScriptDefTemplate@UIAIHint@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8264dcb0
 template TTypeInfoPrim TScriptDefTemplate<IAIHint>::GetTypeInfo();
-// FUNCTION: SHH 0x106b8810 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAIHint@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x106b8810 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAIHint@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8264f9c8
 template IInstance* TScriptDefTemplate<IAIHint>::CreateDefaultInstance();
-// FUNCTION: SHH 0x106b4f40 ??_G?$TArray@UTAIHintDependency@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x106b4f80 ??_G?$TArray@UTLiveObjectData@IAIHint@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x106b6d20 ??_E?$TProperty_GroupList@UTAIHintDependency@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x106b6d60 ??_E?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x106b4f40 ??_G?$TArray@UTAIHintDependency@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8264ec38
+// FUNCTION: SHH 0x106b4f80 ??_G?$TArray@UTLiveObjectData@IAIHint@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8264efe8
+// FUNCTION: SHH 0x106b6d20 ??_E?$TProperty_GroupList@UTAIHintDependency@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82650fb0
+// FUNCTION: SHH 0x106b6d60 ??_E?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82651030
 // Header-owned RTTI and compiler-generated functions in IAIHint.obj:
-// FUNCTION: SHH 0x106b57b0 ??1TLiveObjectData@IAIHint@@QAE@XZ
+// FUNCTION: SHH 0x106b57b0 ??1TLiveObjectData@IAIHint@@QAE@XZ // FUNCTION: SHH360 0x8264cfa0
 
-// FUNCTION: SHH 0x106b6da0 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIHintDependency@@@@UTAIHintDependency@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z
-// FUNCTION: SHH 0x106b6de0 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UTLiveObjectData@IAIHint@@UTProperty_GroupInterface@@PAU23@@@UAEPAXI@Z
-// FUNCTION: SHH 0x106b83c0 ??$UninitializedCopy@PAUTLiveObjectData@IAIHint@@PAU12@@opt@@YAXPAUTLiveObjectData@IAIHint@@00@Z
-// FUNCTION: SHH 0x106b8460 ??$Move@PAUTAIHintDependency@@PAU1@@opt@@YAXPAUTAIHintDependency@@00@Z
-// FUNCTION: SHH 0x106b84e0 ??$Move@PAUTLiveObjectData@IAIHint@@PAU12@@opt@@YAXPAUTLiveObjectData@IAIHint@@00@Z
-// FUNCTION: SHH 0x106b8590 ??$placement_new@UTAIHintDependency@@U1@@@YAPAUTAIHintDependency@@PAXABU0@@Z
+// FUNCTION: SHH 0x106b6da0 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTAIHintDependency@@@@UTAIHintDependency@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x826504a0
+// FUNCTION: SHH 0x106b6de0 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTLiveObjectData@IAIHint@@@@UTLiveObjectData@IAIHint@@UTProperty_GroupInterface@@PAU23@@@UAEPAXI@Z // FUNCTION: SHH360 0x82650520
+// FUNCTION: SHH 0x106b83c0 ??$UninitializedCopy@PAUTLiveObjectData@IAIHint@@PAU12@@opt@@YAXPAUTLiveObjectData@IAIHint@@00@Z // FUNCTION: SHH360 0x8264f098
+// FUNCTION: SHH 0x106b8460 ??$Move@PAUTAIHintDependency@@PAU1@@opt@@YAXPAUTAIHintDependency@@00@Z // FUNCTION: SHH360 0x82652380
+// FUNCTION: SHH 0x106b84e0 ??$Move@PAUTLiveObjectData@IAIHint@@PAU12@@opt@@YAXPAUTLiveObjectData@IAIHint@@00@Z // FUNCTION: SHH360 0x8264f0d8
+// FUNCTION: SHH 0x106b8590 ??$placement_new@UTAIHintDependency@@U1@@@YAPAUTAIHintDependency@@PAXABU0@@Z // FUNCTION: SHH360 0x826520f0
 
-// FUNCTION: SHH 0x106b4fc0 ?PropConstructor@?$TControllerItemInterface@UTAIHintDependencyInfo_PlaySequence@TAIHintDependency@@@@SAPAXXZ
+// FUNCTION: SHH 0x106b4fc0 ?PropConstructor@?$TControllerItemInterface@UTAIHintDependencyInfo_PlaySequence@TAIHintDependency@@@@SAPAXXZ // FUNCTION: SHH360 0x8264ec88
 template void* TControllerItemInterface<TAIHintDependency::TAIHintDependencyInfo_PlaySequence>::PropConstructor();
-// FUNCTION: SHH 0x106b4fe0 ?PropConstructor@?$TControllerItemInterface@UTAIHintDependencyInfo_Pause@TAIHintDependency@@@@SAPAXXZ
+// FUNCTION: SHH 0x106b4fe0 ?PropConstructor@?$TControllerItemInterface@UTAIHintDependencyInfo_Pause@TAIHintDependency@@@@SAPAXXZ // FUNCTION: SHH360 0x8264ddd0
 template void* TControllerItemInterface<TAIHintDependency::TAIHintDependencyInfo_Pause>::PropConstructor();
-// FUNCTION: SHH 0x106b5000 ?PropConstructor@?$TControllerItemInterface@UTAIHintDependencyInfo_Interact@TAIHintDependency@@@@SAPAXXZ
+// FUNCTION: SHH 0x106b5000 ?PropConstructor@?$TControllerItemInterface@UTAIHintDependencyInfo_Interact@TAIHintDependency@@@@SAPAXXZ // FUNCTION: SHH360 0x8264fb28
 template void* TControllerItemInterface<TAIHintDependency::TAIHintDependencyInfo_Interact>::PropConstructor();
-// FUNCTION: SHH 0x106b5110 ??$Prop_AddGrpList__@UTAIHintDependency@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTAIHintDependency@@@@FG0H@Z
-// FUNCTION: SHH 0x106b5460 ??$Prop_AddGrpList__@UTLiveObjectData@IAIHint@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTLiveObjectData@IAIHint@@@@FG0H@Z
-// FUNCTION: SHH 0x106b7640 ??$Prop_Controller_Add__@UTAIHintDependencyInfo_PlaySequence@TAIHintDependency@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTAIHintDependencyInfo_PlaySequence@TAIHintDependency@@P6APAXXZP6AXPAX@Z0H@Z
-// FUNCTION: SHH 0x106b7740 ??$Prop_Controller_Add__@UTAIHintDependencyInfo_Pause@TAIHintDependency@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTAIHintDependencyInfo_Pause@TAIHintDependency@@P6APAXXZP6AXPAX@Z0H@Z
-// FUNCTION: SHH 0x106b7840 ??$Prop_Controller_Add__@UTAIHintDependencyInfo_Interact@TAIHintDependency@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTAIHintDependencyInfo_Interact@TAIHintDependency@@P6APAXXZP6AXPAX@Z0H@Z
+// FUNCTION: SHH 0x106b5110 ??$Prop_AddGrpList__@UTAIHintDependency@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTAIHintDependency@@@@FG0H@Z // STUB: SHH360 0x82652778
+// FUNCTION: SHH 0x106b5460 ??$Prop_AddGrpList__@UTLiveObjectData@IAIHint@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTLiveObjectData@IAIHint@@@@FG0H@Z // STUB: SHH360 0x82651a90
+// FUNCTION: SHH 0x106b7640 ??$Prop_Controller_Add__@UTAIHintDependencyInfo_PlaySequence@TAIHintDependency@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTAIHintDependencyInfo_PlaySequence@TAIHintDependency@@P6APAXXZP6AXPAX@Z0H@Z // FUNCTION: SHH360 0x8264df50
+// FUNCTION: SHH 0x106b7740 ??$Prop_Controller_Add__@UTAIHintDependencyInfo_Pause@TAIHintDependency@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTAIHintDependencyInfo_Pause@TAIHintDependency@@P6APAXXZP6AXPAX@Z0H@Z // FUNCTION: SHH360 0x8264e018
+// FUNCTION: SHH 0x106b7840 ??$Prop_Controller_Add__@UTAIHintDependencyInfo_Interact@TAIHintDependency@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTAIHintDependencyInfo_Interact@TAIHintDependency@@P6APAXXZP6AXPAX@Z0H@Z // FUNCTION: SHH360 0x8264e0e0

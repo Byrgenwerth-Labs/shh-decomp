@@ -32,13 +32,13 @@
 
 
 
-TAISensorDamage::TAISensorDamage() // FUNCTION: SHH 0x1068f060
+TAISensorDamage::TAISensorDamage() // FUNCTION: SHH 0x1068f060 // FUNCTION: SHH360 0x826384a0
 {
 	m_fStimulationThreshold = 0.0f;
 	m_fStimulationMax = FLT_MAX;
 }
 
-TAISensorDamage::~TAISensorDamage() // FUNCTION: SHH 0x1068f0a0
+TAISensorDamage::~TAISensorDamage() // FUNCTION: SHH 0x1068f0a0 // FUNCTION: SHH360 0x826384f8
 {
 
 }
@@ -51,12 +51,12 @@ TAISensorDamage::~TAISensorDamage() // FUNCTION: SHH 0x1068f0a0
 
 
 
-void TAISensorDamage::Save() // FUNCTION: SHH 0x1068f0c0
+void TAISensorDamage::Save() // FUNCTION: SHH 0x1068f0c0 // FUNCTION: SHH360 0x82638508
 {
 
 }
 
-void TAISensorDamage::Load() // FUNCTION: SHH 0x1068f0d0
+void TAISensorDamage::Load() // FUNCTION: SHH 0x1068f0d0 // FUNCTION: SHH360 0x82638510
 {
 
 }
@@ -69,7 +69,7 @@ void TAISensorDamage::Load() // FUNCTION: SHH 0x1068f0d0
 
 
 
-float TAISensorDamage::GetSenseDistSq(float fStimRadius) // FUNCTION: SHH 0x1068f0e0
+float TAISensorDamage::GetSenseDistSq(float fStimRadius) // FUNCTION: SHH 0x1068f0e0 // FUNCTION: SHH360 0x82638518
 {
 	return FLT_MAX;
 }
@@ -83,7 +83,7 @@ float TAISensorDamage::GetSenseDistSq(float fStimRadius) // FUNCTION: SHH 0x1068
 
 
 
-bool TAISensorDamage::StimulateSensor(TAIStimulusRecord* pStimulusRecord) // FUNCTION: SHH 0x1068f100
+bool TAISensorDamage::StimulateSensor(TAIStimulusRecord* pStimulusRecord) // FUNCTION: SHH 0x1068f100 // FUNCTION: SHH360 0x82638528
 {
 	if (Parent::StimulateSensor(pStimulusRecord))
 	{
@@ -121,7 +121,7 @@ bool TAISensorDamage::StimulateSensor(TAIStimulusRecord* pStimulusRecord) // FUN
 
 
 
-bool TAISensorDamage::IsDamagerMyTarget(unsigned int hDamager) // FUNCTION: SHH 0x1068f240
+bool TAISensorDamage::IsDamagerMyTarget(unsigned int hDamager) // FUNCTION: SHH 0x1068f240 // FUNCTION: SHH360 0x82638638
 {
 	if (!hDamager || hDamager == m_pAI->GetBrain()->Get_TargetObject())
 	{
@@ -139,7 +139,7 @@ bool TAISensorDamage::IsDamagerMyTarget(unsigned int hDamager) // FUNCTION: SHH 
 
 
 
-TAIWMFact* TAISensorDamage::CreateWorkingMemoryFact(TAIStimulusRecord* pStimRecord) // FUNCTION: SHH 0x1068f280
+TAIWMFact* TAISensorDamage::CreateWorkingMemoryFact(TAIStimulusRecord* pStimRecord) // FUNCTION: SHH 0x1068f280 // FUNCTION: SHH360 0x82638660
 {
 
 
@@ -218,7 +218,7 @@ TAIWMFact* TAISensorDamage::CreateWorkingMemoryFact(TAIStimulusRecord* pStimReco
 
 
 
-void TAISensorDamage::SetFactTargetObject(TAIWMFact* pFact, TAIStimulusRecord* pStimRecord) // FUNCTION: SHH 0x1068f4a0
+void TAISensorDamage::SetFactTargetObject(TAIWMFact* pFact, TAIStimulusRecord* pStimRecord) // FUNCTION: SHH 0x1068f4a0 // FUNCTION: SHH360 0x826387b8
 {
 	if (!pFact || !pStimRecord)
 	{
@@ -239,7 +239,7 @@ void TAISensorDamage::SetFactTargetObject(TAIWMFact* pFact, TAIStimulusRecord* p
 
 
 
-void TAISensorDamage::FindUnstimulatedWorkingMemoryFacts(TArray<TAIWMFact *>* pFactList) // FUNCTION: SHH 0x1068f4d0
+void TAISensorDamage::FindUnstimulatedWorkingMemoryFacts(TArray<TAIWMFact *>* pFactList) // FUNCTION: SHH 0x1068f4d0 // FUNCTION: SHH360 0x826387e0
 {
 	if (!pFactList)
 	{
@@ -258,7 +258,7 @@ void TAISensorDamage::FindUnstimulatedWorkingMemoryFacts(TArray<TAIWMFact *>* pF
 
 
 
-bool TAISensorDamage::DoComplexCheck(TAIStimulusRecord* pRecord, float& fRateModifier) // FUNCTION: SHH 0x1068f510
+bool TAISensorDamage::DoComplexCheck(TAIStimulusRecord* pRecord, float& fRateModifier) // FUNCTION: SHH 0x1068f510 // STUB: SHH360 0x82638898
 {
 
 	if (pRecord->m_hStimulusSource == TAITools::GetAIObjectID(m_pAI))
@@ -308,4 +308,4 @@ bool TAISensorDamage::DoComplexCheck(TAIStimulusRecord* pRecord, float& fRateMod
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1068f910 ??_GTAISensorDamage@@UAEPAXI@Z
+// FUNCTION: SHH 0x1068f910 ??_GTAISensorDamage@@UAEPAXI@Z // FUNCTION: SHH360 0x82638838

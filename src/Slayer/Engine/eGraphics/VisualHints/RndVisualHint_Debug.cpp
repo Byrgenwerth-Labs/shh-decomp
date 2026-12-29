@@ -5,7 +5,7 @@
 
 // GLOBAL: SHH 0x11e5b1cc
 TResource<TRndTexture> TRndVisualHintP_Debug::m_pWhiteTexture;
-TRndVisualHintP_Debug::TRndVisualHintP_Debug() // FUNCTION: SHH 0x1115b610
+TRndVisualHintP_Debug::TRndVisualHintP_Debug() // FUNCTION: SHH 0x1115b610 // FUNCTION: SHH360 0x82974b28
 {
 	// The base vtable uses protected overrides in retail.
 	m_lifespan = RND_VISUALHINTLIFE_PERSISTENT;
@@ -15,12 +15,12 @@ TRndVisualHintP_Debug::TRndVisualHintP_Debug() // FUNCTION: SHH 0x1115b610
 	m_NoLight = false;
 }
 
-TRndVisualHintP_Debug::~TRndVisualHintP_Debug() // FUNCTION: SHH 0x1115b680
+TRndVisualHintP_Debug::~TRndVisualHintP_Debug() // FUNCTION: SHH 0x1115b680 // FUNCTION: SHH360 0x82974b58
 {
 	// The inline base destructor would emit a vtable with the shared header's public signatures.
 }
 
-void TRndVisualHintP_Debug::Init() // FUNCTION: SHH 0x1115b6a0
+void TRndVisualHintP_Debug::Init() // FUNCTION: SHH 0x1115b6a0 // FUNCTION: SHH360 0x82974c60
 {
 	ShutDown();
 	if (!m_pWhiteTexture.IsPtrValid())
@@ -30,7 +30,7 @@ void TRndVisualHintP_Debug::Init() // FUNCTION: SHH 0x1115b6a0
 
 }
 
-void TRndVisualHintP_Debug::ShutDown() // FUNCTION: SHH 0x1115b700
+void TRndVisualHintP_Debug::ShutDown() // FUNCTION: SHH 0x1115b700 // FUNCTION: SHH360 0x82974bc0
 {
 	if (m_pWhiteTexture.IsPtrValid())
 	{
@@ -57,11 +57,11 @@ void TRndVisualHintP_Debug::ShutDown() // FUNCTION: SHH 0x1115b700
 
 }
 
-TResource<TRndTexture>& TRndVisualHintP_Debug::GetDebugTexture() // FUNCTION: SHH 0x1115b780
+TResource<TRndTexture>& TRndVisualHintP_Debug::GetDebugTexture() // FUNCTION: SHH 0x1115b780 // FUNCTION: SHH360 0x82974b68
 {
 	return m_pWhiteTexture;
 }
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1115b7f0 ??_ETRndVisualHintP_Debug@@UAEPAXI@Z
+// FUNCTION: SHH 0x1115b7f0 ??_ETRndVisualHintP_Debug@@UAEPAXI@Z // FUNCTION: SHH360 0x82974b78

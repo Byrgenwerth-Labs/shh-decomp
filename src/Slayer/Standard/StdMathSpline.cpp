@@ -1,6 +1,6 @@
 // flags: /O2 /Ob2
 #include "StdMathSpline.h"
-int TSpline::UserFrameId(int id) // FUNCTION: SHH 0x1008bdd0
+int TSpline::UserFrameId(int id) // FUNCTION: SHH 0x1008bdd0 // FUNCTION: SHH360 0x82bf9c48
 {
 	if (userFrames.Length() == 0)
 	{
@@ -25,7 +25,7 @@ int TSpline::UserFrameId(int id) // FUNCTION: SHH 0x1008bdd0
 }
 
 
-TKBPosKeyframe* TKBPosSpline::GetKeyframe(int slot) // FUNCTION: SHH 0x1008c180
+TKBPosKeyframe* TKBPosSpline::GetKeyframe(int slot) // FUNCTION: SHH 0x1008c180 // FUNCTION: SHH360 0x82bf9ff0
 {
 	TArray<T_Keyframe*>& frames = userFrames;
 	if (slot < 0 || slot >= frames.Length())
@@ -38,7 +38,7 @@ TKBPosKeyframe* TKBPosSpline::GetKeyframe(int slot) // FUNCTION: SHH 0x1008c180
 }
 
 
-const TKBPosKeyframe* TKBPosSpline::GetKeyframe(int slot) const // FUNCTION: SHH 0x1008c1b0
+const TKBPosKeyframe* TKBPosSpline::GetKeyframe(int slot) const // FUNCTION: SHH 0x1008c1b0 // FUNCTION: SHH360 0x82bfa040
 {
 	const TArray<T_Keyframe*>& frames = userFrames;
 	if (slot < 0 || slot >= frames.Length())
@@ -52,7 +52,7 @@ const TKBPosKeyframe* TKBPosSpline::GetKeyframe(int slot) const // FUNCTION: SHH
 
 
 
-void TKBPosSpline::InsertKeyframe(float time, const TVector& position, TKBParameters* parameters, bool allowDuplicates, TArray<T_Keyframe*>* frames) // FUNCTION: SHH 0x1008f380
+void TKBPosSpline::InsertKeyframe(float time, const TVector& position, TKBParameters* parameters, bool allowDuplicates, TArray<T_Keyframe*>* frames) // FUNCTION: SHH 0x1008f380 // FUNCTION: SHH360 0x82bfbc18
 {
 	if (!frames)
 	{
@@ -92,7 +92,7 @@ void TKBPosSpline::InsertKeyframe(float time, const TVector& position, TKBParame
 
 
 
-void TKBPosSpline::RemoveKeyframe(float time) // FUNCTION: SHH 0x1008ee60
+void TKBPosSpline::RemoveKeyframe(float time) // FUNCTION: SHH 0x1008ee60 // FUNCTION: SHH360 0x82bfb7f0
 {
 	TArray<T_Keyframe*>& frames = userFrames;
 	int index;
@@ -123,7 +123,7 @@ void TKBPosSpline::RemoveKeyframe(float time) // FUNCTION: SHH 0x1008ee60
 
 
 
-bool TKBPosSpline::IsEmpty() // FUNCTION: SHH 0x1008c1e0
+bool TKBPosSpline::IsEmpty() // FUNCTION: SHH 0x1008c1e0 // FUNCTION: SHH360 0x82bfa090
 {
 	if (userFrames.Length() == 1)
 	{
@@ -133,7 +133,7 @@ bool TKBPosSpline::IsEmpty() // FUNCTION: SHH 0x1008c1e0
 	return false;
 }
 
-void TKBPosSpline::Interpolate(float fTime, TVector& interpolation, bool bIgnoreLoop) const // FUNCTION: SHH 0x1008c250
+void TKBPosSpline::Interpolate(float fTime, TVector& interpolation, bool bIgnoreLoop) const // FUNCTION: SHH 0x1008c250 // FUNCTION: SHH360 0x82bfa100
 {
 	if (userFrames.Length() == 1)
 	{
@@ -203,7 +203,7 @@ void TKBPosSpline::Interpolate(float fTime, TVector& interpolation, bool bIgnore
 
 
 
-void TKBPosSpline::FirstDerivative(float fTime, TVector& interpolation, bool bIgnoreLoop) const // FUNCTION: SHH 0x1008c680
+void TKBPosSpline::FirstDerivative(float fTime, TVector& interpolation, bool bIgnoreLoop) const // FUNCTION: SHH 0x1008c680 // STUB: SHH360 0x82bfa398
 {
 	if (userFrames.Length() == 1)
 	{
@@ -274,7 +274,7 @@ void TKBPosSpline::FirstDerivative(float fTime, TVector& interpolation, bool bIg
 
 
 
-void TKBPosSpline::SecondDerivative(float fTime, TVector& interpolation, bool bIgnoreLoop) const // FUNCTION: SHH 0x1008ca70
+void TKBPosSpline::SecondDerivative(float fTime, TVector& interpolation, bool bIgnoreLoop) const // FUNCTION: SHH 0x1008ca70 // STUB: SHH360 0x82bfa640
 {
 	if (userFrames.Length() == 1)
 	{
@@ -345,7 +345,7 @@ void TKBPosSpline::SecondDerivative(float fTime, TVector& interpolation, bool bI
 
 
 
-void TKBPosSpline::InterpolateByArcLength(float t, TVector& interpolation) // FUNCTION: SHH 0x1008e920
+void TKBPosSpline::InterpolateByArcLength(float t, TVector& interpolation) // FUNCTION: SHH 0x1008e920 // STUB: SHH360 0x82bfb518
 {
 	if (posSplineInfo->numSegments == 0)
 		return;
@@ -420,7 +420,7 @@ void TKBPosSpline::InterpolateByArcLength(float t, TVector& interpolation) // FU
 
 #include "StdMathPlane.h"
 
-float TKBPosSpline::GetTimeFromClosestPosition(const TVector& pos) // FUNCTION: SHH 0x1008ce20
+float TKBPosSpline::GetTimeFromClosestPosition(const TVector& pos) // FUNCTION: SHH 0x1008ce20 // FUNCTION: SHH360 0x82bfa8d0
 {
 	TKBPosKeyframe* key;
 	// The original assumes a squared distance will fall below the initial bound.
@@ -518,7 +518,7 @@ float TKBPosSpline::GetTimeFromClosestPosition(const TVector& pos) // FUNCTION: 
 
 
 
-float TKBPosSpline::GetTimeFromClosestPosition(const TVector& inputLocation, int SearchPasses) // FUNCTION: SHH 0x1008d920
+float TKBPosSpline::GetTimeFromClosestPosition(const TVector& inputLocation, int SearchPasses) // FUNCTION: SHH 0x1008d920 // STUB: SHH360 0x82bfae20
 {
 	if (SearchPasses <= 0)
 		SearchPasses = 1;
@@ -606,7 +606,7 @@ float TKBPosSpline::GetTimeFromClosestPosition(const TVector& inputLocation, int
 
 
 
-void TKBPosSpline::Initialize() // FUNCTION: SHH 0x1008f4e0
+void TKBPosSpline::Initialize() // FUNCTION: SHH 0x1008f4e0 // STUB: SHH360 0x82bfbe38
 {
 	if (userFrames.Length() < 2)
 	{
@@ -778,14 +778,14 @@ void TKBPosSpline::Initialize() // FUNCTION: SHH 0x1008f4e0
 
 	posSplineInfo->arcLength = posSplineInfo->partialArcLengths[posSplineInfo->numSegments];
 }
-void TKBPosSpline::Terminate() // FUNCTION: SHH 0x1008b1a0
+void TKBPosSpline::Terminate() // FUNCTION: SHH 0x1008b1a0 // FUNCTION: SHH360 0x82bf9080
 {
 	delete posSplineInfo;
 	posSplineInfo = 0;
 }
 
 
-float TKBPosSpline::GetArcLength(float t) // FUNCTION: SHH 0x1008b1d0
+float TKBPosSpline::GetArcLength(float t) // FUNCTION: SHH 0x1008b1d0 // FUNCTION: SHH360 0x82bf90d0
 {
 	const TPosSplineInfo* info = posSplineInfo;
 	const int numSegments = info->numSegments;
@@ -800,28 +800,28 @@ float TKBPosSpline::GetArcLength(float t) // FUNCTION: SHH 0x1008b1d0
 
 
 
-void TKBPosSpline::Interpolation(float u, TPosSegment* segment, TVector& interpolation) const // FUNCTION: SHH 0x1008b230
+void TKBPosSpline::Interpolation(float u, TPosSegment* segment, TVector& interpolation) const // FUNCTION: SHH 0x1008b230 // FUNCTION: SHH360 0x82bf9128
 {
 	interpolation.x = ((segment->cvs[3].x * u + segment->cvs[2].x) * u + segment->cvs[1].x) * u + segment->cvs[0].x;
 	interpolation.y = ((segment->cvs[3].y * u + segment->cvs[2].y) * u + segment->cvs[1].y) * u + segment->cvs[0].y;
 	interpolation.z = ((segment->cvs[3].z * u + segment->cvs[2].z) * u + segment->cvs[1].z) * u + segment->cvs[0].z;
 }
 
-void TKBPosSpline::FirstDerivative(float u, TPosSegment* segment, TVector& firstDerivative) const // FUNCTION: SHH 0x1008b360
+void TKBPosSpline::FirstDerivative(float u, TPosSegment* segment, TVector& firstDerivative) const // FUNCTION: SHH 0x1008b360 // STUB: SHH360 0x82bf9190
 {
 	// Retail multiplies the whole quadratic term by 2u.
 	firstDerivative.x = (segment->cvs[3].x * (3.0 * u) + segment->cvs[2].x) * (2.0 * u) + segment->cvs[1].x;
 	firstDerivative.y = (segment->cvs[3].y * (3.0 * u) + segment->cvs[2].y) * (2.0 * u) + segment->cvs[1].y;
 	firstDerivative.z = (segment->cvs[3].z * (3.0 * u) + segment->cvs[2].z) * (2.0 * u) + segment->cvs[1].z;
 }
-void TKBPosSpline::SecondDerivative(float u, TPosSegment* segment, TVector& secondDerivative) const // FUNCTION: SHH 0x1008b450
+void TKBPosSpline::SecondDerivative(float u, TPosSegment* segment, TVector& secondDerivative) const // FUNCTION: SHH 0x1008b450 // STUB: SHH360 0x82bf9208
 {
 	secondDerivative.x = segment->cvs[3].x * (6.0 * u) + segment->cvs[2].x * 2.0;
 	secondDerivative.y = segment->cvs[3].y * (6.0 * u) + segment->cvs[2].y * 2.0;
 	secondDerivative.z = segment->cvs[3].z * (6.0 * u) + segment->cvs[2].z * 2.0;
 }
 
-float TKBPosSpline::Length(float u, TPosSegment* segment) // FUNCTION: SHH 0x1008e1a0
+float TKBPosSpline::Length(float u, TPosSegment* segment) // FUNCTION: SHH 0x1008e1a0 // STUB: SHH360 0x82bfb1b8
 {
 	static float weights[5] =
 	{
@@ -858,14 +858,14 @@ float TKBPosSpline::Length(float u, TPosSegment* segment) // FUNCTION: SHH 0x100
 
 
 
-float TKBPosSpline::Velocity(float u, TPosSegment* segment) // FUNCTION: SHH 0x1008be40
+float TKBPosSpline::Velocity(float u, TPosSegment* segment) // FUNCTION: SHH 0x1008be40 // STUB: SHH360 0x82bf9dd8
 {
 	TVector firstDerivative;
 	FirstDerivative(u, segment, firstDerivative);
 	return sqrtf(firstDerivative.LengthSquared());
 }
 
-float TKBPosSpline::Acceleration(float u, TPosSegment* segment) // FUNCTION: SHH 0x1008bf80
+float TKBPosSpline::Acceleration(float u, TPosSegment* segment) // FUNCTION: SHH 0x1008bf80 // STUB: SHH360 0x82bf9e50
 {
 	TVector secondDerivative;
 	SecondDerivative(u, segment, secondDerivative);
@@ -874,7 +874,7 @@ float TKBPosSpline::Acceleration(float u, TPosSegment* segment) // FUNCTION: SHH
 
 
 
-TKBRotKeyframe* TKBRotSpline::GetKeyframe(int slot) // FUNCTION: SHH 0x1008e390
+TKBRotKeyframe* TKBRotSpline::GetKeyframe(int slot) // FUNCTION: SHH 0x1008e390 // FUNCTION: SHH360 0x82bfb290
 {
 	TArray<T_Keyframe*>& frames = userFrames;
 	if (slot < 0 || slot >= frames.Length())
@@ -886,7 +886,7 @@ TKBRotKeyframe* TKBRotSpline::GetKeyframe(int slot) // FUNCTION: SHH 0x1008e390
 }
 
 
-void TKBRotSpline::InsertKeyframe(float time, const TQuat& orientation, TKBParameters* parameters, bool allowDuplicates, TArray<T_Keyframe*>* frames) // FUNCTION: SHH 0x100907f0
+void TKBRotSpline::InsertKeyframe(float time, const TQuat& orientation, TKBParameters* parameters, bool allowDuplicates, TArray<T_Keyframe*>* frames) // FUNCTION: SHH 0x100907f0 // FUNCTION: SHH360 0x82bfcb80
 {
 	if (!frames)
 	{
@@ -928,13 +928,13 @@ void TKBRotSpline::InsertKeyframe(float time, const TQuat& orientation, TKBParam
 
 
 
-void TKBRotSpline::InsertKeyframe(float time, const TAxisAngle& rotation, TKBParameters* parameters, bool allowDuplicates, TArray<T_Keyframe*>* frames) // FUNCTION: SHH 0x10090950
+void TKBRotSpline::InsertKeyframe(float time, const TAxisAngle& rotation, TKBParameters* parameters, bool allowDuplicates, TArray<T_Keyframe*>* frames) // FUNCTION: SHH 0x10090950 // FUNCTION: SHH360 0x82bfcda0
 {
 	TQuat orientation(rotation);
 	InsertKeyframe(time, orientation, parameters, allowDuplicates, frames);
 }
 
-void TKBRotSpline::RemoveKeyframe(float time) // FUNCTION: SHH 0x1008ef10
+void TKBRotSpline::RemoveKeyframe(float time) // FUNCTION: SHH 0x1008ef10 // FUNCTION: SHH360 0x82bfb908
 {
 	TArray<T_Keyframe*>& frames = userFrames;
 	int index;
@@ -962,7 +962,7 @@ void TKBRotSpline::RemoveKeyframe(float time) // FUNCTION: SHH 0x1008ef10
 
 
 
-void TKBRotSpline::Interpolate(float t, TQuat& interpolation) // FUNCTION: SHH 0x1008e3c0
+void TKBRotSpline::Interpolate(float t, TQuat& interpolation) // FUNCTION: SHH 0x1008e3c0 // FUNCTION: SHH360 0x82bfb2e0
 {
 	if (userFrames.Length() == 1)
 	{
@@ -1039,7 +1039,7 @@ static inline TQuat QuatDifference(const TQuat& a, const TQuat& b)
 {
 	return TQuat(a.x - b.x, a.y - b.y, a.z - b.z, a.w - b.w);
 }
-void TKBRotSpline::Initialize() // FUNCTION: SHH 0x100909a0
+void TKBRotSpline::Initialize() // FUNCTION: SHH 0x100909a0 // STUB: SHH360 0x82bfcdf8
 {
 	if (userFrames.Length() < 2)
 	{
@@ -1220,13 +1220,13 @@ void TKBRotSpline::Initialize() // FUNCTION: SHH 0x100909a0
 
 
 
-void TKBRotSpline::Terminate() // FUNCTION: SHH 0x1008b580
+void TKBRotSpline::Terminate() // FUNCTION: SHH 0x1008b580 // FUNCTION: SHH360 0x82bf9340
 {
 	delete rotSplineInfo;
 	rotSplineInfo = 0;
 }
 
-void TKBRotSpline::Interpolation(float u, TRotSegment* segment, TQuat& interpolation) // FUNCTION: SHH 0x1008b5b0
+void TKBRotSpline::Interpolation(float u, TRotSegment* segment, TQuat& interpolation) // FUNCTION: SHH 0x1008b5b0 // STUB: SHH360 0x82bf9390
 {
 	float blend = 4.0 * (1.0 - u) * u;
 	interpolation = MQuatSlerp(MQuatSlerp(segment->cvs[0], segment->cvs[3], u, true),
@@ -1273,7 +1273,7 @@ template void opt::detail::MoveOpt(T_Keyframe**, T_Keyframe**, T_Keyframe**, opt
 // FUNCTION: SHH 0x1008a590 ?IsZero@TVectorP@@QBE_NXZ
 // FUNCTION: SHH 0x1008a5e0 ??0TQuat@@QAE@ABUTAxisAngle@@@Z
 // FUNCTION: SHH 0x1008a600 ?Set@TQuat@@QAEXMMMM@Z
-// FUNCTION: SHH 0x1008a640 ??HTQuat@@QBE?AU0@ABU0@@Z
+// FUNCTION: SHH 0x1008a640 ??HTQuat@@QBE?AU0@ABU0@@Z // FUNCTION: SHH360 0x82bf8b70
 // FUNCTION: SHH 0x1008a8b0 ??0TPlane@@QAE@XZ
 // FUNCTION: SHH 0x1008a8c0 ??0TRTTI@@QAE@XZ
 // FUNCTION: SHH 0x1008a8d0 ?GetRTTI@TRTTI@@SA?AUTTypeInfoPrim@@XZ
@@ -1283,101 +1283,101 @@ template void opt::detail::MoveOpt(T_Keyframe**, T_Keyframe**, T_Keyframe**, opt
 // FUNCTION: SHH 0x1008a980 ?GetTypeName@TRTTI@@UAEPBDXZ
 // FUNCTION: SHH 0x1008a990 ??1TRTTI@@UAE@XZ
 // FUNCTION: SHH 0x1008a9a0 ??_GTRTTI@@UAEPAXI@Z
-// FUNCTION: SHH 0x1008a9d0 ??0TSegmentInfo@@QAE@XZ
-// FUNCTION: SHH 0x1008aa00 ??1TSegmentInfo@@UAE@XZ
-// FUNCTION: SHH 0x1008aa10 ??_GTSegmentInfo@@UAEPAXI@Z
-// FUNCTION: SHH 0x1008aa40 ??0TPosSegment@@QAE@XZ
-// FUNCTION: SHH 0x1008aa70 ??1TPosSegment@@UAE@XZ
-// FUNCTION: SHH 0x1008aa90 ??0TPosSplineInfo@@QAE@XZ
-// FUNCTION: SHH 0x1008aab0 ??1TPosSplineInfo@@UAE@XZ
-// FUNCTION: SHH 0x1008ab10 ??_ETPosSplineInfo@@UAEPAXI@Z
-// FUNCTION: SHH 0x1008ab80 ??1TRotSegment@@UAE@XZ
-// FUNCTION: SHH 0x1008aba0 ??0TRotSplineInfo@@QAE@XZ
-// FUNCTION: SHH 0x1008abc0 ??1TRotSplineInfo@@UAE@XZ
-// FUNCTION: SHH 0x1008abf0 ??_ETRotSplineInfo@@UAEPAXI@Z
-// FUNCTION: SHH 0x1008ac50 ??0T_Keyframe@@QAE@XZ
-// FUNCTION: SHH 0x1008ac60 ?GetRTTI@T_Keyframe@@SA?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1008ac80 ?GetTypeInfo@T_Keyframe@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1008acb0 ?IsTypeOf@T_Keyframe@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x1008ad40 ?GetParentTypeInfo@T_Keyframe@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1008ad70 ?GetTypeName@T_Keyframe@@UAEPBDXZ
-// FUNCTION: SHH 0x1008ad80 ??1T_Keyframe@@UAE@XZ
-// FUNCTION: SHH 0x1008ad90 ??_ET_Keyframe@@UAEPAXI@Z
-// FUNCTION: SHH 0x1008adc0 ??0TPositionKeyframe@@QAE@XZ
-// FUNCTION: SHH 0x1008add0 ?GetRTTI@TPositionKeyframe@@SA?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1008adf0 ?GetTypeInfo@TPositionKeyframe@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1008ae20 ?IsTypeOf@TPositionKeyframe@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x1008ae90 ?GetParentTypeInfo@TPositionKeyframe@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1008aec0 ?GetTypeName@TPositionKeyframe@@UAEPBDXZ
-// FUNCTION: SHH 0x1008aed0 ??1TPositionKeyframe@@UAE@XZ
-// FUNCTION: SHH 0x1008aee0 ??_GTPositionKeyframe@@UAEPAXI@Z
-// FUNCTION: SHH 0x1008af10 ??1TRotKeyframe@@UAE@XZ
+// FUNCTION: SHH 0x1008a9d0 ??0TSegmentInfo@@QAE@XZ // FUNCTION: SHH360 0x82bf8bb8
+// FUNCTION: SHH 0x1008aa00 ??1TSegmentInfo@@UAE@XZ // FUNCTION: SHH360 0x82bf8be0
+// FUNCTION: SHH 0x1008aa10 ??_GTSegmentInfo@@UAEPAXI@Z // FUNCTION: SHH360 0x82bf8bf0
+// FUNCTION: SHH 0x1008aa40 ??0TPosSegment@@QAE@XZ // FUNCTION: SHH360 0x82bf8c38
+// FUNCTION: SHH 0x1008aa70 ??1TPosSegment@@UAE@XZ // FUNCTION: SHH360 0x82bf8c68
+// FUNCTION: SHH 0x1008aa90 ??0TPosSplineInfo@@QAE@XZ // FUNCTION: SHH360 0x82bf8c88
+// FUNCTION: SHH 0x1008aab0 ??1TPosSplineInfo@@UAE@XZ // FUNCTION: SHH360 0x82bf8ca8
+// FUNCTION: SHH 0x1008ab10 ??_ETPosSplineInfo@@UAEPAXI@Z // FUNCTION: SHH360 0x82bf8d20
+// FUNCTION: SHH 0x1008ab80 ??1TRotSegment@@UAE@XZ // FUNCTION: SHH360 0x82bf8d70
+// FUNCTION: SHH 0x1008aba0 ??0TRotSplineInfo@@QAE@XZ // FUNCTION: SHH360 0x82bf8d90
+// FUNCTION: SHH 0x1008abc0 ??1TRotSplineInfo@@UAE@XZ // FUNCTION: SHH360 0x82bf8da8
+// FUNCTION: SHH 0x1008abf0 ??_ETRotSplineInfo@@UAEPAXI@Z // FUNCTION: SHH360 0x82bf8df0
+// FUNCTION: SHH 0x1008ac50 ??0T_Keyframe@@QAE@XZ // FUNCTION: SHH360 0x82bf8e88
+// FUNCTION: SHH 0x1008ac60 ?GetRTTI@T_Keyframe@@SA?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82bf94f8
+// FUNCTION: SHH 0x1008ac80 ?GetTypeInfo@T_Keyframe@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82bf9530
+// FUNCTION: SHH 0x1008acb0 ?IsTypeOf@T_Keyframe@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82bf9568
+// FUNCTION: SHH 0x1008ad40 ?GetParentTypeInfo@T_Keyframe@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82bf9600
+// FUNCTION: SHH 0x1008ad70 ?GetTypeName@T_Keyframe@@UAEPBDXZ // FUNCTION: SHH360 0x82bf8ea8
+// FUNCTION: SHH 0x1008ad80 ??1T_Keyframe@@UAE@XZ // FUNCTION: SHH360 0x82bf8eb8
+// FUNCTION: SHH 0x1008ad90 ??_ET_Keyframe@@UAEPAXI@Z // FUNCTION: SHH360 0x82bf8ec8
+// FUNCTION: SHH 0x1008adc0 ??0TPositionKeyframe@@QAE@XZ // FUNCTION: SHH360 0x82bf8f10
+// FUNCTION: SHH 0x1008add0 ?GetRTTI@TPositionKeyframe@@SA?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82bf9638
+// FUNCTION: SHH 0x1008adf0 ?GetTypeInfo@TPositionKeyframe@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82bf9670
+// FUNCTION: SHH 0x1008ae20 ?IsTypeOf@TPositionKeyframe@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82bf96a8
+// FUNCTION: SHH 0x1008ae90 ?GetParentTypeInfo@TPositionKeyframe@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82bf9738
+// FUNCTION: SHH 0x1008aec0 ?GetTypeName@TPositionKeyframe@@UAEPBDXZ // FUNCTION: SHH360 0x82bf8f30
+// FUNCTION: SHH 0x1008aed0 ??1TPositionKeyframe@@UAE@XZ // FUNCTION: SHH360 0x82bf8f40
+// FUNCTION: SHH 0x1008aee0 ??_GTPositionKeyframe@@UAEPAXI@Z // FUNCTION: SHH360 0x82bf8f50
+// FUNCTION: SHH 0x1008af10 ??1TRotKeyframe@@UAE@XZ // FUNCTION: SHH360 0x82bf8f98
 // FUNCTION: SHH 0x1008af20 ??0TKBParameters@@QAE@XZ
 // FUNCTION: SHH 0x1008af50 ??1TKBParameters@@UAE@XZ
 // FUNCTION: SHH 0x1008af60 ??_GTKBParameters@@UAEPAXI@Z
-// FUNCTION: SHH 0x1008af90 ?GetRTTI@TKBPosKeyframe@@SA?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1008afb0 ??0TKBPosKeyframe@@QAE@XZ
-// FUNCTION: SHH 0x1008afe0 ?GetTypeInfo@TKBPosKeyframe@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1008b010 ?IsTypeOf@TKBPosKeyframe@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x1008b080 ?GetParentTypeInfo@TKBPosKeyframe@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1008b0b0 ?GetTypeName@TKBPosKeyframe@@UAEPBDXZ
-// FUNCTION: SHH 0x1008b0c0 ??1TKBPosKeyframe@@UAE@XZ
-// FUNCTION: SHH 0x1008b0e0 ??_ETKBPosKeyframe@@UAEPAXI@Z
-// FUNCTION: SHH 0x1008b110 ?GetRTTI@TKBRotKeyframe@@SA?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1008b130 ??_ETPosSegment@@UAEPAXI@Z
-// FUNCTION: SHH 0x1008b510 ??_ETRotSegment@@UAEPAXI@Z
+// FUNCTION: SHH 0x1008af90 ?GetRTTI@TKBPosKeyframe@@SA?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82bf9920
+// FUNCTION: SHH 0x1008afb0 ??0TKBPosKeyframe@@QAE@XZ // FUNCTION: SHH360 0x82bf8fb8
+// FUNCTION: SHH 0x1008afe0 ?GetTypeInfo@TKBPosKeyframe@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82bf9958
+// FUNCTION: SHH 0x1008b010 ?IsTypeOf@TKBPosKeyframe@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82bf9990
+// FUNCTION: SHH 0x1008b080 ?GetParentTypeInfo@TKBPosKeyframe@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82bf9a20
+// FUNCTION: SHH 0x1008b0b0 ?GetTypeName@TKBPosKeyframe@@UAEPBDXZ // FUNCTION: SHH360 0x82bf8fe8
+// FUNCTION: SHH 0x1008b0c0 ??1TKBPosKeyframe@@UAE@XZ // FUNCTION: SHH360 0x82bf8ff8
+// FUNCTION: SHH 0x1008b0e0 ??_ETKBPosKeyframe@@UAEPAXI@Z // FUNCTION: SHH360 0x82bf9018
+// FUNCTION: SHH 0x1008b110 ?GetRTTI@TKBRotKeyframe@@SA?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82bf9a58
+// FUNCTION: SHH 0x1008b130 ??_ETPosSegment@@UAEPAXI@Z // FUNCTION: SHH360 0x82bf9d08
+// FUNCTION: SHH 0x1008b510 ??_ETRotSegment@@UAEPAXI@Z // FUNCTION: SHH360 0x82bf9268
 // FUNCTION: SHH 0x1008b670 ?Length@?$TArray@PAUT_Keyframe@@@@QBEHXZ
-// FUNCTION: SHH 0x1008b680 ??$rtti_cast@UTKBPosKeyframe@@@@YAPAUTKBPosKeyframe@@PAUTRTTI@@@Z
-// FUNCTION: SHH 0x1008b6c0 ??$rtti_cast@UTKBRotKeyframe@@@@YAPAUTKBRotKeyframe@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1008b680 ??$rtti_cast@UTKBPosKeyframe@@@@YAPAUTKBPosKeyframe@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82bf9eb8
+// FUNCTION: SHH 0x1008b6c0 ??$rtti_cast@UTKBRotKeyframe@@@@YAPAUTKBRotKeyframe@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82bf9f28
 // FUNCTION: SHH 0x1008b700 ?IsPtrType@?$type_utils@PAUT_Keyframe@@@@SA_NXZ
 // FUNCTION: SHH 0x1008b710 ?IsInGlobalHeap@?$type_utils@PAUT_Keyframe@@@@SA_NPBUT_Keyframe@@@Z
 // FUNCTION: SHH 0x1008b720 ?Begin@?$TArray@PAUT_Keyframe@@@@QAEPAPAUT_Keyframe@@XZ
 // FUNCTION: SHH 0x1008b730 ?End@?$TArray@PAUT_Keyframe@@@@QAEPAPAUT_Keyframe@@XZ
 // FUNCTION: SHH 0x1008b740 ?At@?$TArray@PAUT_Keyframe@@@@QAEAAPAUT_Keyframe@@H@Z
-// FUNCTION: SHH 0x1008b800 ?At@?$TArray@PAUT_Keyframe@@@@QBEABQAUT_Keyframe@@H@Z
-// FUNCTION: SHH 0x1008b8c0 ?Capacity@?$TArray@PAUT_Keyframe@@@@QBEHXZ
+// FUNCTION: SHH 0x1008b800 ?At@?$TArray@PAUT_Keyframe@@@@QBEABQAUT_Keyframe@@H@Z // FUNCTION: SHH360 0x82bf9440
+// FUNCTION: SHH 0x1008b8c0 ?Capacity@?$TArray@PAUT_Keyframe@@@@QBEHXZ // FUNCTION: SHH360 0x82bf94c8
 // FUNCTION: SHH 0x1008b8d0 ?Allocate@?$TArray@PAUT_Keyframe@@@@CAPAPAUT_Keyframe@@H@Z
 // FUNCTION: SHH 0x1008b900 ??$DestroyOpt@PAPAUT_Keyframe@@@detail@opt@@YAXPAPAUT_Keyframe@@0U?$IsPODTag@$00@01@@Z
-// FUNCTION: SHH 0x1008b910 ??$MoveBackwardsOpt@PAUT_Keyframe@@@detail@opt@@YAXPAPAUT_Keyframe@@00U?$IsPODTag@$00@01@@Z
+// FUNCTION: SHH 0x1008b910 ??$MoveBackwardsOpt@PAUT_Keyframe@@@detail@opt@@YAXPAPAUT_Keyframe@@00U?$IsPODTag@$00@01@@Z // FUNCTION: SHH360 0x82bf94d0
 // FUNCTION: SHH 0x1008b940 ??$UninitializedCopyOpt@PAPAUT_Keyframe@@PAPAU1@@detail@opt@@YAXPAPAUT_Keyframe@@00U?$IsPODTag@$00@01@@Z
 // FUNCTION: SHH 0x1008b970 ??$MoveOpt@PAUT_Keyframe@@@detail@opt@@YAXPAPAUT_Keyframe@@00U?$IsPODTag@$00@01@@Z
 // FUNCTION: SHH 0x1008b9d0 ??0TVector@@QAE@ABUTVectorP@@@Z
 // FUNCTION: SHH 0x1008ba00 ??0TPlane@@QAE@ABUTVector@@0@Z
 // FUNCTION: SHH 0x1008bab0 ?DistanceToPlane@TPlane@@QBEMABUTVector@@@Z
 // FUNCTION: SHH 0x1008bb20 ??_FTQuat@@QAEXXZ
-// FUNCTION: SHH 0x1008bb30 ??0TRotKeyframe@@QAE@XZ
-// FUNCTION: SHH 0x1008bb40 ?GetRTTI@TRotKeyframe@@SA?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1008bb60 ?GetTypeInfo@TRotKeyframe@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1008bb90 ?IsTypeOf@TRotKeyframe@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x1008bc00 ?GetParentTypeInfo@TRotKeyframe@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1008bc30 ?GetTypeName@TRotKeyframe@@UAEPBDXZ
-// FUNCTION: SHH 0x1008bc40 ??_ETRotKeyframe@@UAEPAXI@Z
-// FUNCTION: SHH 0x1008bc70 ??0TKBRotKeyframe@@QAE@XZ
-// FUNCTION: SHH 0x1008bca0 ?GetTypeInfo@TKBRotKeyframe@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1008bcd0 ?IsTypeOf@TKBRotKeyframe@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x1008bd40 ?GetParentTypeInfo@TKBRotKeyframe@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1008bd70 ?GetTypeName@TKBRotKeyframe@@UAEPBDXZ
-// FUNCTION: SHH 0x1008bd80 ??1TKBRotKeyframe@@UAE@XZ
-// FUNCTION: SHH 0x1008bda0 ??_GTKBRotKeyframe@@UAEPAXI@Z
+// FUNCTION: SHH 0x1008bb30 ??0TRotKeyframe@@QAE@XZ // FUNCTION: SHH360 0x82bf9770
+// FUNCTION: SHH 0x1008bb40 ?GetRTTI@TRotKeyframe@@SA?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82bf97e8
+// FUNCTION: SHH 0x1008bb60 ?GetTypeInfo@TRotKeyframe@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82bf9820
+// FUNCTION: SHH 0x1008bb90 ?IsTypeOf@TRotKeyframe@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82bf9858
+// FUNCTION: SHH 0x1008bc00 ?GetParentTypeInfo@TRotKeyframe@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82bf98e8
+// FUNCTION: SHH 0x1008bc30 ?GetTypeName@TRotKeyframe@@UAEPBDXZ // FUNCTION: SHH360 0x82bf9790
+// FUNCTION: SHH 0x1008bc40 ??_ETRotKeyframe@@UAEPAXI@Z // FUNCTION: SHH360 0x82bf97a0
+// FUNCTION: SHH 0x1008bc70 ??0TKBRotKeyframe@@QAE@XZ // FUNCTION: SHH360 0x82bf9a90
+// FUNCTION: SHH 0x1008bca0 ?GetTypeInfo@TKBRotKeyframe@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82bf9b48
+// FUNCTION: SHH 0x1008bcd0 ?IsTypeOf@TKBRotKeyframe@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82bf9b80
+// FUNCTION: SHH 0x1008bd40 ?GetParentTypeInfo@TKBRotKeyframe@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82bf9c10
+// FUNCTION: SHH 0x1008bd70 ?GetTypeName@TKBRotKeyframe@@UAEPBDXZ // FUNCTION: SHH360 0x82bf9ac0
+// FUNCTION: SHH 0x1008bd80 ??1TKBRotKeyframe@@UAE@XZ // FUNCTION: SHH360 0x82bf9ad0
+// FUNCTION: SHH 0x1008bda0 ??_GTKBRotKeyframe@@UAEPAXI@Z // FUNCTION: SHH360 0x82bf9af0
 // FUNCTION: SHH 0x1008c090 ??A?$TArray@PAUT_Keyframe@@@@QAEAAPAUT_Keyframe@@H@Z
-// FUNCTION: SHH 0x1008c0a0 ??A?$TArray@PAUT_Keyframe@@@@QBEABQAUT_Keyframe@@H@Z
+// FUNCTION: SHH 0x1008c0a0 ??A?$TArray@PAUT_Keyframe@@@@QBEABQAUT_Keyframe@@H@Z // FUNCTION: SHH360 0x82bf9eb0
 // FUNCTION: SHH 0x1008c0b0 ??$Destroy@PAPAUT_Keyframe@@@opt@@YAXPAPAUT_Keyframe@@0@Z
-// FUNCTION: SHH 0x1008c0c0 ??$MoveBackwards@PAPAUT_Keyframe@@PAPAU1@@opt@@YAXPAPAUT_Keyframe@@00@Z
+// FUNCTION: SHH 0x1008c0c0 ??$MoveBackwards@PAPAUT_Keyframe@@PAPAU1@@opt@@YAXPAPAUT_Keyframe@@00@Z // FUNCTION: SHH360 0x82bf9f98
 // FUNCTION: SHH 0x1008c0f0 ??$UninitializedCopy@PAPAUT_Keyframe@@PAPAU1@@opt@@YAXPAPAUT_Keyframe@@00@Z
 // FUNCTION: SHH 0x1008c120 ??$Move@PAPAUT_Keyframe@@PAPAU1@@opt@@YAXPAPAUT_Keyframe@@00@Z
-// FUNCTION: SHH 0x1008c150 ??0TRotSegment@@QAE@XZ
+// FUNCTION: SHH 0x1008c150 ??0TRotSegment@@QAE@XZ // FUNCTION: SHH360 0x82bf9fc0
 
 // FUNCTION: SHH 0x1008e6b0 ?Clear@?$TArray@PAUT_Keyframe@@@@QAEXXZ
 // FUNCTION: SHH 0x1008e6e0 ??$ClearAndDelete@U?$TArray@PAUT_Keyframe@@@@@@YAXAAU?$TArray@PAUT_Keyframe@@@@@Z
 // FUNCTION: SHH 0x1008e760 ?Erase@?$TArray@PAUT_Keyframe@@@@QAEXPAPAUT_Keyframe@@0@Z
 // FUNCTION: SHH 0x1008e7d0 ?MoveToNewBuffer@?$TArray@PAUT_Keyframe@@@@AAEXXZ
 // FUNCTION: SHH 0x1008e830 ?SetAllocLength@?$TArray@PAUT_Keyframe@@@@QAEXH@Z
-// FUNCTION: SHH 0x1008edc0 ?Remove@?$TArray@PAUT_Keyframe@@@@QAE_NH@Z
+// FUNCTION: SHH 0x1008edc0 ?Remove@?$TArray@PAUT_Keyframe@@@@QAE_NH@Z // FUNCTION: SHH360 0x82bfb790
 // FUNCTION: SHH 0x1008edf0 ?Expand@?$TArray@PAUT_Keyframe@@@@AAEXH@Z
 // FUNCTION: SHH 0x1008efc0 ?Add@?$TArray@PAUT_Keyframe@@@@QAEHABQAUT_Keyframe@@@Z
-// FUNCTION: SHH 0x1008f0b0 ?Insert@?$TArray@PAUT_Keyframe@@@@QAEPAPAUT_Keyframe@@PAPAU2@ABQAU2@@Z
+// FUNCTION: SHH 0x1008f0b0 ?Insert@?$TArray@PAUT_Keyframe@@@@QAEPAPAUT_Keyframe@@PAPAU2@ABQAU2@@Z // FUNCTION: SHH360 0x82bfba20
 template T_Keyframe** TArray<T_Keyframe*>::Insert(T_Keyframe**, T_Keyframe* const&);
-// FUNCTION: SHH 0x1008f290 ?InsertAtIndex@?$TArray@PAUT_Keyframe@@@@QAEXHABQAUT_Keyframe@@@Z
+// FUNCTION: SHH 0x1008f290 ?InsertAtIndex@?$TArray@PAUT_Keyframe@@@@QAEXHABQAUT_Keyframe@@@Z // FUNCTION: SHH360 0x82bfbb80
 template void opt::MoveBackwards(T_Keyframe**, T_Keyframe**, T_Keyframe**);
 template void opt::detail::MoveBackwardsOpt(T_Keyframe**, T_Keyframe**, T_Keyframe**, opt::detail::IsPODTag<true>);
 

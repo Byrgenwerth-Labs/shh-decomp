@@ -53,7 +53,7 @@ void LoadMapFile(char* filename);
 void ImagehlpStackWalk(CONTEXT* context);
 extern "C" void* _ReturnAddress(); // <intrin.h>
 #pragma intrinsic(_ReturnAddress)
-char* GetExceptionName(unsigned int Code) // FUNCTION: SHH 0x10c0c820
+char* GetExceptionName(unsigned int Code) // FUNCTION: SHH 0x10c0c820 // STUB: SHH360 0x82c51de0
 {
 	switch (Code)
 	{
@@ -102,7 +102,7 @@ char* GetExceptionName(unsigned int Code) // FUNCTION: SHH 0x10c0c820
 
 
 
-TString LogFunctionName(TString MingleName) // FUNCTION: SHH 0x10c0ca70
+TString LogFunctionName(TString MingleName) // FUNCTION: SHH 0x10c0ca70 // STUB: SHH360 0x82c522f8
 {
 
 
@@ -1415,7 +1415,7 @@ void ImagehlpStackWalk(CONTEXT* context) // FUNCTION: SHH 0x10c0ece0 // Follows 
 
 
 
-void LogCallStack(unsigned long CrashPtr, void* ESP_MAX, unsigned int ExceptionCode) // FUNCTION: SHH 0x10c0e230 // ORIGINAL-ASM: original PC inline __asm reading esp (checked _alloca(0), _AddressOfReturnAddress and VC8 intrin.h under /Od /Ob1: none emits mov [ebp-1ch],esp; X360 Exceptions.cpp:1330-1364 captures PPC r1 for PPC frame walk); needs owner ruling on counting ORIGINAL-ASM functions
+void LogCallStack(unsigned long CrashPtr, void* ESP_MAX, unsigned int ExceptionCode) // FUNCTION: SHH 0x10c0e230 // ORIGINAL-ASM: original PC inline __asm reading esp (checked _alloca(0), _AddressOfReturnAddress and VC8 intrin.h under /Od /Ob1: none emits mov [ebp-1ch],esp; X360 Exceptions.cpp:1330-1364 captures PPC r1 for PPC frame walk); needs owner ruling on counting ORIGINAL-ASM functions // STUB: SHH360 0x82c52c68
 {
 	unsigned long* stack_ptr;
 	__asm mov stack_ptr, esp
@@ -1547,7 +1547,7 @@ EXCEPTION_DISPOSITION __cdecl _except_handler(EXCEPTION_RECORD* record, void*, C
 }
 
 
-long WINAPI SlayerExceptionHandler(EXCEPTION_POINTERS* ExceptionInfo) // FUNCTION: SHH 0x10c0f680
+long WINAPI SlayerExceptionHandler(EXCEPTION_POINTERS* ExceptionInfo) // FUNCTION: SHH 0x10c0f680 // STUB: SHH360 0x82c53230
 {
 	static bool active = false;
 	if (active)
@@ -1594,7 +1594,7 @@ long WINAPI SlayerExceptionHandler(EXCEPTION_POINTERS* ExceptionInfo) // FUNCTIO
 	return EXCEPTION_CONTINUE_SEARCH;
 }
 
-void TestExceptionHandler() // FUNCTION: SHH 0x10c0fa10 // ORIGINAL-ASM: original PC inline __asm reading esp/ebp with uninitialized ctx bug (checked _alloca(0), _AddressOfReturnAddress and VC8 intrin.h under /Od /Ob1: none emits mov [ebp-18h],esp or mov [ebp-8],ebp; X360 Exceptions.cpp:1508-1537 uses GetThreadContext); needs owner ruling on counting ORIGINAL-ASM functions
+void TestExceptionHandler() // FUNCTION: SHH 0x10c0fa10 // ORIGINAL-ASM: original PC inline __asm reading esp/ebp with uninitialized ctx bug (checked _alloca(0), _AddressOfReturnAddress and VC8 intrin.h under /Od /Ob1: none emits mov [ebp-18h],esp or mov [ebp-8],ebp; X360 Exceptions.cpp:1508-1537 uses GetThreadContext); needs owner ruling on counting ORIGINAL-ASM functions // STUB: SHH360 0x82c536e8
 {
 	EXCEPTION_RECORD* record = new EXCEPTION_RECORD;
 	DWORD callSite = reinterpret_cast<DWORD>(_ReturnAddress());
@@ -1631,13 +1631,13 @@ void TestExceptionHandler() // FUNCTION: SHH 0x10c0fa10 // ORIGINAL-ASM: origina
 
 
 
-unsigned char* TExceptionHandler::GetExceptionHandler() // FUNCTION: SHH 0x10c0fac0
+unsigned char* TExceptionHandler::GetExceptionHandler() // FUNCTION: SHH 0x10c0fac0 // STUB: SHH360 0x82c537b0
 {
 	return reinterpret_cast<unsigned char*>(_except_handler);
 }
 
 
-bool TExceptionHandler::IsDebuggerPresent() // FUNCTION: SHH 0x10c0fad0
+bool TExceptionHandler::IsDebuggerPresent() // FUNCTION: SHH 0x10c0fad0 // STUB: SHH360 0x82c52d40
 {
 	return ::IsDebuggerPresent();
 
@@ -1650,12 +1650,12 @@ bool TExceptionHandler::IsDebuggerPresent() // FUNCTION: SHH 0x10c0fad0
 
 
 
-void TSlayerDefaultExceptionHandler::InitDefaultExceptionHandler() // FUNCTION: SHH 0x10c0fae0
+void TSlayerDefaultExceptionHandler::InitDefaultExceptionHandler() // FUNCTION: SHH 0x10c0fae0 // STUB: SHH360 0x82c537c0
 {
 	s_previousFilter = SetUnhandledExceptionFilter(SlayerExceptionHandler);
 }
 
-void TSlayerDefaultExceptionHandler::DeinitDefaultExceptionHandler() // FUNCTION: SHH 0x10c0fb00
+void TSlayerDefaultExceptionHandler::DeinitDefaultExceptionHandler() // FUNCTION: SHH 0x10c0fb00 // STUB: SHH360 0x82c52da0
 {
 	if (s_previousFilter)
 	{

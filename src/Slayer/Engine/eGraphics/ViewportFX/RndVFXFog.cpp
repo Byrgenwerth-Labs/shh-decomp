@@ -29,7 +29,7 @@
 
 
 
-TRndVFXFog::TRndVFXFog() : m_tint(1.0f, 1.0f, 1.0f) // FUNCTION: SHH 0x1115f0f0
+TRndVFXFog::TRndVFXFog() : m_tint(1.0f, 1.0f, 1.0f) // FUNCTION: SHH 0x1115f0f0 // FUNCTION: SHH360 0x8297d4e0
 {
 	m_type = RND_VFX_FOG;
 	m_bIsEnabled = false;
@@ -44,7 +44,7 @@ TRndVFXFog::TRndVFXFog() : m_tint(1.0f, 1.0f, 1.0f) // FUNCTION: SHH 0x1115f0f0
 }
 
 
-void TRndVFXFog::Render() // FUNCTION: SHH 0x1115f2e0
+void TRndVFXFog::Render() // FUNCTION: SHH 0x1115f2e0 // STUB: SHH360 0x8297d5b0
 {
 	TRndMaterial::s_fogDensity = m_bIsEnabled ? m_scale : 0.0f;
 	TRndMaterial::s_fogColour = TVector4(m_tint.r, m_tint.g, m_tint.b, 1.0f);
@@ -59,7 +59,7 @@ void TRndVFXFog::Render() // FUNCTION: SHH 0x1115f2e0
 
 }
 
-void TRndVFXFog::SetNearFar(const float nval, const float fval, const float volnval, const float volfval) // FUNCTION: SHH 0x1115f4b0
+void TRndVFXFog::SetNearFar(const float nval, const float fval, const float volnval, const float volfval) // FUNCTION: SHH 0x1115f4b0 // STUB: SHH360 0x8297d568
 {
 	m_near = nval;
 	m_far = fval;
@@ -67,12 +67,12 @@ void TRndVFXFog::SetNearFar(const float nval, const float fval, const float voln
 	m_volfar = volfval < 0.0 ? fval : volfval;
 }
 
-void TRndVFXFog::SetTint(const TRGB& col) // FUNCTION: SHH 0x1115f550
+void TRndVFXFog::SetTint(const TRGB& col) // FUNCTION: SHH 0x1115f550 // FUNCTION: SHH360 0x8297d588
 {
 	m_tint = col;
 }
 
-void TRndVFXFog::SetScale(const float scale) // FUNCTION: SHH 0x1115f580
+void TRndVFXFog::SetScale(const float scale) // FUNCTION: SHH 0x1115f580 // FUNCTION: SHH360 0x8297d5a8
 {
 	m_scale = scale;
 }

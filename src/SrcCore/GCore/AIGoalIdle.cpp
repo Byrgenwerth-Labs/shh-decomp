@@ -28,12 +28,12 @@
 
 
 
-TAIGoalIdle::TAIGoalIdle() // FUNCTION: SHH 0x10687590
+TAIGoalIdle::TAIGoalIdle() // FUNCTION: SHH 0x10687590 // FUNCTION: SHH360 0x82633430
 {
 
 }
 
-TAIGoalIdle::~TAIGoalIdle() // FUNCTION: SHH 0x106875b0
+TAIGoalIdle::~TAIGoalIdle() // FUNCTION: SHH 0x106875b0 // FUNCTION: SHH360 0x82633470
 {
 
 }
@@ -46,7 +46,7 @@ TAIGoalIdle::~TAIGoalIdle() // FUNCTION: SHH 0x106875b0
 
 
 
-void TAIGoalIdle::CalculateGoalRelevance() // FUNCTION: SHH 0x106875d0
+void TAIGoalIdle::CalculateGoalRelevance() // FUNCTION: SHH 0x106875d0 // FUNCTION: SHH360 0x82633480
 {
 	m_fGoalRelevance = m_pGoalRecord->fIntrinsicRelevance;
 
@@ -63,7 +63,7 @@ void TAIGoalIdle::CalculateGoalRelevance() // FUNCTION: SHH 0x106875d0
 
 
 
-void TAIGoalIdle::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x106875f0
+void TAIGoalIdle::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x106875f0 // FUNCTION: SHH360 0x82633490
 {
 	TAI* pAI = m_pAI;
 	worldState.SetWSProp(WSK_Idling, TAITools::GetAIObjectID(pAI), WST_Int, 1);
@@ -76,7 +76,7 @@ void TAIGoalIdle::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 
 
 
 
-bool TAIGoalIdle::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x10687630
+bool TAIGoalIdle::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x10687630 // FUNCTION: SHH360 0x826334d8
 {
 
 
@@ -85,4 +85,4 @@ bool TAIGoalIdle::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x10
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10687670 ??_GTAIGoalIdle@@UAEPAXI@Z
+// FUNCTION: SHH 0x10687670 ??_GTAIGoalIdle@@UAEPAXI@Z // FUNCTION: SHH360 0x826334e0

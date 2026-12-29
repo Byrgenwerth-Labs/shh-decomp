@@ -130,7 +130,7 @@ protected:
 	TTrivialMemoryPool::TAllocationNode* FindFreeListPeg(TTrivialMemoryPool::TAllocationNode* pNode); // stdtrivialmemorypool.cpp:613
 }; // sizeof 0x1864
 
-inline void TTrivialMemoryPool::TOverview::Reset() // FUNCTION: SHH 0x101034c0
+inline void TTrivialMemoryPool::TOverview::Reset() // FUNCTION: SHH 0x101034c0 // FUNCTION: SHH360 0x82c4a290
 {
 	m_nodeCount = 0;
 	m_limitViolated = false;

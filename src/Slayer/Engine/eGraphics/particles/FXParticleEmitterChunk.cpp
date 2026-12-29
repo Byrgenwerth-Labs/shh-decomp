@@ -4,7 +4,7 @@
 #include "StdDynArray.hpp"
 #include "StdAssert.h"
 // TFXParticleEmitterChunk::TFXParticleEmitterChunk
-TFXParticleEmitterChunk::TFXParticleEmitterChunk(TArray<TMatrix4*>* pdEmissionArray) : m_nIndex(0) // FUNCTION: SHH 0x10feafa0
+TFXParticleEmitterChunk::TFXParticleEmitterChunk(TArray<TMatrix4*>* pdEmissionArray) : m_nIndex(0) // FUNCTION: SHH 0x10feafa0 // FUNCTION: SHH360 0x8282b670
 {
 	ASSERTMSG(pdEmissionArray, TString("TParticleChunkEmitter() - ERROR: A valid array of chunks MUST be used!  -DAM"));
 
@@ -15,7 +15,7 @@ TFXParticleEmitterChunk::TFXParticleEmitterChunk(TArray<TMatrix4*>* pdEmissionAr
 		m_EmissionMultipier = m_pdEmissionArray->Length();
 }
 // TFXParticleEmitterChunk::GetVector
-bool TFXParticleEmitterChunk::GetVector(TVector& aPosition, TVector& aVector) // FUNCTION: SHH 0x10feb0e0
+bool TFXParticleEmitterChunk::GetVector(TVector& aPosition, TVector& aVector) // FUNCTION: SHH 0x10feb0e0 // FUNCTION: SHH360 0x8282b7a8
 {
 	ASSERTMSG(m_pdEmissionArray, TString("TParticleChunkEmitter::GetVector() - In order to attach particles to Chunks, a valid emission array MUST be created and passed in to the IFXGroup!  -DAM"));
 
@@ -43,18 +43,18 @@ bool TFXParticleEmitterChunk::GetVector(TVector& aPosition, TVector& aVector) //
 	return wasEmitted;
 }
 // TFXParticleEmitterChunk::UpdateEmitter
-void TFXParticleEmitterChunk::UpdateEmitter() // FUNCTION: SHH 0x10feb3e0
+void TFXParticleEmitterChunk::UpdateEmitter() // FUNCTION: SHH 0x10feb3e0 // FUNCTION: SHH360 0x8282b5d8
 {
 	TFXParticleEmitterObject::UpdateEmitter();
 }
 // TFXParticleEmitterChunk::GetDims
-TVector* TFXParticleEmitterChunk::GetDims() // FUNCTION: SHH 0x10feb400
+TVector* TFXParticleEmitterChunk::GetDims() // FUNCTION: SHH 0x10feb400 // FUNCTION: SHH360 0x8282b5e0
 {
 	return TFXParticleEmitterObject::GetDims();
 }
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10feb530 ??_ETFXParticleEmitterChunk@@UAEPAXI@Z
+// FUNCTION: SHH 0x10feb530 ??_ETFXParticleEmitterChunk@@UAEPAXI@Z // FUNCTION: SHH360 0x8282b740
 
-// FUNCTION: SHH 0x10feb580 ?At@?$TArray@PAUTMatrix4@@@@QAEAAPAUTMatrix4@@H@Z
+// FUNCTION: SHH 0x10feb580 ?At@?$TArray@PAUTMatrix4@@@@QAEAAPAUTMatrix4@@H@Z // FUNCTION: SHH360 0x8282b5e8

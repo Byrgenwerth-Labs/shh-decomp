@@ -7,7 +7,7 @@
 #include "../EdgeOptions.h"
 #include "../../../Standard/StdSimple.h"
 #include <float.h>
-void TNMArea::FixEdgeListAreaIndexes() // FUNCTION: SHH 0x1089ca00
+void TNMArea::FixEdgeListAreaIndexes() // FUNCTION: SHH 0x1089ca00 // FUNCTION: SHH360 0x829cf9f0
 {
 	for (unsigned short edgeidx = 0; edgeidx < m_EdgeList.Length(); ++edgeidx)
 	{
@@ -19,7 +19,7 @@ void TNMArea::FixEdgeListAreaIndexes() // FUNCTION: SHH 0x1089ca00
 	}
 }
 
-void TNMArea::CacheFaceCenters() // FUNCTION: SHH 0x1089cb10
+void TNMArea::CacheFaceCenters() // FUNCTION: SHH 0x1089cb10 // FUNCTION: SHH360 0x829d0580
 {
 
 	TVector tempcenter;
@@ -29,7 +29,7 @@ void TNMArea::CacheFaceCenters() // FUNCTION: SHH 0x1089cb10
 }
 
 
-void TNMArea::CacheVertEdgeRelationships() // FUNCTION: SHH 0x1089cb70 // The edge incidence reserve path and branch layout differ.
+void TNMArea::CacheVertEdgeRelationships() // FUNCTION: SHH 0x1089cb70 // The edge incidence reserve path and branch layout differ. // FUNCTION: SHH360 0x829d1d58
 {
 
 
@@ -53,7 +53,7 @@ void TNMArea::CacheVertEdgeRelationships() // FUNCTION: SHH 0x1089cb70 // The ed
 }
 
 
-bool TNMArea::ExpandSectorBelowThisOne(unsigned short sectoridx) // FUNCTION: SHH 0x1089cd80
+bool TNMArea::ExpandSectorBelowThisOne(unsigned short sectoridx) // FUNCTION: SHH 0x1089cd80 // FUNCTION: SHH360 0x829d05e8
 {
 	unsigned short below = FindNeighboringSector(sectoridx, -TVector::UNITY);
 	if (below != TNMEdge::INVALID_INDEX)
@@ -67,7 +67,7 @@ bool TNMArea::ExpandSectorBelowThisOne(unsigned short sectoridx) // FUNCTION: SH
 	return false;
 }
 
-bool TNMArea::CompressSectorAboveThisOne(unsigned short sectoridx) // FUNCTION: SHH 0x1089ce60
+bool TNMArea::CompressSectorAboveThisOne(unsigned short sectoridx) // FUNCTION: SHH 0x1089ce60 // FUNCTION: SHH360 0x829d0680
 {
 
 	bool bCompressed = false; // R36: Retail retains this initialization before taking direct returns.
@@ -83,7 +83,7 @@ bool TNMArea::CompressSectorAboveThisOne(unsigned short sectoridx) // FUNCTION: 
 }
 
 
-void TNMArea::CacheFaceBounds() // FUNCTION: SHH 0x1089ced0 // MATCH-PENDING: R17, two code-free statements (lines 159-160) at X360 _d lines 153-160 (no code there; owner ruling 2026-12-11)
+void TNMArea::CacheFaceBounds() // FUNCTION: SHH 0x1089ced0 // MATCH-PENDING: R17, two code-free statements (lines 159-160) at X360 _d lines 153-160 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x829d20e0
 {
 	m_AreaBound.Reset();
 	m_fSmallestFaceArea = FLT_MAX;
@@ -179,7 +179,7 @@ void TNMArea::CacheFaceBounds() // FUNCTION: SHH 0x1089ced0 // MATCH-PENDING: R1
 
 
 
-unsigned short TNMArea::FindSector(const TVector& pos) // FUNCTION: SHH 0x1089da10
+unsigned short TNMArea::FindSector(const TVector& pos) // FUNCTION: SHH 0x1089da10 // FUNCTION: SHH360 0x829cfac8
 {
 	for (unsigned short sectoridx = 0; sectoridx < m_AreaSectors.Length(); ++sectoridx)
 	{
@@ -192,7 +192,7 @@ unsigned short TNMArea::FindSector(const TVector& pos) // FUNCTION: SHH 0x1089da
 
 
 
-void TNMArea::GetFaceBoundBox(unsigned short faceidx, TBoundBox& boundbox) // FUNCTION: SHH 0x1089da80
+void TNMArea::GetFaceBoundBox(unsigned short faceidx, TBoundBox& boundbox) // FUNCTION: SHH 0x1089da80 // FUNCTION: SHH360 0x829cfc00
 {
 	TNMFace& face = m_FaceList.At(faceidx);
 
@@ -206,7 +206,7 @@ void TNMArea::GetFaceBoundBox(unsigned short faceidx, TBoundBox& boundbox) // FU
 
 
 
-void TNMArea::GetFaceCenter(unsigned short faceidx, TVector& center) // FUNCTION: SHH 0x1089db50
+void TNMArea::GetFaceCenter(unsigned short faceidx, TVector& center) // FUNCTION: SHH 0x1089db50 // STUB: SHH360 0x829cfca0
 {
 	TNMFace& face = m_FaceList.At(faceidx);
 
@@ -233,7 +233,7 @@ void TNMArea::GetFaceCenter(unsigned short faceidx, TVector& center) // FUNCTION
 
 
 
-void TNMArea::DistToFace(const TVector& point, unsigned short faceidx, float& dist) // FUNCTION: SHH 0x1089dcf0
+void TNMArea::DistToFace(const TVector& point, unsigned short faceidx, float& dist) // FUNCTION: SHH 0x1089dcf0 // FUNCTION: SHH360 0x829d0748
 {
 
 	unsigned int vertidxs[TNMFace::EDGE_COUNT];
@@ -251,7 +251,7 @@ void TNMArea::DistToFace(const TVector& point, unsigned short faceidx, float& di
 
 
 
-bool TNMArea::PointInFace(const TVector& point, unsigned short faceidx, float& dist) // FUNCTION: SHH 0x1089de40
+bool TNMArea::PointInFace(const TVector& point, unsigned short faceidx, float& dist) // FUNCTION: SHH 0x1089de40 // STUB: SHH360 0x829d0830
 {
 
 	TBoundBox facebound;
@@ -307,7 +307,7 @@ bool TNMArea::PointInFace(const TVector& point, unsigned short faceidx, float& d
 
 
 
-void TNMArea::GetNearestFaces(const TVector& location, TArray<unsigned short>& dFaceIdxList, unsigned short& nearestface, float& fNearestDist, const TVector& vUpVector, bool bStrict) // FUNCTION: SHH 0x1089e320
+void TNMArea::GetNearestFaces(const TVector& location, TArray<unsigned short>& dFaceIdxList, unsigned short& nearestface, float& fNearestDist, const TVector& vUpVector, bool bStrict) // FUNCTION: SHH 0x1089e320 // FUNCTION: SHH360 0x829d0f00
 {
 
 	fNearestDist = FLT_MAX;
@@ -352,7 +352,7 @@ void TNMArea::GetNearestFaces(const TVector& location, TArray<unsigned short>& d
 
 
 
-unsigned short TNMArea::FindNeighboringSector(unsigned short nThisSector, const TVector& vDir) // FUNCTION: SHH 0x1089e5a0
+unsigned short TNMArea::FindNeighboringSector(unsigned short nThisSector, const TVector& vDir) // FUNCTION: SHH 0x1089e5a0 // FUNCTION: SHH360 0x829cfe40
 {
 	if (nThisSector == TNMEdge::INVALID_INDEX)
 		return TNMEdge::INVALID_INDEX;
@@ -387,7 +387,7 @@ unsigned short TNMArea::FindNeighboringSector(unsigned short nThisSector, const 
 
 
 
-void TNMArea::GetNearestFaceInSector(unsigned short nSector, const TVector& vLocation, unsigned short& nearestFace, unsigned short& nearestFaceOutside, float& fNearestDist, float& fNearestDistOutside, TArray<unsigned short>& dFaceIdxList) // FUNCTION: SHH 0x1089e710
+void TNMArea::GetNearestFaceInSector(unsigned short nSector, const TVector& vLocation, unsigned short& nearestFace, unsigned short& nearestFaceOutside, float& fNearestDist, float& fNearestDistOutside, TArray<unsigned short>& dFaceIdxList) // FUNCTION: SHH 0x1089e710 // FUNCTION: SHH360 0x829d0c00
 {
 	if (nSector == TNMEdge::INVALID_INDEX)
 		return;
@@ -422,7 +422,7 @@ void TNMArea::GetNearestFaceInSector(unsigned short nSector, const TVector& vLoc
 
 
 
-void TNMArea::GetFaceEdges(unsigned short faceidx, TLineSegment* pEdges, unsigned short* pEdgeIdxs) // FUNCTION: SHH 0x1089e8c0
+void TNMArea::GetFaceEdges(unsigned short faceidx, TLineSegment* pEdges, unsigned short* pEdgeIdxs) // FUNCTION: SHH 0x1089e8c0 // FUNCTION: SHH360 0x829cffc8
 {
 	TNMFace* pFace = GetFace(faceidx);
 	for (unsigned int nEdge = 0; nEdge < TNMFace::EDGE_COUNT; ++nEdge)
@@ -443,7 +443,7 @@ void TNMArea::GetFaceEdges(unsigned short faceidx, TLineSegment* pEdges, unsigne
 
 
 
-void TNMArea::GetNearestEdge(const TVector& location, unsigned short& nearestedge, float& fNearestDist) const // FUNCTION: SHH 0x1089ea00
+void TNMArea::GetNearestEdge(const TVector& location, unsigned short& nearestedge, float& fNearestDist) const // FUNCTION: SHH 0x1089ea00 // STUB: SHH360 0x829d01b0
 {
 
 	fNearestDist = FLT_MAX;
@@ -477,7 +477,7 @@ void TNMArea::GetNearestEdge(const TVector& location, unsigned short& nearestedg
 
 
 
-void TNMArea::GetConnectedEdgesAtVert(unsigned int vertidx, TArray<unsigned short>& EdgeList) const // FUNCTION: SHH 0x1089ec00
+void TNMArea::GetConnectedEdgesAtVert(unsigned int vertidx, TArray<unsigned short>& EdgeList) const // FUNCTION: SHH 0x1089ec00 // FUNCTION: SHH360 0x829d1100
 {
 	if (vertidx < 0 || vertidx >= static_cast<unsigned int>(m_VertEdgeList.Length()))
 		return;
@@ -488,7 +488,7 @@ void TNMArea::GetConnectedEdgesAtVert(unsigned int vertidx, TArray<unsigned shor
 
 
 
-TNMEdgeAtr* TNMArea::CreateEdgeAttribute(unsigned short edgeidx) // FUNCTION: SHH 0x1089ec50
+TNMEdgeAtr* TNMArea::CreateEdgeAttribute(unsigned short edgeidx) // FUNCTION: SHH 0x1089ec50 // FUNCTION: SHH360 0x829d14d8
 {
 	TNMEdgeAtr* pOldEdgeAtr = GetEdgeAttribute(edgeidx);
 	TNMEdge* pEdge = GetEdge(edgeidx);
@@ -505,7 +505,7 @@ TNMEdgeAtr* TNMArea::CreateEdgeAttribute(unsigned short edgeidx) // FUNCTION: SH
 
 
 
-unsigned short TNMArea::FindOrAddFaceAttribute(TSurfaceOptions& faceopt) // FUNCTION: SHH 0x1089ece0
+unsigned short TNMArea::FindOrAddFaceAttribute(TSurfaceOptions& faceopt) // FUNCTION: SHH 0x1089ece0 // FUNCTION: SHH360 0x829d15a0
 {
 	TNMFaceAtr attrib(faceopt);
 
@@ -521,7 +521,7 @@ unsigned short TNMArea::FindOrAddFaceAttribute(TSurfaceOptions& faceopt) // FUNC
 
 
 
-unsigned short TNMArea::FindOrAddEdgeAttribute(TEdgeOptions& edgeopt) // FUNCTION: SHH 0x1089ed80
+unsigned short TNMArea::FindOrAddEdgeAttribute(TEdgeOptions& edgeopt) // FUNCTION: SHH 0x1089ed80 // STUB: SHH360 0x829d1698
 {
 	TNMEdgeAtr attrib(edgeopt);
 
@@ -536,7 +536,7 @@ unsigned short TNMArea::FindOrAddEdgeAttribute(TEdgeOptions& edgeopt) // FUNCTIO
 
 
 
-unsigned int TNMArea::FindOrAddVertIndex(const TVector& v) // FUNCTION: SHH 0x1089ee60
+unsigned int TNMArea::FindOrAddVertIndex(const TVector& v) // FUNCTION: SHH 0x1089ee60 // FUNCTION: SHH360 0x829d1148
 {
 
 
@@ -551,7 +551,7 @@ unsigned int TNMArea::FindOrAddVertIndex(const TVector& v) // FUNCTION: SHH 0x10
 }
 
 
-unsigned short TNMArea::FindOrAddEdgeIndex(const TNMEdge& e) // FUNCTION: SHH 0x1089ef50
+unsigned short TNMArea::FindOrAddEdgeIndex(const TNMEdge& e) // FUNCTION: SHH 0x1089ef50 // FUNCTION: SHH360 0x829d12a0
 {
 	if (e.m_areaface[0].m_area == 0 && (e.m_areaface[0].m_face == 0 || e.m_areaface[1].m_face == 18))
 	{
@@ -586,7 +586,7 @@ unsigned short TNMArea::FindOrAddEdgeIndex(const TNMEdge& e) // FUNCTION: SHH 0x
 
 
 
-void TNMArea::BuildArea(const unsigned char areaIdx, const TArray<TVector>& inVerts, TArray<TSurfaceOptions>& faceopts, TArray<TEdgeOptions>& edgeopts) // FUNCTION: SHH 0x1089f120
+void TNMArea::BuildArea(const unsigned char areaIdx, const TArray<TVector>& inVerts, TArray<TSurfaceOptions>& faceopts, TArray<TEdgeOptions>& edgeopts) // FUNCTION: SHH 0x1089f120 // STUB: SHH360 0x829d17e0
 {
 	TArray<TNMFace>& areaFaces = m_FaceList;
 	areaFaces.Clear();
@@ -654,46 +654,46 @@ void TNMArea::BuildArea(const unsigned char areaIdx, const TArray<TVector>& inVe
 
 
 // Header-owned functions emitted by this object.
-// FUNCTION: SHH 0x108a01b0 ?Add@TBoundBox@@QAEXABU1@@Z
-// FUNCTION: SHH 0x108a02c0 ?Inflate@TBoundBox@@QAEXABUTVector@@@Z
+// FUNCTION: SHH 0x108a01b0 ?Add@TBoundBox@@QAEXABU1@@Z // FUNCTION: SHH360 0x829cf258
+// FUNCTION: SHH 0x108a02c0 ?Inflate@TBoundBox@@QAEXABUTVector@@@Z // FUNCTION: SHH360 0x829cec80
 
-// FUNCTION: SHH 0x108a10b0 ?Contains2D_XZ@TBoundBox@@QBE_NABUTVector@@M@Z
-// FUNCTION: SHH 0x108a1230 ??0TNMFaceAtr@@QAE@AAUTSurfaceOptions@@@Z
+// FUNCTION: SHH 0x108a10b0 ?Contains2D_XZ@TBoundBox@@QBE_NABUTVector@@M@Z // FUNCTION: SHH360 0x829cec28
+// FUNCTION: SHH 0x108a1230 ??0TNMFaceAtr@@QAE@AAUTSurfaceOptions@@@Z // STUB: SHH360 0x829cf818
 // FUNCTION: SHH 0x108a1360 ??8@YA_NABUTNMFaceAtr@@0@Z
-// FUNCTION: SHH 0x108a1610 ??0TNMEdgeAtr@@QAE@AAUTEdgeOptions@@@Z
+// FUNCTION: SHH 0x108a1610 ??0TNMEdgeAtr@@QAE@AAUTEdgeOptions@@@Z // STUB: SHH360 0x829cf6f8
 // FUNCTION: SHH 0x108a1710 ??8@YA_NABUTNMEdgeAtr@@0@Z
-// FUNCTION: SHH 0x108a1860 ??8@YA_NABUTNMEdge@@0@Z
+// FUNCTION: SHH 0x108a1860 ??8@YA_NABUTNMEdge@@0@Z // FUNCTION: SHH360 0x829ced80
 // FUNCTION: SHH 0x108a1980 ??0TNMFace@@QAE@XZ
 // FUNCTION: SHH 0x108a1af0 ??1TNMFace@@QAE@XZ
-// FUNCTION: SHH 0x108a1b10 ?Contains@?$TArray@G@@QBE_NABG@Z
+// FUNCTION: SHH 0x108a1b10 ?Contains@?$TArray@G@@QBE_NABG@Z // FUNCTION: SHH360 0x829cee48
 // FUNCTION: SHH 0x108a1b70 ??1?$TArray@UTBoundBox@@@@UAE@XZ
 // FUNCTION: SHH 0x108a1c60 ?Reset@?$TArray@UTBoundBox@@@@QAEXXZ
 // FUNCTION: SHH 0x108a1d10 ?OnHeapSwitch@?$TArray@UTBoundBox@@@@UAEXXZ
 // FUNCTION: SHH 0x108a1d50 ?OnHeapReset@?$TArray@UTBoundBox@@@@UAEXXZ
-// FUNCTION: SHH 0x108a1e10 ?SetLength@?$TArray@UTBoundBox@@@@QAEXHABUTBoundBox@@@Z
+// FUNCTION: SHH 0x108a1e10 ?SetLength@?$TArray@UTBoundBox@@@@QAEXHABUTBoundBox@@@Z // FUNCTION: SHH360 0x829d0e10
 // FUNCTION: SHH 0x108a1f50 ?Add@?$TArray@UTBoundBox@@@@QAEHABUTBoundBox@@@Z
-// FUNCTION: SHH 0x108a2150 ?Remove@?$TArray@UTBoundBox@@@@QAE_NH@Z
+// FUNCTION: SHH 0x108a2150 ?Remove@?$TArray@UTBoundBox@@@@QAE_NH@Z // FUNCTION: SHH360 0x829d0b08
 // FUNCTION: SHH 0x108a21c0 ?Add@?$TArray@UTNMFaceSector@@@@QAEHABUTNMFaceSector@@@Z // The shared array emits different element construction and insertion code.
-// FUNCTION: SHH 0x108a2390 ?Remove@?$TArray@UTNMFaceSector@@@@QAE_NH@Z
+// FUNCTION: SHH 0x108a2390 ?Remove@?$TArray@UTNMFaceSector@@@@QAE_NH@Z // FUNCTION: SHH360 0x829d1cf8
 // FUNCTION: SHH 0x108a2400 ?Add@?$TArray@UTNMEdge@@@@QAEHABUTNMEdge@@@Z
-// FUNCTION: SHH 0x108a25a0 ?Clear@?$TArray@UTNMFace@@@@QAEXXZ
+// FUNCTION: SHH 0x108a25a0 ?Clear@?$TArray@UTNMFace@@@@QAEXXZ // FUNCTION: SHH360 0x829d0b70
 // FUNCTION: SHH 0x108a2630 ?Add@?$TArray@UTNMFace@@@@QAEHABUTNMFace@@@Z
 // FUNCTION: SHH 0x108a2880 ?Add@?$TArray@UTNMFaceAtr@@@@QAEHABUTNMFaceAtr@@@Z
 // FUNCTION: SHH 0x108a2ac0 ?Add@?$TArray@UTNMEdgeAtr@@@@QAEHABUTNMEdgeAtr@@@Z
-// FUNCTION: SHH 0x108a2c80 ?Clear@?$TArray@U?$TArray@G@@@@QAEXXZ
+// FUNCTION: SHH 0x108a2c80 ?Clear@?$TArray@U?$TArray@G@@@@QAEXXZ // FUNCTION: SHH360 0x829d04f8
 // FUNCTION: SHH 0x108a2d40 ?Add@?$TArray@U?$TArray@G@@@@QAEHABU?$TArray@G@@@Z // The shared array emits different element construction and insertion code.
 // FUNCTION: SHH 0x108a3230 ??0?$TArray@G@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x108a3300 ?At@?$TArray@UTBoundBox@@@@QAEAAUTBoundBox@@H@Z
+// FUNCTION: SHH 0x108a3300 ?At@?$TArray@UTBoundBox@@@@QAEAAUTBoundBox@@H@Z // FUNCTION: SHH360 0x829cee90
 // FUNCTION: SHH 0x108a33f0 ?Erase@?$TArray@UTBoundBox@@@@QAEXPAUTBoundBox@@0@Z
 // FUNCTION: SHH 0x108a34f0 ?Expand@?$TArray@UTBoundBox@@@@AAEXH@Z
 // FUNCTION: SHH 0x108a3590 ?MoveToNewBuffer@?$TArray@UTBoundBox@@@@AAEXXZ
-// FUNCTION: SHH 0x108a3660 ?At@?$TArray@UTNMFaceSector@@@@QAEAAUTNMFaceSector@@H@Z
+// FUNCTION: SHH 0x108a3660 ?At@?$TArray@UTNMFaceSector@@@@QAEAAUTNMFaceSector@@H@Z // FUNCTION: SHH360 0x829cef20
 // FUNCTION: SHH 0x108a3750 ?Erase@?$TArray@UTNMFaceSector@@@@QAEXPAUTNMFaceSector@@0@Z // The shared array emits different element removal and move code.
 // FUNCTION: SHH 0x108a3830 ?Expand@?$TArray@UTNMFaceSector@@@@AAEXH@Z
 // FUNCTION: SHH 0x108a38d0 ?MoveToNewBuffer@?$TArray@UTNMFaceSector@@@@AAEXXZ
 // FUNCTION: SHH 0x108a3950 ??$Destroy@PAUTNMFaceSector@@@opt@@YAXPAUTNMFaceSector@@0@Z // The destruction loop differs in its element helper call and iteration.
 // FUNCTION: SHH 0x108a39b0 ?At@?$TArray@UTVector@@@@QBEABUTVector@@H@Z
-// FUNCTION: SHH 0x108a3aa0 ?At@?$TArray@UTNMEdge@@@@QBEABUTNMEdge@@H@Z
+// FUNCTION: SHH 0x108a3aa0 ?At@?$TArray@UTNMEdge@@@@QBEABUTNMEdge@@H@Z // FUNCTION: SHH360 0x829cefa8
 // FUNCTION: SHH 0x108a3b90 ?Expand@?$TArray@UTNMEdge@@@@AAEXH@Z
 // FUNCTION: SHH 0x108a3c30 ?MoveToNewBuffer@?$TArray@UTNMEdge@@@@AAEXXZ
 // FUNCTION: SHH 0x108a3d20 ?Expand@?$TArray@UTNMFace@@@@AAEXH@Z
@@ -704,13 +704,13 @@ void TNMArea::BuildArea(const unsigned char areaIdx, const TArray<TVector>& inVe
 // FUNCTION: SHH 0x108a4040 ?MoveToNewBuffer@?$TArray@UTNMFaceAtr@@@@AAEXXZ
 // FUNCTION: SHH 0x108a40c0 ?Expand@?$TArray@UTNMEdgeAtr@@@@AAEXH@Z
 // FUNCTION: SHH 0x108a4160 ?MoveToNewBuffer@?$TArray@UTNMEdgeAtr@@@@AAEXXZ
-// FUNCTION: SHH 0x108a41e0 ?At@?$TArray@U?$TArray@G@@@@QAEAAU?$TArray@G@@H@Z
-// FUNCTION: SHH 0x108a42d0 ?At@?$TArray@U?$TArray@G@@@@QBEABU?$TArray@G@@H@Z
+// FUNCTION: SHH 0x108a41e0 ?At@?$TArray@U?$TArray@G@@@@QAEAAU?$TArray@G@@H@Z // FUNCTION: SHH360 0x829cf038
+// FUNCTION: SHH 0x108a42d0 ?At@?$TArray@U?$TArray@G@@@@QBEABU?$TArray@G@@H@Z // FUNCTION: SHH360 0x829cf0c0
 // FUNCTION: SHH 0x108a43c0 ?SetAllocLength@?$TArray@U?$TArray@G@@@@QAEXH@Z
 // FUNCTION: SHH 0x108a4520 ?Expand@?$TArray@U?$TArray@G@@@@AAEXH@Z
 // FUNCTION: SHH 0x108a45c0 ?MoveToNewBuffer@?$TArray@U?$TArray@G@@@@AAEXXZ
-// FUNCTION: SHH 0x108a4640 ?At@?$TArray@UTSurfaceOptions@@@@QAEAAUTSurfaceOptions@@H@Z
-// FUNCTION: SHH 0x108a4740 ?At@?$TArray@UTEdgeOptions@@@@QAEAAUTEdgeOptions@@H@Z
+// FUNCTION: SHH 0x108a4640 ?At@?$TArray@UTSurfaceOptions@@@@QAEAAUTSurfaceOptions@@H@Z // STUB: SHH360 0x829cf148
+// FUNCTION: SHH 0x108a4740 ?At@?$TArray@UTEdgeOptions@@@@QAEAAUTEdgeOptions@@H@Z // STUB: SHH360 0x829cf1d0
 // FUNCTION: SHH 0x108a4830 ??4?$TArray@G@@QAEAAU0@ABU0@@Z // The shared array assignment emits different element copy or cleanup code.
 // FUNCTION: SHH 0x108a4910 ?SetAllocLength@?$TArray@UTBoundBox@@@@QAEXH@Z
 // FUNCTION: SHH 0x108a4b00 ?Allocate@?$TArray@UTBoundBox@@@@CAPAUTBoundBox@@H@Z

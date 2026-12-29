@@ -33,12 +33,12 @@
 
 
 
-TAIActionIdle::TAIActionIdle() // FUNCTION: SHH 0x1067c990
+TAIActionIdle::TAIActionIdle() // FUNCTION: SHH 0x1067c990 // FUNCTION: SHH360 0x8262c318
 {
 
 }
 
-TAIActionIdle::~TAIActionIdle() // FUNCTION: SHH 0x1067c9b0
+TAIActionIdle::~TAIActionIdle() // FUNCTION: SHH 0x1067c9b0 // FUNCTION: SHH360 0x8262c358
 {
 
 }
@@ -51,7 +51,7 @@ TAIActionIdle::~TAIActionIdle() // FUNCTION: SHH 0x1067c9b0
 
 
 
-void TAIActionIdle::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x1067c9d0
+void TAIActionIdle::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x1067c9d0 // FUNCTION: SHH360 0x8262c368
 {
 	Parent::InitAction(pActionRecord);
 
@@ -82,7 +82,7 @@ void TAIActionIdle::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: S
 
 
 
-void TAIActionIdle::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067ca00
+void TAIActionIdle::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067ca00 // FUNCTION: SHH360 0x8262c3b0
 {
 	Parent::ActivateAction(pAI, worldState);
 }
@@ -95,7 +95,7 @@ void TAIActionIdle::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCT
 
 
 
-bool TAIActionIdle::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067ca20
+bool TAIActionIdle::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067ca20 // FUNCTION: SHH360 0x8262c3b8
 {
 	if (!Parent::ValidateContextPreconditions(pAI, worldStateGoal, bIsPlanning))
 		return false;
@@ -115,7 +115,7 @@ bool TAIActionIdle::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldS
 
 
 
-bool TAIActionIdle::UpdateAction(TAI* pAI, float fElapsed) // FUNCTION: SHH 0x1067ca50
+bool TAIActionIdle::UpdateAction(TAI* pAI, float fElapsed) // FUNCTION: SHH 0x1067ca50 // STUB: SHH360 0x8262c3e8
 {
 	Parent::UpdateAction(pAI, fElapsed);
 	TAITools::OfferDialog(pAI, "AMB");
@@ -128,10 +128,10 @@ bool TAIActionIdle::UpdateAction(TAI* pAI, float fElapsed) // FUNCTION: SHH 0x10
 }
 
 
-void TAIActionIdle::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x1067cab0
+void TAIActionIdle::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x1067cab0 // FUNCTION: SHH360 0x8262c428
 {
 	Parent::DebugText(debugText, pAI);
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1067cb20 ??_GTAIActionIdle@@UAEPAXI@Z
+// FUNCTION: SHH 0x1067cb20 ??_GTAIActionIdle@@UAEPAXI@Z // FUNCTION: SHH360 0x8262c430

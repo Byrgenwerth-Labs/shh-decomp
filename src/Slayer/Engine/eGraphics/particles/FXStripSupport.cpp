@@ -21,11 +21,11 @@
 
 
 // TFXStripWaveDeformer::TFXStripWaveDeformer
-TFXStripWaveDeformer::TFXStripWaveDeformer() : m_waveModifier(1.0f), m_upDir(g_vY) // FUNCTION: SHH 0x11027270
+TFXStripWaveDeformer::TFXStripWaveDeformer() : m_waveModifier(1.0f), m_upDir(g_vY) // FUNCTION: SHH 0x11027270 // FUNCTION: SHH360 0x8284dfa0
 {
 }
 // TFXStripWaveDeformer::AddWave
-void TFXStripWaveDeformer::AddWave(const TStripFXSineWave& waveForm) // FUNCTION: SHH 0x110272e0
+void TFXStripWaveDeformer::AddWave(const TStripFXSineWave& waveForm) // FUNCTION: SHH 0x110272e0 // FUNCTION: SHH360 0x8284e460
 {
 	if (waveForm.m_valid)
 		m_waveList.Add(waveForm);
@@ -33,7 +33,7 @@ void TFXStripWaveDeformer::AddWave(const TStripFXSineWave& waveForm) // FUNCTION
 
 
 // TFXStripWaveDeformer::DeformStripForward
-void TFXStripWaveDeformer::DeformStripForward(const TCircularArray<TFXStripSegment>::iterator& begin, const TCircularArray<TFXStripSegment>::iterator& end, float totalTimeElapsed) // FUNCTION: SHH 0x11027310
+void TFXStripWaveDeformer::DeformStripForward(const TCircularArray<TFXStripSegment>::iterator& begin, const TCircularArray<TFXStripSegment>::iterator& end, float totalTimeElapsed) // FUNCTION: SHH 0x11027310 // FUNCTION: SHH360 0x8284e038
 {
 	TVector up = CalcUp((end->m_tip - begin->m_tip).Normal());
 	float len = 0.0f;
@@ -49,7 +49,7 @@ void TFXStripWaveDeformer::DeformStripForward(const TCircularArray<TFXStripSegme
 	}
 }
 // TFXStripWaveDeformer::DeformStripBackward
-void TFXStripWaveDeformer::DeformStripBackward(const TCircularArray<TFXStripSegment>::iterator& begin, const TCircularArray<TFXStripSegment>::iterator& end, float totalTimeElapsed) // FUNCTION: SHH 0x11027550
+void TFXStripWaveDeformer::DeformStripBackward(const TCircularArray<TFXStripSegment>::iterator& begin, const TCircularArray<TFXStripSegment>::iterator& end, float totalTimeElapsed) // FUNCTION: SHH 0x11027550 // FUNCTION: SHH360 0x8284e250
 {
 	TVector up = CalcUp((end->m_tip - begin->m_tip).Normal());
 	float len = 0.0f;
@@ -65,7 +65,7 @@ void TFXStripWaveDeformer::DeformStripBackward(const TCircularArray<TFXStripSegm
 	}
 }
 // TFXStripWaveDeformer::DeformSegment
-float TFXStripWaveDeformer::DeformSegment(TFXStripSegment& thisSeg, const TFXStripSegment& nextSeg, const TVector& up, float lenFromStart, float dirtyT, float totalTimeElapsed) // FUNCTION: SHH 0x11027940
+float TFXStripWaveDeformer::DeformSegment(TFXStripSegment& thisSeg, const TFXStripSegment& nextSeg, const TVector& up, float lenFromStart, float dirtyT, float totalTimeElapsed) // FUNCTION: SHH 0x11027940 // STUB: SHH360 0x8284ddd0
 {
 	float height = 0.0f;
 	for (int i = 0, len = m_waveList.Length(); i < len; ++i)
@@ -84,6 +84,6 @@ float TFXStripWaveDeformer::DeformSegment(TFXStripSegment& thisSeg, const TFXStr
 	TVector delta = nextSeg.m_base - thisSeg.m_base;
 	return delta.Length() + lenFromStart;
 }
-// FUNCTION: SHH 0x11027bc0 ??Fiterator@?$TCircularArray@UTFXStripSegment@@@@QAE?AU01@XZ
-// FUNCTION: SHH 0x11027c30 ??0?$TArray@UTStripFXSineWave@@@@QAE@XZ
-// FUNCTION: SHH 0x11027cb0 ?At@?$TArray@UTStripFXSineWave@@@@QAEAAUTStripFXSineWave@@H@Z
+// FUNCTION: SHH 0x11027bc0 ??Fiterator@?$TCircularArray@UTFXStripSegment@@@@QAE?AU01@XZ // FUNCTION: SHH360 0x8284dd98
+// FUNCTION: SHH 0x11027c30 ??0?$TArray@UTStripFXSineWave@@@@QAE@XZ // FUNCTION: SHH360 0x8284dbb8
+// FUNCTION: SHH 0x11027cb0 ?At@?$TArray@UTStripFXSineWave@@@@QAEAAUTStripFXSineWave@@H@Z // FUNCTION: SHH360 0x8284dc10

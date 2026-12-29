@@ -45,7 +45,7 @@ struct TGameLink
 
 
 
-inline void TGameLink::Set(char* name, void (*callback)(float&, unsigned int&), unsigned int type) // FUNCTION: SHH 0x10f69060
+inline void TGameLink::Set(char* name, void (*callback)(float&, unsigned int&), unsigned int type) // FUNCTION: SHH 0x10f69060 // FUNCTION: SHH360 0x829f3ad0
 {
 	unsigned int length = StrLen(name);
 

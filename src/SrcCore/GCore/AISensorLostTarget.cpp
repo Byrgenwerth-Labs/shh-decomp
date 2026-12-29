@@ -30,31 +30,12 @@
 
 
 
-TAISensorLostTarget::TAISensorLostTarget() : m_bLostTarget(false) // FUNCTION: SHH 0x10691500
+TAISensorLostTarget::TAISensorLostTarget() : m_bLostTarget(false) // FUNCTION: SHH 0x10691500 // FUNCTION: SHH360 0x82639cf8
 {
 
 }
 
-TAISensorLostTarget::~TAISensorLostTarget() // FUNCTION: SHH 0x10691530
-{
-
-}
-
-
-
-
-
-
-
-
-
-
-void TAISensorLostTarget::Load() // FUNCTION: SHH 0x10691550
-{
-
-}
-
-void TAISensorLostTarget::Save() // FUNCTION: SHH 0x10691560
+TAISensorLostTarget::~TAISensorLostTarget() // FUNCTION: SHH 0x10691530 // FUNCTION: SHH360 0x82639d40
 {
 
 }
@@ -68,7 +49,26 @@ void TAISensorLostTarget::Save() // FUNCTION: SHH 0x10691560
 
 
 
-bool TAISensorLostTarget::UpdateSensor() // FUNCTION: SHH 0x10691570
+void TAISensorLostTarget::Load() // FUNCTION: SHH 0x10691550 // FUNCTION: SHH360 0x82639d50
+{
+
+}
+
+void TAISensorLostTarget::Save() // FUNCTION: SHH 0x10691560 // FUNCTION: SHH360 0x82639d58
+{
+
+}
+
+
+
+
+
+
+
+
+
+
+bool TAISensorLostTarget::UpdateSensor() // FUNCTION: SHH 0x10691570 // FUNCTION: SHH360 0x82639ed8
 {
 
 
@@ -134,7 +134,7 @@ bool TAISensorLostTarget::UpdateSensor() // FUNCTION: SHH 0x10691570
 
 
 
-void TAISensorLostTarget::UpdateTargetStatus(bool bLost) // FUNCTION: SHH 0x106916c0
+void TAISensorLostTarget::UpdateTargetStatus(bool bLost) // FUNCTION: SHH 0x106916c0 // FUNCTION: SHH360 0x82639dc0
 {
 	if (!bLost)
 	{
@@ -190,4 +190,4 @@ void TAISensorLostTarget::UpdateTargetStatus(bool bLost) // FUNCTION: SHH 0x1069
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x106919a0 ??_GTAISensorLostTarget@@UAEPAXI@Z
+// FUNCTION: SHH 0x106919a0 ??_GTAISensorLostTarget@@UAEPAXI@Z // FUNCTION: SHH360 0x82639d60

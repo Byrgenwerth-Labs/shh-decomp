@@ -8,7 +8,7 @@ struct IStreamBucket : public IEntity
 
 
 
-	INSTANCE_DECLARE(IStreamBucket, IEntity, true) // FUNCTION: SHH 0x102b6f60 // FUNCTION: SHH 0x102b6f90 // FUNCTION: SHH 0x102b7020 // FUNCTION: SHH 0x102b7050 // FUNCTION: SHH 0x102b7070
+	INSTANCE_DECLARE(IStreamBucket, IEntity, true) // FUNCTION: SHH 0x102b6f60 // FUNCTION: SHH 0x102b6f90 // FUNCTION: SHH 0x102b7020 // FUNCTION: SHH 0x102b7050 // FUNCTION: SHH 0x102b7070 // FUNCTION: SHH360 0x82395650 // FUNCTION: SHH360 0x82395688 // FUNCTION: SHH360 0x82395718 // FUNCTION: SHH360 0x823952b8 // FUNCTION: SHH360 0x823952c8
 	IStreamBucket(); // istreambucket.cpp:11
 	virtual ~IStreamBucket(); // istreambucket.cpp:20
 	virtual void Trigger(); // istreambucket.cpp:26

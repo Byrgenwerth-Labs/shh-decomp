@@ -35,7 +35,7 @@ struct StdAudioCue : public StdAudioTimeline
 	StdAudioCue();
 	StdAudioCue(const StdAudioCue&);
 	virtual ~StdAudioCue();
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c2fc40
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10c2fc40 // FUNCTION: SHH360 0x82bb7760
 	static const char* XML_GetName() { return "StdAudioCue"; }
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	virtual void SerializeProperties(TXMLPropertyFormatter& f);

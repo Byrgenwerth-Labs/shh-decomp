@@ -34,7 +34,7 @@ public: template <class T> void AddProp(const char* name, T& value);
 struct TXMLPropertyTemplateContainer {
 	TXMLPropertyTemplateContainer() : m_instance(0) {} // instanceproperties.h:100
 	void SetInstance(IInstance* inst); // instanceproperties.h:101
-	const InstanceTemplates::TXMLPropertyTemplate* FindTemplate(const TIDString& name) const // instanceproperties.h:103 // FUNCTION: SHH 0x102b1b10
+	const InstanceTemplates::TXMLPropertyTemplate* FindTemplate(const TIDString& name) const // instanceproperties.h:103 // FUNCTION: SHH 0x102b1b10 // STUB: SHH360 0x82390920
 	{
 		for (int i = 0; i < m_templates.Length(); ++i)
 			if (m_templates[i].GetName() == name)

@@ -32,7 +32,7 @@
 
 
 
-TAISensorNurseHearDisturbance::TAISensorNurseHearDisturbance() // FUNCTION: SHH 0x10dfd640
+TAISensorNurseHearDisturbance::TAISensorNurseHearDisturbance() // FUNCTION: SHH 0x10dfd640 // FUNCTION: SHH360 0x82b0d130
 {
 	m_fSuspiciousSetConf = 1.0f;
 	m_fSuspiciousDecreaseRate = 0.5f;
@@ -47,14 +47,14 @@ TAISensorNurseHearDisturbance::TAISensorNurseHearDisturbance() // FUNCTION: SHH 
 
 
 
-void TAISensorNurseHearDisturbance::InitSensor(EAISensorType eSensorType, TAI* pAI) // FUNCTION: SHH 0x10dfd6c0
+void TAISensorNurseHearDisturbance::InitSensor(EAISensorType eSensorType, TAI* pAI) // FUNCTION: SHH 0x10dfd6c0 // FUNCTION: SHH360 0x82b0cdb8
 {
 	Parent::InitSensor(eSensorType, pAI);
 
 	NotifyDatabaseRefreshed();
 }
 
-void TAISensorNurseHearDisturbance::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10dfd6f0
+void TAISensorNurseHearDisturbance::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10dfd6f0 // FUNCTION: SHH360 0x82b0d1f0
 {
 	Parent::NotifyDatabaseRefreshed();
 
@@ -88,7 +88,7 @@ void TAISensorNurseHearDisturbance::NotifyDatabaseRefreshed() // FUNCTION: SHH 0
 
 
 
-float TAISensorNurseHearDisturbance::IncreaseStimulation(float fCurrentStim, float fRateModifier, TAIStimulusRecord* pStimRecord, TAIDB_StimulusRecord* pStimulus) // FUNCTION: SHH 0x10dfda70
+float TAISensorNurseHearDisturbance::IncreaseStimulation(float fCurrentStim, float fRateModifier, TAIStimulusRecord* pStimRecord, TAIDB_StimulusRecord* pStimulus) // FUNCTION: SHH 0x10dfda70 // FUNCTION: SHH360 0x82b0cdf8
 {
 
 
@@ -145,7 +145,7 @@ float TAISensorNurseHearDisturbance::IncreaseStimulation(float fCurrentStim, flo
 
 
 
-float TAISensorNurseHearDisturbance::DecreaseStimulation(float fCurrentStim, TAIDB_StimulusRecord* pStimulus) // FUNCTION: SHH 0x10dfdd20
+float TAISensorNurseHearDisturbance::DecreaseStimulation(float fCurrentStim, TAIDB_StimulusRecord* pStimulus) // FUNCTION: SHH 0x10dfdd20 // FUNCTION: SHH360 0x82b0cfb8
 {
 
 
@@ -192,4 +192,4 @@ float TAISensorNurseHearDisturbance::DecreaseStimulation(float fCurrentStim, TAI
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10dfe160 ??_ETAISensorNurseHearDisturbance@@UAEPAXI@Z
+// FUNCTION: SHH 0x10dfe160 ??_ETAISensorNurseHearDisturbance@@UAEPAXI@Z // FUNCTION: SHH360 0x82b0d1a0

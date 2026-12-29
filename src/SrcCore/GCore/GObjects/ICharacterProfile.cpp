@@ -38,19 +38,19 @@ static const char* pProfilerDesc[PROFILER_MAX + 1] =
 
 
 
-INSTANCE_IMPLEMENT(IActiveCharacterProfileManager, IEntity) // FUNCTION: SHH 0x10575640 // FUNCTION: SHH 0x10575650 // FUNCTION: SHH 0x10575660 // FUNCTION: SHH 0x10575670 // FUNCTION: SHH 0x10575680
+INSTANCE_IMPLEMENT(IActiveCharacterProfileManager, IEntity) // FUNCTION: SHH 0x10575640 // FUNCTION: SHH 0x10575650 // FUNCTION: SHH 0x10575660 // FUNCTION: SHH 0x10575670 // FUNCTION: SHH 0x10575680 // FUNCTION: SHH360 0x82571c20 // FUNCTION: SHH360 0x82571c30 // FUNCTION: SHH360 0x82571c40 // FUNCTION: SHH360 0x82571c48 // STUB: SHH360 0x82571c58
 
-IActiveCharacterProfileManager::IActiveCharacterProfileManager() // FUNCTION: SHH 0x105756c0
+IActiveCharacterProfileManager::IActiveCharacterProfileManager() // FUNCTION: SHH 0x105756c0 // FUNCTION: SHH360 0x825727e0
 {
 	managerFlags |= MANAGERFLAG_SINGLETON;
 }
 
-void IActiveCharacterProfileManager::Add(TCharacterProfile* pProfiler) // FUNCTION: SHH 0x10575740
+void IActiveCharacterProfileManager::Add(TCharacterProfile* pProfiler) // FUNCTION: SHH 0x10575740 // FUNCTION: SHH360 0x82572e40
 {
 	m_profilers.Add(pProfiler);
 }
 
-void IActiveCharacterProfileManager::Remove(TCharacterProfile* pProfiler) // FUNCTION: SHH 0x10575760
+void IActiveCharacterProfileManager::Remove(TCharacterProfile* pProfiler) // FUNCTION: SHH 0x10575760 // FUNCTION: SHH360 0x82572bf8
 {
 	for (int i = 0, iEnd = m_profilers.Length(); i < iEnd; ++i)
 	{
@@ -61,7 +61,7 @@ void IActiveCharacterProfileManager::Remove(TCharacterProfile* pProfiler) // FUN
 		}
 	}
 }
-const TArray<TCharacterProfile*>& IActiveCharacterProfileManager::GetActiveProfilers() // FUNCTION: SHH 0x105757d0
+const TArray<TCharacterProfile*>& IActiveCharacterProfileManager::GetActiveProfilers() // FUNCTION: SHH 0x105757d0 // FUNCTION: SHH360 0x82572e70
 {
 	m_inplayCharacters.Clear();
 
@@ -77,14 +77,14 @@ const TArray<TCharacterProfile*>& IActiveCharacterProfileManager::GetActiveProfi
 
 	return m_inplayCharacters;
 }
-void IActiveCharacterProfileManager::AdvanceFrame() // FUNCTION: SHH 0x10575880
+void IActiveCharacterProfileManager::AdvanceFrame() // FUNCTION: SHH 0x10575880 // FUNCTION: SHH360 0x82572498
 {
 	for (int i = 0, iEnd = m_profilers.Length(); i < iEnd; ++i)
 	{
 		m_profilers[i]->NextActiveProfilerFrame();
 	}
 }
-TCharacterProfile::TCharacterProfile(ICharacter* pCharacter) // FUNCTION: SHH 0x105758e0
+TCharacterProfile::TCharacterProfile(ICharacter* pCharacter) // FUNCTION: SHH 0x105758e0 // STUB: SHH360 0x825722d8
 {
 	m_pCharacter = pCharacter;
 	for (int i = 0; i < PROFILER_MAX; ++i)
@@ -108,18 +108,18 @@ TCharacterProfile::TCharacterProfile(ICharacter* pCharacter) // FUNCTION: SHH 0x
 
 
 
-void TCharacterProfile::Init() // FUNCTION: SHH 0x10575ab0
+void TCharacterProfile::Init() // FUNCTION: SHH 0x10575ab0 // STUB: SHH360 0x82572f70
 {
 	static_cast<IActiveCharacterProfileManager*>(IActiveCharacterProfileManager::GetSingleton())->Add(this);
 }
 
-TCharacterProfile::~TCharacterProfile() // FUNCTION: SHH 0x10575ad0
+TCharacterProfile::~TCharacterProfile() // FUNCTION: SHH 0x10575ad0 // STUB: SHH360 0x82572ce0
 {
 	if (IActiveCharacterProfileManager::GetSingleton())
 		static_cast<IActiveCharacterProfileManager*>(IActiveCharacterProfileManager::GetSingleton())->Remove(this);
 }
 
-float TCharacterProfile::GetTotalActiveTime() // FUNCTION: SHH 0x10575b30
+float TCharacterProfile::GetTotalActiveTime() // FUNCTION: SHH 0x10575b30 // FUNCTION: SHH360 0x82571cc8
 {
 	float elapsed = 0.0f;
 	for (int i = 0; i < ACTIVEPROF_COUNT; ++i)
@@ -127,55 +127,55 @@ float TCharacterProfile::GetTotalActiveTime() // FUNCTION: SHH 0x10575b30
 	return elapsed;
 }
 
-void TCharacterProfile::NextTick() // FUNCTION: SHH 0x10575b90
+void TCharacterProfile::NextTick() // FUNCTION: SHH 0x10575b90 // FUNCTION: SHH360 0x82571d30
 {
 	for (int i = 0; i < PROFILER_MAX; ++i) m_dProfiler[i].Advance();
 }
 
-void TCharacterProfile::Begin(TCharacterProfiler idx) { // FUNCTION: SHH 0x10575bd0
+void TCharacterProfile::Begin(TCharacterProfiler idx) { // FUNCTION: SHH 0x10575bd0 // FUNCTION: SHH360 0x82571d80
 	ASSERT((Ulong)idx < PROFILER_MAX);
 	m_dProfiler[idx].Begin();
 }
 
-void TCharacterProfile::End(TCharacterProfiler idx) { // FUNCTION: SHH 0x10575c20
+void TCharacterProfile::End(TCharacterProfiler idx) { // FUNCTION: SHH 0x10575c20 // FUNCTION: SHH360 0x82571df0
 	ASSERT((Ulong)idx < PROFILER_MAX);
 	m_dProfiler[idx].End(true);
 }
 
 
-void TCharacterProfile::NextActiveProfilerFrame() // FUNCTION: SHH 0x10575c70
+void TCharacterProfile::NextActiveProfilerFrame() // FUNCTION: SHH 0x10575c70 // FUNCTION: SHH360 0x82571e60
 {
 	if (TGO::IsGameFrozen()) return;
 	for (int i = 0; i < ACTIVEPROF_COUNT; ++i)
 		m_activeCharProfilers[i].Advance();
 }
-void TCharacterProfile::Begin(EActiveCharacterProfiler type) { // FUNCTION: SHH 0x10575cc0
+void TCharacterProfile::Begin(EActiveCharacterProfiler type) { // FUNCTION: SHH 0x10575cc0 // FUNCTION: SHH360 0x82571ec0
 	ASSERT((Ulong)type < ACTIVEPROF_COUNT);
 	if (TGO::IsGameFrozen()) return;
 	m_activeCharProfilers[type].Begin();
 }
 
-void TCharacterProfile::End(EActiveCharacterProfiler type) { // FUNCTION: SHH 0x10575d20
+void TCharacterProfile::End(EActiveCharacterProfiler type) { // FUNCTION: SHH 0x10575d20 // FUNCTION: SHH360 0x82571f40
 	if (TGO::IsGameFrozen()) return;
 	ASSERT((Ulong)type < ACTIVEPROF_COUNT);
 	m_activeCharProfilers[type].End(true);
 }
 
-// FUNCTION: SHH 0x10576080 ??_GIActiveCharacterProfileManager@@UAEPAXI@Z
-// FUNCTION: SHH 0x10576120 ??0?$TArray@PAUTCharacterProfile@@@@QAE@XZ
+// FUNCTION: SHH 0x10576080 ??_GIActiveCharacterProfileManager@@UAEPAXI@Z // FUNCTION: SHH360 0x82572b90
+// FUNCTION: SHH 0x10576120 ??0?$TArray@PAUTCharacterProfile@@@@QAE@XZ // FUNCTION: SHH360 0x82572140
 // FUNCTION: SHH 0x105761a0 ??1?$TArray@PAUTCharacterProfile@@@@UAE@XZ
-// FUNCTION: SHH 0x10576290 ?Clear@?$TArray@PAUTCharacterProfile@@@@QAEXXZ
+// FUNCTION: SHH 0x10576290 ?Clear@?$TArray@PAUTCharacterProfile@@@@QAEXXZ // FUNCTION: SHH360 0x82572548
 // FUNCTION: SHH 0x10576310 ?OnHeapSwitch@?$TArray@PAUTCharacterProfile@@@@UAEXXZ
 // FUNCTION: SHH 0x10576350 ?OnHeapReset@?$TArray@PAUTCharacterProfile@@@@UAEXXZ
-// FUNCTION: SHH 0x10576410 ?Add@?$TArray@PAUTCharacterProfile@@@@QAEHABQAUTCharacterProfile@@@Z
-// FUNCTION: SHH 0x10576570 ?Remove@?$TArray@PAUTCharacterProfile@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10576410 ?Add@?$TArray@PAUTCharacterProfile@@@@QAEHABQAUTCharacterProfile@@@Z // FUNCTION: SHH360 0x82572d60
+// FUNCTION: SHH 0x10576570 ?Remove@?$TArray@PAUTCharacterProfile@@@@QAE_NH@Z // FUNCTION: SHH360 0x82572a88
 // FUNCTION: SHH 0x105765e0 ??_E?$TArray@PAUTCharacterProfile@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10576620 ?At@?$TArray@PAUTCharacterProfile@@@@QAEAAPAUTCharacterProfile@@H@Z
-// FUNCTION: SHH 0x10576710 ?Erase@?$TArray@PAUTCharacterProfile@@@@QAEXPAPAUTCharacterProfile@@0@Z
-// FUNCTION: SHH 0x105767f0 ?Expand@?$TArray@PAUTCharacterProfile@@@@AAEXH@Z
-// FUNCTION: SHH 0x10576890 ?MoveToNewBuffer@?$TArray@PAUTCharacterProfile@@@@AAEXXZ
-// FUNCTION: SHH 0x10576940 ?SetAllocLength@?$TArray@PAUTCharacterProfile@@@@QAEXH@Z
-// FUNCTION: SHH 0x10576af0 ?Allocate@?$TArray@PAUTCharacterProfile@@@@CAPAPAUTCharacterProfile@@H@Z
+// FUNCTION: SHH 0x10576620 ?At@?$TArray@PAUTCharacterProfile@@@@QAEAAPAUTCharacterProfile@@H@Z // FUNCTION: SHH360 0x825721a8
+// FUNCTION: SHH 0x10576710 ?Erase@?$TArray@PAUTCharacterProfile@@@@QAEXPAPAUTCharacterProfile@@0@Z // FUNCTION: SHH360 0x82572590
+// FUNCTION: SHH 0x105767f0 ?Expand@?$TArray@PAUTCharacterProfile@@@@AAEXH@Z // STUB: SHH360 0x82572ae8
+// FUNCTION: SHH 0x10576890 ?MoveToNewBuffer@?$TArray@PAUTCharacterProfile@@@@AAEXXZ // FUNCTION: SHH360 0x82572638
+// FUNCTION: SHH 0x10576940 ?SetAllocLength@?$TArray@PAUTCharacterProfile@@@@QAEXH@Z // FUNCTION: SHH360 0x825726c8
+// FUNCTION: SHH 0x10576af0 ?Allocate@?$TArray@PAUTCharacterProfile@@@@CAPAPAUTCharacterProfile@@H@Z // FUNCTION: SHH360 0x82572230
 
 template TArray<TCharacterProfile*>::TArray();
 template TArray<TCharacterProfile*>::~TArray();
@@ -191,10 +191,10 @@ template void TArray<TCharacterProfile*>::MoveToNewBuffer();
 template void TArray<TCharacterProfile*>::SetAllocLength(int);
 template TCharacterProfile** TArray<TCharacterProfile*>::Allocate(int);
 
-// FUNCTION: SHH 0x10576b40 ?CreateInstance@?$TScriptDefTemplate@UIActiveCharacterProfileManager@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10576b40 ?CreateInstance@?$TScriptDefTemplate@UIActiveCharacterProfileManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82572018
 template IInstance* TScriptDefTemplate<IActiveCharacterProfileManager>::CreateInstance();
-// FUNCTION: SHH 0x10576cc0 ?GetTypeInfo@?$TScriptDefTemplate@UIActiveCharacterProfileManager@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10576cc0 ?GetTypeInfo@?$TScriptDefTemplate@UIActiveCharacterProfileManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82572410
 template TTypeInfoPrim TScriptDefTemplate<IActiveCharacterProfileManager>::GetTypeInfo();
-// FUNCTION: SHH 0x10576cf0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIActiveCharacterProfileManager@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10576cf0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIActiveCharacterProfileManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82572990
 template IInstance* TScriptDefTemplate<IActiveCharacterProfileManager>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10576e90 ??_G?$TScriptDefTemplate@UIActiveCharacterProfileManager@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10576e90 ??_G?$TScriptDefTemplate@UIActiveCharacterProfileManager@@@@UAEPAXI@Z // STUB: SHH360 0x825720f0

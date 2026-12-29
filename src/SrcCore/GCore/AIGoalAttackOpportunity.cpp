@@ -36,7 +36,7 @@
 
 
 
-TAIGoalAttackOpportunity::TAIGoalAttackOpportunity() : m_pAttackOpportunity(0), m_hPrimaryTarget(0), m_hAttackObj(0) // FUNCTION: SHH 0x10685060
+TAIGoalAttackOpportunity::TAIGoalAttackOpportunity() : m_pAttackOpportunity(0), m_hPrimaryTarget(0), m_hAttackObj(0) // FUNCTION: SHH 0x10685060 // FUNCTION: SHH360 0x82631b20
 {
 
 }
@@ -49,7 +49,7 @@ TAIGoalAttackOpportunity::TAIGoalAttackOpportunity() : m_pAttackOpportunity(0), 
 
 
 
-void TAIGoalAttackOpportunity::CalculateGoalRelevance() // FUNCTION: SHH 0x106850a0
+void TAIGoalAttackOpportunity::CalculateGoalRelevance() // FUNCTION: SHH 0x106850a0 // FUNCTION: SHH360 0x82631e78
 {
 
 
@@ -77,7 +77,7 @@ void TAIGoalAttackOpportunity::CalculateGoalRelevance() // FUNCTION: SHH 0x10685
 	ClearGoalRelevance();
 }
 
-bool TAIGoalAttackOpportunity::ReplanRequired() // FUNCTION: SHH 0x10685180
+bool TAIGoalAttackOpportunity::ReplanRequired() // FUNCTION: SHH 0x10685180 // FUNCTION: SHH360 0x82631f48
 {
 	if (!OpportunityStillExists())
 		return true;
@@ -97,7 +97,7 @@ bool TAIGoalAttackOpportunity::ReplanRequired() // FUNCTION: SHH 0x10685180
 
 
 
-void TAIGoalAttackOpportunity::ActivateGoal() // FUNCTION: SHH 0x106851a0
+void TAIGoalAttackOpportunity::ActivateGoal() // FUNCTION: SHH 0x106851a0 // FUNCTION: SHH360 0x82631f78
 {
 	Parent::ActivateGoal();
 
@@ -121,7 +121,7 @@ void TAIGoalAttackOpportunity::ActivateGoal() // FUNCTION: SHH 0x106851a0
 
 
 
-void TAIGoalAttackOpportunity::DeactivateGoal() // FUNCTION: SHH 0x10685290
+void TAIGoalAttackOpportunity::DeactivateGoal() // FUNCTION: SHH 0x10685290 // FUNCTION: SHH360 0x82631b80
 {
 	Parent::DeactivateGoal();
 
@@ -136,7 +136,7 @@ void TAIGoalAttackOpportunity::DeactivateGoal() // FUNCTION: SHH 0x10685290
 
 
 
-void TAIGoalAttackOpportunity::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x106852c0
+void TAIGoalAttackOpportunity::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x106852c0 // FUNCTION: SHH360 0x82632008
 {
 	if (m_pAttackOpportunity)
 	{
@@ -156,7 +156,7 @@ void TAIGoalAttackOpportunity::SetWSSatisfaction(TAIWorldState& worldState) // F
 
 
 
-bool TAIGoalAttackOpportunity::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x106853d0
+bool TAIGoalAttackOpportunity::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x106853d0 // FUNCTION: SHH360 0x82631bc0
 {
 
 
@@ -193,7 +193,7 @@ bool TAIGoalAttackOpportunity::IsWSSatisfied(TAIWorldState& worldState) // FUNCT
 
 
 
-IAttackOpportunity* TAIGoalAttackOpportunity::FindBestAttackOpportunity() // FUNCTION: SHH 0x106854e0
+IAttackOpportunity* TAIGoalAttackOpportunity::FindBestAttackOpportunity() // FUNCTION: SHH 0x106854e0 // FUNCTION: SHH360 0x82631cc0
 {
 	TAIWMFact factQuery;
 	factQuery.SetFactType(FACT_Hint, 1.0f);
@@ -218,7 +218,7 @@ IAttackOpportunity* TAIGoalAttackOpportunity::FindBestAttackOpportunity() // FUN
 
 
 
-bool TAIGoalAttackOpportunity::OpportunityStillExists() // FUNCTION: SHH 0x106855e0
+bool TAIGoalAttackOpportunity::OpportunityStillExists() // FUNCTION: SHH 0x106855e0 // FUNCTION: SHH360 0x82631d68
 {
 	if (m_pAttackOpportunity)
 	{
@@ -236,8 +236,8 @@ bool TAIGoalAttackOpportunity::OpportunityStillExists() // FUNCTION: SHH 0x10685
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x106858c0 ??_ETAIGoalAttackOpportunity@@UAEPAXI@Z
+// FUNCTION: SHH 0x106858c0 ??_ETAIGoalAttackOpportunity@@UAEPAXI@Z // FUNCTION: SHH360 0x82631e28
 
 // FUNCTION: SHH 0x10685880 ?HandleBuildPlanFailure@TAIGoalBase@@UAEXXZ
-// FUNCTION: SHH 0x106858b0 ?UpdateTaskStatus@TAIGoalBase@@UAEXXZ
-// FUNCTION: SHH 0x10685900 ?GetAttackObject@IAttackOpportunity@@QAE?AU?$IInstancePtr@UIObject@@@@XZ
+// FUNCTION: SHH 0x106858b0 ?UpdateTaskStatus@TAIGoalBase@@UAEXXZ // FUNCTION: SHH360 0x82631b70
+// FUNCTION: SHH 0x10685900 ?GetAttackObject@IAttackOpportunity@@QAE?AU?$IInstancePtr@UIObject@@@@XZ // FUNCTION: SHH360 0x82631e18

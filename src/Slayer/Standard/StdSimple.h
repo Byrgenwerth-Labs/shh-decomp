@@ -75,11 +75,13 @@ struct TIF_BaseGlobal {
 	TCrashDescriptionHelper*(*GetCrashStackItem)(int); /* +0x050 */
 	int (*GetTraceStackTotal)(); /* +0x054 */
 	const char*(*GetTraceStackItem)(int); /* +0x058 */
+#ifndef _XBOX
 	void (*unk5C)(TProfilerDescription*); /* +0x05C, set to _PushProfilerDescription */
 	int (*unk60)(); /* +0x060, set to _GetProfilerDescriptionCount */
 	TProfilerDescription*(*unk64)(int); /* +0x064, set to _GetProfilerDescription */
 	TProfilerDescription*(*unk68)(); /* +0x068, set to _GetCurrentParentDescription */
 	void (*unk6C)(TProfilerDescription*); /* +0x06C, set to _SetCurrentParentDescription */
+#endif
 	const char*(*GetRoot)(); /* +0x070 */
 	int (*GetRootLength)(); /* +0x074 */
 	void (*SetRoot)(const char*); /* +0x078 */
@@ -132,7 +134,7 @@ struct TIF_BaseGlobal {
 
 
 
-	TIF_BaseGlobal() // FUNCTION: SHH 0x10097c00
+	TIF_BaseGlobal() // FUNCTION: SHH 0x10097c00 // STUB: SHH360 0x827cb480
 	{
 		pIF = 0;
 		m_threadId = 0;
@@ -184,7 +186,7 @@ struct TIF_BaseGlobal {
 		m_bEnableCrashStack = true;
 
 		for (int i = 0; i < eTraceDescriptionStack; i++) m_aTraceDescriptionStack[i] = 0;
-
+#ifndef _XBOX
 		unk5C = 0;
 		unk60 = 0;
 		unk64 = 0;
@@ -192,6 +194,7 @@ struct TIF_BaseGlobal {
 		unk6C = 0;
 		m_nProfilerListTotal = 0;
 		unk10B8 = 0;
+#endif
 
 
 
@@ -221,9 +224,11 @@ struct TIF_BaseGlobal {
 	TCrashDescriptionHelper* m_aCrashDescriptionStack[eTraceDescriptionStack]; /* +0x0B0 */
 	int m_nTraceStackTotal; /* +0x4B0 */
 	const char* m_aTraceDescriptionStack[eTraceDescriptionStack]; /* +0x4B4 */
+#ifndef _XBOX
 	int m_nProfilerListTotal; /* +0x8B4 */
 	TProfilerDescription* unk8B8[eTotalProfilerTreeSize]; /* +0x8B8 */
 	TProfilerDescription* unk10B8; /* +0x10B8, the profiler's current parent description */
+#endif
 }; // sizeof 0x10BC
 
 struct TIF_Standard {
@@ -288,12 +293,12 @@ inline void Trace(const TErrorString& msg)
 	IStandard->base.pTrace(msg.GetBuffer());
 }
 
-inline bool Abort(const TErrorString& msg) // FUNCTION: SHH 0x10094cc0
+inline bool Abort(const TErrorString& msg) // FUNCTION: SHH 0x10094cc0 // FUNCTION: SHH360 0x8223b098
 {
 	return IStandard->base.pAbort(msg.GetBuffer());
 }
 
-inline void Warning(TWarningCategory category, const TErrorString& msg) // FUNCTION: SHH 0x100b6ae0
+inline void Warning(TWarningCategory category, const TErrorString& msg) // FUNCTION: SHH 0x100b6ae0 // STUB: SHH360 0x82220138
 {
 	g_numEngineWarnings++;
 	IStandard->base.pWarning(category, msg.GetBuffer());

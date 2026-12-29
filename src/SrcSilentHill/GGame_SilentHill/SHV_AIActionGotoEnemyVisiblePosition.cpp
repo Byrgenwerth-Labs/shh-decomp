@@ -24,17 +24,17 @@
 
 
 
-TAIActionGotoEnemyVisiblePosition::TAIActionGotoEnemyVisiblePosition() // FUNCTION: SHH 0x10e01d50
+TAIActionGotoEnemyVisiblePosition::TAIActionGotoEnemyVisiblePosition() // FUNCTION: SHH 0x10e01d50 // FUNCTION: SHH360 0x82b0f880
 {
 
 }
 
-TAIActionGotoEnemyVisiblePosition::~TAIActionGotoEnemyVisiblePosition() // FUNCTION: SHH 0x10e01d70
+TAIActionGotoEnemyVisiblePosition::~TAIActionGotoEnemyVisiblePosition() // FUNCTION: SHH 0x10e01d70 // FUNCTION: SHH360 0x82b0f8c0
 {
 
 }
 
-void TAIActionGotoEnemyVisiblePosition::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10e01d90
+void TAIActionGotoEnemyVisiblePosition::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10e01d90 // FUNCTION: SHH360 0x82b0f8d0
 {
 	Parent::InitAction(pActionRecord);
 	m_worldStateEffects.SetWSProp(WSK_TargetFound, 0, WST_Bool, 1);
@@ -50,7 +50,7 @@ void TAIActionGotoEnemyVisiblePosition::InitAction(TAIDB_ActionRecord* pActionRe
 
 }
 
-bool TAIActionGotoEnemyVisiblePosition::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10e01dc0
+bool TAIActionGotoEnemyVisiblePosition::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10e01dc0 // STUB: SHH360 0x82b0f918
 {
 	if (!Parent::ValidateContextPreconditions(pAI, worldStateGoal, bIsPlanning))
 		return false;
@@ -98,7 +98,7 @@ bool TAIActionGotoEnemyVisiblePosition::ValidateContextPreconditions(TAI* pAI, T
 
 }
 
-void TAIActionGotoEnemyVisiblePosition::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10e02070
+void TAIActionGotoEnemyVisiblePosition::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10e02070 // FUNCTION: SHH360 0x82b0fa88
 {
 	TAISensorEnemyVisiblePosition* pSensor = (TAISensorEnemyVisiblePosition*)pAI->GetSensorMgr()->FindSensor(static_cast<EAISensorType>(SENSORTYPE_EnemyVisiblePosition));
 	if (pSensor && pSensor->IsPositionValid())
@@ -120,7 +120,7 @@ void TAIActionGotoEnemyVisiblePosition::ActivateAction(TAI* pAI, TAIWorldState& 
 
 }
 
-bool TAIActionGotoEnemyVisiblePosition::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10e02140
+bool TAIActionGotoEnemyVisiblePosition::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10e02140 // FUNCTION: SHH360 0x82b0fb48
 {
 	if (!Parent::ValidateAction(pAI))
 		return false;
@@ -130,7 +130,7 @@ bool TAIActionGotoEnemyVisiblePosition::ValidateAction(TAI* pAI) // FUNCTION: SH
 
 }
 
-bool TAIActionGotoEnemyVisiblePosition::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10e02170
+bool TAIActionGotoEnemyVisiblePosition::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10e02170 // FUNCTION: SHH360 0x82b0fb78
 {
 	if (StateFailed(pAI, STATE_Goto) || StateComplete(pAI, STATE_Goto))
 		return true;
@@ -142,4 +142,4 @@ bool TAIActionGotoEnemyVisiblePosition::IsActionComplete(TAI* pAI) // FUNCTION: 
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10e022d0 ??_GTAIActionGotoEnemyVisiblePosition@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e022d0 ??_GTAIActionGotoEnemyVisiblePosition@@UAEPAXI@Z // FUNCTION: SHH360 0x82b0fbe8

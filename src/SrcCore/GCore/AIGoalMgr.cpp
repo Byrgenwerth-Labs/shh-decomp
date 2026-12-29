@@ -34,12 +34,12 @@
 
 
 
-TAIGoalMgr::TAIGoalMgr() : m_pAI(0) // FUNCTION: SHH 0x105fdfd0
+TAIGoalMgr::TAIGoalMgr() : m_pAI(0) // FUNCTION: SHH 0x105fdfd0 // FUNCTION: SHH360 0x825cff58
 {
 	Initialize(0);
 }
 
-TAIGoalMgr::~TAIGoalMgr() // FUNCTION: SHH 0x105fe040
+TAIGoalMgr::~TAIGoalMgr() // FUNCTION: SHH 0x105fe040 // FUNCTION: SHH360 0x825d0be0
 {
 	Terminate(true);
 }
@@ -52,12 +52,12 @@ TAIGoalMgr::~TAIGoalMgr() // FUNCTION: SHH 0x105fe040
 
 
 
-void TAIGoalMgr::Save() // FUNCTION: SHH 0x105fe0b0
+void TAIGoalMgr::Save() // FUNCTION: SHH 0x105fe0b0 // FUNCTION: SHH360 0x825cf488
 {
 
 }
 
-void TAIGoalMgr::Load() // FUNCTION: SHH 0x105fe0c0
+void TAIGoalMgr::Load() // FUNCTION: SHH 0x105fe0c0 // FUNCTION: SHH360 0x825cf490
 {
 
 }
@@ -70,7 +70,7 @@ void TAIGoalMgr::Load() // FUNCTION: SHH 0x105fe0c0
 
 
 
-void TAIGoalMgr::Initialize(TAI* pAI) // FUNCTION: SHH 0x105fe0d0
+void TAIGoalMgr::Initialize(TAI* pAI) // FUNCTION: SHH 0x105fe0d0 // FUNCTION: SHH360 0x825cf498
 {
 	m_pAI = pAI;
 	m_pCurrentGoal = 0;
@@ -87,7 +87,7 @@ void TAIGoalMgr::Initialize(TAI* pAI) // FUNCTION: SHH 0x105fe0d0
 
 
 
-void TAIGoalMgr::Terminate(bool bDestroyAll) // FUNCTION: SHH 0x105fe110
+void TAIGoalMgr::Terminate(bool bDestroyAll) // FUNCTION: SHH 0x105fe110 // FUNCTION: SHH360 0x825d0858
 {
 	TAIGoalBase* pGoal;
 
@@ -118,7 +118,7 @@ void TAIGoalMgr::Terminate(bool bDestroyAll) // FUNCTION: SHH 0x105fe110
 
 
 
-void TAIGoalMgr::SetGoalSet(unsigned int nGoalSetID, bool bClearGoals) // FUNCTION: SHH 0x105fe290
+void TAIGoalMgr::SetGoalSet(unsigned int nGoalSetID, bool bClearGoals) // FUNCTION: SHH 0x105fe290 // FUNCTION: SHH360 0x825d0c30
 {
 
 	ASSERTMSG(nGoalSetID != (-1), "TAIGoalMgr::SetGoalSet(): Invalid goal set.");
@@ -194,7 +194,7 @@ void TAIGoalMgr::SetGoalSet(unsigned int nGoalSetID, bool bClearGoals) // FUNCTI
 
 
 
-TAIGoalBase* TAIGoalMgr::AllocateGoal(EAIGoalType eGoalType) // FUNCTION: SHH 0x105fe650
+TAIGoalBase* TAIGoalMgr::AllocateGoal(EAIGoalType eGoalType) // FUNCTION: SHH 0x105fe650 // STUB: SHH360 0x825cf4c0
 {
 	TAIGoalBase* pGoal = TGCoreInterface::GetGCoreInterface()->AI_AllocateGoal(eGoalType);
 
@@ -216,7 +216,7 @@ TAIGoalBase* TAIGoalMgr::AllocateGoal(EAIGoalType eGoalType) // FUNCTION: SHH 0x
 
 
 
-TAIGoalBase* TAIGoalMgr::AddGoal(EAIGoalType eGoalType, float fTime) // FUNCTION: SHH 0x105fe760
+TAIGoalBase* TAIGoalMgr::AddGoal(EAIGoalType eGoalType, float fTime) // FUNCTION: SHH 0x105fe760 // FUNCTION: SHH360 0x825d0970
 {
 
 	ASSERTMSG(eGoalType != GOALTYPE_INVALID && eGoalType < TAITools::GetNumGoals(), "TAIGoalmgr::AddGoal(): Invalid goal type specified.");
@@ -275,7 +275,7 @@ TAIGoalBase* TAIGoalMgr::AddGoal(EAIGoalType eGoalType, float fTime) // FUNCTION
 
 
 
-void TAIGoalMgr::RemoveGoal(EAIGoalType eGoalType) // FUNCTION: SHH 0x105fea50
+void TAIGoalMgr::RemoveGoal(EAIGoalType eGoalType) // FUNCTION: SHH 0x105fea50 // FUNCTION: SHH360 0x825d0640
 {
 	ASSERTMSG(eGoalType != GOALTYPE_INVALID, "TAIGoalMgr::RemoveGoal(): Invalid goal type specified.");
 
@@ -316,7 +316,7 @@ void TAIGoalMgr::RemoveGoal(EAIGoalType eGoalType) // FUNCTION: SHH 0x105fea50
 
 
 
-TAIGoalBase* TAIGoalMgr::FindGoalByType(EAIGoalType eGoalType) // FUNCTION: SHH 0x105febf0
+TAIGoalBase* TAIGoalMgr::FindGoalByType(EAIGoalType eGoalType) // FUNCTION: SHH 0x105febf0 // FUNCTION: SHH360 0x825cf818
 {
 	ASSERTMSG(eGoalType != GOALTYPE_INVALID, "TAIGoalMgr::FindGoalbyType(): Invalid goal type.");
 
@@ -343,7 +343,7 @@ TAIGoalBase* TAIGoalMgr::FindGoalByType(EAIGoalType eGoalType) // FUNCTION: SHH 
 
 
 
-void TAIGoalMgr::UpdateGoalRelevances(bool bReplan) // FUNCTION: SHH 0x105fecf0
+void TAIGoalMgr::UpdateGoalRelevances(bool bReplan) // FUNCTION: SHH 0x105fecf0 // STUB: SHH360 0x825cffd8
 {
 	bool bGoalChanged = false;
 	bool bRequiresHigherInterruptPriority = false;
@@ -487,7 +487,7 @@ void TAIGoalMgr::UpdateGoalRelevances(bool bReplan) // FUNCTION: SHH 0x105fecf0
 
 
 
-TAIGoalBase* TAIGoalMgr::FindMostRelevantGoal(bool bRecalculate) // FUNCTION: SHH 0x105ff0b0
+TAIGoalBase* TAIGoalMgr::FindMostRelevantGoal(bool bRecalculate) // FUNCTION: SHH 0x105ff0b0 // FUNCTION: SHH360 0x825cf938
 {
 	float fRelevance = 0.0f;
 	float fBestRelevance = 0.0f;
@@ -577,7 +577,7 @@ TAIGoalBase* TAIGoalMgr::FindMostRelevantGoal(bool bRecalculate) // FUNCTION: SH
 
 
 
-void TAIGoalMgr::SelectRelevantGoal() // FUNCTION: SHH 0x105ff280
+void TAIGoalMgr::SelectRelevantGoal() // FUNCTION: SHH 0x105ff280 // FUNCTION: SHH360 0x825d0318
 {
 
 
@@ -688,7 +688,7 @@ void TAIGoalMgr::SelectRelevantGoal() // FUNCTION: SHH 0x105ff280
 
 
 
-void TAIGoalMgr::UpdateGoal() // FUNCTION: SHH 0x105ff5d0
+void TAIGoalMgr::UpdateGoal() // FUNCTION: SHH 0x105ff5d0 // FUNCTION: SHH360 0x825cf570
 {
 	if (m_pCurrentGoal)
 	{
@@ -715,7 +715,7 @@ void TAIGoalMgr::UpdateGoal() // FUNCTION: SHH 0x105ff5d0
 
 
 
-void TAIGoalMgr::OnMapUnload() // FUNCTION: SHH 0x105ff650
+void TAIGoalMgr::OnMapUnload() // FUNCTION: SHH 0x105ff650 // FUNCTION: SHH360 0x825cfb18
 {
 	for (unsigned int i = 0; i < m_dGoals.Length(); i++)
 	{
@@ -725,24 +725,24 @@ void TAIGoalMgr::OnMapUnload() // FUNCTION: SHH 0x105ff650
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x105ffc80 ??_GTAIGoalMgr@@UAEPAXI@Z
+// FUNCTION: SHH 0x105ffc80 ??_GTAIGoalMgr@@UAEPAXI@Z // FUNCTION: SHH360 0x825d0ec8
 
 #include "StdDynArray.hpp"
 
 struct TAIGoalBase;
 
-// FUNCTION: SHH 0x105ffcc0 ??0?$TArray@PAUTAIGoalBase@@@@QAE@XZ
-// FUNCTION: SHH 0x105ffd40 ??1?$TArray@PAUTAIGoalBase@@@@UAE@XZ
-// FUNCTION: SHH 0x105ffe30 ?OnHeapSwitch@?$TArray@PAUTAIGoalBase@@@@UAEXXZ
-// FUNCTION: SHH 0x105ffe70 ?OnHeapReset@?$TArray@PAUTAIGoalBase@@@@UAEXXZ
-// FUNCTION: SHH 0x105fff30 ?Add@?$TArray@PAUTAIGoalBase@@@@QAEHABQAUTAIGoalBase@@@Z
-// FUNCTION: SHH 0x10600090 ??_E?$TArray@PAUTAIGoalBase@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x106000d0 ?At@?$TArray@PAUTAIGoalBase@@@@QAEAAPAUTAIGoalBase@@H@Z
-// FUNCTION: SHH 0x106001c0 ?Erase@?$TArray@PAUTAIGoalBase@@@@QAEXPAPAUTAIGoalBase@@0@Z
-// FUNCTION: SHH 0x106002a0 ?Expand@?$TArray@PAUTAIGoalBase@@@@AAEXH@Z
-// FUNCTION: SHH 0x10600340 ?MoveToNewBuffer@?$TArray@PAUTAIGoalBase@@@@AAEXXZ
-// FUNCTION: SHH 0x106003f0 ?SetAllocLength@?$TArray@PAUTAIGoalBase@@@@QAEXH@Z
-// FUNCTION: SHH 0x106005a0 ?Allocate@?$TArray@PAUTAIGoalBase@@@@CAPAPAUTAIGoalBase@@H@Z
+// FUNCTION: SHH 0x105ffcc0 ??0?$TArray@PAUTAIGoalBase@@@@QAE@XZ // FUNCTION: SHH360 0x825cf608
+// FUNCTION: SHH 0x105ffd40 ??1?$TArray@PAUTAIGoalBase@@@@UAE@XZ // FUNCTION: SHH360 0x825cfbd8
+// FUNCTION: SHH 0x105ffe30 ?OnHeapSwitch@?$TArray@PAUTAIGoalBase@@@@UAEXXZ // FUNCTION: SHH360 0x825cf660
+// FUNCTION: SHH 0x105ffe70 ?OnHeapReset@?$TArray@PAUTAIGoalBase@@@@UAEXXZ // FUNCTION: SHH360 0x825cfc50
+// FUNCTION: SHH 0x105fff30 ?Add@?$TArray@PAUTAIGoalBase@@@@QAEHABQAUTAIGoalBase@@@Z // FUNCTION: SHH360 0x825d0778
+// FUNCTION: SHH 0x10600090 ??_E?$TArray@PAUTAIGoalBase@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825cfcb8
+// FUNCTION: SHH 0x106000d0 ?At@?$TArray@PAUTAIGoalBase@@@@QAEAAPAUTAIGoalBase@@H@Z // FUNCTION: SHH360 0x825cf6b8
+// FUNCTION: SHH 0x106001c0 ?Erase@?$TArray@PAUTAIGoalBase@@@@QAEXPAPAUTAIGoalBase@@0@Z // FUNCTION: SHH360 0x825cfd08
+// FUNCTION: SHH 0x106002a0 ?Expand@?$TArray@PAUTAIGoalBase@@@@AAEXH@Z // STUB: SHH360 0x825d0598
+// FUNCTION: SHH 0x10600340 ?MoveToNewBuffer@?$TArray@PAUTAIGoalBase@@@@AAEXXZ // FUNCTION: SHH360 0x825cfdb0
+// FUNCTION: SHH 0x106003f0 ?SetAllocLength@?$TArray@PAUTAIGoalBase@@@@QAEXH@Z // FUNCTION: SHH360 0x825cfe40
+// FUNCTION: SHH 0x106005a0 ?Allocate@?$TArray@PAUTAIGoalBase@@@@CAPAPAUTAIGoalBase@@H@Z // FUNCTION: SHH360 0x825cf740
 
 template TArray<TAIGoalBase*>::TArray();
 template TArray<TAIGoalBase*>::~TArray();

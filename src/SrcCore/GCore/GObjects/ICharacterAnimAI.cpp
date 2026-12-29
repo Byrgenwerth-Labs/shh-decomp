@@ -52,7 +52,7 @@
 
 
 
-float TSimpleADSR::GetValueAtTime(float time) // FUNCTION: SHH 0x1055e870
+float TSimpleADSR::GetValueAtTime(float time) // FUNCTION: SHH 0x1055e870 // FUNCTION: SHH360 0x82562478
 {
 	if (time < m_attackTime)
 		return time / m_attackTime * m_attackValue;
@@ -105,7 +105,7 @@ float TSimpleADSR::GetValueAtTime(float time) // FUNCTION: SHH 0x1055e870
 
 
 
-inline float TSimpleLFO::GetValueAtTime(float time) // FUNCTION: SHH 0x1055e9d0
+inline float TSimpleLFO::GetValueAtTime(float time) // FUNCTION: SHH 0x1055e9d0 // STUB: SHH360 0x82562588
 {
 	if (m_type == LFO_NONE)
 	{
@@ -166,7 +166,7 @@ static TSimpleADSR emotionADSR;
 static TRotator emotionRot;
 static TSimpleLFO emotionLFO;
 
-void SetHeadEmotion() // FUNCTION: SHH 0x1055d920
+void SetHeadEmotion() // FUNCTION: SHH 0x1055d920 // STUB: SHH360 0x825626c8
 {
 	if (!emotionADSR.Tick(0.02f))
 	{
@@ -182,7 +182,7 @@ void SetHeadEmotion() // FUNCTION: SHH 0x1055d920
 
 
 
-float ICharacter::HowWellCanISeeObject(IObject* pObject, float rangeInInches, float FOVInDegrees, bool bPerformLineOfSightTrace) // FUNCTION: SHH 0x1055da80
+float ICharacter::HowWellCanISeeObject(IObject* pObject, float rangeInInches, float FOVInDegrees, bool bPerformLineOfSightTrace) // FUNCTION: SHH 0x1055da80 // STUB: SHH360 0x82563160
 {
 	TVector eyePos = m_headtrackmgr.HeadPosition();
 
@@ -267,7 +267,7 @@ float ICharacter::HowWellCanISeeObject(IObject* pObject, float rangeInInches, fl
 
 
 
-void ICharacter::AnimateHead(float elapsed) // FUNCTION: SHH 0x1055e0a0
+void ICharacter::AnimateHead(float elapsed) // FUNCTION: SHH 0x1055e0a0 // FUNCTION: SHH360 0x82562c60
 {
 	if (Ghosted())
 		return;
@@ -332,7 +332,7 @@ void ICharacter::AnimateHead(float elapsed) // FUNCTION: SHH 0x1055e0a0
 
 
 
-const char* ICharacter::GetExpressionNameFromAnimationCategory() // FUNCTION: SHH 0x1055e2c0
+const char* ICharacter::GetExpressionNameFromAnimationCategory() // FUNCTION: SHH 0x1055e2c0 // STUB: SHH360 0x82562f50
 {
 	bool bStartAnim = m_script->Sequence_GetTick(0) < 4;
 
@@ -357,23 +357,23 @@ const char* ICharacter::GetExpressionNameFromAnimationCategory() // FUNCTION: SH
 	return 0;
 }
 
-void ICharacter::PlayFacialSequence(const char* name, unsigned char iSpeed) // FUNCTION: SHH 0x1055e490
+void ICharacter::PlayFacialSequence(const char* name, unsigned char iSpeed) // FUNCTION: SHH 0x1055e490 // FUNCTION: SHH360 0x825627d0
 {
 	GetFA().PlaySequence(name, iSpeed);
 }
 
 
 
-void ICharacter::PlayExpression(const char* name, float duration, float interpTime) // FUNCTION: SHH 0x1055e500
+void ICharacter::PlayExpression(const char* name, float duration, float interpTime) // FUNCTION: SHH 0x1055e500 // FUNCTION: SHH360 0x82562810
 {
 	GetFA().SetExpression(name, duration, interpTime);
 }
 
-void ICharacter::SetMood(const char* moodName) // FUNCTION: SHH 0x1055e530
+void ICharacter::SetMood(const char* moodName) // FUNCTION: SHH 0x1055e530 // FUNCTION: SHH360 0x82562868
 {
 	GetFA().SetExpression(moodName, 0.0f, 0.2f);
 }
-// FUNCTION: SHH 0x1055ebb0 ??0?$TBitField@$0GA@@@QAE@I@Z
+// FUNCTION: SHH 0x1055ebb0 ??0?$TBitField@$0GA@@@QAE@I@Z // STUB: SHH360 0x82562dd8
 template TBitField<96>::TBitField(unsigned int);
-// FUNCTION: SHH 0x1055ec20 ?Set@?$TBitField@$0GA@@@QAEXI@Z
+// FUNCTION: SHH 0x1055ec20 ?Set@?$TBitField@$0GA@@@QAEXI@Z // STUB: SHH360 0x825628c8
 template void TBitField<96>::Set(unsigned int);

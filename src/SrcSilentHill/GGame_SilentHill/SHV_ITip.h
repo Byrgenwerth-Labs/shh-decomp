@@ -29,7 +29,7 @@ namespace _UI {
 
 struct TTipIcon {
 	static const char* XML_GetName() { return "TipIcon"; } // shv_itip.h:50
-	virtual const char* XML_GetInstName() const { return "TipIcon"; } // FUNCTION: SHH 0x10d6d1e0 // vtbl slot 0, shv_itip.h:50
+	virtual const char* XML_GetInstName() const { return "TipIcon"; } // FUNCTION: SHH 0x10d6d1e0 // vtbl slot 0, shv_itip.h:50 // FUNCTION: SHH360 0x82aaad70
 	TTipIcon(); // shv_itip.cpp:111
 	~TTipIcon(); // shv_itip.cpp:116
 	void XML_Serialize(TXMLPropertyFormatter& f); // shv_itip.cpp:124
@@ -74,8 +74,8 @@ struct TUITipScreenItem : public TUIWordWrappedTextScreenItem
 {
 	TUITipScreenItem(TUIScreenItem* pParent, TUIScreen* pScreen);
 	virtual ~TUITipScreenItem();
-	UI_XML_DECLARE("Tip") // FUNCTION: SHH 0x10d6d200
-	RTTI_DECLARE(TUITipScreenItem, TUIWordWrappedTextScreenItem) // FUNCTION: SHH 0x10d6d220 // FUNCTION: SHH 0x10d6d250 // FUNCTION: SHH 0x10d6d2d0 // FUNCTION: SHH 0x10d6d300
+	UI_XML_DECLARE("Tip") // FUNCTION: SHH 0x10d6d200 // FUNCTION: SHH360 0x82aac1e0
+	RTTI_DECLARE(TUITipScreenItem, TUIWordWrappedTextScreenItem) // FUNCTION: SHH 0x10d6d220 // FUNCTION: SHH 0x10d6d250 // FUNCTION: SHH 0x10d6d2d0 // FUNCTION: SHH 0x10d6d300 // FUNCTION: SHH360 0x82aac248 // FUNCTION: SHH360 0x82aac280 // FUNCTION: SHH360 0x82aac310 // FUNCTION: SHH360 0x82aac200
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	virtual void Init();
 	virtual void Render();
@@ -98,8 +98,8 @@ struct TUIControllerButtonIconChanger : public TUIController
 {
 	TUIControllerButtonIconChanger(TUIController* pParent, TUIScreen* pScreen);
 	virtual ~TUIControllerButtonIconChanger();
-	UI_XML_DECLARE("IconChanger") // FUNCTION: SHH 0x10d6d360
-	RTTI_DECLARE(TUIControllerButtonIconChanger, TUIController) // FUNCTION: SHH 0x10d6d380 // FUNCTION: SHH 0x10d6d3b0 // FUNCTION: SHH 0x10d6d430 // FUNCTION: SHH 0x10d6d460
+	UI_XML_DECLARE("IconChanger") // FUNCTION: SHH 0x10d6d360 // FUNCTION: SHH360 0x82aaa358
+	RTTI_DECLARE(TUIControllerButtonIconChanger, TUIController) // FUNCTION: SHH 0x10d6d380 // FUNCTION: SHH 0x10d6d3b0 // FUNCTION: SHH 0x10d6d430 // FUNCTION: SHH 0x10d6d460 // FUNCTION: SHH360 0x82aaabb8 // FUNCTION: SHH360 0x82aaabf0 // FUNCTION: SHH360 0x82aaac80 // FUNCTION: SHH360 0x82aaa378
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	virtual void Trigger(TUIElement* pCaller);
 private:

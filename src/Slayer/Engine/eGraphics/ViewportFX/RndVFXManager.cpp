@@ -29,7 +29,7 @@ TRndVFXLink* TRndVFXLink::s_pNextFX;
 
 
 
-void TRndVFX::Register() // FUNCTION: SHH 0x111603f0
+void TRndVFX::Register() // FUNCTION: SHH 0x111603f0 // FUNCTION: SHH360 0x8297f6e8
 {
 	TCriticalSectionLocker lock(s_vfxListCriticalSection);
 
@@ -40,7 +40,7 @@ void TRndVFX::Register() // FUNCTION: SHH 0x111603f0
 }
 
 
-void TRndVFX::UnRegister() // FUNCTION: SHH 0x11160440
+void TRndVFX::UnRegister() // FUNCTION: SHH 0x11160440 // FUNCTION: SHH360 0x8297f750
 {
 	TCriticalSectionLocker lock(s_vfxListCriticalSection);
 
@@ -62,7 +62,7 @@ void TRndVFX::UnRegister() // FUNCTION: SHH 0x11160440
 }
 
 
-TRndVFX::TRndVFX() // FUNCTION: SHH 0x111604c0
+TRndVFX::TRndVFX() // FUNCTION: SHH 0x111604c0 // FUNCTION: SHH360 0x8297f7e8
 {
 	Register();
 
@@ -72,13 +72,13 @@ TRndVFX::TRndVFX() // FUNCTION: SHH 0x111604c0
 }
 
 
-TRndVFX::~TRndVFX() // FUNCTION: SHH 0x11160500
+TRndVFX::~TRndVFX() // FUNCTION: SHH 0x11160500 // FUNCTION: SHH360 0x8297f870
 {
 	UnRegister();
 }
 
 
-void TRndVFX::Init() // FUNCTION: SHH 0x11160520
+void TRndVFX::Init() // FUNCTION: SHH 0x11160520 // FUNCTION: SHH360 0x8297fad8
 {
 	TRndVFXLink::Init();
 
@@ -86,7 +86,7 @@ void TRndVFX::Init() // FUNCTION: SHH 0x11160520
 }
 
 
-void TRndVFX::ShutDown() // FUNCTION: SHH 0x11160530
+void TRndVFX::ShutDown() // FUNCTION: SHH 0x11160530 // FUNCTION: SHH360 0x8297fb00
 {
 	TRndVFX* pFX = s_pFXList;
 
@@ -113,7 +113,7 @@ void TRndVFX::ShutDown() // FUNCTION: SHH 0x11160530
 }
 
 
-void TRndVFX::PrepareAllForRendering() // FUNCTION: SHH 0x11160590
+void TRndVFX::PrepareAllForRendering() // FUNCTION: SHH 0x11160590 // STUB: SHH360 0x8297fb98
 {
 	if (!TRndDisplayManager::DebugRenderModeEnabled(RND_DEBUGMODE_NOFULLSCREENFX))
 	{
@@ -138,7 +138,7 @@ void TRndVFX::PrepareAllForRendering() // FUNCTION: SHH 0x11160590
 
 
 
-void TRndVFXLink::Init() // FUNCTION: SHH 0x11160600
+void TRndVFXLink::Init() // FUNCTION: SHH 0x11160600 // FUNCTION: SHH360 0x8297f880
 {
 	ASSERT(s_pFXList==NULL);
 
@@ -154,7 +154,7 @@ void TRndVFXLink::Init() // FUNCTION: SHH 0x11160600
 }
 
 
-void TRndVFXLink::ShutDown() // FUNCTION: SHH 0x11160700
+void TRndVFXLink::ShutDown() // FUNCTION: SHH 0x11160700 // FUNCTION: SHH360 0x8297f950
 {
 	if (s_pFXList)
 	{
@@ -166,7 +166,7 @@ void TRndVFXLink::ShutDown() // FUNCTION: SHH 0x11160700
 }
 
 
-TRndVFXLink* TRndVFXLink::Alloc(TRndVFX* pFX) // FUNCTION: SHH 0x11160740
+TRndVFXLink* TRndVFXLink::Alloc(TRndVFX* pFX) // FUNCTION: SHH 0x11160740 // FUNCTION: SHH360 0x8297f998
 {
 	TCriticalSectionLocker lock(s_vfxListCriticalSection);
 
@@ -183,7 +183,7 @@ TRndVFXLink* TRndVFXLink::Alloc(TRndVFX* pFX) // FUNCTION: SHH 0x11160740
 }
 
 
-void TRndVFXLink::Free() // FUNCTION: SHH 0x111607f0
+void TRndVFXLink::Free() // FUNCTION: SHH 0x111607f0 // FUNCTION: SHH360 0x8297fa10
 {
 	m_pFX = NULL;
 	m_pNext = NULL;
@@ -198,4 +198,4 @@ void TRndVFXLink::Free() // FUNCTION: SHH 0x111607f0
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x11160960 ??_ETRndVFX@@UAEPAXI@Z
+// FUNCTION: SHH 0x11160960 ??_ETRndVFX@@UAEPAXI@Z // FUNCTION: SHH360 0x8297fa78

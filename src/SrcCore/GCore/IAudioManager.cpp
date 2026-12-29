@@ -21,13 +21,13 @@
 
 
 
-IAudioManager::IAudioManager() : mTriggeringItem(PLAYER) // FUNCTION: SHH 0x104b6850
+IAudioManager::IAudioManager() : mTriggeringItem(PLAYER) // FUNCTION: SHH 0x104b6850 // FUNCTION: SHH360 0x824f2c68
 {
 
 }
 
 
-void IAudioManager::Register(IAudio* pSound) // FUNCTION: SHH 0x104b68b0
+void IAudioManager::Register(IAudio* pSound) // FUNCTION: SHH 0x104b68b0 // FUNCTION: SHH360 0x824f3560
 {
 	int index;
 
@@ -40,7 +40,7 @@ void IAudioManager::Register(IAudio* pSound) // FUNCTION: SHH 0x104b68b0
 }
 
 
-void IAudioManager::UnRegister(IAudio* pSound) // FUNCTION: SHH 0x104b6960
+void IAudioManager::UnRegister(IAudio* pSound) // FUNCTION: SHH 0x104b6960 // FUNCTION: SHH360 0x824f2f90
 {
 	int index;
 
@@ -56,14 +56,14 @@ void IAudioManager::UnRegister(IAudio* pSound) // FUNCTION: SHH 0x104b6960
 }
 
 
-bool IAudioManager::IsRegistered(IAudio* pSound) // FUNCTION: SHH 0x104b6a10
+bool IAudioManager::IsRegistered(IAudio* pSound) // FUNCTION: SHH 0x104b6a10 // FUNCTION: SHH360 0x824f21a8
 {
 	int index;
 	return maSounds.FindItem(pSound, index);
 }
 
 
-void IAudioManager::Register(GSound* pSound) // FUNCTION: SHH 0x104b6a30
+void IAudioManager::Register(GSound* pSound) // FUNCTION: SHH 0x104b6a30 // STUB: SHH360 0x824f3620
 {
 	int index;
 
@@ -76,7 +76,7 @@ void IAudioManager::Register(GSound* pSound) // FUNCTION: SHH 0x104b6a30
 }
 
 
-void IAudioManager::UnRegister(GSound* pSound) // FUNCTION: SHH 0x104b6b30
+void IAudioManager::UnRegister(GSound* pSound) // FUNCTION: SHH 0x104b6b30 // FUNCTION: SHH360 0x824f3078
 {
 	int index;
 
@@ -92,14 +92,14 @@ void IAudioManager::UnRegister(GSound* pSound) // FUNCTION: SHH 0x104b6b30
 }
 
 
-bool IAudioManager::IsRegistered(GSound* pSound) // FUNCTION: SHH 0x104b6bf0
+bool IAudioManager::IsRegistered(GSound* pSound) // FUNCTION: SHH 0x104b6bf0 // FUNCTION: SHH360 0x824f21d8
 {
 	int index;
 	return maGSounds.FindItem(pSound, index);
 }
 
 
-void IAudioManager::Update(float fElapsed) // FUNCTION: SHH 0x104b6c20
+void IAudioManager::Update(float fElapsed) // FUNCTION: SHH 0x104b6c20 // FUNCTION: SHH360 0x824f22b8
 {
 	for (unsigned int i = 0; i < maSounds.Length(); i++)
 		maSounds[i]->UpdateTriggers(fElapsed);
@@ -108,19 +108,19 @@ void IAudioManager::Update(float fElapsed) // FUNCTION: SHH 0x104b6c20
 }
 
 
-void IAudioManager::OnMapLoad() // FUNCTION: SHH 0x104b6cd0
+void IAudioManager::OnMapLoad() // FUNCTION: SHH 0x104b6cd0 // FUNCTION: SHH360 0x824f2400
 {
 	for (unsigned int i = 0; i < maGSounds.Length(); i++)
 		maGSounds[i]->InvalidateHandle();
 }
 
 
-void IAudioManager::OnHeapReset() // FUNCTION: SHH 0x104b6d20
+void IAudioManager::OnHeapReset() // FUNCTION: SHH 0x104b6d20 // FUNCTION: SHH360 0x824f1ce8
 {
 }
 
 
-void IAudioManager::OnMapUnload() // FUNCTION: SHH 0x104b6d30
+void IAudioManager::OnMapUnload() // FUNCTION: SHH 0x104b6d30 // FUNCTION: SHH360 0x824f3160
 {
 
 
@@ -143,19 +143,19 @@ void IAudioManager::OnMapUnload() // FUNCTION: SHH 0x104b6d30
 }
 
 
-IAudioManager* IAudioManager::GetSingleton() // FUNCTION: SHH 0x104b6e20
+IAudioManager* IAudioManager::GetSingleton() // FUNCTION: SHH 0x104b6e20 // FUNCTION: SHH360 0x824f2ce8
 {
 	static IAudioManager* gpIAudioManager = new IAudioManager;
 	return gpIAudioManager;
 }
 
-bool IAudioManager::IsInBound(const TMatrix4& mat, TCollisionBound& bound) const // FUNCTION: SHH 0x104b6ec0
+bool IAudioManager::IsInBound(const TMatrix4& mat, TCollisionBound& bound) const // FUNCTION: SHH 0x104b6ec0 // FUNCTION: SHH360 0x824f1cf0
 {
 	return bound.ContainsWorldPoint(mat.GetTranslation());
 }
 
 
-bool IAudioManager::IsBoundTriggered(IAudioBound* pAudioBound) // FUNCTION: SHH 0x104b6ee0
+bool IAudioManager::IsBoundTriggered(IAudioBound* pAudioBound) // FUNCTION: SHH 0x104b6ee0 // FUNCTION: SHH360 0x824f1d00
 {
 	ASSERT(pAudioBound);
 	if (mTriggeringItem == NONE)
@@ -167,7 +167,7 @@ bool IAudioManager::IsBoundTriggered(IAudioBound* pAudioBound) // FUNCTION: SHH 
 }
 
 
-void IAudioManager::SetTriggeringItem(IAudioManager::TRIGGERINGITEM item) // FUNCTION: SHH 0x104b6f80
+void IAudioManager::SetTriggeringItem(IAudioManager::TRIGGERINGITEM item) // FUNCTION: SHH 0x104b6f80 // FUNCTION: SHH360 0x824f1d90
 {
 	mTriggeringItem = item;
 }
@@ -260,7 +260,7 @@ void IAudioManager::SetTriggeringItem(IAudioManager::TRIGGERINGITEM item) // FUN
 
 
 
-void IAudioManager::DisplayDebugInfo() // FUNCTION: SHH 0x104b6fa0
+void IAudioManager::DisplayDebugInfo() // FUNCTION: SHH 0x104b6fa0 // FUNCTION: SHH360 0x824f24b0
 {
 	for (unsigned int i = 0; i < maSounds.Length(); i++)
 
@@ -273,34 +273,34 @@ void IAudioManager::DisplayDebugInfo() // FUNCTION: SHH 0x104b6fa0
 struct IAudio;
 struct GSound;
 
-// FUNCTION: SHH 0x104b71f0 ??0?$TArray@PAUIAudio@@@@QAE@XZ
-// FUNCTION: SHH 0x104b7270 ??1?$TArray@PAUIAudio@@@@UAE@XZ
-// FUNCTION: SHH 0x104b7360 ?OnHeapSwitch@?$TArray@PAUIAudio@@@@UAEXXZ
-// FUNCTION: SHH 0x104b73a0 ?OnHeapReset@?$TArray@PAUIAudio@@@@UAEXXZ
-// FUNCTION: SHH 0x104b7460 ?Add@?$TArray@PAUIAudio@@@@QAEHABQAUIAudio@@@Z
-// FUNCTION: SHH 0x104b75c0 ?Remove@?$TArray@PAUIAudio@@@@QAE_NH@Z
-// FUNCTION: SHH 0x104b7630 ?FindItem@?$TArray@PAUIAudio@@@@QBE_NABQAUIAudio@@AAH@Z
-// FUNCTION: SHH 0x104b76a0 ??0?$TArray@PAUGSound@@@@QAE@XZ
-// FUNCTION: SHH 0x104b7720 ?OnHeapSwitch@?$TArray@PAUGSound@@@@UAEXXZ
-// FUNCTION: SHH 0x104b7760 ?OnHeapReset@?$TArray@PAUGSound@@@@UAEXXZ
-// FUNCTION: SHH 0x104b7820 ?Add@?$TArray@PAUGSound@@@@QAEHABQAUGSound@@@Z
-// FUNCTION: SHH 0x104b7980 ?Remove@?$TArray@PAUGSound@@@@QAE_NH@Z
-// FUNCTION: SHH 0x104b79f0 ?FindItem@?$TArray@PAUGSound@@@@QBE_NABQAUGSound@@AAH@Z
-// FUNCTION: SHH 0x104b7a60 ??_E?$TArray@PAUIAudio@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x104b7aa0 ??_G?$TArray@PAUGSound@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x104b7ae0 ??1?$TArray@PAUGSound@@@@UAE@XZ
-// FUNCTION: SHH 0x104b7bd0 ?At@?$TArray@PAUIAudio@@@@QAEAAPAUIAudio@@H@Z
-// FUNCTION: SHH 0x104b7cc0 ?Erase@?$TArray@PAUIAudio@@@@QAEXPAPAUIAudio@@0@Z
-// FUNCTION: SHH 0x104b7da0 ?Expand@?$TArray@PAUIAudio@@@@AAEXH@Z
-// FUNCTION: SHH 0x104b7e40 ?MoveToNewBuffer@?$TArray@PAUIAudio@@@@AAEXXZ
-// FUNCTION: SHH 0x104b7ef0 ?At@?$TArray@PAUGSound@@@@QAEAAPAUGSound@@H@Z
-// FUNCTION: SHH 0x104b7fe0 ?Erase@?$TArray@PAUGSound@@@@QAEXPAPAUGSound@@0@Z
-// FUNCTION: SHH 0x104b80c0 ?Expand@?$TArray@PAUGSound@@@@AAEXH@Z
-// FUNCTION: SHH 0x104b8160 ?MoveToNewBuffer@?$TArray@PAUGSound@@@@AAEXXZ
-// FUNCTION: SHH 0x104b8210 ?SetAllocLength@?$TArray@PAUIAudio@@@@QAEXH@Z
-// FUNCTION: SHH 0x104b83c0 ?Allocate@?$TArray@PAUIAudio@@@@CAPAPAUIAudio@@H@Z
-// FUNCTION: SHH 0x104b8410 ?SetAllocLength@?$TArray@PAUGSound@@@@QAEXH@Z
-// FUNCTION: SHH 0x104b85c0 ?Allocate@?$TArray@PAUGSound@@@@CAPAPAUGSound@@H@Z
+// FUNCTION: SHH 0x104b71f0 ??0?$TArray@PAUIAudio@@@@QAE@XZ // FUNCTION: SHH360 0x824f1d98
+// FUNCTION: SHH 0x104b7270 ??1?$TArray@PAUIAudio@@@@UAE@XZ // FUNCTION: SHH360 0x824f2568
+// FUNCTION: SHH 0x104b7360 ?OnHeapSwitch@?$TArray@PAUIAudio@@@@UAEXXZ // FUNCTION: SHH360 0x824f1df0
+// FUNCTION: SHH 0x104b73a0 ?OnHeapReset@?$TArray@PAUIAudio@@@@UAEXXZ // FUNCTION: SHH360 0x824f25e0
+// FUNCTION: SHH 0x104b7460 ?Add@?$TArray@PAUIAudio@@@@QAEHABQAUIAudio@@@Z // FUNCTION: SHH360 0x824f33a0
+// FUNCTION: SHH 0x104b75c0 ?Remove@?$TArray@PAUIAudio@@@@QAE_NH@Z // FUNCTION: SHH360 0x824f2d80
+// FUNCTION: SHH 0x104b7630 ?FindItem@?$TArray@PAUIAudio@@@@QBE_NABQAUIAudio@@AAH@Z // FUNCTION: SHH360 0x824f1e18
+// FUNCTION: SHH 0x104b76a0 ??0?$TArray@PAUGSound@@@@QAE@XZ // FUNCTION: SHH360 0x824f1e70
+// FUNCTION: SHH 0x104b7720 ?OnHeapSwitch@?$TArray@PAUGSound@@@@UAEXXZ // FUNCTION: SHH360 0x824f1ec8
+// FUNCTION: SHH 0x104b7760 ?OnHeapReset@?$TArray@PAUGSound@@@@UAEXXZ // FUNCTION: SHH360 0x824f26c0
+// FUNCTION: SHH 0x104b7820 ?Add@?$TArray@PAUGSound@@@@QAEHABQAUGSound@@@Z // FUNCTION: SHH360 0x824f3480
+// FUNCTION: SHH 0x104b7980 ?Remove@?$TArray@PAUGSound@@@@QAE_NH@Z // FUNCTION: SHH360 0x824f2de0
+// FUNCTION: SHH 0x104b79f0 ?FindItem@?$TArray@PAUGSound@@@@QBE_NABQAUGSound@@AAH@Z // FUNCTION: SHH360 0x824f1ef0
+// FUNCTION: SHH 0x104b7a60 ??_E?$TArray@PAUIAudio@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824f2728
+// FUNCTION: SHH 0x104b7aa0 ??_G?$TArray@PAUGSound@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824f2778
+// FUNCTION: SHH 0x104b7ae0 ??1?$TArray@PAUGSound@@@@UAE@XZ // FUNCTION: SHH360 0x824f2648
+// FUNCTION: SHH 0x104b7bd0 ?At@?$TArray@PAUIAudio@@@@QAEAAPAUIAudio@@H@Z // FUNCTION: SHH360 0x824f1f88
+// FUNCTION: SHH 0x104b7cc0 ?Erase@?$TArray@PAUIAudio@@@@QAEXPAPAUIAudio@@0@Z // FUNCTION: SHH360 0x824f27c8
+// FUNCTION: SHH 0x104b7da0 ?Expand@?$TArray@PAUIAudio@@@@AAEXH@Z // STUB: SHH360 0x824f2e40
+// FUNCTION: SHH 0x104b7e40 ?MoveToNewBuffer@?$TArray@PAUIAudio@@@@AAEXXZ // FUNCTION: SHH360 0x824f2870
+// FUNCTION: SHH 0x104b7ef0 ?At@?$TArray@PAUGSound@@@@QAEAAPAUGSound@@H@Z // FUNCTION: SHH360 0x824f2030
+// FUNCTION: SHH 0x104b7fe0 ?Erase@?$TArray@PAUGSound@@@@QAEXPAPAUGSound@@0@Z // FUNCTION: SHH360 0x824f2900
+// FUNCTION: SHH 0x104b80c0 ?Expand@?$TArray@PAUGSound@@@@AAEXH@Z // STUB: SHH360 0x824f2ee8
+// FUNCTION: SHH 0x104b8160 ?MoveToNewBuffer@?$TArray@PAUGSound@@@@AAEXXZ // FUNCTION: SHH360 0x824f29a8
+// FUNCTION: SHH 0x104b8210 ?SetAllocLength@?$TArray@PAUIAudio@@@@QAEXH@Z // FUNCTION: SHH360 0x824f2a38
+// FUNCTION: SHH 0x104b83c0 ?Allocate@?$TArray@PAUIAudio@@@@CAPAPAUIAudio@@H@Z // FUNCTION: SHH360 0x824f20b8
+// FUNCTION: SHH 0x104b8410 ?SetAllocLength@?$TArray@PAUGSound@@@@QAEXH@Z // FUNCTION: SHH360 0x824f2b50
+// FUNCTION: SHH 0x104b85c0 ?Allocate@?$TArray@PAUGSound@@@@CAPAPAUGSound@@H@Z // FUNCTION: SHH360 0x824f20e8
 
 template TArray<IAudio*>::TArray();
 template TArray<IAudio*>::~TArray();

@@ -72,7 +72,7 @@ TGameNetDebugServer* TGameNetDebugServer::s_pInstance;
 
 
 
-TGameNetDebugAttachedClient::TGameNetDebugAttachedClient(int nClientID, TGameNetDebugServer* pServer, net_tools::TSocket* pSocket) // FUNCTION: SHH 0x10205fe0
+TGameNetDebugAttachedClient::TGameNetDebugAttachedClient(int nClientID, TGameNetDebugServer* pServer, net_tools::TSocket* pSocket) // FUNCTION: SHH 0x10205fe0 // FUNCTION: SHH360 0x8230efb8
 : m_nAddr(0), m_pServer(pServer), m_pSocket(pSocket), m_nBufferPos(0), m_pBinaryStreamListener(NULL), m_pBinarySocket(NULL), m_pBinaryStream(NULL), m_nClientID(nClientID)
 {
 	m_pStream = new net_tools::TNetStream(pSocket, net_tools::MODE_Read);
@@ -96,7 +96,7 @@ TGameNetDebugAttachedClient::TGameNetDebugAttachedClient(int nClientID, TGameNet
 
 
 
-TGameNetDebugAttachedClient::~TGameNetDebugAttachedClient() // FUNCTION: SHH 0x10206230
+TGameNetDebugAttachedClient::~TGameNetDebugAttachedClient() // FUNCTION: SHH 0x10206230 // FUNCTION: SHH360 0x8230f108
 {
 	CloseClient();
 }
@@ -109,7 +109,7 @@ TGameNetDebugAttachedClient::~TGameNetDebugAttachedClient() // FUNCTION: SHH 0x1
 
 
 
-bool TGameNetDebugAttachedClient::IsStreamValid() const // FUNCTION: SHH 0x10206280
+bool TGameNetDebugAttachedClient::IsStreamValid() const // FUNCTION: SHH 0x10206280 // FUNCTION: SHH360 0x8230d608
 {
 	if (!m_pSocket || !m_pStream || !m_pSocket->IsOpen() || !m_pSocket->IsValid())
 		return false;
@@ -129,7 +129,7 @@ bool TGameNetDebugAttachedClient::IsStreamValid() const // FUNCTION: SHH 0x10206
 
 
 
-void TGameNetDebugAttachedClient::SendCommand(const char* szCmd) // FUNCTION: SHH 0x102062e0 // The recovered body still needs a completed retail byte comparison.
+void TGameNetDebugAttachedClient::SendCommand(const char* szCmd) // FUNCTION: SHH 0x102062e0 // The recovered body still needs a completed retail byte comparison. // FUNCTION: SHH360 0x8230d690
 {
 	if (IsStreamValid())
 	{
@@ -138,7 +138,7 @@ void TGameNetDebugAttachedClient::SendCommand(const char* szCmd) // FUNCTION: SH
 	}
 }
 
-void TGameNetDebugAttachedClient::SendData(const char* pData, unsigned int nLen) // FUNCTION: SHH 0x10206350
+void TGameNetDebugAttachedClient::SendData(const char* pData, unsigned int nLen) // FUNCTION: SHH 0x10206350 // FUNCTION: SHH360 0x8230d708
 {
 	if (IsStreamValid())
 		m_pStream->Write(pData, nLen);
@@ -154,7 +154,7 @@ void TGameNetDebugAttachedClient::SendData(const char* pData, unsigned int nLen)
 
 
 
-const net_tools::TIPEndPoint* TGameNetDebugAttachedClient::GetRemoteEndpoint() // FUNCTION: SHH 0x10206390 // The recovered body still needs a completed retail byte comparison.
+const net_tools::TIPEndPoint* TGameNetDebugAttachedClient::GetRemoteEndpoint() // FUNCTION: SHH 0x10206390 // The recovered body still needs a completed retail byte comparison. // FUNCTION: SHH360 0x8230d758
 {
 	if (m_pSocket)
 		return &m_pSocket->GetRemoteEndPoint();
@@ -170,7 +170,7 @@ const net_tools::TIPEndPoint* TGameNetDebugAttachedClient::GetRemoteEndpoint() /
 
 
 
-void TGameNetDebugAttachedClient::Update() // FUNCTION: SHH 0x102063c0
+void TGameNetDebugAttachedClient::Update() // FUNCTION: SHH 0x102063c0 // FUNCTION: SHH360 0x8230eb38
 {
 	if (m_pBinarySocket)
 	{
@@ -215,7 +215,7 @@ void TGameNetDebugAttachedClient::Update() // FUNCTION: SHH 0x102063c0
 
 
 
-void TGameNetDebugAttachedClient::CloseClient() // FUNCTION: SHH 0x10206540
+void TGameNetDebugAttachedClient::CloseClient() // FUNCTION: SHH 0x10206540 // FUNCTION: SHH360 0x8230d770
 {
 	net_tools::socket::Close(m_pSocket);
 	net_tools::socket::Close(m_pBinarySocket);
@@ -244,13 +244,13 @@ void TGameNetDebugAttachedClient::CloseClient() // FUNCTION: SHH 0x10206540
 
 
 
-void TGameNetDebugAttachedClient::FlushTextBuffer() // FUNCTION: SHH 0x10206650
+void TGameNetDebugAttachedClient::FlushTextBuffer() // FUNCTION: SHH 0x10206650 // FUNCTION: SHH360 0x8230d828
 {
 	MemSet(m_aInputBuffer, 0, sizeof(m_aInputBuffer));
 	m_nBufferPos = 0;
 }
 
-void TGameNetDebugAttachedClient::FlushBinaryBuffer() // FUNCTION: SHH 0x10206680
+void TGameNetDebugAttachedClient::FlushBinaryBuffer() // FUNCTION: SHH 0x10206680 // FUNCTION: SHH360 0x8230d868
 {
 	MemSet(m_aDataBuffer, 0, sizeof(m_aDataBuffer));
 	m_nDataBufferPos = 0;
@@ -258,7 +258,7 @@ void TGameNetDebugAttachedClient::FlushBinaryBuffer() // FUNCTION: SHH 0x1020668
 
 
 
-void TGameNetDebugAttachedClient::CheckForIncomingData_Binary() // FUNCTION: SHH 0x102066b0
+void TGameNetDebugAttachedClient::CheckForIncomingData_Binary() // FUNCTION: SHH 0x102066b0 // FUNCTION: SHH360 0x8230d8a8
 {
 	while (m_pBinarySocket->IsValid() && m_pBinaryStream->IsDataAvailable())
 	{
@@ -284,7 +284,7 @@ void TGameNetDebugAttachedClient::CheckForIncomingData_Binary() // FUNCTION: SHH
 
 
 
-void TGameNetDebugAttachedClient::CheckForIncomingData_Text() // FUNCTION: SHH 0x10206800
+void TGameNetDebugAttachedClient::CheckForIncomingData_Text() // FUNCTION: SHH 0x10206800 // FUNCTION: SHH360 0x8230e790
 {
 	while (m_pStream->IsDataAvailable())
 	{
@@ -355,18 +355,18 @@ void TGameNetDebugAttachedClient::CheckForIncomingData_Text() // FUNCTION: SHH 0
 
 
 
-void OnEndFrameCallback() // FUNCTION: SHH 0x10206a30
+void OnEndFrameCallback() // FUNCTION: SHH 0x10206a30 // STUB: SHH360 0x82310c00
 {
 }
 
 
-TGameNetDebugServer::TGameNetDebugServer() // FUNCTION: SHH 0x10206a40
+TGameNetDebugServer::TGameNetDebugServer() // FUNCTION: SHH 0x10206a40 // FUNCTION: SHH360 0x8230f140
 	: m_fTimeSinceHeartbeat(FLT_MAX), m_pClientListener(0), m_nNextClientID(1), m_nWaitFrames(0), m_pReloadingSector(0)
 {
 	TRndDeviceManager::AddEndFrameCallback(OnEndFrameCallback);
 }
 
-TGameNetDebugServer::~TGameNetDebugServer() // FUNCTION: SHH 0x10206b00
+TGameNetDebugServer::~TGameNetDebugServer() // FUNCTION: SHH 0x10206b00 // FUNCTION: SHH360 0x82310c68
 {
 	TRndDeviceManager::RemoveEndFrameCallback(OnEndFrameCallback);
 	KillAllClients();
@@ -377,7 +377,7 @@ TGameNetDebugServer::~TGameNetDebugServer() // FUNCTION: SHH 0x10206b00
 
 
 
-bool TGameNetDebugServer::Init(int nPort) // FUNCTION: SHH 0x10206bc0
+bool TGameNetDebugServer::Init(int nPort) // FUNCTION: SHH 0x10206bc0 // FUNCTION: SHH360 0x8230d9a0
 {
 	if (m_pClientListener)
 		return true;
@@ -409,7 +409,7 @@ bool TGameNetDebugServer::Init(int nPort) // FUNCTION: SHH 0x10206bc0
 
 
 
-void TGameNetDebugServer::Shutdown() // FUNCTION: SHH 0x10206c70
+void TGameNetDebugServer::Shutdown() // FUNCTION: SHH 0x10206c70 // FUNCTION: SHH360 0x82310e00
 {
 	delete s_pInstance;
 	s_pInstance = 0;
@@ -423,7 +423,7 @@ void TGameNetDebugServer::Shutdown() // FUNCTION: SHH 0x10206c70
 
 
 
-void TGameNetDebugServer::Update(float fElapsed) // FUNCTION: SHH 0x10206cd0
+void TGameNetDebugServer::Update(float fElapsed) // FUNCTION: SHH 0x10206cd0 // FUNCTION: SHH360 0x82310e58
 {
 	if (!m_pClientListener)
 		return;
@@ -446,7 +446,7 @@ void TGameNetDebugServer::Update(float fElapsed) // FUNCTION: SHH 0x10206cd0
 
 
 
-void TGameNetDebugServer::SendHeartbeat() // FUNCTION: SHH 0x10206d60
+void TGameNetDebugServer::SendHeartbeat() // FUNCTION: SHH 0x10206d60 // FUNCTION: SHH360 0x8230df68
 {
 	static char szHeartbeat[256];
 
@@ -476,7 +476,7 @@ void TGameNetDebugServer::SendHeartbeat() // FUNCTION: SHH 0x10206d60
 
 
 
-void TGameNetDebugServer::CheckForNewClients() // FUNCTION: SHH 0x10206e20
+void TGameNetDebugServer::CheckForNewClients() // FUNCTION: SHH 0x10206e20 // FUNCTION: SHH360 0x8230f1e8
 {
 	while (m_pClientListener->IsPending())
 	{
@@ -494,7 +494,7 @@ void TGameNetDebugServer::CheckForNewClients() // FUNCTION: SHH 0x10206e20
 
 
 
-void TGameNetDebugServer::UpdateAttachedClients() // FUNCTION: SHH 0x10206f00
+void TGameNetDebugServer::UpdateAttachedClients() // FUNCTION: SHH 0x10206f00 // FUNCTION: SHH360 0x82310d30
 {
 	TNodeS_<TGameNetDebugAttachedClient*>* pNode = m_dAttachedClients.GetHead();
 	while (pNode)
@@ -529,7 +529,7 @@ void TGameNetDebugServer::UpdateAttachedClients() // FUNCTION: SHH 0x10206f00
 
 
 
-void TGameNetDebugServer::KillAllClients() // FUNCTION: SHH 0x10206f70
+void TGameNetDebugServer::KillAllClients() // FUNCTION: SHH 0x10206f70 // FUNCTION: SHH360 0x8230f540
 {
 	TNodeS_<TGameNetDebugAttachedClient*>* pNode = m_dAttachedClients.GetHead();
 	while (pNode)
@@ -543,7 +543,7 @@ void TGameNetDebugServer::KillAllClients() // FUNCTION: SHH 0x10206f70
 
 
 
-void TGameNetDebugServer::KillClient(TGameNetDebugAttachedClient* pClient) // FUNCTION: SHH 0x10206fb0
+void TGameNetDebugServer::KillClient(TGameNetDebugAttachedClient* pClient) // FUNCTION: SHH 0x10206fb0 // FUNCTION: SHH360 0x8230f318
 {
 	if (!pClient)
 		return;
@@ -582,7 +582,7 @@ void TGameNetDebugServer::KillClient(TGameNetDebugAttachedClient* pClient) // FU
 
 
 
-void TGameNetDebugServer::ProcessClientCommands(TGameNetDebugAttachedClient* pClient) // FUNCTION: SHH 0x10207070
+void TGameNetDebugServer::ProcessClientCommands(TGameNetDebugAttachedClient* pClient) // FUNCTION: SHH 0x10207070 // FUNCTION: SHH360 0x82310898
 {
 	TSList<TString>& dCmds = pClient->GetQueuedCommands();
 
@@ -624,7 +624,7 @@ void TGameNetDebugServer::ProcessClientCommands(TGameNetDebugAttachedClient* pCl
 
 
 
-bool TGameNetDebugServer::IsKillCommand(TString& cmd) const // FUNCTION: SHH 0x102071a0
+bool TGameNetDebugServer::IsKillCommand(TString& cmd) const // FUNCTION: SHH 0x102071a0 // FUNCTION: SHH360 0x8230da30
 {
 
 
@@ -645,7 +645,7 @@ bool TGameNetDebugServer::IsKillCommand(TString& cmd) const // FUNCTION: SHH 0x1
 #include "../../Slayer/StdAudio/Compat/TSoundAPI.h"
 #include "../../Slayer/StdAudio/Lib/Common/StdAudioReverbFree.h"
 
-bool TGameNetDebugServer::ProcessInternalCommand(TGameNetDebugAttachedClient* pClient, const TString& cmd) // FUNCTION: SHH 0x10207230 // MATCH-PENDING: R17, one code-free statement (line 852) at X360 _d lines 849-852 (no code there; owner ruling 2026-12-11)
+bool TGameNetDebugServer::ProcessInternalCommand(TGameNetDebugAttachedClient* pClient, const TString& cmd) // FUNCTION: SHH 0x10207230 // MATCH-PENDING: R17, one code-free statement (line 852) at X360 _d lines 849-852 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x8230f590
 {
 	static TArray<TString> dTokens;
 
@@ -974,7 +974,7 @@ bool TGameNetDebugServer::ProcessInternalCommand(TGameNetDebugAttachedClient* pC
 
 
 
-void TGameNetDebugServer::UnpackMatrix(const TString& s1, const TString& s2, const TString& s3, const TString& s4, const TString& s5, const TString& s6, TMatrix4& m) // FUNCTION: SHH 0x10208360
+void TGameNetDebugServer::UnpackMatrix(const TString& s1, const TString& s2, const TString& s3, const TString& s4, const TString& s5, const TString& s6, TMatrix4& m) // FUNCTION: SHH 0x10208360 // FUNCTION: SHH360 0x8230e098
 {
 	TMatrix4 mTemp(true);
 	TVector vAxis(AToF(*s1), AToF(*s2), AToF(*s3));
@@ -1004,7 +1004,7 @@ void TGameNetDebugServer::UnpackMatrix(const TString& s1, const TString& s2, con
 
 
 
-void TGameNetDebugServer::HandleRendererComplete() // FUNCTION: SHH 0x102085b0
+void TGameNetDebugServer::HandleRendererComplete() // FUNCTION: SHH 0x102085b0 // STUB: SHH360 0x823109f0
 {
 }
 
@@ -1052,7 +1052,7 @@ void TGameNetDebugServer::HandleRendererComplete() // FUNCTION: SHH 0x102085b0
 
 
 
-bool TGameNetDebugServer::AssetRequiresPreparation(const TString& assetName) // FUNCTION: SHH 0x102085c0
+bool TGameNetDebugServer::AssetRequiresPreparation(const TString& assetName) // FUNCTION: SHH 0x102085c0 // FUNCTION: SHH360 0x8230ec68
 {
 	TResource_Base* pRes = GetAssetResource(assetName);
 	if (!pRes)
@@ -1076,7 +1076,7 @@ bool TGameNetDebugServer::AssetRequiresPreparation(const TString& assetName) // 
 
 
 
-void TGameNetDebugServer::PrepareForAssetReload(const TString& assetName) // FUNCTION: SHH 0x10208610
+void TGameNetDebugServer::PrepareForAssetReload(const TString& assetName) // FUNCTION: SHH 0x10208610 // STUB: SHH360 0x8230ecb0
 {
 	TResource_Base* pRes = GetAssetResource(assetName);
 	if (!pRes)
@@ -1122,7 +1122,7 @@ void TGameNetDebugServer::PrepareForAssetReload(const TString& assetName) // FUN
 
 
 
-void TGameNetDebugServer::HandleResourceLoadComplete(TResource_Base* pRes) // FUNCTION: SHH 0x10208820
+void TGameNetDebugServer::HandleResourceLoadComplete(TResource_Base* pRes) // FUNCTION: SHH 0x10208820 // FUNCTION: SHH360 0x8230e1e0
 {
 	if (!pRes)
 		return;
@@ -1158,7 +1158,7 @@ void TGameNetDebugServer::HandleResourceLoadComplete(TResource_Base* pRes) // FU
 
 
 
-TResource_Base* TGameNetDebugServer::GetAssetResource(const TString& assetName) // FUNCTION: SHH 0x102088d0
+TResource_Base* TGameNetDebugServer::GetAssetResource(const TString& assetName) // FUNCTION: SHH 0x102088d0 // FUNCTION: SHH360 0x8230e950
 {
 	int assetType = GetAssetType(assetName);
 	if (assetType == -1)
@@ -1182,7 +1182,7 @@ TResource_Base* TGameNetDebugServer::GetAssetResource(const TString& assetName) 
 
 
 
-int TGameNetDebugServer::GetAssetType(const TString& assetName) // FUNCTION: SHH 0x102089c0
+int TGameNetDebugServer::GetAssetType(const TString& assetName) // FUNCTION: SHH 0x102089c0 // FUNCTION: SHH360 0x8230e288
 {
 	int type = -1;
 	if (StrIStr(assetName.GetBufPtr(), "syt"))
@@ -1218,9 +1218,9 @@ int TGameNetDebugServer::GetAssetType(const TString& assetName) // FUNCTION: SHH
 
 
 
-// FUNCTION: SHH 0x10209db0 ?Allocate@?$TResource@UTRndModel@@@@QAE_NW4RESOURCETYPE@@@Z
-// FUNCTION: SHH 0x10209f90 ??0TResource_Base@@QAE@XZ
-void TGameNetDebugServer::ReloadAsset(const TString& assetName) // FUNCTION: SHH 0x10208aa0
+// FUNCTION: SHH 0x10209db0 ?Allocate@?$TResource@UTRndModel@@@@QAE_NW4RESOURCETYPE@@@Z // STUB: SHH360 0x8230e3a0
+// FUNCTION: SHH 0x10209f90 ??0TResource_Base@@QAE@XZ // FUNCTION: SHH360 0x8230dee0
+void TGameNetDebugServer::ReloadAsset(const TString& assetName) // FUNCTION: SHH 0x10208aa0 // FUNCTION: SHH360 0x823104d8
 {
 	TString sResName(assetName);
 	TString sExt(sResName);
@@ -1374,7 +1374,7 @@ void TGameNetDebugServer::ReloadAsset(const TString& assetName) // FUNCTION: SHH
 
 
 
-void TGameNetDebugServer::ReloadResource(TResource_Base* pRes, const TString& sResName) // FUNCTION: SHH 0x10208f80
+void TGameNetDebugServer::ReloadResource(TResource_Base* pRes, const TString& sResName) // FUNCTION: SHH 0x10208f80 // STUB: SHH360 0x8230dac0
 {
 	int type = pRes->GetType();
 	unsigned int nLocks = pRes->m_lockCount;
@@ -1401,7 +1401,7 @@ void TGameNetDebugServer::ReloadResource(TResource_Base* pRes, const TString& sR
 
 
 
-void TGameNetDebugServer::ReloadParticleOwners(TResource_Base* pResBase, const TString& sResName) // FUNCTION: SHH 0x10209040
+void TGameNetDebugServer::ReloadParticleOwners(TResource_Base* pResBase, const TString& sResName) // FUNCTION: SHH 0x10209040 // FUNCTION: SHH360 0x8230f3c8
 {
 	static TArray<IInstancePtr<IObject> > dParticleOwners;
 	dParticleOwners.Clear();
@@ -1420,21 +1420,21 @@ void TGameNetDebugServer::ReloadParticleOwners(TResource_Base* pResBase, const T
 
 
 
-// FUNCTION: SHH 0x1020a190 ?Remove@?$TSList@UTString@@@@QAE?AUiterator@1@U21@@Z
+// FUNCTION: SHH 0x1020a190 ?Remove@?$TSList@UTString@@@@QAE?AUiterator@1@U21@@Z // FUNCTION: SHH360 0x8230ea88
 template TSList<TString>::iterator TSList<TString>::Remove(TSList<TString>::iterator);
-// FUNCTION: SHH 0x1020a400 ?Remove@?$TSList@PAUTGameNetDebugAttachedClient@@@@QAE?AUiterator@1@U21@@Z
+// FUNCTION: SHH 0x1020a400 ?Remove@?$TSList@PAUTGameNetDebugAttachedClient@@@@QAE?AUiterator@1@U21@@Z // FUNCTION: SHH360 0x8230e5c8
 template TSList<TGameNetDebugAttachedClient*>::iterator TSList<TGameNetDebugAttachedClient*>::Remove(TSList<TGameNetDebugAttachedClient*>::iterator);
 
-// FUNCTION: SHH 0x1020a0c0 ??1?$TSList@UTString@@@@QAE@XZ
-// FUNCTION: SHH 0x1020a0e0 ?Clear@?$TSList@UTString@@@@QAEXXZ
-// FUNCTION: SHH 0x1020a2e0 ?PushBack@?$TSList@UTString@@@@QAEXABUTString@@@Z
-// FUNCTION: SHH 0x1020a5a0 ??0?$TArray@U?$IInstancePtr@UIObject@@@@@@QAE@XZ
-// FUNCTION: SHH 0x1020a620 ?Clear@?$TArray@U?$IInstancePtr@UIObject@@@@@@QAEXXZ
-// FUNCTION: SHH 0x1020a6e0 ?OnHeapSwitch@?$TArray@U?$IInstancePtr@UIObject@@@@@@UAEXXZ
-// FUNCTION: SHH 0x1020a720 ?OnHeapReset@?$TArray@U?$IInstancePtr@UIObject@@@@@@UAEXXZ
-// FUNCTION: SHH 0x1020a820 ??$rtti_cast@UIMesh@@@@YAPAUIMesh@@PAUTRTTI@@@Z
-// FUNCTION: SHH 0x1020a890 ??_G?$TArray@U?$IInstancePtr@UIObject@@@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1020a8d0 ??1?$TArray@U?$IInstancePtr@UIObject@@@@@@UAE@XZ
+// FUNCTION: SHH 0x1020a0c0 ??1?$TSList@UTString@@@@QAE@XZ // FUNCTION: SHH360 0x8230ee38
+// FUNCTION: SHH 0x1020a0e0 ?Clear@?$TSList@UTString@@@@QAEXXZ // FUNCTION: SHH360 0x8230ea08
+// FUNCTION: SHH 0x1020a2e0 ?PushBack@?$TSList@UTString@@@@QAEXABUTString@@@Z // FUNCTION: SHH360 0x8230e538
+// FUNCTION: SHH 0x1020a5a0 ??0?$TArray@U?$IInstancePtr@UIObject@@@@@@QAE@XZ // FUNCTION: SHH360 0x8230dc28
+// FUNCTION: SHH 0x1020a620 ?Clear@?$TArray@U?$IInstancePtr@UIObject@@@@@@QAEXXZ // FUNCTION: SHH360 0x8230eeb8
+// FUNCTION: SHH 0x1020a6e0 ?OnHeapSwitch@?$TArray@U?$IInstancePtr@UIObject@@@@@@UAEXXZ // FUNCTION: SHH360 0x8230dc80
+// FUNCTION: SHH 0x1020a720 ?OnHeapReset@?$TArray@U?$IInstancePtr@UIObject@@@@@@UAEXXZ // FUNCTION: SHH360 0x8230ef00
+// FUNCTION: SHH 0x1020a820 ??$rtti_cast@UIMesh@@@@YAPAUIMesh@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8230e660
+// FUNCTION: SHH 0x1020a890 ??_G?$TArray@U?$IInstancePtr@UIObject@@@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8230ef68
+// FUNCTION: SHH 0x1020a8d0 ??1?$TArray@U?$IInstancePtr@UIObject@@@@@@UAE@XZ // FUNCTION: SHH360 0x8230ee40
 
 template TSList<TString>::~TSList();
 template void TSList<TString>::Clear();
@@ -1445,9 +1445,9 @@ template void TArray<IInstancePtr<IObject> >::OnHeapSwitch();
 template void TArray<IInstancePtr<IObject> >::OnHeapReset();
 template IMesh* rtti_cast<IMesh>(TRTTI*);
 template TArray<IInstancePtr<IObject> >::~TArray();
-// FUNCTION: SHH 0x1020a3e0 ??1?$TSList@PAUTGameNetDebugAttachedClient@@@@QAE@XZ
+// FUNCTION: SHH 0x1020a3e0 ??1?$TSList@PAUTGameNetDebugAttachedClient@@@@QAE@XZ // FUNCTION: SHH360 0x8230e5c0
 template TSList<TGameNetDebugAttachedClient*>::~TSList();
-// FUNCTION: SHH 0x1020a510 ?PushBack@?$TSList@PAUTGameNetDebugAttachedClient@@@@QAEXABQAUTGameNetDebugAttachedClient@@@Z
+// FUNCTION: SHH 0x1020a510 ?PushBack@?$TSList@PAUTGameNetDebugAttachedClient@@@@QAEXABQAUTGameNetDebugAttachedClient@@@Z // FUNCTION: SHH360 0x8230dbb0
 template void TSList<TGameNetDebugAttachedClient*>::PushBack(TGameNetDebugAttachedClient* const&);
-// FUNCTION: SHH 0x1020aa00 ?Clear@?$TSList@PAUTGameNetDebugAttachedClient@@@@QAEXXZ
+// FUNCTION: SHH 0x1020aa00 ?Clear@?$TSList@PAUTGameNetDebugAttachedClient@@@@QAEXXZ // FUNCTION: SHH360 0x8230dda0
 template void TSList<TGameNetDebugAttachedClient*>::Clear();

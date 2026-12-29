@@ -18,7 +18,7 @@ public:
 	int bufidx;
 };
 
-inline float allpass::process(float input) // FUNCTION: SHH 0x10c76ee0
+inline float allpass::process(float input) // FUNCTION: SHH 0x10c76ee0 // FUNCTION: SHH360 0x82be7ce8
 {
 	float bufout = buffer[bufidx];
 

@@ -34,7 +34,7 @@
 
 
 
-void TAISensorNeedlerRetreatPosition::InitSensor(EAISensorType eSensorType, TAI* pAI) // FUNCTION: SHH 0x10dfc720
+void TAISensorNeedlerRetreatPosition::InitSensor(EAISensorType eSensorType, TAI* pAI) // FUNCTION: SHH 0x10dfc720 // FUNCTION: SHH360 0x82b0c8a8
 {
 	Parent::InitSensor(eSensorType, pAI);
 	m_fDesiredRetreatDistance = 240.0f;
@@ -51,7 +51,7 @@ void TAISensorNeedlerRetreatPosition::InitSensor(EAISensorType eSensorType, TAI*
 
 
 
-bool TAISensorNeedlerRetreatPosition::UpdateSensor() // FUNCTION: SHH 0x10dfc760
+bool TAISensorNeedlerRetreatPosition::UpdateSensor() // FUNCTION: SHH 0x10dfc760 // STUB: SHH360 0x82b0c8f8
 {
 
 
@@ -163,7 +163,7 @@ bool TAISensorNeedlerRetreatPosition::UpdateSensor() // FUNCTION: SHH 0x10dfc760
 
 
 
-void TAISensorNeedlerRetreatPosition::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10dfd260
+void TAISensorNeedlerRetreatPosition::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10dfd260 // FUNCTION: SHH360 0x82b0cd38
 {
 	Parent::NotifyDatabaseRefreshed();
 

@@ -4,14 +4,14 @@
 struct TRndLight;
 struct IPointSpawnPlayer;
 // include: c:\slayer\PC\Slayer\StdOS
-// FUNCTION: SHH 0x10cd1a70 ?Contains@?$TArray@PAUTRndLight@@@@QBE_NABQAUTRndLight@@@Z
-// FUNCTION: SHH 0x10cd1ad0 ?Clear@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@QAEXXZ
+// FUNCTION: SHH 0x10cd1a70 ?Contains@?$TArray@PAUTRndLight@@@@QBE_NABQAUTRndLight@@@Z // STUB: SHH360 0x82a385c0
+// FUNCTION: SHH 0x10cd1ad0 ?Clear@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@QAEXXZ // STUB: SHH360 0x82a3ab40
 // FUNCTION: SHH 0x10cd1b60 ??0?$TArray@PAUIPointSpawnPlayer@@@@QAE@XZ
 // FUNCTION: SHH 0x10cd1be0 ??1?$TArray@PAUIPointSpawnPlayer@@@@UAE@XZ
 // FUNCTION: SHH 0x10cd1cd0 ?OnHeapSwitch@?$TArray@PAUIPointSpawnPlayer@@@@UAEXXZ
 // FUNCTION: SHH 0x10cd1d10 ?OnHeapReset@?$TArray@PAUIPointSpawnPlayer@@@@UAEXXZ
 // FUNCTION: SHH 0x10cd1f20 ??_G?$TArray@PAUIPointSpawnPlayer@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10cd1f60 ??$Destroy@PAUTSwarmBone@TSwarmAttachmentManager@@@opt@@YAXPAUTSwarmBone@TSwarmAttachmentManager@@0@Z
+// FUNCTION: SHH 0x10cd1f60 ??$Destroy@PAUTSwarmBone@TSwarmAttachmentManager@@@opt@@YAXPAUTSwarmBone@TSwarmAttachmentManager@@0@Z // STUB: SHH360 0x82a3a3c8
 // FUNCTION: SHH 0x10cd1fd0 ?At@?$TArray@PAUIPointSpawnPlayer@@@@QAEAAPAUIPointSpawnPlayer@@H@Z
 
 template bool TArray<TRndLight*>::Contains(TRndLight* const&)const ;
@@ -23,37 +23,37 @@ template void TArray<IPointSpawnPlayer*>::OnHeapReset();
 template void opt::Destroy<TSwarmAttachmentManager::TSwarmBone*>(TSwarmAttachmentManager::TSwarmBone*, TSwarmAttachmentManager::TSwarmBone*);
 template IPointSpawnPlayer*& TArray<IPointSpawnPlayer*>::At(int);
 
-void IAlex::RenderReticle() // FUNCTION: SHH 0x10ccca90
+void IAlex::RenderReticle() // FUNCTION: SHH 0x10ccca90 // STUB: SHH360 0x82a37b20
 {
 }
 
-void IAlex::XML_ConstructDefaults() // FUNCTION: SHH 0x10cd18b0
+void IAlex::XML_ConstructDefaults() // FUNCTION: SHH 0x10cd18b0 // STUB: SHH360 0x82a38838
 {
 }
 
-void IAlex::Replace_Mesh(int meshIndex) // FUNCTION: SHH 0x10cc9940
+void IAlex::Replace_Mesh(int meshIndex) // FUNCTION: SHH 0x10cc9940 // STUB: SHH360 0x82a37ab0
 {
 }
 
-bool IAlex::Load_Mesh() // FUNCTION: SHH 0x10cc9920
+bool IAlex::Load_Mesh() // FUNCTION: SHH 0x10cc9920 // STUB: SHH360 0x82a37aa8
 {
 	bool unk1 = ICharacter::Load_Mesh();
 	return unk1;
 }
 
-bool IAlex::InitFlashlight() // FUNCTION: SHH 0x10ccc700
+bool IAlex::InitFlashlight() // FUNCTION: SHH 0x10ccc700 // STUB: SHH360 0x82a37ab8
 {
 	m_LightFlashlight.Init();
 	return true;
 }
 
-bool IAlex::Reaction_Call(const TEventParams_Bump* params, TAttackCollision& data, scripting::TSequence** ppSequence) // FUNCTION: SHH 0x10cce780
+bool IAlex::Reaction_Call(const TEventParams_Bump* params, TAttackCollision& data, scripting::TSequence** ppSequence) // FUNCTION: SHH 0x10cce780 // STUB: SHH360 0x82a383d8
 {
 	bool unk1 = ICharacterSilentHill::Reaction_Call(params, data, ppSequence);
 	return unk1;
 }
 
-void IAlex::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x10ccc790
+void IAlex::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x10ccc790 // STUB: SHH360 0x82a37ae0
 {
 	ICharacter::RenderSetup(params);
 	RenderReticle();
@@ -65,7 +65,7 @@ void IAlex::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x10ccc790
 #include "../../SrcCore/GCore/GObjects/IMessenger.h"
 int IAlex::m_sCostumeIndex = 0; // GLOBAL: SHH 0x11de6480
 #include "../../Slayer/Engine/eGraphics/Geometry/rndModel.h"
-IAlex::IAlex() // FUNCTION: SHH 0x10cc90d0
+IAlex::IAlex() // FUNCTION: SHH 0x10cc90d0 // STUB: SHH360 0x82a38630
 	: m_bSecondaryModelSet(false), m_bTertiaryModelSet(false), m_pInvestigationBound(0), m_pModelMemoryPool(0), m_bArtistFlashlightMode(false),
 	  m_additionalHeadPitchDeg(0.0f), m_additionalHeadPitchDegOrig(0.0f), m_additionalHeadYawDeg(0.0f), m_additionalHeadYawDegOrig(0.0f),
 	  m_additionalHeadCountdown(0.0f), m_additionalHeadCountdownOrig(0.0f), unk2378(false), unk2379(false), unk237A(false), unk237B(false), unk237C(false)
@@ -74,7 +74,7 @@ IAlex::IAlex() // FUNCTION: SHH 0x10cc90d0
 	m_UseHiResShadows = true;
 	m_pSwarmAttachmentManager = new TSwarmAttachmentManager(GetID());
 }
-IAlex::~IAlex() // FUNCTION: SHH 0x10cc9310
+IAlex::~IAlex() // FUNCTION: SHH 0x10cc9310 // STUB: SHH360 0x82a3a1e0
 {
 	delete m_pModelMemoryPool;
 	m_pModelMemoryPool = 0;
@@ -97,7 +97,7 @@ IAlex::~IAlex() // FUNCTION: SHH 0x10cc9310
 #include "../../SrcCore/GCore/GObjects/TWeaponManager.h"
 #include "../../Slayer/StdGlobal/StdSlayEdStreamingCache.h"
 #include "../../SrcCore/GCore/GObjects/GO.h"
-void IAlex::PreCache() // FUNCTION: SHH 0x10cc94d0
+void IAlex::PreCache() // FUNCTION: SHH 0x10cc94d0 // STUB: SHH360 0x82a3ac00
 {
 	ICharacter::PreCache();
 
@@ -151,7 +151,7 @@ void IAlex::PreCache() // FUNCTION: SHH 0x10cc94d0
 #include "../../SrcCore/GCore/GObjects/CharacterInventory.h"
 #include "../../SrcCore/GScriptCore/ScriptCharacter.h"
 
-bool IAlex::Init() // FUNCTION: SHH 0x10cc96d0
+bool IAlex::Init() // FUNCTION: SHH 0x10cc96d0 // STUB: SHH360 0x82a38a40
 {
 	if (!ICharacterSilentHill::Init())
 		return false;
@@ -189,7 +189,7 @@ bool IAlex::Init() // FUNCTION: SHH 0x10cc96d0
 	return true;
 }
 
-void IAlex::LoadCostume() // FUNCTION: SHH 0x10cc9950
+void IAlex::LoadCostume() // FUNCTION: SHH 0x10cc9950 // STUB: SHH360 0x82a39910
 {
 	if (m_sCostumeIndex == 0)
 	{
@@ -209,7 +209,7 @@ void IAlex::LoadCostume() // FUNCTION: SHH 0x10cc9950
 	m_pCostumeModel->CreateFromTemplate(pTemplate, 0);
 }
 
-void IAlex::ReplaceModelWithCostume() // FUNCTION: SHH 0x10cc9b00
+void IAlex::ReplaceModelWithCostume() // FUNCTION: SHH 0x10cc9b00 // STUB: SHH360 0x82a38c00
 {
 	if (m_sCostumeIndex == 0)
 		return;
@@ -239,7 +239,7 @@ void IAlex::ReplaceModelWithCostume() // FUNCTION: SHH 0x10cc9b00
 }
 
 static inline TEInterface* IEngine() { return IStandard->base.pIF; }
-void IAlex::LoadPickupsFromRelaunch() // FUNCTION: SHH 0x10cccaa0
+void IAlex::LoadPickupsFromRelaunch() // FUNCTION: SHH 0x10cccaa0 // STUB: SHH360 0x82a3a448
 {
 	TString& savedPickups = IEngine()->pStaticParams->savedPickups;
 	if (savedPickups.IsEmpty())
@@ -282,7 +282,7 @@ void IAlex::LoadPickupsFromRelaunch() // FUNCTION: SHH 0x10cccaa0
 	Inventory()->IsLoading(false);
 }
 
-void IAlex::UpgradePickupsFromRelaunch() // FUNCTION: SHH 0x10ccce70
+void IAlex::UpgradePickupsFromRelaunch() // FUNCTION: SHH 0x10ccce70 // STUB: SHH360 0x82a37b28
 {
 	if (Inventory()->FindByName("ceremonialdagger"))
 		m_script->Weapon_Upgrade("largeknife", "ceremonialdagger");
@@ -298,7 +298,7 @@ void IAlex::UpgradePickupsFromRelaunch() // FUNCTION: SHH 0x10ccce70
 		m_script->Weapon_Upgrade("rifle", "upgrade_rifle");
 }
 
-bool IAlex::PrecachePickupsFromRelaunch() // FUNCTION: SHH 0x10ccd0e0
+bool IAlex::PrecachePickupsFromRelaunch() // FUNCTION: SHH 0x10ccd0e0 // STUB: SHH360 0x82a3a828
 {
 	if (!IEngine()->pStaticParams)
 		return false;
@@ -319,7 +319,7 @@ bool IAlex::PrecachePickupsFromRelaunch() // FUNCTION: SHH 0x10ccd0e0
 	return true;
 }
 
-void IAlex::XML_Serialize(InstanceTemplates::TXMLPropertyTemplate& t) // FUNCTION: SHH 0x10ccd380
+void IAlex::XML_Serialize(InstanceTemplates::TXMLPropertyTemplate& t) // FUNCTION: SHH 0x10ccd380 // STUB: SHH360 0x82a3c670
 {
 	IObject::XML_Serialize(t);
 	t.GetFormattter().XML_Element("Flashlight", m_LightFlashlight, 0, "id");
@@ -399,7 +399,7 @@ void IAlex::XML_Serialize(InstanceTemplates::TXMLPropertyTemplate& t) // FUNCTIO
 #include "../../SrcCore/GCore/VariableDefinition.h"
 #include "../GScript_SilentHill/SHV_ScriptMessage.h"
 
-void IAlex::InitInLevel() // FUNCTION: SHH 0x10cc9da0
+void IAlex::InitInLevel() // FUNCTION: SHH 0x10cc9da0 // STUB: SHH360 0x82a3ada0
 {
 	if (m_dLightEffects.IsEmpty())
 	{
@@ -621,7 +621,7 @@ void IAlex::InitInLevel() // FUNCTION: SHH 0x10cc9da0
 #include "../../SrcCore/GCore/GObjects/TargetFinder.h"
 #include "../../SrcCore/GCore/ScriptSequenceEditor.h"
 #include "SHV_TSilentHillLoadSaveInterface.h"
-void IAlex::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEvent, unsigned int flags) // FUNCTION: SHH 0x10ccb830
+void IAlex::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEvent, unsigned int flags) // FUNCTION: SHH 0x10ccb830 // STUB: SHH360 0x82a3bd38
 {
 	if (eEvent == MAPEVENT_Unload)
 	{
@@ -763,7 +763,7 @@ void IAlex::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEven
 
 
 
-void IAlex::AddLightEffectToFlashlight() // FUNCTION: SHH 0x10ccc720
+void IAlex::AddLightEffectToFlashlight() // FUNCTION: SHH 0x10ccc720 // STUB: SHH360 0x82a39a60
 {
 	m_LightFlashlight.ClearSourceLightEffect();
 
@@ -915,7 +915,7 @@ void IAlex::AddLightEffectToFlashlight() // FUNCTION: SHH 0x10ccc720
 #include <dinput.h>
 #include "../../SrcCore/GCore/GameExec.h"
 
-void IAlex::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ccc7c0
+void IAlex::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ccc7c0 // STUB: SHH360 0x82a39ad0
 {
 
 
@@ -974,7 +974,7 @@ void IAlex::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ccc7c0
 		}
 	}
 }
-void IAlex::ReceiveMessage(TTriggerMessage* pMessage) // FUNCTION: SHH 0x10ccd270
+void IAlex::ReceiveMessage(TTriggerMessage* pMessage) // FUNCTION: SHH 0x10ccd270 // STUB: SHH360 0x82a38de8
 {
 	static TIDString tidRenderFlashlight = TIDStringLiteral("RENDER_FLASHLIGHT");
 	if (tidRenderFlashlight == pMessage->m_tag)
@@ -1000,7 +1000,7 @@ void IAlex::ReceiveMessage(TTriggerMessage* pMessage) // FUNCTION: SHH 0x10ccd27
 static IStreamedCinematicManager* s_pCinematic = 0;
 
 
-void IAlex::Event_CineStart(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x10ccd3d0
+void IAlex::Event_CineStart(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x10ccd3d0 // STUB: SHH360 0x82a37d68
 {
 	ICharacterSilentHill::Event_CineStart(pCine);
 	m_pMesh->m_updateIK = false;
@@ -1010,7 +1010,7 @@ void IAlex::Event_CineStart(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0
 
 
 
-void IAlex::Event_CineEnd() // FUNCTION: SHH 0x10ccd410
+void IAlex::Event_CineEnd() // FUNCTION: SHH 0x10ccd410 // STUB: SHH360 0x82a37da0
 {
 	ICharacterSilentHill::Event_CineEnd();
 	m_pMesh->m_updateIK = true;
@@ -1152,7 +1152,7 @@ void IAlex::Event_CineEnd() // FUNCTION: SHH 0x10ccd410
 
 
 
-void IAlex::RestoreInventroy() // FUNCTION: SHH 0x10ccd4d0
+void IAlex::RestoreInventroy() // FUNCTION: SHH 0x10ccd4d0 // STUB: SHH360 0x82a38e88
 {
 	TString mapName;
 	TGO::Map_QueryName(mapName);
@@ -1215,7 +1215,7 @@ void IAlex::RestoreInventroy() // FUNCTION: SHH 0x10ccd4d0
 
 
 
-void IAlex::RestoreInventoryItem(const TString& sWeaponName) // FUNCTION: SHH 0x10ccda30
+void IAlex::RestoreInventoryItem(const TString& sWeaponName) // FUNCTION: SHH 0x10ccda30 // STUB: SHH360 0x82a37dd8
 {
 	TCharacterInventory* pInventory = Inventory();
 	ASSERT(pInventory);
@@ -1292,7 +1292,7 @@ void IAlex::RestoreInventoryItem(const TString& sWeaponName) // FUNCTION: SHH 0x
 
 
 
-void IAlex::PreCacheSecondaryModel(const char* modelName) // FUNCTION: SHH 0x10cce7b0
+void IAlex::PreCacheSecondaryModel(const char* modelName) // FUNCTION: SHH 0x10cce7b0 // STUB: SHH360 0x82a383e0
 {
 
 
@@ -1301,7 +1301,7 @@ void IAlex::PreCacheSecondaryModel(const char* modelName) // FUNCTION: SHH 0x10c
 	IStandard->base.pIF->pRes->PreCache(static_cast<const TFileName&>(modelName), RESOURCETYPE_SKELETON_MODEL, 0);
 }
 
-void IAlex::LoadSecondaryModel(const char* modelName) // FUNCTION: SHH 0x10cce960
+void IAlex::LoadSecondaryModel(const char* modelName) // FUNCTION: SHH 0x10cce960 // STUB: SHH360 0x82a39c58
 {
 
 
@@ -1321,7 +1321,7 @@ void IAlex::LoadSecondaryModel(const char* modelName) // FUNCTION: SHH 0x10cce96
 	ASSERTMSG(m_pSecondaryModel.IsPtrValid(), TErrorString("Invalid Resource when loading Tertiary model"));
 }
 
-void IAlex::SwapForSecondaryModel() // FUNCTION: SHH 0x10ccec60
+void IAlex::SwapForSecondaryModel() // FUNCTION: SHH 0x10ccec60 // STUB: SHH360 0x82a393c0
 {
 
 
@@ -1357,7 +1357,7 @@ void IAlex::SwapForSecondaryModel() // FUNCTION: SHH 0x10ccec60
 
 
 
-void IAlex::PreCacheTertiaryModel(const char* modelName) // FUNCTION: SHH 0x10ccef30
+void IAlex::PreCacheTertiaryModel(const char* modelName) // FUNCTION: SHH 0x10ccef30 // STUB: SHH360 0x82a384d0
 {
 
 
@@ -1366,7 +1366,7 @@ void IAlex::PreCacheTertiaryModel(const char* modelName) // FUNCTION: SHH 0x10cc
 	IStandard->base.pIF->pRes->PreCache(static_cast<const TFileName&>(modelName), RESOURCETYPE_SKELETON_MODEL, 0);
 }
 
-void IAlex::LoadTertiaryModel(const char* modelName) // FUNCTION: SHH 0x10ccf0e0
+void IAlex::LoadTertiaryModel(const char* modelName) // FUNCTION: SHH 0x10ccf0e0 // STUB: SHH360 0x82a39e80
 {
 
 
@@ -1385,7 +1385,7 @@ void IAlex::LoadTertiaryModel(const char* modelName) // FUNCTION: SHH 0x10ccf0e0
 	ASSERTMSG(m_pTertiaryModel.IsPtrValid(), TErrorString("Invalid Resource when loading Tertiary model"));
 }
 
-void IAlex::SwapForTertiaryModel() // FUNCTION: SHH 0x10ccf3e0
+void IAlex::SwapForTertiaryModel() // FUNCTION: SHH 0x10ccf3e0 // STUB: SHH360 0x82a395e8
 {
 
 
@@ -1419,7 +1419,7 @@ void IAlex::SwapForTertiaryModel() // FUNCTION: SHH 0x10ccf3e0
 
 
 
-bool IAlex::AddLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x10ccf6b0
+bool IAlex::AddLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x10ccf6b0 // STUB: SHH360 0x82a3c4e8
 {
 	if (!ICharacter::AddLightExclusion(pLight))
 	{
@@ -1445,7 +1445,7 @@ bool IAlex::AddLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x10ccf6b0
 	return true;
 }
 
-bool IAlex::RemoveLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x10ccf7e0
+bool IAlex::RemoveLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x10ccf7e0 // STUB: SHH360 0x82a3a9a8
 {
 	if (!ICharacter::RemoveLightExclusion(pLight))
 	{
@@ -1478,7 +1478,7 @@ bool IAlex::RemoveLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x10ccf7e0
 
 	return true;
 }
-bool IAlex::RemoveAllExclusions() // FUNCTION: SHH 0x10ccf9b0
+bool IAlex::RemoveAllExclusions() // FUNCTION: SHH 0x10ccf9b0 // STUB: SHH360 0x82a3a2e0
 {
 	if (!IObject::RemoveAllExclusions())
 	{
@@ -1497,7 +1497,7 @@ bool IAlex::RemoveAllExclusions() // FUNCTION: SHH 0x10ccf9b0
 
 	return true;
 }
-bool IAlex::ReplicateObjectExclusions(IObject* pObj) // FUNCTION: SHH 0x10ccfa80
+bool IAlex::ReplicateObjectExclusions(IObject* pObj) // FUNCTION: SHH 0x10ccfa80 // STUB: SHH360 0x82a3a0a8
 {
 	if (!IObject::ReplicateObjectExclusions(pObj))
 	{
@@ -1520,19 +1520,19 @@ bool IAlex::ReplicateObjectExclusions(IObject* pObj) // FUNCTION: SHH 0x10ccfa80
 
 
 
-// FUNCTION: SHH 0x10cd1620 ?CreateBoneInfo@ICharacterSilentHill@@MAEPAUTCharacterBoneInfo@@XZ
-// FUNCTION: SHH 0x10cd16c0 ?XML_Serialize@TAlexFlashlight@@UAEXAAUTXMLPropertyFormatter@@@Z
-// FUNCTION: SHH 0x10cd16e0 ?GetTypeInfo@IAlex@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10cd1710 ?IsTypeOf@IAlex@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10cd17b0 ?IsTypeOf@ICharacterSilentHill@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10cd1850 ?GetParentTypeInfo@IAlex@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10cd1880 ?GetTypeName@IAlex@@UAEPBDXZ
-// FUNCTION: SHH 0x10cd18a0 ?IsEditorType@IAlex@@UBE_NXZ
-// FUNCTION: SHH 0x10cd18c0 ??_GIAlex@@UAEPAXI@Z
-// FUNCTION: SHH 0x10cd1900 ??1TAlexFlashlight@@QAE@XZ
-// FUNCTION: SHH 0x10cd1920 ??4TFlashlightProperties@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x10cd1dd0 ??$XML_Element@UTAlexFlashlight@@@TXMLPropertyFormatter@@QAEXPBDAAUTAlexFlashlight@@00@Z
+// FUNCTION: SHH 0x10cd1620 ?CreateBoneInfo@ICharacterSilentHill@@MAEPAUTCharacterBoneInfo@@XZ // STUB: SHH360 0x82a387b8
+// FUNCTION: SHH 0x10cd16c0 ?XML_Serialize@TAlexFlashlight@@UAEXAAUTXMLPropertyFormatter@@@Z // STUB: SHH360 0x82a378f8
+// FUNCTION: SHH 0x10cd16e0 ?GetTypeInfo@IAlex@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82a38940
+// FUNCTION: SHH 0x10cd1710 ?IsTypeOf@IAlex@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82a38978
+// FUNCTION: SHH 0x10cd17b0 ?IsTypeOf@ICharacterSilentHill@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x82a38878
+// FUNCTION: SHH 0x10cd1850 ?GetParentTypeInfo@IAlex@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82a38a08
+// FUNCTION: SHH 0x10cd1880 ?GetTypeName@IAlex@@UAEPBDXZ // STUB: SHH360 0x82a38820
+// FUNCTION: SHH 0x10cd18a0 ?IsEditorType@IAlex@@UBE_NXZ // STUB: SHH360 0x82a38830
+// FUNCTION: SHH 0x10cd18c0 ??_GIAlex@@UAEPAXI@Z // STUB: SHH360 0x82a3a3f8
+// FUNCTION: SHH 0x10cd1900 ??1TAlexFlashlight@@QAE@XZ // STUB: SHH360 0x82a379b0
+// FUNCTION: SHH 0x10cd1920 ??4TFlashlightProperties@@QAEAAU0@ABU0@@Z // STUB: SHH360 0x82a379b8
+// FUNCTION: SHH 0x10cd1dd0 ??$XML_Element@UTAlexFlashlight@@@TXMLPropertyFormatter@@QAEXPBDAAUTAlexFlashlight@@00@Z // STUB: SHH360 0x82a3c5c0
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_Element<TAlexFlashlight>(char const*, TAlexFlashlight&, char const*, char const*);
-// FUNCTION: SHH 0x10cd20c0 ??$XML_Element@UTAlexFlashlight@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTAlexFlashlight@@11@Z
+// FUNCTION: SHH 0x10cd20c0 ??$XML_Element@UTAlexFlashlight@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTAlexFlashlight@@11@Z // STUB: SHH360 0x82a3c330
 template void TXMLPropertyTextStreamWriter::XML_Element<TAlexFlashlight>(TXMLPropertyFormatter&, char const*, TAlexFlashlight&, char const*, char const*);

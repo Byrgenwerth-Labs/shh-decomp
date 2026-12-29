@@ -27,7 +27,7 @@ namespace physics
 	{
 		int m_eType;
 		TCollisionDataBase() { m_eType = RES_Count; }
-		virtual ~TCollisionDataBase() {} // FUNCTION: SHH 0x108b3960
+		virtual ~TCollisionDataBase() {} // FUNCTION: SHH 0x108b3960 // FUNCTION: SHH360 0x827b25c0
 	};
 
 	struct TSectorCollisionData : public TCollisionDataBase

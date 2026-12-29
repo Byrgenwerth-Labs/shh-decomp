@@ -62,20 +62,20 @@ inline void TParticleSynthInterface::SetInterface(TParticleSynthInterface* pInte
 	IStandard->base.pIF->pParticleSynth = pInterface;
 }
 
-inline TParticleSynthInterface::~TParticleSynthInterface() // FUNCTION: SHH 0x10fe8b00
+inline TParticleSynthInterface::~TParticleSynthInterface() // FUNCTION: SHH 0x10fe8b00 // FUNCTION: SHH360 0x828268d8
 {
 }
 
-inline void TParticleSynthInterface::SetMatrixSeries(TMatrix4*, int) // FUNCTION: SHH 0x10fe8b20
+inline void TParticleSynthInterface::SetMatrixSeries(TMatrix4*, int) // FUNCTION: SHH 0x10fe8b20 // FUNCTION: SHH360 0x828268e8
 {
 }
 
-inline bool TParticleSynthInterface::Template_Exists(const char*) // FUNCTION: SHH 0x10fe8b30
+inline bool TParticleSynthInterface::Template_Exists(const char*) // FUNCTION: SHH 0x10fe8b30 // FUNCTION: SHH360 0x828268f0
 {
 	return false;
 }
 
-inline const char* TParticleSynthInterface::GetTypeName(TFXType anFXType) // FUNCTION: SHH 0x10ff7060 // The original caller that emits the inline particle type lookup is unrecovered.
+inline const char* TParticleSynthInterface::GetTypeName(TFXType anFXType) // FUNCTION: SHH 0x10ff7060 // The original caller that emits the inline particle type lookup is unrecovered. // FUNCTION: SHH360 0x8282cb80
 {
 	switch (anFXType)
 	{

@@ -14,17 +14,17 @@ struct TAIGoalBase;
 
 struct TAIPlanStep : public TAIObjectBase
 {
-	TAIPlanStep() // FUNCTION: SHH 0x10608b60
+	TAIPlanStep() // FUNCTION: SHH 0x10608b60 // FUNCTION: SHH360 0x825d6710
 	{
 		eAIAction = ACTIONTYPE_INVALID;
 		worldState.ResetWS();
 	}
 
-	virtual ~TAIPlanStep() {} // FUNCTION: SHH 0x10608c00 ??_ETAIPlanStep@@UAEPAXI@Z
+	virtual ~TAIPlanStep() {} // FUNCTION: SHH 0x10608c00 ??_ETAIPlanStep@@UAEPAXI@Z // FUNCTION: SHH360 0x825d67b0
 	EAIActionType eAIAction; /* +0x004 */
 	TAIWorldState worldState; /* +0x008 */
 
-	static TAIPlanStep* AllocatePlanStep() // FUNCTION: SHH 0x10608aa0
+	static TAIPlanStep* AllocatePlanStep() // FUNCTION: SHH 0x10608aa0 // FUNCTION: SHH360 0x825d6820
 	{
 		Mem_PushCategory("AI_AI_MEMCAT_PLANNER", MEMORYGROUP_PROGRAMMING);
 		TAIPlanStep* pPlanStep = new TAIPlanStep;
@@ -50,7 +50,7 @@ public:
 	double GetPlanActivationTime() const { return m_fPlanActivationTime; }
 	bool UpdatePlan(float fElapsed);
 	TAIActionBase* GetCurrentPlanStepAction();
-	static TAIPlan* AllocatePlan() // FUNCTION: SHH 0x10608c90
+	static TAIPlan* AllocatePlan() // FUNCTION: SHH 0x10608c90 // FUNCTION: SHH360 0x825d84d8
 	{
 		Mem_PushCategory("AI_AI_MEMCAT_PLANNER", MEMORYGROUP_PROGRAMMING);
 		TAIPlan* pPlan = new TAIPlan;

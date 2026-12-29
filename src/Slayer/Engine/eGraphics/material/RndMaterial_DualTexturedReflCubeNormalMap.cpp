@@ -26,7 +26,7 @@
 
 
 
-TRndMaterial_DualTexturedReflCubeNormalMap::TRndMaterial_DualTexturedReflCubeNormalMap() // FUNCTION: SHH 0x11092600
+TRndMaterial_DualTexturedReflCubeNormalMap::TRndMaterial_DualTexturedReflCubeNormalMap() // FUNCTION: SHH 0x11092600 // STUB: SHH360 0x828b0268
 {
 	m_type = RND_MATERIAL_DUALTEXTUREDREFLCUBENORMALMAP;
 	m_subTypeID = 0;
@@ -42,14 +42,14 @@ TRndMaterial_DualTexturedReflCubeNormalMap::TRndMaterial_DualTexturedReflCubeNor
 
 
 
-TRndMaterial_DualTexturedReflCubeNormalMap::~TRndMaterial_DualTexturedReflCubeNormalMap() // FUNCTION: SHH 0x11092770
+TRndMaterial_DualTexturedReflCubeNormalMap::~TRndMaterial_DualTexturedReflCubeNormalMap() // FUNCTION: SHH 0x11092770 // STUB: SHH360 0x828b0318
 {
 }
 
 
 
 
-void TRndMaterial_DualTexturedReflCubeNormalMap::LoadShaders() // FUNCTION: SHH 0x11092790
+void TRndMaterial_DualTexturedReflCubeNormalMap::LoadShaders() // FUNCTION: SHH 0x11092790 // STUB: SHH360 0x828b1158
 {
 	LoadMaterialShaders("M_DTRCNM");
 }
@@ -57,14 +57,14 @@ void TRndMaterial_DualTexturedReflCubeNormalMap::LoadShaders() // FUNCTION: SHH 
 
 
 
-void TRndMaterial_DualTexturedReflCubeNormalMap::UnloadShaders() // FUNCTION: SHH 0x11093340
+void TRndMaterial_DualTexturedReflCubeNormalMap::UnloadShaders() // FUNCTION: SHH 0x11093340 // STUB: SHH360 0x828b0328
 {
 	UnloadMaterialShaders();
 }
 
 
 
-void TRndMaterial_DualTexturedReflCubeNormalMap::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x11093540
+void TRndMaterial_DualTexturedReflCubeNormalMap::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x11093540 // STUB: SHH360 0x828b0330
 {
 
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
@@ -90,7 +90,7 @@ void TRndMaterial_DualTexturedReflCubeNormalMap::LoadFromArchive(TArchive& archi
 	delete[] static_cast<char*>(pParameterBlock);
 }
 
-void TRndMaterial_DualTexturedReflCubeNormalMap::Enable() // FUNCTION: SHH 0x11093730
+void TRndMaterial_DualTexturedReflCubeNormalMap::Enable() // FUNCTION: SHH 0x11093730 // STUB: SHH360 0x828b18e8
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 	float normalAndParallaxScale[2];
@@ -158,7 +158,7 @@ void TRndMaterial_DualTexturedReflCubeNormalMap::Enable() // FUNCTION: SHH 0x110
 
 
 
-void TRndMaterial_DualTexturedReflCubeNormalMap::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11093bb0
+void TRndMaterial_DualTexturedReflCubeNormalMap::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11093bb0 // STUB: SHH360 0x828b0448
 {
 	AttachCommonToRenderable(pRenderable);
 }
@@ -166,17 +166,17 @@ void TRndMaterial_DualTexturedReflCubeNormalMap::AttachToRenderable(TRndRenderab
 
 
 
-void TRndMaterial_DualTexturedReflCubeNormalMap::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11093bd0
+void TRndMaterial_DualTexturedReflCubeNormalMap::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11093bd0 // STUB: SHH360 0x828b0450
 {
 }
 
 
-inline void TRndMaterial_DualTexturedReflCubeNormalMap::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110948e0
+inline void TRndMaterial_DualTexturedReflCubeNormalMap::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110948e0 // STUB: SHH360 0x828b2fc8
 {
 #include "RndVisualHintProcess.hpp"
 }
 
-void TRndMaterial_DualTexturedReflCubeNormalMap::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11093be0
+void TRndMaterial_DualTexturedReflCubeNormalMap::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11093be0 // STUB: SHH360 0x828b41a8
 {
 	const TRndRenderableType renderableType = pRenderable->GetRenderableType();
 	const TRndMode mode = TRndDriver::GetRenderMode();
@@ -215,8 +215,8 @@ void TRndMaterial_DualTexturedReflCubeNormalMap::Render(TRndRenderable* pRendera
 	ResetDebugHints(pRenderable);
 }
 
-// FUNCTION: SHH 0x11094490 ??_GTRndMaterial_DualTexturedReflCubeNormalMap@@UAEPAXI@Z
-// FUNCTION: SHH 0x110944d0 ?SetTextureCube@TRndMaterial@@SAXIPAUTRndTexture@@W4TRndUVAddressType@@11@Z
+// FUNCTION: SHH 0x11094490 ??_GTRndMaterial_DualTexturedReflCubeNormalMap@@UAEPAXI@Z // STUB: SHH360 0x828b10f8
+// FUNCTION: SHH 0x110944d0 ?SetTextureCube@TRndMaterial@@SAXIPAUTRndTexture@@W4TRndUVAddressType@@11@Z // STUB: SHH360 0x828b0458
 // FUNCTION: SHH 0x110927b0 static LoadMaterialShaders
 // FUNCTION: SHH 0x11093350 static UnloadMaterialShaders
 // FUNCTION: SHH 0x11093da0 static SetMaterialShaders

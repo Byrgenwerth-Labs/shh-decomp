@@ -15,7 +15,7 @@
 
 
 
-TCamComPlayerOpacity::TCamComPlayerOpacity() : m_opacity(1.0f) // FUNCTION: SHH 0x10d31510
+TCamComPlayerOpacity::TCamComPlayerOpacity() : m_opacity(1.0f) // FUNCTION: SHH 0x10d31510 // FUNCTION: SHH360 0x82a7e5a0
 {
 }
 
@@ -23,7 +23,7 @@ TCamComPlayerOpacity::TCamComPlayerOpacity() : m_opacity(1.0f) // FUNCTION: SHH 
 
 
 
-TCamComPlayerOpacity::~TCamComPlayerOpacity() // FUNCTION: SHH 0x10d31540
+TCamComPlayerOpacity::~TCamComPlayerOpacity() // FUNCTION: SHH 0x10d31540 // FUNCTION: SHH360 0x82a7e620
 {
 }
 
@@ -31,7 +31,7 @@ TCamComPlayerOpacity::~TCamComPlayerOpacity() // FUNCTION: SHH 0x10d31540
 
 
 
-void TCamComPlayerOpacity::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d31560
+void TCamComPlayerOpacity::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d31560 // FUNCTION: SHH360 0x82a7e630
 {
 	TCameraControlComponentBase::Prop_Serialize(pScriptDef);
 }
@@ -40,7 +40,7 @@ void TCamComPlayerOpacity::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: S
 
 
 
-void TCamComPlayerOpacity::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10d31580 // XML helper locals, stack layout or inline boundaries differ from retail.
+void TCamComPlayerOpacity::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10d31580 // XML helper locals, stack layout or inline boundaries differ from retail. // FUNCTION: SHH360 0x82a7e8a0
 {
 	formatter.XML_Attr("Opacity", m_opacity);
 }
@@ -52,7 +52,7 @@ void TCamComPlayerOpacity::XML_Serialize(TXMLPropertyFormatter& formatter) // FU
 
 
 
-void TCamComPlayerOpacity::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10d315b0
+void TCamComPlayerOpacity::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10d315b0 // FUNCTION: SHH360 0x82a7e638
 {
 
 	TCameraUtility::Set_FadeOpacity(TGO::GetPlayer(), m_opacity, modified.m_elapsed);
@@ -62,11 +62,11 @@ void TCamComPlayerOpacity::ModifyCameraData(TCamData& modified, TControlInput& i
 
 
 
-void TCamComPlayerOpacity::Trigger() // FUNCTION: SHH 0x10d315e0
+void TCamComPlayerOpacity::Trigger() // FUNCTION: SHH 0x10d315e0 // FUNCTION: SHH360 0x82a7e680
 {
 }
 
-void TCamComPlayerOpacity::UnTrigger() // FUNCTION: SHH 0x10d315f0
+void TCamComPlayerOpacity::UnTrigger() // FUNCTION: SHH 0x10d315f0 // FUNCTION: SHH360 0x82a7e688
 {
 }
 
@@ -74,7 +74,7 @@ void TCamComPlayerOpacity::UnTrigger() // FUNCTION: SHH 0x10d315f0
 
 
 
-void TCamComPlayerOpacity::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10d31600
+void TCamComPlayerOpacity::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10d31600 // FUNCTION: SHH360 0x82a7e828
 {
 
 	dStrings.Add(TColorString(g_colorCyan, "    << PLAYER OPACITY >>"));
@@ -83,6 +83,6 @@ void TCamComPlayerOpacity::GetDebugStrings(TArray<TColorString>& dStrings) // FU
 
 
 
-// FUNCTION: SHH 0x10d319d0 ??_GTCamComPlayerOpacity@@UAEPAXI@Z // Body requires reconstruction. 
+// FUNCTION: SHH 0x10d319d0 ??_GTCamComPlayerOpacity@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a7e7c8
 
 // FUNCTION: SHH 0x10d316b0 static ValidateName

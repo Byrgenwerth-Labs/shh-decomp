@@ -13,16 +13,16 @@ static const char* s_attenuationTypes[RND_LIGHT_ATTENUATION_NUMTYPES] = { "None"
 
 
 
-TLightFanProjector::TLightFanProjector() : m_rgbColor(1.0f, 1.0f, 1.0f), m_fFOV(45.0f), m_fNearClip(1.0f), m_fFarClip(400.0f), m_intensity(1.0f), m_bCastShadows(true), m_attenuationType(RND_LIGHT_ATTENUATION_NONE), m_pProjectorLight(0) // FUNCTION: SHH 0x107c9b70
+TLightFanProjector::TLightFanProjector() : m_rgbColor(1.0f, 1.0f, 1.0f), m_fFOV(45.0f), m_fNearClip(1.0f), m_fFarClip(400.0f), m_intensity(1.0f), m_bCastShadows(true), m_attenuationType(RND_LIGHT_ATTENUATION_NONE), m_pProjectorLight(0) // FUNCTION: SHH 0x107c9b70 // FUNCTION: SHH360 0x82705808
 {
 }
 
-TLightFanProjector::~TLightFanProjector() // FUNCTION: SHH 0x107c9c30
+TLightFanProjector::~TLightFanProjector() // FUNCTION: SHH 0x107c9c30 // FUNCTION: SHH360 0x82705888
 {
 	Clear();
 }
 
-void TLightFanProjector::Init() // FUNCTION: SHH 0x107c9c80
+void TLightFanProjector::Init() // FUNCTION: SHH 0x107c9c80 // STUB: SHH360 0x827058e0
 {
 	if (!m_strSpotLightTexture.IsEmpty() && TGO::RunningEngine())
 	{
@@ -46,7 +46,7 @@ void TLightFanProjector::Init() // FUNCTION: SHH 0x107c9c80
 
 }
 
-void TLightFanProjector::PreCache() // FUNCTION: SHH 0x107c9f90
+void TLightFanProjector::PreCache() // FUNCTION: SHH 0x107c9f90 // FUNCTION: SHH360 0x82705bf0
 {
 	if (!m_strSpotLightTexture.IsEmpty() && TGO::RunningEngine())
 	{
@@ -54,7 +54,7 @@ void TLightFanProjector::PreCache() // FUNCTION: SHH 0x107c9f90
 	}
 }
 
-void TLightFanProjector::Clear() // FUNCTION: SHH 0x107ca040
+void TLightFanProjector::Clear() // FUNCTION: SHH 0x107ca040 // FUNCTION: SHH360 0x82705488
 {
 	if (m_pProjectorLight)
 	{
@@ -77,7 +77,7 @@ void TLightFanProjector::Clear() // FUNCTION: SHH 0x107ca040
 
 
 
-void TLightFanProjector::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x107ca080
+void TLightFanProjector::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x107ca080 // FUNCTION: SHH360 0x827054d8
 {
 	pDef->Prop_AddRes("Spotlight Texture", "textures\\lensflares", "textures\\lensflares", ".syt", m_strSpotLightTexture, 0)->SetHelpText("Texture resource used to render projector.");
 	pDef->Prop_AddFlt("Intensity", m_intensity, 0, 0.0f, 1e38f);
@@ -97,24 +97,24 @@ void TLightFanProjector::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x107
 
 
 
-TLightFan::TLightFan() : m_rgbColor(1.0f, 1.0f, 1.0f), m_fAlpha(0.8f), m_fStartWidth(0.0f), m_fEndWidth(30.0f), m_fLength(60.0f), m_nWidthSegments(9), m_nLengthSegments(15), m_bEnableProjector(false), m_bDisableLightFan(false) // FUNCTION: SHH 0x107ca1e0
+TLightFan::TLightFan() : m_rgbColor(1.0f, 1.0f, 1.0f), m_fAlpha(0.8f), m_fStartWidth(0.0f), m_fEndWidth(30.0f), m_fLength(60.0f), m_nWidthSegments(9), m_nLengthSegments(15), m_bEnableProjector(false), m_bDisableLightFan(false) // FUNCTION: SHH 0x107ca1e0 // FUNCTION: SHH360 0x82705c88
 {
 	m_rgbColor.Set(1.0f, 1.0f, 1.0f);
 	m_strTexture.Set("textures\\lensflares\\spotlightStrip");
 	m_nVerts = (m_nLengthSegments * 2 + 2) * m_nWidthSegments;
 }
 
-TLightFan::~TLightFan() // FUNCTION: SHH 0x107ca340
+TLightFan::~TLightFan() // FUNCTION: SHH 0x107ca340 // FUNCTION: SHH360 0x82705d58
 {
 	Clear();
 }
 
-void TLightFan::Clear() // FUNCTION: SHH 0x107ca3a0
+void TLightFan::Clear() // FUNCTION: SHH 0x107ca3a0 // FUNCTION: SHH360 0x82705670
 {
 	m_aProjector.Clear();
 }
 
-void TLightFan::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x107ca3c0
+void TLightFan::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x107ca3c0 // FUNCTION: SHH360 0x82706a78
 {
 	pDef->Prop_AddRes("Texture", "textures\\lensflares\\", "textures\\lensflares\\", ".syt", m_strTexture, 0)->SetHelpText("Texture resource used to render spotlight.");
 	pDef->Prop_AddClr("Color", m_rgbColor, 0)->SetHelpText("Color of the Light Fan.");
@@ -129,7 +129,7 @@ void TLightFan::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x107ca3c0
 	pDef->Prop_AddGrp_("Projector", m_aProjector, 0, __FILE__, __LINE__);
 }
 
-void TLightFan::Init() // FUNCTION: SHH 0x107ca630
+void TLightFan::Init() // FUNCTION: SHH 0x107ca630 // FUNCTION: SHH360 0x82705dc8
 {
 	Clear();
 
@@ -146,7 +146,7 @@ void TLightFan::Init() // FUNCTION: SHH 0x107ca630
 	m_nVerts = (m_nLengthSegments * 2 + 2) * m_nWidthSegments;
 }
 
-void TLightFan::PreCache() // FUNCTION: SHH 0x107ca6f0
+void TLightFan::PreCache() // FUNCTION: SHH 0x107ca6f0 // FUNCTION: SHH360 0x82705ea0
 {
 	if (!m_strTexture.IsEmpty())
 	{
@@ -157,11 +157,11 @@ void TLightFan::PreCache() // FUNCTION: SHH 0x107ca6f0
 }
 
 
-void TLightFan::Render(const TMatrix4& tmWorld) // FUNCTION: SHH 0x107ca7a0
+void TLightFan::Render(const TMatrix4& tmWorld) // FUNCTION: SHH 0x107ca7a0 // STUB: SHH360 0x82705f40
 {
 	struct TInline
 	{
-		static float Lerp(float t, float a, float b) // FUNCTION: SHH 0x107caeb0
+		static float Lerp(float t, float a, float b) // FUNCTION: SHH 0x107caeb0 // FUNCTION: SHH360 0x827056c0
 		{
 			return (b - a) * t + a;
 		}
@@ -246,7 +246,7 @@ void TLightFan::Render(const TMatrix4& tmWorld) // FUNCTION: SHH 0x107ca7a0
 	}
 }
 
-void TLightFan::Tick(float fTimeElapsed) // FUNCTION: SHH 0x107caed0
+void TLightFan::Tick(float fTimeElapsed) // FUNCTION: SHH 0x107caed0 // FUNCTION: SHH360 0x827056d0
 {
 
 }
@@ -259,15 +259,15 @@ void TLightFan::Tick(float fTimeElapsed) // FUNCTION: SHH 0x107caed0
 
 
 
-TLightFanFlare::TLightFanFlare() : m_bEnableFan(true), m_bEnableFlare(false), m_bTurnedOn(true) // FUNCTION: SHH 0x107caee0
+TLightFanFlare::TLightFanFlare() : m_bEnableFan(true), m_bEnableFlare(false), m_bTurnedOn(true) // FUNCTION: SHH 0x107caee0 // FUNCTION: SHH360 0x82706888
 {
 }
 
-TLightFanFlare::~TLightFanFlare() // FUNCTION: SHH 0x107caf50
+TLightFanFlare::~TLightFanFlare() // FUNCTION: SHH 0x107caf50 // FUNCTION: SHH360 0x827068d8
 {
 }
 
-void TLightFanFlare::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x107cafa0
+void TLightFanFlare::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x107cafa0 // FUNCTION: SHH360 0x82706d40
 {
 	pDef->Prop_AddBool("Enable Light Fan", m_bEnableFan, 0);
 	pDef->Prop_AddGrp_("Light Fan", m_aFan, 0, __FILE__, __LINE__);
@@ -275,19 +275,19 @@ void TLightFanFlare::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x107cafa
 	pDef->Prop_AddGrp_("Light Flare", m_aLensflare, 0, __FILE__, __LINE__);
 }
 
-void TLightFanFlare::Init() // FUNCTION: SHH 0x107cb080
+void TLightFanFlare::Init() // FUNCTION: SHH 0x107cb080 // FUNCTION: SHH360 0x82706910
 {
 	m_aFan.Init();
 	m_aLensflare.Init();
 }
 
-void TLightFanFlare::PreCache() // FUNCTION: SHH 0x107cb0a0
+void TLightFanFlare::PreCache() // FUNCTION: SHH 0x107cb0a0 // FUNCTION: SHH360 0x82706948
 {
 	m_aFan.PreCache();
 	m_aLensflare.PreCache();
 }
 
-void TLightFanFlare::Render(const TGTickParams& params, const TMatrix4& tmWorld) // FUNCTION: SHH 0x107cb0c0
+void TLightFanFlare::Render(const TGTickParams& params, const TMatrix4& tmWorld) // FUNCTION: SHH 0x107cb0c0 // FUNCTION: SHH360 0x82706980
 {
 	if (m_bTurnedOn)
 	{
@@ -307,8 +307,8 @@ void TLightFanFlare::Render(const TGTickParams& params, const TMatrix4& tmWorld)
 
 }
 
-void TLightFanFlare::Tick(float fTimeElapsed) // FUNCTION: SHH 0x107cb160
+void TLightFanFlare::Tick(float fTimeElapsed) // FUNCTION: SHH 0x107cb160 // FUNCTION: SHH360 0x827056d8
 {
 }
 
-// FUNCTION: SHH 0x107cb6f0 ??$Prop_AddGrp__@UTLensFlare@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTLensFlare@@G0H@Z
+// FUNCTION: SHH 0x107cb6f0 ??$Prop_AddGrp__@UTLensFlare@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTLensFlare@@G0H@Z // FUNCTION: SHH360 0x82705770

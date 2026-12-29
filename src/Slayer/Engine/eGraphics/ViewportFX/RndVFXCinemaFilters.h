@@ -91,7 +91,7 @@ inline void TRndVFXCinemaFilters::SetContrast(float contrast)
 	m_contrast = contrast;
 }
 
-inline void TRndVFXCinemaFilters::SetMasterActve() // FUNCTION: SHH 0x10363760
+inline void TRndVFXCinemaFilters::SetMasterActve() // FUNCTION: SHH 0x10363760 // FUNCTION: SHH360 0x82743950
 {
 	SetActive(m_enableTint || m_enableBrightness || m_enableToneMap || m_enableBloom || m_enableDepthOfField || m_enableGrain);
 }

@@ -7,7 +7,7 @@
 
 struct TFXInstance : public TRTTI
 {
-	RTTI_DECLARE_NO_ID(TFXInstance, TRTTI) // FUNCTION: SHH 0x10ffa8f0 // FUNCTION: SHH 0x10ffa920 // FUNCTION: SHH 0x10ffa950
+	RTTI_DECLARE_NO_ID(TFXInstance, TRTTI) // FUNCTION: SHH 0x10ffa8f0 // FUNCTION: SHH 0x10ffa920 // FUNCTION: SHH 0x10ffa950 // FUNCTION: SHH360 0x82834260 // FUNCTION: SHH360 0x82834298 // FUNCTION: SHH360 0x82834248
 	typedef unsigned char TFXState;
 	enum
 	{
@@ -42,7 +42,7 @@ public:
 	void Cleanup();
 	virtual void FreeData() {}
 	virtual TFXType GetType() const = 0;
-	virtual bool Init(TResource<TFXTemplate>&) { return true; } // FUNCTION: SHH 0x10ffa970
+	virtual bool Init(TResource<TFXTemplate>&) { return true; } // FUNCTION: SHH 0x10ffa970 // FUNCTION: SHH360 0x82834258
 	unsigned char GetState() const { return m_aCurrentState; }
 	virtual bool SetTemplate(TResource<TFXTemplate>& pTemplate);
 	virtual void Reset(const TMatrix4& ptmParent);

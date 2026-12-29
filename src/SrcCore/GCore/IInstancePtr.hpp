@@ -12,7 +12,7 @@ struct IInstancePtr {
 	IInstancePtr(const IInstancePtr<T>& rhs) { m_data = rhs.m_data; } // iinstanceptr.hpp:31
 	template <class U> IInstancePtr(const IInstancePtr<U>& rhs) { m_data = rhs.m_data; } // iinstanceptr.hpp:39
 	IInstancePtr() { m_data = -1; } // iinstanceptr.hpp:12
-	~IInstancePtr() {} // FUNCTION: SHH 0x102b83c0 // FUNCTION: SHH 0x102b0c90
+	~IInstancePtr() {} // FUNCTION: SHH 0x102b83c0 // FUNCTION: SHH 0x102b0c90 // FUNCTION: SHH360 0x82395a28 // FUNCTION: SHH360 0x8238f930
 	IInstancePtr<T>& operator=(T* rhs) { IInstance* pInstance = rhs; m_data = pInstance ? pInstance->GetID() : -1; return *this; } // iinstanceptr.hpp:59
 	template <class U> IInstancePtr<T>& operator=(U* rhs) { m_data = rhs ? rhs->GetID() : -1; return *this; } // iinstanceptr.hpp:95
 	IInstancePtr<T>& operator=(const IInstancePtr<T>& rhs) { m_data = rhs.m_data; return *this; } // iinstanceptr.hpp:129

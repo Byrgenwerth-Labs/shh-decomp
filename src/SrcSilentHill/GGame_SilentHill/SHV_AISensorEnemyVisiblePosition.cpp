@@ -25,27 +25,27 @@
 
 
 
-TAISensorEnemyVisiblePosition::TAISensorEnemyVisiblePosition() // FUNCTION: SHH 0x10df9e20
+TAISensorEnemyVisiblePosition::TAISensorEnemyVisiblePosition() // FUNCTION: SHH 0x10df9e20 // FUNCTION: SHH360 0x82b0b410
 {
 
 }
 
-TAISensorEnemyVisiblePosition::~TAISensorEnemyVisiblePosition() // FUNCTION: SHH 0x10df9e40
+TAISensorEnemyVisiblePosition::~TAISensorEnemyVisiblePosition() // FUNCTION: SHH 0x10df9e40 // FUNCTION: SHH360 0x82b0b450
 {
 
 }
 
-void TAISensorEnemyVisiblePosition::InitSensor(EAISensorType eSensorType, TAI* pAI) // FUNCTION: SHH 0x10df9e60
+void TAISensorEnemyVisiblePosition::InitSensor(EAISensorType eSensorType, TAI* pAI) // FUNCTION: SHH 0x10df9e60 // FUNCTION: SHH360 0x82b0b460
 {
 	Parent::InitSensor(eSensorType, pAI);
 }
 
-void TAISensorEnemyVisiblePosition::ResetPosition() // FUNCTION: SHH 0x10df9e80
+void TAISensorEnemyVisiblePosition::ResetPosition() // FUNCTION: SHH 0x10df9e80 // FUNCTION: SHH360 0x82b0b468
 {
 	m_bVisiblePositionValid = false;
 }
 
-bool TAISensorEnemyVisiblePosition::UpdateSensor() // FUNCTION: SHH 0x10df9ea0
+bool TAISensorEnemyVisiblePosition::UpdateSensor() // FUNCTION: SHH 0x10df9ea0 // STUB: SHH360 0x82b0b4d8
 {
 
 
@@ -146,4 +146,4 @@ bool TAISensorEnemyVisiblePosition::UpdateSensor() // FUNCTION: SHH 0x10df9ea0
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10dfa6c0 ??_GTAISensorEnemyVisiblePosition@@UAEPAXI@Z
+// FUNCTION: SHH 0x10dfa6c0 ??_GTAISensorEnemyVisiblePosition@@UAEPAXI@Z // FUNCTION: SHH360 0x82b0b478

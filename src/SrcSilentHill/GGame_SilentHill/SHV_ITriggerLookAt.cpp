@@ -11,15 +11,15 @@
 #include "TInstRenderData.h"
 #include "StdMem_Helper.h"
 #include "StdAssert.h"
-INSTANCE_IMPLEMENT(ITriggerLookAt, IBound) // FUNCTION: SHH 0x10e39550 // FUNCTION: SHH 0x10e39560 // FUNCTION: SHH 0x10e39570 // FUNCTION: SHH 0x10e39580 // FUNCTION: SHH 0x10e39590
+INSTANCE_IMPLEMENT(ITriggerLookAt, IBound) // FUNCTION: SHH 0x10e39550 // FUNCTION: SHH 0x10e39560 // FUNCTION: SHH 0x10e39570 // FUNCTION: SHH 0x10e39580 // FUNCTION: SHH 0x10e39590 // FUNCTION: SHH360 0x82b33f00 // FUNCTION: SHH360 0x82b33f10 // FUNCTION: SHH360 0x82b33f20 // FUNCTION: SHH360 0x82b33f28 // STUB: SHH360 0x82b33f38
 
 
 
-ITriggerLookAt::ITriggerLookAt() : m_fFOV(115.0f), m_fDelayBeforeLook(0.0f), m_fLookDuration(-1.0f), m_bTrackGhosted(false), m_bMustHaveLineOfSight(true), m_nPriority(0), m_pLookAtObject(0), m_pBlurObject(0) // FUNCTION: SHH 0x10e395d0
+ITriggerLookAt::ITriggerLookAt() : m_fFOV(115.0f), m_fDelayBeforeLook(0.0f), m_fLookDuration(-1.0f), m_bTrackGhosted(false), m_bMustHaveLineOfSight(true), m_nPriority(0), m_pLookAtObject(0), m_pBlurObject(0) // FUNCTION: SHH 0x10e395d0 // FUNCTION: SHH360 0x82b344f0
 {
 }
 
-void ITriggerLookAt::Prop_Serialize() // FUNCTION: SHH 0x10e39680
+void ITriggerLookAt::Prop_Serialize() // FUNCTION: SHH 0x10e39680 // FUNCTION: SHH360 0x82b35528
 {
 	Parent::Prop_Serialize();
 
@@ -57,7 +57,7 @@ void ITriggerLookAt::Prop_Serialize() // FUNCTION: SHH 0x10e39680
 	pProp->SetHelpText("If assigned, the object will motion blur when looked at.");
 }
 
-void ITriggerLookAt::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x10e398a0
+void ITriggerLookAt::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x10e398a0 // FUNCTION: SHH360 0x82b34b40
 {
 	ICharacterSilentHill* pCharSHV = rtti_cast<ICharacterSilentHill>(params.m_pObject);
 	if (pCharSHV)
@@ -91,7 +91,7 @@ void ITriggerLookAt::Event_Touch(const TEventParams_Touch& params) // FUNCTION: 
 	}
 }
 
-void ITriggerLookAt::Event_UnTouch(const TEventParams_UnTouch& params) // FUNCTION: SHH 0x10e39af0
+void ITriggerLookAt::Event_UnTouch(const TEventParams_UnTouch& params) // FUNCTION: SHH 0x10e39af0 // FUNCTION: SHH360 0x82b34cf8
 {
 	ICharacterSilentHill* pCharSHV = rtti_cast<ICharacterSilentHill>(params.m_pObject);
 	if (pCharSHV)
@@ -145,7 +145,7 @@ const char* ITriggerLookAt::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10e3a0
 
 
 
-INSTANCE_IMPLEMENT(ICharHeadTracker, IEntity) // FUNCTION: SHH 0x10e3a070 // FUNCTION: SHH 0x10e3a080 // FUNCTION: SHH 0x10e3a090 // FUNCTION: SHH 0x10e3a0a0 // FUNCTION: SHH 0x10e3a0b0
+INSTANCE_IMPLEMENT(ICharHeadTracker, IEntity) // FUNCTION: SHH 0x10e3a070 // FUNCTION: SHH 0x10e3a080 // FUNCTION: SHH 0x10e3a090 // FUNCTION: SHH 0x10e3a0a0 // FUNCTION: SHH 0x10e3a0b0 // FUNCTION: SHH360 0x82b33f80 // FUNCTION: SHH360 0x82b33f90 // FUNCTION: SHH360 0x82b33fa0 // FUNCTION: SHH360 0x82b33fa8 // STUB: SHH360 0x82b33fb8
 
 
 
@@ -154,11 +154,11 @@ INSTANCE_IMPLEMENT(ICharHeadTracker, IEntity) // FUNCTION: SHH 0x10e3a070 // FUN
 
 
 
-ICharHeadTracker::ICharHeadTracker() : m_fFOV(115.0f), m_fLookDuration(-1.0f), m_bMustHaveLineOfSight(true), m_nPriority(0), m_fTrackingDistance(400.0f), m_pTracker(0), m_pTracked(0) // FUNCTION: SHH 0x10e3a0f0
+ICharHeadTracker::ICharHeadTracker() : m_fFOV(115.0f), m_fLookDuration(-1.0f), m_bMustHaveLineOfSight(true), m_nPriority(0), m_fTrackingDistance(400.0f), m_pTracker(0), m_pTracked(0) // FUNCTION: SHH 0x10e3a0f0 // FUNCTION: SHH360 0x82b34688
 {
 }
 
-void ICharHeadTracker::Prop_Serialize() // FUNCTION: SHH 0x10e3a190
+void ICharHeadTracker::Prop_Serialize() // FUNCTION: SHH 0x10e3a190 // FUNCTION: SHH360 0x82b356b8
 {
 	Parent::Prop_Serialize();
 
@@ -192,7 +192,7 @@ void ICharHeadTracker::Prop_Serialize() // FUNCTION: SHH 0x10e3a190
 	pProp->SetHelpText("This is the character that will be looked at. [none] means the player character.");
 }
 
-void ICharHeadTracker::Trigger() // FUNCTION: SHH 0x10e3a380
+void ICharHeadTracker::Trigger() // FUNCTION: SHH 0x10e3a380 // STUB: SHH360 0x82b34ec0
 {
 	ICharacterSilentHill* pCharSHV = 0;
 
@@ -224,7 +224,7 @@ void ICharHeadTracker::Trigger() // FUNCTION: SHH 0x10e3a380
 	}
 }
 
-void ICharHeadTracker::UnTrigger() // FUNCTION: SHH 0x10e3a5e0
+void ICharHeadTracker::UnTrigger() // FUNCTION: SHH 0x10e3a5e0 // STUB: SHH360 0x82b35050
 {
 	ICharacterSilentHill* pCharSHV = 0;
 
@@ -278,13 +278,13 @@ const char* ICharHeadTracker::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10e3
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10e3b2d0 ??_EITriggerLookAt@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e3b430 ??_GICharHeadTracker@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e3b7c0 ??_G?$TScriptDefTemplate@UITriggerLookAt@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e3bb60 ??_E?$TScriptDefTemplate@UICharHeadTracker@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e3b470 ?CreateInstance@?$TScriptDefTemplate@UITriggerLookAt@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10e3b5f0 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerLookAt@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e3b620 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerLookAt@@@@MAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10e3b810 ?CreateInstance@?$TScriptDefTemplate@UICharHeadTracker@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10e3b990 ?GetTypeInfo@?$TScriptDefTemplate@UICharHeadTracker@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e3b9c0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharHeadTracker@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10e3b2d0 ??_EITriggerLookAt@@UAEPAXI@Z // FUNCTION: SHH360 0x82b34af0
+// FUNCTION: SHH 0x10e3b430 ??_GICharHeadTracker@@UAEPAXI@Z // FUNCTION: SHH360 0x82b34e70
+// FUNCTION: SHH 0x10e3b7c0 ??_G?$TScriptDefTemplate@UITriggerLookAt@@@@UAEPAXI@Z // STUB: SHH360 0x82b34258
+// FUNCTION: SHH 0x10e3bb60 ??_E?$TScriptDefTemplate@UICharHeadTracker@@@@UAEPAXI@Z // STUB: SHH360 0x82b342a8
+// FUNCTION: SHH 0x10e3b470 ?CreateInstance@?$TScriptDefTemplate@UITriggerLookAt@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b34050
+// FUNCTION: SHH 0x10e3b5f0 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerLookAt@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b34818
+// FUNCTION: SHH 0x10e3b620 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerLookAt@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b34850
+// FUNCTION: SHH 0x10e3b810 ?CreateInstance@?$TScriptDefTemplate@UICharHeadTracker@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b34180
+// FUNCTION: SHH 0x10e3b990 ?GetTypeInfo@?$TScriptDefTemplate@UICharHeadTracker@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b34948
+// FUNCTION: SHH 0x10e3b9c0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharHeadTracker@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b34980

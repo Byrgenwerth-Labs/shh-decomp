@@ -58,7 +58,7 @@ struct TEnemyArray : public TArray<TEnemyFocus>
 
 
 
-	TEnemyArray() {} // FUNCTION: SHH 0x10835f00
+	TEnemyArray() {} // FUNCTION: SHH 0x10835f00 // FUNCTION: SHH360 0x82760148
 	void Init(float initSpeed, float _trackSpeed);
 	int GetActiveEnemies();
 	void DumpDebug();
@@ -82,8 +82,8 @@ struct TEnemyArray : public TArray<TEnemyFocus>
 
 struct TCamComOmniNavigation : public TCameraControlComponentBase, public TControllerItemInterface<TCamComOmniNavigation>
 {
-	RTTI_DECLARE(TCamComOmniNavigation, TCameraControlComponentBase) // FUNCTION: SHH 0x10836060 // FUNCTION: SHH 0x10836090 // FUNCTION: SHH 0x10836110 // FUNCTION: SHH 0x10836140
-	CAMERA_COMPONENT_XML_DECLARE("ComponentOmniNavigation") // FUNCTION: SHH 0x10836160
+	RTTI_DECLARE(TCamComOmniNavigation, TCameraControlComponentBase) // FUNCTION: SHH 0x10836060 // FUNCTION: SHH 0x10836090 // FUNCTION: SHH 0x10836110 // FUNCTION: SHH 0x10836140 // FUNCTION: SHH360 0x82760328 // FUNCTION: SHH360 0x82760360 // FUNCTION: SHH360 0x827603f0 // FUNCTION: SHH360 0x827602a8
+	CAMERA_COMPONENT_XML_DECLARE("ComponentOmniNavigation") // FUNCTION: SHH 0x10836160 // FUNCTION: SHH360 0x827602b8
 	TMatrix4 m_worldMat;
 	TVector m_worldPosition;
 	TVector m_worldFocus;
@@ -142,7 +142,7 @@ struct TCamComOmniNavigation : public TCameraControlComponentBase, public TContr
 	bool InDebugMode();
 	ICharacter* GetCharTarget();
 
-	virtual void Render_Debug(const TDebugDrawOptions&) {} // FUNCTION: SHH 0x10836180
+	virtual void Render_Debug(const TDebugDrawOptions&) {} // FUNCTION: SHH 0x10836180 // FUNCTION: SHH360 0x827602c8
 	TVector GetFocus();
 	TVector GetViewVector();
 	virtual void SnapCamera(const TVector& _dir);
@@ -160,7 +160,7 @@ struct TCamComOmniNavigation : public TCameraControlComponentBase, public TContr
 	float GetCombatCameraDistance();
 	float GetCameraDistance();
 	TVector CalcNewLocation(const TVector& newFocus, const TVector& oldLocation);
-	virtual void Tick(const TGTickParams& params) { Tick(params.elapsed); } // FUNCTION: SHH 0x10836190
+	virtual void Tick(const TGTickParams& params) { Tick(params.elapsed); } // FUNCTION: SHH 0x10836190 // STUB: SHH360 0x827602d0
 	virtual bool Tick(float _elapsedTime);
 	virtual TString Description();
 	void CalcPlayerToCameraModifier();
@@ -180,7 +180,7 @@ struct TCamComOmniNavigation : public TCameraControlComponentBase, public TContr
 	virtual void Prop_Serialize(TScriptDef* pScriptDef);
 	virtual void XML_Serialize(TXMLPropertyFormatter& formatter);
 
-	virtual int GetComponentId() const { return 17; } // FUNCTION: SHH 0x108361c0
+	virtual int GetComponentId() const { return 17; } // FUNCTION: SHH 0x108361c0 // FUNCTION: SHH360 0x827602e8
 	virtual void Trigger();
 	virtual void Reset(TCamData& camData);
 	virtual void ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime);

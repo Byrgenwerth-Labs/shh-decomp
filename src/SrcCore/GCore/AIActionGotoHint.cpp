@@ -32,12 +32,12 @@
 
 
 
-TAIActionGotoHint::TAIActionGotoHint() // FUNCTION: SHH 0x1067bdc0
+TAIActionGotoHint::TAIActionGotoHint() // FUNCTION: SHH 0x1067bdc0 // FUNCTION: SHH360 0x8262b9b8
 {
 
 }
 
-TAIActionGotoHint::~TAIActionGotoHint() // FUNCTION: SHH 0x1067bde0
+TAIActionGotoHint::~TAIActionGotoHint() // FUNCTION: SHH 0x1067bde0 // FUNCTION: SHH360 0x8262b9f8
 {
 
 }
@@ -51,7 +51,7 @@ TAIActionGotoHint::~TAIActionGotoHint() // FUNCTION: SHH 0x1067bde0
 
 
 
-void TAIActionGotoHint::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x1067be00
+void TAIActionGotoHint::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x1067be00 // FUNCTION: SHH360 0x8262ba08
 {
 	Parent::InitAction(pActionRecord);
 
@@ -80,7 +80,7 @@ void TAIActionGotoHint::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTIO
 
 
 
-void TAIActionGotoHint::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067be40
+void TAIActionGotoHint::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067be40 // STUB: SHH360 0x8262bbc8
 {
 	TAIWorldStateProperty* pProp = worldState.GetWSProp(WSK_AtNode);
 	if (pProp)
@@ -130,7 +130,7 @@ void TAIActionGotoHint::ActivateAction(TAI* pAI, TAIWorldState& worldState) // F
 
 
 
-void TAIActionGotoHint::ApplyContextEffect(TAI* pAI, TAIWorldState* pWorldStateCur, TAIWorldState* pWorldStateGoal) // FUNCTION: SHH 0x1067c050
+void TAIActionGotoHint::ApplyContextEffect(TAI* pAI, TAIWorldState* pWorldStateCur, TAIWorldState* pWorldStateGoal) // FUNCTION: SHH 0x1067c050 // FUNCTION: SHH360 0x8262ba68
 {
 
 }
@@ -143,7 +143,7 @@ void TAIActionGotoHint::ApplyContextEffect(TAI* pAI, TAIWorldState* pWorldStateC
 
 
 
-bool TAIActionGotoHint::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067c060
+bool TAIActionGotoHint::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067c060 // STUB: SHH360 0x8262bdd8
 {
 	if (!Parent::ValidateContextPreconditions(pAI, worldStateGoal, bIsPlanning))
 		return false;
@@ -254,7 +254,7 @@ bool TAIActionGotoHint::ValidateContextPreconditions(TAI* pAI, TAIWorldState& wo
 
 
 
-bool TAIActionGotoHint::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067c210
+bool TAIActionGotoHint::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067c210 // FUNCTION: SHH360 0x8262ba70
 {
 
 	if (!Parent::ValidateAction(pAI))
@@ -280,7 +280,7 @@ bool TAIActionGotoHint::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067c210
 
 
 
-bool TAIActionGotoHint::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067c250
+bool TAIActionGotoHint::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067c250 // FUNCTION: SHH360 0x8262bad8
 {
 	TAIStateBase* pState = pAI->GetActiveState(STATE_Goto);
 	if (pState && pState->GetStatus() == STATESTATUS_Complete)
@@ -304,7 +304,7 @@ bool TAIActionGotoHint::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067c250
 
 
 
-void TAIActionGotoHint::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x1067c290
+void TAIActionGotoHint::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x1067c290 // FUNCTION: SHH360 0x8262bb20
 {
 	Parent::DeactivateAction(pAI);
 
@@ -324,7 +324,7 @@ void TAIActionGotoHint::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x1067c290
 
 }
 
-IAIHint* TAIActionGotoHint::GetWorldStateHint(TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x1067c2d0
+IAIHint* TAIActionGotoHint::GetWorldStateHint(TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x1067c2d0 // FUNCTION: SHH360 0x8262bd40
 {
 	TAIWorldStateProperty* pPropNode = worldStateGoal.GetWSProp((EAIWorldStatePropKey)2);
 	if (!pPropNode)
@@ -370,10 +370,10 @@ IAIHint* TAIActionGotoHint::GetWorldStateHint(TAIWorldState& worldStateGoal) // 
 
 }
 
-void TAIActionGotoHint::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x1067c360
+void TAIActionGotoHint::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x1067c360 // FUNCTION: SHH360 0x8262bb60
 {
 	Parent::DebugText(debugText, pAI);
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1067c4f0 ??_GTAIActionGotoHint@@UAEPAXI@Z
+// FUNCTION: SHH 0x1067c4f0 ??_GTAIActionGotoHint@@UAEPAXI@Z // FUNCTION: SHH360 0x8262bb68

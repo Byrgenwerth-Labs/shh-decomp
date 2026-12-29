@@ -15,12 +15,12 @@
 
 
 
-_UI::TUILoadingScreenScript::TUILoadingScreenScript(TUIScriptInterface* pMasterScript) // FUNCTION: SHH 0x10d960f0
+_UI::TUILoadingScreenScript::TUILoadingScreenScript(TUIScriptInterface* pMasterScript) // FUNCTION: SHH 0x10d960f0 // FUNCTION: SHH360 0x82aca040
 	: TUIScript(pMasterScript), m_pLoadingScreenPool(0), m_bTitleScreenActive(false)
 {
 }
 
-_UI::TUILoadingScreenScript::~TUILoadingScreenScript() // FUNCTION: SHH 0x10d96180
+_UI::TUILoadingScreenScript::~TUILoadingScreenScript() // FUNCTION: SHH 0x10d96180 // FUNCTION: SHH360 0x82aca248
 {
 	if (m_pLoadingScreenPool)
 	{
@@ -29,7 +29,7 @@ _UI::TUILoadingScreenScript::~TUILoadingScreenScript() // FUNCTION: SHH 0x10d961
 	}
 }
 
-void _UI::TUILoadingScreenScript::Init() // FUNCTION: SHH 0x10d96260
+void _UI::TUILoadingScreenScript::Init() // FUNCTION: SHH 0x10d96260 // STUB: SHH360 0x82ac93e0
 {
 	if (!m_pLoadingScreenPool)
 	{
@@ -38,12 +38,12 @@ void _UI::TUILoadingScreenScript::Init() // FUNCTION: SHH 0x10d96260
 	}
 }
 
-void _UI::TUILoadingScreenScript::InitInLevel() // FUNCTION: SHH 0x10d96300
+void _UI::TUILoadingScreenScript::InitInLevel() // FUNCTION: SHH 0x10d96300 // FUNCTION: SHH360 0x82ac9460
 {
 }
 
 
-void _UI::TUILoadingScreenScript::GetTipListFromLevel(TArray<TIDString>& dPossibleTipList, const TString& levelName) // FUNCTION: SHH 0x10d96310
+void _UI::TUILoadingScreenScript::GetTipListFromLevel(TArray<TIDString>& dPossibleTipList, const TString& levelName) // FUNCTION: SHH 0x10d96310 // FUNCTION: SHH360 0x82aca320
 {
 	if (!StrICmp(*levelName, "M01_Nightmare"))
 	{
@@ -172,7 +172,7 @@ void _UI::TUILoadingScreenScript::GetTipListFromLevel(TArray<TIDString>& dPossib
 }
 
 
-void _UI::TUILoadingScreenScript::GetNextTip(TIDString& nextTip) // FUNCTION: SHH 0x10d972f0
+void _UI::TUILoadingScreenScript::GetNextTip(TIDString& nextTip) // FUNCTION: SHH 0x10d972f0 // FUNCTION: SHH360 0x82ac94e0
 {
 	if (IStandard->base.pIF->pStaticParams->strLoadingScreenTip.Length())
 	{
@@ -188,11 +188,11 @@ void _UI::TUILoadingScreenScript::GetNextTip(TIDString& nextTip) // FUNCTION: SH
 	}
 }
 
-// FUNCTION: SHH 0x10d994c0 ??$rtti_cast@UTUIControllerTextureSwitcher@_UI@@@@YAPAUTUIControllerTextureSwitcher@_UI@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10d994c0 ??$rtti_cast@UTUIControllerTextureSwitcher@_UI@@@@YAPAUTUIControllerTextureSwitcher@_UI@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82ac9470
 template _UI::TUIControllerTextureSwitcher* rtti_cast<_UI::TUIControllerTextureSwitcher>(TRTTI*);
 
 // FUNCTION: SHH 0x10d99310 ??1TUIScript@_UI@@UAE@XZ
-// FUNCTION: SHH 0x10d99480 ??_GTUILoadingScreenScript@_UI@@UAEPAXI@Z
+// FUNCTION: SHH 0x10d99480 ??_GTUILoadingScreenScript@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82aca2d0
 
 
 
@@ -217,7 +217,7 @@ template _UI::TUIControllerTextureSwitcher* rtti_cast<_UI::TUIControllerTextureS
 
 
 
-void _UI::TUILoadingScreenScript::CleanupMemoryPool() // FUNCTION: SHH 0x10d973e0
+void _UI::TUILoadingScreenScript::CleanupMemoryPool() // FUNCTION: SHH 0x10d973e0 // STUB: SHH360 0x82ac9598
 {
 	if (m_dPossibleTipList.Length())
 	{
@@ -248,7 +248,7 @@ void _UI::TUILoadingScreenScript::CleanupMemoryPool() // FUNCTION: SHH 0x10d973e
 	}
 }
 
-void _UI::TUILoadingScreenScript::LockAllTipsIntoMemoryPool() // FUNCTION: SHH 0x10d97680
+void _UI::TUILoadingScreenScript::LockAllTipsIntoMemoryPool() // FUNCTION: SHH 0x10d97680 // STUB: SHH360 0x82ac9848
 {
 	for (int i = 0; i < m_dPossibleTipList.Length(); ++i)
 	{
@@ -277,7 +277,7 @@ void _UI::TUILoadingScreenScript::LockAllTipsIntoMemoryPool() // FUNCTION: SHH 0
 	}
 }
 
-void _UI::TUILoadingScreenScript::LoadSplashScreenIntoMemoryPool() // FUNCTION: SHH 0x10d97950
+void _UI::TUILoadingScreenScript::LoadSplashScreenIntoMemoryPool() // FUNCTION: SHH 0x10d97950 // FUNCTION: SHH360 0x82ac9b38
 {
 	TUIController* pController = rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("LoadingScreen"))->GetController("LoadSplashScreenIntoMemoryPool"));
 
@@ -303,7 +303,7 @@ void _UI::TUILoadingScreenScript::LoadSplashScreenIntoMemoryPool() // FUNCTION: 
 	}
 }
 
-void _UI::TUILoadingScreenScript::RemoveSplashScreenFromMemoryPool() // FUNCTION: SHH 0x10d97b90
+void _UI::TUILoadingScreenScript::RemoveSplashScreenFromMemoryPool() // FUNCTION: SHH 0x10d97b90 // FUNCTION: SHH360 0x82ac9dc8
 {
 	TUIController* pController = rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("LoadingScreen"))->GetController("LoadSplashScreenIntoMemoryPool"));
 
@@ -328,7 +328,7 @@ void _UI::TUILoadingScreenScript::RemoveSplashScreenFromMemoryPool() // FUNCTION
 	m_pLoadingScreenPool->Reset();
 }
 
-void _UI::TUILoadingScreenScript::InitializeTips() // FUNCTION: SHH 0x10d97dd0
+void _UI::TUILoadingScreenScript::InitializeTips() // FUNCTION: SHH 0x10d97dd0 // FUNCTION: SHH360 0x82aca9a8
 {
 	CleanupMemoryPool();
 
@@ -352,7 +352,7 @@ void _UI::TUILoadingScreenScript::InitializeTips() // FUNCTION: SHH 0x10d97dd0
 	LockAllTipsIntoMemoryPool();
 }
 
-bool _UI::TUILoadingScreenScript::Call(TIDString scriptMessage) // FUNCTION: SHH 0x10d97f00
+bool _UI::TUILoadingScreenScript::Call(TIDString scriptMessage) // FUNCTION: SHH 0x10d97f00 // STUB: SHH360 0x82acaac8
 {
 	if (scriptMessage == TIDStringLiteral("ShouldUseTitleScreen"))
 	{

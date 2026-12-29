@@ -47,7 +47,7 @@ else { \
     i.e. you read data without encoding it and then encode only
     some of it.
 ===========================================================================*/
-int BufferedIStream_EncodeBuffer(LPBUFFEREDISTREAM r, int offset) // FUNCTION: SHH 0x10f6c840
+int BufferedIStream_EncodeBuffer(LPBUFFEREDISTREAM r, int offset) // FUNCTION: SHH 0x10f6c840 // FUNCTION: SHH360 0x82c50788
 {
 	int NewBufSize, cBytesActual, l;
 	if (r->encode && offset <= r->bytesavail && offset >= 0) {
@@ -75,7 +75,7 @@ int BufferedIStream_EncodeBuffer(LPBUFFEREDISTREAM r, int offset) // FUNCTION: S
     -1          token not found
     < -1        some error (see BISTREAM.H)
 ===========================================================================*/
-int BufferedIStream_Peek(LPBUFFEREDISTREAM r,  // FUNCTION: SHH 0x10f6ca30
+int BufferedIStream_Peek(LPBUFFEREDISTREAM r,  // FUNCTION: SHH 0x10f6ca30 // FUNCTION: SHH360 0x82c50968
 						 const BYTE *tok,
 						 int len,
 						 int offset)
@@ -130,7 +130,7 @@ int BufferedIStream_AppendBytes(LPBUFFEREDISTREAM r, const BYTE *bytes, int len)
     _ResetBuf resets the position to 0 and ALWAYS
     skip bytes from the start of reader buffer.
 ===========================================================================*/
-int BufferedIStream_ResetBuf(LPBUFFEREDISTREAM r,  // FUNCTION: SHH 0x10f6ced0
+int BufferedIStream_ResetBuf(LPBUFFEREDISTREAM r,  // FUNCTION: SHH 0x10f6ced0 // FUNCTION: SHH360 0x82c50d08
 						 int numBytes)
 {
 	int NewBufSize;
@@ -143,7 +143,7 @@ int BufferedIStream_ResetBuf(LPBUFFEREDISTREAM r,  // FUNCTION: SHH 0x10f6ced0
 	return 0;
 }
 
-LPBUFFEREDISTREAM BufferedIStream_Init(LPBUFFEREDISTREAM r, int blocksize) // FUNCTION: SHH 0x10f6d030
+LPBUFFEREDISTREAM BufferedIStream_Init(LPBUFFEREDISTREAM r, int blocksize) // FUNCTION: SHH 0x10f6d030 // FUNCTION: SHH360 0x82c50e58
 {
 	r->buf = r->ubuf = (BYTE*)NULL;
 	r->bufsize = r->bytesavail = r->pos = r->eof = 0;
@@ -157,7 +157,7 @@ LPBUFFEREDISTREAM BufferedIStream_Init(LPBUFFEREDISTREAM r, int blocksize) // FU
 	return r;
 }
 
-void BufferedIStream_Free(LPBUFFEREDISTREAM r) // FUNCTION: SHH 0x10f6d0c0
+void BufferedIStream_Free(LPBUFFEREDISTREAM r) // FUNCTION: SHH 0x10f6d0c0 // FUNCTION: SHH360 0x82c50ea0
 {
 	if (r->buf != (BYTE*)NULL) {
 		StdFree(r->buf);

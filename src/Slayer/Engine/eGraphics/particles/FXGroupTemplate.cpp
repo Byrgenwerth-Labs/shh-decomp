@@ -27,7 +27,7 @@ TArray<TString> TFXGroupTemplate::m_strFadeDistance;
 
 
 
-TFXGroupTemplate::TFXGroupTemplate() // FUNCTION: SHH 0x1100e850
+TFXGroupTemplate::TFXGroupTemplate() // FUNCTION: SHH 0x1100e850 // FUNCTION: SHH360 0x82841d90
 	: m_nRenderMode(EPR_Auto), m_nFadeDistance(EPF_None), m_fBoundingRadius(0.0f),
 	  m_bTickOffScreen(false), m_bUseUIList(false), m_fCamPullPercentage(0.05f), m_flgFlags(0), m_flgOptions(0)
 {
@@ -40,12 +40,12 @@ TFXGroupTemplate::TFXGroupTemplate() // FUNCTION: SHH 0x1100e850
 		m_strFadeDistance.Add("Far");
 	}
 }
-TFXGroupTemplate::~TFXGroupTemplate() // FUNCTION: SHH 0x1100e9f0
+TFXGroupTemplate::~TFXGroupTemplate() // FUNCTION: SHH 0x1100e9f0 // FUNCTION: SHH360 0x82841190
 {
 	Clear();
 }
 
-void TFXGroupTemplate::Clear() // FUNCTION: SHH 0x1100ea50
+void TFXGroupTemplate::Clear() // FUNCTION: SHH 0x1100ea50 // FUNCTION: SHH360 0x82840f40
 {
 	for (int i = 0; i < m_dEventArray.Length(); ++i)
 	{
@@ -58,17 +58,17 @@ void TFXGroupTemplate::Clear() // FUNCTION: SHH 0x1100ea50
 	m_dEventArray.Clear();
 }
 
-void TFXGroupTemplate::SetName(const char* strName) // FUNCTION: SHH 0x1100eaf0
+void TFXGroupTemplate::SetName(const char* strName) // FUNCTION: SHH 0x1100eaf0 // FUNCTION: SHH360 0x82840070
 {
 	m_strName.Set("%s", strName);
 }
 
-const char* TFXGroupTemplate::GetName() // FUNCTION: SHH 0x1100eb20
+const char* TFXGroupTemplate::GetName() // FUNCTION: SHH 0x1100eb20 // FUNCTION: SHH360 0x828402d8
 {
 	return *m_strName;
 }
 
-TFXEventMapper* TFXGroupTemplate::GetEventMapper(int nIndex) // FUNCTION: SHH 0x1100eb40
+TFXEventMapper* TFXGroupTemplate::GetEventMapper(int nIndex) // FUNCTION: SHH 0x1100eb40 // FUNCTION: SHH360 0x82840340
 {
 	int nCount = 0; // The original initializes the count and reads the array length directly in the test.
 	TFXEventMapper* pReturn = 0;
@@ -81,19 +81,19 @@ TFXEventMapper* TFXGroupTemplate::GetEventMapper(int nIndex) // FUNCTION: SHH 0x
 	return pReturn;
 }
 
-int TFXGroupTemplate::GetEventMapperCount() // FUNCTION: SHH 0x1100eb90
+int TFXGroupTemplate::GetEventMapperCount() // FUNCTION: SHH 0x1100eb90 // FUNCTION: SHH360 0x828402e0
 {
 	return m_dEventArray.Length();
 }
 
-TFXEventMapper* TFXGroupTemplate::AppendEventMapper() // FUNCTION: SHH 0x1100ebb0
+TFXEventMapper* TFXGroupTemplate::AppendEventMapper() // FUNCTION: SHH 0x1100ebb0 // FUNCTION: SHH360 0x828416c8
 {
 	m_dEventArray.Add(new TFXEventMapper);
 
 	return m_dEventArray[m_dEventArray.Length() - 1];
 }
 
-bool TFXGroupTemplate::DeleteEventMapper(int nIndex) // FUNCTION: SHH 0x1100ec60
+bool TFXGroupTemplate::DeleteEventMapper(int nIndex) // FUNCTION: SHH 0x1100ec60 // FUNCTION: SHH360 0x828411d0
 {
 	bool bResult = false;
 
@@ -110,7 +110,7 @@ bool TFXGroupTemplate::DeleteEventMapper(int nIndex) // FUNCTION: SHH 0x1100ec60
 	return bResult;
 }
 
-bool TFXGroupTemplate::DeleteEventMapperObject(TFXEventMapper* pEventMapper) // FUNCTION: SHH 0x1100ed00
+bool TFXGroupTemplate::DeleteEventMapperObject(TFXEventMapper* pEventMapper) // FUNCTION: SHH 0x1100ed00 // FUNCTION: SHH360 0x82841270
 {
 
 
@@ -124,7 +124,7 @@ bool TFXGroupTemplate::DeleteEventMapperObject(TFXEventMapper* pEventMapper) // 
 	return bResult;
 }
 
-int TFXGroupTemplate::FindEventMapperObject(TFXEventMapper* pEventMapper) // FUNCTION: SHH 0x1100ed40
+int TFXGroupTemplate::FindEventMapperObject(TFXEventMapper* pEventMapper) // FUNCTION: SHH 0x1100ed40 // FUNCTION: SHH360 0x82840388
 {
 	for (int i = 0; i < m_dEventArray.Length(); ++i)
 	{
@@ -137,7 +137,7 @@ int TFXGroupTemplate::FindEventMapperObject(TFXEventMapper* pEventMapper) // FUN
 	return -1;
 }
 
-int TFXGroupTemplate::FindEventMapperNamed(const TString& strName, TFXType aType) // FUNCTION: SHH 0x1100eda0
+int TFXGroupTemplate::FindEventMapperNamed(const TString& strName, TFXType aType) // FUNCTION: SHH 0x1100eda0 // FUNCTION: SHH360 0x82840450
 {
 	for (int i = 0; i < m_dEventArray.Length(); ++i)
 	{
@@ -153,7 +153,7 @@ int TFXGroupTemplate::FindEventMapperNamed(const TString& strName, TFXType aType
 
 }
 
-void TFXGroupTemplate::BindMappersToParents() // FUNCTION: SHH 0x1100ee50
+void TFXGroupTemplate::BindMappersToParents() // FUNCTION: SHH 0x1100ee50 // FUNCTION: SHH360 0x82840588
 {
 	for (int i = 0, numMappers = m_dEventArray.Length(); i < numMappers; ++i)
 	{
@@ -170,7 +170,7 @@ void TFXGroupTemplate::BindMappersToParents() // FUNCTION: SHH 0x1100ee50
 	}
 }
 
-void TFXGroupTemplate::DeleteEventMappersWithParent(TFXEventMapper* pEventMapper) // FUNCTION: SHH 0x1100ef00
+void TFXGroupTemplate::DeleteEventMappersWithParent(TFXEventMapper* pEventMapper) // FUNCTION: SHH 0x1100ef00 // FUNCTION: SHH360 0x828412c8
 {
 	int i = 0;
 	ASSERT(pEventMapper);
@@ -191,58 +191,58 @@ void TFXGroupTemplate::DeleteEventMappersWithParent(TFXEventMapper* pEventMapper
 	}
 }
 
-void TFXGroupTemplate::SetRenderMode(EParticleGroupRenderMode nRenderMode) // FUNCTION: SHH 0x1100f120
+void TFXGroupTemplate::SetRenderMode(EParticleGroupRenderMode nRenderMode) // FUNCTION: SHH 0x1100f120 // FUNCTION: SHH360 0x82840080
 {
 	m_nRenderMode = nRenderMode;
 }
 
-EParticleGroupRenderMode TFXGroupTemplate::GetRenderMode() // FUNCTION: SHH 0x1100f140
+EParticleGroupRenderMode TFXGroupTemplate::GetRenderMode() // FUNCTION: SHH 0x1100f140 // FUNCTION: SHH360 0x82840088
 {
 	return static_cast<EParticleGroupRenderMode>(m_nRenderMode);
 }
 
-void TFXGroupTemplate::SetBoundingRadius(float fRadius) // FUNCTION: SHH 0x1100f160
+void TFXGroupTemplate::SetBoundingRadius(float fRadius) // FUNCTION: SHH 0x1100f160 // FUNCTION: SHH360 0x82840090
 {
 	m_fBoundingRadius = fRadius;
 }
 
-float TFXGroupTemplate::GetBoundingRadius() // FUNCTION: SHH 0x1100f180
+float TFXGroupTemplate::GetBoundingRadius() // FUNCTION: SHH 0x1100f180 // FUNCTION: SHH360 0x82840098
 {
 	return m_fBoundingRadius;
 }
 
-void TFXGroupTemplate::SetFadeDistance(int nFade) // FUNCTION: SHH 0x1100f1a0
+void TFXGroupTemplate::SetFadeDistance(int nFade) // FUNCTION: SHH 0x1100f1a0 // FUNCTION: SHH360 0x828400a0
 {
 	m_nFadeDistance = static_cast<EParticleFadeDistance>(nFade);
 }
 
-int TFXGroupTemplate::GetFadeDistance() // FUNCTION: SHH 0x1100f1c0
+int TFXGroupTemplate::GetFadeDistance() // FUNCTION: SHH 0x1100f1c0 // FUNCTION: SHH360 0x828400a8
 {
 	return m_nFadeDistance;
 }
 
-void TFXGroupTemplate::SetPullDistance(float fDistance) // FUNCTION: SHH 0x1100f1e0
+void TFXGroupTemplate::SetPullDistance(float fDistance) // FUNCTION: SHH 0x1100f1e0 // FUNCTION: SHH360 0x828400b0
 {
 	m_fCamPullPercentage = MClamp(fDistance * 0.01f, 0.0f, 1.0f);
 }
 
-float TFXGroupTemplate::GetPullDistance() // FUNCTION: SHH 0x1100f270
+float TFXGroupTemplate::GetPullDistance() // FUNCTION: SHH 0x1100f270 // FUNCTION: SHH360 0x828400f0
 {
 	return m_fCamPullPercentage;
 }
 
-void TFXGroupTemplate::EnableFlags(int nRemove, int nAdd) // FUNCTION: SHH 0x1100f290
+void TFXGroupTemplate::EnableFlags(int nRemove, int nAdd) // FUNCTION: SHH 0x1100f290 // FUNCTION: SHH360 0x828400f8
 {
 	m_flgFlags |= nAdd;
 	m_flgFlags &= ~nRemove;
 }
 
-bool TFXGroupTemplate::IsFlagged(int nFlag) // FUNCTION: SHH 0x1100f2c0
+bool TFXGroupTemplate::IsFlagged(int nFlag) // FUNCTION: SHH 0x1100f2c0 // FUNCTION: SHH360 0x82840110
 {
 	return (m_flgFlags & nFlag) != 0;
 }
 
-bool TFXGroupTemplate::Swap(int nIdx1, int nIdx2) // FUNCTION: SHH 0x1100f2e0
+bool TFXGroupTemplate::Swap(int nIdx1, int nIdx2) // FUNCTION: SHH 0x1100f2e0 // FUNCTION: SHH360 0x82840708
 {
 	bool bResult = false;
 
@@ -261,7 +261,7 @@ bool TFXGroupTemplate::Swap(int nIdx1, int nIdx2) // FUNCTION: SHH 0x1100f2e0
 	return bResult;
 }
 
-bool TFXGroupTemplate::Swap(TFXEventMapper* pMap1, TFXEventMapper* pMap2) // FUNCTION: SHH 0x1100f3e0
+bool TFXGroupTemplate::Swap(TFXEventMapper* pMap1, TFXEventMapper* pMap2) // FUNCTION: SHH 0x1100f3e0 // FUNCTION: SHH360 0x828407f0
 {
 	ASSERT(pMap1);
 	ASSERT(pMap2);
@@ -284,7 +284,7 @@ bool TFXGroupTemplate::Swap(TFXEventMapper* pMap1, TFXEventMapper* pMap2) // FUN
 	return Swap(nIdx1, nIdx2);
 }
 
-bool TFXGroupTemplate::ContainsTemplate(const char* pszTemplateName) // FUNCTION: SHH 0x1100f4e0
+bool TFXGroupTemplate::ContainsTemplate(const char* pszTemplateName) // FUNCTION: SHH 0x1100f4e0 // FUNCTION: SHH360 0x82840968
 {
 
 	TFXEventMapper* pMap = 0;
@@ -310,7 +310,7 @@ bool TFXGroupTemplate::ContainsTemplate(const char* pszTemplateName) // FUNCTION
 
 }
 
-bool TFXGroupTemplate::Serialize(TArchive& aArchive, TString& strError) // FUNCTION: SHH 0x1100f5f0
+bool TFXGroupTemplate::Serialize(TArchive& aArchive, TString& strError) // FUNCTION: SHH 0x1100f5f0 // FUNCTION: SHH360 0x82841750
 {
 	bool bReturn = true;
 
@@ -473,7 +473,7 @@ bool TFXGroupTemplate::Serialize(TArchive& aArchive, TString& strError) // FUNCT
 
 
 
-void* TFXGroupTemplate::ResourceSerialize(TArchive& aArchive, int archiveLength, const TFileName& filename, void* pAppData) // FUNCTION: SHH 0x1100fc10
+void* TFXGroupTemplate::ResourceSerialize(TArchive& aArchive, int archiveLength, const TFileName& filename, void* pAppData) // FUNCTION: SHH 0x1100fc10 // STUB: SHH360 0x82841f08
 {
 	Mem_PushCategory("Particles", MEMORYGROUP_FX_UI);
 
@@ -539,12 +539,12 @@ void* TFXGroupTemplate::ResourceSerialize(TArchive& aArchive, int archiveLength,
 
 
 
-void TFXGroupTemplate::ResourceFree(void* pData) // FUNCTION: SHH 0x1100fed0
+void TFXGroupTemplate::ResourceFree(void* pData) // FUNCTION: SHH 0x1100fed0 // FUNCTION: SHH360 0x82841d40
 {
 	delete static_cast<TFXGroupTemplate*>(pData);
 }
 
-void TFXGroupTemplate::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x1100ff20
+void TFXGroupTemplate::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x1100ff20 // STUB: SHH360 0x828421f8
 {
 
 	if (archive.IsFileEIFF())
@@ -584,12 +584,12 @@ void TFXGroupTemplate::Resource_GetDependencies(TArchiveReadFile& archive, TArra
 
 }
 
-void TFXGroupTemplate::Setup() // FUNCTION: SHH 0x11010140
+void TFXGroupTemplate::Setup() // FUNCTION: SHH 0x11010140 // FUNCTION: SHH360 0x828423f8
 {
 	TResourceManager::RegisterAssetType(RESOURCETYPE_PARTICLE_GROUP, false, ResourceSerialize, 0, ResourceFree, 0, Resource_GetDependencies, 0);
 }
 
-TString TFXGroupTemplate::toString() // FUNCTION: SHH 0x11010170
+TString TFXGroupTemplate::toString() // FUNCTION: SHH 0x11010170 // FUNCTION: SHH360 0x82840a28
 {
 	TString str("+ %s\n", *m_strName);
 	for (int i = 0; i < m_dEventArray.Length(); ++i)
@@ -625,19 +625,19 @@ void TFXGroupTemplate::GetOptionsList(TOptionsList& options) // FUNCTION: SHH 0x
 		"When enabled, particles will ignore the Z buffer and appear in front of all geometry on the scene.");
 }
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x11011240 ??_E?$TArray@PAUTFXEventMapper@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x11011240 ??_E?$TArray@PAUTFXEventMapper@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82840ca0
 
 // Out-of-line instances owned by this object.
-// FUNCTION: SHH 0x11010d80 ??0?$TArray@PAUTFXEventMapper@@@@QAE@XZ
-// FUNCTION: SHH 0x11010e00 ??1?$TArray@PAUTFXEventMapper@@@@UAE@XZ
-// FUNCTION: SHH 0x11010ef0 ?Clear@?$TArray@PAUTFXEventMapper@@@@QAEXXZ
-// FUNCTION: SHH 0x11010f70 ?OnHeapSwitch@?$TArray@PAUTFXEventMapper@@@@UAEXXZ
-// FUNCTION: SHH 0x11010fb0 ?OnHeapReset@?$TArray@PAUTFXEventMapper@@@@UAEXXZ
-// FUNCTION: SHH 0x11011070 ?Add@?$TArray@PAUTFXEventMapper@@@@QAEHABQAUTFXEventMapper@@@Z
-// FUNCTION: SHH 0x110111d0 ?Remove@?$TArray@PAUTFXEventMapper@@@@QAE_NH@Z
-// FUNCTION: SHH 0x11011280 ?At@?$TArray@PAUTFXEventMapper@@@@QAEAAPAUTFXEventMapper@@H@Z
-// FUNCTION: SHH 0x11011370 ?Erase@?$TArray@PAUTFXEventMapper@@@@QAEXPAPAUTFXEventMapper@@0@Z
-// FUNCTION: SHH 0x11011450 ?Expand@?$TArray@PAUTFXEventMapper@@@@AAEXH@Z
-// FUNCTION: SHH 0x110114f0 ?MoveToNewBuffer@?$TArray@PAUTFXEventMapper@@@@AAEXXZ
-// FUNCTION: SHH 0x110115a0 ?SetAllocLength@?$TArray@PAUTFXEventMapper@@@@QAEXH@Z
-// FUNCTION: SHH 0x11011750 ?Allocate@?$TArray@PAUTFXEventMapper@@@@CAPAPAUTFXEventMapper@@H@Z
+// FUNCTION: SHH 0x11010d80 ??0?$TArray@PAUTFXEventMapper@@@@QAE@XZ // FUNCTION: SHH360 0x82840128
+// FUNCTION: SHH 0x11010e00 ??1?$TArray@PAUTFXEventMapper@@@@UAE@XZ // FUNCTION: SHH360 0x82840b78
+// FUNCTION: SHH 0x11010ef0 ?Clear@?$TArray@PAUTFXEventMapper@@@@QAEXXZ // FUNCTION: SHH360 0x82840bf0
+// FUNCTION: SHH 0x11010f70 ?OnHeapSwitch@?$TArray@PAUTFXEventMapper@@@@UAEXXZ // FUNCTION: SHH360 0x82840180
+// FUNCTION: SHH 0x11010fb0 ?OnHeapReset@?$TArray@PAUTFXEventMapper@@@@UAEXXZ // FUNCTION: SHH360 0x82840c38
+// FUNCTION: SHH 0x11011070 ?Add@?$TArray@PAUTFXEventMapper@@@@QAEHABQAUTFXEventMapper@@@Z // FUNCTION: SHH360 0x828415e8
+// FUNCTION: SHH 0x110111d0 ?Remove@?$TArray@PAUTFXEventMapper@@@@QAE_NH@Z // FUNCTION: SHH360 0x82841088
+// FUNCTION: SHH 0x11011280 ?At@?$TArray@PAUTFXEventMapper@@@@QAEAAPAUTFXEventMapper@@H@Z // FUNCTION: SHH360 0x828401d8
+// FUNCTION: SHH 0x11011370 ?Erase@?$TArray@PAUTFXEventMapper@@@@QAEXPAPAUTFXEventMapper@@0@Z // FUNCTION: SHH360 0x82840cf0
+// FUNCTION: SHH 0x11011450 ?Expand@?$TArray@PAUTFXEventMapper@@@@AAEXH@Z // STUB: SHH360 0x828410e8
+// FUNCTION: SHH 0x110114f0 ?MoveToNewBuffer@?$TArray@PAUTFXEventMapper@@@@AAEXXZ // FUNCTION: SHH360 0x82840d98
+// FUNCTION: SHH 0x110115a0 ?SetAllocLength@?$TArray@PAUTFXEventMapper@@@@QAEXH@Z // FUNCTION: SHH360 0x82840e28
+// FUNCTION: SHH 0x11011750 ?Allocate@?$TArray@PAUTFXEventMapper@@@@CAPAPAUTFXEventMapper@@H@Z // FUNCTION: SHH360 0x82840260

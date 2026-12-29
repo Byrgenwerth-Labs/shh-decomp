@@ -34,7 +34,7 @@ using namespace StdAudio;
 
 
 
-int StdAudioConfiguration::GetConfigItemType(const StdAudioItem* pItem) // FUNCTION: SHH 0x10c20900
+int StdAudioConfiguration::GetConfigItemType(const StdAudioItem* pItem) // FUNCTION: SHH 0x10c20900 // FUNCTION: SHH360 0x82bad628
 {
 	if (pItem)
 	{
@@ -48,7 +48,7 @@ int StdAudioConfiguration::GetConfigItemType(const StdAudioItem* pItem) // FUNCT
 
 
 
-StdAudioItem* StdAudioConfiguration::InstanceConfigItem(int nType) // FUNCTION: SHH 0x10c21010
+StdAudioItem* StdAudioConfiguration::InstanceConfigItem(int nType) // FUNCTION: SHH 0x10c21010 // STUB: SHH360 0x82bb2030
 {
 	switch (nType)
 	{
@@ -60,26 +60,26 @@ StdAudioItem* StdAudioConfiguration::InstanceConfigItem(int nType) // FUNCTION: 
 }
 
 
-StdAudioConfiguration::StdAudioConfiguration() // FUNCTION: SHH 0x10c221b0
+StdAudioConfiguration::StdAudioConfiguration() // FUNCTION: SHH 0x10c221b0 // FUNCTION: SHH360 0x82bb28d8
 	: m_pConfigFileData(0)
 {
 }
 
 
-StdAudioConfiguration::StdAudioConfiguration(StdAudioConfigFile* pConfigFileData) // FUNCTION: SHH 0x10c221e0
+StdAudioConfiguration::StdAudioConfiguration(StdAudioConfigFile* pConfigFileData) // FUNCTION: SHH 0x10c221e0 // FUNCTION: SHH360 0x82bb2930
 {
 	InitializeFileData(pConfigFileData);
 }
 
 
-StdAudioConfiguration::~StdAudioConfiguration() // FUNCTION: SHH 0x10c22240
+StdAudioConfiguration::~StdAudioConfiguration() // FUNCTION: SHH 0x10c22240 // FUNCTION: SHH360 0x82bb2990
 {
 	if (m_pConfigFileData)
 		Mem_Free(m_pConfigFileData);
 }
 
 
-bool StdAudioConfiguration::InitializeFileData(StdAudioConfigFile* pConfigFileData) // FUNCTION: SHH 0x10c222a0
+bool StdAudioConfiguration::InitializeFileData(StdAudioConfigFile* pConfigFileData) // FUNCTION: SHH 0x10c222a0 // STUB: SHH360 0x82bae1e0
 {
 	m_pConfigFileData = pConfigFileData;
 	if (pConfigFileData)
@@ -163,7 +163,7 @@ bool StdAudioConfiguration::InitializeFileData(StdAudioConfigFile* pConfigFileDa
 }
 
 
-void StdAudioConfiguration::Init() // FUNCTION: SHH 0x10c22540
+void StdAudioConfiguration::Init() // FUNCTION: SHH 0x10c22540 // FUNCTION: SHH360 0x82bb3278
 {
 	if (m_pConfigFileData)
 	{
@@ -195,7 +195,7 @@ void StdAudioConfiguration::Init() // FUNCTION: SHH 0x10c22540
 
 
 
-void StdAudioConfiguration::Shutdown() // FUNCTION: SHH 0x10c22740
+void StdAudioConfiguration::Shutdown() // FUNCTION: SHH 0x10c22740 // FUNCTION: SHH360 0x82bb29d0
 {
 
 	if (m_pConfigFileData)
@@ -217,7 +217,7 @@ void StdAudioConfiguration::Shutdown() // FUNCTION: SHH 0x10c22740
 
 
 
-unsigned long StdAudioConfiguration::GetNumCues() const // FUNCTION: SHH 0x10c22830
+unsigned long StdAudioConfiguration::GetNumCues() const // FUNCTION: SHH 0x10c22830 // FUNCTION: SHH360 0x82bae3a0
 {
 	if (m_pConfigFileData)
 		return m_pConfigFileData->m_nNumCues;
@@ -226,7 +226,7 @@ unsigned long StdAudioConfiguration::GetNumCues() const // FUNCTION: SHH 0x10c22
 
 
 
-const char* StdAudioConfiguration::GetCueName(unsigned long nIndex) const // FUNCTION: SHH 0x10c22850
+const char* StdAudioConfiguration::GetCueName(unsigned long nIndex) const // FUNCTION: SHH 0x10c22850 // FUNCTION: SHH360 0x82bae3c0
 {
 	if (m_pConfigFileData && nIndex < m_pConfigFileData->m_nNumCues)
 		return m_pConfigFileData->m_pCues[nIndex].m_pName;
@@ -235,7 +235,7 @@ const char* StdAudioConfiguration::GetCueName(unsigned long nIndex) const // FUN
 
 
 
-void StdAudioConfiguration::GetCueNames(StdAudioArray<TString>& nameList) const // FUNCTION: SHH 0x10c22890
+void StdAudioConfiguration::GetCueNames(StdAudioArray<TString>& nameList) const // FUNCTION: SHH 0x10c22890 // FUNCTION: SHH360 0x82bae3f0
 {
 	if (m_pConfigFileData)
 	{
@@ -250,7 +250,7 @@ void StdAudioConfiguration::GetCueNames(StdAudioArray<TString>& nameList) const 
 
 
 
-StdAudioConfigReverbPresets* StdAudioConfiguration::GetReverbPresets() const // FUNCTION: SHH 0x10c22920
+StdAudioConfigReverbPresets* StdAudioConfiguration::GetReverbPresets() const // FUNCTION: SHH 0x10c22920 // FUNCTION: SHH360 0x82bae470
 {
 	if (m_pConfigFileData)
 		return m_pConfigFileData->m_pReverbPresets;
@@ -259,19 +259,19 @@ StdAudioConfigReverbPresets* StdAudioConfiguration::GetReverbPresets() const // 
 
 
 
-void StdAudioConfiguration::SetLowHungerChoke(void* lpvData) // FUNCTION: SHH 0x10c22940
+void StdAudioConfiguration::SetLowHungerChoke(void* lpvData) // FUNCTION: SHH 0x10c22940 // FUNCTION: SHH360 0x82bae490
 {
 	int nHunger = *static_cast<int*>(lpvData);
 	s_nLowHungerChokePoint = nHunger;
 }
 
-void StdAudioConfiguration::SetHighHungerChoke(void* lpvData) // FUNCTION: SHH 0x10c22960
+void StdAudioConfiguration::SetHighHungerChoke(void* lpvData) // FUNCTION: SHH 0x10c22960 // FUNCTION: SHH360 0x82bae4a0
 {
 	int nHunger = *static_cast<int*>(lpvData);
 	s_nHighHungerChokePoint = nHunger;
 }
 
-bool StdAudioConfiguration::ShouldDropCueAtPriority(unsigned int nPriority) const // FUNCTION: SHH 0x10c22980
+bool StdAudioConfiguration::ShouldDropCueAtPriority(unsigned int nPriority) const // FUNCTION: SHH 0x10c22980 // STUB: SHH360 0x82bae4b0
 {
 	enum { MIN_CHOKED_PRIORITY = 32 };
 	if (nPriority < MIN_CHOKED_PRIORITY)
@@ -300,7 +300,7 @@ struct StdAudioConfigPlayerParams { char nLoopCount; char IsStreaming; unsigned 
 
 
 
-StdAudioCue* StdAudioConfiguration::CreateCueInstance(unsigned long nIndex) const // FUNCTION: SHH 0x10c22a10
+StdAudioCue* StdAudioConfiguration::CreateCueInstance(unsigned long nIndex) const // FUNCTION: SHH 0x10c22a10 // STUB: SHH360 0x82bb2b18
 {
 	StdAudioCue* pCue = 0;
 	if (nIndex < m_pConfigFileData->m_nNumCues)
@@ -459,14 +459,14 @@ StdAudioCue* StdAudioConfiguration::CreateCueInstance(unsigned long nIndex) cons
 
 
 
-void StdAudioConfiguration::GetCueParams(unsigned long nIndex, StdAudioConfigCueParams& params) const // FUNCTION: SHH 0x10c23140
+void StdAudioConfiguration::GetCueParams(unsigned long nIndex, StdAudioConfigCueParams& params) const // FUNCTION: SHH 0x10c23140 // FUNCTION: SHH360 0x82bae590
 {
 	if (nIndex < m_pConfigFileData->m_nNumCues)
 		params = m_pConfigFileData->m_pCues[nIndex].m_Params;
 }
 
 
-void StdAudioConfiguration::SetCueParams(unsigned long nIndex, StdAudioConfigCueParams& params) // FUNCTION: SHH 0x10c23180
+void StdAudioConfiguration::SetCueParams(unsigned long nIndex, StdAudioConfigCueParams& params) // FUNCTION: SHH 0x10c23180 // FUNCTION: SHH360 0x82bae5d8
 {
 	if (nIndex < m_pConfigFileData->m_nNumCues)
 		m_pConfigFileData->m_pCues[nIndex].m_Params = params;
@@ -474,7 +474,7 @@ void StdAudioConfiguration::SetCueParams(unsigned long nIndex, StdAudioConfigCue
 
 
 
-void StdAudioConfiguration::SetCueProperties(const StdAudioConfigCue* pConfigCue, StdAudioCue* pCue) const // FUNCTION: SHH 0x10c231c0
+void StdAudioConfiguration::SetCueProperties(const StdAudioConfigCue* pConfigCue, StdAudioCue* pCue) const // FUNCTION: SHH 0x10c231c0 // STUB: SHH360 0x82bae620
 {
 	if (pConfigCue->m_pName)
 		pCue->SetName(pConfigCue->m_pName);
@@ -485,7 +485,7 @@ void StdAudioConfiguration::SetCueProperties(const StdAudioConfigCue* pConfigCue
 
 
 
-void StdAudioConfiguration::CreateGlobalItems() // FUNCTION: SHH 0x10c23210
+void StdAudioConfiguration::CreateGlobalItems() // FUNCTION: SHH 0x10c23210 // STUB: SHH360 0x82bb3050
 {
 	StdAudioContext* pContext = StdAudioContext::GetDefaultContext();
 	if (pContext)
@@ -542,7 +542,7 @@ void StdAudioConfiguration::CreateGlobalItems() // FUNCTION: SHH 0x10c23210
 
 
 
-void StdAudioConfiguration::ConnectDialogToReverb() // FUNCTION: SHH 0x10c23420
+void StdAudioConfiguration::ConnectDialogToReverb() // FUNCTION: SHH 0x10c23420 // STUB: SHH360 0x82baf6b0
 {
 	StdAudioContext* pContext = StdAudioContext::GetDefaultContext();
 
@@ -578,7 +578,7 @@ void StdAudioConfiguration::ConnectDialogToReverb() // FUNCTION: SHH 0x10c23420
 }
 
 
-void StdAudioConfiguration::CreateGlobalLink(const StdAudioConfigGlobalLink* pLink, StdAudioContext* pContext) const // FUNCTION: SHH 0x10c23610
+void StdAudioConfiguration::CreateGlobalLink(const StdAudioConfigGlobalLink* pLink, StdAudioContext* pContext) const // FUNCTION: SHH 0x10c23610 // STUB: SHH360 0x82baf878
 {
 	StdAudioProcess* pOutputProcess = pContext->LockTurn<StdAudioProcess>(pLink->m_OutputProcessId);
 	if (!IsError(pOutputProcess))
@@ -691,116 +691,116 @@ TVector StdAudioPositioner::GetPosition() const
 }
 
 // FUNCTION: SHH 0x10c24450 ?DeleteDependents@StdAudioItem@StdAudio@@UAE?AW4SA_ERROR@2@XZ
-// FUNCTION: SHH 0x10c24460 ?SerializeProperties@StdAudioItem@StdAudio@@UAEXAAUTXMLPropertyFormatter@@@Z
-// FUNCTION: SHH 0x10c24470 ?SetProperties@StdAudioItem@StdAudio@@UAEJPBD@Z
-// FUNCTION: SHH 0x10c24490 ?GetProperties@StdAudioItem@StdAudio@@UBEJPAD_N@Z
-// FUNCTION: SHH 0x10c244b0 ?XML_GetInstName@StdAudioProcess@StdAudio@@UBEPBDXZ
-// FUNCTION: SHH 0x10c244d0 ??0StdAudioPlug@StdAudio@@QAE@XZ
-// FUNCTION: SHH 0x10c245e0 ?XML_GetInstName@StdAudioPlug@StdAudio@@UBEPBDXZ
-// FUNCTION: SHH 0x10c24600 ?XML_Serialize@StdAudioPlug@StdAudio@@UAEXAAUTXMLPropertyFormatter@@@Z // The existing XML_Attr dispatch expands differently from the retail stream helpers.
-// FUNCTION: SHH 0x10c24730 ??_GStdAudioPlug@StdAudio@@UAEPAXI@Z
-// FUNCTION: SHH 0x10c247d0 ?XML_GetInstName@StdAudioKnobInt@StdAudio@@UBEPBDXZ
-// FUNCTION: SHH 0x10c247f0 ?XML_Serialize@StdAudioKnobInt@StdAudio@@UAEXAAUTXMLPropertyFormatter@@@Z // The existing XML_Attr dispatch expands differently from the retail stream helpers.
-// FUNCTION: SHH 0x10c24880 ??_EStdAudioKnobInt@StdAudio@@UAEPAXI@Z
-// FUNCTION: SHH 0x10c248d0 ??_G?$StdAudioKnobBase@H@StdAudio@@UAEPAXI@Z
-// FUNCTION: SHH 0x10c24910 ??0StdAudioPatchFloat@StdAudio@@QAE@XZ
-// FUNCTION: SHH 0x10c249a0 ?XML_GetInstName@StdAudioPatchFloat@StdAudio@@UBEPBDXZ
-// FUNCTION: SHH 0x10c249c0 ??_EStdAudioPatchFloat@StdAudio@@UAEPAXI@Z
-// FUNCTION: SHH 0x10c24a10 ?XML_GetInstName@StdAudioPatchInt16@StdAudio@@UBEPBDXZ
-// FUNCTION: SHH 0x10c24a30 ??_GStdAudioPatchInt16@StdAudio@@UAEPAXI@Z
-// FUNCTION: SHH 0x10c24a80 ?XML_GetInstName@StdAudioPatchByte@StdAudio@@UBEPBDXZ
-// FUNCTION: SHH 0x10c24aa0 ??_GStdAudioPatchByte@StdAudio@@UAEPAXI@Z
-// FUNCTION: SHH 0x10c24af0 ??0StdAudioOscillator@StdAudio@@QAE@XZ
-// FUNCTION: SHH 0x10c24b70 ?XML_GetInstName@StdAudioOscillator@StdAudio@@UBEPBDXZ
-// FUNCTION: SHH 0x10c24b90 ??_GStdAudioOscillator@StdAudio@@UAEPAXI@Z
-// FUNCTION: SHH 0x10c24c30 ??_EStdAudioEmitter@StdAudio@@UAEPAXI@Z
-// FUNCTION: SHH 0x10c24cc0 ?XML_GetInstName@StdAudioNoise@StdAudio@@UBEPBDXZ
-// FUNCTION: SHH 0x10c24ce0 ?XML_Serialize@StdAudioNoise@StdAudio@@UAEXAAUTXMLPropertyFormatter@@@Z
-// FUNCTION: SHH 0x10c24d00 ??_GStdAudioNoise@StdAudio@@UAEPAXI@Z
-// FUNCTION: SHH 0x10c24da0 ?XML_GetInstName@StdAudioTriangle@StdAudio@@UBEPBDXZ
-// FUNCTION: SHH 0x10c24dc0 ?XML_Serialize@StdAudioTriangle@StdAudio@@UAEXAAUTXMLPropertyFormatter@@@Z
-// FUNCTION: SHH 0x10c24de0 ??_EStdAudioTriangle@StdAudio@@UAEPAXI@Z
-// FUNCTION: SHH 0x10c24e80 ?XML_GetInstName@StdAudioDecoderXMA@StdAudio@@UBEPBDXZ
-// FUNCTION: SHH 0x10c24ea0 ??_EStdAudioDecoderXMA@StdAudio@@UAEPAXI@Z
-// FUNCTION: SHH 0x10c24ef0 ?XML_GetInstName@StdAudioListener@StdAudio@@UBEPBDXZ
-// FUNCTION: SHH 0x10c24f10 ?Set@StdAudioListener@StdAudio@@UAE?AW4SA_ERROR@2@PAUTMatrix4@@@Z
-// FUNCTION: SHH 0x10c24f30 ??_GStdAudioListener@StdAudio@@UAEPAXI@Z
-// FUNCTION: SHH 0x10c24f80 ?GetPosition@StdAudioPositioner@StdAudio@@UBE?AUTVector@@XZ
-// FUNCTION: SHH 0x10c24fd0 ?XML_GetInstName@StdAudioPositionerStripped@StdAudio@@UBEPBDXZ
-// FUNCTION: SHH 0x10c24ff0 ??_GStdAudioCollector@StdAudio@@UAEPAXI@Z
-// FUNCTION: SHH 0x10c25080 ??_EStdAudioPositionerStripped@StdAudio@@UAEPAXI@Z
-// FUNCTION: SHH 0x10c250c0 ??_EStdAudioRateConverter@StdAudio@@UAEPAXI@Z
-// FUNCTION: SHH 0x10c25150 ?Set@?$StdAudioKnobBase@H@StdAudio@@UAE?AW4SA_ERROR@2@ABH@Z
-// FUNCTION: SHH 0x10c25240 ?Heartbeat@?$StdAudioKnobBase@H@StdAudio@@UAE?AW4SA_ERROR@2@ABN@Z
-// FUNCTION: SHH 0x10c253b0 ??0?$StdAudioPatchBase@M@StdAudio@@QAE@XZ
-// FUNCTION: SHH 0x10c25570 ??1StdAudioPatchMinorType@StdAudio@@QAE@XZ
-// FUNCTION: SHH 0x10c25590 ??1StdAudioSafeBool@StdAudio@@QAE@XZ
-// FUNCTION: SHH 0x10c255b0 ?Set@?$StdAudioSafeBase@_N@StdAudio@@QAEAB_NAB_N@Z
-// FUNCTION: SHH 0x10c25610 ??1?$StdAudioPatchBase@M@StdAudio@@UAE@XZ
-// FUNCTION: SHH 0x10c25780 ?Get@?$StdAudioSafeBase@_N@StdAudio@@QAE_NXZ
-// FUNCTION: SHH 0x10c257e0 ?Reset@?$StdAudioPatchBase@M@StdAudio@@UAE?AW4SA_ERROR@2@XZ
-// FUNCTION: SHH 0x10c25980 ?AddReader@?$StdAudioPatchBase@M@StdAudio@@UAE?AW4SA_ERROR@2@H@Z
-// FUNCTION: SHH 0x10c259c0 ?ChangeImpedance@?$StdAudioPatchBase@M@StdAudio@@UAE?AW4SA_ERROR@2@PAW4SA_PATCH_MAJOR_TYPE@2@PAUStdAudioPatchMinorType@2@@Z
-// FUNCTION: SHH 0x10c25ca0 ?RemoveReader@?$StdAudioPatchBase@M@StdAudio@@UAE?AW4SA_ERROR@2@H@Z
-// FUNCTION: SHH 0x10c25cc0 ?GetSize@?$StdAudioPatchBase@M@StdAudio@@UAEIXZ
-// FUNCTION: SHH 0x10c25ce0 ?Resize@?$StdAudioPatchBase@M@StdAudio@@UAE?AW4SA_ERROR@2@I@Z
-// FUNCTION: SHH 0x10c25d90 ?EnableBuffer@?$StdAudioPatchBase@M@StdAudio@@UAE?AW4SA_ERROR@2@XZ
-// FUNCTION: SHH 0x10c25ed0 ?DisableBuffer@?$StdAudioPatchBase@M@StdAudio@@UAE?AW4SA_ERROR@2@XZ
-// FUNCTION: SHH 0x10c25f70 ?IsBufferEnabled@?$StdAudioPatchBase@M@StdAudio@@UAE_NXZ
-// FUNCTION: SHH 0x10c25f90 ?Length@?$StdAudioPatchBase@M@StdAudio@@UAEIXZ
-// FUNCTION: SHH 0x10c25fb0 ?Heartbeat@?$StdAudioPatchBase@M@StdAudio@@UAE?AW4SA_ERROR@2@ABN@Z
-// FUNCTION: SHH 0x10c262d0 ?Purge@?$StdAudioPatchBase@M@StdAudio@@UAE?AW4SA_ERROR@2@XZ
-// FUNCTION: SHH 0x10c26300 ?ProcessEvent@?$StdAudioPatchBase@M@StdAudio@@UAE?AW4SA_ERROR@2@PAUStdAudioEvent@2@@Z
-// FUNCTION: SHH 0x10c263e0 ?Detach@?$StdAudioPatchBase@M@StdAudio@@UAE?AW4SA_ERROR@2@XZ
-// FUNCTION: SHH 0x10c26430 ?XML_Serialize@?$StdAudioPatchBase@M@StdAudio@@UAEXAAUTXMLPropertyFormatter@@@Z // The existing XML_Attr dispatch expands differently from the retail stream helpers.
-// FUNCTION: SHH 0x10c26540 ??0?$StdAudioPatchBase@F@StdAudio@@QAE@XZ
-// FUNCTION: SHH 0x10c26700 ??1?$StdAudioPatchBase@F@StdAudio@@UAE@XZ
-// FUNCTION: SHH 0x10c26870 ?Reset@?$StdAudioPatchBase@F@StdAudio@@UAE?AW4SA_ERROR@2@XZ
-// FUNCTION: SHH 0x10c26a00 ?AddReader@?$StdAudioPatchBase@F@StdAudio@@UAE?AW4SA_ERROR@2@H@Z
-// FUNCTION: SHH 0x10c26a40 ?ChangeImpedance@?$StdAudioPatchBase@F@StdAudio@@UAE?AW4SA_ERROR@2@PAW4SA_PATCH_MAJOR_TYPE@2@PAUStdAudioPatchMinorType@2@@Z
-// FUNCTION: SHH 0x10c26d20 ?RemoveReader@?$StdAudioPatchBase@F@StdAudio@@UAE?AW4SA_ERROR@2@H@Z
-// FUNCTION: SHH 0x10c26d40 ?GetSize@?$StdAudioPatchBase@F@StdAudio@@UAEIXZ
-// FUNCTION: SHH 0x10c26d60 ?Resize@?$StdAudioPatchBase@F@StdAudio@@UAE?AW4SA_ERROR@2@I@Z
-// FUNCTION: SHH 0x10c26e10 ?EnableBuffer@?$StdAudioPatchBase@F@StdAudio@@UAE?AW4SA_ERROR@2@XZ
-// FUNCTION: SHH 0x10c26f50 ?DisableBuffer@?$StdAudioPatchBase@F@StdAudio@@UAE?AW4SA_ERROR@2@XZ
-// FUNCTION: SHH 0x10c26ff0 ?IsBufferEnabled@?$StdAudioPatchBase@F@StdAudio@@UAE_NXZ
-// FUNCTION: SHH 0x10c27010 ?Length@?$StdAudioPatchBase@F@StdAudio@@UAEIXZ
-// FUNCTION: SHH 0x10c27030 ?Heartbeat@?$StdAudioPatchBase@F@StdAudio@@UAE?AW4SA_ERROR@2@ABN@Z
-// FUNCTION: SHH 0x10c27350 ?Purge@?$StdAudioPatchBase@F@StdAudio@@UAE?AW4SA_ERROR@2@XZ
-// FUNCTION: SHH 0x10c27380 ?ProcessEvent@?$StdAudioPatchBase@F@StdAudio@@UAE?AW4SA_ERROR@2@PAUStdAudioEvent@2@@Z
-// FUNCTION: SHH 0x10c27460 ?Detach@?$StdAudioPatchBase@F@StdAudio@@UAE?AW4SA_ERROR@2@XZ
-// FUNCTION: SHH 0x10c274b0 ?XML_Serialize@?$StdAudioPatchBase@F@StdAudio@@UAEXAAUTXMLPropertyFormatter@@@Z // The existing XML_Attr dispatch expands differently from the retail stream helpers.
-// FUNCTION: SHH 0x10c275c0 ??0?$StdAudioPatchBase@D@StdAudio@@QAE@XZ
-// FUNCTION: SHH 0x10c27780 ??1?$StdAudioPatchBase@D@StdAudio@@UAE@XZ
-// FUNCTION: SHH 0x10c278f0 ?Reset@?$StdAudioPatchBase@D@StdAudio@@UAE?AW4SA_ERROR@2@XZ
-// FUNCTION: SHH 0x10c27a80 ?AddReader@?$StdAudioPatchBase@D@StdAudio@@UAE?AW4SA_ERROR@2@H@Z
-// FUNCTION: SHH 0x10c27ac0 ?ChangeImpedance@?$StdAudioPatchBase@D@StdAudio@@UAE?AW4SA_ERROR@2@PAW4SA_PATCH_MAJOR_TYPE@2@PAUStdAudioPatchMinorType@2@@Z
-// FUNCTION: SHH 0x10c27da0 ?RemoveReader@?$StdAudioPatchBase@D@StdAudio@@UAE?AW4SA_ERROR@2@H@Z
-// FUNCTION: SHH 0x10c27dc0 ?GetSize@?$StdAudioPatchBase@D@StdAudio@@UAEIXZ
-// FUNCTION: SHH 0x10c27de0 ?Resize@?$StdAudioPatchBase@D@StdAudio@@UAE?AW4SA_ERROR@2@I@Z
-// FUNCTION: SHH 0x10c27e90 ?EnableBuffer@?$StdAudioPatchBase@D@StdAudio@@UAE?AW4SA_ERROR@2@XZ
-// FUNCTION: SHH 0x10c27fd0 ?DisableBuffer@?$StdAudioPatchBase@D@StdAudio@@UAE?AW4SA_ERROR@2@XZ
-// FUNCTION: SHH 0x10c28070 ?IsBufferEnabled@?$StdAudioPatchBase@D@StdAudio@@UAE_NXZ
-// FUNCTION: SHH 0x10c28090 ?Length@?$StdAudioPatchBase@D@StdAudio@@UAEIXZ
-// FUNCTION: SHH 0x10c280b0 ?Heartbeat@?$StdAudioPatchBase@D@StdAudio@@UAE?AW4SA_ERROR@2@ABN@Z
-// FUNCTION: SHH 0x10c283c0 ?Purge@?$StdAudioPatchBase@D@StdAudio@@UAE?AW4SA_ERROR@2@XZ
-// FUNCTION: SHH 0x10c283f0 ?ProcessEvent@?$StdAudioPatchBase@D@StdAudio@@UAE?AW4SA_ERROR@2@PAUStdAudioEvent@2@@Z
-// FUNCTION: SHH 0x10c284d0 ?Detach@?$StdAudioPatchBase@D@StdAudio@@UAE?AW4SA_ERROR@2@XZ
-// FUNCTION: SHH 0x10c28520 ?XML_Serialize@?$StdAudioPatchBase@D@StdAudio@@UAEXAAUTXMLPropertyFormatter@@@Z // The existing XML_Attr dispatch expands differently from the retail stream helpers.
-// FUNCTION: SHH 0x10c28630 ??_E?$StdAudioPatchBase@M@StdAudio@@UAEPAXI@Z
-// FUNCTION: SHH 0x10c28670 ??_E?$StdAudioPatchBase@F@StdAudio@@UAEPAXI@Z
-// FUNCTION: SHH 0x10c286b0 ??_G?$StdAudioPatchBase@D@StdAudio@@UAEPAXI@Z
-// FUNCTION: SHH 0x10c286f0 ??0?$StdAudioBuffer@M@StdAudio@@QAE@XZ
-// FUNCTION: SHH 0x10c287e0 ??1?$StdAudioBuffer@M@StdAudio@@QAE@XZ
-// FUNCTION: SHH 0x10c28850 ?Resize@?$StdAudioBuffer@M@StdAudio@@QAEXI@Z
-// FUNCTION: SHH 0x10c28950 ??0?$StdAudioBuffer@F@StdAudio@@QAE@XZ
-// FUNCTION: SHH 0x10c28a40 ??1?$StdAudioBuffer@F@StdAudio@@QAE@XZ
-// FUNCTION: SHH 0x10c28ab0 ?Resize@?$StdAudioBuffer@F@StdAudio@@QAEXI@Z
-// FUNCTION: SHH 0x10c28ba0 ??0?$StdAudioBuffer@D@StdAudio@@QAE@XZ
-// FUNCTION: SHH 0x10c28c80 ??1?$StdAudioBuffer@D@StdAudio@@QAE@XZ
-// FUNCTION: SHH 0x10c28cf0 ?Resize@?$StdAudioBuffer@D@StdAudio@@QAEXI@Z
-// FUNCTION: SHH 0x10c28de0 ??0?$TArray@PAUStdAudioItem@StdAudio@@@@QAE@XZ
-// FUNCTION: SHH 0x10c28e60 ??1?$TArray@PAUStdAudioItem@StdAudio@@@@UAE@XZ
-// FUNCTION: SHH 0x10c28f50 ?OnHeapSwitch@?$TArray@PAUStdAudioItem@StdAudio@@@@UAEXXZ
-// FUNCTION: SHH 0x10c28f90 ?OnHeapReset@?$TArray@PAUStdAudioItem@StdAudio@@@@UAEXXZ
-// FUNCTION: SHH 0x10c29050 ??_G?$TArray@PAUStdAudioItem@StdAudio@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10c24460 ?SerializeProperties@StdAudioItem@StdAudio@@UAEXAAUTXMLPropertyFormatter@@@Z // FUNCTION: SHH360 0x82bad1d8
+// FUNCTION: SHH 0x10c24470 ?SetProperties@StdAudioItem@StdAudio@@UAEJPBD@Z // FUNCTION: SHH360 0x82bad1e0
+// FUNCTION: SHH 0x10c24490 ?GetProperties@StdAudioItem@StdAudio@@UBEJPAD_N@Z // FUNCTION: SHH360 0x82bad1e8
+// FUNCTION: SHH 0x10c244b0 ?XML_GetInstName@StdAudioProcess@StdAudio@@UBEPBDXZ // FUNCTION: SHH360 0x82bad1f0
+// FUNCTION: SHH 0x10c244d0 ??0StdAudioPlug@StdAudio@@QAE@XZ // STUB: SHH360 0x82baf0c0
+// FUNCTION: SHH 0x10c245e0 ?XML_GetInstName@StdAudioPlug@StdAudio@@UBEPBDXZ // FUNCTION: SHH360 0x82baf220
+// FUNCTION: SHH 0x10c24600 ?XML_Serialize@StdAudioPlug@StdAudio@@UAEXAAUTXMLPropertyFormatter@@@Z // The existing XML_Attr dispatch expands differently from the retail stream helpers. // STUB: SHH360 0x82bb33f8
+// FUNCTION: SHH 0x10c24730 ??_GStdAudioPlug@StdAudio@@UAEPAXI@Z // STUB: SHH360 0x82baf278
+// FUNCTION: SHH 0x10c247d0 ?XML_GetInstName@StdAudioKnobInt@StdAudio@@UBEPBDXZ // FUNCTION: SHH360 0x82baf320
+// FUNCTION: SHH 0x10c247f0 ?XML_Serialize@StdAudioKnobInt@StdAudio@@UAEXAAUTXMLPropertyFormatter@@@Z // The existing XML_Attr dispatch expands differently from the retail stream helpers. // STUB: SHH360 0x82bb3510
+// FUNCTION: SHH 0x10c24880 ??_EStdAudioKnobInt@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82baf340
+// FUNCTION: SHH 0x10c248d0 ??_G?$StdAudioKnobBase@H@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bad208
+// FUNCTION: SHH 0x10c24910 ??0StdAudioPatchFloat@StdAudio@@QAE@XZ // STUB: SHH360 0x82bb1d78
+// FUNCTION: SHH 0x10c249a0 ?XML_GetInstName@StdAudioPatchFloat@StdAudio@@UBEPBDXZ // FUNCTION: SHH360 0x82bb1df0
+// FUNCTION: SHH 0x10c249c0 ??_EStdAudioPatchFloat@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bb1e10
+// FUNCTION: SHH 0x10c24a10 ?XML_GetInstName@StdAudioPatchInt16@StdAudio@@UBEPBDXZ // FUNCTION: SHH360 0x82bb1ed0
+// FUNCTION: SHH 0x10c24a30 ??_GStdAudioPatchInt16@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bb1ef0
+// FUNCTION: SHH 0x10c24a80 ?XML_GetInstName@StdAudioPatchByte@StdAudio@@UBEPBDXZ // FUNCTION: SHH360 0x82bb1fb0
+// FUNCTION: SHH 0x10c24aa0 ??_GStdAudioPatchByte@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bb1fd0
+// FUNCTION: SHH 0x10c24af0 ??0StdAudioOscillator@StdAudio@@QAE@XZ // STUB: SHH360 0x82bafcc8
+// FUNCTION: SHH 0x10c24b70 ?XML_GetInstName@StdAudioOscillator@StdAudio@@UBEPBDXZ // FUNCTION: SHH360 0x82bafd30
+// FUNCTION: SHH 0x10c24b90 ??_GStdAudioOscillator@StdAudio@@UAEPAXI@Z // STUB: SHH360 0x82bafd88
+// FUNCTION: SHH 0x10c24c30 ??_EStdAudioEmitter@StdAudio@@UAEPAXI@Z // STUB: SHH360 0x82baf418
+// FUNCTION: SHH 0x10c24cc0 ?XML_GetInstName@StdAudioNoise@StdAudio@@UBEPBDXZ // FUNCTION: SHH360 0x82baf4b8
+// FUNCTION: SHH 0x10c24ce0 ?XML_Serialize@StdAudioNoise@StdAudio@@UAEXAAUTXMLPropertyFormatter@@@Z // FUNCTION: SHH360 0x82baf4c8
+// FUNCTION: SHH 0x10c24d00 ??_GStdAudioNoise@StdAudio@@UAEPAXI@Z // STUB: SHH360 0x82baf518
+// FUNCTION: SHH 0x10c24da0 ?XML_GetInstName@StdAudioTriangle@StdAudio@@UBEPBDXZ // FUNCTION: SHH360 0x82bafe58
+// FUNCTION: SHH 0x10c24dc0 ?XML_Serialize@StdAudioTriangle@StdAudio@@UAEXAAUTXMLPropertyFormatter@@@Z // FUNCTION: SHH360 0x82bafe68
+// FUNCTION: SHH 0x10c24de0 ??_EStdAudioTriangle@StdAudio@@UAEPAXI@Z // STUB: SHH360 0x82bafeb8
+// FUNCTION: SHH 0x10c24e80 ?XML_GetInstName@StdAudioDecoderXMA@StdAudio@@UBEPBDXZ // FUNCTION: SHH360 0x82bad440
+// FUNCTION: SHH 0x10c24ea0 ??_EStdAudioDecoderXMA@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bad460
+// FUNCTION: SHH 0x10c24ef0 ?XML_GetInstName@StdAudioListener@StdAudio@@UBEPBDXZ // FUNCTION: SHH360 0x82bad560
+// FUNCTION: SHH 0x10c24f10 ?Set@StdAudioListener@StdAudio@@UAE?AW4SA_ERROR@2@PAUTMatrix4@@@Z // FUNCTION: SHH360 0x82bad580
+// FUNCTION: SHH 0x10c24f30 ??_GStdAudioListener@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bad588
+// FUNCTION: SHH 0x10c24f80 ?GetPosition@StdAudioPositioner@StdAudio@@UBE?AUTVector@@XZ // STUB: SHH360 0x82baf580
+// FUNCTION: SHH 0x10c24fd0 ?XML_GetInstName@StdAudioPositionerStripped@StdAudio@@UBEPBDXZ // FUNCTION: SHH360 0x82bae118
+// FUNCTION: SHH 0x10c24ff0 ??_GStdAudioCollector@StdAudio@@UAEPAXI@Z // STUB: SHH360 0x82baf5a0
+// FUNCTION: SHH 0x10c25080 ??_EStdAudioPositionerStripped@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82baf600
+// FUNCTION: SHH 0x10c250c0 ??_EStdAudioRateConverter@StdAudio@@UAEPAXI@Z // STUB: SHH360 0x82baf650
+// FUNCTION: SHH 0x10c25150 ?Set@?$StdAudioKnobBase@H@StdAudio@@UAE?AW4SA_ERROR@2@ABH@Z // STUB: SHH360 0x82baf9d0
+// FUNCTION: SHH 0x10c25240 ?Heartbeat@?$StdAudioKnobBase@H@StdAudio@@UAE?AW4SA_ERROR@2@ABN@Z // STUB: SHH360 0x82bae690
+// FUNCTION: SHH 0x10c253b0 ??0?$StdAudioPatchBase@M@StdAudio@@QAE@XZ // STUB: SHH360 0x82baff20
+// FUNCTION: SHH 0x10c25570 ??1StdAudioPatchMinorType@StdAudio@@QAE@XZ // FUNCTION: SHH360 0x82bad168
+// FUNCTION: SHH 0x10c25590 ??1StdAudioSafeBool@StdAudio@@QAE@XZ // FUNCTION: SHH360 0x82bafcc0
+// FUNCTION: SHH 0x10c255b0 ?Set@?$StdAudioSafeBase@_N@StdAudio@@QAEAB_NAB_N@Z // FUNCTION: SHH360 0x82bae7a0
+// FUNCTION: SHH 0x10c25610 ??1?$StdAudioPatchBase@M@StdAudio@@UAE@XZ // STUB: SHH360 0x82bb0860
+// FUNCTION: SHH 0x10c25780 ?Get@?$StdAudioSafeBase@_N@StdAudio@@QAE_NXZ // FUNCTION: SHH360 0x82bb01a0
+// FUNCTION: SHH 0x10c257e0 ?Reset@?$StdAudioPatchBase@M@StdAudio@@UAE?AW4SA_ERROR@2@XZ // STUB: SHH360 0x82bafa68
+// FUNCTION: SHH 0x10c25980 ?AddReader@?$StdAudioPatchBase@M@StdAudio@@UAE?AW4SA_ERROR@2@H@Z // STUB: SHH360 0x82bafff0
+// FUNCTION: SHH 0x10c259c0 ?ChangeImpedance@?$StdAudioPatchBase@M@StdAudio@@UAE?AW4SA_ERROR@2@PAW4SA_PATCH_MAJOR_TYPE@2@PAUStdAudioPatchMinorType@2@@Z // STUB: SHH360 0x82bb0270
+// FUNCTION: SHH 0x10c25ca0 ?RemoveReader@?$StdAudioPatchBase@M@StdAudio@@UAE?AW4SA_ERROR@2@H@Z // STUB: SHH360 0x82bb0020
+// FUNCTION: SHH 0x10c25cc0 ?GetSize@?$StdAudioPatchBase@M@StdAudio@@UAEIXZ // STUB: SHH360 0x82bb0030
+// FUNCTION: SHH 0x10c25ce0 ?Resize@?$StdAudioPatchBase@M@StdAudio@@UAE?AW4SA_ERROR@2@I@Z // STUB: SHH360 0x82bb0428
+// FUNCTION: SHH 0x10c25d90 ?EnableBuffer@?$StdAudioPatchBase@M@StdAudio@@UAE?AW4SA_ERROR@2@XZ // STUB: SHH360 0x82bb04c8
+// FUNCTION: SHH 0x10c25ed0 ?DisableBuffer@?$StdAudioPatchBase@M@StdAudio@@UAE?AW4SA_ERROR@2@XZ // STUB: SHH360 0x82bb05b0
+// FUNCTION: SHH 0x10c25f70 ?IsBufferEnabled@?$StdAudioPatchBase@M@StdAudio@@UAE_NXZ // STUB: SHH360 0x82bb0678
+// FUNCTION: SHH 0x10c25f90 ?Length@?$StdAudioPatchBase@M@StdAudio@@UAEIXZ // STUB: SHH360 0x82bb0038
+// FUNCTION: SHH 0x10c25fb0 ?Heartbeat@?$StdAudioPatchBase@M@StdAudio@@UAE?AW4SA_ERROR@2@ABN@Z // STUB: SHH360 0x82bb0680
+// FUNCTION: SHH 0x10c262d0 ?Purge@?$StdAudioPatchBase@M@StdAudio@@UAE?AW4SA_ERROR@2@XZ // STUB: SHH360 0x82bb0040
+// FUNCTION: SHH 0x10c26300 ?ProcessEvent@?$StdAudioPatchBase@M@StdAudio@@UAE?AW4SA_ERROR@2@PAUStdAudioEvent@2@@Z // STUB: SHH360 0x82bb0070
+// FUNCTION: SHH 0x10c263e0 ?Detach@?$StdAudioPatchBase@M@StdAudio@@UAE?AW4SA_ERROR@2@XZ // STUB: SHH360 0x82bb0140
+// FUNCTION: SHH 0x10c26430 ?XML_Serialize@?$StdAudioPatchBase@M@StdAudio@@UAEXAAUTXMLPropertyFormatter@@@Z // The existing XML_Attr dispatch expands differently from the retail stream helpers. // STUB: SHH360 0x82bb3598
+// FUNCTION: SHH 0x10c26540 ??0?$StdAudioPatchBase@F@StdAudio@@QAE@XZ // STUB: SHH360 0x82bb08d8
+// FUNCTION: SHH 0x10c26700 ??1?$StdAudioPatchBase@F@StdAudio@@UAE@XZ // STUB: SHH360 0x82bb11a8
+// FUNCTION: SHH 0x10c26870 ?Reset@?$StdAudioPatchBase@F@StdAudio@@UAE?AW4SA_ERROR@2@XZ // STUB: SHH360 0x82bafb28
+// FUNCTION: SHH 0x10c26a00 ?AddReader@?$StdAudioPatchBase@F@StdAudio@@UAE?AW4SA_ERROR@2@H@Z // STUB: SHH360 0x82bb09a8
+// FUNCTION: SHH 0x10c26a40 ?ChangeImpedance@?$StdAudioPatchBase@F@StdAudio@@UAE?AW4SA_ERROR@2@PAW4SA_PATCH_MAJOR_TYPE@2@PAUStdAudioPatchMinorType@2@@Z // STUB: SHH360 0x82bb0bb8
+// FUNCTION: SHH 0x10c26d20 ?RemoveReader@?$StdAudioPatchBase@F@StdAudio@@UAE?AW4SA_ERROR@2@H@Z // STUB: SHH360 0x82bb09d8
+// FUNCTION: SHH 0x10c26d40 ?GetSize@?$StdAudioPatchBase@F@StdAudio@@UAEIXZ // STUB: SHH360 0x82bb09e8
+// FUNCTION: SHH 0x10c26d60 ?Resize@?$StdAudioPatchBase@F@StdAudio@@UAE?AW4SA_ERROR@2@I@Z // STUB: SHH360 0x82bb0d70
+// FUNCTION: SHH 0x10c26e10 ?EnableBuffer@?$StdAudioPatchBase@F@StdAudio@@UAE?AW4SA_ERROR@2@XZ // STUB: SHH360 0x82bb0e10
+// FUNCTION: SHH 0x10c26f50 ?DisableBuffer@?$StdAudioPatchBase@F@StdAudio@@UAE?AW4SA_ERROR@2@XZ // STUB: SHH360 0x82bb0ef8
+// FUNCTION: SHH 0x10c26ff0 ?IsBufferEnabled@?$StdAudioPatchBase@F@StdAudio@@UAE_NXZ // STUB: SHH360 0x82bb0fc0
+// FUNCTION: SHH 0x10c27010 ?Length@?$StdAudioPatchBase@F@StdAudio@@UAEIXZ // STUB: SHH360 0x82bb09f0
+// FUNCTION: SHH 0x10c27030 ?Heartbeat@?$StdAudioPatchBase@F@StdAudio@@UAE?AW4SA_ERROR@2@ABN@Z // STUB: SHH360 0x82bb0fc8
+// FUNCTION: SHH 0x10c27350 ?Purge@?$StdAudioPatchBase@F@StdAudio@@UAE?AW4SA_ERROR@2@XZ // STUB: SHH360 0x82bb09f8
+// FUNCTION: SHH 0x10c27380 ?ProcessEvent@?$StdAudioPatchBase@F@StdAudio@@UAE?AW4SA_ERROR@2@PAUStdAudioEvent@2@@Z // STUB: SHH360 0x82bb0a28
+// FUNCTION: SHH 0x10c27460 ?Detach@?$StdAudioPatchBase@F@StdAudio@@UAE?AW4SA_ERROR@2@XZ // STUB: SHH360 0x82bb0af8
+// FUNCTION: SHH 0x10c274b0 ?XML_Serialize@?$StdAudioPatchBase@F@StdAudio@@UAEXAAUTXMLPropertyFormatter@@@Z // The existing XML_Attr dispatch expands differently from the retail stream helpers. // STUB: SHH360 0x82bb3688
+// FUNCTION: SHH 0x10c275c0 ??0?$StdAudioPatchBase@D@StdAudio@@QAE@XZ // STUB: SHH360 0x82bb1220
+// FUNCTION: SHH 0x10c27780 ??1?$StdAudioPatchBase@D@StdAudio@@UAE@XZ // STUB: SHH360 0x82bb1ae0
+// FUNCTION: SHH 0x10c278f0 ?Reset@?$StdAudioPatchBase@D@StdAudio@@UAE?AW4SA_ERROR@2@XZ // STUB: SHH360 0x82bafbe0
+// FUNCTION: SHH 0x10c27a80 ?AddReader@?$StdAudioPatchBase@D@StdAudio@@UAE?AW4SA_ERROR@2@H@Z // STUB: SHH360 0x82bb12f0
+// FUNCTION: SHH 0x10c27ac0 ?ChangeImpedance@?$StdAudioPatchBase@D@StdAudio@@UAE?AW4SA_ERROR@2@PAW4SA_PATCH_MAJOR_TYPE@2@PAUStdAudioPatchMinorType@2@@Z // STUB: SHH360 0x82bb1500
+// FUNCTION: SHH 0x10c27da0 ?RemoveReader@?$StdAudioPatchBase@D@StdAudio@@UAE?AW4SA_ERROR@2@H@Z // STUB: SHH360 0x82bb1320
+// FUNCTION: SHH 0x10c27dc0 ?GetSize@?$StdAudioPatchBase@D@StdAudio@@UAEIXZ // STUB: SHH360 0x82bb1330
+// FUNCTION: SHH 0x10c27de0 ?Resize@?$StdAudioPatchBase@D@StdAudio@@UAE?AW4SA_ERROR@2@I@Z // STUB: SHH360 0x82bb16b8
+// FUNCTION: SHH 0x10c27e90 ?EnableBuffer@?$StdAudioPatchBase@D@StdAudio@@UAE?AW4SA_ERROR@2@XZ // STUB: SHH360 0x82bb1758
+// FUNCTION: SHH 0x10c27fd0 ?DisableBuffer@?$StdAudioPatchBase@D@StdAudio@@UAE?AW4SA_ERROR@2@XZ // STUB: SHH360 0x82bb1840
+// FUNCTION: SHH 0x10c28070 ?IsBufferEnabled@?$StdAudioPatchBase@D@StdAudio@@UAE_NXZ // STUB: SHH360 0x82bb1908
+// FUNCTION: SHH 0x10c28090 ?Length@?$StdAudioPatchBase@D@StdAudio@@UAEIXZ // STUB: SHH360 0x82bb1338
+// FUNCTION: SHH 0x10c280b0 ?Heartbeat@?$StdAudioPatchBase@D@StdAudio@@UAE?AW4SA_ERROR@2@ABN@Z // STUB: SHH360 0x82bb1910
+// FUNCTION: SHH 0x10c283c0 ?Purge@?$StdAudioPatchBase@D@StdAudio@@UAE?AW4SA_ERROR@2@XZ // STUB: SHH360 0x82bb1340
+// FUNCTION: SHH 0x10c283f0 ?ProcessEvent@?$StdAudioPatchBase@D@StdAudio@@UAE?AW4SA_ERROR@2@PAUStdAudioEvent@2@@Z // STUB: SHH360 0x82bb1370
+// FUNCTION: SHH 0x10c284d0 ?Detach@?$StdAudioPatchBase@D@StdAudio@@UAE?AW4SA_ERROR@2@XZ // STUB: SHH360 0x82bb1440
+// FUNCTION: SHH 0x10c28520 ?XML_Serialize@?$StdAudioPatchBase@D@StdAudio@@UAEXAAUTXMLPropertyFormatter@@@Z // The existing XML_Attr dispatch expands differently from the retail stream helpers. // STUB: SHH360 0x82bb3778
+// FUNCTION: SHH 0x10c28630 ??_E?$StdAudioPatchBase@M@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bb1b58
+// FUNCTION: SHH 0x10c28670 ??_E?$StdAudioPatchBase@F@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bb1ba8
+// FUNCTION: SHH 0x10c286b0 ??_G?$StdAudioPatchBase@D@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bb1bf8
+// FUNCTION: SHH 0x10c286f0 ??0?$StdAudioBuffer@M@StdAudio@@QAE@XZ // STUB: SHH360 0x82bae860
+// FUNCTION: SHH 0x10c287e0 ??1?$StdAudioBuffer@M@StdAudio@@QAE@XZ // FUNCTION: SHH360 0x82bae918
+// FUNCTION: SHH 0x10c28850 ?Resize@?$StdAudioBuffer@M@StdAudio@@QAEXI@Z // FUNCTION: SHH360 0x82bae958
+// FUNCTION: SHH 0x10c28950 ??0?$StdAudioBuffer@F@StdAudio@@QAE@XZ // STUB: SHH360 0x82baea88
+// FUNCTION: SHH 0x10c28a40 ??1?$StdAudioBuffer@F@StdAudio@@QAE@XZ // FUNCTION: SHH360 0x82baeb38
+// FUNCTION: SHH 0x10c28ab0 ?Resize@?$StdAudioBuffer@F@StdAudio@@QAEXI@Z // FUNCTION: SHH360 0x82baeb78
+// FUNCTION: SHH 0x10c28ba0 ??0?$StdAudioBuffer@D@StdAudio@@QAE@XZ // STUB: SHH360 0x82baeca0
+// FUNCTION: SHH 0x10c28c80 ??1?$StdAudioBuffer@D@StdAudio@@QAE@XZ // FUNCTION: SHH360 0x82baed48
+// FUNCTION: SHH 0x10c28cf0 ?Resize@?$StdAudioBuffer@D@StdAudio@@QAEXI@Z // FUNCTION: SHH360 0x82baed88
+// FUNCTION: SHH 0x10c28de0 ??0?$TArray@PAUStdAudioItem@StdAudio@@@@QAE@XZ // FUNCTION: SHH360 0x82baee98
+// FUNCTION: SHH 0x10c28e60 ??1?$TArray@PAUStdAudioItem@StdAudio@@@@UAE@XZ // FUNCTION: SHH360 0x82bb1c48
+// FUNCTION: SHH 0x10c28f50 ?OnHeapSwitch@?$TArray@PAUStdAudioItem@StdAudio@@@@UAEXXZ // FUNCTION: SHH360 0x82baeef0
+// FUNCTION: SHH 0x10c28f90 ?OnHeapReset@?$TArray@PAUStdAudioItem@StdAudio@@@@UAEXXZ // FUNCTION: SHH360 0x82bb1cc0
+// FUNCTION: SHH 0x10c29050 ??_G?$TArray@PAUStdAudioItem@StdAudio@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82bb1d28

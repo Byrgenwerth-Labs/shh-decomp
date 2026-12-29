@@ -58,7 +58,7 @@ TArray<int> TAIAttackMgr::TDecisionGroup::s_dRetreat;
 
 
 
-TAIAttackMgr::TAIAttackMgr() // FUNCTION: SHH 0x105e6130
+TAIAttackMgr::TAIAttackMgr() // FUNCTION: SHH 0x105e6130 // FUNCTION: SHH360 0x825c1258
 	: m_pAI(0),
 	  m_pCharacter(0),
 	  m_pPlannedAttack(0),
@@ -89,7 +89,7 @@ TAIAttackMgr::TAIAttackMgr() // FUNCTION: SHH 0x105e6130
 }
 
 
-TAIAttackMgr::~TAIAttackMgr() // FUNCTION: SHH 0x105e6290
+TAIAttackMgr::~TAIAttackMgr() // FUNCTION: SHH 0x105e6290 // FUNCTION: SHH360 0x825c0220
 {
 }
 
@@ -101,7 +101,7 @@ TAIAttackMgr::~TAIAttackMgr() // FUNCTION: SHH 0x105e6290
 
 
 
-bool TAIAttackMgr::Initialize(TAI* pAI) // FUNCTION: SHH 0x105e62f0 // Verify the two assert sites and the character setup call.
+bool TAIAttackMgr::Initialize(TAI* pAI) // FUNCTION: SHH 0x105e62f0 // Verify the two assert sites and the character setup call. // FUNCTION: SHH360 0x825be8d8
 {
 	if (!pAI)
 	{
@@ -123,7 +123,7 @@ bool TAIAttackMgr::Initialize(TAI* pAI) // FUNCTION: SHH 0x105e62f0 // Verify th
 
 	return true;
 }
-bool TAIAttackMgr::IsEnemyInRange(float fRange) // FUNCTION: SHH 0x105e6430
+bool TAIAttackMgr::IsEnemyInRange(float fRange) // FUNCTION: SHH 0x105e6430 // FUNCTION: SHH360 0x825be0e8
 {
 	if (m_pAI->GetBrain()->Get_DistanceToEnemy() <= fRange)
 	{
@@ -133,20 +133,20 @@ bool TAIAttackMgr::IsEnemyInRange(float fRange) // FUNCTION: SHH 0x105e6430
 	return false;
 }
 
-ICharacter* TAIAttackMgr::GetCurrentEnemy() // FUNCTION: SHH 0x105e6470
+ICharacter* TAIAttackMgr::GetCurrentEnemy() // FUNCTION: SHH 0x105e6470 // FUNCTION: SHH360 0x825be108
 {
 	ICharacter* pEnemy = TAITools::GetCharacterObject(m_pAI->GetBrain()->Get_TargetObject());
 	return pEnemy;
 }
 
-ICharacter* TAIAttackMgr::GetPreviousEnemy() // FUNCTION: SHH 0x105e64b0
+ICharacter* TAIAttackMgr::GetPreviousEnemy() // FUNCTION: SHH 0x105e64b0 // FUNCTION: SHH360 0x825be118
 {
 	ICharacter* pEnemy = TAITools::GetCharacterObject(m_pAI->GetBrain()->Get_PreviousTargetObject());
 	return pEnemy;
 }
 
 
-bool TAIAttackMgr::UpdateBlock(float fElapsed) // FUNCTION: SHH 0x105e64f0
+bool TAIAttackMgr::UpdateBlock(float fElapsed) // FUNCTION: SHH 0x105e64f0 // STUB: SHH360 0x825bf338
 {
 	if (m_bPlanningBlock)
 	{
@@ -183,13 +183,13 @@ bool TAIAttackMgr::UpdateBlock(float fElapsed) // FUNCTION: SHH 0x105e64f0
 	return false;
 }
 
-void TAIAttackMgr::FailBlock() // FUNCTION: SHH 0x105e66b0
+void TAIAttackMgr::FailBlock() // FUNCTION: SHH 0x105e66b0 // FUNCTION: SHH360 0x825be128
 {
 	m_bFailBlock = true;
 }
 
 
-bool TAIAttackMgr::UpdateBranch(float fElapsed) // FUNCTION: SHH 0x105e66d0
+bool TAIAttackMgr::UpdateBranch(float fElapsed) // FUNCTION: SHH 0x105e66d0 // STUB: SHH360 0x825c0258
 {
 
 	if (!m_pBranchSequence)
@@ -227,7 +227,7 @@ bool TAIAttackMgr::UpdateBranch(float fElapsed) // FUNCTION: SHH 0x105e66d0
 }
 
 
-void TAIAttackMgr::InformTransAccepted(const TAITrans& trans) // FUNCTION: SHH 0x105e6940
+void TAIAttackMgr::InformTransAccepted(const TAITrans& trans) // FUNCTION: SHH 0x105e6940 // FUNCTION: SHH360 0x825bf470
 {
 
 	TAITools::HandleAIInCombat(m_pAI);
@@ -268,7 +268,7 @@ void TAIAttackMgr::InformTransAccepted(const TAITrans& trans) // FUNCTION: SHH 0
 	m_bDoingHelplessAttack = (attackInfo.flags & 0x800) > 0;
 
 }
-void TAIAttackMgr::UpdateCurrentAttack(float fElapsed) // FUNCTION: SHH 0x105e6ab0
+void TAIAttackMgr::UpdateCurrentAttack(float fElapsed) // FUNCTION: SHH 0x105e6ab0 // FUNCTION: SHH360 0x825c1e58
 {
 	if (!m_pSelectedAttack && !m_pCurrentAttack)
 		return;
@@ -298,7 +298,7 @@ void TAIAttackMgr::UpdateCurrentAttack(float fElapsed) // FUNCTION: SHH 0x105e6a
 
 
 
-bool TAIAttackMgr::UpdateAttack(float fElapsed) // FUNCTION: SHH 0x105e6c90
+bool TAIAttackMgr::UpdateAttack(float fElapsed) // FUNCTION: SHH 0x105e6c90 // STUB: SHH360 0x825c2580
 {
 	if (TAITools::GetElapsedTime() - 2.0 > m_pAI->GetBrain()->Get_TargetLastVisibleTime())
 	{
@@ -501,33 +501,33 @@ bool TAIAttackMgr::UpdateAttack(float fElapsed) // FUNCTION: SHH 0x105e6c90
 
 
 
-void TAIAttackMgr::CancelPlannedAttack() // FUNCTION: SHH 0x105e72a0
+void TAIAttackMgr::CancelPlannedAttack() // FUNCTION: SHH 0x105e72a0 // FUNCTION: SHH360 0x825be138
 {
 	m_bDoingHelplessAttack = false;
 	m_pPlannedAttack = 0;
 }
 
-bool TAIAttackMgr::GetInfo(const scripting::TSequence* pSequence, TAttackInfo& info) // FUNCTION: SHH 0x105e72c0
+bool TAIAttackMgr::GetInfo(const scripting::TSequence* pSequence, TAttackInfo& info) // FUNCTION: SHH 0x105e72c0 // FUNCTION: SHH360 0x825be148
 {
 	return m_pAI->GetInfo(pSequence, info);
 }
 
-const TArray<TAITrans>& TAIAttackMgr::GetTransList() // FUNCTION: SHH 0x105e72e0 // Compare the inlined selection of the character transition list.
+const TArray<TAITrans>& TAIAttackMgr::GetTransList() // FUNCTION: SHH 0x105e72e0 // Compare the inlined selection of the character transition list. // FUNCTION: SHH360 0x825be150
 {
 	return m_pAI->m_pCharacter->pState->GetTransList();
 }
 
-void TAIAttackMgr::AcceptTrans(int iTrans) // FUNCTION: SHH 0x105e7340 // Verify the call to TCharState::AcceptTrans.
+void TAIAttackMgr::AcceptTrans(int iTrans) // FUNCTION: SHH 0x105e7340 // Verify the call to TCharState::AcceptTrans. // FUNCTION: SHH360 0x825be178
 {
 	m_pAI->m_pCharacter->pState->AcceptTrans(iTrans);
 }
 
-bool TAIAttackMgr::IsFullyCommitted() // FUNCTION: SHH 0x105e7370 // Compare the inlined category test.
+bool TAIAttackMgr::IsFullyCommitted() // FUNCTION: SHH 0x105e7370 // Compare the inlined category test. // STUB: SHH360 0x825be9b0
 {
 	return m_pAI->m_pCharacter->pState->IsCurCategory(_sqcat_fullycommitted);
 }
 
-bool TAIAttackMgr::IsAttackValid(scripting::TSequence* pSequence) // FUNCTION: SHH 0x105e73b0
+bool TAIAttackMgr::IsAttackValid(scripting::TSequence* pSequence) // FUNCTION: SHH 0x105e73b0 // FUNCTION: SHH360 0x825c1300
 {
 	const TArray<TAITrans>& dTransList = GetTransList();
 
@@ -547,7 +547,7 @@ bool TAIAttackMgr::IsAttackValid(scripting::TSequence* pSequence) // FUNCTION: S
 }
 
 
-bool TAIAttackMgr::ValidateTrans(const TAITrans& trans) // FUNCTION: SHH 0x105e7420
+bool TAIAttackMgr::ValidateTrans(const TAITrans& trans) // FUNCTION: SHH 0x105e7420 // STUB: SHH360 0x825c0460
 {
 	const scripting::TSequence* pSequence = trans.pSequence;
 	TAttackInfo attackInfo;
@@ -719,7 +719,7 @@ bool TAIAttackMgr::ValidateTrans(const TAITrans& trans) // FUNCTION: SHH 0x105e7
 
 
 
-bool TAIAttackMgr::EnemyIsHelpless() // FUNCTION: SHH 0x105e8af0
+bool TAIAttackMgr::EnemyIsHelpless() // FUNCTION: SHH 0x105e8af0 // FUNCTION: SHH360 0x825bf578
 {
 
 
@@ -790,7 +790,7 @@ bool TAIAttackMgr::EnemyIsHelpless() // FUNCTION: SHH 0x105e8af0
 }
 
 
-bool TAIAttackMgr::AttackAllowed() // FUNCTION: SHH 0x105e8cc0
+bool TAIAttackMgr::AttackAllowed() // FUNCTION: SHH 0x105e8cc0 // STUB: SHH360 0x825bf6c8
 {
 
 
@@ -857,7 +857,7 @@ bool TAIAttackMgr::AttackAllowed() // FUNCTION: SHH 0x105e8cc0
 	return true;
 }
 
-void TAIAttackMgr::ResetAutoBlockVars() // FUNCTION: SHH 0x105e8ed0
+void TAIAttackMgr::ResetAutoBlockVars() // FUNCTION: SHH 0x105e8ed0 // FUNCTION: SHH360 0x825be188
 {
 	m_pAI->GetBrain()->Set_HitsBlocked(0);
 	m_pAI->GetBrain()->Set_BlockCount(0);
@@ -875,7 +875,7 @@ void TAIAttackMgr::ResetAutoBlockVars() // FUNCTION: SHH 0x105e8ed0
 	m_pAI->GetBrain()->Set_GuardErosionTimer(0.0f);
 }
 
-void TAIAttackMgr::Update() // FUNCTION: SHH 0x105e9010
+void TAIAttackMgr::Update() // FUNCTION: SHH 0x105e9010 // STUB: SHH360 0x825c2b40
 {
 	if (!m_pAI->m_pCharacter)
 		return;
@@ -1115,7 +1115,7 @@ void TAIAttackMgr::Update() // FUNCTION: SHH 0x105e9010
 
 
 
-bool TAIAttackMgr::PrepareWeapon(const TString& weaponName) // FUNCTION: SHH 0x105e9490
+bool TAIAttackMgr::PrepareWeapon(const TString& weaponName) // FUNCTION: SHH 0x105e9490 // STUB: SHH360 0x825be260
 {
 
 
@@ -1139,43 +1139,43 @@ bool TAIAttackMgr::PrepareWeapon(const TString& weaponName) // FUNCTION: SHH 0x1
 
 	return true;
 
-}bool TAIAttackMgr::IsMySequence(unsigned int seq) // FUNCTION: SHH 0x105e95a0 // Compare the inlined category test.
+}bool TAIAttackMgr::IsMySequence(unsigned int seq) // FUNCTION: SHH 0x105e95a0 // Compare the inlined category test. // STUB: SHH360 0x825be9c8
 {
 	return m_pAI->m_pCharacter->pState->IsCurCategory(seq);
 }
 
-bool TAIAttackMgr::IsMySequence(unsigned int seq, unsigned int seq2) // FUNCTION: SHH 0x105e95e0 // Compare the two-category inline accessor.
+bool TAIAttackMgr::IsMySequence(unsigned int seq, unsigned int seq2) // FUNCTION: SHH 0x105e95e0 // Compare the two-category inline accessor. // STUB: SHH360 0x825bea38
 {
 	return m_pAI->m_pCharacter->pState->IsCurCategory(seq, seq2);
 }
 
-bool TAIAttackMgr::IsMySequence(unsigned int seq, unsigned int seq2, unsigned int seq3) // FUNCTION: SHH 0x105e9650 // Verify the three-category call.
+bool TAIAttackMgr::IsMySequence(unsigned int seq, unsigned int seq2, unsigned int seq3) // FUNCTION: SHH 0x105e9650 // Verify the three-category call. // STUB: SHH360 0x825bea48
 {
 	return m_pAI->m_pCharacter->pState->IsCurCategory(seq, seq2, seq3);
 }
 
-bool TAIAttackMgr::IsEnemySequence(unsigned int seq) // FUNCTION: SHH 0x105e9680 // Compare the conditional category test.
+bool TAIAttackMgr::IsEnemySequence(unsigned int seq) // FUNCTION: SHH 0x105e9680 // Compare the conditional category test. // STUB: SHH360 0x825bea58
 {
 	ICharacter* pEnemy = m_pAI->Enemy();
 
 	return pEnemy ? pEnemy->pState->IsCurCategory(seq) : 0;
 }
 
-bool TAIAttackMgr::IsEnemySequence(unsigned int seq, unsigned int seq2) // FUNCTION: SHH 0x105e96e0 // Compare the two-category inline accessor.
+bool TAIAttackMgr::IsEnemySequence(unsigned int seq, unsigned int seq2) // FUNCTION: SHH 0x105e96e0 // Compare the two-category inline accessor. // FUNCTION: SHH360 0x825beac0
 {
 	ICharacter* pEnemy = m_pAI->Enemy();
 
 	return pEnemy ? pEnemy->pState->IsCurCategory(seq, seq2) : 0;
 }
 
-bool TAIAttackMgr::IsEnemySequence(unsigned int seq, unsigned int seq2, unsigned int seq3) // FUNCTION: SHH 0x105e9770 // Compare the conditional three-category call.
+bool TAIAttackMgr::IsEnemySequence(unsigned int seq, unsigned int seq2, unsigned int seq3) // FUNCTION: SHH 0x105e9770 // Compare the conditional three-category call. // FUNCTION: SHH360 0x825beb28
 {
 	ICharacter* pEnemy = m_pAI->Enemy();
 
 	return pEnemy ? pEnemy->pState->IsCurCategory(seq, seq2, seq3) : 0;
 }
 
-scripting::TSequence* TAIAttackMgr::GetAttackSequence(short index, short& outIndex) // FUNCTION: SHH 0x105e97c0
+scripting::TSequence* TAIAttackMgr::GetAttackSequence(short index, short& outIndex) // FUNCTION: SHH 0x105e97c0 // FUNCTION: SHH360 0x825be348
 {
 
 
@@ -1201,7 +1201,7 @@ scripting::TSequence* TAIAttackMgr::GetAttackSequence(short index, short& outInd
 	return 0;
 }
 
-bool TAIAttackMgr::TestConfidence(TIDString confidence, short minLevel, short maxLevel) // FUNCTION: SHH 0x105e9860
+bool TAIAttackMgr::TestConfidence(TIDString confidence, short minLevel, short maxLevel) // FUNCTION: SHH 0x105e9860 // STUB: SHH360 0x825be3e0
 {
 	if (confidence != TIDStringLiteral("") && m_pAI->m_pCharacter->IsAIControlled())
 	{
@@ -1233,7 +1233,7 @@ bool TAIAttackMgr::TestConfidence(TIDString confidence, short minLevel, short ma
 
 
 
-float TAIAttackMgr::GetBiasAdjustments(scripting::TSequence* pAttack) // FUNCTION: SHH 0x105e9b50
+float TAIAttackMgr::GetBiasAdjustments(scripting::TSequence* pAttack) // FUNCTION: SHH 0x105e9b50 // STUB: SHH360 0x825bf8c0
 {
 
 
@@ -1271,12 +1271,12 @@ float TAIAttackMgr::GetBiasAdjustments(scripting::TSequence* pAttack) // FUNCTIO
 
 	return fBiasAdjustment;
 }
-bool TAIAttackMgr::IsEnemyDown() // FUNCTION: SHH 0x105e9ca0
+bool TAIAttackMgr::IsEnemyDown() // FUNCTION: SHH 0x105e9ca0 // FUNCTION: SHH360 0x825be5b8
 {
 	return m_pAI->IsEnemyDown();
 }
 
-void TAIAttackMgr::ChooseBlockOrAttack() // FUNCTION: SHH 0x105e9cc0
+void TAIAttackMgr::ChooseBlockOrAttack() // FUNCTION: SHH 0x105e9cc0 // FUNCTION: SHH360 0x825c2a80
 {
 
 	ICharacter* pEnemy = GetCurrentEnemy();
@@ -1300,7 +1300,7 @@ void TAIAttackMgr::ChooseBlockOrAttack() // FUNCTION: SHH 0x105e9cc0
 
 }
 
-void TAIAttackMgr::SetStalkAndGetAttackRange() // FUNCTION: SHH 0x105e9d20
+void TAIAttackMgr::SetStalkAndGetAttackRange() // FUNCTION: SHH 0x105e9d20 // STUB: SHH360 0x825bf9c0
 {
 
 
@@ -1357,14 +1357,14 @@ void TAIAttackMgr::SetStalkAndGetAttackRange() // FUNCTION: SHH 0x105e9d20
 	m_bAttackIsInRange = false;
 }
 
-void TAIAttackMgr::ClearBlock() // FUNCTION: SHH 0x105e9f70
+void TAIAttackMgr::ClearBlock() // FUNCTION: SHH 0x105e9f70 // FUNCTION: SHH360 0x825be5c0
 {
 	m_bPlanningBlock = false;
 	m_bFailBlock = false;
 	m_pAI->GetBrain()->Set_IsBlocking(false);
 }
 
-void TAIAttackMgr::ClearAttack() // FUNCTION: SHH 0x105e9fa0
+void TAIAttackMgr::ClearAttack() // FUNCTION: SHH 0x105e9fa0 // FUNCTION: SHH360 0x825be5e0
 {
 
 
@@ -1374,7 +1374,7 @@ void TAIAttackMgr::ClearAttack() // FUNCTION: SHH 0x105e9fa0
 	}
 }
 
-bool TAIAttackMgr::DoGrabs(bool bLog) // FUNCTION: SHH 0x105e9fd0
+bool TAIAttackMgr::DoGrabs(bool bLog) // FUNCTION: SHH 0x105e9fd0 // STUB: SHH360 0x825beb80
 {
 
 
@@ -1408,7 +1408,7 @@ bool TAIAttackMgr::DoGrabs(bool bLog) // FUNCTION: SHH 0x105e9fd0
 
 }
 
-bool TAIAttackMgr::AllowedToBlockOrAttack() // FUNCTION: SHH 0x105ea090
+bool TAIAttackMgr::AllowedToBlockOrAttack() // FUNCTION: SHH 0x105ea090 // FUNCTION: SHH360 0x825bec28
 {
 	ICharacter* pEnemy = GetCurrentEnemy();
 
@@ -1517,7 +1517,7 @@ bool TAIAttackMgr::AllowedToBlockOrAttack() // FUNCTION: SHH 0x105ea090
 
 
 
-bool TAIAttackMgr::IsRangeOK(const TAITrans& trans, const TAttackInfo& attackInfo) // FUNCTION: SHH 0x105ea520
+bool TAIAttackMgr::IsRangeOK(const TAITrans& trans, const TAttackInfo& attackInfo) // FUNCTION: SHH 0x105ea520 // FUNCTION: SHH360 0x825beeb8
 {
 	ICharacter* pEnemy = GetCurrentEnemy();
 
@@ -1567,7 +1567,7 @@ bool TAIAttackMgr::IsRangeOK(const TAITrans& trans, const TAttackInfo& attackInf
 
 	return true;
 
-}void TAIAttackMgr::ClearCounterStatus() // FUNCTION: SHH 0x105ea700
+}void TAIAttackMgr::ClearCounterStatus() // FUNCTION: SHH 0x105ea700 // FUNCTION: SHH360 0x825c0f78
 {
 	m_pAI->m_dCounterRuleIndex.Clear();
 
@@ -1577,7 +1577,7 @@ bool TAIAttackMgr::IsRangeOK(const TAITrans& trans, const TAttackInfo& attackInf
 }
 
 
-void TAIAttackMgr::UpdateCounterStatus(float fElapsed) // FUNCTION: SHH 0x105ea730
+void TAIAttackMgr::UpdateCounterStatus(float fElapsed) // FUNCTION: SHH 0x105ea730 // FUNCTION: SHH360 0x825c0fd8
 {
 
 	if (m_hCounterCharacter)
@@ -1606,12 +1606,12 @@ void TAIAttackMgr::UpdateCounterStatus(float fElapsed) // FUNCTION: SHH 0x105ea7
 }
 
 
-bool TAIAttackMgr::IsBlocking() // FUNCTION: SHH 0x105ea7b0
+bool TAIAttackMgr::IsBlocking() // FUNCTION: SHH 0x105ea7b0 // FUNCTION: SHH360 0x825be608
 {
 	return m_bPlanningBlock || m_pAI->GetBrain()->Get_IsBlocking();
 }
 
-void TAIAttackMgr::SelectAttack() // FUNCTION: SHH 0x105ea800
+void TAIAttackMgr::SelectAttack() // FUNCTION: SHH 0x105ea800 // STUB: SHH360 0x825c1f88
 {
 	ICharacter* pEnemy = GetCurrentEnemy();
 	float fMinRange = m_pAI->GetAttributes()->Get_InnerAttackZoneRadius();
@@ -1800,7 +1800,7 @@ void TAIAttackMgr::SelectAttack() // FUNCTION: SHH 0x105ea800
 
 
 
-bool TAIAttackMgr::CanSelectBlock() // FUNCTION: SHH 0x105eb150
+bool TAIAttackMgr::CanSelectBlock() // FUNCTION: SHH 0x105eb150 // FUNCTION: SHH360 0x825befb8
 {
 
 
@@ -1851,7 +1851,7 @@ bool TAIAttackMgr::CanSelectBlock() // FUNCTION: SHH 0x105eb150
 	return true;
 }
 
-bool TAIAttackMgr::SelectBlock() // FUNCTION: SHH 0x105eb3c0
+bool TAIAttackMgr::SelectBlock() // FUNCTION: SHH 0x105eb3c0 // STUB: SHH360 0x825bf130
 {
 	ICharacter* pEnemy = GetCurrentEnemy();
 
@@ -1904,7 +1904,7 @@ bool TAIAttackMgr::SelectBlock() // FUNCTION: SHH 0x105eb3c0
 	return true;
 }
 
-void TAIAttackMgr::UpdateBranchSequence(float fElapsed) // FUNCTION: SHH 0x105eb500
+void TAIAttackMgr::UpdateBranchSequence(float fElapsed) // FUNCTION: SHH 0x105eb500 // STUB: SHH360 0x825bfbc0
 {
 
 
@@ -1952,7 +1952,7 @@ void TAIAttackMgr::UpdateBranchSequence(float fElapsed) // FUNCTION: SHH 0x105eb
 	}
 }
 
-bool TAIAttackMgr::ShouldFailNextBlock() // FUNCTION: SHH 0x105eb690
+bool TAIAttackMgr::ShouldFailNextBlock() // FUNCTION: SHH 0x105eb690 // FUNCTION: SHH360 0x825be638
 {
 	ICharacter* pEnemy = GetCurrentEnemy();
 	return pEnemy && m_bFailBlock &&
@@ -1965,14 +1965,14 @@ bool TAIAttackMgr::ShouldFailNextBlock() // FUNCTION: SHH 0x105eb690
 
 
 
-TAIAttackMgr::TDecisionGroup::~TDecisionGroup() // FUNCTION: SHH 0x105eb6f0
+TAIAttackMgr::TDecisionGroup::~TDecisionGroup() // FUNCTION: SHH 0x105eb6f0 // FUNCTION: SHH360 0x825c1070
 {
 	s_dApproach.Reset();
 	s_dRetreat.Reset();
 }
 
 
-void TAIAttackMgr::TDecisionGroup::AddGroupItem(const TAITrans* pTrans, float bias) // FUNCTION: SHH 0x105eb760
+void TAIAttackMgr::TDecisionGroup::AddGroupItem(const TAITrans* pTrans, float bias) // FUNCTION: SHH 0x105eb760 // FUNCTION: SHH360 0x825c1490
 {
 
 
@@ -1992,7 +1992,7 @@ void TAIAttackMgr::TDecisionGroup::AddGroupItem(const TAITrans* pTrans, float bi
 	++m_nItems;
 }
 
-scripting::TSequence* TAIAttackMgr::TDecisionGroup::Select(float enemyRange, bool bRetreatMovesEqualRank) // FUNCTION: SHH 0x105eb820
+scripting::TSequence* TAIAttackMgr::TDecisionGroup::Select(float enemyRange, bool bRetreatMovesEqualRank) // FUNCTION: SHH 0x105eb820 // STUB: SHH360 0x825c1548
 {
 	s_dApproach.Clear();
 	s_dRetreat.Clear();
@@ -2038,27 +2038,27 @@ scripting::TSequence* TAIAttackMgr::TDecisionGroup::Select(float enemyRange, boo
 	return 0;
 }
 
-// FUNCTION: SHH 0x105ed4a0 ?Get@?$TMap@FM@@QBE_NABFAAM@Z
+// FUNCTION: SHH 0x105ed4a0 ?Get@?$TMap@FM@@QBE_NABFAAM@Z // FUNCTION: SHH360 0x825bfda0
 template bool TMap<short, float>::Get(short const&, float&) const;
-// FUNCTION: SHH 0x105ed540 ?Set@?$TMap@FM@@QAEXABFABM@Z
+// FUNCTION: SHH 0x105ed540 ?Set@?$TMap@FM@@QAEXABFABM@Z // FUNCTION: SHH360 0x825c1d20
 template void TMap<short, float>::Set(short const&, float const&);
 
 struct TAITrans;
 struct TAIBranch;
 
-// FUNCTION: SHH 0x105ed5f0 ??0?$TArray@PBUTAITrans@@@@QAE@XZ
-// FUNCTION: SHH 0x105ed670 ??1?$TArray@PBUTAITrans@@@@UAE@XZ
-// FUNCTION: SHH 0x105ed760 ?OnHeapSwitch@?$TArray@PBUTAITrans@@@@UAEXXZ
-// FUNCTION: SHH 0x105ed7a0 ?OnHeapReset@?$TArray@PBUTAITrans@@@@UAEXXZ
-// FUNCTION: SHH 0x105ed860 ?SetLength@?$TArray@PBUTAITrans@@@@QAEXHABQBUTAITrans@@@Z
-// FUNCTION: SHH 0x105ed960 ??_G?$TArray@PBUTAITrans@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x105ed9a0 ?At@?$TArray@PBUTAITrans@@@@QAEAAPBUTAITrans@@H@Z
-// FUNCTION: SHH 0x105eda90 ?Erase@?$TArray@PBUTAITrans@@@@QAEXPAPBUTAITrans@@0@Z
-// FUNCTION: SHH 0x105edb70 ?Expand@?$TArray@PBUTAITrans@@@@AAEXH@Z
-// FUNCTION: SHH 0x105edc10 ?At@?$TArray@PAUTAIBranch@@@@QAEAAPAUTAIBranch@@H@Z
+// FUNCTION: SHH 0x105ed5f0 ??0?$TArray@PBUTAITrans@@@@QAE@XZ // FUNCTION: SHH360 0x825be6a8
+// FUNCTION: SHH 0x105ed670 ??1?$TArray@PBUTAITrans@@@@UAE@XZ // FUNCTION: SHH360 0x825bfe78
+// FUNCTION: SHH 0x105ed760 ?OnHeapSwitch@?$TArray@PBUTAITrans@@@@UAEXXZ // FUNCTION: SHH360 0x825be700
+// FUNCTION: SHH 0x105ed7a0 ?OnHeapReset@?$TArray@PBUTAITrans@@@@UAEXXZ // FUNCTION: SHH360 0x825bfef0
+// FUNCTION: SHH 0x105ed860 ?SetLength@?$TArray@PBUTAITrans@@@@QAEXHABQBUTAITrans@@@Z // FUNCTION: SHH360 0x825c13e8
+// FUNCTION: SHH 0x105ed960 ??_G?$TArray@PBUTAITrans@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825bff58
+// FUNCTION: SHH 0x105ed9a0 ?At@?$TArray@PBUTAITrans@@@@QAEAAPBUTAITrans@@H@Z // FUNCTION: SHH360 0x825be750
+// FUNCTION: SHH 0x105eda90 ?Erase@?$TArray@PBUTAITrans@@@@QAEXPAPBUTAITrans@@0@Z // FUNCTION: SHH360 0x825bffa8
+// FUNCTION: SHH 0x105edb70 ?Expand@?$TArray@PBUTAITrans@@@@AAEXH@Z // STUB: SHH360 0x825c11b0
+// FUNCTION: SHH 0x105edc10 ?At@?$TArray@PAUTAIBranch@@@@QAEAAPAUTAIBranch@@H@Z // FUNCTION: SHH360 0x825be7d8
 // FUNCTION: SHH 0x105edd00 ?At@?$TArray@M@@QBEABMH@Z
-// FUNCTION: SHH 0x105eddf0 ?SetAllocLength@?$TArray@PBUTAITrans@@@@QAEXH@Z
-// FUNCTION: SHH 0x105edfa0 ?Allocate@?$TArray@PBUTAITrans@@@@CAPAPBUTAITrans@@H@Z
+// FUNCTION: SHH 0x105eddf0 ?SetAllocLength@?$TArray@PBUTAITrans@@@@QAEXH@Z // FUNCTION: SHH360 0x825c0050
+// FUNCTION: SHH 0x105edfa0 ?Allocate@?$TArray@PBUTAITrans@@@@CAPAPBUTAITrans@@H@Z // FUNCTION: SHH360 0x825be868
 
 template TArray<TAITrans const*>::TArray();
 template TArray<TAITrans const*>::~TArray();

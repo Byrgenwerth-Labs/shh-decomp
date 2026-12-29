@@ -8,7 +8,7 @@
 #include "../StdTypes.h"
 
 // The PC counterpart of the X360 stdmathhomogeneousmatrix_x360.hpp: a 4x3 matrix widened to 4x4.
-inline void TMatrix4x4::Set(const TMatrix4& pMat) // FUNCTION: SHH 0x103463e0
+inline void TMatrix4x4::Set(const TMatrix4& pMat) // FUNCTION: SHH 0x103463e0 // STUB: SHH360 0x823fdcb8
 {
 	rx.Set(pMat.rx.x, pMat.rx.y, pMat.rx.z, 0.0f);
 	ry.Set(pMat.ry.x, pMat.ry.y, pMat.ry.z, 0.0f);
@@ -123,7 +123,7 @@ inline void TMatrix4x4::Set(const TMatrix4& pMat) // FUNCTION: SHH 0x103463e0
 
 
 
-inline TMatrix4& TMatrix4::operator=(const TMatrix4x4& src) // FUNCTION: SHH 0x103466b0
+inline TMatrix4& TMatrix4::operator=(const TMatrix4x4& src) // FUNCTION: SHH 0x103466b0 // STUB: SHH360 0x823fdda0
 {
 	rx.x = src.rx.x; rx.y = src.rx.y; rx.z = src.rx.z;
 	ry.x = src.ry.x; ry.y = src.ry.y; ry.z = src.ry.z;
@@ -132,11 +132,12 @@ inline TMatrix4& TMatrix4::operator=(const TMatrix4x4& src) // FUNCTION: SHH 0x1
 	return *this;
 }
 // ORIGINAL-ASM: the SSE path is a hand-written __asm block (esi, edi and edx loaded from the arguments; movups, shufps, mulps, addps); the C fallback beside it is compiled
-inline void Matrix4x4Mul(TMatrix4x4* pDst, const TMatrix4x4* p1, const TMatrix4x4* p2) // FUNCTION: SHH 0x10346780 // ORIGINAL-ASM: original PC inline __asm SSE matmul (checked <xmmintrin.h> under /Od /Ob1: forces and esp,-16 and stack spills; retail keeps unaligned frame, esi/edi/edx, xmm0-xmm7 live, shufps xmm0,xmm2,0; X360 uses scalar stdmathhomogeneousmatrix_x360.hpp:136-155); needs owner ruling on counting ORIGINAL-ASM functions
+inline void Matrix4x4Mul(TMatrix4x4* pDst, const TMatrix4x4* p1, const TMatrix4x4* p2) // FUNCTION: SHH 0x10346780 // ORIGINAL-ASM: original PC inline __asm SSE matmul (checked <xmmintrin.h> under /Od /Ob1: forces and esp,-16 and stack spills; retail keeps unaligned frame, esi/edi/edx, xmm0-xmm7 live, shufps xmm0,xmm2,0; X360 uses scalar stdmathhomogeneousmatrix_x360.hpp:136-155); needs owner ruling on counting ORIGINAL-ASM functions // STUB: SHH360 0x823fde08
 {
 	ASSERTMSG(((Ulong)(pDst) & 0xF) == 0, TErrorString("Address 0x%08X not 16-byte aligned!", pDst));
 	ASSERTMSG(((Ulong)(p1) & 0xF) == 0, TErrorString("Address 0x%08X not 16-byte aligned!", p1));
 	ASSERTMSG(((Ulong)(p2) & 0xF) == 0, TErrorString("Address 0x%08X not 16-byte aligned!", p2));
+#ifndef _XBOX
 	if (g_bUseSSE)
 	{
 		__asm
@@ -215,6 +216,7 @@ inline void Matrix4x4Mul(TMatrix4x4* pDst, const TMatrix4x4* p1, const TMatrix4x
 		}
 	}
 	else
+#endif
 	{
 		float* vd[4] = { &pDst->rx.x, &pDst->ry.x, &pDst->rz.x, &pDst->rl.x };
 		const float* v1[4] = { &p1->rx.x, &p1->ry.x, &p1->rz.x, &p1->rl.x };

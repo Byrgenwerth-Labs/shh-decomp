@@ -19,18 +19,18 @@
 
 
 
-TSequenceUsageTracker::TSequenceUsageTracker() : m_hMesh(false) // FUNCTION: SHH 0x1024f350
+TSequenceUsageTracker::TSequenceUsageTracker() : m_hMesh(false) // FUNCTION: SHH 0x1024f350 // FUNCTION: SHH360 0x82345230
 {
 	m_pCurrent = 0;
 }
 
-TSequenceUsageTracker::~TSequenceUsageTracker() // FUNCTION: SHH 0x1024f3c0
+TSequenceUsageTracker::~TSequenceUsageTracker() // FUNCTION: SHH 0x1024f3c0 // FUNCTION: SHH360 0x82345980
 {
 	TArray<TSequenceUsageForMesh*> dData;
 	m_hMesh.AccumulateData(dData);
 	ClearAndDelete(dData);
 }
-void TSequenceUsageTracker::Mesh_Begin(const ICharacter* pCharacter) // FUNCTION: SHH 0x1024f470
+void TSequenceUsageTracker::Mesh_Begin(const ICharacter* pCharacter) // FUNCTION: SHH 0x1024f470 // FUNCTION: SHH360 0x823454b0
 {
 	char scriptName[64];
 	StrCpy(scriptName, pCharacter->pBaseInformation->m_ScriptName);
@@ -53,7 +53,7 @@ void TSequenceUsageTracker::Mesh_Begin(const ICharacter* pCharacter) // FUNCTION
 	else
 		ASSERTMSG(!StrCmp(m_pCurrent->m_scriptName, scriptName), TErrorString("You are binding the same mesh (%s) to two different scripts (%s and %s)!", filename, scriptName, m_pCurrent->m_scriptName));
 }
-void TSequenceUsageTracker::Mesh_InsertSequence(const char* pName) // FUNCTION: SHH 0x1024f6c0
+void TSequenceUsageTracker::Mesh_InsertSequence(const char* pName) // FUNCTION: SHH 0x1024f6c0 // FUNCTION: SHH360 0x82344ac0
 {
 	ASSERT(m_pCurrent);
 	unsigned int tmp;
@@ -63,17 +63,17 @@ void TSequenceUsageTracker::Mesh_InsertSequence(const char* pName) // FUNCTION: 
 		++m_pCurrent->m_count;
 	}
 }
-void TSequenceUsageTracker::Mesh_RequireCombatAnims() // FUNCTION: SHH 0x1024f750
+void TSequenceUsageTracker::Mesh_RequireCombatAnims() // FUNCTION: SHH 0x1024f750 // FUNCTION: SHH360 0x82343c80
 {
 	m_pCurrent->m_requiresCombat = true;
 }
-void TSequenceUsageTracker::Mesh_End() // FUNCTION: SHH 0x1024f770
+void TSequenceUsageTracker::Mesh_End() // FUNCTION: SHH 0x1024f770 // FUNCTION: SHH360 0x82343c90
 {
 	m_pCurrent = 0;
 }
 
 
-void TSequenceUsageTracker::GetDataForScript(TArray<THashString<unsigned int, 53>*>& dData, const char* pScriptName, bool& requiresCombat) // FUNCTION: SHH 0x1024f790
+void TSequenceUsageTracker::GetDataForScript(TArray<THashString<unsigned int, 53>*>& dData, const char* pScriptName, bool& requiresCombat) // FUNCTION: SHH 0x1024f790 // FUNCTION: SHH360 0x82345a00
 {
 	requiresCombat = false;
 
@@ -94,7 +94,7 @@ void TSequenceUsageTracker::GetDataForScript(TArray<THashString<unsigned int, 53
 	}
 }
 
-THashString<unsigned int, 53>* TSequenceUsageTracker::GetDataForMesh(const TFileName& filename) // FUNCTION: SHH 0x1024f8f0
+THashString<unsigned int, 53>* TSequenceUsageTracker::GetDataForMesh(const TFileName& filename) // FUNCTION: SHH 0x1024f8f0 // FUNCTION: SHH360 0x82344b60
 {
 	TSequenceUsageForMesh* pMesh = m_hMesh.Find(filename.GetFilePath(KEEP_EXT));
 	if (!pMesh)
@@ -103,7 +103,7 @@ THashString<unsigned int, 53>* TSequenceUsageTracker::GetDataForMesh(const TFile
 	return &pMesh->m_hUsed;
 }
 
-void TSequenceUsageTracker::GetAllScripts(TArray<const char*>& dScripts) const // FUNCTION: SHH 0x1024f930
+void TSequenceUsageTracker::GetAllScripts(TArray<const char*>& dScripts) const // FUNCTION: SHH 0x1024f930 // FUNCTION: SHH360 0x82345c38
 {
 	dScripts.Clear();
 
@@ -127,16 +127,16 @@ void TSequenceUsageTracker::GetAllScripts(TArray<const char*>& dScripts) const /
 	}
 }
 
-// FUNCTION: SHH 0x10250290 ??_E?$THashString@I$0DF@@@UAEPAXI@Z
-// FUNCTION: SHH 0x102502d0 ??1?$THashString@I$0DF@@@UAE@XZ
-// FUNCTION: SHH 0x102503d0 ?HashKey@?$THashString@I$0DF@@@QBEIPBD@Z
-// FUNCTION: SHH 0x102504a0 ?Clear@?$THashString@I$0DF@@@QAEXXZ
-// FUNCTION: SHH 0x10250e50 ?Add@?$TArray@PAU?$THashString@I$0DF@@@@@QAEHABQAU?$THashString@I$0DF@@@@Z
-// FUNCTION: SHH 0x102512b0 ?Expand@?$TArray@PAU?$THashString@I$0DF@@@@@AAEXH@Z
-// FUNCTION: SHH 0x10251350 ?MoveToNewBuffer@?$TArray@PAU?$THashString@I$0DF@@@@@AAEXXZ
-// FUNCTION: SHH 0x10251600 ?SetAllocLength@?$TArray@PAU?$THashString@I$0DF@@@@@QAEXH@Z
-// FUNCTION: SHH 0x102517b0 ?Allocate@?$TArray@PAU?$THashString@I$0DF@@@@@CAPAPAU?$THashString@I$0DF@@@H@Z
-// FUNCTION: SHH 0x102518e0 ?Erase@?$TArray@PAU?$THashString@I$0DF@@@@@QAEXPAPAU?$THashString@I$0DF@@@0@Z
+// FUNCTION: SHH 0x10250290 ??_E?$THashString@I$0DF@@@UAEPAXI@Z // FUNCTION: SHH360 0x82344cc0
+// FUNCTION: SHH 0x102502d0 ??1?$THashString@I$0DF@@@UAE@XZ // FUNCTION: SHH360 0x82344bc0
+// FUNCTION: SHH 0x102503d0 ?HashKey@?$THashString@I$0DF@@@QBEIPBD@Z // FUNCTION: SHH360 0x82343d90
+// FUNCTION: SHH 0x102504a0 ?Clear@?$THashString@I$0DF@@@QAEXXZ // FUNCTION: SHH360 0x823446a0
+// FUNCTION: SHH 0x10250e50 ?Add@?$TArray@PAU?$THashString@I$0DF@@@@@QAEHABQAU?$THashString@I$0DF@@@@Z // FUNCTION: SHH360 0x82345848
+// FUNCTION: SHH 0x102512b0 ?Expand@?$TArray@PAU?$THashString@I$0DF@@@@@AAEXH@Z // STUB: SHH360 0x82345408
+// FUNCTION: SHH 0x10251350 ?MoveToNewBuffer@?$TArray@PAU?$THashString@I$0DF@@@@@AAEXXZ // FUNCTION: SHH360 0x82344f70
+// FUNCTION: SHH 0x10251600 ?SetAllocLength@?$TArray@PAU?$THashString@I$0DF@@@@@QAEXH@Z // FUNCTION: SHH360 0x82345118
+// FUNCTION: SHH 0x102517b0 ?Allocate@?$TArray@PAU?$THashString@I$0DF@@@@@CAPAPAU?$THashString@I$0DF@@@H@Z // FUNCTION: SHH360 0x82344238
+// FUNCTION: SHH 0x102518e0 ?Erase@?$TArray@PAU?$THashString@I$0DF@@@@@QAEXPAPAU?$THashString@I$0DF@@@0@Z // FUNCTION: SHH360 0x823449f8
 
 template THashString<unsigned int, 53>::~THashString();
 template unsigned int THashString<unsigned int, 53>::HashKey(char const*)const ;
@@ -148,52 +148,52 @@ template void TArray<THashString<unsigned int, 53>*>::SetAllocLength(int);
 template THashString<unsigned int, 53>** TArray<THashString<unsigned int, 53>*>::Allocate(int);
 template void TArray<THashString<unsigned int, 53>*>::Erase(THashString<unsigned int, 53>**, THashString<unsigned int, 53>**);
 
-// FUNCTION: SHH 0x1024ff80 ??1?$THashString@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@$0BB@@@UAE@XZ
+// FUNCTION: SHH 0x1024ff80 ??1?$THashString@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@$0BB@@@UAE@XZ // FUNCTION: SHH360 0x82344c40
 template THashString<TSequenceUsageTracker::TSequenceUsageForMesh*, 17>::~THashString();
-// FUNCTION: SHH 0x10250030 ?Find@?$THashString@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@$0BB@@@QBEPAUTSequenceUsageForMesh@TSequenceUsageTracker@@PBD@Z
+// FUNCTION: SHH 0x10250030 ?Find@?$THashString@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@$0BB@@@QBEPAUTSequenceUsageForMesh@TSequenceUsageTracker@@PBD@Z // FUNCTION: SHH360 0x82344498
 template TSequenceUsageTracker::TSequenceUsageForMesh* THashString<TSequenceUsageTracker::TSequenceUsageForMesh*, 17>::Find(char const*)const ;
-// FUNCTION: SHH 0x102505f0 ?HashKey@?$THashString@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@$0BB@@@QBEIPBD@Z
+// FUNCTION: SHH 0x102505f0 ?HashKey@?$THashString@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@$0BB@@@QBEIPBD@Z // FUNCTION: SHH360 0x82343e90
 template unsigned int THashString<TSequenceUsageTracker::TSequenceUsageForMesh*, 17>::HashKey(char const*)const ;
-// FUNCTION: SHH 0x102506c0 ?Clear@?$THashString@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@$0BB@@@QAEXXZ
+// FUNCTION: SHH 0x102506c0 ?Clear@?$THashString@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@$0BB@@@QAEXXZ // FUNCTION: SHH360 0x823447a8
 template void THashString<TSequenceUsageTracker::TSequenceUsageForMesh*, 17>::Clear();
-// FUNCTION: SHH 0x10250800 ??1?$THashAllocator@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAE@XZ
+// FUNCTION: SHH 0x10250800 ??1?$THashAllocator@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAE@XZ // FUNCTION: SHH360 0x82343fa0
 template THashAllocator<TSequenceUsageTracker::TSequenceUsageForMesh*>::~THashAllocator();
-// FUNCTION: SHH 0x10250920 ?Free@?$THashAllocator@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAEPAU?$THashNode@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@PAU2@@Z
+// FUNCTION: SHH 0x10250920 ?Free@?$THashAllocator@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAEPAU?$THashNode@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@PAU2@@Z // FUNCTION: SHH360 0x82344070
 template THashNode<TSequenceUsageTracker::TSequenceUsageForMesh*>* THashAllocator<TSequenceUsageTracker::TSequenceUsageForMesh*>::Free(THashNode<TSequenceUsageTracker::TSequenceUsageForMesh*>*);
-// FUNCTION: SHH 0x102509a0 ??0?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAE@XZ
+// FUNCTION: SHH 0x102509a0 ??0?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAE@XZ // FUNCTION: SHH360 0x823440b0
 template TArray<TSequenceUsageTracker::TSequenceUsageForMesh*>::TArray();
-// FUNCTION: SHH 0x10250a20 ??1?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@UAE@XZ
+// FUNCTION: SHH 0x10250a20 ??1?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@UAE@XZ // FUNCTION: SHH360 0x82344d60
 template TArray<TSequenceUsageTracker::TSequenceUsageForMesh*>::~TArray();
-// FUNCTION: SHH 0x10250b10 ?OnHeapSwitch@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@UAEXXZ
+// FUNCTION: SHH 0x10250b10 ?OnHeapSwitch@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@UAEXXZ // FUNCTION: SHH360 0x82344108
 template void TArray<TSequenceUsageTracker::TSequenceUsageForMesh*>::OnHeapSwitch();
-// FUNCTION: SHH 0x10250b50 ?OnHeapReset@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@UAEXXZ
+// FUNCTION: SHH 0x10250b50 ?OnHeapReset@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@UAEXXZ // FUNCTION: SHH360 0x82344dd8
 template void TArray<TSequenceUsageTracker::TSequenceUsageForMesh*>::OnHeapReset();
-// FUNCTION: SHH 0x10250c10 ?Add@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAEHABQAUTSequenceUsageForMesh@TSequenceUsageTracker@@@Z
+// FUNCTION: SHH 0x10250c10 ?Add@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAEHABQAUTSequenceUsageForMesh@TSequenceUsageTracker@@@Z // FUNCTION: SHH360 0x82345620
 template int TArray<TSequenceUsageTracker::TSequenceUsageForMesh*>::Add(TSequenceUsageTracker::TSequenceUsageForMesh* const&);
-// FUNCTION: SHH 0x10250ff0 ?Clear@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAEXXZ
+// FUNCTION: SHH 0x10250ff0 ?Clear@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAEXXZ // FUNCTION: SHH360 0x82344e98
 template void TArray<TSequenceUsageTracker::TSequenceUsageForMesh*>::Clear();
-// FUNCTION: SHH 0x10251070 ?At@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAEAAPAUTSequenceUsageForMesh@TSequenceUsageTracker@@H@Z
+// FUNCTION: SHH 0x10251070 ?At@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAEAAPAUTSequenceUsageForMesh@TSequenceUsageTracker@@H@Z // FUNCTION: SHH360 0x82344170
 template TSequenceUsageTracker::TSequenceUsageForMesh*& TArray<TSequenceUsageTracker::TSequenceUsageForMesh*>::At(int);
-// FUNCTION: SHH 0x10251160 ?Expand@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@AAEXH@Z
+// FUNCTION: SHH 0x10251160 ?Expand@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@AAEXH@Z // STUB: SHH360 0x82345360
 template void TArray<TSequenceUsageTracker::TSequenceUsageForMesh*>::Expand(int);
-// FUNCTION: SHH 0x10251200 ?MoveToNewBuffer@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@AAEXXZ
+// FUNCTION: SHH 0x10251200 ?MoveToNewBuffer@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@AAEXXZ // FUNCTION: SHH360 0x82344ee0
 template void TArray<TSequenceUsageTracker::TSequenceUsageForMesh*>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10251400 ?SetAllocLength@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAEXH@Z
+// FUNCTION: SHH 0x10251400 ?SetAllocLength@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAEXH@Z // FUNCTION: SHH360 0x82345000
 template void TArray<TSequenceUsageTracker::TSequenceUsageForMesh*>::SetAllocLength(int);
-// FUNCTION: SHH 0x102515b0 ?Allocate@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@CAPAPAUTSequenceUsageForMesh@TSequenceUsageTracker@@H@Z
+// FUNCTION: SHH 0x102515b0 ?Allocate@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@CAPAPAUTSequenceUsageForMesh@TSequenceUsageTracker@@H@Z // FUNCTION: SHH360 0x82344200
 template TSequenceUsageTracker::TSequenceUsageForMesh** TArray<TSequenceUsageTracker::TSequenceUsageForMesh*>::Allocate(int);
-// FUNCTION: SHH 0x10251800 ?Erase@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAEXPAPAUTSequenceUsageForMesh@TSequenceUsageTracker@@0@Z
+// FUNCTION: SHH 0x10251800 ?Erase@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAEXPAPAUTSequenceUsageForMesh@TSequenceUsageTracker@@0@Z // FUNCTION: SHH360 0x82344930
 template void TArray<TSequenceUsageTracker::TSequenceUsageForMesh*>::Erase(TSequenceUsageTracker::TSequenceUsageForMesh**, TSequenceUsageTracker::TSequenceUsageForMesh**);
 
-// FUNCTION: SHH 0x10250390 ??_G?$THashString@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@$0BB@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10250fb0 ??_E?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10250390 ??_G?$THashString@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@$0BB@@@UAEPAXI@Z // FUNCTION: SHH360 0x82344d10
+// FUNCTION: SHH 0x10250fb0 ??_E?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82344e40
 
-// FUNCTION: SHH 0x10250d70 ??$ClearAndDelete@U?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@@@YAXAAU?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@@Z
+// FUNCTION: SHH 0x10250d70 ??$ClearAndDelete@U?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@@@YAXAAU?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@@Z // FUNCTION: SHH360 0x82345700
 template void ClearAndDelete<TArray<TSequenceUsageTracker::TSequenceUsageForMesh*> >(TArray<TSequenceUsageTracker::TSequenceUsageForMesh*>&);
 
-// FUNCTION: SHH 0x1024fd00 ?Find@?$THashString@I$0DF@@@QBE_NAAIPBD@Z
-// FUNCTION: SHH 0x1024fdc0 ?Insert@?$THashString@I$0DF@@@QAEXPBDI@Z
+// FUNCTION: SHH 0x1024fd00 ?Find@?$THashString@I$0DF@@@QBE_NAAIPBD@Z // FUNCTION: SHH360 0x823442f8
+// FUNCTION: SHH 0x1024fdc0 ?Insert@?$THashString@I$0DF@@@QAEXPBDI@Z // FUNCTION: SHH360 0x82344390
 
-// FUNCTION: SHH 0x1024fc70 ??0TSequenceUsageForMesh@TSequenceUsageTracker@@QAE@XZ
-// FUNCTION: SHH 0x102500e0 ?Insert@?$THashString@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@$0BB@@@QAEXPBDPAUTSequenceUsageForMesh@TSequenceUsageTracker@@@Z
-// FUNCTION: SHH 0x10250860 ?Allocate@?$THashAllocator@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAEPAU?$THashNode@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@XZ
+// FUNCTION: SHH 0x1024fc70 ??0TSequenceUsageForMesh@TSequenceUsageTracker@@QAE@XZ // FUNCTION: SHH360 0x82345290
+// FUNCTION: SHH 0x102500e0 ?Insert@?$THashString@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@$0BB@@@QAEXPBDPAUTSequenceUsageForMesh@TSequenceUsageTracker@@@Z // FUNCTION: SHH360 0x82344520
+// FUNCTION: SHH 0x10250860 ?Allocate@?$THashAllocator@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAEPAU?$THashNode@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@XZ // STUB: SHH360 0x82343ff8

@@ -75,7 +75,7 @@ const char* ExplosionTriggerTypeStrings[3] = { "contact", "timer", "proximity" }
 
 
 
-TWeaponProjectileTemplate::TWeaponProjectileTemplate() // FUNCTION: SHH 0x104c2ec0
+TWeaponProjectileTemplate::TWeaponProjectileTemplate() // FUNCTION: SHH 0x104c2ec0 // FUNCTION: SHH360 0x824fde78
 	: m_numRoundsPerShot(1), m_SpreadEffect(false), m_MaxSpreadConeAngle(0.0f),
 	  m_MuzzleVelocity(1000.0f), coneAngle(0.0f)
 {
@@ -84,12 +84,12 @@ TWeaponProjectileTemplate::TWeaponProjectileTemplate() // FUNCTION: SHH 0x104c2e
 
 
 
-TWeaponProjectileTemplate::~TWeaponProjectileTemplate() // FUNCTION: SHH 0x104c2fd0
+TWeaponProjectileTemplate::~TWeaponProjectileTemplate() // FUNCTION: SHH 0x104c2fd0 // FUNCTION: SHH360 0x824fdf50
 {
 }
 
 
-bool TWeaponProjectileTemplate::PreCache() // FUNCTION: SHH 0x104c3050
+bool TWeaponProjectileTemplate::PreCache() // FUNCTION: SHH 0x104c3050 // FUNCTION: SHH360 0x824fc4f8
 {
 	m_RoundInfo.PreCache();
 	return true;
@@ -100,7 +100,7 @@ bool TWeaponProjectileTemplate::PreCache() // FUNCTION: SHH 0x104c3050
 
 
 
-TProjectile* TWeaponProjectileTemplate::Spawn(IObject* pobjOrigin, const TProjectileInfo& origin, IObject* pobjTarget, const TProjectileInfo& target, int lFXType, IObject* pobjOwner, IProjectileFX* pExplosion) // FUNCTION: SHH 0x104c3070
+TProjectile* TWeaponProjectileTemplate::Spawn(IObject* pobjOrigin, const TProjectileInfo& origin, IObject* pobjTarget, const TProjectileInfo& target, int lFXType, IObject* pobjOwner, IProjectileFX* pExplosion) // FUNCTION: SHH 0x104c3070 // STUB: SHH360 0x824fc520
 {
 
 
@@ -137,11 +137,11 @@ TProjectile* TWeaponProjectileTemplate::Spawn(IObject* pobjOrigin, const TProjec
 	}
 	return pProj;
 }
-void TWeaponProjectileTemplate::UpdateProjectile(TWeaponProjectile* proj, float elapsed) const // FUNCTION: SHH 0x104c3250
+void TWeaponProjectileTemplate::UpdateProjectile(TWeaponProjectile* proj, float elapsed) const // FUNCTION: SHH 0x104c3250 // FUNCTION: SHH360 0x824ff410
 {
 	m_RoundInfo.UpdateProjectile(proj, elapsed);
 }
-void TWeaponProjectileTemplate::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104c3280
+void TWeaponProjectileTemplate::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104c3280 // STUB: SHH360 0x82504300
 {
 
 
@@ -159,7 +159,7 @@ void TWeaponProjectileTemplate::XML_Serialize(TXMLPropertyFormatter& f) // FUNCT
 	f.XML_Attr("MuzzleVelocity", m_MuzzleVelocity);
 	f.XML_Attr("DecalClassId", m_decalClassId);
 }
-TWeaponProjectile::TWeaponProjectile() // FUNCTION: SHH 0x104c3400
+TWeaponProjectile::TWeaponProjectile() // FUNCTION: SHH 0x104c3400 // FUNCTION: SHH360 0x824fbc50
 	: m_id(-1)
 	, m_ownerID(0), m_characterOwnerID(0), m_health(0.0f)
 	, m_homingTarget(0), m_stickID(0), m_currentlyStuck(false)
@@ -173,7 +173,7 @@ TWeaponProjectile::TWeaponProjectile() // FUNCTION: SHH 0x104c3400
 }
 
 
-TWeaponProjectile::~TWeaponProjectile() // FUNCTION: SHH 0x104c35b0
+TWeaponProjectile::~TWeaponProjectile() // FUNCTION: SHH 0x104c35b0 // STUB: SHH360 0x824fa928
 {
 	if (m_Mesh)
 	{
@@ -188,7 +188,7 @@ TWeaponProjectile::~TWeaponProjectile() // FUNCTION: SHH 0x104c35b0
 	}
 }
 
-void TWeaponProjectile::Reset() // FUNCTION: SHH 0x104c3680
+void TWeaponProjectile::Reset() // FUNCTION: SHH 0x104c3680 // FUNCTION: SHH360 0x824fa990
 {
 
 
@@ -232,7 +232,7 @@ void TWeaponProjectile::Reset() // FUNCTION: SHH 0x104c3680
 	m_deleteLight = false;
 }
 
-void TWeaponProjectile::BroadcastAILineEvent(const TVector& start, const TVector& end) // FUNCTION: SHH 0x104c3870
+void TWeaponProjectile::BroadcastAILineEvent(const TVector& start, const TVector& end) // FUNCTION: SHH 0x104c3870 // FUNCTION: SHH360 0x824fbd80
 {
 
 
@@ -254,7 +254,7 @@ void TWeaponProjectile::BroadcastAILineEvent(const TVector& start, const TVector
 
 
 
-void TWeaponProjectile::Detonate() // FUNCTION: SHH 0x104c3930
+void TWeaponProjectile::Detonate() // FUNCTION: SHH 0x104c3930 // FUNCTION: SHH360 0x824feb68
 {
 	if (m_proximityArmed || m_explosiveArmed)
 	{
@@ -266,12 +266,12 @@ void TWeaponProjectile::Detonate() // FUNCTION: SHH 0x104c3930
 
 
 
-void TWeaponProjectile::DoImpactMesh(ICharacter* pChar, TRegisterCapsule* capsuleHit, const TVector& vPoint) // FUNCTION: SHH 0x104c3970
+void TWeaponProjectile::DoImpactMesh(ICharacter* pChar, TRegisterCapsule* capsuleHit, const TVector& vPoint) // FUNCTION: SHH 0x104c3970 // FUNCTION: SHH360 0x824faa60
 {
 
 }
 
-void TWeaponProjectile::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x104c3980
+void TWeaponProjectile::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x104c3980 // FUNCTION: SHH360 0x824feb98
 {
 	if (m_bDeleteMe)
 		return;
@@ -333,7 +333,7 @@ void TWeaponProjectile::Event_Bump(const TEventParams_Bump& params, TEventOutput
 
 
 
-void TWeaponProjectile::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0x104c3b00
+void TWeaponProjectile::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0x104c3b00 // FUNCTION: SHH360 0x824fecf8
 {
 	if (m_proximityArmed || m_explosiveArmed)
 	{
@@ -350,7 +350,7 @@ void TWeaponProjectile::Event_TakeDamage(TEventParams_TakeDamage& params) // FUN
 
 
 
-void TWeaponProjectile::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x104c3b40
+void TWeaponProjectile::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x104c3b40 // FUNCTION: SHH360 0x824fc718
 {
 	if (m_bDeleteMe)
 		return;
@@ -421,7 +421,7 @@ void TWeaponProjectile::Event_Touch(const TEventParams_Touch& params) // FUNCTIO
 
 
 
-void TWeaponProjectile::ExecuteHitCharacter(ICharacter* pCharacter, TRegisterCapsule* pCapsule, const char* pUseLabel) // FUNCTION: SHH 0x104c3bc0
+void TWeaponProjectile::ExecuteHitCharacter(ICharacter* pCharacter, TRegisterCapsule* pCapsule, const char* pUseLabel) // FUNCTION: SHH 0x104c3bc0 // STUB: SHH360 0x824fed28
 {
 	TAttackCollision data;
 
@@ -461,7 +461,7 @@ void TWeaponProjectile::ExecuteHitCharacter(ICharacter* pCharacter, TRegisterCap
 	}
 }
 
-void TWeaponProjectile::ExecuteHitObject(IObject* pObject) // FUNCTION: SHH 0x104c3e50
+void TWeaponProjectile::ExecuteHitObject(IObject* pObject) // FUNCTION: SHH 0x104c3e50 // FUNCTION: SHH360 0x824fc798
 {
 	IBreakable* pBreakable = rtti_cast<IBreakable>(pObject);
 	if (pBreakable)
@@ -496,7 +496,7 @@ void TWeaponProjectile::ExecuteHitObject(IObject* pObject) // FUNCTION: SHH 0x10
 
 
 
-void TWeaponProjectile::FadeLight() // FUNCTION: SHH 0x104c3ec0
+void TWeaponProjectile::FadeLight() // FUNCTION: SHH 0x104c3ec0 // FUNCTION: SHH360 0x824faa68
 {
 	if (!m_pLight)
 		return;
@@ -510,14 +510,14 @@ void TWeaponProjectile::FadeLight() // FUNCTION: SHH 0x104c3ec0
 
 
 
-void TWeaponProjectile::Fizzle() // FUNCTION: SHH 0x104c3f10
+void TWeaponProjectile::Fizzle() // FUNCTION: SHH 0x104c3f10 // FUNCTION: SHH360 0x824faa98
 {
 
 
 
 
 }
-ICharacter* TWeaponProjectile::GetAttackOwningCharacter() const // FUNCTION: SHH 0x104c3f20
+ICharacter* TWeaponProjectile::GetAttackOwningCharacter() const // FUNCTION: SHH 0x104c3f20 // FUNCTION: SHH360 0x824fc870
 {
 	if (m_characterOwnerID)
 	{
@@ -535,7 +535,7 @@ ICharacter* TWeaponProjectile::GetAttackOwningCharacter() const // FUNCTION: SHH
 }
 
 
-void TWeaponProjectile::HitTarget(const TMatrix4& collMat, const TVector& collNormal, IObject* pTarget, TRegisterCapsule* pCapsule, int SubIndex) // FUNCTION: SHH 0x104c3f90
+void TWeaponProjectile::HitTarget(const TMatrix4& collMat, const TVector& collNormal, IObject* pTarget, TRegisterCapsule* pCapsule, int SubIndex) // FUNCTION: SHH 0x104c3f90 // FUNCTION: SHH360 0x824faaa0
 {
 
 
@@ -723,7 +723,7 @@ void TWeaponProjectile::HitTarget(const TMatrix4& collMat, const TVector& collNo
 
 }
 
-void TWeaponProjectile::HitWall(const TVector& hitPoint, const TVector& hitNormal, const TVector& hitVelocity, const TIDString& materialType) // FUNCTION: SHH 0x104c3fa0
+void TWeaponProjectile::HitWall(const TVector& hitPoint, const TVector& hitNormal, const TVector& hitVelocity, const TIDString& materialType) // FUNCTION: SHH 0x104c3fa0 // FUNCTION: SHH360 0x824faaa8
 {
 
 
@@ -834,7 +834,7 @@ void TWeaponProjectile::HitWall(const TVector& hitPoint, const TVector& hitNorma
 
 }
 
-void TWeaponProjectile::HitWater(const TVector& hitPoint, const TVector& hitNormal, int surfaceID) // FUNCTION: SHH 0x104c3fb0
+void TWeaponProjectile::HitWater(const TVector& hitPoint, const TVector& hitNormal, int surfaceID) // FUNCTION: SHH 0x104c3fb0 // FUNCTION: SHH360 0x824faab0
 {
 
 
@@ -864,7 +864,7 @@ void TWeaponProjectile::HitWater(const TVector& hitPoint, const TVector& hitNorm
 
 
 }
-bool TWeaponProjectile::Ignores(IObject* pObject) // FUNCTION: SHH 0x104c3fc0
+bool TWeaponProjectile::Ignores(IObject* pObject) // FUNCTION: SHH 0x104c3fc0 // FUNCTION: SHH360 0x824fc8d8
 {
 
 
@@ -899,7 +899,7 @@ bool TWeaponProjectile::Ignores(IObject* pObject) // FUNCTION: SHH 0x104c3fc0
 	return false;
 }
 
-bool TWeaponProjectile::Init() // FUNCTION: SHH 0x104c4090
+bool TWeaponProjectile::Init() // FUNCTION: SHH 0x104c4090 // FUNCTION: SHH360 0x824faab8
 {
 	m_health.Init();
 	return true;
@@ -908,7 +908,7 @@ bool TWeaponProjectile::Init() // FUNCTION: SHH 0x104c4090
 
 
 
-void TWeaponProjectile::InitImpact(const TEventParams_ProjImpact& params) // FUNCTION: SHH 0x104c40c0
+void TWeaponProjectile::InitImpact(const TEventParams_ProjImpact& params) // FUNCTION: SHH 0x104c40c0 // FUNCTION: SHH360 0x824faad0
 {
 
 
@@ -967,7 +967,7 @@ void TWeaponProjectile::InitImpact(const TEventParams_ProjImpact& params) // FUN
 }
 
 
-bool TWeaponProjectile::IsLightOff() // FUNCTION: SHH 0x104c40d0
+bool TWeaponProjectile::IsLightOff() // FUNCTION: SHH 0x104c40d0 // FUNCTION: SHH360 0x824faad8
 {
 	if (!m_pLight)
 		return true;
@@ -976,7 +976,7 @@ bool TWeaponProjectile::IsLightOff() // FUNCTION: SHH 0x104c40d0
 
 }
 
-bool TWeaponProjectile::IsTargeting(IObject* pTarget) // FUNCTION: SHH 0x104c40f0
+bool TWeaponProjectile::IsTargeting(IObject* pTarget) // FUNCTION: SHH 0x104c40f0 // FUNCTION: SHH360 0x824faae8
 {
 
 
@@ -984,13 +984,13 @@ bool TWeaponProjectile::IsTargeting(IObject* pTarget) // FUNCTION: SHH 0x104c40f
 	return false;
 }
 
-bool TWeaponProjectile::LineTrace(TCollision& output, const TVector& p1, const TVector& p2, float radius, unsigned int physicsClass, IObject** pHitObject, TSurfaceMini* pOutput, TArray<IObject *>* pdpIgnore) // FUNCTION: SHH 0x104c4100
+bool TWeaponProjectile::LineTrace(TCollision& output, const TVector& p1, const TVector& p2, float radius, unsigned int physicsClass, IObject** pHitObject, TSurfaceMini* pOutput, TArray<IObject *>* pdpIgnore) // FUNCTION: SHH 0x104c4100 // FUNCTION: SHH360 0x824faaf0
 {
 
 	return false;
 }
 
-void TWeaponProjectile::UpdateTracerTrail(TVector& v1, TVector& v2) // FUNCTION: SHH 0x104c4110
+void TWeaponProjectile::UpdateTracerTrail(TVector& v1, TVector& v2) // FUNCTION: SHH 0x104c4110 // FUNCTION: SHH360 0x824ff478
 {
 	if (!m_trailDrawn)
 	{
@@ -1043,7 +1043,7 @@ void TWeaponProjectile::UpdateTracerTrail(TVector& v1, TVector& v2) // FUNCTION:
 
 
 
-void TWeaponProjectile::OnHitSomething(TVector& v1, TVector& v2, physics::tests::TWorldTraceOutput& coll, IObject* pObject, TArray<IObject*>& dpIgnore, float rElapsed) // FUNCTION: SHH 0x104c4350
+void TWeaponProjectile::OnHitSomething(TVector& v1, TVector& v2, physics::tests::TWorldTraceOutput& coll, IObject* pObject, TArray<IObject*>& dpIgnore, float rElapsed) // FUNCTION: SHH 0x104c4350 // STUB: SHH360 0x824ff670
 {	TTimerManager::PushTimer(__FILE__, __LINE__, "OnHitSomething");
 	ICharacter* pChar = 0;
 	ICharacterCapsules* pCaps = 0;
@@ -1314,23 +1314,23 @@ void TWeaponProjectile::OnHitSomething(TVector& v1, TVector& v2, physics::tests:
 	TTimerManager::PopTimer(__FILE__, __LINE__);
 }
 
-bool TWeaponProjectile::QueryAttackerClassify(TArray<TString>& dList) const // FUNCTION: SHH 0x104c5710 // Awaiting byte comparison for the classifier's array insertion.
+bool TWeaponProjectile::QueryAttackerClassify(TArray<TString>& dList) const // FUNCTION: SHH 0x104c5710 // Awaiting byte comparison for the classifier's array insertion. // FUNCTION: SHH360 0x82500070
 {
 	dList.Add(m_templateData->m_strName);
 	return true;
 }
-bool TWeaponProjectile::QueryReactionClassify(TArray<TString>& dList) const // FUNCTION: SHH 0x104c5740 // Awaiting byte comparison for the classifier's array insertion.
+bool TWeaponProjectile::QueryReactionClassify(TArray<TString>& dList) const // FUNCTION: SHH 0x104c5740 // Awaiting byte comparison for the classifier's array insertion. // FUNCTION: SHH360 0x825000a8
 {
 	dList.Add(m_templateData->m_strName);
 	return true;
 }
-void TWeaponProjectile::Render_Debug() // FUNCTION: SHH 0x104c5770
+void TWeaponProjectile::Render_Debug() // FUNCTION: SHH 0x104c5770 // FUNCTION: SHH360 0x824faaf8
 {
 }
-void TWeaponProjectile::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x104c5780
+void TWeaponProjectile::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x104c5780 // FUNCTION: SHH360 0x824fab00
 {
 }
-void GetRBBounds(TArray<TMeshBoundInfo::TBound const *>& dBound, const TMeshBoundInfo::TRigidBodySerialized* rigidBody) // FUNCTION: SHH 0x104c5790
+void GetRBBounds(TArray<TMeshBoundInfo::TBound const *>& dBound, const TMeshBoundInfo::TRigidBodySerialized* rigidBody) // FUNCTION: SHH 0x104c5790 // FUNCTION: SHH360 0x824feeb8
 {
 	for (int i = 0; i < rigidBody->m_boundingBoxes.Length(); i++)
 		dBound.Add(&rigidBody->m_boundingBoxes[i]);
@@ -1358,7 +1358,7 @@ void GetRBBounds(TArray<TMeshBoundInfo::TBound const *>& dBound, const TMeshBoun
 
 
 
-void TWeaponProjectile::SetData(const TWeaponProjectileTemplate* data, IObject* pobjOrigin, const TProjectileInfo& origin, IObject* pobjTarget, const TProjectileInfo& target, int lFXType, IObject* pobjOwner) // FUNCTION: SHH 0x104c5940
+void TWeaponProjectile::SetData(const TWeaponProjectileTemplate* data, IObject* pobjOrigin, const TProjectileInfo& origin, IObject* pobjTarget, const TProjectileInfo& target, int lFXType, IObject* pobjOwner) // FUNCTION: SHH 0x104c5940 // STUB: SHH360 0x824fd288
 {
 	TTimerManager::PushTimer(__FILE__, __LINE__, "ProjectileSetData");
 
@@ -1498,7 +1498,7 @@ void TWeaponProjectile::SetData(const TWeaponProjectileTemplate* data, IObject* 
 
 
 
-bool TWeaponProjectile::Tick(float elapsed) // FUNCTION: SHH 0x104c6390
+bool TWeaponProjectile::Tick(float elapsed) // FUNCTION: SHH 0x104c6390 // STUB: SHH360 0x825000e0
 {
 	if (m_pLight && !m_deleteLight)
 		m_pLight->AddToRenderList(TRndScene::GetDefaultWorldListID());
@@ -1868,12 +1868,12 @@ bool TWeaponProjectile::Tick(float elapsed) // FUNCTION: SHH 0x104c6390
 
 
 
-TRoundTemplate::TRoundTemplate() // FUNCTION: SHH 0x104c8030
+TRoundTemplate::TRoundTemplate() // FUNCTION: SHH 0x104c8030 // FUNCTION: SHH360 0x824fd868
 	: m_lifeTime(0.0f), m_maxNumCanHit(1), m_RoundDamageType(0), m_motionBehavior(0), m_bHasHoming(false), m_homingBehavior(0), m_bHasStick(false), m_stickBehavior(0), m_bHasExplosive(false), m_explosiveBehavior(0)
 	, m_bHasCollision(false), m_collisionBehavior(0), m_bHasGrow(false), m_growBehavior(0), m_bHasLight(false), m_lightBehavior(0), m_TracerRate(0.0f), m_tracerWidth(1.0f), m_tracerLifetime(0.4f), m_tracerTexLength(30.0f)
 	, m_tracerNumSegments(5.0f), m_tracerBaseAlphaMax(1.0f), m_tracerBaseAlphaMin(0.0f), m_traceFromActualPos(false)
 { m_MeshInfo.m_file.Set(""); }
-TRoundTemplate::~TRoundTemplate() // FUNCTION: SHH 0x104c8210
+TRoundTemplate::~TRoundTemplate() // FUNCTION: SHH 0x104c8210 // FUNCTION: SHH360 0x824fd9a8
 {
 
 	delete m_Mesh;
@@ -1901,7 +1901,7 @@ TRoundTemplate::~TRoundTemplate() // FUNCTION: SHH 0x104c8210
 	m_lightBehavior = 0;
 }
 
-bool TRoundTemplate::PreCache() // FUNCTION: SHH 0x104c8400
+bool TRoundTemplate::PreCache() // FUNCTION: SHH 0x104c8400 // FUNCTION: SHH360 0x824fbeb8
 {
 	if (m_MeshInfo.m_file.GetFileLen() > 0)
 	{
@@ -1923,7 +1923,7 @@ bool TRoundTemplate::PreCache() // FUNCTION: SHH 0x104c8400
 	return true;
 }
 
-void TRoundTemplate::UpdateProjectile(TWeaponProjectile* proj, float elapsed) const // FUNCTION: SHH 0x104c8620
+void TRoundTemplate::UpdateProjectile(TWeaponProjectile* proj, float elapsed) const // FUNCTION: SHH 0x104c8620 // FUNCTION: SHH360 0x824ff230
 {
 
 
@@ -1970,7 +1970,7 @@ void TRoundTemplate::UpdateProjectile(TWeaponProjectile* proj, float elapsed) co
 
 
 
-void TRoundTemplate::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104c8720
+void TRoundTemplate::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104c8720 // FUNCTION: SHH360 0x825034d8
 {
 	f.XML_Attr("Mesh", meshFile);
 	if (f.XML_IsReading())
@@ -2217,7 +2217,7 @@ void TRoundTemplate::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x
 
 
 
-void TRoundRangeInformation::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104c96e0 // The XML attribute helpers reserve less stack space than retail.
+void TRoundRangeInformation::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104c96e0 // The XML attribute helpers reserve less stack space than retail. // FUNCTION: SHH360 0x82500e70
 {
 	f.XML_Attr("RangeLimit", m_RangeLimit);
 	f.XML_Attr("DamageInRange", m_DamageInRange);
@@ -2230,7 +2230,7 @@ void TRoundRangeInformation::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION
 
 
 
-void TAreaInformation::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104c9730 // The XML attribute helpers reserve less stack space than retail.
+void TAreaInformation::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104c9730 // The XML attribute helpers reserve less stack space than retail. // FUNCTION: SHH360 0x82500ee0
 {
 	f.XML_Attr("Damage", m_Damage);
 	f.XML_Attr("DamageType", m_DamageType);
@@ -2245,7 +2245,7 @@ void TAreaInformation::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 
 	f.XML_Attr("Opacity", m_Opacity);
 }
 
-void TRoundBehaviorLight::BeginUpdate(TWeaponProjectile* proj) // FUNCTION: SHH 0x104c9820
+void TRoundBehaviorLight::BeginUpdate(TWeaponProjectile* proj) // FUNCTION: SHH 0x104c9820 // STUB: SHH360 0x824fab58
 {
 	if (!proj->GetLight())
 	{
@@ -2268,7 +2268,7 @@ void TRoundBehaviorLight::BeginUpdate(TWeaponProjectile* proj) // FUNCTION: SHH 
 
 
 
-void TRoundBehaviorLight::UpdateProjectile(TWeaponProjectile* proj, float elapsed) // FUNCTION: SHH 0x104c9aa0
+void TRoundBehaviorLight::UpdateProjectile(TWeaponProjectile* proj, float elapsed) // FUNCTION: SHH 0x104c9aa0 // STUB: SHH360 0x824facc8
 {
 	if (proj->GetLightFadeUp())
 	{
@@ -2327,7 +2327,7 @@ void TRoundBehaviorLight::UpdateProjectile(TWeaponProjectile* proj, float elapse
 
 
 
-void TRoundBehaviorLight::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104c9f80 // The XML attribute helpers reserve less stack space than retail.
+void TRoundBehaviorLight::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104c9f80 // The XML attribute helpers reserve less stack space than retail. // FUNCTION: SHH360 0x82500ff0
 {
 	f.XML_Attr("Lifetime", m_lightLifetime);
 	f.XML_Attr("Range", m_lightRange);
@@ -2346,7 +2346,7 @@ void TRoundBehaviorLight::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: S
 
 
 
-TRoundBehaviorExplosive::TRoundBehaviorExplosive() // FUNCTION: SHH 0x104ca030
+TRoundBehaviorExplosive::TRoundBehaviorExplosive() // FUNCTION: SHH 0x104ca030 // FUNCTION: SHH360 0x824faee8
 	: triggertype(0)
 {
 }
@@ -2363,7 +2363,7 @@ TRoundBehaviorExplosive::TRoundBehaviorExplosive() // FUNCTION: SHH 0x104ca030
 
 
 
-void TRoundBehaviorExplosive::BeginUpdate(TWeaponProjectile* proj) // FUNCTION: SHH 0x104ca090
+void TRoundBehaviorExplosive::BeginUpdate(TWeaponProjectile* proj) // FUNCTION: SHH 0x104ca090 // STUB: SHH360 0x824fdfa8
 {
 	if (proj->m_bDeleteMe)
 		return;
@@ -2431,7 +2431,7 @@ void TRoundBehaviorExplosive::BeginUpdate(TWeaponProjectile* proj) // FUNCTION: 
 
 
 
-bool TRoundBehaviorExplosive::PreCache() // FUNCTION: SHH 0x104ca580
+bool TRoundBehaviorExplosive::PreCache() // FUNCTION: SHH 0x104ca580 // FUNCTION: SHH360 0x824faf30
 {
 	if (!m_PrimaryBlast.m_Explosion.IsEmpty())
 
@@ -2445,7 +2445,7 @@ bool TRoundBehaviorExplosive::PreCache() // FUNCTION: SHH 0x104ca580
 	return true;
 }
 
-void TRoundBehaviorExplosive::UpdateProjectile(TWeaponProjectile* proj, float elapsed) // FUNCTION: SHH 0x104ca620
+void TRoundBehaviorExplosive::UpdateProjectile(TWeaponProjectile* proj, float elapsed) // FUNCTION: SHH 0x104ca620 // FUNCTION: SHH360 0x824fe258
 {
 	TMatrix4 world(true);
 	switch (m_ExplosionTriggerType)
@@ -2509,7 +2509,7 @@ void TRoundBehaviorExplosive::UpdateProjectile(TWeaponProjectile* proj, float el
 
 
 
-void TRoundBehaviorExplosive::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104ca8d0
+void TRoundBehaviorExplosive::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104ca8d0 // FUNCTION: SHH360 0x82503020
 {
 
 
@@ -2547,12 +2547,12 @@ void TRoundBehaviorExplosive::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTIO
 
 
 
-void TRoundBehaviorMotion::UpdateProjectile(TWeaponProjectile* proj, float elapsed) // FUNCTION: SHH 0x104caaa0
+void TRoundBehaviorMotion::UpdateProjectile(TWeaponProjectile* proj, float elapsed) // FUNCTION: SHH 0x104caaa0 // FUNCTION: SHH360 0x824fafc8
 {
 
 }
 
-void TRoundBehaviorMotion::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104caab0 // The XML attribute helpers reserve less stack space than retail.
+void TRoundBehaviorMotion::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104caab0 // The XML attribute helpers reserve less stack space than retail. // FUNCTION: SHH360 0x825010c8
 {
 	f.XML_Attr("GravityScale", m_GravityScale);
 	f.XML_Attr("Mass", m_Mass);
@@ -2571,12 +2571,12 @@ void TRoundBehaviorMotion::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: 
 
 
 
-void TRoundBehaviorStick::UpdateProjectile(TWeaponProjectile* proj, float elapsed) // FUNCTION: SHH 0x104cab70
+void TRoundBehaviorStick::UpdateProjectile(TWeaponProjectile* proj, float elapsed) // FUNCTION: SHH 0x104cab70 // FUNCTION: SHH360 0x824fafd0
 {
 
 }
 
-void TRoundBehaviorStick::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104cab80
+void TRoundBehaviorStick::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104cab80 // FUNCTION: SHH360 0x824fafd8
 {
 }
 
@@ -2586,7 +2586,7 @@ void TRoundBehaviorStick::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: S
 
 
 
-void TRoundBehaviorHoming::UpdateProjectile(TWeaponProjectile* proj, float elapsed) // FUNCTION: SHH 0x104cab90
+void TRoundBehaviorHoming::UpdateProjectile(TWeaponProjectile* proj, float elapsed) // FUNCTION: SHH 0x104cab90 // FUNCTION: SHH360 0x824fafe0
 {
 
 
@@ -2595,7 +2595,7 @@ void TRoundBehaviorHoming::UpdateProjectile(TWeaponProjectile* proj, float elaps
 
 }
 
-void TRoundBehaviorHoming::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104caba0 // The XML attribute helpers reserve less stack space than retail.
+void TRoundBehaviorHoming::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104caba0 // The XML attribute helpers reserve less stack space than retail. // FUNCTION: SHH360 0x825011b0
 {
 	f.XML_Attr("MaxHomingAngle", m_MaxHomingAngle);
 	f.XML_Attr("MaxTurningSpeed", m_MaxTurningSpeed);
@@ -2608,14 +2608,14 @@ void TRoundBehaviorHoming::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: 
 
 
 
-void TRoundBehaviorGrow::UpdateProjectile(TWeaponProjectile* proj, float elapsed) // FUNCTION: SHH 0x104cabf0
+void TRoundBehaviorGrow::UpdateProjectile(TWeaponProjectile* proj, float elapsed) // FUNCTION: SHH 0x104cabf0 // FUNCTION: SHH360 0x824fafe8
 {
 
 
 
 }
 
-void TRoundBehaviorGrow::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104cac00 // The XML attribute helpers reserve less stack space than retail.
+void TRoundBehaviorGrow::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104cac00 // The XML attribute helpers reserve less stack space than retail. // FUNCTION: SHH360 0x82501220
 {
 	f.XML_Attr("GrowTime", m_growTime);
 	f.XML_Attr("StartScale", m_startScale);
@@ -2632,7 +2632,7 @@ void TRoundBehaviorGrow::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SH
 
 
 
-TRoundBehaviorCollision::TRoundBehaviorCollision() // FUNCTION: SHH 0x104cac50
+TRoundBehaviorCollision::TRoundBehaviorCollision() // FUNCTION: SHH 0x104cac50 // FUNCTION: SHH360 0x824faff0
 	: hitObjects(false), hitScene(false), hitPickups(false)
 	, hitProjectiles(false), hitCharacters(false), hitGenericBounds(false)
 	, m_testAgainstFlags(1U << PHYSICS_CLASS_PROJECTILEBLOCKER), m_collisionRadius(0.0f)
@@ -2640,12 +2640,12 @@ TRoundBehaviorCollision::TRoundBehaviorCollision() // FUNCTION: SHH 0x104cac50
 }
 
 
-void TRoundBehaviorCollision::UpdateProjectile(TWeaponProjectile* proj, float elapsed) // FUNCTION: SHH 0x104cacb0
+void TRoundBehaviorCollision::UpdateProjectile(TWeaponProjectile* proj, float elapsed) // FUNCTION: SHH 0x104cacb0 // FUNCTION: SHH360 0x824fb028
 {
 
 }
 
-void TRoundBehaviorCollision::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104cacc0
+void TRoundBehaviorCollision::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104cacc0 // FUNCTION: SHH360 0x82501290
 {
 
 
@@ -2688,8 +2688,8 @@ void TRoundBehaviorCollision::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTIO
 	f.XML_Attr("CauseReactOnReacting", m_causeReactionOnReactingCharacters);
 }
 
-INSTANCE_IMPLEMENT(IBulletTracerStripFX, IStripFX) // FUNCTION: SHH 0x104cae20 // FUNCTION: SHH 0x104cae30 // FUNCTION: SHH 0x104cae40 // FUNCTION: SHH 0x104cae50 // FUNCTION: SHH 0x104cae60
-bool IBulletTracerStripFX::Init() // FUNCTION: SHH 0x104caea0
+INSTANCE_IMPLEMENT(IBulletTracerStripFX, IStripFX) // FUNCTION: SHH 0x104cae20 // FUNCTION: SHH 0x104cae30 // FUNCTION: SHH 0x104cae40 // FUNCTION: SHH 0x104cae50 // FUNCTION: SHH 0x104cae60 // FUNCTION: SHH360 0x824fb038 // FUNCTION: SHH360 0x824fb048 // FUNCTION: SHH360 0x824fb058 // FUNCTION: SHH360 0x824fb060 // STUB: SHH360 0x824fb070
+bool IBulletTracerStripFX::Init() // FUNCTION: SHH 0x104caea0 // STUB: SHH360 0x824fc030
 {
 	m_pTemplate = (TResource<TFXStripTemplate>&)m_props;
 	m_pInstance = m_props->CreateInstance(m_pTemplate);
@@ -2698,7 +2698,7 @@ bool IBulletTracerStripFX::Init() // FUNCTION: SHH 0x104caea0
 		return false;
 	return true;
 }
-void IBulletTracerStripFX::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104caf10
+void IBulletTracerStripFX::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104caf10 // STUB: SHH360 0x824fb0a0
 {
 	IStripFX::Tick(params);
 	if (!m_pInstance->IsActive())
@@ -2707,35 +2707,35 @@ void IBulletTracerStripFX::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1
 	}
 }
 // FUNCTION: SHH 0x104d2e00 ??_GIBulletTracerStripFX@@UAEPAXI@Z
-// FUNCTION: SHH 0x104cd590 ??1TRoundBehaviorExplosive@@QAE@XZ
-// FUNCTION: SHH 0x104cd2b0 ??0TProjectileInfo@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x104cd590 ??1TRoundBehaviorExplosive@@QAE@XZ // FUNCTION: SHH360 0x824fbe60
+// FUNCTION: SHH 0x104cd2b0 ??0TProjectileInfo@@QAE@ABU0@@Z // FUNCTION: SHH360 0x824fbbc0
 
 
-// FUNCTION: SHH 0x104ce080 ??1?$TArray@UTStripFXSineWave@@@@UAE@XZ
-// FUNCTION: SHH 0x104ce190 ?OnHeapSwitch@?$TArray@UTStripFXSineWave@@@@UAEXXZ
-// FUNCTION: SHH 0x104ce1d0 ?OnHeapReset@?$TArray@UTStripFXSineWave@@@@UAEXXZ
-// FUNCTION: SHH 0x104ce2b0 ??1?$TArray@U?$TResource@UTRndTexture@@@@@@UAE@XZ
-// FUNCTION: SHH 0x104ce3c0 ?OnHeapSwitch@?$TArray@U?$TResource@UTRndTexture@@@@@@UAEXXZ
-// FUNCTION: SHH 0x104ce400 ?OnHeapReset@?$TArray@U?$TResource@UTRndTexture@@@@@@UAEXXZ
-// FUNCTION: SHH 0x104ceb00 ?Add@?$TArray@PBUTBound@TMeshBoundInfo@@@@QAEHABQBUTBound@TMeshBoundInfo@@@Z
-// FUNCTION: SHH 0x104cec60 ??0?$TArray@PAUTCollisionRep@physics@@@@QAE@XZ
-// FUNCTION: SHH 0x104cece0 ??1?$TArray@PAUTCollisionRep@physics@@@@UAE@XZ
-// FUNCTION: SHH 0x104cedd0 ?OnHeapSwitch@?$TArray@PAUTCollisionRep@physics@@@@UAEXXZ
-// FUNCTION: SHH 0x104cee10 ?OnHeapReset@?$TArray@PAUTCollisionRep@physics@@@@UAEXXZ
-// FUNCTION: SHH 0x104cf990 ??_E?$TArray@UTStripFXSineWave@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x104cf9d0 ??_E?$TArray@U?$TResource@UTRndTexture@@@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x104cfad0 ?At@?$TArray@UTSphere@TMeshBoundInfo@@@@QBEABUTSphere@TMeshBoundInfo@@H@Z
-// FUNCTION: SHH 0x104cfbc0 ?At@?$TArray@UTCylinder@TMeshBoundInfo@@@@QBEABUTCylinder@TMeshBoundInfo@@H@Z
-// FUNCTION: SHH 0x104cfcb0 ?At@?$TArray@UTBox@TMeshBoundInfo@@@@QBEABUTBox@TMeshBoundInfo@@H@Z
-// FUNCTION: SHH 0x104cfda0 ?At@?$TArray@UTCapsule@TMeshBoundInfo@@@@QBEABUTCapsule@TMeshBoundInfo@@H@Z
-// FUNCTION: SHH 0x104cfe90 ?At@?$TArray@UTMesh@TMeshBoundInfo@@@@QBEABUTMesh@TMeshBoundInfo@@H@Z
-// FUNCTION: SHH 0x104cff90 ?At@?$TArray@UTHull@TMeshBoundInfo@@@@QBEABUTHull@TMeshBoundInfo@@H@Z
-// FUNCTION: SHH 0x104d0410 ?Expand@?$TArray@PBUTBound@TMeshBoundInfo@@@@AAEXH@Z
-// FUNCTION: SHH 0x104d04b0 ?MoveToNewBuffer@?$TArray@PBUTBound@TMeshBoundInfo@@@@AAEXXZ
-// FUNCTION: SHH 0x104d0560 ?At@?$TArray@PAUTCollisionRep@physics@@@@QAEAAPAUTCollisionRep@physics@@H@Z
-// FUNCTION: SHH 0x104d1e00 ?SetAllocLength@?$TArray@PBUTBound@TMeshBoundInfo@@@@QAEXH@Z
-// FUNCTION: SHH 0x104d1fb0 ?Allocate@?$TArray@PBUTBound@TMeshBoundInfo@@@@CAPAPBUTBound@TMeshBoundInfo@@H@Z
-// FUNCTION: SHH 0x104d2650 ?Erase@?$TArray@PBUTBound@TMeshBoundInfo@@@@QAEXPAPBUTBound@TMeshBoundInfo@@0@Z
+// FUNCTION: SHH 0x104ce080 ??1?$TArray@UTStripFXSineWave@@@@UAE@XZ // FUNCTION: SHH360 0x824fca18
+// FUNCTION: SHH 0x104ce190 ?OnHeapSwitch@?$TArray@UTStripFXSineWave@@@@UAEXXZ // FUNCTION: SHH360 0x824fca90
+// FUNCTION: SHH 0x104ce1d0 ?OnHeapReset@?$TArray@UTStripFXSineWave@@@@UAEXXZ // FUNCTION: SHH360 0x824fcab0
+// FUNCTION: SHH 0x104ce2b0 ??1?$TArray@U?$TResource@UTRndTexture@@@@@@UAE@XZ // FUNCTION: SHH360 0x824fcb18
+// FUNCTION: SHH 0x104ce3c0 ?OnHeapSwitch@?$TArray@U?$TResource@UTRndTexture@@@@@@UAEXXZ // FUNCTION: SHH360 0x824fcb90
+// FUNCTION: SHH 0x104ce400 ?OnHeapReset@?$TArray@U?$TResource@UTRndTexture@@@@@@UAEXXZ // FUNCTION: SHH360 0x824fcbb0
+// FUNCTION: SHH 0x104ceb00 ?Add@?$TArray@PBUTBound@TMeshBoundInfo@@@@QAEHABQBUTBound@TMeshBoundInfo@@@Z // FUNCTION: SHH360 0x824fe3c8
+// FUNCTION: SHH 0x104cec60 ??0?$TArray@PAUTCollisionRep@physics@@@@QAE@XZ // FUNCTION: SHH360 0x824fb488
+// FUNCTION: SHH 0x104cece0 ??1?$TArray@PAUTCollisionRep@physics@@@@UAE@XZ // FUNCTION: SHH360 0x824fcdd8
+// FUNCTION: SHH 0x104cedd0 ?OnHeapSwitch@?$TArray@PAUTCollisionRep@physics@@@@UAEXXZ // FUNCTION: SHH360 0x824fb4e0
+// FUNCTION: SHH 0x104cee10 ?OnHeapReset@?$TArray@PAUTCollisionRep@physics@@@@UAEXXZ // FUNCTION: SHH360 0x824fce50
+// FUNCTION: SHH 0x104cf990 ??_E?$TArray@UTStripFXSineWave@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824fceb8
+// FUNCTION: SHH 0x104cf9d0 ??_E?$TArray@U?$TResource@UTRndTexture@@@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824fcf08
+// FUNCTION: SHH 0x104cfad0 ?At@?$TArray@UTSphere@TMeshBoundInfo@@@@QBEABUTSphere@TMeshBoundInfo@@H@Z // FUNCTION: SHH360 0x824fb518
+// FUNCTION: SHH 0x104cfbc0 ?At@?$TArray@UTCylinder@TMeshBoundInfo@@@@QBEABUTCylinder@TMeshBoundInfo@@H@Z // FUNCTION: SHH360 0x824fb5a0
+// FUNCTION: SHH 0x104cfcb0 ?At@?$TArray@UTBox@TMeshBoundInfo@@@@QBEABUTBox@TMeshBoundInfo@@H@Z // FUNCTION: SHH360 0x824fb628
+// FUNCTION: SHH 0x104cfda0 ?At@?$TArray@UTCapsule@TMeshBoundInfo@@@@QBEABUTCapsule@TMeshBoundInfo@@H@Z // FUNCTION: SHH360 0x824fb6b8
+// FUNCTION: SHH 0x104cfe90 ?At@?$TArray@UTMesh@TMeshBoundInfo@@@@QBEABUTMesh@TMeshBoundInfo@@H@Z // FUNCTION: SHH360 0x824fb748
+// FUNCTION: SHH 0x104cff90 ?At@?$TArray@UTHull@TMeshBoundInfo@@@@QBEABUTHull@TMeshBoundInfo@@H@Z // FUNCTION: SHH360 0x824fb7d8
+// FUNCTION: SHH 0x104d0410 ?Expand@?$TArray@PBUTBound@TMeshBoundInfo@@@@AAEXH@Z // STUB: SHH360 0x824fda98
+// FUNCTION: SHH 0x104d04b0 ?MoveToNewBuffer@?$TArray@PBUTBound@TMeshBoundInfo@@@@AAEXXZ // FUNCTION: SHH360 0x824fd048
+// FUNCTION: SHH 0x104d0560 ?At@?$TArray@PAUTCollisionRep@physics@@@@QAEAAPAUTCollisionRep@physics@@H@Z // FUNCTION: SHH360 0x824fb980
+// FUNCTION: SHH 0x104d1e00 ?SetAllocLength@?$TArray@PBUTBound@TMeshBoundInfo@@@@QAEXH@Z // FUNCTION: SHH360 0x824fd0d8
+// FUNCTION: SHH 0x104d1fb0 ?Allocate@?$TArray@PBUTBound@TMeshBoundInfo@@@@CAPAPBUTBound@TMeshBoundInfo@@H@Z // FUNCTION: SHH360 0x824fba40
+// FUNCTION: SHH 0x104d2650 ?Erase@?$TArray@PBUTBound@TMeshBoundInfo@@@@QAEXPAPBUTBound@TMeshBoundInfo@@0@Z // FUNCTION: SHH360 0x824fc3b0
 
 template TArray<TStripFXSineWave>::~TArray();
 template void TArray<TStripFXSineWave>::OnHeapSwitch();
@@ -2760,137 +2760,137 @@ template physics::TCollisionRep*& TArray<physics::TCollisionRep*>::At(int);
 template void TArray<TMeshBoundInfo::TBound const*>::SetAllocLength(int);
 template TMeshBoundInfo::TBound const** TArray<TMeshBoundInfo::TBound const*>::Allocate(int);
 template void TArray<TMeshBoundInfo::TBound const*>::Erase(TMeshBoundInfo::TBound const**, TMeshBoundInfo::TBound const**);
-// FUNCTION: SHH 0x104cfa90 ??_E?$TArray@PAUTCollisionRep@physics@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x104cfa90 ??_E?$TArray@PAUTCollisionRep@physics@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824fcff8
 
-// FUNCTION: SHH 0x104ce4e0 ??0?$TArray@UTRoundRangeInformation@@@@QAE@XZ
+// FUNCTION: SHH 0x104ce4e0 ??0?$TArray@UTRoundRangeInformation@@@@QAE@XZ // FUNCTION: SHH360 0x824fb390
 template TArray<TRoundRangeInformation>::TArray();
-// FUNCTION: SHH 0x104ce560 ??1?$TArray@UTRoundRangeInformation@@@@UAE@XZ
+// FUNCTION: SHH 0x104ce560 ??1?$TArray@UTRoundRangeInformation@@@@UAE@XZ // FUNCTION: SHH360 0x824fcc18
 template TArray<TRoundRangeInformation>::~TArray();
-// FUNCTION: SHH 0x104ce670 ?OnHeapSwitch@?$TArray@UTRoundRangeInformation@@@@UAEXXZ
+// FUNCTION: SHH 0x104ce670 ?OnHeapSwitch@?$TArray@UTRoundRangeInformation@@@@UAEXXZ // FUNCTION: SHH360 0x824fb3e8
 template void TArray<TRoundRangeInformation>::OnHeapSwitch();
-// FUNCTION: SHH 0x104ce6b0 ?OnHeapReset@?$TArray@UTRoundRangeInformation@@@@UAEXXZ
+// FUNCTION: SHH 0x104ce6b0 ?OnHeapReset@?$TArray@UTRoundRangeInformation@@@@UAEXXZ // FUNCTION: SHH360 0x824fcc90
 template void TArray<TRoundRangeInformation>::OnHeapReset();
-// FUNCTION: SHH 0x104d0080 ?At@?$TArray@UTRoundRangeInformation@@@@QBEABUTRoundRangeInformation@@H@Z
+// FUNCTION: SHH 0x104d0080 ?At@?$TArray@UTRoundRangeInformation@@@@QBEABUTRoundRangeInformation@@H@Z // FUNCTION: SHH360 0x824fb8a0
 template TRoundRangeInformation const& TArray<TRoundRangeInformation>::At(int)const ;
-// FUNCTION: SHH 0x104d0650 ??$XML_ElementList@UTRoundRangeInformation@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRoundRangeInformation@@@@H@Z
+// FUNCTION: SHH 0x104d0650 ??$XML_ElementList@UTRoundRangeInformation@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRoundRangeInformation@@@@H@Z // FUNCTION: SHH360 0x82501568
 // blocked: TXMLPropertyTextStreamReader::XML_ElementList<TRoundRangeInformation> at 49.8% (255 vs 287 bytes)
 template void TXMLPropertyTextStreamReader::XML_ElementList<TRoundRangeInformation>(TXMLPropertyFormatter&, char const*, TArray<TRoundRangeInformation>&, int);
-// FUNCTION: SHH 0x104d07c0 ??$XML_ElementList@UTRoundRangeInformation@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRoundRangeInformation@@@@H@Z
+// FUNCTION: SHH 0x104d07c0 ??$XML_ElementList@UTRoundRangeInformation@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRoundRangeInformation@@@@H@Z // FUNCTION: SHH360 0x82501710
 // blocked: TXMLPropertyBinaryStreamReader::XML_ElementList<TRoundRangeInformation> at 40.2% (160 vs 194 bytes)
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TRoundRangeInformation>(TXMLPropertyFormatter&, char const*, TArray<TRoundRangeInformation>&, int);
-// FUNCTION: SHH 0x104d08c0 ??$XML_ElementList@UTRoundRangeInformation@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRoundRangeInformation@@@@H@Z
+// FUNCTION: SHH 0x104d08c0 ??$XML_ElementList@UTRoundRangeInformation@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRoundRangeInformation@@@@H@Z // STUB: SHH360 0x82501878
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TRoundRangeInformation>(TXMLPropertyFormatter&, char const*, TArray<TRoundRangeInformation>&, int);
-// FUNCTION: SHH 0x104d1cf0 ?SetLength@?$TArray@UTRoundRangeInformation@@@@QAEXHABUTRoundRangeInformation@@@Z
+// FUNCTION: SHH 0x104d1cf0 ?SetLength@?$TArray@UTRoundRangeInformation@@@@QAEXHABUTRoundRangeInformation@@@Z // FUNCTION: SHH360 0x824fe4a8
 template void TArray<TRoundRangeInformation>::SetLength(int, TRoundRangeInformation const&);
-// FUNCTION: SHH 0x104d2000 ?At@?$TArray@UTRoundRangeInformation@@@@QAEAAUTRoundRangeInformation@@H@Z
+// FUNCTION: SHH 0x104d2000 ?At@?$TArray@UTRoundRangeInformation@@@@QAEAAUTRoundRangeInformation@@H@Z // FUNCTION: SHH360 0x824fba78
 template TRoundRangeInformation& TArray<TRoundRangeInformation>::At(int);
-// FUNCTION: SHH 0x104d20f0 ?Add@?$TArray@UTRoundRangeInformation@@@@QAEHABUTRoundRangeInformation@@@Z
+// FUNCTION: SHH 0x104d20f0 ?Add@?$TArray@UTRoundRangeInformation@@@@QAEHABUTRoundRangeInformation@@@Z // FUNCTION: SHH360 0x824fe590
 template int TArray<TRoundRangeInformation>::Add(TRoundRangeInformation const&);
-// FUNCTION: SHH 0x104d2260 ?Erase@?$TArray@UTRoundRangeInformation@@@@QAEXPAUTRoundRangeInformation@@0@Z
+// FUNCTION: SHH 0x104d2260 ?Erase@?$TArray@UTRoundRangeInformation@@@@QAEXPAUTRoundRangeInformation@@0@Z // FUNCTION: SHH360 0x824fc2e8
 template void TArray<TRoundRangeInformation>::Erase(TRoundRangeInformation*, TRoundRangeInformation*);
-// FUNCTION: SHH 0x104d2370 ?SetAllocLength@?$TArray@UTRoundRangeInformation@@@@QAEXH@Z
+// FUNCTION: SHH 0x104d2370 ?SetAllocLength@?$TArray@UTRoundRangeInformation@@@@QAEXH@Z // FUNCTION: SHH360 0x824fdb40
 template void TArray<TRoundRangeInformation>::SetAllocLength(int);
-// FUNCTION: SHH 0x104d25b0 ?Expand@?$TArray@UTRoundRangeInformation@@@@AAEXH@Z
+// FUNCTION: SHH 0x104d25b0 ?Expand@?$TArray@UTRoundRangeInformation@@@@AAEXH@Z // STUB: SHH360 0x824fdcc0
 template void TArray<TRoundRangeInformation>::Expand(int);
-// FUNCTION: SHH 0x104d2730 ?Allocate@?$TArray@UTRoundRangeInformation@@@@CAPAUTRoundRangeInformation@@H@Z
+// FUNCTION: SHH 0x104d2730 ?Allocate@?$TArray@UTRoundRangeInformation@@@@CAPAUTRoundRangeInformation@@H@Z // FUNCTION: SHH360 0x824fbb40
 template TRoundRangeInformation* TArray<TRoundRangeInformation>::Allocate(int);
-// FUNCTION: SHH 0x104d2780 ?MoveToNewBuffer@?$TArray@UTRoundRangeInformation@@@@AAEXXZ
+// FUNCTION: SHH 0x104d2780 ?MoveToNewBuffer@?$TArray@UTRoundRangeInformation@@@@AAEXXZ // FUNCTION: SHH360 0x824fdd68
 template void TArray<TRoundRangeInformation>::MoveToNewBuffer();
-// FUNCTION: SHH 0x104cfa10 ??_G?$TArray@UTRoundRangeInformation@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x104cfa10 ??_G?$TArray@UTRoundRangeInformation@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824fcf58
 
-// FUNCTION: SHH 0x104ce8d0 ??1?$TArray@UTWorldTraceOutput@tests@physics@@@@UAE@XZ
+// FUNCTION: SHH 0x104ce8d0 ??1?$TArray@UTWorldTraceOutput@tests@physics@@@@UAE@XZ // FUNCTION: SHH360 0x824fccf8
 
 template TArray<physics::tests::TWorldTraceOutput>::~TArray();
-// FUNCTION: SHH 0x104ce9e0 ?OnHeapSwitch@?$TArray@UTWorldTraceOutput@tests@physics@@@@UAEXXZ
+// FUNCTION: SHH 0x104ce9e0 ?OnHeapSwitch@?$TArray@UTWorldTraceOutput@tests@physics@@@@UAEXXZ // FUNCTION: SHH360 0x824fb468
 
 template void TArray<physics::tests::TWorldTraceOutput>::OnHeapSwitch();
-// FUNCTION: SHH 0x104cea20 ?OnHeapReset@?$TArray@UTWorldTraceOutput@tests@physics@@@@UAEXXZ
+// FUNCTION: SHH 0x104cea20 ?OnHeapReset@?$TArray@UTWorldTraceOutput@tests@physics@@@@UAEXXZ // FUNCTION: SHH360 0x824fcd70
 
 template void TArray<physics::tests::TWorldTraceOutput>::OnHeapReset();
-// FUNCTION: SHH 0x104cfa50 ??_G?$TArray@UTWorldTraceOutput@tests@physics@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x104cfa50 ??_G?$TArray@UTWorldTraceOutput@tests@physics@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824fcfa8
 
 
-// FUNCTION: SHH 0x104d2860 ?CreateInstance@?$TScriptDefTemplate@UIBulletTracerStripFX@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x104d2860 ?CreateInstance@?$TScriptDefTemplate@UIBulletTracerStripFX@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x824fb238
 
 template IInstance* TScriptDefTemplate<IBulletTracerStripFX>::CreateInstance();
-// FUNCTION: SHH 0x104d29e0 ?GetTypeInfo@?$TScriptDefTemplate@UIBulletTracerStripFX@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x104d29e0 ?GetTypeInfo@?$TScriptDefTemplate@UIBulletTracerStripFX@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x824fc0a8
 
 template TTypeInfoPrim TScriptDefTemplate<IBulletTracerStripFX>::GetTypeInfo();
-// FUNCTION: SHH 0x104d2a10 ?CreateDefaultInstance@?$TScriptDefTemplate@UIBulletTracerStripFX@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x104d2a10 ?CreateDefaultInstance@?$TScriptDefTemplate@UIBulletTracerStripFX@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x824fc0e0
 
 template IInstance* TScriptDefTemplate<IBulletTracerStripFX>::CreateDefaultInstance();
-// FUNCTION: SHH 0x104d2db0 ??_G?$TScriptDefTemplate@UIBulletTracerStripFX@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x104d2db0 ??_G?$TScriptDefTemplate@UIBulletTracerStripFX@@@@UAEPAXI@Z // STUB: SHH360 0x824fb310
 
 #include "TFXStripTracer.h"
 
-// FUNCTION: SHH 0x104cd7d0 ??C?$TResource@UTFXStripTracerTemplate@@@@QAEPAUTFXStripTracerTemplate@@XZ
+// FUNCTION: SHH 0x104cd7d0 ??C?$TResource@UTFXStripTracerTemplate@@@@QAEPAUTFXStripTracerTemplate@@XZ // STUB: SHH360 0x824fb120
 template TFXStripTracerTemplate* TResource<TFXStripTracerTemplate>::operator->();
-// FUNCTION: SHH 0x104cd930 ?Allocate@?$TResource@UTFXStripTracerTemplate@@@@QAE_NW4RESOURCETYPE@@@Z
+// FUNCTION: SHH 0x104cd930 ?Allocate@?$TResource@UTFXStripTracerTemplate@@@@QAE_NW4RESOURCETYPE@@@Z // STUB: SHH360 0x824ff298
 // FUNCTION: SHH 0x104cdb30 ?GetOptionsList@TFXTemplate@@UAEXAAUTOptionsList@@@Z
 // FUNCTION: SHH 0x104cdb40 ?GetTemplateOptions@TFXTemplate@@UAEXAAUTOptionsList@@@Z
 // FUNCTION: SHH 0x104cdb50 ?GetEmitterOptions@TFXTemplate@@UAEXAAUTOptionsList@@@Z
 // FUNCTION: SHH 0x104cdb60 ?GetParticleOptions@TFXTemplate@@UAEXAAUTOptionsList@@@Z
-// FUNCTION: SHH 0x104cdb70 ?GetStripID@TFXStripTemplate@@UBEPBDXZ
-// FUNCTION: SHH 0x104cdb80 ?GetType@TFXStripTemplate@@UBE?AW4TFXType@@XZ
-// FUNCTION: SHH 0x104cdba0 ?GetName@TFXStripTemplate@@UBEPBDXZ
-// FUNCTION: SHH 0x104cdbc0 ?SetName@TFXStripTemplate@@UAEXPBD@Z
-// FUNCTION: SHH 0x104cdbd0 ?IsNamed@TFXStripTemplate@@UBE_NPBD@Z
-// FUNCTION: SHH 0x104cdc10 ?toString@TFXStripTemplate@@UBE?AUTString@@XZ
-// FUNCTION: SHH 0x104cdc50 ?GetBindingCount@TFXStripTemplate@@UBEHXZ
-// FUNCTION: SHH 0x104cdc60 ?GetBindingName@TFXStripTemplate@@UBEPBDH@Z
-// FUNCTION: SHH 0x104cdc80 ?SetDefaultBinding@TFXStripTemplate@@UAE_NHABUTVector@@@Z
-// FUNCTION: SHH 0x104cdca0 ?GetDefaultBinding@TFXStripTemplate@@UBE_NHAAUTVector@@@Z
-// FUNCTION: SHH 0x104cdd70 ?IsTypeOf@TFXStripTemplate@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x104cddf0 ?IsTypeOf@TFXTemplate@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x104cdee0 ??_GTFXStripTracerTemplate@@UAEPAXI@Z
-// FUNCTION: SHH 0x104cdf20 ??1TFXStripTemplate@@UAE@XZ
-// FUNCTION: SHH 0x104ce020 ??1TFXModAttribute@@QAE@XZ
-// FUNCTION: SHH 0x104ce030 ??1TFXModTexUVAttribute@@QAE@XZ
-// FUNCTION: SHH 0x104ce040 ??1TFXTemplate@@UAE@XZ
-// FUNCTION: SHH 0x104ce060 ??1TFXStripWaveDeformer@@QAE@XZ
+// FUNCTION: SHH 0x104cdb70 ?GetStripID@TFXStripTemplate@@UBEPBDXZ // FUNCTION: SHH360 0x824fe6d8
+// FUNCTION: SHH 0x104cdb80 ?GetType@TFXStripTemplate@@UBE?AW4TFXType@@XZ // FUNCTION: SHH360 0x824fe6e0
+// FUNCTION: SHH 0x104cdba0 ?GetName@TFXStripTemplate@@UBEPBDXZ // FUNCTION: SHH360 0x824fe6e8
+// FUNCTION: SHH 0x104cdbc0 ?SetName@TFXStripTemplate@@UAEXPBD@Z // FUNCTION: SHH360 0x824fe6f8
+// FUNCTION: SHH 0x104cdbd0 ?IsNamed@TFXStripTemplate@@UBE_NPBD@Z // FUNCTION: SHH360 0x824fe700
+// FUNCTION: SHH 0x104cdc10 ?toString@TFXStripTemplate@@UBE?AUTString@@XZ // FUNCTION: SHH360 0x824fe750
+// FUNCTION: SHH 0x104cdc50 ?GetBindingCount@TFXStripTemplate@@UBEHXZ // FUNCTION: SHH360 0x824fe788
+// FUNCTION: SHH 0x104cdc60 ?GetBindingName@TFXStripTemplate@@UBEPBDH@Z // FUNCTION: SHH360 0x824fe790
+// FUNCTION: SHH 0x104cdc80 ?SetDefaultBinding@TFXStripTemplate@@UAE_NHABUTVector@@@Z // FUNCTION: SHH360 0x824fe798
+// FUNCTION: SHH 0x104cdca0 ?GetDefaultBinding@TFXStripTemplate@@UBE_NHAAUTVector@@@Z // FUNCTION: SHH360 0x824fe7a0
+// FUNCTION: SHH 0x104cdd70 ?IsTypeOf@TFXStripTemplate@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x824fe8d0
+// FUNCTION: SHH 0x104cddf0 ?IsTypeOf@TFXTemplate@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x824fe800
+// FUNCTION: SHH 0x104cdee0 ??_GTFXStripTracerTemplate@@UAEPAXI@Z // FUNCTION: SHH360 0x824feaf0
+// FUNCTION: SHH 0x104cdf20 ??1TFXStripTemplate@@UAE@XZ // FUNCTION: SHH360 0x824fde20
+// FUNCTION: SHH 0x104ce020 ??1TFXModAttribute@@QAE@XZ // FUNCTION: SHH360 0x824fa7b0
+// FUNCTION: SHH 0x104ce030 ??1TFXModTexUVAttribute@@QAE@XZ // FUNCTION: SHH360 0x824fa7d0
+// FUNCTION: SHH 0x104ce040 ??1TFXTemplate@@UAE@XZ // FUNCTION: SHH360 0x824fa918
+// FUNCTION: SHH 0x104ce060 ??1TFXStripWaveDeformer@@QAE@XZ // FUNCTION: SHH360 0x824fd280
 
 // FUNCTION: SHH 0x104cd240 ??1TProjectileTemplate@@QAE@XZ
-// FUNCTION: SHH 0x104cd3c0 ?Render@TProjectile@@UAEXXZ
-// FUNCTION: SHH 0x104cd3d0 ?Render_Debug@TProjectile@@UAEXXZ
-// FUNCTION: SHH 0x104cd460 ??1TProjectile@@UAE@XZ
+// FUNCTION: SHH 0x104cd3c0 ?Render@TProjectile@@UAEXXZ // FUNCTION: SHH360 0x824fa738
+// FUNCTION: SHH 0x104cd3d0 ?Render_Debug@TProjectile@@UAEXXZ // FUNCTION: SHH360 0x824fa740
+// FUNCTION: SHH 0x104cd460 ??1TProjectile@@UAE@XZ // FUNCTION: SHH360 0x824fa728
 // FUNCTION: SHH 0x104cd480 ??0TRigidBodyProps@physics@@QAE@W4PHYSICS_CLASS@@@Z
-// FUNCTION: SHH 0x104cd650 ??1TAreaInformation@@QAE@XZ
-// FUNCTION: SHH 0x104cd6c0 ??0TAreaInformation@@QAE@XZ
+// FUNCTION: SHH 0x104cd650 ??1TAreaInformation@@QAE@XZ // FUNCTION: SHH360 0x824fab08
+// FUNCTION: SHH 0x104cd6c0 ??0TAreaInformation@@QAE@XZ // FUNCTION: SHH360 0x824fa7f8
 // FUNCTION: SHH 0x104d2cb0 ?IsTypeOf@IStripFX@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x104cd3e0 ??_GTProjectile@@UAEPAXI@Z
-// FUNCTION: SHH 0x104cd420 ??_GTWeaponProjectile@@UAEPAXI@Z
-// FUNCTION: SHH 0x104ce790 ??$XML_Element@UTRoundTemplate@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundTemplate@@00@Z
+// FUNCTION: SHH 0x104cd3e0 ??_GTProjectile@@UAEPAXI@Z // FUNCTION: SHH360 0x824fa748
+// FUNCTION: SHH 0x104cd420 ??_GTWeaponProjectile@@UAEPAXI@Z // STUB: SHH360 0x824fbcf0
+// FUNCTION: SHH 0x104ce790 ??$XML_Element@UTRoundTemplate@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundTemplate@@00@Z // STUB: SHH360 0x82504220
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_Element<TRoundTemplate>(char const*, TRoundTemplate&, char const*, char const*);
-// FUNCTION: SHH 0x104ceed0 ??$XML_ElementList@UTRoundRangeInformation@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTRoundRangeInformation@@@@H@Z
+// FUNCTION: SHH 0x104ceed0 ??$XML_ElementList@UTRoundRangeInformation@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTRoundRangeInformation@@@@H@Z // STUB: SHH360 0x825029e0
 template void TXMLPropertyFormatter::XML_ElementList<TRoundRangeInformation>(char const*, TArray<TRoundRangeInformation>&, int);
-// FUNCTION: SHH 0x104cf0d0 ??$XML_Element@UTRoundBehaviorMotion@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundBehaviorMotion@@00@Z
+// FUNCTION: SHH 0x104cf0d0 ??$XML_Element@UTRoundBehaviorMotion@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundBehaviorMotion@@00@Z // STUB: SHH360 0x82502a80
 template void TXMLPropertyFormatter::XML_Element<TRoundBehaviorMotion>(char const*, TRoundBehaviorMotion&, char const*, char const*);
-// FUNCTION: SHH 0x104cf210 ??$XML_Element@UTRoundBehaviorHoming@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundBehaviorHoming@@00@Z
+// FUNCTION: SHH 0x104cf210 ??$XML_Element@UTRoundBehaviorHoming@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundBehaviorHoming@@00@Z // STUB: SHH360 0x82502b60
 template void TXMLPropertyFormatter::XML_Element<TRoundBehaviorHoming>(char const*, TRoundBehaviorHoming&, char const*, char const*);
-// FUNCTION: SHH 0x104cf350 ??$XML_Element@UTRoundBehaviorExplosive@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundBehaviorExplosive@@00@Z
+// FUNCTION: SHH 0x104cf350 ??$XML_Element@UTRoundBehaviorExplosive@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundBehaviorExplosive@@00@Z // STUB: SHH360 0x825033f8
 template void TXMLPropertyFormatter::XML_Element<TRoundBehaviorExplosive>(char const*, TRoundBehaviorExplosive&, char const*, char const*);
-// FUNCTION: SHH 0x104cf490 ??$XML_Element@UTRoundBehaviorCollision@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundBehaviorCollision@@00@Z
+// FUNCTION: SHH 0x104cf490 ??$XML_Element@UTRoundBehaviorCollision@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundBehaviorCollision@@00@Z // STUB: SHH360 0x82502c70
 template void TXMLPropertyFormatter::XML_Element<TRoundBehaviorCollision>(char const*, TRoundBehaviorCollision&, char const*, char const*);
-// FUNCTION: SHH 0x104cf5d0 ??$XML_Element@UTRoundBehaviorGrow@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundBehaviorGrow@@00@Z
+// FUNCTION: SHH 0x104cf5d0 ??$XML_Element@UTRoundBehaviorGrow@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundBehaviorGrow@@00@Z // STUB: SHH360 0x82502d50
 template void TXMLPropertyFormatter::XML_Element<TRoundBehaviorGrow>(char const*, TRoundBehaviorGrow&, char const*, char const*);
-// FUNCTION: SHH 0x104cf710 ??$XML_Element@UTRoundBehaviorLight@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundBehaviorLight@@00@Z
+// FUNCTION: SHH 0x104cf710 ??$XML_Element@UTRoundBehaviorLight@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundBehaviorLight@@00@Z // STUB: SHH360 0x82502e60
 template void TXMLPropertyFormatter::XML_Element<TRoundBehaviorLight>(char const*, TRoundBehaviorLight&, char const*, char const*);
-// FUNCTION: SHH 0x104cf850 ??$XML_Element@UTAreaInformation@@@TXMLPropertyFormatter@@QAEXPBDAAUTAreaInformation@@00@Z
+// FUNCTION: SHH 0x104cf850 ??$XML_Element@UTAreaInformation@@@TXMLPropertyFormatter@@QAEXPBDAAUTAreaInformation@@00@Z // STUB: SHH360 0x82502f40
 template void TXMLPropertyFormatter::XML_Element<TAreaInformation>(char const*, TAreaInformation&, char const*, char const*);
-// FUNCTION: SHH 0x104d0170 ??$XML_Element@UTRoundTemplate@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTRoundTemplate@@11@Z
+// FUNCTION: SHH 0x104d0170 ??$XML_Element@UTRoundTemplate@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTRoundTemplate@@11@Z // FUNCTION: SHH360 0x82504068
 template void TXMLPropertyTextStreamWriter::XML_Element<TRoundTemplate>(TXMLPropertyFormatter&, char const*, TRoundTemplate&, char const*, char const*);
-// FUNCTION: SHH 0x104d0a90 ??$XML_Element@UTRoundBehaviorMotion@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorMotion@@11@Z
+// FUNCTION: SHH 0x104d0a90 ??$XML_Element@UTRoundBehaviorMotion@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorMotion@@11@Z // FUNCTION: SHH360 0x82501bb0
 template void TXMLPropertyTextStreamWriter::XML_Element<TRoundBehaviorMotion>(TXMLPropertyFormatter&, char const*, TRoundBehaviorMotion&, char const*, char const*);
-// FUNCTION: SHH 0x104d0d30 ??$XML_Element@UTRoundBehaviorHoming@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorHoming@@11@Z
+// FUNCTION: SHH 0x104d0d30 ??$XML_Element@UTRoundBehaviorHoming@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorHoming@@11@Z // FUNCTION: SHH360 0x82501e30
 template void TXMLPropertyTextStreamWriter::XML_Element<TRoundBehaviorHoming>(TXMLPropertyFormatter&, char const*, TRoundBehaviorHoming&, char const*, char const*);
-// FUNCTION: SHH 0x104d0fd0 ??$XML_Element@UTRoundBehaviorExplosive@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorExplosive@@11@Z
+// FUNCTION: SHH 0x104d0fd0 ??$XML_Element@UTRoundBehaviorExplosive@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorExplosive@@11@Z // FUNCTION: SHH360 0x82503240
 template void TXMLPropertyTextStreamWriter::XML_Element<TRoundBehaviorExplosive>(TXMLPropertyFormatter&, char const*, TRoundBehaviorExplosive&, char const*, char const*);
-// FUNCTION: SHH 0x104d1270 ??$XML_Element@UTRoundBehaviorCollision@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorCollision@@11@Z
+// FUNCTION: SHH 0x104d1270 ??$XML_Element@UTRoundBehaviorCollision@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorCollision@@11@Z // FUNCTION: SHH360 0x825020e0
 template void TXMLPropertyTextStreamWriter::XML_Element<TRoundBehaviorCollision>(TXMLPropertyFormatter&, char const*, TRoundBehaviorCollision&, char const*, char const*);
-// FUNCTION: SHH 0x104d1510 ??$XML_Element@UTRoundBehaviorGrow@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorGrow@@11@Z
+// FUNCTION: SHH 0x104d1510 ??$XML_Element@UTRoundBehaviorGrow@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorGrow@@11@Z // FUNCTION: SHH360 0x82502360
 template void TXMLPropertyTextStreamWriter::XML_Element<TRoundBehaviorGrow>(TXMLPropertyFormatter&, char const*, TRoundBehaviorGrow&, char const*, char const*);
-// FUNCTION: SHH 0x104d17b0 ??$XML_Element@UTRoundBehaviorLight@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorLight@@11@Z
+// FUNCTION: SHH 0x104d17b0 ??$XML_Element@UTRoundBehaviorLight@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTRoundBehaviorLight@@11@Z // FUNCTION: SHH360 0x82502610
 template void TXMLPropertyTextStreamWriter::XML_Element<TRoundBehaviorLight>(TXMLPropertyFormatter&, char const*, TRoundBehaviorLight&, char const*, char const*);
-// FUNCTION: SHH 0x104d1a50 ??$XML_Element@UTAreaInformation@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTAreaInformation@@11@Z
+// FUNCTION: SHH 0x104d1a50 ??$XML_Element@UTAreaInformation@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTAreaInformation@@11@Z // FUNCTION: SHH360 0x82502828
 template void TXMLPropertyTextStreamWriter::XML_Element<TAreaInformation>(TXMLPropertyFormatter&, char const*, TAreaInformation&, char const*, char const*);

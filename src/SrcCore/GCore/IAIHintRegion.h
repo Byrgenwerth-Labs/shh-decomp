@@ -19,12 +19,12 @@ enum EAIHintBoundType {
 }; // sizeof 0x4
 
 struct IAIHintRegion : public IAIHint /* +0x0 */ {
-	INSTANCE_DECLARE(IAIHintRegion, IAIHint, true) // FUNCTION: SHH 0x106bb480 // FUNCTION: SHH 0x106bb4b0 // FUNCTION: SHH 0x106bb550 // FUNCTION: SHH 0x106bb580 // FUNCTION: SHH 0x106bb5a0
+	INSTANCE_DECLARE(IAIHintRegion, IAIHint, true) // FUNCTION: SHH 0x106bb480 // FUNCTION: SHH 0x106bb4b0 // FUNCTION: SHH 0x106bb550 // FUNCTION: SHH 0x106bb580 // FUNCTION: SHH 0x106bb5a0 // FUNCTION: SHH360 0x82653538 // FUNCTION: SHH360 0x82653570 // FUNCTION: SHH360 0x82653600 // FUNCTION: SHH360 0x82653080 // FUNCTION: SHH360 0x82653090
 	IAIHintRegion(); // iaihintregion.cpp:44
 	// [compiler-generated] IAIHintRegion(const IAIHintRegion&);
 	virtual ~IAIHintRegion(); // override, iaihintregion.cpp:57
-	virtual bool ClaimHint(TAI* pAI) { return true; } // FUNCTION: SHH 0x106bb5b0
-	virtual bool CanHintMove() { return false; } // FUNCTION: SHH 0x106bb5d0
+	virtual bool ClaimHint(TAI* pAI) { return true; } // FUNCTION: SHH 0x106bb5b0 // FUNCTION: SHH360 0x82653098
+	virtual bool CanHintMove() { return false; } // FUNCTION: SHH 0x106bb5d0 // FUNCTION: SHH360 0x826530a0
 	virtual void InitInLevel(); // override, iaihintregion.cpp:71
 	virtual const TVector& GetHintUsePosition(TAI* pAI); // override, iaihintregion.cpp:99
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // vtbl slot 146, iaihintregion.cpp:137

@@ -15,9 +15,9 @@
 
 
 
-INSTANCE_IMPLEMENT(IStatic, IMesh) // FUNCTION: SHH 0x1042bec0 // FUNCTION: SHH 0x1042bed0 // FUNCTION: SHH 0x1042bee0 // FUNCTION: SHH 0x1042bef0 // FUNCTION: SHH 0x1042bf00
+INSTANCE_IMPLEMENT(IStatic, IMesh) // FUNCTION: SHH 0x1042bec0 // FUNCTION: SHH 0x1042bed0 // FUNCTION: SHH 0x1042bee0 // FUNCTION: SHH 0x1042bef0 // FUNCTION: SHH 0x1042bf00 // FUNCTION: SHH360 0x824965c0 // FUNCTION: SHH360 0x824965d0 // FUNCTION: SHH360 0x824965e0 // FUNCTION: SHH360 0x824965e8 // STUB: SHH360 0x824965f8
 
-IStatic::IStatic() // FUNCTION: SHH 0x1042bf40
+IStatic::IStatic() // FUNCTION: SHH 0x1042bf40 // FUNCTION: SHH360 0x82496628
 {
 	mesh.m_file.SetPath("");
 
@@ -32,12 +32,12 @@ IStatic::IStatic() // FUNCTION: SHH 0x1042bf40
 }
 
 
-IStatic::~IStatic() // FUNCTION: SHH 0x1042bfe0
+IStatic::~IStatic() // FUNCTION: SHH 0x1042bfe0 // FUNCTION: SHH360 0x824966e0
 {
 }
 
 
-bool IStatic::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x1042c000
+bool IStatic::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x1042c000 // STUB: SHH360 0x82496b78
 {
 
 	bool bRetVal = Parent::GetDebugWatchInfo(dList, mode, worldOrigin);
@@ -54,7 +54,7 @@ bool IStatic::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TV
 }
 
 
-bool IStatic::Init() // FUNCTION: SHH 0x1042c110
+bool IStatic::Init() // FUNCTION: SHH 0x1042c110 // FUNCTION: SHH360 0x824966f0
 {
 	Mem_PushCategory("Static", MEMORYGROUP_ENVIRONMENT_ART);
 
@@ -73,7 +73,7 @@ bool IStatic::Init() // FUNCTION: SHH 0x1042c110
 	return true;
 }
 
-void IStatic::Prop_Serialize() // FUNCTION: SHH 0x1042c180
+void IStatic::Prop_Serialize() // FUNCTION: SHH 0x1042c180 // FUNCTION: SHH360 0x82496c40
 {
 	Parent::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddInstPtr("Secondary owning render sector", m_pTieToSector_Secondary, 0)->SetHelpText("For an object that straddles a sector boundary, this can be used to point to the 'secondary' sector to fix the render bug.  Use with caution, as these objects can't be static managed.");
@@ -82,5 +82,5 @@ void IStatic::Prop_Serialize() // FUNCTION: SHH 0x1042c180
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1042c460 ??_GIStatic@@UAEPAXI@Z
-// FUNCTION: SHH 0x1042c7f0 ??_E?$TScriptDefTemplate@UIStatic@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x1042c460 ??_GIStatic@@UAEPAXI@Z // FUNCTION: SHH360 0x82496ae0
+// FUNCTION: SHH 0x1042c7f0 ??_E?$TScriptDefTemplate@UIStatic@@@@UAEPAXI@Z // STUB: SHH360 0x82496990

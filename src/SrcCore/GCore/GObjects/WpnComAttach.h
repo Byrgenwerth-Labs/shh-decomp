@@ -19,8 +19,8 @@ struct TWeaponAttachMsg {
 
 struct TWeaponComponentAttach : public TWeaponComponentBase {
 	static const char* XML_GetName() { return "Attach"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10440fd0
-	RTTI_DECLARE(TWeaponComponentAttach, TWeaponComponentBase) // FUNCTION: SHH 0x10440ff0 // FUNCTION: SHH 0x10441020 // FUNCTION: SHH 0x104410a0 // FUNCTION: SHH 0x104410d0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10440fd0 // FUNCTION: SHH360 0x824a2780
+	RTTI_DECLARE(TWeaponComponentAttach, TWeaponComponentBase) // FUNCTION: SHH 0x10440ff0 // FUNCTION: SHH 0x10441020 // FUNCTION: SHH 0x104410a0 // FUNCTION: SHH 0x104410d0 // FUNCTION: SHH360 0x824a2838 // FUNCTION: SHH360 0x824a2870 // FUNCTION: SHH360 0x824a2900 // FUNCTION: SHH360 0x824a27a0
 private:
 	IObject* m_pAttachTo; /* +0x010 */
 	TIDString m_idsAttachPntName; /* +0x014 */

@@ -1,0 +1,14 @@
+# The contract: the retail PC binary (preserved for SHH_TARGET=pc cross-checks).
+# key	value
+module	SHH
+arch	x86
+binary	g_SilentHill.sgl
+binary_sha256	00e115c4abd2f9b488bf12bb0bfff8ba8c324e12551056c62241c55b3889b4d0
+map	g_SilentHill.map
+map_sha256	e8605a2c7449843995ce7ed90e31ed9aa103ea8abfabde5899e5a84420461d9f
+image_base	0x10000000
+cflags	/nologo /c /Od /Ob1 /Oy /Oi /MD /GF /EHsc /GR- /GS- /arch:SSE2 /W0 /D WIN32 /D _WINDOWS /D NDEBUG
+orig_root	c:\slayer\PC
+include_dirs	c:\slayer\pc\srccore\gcore\gobjects;c:\slayer\pc\slayer\standard
+x360_pdb_sha256	8ab26b767c60be33140adebad9f41806677832fec14c7aa69e26b92b6ab4812a
+x360_map_sha256	b1db8d5ab8d0db8dfc883f9ace4b8fe4536d5edd693d8694acac5031ab25bbf7

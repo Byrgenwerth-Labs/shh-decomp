@@ -40,7 +40,7 @@
 
 
 
-int TFileDiscAccess::OpenMemFile(unsigned int openMode, unsigned char* pMemoryFile, unsigned int size, void* fileHandle) // FUNCTION: SHH 0x100b61a0
+int TFileDiscAccess::OpenMemFile(unsigned int openMode, unsigned char* pMemoryFile, unsigned int size, void* fileHandle) // FUNCTION: SHH 0x100b61a0 // FUNCTION: SHH360 0x827d47d0
 {
 	TMemFileData* pFileData = static_cast<TMemFileData*>(fileHandle);
 	ASSERTMSG(pFileData, "Invalid memory file data ptr!");
@@ -60,7 +60,7 @@ int TFileDiscAccess::OpenMemFile(unsigned int openMode, unsigned char* pMemoryFi
 
 
 
-int TFileDiscAccess::CloseMemFile(void* fileHandle) // FUNCTION: SHH 0x100b6280
+int TFileDiscAccess::CloseMemFile(void* fileHandle) // FUNCTION: SHH 0x100b6280 // FUNCTION: SHH360 0x827d4868
 {
 	TMemFileData* pFileData = static_cast<TMemFileData*>(fileHandle);
 	ASSERTMSG(pFileData, "Invalid memory file data ptr!");
@@ -74,7 +74,7 @@ int TFileDiscAccess::CloseMemFile(void* fileHandle) // FUNCTION: SHH 0x100b6280
 
 
 
-int TFileDiscAccess::ReadMemFile(void* fileHandle, unsigned int offset, unsigned int numBytes, void* pBuffer) // FUNCTION: SHH 0x100b6330
+int TFileDiscAccess::ReadMemFile(void* fileHandle, unsigned int offset, unsigned int numBytes, void* pBuffer) // FUNCTION: SHH 0x100b6330 // FUNCTION: SHH360 0x827d48f8
 {
 	TMemFileData* pFileData = static_cast<TMemFileData*>(fileHandle);
 	ASSERTMSG(pFileData, "Invalid memory file data ptr!");
@@ -105,7 +105,7 @@ int TFileDiscAccess::ReadMemFile(void* fileHandle, unsigned int offset, unsigned
 
 
 
-int TFileDiscAccess::WriteMemFile(void* fileHandle, unsigned int numBytes, void* pBuffer) // FUNCTION: SHH 0x100b6570
+int TFileDiscAccess::WriteMemFile(void* fileHandle, unsigned int numBytes, void* pBuffer) // FUNCTION: SHH 0x100b6570 // FUNCTION: SHH360 0x827d4ab0
 {
 	TMemFileData* pFileData = static_cast<TMemFileData*>(fileHandle);
 	ASSERTMSG(pFileData, "Invalid memory file data ptr!");
@@ -129,7 +129,7 @@ int TFileDiscAccess::WriteMemFile(void* fileHandle, unsigned int numBytes, void*
 
 
 
-void TFileDiscAccess::SyncMemWriteFile(void* fileHandle, unsigned char* pMemoryFile) // FUNCTION: SHH 0x100b6730
+void TFileDiscAccess::SyncMemWriteFile(void* fileHandle, unsigned char* pMemoryFile) // FUNCTION: SHH 0x100b6730 // FUNCTION: SHH360 0x827d4c08
 {
 	TMemFileData* pFileData = static_cast<TMemFileData*>(fileHandle);
 	ASSERTMSG(pFileData, "Invalid memory file data ptr!");
@@ -142,7 +142,7 @@ void TFileDiscAccess::SyncMemWriteFile(void* fileHandle, unsigned char* pMemoryF
 
 
 
-int TFileDiscAccess::SetMemFilePointer(void* fileHandle, int numBytes) // FUNCTION: SHH 0x100b6850
+int TFileDiscAccess::SetMemFilePointer(void* fileHandle, int numBytes) // FUNCTION: SHH 0x100b6850 // FUNCTION: SHH360 0x827d4cd0
 {
 	TMemFileData* pFileData = static_cast<TMemFileData*>(fileHandle);
 	ASSERTMSG(pFileData, "Invalid file data ptr!");

@@ -25,7 +25,7 @@
 
 
 
-StdAudio::StdAudioPipe::StdAudioPipe() // FUNCTION: SHH 0x10c490a0
+StdAudio::StdAudioPipe::StdAudioPipe() // FUNCTION: SHH 0x10c490a0 // STUB: SHH360 0x82bca4b0
 {
 	m_MinorType.m_Format = SA_PATCH_RAW;
 	m_MinorType.m_Intrinsic = SA_INTRINSIC_FLOAT;
@@ -38,7 +38,7 @@ StdAudio::StdAudioPipe::StdAudioPipe() // FUNCTION: SHH 0x10c490a0
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioPipe::CreatePossessions() // FUNCTION: SHH 0x10c49140
+StdAudio::SA_ERROR StdAudio::StdAudioPipe::CreatePossessions() // FUNCTION: SHH 0x10c49140 // STUB: SHH360 0x82bca588
 {
 	CreatePlugs();
 	CreatePatches();
@@ -46,20 +46,20 @@ StdAudio::SA_ERROR StdAudio::StdAudioPipe::CreatePossessions() // FUNCTION: SHH 
 
 }
 
-StdAudio::StdAudioPlug* StdAudio::StdAudioPipe::GetInputPlug() // FUNCTION: SHH 0x10c49180
+StdAudio::StdAudioPlug* StdAudio::StdAudioPipe::GetInputPlug() // FUNCTION: SHH 0x10c49180 // STUB: SHH360 0x82bca5e0
 {
 	StdAudioPlug* pPlug = GetNamedPlug("Input", m_InputPlugs);
 	return pPlug;
 
 }
 
-StdAudio::StdAudioPlug* StdAudio::StdAudioPipe::GetOutputPlug() // FUNCTION: SHH 0x10c491f0
+StdAudio::StdAudioPlug* StdAudio::StdAudioPipe::GetOutputPlug() // FUNCTION: SHH 0x10c491f0 // STUB: SHH360 0x82bca638
 {
 	StdAudioPlug* pPlug = GetNamedPlug("Output", m_OutputPlugs);
 	return pPlug;
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioPipe::Attach() // FUNCTION: SHH 0x10c49260
+StdAudio::SA_ERROR StdAudio::StdAudioPipe::Attach() // FUNCTION: SHH 0x10c49260 // STUB: SHH360 0x82bca8c0
 {
 	StdAudioGroup* pInputPlugs;
 	StdAudioPlug* pInputFirstPlug;
@@ -177,7 +177,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPipe::Attach() // FUNCTION: SHH 0x10c49260
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioPipe::Detach() // FUNCTION: SHH 0x10c49510
+StdAudio::SA_ERROR StdAudio::StdAudioPipe::Detach() // FUNCTION: SHH 0x10c49510 // STUB: SHH360 0x82bca690
 {
 	m_ppOutput = 0;
 	return StdAudioProcess::Detach();
@@ -191,7 +191,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPipe::Detach() // FUNCTION: SHH 0x10c49510
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioPipe::ChangeImpedance(StdAudio::SA_PATCH_MAJOR_TYPE* pMajorType, StdAudio::StdAudioPatchMinorType* pMinorType) // FUNCTION: SHH 0x10c49530
+StdAudio::SA_ERROR StdAudio::StdAudioPipe::ChangeImpedance(StdAudio::SA_PATCH_MAJOR_TYPE* pMajorType, StdAudio::StdAudioPatchMinorType* pMinorType) // FUNCTION: SHH 0x10c49530 // STUB: SHH360 0x82bca6a0
 {
 	if (pMinorType && *pMinorType != m_MinorType)
 	{
@@ -206,7 +206,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPipe::ChangeImpedance(StdAudio::SA_PATCH_MA
 }
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioPipe::CreatePlugs() // FUNCTION: SHH 0x10c495a0
+StdAudio::SA_ERROR StdAudio::StdAudioPipe::CreatePlugs() // FUNCTION: SHH 0x10c495a0 // STUB: SHH360 0x82bca750
 {
 	CreateInputPlug();
 	CreateOutputPlug();
@@ -214,7 +214,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPipe::CreatePlugs() // FUNCTION: SHH 0x10c4
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioPipe::CreateInputPlug() // FUNCTION: SHH 0x10c495d0
+StdAudio::SA_ERROR StdAudio::StdAudioPipe::CreateInputPlug() // FUNCTION: SHH 0x10c495d0 // STUB: SHH360 0x82bcabd8
 { // The plug and group construction still differs in its exception frame.
 	if (!m_InputPlugs)
 	{
@@ -271,7 +271,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPipe::CreateInputPlug() // FUNCTION: SHH 0x
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioPipe::CreateOutputPlug() // FUNCTION: SHH 0x10c49740
+StdAudio::SA_ERROR StdAudio::StdAudioPipe::CreateOutputPlug() // FUNCTION: SHH 0x10c49740 // STUB: SHH360 0x82bca7a0
 {
 	if (!m_OutputPlugs)
 		AttachToDefaultOutput();
@@ -279,7 +279,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPipe::CreateOutputPlug() // FUNCTION: SHH 0
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioPipe::CreateInputPatch() // FUNCTION: SHH 0x10c49770
+StdAudio::SA_ERROR StdAudio::StdAudioPipe::CreateInputPatch() // FUNCTION: SHH 0x10c49770 // STUB: SHH360 0x82bcacf0
 {
 	StdAudioPatchFloat* ppfInput = CacheInputPatch<StdAudioPatchFloat>("Input");
 	if (ppfInput)
@@ -314,7 +314,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPipe::CreateInputPatch() // FUNCTION: SHH 0
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioPipe::CreatePatches() // FUNCTION: SHH 0x10c49920
+StdAudio::SA_ERROR StdAudio::StdAudioPipe::CreatePatches() // FUNCTION: SHH 0x10c49920 // STUB: SHH360 0x82bca7e0
 {
 	return CreateInputPatch();
 }
@@ -322,4 +322,4 @@ StdAudio::SA_ERROR StdAudio::StdAudioPipe::CreatePatches() // FUNCTION: SHH 0x10
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10c49ce0 ??_EStdAudioPipe@StdAudio@@UAEPAXI@Z
+// FUNCTION: SHH 0x10c49ce0 ??_EStdAudioPipe@StdAudio@@UAEPAXI@Z // STUB: SHH360 0x82bca528

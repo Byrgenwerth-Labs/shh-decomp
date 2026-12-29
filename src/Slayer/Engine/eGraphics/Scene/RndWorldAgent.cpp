@@ -5,7 +5,7 @@
 #include "../system/RndDisplayManager.h"
 #include "../Components/rndWeatherParticleFog.h"
 #include "../../../Standard/StdTimer.h"
-TRndWorldAgent::TRndWorldAgent() // FUNCTION: SHH 0x11142380
+TRndWorldAgent::TRndWorldAgent() // FUNCTION: SHH 0x11142380 // FUNCTION: SHH360 0x82960660
 {
 	InitLists(1, 0, 1);
 	m_shadowMapAgent.SetProceduralGeometryAgent(&m_procGeometryAgent);
@@ -15,14 +15,14 @@ TRndWorldAgent::TRndWorldAgent() // FUNCTION: SHH 0x11142380
 
 
 
-TRndWorldAgent::~TRndWorldAgent() // FUNCTION: SHH 0x111424e0
+TRndWorldAgent::~TRndWorldAgent() // FUNCTION: SHH 0x111424e0 // FUNCTION: SHH360 0x82960728
 {
 }
 
 
 
 
-void TRndWorldAgent::PrepareForLightFrustumConditionalRendering(TRndCamera* pCamera, TRndCameraCache* pCache, TRndSceneLinkManager& lightLinks) // FUNCTION: SHH 0x11142610
+void TRndWorldAgent::PrepareForLightFrustumConditionalRendering(TRndCamera* pCamera, TRndCameraCache* pCache, TRndSceneLinkManager& lightLinks) // FUNCTION: SHH 0x11142610 // FUNCTION: SHH360 0x829607d0
 {
 }
 
@@ -91,7 +91,7 @@ void TRndWorldAgent::PrepareForLightFrustumConditionalRendering(TRndCamera* pCam
 
 
 
-void TRndWorldAgent::ExecuteZPrePassAndLightFrustumConditionalRendering(TRndCameraCache* pCameraCacheRunner) // FUNCTION: SHH 0x11142620
+void TRndWorldAgent::ExecuteZPrePassAndLightFrustumConditionalRendering(TRndCameraCache* pCameraCacheRunner) // FUNCTION: SHH 0x11142620 // FUNCTION: SHH360 0x829607d8
 {
 }
 
@@ -140,7 +140,7 @@ void TRndWorldAgent::ExecuteZPrePassAndLightFrustumConditionalRendering(TRndCame
 #include "RndCamera.hpp"
 #include "../ViewportFX/RndVFXManager.h"
 
-void TRndWorldAgent::Execute() // FUNCTION: SHH 0x11142630 // MATCH-PENDING: R17, constant-false debug condition (X360 tests TRndPortalAgent::s_debugEnabledConditionalCull; PC compiled it out) and a zero sorting flag (X360 0x20); owner ruling pending
+void TRndWorldAgent::Execute() // FUNCTION: SHH 0x11142630 // MATCH-PENDING: R17, constant-false debug condition (X360 tests TRndPortalAgent::s_debugEnabledConditionalCull; PC compiled it out) and a zero sorting flag (X360 0x20); owner ruling pending // STUB: SHH360 0x82960870
 {
 	TRndSceneLink* camera = m_pInputLists[0]->m_cameraList.GetHead();
 
@@ -498,4 +498,4 @@ void TRndWorldAgent::Execute() // FUNCTION: SHH 0x11142630 // MATCH-PENDING: R17
 
 	CleanTemporaryRenderableFlags();
 }
-// FUNCTION: SHH 0x11143a70
+// FUNCTION: SHH 0x11143a70 // FUNCTION: SHH360 0x829607e0

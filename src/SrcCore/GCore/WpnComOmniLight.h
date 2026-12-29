@@ -11,8 +11,8 @@ struct TXMLPropertyFormatter;
 
 struct TWeaponComponentOmniLight : public TWeaponComponentBase {
 	static const char* XML_GetName() { return "OmniLight"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10442660
-	RTTI_DECLARE(TWeaponComponentOmniLight, TWeaponComponentBase) // FUNCTION: SHH 0x10442680 // FUNCTION: SHH 0x104426b0 // FUNCTION: SHH 0x10442730 // FUNCTION: SHH 0x10442760
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10442660 // FUNCTION: SHH360 0x824a2568
+	RTTI_DECLARE(TWeaponComponentOmniLight, TWeaponComponentBase) // FUNCTION: SHH 0x10442680 // FUNCTION: SHH 0x104426b0 // FUNCTION: SHH 0x10442730 // FUNCTION: SHH 0x10442760 // FUNCTION: SHH360 0x824a2620 // FUNCTION: SHH360 0x824a2658 // FUNCTION: SHH360 0x824a26e8 // FUNCTION: SHH360 0x824a2588
 private:
 	bool m_bOn; /* +0x010 */
 	bool m_bFlicker; /* +0x011 */

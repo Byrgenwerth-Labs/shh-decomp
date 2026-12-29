@@ -18,7 +18,7 @@
 
 
 
-TInterpolator::TInterpolator(float tickTime) // FUNCTION: SHH 0x1007c6b0
+TInterpolator::TInterpolator(float tickTime) // FUNCTION: SHH 0x1007c6b0 // STUB: SHH360 0x82bf7d88
 {
 	m_anyDelta = false;
 	m_matrix.Identity();
@@ -27,7 +27,7 @@ TInterpolator::TInterpolator(float tickTime) // FUNCTION: SHH 0x1007c6b0
 
 
 
-void TInterpolator::Reset(const TMatrix4& matrix) // FUNCTION: SHH 0x1007bb60
+void TInterpolator::Reset(const TMatrix4& matrix) // FUNCTION: SHH 0x1007bb60 // FUNCTION: SHH360 0x82bf77b0
 {
 	m_matrix = matrix;
 	m_tNow = 0.0f;
@@ -38,7 +38,7 @@ void TInterpolator::Reset(const TMatrix4& matrix) // FUNCTION: SHH 0x1007bb60
 }
 
 
-void TInterpolator::Reset(float tickTime, const TMatrix4& matrix) // FUNCTION: SHH 0x1007bc20
+void TInterpolator::Reset(float tickTime, const TMatrix4& matrix) // FUNCTION: SHH 0x1007bc20 // STUB: SHH360 0x82bf7870
 {
 	Reset(matrix);
 	SetInterpTime(tickTime);
@@ -46,7 +46,7 @@ void TInterpolator::Reset(float tickTime, const TMatrix4& matrix) // FUNCTION: S
 
 
 
-void TInterpolator::SetTarget(const TMatrix4& to) // FUNCTION: SHH 0x1007bc70
+void TInterpolator::SetTarget(const TMatrix4& to) // FUNCTION: SHH 0x1007bc70 // FUNCTION: SHH360 0x82bf78c0
 {
 	m_anyDelta = true;
 	m_posTo = to.GetTranslation();
@@ -56,7 +56,7 @@ void TInterpolator::SetTarget(const TMatrix4& to) // FUNCTION: SHH 0x1007bc70
 }
 
 
-void TInterpolator::SetTarget(const TQuat& to_orient, const TVector& to_pos) // FUNCTION: SHH 0x1007bdc0
+void TInterpolator::SetTarget(const TQuat& to_orient, const TVector& to_pos) // FUNCTION: SHH 0x1007bdc0 // STUB: SHH360 0x82bf79a0
 {
 	m_anyDelta = true;
 	m_quatTo = to_orient;
@@ -70,17 +70,17 @@ void TInterpolator::SetTarget(const TQuat& to_orient, const TVector& to_pos) // 
 
 
 
-void TInterpolator::SetTargetPos(const TVector& vector) // FUNCTION: SHH 0x1007bf80
+void TInterpolator::SetTargetPos(const TVector& vector) // FUNCTION: SHH 0x1007bf80 // FUNCTION: SHH360 0x82bf7aa0
 {
 	m_posTo = vector;
 	m_anyDelta = true;
 }
-void TInterpolator::GetFullTarget(TMatrix4& target) const // FUNCTION: SHH 0x1007bfb0
+void TInterpolator::GetFullTarget(TMatrix4& target) const // FUNCTION: SHH 0x1007bfb0 // FUNCTION: SHH360 0x82bf7ac0
 {
 	*target.Get_Matrix3() = MMatrix3FromQuat(m_quatTo);
 	target.GetTranslation() = m_posTo; }
 
-const TMatrix4& TInterpolator::Elapse(float time) // FUNCTION: SHH 0x1007c760
+const TMatrix4& TInterpolator::Elapse(float time) // FUNCTION: SHH 0x1007c760 // STUB: SHH360 0x82bf7de8
 {
 	if (!m_anyDelta)
 		return m_matrix;
@@ -109,7 +109,7 @@ const TMatrix4& TInterpolator::Elapse(float time) // FUNCTION: SHH 0x1007c760
 
 
 
-void TInterpolator::ElapseToTarget() // FUNCTION: SHH 0x1007c9e0
+void TInterpolator::ElapseToTarget() // FUNCTION: SHH 0x1007c9e0 // STUB: SHH360 0x82bf7f30
 {
 	if (!m_anyDelta)
 		return;
@@ -132,7 +132,7 @@ void TInterpolator::ElapseToTarget() // FUNCTION: SHH 0x1007c9e0
 
 
 
-void TInterpolator::GetDebugInfo(TMatrix4& curmat, TVector& from, TVector& to, float& t) // FUNCTION: SHH 0x1007c050
+void TInterpolator::GetDebugInfo(TMatrix4& curmat, TVector& from, TVector& to, float& t) // FUNCTION: SHH 0x1007c050 // FUNCTION: SHH360 0x82bf7b40
 {
 	curmat = m_matrix;
 	from = m_posFrom;
@@ -144,7 +144,7 @@ void TInterpolator::GetDebugInfo(TMatrix4& curmat, TVector& from, TVector& to, f
 
 
 
-TInterpolateVector::TInterpolateVector(float tickTime) // FUNCTION: SHH 0x1007c0c0
+TInterpolateVector::TInterpolateVector(float tickTime) // FUNCTION: SHH 0x1007c0c0 // STUB: SHH360 0x82bf7b98
 {
 	m_anyDelta = false;
 	m_current.Zero();
@@ -155,14 +155,14 @@ TInterpolateVector::TInterpolateVector(float tickTime) // FUNCTION: SHH 0x1007c0
 	m_to.Zero();
 }
 
-void TInterpolateVector::Reset(const TVector& startat) // FUNCTION: SHH 0x1007c140
+void TInterpolateVector::Reset(const TVector& startat) // FUNCTION: SHH 0x1007c140 // FUNCTION: SHH360 0x82bf7be8
 {
 	m_current = startat;
 	m_anyDelta = false;
 	m_tNow = 0.0f;
 	m_from = startat;
 }
-void TInterpolateVector::SetTarget(const TVector& to) // FUNCTION: SHH 0x1007c190
+void TInterpolateVector::SetTarget(const TVector& to) // FUNCTION: SHH 0x1007c190 // FUNCTION: SHH360 0x82bf7c28
 {
 	m_tNow = 0.0f;
 	m_anyDelta = true;
@@ -170,11 +170,11 @@ void TInterpolateVector::SetTarget(const TVector& to) // FUNCTION: SHH 0x1007c19
 	m_to = to;
 }
 
-void TInterpolateVector::GetFullTarget(TVector& target) const // FUNCTION: SHH 0x1007c1e0
+void TInterpolateVector::GetFullTarget(TVector& target) const // FUNCTION: SHH 0x1007c1e0 // FUNCTION: SHH360 0x82bf7c78
 {
 	target = m_to; }
 
-const TVector& TInterpolateVector::Elapse(float time) // FUNCTION: SHH 0x1007cc00
+const TVector& TInterpolateVector::Elapse(float time) // FUNCTION: SHH 0x1007cc00 // FUNCTION: SHH360 0x82bf8048
 {
 	if (!m_anyDelta)
 		return m_current;
@@ -205,7 +205,7 @@ const TVector& TInterpolateVector::Elapse(float time) // FUNCTION: SHH 0x1007cc0
 
 
 
-TInterpolator_RotTrans::TInterpolator_RotTrans() // FUNCTION: SHH 0x1007cdc0
+TInterpolator_RotTrans::TInterpolator_RotTrans() // FUNCTION: SHH 0x1007cdc0 // FUNCTION: SHH360 0x82bf8108
 {
 	m_rotFrom.Identity();
 	m_rotTo.Identity();
@@ -215,7 +215,7 @@ TInterpolator_RotTrans::TInterpolator_RotTrans() // FUNCTION: SHH 0x1007cdc0
 }
 
 
-void TInterpolator_RotTrans::Reset(const TQuat& rotFrom, const TVector& transFrom, float time) // FUNCTION: SHH 0x1007c200
+void TInterpolator_RotTrans::Reset(const TQuat& rotFrom, const TVector& transFrom, float time) // FUNCTION: SHH 0x1007c200 // FUNCTION: SHH360 0x82bf7c90
 {
 	m_tEnd = time;
 	m_rotFrom = rotFrom;
@@ -223,13 +223,13 @@ void TInterpolator_RotTrans::Reset(const TQuat& rotFrom, const TVector& transFro
 }
 
 
-void TInterpolator_RotTrans::SetTarget(const TQuat& rotTo, const TVector& transTo) // FUNCTION: SHH 0x1007c250
+void TInterpolator_RotTrans::SetTarget(const TQuat& rotTo, const TVector& transTo) // FUNCTION: SHH 0x1007c250 // FUNCTION: SHH360 0x82bf7cc0
 {
 	m_rotTo = rotTo;
 	m_transTo = transTo; }
 
 
-void TInterpolator_RotTrans::Elapse(TQuat& rotOut, TVector& transOut, float elapsed) // FUNCTION: SHH 0x1007c290
+void TInterpolator_RotTrans::Elapse(TQuat& rotOut, TVector& transOut, float elapsed) // FUNCTION: SHH 0x1007c290 // FUNCTION: SHH360 0x82bf7cf0
 {
 	float t; // BUG: the retail countdown branch leaves the interpolation fraction uninitialized.
 	if (elapsed < m_tEnd)
@@ -248,16 +248,16 @@ void TInterpolator_RotTrans::Elapse(TQuat& rotOut, TVector& transOut, float elap
 
 
 
-TTrajectory::TTrajectory() // FUNCTION: SHH 0x1007d1e0
+TTrajectory::TTrajectory() // FUNCTION: SHH 0x1007d1e0 // FUNCTION: SHH360 0x82bf8158
 {
 	m_active = false; }
 
-TTrajectory::~TTrajectory() // FUNCTION: SHH 0x1007d280
+TTrajectory::~TTrajectory() // FUNCTION: SHH 0x1007d280 // FUNCTION: SHH360 0x82bf81d0
 {
 	m_dDeltas.Clear();
 }
 
-void TTrajectory::GenerateQuadraticTrajectory(const TVector& initialPosition, const TVector& velocity, int tickCount, float gravity) // FUNCTION: SHH 0x1007d5e0
+void TTrajectory::GenerateQuadraticTrajectory(const TVector& initialPosition, const TVector& velocity, int tickCount, float gravity) // FUNCTION: SHH 0x1007d5e0 // STUB: SHH360 0x82bf82f0
 {
 	TArray<TVector> deltas;
 	TVector currentPosition(initialPosition);
@@ -288,7 +288,7 @@ void TTrajectory::GenerateQuadraticTrajectory(const TVector& initialPosition, co
 	}
 }
 
-bool TTrajectory::Tick(TVector& delta) // FUNCTION: SHH 0x1007d3d0
+bool TTrajectory::Tick(TVector& delta) // FUNCTION: SHH 0x1007d3d0 // FUNCTION: SHH360 0x82bf8238
 {
 	if (m_dDeltas.Length())
 	{
@@ -364,4 +364,4 @@ template void opt::detail::MoveOpt(TVector*, TVector*, TVector*, opt::detail::Is
 // FUNCTION: SHH 0x1007d310 ?Pop@?$TArray@UTVector@@@@QAE?AUTVector@@XZ
 // FUNCTION: SHH 0x1007d360 ?Expand@?$TArray@UTVector@@@@AAEXH@Z
 // FUNCTION: SHH 0x1007d490 ?Add@?$TArray@UTVector@@@@QAEHABUTVector@@@Z
-// FUNCTION: SHH 0x1007d5d0 ?Push@?$TArray@UTVector@@@@QAEXABUTVector@@@Z
+// FUNCTION: SHH 0x1007d5d0 ?Push@?$TArray@UTVector@@@@QAEXABUTVector@@@Z // FUNCTION: SHH360 0x82bf82e8

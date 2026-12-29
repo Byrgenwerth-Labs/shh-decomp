@@ -25,51 +25,51 @@ const char emptyString[] = "";
 
 
 
-StdAudio::StdAudioString::StdAudioString() // FUNCTION: SHH 0x10c62510
+StdAudio::StdAudioString::StdAudioString() // FUNCTION: SHH 0x10c62510 // FUNCTION: SHH360 0x82bda4f8
 {
 	m_pString = emptyString;
 }
 
-StdAudio::StdAudioString::StdAudioString(const StdAudio::StdAudioString& s) // FUNCTION: SHH 0x10c62530
+StdAudio::StdAudioString::StdAudioString(const StdAudio::StdAudioString& s) // FUNCTION: SHH 0x10c62530 // FUNCTION: SHH360 0x82bda538
 {
 	m_pString = s.m_pString;
 }
 
-StdAudio::StdAudioString::StdAudioString(const char* pString) // FUNCTION: SHH 0x10c62560
+StdAudio::StdAudioString::StdAudioString(const char* pString) // FUNCTION: SHH 0x10c62560 // FUNCTION: SHH360 0x82bda580
 {
 	m_pString = pString;
 }
 
-StdAudio::StdAudioString::~StdAudioString() // FUNCTION: SHH 0x10c62580
+StdAudio::StdAudioString::~StdAudioString() // FUNCTION: SHH 0x10c62580 // FUNCTION: SHH360 0x82bda5c0
 {
 
 }
 
-const StdAudio::StdAudioString& StdAudio::StdAudioString::operator=(const StdAudio::StdAudioString& s) // FUNCTION: SHH 0x10c625a0
-{
-	m_pString = s.m_pString;
-	return *this;
-}
-
-const StdAudio::StdAudioString& StdAudio::StdAudioString::operator=(const char* pString) // FUNCTION: SHH 0x10c625c0
-{
-	m_pString = pString;
-	return *this;
-}
-
-const StdAudio::StdAudioString& StdAudio::StdAudioString::Set(const StdAudio::StdAudioString& s) // FUNCTION: SHH 0x10c625e0
+const StdAudio::StdAudioString& StdAudio::StdAudioString::operator=(const StdAudio::StdAudioString& s) // FUNCTION: SHH 0x10c625a0 // FUNCTION: SHH360 0x82bda5c8
 {
 	m_pString = s.m_pString;
 	return *this;
 }
 
-const StdAudio::StdAudioString& StdAudio::StdAudioString::Set(const char* pString) // FUNCTION: SHH 0x10c62600
+const StdAudio::StdAudioString& StdAudio::StdAudioString::operator=(const char* pString) // FUNCTION: SHH 0x10c625c0 // FUNCTION: SHH360 0x82bda5d8
 {
 	m_pString = pString;
 	return *this;
 }
 
-bool StdAudio::StdAudioString::operator==(const char* pString) const // FUNCTION: SHH 0x10c62620
+const StdAudio::StdAudioString& StdAudio::StdAudioString::Set(const StdAudio::StdAudioString& s) // FUNCTION: SHH 0x10c625e0 // FUNCTION: SHH360 0x82bda5e0
+{
+	m_pString = s.m_pString;
+	return *this;
+}
+
+const StdAudio::StdAudioString& StdAudio::StdAudioString::Set(const char* pString) // FUNCTION: SHH 0x10c62600 // FUNCTION: SHH360 0x82bda5f0
+{
+	m_pString = pString;
+	return *this;
+}
+
+bool StdAudio::StdAudioString::operator==(const char* pString) const // FUNCTION: SHH 0x10c62620 // FUNCTION: SHH360 0x82bda5f8
 {
 	const char* p = m_pString;
 
@@ -84,22 +84,22 @@ bool StdAudio::StdAudioString::operator==(const char* pString) const // FUNCTION
 	return false;
 }
 
-bool StdAudio::StdAudioString::operator==(const StdAudio::StdAudioString& s) const // FUNCTION: SHH 0x10c62670
+bool StdAudio::StdAudioString::operator==(const StdAudio::StdAudioString& s) const // FUNCTION: SHH 0x10c62670 // FUNCTION: SHH360 0x82bda650
 {
 	return *this == s.m_pString;
 }
 
-bool StdAudio::StdAudioString::operator!=(const StdAudio::StdAudioString& s) const // FUNCTION: SHH 0x10c62690
+bool StdAudio::StdAudioString::operator!=(const StdAudio::StdAudioString& s) const // FUNCTION: SHH 0x10c62690 // FUNCTION: SHH360 0x82bda658
 {
 	return !(*this == s.m_pString);
 }
 
-bool StdAudio::StdAudioString::operator!=(const char* pString) const // FUNCTION: SHH 0x10c626c0
+bool StdAudio::StdAudioString::operator!=(const char* pString) const // FUNCTION: SHH 0x10c626c0 // FUNCTION: SHH360 0x82bda688
 {
 	return !(*this == pString);
 }
 
-unsigned int StdAudio::StdAudioString::GetHash() const // FUNCTION: SHH 0x10c626f0
+unsigned int StdAudio::StdAudioString::GetHash() const // FUNCTION: SHH 0x10c626f0 // FUNCTION: SHH360 0x82bda6b8
 {
 
 	unsigned int hash = 0;
@@ -111,7 +111,7 @@ unsigned int StdAudio::StdAudioString::GetHash() const // FUNCTION: SHH 0x10c626
 	}
 	return hash;
 }
-int StdAudio::StdAudioString::Compare(const StdAudioString& s) const // FUNCTION: SHH 0x10c62750
+int StdAudio::StdAudioString::Compare(const StdAudioString& s) const // FUNCTION: SHH 0x10c62750 // FUNCTION: SHH360 0x82bda6f8
 {
 
 
@@ -127,7 +127,7 @@ int StdAudio::StdAudioString::Compare(const StdAudioString& s) const // FUNCTION
 
 	return static_cast<unsigned char>(*p) - static_cast<unsigned char>(other[-1]);
 }
-unsigned int StdAudio::StdAudioString::Length() const // FUNCTION: SHH 0x10c627b0
+unsigned int StdAudio::StdAudioString::Length() const // FUNCTION: SHH 0x10c627b0 // FUNCTION: SHH360 0x82bda758
 {
 
 	unsigned int length = 0;
@@ -138,7 +138,7 @@ unsigned int StdAudio::StdAudioString::Length() const // FUNCTION: SHH 0x10c627b
 	}
 	return length;
 }
-bool StdAudio::StdAudioString::IsEmpty() const // FUNCTION: SHH 0x10c627f0
+bool StdAudio::StdAudioString::IsEmpty() const // FUNCTION: SHH 0x10c627f0 // FUNCTION: SHH360 0x82bda778
 {
 	if (!m_pString || !*m_pString)
 	{

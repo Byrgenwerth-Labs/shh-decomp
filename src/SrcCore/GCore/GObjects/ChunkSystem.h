@@ -23,7 +23,7 @@ struct TChunkPool
 
 
 
-	TChunkPool() : m_numFree(0) // FUNCTION: SHH 0x1050b380 // Verify the pool constructor and the original free-list initialization.
+	TChunkPool() : m_numFree(0) // FUNCTION: SHH 0x1050b380 // Verify the pool constructor and the original free-list initialization. // FUNCTION: SHH360 0x82528750
 	{
 		m_numFree = MaxChunks;
 		for (int i = 0; i < m_numFree; ++i)
@@ -36,7 +36,7 @@ struct TChunkPool
 		--m_numFree;
 		return m_freeList[m_numFree];
 	}
-	void Free(TChunk*& p) // FUNCTION: SHH 0x1050b600 // The assertion file and line relocations require the original build path.
+	void Free(TChunk*& p) // FUNCTION: SHH 0x1050b600 // The assertion file and line relocations require the original build path. // FUNCTION: SHH360 0x82528800
 	{
 		ASSERT(p);
 		ASSERT(m_numFree < MaxChunks);
@@ -84,7 +84,7 @@ struct TSpawningChunk
 {
 	TSpawningChunk(TChunk* inst) : m_inst(inst) {}
 	TSpawningChunk(const TSpawningChunk&);
-	~TSpawningChunk() // FUNCTION: SHH 0x102e13d0
+	~TSpawningChunk() // FUNCTION: SHH 0x102e13d0 // FUNCTION: SHH360 0x8239b758
 	{
 		ASSERTMSG(!m_inst, "Chunk was never spawned! ChunkSpawnEnd never called?");
 	}
@@ -100,7 +100,7 @@ private:
 
 struct IChunkSystemManager : public IEntity
 {
-	INSTANCE_DECLARE(IChunkSystemManager, IEntity, false) // FUNCTION: SHH 0x1050b440 // FUNCTION: SHH 0x1050b470 // FUNCTION: SHH 0x1050b500 // FUNCTION: SHH 0x1050b530 // FUNCTION: SHH 0x1050b550 // The original-unit byte and referent check is pending.
+	INSTANCE_DECLARE(IChunkSystemManager, IEntity, false) // FUNCTION: SHH 0x1050b440 // FUNCTION: SHH 0x1050b470 // FUNCTION: SHH 0x1050b500 // FUNCTION: SHH 0x1050b530 // FUNCTION: SHH 0x1050b550 // The original-unit byte and referent check is pending. // FUNCTION: SHH360 0x82529c58 // FUNCTION: SHH360 0x82529c90 // FUNCTION: SHH360 0x82529d20 // FUNCTION: SHH360 0x82529c40 // FUNCTION: SHH360 0x82529c50
 	IChunkSystemManager();
 	virtual ~IChunkSystemManager();
 	virtual bool Init();

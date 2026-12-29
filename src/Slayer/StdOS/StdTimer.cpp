@@ -89,7 +89,7 @@ struct TTimerManagerPersistent
 
 
 
-inline void TTimerManagerPersistent::DetectCPUSpeed() // FUNCTION: SHH 0x10c1d140
+inline void TTimerManagerPersistent::DetectCPUSpeed() // FUNCTION: SHH 0x10c1d140 // STUB: SHH360 0x82c5d9c8
 {
 	LARGE_INTEGER frequency;
 	QueryPerformanceFrequency(&frequency);
@@ -171,7 +171,7 @@ inline void TTimerManagerPersistent::DetectCPUSpeed() // FUNCTION: SHH 0x10c1d14
 
 
 
-void TTimerManager::Init() // FUNCTION: SHH 0x10c18250
+void TTimerManager::Init() // FUNCTION: SHH 0x10c18250 // STUB: SHH360 0x82c60b50
 {
 	LARGE_INTEGER freq;
 	QueryPerformanceFrequency(&freq);
@@ -190,7 +190,7 @@ void TTimerManager::Init() // FUNCTION: SHH 0x10c18250
 	}
 	s_timerEnabled = true;
 }
-void TTimerManager::Shutdown() // FUNCTION: SHH 0x10c18380
+void TTimerManager::Shutdown() // FUNCTION: SHH 0x10c18380 // STUB: SHH360 0x82c60a20
 {
 	s_timerEnabled = false;
 	Threading_Sleep(1.0f, false);
@@ -240,7 +240,7 @@ void TTimerManager::Shutdown() // FUNCTION: SHH 0x10c18380
 
 
 
-void TTimerManager::OnMapUnload() // FUNCTION: SHH 0x10c18460 // The frame reservation and final cleanup temporary differ from retail.
+void TTimerManager::OnMapUnload() // FUNCTION: SHH 0x10c18460 // The frame reservation and final cleanup temporary differ from retail. // STUB: SHH360 0x82c5eba8
 {
 	TCriticalSectionLocker __aStdCriticalSectionLocker__(TCriticalSection::StdCriticalSection(STD_CRITSEC_STDTIMER_THREAD_START));
 
@@ -293,7 +293,7 @@ void TTimerManager::OnMapUnload() // FUNCTION: SHH 0x10c18460 // The frame reser
 }
 
 
-void TTimerManager::OnHeapReset() // FUNCTION: SHH 0x10c18710
+void TTimerManager::OnHeapReset() // FUNCTION: SHH 0x10c18710 // STUB: SHH360 0x82c5cac0
 {
 	TTimerManagerContext* pContext = CURRENT_TIMER_CONTEXT();
 	if (pContext)
@@ -317,7 +317,7 @@ void TTimerManager::OnHeapReset() // FUNCTION: SHH 0x10c18710
 
 
 
-void TTimerManagerContext::RemoveLevelHeapTimers(TTimer* pTimer) // FUNCTION: SHH 0x10c18800
+void TTimerManagerContext::RemoveLevelHeapTimers(TTimer* pTimer) // FUNCTION: SHH 0x10c18800 // STUB: SHH360 0x82c5cb98
 {
 	TTimer* pChild = pTimer->pChild;
 	if (pChild)
@@ -356,7 +356,7 @@ void TTimerManagerContext::RemoveLevelHeapTimers(TTimer* pTimer) // FUNCTION: SH
 
 
 
-void TTimerManager::PushGroup(char* pFile, int line, ETimerGroup group) // FUNCTION: SHH 0x10c188b0
+void TTimerManager::PushGroup(char* pFile, int line, ETimerGroup group) // FUNCTION: SHH 0x10c188b0 // STUB: SHH360 0x82c5ee28
 {
 	if (s_timerEnabled)
 	{
@@ -366,7 +366,7 @@ void TTimerManager::PushGroup(char* pFile, int line, ETimerGroup group) // FUNCT
 
 
 
-void TTimerManager::PopGroup(ETimerGroup group) // FUNCTION: SHH 0x10c188e0
+void TTimerManager::PopGroup(ETimerGroup group) // FUNCTION: SHH 0x10c188e0 // STUB: SHH360 0x82c5ee80
 {
 	if (s_timerEnabled)
 	{
@@ -376,7 +376,7 @@ void TTimerManager::PopGroup(ETimerGroup group) // FUNCTION: SHH 0x10c188e0
 
 
 
-void TTimerManager::PushTimer(char* pFile, int line, const char* pValue) // FUNCTION: SHH 0x10c18910
+void TTimerManager::PushTimer(char* pFile, int line, const char* pValue) // FUNCTION: SHH 0x10c18910 // STUB: SHH360 0x82c60aa0
 {
 	if (s_timerEnabled)
 	{
@@ -386,7 +386,7 @@ void TTimerManager::PushTimer(char* pFile, int line, const char* pValue) // FUNC
 
 
 
-void TTimerManager::XboxPushTimer(char* pFile, int line, const char* pValue) // FUNCTION: SHH 0x10c18940
+void TTimerManager::XboxPushTimer(char* pFile, int line, const char* pValue) // FUNCTION: SHH 0x10c18940 // STUB: SHH360 0x82c60bf0
 {
 	if (s_timerEnabled)
 	{
@@ -396,7 +396,7 @@ void TTimerManager::XboxPushTimer(char* pFile, int line, const char* pValue) // 
 
 
 
-void TTimerManager::PopTimer(char* pFile, int line) // FUNCTION: SHH 0x10c18970
+void TTimerManager::PopTimer(char* pFile, int line) // FUNCTION: SHH 0x10c18970 // STUB: SHH360 0x82c5eee0
 {
 	if (s_timerEnabled)
 	{
@@ -406,7 +406,7 @@ void TTimerManager::PopTimer(char* pFile, int line) // FUNCTION: SHH 0x10c18970
 
 
 
-void TTimerManager::XboxPopTimer(char* pFile, int line) // FUNCTION: SHH 0x10c189a0
+void TTimerManager::XboxPopTimer(char* pFile, int line) // FUNCTION: SHH 0x10c189a0 // STUB: SHH360 0x82c5f2d0
 {
 	if (s_timerEnabled)
 	{
@@ -416,7 +416,7 @@ void TTimerManager::XboxPopTimer(char* pFile, int line) // FUNCTION: SHH 0x10c18
 
 
 
-bool TTimerManager::SetTimer(const char* pDesc) // FUNCTION: SHH 0x10c189d0
+bool TTimerManager::SetTimer(const char* pDesc) // FUNCTION: SHH 0x10c189d0 // STUB: SHH360 0x82c5ffe0
 {
 	if (s_timerEnabled)
 	{
@@ -427,7 +427,7 @@ bool TTimerManager::SetTimer(const char* pDesc) // FUNCTION: SHH 0x10c189d0
 
 
 
-void TTimerManager::SetTimerExplicit(ETimerGroup group, const char* pDesc, int numHits, unsigned __int64 value, int contextIndex) // FUNCTION: SHH 0x10c18a00
+void TTimerManager::SetTimerExplicit(ETimerGroup group, const char* pDesc, int numHits, unsigned __int64 value, int contextIndex) // FUNCTION: SHH 0x10c18a00 // STUB: SHH360 0x82c60048
 {
 	if (s_timerEnabled)
 	{
@@ -445,7 +445,7 @@ void TTimerManager::SetTimerExplicit(ETimerGroup group, const char* pDesc, int n
 }
 
 
-bool TTimerManager::MakeTimerActive(TTimer* pTimer) // FUNCTION: SHH 0x10c18a90
+bool TTimerManager::MakeTimerActive(TTimer* pTimer) // FUNCTION: SHH 0x10c18a90 // STUB: SHH360 0x82c5ef30
 {
 	if (s_timerEnabled)
 	{
@@ -456,7 +456,7 @@ bool TTimerManager::MakeTimerActive(TTimer* pTimer) // FUNCTION: SHH 0x10c18a90
 
 
 
-TTimer* TTimerManager::GetCurrent() // FUNCTION: SHH 0x10c18ac0
+TTimer* TTimerManager::GetCurrent() // FUNCTION: SHH 0x10c18ac0 // STUB: SHH360 0x82c5dad8
 {
 	if (s_timerEnabled)
 	{
@@ -467,7 +467,7 @@ TTimer* TTimerManager::GetCurrent() // FUNCTION: SHH 0x10c18ac0
 
 
 
-void TTimerManager::LockGroup(bool locked) // FUNCTION: SHH 0x10c18af0
+void TTimerManager::LockGroup(bool locked) // FUNCTION: SHH 0x10c18af0 // STUB: SHH360 0x82c5db40
 {
 	if (s_timerEnabled)
 	{
@@ -477,7 +477,7 @@ void TTimerManager::LockGroup(bool locked) // FUNCTION: SHH 0x10c18af0
 
 
 
-TTimer* TTimerManager::CacheTimer(ETimerGroup group, const char* pDesc) // FUNCTION: SHH 0x10c18b20
+TTimer* TTimerManager::CacheTimer(ETimerGroup group, const char* pDesc) // FUNCTION: SHH 0x10c18b20 // STUB: SHH360 0x82c600f0
 {
 	if (s_timerEnabled)
 	{
@@ -488,7 +488,7 @@ TTimer* TTimerManager::CacheTimer(ETimerGroup group, const char* pDesc) // FUNCT
 
 
 
-void TTimerManager::DisableGroup(ETimerGroup group) // FUNCTION: SHH 0x10c18b50
+void TTimerManager::DisableGroup(ETimerGroup group) // FUNCTION: SHH 0x10c18b50 // STUB: SHH360 0x82c5dba0
 {
 	if (s_timerEnabled)
 	{
@@ -498,7 +498,7 @@ void TTimerManager::DisableGroup(ETimerGroup group) // FUNCTION: SHH 0x10c18b50
 
 
 
-void TTimerManager::LogTimer(ETimerGroup group, const TFileName* pOutputFile) // FUNCTION: SHH 0x10c18b80
+void TTimerManager::LogTimer(ETimerGroup group, const TFileName* pOutputFile) // FUNCTION: SHH 0x10c18b80 // STUB: SHH360 0x82c60af8
 {
 	if (s_timerEnabled)
 	{
@@ -508,7 +508,7 @@ void TTimerManager::LogTimer(ETimerGroup group, const TFileName* pOutputFile) //
 
 
 
-void TTimerManager::Update(int contextIndex) // FUNCTION: SHH 0x10c18bb0
+void TTimerManager::Update(int contextIndex) // FUNCTION: SHH 0x10c18bb0 // STUB: SHH360 0x82c5efa0
 {
 	TCriticalSectionLocker __aStdCriticalSectionLocker__(TCriticalSection::StdCriticalSection(STD_CRITSEC_STDTIMER_THREAD_START));
 	if (s_timerEnabled)
@@ -524,7 +524,7 @@ void TTimerManager::Update(int contextIndex) // FUNCTION: SHH 0x10c18bb0
 
 
 
-void TTimerManager::Clear() // FUNCTION: SHH 0x10c18c60
+void TTimerManager::Clear() // FUNCTION: SHH 0x10c18c60 // STUB: SHH360 0x82c5dc08
 {
 	if (s_timerEnabled)
 	{
@@ -534,7 +534,7 @@ void TTimerManager::Clear() // FUNCTION: SHH 0x10c18c60
 
 
 
-bool TTimerManager::SetProfileTimerName(const char* pName) // FUNCTION: SHH 0x10c18c90
+bool TTimerManager::SetProfileTimerName(const char* pName) // FUNCTION: SHH 0x10c18c90 // STUB: SHH360 0x82c5e190
 {
 	if (s_timerEnabled)
 	{
@@ -545,7 +545,7 @@ bool TTimerManager::SetProfileTimerName(const char* pName) // FUNCTION: SHH 0x10
 
 
 
-bool TTimerManager::IsProfiling() // FUNCTION: SHH 0x10c18cc0
+bool TTimerManager::IsProfiling() // FUNCTION: SHH 0x10c18cc0 // STUB: SHH360 0x82c5cc28
 {
 	if (s_timerEnabled)
 	{
@@ -557,7 +557,7 @@ bool TTimerManager::IsProfiling() // FUNCTION: SHH 0x10c18cc0
 
 
 
-const char* TTimerManager::GetProfileName() // FUNCTION: SHH 0x10c18d00
+const char* TTimerManager::GetProfileName() // FUNCTION: SHH 0x10c18d00 // STUB: SHH360 0x82c5cc90
 {
 	if (s_timerEnabled)
 	{
@@ -569,7 +569,7 @@ const char* TTimerManager::GetProfileName() // FUNCTION: SHH 0x10c18d00
 
 
 
-bool TTimerManager::GetTimerStack(const char** dDesc, int& count, int maxCount) // FUNCTION: SHH 0x10c18d50
+bool TTimerManager::GetTimerStack(const char** dDesc, int& count, int maxCount) // FUNCTION: SHH 0x10c18d50 // STUB: SHH360 0x82c5dc60
 {
 	if (s_timerEnabled)
 	{
@@ -580,7 +580,7 @@ bool TTimerManager::GetTimerStack(const char** dDesc, int& count, int maxCount) 
 
 
 
-TTimerManagerContext* TTimerManager::GetTimerContext() // FUNCTION: SHH 0x10c18d90
+TTimerManagerContext* TTimerManager::GetTimerContext() // FUNCTION: SHH 0x10c18d90 // STUB: SHH360 0x82c5ccf0
 {
 	return s_timerManagerContext[Threading_GetCurrentThreadIndex() + 1];
 }
@@ -589,7 +589,7 @@ TTimerManagerContext* TTimerManager::GetTimerContext() // FUNCTION: SHH 0x10c18d
 
 
 
-TTimerManagerContext* TTimerManager::GetOtherTimerContext(int index) // FUNCTION: SHH 0x10c18db0
+TTimerManagerContext* TTimerManager::GetOtherTimerContext(int index) // FUNCTION: SHH 0x10c18db0 // STUB: SHH360 0x82c5cd28
 {
 	return s_timerManagerContext[index];
 }
@@ -613,7 +613,7 @@ TTimerManagerContext* TTimerManager::GetOtherTimerContext(int index) // FUNCTION
 
 
 
-unsigned __int64 TTimerManager::ConvertMsToClocks(float ms) // FUNCTION: SHH 0x10c1bac0
+unsigned __int64 TTimerManager::ConvertMsToClocks(float ms) // FUNCTION: SHH 0x10c1bac0 // STUB: SHH360 0x82c5dcc8
 {
 	return (unsigned __int64)(ms * s_cpuClocksPerMillisecond);
 }
@@ -621,7 +621,7 @@ unsigned __int64 TTimerManager::ConvertMsToClocks(float ms) // FUNCTION: SHH 0x1
 
 
 
-float TTimerManager::ConvertClocksToFrame(unsigned __int64 clocks, unsigned int fps) // FUNCTION: SHH 0x10c1bae0
+float TTimerManager::ConvertClocksToFrame(unsigned __int64 clocks, unsigned int fps) // FUNCTION: SHH 0x10c1bae0 // STUB: SHH360 0x82c5dce8
 {
 	return (float)clocks * fps * s_cpuClocksPerSecondRcp;
 }
@@ -630,14 +630,14 @@ float TTimerManager::ConvertClocksToFrame(unsigned __int64 clocks, unsigned int 
 
 
 
-unsigned __int64 TTimerManager::GetClocksDelta(unsigned __int64 clocksStart) // FUNCTION: SHH 0x10c1bb40
+unsigned __int64 TTimerManager::GetClocksDelta(unsigned __int64 clocksStart) // FUNCTION: SHH 0x10c1bb40 // STUB: SHH360 0x82c5cd68
 {
 	return GetTimeStamp() - clocksStart;
 }
 
 
 
-float TTimerManager::GetClocksDeltaAndConvertMs(unsigned __int64 clocksStart) // FUNCTION: SHH 0x10c1bb60
+float TTimerManager::GetClocksDeltaAndConvertMs(unsigned __int64 clocksStart) // FUNCTION: SHH 0x10c1bb60 // STUB: SHH360 0x82c5dd40
 {
 	unsigned __int64 clocks = GetTimeStamp() - clocksStart;
 	return (float)clocks * s_cpuClocksPerMillisecondRcp;
@@ -647,7 +647,7 @@ float TTimerManager::GetClocksDeltaAndConvertMs(unsigned __int64 clocksStart) //
 
 
 
-float TTimerManager::ConvertDeltaClocksToMs(unsigned __int64 endTime, unsigned __int64 startTime) // FUNCTION: SHH 0x10c1bbd0
+float TTimerManager::ConvertDeltaClocksToMs(unsigned __int64 endTime, unsigned __int64 startTime) // FUNCTION: SHH 0x10c1bbd0 // STUB: SHH360 0x82c5dd90
 {
 	unsigned __int64 clocks = endTime - startTime;
 	return (float)clocks * s_cpuClocksPerMillisecondRcp;
@@ -656,7 +656,7 @@ float TTimerManager::ConvertDeltaClocksToMs(unsigned __int64 endTime, unsigned _
 
 
 
-float TTimerManager::ConvertDeltaClocksToSec(unsigned __int64 endTime, unsigned __int64 startTime) // FUNCTION: SHH 0x10c1bc30
+float TTimerManager::ConvertDeltaClocksToSec(unsigned __int64 endTime, unsigned __int64 startTime) // FUNCTION: SHH 0x10c1bc30 // STUB: SHH360 0x82c5ddc8
 {
 	unsigned __int64 clocks = endTime - startTime;
 	return (float)clocks * s_cpuClocksPerSecondRcp;
@@ -664,7 +664,7 @@ float TTimerManager::ConvertDeltaClocksToSec(unsigned __int64 endTime, unsigned 
 
 
 
-TString TTimerManager::GetDate() // FUNCTION: SHH 0x10c18dc0
+TString TTimerManager::GetDate() // FUNCTION: SHH 0x10c18dc0 // STUB: SHH360 0x82c5cda0
 {
 	char buf[128];
 	TString ret;
@@ -672,41 +672,41 @@ TString TTimerManager::GetDate() // FUNCTION: SHH 0x10c18dc0
 	ret.Set("%s", buf);
 	return ret;
 }
-float TTimerManager::GetCPUClocksPerMillisecond() // FUNCTION: SHH 0x10c1bc90
+float TTimerManager::GetCPUClocksPerMillisecond() // FUNCTION: SHH 0x10c1bc90 // STUB: SHH360 0x82c5de00
 {
 	return s_cpuClocksPerMillisecond;
 }
-unsigned __int64 TTimerManager::GetClocks() // FUNCTION: SHH 0x10c1bca0
+unsigned __int64 TTimerManager::GetClocks() // FUNCTION: SHH 0x10c1bca0 // STUB: SHH360 0x82c5cdf0
 {
 	return GetTimeStamp();
 }
-unsigned __int64 TTimerManager::GetClocksPerSecond() // FUNCTION: SHH 0x10c1bcc0
+unsigned __int64 TTimerManager::GetClocksPerSecond() // FUNCTION: SHH 0x10c1bcc0 // STUB: SHH360 0x82c5ce18
 {
 	return (unsigned __int64)(s_cpuClocksPerMillisecond * 1000.0 * 256.0);
 }
-float TTimerManager::AdjustClocksForResolution(unsigned __int64 clocks) // FUNCTION: SHH 0x10c1bce0
+float TTimerManager::AdjustClocksForResolution(unsigned __int64 clocks) // FUNCTION: SHH 0x10c1bce0 // STUB: SHH360 0x82c5ce40
 {
 	return (float)clocks;
 }
-float TTimerManager::GetTimeStampInSec() // FUNCTION: SHH 0x10c1bd20
+float TTimerManager::GetTimeStampInSec() // FUNCTION: SHH 0x10c1bd20 // STUB: SHH360 0x82c5e1f8
 {
 	unsigned __int64 clocks = GetTimeStamp();
 	return ConvertClocksToSec(clocks);
 }
-float TTimerManager::GetTimeStampInMS() // FUNCTION: SHH 0x10c1bd50
+float TTimerManager::GetTimeStampInMS() // FUNCTION: SHH 0x10c1bd50 // STUB: SHH360 0x82c5e238
 {
 	unsigned __int64 clocks = GetTimeStamp();
 	return ConvertClocksToMs(clocks);
 }
-float TTimerManager::ConvertClocksToMs(unsigned __int64 clocks) // FUNCTION: SHH 0x10c1bd80
+float TTimerManager::ConvertClocksToMs(unsigned __int64 clocks) // FUNCTION: SHH 0x10c1bd80 // STUB: SHH360 0x82c5de10
 {
 	return (float)clocks * s_cpuClocksPerMillisecondRcp;
 }
-float TTimerManager::ConvertClocksToSec(unsigned __int64 clocks) // FUNCTION: SHH 0x10c1bdd0
+float TTimerManager::ConvertClocksToSec(unsigned __int64 clocks) // FUNCTION: SHH 0x10c1bdd0 // STUB: SHH360 0x82c5de48
 {
 	return (float)clocks * s_cpuClocksPerSecondRcp;
 }
-const char* TTimerManager::CategoryEnumName(ETimerGroup group) // FUNCTION: SHH 0x10c18e60
+const char* TTimerManager::CategoryEnumName(ETimerGroup group) // FUNCTION: SHH 0x10c18e60 // STUB: SHH360 0x82c5ce68
 {
 	switch (group)
 	{
@@ -741,12 +741,12 @@ static unsigned int L_HashKey(const char* lpszKey) // FUNCTION: SHH 0x10c192e0 s
 	}
 	return iHash;
 }
-void TTimerInfo::Reset() // FUNCTION: SHH 0x10c18fd0
+void TTimerInfo::Reset() // FUNCTION: SHH 0x10c18fd0 // STUB: SHH360 0x82c5d190
 {
 	time = 0.0f;
 	count = 0;
 }
-TTimer::TTimer() // FUNCTION: SHH 0x10c19000
+TTimer::TTimer() // FUNCTION: SHH 0x10c19000 // STUB: SHH360 0x82c5d1a8
 {
 	pChild = 0;
 	pSibling = 0;
@@ -762,7 +762,7 @@ TTimer::TTimer() // FUNCTION: SHH 0x10c19000
 	results.Reset();
 	ownedInfo.Reset();
 }
-TTimer::TTimer(TTimer* pParent, const char* pDesc, ETimerGroup _group) // FUNCTION: SHH 0x10c19160
+TTimer::TTimer(TTimer* pParent, const char* pDesc, ETimerGroup _group) // FUNCTION: SHH 0x10c19160 // STUB: SHH360 0x82c5d270
 {
 	pChild = 0;
 	pSibling = pParent->pChild;
@@ -780,7 +780,7 @@ TTimer::TTimer(TTimer* pParent, const char* pDesc, ETimerGroup _group) // FUNCTI
 	enabled = true;
 	depth = pParent->depth + 1;
 }
-void TTimer::Update() // FUNCTION: SHH 0x10c19380
+void TTimer::Update() // FUNCTION: SHH 0x10c19380 // STUB: SHH360 0x82c5d348
 {
 	TCriticalSectionLocker __aStdCriticalSectionLocker__(TCriticalSection::StdCriticalSection(STD_CRITSEC_STDTIMER_THREAD_START));
 	results.Reset();
@@ -799,7 +799,7 @@ void TTimer::Update() // FUNCTION: SHH 0x10c19380
 	results.Accumulate(ownedInfo, true);
 	results.aveTime = results.aveTime * 0.95f + results.time * 0.05f;
 }
-void TTimer::Clear() // FUNCTION: SHH 0x10c19500
+void TTimer::Clear() // FUNCTION: SHH 0x10c19500 // STUB: SHH360 0x82c5d428
 {
 	ownedInfo.Reset();
 	for (TTimer* p = pChild; p; p = p->pSibling)
@@ -807,7 +807,7 @@ void TTimer::Clear() // FUNCTION: SHH 0x10c19500
 		p->Clear();
 	}
 }
-void TTimer::SortChildren(TTimerManagerContext* pManager, bool sortByTime) // FUNCTION: SHH 0x10c19540
+void TTimer::SortChildren(TTimerManagerContext* pManager, bool sortByTime) // FUNCTION: SHH 0x10c19540 // STUB: SHH360 0x82c5f320
 {
 	TCriticalSectionLocker __aStdCriticalSectionLocker__(TCriticalSection::StdCriticalSection(STD_CRITSEC_STDTIMER_THREAD_START));
 	if (!pChild || !pChild->pSibling) return;
@@ -844,7 +844,7 @@ void TTimer::SortChildren(TTimerManagerContext* pManager, bool sortByTime) // FU
 	}
 }
 
-TTimerManagerContext::TTimerManagerContext() // FUNCTION: SHH 0x10c19820
+TTimerManagerContext::TTimerManagerContext() // FUNCTION: SHH 0x10c19820 // STUB: SHH360 0x82c5f7d0
 {
 	trackLoadStats = true;
 	currentGroup = TIMERCAT_UNCATEGORIZED;
@@ -885,7 +885,7 @@ TTimerManagerContext::TTimerManagerContext() // FUNCTION: SHH 0x10c19820
 
 
 
-TTimerManagerContext::~TTimerManagerContext() // FUNCTION: SHH 0x10c19aa0
+TTimerManagerContext::~TTimerManagerContext() // FUNCTION: SHH 0x10c19aa0 // STUB: SHH360 0x82c5f960
 {
 	s_lastTimerContext = 0;
 	ClearAndDelete(dAllocatedList);
@@ -912,7 +912,7 @@ TTimerManagerContext::~TTimerManagerContext() // FUNCTION: SHH 0x10c19aa0
 
 
 
-void TTimerManagerContext::PushGroup(char* pFile, int line, ETimerGroup group) // FUNCTION: SHH 0x10c19b50
+void TTimerManagerContext::PushGroup(char* pFile, int line, ETimerGroup group) // FUNCTION: SHH 0x10c19b50 // STUB: SHH360 0x82c5e278
 {
 	if (iTimerGroupStackCount >= TIMER_STACK_SIZE)
 	{
@@ -939,7 +939,7 @@ void TTimerManagerContext::PushGroup(char* pFile, int line, ETimerGroup group) /
 
 
 
-void TTimerManagerContext::PopGroup(ETimerGroup group) // FUNCTION: SHH 0x10c19d90
+void TTimerManagerContext::PopGroup(ETimerGroup group) // FUNCTION: SHH 0x10c19d90 // STUB: SHH360 0x82c5e408
 {
 	ASSERTMSG(iTimerGroupStackCount > 0, TString("Attempting to pop from empty timer GROUP stack!  Last set timer was %d", currentGroup));
 
@@ -961,12 +961,12 @@ void TTimerManagerContext::PopGroup(ETimerGroup group) // FUNCTION: SHH 0x10c19d
 	ActivateTimer(pCur, false);
 }
 
-void TTimerManagerContext::XboxPushTimer(char* pFile, int line, const char* pValue) // FUNCTION: SHH 0x10c1a000
+void TTimerManagerContext::XboxPushTimer(char* pFile, int line, const char* pValue) // FUNCTION: SHH 0x10c1a000 // STUB: SHH360 0x82c60b48
 {
 	PushTimer(pFile, line, pValue);
 }
 
-void TTimerManagerContext::PushTimer(char* pFile, int line, const char* pValue) // FUNCTION: SHH 0x10c1a030
+void TTimerManagerContext::PushTimer(char* pFile, int line, const char* pValue) // FUNCTION: SHH 0x10c1a030 // STUB: SHH360 0x82c60150
 {
 	if (iTimerStackCount >= TIMER_STACK_SIZE)
 	{
@@ -1042,7 +1042,7 @@ void TTimerManagerContext::PushTimer(char* pFile, int line, const char* pValue) 
 
 
 
-void TTimerManagerContext::PopTimer(char* pFile, int line) // FUNCTION: SHH 0x10c1a210
+void TTimerManagerContext::PopTimer(char* pFile, int line) // FUNCTION: SHH 0x10c1a210 // STUB: SHH360 0x82c5e568
 {
 	ASSERTMSG(iTimerStackCount > 0, TString("Attempting to pop from empty timer stack!  Last set timer was '%s'", pCurrent->desc));
 	unsigned char idx = iTimerStackCount - 1;
@@ -1070,7 +1070,7 @@ void TTimerManagerContext::PopTimer(char* pFile, int line) // FUNCTION: SHH 0x10
 
 
 
-bool TTimerManagerContext::SetTimer(const char* pDesc) // FUNCTION: SHH 0x10c1a470
+bool TTimerManagerContext::SetTimer(const char* pDesc) // FUNCTION: SHH 0x10c1a470 // STUB: SHH360 0x82c5fa00
 {
 	SuspendTimer();
 	TTimer* pFind = Find(pDesc);
@@ -1093,7 +1093,7 @@ bool TTimerManagerContext::SetTimer(const char* pDesc) // FUNCTION: SHH 0x10c1a4
 
 
 
-void TTimerManagerContext::SetTimerExplicit(const char* pDesc, int numHits, unsigned __int64 delta) // FUNCTION: SHH 0x10c1a640
+void TTimerManagerContext::SetTimerExplicit(const char* pDesc, int numHits, unsigned __int64 delta) // FUNCTION: SHH 0x10c1a640 // STUB: SHH360 0x82c5fb40
 {
 	TTimer* pFind = Find(pDesc);
 	TTimer* pGroupTimer = &dGroup[currentGroup];
@@ -1134,7 +1134,7 @@ void TTimerManagerContext::SetTimerExplicit(const char* pDesc, int numHits, unsi
 
 
 
-void TTimerManagerContext::XboxPopTimer(char* pFile, int line) // FUNCTION: SHH 0x10c1a1f0
+void TTimerManagerContext::XboxPopTimer(char* pFile, int line) // FUNCTION: SHH 0x10c1a1f0 // STUB: SHH360 0x82c5f030
 {
 	PopTimer(pFile, line);
 }
@@ -1177,20 +1177,20 @@ void TTimerManagerContext::XboxPopTimer(char* pFile, int line) // FUNCTION: SHH 
 
 
 
-bool TTimerManagerContext::MakeTimerActive(TTimer* pTimer) // FUNCTION: SHH 0x10c1a840
+bool TTimerManagerContext::MakeTimerActive(TTimer* pTimer) // FUNCTION: SHH 0x10c1a840 // STUB: SHH360 0x82c5e6e0
 {
 	ActivateTimer(pTimer, true);
 	return true;
 }
-TTimer* TTimerManagerContext::GetCurrent() // FUNCTION: SHH 0x10c1a860
+TTimer* TTimerManagerContext::GetCurrent() // FUNCTION: SHH 0x10c1a860 // STUB: SHH360 0x82c5d480
 {
 	return pCurrent;
 }
-void TTimerManagerContext::LockGroup(bool locked) // FUNCTION: SHH 0x10c1a880
+void TTimerManagerContext::LockGroup(bool locked) // FUNCTION: SHH 0x10c1a880 // STUB: SHH360 0x82c5d488
 {
 	groupLocked = locked;
 }
-TTimer* TTimerManagerContext::CacheTimer(ETimerGroup group, const char* pDesc) // FUNCTION: SHH 0x10c1a8a0
+TTimer* TTimerManagerContext::CacheTimer(ETimerGroup group, const char* pDesc) // FUNCTION: SHH 0x10c1a8a0 // STUB: SHH360 0x82c5fc80
 {
 	ETimerGroup previousGroup = currentGroup;
 	currentGroup = group;
@@ -1203,11 +1203,11 @@ TTimer* TTimerManagerContext::CacheTimer(ETimerGroup group, const char* pDesc) /
 	currentGroup = previousGroup;
 	return pRet;
 }
-void TTimerManagerContext::DisableGroup(ETimerGroup group) // FUNCTION: SHH 0x10c1a980
+void TTimerManagerContext::DisableGroup(ETimerGroup group) // FUNCTION: SHH 0x10c1a980 // STUB: SHH360 0x82c5d490
 {
 	dGroup[group].enabled = false;
 }
-void TTimerManagerContext::LogTimer(ETimerGroup group, const TFileName* pOutputFile) // FUNCTION: SHH 0x10c1a9a0
+void TTimerManagerContext::LogTimer(ETimerGroup group, const TFileName* pOutputFile) // FUNCTION: SHH 0x10c1a9a0 // STUB: SHH360 0x82c60290
 {
 	TTimer* pTimer = &dGroup[group];
 	TArray<TTimer*> dTimer;
@@ -1263,7 +1263,7 @@ void TTimerManagerContext::LogTimer(ETimerGroup group, const TFileName* pOutputF
 	}
 	trackLoadStats = false;
 }
-void TTimerManagerContext::LogTimer(TArray<TTimer*>& dOutTimer, TTimer* pTimer, int indent, const TStdFileHandle** pFileHandle) // FUNCTION: SHH 0x10c1b230
+void TTimerManagerContext::LogTimer(TArray<TTimer*>& dOutTimer, TTimer* pTimer, int indent, const TStdFileHandle** pFileHandle) // FUNCTION: SHH 0x10c1b230 // STUB: SHH360 0x82c5fd18
 {
 	TString display;
 	dOutTimer.Add(pTimer);
@@ -1298,7 +1298,7 @@ void TTimerManagerContext::LogTimer(TArray<TTimer*>& dOutTimer, TTimer* pTimer, 
 		}
 	}
 }
-bool TTimerManagerContext::GetTimerStack(const char** dDesc, int& count, int maxCount) // FUNCTION: SHH 0x10c1b620
+bool TTimerManagerContext::GetTimerStack(const char** dDesc, int& count, int maxCount) // FUNCTION: SHH 0x10c1b620 // STUB: SHH360 0x82c5d528
 {
 	count = 0;
 	ASSERT(maxCount);
@@ -1332,7 +1332,7 @@ bool TTimerManagerContext::GetTimerStack(const char** dDesc, int& count, int max
 
 
 
-float TTimerManagerContext::SumChildrenTime(TTimer* pTimer) // FUNCTION: SHH 0x10c1b1e0
+float TTimerManagerContext::SumChildrenTime(TTimer* pTimer) // FUNCTION: SHH 0x10c1b1e0 // STUB: SHH360 0x82c5d4a8
 {
 	float total = 0.0f;
 	TTimer* pScan = pTimer->pChild;
@@ -1387,18 +1387,18 @@ float TTimerManagerContext::SumChildrenTime(TTimer* pTimer) // FUNCTION: SHH 0x1
 
 
 
-void TTimerManagerContext::Update() // FUNCTION: SHH 0x10c1b550
+void TTimerManagerContext::Update() // FUNCTION: SHH 0x10c1b550 // STUB: SHH360 0x82c5e708
 {
 	ActivateTimer(pCurrent, true);
 	root.Update();
 }
 
-void TTimerManagerContext::Clear() // FUNCTION: SHH 0x10c1b580
+void TTimerManagerContext::Clear() // FUNCTION: SHH 0x10c1b580 // STUB: SHH360 0x82c5d520
 {
 	root.Clear();
 }
 
-bool TTimerManagerContext::SetProfileTimerName(const char* pName) // FUNCTION: SHH 0x10c1b5a0
+bool TTimerManagerContext::SetProfileTimerName(const char* pName) // FUNCTION: SHH 0x10c1b5a0 // STUB: SHH360 0x82c5de98
 {
 	TTimer* pTimer = Find(pName);
 	if (pProfileTimer == pTimer)
@@ -1426,7 +1426,7 @@ bool TTimerManagerContext::SetProfileTimerName(const char* pName) // FUNCTION: S
 
 
 
-TTimer* TTimerManagerContext::Find(const char* pName) // FUNCTION: SHH 0x10c1b720
+TTimer* TTimerManagerContext::Find(const char* pName) // FUNCTION: SHH 0x10c1b720 // STUB: SHH360 0x82c5d5f8
 {
 	TCriticalSectionLocker __aStdCriticalSectionLocker__(TCriticalSection::StdCriticalSection(STD_CRITSEC_STDTIMER_THREAD_START));
 	TTimer* pScan = dGroup[currentGroup].pChild;
@@ -1450,7 +1450,7 @@ TTimer* TTimerManagerContext::Find(const char* pName) // FUNCTION: SHH 0x10c1b72
 	return 0;
 }
 
-void TTimerManagerContext::ActivateTimer(TTimer* pTimer, bool incCounter) // FUNCTION: SHH 0x10c1b860
+void TTimerManagerContext::ActivateTimer(TTimer* pTimer, bool incCounter) // FUNCTION: SHH 0x10c1b860 // STUB: SHH360 0x82c5df00
 {
 	float elapsed = 0.0f;
 	unsigned __int64 timeStamp = TTimerManager::GetTimeStamp();
@@ -1528,12 +1528,12 @@ void TTimerManagerContext::ActivateTimer(TTimer* pTimer, bool incCounter) // FUN
 
 
 
-void TTimerManagerContext::SuspendTimer() // FUNCTION: SHH 0x10c1ba30
+void TTimerManagerContext::SuspendTimer() // FUNCTION: SHH 0x10c1ba30 // STUB: SHH360 0x82c5d6c8
 {
 	suspend = TTimerManager::GetTimeStamp();
 }
 
-void TTimerManagerContext::StartProfiling() // FUNCTION: SHH 0x10c1ba60
+void TTimerManagerContext::StartProfiling() // FUNCTION: SHH 0x10c1ba60 // STUB: SHH360 0x82c5d700
 {
 	if (isProfiling)
 	{
@@ -1546,7 +1546,7 @@ void TTimerManagerContext::StartProfiling() // FUNCTION: SHH 0x10c1ba60
 
 
 
-void TTimerManagerContext::StopProfiling() // FUNCTION: SHH 0x10c1ba90
+void TTimerManagerContext::StopProfiling() // FUNCTION: SHH 0x10c1ba90 // STUB: SHH360 0x82c5d718
 {
 	if (!isProfiling)
 	{
@@ -1565,11 +1565,11 @@ void TTimerManagerContext::StopProfiling() // FUNCTION: SHH 0x10c1ba90
 
 
 
-void TProfiler::Begin() // FUNCTION: SHH 0x10c1be20
+void TProfiler::Begin() // FUNCTION: SHH 0x10c1be20 // STUB: SHH360 0x82c5d730
 {
 	clocks = TTimerManager::GetClocks();
 }
-void TProfiler::End(bool advanceToNext) // FUNCTION: SHH 0x10c1be40
+void TProfiler::End(bool advanceToNext) // FUNCTION: SHH 0x10c1be40 // STUB: SHH360 0x82c5dfd0
 {
 	unsigned __int64 delta = TTimerManager::GetClocks() - clocks;
 	if (!cleared)
@@ -1583,14 +1583,14 @@ void TProfiler::End(bool advanceToNext) // FUNCTION: SHH 0x10c1be40
 		Advance();
 	}
 }
-void TProfiler::Skip() // FUNCTION: SHH 0x10c1bee0
+void TProfiler::Skip() // FUNCTION: SHH 0x10c1bee0 // STUB: SHH360 0x82c5d768
 {
 	dMicroseconds[nQueue] = 0.0f;
 	nQueue++;
 	nQueue &= SAMPLE_COUNT - 1;
 	execCounter++;
 }
-void TProfiler::Advance() // FUNCTION: SHH 0x10c1bf30
+void TProfiler::Advance() // FUNCTION: SHH 0x10c1bf30 // STUB: SHH360 0x82c5d7a0
 {
 	if (execCounterUsed)
 	{
@@ -1605,14 +1605,14 @@ void TProfiler::Advance() // FUNCTION: SHH 0x10c1bf30
 	execCounter++;
 }
 
-float TProfiler::GetMicroseconds() // FUNCTION: SHH 0x10c1bfb0
+float TProfiler::GetMicroseconds() // FUNCTION: SHH 0x10c1bfb0 // STUB: SHH360 0x82c5d800
 {
 	float avg = 0.0f;
 	for (int i = 0; i < SAMPLE_COUNT; ++i)
 		avg += dMicroseconds[i];
 	return avg * (1.0 / SAMPLE_COUNT);
 }
-float TProfiler::GetRecentMicroseconds() // FUNCTION: SHH 0x10c1c010
+float TProfiler::GetRecentMicroseconds() // FUNCTION: SHH 0x10c1c010 // STUB: SHH360 0x82c5d870
 {
 	int count = execCounter;
 	if (count >= SAMPLE_COUNT)
@@ -1626,21 +1626,21 @@ float TProfiler::GetRecentMicroseconds() // FUNCTION: SHH 0x10c1c010
 	return elapsed;
 }
 
-// FUNCTION: SHH 0x10c1d020 ?Init@?$TPersistentData@UTTimerManagerPersistent@@@@SA_NXZ
-// FUNCTION: SHH 0x10c1d280 ?Reset@?$TArray@PAUTTimer@@@@QAEXXZ
-// FUNCTION: SHH 0x10c1d330 ?Add@?$TArray@PAUTTimer@@@@QAEHABQAUTTimer@@@Z
-// FUNCTION: SHH 0x10c1d490 ?Pop@?$TArray@PAUTTimer@@@@QAEPAUTTimer@@XZ
-// FUNCTION: SHH 0x10c1d4f0 ??$ClearAndDelete@U?$TArray@PAUTTimer@@@@@@YAXAAU?$TArray@PAUTTimer@@@@@Z
-// FUNCTION: SHH 0x10c1d5d0 ?Clear@?$TArray@PAUTTimer@@@@QAEXXZ
-// FUNCTION: SHH 0x10c1d650 ?Erase@?$TArray@PAUTTimer@@@@QAEXPAPAUTTimer@@0@Z
-// FUNCTION: SHH 0x10c1d730 ?SetAllocLength@?$TArray@PAUTTimer@@@@QAEXH@Z
-// FUNCTION: SHH 0x10c1d8e0 ?Expand@?$TArray@PAUTTimer@@@@AAEXH@Z
-// FUNCTION: SHH 0x10c1d980 ?MoveToNewBuffer@?$TArray@PAUTTimer@@@@AAEXXZ
-// FUNCTION: SHH 0x10c1da30 ?Allocate@?$TArray@PAUTTimer@@@@CAPAPAUTTimer@@H@Z
+// FUNCTION: SHH 0x10c1d020 ?Init@?$TPersistentData@UTTimerManagerPersistent@@@@SA_NXZ // STUB: SHH360 0x82c5e748
+// FUNCTION: SHH 0x10c1d280 ?Reset@?$TArray@PAUTTimer@@@@QAEXXZ // STUB: SHH360 0x82c5e800
+// FUNCTION: SHH 0x10c1d330 ?Add@?$TArray@PAUTTimer@@@@QAEHABQAUTTimer@@@Z // STUB: SHH360 0x82c5f050
+// FUNCTION: SHH 0x10c1d490 ?Pop@?$TArray@PAUTTimer@@@@QAEPAUTTimer@@XZ // STUB: SHH360 0x82c5f130
+// FUNCTION: SHH 0x10c1d4f0 ??$ClearAndDelete@U?$TArray@PAUTTimer@@@@@@YAXAAU?$TArray@PAUTTimer@@@@@Z // STUB: SHH360 0x82c5f178
+// FUNCTION: SHH 0x10c1d5d0 ?Clear@?$TArray@PAUTTimer@@@@QAEXXZ // STUB: SHH360 0x82c5e868
+// FUNCTION: SHH 0x10c1d650 ?Erase@?$TArray@PAUTTimer@@@@QAEXPAPAUTTimer@@0@Z // STUB: SHH360 0x82c5e8b0
+// FUNCTION: SHH 0x10c1d730 ?SetAllocLength@?$TArray@PAUTTimer@@@@QAEXH@Z // STUB: SHH360 0x82c5e958
+// FUNCTION: SHH 0x10c1d8e0 ?Expand@?$TArray@PAUTTimer@@@@AAEXH@Z // STUB: SHH360 0x82c5ea70
+// FUNCTION: SHH 0x10c1d980 ?MoveToNewBuffer@?$TArray@PAUTTimer@@@@AAEXXZ // STUB: SHH360 0x82c5eb18
+// FUNCTION: SHH 0x10c1da30 ?Allocate@?$TArray@PAUTTimer@@@@CAPAPAUTTimer@@H@Z // STUB: SHH360 0x82c5d958
 
 
 
-TTimer::~TTimer() // FUNCTION: SHH 0x10c19360
+TTimer::~TTimer() // FUNCTION: SHH 0x10c19360 // STUB: SHH360 0x82c5de80
 {
 	if (TTimerManager::GetCurrent() == this)
 	{

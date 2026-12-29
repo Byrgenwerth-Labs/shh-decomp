@@ -8,7 +8,7 @@
 
 struct TGlobalCue
 {
-	TGlobalCue() // FUNCTION: SHH 0x108387b0
+	TGlobalCue() // FUNCTION: SHH 0x108387b0 // FUNCTION: SHH360 0x82762bf0
 	{
 		mCue = "";
 		mPath = "";
@@ -20,7 +20,7 @@ struct TGlobalCue
 
 struct TGlobalAudioInfo
 {
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x108372a0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x108372a0 // FUNCTION: SHH360 0x82762c88
 	static const char* XML_GetName() { return "StdAudio"; }
 	TString GlobalHierarchyXML; /* +0x004 */
 	TString GlobalConfigSAC; /* +0x008 */
@@ -33,7 +33,7 @@ struct TGlobalAudioInfo
 
 struct TGlobalAudioCues
 {
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x108372c0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x108372c0 // FUNCTION: SHH360 0x82763488
 	static const char* XML_GetName() { return "GlobalCues"; }
 	TArray<TGlobalCue> m_GlobalSounds; /* +0x004 */
 	void XML_Serialize(TXMLPropertyFormatter& propFormatter); // gameinfomanager.cpp:13
@@ -42,7 +42,7 @@ struct TGlobalAudioCues
 
 struct TGameInfoManager
 {
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x108372e0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x108372e0 // FUNCTION: SHH360 0x82765f00
 	static const char* XML_GetName() { return "GameInfoData"; }
 	static TGameInfoManager* GetSingleton()
 	{
@@ -81,7 +81,7 @@ private:
 	TGameInfoManager(); // gameinfomanager.cpp:46
 }; // sizeof 0x98
 
-inline TString TGlobalAudioCues::GetCue(const TString& Cue) // FUNCTION: SHH 0x10437b80
+inline TString TGlobalAudioCues::GetCue(const TString& Cue) // FUNCTION: SHH 0x10437b80 // STUB: SHH360 0x8249b058
 {
 	for (int i = 0; i < m_GlobalSounds.Length(); i++)
 	{

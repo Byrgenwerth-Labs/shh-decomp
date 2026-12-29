@@ -27,7 +27,7 @@ enum { NUM_QUADS_PER_NODE = 5000 };
 
 
 
-inline unsigned int extractNumFaces(TVectorP* v) // FUNCTION: SHH 0x10092cd0
+inline unsigned int extractNumFaces(TVectorP* v) // FUNCTION: SHH 0x10092cd0 // FUNCTION: SHH360 0x827c5af0
 {
 	FloatInt fi;
 	unsigned int ret;
@@ -82,7 +82,7 @@ struct TQuadTree
 	static void GetQuadCenter(TVector* pos, TVector& center);
 };
 
-inline TQuadTree::TQuadTree() // FUNCTION: SHH 0x10093d70
+inline TQuadTree::TQuadTree() // FUNCTION: SHH 0x10093d70 // FUNCTION: SHH360 0x827c6440
 {
 	m_Flags = 0;
 	m_Polys = 0;
@@ -94,7 +94,7 @@ inline TQuadTree::TQuadTree() // FUNCTION: SHH 0x10093d70
 
 }
 
-inline TQuadTree::~TQuadTree() // FUNCTION: SHH 0x10092d60
+inline TQuadTree::~TQuadTree() // FUNCTION: SHH 0x10092d60 // FUNCTION: SHH360 0x827c5b78
 {
 	if (!(m_Flags & e_DoNotDelete) && m_DataPointer)
 	{
@@ -103,7 +103,7 @@ inline TQuadTree::~TQuadTree() // FUNCTION: SHH 0x10092d60
 	}
 }
 
-inline void TQuadTree::ClearNode() // FUNCTION: SHH 0x10093e10
+inline void TQuadTree::ClearNode() // FUNCTION: SHH 0x10093e10 // FUNCTION: SHH360 0x827c64c8
 {
 	for (unsigned int i = 0; i < sizeof(m_Nodes) / sizeof(*m_Nodes); ++i)
 	{
@@ -116,7 +116,7 @@ inline void TQuadTree::ClearNode() // FUNCTION: SHH 0x10093e10
 	}
 }
 
-inline int TQuadTree::CreateNode(int level, int max_level) // FUNCTION: SHH 0x10093e90
+inline int TQuadTree::CreateNode(int level, int max_level) // FUNCTION: SHH 0x10093e90 // FUNCTION: SHH360 0x827c6548
 {
 	TBoundBox boxes[4];
 	int count = 0;
@@ -144,7 +144,7 @@ inline int TQuadTree::CreateNode(int level, int max_level) // FUNCTION: SHH 0x10
 	return count;
 }
 
-inline void TQuadTree::RemoveEmptyNodes(TQuadTree* node) // FUNCTION: SHH 0x10094130
+inline void TQuadTree::RemoveEmptyNodes(TQuadTree* node) // FUNCTION: SHH 0x10094130 // FUNCTION: SHH360 0x827c6780
 {
 	if (node)
 	{
@@ -165,7 +165,7 @@ inline void TQuadTree::RemoveEmptyNodes(TQuadTree* node) // FUNCTION: SHH 0x1009
 	}
 }
 
-inline void TQuadTree::CalculateNodesPolys(TQuadTree* node) // FUNCTION: SHH 0x10092d90
+inline void TQuadTree::CalculateNodesPolys(TQuadTree* node) // FUNCTION: SHH 0x10092d90 // FUNCTION: SHH360 0x827c5bc8
 {
 	unsigned int nPolys = 0;
 	if (node->m_Type != LEAF_NODE)
@@ -183,7 +183,7 @@ inline void TQuadTree::CalculateNodesPolys(TQuadTree* node) // FUNCTION: SHH 0x1
 	}
 }
 
-inline void TQuadTree::RecalculateNodesBBox(TQuadTree* node) // FUNCTION: SHH 0x100941c0
+inline void TQuadTree::RecalculateNodesBBox(TQuadTree* node) // FUNCTION: SHH 0x100941c0 // FUNCTION: SHH360 0x827c6818
 {
 	unsigned int count = 0;
 	TBoundBox boxes[4];

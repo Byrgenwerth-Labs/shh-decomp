@@ -25,8 +25,8 @@ struct TCamComCombatSHV : public TCameraControlComponentBase /* +0x0 */, public 
 
 
 
-	RTTI_DECLARE(TCamComCombatSHV, TCameraControlComponentBase) // FUNCTION: SHH 0x10d17bf0 // FUNCTION: SHH 0x10d17c20 // FUNCTION: SHH 0x10d17ca0 // FUNCTION: SHH 0x10d17cd0 // shv_camcomcombatshv.h:28
-    CAMERA_COMPONENT_XML_DECLARE("ComponentCombatSHV_012908") // override, shv_camcomcombatshv.h:29 // FUNCTION: SHH 0x10d17cf0
+	RTTI_DECLARE(TCamComCombatSHV, TCameraControlComponentBase) // FUNCTION: SHH 0x10d17bf0 // FUNCTION: SHH 0x10d17c20 // FUNCTION: SHH 0x10d17ca0 // FUNCTION: SHH 0x10d17cd0 // shv_camcomcombatshv.h:28 // FUNCTION: SHH360 0x82a6fc38 // FUNCTION: SHH360 0x82a6fc70 // FUNCTION: SHH360 0x82a6fd00 // FUNCTION: SHH360 0x82a6fbd8
+    CAMERA_COMPONENT_XML_DECLARE("ComponentCombatSHV_012908") // override, shv_camcomcombatshv.h:29 // FUNCTION: SHH 0x10d17cf0 // FUNCTION: SHH360 0x82a6fbe8
     struct TSHVCamComCombatWaypoint {
         TIDString m_name; /* +0x000 */
         TVector m_offset; /* +0x010 */ // check alignment
@@ -213,7 +213,7 @@ public:
 
 
 
-    virtual int GetComponentId() const { return 0x1a; } // override, shv_camcomcombatshv.h:216 // FUNCTION: SHH 0x10d17d10
+    virtual int GetComponentId() const { return 0x1a; } // override, shv_camcomcombatshv.h:216 // FUNCTION: SHH 0x10d17d10 // FUNCTION: SHH360 0x82a6fbf8
     virtual void Trigger(); // override, shv_camcomcombatshv.cpp:898
     virtual void ReceiveMessage(int MessageId, TScriptMessage* pScriptMessage); // override, shv_camcomcombatshv.cpp:652
 protected:

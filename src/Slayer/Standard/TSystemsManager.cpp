@@ -17,7 +17,7 @@ struct TSystemsManagerData
 	int m_nInitCount;
 	int m_nRefCount;
 };
-void TSystemsManagerData::InitSystemManager() // FUNCTION: SHH 0x101076e0
+void TSystemsManagerData::InitSystemManager() // FUNCTION: SHH 0x101076e0 // FUNCTION: SHH360 0x82c4f2c8
 {
 	if (m_nRefCount == 0)
 	{
@@ -30,7 +30,7 @@ void TSystemsManagerData::InitSystemManager() // FUNCTION: SHH 0x101076e0
 
 }
 
-void TSystemsManagerData::DeinitSystemManager() // FUNCTION: SHH 0x101077c0
+void TSystemsManagerData::DeinitSystemManager() // FUNCTION: SHH 0x101077c0 // FUNCTION: SHH360 0x82c4faf0
 {
 	--m_nRefCount;
 
@@ -84,7 +84,7 @@ inline void TSystemsManagerData::AddItem(TSystemsManagerItemBase* pItemBase)
 	}
 }
 
-void TSystemsManagerData::InitItem(TSystemsManagerItemBase* pItemBase) // FUNCTION: SHH 0x10107740
+void TSystemsManagerData::InitItem(TSystemsManagerItemBase* pItemBase) // FUNCTION: SHH 0x10107740 // FUNCTION: SHH360 0x82c4f058
 {
 	if (pItemBase->m_nInitIndex == -1)
 	{
@@ -136,12 +136,12 @@ inline void TSystemsManagerData::DeinitItem(TSystemsManagerItemBase* pItemBase)
 }
 
 TSystemsManagerItemBase::TSystemsManagerItemBase(ESystemManagerType eSystemManagerType)
-	: m_eSystemManagerType(eSystemManagerType), m_pNext(0), m_nInitIndex(-1) // FUNCTION: SHH 0x10107390
+	: m_eSystemManagerType(eSystemManagerType), m_pNext(0), m_nInitIndex(-1) // FUNCTION: SHH 0x10107390 // FUNCTION: SHH360 0x82c4f8b0
 {
 	TSystemsManager::AddItem(this);
 }
 
-TSystemsManagerItemBase::~TSystemsManagerItemBase() // FUNCTION: SHH 0x101073e0
+TSystemsManagerItemBase::~TSystemsManagerItemBase() // FUNCTION: SHH 0x101073e0 // FUNCTION: SHH360 0x82c4f930
 {
 	TSystemsManager::RemoveItem(this);
 }
@@ -151,7 +151,7 @@ TSystemsManagerItemBase::~TSystemsManagerItemBase() // FUNCTION: SHH 0x101073e0
 
 
 
-void TSystemsManager::InitSystemManager(ESystemManagerType eSystemManagerType) // FUNCTION: SHH 0x10107400
+void TSystemsManager::InitSystemManager(ESystemManagerType eSystemManagerType) // FUNCTION: SHH 0x10107400 // FUNCTION: SHH360 0x82c4f418
 {
 	for (int i = esmtBegin; i <= eSystemManagerType; ++i)
 	{
@@ -159,7 +159,7 @@ void TSystemsManager::InitSystemManager(ESystemManagerType eSystemManagerType) /
 	}
 }
 
-void TSystemsManager::DeinitSystemManager(ESystemManagerType eSystemManagerType) // FUNCTION: SHH 0x10107440
+void TSystemsManager::DeinitSystemManager(ESystemManagerType eSystemManagerType) // FUNCTION: SHH 0x10107440 // FUNCTION: SHH360 0x82c4fcd8
 {
 	for (int i = eSystemManagerType; i >= esmtBegin; --i)
 	{
@@ -167,28 +167,28 @@ void TSystemsManager::DeinitSystemManager(ESystemManagerType eSystemManagerType)
 	}
 }
 
-void TSystemsManager::InitItem(TSystemsManagerItemBase* pItemBase) // FUNCTION: SHH 0x10107480
+void TSystemsManager::InitItem(TSystemsManagerItemBase* pItemBase) // FUNCTION: SHH 0x10107480 // FUNCTION: SHH360 0x82c4f4d0
 {
 	GetSystemsManagerData(pItemBase->m_eSystemManagerType).InitItem(pItemBase);
 }
 
-void TSystemsManager::DeinitItem(TSystemsManagerItemBase* pItemBase) // FUNCTION: SHH 0x101074b0
+void TSystemsManager::DeinitItem(TSystemsManagerItemBase* pItemBase) // FUNCTION: SHH 0x101074b0 // FUNCTION: SHH360 0x82c4f500
 {
 	GetSystemsManagerData(pItemBase->m_eSystemManagerType).DeinitItem(pItemBase);
 }
 
-void TSystemsManager::AddItem(TSystemsManagerItemBase* pThis) // FUNCTION: SHH 0x10107510
+void TSystemsManager::AddItem(TSystemsManagerItemBase* pThis) // FUNCTION: SHH 0x10107510 // FUNCTION: SHH360 0x82c4f560
 {
 	GetSystemsManagerData(pThis->m_eSystemManagerType).AddItem(pThis);
 }
 
-void TSystemsManager::RemoveItem(TSystemsManagerItemBase* pThis) // FUNCTION: SHH 0x10107560
+void TSystemsManager::RemoveItem(TSystemsManagerItemBase* pThis) // FUNCTION: SHH 0x10107560 // FUNCTION: SHH360 0x82c4f5b8
 {
 	GetSystemsManagerData(pThis->m_eSystemManagerType).RemoveItem(pThis);
 }
 
 
-TSystemsManagerData& TSystemsManager::GetSystemsManagerData(ESystemManagerType eSystemManagerType) // FUNCTION: SHH 0x10107580
+TSystemsManagerData& TSystemsManager::GetSystemsManagerData(ESystemManagerType eSystemManagerType) // FUNCTION: SHH 0x10107580 // FUNCTION: SHH360 0x82c4f338
 {
 	static TSystemsManagerData aSystemsManagerData[esmtTotal];
 	return aSystemsManagerData[eSystemManagerType];
@@ -196,16 +196,16 @@ TSystemsManagerData& TSystemsManager::GetSystemsManagerData(ESystemManagerType e
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x101076a0 ??_ETSystemsManagerItemBase@@MAEPAXI@Z
-// FUNCTION: SHH 0x10107ca0 ??_E?$TArray@PAUTSystemsManagerItemBase@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x101076a0 ??_ETSystemsManagerItemBase@@MAEPAXI@Z // FUNCTION: SHH360 0x82c4f9f0
+// FUNCTION: SHH 0x10107ca0 ??_E?$TArray@PAUTSystemsManagerItemBase@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82c4f6a0
 
-// FUNCTION: SHH 0x10107930 ??0?$TArray@PAUTSystemsManagerItemBase@@@@QAE@XZ
-// FUNCTION: SHH 0x101079b0 ??1?$TArray@PAUTSystemsManagerItemBase@@@@UAE@XZ
-// FUNCTION: SHH 0x10107aa0 ?OnHeapSwitch@?$TArray@PAUTSystemsManagerItemBase@@@@UAEXXZ
-// FUNCTION: SHH 0x10107ae0 ?OnHeapReset@?$TArray@PAUTSystemsManagerItemBase@@@@UAEXXZ
-// FUNCTION: SHH 0x10107ba0 ?SetLength@?$TArray@PAUTSystemsManagerItemBase@@@@QAEXHABQAUTSystemsManagerItemBase@@@Z
-// FUNCTION: SHH 0x10107ce0 ?At@?$TArray@PAUTSystemsManagerItemBase@@@@QAEAAPAUTSystemsManagerItemBase@@H@Z
-// FUNCTION: SHH 0x10107dd0 ?Erase@?$TArray@PAUTSystemsManagerItemBase@@@@QAEXPAPAUTSystemsManagerItemBase@@0@Z
-// FUNCTION: SHH 0x10107eb0 ?Expand@?$TArray@PAUTSystemsManagerItemBase@@@@AAEXH@Z
-// FUNCTION: SHH 0x10107f50 ?SetAllocLength@?$TArray@PAUTSystemsManagerItemBase@@@@QAEXH@Z
-// FUNCTION: SHH 0x10108100 ?Allocate@?$TArray@PAUTSystemsManagerItemBase@@@@CAPAPAUTSystemsManagerItemBase@@H@Z
+// FUNCTION: SHH 0x10107930 ??0?$TArray@PAUTSystemsManagerItemBase@@@@QAE@XZ // FUNCTION: SHH360 0x82c4f128
+// FUNCTION: SHH 0x101079b0 ??1?$TArray@PAUTSystemsManagerItemBase@@@@UAE@XZ // FUNCTION: SHH360 0x82c4f5c0
+// FUNCTION: SHH 0x10107aa0 ?OnHeapSwitch@?$TArray@PAUTSystemsManagerItemBase@@@@UAEXXZ // FUNCTION: SHH360 0x82c4f180
+// FUNCTION: SHH 0x10107ae0 ?OnHeapReset@?$TArray@PAUTSystemsManagerItemBase@@@@UAEXXZ // FUNCTION: SHH360 0x82c4f638
+// FUNCTION: SHH 0x10107ba0 ?SetLength@?$TArray@PAUTSystemsManagerItemBase@@@@QAEXHABQAUTSystemsManagerItemBase@@@Z // FUNCTION: SHH360 0x82c4fa48
+// FUNCTION: SHH 0x10107ce0 ?At@?$TArray@PAUTSystemsManagerItemBase@@@@QAEAAPAUTSystemsManagerItemBase@@H@Z // FUNCTION: SHH360 0x82c4f1c8
+// FUNCTION: SHH 0x10107dd0 ?Erase@?$TArray@PAUTSystemsManagerItemBase@@@@QAEXPAPAUTSystemsManagerItemBase@@0@Z // FUNCTION: SHH360 0x82c4f6f0
+// FUNCTION: SHH 0x10107eb0 ?Expand@?$TArray@PAUTSystemsManagerItemBase@@@@AAEXH@Z // STUB: SHH360 0x82c4f948
+// FUNCTION: SHH 0x10107f50 ?SetAllocLength@?$TArray@PAUTSystemsManagerItemBase@@@@QAEXH@Z // FUNCTION: SHH360 0x82c4f798
+// FUNCTION: SHH 0x10108100 ?Allocate@?$TArray@PAUTSystemsManagerItemBase@@@@CAPAPAUTSystemsManagerItemBase@@H@Z // FUNCTION: SHH360 0x82c4f258

@@ -33,12 +33,12 @@
 
 
 
-TAIActionTargetSquadEnemy::TAIActionTargetSquadEnemy() : m_bRecordFirstThreat(false) // FUNCTION: SHH 0x10682b60
+TAIActionTargetSquadEnemy::TAIActionTargetSquadEnemy() : m_bRecordFirstThreat(false) // FUNCTION: SHH 0x10682b60 // FUNCTION: SHH360 0x8262ffe8
 {
 
 }
 
-TAIActionTargetSquadEnemy::~TAIActionTargetSquadEnemy() // FUNCTION: SHH 0x10682b90
+TAIActionTargetSquadEnemy::~TAIActionTargetSquadEnemy() // FUNCTION: SHH 0x10682b90 // FUNCTION: SHH360 0x82630030
 {
 
 }
@@ -51,7 +51,7 @@ TAIActionTargetSquadEnemy::~TAIActionTargetSquadEnemy() // FUNCTION: SHH 0x10682
 
 
 
-bool TAIActionTargetSquadEnemy::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10682bb0
+bool TAIActionTargetSquadEnemy::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10682bb0 // FUNCTION: SHH360 0x82630040
 {
 
 
@@ -79,7 +79,7 @@ bool TAIActionTargetSquadEnemy::ValidateContextPreconditions(TAI* pAI, TAIWorldS
 
 
 
-void TAIActionTargetSquadEnemy::ActivateAction(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x10682bf0
+void TAIActionTargetSquadEnemy::ActivateAction(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x10682bf0 // FUNCTION: SHH360 0x82630308
 {
 
 
@@ -122,7 +122,7 @@ void TAIActionTargetSquadEnemy::ActivateAction(TAI* pAI, TAIWorldState& worldSta
 
 
 
-TAIWMFact* TAIActionTargetSquadEnemy::FindSquadTarget(TAI* pAI) // FUNCTION: SHH 0x10682c90
+TAIWMFact* TAIActionTargetSquadEnemy::FindSquadTarget(TAI* pAI) // FUNCTION: SHH 0x10682c90 // FUNCTION: SHH360 0x82630390
 {
 
 
@@ -177,7 +177,7 @@ TAIWMFact* TAIActionTargetSquadEnemy::FindSquadTarget(TAI* pAI) // FUNCTION: SHH
 
 
 
-void TAIActionTargetSquadEnemy::TargetCharacter(TAI* pAI, TAIWMFact* pFact) // FUNCTION: SHH 0x10682f00
+void TAIActionTargetSquadEnemy::TargetCharacter(TAI* pAI, TAIWMFact* pFact) // FUNCTION: SHH 0x10682f00 // FUNCTION: SHH360 0x82630078
 {
 
 
@@ -255,7 +255,7 @@ void TAIActionTargetSquadEnemy::TargetCharacter(TAI* pAI, TAIWMFact* pFact) // F
 
 
 
-bool TAIActionTargetSquadEnemy::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10683300
+bool TAIActionTargetSquadEnemy::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10683300 // FUNCTION: SHH360 0x82630258
 {
 
 
@@ -282,4 +282,4 @@ bool TAIActionTargetSquadEnemy::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1068
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10683540 ??_GTAIActionTargetSquadEnemy@@UAEPAXI@Z
+// FUNCTION: SHH 0x10683540 ??_GTAIActionTargetSquadEnemy@@UAEPAXI@Z // FUNCTION: SHH360 0x826302a8

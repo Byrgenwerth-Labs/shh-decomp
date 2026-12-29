@@ -135,11 +135,11 @@ struct IAIHint : public IEntity /* +0x0 */ {
 	virtual void HandleDeparture(TAI* pAI); // vtbl slot 153, iaihint.cpp:514
 	virtual void HandleUseBegin(TAI* pAI); // vtbl slot 154, iaihint.cpp:395
 	virtual void HandleUseComplete(TAI* pAI); // vtbl slot 155, iaihint.cpp:400
-	virtual bool CanHintMove() { return true; } // vtbl slot 156, iaihint.h:229 // FUNCTION: SHH 0x106b4230
+	virtual bool CanHintMove() { return true; } // vtbl slot 156, iaihint.h:229 // FUNCTION: SHH 0x106b4230 // FUNCTION: SHH360 0x8264f3f0
 	virtual void Tick(const TGTickParams& params); // override, iaihint.cpp:128
 	virtual void RenderDebug(); // vtbl slot 157, iaihint.cpp:925
 	virtual const TVector& GetHintUsePosition(TAI* pAI); // vtbl slot 158, iaihint.cpp:448
-	virtual IAIHint* SelectDelegateHint(TAI* pAI, const TVector* pAttractPos, const TVector* pRepelPos, bool bClaimAutomatically) { return 0; } // vtbl slot 159, iaihint.h:239 // FUNCTION: SHH 0x106b4240
+	virtual IAIHint* SelectDelegateHint(TAI* pAI, const TVector* pAttractPos, const TVector* pRepelPos, bool bClaimAutomatically) { return 0; } // vtbl slot 159, iaihint.h:239 // FUNCTION: SHH 0x106b4240 // FUNCTION: SHH360 0x8264f3f8
 	bool VariableConditionsMet(TAI* pAI); // iaihint.cpp:557
 	bool SatisfiesVariables(TAI* pAI); // iaihint.cpp:580
 	bool DisatisfiesVariables(TAI* pAI); // iaihint.cpp:585

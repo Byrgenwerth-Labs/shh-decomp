@@ -15,7 +15,7 @@ namespace scripting { struct TSequence; }
 
 struct TSequenceControllerItem : public TRTTI, public TControllerItemInterface<TSequenceControllerItem>
 {
-	RTTI_DECLARE(TSequenceControllerItem, TRTTI) // FUNCTION: SHH 0x104f9f30 // FUNCTION: SHH 0x104f9f60 // FUNCTION: SHH 0x104fa000 // FUNCTION: SHH 0x104fa030
+	RTTI_DECLARE(TSequenceControllerItem, TRTTI) // FUNCTION: SHH 0x104f9f30 // FUNCTION: SHH 0x104f9f60 // FUNCTION: SHH 0x104fa000 // FUNCTION: SHH 0x104fa030 // FUNCTION: SHH360 0x8251b050 // FUNCTION: SHH360 0x8251b088 // FUNCTION: SHH360 0x8251b120 // FUNCTION: SHH360 0x8251a7c0
 
 	TString m_CharacterName;
 	TString m_sequenceName;
@@ -24,8 +24,8 @@ struct TSequenceControllerItem : public TRTTI, public TControllerItemInterface<T
 	TSequenceControllerItem(const TString& name);
 	TSequenceControllerItem(const TString& name, const TString& limitToSeq);
 
-	TSequenceControllerItem() {} // FUNCTION: SHH 0x104fa540
-	virtual ~TSequenceControllerItem() {} // FUNCTION: SHH 0x104f9ea0
+	TSequenceControllerItem() {} // FUNCTION: SHH 0x104fa540 // FUNCTION: SHH360 0x8251a770
+	virtual ~TSequenceControllerItem() {} // FUNCTION: SHH 0x104f9ea0 // FUNCTION: SHH360 0x8251a7d0
 	void Prop_Serialize(TScriptDef* pScriptDef);
 	void Update();
 };
@@ -71,7 +71,7 @@ struct TAnimationEvent
 
 struct ITriggerSequence : public IEntity
 {
-	INSTANCE_DECLARE(ITriggerSequence, IEntity, true) // FUNCTION: SHH 0x104f9ca0 // FUNCTION: SHH 0x104f9cd0 // FUNCTION: SHH 0x104f9d60 // FUNCTION: SHH 0x104f9d90 // FUNCTION: SHH 0x104f9db0
+	INSTANCE_DECLARE(ITriggerSequence, IEntity, true) // FUNCTION: SHH 0x104f9ca0 // FUNCTION: SHH 0x104f9cd0 // FUNCTION: SHH 0x104f9d60 // FUNCTION: SHH 0x104f9d90 // FUNCTION: SHH 0x104f9db0 // FUNCTION: SHH360 0x8251c870 // FUNCTION: SHH360 0x8251c8a8 // FUNCTION: SHH360 0x8251c938 // FUNCTION: SHH360 0x8251c858 // FUNCTION: SHH360 0x8251c868
 	static void SortCharList(TArray<const char*>& dList);
 	ITriggerSequence();
 	virtual ~ITriggerSequence();

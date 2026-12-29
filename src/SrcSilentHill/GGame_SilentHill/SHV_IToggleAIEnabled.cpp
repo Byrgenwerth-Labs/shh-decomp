@@ -4,7 +4,7 @@
 #include "ICharacter.h"
 #include "AI.h"
 #include "../../SrcCore/GCore/AIMgr.h"
-INSTANCE_IMPLEMENT(IToggleAIEnabled, IEntity) // FUNCTION: SHH 0x10e34920 // FUNCTION: SHH 0x10e34930 // FUNCTION: SHH 0x10e34940 // FUNCTION: SHH 0x10e34950 // FUNCTION: SHH 0x10e34960
+INSTANCE_IMPLEMENT(IToggleAIEnabled, IEntity) // FUNCTION: SHH 0x10e34920 // FUNCTION: SHH 0x10e34930 // FUNCTION: SHH 0x10e34940 // FUNCTION: SHH 0x10e34950 // FUNCTION: SHH 0x10e34960 // FUNCTION: SHH360 0x82b304b0 // FUNCTION: SHH360 0x82b304c0 // FUNCTION: SHH360 0x82b304d0 // FUNCTION: SHH360 0x82b304d8 // STUB: SHH360 0x82b304e8
 #include "TInstRenderData.h"
 #include "StdMem_Helper.h"
 
@@ -13,12 +13,12 @@ INSTANCE_IMPLEMENT(IToggleAIEnabled, IEntity) // FUNCTION: SHH 0x10e34920 // FUN
 
 
 
-IToggleAIEnabled::IToggleAIEnabled() : m_bAllCharacters(false), m_bAllCharactersLastValue(true), m_bToggled(false) // FUNCTION: SHH 0x10e349a0
+IToggleAIEnabled::IToggleAIEnabled() : m_bAllCharacters(false), m_bAllCharactersLastValue(true), m_bToggled(false) // FUNCTION: SHH 0x10e349a0 // FUNCTION: SHH360 0x82b309a0
 {
 
 }
 
-void IToggleAIEnabled::Prop_Serialize() // FUNCTION: SHH 0x10e34a20
+void IToggleAIEnabled::Prop_Serialize() // FUNCTION: SHH 0x10e34a20 // FUNCTION: SHH360 0x82b30c98
 {
 	Parent::Prop_Serialize();
 
@@ -31,19 +31,19 @@ void IToggleAIEnabled::Prop_Serialize() // FUNCTION: SHH 0x10e34a20
 	GetClassScriptDef()->Prop_AddInstPtrList("Characters to Toggle", m_dCharacters, 0x100, 0, dTypes)->SetHelpText("A list of characters to toggle.");
 }
 
-void IToggleAIEnabled::Trigger() // FUNCTION: SHH 0x10e34b10
+void IToggleAIEnabled::Trigger() // FUNCTION: SHH 0x10e34b10 // FUNCTION: SHH360 0x82b308f0
 {
 	Parent::Trigger();
 	Toggle();
 }
 
-void IToggleAIEnabled::UnTrigger() // FUNCTION: SHH 0x10e34b30
+void IToggleAIEnabled::UnTrigger() // FUNCTION: SHH 0x10e34b30 // FUNCTION: SHH360 0x82b30928
 {
 	Parent::UnTrigger();
 	Toggle();
 }
 
-void IToggleAIEnabled::InitInLevel() // FUNCTION: SHH 0x10e34b50
+void IToggleAIEnabled::InitInLevel() // FUNCTION: SHH 0x10e34b50 // FUNCTION: SHH360 0x82b30960
 {
 	Parent::InitInLevel();
 	if (m_bToggled)
@@ -51,7 +51,7 @@ void IToggleAIEnabled::InitInLevel() // FUNCTION: SHH 0x10e34b50
 
 }
 
-void IToggleAIEnabled::Toggle() // FUNCTION: SHH 0x10e34b80
+void IToggleAIEnabled::Toggle() // FUNCTION: SHH 0x10e34b80 // FUNCTION: SHH360 0x82b30798
 {
 	m_bToggled = !m_bToggled;
 
@@ -85,7 +85,7 @@ void IToggleAIEnabled::Toggle() // FUNCTION: SHH 0x10e34b80
 	}
 }
 
-bool IToggleAIEnabled::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e34cd0
+bool IToggleAIEnabled::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e34cd0 // FUNCTION: SHH360 0x82b30518
 {
 	if (!Parent::SerializePersistentData(aArchive))
 		return false;
@@ -116,8 +116,8 @@ return "toggleai";
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10e351b0 ??_EIToggleAIEnabled@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e35590 ??_E?$TScriptDefTemplate@UIToggleAIEnabled@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e35240 ?CreateInstance@?$TScriptDefTemplate@UIToggleAIEnabled@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10e353c0 ?GetTypeInfo@?$TScriptDefTemplate@UIToggleAIEnabled@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e353f0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIToggleAIEnabled@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10e351b0 ??_EIToggleAIEnabled@@UAEPAXI@Z // FUNCTION: SHH360 0x82b30c38
+// FUNCTION: SHH 0x10e35590 ??_E?$TScriptDefTemplate@UIToggleAIEnabled@@@@UAEPAXI@Z // STUB: SHH360 0x82b306b8
+// FUNCTION: SHH 0x10e35240 ?CreateInstance@?$TScriptDefTemplate@UIToggleAIEnabled@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b305e0
+// FUNCTION: SHH 0x10e353c0 ?GetTypeInfo@?$TScriptDefTemplate@UIToggleAIEnabled@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b30760
+// FUNCTION: SHH 0x10e353f0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIToggleAIEnabled@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b30b40

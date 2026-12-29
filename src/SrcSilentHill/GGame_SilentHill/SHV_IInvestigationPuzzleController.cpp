@@ -46,25 +46,25 @@ bool IInvestigationPuzzleController::m_bDrawDebug = false;
 
 
 
-IInvestigationPuzzleController::~IInvestigationPuzzleController() // FUNCTION: SHH 0x10e9f760
+IInvestigationPuzzleController::~IInvestigationPuzzleController() // FUNCTION: SHH 0x10e9f760 // STUB: SHH360 0x82b7c360
 {
 	delete m_pXMLData;
 	m_pXMLData = 0;
 }
 
-void IInvestigationPuzzleController::Reset() // FUNCTION: SHH 0x10e9f8d0
+void IInvestigationPuzzleController::Reset() // FUNCTION: SHH 0x10e9f8d0 // FUNCTION: SHH360 0x82b7c408
 {
 	m_dSelectedFPList.Clear();
 }
 
-void IInvestigationPuzzleController::SendActivateFPTriggers() // FUNCTION: SHH 0x10e9f8f0
+void IInvestigationPuzzleController::SendActivateFPTriggers() // FUNCTION: SHH 0x10e9f8f0 // FUNCTION: SHH360 0x82b7b2b0
 {
 
 	for (int i = 0; i < m_dSuccessActivateFPList.Length(); ++i)
 		m_dSuccessActivateFPList.At(i)->Activate();
 }
 
-void IInvestigationPuzzleController::SendDeactivateFPTriggers() // FUNCTION: SHH 0x10e9f950
+void IInvestigationPuzzleController::SendDeactivateFPTriggers() // FUNCTION: SHH 0x10e9f950 // FUNCTION: SHH360 0x82b7b368
 {
 
 	for (int i = 0; i < m_dSuccessDeactivateFPList.Length(); ++i)
@@ -79,14 +79,14 @@ void IInvestigationPuzzleController::SendDeactivateFPTriggers() // FUNCTION: SHH
 		m_dPuzzleFPList.At(i)->Deactivate();
 	}
 }
-void IInvestigationPuzzleController::SendSuccessTriggers() // FUNCTION: SHH 0x10e9fa10
+void IInvestigationPuzzleController::SendSuccessTriggers() // FUNCTION: SHH 0x10e9fa10 // FUNCTION: SHH360 0x82b7b4a0
 {
 
 	for (int i = 0; i < m_dSuccessTriggerList.Length(); ++i)
 		SendTrigger(m_dSuccessTriggerList.At(i).GetPtr(), false);
 }
 
-void IInvestigationPuzzleController::SendAllTriggers() // FUNCTION: SHH 0x10e9fa90
+void IInvestigationPuzzleController::SendAllTriggers() // FUNCTION: SHH 0x10e9fa90 // STUB: SHH360 0x82b7a550
 {
 
 
@@ -180,7 +180,7 @@ int IInvestigationPuzzleController::SlayEd_Tick(float elapsed) // FUNCTION: SHH 
 	return IEntity::SlayEd_Tick(elapsed);
 }
 
-void IInvestigationPuzzleController::Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigidBodies) // FUNCTION: SHH 0x10ea0a10
+void IInvestigationPuzzleController::Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigidBodies) // FUNCTION: SHH 0x10ea0a10 // STUB: SHH360 0x82b7a5b0
 {
 
 
@@ -189,7 +189,7 @@ void IInvestigationPuzzleController::Mtx_SetWorld(const TMatrix4& input, bool bU
 	IObject::Mtx_SetWorld(input, bUpdateRigidBodies);
 	UpdateFPLocations(input);
 }
-void IInvestigationPuzzleController::SelectFocusPoint(IInstancePtr<IInvestigationFocusPoint> pFP) // FUNCTION: SHH 0x10ea0a60
+void IInvestigationPuzzleController::SelectFocusPoint(IInstancePtr<IInvestigationFocusPoint> pFP) // FUNCTION: SHH 0x10ea0a60 // STUB: SHH360 0x82b7d768
 {
 	if (pFP->IsPuzzle())
 		m_dSelectedFPList.Add(pFP);
@@ -201,17 +201,17 @@ void IInvestigationPuzzleController::SelectFocusPoint(IInstancePtr<IInvestigatio
 	}
 }
 
-void IInvestigationPuzzleController::PerformSelectionAction() // FUNCTION: SHH 0x10ea0b10
+void IInvestigationPuzzleController::PerformSelectionAction() // FUNCTION: SHH 0x10ea0b10 // FUNCTION: SHH360 0x82b7a600
 {
 }
 
 
-void IInvestigationPuzzleController::DisplaySelection() // FUNCTION: SHH 0x10ea0b20
+void IInvestigationPuzzleController::DisplaySelection() // FUNCTION: SHH 0x10ea0b20 // FUNCTION: SHH360 0x82b7a608
 {
 }
 
 
-bool IInvestigationPuzzleController::IsSolved() // FUNCTION: SHH 0x10ea0b30
+bool IInvestigationPuzzleController::IsSolved() // FUNCTION: SHH 0x10ea0b30 // STUB: SHH360 0x82b7a610
 {
 	if (m_bSolved)
 		return true;
@@ -221,7 +221,7 @@ bool IInvestigationPuzzleController::IsSolved() // FUNCTION: SHH 0x10ea0b30
 }
 
 
-bool IInvestigationPuzzleController::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10ea0b70
+bool IInvestigationPuzzleController::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10ea0b70 // STUB: SHH360 0x82b7b570
 {
 	if (m_pInvestigation->GetActiveFocusPoint())
 	{
@@ -234,7 +234,7 @@ bool IInvestigationPuzzleController::ProcessState(TInvestigationInputEnum input,
 	}
 }
 
-void IInvestigationPuzzleController::Prop_Serialize() // FUNCTION: SHH 0x10ea0c00
+void IInvestigationPuzzleController::Prop_Serialize() // FUNCTION: SHH 0x10ea0c00 // STUB: SHH360 0x82b7d808
 {
 	IObject::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddInstPtr("Investigation", m_pInvestigation, 6);
@@ -254,8 +254,8 @@ void IInvestigationPuzzleController::Prop_Serialize() // FUNCTION: SHH 0x10ea0c0
 
 
 
-INSTANCE_IMPLEMENT(IInvestigationPuzzleController, IEntity) // FUNCTION: SHH 0x10ea0e80 // FUNCTION: SHH 0x10ea0e90 // FUNCTION: SHH 0x10ea0ea0 // FUNCTION: SHH 0x10ea0eb0 // FUNCTION: SHH 0x10ea0ec0
-void IInvestigationPuzzleController::SetFocusPoints(const TArray<IInstancePtr<IInvestigationFocusPoint> >& dPuzzleFPList) // FUNCTION: SHH 0x10ea0f00
+INSTANCE_IMPLEMENT(IInvestigationPuzzleController, IEntity) // FUNCTION: SHH 0x10ea0e80 // FUNCTION: SHH 0x10ea0e90 // FUNCTION: SHH 0x10ea0ea0 // FUNCTION: SHH 0x10ea0eb0 // FUNCTION: SHH 0x10ea0ec0 // FUNCTION: SHH360 0x82b7a640 // FUNCTION: SHH360 0x82b7a650 // FUNCTION: SHH360 0x82b7a660 // FUNCTION: SHH360 0x82b7a668 // STUB: SHH360 0x82b7a678
+void IInvestigationPuzzleController::SetFocusPoints(const TArray<IInstancePtr<IInvestigationFocusPoint> >& dPuzzleFPList) // FUNCTION: SHH 0x10ea0f00 // FUNCTION: SHH360 0x82b7da38
 {
 	m_dPuzzleFPList.Clear();
 	for (int i = dPuzzleFPList.Length() - 1; i >= 0; --i)
@@ -267,7 +267,7 @@ void IInvestigationPuzzleController::SetFocusPoints(const TArray<IInstancePtr<II
 	}
 }
 
-void IInvestigationPuzzleController::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ea0fb0
+void IInvestigationPuzzleController::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ea0fb0 // STUB: SHH360 0x82b7d090
 {
 	ProcessMeshMovement(params.elapsed);
 	ProcessMeshFade(params.elapsed);
@@ -299,7 +299,7 @@ void IInvestigationPuzzleController::Tick(const TGTickParams& params) // FUNCTIO
 	}
 }
 
-void IInvestigationPuzzleController::PreCache() // FUNCTION: SHH 0x10ea10d0
+void IInvestigationPuzzleController::PreCache() // FUNCTION: SHH 0x10ea10d0 // STUB: SHH360 0x82b7a6a8
 {
 	if (TGO::RunningEditor())
 		return;
@@ -332,14 +332,14 @@ void IInvestigationPuzzleController::PreCache() // FUNCTION: SHH 0x10ea10d0
 
 
 
-void IInvestigationPuzzleController::LoadXML() // FUNCTION: SHH 0x10ea1230
+void IInvestigationPuzzleController::LoadXML() // FUNCTION: SHH 0x10ea1230 // FUNCTION: SHH360 0x82b7e890
 {
 	TFileName fileName(m_puzzleXMLFile);
 	if (!m_puzzleXMLFile.IsEmpty())
 		m_bPuzzleValid = TXMLDataLoader::XML_Deserialize("Puzzle", *m_pXMLData, fileName, true);
 }
 
-bool IInvestigationPuzzleController::ValidateXML() // FUNCTION: SHH 0x10ea12f0
+bool IInvestigationPuzzleController::ValidateXML() // FUNCTION: SHH 0x10ea12f0 // FUNCTION: SHH360 0x82b7a7e0
 {
 	if (!m_pXMLData)
 		return true;
@@ -352,17 +352,17 @@ bool IInvestigationPuzzleController::ValidateXML() // FUNCTION: SHH 0x10ea12f0
 	return m_bPuzzleValid;
 }
 
-void IInvestigationPuzzleController::PreCacheDataFromXML() // FUNCTION: SHH 0x10ea13b0
+void IInvestigationPuzzleController::PreCacheDataFromXML() // FUNCTION: SHH 0x10ea13b0 // FUNCTION: SHH360 0x82b7a868
 {
 	m_pXMLData->PreCacheDataFromXML();
 }
 
-void IInvestigationPuzzleController::CreateXMLAssets() // FUNCTION: SHH 0x10ea13e0
+void IInvestigationPuzzleController::CreateXMLAssets() // FUNCTION: SHH 0x10ea13e0 // FUNCTION: SHH360 0x82b7a880
 {
 	m_pXMLData->CreateXMLAssets();
 }
 
-bool IInvestigationPuzzleController::Init() // FUNCTION: SHH 0x10ea1410
+bool IInvestigationPuzzleController::Init() // FUNCTION: SHH 0x10ea1410 // STUB: SHH360 0x82b7b5f8
 {
 	if (!m_bPuzzleValid)
 		LoadXML();
@@ -418,7 +418,7 @@ bool IInvestigationPuzzleController::Init() // FUNCTION: SHH 0x10ea1410
 }
 
 
-void IInvestigationPuzzleController::Start() // FUNCTION: SHH 0x10ea16f0
+void IInvestigationPuzzleController::Start() // FUNCTION: SHH 0x10ea16f0 // FUNCTION: SHH360 0x82b7a898
 {
 	if (!m_bTickAlways)
 	{
@@ -428,7 +428,7 @@ void IInvestigationPuzzleController::Start() // FUNCTION: SHH 0x10ea16f0
 
 
 
-void IInvestigationPuzzleController::End() // FUNCTION: SHH 0x10ea1720
+void IInvestigationPuzzleController::End() // FUNCTION: SHH 0x10ea1720 // FUNCTION: SHH360 0x82b7a8b8
 {
 	if (!m_bTickAlways)
 	{
@@ -437,7 +437,7 @@ void IInvestigationPuzzleController::End() // FUNCTION: SHH 0x10ea1720
 }
 
 
-bool IInvestigationPuzzleController::IsThisControllerActive() // FUNCTION: SHH 0x10ea1750
+bool IInvestigationPuzzleController::IsThisControllerActive() // FUNCTION: SHH 0x10ea1750 // FUNCTION: SHH360 0x82b7afd0
 {
 	if (!IInvestigation::GetActiveInvestigation())
 		return false;
@@ -452,7 +452,7 @@ bool IInvestigationPuzzleController::IsThisControllerActive() // FUNCTION: SHH 0
 }
 
 
-bool IInvestigationPuzzleController::ProcessInterrupt() // FUNCTION: SHH 0x10ea17b0
+bool IInvestigationPuzzleController::ProcessInterrupt() // FUNCTION: SHH 0x10ea17b0 // STUB: SHH360 0x82b7a8d8
 {
 	bool bPlayerDying = TGO::GetPlayer()->IsDeathInitiated(); // the original reads it and never uses it
 
@@ -462,7 +462,7 @@ bool IInvestigationPuzzleController::ProcessInterrupt() // FUNCTION: SHH 0x10ea1
 	return true;
 }
 
-void IInvestigationPuzzleController::InitInLevel() // FUNCTION: SHH 0x10ea1800
+void IInvestigationPuzzleController::InitInLevel() // FUNCTION: SHH 0x10ea1800 // STUB: SHH360 0x82b7b808
 {
 	IObject::InitInLevel();
 
@@ -481,7 +481,7 @@ void IInvestigationPuzzleController::InitInLevel() // FUNCTION: SHH 0x10ea1800
 	}
 }
 
-void IInvestigationPuzzleController::MoveMesh(TGMMesh* pMesh, const TMatrix4& from, const TMatrix4& to, float moveTime) // FUNCTION: SHH 0x10ea18b0
+void IInvestigationPuzzleController::MoveMesh(TGMMesh* pMesh, const TMatrix4& from, const TMatrix4& to, float moveTime) // FUNCTION: SHH 0x10ea18b0 // STUB: SHH360 0x82b7dfd8
 {
 	TMeshMovementData newData;
 
@@ -493,7 +493,7 @@ void IInvestigationPuzzleController::MoveMesh(TGMMesh* pMesh, const TMatrix4& fr
 	newData.m_meshTo = to;
 	m_dMeshMovementData.Add(newData);
 }
-void IInvestigationPuzzleController::ProcessMeshMovement(float elapsed) // FUNCTION: SHH 0x10ea1950
+void IInvestigationPuzzleController::ProcessMeshMovement(float elapsed) // FUNCTION: SHH 0x10ea1950 // FUNCTION: SHH360 0x82b7c450
 {
 	if (m_bMeshMovementPaused)
 		return;
@@ -515,7 +515,7 @@ void IInvestigationPuzzleController::ProcessMeshMovement(float elapsed) // FUNCT
 	}
 }
 
-bool IInvestigationPuzzleController::MeshMoving(TGMMesh* pMesh) // FUNCTION: SHH 0x10ea1b80
+bool IInvestigationPuzzleController::MeshMoving(TGMMesh* pMesh) // FUNCTION: SHH 0x10ea1b80 // FUNCTION: SHH360 0x82b7b8a0
 {
 	for (int i = m_dMeshMovementData.Length() - 1; i >= 0; --i)
 	{
@@ -527,7 +527,7 @@ bool IInvestigationPuzzleController::MeshMoving(TGMMesh* pMesh) // FUNCTION: SHH
 	return false;
 }
 
-void IInvestigationPuzzleController::FadeMesh(TGMMesh* pMesh, bool bFadeOut, float fadeOutTime) // FUNCTION: SHH 0x10ea1be0
+void IInvestigationPuzzleController::FadeMesh(TGMMesh* pMesh, bool bFadeOut, float fadeOutTime) // FUNCTION: SHH 0x10ea1be0 // STUB: SHH360 0x82b7db88
 {
 	TMeshFadeData newData;
 
@@ -539,7 +539,7 @@ void IInvestigationPuzzleController::FadeMesh(TGMMesh* pMesh, bool bFadeOut, flo
 	m_dMeshFadeData.Add(newData);
 }
 
-void IInvestigationPuzzleController::ProcessMeshFade(float elapsed) // FUNCTION: SHH 0x10ea1c60
+void IInvestigationPuzzleController::ProcessMeshFade(float elapsed) // FUNCTION: SHH 0x10ea1c60 // STUB: SHH360 0x82b7c5c8
 {
 	for (int i = m_dMeshFadeData.Length() - 1; i >= 0; --i)
 	{
@@ -584,7 +584,7 @@ void IInvestigationPuzzleController::ProcessMeshFade(float elapsed) // FUNCTION:
 
 
 
-bool IInvestigationPuzzleController::MeshFading(TGMMesh* pMesh) // FUNCTION: SHH 0x10ea22a0
+bool IInvestigationPuzzleController::MeshFading(TGMMesh* pMesh) // FUNCTION: SHH 0x10ea22a0 // FUNCTION: SHH360 0x82b7b968
 {
 	// The original uses the movement list's length to scan the fade list.
 	for (int i = m_dMeshMovementData.Length() - 1; i >= 0; --i)
@@ -597,11 +597,11 @@ bool IInvestigationPuzzleController::MeshFading(TGMMesh* pMesh) // FUNCTION: SHH
 	return false;
 }
 
-void IInvestigationPuzzleController::SetInvestigationObject(IInstancePtr<IInvestigation> pInvestigation) // FUNCTION: SHH 0x10ea2300
+void IInvestigationPuzzleController::SetInvestigationObject(IInstancePtr<IInvestigation> pInvestigation) // FUNCTION: SHH 0x10ea2300 // STUB: SHH360 0x82b7b048
 {
 	m_pInvestigation = pInvestigation;
 }
-bool IInvestigationPuzzleController::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10ea2330
+bool IInvestigationPuzzleController::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10ea2330 // FUNCTION: SHH360 0x82b7a918
 {
 	IObject::SerializePersistentData(aArchive);
 
@@ -622,32 +622,32 @@ void IInvestigationPuzzleController::ConvertToScreenBounds(TBoundBox& bounds, TV
 	max.y = MathMax(p1.y, p2.y);
 }
 
-void TXMLPuzzleControllerData::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10ea2540
+void TXMLPuzzleControllerData::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10ea2540 // FUNCTION: SHH360 0x82b7e090
 {
 	f.XML_Element("puzzles:FocusPointGrid", m_focusPointGrid, 0, "id");
 }
 
-void TXMLPuzzleControllerData::Clear() // FUNCTION: SHH 0x10ea2580
+void TXMLPuzzleControllerData::Clear() // FUNCTION: SHH 0x10ea2580 // FUNCTION: SHH360 0x82b7a978
 {
 	m_focusPointGrid.Clear();
 }
 
-bool TXMLPuzzleControllerData::ValidatePuzzleData() // FUNCTION: SHH 0x10ea25a0
+bool TXMLPuzzleControllerData::ValidatePuzzleData() // FUNCTION: SHH 0x10ea25a0 // FUNCTION: SHH360 0x82b7a980
 {
 	return m_focusPointGrid.ValidateXMLData();
 }
 
-void TXMLPuzzleControllerData::PreCacheDataFromXML() // FUNCTION: SHH 0x10ea25c0
+void TXMLPuzzleControllerData::PreCacheDataFromXML() // FUNCTION: SHH 0x10ea25c0 // FUNCTION: SHH360 0x82b7a988
 {
 }
 
-void TXMLPuzzleControllerData::CreateXMLAssets() // FUNCTION: SHH 0x10ea25d0
+void TXMLPuzzleControllerData::CreateXMLAssets() // FUNCTION: SHH 0x10ea25d0 // FUNCTION: SHH360 0x82b7a990
 {
 	m_focusPointGrid.CreateXMLAssets();
 }
 
 
-void TXMLPuzzleControllerData::DebugRender() // FUNCTION: SHH 0x10ea25f0
+void TXMLPuzzleControllerData::DebugRender() // FUNCTION: SHH 0x10ea25f0 // FUNCTION: SHH360 0x82b7a998
 {
 	m_focusPointGrid.DebugRender();
 }
@@ -665,90 +665,90 @@ void TXMLPuzzleControllerData::SlayEdRender(TArray<TInstRenderData*>& renderData
 
 
 
-bool TXMLPuzzleControllerData::CreateFocusPoints(IInvestigation* pInvestigationObject) // FUNCTION: SHH 0x10ea2630
+bool TXMLPuzzleControllerData::CreateFocusPoints(IInvestigation* pInvestigationObject) // FUNCTION: SHH 0x10ea2630 // STUB: SHH360 0x82b7a9a0
 {
 	ASSERT(pInvestigationObject);
 	return m_focusPointGrid.CreateFocusPoints(m_eFocusPointType, pInvestigationObject);
 }
 
-void TXMLPuzzleControllerData::SetFocusPointParent(IObject* pParent) // FUNCTION: SHH 0x10ea2690
+void TXMLPuzzleControllerData::SetFocusPointParent(IObject* pParent) // FUNCTION: SHH 0x10ea2690 // FUNCTION: SHH360 0x82b7aa08
 {
 	m_focusPointGrid.SetFocusPointParent(pParent);
 }
 
-// FUNCTION: SHH 0x10ea4cf0 ?At@?$TArray@U?$IInstancePtr@UIInvestigationFocusPoint@@@@@@QBEABU?$IInstancePtr@UIInvestigationFocusPoint@@@@H@Z
+// FUNCTION: SHH 0x10ea4cf0 ?At@?$TArray@U?$IInstancePtr@UIInvestigationFocusPoint@@@@@@QBEABU?$IInstancePtr@UIInvestigationFocusPoint@@@@H@Z // FUNCTION: SHH360 0x82b7acc8
 template const IInstancePtr<IInvestigationFocusPoint>& TArray<IInstancePtr<IInvestigationFocusPoint> >::At(int) const;
 
-// FUNCTION: SHH 0x10ea3280 ?Add@?$TArray@UTMeshMovementData@IInvestigationPuzzleController@@@@QAEHABUTMeshMovementData@IInvestigationPuzzleController@@@Z
+// FUNCTION: SHH 0x10ea3280 ?Add@?$TArray@UTMeshMovementData@IInvestigationPuzzleController@@@@QAEHABUTMeshMovementData@IInvestigationPuzzleController@@@Z // FUNCTION: SHH360 0x82b7dbf8
 template int TArray<IInvestigationPuzzleController::TMeshMovementData>::Add(const IInvestigationPuzzleController::TMeshMovementData&);
-// FUNCTION: SHH 0x10ea34d0 ?Remove@?$TArray@UTMeshMovementData@IInvestigationPuzzleController@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10ea34d0 ?Remove@?$TArray@UTMeshMovementData@IInvestigationPuzzleController@@@@QAE_NH@Z // FUNCTION: SHH360 0x82b7be38
 template bool TArray<IInvestigationPuzzleController::TMeshMovementData>::Remove(int);
-// FUNCTION: SHH 0x10ea3540 ?Add@?$TArray@UTMeshFadeData@IInvestigationPuzzleController@@@@QAEHABUTMeshFadeData@IInvestigationPuzzleController@@@Z
+// FUNCTION: SHH 0x10ea3540 ?Add@?$TArray@UTMeshFadeData@IInvestigationPuzzleController@@@@QAEHABUTMeshFadeData@IInvestigationPuzzleController@@@Z // FUNCTION: SHH360 0x82b7d180
 template int TArray<IInvestigationPuzzleController::TMeshFadeData>::Add(const IInvestigationPuzzleController::TMeshFadeData&);
-// FUNCTION: SHH 0x10ea36c0 ?Remove@?$TArray@UTMeshFadeData@IInvestigationPuzzleController@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10ea36c0 ?Remove@?$TArray@UTMeshFadeData@IInvestigationPuzzleController@@@@QAE_NH@Z // FUNCTION: SHH360 0x82b7bea0
 template bool TArray<IInvestigationPuzzleController::TMeshFadeData>::Remove(int);
-// FUNCTION: SHH 0x10ea44f0 ??$Prop_AddInstPtr@UIInvestigation@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIInvestigation@@@@G@Z
+// FUNCTION: SHH 0x10ea44f0 ??$Prop_AddInstPtr@UIInvestigation@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIInvestigation@@@@G@Z // FUNCTION: SHH360 0x82b7d290
 template TProperty* TScriptDef::Prop_AddInstPtr<IInvestigation>(const char*, IInstancePtr<IInvestigation>&, unsigned short);
-// FUNCTION: SHH 0x10ea45b0 ??0TMeshMovementData@IInvestigationPuzzleController@@QAE@ABU01@@Z
-// FUNCTION: SHH 0x10ea4620 ?At@?$TArray@UTMeshMovementData@IInvestigationPuzzleController@@@@QAEAAUTMeshMovementData@IInvestigationPuzzleController@@H@Z
+// FUNCTION: SHH 0x10ea45b0 ??0TMeshMovementData@IInvestigationPuzzleController@@QAE@ABU01@@Z // FUNCTION: SHH360 0x82b7b0a8
+// FUNCTION: SHH 0x10ea4620 ?At@?$TArray@UTMeshMovementData@IInvestigationPuzzleController@@@@QAEAAUTMeshMovementData@IInvestigationPuzzleController@@H@Z // FUNCTION: SHH360 0x82b7abb0
 template IInvestigationPuzzleController::TMeshMovementData& TArray<IInvestigationPuzzleController::TMeshMovementData>::At(int);
-// FUNCTION: SHH 0x10ea4720 ?Erase@?$TArray@UTMeshMovementData@IInvestigationPuzzleController@@@@QAEXPAUTMeshMovementData@IInvestigationPuzzleController@@0@Z
+// FUNCTION: SHH 0x10ea4720 ?Erase@?$TArray@UTMeshMovementData@IInvestigationPuzzleController@@@@QAEXPAUTMeshMovementData@IInvestigationPuzzleController@@0@Z // FUNCTION: SHH360 0x82b7ba28
 template void TArray<IInvestigationPuzzleController::TMeshMovementData>::Erase(IInvestigationPuzzleController::TMeshMovementData*, IInvestigationPuzzleController::TMeshMovementData*);
-// FUNCTION: SHH 0x10ea4840 ?Expand@?$TArray@UTMeshMovementData@IInvestigationPuzzleController@@@@AAEXH@Z
+// FUNCTION: SHH 0x10ea4840 ?Expand@?$TArray@UTMeshMovementData@IInvestigationPuzzleController@@@@AAEXH@Z // STUB: SHH360 0x82b7d338
 template void TArray<IInvestigationPuzzleController::TMeshMovementData>::Expand(int);
-// FUNCTION: SHH 0x10ea48e0 ?MoveToNewBuffer@?$TArray@UTMeshMovementData@IInvestigationPuzzleController@@@@AAEXXZ
+// FUNCTION: SHH 0x10ea48e0 ?MoveToNewBuffer@?$TArray@UTMeshMovementData@IInvestigationPuzzleController@@@@AAEXXZ // FUNCTION: SHH360 0x82b7cc78
 template void TArray<IInvestigationPuzzleController::TMeshMovementData>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10ea4960 ?At@?$TArray@UTMeshFadeData@IInvestigationPuzzleController@@@@QAEAAUTMeshFadeData@IInvestigationPuzzleController@@H@Z
+// FUNCTION: SHH 0x10ea4960 ?At@?$TArray@UTMeshFadeData@IInvestigationPuzzleController@@@@QAEAAUTMeshFadeData@IInvestigationPuzzleController@@H@Z // FUNCTION: SHH360 0x82b7ac40
 template IInvestigationPuzzleController::TMeshFadeData& TArray<IInvestigationPuzzleController::TMeshFadeData>::At(int);
-// FUNCTION: SHH 0x10ea4a50 ?Erase@?$TArray@UTMeshFadeData@IInvestigationPuzzleController@@@@QAEXPAUTMeshFadeData@IInvestigationPuzzleController@@0@Z
+// FUNCTION: SHH 0x10ea4a50 ?Erase@?$TArray@UTMeshFadeData@IInvestigationPuzzleController@@@@QAEXPAUTMeshFadeData@IInvestigationPuzzleController@@0@Z // FUNCTION: SHH360 0x82b7bb00
 template void TArray<IInvestigationPuzzleController::TMeshFadeData>::Erase(IInvestigationPuzzleController::TMeshFadeData*, IInvestigationPuzzleController::TMeshFadeData*);
-// FUNCTION: SHH 0x10ea4b60 ?Expand@?$TArray@UTMeshFadeData@IInvestigationPuzzleController@@@@AAEXH@Z
+// FUNCTION: SHH 0x10ea4b60 ?Expand@?$TArray@UTMeshFadeData@IInvestigationPuzzleController@@@@AAEXH@Z // STUB: SHH360 0x82b7cd18
 template void TArray<IInvestigationPuzzleController::TMeshFadeData>::Expand(int);
-// FUNCTION: SHH 0x10ea4c00 ?MoveToNewBuffer@?$TArray@UTMeshFadeData@IInvestigationPuzzleController@@@@AAEXXZ
+// FUNCTION: SHH 0x10ea4c00 ?MoveToNewBuffer@?$TArray@UTMeshFadeData@IInvestigationPuzzleController@@@@AAEXXZ // FUNCTION: SHH360 0x82b7bf00
 template void TArray<IInvestigationPuzzleController::TMeshFadeData>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10ea5850 ?SetAllocLength@?$TArray@UTMeshMovementData@IInvestigationPuzzleController@@@@QAEXH@Z // Open. The retail template expansion differs in record copy, allocation or cleanup.
+// FUNCTION: SHH 0x10ea5850 ?SetAllocLength@?$TArray@UTMeshMovementData@IInvestigationPuzzleController@@@@QAEXH@Z // Open. The retail template expansion differs in record copy, allocation or cleanup. // FUNCTION: SHH360 0x82b7cdc0
 template void TArray<IInvestigationPuzzleController::TMeshMovementData>::SetAllocLength(int);
-// FUNCTION: SHH 0x10ea5a00 ?Allocate@?$TArray@UTMeshMovementData@IInvestigationPuzzleController@@@@CAPAUTMeshMovementData@IInvestigationPuzzleController@@H@Z
+// FUNCTION: SHH 0x10ea5a00 ?Allocate@?$TArray@UTMeshMovementData@IInvestigationPuzzleController@@@@CAPAUTMeshMovementData@IInvestigationPuzzleController@@H@Z // FUNCTION: SHH360 0x82b7aeb0
 template IInvestigationPuzzleController::TMeshMovementData* TArray<IInvestigationPuzzleController::TMeshMovementData>::Allocate(int);
-// FUNCTION: SHH 0x10ea5a50 ??$UninitializedCopy@PAUTMeshMovementData@IInvestigationPuzzleController@@PAU12@@opt@@YAXPAUTMeshMovementData@IInvestigationPuzzleController@@00@Z
+// FUNCTION: SHH 0x10ea5a50 ??$UninitializedCopy@PAUTMeshMovementData@IInvestigationPuzzleController@@PAU12@@opt@@YAXPAUTMeshMovementData@IInvestigationPuzzleController@@00@Z // FUNCTION: SHH360 0x82b7bfb0
 template void opt::UninitializedCopy<IInvestigationPuzzleController::TMeshMovementData*, IInvestigationPuzzleController::TMeshMovementData*>(IInvestigationPuzzleController::TMeshMovementData*, IInvestigationPuzzleController::TMeshMovementData*, IInvestigationPuzzleController::TMeshMovementData*);
-// FUNCTION: SHH 0x10ea5b20 ?SetAllocLength@?$TArray@UTMeshFadeData@IInvestigationPuzzleController@@@@QAEXH@Z
+// FUNCTION: SHH 0x10ea5b20 ?SetAllocLength@?$TArray@UTMeshFadeData@IInvestigationPuzzleController@@@@QAEXH@Z // FUNCTION: SHH360 0x82b7c000
 template void TArray<IInvestigationPuzzleController::TMeshFadeData>::SetAllocLength(int);
-// FUNCTION: SHH 0x10ea5d70 ?Allocate@?$TArray@UTMeshFadeData@IInvestigationPuzzleController@@@@CAPAUTMeshFadeData@IInvestigationPuzzleController@@H@Z
+// FUNCTION: SHH 0x10ea5d70 ?Allocate@?$TArray@UTMeshFadeData@IInvestigationPuzzleController@@@@CAPAUTMeshFadeData@IInvestigationPuzzleController@@H@Z // FUNCTION: SHH360 0x82b7aee0
 template IInvestigationPuzzleController::TMeshFadeData* TArray<IInvestigationPuzzleController::TMeshFadeData>::Allocate(int);
-// FUNCTION: SHH 0x10ea6240 ??$Move@PAUTMeshMovementData@IInvestigationPuzzleController@@PAU12@@opt@@YAXPAUTMeshMovementData@IInvestigationPuzzleController@@00@Z
+// FUNCTION: SHH 0x10ea6240 ??$Move@PAUTMeshMovementData@IInvestigationPuzzleController@@PAU12@@opt@@YAXPAUTMeshMovementData@IInvestigationPuzzleController@@00@Z // FUNCTION: SHH360 0x82b7c168
 template void opt::Move<IInvestigationPuzzleController::TMeshMovementData*, IInvestigationPuzzleController::TMeshMovementData*>(IInvestigationPuzzleController::TMeshMovementData*, IInvestigationPuzzleController::TMeshMovementData*, IInvestigationPuzzleController::TMeshMovementData*);
 
-// FUNCTION: SHH 0x10ea6520 ??$Serialize@UTXMLPuzzleControllerData@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTXMLPuzzleControllerData@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x10ea6520 ??$Serialize@UTXMLPuzzleControllerData@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTXMLPuzzleControllerData@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82b7c278
 template void TXMLPropertyTextStreamWriter::Serialize<TXMLPuzzleControllerData>(TXMLPropertyFormatter&, char const*, TXMLPuzzleControllerData&, TArchive&);
-// FUNCTION: SHH 0x10ea6860 ?CreateInstance@?$TScriptDefTemplate@UIInvestigationPuzzleController@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10ea6860 ?CreateInstance@?$TScriptDefTemplate@UIInvestigationPuzzleController@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b7aa58
 template IInstance* TScriptDefTemplate<IInvestigationPuzzleController>::CreateInstance();
-// FUNCTION: SHH 0x10ea69e0 ?GetTypeInfo@?$TScriptDefTemplate@UIInvestigationPuzzleController@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10ea69e0 ?GetTypeInfo@?$TScriptDefTemplate@UIInvestigationPuzzleController@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b7b058
 template TTypeInfoPrim TScriptDefTemplate<IInvestigationPuzzleController>::GetTypeInfo();
-// FUNCTION: SHH 0x10ea6a10 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInvestigationPuzzleController@@@@MAEPAUIInstance@@XZ // The emitted default factory reserves a different frame for the inline constructor.
+// FUNCTION: SHH 0x10ea6a10 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInvestigationPuzzleController@@@@MAEPAUIInstance@@XZ // The emitted default factory reserves a different frame for the inline constructor. // STUB: SHH360 0x82b7cb80
 template IInstance* TScriptDefTemplate<IInvestigationPuzzleController>::CreateDefaultInstance();
 
-// FUNCTION: SHH 0x10ea6bb0 ??_G?$TScriptDefTemplate@UIInvestigationPuzzleController@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10ea4de0 ??$Res_DeserializeBinary@UTXMLPuzzleControllerData@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z
+// FUNCTION: SHH 0x10ea6bb0 ??_G?$TScriptDefTemplate@UIInvestigationPuzzleController@@@@UAEPAXI@Z // STUB: SHH360 0x82b7ab30
+// FUNCTION: SHH 0x10ea4de0 ??$Res_DeserializeBinary@UTXMLPuzzleControllerData@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82b7dcc8
 #include "XMLDataLoader.hpp"
 template void* TXMLDataLoader::Res_DeserializeBinary<TXMLPuzzleControllerData>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10ea5320 ??$Res_DeserializeText@UTXMLPuzzleControllerData@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z
+// FUNCTION: SHH 0x10ea5320 ??$Res_DeserializeText@UTXMLPuzzleControllerData@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82b7d3e0
 template void* TXMLDataLoader::Res_DeserializeText<TXMLPuzzleControllerData>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10ea5dc0 ??$XML_DeserializeBinary@UTXMLPuzzleControllerData@@@TXMLPropertyArchiveHandler@@QAE_NAAUTXMLPuzzleControllerData@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x10ea5dc0 ??$XML_DeserializeBinary@UTXMLPuzzleControllerData@@@TXMLPropertyArchiveHandler@@QAE_NAAUTXMLPuzzleControllerData@@AAUTArchive@@@Z // STUB: SHH360 0x82b7d500
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TXMLPuzzleControllerData>(TXMLPuzzleControllerData&, TArchive&);
-// FUNCTION: SHH 0x10ea6010 ??$XML_DeserializeText@UTXMLPuzzleControllerData@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTXMLPuzzleControllerData@@AAUTArchive@@HPAUTSaxParserInterface@@@Z
+// FUNCTION: SHH 0x10ea6010 ??$XML_DeserializeText@UTXMLPuzzleControllerData@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTXMLPuzzleControllerData@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x82b7cf18
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TXMLPuzzleControllerData>(char const*, TXMLPuzzleControllerData&, TArchive&, int, TSaxParserInterface*);
-// FUNCTION: SHH 0x10ea6140 ??$XML_SerializeBinary@UTXMLPuzzleControllerData@@@TXMLPropertyArchiveHandler@@QAE_NAAUTXMLPuzzleControllerData@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x10ea6140 ??$XML_SerializeBinary@UTXMLPuzzleControllerData@@@TXMLPropertyArchiveHandler@@QAE_NAAUTXMLPuzzleControllerData@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82b7d688
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TXMLPuzzleControllerData>(TXMLPuzzleControllerData&, TArchive&);
-// FUNCTION: SHH 0x10ea6310 ??$Serialize@UTXMLPuzzleControllerData@@@TXMLPropertyFormatter@@AAEXPBDAAUTXMLPuzzleControllerData@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x10ea6310 ??$Serialize@UTXMLPuzzleControllerData@@@TXMLPropertyFormatter@@AAEXPBDAAUTXMLPuzzleControllerData@@AAUTArchive@@@Z // STUB: SHH360 0x82b7cfe0
 template void TXMLPropertyFormatter::Serialize<TXMLPuzzleControllerData>(char const*, TXMLPuzzleControllerData&, TArchive&);
-// FUNCTION: SHH 0x10ea6430 ??$XML_DeserializeText@UTXMLPuzzleControllerData@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTXMLPuzzleControllerData@@AAUTTextReader@@PAUTSaxParserInterface@@@Z
+// FUNCTION: SHH 0x10ea6430 ??$XML_DeserializeText@UTXMLPuzzleControllerData@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTXMLPuzzleControllerData@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x82b7c1b8
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TXMLPuzzleControllerData>(char const*, TXMLPuzzleControllerData&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x10ea6680 ??$Deserialize@UTXMLPuzzleControllerData@@@TXMLPropertyFormatter@@AAEXPBDAAUTXMLPuzzleControllerData@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH 0x10ea6680 ??$Deserialize@UTXMLPuzzleControllerData@@@TXMLPropertyFormatter@@AAEXPBDAAUTXMLPuzzleControllerData@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x82b7bd08
 template void TXMLPropertyFormatter::Deserialize<TXMLPuzzleControllerData>(char const*, TXMLPuzzleControllerData&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x10ea3730 ??$XML_Deserialize@UTXMLPuzzleControllerData@@@TXMLDataLoader@@SA_NPBDAAUTXMLPuzzleControllerData@@ABUTFileName@@_N@Z
+// FUNCTION: SHH 0x10ea3730 ??$XML_Deserialize@UTXMLPuzzleControllerData@@@TXMLDataLoader@@SA_NPBDAAUTXMLPuzzleControllerData@@ABUTFileName@@_N@Z // STUB: SHH360 0x82b7e0b8
 template bool TXMLDataLoader::XML_Deserialize<TXMLPuzzleControllerData>(const char*, TXMLPuzzleControllerData&, const TFileName&, bool);
-// FUNCTION: SHH 0x10ea4f80 ??$XML_DeserializeDelegate@UTXMLPuzzleControllerData@@@TXMLDataLoader@@SA_NPBDAAUTXMLPuzzleControllerData@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z
+// FUNCTION: SHH 0x10ea4f80 ??$XML_DeserializeDelegate@UTXMLPuzzleControllerData@@@TXMLDataLoader@@SA_NPBDAAUTXMLPuzzleControllerData@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82b7ad50
 template bool TXMLDataLoader::XML_DeserializeDelegate<TXMLPuzzleControllerData>(const char*, TXMLPuzzleControllerData&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
-// FUNCTION: SHH 0x10ea54e0 ??$XML_SerializeBinaryOnlyIfNeeded@UTXMLPuzzleControllerData@@@TXMLDataLoader@@SAXAAUTXMLPuzzleControllerData@@ABUTFileName@@I@Z
+// FUNCTION: SHH 0x10ea54e0 ??$XML_SerializeBinaryOnlyIfNeeded@UTXMLPuzzleControllerData@@@TXMLDataLoader@@SAXAAUTXMLPuzzleControllerData@@ABUTFileName@@I@Z // STUB: SHH360 0x82b7ddc8
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TXMLPuzzleControllerData>(TXMLPuzzleControllerData&, const TFileName&, unsigned int);

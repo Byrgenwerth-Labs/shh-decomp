@@ -22,7 +22,7 @@ protected:
 
 struct IPartnerManager : public IEntity
 {
-	INSTANCE_DECLARE(IPartnerManager, IEntity, true) // FUNCTION: SHH 0x106cd8f0 // FUNCTION: SHH 0x106cd920 // FUNCTION: SHH 0x106cd9b0 // FUNCTION: SHH 0x106cd9e0 // FUNCTION: SHH 0x106cda00
+	INSTANCE_DECLARE(IPartnerManager, IEntity, true) // FUNCTION: SHH 0x106cd8f0 // FUNCTION: SHH 0x106cd920 // FUNCTION: SHH 0x106cd9b0 // FUNCTION: SHH 0x106cd9e0 // FUNCTION: SHH 0x106cda00 // FUNCTION: SHH360 0x82660cc0 // FUNCTION: SHH360 0x82660cf8 // FUNCTION: SHH360 0x82660d88 // FUNCTION: SHH360 0x82660ca8 // FUNCTION: SHH360 0x82660cb8
 	typedef int TCheckpointIndex;
 	IPartnerManager();
 	virtual ~IPartnerManager();

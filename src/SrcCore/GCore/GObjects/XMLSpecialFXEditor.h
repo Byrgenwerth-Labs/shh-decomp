@@ -29,7 +29,7 @@ struct TSpecialFXUserInputElement : public TI_C_D_D_ElementEdit
 {
 	bool m_bWasCanceled; /* +0x3B4 */
 	TSpecialFXUserInputElement(TInteractiveConsoleDebugDisplay* pMaster);
-	RTTI_DECLARE_NO_ID(TSpecialFXUserInputElement, TI_C_D_D_ElementEdit) // FUNCTION: SHH 0x10812350 // FUNCTION: SHH 0x10812380 // FUNCTION: SHH 0x10812400 // FUNCTION: SHH 0x10812430
+	RTTI_DECLARE_NO_ID(TSpecialFXUserInputElement, TI_C_D_D_ElementEdit) // FUNCTION: SHH 0x10812350 // FUNCTION: SHH 0x10812380 // FUNCTION: SHH 0x10812400 // FUNCTION: SHH 0x10812430 // FUNCTION: SHH360 0x8273a0a0 // FUNCTION: SHH360 0x8273a0d8 // FUNCTION: SHH360 0x8273a168 // FUNCTION: SHH360 0x82739820
 	void SetStartEditing();
 	bool WasCanceled();
 	virtual void Tick(); // override
@@ -38,7 +38,7 @@ struct TSpecialFXUserInputElement : public TI_C_D_D_ElementEdit
 struct TSpecialFXFieldDbgDisplay : public TI_C_D_D_ElementEdit
 {
 	TSpecialFXFieldDbgDisplay(TInteractiveConsoleDebugDisplay* pMaster);
-	RTTI_DECLARE_NO_ID(TSpecialFXFieldDbgDisplay, TI_C_D_D_ElementEdit) // FUNCTION: SHH 0x10812210 // FUNCTION: SHH 0x10812240 // FUNCTION: SHH 0x108122c0 // FUNCTION: SHH 0x108122f0
+	RTTI_DECLARE_NO_ID(TSpecialFXFieldDbgDisplay, TI_C_D_D_ElementEdit) // FUNCTION: SHH 0x10812210 // FUNCTION: SHH 0x10812240 // FUNCTION: SHH 0x108122c0 // FUNCTION: SHH 0x108122f0 // FUNCTION: SHH360 0x8273a1d8 // FUNCTION: SHH360 0x8273a210 // FUNCTION: SHH360 0x8273a2a0 // FUNCTION: SHH360 0x82739758
 }; // sizeof 0x3B4
 
 struct TSpecialFXDbgDisplay : public TI_C_D_D_ElementGroup
@@ -51,7 +51,7 @@ protected:
 	TI_C_D_D_CommandList m_valueTickDownCommands; /* +0x2FC */
 	int m_oldIndent; /* +0x354 */
 public:
-	RTTI_DECLARE_NO_ID(TSpecialFXDbgDisplay, TI_C_D_D_ElementGroup) // FUNCTION: SHH 0x10811c60 // FUNCTION: SHH 0x10811c90 // FUNCTION: SHH 0x10811d10 // FUNCTION: SHH 0x10811d40
+	RTTI_DECLARE_NO_ID(TSpecialFXDbgDisplay, TI_C_D_D_ElementGroup) // FUNCTION: SHH 0x10811c60 // FUNCTION: SHH 0x10811c90 // FUNCTION: SHH 0x10811d10 // FUNCTION: SHH 0x10811d40 // FUNCTION: SHH360 0x8273e600 // FUNCTION: SHH360 0x8273e638 // FUNCTION: SHH360 0x8273e6c8 // FUNCTION: SHH360 0x8273e5a0
 	TSpecialFXDbgDisplay(TInteractiveConsoleDebugDisplay* pMaster, const TString& title);
 	virtual void Tick(); // override
 	virtual void AddElement(TI_C_D_D_Element* element); // override
@@ -59,14 +59,14 @@ public:
 
 struct TSpecialFXGroupDbgDisplay : public TI_C_D_D_ElementGroup
 {
-	RTTI_DECLARE_NO_ID(TSpecialFXGroupDbgDisplay, TI_C_D_D_ElementGroup) // FUNCTION: SHH 0x10811e50 // FUNCTION: SHH 0x10811e80 // FUNCTION: SHH 0x10811f00 // FUNCTION: SHH 0x10811f30
+	RTTI_DECLARE_NO_ID(TSpecialFXGroupDbgDisplay, TI_C_D_D_ElementGroup) // FUNCTION: SHH 0x10811e50 // FUNCTION: SHH 0x10811e80 // FUNCTION: SHH 0x10811f00 // FUNCTION: SHH 0x10811f30 // FUNCTION: SHH360 0x8273a348 // FUNCTION: SHH360 0x8273a380 // FUNCTION: SHH360 0x8273a410 // FUNCTION: SHH360 0x82739600
 	TSpecialFXGroupDbgDisplay(TInteractiveConsoleDebugDisplay* pMaster, const TString& title);
 	virtual void Tick(); // override
 }; // sizeof 0x1F0
 
 struct TSpecialFXGroupListDbgDisplay : public TI_C_D_D_ElementGroup
 {
-	RTTI_DECLARE_NO_ID(TSpecialFXGroupListDbgDisplay, TI_C_D_D_ElementGroup) // FUNCTION: SHH 0x108120d0 // FUNCTION: SHH 0x10812100 // FUNCTION: SHH 0x10812180 // FUNCTION: SHH 0x108121b0
+	RTTI_DECLARE_NO_ID(TSpecialFXGroupListDbgDisplay, TI_C_D_D_ElementGroup) // FUNCTION: SHH 0x108120d0 // FUNCTION: SHH 0x10812100 // FUNCTION: SHH 0x10812180 // FUNCTION: SHH 0x108121b0 // FUNCTION: SHH360 0x8273a480 // FUNCTION: SHH360 0x8273a4b8 // FUNCTION: SHH360 0x8273a548 // FUNCTION: SHH360 0x827396e0
 	TSpecialFXGroupListDbgDisplay(TInteractiveConsoleDebugDisplay* pMaster, const TString& title);
 	void SetColorForXMLGroupByName(const TString& groupName, const TColor& color);
 	virtual void Tick(); // override
@@ -74,7 +74,7 @@ struct TSpecialFXGroupListDbgDisplay : public TI_C_D_D_ElementGroup
 
 struct TSpecialFXMainGroupDbgDisplay : public TI_C_D_D_ElementGroup
 {
-	RTTI_DECLARE_NO_ID(TSpecialFXMainGroupDbgDisplay, TI_C_D_D_ElementGroup) // FUNCTION: SHH 0x10811f90 // FUNCTION: SHH 0x10811fc0 // FUNCTION: SHH 0x10812040 // FUNCTION: SHH 0x10812070
+	RTTI_DECLARE_NO_ID(TSpecialFXMainGroupDbgDisplay, TI_C_D_D_ElementGroup) // FUNCTION: SHH 0x10811f90 // FUNCTION: SHH 0x10811fc0 // FUNCTION: SHH 0x10812040 // FUNCTION: SHH 0x10812070 // FUNCTION: SHH360 0x8273a5b8 // FUNCTION: SHH360 0x8273a5f0 // FUNCTION: SHH360 0x8273a680 // FUNCTION: SHH360 0x82739660
 	TSpecialFXMainGroupDbgDisplay(TInteractiveConsoleDebugDisplay* pMaster, const TString& title);
 	void SetColorForOtherGroup(bool triggerable, const TString& groupName, const TColor& color);
 	virtual void Tick(); // override
@@ -290,7 +290,7 @@ protected:
 	TI_C_D_D_CommandList m_outputSelectedCommands; /* +0x3E0 */
 	TI_C_D_D_CommandList m_createFXCommands; /* +0x438 */
 public:
-	RTTI_DECLARE_NO_ID(TSpecialFXConsoleDisplay, TInteractiveConsoleDebugDisplay) // FUNCTION: SHH 0x10811a20 // FUNCTION: SHH 0x10811a50 // FUNCTION: SHH 0x10811ad0 // FUNCTION: SHH 0x10811b00
+	RTTI_DECLARE_NO_ID(TSpecialFXConsoleDisplay, TInteractiveConsoleDebugDisplay) // FUNCTION: SHH 0x10811a20 // FUNCTION: SHH 0x10811a50 // FUNCTION: SHH 0x10811ad0 // FUNCTION: SHH 0x10811b00 // FUNCTION: SHH360 0x82743340 // FUNCTION: SHH360 0x82743378 // FUNCTION: SHH360 0x82743408 // FUNCTION: SHH360 0x82743330
 	TSpecialFXConsoleDisplay();
 	virtual void Show(); // override
 	virtual void Hide(); // override

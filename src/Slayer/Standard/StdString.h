@@ -56,11 +56,11 @@ public:
 	TString ToHexDump() const; // stdstring.cpp:1191
 	const char* GetBufPtr() const { return pData; }
 	int Length() const; // stdstring.cpp:1916
-	bool IsEmpty() const { return GetBufPtr() == 0 || Length() == 0; } // FUNCTION: SHH 0x1009b240
-	const char& operator[](int idx) const { return GetBufPtr()[idx]; } // stdstring.h:144 // FUNCTION: SHH 0x1009a560
+	bool IsEmpty() const { return GetBufPtr() == 0 || Length() == 0; } // FUNCTION: SHH 0x1009b240 // FUNCTION: SHH360 0x82220090
+	const char& operator[](int idx) const { return GetBufPtr()[idx]; } // stdstring.h:144 // FUNCTION: SHH 0x1009a560 // FUNCTION: SHH360 0x822652d8
 	char GetLastChar() const; // stdstring.h:145
-	const char* GetSubStr(int startPos) const { return GetBufPtr() + startPos; } // stdstring.h:147 // FUNCTION: SHH 0x1009a570
-	bool Contains(char ch) const { const char* pBuf = GetBufPtr(); for (int i = 0, length = Length(); i < length; i++) if (pBuf[i] == ch) return true; return false; } // stdstring.h:148 // FUNCTION: SHH 0x1009b260
+	const char* GetSubStr(int startPos) const { return GetBufPtr() + startPos; } // stdstring.h:147 // FUNCTION: SHH 0x1009a570 // STUB: SHH360 0x822652e8
+	bool Contains(char ch) const { const char* pBuf = GetBufPtr(); for (int i = 0, length = Length(); i < length; i++) if (pBuf[i] == ch) return true; return false; } // stdstring.h:148 // FUNCTION: SHH 0x1009b260 // FUNCTION: SHH360 0x82382178
 	int InStr(const char* pSrc) const; // stdstring.h:149
 	void GetDelimited(TArray<TString>& dList, char delimiter, bool keepEmptyStrings) const; // stdstring.cpp:614
 	void GetMultiDelimited(TArray<TString>& dList, int nDelimiters, char* delimiters, bool keepEmptyStrings) const; // stdstring.cpp:660
@@ -176,7 +176,7 @@ public:
 	const char* GetBuffer() const { return m_pBuffer; }
 }; // sizeof 0x4
 
-inline bool EqualsI(const TString& str1, const TString& str2) // FUNCTION: SHH 0x10f40200
+inline bool EqualsI(const TString& str1, const TString& str2) // FUNCTION: SHH 0x10f40200 // FUNCTION: SHH360 0x822885f0
 {
 	return StrICmp(str1.GetBufPtr(), str2.GetBufPtr()) == 0;
 }

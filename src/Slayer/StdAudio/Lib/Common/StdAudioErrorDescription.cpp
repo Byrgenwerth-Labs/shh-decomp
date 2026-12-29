@@ -21,7 +21,7 @@
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioError::Describe(const SA_ERROR eErrorCode, StdAudioString& sErrorName, StdAudioString& sErrorDescription) // FUNCTION: SHH 0x10c38980
+StdAudio::SA_ERROR StdAudio::StdAudioError::Describe(const SA_ERROR eErrorCode, StdAudioString& sErrorName, StdAudioString& sErrorDescription) // FUNCTION: SHH 0x10c38980 // STUB: SHH360 0x82bbeb48
 {
 
 	switch (eErrorCode)

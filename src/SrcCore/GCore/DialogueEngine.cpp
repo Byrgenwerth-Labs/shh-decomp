@@ -119,7 +119,7 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 
 
 
-void TFeedbackEngine::Add(TFeedbackEngine::E_FEEDBACK_LEVEL level, const char* prefix, const TString& string) // FUNCTION: SHH 0x10121670
+void TFeedbackEngine::Add(TFeedbackEngine::E_FEEDBACK_LEVEL level, const char* prefix, const TString& string) // FUNCTION: SHH 0x10121670 // FUNCTION: SHH360 0x8227b478
 {
 	TString _temp("%s%s", prefix, string.GetBufPtr());
 	TString _log;
@@ -158,7 +158,7 @@ template <class T> inline T ClampMinimum(T value, T minimum)
 	return value <= minimum ? minimum : value;
 }
 
-void TFeedbackEngine::GetColorStrings(TArray<TColorString>& dStrings, const int max, const float maxElapsed) // FUNCTION: SHH 0x10121850
+void TFeedbackEngine::GetColorStrings(TArray<TColorString>& dStrings, const int max, const float maxElapsed) // FUNCTION: SHH 0x10121850 // STUB: SHH360 0x82278ad8
 {
 	float currentTime = TGO::GetTotalElapsedGameTime();
 	int count = m_dEntries.Length();
@@ -194,7 +194,7 @@ void TFeedbackEngine::GetColorStrings(TArray<TColorString>& dStrings, const int 
 
 
 
-void TDialogueEngine::GatherSequences(TSequenceUsageTracker* pSequences) // FUNCTION: SHH 0x10121910
+void TDialogueEngine::GatherSequences(TSequenceUsageTracker* pSequences) // FUNCTION: SHH 0x10121910 // FUNCTION: SHH360 0x82285990
 {
 	// Every character in the world, and the player, may speak a line.
 	TArray<ICharacter*> dList;
@@ -234,7 +234,7 @@ void TDialogueEngine::GatherSequences(TSequenceUsageTracker* pSequences) // FUNC
 
 
 
-void TDialogueCameraFuncAdaptor_Default::UpdateAdaptor() // FUNCTION: SHH 0x10121a50
+void TDialogueCameraFuncAdaptor_Default::UpdateAdaptor() // FUNCTION: SHH 0x10121a50 // STUB: SHH360 0x822816e8
 {
 	if (DoUpdateCamera())
 	{
@@ -260,7 +260,7 @@ void TDialogueCameraFuncAdaptor_Default::UpdateAdaptor() // FUNCTION: SHH 0x1012
 
 
 
-bool TDialogueCameraFuncAdaptor_Default::GetCameraData(TMatrix4& m, float& FOV, bool bUsedCachedFocus) // FUNCTION: SHH 0x10121c50
+bool TDialogueCameraFuncAdaptor_Default::GetCameraData(TMatrix4& m, float& FOV, bool bUsedCachedFocus) // FUNCTION: SHH 0x10121c50 // STUB: SHH360 0x82280388
 {
 	enum { CAMERA_ABSOLUTE = 1, CAMERA_RELATIVE = 2, CAMERA_RELATIVE_DISTANCE = 4, CAMERA_TRACK_FOCUS = 8, CAMERA_LOOK_AT = 0x100 };
 	IObject* pFocus = Dialogue()->GetActorFromTag(Dialogue()->CurrentCameraFocusTag);
@@ -402,7 +402,7 @@ bool TDialogueCameraFuncAdaptor_Default::GetCameraData(TMatrix4& m, float& FOV, 
 
 
 
-bool TDialogueCameraFuncAdaptor_Default::DoUpdateCamera() // FUNCTION: SHH 0x10122ea0
+bool TDialogueCameraFuncAdaptor_Default::DoUpdateCamera() // FUNCTION: SHH 0x10122ea0 // FUNCTION: SHH360 0x822687a8
 {
 	IObject* pTalker = TGO::GetObject(Dialogue()->m_talker, false);
 	bool bUpdate = true;
@@ -420,7 +420,7 @@ bool TDialogueCameraFuncAdaptor_Default::DoUpdateCamera() // FUNCTION: SHH 0x101
 
 
 
-void TDialogueCameraFuncAdaptor_Default::OnBeginDialogue() // FUNCTION: SHH 0x10122fd0
+void TDialogueCameraFuncAdaptor_Default::OnBeginDialogue() // FUNCTION: SHH 0x10122fd0 // FUNCTION: SHH360 0x82268888
 {
 	if (DoUpdateCamera())
 	{
@@ -436,7 +436,7 @@ void TDialogueCameraFuncAdaptor_Default::OnBeginDialogue() // FUNCTION: SHH 0x10
 
 
 
-void TDialogueCameraFuncAdaptor_Default::OnEndDialogue() // FUNCTION: SHH 0x10123020
+void TDialogueCameraFuncAdaptor_Default::OnEndDialogue() // FUNCTION: SHH 0x10123020 // FUNCTION: SHH360 0x822688f0
 {
 	ICameraControlManager* pCamera = TGO::Interface_MasterCamera();
 	if (pCamera->IsCameraLocked())
@@ -448,14 +448,14 @@ void TDialogueCameraFuncAdaptor_Default::OnEndDialogue() // FUNCTION: SHH 0x1012
 
 
 
-float TDialogueCameraFuncAdaptor_Default::GetDialogueTime(bool bUsePauseTime) // FUNCTION: SHH 0x10123070
+float TDialogueCameraFuncAdaptor_Default::GetDialogueTime(bool bUsePauseTime) // FUNCTION: SHH 0x10123070 // FUNCTION: SHH360 0x8226bff0
 {
 	return Dialogue()->GetDialogueTime(bUsePauseTime);
 }
 
 
 
-bool TDialogueCameraFuncAdaptor_Default::IsHudType(int thread) // FUNCTION: SHH 0x101230a0
+bool TDialogueCameraFuncAdaptor_Default::IsHudType(int thread) // FUNCTION: SHH 0x101230a0 // FUNCTION: SHH360 0x8226c020
 {
 	return Dialogue()->IsHudType(thread);
 }
@@ -470,7 +470,7 @@ bool TDialogueCameraFuncAdaptor_Default::IsHudType(int thread) // FUNCTION: SHH 
 
 
 
-localization::TText TDialogueLine::GetLocalizedText() // FUNCTION: SHH 0x101230d0
+localization::TText TDialogueLine::GetLocalizedText() // FUNCTION: SHH 0x101230d0 // FUNCTION: SHH360 0x8226e8a8
 {
 	localization::TText text = IStandard->base.pIF->pStringTable->GetLocalText(TIDString(*SoundName), 3);
 	return text;
@@ -480,7 +480,7 @@ localization::TText TDialogueLine::GetLocalizedText() // FUNCTION: SHH 0x101230d
 
 static unsigned int GetTagCompareValue(const char* tag);
 
-void TDialogueLine::GatherSequences(TSequenceUsageTracker* pSequences, TArray<ICharacter *>& dList, TDialogueEngine& engine) // FUNCTION: SHH 0x101231b0
+void TDialogueLine::GatherSequences(TSequenceUsageTracker* pSequences, TArray<ICharacter *>& dList, TDialogueEngine& engine) // FUNCTION: SHH 0x101231b0 // FUNCTION: SHH360 0x82284b18
 {
 	TArray<TTagList> dTags;
 	TArray<const char*> dTag;
@@ -583,7 +583,7 @@ static unsigned int GetTagCompareValue(const char* tag) // FUNCTION: SHH 0x10123
 
 
 
-float TDialogueEngine::GetDialogueTime(bool bUsePauseTime) // FUNCTION: SHH 0x101237f0
+float TDialogueEngine::GetDialogueTime(bool bUsePauseTime) // FUNCTION: SHH 0x101237f0 // FUNCTION: SHH360 0x822689b0
 {
 	if (m_bSkipping)
 		return m_skipTime;
@@ -597,7 +597,7 @@ float TDialogueEngine::GetDialogueTime(bool bUsePauseTime) // FUNCTION: SHH 0x10
 
 
 
-void TDialogueEngine::SkipDialog(bool bTriggerEvents) // FUNCTION: SHH 0x10123830
+void TDialogueEngine::SkipDialog(bool bTriggerEvents) // FUNCTION: SHH 0x10123830 // STUB: SHH360 0x82284678
 {
 	if (m_bSkipping)
 		return;
@@ -670,7 +670,7 @@ void TDialogueEngine::SkipDialog(bool bTriggerEvents) // FUNCTION: SHH 0x1012383
 
 
 
-void TDialogueEngine::StopThread(int index) // FUNCTION: SHH 0x10123a90
+void TDialogueEngine::StopThread(int index) // FUNCTION: SHH 0x10123a90 // FUNCTION: SHH360 0x82272ee8
 {
 
 	lastStoppedIndex = index;
@@ -678,7 +678,7 @@ void TDialogueEngine::StopThread(int index) // FUNCTION: SHH 0x10123a90
 }
 
 
-TDialogueEngine::TDialogueEngine() // FUNCTION: SHH 0x10123ad0
+TDialogueEngine::TDialogueEngine() // FUNCTION: SHH 0x10123ad0 // STUB: SHH360 0x82280bb8
 : m_forceTickTime(-1.0f), m_forceQueue(false), m_bEnabled(false), bInitialized(false), m_bIsPrecached(false)
 {
 	m_skipTime = 0.0f;
@@ -700,7 +700,7 @@ TDialogueEngine::TDialogueEngine() // FUNCTION: SHH 0x10123ad0
 }
 
 
-TDialogueEngine::~TDialogueEngine() // FUNCTION: SHH 0x10124130
+TDialogueEngine::~TDialogueEngine() // FUNCTION: SHH 0x10124130 // FUNCTION: SHH360 0x8227b5c0
 {
 	for (int i = 0; i < Playing.Length(); ++i)
 		StopLine(i, true);
@@ -724,7 +724,7 @@ TDialogueEngine::~TDialogueEngine() // FUNCTION: SHH 0x10124130
 
 
 
-int TDialogueEngine::PlayDialog(IObject* Actor, const TString& Type, const TString& Tag, const TString& ListenerTag, const TString& SpeakerTag, const TString& LineID) // FUNCTION: SHH 0x101244a0
+int TDialogueEngine::PlayDialog(IObject* Actor, const TString& Type, const TString& Tag, const TString& ListenerTag, const TString& SpeakerTag, const TString& LineID) // FUNCTION: SHH 0x101244a0 // FUNCTION: SHH360 0x82282d40
 {
 	if (!m_bEnabled || !Lines.Length())
 		return 0;
@@ -797,7 +797,7 @@ int TDialogueEngine::PlayDialog(IObject* Actor, const TString& Type, const TStri
 
 
 
-int TDialogueEngine::FindPlayingIndex(int index) // FUNCTION: SHH 0x10124780
+int TDialogueEngine::FindPlayingIndex(int index) // FUNCTION: SHH 0x10124780 // FUNCTION: SHH360 0x8226e910
 {
 	for (int i = 0; i < Playing.Length(); ++i)
 		if (Playing[i].Index == index)
@@ -807,7 +807,7 @@ int TDialogueEngine::FindPlayingIndex(int index) // FUNCTION: SHH 0x10124780
 
 
 
-int TDialogueEngine::FindPlayingThread(int thread) // FUNCTION: SHH 0x101247e0
+int TDialogueEngine::FindPlayingThread(int thread) // FUNCTION: SHH 0x101247e0 // FUNCTION: SHH360 0x8226e9e0
 {
 	for (int i = 0; i < Playing.Length(); ++i)
 		if ((Playing[i].Thread & 0x00ffffff) == thread)
@@ -817,7 +817,7 @@ int TDialogueEngine::FindPlayingThread(int thread) // FUNCTION: SHH 0x101247e0
 
 
 
-void TDialogueEngine::ClearTalkerData() // FUNCTION: SHH 0x10124850
+void TDialogueEngine::ClearTalkerData() // FUNCTION: SHH 0x10124850 // FUNCTION: SHH360 0x822689d8
 {
 	CurrentSoundDirection = 0;
 	CurrentAnimationDirection = 0;
@@ -832,7 +832,7 @@ void TDialogueEngine::ClearTalkerData() // FUNCTION: SHH 0x10124850
 
 
 
-void TDialogueEngine::NoteActorDestroyed(IObject* Actor) // FUNCTION: SHH 0x101248c0
+void TDialogueEngine::NoteActorDestroyed(IObject* Actor) // FUNCTION: SHH 0x101248c0 // STUB: SHH360 0x82276050
 {
 
 
@@ -859,7 +859,7 @@ void TDialogueEngine::NoteActorDestroyed(IObject* Actor) // FUNCTION: SHH 0x1012
 		}
 	}
 }
-void TDialogueEngine::QueueStoppedLine(int Index, float deltaTime) // FUNCTION: SHH 0x10124a60
+void TDialogueEngine::QueueStoppedLine(int Index, float deltaTime) // FUNCTION: SHH 0x10124a60 // FUNCTION: SHH360 0x82278bf0
 {
 	TDialogueLine& line = Lines[Playing[Index].Index];
 	float maxTime = 0.0f;
@@ -873,7 +873,7 @@ void TDialogueEngine::QueueStoppedLine(int Index, float deltaTime) // FUNCTION: 
 		Stopped.Add(TDialogueStopped(Playing[Index].Thread, Playing[Index].Index, Playing[Index].StartTime, maxTime));
 }
 
-void TDialogueEngine::StopLine(int Index, bool bForceStopSound) // FUNCTION: SHH 0x10124c10
+void TDialogueEngine::StopLine(int Index, bool bForceStopSound) // FUNCTION: SHH 0x10124c10 // FUNCTION: SHH360 0x82278dd8
 {
 	if (Playing[Index].Actor && Playing[Index].Index == CurrentLineIndex)
 		ClearTalkerData();
@@ -930,7 +930,7 @@ void TDialogueEngine::StopLine(int Index, bool bForceStopSound) // FUNCTION: SHH
 
 
 
-void TDialogueEngine::SetThreadFlags(int _Thread, int _Flags) // FUNCTION: SHH 0x10124db0
+void TDialogueEngine::SetThreadFlags(int _Thread, int _Flags) // FUNCTION: SHH 0x10124db0 // STUB: SHH360 0x8227ba30
 {
 	int Thread = _Thread & 0x00ffffff;
 	int flags = _Flags & 0xff000000;
@@ -977,7 +977,7 @@ void TDialogueEngine::SetThreadFlags(int _Thread, int _Flags) // FUNCTION: SHH 0
 
 
 
-void TDialogueEngine::SetCameraAdaptor(TDialogueCameraFuncAdaptor* newAdaptor) // FUNCTION: SHH 0x10124fc0
+void TDialogueEngine::SetCameraAdaptor(TDialogueCameraFuncAdaptor* newAdaptor) // FUNCTION: SHH 0x10124fc0 // FUNCTION: SHH360 0x82268a48
 {
 
 	if (newAdaptor)
@@ -993,7 +993,7 @@ void TDialogueEngine::SetCameraAdaptor(TDialogueCameraFuncAdaptor* newAdaptor) /
 
 
 
-void TDialogueEngine::CheckThreadFlags(int flags, int incdec) // FUNCTION: SHH 0x10125010
+void TDialogueEngine::CheckThreadFlags(int flags, int incdec) // FUNCTION: SHH 0x10125010 // FUNCTION: SHH360 0x8226eab0
 {
 	if ((flags & 0x01000000) && incdec)
 	{
@@ -1082,7 +1082,7 @@ void TDialogueEngine::CheckThreadFlags(int flags, int incdec) // FUNCTION: SHH 0
 
 
 
-void TDialogueEngine::ForceNextTickTime(float DeltaTime) // FUNCTION: SHH 0x101252a0
+void TDialogueEngine::ForceNextTickTime(float DeltaTime) // FUNCTION: SHH 0x101252a0 // FUNCTION: SHH360 0x82268a98
 {
 	m_forceTickTime = DeltaTime;
 }
@@ -1091,7 +1091,7 @@ void TDialogueEngine::ForceNextTickTime(float DeltaTime) // FUNCTION: SHH 0x1012
 
 
 
-bool TDialogueEngine::HasCinematicElapsed(float time) // FUNCTION: SHH 0x101252c0
+bool TDialogueEngine::HasCinematicElapsed(float time) // FUNCTION: SHH 0x101252c0 // STUB: SHH360 0x82268aa0
 {
 	IStreamedCinematicManager* pCinematic = IStreamedCinematicManager::IsStreamingCinePlaying();
 	if (pCinematic && !m_bSkipping)
@@ -1105,7 +1105,7 @@ bool TDialogueEngine::HasCinematicElapsed(float time) // FUNCTION: SHH 0x101252c
 
 inline bool TDialogueEngine::IsPauseTimeAbsolute(float pause) { return pause >= 1000.0f; }
 
-void TDialogueEngine::TickDialog(float DeltaTime) // FUNCTION: SHH 0x10125350
+void TDialogueEngine::TickDialog(float DeltaTime) // FUNCTION: SHH 0x10125350 // STUB: SHH360 0x822832b8
 {
 	if (!m_bEnabled)
 		return;
@@ -1338,7 +1338,7 @@ void TDialogueEngine::TickDialog(float DeltaTime) // FUNCTION: SHH 0x10125350
 	m_linePlayingLastTick = isLinePlaying;
 }
 
-int TDialogueEngine::CreateLineSpec(TString& LineSpec, IObject* Actor, const TString& Type, const TString& ListenerTag, const TString& m_SpeakerTag, const TString& LineID) // FUNCTION: SHH 0x101264d0
+int TDialogueEngine::CreateLineSpec(TString& LineSpec, IObject* Actor, const TString& Type, const TString& ListenerTag, const TString& m_SpeakerTag, const TString& LineID) // FUNCTION: SHH 0x101264d0 // FUNCTION: SHH360 0x8226c060
 {
 	TString speakerTag = (m_SpeakerTag == "") ? ((Actor && Actor->m_SpeakerTag != "") ? *Actor->m_SpeakerTag : "") : *m_SpeakerTag;
 	LineSpec = Type.Caps() + speakerTag.Caps();
@@ -1371,7 +1371,7 @@ int TDialogueEngine::CreateLineSpec(TString& LineSpec, IObject* Actor, const TSt
 
 
 
-int TDialogueEngine::FindBestDialogLine(int& Index, IObject* Actor, const TString& LineSpec, const TString& Tag, short ExcludeFlags, bool* pbTimersBlocked, bool* pbCannotFindListener) // FUNCTION: SHH 0x10126750
+int TDialogueEngine::FindBestDialogLine(int& Index, IObject* Actor, const TString& LineSpec, const TString& Tag, short ExcludeFlags, bool* pbTimersBlocked, bool* pbCannotFindListener) // FUNCTION: SHH 0x10126750 // STUB: SHH360 0x82281cb8
 {
 	TArray<TDialogueLine*> Matches;
 	Index = FindMatchingLines(LineSpec, Matches, ExcludeFlags);
@@ -1512,7 +1512,7 @@ int TDialogueEngine::FindBestDialogLine(int& Index, IObject* Actor, const TStrin
 	}
 	return Matches.Length();
 }
-bool TDialogueEngine::IsThreadPlaying(int _Thread) // FUNCTION: SHH 0x10126fa0
+bool TDialogueEngine::IsThreadPlaying(int _Thread) // FUNCTION: SHH 0x10126fa0 // FUNCTION: SHH360 0x8226ecf8
 {
 	enum { THREAD_ID_MASK = 0x00ffffff }; // Name inferred from the thread lookup.
 	int Thread = _Thread & THREAD_ID_MASK; // Local name reconstructed from its use.
@@ -1530,7 +1530,7 @@ bool TDialogueEngine::IsThreadPlaying(int _Thread) // FUNCTION: SHH 0x10126fa0
 	return false;
 }
 enum { THREAD_CGC = 0x02000000 }; // Name inferred from IsCGCPlaying.
-bool TDialogueEngine::IsCGCPlaying() const // FUNCTION: SHH 0x10127060
+bool TDialogueEngine::IsCGCPlaying() const // FUNCTION: SHH 0x10127060 // FUNCTION: SHH360 0x8226ee50
 {
 	for (int i = 0; i < Playing.Length(); ++i)
 	{
@@ -1540,7 +1540,7 @@ bool TDialogueEngine::IsCGCPlaying() const // FUNCTION: SHH 0x10127060
 	return false;
 }
 
-bool TDialogueEngine::IsDialoguePlaying() // FUNCTION: SHH 0x101270c0
+bool TDialogueEngine::IsDialoguePlaying() // FUNCTION: SHH 0x101270c0 // FUNCTION: SHH360 0x8226c230
 {
 
 
@@ -1555,7 +1555,7 @@ bool TDialogueEngine::IsDialoguePlaying() // FUNCTION: SHH 0x101270c0
 }
 
 
-bool TDialogueEngine::IsTypePlaying(const char* Type) // FUNCTION: SHH 0x10127130
+bool TDialogueEngine::IsTypePlaying(const char* Type) // FUNCTION: SHH 0x10127130 // FUNCTION: SHH360 0x8226ef18
 {
 	for (int i = 0; i < Playing.Length(); ++i)
 	{
@@ -1565,7 +1565,7 @@ bool TDialogueEngine::IsTypePlaying(const char* Type) // FUNCTION: SHH 0x1012713
 	return false;
 }
 
-bool TDialogueEngine::IsLineSpecial(int Index) // FUNCTION: SHH 0x101271c0
+bool TDialogueEngine::IsLineSpecial(int Index) // FUNCTION: SHH 0x101271c0 // FUNCTION: SHH360 0x8226f050
 {
 
 	if (Index >= 0 &&
@@ -1579,7 +1579,7 @@ bool TDialogueEngine::IsLineSpecial(int Index) // FUNCTION: SHH 0x101271c0
 	return false;
 }
 
-int TDialogueEngine::IsObjectTalking(IObject* pObject) // FUNCTION: SHH 0x10127350
+int TDialogueEngine::IsObjectTalking(IObject* pObject) // FUNCTION: SHH 0x10127350 // FUNCTION: SHH360 0x8226f160
 {
 	for (int i = 0; i < Playing.Length(); ++i)
 	{
@@ -1592,7 +1592,7 @@ int TDialogueEngine::IsObjectTalking(IObject* pObject) // FUNCTION: SHH 0x101273
 
 
 
-int TDialogueEngine::PlayDialogLine(IObject* Actor, const TString& LineSpec, const TString& Tag, short ExcludeFlags, int ExistingSlot) // FUNCTION: SHH 0x101273b0
+int TDialogueEngine::PlayDialogLine(IObject* Actor, const TString& LineSpec, const TString& Tag, short ExcludeFlags, int ExistingSlot) // FUNCTION: SHH 0x101273b0 // STUB: SHH360 0x82282318
 {
 	if (!m_bEnabled)
 		return 0;
@@ -1662,7 +1662,7 @@ int TDialogueEngine::PlayDialogLine(IObject* Actor, const TString& LineSpec, con
 
 
 
-void TDialogueEngine::StopTrivialDialogLines(unsigned int killPriority) // FUNCTION: SHH 0x10127740
+void TDialogueEngine::StopTrivialDialogLines(unsigned int killPriority) // FUNCTION: SHH 0x10127740 // FUNCTION: SHH360 0x82278f60
 {
 	for (int i = Playing.Length() - 1; i >= 0; --i)
 	{
@@ -1677,7 +1677,7 @@ void TDialogueEngine::StopTrivialDialogLines(unsigned int killPriority) // FUNCT
 
 
 
-void TDialogueEngine::StopDialogLine(int thread, bool bImmediatelyStopAudio) // FUNCTION: SHH 0x101277f0
+void TDialogueEngine::StopDialogLine(int thread, bool bImmediatelyStopAudio) // FUNCTION: SHH 0x101277f0 // FUNCTION: SHH360 0x822790e0
 {
 	int index = FindPlayingThread(thread);
 	if (index >= 0)
@@ -1688,7 +1688,7 @@ void TDialogueEngine::StopDialogLine(int thread, bool bImmediatelyStopAudio) // 
 	}
 }
 
-void TDialogueEngine::StopActorThreads(IObject* actor) // FUNCTION: SHH 0x10127850
+void TDialogueEngine::StopActorThreads(IObject* actor) // FUNCTION: SHH 0x10127850 // FUNCTION: SHH360 0x82279150
 {
 	for (int i = Playing.Length() - 1; i >= 0; --i)
 	{
@@ -1702,7 +1702,7 @@ void TDialogueEngine::StopActorThreads(IObject* actor) // FUNCTION: SHH 0x101278
 
 
 
-IObject* TDialogueEngine::GetActorFromTag(const TString& tag) // FUNCTION: SHH 0x101278d0
+IObject* TDialogueEngine::GetActorFromTag(const TString& tag) // FUNCTION: SHH 0x101278d0 // FUNCTION: SHH360 0x8227bcf0
 {
 
 
@@ -1724,7 +1724,7 @@ IObject* TDialogueEngine::GetActorFromTag(const TString& tag) // FUNCTION: SHH 0
 	}
 	return pObj;
 }
-IObject* TDialogueEngine::GetSpeakerActor(const TString& SpeakerTag, const TString& Tag) // FUNCTION: SHH 0x10127990
+IObject* TDialogueEngine::GetSpeakerActor(const TString& SpeakerTag, const TString& Tag) // FUNCTION: SHH 0x10127990 // STUB: SHH360 0x82279298
 {
 	IObject* bestObj = 0;
 	float dist = 0.0f;
@@ -1770,7 +1770,7 @@ IObject* TDialogueEngine::GetSpeakerActor(const TString& SpeakerTag, const TStri
 
 
 
-IObject* TDialogueEngine::GetListenerActor(IObject* Talker, const TString& ListenerTag) // FUNCTION: SHH 0x10127d90
+IObject* TDialogueEngine::GetListenerActor(IObject* Talker, const TString& ListenerTag) // FUNCTION: SHH 0x10127d90 // STUB: SHH360 0x82279588
 {
 	IObject* bestObj = 0;
 	bool bMatched = false;
@@ -1812,7 +1812,7 @@ IObject* TDialogueEngine::GetListenerActor(IObject* Talker, const TString& Liste
 
 
 
-int TDialogueEngine::StartExplicitLine(IObject* Actor, TString ID) // FUNCTION: SHH 0x101282a0
+int TDialogueEngine::StartExplicitLine(IObject* Actor, TString ID) // FUNCTION: SHH 0x101282a0 // FUNCTION: SHH360 0x82280fb8
 {
 	if (!m_bEnabled)
 		return 0;
@@ -1858,7 +1858,7 @@ int TDialogueEngine::StartExplicitLine(IObject* Actor, TString ID) // FUNCTION: 
 
 
 
-void TDialogueEngine::PlayDialogAsUnmanagedSound(const char* nameID) // FUNCTION: SHH 0x10128410
+void TDialogueEngine::PlayDialogAsUnmanagedSound(const char* nameID) // FUNCTION: SHH 0x10128410 // FUNCTION: SHH360 0x8226c2a0
 {
 	static GSound sound;
 	if (!sound.IsPlaying() && sound.Init("English", nameID))
@@ -1874,7 +1874,7 @@ void TDialogueEngine::PlayDialogAsUnmanagedSound(const char* nameID) // FUNCTION
 
 
 
-int TDialogueEngine::GetNextThread(int idx) // FUNCTION: SHH 0x101284c0
+int TDialogueEngine::GetNextThread(int idx) // FUNCTION: SHH 0x101284c0 // FUNCTION: SHH360 0x8226f230
 {
 	enum { THREAD_ID_MASK = 0x00ffffff, THREAD_HUD = 0x08000000 }; // Names inferred from the thread allocation and HUD test.
 	int thread = NextThread & THREAD_ID_MASK;
@@ -1887,7 +1887,7 @@ int TDialogueEngine::GetNextThread(int idx) // FUNCTION: SHH 0x101284c0
 	return thread;
 }
 
-int TDialogueEngine::StartLine(IObject* Actor, int Index, int ExistingSlot, int ExistingThread, bool bForceOverride) // FUNCTION: SHH 0x10128550
+int TDialogueEngine::StartLine(IObject* Actor, int Index, int ExistingSlot, int ExistingThread, bool bForceOverride) // FUNCTION: SHH 0x10128550 // STUB: SHH360 0x8227bd90
 {
 	lastLocalizedText = Lines[Index].GetLocalizedText();
 
@@ -2322,7 +2322,7 @@ int TDialogueEngine::StartLine(IObject* Actor, int Index, int ExistingSlot, int 
 
 
 
-int TDialogueEngine::CheckMissionType(int Index, bool FindAlternative) // FUNCTION: SHH 0x1012ac20
+int TDialogueEngine::CheckMissionType(int Index, bool FindAlternative) // FUNCTION: SHH 0x1012ac20 // FUNCTION: SHH360 0x82268b30
 {
 	return Index;
 }
@@ -2388,7 +2388,7 @@ int TDialogueEngine::CheckMissionType(int Index, bool FindAlternative) // FUNCTI
 
 
 
-int StrNCmpWild(const char* A, const char* B, int Count) // FUNCTION: SHH 0x1012ac30
+int StrNCmpWild(const char* A, const char* B, int Count) // FUNCTION: SHH 0x1012ac30 // FUNCTION: SHH360 0x82268b38
 {
 
 	int i;
@@ -2405,7 +2405,7 @@ int StrNCmpWild(const char* A, const char* B, int Count) // FUNCTION: SHH 0x1012
 
 
 
-int TDialogueEngine::FindMatchingLines(const TString& LineSpec, TArray<TDialogueLine *>& Matches, short ExcludeFlags) // FUNCTION: SHH 0x1012ac90
+int TDialogueEngine::FindMatchingLines(const TString& LineSpec, TArray<TDialogueLine *>& Matches, short ExcludeFlags) // FUNCTION: SHH 0x1012ac90 // FUNCTION: SHH360 0x822776a0
 {
 	int i = 0;
 	int lastLine = -1;
@@ -2478,7 +2478,7 @@ int TDialogueEngine::FindMatchingLines(const TString& LineSpec, TArray<TDialogue
 
 
 
-void TDialogueEngine::Reset() // FUNCTION: SHH 0x1012aed0
+void TDialogueEngine::Reset() // FUNCTION: SHH 0x1012aed0 // FUNCTION: SHH360 0x8227d5e8
 {
 	for (int i = 0; i < Playing.Length(); i++)
 		StopLine(i, true);
@@ -2528,14 +2528,14 @@ void TDialogueEngine::Reset() // FUNCTION: SHH 0x1012aed0
 
 
 
-void TDialogueEngine::OnMapUnload() // FUNCTION: SHH 0x1012b1c0
+void TDialogueEngine::OnMapUnload() // FUNCTION: SHH 0x1012b1c0 // FUNCTION: SHH360 0x82268b90
 {
 }
 
 
 
 
-void TDialogueEngine::InitDialog() // FUNCTION: SHH 0x1012b1d0
+void TDialogueEngine::InitDialog() // FUNCTION: SHH 0x1012b1d0 // FUNCTION: SHH360 0x82276290
 {
 	m_dDialogCondition.Clear();
 	TProximity prox;
@@ -2571,7 +2571,7 @@ void TDialogueEngine::InitDialog() // FUNCTION: SHH 0x1012b1d0
 
 
 
-void TDialogueEngine::SetPlayedTimers(IObject* pObject, int index) // FUNCTION: SHH 0x1012b400
+void TDialogueEngine::SetPlayedTimers(IObject* pObject, int index) // FUNCTION: SHH 0x1012b400 // FUNCTION: SHH360 0x82272f30
 {
 	float time = GetDialogueTime(false);
 
@@ -2597,7 +2597,7 @@ void TDialogueEngine::SetPlayedTimers(IObject* pObject, int index) // FUNCTION: 
 	}
 }
 
-bool TDialogueEngine::WillPlayingLineBlock(const IObject* pObject, const TDialogueType& t) // FUNCTION: SHH 0x1012b500
+bool TDialogueEngine::WillPlayingLineBlock(const IObject* pObject, const TDialogueType& t) // FUNCTION: SHH 0x1012b500 // FUNCTION: SHH360 0x8227dc90
 {
 	unsigned int queuedCount = Queued.Length();
 	for (int i = 0, numPlaying = Playing.Length(); i < numPlaying; i++)
@@ -2632,7 +2632,7 @@ bool TDialogueEngine::WillPlayingLineBlock(const IObject* pObject, const TDialog
 
 
 
-int TDialogueEngine::GetTypeIndex(const TString& type, int lineNumber) // FUNCTION: SHH 0x1012b810
+int TDialogueEngine::GetTypeIndex(const TString& type, int lineNumber) // FUNCTION: SHH 0x1012b810 // STUB: SHH360 0x8226f2c0
 {
 
 	for (int i = 0; i < Types.Length(); ++i)
@@ -2650,7 +2650,7 @@ int TDialogueEngine::GetTypeIndex(const TString& type, int lineNumber) // FUNCTI
 
 
 
-bool TDialogueEngine::CanCharacterPlayType(ICharacter* pCharacter, const TString& type) // FUNCTION: SHH 0x1012b8b0
+bool TDialogueEngine::CanCharacterPlayType(ICharacter* pCharacter, const TString& type) // FUNCTION: SHH 0x1012b8b0 // FUNCTION: SHH360 0x82281128
 {
 	if (pCharacter->m_health.isDead && type != "DIE")
 		return false;
@@ -2667,7 +2667,7 @@ bool TDialogueEngine::CanCharacterPlayType(ICharacter* pCharacter, const TString
 
 
 
-bool TDialogueEngine::VerifyCharacterTypeTableExists(ICharacter* pCharacter) // FUNCTION: SHH 0x1012b930
+bool TDialogueEngine::VerifyCharacterTypeTableExists(ICharacter* pCharacter) // FUNCTION: SHH 0x1012b930 // FUNCTION: SHH360 0x8226f398
 {
 
 	if (!pCharacter->DLG.m_charTable && Types.Length() > 0)
@@ -2686,7 +2686,7 @@ bool TDialogueEngine::VerifyCharacterTypeTableExists(ICharacter* pCharacter) // 
 }
 
 
-bool TDialogueEngine::CanCharacterPlayTypeIndex(ICharacter* pCharacter, int index, bool bReportErrors) // FUNCTION: SHH 0x1012bab0
+bool TDialogueEngine::CanCharacterPlayTypeIndex(ICharacter* pCharacter, int index, bool bReportErrors) // FUNCTION: SHH 0x1012bab0 // FUNCTION: SHH360 0x8227e1e0
 {
 	if (index >= 0)
 	{
@@ -2734,7 +2734,7 @@ bool TDialogueEngine::CanCharacterPlayTypeIndex(ICharacter* pCharacter, int inde
 
 
 
-void TDialogueEngine::ClearTypeTimer(ICharacter* pCharacter, const TString& type) // FUNCTION: SHH 0x1012bd70
+void TDialogueEngine::ClearTypeTimer(ICharacter* pCharacter, const TString& type) // FUNCTION: SHH 0x1012bd70 // FUNCTION: SHH360 0x8226f518
 {
 	int index = GetTypeIndex(type, -1);
 	if (index >= 0)
@@ -2753,7 +2753,7 @@ void TDialogueEngine::ClearTypeTimer(ICharacter* pCharacter, const TString& type
 }
 
 
-bool TDialogueEngine::InitializeSpeakerTag(ICharacter* pCharacter) // FUNCTION: SHH 0x1012be10
+bool TDialogueEngine::InitializeSpeakerTag(ICharacter* pCharacter) // FUNCTION: SHH 0x1012be10 // STUB: SHH360 0x8226f588
 {
 	for (int i = 0; i < Speakers.Length(); ++i)
 	{
@@ -2774,7 +2774,7 @@ bool TDialogueEngine::InitializeSpeakerTag(ICharacter* pCharacter) // FUNCTION: 
 
 
 
-void TDialogueEngine::GetDialogueName(const TString& mapName, TString& DialogueName) // FUNCTION: SHH 0x1012c0d0
+void TDialogueEngine::GetDialogueName(const TString& mapName, TString& DialogueName) // FUNCTION: SHH 0x1012c0d0 // FUNCTION: SHH360 0x8226c370
 {
 	if (!ILevelProperties::GetGlobalInstance()->dialogueFile.IsEmpty())
 	{
@@ -2800,7 +2800,7 @@ void TDialogueEngine::GetDialogueName(const TString& mapName, TString& DialogueN
 }
 
 
-void TDialogueEngine::PreCache(const TString& mapName) // FUNCTION: SHH 0x1012c4d0
+void TDialogueEngine::PreCache(const TString& mapName) // FUNCTION: SHH 0x1012c4d0 // STUB: SHH360 0x82285380
 {
 	m_bEnabled = IEngine()->pStaticParams->dialogueEnabled;
 	if (!m_bEnabled)
@@ -2876,7 +2876,7 @@ void TDialogueEngine::PreCache(const TString& mapName) // FUNCTION: SHH 0x1012c4
 
 
 
-void TDialogueEngine::LoadDialogueDatabase(const TString& mapName) // FUNCTION: SHH 0x1012cb40
+void TDialogueEngine::LoadDialogueDatabase(const TString& mapName) // FUNCTION: SHH 0x1012cb40 // STUB: SHH360 0x82285618
 {
 
 	unsigned __int64 startClocks = TTimerManager::GetClocks();
@@ -2966,7 +2966,7 @@ void TDialogueEngine::LoadDialogueDatabase(const TString& mapName) // FUNCTION: 
 
 
 
-TPhonemeData* TDialogueEngine::GetPhonemeData(const char* name) // FUNCTION: SHH 0x1012d150
+TPhonemeData* TDialogueEngine::GetPhonemeData(const char* name) // FUNCTION: SHH 0x1012d150 // FUNCTION: SHH360 0x8226c5d0
 {
 
 	TPhonemeData* pData = 0; // Local name reconstructed from its use.
@@ -2983,7 +2983,7 @@ TPhonemeData* TDialogueEngine::GetPhonemeData(const char* name) // FUNCTION: SHH
 
 	return pData;
 }
-TPhonemeData* TDialogueEngine::PlayPhonemeData(IObject* talker, const char* name, GSound* pSound) // FUNCTION: SHH 0x1012d220
+TPhonemeData* TDialogueEngine::PlayPhonemeData(IObject* talker, const char* name, GSound* pSound) // FUNCTION: SHH 0x1012d220 // FUNCTION: SHH360 0x8226f808
 {
 
 
@@ -3036,7 +3036,7 @@ TPhonemeData* TDialogueEngine::PlayPhonemeData(IObject* talker, const char* name
 
 
 
-void TDialogueEngine::GetExpressionList(TArray<const char*>& names) // FUNCTION: SHH 0x1012d2e0
+void TDialogueEngine::GetExpressionList(TArray<const char*>& names) // FUNCTION: SHH 0x1012d2e0 // FUNCTION: SHH360 0x82277970
 {
 	names.Clear();
 	unsigned int i = 0;
@@ -3046,7 +3046,7 @@ void TDialogueEngine::GetExpressionList(TArray<const char*>& names) // FUNCTION:
 		names.Add(name);
 	}
 }
-const char* TDialogueEngine::GetExpressionName(unsigned int index) // FUNCTION: SHH 0x1012d360 // The emitted instructions still differ from retail.
+const char* TDialogueEngine::GetExpressionName(unsigned int index) // FUNCTION: SHH 0x1012d360 // The emitted instructions still differ from retail. // FUNCTION: SHH360 0x8226f8d8
 {
 	unsigned int count = ExpressionData.Length();
 	return count > 0 ? *Expressions[index % count].Name : "<Empty>";
@@ -3054,7 +3054,7 @@ const char* TDialogueEngine::GetExpressionName(unsigned int index) // FUNCTION: 
 
 
 
-int TDialogueEngine::GetExpressionIndex(const char* name) // FUNCTION: SHH 0x1012d3c0
+int TDialogueEngine::GetExpressionIndex(const char* name) // FUNCTION: SHH 0x1012d3c0 // FUNCTION: SHH360 0x8226f938
 {
 
 	for (unsigned int i = 0, numExpressions = Expressions.Length(); i < numExpressions; ++i)
@@ -3065,7 +3065,7 @@ int TDialogueEngine::GetExpressionIndex(const char* name) // FUNCTION: SHH 0x101
 
 
 
-void TDialogueEngine::GetExpressionData(unsigned int index, unsigned char& eyebrows, unsigned char& eyeballs, unsigned char& eyelids, unsigned char& mouth) // FUNCTION: SHH 0x1012d440
+void TDialogueEngine::GetExpressionData(unsigned int index, unsigned char& eyebrows, unsigned char& eyeballs, unsigned char& eyelids, unsigned char& mouth) // FUNCTION: SHH 0x1012d440 // FUNCTION: SHH360 0x8226fa08
 {
 	eyebrows = eyeballs = eyelids = mouth = 0;
 	unsigned int count = ExpressionData.Length();
@@ -3082,7 +3082,7 @@ void TDialogueEngine::GetExpressionData(unsigned int index, unsigned char& eyebr
 }
 
 
-void TDialogueEngine::GetExpressionData(const char* name, unsigned char& eyebrows, unsigned char& eyeballs, unsigned char& eyelids, unsigned char& mouth) // FUNCTION: SHH 0x1012d4d0
+void TDialogueEngine::GetExpressionData(const char* name, unsigned char& eyebrows, unsigned char& eyeballs, unsigned char& eyelids, unsigned char& mouth) // FUNCTION: SHH 0x1012d4d0 // FUNCTION: SHH360 0x8226fa88
 {
 	eyebrows = eyeballs = eyelids = mouth = 0;
 	int index = GetExpressionIndex(name);
@@ -3094,7 +3094,7 @@ void TDialogueEngine::GetExpressionData(const char* name, unsigned char& eyebrow
 
 
 
-const char* L_FindPhonemeMatch(TResource<TPackFile>& pPackFile, const char* pSpeakerName, int& index) // FUNCTION: SHH 0x1012d530
+const char* L_FindPhonemeMatch(TResource<TPackFile>& pPackFile, const char* pSpeakerName, int& index) // FUNCTION: SHH 0x1012d530 // FUNCTION: SHH360 0x8226c698
 {
 	if (pPackFile.IsPtrValid())
 	{
@@ -3119,7 +3119,7 @@ const char* L_FindPhonemeMatch(TResource<TPackFile>& pPackFile, const char* pSpe
 
 
 
-void TDialogueEngine::DebugPlayPhonemeLine(ICharacter* pCharacter) // FUNCTION: SHH 0x1012d5f0
+void TDialogueEngine::DebugPlayPhonemeLine(ICharacter* pCharacter) // FUNCTION: SHH 0x1012d5f0 // FUNCTION: SHH360 0x822811c0
 {
 	// Alternate between the generic and the speaker's own phoneme packs, one line per call.
 	static bool bSearchingGen = true;
@@ -3156,7 +3156,7 @@ void TDialogueEngine::DebugPlayPhonemeLine(ICharacter* pCharacter) // FUNCTION: 
 
 
 
-bool TDialogueEngine::SetConditionValue(const char* condition, bool value) // FUNCTION: SHH 0x1012d6e0
+bool TDialogueEngine::SetConditionValue(const char* condition, bool value) // FUNCTION: SHH 0x1012d6e0 // FUNCTION: SHH360 0x8227e678
 {
 	for (int i = 0; i < Conditions.Length(); ++i)
 		if (StrICmp(condition, *Conditions[i].m_name) == 0)
@@ -3173,7 +3173,7 @@ bool TDialogueEngine::SetConditionValue(const char* condition, bool value) // FU
 
 
 
-int TDialogueEngine::GetConditionValue(const char* condition, bool bReportError) // FUNCTION: SHH 0x1012d7d0
+int TDialogueEngine::GetConditionValue(const char* condition, bool bReportError) // FUNCTION: SHH 0x1012d7d0 // FUNCTION: SHH360 0x8227e900
 {
 	for (int i = 0; i < Conditions.Length(); ++i)
 		if (StrICmp(condition, *Conditions[i].m_name) == 0)
@@ -3188,7 +3188,7 @@ int TDialogueEngine::GetConditionValue(const char* condition, bool bReportError)
 
 
 
-void TDialogueEngine::ProcessEvent(const char* pEvent) // FUNCTION: SHH 0x1012d8d0
+void TDialogueEngine::ProcessEvent(const char* pEvent) // FUNCTION: SHH 0x1012d8d0 // STUB: SHH360 0x82273020
 {
 	if (m_bSkipping && !m_bTriggerSkipEvents)
 		return;
@@ -3239,7 +3239,7 @@ void TDialogueEngine::ProcessEvent(const char* pEvent) // FUNCTION: SHH 0x1012d8
 
 
 
-int TDialogueEngine::Conditional(IObject* pObject, const char* pCondition, TDialogueType* pType) // FUNCTION: SHH 0x1012dc50
+int TDialogueEngine::Conditional(IObject* pObject, const char* pCondition, TDialogueType* pType) // FUNCTION: SHH 0x1012dc50 // FUNCTION: SHH360 0x822817f0
 {
 	if (StrCmp(pCondition, "false") == 0)
 		return 0;
@@ -3316,7 +3316,7 @@ int TDialogueEngine::Conditional(IObject* pObject, const char* pCondition, TDial
 
 
 
-int TDialogueEngine::EventConditional(IObject* pObject, TArray<char const*>& dCondition, bool bInvert, TDialogueType* pType) // FUNCTION: SHH 0x1012e010
+int TDialogueEngine::EventConditional(IObject* pObject, TArray<char const*>& dCondition, bool bInvert, TDialogueType* pType) // FUNCTION: SHH 0x1012e010 // FUNCTION: SHH360 0x822812a0
 {
 	if (!dCondition.Length())
 		return -1;
@@ -3345,7 +3345,7 @@ int TDialogueEngine::EventConditional(IObject* pObject, TArray<char const*>& dCo
 
 
 
-int TDialogueEngine::IsObjectTypeOf(IObject* pObject, char* pName) // FUNCTION: SHH 0x1012e0b0
+int TDialogueEngine::IsObjectTypeOf(IObject* pObject, char* pName) // FUNCTION: SHH 0x1012e0b0 // FUNCTION: SHH360 0x82268b98
 {
 	if (!pObject)
 		return 0;
@@ -3369,7 +3369,7 @@ int TDialogueEngine::IsObjectTypeOf(IObject* pObject, char* pName) // FUNCTION: 
 
 
 
-int TDialogueEngine::IsObjectTypeOf(unsigned int id, char* pName) // FUNCTION: SHH 0x1012e1c0
+int TDialogueEngine::IsObjectTypeOf(unsigned int id, char* pName) // FUNCTION: SHH 0x1012e1c0 // FUNCTION: SHH360 0x82268c58
 {
 	return IsObjectTypeOf(TGO::GetObject(id, false), pName);
 }
@@ -3379,7 +3379,7 @@ int TDialogueEngine::IsObjectTypeOf(unsigned int id, char* pName) // FUNCTION: S
 
 
 
-int TDialogueEngine::TestCondition(IObject* pObject, TArray<const char*>& dCondition, TDialogueType* pType) // FUNCTION: SHH 0x1012e1f0
+int TDialogueEngine::TestCondition(IObject* pObject, TArray<const char*>& dCondition, TDialogueType* pType) // FUNCTION: SHH 0x1012e1f0 // STUB: SHH360 0x8227eb90
 {
 
 
@@ -3720,21 +3720,21 @@ int TDialogueEngine::TestCondition(IObject* pObject, TArray<const char*>& dCondi
 
 
 
-void TDialogueEngine::OverideHudType(const bool& bEnable) // FUNCTION: SHH 0x1012f6a0
+void TDialogueEngine::OverideHudType(const bool& bEnable) // FUNCTION: SHH 0x1012f6a0 // FUNCTION: SHH360 0x82268ca8
 {
 	m_bOverideHudType = bEnable;
 }
 
 
 
-bool TDialogueEngine::IsHudType(int thread) // FUNCTION: SHH 0x1012f6c0
+bool TDialogueEngine::IsHudType(int thread) // FUNCTION: SHH 0x1012f6c0 // FUNCTION: SHH360 0x82268cb8
 {
 	return (thread & 0x08000000) != 0;
 }
 
 
 
-void* TDialogueEngine::SerializeBinary(TArchive& aArchive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x1012f6e0
+void* TDialogueEngine::SerializeBinary(TArchive& aArchive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x1012f6e0 // STUB: SHH360 0x82284828
 {
 	unsigned int ver = DIALOGUE_DATABASE_FILEVERSION;
 	aArchive << ver;
@@ -3898,53 +3898,53 @@ void* TDialogueEngine::SerializeBinary(TArchive& aArchive, int archiveLength, co
 
 
 
-// FUNCTION: SHH 0x10133830 ??C?$TResource@UTPackFile@@@@QAEPAUTPackFile@@XZ
+// FUNCTION: SHH 0x10133830 ??C?$TResource@UTPackFile@@@@QAEPAUTPackFile@@XZ // STUB: SHH360 0x82268cf0
 template TPackFile* TResource<TPackFile>::operator->();
-// FUNCTION: SHH 0x10133990 ??0?$TArray@PAUIObject@@@@QAE@XZ
-// FUNCTION: SHH 0x10133a10 ??1?$TArray@PAUIObject@@@@UAE@XZ
-// FUNCTION: SHH 0x10133b00 ?Reset@?$TArray@PAUIObject@@@@QAEXXZ
-// FUNCTION: SHH 0x10133bb0 ?OnHeapSwitch@?$TArray@PAUIObject@@@@UAEXXZ
-// FUNCTION: SHH 0x10133bf0 ?OnHeapReset@?$TArray@PAUIObject@@@@UAEXXZ
-// FUNCTION: SHH 0x10138170 ??1?$TArray@PAUIDialogCondition@@@@UAE@XZ
-// FUNCTION: SHH 0x10138260 ?Clear@?$TArray@PAUIDialogCondition@@@@QAEXXZ
-// FUNCTION: SHH 0x101382e0 ?OnHeapSwitch@?$TArray@PAUIDialogCondition@@@@UAEXXZ
-// FUNCTION: SHH 0x10138320 ?OnHeapReset@?$TArray@PAUIDialogCondition@@@@UAEXXZ
-// FUNCTION: SHH 0x101383e0 ?Remove@?$TArray@PAUIDialogCondition@@@@QAE_NH@Z
-// FUNCTION: SHH 0x10138610 ?Clear@?$TArray@PBD@@QAEXXZ
-// FUNCTION: SHH 0x10138690 ??0?$TArray@PAUICharacter@@@@QAE@XZ
-// FUNCTION: SHH 0x10138710 ??1?$TArray@PAUICharacter@@@@UAE@XZ
-// FUNCTION: SHH 0x10138800 ?OnHeapSwitch@?$TArray@PAUICharacter@@@@UAEXXZ
-// FUNCTION: SHH 0x10138840 ?OnHeapReset@?$TArray@PAUICharacter@@@@UAEXXZ
-// FUNCTION: SHH 0x10138900 ?Add@?$TArray@PAUICharacter@@@@QAEHABQAUICharacter@@@Z
-// FUNCTION: SHH 0x10138e70 ??1?$TArray@PAUTDialogueLine@@@@UAE@XZ
-// FUNCTION: SHH 0x10138f60 ?OnHeapSwitch@?$TArray@PAUTDialogueLine@@@@UAEXXZ
-// FUNCTION: SHH 0x10138fa0 ?OnHeapReset@?$TArray@PAUTDialogueLine@@@@UAEXXZ
-// FUNCTION: SHH 0x10139060 ?Add@?$TArray@PAUTDialogueLine@@@@QAEHABQAUTDialogueLine@@@Z
-// FUNCTION: SHH 0x101391c0 ??$rtti_cast@UIAnimatedMesh@@@@YAPAUIAnimatedMesh@@PAUTRTTI@@@Z
-// FUNCTION: SHH 0x1013a5e0 ??_G?$TArray@PAUIObject@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1013aaa0 ??_E?$TArray@PAUIDialogCondition@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1013ab50 ??_E?$TArray@PAUICharacter@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1013abd0 ??_E?$TArray@PAUTDialogueLine@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1013ae20 ?At@?$TArray@I@@QBEABIH@Z
-// FUNCTION: SHH 0x1013af10 ??$Add@PBQAUIObject@@@?$TArray@PAUIObject@@@@QAEXPBQAUIObject@@0@Z
-// FUNCTION: SHH 0x1013db20 ?At@?$TArray@PAUIDialogCondition@@@@QAEAAPAUIDialogCondition@@H@Z
-// FUNCTION: SHH 0x1013dc10 ?Erase@?$TArray@PAUIDialogCondition@@@@QAEXPAPAUIDialogCondition@@0@Z
-// FUNCTION: SHH 0x1013de10 ?At@?$TArray@PAUIPickup@@@@QBEABQAUIPickup@@H@Z
-// FUNCTION: SHH 0x1013df00 ??0?$TArray@PAUICharacter@@@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x1013dfd0 ?At@?$TArray@PAUICharacter@@@@QAEAAPAUICharacter@@H@Z
-// FUNCTION: SHH 0x1013e0c0 ?Expand@?$TArray@PAUICharacter@@@@AAEXH@Z
-// FUNCTION: SHH 0x1013e160 ?MoveToNewBuffer@?$TArray@PAUICharacter@@@@AAEXXZ
-// FUNCTION: SHH 0x1013e490 ?At@?$TArray@PAUTDialogueLine@@@@QAEAAPAUTDialogueLine@@H@Z
-// FUNCTION: SHH 0x1013e580 ?Expand@?$TArray@PAUTDialogueLine@@@@AAEXH@Z
-// FUNCTION: SHH 0x1013e620 ?MoveToNewBuffer@?$TArray@PAUTDialogueLine@@@@AAEXXZ
-// FUNCTION: SHH 0x10141550 ?SetAllocLength@?$TArray@PAUICharacter@@@@QAEXH@Z
-// FUNCTION: SHH 0x10141700 ?Allocate@?$TArray@PAUICharacter@@@@CAPAPAUICharacter@@H@Z
-// FUNCTION: SHH 0x101419f0 ?SetAllocLength@?$TArray@PAUTDialogueLine@@@@QAEXH@Z
-// FUNCTION: SHH 0x10141ba0 ?Allocate@?$TArray@PAUTDialogueLine@@@@CAPAPAUTDialogueLine@@H@Z
-// FUNCTION: SHH 0x10143310 ?Erase@?$TArray@PAUICharacter@@@@QAEXPAPAUICharacter@@0@Z
-// FUNCTION: SHH 0x101433f0 ??$Add@PBQAUICharacter@@@?$TArray@PAUICharacter@@@@QAEXPBQAUICharacter@@0@Z
-// FUNCTION: SHH 0x10143530 ?Erase@?$TArray@PAUTDialogueLine@@@@QAEXPAPAUTDialogueLine@@0@Z
-// FUNCTION: SHH 0x10144eb0 ?Reset@?$TArray@PAUICharacter@@@@QAEXXZ
+// FUNCTION: SHH 0x10133990 ??0?$TArray@PAUIObject@@@@QAE@XZ // FUNCTION: SHH360 0x82268de8
+// FUNCTION: SHH 0x10133a10 ??1?$TArray@PAUIObject@@@@UAE@XZ // FUNCTION: SHH360 0x8226faf0
+// FUNCTION: SHH 0x10133b00 ?Reset@?$TArray@PAUIObject@@@@QAEXXZ // FUNCTION: SHH360 0x8226fb68
+// FUNCTION: SHH 0x10133bb0 ?OnHeapSwitch@?$TArray@PAUIObject@@@@UAEXXZ // FUNCTION: SHH360 0x82268e40
+// FUNCTION: SHH 0x10133bf0 ?OnHeapReset@?$TArray@PAUIObject@@@@UAEXXZ // FUNCTION: SHH360 0x8226fbd0
+// FUNCTION: SHH 0x10138170 ??1?$TArray@PAUIDialogCondition@@@@UAE@XZ // FUNCTION: SHH360 0x822708d0
+// FUNCTION: SHH 0x10138260 ?Clear@?$TArray@PAUIDialogCondition@@@@QAEXXZ // FUNCTION: SHH360 0x82270948
+// FUNCTION: SHH 0x101382e0 ?OnHeapSwitch@?$TArray@PAUIDialogCondition@@@@UAEXXZ // FUNCTION: SHH360 0x82269728
+// FUNCTION: SHH 0x10138320 ?OnHeapReset@?$TArray@PAUIDialogCondition@@@@UAEXXZ // FUNCTION: SHH360 0x82270990
+// FUNCTION: SHH 0x101383e0 ?Remove@?$TArray@PAUIDialogCondition@@@@QAE_NH@Z // FUNCTION: SHH360 0x82274190
+// FUNCTION: SHH 0x10138610 ?Clear@?$TArray@PBD@@QAEXXZ // FUNCTION: SHH360 0x82270a70
+// FUNCTION: SHH 0x10138690 ??0?$TArray@PAUICharacter@@@@QAE@XZ // FUNCTION: SHH360 0x822697e0
+// FUNCTION: SHH 0x10138710 ??1?$TArray@PAUICharacter@@@@UAE@XZ // FUNCTION: SHH360 0x82270b20
+// FUNCTION: SHH 0x10138800 ?OnHeapSwitch@?$TArray@PAUICharacter@@@@UAEXXZ // FUNCTION: SHH360 0x82269838
+// FUNCTION: SHH 0x10138840 ?OnHeapReset@?$TArray@PAUICharacter@@@@UAEXXZ // FUNCTION: SHH360 0x82270b98
+// FUNCTION: SHH 0x10138900 ?Add@?$TArray@PAUICharacter@@@@QAEHABQAUICharacter@@@Z // FUNCTION: SHH360 0x822765e8
+// FUNCTION: SHH 0x10138e70 ??1?$TArray@PAUTDialogueLine@@@@UAE@XZ // FUNCTION: SHH360 0x82270c00
+// FUNCTION: SHH 0x10138f60 ?OnHeapSwitch@?$TArray@PAUTDialogueLine@@@@UAEXXZ // FUNCTION: SHH360 0x82269948
+// FUNCTION: SHH 0x10138fa0 ?OnHeapReset@?$TArray@PAUTDialogueLine@@@@UAEXXZ // FUNCTION: SHH360 0x82270c78
+// FUNCTION: SHH 0x10139060 ?Add@?$TArray@PAUTDialogueLine@@@@QAEHABQAUTDialogueLine@@@Z // FUNCTION: SHH360 0x822766c8
+// FUNCTION: SHH 0x101391c0 ??$rtti_cast@UIAnimatedMesh@@@@YAPAUIAnimatedMesh@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8226c968
+// FUNCTION: SHH 0x1013a5e0 ??_G?$TArray@PAUIObject@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82270ce0
+// FUNCTION: SHH 0x1013aaa0 ??_E?$TArray@PAUIDialogCondition@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82270fb0
+// FUNCTION: SHH 0x1013ab50 ??_E?$TArray@PAUICharacter@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82271050
+// FUNCTION: SHH 0x1013abd0 ??_E?$TArray@PAUTDialogueLine@@@@UAEPAXI@Z // FUNCTION: SHH360 0x822710a0
+// FUNCTION: SHH 0x1013ae20 ?At@?$TArray@I@@QBEABIH@Z // FUNCTION: SHH360 0x82269b50
+// FUNCTION: SHH 0x1013af10 ??$Add@PBQAUIObject@@@?$TArray@PAUIObject@@@@QAEXPBQAUIObject@@0@Z // FUNCTION: SHH360 0x822767a8
+// FUNCTION: SHH 0x1013db20 ?At@?$TArray@PAUIDialogCondition@@@@QAEAAPAUIDialogCondition@@H@Z // FUNCTION: SHH360 0x8226a3f8
+// FUNCTION: SHH 0x1013dc10 ?Erase@?$TArray@PAUIDialogCondition@@@@QAEXPAPAUIDialogCondition@@0@Z // FUNCTION: SHH360 0x82271618
+// FUNCTION: SHH 0x1013de10 ?At@?$TArray@PAUIPickup@@@@QBEABQAUIPickup@@H@Z // FUNCTION: SHH360 0x8226a510
+// FUNCTION: SHH 0x1013df00 ??0?$TArray@PAUICharacter@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8227b218
+// FUNCTION: SHH 0x1013dfd0 ?At@?$TArray@PAUICharacter@@@@QAEAAPAUICharacter@@H@Z // FUNCTION: SHH360 0x8226a5b8
+// FUNCTION: SHH 0x1013e0c0 ?Expand@?$TArray@PAUICharacter@@@@AAEXH@Z // STUB: SHH360 0x82274a10
+// FUNCTION: SHH 0x1013e160 ?MoveToNewBuffer@?$TArray@PAUICharacter@@@@AAEXXZ // FUNCTION: SHH360 0x822716f0
+// FUNCTION: SHH 0x1013e490 ?At@?$TArray@PAUTDialogueLine@@@@QAEAAPAUTDialogueLine@@H@Z // FUNCTION: SHH360 0x8226a718
+// FUNCTION: SHH 0x1013e580 ?Expand@?$TArray@PAUTDialogueLine@@@@AAEXH@Z // STUB: SHH360 0x82274ab8
+// FUNCTION: SHH 0x1013e620 ?MoveToNewBuffer@?$TArray@PAUTDialogueLine@@@@AAEXXZ // FUNCTION: SHH360 0x82271780
+// FUNCTION: SHH 0x10141550 ?SetAllocLength@?$TArray@PAUICharacter@@@@QAEXH@Z // FUNCTION: SHH360 0x822720a8
+// FUNCTION: SHH 0x10141700 ?Allocate@?$TArray@PAUICharacter@@@@CAPAPAUICharacter@@H@Z // FUNCTION: SHH360 0x8226af20
+// FUNCTION: SHH 0x101419f0 ?SetAllocLength@?$TArray@PAUTDialogueLine@@@@QAEXH@Z // FUNCTION: SHH360 0x822721c0
+// FUNCTION: SHH 0x10141ba0 ?Allocate@?$TArray@PAUTDialogueLine@@@@CAPAPAUTDialogueLine@@H@Z // FUNCTION: SHH360 0x8226af80
+// FUNCTION: SHH 0x10143310 ?Erase@?$TArray@PAUICharacter@@@@QAEXPAPAUICharacter@@0@Z // FUNCTION: SHH360 0x8226dd38
+// FUNCTION: SHH 0x101433f0 ??$Add@PBQAUICharacter@@@?$TArray@PAUICharacter@@@@QAEXPBQAUICharacter@@0@Z // FUNCTION: SHH360 0x82277660
+// FUNCTION: SHH 0x10143530 ?Erase@?$TArray@PAUTDialogueLine@@@@QAEXPAPAUTDialogueLine@@0@Z // FUNCTION: SHH360 0x8226de00
+// FUNCTION: SHH 0x10144eb0 ?Reset@?$TArray@PAUICharacter@@@@QAEXXZ // FUNCTION: SHH360 0x8226e750
 
 template TArray<IObject*>::TArray();
 template TArray<IObject*>::~TArray();
@@ -3987,538 +3987,538 @@ template void TArray<ICharacter*>::Erase(ICharacter**, ICharacter**);
 template void TArray<ICharacter*>::Add<ICharacter* const*>(ICharacter* const*, ICharacter* const*);
 template void TArray<TDialogueLine*>::Erase(TDialogueLine**, TDialogueLine**);
 template void TArray<ICharacter*>::Reset();
-// FUNCTION: SHH 0x10133cb0 ?Add@?$TArray@PAUIObject@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x10133cb0 ?Add@?$TArray@PAUIObject@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82277a50
 template void TArray<IObject*>::Add(TArray<IObject*> const&);
-// FUNCTION: SHH 0x101414c0 ?Add@?$TArray@PAUICharacter@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x101414c0 ?Add@?$TArray@PAUICharacter@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x822788c8
 template void TArray<ICharacter*>::Add(TArray<ICharacter*> const&);
-// FUNCTION: SHH 0x101443e0 ??4?$TArray@PAUICharacter@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x101443e0 ??4?$TArray@PAUICharacter@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82278a30
 template TArray<ICharacter*>& TArray<ICharacter*>::operator=(TArray<ICharacter*> const&);
 
-// FUNCTION: SHH 0x101357f0 ??1?$TArray@UTTalker@@@@UAE@XZ
+// FUNCTION: SHH 0x101357f0 ??1?$TArray@UTTalker@@@@UAE@XZ // FUNCTION: SHH360 0x82270120
 template TArray<TTalker>::~TArray();
-// FUNCTION: SHH 0x10135900 ?Reset@?$TArray@UTTalker@@@@QAEXXZ
+// FUNCTION: SHH 0x10135900 ?Reset@?$TArray@UTTalker@@@@QAEXXZ // FUNCTION: SHH360 0x82270198
 template void TArray<TTalker>::Reset();
-// FUNCTION: SHH 0x101359d0 ?OnHeapSwitch@?$TArray@UTTalker@@@@UAEXXZ
+// FUNCTION: SHH 0x101359d0 ?OnHeapSwitch@?$TArray@UTTalker@@@@UAEXXZ // FUNCTION: SHH360 0x82269138
 template void TArray<TTalker>::OnHeapSwitch();
-// FUNCTION: SHH 0x10135a10 ?OnHeapReset@?$TArray@UTTalker@@@@UAEXXZ
+// FUNCTION: SHH 0x10135a10 ?OnHeapReset@?$TArray@UTTalker@@@@UAEXXZ // FUNCTION: SHH360 0x82270200
 template void TArray<TTalker>::OnHeapReset();
-// FUNCTION: SHH 0x10138450 ?Add@?$TArray@UTColorString@@@@QAEHABUTColorString@@@Z
+// FUNCTION: SHH 0x10138450 ?Add@?$TArray@UTColorString@@@@QAEHABUTColorString@@@Z // FUNCTION: SHH360 0x82277e88
 template int TArray<TColorString>::Add(TColorString const&);
-// FUNCTION: SHH 0x1013dcf0 ?Expand@?$TArray@UTColorString@@@@AAEXH@Z
+// FUNCTION: SHH 0x1013dcf0 ?Expand@?$TArray@UTColorString@@@@AAEXH@Z // STUB: SHH360 0x82276b28
 template void TArray<TColorString>::Expand(int);
-// FUNCTION: SHH 0x1013dd90 ?MoveToNewBuffer@?$TArray@UTColorString@@@@AAEXXZ
+// FUNCTION: SHH 0x1013dd90 ?MoveToNewBuffer@?$TArray@UTColorString@@@@AAEXXZ // FUNCTION: SHH360 0x82274970
 template void TArray<TColorString>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10141240 ?SetAllocLength@?$TArray@UTColorString@@@@QAEXH@Z
+// FUNCTION: SHH 0x10141240 ?SetAllocLength@?$TArray@UTColorString@@@@QAEXH@Z // FUNCTION: SHH360 0x82275158
 template void TArray<TColorString>::SetAllocLength(int);
-// FUNCTION: SHH 0x101413b0 ?Allocate@?$TArray@UTColorString@@@@CAPAUTColorString@@H@Z
+// FUNCTION: SHH 0x101413b0 ?Allocate@?$TArray@UTColorString@@@@CAPAUTColorString@@H@Z // FUNCTION: SHH360 0x8226aef0
 template TColorString* TArray<TColorString>::Allocate(int);
-// FUNCTION: SHH 0x10143190 ?Erase@?$TArray@UTColorString@@@@QAEXPAUTColorString@@0@Z
+// FUNCTION: SHH 0x10143190 ?Erase@?$TArray@UTColorString@@@@QAEXPAUTColorString@@0@Z // FUNCTION: SHH360 0x82272478
 template void TArray<TColorString>::Erase(TColorString*, TColorString*);
-// FUNCTION: SHH 0x101432a0 ??$Destroy@PAUTColorString@@@opt@@YAXPAUTColorString@@0@Z
+// FUNCTION: SHH 0x101432a0 ??$Destroy@PAUTColorString@@@opt@@YAXPAUTColorString@@0@Z // FUNCTION: SHH360 0x822716c0
 template void opt::Destroy<TColorString*>(TColorString*, TColorString*);
-// FUNCTION: SHH 0x1013a7a0 ??_E?$TArray@UTTalker@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x1013a7a0 ??_E?$TArray@UTTalker@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82270dd0
 
 // Compiler-generated functions
-// FUNCTION: SHH 0x10133230 ??1TColorString@@QAE@XZ
-// FUNCTION: SHH 0x1013aae0 ??0TColorString@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x10141400 ??$UninitializedCopy@PAUTColorString@@PAU1@@opt@@YAXPAUTColorString@@00@Z
-// FUNCTION: SHH 0x10144310 ??$MoveOpt@PAUTColorString@@PAU1@@detail@opt@@YAXPAUTColorString@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x10133230 ??1TColorString@@QAE@XZ // FUNCTION: SHH360 0x82267a68
+// FUNCTION: SHH 0x1013aae0 ??0TColorString@@QAE@ABU0@@Z // FUNCTION: SHH360 0x822699c0
+// FUNCTION: SHH 0x10141400 ??$UninitializedCopy@PAUTColorString@@PAU1@@opt@@YAXPAUTColorString@@00@Z // FUNCTION: SHH360 0x82272078
+// FUNCTION: SHH 0x10144310 ??$MoveOpt@PAUTColorString@@PAU1@@detail@opt@@YAXPAUTColorString@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8226dfe8
 
-// FUNCTION: SHH 0x10133d40 ?Add@?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@QAEHABUTFeedbackEntry@TFeedbackEngine@@@Z
+// FUNCTION: SHH 0x10133d40 ?Add@?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@QAEHABUTFeedbackEntry@TFeedbackEngine@@@Z // FUNCTION: SHH360 0x82279858
 template int TArray<TFeedbackEngine::TFeedbackEntry>::Add(TFeedbackEngine::TFeedbackEntry const&);
-// FUNCTION: SHH 0x10133f40 ?Remove@?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10133f40 ?Remove@?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@QAE_NH@Z // FUNCTION: SHH360 0x82276580
 template bool TArray<TFeedbackEngine::TFeedbackEntry>::Remove(int);
-// FUNCTION: SHH 0x10133fb0 ??0?$TArray@UTCameraDirection@@@@QAE@XZ
+// FUNCTION: SHH 0x10133fb0 ??0?$TArray@UTCameraDirection@@@@QAE@XZ // FUNCTION: SHH360 0x82268ee8
 template TArray<TCameraDirection>::TArray();
-// FUNCTION: SHH 0x10134030 ??1?$TArray@UTCameraDirection@@@@UAE@XZ
+// FUNCTION: SHH 0x10134030 ??1?$TArray@UTCameraDirection@@@@UAE@XZ // FUNCTION: SHH360 0x8226fc38
 template TArray<TCameraDirection>::~TArray();
-// FUNCTION: SHH 0x10134140 ?Reset@?$TArray@UTCameraDirection@@@@QAEXXZ
+// FUNCTION: SHH 0x10134140 ?Reset@?$TArray@UTCameraDirection@@@@QAEXXZ // FUNCTION: SHH360 0x8226fcb0
 template void TArray<TCameraDirection>::Reset();
-// FUNCTION: SHH 0x10134210 ?OnHeapSwitch@?$TArray@UTCameraDirection@@@@UAEXXZ
+// FUNCTION: SHH 0x10134210 ?OnHeapSwitch@?$TArray@UTCameraDirection@@@@UAEXXZ // FUNCTION: SHH360 0x82268f40
 template void TArray<TCameraDirection>::OnHeapSwitch();
-// FUNCTION: SHH 0x10134250 ?OnHeapReset@?$TArray@UTCameraDirection@@@@UAEXXZ
+// FUNCTION: SHH 0x10134250 ?OnHeapReset@?$TArray@UTCameraDirection@@@@UAEXXZ // FUNCTION: SHH360 0x8226fd18
 template void TArray<TCameraDirection>::OnHeapReset();
-// FUNCTION: SHH 0x10134330 ??0?$TArray@UTAnimationDirection@@@@QAE@XZ
+// FUNCTION: SHH 0x10134330 ??0?$TArray@UTAnimationDirection@@@@QAE@XZ // FUNCTION: SHH360 0x82268f60
 template TArray<TAnimationDirection>::TArray();
-// FUNCTION: SHH 0x101343b0 ??1?$TArray@UTAnimationDirection@@@@UAE@XZ
+// FUNCTION: SHH 0x101343b0 ??1?$TArray@UTAnimationDirection@@@@UAE@XZ // FUNCTION: SHH360 0x82273418
 template TArray<TAnimationDirection>::~TArray();
-// FUNCTION: SHH 0x101344b0 ?Reset@?$TArray@UTAnimationDirection@@@@QAEXXZ
+// FUNCTION: SHH 0x101344b0 ?Reset@?$TArray@UTAnimationDirection@@@@QAEXXZ // FUNCTION: SHH360 0x822734c0
 template void TArray<TAnimationDirection>::Reset();
-// FUNCTION: SHH 0x10134570 ?OnHeapSwitch@?$TArray@UTAnimationDirection@@@@UAEXXZ
+// FUNCTION: SHH 0x10134570 ?OnHeapSwitch@?$TArray@UTAnimationDirection@@@@UAEXXZ // FUNCTION: SHH360 0x82268fb8
 template void TArray<TAnimationDirection>::OnHeapSwitch();
-// FUNCTION: SHH 0x101345b0 ?OnHeapReset@?$TArray@UTAnimationDirection@@@@UAEXXZ
+// FUNCTION: SHH 0x101345b0 ?OnHeapReset@?$TArray@UTAnimationDirection@@@@UAEXXZ // FUNCTION: SHH360 0x82273558
 template void TArray<TAnimationDirection>::OnHeapReset();
-// FUNCTION: SHH 0x10134680 ??0?$TArray@UTEventDirection@@@@QAE@XZ
+// FUNCTION: SHH 0x10134680 ??0?$TArray@UTEventDirection@@@@QAE@XZ // FUNCTION: SHH360 0x82268fd8
 template TArray<TEventDirection>::TArray();
-// FUNCTION: SHH 0x10134700 ??1?$TArray@UTEventDirection@@@@UAE@XZ
+// FUNCTION: SHH 0x10134700 ??1?$TArray@UTEventDirection@@@@UAE@XZ // FUNCTION: SHH360 0x822735f0
 template TArray<TEventDirection>::~TArray();
-// FUNCTION: SHH 0x10134800 ?Reset@?$TArray@UTEventDirection@@@@QAEXXZ
+// FUNCTION: SHH 0x10134800 ?Reset@?$TArray@UTEventDirection@@@@QAEXXZ // FUNCTION: SHH360 0x82273690
 template void TArray<TEventDirection>::Reset();
-// FUNCTION: SHH 0x101348c0 ?OnHeapSwitch@?$TArray@UTEventDirection@@@@UAEXXZ
+// FUNCTION: SHH 0x101348c0 ?OnHeapSwitch@?$TArray@UTEventDirection@@@@UAEXXZ // FUNCTION: SHH360 0x82269030
 template void TArray<TEventDirection>::OnHeapSwitch();
-// FUNCTION: SHH 0x10134900 ?OnHeapReset@?$TArray@UTEventDirection@@@@UAEXXZ
+// FUNCTION: SHH 0x10134900 ?OnHeapReset@?$TArray@UTEventDirection@@@@UAEXXZ // FUNCTION: SHH360 0x82273720
 template void TArray<TEventDirection>::OnHeapReset();
-// FUNCTION: SHH 0x101349d0 ??0?$TArray@UTSoundDirection@@@@QAE@XZ
+// FUNCTION: SHH 0x101349d0 ??0?$TArray@UTSoundDirection@@@@QAE@XZ // FUNCTION: SHH360 0x82269050
 template TArray<TSoundDirection>::TArray();
-// FUNCTION: SHH 0x10134a50 ??1?$TArray@UTSoundDirection@@@@UAE@XZ
+// FUNCTION: SHH 0x10134a50 ??1?$TArray@UTSoundDirection@@@@UAE@XZ // FUNCTION: SHH360 0x8226fd80
 template TArray<TSoundDirection>::~TArray();
-// FUNCTION: SHH 0x10134b60 ?Reset@?$TArray@UTSoundDirection@@@@QAEXXZ
+// FUNCTION: SHH 0x10134b60 ?Reset@?$TArray@UTSoundDirection@@@@QAEXXZ // FUNCTION: SHH360 0x8226fdf8
 template void TArray<TSoundDirection>::Reset();
-// FUNCTION: SHH 0x10134c30 ?OnHeapSwitch@?$TArray@UTSoundDirection@@@@UAEXXZ
+// FUNCTION: SHH 0x10134c30 ?OnHeapSwitch@?$TArray@UTSoundDirection@@@@UAEXXZ // FUNCTION: SHH360 0x822690a8
 template void TArray<TSoundDirection>::OnHeapSwitch();
-// FUNCTION: SHH 0x10134c70 ?OnHeapReset@?$TArray@UTSoundDirection@@@@UAEXXZ
+// FUNCTION: SHH 0x10134c70 ?OnHeapReset@?$TArray@UTSoundDirection@@@@UAEXXZ // FUNCTION: SHH360 0x8226fe60
 template void TArray<TSoundDirection>::OnHeapReset();
-// FUNCTION: SHH 0x10135af0 ??1?$TArray@UTDialogueEventShortcut@@@@UAE@XZ
+// FUNCTION: SHH 0x10135af0 ??1?$TArray@UTDialogueEventShortcut@@@@UAE@XZ // FUNCTION: SHH360 0x822737b8
 template TArray<TDialogueEventShortcut>::~TArray();
-// FUNCTION: SHH 0x10135bf0 ?Reset@?$TArray@UTDialogueEventShortcut@@@@QAEXXZ
+// FUNCTION: SHH 0x10135bf0 ?Reset@?$TArray@UTDialogueEventShortcut@@@@QAEXXZ // FUNCTION: SHH360 0x82273860
 template void TArray<TDialogueEventShortcut>::Reset();
-// FUNCTION: SHH 0x10135cb0 ?OnHeapSwitch@?$TArray@UTDialogueEventShortcut@@@@UAEXXZ
+// FUNCTION: SHH 0x10135cb0 ?OnHeapSwitch@?$TArray@UTDialogueEventShortcut@@@@UAEXXZ // FUNCTION: SHH360 0x822691b0
 template void TArray<TDialogueEventShortcut>::OnHeapSwitch();
-// FUNCTION: SHH 0x10135cf0 ?OnHeapReset@?$TArray@UTDialogueEventShortcut@@@@UAEXXZ
+// FUNCTION: SHH 0x10135cf0 ?OnHeapReset@?$TArray@UTDialogueEventShortcut@@@@UAEXXZ // FUNCTION: SHH360 0x822738f8
 template void TArray<TDialogueEventShortcut>::OnHeapReset();
-// FUNCTION: SHH 0x10135dc0 ??1?$TArray@UTDialogueName@@@@UAE@XZ
+// FUNCTION: SHH 0x10135dc0 ??1?$TArray@UTDialogueName@@@@UAE@XZ // FUNCTION: SHH360 0x82273990
 template TArray<TDialogueName>::~TArray();
-// FUNCTION: SHH 0x10135ec0 ?Reset@?$TArray@UTDialogueName@@@@QAEXXZ
+// FUNCTION: SHH 0x10135ec0 ?Reset@?$TArray@UTDialogueName@@@@QAEXXZ // FUNCTION: SHH360 0x82273a30
 template void TArray<TDialogueName>::Reset();
-// FUNCTION: SHH 0x10135f80 ?OnHeapSwitch@?$TArray@UTDialogueName@@@@UAEXXZ
+// FUNCTION: SHH 0x10135f80 ?OnHeapSwitch@?$TArray@UTDialogueName@@@@UAEXXZ // FUNCTION: SHH360 0x82269228
 template void TArray<TDialogueName>::OnHeapSwitch();
-// FUNCTION: SHH 0x10135fc0 ?OnHeapReset@?$TArray@UTDialogueName@@@@UAEXXZ
+// FUNCTION: SHH 0x10135fc0 ?OnHeapReset@?$TArray@UTDialogueName@@@@UAEXXZ // FUNCTION: SHH360 0x82273ac0
 template void TArray<TDialogueName>::OnHeapReset();
-// FUNCTION: SHH 0x10136090 ??1?$TArray@UTDialogueSpeaker@@@@UAE@XZ
+// FUNCTION: SHH 0x10136090 ??1?$TArray@UTDialogueSpeaker@@@@UAE@XZ // FUNCTION: SHH360 0x82273b50
 template TArray<TDialogueSpeaker>::~TArray();
-// FUNCTION: SHH 0x10136190 ?Reset@?$TArray@UTDialogueSpeaker@@@@QAEXXZ
+// FUNCTION: SHH 0x10136190 ?Reset@?$TArray@UTDialogueSpeaker@@@@QAEXXZ // FUNCTION: SHH360 0x82273bf0
 template void TArray<TDialogueSpeaker>::Reset();
-// FUNCTION: SHH 0x10136250 ?OnHeapSwitch@?$TArray@UTDialogueSpeaker@@@@UAEXXZ
+// FUNCTION: SHH 0x10136250 ?OnHeapSwitch@?$TArray@UTDialogueSpeaker@@@@UAEXXZ // FUNCTION: SHH360 0x822692a8
 template void TArray<TDialogueSpeaker>::OnHeapSwitch();
-// FUNCTION: SHH 0x10136290 ?OnHeapReset@?$TArray@UTDialogueSpeaker@@@@UAEXXZ
+// FUNCTION: SHH 0x10136290 ?OnHeapReset@?$TArray@UTDialogueSpeaker@@@@UAEXXZ // FUNCTION: SHH360 0x82273c80
 template void TArray<TDialogueSpeaker>::OnHeapReset();
-// FUNCTION: SHH 0x10136360 ??1?$TArray@UTDialogueExpression@@@@UAE@XZ
+// FUNCTION: SHH 0x10136360 ??1?$TArray@UTDialogueExpression@@@@UAE@XZ // FUNCTION: SHH360 0x82270268
 template TArray<TDialogueExpression>::~TArray();
-// FUNCTION: SHH 0x10136470 ?Reset@?$TArray@UTDialogueExpression@@@@QAEXXZ
+// FUNCTION: SHH 0x10136470 ?Reset@?$TArray@UTDialogueExpression@@@@QAEXXZ // FUNCTION: SHH360 0x822702e0
 template void TArray<TDialogueExpression>::Reset();
-// FUNCTION: SHH 0x10136540 ?OnHeapSwitch@?$TArray@UTDialogueExpression@@@@UAEXXZ
+// FUNCTION: SHH 0x10136540 ?OnHeapSwitch@?$TArray@UTDialogueExpression@@@@UAEXXZ // FUNCTION: SHH360 0x82269328
 template void TArray<TDialogueExpression>::OnHeapSwitch();
-// FUNCTION: SHH 0x10136580 ?OnHeapReset@?$TArray@UTDialogueExpression@@@@UAEXXZ
+// FUNCTION: SHH 0x10136580 ?OnHeapReset@?$TArray@UTDialogueExpression@@@@UAEXXZ // FUNCTION: SHH360 0x82270348
 template void TArray<TDialogueExpression>::OnHeapReset();
-// FUNCTION: SHH 0x10136660 ??1?$TArray@UTDialogueCondition@@@@UAE@XZ
+// FUNCTION: SHH 0x10136660 ??1?$TArray@UTDialogueCondition@@@@UAE@XZ // FUNCTION: SHH360 0x82273d10
 template TArray<TDialogueCondition>::~TArray();
-// FUNCTION: SHH 0x10136760 ?OnHeapSwitch@?$TArray@UTDialogueCondition@@@@UAEXXZ
+// FUNCTION: SHH 0x10136760 ?OnHeapSwitch@?$TArray@UTDialogueCondition@@@@UAEXXZ // FUNCTION: SHH360 0x822693a8
 template void TArray<TDialogueCondition>::OnHeapSwitch();
-// FUNCTION: SHH 0x101367a0 ?OnHeapReset@?$TArray@UTDialogueCondition@@@@UAEXXZ
+// FUNCTION: SHH 0x101367a0 ?OnHeapReset@?$TArray@UTDialogueCondition@@@@UAEXXZ // FUNCTION: SHH360 0x82273db0
 template void TArray<TDialogueCondition>::OnHeapReset();
-// FUNCTION: SHH 0x10136870 ??1?$TArray@UTDialogueType@@@@UAE@XZ
+// FUNCTION: SHH 0x10136870 ??1?$TArray@UTDialogueType@@@@UAE@XZ // FUNCTION: SHH360 0x82273e40
 template TArray<TDialogueType>::~TArray();
-// FUNCTION: SHH 0x10136970 ?Reset@?$TArray@UTDialogueType@@@@QAEXXZ
+// FUNCTION: SHH 0x10136970 ?Reset@?$TArray@UTDialogueType@@@@QAEXXZ // FUNCTION: SHH360 0x82273ee0
 template void TArray<TDialogueType>::Reset();
-// FUNCTION: SHH 0x10136a30 ?OnHeapSwitch@?$TArray@UTDialogueType@@@@UAEXXZ
+// FUNCTION: SHH 0x10136a30 ?OnHeapSwitch@?$TArray@UTDialogueType@@@@UAEXXZ // FUNCTION: SHH360 0x82269428
 template void TArray<TDialogueType>::OnHeapSwitch();
-// FUNCTION: SHH 0x10136a70 ?OnHeapReset@?$TArray@UTDialogueType@@@@UAEXXZ
+// FUNCTION: SHH 0x10136a70 ?OnHeapReset@?$TArray@UTDialogueType@@@@UAEXXZ // FUNCTION: SHH360 0x82273f70
 template void TArray<TDialogueType>::OnHeapReset();
-// FUNCTION: SHH 0x10136b40 ??1?$TArray@UTDialogueLine@@@@UAE@XZ
+// FUNCTION: SHH 0x10136b40 ??1?$TArray@UTDialogueLine@@@@UAE@XZ // FUNCTION: SHH360 0x82279ec0
 template TArray<TDialogueLine>::~TArray();
-// FUNCTION: SHH 0x10136c40 ?Reset@?$TArray@UTDialogueLine@@@@QAEXXZ
+// FUNCTION: SHH 0x10136c40 ?Reset@?$TArray@UTDialogueLine@@@@QAEXXZ // FUNCTION: SHH360 0x82279f60
 template void TArray<TDialogueLine>::Reset();
-// FUNCTION: SHH 0x10136d00 ?OnHeapSwitch@?$TArray@UTDialogueLine@@@@UAEXXZ
+// FUNCTION: SHH 0x10136d00 ?OnHeapSwitch@?$TArray@UTDialogueLine@@@@UAEXXZ // FUNCTION: SHH360 0x822694a8
 template void TArray<TDialogueLine>::OnHeapSwitch();
-// FUNCTION: SHH 0x10136d40 ?OnHeapReset@?$TArray@UTDialogueLine@@@@UAEXXZ
+// FUNCTION: SHH 0x10136d40 ?OnHeapReset@?$TArray@UTDialogueLine@@@@UAEXXZ // FUNCTION: SHH360 0x82279ff0
 template void TArray<TDialogueLine>::OnHeapReset();
-// FUNCTION: SHH 0x10136e10 ??1?$TArray@UTDialoguePlaying@@@@UAE@XZ
+// FUNCTION: SHH 0x10136e10 ??1?$TArray@UTDialoguePlaying@@@@UAE@XZ // FUNCTION: SHH360 0x822703b0
 template TArray<TDialoguePlaying>::~TArray();
-// FUNCTION: SHH 0x10136f20 ?Reset@?$TArray@UTDialoguePlaying@@@@QAEXXZ
+// FUNCTION: SHH 0x10136f20 ?Reset@?$TArray@UTDialoguePlaying@@@@QAEXXZ // FUNCTION: SHH360 0x82270428
 template void TArray<TDialoguePlaying>::Reset();
-// FUNCTION: SHH 0x10136ff0 ?OnHeapSwitch@?$TArray@UTDialoguePlaying@@@@UAEXXZ
+// FUNCTION: SHH 0x10136ff0 ?OnHeapSwitch@?$TArray@UTDialoguePlaying@@@@UAEXXZ // FUNCTION: SHH360 0x82269528
 template void TArray<TDialoguePlaying>::OnHeapSwitch();
-// FUNCTION: SHH 0x10137030 ?OnHeapReset@?$TArray@UTDialoguePlaying@@@@UAEXXZ
+// FUNCTION: SHH 0x10137030 ?OnHeapReset@?$TArray@UTDialoguePlaying@@@@UAEXXZ // FUNCTION: SHH360 0x82270490
 template void TArray<TDialoguePlaying>::OnHeapReset();
-// FUNCTION: SHH 0x10137110 ?Add@?$TArray@UTDialoguePlaying@@@@QAEHABUTDialoguePlaying@@@Z
+// FUNCTION: SHH 0x10137110 ?Add@?$TArray@UTDialoguePlaying@@@@QAEHABUTDialoguePlaying@@@Z // FUNCTION: SHH360 0x82277ab8
 template int TArray<TDialoguePlaying>::Add(TDialoguePlaying const&);
-// FUNCTION: SHH 0x10137260 ?Remove@?$TArray@UTDialoguePlaying@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10137260 ?Remove@?$TArray@UTDialoguePlaying@@@@QAE_NH@Z // FUNCTION: SHH360 0x82274000
 template bool TArray<TDialoguePlaying>::Remove(int);
-// FUNCTION: SHH 0x101372d0 ??1?$TArray@UTDialogueQueued@@@@UAE@XZ
+// FUNCTION: SHH 0x101372d0 ??1?$TArray@UTDialogueQueued@@@@UAE@XZ // FUNCTION: SHH360 0x822704f8
 template TArray<TDialogueQueued>::~TArray();
-// FUNCTION: SHH 0x101373e0 ?Reset@?$TArray@UTDialogueQueued@@@@QAEXXZ
+// FUNCTION: SHH 0x101373e0 ?Reset@?$TArray@UTDialogueQueued@@@@QAEXXZ // FUNCTION: SHH360 0x82270570
 template void TArray<TDialogueQueued>::Reset();
-// FUNCTION: SHH 0x101374b0 ?OnHeapSwitch@?$TArray@UTDialogueQueued@@@@UAEXXZ
+// FUNCTION: SHH 0x101374b0 ?OnHeapSwitch@?$TArray@UTDialogueQueued@@@@UAEXXZ // FUNCTION: SHH360 0x822695a8
 template void TArray<TDialogueQueued>::OnHeapSwitch();
-// FUNCTION: SHH 0x101374f0 ?OnHeapReset@?$TArray@UTDialogueQueued@@@@UAEXXZ
+// FUNCTION: SHH 0x101374f0 ?OnHeapReset@?$TArray@UTDialogueQueued@@@@UAEXXZ // FUNCTION: SHH360 0x822705d8
 template void TArray<TDialogueQueued>::OnHeapReset();
-// FUNCTION: SHH 0x101375d0 ?Add@?$TArray@UTDialogueQueued@@@@QAEHABUTDialogueQueued@@@Z
+// FUNCTION: SHH 0x101375d0 ?Add@?$TArray@UTDialogueQueued@@@@QAEHABUTDialogueQueued@@@Z // FUNCTION: SHH360 0x82277bd8
 template int TArray<TDialogueQueued>::Add(TDialogueQueued const&);
-// FUNCTION: SHH 0x10137740 ?Remove@?$TArray@UTDialogueQueued@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10137740 ?Remove@?$TArray@UTDialogueQueued@@@@QAE_NH@Z // FUNCTION: SHH360 0x82274068
 template bool TArray<TDialogueQueued>::Remove(int);
-// FUNCTION: SHH 0x101377b0 ??1?$TArray@UTDialogueStopped@@@@UAE@XZ
+// FUNCTION: SHH 0x101377b0 ??1?$TArray@UTDialogueStopped@@@@UAE@XZ // FUNCTION: SHH360 0x82270640
 template TArray<TDialogueStopped>::~TArray();
-// FUNCTION: SHH 0x101378c0 ?Reset@?$TArray@UTDialogueStopped@@@@QAEXXZ
+// FUNCTION: SHH 0x101378c0 ?Reset@?$TArray@UTDialogueStopped@@@@QAEXXZ // FUNCTION: SHH360 0x822706b8
 template void TArray<TDialogueStopped>::Reset();
-// FUNCTION: SHH 0x10137990 ?OnHeapSwitch@?$TArray@UTDialogueStopped@@@@UAEXXZ
+// FUNCTION: SHH 0x10137990 ?OnHeapSwitch@?$TArray@UTDialogueStopped@@@@UAEXXZ // FUNCTION: SHH360 0x82269628
 template void TArray<TDialogueStopped>::OnHeapSwitch();
-// FUNCTION: SHH 0x101379d0 ?OnHeapReset@?$TArray@UTDialogueStopped@@@@UAEXXZ
+// FUNCTION: SHH 0x101379d0 ?OnHeapReset@?$TArray@UTDialogueStopped@@@@UAEXXZ // FUNCTION: SHH360 0x82270720
 template void TArray<TDialogueStopped>::OnHeapReset();
-// FUNCTION: SHH 0x10137ab0 ?Add@?$TArray@UTDialogueStopped@@@@QAEHABUTDialogueStopped@@@Z
+// FUNCTION: SHH 0x10137ab0 ?Add@?$TArray@UTDialogueStopped@@@@QAEHABUTDialogueStopped@@@Z // FUNCTION: SHH360 0x82277cb8
 template int TArray<TDialogueStopped>::Add(TDialogueStopped const&);
-// FUNCTION: SHH 0x10137c30 ?Remove@?$TArray@UTDialogueStopped@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10137c30 ?Remove@?$TArray@UTDialogueStopped@@@@QAE_NH@Z // FUNCTION: SHH360 0x822740d0
 template bool TArray<TDialogueStopped>::Remove(int);
-// FUNCTION: SHH 0x10137ca0 ??1?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@UAE@XZ
+// FUNCTION: SHH 0x10137ca0 ??1?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@UAE@XZ // FUNCTION: SHH360 0x82270788
 template TArray<TDialogueEngine::TAudioDeleteMonitor>::~TArray();
-// FUNCTION: SHH 0x10137db0 ?Reset@?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@QAEXXZ
+// FUNCTION: SHH 0x10137db0 ?Reset@?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@QAEXXZ // FUNCTION: SHH360 0x82270800
 template void TArray<TDialogueEngine::TAudioDeleteMonitor>::Reset();
-// FUNCTION: SHH 0x10137e80 ?OnHeapSwitch@?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@UAEXXZ
+// FUNCTION: SHH 0x10137e80 ?OnHeapSwitch@?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@UAEXXZ // FUNCTION: SHH360 0x822696a8
 template void TArray<TDialogueEngine::TAudioDeleteMonitor>::OnHeapSwitch();
-// FUNCTION: SHH 0x10137ec0 ?OnHeapReset@?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@UAEXXZ
+// FUNCTION: SHH 0x10137ec0 ?OnHeapReset@?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@UAEXXZ // FUNCTION: SHH360 0x82270868
 template void TArray<TDialogueEngine::TAudioDeleteMonitor>::OnHeapReset();
-// FUNCTION: SHH 0x10137fa0 ?Add@?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@QAEHABUTAudioDeleteMonitor@TDialogueEngine@@@Z
+// FUNCTION: SHH 0x10137fa0 ?Add@?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@QAEHABUTAudioDeleteMonitor@TDialogueEngine@@@Z // FUNCTION: SHH360 0x82277dc8
 template int TArray<TDialogueEngine::TAudioDeleteMonitor>::Add(TDialogueEngine::TAudioDeleteMonitor const&);
-// FUNCTION: SHH 0x10138100 ?Remove@?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10138100 ?Remove@?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@QAE_NH@Z // FUNCTION: SHH360 0x82274130
 template bool TArray<TDialogueEngine::TAudioDeleteMonitor>::Remove(int);
-// FUNCTION: SHH 0x1013a340 ?Clear@?$TSList@UTDialogueEvent@@@@QAEXXZ
+// FUNCTION: SHH 0x1013a340 ?Clear@?$TSList@UTDialogueEvent@@@@QAEXXZ // FUNCTION: SHH360 0x8226fec8
 template void TSList<TDialogueEvent>::Clear();
-// FUNCTION: SHH 0x1013af50 ?At@?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@QAEAAUTFeedbackEntry@TFeedbackEngine@@H@Z
+// FUNCTION: SHH 0x1013af50 ?At@?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@QAEAAUTFeedbackEntry@TFeedbackEngine@@H@Z // FUNCTION: SHH360 0x82269cc8
 template TFeedbackEngine::TFeedbackEntry& TArray<TFeedbackEngine::TFeedbackEntry>::At(int);
-// FUNCTION: SHH 0x1013b040 ?Erase@?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@QAEXPAUTFeedbackEntry@TFeedbackEngine@@0@Z
+// FUNCTION: SHH 0x1013b040 ?Erase@?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@QAEXPAUTFeedbackEntry@TFeedbackEngine@@0@Z // FUNCTION: SHH360 0x82274598
 template void TArray<TFeedbackEngine::TFeedbackEntry>::Erase(TFeedbackEngine::TFeedbackEntry*, TFeedbackEngine::TFeedbackEntry*);
-// FUNCTION: SHH 0x1013b160 ?Expand@?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@AAEXH@Z
+// FUNCTION: SHH 0x1013b160 ?Expand@?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@AAEXH@Z // STUB: SHH360 0x82277f88
 template void TArray<TFeedbackEngine::TFeedbackEntry>::Expand(int);
-// FUNCTION: SHH 0x1013b200 ?MoveToNewBuffer@?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@AAEXXZ
+// FUNCTION: SHH 0x1013b200 ?MoveToNewBuffer@?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@AAEXXZ // FUNCTION: SHH360 0x822767e8
 template void TArray<TFeedbackEngine::TFeedbackEntry>::MoveToNewBuffer();
-// FUNCTION: SHH 0x1013b280 ??$Destroy@PAUTFeedbackEntry@TFeedbackEngine@@@opt@@YAXPAUTFeedbackEntry@TFeedbackEngine@@0@Z
+// FUNCTION: SHH 0x1013b280 ??$Destroy@PAUTFeedbackEntry@TFeedbackEngine@@@opt@@YAXPAUTFeedbackEntry@TFeedbackEngine@@0@Z // FUNCTION: SHH360 0x82271180
 template void opt::Destroy<TFeedbackEngine::TFeedbackEntry*>(TFeedbackEngine::TFeedbackEntry*, TFeedbackEngine::TFeedbackEntry*);
-// FUNCTION: SHH 0x1013b2f0 ?SetLength@?$TArray@UTCameraDirection@@@@QAEXHABUTCameraDirection@@@Z
+// FUNCTION: SHH 0x1013b2f0 ?SetLength@?$TArray@UTCameraDirection@@@@QAEXHABUTCameraDirection@@@Z // FUNCTION: SHH360 0x8227ad80
 template void TArray<TCameraDirection>::SetLength(int, TCameraDirection const&);
-// FUNCTION: SHH 0x1013b430 ?SetLength@?$TArray@UTAnimationDirection@@@@QAEXHABUTAnimationDirection@@@Z
+// FUNCTION: SHH 0x1013b430 ?SetLength@?$TArray@UTAnimationDirection@@@@QAEXHABUTAnimationDirection@@@Z // FUNCTION: SHH360 0x82278030
 template void TArray<TAnimationDirection>::SetLength(int, TAnimationDirection const&);
-// FUNCTION: SHH 0x1013b570 ??$Destroy@PAUTAnimationDirection@@@opt@@YAXPAUTAnimationDirection@@0@Z
+// FUNCTION: SHH 0x1013b570 ??$Destroy@PAUTAnimationDirection@@@opt@@YAXPAUTAnimationDirection@@0@Z // FUNCTION: SHH360 0x822711b0
 template void opt::Destroy<TAnimationDirection*>(TAnimationDirection*, TAnimationDirection*);
-// FUNCTION: SHH 0x1013b620 ?SetLength@?$TArray@UTEventDirection@@@@QAEXHABUTEventDirection@@@Z
+// FUNCTION: SHH 0x1013b620 ?SetLength@?$TArray@UTEventDirection@@@@QAEXHABUTEventDirection@@@Z // FUNCTION: SHH360 0x822780f0
 template void TArray<TEventDirection>::SetLength(int, TEventDirection const&);
-// FUNCTION: SHH 0x1013b780 ??$Destroy@PAUTEventDirection@@@opt@@YAXPAUTEventDirection@@0@Z
+// FUNCTION: SHH 0x1013b780 ??$Destroy@PAUTEventDirection@@@opt@@YAXPAUTEventDirection@@0@Z // FUNCTION: SHH360 0x822711e0
 template void opt::Destroy<TEventDirection*>(TEventDirection*, TEventDirection*);
-// FUNCTION: SHH 0x1013b7e0 ?SetLength@?$TArray@UTSoundDirection@@@@QAEXHABUTSoundDirection@@@Z
+// FUNCTION: SHH 0x1013b7e0 ?SetLength@?$TArray@UTSoundDirection@@@@QAEXHABUTSoundDirection@@@Z // FUNCTION: SHH360 0x822781a8
 template void TArray<TSoundDirection>::SetLength(int, TSoundDirection const&);
-// FUNCTION: SHH 0x1013bbf0 ?PushBack@?$TSList@UTDialogueEvent@@@@QAEXABUTDialogueEvent@@@Z
+// FUNCTION: SHH 0x1013bbf0 ?PushBack@?$TSList@UTDialogueEvent@@@@QAEXABUTDialogueEvent@@@Z // FUNCTION: SHH360 0x8226cdd8
 template void TSList<TDialogueEvent>::PushBack(TDialogueEvent const&);
-// FUNCTION: SHH 0x1013bd00 ?SetLength@?$TArray@UTDialogueEventShortcut@@@@QAEXHABUTDialogueEventShortcut@@@Z
+// FUNCTION: SHH 0x1013bd00 ?SetLength@?$TArray@UTDialogueEventShortcut@@@@QAEXHABUTDialogueEventShortcut@@@Z // FUNCTION: SHH360 0x8227b148
 template void TArray<TDialogueEventShortcut>::SetLength(int, TDialogueEventShortcut const&);
-// FUNCTION: SHH 0x1013be70 ??$Destroy@PAUTDialogueEventShortcut@@@opt@@YAXPAUTDialogueEventShortcut@@0@Z
+// FUNCTION: SHH 0x1013be70 ??$Destroy@PAUTDialogueEventShortcut@@@opt@@YAXPAUTDialogueEventShortcut@@0@Z // FUNCTION: SHH360 0x82271210
 template void opt::Destroy<TDialogueEventShortcut*>(TDialogueEventShortcut*, TDialogueEventShortcut*);
-// FUNCTION: SHH 0x1013bf20 ?SetLength@?$TArray@UTDialogueName@@@@QAEXHABUTDialogueName@@@Z
+// FUNCTION: SHH 0x1013bf20 ?SetLength@?$TArray@UTDialogueName@@@@QAEXHABUTDialogueName@@@Z // FUNCTION: SHH360 0x82278278
 template void TArray<TDialogueName>::SetLength(int, TDialogueName const&);
-// FUNCTION: SHH 0x1013c090 ??$Destroy@PAUTDialogueName@@@opt@@YAXPAUTDialogueName@@0@Z
+// FUNCTION: SHH 0x1013c090 ??$Destroy@PAUTDialogueName@@@opt@@YAXPAUTDialogueName@@0@Z // FUNCTION: SHH360 0x82271240
 template void opt::Destroy<TDialogueName*>(TDialogueName*, TDialogueName*);
-// FUNCTION: SHH 0x1013c100 ?SetLength@?$TArray@UTDialogueSpeaker@@@@QAEXHABUTDialogueSpeaker@@@Z
+// FUNCTION: SHH 0x1013c100 ?SetLength@?$TArray@UTDialogueSpeaker@@@@QAEXHABUTDialogueSpeaker@@@Z // FUNCTION: SHH360 0x82278330
 template void TArray<TDialogueSpeaker>::SetLength(int, TDialogueSpeaker const&);
-// FUNCTION: SHH 0x1013c270 ?At@?$TArray@UTDialogueSpeaker@@@@QAEAAUTDialogueSpeaker@@H@Z
+// FUNCTION: SHH 0x1013c270 ?At@?$TArray@UTDialogueSpeaker@@@@QAEAAUTDialogueSpeaker@@H@Z // FUNCTION: SHH360 0x82269e78
 template TDialogueSpeaker& TArray<TDialogueSpeaker>::At(int);
-// FUNCTION: SHH 0x1013c360 ??$Destroy@PAUTDialogueSpeaker@@@opt@@YAXPAUTDialogueSpeaker@@0@Z
+// FUNCTION: SHH 0x1013c360 ??$Destroy@PAUTDialogueSpeaker@@@opt@@YAXPAUTDialogueSpeaker@@0@Z // FUNCTION: SHH360 0x82271270
 template void opt::Destroy<TDialogueSpeaker*>(TDialogueSpeaker*, TDialogueSpeaker*);
-// FUNCTION: SHH 0x1013c410 ?SetLength@?$TArray@UTDialogueExpression@@@@QAEXHABUTDialogueExpression@@@Z
+// FUNCTION: SHH 0x1013c410 ?SetLength@?$TArray@UTDialogueExpression@@@@QAEXHABUTDialogueExpression@@@Z // FUNCTION: SHH360 0x822783e8
 template void TArray<TDialogueExpression>::SetLength(int, TDialogueExpression const&);
-// FUNCTION: SHH 0x1013c510 ?At@?$TArray@UTDialogueExpression@@@@QAEAAUTDialogueExpression@@H@Z
+// FUNCTION: SHH 0x1013c510 ?At@?$TArray@UTDialogueExpression@@@@QAEAAUTDialogueExpression@@H@Z // FUNCTION: SHH360 0x82269f20
 template TDialogueExpression& TArray<TDialogueExpression>::At(int);
-// FUNCTION: SHH 0x1013c600 ?SetLength@?$TArray@UTDialogueCondition@@@@QAEXHABUTDialogueCondition@@@Z
+// FUNCTION: SHH 0x1013c600 ?SetLength@?$TArray@UTDialogueCondition@@@@QAEXHABUTDialogueCondition@@@Z // FUNCTION: SHH360 0x822784a8
 template void TArray<TDialogueCondition>::SetLength(int, TDialogueCondition const&);
-// FUNCTION: SHH 0x1013c760 ?At@?$TArray@UTDialogueCondition@@@@QAEAAUTDialogueCondition@@H@Z
+// FUNCTION: SHH 0x1013c760 ?At@?$TArray@UTDialogueCondition@@@@QAEAAUTDialogueCondition@@H@Z // FUNCTION: SHH360 0x82269fc8
 template TDialogueCondition& TArray<TDialogueCondition>::At(int);
-// FUNCTION: SHH 0x1013c850 ??$Destroy@PAUTDialogueCondition@@@opt@@YAXPAUTDialogueCondition@@0@Z
+// FUNCTION: SHH 0x1013c850 ??$Destroy@PAUTDialogueCondition@@@opt@@YAXPAUTDialogueCondition@@0@Z // FUNCTION: SHH360 0x822712a0
 template void opt::Destroy<TDialogueCondition*>(TDialogueCondition*, TDialogueCondition*);
-// FUNCTION: SHH 0x1013c8b0 ?SetLength@?$TArray@UTDialogueType@@@@QAEXHABUTDialogueType@@@Z
+// FUNCTION: SHH 0x1013c8b0 ?SetLength@?$TArray@UTDialogueType@@@@QAEXHABUTDialogueType@@@Z // FUNCTION: SHH360 0x82278560
 template void TArray<TDialogueType>::SetLength(int, TDialogueType const&);
-// FUNCTION: SHH 0x1013c9f0 ?At@?$TArray@UTDialogueType@@@@QAEAAUTDialogueType@@H@Z
+// FUNCTION: SHH 0x1013c9f0 ?At@?$TArray@UTDialogueType@@@@QAEAAUTDialogueType@@H@Z // FUNCTION: SHH360 0x8226a070
 template TDialogueType& TArray<TDialogueType>::At(int);
-// FUNCTION: SHH 0x1013cae0 ??$Destroy@PAUTDialogueType@@@opt@@YAXPAUTDialogueType@@0@Z
+// FUNCTION: SHH 0x1013cae0 ??$Destroy@PAUTDialogueType@@@opt@@YAXPAUTDialogueType@@0@Z // FUNCTION: SHH360 0x822712d0
 template void opt::Destroy<TDialogueType*>(TDialogueType*, TDialogueType*);
-// FUNCTION: SHH 0x1013cb40 ?SetLength@?$TArray@UTDialogueLine@@@@QAEXHABUTDialogueLine@@@Z
+// FUNCTION: SHH 0x1013cb40 ?SetLength@?$TArray@UTDialogueLine@@@@QAEXHABUTDialogueLine@@@Z // FUNCTION: SHH360 0x82282ad8
 template void TArray<TDialogueLine>::SetLength(int, TDialogueLine const&);
-// FUNCTION: SHH 0x1013ccc0 ??$Destroy@PAUTDialogueLine@@@opt@@YAXPAUTDialogueLine@@0@Z
+// FUNCTION: SHH 0x1013ccc0 ??$Destroy@PAUTDialogueLine@@@opt@@YAXPAUTDialogueLine@@0@Z // FUNCTION: SHH360 0x82278608
 template void opt::Destroy<TDialogueLine*>(TDialogueLine*, TDialogueLine*);
-// FUNCTION: SHH 0x1013cd20 ?At@?$TArray@UTDialoguePlaying@@@@QBEABUTDialoguePlaying@@H@Z
+// FUNCTION: SHH 0x1013cd20 ?At@?$TArray@UTDialoguePlaying@@@@QBEABUTDialoguePlaying@@H@Z // FUNCTION: SHH360 0x8226a140
 template TDialoguePlaying const& TArray<TDialoguePlaying>::At(int)const ;
-// FUNCTION: SHH 0x1013ce10 ?Erase@?$TArray@UTDialoguePlaying@@@@QAEXPAUTDialoguePlaying@@0@Z
+// FUNCTION: SHH 0x1013ce10 ?Erase@?$TArray@UTDialoguePlaying@@@@QAEXPAUTDialoguePlaying@@0@Z // FUNCTION: SHH360 0x82271300
 template void TArray<TDialoguePlaying>::Erase(TDialoguePlaying*, TDialoguePlaying*);
-// FUNCTION: SHH 0x1013cf20 ?Expand@?$TArray@UTDialoguePlaying@@@@AAEXH@Z
+// FUNCTION: SHH 0x1013cf20 ?Expand@?$TArray@UTDialoguePlaying@@@@AAEXH@Z // STUB: SHH360 0x82276888
 template void TArray<TDialoguePlaying>::Expand(int);
-// FUNCTION: SHH 0x1013cfc0 ?MoveToNewBuffer@?$TArray@UTDialoguePlaying@@@@AAEXXZ
+// FUNCTION: SHH 0x1013cfc0 ?MoveToNewBuffer@?$TArray@UTDialoguePlaying@@@@AAEXXZ // FUNCTION: SHH360 0x822746a8
 template void TArray<TDialoguePlaying>::MoveToNewBuffer();
-// FUNCTION: SHH 0x1013d0a0 ?At@?$TArray@UTDialogueQueued@@@@QAEAAUTDialogueQueued@@H@Z
+// FUNCTION: SHH 0x1013d0a0 ?At@?$TArray@UTDialogueQueued@@@@QAEAAUTDialogueQueued@@H@Z // FUNCTION: SHH360 0x8226a1f8
 template TDialogueQueued& TArray<TDialogueQueued>::At(int);
-// FUNCTION: SHH 0x1013d190 ?Erase@?$TArray@UTDialogueQueued@@@@QAEXPAUTDialogueQueued@@0@Z
+// FUNCTION: SHH 0x1013d190 ?Erase@?$TArray@UTDialogueQueued@@@@QAEXPAUTDialogueQueued@@0@Z // FUNCTION: SHH360 0x822713d8
 template void TArray<TDialogueQueued>::Erase(TDialogueQueued*, TDialogueQueued*);
-// FUNCTION: SHH 0x1013d2a0 ?Expand@?$TArray@UTDialogueQueued@@@@AAEXH@Z
+// FUNCTION: SHH 0x1013d2a0 ?Expand@?$TArray@UTDialogueQueued@@@@AAEXH@Z // STUB: SHH360 0x82276930
 template void TArray<TDialogueQueued>::Expand(int);
-// FUNCTION: SHH 0x1013d340 ?MoveToNewBuffer@?$TArray@UTDialogueQueued@@@@AAEXXZ
+// FUNCTION: SHH 0x1013d340 ?MoveToNewBuffer@?$TArray@UTDialogueQueued@@@@AAEXXZ // FUNCTION: SHH360 0x82274768
 template void TArray<TDialogueQueued>::MoveToNewBuffer();
-// FUNCTION: SHH 0x1013d420 ?At@?$TArray@UTDialogueStopped@@@@QAEAAUTDialogueStopped@@H@Z
+// FUNCTION: SHH 0x1013d420 ?At@?$TArray@UTDialogueStopped@@@@QAEAAUTDialogueStopped@@H@Z // FUNCTION: SHH360 0x8226a2a8
 template TDialogueStopped& TArray<TDialogueStopped>::At(int);
-// FUNCTION: SHH 0x1013d510 ?Erase@?$TArray@UTDialogueStopped@@@@QAEXPAUTDialogueStopped@@0@Z
+// FUNCTION: SHH 0x1013d510 ?Erase@?$TArray@UTDialogueStopped@@@@QAEXPAUTDialogueStopped@@0@Z // FUNCTION: SHH360 0x822714a0
 template void TArray<TDialogueStopped>::Erase(TDialogueStopped*, TDialogueStopped*);
-// FUNCTION: SHH 0x1013d620 ?Expand@?$TArray@UTDialogueStopped@@@@AAEXH@Z
+// FUNCTION: SHH 0x1013d620 ?Expand@?$TArray@UTDialogueStopped@@@@AAEXH@Z // STUB: SHH360 0x822769d8
 template void TArray<TDialogueStopped>::Expand(int);
-// FUNCTION: SHH 0x1013d6c0 ?MoveToNewBuffer@?$TArray@UTDialogueStopped@@@@AAEXXZ
+// FUNCTION: SHH 0x1013d6c0 ?MoveToNewBuffer@?$TArray@UTDialogueStopped@@@@AAEXXZ // FUNCTION: SHH360 0x82274820
 template void TArray<TDialogueStopped>::MoveToNewBuffer();
-// FUNCTION: SHH 0x1013d7b0 ?At@?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@QAEAAUTAudioDeleteMonitor@TDialogueEngine@@H@Z
+// FUNCTION: SHH 0x1013d7b0 ?At@?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@QAEAAUTAudioDeleteMonitor@TDialogueEngine@@H@Z // FUNCTION: SHH360 0x8226a350
 template TDialogueEngine::TAudioDeleteMonitor& TArray<TDialogueEngine::TAudioDeleteMonitor>::At(int);
-// FUNCTION: SHH 0x1013d8a0 ?Erase@?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@QAEXPAUTAudioDeleteMonitor@TDialogueEngine@@0@Z
+// FUNCTION: SHH 0x1013d8a0 ?Erase@?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@QAEXPAUTAudioDeleteMonitor@TDialogueEngine@@0@Z // FUNCTION: SHH360 0x82271568
 template void TArray<TDialogueEngine::TAudioDeleteMonitor>::Erase(TDialogueEngine::TAudioDeleteMonitor*, TDialogueEngine::TAudioDeleteMonitor*);
-// FUNCTION: SHH 0x1013d9a0 ?Expand@?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@AAEXH@Z
+// FUNCTION: SHH 0x1013d9a0 ?Expand@?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@AAEXH@Z // STUB: SHH360 0x82276a80
 template void TArray<TDialogueEngine::TAudioDeleteMonitor>::Expand(int);
-// FUNCTION: SHH 0x1013da40 ?MoveToNewBuffer@?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@AAEXXZ
+// FUNCTION: SHH 0x1013da40 ?MoveToNewBuffer@?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@AAEXXZ // FUNCTION: SHH360 0x822748d0
 template void TArray<TDialogueEngine::TAudioDeleteMonitor>::MoveToNewBuffer();
-// FUNCTION: SHH 0x1013f280 ?SetAllocLength@?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@QAEXH@Z
+// FUNCTION: SHH 0x1013f280 ?SetAllocLength@?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@QAEXH@Z // FUNCTION: SHH360 0x82276bd0
 template void TArray<TFeedbackEngine::TFeedbackEntry>::SetAllocLength(int);
-// FUNCTION: SHH 0x1013f3f0 ?Allocate@?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@CAPAUTFeedbackEntry@TFeedbackEngine@@H@Z
+// FUNCTION: SHH 0x1013f3f0 ?Allocate@?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@CAPAUTFeedbackEntry@TFeedbackEngine@@H@Z // FUNCTION: SHH360 0x8226acd0
 template TFeedbackEngine::TFeedbackEntry* TArray<TFeedbackEngine::TFeedbackEntry>::Allocate(int);
-// FUNCTION: SHH 0x1013f510 ?Erase@?$TArray@UTCameraDirection@@@@QAEXPAUTCameraDirection@@0@Z
+// FUNCTION: SHH 0x1013f510 ?Erase@?$TArray@UTCameraDirection@@@@QAEXPAUTCameraDirection@@0@Z // FUNCTION: SHH360 0x8226d5a8
 template void TArray<TCameraDirection>::Erase(TCameraDirection*, TCameraDirection*);
-// FUNCTION: SHH 0x1013f620 ?Expand@?$TArray@UTCameraDirection@@@@AAEXH@Z
+// FUNCTION: SHH 0x1013f620 ?Expand@?$TArray@UTCameraDirection@@@@AAEXH@Z // STUB: SHH360 0x82278778
 template void TArray<TCameraDirection>::Expand(int);
-// FUNCTION: SHH 0x1013f6c0 ?Erase@?$TArray@UTAnimationDirection@@@@QAEXPAUTAnimationDirection@@0@Z
+// FUNCTION: SHH 0x1013f6c0 ?Erase@?$TArray@UTAnimationDirection@@@@QAEXPAUTAnimationDirection@@0@Z // FUNCTION: SHH360 0x82271928
 template void TArray<TAnimationDirection>::Erase(TAnimationDirection*, TAnimationDirection*);
-// FUNCTION: SHH 0x1013f7b0 ?Expand@?$TArray@UTAnimationDirection@@@@AAEXH@Z
+// FUNCTION: SHH 0x1013f7b0 ?Expand@?$TArray@UTAnimationDirection@@@@AAEXH@Z // STUB: SHH360 0x82276cf0
 template void TArray<TAnimationDirection>::Expand(int);
-// FUNCTION: SHH 0x1013f850 ?Erase@?$TArray@UTEventDirection@@@@QAEXPAUTEventDirection@@0@Z
+// FUNCTION: SHH 0x1013f850 ?Erase@?$TArray@UTEventDirection@@@@QAEXPAUTEventDirection@@0@Z // FUNCTION: SHH360 0x82271a10
 template void TArray<TEventDirection>::Erase(TEventDirection*, TEventDirection*);
-// FUNCTION: SHH 0x1013f940 ?Expand@?$TArray@UTEventDirection@@@@AAEXH@Z
+// FUNCTION: SHH 0x1013f940 ?Expand@?$TArray@UTEventDirection@@@@AAEXH@Z // STUB: SHH360 0x82276d98
 template void TArray<TEventDirection>::Expand(int);
-// FUNCTION: SHH 0x1013f9e0 ?Erase@?$TArray@UTSoundDirection@@@@QAEXPAUTSoundDirection@@0@Z
+// FUNCTION: SHH 0x1013f9e0 ?Erase@?$TArray@UTSoundDirection@@@@QAEXPAUTSoundDirection@@0@Z // FUNCTION: SHH360 0x8226d728
 template void TArray<TSoundDirection>::Erase(TSoundDirection*, TSoundDirection*);
-// FUNCTION: SHH 0x1013faf0 ?Expand@?$TArray@UTSoundDirection@@@@AAEXH@Z
+// FUNCTION: SHH 0x1013faf0 ?Expand@?$TArray@UTSoundDirection@@@@AAEXH@Z // STUB: SHH360 0x82276e40
 template void TArray<TSoundDirection>::Expand(int);
-// FUNCTION: SHH 0x1013fbf0 ?At@?$TArray@UTDialogueEventShortcut@@@@QAEAAUTDialogueEventShortcut@@H@Z
+// FUNCTION: SHH 0x1013fbf0 ?At@?$TArray@UTDialogueEventShortcut@@@@QAEAAUTDialogueEventShortcut@@H@Z // FUNCTION: SHH360 0x8226ad48
 template TDialogueEventShortcut& TArray<TDialogueEventShortcut>::At(int);
-// FUNCTION: SHH 0x1013fce0 ?Erase@?$TArray@UTDialogueEventShortcut@@@@QAEXPAUTDialogueEventShortcut@@0@Z
+// FUNCTION: SHH 0x1013fce0 ?Erase@?$TArray@UTDialogueEventShortcut@@@@QAEXPAUTDialogueEventShortcut@@0@Z // FUNCTION: SHH360 0x82271ae0
 template void TArray<TDialogueEventShortcut>::Erase(TDialogueEventShortcut*, TDialogueEventShortcut*);
-// FUNCTION: SHH 0x1013fde0 ?Expand@?$TArray@UTDialogueEventShortcut@@@@AAEXH@Z
+// FUNCTION: SHH 0x1013fde0 ?Expand@?$TArray@UTDialogueEventShortcut@@@@AAEXH@Z // STUB: SHH360 0x82278820
 template void TArray<TDialogueEventShortcut>::Expand(int);
-// FUNCTION: SHH 0x1013fe80 ?Erase@?$TArray@UTDialogueName@@@@QAEXPAUTDialogueName@@0@Z
+// FUNCTION: SHH 0x1013fe80 ?Erase@?$TArray@UTDialogueName@@@@QAEXPAUTDialogueName@@0@Z // FUNCTION: SHH360 0x82271c08
 template void TArray<TDialogueName>::Erase(TDialogueName*, TDialogueName*);
-// FUNCTION: SHH 0x1013ff80 ?Expand@?$TArray@UTDialogueName@@@@AAEXH@Z
+// FUNCTION: SHH 0x1013ff80 ?Expand@?$TArray@UTDialogueName@@@@AAEXH@Z // STUB: SHH360 0x82276f50
 template void TArray<TDialogueName>::Expand(int);
-// FUNCTION: SHH 0x10140020 ?Erase@?$TArray@UTDialogueSpeaker@@@@QAEXPAUTDialogueSpeaker@@0@Z
+// FUNCTION: SHH 0x10140020 ?Erase@?$TArray@UTDialogueSpeaker@@@@QAEXPAUTDialogueSpeaker@@0@Z // FUNCTION: SHH360 0x82271cd8
 template void TArray<TDialogueSpeaker>::Erase(TDialogueSpeaker*, TDialogueSpeaker*);
-// FUNCTION: SHH 0x10140120 ?Expand@?$TArray@UTDialogueSpeaker@@@@AAEXH@Z
+// FUNCTION: SHH 0x10140120 ?Expand@?$TArray@UTDialogueSpeaker@@@@AAEXH@Z // STUB: SHH360 0x82276ff8
 template void TArray<TDialogueSpeaker>::Expand(int);
-// FUNCTION: SHH 0x101401c0 ?Erase@?$TArray@UTDialogueExpression@@@@QAEXPAUTDialogueExpression@@0@Z
+// FUNCTION: SHH 0x101401c0 ?Erase@?$TArray@UTDialogueExpression@@@@QAEXPAUTDialogueExpression@@0@Z // FUNCTION: SHH360 0x8226d8f0
 template void TArray<TDialogueExpression>::Erase(TDialogueExpression*, TDialogueExpression*);
-// FUNCTION: SHH 0x101402c0 ?Expand@?$TArray@UTDialogueExpression@@@@AAEXH@Z
+// FUNCTION: SHH 0x101402c0 ?Expand@?$TArray@UTDialogueExpression@@@@AAEXH@Z // STUB: SHH360 0x822770a0
 template void TArray<TDialogueExpression>::Expand(int);
-// FUNCTION: SHH 0x10140360 ?Erase@?$TArray@UTDialogueCondition@@@@QAEXPAUTDialogueCondition@@0@Z
+// FUNCTION: SHH 0x10140360 ?Erase@?$TArray@UTDialogueCondition@@@@QAEXPAUTDialogueCondition@@0@Z // FUNCTION: SHH360 0x82271db0
 template void TArray<TDialogueCondition>::Erase(TDialogueCondition*, TDialogueCondition*);
-// FUNCTION: SHH 0x10140450 ?Expand@?$TArray@UTDialogueCondition@@@@AAEXH@Z
+// FUNCTION: SHH 0x10140450 ?Expand@?$TArray@UTDialogueCondition@@@@AAEXH@Z // STUB: SHH360 0x82277148
 template void TArray<TDialogueCondition>::Expand(int);
-// FUNCTION: SHH 0x101404f0 ?Erase@?$TArray@UTDialogueType@@@@QAEXPAUTDialogueType@@0@Z
+// FUNCTION: SHH 0x101404f0 ?Erase@?$TArray@UTDialogueType@@@@QAEXPAUTDialogueType@@0@Z // FUNCTION: SHH360 0x82271e80
 template void TArray<TDialogueType>::Erase(TDialogueType*, TDialogueType*);
-// FUNCTION: SHH 0x101405e0 ?Expand@?$TArray@UTDialogueType@@@@AAEXH@Z
+// FUNCTION: SHH 0x101405e0 ?Expand@?$TArray@UTDialogueType@@@@AAEXH@Z // STUB: SHH360 0x822771f0
 template void TArray<TDialogueType>::Expand(int);
-// FUNCTION: SHH 0x10140680 ?Erase@?$TArray@UTDialogueLine@@@@QAEXPAUTDialogueLine@@0@Z
+// FUNCTION: SHH 0x10140680 ?Erase@?$TArray@UTDialogueLine@@@@QAEXPAUTDialogueLine@@0@Z // FUNCTION: SHH360 0x8227b288
 template void TArray<TDialogueLine>::Erase(TDialogueLine*, TDialogueLine*);
-// FUNCTION: SHH 0x10140770 ?Expand@?$TArray@UTDialogueLine@@@@AAEXH@Z
+// FUNCTION: SHH 0x10140770 ?Expand@?$TArray@UTDialogueLine@@@@AAEXH@Z // STUB: SHH360 0x82281bb0
 template void TArray<TDialogueLine>::Expand(int);
-// FUNCTION: SHH 0x10140810 ?SetAllocLength@?$TArray@UTDialoguePlaying@@@@QAEXH@Z
+// FUNCTION: SHH 0x10140810 ?SetAllocLength@?$TArray@UTDialoguePlaying@@@@QAEXH@Z // FUNCTION: SHH360 0x82274b90
 template void TArray<TDialoguePlaying>::SetAllocLength(int);
-// FUNCTION: SHH 0x10140a40 ?Allocate@?$TArray@UTDialoguePlaying@@@@CAPAUTDialoguePlaying@@H@Z
+// FUNCTION: SHH 0x10140a40 ?Allocate@?$TArray@UTDialoguePlaying@@@@CAPAUTDialoguePlaying@@H@Z // FUNCTION: SHH360 0x8226ae10
 template TDialoguePlaying* TArray<TDialoguePlaying>::Allocate(int);
-// FUNCTION: SHH 0x10140a90 ?SetAllocLength@?$TArray@UTDialogueQueued@@@@QAEXH@Z
+// FUNCTION: SHH 0x10140a90 ?SetAllocLength@?$TArray@UTDialogueQueued@@@@QAEXH@Z // FUNCTION: SHH360 0x82274d28
 template void TArray<TDialogueQueued>::SetAllocLength(int);
-// FUNCTION: SHH 0x10140cd0 ?Allocate@?$TArray@UTDialogueQueued@@@@CAPAUTDialogueQueued@@H@Z
+// FUNCTION: SHH 0x10140cd0 ?Allocate@?$TArray@UTDialogueQueued@@@@CAPAUTDialogueQueued@@H@Z // FUNCTION: SHH360 0x8226ae48
 template TDialogueQueued* TArray<TDialogueQueued>::Allocate(int);
-// FUNCTION: SHH 0x10140d20 ?SetAllocLength@?$TArray@UTDialogueStopped@@@@QAEXH@Z
+// FUNCTION: SHH 0x10140d20 ?SetAllocLength@?$TArray@UTDialogueStopped@@@@QAEXH@Z // FUNCTION: SHH360 0x82274ea8
 template void TArray<TDialogueStopped>::SetAllocLength(int);
-// FUNCTION: SHH 0x10140f70 ?Allocate@?$TArray@UTDialogueStopped@@@@CAPAUTDialogueStopped@@H@Z
+// FUNCTION: SHH 0x10140f70 ?Allocate@?$TArray@UTDialogueStopped@@@@CAPAUTDialogueStopped@@H@Z // FUNCTION: SHH360 0x8226ae80
 template TDialogueStopped* TArray<TDialogueStopped>::Allocate(int);
-// FUNCTION: SHH 0x10140fc0 ?SetAllocLength@?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@QAEXH@Z
+// FUNCTION: SHH 0x10140fc0 ?SetAllocLength@?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@QAEXH@Z // FUNCTION: SHH360 0x82275010
 template void TArray<TDialogueEngine::TAudioDeleteMonitor>::SetAllocLength(int);
-// FUNCTION: SHH 0x101411f0 ?Allocate@?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@CAPAUTAudioDeleteMonitor@TDialogueEngine@@H@Z
+// FUNCTION: SHH 0x101411f0 ?Allocate@?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@CAPAUTAudioDeleteMonitor@TDialogueEngine@@H@Z // FUNCTION: SHH360 0x8226aeb0
 template TDialogueEngine::TAudioDeleteMonitor* TArray<TDialogueEngine::TAudioDeleteMonitor>::Allocate(int);
-// FUNCTION: SHH 0x10141ff0 ?SetAllocLength@?$TArray@UTCameraDirection@@@@QAEXH@Z
+// FUNCTION: SHH 0x10141ff0 ?SetAllocLength@?$TArray@UTCameraDirection@@@@QAEXH@Z // FUNCTION: SHH360 0x82277420
 template void TArray<TCameraDirection>::SetAllocLength(int);
-// FUNCTION: SHH 0x10142150 ?SetAllocLength@?$TArray@UTAnimationDirection@@@@QAEXH@Z
+// FUNCTION: SHH 0x10142150 ?SetAllocLength@?$TArray@UTAnimationDirection@@@@QAEXH@Z // FUNCTION: SHH360 0x82275390
 template void TArray<TAnimationDirection>::SetAllocLength(int);
-// FUNCTION: SHH 0x101422c0 ?SetAllocLength@?$TArray@UTEventDirection@@@@QAEXH@Z
+// FUNCTION: SHH 0x101422c0 ?SetAllocLength@?$TArray@UTEventDirection@@@@QAEXH@Z // FUNCTION: SHH360 0x822754b0
 template void TArray<TEventDirection>::SetAllocLength(int);
-// FUNCTION: SHH 0x10142430 ?SetAllocLength@?$TArray@UTSoundDirection@@@@QAEXH@Z
+// FUNCTION: SHH 0x10142430 ?SetAllocLength@?$TArray@UTSoundDirection@@@@QAEXH@Z // FUNCTION: SHH360 0x822755a8
 template void TArray<TSoundDirection>::SetAllocLength(int);
-// FUNCTION: SHH 0x101426d0 ?SetAllocLength@?$TArray@UTDialogueEventShortcut@@@@QAEXH@Z
+// FUNCTION: SHH 0x101426d0 ?SetAllocLength@?$TArray@UTDialogueEventShortcut@@@@QAEXH@Z // FUNCTION: SHH360 0x82277540
 template void TArray<TDialogueEventShortcut>::SetAllocLength(int);
-// FUNCTION: SHH 0x10142840 ?SetAllocLength@?$TArray@UTDialogueName@@@@QAEXH@Z
+// FUNCTION: SHH 0x10142840 ?SetAllocLength@?$TArray@UTDialogueName@@@@QAEXH@Z // FUNCTION: SHH360 0x82275780
 template void TArray<TDialogueName>::SetAllocLength(int);
-// FUNCTION: SHH 0x101429b0 ?SetAllocLength@?$TArray@UTDialogueSpeaker@@@@QAEXH@Z
+// FUNCTION: SHH 0x101429b0 ?SetAllocLength@?$TArray@UTDialogueSpeaker@@@@QAEXH@Z // FUNCTION: SHH360 0x82275878
 template void TArray<TDialogueSpeaker>::SetAllocLength(int);
-// FUNCTION: SHH 0x10142b20 ?SetAllocLength@?$TArray@UTDialogueExpression@@@@QAEXH@Z
+// FUNCTION: SHH 0x10142b20 ?SetAllocLength@?$TArray@UTDialogueExpression@@@@QAEXH@Z // FUNCTION: SHH360 0x82275970
 template void TArray<TDialogueExpression>::SetAllocLength(int);
-// FUNCTION: SHH 0x10142d40 ?SetAllocLength@?$TArray@UTDialogueCondition@@@@QAEXH@Z
+// FUNCTION: SHH 0x10142d40 ?SetAllocLength@?$TArray@UTDialogueCondition@@@@QAEXH@Z // FUNCTION: SHH360 0x82275ad8
 template void TArray<TDialogueCondition>::SetAllocLength(int);
-// FUNCTION: SHH 0x10142eb0 ?SetAllocLength@?$TArray@UTDialogueType@@@@QAEXH@Z
+// FUNCTION: SHH 0x10142eb0 ?SetAllocLength@?$TArray@UTDialogueType@@@@QAEXH@Z // FUNCTION: SHH360 0x82275bd0
 template void TArray<TDialogueType>::SetAllocLength(int);
-// FUNCTION: SHH 0x10143020 ?SetAllocLength@?$TArray@UTDialogueLine@@@@QAEXH@Z
+// FUNCTION: SHH 0x10143020 ?SetAllocLength@?$TArray@UTDialogueLine@@@@QAEXH@Z // FUNCTION: SHH360 0x822813e0
 template void TArray<TDialogueLine>::SetAllocLength(int);
-// FUNCTION: SHH 0x101436f0 ?Allocate@?$TArray@UTCameraDirection@@@@CAPAUTCameraDirection@@H@Z
+// FUNCTION: SHH 0x101436f0 ?Allocate@?$TArray@UTCameraDirection@@@@CAPAUTCameraDirection@@H@Z // FUNCTION: SHH360 0x8226b6c0
 template TCameraDirection* TArray<TCameraDirection>::Allocate(int);
-// FUNCTION: SHH 0x101438c0 ?Allocate@?$TArray@UTAnimationDirection@@@@CAPAUTAnimationDirection@@H@Z
+// FUNCTION: SHH 0x101438c0 ?Allocate@?$TArray@UTAnimationDirection@@@@CAPAUTAnimationDirection@@H@Z // FUNCTION: SHH360 0x8226b6f0
 template TAnimationDirection* TArray<TAnimationDirection>::Allocate(int);
-// FUNCTION: SHH 0x101439d0 ?Allocate@?$TArray@UTEventDirection@@@@CAPAUTEventDirection@@H@Z
+// FUNCTION: SHH 0x101439d0 ?Allocate@?$TArray@UTEventDirection@@@@CAPAUTEventDirection@@H@Z // FUNCTION: SHH360 0x8226b720
 template TEventDirection* TArray<TEventDirection>::Allocate(int);
-// FUNCTION: SHH 0x10143af0 ?Allocate@?$TArray@UTSoundDirection@@@@CAPAUTSoundDirection@@H@Z
+// FUNCTION: SHH 0x10143af0 ?Allocate@?$TArray@UTSoundDirection@@@@CAPAUTSoundDirection@@H@Z // FUNCTION: SHH360 0x8226b748
 template TSoundDirection* TArray<TSoundDirection>::Allocate(int);
-// FUNCTION: SHH 0x10143bd0 ?Allocate@?$TArray@UTDialogueEventShortcut@@@@CAPAUTDialogueEventShortcut@@H@Z
+// FUNCTION: SHH 0x10143bd0 ?Allocate@?$TArray@UTDialogueEventShortcut@@@@CAPAUTDialogueEventShortcut@@H@Z // FUNCTION: SHH360 0x8226b778
 template TDialogueEventShortcut* TArray<TDialogueEventShortcut>::Allocate(int);
-// FUNCTION: SHH 0x10143d00 ?Allocate@?$TArray@UTDialogueName@@@@CAPAUTDialogueName@@H@Z
+// FUNCTION: SHH 0x10143d00 ?Allocate@?$TArray@UTDialogueName@@@@CAPAUTDialogueName@@H@Z // FUNCTION: SHH360 0x8226b7a8
 template TDialogueName* TArray<TDialogueName>::Allocate(int);
-// FUNCTION: SHH 0x10143e30 ?Allocate@?$TArray@UTDialogueSpeaker@@@@CAPAUTDialogueSpeaker@@H@Z
+// FUNCTION: SHH 0x10143e30 ?Allocate@?$TArray@UTDialogueSpeaker@@@@CAPAUTDialogueSpeaker@@H@Z // FUNCTION: SHH360 0x8226b7d0
 template TDialogueSpeaker* TArray<TDialogueSpeaker>::Allocate(int);
-// FUNCTION: SHH 0x10143f60 ?Allocate@?$TArray@UTDialogueExpression@@@@CAPAUTDialogueExpression@@H@Z
+// FUNCTION: SHH 0x10143f60 ?Allocate@?$TArray@UTDialogueExpression@@@@CAPAUTDialogueExpression@@H@Z // FUNCTION: SHH360 0x8226b7f8
 template TDialogueExpression* TArray<TDialogueExpression>::Allocate(int);
-// FUNCTION: SHH 0x10143fb0 ?Allocate@?$TArray@UTDialogueCondition@@@@CAPAUTDialogueCondition@@H@Z
+// FUNCTION: SHH 0x10143fb0 ?Allocate@?$TArray@UTDialogueCondition@@@@CAPAUTDialogueCondition@@H@Z // FUNCTION: SHH360 0x8226b820
 template TDialogueCondition* TArray<TDialogueCondition>::Allocate(int);
-// FUNCTION: SHH 0x101440d0 ?Allocate@?$TArray@UTDialogueType@@@@CAPAUTDialogueType@@H@Z
+// FUNCTION: SHH 0x101440d0 ?Allocate@?$TArray@UTDialogueType@@@@CAPAUTDialogueType@@H@Z // FUNCTION: SHH360 0x8226b848
 template TDialogueType* TArray<TDialogueType>::Allocate(int);
-// FUNCTION: SHH 0x101441e0 ?Allocate@?$TArray@UTDialogueLine@@@@CAPAUTDialogueLine@@H@Z
+// FUNCTION: SHH 0x101441e0 ?Allocate@?$TArray@UTDialogueLine@@@@CAPAUTDialogueLine@@H@Z // FUNCTION: SHH360 0x8226b870
 template TDialogueLine* TArray<TDialogueLine>::Allocate(int);
-// FUNCTION: SHH 0x10144f60 ??0?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@QAE@XZ
+// FUNCTION: SHH 0x10144f60 ??0?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@QAE@XZ // FUNCTION: SHH360 0x82268e68
 template TArray<TFeedbackEngine::TFeedbackEntry>::TArray();
-// FUNCTION: SHH 0x10144fe0 ?OnHeapSwitch@?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@UAEXXZ
+// FUNCTION: SHH 0x10144fe0 ?OnHeapSwitch@?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@UAEXXZ // FUNCTION: SHH360 0x82268ec0
 template void TArray<TFeedbackEngine::TFeedbackEntry>::OnHeapSwitch();
-// FUNCTION: SHH 0x10145020 ?OnHeapReset@?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@UAEXXZ
+// FUNCTION: SHH 0x10145020 ?OnHeapReset@?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@UAEXXZ // FUNCTION: SHH360 0x82273380
 template void TArray<TFeedbackEngine::TFeedbackEntry>::OnHeapReset();
-// FUNCTION: SHH 0x10145130 ??1?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@UAE@XZ
+// FUNCTION: SHH 0x10145130 ??1?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@UAE@XZ // FUNCTION: SHH360 0x822732d8
 template TArray<TFeedbackEngine::TFeedbackEntry>::~TArray();
-// FUNCTION: SHH 0x1013a620 ??_G?$TArray@UTCameraDirection@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1013a660 ??_E?$TArray@UTAnimationDirection@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1013a6a0 ??_G?$TArray@UTEventDirection@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1013a6e0 ??_G?$TArray@UTSoundDirection@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1013a7e0 ??_G?$TArray@UTDialogueEventShortcut@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1013a820 ??_E?$TArray@UTDialogueName@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1013a860 ??_G?$TArray@UTDialogueSpeaker@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1013a8a0 ??_G?$TArray@UTDialogueExpression@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1013a8e0 ??_E?$TArray@UTDialogueCondition@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1013a920 ??_E?$TArray@UTDialogueType@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1013a960 ??_E?$TArray@UTDialogueLine@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1013a9a0 ??_G?$TArray@UTDialoguePlaying@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1013a9e0 ??_E?$TArray@UTDialogueQueued@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1013aa20 ??_E?$TArray@UTDialogueStopped@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1013aa60 ??_E?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x101450f0 ??_E?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x1013a620 ??_G?$TArray@UTCameraDirection@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82270d30
+// FUNCTION: SHH 0x1013a660 ??_E?$TArray@UTAnimationDirection@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82274240
+// FUNCTION: SHH 0x1013a6a0 ??_G?$TArray@UTEventDirection@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82274290
+// FUNCTION: SHH 0x1013a6e0 ??_G?$TArray@UTSoundDirection@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82270d80
+// FUNCTION: SHH 0x1013a7e0 ??_G?$TArray@UTDialogueEventShortcut@@@@UAEPAXI@Z // FUNCTION: SHH360 0x822742e0
+// FUNCTION: SHH 0x1013a820 ??_E?$TArray@UTDialogueName@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82274330
+// FUNCTION: SHH 0x1013a860 ??_G?$TArray@UTDialogueSpeaker@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82274380
+// FUNCTION: SHH 0x1013a8a0 ??_G?$TArray@UTDialogueExpression@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82270e20
+// FUNCTION: SHH 0x1013a8e0 ??_E?$TArray@UTDialogueCondition@@@@UAEPAXI@Z // FUNCTION: SHH360 0x822743d0
+// FUNCTION: SHH 0x1013a920 ??_E?$TArray@UTDialogueType@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82274420
+// FUNCTION: SHH 0x1013a960 ??_E?$TArray@UTDialogueLine@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8227ace0
+// FUNCTION: SHH 0x1013a9a0 ??_G?$TArray@UTDialoguePlaying@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82270e70
+// FUNCTION: SHH 0x1013a9e0 ??_E?$TArray@UTDialogueQueued@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82270ec0
+// FUNCTION: SHH 0x1013aa20 ??_E?$TArray@UTDialogueStopped@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82270f10
+// FUNCTION: SHH 0x1013aa60 ??_E?$TArray@UTAudioDeleteMonitor@TDialogueEngine@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82270f60
+// FUNCTION: SHH 0x101450f0 ??_E?$TArray@UTFeedbackEntry@TFeedbackEngine@@@@UAEPAXI@Z // FUNCTION: SHH360 0x822741f0
 
-// FUNCTION: SHH 0x10139230 ??$?6UTDialogueEventShortcut@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTDialogueEventShortcut@@@@@Z
+// FUNCTION: SHH 0x10139230 ??$?6UTDialogueEventShortcut@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTDialogueEventShortcut@@@@@Z // FUNCTION: SHH360 0x8227ffc0
 template TArchive& operator<< <TDialogueEventShortcut>(TArchive&, TArray<TDialogueEventShortcut>&);
-// FUNCTION: SHH 0x10139410 ??$?6UTDialogueName@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTDialogueName@@@@@Z
+// FUNCTION: SHH 0x10139410 ??$?6UTDialogueName@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTDialogueName@@@@@Z // FUNCTION: SHH360 0x8227a1c0
 template TArchive& operator<< <TDialogueName>(TArchive&, TArray<TDialogueName>&);
-// FUNCTION: SHH 0x101395d0 ??$?6UTDialogueExpression@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTDialogueExpression@@@@@Z
+// FUNCTION: SHH 0x101395d0 ??$?6UTDialogueExpression@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTDialogueExpression@@@@@Z // FUNCTION: SHH360 0x8227a410
 template TArchive& operator<< <TDialogueExpression>(TArchive&, TArray<TDialogueExpression>&);
-// FUNCTION: SHH 0x10139770 ??$?6UTDialogueCondition@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTDialogueCondition@@@@@Z
+// FUNCTION: SHH 0x10139770 ??$?6UTDialogueCondition@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTDialogueCondition@@@@@Z // FUNCTION: SHH360 0x8227a620
 template TArchive& operator<< <TDialogueCondition>(TArchive&, TArray<TDialogueCondition>&);
-// FUNCTION: SHH 0x10139930 ??$?6UTDialogueType@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTDialogueType@@@@@Z
+// FUNCTION: SHH 0x10139930 ??$?6UTDialogueType@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTDialogueType@@@@@Z // FUNCTION: SHH360 0x8227a870
 template TArchive& operator<< <TDialogueType>(TArchive&, TArray<TDialogueType>&);
-// FUNCTION: SHH 0x10139c90 ??$?6UTDialogueLine@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTDialogueLine@@@@@Z
+// FUNCTION: SHH 0x10139c90 ??$?6UTDialogueLine@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTDialogueLine@@@@@Z // FUNCTION: SHH360 0x822843b8
 template TArchive& operator<< <TDialogueLine>(TArchive&, TArray<TDialogueLine>&);
-// FUNCTION: SHH 0x1013a400 ??$?6UTDialogueSpeaker@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTDialogueSpeaker@@@@@Z
+// FUNCTION: SHH 0x1013a400 ??$?6UTDialogueSpeaker@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTDialogueSpeaker@@@@@Z // FUNCTION: SHH360 0x8227aa98
 template TArchive& operator<< <TDialogueSpeaker>(TArchive&, TArray<TDialogueSpeaker>&);
 
-// FUNCTION: SHH 0x10133480 ??1TTagList@@QAE@XZ
-// FUNCTION: SHH 0x10138a60
+// FUNCTION: SHH 0x10133480 ??1TTagList@@QAE@XZ // FUNCTION: SHH360 0x82272ee0
+// FUNCTION: SHH 0x10138a60 // FUNCTION: SHH360 0x8227a080
 template TArray<TTagList>::~TArray();
-// FUNCTION: SHH 0x10138b60
+// FUNCTION: SHH 0x10138b60 // FUNCTION: SHH360 0x822698b8
 template void TArray<TTagList>::OnHeapSwitch();
-// FUNCTION: SHH 0x10138ba0
+// FUNCTION: SHH 0x10138ba0 // FUNCTION: SHH360 0x8227a128
 template void TArray<TTagList>::OnHeapReset();
-// FUNCTION: SHH 0x10138c70
+// FUNCTION: SHH 0x10138c70 // FUNCTION: SHH360 0x82284a38
 template int TArray<TTagList>::Add(const TTagList&);
-// FUNCTION: SHH 0x1013ab90 ??_E?$TArray@UTTagList@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1013e210
+// FUNCTION: SHH 0x1013ab90 ??_E?$TArray@UTTagList@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8227ad30
+// FUNCTION: SHH 0x1013e210 // FUNCTION: SHH360 0x8226a668
 template TTagList& TArray<TTagList>::At(int);
-// FUNCTION: SHH 0x1013e300
+// FUNCTION: SHH 0x1013e300 // STUB: SHH360 0x822845d0
 template void TArray<TTagList>::Expand(int);
-// FUNCTION: SHH 0x1013e3a0
+// FUNCTION: SHH 0x1013e3a0 // FUNCTION: SHH360 0x82282b80
 template void TArray<TTagList>::MoveToNewBuffer();
-// FUNCTION: SHH 0x1013e420
+// FUNCTION: SHH 0x1013e420 // FUNCTION: SHH360 0x82278638
 template void opt::Destroy<TTagList*>(TTagList*, TTagList*);
-// FUNCTION: SHH 0x10141750
+// FUNCTION: SHH 0x10141750 // FUNCTION: SHH360 0x82282c20
 template void TArray<TTagList>::SetAllocLength(int);
-// FUNCTION: SHH 0x101418c0
+// FUNCTION: SHH 0x101418c0 // FUNCTION: SHH360 0x8226af50
 template TTagList* TArray<TTagList>::Allocate(int);
-// FUNCTION: SHH 0x10141910 ??$UninitializedCopy@PAUTTagList@@PAU1@@opt@@YAXPAUTTagList@@00@Z
-// FUNCTION: SHH 0x10143430
+// FUNCTION: SHH 0x10141910 ??$UninitializedCopy@PAUTTagList@@PAU1@@opt@@YAXPAUTTagList@@00@Z // FUNCTION: SHH360 0x82281c58
+// FUNCTION: SHH 0x10143430 // FUNCTION: SHH360 0x822801a0
 template void TArray<TTagList>::Erase(TTagList*, TTagList*);
-// FUNCTION: SHH 0x101444c0 ??$MoveOpt@PAUTTagList@@PAU1@@detail@opt@@YAXPAUTTagList@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x101444c0 ??$MoveOpt@PAUTTagList@@PAU1@@detail@opt@@YAXPAUTTagList@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x822815c8
 
 
 
-// FUNCTION: SHH 0x10134d50 ??$?6UTCameraDirection@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTCameraDirection@@@@@Z
+// FUNCTION: SHH 0x10134d50 ??$?6UTCameraDirection@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTCameraDirection@@@@@Z // FUNCTION: SHH360 0x8227fe70
 template TArchive& operator<< <TCameraDirection>(TArchive&, TArray<TCameraDirection>&);
-// FUNCTION: SHH 0x101350a0 ??$?6UTAnimationDirection@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTAnimationDirection@@@@@Z
+// FUNCTION: SHH 0x101350a0 ??$?6UTAnimationDirection@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTAnimationDirection@@@@@Z // FUNCTION: SHH360 0x82279938
 template TArchive& operator<< <TAnimationDirection>(TArchive&, TArray<TAnimationDirection>&);
-// FUNCTION: SHH 0x101354b0 ??$?6UTEventDirection@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTEventDirection@@@@@Z
+// FUNCTION: SHH 0x101354b0 ??$?6UTEventDirection@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTEventDirection@@@@@Z // FUNCTION: SHH360 0x82279aa0
 template TArchive& operator<< <TEventDirection>(TArchive&, TArray<TEventDirection>&);
-// FUNCTION: SHH 0x10135670 ??$?6UTSoundDirection@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTSoundDirection@@@@@Z
+// FUNCTION: SHH 0x10135670 ??$?6UTSoundDirection@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTSoundDirection@@@@@Z // FUNCTION: SHH360 0x82279cf0
 template TArchive& operator<< <TSoundDirection>(TArchive&, TArray<TSoundDirection>&);
 
-// FUNCTION: SHH 0x1013b8f0 ??$WriteArrayHeader@UTCameraDirection@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTCameraDirection@@@@@Z
+// FUNCTION: SHH 0x1013b8f0 ??$WriteArrayHeader@UTCameraDirection@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTCameraDirection@@@@@Z // FUNCTION: SHH360 0x8226cab8
 template void detail::WriteArrayHeader(TArchive&, const TArray<TCameraDirection>&);
-// FUNCTION: SHH 0x1013b9b0 ??$WriteArrayHeader@UTAnimationDirection@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTAnimationDirection@@@@@Z
+// FUNCTION: SHH 0x1013b9b0 ??$WriteArrayHeader@UTAnimationDirection@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTAnimationDirection@@@@@Z // FUNCTION: SHH360 0x8226cb80
 template void detail::WriteArrayHeader(TArchive&, const TArray<TAnimationDirection>&);
-// FUNCTION: SHH 0x1013ba70 ??$WriteArrayHeader@UTEventDirection@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTEventDirection@@@@@Z
+// FUNCTION: SHH 0x1013ba70 ??$WriteArrayHeader@UTEventDirection@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTEventDirection@@@@@Z // FUNCTION: SHH360 0x8226cc48
 template void detail::WriteArrayHeader(TArchive&, const TArray<TEventDirection>&);
-// FUNCTION: SHH 0x1013bb30 ??$WriteArrayHeader@UTSoundDirection@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTSoundDirection@@@@@Z
+// FUNCTION: SHH 0x1013bb30 ??$WriteArrayHeader@UTSoundDirection@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTSoundDirection@@@@@Z // FUNCTION: SHH360 0x8226cd10
 template void detail::WriteArrayHeader(TArchive&, const TArray<TSoundDirection>&);
-// FUNCTION: SHH 0x1013e6d0 ??$WriteArrayHeader@UTDialogueEventShortcut@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTDialogueEventShortcut@@@@@Z
+// FUNCTION: SHH 0x1013e6d0 ??$WriteArrayHeader@UTDialogueEventShortcut@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTDialogueEventShortcut@@@@@Z // FUNCTION: SHH360 0x8226cee8
 template void detail::WriteArrayHeader(TArchive&, const TArray<TDialogueEventShortcut>&);
-// FUNCTION: SHH 0x1013e790 ??$WriteArrayHeader@UTDialogueName@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTDialogueName@@@@@Z
+// FUNCTION: SHH 0x1013e790 ??$WriteArrayHeader@UTDialogueName@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTDialogueName@@@@@Z // FUNCTION: SHH360 0x8226cfb0
 template void detail::WriteArrayHeader(TArchive&, const TArray<TDialogueName>&);
-// FUNCTION: SHH 0x1013e850 ??$WriteArrayHeader@UTDialogueExpression@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTDialogueExpression@@@@@Z
+// FUNCTION: SHH 0x1013e850 ??$WriteArrayHeader@UTDialogueExpression@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTDialogueExpression@@@@@Z // FUNCTION: SHH360 0x8226d078
 template void detail::WriteArrayHeader(TArchive&, const TArray<TDialogueExpression>&);
-// FUNCTION: SHH 0x1013e910 ??$WriteArrayHeader@UTDialogueCondition@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTDialogueCondition@@@@@Z
+// FUNCTION: SHH 0x1013e910 ??$WriteArrayHeader@UTDialogueCondition@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTDialogueCondition@@@@@Z // FUNCTION: SHH360 0x8226d140
 template void detail::WriteArrayHeader(TArchive&, const TArray<TDialogueCondition>&);
-// FUNCTION: SHH 0x1013e9d0 ??$WriteArrayHeader@UTDialogueType@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTDialogueType@@@@@Z
+// FUNCTION: SHH 0x1013e9d0 ??$WriteArrayHeader@UTDialogueType@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTDialogueType@@@@@Z // FUNCTION: SHH360 0x8226d208
 template void detail::WriteArrayHeader(TArchive&, const TArray<TDialogueType>&);
-// FUNCTION: SHH 0x1013ea90 ??$WriteArrayHeader@UTDialogueLine@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTDialogueLine@@@@@Z
+// FUNCTION: SHH 0x1013ea90 ??$WriteArrayHeader@UTDialogueLine@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTDialogueLine@@@@@Z // FUNCTION: SHH360 0x8226d2d0
 template void detail::WriteArrayHeader(TArchive&, const TArray<TDialogueLine>&);
-// FUNCTION: SHH 0x1013eb50 ??$WriteArrayHeader@UTDialogueSpeaker@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTDialogueSpeaker@@@@@Z
+// FUNCTION: SHH 0x1013eb50 ??$WriteArrayHeader@UTDialogueSpeaker@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTDialogueSpeaker@@@@@Z // FUNCTION: SHH360 0x8226d398
 template void detail::WriteArrayHeader(TArchive&, const TArray<TDialogueSpeaker>&);
 
 // Template instances and compiler-generated functions emitted by the recovered code.
-// FUNCTION: SHH 0x10133530 ??0TDialogueDirection@@QAE@XZ
-// FUNCTION: SHH 0x101335c0 ??1TDialogueDirection@@QAE@XZ
-// FUNCTION: SHH 0x10133250 ??1TFeedbackEntry@TFeedbackEngine@@QAE@XZ
-// FUNCTION: SHH 0x101393f0 ??1TDialogueEvent@@QAE@XZ
-// FUNCTION: SHH 0x1013a720 ??1TAnimationDirection@@QAE@XZ
-// FUNCTION: SHH 0x1013a780 ??1TEventDirection@@QAE@XZ
-// FUNCTION: SHH 0x1013ac10 ??1TDialogueEventShortcut@@QAE@XZ
-// FUNCTION: SHH 0x1013ac80 ??1TDialogueName@@QAE@XZ
-// FUNCTION: SHH 0x1013aca0 ??1TDialogueCondition@@QAE@XZ
-// FUNCTION: SHH 0x1013acc0 ??1TDialogueType@@QAE@XZ
-// FUNCTION: SHH 0x1013ace0 ??1TDialogueLine@@QAE@XZ
-// FUNCTION: SHH 0x1013adc0 ??1TDialogueSpeaker@@QAE@XZ
-// FUNCTION: SHH 0x1013ec10 ??0TCameraDirection@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x1013ed50 ??0TAnimationDirection@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x1013ee40 ??4TDialogueEvent@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x1013eee0 ??0TDialogueType@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x1013f010 ??0TDialogueLine@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x1013f1e0 ??0TDialogueEvent@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x1013f440 ??$UninitializedCopy@PAUTFeedbackEntry@TFeedbackEngine@@PAU12@@opt@@YAXPAUTFeedbackEntry@TFeedbackEngine@@00@Z
-// FUNCTION: SHH 0x10141bf0 ??4TAnimationDirection@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x10141cf0 ??4TDialogueType@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x10141e20 ??4TDialogueLine@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x10143610 ??$MoveOpt@PAUTFeedbackEntry@TFeedbackEngine@@PAU12@@detail@opt@@YAXPAUTFeedbackEntry@TFeedbackEngine@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10143740 ??$UninitializedCopy@PAUTCameraDirection@@PAU1@@opt@@YAXPAUTCameraDirection@@00@Z
-// FUNCTION: SHH 0x10143800 ??$Move@PAUTCameraDirection@@PAU1@@opt@@YAXPAUTCameraDirection@@00@Z
-// FUNCTION: SHH 0x10143910 ??$UninitializedCopy@PAUTAnimationDirection@@PAU1@@opt@@YAXPAUTAnimationDirection@@00@Z
-// FUNCTION: SHH 0x10143a20 ??$UninitializedCopy@PAUTEventDirection@@PAU1@@opt@@YAXPAUTEventDirection@@00@Z
-// FUNCTION: SHH 0x10143c20 ??$UninitializedCopy@PAUTDialogueEventShortcut@@PAU1@@opt@@YAXPAUTDialogueEventShortcut@@00@Z
-// FUNCTION: SHH 0x10143d50 ??$UninitializedCopy@PAUTDialogueName@@PAU1@@opt@@YAXPAUTDialogueName@@00@Z
-// FUNCTION: SHH 0x10143e80 ??$UninitializedCopy@PAUTDialogueSpeaker@@PAU1@@opt@@YAXPAUTDialogueSpeaker@@00@Z
-// FUNCTION: SHH 0x10144000 ??$UninitializedCopy@PAUTDialogueCondition@@PAU1@@opt@@YAXPAUTDialogueCondition@@00@Z
-// FUNCTION: SHH 0x10144120 ??$UninitializedCopy@PAUTDialogueType@@PAU1@@opt@@YAXPAUTDialogueType@@00@Z
-// FUNCTION: SHH 0x10144230 ??$UninitializedCopy@PAUTDialogueLine@@PAU1@@opt@@YAXPAUTDialogueLine@@00@Z
-// FUNCTION: SHH 0x101445a0 ??$MoveOpt@PAUTAnimationDirection@@PAU1@@detail@opt@@YAXPAUTAnimationDirection@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10144690 ??$MoveOpt@PAUTEventDirection@@PAU1@@detail@opt@@YAXPAUTEventDirection@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10144940 ??$MoveOpt@PAUTDialogueEventShortcut@@PAU1@@detail@opt@@YAXPAUTDialogueEventShortcut@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10144a50 ??$MoveOpt@PAUTDialogueName@@PAU1@@detail@opt@@YAXPAUTDialogueName@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10144b40 ??$MoveOpt@PAUTDialogueSpeaker@@PAU1@@detail@opt@@YAXPAUTDialogueSpeaker@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10144c50 ??$MoveOpt@PAUTDialogueCondition@@PAU1@@detail@opt@@YAXPAUTDialogueCondition@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10144d30 ??$MoveOpt@PAUTDialogueType@@PAU1@@detail@opt@@YAXPAUTDialogueType@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10144df0 ??$MoveOpt@PAUTDialogueLine@@PAU1@@detail@opt@@YAXPAUTDialogueLine@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x1013fb90 ??0?$TSList@UTDialogueEvent@@@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x10141fa0 ??4?$TSList@UTDialogueEvent@@@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x10142670 ?Insert@?$TSList@UTDialogueEvent@@@@QAE?AUiterator@1@U21@ABU1@@Z
-// FUNCTION: SHH 0x10143b40 ?Insert@?$TSList@UTDialogueEvent@@@@QAE?AUiterator@1@U21@00@Z
-// FUNCTION: SHH 0x10144770 ?Insert@?$TSList@UTDialogueEvent@@@@QAE?AUiterator@1@U21@ABUTDialogueEvent@@@Z
-// FUNCTION: SHH 0x1013a0c0 ?Serialize@?$TSList@UTDialogueEvent@@@@QAEXAAUTArchive@@@Z
+// FUNCTION: SHH 0x10133530 ??0TDialogueDirection@@QAE@XZ // FUNCTION: SHH360 0x82275f30
+// FUNCTION: SHH 0x101335c0 ??1TDialogueDirection@@QAE@XZ // FUNCTION: SHH360 0x82276008
+// FUNCTION: SHH 0x10133250 ??1TFeedbackEntry@TFeedbackEngine@@QAE@XZ // FUNCTION: SHH360 0x822687a0
+// FUNCTION: SHH 0x101393f0 ??1TDialogueEvent@@QAE@XZ // FUNCTION: SHH360 0x822680a8
+// FUNCTION: SHH 0x1013a720 ??1TAnimationDirection@@QAE@XZ // FUNCTION: SHH360 0x82269980
+// FUNCTION: SHH 0x1013a780 ??1TEventDirection@@QAE@XZ // FUNCTION: SHH360 0x822699b8
+// FUNCTION: SHH 0x1013ac10 ??1TDialogueEventShortcut@@QAE@XZ // FUNCTION: SHH360 0x82269a20
+// FUNCTION: SHH 0x1013ac80 ??1TDialogueName@@QAE@XZ // FUNCTION: SHH360 0x82269a58
+// FUNCTION: SHH 0x1013aca0 ??1TDialogueCondition@@QAE@XZ // FUNCTION: SHH360 0x82269a60
+// FUNCTION: SHH 0x1013acc0 ??1TDialogueType@@QAE@XZ // FUNCTION: SHH360 0x82269a68
+// FUNCTION: SHH 0x1013ace0 ??1TDialogueLine@@QAE@XZ // FUNCTION: SHH360 0x82274470
+// FUNCTION: SHH 0x1013adc0 ??1TDialogueSpeaker@@QAE@XZ // FUNCTION: SHH360 0x82269a70
+// FUNCTION: SHH 0x1013ec10 ??0TCameraDirection@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8226d460
+// FUNCTION: SHH 0x1013ed50 ??0TAnimationDirection@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8226a900
+// FUNCTION: SHH 0x1013ee40 ??4TDialogueEvent@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8226aa08
+// FUNCTION: SHH 0x1013eee0 ??0TDialogueType@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8226ab58
+// FUNCTION: SHH 0x1013f010 ??0TDialogueLine@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82278668
+// FUNCTION: SHH 0x1013f1e0 ??0TDialogueEvent@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8226ac20
+// FUNCTION: SHH 0x1013f440 ??$UninitializedCopy@PAUTFeedbackEntry@TFeedbackEngine@@PAU12@@opt@@YAXPAUTFeedbackEntry@TFeedbackEngine@@00@Z // FUNCTION: SHH360 0x82274b60
+// FUNCTION: SHH 0x10141bf0 ??4TAnimationDirection@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8226b008
+// FUNCTION: SHH 0x10141cf0 ??4TDialogueType@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8226b498
+// FUNCTION: SHH 0x10141e20 ??4TDialogueLine@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82278930
+// FUNCTION: SHH 0x10143610 ??$MoveOpt@PAUTFeedbackEntry@TFeedbackEngine@@PAU12@@detail@opt@@YAXPAUTFeedbackEntry@TFeedbackEngine@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x822725c8
+// FUNCTION: SHH 0x10143740 ??$UninitializedCopy@PAUTCameraDirection@@PAU1@@opt@@YAXPAUTCameraDirection@@00@Z // FUNCTION: SHH360 0x82275ce8
+// FUNCTION: SHH 0x10143800 ??$Move@PAUTCameraDirection@@PAU1@@opt@@YAXPAUTCameraDirection@@00@Z // FUNCTION: SHH360 0x82275d18
+// FUNCTION: SHH 0x10143910 ??$UninitializedCopy@PAUTAnimationDirection@@PAU1@@opt@@YAXPAUTAnimationDirection@@00@Z // FUNCTION: SHH360 0x82272648
+// FUNCTION: SHH 0x10143a20 ??$UninitializedCopy@PAUTEventDirection@@PAU1@@opt@@YAXPAUTEventDirection@@00@Z // FUNCTION: SHH360 0x822726a8
+// FUNCTION: SHH 0x10143c20 ??$UninitializedCopy@PAUTDialogueEventShortcut@@PAU1@@opt@@YAXPAUTDialogueEventShortcut@@00@Z // FUNCTION: SHH360 0x82275d48
+// FUNCTION: SHH 0x10143d50 ??$UninitializedCopy@PAUTDialogueName@@PAU1@@opt@@YAXPAUTDialogueName@@00@Z // FUNCTION: SHH360 0x82272818
+// FUNCTION: SHH 0x10143e80 ??$UninitializedCopy@PAUTDialogueSpeaker@@PAU1@@opt@@YAXPAUTDialogueSpeaker@@00@Z // FUNCTION: SHH360 0x82272878
+// FUNCTION: SHH 0x10144000 ??$UninitializedCopy@PAUTDialogueCondition@@PAU1@@opt@@YAXPAUTDialogueCondition@@00@Z // FUNCTION: SHH360 0x82272978
+// FUNCTION: SHH 0x10144120 ??$UninitializedCopy@PAUTDialogueType@@PAU1@@opt@@YAXPAUTDialogueType@@00@Z // FUNCTION: SHH360 0x822729d8
+// FUNCTION: SHH 0x10144230 ??$UninitializedCopy@PAUTDialogueLine@@PAU1@@opt@@YAXPAUTDialogueLine@@00@Z // FUNCTION: SHH360 0x82280290
+// FUNCTION: SHH 0x101445a0 ??$MoveOpt@PAUTAnimationDirection@@PAU1@@detail@opt@@YAXPAUTAnimationDirection@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8226e0f8
+// FUNCTION: SHH 0x10144690 ??$MoveOpt@PAUTEventDirection@@PAU1@@detail@opt@@YAXPAUTEventDirection@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8226e1f8
+// FUNCTION: SHH 0x10144940 ??$MoveOpt@PAUTDialogueEventShortcut@@PAU1@@detail@opt@@YAXPAUTDialogueEventShortcut@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82272c58
+// FUNCTION: SHH 0x10144a50 ??$MoveOpt@PAUTDialogueName@@PAU1@@detail@opt@@YAXPAUTDialogueName@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8226e430
+// FUNCTION: SHH 0x10144b40 ??$MoveOpt@PAUTDialogueSpeaker@@PAU1@@detail@opt@@YAXPAUTDialogueSpeaker@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8226e4f0
+// FUNCTION: SHH 0x10144c50 ??$MoveOpt@PAUTDialogueCondition@@PAU1@@detail@opt@@YAXPAUTDialogueCondition@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8226e648
+// FUNCTION: SHH 0x10144d30 ??$MoveOpt@PAUTDialogueType@@PAU1@@detail@opt@@YAXPAUTDialogueType@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8226e6f8
+// FUNCTION: SHH 0x10144df0 ??$MoveOpt@PAUTDialogueLine@@PAU1@@detail@opt@@YAXPAUTDialogueLine@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8227b3e8
+// FUNCTION: SHH 0x1013fb90 ??0?$TSList@UTDialogueEvent@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82276ee8
+// FUNCTION: SHH 0x10141fa0 ??4?$TSList@UTDialogueEvent@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x822773b0
+// FUNCTION: SHH 0x10142670 ?Insert@?$TSList@UTDialogueEvent@@@@QAE?AUiterator@1@U21@ABU1@@Z // FUNCTION: SHH360 0x82275728
+// FUNCTION: SHH 0x10143b40 ?Insert@?$TSList@UTDialogueEvent@@@@QAE?AUiterator@1@U21@00@Z // FUNCTION: SHH360 0x82272798
+// FUNCTION: SHH 0x10144770 ?Insert@?$TSList@UTDialogueEvent@@@@QAE?AUiterator@1@U21@ABUTDialogueEvent@@@Z // FUNCTION: SHH360 0x8226e2d8
+// FUNCTION: SHH 0x1013a0c0 ?Serialize@?$TSList@UTDialogueEvent@@@@QAEXAAUTArchive@@@Z // FUNCTION: SHH360 0x8226ff48
 template void TSList<TDialogueEvent>::Serialize(TArchive&);

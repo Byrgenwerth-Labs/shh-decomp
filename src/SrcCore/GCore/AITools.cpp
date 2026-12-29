@@ -59,7 +59,7 @@ unsigned int TAITools::m_nNumWorldStateProps = 0;
 
 
 
-unsigned int TAITools::GetStringHash(const char* pString) // FUNCTION: SHH 0x106120c0
+unsigned int TAITools::GetStringHash(const char* pString) // FUNCTION: SHH 0x106120c0 // FUNCTION: SHH360 0x825dd328
 {
 
 
@@ -102,7 +102,7 @@ unsigned int TAITools::GetStringHash(const char* pString) // FUNCTION: SHH 0x106
 
 
 
-float TAITools::GetElapsedTime() // FUNCTION: SHH 0x10612130
+float TAITools::GetElapsedTime() // FUNCTION: SHH 0x10612130 // FUNCTION: SHH360 0x825dd380
 {
 
 
@@ -117,7 +117,7 @@ float TAITools::GetElapsedTime() // FUNCTION: SHH 0x10612130
 
 	return 0.0f;
 }
-float TAITools::GetLastDelta() // FUNCTION: SHH 0x10612160
+float TAITools::GetLastDelta() // FUNCTION: SHH 0x10612160 // FUNCTION: SHH360 0x825dd3e8
 {
 
 
@@ -134,7 +134,7 @@ float TAITools::GetLastDelta() // FUNCTION: SHH 0x10612160
 
 
 
-EAIActionType TAITools::ActionNameToEnum(const char* string) // FUNCTION: SHH 0x10612190
+EAIActionType TAITools::ActionNameToEnum(const char* string) // FUNCTION: SHH 0x10612190 // STUB: SHH360 0x825dd450
 {
 	int i = 0;
 
@@ -151,7 +151,7 @@ EAIActionType TAITools::ActionNameToEnum(const char* string) // FUNCTION: SHH 0x
 
 
 
-const char* TAITools::ActionNameFromEnum(EAIActionType eAction) // FUNCTION: SHH 0x10612200
+const char* TAITools::ActionNameFromEnum(EAIActionType eAction) // FUNCTION: SHH 0x10612200 // STUB: SHH360 0x825dd4d8
 {
 	if (eAction >= 0 && eAction < ACTIONTYPE_MAX_CORE) return s_actionTypeNames[eAction];
 
@@ -165,7 +165,7 @@ const char* TAITools::ActionNameFromEnum(EAIActionType eAction) // FUNCTION: SHH
 
 
 
-EAIGoalType TAITools::GoalTypeNameToEnum(const char* string) // FUNCTION: SHH 0x10612240
+EAIGoalType TAITools::GoalTypeNameToEnum(const char* string) // FUNCTION: SHH 0x10612240 // STUB: SHH360 0x825dd518
 {
 	int i = 0;
 
@@ -182,7 +182,7 @@ EAIGoalType TAITools::GoalTypeNameToEnum(const char* string) // FUNCTION: SHH 0x
 
 
 
-const char* TAITools::GoalTypeNameFromEnum(EAIGoalType eGoal) // FUNCTION: SHH 0x106122b0
+const char* TAITools::GoalTypeNameFromEnum(EAIGoalType eGoal) // FUNCTION: SHH 0x106122b0 // STUB: SHH360 0x825dd5a0
 {
 	if (eGoal >= 0 && eGoal < GOALTYPE_MAX_CORE) return s_goalTypeNames[eGoal];
 
@@ -197,7 +197,7 @@ const char* TAITools::GoalTypeNameFromEnum(EAIGoalType eGoal) // FUNCTION: SHH 0
 
 
 
-EAIAwareness TAITools::AwarenessNameToEnum(const char* string) // FUNCTION: SHH 0x106122f0
+EAIAwareness TAITools::AwarenessNameToEnum(const char* string) // FUNCTION: SHH 0x106122f0 // FUNCTION: SHH360 0x825dd5e0
 {
 	int i = 0;
 
@@ -214,7 +214,7 @@ EAIAwareness TAITools::AwarenessNameToEnum(const char* string) // FUNCTION: SHH 
 
 
 
-const char* TAITools::AwarenessNameFromEnum(EAIAwareness eAwareness) // FUNCTION: SHH 0x10612340
+const char* TAITools::AwarenessNameFromEnum(EAIAwareness eAwareness) // FUNCTION: SHH 0x10612340 // FUNCTION: SHH360 0x825dd650
 {
 	if (eAwareness >= AWARE_None && eAwareness != AWARE_INVALID)
 	{
@@ -229,7 +229,7 @@ const char* TAITools::AwarenessNameFromEnum(EAIAwareness eAwareness) // FUNCTION
 
 
 
-EAISensorType TAITools::SensorTypeNameToEnum(const char* string) // FUNCTION: SHH 0x10612370
+EAISensorType TAITools::SensorTypeNameToEnum(const char* string) // FUNCTION: SHH 0x10612370 // STUB: SHH360 0x825dd680
 {
 	int i = 0;
 
@@ -247,7 +247,7 @@ EAISensorType TAITools::SensorTypeNameToEnum(const char* string) // FUNCTION: SH
 
 
 
-const char* TAITools::SensorTypeNameFromEnum(EAISensorType eSensor) // FUNCTION: SHH 0x106123e0
+const char* TAITools::SensorTypeNameFromEnum(EAISensorType eSensor) // FUNCTION: SHH 0x106123e0 // STUB: SHH360 0x825dd708
 {
 	if (eSensor >= 0 && eSensor < SENSORTYPE_MAX_CORE) return s_sensorTypeNames[eSensor];
 
@@ -262,7 +262,7 @@ const char* TAITools::SensorTypeNameFromEnum(EAISensorType eSensor) // FUNCTION:
 
 
 
-EAIStateStatus TAITools::StateStatusNameToEnum(const char* string) // FUNCTION: SHH 0x10612420
+EAIStateStatus TAITools::StateStatusNameToEnum(const char* string) // FUNCTION: SHH 0x10612420 // FUNCTION: SHH360 0x825dd748
 {
 	int i = 0;
 
@@ -280,7 +280,7 @@ EAIStateStatus TAITools::StateStatusNameToEnum(const char* string) // FUNCTION: 
 
 
 
-const char* TAITools::StateStatusNameFromEnum(EAIStateStatus eStateStatus) // FUNCTION: SHH 0x10612470
+const char* TAITools::StateStatusNameFromEnum(EAIStateStatus eStateStatus) // FUNCTION: SHH 0x10612470 // FUNCTION: SHH360 0x825dd7b8
 {
 	if (eStateStatus >= STATESTATUS_Ready && eStateStatus < STATESTATUS_MAX_CORE)
 	{
@@ -295,7 +295,7 @@ const char* TAITools::StateStatusNameFromEnum(EAIStateStatus eStateStatus) // FU
 
 
 
-EAIState TAITools::StateNameToEnum(const char* string) // FUNCTION: SHH 0x106124a0
+EAIState TAITools::StateNameToEnum(const char* string) // FUNCTION: SHH 0x106124a0 // STUB: SHH360 0x825dd7e0
 {
 	int i = 0;
 
@@ -313,7 +313,7 @@ EAIState TAITools::StateNameToEnum(const char* string) // FUNCTION: SHH 0x106124
 
 
 
-const char* TAITools::StateNameFromEnum(EAIState eState) // FUNCTION: SHH 0x10612510
+const char* TAITools::StateNameFromEnum(EAIState eState) // FUNCTION: SHH 0x10612510 // STUB: SHH360 0x825dd868
 {
 	if (eState >= 0 && eState < STATE_MAX_CORE) return s_stateNames[eState];
 
@@ -327,7 +327,7 @@ const char* TAITools::StateNameFromEnum(EAIState eState) // FUNCTION: SHH 0x1061
 
 
 
-EAIHintType TAITools::HintTypeNameToEnum(const char* string) // FUNCTION: SHH 0x10612550
+EAIHintType TAITools::HintTypeNameToEnum(const char* string) // FUNCTION: SHH 0x10612550 // FUNCTION: SHH360 0x825dd8a8
 {
 	int i = 0;
 
@@ -346,7 +346,7 @@ EAIHintType TAITools::HintTypeNameToEnum(const char* string) // FUNCTION: SHH 0x
 
 
 
-const char* TAITools::HintTypeNameFromEnum(EAIHintType eHintType) // FUNCTION: SHH 0x106125b0
+const char* TAITools::HintTypeNameFromEnum(EAIHintType eHintType) // FUNCTION: SHH 0x106125b0 // FUNCTION: SHH360 0x825dd920
 {
 	int i = 0;
 
@@ -364,7 +364,7 @@ const char* TAITools::HintTypeNameFromEnum(EAIHintType eHintType) // FUNCTION: S
 
 
 
-EAISenseType TAITools::SenseTypeToEnum(const char* string) // FUNCTION: SHH 0x10612600
+EAISenseType TAITools::SenseTypeToEnum(const char* string) // FUNCTION: SHH 0x10612600 // FUNCTION: SHH360 0x825dd978
 {
 	int i = 0;
 
@@ -381,7 +381,7 @@ EAISenseType TAITools::SenseTypeToEnum(const char* string) // FUNCTION: SHH 0x10
 
 
 
-const char* TAITools::SenseTypeFromEnum(EAISenseType eSenseType) // FUNCTION: SHH 0x10612660
+const char* TAITools::SenseTypeFromEnum(EAISenseType eSenseType) // FUNCTION: SHH 0x10612660 // FUNCTION: SHH360 0x825dd9f0
 {
 	int i = 0;
 
@@ -399,7 +399,7 @@ const char* TAITools::SenseTypeFromEnum(EAISenseType eSenseType) // FUNCTION: SH
 
 
 
-EAIStimulusType TAITools::StimulusNameToEnum(const char* string) // FUNCTION: SHH 0x106126b0
+EAIStimulusType TAITools::StimulusNameToEnum(const char* string) // FUNCTION: SHH 0x106126b0 // STUB: SHH360 0x825dda48
 {
 	int i = 0;
 
@@ -412,7 +412,7 @@ EAIStimulusType TAITools::StimulusNameToEnum(const char* string) // FUNCTION: SH
 	return TGCoreInterface::GetGCoreInterface()->AI_StimulusStringToEnum(string);
 }
 
-const char* TAITools::StimulusNameFromEnum(EAIStimulusType eStimType) // FUNCTION: SHH 0x10612720
+const char* TAITools::StimulusNameFromEnum(EAIStimulusType eStimType) // FUNCTION: SHH 0x10612720 // STUB: SHH360 0x825ddad8
 {
 	int i = 0;
 
@@ -430,7 +430,7 @@ const char* TAITools::StimulusNameFromEnum(EAIStimulusType eStimType) // FUNCTIO
 
 
 
-EAINavStatus TAITools::NavStatusNameToEnum(const char* string) // FUNCTION: SHH 0x10612790
+EAINavStatus TAITools::NavStatusNameToEnum(const char* string) // FUNCTION: SHH 0x10612790 // FUNCTION: SHH360 0x825ddb48
 {
 	int i = 0;
 
@@ -447,7 +447,7 @@ EAINavStatus TAITools::NavStatusNameToEnum(const char* string) // FUNCTION: SHH 
 
 
 
-const char* TAITools::NavStatusNameFromEnum(EAINavStatus eNavStatus) // FUNCTION: SHH 0x106127e0
+const char* TAITools::NavStatusNameFromEnum(EAINavStatus eNavStatus) // FUNCTION: SHH 0x106127e0 // FUNCTION: SHH360 0x825ddbb8
 {
 	if (eNavStatus >= NAV_Unset && eNavStatus < NAV_Count)
 	{
@@ -462,7 +462,7 @@ const char* TAITools::NavStatusNameFromEnum(EAINavStatus eNavStatus) // FUNCTION
 
 
 
-EAINavMode TAITools::NavModeNameToEnum(const char* string) // FUNCTION: SHH 0x10612810
+EAINavMode TAITools::NavModeNameToEnum(const char* string) // FUNCTION: SHH 0x10612810 // FUNCTION: SHH360 0x825ddbe0
 {
 	int i = 0;
 
@@ -479,7 +479,7 @@ EAINavMode TAITools::NavModeNameToEnum(const char* string) // FUNCTION: SHH 0x10
 
 
 
-const char* TAITools::NavModeNameFromEnum(EAINavMode eNavMode) // FUNCTION: SHH 0x10612860
+const char* TAITools::NavModeNameFromEnum(EAINavMode eNavMode) // FUNCTION: SHH 0x10612860 // FUNCTION: SHH360 0x825ddc50
 {
 	if (eNavMode >= NAVMODE_None && eNavMode < NAV_Count)
 	{
@@ -494,7 +494,7 @@ const char* TAITools::NavModeNameFromEnum(EAINavMode eNavMode) // FUNCTION: SHH 
 
 
 
-EAIStance TAITools::StanceNameToEnum(const char* string) // FUNCTION: SHH 0x10612890
+EAIStance TAITools::StanceNameToEnum(const char* string) // FUNCTION: SHH 0x10612890 // FUNCTION: SHH360 0x825ddc78
 {
 	int i = 0;
 
@@ -511,7 +511,7 @@ EAIStance TAITools::StanceNameToEnum(const char* string) // FUNCTION: SHH 0x1061
 
 
 
-const char* TAITools::StanceNameFromEnum(EAIStance eStance) // FUNCTION: SHH 0x106128e0
+const char* TAITools::StanceNameFromEnum(EAIStance eStance) // FUNCTION: SHH 0x106128e0 // FUNCTION: SHH360 0x825ddce8
 {
 	if (eStance >= STANCE_Like && eStance != STANCE_INVALID)
 	{
@@ -526,7 +526,7 @@ const char* TAITools::StanceNameFromEnum(EAIStance eStance) // FUNCTION: SHH 0x1
 
 
 
-EAICharClass TAITools::CharClassNameToEnum(const char* characterClassName) // FUNCTION: SHH 0x10612910
+EAICharClass TAITools::CharClassNameToEnum(const char* characterClassName) // FUNCTION: SHH 0x10612910 // STUB: SHH360 0x825ddd18
 {
 
 	unsigned int i = 0;
@@ -543,7 +543,7 @@ EAICharClass TAITools::CharClassNameToEnum(const char* characterClassName) // FU
 
 
 
-const char* TAITools::CharClassNameFromEnum(EAICharClass eCharClass) // FUNCTION: SHH 0x10612980
+const char* TAITools::CharClassNameFromEnum(EAICharClass eCharClass) // FUNCTION: SHH 0x10612980 // STUB: SHH360 0x825ddd38
 {
 
 	unsigned int i = 0;
@@ -560,7 +560,7 @@ const char* TAITools::CharClassNameFromEnum(EAICharClass eCharClass) // FUNCTION
 
 
 
-EAIActivityType TAITools::ActivityNameToEnum(const char* string) // FUNCTION: SHH 0x106129e0
+EAIActivityType TAITools::ActivityNameToEnum(const char* string) // FUNCTION: SHH 0x106129e0 // STUB: SHH360 0x825ddd58
 {
 	int i = 0;
 
@@ -577,7 +577,7 @@ EAIActivityType TAITools::ActivityNameToEnum(const char* string) // FUNCTION: SH
 
 
 
-const char* TAITools::ActivityNameFromEnum(EAIActivityType eActivity) // FUNCTION: SHH 0x10612a50
+const char* TAITools::ActivityNameFromEnum(EAIActivityType eActivity) // FUNCTION: SHH 0x10612a50 // STUB: SHH360 0x825ddde0
 {
 	if (eActivity >= 0 && eActivity < ACTIVITYTYPE_MAX_CORE) return s_activityTypeNames[eActivity];
 
@@ -592,7 +592,7 @@ const char* TAITools::ActivityNameFromEnum(EAIActivityType eActivity) // FUNCTIO
 
 
 
-EAICoverFlag TAITools::CoverFlagNameToEnum(const char* string) // FUNCTION: SHH 0x10612a90
+EAICoverFlag TAITools::CoverFlagNameToEnum(const char* string) // FUNCTION: SHH 0x10612a90 // FUNCTION: SHH360 0x825dde20
 {
 	int i = 0;
 
@@ -607,7 +607,7 @@ EAICoverFlag TAITools::CoverFlagNameToEnum(const char* string) // FUNCTION: SHH 
 
 
 
-const char* TAITools::CoverFlagNameFromEnum(EAICoverFlag eCoverFlag) // FUNCTION: SHH 0x10612af0
+const char* TAITools::CoverFlagNameFromEnum(EAICoverFlag eCoverFlag) // FUNCTION: SHH 0x10612af0 // FUNCTION: SHH360 0x825dde98
 {
 
 	int i = 0;
@@ -619,7 +619,7 @@ const char* TAITools::CoverFlagNameFromEnum(EAICoverFlag eCoverFlag) // FUNCTION
 	return "";
 }
 
-EAIPathType TAITools::PathTypeNameToEnum(const char* string) // FUNCTION: SHH 0x10612b40
+EAIPathType TAITools::PathTypeNameToEnum(const char* string) // FUNCTION: SHH 0x10612b40 // FUNCTION: SHH360 0x825ddef0
 {
 	int i = 0;
 
@@ -632,7 +632,7 @@ EAIPathType TAITools::PathTypeNameToEnum(const char* string) // FUNCTION: SHH 0x
 	return PATHTYPE_Standard;
 }
 
-const char* TAITools::PathTypeNameFromEnum(EAIPathType ePathType) // FUNCTION: SHH 0x10612b90
+const char* TAITools::PathTypeNameFromEnum(EAIPathType ePathType) // FUNCTION: SHH 0x10612b90 // FUNCTION: SHH360 0x825ddf60
 {
 	int i = 0;
 
@@ -645,7 +645,7 @@ const char* TAITools::PathTypeNameFromEnum(EAIPathType ePathType) // FUNCTION: S
 	return "";
 }
 
-EAIAttackQuadrant TAITools::QuadrantNameToEnum(const char* string) // FUNCTION: SHH 0x10612be0
+EAIAttackQuadrant TAITools::QuadrantNameToEnum(const char* string) // FUNCTION: SHH 0x10612be0 // FUNCTION: SHH360 0x825ddfb0
 {
 	int i = 0;
 
@@ -658,7 +658,7 @@ EAIAttackQuadrant TAITools::QuadrantNameToEnum(const char* string) // FUNCTION: 
 	return QUADRANT_INVALID;
 }
 
-const char* TAITools::QuadrantTypeFromEnum(EAIAttackQuadrant eQuadrant) // FUNCTION: SHH 0x10612c30
+const char* TAITools::QuadrantTypeFromEnum(EAIAttackQuadrant eQuadrant) // FUNCTION: SHH 0x10612c30 // FUNCTION: SHH360 0x825de020
 {
 	int i = 0;
 
@@ -671,7 +671,7 @@ const char* TAITools::QuadrantTypeFromEnum(EAIAttackQuadrant eQuadrant) // FUNCT
 	return "";
 }
 
-EAIMovementController TAITools::MovementControllerNameToEnum(const char* string) // FUNCTION: SHH 0x10612c80
+EAIMovementController TAITools::MovementControllerNameToEnum(const char* string) // FUNCTION: SHH 0x10612c80 // STUB: SHH360 0x825de070
 {
 	int i = 0;
 
@@ -684,7 +684,7 @@ EAIMovementController TAITools::MovementControllerNameToEnum(const char* string)
 	return TGCoreInterface::GetGCoreInterface()->AI_MovementControllerStringToEnum(string);
 }
 
-const char* TAITools::MovementControllerNameFromEnum(EAIMovementController eController) // FUNCTION: SHH 0x10612cf0
+const char* TAITools::MovementControllerNameFromEnum(EAIMovementController eController) // FUNCTION: SHH 0x10612cf0 // STUB: SHH360 0x825de0f8
 {
 	int i = 0;
 
@@ -707,7 +707,7 @@ const char* TAITools::MovementControllerNameFromEnum(EAIMovementController eCont
 
 
 
-bool TAITools::ObjectIsDead(unsigned int hObject) // FUNCTION: SHH 0x10612d50
+bool TAITools::ObjectIsDead(unsigned int hObject) // FUNCTION: SHH 0x10612d50 // FUNCTION: SHH360 0x825dedb0
 {
 	if (!hObject)
 		return true;
@@ -741,7 +741,7 @@ bool TAITools::ObjectIsDead(unsigned int hObject) // FUNCTION: SHH 0x10612d50
 
 
 
-bool TAITools::CharacterIsDead(const ICharacter* pCharacter) // FUNCTION: SHH 0x10612e10
+bool TAITools::CharacterIsDead(const ICharacter* pCharacter) // FUNCTION: SHH 0x10612e10 // STUB: SHH360 0x825de160
 {
 	if (!pCharacter)
 		return true;
@@ -755,7 +755,7 @@ bool TAITools::CharacterIsDead(const ICharacter* pCharacter) // FUNCTION: SHH 0x
 	return false;
 }
 
-TAI* TAITools::GetCharacterAI(unsigned int hObject) // FUNCTION: SHH 0x10612e90
+TAI* TAITools::GetCharacterAI(unsigned int hObject) // FUNCTION: SHH 0x10612e90 // FUNCTION: SHH360 0x825dee58
 {
 	if (hObject)
 	{
@@ -774,13 +774,13 @@ TAI* TAITools::GetCharacterAI(unsigned int hObject) // FUNCTION: SHH 0x10612e90
 }
 
 
-ICharacter* TAITools::FastCharacterCast(unsigned int hObject) // FUNCTION: SHH 0x10612ef0
+ICharacter* TAITools::FastCharacterCast(unsigned int hObject) // FUNCTION: SHH 0x10612ef0 // FUNCTION: SHH360 0x825deec0
 {
 	IObject* pObject = TGO::GetObject(hObject, false);
 	return FastCharacterCast(pObject);
 }
 
-ICharacter* TAITools::FastCharacterCast(IObject* pObject) // FUNCTION: SHH 0x10612f20
+ICharacter* TAITools::FastCharacterCast(IObject* pObject) // FUNCTION: SHH 0x10612f20 // FUNCTION: SHH360 0x825de1a0
 {
 
 	if (pObject != 0 && (pObject->managerFlags & MANAGERFLAG_UNK100) > 0)
@@ -791,7 +791,7 @@ ICharacter* TAITools::FastCharacterCast(IObject* pObject) // FUNCTION: SHH 0x106
 	return 0;
 }
 
-void TAITools::ApplyVerticalDisregardToPoint(TAI* pAI, TVector& vPos) // FUNCTION: SHH 0x10612f40
+void TAITools::ApplyVerticalDisregardToPoint(TAI* pAI, TVector& vPos) // FUNCTION: SHH 0x10612f40 // STUB: SHH360 0x825def00
 {
 
 
@@ -809,7 +809,7 @@ void TAITools::ApplyVerticalDisregardToPoint(TAI* pAI, TVector& vPos) // FUNCTIO
 	}
 }
 
-EAIAttackQuadrant TAITools::GetNearestQuadrant(unsigned int source, unsigned int target) // FUNCTION: SHH 0x10613060
+EAIAttackQuadrant TAITools::GetNearestQuadrant(unsigned int source, unsigned int target) // FUNCTION: SHH 0x10613060 // STUB: SHH360 0x825df018
 {
 	EAIAttackQuadrant eQuad = QUADRANT_INVALID;
 	IObject* pSource = TGO::GetObject(source, false);
@@ -878,7 +878,7 @@ EAIAttackQuadrant TAITools::GetNearestQuadrant(unsigned int source, unsigned int
 
 
 
-EAIAttackQuadrant TAITools::GetNearestQuadrant(const TVector& facing, unsigned int target) // FUNCTION: SHH 0x10613250
+EAIAttackQuadrant TAITools::GetNearestQuadrant(const TVector& facing, unsigned int target) // FUNCTION: SHH 0x10613250 // FUNCTION: SHH360 0x825de1c0
 {
 	EAIAttackQuadrant eQuad = QUADRANT_INVALID;
 	IObject* pTarget = TGO::GetObject(target, false);
@@ -922,7 +922,7 @@ EAIAttackQuadrant TAITools::GetNearestQuadrant(const TVector& facing, unsigned i
 	return eQuad;
 }
 
-EAIAttackQuadrant TAITools::GetOccupiedQuadrant(unsigned int source, unsigned int target) // FUNCTION: SHH 0x106133d0
+EAIAttackQuadrant TAITools::GetOccupiedQuadrant(unsigned int source, unsigned int target) // FUNCTION: SHH 0x106133d0 // FUNCTION: SHH360 0x825df278
 {
 	TAI* pAI = GetCharacterAI(target);
 	if (pAI)
@@ -940,7 +940,7 @@ EAIAttackQuadrant TAITools::GetOccupiedQuadrant(unsigned int source, unsigned in
 
 }
 
-TVector TAITools::GetQuadrantFacing(unsigned int target, EAIAttackQuadrant quadrant) // FUNCTION: SHH 0x10613440
+TVector TAITools::GetQuadrantFacing(unsigned int target, EAIAttackQuadrant quadrant) // FUNCTION: SHH 0x10613440 // FUNCTION: SHH360 0x825df310
 {
 	IObject* object = TGO::GetObject(target, false);
 
@@ -1025,7 +1025,7 @@ TVector TAITools::GetQuadrantFacing(unsigned int target, EAIAttackQuadrant quadr
 
 
 
-ICharacter* TAITools::GetCharacterObject(unsigned int hObject) // FUNCTION: SHH 0x10613cb0
+ICharacter* TAITools::GetCharacterObject(unsigned int hObject) // FUNCTION: SHH 0x10613cb0 // FUNCTION: SHH360 0x825df7a8
 {
 	ICharacter* pChar;
 	IObject* pObject;
@@ -1048,7 +1048,7 @@ ICharacter* TAITools::GetCharacterObject(unsigned int hObject) // FUNCTION: SHH 
 
 
 
-IObject* TAITools::GetObject(unsigned int hObject) // FUNCTION: SHH 0x10613cf0
+IObject* TAITools::GetObject(unsigned int hObject) // FUNCTION: SHH 0x10613cf0 // FUNCTION: SHH360 0x825de398
 {
 	if (hObject == 0) return 0;
 
@@ -1071,7 +1071,7 @@ IObject* TAITools::GetObject(unsigned int hObject) // FUNCTION: SHH 0x10613cf0
 
 
 
-const char* TAITools::GetObjectName(unsigned int hObject) // FUNCTION: SHH 0x10613d20
+const char* TAITools::GetObjectName(unsigned int hObject) // FUNCTION: SHH 0x10613d20 // FUNCTION: SHH360 0x825de3b0
 {
 
 
@@ -1095,7 +1095,7 @@ const char* TAITools::GetObjectName(unsigned int hObject) // FUNCTION: SHH 0x106
 
 
 
-bool TAITools::GetObjectPosition(unsigned int hObject, TVector& vPosition) // FUNCTION: SHH 0x10613d50
+bool TAITools::GetObjectPosition(unsigned int hObject, TVector& vPosition) // FUNCTION: SHH 0x10613d50 // FUNCTION: SHH360 0x825de408
 {
 
 
@@ -1113,7 +1113,7 @@ bool TAITools::GetObjectPosition(unsigned int hObject, TVector& vPosition) // FU
 	return true;
 }
 
-bool TAITools::GetObjectChestPosition(unsigned int hObject, TVector& vPosition) // FUNCTION: SHH 0x10613da0
+bool TAITools::GetObjectChestPosition(unsigned int hObject, TVector& vPosition) // FUNCTION: SHH 0x10613da0 // FUNCTION: SHH360 0x825de480
 {
 
 
@@ -1130,7 +1130,7 @@ bool TAITools::GetObjectChestPosition(unsigned int hObject, TVector& vPosition) 
 	return true;
 }
 
-bool TAITools::GetObjectEyePosition(unsigned int hObject, TVector& vPosition) // FUNCTION: SHH 0x10613e00
+bool TAITools::GetObjectEyePosition(unsigned int hObject, TVector& vPosition) // FUNCTION: SHH 0x10613e00 // FUNCTION: SHH360 0x825de500
 {
 
 
@@ -1156,7 +1156,7 @@ bool TAITools::GetObjectEyePosition(unsigned int hObject, TVector& vPosition) //
 
 
 
-bool TAITools::GetObjectRotation(unsigned int hObject, TMatrix4& mRotation) // FUNCTION: SHH 0x10613e60
+bool TAITools::GetObjectRotation(unsigned int hObject, TMatrix4& mRotation) // FUNCTION: SHH 0x10613e60 // FUNCTION: SHH360 0x825df7f0
 {
 
 
@@ -1184,7 +1184,7 @@ bool TAITools::GetObjectRotation(unsigned int hObject, TMatrix4& mRotation) // F
 
 
 
-int TAITools::GetAIObjectID(TAI* pAI) // FUNCTION: SHH 0x10613ee0
+int TAITools::GetAIObjectID(TAI* pAI) // FUNCTION: SHH 0x10613ee0 // FUNCTION: SHH360 0x825de580
 {
 	if (pAI == 0) return -1;
 
@@ -1217,7 +1217,7 @@ int TAITools::GetAIObjectID(TAI* pAI) // FUNCTION: SHH 0x10613ee0
 
 
 
-bool TAITools::ShouldAttack(TAI* pAI, unsigned int hObject, bool bCheckCinematic) // FUNCTION: SHH 0x10613f30
+bool TAITools::ShouldAttack(TAI* pAI, unsigned int hObject, bool bCheckCinematic) // FUNCTION: SHH 0x10613f30 // FUNCTION: SHH360 0x825df8d0
 {
 	IObject* pObj = TAITools::GetObject(hObject);
 	if (!pObj)
@@ -1337,7 +1337,7 @@ bool TAITools::ShouldAttack(TAI* pAI, unsigned int hObject, bool bCheckCinematic
 
 
 
-void TAITools::FindHints(TAI* pAI, EAIHintType eHintType, TArray<IInstancePtr<IAIHint> >& dHints, TAIHintValidatorStruct* pValidator, float fMaxDist) // FUNCTION: SHH 0x106143b0
+void TAITools::FindHints(TAI* pAI, EAIHintType eHintType, TArray<IInstancePtr<IAIHint> >& dHints, TAIHintValidatorStruct* pValidator, float fMaxDist) // FUNCTION: SHH 0x106143b0 // STUB: SHH360 0x825e0ef8
 {
 
 
@@ -1433,37 +1433,37 @@ void TAITools::FindHints(TAI* pAI, EAIHintType eHintType, TArray<IInstancePtr<IA
 
 
 
-int TAITools::GetNumActions() // FUNCTION: SHH 0x106149b0
+int TAITools::GetNumActions() // FUNCTION: SHH 0x106149b0 // FUNCTION: SHH360 0x825de5b0
 {
 	return TAIDatabaseMgr::GetInstance()->GetNumActions();
 }
 
-int TAITools::GetNumSensors() // FUNCTION: SHH 0x106149d0
+int TAITools::GetNumSensors() // FUNCTION: SHH 0x106149d0 // FUNCTION: SHH360 0x825de5d8
 {
 	return TAIDatabaseMgr::GetInstance()->GetNumSensors();
 }
 
-int TAITools::GetNumGoals() // FUNCTION: SHH 0x106149f0
+int TAITools::GetNumGoals() // FUNCTION: SHH 0x106149f0 // FUNCTION: SHH360 0x825de600
 {
 	return TAIDatabaseMgr::GetInstance()->GetNumGoals();
 }
 
-int TAITools::GetNumCharacterClasses() // FUNCTION: SHH 0x10614a10
+int TAITools::GetNumCharacterClasses() // FUNCTION: SHH 0x10614a10 // FUNCTION: SHH360 0x825de628
 {
 	return TAIDatabaseMgr::GetInstance()->GetNumCharClasses();
 }
 
-int TAITools::GetNumStates() // FUNCTION: SHH 0x10614a30
+int TAITools::GetNumStates() // FUNCTION: SHH 0x10614a30 // STUB: SHH360 0x825de650
 {
 	return TGCoreInterface::GetGCoreInterface()->AI_GetNumberOfStates();
 }
 
-int TAITools::GetNumActivities() // FUNCTION: SHH 0x10614a50
+int TAITools::GetNumActivities() // FUNCTION: SHH 0x10614a50 // STUB: SHH360 0x825de668
 {
 	return TGCoreInterface::GetGCoreInterface()->AI_GetNumberOfActivities();
 }
 
-int TAITools::GetNumWorldStateProps() // FUNCTION: SHH 0x10614a70
+int TAITools::GetNumWorldStateProps() // FUNCTION: SHH 0x10614a70 // STUB: SHH360 0x825de680
 {
 	if (m_nNumWorldStateProps == 0)
 	{
@@ -1482,7 +1482,7 @@ int TAITools::GetNumWorldStateProps() // FUNCTION: SHH 0x10614a70
 
 
 
-bool TAITools::DistanceWithinThreshold(TAI* pAI, const TVector& vA, const TVector& vB, float fThreshold) // FUNCTION: SHH 0x10614ab0
+bool TAITools::DistanceWithinThreshold(TAI* pAI, const TVector& vA, const TVector& vB, float fThreshold) // FUNCTION: SHH 0x10614ab0 // FUNCTION: SHH360 0x825e00d0
 {
 
 
@@ -1503,7 +1503,7 @@ bool TAITools::DistanceWithinThreshold(TAI* pAI, const TVector& vA, const TVecto
 
 
 
-TVector TAITools::GetDistanceDelta(TAI* pAI, const TVector& vA, const TVector& vB) // FUNCTION: SHH 0x10614b00
+TVector TAITools::GetDistanceDelta(TAI* pAI, const TVector& vA, const TVector& vB) // FUNCTION: SHH 0x10614b00 // FUNCTION: SHH360 0x825dfb40
 {
 	const TPlane& plane = pAI->GetOrientationPlane();
 	TVector vDelta = vB - vA;
@@ -1535,7 +1535,7 @@ TVector TAITools::GetDistanceDelta(TAI* pAI, const TVector& vA, const TVector& v
 
 
 
-bool TAITools::ClaimHint(unsigned int hHint, TAI* pAI) // FUNCTION: SHH 0x10614c90
+bool TAITools::ClaimHint(unsigned int hHint, TAI* pAI) // FUNCTION: SHH 0x10614c90 // FUNCTION: SHH360 0x825de6d0
 {
 	IAIHint* pHint = static_cast<IAIHint*>(GetObject(hHint));
 	if (pHint)
@@ -1550,12 +1550,12 @@ bool TAITools::ClaimHint(unsigned int hHint, TAI* pAI) // FUNCTION: SHH 0x10614c
 }
 
 
-void TAITools::ScriptSendActionMsg(TAI* pAI, EAIActionType eActionType, EAIScriptEvent eEvent, float fTimeInAction, float fElapsedFrame, TAIBrain& brain, bool bInterrupted) // FUNCTION: SHH 0x10614cf0 // Verify the virtual action-handler call.
+void TAITools::ScriptSendActionMsg(TAI* pAI, EAIActionType eActionType, EAIScriptEvent eEvent, float fTimeInAction, float fElapsedFrame, TAIBrain& brain, bool bInterrupted) // FUNCTION: SHH 0x10614cf0 // Verify the virtual action-handler call. // FUNCTION: SHH360 0x825de760
 {
 	pAI->m_pCharacter->m_script->HandleAction(eActionType, eEvent, fTimeInAction, fElapsedFrame, brain, bInterrupted);
 }
 
-void TAITools::HandleAIInCombat(TAI* pAI) // FUNCTION: SHH 0x10614d40
+void TAITools::HandleAIInCombat(TAI* pAI) // FUNCTION: SHH 0x10614d40 // FUNCTION: SHH360 0x825de778
 {
 
 
@@ -1566,7 +1566,7 @@ void TAITools::HandleAIInCombat(TAI* pAI) // FUNCTION: SHH 0x10614d40
 	}
 }
 
-void TAITools::HandleDeadAI(TAI* pAI, bool bCharacterDeleted) // FUNCTION: SHH 0x10614d90
+void TAITools::HandleDeadAI(TAI* pAI, bool bCharacterDeleted) // FUNCTION: SHH 0x10614d90 // STUB: SHH360 0x825de798
 {
 	if (!pAI)
 		return;
@@ -1639,7 +1639,7 @@ void TAITools::HandleDeadAI(TAI* pAI, bool bCharacterDeleted) // FUNCTION: SHH 0
 
 
 
-bool TAITools::CheckGuardLogic(TAI* pAI) // FUNCTION: SHH 0x10614fc0
+bool TAITools::CheckGuardLogic(TAI* pAI) // FUNCTION: SHH 0x10614fc0 // FUNCTION: SHH360 0x825de930
 {
 	if (pAI && !pAI->GetAttributes()->Get_GuardSequence().IsEmpty() && pAI->GetBrain()->Get_GuardErosionTimer() > 0.0 &&
 		pAI->GetBrain()->Get_HitsBlocked() >= pAI->GetBrain()->Get_HitCountBeforeBlocking() && pAI->GetBrain()->Get_HitCountBeforeBlocking() > 0)
@@ -1654,7 +1654,7 @@ bool TAITools::CheckGuardLogic(TAI* pAI) // FUNCTION: SHH 0x10614fc0
 
 }
 
-bool TAITools::CheckBlowbackLogic(TAI* pAI) // FUNCTION: SHH 0x10615090
+bool TAITools::CheckBlowbackLogic(TAI* pAI) // FUNCTION: SHH 0x10615090 // FUNCTION: SHH360 0x825de9b0
 {
 	if (pAI && !pAI->GetAttributes()->Get_GuardSequence().IsEmpty() && pAI->GetBrain()->Get_GuardErosionTimer() > 0.0 &&
 		pAI->GetBrain()->Get_BlockCount() >= pAI->GetBrain()->Get_HitCountBeforeBlowback() && pAI->GetBrain()->Get_HitCountBeforeBlowback() > 0)
@@ -1669,7 +1669,7 @@ bool TAITools::CheckBlowbackLogic(TAI* pAI) // FUNCTION: SHH 0x10615090
 
 }
 
-TVector TAITools::ClosestPointOnLineToPosition(const TVector& vStart, const TVector& vEnd, const TVector& vPos) // FUNCTION: SHH 0x10615160
+TVector TAITools::ClosestPointOnLineToPosition(const TVector& vStart, const TVector& vEnd, const TVector& vPos) // FUNCTION: SHH 0x10615160 // FUNCTION: SHH360 0x825dfc28
 {
 	float fLenSq = (vEnd - vStart).LengthSquared();
 	float u = ((vPos.x - vStart.x) * (vEnd.x - vStart.x) + (vPos.y - vStart.y) * (vEnd.y - vStart.y) + (vPos.z - vStart.z) * (vEnd.z - vStart.z)) / fLenSq;
@@ -1699,7 +1699,7 @@ TVector TAITools::ClosestPointOnLineToPosition(const TVector& vStart, const TVec
 
 
 
-bool TAITools::GetObjectExtents(unsigned int hObject, TArray<TVector>& dExtents, const TVector& vFromPos) // FUNCTION: SHH 0x106152f0
+bool TAITools::GetObjectExtents(unsigned int hObject, TArray<TVector>& dExtents, const TVector& vFromPos) // FUNCTION: SHH 0x106152f0 // STUB: SHH360 0x825e0630
 {
 	IObject* pObject = TGO::GetObject(hObject, false);
 	ICharacter* pChar = FastCharacterCast(pObject);
@@ -1809,7 +1809,7 @@ bool TAITools::GetObjectExtents(unsigned int hObject, TArray<TVector>& dExtents,
 
 }
 
-bool TAITools::CanMySquadSeeTarget(TAI* pAI, EAITargetType eType) // FUNCTION: SHH 0x10615ed0
+bool TAITools::CanMySquadSeeTarget(TAI* pAI, EAITargetType eType) // FUNCTION: SHH 0x10615ed0 // FUNCTION: SHH360 0x825dea30
 {
 	unsigned int squadID = TAIMgr::GetSquadMgr()->GetSquadID(pAI);
 	if (squadID != -1)
@@ -1824,7 +1824,7 @@ bool TAITools::CanMySquadSeeTarget(TAI* pAI, EAITargetType eType) // FUNCTION: S
 	return false;
 }
 
-ICharacter* TAITools::GetClosestSquadMember(TAI* pAI, const TVector& direction, float angle, float range) // FUNCTION: SHH 0x10615f30
+ICharacter* TAITools::GetClosestSquadMember(TAI* pAI, const TVector& direction, float angle, float range) // FUNCTION: SHH 0x10615f30 // STUB: SHH360 0x825e0138
 {
 	unsigned int squadID = TAIMgr::GetSquadMgr()->GetSquadID(pAI);
 
@@ -1891,7 +1891,7 @@ ICharacter* TAITools::GetClosestSquadMember(TAI* pAI, const TVector& direction, 
 	return 0;
 }
 
-void TAITools::OfferDialog(TAI* pAI, char* dialogType) // FUNCTION: SHH 0x10616380
+void TAITools::OfferDialog(TAI* pAI, char* dialogType) // FUNCTION: SHH 0x10616380 // STUB: SHH360 0x825deab0
 {
 	TDialogueEngine* pDE = TGO::Interface_DialogueEngine();
 	if (pDE && pAI->m_pCharacter->Stun_GetCurrent() > 0.0f)
@@ -1971,7 +1971,7 @@ void TAITools::OfferDialog(TAI* pAI, char* dialogType) // FUNCTION: SHH 0x106163
 
 
 
-bool TAITools::CanMoveToTarget(TAI* pAI) // FUNCTION: SHH 0x106166a0
+bool TAITools::CanMoveToTarget(TAI* pAI) // FUNCTION: SHH 0x106166a0 // FUNCTION: SHH360 0x825debc0
 {
 	if (pAI->GetBrain()->Get_ContainmentRegion() && !pAI->GetBrain()->Get_TargetInContainmentRegion())
 	{
@@ -1991,7 +1991,7 @@ bool TAITools::CanMoveToTarget(TAI* pAI) // FUNCTION: SHH 0x106166a0
 
 }
 
-bool TAITools::AllowCover(TAI* pAI) // FUNCTION: SHH 0x10616710
+bool TAITools::AllowCover(TAI* pAI) // FUNCTION: SHH 0x10616710 // STUB: SHH360 0x825dfca0
 {
 	static const TIDString s_idAggressive = TIDStringLiteral("Aggressive");
 	if (pAI->GetBrain()->Get_AggressionLevelName() == s_idAggressive && (pAI->GetBrain()->Get_Confidence()) > 180.0)
@@ -2006,7 +2006,7 @@ bool TAITools::AllowCover(TAI* pAI) // FUNCTION: SHH 0x10616710
 
 
 
-bool TAITools::CanAttackMelee(TAI* pAI) // FUNCTION: SHH 0x10616890
+bool TAITools::CanAttackMelee(TAI* pAI) // FUNCTION: SHH 0x10616890 // FUNCTION: SHH360 0x825dec38
 {
 
 
@@ -2018,7 +2018,7 @@ bool TAITools::CanAttackMelee(TAI* pAI) // FUNCTION: SHH 0x10616890
 	return true;
 }
 
-bool TAITools::DestinationTooRisky(TAI* pAI, const TVector& vToPos) // FUNCTION: SHH 0x106168c0
+bool TAITools::DestinationTooRisky(TAI* pAI, const TVector& vToPos) // FUNCTION: SHH 0x106168c0 // FUNCTION: SHH360 0x825dec80
 {
 
 
@@ -2051,7 +2051,7 @@ bool TAITools::DestinationTooRisky(TAI* pAI, const TVector& vToPos) // FUNCTION:
 	return false; // STUB: body not yet reconstructed
 }
 
-bool TAITools::TargetVisibleFrom(TAI* pAI, const TVector* pvFromPos, const TVector* pvTargetPos, const TVector* pvContactPos, unsigned int hOverrideTarget) // FUNCTION: SHH 0x106168d0
+bool TAITools::TargetVisibleFrom(TAI* pAI, const TVector* pvFromPos, const TVector* pvTargetPos, const TVector* pvContactPos, unsigned int hOverrideTarget) // FUNCTION: SHH 0x106168d0 // FUNCTION: SHH360 0x825e0cc8
 {
 	if (pAI->GetAttributes()->Get_AlwaysSeeEnemy())
 		return true;
@@ -2115,7 +2115,7 @@ bool TAITools::TargetVisibleFrom(TAI* pAI, const TVector* pvFromPos, const TVect
 
 
 
-EAIAggressionLevel TAITools::GetAggressionIndex(const TIDString& aggrName) // FUNCTION: SHH 0x10616bb0
+EAIAggressionLevel TAITools::GetAggressionIndex(const TIDString& aggrName) // FUNCTION: SHH 0x10616bb0 // FUNCTION: SHH360 0x825dfd98
 {
 
 
@@ -2168,7 +2168,7 @@ EAIAggressionLevel TAITools::GetAggressionIndex(const TIDString& aggrName) // FU
 
 
 
-void TBezierCurve::Initialize(const TVector& vStart, const TVector& vEnd, const TVector& vTan1, const TVector& vTan2) // FUNCTION: SHH 0x10616bf0
+void TBezierCurve::Initialize(const TVector& vStart, const TVector& vEnd, const TVector& vTan1, const TVector& vTan2) // FUNCTION: SHH 0x10616bf0 // FUNCTION: SHH360 0x825dec88
 {
 
 
@@ -2186,7 +2186,7 @@ void TBezierCurve::Initialize(const TVector& vStart, const TVector& vEnd, const 
 
 
 
-void TBezierCurve::GetPointAtT(float t, TVector& vPoint) const // FUNCTION: SHH 0x10616c80
+void TBezierCurve::GetPointAtT(float t, TVector& vPoint) const // FUNCTION: SHH 0x10616c80 // STUB: SHH360 0x825dfe00
 {
 
 
@@ -2216,7 +2216,7 @@ void TBezierCurve::GetPointAtT(float t, TVector& vPoint) const // FUNCTION: SHH 
 
 
 
-float TBezierCurve::GetClosestT(const TVector& vP, float* pfDistSq, const TPlane* pProjectionPlane, float fStartAtT, unsigned int nSamples) const // FUNCTION: SHH 0x106172a0
+float TBezierCurve::GetClosestT(const TVector& vP, float* pfDistSq, const TPlane* pProjectionPlane, float fStartAtT, unsigned int nSamples) const // FUNCTION: SHH 0x106172a0 // FUNCTION: SHH360 0x825dff78
 {
 	float fStep = 1.0f / (float)nSamples;
 	float fBestT = 0.0f;
@@ -2283,4 +2283,4 @@ bool TAITools::CanMoveTo(TAI* pAI, const TVector& vLocation, float fBloat) // FU
 	return true;
 }
 
-// FUNCTION: SHH 0x10618cd0 ??0hkMatrix3@@QAE@ABV0@@Z
+// FUNCTION: SHH 0x10618cd0 ??0hkMatrix3@@QAE@ABV0@@Z // STUB: SHH360 0x825dd160

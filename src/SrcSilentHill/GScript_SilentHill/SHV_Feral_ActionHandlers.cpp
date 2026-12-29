@@ -2,7 +2,7 @@
 #include "SHV_FeralCharacter.h"
 #include "../../SrcCore/GCore/AIBrain.h"
 
-void char_script_Feral::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x1095d120
+void char_script_Feral::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x1095d120 // STUB: SHH360 0x82cd6a88
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Feral);
 	static TVector vRetreatDir;

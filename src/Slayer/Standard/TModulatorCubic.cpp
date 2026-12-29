@@ -8,18 +8,18 @@
 
 
 
-TModulatorCubic::TModulatorCubic() // FUNCTION: SHH 0x100f6e30
+TModulatorCubic::TModulatorCubic() // FUNCTION: SHH 0x100f6e30 // FUNCTION: SHH360 0x827dabb8
 {
 	spline.AppendKnot(0, 0.0f, 1.0f, 0.0f);
 	spline.AppendKnot(1000, 1.0f, 1.0f, 0.0f);
 }
 
-TModulatorCubic::~TModulatorCubic() // FUNCTION: SHH 0x100f6f10
+TModulatorCubic::~TModulatorCubic() // FUNCTION: SHH 0x100f6f10 // FUNCTION: SHH360 0x827dac60
 {
 
 }
 
-void TModulatorCubic::GenerateTable() // FUNCTION: SHH 0x100f72b0
+void TModulatorCubic::GenerateTable() // FUNCTION: SHH 0x100f72b0 // STUB: SHH360 0x827daf10
 {
 	spline.InterpolationAxis(2);
 	spline.SetTimeToX();
@@ -36,18 +36,18 @@ void TModulatorCubic::GenerateTable() // FUNCTION: SHH 0x100f72b0
 
 }
 
-void TModulatorCubic::AppendKnot(int nKnot, float x, float y) // FUNCTION: SHH 0x100f6f80
+void TModulatorCubic::AppendKnot(int nKnot, float x, float y) // FUNCTION: SHH 0x100f6f80 // FUNCTION: SHH360 0x827daca8
 {
 	spline.AppendKnot(nKnot, x, y, 0.0f);
 }
 
 
-void TModulatorCubic::ClearKnots() // FUNCTION: SHH 0x100f7350
+void TModulatorCubic::ClearKnots() // FUNCTION: SHH 0x100f7350 // FUNCTION: SHH360 0x827dafc8
 {
 	spline.ClearKnotList();
 }
 
-float TModulatorCubic::GetSplineValue(float aTime) // FUNCTION: SHH 0x100f7110
+float TModulatorCubic::GetSplineValue(float aTime) // FUNCTION: SHH 0x100f7110 // FUNCTION: SHH360 0x827dadf8
 {
 	float y = 1.0f;
 
@@ -92,12 +92,12 @@ float TModulatorCubic::GetSplineValue(float aTime) // FUNCTION: SHH 0x100f7110
 
 }
 
-int TModulatorCubic::GetKnotCount() // FUNCTION: SHH 0x100f7080
+int TModulatorCubic::GetKnotCount() // FUNCTION: SHH 0x100f7080 // FUNCTION: SHH360 0x827dad70
 {
 	return spline.GetKnotListSize();
 }
 
-bool TModulatorCubic::GetKnotPos(int index, TVector& vPos) // FUNCTION: SHH 0x100f7090
+bool TModulatorCubic::GetKnotPos(int index, TVector& vPos) // FUNCTION: SHH 0x100f7090 // FUNCTION: SHH360 0x827dad78
 {
 	bool bSuccess = false;
 
@@ -118,7 +118,7 @@ bool TModulatorCubic::GetKnotPos(int index, TVector& vPos) // FUNCTION: SHH 0x10
 
 }
 
-bool TModulatorCubic::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x100f6fc0
+bool TModulatorCubic::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x100f6fc0 // FUNCTION: SHH360 0x827dacb8
 {
 	bool bSuccess = TModulatorTable::Serialize(aArchive);
 	if (bSuccess)
@@ -130,7 +130,7 @@ bool TModulatorCubic::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x100f6fc0
 
 // Inline and template instances emitted by this object.
 // FUNCTION: SHH 0x100f6e20 ?InterpolationAxis@TSplineMaster@@QAEXE@Z
-// FUNCTION: SHH 0x100f6f00 ?GetType@TModulatorCubic@@UAEHXZ
+// FUNCTION: SHH 0x100f6f00 ?GetType@TModulatorCubic@@UAEHXZ // FUNCTION: SHH360 0x827dac58
 // FUNCTION: SHH 0x100f7000 ?Length@?$TArray@UTTCBKnot@@@@QBEHXZ
 // FUNCTION: SHH 0x100f7010 ?Begin@?$TArray@UTTCBKnot@@@@QAEPAUTTCBKnot@@XZ
 // FUNCTION: SHH 0x100f7020 ?End@?$TArray@UTTCBKnot@@@@QAEPAUTTCBKnot@@XZ
@@ -144,4 +144,4 @@ bool TModulatorCubic::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x100f6fc0
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x100f7050 ??_GTModulatorCubic@@UAEPAXI@Z
+// FUNCTION: SHH 0x100f7050 ??_GTModulatorCubic@@UAEPAXI@Z // FUNCTION: SHH360 0x827dad08

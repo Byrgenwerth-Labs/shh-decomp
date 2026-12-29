@@ -10,14 +10,14 @@
 
 struct TCommit_FlyToTarget : public TCommitCharacterPhysics /* +0x0 */
 {
-	RTTI_DECLARE(TCommit_FlyToTarget, TCommitCharacterPhysics) // FUNCTION: SHH 0x10ced600 // FUNCTION: SHH 0x10ced630 // FUNCTION: SHH 0x10ced6b0 // FUNCTION: SHH 0x10ced6e0
+	RTTI_DECLARE(TCommit_FlyToTarget, TCommitCharacterPhysics) // FUNCTION: SHH 0x10ced600 // FUNCTION: SHH 0x10ced630 // FUNCTION: SHH 0x10ced6b0 // FUNCTION: SHH 0x10ced6e0 // FUNCTION: SHH360 0x82a4d370 // FUNCTION: SHH360 0x82a4d3a8 // FUNCTION: SHH360 0x82a4d438 // FUNCTION: SHH360 0x82a4d348
 
 	TCommit_FlyToTarget(ICharacter* pChar, float travelTime, TIDString targetBone, int targetID);
 	virtual ~TCommit_FlyToTarget();
 	virtual bool Tick(float elapsed);
 	virtual void ApplyAnimationDelta(TVector& translation, float& rotationAngle, float t);
-	virtual TGCommitCharacterPhysicsType GetType() const { return GCOMMIT_UserType; } // FUNCTION: SHH 0x10ced700
-	virtual const char* Desc() { return "Fly to target"; } // FUNCTION: SHH 0x10ced720
+	virtual TGCommitCharacterPhysicsType GetType() const { return GCOMMIT_UserType; } // FUNCTION: SHH 0x10ced700 // FUNCTION: SHH360 0x82a4d358
+	virtual const char* Desc() { return "Fly to target"; } // FUNCTION: SHH 0x10ced720 // FUNCTION: SHH360 0x82a4d360
 
 	void SetTangentOffset(bool startTangent, const TVector& value, float blendTime);
 	void SetOffset(bool start, const TVector& value, float blendTime);
@@ -102,7 +102,7 @@ struct TSwarmAttachmentManager
 		friend struct TSwarmAttachmentManager;
 		TSwarmBone(const TIDString& boneName, float pri, short attachSeq, const char* detachSeq)
 			: m_claimID(0), m_occupantID(0), m_boneName(boneName), m_detachSeq(detachSeq), m_attachSeq(attachSeq), m_priority(pri) {}
-		TIDString GetBoneName() const { return m_boneName; } // FUNCTION: SHH 0x10ced580
+		TIDString GetBoneName() const { return m_boneName; } // FUNCTION: SHH 0x10ced580 // FUNCTION: SHH360 0x82a4cc00
 		const char* GetDetachSeq() const { return m_detachSeq; }
 		short GetAttachSeq() const { return m_attachSeq; }
 		float GetPriority() const { return (m_priority); }

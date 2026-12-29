@@ -39,22 +39,22 @@ namespace
 // GLOBAL: SHH 0x118f9150
 static float s_mouseScrollScale = 25.0f; // PC-only: scales mouse panning of the zoomed map
 
-_UI::TUIMapScript::TUIMapScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10d99530
+_UI::TUIMapScript::TUIMapScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10d99530 // STUB: SHH360 0x82acca18
 	: TUISilentHillScript(pMasterScript), m_pCurrentMapScreenItem(0), m_bZoomedIn(false), m_bActive(false), m_bRenderedLastFrame(false)
 {
 }
 
-_UI::TUIMapScript::~TUIMapScript() // FUNCTION: SHH 0x10d995c0
+_UI::TUIMapScript::~TUIMapScript() // FUNCTION: SHH 0x10d995c0 // FUNCTION: SHH360 0x82accc48
 {
 }
 
 
-void _UI::TUIMapScript::Init() // FUNCTION: SHH 0x10d99640
+void _UI::TUIMapScript::Init() // FUNCTION: SHH 0x10d99640 // FUNCTION: SHH360 0x82acaff0
 {
 }
 
 
-void _UI::TUIMapScript::OnMapUnload() // FUNCTION: SHH 0x10d99650
+void _UI::TUIMapScript::OnMapUnload() // FUNCTION: SHH 0x10d99650 // STUB: SHH360 0x82acc688
 {
 	if (IsActive())
 		Deactivate();
@@ -62,14 +62,14 @@ void _UI::TUIMapScript::OnMapUnload() // FUNCTION: SHH 0x10d99650
 
 
 
-bool _UI::TUIMapScript::Call(TIDString) // FUNCTION: SHH 0x10d99680
+bool _UI::TUIMapScript::Call(TIDString) // FUNCTION: SHH 0x10d99680 // FUNCTION: SHH360 0x82acd5a8
 {
 	Activate();
 	return true;
 }
 
 
-void _UI::TUIMapScript::Tick(float elapsed) // FUNCTION: SHH 0x10d996e0
+void _UI::TUIMapScript::Tick(float elapsed) // FUNCTION: SHH 0x10d996e0 // STUB: SHH360 0x82acd5e0
 {
 	unsigned char inputStream = static_cast<unsigned char>(GetSilentHillScriptInterface()->GetPlayerInputStream());
 
@@ -241,7 +241,7 @@ void _UI::TUIMapScript::Tick(float elapsed) // FUNCTION: SHH 0x10d996e0
 	UpdateNotationList(elapsed);
 }
 
-void _UI::TUIMapScript::Render() // FUNCTION: SHH 0x10d9a500
+void _UI::TUIMapScript::Render() // FUNCTION: SHH 0x10d9a500 // STUB: SHH360 0x82acb858
 {
 	if (!m_pCurrentMapScreenItem)
 	{
@@ -275,7 +275,7 @@ void _UI::TUIMapScript::Render() // FUNCTION: SHH 0x10d9a500
 }
 
 
-bool _UI::TUIMapScript::IsMapHorizontal() const // FUNCTION: SHH 0x10d9a640
+bool _UI::TUIMapScript::IsMapHorizontal() const // FUNCTION: SHH 0x10d9a640 // FUNCTION: SHH360 0x82acaff8
 {
 	if (!m_pCurrentMapScreenItem)
 		return false;
@@ -285,17 +285,17 @@ bool _UI::TUIMapScript::IsMapHorizontal() const // FUNCTION: SHH 0x10d9a640
 	return false;
 }
 
-void _UI::TUIMapScript::ClearNotationList() // FUNCTION: SHH 0x10d9a690
+void _UI::TUIMapScript::ClearNotationList() // FUNCTION: SHH 0x10d9a690 // FUNCTION: SHH360 0x82acc6a0
 {
 	m_dNotationList.Clear();
 }
 
-void _UI::TUIMapScript::ClearMapList() // FUNCTION: SHH 0x10d9a6b0
+void _UI::TUIMapScript::ClearMapList() // FUNCTION: SHH 0x10d9a6b0 // FUNCTION: SHH360 0x82accc98
 {
 	m_dMapList.Clear();
 }
 
-void _UI::TUIMapScript::SetupNotationList() // FUNCTION: SHH 0x10d9a6d0
+void _UI::TUIMapScript::SetupNotationList() // FUNCTION: SHH 0x10d9a6d0 // FUNCTION: SHH360 0x82accdf8
 {
 	if (!m_pCurrentMapEntity)
 		return;
@@ -310,7 +310,7 @@ void _UI::TUIMapScript::SetupNotationList() // FUNCTION: SHH 0x10d9a6d0
 	}
 }
 
-void _UI::TUIMapScript::SetupMapList() // FUNCTION: SHH 0x10d9a7d0
+void _UI::TUIMapScript::SetupMapList() // FUNCTION: SHH 0x10d9a7d0 // FUNCTION: SHH360 0x82acd210
 {
 	TArray<TSilentHillMap> dMapList;
 	static_cast<ISilentHillMapManager*>(ISilentHillMapManager::GetSingleton())->GetDatabase()->GetMapList(dMapList);
@@ -324,7 +324,7 @@ void _UI::TUIMapScript::SetupMapList() // FUNCTION: SHH 0x10d9a7d0
 	}
 }
 
-void _UI::TUIMapScript::Activate() // FUNCTION: SHH 0x10d9a890
+void _UI::TUIMapScript::Activate() // FUNCTION: SHH 0x10d9a890 // STUB: SHH360 0x82acd360
 {
 	TUIController* pController = rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetController("SwitchToMapScreen"));
 
@@ -362,7 +362,7 @@ void _UI::TUIMapScript::Activate() // FUNCTION: SHH 0x10d9a890
 	UpdateCurrentMap();
 	m_pLeftArrowHover = rtti_cast<TUICursorHoverController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("MapScreen"))->GetController("HoverController_LeftArrow")); m_pRightArrowHover = rtti_cast<TUICursorHoverController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("MapScreen"))->GetController("HoverController_RightArrow")); m_pObjectivesHover = rtti_cast<TUICursorHoverController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("MapScreen"))->GetController("ObjectivesHover")); m_pZoomHover = rtti_cast<TUICursorHoverController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("MapScreen"))->GetController("ZoomHover")); unsigned char inputStream = static_cast<unsigned char>(GetSilentHillScriptInterface()->GetPlayerInputStream()); static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(inputStream, COMMAND_UI_STICK_LEFT, true); static_cast<TCommandManager*>(TCommandManager::GetSingleton())->IgnoreCommandUntilRelease(inputStream, COMMAND_UI_STICK_RIGHT, true);
 }
-void _UI::TUIMapScript::Deactivate() // FUNCTION: SHH 0x10d9ae10
+void _UI::TUIMapScript::Deactivate() // FUNCTION: SHH 0x10d9ae10 // STUB: SHH360 0x82acb970
 {
 	TUIController* pController = rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("MapScreen"))->GetController("SwitchToHUD"));
 
@@ -380,7 +380,7 @@ void _UI::TUIMapScript::Deactivate() // FUNCTION: SHH 0x10d9ae10
 	m_pCurrentMapScreenItem = NULL;
 }
 
-void _UI::TUIMapScript::UpdateNoMapsText() // FUNCTION: SHH 0x10d9af10
+void _UI::TUIMapScript::UpdateNoMapsText() // FUNCTION: SHH 0x10d9af10 // FUNCTION: SHH360 0x82acba70
 {
 	TUITextScreenItem* pTextScreenItem = rtti_cast<TUITextScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("MapScreen"))->GetScreenItem("NoMapsText"));
 
@@ -393,7 +393,7 @@ void _UI::TUIMapScript::UpdateNoMapsText() // FUNCTION: SHH 0x10d9af10
 	}
 }
 
-void _UI::TUIMapScript::UpdateNoCurrentMapText() // FUNCTION: SHH 0x10d9afe0
+void _UI::TUIMapScript::UpdateNoCurrentMapText() // FUNCTION: SHH 0x10d9afe0 // STUB: SHH360 0x82acbb30
 {
 	TUITextScreenItem* pTextScreenItem = rtti_cast<TUITextScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("MapScreen"))->GetScreenItem("NoCurrentMapText"));
 
@@ -406,7 +406,7 @@ void _UI::TUIMapScript::UpdateNoCurrentMapText() // FUNCTION: SHH 0x10d9afe0
 	}
 }
 
-void _UI::TUIMapScript::UpdateNavigationArrows() // FUNCTION: SHH 0x10d9b0b0
+void _UI::TUIMapScript::UpdateNavigationArrows() // FUNCTION: SHH 0x10d9b0b0 // STUB: SHH360 0x82acbbf0
 {
 	TUIScreenItem* pLeftArrow = rtti_cast<TUIScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("MapScreen"))->GetScreenItem("Map_LeftArrow"));
 	TUIScreenItem* pRightArrow = rtti_cast<TUIScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("MapScreen"))->GetScreenItem("Map_RightArrow"));
@@ -426,7 +426,7 @@ void _UI::TUIMapScript::UpdateNavigationArrows() // FUNCTION: SHH 0x10d9b0b0
 	}
 }
 
-void _UI::TUIMapScript::ToggleZoomIn() // FUNCTION: SHH 0x10d9b220
+void _UI::TUIMapScript::ToggleZoomIn() // FUNCTION: SHH 0x10d9b220 // STUB: SHH360 0x82acb028
 {
 	if (m_bZoomedIn == true) m_bZoomedIn = false; else m_bZoomedIn = true;
 
@@ -434,7 +434,7 @@ void _UI::TUIMapScript::ToggleZoomIn() // FUNCTION: SHH 0x10d9b220
 		if (m_bZoomedIn) IUIManager::Instance()->DisableCursor(); else IUIManager::Instance()->EnableCursor();
 }
 
-ICurrentMap* _UI::TUIMapScript::FindMapInLevel(const TIDString& mapName) // FUNCTION: SHH 0x10d9b2a0
+ICurrentMap* _UI::TUIMapScript::FindMapInLevel(const TIDString& mapName) // FUNCTION: SHH 0x10d9b2a0 // STUB: SHH360 0x82acc6e8
 {
 	TArray<IObject *> dObjectList;
 	TGO::List_GetNearObject(dObjectList, TProximity(), ICurrentMap::GetClassScriptDef(), true, (unsigned int)-1, false);
@@ -453,7 +453,7 @@ ICurrentMap* _UI::TUIMapScript::FindMapInLevel(const TIDString& mapName) // FUNC
 	return NULL;
 }
 
-void _UI::TUIMapScript::UpdateCurrentMap() // FUNCTION: SHH 0x10d9b480
+void _UI::TUIMapScript::UpdateCurrentMap() // FUNCTION: SHH 0x10d9b480 // STUB: SHH360 0x82accfe0
 {
 	if (m_pCurrentMapScreenItem)
 		m_pCurrentMapScreenItem->SetVisible(false);
@@ -505,17 +505,17 @@ void _UI::TUIMapScript::UpdateCurrentMap() // FUNCTION: SHH 0x10d9b480
 	m_pCurrentMapScreenItem->UpdateMesh(0.0f);
 }
 
-TGMAttachment* _UI::TUIMapScript::GetUpperLeftCorner() const // FUNCTION: SHH 0x10d9b850
+TGMAttachment* _UI::TUIMapScript::GetUpperLeftCorner() const // FUNCTION: SHH 0x10d9b850 // FUNCTION: SHH360 0x82acb048
 {
 	return m_pCurrentMapScreenItem->GetAttachment(TIDStringLiteral("ATT_UpperLeftCorner"));
 }
 
-TGMAttachment* _UI::TUIMapScript::GetLowerRightCorner() const // FUNCTION: SHH 0x10d9b8e0
+TGMAttachment* _UI::TUIMapScript::GetLowerRightCorner() const // FUNCTION: SHH 0x10d9b8e0 // FUNCTION: SHH360 0x82acb0a8
 {
 	return m_pCurrentMapScreenItem->GetAttachment(TIDStringLiteral("ATT_LowerRightCorner"));
 }
 
-float _UI::TUIMapScript::GetMapWidth() const // FUNCTION: SHH 0x10d9b970
+float _UI::TUIMapScript::GetMapWidth() const // FUNCTION: SHH 0x10d9b970 // FUNCTION: SHH360 0x82acb2c8
 {
 	TGMAttachment* pUpperLeft = GetUpperLeftCorner();
 	TGMAttachment* pLowerRight = GetLowerRightCorner();
@@ -532,7 +532,7 @@ float _UI::TUIMapScript::GetMapWidth() const // FUNCTION: SHH 0x10d9b970
 	return MathAbs(upperLeft.x - lowerRight.x);
 }
 
-float _UI::TUIMapScript::GetMapHeight() const // FUNCTION: SHH 0x10d9bad0
+float _UI::TUIMapScript::GetMapHeight() const // FUNCTION: SHH 0x10d9bad0 // FUNCTION: SHH360 0x82acb3b8
 {
 	TGMAttachment* pUpperLeft = GetUpperLeftCorner();
 	TGMAttachment* pLowerRight = GetLowerRightCorner();
@@ -549,7 +549,7 @@ float _UI::TUIMapScript::GetMapHeight() const // FUNCTION: SHH 0x10d9bad0
 	return MathAbs(upperLeft.y - lowerRight.y);
 }
 
-void _UI::TUIMapScript::UpdatePlayerArrow(float elapsed) // FUNCTION: SHH 0x10d9bc30
+void _UI::TUIMapScript::UpdatePlayerArrow(float elapsed) // FUNCTION: SHH 0x10d9bc30 // FUNCTION: SHH360 0x82acbd70
 {
 	if (m_pCurrentMapEntity != ICurrentMap::GetCurrentMap())
 		return;
@@ -571,7 +571,7 @@ void _UI::TUIMapScript::UpdatePlayerArrow(float elapsed) // FUNCTION: SHH 0x10d9
 	m_pCurrentMapEntity->GetPlayerArrow()->Tick(elapsed);
 }
 
-bool _UI::TUIMapScript::GetObjectPosition(IInstancePtr<IObject> pObject, TVector& position) // FUNCTION: SHH 0x10d9be20
+bool _UI::TUIMapScript::GetObjectPosition(IInstancePtr<IObject> pObject, TVector& position) // FUNCTION: SHH 0x10d9be20 // STUB: SHH360 0x82acb4a8
 {
 	if (!m_pCurrentMapEntity)
 		return false;
@@ -605,7 +605,7 @@ bool _UI::TUIMapScript::GetObjectPosition(IInstancePtr<IObject> pObject, TVector
 	return true;
 }
 
-bool _UI::TUIMapScript::GetObjectRotation(IInstancePtr<IObject> pObject, const TVector& initialOrientation, float& rotation) // FUNCTION: SHH 0x10d9c200
+bool _UI::TUIMapScript::GetObjectRotation(IInstancePtr<IObject> pObject, const TVector& initialOrientation, float& rotation) // FUNCTION: SHH 0x10d9c200 // FUNCTION: SHH360 0x82acb5d8
 {
 	if (!m_pCurrentMapEntity)
 		return false;
@@ -620,7 +620,7 @@ bool _UI::TUIMapScript::GetObjectRotation(IInstancePtr<IObject> pObject, const T
 	return true;
 }
 
-bool _UI::TUIMapScript::IncrementCurrentIndex() // FUNCTION: SHH 0x10d9c2b0
+bool _UI::TUIMapScript::IncrementCurrentIndex() // FUNCTION: SHH 0x10d9c2b0 // STUB: SHH360 0x82acbea8
 {
 	if (m_dMapList.Length() <= 1)
 		return false;
@@ -644,7 +644,7 @@ bool _UI::TUIMapScript::IncrementCurrentIndex() // FUNCTION: SHH 0x10d9c2b0
 	return true;
 }
 
-bool _UI::TUIMapScript::DecrementCurrentIndex() // FUNCTION: SHH 0x10d9c3f0
+bool _UI::TUIMapScript::DecrementCurrentIndex() // FUNCTION: SHH 0x10d9c3f0 // STUB: SHH360 0x82acbfb0
 {
 	if (m_dMapList.Length() <= 1)
 		return false;
@@ -668,7 +668,7 @@ bool _UI::TUIMapScript::DecrementCurrentIndex() // FUNCTION: SHH 0x10d9c3f0
 	return true;
 }
 
-void _UI::TUIMapScript::UpdateNotationList(float elapsed) // FUNCTION: SHH 0x10d9c530
+void _UI::TUIMapScript::UpdateNotationList(float elapsed) // FUNCTION: SHH 0x10d9c530 // FUNCTION: SHH360 0x82acc0b0
 {
 	for (int i = 0; i < m_dNotationList.Length(); ++i)
 	{
@@ -687,7 +687,7 @@ void _UI::TUIMapScript::UpdateNotationList(float elapsed) // FUNCTION: SHH 0x10d
 	}
 }
 
-float _UI::TUIMapScript::GetTimeCountdown() const // FUNCTION: SHH 0x10d9c7e0
+float _UI::TUIMapScript::GetTimeCountdown() const // FUNCTION: SHH 0x10d9c7e0 // FUNCTION: SHH360 0x82acb108
 {
 	return 0.25f;
 }
@@ -699,19 +699,19 @@ float _UI::TUIMapScript::GetTimeCountdown() const // FUNCTION: SHH 0x10d9c7e0
 
 
 
-// FUNCTION: SHH 0x10d9d6c0 ??0?$TArray@PAUIMapNotation@@@@QAE@XZ
-// FUNCTION: SHH 0x10d9d740 ??1?$TArray@PAUIMapNotation@@@@UAE@XZ
-// FUNCTION: SHH 0x10d9d830 ?Clear@?$TArray@PAUIMapNotation@@@@QAEXXZ
-// FUNCTION: SHH 0x10d9d8b0 ?OnHeapSwitch@?$TArray@PAUIMapNotation@@@@UAEXXZ
-// FUNCTION: SHH 0x10d9d8f0 ?OnHeapReset@?$TArray@PAUIMapNotation@@@@UAEXXZ
-// FUNCTION: SHH 0x10d9d9b0 ?Add@?$TArray@PAUIMapNotation@@@@QAEHABQAUIMapNotation@@@Z
-// FUNCTION: SHH 0x10d9dbf0 ??_E?$TArray@PAUIMapNotation@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10d9dc30 ?At@?$TArray@PAUIMapNotation@@@@QAEAAPAUIMapNotation@@H@Z
-// FUNCTION: SHH 0x10d9dd20 ?Expand@?$TArray@PAUIMapNotation@@@@AAEXH@Z
-// FUNCTION: SHH 0x10d9ddc0 ?MoveToNewBuffer@?$TArray@PAUIMapNotation@@@@AAEXXZ
-// FUNCTION: SHH 0x10d9dee0 ?SetAllocLength@?$TArray@PAUIMapNotation@@@@QAEXH@Z
-// FUNCTION: SHH 0x10d9e090 ?Allocate@?$TArray@PAUIMapNotation@@@@CAPAPAUIMapNotation@@H@Z
-// FUNCTION: SHH 0x10d9e0e0 ?Erase@?$TArray@PAUIMapNotation@@@@QAEXPAPAUIMapNotation@@0@Z
+// FUNCTION: SHH 0x10d9d6c0 ??0?$TArray@PAUIMapNotation@@@@QAE@XZ // FUNCTION: SHH360 0x82acb118
+// FUNCTION: SHH 0x10d9d740 ??1?$TArray@PAUIMapNotation@@@@UAE@XZ // FUNCTION: SHH360 0x82acc2f0
+// FUNCTION: SHH 0x10d9d830 ?Clear@?$TArray@PAUIMapNotation@@@@QAEXXZ // FUNCTION: SHH360 0x82acc368
+// FUNCTION: SHH 0x10d9d8b0 ?OnHeapSwitch@?$TArray@PAUIMapNotation@@@@UAEXXZ // FUNCTION: SHH360 0x82acb170
+// FUNCTION: SHH 0x10d9d8f0 ?OnHeapReset@?$TArray@PAUIMapNotation@@@@UAEXXZ // FUNCTION: SHH360 0x82acc3b0
+// FUNCTION: SHH 0x10d9d9b0 ?Add@?$TArray@PAUIMapNotation@@@@QAEHABQAUIMapNotation@@@Z // FUNCTION: SHH360 0x82accca0
+// FUNCTION: SHH 0x10d9dbf0 ??_E?$TArray@PAUIMapNotation@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82acc490
+// FUNCTION: SHH 0x10d9dc30 ?At@?$TArray@PAUIMapNotation@@@@QAEAAPAUIMapNotation@@H@Z // FUNCTION: SHH360 0x82acb1c8
+// FUNCTION: SHH 0x10d9dd20 ?Expand@?$TArray@PAUIMapNotation@@@@AAEXH@Z // STUB: SHH360 0x82acc970
+// FUNCTION: SHH 0x10d9ddc0 ?MoveToNewBuffer@?$TArray@PAUIMapNotation@@@@AAEXXZ // FUNCTION: SHH360 0x82acc4e0
+// FUNCTION: SHH 0x10d9dee0 ?SetAllocLength@?$TArray@PAUIMapNotation@@@@QAEXH@Z // FUNCTION: SHH360 0x82acc570
+// FUNCTION: SHH 0x10d9e090 ?Allocate@?$TArray@PAUIMapNotation@@@@CAPAPAUIMapNotation@@H@Z // FUNCTION: SHH360 0x82acb250
+// FUNCTION: SHH 0x10d9e0e0 ?Erase@?$TArray@PAUIMapNotation@@@@QAEXPAPAUIMapNotation@@0@Z // FUNCTION: SHH360 0x82acb790
 
 template TArray<IMapNotation*>::TArray();
 template TArray<IMapNotation*>::~TArray();
@@ -726,13 +726,13 @@ template void TArray<IMapNotation*>::SetAllocLength(int);
 template IMapNotation** TArray<IMapNotation*>::Allocate(int);
 template void TArray<IMapNotation*>::Erase(IMapNotation**, IMapNotation**);
 
-// FUNCTION: SHH 0x10d9d630 ?Clear@?$TArray@UTSilentHillMap@@@@QAEXXZ
+// FUNCTION: SHH 0x10d9d630 ?Clear@?$TArray@UTSilentHillMap@@@@QAEXXZ // FUNCTION: SHH360 0x82acc8e8
 template void TArray<TSilentHillMap>::Clear();
 // FUNCTION: SHH 0x10d9db10 ??$rtti_cast@UTUICursorHoverController@_UI@@@@YAPAUTUICursorHoverController@_UI@@PAUTRTTI@@@Z
 template _UI::TUICursorHoverController* rtti_cast<_UI::TUICursorHoverController>(TRTTI*);
-// FUNCTION: SHH 0x10d9db80 ??$rtti_cast@UICurrentMap@@@@YAPAUICurrentMap@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10d9db80 ??$rtti_cast@UICurrentMap@@@@YAPAUICurrentMap@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82acb680
 template ICurrentMap* rtti_cast<ICurrentMap>(TRTTI*);
-// FUNCTION: SHH 0x10d9de70 ??$rtti_cast@UIMapNotation@@@@YAPAUIMapNotation@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10d9de70 ??$rtti_cast@UIMapNotation@@@@YAPAUIMapNotation@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82acb6f8
 template IMapNotation* rtti_cast<IMapNotation>(TRTTI*);
 
-// FUNCTION: SHH 0x10d9d5f0 ??_GTUIMapScript@_UI@@UAEPAXI@Z
+// FUNCTION: SHH 0x10d9d5f0 ??_GTUIMapScript@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82accd80

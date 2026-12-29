@@ -29,7 +29,7 @@
 
 
 
-void TAIActionAttackObject::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10678740
+void TAIActionAttackObject::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10678740 // FUNCTION: SHH360 0x826291b0
 {
 	Parent::InitAction(pActionRecord);
 
@@ -59,7 +59,7 @@ void TAIActionAttackObject::InitAction(TAIDB_ActionRecord* pActionRecord) // FUN
 
 
 
-void TAIActionAttackObject::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x106787a0
+void TAIActionAttackObject::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x106787a0 // FUNCTION: SHH360 0x82629230
 {
 	Parent::ActivateAction(pAI, worldState);
 
@@ -79,7 +79,7 @@ void TAIActionAttackObject::ActivateAction(TAI* pAI, TAIWorldState& worldState) 
 
 
 
-void TAIActionAttackObject::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10678800
+void TAIActionAttackObject::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10678800 // FUNCTION: SHH360 0x82629288
 {
 	Parent::DeactivateAction(pAI);
 }
@@ -92,7 +92,7 @@ void TAIActionAttackObject::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x106788
 
 
 
-bool TAIActionAttackObject::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10678820
+bool TAIActionAttackObject::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10678820 // STUB: SHH360 0x82629290
 {
 
 
@@ -135,7 +135,7 @@ bool TAIActionAttackObject::ValidateContextPreconditions(TAI* pAI, TAIWorldState
 
 
 
-bool TAIActionAttackObject::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x106788d0
+bool TAIActionAttackObject::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x106788d0 // FUNCTION: SHH360 0x82629328
 {
 	if (!Parent::ValidateAction(pAI))
 	{
@@ -170,7 +170,7 @@ bool TAIActionAttackObject::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x106788d0
 
 
 
-bool TAIActionAttackObject::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10678960
+bool TAIActionAttackObject::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10678960 // FUNCTION: SHH360 0x826293a8
 {
 	TAIStateBase* pState = pAI->GetActiveState(STATE_Sequence);
 	if (!pState || pState->GetStatus() == STATESTATUS_Complete)

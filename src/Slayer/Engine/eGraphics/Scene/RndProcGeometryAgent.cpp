@@ -85,7 +85,7 @@ static void DeleteHashNode(void* pDeallocate, int nSize) // static: not in the P
 
 
 
-TRndProcGeometryAgent::TRndProcGeometryAgent() // FUNCTION: SHH 0x11120790
+TRndProcGeometryAgent::TRndProcGeometryAgent() // FUNCTION: SHH 0x11120790 // STUB: SHH360 0x82941508
 {
 	if (s_numInstances == 0)
 	{
@@ -136,7 +136,7 @@ TRndProcGeometryAgent::TRndProcGeometryAgent() // FUNCTION: SHH 0x11120790
 
 
 
-TRndProcGeometryAgent::~TRndProcGeometryAgent() // FUNCTION: SHH 0x111209f0
+TRndProcGeometryAgent::~TRndProcGeometryAgent() // FUNCTION: SHH 0x111209f0 // STUB: SHH360 0x82942948
 {
 	if (--s_numInstances == 0)
 	{
@@ -175,7 +175,7 @@ TRndProcGeometryAgent::~TRndProcGeometryAgent() // FUNCTION: SHH 0x111209f0
 
 
 
-void TRndProcGeometryAgent::BeginFrame() // FUNCTION: SHH 0x11120c00
+void TRndProcGeometryAgent::BeginFrame() // FUNCTION: SHH 0x11120c00 // STUB: SHH360 0x829425d8
 {
 	for (unsigned int i = 0; i < s_numBanks; ++i)
 	{
@@ -227,7 +227,7 @@ void TRndProcGeometryAgent::BeginFrame() // FUNCTION: SHH 0x11120c00
 
 
 
-void TRndProcGeometryAgent::EndFrame() // FUNCTION: SHH 0x11120c70
+void TRndProcGeometryAgent::EndFrame() // FUNCTION: SHH 0x11120c70 // STUB: SHH360 0x8293ff90
 {
 	unsigned int syncFence = 0;
 	for (unsigned int i = 0; i < s_numBanks; ++i)
@@ -244,14 +244,14 @@ void TRndProcGeometryAgent::EndFrame() // FUNCTION: SHH 0x11120c70
 }
 
 
-TRndProcGeometryVtxBank::TProcVtxBuffer::~TProcVtxBuffer() // FUNCTION: SHH 0x11120cd0
+TRndProcGeometryVtxBank::TProcVtxBuffer::~TProcVtxBuffer() // FUNCTION: SHH 0x11120cd0 // STUB: SHH360 0x82940028
 {
 	if (m_pBuffer)
 	{
 		TRndResourceManager::Destroy(m_pBuffer);
 	}
 }
-void TRndProcGeometryAgent::OnMapUnload() // FUNCTION: SHH 0x11120d00
+void TRndProcGeometryAgent::OnMapUnload() // FUNCTION: SHH 0x11120d00 // STUB: SHH360 0x82942680
 {
 	for (int i = s_numBanks - 1; i >= 0; --i)
 	{
@@ -273,7 +273,7 @@ void TRndProcGeometryAgent::OnMapUnload() // FUNCTION: SHH 0x11120d00
 }
 
 
-bool TRndProcGeometryAgent::AddBank() // FUNCTION: SHH 0x11120db0
+bool TRndProcGeometryAgent::AddBank() // FUNCTION: SHH 0x11120db0 // STUB: SHH360 0x82940ba0
 {
 	ASSERTMSG(s_numBanks < MAX_NUM_PROC_GEOMETRY_VTX_BANKS, TString("Run out of proc geometry vtx banks"));
 	if (s_numBanks >= MAX_NUM_PROC_GEOMETRY_VTX_BANKS)
@@ -362,7 +362,7 @@ bool TRndProcGeometryAgent::AllocateScratchSpace(unsigned int sizeToAllocate, TR
 
 
 
-bool TRndProcGeometryAgent::PrepareGeometryBuffers(TRndGeometry* pGeometry) // FUNCTION: SHH 0x111212f0
+bool TRndProcGeometryAgent::PrepareGeometryBuffers(TRndGeometry* pGeometry) // FUNCTION: SHH 0x111212f0 // STUB: SHH360 0x82941060
 {
 	unsigned int sizeToAllocate = pGeometry->m_pVtxStreams[0].m_vtxSize * pGeometry->m_numVtx;
 	bool bSuccess = AllocateScratchSpace(sizeToAllocate, &pGeometry->m_pVtxStreams[0].m_pVertexBuffer, pGeometry->m_pVtxStreams[0].m_vertexBufferOffset);
@@ -371,7 +371,7 @@ bool TRndProcGeometryAgent::PrepareGeometryBuffers(TRndGeometry* pGeometry) // F
 
 
 
-bool TRndProcGeometryAgent::ProcessMeshBlendShapes(TRndMesh* pMesh) // FUNCTION: SHH 0x11121340
+bool TRndProcGeometryAgent::ProcessMeshBlendShapes(TRndMesh* pMesh) // FUNCTION: SHH 0x11121340 // STUB: SHH360 0x82941730
 {
 	bool applied = false;
 	for (unsigned int i = 0; i < pMesh->m_numGeometries; ++i)
@@ -413,7 +413,7 @@ bool TRndProcGeometryAgent::ProcessMeshBlendShapes(TRndMesh* pMesh) // FUNCTION:
 
 
 
-void TRndProcGeometryAgent::ResetMeshVertexBuffers(TRndMesh* pMesh) // FUNCTION: SHH 0x111213d0
+void TRndProcGeometryAgent::ResetMeshVertexBuffers(TRndMesh* pMesh) // FUNCTION: SHH 0x111213d0 // STUB: SHH360 0x82941800
 {
 	for (unsigned int i = 0; i < pMesh->m_numGeometries; ++i)
 	{
@@ -436,7 +436,7 @@ void TRndProcGeometryAgent::ResetMeshVertexBuffers(TRndMesh* pMesh) // FUNCTION:
 
 
 
-void TRndProcGeometryAgent::ProcessClothMesh(TRndMeshStatic* pMesh) // FUNCTION: SHH 0x11121450
+void TRndProcGeometryAgent::ProcessClothMesh(TRndMeshStatic* pMesh) // FUNCTION: SHH 0x11121450 // STUB: SHH360 0x82941898
 {
 	TRndGeometry* pGeometry = pMesh->m_pGeometries;
 	if (pGeometry->m_stateFlags.m_flags[0].m_sumFlags & RND_GEOMETRY_CLOTH)
@@ -553,7 +553,7 @@ void TRndProcGeometryAgent::ProcessClothMesh(TRndMeshStatic* pMesh) // FUNCTION:
 
 
 
-void TRndProcGeometryAgent::ProcessDeferredSkinning() // FUNCTION: SHH 0x11121700
+void TRndProcGeometryAgent::ProcessDeferredSkinning() // FUNCTION: SHH 0x11121700 // STUB: SHH360 0x82940040
 {
 
 
@@ -611,7 +611,7 @@ void TRndProcGeometryAgent::ProcessDeferredSkinning() // FUNCTION: SHH 0x1112170
 
 
 
-void TRndProcGeometryAgent::ProcessSkinning(TRndMeshStatic* pMesh) // FUNCTION: SHH 0x11121710
+void TRndProcGeometryAgent::ProcessSkinning(TRndMeshStatic* pMesh) // FUNCTION: SHH 0x11121710 // STUB: SHH360 0x82941dd0
 {
 	const TRndDynamicRenderable* pTransformParent = pMesh->m_pTransformParent; // NOTE: The PC build reads the parent even though the skinning code is compiled out.
 
@@ -700,7 +700,7 @@ void TRndProcGeometryAgent::ProcessSkinning(TRndMeshStatic* pMesh) // FUNCTION: 
 
 
 
-void TRndProcGeometryAgent::ProcessCapsules(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11121730
+void TRndProcGeometryAgent::ProcessCapsules(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11121730 // STUB: SHH360 0x82941f98
 {
 	const TRndDynamicRenderable* pParent = pRenderable->m_pTransformParent;
 	if (pParent && pParent->GetRenderableType() == RND_RENDERABLE_MODEL)
@@ -732,7 +732,7 @@ void TRndProcGeometryAgent::ProcessCapsules(TRndRenderable* pRenderable) // FUNC
 }
 
 
-void TRndProcGeometryAgent::UpdateClothRenderableData() // FUNCTION: SHH 0x11121810
+void TRndProcGeometryAgent::UpdateClothRenderableData() // FUNCTION: SHH 0x11121810 // STUB: SHH360 0x82941080
 {
 	TRndClothDeferredJob* pJob = s_pClothJobs;
 	while (pJob)
@@ -873,14 +873,14 @@ void TRndProcGeometryAgent::UpdateClothRenderableData() // FUNCTION: SHH 0x11121
 
 
 
-bool TRndProcGeometryAgent::CheckProcessed(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11121a00
+bool TRndProcGeometryAgent::CheckProcessed(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11121a00 // STUB: SHH360 0x82941aa8
 {
 	return s_pRenderablesProcessed->Contains(reinterpret_cast<unsigned int>(pRenderable) >> 4, pRenderable);
 }
 
 
 
-void TRndProcGeometryAgent::Execute() // FUNCTION: SHH 0x11121a40
+void TRndProcGeometryAgent::Execute() // FUNCTION: SHH 0x11121a40 // STUB: SHH360 0x82942048
 {
 	TRndSceneList* pFirstList = m_pInputLists[0];
 	bool bBlendShapesEnabled = !TRndDisplayManager::DebugRenderModeEnabled(static_cast<TRndDebugMode>(0x8000));
@@ -1021,24 +1021,24 @@ void TRndProcGeometryAgent::Execute() // FUNCTION: SHH 0x11121a40
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x11122280 ??_GTRndProcGeometryAgent@@UAEPAXI@Z
-// FUNCTION: SHH 0x111222c0 ??_ETRndSceneList@@UAEPAXI@Z
-// FUNCTION: SHH 0x11122350 ??_ETProcVtxBuffer@TRndProcGeometryVtxBank@@QAEPAXI@Z
+// FUNCTION: SHH 0x11122280 ??_GTRndProcGeometryAgent@@UAEPAXI@Z // STUB: SHH360 0x82942b38
+// FUNCTION: SHH 0x111222c0 ??_ETRndSceneList@@UAEPAXI@Z // STUB: SHH360 0x8293fef0
+// FUNCTION: SHH 0x11122350 ??_ETProcVtxBuffer@TRndProcGeometryVtxBank@@QAEPAXI@Z // STUB: SHH360 0x82940af0
 
 // Additional functions owned by this object.
-// FUNCTION: SHH 0x11122410 ??0?$THashMulti@PAUTRndRenderable@@@@QAE@P6APAXH@ZP6AXPAXH@Z_N@Z
-// FUNCTION: SHH 0x11122530 ??1?$THashMulti@PAUTRndRenderable@@@@QAE@XZ
-// FUNCTION: SHH 0x11122580 ?SetDivisor@?$THashMulti@PAUTRndRenderable@@@@QAEXI@Z
-// FUNCTION: SHH 0x111226c0 ?Insert@?$THashMulti@PAUTRndRenderable@@@@QAEXIPAUTRndRenderable@@@Z
-// FUNCTION: SHH 0x11122780 ?Clear@?$THashMulti@PAUTRndRenderable@@@@QAEXXZ
-// FUNCTION: SHH 0x11122830 ??0?$THashMulti@PAUTRndModel@@@@QAE@P6APAXH@ZP6AXPAXH@Z_N@Z
-// FUNCTION: SHH 0x11122950 ??1?$THashMulti@PAUTRndModel@@@@QAE@XZ
-// FUNCTION: SHH 0x111229a0 ?SetDivisor@?$THashMulti@PAUTRndModel@@@@QAEXI@Z
-// FUNCTION: SHH 0x11122ae0 ?Insert@?$THashMulti@PAUTRndModel@@@@QAEXIPAUTRndModel@@@Z
-// FUNCTION: SHH 0x11122ba0 ?Clear@?$THashMulti@PAUTRndModel@@@@QAEXXZ
-// FUNCTION: SHH 0x11122c50 ?GetNewNode@?$THashMulti@PAUTRndRenderable@@@@AAEPAU?$THashNodeMulti@PAUTRndRenderable@@@@XZ
-// FUNCTION: SHH 0x11122d00 ?FreeNode@?$THashMulti@PAUTRndRenderable@@@@AAEXPAU?$THashNodeMulti@PAUTRndRenderable@@@@@Z
-// FUNCTION: SHH 0x11122da0 ?Find@?$THashMulti@PAUTRndRenderable@@@@QBEPAU?$THashNodeMulti@PAUTRndRenderable@@@@IPAUTRndRenderable@@@Z
-// FUNCTION: SHH 0x11122e50 ?GetNewNode@?$THashMulti@PAUTRndModel@@@@AAEPAU?$THashNodeMulti@PAUTRndModel@@@@XZ
-// FUNCTION: SHH 0x11122f00 ?FreeNode@?$THashMulti@PAUTRndModel@@@@AAEXPAU?$THashNodeMulti@PAUTRndModel@@@@@Z
-// FUNCTION: SHH 0x11122fa0 ?Find@?$THashMulti@PAUTRndModel@@@@QBEPAU?$THashNodeMulti@PAUTRndModel@@@@IPAUTRndModel@@@Z
+// FUNCTION: SHH 0x11122410 ??0?$THashMulti@PAUTRndRenderable@@@@QAE@P6APAXH@ZP6AXPAXH@Z_N@Z // STUB: SHH360 0x829404f0
+// FUNCTION: SHH 0x11122530 ??1?$THashMulti@PAUTRndRenderable@@@@QAE@XZ // STUB: SHH360 0x82942768
+// FUNCTION: SHH 0x11122580 ?SetDivisor@?$THashMulti@PAUTRndRenderable@@@@QAEXI@Z // STUB: SHH360 0x82940590
+// FUNCTION: SHH 0x111226c0 ?Insert@?$THashMulti@PAUTRndRenderable@@@@QAEXIPAUTRndRenderable@@@Z // STUB: SHH360 0x82941ae8
+// FUNCTION: SHH 0x11122780 ?Clear@?$THashMulti@PAUTRndRenderable@@@@QAEXXZ // STUB: SHH360 0x829422f0
+// FUNCTION: SHH 0x11122830 ??0?$THashMulti@PAUTRndModel@@@@QAE@P6APAXH@ZP6AXPAXH@Z_N@Z // STUB: SHH360 0x82940648
+// FUNCTION: SHH 0x11122950 ??1?$THashMulti@PAUTRndModel@@@@QAE@XZ // STUB: SHH360 0x829427a8
+// FUNCTION: SHH 0x111229a0 ?SetDivisor@?$THashMulti@PAUTRndModel@@@@QAEXI@Z // STUB: SHH360 0x829406e8
+// FUNCTION: SHH 0x11122ae0 ?Insert@?$THashMulti@PAUTRndModel@@@@QAEXIPAUTRndModel@@@Z // STUB: SHH360 0x82941ba0
+// FUNCTION: SHH 0x11122ba0 ?Clear@?$THashMulti@PAUTRndModel@@@@QAEXXZ // STUB: SHH360 0x829423e8
+// FUNCTION: SHH 0x11122c50 ?GetNewNode@?$THashMulti@PAUTRndRenderable@@@@AAEPAU?$THashNodeMulti@PAUTRndRenderable@@@@XZ // STUB: SHH360 0x82941340
+// FUNCTION: SHH 0x11122d00 ?FreeNode@?$THashMulti@PAUTRndRenderable@@@@AAEXPAU?$THashNodeMulti@PAUTRndRenderable@@@@@Z // STUB: SHH360 0x82941d10
+// FUNCTION: SHH 0x11122da0 ?Find@?$THashMulti@PAUTRndRenderable@@@@QBEPAU?$THashNodeMulti@PAUTRndRenderable@@@@IPAUTRndRenderable@@@Z // STUB: SHH360 0x829409a0
+// FUNCTION: SHH 0x11122e50 ?GetNewNode@?$THashMulti@PAUTRndModel@@@@AAEPAU?$THashNodeMulti@PAUTRndModel@@@@XZ // STUB: SHH360 0x82941370
+// FUNCTION: SHH 0x11122f00 ?FreeNode@?$THashMulti@PAUTRndModel@@@@AAEXPAU?$THashNodeMulti@PAUTRndModel@@@@@Z // STUB: SHH360 0x82941d50
+// FUNCTION: SHH 0x11122fa0 ?Find@?$THashMulti@PAUTRndModel@@@@QBEPAU?$THashNodeMulti@PAUTRndModel@@@@IPAUTRndModel@@@Z // STUB: SHH360 0x82940a28

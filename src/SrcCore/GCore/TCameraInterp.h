@@ -55,7 +55,7 @@ struct TInterpTime {
 }; // sizeof 0x8
 struct TMatrix4;
 struct TCameraPRF {
-    TCameraPRF() : m_fov(45.0f) { m_pos = TVector(0.0f, 0.0f, 0.0f); m_rot.Identity(); } // FUNCTION: SHH 0x108725f0
+    TCameraPRF() : m_fov(45.0f) { m_pos = TVector(0.0f, 0.0f, 0.0f); m_rot.Identity(); } // FUNCTION: SHH 0x108725f0 // FUNCTION: SHH360 0x82788cf8
 
 
 
@@ -111,7 +111,7 @@ struct TCameraPFFR : public TCameraPFF /* +0x0 */ {
 }; // sizeof 0x40
 struct TMatrix4;
 struct TCameraInterpPRF {
-    TCameraInterpPRF() {} // tcamerainterp.h:140 // FUNCTION: SHH 0x10cf3d70
+    TCameraInterpPRF() {} // tcamerainterp.h:140 // FUNCTION: SHH 0x10cf3d70 // FUNCTION: SHH360 0x82a51808
 
 
 

@@ -23,22 +23,22 @@
 
 
 
-_UI::TUIReticuleScript::TUIReticuleScript(_UI::TUISilentHillScriptInterface* pMasterScript) : Parent(pMasterScript), m_bActive(false), m_bDisabled(false) // FUNCTION: SHH 0x10dc0250
+_UI::TUIReticuleScript::TUIReticuleScript(_UI::TUISilentHillScriptInterface* pMasterScript) : Parent(pMasterScript), m_bActive(false), m_bDisabled(false) // FUNCTION: SHH 0x10dc0250 // FUNCTION: SHH360 0x82ae2910
 {
 
 }
 
-_UI::TUIReticuleScript::~TUIReticuleScript() // FUNCTION: SHH 0x10dc02d0
+_UI::TUIReticuleScript::~TUIReticuleScript() // FUNCTION: SHH 0x10dc02d0 // FUNCTION: SHH360 0x82ae26e8
 {
 
 }
 
-bool _UI::TUIReticuleScript::ShouldReticuleBeActive() const // FUNCTION: SHH 0x10dc0350
+bool _UI::TUIReticuleScript::ShouldReticuleBeActive() const // FUNCTION: SHH 0x10dc0350 // FUNCTION: SHH360 0x82ae2790
 {
 	return StrICmp(TGO::GetCameraManager()->GetPrimaryCamera()->GetName(), "Precision") == 0;
 }
 
-bool _UI::TUIReticuleScript::ShouldOuterCircleBeActive() const // FUNCTION: SHH 0x10dc0390
+bool _UI::TUIReticuleScript::ShouldOuterCircleBeActive() const // FUNCTION: SHH 0x10dc0390 // STUB: SHH360 0x82ae2a08
 {
 	ICharacterSilentHill* pPlayer = rtti_cast<ICharacterSilentHill>(TGO::GetPlayer());
 
@@ -53,7 +53,7 @@ bool _UI::TUIReticuleScript::ShouldOuterCircleBeActive() const // FUNCTION: SHH 
 	return !StrICmp("shotgun", pHeldItem->GetName());
 }
 
-float _UI::TUIReticuleScript::GetAccuracy() const // FUNCTION: SHH 0x10dc0410
+float _UI::TUIReticuleScript::GetAccuracy() const // FUNCTION: SHH 0x10dc0410 // FUNCTION: SHH360 0x82ae2ad8
 {
 	ICharacterSilentHill* unk1 = rtti_cast<ICharacterSilentHill>(TGO::GetPlayer());
 	if (unk1) return unk1->m_accuracy;
@@ -63,13 +63,13 @@ float _UI::TUIReticuleScript::GetAccuracy() const // FUNCTION: SHH 0x10dc0410
 
 }
 
-void _UI::TUIReticuleScript::Init() // FUNCTION: SHH 0x10dc0450
+void _UI::TUIReticuleScript::Init() // FUNCTION: SHH 0x10dc0450 // FUNCTION: SHH360 0x82ae31c0
 {
 	SetupReticulePartList();
 }
 
 
-void _UI::TUIReticuleScript::Tick(float elapsed) // FUNCTION: SHH 0x10dc0470
+void _UI::TUIReticuleScript::Tick(float elapsed) // FUNCTION: SHH 0x10dc0470 // FUNCTION: SHH360 0x82ae3280
 {
 	if (TGO::Cine_IsCutsceneRunning())
 	{
@@ -104,7 +104,7 @@ void _UI::TUIReticuleScript::Tick(float elapsed) // FUNCTION: SHH 0x10dc0470
 	}
 }
 
-void _UI::TUIReticuleScript::UpdateReticuleSize() // FUNCTION: SHH 0x10dc0530
+void _UI::TUIReticuleScript::UpdateReticuleSize() // FUNCTION: SHH 0x10dc0530 // FUNCTION: SHH360 0x82ae2b60
 {
 	float accuracy = MClamp(2.0f * (1.0f - GetAccuracy()), 0.0f, 1.0f);
 	bool bOuterActive = ShouldOuterCircleBeActive();
@@ -134,7 +134,7 @@ void _UI::TUIReticuleScript::UpdateReticuleSize() // FUNCTION: SHH 0x10dc0530
 	}
 }
 
-void _UI::TUIReticuleScript::Activate() // FUNCTION: SHH 0x10dc07e0
+void _UI::TUIReticuleScript::Activate() // FUNCTION: SHH 0x10dc07e0 // FUNCTION: SHH360 0x82ae31c8
 {
 	if (IsActive())
 	{
@@ -149,7 +149,7 @@ void _UI::TUIReticuleScript::Activate() // FUNCTION: SHH 0x10dc07e0
 	if (pController) { pController->Trigger(0); }
 }
 
-void _UI::TUIReticuleScript::Deactivate() // FUNCTION: SHH 0x10dc0840
+void _UI::TUIReticuleScript::Deactivate() // FUNCTION: SHH 0x10dc0840 // FUNCTION: SHH360 0x82ae3230
 {
 	if (!IsActive())
 	{
@@ -162,7 +162,7 @@ void _UI::TUIReticuleScript::Deactivate() // FUNCTION: SHH 0x10dc0840
 	if (pController) { pController->Trigger(0); }
 }
 
-void _UI::TUIReticuleScript::SetColor(const TRGBA& color) // FUNCTION: SHH 0x10dc0890
+void _UI::TUIReticuleScript::SetColor(const TRGBA& color) // FUNCTION: SHH 0x10dc0890 // FUNCTION: SHH360 0x82ae29b8
 {
 	for (int i = 0; i < static_cast<int>(sizeof(m_dReticuleDataList) / sizeof(m_dReticuleDataList[0])); ++i)
 	{
@@ -171,7 +171,7 @@ void _UI::TUIReticuleScript::SetColor(const TRGBA& color) // FUNCTION: SHH 0x10d
 	}
 }
 
-void _UI::TUIReticuleScript::SetupReticulePartList() // FUNCTION: SHH 0x10dc0900
+void _UI::TUIReticuleScript::SetupReticulePartList() // FUNCTION: SHH 0x10dc0900 // FUNCTION: SHH360 0x82ae2c90
 {
 	m_dReticuleDataList[0].reticulePartName = TIDStringLiteral("Reticule_Outside_Right");
 	m_dReticuleDataList[0].minimumHeightScale = 0.88f;
@@ -259,12 +259,12 @@ void _UI::TUIReticuleScript::SetupReticulePartList() // FUNCTION: SHH 0x10dc0900
 	}
 }
 
-_UI::TUIController* _UI::TUIReticuleScript::GetReticuleTurnOnController() const // FUNCTION: SHH 0x10dc11d0
+_UI::TUIController* _UI::TUIReticuleScript::GetReticuleTurnOnController() const // FUNCTION: SHH 0x10dc11d0 // FUNCTION: SHH360 0x82ae3050
 {
 	return rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetController("ReticuleActivate"));
 }
 
-_UI::TUIController* _UI::TUIReticuleScript::GetReticuleTurnOffController() const // FUNCTION: SHH 0x10dc1280
+_UI::TUIController* _UI::TUIReticuleScript::GetReticuleTurnOffController() const // FUNCTION: SHH 0x10dc1280 // FUNCTION: SHH360 0x82ae3108
 {
 	return rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetController("ReticuleDeactivate"));
 }
@@ -275,10 +275,10 @@ _UI::TUIController* _UI::TUIReticuleScript::GetReticuleTurnOffController() const
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10dc18a0 ??_GTUIReticuleScript@_UI@@UAEPAXI@Z
-// FUNCTION: SHH 0x10dc18e0 ??0TReticuleData@_UI@@QAE@XZ
-// FUNCTION: SHH 0x10dc1900 ??1TReticuleData@_UI@@QAE@XZ
-TIDString _UI::TUIReticuleScript::GetScriptName() // FUNCTION: SHH 0x10dc1760
+// FUNCTION: SHH 0x10dc18a0 ??_GTUIReticuleScript@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82ae2968
+// FUNCTION: SHH 0x10dc18e0 ??0TReticuleData@_UI@@QAE@XZ // FUNCTION: SHH360 0x82ae26b0
+// FUNCTION: SHH 0x10dc1900 ??1TReticuleData@_UI@@QAE@XZ // FUNCTION: SHH360 0x82ae26e0
+TIDString _UI::TUIReticuleScript::GetScriptName() // FUNCTION: SHH 0x10dc1760 // FUNCTION: SHH360 0x82ae2738
 {
 	return TIDStringLiteral("ReticuleScript");
 }

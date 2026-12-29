@@ -21,17 +21,17 @@
 
 
 
-TAIGoalDodgeGunfire::TAIGoalDodgeGunfire() // FUNCTION: SHH 0x10e04620
+TAIGoalDodgeGunfire::TAIGoalDodgeGunfire() // FUNCTION: SHH 0x10e04620 // FUNCTION: SHH360 0x82b11828
 {
 
 }
 
-TAIGoalDodgeGunfire::~TAIGoalDodgeGunfire() // FUNCTION: SHH 0x10e04640
+TAIGoalDodgeGunfire::~TAIGoalDodgeGunfire() // FUNCTION: SHH 0x10e04640 // FUNCTION: SHH360 0x82b11868
 {
 
 }
 
-void TAIGoalDodgeGunfire::CalculateGoalRelevance() // FUNCTION: SHH 0x10e04660
+void TAIGoalDodgeGunfire::CalculateGoalRelevance() // FUNCTION: SHH 0x10e04660 // FUNCTION: SHH360 0x82b11878
 {
 	TAIWMFact factQuery;
 
@@ -56,24 +56,24 @@ void TAIGoalDodgeGunfire::CalculateGoalRelevance() // FUNCTION: SHH 0x10e04660
 
 }
 
-bool TAIGoalDodgeGunfire::ReplanRequired() // FUNCTION: SHH 0x10e047c0
+bool TAIGoalDodgeGunfire::ReplanRequired() // FUNCTION: SHH 0x10e047c0 // FUNCTION: SHH360 0x82b11938
 {
 	return false;
 }
 
-void TAIGoalDodgeGunfire::ActivateGoal() // FUNCTION: SHH 0x10e047d0
+void TAIGoalDodgeGunfire::ActivateGoal() // FUNCTION: SHH 0x10e047d0 // FUNCTION: SHH360 0x82b11940
 {
 	Parent::ActivateGoal();
 }
 
-void TAIGoalDodgeGunfire::DeactivateGoal() // FUNCTION: SHH 0x10e047f0
+void TAIGoalDodgeGunfire::DeactivateGoal() // FUNCTION: SHH 0x10e047f0 // FUNCTION: SHH360 0x82b11aa8
 {
 	Parent::DeactivateGoal();
 
 	ClearDodgeDesire();
 }
 
-void TAIGoalDodgeGunfire::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x10e04810
+void TAIGoalDodgeGunfire::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x10e04810 // FUNCTION: SHH360 0x82b11948
 {
 	worldState.SetWSProp(WSK_TargetIsAimingAtMe, 0, WST_Bool, 0);
 
@@ -83,19 +83,19 @@ void TAIGoalDodgeGunfire::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTI
 	}
 }
 
-bool TAIGoalDodgeGunfire::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x10e04860
+bool TAIGoalDodgeGunfire::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x10e04860 // FUNCTION: SHH360 0x82b119c8
 {
 	return false;
 }
 
-void TAIGoalDodgeGunfire::HandleBuildPlanFailure() // FUNCTION: SHH 0x10e04870
+void TAIGoalDodgeGunfire::HandleBuildPlanFailure() // FUNCTION: SHH 0x10e04870 // FUNCTION: SHH360 0x82b11ae0
 {
 	ClearGoalRelevance();
 	ClearDodgeDesire();
 }
 
 
-void TAIGoalDodgeGunfire::ClearDodgeDesire() // FUNCTION: SHH 0x10e048a0
+void TAIGoalDodgeGunfire::ClearDodgeDesire() // FUNCTION: SHH 0x10e048a0 // FUNCTION: SHH360 0x82b119d0
 {
 	TAIWMFact factQuery;
 	factQuery.SetFactType(FACT_Desire, 1.0f);
@@ -105,4 +105,4 @@ void TAIGoalDodgeGunfire::ClearDodgeDesire() // FUNCTION: SHH 0x10e048a0
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10e04a10 ??_ETAIGoalDodgeGunfire@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e04a10 ??_ETAIGoalDodgeGunfire@@UAEPAXI@Z // FUNCTION: SHH360 0x82b11a48

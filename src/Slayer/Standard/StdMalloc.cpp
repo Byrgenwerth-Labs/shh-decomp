@@ -5,14 +5,14 @@
 #include "StdAssert.h"
 
 
-void* StdMalloc(unsigned int size) // FUNCTION: SHH 0x100faa20
+void* StdMalloc(unsigned int size) // FUNCTION: SHH 0x100faa20 // FUNCTION: SHH360 0x82c43650
 {
 	if (!size)
 		return 0;
 	return new char[size];
 }
 
-void* StdMemAlign(unsigned int align, unsigned int size) // FUNCTION: SHH 0x100faa50
+void* StdMemAlign(unsigned int align, unsigned int size) // FUNCTION: SHH 0x100faa50 // FUNCTION: SHH360 0x82c43670
 {
 	ASSERT(0);
 	return 0;
@@ -22,7 +22,7 @@ void* StdMemAlign(unsigned int align, unsigned int size) // FUNCTION: SHH 0x100f
 
 
 
-void* StdRealloc(void* ptr, unsigned int size) // FUNCTION: SHH 0x100faa90
+void* StdRealloc(void* ptr, unsigned int size) // FUNCTION: SHH 0x100faa90 // FUNCTION: SHH360 0x82c436a8
 {
 	if (size == 0)
 		return 0;
@@ -38,7 +38,7 @@ void* StdRealloc(void* ptr, unsigned int size) // FUNCTION: SHH 0x100faa90
 	return ptr;
 }
 
-void* StdCalloc(unsigned int numElements, unsigned int elementSize) // FUNCTION: SHH 0x100fab20
+void* StdCalloc(unsigned int numElements, unsigned int elementSize) // FUNCTION: SHH 0x100fab20 // FUNCTION: SHH360 0x82c43740
 {
 	if (numElements == 0 || elementSize == 0)
 		return 0;
@@ -49,7 +49,7 @@ void* StdCalloc(unsigned int numElements, unsigned int elementSize) // FUNCTION:
 	return ptr;
 }
 
-char* StdStrDup(const char* str) // FUNCTION: SHH 0x100fab80
+char* StdStrDup(const char* str) // FUNCTION: SHH 0x100fab80 // FUNCTION: SHH360 0x82c437b8
 {
 	if (!str)
 		return 0;
@@ -59,7 +59,7 @@ char* StdStrDup(const char* str) // FUNCTION: SHH 0x100fab80
 	return dst;
 }
 
-void StdFree(void* ptr) // FUNCTION: SHH 0x100fabe0
+void StdFree(void* ptr) // FUNCTION: SHH 0x100fabe0 // FUNCTION: SHH360 0x82c43820
 {
 	if (!ptr)
 		return;

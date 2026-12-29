@@ -35,7 +35,7 @@ int TFXParticleBasic::s_nFixedParticleCount;
 
 
 
-TFXParticleCreationParams::TFXParticleCreationParams() // FUNCTION: SHH 0x11013f00
+TFXParticleCreationParams::TFXParticleCreationParams() // FUNCTION: SHH 0x11013f00 // STUB: SHH360 0x82844a70
 {
 	enum { MODULATE_RANGE = 2 };
 	m_ColorTable[0].Set(255, 255, 255, 255);
@@ -46,11 +46,11 @@ TFXParticleCreationParams::TFXParticleCreationParams() // FUNCTION: SHH 0x11013f
 	m_SpinIncPos.AddModMapper(MF_RANDOM, MODULATE_RANGE, 1.0f);
 	m_Intensity = 1.0f;
 }
-TFXParticleCreationParams::~TFXParticleCreationParams() // FUNCTION: SHH 0x11014090
+TFXParticleCreationParams::~TFXParticleCreationParams() // FUNCTION: SHH 0x11014090 // FUNCTION: SHH360 0x82843378
 {
 }
 
-void TFXParticleCreationParams::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x110140b0
+void TFXParticleCreationParams::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x110140b0 // STUB: SHH360 0x82843380
 {
 	m_ParticleLifespan.Serialize(aArchive);
 	m_Velocity.Serialize(aArchive);
@@ -116,7 +116,7 @@ void TFXParticleCreationParams::Serialize(TArchive& aArchive) // FUNCTION: SHH 0
 
 
 
-TFXParticleLivingParams::TFXParticleLivingParams() // FUNCTION: SHH 0x110142f0
+TFXParticleLivingParams::TFXParticleLivingParams() // FUNCTION: SHH 0x110142f0 // STUB: SHH360 0x82844c48
 {
 	m_bUseEndColor = false;
 	m_EndColor.r = 0;
@@ -140,11 +140,11 @@ TFXParticleLivingParams::TFXParticleLivingParams() // FUNCTION: SHH 0x110142f0
 	m_refractionScale = 0.0f;
 }
 
-TFXParticleLivingParams::~TFXParticleLivingParams() // FUNCTION: SHH 0x11014600
+TFXParticleLivingParams::~TFXParticleLivingParams() // FUNCTION: SHH 0x11014600 // FUNCTION: SHH360 0x82843590
 {
 }
 
-void TFXParticleLivingParams::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11014610
+void TFXParticleLivingParams::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11014610 // STUB: SHH360 0x82843598
 {
 	m_Alpha.Serialize(aArchive);
 	m_Size.Serialize(aArchive);
@@ -208,7 +208,7 @@ void TFXParticleLivingParams::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1
 
 
 
-void TFXParticleCommonParams::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11014890
+void TFXParticleCommonParams::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11014890 // FUNCTION: SHH360 0x82843810
 {
 	if (aArchive.IsReading() && aArchive.version <= 0x90030)
 	{
@@ -233,12 +233,12 @@ void TFXParticleCommonParams::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1
 
 
 
-TFXParticleTemplateProfile::TFXParticleTemplateProfile() // FUNCTION: SHH 0x11014920
+TFXParticleTemplateProfile::TFXParticleTemplateProfile() // FUNCTION: SHH 0x11014920 // FUNCTION: SHH360 0x828438f0
 {
 	MemSet(this, 0, sizeof(*this));
 }
 
-void TFXParticleTemplateProfile::TrackFrame(bool applyData) // FUNCTION: SHH 0x11014940
+void TFXParticleTemplateProfile::TrackFrame(bool applyData) // FUNCTION: SHH 0x11014940 // FUNCTION: SHH360 0x82843928
 {
 	if (!applyData)
 	{
@@ -275,42 +275,42 @@ void TFXParticleTemplateProfile::TrackFrame(bool applyData) // FUNCTION: SHH 0x1
 		m_nMillisecondEmit = 0.0f;
 	}
 }
-void TFXParticleTemplateProfile::BeginTick() // FUNCTION: SHH 0x11014bf0
+void TFXParticleTemplateProfile::BeginTick() // FUNCTION: SHH 0x11014bf0 // FUNCTION: SHH360 0x82843ad0
 {
 	gProfileStartClocks = TTimerManager::GetClocks();
 }
 
-void TFXParticleTemplateProfile::EndTick(int nParticle) // FUNCTION: SHH 0x11014c10
+void TFXParticleTemplateProfile::EndTick(int nParticle) // FUNCTION: SHH 0x11014c10 // FUNCTION: SHH360 0x82843af8
 {
 	m_nMillisecondTick += TTimerManager::GetClocksDeltaAndConvertMs(gProfileStartClocks);
 	++m_nTickCall;
 	m_nTickParticle += nParticle;
 }
 
-void TFXParticleTemplateProfile::BeginRender() // FUNCTION: SHH 0x11014c70
+void TFXParticleTemplateProfile::BeginRender() // FUNCTION: SHH 0x11014c70 // FUNCTION: SHH360 0x82843b60
 {
 	gProfileStartClocks = TTimerManager::GetClocks();
 }
 
-void TFXParticleTemplateProfile::EndRender(int nParticle) // FUNCTION: SHH 0x11014c90
+void TFXParticleTemplateProfile::EndRender(int nParticle) // FUNCTION: SHH 0x11014c90 // FUNCTION: SHH360 0x82843b88
 {
 	m_nMillisecondRender += TTimerManager::GetClocksDeltaAndConvertMs(gProfileStartClocks);
 	++m_nRenderCall;
 	m_nRenderParticle += nParticle;
 }
 
-void TFXParticleTemplateProfile::BeginEmit() // FUNCTION: SHH 0x11014cf0
+void TFXParticleTemplateProfile::BeginEmit() // FUNCTION: SHH 0x11014cf0 // FUNCTION: SHH360 0x82843bf0
 {
 	gProfileStartClocks = TTimerManager::GetClocks();
 }
 
-void TFXParticleTemplateProfile::EndEmit(int nParticle) // FUNCTION: SHH 0x11014d10
+void TFXParticleTemplateProfile::EndEmit(int nParticle) // FUNCTION: SHH 0x11014d10 // FUNCTION: SHH360 0x82843c18
 {
 	m_nMillisecondEmit += TTimerManager::GetClocksDeltaAndConvertMs(gProfileStartClocks);
 	m_nEmitParticle += nParticle;
 }
 
-void TFXParticleTemplateProfile::TrackAll(bool applyData) // FUNCTION: SHH 0x11014d50
+void TFXParticleTemplateProfile::TrackAll(bool applyData) // FUNCTION: SHH 0x11014d50 // FUNCTION: SHH360 0x82843c70
 {
 	for (TFXParticleTemplate* p = TFXParticleTemplate::s_pGlobalList; p; p = p->m_pNext)
 	{
@@ -332,7 +332,7 @@ void TFXParticleTemplateProfile::TrackAll(bool applyData) // FUNCTION: SHH 0x110
 
 
 
-TFXParticleTemplate::TFXParticleTemplate() // FUNCTION: SHH 0x11014d90
+TFXParticleTemplate::TFXParticleTemplate() // FUNCTION: SHH 0x11014d90 // FUNCTION: SHH360 0x82844f20
 	: m_TextureFrameWidth(1), m_TextureFrameHeight(1)
 {
 	m_miscRenderFlags = 0;
@@ -362,7 +362,7 @@ TFXParticleTemplate::TFXParticleTemplate() // FUNCTION: SHH 0x11014d90
 
 }
 
-TFXParticleTemplate::~TFXParticleTemplate() // FUNCTION: SHH 0x11014fd0
+TFXParticleTemplate::~TFXParticleTemplate() // FUNCTION: SHH 0x11014fd0 // FUNCTION: SHH360 0x82843cb8
 {
 
 	if (m_pNext)
@@ -384,12 +384,12 @@ TFXParticleTemplate::~TFXParticleTemplate() // FUNCTION: SHH 0x11014fd0
 
 }
 
-void TFXParticleTemplate::Setup() // FUNCTION: SHH 0x11015120
+void TFXParticleTemplate::Setup() // FUNCTION: SHH 0x11015120 // FUNCTION: SHH360 0x828465e0
 {
 	TResourceManager::RegisterAssetType(RESOURCETYPE_PARTICLE_TEMPLATE, false, ResourceSerialize, 0, ResourceFree, 0, Resource_GetDependencies, 0);
 }
 
-bool TFXParticleTemplate::PreCache() // FUNCTION: SHH 0x11015150
+bool TFXParticleTemplate::PreCache() // FUNCTION: SHH 0x11015150 // STUB: SHH360 0x82845388
 {
 	m_TextureName.Path_GetName();
 	IStandard->base.pIF->Res()->PreCache(m_TextureName, RESOURCETYPE_TEXTURE, 0);
@@ -469,7 +469,7 @@ bool TFXParticleTemplate::PreCache() // FUNCTION: SHH 0x11015150
 	return true;
 }
 
-void TFXParticleTemplate::operator=(const TFXParticleTemplate& CopyFrom) // FUNCTION: SHH 0x11015b00
+void TFXParticleTemplate::operator=(const TFXParticleTemplate& CopyFrom) // FUNCTION: SHH 0x11015b00 // FUNCTION: SHH360 0x82846320
 {
 	TFXTemplate::Copy(CopyFrom);
 	m_Description.Set("%s", *CopyFrom.m_Description);
@@ -484,7 +484,7 @@ void TFXParticleTemplate::operator=(const TFXParticleTemplate& CopyFrom) // FUNC
 	m_bEnableLightBlooming = CopyFrom.m_bEnableLightBlooming;
 }
 
-bool TFXParticleTemplate::AddSimulation(TFXParticleSim* pNewSim) // FUNCTION: SHH 0x11015c40
+bool TFXParticleTemplate::AddSimulation(TFXParticleSim* pNewSim) // FUNCTION: SHH 0x11015c40 // FUNCTION: SHH360 0x82843de0
 {
 	ASSERT(pNewSim);
 
@@ -509,7 +509,7 @@ bool TFXParticleTemplate::AddSimulation(TFXParticleSim* pNewSim) // FUNCTION: SH
 
 
 
-bool TFXParticleTemplate::DeleteSimulation(TFXParticleSim* pDeleteSim) // FUNCTION: SHH 0x11015cd0
+bool TFXParticleTemplate::DeleteSimulation(TFXParticleSim* pDeleteSim) // FUNCTION: SHH 0x11015cd0 // FUNCTION: SHH360 0x82843e70
 {
 	bool bSuccess = false;
 	TFXParticleSim* pSim = m_Simulation;
@@ -548,12 +548,12 @@ bool TFXParticleTemplate::DeleteSimulation(TFXParticleSim* pDeleteSim) // FUNCTI
 
 
 
-int TFXParticleTemplate::SimulationCount() // FUNCTION: SHH 0x11015d80
+int TFXParticleTemplate::SimulationCount() // FUNCTION: SHH 0x11015d80 // FUNCTION: SHH360 0x82843f30
 {
 	return TFXParticleSim::CountSims(m_Simulation);
 }
 
-void TFXParticleTemplate::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11015da0
+void TFXParticleTemplate::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11015da0 // STUB: SHH360 0x82843f38
 {
 	if (aArchive.IsFileEIFF() || !aArchive.IsReading())
 	{
@@ -725,7 +725,7 @@ void TFXParticleTemplate::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11015
 
 }
 
-void* TFXParticleTemplate::ResourceSerialize(TArchive& aArchive, int archiveLength, const TFileName& filename, void* pAppData) // FUNCTION: SHH 0x11016620
+void* TFXParticleTemplate::ResourceSerialize(TArchive& aArchive, int archiveLength, const TFileName& filename, void* pAppData) // FUNCTION: SHH 0x11016620 // STUB: SHH360 0x828450b8
 {
 	Mem_PushCategory("Particles", MEMORYGROUP_FX_UI);
 
@@ -760,12 +760,12 @@ void* TFXParticleTemplate::ResourceSerialize(TArchive& aArchive, int archiveLeng
 	return pDst;
 }
 
-void TFXParticleTemplate::ResourceFree(void* pData) // FUNCTION: SHH 0x110167d0
+void TFXParticleTemplate::ResourceFree(void* pData) // FUNCTION: SHH 0x110167d0 // FUNCTION: SHH360 0x828446d0
 {
 	delete static_cast<TFXParticleTemplate*>(pData);
 }
 
-void TFXParticleTemplate::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x11016810
+void TFXParticleTemplate::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x11016810 // STUB: SHH360 0x828463e0
 {
 
 	if (archive.IsFileEIFF())
@@ -1124,21 +1124,21 @@ void TFXParticleTemplate::ResetTextureWidth() // FUNCTION: SHH 0x1101a410
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1101bf90 ??_ETFXParticleTemplate@@UAEPAXI@Z
-// FUNCTION: SHH 0x1101bfd0 ??4TFXParticleEmitterObject@@QAEAAV0@ABV0@@Z
-// FUNCTION: SHH 0x1101c0b0 ??4TFXParticleCreationParams@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x1101c1b0 ??4TFXParticleLivingParams@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x1101c3b0 ??4TFXParticleEmitter@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x1101c460 ??4TFXModVectorAttribute@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x1101bf90 ??_ETFXParticleTemplate@@UAEPAXI@Z // FUNCTION: SHH360 0x82845068
+// FUNCTION: SHH 0x1101bfd0 ??4TFXParticleEmitterObject@@QAEAAV0@ABV0@@Z // FUNCTION: SHH360 0x82845e40
+// FUNCTION: SHH 0x1101c0b0 ??4TFXParticleCreationParams@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82845fc8
+// FUNCTION: SHH 0x1101c1b0 ??4TFXParticleLivingParams@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x828458a0
+// FUNCTION: SHH 0x1101c3b0 ??4TFXParticleEmitter@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82845c00
+// FUNCTION: SHH 0x1101c460 ??4TFXModVectorAttribute@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82845d20
 
 
 
 // Out-of-line instances owned by this object.
-// FUNCTION: SHH 0x1101c4c0 ??D?$TResource@UTRndTexture@@@@QAEAAUTRndTexture@@XZ
+// FUNCTION: SHH 0x1101c4c0 ??D?$TResource@UTRndTexture@@@@QAEAAUTRndTexture@@XZ // STUB: SHH360 0x828446f0
 template TRndTexture& TResource<TRndTexture>::operator*();
-// FUNCTION: SHH 0x1101c570 ?Add@?$TArraySorted@IH@@QAEHABHABI@Z
+// FUNCTION: SHH 0x1101c570 ?Add@?$TArraySorted@IH@@QAEHABHABI@Z // FUNCTION: SHH360 0x82845208
 template int TArraySorted<unsigned int, int>::Add(const int&, const unsigned int&);
-// FUNCTION: SHH 0x1101c740 ?SearchItemIndex@?$TArraySorted@IH@@QBEHABH@Z
+// FUNCTION: SHH 0x1101c740 ?SearchItemIndex@?$TArraySorted@IH@@QBEHABH@Z // FUNCTION: SHH360 0x82844790
 template int TArraySorted<unsigned int, int>::SearchItemIndex(const int&) const;
-// FUNCTION: SHH 0x1101c8a0 ?SearchItem@?$TArraySorted@IH@@IBEHABH@Z
+// FUNCTION: SHH 0x1101c8a0 ?SearchItem@?$TArraySorted@IH@@IBEHABH@Z // FUNCTION: SHH360 0x82844860
 template int TArraySorted<unsigned int, int>::SearchItem(const int&) const;

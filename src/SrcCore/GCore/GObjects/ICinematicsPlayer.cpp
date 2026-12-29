@@ -8,9 +8,9 @@
 #include "../TGCoreInterface.h"
 #include "TInstRenderData.h"
 
-INSTANCE_IMPLEMENT(ICinematicsPlayer, IEntity) // FUNCTION: SHH 0x1075cfe0 // FUNCTION: SHH 0x1075cff0 // FUNCTION: SHH 0x1075d000 // FUNCTION: SHH 0x1075d010 // FUNCTION: SHH 0x1075d020
+INSTANCE_IMPLEMENT(ICinematicsPlayer, IEntity) // FUNCTION: SHH 0x1075cfe0 // FUNCTION: SHH 0x1075cff0 // FUNCTION: SHH 0x1075d000 // FUNCTION: SHH 0x1075d010 // FUNCTION: SHH 0x1075d020 // FUNCTION: SHH360 0x826c7648 // FUNCTION: SHH360 0x826c7658 // FUNCTION: SHH360 0x826c7668 // FUNCTION: SHH360 0x826c7670 // STUB: SHH360 0x826c7680
 
-ICinematicsPlayer::ICinematicsPlayer() // FUNCTION: SHH 0x1075d060
+ICinematicsPlayer::ICinematicsPlayer() // FUNCTION: SHH 0x1075d060 // FUNCTION: SHH360 0x826c7e20
 {
 
 	managerFlags |= MANAGERFLAG_UNK8 | MANAGERFLAG_UNK80 | 0x80000;
@@ -21,14 +21,14 @@ ICinematicsPlayer::ICinematicsPlayer() // FUNCTION: SHH 0x1075d060
 
 }
 
-ICinematicsPlayer::~ICinematicsPlayer() // FUNCTION: SHH 0x1075d0e0
+ICinematicsPlayer::~ICinematicsPlayer() // FUNCTION: SHH 0x1075d0e0 // FUNCTION: SHH360 0x826c7c28
 {
 	delete m_pCinematics;
 	m_pCinematics = 0;
 
 }
 
-bool ICinematicsPlayer::Init() // FUNCTION: SHH 0x1075d1b0
+bool ICinematicsPlayer::Init() // FUNCTION: SHH 0x1075d1b0 // FUNCTION: SHH360 0x826c7b80
 {
 	m_pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 	return m_pPlayer && Parent::Init();
@@ -53,14 +53,14 @@ bool ICinematicsPlayer::Init() // FUNCTION: SHH 0x1075d1b0
 
 
 
-bool ICinematicsPlayer::Cine_IsEventTypeSupported(int nType) // FUNCTION: SHH 0x1075d3f0
+bool ICinematicsPlayer::Cine_IsEventTypeSupported(int nType) // FUNCTION: SHH 0x1075d3f0 // FUNCTION: SHH360 0x826c76b0
 {
 
 	return nType == 0x4e27 || nType == 0x4e25 || nType == 0x4e24 || nType == 0x4e23 || nType == 0x4e26 || nType == 0x2711 || IObject::Cine_IsEventTypeSupported(nType);
 
 }
 
-void ICinematicsPlayer::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1075d460
+void ICinematicsPlayer::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1075d460 // FUNCTION: SHH360 0x826c7718
 {
 	Parent::Tick(params);
 	if (m_pPlayer->Cine_GetState() == CINESTATE_STOP && m_pPlayer->m_pCinematics == m_pCinematics)
@@ -70,7 +70,7 @@ void ICinematicsPlayer::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1075
 
 }
 
-CINESTATE ICinematicsPlayer::Cine_Play(CINESTATE nNewState, bool bRelative) // FUNCTION: SHH 0x1075d4c0
+CINESTATE ICinematicsPlayer::Cine_Play(CINESTATE nNewState, bool bRelative) // FUNCTION: SHH 0x1075d4c0 // FUNCTION: SHH360 0x826c7770
 {
 	CINESTATE nReturn = CINESTATE_STOP;
 
@@ -109,7 +109,7 @@ CINESTATE ICinematicsPlayer::Cine_Play(CINESTATE nNewState, bool bRelative) // F
 	return nReturn;
 }
 
-void ICinematicsPlayer::Cine_Tick(float fElapsed) // FUNCTION: SHH 0x1075d630
+void ICinematicsPlayer::Cine_Tick(float fElapsed) // FUNCTION: SHH 0x1075d630 // FUNCTION: SHH360 0x826c7868
 {
 	if (m_pPlayer && m_pPlayer->m_pCinematics == m_pCinematics && m_pPlayer->Cine_GetState() == CINESTATE_DIRECTOR_PLAYING)
 	{
@@ -121,12 +121,12 @@ void ICinematicsPlayer::Cine_Tick(float fElapsed) // FUNCTION: SHH 0x1075d630
 	}
 }
 
-bool ICinematicsPlayer::Cine_IsPlaying() // FUNCTION: SHH 0x1075dba0
+bool ICinematicsPlayer::Cine_IsPlaying() // FUNCTION: SHH 0x1075dba0 // FUNCTION: SHH360 0x826c7cc8
 {
 	return m_pPlayer ? m_pPlayer->Cine_IsPlaying() : 0;
 }
 
-void ICinematicsPlayer::GatherSequences(TSequenceUsageTracker* pSequences) // FUNCTION: SHH 0x1075d6c0
+void ICinematicsPlayer::GatherSequences(TSequenceUsageTracker* pSequences) // FUNCTION: SHH 0x1075d6c0 // FUNCTION: SHH360 0x826c78a8
 {
 	IObject::GatherSequences(pSequences);
 	if (m_pCinematics && TGO::GetPlayer())
@@ -142,7 +142,7 @@ void ICinematicsPlayer::GatherSequences(TSequenceUsageTracker* pSequences) // FU
 
 
 
-void ICinematicsPlayer::Prop_Serialize() // FUNCTION: SHH 0x1075d720
+void ICinematicsPlayer::Prop_Serialize() // FUNCTION: SHH 0x1075d720 // STUB: SHH360 0x826c7920
 {
 	IObject::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddBool("Apply min anim tween?", m_applyAutoMinTween, 0);
@@ -172,12 +172,12 @@ void ICinematicsPlayer::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) //
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1075db60 ??_EICinematicsPlayer@@UAEPAXI@Z
-// FUNCTION: SHH 0x1075df50 ??_E?$TScriptDefTemplate@UICinematicsPlayer@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1075dc00 ?CreateInstance@?$TScriptDefTemplate@UICinematicsPlayer@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x1075dd80 ?GetTypeInfo@?$TScriptDefTemplate@UICinematicsPlayer@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1075ddb0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICinematicsPlayer@@@@MAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x1075db40 ?GetAnimPreview@ICinematicsPlayer@@UAEPAUTAnimPreview@@XZ
+// FUNCTION: SHH 0x1075db60 ??_EICinematicsPlayer@@UAEPAXI@Z // FUNCTION: SHH360 0x826c7e80
+// FUNCTION: SHH 0x1075df50 ??_E?$TScriptDefTemplate@UICinematicsPlayer@@@@UAEPAXI@Z // STUB: SHH360 0x826c7af8
+// FUNCTION: SHH 0x1075dc00 ?CreateInstance@?$TScriptDefTemplate@UICinematicsPlayer@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826c7a20
+// FUNCTION: SHH 0x1075dd80 ?GetTypeInfo@?$TScriptDefTemplate@UICinematicsPlayer@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826c7b48
+// FUNCTION: SHH 0x1075ddb0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICinematicsPlayer@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826c7ed0
+// FUNCTION: SHH 0x1075db40 ?GetAnimPreview@ICinematicsPlayer@@UAEPAUTAnimPreview@@XZ // FUNCTION: SHH360 0x826c7cc0
 
 int ICinematicsPlayer::SlayEd_Tick(float fElapsed) // FUNCTION: SHH 0x1075d7e0
 {

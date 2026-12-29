@@ -6,19 +6,19 @@
 #include "StdDynArray.hpp"
 
 
-INSTANCE_IMPLEMENT(IEnabler, IEntity) // FUNCTION: SHH 0x104d8890 // FUNCTION: SHH 0x104d88a0 // FUNCTION: SHH 0x104d88b0 // FUNCTION: SHH 0x104d88c0 // FUNCTION: SHH 0x104d88d0
-IEnabler::IEnabler() : m_triggerObject(0), m_startEnabled(false), m_triggerToggles(false) // FUNCTION: SHH 0x104d8910
+INSTANCE_IMPLEMENT(IEnabler, IEntity) // FUNCTION: SHH 0x104d8890 // FUNCTION: SHH 0x104d88a0 // FUNCTION: SHH 0x104d88b0 // FUNCTION: SHH 0x104d88c0 // FUNCTION: SHH 0x104d88d0 // FUNCTION: SHH360 0x82507ec0 // FUNCTION: SHH360 0x82507ed0 // FUNCTION: SHH360 0x82507ee0 // FUNCTION: SHH360 0x82507ee8 // STUB: SHH360 0x82507ef8
+IEnabler::IEnabler() : m_triggerObject(0), m_startEnabled(false), m_triggerToggles(false) // FUNCTION: SHH 0x104d8910 // FUNCTION: SHH360 0x825082b8
 {
 	managerFlags |= MANAGERFLAG_UNK80;
 }
 
-bool IEnabler::Init() // FUNCTION: SHH 0x104d89b0
+bool IEnabler::Init() // FUNCTION: SHH 0x104d89b0 // FUNCTION: SHH360 0x82507f28
 {
 	m_enabled = m_startEnabled;
 	return Parent::Init();
 }
 
-void IEnabler::Prop_Serialize() // FUNCTION: SHH 0x104d89e0
+void IEnabler::Prop_Serialize() // FUNCTION: SHH 0x104d89e0 // FUNCTION: SHH360 0x825085b8
 {
 	Parent::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddBool("Initially Enabled?", m_startEnabled, 0)->SetHelpText("If it is initially enabled, then being triggered will switch it to disabled");
@@ -26,7 +26,7 @@ void IEnabler::Prop_Serialize() // FUNCTION: SHH 0x104d89e0
 	GetClassScriptDef()->Prop_AddInstPtr("Trigger Object", m_triggerObject, 0)->SetHelpText("Trigger sent when enabler is activated.");
 }
 
-bool IEnabler::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x104d8a80
+bool IEnabler::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x104d8a80 // FUNCTION: SHH360 0x82507f38
 {
 	Parent::SerializePersistentData(aArchive);
 	aArchive << m_enabled;
@@ -39,34 +39,34 @@ bool IEnabler::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10
 	return aArchive.errorMessage == 0;
 }
 
-void IEnabler::RegisterListener(IObject* listener) // FUNCTION: SHH 0x104d8af0
+void IEnabler::RegisterListener(IObject* listener) // FUNCTION: SHH 0x104d8af0 // FUNCTION: SHH360 0x82508658
 {
 	ASSERTMSG(listener, "NULL listener supplied to IEnabler!");
 	ASSERTMSG(listener->spawnCategory == SPAWNCATEGORY_STATIC, TErrorString("Listener (%s_%d) supplied to IEnabler is not a static instance!", listener->GetScriptName(), listener->GetID()));
 	m_listeners.Add(listener);
 }
 
-void IEnabler::SetEnabled(bool enabled) // FUNCTION: SHH 0x104d8c60
+void IEnabler::SetEnabled(bool enabled) // FUNCTION: SHH 0x104d8c60 // FUNCTION: SHH360 0x82508150
 {
 
 	m_enabled = enabled;
 	if (m_triggerObject) SendTrigger(m_triggerObject, !m_enabled);
 }
 
-void IEnabler::Trigger() // FUNCTION: SHH 0x104d8cd0
+void IEnabler::Trigger() // FUNCTION: SHH 0x104d8cd0 // FUNCTION: SHH360 0x825081b8
 {
 	Parent::Trigger();
 	SetEnabled(m_triggerToggles ? !m_enabled : true);
 }
 
-void IEnabler::UnTrigger() // FUNCTION: SHH 0x104d8d20
+void IEnabler::UnTrigger() // FUNCTION: SHH 0x104d8d20 // FUNCTION: SHH360 0x82508248
 {
 	Parent::UnTrigger();
 	SetEnabled(false);
 }
 
 
-bool IEnabler::GetDebugWatchInfo(TArray<TWatchText>& list, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x104d8d40
+bool IEnabler::GetDebugWatchInfo(TArray<TWatchText>& list, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x104d8d40 // STUB: SHH360 0x82508768
 {
 
 	bool bRetVal = Parent::GetDebugWatchInfo(list, mode, worldOrigin);
@@ -93,5 +93,5 @@ void IEnabler::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTIO
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x104d93f0 ??_GIEnabler@@UAEPAXI@Z
-// FUNCTION: SHH 0x104d97d0 ??_E?$TScriptDefTemplate@UIEnabler@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x104d93f0 ??_GIEnabler@@UAEPAXI@Z // FUNCTION: SHH360 0x82508558
+// FUNCTION: SHH 0x104d97d0 ??_E?$TScriptDefTemplate@UIEnabler@@@@UAEPAXI@Z // STUB: SHH360 0x825080c8

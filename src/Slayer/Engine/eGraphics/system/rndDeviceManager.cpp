@@ -126,14 +126,14 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 #include "../Geometry/RndMesh.h"
 #include "../Geometry/rndModel.h"
 #include "../Geometry/RndClothMesh.h"
-bool DummyCollisionCallback(const TVector& srcPos, const TVector& destPos) // FUNCTION: SHH 0x11145d70
+bool DummyCollisionCallback(const TVector& srcPos, const TVector& destPos) // FUNCTION: SHH 0x11145d70 // STUB: SHH360 0x82964818
 {
 	return false;
 }
 #include "../Geometry/RndGeometry.h"
 
 
-void VerifyStructSizesCorrect() // FUNCTION: SHH 0x11145d80
+void VerifyStructSizesCorrect() // FUNCTION: SHH 0x11145d80 // STUB: SHH360 0x82964820
 {
 
 
@@ -299,7 +299,7 @@ void VerifyStructSizesCorrect() // FUNCTION: SHH 0x11145d80
 	TTimerManager::PopTimer(__FILE__, __LINE__); \
 	TTimerManager::PopGroup(TIMERCAT_DEBUG)
 static bool s_bD3DOwnedByMain = true; // X360 PDB name; the PC build only sets it in Init
-bool TRndDeviceManager::Init(const TRndDeviceManagerParams& params, TRndWindowManager* pWinMgr, bool useResourceManager) // FUNCTION: SHH 0x111470f0
+bool TRndDeviceManager::Init(const TRndDeviceManagerParams& params, TRndWindowManager* pWinMgr, bool useResourceManager) // FUNCTION: SHH 0x111470f0 // STUB: SHH360 0x82965b18
 {
 	ASSERTMSG(s_bInitialized==FALSE, TString("Renderer was attempted to be initialized more than once"));
 
@@ -474,14 +474,14 @@ bool TRndDeviceManager::Init(const TRndDeviceManagerParams& params, TRndWindowMa
 }
 
 
-void TRndDeviceManager::AddDeadRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x111476d0
+void TRndDeviceManager::AddDeadRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x111476d0 // STUB: SHH360 0x82966278
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_RENDERABLEDEADLIST_PC));
 	s_deadRenderables.Add(pRenderable);
 
 }
 
-void TRndDeviceManager::DeleteDeadRenderables() // FUNCTION: SHH 0x11147740
+void TRndDeviceManager::DeleteDeadRenderables() // FUNCTION: SHH 0x11147740 // STUB: SHH360 0x829662c8
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_RENDERABLEDEADLIST_PC));
 
@@ -537,7 +537,7 @@ static void DeleteDeferredDeadRenderables() // FUNCTION: SHH 0x11147d70 static D
 }
 
 
-void TRndDeviceManager::SetOwnerThread() // FUNCTION: SHH 0x11147870
+void TRndDeviceManager::SetOwnerThread() // FUNCTION: SHH 0x11147870 // STUB: SHH360 0x82964828
 {
 	s_renderThreadID = Threading_GetCurrentThreadId();
 	s_ownerThreadID = Threading_GetCurrentThreadId();
@@ -578,7 +578,7 @@ void TRndDeviceManager::SetOwnerThread() // FUNCTION: SHH 0x11147870
 }
 
 
-bool TRndDeviceManager::BeginFrame() // FUNCTION: SHH 0x111478b0
+bool TRndDeviceManager::BeginFrame() // FUNCTION: SHH 0x111478b0 // STUB: SHH360 0x82966438
 {
 
 
@@ -725,7 +725,7 @@ bool TRndDeviceManager::BeginFrame() // FUNCTION: SHH 0x111478b0
 }
 
 
-void TRndDeviceManager::SetTimeDeltaMs(float currentTimeDeltaMs) // FUNCTION: SHH 0x11147a90
+void TRndDeviceManager::SetTimeDeltaMs(float currentTimeDeltaMs) // FUNCTION: SHH 0x11147a90 // STUB: SHH360 0x829648f0
 {
 	s_currentTimeDeltaMs = currentTimeDeltaMs;
 	s_currentTimeDeltaSecs = currentTimeDeltaMs * 0.001f;
@@ -734,7 +734,7 @@ void TRndDeviceManager::SetTimeDeltaMs(float currentTimeDeltaMs) // FUNCTION: SH
 }
 
 
-void TRndDeviceManager::AddEndFrameCallback(void (*pCallback)()) // FUNCTION: SHH 0x11147b00
+void TRndDeviceManager::AddEndFrameCallback(void (*pCallback)()) // FUNCTION: SHH 0x11147b00 // STUB: SHH360 0x82964930
 {
 
 
@@ -754,7 +754,7 @@ void TRndDeviceManager::AddEndFrameCallback(void (*pCallback)()) // FUNCTION: SH
 	++s_numEndFrameCallbacks;
 }
 
-void TRndDeviceManager::RemoveEndFrameCallback(void (*pCallback)()) // FUNCTION: SHH 0x11147be0
+void TRndDeviceManager::RemoveEndFrameCallback(void (*pCallback)()) // FUNCTION: SHH 0x11147be0 // STUB: SHH360 0x829649f8
 {
 
 
@@ -782,7 +782,7 @@ void TRndDeviceManager::RemoveEndFrameCallback(void (*pCallback)()) // FUNCTION:
 	}
 }
 
-bool TRndDeviceManager::EndFrame() // FUNCTION: SHH 0x11147cd0
+bool TRndDeviceManager::EndFrame() // FUNCTION: SHH 0x11147cd0 // STUB: SHH360 0x82964ae8
 {
 	Mem_PushCategory("UNKNOWN", MEMORYGROUP_RENDERER_SYSTEM);
 	s_bReadyForRendering = false;
@@ -856,7 +856,7 @@ static void SyncRenderThreads() // FUNCTION: SHH 0x11147fe0 static SyncRenderThr
 }
 
 
-bool RenderablesPendingDeletion() // FUNCTION: SHH 0x11147e20
+bool RenderablesPendingDeletion() // FUNCTION: SHH 0x11147e20 // STUB: SHH360 0x82965628
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_RENDERABLEDEADLIST_PC));
 
@@ -873,14 +873,14 @@ bool RenderablesPendingDeletion() // FUNCTION: SHH 0x11147e20
 }
 
 
-void TRndDeviceManager::OnMapLoad() // FUNCTION: SHH 0x11147ef0
+void TRndDeviceManager::OnMapLoad() // FUNCTION: SHH 0x11147ef0 // STUB: SHH360 0x82964c28
 {
 	TRndMoviePlayer::OnMapLoad();
 }
 
 
 
-void TRndDeviceManager::OnMapUnload() // FUNCTION: SHH 0x11147f00
+void TRndDeviceManager::OnMapUnload() // FUNCTION: SHH 0x11147f00 // STUB: SHH360 0x829666c0
 {
 
 	s_bMapUnloading = true;
@@ -954,7 +954,7 @@ void TRndDeviceManager::OnMapUnload() // FUNCTION: SHH 0x11147f00
 }
 
 
-unsigned long XboxRenderThread(void* pData) // FUNCTION: SHH 0x11147ff0
+unsigned long XboxRenderThread(void* pData) // FUNCTION: SHH 0x11147ff0 // STUB: SHH360 0x829657e0
 {
 	s_pThreadSync->Set();
 	return 1;
@@ -1076,7 +1076,7 @@ unsigned long XboxRenderThread(void* pData) // FUNCTION: SHH 0x11147ff0
 
 
 
-unsigned long BinkVideoThread(void* pData) // FUNCTION: SHH 0x11148010
+unsigned long BinkVideoThread(void* pData) // FUNCTION: SHH 0x11148010 // STUB: SHH360 0x82964c30
 {
 	return 1;
 
@@ -1189,7 +1189,7 @@ unsigned long BinkVideoThread(void* pData) // FUNCTION: SHH 0x11148010
 
 
 
-void TRndDeviceManager::ShutdownMovieThread() // FUNCTION: SHH 0x11148020
+void TRndDeviceManager::ShutdownMovieThread() // FUNCTION: SHH 0x11148020 // STUB: SHH360 0x82964e90
 {
 	if (s_pMovieThreadHandle)
 	{
@@ -1262,14 +1262,14 @@ void TRndDeviceManager::ShutdownMovieThread() // FUNCTION: SHH 0x11148020
 
 
 
-void TRndDeviceManager::ShutdownMovieSystem() // FUNCTION: SHH 0x11148080
+void TRndDeviceManager::ShutdownMovieSystem() // FUNCTION: SHH 0x11148080 // STUB: SHH360 0x82964f08
 {
 	ASSERT(s_bMovieThreadActive == FALSE);
 	TRndPlaybackInterface::Shutdown();
 	TRndMoviePlayer::Shutdown();
 }
 
-bool TRndDeviceManager::ShutDown() // FUNCTION: SHH 0x111480d0
+bool TRndDeviceManager::ShutDown() // FUNCTION: SHH 0x111480d0 // STUB: SHH360 0x829667e8
 {
 
 
@@ -1359,7 +1359,7 @@ bool TRndDeviceManager::ShutDown() // FUNCTION: SHH 0x111480d0
 
 
 
-bool TRndDeviceManager::IsActivated() // FUNCTION: SHH 0x11148300
+bool TRndDeviceManager::IsActivated() // FUNCTION: SHH 0x11148300 // STUB: SHH360 0x82964f30
 {
 	return s_bActivated;
 
@@ -1369,7 +1369,7 @@ bool TRndDeviceManager::IsActivated() // FUNCTION: SHH 0x11148300
 }
 
 
-void TRndDeviceManager::GetDisplayResolution(float& width, float& height, TRndCamera* pCamera) // FUNCTION: SHH 0x11148310
+void TRndDeviceManager::GetDisplayResolution(float& width, float& height, TRndCamera* pCamera) // FUNCTION: SHH 0x11148310 // STUB: SHH360 0x82964f38
 {
 	TRectangle viewport;
 
@@ -1388,7 +1388,7 @@ void TRndDeviceManager::GetDisplayResolution(float& width, float& height, TRndCa
 }
 
 
-void TRndDeviceManager::GetCanvasResolution(float& width, float& height, TRndCamera* pCamera) // FUNCTION: SHH 0x111483b0
+void TRndDeviceManager::GetCanvasResolution(float& width, float& height, TRndCamera* pCamera) // FUNCTION: SHH 0x111483b0 // STUB: SHH360 0x82964fe0
 {
 	TRectangle viewport;
 
@@ -1408,7 +1408,7 @@ void TRndDeviceManager::GetCanvasResolution(float& width, float& height, TRndCam
 }
 
 
-void TRndDeviceManager::SetRayTraceCallback(bool (*pCallback)(const TVector&, const TVector&)) // FUNCTION: SHH 0x11148470
+void TRndDeviceManager::SetRayTraceCallback(bool (*pCallback)(const TVector&, const TVector&)) // FUNCTION: SHH 0x11148470 // STUB: SHH360 0x829650a0
 {
 	RayTrace = pCallback;
 }
@@ -1423,7 +1423,7 @@ void TRndDeviceManager::SetRayTraceCallback(bool (*pCallback)(const TVector&, co
 
 
 
-void TRndDeviceManager::SetGammaAdjustment(float adjNeg1To1) // FUNCTION: SHH 0x11148480
+void TRndDeviceManager::SetGammaAdjustment(float adjNeg1To1) // FUNCTION: SHH 0x11148480 // STUB: SHH360 0x829650b0
 {
 	if (adjNeg1To1 < -1.0)
 	{
@@ -1448,7 +1448,7 @@ void TRndDeviceManager::SetGammaAdjustment(float adjNeg1To1) // FUNCTION: SHH 0x
 	s_lastGammaAdjNeg1To1 = adjNeg1To1;
 }
 
-void TRndDeviceManager::GetGammaRamp(TRndGammaRamp& output) // FUNCTION: SHH 0x11148570
+void TRndDeviceManager::GetGammaRamp(TRndGammaRamp& output) // FUNCTION: SHH 0x11148570 // STUB: SHH360 0x82965178
 {
 	output = TRndPlatformDriver::m_lastGammaRamp;
 }
@@ -1666,7 +1666,7 @@ void TRndDeviceManager::GetGammaRamp(TRndGammaRamp& output) // FUNCTION: SHH 0x1
 
 
 
-void TRndDeviceManager::LoadShaders() // FUNCTION: SHH 0x11148590
+void TRndDeviceManager::LoadShaders() // FUNCTION: SHH 0x11148590 // STUB: SHH360 0x82965430
 {
 	TRndDisplayManager::LoadShaders();
 	TRndMaterial_Specular::LoadShaders();
@@ -1715,7 +1715,7 @@ void TRndDeviceManager::LoadShaders() // FUNCTION: SHH 0x11148590
 
 }
 
-void TRndDeviceManager::UnloadShaders() // FUNCTION: SHH 0x11148670
+void TRndDeviceManager::UnloadShaders() // FUNCTION: SHH 0x11148670 // STUB: SHH360 0x829654f8
 {
 	TRndDisplayManager::UnloadShaders();
 	TRndMaterial_Specular::UnloadShaders();
@@ -1764,19 +1764,19 @@ void TRndDeviceManager::UnloadShaders() // FUNCTION: SHH 0x11148670
 
 }
 
-void TRndDeviceManager::LoadStartupShaders() // FUNCTION: SHH 0x11148750
+void TRndDeviceManager::LoadStartupShaders() // FUNCTION: SHH 0x11148750 // STUB: SHH360 0x829655c0
 {
 	TRndMaterial_SingleTexture::LoadShaders();
 }
 
 
-void TRndDeviceManager::UnloadStartupShaders() // FUNCTION: SHH 0x11148760
+void TRndDeviceManager::UnloadStartupShaders() // FUNCTION: SHH 0x11148760 // STUB: SHH360 0x829655c8
 {
 	TRndMaterial_SingleTexture::UnloadShaders();
 }
 
 
-bool TRndDeviceManager::CreateShaderPak() // FUNCTION: SHH 0x11148770
+bool TRndDeviceManager::CreateShaderPak() // FUNCTION: SHH 0x11148770 // STUB: SHH360 0x829655d0
 {
 	return true;
 }

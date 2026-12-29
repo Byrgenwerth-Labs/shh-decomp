@@ -8,7 +8,7 @@
 
 
 
-TSplineHermite::TSplineHermite() // FUNCTION: SHH 0x100f8010
+TSplineHermite::TSplineHermite() // FUNCTION: SHH 0x100f8010 // FUNCTION: SHH360 0x82c3da00
 {
 	m_bUseSplineTime = false;
 	m_bIsLooped = false;
@@ -21,12 +21,12 @@ TSplineHermite::TSplineHermite() // FUNCTION: SHH 0x100f8010
 
 }
 
-TSplineHermite::~TSplineHermite() // FUNCTION: SHH 0x100f8070
+TSplineHermite::~TSplineHermite() // FUNCTION: SHH 0x100f8070 // FUNCTION: SHH360 0x82c3da70
 {
 
 }
 
-int TSplineHermite::AppendKnot(int ntime, float x, float y, float z, float t, float c, float b, bool bLinear) // FUNCTION: SHH 0x100f8f50
+int TSplineHermite::AppendKnot(int ntime, float x, float y, float z, float t, float c, float b, bool bLinear) // FUNCTION: SHH 0x100f8f50 // STUB: SHH360 0x82c3e688
 {
 	int nKnot = TSplineMaster::AppendKnot(ntime, x, y, z);
 
@@ -46,7 +46,7 @@ int TSplineHermite::AppendKnot(int ntime, float x, float y, float z, float t, fl
 	return nKnot;
 }
 
-void TSplineHermite::PrepareHermite(float fTime) // FUNCTION: SHH 0x100f8080
+void TSplineHermite::PrepareHermite(float fTime) // FUNCTION: SHH 0x100f8080 // FUNCTION: SHH360 0x82c3da80
 {
 	m_fTime = fTime;
 	float fTimeSquared = fTime * fTime;
@@ -58,7 +58,7 @@ void TSplineHermite::PrepareHermite(float fTime) // FUNCTION: SHH 0x100f8080
 	m_fHC4 = fTimeCubed - fTimeSquared;
 }
 
-TVector TSplineHermite::Interpolate(int nStartKnot) // FUNCTION: SHH 0x100f8250
+TVector TSplineHermite::Interpolate(int nStartKnot) // FUNCTION: SHH 0x100f8250 // FUNCTION: SHH360 0x82c3db28
 {
 	TVector ret;
 	int nKnots = m_vKnotList.Length();
@@ -165,13 +165,13 @@ TVector TSplineHermite::Interpolate(int nStartKnot) // FUNCTION: SHH 0x100f8250
 	return ret;
 }
 
-TVector TSplineHermite::Interpolate(float fPortion, int nStartKnot) // FUNCTION: SHH 0x100f8d10
+TVector TSplineHermite::Interpolate(float fPortion, int nStartKnot) // FUNCTION: SHH 0x100f8d10 // FUNCTION: SHH360 0x82c3e408
 {
 	PrepareHermite(fPortion);
 	return Interpolate(nStartKnot);
 }
 
-bool TSplineHermite::SetKnotTCB(int nKnot, float t, float c, float b) // FUNCTION: SHH 0x100f8df0
+bool TSplineHermite::SetKnotTCB(int nKnot, float t, float c, float b) // FUNCTION: SHH 0x100f8df0 // STUB: SHH360 0x82c3e480
 {
 
 
@@ -188,7 +188,7 @@ bool TSplineHermite::SetKnotTCB(int nKnot, float t, float c, float b) // FUNCTIO
 	return false;
 }
 
-bool TSplineHermite::SetKnotLinear(int nKnot, bool bLinear) // FUNCTION: SHH 0x100f8e60
+bool TSplineHermite::SetKnotLinear(int nKnot, bool bLinear) // FUNCTION: SHH 0x100f8e60 // STUB: SHH360 0x82c3e530
 {
 
 
@@ -203,7 +203,7 @@ bool TSplineHermite::SetKnotLinear(int nKnot, bool bLinear) // FUNCTION: SHH 0x1
 	return false;
 }
 
-TVector TSplineHermite::GetKnotTCB(int nKnot) // FUNCTION: SHH 0x100f8e90
+TVector TSplineHermite::GetKnotTCB(int nKnot) // FUNCTION: SHH 0x100f8e90 // FUNCTION: SHH360 0x82c3e598
 {
 	TVector ret;
 
@@ -226,7 +226,7 @@ TVector TSplineHermite::GetKnotTCB(int nKnot) // FUNCTION: SHH 0x100f8e90
 	return ret;
 }
 
-bool TSplineHermite::IsKnotLinear(int nKnot) // FUNCTION: SHH 0x100f8f20
+bool TSplineHermite::IsKnotLinear(int nKnot) // FUNCTION: SHH 0x100f8f20 // FUNCTION: SHH360 0x82c3e638
 {
 
 
@@ -246,4 +246,4 @@ bool TSplineHermite::IsKnotLinear(int nKnot) // FUNCTION: SHH 0x100f8f20
 // FUNCTION: SHH 0x100f8240
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x100f8210 ??_GTSplineHermite@@UAEPAXI@Z
+// FUNCTION: SHH 0x100f8210 ??_GTSplineHermite@@UAEPAXI@Z // FUNCTION: SHH360 0x82c3dac8

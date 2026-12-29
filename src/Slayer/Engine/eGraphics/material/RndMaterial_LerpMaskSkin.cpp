@@ -24,7 +24,7 @@ inline TRndColor& TRndVisualHintP_Texture::GetTextureReadMask()
 
 
 
-TRndMaterial_LerpMaskSkin::TRndMaterial_LerpMaskSkin() // FUNCTION: SHH 0x110aaed0
+TRndMaterial_LerpMaskSkin::TRndMaterial_LerpMaskSkin() // FUNCTION: SHH 0x110aaed0 // STUB: SHH360 0x828d0f50
 {
 	m_type = RND_MATERIAL_LERPMASKSKIN;
 	m_subTypeID = 0;
@@ -69,11 +69,11 @@ TRndMaterial_LerpMaskSkin::TRndMaterial_LerpMaskSkin() // FUNCTION: SHH 0x110aae
 
 
 
-TRndMaterial_LerpMaskSkin::~TRndMaterial_LerpMaskSkin() // FUNCTION: SHH 0x110ab2f0
+TRndMaterial_LerpMaskSkin::~TRndMaterial_LerpMaskSkin() // FUNCTION: SHH 0x110ab2f0 // STUB: SHH360 0x828d1090
 {
 }
 
-void TRndMaterial_LerpMaskSkin::LoadShaders() // FUNCTION: SHH 0x110ab310
+void TRndMaterial_LerpMaskSkin::LoadShaders() // FUNCTION: SHH 0x110ab310 // STUB: SHH360 0x828d1cc0
 {
 	LOAD_MASK_MATERIAL_SHADERS("M_LMASKSKIN", "M_LMASKSKIN_S", "M_LMASKSKIN_ZPP");
 }
@@ -87,14 +87,14 @@ void TRndMaterial_LerpMaskSkin::LoadShaders() // FUNCTION: SHH 0x110ab310
 
 
 
-void TRndMaterial_LerpMaskSkin::UnloadShaders() // FUNCTION: SHH 0x110ac140
+void TRndMaterial_LerpMaskSkin::UnloadShaders() // FUNCTION: SHH 0x110ac140 // STUB: SHH360 0x828d10a0
 {
 	UnloadMaterialShaders();
 }
 
 
 
-void TRndMaterial_LerpMaskSkin::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110ac340
+void TRndMaterial_LerpMaskSkin::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110ac340 // STUB: SHH360 0x828d10a8
 {
 
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
@@ -323,7 +323,7 @@ void TRndMaterial_LerpMaskSkin::LoadFromArchive(TArchive& archive, bool ignoreTe
 
 
 
-void TRndMaterial_LerpMaskSkin::Enable() // FUNCTION: SHH 0x110ad0a0
+void TRndMaterial_LerpMaskSkin::Enable() // FUNCTION: SHH 0x110ad0a0 // STUB: SHH360 0x828d1e70
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 	float normalAndParallaxScale0[2];
@@ -402,7 +402,7 @@ void TRndMaterial_LerpMaskSkin::Enable() // FUNCTION: SHH 0x110ad0a0
 	}
 }
 
-void TRndMaterial_LerpMaskSkin::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110adad0
+void TRndMaterial_LerpMaskSkin::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110adad0 // STUB: SHH360 0x828d1618
 {
 	AttachCommonToRenderable(pRenderable);
 }
@@ -410,7 +410,7 @@ void TRndMaterial_LerpMaskSkin::AttachToRenderable(TRndRenderable* pRenderable) 
 
 
 
-void TRndMaterial_LerpMaskSkin::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110adaf0
+void TRndMaterial_LerpMaskSkin::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110adaf0 // STUB: SHH360 0x828d1620
 {
 }
 
@@ -481,7 +481,7 @@ void TRndMaterial_LerpMaskSkin::DetachFromRenderable(TRndRenderable* pRenderable
 
 
 
-inline void TRndMaterial_LerpMaskSkin::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110ae910
+inline void TRndMaterial_LerpMaskSkin::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110ae910 // STUB: SHH360 0x828d3538
 {
 	if (m_pTextures)
 	{
@@ -501,7 +501,7 @@ inline void TRndMaterial_LerpMaskSkin::ProcessVisualHints(TRndRenderable* pRende
 	TRndDriver::SetPixelShaderConstant(124, &shadowAttenuationParams[0].x, 0, 5, 1);
 }
 
-inline void TRndMaterial_LerpMaskSkin::ProcessVisualHintsShadowPass(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b0030
+inline void TRndMaterial_LerpMaskSkin::ProcessVisualHintsShadowPass(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b0030 // STUB: SHH360 0x828d4b60
 {
 	if (m_pTextures)
 	{
@@ -530,7 +530,7 @@ inline void TRndMaterial_LerpMaskSkin::ProcessVisualHintsShadowPass(TRndRenderab
 	TRndDriver::SetPixelShaderConstant(110, &m_textureReadMask.r, 0, 1, 1);
 }
 
-void TRndMaterial_LerpMaskSkin::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110adb00
+void TRndMaterial_LerpMaskSkin::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110adb00 // STUB: SHH360 0x828d5108
 {
 	const TRndRenderableType renderableType = pRenderable->GetRenderableType();
 	const TRndMode mode = TRndDriver::GetRenderMode();
@@ -569,7 +569,7 @@ void TRndMaterial_LerpMaskSkin::Render(TRndRenderable* pRenderable) // FUNCTION:
 	m_textureReadMaskWasHinted = false;
 }
 
-// FUNCTION: SHH 0x110ae8d0 ??_ETRndMaterial_LerpMaskSkin@@UAEPAXI@Z
+// FUNCTION: SHH 0x110ae8d0 ??_ETRndMaterial_LerpMaskSkin@@UAEPAXI@Z // STUB: SHH360 0x828d1c60
 // FUNCTION: SHH 0x110ab5b0 static LoadMaterialShaders
 // FUNCTION: SHH 0x110ac150 static UnloadMaterialShaders
 // FUNCTION: SHH 0x110adc60 static SetMaterialShaders

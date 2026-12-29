@@ -11,7 +11,7 @@ struct TUISilentHillScriptInterface;
 
 struct ISilentHillUIManager : public _UI::IUIManager
 {
-	INSTANCE_DECLARE(ISilentHillUIManager, IUIManager, false) // FUNCTION: SHH 0x10d56720 // FUNCTION: SHH 0x10d56750 // FUNCTION: SHH 0x10d567f0 // FUNCTION: SHH 0x10d56820 // FUNCTION: SHH 0x10d56840
+	INSTANCE_DECLARE(ISilentHillUIManager, IUIManager, false) // FUNCTION: SHH 0x10d56720 // FUNCTION: SHH 0x10d56750 // FUNCTION: SHH 0x10d567f0 // FUNCTION: SHH 0x10d56820 // FUNCTION: SHH 0x10d56840 // FUNCTION: SHH360 0x82a98e90 // FUNCTION: SHH360 0x82a98ec8 // FUNCTION: SHH360 0x82a98f58 // FUNCTION: SHH360 0x82a97810 // FUNCTION: SHH360 0x82a97820
 	ISilentHillUIManager();
 	virtual ~ISilentHillUIManager();
 	virtual void PreCache();
@@ -48,7 +48,7 @@ private:
 
 struct ISilentHillShellManager : public _UI::IUIManager
 {
-	INSTANCE_DECLARE(ISilentHillShellManager, IUIManager, false) // FUNCTION: SHH 0x10d56890 // FUNCTION: SHH 0x10d568c0 // FUNCTION: SHH 0x10d56960 // FUNCTION: SHH 0x10d56990 // FUNCTION: SHH 0x10d569b0
+	INSTANCE_DECLARE(ISilentHillShellManager, IUIManager, false) // FUNCTION: SHH 0x10d56890 // FUNCTION: SHH 0x10d568c0 // FUNCTION: SHH 0x10d56960 // FUNCTION: SHH 0x10d56990 // FUNCTION: SHH 0x10d569b0 // FUNCTION: SHH360 0x82a98fc8 // FUNCTION: SHH360 0x82a99000 // FUNCTION: SHH360 0x82a99090 // FUNCTION: SHH360 0x82a97f48 // FUNCTION: SHH360 0x82a97f58
 	ISilentHillShellManager();
 	virtual ~ISilentHillShellManager();
 	virtual void PreCache();
@@ -62,7 +62,7 @@ struct ISilentHillShellManager : public _UI::IUIManager
 	virtual _UI::TUIController* ConstructCustomControllers(TXMLPropertyFormatter& f, const char* name, _UI::TUIController* pParent, _UI::TUIScreen* pScreen, bool bSerialize);
 	virtual _UI::TUIScreenItem* ConstructCustomScreenItems(TXMLPropertyFormatter& f, const char* name, _UI::TUIScreenItem* pParent, _UI::TUIScreen* pScreen, bool bSerialize);
 	_UI::TUISilentHillScriptInterface* GetSilentHillUIScript() const;
-	virtual bool IsShell() const { return true; } // FUNCTION: SHH 0x10d569c0
+	virtual bool IsShell() const { return true; } // FUNCTION: SHH 0x10d569c0 // FUNCTION: SHH360 0x82a97f60
 protected:
 	virtual _UI::TUIScriptInterface* CreateScriptInterface();
 	const char* GetSilentHillXMLFileName();
@@ -76,7 +76,7 @@ struct TUISilentHillLoadingScreenScriptInterface;
 
 struct ISilentHillLoadingScreenManager : public ILoadingScreenManager
 {
-	INSTANCE_DECLARE(ISilentHillLoadingScreenManager, ILoadingScreenManager, false) // FUNCTION: SHH 0x10d56a10 // FUNCTION: SHH 0x10d56a40 // FUNCTION: SHH 0x10d56ae0 // FUNCTION: SHH 0x10d56b10 // FUNCTION: SHH 0x10d56b30
+	INSTANCE_DECLARE(ISilentHillLoadingScreenManager, ILoadingScreenManager, false) // FUNCTION: SHH 0x10d56a10 // FUNCTION: SHH 0x10d56a40 // FUNCTION: SHH 0x10d56ae0 // FUNCTION: SHH 0x10d56b10 // FUNCTION: SHH 0x10d56b30 // FUNCTION: SHH360 0x82a99100 // FUNCTION: SHH360 0x82a99138 // FUNCTION: SHH360 0x82a991c8 // FUNCTION: SHH360 0x82a98658 // FUNCTION: SHH360 0x82a98668
 	ISilentHillLoadingScreenManager();
 	virtual ~ISilentHillLoadingScreenManager();
 	TUISilentHillLoadingScreenScriptInterface* GetSilentHillLoadingScreenScript() const;

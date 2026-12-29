@@ -32,7 +32,7 @@
 
 
 
-bool TAISensorMeleeTargetStatus::UpdateSensor() // FUNCTION: SHH 0x106919e0
+bool TAISensorMeleeTargetStatus::UpdateSensor() // FUNCTION: SHH 0x106919e0 // STUB: SHH360 0x8263a108
 {
 	if (!Parent::UpdateSensor())
 	{
@@ -247,7 +247,7 @@ bool TAISensorMeleeTargetStatus::UpdateSensor() // FUNCTION: SHH 0x106919e0
 
 }
 
-bool TAISensorMeleeTargetStatus::CharacterIsDown(ICharacter* pCharacter) // FUNCTION: SHH 0x10691db0
+bool TAISensorMeleeTargetStatus::CharacterIsDown(ICharacter* pCharacter) // FUNCTION: SHH 0x10691db0 // STUB: SHH360 0x82639fd0
 {
 	if (!pCharacter)
 		return false;

@@ -15,7 +15,7 @@
 
 
 
-TSaxNode::TSaxNode(const TXMLLeafData* pData, const TSaxNameAttribMap* pAttribute) // FUNCTION: SHH 0x100fa620
+TSaxNode::TSaxNode(const TXMLLeafData* pData, const TSaxNameAttribMap* pAttribute) // FUNCTION: SHH 0x100fa620 // FUNCTION: SHH360 0x827dc2a8
 	: m_pData(pData), m_pAttributes(pAttribute)
 {
 	ASSERTMSG(m_pData != NULL, "TSaxNode: TXMLLeafData is NULL");

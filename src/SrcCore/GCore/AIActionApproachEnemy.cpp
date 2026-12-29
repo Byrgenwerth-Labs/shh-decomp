@@ -33,12 +33,12 @@
 
 
 
-TAIActionApproachEnemy::TAIActionApproachEnemy() // FUNCTION: SHH 0x106760c0
+TAIActionApproachEnemy::TAIActionApproachEnemy() // FUNCTION: SHH 0x106760c0 // FUNCTION: SHH360 0x826274f0
 {
 
 }
 
-TAIActionApproachEnemy::~TAIActionApproachEnemy() // FUNCTION: SHH 0x106760e0
+TAIActionApproachEnemy::~TAIActionApproachEnemy() // FUNCTION: SHH 0x106760e0 // FUNCTION: SHH360 0x82627540
 {
 
 }
@@ -52,7 +52,7 @@ TAIActionApproachEnemy::~TAIActionApproachEnemy() // FUNCTION: SHH 0x106760e0
 
 
 
-void TAIActionApproachEnemy::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10676100
+void TAIActionApproachEnemy::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10676100 // FUNCTION: SHH360 0x82627550
 {
 	Parent::InitAction(pActionRecord);
 
@@ -81,7 +81,7 @@ void TAIActionApproachEnemy::InitAction(TAIDB_ActionRecord* pActionRecord) // FU
 
 
 
-void TAIActionApproachEnemy::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10676140
+void TAIActionApproachEnemy::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10676140 // STUB: SHH360 0x826275b0
 {
 	pAI->UpdateStalkTarget(pAI->GetBrain()->Get_TargetObject());
 
@@ -116,7 +116,7 @@ void TAIActionApproachEnemy::ActivateAction(TAI* pAI, TAIWorldState& worldState)
 
 
 
-bool TAIActionApproachEnemy::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10676230
+bool TAIActionApproachEnemy::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10676230 // FUNCTION: SHH360 0x82627668
 {
 	if (!Parent::ValidateContextPreconditions(pAI, worldStateGoal, bIsPlanning))
 		return false;
@@ -206,7 +206,7 @@ bool TAIActionApproachEnemy::ValidateContextPreconditions(TAI* pAI, TAIWorldStat
 
 
 
-bool TAIActionApproachEnemy::TargetInMeleeRange(TAI* pAI) // FUNCTION: SHH 0x10676370
+bool TAIActionApproachEnemy::TargetInMeleeRange(TAI* pAI) // FUNCTION: SHH 0x10676370 // STUB: SHH360 0x82627768
 {
 
 	float fRange = pAI->GetCharacter()->GetPrimaryBoundRadius() * 2.0f;
@@ -236,7 +236,7 @@ bool TAIActionApproachEnemy::TargetInMeleeRange(TAI* pAI) // FUNCTION: SHH 0x106
 
 
 
-bool TAIActionApproachEnemy::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10676440
+bool TAIActionApproachEnemy::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10676440 // FUNCTION: SHH360 0x82627810
 {
 	if (!Parent::ValidateAction(pAI))
 	{
@@ -283,7 +283,7 @@ bool TAIActionApproachEnemy::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067644
 
 
 
-bool TAIActionApproachEnemy::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10676510
+bool TAIActionApproachEnemy::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10676510 // FUNCTION: SHH360 0x826278d8
 {
 	TAIStateBase* pState = pAI->GetActiveState(STATE_Goto);
 	if (pState && pState->GetStatus() == STATESTATUS_Complete)
@@ -305,7 +305,7 @@ bool TAIActionApproachEnemy::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10676
 
 
 
-void TAIActionApproachEnemy::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10676550
+void TAIActionApproachEnemy::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10676550 // FUNCTION: SHH360 0x82627920
 {
 	Parent::DeactivateAction(pAI);
 
@@ -318,13 +318,13 @@ void TAIActionApproachEnemy::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10676
 
 }
 
-void TAIActionApproachEnemy::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x10676580
+void TAIActionApproachEnemy::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x10676580 // FUNCTION: SHH360 0x82627960
 {
 	Parent::DebugText(debugText, pAI);
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10676730 ??_ETAIActionApproachEnemy@@UAEPAXI@Z
-// FUNCTION: SHH 0x106766e0 ?FailActionProbability@TAIActionBase@@UAEXPAUTAI@@@Z
-// FUNCTION: SHH 0x106766f0 ?SetDynPlanWSPreconditions@TAIActionBase@@UAEXPAUTAI@@AAUTAIWorldState@@@Z
-// FUNCTION: SHH 0x10676720 ?ApplyContextEffect@TAIActionBase@@UAEXPAUTAI@@PAUTAIWorldState@@1@Z
+// FUNCTION: SHH 0x10676730 ??_ETAIActionApproachEnemy@@UAEPAXI@Z // FUNCTION: SHH360 0x82627978
+// FUNCTION: SHH 0x106766e0 ?FailActionProbability@TAIActionBase@@UAEXPAUTAI@@@Z // FUNCTION: SHH360 0x82627530
+// FUNCTION: SHH 0x106766f0 ?SetDynPlanWSPreconditions@TAIActionBase@@UAEXPAUTAI@@AAUTAIWorldState@@@Z // FUNCTION: SHH360 0x82627968
+// FUNCTION: SHH 0x10676720 ?ApplyContextEffect@TAIActionBase@@UAEXPAUTAI@@PAUTAIWorldState@@1@Z // FUNCTION: SHH360 0x82627538

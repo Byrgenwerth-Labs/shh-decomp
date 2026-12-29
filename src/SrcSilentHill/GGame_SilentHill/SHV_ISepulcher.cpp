@@ -37,14 +37,14 @@ struct TRTTI;
 
 
 
-ISepulcher::ISepulcher() : m_idGlass(0), m_pGlassAttack(0), m_nGlassAttackBlend(4), m_nGlassAttackSkip(4) // FUNCTION: SHH 0x10cd73b0
+ISepulcher::ISepulcher() : m_idGlass(0), m_pGlassAttack(0), m_nGlassAttackBlend(4), m_nGlassAttackSkip(4) // FUNCTION: SHH 0x10cd73b0 // STUB: SHH360 0x82a409d8
 {
 	pBaseInformation = &Info_Sepulcher;
 }
 
 
 
-void ISepulcher::InitInLevel() // FUNCTION: SHH 0x10cd7470
+void ISepulcher::InitInLevel() // FUNCTION: SHH 0x10cd7470 // STUB: SHH360 0x82a3f808
 {
 	ICharacterSilentHill::InitInLevel();
 
@@ -55,7 +55,7 @@ void ISepulcher::InitInLevel() // FUNCTION: SHH 0x10cd7470
 
 
 
-bool ISepulcher::Init() // FUNCTION: SHH 0x10cd74d0
+bool ISepulcher::Init() // FUNCTION: SHH 0x10cd74d0 // FUNCTION: SHH360 0x82a3f860
 {
 	if (ICharacterSilentHill::Init())
 		return true;
@@ -67,7 +67,7 @@ bool ISepulcher::Init() // FUNCTION: SHH 0x10cd74d0
 
 
 
-void ISepulcher::PreCache() // FUNCTION: SHH 0x10cd74f0
+void ISepulcher::PreCache() // FUNCTION: SHH 0x10cd74f0 // STUB: SHH360 0x82a3fce8
 {
 	ICharacter::PreCache();
 
@@ -81,7 +81,7 @@ void ISepulcher::PreCache() // FUNCTION: SHH 0x10cd74f0
 
 
 
-void ISepulcher::Prop_Serialize() // FUNCTION: SHH 0x10cd7590
+void ISepulcher::Prop_Serialize() // FUNCTION: SHH 0x10cd7590 // STUB: SHH360 0x82a40d30
 {
 	ICharacterSilentHill::Prop_Serialize();
 
@@ -92,7 +92,7 @@ void ISepulcher::Prop_Serialize() // FUNCTION: SHH 0x10cd7590
 
 
 
-void ISepulcher::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10cd76c0
+void ISepulcher::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10cd76c0 // STUB: SHH360 0x82a3fe60
 {
 	ICharacterSilentHill::Tick(params);
 
@@ -141,7 +141,7 @@ void ISepulcher::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10cd76c0
 
 
 
-void ISepulcher::Health_Change(float delta, bool overrideGodMode, IObject* pAttacker) // FUNCTION: SHH 0x10cd7900
+void ISepulcher::Health_Change(float delta, bool overrideGodMode, IObject* pAttacker) // FUNCTION: SHH 0x10cd7900 // FUNCTION: SHH360 0x82a3f898
 {
 
 	if (m_health.current + delta > 0.0)
@@ -156,7 +156,7 @@ void ISepulcher::Health_Change(float delta, bool overrideGodMode, IObject* pAtta
 
 
 
-void ISepulcher::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x10cd79b0
+void ISepulcher::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x10cd79b0 // STUB: SHH360 0x82a40050
 {
 	if (m_idGlass)
 	{
@@ -174,7 +174,7 @@ void ISepulcher::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x10cd79b0
 
 
 
-bool ISepulcher::QueueGlassAttack(scripting::TSequence* pAttack, int blend, int skip) // FUNCTION: SHH 0x10cd7a20
+bool ISepulcher::QueueGlassAttack(scripting::TSequence* pAttack, int blend, int skip) // FUNCTION: SHH 0x10cd7a20 // STUB: SHH360 0x82a3f918
 {
 	if (m_pGlassAttack == 0)
 	{
@@ -190,14 +190,14 @@ bool ISepulcher::QueueGlassAttack(scripting::TSequence* pAttack, int blend, int 
 
 
 
-void ISepulcher::UnqueueGlassAttack() // FUNCTION: SHH 0x10cd7a70
+void ISepulcher::UnqueueGlassAttack() // FUNCTION: SHH 0x10cd7a70 // STUB: SHH360 0x82a3f948
 {
 	m_pGlassAttack = 0;
 }
 
 
 
-bool ISepulcher::DoGlassAttack(TBossGlass* pGlass, float radius, int targetID) // FUNCTION: SHH 0x10cd7a90
+bool ISepulcher::DoGlassAttack(TBossGlass* pGlass, float radius, int targetID) // FUNCTION: SHH 0x10cd7a90 // STUB: SHH360 0x82a400c0
 {
 	if (pGlass)
 	{
@@ -228,7 +228,7 @@ bool ISepulcher::DoGlassAttack(TBossGlass* pGlass, float radius, int targetID) /
 
 
 
-bool ISepulcher::SpawnGlassAttack(const TVector& location, float radius, int targetID) // FUNCTION: SHH 0x10cd7c70
+bool ISepulcher::SpawnGlassAttack(const TVector& location, float radius, int targetID) // FUNCTION: SHH 0x10cd7c70 // STUB: SHH360 0x82a40298
 {
 
 
@@ -273,7 +273,7 @@ bool ISepulcher::SpawnGlassAttack(const TVector& location, float radius, int tar
 
 
 
-void ISepulcher::Kill() // FUNCTION: SHH 0x10cd7eb0
+void ISepulcher::Kill() // FUNCTION: SHH 0x10cd7eb0 // FUNCTION: SHH360 0x82a3f958
 {
 	TEventParams_Die params;
 
@@ -293,14 +293,14 @@ void ISepulcher::Kill() // FUNCTION: SHH 0x10cd7eb0
 
 
 
-IMeatsack::IMeatsack() : m_sepulcherID(0) // FUNCTION: SHH 0x10cd7f00
+IMeatsack::IMeatsack() : m_sepulcherID(0) // FUNCTION: SHH 0x10cd7f00 // STUB: SHH360 0x82a3f9c0
 {
 	pBaseInformation = &Info_Meatsack;
 }
 
 
 
-void IMeatsack::InitInLevel() // FUNCTION: SHH 0x10cd7f40
+void IMeatsack::InitInLevel() // FUNCTION: SHH 0x10cd7f40 // STUB: SHH360 0x82a40718
 {
 	ICharacterSilentHill::InitInLevel();
 
@@ -318,7 +318,7 @@ void IMeatsack::InitInLevel() // FUNCTION: SHH 0x10cd7f40
 
 
 
-bool IMeatsack::Reaction_Call(const TEventParams_Bump* params, TAttackCollision& data, scripting::TSequence** ppSequence) // FUNCTION: SHH 0x10cd80d0
+bool IMeatsack::Reaction_Call(const TEventParams_Bump* params, TAttackCollision& data, scripting::TSequence** ppSequence) // FUNCTION: SHH 0x10cd80d0 // STUB: SHH360 0x82a40490
 {
 	ASSERTMSG(TGO::GetObject(m_sepulcherID) != NULL, "Out of Sepulchers!");
 	bool success = false;
@@ -356,22 +356,22 @@ bool IMeatsack::Reaction_Call(const TEventParams_Bump* params, TAttackCollision&
 	return success;
 }
 
-// FUNCTION: SHH 0x10cd8a40 ??_GISepulcher@@UAEPAXI@Z
-// FUNCTION: SHH 0x10cd8a80 ??1ISepulcher@@UAE@XZ
-// FUNCTION: SHH 0x10cd8b20 ??1TBossGlass@@UAE@XZ
-// FUNCTION: SHH 0x10cd8d20 ??_GIMeatsack@@UAEPAXI@Z
+// FUNCTION: SHH 0x10cd8a40 ??_GISepulcher@@UAEPAXI@Z // STUB: SHH360 0x82a40cc0
+// FUNCTION: SHH 0x10cd8a80 ??1ISepulcher@@UAE@XZ // STUB: SHH360 0x82a40bc8
+// FUNCTION: SHH 0x10cd8b20 ??1TBossGlass@@UAE@XZ // FUNCTION: SHH360 0x82a3f890
+// FUNCTION: SHH 0x10cd8d20 ??_GIMeatsack@@UAEPAXI@Z // FUNCTION: SHH360 0x82a3fd50
 
-// FUNCTION: SHH 0x10cd8d60 ??0?$TArray@U?$IInstancePtr@UIParticleSynthEffect@@@@@@QAE@XZ
+// FUNCTION: SHH 0x10cd8d60 ??0?$TArray@U?$IInstancePtr@UIParticleSynthEffect@@@@@@QAE@XZ // FUNCTION: SHH360 0x82a3fa40
 template TArray<IInstancePtr<IParticleSynthEffect> >::TArray();
-// FUNCTION: SHH 0x10cd8de0 ??1?$TArray@U?$IInstancePtr@UIParticleSynthEffect@@@@@@UAE@XZ
+// FUNCTION: SHH 0x10cd8de0 ??1?$TArray@U?$IInstancePtr@UIParticleSynthEffect@@@@@@UAE@XZ // FUNCTION: SHH360 0x82a408a8
 template TArray<IInstancePtr<IParticleSynthEffect> >::~TArray();
-// FUNCTION: SHH 0x10cd8f10 ?OnHeapSwitch@?$TArray@U?$IInstancePtr@UIParticleSynthEffect@@@@@@UAEXXZ
+// FUNCTION: SHH 0x10cd8f10 ?OnHeapSwitch@?$TArray@U?$IInstancePtr@UIParticleSynthEffect@@@@@@UAEXXZ // FUNCTION: SHH360 0x82a3fa98
 template void TArray<IInstancePtr<IParticleSynthEffect> >::OnHeapSwitch();
-// FUNCTION: SHH 0x10cd8f50 ?OnHeapReset@?$TArray@U?$IInstancePtr@UIParticleSynthEffect@@@@@@UAEXXZ
+// FUNCTION: SHH 0x10cd8f50 ?OnHeapReset@?$TArray@U?$IInstancePtr@UIParticleSynthEffect@@@@@@UAEXXZ // FUNCTION: SHH360 0x82a40920
 template void TArray<IInstancePtr<IParticleSynthEffect> >::OnHeapReset();
-// FUNCTION: SHH 0x10cd91c0 ?At@?$TArray@U?$IInstancePtr@UIParticleSynthEffect@@@@@@QAEAAU?$IInstancePtr@UIParticleSynthEffect@@@@H@Z
+// FUNCTION: SHH 0x10cd91c0 ?At@?$TArray@U?$IInstancePtr@UIParticleSynthEffect@@@@@@QAEAAU?$IInstancePtr@UIParticleSynthEffect@@@@H@Z // FUNCTION: SHH360 0x82a3fae0
 template IInstancePtr<IParticleSynthEffect>& TArray<IInstancePtr<IParticleSynthEffect> >::At(int);
-// FUNCTION: SHH 0x10cd9180 ??_G?$TArray@U?$IInstancePtr@UIParticleSynthEffect@@@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10cd9110 ??$rtti_cast@UTBossGlass@@@@YAPAUTBossGlass@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10cd9180 ??_G?$TArray@U?$IInstancePtr@UIParticleSynthEffect@@@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82a40988
+// FUNCTION: SHH 0x10cd9110 ??$rtti_cast@UTBossGlass@@@@YAPAUTBossGlass@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82a3fda8
 template TBossGlass* rtti_cast<TBossGlass>(TRTTI*);
-// FUNCTION: SHH 0x10cd9050 ??$Prop_AddInstPtrList@UIParticleSynthEffect@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UIParticleSynthEffect@@@@@@FG@Z
+// FUNCTION: SHH 0x10cd9050 ??$Prop_AddInstPtrList@UIParticleSynthEffect@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UIParticleSynthEffect@@@@@@FG@Z // FUNCTION: SHH360 0x82a40c10

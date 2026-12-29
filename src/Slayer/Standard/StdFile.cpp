@@ -33,7 +33,7 @@ namespace
 
 
 
-void SwapEndian(void* pAddress, int nByte) // FUNCTION: SHH 0x100a8170
+void SwapEndian(void* pAddress, int nByte) // FUNCTION: SHH 0x100a8170 // FUNCTION: SHH360 0x827d05a0
 {
 	ASSERT(nByte > 1 && ((nByte & 1) == 0));
 
@@ -51,7 +51,7 @@ void SwapEndian(void* pAddress, int nByte) // FUNCTION: SHH 0x100a8170
 
 
 
-TArchiveReadFile::TArchiveReadFile(const TStdFileHandle* const& fileHandle, bool bReset) // FUNCTION: SHH 0x100aae50
+TArchiveReadFile::TArchiveReadFile(const TStdFileHandle* const& fileHandle, bool bReset) // FUNCTION: SHH 0x100aae50 // FUNCTION: SHH360 0x827d2be0
 {
 	m_fileHandle = fileHandle;
 
@@ -82,7 +82,7 @@ TArchiveReadFile::TArchiveReadFile(const TStdFileHandle* const& fileHandle, bool
 
 
 
-TArchiveReadFile::~TArchiveReadFile() // FUNCTION: SHH 0x100ac290
+TArchiveReadFile::~TArchiveReadFile() // FUNCTION: SHH 0x100ac290 // FUNCTION: SHH360 0x827d3dd0
 {
 	if (aPosList.Length())
 		SizePop();
@@ -95,18 +95,18 @@ TArchiveReadFile::~TArchiveReadFile() // FUNCTION: SHH 0x100ac290
 
 
 
-const char* TArchiveReadFile::GetName() // FUNCTION: SHH 0x100a81e0
+const char* TArchiveReadFile::GetName() // FUNCTION: SHH 0x100a81e0 // FUNCTION: SHH360 0x827d0630
 {
 	if (m_fakeName.IsEmpty())
 		return StdFile::GetFilePath(m_fileHandle);
 	return *m_fakeName;
 }
 
-bool TArchiveReadFile::IsReading() // FUNCTION: SHH 0x100a8220
+bool TArchiveReadFile::IsReading() // FUNCTION: SHH 0x100a8220 // FUNCTION: SHH360 0x827d06a8
 {
 	return true;
 }
-TArchive& TArchiveReadFile::operator<<(bool& v) // FUNCTION: SHH 0x100a8230
+TArchive& TArchiveReadFile::operator<<(bool& v) // FUNCTION: SHH 0x100a8230 // FUNCTION: SHH360 0x827d06b0
 {
 	if (version >= BOOL_BYTE_VERSION && version != static_cast<unsigned int>(-1))
 	{
@@ -121,7 +121,7 @@ TArchive& TArchiveReadFile::operator<<(bool& v) // FUNCTION: SHH 0x100a8230
 
 	return *this;
 }
-TArchive& TArchiveReadFile::operator<<(int& v) // FUNCTION: SHH 0x100a82a0
+TArchive& TArchiveReadFile::operator<<(int& v) // FUNCTION: SHH 0x100a82a0 // STUB: SHH360 0x827d0750
 {
 	Serialize(&v, sizeof(v));
 
@@ -129,7 +129,7 @@ TArchive& TArchiveReadFile::operator<<(int& v) // FUNCTION: SHH 0x100a82a0
 		SwapEndian(v);
 	return *this;
 }
-TArchive& TArchiveReadFile::operator<<(unsigned int& v) // FUNCTION: SHH 0x100a82f0
+TArchive& TArchiveReadFile::operator<<(unsigned int& v) // FUNCTION: SHH 0x100a82f0 // STUB: SHH360 0x827d07c8
 {
 	Serialize(&v, sizeof(v));
 
@@ -137,27 +137,19 @@ TArchive& TArchiveReadFile::operator<<(unsigned int& v) // FUNCTION: SHH 0x100a8
 		SwapEndian(v);
 	return *this;
 }
-TArchive& TArchiveReadFile::operator<<(char& v) // FUNCTION: SHH 0x100a8340
+TArchive& TArchiveReadFile::operator<<(char& v) // FUNCTION: SHH 0x100a8340 // FUNCTION: SHH360 0x827d0840
 {
 	Serialize(&v, sizeof(v));
 
 	return *this;
 }
-TArchive& TArchiveReadFile::operator<<(unsigned char& v) // FUNCTION: SHH 0x100a8360
+TArchive& TArchiveReadFile::operator<<(unsigned char& v) // FUNCTION: SHH 0x100a8360 // FUNCTION: SHH360 0x827d0880
 {
 	Serialize(&v, sizeof(v));
 
 	return *this;
 }
-TArchive& TArchiveReadFile::operator<<(short& v) // FUNCTION: SHH 0x100a8380
-{
-	Serialize(&v, sizeof(v));
-
-	if (m_requiresEndianSwap)
-		SwapEndian2(&v);
-	return *this;
-}
-TArchive& TArchiveReadFile::operator<<(unsigned short& v) // FUNCTION: SHH 0x100a83c0
+TArchive& TArchiveReadFile::operator<<(short& v) // FUNCTION: SHH 0x100a8380 // FUNCTION: SHH360 0x827d08c0
 {
 	Serialize(&v, sizeof(v));
 
@@ -165,7 +157,15 @@ TArchive& TArchiveReadFile::operator<<(unsigned short& v) // FUNCTION: SHH 0x100
 		SwapEndian2(&v);
 	return *this;
 }
-TArchive& TArchiveReadFile::operator<<(float& v) // FUNCTION: SHH 0x100a8400
+TArchive& TArchiveReadFile::operator<<(unsigned short& v) // FUNCTION: SHH 0x100a83c0 // FUNCTION: SHH360 0x827d0928
+{
+	Serialize(&v, sizeof(v));
+
+	if (m_requiresEndianSwap)
+		SwapEndian2(&v);
+	return *this;
+}
+TArchive& TArchiveReadFile::operator<<(float& v) // FUNCTION: SHH 0x100a8400 // STUB: SHH360 0x827d0990
 {
 	Serialize(&v, sizeof(v));
 
@@ -173,7 +173,7 @@ TArchive& TArchiveReadFile::operator<<(float& v) // FUNCTION: SHH 0x100a8400
 		SwapEndian4(&v);
 	return *this;
 }
-TArchive& TArchiveReadFile::operator<<(double& v) // FUNCTION: SHH 0x100a8450
+TArchive& TArchiveReadFile::operator<<(double& v) // FUNCTION: SHH 0x100a8450 // FUNCTION: SHH360 0x827d0a08
 {
 	Serialize(&v, sizeof(v));
 
@@ -181,14 +181,14 @@ TArchive& TArchiveReadFile::operator<<(double& v) // FUNCTION: SHH 0x100a8450
 		SwapEndian(&v, sizeof(v));
 	return *this;
 }
-TArchive& TArchiveReadFile::operator<<(unsigned __int64& v) // FUNCTION: SHH 0x100a84a0
+TArchive& TArchiveReadFile::operator<<(unsigned __int64& v) // FUNCTION: SHH 0x100a84a0 // FUNCTION: SHH360 0x827d0a88
 {
 	Serialize(&v, sizeof(v));
 
 	return *this;
 }
 
-TArchive& TArchiveReadFile::operator<<(char*& v) // FUNCTION: SHH 0x100a84c0
+TArchive& TArchiveReadFile::operator<<(char*& v) // FUNCTION: SHH 0x100a84c0 // FUNCTION: SHH360 0x827d0ac8
 {
 	Serialize(v, StrLen(v));
 
@@ -196,7 +196,7 @@ TArchive& TArchiveReadFile::operator<<(char*& v) // FUNCTION: SHH 0x100a84c0
 }
 
 
-void TArchiveReadFile::SetSerializeTimeConstraint(float Duration, TConstraintTime* pConstraintTime) // FUNCTION: SHH 0x100a8500
+void TArchiveReadFile::SetSerializeTimeConstraint(float Duration, TConstraintTime* pConstraintTime) // FUNCTION: SHH 0x100a8500 // FUNCTION: SHH360 0x827d0b10
 {
 	m_pConstraintTime = pConstraintTime;
 
@@ -206,7 +206,7 @@ void TArchiveReadFile::SetSerializeTimeConstraint(float Duration, TConstraintTim
 
 
 
-void TArchiveReadFile::SetSerializeBufferConstraint(void* pBuffer, unsigned int FileSize, unsigned int BufferSize, TConstraintBuffer* pConstraintFixedBuffer) // FUNCTION: SHH 0x100a8540
+void TArchiveReadFile::SetSerializeBufferConstraint(void* pBuffer, unsigned int FileSize, unsigned int BufferSize, TConstraintBuffer* pConstraintFixedBuffer) // FUNCTION: SHH 0x100a8540 // FUNCTION: SHH360 0x827d0b50
 {
 	m_pConstraintBuffer = pConstraintFixedBuffer;
 	m_pConstraintBuffer->pBuffer = pBuffer;
@@ -219,7 +219,7 @@ void TArchiveReadFile::SetSerializeBufferConstraint(void* pBuffer, unsigned int 
 }
 
 
-void TArchiveReadFile::ConstrainSerializeToBuffer(void* pOutputBuffer, int bytesToRead, TConstraintBuffer& Stream) // FUNCTION: SHH 0x100a9c70
+void TArchiveReadFile::ConstrainSerializeToBuffer(void* pOutputBuffer, int bytesToRead, TConstraintBuffer& Stream) // FUNCTION: SHH 0x100a9c70 // STUB: SHH360 0x827d1df8
 {
 	if (bytesToRead <= 0)
 		return;
@@ -282,7 +282,7 @@ void TArchiveReadFile::ConstrainSerializeToBuffer(void* pOutputBuffer, int bytes
 	}
 }
 
-void TArchiveReadFile::ConstrainSerializeToTime(TConstraintTime& Time) // FUNCTION: SHH 0x100a85b0
+void TArchiveReadFile::ConstrainSerializeToTime(TConstraintTime& Time) // FUNCTION: SHH 0x100a85b0 // STUB: SHH360 0x827d0b90
 {
 	const float elapsed = TTimerManager::GetClocksDeltaAndConvertMs(Time.startMark) / 1000.0;
 	if (elapsed > Time.duration)
@@ -295,7 +295,7 @@ void TArchiveReadFile::ConstrainSerializeToTime(TConstraintTime& Time) // FUNCTI
 
 
 
-void TArchiveReadFile::Serialize(void* pBuffer, int len) // FUNCTION: SHH 0x100a9eb0
+void TArchiveReadFile::Serialize(void* pBuffer, int len) // FUNCTION: SHH 0x100a9eb0 // FUNCTION: SHH360 0x827d1fd8
 {
 	if (m_pConstraintBuffer)
 	{
@@ -382,7 +382,7 @@ void TArchiveReadFile::Serialize(void* pBuffer, int len) // FUNCTION: SHH 0x100a
 
 
 
-bool TArchiveReadFile::Tag(const char* value) // FUNCTION: SHH 0x100a8610
+bool TArchiveReadFile::Tag(const char* value) // FUNCTION: SHH 0x100a8610 // STUB: SHH360 0x827d0bf0
 {
 	bool bResult = false;
 	unsigned int previous = Pos();
@@ -430,16 +430,16 @@ bool TArchiveReadFile::Tag(const char* value) // FUNCTION: SHH 0x100a8610
 }
 
 
-void TArchiveReadFile::LabelBegin(const char* value) // FUNCTION: SHH 0x100a87e0
+void TArchiveReadFile::LabelBegin(const char* value) // FUNCTION: SHH 0x100a87e0 // FUNCTION: SHH360 0x827d0d98
 {
 }
-void TArchiveReadFile::LabelEnd() // FUNCTION: SHH 0x100a87f0
+void TArchiveReadFile::LabelEnd() // FUNCTION: SHH 0x100a87f0 // FUNCTION: SHH360 0x827d0da0
 {
 }
-void TArchiveReadFile::Flush() // FUNCTION: SHH 0x100a8800
+void TArchiveReadFile::Flush() // FUNCTION: SHH 0x100a8800 // FUNCTION: SHH360 0x827d0da8
 {
 }
-unsigned int TArchiveReadFile::Pos() // FUNCTION: SHH 0x100a8810
+unsigned int TArchiveReadFile::Pos() // FUNCTION: SHH 0x100a8810 // FUNCTION: SHH360 0x827d0db0
 {
 	if (m_pConstraintBuffer)
 		return m_pConstraintBuffer->pos + m_pConstraintBuffer->offset;
@@ -451,12 +451,12 @@ unsigned int TArchiveReadFile::Pos() // FUNCTION: SHH 0x100a8810
 
 
 
-unsigned int TArchiveReadFile::Length() // FUNCTION: SHH 0x100a8850
+unsigned int TArchiveReadFile::Length() // FUNCTION: SHH 0x100a8850 // FUNCTION: SHH360 0x827d0e18
 {
 	return m_fakeSize != -1 ? m_fakeSize : StdFile::Length(m_fileHandle);
 }
 
-bool TArchiveReadFile::Eof() // FUNCTION: SHH 0x100a8870
+bool TArchiveReadFile::Eof() // FUNCTION: SHH 0x100a8870 // FUNCTION: SHH360 0x827d0e38
 {
 	if (m_pConstraintBuffer)
 		return Pos() >= Length();
@@ -469,7 +469,7 @@ bool TArchiveReadFile::Eof() // FUNCTION: SHH 0x100a8870
 
 
 
-bool TArchiveReadFile::SeekPosition(int offset) // FUNCTION: SHH 0x100a88c0
+bool TArchiveReadFile::SeekPosition(int offset) // FUNCTION: SHH 0x100a88c0 // STUB: SHH360 0x827d0eb8
 {
 	if (m_pConstraintBuffer)
 	{
@@ -550,7 +550,7 @@ bool TArchiveReadFile::SeekPosition(int offset) // FUNCTION: SHH 0x100a88c0
 
 
 
-int TArchiveReadFile::SizePush() // FUNCTION: SHH 0x100ac340
+int TArchiveReadFile::SizePush() // FUNCTION: SHH 0x100ac340 // FUNCTION: SHH360 0x827d3e40
 {
 	unsigned int pos = Pos();
 	unsigned int nSize = 0;
@@ -561,7 +561,7 @@ int TArchiveReadFile::SizePush() // FUNCTION: SHH 0x100ac340
 
 
 
-int TArchiveReadFile::SizePop() // FUNCTION: SHH 0x100ab6e0
+int TArchiveReadFile::SizePop() // FUNCTION: SHH 0x100ab6e0 // STUB: SHH360 0x827d3478
 {
 	ASSERTMSG(aPosList.Length(), TErrorString("Write archive pop does not have a push."));
 	int index = aPosList.Length() - 1;
@@ -579,7 +579,7 @@ int TArchiveReadFile::SizePop() // FUNCTION: SHH 0x100ab6e0
 
 
 
-void TArchiveReadFile::FileDependencies(int& nFileDependency, TEIFFFileDependency*& dFileDependency) // FUNCTION: SHH 0x100a9f10
+void TArchiveReadFile::FileDependencies(int& nFileDependency, TEIFFFileDependency*& dFileDependency) // FUNCTION: SHH 0x100a9f10 // STUB: SHH360 0x827d2038
 {
 	ASSERTMSG(m_ChunkHeadersPositionStack.Length() == 1, TErrorString("Dependencies should be written as a top-level chunk within the file!"));
 	ChunkBegin("DPND", -1, 0xff, false);
@@ -595,7 +595,7 @@ void TArchiveReadFile::FileDependencies(int& nFileDependency, TEIFFFileDependenc
 	ChunkEnd("DPND");
 }
 
-bool TArchiveReadFile::IsFileEIFF() // FUNCTION: SHH 0x100a8b50
+bool TArchiveReadFile::IsFileEIFF() // FUNCTION: SHH 0x100a8b50 // FUNCTION: SHH360 0x827d1098
 {
 	bool isEIFF = m_iffMode;
 
@@ -620,7 +620,7 @@ bool TArchiveReadFile::IsFileEIFF() // FUNCTION: SHH 0x100a8b50
 
 
 
-void TArchiveReadFile::BeginEIFFMode() // FUNCTION: SHH 0x100a8bc0
+void TArchiveReadFile::BeginEIFFMode() // FUNCTION: SHH 0x100a8bc0 // FUNCTION: SHH360 0x827d1160
 {
 
 	ASSERTMSG(!m_iffMode, TString("This file %s is already IFF...", GetName()));
@@ -630,11 +630,11 @@ void TArchiveReadFile::BeginEIFFMode() // FUNCTION: SHH 0x100a8bc0
 }
 
 
-void TArchiveReadFile::EndEIFFMode() // FUNCTION: SHH 0x100a8ce0
+void TArchiveReadFile::EndEIFFMode() // FUNCTION: SHH 0x100a8ce0 // FUNCTION: SHH360 0x827d1248
 {
 	ChunkEnd("EIFF");
 }
-void TArchiveReadFile::ChunkBegin(const char* pachId, unsigned int engineVersion, unsigned char uiPlatform, bool bWillContainChunks) // FUNCTION: SHH 0x100ac820
+void TArchiveReadFile::ChunkBegin(const char* pachId, unsigned int engineVersion, unsigned char uiPlatform, bool bWillContainChunks) // FUNCTION: SHH 0x100ac820 // STUB: SHH360 0x827d4278
 {
 	ASSERTMSG(m_iffMode, TString("Er, don't call ChunkBegin until you've classified as an IFF file! (%s)", GetName()));
 
@@ -668,7 +668,7 @@ void TArchiveReadFile::ChunkBegin(const char* pachId, unsigned int engineVersion
 }
 
 
-void TArchiveReadFile::ChunkEnd(const char* pachId) // FUNCTION: SHH 0x100ab810
+void TArchiveReadFile::ChunkEnd(const char* pachId) // FUNCTION: SHH 0x100ab810 // FUNCTION: SHH360 0x827d3570
 {
 	ASSERTMSG(m_iffMode, TString("Er, this isn't an IFF file (%s)", GetName()));
 	ASSERTMSG(!StrICmp(pachId, m_ChunkHeadersStack[m_ChunkHeadersStack.Length() - 1].achId), TString("Push/pop chunk mismatch in file %s (%s != %s)", GetName(), pachId, m_ChunkHeadersStack[m_ChunkHeadersStack.Length() - 1].achId));
@@ -686,21 +686,21 @@ void TArchiveReadFile::ChunkEnd(const char* pachId) // FUNCTION: SHH 0x100ab810
 
 
 
-unsigned int TArchiveReadFile::GetCurrentChunkSize() // FUNCTION: SHH 0x100aa740
+unsigned int TArchiveReadFile::GetCurrentChunkSize() // FUNCTION: SHH 0x100aa740 // FUNCTION: SHH360 0x827d2620
 {
 	ASSERTMSG(m_ChunkHeadersStack.Length(), TErrorString("There is no current chunk."));
 	return m_ChunkHeadersStack.At(m_ChunkHeadersStack.Length() - 1).sizeOfData;
 }
 
 
-void TArchiveReadFile::SetFakeSize(int size, int pos) // FUNCTION: SHH 0x100a8cf0
+void TArchiveReadFile::SetFakeSize(int size, int pos) // FUNCTION: SHH 0x100a8cf0 // FUNCTION: SHH360 0x827d1260
 {
 	m_fakeSize = size;
 	m_fakeOffset = Pos() - pos;
 }
 
 
-TArchiveWriteFile::TArchiveWriteFile(const TStdFileHandle* const& fileHandle, bool bReset) // FUNCTION: SHH 0x100ab030
+TArchiveWriteFile::TArchiveWriteFile(const TStdFileHandle* const& fileHandle, bool bReset) // FUNCTION: SHH 0x100ab030 // FUNCTION: SHH360 0x827d2d40
 {
 	m_fileHandle = fileHandle;
 	m_iffMode = false;
@@ -712,23 +712,23 @@ TArchiveWriteFile::TArchiveWriteFile(const TStdFileHandle* const& fileHandle, bo
 	}
 }
 
-TArchiveWriteFile::~TArchiveWriteFile() // FUNCTION: SHH 0x100ac3a0
+TArchiveWriteFile::~TArchiveWriteFile() // FUNCTION: SHH 0x100ac3a0 // FUNCTION: SHH360 0x827d3ec8
 {
 	if (aPosList.Length())
 		SizePop();
 }
 
 
-const char* TArchiveWriteFile::GetName() // FUNCTION: SHH 0x100a8d20
+const char* TArchiveWriteFile::GetName() // FUNCTION: SHH 0x100a8d20 // FUNCTION: SHH360 0x827d12b0
 {
 	return StdFile::GetFilePath(m_fileHandle);
 }
 
-bool TArchiveWriteFile::IsReading() // FUNCTION: SHH 0x100a8d30
+bool TArchiveWriteFile::IsReading() // FUNCTION: SHH 0x100a8d30 // FUNCTION: SHH360 0x827d12b8
 {
 	return false;
 }
-TArchive& TArchiveWriteFile::operator<<(bool& v) // FUNCTION: SHH 0x100a8d40
+TArchive& TArchiveWriteFile::operator<<(bool& v) // FUNCTION: SHH 0x100a8d40 // FUNCTION: SHH360 0x827d12c0
 {
 	if (version >= BOOL_BYTE_VERSION && version != static_cast<unsigned int>(-1))
 	{
@@ -742,7 +742,7 @@ TArchive& TArchiveWriteFile::operator<<(bool& v) // FUNCTION: SHH 0x100a8d40
 	return *this;
 }
 
-TArchive& TArchiveWriteFile::operator<<(int& v) // FUNCTION: SHH 0x100a8db0
+TArchive& TArchiveWriteFile::operator<<(int& v) // FUNCTION: SHH 0x100a8db0 // STUB: SHH360 0x827d1330
 {
 	if (m_requiresEndianSwap)
 	{
@@ -754,7 +754,7 @@ TArchive& TArchiveWriteFile::operator<<(int& v) // FUNCTION: SHH 0x100a8db0
 		StdFile::Serialize(m_fileHandle, sizeof(v), &v);
 	return *this;
 }
-TArchive& TArchiveWriteFile::operator<<(unsigned int& v) // FUNCTION: SHH 0x100a8e30
+TArchive& TArchiveWriteFile::operator<<(unsigned int& v) // FUNCTION: SHH 0x100a8e30 // STUB: SHH360 0x827d13a8
 {
 	if (m_requiresEndianSwap)
 	{
@@ -767,17 +767,17 @@ TArchive& TArchiveWriteFile::operator<<(unsigned int& v) // FUNCTION: SHH 0x100a
 	return *this;
 }
 
-TArchive& TArchiveWriteFile::operator<<(char& v) // FUNCTION: SHH 0x100a8eb0
+TArchive& TArchiveWriteFile::operator<<(char& v) // FUNCTION: SHH 0x100a8eb0 // FUNCTION: SHH360 0x827d1420
 {
 	StdFile::Serialize(m_fileHandle, sizeof(v), &v);
 	return *this;
 }
-TArchive& TArchiveWriteFile::operator<<(unsigned char& v) // FUNCTION: SHH 0x100a8ee0
+TArchive& TArchiveWriteFile::operator<<(unsigned char& v) // FUNCTION: SHH 0x100a8ee0 // FUNCTION: SHH360 0x827d1460
 {
 	StdFile::Serialize(m_fileHandle, sizeof(v), &v);
 	return *this;
 }
-TArchive& TArchiveWriteFile::operator<<(short& v) // FUNCTION: SHH 0x100a8f10
+TArchive& TArchiveWriteFile::operator<<(short& v) // FUNCTION: SHH 0x100a8f10 // FUNCTION: SHH360 0x827d14a0
 {
 	if (m_requiresEndianSwap)
 	{
@@ -790,7 +790,7 @@ TArchive& TArchiveWriteFile::operator<<(short& v) // FUNCTION: SHH 0x100a8f10
 	return *this;
 }
 
-TArchive& TArchiveWriteFile::operator<<(unsigned short& v) // FUNCTION: SHH 0x100a8f80
+TArchive& TArchiveWriteFile::operator<<(unsigned short& v) // FUNCTION: SHH 0x100a8f80 // FUNCTION: SHH360 0x827d1508
 {
 	if (m_requiresEndianSwap)
 	{
@@ -803,7 +803,7 @@ TArchive& TArchiveWriteFile::operator<<(unsigned short& v) // FUNCTION: SHH 0x10
 	return *this;
 }
 
-TArchive& TArchiveWriteFile::operator<<(float& v) // FUNCTION: SHH 0x100a8ff0
+TArchive& TArchiveWriteFile::operator<<(float& v) // FUNCTION: SHH 0x100a8ff0 // STUB: SHH360 0x827d1570
 {
 	if (m_requiresEndianSwap)
 	{
@@ -816,7 +816,7 @@ TArchive& TArchiveWriteFile::operator<<(float& v) // FUNCTION: SHH 0x100a8ff0
 	return *this;
 }
 
-TArchive& TArchiveWriteFile::operator<<(double& v) // FUNCTION: SHH 0x100a9080
+TArchive& TArchiveWriteFile::operator<<(double& v) // FUNCTION: SHH 0x100a9080 // FUNCTION: SHH360 0x827d15e8
 {
 	if (m_requiresEndianSwap)
 	{
@@ -829,27 +829,27 @@ TArchive& TArchiveWriteFile::operator<<(double& v) // FUNCTION: SHH 0x100a9080
 	return *this;
 }
 
-TArchive& TArchiveWriteFile::operator<<(unsigned __int64& v) // FUNCTION: SHH 0x100a9110
+TArchive& TArchiveWriteFile::operator<<(unsigned __int64& v) // FUNCTION: SHH 0x100a9110 // FUNCTION: SHH360 0x827d1668
 {
 	StdFile::Serialize(m_fileHandle, sizeof(v), &v);
 	return *this;
 }
-TArchive& TArchiveWriteFile::operator<<(char*& v) // FUNCTION: SHH 0x100a9140
+TArchive& TArchiveWriteFile::operator<<(char*& v) // FUNCTION: SHH 0x100a9140 // FUNCTION: SHH360 0x827d16a8
 {
 	StdFile::Serialize(m_fileHandle, StrLen(v), v);
 	return *this;
 }
-TArchive& TArchiveWriteFile::operator<<(const char* v) // FUNCTION: SHH 0x100a9170
+TArchive& TArchiveWriteFile::operator<<(const char* v) // FUNCTION: SHH 0x100a9170 // FUNCTION: SHH360 0x827d16f8
 {
 	StdFile::Serialize(m_fileHandle, StrLen(v), const_cast<char*>(v));
 	return *this;
 }
 
-void TArchiveWriteFile::Serialize(void* pBuffer, int len) // FUNCTION: SHH 0x100a91a0
+void TArchiveWriteFile::Serialize(void* pBuffer, int len) // FUNCTION: SHH 0x100a91a0 // FUNCTION: SHH360 0x827d1748
 {
 	StdFile::Serialize(m_fileHandle, len, pBuffer);
 }
-bool TArchiveWriteFile::Tag(const char* value) // FUNCTION: SHH 0x100a91c0
+bool TArchiveWriteFile::Tag(const char* value) // FUNCTION: SHH 0x100a91c0 // FUNCTION: SHH360 0x827d1760
 {
 	if (version != static_cast<unsigned int>(-1) && version > 0x0002004a)
 	{
@@ -869,29 +869,29 @@ bool TArchiveWriteFile::Tag(const char* value) // FUNCTION: SHH 0x100a91c0
 
 
 
-void TArchiveWriteFile::LabelBegin(const char* value) // FUNCTION: SHH 0x100a92a0
+void TArchiveWriteFile::LabelBegin(const char* value) // FUNCTION: SHH 0x100a92a0 // FUNCTION: SHH360 0x827d1800
 {
 }
-void TArchiveWriteFile::LabelEnd() // FUNCTION: SHH 0x100a92b0
+void TArchiveWriteFile::LabelEnd() // FUNCTION: SHH 0x100a92b0 // FUNCTION: SHH360 0x827d1808
 {
 }
-void TArchiveWriteFile::Flush() // FUNCTION: SHH 0x100a92c0
+void TArchiveWriteFile::Flush() // FUNCTION: SHH 0x100a92c0 // FUNCTION: SHH360 0x827d1810
 {
 }
-unsigned int TArchiveWriteFile::Pos() // FUNCTION: SHH 0x100a92d0
+unsigned int TArchiveWriteFile::Pos() // FUNCTION: SHH 0x100a92d0 // FUNCTION: SHH360 0x827d1818
 {
 	return StdFile::Pos(m_fileHandle);
 }
-unsigned int TArchiveWriteFile::Length() // FUNCTION: SHH 0x100a92e0
+unsigned int TArchiveWriteFile::Length() // FUNCTION: SHH 0x100a92e0 // FUNCTION: SHH360 0x827d1820
 {
 	return StdFile::Length(m_fileHandle);
 }
-bool TArchiveWriteFile::SeekPosition(int offset) // FUNCTION: SHH 0x100a92f0
+bool TArchiveWriteFile::SeekPosition(int offset) // FUNCTION: SHH 0x100a92f0 // FUNCTION: SHH360 0x827d1828
 {
 	StdFile::Seek(m_fileHandle, SeekPosStart, offset);
 	return true;
 }
-int TArchiveWriteFile::SizePush() // FUNCTION: SHH 0x100ac440
+int TArchiveWriteFile::SizePush() // FUNCTION: SHH 0x100ac440 // FUNCTION: SHH360 0x827d3f30
 {
 	int pos = Pos();
 	aPosList.Push(pos);
@@ -904,7 +904,7 @@ int TArchiveWriteFile::SizePush() // FUNCTION: SHH 0x100ac440
 
 
 
-int TArchiveWriteFile::SizePop() // FUNCTION: SHH 0x100abba0
+int TArchiveWriteFile::SizePop() // FUNCTION: SHH 0x100abba0 // FUNCTION: SHH360 0x827d3828
 {
 	ASSERTMSG(aPosList.Length(), TString("Read archive pop does not have a push."));
 	int index = aPosList.Length() - 1;
@@ -924,7 +924,7 @@ int TArchiveWriteFile::SizePop() // FUNCTION: SHH 0x100abba0
 
 
 
-void TArchiveWriteFile::FileDependencies(int& nFileDependency, TEIFFFileDependency*& dFileDependency) // FUNCTION: SHH 0x100aa0c0
+void TArchiveWriteFile::FileDependencies(int& nFileDependency, TEIFFFileDependency*& dFileDependency) // FUNCTION: SHH 0x100aa0c0 // STUB: SHH360 0x827d21c0
 {
 	ASSERTMSG(m_ChunkHeadersPositionStack.Length() == 1, TString("Dependencies should be written as a top-level chunk within the file!"));
 	ChunkBegin("DPND", -1, 0xff, false);
@@ -947,18 +947,18 @@ void TArchiveWriteFile::FileDependencies(int& nFileDependency, TEIFFFileDependen
 }
 
 
-bool TArchiveWriteFile::IsFileEIFF() // FUNCTION: SHH 0x100a9310
+bool TArchiveWriteFile::IsFileEIFF() // FUNCTION: SHH 0x100a9310 // FUNCTION: SHH360 0x827d1858
 {
 	return m_iffMode;
 }
-void TArchiveWriteFile::BeginEIFFMode(unsigned int engineVersion) // FUNCTION: SHH 0x100a9320
+void TArchiveWriteFile::BeginEIFFMode(unsigned int engineVersion) // FUNCTION: SHH 0x100a9320 // FUNCTION: SHH360 0x827d1860
 {
 	ASSERTMSG(Pos() == 0, TString("You should call BeginEIFF mode before you write ANY data to the file (%s)", GetName()));
 	ASSERTMSG(!m_iffMode, TString("Already an IFF file!"));
 	m_iffMode = true;
 	ChunkBegin("EIFF", engineVersion, 0xff, true);
 }
-void TArchiveWriteFile::EndEIFFMode() // FUNCTION: SHH 0x100aa2f0
+void TArchiveWriteFile::EndEIFFMode() // FUNCTION: SHH 0x100aa2f0 // FUNCTION: SHH360 0x827d2398
 {
 	ASSERTMSG(m_iffMode, TString("This isn't an IFF file! (%s)", GetName()));
 	ASSERTMSG(m_ChunkHeadersPositionStack.Length() <= 1, TString("IFF mode error.  You are closing the file, but we haven't closed off all the chunks! (%s)", GetName()));
@@ -969,7 +969,7 @@ void TArchiveWriteFile::EndEIFFMode() // FUNCTION: SHH 0x100aa2f0
 
 
 
-void TArchiveWriteFile::ChunkBegin(const char* pachId, unsigned int engineVersion, unsigned char uiPlatform, bool bWillContainChunks) // FUNCTION: SHH 0x100accd0
+void TArchiveWriteFile::ChunkBegin(const char* pachId, unsigned int engineVersion, unsigned char uiPlatform, bool bWillContainChunks) // FUNCTION: SHH 0x100accd0 // STUB: SHH360 0x827d4650
 {
 	if (engineVersion == static_cast<unsigned int>(-1))
 		engineVersion = Version_GetTech();
@@ -1010,7 +1010,7 @@ void TArchiveWriteFile::ChunkBegin(const char* pachId, unsigned int engineVersio
 
 
 
-void TArchiveWriteFile::ChunkEnd(const char* padhId) // FUNCTION: SHH 0x100abd30
+void TArchiveWriteFile::ChunkEnd(const char* padhId) // FUNCTION: SHH 0x100abd30 // FUNCTION: SHH360 0x827d3958
 {
 
 	unsigned int uiCurrentPos = Pos();
@@ -1045,16 +1045,16 @@ void TArchiveWriteFile::ChunkEnd(const char* padhId) // FUNCTION: SHH 0x100abd30
 }
 
 
-TArchiveMark::TArchiveMark() : m_mark(MARK), m_offset(0) // FUNCTION: SHH 0x100a9510
+TArchiveMark::TArchiveMark() : m_mark(MARK), m_offset(0) // FUNCTION: SHH 0x100a9510 // FUNCTION: SHH360 0x827d19b0
 {
 }
 
-TArchiveMark::TArchiveMark(unsigned int offset) : m_mark(MARK), m_offset(offset) // FUNCTION: SHH 0x100a9530
+TArchiveMark::TArchiveMark(unsigned int offset) : m_mark(MARK), m_offset(offset) // FUNCTION: SHH 0x100a9530 // FUNCTION: SHH360 0x827d19c8
 {
 }
 
 
-void TArchiveReadFile::MarkSkip(bool ignore) // FUNCTION: SHH 0x100a9550
+void TArchiveReadFile::MarkSkip(bool ignore) // FUNCTION: SHH 0x100a9550 // FUNCTION: SHH360 0x827d19e0
 {
 	ASSERT(IsReading( ));
 	TArchiveMark mark;
@@ -1066,7 +1066,7 @@ void TArchiveReadFile::MarkSkip(bool ignore) // FUNCTION: SHH 0x100a9550
 
 
 
-void TArchiveWriteFile::MarkPushLocation() // FUNCTION: SHH 0x100ac490
+void TArchiveWriteFile::MarkPushLocation() // FUNCTION: SHH 0x100ac490 // FUNCTION: SHH360 0x827d3fa8
 {
 	unsigned int currentFilePos = Pos();
 	TArchiveMark mark;
@@ -1074,7 +1074,7 @@ void TArchiveWriteFile::MarkPushLocation() // FUNCTION: SHH 0x100ac490
 	m_markStack.Add(currentFilePos);
 }
 
-void TArchiveWriteFile::MarkPopLocation() // FUNCTION: SHH 0x100ac030
+void TArchiveWriteFile::MarkPopLocation() // FUNCTION: SHH 0x100ac030 // FUNCTION: SHH360 0x827d3ba8
 {
 	ASSERT(m_markStack.Length( ) > 0);
 	unsigned int stackedFilePos = m_markStack.Pop();
@@ -1088,13 +1088,13 @@ void TArchiveWriteFile::MarkPopLocation() // FUNCTION: SHH 0x100ac030
 
 
 
-bool TArchiveGetSize::SeekPosition(int offset) // FUNCTION: SHH 0x100a9630
+bool TArchiveGetSize::SeekPosition(int offset) // FUNCTION: SHH 0x100a9630 // FUNCTION: SHH360 0x827d1aa0
 {
 	return false;
 }
 
 
-TArchive::TArchive() // FUNCTION: SHH 0x100a8040
+TArchive::TArchive() // FUNCTION: SHH 0x100a8040 // FUNCTION: SHH360 0x827d04a0
 {
 	version = -1;
 	m_bArchiveDefaults = false;
@@ -1102,12 +1102,12 @@ TArchive::TArchive() // FUNCTION: SHH 0x100a8040
 	errorMessage = 0;
 }
 
-TArchive::~TArchive() // FUNCTION: SHH 0x100a8070
+TArchive::~TArchive() // FUNCTION: SHH 0x100a8070 // FUNCTION: SHH360 0x827d04c8
 {
 }
 
 
-bool TArchive::GetRequiresEndianSwap() const // FUNCTION: SHH 0x100a8080
+bool TArchive::GetRequiresEndianSwap() const // FUNCTION: SHH 0x100a8080 // FUNCTION: SHH360 0x827d04d8
 {
 	return false;
 }
@@ -1127,7 +1127,7 @@ bool TArchive::GetRequiresEndianSwap() const // FUNCTION: SHH 0x100a8080
 
 
 
-bool TArchiveReadFile::GetRequiresEndianSwap() const // FUNCTION: SHH 0x100aafc0
+bool TArchiveReadFile::GetRequiresEndianSwap() const // FUNCTION: SHH 0x100aafc0 // FUNCTION: SHH360 0x827d2d08
 {
 	return m_requiresEndianSwap;
 }
@@ -1147,12 +1147,12 @@ bool TArchiveReadFile::GetRequiresEndianSwap() const // FUNCTION: SHH 0x100aafc0
 
 
 
-bool TArchiveWriteFile::GetRequiresEndianSwap() const // FUNCTION: SHH 0x100ab170
+bool TArchiveWriteFile::GetRequiresEndianSwap() const // FUNCTION: SHH 0x100ab170 // FUNCTION: SHH360 0x827d2e48
 {
 	return m_requiresEndianSwap;
 }
 
-void TArchiveWriteFile::BeginEIFFMode() // FUNCTION: SHH 0x100ab180
+void TArchiveWriteFile::BeginEIFFMode() // FUNCTION: SHH 0x100ab180 // FUNCTION: SHH360 0x827d2e50
 {
 	BeginEIFFMode(Version_GetTech());
 }
@@ -1162,101 +1162,101 @@ void TArchiveWriteFile::BeginEIFFMode() // FUNCTION: SHH 0x100ab180
 
 
 
-// FUNCTION: SHH 0x100a8090 ??_ETArchive@@UAEPAXI@Z
+// FUNCTION: SHH 0x100a8090 ??_ETArchive@@UAEPAXI@Z // FUNCTION: SHH360 0x827d04e0
 // FUNCTION: SHH 0x100a9640 ?Length@?$TArray@I@@QBEHXZ
-// FUNCTION: SHH 0x100a9650 ??0?$TArray@UTEIFFChunkHeader@@@@QAE@XZ
-// FUNCTION: SHH 0x100a9680 ?OnHeapSwitch@?$TArray@UTEIFFChunkHeader@@@@UAEXXZ
-// FUNCTION: SHH 0x100a96a0 ?Length@?$TArray@UTEIFFChunkHeader@@@@QBEHXZ
+// FUNCTION: SHH 0x100a9650 ??0?$TArray@UTEIFFChunkHeader@@@@QAE@XZ // FUNCTION: SHH360 0x827d1aa8
+// FUNCTION: SHH 0x100a9680 ?OnHeapSwitch@?$TArray@UTEIFFChunkHeader@@@@UAEXXZ // FUNCTION: SHH360 0x827d1b00
+// FUNCTION: SHH 0x100a96a0 ?Length@?$TArray@UTEIFFChunkHeader@@@@QBEHXZ // FUNCTION: SHH360 0x827d1b20
 // FUNCTION: SHH 0x100a96b0 ??0?$TArray@_K@@QAE@XZ
 // FUNCTION: SHH 0x100a96e0 ?OnHeapSwitch@?$TArray@_K@@UAEXXZ
 // FUNCTION: SHH 0x100a9700 ?Length@?$TArray@_K@@QBEHXZ
-// FUNCTION: SHH 0x100a9710 ??0?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@QAE@XZ
-// FUNCTION: SHH 0x100a9740 ?OnHeapSwitch@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@UAEXXZ
-// FUNCTION: SHH 0x100a9760 ?Length@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@QBEHXZ
+// FUNCTION: SHH 0x100a9710 ??0?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@QAE@XZ // FUNCTION: SHH360 0x827d1b28
+// FUNCTION: SHH 0x100a9740 ?OnHeapSwitch@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@UAEXXZ // FUNCTION: SHH360 0x827d1b80
+// FUNCTION: SHH 0x100a9760 ?Length@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@QBEHXZ // FUNCTION: SHH360 0x827d1ba0
 // FUNCTION: SHH 0x100a9770 ?IsPtrType@?$type_utils@I@@SA_NXZ
 // FUNCTION: SHH 0x100a9780 ?IsInGlobalHeap@?$type_utils@I@@SA_NABI@Z
-// FUNCTION: SHH 0x100a9790 ?IsPtrType@?$type_utils@UTEIFFChunkHeader@@@@SA_NXZ
-// FUNCTION: SHH 0x100a97a0 ?IsInGlobalHeap@?$type_utils@UTEIFFChunkHeader@@@@SA_NABUTEIFFChunkHeader@@@Z
+// FUNCTION: SHH 0x100a9790 ?IsPtrType@?$type_utils@UTEIFFChunkHeader@@@@SA_NXZ // FUNCTION: SHH360 0x827d1ba8
+// FUNCTION: SHH 0x100a97a0 ?IsInGlobalHeap@?$type_utils@UTEIFFChunkHeader@@@@SA_NABUTEIFFChunkHeader@@@Z // FUNCTION: SHH360 0x827d1bb0
 // FUNCTION: SHH 0x100a97b0 ?IsPtrType@?$type_utils@_K@@SA_NXZ
 // FUNCTION: SHH 0x100a97c0 ?IsInGlobalHeap@?$type_utils@_K@@SA_NAB_K@Z
-// FUNCTION: SHH 0x100a97d0 ?IsPtrType@?$type_utils@UTChunkStackEntry@TArchiveWriteFile@@@@SA_NXZ
-// FUNCTION: SHH 0x100a97e0 ?IsInGlobalHeap@?$type_utils@UTChunkStackEntry@TArchiveWriteFile@@@@SA_NABUTChunkStackEntry@TArchiveWriteFile@@@Z
+// FUNCTION: SHH 0x100a97d0 ?IsPtrType@?$type_utils@UTChunkStackEntry@TArchiveWriteFile@@@@SA_NXZ // FUNCTION: SHH360 0x827d1bb8
+// FUNCTION: SHH 0x100a97e0 ?IsInGlobalHeap@?$type_utils@UTChunkStackEntry@TArchiveWriteFile@@@@SA_NABUTChunkStackEntry@TArchiveWriteFile@@@Z // FUNCTION: SHH360 0x827d1bc0
 // FUNCTION: SHH 0x100a97f0 ?Begin@?$TArray@I@@QAEPAIXZ
 // FUNCTION: SHH 0x100a9800 ?End@?$TArray@I@@QAEPAIXZ
-// FUNCTION: SHH 0x100a9810 ?Begin@?$TArray@UTEIFFChunkHeader@@@@QAEPAUTEIFFChunkHeader@@XZ
-// FUNCTION: SHH 0x100a9820 ?End@?$TArray@UTEIFFChunkHeader@@@@QAEPAUTEIFFChunkHeader@@XZ
-// FUNCTION: SHH 0x100a9830 ?At@?$TArray@UTEIFFChunkHeader@@@@QAEAAUTEIFFChunkHeader@@H@Z
+// FUNCTION: SHH 0x100a9810 ?Begin@?$TArray@UTEIFFChunkHeader@@@@QAEPAUTEIFFChunkHeader@@XZ // FUNCTION: SHH360 0x827d1bc8
+// FUNCTION: SHH 0x100a9820 ?End@?$TArray@UTEIFFChunkHeader@@@@QAEPAUTEIFFChunkHeader@@XZ // FUNCTION: SHH360 0x827d1bd0
+// FUNCTION: SHH 0x100a9830 ?At@?$TArray@UTEIFFChunkHeader@@@@QAEAAUTEIFFChunkHeader@@H@Z // FUNCTION: SHH360 0x827d1be8
 // FUNCTION: SHH 0x100a98f0 ?Begin@?$TArray@_K@@QAEPA_KXZ
 // FUNCTION: SHH 0x100a9900 ?End@?$TArray@_K@@QAEPA_KXZ
 // FUNCTION: SHH 0x100a9910 ?At@?$TArray@_K@@QAEAA_KH@Z
-// FUNCTION: SHH 0x100a99d0 ?Begin@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@QAEPAUTChunkStackEntry@TArchiveWriteFile@@XZ
-// FUNCTION: SHH 0x100a99e0 ?End@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@QAEPAUTChunkStackEntry@TArchiveWriteFile@@XZ
-// FUNCTION: SHH 0x100a99f0 ?At@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@QAEAAUTChunkStackEntry@TArchiveWriteFile@@H@Z
+// FUNCTION: SHH 0x100a99d0 ?Begin@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@QAEPAUTChunkStackEntry@TArchiveWriteFile@@XZ // FUNCTION: SHH360 0x827d1c70
+// FUNCTION: SHH 0x100a99e0 ?End@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@QAEPAUTChunkStackEntry@TArchiveWriteFile@@XZ // FUNCTION: SHH360 0x827d1c78
+// FUNCTION: SHH 0x100a99f0 ?At@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@QAEAAUTChunkStackEntry@TArchiveWriteFile@@H@Z // FUNCTION: SHH360 0x827d1c98
 // FUNCTION: SHH 0x100a9ac0 ??$DestroyOpt@PAI@detail@opt@@YAXPAI0U?$IsPODTag@$00@01@@Z
-// FUNCTION: SHH 0x100a9ad0 ?Allocate@?$TArray@UTEIFFChunkHeader@@@@CAPAUTEIFFChunkHeader@@H@Z
-// FUNCTION: SHH 0x100a9b00 ??$DestroyOpt@PAUTEIFFChunkHeader@@@detail@opt@@YAXPAUTEIFFChunkHeader@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x100a9ad0 ?Allocate@?$TArray@UTEIFFChunkHeader@@@@CAPAUTEIFFChunkHeader@@H@Z // FUNCTION: SHH360 0x827d1d28
+// FUNCTION: SHH 0x100a9b00 ??$DestroyOpt@PAUTEIFFChunkHeader@@@detail@opt@@YAXPAUTEIFFChunkHeader@@0U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x827d1d50
 // FUNCTION: SHH 0x100a9b10 ?Allocate@?$TArray@_K@@CAPA_KH@Z
 // FUNCTION: SHH 0x100a9b40 ??$DestroyOpt@PA_K@detail@opt@@YAXPA_K0U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x100a9b50 ?Allocate@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@CAPAUTChunkStackEntry@TArchiveWriteFile@@H@Z
-// FUNCTION: SHH 0x100a9b80 ??$DestroyOpt@PAUTChunkStackEntry@TArchiveWriteFile@@@detail@opt@@YAXPAUTChunkStackEntry@TArchiveWriteFile@@0U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x100a9b50 ?Allocate@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@CAPAUTChunkStackEntry@TArchiveWriteFile@@H@Z // FUNCTION: SHH360 0x827d1d58
+// FUNCTION: SHH 0x100a9b80 ??$DestroyOpt@PAUTChunkStackEntry@TArchiveWriteFile@@@detail@opt@@YAXPAUTChunkStackEntry@TArchiveWriteFile@@0U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x827d1d88
 // FUNCTION: SHH 0x100a9b90 ??$UninitializedCopyOpt@PAIPAI@detail@opt@@YAXPAI00U?$IsPODTag@$00@01@@Z
 // FUNCTION: SHH 0x100a9bc0 ??$MoveOpt@I@detail@opt@@YAXPAI00U?$IsPODTag@$00@01@@Z
-// FUNCTION: SHH 0x100a9bf0 ??$placement_new@UTEIFFChunkHeader@@U1@@@YAPAUTEIFFChunkHeader@@PAXABU0@@Z
+// FUNCTION: SHH 0x100a9bf0 ??$placement_new@UTEIFFChunkHeader@@U1@@@YAPAUTEIFFChunkHeader@@PAXABU0@@Z // FUNCTION: SHH360 0x827d1d90
 // FUNCTION: SHH 0x100a9c20 ??$placement_new@_K_K@@YAPA_KPAXAB_K@Z
-// FUNCTION: SHH 0x100a9c40 ??$placement_new@UTChunkStackEntry@TArchiveWriteFile@@U12@@@YAPAUTChunkStackEntry@TArchiveWriteFile@@PAXABU01@@Z
+// FUNCTION: SHH 0x100a9c40 ??$placement_new@UTChunkStackEntry@TArchiveWriteFile@@U12@@@YAPAUTChunkStackEntry@TArchiveWriteFile@@PAXABU01@@Z // FUNCTION: SHH360 0x827d1dc8
 // FUNCTION: SHH 0x100aa4e0 ??A?$TArray@I@@QAEAAIH@Z
-// FUNCTION: SHH 0x100aa4f0 ??A?$TArray@UTEIFFChunkHeader@@@@QAEAAUTEIFFChunkHeader@@H@Z
+// FUNCTION: SHH 0x100aa4f0 ??A?$TArray@UTEIFFChunkHeader@@@@QAEAAUTEIFFChunkHeader@@H@Z // FUNCTION: SHH360 0x827d24f0
 // FUNCTION: SHH 0x100aa500 ??A?$TArray@_K@@QAEAA_KH@Z
-// FUNCTION: SHH 0x100aa510 ??A?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@QAEAAUTChunkStackEntry@TArchiveWriteFile@@H@Z
+// FUNCTION: SHH 0x100aa510 ??A?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@QAEAAUTChunkStackEntry@TArchiveWriteFile@@H@Z // FUNCTION: SHH360 0x827d24f8
 // FUNCTION: SHH 0x100aa520 ??$Destroy@PAI@opt@@YAXPAI0@Z
-// FUNCTION: SHH 0x100aa530 ??$Destroy@PAUTEIFFChunkHeader@@@opt@@YAXPAUTEIFFChunkHeader@@0@Z
+// FUNCTION: SHH 0x100aa530 ??$Destroy@PAUTEIFFChunkHeader@@@opt@@YAXPAUTEIFFChunkHeader@@0@Z // FUNCTION: SHH360 0x827d2500
 // FUNCTION: SHH 0x100aa540 ??$Destroy@PA_K@opt@@YAXPA_K0@Z
-// FUNCTION: SHH 0x100aa550 ??$Destroy@PAUTChunkStackEntry@TArchiveWriteFile@@@opt@@YAXPAUTChunkStackEntry@TArchiveWriteFile@@0@Z
+// FUNCTION: SHH 0x100aa550 ??$Destroy@PAUTChunkStackEntry@TArchiveWriteFile@@@opt@@YAXPAUTChunkStackEntry@TArchiveWriteFile@@0@Z // FUNCTION: SHH360 0x827d2508
 // FUNCTION: SHH 0x100aa560 ??$UninitializedCopy@PAIPAI@opt@@YAXPAI00@Z
 // FUNCTION: SHH 0x100aa590 ??$Move@PAIPAI@opt@@YAXPAI00@Z
-// FUNCTION: SHH 0x100aa5c0 ??$UninitializedCopyOpt@PAUTEIFFChunkHeader@@PAU1@@detail@opt@@YAXPAUTEIFFChunkHeader@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x100aa5c0 ??$UninitializedCopyOpt@PAUTEIFFChunkHeader@@PAU1@@detail@opt@@YAXPAUTEIFFChunkHeader@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x827d2510
 // FUNCTION: SHH 0x100aa600 ??$UninitializedCopyOpt@PA_KPA_K@detail@opt@@YAXPA_K00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x100aa640 ??$UninitializedCopyOpt@PAUTChunkStackEntry@TArchiveWriteFile@@PAU12@@detail@opt@@YAXPAUTChunkStackEntry@TArchiveWriteFile@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x100aa680 ??$MoveOpt@PAUTEIFFChunkHeader@@PAU1@@detail@opt@@YAXPAUTEIFFChunkHeader@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x100aa640 ??$UninitializedCopyOpt@PAUTChunkStackEntry@TArchiveWriteFile@@PAU12@@detail@opt@@YAXPAUTChunkStackEntry@TArchiveWriteFile@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x827d2558
+// FUNCTION: SHH 0x100aa680 ??$MoveOpt@PAUTEIFFChunkHeader@@PAU1@@detail@opt@@YAXPAUTEIFFChunkHeader@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x827d2598
 // FUNCTION: SHH 0x100aa6c0 ??$MoveOpt@PA_KPA_K@detail@opt@@YAXPA_K00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x100aa700 ??$MoveOpt@PAUTChunkStackEntry@TArchiveWriteFile@@PAU12@@detail@opt@@YAXPAUTChunkStackEntry@TArchiveWriteFile@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x100aa820 ??1?$TArray@UTEIFFChunkHeader@@@@UAE@XZ
-// FUNCTION: SHH 0x100aa8c0 ?OnHeapReset@?$TArray@UTEIFFChunkHeader@@@@UAEXXZ
+// FUNCTION: SHH 0x100aa700 ??$MoveOpt@PAUTChunkStackEntry@TArchiveWriteFile@@PAU12@@detail@opt@@YAXPAUTChunkStackEntry@TArchiveWriteFile@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x827d25e0
+// FUNCTION: SHH 0x100aa820 ??1?$TArray@UTEIFFChunkHeader@@@@UAE@XZ // FUNCTION: SHH360 0x827d26c0
+// FUNCTION: SHH 0x100aa8c0 ?OnHeapReset@?$TArray@UTEIFFChunkHeader@@@@UAEXXZ // FUNCTION: SHH360 0x827d2738
 // FUNCTION: SHH 0x100aa910 ??1?$TArray@_K@@UAE@XZ
 // FUNCTION: SHH 0x100aa9b0 ?OnHeapReset@?$TArray@_K@@UAEXXZ
-// FUNCTION: SHH 0x100aaa00 ??1?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@UAE@XZ
-// FUNCTION: SHH 0x100aaaa0 ?OnHeapReset@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@UAEXXZ
-// FUNCTION: SHH 0x100aaaf0 ??_G?$TArray@UTEIFFChunkHeader@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x100aaa00 ??1?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@UAE@XZ // FUNCTION: SHH360 0x827d27a0
+// FUNCTION: SHH 0x100aaaa0 ?OnHeapReset@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@UAEXXZ // FUNCTION: SHH360 0x827d2818
+// FUNCTION: SHH 0x100aaaf0 ??_G?$TArray@UTEIFFChunkHeader@@@@UAEPAXI@Z // FUNCTION: SHH360 0x827d2880
 // FUNCTION: SHH 0x100aab20 ??_E?$TArray@_K@@UAEPAXI@Z
-// FUNCTION: SHH 0x100aab50 ??_E?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x100aab80 ?Erase@?$TArray@UTEIFFChunkHeader@@@@QAEXPAUTEIFFChunkHeader@@0@Z
+// FUNCTION: SHH 0x100aab50 ??_E?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@UAEPAXI@Z // FUNCTION: SHH360 0x827d28d0
+// FUNCTION: SHH 0x100aab80 ?Erase@?$TArray@UTEIFFChunkHeader@@@@QAEXPAUTEIFFChunkHeader@@0@Z // FUNCTION: SHH360 0x827d2920
 // FUNCTION: SHH 0x100aac00 ?Erase@?$TArray@_K@@QAEXPA_K0@Z
-// FUNCTION: SHH 0x100aac80 ?Erase@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@QAEXPAUTChunkStackEntry@TArchiveWriteFile@@0@Z
-// FUNCTION: SHH 0x100aad10 ??$UninitializedCopy@PAUTEIFFChunkHeader@@PAU1@@opt@@YAXPAUTEIFFChunkHeader@@00@Z
+// FUNCTION: SHH 0x100aac80 ?Erase@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@QAEXPAUTChunkStackEntry@TArchiveWriteFile@@0@Z // FUNCTION: SHH360 0x827d29e8
+// FUNCTION: SHH 0x100aad10 ??$UninitializedCopy@PAUTEIFFChunkHeader@@PAU1@@opt@@YAXPAUTEIFFChunkHeader@@00@Z // FUNCTION: SHH360 0x827d2ab0
 // FUNCTION: SHH 0x100aad40 ??$UninitializedCopy@PA_KPA_K@opt@@YAXPA_K00@Z
-// FUNCTION: SHH 0x100aad80 ??$UninitializedCopy@PAUTChunkStackEntry@TArchiveWriteFile@@PAU12@@opt@@YAXPAUTChunkStackEntry@TArchiveWriteFile@@00@Z
-// FUNCTION: SHH 0x100aadb0 ??$Move@PAUTEIFFChunkHeader@@PAU1@@opt@@YAXPAUTEIFFChunkHeader@@00@Z
+// FUNCTION: SHH 0x100aad80 ??$UninitializedCopy@PAUTChunkStackEntry@TArchiveWriteFile@@PAU12@@opt@@YAXPAUTChunkStackEntry@TArchiveWriteFile@@00@Z // FUNCTION: SHH360 0x827d2b00
+// FUNCTION: SHH 0x100aadb0 ??$Move@PAUTEIFFChunkHeader@@PAU1@@opt@@YAXPAUTEIFFChunkHeader@@00@Z // FUNCTION: SHH360 0x827d2b48
 // FUNCTION: SHH 0x100aade0 ??$Move@PA_KPA_K@opt@@YAXPA_K00@Z
-// FUNCTION: SHH 0x100aae20 ??$Move@PAUTChunkStackEntry@TArchiveWriteFile@@PAU12@@opt@@YAXPAUTChunkStackEntry@TArchiveWriteFile@@00@Z
-// FUNCTION: SHH 0x100ab1e0 ?Pop@?$TArray@I@@QAEIXZ
-// FUNCTION: SHH 0x100ab210 ?Remove@?$TArray@UTEIFFChunkHeader@@@@QAE_NH@Z
-// FUNCTION: SHH 0x100ab240 ?Remove@?$TArray@_K@@QAE_NH@Z
-// FUNCTION: SHH 0x100ab270 ?Pop@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@QAE?AUTChunkStackEntry@TArchiveWriteFile@@XZ
-// FUNCTION: SHH 0x100ab2b0 ?MoveToNewBuffer@?$TArray@UTEIFFChunkHeader@@@@AAEXXZ
+// FUNCTION: SHH 0x100aae20 ??$Move@PAUTChunkStackEntry@TArchiveWriteFile@@PAU12@@opt@@YAXPAUTChunkStackEntry@TArchiveWriteFile@@00@Z // FUNCTION: SHH360 0x827d2b98
+// FUNCTION: SHH 0x100ab1e0 ?Pop@?$TArray@I@@QAEIXZ // FUNCTION: SHH360 0x827d2eb8
+// FUNCTION: SHH 0x100ab210 ?Remove@?$TArray@UTEIFFChunkHeader@@@@QAE_NH@Z // FUNCTION: SHH360 0x827d2f00
+// FUNCTION: SHH 0x100ab240 ?Remove@?$TArray@_K@@QAE_NH@Z // FUNCTION: SHH360 0x827d2f60
+// FUNCTION: SHH 0x100ab270 ?Pop@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@QAE?AUTChunkStackEntry@TArchiveWriteFile@@XZ // FUNCTION: SHH360 0x827d2fc0
+// FUNCTION: SHH 0x100ab2b0 ?MoveToNewBuffer@?$TArray@UTEIFFChunkHeader@@@@AAEXXZ // FUNCTION: SHH360 0x827d3028
 // FUNCTION: SHH 0x100ab320 ?MoveToNewBuffer@?$TArray@_K@@AAEXXZ
-// FUNCTION: SHH 0x100ab390 ?MoveToNewBuffer@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@AAEXXZ
-// FUNCTION: SHH 0x100ab400 ?SetAllocLength@?$TArray@UTEIFFChunkHeader@@@@QAEXH@Z
+// FUNCTION: SHH 0x100ab390 ?MoveToNewBuffer@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@AAEXXZ // FUNCTION: SHH360 0x827d30d8
+// FUNCTION: SHH 0x100ab400 ?SetAllocLength@?$TArray@UTEIFFChunkHeader@@@@QAEXH@Z // FUNCTION: SHH360 0x827d3190
 // FUNCTION: SHH 0x100ab4f0 ?SetAllocLength@?$TArray@_K@@QAEXH@Z
-// FUNCTION: SHH 0x100ab5e0 ?SetAllocLength@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@QAEXH@Z
-// FUNCTION: SHH 0x100ac130 ?Push@?$TArray@I@@QAEXABI@Z
-// FUNCTION: SHH 0x100ac140 ?Expand@?$TArray@UTEIFFChunkHeader@@@@AAEXH@Z
+// FUNCTION: SHH 0x100ab5e0 ?SetAllocLength@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@QAEXH@Z // FUNCTION: SHH360 0x827d32f8
+// FUNCTION: SHH 0x100ac130 ?Push@?$TArray@I@@QAEXABI@Z // FUNCTION: SHH360 0x827d3c78
+// FUNCTION: SHH 0x100ac140 ?Expand@?$TArray@UTEIFFChunkHeader@@@@AAEXH@Z // STUB: SHH360 0x827d3c80
 // FUNCTION: SHH 0x100ac1b0 ?Expand@?$TArray@_K@@AAEXH@Z
-// FUNCTION: SHH 0x100ac220 ?Expand@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@AAEXH@Z
-// FUNCTION: SHH 0x100ac4f0 ?Add@?$TArray@UTEIFFChunkHeader@@@@QAEHABUTEIFFChunkHeader@@@Z
+// FUNCTION: SHH 0x100ac220 ?Expand@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@AAEXH@Z // STUB: SHH360 0x827d3d28
+// FUNCTION: SHH 0x100ac4f0 ?Add@?$TArray@UTEIFFChunkHeader@@@@QAEHABUTEIFFChunkHeader@@@Z // FUNCTION: SHH360 0x827d4018
 // FUNCTION: SHH 0x100ac5f0 ?Add@?$TArray@_K@@QAEHAB_K@Z
-// FUNCTION: SHH 0x100ac6e0 ?Add@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@QAEHABUTChunkStackEntry@TArchiveWriteFile@@@Z
-// FUNCTION: SHH 0x100ac7f0 ??_GTArchiveReadFile@@UAEPAXI@Z
-// FUNCTION: SHH 0x100acca0 ??_GTArchiveWriteFile@@UAEPAXI@Z
+// FUNCTION: SHH 0x100ac6e0 ?Add@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@QAEHABUTChunkStackEntry@TArchiveWriteFile@@@Z // FUNCTION: SHH360 0x827d4140
+// FUNCTION: SHH 0x100ac7f0 ??_GTArchiveReadFile@@UAEPAXI@Z // FUNCTION: SHH360 0x827d4228
+// FUNCTION: SHH 0x100acca0 ??_GTArchiveWriteFile@@UAEPAXI@Z // FUNCTION: SHH360 0x827d45c0
 
 template int TArray<unsigned int>::Length() const;
 template void TArray<TEIFFChunkHeader>::OnHeapSwitch();

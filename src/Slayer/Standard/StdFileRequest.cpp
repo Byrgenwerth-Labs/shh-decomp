@@ -36,7 +36,7 @@ enum { MAX_REQUESTS = 16, MIN_PRIORITY = 1, MAX_PRIORITY = 255 };
 
 
 
-TFileRequest::TFileRequest() // FUNCTION: SHH 0x100b9710
+TFileRequest::TFileRequest() // FUNCTION: SHH 0x100b9710 // FUNCTION: SHH360 0x82c123b0
 {
 	m_id = -1;
 	m_filename[0] = 0;
@@ -60,7 +60,7 @@ TFileRequest::TFileRequest() // FUNCTION: SHH 0x100b9710
 
 
 
-void TFileRequest::Initialize(unsigned char priority, int requestId, int referenceId, void (*callback)(StdFileCallbackResults&, void*), void* pCallbackData) // FUNCTION: SHH 0x100b97c0
+void TFileRequest::Initialize(unsigned char priority, int requestId, int referenceId, void (*callback)(StdFileCallbackResults&, void*), void* pCallbackData) // FUNCTION: SHH 0x100b97c0 // FUNCTION: SHH360 0x82c12408
 {
 	priority = priority < MIN_PRIORITY ? MIN_PRIORITY : priority;
 	priority = priority > MAX_PRIORITY ? MAX_PRIORITY : priority;
@@ -83,7 +83,7 @@ void TFileRequest::Initialize(unsigned char priority, int requestId, int referen
 
 
 
-TFileRequest& TFileRequest::operator=(const TFileRequest& src) // FUNCTION: SHH 0x100b9890
+TFileRequest& TFileRequest::operator=(const TFileRequest& src) // FUNCTION: SHH 0x100b9890 // STUB: SHH360 0x82c12470
 {
 
 
@@ -118,7 +118,7 @@ TFileRequest& TFileRequest::operator=(const TFileRequest& src) // FUNCTION: SHH 
 
 
 
-TFileRequestTable::TFileRequestTable() // FUNCTION: SHH 0x100b9a60
+TFileRequestTable::TFileRequestTable() // FUNCTION: SHH 0x100b9a60 // STUB: SHH360 0x82c13098
 {
 
 	for (int i = 0; i < MAX_REQUESTS; i++)
@@ -137,7 +137,7 @@ TFileRequestTable::TFileRequestTable() // FUNCTION: SHH 0x100b9a60
 }
 
 
-void TFileRequestTable::Init() // FUNCTION: SHH 0x100b9b10
+void TFileRequestTable::Init() // FUNCTION: SHH 0x100b9b10 // FUNCTION: SHH360 0x82c12590
 {
 	m_pMutex = Threading_CreateMutex();
 }
@@ -174,7 +174,7 @@ void TFileRequestTable::OnMapUnload() // FUNCTION: SHH 0x100b9b30
 }
 
 
-void TFileRequestTable::Destroy() // FUNCTION: SHH 0x100b9c00
+void TFileRequestTable::Destroy() // FUNCTION: SHH 0x100b9c00 // FUNCTION: SHH360 0x82c125c0
 {
 	if (m_pMutex)
 	{
@@ -187,7 +187,7 @@ void TFileRequestTable::Destroy() // FUNCTION: SHH 0x100b9c00
 
 
 
-TFileRequestTable::~TFileRequestTable() // FUNCTION: SHH 0x100b9c30
+TFileRequestTable::~TFileRequestTable() // FUNCTION: SHH 0x100b9c30 // FUNCTION: SHH360 0x82c12600
 {
 	Destroy();
 }
@@ -196,7 +196,7 @@ TFileRequestTable::~TFileRequestTable() // FUNCTION: SHH 0x100b9c30
 
 
 
-TFileRequest& TFileRequestTable::operator[](unsigned int idx) // FUNCTION: SHH 0x100b9c50
+TFileRequest& TFileRequestTable::operator[](unsigned int idx) // FUNCTION: SHH 0x100b9c50 // STUB: SHH360 0x82c12640
 {
 	ASSERTMSG(idx<MAX_REQUESTS, "Invalid index passed to TFileRequestTable::operator[]!");
 
@@ -218,7 +218,7 @@ TFileRequest& TFileRequestTable::operator[](unsigned int idx) // FUNCTION: SHH 0
 
 
 
-TFileRequest* TFileRequestTable::FindFreeEntry() // FUNCTION: SHH 0x100b9d50
+TFileRequest* TFileRequestTable::FindFreeEntry() // FUNCTION: SHH 0x100b9d50 // STUB: SHH360 0x82c126f8
 {
 	while (true)
 	{
@@ -250,7 +250,7 @@ TFileRequest* TFileRequestTable::FindFreeEntry() // FUNCTION: SHH 0x100b9d50
 
 
 
-void TFileRequestTable::Insert(TFileRequest* pNewRequest, bool insertSorted) // FUNCTION: SHH 0x100b9df0
+void TFileRequestTable::Insert(TFileRequest* pNewRequest, bool insertSorted) // FUNCTION: SHH 0x100b9df0 // STUB: SHH360 0x82c12780
 {
 	if (insertSorted)
 	{
@@ -357,7 +357,7 @@ static void SetFileName(const char* pReadChar, char* pWriteChar) // FUNCTION: SH
 
 
 
-int TFileRequestTable::InsertOpen(const char* pFilename, EStdFileAccess AccessMode, unsigned char priority, int& referenceId, TAsyncFileData* pFileData, void (*callback)(StdFileCallbackResults&, void*), void* pCallbackData) // FUNCTION: SHH 0x100b9fd0
+int TFileRequestTable::InsertOpen(const char* pFilename, EStdFileAccess AccessMode, unsigned char priority, int& referenceId, TAsyncFileData* pFileData, void (*callback)(StdFileCallbackResults&, void*), void* pCallbackData) // FUNCTION: SHH 0x100b9fd0 // STUB: SHH360 0x82c12938
 {
 
 	m_pMutex->Lock(__FILE__, __LINE__);
@@ -392,7 +392,7 @@ int TFileRequestTable::InsertOpen(const char* pFilename, EStdFileAccess AccessMo
 
 
 
-int TFileRequestTable::InsertClose(int referenceId, unsigned char priority, void (*callback)(StdFileCallbackResults&, void*), void* pCallbackData) // FUNCTION: SHH 0x100ba1d0
+int TFileRequestTable::InsertClose(int referenceId, unsigned char priority, void (*callback)(StdFileCallbackResults&, void*), void* pCallbackData) // FUNCTION: SHH 0x100ba1d0 // STUB: SHH360 0x82c12ae0
 {
 
 	m_pMutex->Lock(__FILE__, __LINE__);
@@ -420,7 +420,7 @@ int TFileRequestTable::InsertClose(int referenceId, unsigned char priority, void
 
 
 
-int TFileRequestTable::InsertSeek(int referenceId, EStdFileSeekMode SeekMode, int offset, unsigned char priority, void (*callback)(StdFileCallbackResults&, void*), void* pCallbackData) // FUNCTION: SHH 0x100ba270
+int TFileRequestTable::InsertSeek(int referenceId, EStdFileSeekMode SeekMode, int offset, unsigned char priority, void (*callback)(StdFileCallbackResults&, void*), void* pCallbackData) // FUNCTION: SHH 0x100ba270 // STUB: SHH360 0x82c12bc8
 {
 
 	m_pMutex->Lock(__FILE__, __LINE__);
@@ -451,7 +451,7 @@ int TFileRequestTable::InsertSeek(int referenceId, EStdFileSeekMode SeekMode, in
 
 
 
-int TFileRequestTable::InsertRead(int referenceId, unsigned int buffSize, void* pBuff, unsigned char priority, void (*callback)(StdFileCallbackResults&, void*), void* pCallbackData) // FUNCTION: SHH 0x100ba320
+int TFileRequestTable::InsertRead(int referenceId, unsigned int buffSize, void* pBuff, unsigned char priority, void (*callback)(StdFileCallbackResults&, void*), void* pCallbackData) // FUNCTION: SHH 0x100ba320 // STUB: SHH360 0x82c12cc0
 {
 
 	m_pMutex->Lock(__FILE__, __LINE__);
@@ -484,7 +484,7 @@ int TFileRequestTable::InsertRead(int referenceId, unsigned int buffSize, void* 
 
 
 
-int TFileRequestTable::InsertWrite(int referenceId, unsigned int buffSize, void* pBuff, unsigned char priority, void (*callback)(StdFileCallbackResults&, void*), void* pCallbackData) // FUNCTION: SHH 0x100ba3e0
+int TFileRequestTable::InsertWrite(int referenceId, unsigned int buffSize, void* pBuff, unsigned char priority, void (*callback)(StdFileCallbackResults&, void*), void* pCallbackData) // FUNCTION: SHH 0x100ba3e0 // STUB: SHH360 0x82c12db8
 {
 
 	m_pMutex->Lock(__FILE__, __LINE__);
@@ -654,7 +654,7 @@ int TFileRequestTable::InsertWrite(int referenceId, unsigned int buffSize, void*
 
 
 
-void TFileRequestTable::Remove(int requestId) // FUNCTION: SHH 0x100ba4a0
+void TFileRequestTable::Remove(int requestId) // FUNCTION: SHH 0x100ba4a0 // STUB: SHH360 0x82c12eb0
 {
 
 	m_pMutex->Lock(__FILE__, __LINE__);
@@ -724,7 +724,7 @@ void TFileRequestTable::Remove(int requestId) // FUNCTION: SHH 0x100ba4a0
 
 
 
-bool TFileRequestTable::EntryExists(int requestId) // FUNCTION: SHH 0x100ba5f0
+bool TFileRequestTable::EntryExists(int requestId) // FUNCTION: SHH 0x100ba5f0 // STUB: SHH360 0x82c12fb0
 {
 	m_pMutex->Lock(__FILE__, __LINE__);
 	bool found = false;
@@ -749,7 +749,7 @@ bool TFileRequestTable::EntryExists(int requestId) // FUNCTION: SHH 0x100ba5f0
 
 
 
-bool TFileRequestTable::HaveEntries() // FUNCTION: SHH 0x100ba670
+bool TFileRequestTable::HaveEntries() // FUNCTION: SHH 0x100ba670 // STUB: SHH360 0x82c13028
 {
 	m_pMutex->Lock(__FILE__, __LINE__);
 	bool haveEntries = m_pEntries != 0;

@@ -28,18 +28,18 @@
 
 
 
-TBlurJitter::TBlurJitter() // FUNCTION: SHH 0x10df0cf0
+TBlurJitter::TBlurJitter() // FUNCTION: SHH 0x10df0cf0 // FUNCTION: SHH360 0x82b051e0
 	: m_pIMesh(0), m_pTGMMesh(0), m_OrientationMtx(true), m_bOrientToCamera(true),
 	  m_AxisDepth(2.0f, 2.0f, 2.0f), m_bDoNotTint(false), m_bUseWeaponGlow(false), m_bUseWeaponGlowTint(false)
 {
 }
-void TBlurJitter::Reset() // FUNCTION: SHH 0x10df0da0
+void TBlurJitter::Reset() // FUNCTION: SHH 0x10df0da0 // FUNCTION: SHH360 0x82b050e0
 {
 	m_pIMesh = 0;
 	m_pTGMMesh = 0;
 }
 
-void TBlurJitter::Start() // FUNCTION: SHH 0x10df0dc0
+void TBlurJitter::Start() // FUNCTION: SHH 0x10df0dc0 // STUB: SHH360 0x82b052d0
 {
 	TGMMesh* pTGMMesh = GetTGMMesh();
 
@@ -70,7 +70,7 @@ void TBlurJitter::Start() // FUNCTION: SHH 0x10df0dc0
 	}
 }
 
-void TBlurJitter::Stop(IObject* pIMesh) // FUNCTION: SHH 0x10df0f30
+void TBlurJitter::Stop(IObject* pIMesh) // FUNCTION: SHH 0x10df0f30 // FUNCTION: SHH360 0x82b055d0
 {
 	IObject* pOldIMesh = m_pIMesh;
 	TGMMesh* pOldTGMMesh = m_pTGMMesh;
@@ -80,7 +80,7 @@ void TBlurJitter::Stop(IObject* pIMesh) // FUNCTION: SHH 0x10df0f30
 	m_pIMesh = pOldIMesh; m_pTGMMesh = pOldTGMMesh;
 }
 
-void TBlurJitter::Stop(TGMMesh* pTGMMesh) // FUNCTION: SHH 0x10df0f80
+void TBlurJitter::Stop(TGMMesh* pTGMMesh) // FUNCTION: SHH 0x10df0f80 // FUNCTION: SHH360 0x82b05608
 {
 	IObject* pOldIMesh = m_pIMesh;
 	TGMMesh* pOldTGMMesh = m_pTGMMesh;
@@ -90,7 +90,7 @@ void TBlurJitter::Stop(TGMMesh* pTGMMesh) // FUNCTION: SHH 0x10df0f80
 	m_pIMesh = pOldIMesh; m_pTGMMesh = pOldTGMMesh;
 }
 
-void TBlurJitter::Stop() // FUNCTION: SHH 0x10df0fd0
+void TBlurJitter::Stop() // FUNCTION: SHH 0x10df0fd0 // STUB: SHH360 0x82b05460
 {
 	if (m_pIMesh)
 	{
@@ -117,22 +117,22 @@ void TBlurJitter::Stop() // FUNCTION: SHH 0x10df0fd0
 	m_pTGMMesh = 0;
 }
 
-bool TBlurJitter::IsManagingMesh(IObject* pIMesh) // FUNCTION: SHH 0x10df1110
+bool TBlurJitter::IsManagingMesh(IObject* pIMesh) // FUNCTION: SHH 0x10df1110 // FUNCTION: SHH360 0x82b050f0
 {
 	return m_pIMesh == pIMesh;
 }
 
-bool TBlurJitter::IsManagingMesh(TGMMesh* pTGMMesh) // FUNCTION: SHH 0x10df1130
+bool TBlurJitter::IsManagingMesh(TGMMesh* pTGMMesh) // FUNCTION: SHH 0x10df1130 // FUNCTION: SHH360 0x82b05108
 {
 	return m_pTGMMesh == pTGMMesh || (m_pIMesh && m_pIMesh->Mesh() == pTGMMesh);
 }
 
-bool TBlurJitter::IsRunning() // FUNCTION: SHH 0x10df1180
+bool TBlurJitter::IsRunning() // FUNCTION: SHH 0x10df1180 // FUNCTION: SHH360 0x82b05280
 {
 	return GetTGMMesh() != 0;
 }
 
-void TBlurJitter::Tick(float fElapsed) // FUNCTION: SHH 0x10df11a0
+void TBlurJitter::Tick(float fElapsed) // FUNCTION: SHH 0x10df11a0 // STUB: SHH360 0x82b05640
 {
 	TGMMesh* pTGMMesh = GetTGMMesh();
 
@@ -209,7 +209,7 @@ void TBlurJitter::Tick(float fElapsed) // FUNCTION: SHH 0x10df11a0
 
 
 
-TGMMesh* TBlurJitter::GetTGMMesh() // FUNCTION: SHH 0x10df1490
+TGMMesh* TBlurJitter::GetTGMMesh() // FUNCTION: SHH 0x10df1490 // FUNCTION: SHH360 0x82b05170
 {
 	TGMMesh* pTGMMesh = 0;
 

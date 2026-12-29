@@ -178,7 +178,7 @@ struct TSoundDirection
 	TString Desc(); // dialoguedirection.cpp:579
 	void Activate(TString& tag, TDialogueEngine& engine) const; // dialoguedirection.cpp:361
 }; // sizeof 0xC
-inline TArchive& operator<<(TArchive& aArchive, TSoundDirection& SD) // FUNCTION: SHH 0x10135790
+inline TArchive& operator<<(TArchive& aArchive, TSoundDirection& SD) // FUNCTION: SHH 0x10135790 // FUNCTION: SHH360 0x82267b60
 {
 	aArchive << SD.m_volume;
 	aArchive << SD.m_range;
@@ -217,7 +217,7 @@ struct TCameraDirection
 	TString Desc(); // dialoguedirection.cpp:586
 	void Activate(TString& tag, TDialogueEngine& engine) const; // dialoguedirection.cpp:352
 }; // sizeof 0x60
-inline TArchive& operator<<(TArchive& aArchive, TCameraDirection& CD) // FUNCTION: SHH 0x10134f00
+inline TArchive& operator<<(TArchive& aArchive, TCameraDirection& CD) // FUNCTION: SHH 0x10134f00 // FUNCTION: SHH360 0x82267bd8
 {
 
 	aArchive << CD.Flags;
@@ -259,7 +259,7 @@ struct TMorphDirection
 	bool operator==(const TMorphDirection&) const;
 }; // sizeof 0x10
 
-inline TArchive& operator<<(TArchive& aArchive, TMorphDirection& MD) // FUNCTION: SHH 0x10135440
+inline TArchive& operator<<(TArchive& aArchive, TMorphDirection& MD) // FUNCTION: SHH 0x10135440 // FUNCTION: SHH360 0x82267ce8
 {
 	aArchive << MD.m_frame;
 	aArchive << MD.m_tweenIn;
@@ -289,12 +289,12 @@ struct TAnimationDirection
 	float m_headTrackTime;
 	TString m_headTrackTag;
 	TMorphDirection m_morphs[4];
-	TAnimationDirection() {} // FUNCTION: SHH 0x10135250
+	TAnimationDirection() {} // FUNCTION: SHH 0x10135250 // FUNCTION: SHH360 0x82267d78
 	bool operator==(const TAnimationDirection&) const;
 	TString Desc(); // dialoguedirection.cpp:593
 	void Activate(TString& tag, TDialogueEngine& engine, float duration) const; // dialoguedirection.cpp:233
 }; // sizeof 0x60
-inline TArchive& operator<<(TArchive& aArchive, TAnimationDirection& AD) // FUNCTION: SHH 0x10135330
+inline TArchive& operator<<(TArchive& aArchive, TAnimationDirection& AD) // FUNCTION: SHH 0x10135330 // FUNCTION: SHH360 0x82267e08
 {
 
 	aArchive << AD.m_animName;
@@ -338,12 +338,12 @@ struct TDialogueDirection
 	TArray<TAnimationDirection> m_animationDirections;
 	TArray<TEventDirection> m_eventDirections;
 	TArray<TSoundDirection> m_soundDirections;
-	void Reset() { m_cameraDirections.Reset(); m_animationDirections.Reset(); m_eventDirections.Reset(); m_soundDirections.Reset(); } // FUNCTION: SHH 0x10133650
+	void Reset() { m_cameraDirections.Reset(); m_animationDirections.Reset(); m_eventDirections.Reset(); m_soundDirections.Reset(); } // FUNCTION: SHH 0x10133650 // FUNCTION: SHH360 0x82275e08
 }; // sizeof 0x80
 
 
 
-inline TArchive& operator<<(TArchive& aArchive, TDialogueDirection& DD) // FUNCTION: SHH 0x101337c0
+inline TArchive& operator<<(TArchive& aArchive, TDialogueDirection& DD) // FUNCTION: SHH 0x101337c0 // FUNCTION: SHH360 0x82280328
 {
 	aArchive << DD.m_cameraDirections;
 	aArchive << DD.m_animationDirections;
@@ -385,7 +385,7 @@ struct TDialogueEvent
 
 
 
-inline TArchive& operator<<(TArchive& aArchive, TDialogueEvent& DE) // FUNCTION: SHH 0x1013a250
+inline TArchive& operator<<(TArchive& aArchive, TDialogueEvent& DE) // FUNCTION: SHH 0x1013a250 // FUNCTION: SHH360 0x82267f78
 {
 	unsigned int type = DE.m_type;
 	aArchive << type;
@@ -453,7 +453,7 @@ struct TDialogueLine
 	float LastTimePlayed;
 	TSList<TDialogueEvent> DialogueEvents;
 
-	TDialogueLine() {} // FUNCTION: SHH 0x10139e10
+	TDialogueLine() {} // FUNCTION: SHH 0x10139e10 // FUNCTION: SHH360 0x82275ec0
 	TDialogueLine(const void*);
 	void Clear();
 	bool IsDummy();
@@ -496,7 +496,7 @@ struct TDialogueLine
 
 
 
-inline TArchive& operator<<(TArchive& aArchive, TDialogueLine& DL) // FUNCTION: SHH 0x10139f00
+inline TArchive& operator<<(TArchive& aArchive, TDialogueLine& DL) // FUNCTION: SHH 0x10139f00 // FUNCTION: SHH360 0x82272cf8
 {
 	aArchive << DL.Flags;
 	aArchive << DL.Priority;
@@ -713,7 +713,7 @@ struct TDialogueType
 	TDialogueType() : m_lastSpokenTime(0.0f), m_expressionIndex(0) {}
 }; // sizeof 0x2C
 
-inline TArchive& operator<<(TArchive& aArchive, TDialogueType& DT) // FUNCTION: SHH 0x10139ac0
+inline TArchive& operator<<(TArchive& aArchive, TDialogueType& DT) // FUNCTION: SHH 0x10139ac0 // FUNCTION: SHH360 0x82268178
 {
 	aArchive << DT.m_name;
 	aArchive << DT.m_minTimeAny;
@@ -811,7 +811,7 @@ struct TDialogueExpression
 
 
 
-inline TArchive& operator<<(TArchive& aArchive, TDialogueExpression& DE) // FUNCTION: SHH 0x10139700
+inline TArchive& operator<<(TArchive& aArchive, TDialogueExpression& DE) // FUNCTION: SHH 0x10139700 // FUNCTION: SHH360 0x82268420
 {
 	aArchive << DE.m_eyebrowsFrame;
 	aArchive << DE.m_eyeballsFrame;

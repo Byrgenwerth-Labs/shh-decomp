@@ -7,7 +7,7 @@ TArray<TNM_PathNode> TNMPathNodeManager::s_dNodeList;
 unsigned int TNMPathNodeManager::m_dPathNodeAreaBaseIdx[255];
 
 
-void TNMPathNodeManager::CleanupList() // FUNCTION: SHH 0x10073f90
+void TNMPathNodeManager::CleanupList() // FUNCTION: SHH 0x10073f90 // FUNCTION: SHH360 0x829d3e10
 {
 	s_dNodeList.Clear();
 	s_bGenerated = false;
@@ -15,7 +15,7 @@ void TNMPathNodeManager::CleanupList() // FUNCTION: SHH 0x10073f90
 
 
 
-void TNMPathNodeManager::GeneratePathNodeList() // FUNCTION: SHH 0x10073fb0
+void TNMPathNodeManager::GeneratePathNodeList() // FUNCTION: SHH 0x10073fb0 // STUB: SHH360 0x829d43c0
 {
 	TNavMesh* pNavmesh = TNavMesh::GetSingleton();
 	if (!pNavmesh)
@@ -190,14 +190,14 @@ void TNMPathNodeManager::GeneratePathNodeList() // FUNCTION: SHH 0x10073fb0
 
 
 
-void TNMPathNodeManager::GetPathNodeIdx(TNMEdgeLocater areaedge, unsigned int& pathnodeidx) // FUNCTION: SHH 0x10074aa0
+void TNMPathNodeManager::GetPathNodeIdx(TNMEdgeLocater areaedge, unsigned int& pathnodeidx) // FUNCTION: SHH 0x10074aa0 // FUNCTION: SHH360 0x829d3848
 {
 	pathnodeidx = m_dPathNodeAreaBaseIdx[areaedge.GetAreaIndex()] + areaedge.GetEdgeIndex();
 
 
 }
 
-void TNMPathNodeManager::GetPathNodeIdx(TNMFaceLocater areaface, TArray<unsigned int>& pathnodeidx) // FUNCTION: SHH 0x10074ad0
+void TNMPathNodeManager::GetPathNodeIdx(TNMFaceLocater areaface, TArray<unsigned int>& pathnodeidx) // FUNCTION: SHH 0x10074ad0 // FUNCTION: SHH360 0x829d3ed8
 {
 	unsigned short edgeidx[3];
 	TNavMesh* pNavMesh = TNavMesh::GetSingleton();
@@ -215,25 +215,25 @@ void TNMPathNodeManager::GetPathNodeIdx(TNMFaceLocater areaface, TArray<unsigned
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10075240 ??0TNM_PathNode@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x10075df0 ??_E?$TArray@UTNM_PathNode@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10074f50 ?Clear@?$TArray@UTNM_PathNode@@@@QAEXXZ
-// FUNCTION: SHH 0x10074ff0 ?Add@?$TArray@UTNM_PathNode@@@@QAEHABUTNM_PathNode@@@Z
+// FUNCTION: SHH 0x10075240 ??0TNM_PathNode@@QAE@ABU0@@Z // FUNCTION: SHH360 0x829d3958
+// FUNCTION: SHH 0x10075df0 ??_E?$TArray@UTNM_PathNode@@@@UAEPAXI@Z // FUNCTION: SHH360 0x829d3c60
+// FUNCTION: SHH 0x10074f50 ?Clear@?$TArray@UTNM_PathNode@@@@QAEXXZ // FUNCTION: SHH360 0x829d3bb0
+// FUNCTION: SHH 0x10074ff0 ?Add@?$TArray@UTNM_PathNode@@@@QAEHABUTNM_PathNode@@@Z // FUNCTION: SHH360 0x829d41f0
 // FUNCTION: SHH 0x10075320 ?At@?$TArray@UTNM_PathNode@@@@QAEAAUTNM_PathNode@@H@Z
-// FUNCTION: SHH 0x10075410 ?SetAllocLength@?$TArray@UTNM_PathNode@@@@QAEXH@Z
-// FUNCTION: SHH 0x10075570 ?Expand@?$TArray@UTNM_PathNode@@@@AAEXH@Z
-// FUNCTION: SHH 0x10075610 ?MoveToNewBuffer@?$TArray@UTNM_PathNode@@@@AAEXXZ
+// FUNCTION: SHH 0x10075410 ?SetAllocLength@?$TArray@UTNM_PathNode@@@@QAEXH@Z // FUNCTION: SHH360 0x829d3f70
+// FUNCTION: SHH 0x10075570 ?Expand@?$TArray@UTNM_PathNode@@@@AAEXH@Z // STUB: SHH360 0x829d4090
+// FUNCTION: SHH 0x10075610 ?MoveToNewBuffer@?$TArray@UTNM_PathNode@@@@AAEXXZ // FUNCTION: SHH360 0x829d4138
 // FUNCTION: SHH 0x10075690 ?At@?$TArray@UTNMFace@@@@QAEAAUTNMFace@@H@Z
 // FUNCTION: SHH 0x10075780 ?At@?$TArray@UTNMEdgeAtr@@@@QAEAAUTNMEdgeAtr@@H@Z
 // FUNCTION: SHH 0x10075870 ?At@?$TArray@UTNMArea@@@@QAEAAUTNMArea@@H@Z
-// FUNCTION: SHH 0x10075970 ?Erase@?$TArray@UTNM_PathNode@@@@QAEXPAUTNM_PathNode@@0@Z
-// FUNCTION: SHH 0x10075a80 ?Allocate@?$TArray@UTNM_PathNode@@@@CAPAUTNM_PathNode@@H@Z
-// FUNCTION: SHH 0x10075ad0 ??$UninitializedCopy@PAUTNM_PathNode@@PAU1@@opt@@YAXPAUTNM_PathNode@@00@Z
-// FUNCTION: SHH 0x10075b90 ??$Move@PAUTNM_PathNode@@PAU1@@opt@@YAXPAUTNM_PathNode@@00@Z
-// FUNCTION: SHH 0x10075c50 ??0?$TArray@UTNM_PathNode@@@@QAE@XZ
-// FUNCTION: SHH 0x10075cd0 ?OnHeapSwitch@?$TArray@UTNM_PathNode@@@@UAEXXZ
-// FUNCTION: SHH 0x10075d10 ?OnHeapReset@?$TArray@UTNM_PathNode@@@@UAEXXZ
-// FUNCTION: SHH 0x10075e30 ??1?$TArray@UTNM_PathNode@@@@UAE@XZ
+// FUNCTION: SHH 0x10075970 ?Erase@?$TArray@UTNM_PathNode@@@@QAEXPAUTNM_PathNode@@0@Z // FUNCTION: SHH360 0x829d39d8
+// FUNCTION: SHH 0x10075a80 ?Allocate@?$TArray@UTNM_PathNode@@@@CAPAUTNM_PathNode@@H@Z // FUNCTION: SHH360 0x829d3920
+// FUNCTION: SHH 0x10075ad0 ??$UninitializedCopy@PAUTNM_PathNode@@PAU1@@opt@@YAXPAUTNM_PathNode@@00@Z // FUNCTION: SHH360 0x829d3e78
+// FUNCTION: SHH 0x10075b90 ??$Move@PAUTNM_PathNode@@PAU1@@opt@@YAXPAUTNM_PathNode@@00@Z // FUNCTION: SHH360 0x829d3ea8
+// FUNCTION: SHH 0x10075c50 ??0?$TArray@UTNM_PathNode@@@@QAE@XZ // FUNCTION: SHH360 0x829d3870
+// FUNCTION: SHH 0x10075cd0 ?OnHeapSwitch@?$TArray@UTNM_PathNode@@@@UAEXXZ // FUNCTION: SHH360 0x829d38c8
+// FUNCTION: SHH 0x10075d10 ?OnHeapReset@?$TArray@UTNM_PathNode@@@@UAEXXZ // FUNCTION: SHH360 0x829d3bf8
+// FUNCTION: SHH 0x10075e30 ??1?$TArray@UTNM_PathNode@@@@UAE@XZ // FUNCTION: SHH360 0x829d3b38
 
 template int TArray<TNM_PathNode>::Add(TNM_PathNode const&);
 template TNM_PathNode& TArray<TNM_PathNode>::At(int);

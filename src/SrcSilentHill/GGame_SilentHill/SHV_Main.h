@@ -42,7 +42,7 @@ struct TManager_SilentHill : public TManager_Base
 
 
 
-	virtual void Map_PreUnload() {} // FUNCTION: SHH 0x10dd9c80
+	virtual void Map_PreUnload() {} // FUNCTION: SHH 0x10dd9c80 // STUB: SHH360 0x82aefc00
 	virtual void Map_Unloaded();
 	virtual void Map_Completed();
 	virtual void Map_Ended();

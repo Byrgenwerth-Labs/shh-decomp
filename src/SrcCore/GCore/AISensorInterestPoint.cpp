@@ -29,7 +29,7 @@
 
 
 
-TAISensorInterestPoint::TAISensorInterestPoint() : m_bUseFOV(false) // FUNCTION: SHH 0x106913f0
+TAISensorInterestPoint::TAISensorInterestPoint() : m_bUseFOV(false) // FUNCTION: SHH 0x106913f0 // FUNCTION: SHH360 0x82639b88
 {
 
 }
@@ -42,17 +42,17 @@ TAISensorInterestPoint::TAISensorInterestPoint() : m_bUseFOV(false) // FUNCTION:
 
 
 
-void TAISensorInterestPoint::Save() // FUNCTION: SHH 0x10691420
+void TAISensorInterestPoint::Save() // FUNCTION: SHH 0x10691420 // FUNCTION: SHH360 0x82639bd8
 {
 
 }
 
-void TAISensorInterestPoint::Load() // FUNCTION: SHH 0x10691430
+void TAISensorInterestPoint::Load() // FUNCTION: SHH 0x10691430 // FUNCTION: SHH360 0x82639be0
 {
 
 }
 
-bool TAISensorInterestPoint::SetupValidator(TAIHintValidatorStruct& validator) // FUNCTION: SHH 0x10691440
+bool TAISensorInterestPoint::SetupValidator(TAIHintValidatorStruct& validator) // FUNCTION: SHH 0x10691440 // FUNCTION: SHH360 0x82639c68
 {
 	if (!Parent::SetupValidator(validator))
 		return false;
@@ -64,7 +64,7 @@ bool TAISensorInterestPoint::SetupValidator(TAIHintValidatorStruct& validator) /
 
 }
 
-bool TAISensorInterestPoint::HintValidatorCallback(TAI* pAI, TAISensorHintBase* pSensor, IAIHint* pHint) // FUNCTION: SHH 0x10691470
+bool TAISensorInterestPoint::HintValidatorCallback(TAI* pAI, TAISensorHintBase* pSensor, IAIHint* pHint) // FUNCTION: SHH 0x10691470 // FUNCTION: SHH360 0x82639be8
 {
 	if (!Parent::HintValidatorCallback(pAI, pSensor, pHint))
 		return false;
@@ -78,4 +78,4 @@ bool TAISensorInterestPoint::HintValidatorCallback(TAI* pAI, TAISensorHintBase* 
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x106914c0 ??_ETAISensorInterestPoint@@UAEPAXI@Z
+// FUNCTION: SHH 0x106914c0 ??_ETAISensorInterestPoint@@UAEPAXI@Z // FUNCTION: SHH360 0x82639c18

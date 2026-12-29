@@ -14,7 +14,7 @@ struct TPhysicsMeshMaterial : public hkpMeshMaterial
 	const TBaseProperty* m_pMaterial;
 };
 
-int hkpMeshShape::getMaterialIndex(unsigned int key) const // FUNCTION: SHH 0x10076180
+int hkpMeshShape::getMaterialIndex(unsigned int key) const // FUNCTION: SHH 0x10076180 // FUNCTION: SHH360 0x827b2050
 {
 	int partIndex = key >> (32 - m_numBitsForSubpartIndex);
 	const Subpart& part = m_subparts[partIndex];
@@ -28,7 +28,7 @@ int hkpMeshShape::getMaterialIndex(unsigned int key) const // FUNCTION: SHH 0x10
 	return -1;
 }
 
-const hkpMeshMaterial* hkpMeshShape::getMeshMaterial(unsigned int key) const // FUNCTION: SHH 0x10076100
+const hkpMeshMaterial* hkpMeshShape::getMeshMaterial(unsigned int key) const // FUNCTION: SHH 0x10076100 // FUNCTION: SHH360 0x827b20b0
 {
 	int matIdx = getMaterialIndex(key);
 	if (matIdx != -1)
@@ -40,13 +40,13 @@ const hkpMeshMaterial* hkpMeshShape::getMeshMaterial(unsigned int key) const // 
 	return 0;
 }
 
-bool physics::IsTypeOf(const hkBaseObject* obj, const hkClass& c) // FUNCTION: SHH 0x10075f40
+bool physics::IsTypeOf(const hkBaseObject* obj, const hkClass& c) // FUNCTION: SHH 0x10075f40 // FUNCTION: SHH360 0x827b2128
 {
 	const hkClass* type = hkBuiltinTypeRegistry::getInstance().getVtableClassRegistry()->getClassFromVirtualInstance(obj);
 	return c.isSuperClass(*type);
 }
 
-const hkpMeshShape* physics::GetMeshShape(const hkpCdBody* c) // FUNCTION: SHH 0x10075fa0
+const hkpMeshShape* physics::GetMeshShape(const hkpCdBody* c) // FUNCTION: SHH 0x10075fa0 // FUNCTION: SHH360 0x827b21b0
 {
 	if (!c) return 0;
 	const hkpShape* shape = c->m_shape;
@@ -67,7 +67,7 @@ const hkpMeshShape* physics::GetMeshShape(const hkpCdBody* c) // FUNCTION: SHH 0
 	return 0;
 }
 
-const TBaseProperty* physics::GetSurfaceMaterial(const hkpCdBody* phkCdBody, unsigned int shapeKey) // FUNCTION: SHH 0x10076030
+const TBaseProperty* physics::GetSurfaceMaterial(const hkpCdBody* phkCdBody, unsigned int shapeKey) // FUNCTION: SHH 0x10076030 // FUNCTION: SHH360 0x827b2248
 {
 	if (shapeKey == 0xffffffff) return 0;
 	const hkpMeshShape* meshShape = GetMeshShape(phkCdBody);

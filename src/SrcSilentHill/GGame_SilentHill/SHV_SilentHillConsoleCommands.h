@@ -5,55 +5,55 @@
 
 struct TConsoleCommandPhysicsSnapshot : public TConsoleCommand
 {
-	virtual const char* GetDescription() const { return "Takes a snapshot of all the physics bodies and their state in the world."; } // FUNCTION: SHH 0x10dee3a0
+	virtual const char* GetDescription() const { return "Takes a snapshot of all the physics bodies and their state in the world."; } // FUNCTION: SHH 0x10dee3a0 // FUNCTION: SHH360 0x82afe330
 	virtual bool Execute(const TArray<TString>& dArgs);
 };
 
 struct TConsoleCommandEmo : public TConsoleCommand
 {
-	virtual const char* GetDescription() const { return "Changes a character to a different emotion (i.e. \"emo ALX SadPain\")"; } // FUNCTION: SHH 0x10dee3c0
+	virtual const char* GetDescription() const { return "Changes a character to a different emotion (i.e. \"emo ALX SadPain\")"; } // FUNCTION: SHH 0x10dee3c0 // FUNCTION: SHH360 0x82afe3f0
 	virtual bool Execute(const TArray<TString>& args);
 };
 
 struct TConsoleCommandResetDialogueTrees : public TConsoleCommand
 {
-	virtual const char* GetDescription() const { return "Resets the state of all dialogue trees in a level"; } // FUNCTION: SHH 0x10dee3e0
+	virtual const char* GetDescription() const { return "Resets the state of all dialogue trees in a level"; } // FUNCTION: SHH 0x10dee3e0 // FUNCTION: SHH360 0x82afe450
 	virtual bool Execute(const TArray<TString>& dArgs);
 };
 
 struct TConsoleCommandCreateMapScreenshots : public TConsoleCommand
 {
-	virtual const char* GetDescription() const { return "Takes screenshots of all ICurrentMaps in the level."; } // FUNCTION: SHH 0x10dee400
+	virtual const char* GetDescription() const { return "Takes screenshots of all ICurrentMaps in the level."; } // FUNCTION: SHH 0x10dee400 // FUNCTION: SHH360 0x82afe390
 	virtual bool Execute(const TArray<TString>& dArgs);
 };
 
 struct TConsoleCommandSetMomKilled : public TConsoleCommand
 {
-	virtual const char* GetDescription() const { return "Sets MomKilled stats to true"; } // FUNCTION: SHH 0x10dee420
+	virtual const char* GetDescription() const { return "Sets MomKilled stats to true"; } // FUNCTION: SHH 0x10dee420 // FUNCTION: SHH360 0x82afe4b0
 	virtual bool Execute(const TArray<TString>& dArgs);
 };
 
 struct TConsoleCommandSetDadForgiven : public TConsoleCommand
 {
-	virtual const char* GetDescription() const { return "Sets ForgaveDad stats to true"; } // FUNCTION: SHH 0x10dee440
+	virtual const char* GetDescription() const { return "Sets ForgaveDad stats to true"; } // FUNCTION: SHH 0x10dee440 // FUNCTION: SHH360 0x82afe510
 	virtual bool Execute(const TArray<TString>& dArgs);
 };
 
 struct TConsoleCommandSetWheelerSaved : public TConsoleCommand
 {
-	virtual const char* GetDescription() const { return "Sets WheelerSaved stats to true"; } // FUNCTION: SHH 0x10dee460
+	virtual const char* GetDescription() const { return "Sets WheelerSaved stats to true"; } // FUNCTION: SHH 0x10dee460 // FUNCTION: SHH360 0x82afe570
 	virtual bool Execute(const TArray<TString>& dArgs);
 };
 
 struct TConsoleCommandShowEndingVars : public TConsoleCommand
 {
-	virtual const char* GetDescription() const { return "Shows the status of the ending selection variables"; } // FUNCTION: SHH 0x10dee480
+	virtual const char* GetDescription() const { return "Shows the status of the ending selection variables"; } // FUNCTION: SHH 0x10dee480 // FUNCTION: SHH360 0x82afe5d0
 	virtual bool Execute(const TArray<TString>& dArgs);
 };
 
 struct TConsoleCommandLoadCinematic : public TConsoleCommand
 {
-	virtual const char* GetDescription() const { return "Loads a cin by index"; } // FUNCTION: SHH 0x10dee4a0
+	virtual const char* GetDescription() const { return "Loads a cin by index"; } // FUNCTION: SHH 0x10dee4a0 // FUNCTION: SHH360 0x82afe630
 	virtual bool Execute(const TArray<TString>& dArgs);
 };
 

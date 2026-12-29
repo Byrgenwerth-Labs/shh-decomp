@@ -102,7 +102,7 @@ namespace StringsManager
 
 
 
-void StringsManager::GetDebugInfo(unsigned int& numBytesInUse, unsigned int& numStringsInUse, unsigned int& lgBlockCount, unsigned int& medBlockCount, unsigned int& smBlockCount, unsigned int& lgBlocksAllocated, unsigned int& medBlocksAllocated, unsigned int& smBlocksAllocated, unsigned int& bytesWasted, unsigned int& largeStringBytes) // FUNCTION: SHH 0x10c96f30
+void StringsManager::GetDebugInfo(unsigned int& numBytesInUse, unsigned int& numStringsInUse, unsigned int& lgBlockCount, unsigned int& medBlockCount, unsigned int& smBlockCount, unsigned int& lgBlocksAllocated, unsigned int& medBlocksAllocated, unsigned int& smBlocksAllocated, unsigned int& bytesWasted, unsigned int& largeStringBytes) // FUNCTION: SHH 0x10c96f30 // FUNCTION: SHH360 0x827cda00
 {
 	numBytesInUse = s_nStringBytesInUse;
 	numStringsInUse = s_nNumAllocationsActive;
@@ -215,7 +215,7 @@ namespace StringsManager
 
 
 
-StringsManager::EBlockSize StringsManager::DetermineAllocationBlockSize(unsigned int s) // FUNCTION: SHH 0x10c97270
+StringsManager::EBlockSize StringsManager::DetermineAllocationBlockSize(unsigned int s) // FUNCTION: SHH 0x10c97270 // FUNCTION: SHH360 0x827cdbd8
 {
 	if (s > LARGE_BLOCK_PAYLOAD)
 		return BLK_None;
@@ -228,7 +228,7 @@ StringsManager::EBlockSize StringsManager::DetermineAllocationBlockSize(unsigned
 }
 
 
-void StringsManager::SplitLargeBlock() // FUNCTION: SHH 0x10c972a0
+void StringsManager::SplitLargeBlock() // FUNCTION: SHH 0x10c972a0 // FUNCTION: SHH360 0x827cdc08
 {
 
 
@@ -260,7 +260,7 @@ void StringsManager::SplitLargeBlock() // FUNCTION: SHH 0x10c972a0
 
 }
 
-void StringsManager::SplitMediumBlock() // FUNCTION: SHH 0x10c97400
+void StringsManager::SplitMediumBlock() // FUNCTION: SHH 0x10c97400 // FUNCTION: SHH360 0x827cdce0
 {
 	ASSERTMSG(!s_pFreeBlocksSm, "Shouldn't split medium blocks when smalls are available!");
 	if (!s_pFreeBlocksMed)
@@ -295,7 +295,7 @@ void StringsManager::SplitMediumBlock() // FUNCTION: SHH 0x10c97400
 
 
 }
-void* StringsManager::AllocateLargeBlock(unsigned int s) // FUNCTION: SHH 0x10c97570
+void* StringsManager::AllocateLargeBlock(unsigned int s) // FUNCTION: SHH 0x10c97570 // FUNCTION: SHH360 0x827cddc8
 {
 	if (s_pFreeBlocksLg)
 	{
@@ -312,7 +312,7 @@ void* StringsManager::AllocateLargeBlock(unsigned int s) // FUNCTION: SHH 0x10c9
 }
 
 
-void* StringsManager::AllocateMediumBlock(unsigned int s) // FUNCTION: SHH 0x10c97600
+void* StringsManager::AllocateMediumBlock(unsigned int s) // FUNCTION: SHH 0x10c97600 // FUNCTION: SHH360 0x827cde88
 {
 	if (!s_pFreeBlocksMed)
 		SplitLargeBlock();
@@ -336,7 +336,7 @@ void* StringsManager::AllocateMediumBlock(unsigned int s) // FUNCTION: SHH 0x10c
 }
 
 
-void* StringsManager::AllocateSmallBlock(unsigned int s) // FUNCTION: SHH 0x10c976a0
+void* StringsManager::AllocateSmallBlock(unsigned int s) // FUNCTION: SHH 0x10c976a0 // FUNCTION: SHH360 0x827cdf50
 {
 	if (!s_pFreeBlocksSm)
 		SplitMediumBlock();
@@ -361,7 +361,7 @@ void* StringsManager::AllocateSmallBlock(unsigned int s) // FUNCTION: SHH 0x10c9
 
 
 
-void StringsManager::AddLargeBlockToFreeList(StringsManager::TDynBlock<60>* pBlock) // FUNCTION: SHH 0x10c97740
+void StringsManager::AddLargeBlockToFreeList(StringsManager::TDynBlock<60>* pBlock) // FUNCTION: SHH 0x10c97740 // FUNCTION: SHH360 0x827ce018
 {
 	TDynBlock<LARGE_BLOCK_PAYLOAD>* pRunner = s_pFreeBlocksLg;
 	TDynBlock<LARGE_BLOCK_PAYLOAD>* pPrev = 0;
@@ -387,7 +387,7 @@ void StringsManager::AddLargeBlockToFreeList(StringsManager::TDynBlock<60>* pBlo
 }
 
 
-void StringsManager::AddMediumBlockToFreeList(StringsManager::TDynBlock<28>* pBlock) // FUNCTION: SHH 0x10c977b0
+void StringsManager::AddMediumBlockToFreeList(StringsManager::TDynBlock<28>* pBlock) // FUNCTION: SHH 0x10c977b0 // FUNCTION: SHH360 0x827ce070
 {
 	TDynBlock<MEDIUM_BLOCK_PAYLOAD>* pRunner = s_pFreeBlocksMed;
 	TDynBlock<MEDIUM_BLOCK_PAYLOAD>* pPrev = 0;
@@ -413,7 +413,7 @@ void StringsManager::AddMediumBlockToFreeList(StringsManager::TDynBlock<28>* pBl
 }
 
 
-void StringsManager::AddSmallBlockToFreeList(StringsManager::TDynBlock<12>* pBlock) // FUNCTION: SHH 0x10c97820
+void StringsManager::AddSmallBlockToFreeList(StringsManager::TDynBlock<12>* pBlock) // FUNCTION: SHH 0x10c97820 // FUNCTION: SHH360 0x827ce0c8
 {
 	TDynBlock<SMALL_BLOCK_PAYLOAD>* pRunner = s_pFreeBlocksSm;
 	TDynBlock<SMALL_BLOCK_PAYLOAD>* pPrev = 0;
@@ -437,7 +437,7 @@ void StringsManager::AddSmallBlockToFreeList(StringsManager::TDynBlock<12>* pBlo
 		s_pFreeBlocksSm = pBlock;
 	}
 }
-void StringsManager::FreeLargeBlock(void* p) // FUNCTION: SHH 0x10c97890
+void StringsManager::FreeLargeBlock(void* p) // FUNCTION: SHH 0x10c97890 // FUNCTION: SHH360 0x827ce120
 {
 	TDynBlock<LARGE_BLOCK_PAYLOAD>* pBlock = static_cast<TDynBlock<LARGE_BLOCK_PAYLOAD>*>(p);
 	AddLargeBlockToFreeList(pBlock);
@@ -447,7 +447,7 @@ void StringsManager::FreeLargeBlock(void* p) // FUNCTION: SHH 0x10c97890
 }
 
 
-void StringsManager::FreeMediumBlock(void* p) // FUNCTION: SHH 0x10c97910
+void StringsManager::FreeMediumBlock(void* p) // FUNCTION: SHH 0x10c97910 // FUNCTION: SHH360 0x827ce5a0
 {
 	TDynBlock<MEDIUM_BLOCK_PAYLOAD>* pBlock = static_cast<TDynBlock<MEDIUM_BLOCK_PAYLOAD>*>(p);
 	AddMediumBlockToFreeList(pBlock);
@@ -462,7 +462,7 @@ void StringsManager::FreeMediumBlock(void* p) // FUNCTION: SHH 0x10c97910
 }
 
 
-void StringsManager::FreeSmallBlock(void* p) // FUNCTION: SHH 0x10c979b0
+void StringsManager::FreeSmallBlock(void* p) // FUNCTION: SHH 0x10c979b0 // FUNCTION: SHH360 0x827ce640
 {
 	TDynBlock<SMALL_BLOCK_PAYLOAD>* pBlock = static_cast<TDynBlock<SMALL_BLOCK_PAYLOAD>*>(p);
 	AddSmallBlockToFreeList(pBlock);
@@ -478,7 +478,7 @@ void StringsManager::FreeSmallBlock(void* p) // FUNCTION: SHH 0x10c979b0
 }
 
 
-void StringsManager::ConsolidateMediumBlocks() // FUNCTION: SHH 0x10c97a50
+void StringsManager::ConsolidateMediumBlocks() // FUNCTION: SHH 0x10c97a50 // FUNCTION: SHH360 0x827ce1a0
 {
 	TDynBlock<MEDIUM_BLOCK_PAYLOAD>* pBlock = s_pFreeBlocksMed;
 	TDynBlock<MEDIUM_BLOCK_PAYLOAD>* pPrev = 0;
@@ -513,7 +513,7 @@ void StringsManager::ConsolidateMediumBlocks() // FUNCTION: SHH 0x10c97a50
 
 }
 
-void StringsManager::ConsolidateSmallBlocks() // FUNCTION: SHH 0x10c97b30
+void StringsManager::ConsolidateSmallBlocks() // FUNCTION: SHH 0x10c97b30 // FUNCTION: SHH360 0x827ce268
 {
 	TDynBlock<SMALL_BLOCK_PAYLOAD>* pBlock = s_pFreeBlocksSm;
 	TDynBlock<SMALL_BLOCK_PAYLOAD>* pPrev = 0;
@@ -548,7 +548,7 @@ void StringsManager::ConsolidateSmallBlocks() // FUNCTION: SHH 0x10c97b30
 
 }
 
-void* StringsManager::Allocate(unsigned int s) // FUNCTION: SHH 0x10c97c10
+void* StringsManager::Allocate(unsigned int s) // FUNCTION: SHH 0x10c97c10 // FUNCTION: SHH360 0x827ce330
 {
 	void* pBlock = 0;
 
@@ -624,7 +624,7 @@ void* StringsManager::Allocate(unsigned int s) // FUNCTION: SHH 0x10c97c10
 
 }
 
-void StringsManager::Deallocate(void* p, unsigned int size) // FUNCTION: SHH 0x10c97cf0
+void StringsManager::Deallocate(void* p, unsigned int size) // FUNCTION: SHH 0x10c97cf0 // FUNCTION: SHH360 0x827ce6e0
 {
 	switch (DetermineAllocationBlockSize(size))
 	{
@@ -690,7 +690,7 @@ inline StringsManager::TStrHashNode::~TStrHashNode()
 
 
 
-unsigned int StringsManager::TStrHashNode::ComputeRawMemorySize(int length) // FUNCTION: SHH 0x10c97d90
+unsigned int StringsManager::TStrHashNode::ComputeRawMemorySize(int length) // FUNCTION: SHH 0x10c97d90 // FUNCTION: SHH360 0x827ce490
 {
 	return sizeof(TStrHashNode) + length;
 }
@@ -698,7 +698,7 @@ unsigned int StringsManager::TStrHashNode::ComputeRawMemorySize(int length) // F
 
 
 
-void StringsManager::DestroyStrHashNode(StringsManager::TStrHashNode** p) // FUNCTION: SHH 0x10c97da0
+void StringsManager::DestroyStrHashNode(StringsManager::TStrHashNode** p) // FUNCTION: SHH 0x10c97da0 // STUB: SHH360 0x827ce8c0
 {
 	TStrHashNode* s = *p;
 	*p = s->m_Next;
@@ -718,7 +718,7 @@ void StringsManager::DestroyStrHashNode(StringsManager::TStrHashNode** p) // FUN
 
 
 
-StringsManager::TStrHashNode::TStrHashNode(StringsManager::TStrHashNode::empty_ctor_helper) // FUNCTION: SHH 0x10c97e30
+StringsManager::TStrHashNode::TStrHashNode(StringsManager::TStrHashNode::empty_ctor_helper) // FUNCTION: SHH 0x10c97e30 // FUNCTION: SHH360 0x827ce508
 {
 	m_Next = 0;
 	m_RefCount = 0;
@@ -727,14 +727,14 @@ StringsManager::TStrHashNode::TStrHashNode(StringsManager::TStrHashNode::empty_c
 }
 
 
-StringsManager::TStrHashNode& StringsManager::TStrHashNode::MSVC_BugWorkaround() // FUNCTION: SHH 0x10c97e70
+StringsManager::TStrHashNode& StringsManager::TStrHashNode::MSVC_BugWorkaround() // FUNCTION: SHH 0x10c97e70 // FUNCTION: SHH360 0x827ce788
 {
 	static TStrHashNode n((empty_ctor_helper()));
 	return n;
 }
 
 
-StringsManager::TStrHashNode& StringsManager::EmptyStrHashNode() // FUNCTION: SHH 0x10c97ef0
+StringsManager::TStrHashNode& StringsManager::EmptyStrHashNode() // FUNCTION: SHH 0x10c97ef0 // FUNCTION: SHH360 0x827ce810
 {
 	return TStrHashNode::MSVC_BugWorkaround();
 }
@@ -742,7 +742,7 @@ StringsManager::TStrHashNode& StringsManager::EmptyStrHashNode() // FUNCTION: SH
 
 
 
-void StringsManager::CreateStrHashNode(StringsManager::TStrHashNode** p, const char* value, int length) // FUNCTION: SHH 0x10c97f00
+void StringsManager::CreateStrHashNode(StringsManager::TStrHashNode** p, const char* value, int length) // FUNCTION: SHH 0x10c97f00 // FUNCTION: SHH360 0x827ce818
 {
 	void* rawMemory = AllocateRawMemoryForStrHashNode(length);
 	TStrHashNode* s = new (rawMemory) TStrHashNode(value, length);

@@ -54,7 +54,7 @@ static const char* XMLSpecialFXStrings[XML_SFX_COUNT + 1] =
 
 struct TXMLSpecialFX {
 	// vfptr /* +0x000 */, 14-slot vtable
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10363080
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10363080 // FUNCTION: SHH360 0x827437b8
 	static const char* XML_GetName() { return "TXMLSpecialFX"; }
 
 
@@ -63,9 +63,9 @@ struct TXMLSpecialFX {
 
 
 
-	TXMLSpecialFX(XMLSpecialFXType type) : m_enable(false), m_inited(false), m_rampTime(0.0f), m_type(type) {} // FUNCTION: SHH 0x10363020
+	TXMLSpecialFX(XMLSpecialFXType type) : m_enable(false), m_inited(false), m_rampTime(0.0f), m_type(type) {} // FUNCTION: SHH 0x10363020 // FUNCTION: SHH360 0x82743750
 
-	virtual ~TXMLSpecialFX() {} // FUNCTION: SHH 0x103630a0
+	virtual ~TXMLSpecialFX() {} // FUNCTION: SHH 0x103630a0 // FUNCTION: SHH360 0x827437c8
 	void SetupInterp(TXMLSpecialFX*);
 
 
@@ -74,27 +74,27 @@ struct TXMLSpecialFX {
 
 
 
-	virtual void XML_Serialize(TXMLPropertyFormatter& f) { XML_Serialize_Common(f); } // FUNCTION: SHH 0x103630d0
+	virtual void XML_Serialize(TXMLPropertyFormatter& f) { XML_Serialize_Common(f); } // FUNCTION: SHH 0x103630d0 // FUNCTION: SHH360 0x827598b8
 
-	virtual void Dbg_Serialize(TDbgXmlPropertyReader& f) { XML_Serialize_Common(f); } // FUNCTION: SHH 0x10363100
+	virtual void Dbg_Serialize(TDbgXmlPropertyReader& f) { XML_Serialize_Common(f); } // FUNCTION: SHH 0x10363100 // FUNCTION: SHH360 0x82748e18
 	virtual void SetRnDEffect(TRndVFX*) = 0; // vtbl slot 4
 	virtual void InitRnDEffect(TRndVFX*) = 0; // vtbl slot 5
 
 
 
-	virtual void Release(TRndVFX* pFX) {} // FUNCTION: SHH 0x10363120
-	virtual void SetCameraAttributes(ICameraControlManager* pMCam) {} // FUNCTION: SHH 0x10363130
+	virtual void Release(TRndVFX* pFX) {} // FUNCTION: SHH 0x10363120 // FUNCTION: SHH360 0x827437e0
+	virtual void SetCameraAttributes(ICameraControlManager* pMCam) {} // FUNCTION: SHH 0x10363130 // FUNCTION: SHH360 0x827437e8
 
 
 
 
-	virtual bool Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio) // FUNCTION: SHH 0x10363140
+	virtual bool Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio) // FUNCTION: SHH 0x10363140 // FUNCTION: SHH360 0x827437f0
 	{
 		*this = *pTargetFXState;
 		return true;
 	}
 
-	virtual TXMLSpecialFX& operator=(const TXMLSpecialFX& otherEffect) // FUNCTION: SHH 0x10363170
+	virtual TXMLSpecialFX& operator=(const TXMLSpecialFX& otherEffect) // FUNCTION: SHH 0x10363170 // FUNCTION: SHH360 0x827373e8
 	{
 		m_inited = otherEffect.m_inited;
 		m_name = otherEffect.m_name;
@@ -104,9 +104,9 @@ struct TXMLSpecialFX {
 	}
 
 	virtual TXMLSpecialFX* CreateCopy() = 0; // vtbl slot 10
-	virtual void LockResources() {} // FUNCTION: SHH 0x103631d0
-	virtual void UnlockResources() {} // FUNCTION: SHH 0x103631e0
-	virtual void PreCacheResources() {} // FUNCTION: SHH 0x103631f0
+	virtual void LockResources() {} // FUNCTION: SHH 0x103631d0 // FUNCTION: SHH360 0x82743820
+	virtual void UnlockResources() {} // FUNCTION: SHH 0x103631e0 // FUNCTION: SHH360 0x82743828
+	virtual void PreCacheResources() {} // FUNCTION: SHH 0x103631f0 // FUNCTION: SHH360 0x82743830
 	float GetRampTime() { return m_rampTime; } // xmlspecialfxobjects.h:115
 	float SetRampTime(float newTime) { return m_rampTime = newTime; } // xmlspecialfxobjects.h:116
 	XMLSpecialFXType GetType() const { return m_type; } // xmlspecialfxobjects.h:118
@@ -128,7 +128,7 @@ protected:
 	{
 		return x + (y - x) * amount;
 	}
-	TRGB InterpolateValue(TRGB& x, TRGB& y, float amount) // FUNCTION: SHH 0x10365910
+	TRGB InterpolateValue(TRGB& x, TRGB& y, float amount) // FUNCTION: SHH 0x10365910 // FUNCTION: SHH360 0x827446e8
 	{
 		TRGB ret;
 		ret.r = InterpolateValue(x.r, y.r, amount);
@@ -136,7 +136,7 @@ protected:
 		ret.b = InterpolateValue(x.b, y.b, amount);
 		return ret;
 	}
-	TVector InterpolateValue(TVector& x, TVector& y, float amount) // FUNCTION: SHH 0x10367f40
+	TVector InterpolateValue(TVector& x, TVector& y, float amount) // FUNCTION: SHH 0x10367f40 // FUNCTION: SHH360 0x82748e20
 	{
 		TVector ret;
 		ret.x = InterpolateValue(x.x, y.x, amount);

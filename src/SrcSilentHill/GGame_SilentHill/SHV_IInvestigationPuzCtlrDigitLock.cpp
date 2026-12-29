@@ -1,24 +1,24 @@
 #include "SHV_IInvestigationPuzCtlrDigitLock.h"
 #include "../../SrcCore/GCore/GObjects/InstanceManager.h"
 #include "StdDynArray.hpp"
-INSTANCE_IMPLEMENT(IInvestigationPuzzle_DigitLock, IInvestigationPuzzleController) // FUNCTION: SHH 0x10e81070 // FUNCTION: SHH 0x10e81080 // FUNCTION: SHH 0x10e81090 // FUNCTION: SHH 0x10e810a0 // FUNCTION: SHH 0x10e810b0
+INSTANCE_IMPLEMENT(IInvestigationPuzzle_DigitLock, IInvestigationPuzzleController) // FUNCTION: SHH 0x10e81070 // FUNCTION: SHH 0x10e81080 // FUNCTION: SHH 0x10e81090 // FUNCTION: SHH 0x10e810a0 // FUNCTION: SHH 0x10e810b0 // FUNCTION: SHH360 0x82b65558 // FUNCTION: SHH360 0x82b65568 // FUNCTION: SHH360 0x82b65578 // FUNCTION: SHH360 0x82b65580 // STUB: SHH360 0x82b65590
 
 
 
 
-void IInvestigationPuzzle_DigitLock::Prop_Serialize() // FUNCTION: SHH 0x10e810f0
+void IInvestigationPuzzle_DigitLock::Prop_Serialize() // FUNCTION: SHH 0x10e810f0 // FUNCTION: SHH360 0x82b664c8
 {
 	IInvestigationPuzzleController::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddBool("Is this the master puzzle", m_bIsMasterPuzzle, 0)->SetHelpText("Is this the digit lock puzzle that will query the others for success");
 	GetClassScriptDef()->Prop_AddInstPtrList("Other digit lock puzzles", m_dDigitPuzzles, 255, 0)->SetHelpText("If this is the master puzzle then all other digit lock puzzles in this list must be solved for this one to be solved");
 }
 
-void IInvestigationPuzzle_DigitLock::Tick() // FUNCTION: SHH 0x10e81170
+void IInvestigationPuzzle_DigitLock::Tick() // FUNCTION: SHH 0x10e81170 // FUNCTION: SHH360 0x82b655c0
 {
 }
 
 
-void IInvestigationPuzzle_DigitLock::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e81180
+void IInvestigationPuzzle_DigitLock::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e81180 // STUB: SHH360 0x82b65ed8
 {
 	if (m_bSolved && !m_bAlreadySolved)
 	{
@@ -39,12 +39,12 @@ void IInvestigationPuzzle_DigitLock::Tick(const TGTickParams& params) // FUNCTIO
 	}
 }
 
-bool IInvestigationPuzzle_DigitLock::ProcessInterrupt() // FUNCTION: SHH 0x10e81260
+bool IInvestigationPuzzle_DigitLock::ProcessInterrupt() // FUNCTION: SHH 0x10e81260 // FUNCTION: SHH360 0x82b655c8
 {
 	return true;
 }
 
-bool IInvestigationPuzzle_DigitLock::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10e81270
+bool IInvestigationPuzzle_DigitLock::ProcessState(TInvestigationInputEnum input, float elapsed) // FUNCTION: SHH 0x10e81270 // FUNCTION: SHH360 0x82b655d0
 {
 	return false;
 }
@@ -52,7 +52,7 @@ bool IInvestigationPuzzle_DigitLock::ProcessState(TInvestigationInputEnum input,
 
 
 
-bool IInvestigationPuzzle_DigitLock::TestForSolution() // FUNCTION: SHH 0x10e81280
+bool IInvestigationPuzzle_DigitLock::TestForSolution() // FUNCTION: SHH 0x10e81280 // STUB: SHH360 0x82b65af0
 {
 	if (m_dDigitPuzzles.Length() == 0 && !m_bIsMasterPuzzle)
 		m_bIsMasterPuzzle = true;
@@ -76,7 +76,7 @@ bool IInvestigationPuzzle_DigitLock::TestForSolution() // FUNCTION: SHH 0x10e812
 	return m_bIsMasterPuzzleFocusPointSolved;
 }
 
-void IInvestigationPuzzle_DigitLock::PuzzleStateMachineMessage(TPuzzleStateMachineMessage* pMessage) // FUNCTION: SHH 0x10e81490
+void IInvestigationPuzzle_DigitLock::PuzzleStateMachineMessage(TPuzzleStateMachineMessage* pMessage) // FUNCTION: SHH 0x10e81490 // STUB: SHH360 0x82b66548
 {
 	TPuzzleDigitLockStateMachineMessage* pDigitMessage = rtti_cast<TPuzzleDigitLockStateMachineMessage>(pMessage);
 	TPuzzleDigitLockStateMachineMessageRequestID* pRequestMessage;
@@ -121,7 +121,7 @@ bool IInvestigationPuzzle_DigitLock::IsCursorInBounds(IInvestigationFocusPoint* 
 	return false;
 }
 
-bool IInvestigationPuzzle_DigitLock::Init() // FUNCTION: SHH 0x10e81600
+bool IInvestigationPuzzle_DigitLock::Init() // FUNCTION: SHH 0x10e81600 // STUB: SHH360 0x82b66750
 {
 	if (!IInvestigationPuzzleController::Init())
 	{
@@ -143,7 +143,7 @@ bool IInvestigationPuzzle_DigitLock::Init() // FUNCTION: SHH 0x10e81600
 	return true;
 }
 
-void IInvestigationPuzzle_DigitLock::SetAllSolved() // FUNCTION: SHH 0x10e817a0
+void IInvestigationPuzzle_DigitLock::SetAllSolved() // FUNCTION: SHH 0x10e817a0 // FUNCTION: SHH360 0x82b65d28
 {
 	for (int i = m_dPuzzleFPList.Length() - 1; i >= 0; --i)
 	{
@@ -151,13 +151,13 @@ void IInvestigationPuzzle_DigitLock::SetAllSolved() // FUNCTION: SHH 0x10e817a0
 	}
 }
 
-void IInvestigationPuzzle_DigitLock::AddMasterPuzzle(IInvestigationPuzzle_DigitLock* pMasterPuzzle) // FUNCTION: SHH 0x10e81800
+void IInvestigationPuzzle_DigitLock::AddMasterPuzzle(IInvestigationPuzzle_DigitLock* pMasterPuzzle) // FUNCTION: SHH 0x10e81800 // FUNCTION: SHH360 0x82b666c0
 {
 	m_dDigitPuzzles.Clear();
 	m_dDigitPuzzles.Add(IInstancePtr<IInvestigationPuzzle_DigitLock>(pMasterPuzzle));
 }
 
-void IInvestigationPuzzle_DigitLock::RequestSolutionTest() // FUNCTION: SHH 0x10e81890
+void IInvestigationPuzzle_DigitLock::RequestSolutionTest() // FUNCTION: SHH 0x10e81890 // STUB: SHH360 0x82b655d8
 {
 	if (m_bTestingForSolution)
 		return;
@@ -177,30 +177,30 @@ void IInvestigationPuzzle_DigitLock::RequestSolutionTest() // FUNCTION: SHH 0x10
 	m_bTestingForSolution = false;
 }
 
-// FUNCTION: SHH 0x10e82590 ?CreateInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_DigitLock@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10e82710 ?GetTypeInfo@?$TScriptDefTemplate@UIInvestigationPuzzle_DigitLock@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e82740 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_DigitLock@@@@MAEPAUIInstance@@XZ // Open. The declined default object constructor reserves a different frame in retail.
+// FUNCTION: SHH 0x10e82590 ?CreateInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_DigitLock@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b656a8
+// FUNCTION: SHH 0x10e82710 ?GetTypeInfo@?$TScriptDefTemplate@UIInvestigationPuzzle_DigitLock@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b65930
+// FUNCTION: SHH 0x10e82740 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_DigitLock@@@@MAEPAUIInstance@@XZ // Open. The declined default object constructor reserves a different frame in retail. // STUB: SHH360 0x82b661b8
 // FUNCTION: SHH 0x10e82ad0 ??_GIInvestigationPuzzle_DigitLock@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e82b70 ??_E?$TScriptDefTemplate@UIInvestigationPuzzle_DigitLock@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e82b70 ??_E?$TScriptDefTemplate@UIInvestigationPuzzle_DigitLock@@@@UAEPAXI@Z // STUB: SHH360 0x82b65780
 
-// FUNCTION: SHH 0x10e81bf0 ?Add@?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@QAEHABU?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@Z
+// FUNCTION: SHH 0x10e81bf0 ?Add@?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@QAEHABU?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@Z // FUNCTION: SHH360 0x82b66360
 template int TArray<IInstancePtr<IInvestigationPuzzle_DigitLock> >::Add(IInstancePtr<IInvestigationPuzzle_DigitLock> const&);
-// FUNCTION: SHH 0x10e820d0 ?MoveToNewBuffer@?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@AAEXXZ
+// FUNCTION: SHH 0x10e820d0 ?MoveToNewBuffer@?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@AAEXXZ // FUNCTION: SHH360 0x82b65fe8
 template void TArray<IInstancePtr<IInvestigationPuzzle_DigitLock> >::MoveToNewBuffer();
-// FUNCTION: SHH 0x10e821b0 ?SetAllocLength@?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@QAEXH@Z
+// FUNCTION: SHH 0x10e821b0 ?SetAllocLength@?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@QAEXH@Z // FUNCTION: SHH360 0x82b66080
 template void TArray<IInstancePtr<IInvestigationPuzzle_DigitLock> >::SetAllocLength(int);
 
-// FUNCTION: SHH 0x10e81b30 ?Clear@?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@QAEXXZ
+// FUNCTION: SHH 0x10e81b30 ?Clear@?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@QAEXXZ // FUNCTION: SHH360 0x82b65fa0
 template void TArray<IInstancePtr<IInvestigationPuzzle_DigitLock> >::Clear();
 // FUNCTION: SHH 0x10e81e50 ??1?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@QAE@XZ
 template IInstancePtr<IInvestigationPuzzle_DigitLock>::~IInstancePtr();
-// FUNCTION: SHH 0x10e81f40 ?At@?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@QAEAAU?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@H@Z
+// FUNCTION: SHH 0x10e81f40 ?At@?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@QAEAAU?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@H@Z // FUNCTION: SHH360 0x82b65838
 template IInstancePtr<IInvestigationPuzzle_DigitLock>& TArray<IInstancePtr<IInvestigationPuzzle_DigitLock> >::At(int);
-// FUNCTION: SHH 0x10e82030 ?Expand@?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@AAEXH@Z
+// FUNCTION: SHH 0x10e82030 ?Expand@?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@AAEXH@Z // STUB: SHH360 0x82b662b0
 template void TArray<IInstancePtr<IInvestigationPuzzle_DigitLock> >::Expand(int);
-// FUNCTION: SHH 0x10e82380 ?Allocate@?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@CAPAU?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@H@Z
+// FUNCTION: SHH 0x10e82380 ?Allocate@?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@CAPAU?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@H@Z // FUNCTION: SHH360 0x82b658d8
 template IInstancePtr<IInvestigationPuzzle_DigitLock>* TArray<IInstancePtr<IInvestigationPuzzle_DigitLock> >::Allocate(int);
-// FUNCTION: SHH 0x10e823d0 ?Erase@?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@QAEXPAU?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@0@Z
+// FUNCTION: SHH 0x10e823d0 ?Erase@?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@QAEXPAU?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@0@Z // FUNCTION: SHH360 0x82b65e00
 template void TArray<IInstancePtr<IInvestigationPuzzle_DigitLock> >::Erase(IInstancePtr<IInvestigationPuzzle_DigitLock>*, IInstancePtr<IInvestigationPuzzle_DigitLock>*);
 // FUNCTION: SHH 0x10e82bc0 ??0?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@QAE@XZ
 template TArray<IInstancePtr<IInvestigationPuzzle_DigitLock> >::TArray();
@@ -211,14 +211,14 @@ template void TArray<IInstancePtr<IInvestigationPuzzle_DigitLock> >::OnHeapSwitc
 // FUNCTION: SHH 0x10e82db0 ?OnHeapReset@?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@UAEXXZ
 template void TArray<IInstancePtr<IInvestigationPuzzle_DigitLock> >::OnHeapReset();
 // FUNCTION: SHH 0x10e82eb0 ??_E?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e81d90 ??$Prop_AddInstPtrList@UIInvestigationPuzzle_DigitLock@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@FG@Z
+// FUNCTION: SHH 0x10e81d90 ??$Prop_AddInstPtrList@UIInvestigationPuzzle_DigitLock@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@FG@Z // FUNCTION: SHH360 0x82b66418
 
-// FUNCTION: SHH 0x10e824f0 ??$Move@PAU?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@00@Z
+// FUNCTION: SHH 0x10e824f0 ??$Move@PAU?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@00@Z // FUNCTION: SHH360 0x82b65ea8
 
 #include "SHV_IInvestigationFocusState_Puzzles.h"
 #include "StdRTTI.h"
 
-// FUNCTION: SHH 0x10e81e60 ??$rtti_cast@UTPuzzleDigitLockStateMachineMessage@@@@YAPAUTPuzzleDigitLockStateMachineMessage@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10e81e60 ??$rtti_cast@UTPuzzleDigitLockStateMachineMessage@@@@YAPAUTPuzzleDigitLockStateMachineMessage@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82b659b0
 template TPuzzleDigitLockStateMachineMessage* rtti_cast<TPuzzleDigitLockStateMachineMessage>(TRTTI*);
-// FUNCTION: SHH 0x10e81ed0 ??$rtti_cast@UTPuzzleDigitLockStateMachineMessageRequestID@@@@YAPAUTPuzzleDigitLockStateMachineMessageRequestID@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10e81ed0 ??$rtti_cast@UTPuzzleDigitLockStateMachineMessageRequestID@@@@YAPAUTPuzzleDigitLockStateMachineMessageRequestID@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82b65a20
 template TPuzzleDigitLockStateMachineMessageRequestID* rtti_cast<TPuzzleDigitLockStateMachineMessageRequestID>(TRTTI*);

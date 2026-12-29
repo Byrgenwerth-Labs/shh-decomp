@@ -86,7 +86,7 @@ struct TNetworkInfo
 		isImportant = _isImportant;
 		fTimeSinceEvent = _fTimeSinceEvent;
 	}
-	TNetworkInfo(const TNetworkInfo& copy) // FUNCTION: SHH 0x101a3900
+	TNetworkInfo(const TNetworkInfo& copy) // FUNCTION: SHH 0x101a3900 // STUB: SHH360 0x82297bc8
 	{
 		playerId = copy.playerId;
 		msg = copy.msg;
@@ -101,7 +101,7 @@ struct TNetworkInfo
 }; // sizeof 0x10
 
 struct TGDamage {
-	TGDamage() // gotypes.h:87 // FUNCTION: SHH 0x10158640
+	TGDamage() // gotypes.h:87 // FUNCTION: SHH 0x10158640 // FUNCTION: SHH360 0x82288688
 	{
 		pObject = 0;
 		pObjectAttacker = 0;
@@ -352,7 +352,7 @@ struct TGenericTable;
 
 struct TReactionDesc
 {
-	TReactionDesc() {} // FUNCTION: SHH 0x1020ff30
+	TReactionDesc() {} // FUNCTION: SHH 0x1020ff30 // FUNCTION: SHH360 0x82313180
 
 	TString attacker;
 	TString defender;
@@ -372,8 +372,8 @@ struct TReactionDesc
 
 struct TReactionDescDetailed
 {
-	TReactionDescDetailed() { Clear(); } // FUNCTION: SHH 0x1020ffe0
-	void Clear() // FUNCTION: SHH 0x102100f0
+	TReactionDescDetailed() { Clear(); } // FUNCTION: SHH 0x1020ffe0 // FUNCTION: SHH360 0x82313738
+	void Clear() // FUNCTION: SHH 0x102100f0 // FUNCTION: SHH360 0x82313210
 	{
 		bHitBlockingCharacter = false;
 		moveTypes.Clear();

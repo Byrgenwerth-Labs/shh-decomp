@@ -33,7 +33,7 @@ TArray<TRndVShader*> TRndShaderPak::m_vertexShaders;
 	TTimerManager::PopGroup(TIMERCAT_DEBUG)
 #include "../../../StdGlobal/StdGlobalParams.h"
 const char* const s_shaderPakFile = "SHADERS.PAK";
-int CompareRefList(const TRefFile** ppFile1, const TRefFile** ppFile2) // FUNCTION: SHH 0x11155070
+int CompareRefList(const TRefFile** ppFile1, const TRefFile** ppFile2) // FUNCTION: SHH 0x11155070 // FUNCTION: SHH360 0x829716e8
 {
 	bool greaterOrEqual = TString((*ppFile1)->name) >= TString((*ppFile2)->name);
 	if (greaterOrEqual) return 1;
@@ -41,14 +41,14 @@ int CompareRefList(const TRefFile** ppFile1, const TRefFile** ppFile2) // FUNCTI
 }
 
 
-void TRndShaderPak::GetFileList(TString folder, TString extension, TFileRefList& files) // FUNCTION: SHH 0x11155110
+void TRndShaderPak::GetFileList(TString folder, TString extension, TFileRefList& files) // FUNCTION: SHH 0x11155110 // FUNCTION: SHH360 0x82971768
 {
 	TString extensionMask = folder + "/*" + extension;
 	Dir_Find(files, extensionMask, true, false, false);
 }
 
 
-void TRndShaderPak::Load(const char* pakPath) // FUNCTION: SHH 0x111551f0
+void TRndShaderPak::Load(const char* pakPath) // FUNCTION: SHH 0x111551f0 // STUB: SHH360 0x82973420
 {
 	if (m_initialized)
 		return;
@@ -109,7 +109,7 @@ void TRndShaderPak::Load(const char* pakPath) // FUNCTION: SHH 0x111551f0
 	m_initialized = true;
 }
 const char* const s_shaderPakFileLOW = "SHADERSL.PAK";
-bool TRndShaderPak::Open(const char* pakPath) // FUNCTION: SHH 0x11155700
+bool TRndShaderPak::Open(const char* pakPath) // FUNCTION: SHH 0x11155700 // STUB: SHH360 0x829731c8
 {
 	if (!m_divisorSet)
 	{
@@ -157,7 +157,7 @@ bool TRndShaderPak::Open(const char* pakPath) // FUNCTION: SHH 0x11155700
 }
 
 
-void TRndShaderPak::ReadEntry(const char* filename, char* buffer) // FUNCTION: SHH 0x11155b80
+void TRndShaderPak::ReadEntry(const char* filename, char* buffer) // FUNCTION: SHH 0x11155b80 // STUB: SHH360 0x82973028
 {
 	StrCpy(szConvertBuffer, filename);
 	_strupr(szConvertBuffer);
@@ -203,7 +203,7 @@ void TRndShaderPak::ReadEntry(const char* filename, char* buffer) // FUNCTION: S
 
 }
 
-void TRndShaderPak::Close() // FUNCTION: SHH 0x11155d20
+void TRndShaderPak::Close() // FUNCTION: SHH 0x11155d20 // FUNCTION: SHH360 0x82972d90
 {
 	StdFile::Close(m_pakHandle);
 	m_entryNames.Clear();
@@ -211,7 +211,7 @@ void TRndShaderPak::Close() // FUNCTION: SHH 0x11155d20
 }
 
 
-void TRndShaderPak::ShutDown() // FUNCTION: SHH 0x11155d50
+void TRndShaderPak::ShutDown() // FUNCTION: SHH 0x11155d50 // FUNCTION: SHH360 0x82972988
 {
 	for (int i = 0; i < m_vertexShaders.Length(); ++i)
 		TRndShaderLib::ReleaseVShader(m_vertexShaders[i]);
@@ -443,7 +443,7 @@ void TRndShaderPak::WriteShaderPak(const char* sourcePath, const char* pakPath, 
 
 
 
-unsigned int TRndShaderPak::GetEntrySize(const char* filename) // FUNCTION: SHH 0x11156f40
+unsigned int TRndShaderPak::GetEntrySize(const char* filename) // FUNCTION: SHH 0x11156f40 // STUB: SHH360 0x82973120
 {
 	if (!filename)
 		return 0;
@@ -493,42 +493,42 @@ unsigned int TRndShaderPak::GetEntrySize(const char* filename) // FUNCTION: SHH 
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x11158470 ??_E?$TArray@UTPakFileEntry@TRndShaderPak@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x11159b90 ??_E?$TArray@PAUTRndPShader@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x11159e40 ??_G?$TArray@PAUTRndVShader@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x11159b90 ??_E?$TArray@PAUTRndPShader@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82972550
+// FUNCTION: SHH 0x11159e40 ??_G?$TArray@PAUTRndVShader@@@@UAEPAXI@Z // FUNCTION: SHH360 0x829725a0
 
 // Out-of-line instances owned by this object.
-// FUNCTION: SHH 0x11157830 ?SetDivisor@?$THash@UTPakFileEntry@TRndShaderPak@@@@QAEXI@Z
-// FUNCTION: SHH 0x11157a10 ?Insert@?$THash@UTPakFileEntry@TRndShaderPak@@@@QAE_NIUTPakFileEntry@TRndShaderPak@@@Z
-// FUNCTION: SHH 0x11157ab0 ?Find@?$THash@UTPakFileEntry@TRndShaderPak@@@@QAE_NAAUTPakFileEntry@TRndShaderPak@@I@Z
-// FUNCTION: SHH 0x11157b50 ?Clear@?$THash@UTPakFileEntry@TRndShaderPak@@@@QAEXXZ
-// FUNCTION: SHH 0x11157bf0 ?Clear@?$TArray@PAUTRndPShader@@@@QAEXXZ
-// FUNCTION: SHH 0x11157c70 ?Add@?$TArray@PAUTRndPShader@@@@QAEHABQAUTRndPShader@@@Z
-// FUNCTION: SHH 0x11157dd0 ?Clear@?$TArray@PAUTRndVShader@@@@QAEXXZ
-// FUNCTION: SHH 0x11157e50 ?Add@?$TArray@PAUTRndVShader@@@@QAEHABQAUTRndVShader@@@Z
-// FUNCTION: SHH 0x111584b0 ??0iterator@?$THash@UTPakFileEntry@TRndShaderPak@@@@QAE@PBU1@@Z
-// FUNCTION: SHH 0x11158500 ??Eiterator@?$THash@UTPakFileEntry@TRndShaderPak@@@@QAE?AU01@H@Z
-// FUNCTION: SHH 0x11158570 ??Eiterator@?$THash@UTPakFileEntry@TRndShaderPak@@@@QAEAAU01@XZ
-// FUNCTION: SHH 0x11158640 ?FindItem@?$THash@UTPakFileEntry@TRndShaderPak@@@@QBE?AUiterator@1@I@Z
-// FUNCTION: SHH 0x11158700 ?AllocNode@?$THash@UTPakFileEntry@TRndShaderPak@@@@IAEPAUTHashNode@1@XZ
-// FUNCTION: SHH 0x11158780 ?FreeNode@?$THash@UTPakFileEntry@TRndShaderPak@@@@IAEXPAUTHashNode@1@@Z
-// FUNCTION: SHH 0x11158810 ?At@?$TArray@PAUTRndPShader@@@@QAEAAPAUTRndPShader@@H@Z
-// FUNCTION: SHH 0x11158900 ?Expand@?$TArray@PAUTRndPShader@@@@AAEXH@Z
-// FUNCTION: SHH 0x111589a0 ?MoveToNewBuffer@?$TArray@PAUTRndPShader@@@@AAEXXZ
-// FUNCTION: SHH 0x11158a50 ?At@?$TArray@PAUTRndVShader@@@@QAEAAPAUTRndVShader@@H@Z
-// FUNCTION: SHH 0x11158b40 ?Expand@?$TArray@PAUTRndVShader@@@@AAEXH@Z
-// FUNCTION: SHH 0x11158be0 ?MoveToNewBuffer@?$TArray@PAUTRndVShader@@@@AAEXXZ
-// FUNCTION: SHH 0x11159050 ?SetAllocLength@?$TArray@PAUTRndPShader@@@@QAEXH@Z
-// FUNCTION: SHH 0x11159200 ?Allocate@?$TArray@PAUTRndPShader@@@@CAPAPAUTRndPShader@@H@Z
-// FUNCTION: SHH 0x11159250 ?SetAllocLength@?$TArray@PAUTRndVShader@@@@QAEXH@Z
-// FUNCTION: SHH 0x11159400 ?Allocate@?$TArray@PAUTRndVShader@@@@CAPAPAUTRndVShader@@H@Z
-// FUNCTION: SHH 0x111596d0 ?Erase@?$TArray@PAUTRndPShader@@@@QAEXPAPAUTRndPShader@@0@Z
-// FUNCTION: SHH 0x111597b0 ?Erase@?$TArray@PAUTRndVShader@@@@QAEXPAPAUTRndVShader@@0@Z
-// FUNCTION: SHH 0x111599a0 ??0?$THash@UTPakFileEntry@TRndShaderPak@@@@QAE@XZ
-// FUNCTION: SHH 0x11159a10 ??0?$TArray@PAUTRndPShader@@@@QAE@XZ
-// FUNCTION: SHH 0x11159a90 ?OnHeapSwitch@?$TArray@PAUTRndPShader@@@@UAEXXZ
-// FUNCTION: SHH 0x11159ad0 ?OnHeapReset@?$TArray@PAUTRndPShader@@@@UAEXXZ
-// FUNCTION: SHH 0x11159bd0 ??1?$TArray@PAUTRndPShader@@@@UAE@XZ
-// FUNCTION: SHH 0x11159cc0 ??0?$TArray@PAUTRndVShader@@@@QAE@XZ
-// FUNCTION: SHH 0x11159d40 ?OnHeapSwitch@?$TArray@PAUTRndVShader@@@@UAEXXZ
-// FUNCTION: SHH 0x11159d80 ?OnHeapReset@?$TArray@PAUTRndVShader@@@@UAEXXZ
-// FUNCTION: SHH 0x11159e80 ??1?$TArray@PAUTRndVShader@@@@UAE@XZ
+// FUNCTION: SHH 0x11157830 ?SetDivisor@?$THash@UTPakFileEntry@TRndShaderPak@@@@QAEXI@Z // STUB: SHH360 0x82971830
+// FUNCTION: SHH 0x11157a10 ?Insert@?$THash@UTPakFileEntry@TRndShaderPak@@@@QAE_NIUTPakFileEntry@TRndShaderPak@@@Z // FUNCTION: SHH360 0x82971e98
+// FUNCTION: SHH 0x11157ab0 ?Find@?$THash@UTPakFileEntry@TRndShaderPak@@@@QAE_NAAUTPakFileEntry@TRndShaderPak@@I@Z // FUNCTION: SHH360 0x82972dd0
+// FUNCTION: SHH 0x11157b50 ?Clear@?$THash@UTPakFileEntry@TRndShaderPak@@@@QAEXXZ // FUNCTION: SHH360 0x82971f68
+// FUNCTION: SHH 0x11157bf0 ?Clear@?$TArray@PAUTRndPShader@@@@QAEXXZ // FUNCTION: SHH360 0x82972378
+// FUNCTION: SHH 0x11157c70 ?Add@?$TArray@PAUTRndPShader@@@@QAEHABQAUTRndPShader@@@Z // FUNCTION: SHH360 0x82972e68
+// FUNCTION: SHH 0x11157dd0 ?Clear@?$TArray@PAUTRndVShader@@@@QAEXXZ // FUNCTION: SHH360 0x829724a0
+// FUNCTION: SHH 0x11157e50 ?Add@?$TArray@PAUTRndVShader@@@@QAEHABQAUTRndVShader@@@Z // FUNCTION: SHH360 0x82972f48
+// FUNCTION: SHH 0x111584b0 ??0iterator@?$THash@UTPakFileEntry@TRndShaderPak@@@@QAE@PBU1@@Z // FUNCTION: SHH360 0x829725f0
+// FUNCTION: SHH 0x11158500 ??Eiterator@?$THash@UTPakFileEntry@TRndShaderPak@@@@QAE?AU01@H@Z // FUNCTION: SHH360 0x82972040
+// FUNCTION: SHH 0x11158570 ??Eiterator@?$THash@UTPakFileEntry@TRndShaderPak@@@@QAEAAU01@XZ // FUNCTION: SHH360 0x82971ad8
+// FUNCTION: SHH 0x11158640 ?FindItem@?$THash@UTPakFileEntry@TRndShaderPak@@@@QBE?AUiterator@1@I@Z // FUNCTION: SHH360 0x82972bb8
+// FUNCTION: SHH 0x11158700 ?AllocNode@?$THash@UTPakFileEntry@TRndShaderPak@@@@IAEPAUTHashNode@1@XZ // FUNCTION: SHH360 0x82971b68
+// FUNCTION: SHH 0x11158780 ?FreeNode@?$THash@UTPakFileEntry@TRndShaderPak@@@@IAEXPAUTHashNode@1@@Z // FUNCTION: SHH360 0x82971bb0
+// FUNCTION: SHH 0x11158810 ?At@?$TArray@PAUTRndPShader@@@@QAEAAPAUTRndPShader@@H@Z // FUNCTION: SHH360 0x82971c58
+// FUNCTION: SHH 0x11158900 ?Expand@?$TArray@PAUTRndPShader@@@@AAEXH@Z // STUB: SHH360 0x82972c40
+// FUNCTION: SHH 0x111589a0 ?MoveToNewBuffer@?$TArray@PAUTRndPShader@@@@AAEXXZ // FUNCTION: SHH360 0x82972638
+// FUNCTION: SHH 0x11158a50 ?At@?$TArray@PAUTRndVShader@@@@QAEAAPAUTRndVShader@@H@Z // FUNCTION: SHH360 0x82971d00
+// FUNCTION: SHH 0x11158b40 ?Expand@?$TArray@PAUTRndVShader@@@@AAEXH@Z // STUB: SHH360 0x82972ce8
+// FUNCTION: SHH 0x11158be0 ?MoveToNewBuffer@?$TArray@PAUTRndVShader@@@@AAEXXZ // FUNCTION: SHH360 0x829726c8
+// FUNCTION: SHH 0x11159050 ?SetAllocLength@?$TArray@PAUTRndPShader@@@@QAEXH@Z // FUNCTION: SHH360 0x82972758
+// FUNCTION: SHH 0x11159200 ?Allocate@?$TArray@PAUTRndPShader@@@@CAPAPAUTRndPShader@@H@Z // FUNCTION: SHH360 0x82971d98
+// FUNCTION: SHH 0x11159250 ?SetAllocLength@?$TArray@PAUTRndVShader@@@@QAEXH@Z // FUNCTION: SHH360 0x82972870
+// FUNCTION: SHH 0x11159400 ?Allocate@?$TArray@PAUTRndVShader@@@@CAPAPAUTRndVShader@@H@Z // FUNCTION: SHH360 0x82971dc8
+// FUNCTION: SHH 0x111596d0 ?Erase@?$TArray@PAUTRndPShader@@@@QAEXPAPAUTRndPShader@@0@Z // FUNCTION: SHH360 0x82972130
+// FUNCTION: SHH 0x111597b0 ?Erase@?$TArray@PAUTRndVShader@@@@QAEXPAPAUTRndVShader@@0@Z // FUNCTION: SHH360 0x829721f8
+// FUNCTION: SHH 0x111599a0 ??0?$THash@UTPakFileEntry@TRndShaderPak@@@@QAE@XZ // FUNCTION: SHH360 0x82971808
+// FUNCTION: SHH 0x11159a10 ??0?$TArray@PAUTRndPShader@@@@QAE@XZ // FUNCTION: SHH360 0x82971958
+// FUNCTION: SHH 0x11159a90 ?OnHeapSwitch@?$TArray@PAUTRndPShader@@@@UAEXXZ // FUNCTION: SHH360 0x829719b0
+// FUNCTION: SHH 0x11159ad0 ?OnHeapReset@?$TArray@PAUTRndPShader@@@@UAEXXZ // FUNCTION: SHH360 0x829723c0
+// FUNCTION: SHH 0x11159bd0 ??1?$TArray@PAUTRndPShader@@@@UAE@XZ // FUNCTION: SHH360 0x82972300
+// FUNCTION: SHH 0x11159cc0 ??0?$TArray@PAUTRndVShader@@@@QAE@XZ // FUNCTION: SHH360 0x829719d8
+// FUNCTION: SHH 0x11159d40 ?OnHeapSwitch@?$TArray@PAUTRndVShader@@@@UAEXXZ // FUNCTION: SHH360 0x82971a30
+// FUNCTION: SHH 0x11159d80 ?OnHeapReset@?$TArray@PAUTRndVShader@@@@UAEXXZ // FUNCTION: SHH360 0x829724e8
+// FUNCTION: SHH 0x11159e80 ??1?$TArray@PAUTRndVShader@@@@UAE@XZ // FUNCTION: SHH360 0x82972428

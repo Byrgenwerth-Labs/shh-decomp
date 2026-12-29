@@ -29,12 +29,12 @@ const char CLOSE_TAG = '>';
 
 
 
-void xml::TInputReader::Reset() // FUNCTION: SHH 0x10caeb20
+void xml::TInputReader::Reset() // FUNCTION: SHH 0x10caeb20 // FUNCTION: SHH360 0x82c400c0
 {
 	m_pos = 0;
 }
 
-char xml::TInputReader::PeekChar() // FUNCTION: SHH 0x10caeb40
+char xml::TInputReader::PeekChar() // FUNCTION: SHH 0x10caeb40 // FUNCTION: SHH360 0x82c40950
 {
 	int pos = GetPosition();
 	char ch = ReadChar();
@@ -42,7 +42,7 @@ char xml::TInputReader::PeekChar() // FUNCTION: SHH 0x10caeb40
 	return ch;
 }
 
-char xml::TInputReader::ReadChar() // FUNCTION: SHH 0x10caeb70
+char xml::TInputReader::ReadChar() // FUNCTION: SHH 0x10caeb70 // FUNCTION: SHH360 0x82c400d0
 {
 	if (IsEOF())
 		return 0;
@@ -50,7 +50,7 @@ char xml::TInputReader::ReadChar() // FUNCTION: SHH 0x10caeb70
 	return m_buffer[m_pos++];
 }
 
-int xml::TInputReader::PeekString(char* buf, int maxLen) // FUNCTION: SHH 0x10caebc0
+int xml::TInputReader::PeekString(char* buf, int maxLen) // FUNCTION: SHH 0x10caebc0 // FUNCTION: SHH360 0x82c40fd0
 {
 	int pos = GetPosition();
 	int len = ReadString(buf, maxLen);
@@ -58,7 +58,7 @@ int xml::TInputReader::PeekString(char* buf, int maxLen) // FUNCTION: SHH 0x10ca
 	return len;
 }
 
-int xml::TInputReader::ReadString(char* buf, int maxLen) // FUNCTION: SHH 0x10caec00
+int xml::TInputReader::ReadString(char* buf, int maxLen) // FUNCTION: SHH 0x10caec00 // FUNCTION: SHH360 0x82c409a0
 {
 	SkipSpaces();
 
@@ -71,14 +71,14 @@ int xml::TInputReader::ReadString(char* buf, int maxLen) // FUNCTION: SHH 0x10ca
 	buf[len] = '\0';
 	return len;
 }
-void xml::TInputReader::SkipSpaces() // FUNCTION: SHH 0x10caeca0
+void xml::TInputReader::SkipSpaces() // FUNCTION: SHH 0x10caeca0 // FUNCTION: SHH360 0x82c40118
 {
 
 	while (!IsEOF() && (m_buffer[m_pos] == ' ' || m_buffer[m_pos] == '\t' || m_buffer[m_pos] == '\r' || m_buffer[m_pos] == '\n' || m_buffer[m_pos] == '\0'))
 		++m_pos;
 }
 
-void xml::TInputReader::SkipOver(const char* str) // FUNCTION: SHH 0x10caed40
+void xml::TInputReader::SkipOver(const char* str) // FUNCTION: SHH 0x10caed40 // FUNCTION: SHH360 0x82c401b0
 {
 	const char* found = strstr(m_buffer + m_pos, str);
 	if (found) m_pos += found + strlen(str) - (m_buffer + m_pos);
@@ -109,19 +109,19 @@ void xml::TInputReader::SkipOver(const char* str) // FUNCTION: SHH 0x10caed40
 
 
 
-inline xml::TTag::TTag() : m_type(Meta) // FUNCTION: SHH 0x10cb0500
+inline xml::TTag::TTag() : m_type(Meta) // FUNCTION: SHH 0x10cb0500 // FUNCTION: SHH360 0x82c41998
 {
 }
 
 
 
 
-bool xml::IsValidNameCharacter(char ch) // FUNCTION: SHH 0x10caedc0
+bool xml::IsValidNameCharacter(char ch) // FUNCTION: SHH 0x10caedc0 // FUNCTION: SHH360 0x82c40230
 {
 	return (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || (ch >= '0' && ch <= '9') || ch == ':' || ch == '_';
 }
 
-TString xml::ReadName(xml::TInputReader& reader) // FUNCTION: SHH 0x10caee30
+TString xml::ReadName(xml::TInputReader& reader) // FUNCTION: SHH 0x10caee30 // FUNCTION: SHH360 0x82c40a38
 {
 	int pos = 0;
 	char ch;
@@ -137,7 +137,7 @@ TString xml::ReadName(xml::TInputReader& reader) // FUNCTION: SHH 0x10caee30
 	return TString(static_cast<const char*>(TEMP_BUF));
 }
 
-TString xml::ReadAttrValue(xml::TInputReader& reader) // FUNCTION: SHH 0x10caeec0
+TString xml::ReadAttrValue(xml::TInputReader& reader) // FUNCTION: SHH 0x10caeec0 // FUNCTION: SHH360 0x82c40288
 {
 	reader.SkipSpaces();
 	int pos;
@@ -157,7 +157,7 @@ TString xml::ReadAttrValue(xml::TInputReader& reader) // FUNCTION: SHH 0x10caeec
 	return TString(static_cast<const char*>(TEMP_BUF));
 }
 
-TString xml::ReadValue(xml::TInputReader& reader) // FUNCTION: SHH 0x10caf0d0
+TString xml::ReadValue(xml::TInputReader& reader) // FUNCTION: SHH 0x10caf0d0 // FUNCTION: SHH360 0x82c40b80
 {
 	int len = 0;
 	while (!reader.IsEOF())
@@ -171,7 +171,7 @@ TString xml::ReadValue(xml::TInputReader& reader) // FUNCTION: SHH 0x10caf0d0
 	return TString(static_cast<const char*>(TEMP_BUF));
 }
 
-bool xml::ParseAttr(xml::TNameValue& attr, xml::TInputReader& reader) // FUNCTION: SHH 0x10caf160
+bool xml::ParseAttr(xml::TNameValue& attr, xml::TInputReader& reader) // FUNCTION: SHH 0x10caf160 // FUNCTION: SHH360 0x82c40c80
 {
 	reader.SkipSpaces();
 
@@ -183,7 +183,7 @@ bool xml::ParseAttr(xml::TNameValue& attr, xml::TInputReader& reader) // FUNCTIO
 	return true;
 }
 
-bool xml::ParseTag(xml::TTag& tag, xml::TInputReader& reader, bool lookAhead) // FUNCTION: SHH 0x10caf250
+bool xml::ParseTag(xml::TTag& tag, xml::TInputReader& reader, bool lookAhead) // FUNCTION: SHH 0x10caf250 // STUB: SHH360 0x82c41eb8
 {
 
 	tag.m_type = TTag::Meta;
@@ -262,12 +262,12 @@ bool xml::ParseTag(xml::TTag& tag, xml::TInputReader& reader, bool lookAhead) //
 
 
 
-bool xml::TSaxParserImpl::Parse(TSaxXMLHandlerInterface* eventHandler, TTextReader* textReader) // FUNCTION: SHH 0x10caf560
+bool xml::TSaxParserImpl::Parse(TSaxXMLHandlerInterface* eventHandler, TTextReader* textReader) // FUNCTION: SHH 0x10caf560 // FUNCTION: SHH360 0x82c404f8
 {
 	return Parse(eventHandler, textReader->pBuffer, textReader->nBuffer);
 }
 
-bool xml::TSaxParserImpl::Parse(TSaxXMLHandlerInterface* eventHandler, const char* data, int len) // FUNCTION: SHH 0x10caf590
+bool xml::TSaxParserImpl::Parse(TSaxXMLHandlerInterface* eventHandler, const char* data, int len) // FUNCTION: SHH 0x10caf590 // FUNCTION: SHH360 0x82c42628
 {
 	TInputReader reader(data, len);
 
@@ -286,7 +286,7 @@ bool xml::TSaxParserImpl::Parse(TSaxXMLHandlerInterface* eventHandler, const cha
 	return true;
 }
 
-void xml::TSaxParserImpl::ParseNode(TSaxXMLHandlerInterface* eventHandler, const xml::TTag& tag, xml::TInputReader& reader) // FUNCTION: SHH 0x10caf760
+void xml::TSaxParserImpl::ParseNode(TSaxXMLHandlerInterface* eventHandler, const xml::TTag& tag, xml::TInputReader& reader) // FUNCTION: SHH 0x10caf760 // FUNCTION: SHH360 0x82c42250
 {
 	switch (tag.m_type)
 	{
@@ -352,50 +352,50 @@ void xml::TSaxParserImpl::ParseNode(TSaxXMLHandlerInterface* eventHandler, const
 	}
 }
 
-TSaxParserInterface* xml::CreateSaxParser() // FUNCTION: SHH 0x10cafe50
+TSaxParserInterface* xml::CreateSaxParser() // FUNCTION: SHH 0x10cafe50 // FUNCTION: SHH360 0x82c41ae8
 {
 	return new TSaxParserImpl;
 }
 
-void xml::DestroySaxParser(TSaxParserInterface* pParser) // FUNCTION: SHH 0x10cafef0
+void xml::DestroySaxParser(TSaxParserInterface* pParser) // FUNCTION: SHH 0x10cafef0 // FUNCTION: SHH360 0x82c40510
 {
 	delete pParser;
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10cb0430 ??1TNameValue@xml@@QAE@XZ
-// FUNCTION: SHH 0x10cb0490 ??1TTag@xml@@QAE@XZ
-// FUNCTION: SHH 0x10cb0570 ??_GTSaxParserInterface@@UAEPAXI@Z
-// FUNCTION: SHH 0x10cb05f0 ??_ETSaxParser@xml@@UAEPAXI@Z
-// FUNCTION: SHH 0x10cb0630 ??1TSaxParser@xml@@UAE@XZ
-// FUNCTION: SHH 0x10cb0650 ??_GTSaxParserImpl@xml@@UAEPAXI@Z
-// FUNCTION: SHH 0x10cb10a0 ??_E?$TArray@UTXMLAttribute@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10cb10e0 ??_E?$TArray@UTNameValue@xml@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10cb06d0 ?Pop@?$TArray@UTString@@@@QAE?AUTString@@XZ
-// FUNCTION: SHH 0x10cb0790 ??1?$TArray@UTXMLAttribute@@@@UAE@XZ
-// FUNCTION: SHH 0x10cb08a0 ?OnHeapSwitch@?$TArray@UTXMLAttribute@@@@UAEXXZ
-// FUNCTION: SHH 0x10cb08e0 ?OnHeapReset@?$TArray@UTXMLAttribute@@@@UAEXXZ
-// FUNCTION: SHH 0x10cb09c0 ?Add@?$TArray@UTXMLAttribute@@@@QAEHABUTXMLAttribute@@@Z
-// FUNCTION: SHH 0x10cb0b40 ??0?$TArray@UTNameValue@xml@@@@QAE@XZ
-// FUNCTION: SHH 0x10cb0bc0 ??1?$TArray@UTNameValue@xml@@@@UAE@XZ
-// FUNCTION: SHH 0x10cb0cc0 ?Clear@?$TArray@UTNameValue@xml@@@@QAEXXZ
-// FUNCTION: SHH 0x10cb0d50 ?OnHeapSwitch@?$TArray@UTNameValue@xml@@@@UAEXXZ
-// FUNCTION: SHH 0x10cb0d90 ?OnHeapReset@?$TArray@UTNameValue@xml@@@@UAEXXZ
-// FUNCTION: SHH 0x10cb0e60 ?Add@?$TArray@UTNameValue@xml@@@@QAEHABUTNameValue@xml@@@Z
-// FUNCTION: SHH 0x10cb1120 ?SetAllocLength@?$TArray@UTXMLAttribute@@@@QAEXH@Z
-// FUNCTION: SHH 0x10cb1370 ?Expand@?$TArray@UTXMLAttribute@@@@AAEXH@Z
-// FUNCTION: SHH 0x10cb1410 ?MoveToNewBuffer@?$TArray@UTXMLAttribute@@@@AAEXXZ
-// FUNCTION: SHH 0x10cb1500 ?At@?$TArray@UTNameValue@xml@@@@QBEABUTNameValue@xml@@H@Z
-// FUNCTION: SHH 0x10cb15f0 ?Expand@?$TArray@UTNameValue@xml@@@@AAEXH@Z
-// FUNCTION: SHH 0x10cb1690 ?MoveToNewBuffer@?$TArray@UTNameValue@xml@@@@AAEXXZ
-// FUNCTION: SHH 0x10cb1710 ??$Destroy@PAUTNameValue@xml@@@opt@@YAXPAUTNameValue@xml@@0@Z
-// FUNCTION: SHH 0x10cb17c0 ?Erase@?$TArray@UTXMLAttribute@@@@QAEXPAUTXMLAttribute@@0@Z
-// FUNCTION: SHH 0x10cb18d0 ?Allocate@?$TArray@UTXMLAttribute@@@@CAPAUTXMLAttribute@@H@Z
-// FUNCTION: SHH 0x10cb1920 ?SetAllocLength@?$TArray@UTNameValue@xml@@@@QAEXH@Z
-// FUNCTION: SHH 0x10cb1a90 ?Allocate@?$TArray@UTNameValue@xml@@@@CAPAUTNameValue@xml@@H@Z
-// FUNCTION: SHH 0x10cb1ae0 ??$UninitializedCopy@PAUTNameValue@xml@@PAU12@@opt@@YAXPAUTNameValue@xml@@00@Z
-// FUNCTION: SHH 0x10cb1bc0 ?Erase@?$TArray@UTNameValue@xml@@@@QAEXPAUTNameValue@xml@@0@Z
-// FUNCTION: SHH 0x10cb1cc0 ??$MoveOpt@PAUTNameValue@xml@@PAU12@@detail@opt@@YAXPAUTNameValue@xml@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x10cb0430 ??1TNameValue@xml@@QAE@XZ // FUNCTION: SHH360 0x82c404c0
+// FUNCTION: SHH 0x10cb0490 ??1TTag@xml@@QAE@XZ // FUNCTION: SHH360 0x82c41ab0
+// FUNCTION: SHH 0x10cb0570 ??_GTSaxParserInterface@@UAEPAXI@Z // FUNCTION: SHH360 0x82c3ffe8
+// FUNCTION: SHH 0x10cb05f0 ??_ETSaxParser@xml@@UAEPAXI@Z // FUNCTION: SHH360 0x82c40908
+// FUNCTION: SHH 0x10cb0630 ??1TSaxParser@xml@@UAE@XZ // FUNCTION: SHH360 0x82c40040
+// FUNCTION: SHH 0x10cb0650 ??_GTSaxParserImpl@xml@@UAEPAXI@Z // FUNCTION: SHH360 0x82c41d60
+// FUNCTION: SHH 0x10cb10a0 ??_E?$TArray@UTXMLAttribute@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82c410f0
+// FUNCTION: SHH 0x10cb10e0 ??_E?$TArray@UTNameValue@xml@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82c41500
+// FUNCTION: SHH 0x10cb06d0 ?Pop@?$TArray@UTString@@@@QAE?AUTString@@XZ // FUNCTION: SHH360 0x82c41b40
+// FUNCTION: SHH 0x10cb0790 ??1?$TArray@UTXMLAttribute@@@@UAE@XZ // FUNCTION: SHH360 0x82c41010
+// FUNCTION: SHH 0x10cb08a0 ?OnHeapSwitch@?$TArray@UTXMLAttribute@@@@UAEXXZ // FUNCTION: SHH360 0x82c40588
+// FUNCTION: SHH 0x10cb08e0 ?OnHeapReset@?$TArray@UTXMLAttribute@@@@UAEXXZ // FUNCTION: SHH360 0x82c41088
+// FUNCTION: SHH 0x10cb09c0 ?Add@?$TArray@UTXMLAttribute@@@@QAEHABUTXMLAttribute@@@Z // FUNCTION: SHH360 0x82c41ba8
+// FUNCTION: SHH 0x10cb0b40 ??0?$TArray@UTNameValue@xml@@@@QAE@XZ // FUNCTION: SHH360 0x82c405a8
+// FUNCTION: SHH 0x10cb0bc0 ??1?$TArray@UTNameValue@xml@@@@UAE@XZ // FUNCTION: SHH360 0x82c41348
+// FUNCTION: SHH 0x10cb0cc0 ?Clear@?$TArray@UTNameValue@xml@@@@QAEXXZ // FUNCTION: SHH360 0x82c413e8
+// FUNCTION: SHH 0x10cb0d50 ?OnHeapSwitch@?$TArray@UTNameValue@xml@@@@UAEXXZ // FUNCTION: SHH360 0x82c40600
+// FUNCTION: SHH 0x10cb0d90 ?OnHeapReset@?$TArray@UTNameValue@xml@@@@UAEXXZ // FUNCTION: SHH360 0x82c41470
+// FUNCTION: SHH 0x10cb0e60 ?Add@?$TArray@UTNameValue@xml@@@@QAEHABUTNameValue@xml@@@Z // FUNCTION: SHH360 0x82c41dc0
+// FUNCTION: SHH 0x10cb1120 ?SetAllocLength@?$TArray@UTXMLAttribute@@@@QAEXH@Z // FUNCTION: SHH360 0x82c41550
+// FUNCTION: SHH 0x10cb1370 ?Expand@?$TArray@UTXMLAttribute@@@@AAEXH@Z // STUB: SHH360 0x82c416b8
+// FUNCTION: SHH 0x10cb1410 ?MoveToNewBuffer@?$TArray@UTXMLAttribute@@@@AAEXXZ // FUNCTION: SHH360 0x82c41760
+// FUNCTION: SHH 0x10cb1500 ?At@?$TArray@UTNameValue@xml@@@@QBEABUTNameValue@xml@@H@Z // FUNCTION: SHH360 0x82c406d0
+// FUNCTION: SHH 0x10cb15f0 ?Expand@?$TArray@UTNameValue@xml@@@@AAEXH@Z // STUB: SHH360 0x82c41cb8
+// FUNCTION: SHH 0x10cb1690 ?MoveToNewBuffer@?$TArray@UTNameValue@xml@@@@AAEXXZ // FUNCTION: SHH360 0x82c41810
+// FUNCTION: SHH 0x10cb1710 ??$Destroy@PAUTNameValue@xml@@@opt@@YAXPAUTNameValue@xml@@0@Z // FUNCTION: SHH360 0x82c41140
+// FUNCTION: SHH 0x10cb17c0 ?Erase@?$TArray@UTXMLAttribute@@@@QAEXPAUTXMLAttribute@@0@Z // FUNCTION: SHH360 0x82c40d58
+// FUNCTION: SHH 0x10cb18d0 ?Allocate@?$TArray@UTXMLAttribute@@@@CAPAUTXMLAttribute@@H@Z // FUNCTION: SHH360 0x82c40758
+// FUNCTION: SHH 0x10cb1920 ?SetAllocLength@?$TArray@UTNameValue@xml@@@@QAEXH@Z // FUNCTION: SHH360 0x82c418a0
+// FUNCTION: SHH 0x10cb1a90 ?Allocate@?$TArray@UTNameValue@xml@@@@CAPAUTNameValue@xml@@H@Z // FUNCTION: SHH360 0x82c40788
+// FUNCTION: SHH 0x10cb1ae0 ??$UninitializedCopy@PAUTNameValue@xml@@PAU12@@opt@@YAXPAUTNameValue@xml@@00@Z // FUNCTION: SHH360 0x82c41210
+// FUNCTION: SHH 0x10cb1bc0 ?Erase@?$TArray@UTNameValue@xml@@@@QAEXPAUTNameValue@xml@@0@Z // FUNCTION: SHH360 0x82c41240
+// FUNCTION: SHH 0x10cb1cc0 ??$MoveOpt@PAUTNameValue@xml@@PAU12@@detail@opt@@YAXPAUTNameValue@xml@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82c40f60
 
 
 

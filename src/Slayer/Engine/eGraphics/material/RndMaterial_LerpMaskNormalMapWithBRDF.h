@@ -35,6 +35,6 @@ public:
 
 
 
-inline unsigned int TRndMaterial_LerpMaskNormalMapWithBRDF::GetVersion() { return 2; } // FUNCTION: SHH 0x110a9a90
+inline unsigned int TRndMaterial_LerpMaskNormalMapWithBRDF::GetVersion() { return 2; } // FUNCTION: SHH 0x110a9a90 // STUB: SHH360 0x828cbf30
 
 #endif

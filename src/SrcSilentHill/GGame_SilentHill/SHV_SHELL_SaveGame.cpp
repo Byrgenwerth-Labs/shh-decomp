@@ -14,7 +14,7 @@ namespace
 	const float TIME_UNTIL_CAN_END_ATTRACT = 2.0f;
 }
 // include: c:\slayer\PC\Slayer\StdOs
-void GetTextTagNameFromLevelName(TIDString& textTag, const TString& levelName) // FUNCTION: SHH 0x10dc1920
+void GetTextTagNameFromLevelName(TIDString& textTag, const TString& levelName) // FUNCTION: SHH 0x10dc1920 // FUNCTION: SHH360 0x82ae4228
 {
 	if (StrICmp(levelName.GetBufPtr(), "M01_Nightmare") == 0)
 		textTag = TIDStringLiteral("IDS_SHELL_MISSION_ONE");
@@ -68,7 +68,7 @@ void GetTextTagNameFromLevelName(TIDString& textTag, const TString& levelName) /
 		textTag = TIDStringLiteral("IDS_SHELL_UNKNOWN_MISSION");
 }
 
-void GetDescTagNameFromLevelName(TIDString& textTag, const TString& levelName) // FUNCTION: SHH 0x10dc2490
+void GetDescTagNameFromLevelName(TIDString& textTag, const TString& levelName) // FUNCTION: SHH 0x10dc2490 // FUNCTION: SHH360 0x82ae45a8
 {
 	if (StrICmp(levelName.GetBufPtr(), "M01_Nightmare") == 0)
 		textTag = TIDStringLiteral("IDS_SHELL_MISSION_ONE_DESC");
@@ -110,7 +110,7 @@ void GetDescTagNameFromLevelName(TIDString& textTag, const TString& levelName) /
 		textTag = TIDStringLiteral("IDS_SHELL_UNKNOWN_MISSION_DESC");
 }
 
-void ConvertDateTimeToString(const Sessions::TSessionDateTime& dateTime, TString& dateTimeString) // FUNCTION: SHH 0x10dc2d40
+void ConvertDateTimeToString(const Sessions::TSessionDateTime& dateTime, TString& dateTimeString) // FUNCTION: SHH 0x10dc2d40 // FUNCTION: SHH360 0x82ae33a8
 {
 	if (dateTime.year == 0)
 		return;
@@ -215,7 +215,7 @@ namespace
 	const unsigned char COMMAND_UI_Y = 55;
 }
 
-void _UI::TCheatCodeChecker::Update() // FUNCTION: SHH 0x10dc2f00
+void _UI::TCheatCodeChecker::Update() // FUNCTION: SHH 0x10dc2f00 // STUB: SHH360 0x82ae6340
 {
 	if (IsEntered())
 		return;
@@ -262,7 +262,7 @@ void _UI::TCheatCodeChecker::Update() // FUNCTION: SHH 0x10dc2f00
 }
 
 
-void _UI::TUISaveGameScript::StartLoadGame() // FUNCTION: SHH 0x10dc47d0
+void _UI::TUISaveGameScript::StartLoadGame() // FUNCTION: SHH 0x10dc47d0 // STUB: SHH360 0x82ae3600
 {
 	if (m_eSaveGameState == SaveGameState_Loading)
 		return;
@@ -336,7 +336,7 @@ void _UI::TUISaveGameScript::StartLoadGame() // FUNCTION: SHH 0x10dc47d0
 
 
 
-_UI::TCheatCodeChecker::TCheatCodeChecker() // FUNCTION: SHH 0x10dc2ea0
+_UI::TCheatCodeChecker::TCheatCodeChecker() // FUNCTION: SHH 0x10dc2ea0 // FUNCTION: SHH360 0x82ae55e8
 {
 	m_bFailed = false;
 }
@@ -348,7 +348,7 @@ _UI::TCheatCodeChecker::TCheatCodeChecker() // FUNCTION: SHH 0x10dc2ea0
 
 
 
-bool _UI::TUISaveGameScript::IsShellVersion() const // FUNCTION: SHH 0x10dc3360
+bool _UI::TUISaveGameScript::IsShellVersion() const // FUNCTION: SHH 0x10dc3360 // FUNCTION: SHH360 0x82ae3580
 {
 	return TManager_SilentHill::GameMode() == GAMEMODE_Shell;
 }
@@ -387,25 +387,25 @@ bool _UI::TUISaveGameScript::IsShellVersion() const // FUNCTION: SHH 0x10dc3360
 
 
 
-void _UI::TCheatCodeChecker::Init(int inputStream, const TArray<int> cheatStack) // FUNCTION: SHH 0x10dc30b0
+void _UI::TCheatCodeChecker::Init(int inputStream, const TArray<int> cheatStack) // FUNCTION: SHH 0x10dc30b0 // FUNCTION: SHH360 0x82ae7fe0
 {
 	m_inputStream = inputStream;
 	m_dCheatStack = cheatStack;
 	m_dOriginalCheatStack = m_dCheatStack;
 }
 
-void _UI::TCheatCodeChecker::Reset() // FUNCTION: SHH 0x10dc3120
+void _UI::TCheatCodeChecker::Reset() // FUNCTION: SHH 0x10dc3120 // FUNCTION: SHH360 0x82ae8038
 {
 	m_dCheatStack = m_dOriginalCheatStack;
 	m_bFailed = false;
 }
 
-bool _UI::TCheatCodeChecker::IsEntered() // FUNCTION: SHH 0x10dc3150
+bool _UI::TCheatCodeChecker::IsEntered() // FUNCTION: SHH 0x10dc3150 // FUNCTION: SHH360 0x82ae4d28
 {
 	return m_dCheatStack.IsEmpty();
 }
 
-bool _UI::TCheatCodeChecker::IsFailed() // FUNCTION: SHH 0x10dc3170
+bool _UI::TCheatCodeChecker::IsFailed() // FUNCTION: SHH 0x10dc3170 // FUNCTION: SHH360 0x82ae3468
 {
 	return m_bFailed;
 }
@@ -416,29 +416,29 @@ bool _UI::TCheatCodeChecker::IsFailed() // FUNCTION: SHH 0x10dc3170
 
 
 
-_UI::TUISaveGameScript::TUISaveGameScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10dc3190
+_UI::TUISaveGameScript::TUISaveGameScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10dc3190 // FUNCTION: SHH360 0x82ae3470
 	: TUISilentHillScript(pMasterScript), m_bDeviceWasRemoved(false), m_bDeviceWasSelected(false), m_bSelectedNewGame(false)
 {
 }
 
-_UI::TUISaveGameScript::~TUISaveGameScript() // FUNCTION: SHH 0x10dc31d0
+_UI::TUISaveGameScript::~TUISaveGameScript() // FUNCTION: SHH 0x10dc31d0 // FUNCTION: SHH360 0x82ae3518
 {
 }
 
 
-void _UI::TUISaveGameScript::Init() // FUNCTION: SHH 0x10dc3200
+void _UI::TUISaveGameScript::Init() // FUNCTION: SHH 0x10dc3200 // FUNCTION: SHH360 0x82ae48d0
 {
 	ClearSaveGameState();
 }
 
 
-bool _UI::TUISaveGameScript::Call(TIDString message) // FUNCTION: SHH 0x10dc3220
+bool _UI::TUISaveGameScript::Call(TIDString message) // FUNCTION: SHH 0x10dc3220 // FUNCTION: SHH360 0x82ae8070
 {
 	ParseScriptMessage(message);
 	return true;
 }
 
-void _UI::TUISaveGameScript::Tick(float elapsed) // FUNCTION: SHH 0x10dc3290
+void _UI::TUISaveGameScript::Tick(float elapsed) // FUNCTION: SHH 0x10dc3290 // FUNCTION: SHH360 0x82ae48f8
 {
 	DecrementPopupTimer(elapsed);
 }
@@ -451,11 +451,11 @@ void _UI::TUISaveGameScript::Tick(float elapsed) // FUNCTION: SHH 0x10dc3290
 
 
 
-void _UI::TUISaveGameScript::ResetPopupTimer() // FUNCTION: SHH 0x10dc32b0
+void _UI::TUISaveGameScript::ResetPopupTimer() // FUNCTION: SHH 0x10dc32b0 // FUNCTION: SHH360 0x82ae3528
 {
 	m_popupMessageTimer = POPUP_MESSAGE_DURATION;
 }
-void _UI::TUISaveGameScript::DecrementPopupTimer(float elapsed) // FUNCTION: SHH 0x10dc32d0
+void _UI::TUISaveGameScript::DecrementPopupTimer(float elapsed) // FUNCTION: SHH 0x10dc32d0 // FUNCTION: SHH360 0x82ae3538
 {
 	if (m_popupMessageTimer - elapsed > 0.0)
 	{
@@ -463,7 +463,7 @@ void _UI::TUISaveGameScript::DecrementPopupTimer(float elapsed) // FUNCTION: SHH
 	}
 }
 
-void _UI::TUISaveGameScript::ClearSaveGameState() // FUNCTION: SHH 0x10dc3320
+void _UI::TUISaveGameScript::ClearSaveGameState() // FUNCTION: SHH 0x10dc3320 // FUNCTION: SHH360 0x82ae3558
 {
 	m_eSaveGameState = SaveGameState_None;
 	m_bDeviceWasRemoved = false;
@@ -478,7 +478,7 @@ void _UI::TUISaveGameScript::ClearSaveGameState() // FUNCTION: SHH 0x10dc3320
 
 
 
-void _UI::TUISaveGameScript::OnUserSignedIn() // FUNCTION: SHH 0x10dc3380
+void _UI::TUISaveGameScript::OnUserSignedIn() // FUNCTION: SHH 0x10dc3380 // FUNCTION: SHH360 0x82ae4918
 {
 	if (m_eSaveGameState == SaveGameState_Loading)
 	{
@@ -487,7 +487,7 @@ void _UI::TUISaveGameScript::OnUserSignedIn() // FUNCTION: SHH 0x10dc3380
 	}
 }
 
-void _UI::TUISaveGameScript::OnDeviceSelected() // FUNCTION: SHH 0x10dc33b0
+void _UI::TUISaveGameScript::OnDeviceSelected() // FUNCTION: SHH 0x10dc33b0 // FUNCTION: SHH360 0x82ae4950
 {
 	if (m_eSaveGameState == SaveGameState_Loading)
 	{
@@ -498,7 +498,7 @@ void _UI::TUISaveGameScript::OnDeviceSelected() // FUNCTION: SHH 0x10dc33b0
 }
 
 
-void _UI::TUISaveGameScript::OnDeviceChanged() // FUNCTION: SHH 0x10dc33e0
+void _UI::TUISaveGameScript::OnDeviceChanged() // FUNCTION: SHH 0x10dc33e0 // FUNCTION: SHH360 0x82ae3598
 {
 	if (m_eSaveGameState == SaveGameState_Saving)
 	{
@@ -543,7 +543,7 @@ void _UI::TUISaveGameScript::OnDeviceChanged() // FUNCTION: SHH 0x10dc33e0
 
 
 
-void _UI::TUISaveGameScript::StartSaveGame() // FUNCTION: SHH 0x10dc4c90
+void _UI::TUISaveGameScript::StartSaveGame() // FUNCTION: SHH 0x10dc4c90 // FUNCTION: SHH360 0x82ae3828
 {
 	m_eSaveGameState = SaveGameState_Saving;
 
@@ -596,7 +596,7 @@ void _UI::TUISaveGameScript::StartSaveGame() // FUNCTION: SHH 0x10dc4c90
 
 
 
-void _UI::TUISaveGameScript::OnContinueWithoutSaving() // FUNCTION: SHH 0x10dc46f0
+void _UI::TUISaveGameScript::OnContinueWithoutSaving() // FUNCTION: SHH 0x10dc46f0 // FUNCTION: SHH360 0x82ae5660
 {
 	if (m_bSelectedNewGame)
 	{
@@ -609,7 +609,7 @@ void _UI::TUISaveGameScript::OnContinueWithoutSaving() // FUNCTION: SHH 0x10dc46
 	}
 }
 
-void _UI::TUISaveGameScript::OnTryToLoadAgain() // FUNCTION: SHH 0x10dc47b0
+void _UI::TUISaveGameScript::OnTryToLoadAgain() // FUNCTION: SHH 0x10dc47b0 // FUNCTION: SHH360 0x82ae4c00
 {
 	ClearSaveGameState();
 	StartLoadGame();
@@ -662,7 +662,7 @@ void _UI::TUISaveGameScript::OnTryToLoadAgain() // FUNCTION: SHH 0x10dc47b0
 
 
 
-void _UI::TUISaveGameScript::OnLoadGameSuccess() // FUNCTION: SHH 0x10dc6e30
+void _UI::TUISaveGameScript::OnLoadGameSuccess() // FUNCTION: SHH 0x10dc6e30 // STUB: SHH360 0x82ae39a0
 {
 	GetSilentHillScriptInterface()->PopupMessage_AdjustTime(TIDStringLiteral("IDS_SHELL_ACCESSING_SAVE_GAME"), m_popupMessageTimer);
 
@@ -684,7 +684,7 @@ void _UI::TUISaveGameScript::OnLoadGameSuccess() // FUNCTION: SHH 0x10dc6e30
 	}
 }
 
-void _UI::TUISaveGameScript::FinishLoadGame() // FUNCTION: SHH 0x10dc74f0
+void _UI::TUISaveGameScript::FinishLoadGame() // FUNCTION: SHH 0x10dc74f0 // STUB: SHH360 0x82ae70c8
 {
 	if (m_eSaveGameState != SaveGameState_Loading)
 		return;
@@ -708,7 +708,7 @@ void _UI::TUISaveGameScript::FinishLoadGame() // FUNCTION: SHH 0x10dc74f0
 	}
 }
 
-void _UI::TUISaveGameScript::OnSaveGameFailed(int returnCode) // FUNCTION: SHH 0x10dc7680
+void _UI::TUISaveGameScript::OnSaveGameFailed(int returnCode) // FUNCTION: SHH 0x10dc7680 // FUNCTION: SHH360 0x82ae5bc8
 {
 	GetSilentHillScriptInterface()->PopupMessage_AdjustTime(TIDStringLiteral("IDS_SHELL_SAVING"), m_popupMessageTimer);
 
@@ -741,7 +741,7 @@ void _UI::TUISaveGameScript::OnSaveGameFailed(int returnCode) // FUNCTION: SHH 0
 	ForceExitSaveGameScreen();
 }
 
-void _UI::TUISaveGameScript::OnSaveGameSuccess() // FUNCTION: SHH 0x10dc7f70
+void _UI::TUISaveGameScript::OnSaveGameSuccess() // FUNCTION: SHH 0x10dc7f70 // STUB: SHH360 0x82ae7208
 {
 	GetSilentHillScriptInterface()->PopupMessage_AdjustTime(TIDStringLiteral("IDS_SHELL_SAVING"), m_popupMessageTimer);
 
@@ -753,7 +753,7 @@ void _UI::TUISaveGameScript::OnSaveGameSuccess() // FUNCTION: SHH 0x10dc7f70
 	ClearSaveGameState();
 }
 
-void _UI::TUISaveGameScript::GetMapNameToLaunch(int slotIndex, TString& mapToLaunch) // FUNCTION: SHH 0x10dc8210
+void _UI::TUISaveGameScript::GetMapNameToLaunch(int slotIndex, TString& mapToLaunch) // FUNCTION: SHH 0x10dc8210 // FUNCTION: SHH360 0x82ae6518
 {
 	TArray<TString> dSlotLevelNameList;
 	Sessions::TSilentHillLoadSaveInterface::Instance()->GetGameData()->GetSlotLevelNameList(dSlotLevelNameList);
@@ -762,7 +762,7 @@ void _UI::TUISaveGameScript::GetMapNameToLaunch(int slotIndex, TString& mapToLau
 		mapToLaunch = dSlotLevelNameList[slotIndex];
 }
 #include "SHV_IPersistentData.h"
-void _UI::TUISaveGameScript::LaunchGame(int slotIndex) // FUNCTION: SHH 0x10dc82a0
+void _UI::TUISaveGameScript::LaunchGame(int slotIndex) // FUNCTION: SHH 0x10dc82a0 // FUNCTION: SHH360 0x82ae65c0
 {
 	if (Sessions::TSilentHillLoadSaveInterface::Instance()->GetGameData()->IsSlotEmpty(slotIndex))
 	{
@@ -784,7 +784,7 @@ void _UI::TUISaveGameScript::LaunchGame(int slotIndex) // FUNCTION: SHH 0x10dc82
 	TGO::Map_Set(mapParams);
 }
 
-bool _UI::TUISaveGameScript::CopyCurrentDataToSlot(int slotIndex, bool bVerifiedOverwrite) // FUNCTION: SHH 0x10dc8610
+bool _UI::TUISaveGameScript::CopyCurrentDataToSlot(int slotIndex, bool bVerifiedOverwrite) // FUNCTION: SHH 0x10dc8610 // FUNCTION: SHH360 0x82ae3c30
 {
 	if (!bVerifiedOverwrite && !Sessions::TSilentHillLoadSaveInterface::Instance()->GetGameData()->IsSlotEmpty(slotIndex))
 	{
@@ -803,7 +803,7 @@ bool _UI::TUISaveGameScript::CopyCurrentDataToSlot(int slotIndex, bool bVerified
 	return true;
 }
 #include "SHV_ControllerRemap.h"
-bool _UI::TUISaveGameScript::CopySlotToCurrentData(int slotIndex) // FUNCTION: SHH 0x10dc88b0
+bool _UI::TUISaveGameScript::CopySlotToCurrentData(int slotIndex) // FUNCTION: SHH 0x10dc88b0 // FUNCTION: SHH360 0x82ae3db0
 {
 	if (Sessions::TSilentHillLoadSaveInterface::Instance()->GetGameData()->IsSlotEmpty(slotIndex))
 		return false;
@@ -858,7 +858,7 @@ bool _UI::TUISaveGameScript::CopySlotToCurrentData(int slotIndex) // FUNCTION: S
 
 
 
-void _UI::TUISaveGameScript::PopulateSaveGameList() // FUNCTION: SHH 0x10dc8bc0
+void _UI::TUISaveGameScript::PopulateSaveGameList() // FUNCTION: SHH 0x10dc8bc0 // STUB: SHH360 0x82ae6db8
 {
 	TIDString textTag;
 	TArray<TString> dSlotLevelNameList;
@@ -897,7 +897,7 @@ void _UI::TUISaveGameScript::PopulateSaveGameList() // FUNCTION: SHH 0x10dc8bc0
 
 
 
-void _UI::TUISaveGameScript::ActivateCorrectInputListener() // FUNCTION: SHH 0x10dc8f60
+void _UI::TUISaveGameScript::ActivateCorrectInputListener() // FUNCTION: SHH 0x10dc8f60 // FUNCTION: SHH360 0x82ae4e18
 {
 	int currentSlotIndex = Sessions::TSilentHillLoadSaveInterface::Instance()->GetGameData()->GetCurrentSlotIndex();
 	TIDString inputListenerName;
@@ -939,7 +939,7 @@ void _UI::TUISaveGameScript::ActivateCorrectInputListener() // FUNCTION: SHH 0x1
 
 
 
-void _UI::TUISaveGameScript::ParseScriptMessage(TIDString scriptMessage) // FUNCTION: SHH 0x10dc93a0
+void _UI::TUISaveGameScript::ParseScriptMessage(TIDString scriptMessage) // FUNCTION: SHH 0x10dc93a0 // STUB: SHH360 0x82ae73d8
 {
 	if (scriptMessage == TIDStringLiteral("StartLoadGame"))
 	{
@@ -1096,7 +1096,7 @@ void _UI::TUISaveGameScript::ParseScriptMessage(TIDString scriptMessage) // FUNC
 
 
 
-void _UI::TUISaveGameScript::OnGuideDeactivated() // FUNCTION: SHH 0x10dc3470
+void _UI::TUISaveGameScript::OnGuideDeactivated() // FUNCTION: SHH 0x10dc3470 // FUNCTION: SHH360 0x82ae4988
 {
 	if (m_eSaveGameState == SaveGameState_Loading)
 	{
@@ -1163,7 +1163,7 @@ void _UI::TUISaveGameScript::OnGuideDeactivated() // FUNCTION: SHH 0x10dc3470
 		}
 	}
 }
-void _UI::TUIStartScreenScript::Tick(float elapsed) // FUNCTION: SHH 0x10dcb1d0
+void _UI::TUIStartScreenScript::Tick(float elapsed) // FUNCTION: SHH 0x10dcb1d0 // STUB: SHH360 0x82ae82c8
 {
 	if (!GetSilentHillScriptInterface()->IsScreenActive(TIDStringLiteral("SplashScreen")))
 		return;
@@ -1258,7 +1258,7 @@ void _UI::TUIStartScreenScript::Tick(float elapsed) // FUNCTION: SHH 0x10dcb1d0
 	}
 }
 
-void _UI::TUISaveGameScript::GetSaveGameScreenItemList(TArray<TUITextScreenItem*>& dSaveGameScreenItemList) // FUNCTION: SHH 0x10dc8940
+void _UI::TUISaveGameScript::GetSaveGameScreenItemList(TArray<TUITextScreenItem*>& dSaveGameScreenItemList) // FUNCTION: SHH 0x10dc8940 // FUNCTION: SHH360 0x82ae69a8
 {
 	TUIScreenItem* pList = rtti_cast<TUIScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("SaveGameScreen"))->GetScreenItem("SaveSlotList"));
 	if (pList)
@@ -1274,7 +1274,7 @@ void _UI::TUISaveGameScript::GetSaveGameScreenItemList(TArray<TUITextScreenItem*
 	}
 }
 
-void _UI::TUISaveGameScript::GetDateAndTimeScreenItemList(TArray<TUINonLocalizedTextScreenItem*>& dDateAndTimeScreenItemList) // FUNCTION: SHH 0x10dc8a80
+void _UI::TUISaveGameScript::GetDateAndTimeScreenItemList(TArray<TUINonLocalizedTextScreenItem*>& dDateAndTimeScreenItemList) // FUNCTION: SHH 0x10dc8a80 // FUNCTION: SHH360 0x82ae6bb0
 {
 	TUIScreenItem* pList = rtti_cast<TUIScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("SaveGameScreen"))->GetScreenItem("DateAndTimeList"));
 	if (pList)
@@ -1290,14 +1290,14 @@ void _UI::TUISaveGameScript::GetDateAndTimeScreenItemList(TArray<TUINonLocalized
 	}
 }
 
-void _UI::TUISaveGameScript::ActivateSaveGameList() // FUNCTION: SHH 0x10dc8ea0
+void _UI::TUISaveGameScript::ActivateSaveGameList() // FUNCTION: SHH 0x10dc8ea0 // FUNCTION: SHH360 0x82ae4d48
 {
 	TUIController* pController = rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("SaveGameScreen"))->GetController("ActivateSaveSlotList"));
 	if (pController)
 		pController->Trigger(0);
 }
 
-void _UI::TUISaveGameScript::ForceExitSaveGameScreen() // FUNCTION: SHH 0x10dc91f0
+void _UI::TUISaveGameScript::ForceExitSaveGameScreen() // FUNCTION: SHH 0x10dc91f0 // FUNCTION: SHH360 0x82ae4ff0
 {
 	if (GetSilentHillScriptInterface()->IsScreenActive(TIDStringLiteral("SaveGameScreen")))
 	{
@@ -1314,16 +1314,16 @@ void _UI::TUISaveGameScript::ForceExitSaveGameScreen() // FUNCTION: SHH 0x10dc91
 	ClearSaveGameState();
 }
 
-_UI::TUIStartScreenScript::TUIStartScreenScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10dcac10
+_UI::TUIStartScreenScript::TUIStartScreenScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10dcac10 // FUNCTION: SHH360 0x82ae67c8
 	: TUISilentHillScript(pMasterScript), m_bDisabled(false), m_bAttractActive(false)
 {
 }
 
-_UI::TUIStartScreenScript::~TUIStartScreenScript() // FUNCTION: SHH 0x10dcac90
+_UI::TUIStartScreenScript::~TUIStartScreenScript() // FUNCTION: SHH 0x10dcac90 // FUNCTION: SHH360 0x82ae6020
 {
 }
 
-void _UI::TUIStartScreenScript::Init() // FUNCTION: SHH 0x10dcad10
+void _UI::TUIStartScreenScript::Init() // FUNCTION: SHH 0x10dcad10 // FUNCTION: SHH360 0x82ae80b0
 {
 	m_attractCountdown = ATTRACT_MODE_COUNTDOWN;
 
@@ -1341,7 +1341,7 @@ void _UI::TUIStartScreenScript::Init() // FUNCTION: SHH 0x10dcad10
 		m_cheatCodeChecker[i].Init(i, dCheatCode);
 }
 
-bool _UI::TUIStartScreenScript::Call(TIDString scriptMessage) // FUNCTION: SHH 0x10dcae50
+bool _UI::TUIStartScreenScript::Call(TIDString scriptMessage) // FUNCTION: SHH 0x10dcae50 // STUB: SHH360 0x82ae3e40
 {
 	if (scriptMessage == TIDStringLiteral("ResetSplashScreen"))
 	{
@@ -1357,7 +1357,7 @@ bool _UI::TUIStartScreenScript::Call(TIDString scriptMessage) // FUNCTION: SHH 0
 	return true;
 }
 
-void _UI::TUIStartScreenScript::StartAttractMode() // FUNCTION: SHH 0x10dcb030
+void _UI::TUIStartScreenScript::StartAttractMode() // FUNCTION: SHH 0x10dcb030 // FUNCTION: SHH360 0x82ae5140
 {
 	m_bAttractActive = true;
 	m_timeUntilCanEndAttract = TIME_UNTIL_CAN_END_ATTRACT;
@@ -1367,7 +1367,7 @@ void _UI::TUIStartScreenScript::StartAttractMode() // FUNCTION: SHH 0x10dcb030
 		pController->Trigger(0);
 }
 
-void _UI::TUIStartScreenScript::EndAttractMode() // FUNCTION: SHH 0x10dcb100
+void _UI::TUIStartScreenScript::EndAttractMode() // FUNCTION: SHH 0x10dcb100 // FUNCTION: SHH360 0x82ae5228
 {
 	m_bAttractActive = false;
 	m_attractCountdown = ATTRACT_MODE_COUNTDOWN;
@@ -1377,7 +1377,7 @@ void _UI::TUIStartScreenScript::EndAttractMode() // FUNCTION: SHH 0x10dcb100
 		pController->Trigger(0);
 }
 
-void _UI::TUISaveGameScript::OnLoadGameFailed(int returnCode) // FUNCTION: SHH 0x10dc4ea0
+void _UI::TUISaveGameScript::OnLoadGameFailed(int returnCode) // FUNCTION: SHH 0x10dc4ea0 // STUB: SHH360 0x82ae5708
 {
 	GetSilentHillScriptInterface()->PopupMessage_AdjustTime(TIDStringLiteral("IDS_SHELL_ACCESSING_SAVE_GAME"), m_popupMessageTimer);
 
@@ -1497,16 +1497,16 @@ void _UI::TUISaveGameScript::OnLoadGameFailed(int returnCode) // FUNCTION: SHH 0
 
 namespace _UI { struct TUINonLocalizedTextScreenItem; }
 
-// FUNCTION: SHH 0x10dce250 ??1?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@UAE@XZ
-// FUNCTION: SHH 0x10dce340 ?OnHeapSwitch@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@UAEXXZ
-// FUNCTION: SHH 0x10dce380 ?OnHeapReset@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@UAEXXZ
-// FUNCTION: SHH 0x10dce440 ?Add@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@QAEHABQAUTUINonLocalizedTextScreenItem@_UI@@@Z
-// FUNCTION: SHH 0x10dce5e0 ?At@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@QAEAAPAUTUINonLocalizedTextScreenItem@_UI@@H@Z
-// FUNCTION: SHH 0x10dce6d0 ?Expand@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@AAEXH@Z
-// FUNCTION: SHH 0x10dce770 ?MoveToNewBuffer@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@AAEXXZ
-// FUNCTION: SHH 0x10dce820 ?SetAllocLength@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@QAEXH@Z
-// FUNCTION: SHH 0x10dce9d0 ?Allocate@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@CAPAPAUTUINonLocalizedTextScreenItem@_UI@@H@Z
-// FUNCTION: SHH 0x10dcea20 ?Erase@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@QAEXPAPAUTUINonLocalizedTextScreenItem@_UI@@0@Z
+// FUNCTION: SHH 0x10dce250 ??1?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@UAE@XZ // FUNCTION: SHH360 0x82ae5310
+// FUNCTION: SHH 0x10dce340 ?OnHeapSwitch@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@UAEXXZ // FUNCTION: SHH360 0x82ae3f98
+// FUNCTION: SHH 0x10dce380 ?OnHeapReset@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@UAEXXZ // FUNCTION: SHH360 0x82ae5388
+// FUNCTION: SHH 0x10dce440 ?Add@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@QAEHABQAUTUINonLocalizedTextScreenItem@_UI@@@Z // FUNCTION: SHH360 0x82ae68c8
+// FUNCTION: SHH 0x10dce5e0 ?At@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@QAEAAPAUTUINonLocalizedTextScreenItem@_UI@@H@Z // FUNCTION: SHH360 0x82ae3ff0
+// FUNCTION: SHH 0x10dce6d0 ?Expand@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@AAEXH@Z // STUB: SHH360 0x82ae6298
+// FUNCTION: SHH 0x10dce770 ?MoveToNewBuffer@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@AAEXXZ // FUNCTION: SHH360 0x82ae5440
+// FUNCTION: SHH 0x10dce820 ?SetAllocLength@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@QAEXH@Z // FUNCTION: SHH360 0x82ae54d0
+// FUNCTION: SHH 0x10dce9d0 ?Allocate@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@CAPAPAUTUINonLocalizedTextScreenItem@_UI@@H@Z // FUNCTION: SHH360 0x82ae4078
+// FUNCTION: SHH 0x10dcea20 ?Erase@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@QAEXPAPAUTUINonLocalizedTextScreenItem@_UI@@0@Z // FUNCTION: SHH360 0x82ae4c60
 
 template TArray<_UI::TUINonLocalizedTextScreenItem*>::~TArray();
 template void TArray<_UI::TUINonLocalizedTextScreenItem*>::OnHeapSwitch();
@@ -1518,11 +1518,11 @@ template void TArray<_UI::TUINonLocalizedTextScreenItem*>::MoveToNewBuffer();
 template void TArray<_UI::TUINonLocalizedTextScreenItem*>::SetAllocLength(int);
 template _UI::TUINonLocalizedTextScreenItem** TArray<_UI::TUINonLocalizedTextScreenItem*>::Allocate(int);
 template void TArray<_UI::TUINonLocalizedTextScreenItem*>::Erase(_UI::TUINonLocalizedTextScreenItem**, _UI::TUINonLocalizedTextScreenItem**);
-// FUNCTION: SHH 0x10dce5a0 ??_G?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10dce5a0 ??_G?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ae53f0
 
-// FUNCTION: SHH 0x10dce030 ??_GTUISaveGameScript@_UI@@UAEPAXI@Z
-// FUNCTION: SHH 0x10dce1b0 ??_GTUIStartScreenScript@_UI@@UAEPAXI@Z
-// FUNCTION: SHH 0x10dce1f0 ??1TCheatCodeChecker@_UI@@QAE@XZ
+// FUNCTION: SHH 0x10dce030 ??_GTUISaveGameScript@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82ae4888
+// FUNCTION: SHH 0x10dce1b0 ??_GTUIStartScreenScript@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82ae6878
+// FUNCTION: SHH 0x10dce1f0 ??1TCheatCodeChecker@_UI@@QAE@XZ // FUNCTION: SHH360 0x82ae5fe8
 
 // GLOBAL: SHH 0x11deb89f
 bool _UI::TUIStartScreenScript::m_bYoungAlexUnlocked = false;

@@ -20,12 +20,12 @@ namespace { TString Unicode2ASCII(const unsigned short* value, int length) // FU
 }
 }
 
-localization::TText::TText(unsigned short* value) // FUNCTION: SHH 0x10efb7b0
+localization::TText::TText(unsigned short* value) // FUNCTION: SHH 0x10efb7b0 // FUNCTION: SHH360 0x82a05aa8
 	: m_Value(value), m_ValuePersistent(0)
 {
 }
 
-TString localization::TText::ASCIIString() const // FUNCTION: SHH 0x10efb7f0
+TString localization::TText::ASCIIString() const // FUNCTION: SHH 0x10efb7f0 // FUNCTION: SHH360 0x82a05b00
 {
 	if (m_Value)
 		return Unicode2ASCII(m_Value + 1, Length());
@@ -34,12 +34,12 @@ TString localization::TText::ASCIIString() const // FUNCTION: SHH 0x10efb7f0
 }
 
 
-void localization::TText::OnHeapSwitch() // FUNCTION: SHH 0x10efb870
+void localization::TText::OnHeapSwitch() // FUNCTION: SHH 0x10efb870 // FUNCTION: SHH360 0x82a05b50
 {
 	m_ValuePersistent = m_Value;
 }
 
-void localization::TText::OnHeapReset() // FUNCTION: SHH 0x10efb890
+void localization::TText::OnHeapReset() // FUNCTION: SHH 0x10efb890 // FUNCTION: SHH360 0x82a05b60
 {
 	if (!Mem_DataIsInGlobalHeap(m_Value))
 	{
@@ -114,7 +114,7 @@ void localization::TText::OnHeapReset() // FUNCTION: SHH 0x10efb890
 
 
 
-void localization::TTextModified::Clear() // FUNCTION: SHH 0x10efb8f0
+void localization::TTextModified::Clear() // FUNCTION: SHH 0x10efb8f0 // FUNCTION: SHH360 0x82a05bc8
 {
 	if (!Mem_IsInLevelHeap() || !Mem_DataIsInGlobalHeap(m_Value))
 	{
@@ -125,17 +125,17 @@ void localization::TTextModified::Clear() // FUNCTION: SHH 0x10efb8f0
 	m_Value = 0;
 }
 
-localization::TTextModified::TTextModified(const unsigned short* value, int length) // FUNCTION: SHH 0x10efb960
+localization::TTextModified::TTextModified(const unsigned short* value, int length) // FUNCTION: SHH 0x10efb960 // FUNCTION: SHH360 0x82a06320
 {
 	SetValue(value, length);
 }
 
-localization::TTextModified::TTextModified(const localization::TText& copy) // FUNCTION: SHH 0x10efb9e0
+localization::TTextModified::TTextModified(const localization::TText& copy) // FUNCTION: SHH 0x10efb9e0 // FUNCTION: SHH360 0x82a06370
 {
 	SetValue(copy.UnicodeString(), copy.Length());
 }
 
-void localization::TTextModified::SetValue(const unsigned short* value, int length) // FUNCTION: SHH 0x10efbaa0
+void localization::TTextModified::SetValue(const unsigned short* value, int length) // FUNCTION: SHH 0x10efbaa0 // FUNCTION: SHH360 0x82a05c58
 {
 	if (!Mem_IsInLevelHeap() || !Mem_DataIsInGlobalHeap(m_Value))
 	{
@@ -149,7 +149,7 @@ void localization::TTextModified::SetValue(const unsigned short* value, int leng
 	m_Value[0] = length;
 	m_Value[length + 1] = 0;
 }
-localization::TTextModified::~TTextModified() // FUNCTION: SHH 0x10efbb80
+localization::TTextModified::~TTextModified() // FUNCTION: SHH 0x10efbb80 // FUNCTION: SHH360 0x82a05d20
 {
 	if (!Mem_IsInLevelHeap() || !Mem_DataIsInGlobalHeap(m_Value))
 	{
@@ -163,7 +163,7 @@ localization::TTextModified::~TTextModified() // FUNCTION: SHH 0x10efbb80
 
 
 
-void localization::TTextModified::ReplaceCharacterWithString(char characterToReplace, const TString& stringToInsert) // FUNCTION: SHH 0x10efbc30
+void localization::TTextModified::ReplaceCharacterWithString(char characterToReplace, const TString& stringToInsert) // FUNCTION: SHH 0x10efbc30 // FUNCTION: SHH360 0x82a063f0
 {
 	ReplaceCharacterWithString(characterToReplace, *stringToInsert);
 }
@@ -205,7 +205,7 @@ void localization::TTextModified::ReplaceCharacterWithString(char characterToRep
 
 
 
-void localization::TTextModified::ReplaceCharacterWithString(char characterToReplace, const char* stringToInsert) // FUNCTION: SHH 0x10efbc60
+void localization::TTextModified::ReplaceCharacterWithString(char characterToReplace, const char* stringToInsert) // FUNCTION: SHH 0x10efbc60 // STUB: SHH360 0x82a05db0
 {
 	if (IsEmpty())
 		return;
@@ -230,7 +230,7 @@ void localization::TTextModified::ReplaceCharacterWithString(char characterToRep
 	SetValue(s_buffer, pos);
 }
 
-void localization::TTextModified::AppendText(const localization::TText& textToAppend) // FUNCTION: SHH 0x10efbdc0
+void localization::TTextModified::AppendText(const localization::TText& textToAppend) // FUNCTION: SHH 0x10efbdc0 // STUB: SHH360 0x82a05ee8
 {
 	int pos = 0;
 	if (!IsEmpty())
@@ -250,7 +250,7 @@ void localization::TTextModified::AppendText(const localization::TText& textToAp
 	SetValue(s_buffer, pos);
 }
 
-void localization::TTextModified::AppendText(const char* textToAppend) // FUNCTION: SHH 0x10efbf20
+void localization::TTextModified::AppendText(const char* textToAppend) // FUNCTION: SHH 0x10efbf20 // STUB: SHH360 0x82a06018
 {
 	int pos = 0;
 	if (!IsEmpty())
@@ -271,7 +271,7 @@ void localization::TTextModified::AppendText(const char* textToAppend) // FUNCTI
 }
 
 
-void localization::TTextModified::Remove(int startIndex, int numCharacters) // FUNCTION: SHH 0x10efc070
+void localization::TTextModified::Remove(int startIndex, int numCharacters) // FUNCTION: SHH 0x10efc070 // STUB: SHH360 0x82a06138
 {
 	ASSERT(startIndex >= 0 && startIndex + numCharacters < Length() && !IsEmpty());
 
@@ -290,7 +290,7 @@ void localization::TTextModified::Remove(int startIndex, int numCharacters) // F
 	SetValue(s_buffer, pos);
 }
 
-void localization::TTextModified::Trim(int lastChar) // FUNCTION: SHH 0x10efc1c0
+void localization::TTextModified::Trim(int lastChar) // FUNCTION: SHH 0x10efc1c0 // STUB: SHH360 0x82a06258
 {
 	ASSERT(lastChar >= 0 && lastChar <= Length() && !IsEmpty());
 

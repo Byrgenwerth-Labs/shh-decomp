@@ -2,15 +2,15 @@
 #include "../Standard/StdTextReader.h"
 #include "../Standard/StdFileName.h"
 
-TLoadFileParser::TLoadFileParser() // FUNCTION: SHH 0x10f3fb20
+TLoadFileParser::TLoadFileParser() // FUNCTION: SHH 0x10f3fb20 // FUNCTION: SHH360 0x82a345a0
 {
 }
 
-TLoadFileParser::~TLoadFileParser() // FUNCTION: SHH 0x10f3fb40
+TLoadFileParser::~TLoadFileParser() // FUNCTION: SHH 0x10f3fb40 // FUNCTION: SHH360 0x82a345b0
 {
 }
 
-void TLoadFileParser::Parse(const TString& name) // FUNCTION: SHH 0x10f3fb60
+void TLoadFileParser::Parse(const TString& name) // FUNCTION: SHH 0x10f3fb60 // FUNCTION: SHH360 0x82a34608
 {
 
 	TTextReaderParams params(" ", "'\"", " \t", "#");
@@ -93,4 +93,4 @@ void TLoadFileParser::Parse(const TString& name) // FUNCTION: SHH 0x10f3fb60
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10f401c0 ??_GTLoadFileParser@@UAEPAXI@Z
+// FUNCTION: SHH 0x10f401c0 ??_GTLoadFileParser@@UAEPAXI@Z // FUNCTION: SHH360 0x82a345c0

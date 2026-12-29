@@ -23,14 +23,14 @@
 
 
 
-INSTANCE_IMPLEMENT(IFleeToRegion, IAIHintRegion) // FUNCTION: SHH 0x106c4550 // FUNCTION: SHH 0x106c4560 // FUNCTION: SHH 0x106c4570 // FUNCTION: SHH 0x106c4580 // FUNCTION: SHH 0x106c4590
+INSTANCE_IMPLEMENT(IFleeToRegion, IAIHintRegion) // FUNCTION: SHH 0x106c4550 // FUNCTION: SHH 0x106c4560 // FUNCTION: SHH 0x106c4570 // FUNCTION: SHH 0x106c4580 // FUNCTION: SHH 0x106c4590 // FUNCTION: SHH360 0x82659508 // FUNCTION: SHH360 0x82659518 // FUNCTION: SHH360 0x82659528 // FUNCTION: SHH360 0x82659530 // STUB: SHH360 0x82659540
 
 
 
 
 
 
-IFleeToRegion::IFleeToRegion() // FUNCTION: SHH 0x106c45d0
+IFleeToRegion::IFleeToRegion() // FUNCTION: SHH 0x106c45d0 // FUNCTION: SHH360 0x82659570
 {
 	m_eHintType = HINTTYPE_FleeToRegion;
 	m_eUrgency = MOVEURGENCY_Run;
@@ -42,7 +42,7 @@ IFleeToRegion::IFleeToRegion() // FUNCTION: SHH 0x106c45d0
 
 }
 
-IFleeToRegion::~IFleeToRegion() // FUNCTION: SHH 0x106c4660
+IFleeToRegion::~IFleeToRegion() // FUNCTION: SHH 0x106c4660 // FUNCTION: SHH360 0x82659618
 {
 
 }
@@ -52,7 +52,7 @@ IFleeToRegion::~IFleeToRegion() // FUNCTION: SHH 0x106c4660
 
 
 
-bool IFleeToRegion::Init() // FUNCTION: SHH 0x106c4680
+bool IFleeToRegion::Init() // FUNCTION: SHH 0x106c4680 // FUNCTION: SHH360 0x82659628
 {
 	if (!Parent::Init())
 		return false;
@@ -68,7 +68,7 @@ bool IFleeToRegion::Init() // FUNCTION: SHH 0x106c4680
 
 
 
-void IFleeToRegion::HandleArrival(TAI* pAI) // FUNCTION: SHH 0x106c46a0
+void IFleeToRegion::HandleArrival(TAI* pAI) // FUNCTION: SHH 0x106c46a0 // FUNCTION: SHH360 0x82659658
 {
 	Parent::HandleArrival(pAI);
 }
@@ -79,7 +79,7 @@ void IFleeToRegion::HandleArrival(TAI* pAI) // FUNCTION: SHH 0x106c46a0
 
 
 
-void IFleeToRegion::HandleDeparture(TAI* pAI) // FUNCTION: SHH 0x106c46c0
+void IFleeToRegion::HandleDeparture(TAI* pAI) // FUNCTION: SHH 0x106c46c0 // FUNCTION: SHH360 0x82659660
 {
 	Parent::HandleDeparture(pAI);
 }
@@ -89,7 +89,7 @@ void IFleeToRegion::HandleDeparture(TAI* pAI) // FUNCTION: SHH 0x106c46c0
 
 
 
-void IFleeToRegion::HandleUseComplete(TAI* pAI) // FUNCTION: SHH 0x106c46e0
+void IFleeToRegion::HandleUseComplete(TAI* pAI) // FUNCTION: SHH 0x106c46e0 // FUNCTION: SHH360 0x82659668
 {
 	Parent::HandleUseComplete(pAI);
 }
@@ -100,7 +100,7 @@ void IFleeToRegion::HandleUseComplete(TAI* pAI) // FUNCTION: SHH 0x106c46e0
 
 
 
-void IFleeToRegion::Prop_Serialize() // FUNCTION: SHH 0x106c4700
+void IFleeToRegion::Prop_Serialize() // FUNCTION: SHH 0x106c4700 // FUNCTION: SHH360 0x82659670
 {
 	Parent::Prop_Serialize();
 }
@@ -111,7 +111,7 @@ void IFleeToRegion::Prop_Serialize() // FUNCTION: SHH 0x106c4700
 
 
 
-bool IFleeToRegion::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest, THintUsageResponse* pResponse, EAITacticsStrictnessLevel eStrictness) // FUNCTION: SHH 0x106c4720
+bool IFleeToRegion::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest, THintUsageResponse* pResponse, EAITacticsStrictnessLevel eStrictness) // FUNCTION: SHH 0x106c4720 // FUNCTION: SHH360 0x82659678
 {
 	if (!Parent::IsTacticallyValid(pAI, pRequest, pResponse, TACTICS_Standard))
 		return false;
@@ -132,7 +132,7 @@ bool IFleeToRegion::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pReques
 
 
 
-bool IFleeToRegion::GetUsageParams(TAI* pAI, const THintUsageRequest& request, THintUsageResponse& response) // FUNCTION: SHH 0x106c4750
+bool IFleeToRegion::GetUsageParams(TAI* pAI, const THintUsageRequest& request, THintUsageResponse& response) // FUNCTION: SHH 0x106c4750 // FUNCTION: SHH360 0x82659b10
 {
 	response.m_coverFlags = 0;
 	response.m_coverSlot = 0;
@@ -149,7 +149,7 @@ bool IFleeToRegion::GetUsageParams(TAI* pAI, const THintUsageRequest& request, T
 
 
 
-bool IFleeToRegion::GetRandomPosition(TVector& vPosition) // FUNCTION: SHH 0x106c47a0
+bool IFleeToRegion::GetRandomPosition(TVector& vPosition) // FUNCTION: SHH 0x106c47a0 // FUNCTION: SHH360 0x826596b0
 {
 	vPosition = Mtx_GetWorld().rl;
 	return true;
@@ -163,7 +163,7 @@ bool IFleeToRegion::GetRandomPosition(TVector& vPosition) // FUNCTION: SHH 0x106
 
 
 
-void IFleeToRegion::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x106c47e0
+void IFleeToRegion::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x106c47e0 // FUNCTION: SHH360 0x826596f8
 {
 	Parent::SlayEd_QueryDrawInfo(dList);
 }
@@ -175,8 +175,8 @@ const char* IFleeToRegion::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106c480
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x106c49f0 ??_GIFleeToRegion@@UAEPAXI@Z
-// FUNCTION: SHH 0x106c4d80 ??_E?$TScriptDefTemplate@UIFleeToRegion@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x106c4a30 ?CreateInstance@?$TScriptDefTemplate@UIFleeToRegion@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x106c4bb0 ?GetTypeInfo@?$TScriptDefTemplate@UIFleeToRegion@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x106c4be0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIFleeToRegion@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x106c49f0 ??_GIFleeToRegion@@UAEPAXI@Z // FUNCTION: SHH360 0x82659ab0
+// FUNCTION: SHH 0x106c4d80 ??_E?$TScriptDefTemplate@UIFleeToRegion@@@@UAEPAXI@Z // STUB: SHH360 0x82659928
+// FUNCTION: SHH 0x106c4a30 ?CreateInstance@?$TScriptDefTemplate@UIFleeToRegion@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82659758
+// FUNCTION: SHH 0x106c4bb0 ?GetTypeInfo@?$TScriptDefTemplate@UIFleeToRegion@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82659b78
+// FUNCTION: SHH 0x106c4be0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIFleeToRegion@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82659830

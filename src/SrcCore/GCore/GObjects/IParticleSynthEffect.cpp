@@ -17,7 +17,7 @@ const float EFFECT_ACTIVE_CHECK_DELAY = 0.5f;
 
 
 
-void TFXKeyTrait::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1073d110
+void TFXKeyTrait::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1073d110 // FUNCTION: SHH360 0x826b05c8
 {
 	const TFXIDStringTable* pTable = IFXHandleManager::GetStringTable();
 	pScriptDef->Prop_AddDrpIDStr("Key", m_data, 0, pTable->GetIDList())->SetHelpText("This refers to a group with the IDS_FX key in the fx_strings file.")->nSlayEdPropType = 3;
@@ -25,42 +25,42 @@ void TFXKeyTrait::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1073
 
 
 
-void TFXFileTrait::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1073d160
+void TFXFileTrait::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1073d160 // FUNCTION: SHH360 0x826b0638
 {
 	pScriptDef->Prop_AddRes("Filename", "Effects", "Effects", ".pgp", m_data, 0)->SetHelpText("The actual particle group filename")->nSlayEdPropType = 3;
 }
 
 
 
-TFXDataController::TFXDataController() // FUNCTION: SHH 0x1073d1b0
+TFXDataController::TFXDataController() // FUNCTION: SHH 0x1073d1b0 // FUNCTION: SHH360 0x826b1c68
 {
 	SetTrait(FX_Key);
 }
 
 
 
-TFXDataController::~TFXDataController() // FUNCTION: SHH 0x1073d210
+TFXDataController::~TFXDataController() // FUNCTION: SHH 0x1073d210 // FUNCTION: SHH360 0x826b1cb0
 {
 	SetTrait(-1);
 }
 
 
 
-TFXDataController::TFXDataController(const TFXDataController& copy) // FUNCTION: SHH 0x1073d260
+TFXDataController::TFXDataController(const TFXDataController& copy) // FUNCTION: SHH 0x1073d260 // FUNCTION: SHH360 0x826b2770
 {
 	*this = copy;
 }
 
 
 
-TFXDataController& TFXDataController::operator=(const TFXDataController& copy) // FUNCTION: SHH 0x1073d2c0
+TFXDataController& TFXDataController::operator=(const TFXDataController& copy) // FUNCTION: SHH 0x1073d2c0 // FUNCTION: SHH360 0x826b2590
 {
 	CopyTrait(copy.GetTrait(), copy.GetData());
 	return *this;
 }
 
 
-void TFXDataController::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1073d300
+void TFXDataController::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1073d300 // FUNCTION: SHH360 0x826b2608
 {
 	pScriptDef->Prop_Controller_Begin_("Particle Effect Data", *GetController(), 0, __FILE__, __LINE__)->SetHelpText("Reference to the particle synth effect");
 
@@ -74,7 +74,7 @@ void TFXDataController::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 
 
 
 
-void TFXDataController::SetTrait(unsigned int trait) // FUNCTION: SHH 0x1073d440
+void TFXDataController::SetTrait(unsigned int trait) // FUNCTION: SHH 0x1073d440 // FUNCTION: SHH360 0x826b1528
 {
 	switch (m_nTrait)
 	{
@@ -93,7 +93,7 @@ void TFXDataController::SetTrait(unsigned int trait) // FUNCTION: SHH 0x1073d440
 
 
 
-void TFXDataController::CopyTrait(unsigned int trait, TFXDataTrait* pTrait) // FUNCTION: SHH 0x1073d540
+void TFXDataController::CopyTrait(unsigned int trait, TFXDataTrait* pTrait) // FUNCTION: SHH 0x1073d540 // FUNCTION: SHH360 0x826b1d20
 {
 	TFXDataTrait* pSrc = pTrait;
 	SetTrait(trait);
@@ -105,9 +105,9 @@ void TFXDataController::CopyTrait(unsigned int trait, TFXDataTrait* pTrait) // F
 }
 
 
-INSTANCE_IMPLEMENT(IParticleSynthEffect, IFXGroup) // FUNCTION: SHH 0x1073d5c0 // FUNCTION: SHH 0x1073d5d0 // FUNCTION: SHH 0x1073d5e0 // FUNCTION: SHH 0x1073d5f0 // FUNCTION: SHH 0x1073d600
+INSTANCE_IMPLEMENT(IParticleSynthEffect, IFXGroup) // FUNCTION: SHH 0x1073d5c0 // FUNCTION: SHH 0x1073d5d0 // FUNCTION: SHH 0x1073d5e0 // FUNCTION: SHH 0x1073d5f0 // FUNCTION: SHH 0x1073d600 // FUNCTION: SHH360 0x826b0728 // FUNCTION: SHH360 0x826b0738 // FUNCTION: SHH360 0x826b0748 // FUNCTION: SHH360 0x826b0750 // STUB: SHH360 0x826b0760
 
-IParticleSynthEffect::IParticleSynthEffect() // FUNCTION: SHH 0x1073d640
+IParticleSynthEffect::IParticleSynthEffect() // FUNCTION: SHH 0x1073d640 // FUNCTION: SHH360 0x826b1d90
 	: m_ghostWhenInactive(true),
 	  m_glowEffect(false),
 	  m_usePlacedWorldToCreateLocalOffset(true),
@@ -128,7 +128,7 @@ IParticleSynthEffect::IParticleSynthEffect() // FUNCTION: SHH 0x1073d640
 
 
 
-IParticleSynthEffect::~IParticleSynthEffect() // FUNCTION: SHH 0x1073d7a0
+IParticleSynthEffect::~IParticleSynthEffect() // FUNCTION: SHH 0x1073d7a0 // FUNCTION: SHH360 0x826b2180
 {
 	IFXHandleManager::ReleaseHandle(m_pFX, true);
 	m_pFX = 0;
@@ -136,7 +136,7 @@ IParticleSynthEffect::~IParticleSynthEffect() // FUNCTION: SHH 0x1073d7a0
 
 
 
-void IParticleSynthEffect::Prop_Serialize() // FUNCTION: SHH 0x1073d850
+void IParticleSynthEffect::Prop_Serialize() // FUNCTION: SHH 0x1073d850 // FUNCTION: SHH360 0x826b27b0
 {
 	IFXGroup::Prop_Serialize();
 	m_fxDataController.Prop_Serialize(GetClassScriptDef());
@@ -171,7 +171,7 @@ void IParticleSynthEffect::Prop_Serialize() // FUNCTION: SHH 0x1073d850
 	GetClassScriptDef()->Prop_AddGrp_("Sound", mSound, 0, __FILE__, __LINE__);
 }
 
-bool IParticleSynthEffect::Init() // FUNCTION: SHH 0x1073dd80
+bool IParticleSynthEffect::Init() // FUNCTION: SHH 0x1073dd80 // STUB: SHH360 0x826b1630
 {
 	if (m_fxDataController.GetTrait() == TFXDataController::FX_Key)
 	{
@@ -232,7 +232,7 @@ bool IParticleSynthEffect::Init() // FUNCTION: SHH 0x1073dd80
 	return true;
 }
 
-void IParticleSynthEffect::InitInLevel() // FUNCTION: SHH 0x1073e4a0 // The parent attachment lookup and warning temporaries await byte verification.
+void IParticleSynthEffect::InitInLevel() // FUNCTION: SHH 0x1073e4a0 // The parent attachment lookup and warning temporaries await byte verification. // FUNCTION: SHH360 0x826b2218
 {
 	if (m_pChildOf && !m_parentAttachmentName.IsEmpty() && m_pChildOf->Mesh())
 	{
@@ -251,7 +251,7 @@ void IParticleSynthEffect::InitInLevel() // FUNCTION: SHH 0x1073e4a0 // The pare
 	IObject::InitInLevel();
 }
 
-bool IParticleSynthEffect::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x1073e6a0 // Watch labels and their temporary lifetimes await byte verification.
+bool IParticleSynthEffect::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x1073e6a0 // Watch labels and their temporary lifetimes await byte verification. // STUB: SHH360 0x826b2b98
 {
 	IFXGroup::GetDebugWatchInfo(dList, mode, worldOrigin);
 
@@ -270,7 +270,7 @@ bool IParticleSynthEffect::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned
 	return true;
 }
 
-void IParticleSynthEffect::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x1073e7a0
+void IParticleSynthEffect::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x1073e7a0 // FUNCTION: SHH360 0x826b2380
 {
 	if (TGO::GetTotalElapsedGameTime() <= 0.0f)
 	{
@@ -300,7 +300,7 @@ void IParticleSynthEffect::RenderSetup(const TGTickParams& params) // FUNCTION: 
 	TParticleSynthSlayerInterface::SetInstanceAttributes(0);
 }
 
-void IParticleSynthEffect::CalcPosition() // FUNCTION: SHH 0x1073e8a0
+void IParticleSynthEffect::CalcPosition() // FUNCTION: SHH 0x1073e8a0 // FUNCTION: SHH360 0x826b1b50
 {
 	TMatrix4 parentWorld;
 	if (m_pAttachment)
@@ -325,7 +325,7 @@ void IParticleSynthEffect::CalcPosition() // FUNCTION: SHH 0x1073e8a0
 	m_pFX->SetPosition(renderWorld);
 }
 
-void IParticleSynthEffect::Trigger() // FUNCTION: SHH 0x1073e9c0
+void IParticleSynthEffect::Trigger() // FUNCTION: SHH 0x1073e9c0 // FUNCTION: SHH360 0x826b0790
 {
 	IObject::Trigger();
 	UnGhost();
@@ -339,7 +339,7 @@ void IParticleSynthEffect::Trigger() // FUNCTION: SHH 0x1073e9c0
 
 
 
-void IParticleSynthEffect::UnTrigger() // FUNCTION: SHH 0x1073ea30
+void IParticleSynthEffect::UnTrigger() // FUNCTION: SHH 0x1073ea30 // FUNCTION: SHH360 0x826b0808
 {
 	IObject::UnTrigger();
 	UnGhost();
@@ -438,7 +438,7 @@ void IParticleSynthEffect::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList)
 	mSound.SlayEd_QueryDrawInfo(dList);
 }
 
-void IParticleSynthEffect::Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigidBodies) // FUNCTION: SHH 0x1073f2a0
+void IParticleSynthEffect::Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigidBodies) // FUNCTION: SHH 0x1073f2a0 // FUNCTION: SHH360 0x826b08a8
 {
 	IFXGroup::Mtx_SetWorld(input, bUpdateRigidBodies);
 	m_bPositionDirty = true;
@@ -450,27 +450,27 @@ void IParticleSynthEffect::Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigid
 }
 
 // Compiler-generated and template instances in this object:
-// FUNCTION: SHH 0x1073fe90 ??1TFXKeyTrait@@UAE@XZ
-// FUNCTION: SHH 0x1073fef0 ??1TFXFileTrait@@UAE@XZ
-// FUNCTION: SHH 0x1073ff50 ??_ETFXKeyTrait@@UAEPAXI@Z
-// FUNCTION: SHH 0x1073ffd0 ??1TFXDataTrait@@UAE@XZ
-// FUNCTION: SHH 0x1073fff0 ??_GTFXFileTrait@@UAEPAXI@Z
-// FUNCTION: SHH 0x10740070 ??_GTFXDataTrait@@UAEPAXI@Z
-// FUNCTION: SHH 0x10740400 ?IsTypeOf@IGroupEntity@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x107404f0 ??_GIParticleSynthEffect@@UAEPAXI@Z
-// FUNCTION: SHH 0x10740580 ??C?$TResource@UTFXGroupTemplate@@@@QAEPAUTFXGroupTemplate@@XZ
-// FUNCTION: SHH 0x107406e0 ?Constructor@?$TControllerItemInterface@UTFXKeyTrait@@@@SAPAUTFXKeyTrait@@XZ
-// FUNCTION: SHH 0x107407a0 ?Destructor@?$TControllerItemInterface@UTFXKeyTrait@@@@SAXPAX@Z
-// FUNCTION: SHH 0x107407f0 ?Constructor@?$TControllerItemInterface@UTFXFileTrait@@@@SAPAUTFXFileTrait@@XZ
-// FUNCTION: SHH 0x107408b0 ?Destructor@?$TControllerItemInterface@UTFXFileTrait@@@@SAXPAX@Z
-// FUNCTION: SHH 0x10740900 ??1?$TControllerInterface@IUTFXDataTrait@@@@QAE@XZ
-// FUNCTION: SHH 0x10740910 ?PropConstructor@?$TControllerItemInterface@UTFXKeyTrait@@@@SAPAXXZ
-// FUNCTION: SHH 0x10740930 ?PropConstructor@?$TControllerItemInterface@UTFXFileTrait@@@@SAPAXXZ
-// FUNCTION: SHH 0x10740950 ??$Prop_Controller_Add__@UTFXKeyTrait@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTFXKeyTrait@@P6APAXXZP6AXPAX@Z0H@Z
-// FUNCTION: SHH 0x10740a50 ??$Prop_Controller_Add__@UTFXFileTrait@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTFXFileTrait@@P6APAXXZP6AXPAX@Z0H@Z
-// FUNCTION: SHH 0x10740b50 ?CreateInstance@?$TScriptDefTemplate@UIParticleSynthEffect@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10740cd0 ?GetTypeInfo@?$TScriptDefTemplate@UIParticleSynthEffect@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10740d00 ?CreateDefaultInstance@?$TScriptDefTemplate@UIParticleSynthEffect@@@@MAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10740ea0 ??_G?$TScriptDefTemplate@UIParticleSynthEffect@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x1073fe90 ??1TFXKeyTrait@@UAE@XZ // FUNCTION: SHH360 0x826b0f80
+// FUNCTION: SHH 0x1073fef0 ??1TFXFileTrait@@UAE@XZ // FUNCTION: SHH360 0x826b1158
+// FUNCTION: SHH 0x1073ff50 ??_ETFXKeyTrait@@UAEPAXI@Z // FUNCTION: SHH360 0x826b1198
+// FUNCTION: SHH 0x1073ffd0 ??1TFXDataTrait@@UAE@XZ // FUNCTION: SHH360 0x826b06c8
+// FUNCTION: SHH 0x1073fff0 ??_GTFXFileTrait@@UAEPAXI@Z // FUNCTION: SHH360 0x826b11f8
+// FUNCTION: SHH 0x10740070 ??_GTFXDataTrait@@UAEPAXI@Z // FUNCTION: SHH360 0x826b06d8
+// FUNCTION: SHH 0x10740400 ?IsTypeOf@IGroupEntity@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826b1f60
+// FUNCTION: SHH 0x107404f0 ??_GIParticleSynthEffect@@UAEPAXI@Z // FUNCTION: SHH360 0x826b2720
+// FUNCTION: SHH 0x10740580 ??C?$TResource@UTFXGroupTemplate@@@@QAEPAUTFXGroupTemplate@@XZ // STUB: SHH360 0x826b0930
+// FUNCTION: SHH 0x107406e0 ?Constructor@?$TControllerItemInterface@UTFXKeyTrait@@@@SAPAUTFXKeyTrait@@XZ // FUNCTION: SHH360 0x826b1260
+// FUNCTION: SHH 0x107407a0 ?Destructor@?$TControllerItemInterface@UTFXKeyTrait@@@@SAXPAX@Z // FUNCTION: SHH360 0x826b0a00
+// FUNCTION: SHH 0x107407f0 ?Constructor@?$TControllerItemInterface@UTFXFileTrait@@@@SAPAUTFXFileTrait@@XZ // FUNCTION: SHH360 0x826b12d8
+// FUNCTION: SHH 0x107408b0 ?Destructor@?$TControllerItemInterface@UTFXFileTrait@@@@SAXPAX@Z // FUNCTION: SHH360 0x826b0a20
+// FUNCTION: SHH 0x10740900 ??1?$TControllerInterface@IUTFXDataTrait@@@@QAE@XZ // FUNCTION: SHH360 0x826b0a58
+// FUNCTION: SHH 0x10740910 ?PropConstructor@?$TControllerItemInterface@UTFXKeyTrait@@@@SAPAXXZ // FUNCTION: SHH360 0x826b1388
+// FUNCTION: SHH 0x10740930 ?PropConstructor@?$TControllerItemInterface@UTFXFileTrait@@@@SAPAXXZ // FUNCTION: SHH360 0x826b1390
+// FUNCTION: SHH 0x10740950 ??$Prop_Controller_Add__@UTFXKeyTrait@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTFXKeyTrait@@P6APAXXZP6AXPAX@Z0H@Z // FUNCTION: SHH360 0x826b1398
+// FUNCTION: SHH 0x10740a50 ??$Prop_Controller_Add__@UTFXFileTrait@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTFXFileTrait@@P6APAXXZP6AXPAX@Z0H@Z // FUNCTION: SHH360 0x826b1460
+// FUNCTION: SHH 0x10740b50 ?CreateInstance@?$TScriptDefTemplate@UIParticleSynthEffect@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826b0ae0
+// FUNCTION: SHH 0x10740cd0 ?GetTypeInfo@?$TScriptDefTemplate@UIParticleSynthEffect@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826b1350
+// FUNCTION: SHH 0x10740d00 ?CreateDefaultInstance@?$TScriptDefTemplate@UIParticleSynthEffect@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826b2458
+// FUNCTION: SHH 0x10740ea0 ??_G?$TScriptDefTemplate@UIParticleSynthEffect@@@@UAEPAXI@Z // STUB: SHH360 0x826b0bb8
 
 template TFXGroupTemplate* TResource<TFXGroupTemplate>::operator->();

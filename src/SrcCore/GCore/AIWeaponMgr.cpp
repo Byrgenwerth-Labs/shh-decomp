@@ -38,12 +38,12 @@
 
 
 
-TAIWeaponMgr::TAIWeaponMgr() // FUNCTION: SHH 0x10618ea0
+TAIWeaponMgr::TAIWeaponMgr() // FUNCTION: SHH 0x10618ea0 // FUNCTION: SHH360 0x825e1288
 {
 	m_pAI = 0;
 }
 
-TAIWeaponMgr::~TAIWeaponMgr() // FUNCTION: SHH 0x10618ec0
+TAIWeaponMgr::~TAIWeaponMgr() // FUNCTION: SHH 0x10618ec0 // FUNCTION: SHH360 0x825e1298
 {
 
 }
@@ -56,7 +56,7 @@ TAIWeaponMgr::~TAIWeaponMgr() // FUNCTION: SHH 0x10618ec0
 
 
 
-bool TAIWeaponMgr::Initialize(TAI* pAI) // FUNCTION: SHH 0x10618ed0
+bool TAIWeaponMgr::Initialize(TAI* pAI) // FUNCTION: SHH 0x10618ed0 // FUNCTION: SHH360 0x825e12a0
 {
 	if (!pAI)
 	{
@@ -77,7 +77,7 @@ bool TAIWeaponMgr::Initialize(TAI* pAI) // FUNCTION: SHH 0x10618ed0
 
 
 
-void TAIWeaponMgr::Update() // FUNCTION: SHH 0x10618f80
+void TAIWeaponMgr::Update() // FUNCTION: SHH 0x10618f80 // FUNCTION: SHH360 0x825e1428
 {
 	float fElapsed = TAITools::GetElapsedTime(); // R36: The original reads the clock even though this build only refreshes weapon status.
 
@@ -96,7 +96,7 @@ void TAIWeaponMgr::Update() // FUNCTION: SHH 0x10618f80
 
 
 
-void TAIWeaponMgr::UpdateArmAndLoadStatus(TAI* pAI) // FUNCTION: SHH 0x10618fb0
+void TAIWeaponMgr::UpdateArmAndLoadStatus(TAI* pAI) // FUNCTION: SHH 0x10618fb0 // STUB: SHH360 0x825e1318
 {
 
 

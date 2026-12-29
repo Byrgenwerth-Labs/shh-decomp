@@ -33,12 +33,12 @@
 
 
 
-TAIGoalReacquireTarget::TAIGoalReacquireTarget() : m_hReacquireTarget(0) // FUNCTION: SHH 0x106891e0
+TAIGoalReacquireTarget::TAIGoalReacquireTarget() : m_hReacquireTarget(0) // FUNCTION: SHH 0x106891e0 // FUNCTION: SHH360 0x826346f0
 {
 
 }
 
-TAIGoalReacquireTarget::~TAIGoalReacquireTarget() // FUNCTION: SHH 0x10689210
+TAIGoalReacquireTarget::~TAIGoalReacquireTarget() // FUNCTION: SHH 0x10689210 // FUNCTION: SHH360 0x82634738
 {
 
 }
@@ -51,7 +51,7 @@ TAIGoalReacquireTarget::~TAIGoalReacquireTarget() // FUNCTION: SHH 0x10689210
 
 
 
-void TAIGoalReacquireTarget::CalculateGoalRelevance() // FUNCTION: SHH 0x10689230
+void TAIGoalReacquireTarget::CalculateGoalRelevance() // FUNCTION: SHH 0x10689230 // STUB: SHH360 0x826348b8
 {
 
 
@@ -113,7 +113,7 @@ void TAIGoalReacquireTarget::CalculateGoalRelevance() // FUNCTION: SHH 0x1068923
 
 
 
-void TAIGoalReacquireTarget::ActivateGoal() // FUNCTION: SHH 0x10689600
+void TAIGoalReacquireTarget::ActivateGoal() // FUNCTION: SHH 0x10689600 // FUNCTION: SHH360 0x82634748
 {
 	Parent::ActivateGoal();
 
@@ -121,7 +121,7 @@ void TAIGoalReacquireTarget::ActivateGoal() // FUNCTION: SHH 0x10689600
 	m_pAI->GetBrain()->Set_PathType(PATHTYPE_PenalizeUnsafe);
 }
 
-void TAIGoalReacquireTarget::DeactivateGoal() // FUNCTION: SHH 0x10689630
+void TAIGoalReacquireTarget::DeactivateGoal() // FUNCTION: SHH 0x10689630 // FUNCTION: SHH360 0x82634788
 {
 	Parent::DeactivateGoal();
 
@@ -130,13 +130,13 @@ void TAIGoalReacquireTarget::DeactivateGoal() // FUNCTION: SHH 0x10689630
 	m_bTask = false;
 }
 
-void TAIGoalReacquireTarget::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x10689670
+void TAIGoalReacquireTarget::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x10689670 // FUNCTION: SHH360 0x826347c8
 {
 	worldState.SetWSProp(WSK_TargetFound, TAITools::GetAIObjectID(m_pAI), WST_Int, 1);
 
 }
 
-bool TAIGoalReacquireTarget::ReplanRequired() // FUNCTION: SHH 0x106896a0
+bool TAIGoalReacquireTarget::ReplanRequired() // FUNCTION: SHH 0x106896a0 // FUNCTION: SHH360 0x82634810
 {
 
 
@@ -157,4 +157,4 @@ bool TAIGoalReacquireTarget::ReplanRequired() // FUNCTION: SHH 0x106896a0
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10689850 ??_GTAIGoalReacquireTarget@@UAEPAXI@Z
+// FUNCTION: SHH 0x10689850 ??_GTAIGoalReacquireTarget@@UAEPAXI@Z // FUNCTION: SHH360 0x82634858

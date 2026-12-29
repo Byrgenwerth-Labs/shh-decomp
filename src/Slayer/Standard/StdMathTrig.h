@@ -10,19 +10,19 @@
 
 
 
-inline int MMin(const int x, const int y) // FUNCTION: SHH 0x100f6d90
+inline int MMin(const int x, const int y) // FUNCTION: SHH 0x100f6d90 // FUNCTION: SHH360 0x822207e0
 {
 	if (x < y) return x;
 	else return y;
 }
 
-inline int MMax(const int x, const int y) // FUNCTION: SHH 0x100f6db0
+inline int MMax(const int x, const int y) // FUNCTION: SHH 0x100f6db0 // FUNCTION: SHH360 0x8225f860
 {
 	if (x > y) return x;
 	else return y;
 }
 
-inline int MClamp(const int value, const int min, const int max) // FUNCTION: SHH 0x100f6dd0
+inline int MClamp(const int value, const int min, const int max) // FUNCTION: SHH 0x100f6dd0 // FUNCTION: SHH360 0x8225f870
 {
 	return MMin(MMax(value, min), max);
 }
@@ -115,7 +115,7 @@ inline float MATan(const float pX, const float pY)
 		return angle;
 }
 inline int MathWrap(int nValue, int nTotal) { return nValue % nTotal + (nValue < 0 ? nTotal : 0); }
-inline float MathWrapFloat(float fValue, float fTotal) { return fmodf(fValue, fTotal) + (fValue < 0.0f ? fTotal : 0.0f); } // FUNCTION: SHH 0x10261180
+inline float MathWrapFloat(float fValue, float fTotal) { return fmodf(fValue, fTotal) + (fValue < 0.0f ? fTotal : 0.0f); } // FUNCTION: SHH 0x10261180 // FUNCTION: SHH360 0x82351070
 
 inline float MathWrapRangeFloat(float fValue, float fBegin, float fEnd)
 {
@@ -215,7 +215,7 @@ inline int Ceil(const float value)
 
 
 
-inline bool MValidFloat(const float value) // FUNCTION: SHH 0x100858f0
+inline bool MValidFloat(const float value) // FUNCTION: SHH 0x100858f0 // STUB: SHH360 0x82314f58
 {
 
 

@@ -63,23 +63,23 @@ bool TDiscAccessThread::m_shutdownThread;
 
 
 
-void FileSystemDiscAccessInit() // FUNCTION: SHH 0x100ace30
+void FileSystemDiscAccessInit() // FUNCTION: SHH 0x100ace30 // STUB: SHH360 0x82c0d8c0
 {
 	ASSERTMSG(sg_pDFA == NULL, "FileSystemDiscAccessInit called multiple times!");
 	sg_pDFA = new TFileDiscAccess;
 }
-void FileSystemDiscAccessShutdown() // FUNCTION: SHH 0x100acf20
+void FileSystemDiscAccessShutdown() // FUNCTION: SHH 0x100acf20 // FUNCTION: SHH360 0x82c0dc70
 {
 	delete sg_pDFA;
 }
-TFileDiscAccess& FileSystemDiscAccess() // FUNCTION: SHH 0x100acf70
+TFileDiscAccess& FileSystemDiscAccess() // FUNCTION: SHH 0x100acf70 // STUB: SHH360 0x82c0ca98
 {
 
 
 	ASSERTMSG(sg_pDFA != NULL, "Forgot to call FileSystemDiscAccessInit!");
 	return *sg_pDFA;
 }
-TDiscAccessThread::TDiscAccessThread() // FUNCTION: SHH 0x100ad010
+TDiscAccessThread::TDiscAccessThread() // FUNCTION: SHH 0x100ad010 // STUB: SHH360 0x82c0cb28
 {
 	m_events[0] = SlayerFileSystem().m_pWorkEvent;
 	m_events[1] = SlayerFileSystem().m_pTerminateEvent;
@@ -87,7 +87,7 @@ TDiscAccessThread::TDiscAccessThread() // FUNCTION: SHH 0x100ad010
 	gEventSleepFlags[1] = true;
 	m_shutdownThread = false;
 }
-void TFileSystem::DoAsyncWork() // FUNCTION: SHH 0x100ad060
+void TFileSystem::DoAsyncWork() // FUNCTION: SHH 0x100ad060 // STUB: SHH360 0x82c0e230
 {
 	do
 	{
@@ -118,7 +118,7 @@ void TFileSystem::DoAsyncWork() // FUNCTION: SHH 0x100ad060
 }
 
 
-void TDiscAccessThread::Shutdown() // FUNCTION: SHH 0x100ad140
+void TDiscAccessThread::Shutdown() // FUNCTION: SHH 0x100ad140 // STUB: SHH360 0x82c0cb90
 {
 	m_shutdownThread = true;
 	SlayerFileSystem().m_pWorkEvent->Set();
@@ -129,7 +129,7 @@ void TDiscAccessThread::Shutdown() // FUNCTION: SHH 0x100ad140
 
 
 
-unsigned long TDiscAccessThread::AsyncDiscAccessThread(void* pData) // FUNCTION: SHH 0x100ad160
+unsigned long TDiscAccessThread::AsyncDiscAccessThread(void* pData) // FUNCTION: SHH 0x100ad160 // STUB: SHH360 0x82c0e4d8
 {
 
 
@@ -172,7 +172,7 @@ unsigned long TDiscAccessThread::AsyncDiscAccessThread(void* pData) // FUNCTION:
 
 
 
-TFileDiscAccess::TFileDiscAccess() // FUNCTION: SHH 0x100ad1e0
+TFileDiscAccess::TFileDiscAccess() // FUNCTION: SHH 0x100ad1e0 // STUB: SHH360 0x82c0cbc8
 {
 
 	m_pThread = new TDiscAccessThread;
@@ -182,7 +182,7 @@ TFileDiscAccess::TFileDiscAccess() // FUNCTION: SHH 0x100ad1e0
 
 
 
-TFileDiscAccess::~TFileDiscAccess() // FUNCTION: SHH 0x100ad290
+TFileDiscAccess::~TFileDiscAccess() // FUNCTION: SHH 0x100ad290 // FUNCTION: SHH360 0x82c0cc40
 {
 	if (m_pThread)
 	{
@@ -214,7 +214,7 @@ void TFileDiscAccess::OnMapUnload() // FUNCTION: SHH 0x100ad310
 	m_bResetting = false;
 }
 
-unsigned long (*TFileDiscAccess::GetThreadProc())(void*) // FUNCTION: SHH 0x100ad3d0
+unsigned long (*TFileDiscAccess::GetThreadProc())(void*) // FUNCTION: SHH 0x100ad3d0 // FUNCTION: SHH360 0x82c0e560
 {
 	return TDiscAccessThread::AsyncDiscAccessThread;
 }
@@ -223,7 +223,7 @@ unsigned long (*TFileDiscAccess::GetThreadProc())(void*) // FUNCTION: SHH 0x100a
 
 
 
-void* TFileDiscAccess::GetThreadClass() // FUNCTION: SHH 0x100ad3e0
+void* TFileDiscAccess::GetThreadClass() // FUNCTION: SHH 0x100ad3e0 // FUNCTION: SHH360 0x82c0cc90
 {
 	return m_pThread;
 }
@@ -232,7 +232,7 @@ void* TFileDiscAccess::GetThreadClass() // FUNCTION: SHH 0x100ad3e0
 
 
 
-void TFileDiscAccess::InsertRequest(TFileRequest& newEntry) // FUNCTION: SHH 0x100ad400
+void TFileDiscAccess::InsertRequest(TFileRequest& newEntry) // FUNCTION: SHH 0x100ad400 // FUNCTION: SHH360 0x82c0cc98
 {
 	int fileStateIdx;
 	TFileRequest* pNewRequest = m_sortedRequestTable.FindFreeEntry();
@@ -262,7 +262,7 @@ void TFileDiscAccess::InsertRequest(TFileRequest& newEntry) // FUNCTION: SHH 0x1
 
 
 
-void TFileDiscAccess::RemoveRequest() // FUNCTION: SHH 0x100ad4d0
+void TFileDiscAccess::RemoveRequest() // FUNCTION: SHH 0x100ad4d0 // FUNCTION: SHH360 0x82c0cd58
 {
 
 	m_sortedRequestTable.Remove(0);
@@ -272,7 +272,7 @@ void TFileDiscAccess::RemoveRequest() // FUNCTION: SHH 0x100ad4d0
 
 
 
-bool TFileDiscAccess::HaveQueuedRequest(int requestId) // FUNCTION: SHH 0x100ad4f0
+bool TFileDiscAccess::HaveQueuedRequest(int requestId) // FUNCTION: SHH 0x100ad4f0 // FUNCTION: SHH360 0x82c0cd60
 {
 	return m_sortedRequestTable.EntryExists(requestId);
 }
@@ -281,7 +281,7 @@ bool TFileDiscAccess::HaveQueuedRequest(int requestId) // FUNCTION: SHH 0x100ad4
 
 
 
-void TFileDiscAccess::ParseRequestTable() // FUNCTION: SHH 0x100ad510
+void TFileDiscAccess::ParseRequestTable() // FUNCTION: SHH 0x100ad510 // FUNCTION: SHH360 0x82c0cd68
 {
 	if (!SlayerFileSystem().m_requestTable.HaveEntries())
 	{
@@ -301,7 +301,7 @@ void TFileDiscAccess::ParseRequestTable() // FUNCTION: SHH 0x100ad510
 
 
 
-TFileState& TFileDiscAccess::GetCurrentRequestFileState() // FUNCTION: SHH 0x100ad590
+TFileState& TFileDiscAccess::GetCurrentRequestFileState() // FUNCTION: SHH 0x100ad590 // STUB: SHH360 0x82c0ce20
 {
 
 	TFileRequest& request = m_sortedRequestTable[0];
@@ -342,7 +342,7 @@ TFileState& TFileDiscAccess::GetCurrentRequestFileState() // FUNCTION: SHH 0x100
 
 
 
-bool TFileDiscAccess::HaveRegisteredProcess() // FUNCTION: SHH 0x100ad670
+bool TFileDiscAccess::HaveRegisteredProcess() // FUNCTION: SHH 0x100ad670 // FUNCTION: SHH360 0x82c0ced0
 {
 	if (!m_sortedRequestTable.HaveEntries())
 		return false;
@@ -372,7 +372,7 @@ bool TFileDiscAccess::HaveRegisteredProcess() // FUNCTION: SHH 0x100ad670
 
 
 
-void TFileDiscAccess::UpdateCurrentProcess() // FUNCTION: SHH 0x100ad6e0
+void TFileDiscAccess::UpdateCurrentProcess() // FUNCTION: SHH 0x100ad6e0 // FUNCTION: SHH360 0x82c0cf40
 {
 	if (!m_sortedRequestTable.HaveEntries())
 		return;
@@ -424,7 +424,7 @@ void TFileDiscAccess::UpdateCurrentProcess() // FUNCTION: SHH 0x100ad6e0
 
 
 
-void TFileDiscAccess::RegisterNextOp() // FUNCTION: SHH 0x100ad7e0
+void TFileDiscAccess::RegisterNextOp() // FUNCTION: SHH 0x100ad7e0 // STUB: SHH360 0x82c0dd38
 {
 	if (!m_sortedRequestTable.HaveEntries())
 		return;
@@ -704,7 +704,7 @@ void TFileDiscAccess::RegisterNextOp() // FUNCTION: SHH 0x100ad7e0
 
 
 
-void TFileDiscAccess::UpdateLifetimes() // FUNCTION: SHH 0x100adf90
+void TFileDiscAccess::UpdateLifetimes() // FUNCTION: SHH 0x100adf90 // FUNCTION: SHH360 0x82c0d030
 {
 
 
@@ -726,7 +726,7 @@ void TFileDiscAccess::UpdateLifetimes() // FUNCTION: SHH 0x100adf90
 
 
 
-void TFileDiscAccess::SeekStart(unsigned int offset) // FUNCTION: SHH 0x100ae010
+void TFileDiscAccess::SeekStart(unsigned int offset) // FUNCTION: SHH 0x100ae010 // FUNCTION: SHH360 0x82c0dcd8
 {
 	TFileState& fileState = GetCurrentRequestFileState();
 	unsigned int newOffset;
@@ -744,7 +744,7 @@ void TFileDiscAccess::SeekStart(unsigned int offset) // FUNCTION: SHH 0x100ae010
 
 
 }
-void TFileDiscAccess::SeekCur(int offset) // FUNCTION: SHH 0x100ae070
+void TFileDiscAccess::SeekCur(int offset) // FUNCTION: SHH 0x100ae070 // FUNCTION: SHH360 0x82c0d9f8
 {
 	TFileState& fileState = GetCurrentRequestFileState();
 	if (!offset)
@@ -782,7 +782,7 @@ void TFileDiscAccess::SeekCur(int offset) // FUNCTION: SHH 0x100ae070
 		SetFilePointerSync(fileState.m_pAsyncFileData, offset);
 	fileState.m_ready = true;
 }
-void TFileDiscAccess::SeekEnd(unsigned int offset) // FUNCTION: SHH 0x100ae1e0
+void TFileDiscAccess::SeekEnd(unsigned int offset) // FUNCTION: SHH 0x100ae1e0 // FUNCTION: SHH360 0x82c0db30
 {
 	TFileState& fileState = GetCurrentRequestFileState();
 	unsigned int newOffset;
@@ -792,7 +792,7 @@ void TFileDiscAccess::SeekEnd(unsigned int offset) // FUNCTION: SHH 0x100ae1e0
 		newOffset = fileState.m_fileSize - offset;
 	SeekCur(newOffset - fileState.VirtualOffset());
 }
-void TFileDiscAccess::ForwardBlocks(TFileState& fileState) // FUNCTION: SHH 0x100ae240
+void TFileDiscAccess::ForwardBlocks(TFileState& fileState) // FUNCTION: SHH 0x100ae240 // FUNCTION: SHH360 0x82c0d0a0
 {
 	int blocksToForward = 0;
 	if (fileState.m_dataPreloaded)
@@ -813,7 +813,7 @@ void TFileDiscAccess::ForwardBlocks(TFileState& fileState) // FUNCTION: SHH 0x10
 	if (blocksToForward)
 		fileState.m_fileOffset += blocksToForward * fileState.m_blockSize;
 }
-void TFileDiscAccess::RewindBlocks(TFileState& fileState) // FUNCTION: SHH 0x100ae340
+void TFileDiscAccess::RewindBlocks(TFileState& fileState) // FUNCTION: SHH 0x100ae340 // STUB: SHH360 0x82c0d138
 {
 	if (fileState.m_currBlockStart > fileState.m_currBlockOffset)
 	{
@@ -843,7 +843,7 @@ void TFileDiscAccess::RewindBlocks(TFileState& fileState) // FUNCTION: SHH 0x100
 
 
 
-int TFileDiscAccess::LoadBlock() // FUNCTION: SHH 0x100ae4a0
+int TFileDiscAccess::LoadBlock() // FUNCTION: SHH 0x100ae4a0 // STUB: SHH360 0x82c0d1f8
 {
 	TFileState& currState = GetCurrentRequestFileState();
 	if (currState.VirtualOffset() == currState.m_fileSize)
@@ -995,7 +995,7 @@ int TFileDiscAccess::LoadBlock() // FUNCTION: SHH 0x100ae4a0
 
 
 
-int TFileDiscAccess::Serialize(unsigned int numBytes, unsigned char* pBuffer) // FUNCTION: SHH 0x100ae900
+int TFileDiscAccess::Serialize(unsigned int numBytes, unsigned char* pBuffer) // FUNCTION: SHH 0x100ae900 // STUB: SHH360 0x82c0db98
 {
 	TFileState& fileState = GetCurrentRequestFileState();
 	if (!pBuffer)
@@ -1032,7 +1032,7 @@ int TFileDiscAccess::Serialize(unsigned int numBytes, unsigned char* pBuffer) //
 
 
 
-int TFileDiscAccess::SerializeRead(TFileState& fileState, unsigned int bytesToRead, unsigned char* pBuffer) // FUNCTION: SHH 0x100aea20
+int TFileDiscAccess::SerializeRead(TFileState& fileState, unsigned int bytesToRead, unsigned char* pBuffer) // FUNCTION: SHH 0x100aea20 // FUNCTION: SHH360 0x82c0d498
 {
 	if (bytesToRead <= fileState.m_currBlockAvailBytes)
 	{
@@ -1123,7 +1123,7 @@ int TFileDiscAccess::SerializeRead(TFileState& fileState, unsigned int bytesToRe
 
 
 
-int TFileDiscAccess::SerializeCompressedRead(TFileState& fileState, unsigned int bytesToRead, unsigned char* pBuffer) // FUNCTION: SHH 0x100aec10
+int TFileDiscAccess::SerializeCompressedRead(TFileState& fileState, unsigned int bytesToRead, unsigned char* pBuffer) // FUNCTION: SHH 0x100aec10 // STUB: SHH360 0x82c0d610
 {
 	ASSERTMSG(bytesToRead <= fileState.m_ucFileSize, "Tried to read past the end of the file!");
 	while (bytesToRead)
@@ -1222,7 +1222,7 @@ int TFileDiscAccess::SerializeCompressedRead(TFileState& fileState, unsigned int
 
 
 
-int TFileDiscAccess::SerializeWrite(TFileState& fileState, unsigned int bytesToWrite, unsigned char* pBuffer) // FUNCTION: SHH 0x100aef50
+int TFileDiscAccess::SerializeWrite(TFileState& fileState, unsigned int bytesToWrite, unsigned char* pBuffer) // FUNCTION: SHH 0x100aef50 // FUNCTION: SHH360 0x82c0d880
 {
 	TFileState& currentFileState = GetCurrentRequestFileState();
 	return WriteAsync(currentFileState.m_pAsyncFileData, bytesToWrite, pBuffer);

@@ -10,8 +10,8 @@ struct TAIGoalFlee : public TAIGoalBase
 	typedef TAIGoalBase Parent;
 	TAIGoalFlee(); // aigoalflee.cpp:30
 	virtual ~TAIGoalFlee(); // override, aigoalflee.cpp:35
-	virtual void Save() {} // FUNCTION: SHH 0x10687530
-	virtual void Load() {} // FUNCTION: SHH 0x10687540
+	virtual void Save() {} // FUNCTION: SHH 0x10687530 // FUNCTION: SHH360 0x82633148
+	virtual void Load() {} // FUNCTION: SHH 0x10687540 // FUNCTION: SHH360 0x82633150
 	virtual void CalculateGoalRelevance(); // override, aigoalflee.cpp:40
 	virtual void ActivateGoal(); // override, aigoalflee.cpp:78
 	virtual void DeactivateGoal(); // override, aigoalflee.cpp:89

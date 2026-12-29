@@ -119,7 +119,7 @@ struct ISilentHillTextMessageBound : public IBound
 {
 	friend struct TTextMessageBound; // TTextMessageBound::SetData copies the bound's settings
 	static ISilentHillTextMessageBound* GetCurrentBound() { return m_spCurrentBound; }
-	INSTANCE_DECLARE(ISilentHillTextMessageBound, IBound, true) // FUNCTION: SHH 0x10d615a0 // FUNCTION: SHH 0x10d615d0 // FUNCTION: SHH 0x10d61670 // FUNCTION: SHH 0x10d616a0 // FUNCTION: SHH 0x10d616c0
+	INSTANCE_DECLARE(ISilentHillTextMessageBound, IBound, true) // FUNCTION: SHH 0x10d615a0 // FUNCTION: SHH 0x10d615d0 // FUNCTION: SHH 0x10d61670 // FUNCTION: SHH 0x10d616a0 // FUNCTION: SHH 0x10d616c0 // FUNCTION: SHH360 0x82aa12e0 // FUNCTION: SHH360 0x82aa1318 // FUNCTION: SHH360 0x82aa13a8 // FUNCTION: SHH360 0x82aa12c8 // FUNCTION: SHH360 0x82aa12d8
 	ISilentHillTextMessageBound();
 	virtual bool Init();
 	virtual void Object_Remove();
@@ -191,7 +191,7 @@ private:
 
 struct ISHTextMessageBoundManager : public IEntity
 {
-	INSTANCE_DECLARE(ISHTextMessageBoundManager, IEntity, true) // FUNCTION: SHH 0x10d617a0 // FUNCTION: SHH 0x10d617d0 // FUNCTION: SHH 0x10d61860 // FUNCTION: SHH 0x10d61890 // FUNCTION: SHH 0x10d618b0
+	INSTANCE_DECLARE(ISHTextMessageBoundManager, IEntity, true) // FUNCTION: SHH 0x10d617a0 // FUNCTION: SHH 0x10d617d0 // FUNCTION: SHH 0x10d61860 // FUNCTION: SHH 0x10d61890 // FUNCTION: SHH 0x10d618b0 // FUNCTION: SHH360 0x82aa79d8 // FUNCTION: SHH360 0x82aa7a10 // FUNCTION: SHH360 0x82aa7aa0 // FUNCTION: SHH360 0x82aa79c0 // FUNCTION: SHH360 0x82aa79d0
 	ISHTextMessageBoundManager();
 	virtual ~ISHTextMessageBoundManager() {}
 	virtual bool Init();

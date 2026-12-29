@@ -3,7 +3,7 @@
 #include "InstanceManager.h"
 
 
-const char* TEnvironmentalAttackProperty::GetEnvAttackTypeName(unsigned int nType) // FUNCTION: SHH 0x1030ed20
+const char* TEnvironmentalAttackProperty::GetEnvAttackTypeName(unsigned int nType) // FUNCTION: SHH 0x1030ed20 // STUB: SHH360 0x823d6760
 {
 	unsigned int nTypeCount = TGCoreInterface::GetGCoreInterface()->GetEnvAttackCount();
 	if (nType >= nTypeCount)
@@ -12,7 +12,7 @@ const char* TEnvironmentalAttackProperty::GetEnvAttackTypeName(unsigned int nTyp
 	return TGCoreInterface::GetGCoreInterface()->GetEnvAttackNames()[nType];
 }
 
-void TEnvironmentalAttackProperty::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x1030ed70
+void TEnvironmentalAttackProperty::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x1030ed70 // STUB: SHH360 0x823d67d8
 {
 	pDef->Prop_AddDrp("Attack Type", m_nType, 0, TGCoreInterface::GetGCoreInterface()->GetEnvAttackNames(), 7);
 }

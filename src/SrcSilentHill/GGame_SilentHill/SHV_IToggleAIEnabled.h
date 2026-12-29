@@ -13,7 +13,7 @@ template <class T> struct IInstancePtr;
 struct ICharacter;
 struct IToggleAIEnabled : public IEntity
 {
-	INSTANCE_DECLARE(IToggleAIEnabled, IEntity, true) // FUNCTION: SHH 0x10e35090 // FUNCTION: SHH 0x10e350c0 // FUNCTION: SHH 0x10e35150 // FUNCTION: SHH 0x10e35180 // FUNCTION: SHH 0x10e351a0
+	INSTANCE_DECLARE(IToggleAIEnabled, IEntity, true) // FUNCTION: SHH 0x10e35090 // FUNCTION: SHH 0x10e350c0 // FUNCTION: SHH 0x10e35150 // FUNCTION: SHH 0x10e35180 // FUNCTION: SHH 0x10e351a0 // FUNCTION: SHH360 0x82b30a40 // FUNCTION: SHH360 0x82b30a78 // FUNCTION: SHH360 0x82b30b08 // FUNCTION: SHH360 0x82b30a28 // FUNCTION: SHH360 0x82b30a38
 	IToggleAIEnabled(); // shv_itoggleaienabled.cpp:17
 	virtual void Prop_Serialize(); // override, shv_itoggleaienabled.cpp:22
 	virtual void Trigger(); // override, shv_itoggleaienabled.cpp:35

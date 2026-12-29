@@ -20,9 +20,9 @@
 #include "../../../Slayer/StdGlobal/EGInterface.h"
 #include "../../../Slayer/Engine/eGraphics/VisualHints/RndVisualHint_Lerp.h"
 static inline TEInterface* IEngine() { return IStandard->base.pIF; }
-INSTANCE_IMPLEMENT(IMaterialBlendControl, IEntity) // FUNCTION: SHH 0x102aa430 // FUNCTION: SHH 0x102aa440 // FUNCTION: SHH 0x102aa450 // FUNCTION: SHH 0x102aa460 // FUNCTION: SHH 0x102aa470
+INSTANCE_IMPLEMENT(IMaterialBlendControl, IEntity) // FUNCTION: SHH 0x102aa430 // FUNCTION: SHH 0x102aa440 // FUNCTION: SHH 0x102aa450 // FUNCTION: SHH 0x102aa460 // FUNCTION: SHH 0x102aa470 // FUNCTION: SHH360 0x8238b480 // FUNCTION: SHH360 0x8238b490 // FUNCTION: SHH360 0x8238b4a0 // FUNCTION: SHH360 0x8238b4a8 // STUB: SHH360 0x8238b4b8
 
-IMaterialBlendControl::IMaterialBlendControl() // FUNCTION: SHH 0x102aa4b0
+IMaterialBlendControl::IMaterialBlendControl() // FUNCTION: SHH 0x102aa4b0 // FUNCTION: SHH360 0x8238e5d0
 {
 }
 // flags: /D RND_EXTERNAL
@@ -30,7 +30,7 @@ IMaterialBlendControl::IMaterialBlendControl() // FUNCTION: SHH 0x102aa4b0
 
 
 
-IMaterialBlendControl::~IMaterialBlendControl() // FUNCTION: SHH 0x102aa510
+IMaterialBlendControl::~IMaterialBlendControl() // FUNCTION: SHH 0x102aa510 // FUNCTION: SHH360 0x8238e760
 {
 	ForgetMeshes();
 }
@@ -94,7 +94,7 @@ void IMaterialBlendControl::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList
 
 
 
-void IMaterialBlendControl::Prop_Serialize() // FUNCTION: SHH 0x102aaa60
+void IMaterialBlendControl::Prop_Serialize() // FUNCTION: SHH 0x102aaa60 // FUNCTION: SHH360 0x8238f6c0
 {
 	IObject::Prop_Serialize();
 
@@ -106,7 +106,7 @@ void IMaterialBlendControl::Prop_Serialize() // FUNCTION: SHH 0x102aaa60
 
 
 
-void IMaterialBlendControl::InitInLevel() // FUNCTION: SHH 0x102aaad0
+void IMaterialBlendControl::InitInLevel() // FUNCTION: SHH 0x102aaad0 // STUB: SHH360 0x8238bc70
 {
 	IObject::InitInLevel();
 
@@ -157,7 +157,7 @@ void IMaterialBlendControl::InitInLevel() // FUNCTION: SHH 0x102aaad0
 
 
 
-void IMaterialBlendControl::FindMeshes() // FUNCTION: SHH 0x102ab000
+void IMaterialBlendControl::FindMeshes() // FUNCTION: SHH 0x102ab000 // STUB: SHH360 0x8238d490
 {
 	for (int i = 0, Count = m_dMaterialBlendMesh.Length(); i < Count; ++i)
 	{
@@ -249,7 +249,7 @@ void IMaterialBlendControl::FindMeshes() // FUNCTION: SHH 0x102ab000
 
 
 
-void IMaterialBlendControl::ForgetMeshes() // FUNCTION: SHH 0x102ab540
+void IMaterialBlendControl::ForgetMeshes() // FUNCTION: SHH 0x102ab540 // FUNCTION: SHH360 0x8238c5e0
 {
 	for (int i = 0, nMeshes = m_dMaterialBlendMesh.Length(); i < nMeshes; ++i)
 	{
@@ -263,7 +263,7 @@ void IMaterialBlendControl::ForgetMeshes() // FUNCTION: SHH 0x102ab540
 
 
 
-void IMaterialBlendControl::Tick(const TGTickParams& params) // FUNCTION: SHH 0x102ab5a0
+void IMaterialBlendControl::Tick(const TGTickParams& params) // FUNCTION: SHH 0x102ab5a0 // STUB: SHH360 0x8238c6a8
 {
 	TScopeTimer st_IMaterialBlendControl_Tick(__FILE__, __LINE__, "IMaterialBlendControl_Tick");
 
@@ -398,7 +398,7 @@ void IMaterialBlendControl::Tick(const TGTickParams& params) // FUNCTION: SHH 0x
 
 
 
-void IMaterialBlendControl::Trigger() // FUNCTION: SHH 0x102abc20
+void IMaterialBlendControl::Trigger() // FUNCTION: SHH 0x102abc20 // FUNCTION: SHH360 0x8238db88
 {
 	FindMeshes();
 	StartBlend();
@@ -408,7 +408,7 @@ void IMaterialBlendControl::Trigger() // FUNCTION: SHH 0x102abc20
 
 
 
-void IMaterialBlendControl::UnTrigger() // FUNCTION: SHH 0x102abc40
+void IMaterialBlendControl::UnTrigger() // FUNCTION: SHH 0x102abc40 // FUNCTION: SHH360 0x8238dbc0
 {
 	FindMeshes();
 	ReverseBlend();
@@ -418,7 +418,7 @@ void IMaterialBlendControl::UnTrigger() // FUNCTION: SHH 0x102abc40
 
 
 
-void IMaterialBlendControl::StartBlend() // FUNCTION: SHH 0x102abc60
+void IMaterialBlendControl::StartBlend() // FUNCTION: SHH 0x102abc60 // FUNCTION: SHH360 0x8238bfd0
 {
 	SetManagerFlags(managerFlags | 8);
 
@@ -439,7 +439,7 @@ void IMaterialBlendControl::StartBlend() // FUNCTION: SHH 0x102abc60
 
 
 
-void IMaterialBlendControl::ReverseBlend() // FUNCTION: SHH 0x102abda0
+void IMaterialBlendControl::ReverseBlend() // FUNCTION: SHH 0x102abda0 // FUNCTION: SHH360 0x8238c130
 {
 	SetManagerFlags(managerFlags | 8);
 
@@ -476,7 +476,7 @@ void IMaterialBlendControl::ReverseBlend() // FUNCTION: SHH 0x102abda0
 
 
 
-TMaterialBlendMesh::TMaterialBlendMesh() // FUNCTION: SHH 0x102abee0
+TMaterialBlendMesh::TMaterialBlendMesh() // FUNCTION: SHH 0x102abee0 // FUNCTION: SHH360 0x8238e160
 	: m_Timer(0.0f), m_BlendTime(1.0f), m_SectorIndex(-1), m_pMesh(0), m_pTriggerWhenDone(0), m_pTriggerWhenReversed(0),
 	  m_SentTrigger(false), m_IsBlending(false), m_BlendingReversed(false), m_HoldOnLastFrame(false)
 {
@@ -489,7 +489,7 @@ TMaterialBlendMesh::TMaterialBlendMesh() // FUNCTION: SHH 0x102abee0
 
 
 
-void TMaterialBlendMesh::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x102ac040
+void TMaterialBlendMesh::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x102ac040 // FUNCTION: SHH360 0x8238e288
 {
 	TProperty* pProp = 0;
 
@@ -524,38 +524,38 @@ void TMaterialBlendMesh::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH
 
 
 // FUNCTION: SHH 0x102acca0 ??1?$IInstancePtr@UIMesh@@@@QAE@XZ
-// FUNCTION: SHH 0x102accb0 ??0?$TArray@PAUTRndRenderable@@@@QAE@XZ
-// FUNCTION: SHH 0x102acd30 ??1?$TArray@PAUTRndRenderable@@@@UAE@XZ
-// FUNCTION: SHH 0x102ace20 ?Clear@?$TArray@PAUTRndRenderable@@@@QAEXXZ
-// FUNCTION: SHH 0x102acea0 ?OnHeapSwitch@?$TArray@PAUTRndRenderable@@@@UAEXXZ
-// FUNCTION: SHH 0x102acee0 ?OnHeapReset@?$TArray@PAUTRndRenderable@@@@UAEXXZ
-// FUNCTION: SHH 0x102acfa0 ?SetLength@?$TArray@PAUTRndRenderable@@@@QAEXHABQAUTRndRenderable@@@Z
-// FUNCTION: SHH 0x102ad0a0 ??0?$TArray@UTMaterialBlendMesh@@@@QAE@XZ
-// FUNCTION: SHH 0x102ad120 ??1?$TArray@UTMaterialBlendMesh@@@@UAE@XZ
-// FUNCTION: SHH 0x102ad220 ?OnHeapSwitch@?$TArray@UTMaterialBlendMesh@@@@UAEXXZ
-// FUNCTION: SHH 0x102ad260 ?OnHeapReset@?$TArray@UTMaterialBlendMesh@@@@UAEXXZ
-// FUNCTION: SHH 0x102ad330 ??_E?$TArray@PAUTRndRenderable@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x102ad370 ??_G?$TArray@UTMaterialBlendMesh@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x102ad3b0 ?At@?$TArray@PAUTRndRenderable@@@@QAEAAPAUTRndRenderable@@H@Z
-// FUNCTION: SHH 0x102ad4a0 ?Erase@?$TArray@PAUTRndRenderable@@@@QAEXPAPAUTRndRenderable@@0@Z
-// FUNCTION: SHH 0x102ad580 ?Expand@?$TArray@PAUTRndRenderable@@@@AAEXH@Z
-// FUNCTION: SHH 0x102ad620 ?At@?$TArray@UTMaterialBlendMesh@@@@QAEAAUTMaterialBlendMesh@@H@Z
-// FUNCTION: SHH 0x102ad720 ??$Destroy@PAUTMaterialBlendMesh@@@opt@@YAXPAUTMaterialBlendMesh@@0@Z
-// FUNCTION: SHH 0x102ae970 ?SetAllocLength@?$TArray@PAUTRndRenderable@@@@QAEXH@Z
-// FUNCTION: SHH 0x102aeee0 ?Remove@?$TArray@UTMaterialBlendMesh@@@@QAE_NH@Z
-// FUNCTION: SHH 0x102af180 ??0?$TArray@PAUTRndRenderable@@@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x102af250 ?Reset@?$TArray@PAUTRndRenderable@@@@QAEXXZ
-// FUNCTION: SHH 0x102af390 ?Add@?$TArray@PAUTRndRenderable@@@@QAEHABQAUTRndRenderable@@@Z
-// FUNCTION: SHH 0x102af4f0 ?Allocate@?$TArray@PAUTRndRenderable@@@@CAPAPAUTRndRenderable@@H@Z
-// FUNCTION: SHH 0x102af540 ?Erase@?$TArray@UTMaterialBlendMesh@@@@QAEXPAUTMaterialBlendMesh@@0@Z
-// FUNCTION: SHH 0x102af640 ?Expand@?$TArray@UTMaterialBlendMesh@@@@AAEXH@Z
-// FUNCTION: SHH 0x102af760 ?MoveToNewBuffer@?$TArray@PAUTRndRenderable@@@@AAEXXZ
-// FUNCTION: SHH 0x102af810 ??$Add@PBQAUTRndRenderable@@@?$TArray@PAUTRndRenderable@@@@QAEXPBQAUTRndRenderable@@0@Z
-// FUNCTION: SHH 0x102af850 ?SetAllocLength@?$TArray@UTMaterialBlendMesh@@@@QAEXH@Z
-// FUNCTION: SHH 0x102afa10 ?Allocate@?$TArray@UTMaterialBlendMesh@@@@CAPAUTMaterialBlendMesh@@H@Z
-// FUNCTION: SHH 0x102afc00 ?CreateInstance@?$TScriptDefTemplate@UIMaterialBlendControl@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x102afd80 ?GetTypeInfo@?$TScriptDefTemplate@UIMaterialBlendControl@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x102afdb0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIMaterialBlendControl@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x102accb0 ??0?$TArray@PAUTRndRenderable@@@@QAE@XZ // FUNCTION: SHH360 0x8238b680
+// FUNCTION: SHH 0x102acd30 ??1?$TArray@PAUTRndRenderable@@@@UAE@XZ // FUNCTION: SHH360 0x8238c290
+// FUNCTION: SHH 0x102ace20 ?Clear@?$TArray@PAUTRndRenderable@@@@QAEXXZ // FUNCTION: SHH360 0x8238c308
+// FUNCTION: SHH 0x102acea0 ?OnHeapSwitch@?$TArray@PAUTRndRenderable@@@@UAEXXZ // FUNCTION: SHH360 0x8238b6d8
+// FUNCTION: SHH 0x102acee0 ?OnHeapReset@?$TArray@PAUTRndRenderable@@@@UAEXXZ // FUNCTION: SHH360 0x8238c350
+// FUNCTION: SHH 0x102acfa0 ?SetLength@?$TArray@PAUTRndRenderable@@@@QAEXHABQAUTRndRenderable@@@Z // FUNCTION: SHH360 0x8238cdf8
+// FUNCTION: SHH 0x102ad0a0 ??0?$TArray@UTMaterialBlendMesh@@@@QAE@XZ // FUNCTION: SHH360 0x8238b700
+// FUNCTION: SHH 0x102ad120 ??1?$TArray@UTMaterialBlendMesh@@@@UAE@XZ // FUNCTION: SHH360 0x8238e3d8
+// FUNCTION: SHH 0x102ad220 ?OnHeapSwitch@?$TArray@UTMaterialBlendMesh@@@@UAEXXZ // FUNCTION: SHH360 0x8238b758
+// FUNCTION: SHH 0x102ad260 ?OnHeapReset@?$TArray@UTMaterialBlendMesh@@@@UAEXXZ // FUNCTION: SHH360 0x8238e478
+// FUNCTION: SHH 0x102ad330 ??_E?$TArray@PAUTRndRenderable@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8238c3b8
+// FUNCTION: SHH 0x102ad370 ??_G?$TArray@UTMaterialBlendMesh@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8238e508
+// FUNCTION: SHH 0x102ad3b0 ?At@?$TArray@PAUTRndRenderable@@@@QAEAAPAUTRndRenderable@@H@Z // FUNCTION: SHH360 0x8238b7a0
+// FUNCTION: SHH 0x102ad4a0 ?Erase@?$TArray@PAUTRndRenderable@@@@QAEXPAPAUTRndRenderable@@0@Z // FUNCTION: SHH360 0x8238c408
+// FUNCTION: SHH 0x102ad580 ?Expand@?$TArray@PAUTRndRenderable@@@@AAEXH@Z // STUB: SHH360 0x8238cb68
+// FUNCTION: SHH 0x102ad620 ?At@?$TArray@UTMaterialBlendMesh@@@@QAEAAUTMaterialBlendMesh@@H@Z // FUNCTION: SHH360 0x8238b848
+// FUNCTION: SHH 0x102ad720 ??$Destroy@PAUTMaterialBlendMesh@@@opt@@YAXPAUTMaterialBlendMesh@@0@Z // FUNCTION: SHH360 0x8238dbf8
+// FUNCTION: SHH 0x102ae970 ?SetAllocLength@?$TArray@PAUTRndRenderable@@@@QAEXH@Z // FUNCTION: SHH360 0x8238c4b0
+// FUNCTION: SHH 0x102aeee0 ?Remove@?$TArray@UTMaterialBlendMesh@@@@QAE_NH@Z // FUNCTION: SHH360 0x8238ecb8
+// FUNCTION: SHH 0x102af180 ??0?$TArray@PAUTRndRenderable@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8238e0f0
+// FUNCTION: SHH 0x102af250 ?Reset@?$TArray@PAUTRndRenderable@@@@QAEXXZ // FUNCTION: SHH360 0x8238bb30
+// FUNCTION: SHH 0x102af390 ?Add@?$TArray@PAUTRndRenderable@@@@QAEHABQAUTRndRenderable@@@Z // FUNCTION: SHH360 0x8238ccd8
+// FUNCTION: SHH 0x102af4f0 ?Allocate@?$TArray@PAUTRndRenderable@@@@CAPAPAUTRndRenderable@@H@Z // FUNCTION: SHH360 0x8238b9b0
+// FUNCTION: SHH 0x102af540 ?Erase@?$TArray@UTMaterialBlendMesh@@@@QAEXPAUTMaterialBlendMesh@@0@Z // FUNCTION: SHH360 0x8238eb28
+// FUNCTION: SHH 0x102af640 ?Expand@?$TArray@UTMaterialBlendMesh@@@@AAEXH@Z // STUB: SHH360 0x8238f0c0
+// FUNCTION: SHH 0x102af760 ?MoveToNewBuffer@?$TArray@PAUTRndRenderable@@@@AAEXXZ // FUNCTION: SHH360 0x8238bbe0
+// FUNCTION: SHH 0x102af810 ??$Add@PBQAUTRndRenderable@@@?$TArray@PAUTRndRenderable@@@@QAEXPBQAUTRndRenderable@@0@Z // FUNCTION: SHH360 0x8238cdb8
+// FUNCTION: SHH 0x102af850 ?SetAllocLength@?$TArray@UTMaterialBlendMesh@@@@QAEXH@Z // FUNCTION: SHH360 0x8238efa8
+// FUNCTION: SHH 0x102afa10 ?Allocate@?$TArray@UTMaterialBlendMesh@@@@CAPAUTMaterialBlendMesh@@H@Z // FUNCTION: SHH360 0x8238ba30
+// FUNCTION: SHH 0x102afc00 ?CreateInstance@?$TScriptDefTemplate@UIMaterialBlendControl@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8238b558
+// FUNCTION: SHH 0x102afd80 ?GetTypeInfo@?$TScriptDefTemplate@UIMaterialBlendControl@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8238ba90
+// FUNCTION: SHH 0x102afdb0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIMaterialBlendControl@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8238e7a8
 
 template IInstancePtr<IMesh>::~IInstancePtr();
 template TArray<TRndRenderable*>::TArray();
@@ -588,76 +588,76 @@ template TMaterialBlendMesh* TArray<TMaterialBlendMesh>::Allocate(int);
 template IInstance* TScriptDefTemplate<IMaterialBlendControl>::CreateInstance();
 template TTypeInfoPrim TScriptDefTemplate<IMaterialBlendControl>::GetTypeInfo();
 template IInstance* TScriptDefTemplate<IMaterialBlendControl>::CreateDefaultInstance();
-// FUNCTION: SHH 0x102af300 ?Add@?$TArray@PAUTRndRenderable@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x102af300 ?Add@?$TArray@PAUTRndRenderable@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x8238d428
 template void TArray<TRndRenderable*>::Add(TArray<TRndRenderable*> const&);
-// FUNCTION: SHH 0x102ae890 ??4?$TArray@PAUTRndRenderable@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x102ae890 ??4?$TArray@PAUTRndRenderable@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8238e060
 template TArray<TRndRenderable*>& TArray<TRndRenderable*>::operator=(TArray<TRndRenderable*> const&);
 
-// FUNCTION: SHH 0x102adaa0 ??1?$TProperty_GroupList@UTMaterialBlendMesh@@@@UAE@XZ
+// FUNCTION: SHH 0x102adaa0 ??1?$TProperty_GroupList@UTMaterialBlendMesh@@@@UAE@XZ // FUNCTION: SHH360 0x8238dc28
 template TProperty_GroupList<TMaterialBlendMesh>::~TProperty_GroupList();
-// FUNCTION: SHH 0x102adb70 ?GetTypeInfo@?$TProperty_GroupList@UTMaterialBlendMesh@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x102adb70 ?GetTypeInfo@?$TProperty_GroupList@UTMaterialBlendMesh@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8238de68
 template TTypeInfoPrim TProperty_GroupList<TMaterialBlendMesh>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x102adba0 ?IsTypeOf@?$TProperty_GroupList@UTMaterialBlendMesh@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x102adba0 ?IsTypeOf@?$TProperty_GroupList@UTMaterialBlendMesh@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8238dea0
 template bool TProperty_GroupList<TMaterialBlendMesh>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x102adc20 ?GetParentTypeInfo@?$TProperty_GroupList@UTMaterialBlendMesh@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x102adc20 ?GetParentTypeInfo@?$TProperty_GroupList@UTMaterialBlendMesh@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8238de30
 template TTypeInfoPrim TProperty_GroupList<TMaterialBlendMesh>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x102adc50 ?GetTypeName@?$TProperty_GroupList@UTMaterialBlendMesh@@@@UAEPBDXZ
+// FUNCTION: SHH 0x102adc50 ?GetTypeName@?$TProperty_GroupList@UTMaterialBlendMesh@@@@UAEPBDXZ // FUNCTION: SHH360 0x8238dcc0
 template char const* TProperty_GroupList<TMaterialBlendMesh>::GetTypeName();
-// FUNCTION: SHH 0x102adc70 ?NewProperty@?$TProperty_GroupList@UTMaterialBlendMesh@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x102adc70 ?NewProperty@?$TProperty_GroupList@UTMaterialBlendMesh@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x8238df30
 template TProperty* TProperty_GroupList<TMaterialBlendMesh>::NewProperty()const ;
-// FUNCTION: SHH 0x102add50 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTMaterialBlendMesh@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x102add50 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTMaterialBlendMesh@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x8238dcd0
 template void* TProperty_GroupList<TMaterialBlendMesh>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x102add80 ?GetValue@?$TProperty_GroupList@UTMaterialBlendMesh@@@@UBEPAUTMaterialBlendMesh@@QAXF@Z
+// FUNCTION: SHH 0x102add80 ?GetValue@?$TProperty_GroupList@UTMaterialBlendMesh@@@@UBEPAUTMaterialBlendMesh@@QAXF@Z // FUNCTION: SHH360 0x8238dce0
 template TMaterialBlendMesh* TProperty_GroupList<TMaterialBlendMesh>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x102ade20 ?SetValue@?$TProperty_GroupList@UTMaterialBlendMesh@@@@UAEXPAXABQAUTMaterialBlendMesh@@F@Z
+// FUNCTION: SHH 0x102ade20 ?SetValue@?$TProperty_GroupList@UTMaterialBlendMesh@@@@UAEXPAXABQAUTMaterialBlendMesh@@F@Z // FUNCTION: SHH360 0x8238ec10
 template void TProperty_GroupList<TMaterialBlendMesh>::SetValue(void*, TMaterialBlendMesh* const&, short);
-// FUNCTION: SHH 0x102adf50 ?SerializeList@?$TProperty_GroupList@UTMaterialBlendMesh@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x102adf50 ?SerializeList@?$TProperty_GroupList@UTMaterialBlendMesh@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x8238f500
 template void TProperty_GroupList<TMaterialBlendMesh>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x102ae0b0 ?SerializeItem@?$TProperty_GroupList@UTMaterialBlendMesh@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x102ae0b0 ?SerializeItem@?$TProperty_GroupList@UTMaterialBlendMesh@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x8238dd78
 template void TProperty_GroupList<TMaterialBlendMesh>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x102ae110 ?ConstrainItem@?$TProperty_GroupList@UTMaterialBlendMesh@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x102ae110 ?ConstrainItem@?$TProperty_GroupList@UTMaterialBlendMesh@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x8238dde8
 template void TProperty_GroupList<TMaterialBlendMesh>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x102ae150 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@UTMaterialBlendMesh@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x102ae150 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@UTMaterialBlendMesh@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x8238e558
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<TMaterialBlendMesh>, TMaterialBlendMesh, TProperty_GroupInterface, TMaterialBlendMesh*>::NewProperty()const ;
-// FUNCTION: SHH 0x102ae200 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@UTMaterialBlendMesh@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x102ae200 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@UTMaterialBlendMesh@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z // FUNCTION: SHH360 0x8238f618
 template int TPropertyTemplateBase<TProperty_GroupList<TMaterialBlendMesh>, TMaterialBlendMesh, TProperty_GroupInterface, TMaterialBlendMesh*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x102ae2f0 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@UTMaterialBlendMesh@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x102ae2f0 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@UTMaterialBlendMesh@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z // FUNCTION: SHH360 0x8238ee38
 template void TPropertyTemplateBase<TProperty_GroupList<TMaterialBlendMesh>, TMaterialBlendMesh, TProperty_GroupInterface, TMaterialBlendMesh*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x102ae330 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@UTMaterialBlendMesh@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z
+// FUNCTION: SHH 0x102ae330 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@UTMaterialBlendMesh@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z // FUNCTION: SHH360 0x8238cf38
 template int TPropertyTemplateBase<TProperty_GroupList<TMaterialBlendMesh>, TMaterialBlendMesh, TProperty_GroupInterface, TMaterialBlendMesh*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x102ae370 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@UTMaterialBlendMesh@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x102ae370 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@UTMaterialBlendMesh@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x8238cf68
 template void TPropertyTemplateBase<TProperty_GroupList<TMaterialBlendMesh>, TMaterialBlendMesh, TProperty_GroupInterface, TMaterialBlendMesh*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x102ae3d0 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@UTMaterialBlendMesh@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x102ae3d0 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@UTMaterialBlendMesh@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x8238cfc8
 template void TPropertyTemplateBase<TProperty_GroupList<TMaterialBlendMesh>, TMaterialBlendMesh, TProperty_GroupInterface, TMaterialBlendMesh*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x102ae450 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@UTMaterialBlendMesh@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x102ae450 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@UTMaterialBlendMesh@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x8238d000
 template void TPropertyTemplateBase<TProperty_GroupList<TMaterialBlendMesh>, TMaterialBlendMesh, TProperty_GroupInterface, TMaterialBlendMesh*>::Constrain(void*, short);
-// FUNCTION: SHH 0x102ae500 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@UTMaterialBlendMesh@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTMaterialBlendMesh@@@@QAX@Z
+// FUNCTION: SHH 0x102ae500 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@UTMaterialBlendMesh@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTMaterialBlendMesh@@@@QAX@Z // STUB: SHH360 0x8238d0a0
 template TArray<TMaterialBlendMesh>& TPropertyTemplateBase<TProperty_GroupList<TMaterialBlendMesh>, TMaterialBlendMesh, TProperty_GroupInterface, TMaterialBlendMesh*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x102ae560 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@UTMaterialBlendMesh@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTMaterialBlendMesh@@QAXF@Z
+// FUNCTION: SHH 0x102ae560 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@UTMaterialBlendMesh@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTMaterialBlendMesh@@QAXF@Z // STUB: SHH360 0x8238d120
 template TMaterialBlendMesh& TPropertyTemplateBase<TProperty_GroupList<TMaterialBlendMesh>, TMaterialBlendMesh, TProperty_GroupInterface, TMaterialBlendMesh*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x102ae620 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@UTMaterialBlendMesh@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x102ae620 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@UTMaterialBlendMesh@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x8238d248
 template bool TPropertyTemplateBase<TProperty_GroupList<TMaterialBlendMesh>, TMaterialBlendMesh, TProperty_GroupInterface, TMaterialBlendMesh*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x102aef50 ??$rtti_cast@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@@@YAPAU?$TProperty_GroupList@UTMaterialBlendMesh@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x102aef50 ??$rtti_cast@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@@@YAPAU?$TProperty_GroupList@UTMaterialBlendMesh@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8238d1d8
 template TProperty_GroupList<TMaterialBlendMesh>* rtti_cast<TProperty_GroupList<TMaterialBlendMesh> >(TRTTI*);
 
-// FUNCTION: SHH 0x102aeb20 ?SetLength@?$TArray@UTMaterialBlendMesh@@@@QAEXHABUTMaterialBlendMesh@@@Z
+// FUNCTION: SHH 0x102aeb20 ?SetLength@?$TArray@UTMaterialBlendMesh@@@@QAEXHABUTMaterialBlendMesh@@@Z // FUNCTION: SHH360 0x8238f168
 template void TArray<TMaterialBlendMesh>::SetLength(int, TMaterialBlendMesh const&);
-// FUNCTION: SHH 0x102aec70 ?Add@?$TArray@UTMaterialBlendMesh@@@@QAEHABUTMaterialBlendMesh@@@Z
+// FUNCTION: SHH 0x102aec70 ?Add@?$TArray@UTMaterialBlendMesh@@@@QAEHABUTMaterialBlendMesh@@@Z // FUNCTION: SHH360 0x8238f210
 template int TArray<TMaterialBlendMesh>::Add(TMaterialBlendMesh const&);
-// FUNCTION: SHH 0x102af6e0 ?MoveToNewBuffer@?$TArray@UTMaterialBlendMesh@@@@AAEXXZ
+// FUNCTION: SHH 0x102af6e0 ?MoveToNewBuffer@?$TArray@UTMaterialBlendMesh@@@@AAEXXZ // FUNCTION: SHH360 0x8238ef18
 template void TArray<TMaterialBlendMesh>::MoveToNewBuffer();
-// FUNCTION: SHH 0x102aca90 ??_GIMaterialBlendControl@@UAEPAXI@Z // Generated by the blend control lifetime path and pending compile verification.
-// FUNCTION: SHH 0x102ad780 ??$Prop_AddGrpList__@UTMaterialBlendMesh@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTMaterialBlendMesh@@@@FG0H@Z
-// FUNCTION: SHH 0x102adac0 ??1TMaterialBlendMesh@@QAE@XZ // Generated by the array element lifetime path and pending compile verification.
-// FUNCTION: SHH 0x102ae6a0 ??_G?$TProperty_GroupList@UTMaterialBlendMesh@@@@UAEPAXI@Z // Generated by the group list property lifetime path and pending compile verification.
-// FUNCTION: SHH 0x102ae6e0 ??4TMaterialBlendMesh@@QAEAAU0@ABU0@@Z // Generated by the array element assignment path and pending compile verification.
-// FUNCTION: SHH 0x102aefc0 ??0TMaterialBlendMesh@@QAE@ABU0@@Z // Generated by the array element copy path and pending compile verification.
-// FUNCTION: SHH 0x102aff50 ??_G?$TScriptDefTemplate@UIMaterialBlendControl@@@@UAEPAXI@Z // Generated by the script definition lifetime path and pending compile verification.
+// FUNCTION: SHH 0x102aca90 ??_GIMaterialBlendControl@@UAEPAXI@Z // Generated by the blend control lifetime path and pending compile verification. // FUNCTION: SHH360 0x8238e8a0
+// FUNCTION: SHH 0x102ad780 ??$Prop_AddGrpList__@UTMaterialBlendMesh@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTMaterialBlendMesh@@@@FG0H@Z // STUB: SHH360 0x8238f300
+// FUNCTION: SHH 0x102adac0 ??1TMaterialBlendMesh@@QAE@XZ // Generated by the array element lifetime path and pending compile verification. // FUNCTION: SHH360 0x8238cc10
+// FUNCTION: SHH 0x102ae6a0 ??_G?$TProperty_GroupList@UTMaterialBlendMesh@@@@UAEPAXI@Z // Generated by the group list property lifetime path and pending compile verification. // FUNCTION: SHH360 0x8238dfa0
+// FUNCTION: SHH 0x102ae6e0 ??4TMaterialBlendMesh@@QAEAAU0@ABU0@@Z // Generated by the array element assignment path and pending compile verification. // FUNCTION: SHH360 0x8238e910
+// FUNCTION: SHH 0x102aefc0 ??0TMaterialBlendMesh@@QAE@ABU0@@Z // Generated by the array element copy path and pending compile verification. // FUNCTION: SHH360 0x8238e9d8
+// FUNCTION: SHH 0x102aff50 ??_G?$TScriptDefTemplate@UIMaterialBlendControl@@@@UAEPAXI@Z // Generated by the script definition lifetime path and pending compile verification. // STUB: SHH360 0x8238b630
 
-// FUNCTION: SHH 0x102afa60 ??$UninitializedCopy@PAUTMaterialBlendMesh@@PAU1@@opt@@YAXPAUTMaterialBlendMesh@@00@Z
+// FUNCTION: SHH 0x102afa60 ??$UninitializedCopy@PAUTMaterialBlendMesh@@PAU1@@opt@@YAXPAUTMaterialBlendMesh@@00@Z // FUNCTION: SHH360 0x8238ee98
 template void opt::UninitializedCopy(TMaterialBlendMesh*, TMaterialBlendMesh*, TMaterialBlendMesh*);
-// FUNCTION: SHH 0x102afb30 ??$MoveOpt@PAUTMaterialBlendMesh@@PAU1@@detail@opt@@YAXPAUTMaterialBlendMesh@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x102afb30 ??$MoveOpt@PAUTMaterialBlendMesh@@PAU1@@detail@opt@@YAXPAUTMaterialBlendMesh@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8238ed68
 template void opt::detail::MoveOpt(TMaterialBlendMesh*, TMaterialBlendMesh*, TMaterialBlendMesh*, opt::detail::IsPODTag<false>);
 
-// FUNCTION: SHH 0x102ae850 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@UTMaterialBlendMesh@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z
-// FUNCTION: SHH 0x102acc70 ??_GTRndVisualHint_Lerp@@UAEPAXI@Z
+// FUNCTION: SHH 0x102ae850 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMaterialBlendMesh@@@@UTMaterialBlendMesh@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x8238d2f8
+// FUNCTION: SHH 0x102acc70 ??_GTRndVisualHint_Lerp@@UAEPAXI@Z // FUNCTION: SHH360 0x8238b3c0

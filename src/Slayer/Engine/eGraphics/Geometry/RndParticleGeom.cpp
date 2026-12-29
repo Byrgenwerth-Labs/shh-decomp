@@ -118,7 +118,7 @@ static TParticleDummyVert s_dummyVerts[4] =
 
 
 
-void TRndParticleGeom::Init(unsigned int particleBudget) // FUNCTION: SHH 0x1105a210
+void TRndParticleGeom::Init(unsigned int particleBudget) // FUNCTION: SHH 0x1105a210 // STUB: SHH360 0x82874758
 {
 	Mem_PushCategory("ParticleGeom", MEMORYGROUP_PROGRAMMING);
 	s_pDummyParticleGeom = new TRndParticleGeom(false, true);
@@ -141,7 +141,7 @@ void TRndParticleGeom::Init(unsigned int particleBudget) // FUNCTION: SHH 0x1105
 }
 
 
-void TRndParticleGeom::ShutDown() // FUNCTION: SHH 0x1105a390
+void TRndParticleGeom::ShutDown() // FUNCTION: SHH 0x1105a390 // STUB: SHH360 0x82874120
 {
 	s_pDummyParticleGeom->MarkForDeletion();
 
@@ -164,7 +164,7 @@ void TRndParticleGeom::ShutDown() // FUNCTION: SHH 0x1105a390
 }
 
 
-TRndParticleGeom::TRndParticleGeom(bool bIsLit, bool bAllocFromPool) // FUNCTION: SHH 0x1105a3b0
+TRndParticleGeom::TRndParticleGeom(bool bIsLit, bool bAllocFromPool) // FUNCTION: SHH 0x1105a3b0 // STUB: SHH360 0x828741c8
 {
 	unsigned int flags = 0;
 	if (bIsLit)
@@ -229,7 +229,7 @@ TRndParticleGeom::TRndParticleGeom(bool bIsLit, bool bAllocFromPool) // FUNCTION
 
 
 
-TRndParticleGeom* TRndParticleGeom::Create(TResource<TRndMaterial>& pMaterial, bool bIsLit, bool bAllocFromPool) // FUNCTION: SHH 0x1105a6e0
+TRndParticleGeom* TRndParticleGeom::Create(TResource<TRndMaterial>& pMaterial, bool bIsLit, bool bAllocFromPool) // FUNCTION: SHH 0x1105a6e0 // STUB: SHH360 0x82874540
 {
 	Mem_PushCategory("ParticleGeom", MEMORYGROUP_PROGRAMMING);
 	TRndParticleGeom* geom = new TRndParticleGeom(bIsLit, bAllocFromPool);
@@ -263,14 +263,14 @@ TRndParticleGeom* TRndParticleGeom::Create(TResource<TRndMaterial>& pMaterial, b
 
 
 
-void TRndParticleGeom::MarkForDeletion() // FUNCTION: SHH 0x1105a800
+void TRndParticleGeom::MarkForDeletion() // FUNCTION: SHH 0x1105a800 // FUNCTION: SHH360 0x82874078
 {
 	TRndDeviceManager::AddDeadRenderable(this);
 }
 
 
 
-void TRndParticleGeom::SynchronizeForMultiThreading() // FUNCTION: SHH 0x1105a820
+void TRndParticleGeom::SynchronizeForMultiThreading() // FUNCTION: SHH 0x1105a820 // STUB: SHH360 0x82874608
 {
 
 
@@ -305,7 +305,7 @@ void TRndParticleGeom::SynchronizeForMultiThreading() // FUNCTION: SHH 0x1105a82
 
 
 
-void TRndParticleGroup::Clear() // FUNCTION: SHH 0x1105a830
+void TRndParticleGroup::Clear() // FUNCTION: SHH 0x1105a830 // STUB: SHH360 0x828753d0
 {
 	if (m_renderListFlags == 0)
 	{
@@ -315,14 +315,14 @@ void TRndParticleGroup::Clear() // FUNCTION: SHH 0x1105a830
 
 
 
-void TRndParticleGroup::MarkForDeletion() // FUNCTION: SHH 0x1105a860
+void TRndParticleGroup::MarkForDeletion() // FUNCTION: SHH 0x1105a860 // FUNCTION: SHH360 0x82874080
 {
 	TRndDeviceManager::AddDeadRenderable(this);
 }
 
 
 
-void TRndParticleGroup::SynchronizeForMultiThreading() // FUNCTION: SHH 0x1105a880
+void TRndParticleGroup::SynchronizeForMultiThreading() // FUNCTION: SHH 0x1105a880 // STUB: SHH360 0x828755d8
 {
 
 
@@ -395,7 +395,7 @@ void TRndParticleGroup::SynchronizeForMultiThreading() // FUNCTION: SHH 0x1105a8
 
 
 
-void TRndParticleGroup::AddToRenderList(const int renderList) // FUNCTION: SHH 0x1105a890
+void TRndParticleGroup::AddToRenderList(const int renderList) // FUNCTION: SHH 0x1105a890 // STUB: SHH360 0x82874f48
 {
 	bool succeeded = TRndScene::GetSceneList(renderList)->AddRenderable(this, 1);
 
@@ -459,7 +459,7 @@ void TRndParticleGroup::AddToRenderList(const int renderList) // FUNCTION: SHH 0
 }
 
 
-void TRndParticleGroup::AddToGroup(TRndParticleGeom* pGeom, unsigned short renderList) // FUNCTION: SHH 0x1105b1f0
+void TRndParticleGroup::AddToGroup(TRndParticleGeom* pGeom, unsigned short renderList) // FUNCTION: SHH 0x1105b1f0 // STUB: SHH360 0x828757d0
 {
 	if (pGeom)
 	{
@@ -499,9 +499,9 @@ void TRndParticleGeom::OnMapUnload() // FUNCTION: SHH 0x1105a380
 {
 }
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1105b720 ??_ETRndParticleGeom@@UAEPAXI@Z
-// FUNCTION: SHH 0x1105b770 ?Clear@?$TArray@PAUTRndParticleGeom@@@@QAEXXZ
-// FUNCTION: SHH 0x1105b7f0 ?Add@?$TArray@PAUTRndParticleGeom@@@@QAEHABQAUTRndParticleGeom@@@Z
-// FUNCTION: SHH 0x1105b950 ?At@?$TArray@PAUTRndParticleGeom@@@@QAEAAPAUTRndParticleGeom@@H@Z
-// FUNCTION: SHH 0x1105ba40 ?Expand@?$TArray@PAUTRndParticleGeom@@@@AAEXH@Z
-// FUNCTION: SHH 0x1105bae0 ?MoveToNewBuffer@?$TArray@PAUTRndParticleGeom@@@@AAEXXZ
+// FUNCTION: SHH 0x1105b720 ??_ETRndParticleGeom@@UAEPAXI@Z // FUNCTION: SHH360 0x828744e0
+// FUNCTION: SHH 0x1105b770 ?Clear@?$TArray@PAUTRndParticleGeom@@@@QAEXXZ // FUNCTION: SHH360 0x828752f8
+// FUNCTION: SHH 0x1105b7f0 ?Add@?$TArray@PAUTRndParticleGeom@@@@QAEHABQAUTRndParticleGeom@@@Z // FUNCTION: SHH360 0x828754f8
+// FUNCTION: SHH 0x1105b950 ?At@?$TArray@PAUTRndParticleGeom@@@@QAEAAPAUTRndParticleGeom@@H@Z // FUNCTION: SHH360 0x82874098
+// FUNCTION: SHH 0x1105ba40 ?Expand@?$TArray@PAUTRndParticleGeom@@@@AAEXH@Z // STUB: SHH360 0x82875450
+// FUNCTION: SHH 0x1105bae0 ?MoveToNewBuffer@?$TArray@PAUTRndParticleGeom@@@@AAEXXZ // FUNCTION: SHH360 0x82875340

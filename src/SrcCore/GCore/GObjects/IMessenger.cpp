@@ -11,10 +11,10 @@
 
 
 
-INSTANCE_IMPLEMENT(IMessenger, IEntity) // FUNCTION: SHH 0x103723e0 // FUNCTION: SHH 0x103723f0 // FUNCTION: SHH 0x10372400 // FUNCTION: SHH 0x10372410 // FUNCTION: SHH 0x10372420
+INSTANCE_IMPLEMENT(IMessenger, IEntity) // FUNCTION: SHH 0x103723e0 // FUNCTION: SHH 0x103723f0 // FUNCTION: SHH 0x10372400 // FUNCTION: SHH 0x10372410 // FUNCTION: SHH 0x10372420 // FUNCTION: SHH360 0x824196e0 // FUNCTION: SHH360 0x824196f0 // STUB: SHH360 0x82419700 // FUNCTION: SHH360 0x82419708 // STUB: SHH360 0x82419718
 
 
-IMessenger::IMessenger() // FUNCTION: SHH 0x10372460
+IMessenger::IMessenger() // FUNCTION: SHH 0x10372460 // STUB: SHH360 0x82419fc8
 {
 	m_dMessageTags.Add("None");
 
@@ -22,7 +22,7 @@ IMessenger::IMessenger() // FUNCTION: SHH 0x10372460
 }
 
 
-IMessenger::~IMessenger() // FUNCTION: SHH 0x10372530
+IMessenger::~IMessenger() // FUNCTION: SHH 0x10372530 // STUB: SHH360 0x8241a168
 {
 }
 
@@ -112,7 +112,7 @@ void IMessenger::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCT
 
 
 
-void IMessenger::Prop_Serialize() // FUNCTION: SHH 0x103729f0 // The property serializer differs in setup and property registrations.
+void IMessenger::Prop_Serialize() // FUNCTION: SHH 0x103729f0 // The property serializer differs in setup and property registrations. // STUB: SHH360 0x8241a330
 {
 	IObject::Prop_Serialize();
 
@@ -133,7 +133,7 @@ void IMessenger::Prop_Serialize() // FUNCTION: SHH 0x103729f0 // The property se
 }
 
 
-bool IMessenger::Init() // FUNCTION: SHH 0x10372aa0
+bool IMessenger::Init() // FUNCTION: SHH 0x10372aa0 // FUNCTION: SHH360 0x82419748
 {
 	if (!IEntity::Init()) return false;
 	if (!m_EditableMessage.IsEmpty())
@@ -145,7 +145,7 @@ bool IMessenger::Init() // FUNCTION: SHH 0x10372aa0
 }
 
 
-void IMessenger::Trigger() // FUNCTION: SHH 0x10372b20
+void IMessenger::Trigger() // FUNCTION: SHH 0x10372b20 // FUNCTION: SHH360 0x82419d00
 {
 	TTriggerMessageBoolean msg(TIDString(m_tag), true);
 	if (m_dReceivers.Length() <= 0)
@@ -164,7 +164,7 @@ void IMessenger::Trigger() // FUNCTION: SHH 0x10372b20
 }
 
 
-void IMessenger::UnTrigger() // FUNCTION: SHH 0x10372c90
+void IMessenger::UnTrigger() // FUNCTION: SHH 0x10372c90 // FUNCTION: SHH360 0x82419e68
 {
 	TTriggerMessageBoolean msg(TIDString(m_tag), false);
 	if (m_dReceivers.Length() <= 0)
@@ -183,14 +183,14 @@ void IMessenger::UnTrigger() // FUNCTION: SHH 0x10372c90
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x103731b0 ??_GIMessenger@@UAEPAXI@Z
-// FUNCTION: SHH 0x10373310 ??_ETTriggerMessage@@UAEPAXI@Z
-// FUNCTION: SHH 0x10373490 ??_ETTriggerMessageBoolean@@UAEPAXI@Z
-// FUNCTION: SHH 0x10373510 ??1TTriggerMessageBoolean@@UAE@XZ
-// FUNCTION: SHH 0x103738c0 ??_G?$TScriptDefTemplate@UIMessenger@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10373570 ?CreateInstance@?$TScriptDefTemplate@UIMessenger@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x103731b0 ??_GIMessenger@@UAEPAXI@Z // STUB: SHH360 0x8241a2b8
+// FUNCTION: SHH 0x10373310 ??_ETTriggerMessage@@UAEPAXI@Z // FUNCTION: SHH360 0x82419a98
+// FUNCTION: SHH 0x10373490 ??_ETTriggerMessageBoolean@@UAEPAXI@Z // FUNCTION: SHH360 0x82419c30
+// FUNCTION: SHH 0x10373510 ??1TTriggerMessageBoolean@@UAE@XZ // FUNCTION: SHH360 0x82419698
+// FUNCTION: SHH 0x103738c0 ??_G?$TScriptDefTemplate@UIMessenger@@@@UAEPAXI@Z // STUB: SHH360 0x82419908
+// FUNCTION: SHH 0x10373570 ?CreateInstance@?$TScriptDefTemplate@UIMessenger@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82419830
 template IInstance* TScriptDefTemplate<IMessenger>::CreateInstance();
-// FUNCTION: SHH 0x103736f0 ?GetTypeInfo@?$TScriptDefTemplate@UIMessenger@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x103736f0 ?GetTypeInfo@?$TScriptDefTemplate@UIMessenger@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82419cc8
 template TTypeInfoPrim TScriptDefTemplate<IMessenger>::GetTypeInfo();
-// FUNCTION: SHH 0x10373720 ?CreateDefaultInstance@?$TScriptDefTemplate@UIMessenger@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10373720 ?CreateDefaultInstance@?$TScriptDefTemplate@UIMessenger@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8241a1c0
 template IInstance* TScriptDefTemplate<IMessenger>::CreateDefaultInstance();

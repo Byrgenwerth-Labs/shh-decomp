@@ -29,7 +29,7 @@ struct TTriggerGroup {
 }; // sizeof 0x24
 
 struct ITrigger : public IEntity /* +0x0 */ {
-	INSTANCE_DECLARE(ITrigger, IEntity, false) // FUNCTION: SHH 0x1035bcf0
+	INSTANCE_DECLARE(ITrigger, IEntity, false) // FUNCTION: SHH 0x1035bcf0 // STUB: SHH360 0x823ed1e0
 	TArray<IInstancePtr<IObject> > dTriggerInstance; /* +0x220 */
 	TArray<IInstancePtr<IObject> >* m_pTriggerList; /* +0x240 */
 	bool m_triggerOnlyOnce; /* +0x244 */
@@ -38,8 +38,8 @@ struct ITrigger : public IEntity /* +0x0 */ {
 	unsigned int m_TriggerAction; /* +0x24C */
 	float m_MaxInterval; /* +0x250 */
 	float m_MinInterval; /* +0x254 */
-	virtual void HasBeenTriggered() {} // FUNCTION: SHH 0x1035bb30
-	virtual void HasBeenUnTriggered() {} // FUNCTION: SHH 0x1035bb40
+	virtual void HasBeenTriggered() {} // FUNCTION: SHH 0x1035bb30 // STUB: SHH360 0x823eccb0
+	virtual void HasBeenUnTriggered() {} // FUNCTION: SHH 0x1035bb40 // STUB: SHH360 0x823eccb8
 	virtual void Trigger(); // override, itrigger.cpp:558
 	virtual void UnTrigger(); // override, itrigger.cpp:591
 	void SlayEd_Trigger(); // itrigger.cpp:664
@@ -54,7 +54,7 @@ struct ITrigger : public IEntity /* +0x0 */ {
 	virtual void Prop_Serialize(); // override, itrigger.cpp:142
 	virtual bool ShouldObjectRespondToTrigger(); // vtbl slot 132, itrigger.cpp:501
 	virtual bool CanObjectCauseTrigger(IObject* pObject); // vtbl slot 133, itrigger.cpp:520
-	virtual const TTriggerGroup& TriggeredBy() const { return m_triggeredBy; } // FUNCTION: SHH 0x1035bb60
+	virtual const TTriggerGroup& TriggeredBy() const { return m_triggeredBy; } // FUNCTION: SHH 0x1035bb60 // STUB: SHH360 0x823eccc0
 	virtual bool CanTrigger(bool calledFromNetCode) const; // vtbl slot 135, itrigger.cpp:543
 	void __cdecl NetTrigger(RPCParameters* rpcParms); // itrigger.cpp:551
 	virtual void WaitTriggerDelayEnded() {} // vtbl slot 136, itrigger.h:129
@@ -103,12 +103,12 @@ struct BoundDescriptor {
 	float m_height; /* +0x064 */
 	float m_width; /* +0x068 */
 	float m_length; /* +0x06C */
-	BoundDescriptor() : m_physclass(PHYSICS_CLASS_ALL_CHARACTERS_TRIGGER), m_boundShape(0), m_boundType(0), m_matrix(true), m_offset(TVector::ZERO), m_radius(16.0f), m_height(64.0f), m_width(64.0f), m_length(64.0f) {} // FUNCTION: SHH 0x104e79d0
+	BoundDescriptor() : m_physclass(PHYSICS_CLASS_ALL_CHARACTERS_TRIGGER), m_boundShape(0), m_boundType(0), m_matrix(true), m_offset(TVector::ZERO), m_radius(16.0f), m_height(64.0f), m_width(64.0f), m_length(64.0f) {} // FUNCTION: SHH 0x104e79d0 // FUNCTION: SHH360 0x8250e030
 	void CreateBounds(IObject* pAttachedTo); // itrigger.cpp:791
 }; // sizeof 0x70
 
 struct ITriggerBound : public ITrigger /* +0x0 */ {
-	INSTANCE_DECLARE(ITriggerBound, ITrigger, true) // FUNCTION: SHH 0x1035bc50
+	INSTANCE_DECLARE(ITriggerBound, ITrigger, true) // FUNCTION: SHH 0x1035bc50 // FUNCTION: SHH360 0x82417510
 	TArray<IInstancePtr<IObject> > m_dTriggerUponExitList; /* +0x2D0 */
 	BoundDescriptor m_boundproperties; /* +0x2F0 */
 	bool m_triggerUponExit; /* +0x360 */

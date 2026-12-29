@@ -36,12 +36,12 @@
 
 
 
-TAIActionStalkEnemy::TAIActionStalkEnemy() // FUNCTION: SHH 0x10680200
+TAIActionStalkEnemy::TAIActionStalkEnemy() // FUNCTION: SHH 0x10680200 // FUNCTION: SHH360 0x8262e870
 {
 
 }
 
-TAIActionStalkEnemy::~TAIActionStalkEnemy() // FUNCTION: SHH 0x10680220
+TAIActionStalkEnemy::~TAIActionStalkEnemy() // FUNCTION: SHH 0x10680220 // FUNCTION: SHH360 0x8262e8b0
 {
 
 }
@@ -55,7 +55,7 @@ TAIActionStalkEnemy::~TAIActionStalkEnemy() // FUNCTION: SHH 0x10680220
 
 
 
-void TAIActionStalkEnemy::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10680240
+void TAIActionStalkEnemy::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10680240 // FUNCTION: SHH360 0x8262e8c0
 {
 
 	Parent::InitAction(pActionRecord);
@@ -83,7 +83,7 @@ void TAIActionStalkEnemy::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCT
 
 
 
-void TAIActionStalkEnemy::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10680270
+void TAIActionStalkEnemy::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10680270 // FUNCTION: SHH360 0x8262e908
 {
 
 
@@ -122,7 +122,7 @@ void TAIActionStalkEnemy::ActivateAction(TAI* pAI, TAIWorldState& worldState) //
 
 
 
-bool TAIActionStalkEnemy::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x106803a0
+bool TAIActionStalkEnemy::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x106803a0 // FUNCTION: SHH360 0x8262eac8
 {
 
 
@@ -203,7 +203,7 @@ bool TAIActionStalkEnemy::ValidateContextPreconditions(TAI* pAI, TAIWorldState& 
 
 
 
-bool TAIActionStalkEnemy::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10680580
+bool TAIActionStalkEnemy::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10680580 // FUNCTION: SHH360 0x8262ec08
 {
 
 	if (!Parent::ValidateAction(pAI))
@@ -245,7 +245,7 @@ bool TAIActionStalkEnemy::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10680580
 
 
 
-bool TAIActionStalkEnemy::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10680600
+bool TAIActionStalkEnemy::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10680600 // FUNCTION: SHH360 0x8262e9a8
 {
 	TAIStateBase* pState = pAI->GetActiveState(STATE_Stalk);
 	if (pState && pState->GetStatus() == STATESTATUS_Complete)
@@ -268,7 +268,7 @@ bool TAIActionStalkEnemy::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10680600
 
 
 
-void TAIActionStalkEnemy::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10680640
+void TAIActionStalkEnemy::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10680640 // FUNCTION: SHH360 0x8262e9f0
 {
 
 	Parent::DeactivateAction(pAI);
@@ -282,7 +282,7 @@ void TAIActionStalkEnemy::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10680640
 	pAI->ClearState(STATE_Stalk);
 }
 
-void TAIActionStalkEnemy::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x10680680
+void TAIActionStalkEnemy::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x10680680 // STUB: SHH360 0x8262eca0
 {
 	Parent::DebugText(debugText, pAI);
 
@@ -310,7 +310,7 @@ void TAIActionStalkEnemy::DebugText(TArray<TString>& debugText, TAI* pAI) const 
 	}
 }
 
-bool TAIActionStalkEnemy::TargetInMeleeRange(TAI* pAI) // FUNCTION: SHH 0x10680ab0
+bool TAIActionStalkEnemy::TargetInMeleeRange(TAI* pAI) // FUNCTION: SHH 0x10680ab0 // FUNCTION: SHH360 0x8262ea40
 {
 
 
@@ -324,4 +324,4 @@ bool TAIActionStalkEnemy::TargetInMeleeRange(TAI* pAI) // FUNCTION: SHH 0x10680a
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10680d50 ??_ETAIActionStalkEnemy@@UAEPAXI@Z
+// FUNCTION: SHH 0x10680d50 ??_ETAIActionStalkEnemy@@UAEPAXI@Z // FUNCTION: SHH360 0x8262ea68

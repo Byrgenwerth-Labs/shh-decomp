@@ -31,12 +31,12 @@
 
 
 
-TAIActionPeekFromHint::TAIActionPeekFromHint() // FUNCTION: SHH 0x1067e230
+TAIActionPeekFromHint::TAIActionPeekFromHint() // FUNCTION: SHH 0x1067e230 // FUNCTION: SHH360 0x8262d348
 {
 
 }
 
-TAIActionPeekFromHint::~TAIActionPeekFromHint() // FUNCTION: SHH 0x1067e250
+TAIActionPeekFromHint::~TAIActionPeekFromHint() // FUNCTION: SHH 0x1067e250 // FUNCTION: SHH360 0x8262d388
 {
 
 }
@@ -49,7 +49,7 @@ TAIActionPeekFromHint::~TAIActionPeekFromHint() // FUNCTION: SHH 0x1067e250
 
 
 
-void TAIActionPeekFromHint::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x1067e270
+void TAIActionPeekFromHint::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x1067e270 // FUNCTION: SHH360 0x8262d398
 {
 	Parent::InitAction(pActionRecord);
 
@@ -74,7 +74,7 @@ void TAIActionPeekFromHint::InitAction(TAIDB_ActionRecord* pActionRecord) // FUN
 
 
 
-bool TAIActionPeekFromHint::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067e2a0
+bool TAIActionPeekFromHint::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067e2a0 // FUNCTION: SHH360 0x8262d3e0
 {
 
 
@@ -131,7 +131,7 @@ bool TAIActionPeekFromHint::ValidateContextPreconditions(TAI* pAI, TAIWorldState
 
 
 
-bool TAIActionPeekFromHint::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067e390
+bool TAIActionPeekFromHint::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067e390 // FUNCTION: SHH360 0x8262d4a0
 {
 
 
@@ -158,7 +158,7 @@ bool TAIActionPeekFromHint::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067e390
 
 
 
-bool TAIActionPeekFromHint::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067e3f0
+bool TAIActionPeekFromHint::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067e3f0 // FUNCTION: SHH360 0x8262d518
 {
 	TAIStateBase* pState = pAI->GetActiveState(STATE_Sequence);
 	if (pState && pState->GetStatus() == STATESTATUS_Complete)
@@ -179,7 +179,7 @@ bool TAIActionPeekFromHint::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067e3
 
 
 
-void TAIActionPeekFromHint::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067e430
+void TAIActionPeekFromHint::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067e430 // FUNCTION: SHH360 0x8262d560
 {
 
 
@@ -209,7 +209,7 @@ void TAIActionPeekFromHint::ActivateAction(TAI* pAI, TAIWorldState& worldState) 
 
 
 
-void TAIActionPeekFromHint::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x1067e4a0
+void TAIActionPeekFromHint::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x1067e4a0 // FUNCTION: SHH360 0x8262d5c0
 {
 	Parent::DeactivateAction(pAI);
 
@@ -225,4 +225,4 @@ void TAIActionPeekFromHint::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x1067e4
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1067e590 ??_GTAIActionPeekFromHint@@UAEPAXI@Z
+// FUNCTION: SHH 0x1067e590 ??_GTAIActionPeekFromHint@@UAEPAXI@Z // FUNCTION: SHH360 0x8262d608

@@ -24,7 +24,7 @@
 
 
 
-void TAIGoalObeyMoveOrder::CalculateGoalRelevance() // FUNCTION: SHH 0x106880b0
+void TAIGoalObeyMoveOrder::CalculateGoalRelevance() // FUNCTION: SHH 0x106880b0 // FUNCTION: SHH360 0x82633b80
 {
 
 
@@ -48,7 +48,7 @@ void TAIGoalObeyMoveOrder::CalculateGoalRelevance() // FUNCTION: SHH 0x106880b0
 
 
 
-void TAIGoalObeyMoveOrder::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x106881c0
+void TAIGoalObeyMoveOrder::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x106881c0 // FUNCTION: SHH360 0x82633c30
 {
 	TAI* pAI = m_pAI;
 	worldState.SetWSProp(WSK_ReactedToWorldStateEvent, TAITools::GetAIObjectID(pAI), WST_WorldStateEvent, WSE_MoveOrder);
@@ -61,7 +61,7 @@ void TAIGoalObeyMoveOrder::SetWSSatisfaction(TAIWorldState& worldState) // FUNCT
 
 
 
-void TAIGoalObeyMoveOrder::HandleBuildPlanFailure() // FUNCTION: SHH 0x10688200
+void TAIGoalObeyMoveOrder::HandleBuildPlanFailure() // FUNCTION: SHH 0x10688200 // FUNCTION: SHH360 0x82633c78
 {
 
 

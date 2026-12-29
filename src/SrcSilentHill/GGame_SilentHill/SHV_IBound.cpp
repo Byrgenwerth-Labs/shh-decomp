@@ -15,7 +15,7 @@
 #include "GPhysicsInterface.h"
 #include "../../SrcCore/GHavokPhysics/HavokShapes.h"
 // include: c:\slayer\PC\SrcCore\GCore\GObjects
-INSTANCE_IMPLEMENT(IBound, IEntity) // FUNCTION: SHH 0x10e0e340 // FUNCTION: SHH 0x10e0e350 // FUNCTION: SHH 0x10e0e360 // FUNCTION: SHH 0x10e0e370 // FUNCTION: SHH 0x10e0e380
+INSTANCE_IMPLEMENT(IBound, IEntity) // FUNCTION: SHH 0x10e0e340 // FUNCTION: SHH 0x10e0e350 // FUNCTION: SHH 0x10e0e360 // FUNCTION: SHH 0x10e0e370 // FUNCTION: SHH 0x10e0e380 // FUNCTION: SHH360 0x82b17bc0 // FUNCTION: SHH360 0x82b17bd0 // FUNCTION: SHH360 0x82b17be0 // FUNCTION: SHH360 0x82b17be8 // STUB: SHH360 0x82b17bf8
 
 INSTANCE_IMPLEMENT(ISpecialTriggerBound, IEntity) // FUNCTION: SHH 0x10e0e3c0 // FUNCTION: SHH 0x10e0e3d0 // FUNCTION: SHH 0x10e0e3e0 // FUNCTION: SHH 0x10e0e3f0 // FUNCTION: SHH 0x10e0e400
 
@@ -37,7 +37,7 @@ public:
 	virtual bool OnHandleUpdate(TInstHandleData* pInstHandleData);
 };
 
-IBound::IBound() // FUNCTION: SHH 0x10e0e440
+IBound::IBound() // FUNCTION: SHH 0x10e0e440 // FUNCTION: SHH360 0x82b17c28
 {
 	m_CreateCollision = true;
 	m_BoundRadius = 16.0f;
@@ -60,7 +60,7 @@ const char* IBound::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10e0e640
 	return "bound";
 }
 
-void IBound::Prop_Serialize() // FUNCTION: SHH 0x10e0e650
+void IBound::Prop_Serialize() // FUNCTION: SHH 0x10e0e650 // FUNCTION: SHH360 0x82b19650
 {
 	Parent::Prop_Serialize();
 	TScriptDef* pSD = GetClassScriptDef();
@@ -76,7 +76,7 @@ void IBound::Prop_Serialize() // FUNCTION: SHH 0x10e0e650
 	pSD->Prop_AddBool("Create Collision", m_CreateCollision, 0)->SetHelpText("Should this IBound create collision?");
 }
 
-bool IBound::Init() // FUNCTION: SHH 0x10e0e820
+bool IBound::Init() // FUNCTION: SHH 0x10e0e820 // FUNCTION: SHH360 0x82b193d0
 {
 	SetRadius(m_BoundRadius);
 	SetWidth(m_BoundWidth);
@@ -92,7 +92,7 @@ bool IBound::Init() // FUNCTION: SHH 0x10e0e820
 	return true;
 }
 
-bool IBound::CreateCollision() // FUNCTION: SHH 0x10e0e950
+bool IBound::CreateCollision() // FUNCTION: SHH 0x10e0e950 // STUB: SHH360 0x82b18008
 {
 	if (!m_CreateCollision)
 	{
@@ -146,15 +146,15 @@ bool IBound::CreateCollision() // FUNCTION: SHH 0x10e0e950
 	return true;
 }
 
-void IBound::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x10e0f2f0
+void IBound::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x10e0f2f0 // FUNCTION: SHH360 0x82b17cc8
 {
 }
 
-void IBound::Event_UnTouch(const TEventParams_UnTouch& params) // FUNCTION: SHH 0x10e0f300
+void IBound::Event_UnTouch(const TEventParams_UnTouch& params) // FUNCTION: SHH 0x10e0f300 // FUNCTION: SHH360 0x82b17cd0
 {
 }
 
-void IBound::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x10e0f310
+void IBound::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x10e0f310 // FUNCTION: SHH360 0x82b184c8
 {
 	IObject::Render_Debug(options);
 
@@ -179,7 +179,7 @@ void IBound::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x1
 	}
 }
 
-bool IBound::InBound(const TVector& point) // FUNCTION: SHH 0x10e0f540
+bool IBound::InBound(const TVector& point) // FUNCTION: SHH 0x10e0f540 // STUB: SHH360 0x82b186a0
 {
 	TMatrix4 world = Mtx_GetWorld();
 
@@ -222,7 +222,7 @@ bool IBound::InBound(const TVector& point) // FUNCTION: SHH 0x10e0f540
 	}
 }
 
-bool IBound::InOpenBottomBound(const TVector& point) // FUNCTION: SHH 0x10e0f900
+bool IBound::InOpenBottomBound(const TVector& point) // FUNCTION: SHH 0x10e0f900 // STUB: SHH360 0x82b18860
 {
 	TMatrix4 world = Mtx_GetWorld();
 
@@ -270,7 +270,7 @@ bool IBound::InOpenBottomBound(const TVector& point) // FUNCTION: SHH 0x10e0f900
 	}
 }
 
-bool IBound::InOpenTopBound(const TVector& point) // FUNCTION: SHH 0x10e0fcf0
+bool IBound::InOpenTopBound(const TVector& point) // FUNCTION: SHH 0x10e0fcf0 // STUB: SHH360 0x82b18a28
 {
 	TMatrix4 world = Mtx_GetWorld();
 
@@ -318,7 +318,7 @@ bool IBound::InOpenTopBound(const TVector& point) // FUNCTION: SHH 0x10e0fcf0
 	}
 }
 
-bool IBound::InOpenTopAndBottomBound(const TVector& point) // FUNCTION: SHH 0x10e100c0
+bool IBound::InOpenTopAndBottomBound(const TVector& point) // FUNCTION: SHH 0x10e100c0 // STUB: SHH360 0x82b18be8
 {
 	TMatrix4 world = Mtx_GetWorld();
 
@@ -346,7 +346,7 @@ bool IBound::InOpenTopAndBottomBound(const TVector& point) // FUNCTION: SHH 0x10
 	}
 }
 
-TVector IBound::GetRandomPointInBound() // FUNCTION: SHH 0x10e10300
+TVector IBound::GetRandomPointInBound() // FUNCTION: SHH 0x10e10300 // FUNCTION: SHH360 0x82b18d00
 {
 	const TMatrix4& world = Mtx_GetWorld();
 	TVector point;
@@ -381,42 +381,42 @@ TVector IBound::GetRandomPointInBound() // FUNCTION: SHH 0x10e10300
 	return point;
 }
 
-TVector IBound::GetBottom() // FUNCTION: SHH 0x10e11b50
+TVector IBound::GetBottom() // FUNCTION: SHH 0x10e11b50 // FUNCTION: SHH360 0x82b18f28
 {
 	return Mtx_GetPosition();
 }
 
-TVector IBound::GetCenter() // FUNCTION: SHH 0x10e11b90
+TVector IBound::GetCenter() // FUNCTION: SHH 0x10e11b90 // FUNCTION: SHH360 0x82b18f48
 {
 	return Mtx_GetPosition() + Mtx_GetWorld().ry * m_BoundHalfHeight;
 }
 
-TVector IBound::GetTop() // FUNCTION: SHH 0x10e11be0
+TVector IBound::GetTop() // FUNCTION: SHH 0x10e11be0 // FUNCTION: SHH360 0x82b18fd8
 {
 	return Mtx_GetPosition() + Mtx_GetWorld().ry * m_BoundHeight;
 }
 
-TVector IBound::GetLeft() // FUNCTION: SHH 0x10e11c30
+TVector IBound::GetLeft() // FUNCTION: SHH 0x10e11c30 // FUNCTION: SHH360 0x82b19068
 {
 	return Mtx_GetPosition() + Mtx_GetWorld().rx * -m_BoundHalfDepth + Mtx_GetWorld().ry * m_BoundHalfHeight;
 }
 
-TVector IBound::GetRight() // FUNCTION: SHH 0x10e11cc0
+TVector IBound::GetRight() // FUNCTION: SHH 0x10e11cc0 // FUNCTION: SHH360 0x82b19138
 {
 	return Mtx_GetPosition() + Mtx_GetWorld().rx * m_BoundHalfDepth + Mtx_GetWorld().ry * m_BoundHalfHeight;
 }
 
-TVector IBound::GetFront() // FUNCTION: SHH 0x10e11d40
+TVector IBound::GetFront() // FUNCTION: SHH 0x10e11d40 // FUNCTION: SHH360 0x82b19200
 {
 	return Mtx_GetPosition() + Mtx_GetWorld().ry * m_BoundHalfHeight + Mtx_GetWorld().rz * m_BoundHalfWidth;
 }
 
-TVector IBound::GetBack() // FUNCTION: SHH 0x10e11dd0
+TVector IBound::GetBack() // FUNCTION: SHH 0x10e11dd0 // FUNCTION: SHH360 0x82b192c8
 {
 	return Mtx_GetPosition() + Mtx_GetWorld().ry * m_BoundHalfHeight + Mtx_GetWorld().rz * -m_BoundHalfWidth;
 }
 
-TInstRenderDataBoundHandler::TInstRenderDataBoundHandler(IBound* pBound) // FUNCTION: SHH 0x10e105f0
+TInstRenderDataBoundHandler::TInstRenderDataBoundHandler(IBound* pBound) // FUNCTION: SHH 0x10e105f0 // STUB: SHH360 0x82b19470
 {
 	m_pBound = pBound;
 
@@ -471,7 +471,7 @@ TInstRenderDataBoundHandler::TInstRenderDataBoundHandler(IBound* pBound) // FUNC
 	}
 }
 
-bool TInstRenderDataBoundHandler::OnHandleUpdate(TInstHandleData* pInstHandleData) // FUNCTION: SHH 0x10e11410
+bool TInstRenderDataBoundHandler::OnHandleUpdate(TInstHandleData* pInstHandleData) // FUNCTION: SHH 0x10e11410 // STUB: SHH360 0x82b17cd8
 {
 	switch (m_pBound->GetBoundType())
 	{
@@ -793,23 +793,23 @@ bool TInstRenderDataBoundHandlerSpecial::OnHandleUpdate(TInstHandleData* pInstHa
 }
 
 // Header and compiler-generated functions owned by this object:
-// FUNCTION: SHH 0x10e15dd0 ??_GTInstRenderDataBoundHandler@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e15dd0 ??_GTInstRenderDataBoundHandler@@UAEPAXI@Z // FUNCTION: SHH360 0x82b194c8
 // FUNCTION: SHH 0x10e15fc0 ??_GTInstRenderDataBoundHandlerSpecial@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e15d00 ?GetTypeInfo@IBound@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e15d30 ?GetParentTypeInfo@IBound@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e15d60 ?GetTypeName@IBound@@UAEPBDXZ
-// FUNCTION: SHH 0x10e15d80 ?IsEditorType@IBound@@UBE_NXZ
-// FUNCTION: SHH 0x10e15d90 ??_EIBound@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e15d00 ?GetTypeInfo@IBound@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b17f48
+// FUNCTION: SHH 0x10e15d30 ?GetParentTypeInfo@IBound@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b17f80
+// FUNCTION: SHH 0x10e15d60 ?GetTypeName@IBound@@UAEPBDXZ // FUNCTION: SHH360 0x82b17ca0
+// FUNCTION: SHH 0x10e15d80 ?IsEditorType@IBound@@UBE_NXZ // FUNCTION: SHH360 0x82b17cb0
+// FUNCTION: SHH 0x10e15d90 ??_EIBound@@UAEPAXI@Z // FUNCTION: SHH360 0x82b17fb8
 // FUNCTION: SHH 0x10e15e10 ?GetTypeInfo@ISpecialTriggerBound@@UBE?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH 0x10e15e40 ?IsTypeOf@ISpecialTriggerBound@@UBE_NUTTypeInfoPrim@@@Z
 // FUNCTION: SHH 0x10e15ed0 ?GetParentTypeInfo@ISpecialTriggerBound@@UBE?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH 0x10e15f00 ?GetTypeName@ISpecialTriggerBound@@UAEPBDXZ
 // FUNCTION: SHH 0x10e15f20 ?IsEditorType@ISpecialTriggerBound@@UBE_NXZ
 // FUNCTION: SHH 0x10e15f30 ??_GISpecialTriggerBound@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e16000 ?CreateInstance@?$TScriptDefTemplate@UIBound@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10e16180 ?GetTypeInfo@?$TScriptDefTemplate@UIBound@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e161b0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIBound@@@@MAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10e16350 ??_E?$TScriptDefTemplate@UIBound@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e16000 ?CreateInstance@?$TScriptDefTemplate@UIBound@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b17d28
+// FUNCTION: SHH 0x10e16180 ?GetTypeInfo@?$TScriptDefTemplate@UIBound@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b19398
+// FUNCTION: SHH 0x10e161b0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIBound@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b17e00
+// FUNCTION: SHH 0x10e16350 ??_E?$TScriptDefTemplate@UIBound@@@@UAEPAXI@Z // STUB: SHH360 0x82b17ef8
 // FUNCTION: SHH 0x10e163a0 ?CreateInstance@?$TScriptDefTemplate@UISpecialTriggerBound@@@@UAEPAUIInstance@@XZ
 // FUNCTION: SHH 0x10e16520 ?GetTypeInfo@?$TScriptDefTemplate@UISpecialTriggerBound@@@@UAE?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH 0x10e16550 ?CreateDefaultInstance@?$TScriptDefTemplate@UISpecialTriggerBound@@@@MAEPAUIInstance@@XZ

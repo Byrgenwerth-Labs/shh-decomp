@@ -82,7 +82,7 @@ static const char* gs_pPShaderNames[] =
 
 
 
-void TRndVFXDepthOfField::PreAllocateTextures() // FUNCTION: SHH 0x1115ddc0
+void TRndVFXDepthOfField::PreAllocateTextures() // FUNCTION: SHH 0x1115ddc0 // STUB: SHH360 0x8297aa38
 {
 	ASSERTMSG(!s_pRenderTargetGroup, "We already have a texture group!");
 	s_pRenderTargetGroup = TRndRenderTargetGroup::CreateAndOpen();
@@ -117,7 +117,7 @@ void TRndVFXDepthOfField::PreAllocateTextures() // FUNCTION: SHH 0x1115ddc0
 }
 
 
-void TRndVFXDepthOfField::Init() // FUNCTION: SHH 0x1115dfa0
+void TRndVFXDepthOfField::Init() // FUNCTION: SHH 0x1115dfa0 // STUB: SHH360 0x8297ada0
 {
 	if (gs_shadersReferenceCounter == 0)
 	{
@@ -143,7 +143,7 @@ void TRndVFXDepthOfField::Init() // FUNCTION: SHH 0x1115dfa0
 
 }
 
-void TRndVFXDepthOfField::LoadShaders() // FUNCTION: SHH 0x1115dfe0
+void TRndVFXDepthOfField::LoadShaders() // FUNCTION: SHH 0x1115dfe0 // STUB: SHH360 0x8297abe0
 {
 	for (unsigned short i = 0; i < 1; ++i)
 		gs_pVShaders[i] = TRndShaderLib::GetVShaderByName("M_Common", gs_pVShaderNames[i]);
@@ -161,7 +161,7 @@ void TRndVFXDepthOfField::LoadShaders() // FUNCTION: SHH 0x1115dfe0
 
 }
 
-void TRndVFXDepthOfField::UnloadShaders() // FUNCTION: SHH 0x1115e070
+void TRndVFXDepthOfField::UnloadShaders() // FUNCTION: SHH 0x1115e070 // STUB: SHH360 0x8297ac70
 {
 	for (unsigned short i = 0; i < 1; ++i)
 	{
@@ -185,7 +185,7 @@ void TRndVFXDepthOfField::UnloadShaders() // FUNCTION: SHH 0x1115e070
 }
 
 
-TRndVFXDepthOfField::TRndVFXDepthOfField() // FUNCTION: SHH 0x1115e120
+TRndVFXDepthOfField::TRndVFXDepthOfField() // FUNCTION: SHH 0x1115e120 // STUB: SHH360 0x8297acf0
 {
 	m_type = RND_VFX_DEPTHOFFIELD;
 	m_bIsEnabled = false;
@@ -217,7 +217,7 @@ TRndVFXDepthOfField::TRndVFXDepthOfField() // FUNCTION: SHH 0x1115e120
 
 
 
-void TRndVFXDepthOfField::Render() // FUNCTION: SHH 0x1115e190 // the four render targets are implicit TRndFrameBuffer conversions (X360 _d one line each); MCeiling copies its result through a temp (X360 _d line 300); needs the X360 `const unsigned int` setter parameters in RndStateStack_DX9.hpp
+void TRndVFXDepthOfField::Render() // FUNCTION: SHH 0x1115e190 // the four render targets are implicit TRndFrameBuffer conversions (X360 _d one line each); MCeiling copies its result through a temp (X360 _d line 300); needs the X360 `const unsigned int` setter parameters in RndStateStack_DX9.hpp // STUB: SHH360 0x8297af88
 {
 	if (m_DOFPower <= 0.0)
 		return;
@@ -373,7 +373,7 @@ void TRndVFXDepthOfField::Render() // FUNCTION: SHH 0x1115e190 // the four rende
 
 
 
-void TRndVFXDepthOfField::Release() // FUNCTION: SHH 0x1115eae0
+void TRndVFXDepthOfField::Release() // FUNCTION: SHH 0x1115eae0 // STUB: SHH360 0x8297ae18
 {
 	if (gs_shadersReferenceCounter)
 		--gs_shadersReferenceCounter;
@@ -447,7 +447,7 @@ void TRndVFXDepthOfField::Release() // FUNCTION: SHH 0x1115eae0
 
 
 
-void TRndVFXDepthOfField::SetParams(float power, float _near, float focusPoint, float _far) // FUNCTION: SHH 0x1115eca0
+void TRndVFXDepthOfField::SetParams(float power, float _near, float focusPoint, float _far) // FUNCTION: SHH 0x1115eca0 // STUB: SHH360 0x8297ad70
 {
 	m_DOFPower = power <= 2.0 ? power : 0.5f;
 	m_nearPlane = _near;

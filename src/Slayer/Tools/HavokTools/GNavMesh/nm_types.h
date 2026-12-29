@@ -94,7 +94,7 @@ inline void TNMFaceLocater::SetFaceIndex(unsigned short face)
 	m_face = face;
 }
 
-inline bool operator==(const TNMFaceLocater& af1, const TNMFaceLocater& af2) // FUNCTION: SHH 0x105daad0
+inline bool operator==(const TNMFaceLocater& af1, const TNMFaceLocater& af2) // FUNCTION: SHH 0x105daad0 // FUNCTION: SHH360 0x825b5780
 {
 	bool bEqual = false;
 	bEqual = (af1.GetAreaIndex() == af2.GetAreaIndex());

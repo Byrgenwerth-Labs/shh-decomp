@@ -13,12 +13,12 @@
 
 
 
-IInstance* RefLinkToInstCast(unsigned char* nRef) // FUNCTION: SHH 0x103220e0
+IInstance* RefLinkToInstCast(unsigned char* nRef) // FUNCTION: SHH 0x103220e0 // FUNCTION: SHH360 0x823ea758
 {
 	return reinterpret_cast<IInstance*>(nRef);
 }
 
-unsigned char* InstToRefLinkCast(IInstance* pInstance) // FUNCTION: SHH 0x103220f0
+unsigned char* InstToRefLinkCast(IInstance* pInstance) // FUNCTION: SHH 0x103220f0 // FUNCTION: SHH360 0x823ea760
 {
 	return reinterpret_cast<unsigned char*>(pInstance);
 }
@@ -27,7 +27,7 @@ unsigned char* InstToRefLinkCast(IInstance* pInstance) // FUNCTION: SHH 0x103220
 
 
 
-TArchive& operator<<(TArchive& aArchive, TTypeInfoPrim& aTypeInfo) // FUNCTION: SHH 0x10322100
+TArchive& operator<<(TArchive& aArchive, TTypeInfoPrim& aTypeInfo) // FUNCTION: SHH 0x10322100 // FUNCTION: SHH360 0x823ea768
 {
 	TString strClass;
 

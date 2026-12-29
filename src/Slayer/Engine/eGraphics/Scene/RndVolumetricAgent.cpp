@@ -16,7 +16,7 @@ static TRndTexture* gpPenetrationBuffer; // GLOBAL: SHH 0x11e57f40
 static unsigned int gRefCounter; // GLOBAL: SHH 0x11e57f4c
 static TRndRenderTargetGroup* s_pRenderTargetGroup; // GLOBAL: SHH 0x11e57f50
 
-void TRndVolumetricAgent::PreAllocateTextures() // FUNCTION: SHH 0x1113fc90
+void TRndVolumetricAgent::PreAllocateTextures() // FUNCTION: SHH 0x1113fc90 // STUB: SHH360 0x8295d348
 {
 	ASSERTMSG(!s_pRenderTargetGroup, "We already have a texture group!");
 	s_pRenderTargetGroup = TRndRenderTargetGroup::CreateAndOpen();
@@ -60,7 +60,7 @@ static TVector4 g_PoissonScaled[8];
 
 
 
-TRndVolumetricAgent::TRndVolumetricAgent() // FUNCTION: SHH 0x1113fdb0
+TRndVolumetricAgent::TRndVolumetricAgent() // FUNCTION: SHH 0x1113fdb0 // STUB: SHH360 0x8295d998
 {
 	InitLists(1, 0, 1);
 	LoadShaders();
@@ -71,7 +71,7 @@ TRndVolumetricAgent::TRndVolumetricAgent() // FUNCTION: SHH 0x1113fdb0
 
 
 
-TRndVolumetricAgent::~TRndVolumetricAgent() // FUNCTION: SHH 0x1113fe20
+TRndVolumetricAgent::~TRndVolumetricAgent() // FUNCTION: SHH 0x1113fe20 // STUB: SHH360 0x8295da00
 {
 	UnloadShaders();
 	if (!--gRefCounter)
@@ -83,7 +83,7 @@ TRndVolumetricAgent::~TRndVolumetricAgent() // FUNCTION: SHH 0x1113fe20
 
 
 
-void TRndVolumetricAgent::CalcRangeScaleAndShift(float attenuationRange, float attenuationPower, float currentRangeScale, float& outScale, float& outShift) // FUNCTION: SHH 0x1113fed0
+void TRndVolumetricAgent::CalcRangeScaleAndShift(float attenuationRange, float attenuationPower, float currentRangeScale, float& outScale, float& outShift) // FUNCTION: SHH 0x1113fed0 // STUB: SHH360 0x8295d428
 {
 	outScale = 1.0f;
 	outShift = 0.0f;
@@ -114,13 +114,13 @@ void TRndVolumetricAgent::CalcRangeScaleAndShift(float attenuationRange, float a
 
 
 
-void TRndVolumetricAgent::SetRangeRescaleConstant(float rangeScale, float rangeShift, unsigned int rangeRescaleReg) // FUNCTION: SHH 0x1113ff00
+void TRndVolumetricAgent::SetRangeRescaleConstant(float rangeScale, float rangeShift, unsigned int rangeRescaleReg) // FUNCTION: SHH 0x1113ff00 // STUB: SHH360 0x8295d4a0
 {
 	// The shader uses two components of the uploaded register.
 	float values[2] = { rangeScale, rangeShift };
 	TRndDriver::SetPixelShaderConstant(rangeRescaleReg, values, 0, 1, 1);
 }
-void TRndVolumetricAgent::SetupVolAttenParams(bool directionAttenEnabled, float globalAtten0to1) // FUNCTION: SHH 0x1113ff60
+void TRndVolumetricAgent::SetupVolAttenParams(bool directionAttenEnabled, float globalAtten0to1) // FUNCTION: SHH 0x1113ff60 // STUB: SHH360 0x8295d520
 {
 	enum { VOL_ATTENUATION_PARAMETERS = 114 };
 	// The shader uses three components of the uploaded register.
@@ -133,7 +133,7 @@ void TRndVolumetricAgent::SetupVolAttenParams(bool directionAttenEnabled, float 
 
 
 
-void TRndVolumetricAgent::PrepareForVolumetricRendering(TRndTexture* pPenetrationBuffer, unsigned int windowWidth, unsigned int windowHeight, float defaultminz, float defaultmaxz, float densityScale, float densityPower, float densityClamp, float attenuationRange, float attenuationPower, float currentRangeScale, float currentRangeShift, unsigned int volumetricDensityAttenParamsReg, unsigned int volLightAttenReg, unsigned int rangeRescaleReg) // FUNCTION: SHH 0x1113ffe0
+void TRndVolumetricAgent::PrepareForVolumetricRendering(TRndTexture* pPenetrationBuffer, unsigned int windowWidth, unsigned int windowHeight, float defaultminz, float defaultmaxz, float densityScale, float densityPower, float densityClamp, float attenuationRange, float attenuationPower, float currentRangeScale, float currentRangeShift, unsigned int volumetricDensityAttenParamsReg, unsigned int volLightAttenReg, unsigned int rangeRescaleReg) // FUNCTION: SHH 0x1113ffe0 // STUB: SHH360 0x8295da90
 {
 	pPenetrationBuffer->SetDiscardFlag();
 	TRndCameraState::SetRenderTarget(TRndFrameBuffer(pPenetrationBuffer), false);
@@ -210,7 +210,7 @@ void TRndVolumetricAgent::PrepareForVolumetricRendering(TRndTexture* pPenetratio
 
 
 
-void TRndVolumetricAgent::RenderIntoPenetrationBuffer(TRndRenderable* pRenderable, const TVector& origin, const TVector& shineDir, unsigned int volOriginReg, unsigned int writeoutMaskReg, unsigned int volumetricZReg) // FUNCTION: SHH 0x111404a0
+void TRndVolumetricAgent::RenderIntoPenetrationBuffer(TRndRenderable* pRenderable, const TVector& origin, const TVector& shineDir, unsigned int volOriginReg, unsigned int writeoutMaskReg, unsigned int volumetricZReg) // FUNCTION: SHH 0x111404a0 // STUB: SHH360 0x8295e9c0
 {
 	TRndDriver::SetPixelShaderConstant(volOriginReg, (const float*)&origin, 0, 1, 1);
 
@@ -270,7 +270,7 @@ struct TVolumetricRenderingPass
 
 	TVolumetricRenderingPass() { m_depthBufMin = FLT_MAX; m_depthBufMax = -FLT_MAX; m_numRenderables = 0; m_totalComplexity = 0; }
 
-	void AddInitial(TRndVolumetric* pVol, float depthBufMin, float depthBufMax) // FUNCTION: SHH 0x11141a80
+	void AddInitial(TRndVolumetric* pVol, float depthBufMin, float depthBufMax) // FUNCTION: SHH 0x11141a80 // STUB: SHH360 0x8295ed08
 	{
 		m_depthBufMin = depthBufMin;
 		m_depthBufMax = depthBufMax;
@@ -284,7 +284,7 @@ struct TVolumetricRenderingPass
 		Add(pVol, depthBufMin, depthBufMax);
 	}
 
-	bool DoVolumetricParamsMatch(TRndVolumetric* pVol) // FUNCTION: SHH 0x11141bd0
+	bool DoVolumetricParamsMatch(TRndVolumetric* pVol) // FUNCTION: SHH 0x11141bd0 // STUB: SHH360 0x8295d5e8
 	{
 		return m_densityClamp == pVol->GetDensityClamp() &&
 			m_densityScale == pVol->GetDensityScale() &&
@@ -294,7 +294,7 @@ struct TVolumetricRenderingPass
 			m_attenuationRange == pVol->GetAttenuationRange();
 	}
 
-	void Add(TRndVolumetric* pVol, float depthBufMin, float depthBufMax) // FUNCTION: SHH 0x11141da0
+	void Add(TRndVolumetric* pVol, float depthBufMin, float depthBufMax) // FUNCTION: SHH 0x11141da0 // STUB: SHH360 0x8295d690
 	{
 		if (depthBufMin > depthBufMax)
 		{
@@ -361,7 +361,7 @@ struct TVolumetricRenderingPass
 
 
 
-void TRndVolumetricAgent::FitRenderPassIntoPrecisionRange(const TVolumetricRenderingPass& thisPass, float& outScale, float& outShift) // FUNCTION: SHH 0x11140730
+void TRndVolumetricAgent::FitRenderPassIntoPrecisionRange(const TVolumetricRenderingPass& thisPass, float& outScale, float& outShift) // FUNCTION: SHH 0x11140730 // STUB: SHH360 0x8295d850
 {
 }
 
@@ -376,7 +376,7 @@ void TRndVolumetricAgent::FitRenderPassIntoPrecisionRange(const TVolumetricRende
 
 
 
-float TRndVolumetricAgent::SimulatePixelShaderCalcs(TRndVolumetric* pVol, const TVector& worldPos, const TVector& eyePos) // FUNCTION: SHH 0x11140740
+float TRndVolumetricAgent::SimulatePixelShaderCalcs(TRndVolumetric* pVol, const TVector& worldPos, const TVector& eyePos) // FUNCTION: SHH 0x11140740 // STUB: SHH360 0x8295ed60
 {
 	TMatrix4 worldMtx(pVol->m_worldTransform[0]);
 	TRndCameraState::SetWorldMtx(&worldMtx);
@@ -394,7 +394,7 @@ float TRndVolumetricAgent::SimulatePixelShaderCalcs(TRndVolumetric* pVol, const 
 
 
 
-void TRndVolumetricAgent::CalcFinalPixelValueRange(TRndVolumetric* pVol, const TMatrix4& viewMatrix, float& outMin, float& outMax) // FUNCTION: SHH 0x11140820
+void TRndVolumetricAgent::CalcFinalPixelValueRange(TRndVolumetric* pVol, const TMatrix4& viewMatrix, float& outMin, float& outMax) // FUNCTION: SHH 0x11140820 // STUB: SHH360 0x8295ee88
 {
 }
 
@@ -424,7 +424,7 @@ void TRndVolumetricAgent::CalcFinalPixelValueRange(TRndVolumetric* pVol, const T
 
 
 
-void TRndVolumetricAgent::RenderVolumetricPassIntoPenetrationBuffer(const TVolumetricRenderingPass* pVolumetricPass) // FUNCTION: SHH 0x11140830
+void TRndVolumetricAgent::RenderVolumetricPassIntoPenetrationBuffer(const TVolumetricRenderingPass* pVolumetricPass) // FUNCTION: SHH 0x11140830 // STUB: SHH360 0x8295f008
 {
 	for (unsigned int rendNdx = 0; rendNdx < pVolumetricPass->m_numRenderables; ++rendNdx)
 	{
@@ -451,7 +451,7 @@ void TRndVolumetricAgent::RenderVolumetricPassIntoPenetrationBuffer(const TVolum
 
 
 
-void TRndVolumetricAgent::ApplyVolumetricPenetrationToBackBuffer(const TVolumetricRenderingPass* pVolumetricPass, unsigned int bufferHeight, unsigned int windowWidth, unsigned int windowHeight, float currentRangeScale) // FUNCTION: SHH 0x111409e0
+void TRndVolumetricAgent::ApplyVolumetricPenetrationToBackBuffer(const TVolumetricRenderingPass* pVolumetricPass, unsigned int bufferHeight, unsigned int windowWidth, unsigned int windowHeight, float currentRangeScale) // FUNCTION: SHH 0x111409e0 // STUB: SHH360 0x8295f128
 {
 	TRndCameraState::SetRenderTarget(TRndFrameBuffer(TRndDisplayManager::GetBackBufferRenderTarget(), false), true);
 	TRndDriver::SetPixelShader(gpPShaderFullScreen);
@@ -532,7 +532,7 @@ void TRndVolumetricAgent::ApplyVolumetricPenetrationToBackBuffer(const TVolumetr
 
 
 
-void TRndVolumetricAgent::Execute() // FUNCTION: SHH 0x11140bc0
+void TRndVolumetricAgent::Execute() // FUNCTION: SHH 0x11140bc0 // STUB: SHH360 0x8295fa78
 {
 	TRndCamera* pCurrentCamera = TRndCameraState::GetCurrent();
 	if (pCurrentCamera->IsReflection())
@@ -947,7 +947,7 @@ void TRndVolumetricAgent::Execute() // FUNCTION: SHH 0x11140bc0
 
 
 
-void TRndVolumetricAgent::LoadShaders() // FUNCTION: SHH 0x111413a0
+void TRndVolumetricAgent::LoadShaders() // FUNCTION: SHH 0x111413a0 // STUB: SHH360 0x8295d8b8
 {
 	gpVShaderFogBuffer = TRndShaderLib::GetVShaderByName("Volumetric", "VS_VolumetricFogBuffer");
 	gpVShaderFullScreen = TRndShaderLib::GetVShaderByName("Volumetric", "VS_VolumetricFullScreen");
@@ -959,11 +959,11 @@ void TRndVolumetricAgent::LoadShaders() // FUNCTION: SHH 0x111413a0
 
 
 
-void TRndVolumetricAgent::UnloadShaders() // FUNCTION: SHH 0x11141410
+void TRndVolumetricAgent::UnloadShaders() // FUNCTION: SHH 0x11141410 // STUB: SHH360 0x8295d948
 {
 	TRndShaderLib::ReleaseVShader(gpVShaderFogBuffer);
 	TRndShaderLib::ReleaseVShader(gpVShaderFullScreen);
 	TRndShaderLib::ReleasePShader(gpPShaderFogBuffer);
 	TRndShaderLib::ReleasePShader(gpPShaderFullScreen);
 }
-// FUNCTION: SHH 0x11141a40
+// FUNCTION: SHH 0x11141a40 // STUB: SHH360 0x8295fa28

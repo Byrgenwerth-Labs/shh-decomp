@@ -17,7 +17,7 @@ protected:
 
 public:
 
-	TCircularQueue() // FUNCTION: SHH 0x10f4c930
+	TCircularQueue() // FUNCTION: SHH 0x10f4c930 // STUB: SHH360 0x829dea20
 		: m_ulHead(0), m_ulTail(0), m_ulSize(Size), m_ulItemCount(0)
 	{
 		MemSet(m_rgData, 0, sizeof(m_rgData));
@@ -45,7 +45,7 @@ public:
 
 
 
-	void Add(const T& data) // FUNCTION: SHH 0x10f4c5d0
+	void Add(const T& data) // FUNCTION: SHH 0x10f4c5d0 // STUB: SHH360 0x829dea78
 	{
 
 		m_rgData[m_ulTail] = data;
@@ -80,7 +80,7 @@ public:
 
 
 
-	T& operator[](int lIndex) // FUNCTION: SHH 0x10f4c680
+	T& operator[](int lIndex) // FUNCTION: SHH 0x10f4c680 // STUB: SHH360 0x829deb38
 	{
 		ASSERT(lIndex < (Slong)m_ulSize && lIndex > -(Slong)m_ulSize);
 

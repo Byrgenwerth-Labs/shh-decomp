@@ -17,7 +17,7 @@ const unsigned int DEFAULT_PROCESS_FRAMES = 512;
 #include "../../StdAudioFilter.h"
 #include "XMLDataLoader.hpp"
 // include: c:\slayer\PC
-StdAudioProcess::StdAudioProcess() // FUNCTION: SHH 0x10c53b40
+StdAudioProcess::StdAudioProcess() // FUNCTION: SHH 0x10c53b40 // STUB: SHH360 0x82bd3300
 {
 	m_Type = SA_ITEM_PROCESS;
 	m_Size = sizeof(StdAudioProcess);
@@ -31,7 +31,7 @@ StdAudioProcess::StdAudioProcess() // FUNCTION: SHH 0x10c53b40
 	m_bEventsEnqueuedLastTick.Set(false);
 }
 
-StdAudioProcess::~StdAudioProcess() // FUNCTION: SHH 0x10c53c20
+StdAudioProcess::~StdAudioProcess() // FUNCTION: SHH 0x10c53c20 // STUB: SHH360 0x82bd33a0
 {
 	while (m_bEventsEnqueuedLastTick.Get())
 	{
@@ -65,7 +65,7 @@ StdAudioProcess::~StdAudioProcess() // FUNCTION: SHH 0x10c53c20
 
 
 
-int StdAudioProcess::MoveToContext(StdAudioContext& context, THashMulti<int>& idHash) // FUNCTION: SHH 0x10c53d50
+int StdAudioProcess::MoveToContext(StdAudioContext& context, THashMulti<int>& idHash) // FUNCTION: SHH 0x10c53d50 // STUB: SHH360 0x82bd1af8
 {
 	StdAudioContext* pNewContext = &context;
 	StdAudioContext* pOldContext = m_pContext;
@@ -99,17 +99,17 @@ int StdAudioProcess::MoveToContext(StdAudioContext& context, THashMulti<int>& id
 
 
 
-SA_ERROR StdAudioProcess::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c53e40
+SA_ERROR StdAudioProcess::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c53e40 // FUNCTION: SHH360 0x82bd1320
 {
 	return SA_ERROR_OK;
 }
 
 
-SA_ERROR StdAudioProcess::ChangeImpedance(SA_PATCH_MAJOR_TYPE* pMajorType, StdAudioPatchMinorType* pMinorType) // FUNCTION: SHH 0x10c53e50
+SA_ERROR StdAudioProcess::ChangeImpedance(SA_PATCH_MAJOR_TYPE* pMajorType, StdAudioPatchMinorType* pMinorType) // FUNCTION: SHH 0x10c53e50 // FUNCTION: SHH360 0x82bd1328
 {
 	return SA_ERROR_OK;
 }
-SA_ERROR StdAudioProcess::EnqueueEvent(StdAudioEvent& theEvent) // FUNCTION: SHH 0x10c53e60
+SA_ERROR StdAudioProcess::EnqueueEvent(StdAudioEvent& theEvent) // FUNCTION: SHH 0x10c53e60 // STUB: SHH360 0x82bd1be8
 {
 	if (!m_bIsProcess)
 	{
@@ -182,7 +182,7 @@ SA_ERROR StdAudioProcess::EnqueueEvent(StdAudioEvent& theEvent) // FUNCTION: SHH
 
 
 
-SA_ERROR StdAudioProcess::DequeueEvent(StdAudioEvent** theEvent) // FUNCTION: SHH 0x10c54100
+SA_ERROR StdAudioProcess::DequeueEvent(StdAudioEvent** theEvent) // FUNCTION: SHH 0x10c54100 // STUB: SHH360 0x82bd1de8
 {
 	int idEvent;
 	StdAudioGroup* pEventGroup = 0;
@@ -238,7 +238,7 @@ SA_ERROR StdAudioProcess::DequeueEvent(StdAudioEvent** theEvent) // FUNCTION: SH
 
 
 
-SA_ERROR StdAudioProcess::ProcessEvent(StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c542e0
+SA_ERROR StdAudioProcess::ProcessEvent(StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c542e0 // STUB: SHH360 0x82bd1330
 {
 	switch (pCurrentEvent->m_EventType)
 	{
@@ -271,7 +271,7 @@ SA_ERROR StdAudioProcess::ProcessEvent(StdAudioEvent* pCurrentEvent) // FUNCTION
 
 
 
-SA_ERROR StdAudioProcess::ProcessEvents() // FUNCTION: SHH 0x10c543c0
+SA_ERROR StdAudioProcess::ProcessEvents() // FUNCTION: SHH 0x10c543c0 // STUB: SHH360 0x82bd1fa0
 {
 	StdAudioEvent* pCurrentEvent;
 	int result;
@@ -333,39 +333,39 @@ SA_ERROR StdAudioProcess::ProcessEvents() // FUNCTION: SHH 0x10c543c0
 
 
 
-SA_ERROR StdAudioProcess::CreatePossessions() // FUNCTION: SHH 0x10c545b0
+SA_ERROR StdAudioProcess::CreatePossessions() // FUNCTION: SHH 0x10c545b0 // FUNCTION: SHH360 0x82bd13d8
 {
 	return StdAudioItem::CreatePossessions();
 }
 
-unsigned int StdAudioProcess::DetermineFramesToProcess(const double& timeToWork) // FUNCTION: SHH 0x10c545d0
+unsigned int StdAudioProcess::DetermineFramesToProcess(const double& timeToWork) // FUNCTION: SHH 0x10c545d0 // STUB: SHH360 0x82bd13e0
 {
 	return DEFAULT_PROCESS_FRAMES;
 }
 
-bool StdAudioProcess::HasEventsPending() // FUNCTION: SHH 0x10c545f0
+bool StdAudioProcess::HasEventsPending() // FUNCTION: SHH 0x10c545f0 // STUB: SHH360 0x82bd20f0
 {
 	return m_bEventsEnqueuedLastTick.Get();
 }
 
-bool StdAudioProcess::IsPlaying() // FUNCTION: SHH 0x10c54610
+bool StdAudioProcess::IsPlaying() // FUNCTION: SHH 0x10c54610 // STUB: SHH360 0x82bd13e8
 {
 	return m_State != SA_PROCESS_STOP;
 }
 
-bool StdAudioProcess::IsStopped() // FUNCTION: SHH 0x10c54630
+bool StdAudioProcess::IsStopped() // FUNCTION: SHH 0x10c54630 // STUB: SHH360 0x82bd20f8
 {
 	return m_State == SA_PROCESS_STOP && !HasEventsPending();
 }
 
-SA_ERROR StdAudioProcess::Reset() // FUNCTION: SHH 0x10c54670
+SA_ERROR StdAudioProcess::Reset() // FUNCTION: SHH 0x10c54670 // FUNCTION: SHH360 0x82bd1400
 {
 	return SA_ERROR_OK;
 }
 
 
 
-unsigned int StdAudioProcess::CountPlugs(int idPlugs) // FUNCTION: SHH 0x10c54680
+unsigned int StdAudioProcess::CountPlugs(int idPlugs) // FUNCTION: SHH 0x10c54680 // STUB: SHH360 0x82bd2140
 {
 	StdAudioGroup* pGroup = LockTurn<StdAudioGroup>(idPlugs);
 	if (IsError(pGroup))
@@ -398,17 +398,17 @@ unsigned int StdAudioProcess::CountPlugs(int idPlugs) // FUNCTION: SHH 0x10c5468
 
 
 
-unsigned int StdAudioProcess::CountInputPlugs() // FUNCTION: SHH 0x10c54730
+unsigned int StdAudioProcess::CountInputPlugs() // FUNCTION: SHH 0x10c54730 // STUB: SHH360 0x82bd1408
 {
 	return CountPlugs(m_InputPlugs);
 }
 
-unsigned int StdAudioProcess::CountOutputPlugs() // FUNCTION: SHH 0x10c54760
+unsigned int StdAudioProcess::CountOutputPlugs() // FUNCTION: SHH 0x10c54760 // STUB: SHH360 0x82bd1420
 {
 	return CountPlugs(m_OutputPlugs);
 }
 
-SA_ERROR StdAudioProcess::GetInputType(SA_PATCH_MAJOR_TYPE** ppMajorType, StdAudioPatchMinorType** ppMinorType) // FUNCTION: SHH 0x10c54790
+SA_ERROR StdAudioProcess::GetInputType(SA_PATCH_MAJOR_TYPE** ppMajorType, StdAudioPatchMinorType** ppMinorType) // FUNCTION: SHH 0x10c54790 // STUB: SHH360 0x82bd1438
 {
 	*ppMajorType = 0;
 	*ppMinorType = 0;
@@ -430,7 +430,7 @@ SA_ERROR StdAudioProcess::GetInputType(SA_PATCH_MAJOR_TYPE** ppMajorType, StdAud
 
 
 
-SA_ERROR StdAudioProcess::GetOutputType(SA_PATCH_MAJOR_TYPE** ppMajorType, StdAudioPatchMinorType** ppMinorType) // FUNCTION: SHH 0x10c54820
+SA_ERROR StdAudioProcess::GetOutputType(SA_PATCH_MAJOR_TYPE** ppMajorType, StdAudioPatchMinorType** ppMinorType) // FUNCTION: SHH 0x10c54820 // STUB: SHH360 0x82bd14e8
 {
 	if (CountOutputPlugs() != 1)
 		return SA_ERROR_CANNOT_ATTACH;
@@ -448,7 +448,7 @@ SA_ERROR StdAudioProcess::GetOutputType(SA_PATCH_MAJOR_TYPE** ppMajorType, StdAu
 
 
 
-StdAudioPlug* StdAudioProcess::GetFirstPlug(int idPlugs) // FUNCTION: SHH 0x10c548a0
+StdAudioPlug* StdAudioProcess::GetFirstPlug(int idPlugs) // FUNCTION: SHH 0x10c548a0 // STUB: SHH360 0x82bd2208
 {
 	if (idPlugs)
 	{
@@ -475,7 +475,7 @@ StdAudioPlug* StdAudioProcess::GetFirstPlug(int idPlugs) // FUNCTION: SHH 0x10c5
 
 
 
-StdAudioPlug* StdAudioProcess::LockPlug(int idPlugs, unsigned int nPlug) // FUNCTION: SHH 0x10c54960
+StdAudioPlug* StdAudioProcess::LockPlug(int idPlugs, unsigned int nPlug) // FUNCTION: SHH 0x10c54960 // STUB: SHH360 0x82bd22e8
 {
 	if (idPlugs)
 	{
@@ -502,7 +502,7 @@ StdAudioPlug* StdAudioProcess::LockPlug(int idPlugs, unsigned int nPlug) // FUNC
 
 
 
-StdAudioPlug* StdAudioProcess::GetNamedPlug(const StdAudioString& sPlugName, const int idPlugs) // FUNCTION: SHH 0x10c54a00
+StdAudioPlug* StdAudioProcess::GetNamedPlug(const StdAudioString& sPlugName, const int idPlugs) // FUNCTION: SHH 0x10c54a00 // STUB: SHH360 0x82bd23b8
 {
 	if (!idPlugs)
 		return 0;
@@ -532,7 +532,7 @@ StdAudioPlug* StdAudioProcess::GetNamedPlug(const StdAudioString& sPlugName, con
 
 
 
-SA_ERROR StdAudioProcess::Attach() // FUNCTION: SHH 0x10c54af0
+SA_ERROR StdAudioProcess::Attach() // FUNCTION: SHH 0x10c54af0 // STUB: SHH360 0x82bd1588
 {
 	m_bIsAttached = true;
 	return SA_ERROR_OK;
@@ -543,7 +543,7 @@ SA_ERROR StdAudioProcess::Attach() // FUNCTION: SHH 0x10c54af0
 
 
 
-SA_ERROR StdAudioProcess::AttachToDefaultOutput() // FUNCTION: SHH 0x10c54b10
+SA_ERROR StdAudioProcess::AttachToDefaultOutput() // FUNCTION: SHH 0x10c54b10 // STUB: SHH360 0x82bd15a0
 {
 	int idOutput;
 	StdAudioSpeaker* pOutput = 0; // NOTE: The PC path resolves the speaker by ID.
@@ -560,7 +560,7 @@ SA_ERROR StdAudioProcess::AttachToDefaultOutput() // FUNCTION: SHH 0x10c54b10
 
 
 
-SA_ERROR StdAudioProcess::Detach() // FUNCTION: SHH 0x10c54bd0
+SA_ERROR StdAudioProcess::Detach() // FUNCTION: SHH 0x10c54bd0 // STUB: SHH360 0x82bd1648
 {
 	if (!m_bIsAttached)
 		return SA_INFORMATION_NOT_ATTACHED;
@@ -572,7 +572,7 @@ SA_ERROR StdAudioProcess::Detach() // FUNCTION: SHH 0x10c54bd0
 
 
 
-SA_ERROR StdAudioProcess::AttachTo(int idDownstreamProcess) // FUNCTION: SHH 0x10c54c20
+SA_ERROR StdAudioProcess::AttachTo(int idDownstreamProcess) // FUNCTION: SHH 0x10c54c20 // STUB: SHH360 0x82bd24d0
 {
 	StdAudioPlug* pOutputPlug;
 	int idCurrentInputPlug;
@@ -796,12 +796,12 @@ template StdAudioPatchByte* StdAudioProcess::GetInputPatch<StdAudioPatchByte>();
 template StdAudioPatchFloat* StdAudioProcess::GetOutputPatch<StdAudioPatchFloat>();
 template StdAudioPatchByte* StdAudioProcess::GetOutputPatch<StdAudioPatchByte>();
 
-// FUNCTION: SHH 0x10c56c60 ??$CacheInputPatch@UStdAudioPatchFloat@StdAudio@@@StdAudioProcess@StdAudio@@QAEPAUStdAudioPatchFloat@1@UStdAudioString@1@@Z
-// FUNCTION: SHH 0x10c571e0 ??$CacheInputPatch@UStdAudioPatchByte@StdAudio@@@StdAudioProcess@StdAudio@@QAEPAUStdAudioPatchByte@1@UStdAudioString@1@@Z
-// FUNCTION: SHH 0x10c567a0 ??$GetInputPatch@UStdAudioPatchFloat@StdAudio@@@StdAudioProcess@StdAudio@@QAEPAUStdAudioPatchFloat@1@XZ
-// FUNCTION: SHH 0x10c56910 ??$GetInputPatch@UStdAudioPatchByte@StdAudio@@@StdAudioProcess@StdAudio@@QAEPAUStdAudioPatchByte@1@XZ
-// FUNCTION: SHH 0x10c56a80 ??$GetOutputPatch@UStdAudioPatchFloat@StdAudio@@@StdAudioProcess@StdAudio@@QAEPAUStdAudioPatchFloat@1@XZ
-// FUNCTION: SHH 0x10c56b70 ??$GetOutputPatch@UStdAudioPatchByte@StdAudio@@@StdAudioProcess@StdAudio@@QAEPAUStdAudioPatchByte@1@XZ
+// FUNCTION: SHH 0x10c56c60 ??$CacheInputPatch@UStdAudioPatchFloat@StdAudio@@@StdAudioProcess@StdAudio@@QAEPAUStdAudioPatchFloat@1@UStdAudioString@1@@Z // STUB: SHH360 0x82bd2f30
+// FUNCTION: SHH 0x10c571e0 ??$CacheInputPatch@UStdAudioPatchByte@StdAudio@@@StdAudioProcess@StdAudio@@QAEPAUStdAudioPatchByte@1@UStdAudioString@1@@Z // STUB: SHH360 0x82bd3160
+// FUNCTION: SHH 0x10c567a0 ??$GetInputPatch@UStdAudioPatchFloat@StdAudio@@@StdAudioProcess@StdAudio@@QAEPAUStdAudioPatchFloat@1@XZ // STUB: SHH360 0x82bd34d0
+// FUNCTION: SHH 0x10c56910 ??$GetInputPatch@UStdAudioPatchByte@StdAudio@@@StdAudioProcess@StdAudio@@QAEPAUStdAudioPatchByte@1@XZ // STUB: SHH360 0x82bd3620
+// FUNCTION: SHH 0x10c56a80 ??$GetOutputPatch@UStdAudioPatchFloat@StdAudio@@@StdAudioProcess@StdAudio@@QAEPAUStdAudioPatchFloat@1@XZ // STUB: SHH360 0x82bd2d90
+// FUNCTION: SHH 0x10c56b70 ??$GetOutputPatch@UStdAudioPatchByte@StdAudio@@@StdAudioProcess@StdAudio@@QAEPAUStdAudioPatchByte@1@XZ // STUB: SHH360 0x82bd2e60
 
 
 
@@ -824,7 +824,7 @@ template StdAudioPatchByte* StdAudioProcess::GetOutputPatch<StdAudioPatchByte>()
 
 
 
-SA_ERROR StdAudioProcess::Play() // FUNCTION: SHH 0x10c55170
+SA_ERROR StdAudioProcess::Play() // FUNCTION: SHH 0x10c55170 // STUB: SHH360 0x82bd16f0
 {
 	StdAudioEvent* pEvent = m_pContext->GetFreeEvent();
 	if (IsOK(pEvent))
@@ -849,17 +849,17 @@ SA_ERROR StdAudioProcess::Play() // FUNCTION: SHH 0x10c55170
 
 
 
-SA_ERROR StdAudioProcess::Play(const int id) // FUNCTION: SHH 0x10c551d0
+SA_ERROR StdAudioProcess::Play(const int id) // FUNCTION: SHH 0x10c551d0 // STUB: SHH360 0x82bd1770
 {
 	return SA_WARNING_NOT_IMPLEMENTED;
 }
 
-SA_ERROR StdAudioProcess::Play(const StdAudioString) // FUNCTION: SHH 0x10c551f0
+SA_ERROR StdAudioProcess::Play(const StdAudioString) // FUNCTION: SHH 0x10c551f0 // STUB: SHH360 0x82bd1780
 {
 	return SA_WARNING_NOT_IMPLEMENTED;
 }
 
-SA_ERROR StdAudioProcess::Pause() // FUNCTION: SHH 0x10c55220
+SA_ERROR StdAudioProcess::Pause() // FUNCTION: SHH 0x10c55220 // STUB: SHH360 0x82bd17b0
 {
 	if (m_State == SA_PROCESS_PAUSE)
 		return SA_ERROR_OK;
@@ -874,7 +874,7 @@ SA_ERROR StdAudioProcess::Pause() // FUNCTION: SHH 0x10c55220
 
 
 
-SA_ERROR StdAudioProcess::Resume() // FUNCTION: SHH 0x10c55290
+SA_ERROR StdAudioProcess::Resume() // FUNCTION: SHH 0x10c55290 // STUB: SHH360 0x82bd1838
 {
 	StdAudioEvent* pEvent = m_pContext->GetFreeEvent();
 	if (IsError(pEvent))
@@ -886,17 +886,17 @@ SA_ERROR StdAudioProcess::Resume() // FUNCTION: SHH 0x10c55290
 
 
 
-SA_ERROR StdAudioProcess::Pause(const int id) // FUNCTION: SHH 0x10c552f0
+SA_ERROR StdAudioProcess::Pause(const int id) // FUNCTION: SHH 0x10c552f0 // STUB: SHH360 0x82bd18b8
 {
 	return SA_WARNING_NOT_IMPLEMENTED;
 }
 
-SA_ERROR StdAudioProcess::Pause(const StdAudioString) // FUNCTION: SHH 0x10c55310
+SA_ERROR StdAudioProcess::Pause(const StdAudioString) // FUNCTION: SHH 0x10c55310 // STUB: SHH360 0x82bd18c8
 {
 	return SA_WARNING_NOT_IMPLEMENTED;
 }
 
-SA_ERROR StdAudioProcess::Stop() // FUNCTION: SHH 0x10c55340
+SA_ERROR StdAudioProcess::Stop() // FUNCTION: SHH 0x10c55340 // STUB: SHH360 0x82bd18f8
 {
 	StdAudioEvent* pEvent = m_pContext->GetFreeEvent();
 	if (IsError(pEvent))
@@ -917,17 +917,17 @@ SA_ERROR StdAudioProcess::Stop() // FUNCTION: SHH 0x10c55340
 
 
 
-SA_ERROR StdAudioProcess::Stop(const int id) // FUNCTION: SHH 0x10c553a0
+SA_ERROR StdAudioProcess::Stop(const int id) // FUNCTION: SHH 0x10c553a0 // STUB: SHH360 0x82bd1978
 {
 	return SA_WARNING_NOT_IMPLEMENTED;
 }
 
-SA_ERROR StdAudioProcess::Stop(const StdAudioString) // FUNCTION: SHH 0x10c553c0
+SA_ERROR StdAudioProcess::Stop(const StdAudioString) // FUNCTION: SHH 0x10c553c0 // STUB: SHH360 0x82bd1988
 {
 	return SA_WARNING_NOT_IMPLEMENTED;
 }
 
-SA_ERROR StdAudioProcess::Destroy() // FUNCTION: SHH 0x10c553f0
+SA_ERROR StdAudioProcess::Destroy() // FUNCTION: SHH 0x10c553f0 // STUB: SHH360 0x82bd19b8
 {
 	if (m_pContext)
 		return m_pContext->Destroy(m_Id);
@@ -935,22 +935,22 @@ SA_ERROR StdAudioProcess::Destroy() // FUNCTION: SHH 0x10c553f0
 }
 
 
-SA_ERROR StdAudioProcess::Halt() // FUNCTION: SHH 0x10c55430
+SA_ERROR StdAudioProcess::Halt() // FUNCTION: SHH 0x10c55430 // STUB: SHH360 0x82bd19f0
 {
 	return Detach();
 }
 
-SA_ERROR StdAudioProcess::CreatePatches() // FUNCTION: SHH 0x10c55450
+SA_ERROR StdAudioProcess::CreatePatches() // FUNCTION: SHH 0x10c55450 // FUNCTION: SHH360 0x82bd1a00
 {
 	return SA_ERROR_OK;
 }
 
-SA_ERROR StdAudioProcess::CreatePlugs() // FUNCTION: SHH 0x10c55460
+SA_ERROR StdAudioProcess::CreatePlugs() // FUNCTION: SHH 0x10c55460 // FUNCTION: SHH360 0x82bd1a08
 {
 	return SA_ERROR_OK;
 }
 
-SA_ERROR StdAudioProcess::InsertToPossessions(int idToInsert) // FUNCTION: SHH 0x10c55470
+SA_ERROR StdAudioProcess::InsertToPossessions(int idToInsert) // FUNCTION: SHH 0x10c55470 // STUB: SHH360 0x82bd28e8
 {
 	StdAudioPossessions* pgPossessions;
 	SA_ERROR eResult;
@@ -1013,7 +1013,7 @@ SA_ERROR StdAudioProcess::InsertToPossessions(int idToInsert) // FUNCTION: SHH 0
 
 
 
-SA_ERROR StdAudioProcess::RemoveFromPossessions(int idToRemove) // FUNCTION: SHH 0x10c556f0
+SA_ERROR StdAudioProcess::RemoveFromPossessions(int idToRemove) // FUNCTION: SHH 0x10c556f0 // STUB: SHH360 0x82bd2b20
 {
 	StdAudioPossessions* pgPossessions;
 	SA_ERROR eResult;
@@ -1046,17 +1046,17 @@ SA_ERROR StdAudioProcess::RemoveFromPossessions(int idToRemove) // FUNCTION: SHH
 
 
 
-bool StdAudioProcess::DoesProduceSound() // FUNCTION: SHH 0x10c55850
+bool StdAudioProcess::DoesProduceSound() // FUNCTION: SHH 0x10c55850 // FUNCTION: SHH360 0x82bd1a10
 {
 	return false;
 }
-float StdAudioProcess::GetPlugControlVariable(StdAudioString plugName) const // FUNCTION: SHH 0x10c55860
+float StdAudioProcess::GetPlugControlVariable(StdAudioString plugName) const // FUNCTION: SHH 0x10c55860 // STUB: SHH360 0x82bd2c88
 {
 	STDAUDIO_DEBUG(*TString("Unable to find control variable for plug '%s'", *plugName));
 	return 0.0f;
 }
 
-void StdAudioProcess::SetPlugControlVariable(StdAudioString plugName, float value) // FUNCTION: SHH 0x10c55930
+void StdAudioProcess::SetPlugControlVariable(StdAudioString plugName, float value) // FUNCTION: SHH 0x10c55930 // STUB: SHH360 0x82bd2d10
 {
 	STDAUDIO_DEBUG(*TString("Unable to find control variable for plug '%s'", *plugName));
 }
@@ -1073,22 +1073,22 @@ void StdAudioProcess::SetPlugControlVariable(StdAudioString plugName, float valu
 
 
 
-SA_ERROR StdAudioProcess::SetParent(StdAudioProcess* pParent) // FUNCTION: SHH 0x10c559f0
+SA_ERROR StdAudioProcess::SetParent(StdAudioProcess* pParent) // FUNCTION: SHH 0x10c559f0 // STUB: SHH360 0x82bd1a18
 {
 	return SA_WARNING_NOT_IMPLEMENTED;
 }
 
-StdAudioProcess* StdAudioProcess::GetParent() // FUNCTION: SHH 0x10c55a10
+StdAudioProcess* StdAudioProcess::GetParent() // FUNCTION: SHH 0x10c55a10 // FUNCTION: SHH360 0x82bd1a28
 {
 	return 0;
 }
 
-SA_ERROR StdAudioProcess::BecomeBusProcess() // FUNCTION: SHH 0x10c55a20
+SA_ERROR StdAudioProcess::BecomeBusProcess() // FUNCTION: SHH 0x10c55a20 // FUNCTION: SHH360 0x82bd1a30
 {
 	return SA_ERROR_OK;
 }
 
-void StdAudioProcess::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c55a30
+void StdAudioProcess::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c55a30 // STUB: SHH360 0x82bd3a28
 {
 	if (!f.XML_IsReading())
 		Halt();
@@ -1128,26 +1128,26 @@ void StdAudioProcess::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0
 
 
 
-double StdAudioProcess::GetOffset() // FUNCTION: SHH 0x10c55c10
+double StdAudioProcess::GetOffset() // FUNCTION: SHH 0x10c55c10 // FUNCTION: SHH360 0x82bd1a38
 {
 	return UNKNOWN_TIME;
 }
 
-double StdAudioProcess::GetLength() // FUNCTION: SHH 0x10c55c30
+double StdAudioProcess::GetLength() // FUNCTION: SHH 0x10c55c30 // FUNCTION: SHH360 0x82bd1a48
 {
 	return UNKNOWN_TIME;
 }
 // The map extent also covers the following XML name validator.
 
-// FUNCTION: SHH 0x10c56600 ??_GStdAudioProcess@StdAudio@@UAEPAXI@Z
+// FUNCTION: SHH 0x10c56600 ??_GStdAudioProcess@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bd3770
 // Verify the compiler-generated deleting destructor with the process vtable.
 
-// FUNCTION: SHH 0x10c56640 ??$XML_Element@UStdAudioPossessions@StdAudio@@@TXMLPropertyFormatter@@QAEXPBDAAUStdAudioPossessions@StdAudio@@00@Z
+// FUNCTION: SHH 0x10c56640 ??$XML_Element@UStdAudioPossessions@StdAudio@@@TXMLPropertyFormatter@@QAEXPBDAAUStdAudioPossessions@StdAudio@@00@Z // STUB: SHH360 0x82bd3978
 
 template void TXMLPropertyFormatter::XML_Element<StdAudio::StdAudioPossessions>(char const*, StdAudio::StdAudioPossessions&, char const*, char const*);
 // Needs the XML formatter element template.
 
-// FUNCTION: SHH 0x10c56f40 ??$XML_Element@UStdAudioPossessions@StdAudio@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUStdAudioPossessions@StdAudio@@11@Z
+// FUNCTION: SHH 0x10c56f40 ??$XML_Element@UStdAudioPossessions@StdAudio@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUStdAudioPossessions@StdAudio@@11@Z // STUB: SHH360 0x82bd37c0
 template void TXMLPropertyTextStreamWriter::XML_Element<StdAudio::StdAudioPossessions>(TXMLPropertyFormatter&, char const*, StdAudio::StdAudioPossessions&, char const*, char const*);
 // Needs the XML text-writer element template.
 

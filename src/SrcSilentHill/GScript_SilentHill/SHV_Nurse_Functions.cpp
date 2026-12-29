@@ -6,7 +6,7 @@
 
 
 
-void char_script_Nurse::TickStateManager(float elapsed) // FUNCTION: SHH 0x10a1b760
+void char_script_Nurse::TickStateManager(float elapsed) // FUNCTION: SHH 0x10a1b760 // STUB: SHH360 0x82d606e0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nurse);
 	c.UpdateVariables(elapsed);
@@ -23,7 +23,7 @@ void char_script_Nurse::TickStateManager(float elapsed) // FUNCTION: SHH 0x10a1b
 
 
 
-void char_script_Nurse::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10a1b7e0
+void char_script_Nurse::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10a1b7e0 // FUNCTION: SHH360 0x82d60770
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nurse);
 	parent::UpdateVariables(elapsed);
@@ -35,7 +35,7 @@ void char_script_Nurse::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10a1b7
 
 
 
-void char_script_Nurse::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x10a1b810
+void char_script_Nurse::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x10a1b810 // FUNCTION: SHH360 0x82d60778
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nurse);
 	// The generated script requests the same item twice.
@@ -49,7 +49,7 @@ void char_script_Nurse::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0
 
 
 
-void char_script_Nurse::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x10a1b870
+void char_script_Nurse::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x10a1b870 // FUNCTION: SHH360 0x82d60810
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nurse);
 	parent::ExecuteConditionalScripts(elapsed);
@@ -116,7 +116,7 @@ void char_script_Nurse::ExecuteConditionalScripts(float elapsed) // FUNCTION: SH
 
 
 
-void char_script_Nurse::Random_BuddyTrans() // FUNCTION: SHH 0x10a1b8b0
+void char_script_Nurse::Random_BuddyTrans() // FUNCTION: SHH 0x10a1b8b0 // FUNCTION: SHH360 0x82d60848
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nurse);
 	const int iRandomBuddy = c.giRandom(0, 10);
@@ -137,7 +137,7 @@ void char_script_Nurse::Random_BuddyTrans() // FUNCTION: SHH 0x10a1b8b0
 
 
 
-void char_script_Nurse::Nav_SelectWalkSequence(short& sTargetSequence, int& iStartFrame, int& iBlendFrames) // FUNCTION: SHH 0x10a1b960
+void char_script_Nurse::Nav_SelectWalkSequence(short& sTargetSequence, int& iStartFrame, int& iBlendFrames) // FUNCTION: SHH 0x10a1b960 // FUNCTION: SHH360 0x82d60930
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nurse);
 	if (iRandomWalk == 0)
@@ -163,7 +163,7 @@ void char_script_Nurse::Nav_SelectWalkSequence(short& sTargetSequence, int& iSta
 
 
 
-void char_script_Nurse::Nav_SelectIdleSequence(short& sTargetSequence, int& iStartFrame, int& iBlendFrames) // FUNCTION: SHH 0x10a1b9f0
+void char_script_Nurse::Nav_SelectIdleSequence(short& sTargetSequence, int& iStartFrame, int& iBlendFrames) // FUNCTION: SHH 0x10a1b9f0 // FUNCTION: SHH360 0x82d609a0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nurse);
 	{
@@ -194,7 +194,7 @@ void char_script_Nurse::Nav_SelectIdleSequence(short& sTargetSequence, int& iSta
 
 
 
-bool char_script_Nurse::Idle_SelectCooldown(short& sequence, int& iStartFrame, int& iBlendFrames) // FUNCTION: SHH 0x10a1bb00
+bool char_script_Nurse::Idle_SelectCooldown(short& sequence, int& iStartFrame, int& iBlendFrames) // FUNCTION: SHH 0x10a1bb00 // STUB: SHH360 0x82d60ab8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nurse);
 	const short oldsequence = sequence;
@@ -253,7 +253,7 @@ bool char_script_Nurse::Idle_SelectCooldown(short& sequence, int& iStartFrame, i
 
 
 
-bool char_script_Nurse::Idle_SelectStartupPose(short& sequence) // FUNCTION: SHH 0x10a1bc40
+bool char_script_Nurse::Idle_SelectStartupPose(short& sequence) // FUNCTION: SHH 0x10a1bc40 // STUB: SHH360 0x82d60bd8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nurse);
 	if (!c.IsSqCat(1, -1) && c.bStartupPose)
@@ -333,7 +333,7 @@ bool char_script_Nurse::Idle_SelectStartupPose(short& sequence) // FUNCTION: SHH
 
 
 
-bool char_script_Nurse::Idle_SelectTwitch() // FUNCTION: SHH 0x10a1bd70
+bool char_script_Nurse::Idle_SelectTwitch() // FUNCTION: SHH 0x10a1bd70 // STUB: SHH360 0x82d60d08
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nurse);
 	if (!c.IsSqCat(1, -1))
@@ -366,7 +366,7 @@ bool char_script_Nurse::Idle_SelectTwitch() // FUNCTION: SHH 0x10a1bd70
 
 
 
-bool char_script_Nurse::Idle_SelectAlert() // FUNCTION: SHH 0x10a1be50
+bool char_script_Nurse::Idle_SelectAlert() // FUNCTION: SHH 0x10a1be50 // STUB: SHH360 0x82d60dc8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nurse);
 	if (!c.IsSqCat(1, -1))
@@ -432,7 +432,7 @@ bool char_script_Nurse::Idle_SelectAlert() // FUNCTION: SHH 0x10a1be50
 
 
 
-void char_script_Nurse::Stalk_UpdateState() // FUNCTION: SHH 0x10a1bf30
+void char_script_Nurse::Stalk_UpdateState() // FUNCTION: SHH 0x10a1bf30 // STUB: SHH360 0x82d60e88
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nurse);
 	int iStartFrame = 0;
@@ -491,7 +491,7 @@ void char_script_Nurse::Stalk_UpdateState() // FUNCTION: SHH 0x10a1bf30
 
 
 
-bool char_script_Nurse::Nurse_Idle_SelectTurnSequence(short& sequence) // FUNCTION: SHH 0x10a1c130
+bool char_script_Nurse::Nurse_Idle_SelectTurnSequence(short& sequence) // FUNCTION: SHH 0x10a1c130 // STUB: SHH360 0x82d61018
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nurse);
 

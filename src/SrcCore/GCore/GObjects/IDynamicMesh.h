@@ -42,7 +42,7 @@ struct IRagdollAttachment : public IEntity /* +0x0 */ {
 	bool m_bTriggerOnStartup; /* +0x230 */
 	TArray<TIDString> unk234; /* PC only, +0x234 */
 	IInstancePtr<IDynamicMesh> unk254; /* PC only, +0x254 */
-	IRagdollAttachment() // FUNCTION: SHH 0x1029c1e0
+	IRagdollAttachment() // FUNCTION: SHH 0x1029c1e0 // STUB: SHH360 0x8237e420
 		: m_pDynamicMesh(0)
 		, m_bTriggerOnStartup(true)
 	{}

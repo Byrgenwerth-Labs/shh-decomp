@@ -17,7 +17,7 @@
 #include "../Scene/RndCamera.hpp"
 #include "../Scene/RndLight.h"
 #include "../Geometry/RndParticleGeom.h"
-inline void TRndMaterial_Particle::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110c53d0
+inline void TRndMaterial_Particle::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110c53d0 // STUB: SHH360 0x828ed890
 {
 #define RND_VISUALHINT_PROCESS_PARTICLE
 #include "RndVisualHintProcess.hpp"
@@ -59,12 +59,12 @@ inline void TRndMaterial_Particle::ProcessVisualHints(TRndRenderable* pRenderabl
 
 
 
-TRndParticleMaterial::TRndParticleMaterial() // FUNCTION: SHH 0x110c6a70
+TRndParticleMaterial::TRndParticleMaterial() // FUNCTION: SHH 0x110c6a70 // STUB: SHH360 0x828ed2a8
 {
 }
 
 
-inline void TRndParticleMaterial::Destroy() // FUNCTION: SHH 0x110c4df0
+inline void TRndParticleMaterial::Destroy() // FUNCTION: SHH 0x110c4df0 // STUB: SHH360 0x828eff90
 {
 	if (m_pMaterial.IsPtrValid())
 	{
@@ -86,7 +86,7 @@ inline void TRndParticleMaterial::Destroy() // FUNCTION: SHH 0x110c4df0
 
 
 
-inline void TRndParticleMaterialGroup::Destroy() // FUNCTION: SHH 0x110c4d50
+inline void TRndParticleMaterialGroup::Destroy() // FUNCTION: SHH 0x110c4d50 // STUB: SHH360 0x828f0060
 {
 	for (unsigned int depth = 0; depth < RND_PARTICLE_DEPTH_NUM_CASES; ++depth)
 	{
@@ -111,7 +111,7 @@ inline void TRndParticleMaterialGroup::Destroy() // FUNCTION: SHH 0x110c4d50
 
 
 
-TRndParticleShader::TRndParticleShader() // FUNCTION: SHH 0x110c6a90
+TRndParticleShader::TRndParticleShader() // FUNCTION: SHH 0x110c6a90 // STUB: SHH360 0x828ecb28
 {
 	for (int i = 0; i < 2; ++i)
 	{
@@ -131,7 +131,7 @@ TRndParticleShader::TRndParticleShader() // FUNCTION: SHH 0x110c6a90
 	}
 }
 
-void TRndParticleShader::Create(const char* name) // FUNCTION: SHH 0x110c4ed0
+void TRndParticleShader::Create(const char* name) // FUNCTION: SHH 0x110c4ed0 // STUB: SHH360 0x828ecb88
 {
 	m_pVShader[0] = TRndShaderLib::GetVShaderByName(name, "VS_Particle");
 	m_pVShader[1] = TRndShaderLib::GetVShaderByName(name, "VS_ParticleLit");
@@ -178,7 +178,7 @@ void TRndParticleShader::Create(const char* name) // FUNCTION: SHH 0x110c4ed0
 
 
 
-inline void TRndParticleShader::Destroy() // FUNCTION: SHH 0x110c51f0
+inline void TRndParticleShader::Destroy() // FUNCTION: SHH 0x110c51f0 // STUB: SHH360 0x828ecd88
 {
 	for (int i = 0; i < 2; ++i)
 	{
@@ -214,7 +214,7 @@ static unsigned int s_shaderReferenceCount;
 
 
 
-void TRndParticleMaterialGroup::Create(const TRndMaterialType matType) // FUNCTION: SHH 0x110c3200
+void TRndParticleMaterialGroup::Create(const TRndMaterialType matType) // FUNCTION: SHH 0x110c3200 // STUB: SHH360 0x828ed6f0
 {
 	for (unsigned int iDepth = 0; iDepth < RND_PARTICLE_DEPTH_NUM_CASES; ++iDepth)
 	{
@@ -255,7 +255,7 @@ void TRndParticleMaterialGroup::Create(const TRndMaterialType matType) // FUNCTI
 
 
 
-void TRndMaterial_Particle::ShutDown() // FUNCTION: SHH 0x110c3370
+void TRndMaterial_Particle::ShutDown() // FUNCTION: SHH 0x110c3370 // STUB: SHH360 0x828f00b8
 {
 	for (unsigned int i = 0; i < RND_MATERIAL_NUMTYPES; ++i)
 	{
@@ -267,7 +267,7 @@ void TRndMaterial_Particle::ShutDown() // FUNCTION: SHH 0x110c3370
 
 
 
-void TRndMaterial_Particle::Init() // FUNCTION: SHH 0x110c33b0
+void TRndMaterial_Particle::Init() // FUNCTION: SHH 0x110c33b0 // STUB: SHH360 0x828ed808
 {
 	s_depthTest[RND_PARTICLE_DEPTH_DISABLED] = false;
 	s_depthTest[RND_PARTICLE_DEPTH_ENABLED] = true;
@@ -292,7 +292,7 @@ void TRndMaterial_Particle::Init() // FUNCTION: SHH 0x110c33b0
 }
 
 
-TResource<TRndMaterial>& TRndMaterial_Particle::GetMaterial(TRndMaterialType type, TRndParticleDepthCase depth, TRndParticleBlendCase blend, TRndParticleShaderCase shader) // FUNCTION: SHH 0x110c3420
+TResource<TRndMaterial>& TRndMaterial_Particle::GetMaterial(TRndMaterialType type, TRndParticleDepthCase depth, TRndParticleBlendCase blend, TRndParticleShaderCase shader) // FUNCTION: SHH 0x110c3420 // STUB: SHH360 0x828ed2d8
 {
 	TRndParticleMaterialGroup* pGroup = &s_materialGroup[type];
 	TResource<TRndMaterial>& pMaterial = pGroup->m_materialCase[depth][blend][shader].m_pMaterial;
@@ -310,7 +310,7 @@ TResource<TRndMaterial>& TRndMaterial_Particle::GetMaterial(TRndMaterialType typ
 
 
 
-void TRndMaterial_Particle::LoadShaders() // FUNCTION: SHH 0x110c3510
+void TRndMaterial_Particle::LoadShaders() // FUNCTION: SHH 0x110c3510 // STUB: SHH360 0x828ece00
 {
 	if (s_shaderReferenceCount)
 	{
@@ -331,7 +331,7 @@ void TRndMaterial_Particle::LoadShaders() // FUNCTION: SHH 0x110c3510
 
 
 
-void TRndMaterial_Particle::UnloadShaders() // FUNCTION: SHH 0x110c35b0
+void TRndMaterial_Particle::UnloadShaders() // FUNCTION: SHH 0x110c35b0 // STUB: SHH360 0x828eced0
 {
 	if (--s_shaderReferenceCount != 0)
 	{
@@ -349,20 +349,20 @@ void TRndMaterial_Particle::UnloadShaders() // FUNCTION: SHH 0x110c35b0
 
 
 
-void TRndMaterial_Particle::SetShaders(unsigned int bIsLit) // FUNCTION: SHH 0x110c3620
+void TRndMaterial_Particle::SetShaders(unsigned int bIsLit) // FUNCTION: SHH 0x110c3620 // STUB: SHH360 0x828ecf50
 {
 	TRndDriver::SetVertexShader(s_shaders[m_type].m_pVShaderTable[m_shaderMode][bIsLit]);
 	TRndDriver::SetPixelShader(s_shaders[m_type].m_pPShaderTable[m_shaderMode][bIsLit]);
 }
 
 
-void TRndMaterial_Particle_PointSprite::SetShaders(unsigned int bIsLit) // FUNCTION: SHH 0x110c3690
+void TRndMaterial_Particle_PointSprite::SetShaders(unsigned int bIsLit) // FUNCTION: SHH 0x110c3690 // STUB: SHH360 0x828ed030
 {
 	TRndDriver::SetVertexShader(s_shaders[m_type].m_pVShaderTable[m_shaderMode][bIsLit]);
 	TRndDriver::SetPixelShader(s_shaders[m_type].m_pPShaderTable[m_shaderMode][bIsLit]);
 }
 
-TRndMaterial_Particle::TRndMaterial_Particle() // FUNCTION: SHH 0x110c3700
+TRndMaterial_Particle::TRndMaterial_Particle() // FUNCTION: SHH 0x110c3700 // STUB: SHH360 0x828ed110
 {
 	m_shaderMode = RND_PARTICLE_SHADER_NORMAL;
 	TRndVtxFormat::Begin(9);
@@ -382,12 +382,12 @@ TRndMaterial_Particle::TRndMaterial_Particle() // FUNCTION: SHH 0x110c3700
 
 
 
-TRndMaterial_Particle::~TRndMaterial_Particle() // FUNCTION: SHH 0x110c37e0
+TRndMaterial_Particle::~TRndMaterial_Particle() // FUNCTION: SHH 0x110c37e0 // STUB: SHH360 0x828ed1d0
 {
 }
 
 
-void TRndMaterial_Particle::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110c3800
+void TRndMaterial_Particle::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110c3800 // STUB: SHH360 0x828ed1e0
 {
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
 	// The PC implementation consumes the parameter block without using it.
@@ -398,7 +398,7 @@ void TRndMaterial_Particle::LoadFromArchive(TArchive& archive, bool ignoreTextur
 
 
 
-void TRndMaterial_Particle::Enable() // FUNCTION: SHH 0x110c3830
+void TRndMaterial_Particle::Enable() // FUNCTION: SHH 0x110c3830 // STUB: SHH360 0x828ed408
 {
 
 	s_bAffectedBySunlight = false;
@@ -434,7 +434,7 @@ void TRndMaterial_Particle::Enable() // FUNCTION: SHH 0x110c3830
 
 
 
-void TRndMaterial_Particle::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c3950
+void TRndMaterial_Particle::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c3950 // STUB: SHH360 0x828ed228
 {
 	AttachCommonToRenderable(pRenderable);
 	if (pRenderable->GetRenderableType() == RND_RENDERABLE_IMMBATCH)
@@ -447,13 +447,13 @@ void TRndMaterial_Particle::AttachToRenderable(TRndRenderable* pRenderable) // F
 
 
 
-void TRndMaterial_Particle::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c3990
+void TRndMaterial_Particle::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c3990 // STUB: SHH360 0x828ed278
 {
 }
 
 
 
-void TRndMaterial_Particle_SetConstant() // FUNCTION: SHH 0x110c39a0
+void TRndMaterial_Particle_SetConstant() // FUNCTION: SHH 0x110c39a0 // STUB: SHH360 0x828ed280
 {
 }
 
@@ -465,7 +465,7 @@ void TRndMaterial_Particle_SetConstant() // FUNCTION: SHH 0x110c39a0
 
 
 
-void TRndMaterial_Particle::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c39b0
+void TRndMaterial_Particle::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c39b0 // STUB: SHH360 0x828eec88
 {
 	if (TRndDriver::GetRenderMode() == RND_MODE_NORMAL)
 	{
@@ -623,7 +623,7 @@ void TRndMaterial_Particle::Render(TRndRenderable* pRenderable) // FUNCTION: SHH
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x110c52b0 ??_GTRndMaterial_Particle@@UAEPAXI@Z
+// FUNCTION: SHH 0x110c52b0 ??_GTRndMaterial_Particle@@UAEPAXI@Z // STUB: SHH360 0x828ed3a8
 
 
 

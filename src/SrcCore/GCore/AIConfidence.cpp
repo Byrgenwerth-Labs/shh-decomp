@@ -23,7 +23,7 @@
 
 
 
-void TEventConfidenceEffect::Apply(TAI* pAI) const // FUNCTION: SHH 0x105f5a00
+void TEventConfidenceEffect::Apply(TAI* pAI) const // FUNCTION: SHH 0x105f5a00 // FUNCTION: SHH360 0x825c81d8
 {
 	switch (m_eEffectOp)
 	{
@@ -47,7 +47,7 @@ void TEventConfidenceEffect::Apply(TAI* pAI) const // FUNCTION: SHH 0x105f5a00
 
 
 
-void TEventConfidenceEffect::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x105f5a90
+void TEventConfidenceEffect::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x105f5a90 // FUNCTION: SHH360 0x825c8a70
 {
 	f.XML_Attr("Event", m_eventName);
 	f.XML_Attr("Value", m_fEffectValue);
@@ -79,7 +79,7 @@ void TEventConfidenceEffect::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION
 
 
 
-void TEventConfidenceEffect::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x105f5b60
+void TEventConfidenceEffect::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x105f5b60 // FUNCTION: SHH360 0x825c8260
 {
 	static const char* s_ConfidenceOpNames[] = { "Add", "Subtract", "Multiply", 0 };
 
@@ -96,7 +96,7 @@ void TEventConfidenceEffect::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION:
 
 
 
-void TEventConfidenceEffectList::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x105f5c10
+void TEventConfidenceEffectList::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x105f5c10 // FUNCTION: SHH360 0x825c8be0
 { f.XML_ElementList("On", m_dConfidenceEffects, INT_MAX);
 }
 
@@ -104,18 +104,18 @@ void TEventConfidenceEffectList::XML_Serialize(TXMLPropertyFormatter& f) // FUNC
 struct TXMLPropertyFormatter;
 struct TEventConfidenceEffect;
 
-// FUNCTION: SHH 0x105f5fc0 ??$XML_ElementList@UTEventConfidenceEffect@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTEventConfidenceEffect@@@@H@Z
+// FUNCTION: SHH 0x105f5fc0 ??$XML_ElementList@UTEventConfidenceEffect@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTEventConfidenceEffect@@@@H@Z // FUNCTION: SHH360 0x825c88e0
 template void TXMLPropertyTextStreamReader::XML_ElementList<TEventConfidenceEffect>(TXMLPropertyFormatter&, char const*, TArray<TEventConfidenceEffect>&, int);
-// FUNCTION: SHH 0x105f6210 ??$XML_ElementList@UTEventConfidenceEffect@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTEventConfidenceEffect@@@@H@Z
+// FUNCTION: SHH 0x105f6210 ??$XML_ElementList@UTEventConfidenceEffect@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTEventConfidenceEffect@@@@H@Z // FUNCTION: SHH360 0x825c8750
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TEventConfidenceEffect>(TXMLPropertyFormatter&, char const*, TArray<TEventConfidenceEffect>&, int);
-// FUNCTION: SHH 0x105f6350 ??$XML_ElementList@UTEventConfidenceEffect@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTEventConfidenceEffect@@@@H@Z
+// FUNCTION: SHH 0x105f6350 ??$XML_ElementList@UTEventConfidenceEffect@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTEventConfidenceEffect@@@@H@Z // STUB: SHH360 0x825c84b8
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TEventConfidenceEffect>(TXMLPropertyFormatter&, char const*, TArray<TEventConfidenceEffect>&, int);
-// FUNCTION: SHH 0x105f6520 ??$XML_ElementList@UTEventConfidenceEffect@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTEventConfidenceEffect@@@@H@Z
+// FUNCTION: SHH 0x105f6520 ??$XML_ElementList@UTEventConfidenceEffect@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTEventConfidenceEffect@@@@H@Z // FUNCTION: SHH360 0x825c83d0
 template void TXMLPropertyBinaryStreamWriter::XML_ElementList<TEventConfidenceEffect>(TXMLPropertyFormatter&, char const*, TArray<TEventConfidenceEffect>&, int);
-// FUNCTION: SHH 0x105f65b0 ?SetLength@?$TArray@UTEventConfidenceEffect@@@@QAEXHABUTEventConfidenceEffect@@@Z
+// FUNCTION: SHH 0x105f65b0 ?SetLength@?$TArray@UTEventConfidenceEffect@@@@QAEXHABUTEventConfidenceEffect@@@Z // FUNCTION: SHH360 0x825c86a8
 template void TArray<TEventConfidenceEffect>::SetLength(int, TEventConfidenceEffect const&);
-// FUNCTION: SHH 0x105f66f0 ?At@?$TArray@UTEventConfidenceEffect@@@@QAEAAUTEventConfidenceEffect@@H@Z
+// FUNCTION: SHH 0x105f66f0 ?At@?$TArray@UTEventConfidenceEffect@@@@QAEAAUTEventConfidenceEffect@@H@Z // FUNCTION: SHH360 0x825c8330
 template TEventConfidenceEffect& TArray<TEventConfidenceEffect>::At(int);
-// FUNCTION: SHH 0x105f5e50 ??$XML_ElementList@UTEventConfidenceEffect@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTEventConfidenceEffect@@@@H@Z
+// FUNCTION: SHH 0x105f5e50 ??$XML_ElementList@UTEventConfidenceEffect@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTEventConfidenceEffect@@@@H@Z // STUB: SHH360 0x825c8b40
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_ElementList<TEventConfidenceEffect>(char const*, TArray<TEventConfidenceEffect>&, int);

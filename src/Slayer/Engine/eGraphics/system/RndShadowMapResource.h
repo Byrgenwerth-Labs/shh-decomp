@@ -35,14 +35,14 @@ private: friend struct TRndShadowMapAgent; friend struct TRndShadowMapResource; 
 	void SetAtlasArea(eRndShadowMapID id, TRectangle* pAtlasArea) { m_pAtlasArea[id] = pAtlasArea; }
 	TRectangle* GetAtlasArea(eRndShadowMapID id);
 public:
-	void BorrowBuffer(eRndShadowMapID destID, TRndShadowMapCache& srcMap, eRndShadowMapID srcID) // FUNCTION: SHH 0x11136d90
+	void BorrowBuffer(eRndShadowMapID destID, TRndShadowMapCache& srcMap, eRndShadowMapID srcID) // FUNCTION: SHH 0x11136d90 // STUB: SHH360 0x82948550
 	{
 		ASSERTMSG(m_pShadowMap[destID]==NULL, "Shadowmap is already set");
 		ASSERTMSG(srcMap.m_pShadowMap[srcID], "Shadowmap source does not exist");
 		m_pShadowMap[destID] = srcMap.m_pShadowMap[srcID];
 		++m_pShadowMap[destID]->m_refCount;
 	}
-	void Init() // FUNCTION: SHH 0x11138e40
+	void Init() // FUNCTION: SHH 0x11138e40 // FUNCTION: SHH360 0x829124e8
 	{
 		m_pShadowMap[RND_SHADOWMAP_STATIC] = 0;
 		m_pShadowMap[RND_SHADOWMAP_DYNAMIC] = 0;
@@ -56,7 +56,7 @@ public:
 	TRndShadowMapCache() { Init(); }
 	void Free(const bool bDeleteTextures);
 	void CopyBuffer(eRndShadowMapID destID, eRndSurfaceUsage destUsage, TRndShadowMapCache& srcMap, eRndShadowMapID srcID, eRndSurfaceUsage srcUsage, TRectangle* pSrcArea, TRectangle* pDestArea);
-	TRndTexture* GetBuffer(eRndShadowMapID destID) // FUNCTION: SHH 0x11137b40
+	TRndTexture* GetBuffer(eRndShadowMapID destID) // FUNCTION: SHH 0x11137b40 // FUNCTION: SHH360 0x82912a40
 	{
 		if (m_pShadowMap[destID])
 		{

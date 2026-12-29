@@ -18,7 +18,7 @@ struct TRndProcGeometryVtxBank
 	{
 		TRndVertexBufferResource* m_pBuffer;
 		unsigned int m_syncFence;
-		TProcVtxBuffer() // FUNCTION: SHH 0x111223e0
+		TProcVtxBuffer() // FUNCTION: SHH 0x111223e0 // STUB: SHH360 0x8293fe40
 		{
 			m_pBuffer = 0;
 			m_syncFence = 0;
@@ -167,7 +167,7 @@ public:
 
 
 
-inline void TRndProcGeometryAgent::AddList(TRndSceneList* pList) // FUNCTION: SHH 0x111382f0
+inline void TRndProcGeometryAgent::AddList(TRndSceneList* pList) // FUNCTION: SHH 0x111382f0 // STUB: SHH360 0x829486e8
 {
 	if (pList->m_renderableList.GetHead())
 	{

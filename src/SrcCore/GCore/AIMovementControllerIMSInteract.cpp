@@ -34,17 +34,17 @@
 
 
 
-TAIMovementControllerIMSInteract::TAIMovementControllerIMSInteract() : m_fIMSInteractAngle(60.0f) // FUNCTION: SHH 0x1069f6c0
+TAIMovementControllerIMSInteract::TAIMovementControllerIMSInteract() : m_fIMSInteractAngle(60.0f) // FUNCTION: SHH 0x1069f6c0 // FUNCTION: SHH360 0x82642080
 {
 	TAIDatabaseMgr::GetInstance()->RegisterNotifyOnRefresh(this);
 }
 
-TAIMovementControllerIMSInteract::~TAIMovementControllerIMSInteract() // FUNCTION: SHH 0x1069f740
+TAIMovementControllerIMSInteract::~TAIMovementControllerIMSInteract() // FUNCTION: SHH 0x1069f740 // FUNCTION: SHH360 0x826420d8
 {
 	TAIDatabaseMgr::GetInstance()->UnRegisterNotifyOnRefresh(this);
 }
 
-bool TAIMovementControllerIMSInteract::Initialize(TAI* pAI, const TMovementControllerEntry& xmlData, TAIMovement* pMovement) // FUNCTION: SHH 0x1069f7a0
+bool TAIMovementControllerIMSInteract::Initialize(TAI* pAI, const TMovementControllerEntry& xmlData, TAIMovement* pMovement) // FUNCTION: SHH 0x1069f7a0 // FUNCTION: SHH360 0x82642120
 {
 	if (!Parent::Initialize(pAI, xmlData, pMovement))
 		return false;
@@ -61,7 +61,7 @@ bool TAIMovementControllerIMSInteract::Initialize(TAI* pAI, const TMovementContr
 
 
 
-void TAIMovementControllerIMSInteract::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x1069f7e0
+void TAIMovementControllerIMSInteract::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x1069f7e0 // FUNCTION: SHH360 0x82642188
 {
 	m_fIMSInteractAngle = MACos(m_pAI->GetAttributes()->Get_Nav_IMSInteractDotCompare()) * float(180.0 / 3.14159265358979323846);
 
@@ -75,7 +75,7 @@ void TAIMovementControllerIMSInteract::NotifyDatabaseRefreshed() // FUNCTION: SH
 
 
 
-unsigned int TAIMovementControllerIMSInteract::Evaluate(bool bControllersBypassed) // FUNCTION: SHH 0x1069f830
+unsigned int TAIMovementControllerIMSInteract::Evaluate(bool bControllersBypassed) // FUNCTION: SHH 0x1069f830 // FUNCTION: SHH360 0x82642a18
 {
 	if (TestForIMSInteract())
 	{
@@ -95,7 +95,7 @@ unsigned int TAIMovementControllerIMSInteract::Evaluate(bool bControllersBypasse
 
 
 
-bool TAIMovementControllerIMSInteract::TestForIMSInteract() // FUNCTION: SHH 0x1069f890
+bool TAIMovementControllerIMSInteract::TestForIMSInteract() // FUNCTION: SHH 0x1069f890 // STUB: SHH360 0x826424c8
 {
 	if (m_pAI->GetCharacter()->m_pInteractiveMesh)
 	{
@@ -198,7 +198,7 @@ bool TAIMovementControllerIMSInteract::TestForIMSInteract() // FUNCTION: SHH 0x1
 	return false;
 }
 
-void TAIMovementControllerIMSInteract::DebugText(TArray<TString>& text, TAI* pAI) const // FUNCTION: SHH 0x1069ff80
+void TAIMovementControllerIMSInteract::DebugText(TArray<TString>& text, TAI* pAI) const // FUNCTION: SHH 0x1069ff80 // FUNCTION: SHH360 0x82642a90
 {
 	if (pAI->m_pCharacter->m_script->IMS_IsUsingIMS(0))
 	{
@@ -208,15 +208,15 @@ void TAIMovementControllerIMSInteract::DebugText(TArray<TString>& text, TAI* pAI
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x106a0290 ??_GTAIMovementControllerIMSInteract@@UAEPAXI@Z
-// FUNCTION: SHH 0x106a02d0 ??1TInteractiveMeshInfo@@QAE@XZ
+// FUNCTION: SHH 0x106a0290 ??_GTAIMovementControllerIMSInteract@@UAEPAXI@Z // FUNCTION: SHH360 0x82642278
+// FUNCTION: SHH 0x106a02d0 ??1TInteractiveMeshInfo@@QAE@XZ // FUNCTION: SHH360 0x82642490
 
-// FUNCTION: SHH 0x106a0330 ??0?$TArray@UTInteractiveMeshEntry@@@@QAE@XZ
+// FUNCTION: SHH 0x106a0330 ??0?$TArray@UTInteractiveMeshEntry@@@@QAE@XZ // FUNCTION: SHH360 0x82642200
 template TArray<TInteractiveMeshEntry>::TArray();
-// FUNCTION: SHH 0x106a03b0 ??1?$TArray@UTInteractiveMeshEntry@@@@UAE@XZ
+// FUNCTION: SHH 0x106a03b0 ??1?$TArray@UTInteractiveMeshEntry@@@@UAE@XZ // FUNCTION: SHH360 0x826422f0
 template TArray<TInteractiveMeshEntry>::~TArray();
-// FUNCTION: SHH 0x106a04c0 ?OnHeapSwitch@?$TArray@UTInteractiveMeshEntry@@@@UAEXXZ
+// FUNCTION: SHH 0x106a04c0 ?OnHeapSwitch@?$TArray@UTInteractiveMeshEntry@@@@UAEXXZ // FUNCTION: SHH360 0x82642258
 template void TArray<TInteractiveMeshEntry>::OnHeapSwitch();
-// FUNCTION: SHH 0x106a0500 ?OnHeapReset@?$TArray@UTInteractiveMeshEntry@@@@UAEXXZ
+// FUNCTION: SHH 0x106a0500 ?OnHeapReset@?$TArray@UTInteractiveMeshEntry@@@@UAEXXZ // FUNCTION: SHH360 0x82642368
 template void TArray<TInteractiveMeshEntry>::OnHeapReset();
-// FUNCTION: SHH 0x106a05e0 ??_E?$TArray@UTInteractiveMeshEntry@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x106a05e0 ??_E?$TArray@UTInteractiveMeshEntry@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826423d0

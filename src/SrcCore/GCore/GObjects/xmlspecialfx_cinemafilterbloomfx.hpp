@@ -4,10 +4,10 @@
 #include "XMLSpecialFXObjects.h"
 #include "../../../Slayer/Engine/eGraphics/ViewportFX/RndVFXCinemaFilters.h"
 struct TCinemaFilterBloomFX : public TXMLSpecialFX /* +0x0 */ {
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10363310
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10363310 // FUNCTION: SHH360 0x82743b08
 	static const char* XML_GetName() { return "CinemaFilterBloom"; }
 
-	TCinemaFilterBloomFX() // FUNCTION: SHH 0x10363250
+	TCinemaFilterBloomFX() // FUNCTION: SHH 0x10363250 // FUNCTION: SHH360 0x827438b0
 		: TXMLSpecialFX(XML_SFX_CINEMAFILTERBLOOM),
 		  m_bloomBand1ID(2),
 		  m_bloomBand1Intensity(0.5f),
@@ -32,7 +32,7 @@ struct TCinemaFilterBloomFX : public TXMLSpecialFX /* +0x0 */ {
 	float m_bloomLuminanceThreshold; /* +0x024 */
 }; // sizeof 0x28
 
-inline void TCinemaFilterBloomFX::InitRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10363650
+inline void TCinemaFilterBloomFX::InitRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10363650 // FUNCTION: SHH360 0x82743b18
 {
 	if (m_inited)
 		return;
@@ -42,7 +42,7 @@ inline void TCinemaFilterBloomFX::InitRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0
 	pCF->Init();
 }
 
-inline void TCinemaFilterBloomFX::Release(TRndVFX* pFX) // FUNCTION: SHH 0x103637f0
+inline void TCinemaFilterBloomFX::Release(TRndVFX* pFX) // FUNCTION: SHH 0x103637f0 // FUNCTION: SHH360 0x82743bd0
 {
 	TRndVFXCinemaFilters* pCF = static_cast<TRndVFXCinemaFilters*>(pFX);
 	pCF->Release();
@@ -50,7 +50,7 @@ inline void TCinemaFilterBloomFX::Release(TRndVFX* pFX) // FUNCTION: SHH 0x10363
 
 #include "StdMem_Track.h"
 
-inline TXMLSpecialFX* TCinemaFilterBloomFX::CreateCopy() // FUNCTION: SHH 0x10363a60
+inline TXMLSpecialFX* TCinemaFilterBloomFX::CreateCopy() // FUNCTION: SHH 0x10363a60 // FUNCTION: SHH360 0x82748f58
 {
 	Mem_PushCategory("XML SFXManager Data", MEMORYGROUP_FX_UI);
 	TCinemaFilterBloomFX* pNewFx = new TCinemaFilterBloomFX;
@@ -59,7 +59,7 @@ inline TXMLSpecialFX* TCinemaFilterBloomFX::CreateCopy() // FUNCTION: SHH 0x1036
 	return pNewFx;
 }
 
-inline void TCinemaFilterBloomFX::SetRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10363690
+inline void TCinemaFilterBloomFX::SetRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10363690 // FUNCTION: SHH360 0x82743b38
 {
 	TRndVFXCinemaFilters* pCF = static_cast<TRndVFXCinemaFilters*>(pFX);
 	pCF->SetBloomBand1(m_bloomBand1ID, m_bloomBand1Intensity);
@@ -68,7 +68,7 @@ inline void TCinemaFilterBloomFX::SetRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x
 	pCF->SetActiveBloom(m_enable);
 }
 
-inline bool TCinemaFilterBloomFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio) // FUNCTION: SHH 0x10363820
+inline bool TCinemaFilterBloomFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio) // FUNCTION: SHH 0x10363820 // STUB: SHH360 0x82743be8
 {
 	if (MixRatio > 1.0)
 	{
@@ -88,7 +88,7 @@ inline bool TCinemaFilterBloomFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXM
 	return true;
 }
 
-inline void TCinemaFilterBloomFX::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10363330
+inline void TCinemaFilterBloomFX::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10363330 // FUNCTION: SHH360 0x827598c0
 {
 	TXMLSpecialFX::XML_Serialize(f);
 
@@ -120,7 +120,7 @@ inline void TCinemaFilterBloomFX::XML_Serialize(TXMLPropertyFormatter& f) // FUN
 		m_bloomLuminanceThreshold = 100.0f;
 }
 
-inline void TCinemaFilterBloomFX::Dbg_Serialize(TDbgXmlPropertyReader& f) // FUNCTION: SHH 0x10363550
+inline void TCinemaFilterBloomFX::Dbg_Serialize(TDbgXmlPropertyReader& f) // FUNCTION: SHH 0x10363550 // FUNCTION: SHH360 0x82748e60
 {
 	TXMLSpecialFX::Dbg_Serialize(f);
 
@@ -131,7 +131,7 @@ inline void TCinemaFilterBloomFX::Dbg_Serialize(TDbgXmlPropertyReader& f) // FUN
 	f.XML_Attr("BloomLuminanceThreshold", m_bloomLuminanceThreshold);
 }
 
-inline TXMLSpecialFX& TCinemaFilterBloomFX::operator=(const TXMLSpecialFX& otherEffect) // FUNCTION: SHH 0x10363b30
+inline TXMLSpecialFX& TCinemaFilterBloomFX::operator=(const TXMLSpecialFX& otherEffect) // FUNCTION: SHH 0x10363b30 // FUNCTION: SHH360 0x82751c80
 {
 	AssertType(otherEffect.GetType());
 	TXMLSpecialFX::operator=(otherEffect);

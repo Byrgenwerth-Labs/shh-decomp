@@ -29,7 +29,7 @@ TInGameSequenceEditor* TInGameSequenceEditor::ms_pInstance;
 
 
 
-TInGameSequenceEditor::TInGameSequenceEditor() // FUNCTION: SHH 0x10853fc0
+TInGameSequenceEditor::TInGameSequenceEditor() // FUNCTION: SHH 0x10853fc0 // STUB: SHH360 0x82781228
 	: m_pSelectedCharacter(NULL)
 	, m_eState(PREINIT_STATE)
 	, m_pCreateEventGroup(NULL)
@@ -190,7 +190,7 @@ TInGameSequenceEditor::TInGameSequenceEditor() // FUNCTION: SHH 0x10853fc0
 
 }
 
-TInGameSequenceEditor::~TInGameSequenceEditor() // FUNCTION: SHH 0x10856a10 // Verify the console-owned window removals and member unwind sequence.
+TInGameSequenceEditor::~TInGameSequenceEditor() // FUNCTION: SHH 0x10856a10 // Verify the console-owned window removals and member unwind sequence. // STUB: SHH360 0x8277e778
 {
 	IStandard->base.pIF->lpConsole->RemoveDebugDisplayAndFreeMemoryAndFreeMemory(m_pCharacterSelectedGroup);
 	IStandard->base.pIF->lpConsole->RemoveDebugDisplayAndFreeMemoryAndFreeMemory(m_pSequenceSelectedGroup);
@@ -201,7 +201,7 @@ TInGameSequenceEditor::~TInGameSequenceEditor() // FUNCTION: SHH 0x10856a10 // V
 	IStandard->base.pIF->lpConsole->RemoveDebugDisplayAndFreeMemoryAndFreeMemory(m_pCreateLoadEventGroup);
 }
 
-bool TInGameSequenceEditor::Init() // FUNCTION: SHH 0x10856d00
+bool TInGameSequenceEditor::Init() // FUNCTION: SHH 0x10856d00 // STUB: SHH360 0x827883b8
 {
 	ASSERT(m_eState == PREINIT_STATE);
 	if (!TInteractiveConsoleDebugDisplay::Init())
@@ -277,7 +277,7 @@ bool TInGameSequenceEditor::Init() // FUNCTION: SHH 0x10856d00
 
 
 
-void TInGameSequenceEditor::DrawDebugInfo(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x10857920
+void TInGameSequenceEditor::DrawDebugInfo(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x10857920 // STUB: SHH360 0x82784ef8
 {
 
 	m_bIgnoreEvents = false;
@@ -818,7 +818,7 @@ void TInGameSequenceEditor::DrawDebugInfo(const TRectangle& rectangle, const TVe
 
 
 
-bool TInGameSequenceEditor::SetVariableStateCharacterSelect() // FUNCTION: SHH 0x1085aff0
+bool TInGameSequenceEditor::SetVariableStateCharacterSelect() // FUNCTION: SHH 0x1085aff0 // STUB: SHH360 0x82779868
 {
 	if (m_pSelectedCharacter)
 	{
@@ -839,7 +839,7 @@ bool TInGameSequenceEditor::SetVariableStateCharacterSelect() // FUNCTION: SHH 0
 	return true;
 }
 
-bool TInGameSequenceEditor::SetVariableStateCharacterSelected() // FUNCTION: SHH 0x1085b380
+bool TInGameSequenceEditor::SetVariableStateCharacterSelected() // FUNCTION: SHH 0x1085b380 // STUB: SHH360 0x8277c738
 {
 	GetSelectedCharacter()->m_script->ExecuteTransition(GetSelectedCharacter()->m_script->GetDefaultSequence(), 0, 0, 0, 6, 0.0f, false, true);
 	GetSelectedCharacter()->m_script->SetEditorTick(true);
@@ -875,7 +875,7 @@ bool TInGameSequenceEditor::SetVariableStateCharacterSelected() // FUNCTION: SHH
 	return true;
 }
 
-bool TInGameSequenceEditor::SetVariableStateSequenceSelected() // FUNCTION: SHH 0x1085b890
+bool TInGameSequenceEditor::SetVariableStateSequenceSelected() // FUNCTION: SHH 0x1085b890 // STUB: SHH360 0x827838d8
 {
 	const char* szSeqName = GetCharacterSelectedGroup()->GetSequenceName();
 	if (!szSeqName)
@@ -907,7 +907,7 @@ bool TInGameSequenceEditor::SetVariableStateSequenceSelected() // FUNCTION: SHH 
 		return false;
 }
 
-void TInGameSequenceEditor::CreateError(const TString& errorString, bool fatalError) // FUNCTION: SHH 0x1085bd60
+void TInGameSequenceEditor::CreateError(const TString& errorString, bool fatalError) // FUNCTION: SHH 0x1085bd60 // STUB: SHH360 0x82786700
 {
 	ChangeState(ERROR_STATE);
 	if (fatalError)
@@ -921,7 +921,7 @@ void TInGameSequenceEditor::CreateError(const TString& errorString, bool fatalEr
 	SetInputHasBeenUsed(true);
 }
 
-void TInGameSequenceEditor::Show() // FUNCTION: SHH 0x1085be40
+void TInGameSequenceEditor::Show() // FUNCTION: SHH 0x1085be40 // STUB: SHH360 0x82786790
 {
 	TInteractiveConsoleDebugDisplay::Show();
 	AlterWindowVisibility(true, GetAllEventsGroup());
@@ -941,7 +941,7 @@ void TInGameSequenceEditor::Show() // FUNCTION: SHH 0x1085be40
 		pCameraManager->Debug_SetCameraMode(1);
 }
 
-void TInGameSequenceEditor::Hide() // FUNCTION: SHH 0x1085c010
+void TInGameSequenceEditor::Hide() // FUNCTION: SHH 0x1085c010 // STUB: SHH360 0x82787f10
 {
 	TInteractiveConsoleDebugDisplay::Hide();
 	ChangeState(STARTUP_STATE);
@@ -961,7 +961,7 @@ void TInGameSequenceEditor::Hide() // FUNCTION: SHH 0x1085c010
 
 
 
-void TInGameSequenceEditor::GetListOfNearCharactersAndHighlightSelected() // FUNCTION: SHH 0x1085c2a0
+void TInGameSequenceEditor::GetListOfNearCharactersAndHighlightSelected() // FUNCTION: SHH 0x1085c2a0 // STUB: SHH360 0x8277da78
 {
 	if (m_pMainGroup->GetNumberOfElements() > 0)
 	{
@@ -1026,7 +1026,7 @@ void TInGameSequenceEditor::GetListOfNearCharactersAndHighlightSelected() // FUN
 	TRGBA color(0.5f, 1.0f, 0.0f, 0.0f);
 	TRnd3DPrim::Cylinder(m_pSelectedCharacter->Mtx_GetWorld(), m_pSelectedCharacter->GetPrimaryBoundRadius(), m_pSelectedCharacter->GetPrimaryBoundHeight(), color, 6, 6, false, false, -1);
 }
-TInGameSequenceEditor* TInGameSequenceEditor::Instance() // FUNCTION: SHH 0x1085c890 // Verify the aligned allocation, constructor call and singleton assignment.
+TInGameSequenceEditor* TInGameSequenceEditor::Instance() // FUNCTION: SHH 0x1085c890 // Verify the aligned allocation, constructor call and singleton assignment. // STUB: SHH360 0x82782ad0
 {
 	if (!ms_pInstance)
 		ms_pInstance = new TInGameSequenceEditor;
@@ -1035,7 +1035,7 @@ TInGameSequenceEditor* TInGameSequenceEditor::Instance() // FUNCTION: SHH 0x1085
 }
 
 
-void TInGameSequenceEditor::Cleanup() // FUNCTION: SHH 0x1085c920
+void TInGameSequenceEditor::Cleanup() // FUNCTION: SHH 0x1085c920 // STUB: SHH360 0x82776eb8
 {
 	if (ms_pInstance)
 	{
@@ -1044,7 +1044,7 @@ void TInGameSequenceEditor::Cleanup() // FUNCTION: SHH 0x1085c920
 	}
 }
 
-void TInGameSequenceEditor::ReadInUserOptions(bool bResetToDefaults) // FUNCTION: SHH 0x1085c960
+void TInGameSequenceEditor::ReadInUserOptions(bool bResetToDefaults) // FUNCTION: SHH 0x1085c960 // STUB: SHH360 0x82788180
 {
 	TInGameSequenceEditorXMLUserOptions options;
 	TFileName fileName("SeqEdOpts.xml");
@@ -1070,7 +1070,7 @@ void TInGameSequenceEditor::ReadInUserOptions(bool bResetToDefaults) // FUNCTION
 	m_initialCameraOffset = options.m_initialCameraOffset;
 }
 
-void TInGameSequenceEditor::WriteOutUserOptions() // FUNCTION: SHH 0x1085cd80
+void TInGameSequenceEditor::WriteOutUserOptions() // FUNCTION: SHH 0x1085cd80 // STUB: SHH360 0x82786ab8
 {
 	TInGameSequenceEditorXMLUserOptions options;
 	TFileName fileName("SeqEdOpts.xml");
@@ -1098,7 +1098,7 @@ void TInGameSequenceEditor::WriteOutUserOptions() // FUNCTION: SHH 0x1085cd80
 
 
 
-void TInGameSequenceEditor::ChangeState(EInGameSequenceEditorStates eNewState) // FUNCTION: SHH 0x1085d160
+void TInGameSequenceEditor::ChangeState(EInGameSequenceEditorStates eNewState) // FUNCTION: SHH 0x1085d160 // STUB: SHH360 0x82783bb0
 {
 	if ((m_eState != PREINIT_STATE && eNewState == STARTUP_STATE) || eNewState == ERROR_STATE)
 	{
@@ -1295,7 +1295,7 @@ void TInGameSequenceEditor::ChangeState(EInGameSequenceEditorStates eNewState) /
 		break;
 	}
 }
-void TInGameSequenceEditor::ChangeWindowState(bool bAvtive, TInteractiveConsoleDebugDisplay* pDisplay, bool bForWindowPositioning) // FUNCTION: SHH 0x1085e160
+void TInGameSequenceEditor::ChangeWindowState(bool bAvtive, TInteractiveConsoleDebugDisplay* pDisplay, bool bForWindowPositioning) // FUNCTION: SHH 0x1085e160 // STUB: SHH360 0x82776f18
 {
 	pDisplay->SetFocus(bAvtive);
 	if (bForWindowPositioning)
@@ -1321,7 +1321,7 @@ void TInGameSequenceEditor::ChangeWindowState(bool bAvtive, TInteractiveConsoleD
 	}
 }
 
-void TInGameSequenceEditor::AlterWindowVisibility(bool bVisible, TInteractiveConsoleDebugDisplay* pDisplay) // FUNCTION: SHH 0x1085e220
+void TInGameSequenceEditor::AlterWindowVisibility(bool bVisible, TInteractiveConsoleDebugDisplay* pDisplay) // FUNCTION: SHH 0x1085e220 // STUB: SHH360 0x82776fe0
 {
 	static_cast<TConsoleWindow*>(pDisplay->m_hDbgWnd)->SetVisible(bVisible);
 }
@@ -1329,7 +1329,7 @@ void TInGameSequenceEditor::AlterWindowVisibility(bool bVisible, TInteractiveCon
 
 
 
-void TInGameSequenceEditor::PositionWindowByDelta(const TVector2& delta) // FUNCTION: SHH 0x1085e240
+void TInGameSequenceEditor::PositionWindowByDelta(const TVector2& delta) // FUNCTION: SHH 0x1085e240 // STUB: SHH360 0x82777000
 {
 	switch (m_ePositioningWindow)
 	{
@@ -1393,12 +1393,12 @@ void TInGameSequenceEditor::PositionWindowByDelta(const TVector2& delta) // FUNC
 	}
 }
 
-void TInGameSequenceEditor::MoveSelectedEvents(int frameDelta) // FUNCTION: SHH 0x1085e9f0
+void TInGameSequenceEditor::MoveSelectedEvents(int frameDelta) // FUNCTION: SHH 0x1085e9f0 // STUB: SHH360 0x8277cad0
 {
 	m_timeScrubber.MoveSelectedEvents(frameDelta);
 }
 
-void TInGameSequenceEditor::ExecuteConsoleCommand() // FUNCTION: SHH 0x1085ea10
+void TInGameSequenceEditor::ExecuteConsoleCommand() // FUNCTION: SHH 0x1085ea10 // STUB: SHH360 0x82784418
 {
 	if (!GetVisible())
 		AlterWindowVisibility(true, this);
@@ -1408,12 +1408,12 @@ void TInGameSequenceEditor::ExecuteConsoleCommand() // FUNCTION: SHH 0x1085ea10
 	IStandard->base.pIF->lpConsole->SetActive(false, false);
 }
 
-bool TInGameSequenceEditor::GetVisible() // FUNCTION: SHH 0x1085ea70
+bool TInGameSequenceEditor::GetVisible() // FUNCTION: SHH 0x1085ea70 // STUB: SHH360 0x827772d0
 {
 	return static_cast<TConsoleWindow*>(m_hDbgWnd)->GetVisible();
 }
 
-bool TInGameSequenceEditor::SetVariableStateFinalOutput() // FUNCTION: SHH 0x1085ea90
+bool TInGameSequenceEditor::SetVariableStateFinalOutput() // FUNCTION: SHH 0x1085ea90 // STUB: SHH360 0x8277def0
 {
 	SetVariableStateCharacterSelect();
 	TArray<TString> dFileNames;
@@ -1441,7 +1441,7 @@ bool TInGameSequenceEditor::SetVariableStateFinalOutput() // FUNCTION: SHH 0x108
 
 
 
-bool TInGameSequenceEditor::SetSelectRefID() // FUNCTION: SHH 0x1085eda0 // Verify the inline group accessors and the editor state transition.
+bool TInGameSequenceEditor::SetSelectRefID() // FUNCTION: SHH 0x1085eda0 // Verify the inline group accessors and the editor state transition. // STUB: SHH360 0x827772e8
 {
 	AlterWindowVisibility(true, GetSoundListGroup());
 	m_bReturnToEditAllSequences = m_eState == EDITALLSEUQENCESSTATE;
@@ -1450,14 +1450,14 @@ bool TInGameSequenceEditor::SetSelectRefID() // FUNCTION: SHH 0x1085eda0 // Veri
 	return true;
 }
 
-bool TInGameSequenceEditor::SetSelectSoundName() // FUNCTION: SHH 0x1085eec0 // Verify both expansions of the sound-list group accessor.
+bool TInGameSequenceEditor::SetSelectSoundName() // FUNCTION: SHH 0x1085eec0 // Verify both expansions of the sound-list group accessor. // STUB: SHH360 0x827773b8
 {
 	AlterWindowVisibility(true, GetSoundListGroup());
 	GetSoundListGroup()->m_bSelectSound = true;
 	return true;
 }
 
-const TString& TInGameSequenceEditor::GetRefID() // FUNCTION: SHH 0x1085ef70 // Verify the group accessor expansions and return to the events window.
+const TString& TInGameSequenceEditor::GetRefID() // FUNCTION: SHH 0x1085ef70 // Verify the group accessor expansions and return to the events window. // STUB: SHH360 0x82777448
 {
 	AlterWindowVisibility(false, GetSoundListGroup());
 	if (m_bReturnToEditAllSequences)
@@ -1467,23 +1467,23 @@ const TString& TInGameSequenceEditor::GetRefID() // FUNCTION: SHH 0x1085ef70 // 
 	return GetSoundListGroup()->m_selectedRefID;
 }
 
-const TString& TInGameSequenceEditor::GetSoundName() // FUNCTION: SHH 0x1085f080 // Verify both expansions of the sound-list group accessor.
+const TString& TInGameSequenceEditor::GetSoundName() // FUNCTION: SHH 0x1085f080 // Verify both expansions of the sound-list group accessor. // STUB: SHH360 0x82777508
 {
 	AlterWindowVisibility(false, GetSoundListGroup());
 	return GetSoundListGroup()->m_selectedSound;
 }
 
-bool TInGameSequenceEditor::SelectionDone() // FUNCTION: SHH 0x1085f130 // Verify the expanded sound selection predicate and exit command order.
+bool TInGameSequenceEditor::SelectionDone() // FUNCTION: SHH 0x1085f130 // Verify the expanded sound selection predicate and exit command order. // STUB: SHH360 0x82777590
 {
 	return GetSoundListGroup()->SelectionDone() || m_exitCommand.On(true);
 }
 
-const scripting::TScriptCharacter* TInGameSequenceEditor::GetSelectedCharacterScriptCharacter() // FUNCTION: SHH 0x1085f1e0
+const scripting::TScriptCharacter* TInGameSequenceEditor::GetSelectedCharacterScriptCharacter() // FUNCTION: SHH 0x1085f1e0 // STUB: SHH360 0x82777630
 {
 	return GetSelectedCharacter()->m_script;
 }
 
-void TInGameSequenceEditor::DeleteSelectedEvents() // FUNCTION: SHH 0x1085f240
+void TInGameSequenceEditor::DeleteSelectedEvents() // FUNCTION: SHH 0x1085f240 // STUB: SHH360 0x827844c0
 {
 	const char* szSeqName = GetSequenceSelectedGroup()->GetSequence()->GetName();
 	for (int i = GetSelectedCharacter()->m_eventManagers.Length() - 1; i >= 0; --i)
@@ -1522,14 +1522,14 @@ void TInGameSequenceEditor::DeleteSelectedEvents() // FUNCTION: SHH 0x1085f240
 
 
 
-TInGameEditEventsGroup::TInGameEditEventsGroup(TInGameSequenceEditor* pMasterDisplay) : TInGameSequenceEditorBaseGroup(pMasterDisplay) // FUNCTION: SHH 0x1085f6b0
+TInGameEditEventsGroup::TInGameEditEventsGroup(TInGameSequenceEditor* pMasterDisplay) : TInGameSequenceEditorBaseGroup(pMasterDisplay) // FUNCTION: SHH 0x1085f6b0 // STUB: SHH360 0x8277fa90
 {
 	m_toggleCommand.SetMasterDisplay(this);
 	m_toggleCommand.AddCommand(DIK_RETURN);
 	m_toggleCommand.AddCommand(DIK_NUMPADENTER);
 }
 
-bool TInGameEditEventsGroup::Init() // FUNCTION: SHH 0x1085f7a0
+bool TInGameEditEventsGroup::Init() // FUNCTION: SHH 0x1085f7a0 // STUB: SHH360 0x8277cad8
 {
 	if (!TInteractiveConsoleDebugDisplay::Init())
 		return false;
@@ -1539,12 +1539,12 @@ bool TInGameEditEventsGroup::Init() // FUNCTION: SHH 0x1085f7a0
 
 
 
-bool TInGameEditEventsGroup::StartUp() // FUNCTION: SHH 0x1085f7e0
+bool TInGameEditEventsGroup::StartUp() // FUNCTION: SHH 0x1085f7e0 // STUB: SHH360 0x82777688
 {
 	return true;
 }
 
-void TInGameEditEventsGroup::ExtractSelectedEvents(const TTimeScrubber& timeScrubber) // FUNCTION: SHH 0x1085f7f0
+void TInGameEditEventsGroup::ExtractSelectedEvents(const TTimeScrubber& timeScrubber) // FUNCTION: SHH 0x1085f7f0 // STUB: SHH360 0x827831d8
 {
 	m_pMainGroup->DeleteAllElements();
 	for (int i = timeScrubber.m_dpSelectedSequenceEvents.Length() - 1; i >= 0; --i)
@@ -1557,7 +1557,7 @@ void TInGameEditEventsGroup::ExtractSelectedEvents(const TTimeScrubber& timeScru
 	m_pMainGroup->SortElements(TInGameSequenceEditorEventElement::SortElementsByTick);
 }
 
-void TInGameEditEventsGroup::ExtractEvents(const TTimeScrubber& timeScrubber) // FUNCTION: SHH 0x1085f920
+void TInGameEditEventsGroup::ExtractEvents(const TTimeScrubber& timeScrubber) // FUNCTION: SHH 0x1085f920 // STUB: SHH360 0x82783390
 {
 	m_pMainGroup->DeleteAllElements();
 	for (int i = timeScrubber.m_dpSequenceEvents.Length() - 1; i >= 0; --i)
@@ -1570,7 +1570,7 @@ void TInGameEditEventsGroup::ExtractEvents(const TTimeScrubber& timeScrubber) //
 	m_pMainGroup->SortElements(TInGameSequenceEditorEventElement::SortElementsByTick);
 }
 
-void TInGameEditEventsGroup::DrawDebugInfo(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x1085fa50
+void TInGameEditEventsGroup::DrawDebugInfo(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x1085fa50 // STUB: SHH360 0x82777690
 {
 	TInteractiveConsoleDebugDisplay::DrawDebugInfo(rectangle, textExtent);
 }
@@ -1581,7 +1581,7 @@ void TInGameEditEventsGroup::DrawDebugInfo(const TRectangle& rectangle, const TV
 
 
 
-bool TInGameEditEventsGroup::Editing() // FUNCTION: SHH 0x1085fa70
+bool TInGameEditEventsGroup::Editing() // FUNCTION: SHH 0x1085fa70 // STUB: SHH360 0x8277a860
 {
 	TI_C_D_D_Element* pFocus = m_pMainGroup->GetFocusElement();
 	if (pFocus)
@@ -1599,12 +1599,12 @@ bool TInGameEditEventsGroup::Editing() // FUNCTION: SHH 0x1085fa70
 }
 
 
-TInGameCharacterSelectedGroup::TInGameCharacterSelectedGroup(TInGameSequenceEditor* pMasterDisplay) : TInGameSequenceEditorBaseGroup(pMasterDisplay) // FUNCTION: SHH 0x1085fb10
+TInGameCharacterSelectedGroup::TInGameCharacterSelectedGroup(TInGameSequenceEditor* pMasterDisplay) : TInGameSequenceEditorBaseGroup(pMasterDisplay) // FUNCTION: SHH 0x1085fb10 // STUB: SHH360 0x82779a88
 {
 }
 
 
-bool TInGameCharacterSelectedGroup::Init() // FUNCTION: SHH 0x1085fb40
+bool TInGameCharacterSelectedGroup::Init() // FUNCTION: SHH 0x1085fb40 // STUB: SHH360 0x82777698
 {
 	if (!TInteractiveConsoleDebugDisplay::Init())
 		return false;
@@ -1614,7 +1614,7 @@ bool TInGameCharacterSelectedGroup::Init() // FUNCTION: SHH 0x1085fb40
 
 
 
-bool TInGameCharacterSelectedGroup::StartUp() // FUNCTION: SHH 0x1085fb80
+bool TInGameCharacterSelectedGroup::StartUp() // FUNCTION: SHH 0x1085fb80 // STUB: SHH360 0x8277a948
 {
 	m_pMainGroup->DeleteAllElements();
 	const TArray<scripting::TSequenceMapping>& dSequences = GetSelectedCharacterScriptCharacter()->GetMySequences();
@@ -1634,7 +1634,7 @@ bool TInGameCharacterSelectedGroup::StartUp() // FUNCTION: SHH 0x1085fb80
 	return true;
 }
 
-const char* TInGameCharacterSelectedGroup::GetSequenceName() // FUNCTION: SHH 0x1085fd00
+const char* TInGameCharacterSelectedGroup::GetSequenceName() // FUNCTION: SHH 0x1085fd00 // STUB: SHH360 0x82779d00
 {
 	if (!m_pMainGroup->GetNumberOfElements())
 	{
@@ -1653,7 +1653,7 @@ const char* TInGameCharacterSelectedGroup::GetSequenceName() // FUNCTION: SHH 0x
 	}
 }
 
-void TInGameCharacterSelectedGroup::DrawDebugInfo(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x1085fdf0 // Verify the draw-text guard.
+void TInGameCharacterSelectedGroup::DrawDebugInfo(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x1085fdf0 // Verify the draw-text guard. // STUB: SHH360 0x82777700
 {
 	if (GetDrawText())
 		TInteractiveConsoleDebugDisplay::DrawDebugInfo(rectangle, textExtent);
@@ -1662,17 +1662,17 @@ void TInGameCharacterSelectedGroup::DrawDebugInfo(const TRectangle& rectangle, c
 
 
 
-TInGameSequenceSelectedGroup::TInGameSequenceSelectedGroup(TInGameSequenceEditor* pMasterDisplay) : TInGameSequenceEditorBaseGroup(pMasterDisplay), m_sequence(0), m_bLoopAnim(true) // FUNCTION: SHH 0x1085fe30
+TInGameSequenceSelectedGroup::TInGameSequenceSelectedGroup(TInGameSequenceEditor* pMasterDisplay) : TInGameSequenceEditorBaseGroup(pMasterDisplay), m_sequence(0), m_bLoopAnim(true) // FUNCTION: SHH 0x1085fe30 // STUB: SHH360 0x82779e00
 {
 }
 
 
-TInGameSequenceSelectedGroup::~TInGameSequenceSelectedGroup() // FUNCTION: SHH 0x1085fe70
+TInGameSequenceSelectedGroup::~TInGameSequenceSelectedGroup() // FUNCTION: SHH 0x1085fe70 // STUB: SHH360 0x82777718
 {
 }
 
 
-bool TInGameSequenceSelectedGroup::Init() // FUNCTION: SHH 0x1085fed0
+bool TInGameSequenceSelectedGroup::Init() // FUNCTION: SHH 0x1085fed0 // STUB: SHH360 0x82777760
 {
 	if (!TInteractiveConsoleDebugDisplay::Init())
 		return false;
@@ -1682,13 +1682,13 @@ bool TInGameSequenceSelectedGroup::Init() // FUNCTION: SHH 0x1085fed0
 }
 
 
-bool TInGameSequenceSelectedGroup::StartUp() // FUNCTION: SHH 0x1085fef0
+bool TInGameSequenceSelectedGroup::StartUp() // FUNCTION: SHH 0x1085fef0 // STUB: SHH360 0x8277a040
 {
 	GetDataFromSequence();
 	return true;
 }
 
-void TInGameSequenceSelectedGroup::DrawDebugInfo(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x1085ff10
+void TInGameSequenceSelectedGroup::DrawDebugInfo(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x1085ff10 // STUB: SHH360 0x82782b38
 {
 	if (!GetDrawText())
 		return;
@@ -1705,14 +1705,14 @@ void TInGameSequenceSelectedGroup::DrawDebugInfo(const TRectangle& rectangle, co
 	m_sequence->SetLooping(m_bLoopAnim);
 }
 
-void TInGameSequenceSelectedGroup::GetDataFromSequence() // FUNCTION: SHH 0x10860000
+void TInGameSequenceSelectedGroup::GetDataFromSequence() // FUNCTION: SHH 0x10860000 // STUB: SHH360 0x82777790
 {
 	ASSERT(m_sequence);
 }
 
 
 
-void TInGameSequenceSelectedGroup::Hide() // FUNCTION: SHH 0x10860040
+void TInGameSequenceSelectedGroup::Hide() // FUNCTION: SHH 0x10860040 // STUB: SHH360 0x827777b8
 {
 	TInteractiveConsoleDebugDisplay::Hide();
 	m_sequence = 0;
@@ -1720,12 +1720,12 @@ void TInGameSequenceSelectedGroup::Hide() // FUNCTION: SHH 0x10860040
 
 
 
-TTimeScrubber::TTimeScrubber() : m_extents(0.0f, 0.0f), m_numberOfFrames(0), m_startFrame(0), m_endFrame(0), m_currentFrame(0), m_currentStartOfRender(0), m_bEventSorted(false), m_bFocus(false), m_tickIncrement(10.0f), m_position(0.0f, 0.0f), m_backgroundColor(255, 255, 255, 255), m_cursorColor(125, 0, 0, 255), m_tickMarkColor(255, 255, 0, 0), m_markerColor(125, 255, 0, 255) // FUNCTION: SHH 0x10860060
+TTimeScrubber::TTimeScrubber() : m_extents(0.0f, 0.0f), m_numberOfFrames(0), m_startFrame(0), m_endFrame(0), m_currentFrame(0), m_currentStartOfRender(0), m_bEventSorted(false), m_bFocus(false), m_tickIncrement(10.0f), m_position(0.0f, 0.0f), m_backgroundColor(255, 255, 255, 255), m_cursorColor(125, 0, 0, 255), m_tickMarkColor(255, 255, 0, 0), m_markerColor(125, 255, 0, 255) // FUNCTION: SHH 0x10860060 // STUB: SHH360 0x8277cb40
 {
 }
 
 
-TTimeScrubber::TTimeScrubber(TTimeScrubber& otr) // FUNCTION: SHH 0x10860210
+TTimeScrubber::TTimeScrubber(TTimeScrubber& otr) // FUNCTION: SHH 0x10860210 // STUB: SHH360 0x8277eb40
 {
 
 	for (int i = otr.m_dpSequenceEvents.Length() - 1; i >= 0; --i)
@@ -1755,12 +1755,12 @@ TTimeScrubber::TTimeScrubber(TTimeScrubber& otr) // FUNCTION: SHH 0x10860210
 	otr.Reset();
 }
 
-TTimeScrubber::~TTimeScrubber() // FUNCTION: SHH 0x108603e0
+TTimeScrubber::~TTimeScrubber() // FUNCTION: SHH 0x108603e0 // STUB: SHH360 0x8277e1f8
 {
 	Reset();
 }
 
-void TTimeScrubber::ResetEvents() // FUNCTION: SHH 0x10860460 // Verify event ownership, array reset order, and frame defaults.
+void TTimeScrubber::ResetEvents() // FUNCTION: SHH 0x10860460 // Verify event ownership, array reset order, and frame defaults. // STUB: SHH360 0x8277cc80
 {
 	for (int i = m_dpSequenceEvents.Length() - 1; i >= 0; --i)
 		delete m_dpSequenceEvents[i];
@@ -1777,7 +1777,7 @@ void TTimeScrubber::ResetEvents() // FUNCTION: SHH 0x10860460 // Verify event ow
 
 
 
-void TTimeScrubber::Reset() // FUNCTION: SHH 0x10860520
+void TTimeScrubber::Reset() // FUNCTION: SHH 0x10860520 // STUB: SHH360 0x8277cdd0
 {
 	ResetEvents();
 	m_extents.Set(0.0f, 0.0f);
@@ -1788,7 +1788,7 @@ void TTimeScrubber::Reset() // FUNCTION: SHH 0x10860520
 	m_tickIncrement = 10.0f;
 }
 
-TTimeScrubberSequenceEventBase* TTimeScrubber::CreateTimeScrubberEventFromCharEventNode(TCharEvent_Sequence* pParent, TCharEvent_TickEvent* pEvent) // FUNCTION: SHH 0x108605f0
+TTimeScrubberSequenceEventBase* TTimeScrubber::CreateTimeScrubberEventFromCharEventNode(TCharEvent_Sequence* pParent, TCharEvent_TickEvent* pEvent) // FUNCTION: SHH 0x108605f0 // STUB: SHH360 0x8277ab08
 {
 	TCharEvent_PlaySound* pPlaySoundEvent = rtti_cast<TCharEvent_PlaySound>(pEvent);
 	if (pPlaySoundEvent)
@@ -1803,7 +1803,7 @@ TTimeScrubberSequenceEventBase* TTimeScrubber::CreateTimeScrubberEventFromCharEv
 	return 0;
 }
 
-void TTimeScrubber::AddSequenceEvent(TCharEvent_Sequence* pParent, TCharEvent_TickEvent* pEvent) // FUNCTION: SHH 0x108606f0
+void TTimeScrubber::AddSequenceEvent(TCharEvent_Sequence* pParent, TCharEvent_TickEvent* pEvent) // FUNCTION: SHH 0x108606f0 // STUB: SHH360 0x8277ee78
 {
 	TTimeScrubberSequenceEventBase* pNewEvent = CreateTimeScrubberEventFromCharEventNode(pParent, pEvent);
 	if (pNewEvent)
@@ -1814,7 +1814,7 @@ void TTimeScrubber::AddSequenceEvent(TCharEvent_Sequence* pParent, TCharEvent_Ti
 }
 
 
-void TTimeScrubber::Tick() // FUNCTION: SHH 0x10860740
+void TTimeScrubber::Tick() // FUNCTION: SHH 0x10860740 // STUB: SHH360 0x8277ce70
 {
 	SortEvents();
 
@@ -1825,7 +1825,7 @@ void TTimeScrubber::Tick() // FUNCTION: SHH 0x10860740
 	RenderCursor();
 }
 
-void TTimeScrubber::RenderScrubber() // FUNCTION: SHH 0x108607a0
+void TTimeScrubber::RenderScrubber() // FUNCTION: SHH 0x108607a0 // STUB: SHH360 0x8277a088
 {
 	TRectangle rect(m_position.x, m_position.y, m_extents.x, m_extents.y);
 	TRnd2DPrim::Rectangle(rect, true, m_backgroundColor, true, 10.0f, false, TRndScene::GetDefaultScreenFXListID());
@@ -1851,7 +1851,7 @@ void TTimeScrubber::RenderScrubber() // FUNCTION: SHH 0x108607a0
 	}
 }
 
-void TTimeScrubber::RenderEvents() // FUNCTION: SHH 0x10860b50
+void TTimeScrubber::RenderEvents() // FUNCTION: SHH 0x10860b50 // STUB: SHH360 0x8277ac68
 {
 	int endFrame = Ceil((float)((double)m_extents.x / (double)m_tickIncrement)) + m_currentStartOfRender;
 	int i;
@@ -1892,7 +1892,7 @@ void TTimeScrubber::RenderEvents() // FUNCTION: SHH 0x10860b50
 
 
 
-void TTimeScrubber::RenderCursor() // FUNCTION: SHH 0x10860fc0
+void TTimeScrubber::RenderCursor() // FUNCTION: SHH 0x10860fc0 // STUB: SHH360 0x827777f0
 {
 	if (m_currentFrame < 0)
 		return;
@@ -1902,7 +1902,7 @@ void TTimeScrubber::RenderCursor() // FUNCTION: SHH 0x10860fc0
 	TRnd2DPrim::Rectangle(rect, true, m_cursorColor, true, 4.0f, false, TRndScene::GetDefaultScreenFXListID());
 }
 
-void TTimeScrubber::UpdateSizeVars() // FUNCTION: SHH 0x108610b0
+void TTimeScrubber::UpdateSizeVars() // FUNCTION: SHH 0x108610b0 // STUB: SHH360 0x82777888
 {
 	if (m_numberOfFrames)
 		m_tickIncrement = m_extents.x / m_numberOfFrames;
@@ -1942,7 +1942,7 @@ void TTimeScrubber::UpdateSizeVars() // FUNCTION: SHH 0x108610b0
 
 
 
-void TTimeScrubber::SetCurrentFrame(unsigned int currentFrame) // FUNCTION: SHH 0x10861100
+void TTimeScrubber::SetCurrentFrame(unsigned int currentFrame) // FUNCTION: SHH 0x10861100 // STUB: SHH360 0x8277b210
 {
 
 	m_currentFrame = currentFrame;
@@ -1955,7 +1955,7 @@ void TTimeScrubber::SetCurrentFrame(unsigned int currentFrame) // FUNCTION: SHH 
 		m_dpSequenceEvents[i]->SetCurrentFrame(m_currentFrame);
 	}
 }
-void TTimeScrubber::SelectAllEventsAtCurrentFrame() // FUNCTION: SHH 0x108611e0
+void TTimeScrubber::SelectAllEventsAtCurrentFrame() // FUNCTION: SHH 0x108611e0 // STUB: SHH360 0x8277eed0
 {
 	int i;
 	for (i = 0; i < m_dpSequenceEvents.Length() && m_dpSequenceEvents[i]->GetTick() < m_currentFrame; ++i);
@@ -1969,7 +1969,7 @@ void TTimeScrubber::SelectAllEventsAtCurrentFrame() // FUNCTION: SHH 0x108611e0
 	}
 }
 
-void TTimeScrubber::DeSelectAllEventsAtCurrentFrame() // FUNCTION: SHH 0x108612f0
+void TTimeScrubber::DeSelectAllEventsAtCurrentFrame() // FUNCTION: SHH 0x108612f0 // STUB: SHH360 0x8277e248
 {
 	for (int i = m_dpSelectedSequenceEvents.Length() - 1; i >= 0; --i)
 	{
@@ -1982,7 +1982,7 @@ void TTimeScrubber::DeSelectAllEventsAtCurrentFrame() // FUNCTION: SHH 0x108612f
 	}
 }
 
-void TTimeScrubber::DeSelectAllEvents() // FUNCTION: SHH 0x108613d0 // Verify the reverse selection scan and selected-list clear.
+void TTimeScrubber::DeSelectAllEvents() // FUNCTION: SHH 0x108613d0 // Verify the reverse selection scan and selected-list clear. // STUB: SHH360 0x8277cf68
 {
 	for (int i = m_dpSequenceEvents.Length() - 1; i >= 0; --i)
 	{
@@ -1994,7 +1994,7 @@ void TTimeScrubber::DeSelectAllEvents() // FUNCTION: SHH 0x108613d0 // Verify th
 }
 
 
-void TTimeScrubber::SelectAllEvents() // FUNCTION: SHH 0x10861460 // Verify reverse insertion order and inline selection helpers.
+void TTimeScrubber::SelectAllEvents() // FUNCTION: SHH 0x10861460 // Verify reverse insertion order and inline selection helpers. // STUB: SHH360 0x8277f138
 {
 	for (int i = m_dpSequenceEvents.Length() - 1; i >= 0; --i)
 	{
@@ -2006,21 +2006,21 @@ void TTimeScrubber::SelectAllEvents() // FUNCTION: SHH 0x10861460 // Verify reve
 	}
 }
 
-void TTimeScrubber::SelectEvent(TTimeScrubberSequenceEventBase* pEvent) // FUNCTION: SHH 0x10861500 // Verify the assertion and selection order.
+void TTimeScrubber::SelectEvent(TTimeScrubberSequenceEventBase* pEvent) // FUNCTION: SHH 0x10861500 // Verify the assertion and selection order. // STUB: SHH360 0x8277f2a0
 {
 	ASSERT(!pEvent->IsSelected());
 	m_dpSelectedSequenceEvents.Add(pEvent);
 	pEvent->Select();
 }
 
-void TTimeScrubber::DeSelectEvent(TTimeScrubberSequenceEventBase* pEvent) // FUNCTION: SHH 0x10861570 // Verify removal by index and the selection assertion.
+void TTimeScrubber::DeSelectEvent(TTimeScrubberSequenceEventBase* pEvent) // FUNCTION: SHH 0x10861570 // Verify removal by index and the selection assertion. // STUB: SHH360 0x8277e408
 {
 	ASSERT(pEvent->IsSelected());
 	m_dpSelectedSequenceEvents.RemoveItem(pEvent);
 	pEvent->Deselect();
 }
 
-void TTimeScrubber::MoveSelectedEvents(int frameDelta) // FUNCTION: SHH 0x108615f0
+void TTimeScrubber::MoveSelectedEvents(int frameDelta) // FUNCTION: SHH 0x108615f0 // STUB: SHH360 0x8277b328
 {
 	for (int i = m_dpSelectedSequenceEvents.Length() - 1; i >= 0; --i)
 	{
@@ -2043,7 +2043,7 @@ void TTimeScrubber::MoveSelectedEvents(int frameDelta) // FUNCTION: SHH 0x108615
 	m_bEventSorted = false;
 }
 
-int TTimeScrubberSequenceEventBase::TickSort(TTimeScrubberSequenceEventBase* const* p1, TTimeScrubberSequenceEventBase* const* p2) // FUNCTION: SHH 0x108616e0
+int TTimeScrubberSequenceEventBase::TickSort(TTimeScrubberSequenceEventBase* const* p1, TTimeScrubberSequenceEventBase* const* p2) // FUNCTION: SHH 0x108616e0 // STUB: SHH360 0x8277a298
 {
 	if ((*p1)->GetTick() < (*p2)->GetTick())
 		return -1;
@@ -2053,71 +2053,71 @@ int TTimeScrubberSequenceEventBase::TickSort(TTimeScrubberSequenceEventBase* con
 }
 
 
-TTimeScrubberSequenceEventBase::TTimeScrubberSequenceEventBase(TCharEvent_Sequence* pParent, TCharEvent_TickEvent* pEvent) : m_pParent(pParent), m_pEvent(pEvent), m_position(0.0f, 0.0f), m_bSelected(false), m_scale(1.0f) // FUNCTION: SHH 0x10861740
+TTimeScrubberSequenceEventBase::TTimeScrubberSequenceEventBase(TCharEvent_Sequence* pParent, TCharEvent_TickEvent* pEvent) : m_pParent(pParent), m_pEvent(pEvent), m_position(0.0f, 0.0f), m_bSelected(false), m_scale(1.0f) // FUNCTION: SHH 0x10861740 // STUB: SHH360 0x827778c8
 {
 }
 
 
-void TTimeScrubberSequenceEventBase::CreateTI_C_D_D_Elements(TInGameSequenceEditorEventElement* pParentGroup) // FUNCTION: SHH 0x108617b0 // Verify the event-creator call and base conversion.
+void TTimeScrubberSequenceEventBase::CreateTI_C_D_D_Elements(TInGameSequenceEditorEventElement* pParentGroup) // FUNCTION: SHH 0x108617b0 // Verify the event-creator call and base conversion. // STUB: SHH360 0x82782bc0
 {
 	TI_C_D_D_Creator::CreateTI_C_D_D_Elements(pParentGroup, m_pEvent);
 }
 
-unsigned short TTimeScrubberSequenceEventBase::GetTick() const // FUNCTION: SHH 0x108617d0
+unsigned short TTimeScrubberSequenceEventBase::GetTick() const // FUNCTION: SHH 0x108617d0 // STUB: SHH360 0x82777908
 {
 	return m_pEvent->GetTick();
 }
 
-void TTimeScrubberSequenceEventBase::SetUpdated() // FUNCTION: SHH 0x108617f0
+void TTimeScrubberSequenceEventBase::SetUpdated() // FUNCTION: SHH 0x108617f0 // STUB: SHH360 0x82777918
 {
 	m_pParent->SetUpdated();
 }
 
-void TTimeScrubberSequenceEventBase::SetTick(unsigned short frame) // FUNCTION: SHH 0x10861820
+void TTimeScrubberSequenceEventBase::SetTick(unsigned short frame) // FUNCTION: SHH 0x10861820 // STUB: SHH360 0x82777930
 {
 	m_pEvent->SetTick(frame);
 }
 
-void TTimeScrubberSequenceEventBase::RequestReSort() // FUNCTION: SHH 0x10861850
+void TTimeScrubberSequenceEventBase::RequestReSort() // FUNCTION: SHH 0x10861850 // STUB: SHH360 0x82777940
 {
 	m_pParent->InGameSequenceEditorRequestReSort();
 }
 
-void TTimeScrubberSoundEvent::Render() // FUNCTION: SHH 0x10861870
+void TTimeScrubberSoundEvent::Render() // FUNCTION: SHH 0x10861870 // STUB: SHH360 0x82777948
 {
 	TRectangle rect(m_position.x, m_position.y, m_extents.x * m_scale, m_extents.y * m_scale);
 	TRnd2DPrim::Rectangle(rect, true, TColor(255, 255, 0, 255), true, 5.0f, false, TRndScene::GetDefaultScreenFXListID());
 }
 
-TVector2 TTimeScrubberSoundEvent::GetExtents() const // FUNCTION: SHH 0x10861950
+TVector2 TTimeScrubberSoundEvent::GetExtents() const // FUNCTION: SHH 0x10861950 // STUB: SHH360 0x827779d0
 {
 	return m_extents;
 }
 
 
-TTimeScrubberSoundEvent::TTimeScrubberSoundEvent(TCharEvent_Sequence* pParent, TCharEvent_PlaySound* pSoundEvent) : TTimeScrubberSequenceEventBase(pParent, pSoundEvent), m_extents(10.0f, 10.0f) // FUNCTION: SHH 0x10861990
+TTimeScrubberSoundEvent::TTimeScrubberSoundEvent(TCharEvent_Sequence* pParent, TCharEvent_PlaySound* pSoundEvent) : TTimeScrubberSequenceEventBase(pParent, pSoundEvent), m_extents(10.0f, 10.0f) // FUNCTION: SHH 0x10861990 // STUB: SHH360 0x827779e8
 {
 }
 
 
-void TTimeScrubberFootstepEvent::Render() // FUNCTION: SHH 0x108619f0
+void TTimeScrubberFootstepEvent::Render() // FUNCTION: SHH 0x108619f0 // STUB: SHH360 0x82777a90
 {
 	TRectangle rect(m_position.x, m_position.y, m_extents.x * m_scale, m_extents.y * m_scale);
 	TRnd2DPrim::Rectangle(rect, true, TColor(255, 255, 255, 0), true, 5.0f, false, TRndScene::GetDefaultScreenFXListID());
 }
 
-TVector2 TTimeScrubberFootstepEvent::GetExtents() const // FUNCTION: SHH 0x10861ad0
+TVector2 TTimeScrubberFootstepEvent::GetExtents() const // FUNCTION: SHH 0x10861ad0 // STUB: SHH360 0x82777b18
 {
 	return m_extents;
 }
 
 
-TTimeScrubberFootstepEvent::TTimeScrubberFootstepEvent(TCharEvent_Sequence* pParent, TCharEvent_Footstep* pFootstepEvent) : TTimeScrubberSequenceEventBase(pParent, pFootstepEvent), m_extents(10.0f, 10.0f) // FUNCTION: SHH 0x10861b10
+TTimeScrubberFootstepEvent::TTimeScrubberFootstepEvent(TCharEvent_Sequence* pParent, TCharEvent_Footstep* pFootstepEvent) : TTimeScrubberSequenceEventBase(pParent, pFootstepEvent), m_extents(10.0f, 10.0f) // FUNCTION: SHH 0x10861b10 // STUB: SHH360 0x82777b30
 {
 }
 
 
-void TTimeScrubberFootstepEvent::SetCurrentFrame(int currentFrame) // FUNCTION: SHH 0x10861b70
+void TTimeScrubberFootstepEvent::SetCurrentFrame(int currentFrame) // FUNCTION: SHH 0x10861b70 // STUB: SHH360 0x82782bd0
 {
 	if (m_pEvent->GetTick() == currentFrame - 1)
 	{
@@ -2126,12 +2126,12 @@ void TTimeScrubberFootstepEvent::SetCurrentFrame(int currentFrame) // FUNCTION: 
 }
 
 
-TInGameSequenceEditorCharacterElement::TInGameSequenceEditorCharacterElement(TInGameSequenceEditor* pMaster, ICharacter* pCharacter) : TI_C_D_D_Element(pMaster), m_pCharacter(pCharacter) // FUNCTION: SHH 0x10861c10
+TInGameSequenceEditorCharacterElement::TInGameSequenceEditorCharacterElement(TInGameSequenceEditor* pMaster, ICharacter* pCharacter) : TI_C_D_D_Element(pMaster), m_pCharacter(pCharacter) // FUNCTION: SHH 0x10861c10 // STUB: SHH360 0x82777bd8
 {
 }
 
 // TInGameSequenceEditorXMLUserOptions::XML_Serialize
-void TInGameSequenceEditorXMLUserOptions::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10861c40
+void TInGameSequenceEditorXMLUserOptions::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10861c40 // STUB: SHH360 0x8277ff40
 {
 	f.XML_Attr("timeposx", m_timerScrubberPosition.x);
 	f.XML_Attr("timeposy", m_timerScrubberPosition.y);
@@ -2166,7 +2166,7 @@ void TInGameSequenceEditorXMLUserOptions::XML_Serialize(TXMLPropertyFormatter& f
 
 
 
-TInGameSequenceEditorXMLUserOptions::TInGameSequenceEditorXMLUserOptions() : m_timerScrubberPosition(256.0f, 576.0f), m_timerScrubberExtent(1024.0f, 144.0f), m_sequenceSelectedWindowPosition(400.0f, 0.0f), m_characterSelectedWindowPosition(200.0f, 0.0f), m_userInputWindowPosition(600.0f, 0.0f), m_mainWindowPosition(0.0f, 0.0f), m_selectedEventsWindowPosition(800.0f, 0.0f), m_timeScrubberTickIncrement(10.0f), m_userOptionsWindowPosition(200.0f, 300.0f), m_soundListWindowPosition(0.0f, 300.0f), m_createTickEventWindowPostition(400.0f, 300.0f), m_eventMoveThrottle(10), m_initialCameraOffset(50.0f, 50.0f, 50.0f) // FUNCTION: SHH 0x10861e60
+TInGameSequenceEditorXMLUserOptions::TInGameSequenceEditorXMLUserOptions() : m_timerScrubberPosition(256.0f, 576.0f), m_timerScrubberExtent(1024.0f, 144.0f), m_sequenceSelectedWindowPosition(400.0f, 0.0f), m_characterSelectedWindowPosition(200.0f, 0.0f), m_userInputWindowPosition(600.0f, 0.0f), m_mainWindowPosition(0.0f, 0.0f), m_selectedEventsWindowPosition(800.0f, 0.0f), m_timeScrubberTickIncrement(10.0f), m_userOptionsWindowPosition(200.0f, 300.0f), m_soundListWindowPosition(0.0f, 300.0f), m_createTickEventWindowPostition(400.0f, 300.0f), m_eventMoveThrottle(10), m_initialCameraOffset(50.0f, 50.0f, 50.0f) // FUNCTION: SHH 0x10861e60 // STUB: SHH360 0x8277a2d0
 {
 }
 
@@ -2174,12 +2174,12 @@ TInGameSequenceEditorXMLUserOptions::TInGameSequenceEditorXMLUserOptions() : m_t
 
 
 
-TInGameSequenceEditorEventElement::TInGameSequenceEditorEventElement(TInteractiveConsoleDebugDisplay* pMaster, TTimeScrubberSequenceEventBase* pEvent) : TI_C_D_D_ElementGroup(pMaster, TString("")), m_pEvent(pEvent) // FUNCTION: SHH 0x10862050
+TInGameSequenceEditorEventElement::TInGameSequenceEditorEventElement(TInteractiveConsoleDebugDisplay* pMaster, TTimeScrubberSequenceEventBase* pEvent) : TI_C_D_D_ElementGroup(pMaster, TString("")), m_pEvent(pEvent) // FUNCTION: SHH 0x10862050 // STUB: SHH360 0x82777ca8
 {
 }
 
 
-void TInGameSequenceEditorEventElement::Tick() // FUNCTION: SHH 0x108620e0
+void TInGameSequenceEditorEventElement::Tick() // FUNCTION: SHH 0x108620e0 // STUB: SHH360 0x8277b520
 {
 	bool bEditingBefore = false;
 	TInGameSequenceEditorBaseGroup* pMaster = rtti_cast<TInGameSequenceEditorBaseGroup>(m_pMaster);
@@ -2211,14 +2211,14 @@ void TInGameSequenceEditorEventElement::Tick() // FUNCTION: SHH 0x108620e0
 
 
 
-bool TInGameSequenceEditorEventElement::FilterByTick(TI_C_D_D_Element* pElement, const TString& tickString) // FUNCTION: SHH 0x10862210
+bool TInGameSequenceEditorEventElement::FilterByTick(TI_C_D_D_Element* pElement, const TString& tickString) // FUNCTION: SHH 0x10862210 // STUB: SHH360 0x8277b6c0
 {
 	TInGameSequenceEditorEventElement* pEventElement = rtti_cast<TInGameSequenceEditorEventElement>(pElement);
 	ASSERT(pEventElement);
 	return pEventElement->m_pEvent->GetTick() == tickString.ToInt();
 }
 
-int TInGameSequenceEditorEventElement::SortElementsByTick(TI_C_D_D_Element* const* e1, TI_C_D_D_Element* const* e2) // FUNCTION: SHH 0x10862280
+int TInGameSequenceEditorEventElement::SortElementsByTick(TI_C_D_D_Element* const* e1, TI_C_D_D_Element* const* e2) // FUNCTION: SHH 0x10862280 // STUB: SHH360 0x8277b770
 {
 	TInGameSequenceEditorEventElement* pElem1 = rtti_cast<TInGameSequenceEditorEventElement>(*e1);
 	ASSERT(pElem1);
@@ -2237,7 +2237,7 @@ int TInGameSequenceEditorEventElement::SortElementsByTick(TI_C_D_D_Element* cons
 	return 0;
 }
 
-TInGameSoundListGroup::TInGameSoundListGroup(TInGameSequenceEditor* pMasterDisplay) // FUNCTION: SHH 0x10862370
+TInGameSoundListGroup::TInGameSoundListGroup(TInGameSequenceEditor* pMasterDisplay) // FUNCTION: SHH 0x10862370 // STUB: SHH360 0x82780180
 	: TInGameSequenceEditorBaseGroup(pMasterDisplay), m_selectSoundCommand(0), m_bCreateNewLoadedSound(false), m_bSelectLoadedSound(false), m_bSelectSound(false), m_bLoad(true)
 {
 	m_pLoadedSoundList = new TI_C_D_D_ElementGroup(this, TString("Loaded Sounds"));
@@ -2259,13 +2259,13 @@ TInGameSoundListGroup::TInGameSoundListGroup(TInGameSequenceEditor* pMasterDispl
 	m_selectSoundCommand.AddCommand(DIK_NUMPADENTER);
 	m_selectSoundCommand.AddCommand(DIK_4);
 }
-TInGameSoundListGroup::~TInGameSoundListGroup() // FUNCTION: SHH 0x108628b0
+TInGameSoundListGroup::~TInGameSoundListGroup() // FUNCTION: SHH 0x108628b0 // STUB: SHH360 0x82777d88
 {
 	delete m_pLoadedSoundList;
 	delete m_pSoundList;
 }
 
-bool TInGameSoundListGroup::Init() // FUNCTION: SHH 0x108629d0
+bool TInGameSoundListGroup::Init() // FUNCTION: SHH 0x108629d0 // STUB: SHH360 0x8277d090
 {
 	if (!TInteractiveConsoleDebugDisplay::Init())
 		return false;
@@ -2279,12 +2279,12 @@ bool TInGameSoundListGroup::Init() // FUNCTION: SHH 0x108629d0
 
 
 
-bool TInGameSoundListGroup::StartUp() // FUNCTION: SHH 0x10862a30
+bool TInGameSoundListGroup::StartUp() // FUNCTION: SHH 0x10862a30 // STUB: SHH360 0x82777e60
 {
 	return true;
 }
 
-void TInGameSoundListGroup::GetChildNames(const StdAudio::StdAudioHierarchy& audioHierarchy, TI_C_D_D_ElementGroup* pGroup) // FUNCTION: SHH 0x10862a40
+void TInGameSoundListGroup::GetChildNames(const StdAudio::StdAudioHierarchy& audioHierarchy, TI_C_D_D_ElementGroup* pGroup) // FUNCTION: SHH 0x10862a40 // STUB: SHH360 0x8277b878
 {
 	for (int i = audioHierarchy.m_Children.Length() - 1; i >= 0; --i)
 	{
@@ -2313,12 +2313,12 @@ void TInGameSoundListGroup::GetChildNames(const StdAudio::StdAudioHierarchy& aud
 
 
 
-void TInGameSoundListGroup::LookUpSoundList() // FUNCTION: SHH 0x10862c80 // Verify the expanded sound hierarchy accessor.
+void TInGameSoundListGroup::LookUpSoundList() // FUNCTION: SHH 0x10862c80 // Verify the expanded sound hierarchy accessor. // STUB: SHH360 0x8277bb60
 {
 	GetChildNames(TSoundAPI::GetSingleton()->GetGlobalHierarchy(), m_pSoundList);
 }
 
-void TInGameSoundListGroup::GetLoadedSounds() // FUNCTION: SHH 0x10862cc0
+void TInGameSoundListGroup::GetLoadedSounds() // FUNCTION: SHH 0x10862cc0 // STUB: SHH360 0x8277f310
 {
 	m_pLoadedSoundList->DeleteAllElements();
 	for (int i = GetSelectedCharacter()->m_eventManagers.Length() - 1; i >= 0; --i)
@@ -2340,7 +2340,7 @@ void TInGameSoundListGroup::GetLoadedSounds() // FUNCTION: SHH 0x10862cc0
 	m_pLoadedSoundList->SortElements(TInGameSequenceEditorSoundListElement::SortBySoundName);
 }
 
-void TInGameSoundListGroup::DrawDebugInfo(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x10862f40
+void TInGameSoundListGroup::DrawDebugInfo(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x10862f40 // STUB: SHH360 0x8277f748
 {
 	if (!GetDrawText())
 		return;
@@ -2416,13 +2416,13 @@ static const char* g_tickEventTypeNames[] = { "Play Sound", "Footstep", 0 };
 
 
 
-TInGameCreateTickEventGroup::TInGameCreateTickEventGroup(TInGameSequenceEditor* pMasterDisplay) : TInGameSequenceEditorBaseGroup(pMasterDisplay), m_pEventData(0), m_bDoneCreatingEvent(false), m_eCreateEventType(PLAYSOUNDEVENT), m_bCreateEvent(false), m_bEventCreated(false), m_pLastCreatedEvent(0), m_pLastEventManager(0), m_pLastCharEventSequence(0), m_exitCommand(0) // FUNCTION: SHH 0x108631f0 // Verify the member initialization and command-list expansion.
+TInGameCreateTickEventGroup::TInGameCreateTickEventGroup(TInGameSequenceEditor* pMasterDisplay) : TInGameSequenceEditorBaseGroup(pMasterDisplay), m_pEventData(0), m_bDoneCreatingEvent(false), m_eCreateEventType(PLAYSOUNDEVENT), m_bCreateEvent(false), m_bEventCreated(false), m_pLastCreatedEvent(0), m_pLastEventManager(0), m_pLastCharEventSequence(0), m_exitCommand(0) // FUNCTION: SHH 0x108631f0 // Verify the member initialization and command-list expansion. // STUB: SHH360 0x8277fd38
 {
 	m_exitCommand.SetMasterDisplay(this);
 	m_exitCommand.AddCommand(DIK_ESCAPE);
 }
 
-TInGameCreateTickEventGroup::~TInGameCreateTickEventGroup() // FUNCTION: SHH 0x10863330 // Verify the deletion loop and expanded base destructor.
+TInGameCreateTickEventGroup::~TInGameCreateTickEventGroup() // FUNCTION: SHH 0x10863330 // Verify the deletion loop and expanded base destructor. // STUB: SHH360 0x8277d120
 {
 	delete m_pEventData;
 
@@ -2434,7 +2434,7 @@ TInGameCreateTickEventGroup::~TInGameCreateTickEventGroup() // FUNCTION: SHH 0x1
 	m_pLastCreatedEvent = 0;
 }
 
-bool TInGameCreateTickEventGroup::Init() // FUNCTION: SHH 0x10863480
+bool TInGameCreateTickEventGroup::Init() // FUNCTION: SHH 0x10863480 // STUB: SHH360 0x82777e68
 {
 	if (!TInteractiveConsoleDebugDisplay::Init())
 	{
@@ -2457,12 +2457,12 @@ bool TInGameCreateTickEventGroup::Init() // FUNCTION: SHH 0x10863480
 	return true;
 }
 
-bool TInGameCreateTickEventGroup::StartUp() // FUNCTION: SHH 0x108636f0
+bool TInGameCreateTickEventGroup::StartUp() // FUNCTION: SHH 0x108636f0 // STUB: SHH360 0x82778028
 {
 	return true;
 }
 
-bool TInGameCreateTickEventGroup::EventCreationDone() // FUNCTION: SHH 0x10863700 // Verify the virtual validation slot and event ownership transfer.
+bool TInGameCreateTickEventGroup::EventCreationDone() // FUNCTION: SHH 0x10863700 // Verify the virtual validation slot and event ownership transfer. // STUB: SHH360 0x82778030
 {
 	if (m_bDoneCreatingEvent)
 	{
@@ -2494,7 +2494,7 @@ bool TInGameCreateTickEventGroup::EventCreationDone() // FUNCTION: SHH 0x1086370
 	return false;
 }
 
-void TInGameCreateTickEventGroup::DrawDebugInfo(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x10863800
+void TInGameCreateTickEventGroup::DrawDebugInfo(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x10863800 // STUB: SHH360 0x82786cf0
 {
 	if (!GetDrawText())
 		return;
@@ -2595,7 +2595,7 @@ void TInGameCreateTickEventGroup::DrawDebugInfo(const TRectangle& rectangle, con
 
 
 
-TCharEvent_TickEvent* TInGameCreateTickEventGroup::CreateTickEventFromEnum(const ECharTickEventTypes& eEventType) // FUNCTION: SHH 0x10863f70
+TCharEvent_TickEvent* TInGameCreateTickEventGroup::CreateTickEventFromEnum(const ECharTickEventTypes& eEventType) // FUNCTION: SHH 0x10863f70 // STUB: SHH360 0x827780d8
 {
 	switch (eEventType)
 	{
@@ -2614,13 +2614,13 @@ static const char* g_loadEventTypeNames[] = { "Load Sound", 0 };
 
 
 
-TInGameCreateLoadEventGroup::TInGameCreateLoadEventGroup(TInGameSequenceEditor* pMasterDisplay) : TInGameSequenceEditorBaseGroup(pMasterDisplay), m_pEventData(0), m_bDoneCreatingEvent(false), m_eCreateEventType(LOADSOUNDEVENT), m_bCreateEvent(false), m_bEventCreated(false), m_pLastEventManager(0), m_pLastCreatedEvent(0), m_exitCommand(0) // FUNCTION: SHH 0x10864050 // Verify the member initialization and command-list expansion.
+TInGameCreateLoadEventGroup::TInGameCreateLoadEventGroup(TInGameSequenceEditor* pMasterDisplay) : TInGameSequenceEditorBaseGroup(pMasterDisplay), m_pEventData(0), m_bDoneCreatingEvent(false), m_eCreateEventType(LOADSOUNDEVENT), m_bCreateEvent(false), m_bEventCreated(false), m_pLastEventManager(0), m_pLastCreatedEvent(0), m_exitCommand(0) // FUNCTION: SHH 0x10864050 // Verify the member initialization and command-list expansion. // STUB: SHH360 0x8277fe30
 {
 	m_exitCommand.SetMasterDisplay(this);
 	m_exitCommand.AddCommand(DIK_ESCAPE);
 }
 
-TInGameCreateLoadEventGroup::~TInGameCreateLoadEventGroup() // FUNCTION: SHH 0x10864180 // Verify the deletion loop and expanded base destructor.
+TInGameCreateLoadEventGroup::~TInGameCreateLoadEventGroup() // FUNCTION: SHH 0x10864180 // Verify the deletion loop and expanded base destructor. // STUB: SHH360 0x8277d410
 {
 	delete m_pEventData;
 
@@ -2632,7 +2632,7 @@ TInGameCreateLoadEventGroup::~TInGameCreateLoadEventGroup() // FUNCTION: SHH 0x1
 	m_pLastCreatedEvent = 0;
 }
 
-bool TInGameCreateLoadEventGroup::Init() // FUNCTION: SHH 0x108642d0
+bool TInGameCreateLoadEventGroup::Init() // FUNCTION: SHH 0x108642d0 // STUB: SHH360 0x82778170
 {
 	if (!TInteractiveConsoleDebugDisplay::Init())
 	{
@@ -2655,12 +2655,12 @@ bool TInGameCreateLoadEventGroup::Init() // FUNCTION: SHH 0x108642d0
 	return true;
 }
 
-bool TInGameCreateLoadEventGroup::StartUp() // FUNCTION: SHH 0x10864540
+bool TInGameCreateLoadEventGroup::StartUp() // FUNCTION: SHH 0x10864540 // STUB: SHH360 0x82778330
 {
 	return true;
 }
 
-bool TInGameCreateLoadEventGroup::EventCreationDone() // FUNCTION: SHH 0x10864550
+bool TInGameCreateLoadEventGroup::EventCreationDone() // FUNCTION: SHH 0x10864550 // STUB: SHH360 0x82778338
 {
 	if (m_bDoneCreatingEvent)
 	{
@@ -2692,7 +2692,7 @@ bool TInGameCreateLoadEventGroup::EventCreationDone() // FUNCTION: SHH 0x1086455
 	return false;
 }
 
-void TInGameCreateLoadEventGroup::DrawDebugInfo(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x10864690
+void TInGameCreateLoadEventGroup::DrawDebugInfo(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x10864690 // STUB: SHH360 0x827872c8
 {
 	if (!GetDrawText())
 		return;
@@ -2789,7 +2789,7 @@ void TInGameCreateLoadEventGroup::DrawDebugInfo(const TRectangle& rectangle, con
 
 
 
-TCharEventNode* TInGameCreateLoadEventGroup::CreateLoadEventFromEnum(const ECharLoadEventTypes& eEventType) // FUNCTION: SHH 0x10864c90
+TCharEventNode* TInGameCreateLoadEventGroup::CreateLoadEventFromEnum(const ECharLoadEventTypes& eEventType) // FUNCTION: SHH 0x10864c90 // STUB: SHH360 0x82778410
 {
 	switch (eEventType)
 	{
@@ -2804,23 +2804,23 @@ TCharEventNode* TInGameCreateLoadEventGroup::CreateLoadEventFromEnum(const EChar
 
 
 
-TInGameSequenceEditorSoundNameField::TInGameSequenceEditorSoundNameField(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, TString& field) : TI_C_D_D_FieldTString(pMaster, fieldName, field), m_bRefID(false), m_bSoundName(false) // FUNCTION: SHH 0x10864d50
+TInGameSequenceEditorSoundNameField::TInGameSequenceEditorSoundNameField(TInteractiveConsoleDebugDisplay* pMaster, const TString& fieldName, TString& field) : TI_C_D_D_FieldTString(pMaster, fieldName, field), m_bRefID(false), m_bSoundName(false) // FUNCTION: SHH 0x10864d50 // STUB: SHH360 0x827784a0
 {
 }
 
 
-TInGameSequenceEditorSoundNameField::TInGameSequenceEditorSoundNameField(TInGameSequenceEditorSoundNameField& other) : TI_C_D_D_FieldTString(other.m_pMaster, other.m_fieldName, other.m_field) // FUNCTION: SHH 0x10864d90 // Verify the base initializer and cleanup.
+TInGameSequenceEditorSoundNameField::TInGameSequenceEditorSoundNameField(TInGameSequenceEditorSoundNameField& other) : TI_C_D_D_FieldTString(other.m_pMaster, other.m_fieldName, other.m_field) // FUNCTION: SHH 0x10864d90 // Verify the base initializer and cleanup. // STUB: SHH360 0x8277d700
 {
 	CopyThis(&other);
 }
 
-TInGameSequenceEditorSoundNameField& TInGameSequenceEditorSoundNameField::operator=(TInGameSequenceEditorSoundNameField& other) // FUNCTION: SHH 0x10864e00
+TInGameSequenceEditorSoundNameField& TInGameSequenceEditorSoundNameField::operator=(TInGameSequenceEditorSoundNameField& other) // FUNCTION: SHH 0x10864e00 // STUB: SHH360 0x82778568
 {
 	CopyThis(&other);
 	return *this;
 }
 
-void TInGameSequenceEditorSoundNameField::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10864e30 // Verify the typed copy and RTTI referent.
+void TInGameSequenceEditorSoundNameField::CopyThis(TI_C_D_D_Base* other) // FUNCTION: SHH 0x10864e30 // Verify the typed copy and RTTI referent. // STUB: SHH360 0x8277bba0
 {
 	TInGameSequenceEditorSoundNameField* source = rtti_cast<TInGameSequenceEditorSoundNameField>(other);
 	m_fieldName = source->m_fieldName;
@@ -2831,12 +2831,12 @@ void TInGameSequenceEditorSoundNameField::CopyThis(TI_C_D_D_Base* other) // FUNC
 }
 
 
-TInGameSequenceEditorSoundListElement::TInGameSequenceEditorSoundListElement(TInGameSoundListGroup* pMaster, const TString& refID, const TString& cueName) : TI_C_D_D_Element(pMaster), m_refID(refID), m_soundName(cueName) // FUNCTION: SHH 0x10864ea0
+TInGameSequenceEditorSoundListElement::TInGameSequenceEditorSoundListElement(TInGameSoundListGroup* pMaster, const TString& refID, const TString& cueName) : TI_C_D_D_Element(pMaster), m_refID(refID), m_soundName(cueName) // FUNCTION: SHH 0x10864ea0 // STUB: SHH360 0x827785a8
 {
 }
 
 
-bool TInGameSequenceEditorSoundListElement::FilterByRefID(TI_C_D_D_Element* pElement, const TString& partialRefID) // FUNCTION: SHH 0x10864f20
+bool TInGameSequenceEditorSoundListElement::FilterByRefID(TI_C_D_D_Element* pElement, const TString& partialRefID) // FUNCTION: SHH 0x10864f20 // STUB: SHH360 0x8277bc48
 {
 	TInGameSequenceEditorSoundListElement* pSoundElement = rtti_cast<TInGameSequenceEditorSoundListElement>(pElement);
 	ASSERT(pSoundElement);
@@ -2848,7 +2848,7 @@ bool TInGameSequenceEditorSoundListElement::FilterByRefID(TI_C_D_D_Element* pEle
 	return false;
 }
 
-bool TInGameSequenceEditorSoundListElement::FilterBySoundName(TI_C_D_D_Element* pElement, const TString& partialSoundName) // FUNCTION: SHH 0x10865010
+bool TInGameSequenceEditorSoundListElement::FilterBySoundName(TI_C_D_D_Element* pElement, const TString& partialSoundName) // FUNCTION: SHH 0x10865010 // STUB: SHH360 0x8277bd50
 {
 	TInGameSequenceEditorSoundListElement* pSoundElement = rtti_cast<TInGameSequenceEditorSoundListElement>(pElement);
 	ASSERT(pSoundElement);
@@ -2860,7 +2860,7 @@ bool TInGameSequenceEditorSoundListElement::FilterBySoundName(TI_C_D_D_Element* 
 	return false;
 }
 
-int TInGameSequenceEditorSoundListElement::SortByRefID(TI_C_D_D_Element* const* p1, TI_C_D_D_Element* const* p2) // FUNCTION: SHH 0x10865100
+int TInGameSequenceEditorSoundListElement::SortByRefID(TI_C_D_D_Element* const* p1, TI_C_D_D_Element* const* p2) // FUNCTION: SHH 0x10865100 // STUB: SHH360 0x8277be58
 {
 	TInGameSequenceEditorSoundListElement* pSound1 = rtti_cast<TInGameSequenceEditorSoundListElement>(*p1);
 	ASSERT(pSound1);
@@ -2881,7 +2881,7 @@ int TInGameSequenceEditorSoundListElement::SortByRefID(TI_C_D_D_Element* const* 
 	return StrICmp(pSound1->m_refID.GetBufPtr(), pSound2->m_refID.GetBufPtr());
 }
 
-int TInGameSequenceEditorSoundListElement::SortBySoundName(TI_C_D_D_Element* const* p1, TI_C_D_D_Element* const* p2) // FUNCTION: SHH 0x10865330
+int TInGameSequenceEditorSoundListElement::SortBySoundName(TI_C_D_D_Element* const* p1, TI_C_D_D_Element* const* p2) // FUNCTION: SHH 0x10865330 // STUB: SHH360 0x8277c080
 {
 	TInGameSequenceEditorSoundListElement* pSound1 = rtti_cast<TInGameSequenceEditorSoundListElement>(*p1);
 	ASSERT(pSound1);
@@ -2902,7 +2902,7 @@ int TInGameSequenceEditorSoundListElement::SortBySoundName(TI_C_D_D_Element* con
 	return StrICmp(pSound1->m_soundName.GetBufPtr(), pSound2->m_soundName.GetBufPtr());
 }
 
-void TInGameSequenceEditorEventEditElement::Tick() // FUNCTION: SHH 0x10865560
+void TInGameSequenceEditorEventEditElement::Tick() // FUNCTION: SHH 0x10865560 // STUB: SHH360 0x82782c50
 {
 	bool bWasGettingString = m_bGettingString;
 	if (m_dUserFields.Length() > 0)
@@ -2953,12 +2953,12 @@ void TInGameSequenceEditorEventEditElement::Tick() // FUNCTION: SHH 0x10865560
 
 
 
-TInGameSequenceEditorEventEditElement::TInGameSequenceEditorEventEditElement(TInteractiveConsoleDebugDisplay* pMaster) : TI_C_D_D_ElementEdit(pMaster), m_bGettingString(false) // FUNCTION: SHH 0x108657b0
+TInGameSequenceEditorEventEditElement::TInGameSequenceEditorEventEditElement(TInteractiveConsoleDebugDisplay* pMaster) : TI_C_D_D_ElementEdit(pMaster), m_bGettingString(false) // FUNCTION: SHH 0x108657b0 // STUB: SHH360 0x82780510
 {
 	AddStartCommand(DIK_4);
 }
 
-bool TI_C_D_D_Creator::CreateTI_C_D_D_Elements(TInGameSequenceEditorEventElement* pParentGroup, TCharEventNode* pEventNode) // FUNCTION: SHH 0x10865820
+bool TI_C_D_D_Creator::CreateTI_C_D_D_Elements(TInGameSequenceEditorEventElement* pParentGroup, TCharEventNode* pEventNode) // FUNCTION: SHH 0x10865820 // STUB: SHH360 0x827806e8
 {
 	TCharEvent_TickEvent* pTickEvent = rtti_cast<TCharEvent_TickEvent>(pEventNode);
 	if (pTickEvent)
@@ -3031,64 +3031,64 @@ bool TI_C_D_D_Creator::CreateTI_C_D_D_Elements(TInGameSequenceEditorEventElement
 	return false;
 }
 
-bool TInGameSequenceEditorBaseGroup::Toggled() // FUNCTION: SHH 0x108668a0 // Verify the command and console gates.
+bool TInGameSequenceEditorBaseGroup::Toggled() // FUNCTION: SHH 0x108668a0 // Verify the command and console gates. // STUB: SHH360 0x827786c8
 {
 	return m_toggleCommand.On(false) && !IStandard->base.pIF->lpConsole->GetActive();
 }
 
-void TInGameSequenceEditorBaseGroup::SetEditing(bool bEditing) // FUNCTION: SHH 0x10866900 // Verify the input flags written for editing.
+void TInGameSequenceEditorBaseGroup::SetEditing(bool bEditing) // FUNCTION: SHH 0x10866900 // Verify the input flags written for editing. // STUB: SHH360 0x82778738
 {
 	m_pMaster->SetIgnoreInput(bEditing);
 
 }
 
-void TInGameSequenceEditorBaseGroup::SetInputHasBeenUsed(const bool bInputUsed) // FUNCTION: SHH 0x10866940
+void TInGameSequenceEditorBaseGroup::SetInputHasBeenUsed(const bool bInputUsed) // FUNCTION: SHH 0x10866940 // STUB: SHH360 0x82778748
 {
 	m_bInputUsed = bInputUsed || m_pMaster->HasInputBeenUsed();
 }
 
-bool TInGameSequenceEditorBaseGroup::HasInputBeenUsed() const // FUNCTION: SHH 0x108669a0
+bool TInGameSequenceEditorBaseGroup::HasInputBeenUsed() const // FUNCTION: SHH 0x108669a0 // STUB: SHH360 0x827787a8
 {
 	return m_bInputUsed || m_pMaster->HasInputBeenUsed();
 }
 
-TInGameSequenceEditor* TInGameSequenceEditorBaseGroup::GetMasterDisplay() // FUNCTION: SHH 0x108669f0
+TInGameSequenceEditor* TInGameSequenceEditorBaseGroup::GetMasterDisplay() // FUNCTION: SHH 0x108669f0 // STUB: SHH360 0x82778800
 {
 	return m_pMaster;
 }
 
-void TInGameSequenceEditorBaseGroup::CreateError(const TString& errorString, bool bFatalError) // FUNCTION: SHH 0x10866a10
+void TInGameSequenceEditorBaseGroup::CreateError(const TString& errorString, bool bFatalError) // FUNCTION: SHH 0x10866a10 // STUB: SHH360 0x82786948
 {
 	m_pMaster->CreateError(errorString, bFatalError);
 }
 
-TInGameSequenceEditorBaseGroup::TInGameSequenceEditorBaseGroup(TInGameSequenceEditor* pMasterDisplay) : m_toggleCommand(0), m_pMaster(pMasterDisplay) // FUNCTION: SHH 0x10866a40
+TInGameSequenceEditorBaseGroup::TInGameSequenceEditorBaseGroup(TInGameSequenceEditor* pMasterDisplay) : m_toggleCommand(0), m_pMaster(pMasterDisplay) // FUNCTION: SHH 0x10866a40 // STUB: SHH360 0x82778808
 {
 	m_toggleCommand.SetMasterDisplay(this);
 	m_bUseControllerInput = true;
 }
-ICharacter* TInGameSequenceEditorBaseGroup::GetSelectedCharacter() // FUNCTION: SHH 0x10866ae0
+ICharacter* TInGameSequenceEditorBaseGroup::GetSelectedCharacter() // FUNCTION: SHH 0x10866ae0 // STUB: SHH360 0x82778870
 {
 	return GetMasterDisplay()->GetSelectedCharacter();
 }
 
-const scripting::TScriptCharacter* TInGameSequenceEditorBaseGroup::GetSelectedCharacterScriptCharacter() // FUNCTION: SHH 0x10866b40 // Verify forwarding to the master editor.
+const scripting::TScriptCharacter* TInGameSequenceEditorBaseGroup::GetSelectedCharacterScriptCharacter() // FUNCTION: SHH 0x10866b40 // Verify forwarding to the master editor. // STUB: SHH360 0x827788c0
 {
 	return GetMasterDisplay()->GetSelectedCharacterScriptCharacter();
 }
 
-TInGameCharacterSelectedGroup* TInGameSequenceEditorBaseGroup::GetCharacterSelectedGroup() // FUNCTION: SHH 0x10866b60
+TInGameCharacterSelectedGroup* TInGameSequenceEditorBaseGroup::GetCharacterSelectedGroup() // FUNCTION: SHH 0x10866b60 // STUB: SHH360 0x82778918
 {
 	return GetMasterDisplay()->GetCharacterSelectedGroup();
 }
 
-void TInGameSequenceEditorBaseGroup::SetFocus(bool bFocus) // FUNCTION: SHH 0x10866bc0
+void TInGameSequenceEditorBaseGroup::SetFocus(bool bFocus) // FUNCTION: SHH 0x10866bc0 // STUB: SHH360 0x82778968
 {
 	TInteractiveConsoleDebugDisplay::SetFocus(bFocus);
 	m_bDrawSecondaryTitle = bFocus;
 }
 
-bool TInGameSequenceEditorCommand::HasInputBeenUsed() const // FUNCTION: SHH 0x10866bf0
+bool TInGameSequenceEditorCommand::HasInputBeenUsed() const // FUNCTION: SHH 0x10866bf0 // STUB: SHH360 0x82782e10
 {
 	return TI_C_D_D_Base::HasInputBeenUsed() || (!TGO::Interface_MasterCamera()->Debug_IsCameraLocked() && TInGameSequenceEditor::Instance()->InCameraInputLockedState());
 }
@@ -3096,97 +3096,97 @@ bool TInGameSequenceEditorCommand::HasInputBeenUsed() const // FUNCTION: SHH 0x1
 
 
 
-// FUNCTION: SHH 0x1086b930 ?GetTypeInfo@TInGameSequenceEditor@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086b960 ?IsTypeOf@TInGameSequenceEditor@@UBE_NUTTypeInfoPrim@@@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086b9e0 ?GetParentTypeInfo@TInGameSequenceEditor@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086ba10 ?GetTypeName@TInGameSequenceEditor@@UAEPBDXZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086ba30 ??_GTInGameSequenceEditor@@MAEPAXI@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086ba70 ??1TInGameSequenceEditorCommand@@UAE@XZ
-// FUNCTION: SHH 0x1086ba90 ??_GTInGameSequenceEditorCommand@@UAEPAXI@Z
-// FUNCTION: SHH 0x1086bb50 ?GetCreateLoadEventGroup@TInGameSequenceEditor@@IAEPAUTInGameCreateLoadEventGroup@@XZ
-// FUNCTION: SHH 0x1086bbb0 ??1TInGameSequenceEditorBaseGroup@@UAE@XZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086bc20 ?GetTypeInfo@TInGameSequenceEditorBaseGroup@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086bc50 ?IsTypeOf@TInGameSequenceEditorBaseGroup@@UBE_NUTTypeInfoPrim@@@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086bcd0 ?GetParentTypeInfo@TInGameSequenceEditorBaseGroup@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086bd00 ?GetTypeName@TInGameSequenceEditorBaseGroup@@UAEPBDXZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086bd20 ??_GTInGameSequenceEditorBaseGroup@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086bdb0 ?GetTypeInfo@TInGameEditEventsGroup@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086bde0 ?IsTypeOf@TInGameEditEventsGroup@@UBE_NUTTypeInfoPrim@@@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086be60 ?GetParentTypeInfo@TInGameEditEventsGroup@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086be90 ?GetTypeName@TInGameEditEventsGroup@@UAEPBDXZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086beb0 ??_GTInGameEditEventsGroup@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086bf50 ?GetTypeInfo@TInGameCharacterSelectedGroup@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086bf80 ?IsTypeOf@TInGameCharacterSelectedGroup@@UBE_NUTTypeInfoPrim@@@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c000 ?GetParentTypeInfo@TInGameCharacterSelectedGroup@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c030 ?GetTypeName@TInGameCharacterSelectedGroup@@UAEPBDXZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c050 ??_GTInGameCharacterSelectedGroup@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c0f0 ?GetTypeInfo@TInGameSequenceSelectedGroup@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c120 ?IsTypeOf@TInGameSequenceSelectedGroup@@UBE_NUTTypeInfoPrim@@@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c1a0 ?GetParentTypeInfo@TInGameSequenceSelectedGroup@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c1d0 ?GetTypeName@TInGameSequenceSelectedGroup@@UAEPBDXZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c1f0 ??_GTInGameSequenceSelectedGroup@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c230 ??_GTTimeScrubber@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c270 ?SetCurrentFrame@TTimeScrubberSequenceEventBase@@UAEXH@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c280 ??_GTTimeScrubberSequenceEventBase@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c2c0 ??_GTTimeScrubberSoundEvent@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c310 ??_GTTimeScrubberFootstepEvent@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c360 ?GetTypeInfo@TInGameSequenceEditorCharacterElement@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c390 ?IsTypeOf@TInGameSequenceEditorCharacterElement@@UBE_NUTTypeInfoPrim@@@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c410 ?GetParentTypeInfo@TInGameSequenceEditorCharacterElement@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c440 ?GetTypeName@TInGameSequenceEditorCharacterElement@@UAEPBDXZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c460 ??_GTInGameSequenceEditorCharacterElement@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c4b0 ?GetTypeInfo@TInGameSequenceEditorEventElement@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c4e0 ?IsTypeOf@TInGameSequenceEditorEventElement@@UBE_NUTTypeInfoPrim@@@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c560 ?GetParentTypeInfo@TInGameSequenceEditorEventElement@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c590 ?GetTypeName@TInGameSequenceEditorEventElement@@UAEPBDXZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c5b0 ??_GTInGameSequenceEditorEventElement@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c600 ?GetTypeInfo@TInGameSoundListGroup@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c630 ?IsTypeOf@TInGameSoundListGroup@@UBE_NUTTypeInfoPrim@@@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c6b0 ?GetParentTypeInfo@TInGameSoundListGroup@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c6e0 ?GetTypeName@TInGameSoundListGroup@@UAEPBDXZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c700 ?HasInputBeenUsed@TInGameSoundListGroup@@MBE_NXZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c720 ??_GTInGameSoundListGroup@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086c860 ??_ETInGameCreateTickEventGroup@@UAEPAXI@Z // Verify the tick-event vtable and deleting destructor.
-// FUNCTION: SHH 0x1086c9a0 ??_GTInGameCreateLoadEventGroup@@UAEPAXI@Z // Verify the load-event vtable and deleting destructor.
-// FUNCTION: SHH 0x1086c9e0 ?GetTypeInfo@TInGameSequenceEditorSoundNameField@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086ca10 ?IsTypeOf@TInGameSequenceEditorSoundNameField@@UBE_NUTTypeInfoPrim@@@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086ca90 ?GetParentTypeInfo@TInGameSequenceEditorSoundNameField@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086cac0 ?GetTypeName@TInGameSequenceEditorSoundNameField@@UAEPBDXZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086cae0 ??_GTInGameSequenceEditorSoundNameField@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086cb60 ?GetTypeInfo@TInGameSequenceEditorSoundListElement@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086cb90 ?IsTypeOf@TInGameSequenceEditorSoundListElement@@UBE_NUTTypeInfoPrim@@@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086cc10 ?GetParentTypeInfo@TInGameSequenceEditorSoundListElement@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086cc40 ?GetTypeName@TInGameSequenceEditorSoundListElement@@UAEPBDXZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086cc60 ??_GTInGameSequenceEditorSoundListElement@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086cd00 ?GetTypeInfo@TInGameSequenceEditorEventEditElement@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086cd30 ?IsTypeOf@TInGameSequenceEditorEventEditElement@@UBE_NUTTypeInfoPrim@@@Z // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086cdb0 ?GetParentTypeInfo@TInGameSequenceEditorEventEditElement@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086cde0 ?GetTypeName@TInGameSequenceEditorEventEditElement@@UAEPBDXZ // Verify the emitted inline body and its retail vtable.
-// FUNCTION: SHH 0x1086ce00 ??_GTInGameSequenceEditorEventEditElement@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable.
+// FUNCTION: SHH 0x1086b930 ?GetTypeInfo@TInGameSequenceEditor@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x8277e9c8
+// FUNCTION: SHH 0x1086b960 ?IsTypeOf@TInGameSequenceEditor@@UBE_NUTTypeInfoPrim@@@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x8277ea00
+// FUNCTION: SHH 0x1086b9e0 ?GetParentTypeInfo@TInGameSequenceEditor@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x8277ea90
+// FUNCTION: SHH 0x1086ba10 ?GetTypeName@TInGameSequenceEditor@@UAEPBDXZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x8277e980
+// FUNCTION: SHH 0x1086ba30 ??_GTInGameSequenceEditor@@MAEPAXI@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x8277fa40
+// FUNCTION: SHH 0x1086ba70 ??1TInGameSequenceEditorCommand@@UAE@XZ // STUB: SHH360 0x82776e60
+// FUNCTION: SHH 0x1086ba90 ??_GTInGameSequenceEditorCommand@@UAEPAXI@Z // STUB: SHH360 0x82776e68
+// FUNCTION: SHH 0x1086bb50 ?GetCreateLoadEventGroup@TInGameSequenceEditor@@IAEPAUTInGameCreateLoadEventGroup@@XZ // STUB: SHH360 0x82776d40
+// FUNCTION: SHH 0x1086bbb0 ??1TInGameSequenceEditorBaseGroup@@UAE@XZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x827769b8
+// FUNCTION: SHH 0x1086bc20 ?GetTypeInfo@TInGameSequenceEditorBaseGroup@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82779628
+// FUNCTION: SHH 0x1086bc50 ?IsTypeOf@TInGameSequenceEditorBaseGroup@@UBE_NUTTypeInfoPrim@@@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82779660
+// FUNCTION: SHH 0x1086bcd0 ?GetParentTypeInfo@TInGameSequenceEditorBaseGroup@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x827796f0
+// FUNCTION: SHH 0x1086bd00 ?GetTypeName@TInGameSequenceEditorBaseGroup@@UAEPBDXZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82776a10
+// FUNCTION: SHH 0x1086bd20 ??_GTInGameSequenceEditorBaseGroup@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82776a20
+// FUNCTION: SHH 0x1086bdb0 ?GetTypeInfo@TInGameEditEventsGroup@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x8277fc38
+// FUNCTION: SHH 0x1086bde0 ?IsTypeOf@TInGameEditEventsGroup@@UBE_NUTTypeInfoPrim@@@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x8277fc70
+// FUNCTION: SHH 0x1086be60 ?GetParentTypeInfo@TInGameEditEventsGroup@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x8277fd00
+// FUNCTION: SHH 0x1086be90 ?GetTypeName@TInGameEditEventsGroup@@UAEPBDXZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x8277fb88
+// FUNCTION: SHH 0x1086beb0 ??_GTInGameEditEventsGroup@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x8277fb98
+// FUNCTION: SHH 0x1086bf50 ?GetTypeInfo@TInGameCharacterSelectedGroup@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82779c00
+// FUNCTION: SHH 0x1086bf80 ?IsTypeOf@TInGameCharacterSelectedGroup@@UBE_NUTTypeInfoPrim@@@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82779c38
+// FUNCTION: SHH 0x1086c000 ?GetParentTypeInfo@TInGameCharacterSelectedGroup@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82779cc8
+// FUNCTION: SHH 0x1086c030 ?GetTypeName@TInGameCharacterSelectedGroup@@UAEPBDXZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82779b50
+// FUNCTION: SHH 0x1086c050 ??_GTInGameCharacterSelectedGroup@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82779b60
+// FUNCTION: SHH 0x1086c0f0 ?GetTypeInfo@TInGameSequenceSelectedGroup@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82779ed8
+// FUNCTION: SHH 0x1086c120 ?IsTypeOf@TInGameSequenceSelectedGroup@@UBE_NUTTypeInfoPrim@@@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82779f10
+// FUNCTION: SHH 0x1086c1a0 ?GetParentTypeInfo@TInGameSequenceSelectedGroup@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82779fa0
+// FUNCTION: SHH 0x1086c1d0 ?GetTypeName@TInGameSequenceSelectedGroup@@UAEPBDXZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82779e90
+// FUNCTION: SHH 0x1086c1f0 ??_GTInGameSequenceSelectedGroup@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82779fd8
+// FUNCTION: SHH 0x1086c230 ??_GTTimeScrubber@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x8277eac8
+// FUNCTION: SHH 0x1086c270 ?SetCurrentFrame@TTimeScrubberSequenceEventBase@@UAEXH@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82776848
+// FUNCTION: SHH 0x1086c280 ??_GTTimeScrubberSequenceEventBase@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82776870
+// FUNCTION: SHH 0x1086c2c0 ??_GTTimeScrubberSoundEvent@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82777a48
+// FUNCTION: SHH 0x1086c310 ??_GTTimeScrubberFootstepEvent@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82777b90
+// FUNCTION: SHH 0x1086c360 ?GetTypeInfo@TInGameSequenceEditorCharacterElement@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82779110
+// FUNCTION: SHH 0x1086c390 ?IsTypeOf@TInGameSequenceEditorCharacterElement@@UBE_NUTTypeInfoPrim@@@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82779148
+// FUNCTION: SHH 0x1086c410 ?GetParentTypeInfo@TInGameSequenceEditorCharacterElement@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x827791d8
+// FUNCTION: SHH 0x1086c440 ?GetTypeName@TInGameSequenceEditorCharacterElement@@UAEPBDXZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82777c28
+// FUNCTION: SHH 0x1086c460 ??_GTInGameSequenceEditorCharacterElement@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82777c48
+// FUNCTION: SHH 0x1086c4b0 ?GetTypeInfo@TInGameSequenceEditorEventElement@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x827793b8
+// FUNCTION: SHH 0x1086c4e0 ?IsTypeOf@TInGameSequenceEditorEventElement@@UBE_NUTTypeInfoPrim@@@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x827793f0
+// FUNCTION: SHH 0x1086c560 ?GetParentTypeInfo@TInGameSequenceEditorEventElement@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82779480
+// FUNCTION: SHH 0x1086c590 ?GetTypeName@TInGameSequenceEditorEventElement@@UAEPBDXZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82777d08
+// FUNCTION: SHH 0x1086c5b0 ??_GTInGameSequenceEditorEventElement@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82777d28
+// FUNCTION: SHH 0x1086c600 ?GetTypeInfo@TInGameSoundListGroup@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82779760
+// FUNCTION: SHH 0x1086c630 ?IsTypeOf@TInGameSoundListGroup@@UBE_NUTTypeInfoPrim@@@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82779798
+// FUNCTION: SHH 0x1086c6b0 ?GetParentTypeInfo@TInGameSoundListGroup@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82779828
+// FUNCTION: SHH 0x1086c6e0 ?GetTypeName@TInGameSoundListGroup@@UAEPBDXZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82777e48
+// FUNCTION: SHH 0x1086c700 ?HasInputBeenUsed@TInGameSoundListGroup@@MBE_NXZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82777e58
+// FUNCTION: SHH 0x1086c720 ??_GTInGameSoundListGroup@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x8277a3a0
+// FUNCTION: SHH 0x1086c860 ??_ETInGameCreateTickEventGroup@@UAEPAXI@Z // Verify the tick-event vtable and deleting destructor. // STUB: SHH360 0x8277e478
+// FUNCTION: SHH 0x1086c9a0 ??_GTInGameCreateLoadEventGroup@@UAEPAXI@Z // Verify the load-event vtable and deleting destructor. // STUB: SHH360 0x8277e4c8
+// FUNCTION: SHH 0x1086c9e0 ?GetTypeInfo@TInGameSequenceEditorSoundNameField@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x827794f0
+// FUNCTION: SHH 0x1086ca10 ?IsTypeOf@TInGameSequenceEditorSoundNameField@@UBE_NUTTypeInfoPrim@@@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82779528
+// FUNCTION: SHH 0x1086ca90 ?GetParentTypeInfo@TInGameSequenceEditorSoundNameField@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x827795b8
+// FUNCTION: SHH 0x1086cac0 ?GetTypeName@TInGameSequenceEditorSoundNameField@@UAEPBDXZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x827784e8
+// FUNCTION: SHH 0x1086cae0 ??_GTInGameSequenceEditorSoundNameField@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82778508
+// FUNCTION: SHH 0x1086cb60 ?GetTypeInfo@TInGameSequenceEditorSoundListElement@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82779248
+// FUNCTION: SHH 0x1086cb90 ?IsTypeOf@TInGameSequenceEditorSoundListElement@@UBE_NUTTypeInfoPrim@@@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82779280
+// FUNCTION: SHH 0x1086cc10 ?GetParentTypeInfo@TInGameSequenceEditorSoundListElement@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82779310
+// FUNCTION: SHH 0x1086cc40 ?GetTypeName@TInGameSequenceEditorSoundListElement@@UAEPBDXZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x827785f8
+// FUNCTION: SHH 0x1086cc60 ??_GTInGameSequenceEditorSoundListElement@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82778658
+// FUNCTION: SHH 0x1086cd00 ?GetTypeInfo@TInGameSequenceEditorEventEditElement@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x827805e8
+// FUNCTION: SHH 0x1086cd30 ?IsTypeOf@TInGameSequenceEditorEventEditElement@@UBE_NUTTypeInfoPrim@@@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82780620
+// FUNCTION: SHH 0x1086cdb0 ?GetParentTypeInfo@TInGameSequenceEditorEventEditElement@@UBE?AUTTypeInfoPrim@@XZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x827806b0
+// FUNCTION: SHH 0x1086cde0 ?GetTypeName@TInGameSequenceEditorEventEditElement@@UAEPBDXZ // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82780568
+// FUNCTION: SHH 0x1086ce00 ??_GTInGameSequenceEditorEventEditElement@@UAEPAXI@Z // Verify the emitted inline body and its retail vtable. // STUB: SHH360 0x82780588
 
-// FUNCTION: SHH 0x1086cf60 ??0?$TArray@PAUTTimeScrubberSequenceEventBase@@@@QAE@XZ
-// FUNCTION: SHH 0x1086cfe0 ??1?$TArray@PAUTTimeScrubberSequenceEventBase@@@@UAE@XZ
-// FUNCTION: SHH 0x1086d0d0 ?Clear@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@QAEXXZ
-// FUNCTION: SHH 0x1086d150 ?Reset@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@QAEXXZ
-// FUNCTION: SHH 0x1086d200 ?OnHeapSwitch@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@UAEXXZ
-// FUNCTION: SHH 0x1086d240 ?OnHeapReset@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@UAEXXZ
-// FUNCTION: SHH 0x1086d300 ?Add@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@QAEHABQAUTTimeScrubberSequenceEventBase@@@Z
-// FUNCTION: SHH 0x1086d460 ?Remove@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@QAE_NH@Z
-// FUNCTION: SHH 0x1086d4d0 ?Sort@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@QAEXP6AHPBQAUTTimeScrubberSequenceEventBase@@0@Z@Z
-// FUNCTION: SHH 0x1086e9d0 ??_E?$TArray@PAUTTimeScrubberSequenceEventBase@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1086ea50 ?Idx@?$TArray@I@@QBEHABI@Z
-// FUNCTION: SHH 0x1086eab0 ?At@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@QAEAAPAUTTimeScrubberSequenceEventBase@@H@Z
-// FUNCTION: SHH 0x1086eba0 ?At@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@QBEABQAUTTimeScrubberSequenceEventBase@@H@Z
-// FUNCTION: SHH 0x1086ec90 ?Erase@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@QAEXPAPAUTTimeScrubberSequenceEventBase@@0@Z
-// FUNCTION: SHH 0x1086ed70 ?Idx@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@QBEHABQAUTTimeScrubberSequenceEventBase@@@Z
-// FUNCTION: SHH 0x1086edd0 ?Sort@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@QAEXHHP6AHPBQAUTTimeScrubberSequenceEventBase@@0@Z@Z
-// FUNCTION: SHH 0x1086eee0 ?Expand@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@AAEXH@Z
-// FUNCTION: SHH 0x1086ef80 ?MoveToNewBuffer@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@AAEXXZ
-// FUNCTION: SHH 0x1086f030 ?At@?$TArray@PAUTCharEvent_TickEvent@@@@QBEABQAUTCharEvent_TickEvent@@H@Z
-// FUNCTION: SHH 0x1086f120 ?Remove@?$TArray@PAUTCharEventNode@@@@QAE_NH@Z
-// FUNCTION: SHH 0x1086f190 ?Idx@?$TArray@PAUTCharEventNode@@@@QBEHABQAUTCharEventNode@@@Z
-// FUNCTION: SHH 0x108701a0 ?SetAllocLength@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@QAEXH@Z
-// FUNCTION: SHH 0x10870350 ?Allocate@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@CAPAPAUTTimeScrubberSequenceEventBase@@H@Z
+// FUNCTION: SHH 0x1086cf60 ??0?$TArray@PAUTTimeScrubberSequenceEventBase@@@@QAE@XZ // STUB: SHH360 0x827789a8
+// FUNCTION: SHH 0x1086cfe0 ??1?$TArray@PAUTTimeScrubberSequenceEventBase@@@@UAE@XZ // STUB: SHH360 0x8277c2a8
+// FUNCTION: SHH 0x1086d0d0 ?Clear@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@QAEXXZ // STUB: SHH360 0x8277c320
+// FUNCTION: SHH 0x1086d150 ?Reset@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@QAEXXZ // STUB: SHH360 0x8277c368
+// FUNCTION: SHH 0x1086d200 ?OnHeapSwitch@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@UAEXXZ // STUB: SHH360 0x82778a00
+// FUNCTION: SHH 0x1086d240 ?OnHeapReset@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@UAEXXZ // STUB: SHH360 0x8277c3d0
+// FUNCTION: SHH 0x1086d300 ?Add@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@QAEHABQAUTTimeScrubberSequenceEventBase@@@Z // STUB: SHH360 0x8277e518
+// FUNCTION: SHH 0x1086d460 ?Remove@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@QAE_NH@Z // STUB: SHH360 0x8277d7f0
+// FUNCTION: SHH 0x1086d4d0 ?Sort@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@QAEXP6AHPBQAUTTimeScrubberSequenceEventBase@@0@Z@Z // STUB: SHH360 0x8277a400
+// FUNCTION: SHH 0x1086e9d0 ??_E?$TArray@PAUTTimeScrubberSequenceEventBase@@@@UAEPAXI@Z // STUB: SHH360 0x8277c438
+// FUNCTION: SHH 0x1086ea50 ?Idx@?$TArray@I@@QBEHABI@Z // STUB: SHH360 0x82778ab0
+// FUNCTION: SHH 0x1086eab0 ?At@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@QAEAAPAUTTimeScrubberSequenceEventBase@@H@Z // STUB: SHH360 0x82778b18
+// FUNCTION: SHH 0x1086eba0 ?At@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@QBEABQAUTTimeScrubberSequenceEventBase@@H@Z // STUB: SHH360 0x82778ba0
+// FUNCTION: SHH 0x1086ec90 ?Erase@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@QAEXPAPAUTTimeScrubberSequenceEventBase@@0@Z // STUB: SHH360 0x8277c488
+// FUNCTION: SHH 0x1086ed70 ?Idx@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@QBEHABQAUTTimeScrubberSequenceEventBase@@@Z // STUB: SHH360 0x82778c28
+// FUNCTION: SHH 0x1086edd0 ?Sort@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@QAEXHHP6AHPBQAUTTimeScrubberSequenceEventBase@@0@Z@Z // STUB: SHH360 0x82778c70
+// FUNCTION: SHH 0x1086eee0 ?Expand@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@AAEXH@Z // STUB: SHH360 0x8277d970
+// FUNCTION: SHH 0x1086ef80 ?MoveToNewBuffer@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@AAEXXZ // STUB: SHH360 0x8277c530
+// FUNCTION: SHH 0x1086f030 ?At@?$TArray@PAUTCharEvent_TickEvent@@@@QBEABQAUTCharEvent_TickEvent@@H@Z // STUB: SHH360 0x82778d20
+// FUNCTION: SHH 0x1086f120 ?Remove@?$TArray@PAUTCharEventNode@@@@QAE_NH@Z // STUB: SHH360 0x8277c5c0
+// FUNCTION: SHH 0x1086f190 ?Idx@?$TArray@PAUTCharEventNode@@@@QBEHABQAUTCharEventNode@@@Z // STUB: SHH360 0x82778da8
+// FUNCTION: SHH 0x108701a0 ?SetAllocLength@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@QAEXH@Z // STUB: SHH360 0x8277c620
+// FUNCTION: SHH 0x10870350 ?Allocate@?$TArray@PAUTTimeScrubberSequenceEventBase@@@@CAPAPAUTTimeScrubberSequenceEventBase@@H@Z // STUB: SHH360 0x82778fd8
 
 template TArray<TTimeScrubberSequenceEventBase*>::TArray();
 template TArray<TTimeScrubberSequenceEventBase*>::~TArray();
@@ -3211,59 +3211,59 @@ template int TArray<TCharEventNode*>::Idx(TCharEventNode* const&)const ;
 template void TArray<TTimeScrubberSequenceEventBase*>::SetAllocLength(int);
 template TTimeScrubberSequenceEventBase** TArray<TTimeScrubberSequenceEventBase*>::Allocate(int);
 
-// FUNCTION: SHH 0x1086e5f0 ??0?$TArray@UTLoadedSoundInfo@@@@QAE@XZ
+// FUNCTION: SHH 0x1086e5f0 ??0?$TArray@UTLoadedSoundInfo@@@@QAE@XZ // STUB: SHH360 0x82778a28
 template TArray<TLoadedSoundInfo>::TArray();
-// FUNCTION: SHH 0x1086e670 ??1?$TArray@UTLoadedSoundInfo@@@@UAE@XZ
+// FUNCTION: SHH 0x1086e670 ??1?$TArray@UTLoadedSoundInfo@@@@UAE@XZ // STUB: SHH360 0x8277e5f8
 template TArray<TLoadedSoundInfo>::~TArray();
-// FUNCTION: SHH 0x1086e770 ?OnHeapSwitch@?$TArray@UTLoadedSoundInfo@@@@UAEXXZ
+// FUNCTION: SHH 0x1086e770 ?OnHeapSwitch@?$TArray@UTLoadedSoundInfo@@@@UAEXXZ // STUB: SHH360 0x82778a80
 template void TArray<TLoadedSoundInfo>::OnHeapSwitch();
-// FUNCTION: SHH 0x1086e7b0 ?OnHeapReset@?$TArray@UTLoadedSoundInfo@@@@UAEXXZ
+// FUNCTION: SHH 0x1086e7b0 ?OnHeapReset@?$TArray@UTLoadedSoundInfo@@@@UAEXXZ // STUB: SHH360 0x8277e698
 template void TArray<TLoadedSoundInfo>::OnHeapReset();
-// FUNCTION: SHH 0x1086ea10 ??_G?$TArray@UTLoadedSoundInfo@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x108700b0 ?At@?$TArray@UTLoadedSoundInfo@@@@QAEAAUTLoadedSoundInfo@@H@Z
+// FUNCTION: SHH 0x1086ea10 ??_G?$TArray@UTLoadedSoundInfo@@@@UAEPAXI@Z // STUB: SHH360 0x8277e728
+// FUNCTION: SHH 0x108700b0 ?At@?$TArray@UTLoadedSoundInfo@@@@QAEAAUTLoadedSoundInfo@@H@Z // STUB: SHH360 0x82778f50
 template TLoadedSoundInfo& TArray<TLoadedSoundInfo>::At(int);
 
-// FUNCTION: SHH 0x1086d500 ??$rtti_cast@UTInGameSequenceEditorEventElement@@@@YAPAUTInGameSequenceEditorEventElement@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1086d500 ??$rtti_cast@UTInGameSequenceEditorEventElement@@@@YAPAUTInGameSequenceEditorEventElement@@PAUTRTTI@@@Z // STUB: SHH360 0x8277a418
 template TInGameSequenceEditorEventElement* rtti_cast<TInGameSequenceEditorEventElement>(TRTTI*);
-// FUNCTION: SHH 0x1086d570 ??$rtti_cast@UTInGameSequenceEditorCharacterElement@@@@YAPAUTInGameSequenceEditorCharacterElement@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1086d570 ??$rtti_cast@UTInGameSequenceEditorCharacterElement@@@@YAPAUTInGameSequenceEditorCharacterElement@@PAUTRTTI@@@Z // STUB: SHH360 0x8277a488
 template TInGameSequenceEditorCharacterElement* rtti_cast<TInGameSequenceEditorCharacterElement>(TRTTI*);
-// FUNCTION: SHH 0x1086e430 ??$rtti_cast@UTCharEvent_PlaySound@@@@YAPAUTCharEvent_PlaySound@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1086e430 ??$rtti_cast@UTCharEvent_PlaySound@@@@YAPAUTCharEvent_PlaySound@@PAUTRTTI@@@Z // STUB: SHH360 0x8277a4f8
 template TCharEvent_PlaySound* rtti_cast<TCharEvent_PlaySound>(TRTTI*);
-// FUNCTION: SHH 0x1086e4a0 ??$rtti_cast@UTCharEvent_Footstep@@@@YAPAUTCharEvent_Footstep@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1086e4a0 ??$rtti_cast@UTCharEvent_Footstep@@@@YAPAUTCharEvent_Footstep@@PAUTRTTI@@@Z // STUB: SHH360 0x8277a568
 template TCharEvent_Footstep* rtti_cast<TCharEvent_Footstep>(TRTTI*);
-// FUNCTION: SHH 0x1086e510 ??$rtti_cast@UTInGameSequenceEditorBaseGroup@@@@YAPAUTInGameSequenceEditorBaseGroup@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1086e510 ??$rtti_cast@UTInGameSequenceEditorBaseGroup@@@@YAPAUTInGameSequenceEditorBaseGroup@@PAUTRTTI@@@Z // STUB: SHH360 0x8277a5d8
 template TInGameSequenceEditorBaseGroup* rtti_cast<TInGameSequenceEditorBaseGroup>(TRTTI*);
-// FUNCTION: SHH 0x1086e580 ??$rtti_cast@UTInGameSequenceEditorEventEditElement@@@@YAPAUTInGameSequenceEditorEventEditElement@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1086e580 ??$rtti_cast@UTInGameSequenceEditorEventEditElement@@@@YAPAUTInGameSequenceEditorEventEditElement@@PAUTRTTI@@@Z // STUB: SHH360 0x8277a648
 template TInGameSequenceEditorEventEditElement* rtti_cast<TInGameSequenceEditorEventEditElement>(TRTTI*);
-// FUNCTION: SHH 0x1086e880 ??$rtti_cast@UTInGameSequenceEditorSoundListElement@@@@YAPAUTInGameSequenceEditorSoundListElement@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1086e880 ??$rtti_cast@UTInGameSequenceEditorSoundListElement@@@@YAPAUTInGameSequenceEditorSoundListElement@@PAUTRTTI@@@Z // STUB: SHH360 0x8277a6c0
 template TInGameSequenceEditorSoundListElement* rtti_cast<TInGameSequenceEditorSoundListElement>(TRTTI*);
-// FUNCTION: SHH 0x1086e8f0 ??$rtti_cast@UTInGameSequenceEditorSoundNameField@@@@YAPAUTInGameSequenceEditorSoundNameField@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1086e8f0 ??$rtti_cast@UTInGameSequenceEditorSoundNameField@@@@YAPAUTInGameSequenceEditorSoundNameField@@PAUTRTTI@@@Z // STUB: SHH360 0x8277a730
 template TInGameSequenceEditorSoundNameField* rtti_cast<TInGameSequenceEditorSoundNameField>(TRTTI*);
-// FUNCTION: SHH 0x1086e960 ??$rtti_cast@UTCharEvent_TickEvent@@@@YAPAUTCharEvent_TickEvent@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1086e960 ??$rtti_cast@UTCharEvent_TickEvent@@@@YAPAUTCharEvent_TickEvent@@PAUTRTTI@@@Z // STUB: SHH360 0x8277a7a0
 template TCharEvent_TickEvent* rtti_cast<TCharEvent_TickEvent>(TRTTI*);
 
 // XML serialization template instances owned by ScriptSequenceEditor.obj:
-// FUNCTION: SHH 0x1086e3a0 ??$XML_Serialize@UTInGameSequenceEditorXMLUserOptions@@@TXMLDataLoader@@SA_NPBDAAUTInGameSequenceEditorXMLUserOptions@@ABUTFileName@@PAX@Z
+// FUNCTION: SHH 0x1086e3a0 ??$XML_Serialize@UTInGameSequenceEditorXMLUserOptions@@@TXMLDataLoader@@SA_NPBDAAUTInGameSequenceEditorXMLUserOptions@@ABUTFileName@@PAX@Z // STUB: SHH360 0x82786950
 template bool TXMLDataLoader::XML_Serialize<TInGameSequenceEditorXMLUserOptions>(const char*, TInGameSequenceEditorXMLUserOptions&, const TFileName&, void*);
-// FUNCTION: SHH 0x1086f1f0 ??$Res_DeserializeBinary@UTInGameSequenceEditorXMLUserOptions@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z
+// FUNCTION: SHH 0x1086f1f0 ??$Res_DeserializeBinary@UTInGameSequenceEditorXMLUserOptions@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x827848d8
 template void* TXMLDataLoader::Res_DeserializeBinary<TInGameSequenceEditorXMLUserOptions>(TArchive&, int, const TFileName&, void*);
-// FUNCTION: SHH 0x1086fc40 ??$XML_SerializeBinary@UTInGameSequenceEditorXMLUserOptions@@@TXMLDataLoader@@SA_NAAUTInGameSequenceEditorXMLUserOptions@@ABUTFileName@@@Z
-// FUNCTION: SHH 0x1086fe30 ??$XML_SerializeText@UTInGameSequenceEditorXMLUserOptions@@@TXMLDataLoader@@SA_NPBDAAUTInGameSequenceEditorXMLUserOptions@@ABUTFileName@@PAX@Z
-// FUNCTION: SHH 0x108703a0 ??$XML_DeserializeBinary@UTInGameSequenceEditorXMLUserOptions@@@TXMLPropertyArchiveHandler@@QAE_NAAUTInGameSequenceEditorXMLUserOptions@@AAUTArchive@@@Z
-// FUNCTION: SHH 0x10870720 ??$XML_SerializeBinary@UTInGameSequenceEditorXMLUserOptions@@@TXMLPropertyArchiveHandler@@QAE_NAAUTInGameSequenceEditorXMLUserOptions@@AAUTArchive@@@Z
-// FUNCTION: SHH 0x10870820 ??$Serialize@UTInGameSequenceEditorXMLUserOptions@@@TXMLPropertyFormatter@@AAEXPBDAAUTInGameSequenceEditorXMLUserOptions@@AAUTArchive@@@Z
-// FUNCTION: SHH 0x10870930 ??$XML_DeserializeText@UTInGameSequenceEditorXMLUserOptions@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTInGameSequenceEditorXMLUserOptions@@AAUTTextReader@@PAUTSaxParserInterface@@@Z
+// FUNCTION: SHH 0x1086fc40 ??$XML_SerializeBinary@UTInGameSequenceEditorXMLUserOptions@@@TXMLDataLoader@@SA_NAAUTInGameSequenceEditorXMLUserOptions@@ABUTFileName@@@Z // STUB: SHH360 0x82784be8
+// FUNCTION: SHH 0x1086fe30 ??$XML_SerializeText@UTInGameSequenceEditorXMLUserOptions@@@TXMLDataLoader@@SA_NPBDAAUTInGameSequenceEditorXMLUserOptions@@ABUTFileName@@PAX@Z // STUB: SHH360 0x82784ce0
+// FUNCTION: SHH 0x108703a0 ??$XML_DeserializeBinary@UTInGameSequenceEditorXMLUserOptions@@@TXMLPropertyArchiveHandler@@QAE_NAAUTInGameSequenceEditorXMLUserOptions@@AAUTArchive@@@Z // STUB: SHH360 0x82783548
+// FUNCTION: SHH 0x10870720 ??$XML_SerializeBinary@UTInGameSequenceEditorXMLUserOptions@@@TXMLPropertyArchiveHandler@@QAE_NAAUTInGameSequenceEditorXMLUserOptions@@AAUTArchive@@@Z // STUB: SHH360 0x827836d0
+// FUNCTION: SHH 0x10870820 ??$Serialize@UTInGameSequenceEditorXMLUserOptions@@@TXMLPropertyFormatter@@AAEXPBDAAUTInGameSequenceEditorXMLUserOptions@@AAUTArchive@@@Z // STUB: SHH360 0x82782ee8
+// FUNCTION: SHH 0x10870930 ??$XML_DeserializeText@UTInGameSequenceEditorXMLUserOptions@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTInGameSequenceEditorXMLUserOptions@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x82783818
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TInGameSequenceEditorXMLUserOptions>(const char*, TInGameSequenceEditorXMLUserOptions&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x10870a20 ??$SerializeMain@UTInGameSequenceEditorXMLUserOptions@@@TXMLPropertyArchiveHandler@@AAE_NPBDAAUTInGameSequenceEditorXMLUserOptions@@ABUTString@@ABUTFileName@@PAUTSaxParserInterface@@@Z
-// FUNCTION: SHH 0x10870c20 ??$Serialize@UTInGameSequenceEditorXMLUserOptions@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTInGameSequenceEditorXMLUserOptions@@AAUTArchive@@@Z
-// FUNCTION: SHH 0x10870d80 ??$Deserialize@UTInGameSequenceEditorXMLUserOptions@@@TXMLPropertyFormatter@@AAEXPBDAAUTInGameSequenceEditorXMLUserOptions@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH 0x10870a20 ??$SerializeMain@UTInGameSequenceEditorXMLUserOptions@@@TXMLPropertyArchiveHandler@@AAE_NPBDAAUTInGameSequenceEditorXMLUserOptions@@ABUTString@@ABUTFileName@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x82782f80
+// FUNCTION: SHH 0x10870c20 ??$Serialize@UTInGameSequenceEditorXMLUserOptions@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTInGameSequenceEditorXMLUserOptions@@AAUTArchive@@@Z // STUB: SHH360 0x827810e0
+// FUNCTION: SHH 0x10870d80 ??$Deserialize@UTInGameSequenceEditorXMLUserOptions@@@TXMLPropertyFormatter@@AAEXPBDAAUTInGameSequenceEditorXMLUserOptions@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x827830a8
 
 // FUNCTION: SHH 0x1086cb30 ??1TI_C_D_D_FieldTString@@UAE@XZ
-// FUNCTION: SHH 0x1086f710 ??$Res_DeserializeText@UTInGameSequenceEditorXMLUserOptions@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z
+// FUNCTION: SHH 0x1086f710 ??$Res_DeserializeText@UTInGameSequenceEditorXMLUserOptions@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82786998
 template void* TXMLDataLoader::Res_DeserializeText<TInGameSequenceEditorXMLUserOptions>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x108705f0 ??$XML_DeserializeText@UTInGameSequenceEditorXMLUserOptions@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTInGameSequenceEditorXMLUserOptions@@AAUTArchive@@HPAUTSaxParserInterface@@@Z
+// FUNCTION: SHH 0x108705f0 ??$XML_DeserializeText@UTInGameSequenceEditorXMLUserOptions@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTInGameSequenceEditorXMLUserOptions@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // STUB: SHH360 0x82784e30
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TInGameSequenceEditorXMLUserOptions>(char const*, TInGameSequenceEditorXMLUserOptions&, TArchive&, int, TSaxParserInterface*);
 // FUNCTION: SHH 0x1086bad0 ??HTVector2@@QBE?AU0@ABU0@@Z
-// FUNCTION: SHH 0x1086d5e0 ??$XML_Deserialize@UTInGameSequenceEditorXMLUserOptions@@@TXMLDataLoader@@SA_NPBDAAUTInGameSequenceEditorXMLUserOptions@@ABUTFileName@@_N@Z
-// FUNCTION: SHH 0x1086f390 ??$XML_DeserializeDelegate@UTInGameSequenceEditorXMLUserOptions@@@TXMLDataLoader@@SA_NPBDAAUTInGameSequenceEditorXMLUserOptions@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z
-// FUNCTION: SHH 0x1086f8d0 ??$XML_SerializeBinaryOnlyIfNeeded@UTInGameSequenceEditorXMLUserOptions@@@TXMLDataLoader@@SAXAAUTInGameSequenceEditorXMLUserOptions@@ABUTFileName@@I@Z
+// FUNCTION: SHH 0x1086d5e0 ??$XML_Deserialize@UTInGameSequenceEditorXMLUserOptions@@@TXMLDataLoader@@SA_NPBDAAUTInGameSequenceEditorXMLUserOptions@@ABUTFileName@@_N@Z // STUB: SHH360 0x82787738
+// FUNCTION: SHH 0x1086f390 ??$XML_DeserializeDelegate@UTInGameSequenceEditorXMLUserOptions@@@TXMLDataLoader@@SA_NPBDAAUTInGameSequenceEditorXMLUserOptions@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82778df0
+// FUNCTION: SHH 0x1086f8d0 ??$XML_SerializeBinaryOnlyIfNeeded@UTInGameSequenceEditorXMLUserOptions@@@TXMLDataLoader@@SAXAAUTInGameSequenceEditorXMLUserOptions@@ABUTFileName@@I@Z // STUB: SHH360 0x827849d8

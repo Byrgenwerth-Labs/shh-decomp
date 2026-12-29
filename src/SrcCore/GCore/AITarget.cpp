@@ -51,7 +51,7 @@ TAIWorldState* TAITarget::s_pDummyWorldState = 0;
 // GLOBAL: SHH 0x11a9d578
 int TAITarget::s_nDummyWorldStateRefCount = 0;
 
-TAITarget::TAITarget() : m_pAI(0), m_hVisionBlocker(0), m_eTargetSelectionAction(ACTIONTYPE_INVALID), m_dwLastTargetTrackingFlags(TGTTRACK_Normal), m_fNextVisUpdateTime(0.0f), m_vVisiblePosition(0.0f, 0.0f, 0.0f), m_fTargetDistSq(0.0f), m_bPrevWalkableResult(false), m_fNextWalkableCheckTime(0.0f) // FUNCTION: SHH 0x1060ecc0
+TAITarget::TAITarget() : m_pAI(0), m_hVisionBlocker(0), m_eTargetSelectionAction(ACTIONTYPE_INVALID), m_dwLastTargetTrackingFlags(TGTTRACK_Normal), m_fNextVisUpdateTime(0.0f), m_vVisiblePosition(0.0f, 0.0f, 0.0f), m_fTargetDistSq(0.0f), m_bPrevWalkableResult(false), m_fNextWalkableCheckTime(0.0f) // FUNCTION: SHH 0x1060ecc0 // FUNCTION: SHH360 0x825dbf90
 {
 	// The shared planning state lives until the last target is destroyed.
 	if (!s_pDummyWorldState)
@@ -61,7 +61,7 @@ TAITarget::TAITarget() : m_pAI(0), m_hVisionBlocker(0), m_eTargetSelectionAction
 
 }
 
-TAITarget::~TAITarget() // FUNCTION: SHH 0x1060edf0
+TAITarget::~TAITarget() // FUNCTION: SHH 0x1060edf0 // FUNCTION: SHH360 0x825dbad0
 {
 	if (--s_nDummyWorldStateRefCount == 0)
 	{
@@ -79,12 +79,12 @@ TAITarget::~TAITarget() // FUNCTION: SHH 0x1060edf0
 
 
 
-void TAITarget::Save() // FUNCTION: SHH 0x1060ee50
+void TAITarget::Save() // FUNCTION: SHH 0x1060ee50 // FUNCTION: SHH360 0x825dbb38
 {
 
 }
 
-void TAITarget::Load() // FUNCTION: SHH 0x1060ee60
+void TAITarget::Load() // FUNCTION: SHH 0x1060ee60 // FUNCTION: SHH360 0x825dbb40
 {
 
 }
@@ -97,7 +97,7 @@ void TAITarget::Load() // FUNCTION: SHH 0x1060ee60
 
 
 
-void TAITarget::InitializeTarget(TAI* pAI) // FUNCTION: SHH 0x1060ee70
+void TAITarget::InitializeTarget(TAI* pAI) // FUNCTION: SHH 0x1060ee70 // FUNCTION: SHH360 0x825dbb48
 {
 	m_pAI = pAI;
 
@@ -132,7 +132,7 @@ void TAITarget::InitializeTarget(TAI* pAI) // FUNCTION: SHH 0x1060ee70
 
 
 
-void TAITarget::ClearTarget() // FUNCTION: SHH 0x1060ef40
+void TAITarget::ClearTarget() // FUNCTION: SHH 0x1060ef40 // FUNCTION: SHH360 0x825dc040
 {
 	if (m_pAI)
 	{
@@ -157,7 +157,7 @@ void TAITarget::ClearTarget() // FUNCTION: SHH 0x1060ef40
 
 
 
-void TAITarget::RemoveInvalidCharacterFacts() // FUNCTION: SHH 0x1060efc0
+void TAITarget::RemoveInvalidCharacterFacts() // FUNCTION: SHH 0x1060efc0 // FUNCTION: SHH360 0x825dc198
 {
 
 	TAIWMFact* pFact = 0;
@@ -199,7 +199,7 @@ void TAITarget::RemoveInvalidCharacterFacts() // FUNCTION: SHH 0x1060efc0
 
 
 
-void TAITarget::UpdateTarget() // FUNCTION: SHH 0x1060f080
+void TAITarget::UpdateTarget() // FUNCTION: SHH 0x1060f080 // FUNCTION: SHH360 0x825dc238
 {
 
 
@@ -354,7 +354,7 @@ void TAITarget::UpdateTarget() // FUNCTION: SHH 0x1060f080
 
 
 
-EAIActionType TAITarget::SelectTargetSelectionAction() // FUNCTION: SHH 0x1060f6b0
+EAIActionType TAITarget::SelectTargetSelectionAction() // FUNCTION: SHH 0x1060f6b0 // FUNCTION: SHH360 0x825dc088
 {
 
 
@@ -421,7 +421,7 @@ EAIActionType TAITarget::SelectTargetSelectionAction() // FUNCTION: SHH 0x1060f6
 
 
 
-void TAITarget::DeselectTargetSelectionAction() // FUNCTION: SHH 0x1060f7e0
+void TAITarget::DeselectTargetSelectionAction() // FUNCTION: SHH 0x1060f7e0 // FUNCTION: SHH360 0x825dbbb8
 {
 
 
@@ -465,7 +465,7 @@ void TAITarget::DeselectTargetSelectionAction() // FUNCTION: SHH 0x1060f7e0
 
 
 
-void TAITarget::TrackTargetPosition() // FUNCTION: SHH 0x1060f900
+void TAITarget::TrackTargetPosition() // FUNCTION: SHH 0x1060f900 // FUNCTION: SHH360 0x825dbc90
 {
 
 
@@ -542,7 +542,7 @@ void TAITarget::TrackTargetPosition() // FUNCTION: SHH 0x1060f900
 
 
 
-void TAITarget::UpdateVisibility(bool bNoOptimize) // FUNCTION: SHH 0x1060fc30
+void TAITarget::UpdateVisibility(bool bNoOptimize) // FUNCTION: SHH 0x1060fc30 // STUB: SHH360 0x825dc620
 {
 
 	unsigned int hTarget = m_pAI->GetBrain()->Get_TargetObject();
@@ -853,7 +853,7 @@ void TAITarget::UpdateVisibility(bool bNoOptimize) // FUNCTION: SHH 0x1060fc30
 
 
 
-void TAITarget::HandleTargetNotVisible() // FUNCTION: SHH 0x10610f50
+void TAITarget::HandleTargetNotVisible() // FUNCTION: SHH 0x10610f50 // FUNCTION: SHH360 0x825dbe28
 {
 
 
@@ -888,7 +888,7 @@ void TAITarget::HandleTargetNotVisible() // FUNCTION: SHH 0x10610f50
 
 
 
-void TAITarget::SetupTargetObject(unsigned int hObject) // FUNCTION: SHH 0x10611080
+void TAITarget::SetupTargetObject(unsigned int hObject) // FUNCTION: SHH 0x10611080 // FUNCTION: SHH360 0x825dbee0
 {
 
 	m_pAI->GetBrain()->Set_PreviousTargetObject(m_pAI->GetBrain()->Get_TargetObject());
@@ -906,7 +906,7 @@ void TAITarget::SetupTargetObject(unsigned int hObject) // FUNCTION: SHH 0x10611
 
 
 
-void TAITarget::DebugText(TArray<TString>& text, TAI* pAI) const // FUNCTION: SHH 0x10611160
+void TAITarget::DebugText(TArray<TString>& text, TAI* pAI) const // FUNCTION: SHH 0x10611160 // FUNCTION: SHH360 0x825dce10
 {
 
 

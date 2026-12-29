@@ -88,7 +88,7 @@ TRGBA g_spawnDebugColors[6] =
 
 
 
-TManagedCharacter::TManagedCharacter() // FUNCTION: SHH 0x102617a0
+TManagedCharacter::TManagedCharacter() // FUNCTION: SHH 0x102617a0 // FUNCTION: SHH360 0x823543e8
 {
 	m_pCharacter = static_cast<ICharacter*>(0);
 	m_id = -1;
@@ -103,7 +103,7 @@ TManagedCharacter::TManagedCharacter() // FUNCTION: SHH 0x102617a0
 
 
 
-void TColorFlash::Set(TRGBA& color) // FUNCTION: SHH 0x10261850
+void TColorFlash::Set(TRGBA& color) // FUNCTION: SHH 0x10261850 // FUNCTION: SHH360 0x82351e68
 {
 	float n = color.r + color.g + color.b;
 	float o = m_lastColor.r + m_lastColor.g + m_lastColor.b;
@@ -118,7 +118,7 @@ void TColorFlash::Set(TRGBA& color) // FUNCTION: SHH 0x10261850
 
 
 
-void TLogEngine::Add(TString string, bool bDumpToLogFile, IObject* pObject) // FUNCTION: SHH 0x10261910
+void TLogEngine::Add(TString string, bool bDumpToLogFile, IObject* pObject) // FUNCTION: SHH 0x10261910 // FUNCTION: SHH360 0x82360e38
 {
 	TLogEntry newEntry(string, TGO::GetTotalElapsedGameTime());
 	m_dEntries.Add(newEntry);
@@ -128,7 +128,7 @@ void TLogEngine::Add(TString string, bool bDumpToLogFile, IObject* pObject) // F
 
 
 
-void TLogEngine::GetColorStrings(TArray<TColorString>& dStrings, const TRGBA color, const int max, const float maxElapsed) // FUNCTION: SHH 0x10261a70
+void TLogEngine::GetColorStrings(TArray<TColorString>& dStrings, const TRGBA color, const int max, const float maxElapsed) // FUNCTION: SHH 0x10261a70 // FUNCTION: SHH360 0x82360f48
 {
 	float time = TGO::GetTotalElapsedGameTime();
 	int nEntries = m_dEntries.Length();
@@ -145,7 +145,7 @@ void TLogEngine::GetColorStrings(TArray<TColorString>& dStrings, const TRGBA col
 
 
 
-void TOddsEngine::RegisterOdds(float weight, int id) // FUNCTION: SHH 0x10261bc0
+void TOddsEngine::RegisterOdds(float weight, int id) // FUNCTION: SHH 0x10261bc0 // FUNCTION: SHH360 0x82361098
 {
 	TOddsEntry entry(weight, id);
 	m_dOdds.Add(entry);
@@ -153,7 +153,7 @@ void TOddsEngine::RegisterOdds(float weight, int id) // FUNCTION: SHH 0x10261bc0
 
 
 
-int TOddsEngine::GetRandomOddsId() // FUNCTION: SHH 0x10261bf0
+int TOddsEngine::GetRandomOddsId() // FUNCTION: SHH 0x10261bf0 // FUNCTION: SHH360 0x823554b0
 {
 	float rand = TGO::Rand(0.999f);
 	for (unsigned int i = 0, max = m_dOdds.Length(); i < max; ++i)
@@ -164,7 +164,7 @@ int TOddsEngine::GetRandomOddsId() // FUNCTION: SHH 0x10261bf0
 	return -1;
 }
 
-bool TOddsEngine::Init() // FUNCTION: SHH 0x10261c80
+bool TOddsEngine::Init() // FUNCTION: SHH 0x10261c80 // FUNCTION: SHH360 0x823555e8
 {
 	float totalWeight = 0.0f;
 	for (unsigned int i = 0, max = m_dOdds.Length(); i < max; ++i)
@@ -197,7 +197,7 @@ bool TOddsEngine::Init() // FUNCTION: SHH 0x10261c80
 
 
 
-TReceiveTriggerEvent::TReceiveTriggerEvent() // FUNCTION: SHH 0x10261dd0
+TReceiveTriggerEvent::TReceiveTriggerEvent() // FUNCTION: SHH 0x10261dd0 // FUNCTION: SHH360 0x82354418
 {
 	m_triggerType = TT_TRIGGER;
 	m_pEventSender = static_cast<IObject*>(0);
@@ -208,7 +208,7 @@ TReceiveTriggerEvent::TReceiveTriggerEvent() // FUNCTION: SHH 0x10261dd0
 
 
 
-void TReceiveTriggerEvent::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10261e80
+void TReceiveTriggerEvent::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10261e80 // FUNCTION: SHH360 0x823610c8
 {
 	pScriptDef->Prop_AddDrp("When Receiving....", reinterpret_cast<unsigned int&>(m_triggerType), 0, g_strTriggerType, sizeof(g_strTriggerType) / sizeof(g_strTriggerType[0]))->SetHelpText("Trigger type");
 	pScriptDef->Prop_AddInstPtr("From this object....", m_pEventSender, 0)->SetHelpText("The object to listen for events from");
@@ -224,7 +224,7 @@ void TReceiveTriggerEvent::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: S
 
 
 
-bool TReceiveTriggerEvent::TestEvent(ICharacterManager* pManager, IObject* pEventSender, bool bTrigger) // FUNCTION: SHH 0x10261fb0
+bool TReceiveTriggerEvent::TestEvent(ICharacterManager* pManager, IObject* pEventSender, bool bTrigger) // FUNCTION: SHH 0x10261fb0 // FUNCTION: SHH360 0x82355808
 {
 	if (pEventSender == m_pEventSender)
 	{
@@ -253,7 +253,7 @@ bool TReceiveTriggerEvent::TestEvent(ICharacterManager* pManager, IObject* pEven
 
 
 
-TTriggerEvent::TTriggerEvent() // FUNCTION: SHH 0x10262030
+TTriggerEvent::TTriggerEvent() // FUNCTION: SHH 0x10262030 // FUNCTION: SHH360 0x82354448
 {
 	m_eventType = ET_SPAWN;
 	m_triggerType = TT_TRIGGER;
@@ -264,7 +264,7 @@ TTriggerEvent::TTriggerEvent() // FUNCTION: SHH 0x10262030
 
 
 
-void TTriggerEvent::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x102620d0
+void TTriggerEvent::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x102620d0 // FUNCTION: SHH360 0x82361220
 {
 	pScriptDef->Prop_AddInstPtr("Trigger Object", m_pTriggerTarget, 0)->SetHelpText("The object to trigger on this event")->nSlayEdPropType = 2;
 	pScriptDef->Prop_AddDrp("Type", reinterpret_cast<unsigned int&>(m_triggerType), 0, g_strTriggerType, sizeof(g_strTriggerType) / sizeof(g_strTriggerType[0]))->SetHelpText("Trigger type");
@@ -274,7 +274,7 @@ void TTriggerEvent::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10
 
 
 
-void TTriggerEvent::Validate(IObject* pObject) // FUNCTION: SHH 0x102621a0
+void TTriggerEvent::Validate(IObject* pObject) // FUNCTION: SHH 0x102621a0 // STUB: SHH360 0x82361308
 {
 	if (!m_pTriggerTarget)
 		g_logErrorEngine->Add("    ERROR: Trigger target pointer is not set!", true, pObject);
@@ -286,7 +286,7 @@ void TTriggerEvent::Validate(IObject* pObject) // FUNCTION: SHH 0x102621a0
 
 
 
-bool TTriggerEvent::TestTrigger(TTriggerThrottle& tt, bool bSpawned) // FUNCTION: SHH 0x10262230
+bool TTriggerEvent::TestTrigger(TTriggerThrottle& tt, bool bSpawned) // FUNCTION: SHH 0x10262230 // FUNCTION: SHH360 0x823640b0
 {
 	bool bTriggered = false;
 	if (!m_bTriggered)
@@ -330,7 +330,7 @@ bool TTriggerEvent::TestTrigger(TTriggerThrottle& tt, bool bSpawned) // FUNCTION
 
 
 
-bool TTriggerEvent::Trigger() // FUNCTION: SHH 0x10262380
+bool TTriggerEvent::Trigger() // FUNCTION: SHH 0x10262380 // FUNCTION: SHH360 0x823613a0
 {
 	m_bTriggered = true;
 	if (m_pTriggerTarget)
@@ -362,7 +362,7 @@ bool TTriggerEvent::Trigger() // FUNCTION: SHH 0x10262380
 
 
 
-TTriggerThrottle::TTriggerThrottle() // FUNCTION: SHH 0x10262600
+TTriggerThrottle::TTriggerThrottle() // FUNCTION: SHH 0x10262600 // FUNCTION: SHH360 0x8235d3d0
 {
 	m_maxToSpawn = 0;
 	m_maxAliveAtOnce = 0;
@@ -372,7 +372,7 @@ TTriggerThrottle::TTriggerThrottle() // FUNCTION: SHH 0x10262600
 
 
 
-void TTriggerThrottle::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10262680
+void TTriggerThrottle::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10262680 // FUNCTION: SHH360 0x82364dc0
 {
 	if (pScriptDef->Prop_AddGrpBegin_(this, "Throttle", 0, __FILE__, __LINE__))
 	{
@@ -386,7 +386,7 @@ void TTriggerThrottle::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0
 
 
 
-void TTriggerThrottle::Validate(IObject* pObject) // FUNCTION: SHH 0x102627a0
+void TTriggerThrottle::Validate(IObject* pObject) // FUNCTION: SHH 0x102627a0 // FUNCTION: SHH360 0x823614b0
 {
 	if (g_logErrorEngine)
 	{
@@ -399,7 +399,7 @@ void TTriggerThrottle::Validate(IObject* pObject) // FUNCTION: SHH 0x102627a0
 
 
 
-void TTriggerThrottle::TestTriggers(bool bSpawned) // FUNCTION: SHH 0x10262800
+void TTriggerThrottle::TestTriggers(bool bSpawned) // FUNCTION: SHH 0x10262800 // FUNCTION: SHH360 0x823641d8
 {
 	for (unsigned int i = 0, max = m_dEvents.Length(); i < max; ++i)
 	{
@@ -408,7 +408,7 @@ void TTriggerThrottle::TestTriggers(bool bSpawned) // FUNCTION: SHH 0x10262800
 	}
 }
 
-void TTriggerThrottle::IncSpawned() // FUNCTION: SHH 0x10262880
+void TTriggerThrottle::IncSpawned() // FUNCTION: SHH 0x10262880 // FUNCTION: SHH360 0x823642a8
 {
 	m_lastSpawnTime = TGO::GetTotalElapsedGameTime();
 	++m_spawned;
@@ -417,7 +417,7 @@ void TTriggerThrottle::IncSpawned() // FUNCTION: SHH 0x10262880
 
 
 
-void TTriggerThrottle::IncKilled() // FUNCTION: SHH 0x102628b0
+void TTriggerThrottle::IncKilled() // FUNCTION: SHH 0x102628b0 // FUNCTION: SHH360 0x823642f0
 {
 	++m_killed;
 	TestTriggers(false);
@@ -425,7 +425,7 @@ void TTriggerThrottle::IncKilled() // FUNCTION: SHH 0x102628b0
 
 
 
-void TTriggerThrottle::Reset() // FUNCTION: SHH 0x102628e0
+void TTriggerThrottle::Reset() // FUNCTION: SHH 0x102628e0 // FUNCTION: SHH360 0x823558e8
 {
 	m_lastSpawnTime = -1.0e38f;
 	m_spawned = 0;
@@ -437,14 +437,14 @@ void TTriggerThrottle::Reset() // FUNCTION: SHH 0x102628e0
 
 
 
-bool TTriggerThrottle::TimeLocked() // FUNCTION: SHH 0x10262960
+bool TTriggerThrottle::TimeLocked() // FUNCTION: SHH 0x10262960 // FUNCTION: SHH360 0x82351f18
 {
 	return m_lastSpawnTime + m_minSpawnTime > TGO::GetTotalElapsedGameTime();
 }
 
 
 
-TString TTriggerThrottle::GetDebugString() // FUNCTION: SHH 0x102629a0
+TString TTriggerThrottle::GetDebugString() // FUNCTION: SHH 0x102629a0 // FUNCTION: SHH360 0x82354468
 {
 	return TString("<SPWN:%d:%d ALVE:%d:%d KILL:%d> <TRIG:%d:%d>", m_spawned, m_maxToSpawn, NumAlive(),
 		m_maxAliveAtOnce, m_killed, m_triggersSent, m_dEvents.Length());
@@ -468,7 +468,7 @@ TString TTriggerThrottle::GetDebugString() // FUNCTION: SHH 0x102629a0
 
 
 
-TPostSpawnSettings::TPostSpawnSettings() // FUNCTION: SHH 0x10262a80
+TPostSpawnSettings::TPostSpawnSettings() // FUNCTION: SHH 0x10262a80 // FUNCTION: SHH360 0x8235d458
 {
 	m_iPrevHint = -1;
 	m_iPrevRegion = -1;
@@ -477,7 +477,7 @@ TPostSpawnSettings::TPostSpawnSettings() // FUNCTION: SHH 0x10262a80
 	m_pGoto = 0;
 	m_pContainToRegion = 0;
 }
-void TPostSpawnSettings::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10262bd0
+void TPostSpawnSettings::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10262bd0 // FUNCTION: SHH360 0x82361510
 {
 	if (pScriptDef->Prop_AddGrpBegin_(this, "Post Spawn Settings", 0, __FILE__, __LINE__))
 	{
@@ -496,7 +496,7 @@ void TPostSpawnSettings::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH
 
 
 
-bool TPostSpawnSettings::ValidSettings() // FUNCTION: SHH 0x10262d30
+bool TPostSpawnSettings::ValidSettings() // FUNCTION: SHH 0x10262d30 // FUNCTION: SHH360 0x823544c8
 {
 	if (m_dRandomHints.Length() > 0 && m_dRandomContainRegions.Length() > 0)
 	{
@@ -512,7 +512,7 @@ bool TPostSpawnSettings::ValidSettings() // FUNCTION: SHH 0x10262d30
 
 
 
-void TPostSpawnSettings::GatherSequences(TSequenceUsageTracker* pSequences) // FUNCTION: SHH 0x10262de0
+void TPostSpawnSettings::GatherSequences(TSequenceUsageTracker* pSequences) // FUNCTION: SHH 0x10262de0 // FUNCTION: SHH360 0x82351f60
 {
 	if (m_initialSequenceName.Length())
 		pSequences->Mesh_InsertSequence(*m_initialSequenceName);
@@ -520,7 +520,7 @@ void TPostSpawnSettings::GatherSequences(TSequenceUsageTracker* pSequences) // F
 
 
 
-bool TPostSpawnSettings::InitSequence(ICharacter* pCharacter) // FUNCTION: SHH 0x10262e10
+bool TPostSpawnSettings::InitSequence(ICharacter* pCharacter) // FUNCTION: SHH 0x10262e10 // FUNCTION: SHH360 0x82361650
 {
 
 	if (m_initialSequenceName.Length())
@@ -542,7 +542,7 @@ bool TPostSpawnSettings::InitSequence(ICharacter* pCharacter) // FUNCTION: SHH 0
 	return false;
 }
 
-bool TPostSpawnSettings::InitTriggerForcedTarget(ICharacter* pCharacter) // FUNCTION: SHH 0x10262f30
+bool TPostSpawnSettings::InitTriggerForcedTarget(ICharacter* pCharacter) // FUNCTION: SHH 0x10262f30 // FUNCTION: SHH360 0x823559b0
 {
 	if (!m_dRandomForceTargetTriggers.Length())
 		return false;
@@ -567,7 +567,7 @@ bool TPostSpawnSettings::InitTriggerForcedTarget(ICharacter* pCharacter) // FUNC
 
 
 
-bool TPostSpawnSettings::InitGoto(ICharacter* pCharacter) // FUNCTION: SHH 0x10262fd0
+bool TPostSpawnSettings::InitGoto(ICharacter* pCharacter) // FUNCTION: SHH 0x10262fd0 // FUNCTION: SHH360 0x8235a610
 {
 	if (!m_dRandomHints.Length())
 		return false;
@@ -608,7 +608,7 @@ bool TPostSpawnSettings::InitGoto(ICharacter* pCharacter) // FUNCTION: SHH 0x102
 
 
 
-bool TPostSpawnSettings::InitCinematic(ICharacter* pCharacter) // FUNCTION: SHH 0x10263170
+bool TPostSpawnSettings::InitCinematic(ICharacter* pCharacter) // FUNCTION: SHH 0x10263170 // FUNCTION: SHH360 0x82354558
 {
 	if (m_initialCinematic.Length())
 	{
@@ -621,7 +621,7 @@ bool TPostSpawnSettings::InitCinematic(ICharacter* pCharacter) // FUNCTION: SHH 
 }
 
 
-bool TPostSpawnSettings::InitContainToRegion(ICharacter* pCharacter) // FUNCTION: SHH 0x10263200
+bool TPostSpawnSettings::InitContainToRegion(ICharacter* pCharacter) // FUNCTION: SHH 0x10263200 // STUB: SHH360 0x82355a40
 {
 	if (!m_dRandomContainRegions.Length())
 		return false;
@@ -675,7 +675,7 @@ bool TPostSpawnSettings::InitContainToRegion(ICharacter* pCharacter) // FUNCTION
 
 
 
-TSpawnLocation::TSpawnLocation() // FUNCTION: SHH 0x10263900
+TSpawnLocation::TSpawnLocation() // FUNCTION: SHH 0x10263900 // FUNCTION: SHH360 0x8235d538
 {
 	m_canSpawnOnscreen = false;
 	m_bOnlyUseIfSpecific = false;
@@ -692,13 +692,13 @@ TSpawnLocation::TSpawnLocation() // FUNCTION: SHH 0x10263900
 
 
 
-TSpawnLocation::~TSpawnLocation() // FUNCTION: SHH 0x10263a90
+TSpawnLocation::~TSpawnLocation() // FUNCTION: SHH 0x10263a90 // FUNCTION: SHH360 0x8235d650
 {
 }
 
 
 
-void TSpawnLocation::Init(ICharacterManager* pManager, int index) // FUNCTION: SHH 0x10263b30
+void TSpawnLocation::Init(ICharacterManager* pManager, int index) // FUNCTION: SHH 0x10263b30 // STUB: SHH360 0x82361748
 {
 	m_manager = pManager;
 	m_errors.SetName(TString("Location %d", index));
@@ -728,7 +728,7 @@ void TSpawnLocation::Init(ICharacterManager* pManager, int index) // FUNCTION: S
 
 
 
-void TSpawnLocation::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10263cd0
+void TSpawnLocation::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10263cd0 // FUNCTION: SHH360 0x82364ee8
 {
 	pScriptDef->Prop_AddInstPtr("Exclusive character template", m_exclusiveCharacter, 0)->SetHelpText("The *only* character you want to spawn from this location. Link to a character that is linked to by one of the creature templates owend by the manager. None means any character will be used.");
 	pScriptDef->Prop_AddBool("Can Spawn Onscreen", m_canSpawnOnscreen, 0)->SetHelpText("Whether characters can spawn from this location, even if it is within the view frustrum");
@@ -746,7 +746,7 @@ void TSpawnLocation::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1
 
 
 
-bool TSpawnLocation::TestTemplate(TCharacterTemplate* pTemplate, bool bOnlyUseExclusiveCharacter, bool bSpawnOnscreenOK) // FUNCTION: SHH 0x10263e30
+bool TSpawnLocation::TestTemplate(TCharacterTemplate* pTemplate, bool bOnlyUseExclusiveCharacter, bool bSpawnOnscreenOK) // FUNCTION: SHH 0x10263e30 // STUB: SHH360 0x82355af0
 {
 	if (m_bDisabled)
 		return false;
@@ -784,7 +784,7 @@ bool TSpawnLocation::TestTemplate(TCharacterTemplate* pTemplate, bool bOnlyUseEx
 }
 
 
-float TSpawnLocation::CalcDistanceToPoint(TVector& pos) // FUNCTION: SHH 0x10264020
+float TSpawnLocation::CalcDistanceToPoint(TVector& pos) // FUNCTION: SHH 0x10264020 // FUNCTION: SHH360 0x823545e0
 {
 	m_distanceToPoint = (pos - m_mat.GetTranslation()).Length();
 	m_distanceToPoint *= 1.0f + TGO::Rand(1.0f);
@@ -794,7 +794,7 @@ float TSpawnLocation::CalcDistanceToPoint(TVector& pos) // FUNCTION: SHH 0x10264
 
 
 
-void TSpawnLocation::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10264090
+void TSpawnLocation::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10264090 // FUNCTION: SHH360 0x82361858
 {
 	m_colorFlash.Set(g_spawnDebugColors[m_lastState]);
 	TString string("%s - <ERR:%d> %s [ICharacterSpawnLocation_%d]", m_errors.m_name.GetBufPtr(), m_errors.NumEntries(), *m_triggerThrottle.GetDebugString(), m_numId);
@@ -822,7 +822,7 @@ void TSpawnLocation::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION
 
 
 
-TCharacterTemplate::TCharacterTemplate() // FUNCTION: SHH 0x102643d0
+TCharacterTemplate::TCharacterTemplate() // FUNCTION: SHH 0x102643d0 // FUNCTION: SHH360 0x8235d6c8
 {
 	m_pCharacter = static_cast<ICharacter*>(0);
 	m_pTemplateData = 0;
@@ -836,7 +836,7 @@ TCharacterTemplate::TCharacterTemplate() // FUNCTION: SHH 0x102643d0
 
 
 
-TCharacterTemplate::~TCharacterTemplate() // FUNCTION: SHH 0x10264530
+TCharacterTemplate::~TCharacterTemplate() // FUNCTION: SHH 0x10264530 // FUNCTION: SHH360 0x8235d7a8
 {
 	if (m_pTemplateData)
 	{
@@ -847,7 +847,7 @@ TCharacterTemplate::~TCharacterTemplate() // FUNCTION: SHH 0x10264530
 
 
 
-void TCharacterTemplate::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10264610
+void TCharacterTemplate::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10264610 // FUNCTION: SHH360 0x82365038
 {
 	pScriptDef->Prop_AddInstPtr("Character", m_pCharacter, 0)->SetHelpText("Link with the character you want to use as a template")->nSlayEdPropType = 2;
 	m_triggerThrottle.Prop_Serialize(pScriptDef);
@@ -856,7 +856,7 @@ void TCharacterTemplate::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH
 
 
 
-void TCharacterTemplate::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0x10264670
+void TCharacterTemplate::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0x10264670 // FUNCTION: SHH360 0x82355c60
 {
 	// Character template data was added in archive version 0x90037.
 	if (aArchive.version >= 0x90037)
@@ -891,7 +891,7 @@ void TCharacterTemplate::SerializeProperties(TArchive& aArchive) // FUNCTION: SH
 
 
 
-bool TCharacterTemplate::Init(ICharacterManager* pManager, int index) // FUNCTION: SHH 0x102647d0
+bool TCharacterTemplate::Init(ICharacterManager* pManager, int index) // FUNCTION: SHH 0x102647d0 // FUNCTION: SHH360 0x82361990
 {
 	m_manager = pManager;
 	m_errors.SetName(TString("Template %d", index));
@@ -919,7 +919,7 @@ bool TCharacterTemplate::Init(ICharacterManager* pManager, int index) // FUNCTIO
 
 
 
-void TCharacterTemplate::PreCache() // FUNCTION: SHH 0x102649d0
+void TCharacterTemplate::PreCache() // FUNCTION: SHH 0x102649d0 // FUNCTION: SHH360 0x82355d78
 {
 	if (m_pCharacter)
 		m_pCharacter->PreCache();
@@ -927,7 +927,7 @@ void TCharacterTemplate::PreCache() // FUNCTION: SHH 0x102649d0
 
 
 
-ICharacter* TCharacterTemplate::Spawn(TSpawnLocation* pLocation) // FUNCTION: SHH 0x10264a10
+ICharacter* TCharacterTemplate::Spawn(TSpawnLocation* pLocation) // FUNCTION: SHH 0x10264a10 // STUB: SHH360 0x82355dc8
 {
 	int iStreamGroup = IObject::GetStreamGroupIndexForObject(m_manager);
 	IStandard->base.pIF->pRes->BeginStreamGroup(iStreamGroup);
@@ -953,7 +953,7 @@ ICharacter* TCharacterTemplate::Spawn(TSpawnLocation* pLocation) // FUNCTION: SH
 
 
 
-void TCharacterTemplate::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10264b60
+void TCharacterTemplate::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10264b60 // FUNCTION: SHH360 0x82361af0
 {
 	m_colorFlash.Set(g_spawnDebugColors[m_lastState]);
 	TString string("%s - <ERR:%d> %s [%s]", m_errors.m_name.GetBufPtr(), m_errors.NumEntries(), *m_triggerThrottle.GetDebugString(), m_pCharacter ? m_pCharacter->m_instanceName.ToCharPtr() : "NULL");
@@ -984,7 +984,7 @@ void TCharacterTemplate::GetDebugStrings(TArray<TColorString>& dStrings) // FUNC
 
 
 
-TSpawnEngine::TSpawnEngine() // FUNCTION: SHH 0x10264f00
+TSpawnEngine::TSpawnEngine() // FUNCTION: SHH 0x10264f00 // FUNCTION: SHH360 0x8235d838
 {
 	m_startDelay = 0.0f;
 	m_minElapsedTime = 0.0f;
@@ -1010,13 +1010,13 @@ TSpawnEngine::TSpawnEngine() // FUNCTION: SHH 0x10264f00
 
 
 
-TSpawnEngine::~TSpawnEngine() // FUNCTION: SHH 0x10265100
+TSpawnEngine::~TSpawnEngine() // FUNCTION: SHH 0x10265100 // FUNCTION: SHH360 0x8235daa0
 {
 }
 
 
 
-void TSpawnEngine::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10265240
+void TSpawnEngine::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10265240 // STUB: SHH360 0x823650a8
 {
 
 
@@ -1068,7 +1068,7 @@ void TSpawnEngine::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x102
 }
 
 
-void TSpawnEngine::Init(ICharacterManager* pManager, int index) // FUNCTION: SHH 0x10265820
+void TSpawnEngine::Init(ICharacterManager* pManager, int index) // FUNCTION: SHH 0x10265820 // FUNCTION: SHH360 0x82361c58
 {
 
 	m_manager = pManager;
@@ -1125,7 +1125,7 @@ void TSpawnEngine::Init(ICharacterManager* pManager, int index) // FUNCTION: SHH
 }
 
 
-void TSpawnEngine::ConvertLocationPointersToIndices(ICharacterSpawnLocation* object, int index) // FUNCTION: SHH 0x10265b50
+void TSpawnEngine::ConvertLocationPointersToIndices(ICharacterSpawnLocation* object, int index) // FUNCTION: SHH 0x10265b50 // FUNCTION: SHH360 0x8235db50
 {
 	unsigned int count = m_dSpecificCharacterLocations.Length();
 	m_specificLocationCount = count;
@@ -1140,7 +1140,7 @@ void TSpawnEngine::ConvertLocationPointersToIndices(ICharacterSpawnLocation* obj
 }
 
 
-void TSpawnEngine::Reset() // FUNCTION: SHH 0x10265be0
+void TSpawnEngine::Reset() // FUNCTION: SHH 0x10265be0 // FUNCTION: SHH360 0x82355f08
 {
 	m_nextSpawnTime = m_startDelay;
 	m_lastUsedLocationIndex = -1;
@@ -1154,7 +1154,7 @@ void TSpawnEngine::Reset() // FUNCTION: SHH 0x10265be0
 
 
 
-void TSpawnEngine::Tick(float totalElapsed, bool bJustUpdateState) // FUNCTION: SHH 0x10265c60
+void TSpawnEngine::Tick(float totalElapsed, bool bJustUpdateState) // FUNCTION: SHH 0x10265c60 // FUNCTION: SHH360 0x82367e08
 {
 	m_lastState = m_bDisabled ? STE_DISABLED : (!m_bTriggered ? STE_UNTRIGGERED : (m_deferred ? STE_DEFERRING : STE_NORMAL));
 
@@ -1190,7 +1190,7 @@ void TSpawnEngine::Tick(float totalElapsed, bool bJustUpdateState) // FUNCTION: 
 
 
 
-bool TSpawnEngine::IsTriggerValid(IObject* pSender) // FUNCTION: SHH 0x10265e90
+bool TSpawnEngine::IsTriggerValid(IObject* pSender) // FUNCTION: SHH 0x10265e90 // FUNCTION: SHH360 0x82355f68
 {
 	unsigned int count = m_dSpecificTriggerSenders.Length();
 	if (!count)
@@ -1203,7 +1203,7 @@ bool TSpawnEngine::IsTriggerValid(IObject* pSender) // FUNCTION: SHH 0x10265e90
 	return false;
 }
 
-bool TSpawnEngine::Trigger(IObject* pSender) // FUNCTION: SHH 0x10265f10
+bool TSpawnEngine::Trigger(IObject* pSender) // FUNCTION: SHH 0x10265f10 // FUNCTION: SHH360 0x82356038
 {
 	if (IsTriggerValid(pSender))
 	{
@@ -1216,7 +1216,7 @@ bool TSpawnEngine::Trigger(IObject* pSender) // FUNCTION: SHH 0x10265f10
 
 
 
-bool TSpawnEngine::UnTrigger(IObject* pSender) // FUNCTION: SHH 0x10265f80
+bool TSpawnEngine::UnTrigger(IObject* pSender) // FUNCTION: SHH 0x10265f80 // FUNCTION: SHH360 0x823560c0
 {
 	if (IsTriggerValid(pSender))
 	{
@@ -1228,7 +1228,7 @@ bool TSpawnEngine::UnTrigger(IObject* pSender) // FUNCTION: SHH 0x10265f80
 
 
 
-int TSpawnEngine::NumLocations() // FUNCTION: SHH 0x10265fd0
+int TSpawnEngine::NumLocations() // FUNCTION: SHH 0x10265fd0 // FUNCTION: SHH360 0x82356138
 {
 	if (m_dSpecificLocationIndices.IsEmpty())
 		return m_manager->NumLocations();
@@ -1238,7 +1238,7 @@ int TSpawnEngine::NumLocations() // FUNCTION: SHH 0x10265fd0
 
 
 
-TSpawnLocation* TSpawnEngine::GetLocationUsingIndex(int index) // FUNCTION: SHH 0x10266030
+TSpawnLocation* TSpawnEngine::GetLocationUsingIndex(int index) // FUNCTION: SHH 0x10266030 // FUNCTION: SHH360 0x82358680
 {
 	if (!m_dSpecificLocationIndices.IsEmpty())
 		index = m_dSpecificLocationIndices[index];
@@ -1247,7 +1247,7 @@ TSpawnLocation* TSpawnEngine::GetLocationUsingIndex(int index) // FUNCTION: SHH 
 
 
 
-int TSpawnEngine::NumTemplates() // FUNCTION: SHH 0x10266090
+int TSpawnEngine::NumTemplates() // FUNCTION: SHH 0x10266090 // FUNCTION: SHH360 0x82356168
 {
 	if (m_dSpecificTemplateIndices.IsEmpty())
 		return m_manager->NumTemplates();
@@ -1257,7 +1257,7 @@ int TSpawnEngine::NumTemplates() // FUNCTION: SHH 0x10266090
 
 
 
-TCharacterTemplate* TSpawnEngine::GetTemplateUsingIndex(int index) // FUNCTION: SHH 0x102660f0
+TCharacterTemplate* TSpawnEngine::GetTemplateUsingIndex(int index) // FUNCTION: SHH 0x102660f0 // FUNCTION: SHH360 0x823586e0
 {
 	if (!m_dSpecificTemplateIndices.IsEmpty())
 		index = m_dSpecificTemplateIndices[index];
@@ -1266,7 +1266,7 @@ TCharacterTemplate* TSpawnEngine::GetTemplateUsingIndex(int index) // FUNCTION: 
 
 
 
-int TSpawnEngine::FindClosest(int closest) // FUNCTION: SHH 0x10266150
+int TSpawnEngine::FindClosest(int closest) // FUNCTION: SHH 0x10266150 // FUNCTION: SHH360 0x82356198
 {
 	while (true)
 	{
@@ -1280,7 +1280,7 @@ int TSpawnEngine::FindClosest(int closest) // FUNCTION: SHH 0x10266150
 	return -1;
 }
 
-int TSpawnEngine::SortLocationsByDistanceToPlayer() // FUNCTION: SHH 0x10266200
+int TSpawnEngine::SortLocationsByDistanceToPlayer() // FUNCTION: SHH 0x10266200 // FUNCTION: SHH360 0x82358740
 {
 	int closest = m_manager->SortLocationsByDistanceToPlayer();
 	if (!m_dSpecificLocationIndices.IsEmpty())
@@ -1290,7 +1290,7 @@ int TSpawnEngine::SortLocationsByDistanceToPlayer() // FUNCTION: SHH 0x10266200
 
 
 
-int TSpawnEngine::GetNextClosestLocationIndex(int currentIndex) // FUNCTION: SHH 0x10266250
+int TSpawnEngine::GetNextClosestLocationIndex(int currentIndex) // FUNCTION: SHH 0x10266250 // FUNCTION: SHH360 0x823562b8
 {
 	if (m_dSpecificLocationIndices.IsEmpty())
 		return m_manager->GetNextClosestLocationIndex(currentIndex);
@@ -1305,7 +1305,7 @@ static inline int WrapIndex(int value, int total)
 	return (value % total) + (((value >= 0) - 1) & total);
 }
 
-int TSpawnEngine::Spawn(bool bFirstTime, unsigned int numToSpawn) // FUNCTION: SHH 0x10266310
+int TSpawnEngine::Spawn(bool bFirstTime, unsigned int numToSpawn) // FUNCTION: SHH 0x10266310 // STUB: SHH360 0x823664e8
 {
 	int deferred = 0;
 	for (unsigned int i = 0; i < numToSpawn; ++i)
@@ -1428,7 +1428,7 @@ spawned:;
 
 
 
-void TSpawnEngine::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x102667b0
+void TSpawnEngine::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x102667b0 // FUNCTION: SHH360 0x82361f68
 {
 
 	m_colorFlash.Set(g_spawnDebugColors[m_lastState]);
@@ -1468,12 +1468,12 @@ void TSpawnEngine::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: 
 
 
 
-INSTANCE_IMPLEMENT(ICharacterSpawnLocation, IEntity) // FUNCTION: SHH 0x10266f40 // FUNCTION: SHH 0x10266f50 // FUNCTION: SHH 0x10266f60 // FUNCTION: SHH 0x10266f70 // FUNCTION: SHH 0x10266f80
+INSTANCE_IMPLEMENT(ICharacterSpawnLocation, IEntity) // FUNCTION: SHH 0x10266f40 // FUNCTION: SHH 0x10266f50 // FUNCTION: SHH 0x10266f60 // FUNCTION: SHH 0x10266f70 // FUNCTION: SHH 0x10266f80 // FUNCTION: SHH360 0x82351fb8 // FUNCTION: SHH360 0x82351fc8 // FUNCTION: SHH360 0x82351fd8 // FUNCTION: SHH360 0x82351fe0 // STUB: SHH360 0x82351ff0
 
 
 
 
-ICharacterSpawnLocation::ICharacterSpawnLocation() // FUNCTION: SHH 0x10266fc0
+ICharacterSpawnLocation::ICharacterSpawnLocation() // FUNCTION: SHH 0x10266fc0 // STUB: SHH360 0x8235dc20
 {
 	m_manager = static_cast<ICharacterManager*>(0);
 	m_sectorLocked = false;
@@ -1484,13 +1484,13 @@ ICharacterSpawnLocation::ICharacterSpawnLocation() // FUNCTION: SHH 0x10266fc0
 
 
 
-ICharacterSpawnLocation::~ICharacterSpawnLocation() // FUNCTION: SHH 0x10267080
+ICharacterSpawnLocation::~ICharacterSpawnLocation() // FUNCTION: SHH 0x10267080 // FUNCTION: SHH360 0x8235dd90
 {
 }
 
 
 
-bool ICharacterSpawnLocation::Init() // FUNCTION: SHH 0x102670e0
+bool ICharacterSpawnLocation::Init() // FUNCTION: SHH 0x102670e0 // STUB: SHH360 0x82352020
 {
 
 
@@ -1500,7 +1500,7 @@ bool ICharacterSpawnLocation::Init() // FUNCTION: SHH 0x102670e0
 	return false;
 }
 
-void ICharacterSpawnLocation::Prop_Serialize() // FUNCTION: SHH 0x102671b0
+void ICharacterSpawnLocation::Prop_Serialize() // FUNCTION: SHH 0x102671b0 // FUNCTION: SHH360 0x82365558
 {
 	TScriptDef* pScriptDef = GetClassScriptDef();
 	pScriptDef->Prop_AddInstPtr("Character Manager", m_manager, 0)->SetHelpText("This must be linked to a ICharacterManager");
@@ -1522,7 +1522,7 @@ void ICharacterSpawnLocation::Prop_Serialize() // FUNCTION: SHH 0x102671b0
 
 
 
-void ICharacterSpawnLocation::AddDataToManager() // FUNCTION: SHH 0x10267730
+void ICharacterSpawnLocation::AddDataToManager() // FUNCTION: SHH 0x10267730 // STUB: SHH360 0x82369f98
 {
 	ICharacterManager* pManager = rtti_cast<ICharacterManager>(m_manager.GetPtr());
 
@@ -1539,11 +1539,11 @@ void ICharacterSpawnLocation::AddDataToManager() // FUNCTION: SHH 0x10267730
 }
 
 
-INSTANCE_IMPLEMENT(ICharacterManager, IEntity) // FUNCTION: SHH 0x10267880 // FUNCTION: SHH 0x10267890 // FUNCTION: SHH 0x102678a0 // FUNCTION: SHH 0x102678b0 // FUNCTION: SHH 0x102678c0
+INSTANCE_IMPLEMENT(ICharacterManager, IEntity) // FUNCTION: SHH 0x10267880 // FUNCTION: SHH 0x10267890 // FUNCTION: SHH 0x102678a0 // FUNCTION: SHH 0x102678b0 // FUNCTION: SHH 0x102678c0 // FUNCTION: SHH360 0x823520b8 // FUNCTION: SHH360 0x823520c8 // FUNCTION: SHH360 0x823520d8 // FUNCTION: SHH360 0x823520e0 // STUB: SHH360 0x823520f0
 
 
 
-ICharacterManager::ICharacterManager() // FUNCTION: SHH 0x10267900
+ICharacterManager::ICharacterManager() // FUNCTION: SHH 0x10267900 // FUNCTION: SHH360 0x82366ca0
 {
 	m_bCanSleep = false;
 	m_bTriggered = false;
@@ -1567,13 +1567,13 @@ ICharacterManager::ICharacterManager() // FUNCTION: SHH 0x10267900
 
 
 
-ICharacterManager::~ICharacterManager() // FUNCTION: SHH 0x10267ab0
+ICharacterManager::~ICharacterManager() // FUNCTION: SHH 0x10267ab0 // FUNCTION: SHH360 0x82366f98
 {
 }
 
 
 
-void ICharacterManager::GatherSequences(TSequenceUsageTracker* pSequences) // FUNCTION: SHH 0x10267bf0
+void ICharacterManager::GatherSequences(TSequenceUsageTracker* pSequences) // FUNCTION: SHH 0x10267bf0 // FUNCTION: SHH360 0x82356350
 {
 	IEntity::GatherSequences(pSequences);
 
@@ -1596,7 +1596,7 @@ void ICharacterManager::GatherSequences(TSequenceUsageTracker* pSequences) // FU
 
 
 
-bool ICharacterManager::Init() // FUNCTION: SHH 0x10267d60
+bool ICharacterManager::Init() // FUNCTION: SHH 0x10267d60 // FUNCTION: SHH360 0x82356628
 {
 	m_errors.SetName("Manager");
 	m_events.SetName("Manager");
@@ -1638,7 +1638,7 @@ bool ICharacterManager::Init() // FUNCTION: SHH 0x10267d60
 
 
 
-void ICharacterManager::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0x10267f60
+void ICharacterManager::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0x10267f60 // FUNCTION: SHH360 0x82356988
 {
 	IEntity::SerializeProperties(aArchive);
 	for (int i = 0, max = m_dCharacterTemplates.Length(); i < max; ++i)
@@ -1647,7 +1647,7 @@ void ICharacterManager::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH
 
 
 
-void ICharacterManager::ReceiveMessage(TTriggerMessage* pMessage) // FUNCTION: SHH 0x10267fc0
+void ICharacterManager::ReceiveMessage(TTriggerMessage* pMessage) // FUNCTION: SHH 0x10267fc0 // STUB: SHH360 0x82364308
 {
 	TIDString pauseMessage("Pause Managed Characters");
 	if (pMessage->m_tag == pauseMessage)
@@ -1675,7 +1675,7 @@ void ICharacterManager::ReceiveMessage(TTriggerMessage* pMessage) // FUNCTION: S
 }
 
 
-void ICharacterManager::QueryMessages(TArray<TString>& dMessageList) // FUNCTION: SHH 0x10268320
+void ICharacterManager::QueryMessages(TArray<TString>& dMessageList) // FUNCTION: SHH 0x10268320 // FUNCTION: SHH360 0x82362138
 {
 	dMessageList.Add("Pause Managed Characters");
 	dMessageList.Add("Reset Managed Characters");
@@ -1684,7 +1684,7 @@ void ICharacterManager::QueryMessages(TArray<TString>& dMessageList) // FUNCTION
 }
 
 
-void ICharacterManager::OnMessageRestart() // FUNCTION: SHH 0x10268410
+void ICharacterManager::OnMessageRestart() // FUNCTION: SHH 0x10268410 // FUNCTION: SHH360 0x823621f0
 {
 	m_bPaused = false;
 	if (m_messageRecieved == 3 && m_bTriggered)
@@ -1714,14 +1714,14 @@ void ICharacterManager::OnMessageRestart() // FUNCTION: SHH 0x10268410
 }
 
 
-void ICharacterManager::OnMessagePause() // FUNCTION: SHH 0x102685b0
+void ICharacterManager::OnMessagePause() // FUNCTION: SHH 0x102685b0 // FUNCTION: SHH360 0x82352120
 {
 	m_messageRecieved = 0;
 	m_bPaused = true;
 }
 
 
-void ICharacterManager::OnMessageReset() // FUNCTION: SHH 0x102685e0
+void ICharacterManager::OnMessageReset() // FUNCTION: SHH 0x102685e0 // FUNCTION: SHH360 0x8235ddd8
 {
 	if (m_bTriggered)
 	{
@@ -1765,7 +1765,7 @@ void ICharacterManager::OnMessageReset() // FUNCTION: SHH 0x102685e0
 }
 
 
-void ICharacterManager::OnMessageDestroy() // FUNCTION: SHH 0x102687e0
+void ICharacterManager::OnMessageDestroy() // FUNCTION: SHH 0x102687e0 // FUNCTION: SHH360 0x8235e088
 {
 	if (m_bTriggered)
 	{
@@ -1810,7 +1810,7 @@ void ICharacterManager::OnMessageDestroy() // FUNCTION: SHH 0x102687e0
 }
 
 
-void ICharacterManager::InitInLevel() // FUNCTION: SHH 0x102689e0
+void ICharacterManager::InitInLevel() // FUNCTION: SHH 0x102689e0 // FUNCTION: SHH360 0x82362390
 {
 	g_logEventEngine = &m_events;
 
@@ -1852,7 +1852,7 @@ void ICharacterManager::InitInLevel() // FUNCTION: SHH 0x102689e0
 
 
 
-void ICharacterManager::PreCache() // FUNCTION: SHH 0x10268c10
+void ICharacterManager::PreCache() // FUNCTION: SHH 0x10268c10 // FUNCTION: SHH360 0x82356a40
 {
 	for (int i = 0; i < m_dCharacterTemplates.Length(); ++i)
 		m_dCharacterTemplates[i].PreCache();
@@ -1862,7 +1862,7 @@ void ICharacterManager::PreCache() // FUNCTION: SHH 0x10268c10
 
 
 
-void ICharacterManager::Reset() // FUNCTION: SHH 0x10268c60
+void ICharacterManager::Reset() // FUNCTION: SHH 0x10268c60 // FUNCTION: SHH360 0x8235e330
 {
 	for (unsigned int i = 0, max = m_dSpawnEngines.Length(); i < max; ++i)
 		m_dSpawnEngines[i].Reset();
@@ -1883,7 +1883,7 @@ void ICharacterManager::Reset() // FUNCTION: SHH 0x10268c60
 
 
 
-void ICharacterManager::Prop_Serialize() // FUNCTION: SHH 0x10268d70
+void ICharacterManager::Prop_Serialize() // FUNCTION: SHH 0x10268d70 // STUB: SHH360 0x8236a0a0
 {
 	TScriptDef* pScriptDef = GetClassScriptDef();
 
@@ -1928,7 +1928,7 @@ void ICharacterManager::Prop_Serialize() // FUNCTION: SHH 0x10268d70
 
 
 
-void ICharacterManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10269100
+void ICharacterManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10269100 // FUNCTION: SHH360 0x82367fe8
 {
 	if (m_bTriggered && !m_bPaused)
 	{
@@ -1957,7 +1957,7 @@ void ICharacterManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1026
 
 
 
-int ICharacterManager::FindCharacter(int id) // FUNCTION: SHH 0x10269250
+int ICharacterManager::FindCharacter(int id) // FUNCTION: SHH 0x10269250 // FUNCTION: SHH360 0x82356b10
 {
 	for (unsigned int i = 0, max = m_dManagedCharacters.Length(); i < max; ++i)
 	{
@@ -1967,7 +1967,7 @@ int ICharacterManager::FindCharacter(int id) // FUNCTION: SHH 0x10269250
 	return -1;
 }
 
-void ICharacterManager::AddCharacter(ICharacter* pCharacter, TCharacterTemplate* pTemplate, TSpawnLocation* pLocation, TSpawnEngine* pEngine) // FUNCTION: SHH 0x102692c0
+void ICharacterManager::AddCharacter(ICharacter* pCharacter, TCharacterTemplate* pTemplate, TSpawnLocation* pLocation, TSpawnEngine* pEngine) // FUNCTION: SHH 0x102692c0 // FUNCTION: SHH360 0x823655c0
 {
 	int id = pCharacter->GetID();
 	int index = FindCharacter(id);
@@ -1995,7 +1995,7 @@ void ICharacterManager::AddCharacter(ICharacter* pCharacter, TCharacterTemplate*
 
 
 
-void ICharacterManager::RemoveCharacter(unsigned int index) // FUNCTION: SHH 0x10269460
+void ICharacterManager::RemoveCharacter(unsigned int index) // FUNCTION: SHH 0x10269460 // FUNCTION: SHH360 0x823657a0
 {
 	TManagedCharacter& c = m_dManagedCharacters[index];
 	c.m_engine->IncKilled();
@@ -2008,7 +2008,7 @@ void ICharacterManager::RemoveCharacter(unsigned int index) // FUNCTION: SHH 0x1
 
 
 
-void ICharacterManager::GetSpawnedCharacters(TArray<unsigned int>& dChars) // FUNCTION: SHH 0x102694f0
+void ICharacterManager::GetSpawnedCharacters(TArray<unsigned int>& dChars) // FUNCTION: SHH 0x102694f0 // FUNCTION: SHH360 0x8235a7d0
 {
 	for (unsigned int i = 0, max = m_dManagedCharacters.Length(); i < max; ++i)
 		dChars.Add(static_cast<unsigned int>(m_dManagedCharacters[i].m_id));
@@ -2017,7 +2017,7 @@ void ICharacterManager::GetSpawnedCharacters(TArray<unsigned int>& dChars) // FU
 
 
 
-void ICharacterManager::ClearSpawnLocations() // FUNCTION: SHH 0x10269560
+void ICharacterManager::ClearSpawnLocations() // FUNCTION: SHH 0x10269560 // FUNCTION: SHH360 0x82367038
 {
 	m_dSpawnLocations.Clear();
 	for (unsigned int i = 0, max = m_dSpawnEngines.Length(); i < max; ++i)
@@ -2027,7 +2027,7 @@ void ICharacterManager::ClearSpawnLocations() // FUNCTION: SHH 0x10269560
 
 
 
-void ICharacterManager::AddSpawnLocation(ICharacterSpawnLocation* object, TSpawnLocation& location) // FUNCTION: SHH 0x102695d0
+void ICharacterManager::AddSpawnLocation(ICharacterSpawnLocation* object, TSpawnLocation& location) // FUNCTION: SHH 0x102695d0 // FUNCTION: SHH360 0x82369b48
 {
 	int index = m_dSpawnLocations.Add(location);
 	for (unsigned int i = 0, max = m_dSpawnEngines.Length(); i < max; ++i)
@@ -2037,14 +2037,14 @@ void ICharacterManager::AddSpawnLocation(ICharacterSpawnLocation* object, TSpawn
 
 
 
-TSpawnLocation* ICharacterManager::GetLocationUsingIndex(int index) // FUNCTION: SHH 0x10269650
+TSpawnLocation* ICharacterManager::GetLocationUsingIndex(int index) // FUNCTION: SHH 0x10269650 // FUNCTION: SHH360 0x82356bd8
 {
 	return &m_dSpawnLocations[index];
 }
 
 
 
-int ICharacterManager::SortLocationsByDistanceToPlayer() // FUNCTION: SHH 0x10269680
+int ICharacterManager::SortLocationsByDistanceToPlayer() // FUNCTION: SHH 0x10269680 // FUNCTION: SHH360 0x82356be0
 {
 	if (!m_bSortedLocationsThisTick)
 	{
@@ -2090,7 +2090,7 @@ int ICharacterManager::SortLocationsByDistanceToPlayer() // FUNCTION: SHH 0x1026
 
 
 
-int ICharacterManager::FindTemplateIndexUsingCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x102698c0
+int ICharacterManager::FindTemplateIndexUsingCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x102698c0 // FUNCTION: SHH360 0x82356e40
 {
 	for (unsigned int i = 0, max = m_dCharacterTemplates.Length(); i < max; ++i)
 	{
@@ -2101,14 +2101,14 @@ int ICharacterManager::FindTemplateIndexUsingCharacter(ICharacter* pCharacter) /
 }
 
 
-TCharacterTemplate* ICharacterManager::GetTemplateUsingIndex(int index) // FUNCTION: SHH 0x10269940
+TCharacterTemplate* ICharacterManager::GetTemplateUsingIndex(int index) // FUNCTION: SHH 0x10269940 // FUNCTION: SHH360 0x82356f08
 {
 	return &m_dCharacterTemplates[index];
 }
 
 
 
-int ICharacterManager::FindTemplateIndex(TCharacterTemplate* pTemplate) // FUNCTION: SHH 0x10269970
+int ICharacterManager::FindTemplateIndex(TCharacterTemplate* pTemplate) // FUNCTION: SHH 0x10269970 // FUNCTION: SHH360 0x82356f10
 {
 	for (unsigned int i = 0, max = m_dCharacterTemplates.Length(); i < max; ++i)
 	{
@@ -2118,7 +2118,7 @@ int ICharacterManager::FindTemplateIndex(TCharacterTemplate* pTemplate) // FUNCT
 	return -1;
 }
 
-int ICharacterManager::FindLocationIndex(TSpawnLocation* pLocation) // FUNCTION: SHH 0x102699d0
+int ICharacterManager::FindLocationIndex(TSpawnLocation* pLocation) // FUNCTION: SHH 0x102699d0 // FUNCTION: SHH360 0x82356fd8
 {
 	for (unsigned int i = 0, max = m_dSpawnLocations.Length(); i < max; ++i)
 	{
@@ -2128,7 +2128,7 @@ int ICharacterManager::FindLocationIndex(TSpawnLocation* pLocation) // FUNCTION:
 	return -1;
 }
 
-int ICharacterManager::FindEngineIndex(TSpawnEngine* pEngine) // FUNCTION: SHH 0x10269a30
+int ICharacterManager::FindEngineIndex(TSpawnEngine* pEngine) // FUNCTION: SHH 0x10269a30 // FUNCTION: SHH360 0x823570a0
 {
 	for (unsigned int i = 0, max = m_dSpawnEngines.Length(); i < max; ++i)
 	{
@@ -2138,14 +2138,14 @@ int ICharacterManager::FindEngineIndex(TSpawnEngine* pEngine) // FUNCTION: SHH 0
 	return -1;
 }
 
-void ICharacterManager::Trigger() // FUNCTION: SHH 0x10269a90
+void ICharacterManager::Trigger() // FUNCTION: SHH 0x10269a90 // FUNCTION: SHH360 0x82362758
 {
 	OnMessageRestart();
 }
 
 
 
-void ICharacterManager::UnTrigger() // FUNCTION: SHH 0x10269ab0
+void ICharacterManager::UnTrigger() // FUNCTION: SHH 0x10269ab0 // FUNCTION: SHH360 0x8235e530
 {
 	if (m_UnTriggerType == UTT_DESTROY_RESET)
 		OnMessageDestroy();
@@ -2155,7 +2155,7 @@ void ICharacterManager::UnTrigger() // FUNCTION: SHH 0x10269ab0
 
 
 
-void ICharacterManager::ReceiveCommand(ECharManCommand command, float minActive, float maxActive) // FUNCTION: SHH 0x10269ae0
+void ICharacterManager::ReceiveCommand(ECharManCommand command, float minActive, float maxActive) // FUNCTION: SHH 0x10269ae0 // FUNCTION: SHH360 0x82352138
 {
 	switch (command)
 	{
@@ -2175,7 +2175,7 @@ void ICharacterManager::ReceiveCommand(ECharManCommand command, float minActive,
 
 
 
-void ICharacterManager::UpdateList() // FUNCTION: SHH 0x10269b40
+void ICharacterManager::UpdateList() // FUNCTION: SHH 0x10269b40 // FUNCTION: SHH360 0x82365870
 {
 	bool bResort = false;
 
@@ -2221,7 +2221,7 @@ void ICharacterManager::UpdateList() // FUNCTION: SHH 0x10269b40
 }
 
 
-float ICharacterManager::ScoreCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x10269e60
+float ICharacterManager::ScoreCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x10269e60 // STUB: SHH360 0x823546d8
 {
 	float score = 0.0f;
 
@@ -2258,7 +2258,7 @@ float ICharacterManager::ScoreCharacter(ICharacter* pCharacter) // FUNCTION: SHH
 
 
 
-void ICharacterManager::Ghost() // FUNCTION: SHH 0x1026a020
+void ICharacterManager::Ghost() // FUNCTION: SHH 0x1026a020 // FUNCTION: SHH360 0x82357168
 {
 	for (unsigned int i = 0, n = m_dManagedCharacters.Length(); i < n; ++i)
 	{
@@ -2276,7 +2276,7 @@ void ICharacterManager::Ghost() // FUNCTION: SHH 0x1026a020
 
 
 
-void ICharacterManager::UnGhost() // FUNCTION: SHH 0x1026a0a0
+void ICharacterManager::UnGhost() // FUNCTION: SHH 0x1026a0a0 // FUNCTION: SHH360 0x82357230
 {
 	for (unsigned int i = 0, n = m_dManagedCharacters.Length(); i < n; ++i)
 	{
@@ -2295,7 +2295,7 @@ void ICharacterManager::UnGhost() // FUNCTION: SHH 0x1026a0a0
 
 
 
-void ICharacterManager::ShutdownList() // FUNCTION: SHH 0x1026a120
+void ICharacterManager::ShutdownList() // FUNCTION: SHH 0x1026a120 // FUNCTION: SHH360 0x823572f8
 {
 	for (int i = 0, num = m_dManagedCharacters.Length(); i < num; ++i)
 	{
@@ -2318,7 +2318,7 @@ void ICharacterManager::ShutdownList() // FUNCTION: SHH 0x1026a120
 
 
 
-void ICharacterManager::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x1026a1e0
+void ICharacterManager::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x1026a1e0 // FUNCTION: SHH360 0x82362760
 {
 
 	TString tempString("%s - <ERR:%d> %s", m_instanceName.ToCharPtr(), m_errors.NumEntries(), *m_triggerThrottle.GetDebugString());
@@ -2419,8 +2419,8 @@ void ICharacterSpawnLocation::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dLi
 	m_data.SlayEd_QueryDrawInfo(dList, this);
 }
 
-// FUNCTION: SHH 0x1026cc20 ??1TLogEntry@TLogEngine@@QAE@XZ
-// FUNCTION: SHH 0x1026cff0 ??_EICharacterSpawnLocation@@UAEPAXI@Z
+// FUNCTION: SHH 0x1026cc20 ??1TLogEntry@TLogEngine@@QAE@XZ // FUNCTION: SHH360 0x82351f10
+// FUNCTION: SHH 0x1026cff0 ??_EICharacterSpawnLocation@@UAEPAXI@Z // FUNCTION: SHH360 0x823620d0
 // FUNCTION: SHH 0x1026d030 ?GetTypeInfo@TInstRenderDataDirection@@UBE?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH 0x1026d060 ?IsTypeOf@TInstRenderDataDirection@@UBE_NUTTypeInfoPrim@@@Z
 // FUNCTION: SHH 0x1026d0e0 ?GetParentTypeInfo@TInstRenderDataDirection@@UBE?AUTTypeInfoPrim@@XZ
@@ -2431,763 +2431,763 @@ void ICharacterSpawnLocation::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dLi
 // FUNCTION: SHH 0x1026d230 ?GetParentTypeInfo@TInstRenderDataSprite@@UBE?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH 0x1026d260 ?GetTypeName@TInstRenderDataSprite@@UAEPBDXZ
 // FUNCTION: SHH 0x1026d280 ??_ETInstRenderDataSprite@@UAEPAXI@Z
-// FUNCTION: SHH 0x1026d430 ??_GICharacterManager@@UAEPAXI@Z
-// FUNCTION: SHH 0x1026d480 ?AllocateTickData@IObject@@AAEXXZ
-// FUNCTION: SHH 0x1026d530 ?Reset@?$TArray@I@@QAEXXZ
+// FUNCTION: SHH 0x1026d430 ??_GICharacterManager@@UAEPAXI@Z // FUNCTION: SHH360 0x82367f98
+// FUNCTION: SHH 0x1026d480 ?AllocateTickData@IObject@@AAEXXZ // FUNCTION: SHH360 0x82351ba8
+// FUNCTION: SHH 0x1026d530 ?Reset@?$TArray@I@@QAEXXZ // FUNCTION: SHH360 0x823573f8
 template void TArray<unsigned int>::Reset();
-// FUNCTION: SHH 0x1026d5e0 ?Contains@?$TArray@I@@QBE_NABI@Z
+// FUNCTION: SHH 0x1026d5e0 ?Contains@?$TArray@I@@QBE_NABI@Z // FUNCTION: SHH360 0x82352460
 template bool TArray<unsigned int>::Contains(unsigned int const&)const ;
-// FUNCTION: SHH 0x1026d640 ??0?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QAE@XZ
+// FUNCTION: SHH 0x1026d640 ??0?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QAE@XZ // FUNCTION: SHH360 0x82352550
 template TArray<IInstancePtr<IAIHint> >::TArray();
-// FUNCTION: SHH 0x1026d6c0 ??1?$TArray@U?$IInstancePtr@UIAIHint@@@@@@UAE@XZ
+// FUNCTION: SHH 0x1026d6c0 ??1?$TArray@U?$IInstancePtr@UIAIHint@@@@@@UAE@XZ // FUNCTION: SHH360 0x8235a890
 template TArray<IInstancePtr<IAIHint> >::~TArray();
-// FUNCTION: SHH 0x1026d7f0 ?OnHeapSwitch@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@UAEXXZ
+// FUNCTION: SHH 0x1026d7f0 ?OnHeapSwitch@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@UAEXXZ // FUNCTION: SHH360 0x823525a8
 template void TArray<IInstancePtr<IAIHint> >::OnHeapSwitch();
-// FUNCTION: SHH 0x1026d830 ?OnHeapReset@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@UAEXXZ
+// FUNCTION: SHH 0x1026d830 ?OnHeapReset@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@UAEXXZ // FUNCTION: SHH360 0x8235a908
 template void TArray<IInstancePtr<IAIHint> >::OnHeapReset();
-// FUNCTION: SHH 0x1026d930 ??0?$TArray@U?$IInstancePtr@UICharacter@@@@@@QAE@XZ
+// FUNCTION: SHH 0x1026d930 ??0?$TArray@U?$IInstancePtr@UICharacter@@@@@@QAE@XZ // FUNCTION: SHH360 0x823525d0
 template TArray<IInstancePtr<ICharacter> >::TArray();
-// FUNCTION: SHH 0x1026d9b0 ??1?$TArray@U?$IInstancePtr@UICharacter@@@@@@UAE@XZ
+// FUNCTION: SHH 0x1026d9b0 ??1?$TArray@U?$IInstancePtr@UICharacter@@@@@@UAE@XZ // FUNCTION: SHH360 0x823588f0
 template TArray<IInstancePtr<ICharacter> >::~TArray();
-// FUNCTION: SHH 0x1026dae0 ?OnHeapSwitch@?$TArray@U?$IInstancePtr@UICharacter@@@@@@UAEXXZ
+// FUNCTION: SHH 0x1026dae0 ?OnHeapSwitch@?$TArray@U?$IInstancePtr@UICharacter@@@@@@UAEXXZ // FUNCTION: SHH360 0x82352628
 template void TArray<IInstancePtr<ICharacter> >::OnHeapSwitch();
-// FUNCTION: SHH 0x1026db20 ?OnHeapReset@?$TArray@U?$IInstancePtr@UICharacter@@@@@@UAEXXZ
+// FUNCTION: SHH 0x1026db20 ?OnHeapReset@?$TArray@U?$IInstancePtr@UICharacter@@@@@@UAEXXZ // FUNCTION: SHH360 0x82358968
 template void TArray<IInstancePtr<ICharacter> >::OnHeapReset();
-// FUNCTION: SHH 0x1026dc20 ??0?$TArray@UTLogEntry@TLogEngine@@@@QAE@XZ
+// FUNCTION: SHH 0x1026dc20 ??0?$TArray@UTLogEntry@TLogEngine@@@@QAE@XZ // FUNCTION: SHH360 0x82352650
 template TArray<TLogEngine::TLogEntry>::TArray();
-// FUNCTION: SHH 0x1026dca0 ??1?$TArray@UTLogEntry@TLogEngine@@@@UAE@XZ
+// FUNCTION: SHH 0x1026dca0 ??1?$TArray@UTLogEntry@TLogEngine@@@@UAE@XZ // FUNCTION: SHH360 0x823589d0
 template TArray<TLogEngine::TLogEntry>::~TArray();
-// FUNCTION: SHH 0x1026dda0 ?OnHeapSwitch@?$TArray@UTLogEntry@TLogEngine@@@@UAEXXZ
+// FUNCTION: SHH 0x1026dda0 ?OnHeapSwitch@?$TArray@UTLogEntry@TLogEngine@@@@UAEXXZ // FUNCTION: SHH360 0x823526a8
 template void TArray<TLogEngine::TLogEntry>::OnHeapSwitch();
-// FUNCTION: SHH 0x1026dde0 ?OnHeapReset@?$TArray@UTLogEntry@TLogEngine@@@@UAEXXZ
+// FUNCTION: SHH 0x1026dde0 ?OnHeapReset@?$TArray@UTLogEntry@TLogEngine@@@@UAEXXZ // FUNCTION: SHH360 0x82358a70
 template void TArray<TLogEngine::TLogEntry>::OnHeapReset();
-// FUNCTION: SHH 0x1026deb0 ?Add@?$TArray@UTLogEntry@TLogEngine@@@@QAEHABUTLogEntry@TLogEngine@@@Z
+// FUNCTION: SHH 0x1026deb0 ?Add@?$TArray@UTLogEntry@TLogEngine@@@@QAEHABUTLogEntry@TLogEngine@@@Z // FUNCTION: SHH360 0x8235e668
 template int TArray<TLogEngine::TLogEntry>::Add(TLogEngine::TLogEntry const&);
-// FUNCTION: SHH 0x1026e0b0 ??0?$TArray@UTOddsEntry@TOddsEngine@@@@QAE@XZ
+// FUNCTION: SHH 0x1026e0b0 ??0?$TArray@UTOddsEntry@TOddsEngine@@@@QAE@XZ // FUNCTION: SHH360 0x823526d0
 template TArray<TOddsEngine::TOddsEntry>::TArray();
-// FUNCTION: SHH 0x1026e130 ??1?$TArray@UTOddsEntry@TOddsEngine@@@@UAE@XZ
+// FUNCTION: SHH 0x1026e130 ??1?$TArray@UTOddsEntry@TOddsEngine@@@@UAE@XZ // FUNCTION: SHH360 0x82357540
 template TArray<TOddsEngine::TOddsEntry>::~TArray();
-// FUNCTION: SHH 0x1026e240 ?OnHeapSwitch@?$TArray@UTOddsEntry@TOddsEngine@@@@UAEXXZ
+// FUNCTION: SHH 0x1026e240 ?OnHeapSwitch@?$TArray@UTOddsEntry@TOddsEngine@@@@UAEXXZ // FUNCTION: SHH360 0x82352728
 template void TArray<TOddsEngine::TOddsEntry>::OnHeapSwitch();
-// FUNCTION: SHH 0x1026e280 ?OnHeapReset@?$TArray@UTOddsEntry@TOddsEngine@@@@UAEXXZ
+// FUNCTION: SHH 0x1026e280 ?OnHeapReset@?$TArray@UTOddsEntry@TOddsEngine@@@@UAEXXZ // FUNCTION: SHH360 0x823575b8
 template void TArray<TOddsEngine::TOddsEntry>::OnHeapReset();
-// FUNCTION: SHH 0x1026e360 ?Add@?$TArray@UTOddsEntry@TOddsEngine@@@@QAEHABUTOddsEntry@TOddsEngine@@@Z
+// FUNCTION: SHH 0x1026e360 ?Add@?$TArray@UTOddsEntry@TOddsEngine@@@@QAEHABUTOddsEntry@TOddsEngine@@@Z // FUNCTION: SHH360 0x8235e750
 template int TArray<TOddsEngine::TOddsEntry>::Add(TOddsEngine::TOddsEntry const&);
-// FUNCTION: SHH 0x1026e4c0 ??1?$IInstancePtr@UICharacterGoto@@@@QAE@XZ
+// FUNCTION: SHH 0x1026e4c0 ??1?$IInstancePtr@UICharacterGoto@@@@QAE@XZ // FUNCTION: SHH360 0x82352760
 template IInstancePtr<ICharacterGoto>::~IInstancePtr();
-// FUNCTION: SHH 0x1026e4d0 ??1?$IInstancePtr@UIContainmentRegion@@@@QAE@XZ
+// FUNCTION: SHH 0x1026e4d0 ??1?$IInstancePtr@UIContainmentRegion@@@@QAE@XZ // FUNCTION: SHH360 0x823527d0
 template IInstancePtr<IContainmentRegion>::~IInstancePtr();
-// FUNCTION: SHH 0x1026e4e0 ??0?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@QAE@XZ
+// FUNCTION: SHH 0x1026e4e0 ??0?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@QAE@XZ // FUNCTION: SHH360 0x82352830
 template TArray<IInstancePtr<IContainmentRegion> >::TArray();
-// FUNCTION: SHH 0x1026e560 ??1?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@UAE@XZ
+// FUNCTION: SHH 0x1026e560 ??1?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@UAE@XZ // FUNCTION: SHH360 0x82358b00
 template TArray<IInstancePtr<IContainmentRegion> >::~TArray();
-// FUNCTION: SHH 0x1026e690 ?OnHeapSwitch@?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@UAEXXZ
+// FUNCTION: SHH 0x1026e690 ?OnHeapSwitch@?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@UAEXXZ // FUNCTION: SHH360 0x82352888
 template void TArray<IInstancePtr<IContainmentRegion> >::OnHeapSwitch();
-// FUNCTION: SHH 0x1026e6d0 ?OnHeapReset@?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@UAEXXZ
+// FUNCTION: SHH 0x1026e6d0 ?OnHeapReset@?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@UAEXXZ // FUNCTION: SHH360 0x82358b78
 template void TArray<IInstancePtr<IContainmentRegion> >::OnHeapReset();
-// FUNCTION: SHH 0x1026e7d0 ??0?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@QAE@XZ
+// FUNCTION: SHH 0x1026e7d0 ??0?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@QAE@XZ // FUNCTION: SHH360 0x823528b0
 template TArray<IInstancePtr<ITriggerForceTarget> >::TArray();
-// FUNCTION: SHH 0x1026e850 ??1?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@UAE@XZ
+// FUNCTION: SHH 0x1026e850 ??1?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@UAE@XZ // FUNCTION: SHH360 0x8235a970
 template TArray<IInstancePtr<ITriggerForceTarget> >::~TArray();
-// FUNCTION: SHH 0x1026e980 ?OnHeapSwitch@?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@UAEXXZ
+// FUNCTION: SHH 0x1026e980 ?OnHeapSwitch@?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@UAEXXZ // FUNCTION: SHH360 0x82352908
 template void TArray<IInstancePtr<ITriggerForceTarget> >::OnHeapSwitch();
-// FUNCTION: SHH 0x1026e9c0 ?OnHeapReset@?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@UAEXXZ
+// FUNCTION: SHH 0x1026e9c0 ?OnHeapReset@?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@UAEXXZ // FUNCTION: SHH360 0x8235a9e8
 template void TArray<IInstancePtr<ITriggerForceTarget> >::OnHeapReset();
-// FUNCTION: SHH 0x1026eac0 ??0?$TArray@UTTriggerEvent@@@@QAE@XZ
+// FUNCTION: SHH 0x1026eac0 ??0?$TArray@UTTriggerEvent@@@@QAE@XZ // FUNCTION: SHH360 0x82352930
 template TArray<TTriggerEvent>::TArray();
-// FUNCTION: SHH 0x1026eb40 ??1?$TArray@UTTriggerEvent@@@@UAE@XZ
+// FUNCTION: SHH 0x1026eb40 ??1?$TArray@UTTriggerEvent@@@@UAE@XZ // FUNCTION: SHH360 0x8235aa50
 template TArray<TTriggerEvent>::~TArray();
-// FUNCTION: SHH 0x1026ec70 ?OnHeapSwitch@?$TArray@UTTriggerEvent@@@@UAEXXZ
+// FUNCTION: SHH 0x1026ec70 ?OnHeapSwitch@?$TArray@UTTriggerEvent@@@@UAEXXZ // FUNCTION: SHH360 0x82352988
 template void TArray<TTriggerEvent>::OnHeapSwitch();
-// FUNCTION: SHH 0x1026ecb0 ?OnHeapReset@?$TArray@UTTriggerEvent@@@@UAEXXZ
+// FUNCTION: SHH 0x1026ecb0 ?OnHeapReset@?$TArray@UTTriggerEvent@@@@UAEXXZ // FUNCTION: SHH360 0x8235aac8
 template void TArray<TTriggerEvent>::OnHeapReset();
-// FUNCTION: SHH 0x1026edb0 ??0?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@QAE@XZ
+// FUNCTION: SHH 0x1026edb0 ??0?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@QAE@XZ // FUNCTION: SHH360 0x823529b0
 template TArray<IInstancePtr<ICharacterSpawnLocation> >::TArray();
-// FUNCTION: SHH 0x1026ee30 ??1?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@UAE@XZ
+// FUNCTION: SHH 0x1026ee30 ??1?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@UAE@XZ // FUNCTION: SHH360 0x8235ab30
 template TArray<IInstancePtr<ICharacterSpawnLocation> >::~TArray();
-// FUNCTION: SHH 0x1026ef60 ?OnHeapSwitch@?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@UAEXXZ
+// FUNCTION: SHH 0x1026ef60 ?OnHeapSwitch@?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@UAEXXZ // FUNCTION: SHH360 0x82352a08
 template void TArray<IInstancePtr<ICharacterSpawnLocation> >::OnHeapSwitch();
-// FUNCTION: SHH 0x1026efa0 ?OnHeapReset@?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@UAEXXZ
+// FUNCTION: SHH 0x1026efa0 ?OnHeapReset@?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@UAEXXZ // FUNCTION: SHH360 0x8235aba8
 template void TArray<IInstancePtr<ICharacterSpawnLocation> >::OnHeapReset();
-// FUNCTION: SHH 0x1026f0a0 ??0?$TArray@UTSpawnEngine@@@@QAE@XZ
+// FUNCTION: SHH 0x1026f0a0 ??0?$TArray@UTSpawnEngine@@@@QAE@XZ // FUNCTION: SHH360 0x82352a30
 template TArray<TSpawnEngine>::TArray();
-// FUNCTION: SHH 0x1026f120 ??1?$TArray@UTSpawnEngine@@@@UAE@XZ
+// FUNCTION: SHH 0x1026f120 ??1?$TArray@UTSpawnEngine@@@@UAE@XZ // FUNCTION: SHH360 0x82365c98
 template TArray<TSpawnEngine>::~TArray();
-// FUNCTION: SHH 0x1026f220 ?OnHeapSwitch@?$TArray@UTSpawnEngine@@@@UAEXXZ
+// FUNCTION: SHH 0x1026f220 ?OnHeapSwitch@?$TArray@UTSpawnEngine@@@@UAEXXZ // FUNCTION: SHH360 0x82352a88
 template void TArray<TSpawnEngine>::OnHeapSwitch();
-// FUNCTION: SHH 0x1026f260 ?OnHeapReset@?$TArray@UTSpawnEngine@@@@UAEXXZ
+// FUNCTION: SHH 0x1026f260 ?OnHeapReset@?$TArray@UTSpawnEngine@@@@UAEXXZ // FUNCTION: SHH360 0x82365d38
 template void TArray<TSpawnEngine>::OnHeapReset();
-// FUNCTION: SHH 0x1026f330 ??0?$TArray@UTSpawnLocation@@@@QAE@XZ
+// FUNCTION: SHH 0x1026f330 ??0?$TArray@UTSpawnLocation@@@@QAE@XZ // FUNCTION: SHH360 0x82352ab0
 template TArray<TSpawnLocation>::TArray();
-// FUNCTION: SHH 0x1026f3b0 ??1?$TArray@UTSpawnLocation@@@@UAE@XZ
+// FUNCTION: SHH 0x1026f3b0 ??1?$TArray@UTSpawnLocation@@@@UAE@XZ // FUNCTION: SHH360 0x82365dc8
 template TArray<TSpawnLocation>::~TArray();
-// FUNCTION: SHH 0x1026f4b0 ?Clear@?$TArray@UTSpawnLocation@@@@QAEXXZ
+// FUNCTION: SHH 0x1026f4b0 ?Clear@?$TArray@UTSpawnLocation@@@@QAEXXZ // FUNCTION: SHH360 0x82365e68
 template void TArray<TSpawnLocation>::Clear();
-// FUNCTION: SHH 0x1026f540 ?OnHeapSwitch@?$TArray@UTSpawnLocation@@@@UAEXXZ
+// FUNCTION: SHH 0x1026f540 ?OnHeapSwitch@?$TArray@UTSpawnLocation@@@@UAEXXZ // FUNCTION: SHH360 0x82352b08
 template void TArray<TSpawnLocation>::OnHeapSwitch();
-// FUNCTION: SHH 0x1026f580 ?OnHeapReset@?$TArray@UTSpawnLocation@@@@UAEXXZ
+// FUNCTION: SHH 0x1026f580 ?OnHeapReset@?$TArray@UTSpawnLocation@@@@UAEXXZ // FUNCTION: SHH360 0x82365ef0
 template void TArray<TSpawnLocation>::OnHeapReset();
-// FUNCTION: SHH 0x1026f650 ?Add@?$TArray@UTSpawnLocation@@@@QAEHABUTSpawnLocation@@@Z
+// FUNCTION: SHH 0x1026f650 ?Add@?$TArray@UTSpawnLocation@@@@QAEHABUTSpawnLocation@@@Z // FUNCTION: SHH360 0x82369210
 template int TArray<TSpawnLocation>::Add(TSpawnLocation const&);
-// FUNCTION: SHH 0x1026f8b0 ??0?$TArray@UTCharacterTemplate@@@@QAE@XZ
+// FUNCTION: SHH 0x1026f8b0 ??0?$TArray@UTCharacterTemplate@@@@QAE@XZ // FUNCTION: SHH360 0x82352b30
 template TArray<TCharacterTemplate>::TArray();
-// FUNCTION: SHH 0x1026f930 ??1?$TArray@UTCharacterTemplate@@@@UAE@XZ
+// FUNCTION: SHH 0x1026f930 ??1?$TArray@UTCharacterTemplate@@@@UAE@XZ // FUNCTION: SHH360 0x82365f80
 template TArray<TCharacterTemplate>::~TArray();
-// FUNCTION: SHH 0x1026fa30 ?OnHeapSwitch@?$TArray@UTCharacterTemplate@@@@UAEXXZ
+// FUNCTION: SHH 0x1026fa30 ?OnHeapSwitch@?$TArray@UTCharacterTemplate@@@@UAEXXZ // FUNCTION: SHH360 0x82352b88
 template void TArray<TCharacterTemplate>::OnHeapSwitch();
-// FUNCTION: SHH 0x1026fa70 ?OnHeapReset@?$TArray@UTCharacterTemplate@@@@UAEXXZ
+// FUNCTION: SHH 0x1026fa70 ?OnHeapReset@?$TArray@UTCharacterTemplate@@@@UAEXXZ // FUNCTION: SHH360 0x82366020
 template void TArray<TCharacterTemplate>::OnHeapReset();
-// FUNCTION: SHH 0x1026fb40 ??0?$TArray@UTManagedCharacter@@@@QAE@XZ
+// FUNCTION: SHH 0x1026fb40 ??0?$TArray@UTManagedCharacter@@@@QAE@XZ // FUNCTION: SHH360 0x82352bb0
 template TArray<TManagedCharacter>::TArray();
-// FUNCTION: SHH 0x1026fbc0 ??1?$TArray@UTManagedCharacter@@@@UAE@XZ
+// FUNCTION: SHH 0x1026fbc0 ??1?$TArray@UTManagedCharacter@@@@UAE@XZ // FUNCTION: SHH360 0x8235ac10
 template TArray<TManagedCharacter>::~TArray();
-// FUNCTION: SHH 0x1026fcf0 ?Clear@?$TArray@UTManagedCharacter@@@@QAEXXZ
+// FUNCTION: SHH 0x1026fcf0 ?Clear@?$TArray@UTManagedCharacter@@@@QAEXXZ // FUNCTION: SHH360 0x8235ac88
 template void TArray<TManagedCharacter>::Clear();
-// FUNCTION: SHH 0x1026fdb0 ?OnHeapSwitch@?$TArray@UTManagedCharacter@@@@UAEXXZ
+// FUNCTION: SHH 0x1026fdb0 ?OnHeapSwitch@?$TArray@UTManagedCharacter@@@@UAEXXZ // FUNCTION: SHH360 0x82352c08
 template void TArray<TManagedCharacter>::OnHeapSwitch();
-// FUNCTION: SHH 0x1026fdf0 ?OnHeapReset@?$TArray@UTManagedCharacter@@@@UAEXXZ
+// FUNCTION: SHH 0x1026fdf0 ?OnHeapReset@?$TArray@UTManagedCharacter@@@@UAEXXZ // FUNCTION: SHH360 0x8235acd0
 template void TArray<TManagedCharacter>::OnHeapReset();
-// FUNCTION: SHH 0x1026fef0 ?Add@?$TArray@UTManagedCharacter@@@@QAEHABUTManagedCharacter@@@Z
+// FUNCTION: SHH 0x1026fef0 ?Add@?$TArray@UTManagedCharacter@@@@QAEHABUTManagedCharacter@@@Z // FUNCTION: SHH360 0x82362b48
 template int TArray<TManagedCharacter>::Add(TManagedCharacter const&);
-// FUNCTION: SHH 0x10270160 ?Remove@?$TArray@UTManagedCharacter@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10270160 ?Remove@?$TArray@UTManagedCharacter@@@@QAE_NH@Z // FUNCTION: SHH360 0x8235e810
 template bool TArray<TManagedCharacter>::Remove(int);
-// FUNCTION: SHH 0x102701d0 ??0?$TArray@UTReceiveTriggerEvent@@@@QAE@XZ
+// FUNCTION: SHH 0x102701d0 ??0?$TArray@UTReceiveTriggerEvent@@@@QAE@XZ // FUNCTION: SHH360 0x82352c30
 template TArray<TReceiveTriggerEvent>::TArray();
-// FUNCTION: SHH 0x10270250 ??1?$TArray@UTReceiveTriggerEvent@@@@UAE@XZ
+// FUNCTION: SHH 0x10270250 ??1?$TArray@UTReceiveTriggerEvent@@@@UAE@XZ // FUNCTION: SHH360 0x8235ad38
 template TArray<TReceiveTriggerEvent>::~TArray();
-// FUNCTION: SHH 0x10270380 ?OnHeapSwitch@?$TArray@UTReceiveTriggerEvent@@@@UAEXXZ
+// FUNCTION: SHH 0x10270380 ?OnHeapSwitch@?$TArray@UTReceiveTriggerEvent@@@@UAEXXZ // FUNCTION: SHH360 0x82352c88
 template void TArray<TReceiveTriggerEvent>::OnHeapSwitch();
-// FUNCTION: SHH 0x102703c0 ?OnHeapReset@?$TArray@UTReceiveTriggerEvent@@@@UAEXXZ
+// FUNCTION: SHH 0x102703c0 ?OnHeapReset@?$TArray@UTReceiveTriggerEvent@@@@UAEXXZ // FUNCTION: SHH360 0x8235adb0
 template void TArray<TReceiveTriggerEvent>::OnHeapReset();
-// FUNCTION: SHH 0x102704c0 ??1?$IInstancePtr@UICharacterManager@@@@QAE@XZ
+// FUNCTION: SHH 0x102704c0 ??1?$IInstancePtr@UICharacterManager@@@@QAE@XZ // FUNCTION: SHH360 0x82352cc0
 template IInstancePtr<ICharacterManager>::~IInstancePtr();
-// FUNCTION: SHH 0x102704d0 ??$Prop_AddInstPtrList@UIAIHint@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UIAIHint@@@@@@FG@Z
-// FUNCTION: SHH 0x10270590 ??$Prop_AddInstPtrList@UIContainmentRegion@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@FG@Z
-// FUNCTION: SHH 0x10270650 ??$Prop_AddInstPtrList@UITriggerForceTarget@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@FG@Z
+// FUNCTION: SHH 0x102704d0 ??$Prop_AddInstPtrList@UIAIHint@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UIAIHint@@@@@@FG@Z // FUNCTION: SHH360 0x8235e878
+// FUNCTION: SHH 0x10270590 ??$Prop_AddInstPtrList@UIContainmentRegion@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@FG@Z // FUNCTION: SHH360 0x8235e928
+// FUNCTION: SHH 0x10270650 ??$Prop_AddInstPtrList@UITriggerForceTarget@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@FG@Z // FUNCTION: SHH360 0x8235e9d8
 template TProperty* TScriptDef::Prop_AddInstPtrList<ITriggerForceTarget>(const char*, TArray<IInstancePtr<ITriggerForceTarget> >&, short, unsigned short);
-// FUNCTION: SHH 0x10270710 ??$Prop_AddInstPtrList@UIObject@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UIObject@@@@@@FG@Z
+// FUNCTION: SHH 0x10270710 ??$Prop_AddInstPtrList@UIObject@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UIObject@@@@@@FG@Z // FUNCTION: SHH360 0x8235ea88
 template TProperty* TScriptDef::Prop_AddInstPtrList<IObject>(const char*, TArray<IInstancePtr<IObject> >&, short, unsigned short);
-// FUNCTION: SHH 0x102707d0 ??$Prop_AddInstPtr@UICharacterManager@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UICharacterManager@@@@G@Z
+// FUNCTION: SHH 0x102707d0 ??$Prop_AddInstPtr@UICharacterManager@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UICharacterManager@@@@G@Z // FUNCTION: SHH360 0x8235ec88
 template TProperty* TScriptDef::Prop_AddInstPtr<ICharacterManager>(const char*, IInstancePtr<ICharacterManager>&, unsigned short);
-// FUNCTION: SHH 0x10270890 ??_E?$TArray@U?$IInstancePtr@UIAIHint@@@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x102708d0 ??_E?$TArray@U?$IInstancePtr@UICharacter@@@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10270910 ??_G?$TArray@UTLogEntry@TLogEngine@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10270950 ??_G?$TArray@UTOddsEntry@TOddsEngine@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10270990 ??_E?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x102709d0 ??_G?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10270a10 ??_G?$TArray@UTTriggerEvent@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10270a50 ??_G?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10270a90 ??_E?$TArray@UTSpawnEngine@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10270ad0 ??_G?$TArray@UTSpawnLocation@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10270b10 ??0TSpawnLocation@@QAE@ABU0@@Z // The compiler-generated aligned spawn-location copy differs in its exception unwind funclet.
-// FUNCTION: SHH 0x10270d60 ??_E?$TArray@UTCharacterTemplate@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10270da0 ??_E?$TArray@UTManagedCharacter@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10270de0 ??_E?$TArray@UTReceiveTriggerEvent@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10270e20 ??0TTriggerThrottle@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x10270ec0 ??0TPostSpawnSettings@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x10271000 ??0?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10270890 ??_E?$TArray@U?$IInstancePtr@UIAIHint@@@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8235ae18
+// FUNCTION: SHH 0x102708d0 ??_E?$TArray@U?$IInstancePtr@UICharacter@@@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82358be0
+// FUNCTION: SHH 0x10270910 ??_G?$TArray@UTLogEntry@TLogEngine@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82358c30
+// FUNCTION: SHH 0x10270950 ??_G?$TArray@UTOddsEntry@TOddsEngine@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823576e8
+// FUNCTION: SHH 0x10270990 ??_E?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82358c80
+// FUNCTION: SHH 0x102709d0 ??_G?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8235ae68
+// FUNCTION: SHH 0x10270a10 ??_G?$TArray@UTTriggerEvent@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8235aeb8
+// FUNCTION: SHH 0x10270a50 ??_G?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8235af08
+// FUNCTION: SHH 0x10270a90 ??_E?$TArray@UTSpawnEngine@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823660b0
+// FUNCTION: SHH 0x10270ad0 ??_G?$TArray@UTSpawnLocation@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82366100
+// FUNCTION: SHH 0x10270b10 ??0TSpawnLocation@@QAE@ABU0@@Z // The compiler-generated aligned spawn-location copy differs in its exception unwind funclet. // FUNCTION: SHH360 0x82367200
+// FUNCTION: SHH 0x10270d60 ??_E?$TArray@UTCharacterTemplate@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82366150
+// FUNCTION: SHH 0x10270da0 ??_E?$TArray@UTManagedCharacter@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8235af58
+// FUNCTION: SHH 0x10270de0 ??_E?$TArray@UTReceiveTriggerEvent@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8235afa8
+// FUNCTION: SHH 0x10270e20 ??0TTriggerThrottle@@QAE@ABU0@@Z // FUNCTION: SHH360 0x823661a0
+// FUNCTION: SHH 0x10270ec0 ??0TPostSpawnSettings@@QAE@ABU0@@Z // FUNCTION: SHH360 0x823644d0
+// FUNCTION: SHH 0x10271000 ??0?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82362c50
 template TArray<IInstancePtr<IAIHint> >::TArray(TArray<IInstancePtr<IAIHint> > const&);
-// FUNCTION: SHH 0x102710d0 ?At@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QAEAAU?$IInstancePtr@UIAIHint@@@@H@Z
+// FUNCTION: SHH 0x102710d0 ?At@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QAEAAU?$IInstancePtr@UIAIHint@@@@H@Z // FUNCTION: SHH360 0x82352e38
 template IInstancePtr<IAIHint>& TArray<IInstancePtr<IAIHint> >::At(int);
-// FUNCTION: SHH 0x102711c0 ?At@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QAEAAU?$IInstancePtr@UICharacter@@@@H@Z
+// FUNCTION: SHH 0x102711c0 ?At@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QAEAAU?$IInstancePtr@UICharacter@@@@H@Z // FUNCTION: SHH360 0x82352ee0
 template IInstancePtr<ICharacter>& TArray<IInstancePtr<ICharacter> >::At(int);
-// FUNCTION: SHH 0x102712b0 ??0?$TArray@UTLogEntry@TLogEngine@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x102712b0 ??0?$TArray@UTLogEntry@TLogEngine@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x823645e8
 template TArray<TLogEngine::TLogEntry>::TArray(TArray<TLogEngine::TLogEntry> const&);
-// FUNCTION: SHH 0x10271380 ?At@?$TArray@UTLogEntry@TLogEngine@@@@QAEAAUTLogEntry@TLogEngine@@H@Z
+// FUNCTION: SHH 0x10271380 ?At@?$TArray@UTLogEntry@TLogEngine@@@@QAEAAUTLogEntry@TLogEngine@@H@Z // FUNCTION: SHH360 0x82352f88
 template TLogEngine::TLogEntry& TArray<TLogEngine::TLogEntry>::At(int);
-// FUNCTION: SHH 0x10271470 ?Expand@?$TArray@UTLogEntry@TLogEngine@@@@AAEXH@Z
+// FUNCTION: SHH 0x10271470 ?Expand@?$TArray@UTLogEntry@TLogEngine@@@@AAEXH@Z // STUB: SHH360 0x8235b010
 template void TArray<TLogEngine::TLogEntry>::Expand(int);
-// FUNCTION: SHH 0x10271510 ?MoveToNewBuffer@?$TArray@UTLogEntry@TLogEngine@@@@AAEXXZ
+// FUNCTION: SHH 0x10271510 ?MoveToNewBuffer@?$TArray@UTLogEntry@TLogEngine@@@@AAEXXZ // FUNCTION: SHH360 0x82358cd8
 template void TArray<TLogEngine::TLogEntry>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10271590 ??$Destroy@PAUTLogEntry@TLogEngine@@@opt@@YAXPAUTLogEntry@TLogEngine@@0@Z
+// FUNCTION: SHH 0x10271590 ??$Destroy@PAUTLogEntry@TLogEngine@@@opt@@YAXPAUTLogEntry@TLogEngine@@0@Z // FUNCTION: SHH360 0x82357788
 template void opt::Destroy<TLogEngine::TLogEntry*>(TLogEngine::TLogEntry*, TLogEngine::TLogEntry*);
-// FUNCTION: SHH 0x102715f0 ?At@?$TArray@UTOddsEntry@TOddsEngine@@@@QAEAAUTOddsEntry@TOddsEngine@@H@Z
+// FUNCTION: SHH 0x102715f0 ?At@?$TArray@UTOddsEntry@TOddsEngine@@@@QAEAAUTOddsEntry@TOddsEngine@@H@Z // FUNCTION: SHH360 0x82353030
 template TOddsEngine::TOddsEntry& TArray<TOddsEngine::TOddsEntry>::At(int);
-// FUNCTION: SHH 0x102716e0 ?Expand@?$TArray@UTOddsEntry@TOddsEngine@@@@AAEXH@Z
+// FUNCTION: SHH 0x102716e0 ?Expand@?$TArray@UTOddsEntry@TOddsEngine@@@@AAEXH@Z // STUB: SHH360 0x8235b0b8
 template void TArray<TOddsEngine::TOddsEntry>::Expand(int);
-// FUNCTION: SHH 0x10271780 ?MoveToNewBuffer@?$TArray@UTOddsEntry@TOddsEngine@@@@AAEXXZ
+// FUNCTION: SHH 0x10271780 ?MoveToNewBuffer@?$TArray@UTOddsEntry@TOddsEngine@@@@AAEXXZ // FUNCTION: SHH360 0x82358d68
 template void TArray<TOddsEngine::TOddsEntry>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10271860 ??0?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10271860 ??0?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82362cc0
 template TArray<IInstancePtr<IContainmentRegion> >::TArray(TArray<IInstancePtr<IContainmentRegion> > const&);
-// FUNCTION: SHH 0x10271930 ?At@?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@QAEAAU?$IInstancePtr@UIContainmentRegion@@@@H@Z
+// FUNCTION: SHH 0x10271930 ?At@?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@QAEAAU?$IInstancePtr@UIContainmentRegion@@@@H@Z // FUNCTION: SHH360 0x82353100
 template IInstancePtr<IContainmentRegion>& TArray<IInstancePtr<IContainmentRegion> >::At(int);
-// FUNCTION: SHH 0x10271a20 ??0?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10271a20 ??0?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82362d30
 template TArray<IInstancePtr<ITriggerForceTarget> >::TArray(TArray<IInstancePtr<ITriggerForceTarget> > const&);
-// FUNCTION: SHH 0x10271af0 ?At@?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@QAEAAU?$IInstancePtr@UITriggerForceTarget@@@@H@Z
+// FUNCTION: SHH 0x10271af0 ?At@?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@QAEAAU?$IInstancePtr@UITriggerForceTarget@@@@H@Z // FUNCTION: SHH360 0x823531a8
 template IInstancePtr<ITriggerForceTarget>& TArray<IInstancePtr<ITriggerForceTarget> >::At(int);
-// FUNCTION: SHH 0x10271be0 ??0?$TArray@UTTriggerEvent@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10271be0 ??0?$TArray@UTTriggerEvent@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82364658
 template TArray<TTriggerEvent>::TArray(TArray<TTriggerEvent> const&);
-// FUNCTION: SHH 0x10271cb0 ?At@?$TArray@UTTriggerEvent@@@@QAEAAUTTriggerEvent@@H@Z
+// FUNCTION: SHH 0x10271cb0 ?At@?$TArray@UTTriggerEvent@@@@QAEAAUTTriggerEvent@@H@Z // FUNCTION: SHH360 0x82353258
 template TTriggerEvent& TArray<TTriggerEvent>::At(int);
-// FUNCTION: SHH 0x10271da0 ?At@?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@QAEAAU?$IInstancePtr@UICharacterSpawnLocation@@@@H@Z
+// FUNCTION: SHH 0x10271da0 ?At@?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@QAEAAU?$IInstancePtr@UICharacterSpawnLocation@@@@H@Z // FUNCTION: SHH360 0x82353308
 template IInstancePtr<ICharacterSpawnLocation>& TArray<IInstancePtr<ICharacterSpawnLocation> >::At(int);
-// FUNCTION: SHH 0x10271e90 ?At@?$TArray@UTSpawnEngine@@@@QAEAAUTSpawnEngine@@H@Z
+// FUNCTION: SHH 0x10271e90 ?At@?$TArray@UTSpawnEngine@@@@QAEAAUTSpawnEngine@@H@Z // FUNCTION: SHH360 0x823533b0
 template TSpawnEngine& TArray<TSpawnEngine>::At(int);
-// FUNCTION: SHH 0x10271f90 ??$Destroy@PAUTSpawnEngine@@@opt@@YAXPAUTSpawnEngine@@0@Z
+// FUNCTION: SHH 0x10271f90 ??$Destroy@PAUTSpawnEngine@@@opt@@YAXPAUTSpawnEngine@@0@Z // FUNCTION: SHH360 0x823646c8
 template void opt::Destroy<TSpawnEngine*>(TSpawnEngine*, TSpawnEngine*);
-// FUNCTION: SHH 0x10271ff0 ?At@?$TArray@UTSpawnLocation@@@@QAEAAUTSpawnLocation@@H@Z
+// FUNCTION: SHH 0x10271ff0 ?At@?$TArray@UTSpawnLocation@@@@QAEAAUTSpawnLocation@@H@Z // FUNCTION: SHH360 0x82353458
 template TSpawnLocation& TArray<TSpawnLocation>::At(int);
-// FUNCTION: SHH 0x102720f0 ?Expand@?$TArray@UTSpawnLocation@@@@AAEXH@Z
+// FUNCTION: SHH 0x102720f0 ?Expand@?$TArray@UTSpawnLocation@@@@AAEXH@Z // STUB: SHH360 0x82368ea0
 template void TArray<TSpawnLocation>::Expand(int);
-// FUNCTION: SHH 0x10272190 ?MoveToNewBuffer@?$TArray@UTSpawnLocation@@@@AAEXXZ // The aligned spawn-location element move needs the original inline copy stack allocation.
+// FUNCTION: SHH 0x10272190 ?MoveToNewBuffer@?$TArray@UTSpawnLocation@@@@AAEXXZ // The aligned spawn-location element move needs the original inline copy stack allocation. // FUNCTION: SHH360 0x82368aa8
 template void TArray<TSpawnLocation>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10272210 ??$Destroy@PAUTSpawnLocation@@@opt@@YAXPAUTSpawnLocation@@0@Z
+// FUNCTION: SHH 0x10272210 ??$Destroy@PAUTSpawnLocation@@@opt@@YAXPAUTSpawnLocation@@0@Z // FUNCTION: SHH360 0x823646f8
 template void opt::Destroy<TSpawnLocation*>(TSpawnLocation*, TSpawnLocation*);
-// FUNCTION: SHH 0x10272270 ?At@?$TArray@UTCharacterTemplate@@@@QAEAAUTCharacterTemplate@@H@Z
+// FUNCTION: SHH 0x10272270 ?At@?$TArray@UTCharacterTemplate@@@@QAEAAUTCharacterTemplate@@H@Z // FUNCTION: SHH360 0x82353500
 template TCharacterTemplate& TArray<TCharacterTemplate>::At(int);
-// FUNCTION: SHH 0x10272370 ??$Destroy@PAUTCharacterTemplate@@@opt@@YAXPAUTCharacterTemplate@@0@Z
+// FUNCTION: SHH 0x10272370 ??$Destroy@PAUTCharacterTemplate@@@opt@@YAXPAUTCharacterTemplate@@0@Z // FUNCTION: SHH360 0x82364728
 template void opt::Destroy<TCharacterTemplate*>(TCharacterTemplate*, TCharacterTemplate*);
-// FUNCTION: SHH 0x102723d0 ?At@?$TArray@UTManagedCharacter@@@@QAEAAUTManagedCharacter@@H@Z
+// FUNCTION: SHH 0x102723d0 ?At@?$TArray@UTManagedCharacter@@@@QAEAAUTManagedCharacter@@H@Z // FUNCTION: SHH360 0x823535b0
 template TManagedCharacter& TArray<TManagedCharacter>::At(int);
-// FUNCTION: SHH 0x102724c0 ?Erase@?$TArray@UTManagedCharacter@@@@QAEXPAUTManagedCharacter@@0@Z
+// FUNCTION: SHH 0x102724c0 ?Erase@?$TArray@UTManagedCharacter@@@@QAEXPAUTManagedCharacter@@0@Z // FUNCTION: SHH360 0x8235b160
 template void TArray<TManagedCharacter>::Erase(TManagedCharacter*, TManagedCharacter*);
-// FUNCTION: SHH 0x102725e0 ??4TManagedCharacter@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x10272650 ?Expand@?$TArray@UTManagedCharacter@@@@AAEXH@Z
+// FUNCTION: SHH 0x102725e0 ??4TManagedCharacter@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x823546a0
+// FUNCTION: SHH 0x10272650 ?Expand@?$TArray@UTManagedCharacter@@@@AAEXH@Z // STUB: SHH360 0x8235ed70
 template void TArray<TManagedCharacter>::Expand(int);
-// FUNCTION: SHH 0x102726f0 ?MoveToNewBuffer@?$TArray@UTManagedCharacter@@@@AAEXXZ
+// FUNCTION: SHH 0x102726f0 ?MoveToNewBuffer@?$TArray@UTManagedCharacter@@@@AAEXXZ // FUNCTION: SHH360 0x8235b240
 template void TArray<TManagedCharacter>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10272770 ?At@?$TArray@UTReceiveTriggerEvent@@@@QAEAAUTReceiveTriggerEvent@@H@Z
+// FUNCTION: SHH 0x10272770 ?At@?$TArray@UTReceiveTriggerEvent@@@@QAEAAUTReceiveTriggerEvent@@H@Z // FUNCTION: SHH360 0x82353668
 template TReceiveTriggerEvent& TArray<TReceiveTriggerEvent>::At(int);
-// FUNCTION: SHH 0x10272860 ??$Prop_AddGrpList__@UTTriggerEvent@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTTriggerEvent@@@@FG0H@Z
-// FUNCTION: SHH 0x10272b80 ??$Prop_AddGrpList__@UTCharacterTemplate@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTCharacterTemplate@@@@FG0H@Z
-// FUNCTION: SHH 0x10272ea0 ??$Prop_AddGrpList__@UTSpawnEngine@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTSpawnEngine@@@@FG0H@Z
-// FUNCTION: SHH 0x102731c0 ??$Prop_AddGrpList__@UTReceiveTriggerEvent@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTReceiveTriggerEvent@@@@FG0H@Z
-// FUNCTION: SHH 0x102734e0 ??$Prop_AddGrpList__@UTSpawnLocation@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTSpawnLocation@@@@FG0H@Z
-// FUNCTION: SHH 0x102738a0 ??1?$TProperty_GroupList@UTTriggerEvent@@@@UAE@XZ
+// FUNCTION: SHH 0x10272860 ??$Prop_AddGrpList__@UTTriggerEvent@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTTriggerEvent@@@@FG0H@Z // STUB: SHH360 0x82362da0
+// FUNCTION: SHH 0x10272b80 ??$Prop_AddGrpList__@UTCharacterTemplate@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTCharacterTemplate@@@@FG0H@Z // STUB: SHH360 0x823692e0
+// FUNCTION: SHH 0x10272ea0 ??$Prop_AddGrpList__@UTSpawnEngine@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTSpawnEngine@@@@FG0H@Z // STUB: SHH360 0x82369c20
+// FUNCTION: SHH 0x102731c0 ??$Prop_AddGrpList__@UTReceiveTriggerEvent@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTReceiveTriggerEvent@@@@FG0H@Z // STUB: SHH360 0x82362fb0
+// FUNCTION: SHH 0x102734e0 ??$Prop_AddGrpList__@UTSpawnLocation@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTSpawnLocation@@@@FG0H@Z // STUB: SHH360 0x823694e0
+// FUNCTION: SHH 0x102738a0 ??1?$TProperty_GroupList@UTTriggerEvent@@@@UAE@XZ // FUNCTION: SHH360 0x8235ee18
 template TProperty_GroupList<TTriggerEvent>::~TProperty_GroupList();
-// FUNCTION: SHH 0x102738c0 ??1?$TProperty_GroupList@UTCharacterTemplate@@@@UAE@XZ
+// FUNCTION: SHH 0x102738c0 ??1?$TProperty_GroupList@UTCharacterTemplate@@@@UAE@XZ // FUNCTION: SHH360 0x8235ee70
 template TProperty_GroupList<TCharacterTemplate>::~TProperty_GroupList();
-// FUNCTION: SHH 0x102738e0 ??1?$TProperty_GroupList@UTSpawnEngine@@@@UAE@XZ
+// FUNCTION: SHH 0x102738e0 ??1?$TProperty_GroupList@UTSpawnEngine@@@@UAE@XZ // FUNCTION: SHH360 0x8235eec8
 template TProperty_GroupList<TSpawnEngine>::~TProperty_GroupList();
-// FUNCTION: SHH 0x10273900 ??1?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UAE@XZ
+// FUNCTION: SHH 0x10273900 ??1?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UAE@XZ // FUNCTION: SHH360 0x8235ef20
 template TProperty_GroupList<TReceiveTriggerEvent>::~TProperty_GroupList();
-// FUNCTION: SHH 0x10273920 ??1?$TProperty_GroupList@UTSpawnLocation@@@@UAE@XZ
+// FUNCTION: SHH 0x10273920 ??1?$TProperty_GroupList@UTSpawnLocation@@@@UAE@XZ // FUNCTION: SHH360 0x8235ef78
 template TProperty_GroupList<TSpawnLocation>::~TProperty_GroupList();
-// FUNCTION: SHH 0x10273940 ?GetTypeInfo@?$TProperty_GroupList@UTTriggerEvent@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10273940 ?GetTypeInfo@?$TProperty_GroupList@UTTriggerEvent@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8235f250
 template TTypeInfoPrim TProperty_GroupList<TTriggerEvent>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x10273970 ?IsTypeOf@?$TProperty_GroupList@UTTriggerEvent@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x10273970 ?IsTypeOf@?$TProperty_GroupList@UTTriggerEvent@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8235f288
 template bool TProperty_GroupList<TTriggerEvent>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x102739f0 ?GetParentTypeInfo@?$TProperty_GroupList@UTTriggerEvent@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x102739f0 ?GetParentTypeInfo@?$TProperty_GroupList@UTTriggerEvent@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8235f180
 template TTypeInfoPrim TProperty_GroupList<TTriggerEvent>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x10273a20 ?GetTypeName@?$TProperty_GroupList@UTTriggerEvent@@@@UAEPBDXZ
+// FUNCTION: SHH 0x10273a20 ?GetTypeName@?$TProperty_GroupList@UTTriggerEvent@@@@UAEPBDXZ // FUNCTION: SHH360 0x8235f010
 template char const* TProperty_GroupList<TTriggerEvent>::GetTypeName();
-// FUNCTION: SHH 0x10273a40 ?NewProperty@?$TProperty_GroupList@UTTriggerEvent@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x10273a40 ?NewProperty@?$TProperty_GroupList@UTTriggerEvent@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x8235f318
 template TProperty* TProperty_GroupList<TTriggerEvent>::NewProperty()const ;
-// FUNCTION: SHH 0x10273b20 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTTriggerEvent@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x10273b20 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTTriggerEvent@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x8235f020
 template void* TProperty_GroupList<TTriggerEvent>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x10273b50 ?GetValue@?$TProperty_GroupList@UTTriggerEvent@@@@UBEPAUTTriggerEvent@@QAXF@Z
+// FUNCTION: SHH 0x10273b50 ?GetValue@?$TProperty_GroupList@UTTriggerEvent@@@@UBEPAUTTriggerEvent@@QAXF@Z // FUNCTION: SHH360 0x8235f030
 template TTriggerEvent* TProperty_GroupList<TTriggerEvent>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x10273bf0 ?SetValue@?$TProperty_GroupList@UTTriggerEvent@@@@UAEXPAXABQAUTTriggerEvent@@F@Z
+// FUNCTION: SHH 0x10273bf0 ?SetValue@?$TProperty_GroupList@UTTriggerEvent@@@@UAEXPAXABQAUTTriggerEvent@@F@Z // FUNCTION: SHH360 0x8235f1b8
 template void TProperty_GroupList<TTriggerEvent>::SetValue(void*, TTriggerEvent* const&, short);
-// FUNCTION: SHH 0x10273d10 ?SerializeList@?$TProperty_GroupList@UTTriggerEvent@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x10273d10 ?SerializeList@?$TProperty_GroupList@UTTriggerEvent@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x823631c8
 template void TProperty_GroupList<TTriggerEvent>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x10273e30 ?SerializeItem@?$TProperty_GroupList@UTTriggerEvent@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10273e30 ?SerializeItem@?$TProperty_GroupList@UTTriggerEvent@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x8235f0c8
 template void TProperty_GroupList<TTriggerEvent>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10273e90 ?ConstrainItem@?$TProperty_GroupList@UTTriggerEvent@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x10273e90 ?ConstrainItem@?$TProperty_GroupList@UTTriggerEvent@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x8235f138
 template void TProperty_GroupList<TTriggerEvent>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x10273ed0 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x10273ed0 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x823632c8
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<TTriggerEvent>, TTriggerEvent, TProperty_GroupInterface, TTriggerEvent*>::NewProperty()const ;
-// FUNCTION: SHH 0x10273f80 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x10273f80 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z // FUNCTION: SHH360 0x82363340
 template int TPropertyTemplateBase<TProperty_GroupList<TTriggerEvent>, TTriggerEvent, TProperty_GroupInterface, TTriggerEvent*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x10274030 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x10274030 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z // FUNCTION: SHH360 0x8235f388
 template void TPropertyTemplateBase<TProperty_GroupList<TTriggerEvent>, TTriggerEvent, TProperty_GroupInterface, TTriggerEvent*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x10274070 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z
+// FUNCTION: SHH 0x10274070 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z // FUNCTION: SHH360 0x8235b4d8
 template int TPropertyTemplateBase<TProperty_GroupList<TTriggerEvent>, TTriggerEvent, TProperty_GroupInterface, TTriggerEvent*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x102740b0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x102740b0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x8235b508
 template void TPropertyTemplateBase<TProperty_GroupList<TTriggerEvent>, TTriggerEvent, TProperty_GroupInterface, TTriggerEvent*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x10274110 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10274110 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x8235b568
 template void TPropertyTemplateBase<TProperty_GroupList<TTriggerEvent>, TTriggerEvent, TProperty_GroupInterface, TTriggerEvent*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10274190 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x10274190 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x8235b5a0
 template void TPropertyTemplateBase<TProperty_GroupList<TTriggerEvent>, TTriggerEvent, TProperty_GroupInterface, TTriggerEvent*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10274240 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTTriggerEvent@@@@QAX@Z
+// FUNCTION: SHH 0x10274240 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTTriggerEvent@@@@QAX@Z // STUB: SHH360 0x8235b640
 template TArray<TTriggerEvent>& TPropertyTemplateBase<TProperty_GroupList<TTriggerEvent>, TTriggerEvent, TProperty_GroupInterface, TTriggerEvent*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x102742a0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTTriggerEvent@@QAXF@Z
+// FUNCTION: SHH 0x102742a0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTTriggerEvent@@QAXF@Z // STUB: SHH360 0x8235b6c0
 template TTriggerEvent& TPropertyTemplateBase<TProperty_GroupList<TTriggerEvent>, TTriggerEvent, TProperty_GroupInterface, TTriggerEvent*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x10274360 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x10274360 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x8235b7e8
 template bool TPropertyTemplateBase<TProperty_GroupList<TTriggerEvent>, TTriggerEvent, TProperty_GroupInterface, TTriggerEvent*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x102743e0 ?GetTypeInfo@?$TProperty_GroupList@UTCharacterTemplate@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x102743e0 ?GetTypeInfo@?$TProperty_GroupList@UTCharacterTemplate@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8235f5d8
 template TTypeInfoPrim TProperty_GroupList<TCharacterTemplate>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x10274410 ?IsTypeOf@?$TProperty_GroupList@UTCharacterTemplate@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x10274410 ?IsTypeOf@?$TProperty_GroupList@UTCharacterTemplate@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8235f610
 template bool TProperty_GroupList<TCharacterTemplate>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x10274490 ?GetParentTypeInfo@?$TProperty_GroupList@UTCharacterTemplate@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10274490 ?GetParentTypeInfo@?$TProperty_GroupList@UTCharacterTemplate@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8235f5a0
 template TTypeInfoPrim TProperty_GroupList<TCharacterTemplate>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x102744c0 ?GetTypeName@?$TProperty_GroupList@UTCharacterTemplate@@@@UAEPBDXZ
+// FUNCTION: SHH 0x102744c0 ?GetTypeName@?$TProperty_GroupList@UTCharacterTemplate@@@@UAEPBDXZ // FUNCTION: SHH360 0x8235f430
 template char const* TProperty_GroupList<TCharacterTemplate>::GetTypeName();
-// FUNCTION: SHH 0x102744e0 ?NewProperty@?$TProperty_GroupList@UTCharacterTemplate@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x102744e0 ?NewProperty@?$TProperty_GroupList@UTCharacterTemplate@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x8235f6a0
 template TProperty* TProperty_GroupList<TCharacterTemplate>::NewProperty()const ;
-// FUNCTION: SHH 0x102745c0 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTCharacterTemplate@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x102745c0 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTCharacterTemplate@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x8235f440
 template void* TProperty_GroupList<TCharacterTemplate>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x102745f0 ?GetValue@?$TProperty_GroupList@UTCharacterTemplate@@@@UBEPAUTCharacterTemplate@@QAXF@Z
+// FUNCTION: SHH 0x102745f0 ?GetValue@?$TProperty_GroupList@UTCharacterTemplate@@@@UBEPAUTCharacterTemplate@@QAXF@Z // FUNCTION: SHH360 0x8235f450
 template TCharacterTemplate* TProperty_GroupList<TCharacterTemplate>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x10274690 ?SetValue@?$TProperty_GroupList@UTCharacterTemplate@@@@UAEXPAXABQAUTCharacterTemplate@@F@Z
+// FUNCTION: SHH 0x10274690 ?SetValue@?$TProperty_GroupList@UTCharacterTemplate@@@@UAEXPAXABQAUTCharacterTemplate@@F@Z // FUNCTION: SHH360 0x823680f0
 template void TProperty_GroupList<TCharacterTemplate>::SetValue(void*, TCharacterTemplate* const&, short);
-// FUNCTION: SHH 0x102747c0 ?SerializeList@?$TProperty_GroupList@UTCharacterTemplate@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x102747c0 ?SerializeList@?$TProperty_GroupList@UTCharacterTemplate@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x823696e0
 template void TProperty_GroupList<TCharacterTemplate>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x10274920 ?SerializeItem@?$TProperty_GroupList@UTCharacterTemplate@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10274920 ?SerializeItem@?$TProperty_GroupList@UTCharacterTemplate@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x8235f4e8
 template void TProperty_GroupList<TCharacterTemplate>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10274980 ?ConstrainItem@?$TProperty_GroupList@UTCharacterTemplate@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x10274980 ?ConstrainItem@?$TProperty_GroupList@UTCharacterTemplate@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x8235f558
 template void TProperty_GroupList<TCharacterTemplate>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x102749c0 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x102749c0 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x823633c0
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<TCharacterTemplate>, TCharacterTemplate, TProperty_GroupInterface, TCharacterTemplate*>::NewProperty()const ;
-// FUNCTION: SHH 0x10274a70 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x10274a70 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z // FUNCTION: SHH360 0x823697d8
 template int TPropertyTemplateBase<TProperty_GroupList<TCharacterTemplate>, TCharacterTemplate, TProperty_GroupInterface, TCharacterTemplate*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x10274b60 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x10274b60 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z // FUNCTION: SHH360 0x823686e0
 template void TPropertyTemplateBase<TProperty_GroupList<TCharacterTemplate>, TCharacterTemplate, TProperty_GroupInterface, TCharacterTemplate*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x10274ba0 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z
+// FUNCTION: SHH 0x10274ba0 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z // FUNCTION: SHH360 0x8235b8d8
 template int TPropertyTemplateBase<TProperty_GroupList<TCharacterTemplate>, TCharacterTemplate, TProperty_GroupInterface, TCharacterTemplate*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x10274be0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x10274be0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x8235b908
 template void TPropertyTemplateBase<TProperty_GroupList<TCharacterTemplate>, TCharacterTemplate, TProperty_GroupInterface, TCharacterTemplate*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x10274c40 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10274c40 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x8235b968
 template void TPropertyTemplateBase<TProperty_GroupList<TCharacterTemplate>, TCharacterTemplate, TProperty_GroupInterface, TCharacterTemplate*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10274cc0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x10274cc0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x8235b9a0
 template void TPropertyTemplateBase<TProperty_GroupList<TCharacterTemplate>, TCharacterTemplate, TProperty_GroupInterface, TCharacterTemplate*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10274d70 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTCharacterTemplate@@@@QAX@Z
+// FUNCTION: SHH 0x10274d70 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTCharacterTemplate@@@@QAX@Z // STUB: SHH360 0x8235ba40
 template TArray<TCharacterTemplate>& TPropertyTemplateBase<TProperty_GroupList<TCharacterTemplate>, TCharacterTemplate, TProperty_GroupInterface, TCharacterTemplate*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x10274dd0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTCharacterTemplate@@QAXF@Z
+// FUNCTION: SHH 0x10274dd0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTCharacterTemplate@@QAXF@Z // STUB: SHH360 0x8235bac0
 template TCharacterTemplate& TPropertyTemplateBase<TProperty_GroupList<TCharacterTemplate>, TCharacterTemplate, TProperty_GroupInterface, TCharacterTemplate*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x10274e90 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x10274e90 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x8235bbe8
 template bool TPropertyTemplateBase<TProperty_GroupList<TCharacterTemplate>, TCharacterTemplate, TProperty_GroupInterface, TCharacterTemplate*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x10274f10 ?GetTypeInfo@?$TProperty_GroupList@UTSpawnEngine@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10274f10 ?GetTypeInfo@?$TProperty_GroupList@UTSpawnEngine@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8235f8f8
 template TTypeInfoPrim TProperty_GroupList<TSpawnEngine>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x10274f40 ?IsTypeOf@?$TProperty_GroupList@UTSpawnEngine@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x10274f40 ?IsTypeOf@?$TProperty_GroupList@UTSpawnEngine@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8235f930
 template bool TProperty_GroupList<TSpawnEngine>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x10274fc0 ?GetParentTypeInfo@?$TProperty_GroupList@UTSpawnEngine@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10274fc0 ?GetParentTypeInfo@?$TProperty_GroupList@UTSpawnEngine@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8235f8c0
 template TTypeInfoPrim TProperty_GroupList<TSpawnEngine>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x10274ff0 ?GetTypeName@?$TProperty_GroupList@UTSpawnEngine@@@@UAEPBDXZ
+// FUNCTION: SHH 0x10274ff0 ?GetTypeName@?$TProperty_GroupList@UTSpawnEngine@@@@UAEPBDXZ // FUNCTION: SHH360 0x8235f750
 template char const* TProperty_GroupList<TSpawnEngine>::GetTypeName();
-// FUNCTION: SHH 0x10275010 ?NewProperty@?$TProperty_GroupList@UTSpawnEngine@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x10275010 ?NewProperty@?$TProperty_GroupList@UTSpawnEngine@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x8235f9c0
 template TProperty* TProperty_GroupList<TSpawnEngine>::NewProperty()const ;
-// FUNCTION: SHH 0x102750f0 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTSpawnEngine@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x102750f0 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTSpawnEngine@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x8235f760
 template void* TProperty_GroupList<TSpawnEngine>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x10275120 ?GetValue@?$TProperty_GroupList@UTSpawnEngine@@@@UBEPAUTSpawnEngine@@QAXF@Z
+// FUNCTION: SHH 0x10275120 ?GetValue@?$TProperty_GroupList@UTSpawnEngine@@@@UBEPAUTSpawnEngine@@QAXF@Z // FUNCTION: SHH360 0x8235f770
 template TSpawnEngine* TProperty_GroupList<TSpawnEngine>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x102751c0 ?SetValue@?$TProperty_GroupList@UTSpawnEngine@@@@UAEXPAXABQAUTSpawnEngine@@F@Z
+// FUNCTION: SHH 0x102751c0 ?SetValue@?$TProperty_GroupList@UTSpawnEngine@@@@UAEXPAXABQAUTSpawnEngine@@F@Z // FUNCTION: SHH360 0x82368178
 template void TProperty_GroupList<TSpawnEngine>::SetValue(void*, TSpawnEngine* const&, short);
-// FUNCTION: SHH 0x102752f0 ?SerializeList@?$TProperty_GroupList@UTSpawnEngine@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x102752f0 ?SerializeList@?$TProperty_GroupList@UTSpawnEngine@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x82369e20
 template void TProperty_GroupList<TSpawnEngine>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x10275450 ?SerializeItem@?$TProperty_GroupList@UTSpawnEngine@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10275450 ?SerializeItem@?$TProperty_GroupList@UTSpawnEngine@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x8235f808
 template void TProperty_GroupList<TSpawnEngine>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x102754b0 ?ConstrainItem@?$TProperty_GroupList@UTSpawnEngine@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x102754b0 ?ConstrainItem@?$TProperty_GroupList@UTSpawnEngine@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x8235f878
 template void TProperty_GroupList<TSpawnEngine>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x102754f0 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x102754f0 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82363438
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<TSpawnEngine>, TSpawnEngine, TProperty_GroupInterface, TSpawnEngine*>::NewProperty()const ;
-// FUNCTION: SHH 0x102755a0 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x102755a0 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z // FUNCTION: SHH360 0x82369f18
 template int TPropertyTemplateBase<TProperty_GroupList<TSpawnEngine>, TSpawnEngine, TProperty_GroupInterface, TSpawnEngine*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x10275690 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x10275690 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z // FUNCTION: SHH360 0x82368740
 template void TPropertyTemplateBase<TProperty_GroupList<TSpawnEngine>, TSpawnEngine, TProperty_GroupInterface, TSpawnEngine*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x102756d0 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z
+// FUNCTION: SHH 0x102756d0 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z // FUNCTION: SHH360 0x8235bcd8
 template int TPropertyTemplateBase<TProperty_GroupList<TSpawnEngine>, TSpawnEngine, TProperty_GroupInterface, TSpawnEngine*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x10275710 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x10275710 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x8235bd08
 template void TPropertyTemplateBase<TProperty_GroupList<TSpawnEngine>, TSpawnEngine, TProperty_GroupInterface, TSpawnEngine*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x10275770 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10275770 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x8235bd68
 template void TPropertyTemplateBase<TProperty_GroupList<TSpawnEngine>, TSpawnEngine, TProperty_GroupInterface, TSpawnEngine*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x102757f0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x102757f0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x8235bda0
 template void TPropertyTemplateBase<TProperty_GroupList<TSpawnEngine>, TSpawnEngine, TProperty_GroupInterface, TSpawnEngine*>::Constrain(void*, short);
-// FUNCTION: SHH 0x102758a0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTSpawnEngine@@@@QAX@Z
+// FUNCTION: SHH 0x102758a0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTSpawnEngine@@@@QAX@Z // STUB: SHH360 0x8235be40
 template TArray<TSpawnEngine>& TPropertyTemplateBase<TProperty_GroupList<TSpawnEngine>, TSpawnEngine, TProperty_GroupInterface, TSpawnEngine*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x10275900 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTSpawnEngine@@QAXF@Z
+// FUNCTION: SHH 0x10275900 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTSpawnEngine@@QAXF@Z // STUB: SHH360 0x8235bec0
 template TSpawnEngine& TPropertyTemplateBase<TProperty_GroupList<TSpawnEngine>, TSpawnEngine, TProperty_GroupInterface, TSpawnEngine*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x102759c0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x102759c0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x8235bfe8
 template bool TPropertyTemplateBase<TProperty_GroupList<TSpawnEngine>, TSpawnEngine, TProperty_GroupInterface, TSpawnEngine*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x10275a40 ?GetTypeInfo@?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10275a40 ?GetTypeInfo@?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8235fcb8
 template TTypeInfoPrim TProperty_GroupList<TReceiveTriggerEvent>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x10275a70 ?IsTypeOf@?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x10275a70 ?IsTypeOf@?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8235fcf0
 template bool TProperty_GroupList<TReceiveTriggerEvent>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x10275af0 ?GetParentTypeInfo@?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10275af0 ?GetParentTypeInfo@?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8235fbe0
 template TTypeInfoPrim TProperty_GroupList<TReceiveTriggerEvent>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x10275b20 ?GetTypeName@?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UAEPBDXZ
+// FUNCTION: SHH 0x10275b20 ?GetTypeName@?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UAEPBDXZ // FUNCTION: SHH360 0x8235fa70
 template char const* TProperty_GroupList<TReceiveTriggerEvent>::GetTypeName();
-// FUNCTION: SHH 0x10275b40 ?NewProperty@?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x10275b40 ?NewProperty@?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x8235fd80
 template TProperty* TProperty_GroupList<TReceiveTriggerEvent>::NewProperty()const ;
-// FUNCTION: SHH 0x10275c20 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x10275c20 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x8235fa80
 template void* TProperty_GroupList<TReceiveTriggerEvent>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x10275c50 ?GetValue@?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UBEPAUTReceiveTriggerEvent@@QAXF@Z
+// FUNCTION: SHH 0x10275c50 ?GetValue@?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UBEPAUTReceiveTriggerEvent@@QAXF@Z // FUNCTION: SHH360 0x8235fa90
 template TReceiveTriggerEvent* TProperty_GroupList<TReceiveTriggerEvent>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x10275cf0 ?SetValue@?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UAEXPAXABQAUTReceiveTriggerEvent@@F@Z
+// FUNCTION: SHH 0x10275cf0 ?SetValue@?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UAEXPAXABQAUTReceiveTriggerEvent@@F@Z // FUNCTION: SHH360 0x8235fc18
 template void TProperty_GroupList<TReceiveTriggerEvent>::SetValue(void*, TReceiveTriggerEvent* const&, short);
-// FUNCTION: SHH 0x10275e10 ?SerializeList@?$TProperty_GroupList@UTReceiveTriggerEvent@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x10275e10 ?SerializeList@?$TProperty_GroupList@UTReceiveTriggerEvent@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x823634b0
 template void TProperty_GroupList<TReceiveTriggerEvent>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x10275f30 ?SerializeItem@?$TProperty_GroupList@UTReceiveTriggerEvent@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10275f30 ?SerializeItem@?$TProperty_GroupList@UTReceiveTriggerEvent@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x8235fb28
 template void TProperty_GroupList<TReceiveTriggerEvent>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10275f90 ?ConstrainItem@?$TProperty_GroupList@UTReceiveTriggerEvent@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x10275f90 ?ConstrainItem@?$TProperty_GroupList@UTReceiveTriggerEvent@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x8235fb98
 template void TProperty_GroupList<TReceiveTriggerEvent>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x10275fd0 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x10275fd0 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x823635b8
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<TReceiveTriggerEvent>, TReceiveTriggerEvent, TProperty_GroupInterface, TReceiveTriggerEvent*>::NewProperty()const ;
-// FUNCTION: SHH 0x10276080 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x10276080 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z // FUNCTION: SHH360 0x82363630
 template int TPropertyTemplateBase<TProperty_GroupList<TReceiveTriggerEvent>, TReceiveTriggerEvent, TProperty_GroupInterface, TReceiveTriggerEvent*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x10276130 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x10276130 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z // FUNCTION: SHH360 0x8235fdf0
 template void TPropertyTemplateBase<TProperty_GroupList<TReceiveTriggerEvent>, TReceiveTriggerEvent, TProperty_GroupInterface, TReceiveTriggerEvent*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x10276170 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z
+// FUNCTION: SHH 0x10276170 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z // FUNCTION: SHH360 0x8235c0d8
 template int TPropertyTemplateBase<TProperty_GroupList<TReceiveTriggerEvent>, TReceiveTriggerEvent, TProperty_GroupInterface, TReceiveTriggerEvent*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x102761b0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x102761b0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x8235c108
 template void TPropertyTemplateBase<TProperty_GroupList<TReceiveTriggerEvent>, TReceiveTriggerEvent, TProperty_GroupInterface, TReceiveTriggerEvent*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x10276210 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10276210 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x8235c168
 template void TPropertyTemplateBase<TProperty_GroupList<TReceiveTriggerEvent>, TReceiveTriggerEvent, TProperty_GroupInterface, TReceiveTriggerEvent*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10276290 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x10276290 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x8235c1a0
 template void TPropertyTemplateBase<TProperty_GroupList<TReceiveTriggerEvent>, TReceiveTriggerEvent, TProperty_GroupInterface, TReceiveTriggerEvent*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10276340 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTReceiveTriggerEvent@@@@QAX@Z
+// FUNCTION: SHH 0x10276340 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTReceiveTriggerEvent@@@@QAX@Z // STUB: SHH360 0x8235c240
 template TArray<TReceiveTriggerEvent>& TPropertyTemplateBase<TProperty_GroupList<TReceiveTriggerEvent>, TReceiveTriggerEvent, TProperty_GroupInterface, TReceiveTriggerEvent*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x102763a0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTReceiveTriggerEvent@@QAXF@Z
+// FUNCTION: SHH 0x102763a0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTReceiveTriggerEvent@@QAXF@Z // STUB: SHH360 0x8235c2c0
 template TReceiveTriggerEvent& TPropertyTemplateBase<TProperty_GroupList<TReceiveTriggerEvent>, TReceiveTriggerEvent, TProperty_GroupInterface, TReceiveTriggerEvent*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x10276460 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x10276460 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x8235c3e8
 template bool TPropertyTemplateBase<TProperty_GroupList<TReceiveTriggerEvent>, TReceiveTriggerEvent, TProperty_GroupInterface, TReceiveTriggerEvent*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x102764e0 ?GetTypeInfo@?$TProperty_GroupList@UTSpawnLocation@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x102764e0 ?GetTypeInfo@?$TProperty_GroupList@UTSpawnLocation@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82360040
 template TTypeInfoPrim TProperty_GroupList<TSpawnLocation>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x10276510 ?IsTypeOf@?$TProperty_GroupList@UTSpawnLocation@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x10276510 ?IsTypeOf@?$TProperty_GroupList@UTSpawnLocation@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82360078
 template bool TProperty_GroupList<TSpawnLocation>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x10276590 ?GetParentTypeInfo@?$TProperty_GroupList@UTSpawnLocation@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10276590 ?GetParentTypeInfo@?$TProperty_GroupList@UTSpawnLocation@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82360008
 template TTypeInfoPrim TProperty_GroupList<TSpawnLocation>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x102765c0 ?GetTypeName@?$TProperty_GroupList@UTSpawnLocation@@@@UAEPBDXZ
+// FUNCTION: SHH 0x102765c0 ?GetTypeName@?$TProperty_GroupList@UTSpawnLocation@@@@UAEPBDXZ // FUNCTION: SHH360 0x8235fe98
 template char const* TProperty_GroupList<TSpawnLocation>::GetTypeName();
-// FUNCTION: SHH 0x102765e0 ?NewProperty@?$TProperty_GroupList@UTSpawnLocation@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x102765e0 ?NewProperty@?$TProperty_GroupList@UTSpawnLocation@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82360108
 template TProperty* TProperty_GroupList<TSpawnLocation>::NewProperty()const ;
-// FUNCTION: SHH 0x102766c0 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTSpawnLocation@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x102766c0 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTSpawnLocation@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x8235fea8
 template void* TProperty_GroupList<TSpawnLocation>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x102766f0 ?GetValue@?$TProperty_GroupList@UTSpawnLocation@@@@UBEPAUTSpawnLocation@@QAXF@Z
+// FUNCTION: SHH 0x102766f0 ?GetValue@?$TProperty_GroupList@UTSpawnLocation@@@@UBEPAUTSpawnLocation@@QAXF@Z // FUNCTION: SHH360 0x8235feb8
 template TSpawnLocation* TProperty_GroupList<TSpawnLocation>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x10276790 ?SetValue@?$TProperty_GroupList@UTSpawnLocation@@@@UAEXPAXABQAUTSpawnLocation@@F@Z
+// FUNCTION: SHH 0x10276790 ?SetValue@?$TProperty_GroupList@UTSpawnLocation@@@@UAEXPAXABQAUTSpawnLocation@@F@Z // FUNCTION: SHH360 0x82368200
 template void TProperty_GroupList<TSpawnLocation>::SetValue(void*, TSpawnLocation* const&, short);
-// FUNCTION: SHH 0x102768d0 ?SerializeList@?$TProperty_GroupList@UTSpawnLocation@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x102768d0 ?SerializeList@?$TProperty_GroupList@UTSpawnLocation@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x82369858
 template void TProperty_GroupList<TSpawnLocation>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x10276a60 ?SerializeItem@?$TProperty_GroupList@UTSpawnLocation@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10276a60 ?SerializeItem@?$TProperty_GroupList@UTSpawnLocation@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x8235ff50
 template void TProperty_GroupList<TSpawnLocation>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10276ac0 ?ConstrainItem@?$TProperty_GroupList@UTSpawnLocation@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x10276ac0 ?ConstrainItem@?$TProperty_GroupList@UTSpawnLocation@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x8235ffc0
 template void TProperty_GroupList<TSpawnLocation>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x10276b00 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x10276b00 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x823636b8
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<TSpawnLocation>, TSpawnLocation, TProperty_GroupInterface, TSpawnLocation*>::NewProperty()const ;
-// FUNCTION: SHH 0x10276bb0 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x10276bb0 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z // FUNCTION: SHH360 0x82369950
 template int TPropertyTemplateBase<TProperty_GroupList<TSpawnLocation>, TSpawnLocation, TProperty_GroupInterface, TSpawnLocation*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x10276cb0 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x10276cb0 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z // FUNCTION: SHH360 0x823687a0
 template void TPropertyTemplateBase<TProperty_GroupList<TSpawnLocation>, TSpawnLocation, TProperty_GroupInterface, TSpawnLocation*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x10276cf0 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z
+// FUNCTION: SHH 0x10276cf0 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z // FUNCTION: SHH360 0x8235c4d8
 template int TPropertyTemplateBase<TProperty_GroupList<TSpawnLocation>, TSpawnLocation, TProperty_GroupInterface, TSpawnLocation*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x10276d30 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x10276d30 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x8235c508
 template void TPropertyTemplateBase<TProperty_GroupList<TSpawnLocation>, TSpawnLocation, TProperty_GroupInterface, TSpawnLocation*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x10276d90 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10276d90 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x8235c568
 template void TPropertyTemplateBase<TProperty_GroupList<TSpawnLocation>, TSpawnLocation, TProperty_GroupInterface, TSpawnLocation*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10276e10 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x10276e10 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x8235c5a0
 template void TPropertyTemplateBase<TProperty_GroupList<TSpawnLocation>, TSpawnLocation, TProperty_GroupInterface, TSpawnLocation*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10276ec0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTSpawnLocation@@@@QAX@Z
+// FUNCTION: SHH 0x10276ec0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTSpawnLocation@@@@QAX@Z // STUB: SHH360 0x8235c640
 template TArray<TSpawnLocation>& TPropertyTemplateBase<TProperty_GroupList<TSpawnLocation>, TSpawnLocation, TProperty_GroupInterface, TSpawnLocation*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x10276f20 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTSpawnLocation@@QAXF@Z
+// FUNCTION: SHH 0x10276f20 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTSpawnLocation@@QAXF@Z // STUB: SHH360 0x8235c6c0
 template TSpawnLocation& TPropertyTemplateBase<TProperty_GroupList<TSpawnLocation>, TSpawnLocation, TProperty_GroupInterface, TSpawnLocation*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x10276fe0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x10276fe0 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x8235c7e8
 template bool TPropertyTemplateBase<TProperty_GroupList<TSpawnLocation>, TSpawnLocation, TProperty_GroupInterface, TSpawnLocation*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x10277060 ??_E?$TProperty_GroupList@UTTriggerEvent@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x102770a0 ??_G?$TProperty_GroupList@UTCharacterTemplate@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x102770e0 ??4TCharacterTemplate@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x10277240 ??_E?$TProperty_GroupList@UTSpawnEngine@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10277280 ??4TSpawnEngine@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x102775a0 ??_E?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x102775e0 ??_G?$TProperty_GroupList@UTSpawnLocation@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10277620 ??4TSpawnLocation@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x10277800 ??4TTriggerThrottle@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x102778a0 ??4TPostSpawnSettings@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x10277990 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z
-// FUNCTION: SHH 0x102779d0 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10277a10 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10277a50 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10277a90 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10277ad0 ??4?$TArray@H@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10277060 ??_E?$TProperty_GroupList@UTTriggerEvent@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82360178
+// FUNCTION: SHH 0x102770a0 ??_G?$TProperty_GroupList@UTCharacterTemplate@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823601f8
+// FUNCTION: SHH 0x102770e0 ??4TCharacterTemplate@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82367348
+// FUNCTION: SHH 0x10277240 ??_E?$TProperty_GroupList@UTSpawnEngine@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82360278
+// FUNCTION: SHH 0x10277280 ??4TSpawnEngine@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82367400
+// FUNCTION: SHH 0x102775a0 ??_E?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823602f8
+// FUNCTION: SHH 0x102775e0 ??_G?$TProperty_GroupList@UTSpawnLocation@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82360378
+// FUNCTION: SHH 0x10277620 ??4TSpawnLocation@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82367588
+// FUNCTION: SHH 0x10277800 ??4TTriggerThrottle@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x823662b8
+// FUNCTION: SHH 0x102778a0 ??4TPostSpawnSettings@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82364758
+// FUNCTION: SHH 0x10277990 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTTriggerEvent@@@@UTTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x8235c898
+// FUNCTION: SHH 0x102779d0 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterTemplate@@@@UTCharacterTemplate@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x8235c918
+// FUNCTION: SHH 0x10277a10 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnEngine@@@@UTSpawnEngine@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x8235c998
+// FUNCTION: SHH 0x10277a50 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@UTReceiveTriggerEvent@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x8235ca18
+// FUNCTION: SHH 0x10277a90 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSpawnLocation@@@@UTSpawnLocation@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x8235ca98
+// FUNCTION: SHH 0x10277ad0 ??4?$TArray@H@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x823637c0
 template TArray<int>& TArray<int>::operator=(TArray<int> const&);
-// FUNCTION: SHH 0x10277bb0 ??4?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10277bb0 ??4?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82363850
 template TArray<IInstancePtr<IAIHint> >& TArray<IInstancePtr<IAIHint> >::operator=(TArray<IInstancePtr<IAIHint> > const&);
-// FUNCTION: SHH 0x10277c90 ?Add@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x10277c90 ?Add@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82360538
 template void TArray<IInstancePtr<IAIHint> >::Add(TArray<IInstancePtr<IAIHint> > const&);
-// FUNCTION: SHH 0x10277d20 ??4?$TArray@U?$IInstancePtr@UICharacter@@@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10277d20 ??4?$TArray@U?$IInstancePtr@UICharacter@@@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x823647f8
 template TArray<IInstancePtr<ICharacter> >& TArray<IInstancePtr<ICharacter> >::operator=(TArray<IInstancePtr<ICharacter> > const&);
-// FUNCTION: SHH 0x10277e00 ??4?$TArray@UTLogEntry@TLogEngine@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10277e00 ??4?$TArray@UTLogEntry@TLogEngine@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82364888
 template TArray<TLogEngine::TLogEntry>& TArray<TLogEngine::TLogEntry>::operator=(TArray<TLogEngine::TLogEntry> const&);
-// FUNCTION: SHH 0x10277ee0 ?Add@?$TArray@UTLogEntry@TLogEngine@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x10277ee0 ?Add@?$TArray@UTLogEntry@TLogEngine@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x823638e0
 template void TArray<TLogEngine::TLogEntry>::Add(TArray<TLogEngine::TLogEntry> const&);
-// FUNCTION: SHH 0x10277f70 ?SetAllocLength@?$TArray@UTLogEntry@TLogEngine@@@@QAEXH@Z
+// FUNCTION: SHH 0x10277f70 ?SetAllocLength@?$TArray@UTLogEntry@TLogEngine@@@@QAEXH@Z // FUNCTION: SHH360 0x82358e30
 template void TArray<TLogEngine::TLogEntry>::SetAllocLength(int);
-// FUNCTION: SHH 0x102780e0 ?Allocate@?$TArray@UTLogEntry@TLogEngine@@@@CAPAUTLogEntry@TLogEngine@@H@Z
+// FUNCTION: SHH 0x102780e0 ?Allocate@?$TArray@UTLogEntry@TLogEngine@@@@CAPAUTLogEntry@TLogEngine@@H@Z // FUNCTION: SHH360 0x82353800
 template TLogEngine::TLogEntry* TArray<TLogEngine::TLogEntry>::Allocate(int);
-// FUNCTION: SHH 0x10278130 ??$UninitializedCopy@PAUTLogEntry@TLogEngine@@PAU12@@opt@@YAXPAUTLogEntry@TLogEngine@@00@Z
+// FUNCTION: SHH 0x10278130 ??$UninitializedCopy@PAUTLogEntry@TLogEngine@@PAU12@@opt@@YAXPAUTLogEntry@TLogEngine@@00@Z // FUNCTION: SHH360 0x823577c8
 template void opt::UninitializedCopy<TLogEngine::TLogEntry*, TLogEngine::TLogEntry*>(TLogEngine::TLogEntry*, TLogEngine::TLogEntry*, TLogEngine::TLogEntry*);
-// FUNCTION: SHH 0x10278200 ??4?$TArray@UTOddsEntry@TOddsEngine@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10278200 ??4?$TArray@UTOddsEntry@TOddsEngine@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82364918
 template TArray<TOddsEngine::TOddsEntry>& TArray<TOddsEngine::TOddsEntry>::operator=(TArray<TOddsEngine::TOddsEntry> const&);
-// FUNCTION: SHH 0x102782e0 ?SetAllocLength@?$TArray@UTOddsEntry@TOddsEngine@@@@QAEXH@Z
+// FUNCTION: SHH 0x102782e0 ?SetAllocLength@?$TArray@UTOddsEntry@TOddsEngine@@@@QAEXH@Z // FUNCTION: SHH360 0x82358f28
 template void TArray<TOddsEngine::TOddsEntry>::SetAllocLength(int);
-// FUNCTION: SHH 0x10278510 ?Allocate@?$TArray@UTOddsEntry@TOddsEngine@@@@CAPAUTOddsEntry@TOddsEngine@@H@Z
+// FUNCTION: SHH 0x10278510 ?Allocate@?$TArray@UTOddsEntry@TOddsEngine@@@@CAPAUTOddsEntry@TOddsEngine@@H@Z // FUNCTION: SHH360 0x82353828
 template TOddsEngine::TOddsEntry* TArray<TOddsEngine::TOddsEntry>::Allocate(int);
-// FUNCTION: SHH 0x10278560 ??4?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10278560 ??4?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82363948
 template TArray<IInstancePtr<IContainmentRegion> >& TArray<IInstancePtr<IContainmentRegion> >::operator=(TArray<IInstancePtr<IContainmentRegion> > const&);
-// FUNCTION: SHH 0x10278640 ?Add@?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x10278640 ?Add@?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x823605a0
 template void TArray<IInstancePtr<IContainmentRegion> >::Add(TArray<IInstancePtr<IContainmentRegion> > const&);
-// FUNCTION: SHH 0x102786d0 ??4?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x102786d0 ??4?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x823639d8
 template TArray<IInstancePtr<ITriggerForceTarget> >& TArray<IInstancePtr<ITriggerForceTarget> >::operator=(TArray<IInstancePtr<ITriggerForceTarget> > const&);
-// FUNCTION: SHH 0x102787b0 ?Add@?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x102787b0 ?Add@?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82360608
 template void TArray<IInstancePtr<ITriggerForceTarget> >::Add(TArray<IInstancePtr<ITriggerForceTarget> > const&);
-// FUNCTION: SHH 0x10278840 ??4?$TArray@UTTriggerEvent@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10278840 ??4?$TArray@UTTriggerEvent@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x823649a8
 template TArray<TTriggerEvent>& TArray<TTriggerEvent>::operator=(TArray<TTriggerEvent> const&);
-// FUNCTION: SHH 0x10278920 ?SetLength@?$TArray@UTTriggerEvent@@@@QAEXHABUTTriggerEvent@@@Z
+// FUNCTION: SHH 0x10278920 ?SetLength@?$TArray@UTTriggerEvent@@@@QAEXHABUTTriggerEvent@@@Z // FUNCTION: SHH360 0x82360670
 template void TArray<TTriggerEvent>::SetLength(int, TTriggerEvent const&);
-// FUNCTION: SHH 0x10278a70 ?Add@?$TArray@UTTriggerEvent@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x10278a70 ?Add@?$TArray@UTTriggerEvent@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82363a68
 template void TArray<TTriggerEvent>::Add(TArray<TTriggerEvent> const&);
-// FUNCTION: SHH 0x10278b00 ?Add@?$TArray@UTTriggerEvent@@@@QAEHABUTTriggerEvent@@@Z
+// FUNCTION: SHH 0x10278b00 ?Add@?$TArray@UTTriggerEvent@@@@QAEHABUTTriggerEvent@@@Z // FUNCTION: SHH360 0x82360750
 template int TArray<TTriggerEvent>::Add(TTriggerEvent const&);
-// FUNCTION: SHH 0x10278d40 ?Remove@?$TArray@UTTriggerEvent@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10278d40 ?Remove@?$TArray@UTTriggerEvent@@@@QAE_NH@Z // FUNCTION: SHH360 0x8235cb18
 template bool TArray<TTriggerEvent>::Remove(int);
-// FUNCTION: SHH 0x10278db0 ??4?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10278db0 ??4?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82364a48
 template TArray<IInstancePtr<ICharacterSpawnLocation> >& TArray<IInstancePtr<ICharacterSpawnLocation> >::operator=(TArray<IInstancePtr<ICharacterSpawnLocation> > const&);
-// FUNCTION: SHH 0x10278e90 ?SetLength@?$TArray@UTSpawnEngine@@@@QAEXHABUTSpawnEngine@@@Z
+// FUNCTION: SHH 0x10278e90 ?SetLength@?$TArray@UTSpawnEngine@@@@QAEXHABUTSpawnEngine@@@Z // FUNCTION: SHH360 0x823699d0
 template void TArray<TSpawnEngine>::SetLength(int, TSpawnEngine const&);
-// FUNCTION: SHH 0x10278fe0 ?Add@?$TArray@UTSpawnEngine@@@@QAEHABUTSpawnEngine@@@Z
+// FUNCTION: SHH 0x10278fe0 ?Add@?$TArray@UTSpawnEngine@@@@QAEHABUTSpawnEngine@@@Z // FUNCTION: SHH360 0x82369a78
 template int TArray<TSpawnEngine>::Add(TSpawnEngine const&);
-// FUNCTION: SHH 0x10279250 ?Remove@?$TArray@UTSpawnEngine@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10279250 ?Remove@?$TArray@UTSpawnEngine@@@@QAE_NH@Z // FUNCTION: SHH360 0x82368288
 template bool TArray<TSpawnEngine>::Remove(int);
-// FUNCTION: SHH 0x102792c0 ?SetLength@?$TArray@UTSpawnLocation@@@@QAEXHABUTSpawnLocation@@@Z // The aligned spawn-location fill has a differing exception unwind funclet.
+// FUNCTION: SHH 0x102792c0 ?SetLength@?$TArray@UTSpawnLocation@@@@QAEXHABUTSpawnLocation@@@Z // The aligned spawn-location fill has a differing exception unwind funclet. // FUNCTION: SHH360 0x82368f48
 template void TArray<TSpawnLocation>::SetLength(int, TSpawnLocation const&);
-// FUNCTION: SHH 0x10279410 ?Remove@?$TArray@UTSpawnLocation@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10279410 ?Remove@?$TArray@UTSpawnLocation@@@@QAE_NH@Z // FUNCTION: SHH360 0x823682e8
 template bool TArray<TSpawnLocation>::Remove(int);
-// FUNCTION: SHH 0x10279480 ?SetAllocLength@?$TArray@UTSpawnLocation@@@@QAEXH@Z
+// FUNCTION: SHH 0x10279480 ?SetAllocLength@?$TArray@UTSpawnLocation@@@@QAEXH@Z // FUNCTION: SHH360 0x82368b38
 template void TArray<TSpawnLocation>::SetAllocLength(int);
-// FUNCTION: SHH 0x10279600 ?Allocate@?$TArray@UTSpawnLocation@@@@CAPAUTSpawnLocation@@H@Z
+// FUNCTION: SHH 0x10279600 ?Allocate@?$TArray@UTSpawnLocation@@@@CAPAUTSpawnLocation@@H@Z // FUNCTION: SHH360 0x82353a10
 template TSpawnLocation* TArray<TSpawnLocation>::Allocate(int);
-// FUNCTION: SHH 0x10279650 ??$UninitializedCopy@PAUTSpawnLocation@@PAU1@@opt@@YAXPAUTSpawnLocation@@00@Z // The aligned spawn-location copy loop has a differing exception unwind funclet.
+// FUNCTION: SHH 0x10279650 ??$UninitializedCopy@PAUTSpawnLocation@@PAU1@@opt@@YAXPAUTSpawnLocation@@00@Z // The aligned spawn-location copy loop has a differing exception unwind funclet. // FUNCTION: SHH360 0x82368800
 template void opt::UninitializedCopy<TSpawnLocation*, TSpawnLocation*>(TSpawnLocation*, TSpawnLocation*, TSpawnLocation*);
-// FUNCTION: SHH 0x10279720 ?SetLength@?$TArray@UTCharacterTemplate@@@@QAEXHABUTCharacterTemplate@@@Z
+// FUNCTION: SHH 0x10279720 ?SetLength@?$TArray@UTCharacterTemplate@@@@QAEXHABUTCharacterTemplate@@@Z // FUNCTION: SHH360 0x82368ff0
 template void TArray<TCharacterTemplate>::SetLength(int, TCharacterTemplate const&);
-// FUNCTION: SHH 0x10279870 ?Add@?$TArray@UTCharacterTemplate@@@@QAEHABUTCharacterTemplate@@@Z
+// FUNCTION: SHH 0x10279870 ?Add@?$TArray@UTCharacterTemplate@@@@QAEHABUTCharacterTemplate@@@Z // FUNCTION: SHH360 0x82369098
 template int TArray<TCharacterTemplate>::Add(TCharacterTemplate const&);
-// FUNCTION: SHH 0x10279ae0 ?Remove@?$TArray@UTCharacterTemplate@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10279ae0 ?Remove@?$TArray@UTCharacterTemplate@@@@QAE_NH@Z // FUNCTION: SHH360 0x82368348
 template bool TArray<TCharacterTemplate>::Remove(int);
-// FUNCTION: SHH 0x10279b50 ?SetAllocLength@?$TArray@UTManagedCharacter@@@@QAEXH@Z
+// FUNCTION: SHH 0x10279b50 ?SetAllocLength@?$TArray@UTManagedCharacter@@@@QAEXH@Z // FUNCTION: SHH360 0x8235cb80
 template void TArray<TManagedCharacter>::SetAllocLength(int);
-// FUNCTION: SHH 0x10279cb0 ?Allocate@?$TArray@UTManagedCharacter@@@@CAPAUTManagedCharacter@@H@Z
+// FUNCTION: SHH 0x10279cb0 ?Allocate@?$TArray@UTManagedCharacter@@@@CAPAUTManagedCharacter@@H@Z // FUNCTION: SHH360 0x82353ac0
 template TManagedCharacter* TArray<TManagedCharacter>::Allocate(int);
-// FUNCTION: SHH 0x10279d00 ??$UninitializedCopy@PAUTManagedCharacter@@PAU1@@opt@@YAXPAUTManagedCharacter@@00@Z
+// FUNCTION: SHH 0x10279d00 ??$UninitializedCopy@PAUTManagedCharacter@@PAU1@@opt@@YAXPAUTManagedCharacter@@00@Z // FUNCTION: SHH360 0x82359070
 template void opt::UninitializedCopy<TManagedCharacter*, TManagedCharacter*>(TManagedCharacter*, TManagedCharacter*, TManagedCharacter*);
-// FUNCTION: SHH 0x10279dc0 ??0TManagedCharacter@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x10279e30 ?SetLength@?$TArray@UTReceiveTriggerEvent@@@@QAEXHABUTReceiveTriggerEvent@@@Z
+// FUNCTION: SHH 0x10279dc0 ??0TManagedCharacter@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82354668
+// FUNCTION: SHH 0x10279e30 ?SetLength@?$TArray@UTReceiveTriggerEvent@@@@QAEXHABUTReceiveTriggerEvent@@@Z // FUNCTION: SHH360 0x82360850
 template void TArray<TReceiveTriggerEvent>::SetLength(int, TReceiveTriggerEvent const&);
-// FUNCTION: SHH 0x10279f90 ?Add@?$TArray@UTReceiveTriggerEvent@@@@QAEHABUTReceiveTriggerEvent@@@Z
+// FUNCTION: SHH 0x10279f90 ?Add@?$TArray@UTReceiveTriggerEvent@@@@QAEHABUTReceiveTriggerEvent@@@Z // FUNCTION: SHH360 0x82360930
 template int TArray<TReceiveTriggerEvent>::Add(TReceiveTriggerEvent const&);
-// FUNCTION: SHH 0x1027a1e0 ?Remove@?$TArray@UTReceiveTriggerEvent@@@@QAE_NH@Z
+// FUNCTION: SHH 0x1027a1e0 ?Remove@?$TArray@UTReceiveTriggerEvent@@@@QAE_NH@Z // FUNCTION: SHH360 0x8235cca0
 template bool TArray<TReceiveTriggerEvent>::Remove(int);
-// FUNCTION: SHH 0x1027a250 ??$rtti_cast@U?$TProperty_GroupList@UTTriggerEvent@@@@@@YAPAU?$TProperty_GroupList@UTTriggerEvent@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1027a250 ??$rtti_cast@U?$TProperty_GroupList@UTTriggerEvent@@@@@@YAPAU?$TProperty_GroupList@UTTriggerEvent@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8235b778
 template TProperty_GroupList<TTriggerEvent>* rtti_cast<TProperty_GroupList<TTriggerEvent> >(TRTTI*);
-// FUNCTION: SHH 0x1027a2c0 ??$rtti_cast@U?$TProperty_GroupList@UTCharacterTemplate@@@@@@YAPAU?$TProperty_GroupList@UTCharacterTemplate@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1027a2c0 ??$rtti_cast@U?$TProperty_GroupList@UTCharacterTemplate@@@@@@YAPAU?$TProperty_GroupList@UTCharacterTemplate@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8235bb78
 template TProperty_GroupList<TCharacterTemplate>* rtti_cast<TProperty_GroupList<TCharacterTemplate> >(TRTTI*);
-// FUNCTION: SHH 0x1027a330 ??$rtti_cast@U?$TProperty_GroupList@UTSpawnEngine@@@@@@YAPAU?$TProperty_GroupList@UTSpawnEngine@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1027a330 ??$rtti_cast@U?$TProperty_GroupList@UTSpawnEngine@@@@@@YAPAU?$TProperty_GroupList@UTSpawnEngine@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8235bf78
 template TProperty_GroupList<TSpawnEngine>* rtti_cast<TProperty_GroupList<TSpawnEngine> >(TRTTI*);
-// FUNCTION: SHH 0x1027a3a0 ??$rtti_cast@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@@@YAPAU?$TProperty_GroupList@UTReceiveTriggerEvent@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1027a3a0 ??$rtti_cast@U?$TProperty_GroupList@UTReceiveTriggerEvent@@@@@@YAPAU?$TProperty_GroupList@UTReceiveTriggerEvent@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8235c378
 template TProperty_GroupList<TReceiveTriggerEvent>* rtti_cast<TProperty_GroupList<TReceiveTriggerEvent> >(TRTTI*);
-// FUNCTION: SHH 0x1027a410 ??$rtti_cast@U?$TProperty_GroupList@UTSpawnLocation@@@@@@YAPAU?$TProperty_GroupList@UTSpawnLocation@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1027a410 ??$rtti_cast@U?$TProperty_GroupList@UTSpawnLocation@@@@@@YAPAU?$TProperty_GroupList@UTSpawnLocation@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8235c778
 template TProperty_GroupList<TSpawnLocation>* rtti_cast<TProperty_GroupList<TSpawnLocation> >(TRTTI*);
-// FUNCTION: SHH 0x1027a480 ??0TSpawnEngine@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x1027a840 ??0TCharacterTemplate@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x1027aa10 ??0?$TArray@U?$IInstancePtr@UIObject@@@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x1027a480 ??0TSpawnEngine@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82367690
+// FUNCTION: SHH 0x1027a840 ??0TCharacterTemplate@@QAE@ABU0@@Z // FUNCTION: SHH360 0x823663a8
+// FUNCTION: SHH 0x1027aa10 ??0?$TArray@U?$IInstancePtr@UIObject@@@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82363e80
 template TArray<IInstancePtr<IObject> >::TArray(TArray<IInstancePtr<IObject> > const&);
-// FUNCTION: SHH 0x1027aae0 ??0?$TArray@H@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x1027aae0 ??0?$TArray@H@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82363ef0
 template TArray<int>::TArray(TArray<int> const&);
-// FUNCTION: SHH 0x1027abb0 ?Reset@?$TArray@H@@QAEXXZ
+// FUNCTION: SHH 0x1027abb0 ?Reset@?$TArray@H@@QAEXXZ // FUNCTION: SHH360 0x82354cc8
 template void TArray<int>::Reset();
-// FUNCTION: SHH 0x1027ac60 ?Add@?$TArray@H@@QAEXABU1@@Z
+// FUNCTION: SHH 0x1027ac60 ?Add@?$TArray@H@@QAEXABU1@@Z // FUNCTION: SHH360 0x82360b20
 template void TArray<int>::Add(TArray<int> const&);
-// FUNCTION: SHH 0x1027acf0 ?Reset@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QAEXXZ
+// FUNCTION: SHH 0x1027acf0 ?Reset@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QAEXXZ // FUNCTION: SHH360 0x823590a0
 template void TArray<IInstancePtr<IAIHint> >::Reset();
-// FUNCTION: SHH 0x1027ade0 ?Add@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QAEHABU?$IInstancePtr@UIAIHint@@@@@Z
+// FUNCTION: SHH 0x1027ade0 ?Add@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QAEHABU?$IInstancePtr@UIAIHint@@@@@Z // FUNCTION: SHH360 0x8235cd20
 template int TArray<IInstancePtr<IAIHint> >::Add(IInstancePtr<IAIHint> const&);
-// FUNCTION: SHH 0x1027af80 ?Erase@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QAEXPAU?$IInstancePtr@UIAIHint@@@@0@Z
+// FUNCTION: SHH 0x1027af80 ?Erase@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QAEXPAU?$IInstancePtr@UIAIHint@@@@0@Z // FUNCTION: SHH360 0x82359108
 template void TArray<IInstancePtr<IAIHint> >::Erase(IInstancePtr<IAIHint>*, IInstancePtr<IAIHint>*);
-// FUNCTION: SHH 0x1027b0a0 ??$Add@PBU?$IInstancePtr@UIAIHint@@@@@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QAEXPBU?$IInstancePtr@UIAIHint@@@@0@Z
+// FUNCTION: SHH 0x1027b0a0 ??$Add@PBU?$IInstancePtr@UIAIHint@@@@@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QAEXPBU?$IInstancePtr@UIAIHint@@@@0@Z // FUNCTION: SHH360 0x8235cdd8
 template void TArray<IInstancePtr<IAIHint> >::Add<IInstancePtr<IAIHint> const*>(IInstancePtr<IAIHint> const*, IInstancePtr<IAIHint> const*);
-// FUNCTION: SHH 0x1027b0e0 ??1?$IInstancePtr@UIAIHint@@@@QAE@XZ
+// FUNCTION: SHH 0x1027b0e0 ??1?$IInstancePtr@UIAIHint@@@@QAE@XZ // FUNCTION: SHH360 0x82353d28
 template IInstancePtr<IAIHint>::~IInstancePtr();
-// FUNCTION: SHH 0x1027b0f0 ??0?$TArray@U?$IInstancePtr@UICharacter@@@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x1027b0f0 ??0?$TArray@U?$IInstancePtr@UICharacter@@@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82364ad8
 template TArray<IInstancePtr<ICharacter> >::TArray(TArray<IInstancePtr<ICharacter> > const&);
-// FUNCTION: SHH 0x1027b1c0 ?Reset@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QAEXXZ
+// FUNCTION: SHH 0x1027b1c0 ?Reset@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QAEXXZ // FUNCTION: SHH360 0x823578c8
 template void TArray<IInstancePtr<ICharacter> >::Reset();
-// FUNCTION: SHH 0x1027b2b0 ?Add@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x1027b2b0 ?Add@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82363f60
 template void TArray<IInstancePtr<ICharacter> >::Add(TArray<IInstancePtr<ICharacter> > const&);
-// FUNCTION: SHH 0x1027b340 ?Add@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QAEHABU?$IInstancePtr@UICharacter@@@@@Z
+// FUNCTION: SHH 0x1027b340 ?Add@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QAEHABU?$IInstancePtr@UICharacter@@@@@Z // FUNCTION: SHH360 0x82360b88
 template int TArray<IInstancePtr<ICharacter> >::Add(IInstancePtr<ICharacter> const&);
-// FUNCTION: SHH 0x1027b4e0 ?Erase@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QAEXPAU?$IInstancePtr@UICharacter@@@@0@Z
+// FUNCTION: SHH 0x1027b4e0 ?Erase@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QAEXPAU?$IInstancePtr@UICharacter@@@@0@Z // FUNCTION: SHH360 0x82357930
 template void TArray<IInstancePtr<ICharacter> >::Erase(IInstancePtr<ICharacter>*, IInstancePtr<ICharacter>*);
-// FUNCTION: SHH 0x1027b600 ?Reset@?$TArray@UTLogEntry@TLogEngine@@@@QAEXXZ
+// FUNCTION: SHH 0x1027b600 ?Reset@?$TArray@UTLogEntry@TLogEngine@@@@QAEXXZ // FUNCTION: SHH360 0x823579d8
 template void TArray<TLogEngine::TLogEntry>::Reset();
-// FUNCTION: SHH 0x1027b6c0 ?Erase@?$TArray@UTLogEntry@TLogEngine@@@@QAEXPAUTLogEntry@TLogEngine@@0@Z
+// FUNCTION: SHH 0x1027b6c0 ?Erase@?$TArray@UTLogEntry@TLogEngine@@@@QAEXPAUTLogEntry@TLogEngine@@0@Z // FUNCTION: SHH360 0x82357a68
 template void TArray<TLogEngine::TLogEntry>::Erase(TLogEngine::TLogEntry*, TLogEngine::TLogEntry*);
-// FUNCTION: SHH 0x1027b7b0 ??$Add@PBUTLogEntry@TLogEngine@@@?$TArray@UTLogEntry@TLogEngine@@@@QAEXPBUTLogEntry@TLogEngine@@0@Z
+// FUNCTION: SHH 0x1027b7b0 ??$Add@PBUTLogEntry@TLogEngine@@@?$TArray@UTLogEntry@TLogEngine@@@@QAEXPBUTLogEntry@TLogEngine@@0@Z // FUNCTION: SHH360 0x82360c40
 template void TArray<TLogEngine::TLogEntry>::Add<TLogEngine::TLogEntry const*>(TLogEngine::TLogEntry const*, TLogEngine::TLogEntry const*);
-// FUNCTION: SHH 0x1027b7f0 ??0?$TArray@UTOddsEntry@TOddsEngine@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x1027b7f0 ??0?$TArray@UTOddsEntry@TOddsEngine@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82364b48
 template TArray<TOddsEngine::TOddsEntry>::TArray(TArray<TOddsEngine::TOddsEntry> const&);
-// FUNCTION: SHH 0x1027b8c0 ?Reset@?$TArray@UTOddsEntry@TOddsEngine@@@@QAEXXZ
+// FUNCTION: SHH 0x1027b8c0 ?Reset@?$TArray@UTOddsEntry@TOddsEngine@@@@QAEXXZ // FUNCTION: SHH360 0x82354d88
 template void TArray<TOddsEngine::TOddsEntry>::Reset();
-// FUNCTION: SHH 0x1027b990 ?Add@?$TArray@UTOddsEntry@TOddsEngine@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x1027b990 ?Add@?$TArray@UTOddsEntry@TOddsEngine@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82363fc8
 template void TArray<TOddsEngine::TOddsEntry>::Add(TArray<TOddsEngine::TOddsEntry> const&);
-// FUNCTION: SHH 0x1027ba20 ?Erase@?$TArray@UTOddsEntry@TOddsEngine@@@@QAEXPAUTOddsEntry@TOddsEngine@@0@Z
+// FUNCTION: SHH 0x1027ba20 ?Erase@?$TArray@UTOddsEntry@TOddsEngine@@@@QAEXPAUTOddsEntry@TOddsEngine@@0@Z // FUNCTION: SHH360 0x82354df0
 template void TArray<TOddsEngine::TOddsEntry>::Erase(TOddsEngine::TOddsEntry*, TOddsEngine::TOddsEntry*);
-// FUNCTION: SHH 0x1027bb20 ?Reset@?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@QAEXXZ
+// FUNCTION: SHH 0x1027bb20 ?Reset@?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@QAEXXZ // FUNCTION: SHH360 0x82357ba8
 template void TArray<IInstancePtr<IContainmentRegion> >::Reset();
-// FUNCTION: SHH 0x1027bc10 ?Add@?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@QAEHABU?$IInstancePtr@UIContainmentRegion@@@@@Z
+// FUNCTION: SHH 0x1027bc10 ?Add@?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@QAEHABU?$IInstancePtr@UIContainmentRegion@@@@@Z // FUNCTION: SHH360 0x8235ce30
 template int TArray<IInstancePtr<IContainmentRegion> >::Add(IInstancePtr<IContainmentRegion> const&);
-// FUNCTION: SHH 0x1027bdb0 ?Erase@?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@QAEXPAU?$IInstancePtr@UIContainmentRegion@@@@0@Z
+// FUNCTION: SHH 0x1027bdb0 ?Erase@?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@QAEXPAU?$IInstancePtr@UIContainmentRegion@@@@0@Z // FUNCTION: SHH360 0x82357c10
 template void TArray<IInstancePtr<IContainmentRegion> >::Erase(IInstancePtr<IContainmentRegion>*, IInstancePtr<IContainmentRegion>*);
-// FUNCTION: SHH 0x1027bed0 ??$Add@PBU?$IInstancePtr@UIContainmentRegion@@@@@?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@QAEXPBU?$IInstancePtr@UIContainmentRegion@@@@0@Z
+// FUNCTION: SHH 0x1027bed0 ??$Add@PBU?$IInstancePtr@UIContainmentRegion@@@@@?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@QAEXPBU?$IInstancePtr@UIContainmentRegion@@@@0@Z // FUNCTION: SHH360 0x8235cee8
 template void TArray<IInstancePtr<IContainmentRegion> >::Add<IInstancePtr<IContainmentRegion> const*>(IInstancePtr<IContainmentRegion> const*, IInstancePtr<IContainmentRegion> const*);
-// FUNCTION: SHH 0x1027bf10 ?Reset@?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@QAEXXZ
+// FUNCTION: SHH 0x1027bf10 ?Reset@?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@QAEXXZ // FUNCTION: SHH360 0x823591c8
 template void TArray<IInstancePtr<ITriggerForceTarget> >::Reset();
-// FUNCTION: SHH 0x1027c000 ?Add@?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@QAEHABU?$IInstancePtr@UITriggerForceTarget@@@@@Z
+// FUNCTION: SHH 0x1027c000 ?Add@?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@QAEHABU?$IInstancePtr@UITriggerForceTarget@@@@@Z // FUNCTION: SHH360 0x8235cf40
 template int TArray<IInstancePtr<ITriggerForceTarget> >::Add(IInstancePtr<ITriggerForceTarget> const&);
-// FUNCTION: SHH 0x1027c1a0 ?Erase@?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@QAEXPAU?$IInstancePtr@UITriggerForceTarget@@@@0@Z
+// FUNCTION: SHH 0x1027c1a0 ?Erase@?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@QAEXPAU?$IInstancePtr@UITriggerForceTarget@@@@0@Z // FUNCTION: SHH360 0x82359230
 template void TArray<IInstancePtr<ITriggerForceTarget> >::Erase(IInstancePtr<ITriggerForceTarget>*, IInstancePtr<ITriggerForceTarget>*);
-// FUNCTION: SHH 0x1027c2c0 ??$Add@PBU?$IInstancePtr@UITriggerForceTarget@@@@@?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@QAEXPBU?$IInstancePtr@UITriggerForceTarget@@@@0@Z
+// FUNCTION: SHH 0x1027c2c0 ??$Add@PBU?$IInstancePtr@UITriggerForceTarget@@@@@?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@QAEXPBU?$IInstancePtr@UITriggerForceTarget@@@@0@Z // FUNCTION: SHH360 0x8235cff8
 template void TArray<IInstancePtr<ITriggerForceTarget> >::Add<IInstancePtr<ITriggerForceTarget> const*>(IInstancePtr<ITriggerForceTarget> const*, IInstancePtr<ITriggerForceTarget> const*);
-// FUNCTION: SHH 0x1027c300 ??1?$IInstancePtr@UITriggerForceTarget@@@@QAE@XZ
+// FUNCTION: SHH 0x1027c300 ??1?$IInstancePtr@UITriggerForceTarget@@@@QAE@XZ // FUNCTION: SHH360 0x82353dd0
 template IInstancePtr<ITriggerForceTarget>::~IInstancePtr();
-// FUNCTION: SHH 0x1027c310 ?Reset@?$TArray@UTTriggerEvent@@@@QAEXXZ
+// FUNCTION: SHH 0x1027c310 ?Reset@?$TArray@UTTriggerEvent@@@@QAEXXZ // FUNCTION: SHH360 0x823592d8
 template void TArray<TTriggerEvent>::Reset();
-// FUNCTION: SHH 0x1027c400 ?Erase@?$TArray@UTTriggerEvent@@@@QAEXPAUTTriggerEvent@@0@Z
+// FUNCTION: SHH 0x1027c400 ?Erase@?$TArray@UTTriggerEvent@@@@QAEXPAUTTriggerEvent@@0@Z // FUNCTION: SHH360 0x82359340
 template void TArray<TTriggerEvent>::Erase(TTriggerEvent*, TTriggerEvent*);
-// FUNCTION: SHH 0x1027c560 ?Expand@?$TArray@UTTriggerEvent@@@@AAEXH@Z
+// FUNCTION: SHH 0x1027c560 ?Expand@?$TArray@UTTriggerEvent@@@@AAEXH@Z // STUB: SHH360 0x8235d050
 template void TArray<TTriggerEvent>::Expand(int);
-// FUNCTION: SHH 0x1027c600 ?MoveToNewBuffer@?$TArray@UTTriggerEvent@@@@AAEXXZ
+// FUNCTION: SHH 0x1027c600 ?MoveToNewBuffer@?$TArray@UTTriggerEvent@@@@AAEXXZ // FUNCTION: SHH360 0x82359418
 template void TArray<TTriggerEvent>::MoveToNewBuffer();
-// FUNCTION: SHH 0x1027c6c0 ??$Add@PBUTTriggerEvent@@@?$TArray@UTTriggerEvent@@@@QAEXPBUTTriggerEvent@@0@Z
+// FUNCTION: SHH 0x1027c6c0 ??$Add@PBUTTriggerEvent@@@?$TArray@UTTriggerEvent@@@@QAEXPBUTTriggerEvent@@0@Z // FUNCTION: SHH360 0x82360c80
 template void TArray<TTriggerEvent>::Add<TTriggerEvent const*>(TTriggerEvent const*, TTriggerEvent const*);
-// FUNCTION: SHH 0x1027c700 ??0?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x1027c700 ??0?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82364bb8
 template TArray<IInstancePtr<ICharacterSpawnLocation> >::TArray(TArray<IInstancePtr<ICharacterSpawnLocation> > const&);
-// FUNCTION: SHH 0x1027c7d0 ?Reset@?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@QAEXXZ
+// FUNCTION: SHH 0x1027c7d0 ?Reset@?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@QAEXXZ // FUNCTION: SHH360 0x823594a8
 template void TArray<IInstancePtr<ICharacterSpawnLocation> >::Reset();
-// FUNCTION: SHH 0x1027c8c0 ?Add@?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x1027c8c0 ?Add@?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82364030
 template void TArray<IInstancePtr<ICharacterSpawnLocation> >::Add(TArray<IInstancePtr<ICharacterSpawnLocation> > const&);
-// FUNCTION: SHH 0x1027c950 ?Add@?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@QAEHABU?$IInstancePtr@UICharacterSpawnLocation@@@@@Z
+// FUNCTION: SHH 0x1027c950 ?Add@?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@QAEHABU?$IInstancePtr@UICharacterSpawnLocation@@@@@Z // FUNCTION: SHH360 0x82360cc0
 template int TArray<IInstancePtr<ICharacterSpawnLocation> >::Add(IInstancePtr<ICharacterSpawnLocation> const&);
-// FUNCTION: SHH 0x1027caf0 ?Erase@?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@QAEXPAU?$IInstancePtr@UICharacterSpawnLocation@@@@0@Z
+// FUNCTION: SHH 0x1027caf0 ?Erase@?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@QAEXPAU?$IInstancePtr@UICharacterSpawnLocation@@@@0@Z // FUNCTION: SHH360 0x82359510
 template void TArray<IInstancePtr<ICharacterSpawnLocation> >::Erase(IInstancePtr<ICharacterSpawnLocation>*, IInstancePtr<ICharacterSpawnLocation>*);
-// FUNCTION: SHH 0x1027cc10 ??1?$IInstancePtr@UICharacterSpawnLocation@@@@QAE@XZ
+// FUNCTION: SHH 0x1027cc10 ??1?$IInstancePtr@UICharacterSpawnLocation@@@@QAE@XZ // FUNCTION: SHH360 0x82353e20
 template IInstancePtr<ICharacterSpawnLocation>::~IInstancePtr();
-// FUNCTION: SHH 0x1027cc20 ?Erase@?$TArray@UTSpawnEngine@@@@QAEXPAUTSpawnEngine@@0@Z
+// FUNCTION: SHH 0x1027cc20 ?Erase@?$TArray@UTSpawnEngine@@@@QAEXPAUTSpawnEngine@@0@Z // FUNCTION: SHH360 0x82367940
 template void TArray<TSpawnEngine>::Erase(TSpawnEngine*, TSpawnEngine*);
-// FUNCTION: SHH 0x1027cd20 ?Expand@?$TArray@UTSpawnEngine@@@@AAEXH@Z
+// FUNCTION: SHH 0x1027cd20 ?Expand@?$TArray@UTSpawnEngine@@@@AAEXH@Z // STUB: SHH360 0x82369168
 template void TArray<TSpawnEngine>::Expand(int);
-// FUNCTION: SHH 0x1027cdc0 ?MoveToNewBuffer@?$TArray@UTSpawnEngine@@@@AAEXXZ
+// FUNCTION: SHH 0x1027cdc0 ?MoveToNewBuffer@?$TArray@UTSpawnEngine@@@@AAEXXZ // FUNCTION: SHH360 0x82368c50
 template void TArray<TSpawnEngine>::MoveToNewBuffer();
-// FUNCTION: SHH 0x1027ce40 ?Erase@?$TArray@UTSpawnLocation@@@@QAEXPAUTSpawnLocation@@0@Z
+// FUNCTION: SHH 0x1027ce40 ?Erase@?$TArray@UTSpawnLocation@@@@QAEXPAUTSpawnLocation@@0@Z // FUNCTION: SHH360 0x82367a10
 template void TArray<TSpawnLocation>::Erase(TSpawnLocation*, TSpawnLocation*);
-// FUNCTION: SHH 0x1027cf40 ?Erase@?$TArray@UTCharacterTemplate@@@@QAEXPAUTCharacterTemplate@@0@Z
+// FUNCTION: SHH 0x1027cf40 ?Erase@?$TArray@UTCharacterTemplate@@@@QAEXPAUTCharacterTemplate@@0@Z // FUNCTION: SHH360 0x82367ae0
 template void TArray<TCharacterTemplate>::Erase(TCharacterTemplate*, TCharacterTemplate*);
-// FUNCTION: SHH 0x1027d040 ?Expand@?$TArray@UTCharacterTemplate@@@@AAEXH@Z
+// FUNCTION: SHH 0x1027d040 ?Expand@?$TArray@UTCharacterTemplate@@@@AAEXH@Z // STUB: SHH360 0x82368ce0
 template void TArray<TCharacterTemplate>::Expand(int);
-// FUNCTION: SHH 0x1027d0e0 ?MoveToNewBuffer@?$TArray@UTCharacterTemplate@@@@AAEXXZ
+// FUNCTION: SHH 0x1027d0e0 ?MoveToNewBuffer@?$TArray@UTCharacterTemplate@@@@AAEXXZ // FUNCTION: SHH360 0x82368880
 template void TArray<TCharacterTemplate>::MoveToNewBuffer();
-// FUNCTION: SHH 0x1027d160 ??$Move@PAUTManagedCharacter@@PAU1@@opt@@YAXPAUTManagedCharacter@@00@Z
+// FUNCTION: SHH 0x1027d160 ??$Move@PAUTManagedCharacter@@PAU1@@opt@@YAXPAUTManagedCharacter@@00@Z // FUNCTION: SHH360 0x823595b8
 template void opt::Move<TManagedCharacter*, TManagedCharacter*>(TManagedCharacter*, TManagedCharacter*, TManagedCharacter*);
-// FUNCTION: SHH 0x1027d240 ?Erase@?$TArray@UTReceiveTriggerEvent@@@@QAEXPAUTReceiveTriggerEvent@@0@Z
+// FUNCTION: SHH 0x1027d240 ?Erase@?$TArray@UTReceiveTriggerEvent@@@@QAEXPAUTReceiveTriggerEvent@@0@Z // FUNCTION: SHH360 0x823595e8
 template void TArray<TReceiveTriggerEvent>::Erase(TReceiveTriggerEvent*, TReceiveTriggerEvent*);
-// FUNCTION: SHH 0x1027d3a0 ?Expand@?$TArray@UTReceiveTriggerEvent@@@@AAEXH@Z
+// FUNCTION: SHH 0x1027d3a0 ?Expand@?$TArray@UTReceiveTriggerEvent@@@@AAEXH@Z // STUB: SHH360 0x8235d0f8
 template void TArray<TReceiveTriggerEvent>::Expand(int);
-// FUNCTION: SHH 0x1027d440 ?MoveToNewBuffer@?$TArray@UTReceiveTriggerEvent@@@@AAEXXZ
+// FUNCTION: SHH 0x1027d440 ?MoveToNewBuffer@?$TArray@UTReceiveTriggerEvent@@@@AAEXXZ // FUNCTION: SHH360 0x823596c0
 template void TArray<TReceiveTriggerEvent>::MoveToNewBuffer();
-// FUNCTION: SHH 0x1027d500 ??$Add@PBH@?$TArray@H@@QAEXPBH0@Z
+// FUNCTION: SHH 0x1027d500 ??$Add@PBH@?$TArray@H@@QAEXPBH0@Z // FUNCTION: SHH360 0x8235d1a0
 template void TArray<int>::Add<int const*>(int const*, int const*);
-// FUNCTION: SHH 0x1027d540 ?SetAllocLength@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QAEXH@Z
+// FUNCTION: SHH 0x1027d540 ?SetAllocLength@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QAEXH@Z // FUNCTION: SHH360 0x82359750
 template void TArray<IInstancePtr<IAIHint> >::SetAllocLength(int);
-// FUNCTION: SHH 0x1027d710 ?Expand@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@AAEXH@Z
+// FUNCTION: SHH 0x1027d710 ?Expand@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@AAEXH@Z // STUB: SHH360 0x82359888
 template void TArray<IInstancePtr<IAIHint> >::Expand(int);
-// FUNCTION: SHH 0x1027d7b0 ?MoveToNewBuffer@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@AAEXXZ
+// FUNCTION: SHH 0x1027d7b0 ?MoveToNewBuffer@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@AAEXXZ // FUNCTION: SHH360 0x82359930
 template void TArray<IInstancePtr<IAIHint> >::MoveToNewBuffer();
-// FUNCTION: SHH 0x1027d890 ?Expand@?$TArray@U?$IInstancePtr@UICharacter@@@@@@AAEXH@Z
+// FUNCTION: SHH 0x1027d890 ?Expand@?$TArray@U?$IInstancePtr@UICharacter@@@@@@AAEXH@Z // STUB: SHH360 0x8235d1f8
 template void TArray<IInstancePtr<ICharacter> >::Expand(int);
-// FUNCTION: SHH 0x1027d930 ?MoveToNewBuffer@?$TArray@U?$IInstancePtr@UICharacter@@@@@@AAEXXZ
+// FUNCTION: SHH 0x1027d930 ?MoveToNewBuffer@?$TArray@U?$IInstancePtr@UICharacter@@@@@@AAEXXZ // FUNCTION: SHH360 0x823599c8
 template void TArray<IInstancePtr<ICharacter> >::MoveToNewBuffer();
-// FUNCTION: SHH 0x1027da10 ??$Add@PBU?$IInstancePtr@UICharacter@@@@@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QAEXPBU?$IInstancePtr@UICharacter@@@@0@Z
+// FUNCTION: SHH 0x1027da10 ??$Add@PBU?$IInstancePtr@UICharacter@@@@@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QAEXPBU?$IInstancePtr@UICharacter@@@@0@Z // FUNCTION: SHH360 0x82360d78
 template void TArray<IInstancePtr<ICharacter> >::Add<IInstancePtr<ICharacter> const*>(IInstancePtr<ICharacter> const*, IInstancePtr<ICharacter> const*);
-// FUNCTION: SHH 0x1027da50 ??$MoveOpt@PAUTLogEntry@TLogEngine@@PAU12@@detail@opt@@YAXPAUTLogEntry@TLogEngine@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x1027da50 ??$MoveOpt@PAUTLogEntry@TLogEngine@@PAU12@@detail@opt@@YAXPAUTLogEntry@TLogEngine@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82354ed8
 template void opt::detail::MoveOpt<TLogEngine::TLogEntry*, TLogEngine::TLogEntry*>(TLogEngine::TLogEntry*, TLogEngine::TLogEntry*, TLogEngine::TLogEntry*, opt::detail::IsPODTag<false>);
-// FUNCTION: SHH 0x1027db30 ??$Add@PBUTOddsEntry@TOddsEngine@@@?$TArray@UTOddsEntry@TOddsEngine@@@@QAEXPBUTOddsEntry@TOddsEngine@@0@Z
+// FUNCTION: SHH 0x1027db30 ??$Add@PBUTOddsEntry@TOddsEngine@@@?$TArray@UTOddsEntry@TOddsEngine@@@@QAEXPBUTOddsEntry@TOddsEngine@@0@Z // FUNCTION: SHH360 0x82360db8
 template void TArray<TOddsEngine::TOddsEntry>::Add<TOddsEngine::TOddsEntry const*>(TOddsEngine::TOddsEntry const*, TOddsEngine::TOddsEntry const*);
-// FUNCTION: SHH 0x1027db70 ?SetAllocLength@?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@QAEXH@Z
+// FUNCTION: SHH 0x1027db70 ?SetAllocLength@?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@QAEXH@Z // FUNCTION: SHH360 0x82359a78
 template void TArray<IInstancePtr<IContainmentRegion> >::SetAllocLength(int);
-// FUNCTION: SHH 0x1027dd40 ?Expand@?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@AAEXH@Z
+// FUNCTION: SHH 0x1027dd40 ?Expand@?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@AAEXH@Z // STUB: SHH360 0x82359bb0
 template void TArray<IInstancePtr<IContainmentRegion> >::Expand(int);
-// FUNCTION: SHH 0x1027dde0 ?MoveToNewBuffer@?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@AAEXXZ
+// FUNCTION: SHH 0x1027dde0 ?MoveToNewBuffer@?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@AAEXXZ // FUNCTION: SHH360 0x82359c58
 template void TArray<IInstancePtr<IContainmentRegion> >::MoveToNewBuffer();
-// FUNCTION: SHH 0x1027dec0 ?SetAllocLength@?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@QAEXH@Z
+// FUNCTION: SHH 0x1027dec0 ?SetAllocLength@?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@QAEXH@Z // FUNCTION: SHH360 0x82359cf0
 template void TArray<IInstancePtr<ITriggerForceTarget> >::SetAllocLength(int);
-// FUNCTION: SHH 0x1027e090 ?Expand@?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@AAEXH@Z
+// FUNCTION: SHH 0x1027e090 ?Expand@?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@AAEXH@Z // STUB: SHH360 0x82359e28
 template void TArray<IInstancePtr<ITriggerForceTarget> >::Expand(int);
-// FUNCTION: SHH 0x1027e130 ?MoveToNewBuffer@?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@AAEXXZ
+// FUNCTION: SHH 0x1027e130 ?MoveToNewBuffer@?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@AAEXXZ // FUNCTION: SHH360 0x82359ed0
 template void TArray<IInstancePtr<ITriggerForceTarget> >::MoveToNewBuffer();
-// FUNCTION: SHH 0x1027e210 ?SetAllocLength@?$TArray@UTTriggerEvent@@@@QAEXH@Z
+// FUNCTION: SHH 0x1027e210 ?SetAllocLength@?$TArray@UTTriggerEvent@@@@QAEXH@Z // FUNCTION: SHH360 0x82359f68
 template void TArray<TTriggerEvent>::SetAllocLength(int);
-// FUNCTION: SHH 0x1027e3b0 ?Allocate@?$TArray@UTTriggerEvent@@@@CAPAUTTriggerEvent@@H@Z
+// FUNCTION: SHH 0x1027e3b0 ?Allocate@?$TArray@UTTriggerEvent@@@@CAPAUTTriggerEvent@@H@Z // FUNCTION: SHH360 0x82353f80
 template TTriggerEvent* TArray<TTriggerEvent>::Allocate(int);
-// FUNCTION: SHH 0x1027e400 ?Expand@?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@AAEXH@Z
+// FUNCTION: SHH 0x1027e400 ?Expand@?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@AAEXH@Z // STUB: SHH360 0x8235d2b8
 template void TArray<IInstancePtr<ICharacterSpawnLocation> >::Expand(int);
-// FUNCTION: SHH 0x1027e4a0 ?MoveToNewBuffer@?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@AAEXXZ
+// FUNCTION: SHH 0x1027e4a0 ?MoveToNewBuffer@?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@AAEXXZ // FUNCTION: SHH360 0x8235a080
 template void TArray<IInstancePtr<ICharacterSpawnLocation> >::MoveToNewBuffer();
-// FUNCTION: SHH 0x1027e580 ??$Add@PBU?$IInstancePtr@UICharacterSpawnLocation@@@@@?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@QAEXPBU?$IInstancePtr@UICharacterSpawnLocation@@@@0@Z
+// FUNCTION: SHH 0x1027e580 ??$Add@PBU?$IInstancePtr@UICharacterSpawnLocation@@@@@?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@QAEXPBU?$IInstancePtr@UICharacterSpawnLocation@@@@0@Z // FUNCTION: SHH360 0x82360df8
 template void TArray<IInstancePtr<ICharacterSpawnLocation> >::Add<IInstancePtr<ICharacterSpawnLocation> const*>(IInstancePtr<ICharacterSpawnLocation> const*, IInstancePtr<ICharacterSpawnLocation> const*);
-// FUNCTION: SHH 0x1027e5c0 ?SetAllocLength@?$TArray@UTSpawnEngine@@@@QAEXH@Z
+// FUNCTION: SHH 0x1027e5c0 ?SetAllocLength@?$TArray@UTSpawnEngine@@@@QAEXH@Z // FUNCTION: SHH360 0x82368d88
 template void TArray<TSpawnEngine>::SetAllocLength(int);
-// FUNCTION: SHH 0x1027e740 ?Allocate@?$TArray@UTSpawnEngine@@@@CAPAUTSpawnEngine@@H@Z
+// FUNCTION: SHH 0x1027e740 ?Allocate@?$TArray@UTSpawnEngine@@@@CAPAUTSpawnEngine@@H@Z // FUNCTION: SHH360 0x82353fd0
 template TSpawnEngine* TArray<TSpawnEngine>::Allocate(int);
-// FUNCTION: SHH 0x1027e790 ??$UninitializedCopy@PAUTSpawnEngine@@PAU1@@opt@@YAXPAUTSpawnEngine@@00@Z
+// FUNCTION: SHH 0x1027e790 ??$UninitializedCopy@PAUTSpawnEngine@@PAU1@@opt@@YAXPAUTSpawnEngine@@00@Z // FUNCTION: SHH360 0x82368910
 template void opt::UninitializedCopy<TSpawnEngine*, TSpawnEngine*>(TSpawnEngine*, TSpawnEngine*, TSpawnEngine*);
-// FUNCTION: SHH 0x1027e860 ??$MoveOpt@PAUTSpawnLocation@@PAU1@@detail@opt@@YAXPAUTSpawnLocation@@00U?$IsPODTag@$0A@@01@@Z // The aligned spawn-location element move still differs in its temporary layout.
+// FUNCTION: SHH 0x1027e860 ??$MoveOpt@PAUTSpawnLocation@@PAU1@@detail@opt@@YAXPAUTSpawnLocation@@00U?$IsPODTag@$0A@@01@@Z // The aligned spawn-location element move still differs in its temporary layout. // FUNCTION: SHH360 0x823683f8
 template void opt::detail::MoveOpt<TSpawnLocation*, TSpawnLocation*>(TSpawnLocation*, TSpawnLocation*, TSpawnLocation*, opt::detail::IsPODTag<false>);
-// FUNCTION: SHH 0x1027e930 ?SetAllocLength@?$TArray@UTCharacterTemplate@@@@QAEXH@Z
+// FUNCTION: SHH 0x1027e930 ?SetAllocLength@?$TArray@UTCharacterTemplate@@@@QAEXH@Z // FUNCTION: SHH360 0x82368960
 template void TArray<TCharacterTemplate>::SetAllocLength(int);
-// FUNCTION: SHH 0x1027eab0 ?Allocate@?$TArray@UTCharacterTemplate@@@@CAPAUTCharacterTemplate@@H@Z
+// FUNCTION: SHH 0x1027eab0 ?Allocate@?$TArray@UTCharacterTemplate@@@@CAPAUTCharacterTemplate@@H@Z // FUNCTION: SHH360 0x82353ff8
 template TCharacterTemplate* TArray<TCharacterTemplate>::Allocate(int);
-// FUNCTION: SHH 0x1027eb00 ??$UninitializedCopy@PAUTCharacterTemplate@@PAU1@@opt@@YAXPAUTCharacterTemplate@@00@Z
+// FUNCTION: SHH 0x1027eb00 ??$UninitializedCopy@PAUTCharacterTemplate@@PAU1@@opt@@YAXPAUTCharacterTemplate@@00@Z // FUNCTION: SHH360 0x823685b8
 template void opt::UninitializedCopy<TCharacterTemplate*, TCharacterTemplate*>(TCharacterTemplate*, TCharacterTemplate*, TCharacterTemplate*);
-// FUNCTION: SHH 0x1027ebd0 ?SetAllocLength@?$TArray@UTReceiveTriggerEvent@@@@QAEXH@Z
+// FUNCTION: SHH 0x1027ebd0 ?SetAllocLength@?$TArray@UTReceiveTriggerEvent@@@@QAEXH@Z // FUNCTION: SHH360 0x8235a118
 template void TArray<TReceiveTriggerEvent>::SetAllocLength(int);
-// FUNCTION: SHH 0x1027ed70 ?Allocate@?$TArray@UTReceiveTriggerEvent@@@@CAPAUTReceiveTriggerEvent@@H@Z
+// FUNCTION: SHH 0x1027ed70 ?Allocate@?$TArray@UTReceiveTriggerEvent@@@@CAPAUTReceiveTriggerEvent@@H@Z // FUNCTION: SHH360 0x82354020
 template TReceiveTriggerEvent* TArray<TReceiveTriggerEvent>::Allocate(int);
-// FUNCTION: SHH 0x1027edc0 ?Allocate@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@CAPAU?$IInstancePtr@UIAIHint@@@@H@Z
+// FUNCTION: SHH 0x1027edc0 ?Allocate@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@CAPAU?$IInstancePtr@UIAIHint@@@@H@Z // FUNCTION: SHH360 0x82354050
 template IInstancePtr<IAIHint>* TArray<IInstancePtr<IAIHint> >::Allocate(int);
-// FUNCTION: SHH 0x1027ee10 ??$Move@PAU?$IInstancePtr@UIAIHint@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UIAIHint@@@@00@Z
+// FUNCTION: SHH 0x1027ee10 ??$Move@PAU?$IInstancePtr@UIAIHint@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UIAIHint@@@@00@Z // FUNCTION: SHH360 0x82357e70
 template void opt::Move<IInstancePtr<IAIHint>*, IInstancePtr<IAIHint>*>(IInstancePtr<IAIHint>*, IInstancePtr<IAIHint>*, IInstancePtr<IAIHint>*);
-// FUNCTION: SHH 0x1027eeb0 ?SetAllocLength@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QAEXH@Z
+// FUNCTION: SHH 0x1027eeb0 ?SetAllocLength@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QAEXH@Z // FUNCTION: SHH360 0x8235a230
 template void TArray<IInstancePtr<ICharacter> >::SetAllocLength(int);
-// FUNCTION: SHH 0x1027f080 ?Allocate@?$TArray@U?$IInstancePtr@UICharacter@@@@@@CAPAU?$IInstancePtr@UICharacter@@@@H@Z
+// FUNCTION: SHH 0x1027f080 ?Allocate@?$TArray@U?$IInstancePtr@UICharacter@@@@@@CAPAU?$IInstancePtr@UICharacter@@@@H@Z // FUNCTION: SHH360 0x82354078
 template IInstancePtr<ICharacter>* TArray<IInstancePtr<ICharacter> >::Allocate(int);
-// FUNCTION: SHH 0x1027f0d0 ?Allocate@?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@CAPAU?$IInstancePtr@UIContainmentRegion@@@@H@Z
+// FUNCTION: SHH 0x1027f0d0 ?Allocate@?$TArray@U?$IInstancePtr@UIContainmentRegion@@@@@@CAPAU?$IInstancePtr@UIContainmentRegion@@@@H@Z // FUNCTION: SHH360 0x823540a0
 template IInstancePtr<IContainmentRegion>* TArray<IInstancePtr<IContainmentRegion> >::Allocate(int);
-// FUNCTION: SHH 0x1027f120 ??$Move@PAU?$IInstancePtr@UIContainmentRegion@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UIContainmentRegion@@@@00@Z
+// FUNCTION: SHH 0x1027f120 ??$Move@PAU?$IInstancePtr@UIContainmentRegion@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UIContainmentRegion@@@@00@Z // FUNCTION: SHH360 0x82357f00
 template void opt::Move<IInstancePtr<IContainmentRegion>*, IInstancePtr<IContainmentRegion>*>(IInstancePtr<IContainmentRegion>*, IInstancePtr<IContainmentRegion>*, IInstancePtr<IContainmentRegion>*);
-// FUNCTION: SHH 0x1027f1c0 ?Allocate@?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@CAPAU?$IInstancePtr@UITriggerForceTarget@@@@H@Z
+// FUNCTION: SHH 0x1027f1c0 ?Allocate@?$TArray@U?$IInstancePtr@UITriggerForceTarget@@@@@@CAPAU?$IInstancePtr@UITriggerForceTarget@@@@H@Z // FUNCTION: SHH360 0x823540c8
 template IInstancePtr<ITriggerForceTarget>* TArray<IInstancePtr<ITriggerForceTarget> >::Allocate(int);
-// FUNCTION: SHH 0x1027f210 ??$Move@PAU?$IInstancePtr@UITriggerForceTarget@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UITriggerForceTarget@@@@00@Z
+// FUNCTION: SHH 0x1027f210 ??$Move@PAU?$IInstancePtr@UITriggerForceTarget@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UITriggerForceTarget@@@@00@Z // FUNCTION: SHH360 0x82357f60
 template void opt::Move<IInstancePtr<ITriggerForceTarget>*, IInstancePtr<ITriggerForceTarget>*>(IInstancePtr<ITriggerForceTarget>*, IInstancePtr<ITriggerForceTarget>*, IInstancePtr<ITriggerForceTarget>*);
-// FUNCTION: SHH 0x1027f2b0 ??$Move@PAUTTriggerEvent@@PAU1@@opt@@YAXPAUTTriggerEvent@@00@Z
+// FUNCTION: SHH 0x1027f2b0 ??$Move@PAUTTriggerEvent@@PAU1@@opt@@YAXPAUTTriggerEvent@@00@Z // FUNCTION: SHH360 0x82357f90
 template void opt::Move<TTriggerEvent*, TTriggerEvent*>(TTriggerEvent*, TTriggerEvent*, TTriggerEvent*);
-// FUNCTION: SHH 0x1027f330 ?SetAllocLength@?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@QAEXH@Z
+// FUNCTION: SHH 0x1027f330 ?SetAllocLength@?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@QAEXH@Z // FUNCTION: SHH360 0x8235a368
 template void TArray<IInstancePtr<ICharacterSpawnLocation> >::SetAllocLength(int);
-// FUNCTION: SHH 0x1027f500 ?Allocate@?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@CAPAU?$IInstancePtr@UICharacterSpawnLocation@@@@H@Z
+// FUNCTION: SHH 0x1027f500 ?Allocate@?$TArray@U?$IInstancePtr@UICharacterSpawnLocation@@@@@@CAPAU?$IInstancePtr@UICharacterSpawnLocation@@@@H@Z // FUNCTION: SHH360 0x823540f0
 template IInstancePtr<ICharacterSpawnLocation>* TArray<IInstancePtr<ICharacterSpawnLocation> >::Allocate(int);
-// FUNCTION: SHH 0x1027f550 ??$Move@PAUTReceiveTriggerEvent@@PAU1@@opt@@YAXPAUTReceiveTriggerEvent@@00@Z
+// FUNCTION: SHH 0x1027f550 ??$Move@PAUTReceiveTriggerEvent@@PAU1@@opt@@YAXPAUTReceiveTriggerEvent@@00@Z // FUNCTION: SHH360 0x82358020
 template void opt::Move<TReceiveTriggerEvent*, TReceiveTriggerEvent*>(TReceiveTriggerEvent*, TReceiveTriggerEvent*, TReceiveTriggerEvent*);
-// FUNCTION: SHH 0x1027f5d0 ??$Move@PAU?$IInstancePtr@UICharacter@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UICharacter@@@@00@Z
+// FUNCTION: SHH 0x1027f5d0 ??$Move@PAU?$IInstancePtr@UICharacter@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UICharacter@@@@00@Z // FUNCTION: SHH360 0x82358080
 template void opt::Move<IInstancePtr<ICharacter>*, IInstancePtr<ICharacter>*>(IInstancePtr<ICharacter>*, IInstancePtr<ICharacter>*, IInstancePtr<ICharacter>*);
-// FUNCTION: SHH 0x1027f670 ??$placement_new@UTTriggerEvent@@U1@@@YAPAUTTriggerEvent@@PAXABU0@@Z
+// FUNCTION: SHH 0x1027f670 ??$placement_new@UTTriggerEvent@@U1@@@YAPAUTTriggerEvent@@PAXABU0@@Z // FUNCTION: SHH360 0x82354118
 template TTriggerEvent* placement_new<TTriggerEvent, TTriggerEvent>(void*, const TTriggerEvent&);
-// FUNCTION: SHH 0x1027f700 ??$Move@PAU?$IInstancePtr@UICharacterSpawnLocation@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UICharacterSpawnLocation@@@@00@Z
+// FUNCTION: SHH 0x1027f700 ??$Move@PAU?$IInstancePtr@UICharacterSpawnLocation@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UICharacterSpawnLocation@@@@00@Z // FUNCTION: SHH360 0x823580b0
 template void opt::Move<IInstancePtr<ICharacterSpawnLocation>*, IInstancePtr<ICharacterSpawnLocation>*>(IInstancePtr<ICharacterSpawnLocation>*, IInstancePtr<ICharacterSpawnLocation>*, IInstancePtr<ICharacterSpawnLocation>*);
-// FUNCTION: SHH 0x1027f7a0 ??$MoveOpt@PAUTSpawnEngine@@PAU1@@detail@opt@@YAXPAUTSpawnEngine@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x1027f7a0 ??$MoveOpt@PAUTSpawnEngine@@PAU1@@detail@opt@@YAXPAUTSpawnEngine@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82368688
 template void opt::detail::MoveOpt<TSpawnEngine*, TSpawnEngine*>(TSpawnEngine*, TSpawnEngine*, TSpawnEngine*, opt::detail::IsPODTag<false>);
-// FUNCTION: SHH 0x1027f870 ??$MoveOpt@PAUTCharacterTemplate@@PAU1@@detail@opt@@YAXPAUTCharacterTemplate@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x1027f870 ??$MoveOpt@PAUTCharacterTemplate@@PAU1@@detail@opt@@YAXPAUTCharacterTemplate@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82367c30
 template void opt::detail::MoveOpt<TCharacterTemplate*, TCharacterTemplate*>(TCharacterTemplate*, TCharacterTemplate*, TCharacterTemplate*, opt::detail::IsPODTag<false>);
-// FUNCTION: SHH 0x1027f940 ??$placement_new@UTReceiveTriggerEvent@@U1@@@YAPAUTReceiveTriggerEvent@@PAXABU0@@Z
+// FUNCTION: SHH 0x1027f940 ??$placement_new@UTReceiveTriggerEvent@@U1@@@YAPAUTReceiveTriggerEvent@@PAXABU0@@Z // FUNCTION: SHH360 0x82354158
 template TReceiveTriggerEvent* placement_new<TReceiveTriggerEvent, TReceiveTriggerEvent>(void*, const TReceiveTriggerEvent&);
-// FUNCTION: SHH 0x1027f9d0 ?CreateInstance@?$TScriptDefTemplate@UICharacterSpawnLocation@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x1027f9d0 ?CreateInstance@?$TScriptDefTemplate@UICharacterSpawnLocation@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x823521c8
 template IInstance* TScriptDefTemplate<ICharacterSpawnLocation>::CreateInstance();
-// FUNCTION: SHH 0x1027fb50 ?GetTypeInfo@?$TScriptDefTemplate@UICharacterSpawnLocation@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x1027fb50 ?GetTypeInfo@?$TScriptDefTemplate@UICharacterSpawnLocation@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82354820
 template TTypeInfoPrim TScriptDefTemplate<ICharacterSpawnLocation>::GetTypeInfo();
-// FUNCTION: SHH 0x1027fb80 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharacterSpawnLocation@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x1027fb80 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharacterSpawnLocation@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8235e548
 template IInstance* TScriptDefTemplate<ICharacterSpawnLocation>::CreateDefaultInstance();
-// FUNCTION: SHH 0x1027fd20 ??_G?$TScriptDefTemplate@UICharacterSpawnLocation@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1027fd70 ?CreateInstance@?$TScriptDefTemplate@UICharacterManager@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x1027fd20 ??_G?$TScriptDefTemplate@UICharacterSpawnLocation@@@@UAEPAXI@Z // STUB: SHH360 0x823523c0
+// FUNCTION: SHH 0x1027fd70 ?CreateInstance@?$TScriptDefTemplate@UICharacterManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x823522e8
 template IInstance* TScriptDefTemplate<ICharacterManager>::CreateInstance();
-// FUNCTION: SHH 0x1027fef0 ?GetTypeInfo@?$TScriptDefTemplate@UICharacterManager@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x1027fef0 ?GetTypeInfo@?$TScriptDefTemplate@UICharacterManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82354858
 template TTypeInfoPrim TScriptDefTemplate<ICharacterManager>::GetTypeInfo();
-// FUNCTION: SHH 0x1027ff20 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharacterManager@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x1027ff20 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharacterManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82367108
 template IInstance* TScriptDefTemplate<ICharacterManager>::CreateDefaultInstance();
-// FUNCTION: SHH 0x102800c0 ??_G?$TScriptDefTemplate@UICharacterManager@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x102800c0 ??_G?$TScriptDefTemplate@UICharacterManager@@@@UAEPAXI@Z // STUB: SHH360 0x82352410

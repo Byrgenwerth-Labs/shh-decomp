@@ -4,7 +4,7 @@
 #include "StdDynArray.hpp"
 
 
-float CosInterpolate(float value, float min, float max) // FUNCTION: SHH 0x10cae3c0
+float CosInterpolate(float value, float min, float max) // FUNCTION: SHH 0x10cae3c0 // FUNCTION: SHH360 0x827dbf40
 {
 	float ft = value * 3.14159265f;
 	float fvalue = (1.0f - cos(ft)) * 0.5f;
@@ -17,16 +17,16 @@ float CosInterpolate(float value, float min, float max) // FUNCTION: SHH 0x10cae
 
 
 
-TSplineCos::TSplineCos() // FUNCTION: SHH 0x10cae430
+TSplineCos::TSplineCos() // FUNCTION: SHH 0x10cae430 // FUNCTION: SHH360 0x827dbfb0
 {
 	m_eAxisMode = 2;
 }
 
-TSplineCos::~TSplineCos() // FUNCTION: SHH 0x10cae460
+TSplineCos::~TSplineCos() // FUNCTION: SHH 0x10cae460 // FUNCTION: SHH360 0x827dc000
 {
 }
 
-TVector TSplineCos::Interpolate(float fPortion, int nStartKnot) // FUNCTION: SHH 0x10cae4a0
+TVector TSplineCos::Interpolate(float fPortion, int nStartKnot) // FUNCTION: SHH 0x10cae4a0 // FUNCTION: SHH360 0x827dc100
 {
 	TVector newVector;
 	if (nStartKnot >= 0 && nStartKnot < m_vKnotList.Length() - 1)
@@ -59,5 +59,5 @@ TVector TSplineCos::Interpolate(float fPortion, int nStartKnot) // FUNCTION: SHH
 	return newVector;
 }
 
-// FUNCTION: SHH 0x10cae470 ??_ETSplineCos@@UAEPAXI@Z
+// FUNCTION: SHH 0x10cae470 ??_ETSplineCos@@UAEPAXI@Z // FUNCTION: SHH360 0x827dc098
 // FUNCTION: SHH 0x10cae3a0 ?cos@@YAMM@Z

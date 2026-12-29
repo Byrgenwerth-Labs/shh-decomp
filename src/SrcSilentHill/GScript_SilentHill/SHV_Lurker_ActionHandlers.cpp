@@ -5,10 +5,10 @@
 #include "../../SrcCore/GCore/GObjects/GO.h"
 #include "../../Slayer/Standard/StdTime.h"
 #include "../../Slayer/Standard/StdMathTrig.h"
-bool char_script_Lurker::CheckActionPreconditions(EAIActionType action, TAIBrain& Brain) // FUNCTION: SHH 0x109a9fb0
+bool char_script_Lurker::CheckActionPreconditions(EAIActionType action, TAIBrain& Brain) // FUNCTION: SHH 0x109a9fb0 // FUNCTION: SHH360 0x82d0fb88
 { SCRIPT_CHARACTER_CONTEXT(char_script_Lurker); switch (action) { default: return parent::CheckActionPreconditions(action, Brain); } }
 
-void char_script_Lurker::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x109a9fe0
+void char_script_Lurker::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x109a9fe0 // STUB: SHH360 0x82d0fb90
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Lurker);
 	int iWaitingTicks = 0;

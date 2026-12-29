@@ -32,7 +32,7 @@ protected:
 	virtual void SpawnPlayer(ICharacter* pPlayer); // override, shv_isilenthillcheckpoint.cpp:134
 	void CreateBound(); // shv_isilenthillcheckpoint.cpp:60
 	bool IgnoreBound() const { return m_bIgnoreBound; } // shv_isilenthillcheckpoint.h:28
-	virtual bool AutoActivate() const { return true; } // FUNCTION: SHH 0x10e339c0 // vtbl slot 133, shv_isilenthillcheckpoint.h:29
+	virtual bool AutoActivate() const { return true; } // FUNCTION: SHH 0x10e339c0 // vtbl slot 133, shv_isilenthillcheckpoint.h:29 // FUNCTION: SHH360 0x82b2fe60
 private:
 	float m_radius; /* +0x260 */
 	float m_height; /* +0x264 */
@@ -56,7 +56,7 @@ protected:
 	void Activate(); // shv_isilenthillcheckpoint.cpp:273
 	void Deactivate(); // shv_isilenthillcheckpoint.cpp:280
 	void LaunchSaveScreen(); // shv_isilenthillcheckpoint.cpp:292
-	virtual bool AutoActivate() const { return false; } // FUNCTION: SHH 0x10e33bb0 // override, shv_isilenthillcheckpoint.h:61
+	virtual bool AutoActivate() const { return false; } // FUNCTION: SHH 0x10e33bb0 // override, shv_isilenthillcheckpoint.h:61 // FUNCTION: SHH360 0x82b300e8
 private:
 	IInstancePtr<IObject> m_pTriggerWhenPlayerSaves; /* +0x270 */
 }; // sizeof 0x280

@@ -28,10 +28,10 @@ const float c_fSlideDelay = 0.1f;
 
 
 
-INSTANCE_IMPLEMENT(ITriggerInteract, ITriggerActivate) // FUNCTION: SHH 0x104f3390 // FUNCTION: SHH 0x104f33a0 // FUNCTION: SHH 0x104f33b0 // FUNCTION: SHH 0x104f33c0 // FUNCTION: SHH 0x104f33d0
+INSTANCE_IMPLEMENT(ITriggerInteract, ITriggerActivate) // FUNCTION: SHH 0x104f3390 // FUNCTION: SHH 0x104f33a0 // FUNCTION: SHH 0x104f33b0 // FUNCTION: SHH 0x104f33c0 // FUNCTION: SHH 0x104f33d0 // FUNCTION: SHH360 0x82518c20 // FUNCTION: SHH360 0x82518c30 // FUNCTION: SHH360 0x82518c40 // FUNCTION: SHH360 0x82518c48 // STUB: SHH360 0x82518c58
 
 
-ITriggerInteract::ITriggerInteract() // FUNCTION: SHH 0x104f3410
+ITriggerInteract::ITriggerInteract() // FUNCTION: SHH 0x104f3410 // FUNCTION: SHH360 0x82518c88
 {
 	m_SlideTime = 1.0f;
 	m_bImediateSequenceTrans = true;
@@ -48,12 +48,12 @@ ITriggerInteract::ITriggerInteract() // FUNCTION: SHH 0x104f3410
 
 }
 
-ITriggerInteract::~ITriggerInteract() // FUNCTION: SHH 0x104f34e0
+ITriggerInteract::~ITriggerInteract() // FUNCTION: SHH 0x104f34e0 // FUNCTION: SHH360 0x82518d50
 {
 
 }
 
-void ITriggerInteract::Event_Delete() // FUNCTION: SHH 0x104f3500
+void ITriggerInteract::Event_Delete() // FUNCTION: SHH 0x104f3500 // FUNCTION: SHH360 0x82518d60
 { if (m_pCollisionContainer) { 	 TGO::Object_Delete(m_pCollisionContainer); 	 m_pCollisionContainer = 0; } ITriggerActivate::Event_Delete();
 
 
@@ -63,7 +63,7 @@ void ITriggerInteract::Event_Delete() // FUNCTION: SHH 0x104f3500
 
 }
 
-bool ITriggerInteract::Init() // FUNCTION: SHH 0x104f3540
+bool ITriggerInteract::Init() // FUNCTION: SHH 0x104f3540 // FUNCTION: SHH360 0x82518da8
 {
 	m_meshToTriggerMat.rl = m_vMeshOffset;
 
@@ -102,7 +102,7 @@ bool ITriggerInteract::Init() // FUNCTION: SHH 0x104f3540
 	return true;
 }
 
-void ITriggerInteract::Prop_Serialize() // FUNCTION: SHH 0x104f3790
+void ITriggerInteract::Prop_Serialize() // FUNCTION: SHH 0x104f3790 // FUNCTION: SHH360 0x82518f58
 {
 	ITriggerActivate::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddFlt("Z axies mesh offset", m_vMeshOffset.z, 0, 0.0f, 1.0e38f)->SetHelpText("Mesh Offset in Z direction.");
@@ -111,7 +111,7 @@ void ITriggerInteract::Prop_Serialize() // FUNCTION: SHH 0x104f3790
 	GetClassScriptDef()->Prop_AddBool("Has collision", m_bHasCollision, 0);
 }
 
-void ITriggerInteract::Start(ICharacter* pCharacter) // FUNCTION: SHH 0x104f3860
+void ITriggerInteract::Start(ICharacter* pCharacter) // FUNCTION: SHH 0x104f3860 // STUB: SHH360 0x82519948
 {
 	ITriggerActivate::Start(pCharacter);
 
@@ -138,7 +138,7 @@ void ITriggerInteract::Start(ICharacter* pCharacter) // FUNCTION: SHH 0x104f3860
 
 }
 
-void ITriggerInteract::StartAnimation() // FUNCTION: SHH 0x104f39a0
+void ITriggerInteract::StartAnimation() // FUNCTION: SHH 0x104f39a0 // FUNCTION: SHH360 0x82519038
 {
 
 	if (GetAnimationName() && m_pMesh)
@@ -150,7 +150,7 @@ void ITriggerInteract::StartAnimation() // FUNCTION: SHH 0x104f39a0
 
 }
 
-TMatrix4 ITriggerInteract::GetDesiredCharacterMatrix(ICharacter* pCharacter, float fElapsed) // FUNCTION: SHH 0x104f3a40
+TMatrix4 ITriggerInteract::GetDesiredCharacterMatrix(ICharacter* pCharacter, float fElapsed) // FUNCTION: SHH 0x104f3a40 // FUNCTION: SHH360 0x82519570
 {
 	pCharacter->m_pMesh->Update_Base(pCharacter->Mtx_GetWorld(), 0.0f, 1.0f, TVector::ZERO);
 
@@ -179,7 +179,7 @@ TMatrix4 ITriggerInteract::GetDesiredCharacterMatrix(ICharacter* pCharacter, flo
 	m.ry.Set(0.0f, 1.0f, 0.0f); m.rx = m.ry % m.rz; m.rx.Normalize(); m.rz = m.rx % m.ry; return m;
 }
 
-void ITriggerInteract::SlideCharacter(float elapsed) // FUNCTION: SHH 0x104f3be0
+void ITriggerInteract::SlideCharacter(float elapsed) // FUNCTION: SHH 0x104f3be0 // STUB: SHH360 0x82519a48
 {
 	ASSERTMSG(m_pSlideCharacter, "Don't disable the \"use direction\"property for ITriggerInteract");
 
@@ -240,12 +240,12 @@ void ITriggerInteract::SlideCharacter(float elapsed) // FUNCTION: SHH 0x104f3be0
 		Execute(m_pSlideCharacter);
 }
 
-TMatrix4 ITriggerInteract::GetMeshMatrix() // FUNCTION: SHH 0x104f46d0
+TMatrix4 ITriggerInteract::GetMeshMatrix() // FUNCTION: SHH 0x104f46d0 // FUNCTION: SHH360 0x82519728
 {
 	return m_meshToTriggerMat * Mtx_GetWorld();
 }
 
-void ITriggerInteract::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x104f4720
+void ITriggerInteract::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x104f4720 // FUNCTION: SHH360 0x82519778
 {
 
 
@@ -288,7 +288,7 @@ void ITriggerInteract::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 
 	}
 }
 
-void ITriggerInteract::UnTrigger() // FUNCTION: SHH 0x104f49f0
+void ITriggerInteract::UnTrigger() // FUNCTION: SHH 0x104f49f0 // FUNCTION: SHH360 0x825190f0
 {
 
 
@@ -306,7 +306,7 @@ void ITriggerInteract::UnTrigger() // FUNCTION: SHH 0x104f49f0
 
 }
 
-bool ITriggerInteract::CanApplyTo(ICharacter* pCharacter) // FUNCTION: SHH 0x104f4a00
+bool ITriggerInteract::CanApplyTo(ICharacter* pCharacter) // FUNCTION: SHH 0x104f4a00 // STUB: SHH360 0x825198d8
 {
 
 
@@ -320,7 +320,7 @@ bool ITriggerInteract::CanApplyTo(ICharacter* pCharacter) // FUNCTION: SHH 0x104
 	return ITriggerActivate::CanApplyTo(pCharacter);
 }
 
-bool ITriggerInteract::SerializeSaveGame(TArchive& aArchive) // FUNCTION: SHH 0x104f4a60
+bool ITriggerInteract::SerializeSaveGame(TArchive& aArchive) // FUNCTION: SHH 0x104f4a60 // FUNCTION: SHH360 0x825190f8
 {
 	if (!ITriggerActivate::SerializeSaveGame(aArchive))
 		return false;
@@ -333,17 +333,17 @@ bool ITriggerInteract::SerializeSaveGame(TArchive& aArchive) // FUNCTION: SHH 0x
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x104f51e0 ??_EITriggerInteract@@UAEPAXI@Z
-// FUNCTION: SHH 0x104f5630 ??_G?$TScriptDefTemplate@VITriggerInteract@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x104f5080 ?GetTypeInfo@ITriggerInteract@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x104f50b0 ?IsTypeOf@ITriggerInteract@@UBE_NUTTypeInfoPrim@@@Z // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x104f5150 ?GetParentTypeInfo@ITriggerInteract@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x104f5180 ?GetTypeName@ITriggerInteract@@UAEPBDXZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x104f51a0 ?IsEditorType@ITriggerInteract@@UBE_NXZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x104f51b0 ?InitAnimation@ITriggerInteract@@MAE_NXZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x104f51c0 ?GetAnimationName@ITriggerInteract@@MAEPBDXZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x104f51d0 ?GetPingPongSwitchTime@ITriggerInteract@@MAEMXZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x104f5220 ??0TRotation@@QAE@ABUTQuat@@@Z
-// FUNCTION: SHH 0x104f52e0 ?CreateInstance@?$TScriptDefTemplate@VITriggerInteract@@@@UAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x104f5460 ?GetTypeInfo@?$TScriptDefTemplate@VITriggerInteract@@@@UAE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x104f5490 ?CreateDefaultInstance@?$TScriptDefTemplate@VITriggerInteract@@@@MAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller.
+// FUNCTION: SHH 0x104f51e0 ??_EITriggerInteract@@UAEPAXI@Z // FUNCTION: SHH360 0x82519510
+// FUNCTION: SHH 0x104f5630 ??_G?$TScriptDefTemplate@VITriggerInteract@@@@UAEPAXI@Z // STUB: SHH360 0x82519388
+// FUNCTION: SHH 0x104f5080 ?GetTypeInfo@ITriggerInteract@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x82519410
+// FUNCTION: SHH 0x104f50b0 ?IsTypeOf@ITriggerInteract@@UBE_NUTTypeInfoPrim@@@Z // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x82519448
+// FUNCTION: SHH 0x104f5150 ?GetParentTypeInfo@ITriggerInteract@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x825194d8
+// FUNCTION: SHH 0x104f5180 ?GetTypeName@ITriggerInteract@@UAEPBDXZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x82518d18
+// FUNCTION: SHH 0x104f51a0 ?IsEditorType@ITriggerInteract@@UBE_NXZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x82518d28
+// FUNCTION: SHH 0x104f51b0 ?InitAnimation@ITriggerInteract@@MAE_NXZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x82518d30
+// FUNCTION: SHH 0x104f51c0 ?GetAnimationName@ITriggerInteract@@MAEPBDXZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x82518d38
+// FUNCTION: SHH 0x104f51d0 ?GetPingPongSwitchTime@ITriggerInteract@@MAEMXZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x82518d40
+// FUNCTION: SHH 0x104f5220 ??0TRotation@@QAE@ABUTQuat@@@Z // FUNCTION: SHH360 0x82518bb8
+// FUNCTION: SHH 0x104f52e0 ?CreateInstance@?$TScriptDefTemplate@VITriggerInteract@@@@UAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // STUB: SHH360 0x825191b8
+// FUNCTION: SHH 0x104f5460 ?GetTypeInfo@?$TScriptDefTemplate@VITriggerInteract@@@@UAE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x82519910
+// FUNCTION: SHH 0x104f5490 ?CreateDefaultInstance@?$TScriptDefTemplate@VITriggerInteract@@@@MAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // STUB: SHH360 0x82519290

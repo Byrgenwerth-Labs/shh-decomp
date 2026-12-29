@@ -60,7 +60,7 @@ enum PHYSICS_CLASS {
 namespace physics
 {
 struct TRigidBodyData {
-	TRigidBodyData() : m_centerOfMass(0.0f, 0.0f, 0.0f), m_options(0), m_mass(1.0f), m_linearDamping(0.0f), m_angularDamping(0.05f), m_friction(0.5f), m_restitution(0.4f), m_maxLinearVelocity(6000.0f) {} // FUNCTION: SHH 0x1023bc90
+	TRigidBodyData() : m_centerOfMass(0.0f, 0.0f, 0.0f), m_options(0), m_mass(1.0f), m_linearDamping(0.0f), m_angularDamping(0.05f), m_friction(0.5f), m_restitution(0.4f), m_maxLinearVelocity(6000.0f) {} // FUNCTION: SHH 0x1023bc90 // FUNCTION: SHH360 0x82335118
 	void Prop_Serialize(TScriptDef* scriptDef); // gphysicsdata.cpp:15
 	enum {
 		CalculateMass = 1,

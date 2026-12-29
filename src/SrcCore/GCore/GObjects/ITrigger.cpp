@@ -35,20 +35,20 @@ struct TInstRenderDataTriggerBoundHandler : public TInstRenderDataHandler { TIns
 
 
 
-void TTriggerObjectList::Prop_Serialize(const char* pszName, TScriptDef* pScriptDef) // FUNCTION: SHH 0x104de2e0
+void TTriggerObjectList::Prop_Serialize(const char* pszName, TScriptDef* pScriptDef) // FUNCTION: SHH 0x104de2e0 // STUB: SHH360 0x82512ae0
 {
 	ASSERT(pszName);
 
 	pScriptDef->Prop_AddInstPtrList(pszName, m_dObjects, 16, 0)->nSlayEdPropType = 2;
 }
 
-void TTriggerObjectList::GlobalSendTrigger(IObject* pSource, bool bUntrigger, bool bCinematicsTrigger, const TString* pCinematic, bool bRelative) // FUNCTION: SHH 0x104de340
+void TTriggerObjectList::GlobalSendTrigger(IObject* pSource, bool bUntrigger, bool bCinematicsTrigger, const TString* pCinematic, bool bRelative) // FUNCTION: SHH 0x104de340 // STUB: SHH360 0x8250ebb8
 {
 	for (int i = 0; i < m_dObjects.Length(); ++i)
 		IObject::GlobalSendTrigger(m_dObjects.At(i), bUntrigger, pSource, bCinematicsTrigger, pCinematic, bRelative);
 }
 
-void TTriggerObjectList::SendTrigger(IObject* pSource, bool bUntrigger) // FUNCTION: SHH 0x104de3c0
+void TTriggerObjectList::SendTrigger(IObject* pSource, bool bUntrigger) // FUNCTION: SHH 0x104de3c0 // STUB: SHH360 0x8250ec90
 {
 	ASSERT(pSource);
 
@@ -70,7 +70,7 @@ void TTriggerObjectList::SlayEd_QueryDrawInfo(IObject* pObject, TArray<TInstRend
 
 
 
-INSTANCE_IMPLEMENT(ITrigger, IEntity) // FUNCTION: SHH 0x104de5f0 // FUNCTION: SHH 0x104de600 // FUNCTION: SHH 0x104de610 // FUNCTION: SHH 0x104de620 // FUNCTION: SHH 0x104de630
+INSTANCE_IMPLEMENT(ITrigger, IEntity) // FUNCTION: SHH 0x104de5f0 // FUNCTION: SHH 0x104de600 // FUNCTION: SHH 0x104de610 // FUNCTION: SHH 0x104de620 // FUNCTION: SHH 0x104de630 // FUNCTION: SHH360 0x8250c5d0 // FUNCTION: SHH360 0x8250c5e0 // FUNCTION: SHH360 0x8250c5f0 // FUNCTION: SHH360 0x8250c5f8 // STUB: SHH360 0x8250c608
 
 
 
@@ -88,16 +88,16 @@ INSTANCE_IMPLEMENT(ITrigger, IEntity) // FUNCTION: SHH 0x104de5f0 // FUNCTION: S
 
 
 
-ITrigger::ITrigger() : m_triggerOnlyOnce(true), m_TriggerBehavior(0), m_TriggerAction(0), m_MaxInterval(0.0f), m_MinInterval(0.0f), m_hasBeenTriggered(false), m_Time(0.0f), m_Elapsed(0.0f), m_waitTriggerDelay(0.0f), m_MinTime(0.0f), m_bTimedTriggerActive(false), m_bUnTrigger(false), m_numAttachedObjects(0), m_curAttachedObject(0), m_triggerDelay(0.0f), m_nDamageAmount(0) // FUNCTION: SHH 0x104de670
+ITrigger::ITrigger() : m_triggerOnlyOnce(true), m_TriggerBehavior(0), m_TriggerAction(0), m_MaxInterval(0.0f), m_MinInterval(0.0f), m_hasBeenTriggered(false), m_Time(0.0f), m_Elapsed(0.0f), m_waitTriggerDelay(0.0f), m_MinTime(0.0f), m_bTimedTriggerActive(false), m_bUnTrigger(false), m_numAttachedObjects(0), m_curAttachedObject(0), m_triggerDelay(0.0f), m_nDamageAmount(0) // FUNCTION: SHH 0x104de670 // FUNCTION: SHH360 0x82510990
 {
 }
 
 
-ITrigger::~ITrigger() // FUNCTION: SHH 0x104de820
+ITrigger::~ITrigger() // FUNCTION: SHH 0x104de820 // FUNCTION: SHH360 0x8250fd00
 {
 }
 
-bool ITrigger::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x104de8b0
+bool ITrigger::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x104de8b0 // FUNCTION: SHH360 0x8250c638
 {
 	Parent::SerializePersistentData(aArchive);
 	aArchive << m_hasBeenTriggered;
@@ -105,7 +105,7 @@ bool ITrigger::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10
 	return aArchive.errorMessage == 0;
 }
 
-bool ITrigger::Init() // FUNCTION: SHH 0x104de8f0
+bool ITrigger::Init() // FUNCTION: SHH 0x104de8f0 // FUNCTION: SHH360 0x82510ad0
 {
 	if (m_TriggerBehavior == TRIGGER_BEHAVIOR_SPORADIC || m_TriggerBehavior == TRIGGER_BEHAVIOR_CONSTANT || m_triggerDelay > 0.0)
 	{
@@ -140,7 +140,7 @@ bool ITrigger::Init() // FUNCTION: SHH 0x104de8f0
 
 
 
-void ITrigger::Prop_Serialize() // FUNCTION: SHH 0x104dea00
+void ITrigger::Prop_Serialize() // FUNCTION: SHH 0x104dea00 // FUNCTION: SHH360 0x825139a0
 {
 	Parent::Prop_Serialize();
 
@@ -186,7 +186,7 @@ void ITrigger::Prop_Serialize() // FUNCTION: SHH 0x104dea00
 
 
 
-void ITrigger::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104ded50
+void ITrigger::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104ded50 // FUNCTION: SHH360 0x8250ed80
 {
 	if (m_bTimedTriggerActive)
 	{
@@ -247,7 +247,7 @@ void ITrigger::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104ded50
 
 
 
-void ITrigger::HandleEditorGrouping() // FUNCTION: SHH 0x104df060
+void ITrigger::HandleEditorGrouping() // FUNCTION: SHH 0x104df060 // FUNCTION: SHH360 0x82514d38
 {
 
 
@@ -277,7 +277,7 @@ void ITrigger::HandleEditorGrouping() // FUNCTION: SHH 0x104df060
 
 
 
-bool ITrigger::HandleConstantTrigger(TArray<IInstancePtr<IObject> >& dList) // FUNCTION: SHH 0x104df0f0
+bool ITrigger::HandleConstantTrigger(TArray<IInstancePtr<IObject> >& dList) // FUNCTION: SHH 0x104df0f0 // FUNCTION: SHH360 0x82513c50
 {
 
 	m_bTimedTriggerActive = true;
@@ -303,7 +303,7 @@ bool ITrigger::HandleConstantTrigger(TArray<IInstancePtr<IObject> >& dList) // F
 
 
 
-bool ITrigger::HandleSporadicTrigger(TArray<IInstancePtr<IObject> >& dList) // FUNCTION: SHH 0x104df140
+bool ITrigger::HandleSporadicTrigger(TArray<IInstancePtr<IObject> >& dList) // FUNCTION: SHH 0x104df140 // FUNCTION: SHH360 0x82513cd0
 {
 
 	m_bTimedTriggerActive = true;
@@ -329,7 +329,7 @@ bool ITrigger::HandleSporadicTrigger(TArray<IInstancePtr<IObject> >& dList) // F
 
 
 
-bool ITrigger::HandleSequentialTrigger(TArray<IInstancePtr<IObject> >& dList) // FUNCTION: SHH 0x104df190
+bool ITrigger::HandleSequentialTrigger(TArray<IInstancePtr<IObject> >& dList) // FUNCTION: SHH 0x104df190 // FUNCTION: SHH360 0x82513d50
 {
 	HandleEditorGrouping();
 	if (dList.IsEmpty())
@@ -368,7 +368,7 @@ bool ITrigger::HandleSequentialTrigger(TArray<IInstancePtr<IObject> >& dList) //
 
 
 
-bool ITrigger::HandlePingPongTrigger(TArray<IInstancePtr<IObject> >& dList) // FUNCTION: SHH 0x104df2b0
+bool ITrigger::HandlePingPongTrigger(TArray<IInstancePtr<IObject> >& dList) // FUNCTION: SHH 0x104df2b0 // FUNCTION: SHH360 0x82513e60
 {
 	if (!m_hasBeenTriggered)
 		m_numAttachedObjects = dList.Length();
@@ -406,7 +406,7 @@ bool ITrigger::HandlePingPongTrigger(TArray<IInstancePtr<IObject> >& dList) // F
 
 
 
-bool ITrigger::HandleRandomTrigger(TArray<IInstancePtr<IObject> >& dList) // FUNCTION: SHH 0x104df450
+bool ITrigger::HandleRandomTrigger(TArray<IInstancePtr<IObject> >& dList) // FUNCTION: SHH 0x104df450 // FUNCTION: SHH360 0x82513fb0
 {
 	HandleEditorGrouping();
 	int index = rand() % m_numAttachedObjects;
@@ -426,7 +426,7 @@ bool ITrigger::HandleRandomTrigger(TArray<IInstancePtr<IObject> >& dList) // FUN
 
 
 
-bool ITrigger::HandleStandardTrigger(TArray<IInstancePtr<IObject> >& dList) // FUNCTION: SHH 0x104df520
+bool ITrigger::HandleStandardTrigger(TArray<IInstancePtr<IObject> >& dList) // FUNCTION: SHH 0x104df520 // FUNCTION: SHH360 0x825140a0
 {
 	HandleEditorGrouping();
 	for (int i = 0; i < dList.Length(); ++i)
@@ -453,25 +453,25 @@ bool ITrigger::HandleStandardTrigger(TArray<IInstancePtr<IObject> >& dList) // F
 
 
 
-void ITrigger::HandleSequentialUnTrigger(TArray<IInstancePtr<IObject> >& dList) // FUNCTION: SHH 0x104df6e0
+void ITrigger::HandleSequentialUnTrigger(TArray<IInstancePtr<IObject> >& dList) // FUNCTION: SHH 0x104df6e0 // FUNCTION: SHH360 0x8250c698
 {
 	HandleSequentialTrigger(dList);
 }
 
 
-void ITrigger::HandleRandomUnTrigger(TArray<IInstancePtr<IObject> >& dList) // FUNCTION: SHH 0x104df710
+void ITrigger::HandleRandomUnTrigger(TArray<IInstancePtr<IObject> >& dList) // FUNCTION: SHH 0x104df710 // FUNCTION: SHH360 0x8250c6a8
 {
 	HandleRandomTrigger(dList);
 }
 
 
-void ITrigger::HandlePingPongUnTrigger(TArray<IInstancePtr<IObject> >& dList) // FUNCTION: SHH 0x104df740
+void ITrigger::HandlePingPongUnTrigger(TArray<IInstancePtr<IObject> >& dList) // FUNCTION: SHH 0x104df740 // FUNCTION: SHH360 0x8250c6b8
 {
 	HandlePingPongTrigger(dList);
 }
 
 
-void ITrigger::HandleSporadicUnTrigger(TArray<IInstancePtr<IObject> >& dList) // FUNCTION: SHH 0x104df770
+void ITrigger::HandleSporadicUnTrigger(TArray<IInstancePtr<IObject> >& dList) // FUNCTION: SHH 0x104df770 // FUNCTION: SHH360 0x825142e8
 {
 
 	m_bTimedTriggerActive = false;
@@ -481,7 +481,7 @@ void ITrigger::HandleSporadicUnTrigger(TArray<IInstancePtr<IObject> >& dList) //
 	m_triggeredBy = saveGroup;
 }
 
-void ITrigger::HandleConstantUnTrigger(TArray<IInstancePtr<IObject> >& dList) // FUNCTION: SHH 0x104df7c0
+void ITrigger::HandleConstantUnTrigger(TArray<IInstancePtr<IObject> >& dList) // FUNCTION: SHH 0x104df7c0 // FUNCTION: SHH360 0x82514360
 {
 
 	m_bTimedTriggerActive = false;
@@ -491,13 +491,13 @@ void ITrigger::HandleConstantUnTrigger(TArray<IInstancePtr<IObject> >& dList) //
 	m_triggeredBy = saveGroup;
 }
 
-void ITrigger::HandleStandardUnTrigger(TArray<IInstancePtr<IObject> >& dList) // FUNCTION: SHH 0x104df810
+void ITrigger::HandleStandardUnTrigger(TArray<IInstancePtr<IObject> >& dList) // FUNCTION: SHH 0x104df810 // FUNCTION: SHH360 0x8250c6c8
 {
 	HandleStandardTrigger(dList);
 }
 
 
-bool ITrigger::ShouldObjectRespondToTrigger() // FUNCTION: SHH 0x104df840
+bool ITrigger::ShouldObjectRespondToTrigger() // FUNCTION: SHH 0x104df840 // STUB: SHH360 0x8250efd0
 {
 	if (Ghosted())
 		return false;
@@ -516,12 +516,12 @@ bool ITrigger::ShouldObjectRespondToTrigger() // FUNCTION: SHH 0x104df840
 	return false;
 }
 
-bool ITrigger::CanObjectCauseTrigger(IObject* pObject) // FUNCTION: SHH 0x104df900
+bool ITrigger::CanObjectCauseTrigger(IObject* pObject) // FUNCTION: SHH 0x104df900 // FUNCTION: SHH360 0x8250c6d8
 {
 	return true;
 }
 
-bool ITrigger::SerializeSaveGame(TArchive& aArchive) // FUNCTION: SHH 0x104df910
+bool ITrigger::SerializeSaveGame(TArchive& aArchive) // FUNCTION: SHH 0x104df910 // FUNCTION: SHH360 0x8250c6e0
 {
 	if (!Parent::SerializeSaveGame(aArchive))
 		return false;
@@ -539,7 +539,7 @@ bool ITrigger::SerializeSaveGame(TArchive& aArchive) // FUNCTION: SHH 0x104df910
 
 
 
-bool ITrigger::CanTrigger(bool calledFromNetCode) const // FUNCTION: SHH 0x104df9a0
+bool ITrigger::CanTrigger(bool calledFromNetCode) const // FUNCTION: SHH 0x104df9a0 // FUNCTION: SHH360 0x8250c790
 {
 	if (m_hasBeenTriggered && m_triggerOnlyOnce)
 		return false;
@@ -547,14 +547,14 @@ bool ITrigger::CanTrigger(bool calledFromNetCode) const // FUNCTION: SHH 0x104df
 	return true;
 }
 
-void __cdecl ITrigger::NetTrigger(RPCParameters* rpcParms) // FUNCTION: SHH 0x104df9d0
+void __cdecl ITrigger::NetTrigger(RPCParameters* rpcParms) // FUNCTION: SHH 0x104df9d0 // FUNCTION: SHH360 0x8250c7b8
 {
 }
 
 
 
 
-void ITrigger::Trigger() // FUNCTION: SHH 0x104df9e0
+void ITrigger::Trigger() // FUNCTION: SHH 0x104df9e0 // FUNCTION: SHH360 0x8250c7c0
 {
 	if (!ShouldObjectRespondToTrigger())
 		return;
@@ -587,7 +587,7 @@ void ITrigger::Trigger() // FUNCTION: SHH 0x104df9e0
 
 
 
-void ITrigger::UnTrigger() // FUNCTION: SHH 0x104dfb90
+void ITrigger::UnTrigger() // FUNCTION: SHH 0x104dfb90 // FUNCTION: SHH360 0x8250c8f0
 {
 	if (!ShouldObjectRespondToTrigger())
 		return;
@@ -614,13 +614,13 @@ void ITrigger::UnTrigger() // FUNCTION: SHH 0x104dfb90
 
 
 
-void ITrigger::UnTriggerObject(IObject* pObj) // FUNCTION: SHH 0x104dfcc0
+void ITrigger::UnTriggerObject(IObject* pObj) // FUNCTION: SHH 0x104dfcc0 // FUNCTION: SHH360 0x8250c9d0
 {
 	SendTrigger(pObj, true);
 }
 
 
-void ITrigger::TriggerObject(IObject* pObj) // FUNCTION: SHH 0x104dfcf0
+void ITrigger::TriggerObject(IObject* pObj) // FUNCTION: SHH 0x104dfcf0 // FUNCTION: SHH360 0x8250c9e8
 {
 	TGDamage aDamage;
 	if (m_TriggerAction == 1 || m_TriggerAction == 3)
@@ -654,7 +654,7 @@ void ITrigger::TriggerObject(IObject* pObj) // FUNCTION: SHH 0x104dfcf0
 	}
 }
 
-void ITrigger::CallStatus(bool unTrigger) // FUNCTION: SHH 0x104dfe50
+void ITrigger::CallStatus(bool unTrigger) // FUNCTION: SHH 0x104dfe50 // FUNCTION: SHH360 0x825143d8
 {
 	m_triggeredBy = saveGroup;
 }
@@ -705,10 +705,10 @@ void ITrigger::SlayEd_Link(IInstance* pInstance) // FUNCTION: SHH 0x104e0270
 
 
 
-INSTANCE_IMPLEMENT(ITriggerMulti, ITrigger) // FUNCTION: SHH 0x104e0370 // FUNCTION: SHH 0x104e0380 // FUNCTION: SHH 0x104e0390 // FUNCTION: SHH 0x104e03a0 // FUNCTION: SHH 0x104e03b0
+INSTANCE_IMPLEMENT(ITriggerMulti, ITrigger) // FUNCTION: SHH 0x104e0370 // FUNCTION: SHH 0x104e0380 // FUNCTION: SHH 0x104e0390 // FUNCTION: SHH 0x104e03a0 // FUNCTION: SHH 0x104e03b0 // FUNCTION: SHH360 0x8250cb90 // FUNCTION: SHH360 0x8250cba0 // FUNCTION: SHH360 0x8250cbb0 // FUNCTION: SHH360 0x8250cbb8 // STUB: SHH360 0x8250cbc8
 
 
-void ITriggerMulti::Trigger() // FUNCTION: SHH 0x104e03f0
+void ITriggerMulti::Trigger() // FUNCTION: SHH 0x104e03f0 // FUNCTION: SHH360 0x8250cbf8
 {
 	Parent::Trigger();
 }void ITriggerMulti::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x104e0410
@@ -749,7 +749,7 @@ void ITriggerMulti::Trigger() // FUNCTION: SHH 0x104e03f0
 
 
 
-INSTANCE_IMPLEMENT(ITriggerBound, ITrigger) // FUNCTION: SHH 0x104e0a70 // FUNCTION: SHH 0x104e0a80 // FUNCTION: SHH 0x104e0a90 // FUNCTION: SHH 0x104e0aa0 // FUNCTION: SHH 0x104e0ab0
+INSTANCE_IMPLEMENT(ITriggerBound, ITrigger) // FUNCTION: SHH 0x104e0a70 // FUNCTION: SHH 0x104e0a80 // FUNCTION: SHH 0x104e0a90 // FUNCTION: SHH 0x104e0aa0 // FUNCTION: SHH 0x104e0ab0 // FUNCTION: SHH360 0x8250cc10 // FUNCTION: SHH360 0x8250cc20 // FUNCTION: SHH360 0x8250cc30 // FUNCTION: SHH360 0x8250cc38 // STUB: SHH360 0x8250cc48
 
 
 
@@ -760,18 +760,18 @@ INSTANCE_IMPLEMENT(ITriggerBound, ITrigger) // FUNCTION: SHH 0x104e0a70 // FUNCT
 
 
 
-ITriggerBound::ITriggerBound() : m_triggerUponExit(false), m_untriggerUponExit(false), m_bRetestAfterWait(false), m_NoTriggerWhenOccupied(false), m_OccupantId(0), m_bTriggerWhenFacing(false), m_fFacingDotCompare(90.0f) // FUNCTION: SHH 0x104e0af0
+ITriggerBound::ITriggerBound() : m_triggerUponExit(false), m_untriggerUponExit(false), m_bRetestAfterWait(false), m_NoTriggerWhenOccupied(false), m_OccupantId(0), m_bTriggerWhenFacing(false), m_fFacingDotCompare(90.0f) // FUNCTION: SHH 0x104e0af0 // FUNCTION: SHH360 0x82510c20
 {
 	managerFlags |= MANAGERFLAG_UNK40;
 }
 
 
-ITriggerBound::~ITriggerBound() // FUNCTION: SHH 0x104e0bc0
+ITriggerBound::~ITriggerBound() // FUNCTION: SHH 0x104e0bc0 // FUNCTION: SHH360 0x8250fde0
 {
 }
 
 
-bool ITriggerBound::Init() // FUNCTION: SHH 0x104e0c20
+bool ITriggerBound::Init() // FUNCTION: SHH 0x104e0c20 // STUB: SHH360 0x82510df0
 {
 	m_enableGravity = false;
 	if (!ITrigger::Init())
@@ -789,7 +789,7 @@ bool ITriggerBound::Init() // FUNCTION: SHH 0x104e0c20
 
 
 
-void BoundDescriptor::CreateBounds(IObject* pAttachedTo) // FUNCTION: SHH 0x104e0d30
+void BoundDescriptor::CreateBounds(IObject* pAttachedTo) // FUNCTION: SHH 0x104e0d30 // STUB: SHH360 0x8250e220
 {
 	switch (m_boundShape)
 	{
@@ -1042,7 +1042,7 @@ void ITriggerBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUN
 
 
 
-void ITriggerBound::Prop_Serialize() // FUNCTION: SHH 0x104e1820
+void ITriggerBound::Prop_Serialize() // FUNCTION: SHH 0x104e1820 // FUNCTION: SHH360 0x82514410
 {
 	Parent::Prop_Serialize();
 
@@ -1069,12 +1069,12 @@ void ITriggerBound::Prop_Serialize() // FUNCTION: SHH 0x104e1820
 	GetClassScriptDef()->Prop_AddDrp("Bound Type", m_boundproperties.m_boundShape, 0, pDescBounds, 4)->SetHelpText("Determines what geometry to use as the trigger area.")->nSlayEdPropType = 2;
 }
 
-void ITriggerBound::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x104e1b00
+void ITriggerBound::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x104e1b00 // FUNCTION: SHH360 0x8250cc80
 {
 	HandleTouch(params.m_pObject);
 }
 
-void ITriggerBound::HandleTouch(IObject* pObject) // FUNCTION: SHH 0x104e1b30
+void ITriggerBound::HandleTouch(IObject* pObject) // FUNCTION: SHH 0x104e1b30 // FUNCTION: SHH360 0x8250e678
 {
 	if (!CanObjectCauseTrigger(pObject))
 		return;
@@ -1100,7 +1100,7 @@ void ITriggerBound::HandleTouch(IObject* pObject) // FUNCTION: SHH 0x104e1b30
 }
 
 
-void ITriggerBound::Event_UnTouch(const TEventParams_UnTouch& params) // FUNCTION: SHH 0x104e1c40
+void ITriggerBound::Event_UnTouch(const TEventParams_UnTouch& params) // FUNCTION: SHH 0x104e1c40 // FUNCTION: SHH360 0x8250f088
 {
 	if (!CanObjectCauseTrigger(params.m_pObject))
 		return;
@@ -1159,7 +1159,7 @@ void ITriggerBound::Event_UnTouch(const TEventParams_UnTouch& params) // FUNCTIO
 
 
 
-void ITriggerBound::WaitTriggerDelayEnded() // FUNCTION: SHH 0x104e1ec0
+void ITriggerBound::WaitTriggerDelayEnded() // FUNCTION: SHH 0x104e1ec0 // FUNCTION: SHH360 0x8250f2f0
 {
 	if (m_bRetestAfterWait && !m_triggerOnlyOnce && m_waitTriggerDelay <= 0.0)
 	{
@@ -1171,7 +1171,7 @@ void ITriggerBound::WaitTriggerDelayEnded() // FUNCTION: SHH 0x104e1ec0
 }
 
 
-bool ITriggerBound::CanObjectCauseTrigger(IObject* pObject) // FUNCTION: SHH 0x104e1f70
+bool ITriggerBound::CanObjectCauseTrigger(IObject* pObject) // FUNCTION: SHH 0x104e1f70 // FUNCTION: SHH360 0x8250f388
 {
 	if (ITrigger::L_TriggerSequenceContains(pObject, this))
 		return false;
@@ -1195,7 +1195,7 @@ bool ITriggerBound::CanObjectCauseTrigger(IObject* pObject) // FUNCTION: SHH 0x1
 }
 
 
-float ITriggerBound::GetPointInBoundWeight(const TVector& point) // FUNCTION: SHH 0x104e20a0 // the parenthesised MathMax initialisers copy the result into each weight, as retail and the X360 _d build do
+float ITriggerBound::GetPointInBoundWeight(const TVector& point) // FUNCTION: SHH 0x104e20a0 // the parenthesised MathMax initialisers copy the result into each weight, as retail and the X360 _d build do // STUB: SHH360 0x8250e778
 {
 	TVector center(Mtx_GetPosition());
 	switch (m_boundproperties.m_boundShape)
@@ -1228,7 +1228,7 @@ float ITriggerBound::GetPointInBoundWeight(const TVector& point) // FUNCTION: SH
 }
 
 
-const char* ITriggerBound::GetIconName() // FUNCTION: SHH 0x104e2660
+const char* ITriggerBound::GetIconName() // FUNCTION: SHH 0x104e2660 // FUNCTION: SHH360 0x8250cc98
 {
 	return "TriggerBound";
 }
@@ -1236,23 +1236,23 @@ const char* ITriggerBound::GetIconName() // FUNCTION: SHH 0x104e2660
 
 
 
-INSTANCE_IMPLEMENT(ITriggerVisible, ITrigger) // FUNCTION: SHH 0x104e2670 // FUNCTION: SHH 0x104e2680 // FUNCTION: SHH 0x104e2690 // FUNCTION: SHH 0x104e26a0 // FUNCTION: SHH 0x104e26b0
+INSTANCE_IMPLEMENT(ITriggerVisible, ITrigger) // FUNCTION: SHH 0x104e2670 // FUNCTION: SHH 0x104e2680 // FUNCTION: SHH 0x104e2690 // FUNCTION: SHH 0x104e26a0 // FUNCTION: SHH 0x104e26b0 // FUNCTION: SHH360 0x8250ccb0 // FUNCTION: SHH360 0x8250ccc0 // FUNCTION: SHH360 0x8250ccd0 // FUNCTION: SHH360 0x8250ccd8 // STUB: SHH360 0x8250cce8
 
 
 
 
-ITriggerVisible::ITriggerVisible() : m_radius(0.0f), m_inViewportTimer(0.0f), m_outViewportTimer(0.0f), m_maxViewableDistance(0.0f), m_numberOfRayCasts(1), m_numberOfFramesBetweenRayCasts(1), m_bContinuous(false), m_bUnTriggerOnExit(false), m_bTriggerOnExit(false), m_timer(0.0f), m_bInView(false), m_bUseingTimer(false), m_numberOfFramesSinceRayCast(0) // FUNCTION: SHH 0x104e26f0
+ITriggerVisible::ITriggerVisible() : m_radius(0.0f), m_inViewportTimer(0.0f), m_outViewportTimer(0.0f), m_maxViewableDistance(0.0f), m_numberOfRayCasts(1), m_numberOfFramesBetweenRayCasts(1), m_bContinuous(false), m_bUnTriggerOnExit(false), m_bTriggerOnExit(false), m_timer(0.0f), m_bInView(false), m_bUseingTimer(false), m_numberOfFramesSinceRayCast(0) // FUNCTION: SHH 0x104e26f0 // FUNCTION: SHH360 0x82510ec0
 {
 	managerFlags |= MANAGERFLAG_UNK8;
 }
 
-ITriggerVisible::~ITriggerVisible() // FUNCTION: SHH 0x104e27e0
+ITriggerVisible::~ITriggerVisible() // FUNCTION: SHH 0x104e27e0 // FUNCTION: SHH360 0x8250fed0
 {
 }
 
 
 
-void ITriggerVisible::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104e2800
+void ITriggerVisible::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104e2800 // STUB: SHH360 0x825110e0
 {
 	ITrigger::Tick(params);
 	bool bWasInView = m_bInView;
@@ -1421,7 +1421,7 @@ void ITriggerVisible::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104e28
 
 
 
-void ITriggerVisible::Prop_Serialize() // FUNCTION: SHH 0x104e3430
+void ITriggerVisible::Prop_Serialize() // FUNCTION: SHH 0x104e3430 // FUNCTION: SHH360 0x82514688
 {
 	Parent::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddFlt("Radius", m_radius, 0, 0.0f, 1.0e38f)->nSlayEdPropType = 2;
@@ -1444,12 +1444,12 @@ void ITriggerVisible::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // F
 }
 
 
-const char* ITriggerVisible::GetIconName() // FUNCTION: SHH 0x104e3840
+const char* ITriggerVisible::GetIconName() // FUNCTION: SHH 0x104e3840 // FUNCTION: SHH360 0x8250cd20
 {
 	return "TriggerBound";
 }
 
-void ITriggerVisible::RenderBoundsDebug() // FUNCTION: SHH 0x104e3850
+void ITriggerVisible::RenderBoundsDebug() // FUNCTION: SHH 0x104e3850 // FUNCTION: SHH360 0x8250cd30
 {
 	if (m_radius <= 0.0)
 	{
@@ -1466,14 +1466,14 @@ void ITriggerVisible::RenderBoundsDebug() // FUNCTION: SHH 0x104e3850
 
 
 
-INSTANCE_IMPLEMENT(ITriggerAnimChanger, ITrigger) // FUNCTION: SHH 0x104e3960 // FUNCTION: SHH 0x104e3970 // FUNCTION: SHH 0x104e3980 // FUNCTION: SHH 0x104e3990 // FUNCTION: SHH 0x104e39a0
+INSTANCE_IMPLEMENT(ITriggerAnimChanger, ITrigger) // FUNCTION: SHH 0x104e3960 // FUNCTION: SHH 0x104e3970 // FUNCTION: SHH 0x104e3980 // FUNCTION: SHH 0x104e3990 // FUNCTION: SHH 0x104e39a0 // FUNCTION: SHH360 0x8250ce00 // FUNCTION: SHH360 0x8250ce10 // FUNCTION: SHH360 0x8250ce20 // FUNCTION: SHH360 0x8250ce28 // STUB: SHH360 0x8250ce38
 
-ITriggerAnimChanger::ITriggerAnimChanger() // FUNCTION: SHH 0x104e39e0
+ITriggerAnimChanger::ITriggerAnimChanger() // FUNCTION: SHH 0x104e39e0 // FUNCTION: SHH360 0x82511738
 {
 	sequenceToSwitchTo = "Idle";
 	tweenTime = 0.0f;
 }
-ITriggerAnimChanger::~ITriggerAnimChanger() // FUNCTION: SHH 0x104e3a70
+ITriggerAnimChanger::~ITriggerAnimChanger() // FUNCTION: SHH 0x104e3a70 // FUNCTION: SHH360 0x8250ff28
 {
 }
 
@@ -1483,7 +1483,7 @@ void ITriggerAnimChanger::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) 
 	ITrigger::SlayEd_QueryDrawInfo(dList);
 }
 
-void ITriggerAnimChanger::GatherSequences(TSequenceUsageTracker* pSequences) // FUNCTION: SHH 0x104e3bf0
+void ITriggerAnimChanger::GatherSequences(TSequenceUsageTracker* pSequences) // FUNCTION: SHH 0x104e3bf0 // FUNCTION: SHH360 0x8250f468
 {
 	Parent::GatherSequences(pSequences);
 	for (int i = 0; i < dTriggerInstance.Length(); ++i)
@@ -1498,7 +1498,7 @@ void ITriggerAnimChanger::GatherSequences(TSequenceUsageTracker* pSequences) // 
 	}
 }
 
-void ITriggerAnimChanger::Prop_Serialize() // FUNCTION: SHH 0x104e3ca0
+void ITriggerAnimChanger::Prop_Serialize() // FUNCTION: SHH 0x104e3ca0 // FUNCTION: SHH360 0x82514868
 {
 	Parent::Prop_Serialize();
 
@@ -1506,7 +1506,7 @@ void ITriggerAnimChanger::Prop_Serialize() // FUNCTION: SHH 0x104e3ca0
 	GetClassScriptDef()->Prop_AddFlt("Tween Seconds", tweenTime, 0, 0.0f, 1.0e38f);
 }
 
-void ITriggerAnimChanger::TriggerObject(IObject* pObj) // FUNCTION: SHH 0x104e3d20
+void ITriggerAnimChanger::TriggerObject(IObject* pObj) // FUNCTION: SHH 0x104e3d20 // FUNCTION: SHH360 0x8250f588
 {
 	Parent::TriggerObject(pObj);
 
@@ -1535,9 +1535,9 @@ void ITriggerAnimChanger::TriggerObject(IObject* pObj) // FUNCTION: SHH 0x104e3d
 
 
 
-INSTANCE_IMPLEMENT(IFilterCounter, ITrigger) // FUNCTION: SHH 0x104e3da0 // FUNCTION: SHH 0x104e3db0 // FUNCTION: SHH 0x104e3dc0 // FUNCTION: SHH 0x104e3dd0 // FUNCTION: SHH 0x104e3de0
+INSTANCE_IMPLEMENT(IFilterCounter, ITrigger) // FUNCTION: SHH 0x104e3da0 // FUNCTION: SHH 0x104e3db0 // FUNCTION: SHH 0x104e3dc0 // FUNCTION: SHH 0x104e3dd0 // FUNCTION: SHH 0x104e3de0 // FUNCTION: SHH360 0x8250ce78 // FUNCTION: SHH360 0x8250ce88 // FUNCTION: SHH360 0x8250ce98 // FUNCTION: SHH360 0x8250cea0 // STUB: SHH360 0x8250ceb0
 
-IFilterCounter::IFilterCounter() // FUNCTION: SHH 0x104e3e20
+IFilterCounter::IFilterCounter() // FUNCTION: SHH 0x104e3e20 // FUNCTION: SHH360 0x82511838
 {
 	managerFlags |= MANAGERFLAG_UNK80;
 	filterCounter = 2;
@@ -1545,10 +1545,10 @@ IFilterCounter::IFilterCounter() // FUNCTION: SHH 0x104e3e20
 	m_bLogCount = false;
 	m_bNumericMode = true;
 }
-IFilterCounter::~IFilterCounter() // FUNCTION: SHH 0x104e3ec0
+IFilterCounter::~IFilterCounter() // FUNCTION: SHH 0x104e3ec0 // FUNCTION: SHH360 0x825100a8
 {
 }
-void IFilterCounter::Prop_Serialize() // FUNCTION: SHH 0x104e3f20
+void IFilterCounter::Prop_Serialize() // FUNCTION: SHH 0x104e3f20 // FUNCTION: SHH360 0x82514900
 {
 	Parent::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddInt("Filter Counter", filterCounter, 0, INT_MIN, INT_MAX)->SetHelpText("When I have been triggered this many times, I will trigger my trigger targets");
@@ -1558,7 +1558,7 @@ void IFilterCounter::Prop_Serialize() // FUNCTION: SHH 0x104e3f20
 }
 
 
-void IFilterCounter::Trigger() // FUNCTION: SHH 0x104e4010
+void IFilterCounter::Trigger() // FUNCTION: SHH 0x104e4010 // FUNCTION: SHH360 0x82511968
 {
 	IObject* pObject = m_pPreviousTrigger;
 	if (m_bNumericMode)
@@ -1594,7 +1594,7 @@ void IFilterCounter::Trigger() // FUNCTION: SHH 0x104e4010
 	}
 }
 
-void IFilterCounter::UnTrigger() // FUNCTION: SHH 0x104e4320
+void IFilterCounter::UnTrigger() // FUNCTION: SHH 0x104e4320 // FUNCTION: SHH360 0x82510228
 {
 	if (m_bNumericMode)
 	{
@@ -1635,7 +1635,7 @@ void IFilterCounter::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FU
 }
 
 
-bool IFilterCounter::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x104e46a0
+bool IFilterCounter::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x104e46a0 // FUNCTION: SHH360 0x82512b40
 {
 	bool bReturn = Parent::GetDebugWatchInfo(dList, mode, worldOrigin);
 	switch (mode)
@@ -1657,7 +1657,7 @@ bool IFilterCounter::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int m
 
 
 
-bool IFilterCounter::SerializeSaveGame(TArchive& aArchive) // FUNCTION: SHH 0x104e4750
+bool IFilterCounter::SerializeSaveGame(TArchive& aArchive) // FUNCTION: SHH 0x104e4750 // FUNCTION: SHH360 0x82512bb0
 {
 	if (!Parent::SerializeSaveGame(aArchive))
 		return false;
@@ -1667,7 +1667,7 @@ bool IFilterCounter::SerializeSaveGame(TArchive& aArchive) // FUNCTION: SHH 0x10
 	return true;
 }
 
-bool IFilterCounter::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x104e47b0
+bool IFilterCounter::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x104e47b0 // FUNCTION: SHH360 0x8250cee8
 {
 	Parent::SerializePersistentData(aArchive);
 	aArchive << filterCounter;
@@ -1677,13 +1677,13 @@ bool IFilterCounter::SerializePersistentData(TArchive& aArchive) // FUNCTION: SH
 
 
 
-INSTANCE_IMPLEMENT(ITriggerMessage, ITrigger) // FUNCTION: SHH 0x104e47f0 // FUNCTION: SHH 0x104e4800 // FUNCTION: SHH 0x104e4810 // FUNCTION: SHH 0x104e4820 // FUNCTION: SHH 0x104e4830
+INSTANCE_IMPLEMENT(ITriggerMessage, ITrigger) // FUNCTION: SHH 0x104e47f0 // FUNCTION: SHH 0x104e4800 // FUNCTION: SHH 0x104e4810 // FUNCTION: SHH 0x104e4820 // FUNCTION: SHH 0x104e4830 // FUNCTION: SHH360 0x8250cf68 // FUNCTION: SHH360 0x8250cf78 // FUNCTION: SHH360 0x8250cf88 // FUNCTION: SHH360 0x8250cf90 // STUB: SHH360 0x8250cfa0
 
-ITriggerMessage::ITriggerMessage() // FUNCTION: SHH 0x104e4870
+ITriggerMessage::ITriggerMessage() // FUNCTION: SHH 0x104e4870 // FUNCTION: SHH360 0x82511b90
 {
 	m_additionalDisplayTime = 0.0f;
 }
-void ITriggerMessage::Trigger() // FUNCTION: SHH 0x104e48e0
+void ITriggerMessage::Trigger() // FUNCTION: SHH 0x104e48e0 // STUB: SHH360 0x8250f648
 {
 	Parent::Trigger();
 
@@ -1694,7 +1694,7 @@ void ITriggerMessage::Trigger() // FUNCTION: SHH 0x104e48e0
 	TString display("(* Trigger Event *)%s, TRIGGER, triggered by object of type '%s', id 0x%08X", *special, pTOS->GetScriptName(), pTOS->id);
 	TGO::UIMessage(*display, false, m_additionalDisplayTime + 10.0, TRGBA(1.0f, 1.0f, 0.0f, 0.0f), false);
 }
-void ITriggerMessage::UnTrigger() // FUNCTION: SHH 0x104e4a20
+void ITriggerMessage::UnTrigger() // FUNCTION: SHH 0x104e4a20 // STUB: SHH360 0x8250f730
 {
 	Parent::UnTrigger();
 
@@ -1706,7 +1706,7 @@ void ITriggerMessage::UnTrigger() // FUNCTION: SHH 0x104e4a20
 	TGO::UIMessage(*display, false, m_additionalDisplayTime + 10.0, TRGBA(1.0f, 1.0f, 0.0f, 0.0f), false);
 }
 
-void ITriggerMessage::Prop_Serialize() // FUNCTION: SHH 0x104e4b60
+void ITriggerMessage::Prop_Serialize() // FUNCTION: SHH 0x104e4b60 // FUNCTION: SHH360 0x825149d8
 {
 	Parent::Prop_Serialize();
 
@@ -1716,7 +1716,7 @@ void ITriggerMessage::Prop_Serialize() // FUNCTION: SHH 0x104e4b60
 
 
 
-void TTriggerGroup::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x104e4be0
+void TTriggerGroup::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x104e4be0 // FUNCTION: SHH360 0x82512c28
 {
 	pScriptDef->Prop_AddBool("Characters?", m_bCharacters, 0)->SetHelpText("If true, any character other than the player can trigger.");
 	pScriptDef->Prop_AddBool("Player?", m_bPlayer, 0)->SetHelpText("If true, the player can trigger.");
@@ -1731,7 +1731,7 @@ void TTriggerGroup::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10
 
 
 
-TCinematicTriggerData::TCinematicTriggerData() // FUNCTION: SHH 0x104e4c90
+TCinematicTriggerData::TCinematicTriggerData() // FUNCTION: SHH 0x104e4c90 // FUNCTION: SHH360 0x82510390
 {
 	m_pObject = 0;
 	m_nTriggerFlags = CINETRIGGER_START | CINETRIGGER_SET_TIME | CINETRIGGER_SET_TIME_SCALE;
@@ -1741,7 +1741,7 @@ TCinematicTriggerData::TCinematicTriggerData() // FUNCTION: SHH 0x104e4c90
 	m_bLoop = false;
 }
 
-void TCinematicTriggerData::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x104e4d60
+void TCinematicTriggerData::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x104e4d60 // FUNCTION: SHH360 0x82512ce8
 {
 	pScriptDef->Prop_AddInstPtr("Object", m_pObject, 2);
 	pScriptDef->Prop_AddInstPtrList("Objects", m_dObject, 16, 0);
@@ -1764,18 +1764,18 @@ void TCinematicTriggerData::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: 
 
 
 
-INSTANCE_IMPLEMENT(ITriggerCinematics, IEntity) // FUNCTION: SHH 0x104e4f90 // FUNCTION: SHH 0x104e4fa0 // FUNCTION: SHH 0x104e4fb0 // FUNCTION: SHH 0x104e4fc0 // FUNCTION: SHH 0x104e4fd0
+INSTANCE_IMPLEMENT(ITriggerCinematics, IEntity) // FUNCTION: SHH 0x104e4f90 // FUNCTION: SHH 0x104e4fa0 // FUNCTION: SHH 0x104e4fb0 // FUNCTION: SHH 0x104e4fc0 // FUNCTION: SHH 0x104e4fd0 // FUNCTION: SHH360 0x8250cfd8 // FUNCTION: SHH360 0x8250cfe8 // FUNCTION: SHH360 0x8250cff8 // FUNCTION: SHH360 0x8250d000 // STUB: SHH360 0x8250d010
 
-ITriggerCinematics::ITriggerCinematics() // FUNCTION: SHH 0x104e5010
+ITriggerCinematics::ITriggerCinematics() // FUNCTION: SHH 0x104e5010 // FUNCTION: SHH360 0x82513488
 {
 }
 
 
-ITriggerCinematics::~ITriggerCinematics() // FUNCTION: SHH 0x104e5070
+ITriggerCinematics::~ITriggerCinematics() // FUNCTION: SHH 0x104e5070 // FUNCTION: SHH360 0x82513618
 {
 }
 
-void ITriggerCinematics::Prop_Serialize() // FUNCTION: SHH 0x104e50d0
+void ITriggerCinematics::Prop_Serialize() // FUNCTION: SHH 0x104e50d0 // FUNCTION: SHH360 0x82515628
 {
 	Parent::Prop_Serialize();
 
@@ -1783,7 +1783,7 @@ void ITriggerCinematics::Prop_Serialize() // FUNCTION: SHH 0x104e50d0
 }
 
 
-void ITriggerCinematics::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x104e5130
+void ITriggerCinematics::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x104e5130 // FUNCTION: SHH360 0x82512f30
 {
 	IObject::Serialize(aArchive);
 	if (aArchive.IsReading())
@@ -1825,7 +1825,7 @@ void ITriggerCinematics::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x104e51
 
 
 
-void ITriggerCinematics::Trigger() // FUNCTION: SHH 0x104e5570
+void ITriggerCinematics::Trigger() // FUNCTION: SHH 0x104e5570 // FUNCTION: SHH360 0x8250fa10
 {
 	for (int i = 0; i < m_dData.Length(); ++i)
 	{
@@ -1837,7 +1837,7 @@ void ITriggerCinematics::Trigger() // FUNCTION: SHH 0x104e5570
 }
 
 
-void ITriggerCinematics::DoTrigger(const TCinematicTriggerData& aData, int nObjectIndex) // FUNCTION: SHH 0x104e5600
+void ITriggerCinematics::DoTrigger(const TCinematicTriggerData& aData, int nObjectIndex) // FUNCTION: SHH 0x104e5600 // FUNCTION: SHH360 0x8250f818
 {
 	IObject* pObject = aData.m_dObject[nObjectIndex];
 	if (pObject && !pObject->Disabled() && pObject->Cine_GetState() != CINESTATE_DIRECTOR_PLAYING)
@@ -1891,13 +1891,13 @@ void ITriggerCinematics::DoTrigger(const TCinematicTriggerData& aData, int nObje
 
 
 
-INSTANCE_IMPLEMENT(IInventoryTrigger, ITriggerBound) // FUNCTION: SHH 0x104e5790 // FUNCTION: SHH 0x104e57a0 // FUNCTION: SHH 0x104e57b0 // FUNCTION: SHH 0x104e57c0 // FUNCTION: SHH 0x104e57d0
-IInventoryTrigger::IInventoryTrigger() // FUNCTION: SHH 0x104e5810
+INSTANCE_IMPLEMENT(IInventoryTrigger, ITriggerBound) // FUNCTION: SHH 0x104e5790 // FUNCTION: SHH 0x104e57a0 // FUNCTION: SHH 0x104e57b0 // FUNCTION: SHH 0x104e57c0 // FUNCTION: SHH 0x104e57d0 // FUNCTION: SHH360 0x8250d050 // FUNCTION: SHH360 0x8250d060 // FUNCTION: SHH360 0x8250d070 // FUNCTION: SHH360 0x8250d078 // STUB: SHH360 0x8250d088
+IInventoryTrigger::IInventoryTrigger() // FUNCTION: SHH 0x104e5810 // FUNCTION: SHH360 0x82511d78
 {
 	m_triggerFlags |= TRIGGERFLAG_UNK40;
 }
 
-bool IInventoryTrigger::Init() // FUNCTION: SHH 0x104e5880
+bool IInventoryTrigger::Init() // FUNCTION: SHH 0x104e5880 // FUNCTION: SHH360 0x82513070
 {
 	if (!Parent::Init())
 		return false;
@@ -1905,20 +1905,20 @@ bool IInventoryTrigger::Init() // FUNCTION: SHH 0x104e5880
 	return true;
 }
 
-void IInventoryTrigger::Prop_Serialize() // FUNCTION: SHH 0x104e5910
+void IInventoryTrigger::Prop_Serialize() // FUNCTION: SHH 0x104e5910 // FUNCTION: SHH360 0x82514ad8
 {
 	Parent::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddClass("Item to be triggered", m_inventoryItem, 0, IPickup::GetRTTI())->SetHelpText("This is the inventory item which will receive the trigger");
 }
 
-void IInventoryTrigger::UnTriggerObject(IObject* pObj) // FUNCTION: SHH 0x104e5980
+void IInventoryTrigger::UnTriggerObject(IObject* pObj) // FUNCTION: SHH 0x104e5980 // FUNCTION: SHH360 0x8250fb38
 {
 	IObject* pTrigger = m_pPreviousTrigger;
 	IPickup* pItem = GetInventoryItem(pTrigger);
 	if (pItem)
 		Parent::UnTriggerObject(pItem);
 }
-void IInventoryTrigger::TriggerObject(IObject* pObj) // FUNCTION: SHH 0x104e59d0
+void IInventoryTrigger::TriggerObject(IObject* pObj) // FUNCTION: SHH 0x104e59d0 // FUNCTION: SHH360 0x8250fb98
 {
 	IObject* pTrigger = m_pPreviousTrigger;
 	IPickup* pItem = GetInventoryItem(pTrigger);
@@ -1926,7 +1926,7 @@ void IInventoryTrigger::TriggerObject(IObject* pObj) // FUNCTION: SHH 0x104e59d0
 		Parent::TriggerObject(pItem);
 }
 
-IPickup* IInventoryTrigger::GetInventoryItem(IObject* pObj) // FUNCTION: SHH 0x104e5a20
+IPickup* IInventoryTrigger::GetInventoryItem(IObject* pObj) // FUNCTION: SHH 0x104e5a20 // STUB: SHH360 0x8250f960
 {
 	ICharacter* pCharacter = rtti_cast<ICharacter>(pObj);
 	IPickup* pItem = 0;
@@ -1949,12 +1949,12 @@ IPickup* IInventoryTrigger::GetInventoryItem(IObject* pObj) // FUNCTION: SHH 0x1
 
 
 
-// FUNCTION: SHH 0x104ebee0 ?CreateInstance@?$TScriptDefTemplate@UITrigger@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x104ec060 ?GetTypeInfo@?$TScriptDefTemplate@UITrigger@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x104ec090 ?CreateDefaultInstance@?$TScriptDefTemplate@UITrigger@@@@MAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x104ec7b0 ?CreateInstance@?$TScriptDefTemplate@UITriggerBound@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x104ec930 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerBound@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x104ec960 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerBound@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x104ebee0 ?CreateInstance@?$TScriptDefTemplate@UITrigger@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8250d100
+// FUNCTION: SHH 0x104ec060 ?GetTypeInfo@?$TScriptDefTemplate@UITrigger@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8250e950
+// FUNCTION: SHH 0x104ec090 ?CreateDefaultInstance@?$TScriptDefTemplate@UITrigger@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82511f70
+// FUNCTION: SHH 0x104ec7b0 ?CreateInstance@?$TScriptDefTemplate@UITriggerBound@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8250d340
+// FUNCTION: SHH 0x104ec930 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerBound@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8250e9c0
+// FUNCTION: SHH 0x104ec960 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerBound@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82512068
 
 template IInstance* TScriptDefTemplate<ITrigger>::CreateInstance();
 template TTypeInfoPrim TScriptDefTemplate<ITrigger>::GetTypeInfo();
@@ -1962,131 +1962,131 @@ template IInstance* TScriptDefTemplate<ITrigger>::CreateDefaultInstance();
 template IInstance* TScriptDefTemplate<ITriggerBound>::CreateInstance();
 template TTypeInfoPrim TScriptDefTemplate<ITriggerBound>::GetTypeInfo();
 template IInstance* TScriptDefTemplate<ITriggerBound>::CreateDefaultInstance();
-// FUNCTION: SHH 0x104ea000 ??0?$TArray@UTCinematicTriggerData@@@@QAE@XZ
+// FUNCTION: SHH 0x104ea000 ??0?$TArray@UTCinematicTriggerData@@@@QAE@XZ // FUNCTION: SHH360 0x8250de08
 template TArray<TCinematicTriggerData>::TArray();
-// FUNCTION: SHH 0x104ea080 ??1?$TArray@UTCinematicTriggerData@@@@UAE@XZ
+// FUNCTION: SHH 0x104ea080 ??1?$TArray@UTCinematicTriggerData@@@@UAE@XZ // FUNCTION: SHH360 0x82513200
 template TArray<TCinematicTriggerData>::~TArray();
-// FUNCTION: SHH 0x104ea180 ?OnHeapSwitch@?$TArray@UTCinematicTriggerData@@@@UAEXXZ
+// FUNCTION: SHH 0x104ea180 ?OnHeapSwitch@?$TArray@UTCinematicTriggerData@@@@UAEXXZ // FUNCTION: SHH360 0x8250de60
 template void TArray<TCinematicTriggerData>::OnHeapSwitch();
-// FUNCTION: SHH 0x104ea1c0 ?OnHeapReset@?$TArray@UTCinematicTriggerData@@@@UAEXXZ
+// FUNCTION: SHH 0x104ea1c0 ?OnHeapReset@?$TArray@UTCinematicTriggerData@@@@UAEXXZ // FUNCTION: SHH360 0x825132a0
 template void TArray<TCinematicTriggerData>::OnHeapReset();
-// FUNCTION: SHH 0x104ea2d0 ?At@?$TArray@UTCinematicTriggerData@@@@QAEAAUTCinematicTriggerData@@H@Z
+// FUNCTION: SHH 0x104ea2d0 ?At@?$TArray@UTCinematicTriggerData@@@@QAEAAUTCinematicTriggerData@@H@Z // FUNCTION: SHH360 0x8250dee8
 template TCinematicTriggerData& TArray<TCinematicTriggerData>::At(int);
-// FUNCTION: SHH 0x104ea3c0 ??$Destroy@PAUTCinematicTriggerData@@@opt@@YAXPAUTCinematicTriggerData@@0@Z
+// FUNCTION: SHH 0x104ea3c0 ??$Destroy@PAUTCinematicTriggerData@@@opt@@YAXPAUTCinematicTriggerData@@0@Z // FUNCTION: SHH360 0x82512678
 template void opt::Destroy<TCinematicTriggerData*>(TCinematicTriggerData*, TCinematicTriggerData*);
-// FUNCTION: SHH 0x104eb430 ?SetLength@?$TArray@UTCinematicTriggerData@@@@QAEXHABUTCinematicTriggerData@@@Z
+// FUNCTION: SHH 0x104eb430 ?SetLength@?$TArray@UTCinematicTriggerData@@@@QAEXHABUTCinematicTriggerData@@@Z // FUNCTION: SHH360 0x82515110
 template void TArray<TCinematicTriggerData>::SetLength(int, TCinematicTriggerData const&);
-// FUNCTION: SHH 0x104eb570 ?Add@?$TArray@UTCinematicTriggerData@@@@QAEHABUTCinematicTriggerData@@@Z
+// FUNCTION: SHH 0x104eb570 ?Add@?$TArray@UTCinematicTriggerData@@@@QAEHABUTCinematicTriggerData@@@Z // FUNCTION: SHH360 0x825151b8
 template int TArray<TCinematicTriggerData>::Add(TCinematicTriggerData const&);
-// FUNCTION: SHH 0x104eb7a0 ?Remove@?$TArray@UTCinematicTriggerData@@@@QAE_NH@Z
+// FUNCTION: SHH 0x104eb7a0 ?Remove@?$TArray@UTCinematicTriggerData@@@@QAE_NH@Z // FUNCTION: SHH360 0x82514bd0
 template bool TArray<TCinematicTriggerData>::Remove(int);
-// FUNCTION: SHH 0x104eb960 ?Erase@?$TArray@UTCinematicTriggerData@@@@QAEXPAUTCinematicTriggerData@@0@Z
+// FUNCTION: SHH 0x104eb960 ?Erase@?$TArray@UTCinematicTriggerData@@@@QAEXPAUTCinematicTriggerData@@0@Z // FUNCTION: SHH360 0x82513880
 template void TArray<TCinematicTriggerData>::Erase(TCinematicTriggerData*, TCinematicTriggerData*);
-// FUNCTION: SHH 0x104eba50 ?Expand@?$TArray@UTCinematicTriggerData@@@@AAEXH@Z
+// FUNCTION: SHH 0x104eba50 ?Expand@?$TArray@UTCinematicTriggerData@@@@AAEXH@Z // STUB: SHH360 0x82515068
 template void TArray<TCinematicTriggerData>::Expand(int);
-// FUNCTION: SHH 0x104ebaf0 ?MoveToNewBuffer@?$TArray@UTCinematicTriggerData@@@@AAEXXZ
+// FUNCTION: SHH 0x104ebaf0 ?MoveToNewBuffer@?$TArray@UTCinematicTriggerData@@@@AAEXXZ // FUNCTION: SHH360 0x82514ec0
 template void TArray<TCinematicTriggerData>::MoveToNewBuffer();
-// FUNCTION: SHH 0x104ebb70 ?SetAllocLength@?$TArray@UTCinematicTriggerData@@@@QAEXH@Z
+// FUNCTION: SHH 0x104ebb70 ?SetAllocLength@?$TArray@UTCinematicTriggerData@@@@QAEXH@Z // FUNCTION: SHH360 0x82514f50
 template void TArray<TCinematicTriggerData>::SetAllocLength(int);
-// FUNCTION: SHH 0x104ebce0 ?Allocate@?$TArray@UTCinematicTriggerData@@@@CAPAUTCinematicTriggerData@@H@Z
+// FUNCTION: SHH 0x104ebce0 ?Allocate@?$TArray@UTCinematicTriggerData@@@@CAPAUTCinematicTriggerData@@H@Z // FUNCTION: SHH360 0x8250e008
 template TCinematicTriggerData* TArray<TCinematicTriggerData>::Allocate(int);
-// FUNCTION: SHH 0x104ea290 ??_G?$TArray@UTCinematicTriggerData@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x104ea290 ??_G?$TArray@UTCinematicTriggerData@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82513330
 
-// FUNCTION: SHH 0x104ea7b0 ??1?$TProperty_GroupList@UTCinematicTriggerData@@@@UAE@XZ
+// FUNCTION: SHH 0x104ea7b0 ??1?$TProperty_GroupList@UTCinematicTriggerData@@@@UAE@XZ // FUNCTION: SHH360 0x825126a8
 template TProperty_GroupList<TCinematicTriggerData>::~TProperty_GroupList();
-// FUNCTION: SHH 0x104ea840 ?GetTypeInfo@?$TProperty_GroupList@UTCinematicTriggerData@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x104ea840 ?GetTypeInfo@?$TProperty_GroupList@UTCinematicTriggerData@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x825128e8
 template TTypeInfoPrim TProperty_GroupList<TCinematicTriggerData>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x104ea870 ?IsTypeOf@?$TProperty_GroupList@UTCinematicTriggerData@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x104ea870 ?IsTypeOf@?$TProperty_GroupList@UTCinematicTriggerData@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82512920
 template bool TProperty_GroupList<TCinematicTriggerData>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x104ea8f0 ?GetParentTypeInfo@?$TProperty_GroupList@UTCinematicTriggerData@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x104ea8f0 ?GetParentTypeInfo@?$TProperty_GroupList@UTCinematicTriggerData@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x825128b0
 template TTypeInfoPrim TProperty_GroupList<TCinematicTriggerData>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x104ea920 ?GetTypeName@?$TProperty_GroupList@UTCinematicTriggerData@@@@UAEPBDXZ
+// FUNCTION: SHH 0x104ea920 ?GetTypeName@?$TProperty_GroupList@UTCinematicTriggerData@@@@UAEPBDXZ // FUNCTION: SHH360 0x82512740
 template char const* TProperty_GroupList<TCinematicTriggerData>::GetTypeName();
-// FUNCTION: SHH 0x104ea940 ?NewProperty@?$TProperty_GroupList@UTCinematicTriggerData@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x104ea940 ?NewProperty@?$TProperty_GroupList@UTCinematicTriggerData@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x825129b0
 template TProperty* TProperty_GroupList<TCinematicTriggerData>::NewProperty()const ;
-// FUNCTION: SHH 0x104eaa20 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTCinematicTriggerData@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x104eaa20 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTCinematicTriggerData@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x82512750
 template void* TProperty_GroupList<TCinematicTriggerData>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x104eaa50 ?GetValue@?$TProperty_GroupList@UTCinematicTriggerData@@@@UBEPAUTCinematicTriggerData@@QAXF@Z
+// FUNCTION: SHH 0x104eaa50 ?GetValue@?$TProperty_GroupList@UTCinematicTriggerData@@@@UBEPAUTCinematicTriggerData@@QAXF@Z // FUNCTION: SHH360 0x82512760
 template TCinematicTriggerData* TProperty_GroupList<TCinematicTriggerData>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x104eaaf0 ?SetValue@?$TProperty_GroupList@UTCinematicTriggerData@@@@UAEXPAXABQAUTCinematicTriggerData@@F@Z
+// FUNCTION: SHH 0x104eaaf0 ?SetValue@?$TProperty_GroupList@UTCinematicTriggerData@@@@UAEXPAXABQAUTCinematicTriggerData@@F@Z // FUNCTION: SHH360 0x82514b40
 template void TProperty_GroupList<TCinematicTriggerData>::SetValue(void*, TCinematicTriggerData* const&, short);
-// FUNCTION: SHH 0x104eabf0 ?SerializeList@?$TProperty_GroupList@UTCinematicTriggerData@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x104eabf0 ?SerializeList@?$TProperty_GroupList@UTCinematicTriggerData@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x82515498
 template void TProperty_GroupList<TCinematicTriggerData>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x104ead40 ?SerializeItem@?$TProperty_GroupList@UTCinematicTriggerData@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x104ead40 ?SerializeItem@?$TProperty_GroupList@UTCinematicTriggerData@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x825127f8
 template void TProperty_GroupList<TCinematicTriggerData>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x104eada0 ?ConstrainItem@?$TProperty_GroupList@UTCinematicTriggerData@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x104eada0 ?ConstrainItem@?$TProperty_GroupList@UTCinematicTriggerData@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x82512868
 template void TProperty_GroupList<TCinematicTriggerData>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x104eade0 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x104eade0 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82513410
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<TCinematicTriggerData>, TCinematicTriggerData, TProperty_GroupInterface, TCinematicTriggerData*>::NewProperty()const ;
-// FUNCTION: SHH 0x104eae90 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x104eae90 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z // FUNCTION: SHH360 0x82515598
 template int TPropertyTemplateBase<TProperty_GroupList<TCinematicTriggerData>, TCinematicTriggerData, TProperty_GroupInterface, TCinematicTriggerData*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x104eaf60 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x104eaf60 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z // FUNCTION: SHH360 0x82514de0
 template void TPropertyTemplateBase<TProperty_GroupList<TCinematicTriggerData>, TCinematicTriggerData, TProperty_GroupInterface, TCinematicTriggerData*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x104eafa0 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z
+// FUNCTION: SHH 0x104eafa0 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z // FUNCTION: SHH360 0x825104b8
 template int TPropertyTemplateBase<TProperty_GroupList<TCinematicTriggerData>, TCinematicTriggerData, TProperty_GroupInterface, TCinematicTriggerData*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x104eafe0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x104eafe0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x825104e8
 template void TPropertyTemplateBase<TProperty_GroupList<TCinematicTriggerData>, TCinematicTriggerData, TProperty_GroupInterface, TCinematicTriggerData*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x104eb040 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x104eb040 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82510548
 template void TPropertyTemplateBase<TProperty_GroupList<TCinematicTriggerData>, TCinematicTriggerData, TProperty_GroupInterface, TCinematicTriggerData*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x104eb0c0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x104eb0c0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82510580
 template void TPropertyTemplateBase<TProperty_GroupList<TCinematicTriggerData>, TCinematicTriggerData, TProperty_GroupInterface, TCinematicTriggerData*>::Constrain(void*, short);
-// FUNCTION: SHH 0x104eb170 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTCinematicTriggerData@@@@QAX@Z
+// FUNCTION: SHH 0x104eb170 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTCinematicTriggerData@@@@QAX@Z // STUB: SHH360 0x82510620
 template TArray<TCinematicTriggerData>& TPropertyTemplateBase<TProperty_GroupList<TCinematicTriggerData>, TCinematicTriggerData, TProperty_GroupInterface, TCinematicTriggerData*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x104eb1d0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTCinematicTriggerData@@QAXF@Z
+// FUNCTION: SHH 0x104eb1d0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTCinematicTriggerData@@QAXF@Z // STUB: SHH360 0x825106a0
 template TCinematicTriggerData& TPropertyTemplateBase<TProperty_GroupList<TCinematicTriggerData>, TCinematicTriggerData, TProperty_GroupInterface, TCinematicTriggerData*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x104eb290 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x104eb290 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x825107c8
 template bool TPropertyTemplateBase<TProperty_GroupList<TCinematicTriggerData>, TCinematicTriggerData, TProperty_GroupInterface, TCinematicTriggerData*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x104eb810 ??$rtti_cast@U?$TProperty_GroupList@UTCinematicTriggerData@@@@@@YAPAU?$TProperty_GroupList@UTCinematicTriggerData@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x104eb810 ??$rtti_cast@U?$TProperty_GroupList@UTCinematicTriggerData@@@@@@YAPAU?$TProperty_GroupList@UTCinematicTriggerData@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82510758
 template TProperty_GroupList<TCinematicTriggerData>* rtti_cast<TProperty_GroupList<TCinematicTriggerData> >(TRTTI*);
 
-// FUNCTION: SHH 0x104e7870 ?GetTypeInfo@ITrigger@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x104e78a0 ?GetParentTypeInfo@ITrigger@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x104e78d0 ?GetTypeName@ITrigger@@UAEPBDXZ
-// FUNCTION: SHH 0x104e78f0 ?IsEditorType@ITrigger@@UBE_NXZ
-// FUNCTION: SHH 0x104e7900 ??_EITrigger@@UAEPAXI@Z
-// FUNCTION: SHH 0x104e7940 ??1TTriggerGroup@@QAE@XZ
-// FUNCTION: SHH 0x104e7960 ??4TTriggerGroup@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x104e7ac0 ?GetTypeInfo@ITriggerBound@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x104e7af0 ?GetParentTypeInfo@ITriggerBound@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x104e7b20 ?GetTypeName@ITriggerBound@@UAEPBDXZ
-// FUNCTION: SHH 0x104e7b40 ?IsEditorType@ITriggerBound@@UBE_NXZ
-// FUNCTION: SHH 0x104e7b50 ??_GITriggerBound@@UAEPAXI@Z
-// FUNCTION: SHH 0x104e9730 ?GetTypeInfo@ITriggerVisible@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x104e9760 ?IsTypeOf@ITriggerVisible@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x104e9800 ?GetParentTypeInfo@ITriggerVisible@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x104e9830 ?GetTypeName@ITriggerVisible@@UAEPBDXZ
-// FUNCTION: SHH 0x104e9850 ?IsEditorType@ITriggerVisible@@UBE_NXZ
-// FUNCTION: SHH 0x104e9860 ??_GITriggerVisible@@UAEPAXI@Z
-// FUNCTION: SHH 0x104e98a0 ?GetTypeInfo@ITriggerAnimChanger@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x104e98d0 ?IsTypeOf@ITriggerAnimChanger@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x104e9970 ?GetParentTypeInfo@ITriggerAnimChanger@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x104e99a0 ?GetTypeName@ITriggerAnimChanger@@UAEPBDXZ
-// FUNCTION: SHH 0x104e99c0 ?IsEditorType@ITriggerAnimChanger@@UBE_NXZ
-// FUNCTION: SHH 0x104e99d0 ??_GITriggerAnimChanger@@UAEPAXI@Z
-// FUNCTION: SHH 0x104e9a10 ?GetTypeInfo@IFilterCounter@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x104e9a40 ?IsTypeOf@IFilterCounter@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x104e9ae0 ?GetParentTypeInfo@IFilterCounter@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x104e9b10 ?GetTypeName@IFilterCounter@@UAEPBDXZ
-// FUNCTION: SHH 0x104e9b30 ?IsEditorType@IFilterCounter@@UBE_NXZ
-// FUNCTION: SHH 0x104e9b40 ??_GIFilterCounter@@UAEPAXI@Z
-// FUNCTION: SHH 0x104e9b80 ?GetTypeInfo@ITriggerMessage@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x104e9bb0 ?IsTypeOf@ITriggerMessage@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x104e9c50 ?GetParentTypeInfo@ITriggerMessage@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x104e9c80 ?GetTypeName@ITriggerMessage@@UAEPBDXZ
-// FUNCTION: SHH 0x104e9ca0 ?IsEditorType@ITriggerMessage@@UBE_NXZ
-// FUNCTION: SHH 0x104e9cb0 ??_EITriggerMessage@@UAEPAXI@Z
-// FUNCTION: SHH 0x104e9d30 ?GetTypeInfo@ITriggerCinematics@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x104e9d60 ?IsTypeOf@ITriggerCinematics@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x104e9df0 ?GetParentTypeInfo@ITriggerCinematics@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x104e9e20 ?GetTypeName@ITriggerCinematics@@UAEPBDXZ
-// FUNCTION: SHH 0x104e9e40 ?IsEditorType@ITriggerCinematics@@UBE_NXZ
-// FUNCTION: SHH 0x104e9e50 ??_EITriggerCinematics@@UAEPAXI@Z
-// FUNCTION: SHH 0x104e9e90 ?GetTypeInfo@IInventoryTrigger@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x104e9ec0 ?IsTypeOf@IInventoryTrigger@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x104e9f60 ?GetParentTypeInfo@IInventoryTrigger@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x104e9f90 ?GetTypeName@IInventoryTrigger@@UAEPBDXZ
-// FUNCTION: SHH 0x104e9fb0 ?IsEditorType@IInventoryTrigger@@UBE_NXZ
-// FUNCTION: SHH 0x104e9fc0 ??_GIInventoryTrigger@@UAEPAXI@Z
+// FUNCTION: SHH 0x104e7870 ?GetTypeInfo@ITrigger@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8250fd70
+// FUNCTION: SHH 0x104e78a0 ?GetParentTypeInfo@ITrigger@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8250fda8
+// FUNCTION: SHH 0x104e78d0 ?GetTypeName@ITrigger@@UAEPBDXZ // FUNCTION: SHH360 0x8250fd58
+// FUNCTION: SHH 0x104e78f0 ?IsEditorType@ITrigger@@UBE_NXZ // FUNCTION: SHH360 0x8250fd68
+// FUNCTION: SHH 0x104e7900 ??_EITrigger@@UAEPAXI@Z // FUNCTION: SHH360 0x82510a58
+// FUNCTION: SHH 0x104e7940 ??1TTriggerGroup@@QAE@XZ // FUNCTION: SHH360 0x8250fcf8
+// FUNCTION: SHH 0x104e7960 ??4TTriggerGroup@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82513bf0
+// FUNCTION: SHH 0x104e7ac0 ?GetTypeInfo@ITriggerBound@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8250fe60
+// FUNCTION: SHH 0x104e7af0 ?GetParentTypeInfo@ITriggerBound@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8250fe98
+// FUNCTION: SHH 0x104e7b20 ?GetTypeName@ITriggerBound@@UAEPBDXZ // FUNCTION: SHH360 0x8250fe48
+// FUNCTION: SHH 0x104e7b40 ?IsEditorType@ITriggerBound@@UBE_NXZ // FUNCTION: SHH360 0x8250fe58
+// FUNCTION: SHH 0x104e7b50 ??_GITriggerBound@@UAEPAXI@Z // FUNCTION: SHH360 0x82510d60
+// FUNCTION: SHH 0x104e9730 ?GetTypeInfo@ITriggerVisible@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82510f68
+// FUNCTION: SHH 0x104e9760 ?IsTypeOf@ITriggerVisible@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82510fa0
+// FUNCTION: SHH 0x104e9800 ?GetParentTypeInfo@ITriggerVisible@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82511030
+// FUNCTION: SHH 0x104e9830 ?GetTypeName@ITriggerVisible@@UAEPBDXZ // FUNCTION: SHH360 0x82510f50
+// FUNCTION: SHH 0x104e9850 ?IsEditorType@ITriggerVisible@@UBE_NXZ // FUNCTION: SHH360 0x82510f60
+// FUNCTION: SHH 0x104e9860 ??_GITriggerVisible@@UAEPAXI@Z // FUNCTION: SHH360 0x82511068
+// FUNCTION: SHH 0x104e98a0 ?GetTypeInfo@ITriggerAnimChanger@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8250ffa8
+// FUNCTION: SHH 0x104e98d0 ?IsTypeOf@ITriggerAnimChanger@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8250ffe0
+// FUNCTION: SHH 0x104e9970 ?GetParentTypeInfo@ITriggerAnimChanger@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82510070
+// FUNCTION: SHH 0x104e99a0 ?GetTypeName@ITriggerAnimChanger@@UAEPBDXZ // FUNCTION: SHH360 0x8250ff90
+// FUNCTION: SHH 0x104e99c0 ?IsEditorType@ITriggerAnimChanger@@UBE_NXZ // FUNCTION: SHH360 0x8250ffa0
+// FUNCTION: SHH 0x104e99d0 ??_GITriggerAnimChanger@@UAEPAXI@Z // FUNCTION: SHH360 0x825117a8
+// FUNCTION: SHH 0x104e9a10 ?GetTypeInfo@IFilterCounter@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82510128
+// FUNCTION: SHH 0x104e9a40 ?IsTypeOf@IFilterCounter@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82510160
+// FUNCTION: SHH 0x104e9ae0 ?GetParentTypeInfo@IFilterCounter@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x825101f0
+// FUNCTION: SHH 0x104e9b10 ?GetTypeName@IFilterCounter@@UAEPBDXZ // FUNCTION: SHH360 0x82510110
+// FUNCTION: SHH 0x104e9b30 ?IsEditorType@IFilterCounter@@UBE_NXZ // FUNCTION: SHH360 0x82510120
+// FUNCTION: SHH 0x104e9b40 ??_GIFilterCounter@@UAEPAXI@Z // FUNCTION: SHH360 0x825118d8
+// FUNCTION: SHH 0x104e9b80 ?GetTypeInfo@ITriggerMessage@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82511bf8
+// FUNCTION: SHH 0x104e9bb0 ?IsTypeOf@ITriggerMessage@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82511c30
+// FUNCTION: SHH 0x104e9c50 ?GetParentTypeInfo@ITriggerMessage@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82511cc0
+// FUNCTION: SHH 0x104e9c80 ?GetTypeName@ITriggerMessage@@UAEPBDXZ // FUNCTION: SHH360 0x82511be0
+// FUNCTION: SHH 0x104e9ca0 ?IsEditorType@ITriggerMessage@@UBE_NXZ // FUNCTION: SHH360 0x82511bf0
+// FUNCTION: SHH 0x104e9cb0 ??_EITriggerMessage@@UAEPAXI@Z // FUNCTION: SHH360 0x82511cf8
+// FUNCTION: SHH 0x104e9d30 ?GetTypeInfo@ITriggerCinematics@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82513518
+// FUNCTION: SHH 0x104e9d60 ?IsTypeOf@ITriggerCinematics@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82513550
+// FUNCTION: SHH 0x104e9df0 ?GetParentTypeInfo@ITriggerCinematics@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x825135e0
+// FUNCTION: SHH 0x104e9e20 ?GetTypeName@ITriggerCinematics@@UAEPBDXZ // FUNCTION: SHH360 0x82513500
+// FUNCTION: SHH 0x104e9e40 ?IsEditorType@ITriggerCinematics@@UBE_NXZ // FUNCTION: SHH360 0x82513510
+// FUNCTION: SHH 0x104e9e50 ??_EITriggerCinematics@@UAEPAXI@Z // FUNCTION: SHH360 0x82514a70
+// FUNCTION: SHH 0x104e9e90 ?GetTypeInfo@IInventoryTrigger@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82511de0
+// FUNCTION: SHH 0x104e9ec0 ?IsTypeOf@IInventoryTrigger@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82511e18
+// FUNCTION: SHH 0x104e9f60 ?GetParentTypeInfo@IInventoryTrigger@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82511ea8
+// FUNCTION: SHH 0x104e9f90 ?GetTypeName@IInventoryTrigger@@UAEPBDXZ // FUNCTION: SHH360 0x82511dc8
+// FUNCTION: SHH 0x104e9fb0 ?IsEditorType@IInventoryTrigger@@UBE_NXZ // FUNCTION: SHH360 0x82511dd8
+// FUNCTION: SHH 0x104e9fc0 ??_GIInventoryTrigger@@UAEPAXI@Z // FUNCTION: SHH360 0x82511ee0
 // FUNCTION: SHH 0x104ec5e0 ?GetTypeInfo@ITriggerMulti@@UBE?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH 0x104ec610 ?IsTypeOf@ITriggerMulti@@UBE_NUTTypeInfoPrim@@@Z
 // FUNCTION: SHH 0x104ec6b0 ?GetParentTypeInfo@ITriggerMulti@@UBE?AUTTypeInfoPrim@@XZ
@@ -2094,70 +2094,70 @@ template TProperty_GroupList<TCinematicTriggerData>* rtti_cast<TProperty_GroupLi
 // FUNCTION: SHH 0x104ec700 ?IsEditorType@ITriggerMulti@@UBE_NXZ
 // FUNCTION: SHH 0x104ec710 ??_GITriggerMulti@@UAEPAXI@Z
 
-// FUNCTION: SHH 0x104ec280 ?CreateInstance@?$TScriptDefTemplate@UITriggerMulti@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x104ec280 ?CreateInstance@?$TScriptDefTemplate@UITriggerMulti@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8250d220
 template IInstance* TScriptDefTemplate<ITriggerMulti>::CreateInstance();
-// FUNCTION: SHH 0x104ec400 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerMulti@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x104ec400 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerMulti@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8250e988
 template TTypeInfoPrim TScriptDefTemplate<ITriggerMulti>::GetTypeInfo();
-// FUNCTION: SHH 0x104ec430 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerMulti@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x104ec430 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerMulti@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82513100
 template IInstance* TScriptDefTemplate<ITriggerMulti>::CreateDefaultInstance();
-// FUNCTION: SHH 0x104ecb50 ?CreateInstance@?$TScriptDefTemplate@UITriggerVisible@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x104ecb50 ?CreateInstance@?$TScriptDefTemplate@UITriggerVisible@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8250d470
 template IInstance* TScriptDefTemplate<ITriggerVisible>::CreateInstance();
-// FUNCTION: SHH 0x104eccd0 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerVisible@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x104eccd0 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerVisible@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8250e9f8
 template TTypeInfoPrim TScriptDefTemplate<ITriggerVisible>::GetTypeInfo();
-// FUNCTION: SHH 0x104ecd00 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerVisible@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x104ecd00 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerVisible@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82512160
 template IInstance* TScriptDefTemplate<ITriggerVisible>::CreateDefaultInstance();
-// FUNCTION: SHH 0x104ecef0 ?CreateInstance@?$TScriptDefTemplate@UITriggerAnimChanger@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x104ecef0 ?CreateInstance@?$TScriptDefTemplate@UITriggerAnimChanger@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8250d5a0
 template IInstance* TScriptDefTemplate<ITriggerAnimChanger>::CreateInstance();
-// FUNCTION: SHH 0x104ed070 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerAnimChanger@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x104ed070 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerAnimChanger@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8250ea30
 template TTypeInfoPrim TScriptDefTemplate<ITriggerAnimChanger>::GetTypeInfo();
-// FUNCTION: SHH 0x104ed0a0 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerAnimChanger@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x104ed0a0 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerAnimChanger@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82512258
 template IInstance* TScriptDefTemplate<ITriggerAnimChanger>::CreateDefaultInstance();
-// FUNCTION: SHH 0x104ed290 ?CreateInstance@?$TScriptDefTemplate@UIFilterCounter@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x104ed290 ?CreateInstance@?$TScriptDefTemplate@UIFilterCounter@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8250d6d0
 template IInstance* TScriptDefTemplate<IFilterCounter>::CreateInstance();
-// FUNCTION: SHH 0x104ed410 ?GetTypeInfo@?$TScriptDefTemplate@UIFilterCounter@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x104ed410 ?GetTypeInfo@?$TScriptDefTemplate@UIFilterCounter@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8250ea68
 template TTypeInfoPrim TScriptDefTemplate<IFilterCounter>::GetTypeInfo();
-// FUNCTION: SHH 0x104ed440 ?CreateDefaultInstance@?$TScriptDefTemplate@UIFilterCounter@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x104ed440 ?CreateDefaultInstance@?$TScriptDefTemplate@UIFilterCounter@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82512350
 template IInstance* TScriptDefTemplate<IFilterCounter>::CreateDefaultInstance();
-// FUNCTION: SHH 0x104ed630 ?CreateInstance@?$TScriptDefTemplate@UITriggerMessage@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x104ed630 ?CreateInstance@?$TScriptDefTemplate@UITriggerMessage@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8250d800
 template IInstance* TScriptDefTemplate<ITriggerMessage>::CreateInstance();
-// FUNCTION: SHH 0x104ed7b0 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerMessage@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x104ed7b0 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerMessage@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8250eaa0
 template TTypeInfoPrim TScriptDefTemplate<ITriggerMessage>::GetTypeInfo();
-// FUNCTION: SHH 0x104ed7e0 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerMessage@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x104ed7e0 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerMessage@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82512448
 template IInstance* TScriptDefTemplate<ITriggerMessage>::CreateDefaultInstance();
-// FUNCTION: SHH 0x104ed9d0 ?CreateInstance@?$TScriptDefTemplate@UITriggerCinematics@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x104ed9d0 ?CreateInstance@?$TScriptDefTemplate@UITriggerCinematics@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8250d930
 template IInstance* TScriptDefTemplate<ITriggerCinematics>::CreateInstance();
-// FUNCTION: SHH 0x104edb50 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerCinematics@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x104edb50 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerCinematics@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8250ead8
 template TTypeInfoPrim TScriptDefTemplate<ITriggerCinematics>::GetTypeInfo();
-// FUNCTION: SHH 0x104edb80 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerCinematics@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x104edb80 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerCinematics@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82513660
 template IInstance* TScriptDefTemplate<ITriggerCinematics>::CreateDefaultInstance();
-// FUNCTION: SHH 0x104edd70 ?CreateInstance@?$TScriptDefTemplate@UIInventoryTrigger@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x104edd70 ?CreateInstance@?$TScriptDefTemplate@UIInventoryTrigger@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8250da60
 template IInstance* TScriptDefTemplate<IInventoryTrigger>::CreateInstance();
-// FUNCTION: SHH 0x104edef0 ?GetTypeInfo@?$TScriptDefTemplate@UIInventoryTrigger@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x104edef0 ?GetTypeInfo@?$TScriptDefTemplate@UIInventoryTrigger@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8250eb10
 template TTypeInfoPrim TScriptDefTemplate<IInventoryTrigger>::GetTypeInfo();
-// FUNCTION: SHH 0x104edf20 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInventoryTrigger@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x104edf20 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInventoryTrigger@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82512560
 template IInstance* TScriptDefTemplate<IInventoryTrigger>::CreateDefaultInstance();
-// FUNCTION: SHH 0x104eb310 ??_G?$TProperty_GroupList@UTCinematicTriggerData@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x104eb310 ??_G?$TProperty_GroupList@UTCinematicTriggerData@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82512a20
 
-// FUNCTION: SHH 0x104ea7d0 ??1TCinematicTriggerData@@QAE@XZ
-// FUNCTION: SHH 0x104eb350 ??4TCinematicTriggerData@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x104eb880 ??0TCinematicTriggerData@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x104ea7d0 ??1TCinematicTriggerData@@QAE@XZ // FUNCTION: SHH360 0x8250fbe8
+// FUNCTION: SHH 0x104eb350 ??4TCinematicTriggerData@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82513760
+// FUNCTION: SHH 0x104eb880 ??0TCinematicTriggerData@@QAE@ABU0@@Z // FUNCTION: SHH360 0x825137e0
 
-// FUNCTION: SHH 0x104ec230 ??_G?$TScriptDefTemplate@UITrigger@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x104ec760 ??_G?$TScriptDefTemplate@UITriggerMulti@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x104ecb00 ??_G?$TScriptDefTemplate@UITriggerBound@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x104ecea0 ??_E?$TScriptDefTemplate@UITriggerVisible@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x104ed240 ??_G?$TScriptDefTemplate@UITriggerAnimChanger@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x104ed5e0 ??_G?$TScriptDefTemplate@UIFilterCounter@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x104ed980 ??_E?$TScriptDefTemplate@UITriggerMessage@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x104edd20 ??_G?$TScriptDefTemplate@UITriggerCinematics@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x104ee0c0 ??_E?$TScriptDefTemplate@UIInventoryTrigger@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x104ec230 ??_G?$TScriptDefTemplate@UITrigger@@@@UAEPAXI@Z // STUB: SHH360 0x8250db38
+// FUNCTION: SHH 0x104ec760 ??_G?$TScriptDefTemplate@UITriggerMulti@@@@UAEPAXI@Z // STUB: SHH360 0x8250db88
+// FUNCTION: SHH 0x104ecb00 ??_G?$TScriptDefTemplate@UITriggerBound@@@@UAEPAXI@Z // STUB: SHH360 0x8250dbd8
+// FUNCTION: SHH 0x104ecea0 ??_E?$TScriptDefTemplate@UITriggerVisible@@@@UAEPAXI@Z // STUB: SHH360 0x8250dc28
+// FUNCTION: SHH 0x104ed240 ??_G?$TScriptDefTemplate@UITriggerAnimChanger@@@@UAEPAXI@Z // STUB: SHH360 0x8250dc78
+// FUNCTION: SHH 0x104ed5e0 ??_G?$TScriptDefTemplate@UIFilterCounter@@@@UAEPAXI@Z // STUB: SHH360 0x8250dcc8
+// FUNCTION: SHH 0x104ed980 ??_E?$TScriptDefTemplate@UITriggerMessage@@@@UAEPAXI@Z // STUB: SHH360 0x8250dd18
+// FUNCTION: SHH 0x104edd20 ??_G?$TScriptDefTemplate@UITriggerCinematics@@@@UAEPAXI@Z // STUB: SHH360 0x8250dd68
+// FUNCTION: SHH 0x104ee0c0 ??_E?$TScriptDefTemplate@UIInventoryTrigger@@@@UAEPAXI@Z // STUB: SHH360 0x8250ddb8
 
-// FUNCTION: SHH 0x104ea470 ??$Prop_AddGrpList__@UTCinematicTriggerData@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTCinematicTriggerData@@@@FG0H@Z
+// FUNCTION: SHH 0x104ea470 ??$Prop_AddGrpList__@UTCinematicTriggerData@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTCinematicTriggerData@@@@FG0H@Z // STUB: SHH360 0x82515290
 template TProperty* TPropertySystem::Prop_AddGrpList__<TCinematicTriggerData, TScriptDef>(const char*, TArray<TCinematicTriggerData>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x104eb3f0 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z
+// FUNCTION: SHH 0x104eb3f0 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCinematicTriggerData@@@@UTCinematicTriggerData@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x82510878
 
-// FUNCTION: SHH 0x104ebd30 ??$UninitializedCopy@PAUTCinematicTriggerData@@PAU1@@opt@@YAXPAUTCinematicTriggerData@@00@Z
-// FUNCTION: SHH 0x104ebdf0 ??$MoveOpt@PAUTCinematicTriggerData@@PAU1@@detail@opt@@YAXPAUTCinematicTriggerData@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x104ebd30 ??$UninitializedCopy@PAUTCinematicTriggerData@@PAU1@@opt@@YAXPAUTCinematicTriggerData@@00@Z // FUNCTION: SHH360 0x82514e40
+// FUNCTION: SHH 0x104ebdf0 ??$MoveOpt@PAUTCinematicTriggerData@@PAU1@@detail@opt@@YAXPAUTCinematicTriggerData@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82514c80
 
 // FUNCTION: SHH 0x104e96f0 ??_GTInstRenderDataTriggerBoundHandler@@UAEPAXI@Z
 inline TInstRenderDataTriggerBoundHandler::TInstRenderDataTriggerBoundHandler(ITriggerBound* pTriggerBound) // FUNCTION: SHH 0x104e7b90

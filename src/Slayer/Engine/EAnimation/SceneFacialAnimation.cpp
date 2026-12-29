@@ -8,7 +8,7 @@ enum { FACIAL_ANIMATION_GROUP_MAX = 5 };
 
 
 
-TFacialAnimation::TFacialAnimation() : m_DoesCurrentAnimationHaveFA(false), m_bAnimIsDirty(false) // FUNCTION: SHH 0x10fd2400
+TFacialAnimation::TFacialAnimation() : m_DoesCurrentAnimationHaveFA(false), m_bAnimIsDirty(false) // FUNCTION: SHH 0x10fd2400 // STUB: SHH360 0x822552e8
 {
 }
 
@@ -25,7 +25,7 @@ TFacialAnimation::TFacialAnimation() : m_DoesCurrentAnimationHaveFA(false), m_bA
 
 
 
-void TFacialAnimation::Set(unsigned int group, unsigned int frame, float interpTime, float duration, bool bIsViseme) // FUNCTION: SHH 0x10fd2440
+void TFacialAnimation::Set(unsigned int group, unsigned int frame, float interpTime, float duration, bool bIsViseme) // FUNCTION: SHH 0x10fd2440 // FUNCTION: SHH360 0x82255448
 {
 	ASSERT(group < FACIAL_ANIMATION_GROUP_MAX && group >= 0);
 	m_group[group].Set(frame, interpTime, duration, bIsViseme);
@@ -48,7 +48,7 @@ void TFacialAnimation::Set(unsigned int group, unsigned int frame, float interpT
 
 
 
-void TFacialAnimation::SetVisemePlaying(unsigned int group, bool playing) // FUNCTION: SHH 0x10fd24b0
+void TFacialAnimation::SetVisemePlaying(unsigned int group, bool playing) // FUNCTION: SHH 0x10fd24b0 // FUNCTION: SHH360 0x822554c8
 {
 	ASSERT(group < FACIAL_ANIMATION_GROUP_MAX && group >= 0);
 	m_group[group].SetVisemePlaying(playing);
@@ -57,7 +57,7 @@ void TFacialAnimation::SetVisemePlaying(unsigned int group, bool playing) // FUN
 
 
 
-void TFacialAnimation::SetAEToFAEInterp(unsigned int group, float interp, float time) // FUNCTION: SHH 0x10fd2500
+void TFacialAnimation::SetAEToFAEInterp(unsigned int group, float interp, float time) // FUNCTION: SHH 0x10fd2500 // FUNCTION: SHH360 0x82255518
 {
 	ASSERT(group < FACIAL_ANIMATION_GROUP_MAX && group >= 0);
 	m_group[group].SetAEtoAEFInterp(interp, time);
@@ -65,25 +65,25 @@ void TFacialAnimation::SetAEToFAEInterp(unsigned int group, float interp, float 
 
 
 
-float TFacialAnimation::GetAEToFAEInterp(unsigned int group) // FUNCTION: SHH 0x10fd2560
+float TFacialAnimation::GetAEToFAEInterp(unsigned int group) // FUNCTION: SHH 0x10fd2560 // FUNCTION: SHH360 0x822555c0
 {
 	ASSERT(group < FACIAL_ANIMATION_GROUP_MAX && group >= 0);
 	return m_group[group].GetAEtoFAEInterp();
 }
 
-void TFacialAnimation::SetAEToFAEInterp(float interp, float time) // FUNCTION: SHH 0x10fd25c0
+void TFacialAnimation::SetAEToFAEInterp(float interp, float time) // FUNCTION: SHH 0x10fd25c0 // FUNCTION: SHH360 0x82255620
 {
 	for (unsigned int group = 0; group < FACIAL_ANIMATION_GROUP_MAX; ++group)
 		m_group[group].SetAEtoAEFInterp(interp, time);
 }
 
-void TFacialAnimation::Tick(float elapsed) // FUNCTION: SHH 0x10fd2610
+void TFacialAnimation::Tick(float elapsed) // FUNCTION: SHH 0x10fd2610 // FUNCTION: SHH360 0x822556f8
 {
 	for (unsigned int group = 0; group < FACIAL_ANIMATION_GROUP_MAX; ++group)
 		m_group[group].Tick(elapsed);
 }
 
-TFacialAnimationGroup::TFacialAnimationGroup() // FUNCTION: SHH 0x10fd2660
+TFacialAnimationGroup::TFacialAnimationGroup() // FUNCTION: SHH 0x10fd2660 // FUNCTION: SHH360 0x82255758
 	: m_currentAEtoFAEInterp(0.0f), m_oldAEtoFAEInterp(0.0f), m_desiredAEtoFAEInterp(0.0f),
 	  m_AEtoFAEInterp(0.0f), m_AEtoFAEInterpTime(0.0f), m_oldFrame(0), m_frame(0),
 	  m_oldInterp(0.0f), m_interp(0.0f), m_fOldMaxWeight(0.0f), m_bDecreaseOldInterp(false),
@@ -92,7 +92,7 @@ TFacialAnimationGroup::TFacialAnimationGroup() // FUNCTION: SHH 0x10fd2660
 {
 }
 
-void TFacialAnimationGroup::Set(unsigned int frame, float interpTime, float maxWeight, bool bIsViseme) // FUNCTION: SHH 0x10fd2770
+void TFacialAnimationGroup::Set(unsigned int frame, float interpTime, float maxWeight, bool bIsViseme) // FUNCTION: SHH 0x10fd2770 // FUNCTION: SHH360 0x82255800
 {
 	m_fOldMaxWeight = m_interp;
 	if (frame != m_frame)
@@ -118,7 +118,7 @@ void TFacialAnimationGroup::Set(unsigned int frame, float interpTime, float maxW
 	m_isDirty = true;
 }
 
-void TFacialAnimationGroup::SetAEtoAEFInterp(float interp, float time) // FUNCTION: SHH 0x10fd2870
+void TFacialAnimationGroup::SetAEtoAEFInterp(float interp, float time) // FUNCTION: SHH 0x10fd2870 // STUB: SHH360 0x82255890
 {
 	m_AEtoFAEInterpTime = time;
 	if (m_desiredAEtoFAEInterp != interp)
@@ -130,7 +130,7 @@ void TFacialAnimationGroup::SetAEtoAEFInterp(float interp, float time) // FUNCTI
 	}
 }
 
-void TFacialAnimationGroup::Tick(float elapsed) // FUNCTION: SHH 0x10fd28d0
+void TFacialAnimationGroup::Tick(float elapsed) // FUNCTION: SHH 0x10fd28d0 // STUB: SHH360 0x822558b8
 {
 	const float oldAEtoFAEInterp = m_AEtoFAEInterp;
 	const float oldInterp = m_interp;
@@ -208,7 +208,7 @@ void TFacialAnimationGroup::Tick(float elapsed) // FUNCTION: SHH 0x10fd28d0
 
 
 
-void TFacialAnimation::GetFrameDetails(unsigned int group, unsigned int* oldFrame, unsigned int* frame, float* oldInterp, float* interp) // FUNCTION: SHH 0x10fd2b50
+void TFacialAnimation::GetFrameDetails(unsigned int group, unsigned int* oldFrame, unsigned int* frame, float* oldInterp, float* interp) // FUNCTION: SHH 0x10fd2b50 // FUNCTION: SHH360 0x822559f8
 {
 	ASSERT(group < FACIAL_ANIMATION_GROUP_MAX && group >= 0);
 
@@ -217,11 +217,11 @@ void TFacialAnimation::GetFrameDetails(unsigned int group, unsigned int* oldFram
 	*oldInterp = m_group[group].GetOldInterp();
 	*interp = m_group[group].GetInterp();
 }
-float TFacialAnimation::GetOldMaxWeight(unsigned int group) // FUNCTION: SHH 0x10fd2c10
+float TFacialAnimation::GetOldMaxWeight(unsigned int group) // FUNCTION: SHH 0x10fd2c10 // FUNCTION: SHH360 0x82255a70
 {
 
 	ASSERT(group < FACIAL_ANIMATION_GROUP_MAX && group >= 0);
 	return m_group[group].GetOldMaxWeight();
 }
 
-// FUNCTION: SHH 0x10fd2eb0
+// FUNCTION: SHH 0x10fd2eb0 // FUNCTION: SHH360 0x82255ad0

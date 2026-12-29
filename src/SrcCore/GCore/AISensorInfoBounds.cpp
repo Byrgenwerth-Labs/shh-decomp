@@ -33,7 +33,7 @@
 
 
 
-bool TAISensorInfoBounds::UpdateSensor() // FUNCTION: SHH 0x10690fb0
+bool TAISensorInfoBounds::UpdateSensor() // FUNCTION: SHH 0x10690fb0 // FUNCTION: SHH360 0x826398b0
 {
 	static TArray<IObject*> dInfoBounds;
 	dInfoBounds.Reserve(8);

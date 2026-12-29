@@ -36,7 +36,7 @@ struct TRndVisualHintT_Debug : public TRndVisualHintP_Debug
 	TRndVisualHintT_Debug() { m_lifespan = RND_VISUALHINTLIFE_TEMPORARY; }
 	virtual ~TRndVisualHintT_Debug() {}
 	static void* operator new(size_t size) { return TRndStackPool::Push(size, RND_MEM_ALIGN_16); }
-	static void operator delete(void*) {} // FUNCTION: SHH 0x1115b360
+	static void operator delete(void*) {} // FUNCTION: SHH 0x1115b360 // FUNCTION: SHH360 0x82973a58
 };
 
 #endif

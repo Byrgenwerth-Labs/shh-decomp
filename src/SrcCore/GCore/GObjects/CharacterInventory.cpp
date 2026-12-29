@@ -25,17 +25,17 @@ TCharScript_Navigation::TRule_PutAwayTakeOutRule* FindPutAwayTakeOutRule(ICharac
 
 
 
-TCharacterInventory::TCharacterInventory(ICharacter* pCharacter) : m_pCharacter(pCharacter), m_bIsLoading(false) // FUNCTION: SHH 0x1050df30
+TCharacterInventory::TCharacterInventory(ICharacter* pCharacter) : m_pCharacter(pCharacter), m_bIsLoading(false) // FUNCTION: SHH 0x1050df30 // FUNCTION: SHH360 0x8252ecb8
 {
 	Clear();
 }
 
-TCharacterInventory::~TCharacterInventory() // FUNCTION: SHH 0x1050dfb0
+TCharacterInventory::~TCharacterInventory() // FUNCTION: SHH 0x1050dfb0 // FUNCTION: SHH360 0x8252ea28
 {
 }
 
 
-void TCharacterInventory::Clear() // FUNCTION: SHH 0x1050e010
+void TCharacterInventory::Clear() // FUNCTION: SHH 0x1050e010 // FUNCTION: SHH360 0x8252ea70
 {
 	m_dItems.Clear();
 	m_pHeldItem = 0;
@@ -54,7 +54,7 @@ void TCharacterInventory::Clear() // FUNCTION: SHH 0x1050e010
 	m_bIsLoading = false;
 }
 
-IPickup* TCharacterInventory::Find(TTypeInfoPrim nScriptID) // FUNCTION: SHH 0x1050e0b0
+IPickup* TCharacterInventory::Find(TTypeInfoPrim nScriptID) // FUNCTION: SHH 0x1050e0b0 // FUNCTION: SHH360 0x8252d228
 {
 	for (int i = 0; i < m_dItems.Length(); ++i)
 	{
@@ -66,7 +66,7 @@ IPickup* TCharacterInventory::Find(TTypeInfoPrim nScriptID) // FUNCTION: SHH 0x1
 
 
 
-IPickup* TCharacterInventory::Find(const int PickupID, const char* pMeshName) // FUNCTION: SHH 0x1050e140
+IPickup* TCharacterInventory::Find(const int PickupID, const char* pMeshName) // FUNCTION: SHH 0x1050e140 // FUNCTION: SHH360 0x8252d368
 {
 	for (int i = 0; i < m_dItems.Length(); ++i)
 	{
@@ -79,7 +79,7 @@ IPickup* TCharacterInventory::Find(const int PickupID, const char* pMeshName) //
 }
 
 
-IPickup* TCharacterInventory::Find(const TString& name, const char* pMeshName) // FUNCTION: SHH 0x1050e1f0
+IPickup* TCharacterInventory::Find(const TString& name, const char* pMeshName) // FUNCTION: SHH 0x1050e1f0 // FUNCTION: SHH360 0x8252d480
 {
 	for (int i = 0; i < m_dItems.Length(); ++i)
 	{
@@ -92,7 +92,7 @@ IPickup* TCharacterInventory::Find(const TString& name, const char* pMeshName) /
 }
 
 
-IPickup* TCharacterInventory::FindNextOfSameType(IPickup* pPickup) // FUNCTION: SHH 0x1050e2c0
+IPickup* TCharacterInventory::FindNextOfSameType(IPickup* pPickup) // FUNCTION: SHH 0x1050e2c0 // FUNCTION: SHH360 0x8252d5b0
 {
 	TString objectTypeName(pPickup->GetScriptName());
 
@@ -111,7 +111,7 @@ IPickup* TCharacterInventory::FindNextOfSameType(IPickup* pPickup) // FUNCTION: 
 
 
 
-IPickup* TCharacterInventory::FindByName(const TString& name) // FUNCTION: SHH 0x1050e3e0
+IPickup* TCharacterInventory::FindByName(const TString& name) // FUNCTION: SHH 0x1050e3e0 // STUB: SHH360 0x8252d738
 {
 	for (int i = 0, nItems = m_dItems.Length(); i < nItems; i++)
 	{
@@ -125,7 +125,7 @@ IPickup* TCharacterInventory::FindByName(const TString& name) // FUNCTION: SHH 0
 
 
 
-int TCharacterInventory::FindItemCountByName(const TString& name) // FUNCTION: SHH 0x1050e540
+int TCharacterInventory::FindItemCountByName(const TString& name) // FUNCTION: SHH 0x1050e540 // STUB: SHH360 0x8252d8c8
 {
 	int ItemCount = 0;
 
@@ -142,7 +142,7 @@ int TCharacterInventory::FindItemCountByName(const TString& name) // FUNCTION: S
 
 
 
-bool TCharacterInventory::Contains(IPickup* pPickup) // FUNCTION: SHH 0x1050e6a0
+bool TCharacterInventory::Contains(IPickup* pPickup) // FUNCTION: SHH 0x1050e6a0 // FUNCTION: SHH360 0x8252da00
 {
 	for (int i = 0, nItems = m_dItems.Length(); i < nItems; ++i)
 	{
@@ -154,20 +154,20 @@ bool TCharacterInventory::Contains(IPickup* pPickup) // FUNCTION: SHH 0x1050e6a0
 
 
 
-void TCharacterInventory::Ghost() // FUNCTION: SHH 0x1050e700
+void TCharacterInventory::Ghost() // FUNCTION: SHH 0x1050e700 // STUB: SHH360 0x8252dac8
 {
 	for (int i = 0; i < m_dItems.Length(); ++i)
 		m_dItems[i]->Inventory_Ghost();
 }
 
-void TCharacterInventory::UnGhost() // FUNCTION: SHH 0x1050e760
+void TCharacterInventory::UnGhost() // FUNCTION: SHH 0x1050e760 // STUB: SHH360 0x8252db88
 {
 	for (int i = 0; i < m_dItems.Length(); ++i)
 		m_dItems[i]->Inventory_UnGhost();
 }
 
 
-void TCharacterInventory::Add(IPickup* pPickup) // FUNCTION: SHH 0x1050e7c0
+void TCharacterInventory::Add(IPickup* pPickup) // FUNCTION: SHH 0x1050e7c0 // STUB: SHH360 0x8252f078
 {
 	if (m_dItems.Contains(pPickup))
 		return;
@@ -177,7 +177,7 @@ void TCharacterInventory::Add(IPickup* pPickup) // FUNCTION: SHH 0x1050e7c0
 	ASSERTMSG(m_dItems.Length()< 100, TErrorString("It appears that the inventory is getting filled up with a huge amount of items ( more than 100 ). This is probably a bug."));
 }
 
-TCharScript_Navigation::TRule_PutAwayTakeOutRule* FindPutAwayTakeOutRule(ICharacter* pCharacter, IPickup* pPickup) // FUNCTION: SHH 0x1050e8b0
+TCharScript_Navigation::TRule_PutAwayTakeOutRule* FindPutAwayTakeOutRule(ICharacter* pCharacter, IPickup* pPickup) // FUNCTION: SHH 0x1050e8b0 // STUB: SHH360 0x8252dc48
 {
 	int numRules = pCharacter->pScriptData->nav.dRule_PutAwayTakeOutRule.Length();
 	bool bMatch = false;
@@ -202,7 +202,7 @@ TCharScript_Navigation::TRule_PutAwayTakeOutRule* FindPutAwayTakeOutRule(ICharac
 	return NULL;
 }
 
-void TCharacterInventory::Remove(IPickup* pPickup) // FUNCTION: SHH 0x1050ea60
+void TCharacterInventory::Remove(IPickup* pPickup) // FUNCTION: SHH 0x1050ea60 // FUNCTION: SHH360 0x8252ed30
 {
 	if (pPickup == m_pHeldItem)
 		m_pHeldItem = 0;
@@ -219,7 +219,7 @@ void TCharacterInventory::Remove(IPickup* pPickup) // FUNCTION: SHH 0x1050ea60
 }
 
 
-bool TCharacterInventory::CanAdd(IPickup* pPickup) const // FUNCTION: SHH 0x1050eae0
+bool TCharacterInventory::CanAdd(IPickup* pPickup) const // FUNCTION: SHH 0x1050eae0 // STUB: SHH360 0x8252c368
 {
 	ASSERTMSG(pPickup, TErrorString("pPickup is NULL"));
 
@@ -232,7 +232,7 @@ bool TCharacterInventory::CanAdd(IPickup* pPickup) const // FUNCTION: SHH 0x1050
 	return true;
 }
 
-bool TCharacterInventory::Grab(IPickup* pPickup, bool bMessages, bool UseSecondary) // FUNCTION: SHH 0x1050ebc0
+bool TCharacterInventory::Grab(IPickup* pPickup, bool bMessages, bool UseSecondary) // FUNCTION: SHH 0x1050ebc0 // STUB: SHH360 0x8252c458
 {
 	ASSERTMSG(pPickup, TErrorString("TCharacterInventory::Grab() - pPickup = NULL"));
 
@@ -259,7 +259,7 @@ bool TCharacterInventory::Grab(IPickup* pPickup, bool bMessages, bool UseSeconda
 }
 
 
-bool TCharacterInventory::ToHand(IPickup* pPickup) // FUNCTION: SHH 0x1050ed10
+bool TCharacterInventory::ToHand(IPickup* pPickup) // FUNCTION: SHH 0x1050ed10 // STUB: SHH360 0x8252bb70
 {
 	if (!pPickup->CanPack(m_pCharacter)
 		|| (pPickup->CanEquip() && !pPickup->StraightToInventory(HeldItem())))
@@ -267,7 +267,7 @@ bool TCharacterInventory::ToHand(IPickup* pPickup) // FUNCTION: SHH 0x1050ed10
 	return false;
 }
 
-int TCharacterInventory::Count(const IPickup* pPickup) const // FUNCTION: SHH 0x1050ed80
+int TCharacterInventory::Count(const IPickup* pPickup) const // FUNCTION: SHH 0x1050ed80 // FUNCTION: SHH360 0x8252de88
 {
 	ASSERTMSG(pPickup, TErrorString("TCharacterInventory::Count() - pPickup is Null!"));
 
@@ -282,7 +282,7 @@ int TCharacterInventory::Count(const IPickup* pPickup) const // FUNCTION: SHH 0x
 
 	return count;
 }
-bool TCharacterInventory::IsHeld(IPickup* pPickup) const // FUNCTION: SHH 0x1050eef0
+bool TCharacterInventory::IsHeld(IPickup* pPickup) const // FUNCTION: SHH 0x1050eef0 // FUNCTION: SHH360 0x8252bc18
 {
 	if (pPickup && m_pHeldItem == pPickup)
 		return true;
@@ -291,7 +291,7 @@ bool TCharacterInventory::IsHeld(IPickup* pPickup) const // FUNCTION: SHH 0x1050
 
 
 
-void TCharacterInventory::Drop(IPickup* pPickup) // FUNCTION: SHH 0x1050ef20
+void TCharacterInventory::Drop(IPickup* pPickup) // FUNCTION: SHH 0x1050ef20 // STUB: SHH360 0x8252c598
 {
 	if (!pPickup)
 		return;
@@ -347,7 +347,7 @@ void TCharacterInventory::Drop(IPickup* pPickup) // FUNCTION: SHH 0x1050ef20
 	m_pCharacter->Event_HeldItemPutAway(pPickup);
 }
 
-void TCharacterInventory::DeleteAll() // FUNCTION: SHH 0x1050f150
+void TCharacterInventory::DeleteAll() // FUNCTION: SHH 0x1050f150 // FUNCTION: SHH360 0x8252e048
 {
 	m_bDroppingAll = true;
 
@@ -358,7 +358,7 @@ void TCharacterInventory::DeleteAll() // FUNCTION: SHH 0x1050f150
 	m_bDroppingAll = false;
 }
 
-void TCharacterInventory::DropAll() // FUNCTION: SHH 0x1050f1b0
+void TCharacterInventory::DropAll() // FUNCTION: SHH 0x1050f1b0 // FUNCTION: SHH360 0x8252e100
 {
 	m_bDroppingAll = true;
 
@@ -371,7 +371,7 @@ void TCharacterInventory::DropAll() // FUNCTION: SHH 0x1050f1b0
 	m_bDroppingAll = false;
 }
 
-void TCharacterInventory::Wear(IPickup* pPickup, bool bSnapped) // FUNCTION: SHH 0x1050f220
+void TCharacterInventory::Wear(IPickup* pPickup, bool bSnapped) // FUNCTION: SHH 0x1050f220 // STUB: SHH360 0x8252bc38
 {
 	if (!Pack(pPickup))
 		return;
@@ -379,14 +379,14 @@ void TCharacterInventory::Wear(IPickup* pPickup, bool bSnapped) // FUNCTION: SHH
 	pPickup->SetWearingAcessory(true, bSnapped);
 	pPickup->BeHeld(m_pCharacter, true);
 }
-void TCharacterInventory::QuickPack() // FUNCTION: SHH 0x1050f280
+void TCharacterInventory::QuickPack() // FUNCTION: SHH 0x1050f280 // FUNCTION: SHH360 0x8252bcb0
 {
 	// NOTE: The original reads the held item and returns without packing it.
 	IPickup* pPickup = m_pHeldItem; // RULE-EXCEPTION: R17, the PC routine stores the held item and returns.
 }
 
 
-void TCharacterInventory::PickupDeleted(IPickup* pPickup) // FUNCTION: SHH 0x1050f2a0
+void TCharacterInventory::PickupDeleted(IPickup* pPickup) // FUNCTION: SHH 0x1050f2a0 // STUB: SHH360 0x8252c850
 {
 	if (pPickup && m_pHeldItem == pPickup)
 	{
@@ -401,19 +401,19 @@ void TCharacterInventory::PickupDeleted(IPickup* pPickup) // FUNCTION: SHH 0x105
 	if (m_dItems.Contains(pPickup)) Remove(pPickup);
 }
 
-void TCharacterInventory::StopPendingChanges() // FUNCTION: SHH 0x1050f330
+void TCharacterInventory::StopPendingChanges() // FUNCTION: SHH 0x1050f330 // FUNCTION: SHH360 0x8252c940
 {
 	m_bufferItem = 0;
 	CancelInteraction();
 }
 
-bool TCharacterInventory::IsPendingChanges() // FUNCTION: SHH 0x1050f350
+bool TCharacterInventory::IsPendingChanges() // FUNCTION: SHH 0x1050f350 // FUNCTION: SHH360 0x8252bcb8
 {
 	if (m_bActiveLayer || m_pPendingItem)
 		return true;
 	return false;
 }
-void TCharacterInventory::CancelInteraction() // FUNCTION: SHH 0x1050f380
+void TCharacterInventory::CancelInteraction() // FUNCTION: SHH 0x1050f380 // FUNCTION: SHH360 0x8252bce0
 {
 	m_pPendingItem = 0;
 	m_activeSequence = "";
@@ -424,7 +424,7 @@ void TCharacterInventory::CancelInteraction() // FUNCTION: SHH 0x1050f380
 
 
 
-void TCharacterInventory::ToggleHeld(bool bSnap) // FUNCTION: SHH 0x1050f3c0
+void TCharacterInventory::ToggleHeld(bool bSnap) // FUNCTION: SHH 0x1050f3c0 // STUB: SHH360 0x8252c998
 {
 
 
@@ -453,7 +453,7 @@ void TCharacterInventory::ToggleHeld(bool bSnap) // FUNCTION: SHH 0x1050f3c0
 }
 
 
-void TCharacterInventory::PackAll(bool bDropUnPackable) // FUNCTION: SHH 0x1050f4d0
+void TCharacterInventory::PackAll(bool bDropUnPackable) // FUNCTION: SHH 0x1050f4d0 // STUB: SHH360 0x8252bd38
 {
 	if (!HeldItem()) return;
 
@@ -463,7 +463,7 @@ void TCharacterInventory::PackAll(bool bDropUnPackable) // FUNCTION: SHH 0x1050f
 		Pack(HeldItem());
 }
 
-bool TCharacterInventory::Pack(IPickup* pPickup) // FUNCTION: SHH 0x1050f550
+bool TCharacterInventory::Pack(IPickup* pPickup) // FUNCTION: SHH 0x1050f550 // STUB: SHH360 0x8252f168
 {
 	ASSERTMSG(pPickup, TErrorString("Null pickup."));
 
@@ -551,7 +551,7 @@ bool TCharacterInventory::Pack(IPickup* pPickup) // FUNCTION: SHH 0x1050f550
 }
 
 
-void TCharacterInventory::Equip(IPickup* pPickup, bool bSnapTween, bool UseSecondary) // FUNCTION: SHH 0x1050f910
+void TCharacterInventory::Equip(IPickup* pPickup, bool bSnapTween, bool UseSecondary) // FUNCTION: SHH 0x1050f910 // STUB: SHH360 0x8252cae0
 {
 	ASSERTMSG(pPickup, TErrorString("Null pickup."));
 
@@ -587,7 +587,7 @@ void TCharacterInventory::Equip(IPickup* pPickup, bool bSnapTween, bool UseSecon
 
 
 
-IPickup* TCharacterInventory::ToggleableItem() const // FUNCTION: SHH 0x1050fb40
+IPickup* TCharacterInventory::ToggleableItem() const // FUNCTION: SHH 0x1050fb40 // FUNCTION: SHH360 0x8252cd20
 {
 	if (IPickup* pHeld = m_pHeldItem)
 		return pHeld;
@@ -609,14 +609,14 @@ IPickup* TCharacterInventory::ToggleableItem() const // FUNCTION: SHH 0x1050fb40
 
 
 
-int TCharacterInventory::HeldHand() const // FUNCTION: SHH 0x1050fba0
+int TCharacterInventory::HeldHand() const // FUNCTION: SHH 0x1050fba0 // STUB: SHH360 0x8252bdb0
 {
 	if (HeldItem()) return HeldItem()->GetHand();
 	return -1;
 }
 
 
-bool TCharacterInventory::AddUpgrade(int sourceID, int upgradeID) // FUNCTION: SHH 0x1050fbe0
+bool TCharacterInventory::AddUpgrade(int sourceID, int upgradeID) // FUNCTION: SHH 0x1050fbe0 // STUB: SHH360 0x8252e1c8
 {
 	IPickup* pSource = Find(sourceID, NULL);
 	IPickup* pUpgrade = Find(upgradeID, NULL);
@@ -634,7 +634,7 @@ bool TCharacterInventory::AddUpgrade(int sourceID, int upgradeID) // FUNCTION: S
 	return false;
 }
 
-bool TCharacterInventory::PreventEquip() // FUNCTION: SHH 0x1050fce0
+bool TCharacterInventory::PreventEquip() // FUNCTION: SHH 0x1050fce0 // FUNCTION: SHH360 0x8252cdb8
 {
 	TCharState* unk1 = m_pCharacter->pState;
 	if (unk1->IsCurCategory(33))
@@ -645,7 +645,7 @@ bool TCharacterInventory::PreventEquip() // FUNCTION: SHH 0x1050fce0
 
 }
 
-void TCharacterInventory::LayeredTakeOut(IPickup* pPickup) // FUNCTION: SHH 0x1050fd40
+void TCharacterInventory::LayeredTakeOut(IPickup* pPickup) // FUNCTION: SHH 0x1050fd40 // FUNCTION: SHH360 0x8252ee10
 {
 	LayeredPutAway();
 
@@ -671,7 +671,7 @@ void TCharacterInventory::LayeredTakeOut(IPickup* pPickup) // FUNCTION: SHH 0x10
 		m_activeSequence = "Undefined";
 	}
 }
-void TCharacterInventory::LayeredPutAway() // FUNCTION: SHH 0x1050fdb0
+void TCharacterInventory::LayeredPutAway() // FUNCTION: SHH 0x1050fdb0 // STUB: SHH360 0x8252eb08
 {
 	if (HeldItem())
 	{
@@ -693,7 +693,7 @@ void TCharacterInventory::LayeredPutAway() // FUNCTION: SHH 0x1050fdb0
 		}
 	}
 }
-void TCharacterInventory::TakeOut(IPickup* pPickup, bool bInTransition, bool bSuperFast) // FUNCTION: SHH 0x1050fe90
+void TCharacterInventory::TakeOut(IPickup* pPickup, bool bInTransition, bool bSuperFast) // FUNCTION: SHH 0x1050fe90 // STUB: SHH360 0x8252f518
 {
 	if (!bInTransition && PreventEquip())
 	{
@@ -748,7 +748,7 @@ void TCharacterInventory::TakeOut(IPickup* pPickup, bool bInTransition, bool bSu
 
 
 
-void TCharacterInventory::FinishTakeOut() // FUNCTION: SHH 0x1050fff0
+void TCharacterInventory::FinishTakeOut() // FUNCTION: SHH 0x1050fff0 // FUNCTION: SHH360 0x8252ce28
 {
 	if (m_pPendingItem)
 		Equip(m_pPendingItem, true, false);
@@ -760,7 +760,7 @@ void TCharacterInventory::FinishTakeOut() // FUNCTION: SHH 0x1050fff0
 
 
 
-IPickup* TCharacterInventory::ItemMatchesWearAttachmentOfWornItem(IPickup* pPickup, IPickup* pIgnoreItem) // FUNCTION: SHH 0x10510040
+IPickup* TCharacterInventory::ItemMatchesWearAttachmentOfWornItem(IPickup* pPickup, IPickup* pIgnoreItem) // FUNCTION: SHH 0x10510040 // STUB: SHH360 0x8252e278
 {
 
 	for (int i = 0; i < m_dItems.Length(); i++)
@@ -774,7 +774,7 @@ IPickup* TCharacterInventory::ItemMatchesWearAttachmentOfWornItem(IPickup* pPick
 	return NULL;
 }
 
-void TCharacterInventory::PutAway(IPickup* pPickup, bool bSuperFast, IPickup* pItemWeWillGrab) // FUNCTION: SHH 0x10510100
+void TCharacterInventory::PutAway(IPickup* pPickup, bool bSuperFast, IPickup* pItemWeWillGrab) // FUNCTION: SHH 0x10510100 // STUB: SHH360 0x8252f650
 {
 	if (HeldItem())
 	{
@@ -806,7 +806,7 @@ void TCharacterInventory::PutAway(IPickup* pPickup, bool bSuperFast, IPickup* pI
 			FinishPutAway(false);
 	}
 }
-void TCharacterInventory::FinishPutAway(bool bInTransition) // FUNCTION: SHH 0x105102c0
+void TCharacterInventory::FinishPutAway(bool bInTransition) // FUNCTION: SHH 0x105102c0 // FUNCTION: SHH360 0x8252ce90
 {
 	if (HeldItem())
 		Pack(HeldItem());
@@ -816,7 +816,7 @@ void TCharacterInventory::FinishPutAway(bool bInTransition) // FUNCTION: SHH 0x1
 		ExecuteInteract();
 }
 
-void TCharacterInventory::InitiateInteract(const scripting::TSequence* pSequence, IObject* pTarget, IPickup* pPickup, ITriggerActivate* pTriggerActivate) // FUNCTION: SHH 0x10510330
+void TCharacterInventory::InitiateInteract(const scripting::TSequence* pSequence, IObject* pTarget, IPickup* pPickup, ITriggerActivate* pTriggerActivate) // FUNCTION: SHH 0x10510330 // STUB: SHH360 0x8252e3e0
 {
 	if (m_bActiveLayer)
 		return;
@@ -923,14 +923,14 @@ void TCharacterInventory::InitiateInteract(const scripting::TSequence* pSequence
 
 
 
-void TCharacterInventory::FadeControlled(bool bState) // FUNCTION: SHH 0x10510780
+void TCharacterInventory::FadeControlled(bool bState) // FUNCTION: SHH 0x10510780 // FUNCTION: SHH360 0x8252bdd8
 {
 	m_bFadeExternalControlled = bState;
 }
 
 
 
-void TCharacterInventory::InitFadeDown() // FUNCTION: SHH 0x105107a0
+void TCharacterInventory::InitFadeDown() // FUNCTION: SHH 0x105107a0 // STUB: SHH360 0x8252bde0
 {
 	if (m_bFadeExternalControlled) return;
 
@@ -947,7 +947,7 @@ void TCharacterInventory::InitFadeDown() // FUNCTION: SHH 0x105107a0
 		HeldItem()->LockPosition(true);
 }
 
-void TCharacterInventory::ExecuteInteract() // FUNCTION: SHH 0x10510840
+void TCharacterInventory::ExecuteInteract() // FUNCTION: SHH 0x10510840 // FUNCTION: SHH360 0x8252be60
 {
 	m_bDoInteract = false;
 	if (m_pTriggerActivate)
@@ -983,7 +983,7 @@ void TCharacterInventory::ExecuteInteract() // FUNCTION: SHH 0x10510840
 
 
 
-void TCharacterInventory::SetOwner(ICharacter* pCharacter) // FUNCTION: SHH 0x10510900
+void TCharacterInventory::SetOwner(ICharacter* pCharacter) // FUNCTION: SHH 0x10510900 // STUB: SHH360 0x8252e700
 {
 	ASSERT(pCharacter);
 
@@ -994,7 +994,7 @@ void TCharacterInventory::SetOwner(ICharacter* pCharacter) // FUNCTION: SHH 0x10
 
 }
 
-void TCharacterInventory::Tick(float deltaTime) // FUNCTION: SHH 0x105109a0
+void TCharacterInventory::Tick(float deltaTime) // FUNCTION: SHH 0x105109a0 // FUNCTION: SHH360 0x8252bf28
 {
 	IPickup* pPickup = (IPickup*)TGO::GetObject(m_bufferItem, false);
 
@@ -1017,7 +1017,7 @@ void TCharacterInventory::Tick(float deltaTime) // FUNCTION: SHH 0x105109a0
 	{
 	}
 }
-void TCharacterInventory::InformLeavingSequence(const scripting::TSequence* pSequence) // FUNCTION: SHH 0x10510a50
+void TCharacterInventory::InformLeavingSequence(const scripting::TSequence* pSequence) // FUNCTION: SHH 0x10510a50 // STUB: SHH360 0x8252e7e8
 {
 	if (m_pCharacter->pState->IsCategory(pSequence, 7))
 	{
@@ -1064,7 +1064,7 @@ void TCharacterInventory::InformLeavingSequence(const scripting::TSequence* pSeq
 
 
 
-void TCharacterInventory::ProcessAnimState() // FUNCTION: SHH 0x10510b70
+void TCharacterInventory::ProcessAnimState() // FUNCTION: SHH 0x10510b70 // STUB: SHH360 0x8252cf20
 {
 	switch (m_animState)
 	{
@@ -1109,7 +1109,7 @@ void TCharacterInventory::ProcessAnimState() // FUNCTION: SHH 0x10510b70
 
 
 
-void TCharacterInventory::Execute_TakeOut() // FUNCTION: SHH 0x10510d50
+void TCharacterInventory::Execute_TakeOut() // FUNCTION: SHH 0x10510d50 // FUNCTION: SHH360 0x8252d178
 {
 	if (!m_pPendingItem || !m_dItems.Contains(m_pPendingItem))
 		return;
@@ -1117,14 +1117,14 @@ void TCharacterInventory::Execute_TakeOut() // FUNCTION: SHH 0x10510d50
 	Equip(m_pPendingItem, true, false);
 	m_pPendingItem = 0;
 }
-void TCharacterInventory::Execute_PutAway() // FUNCTION: SHH 0x10510db0
+void TCharacterInventory::Execute_PutAway() // FUNCTION: SHH 0x10510db0 // FUNCTION: SHH360 0x8252bfd8
 {
 	if (HeldItem())
 		Pack(HeldItem());
 }
 
 
-bool TCharacterInventory::PlayAnim(IPickup* pPickup, int type, bool bSuperFast, bool bLayer) // FUNCTION: SHH 0x10510df0
+bool TCharacterInventory::PlayAnim(IPickup* pPickup, int type, bool bSuperFast, bool bLayer) // FUNCTION: SHH 0x10510df0 // STUB: SHH360 0x8252ee80
 {
 	ASSERTMSG(pPickup, TErrorString("Pickup is NULL."));
 
@@ -1189,7 +1189,7 @@ bool TCharacterInventory::PlayAnim(IPickup* pPickup, int type, bool bSuperFast, 
 
 
 
-IPickup* TCharacterInventory::FindKey(const TIDString& strKey) // FUNCTION: SHH 0x10511010
+IPickup* TCharacterInventory::FindKey(const TIDString& strKey) // FUNCTION: SHH 0x10511010 // STUB: SHH360 0x8252e8c0
 {
 
 
@@ -1205,18 +1205,18 @@ IPickup* TCharacterInventory::FindKey(const TIDString& strKey) // FUNCTION: SHH 
 	return NULL;
 }
 
-bool TCharacterInventory::IsHeldItem_NeedRemove(IPickup* aboutToEquip) const // FUNCTION: SHH 0x105110b0
+bool TCharacterInventory::IsHeldItem_NeedRemove(IPickup* aboutToEquip) const // FUNCTION: SHH 0x105110b0 // FUNCTION: SHH360 0x8252bff8
 {
 	return HeldItem() != 0;
 }
 
 struct IPickup;
 
-// FUNCTION: SHH 0x10511e50 ??0?$TArray@PAUIPickup@@@@QAE@XZ
-// FUNCTION: SHH 0x10511ed0 ?Clear@?$TArray@PAUIPickup@@@@QAEXXZ
-// FUNCTION: SHH 0x10511f50 ?Remove@?$TArray@PAUIPickup@@@@QAE_NH@Z
-// FUNCTION: SHH 0x10511fc0 ?Idx@?$TArray@PAUIPickup@@@@QBEHABQAUIPickup@@@Z
-// FUNCTION: SHH 0x10512020 ?At@?$TArray@PAUIPickup@@@@QAEAAPAUIPickup@@H@Z
+// FUNCTION: SHH 0x10511e50 ??0?$TArray@PAUIPickup@@@@QAE@XZ // FUNCTION: SHH360 0x8252c088
+// FUNCTION: SHH 0x10511ed0 ?Clear@?$TArray@PAUIPickup@@@@QAEXXZ // FUNCTION: SHH360 0x8252e9e0
+// FUNCTION: SHH 0x10511f50 ?Remove@?$TArray@PAUIPickup@@@@QAE_NH@Z // FUNCTION: SHH360 0x8252ebf0
+// FUNCTION: SHH 0x10511fc0 ?Idx@?$TArray@PAUIPickup@@@@QBEHABQAUIPickup@@@Z // FUNCTION: SHH360 0x8252c0e0
+// FUNCTION: SHH 0x10512020 ?At@?$TArray@PAUIPickup@@@@QAEAAPAUIPickup@@H@Z // FUNCTION: SHH360 0x8252c130
 
 template TArray<IPickup*>::TArray();
 template void TArray<IPickup*>::Clear();
@@ -1226,7 +1226,7 @@ template IPickup*& TArray<IPickup*>::At(int);
 
 
 
-// FUNCTION: SHH 0x10512110 ?At@?$TArray@UTRule_PutAwayTakeOutRule@TCharScript_Navigation@@@@QAEAAUTRule_PutAwayTakeOutRule@TCharScript_Navigation@@H@Z
+// FUNCTION: SHH 0x10512110 ?At@?$TArray@UTRule_PutAwayTakeOutRule@TCharScript_Navigation@@@@QAEAAUTRule_PutAwayTakeOutRule@TCharScript_Navigation@@H@Z // FUNCTION: SHH360 0x8252c1b8
 template TCharScript_Navigation::TRule_PutAwayTakeOutRule& TArray<TCharScript_Navigation::TRule_PutAwayTakeOutRule>::At(int);
 
-// FUNCTION: SHH 0x10511d40 ??_GTCharacterInventory@@UAEPAXI@Z
+// FUNCTION: SHH 0x10511d40 ??_GTCharacterInventory@@UAEPAXI@Z // FUNCTION: SHH360 0x8252ec50

@@ -23,7 +23,7 @@
 
 struct IPartnerCheckpoint : public IContainmentRegion
 {
-	INSTANCE_DECLARE(IPartnerCheckpoint, IContainmentRegion, true) // FUNCTION: SHH 0x106c91a0 // FUNCTION: SHH 0x106c91d0 // FUNCTION: SHH 0x106c9270 // FUNCTION: SHH 0x106c92a0 // FUNCTION: SHH 0x106c92c0
+	INSTANCE_DECLARE(IPartnerCheckpoint, IContainmentRegion, true) // FUNCTION: SHH 0x106c91a0 // FUNCTION: SHH 0x106c91d0 // FUNCTION: SHH 0x106c9270 // FUNCTION: SHH 0x106c92a0 // FUNCTION: SHH 0x106c92c0 // FUNCTION: SHH360 0x8265cf88 // FUNCTION: SHH360 0x8265cfc0 // FUNCTION: SHH360 0x8265d050 // FUNCTION: SHH360 0x8265ca48 // FUNCTION: SHH360 0x8265ca58
 
 	IPartnerCheckpoint();
 	virtual bool Init();

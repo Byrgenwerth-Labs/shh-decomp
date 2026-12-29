@@ -109,7 +109,7 @@ template <class T> struct TArray;
 struct TFileDependency;
 struct TFXParticleTemplate : public TFXTemplate
 {
-	RTTI_DECLARE_NO_ID(TFXParticleTemplate, TFXTemplate) // FUNCTION: SHH 0x1101bde0 // FUNCTION: SHH 0x1101be10 // FUNCTION: SHH 0x1101be90 // FUNCTION: SHH 0x1101bec0
+	RTTI_DECLARE_NO_ID(TFXParticleTemplate, TFXTemplate) // FUNCTION: SHH 0x1101bde0 // FUNCTION: SHH 0x1101be10 // FUNCTION: SHH 0x1101be90 // FUNCTION: SHH 0x1101bec0 // FUNCTION: SHH360 0x82844938 // FUNCTION: SHH360 0x82844970 // FUNCTION: SHH360 0x82844a00 // FUNCTION: SHH360 0x82843db0
 	virtual void GetOptionsList(TOptionsList&);
 	virtual void GetTemplateOptions(TOptionsList&);
 	virtual void GetEmitterOptions(TOptionsList&);
@@ -143,10 +143,10 @@ struct TFXParticleTemplate : public TFXTemplate
 	bool DeleteSimulation(TFXParticleSim* pDeleteSim);
 	int SimulationCount();
 	void operator=(const TFXParticleTemplate& CopyFrom);
-	virtual TFXType GetType() const { return FXPARTICLE; } // FUNCTION: SHH 0x1101bee0
-	virtual const char* GetName() const { return *m_Description; } // FUNCTION: SHH 0x1101bf00
-	virtual void SetName(const char* pszName) { m_Description.Set("%s", pszName); } // FUNCTION: SHH 0x1101bf20
-	virtual bool IsNamed(const char* pszNameToCheck) const { return StrICmp(*m_Description, pszNameToCheck) == 0; } // FUNCTION: SHH 0x1101bf50
+	virtual TFXType GetType() const { return FXPARTICLE; } // FUNCTION: SHH 0x1101bee0 // FUNCTION: SHH360 0x82843dc0
+	virtual const char* GetName() const { return *m_Description; } // FUNCTION: SHH 0x1101bf00 // FUNCTION: SHH360 0x82844a38
+	virtual void SetName(const char* pszName) { m_Description.Set("%s", pszName); } // FUNCTION: SHH 0x1101bf20 // FUNCTION: SHH360 0x82843dc8
+	virtual bool IsNamed(const char* pszNameToCheck) const { return StrICmp(*m_Description, pszNameToCheck) == 0; } // FUNCTION: SHH 0x1101bf50 // FUNCTION: SHH360 0x82844a40
 	virtual bool PreCache();
 	TResource<TRndTexture>& GetTexture() { return m_hndTexture; }
 	TResource<TRndTexture>& GetNormalMap() { return m_hndNormalTexture; }
@@ -168,14 +168,14 @@ struct TFXParticleBasic : public TParticle
 	static int s_nFixedParticleCount;
 };
 
-inline TFXParticleBasic* TFXParticleBasic::Next() // FUNCTION: SHH 0x1021c640
+inline TFXParticleBasic* TFXParticleBasic::Next() // FUNCTION: SHH 0x1021c640 // FUNCTION: SHH360 0x82317f50
 {
 	if (indexNext > s_nFixedParticleCount - 1)
 		return 0;
 	return &s_pFixedParticlePool[indexNext];
 }
 
-inline TFXParticleBasic* TFXParticleBasic::GetPoolPointer() const // FUNCTION: SHH 0x1021c680
+inline TFXParticleBasic* TFXParticleBasic::GetPoolPointer() const // FUNCTION: SHH 0x1021c680 // FUNCTION: SHH360 0x82317f88
 {
 	return s_pFixedParticlePool;
 }

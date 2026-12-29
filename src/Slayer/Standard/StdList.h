@@ -2396,7 +2396,7 @@ inline TDList<T>& TDList<T>::operator=(const TDList<T>& aList)
 }
 
 template <class T>
-inline void TParticlePool<T>::Init(int nCount) // FUNCTION: SHH 0x1021c500 // FUNCTION: SHH 0x1021c720
+inline void TParticlePool<T>::Init(int nCount) // FUNCTION: SHH 0x1021c500 // FUNCTION: SHH 0x1021c720 // FUNCTION: SHH360 0x823196d8 // FUNCTION: SHH360 0x823197c0
 {
 	Clear();
 	m_nCount = nCount;
@@ -2413,7 +2413,7 @@ inline void TParticlePool<T>::Init(int nCount) // FUNCTION: SHH 0x1021c500 // FU
 }
 
 template <class T>
-inline void TParticlePool<T>::Clear() // FUNCTION: SHH 0x1021c6a0 // FUNCTION: SHH 0x1021c810
+inline void TParticlePool<T>::Clear() // FUNCTION: SHH 0x1021c6a0 // FUNCTION: SHH 0x1021c810 // FUNCTION: SHH360 0x82317e80 // FUNCTION: SHH360 0x82317ee0
 {
 	if (m_pMasterList)
 		delete[] m_pMasterList;
@@ -2426,7 +2426,7 @@ inline void TParticlePool<T>::Clear() // FUNCTION: SHH 0x1021c6a0 // FUNCTION: S
 }
 
 template <class T>
-inline void TParticlePool<T>::Reset() // FUNCTION: SHH 0x1021c890 // FUNCTION: SHH 0x1021c940
+inline void TParticlePool<T>::Reset() // FUNCTION: SHH 0x1021c890 // FUNCTION: SHH 0x1021c940 // FUNCTION: SHH360 0x82317fa0 // FUNCTION: SHH360 0x82318000
 {
 	T* pCur = m_pMasterList;
 	for (int i = 0; i < m_nCount - 1; ++i)

@@ -10,11 +10,11 @@ struct TAIBrain;
 struct TIDString;
 struct char_script_Amnion : public char_script_Nightmare
 {
-	SCRIPT_RTTI_DECLARE(char_script_Amnion, char_script_Nightmare) // FUNCTION: SHH 0x10a8def0 // FUNCTION: SHH 0x10a8df20 // FUNCTION: SHH 0x10a8dfa0 // FUNCTION: SHH 0x10a8dfd0
+	SCRIPT_RTTI_DECLARE(char_script_Amnion, char_script_Nightmare) // FUNCTION: SHH 0x10a8def0 // FUNCTION: SHH 0x10a8df20 // FUNCTION: SHH 0x10a8dfa0 // FUNCTION: SHH 0x10a8dfd0 // FUNCTION: SHH360 0x82daf288 // FUNCTION: SHH360 0x82daf2c0 // FUNCTION: SHH360 0x82daf350 // FUNCTION: SHH360 0x82daf0e8
 	typedef char_script_Nightmare parent;
 	char_script_Amnion(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {}
-	virtual const char* GetScriptName() const { return "Amnion"; } // FUNCTION: SHH 0x10a8dff0
-	virtual void GetHierarchyNames(TArray<char const *>& names) // FUNCTION: SHH 0x10a8e010
+	virtual const char* GetScriptName() const { return "Amnion"; } // FUNCTION: SHH 0x10a8dff0 // FUNCTION: SHH360 0x82daf0f8
+	virtual void GetHierarchyNames(TArray<char const *>& names) // FUNCTION: SHH 0x10a8e010 // FUNCTION: SHH360 0x82db07a0
 	{
 		names.Add("Amnion"); names.Add("Nightmare"); names.Add("BaseCharacter"); names.Add("base");
 	}
@@ -88,7 +88,7 @@ struct char_script_Amnion : public char_script_Nightmare
 	unsigned int fxAmnHFAcid;
 	unsigned int fxAmnMouthDrool;
 	int GA_AMN_BFThrow_CAM;
-	virtual void InitLocals() // FUNCTION: SHH 0x10a8e090
+	virtual void InitLocals() // FUNCTION: SHH 0x10a8e090 // STUB: SHH360 0x82daf388
 	{
 		parent::InitLocals();
 		bAmnIsHF = true;

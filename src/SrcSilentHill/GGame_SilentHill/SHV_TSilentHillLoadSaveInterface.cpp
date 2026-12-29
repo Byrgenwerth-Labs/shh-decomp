@@ -27,14 +27,14 @@ TSilentHillLoadSaveInterface* TSilentHillLoadSaveInterface::m_spInstance = 0;
 int TSilentHillLoadSaveInterface::m_scurrentUserId = -1;
 int TSilentHillLoadSaveInterface::m_scurrentDeviceId = -1;
 
-TSilentHillSaveSlotData::TSilentHillSaveSlotData() // FUNCTION: SHH 0x10ee4180
+TSilentHillSaveSlotData::TSilentHillSaveSlotData() // FUNCTION: SHH 0x10ee4180 // STUB: SHH360 0x82ba5940
 {
 	m_slotData = new unsigned char[SAVE_SLOT_DATA_SIZE];
 	MemSet(m_slotData, 0, SAVE_SLOT_DATA_SIZE);
 	StrCpy(m_currentLevelName, "");
 }
 
-TSilentHillSaveSlotData::~TSilentHillSaveSlotData() // FUNCTION: SHH 0x10ee4210
+TSilentHillSaveSlotData::~TSilentHillSaveSlotData() // FUNCTION: SHH 0x10ee4210 // FUNCTION: SHH360 0x82ba59c8
 {
 	delete[] m_slotData;
 }
@@ -83,7 +83,7 @@ TSilentHillSaveSlotData::~TSilentHillSaveSlotData() // FUNCTION: SHH 0x10ee4210
 
 
 
-void TSilentHillSaveSlotData::CopyPersistentDataIntoSlotData(const unsigned char* pData) // FUNCTION: SHH 0x10ee4240 // Save-slot level naming and date capture await byte verification.
+void TSilentHillSaveSlotData::CopyPersistentDataIntoSlotData(const unsigned char* pData) // FUNCTION: SHH 0x10ee4240 // Save-slot level naming and date capture await byte verification. // STUB: SHH360 0x82ba6948
 {
 	TString currentLevelName;
 	TGO::Map_QueryName(currentLevelName);
@@ -119,7 +119,7 @@ void TSilentHillSaveSlotData::CopyPersistentDataIntoSlotData(const unsigned char
 	MemCpy(m_slotData, pData, SAVE_SLOT_DATA_SIZE);
 }
 
-bool TSilentHillSaveSlotData::Serialize(TArchive& arch) // FUNCTION: SHH 0x10ee43e0
+bool TSilentHillSaveSlotData::Serialize(TArchive& arch) // FUNCTION: SHH 0x10ee43e0 // STUB: SHH360 0x82ba59d0
 {
 	m_lastSaveTime.Serialize(arch);
 	arch.Serialize(m_currentLevelName, sizeof(m_currentLevelName));
@@ -127,13 +127,13 @@ bool TSilentHillSaveSlotData::Serialize(TArchive& arch) // FUNCTION: SHH 0x10ee4
 	return arch.errorMessage == 0;
 }
 
-bool TSilentHillSaveSlotData::IsEmpty() const // FUNCTION: SHH 0x10ee4440
+bool TSilentHillSaveSlotData::IsEmpty() const // FUNCTION: SHH 0x10ee4440 // FUNCTION: SHH360 0x82ba5a60
 {
 	TString currentLevelName(m_currentLevelName);
 	return currentLevelName.IsEmpty();
 }
 
-TSilentHillSaveGameData::TSilentHillSaveGameData(const char* fileName, const unsigned short* displayName, int displayNameLength, unsigned int dataSize) // FUNCTION: SHH 0x10ee44c0
+TSilentHillSaveGameData::TSilentHillSaveGameData(const char* fileName, const unsigned short* displayName, int displayNameLength, unsigned int dataSize) // FUNCTION: SHH 0x10ee44c0 // STUB: SHH360 0x82ba5ac0
 	: TSaveGameData(fileName, displayName, displayNameLength, dataSize),
 	  m_bGameHasBeenBeaten(false),
 	  m_bHaveSeenUFOEnding(false),
@@ -164,7 +164,7 @@ TSilentHillSaveGameData::TSilentHillSaveGameData(const char* fileName, const uns
 
 
 
-bool TSilentHillSaveGameData::Serialize(TArchive& arch) // FUNCTION: SHH 0x10ee4590 // Version assertion and archive order await byte verification.
+bool TSilentHillSaveGameData::Serialize(TArchive& arch) // FUNCTION: SHH 0x10ee4590 // Version assertion and archive order await byte verification. // STUB: SHH360 0x82ba5b98
 {
 	if (!SerializeHash(arch))
 	{
@@ -195,7 +195,7 @@ bool TSilentHillSaveGameData::Serialize(TArchive& arch) // FUNCTION: SHH 0x10ee4
 	return arch.errorMessage == 0;
 }
 
-void TSilentHillSaveGameData::GetSlotLevelNameList(TArray<TString>& dSlotNameList) const // FUNCTION: SHH 0x10ee4760
+void TSilentHillSaveGameData::GetSlotLevelNameList(TArray<TString>& dSlotNameList) const // FUNCTION: SHH 0x10ee4760 // FUNCTION: SHH360 0x82ba7708
 {
 	for (int i = 0; i < 5; ++i)
 	{
@@ -205,53 +205,53 @@ void TSilentHillSaveGameData::GetSlotLevelNameList(TArray<TString>& dSlotNameLis
 	}
 }
 
-bool TSilentHillSaveGameData::IsSlotEmpty(int slotIndex) const // FUNCTION: SHH 0x10ee47f0
+bool TSilentHillSaveGameData::IsSlotEmpty(int slotIndex) const // FUNCTION: SHH 0x10ee47f0 // FUNCTION: SHH360 0x82ba5cf8
 {
 	return m_dSlotList[slotIndex].IsEmpty();
 }
 
-void TSilentHillSaveGameData::CopyPersistentDataIntoSlotData(int slotIndex, const unsigned char* pData) // FUNCTION: SHH 0x10ee4820
+void TSilentHillSaveGameData::CopyPersistentDataIntoSlotData(int slotIndex, const unsigned char* pData) // FUNCTION: SHH 0x10ee4820 // FUNCTION: SHH360 0x82ba6a68
 {
 	m_currentSlotIndex = slotIndex;
 	m_dSlotList[slotIndex].CopyPersistentDataIntoSlotData(pData);
 }
 
-const unsigned char* TSilentHillSaveGameData::GetSlotData(int slotIndex) const // FUNCTION: SHH 0x10ee4860
+const unsigned char* TSilentHillSaveGameData::GetSlotData(int slotIndex) const // FUNCTION: SHH 0x10ee4860 // FUNCTION: SHH360 0x82ba5d68
 {
 	return m_dSlotList[slotIndex].GetSlotData();
 }
 
-void TSilentHillSaveGameData::GetSlotSaveTime(int slotIndex, Sessions::TSessionDateTime& dateTime) const // FUNCTION: SHH 0x10ee4890
+void TSilentHillSaveGameData::GetSlotSaveTime(int slotIndex, Sessions::TSessionDateTime& dateTime) const // FUNCTION: SHH 0x10ee4890 // FUNCTION: SHH360 0x82ba5d78
 {
 	m_dSlotList[slotIndex].GetLastSaveTime(dateTime);
 }
 
-void TSilentHillSaveGameData::SetCostume(unsigned int costumeIndex, bool unlock) // FUNCTION: SHH 0x10ee48c0
+void TSilentHillSaveGameData::SetCostume(unsigned int costumeIndex, bool unlock) // FUNCTION: SHH 0x10ee48c0 // FUNCTION: SHH360 0x82ba5da8
 {
 	m_dUnlockedCostumes[costumeIndex] = unlock;
 }
 
-bool TSilentHillSaveGameData::IsCostumeUnlocked(unsigned int costumeIndex) const // FUNCTION: SHH 0x10ee48e0
+bool TSilentHillSaveGameData::IsCostumeUnlocked(unsigned int costumeIndex) const // FUNCTION: SHH 0x10ee48e0 // FUNCTION: SHH360 0x82ba5db8
 {
 	return m_dUnlockedCostumes[costumeIndex];
 }
 
-void TSilentHillLoadSaveInterface::Create() // FUNCTION: SHH 0x10ee4900
+void TSilentHillLoadSaveInterface::Create() // FUNCTION: SHH 0x10ee4900 // FUNCTION: SHH360 0x82ba7330
 {
 	m_spInstance = new TSilentHillLoadSaveInterface;
 }
 
-void TSilentHillLoadSaveInterface::Destroy() // FUNCTION: SHH 0x10ee4980
+void TSilentHillLoadSaveInterface::Destroy() // FUNCTION: SHH 0x10ee4980 // FUNCTION: SHH360 0x82ba6a88
 {
 	delete m_spInstance;
 	m_spInstance = 0;
 }
 
-void TSilentHillLoadSaveInterface::Reset() // FUNCTION: SHH 0x10ee49e0
+void TSilentHillLoadSaveInterface::Reset() // FUNCTION: SHH 0x10ee49e0 // FUNCTION: SHH360 0x82ba5e18
 {
 }
 
-void TSilentHillLoadSaveInterface::OnMapUnload() // FUNCTION: SHH 0x10ee49f0
+void TSilentHillLoadSaveInterface::OnMapUnload() // FUNCTION: SHH 0x10ee49f0 // FUNCTION: SHH360 0x82ba7220
 {
 	TSilentHillLoadSaveInterface* pInst = m_spInstance;
 	if (!pInst)
@@ -264,12 +264,12 @@ void TSilentHillLoadSaveInterface::OnMapUnload() // FUNCTION: SHH 0x10ee49f0
 	}
 }
 
-bool TSilentHillLoadSaveInterface::Serialize(TArchive& archive) // FUNCTION: SHH 0x10ee4a80
+bool TSilentHillLoadSaveInterface::Serialize(TArchive& archive) // FUNCTION: SHH 0x10ee4a80 // FUNCTION: SHH360 0x82ba5e70
 {
 	return archive.errorMessage == 0;
 }
 
-TSilentHillLoadSaveInterface::TSilentHillLoadSaveInterface() // FUNCTION: SHH 0x10ee4aa0
+TSilentHillLoadSaveInterface::TSilentHillLoadSaveInterface() // FUNCTION: SHH 0x10ee4aa0 // FUNCTION: SHH360 0x82ba72a0
 	: m_pGameData(0),
 	  m_bGameHasBeenBeaten(false),
 	  m_bHaveSeenUFOEnding(false),
@@ -282,14 +282,14 @@ TSilentHillLoadSaveInterface::TSilentHillLoadSaveInterface() // FUNCTION: SHH 0x
 	CreateCurrentGame("Dummy", reinterpret_cast<const unsigned short*>(L"Dummy"));
 }
 
-TSilentHillLoadSaveInterface::~TSilentHillLoadSaveInterface() // FUNCTION: SHH 0x10ee4b50
+TSilentHillLoadSaveInterface::~TSilentHillLoadSaveInterface() // FUNCTION: SHH 0x10ee4b50 // FUNCTION: SHH360 0x82ba6b30
 {
 	delete m_pGameData;
 	m_pGameData = 0;
 	Destroy();
 }
 
-void TSilentHillLoadSaveInterface::Init() // FUNCTION: SHH 0x10ee4bf0
+void TSilentHillLoadSaveInterface::Init() // FUNCTION: SHH 0x10ee4bf0 // FUNCTION: SHH360 0x82ba5e80
 {
 	if (!m_bInitialized)
 	{
@@ -298,7 +298,7 @@ void TSilentHillLoadSaveInterface::Init() // FUNCTION: SHH 0x10ee4bf0
 	m_bInitialized = true;
 }
 
-void TSilentHillLoadSaveInterface::InitInLevel() // FUNCTION: SHH 0x10ee4c20
+void TSilentHillLoadSaveInterface::InitInLevel() // FUNCTION: SHH 0x10ee4c20 // STUB: SHH360 0x82ba5ec0
 {
 	if (TManager_SilentHill::GameMode() == GAMEMODE_Game && m_scurrentUserId == -1)
 	{
@@ -306,12 +306,12 @@ void TSilentHillLoadSaveInterface::InitInLevel() // FUNCTION: SHH 0x10ee4c20
 	}
 }
 
-void TSilentHillLoadSaveInterface::UnlockCostume(unsigned int costumeIndex) // FUNCTION: SHH 0x10ee4c60
+void TSilentHillLoadSaveInterface::UnlockCostume(unsigned int costumeIndex) // FUNCTION: SHH 0x10ee4c60 // FUNCTION: SHH360 0x82ba5f08
 {
 	m_dUnlockedCostumes[costumeIndex] = true;
 }
 
-void TSilentHillLoadSaveInterface::CopyCostumeDataToGameData() // FUNCTION: SHH 0x10ee4c80
+void TSilentHillLoadSaveInterface::CopyCostumeDataToGameData() // FUNCTION: SHH 0x10ee4c80 // FUNCTION: SHH360 0x82ba5f18
 {
 	for (unsigned int i = 0; i < 6; ++i)
 	{
@@ -356,7 +356,7 @@ void TSilentHillLoadSaveInterface::CopyGameDataToCostumeData() // FUNCTION: SHH 
 	}
 }
 
-void TSilentHillLoadSaveInterface::CreateCurrentGame(const char* fileName, const unsigned short* displayName) // FUNCTION: SHH 0x10ee4df0
+void TSilentHillLoadSaveInterface::CreateCurrentGame(const char* fileName, const unsigned short* displayName) // FUNCTION: SHH 0x10ee4df0 // STUB: SHH360 0x82ba6be0
 {
 	if (m_pGameData)
 	{
@@ -365,7 +365,7 @@ void TSilentHillLoadSaveInterface::CreateCurrentGame(const char* fileName, const
 	m_pGameData = new TSilentHillSaveGameData(fileName, displayName, MAX_DISPLAY_NAME_LENGTH, SAVE_GAME_DATA_SIZE);
 }
 
-void TSilentHillLoadSaveInterface::DestroyCurrentGame() // FUNCTION: SHH 0x10ee4ed0
+void TSilentHillLoadSaveInterface::DestroyCurrentGame() // FUNCTION: SHH 0x10ee4ed0 // FUNCTION: SHH360 0x82ba6c68
 {
 	if (m_pGameData)
 	{
@@ -375,13 +375,13 @@ void TSilentHillLoadSaveInterface::DestroyCurrentGame() // FUNCTION: SHH 0x10ee4
 	CreateCurrentGame("shv_save", reinterpret_cast<const unsigned short*>(L"Silent Hill: Homecoming"));
 }
 
-TSessionReturnCode TSilentHillLoadSaveInterface::SaveCurrentGame() // FUNCTION: SHH 0x10ee4f50
+TSessionReturnCode TSilentHillLoadSaveInterface::SaveCurrentGame() // FUNCTION: SHH 0x10ee4f50 // FUNCTION: SHH360 0x82ba6000
 {
 	m_pSessionStorageManager->SaveGame(m_pGameData, m_scurrentUserId, m_scurrentDeviceId);
 	return SRC_Pending;
 }
 
-TSessionReturnCode TSilentHillLoadSaveInterface::LoadCurrentGame(bool bLoading) // FUNCTION: SHH 0x10ee4f90
+TSessionReturnCode TSilentHillLoadSaveInterface::LoadCurrentGame(bool bLoading) // FUNCTION: SHH 0x10ee4f90 // STUB: SHH360 0x82ba6cd8
 {
 	if (!IsUserSignedIn(m_scurrentUserId))
 	{
@@ -407,7 +407,7 @@ TSessionReturnCode TSilentHillLoadSaveInterface::LoadCurrentGame(bool bLoading) 
 	return SRC_Pending;
 }
 
-void TSilentHillLoadSaveInterface::OnUserSignedIn(int userIndex) // FUNCTION: SHH 0x10ee5060
+void TSilentHillLoadSaveInterface::OnUserSignedIn(int userIndex) // FUNCTION: SHH 0x10ee5060 // FUNCTION: SHH360 0x82ba6050
 {
 	if (m_scurrentUserId == userIndex)
 	{
@@ -430,12 +430,12 @@ void TSilentHillLoadSaveInterface::OnUserSignedIn(int userIndex) // FUNCTION: SH
 	}
 }
 
-void TSilentHillLoadSaveInterface::SetUserAsCurrent(int userIndex) // FUNCTION: SHH 0x10ee50d0
+void TSilentHillLoadSaveInterface::SetUserAsCurrent(int userIndex) // FUNCTION: SHH 0x10ee50d0 // STUB: SHH360 0x82ba6db8
 {
 	m_scurrentUserId = userIndex;
 }
 
-void TSilentHillLoadSaveInterface::OnUserSignedOut(int userIndex) // FUNCTION: SHH 0x10ee50f0
+void TSilentHillLoadSaveInterface::OnUserSignedOut(int userIndex) // FUNCTION: SHH 0x10ee50f0 // STUB: SHH360 0x82ba6f50
 {
 	TLoadSaveInterface::OnUserSignedOut(userIndex);
 	if (userIndex != m_scurrentUserId)
@@ -496,7 +496,7 @@ void TSilentHillLoadSaveInterface::OnUserSignedOut(int userIndex) // FUNCTION: S
 	}
 }
 
-void TSilentHillLoadSaveInterface::OnGuideActivated() // FUNCTION: SHH 0x10ee5360
+void TSilentHillLoadSaveInterface::OnGuideActivated() // FUNCTION: SHH 0x10ee5360 // FUNCTION: SHH360 0x82ba60e0
 {
 	if (!m_bGuidePausedGame)
 	{
@@ -536,7 +536,7 @@ void TSilentHillLoadSaveInterface::OnGuideActivated() // FUNCTION: SHH 0x10ee536
 	}
 }
 
-void TSilentHillLoadSaveInterface::OnGuideDeactivated() // FUNCTION: SHH 0x10ee5420
+void TSilentHillLoadSaveInterface::OnGuideDeactivated() // FUNCTION: SHH 0x10ee5420 // FUNCTION: SHH360 0x82ba61b0
 {
 	if (m_bGuidePausedGame)
 	{
@@ -622,15 +622,15 @@ void TSilentHillLoadSaveInterface::OnGuideDeactivated() // FUNCTION: SHH 0x10ee5
 	}
 }
 
-void TSilentHillLoadSaveInterface::OnCustomMusicStarted() // FUNCTION: SHH 0x10ee56d0
+void TSilentHillLoadSaveInterface::OnCustomMusicStarted() // FUNCTION: SHH 0x10ee56d0 // FUNCTION: SHH360 0x82ba63b8
 {
 }
 
-void TSilentHillLoadSaveInterface::OnCustomMusicStopped() // FUNCTION: SHH 0x10ee56e0
+void TSilentHillLoadSaveInterface::OnCustomMusicStopped() // FUNCTION: SHH 0x10ee56e0 // FUNCTION: SHH360 0x82ba63c0
 {
 }
 
-void TSilentHillLoadSaveInterface::OnStorageDeviceSelected(int deviceId) // FUNCTION: SHH 0x10ee56f0
+void TSilentHillLoadSaveInterface::OnStorageDeviceSelected(int deviceId) // FUNCTION: SHH 0x10ee56f0 // FUNCTION: SHH360 0x82ba63c8
 {
 	m_scurrentDeviceId = deviceId;
 	if (TManager_SilentHill::GameMode() == GAMEMODE_Shell)
@@ -649,7 +649,7 @@ void TSilentHillLoadSaveInterface::OnStorageDeviceSelected(int deviceId) // FUNC
 	}
 }
 
-void TSilentHillLoadSaveInterface::OnStorageDeviceChanged() // FUNCTION: SHH 0x10ee5750
+void TSilentHillLoadSaveInterface::OnStorageDeviceChanged() // FUNCTION: SHH 0x10ee5750 // FUNCTION: SHH360 0x82ba6440
 {
 	if (TManager_SilentHill::GameMode() == GAMEMODE_Shell)
 	{
@@ -667,7 +667,7 @@ void TSilentHillLoadSaveInterface::OnStorageDeviceChanged() // FUNCTION: SHH 0x1
 	}
 }
 
-void TSilentHillLoadSaveInterface::OnSaveGameSuccess() // FUNCTION: SHH 0x10ee57a0
+void TSilentHillLoadSaveInterface::OnSaveGameSuccess() // FUNCTION: SHH 0x10ee57a0 // FUNCTION: SHH360 0x82ba64b0
 {
 	if (TManager_SilentHill::GameMode() == GAMEMODE_Shell)
 	{
@@ -685,7 +685,7 @@ void TSilentHillLoadSaveInterface::OnSaveGameSuccess() // FUNCTION: SHH 0x10ee57
 	}
 }
 
-void TSilentHillLoadSaveInterface::OnLoadGameSuccess() // FUNCTION: SHH 0x10ee57f0
+void TSilentHillLoadSaveInterface::OnLoadGameSuccess() // FUNCTION: SHH 0x10ee57f0 // FUNCTION: SHH360 0x82ba6520
 {
 	if (TManager_SilentHill::GameMode() == GAMEMODE_Shell)
 	{
@@ -703,7 +703,7 @@ void TSilentHillLoadSaveInterface::OnLoadGameSuccess() // FUNCTION: SHH 0x10ee57
 	}
 }
 
-void TSilentHillLoadSaveInterface::OnSaveGameFailed(Sessions::TSessionReturnCode returnCode, int lastError) // FUNCTION: SHH 0x10ee5840
+void TSilentHillLoadSaveInterface::OnSaveGameFailed(Sessions::TSessionReturnCode returnCode, int lastError) // FUNCTION: SHH 0x10ee5840 // FUNCTION: SHH360 0x82ba6590
 {
 	if (TManager_SilentHill::GameMode() == GAMEMODE_Shell)
 	{
@@ -721,7 +721,7 @@ void TSilentHillLoadSaveInterface::OnSaveGameFailed(Sessions::TSessionReturnCode
 	}
 }
 
-void TSilentHillLoadSaveInterface::OnLoadGameFailed(Sessions::TSessionReturnCode returnCode, int lastError) // FUNCTION: SHH 0x10ee58a0
+void TSilentHillLoadSaveInterface::OnLoadGameFailed(Sessions::TSessionReturnCode returnCode, int lastError) // FUNCTION: SHH 0x10ee58a0 // FUNCTION: SHH360 0x82ba6600
 {
 	if (TManager_SilentHill::GameMode() == GAMEMODE_Shell)
 	{
@@ -739,21 +739,21 @@ void TSilentHillLoadSaveInterface::OnLoadGameFailed(Sessions::TSessionReturnCode
 	}
 }
 
-const char* TSilentHillLoadSaveInterface::PC_GetApplicationFolderName() const // FUNCTION: SHH 0x10ee5900
+const char* TSilentHillLoadSaveInterface::PC_GetApplicationFolderName() const // FUNCTION: SHH 0x10ee5900 // STUB: SHH360 0x82ba6670
 {
 	return s_pcApplicationFolderName;
 }
 
-const char* TSilentHillLoadSaveInterface::Xbox_GetThumbnailFileName() const // FUNCTION: SHH 0x10ee5910
+const char* TSilentHillLoadSaveInterface::Xbox_GetThumbnailFileName() const // FUNCTION: SHH 0x10ee5910 // FUNCTION: SHH360 0x82ba6680
 {
 	return s_xboxThumbnailFileName;
 }
 
 } // namespace Sessions
 
-INSTANCE_IMPLEMENT(ISilentHillLoadSaveManager, IEntity) // FUNCTION: SHH 0x10ee5920 // FUNCTION: SHH 0x10ee5930 // FUNCTION: SHH 0x10ee5940 // FUNCTION: SHH 0x10ee5950 // FUNCTION: SHH 0x10ee5960
+INSTANCE_IMPLEMENT(ISilentHillLoadSaveManager, IEntity) // FUNCTION: SHH 0x10ee5920 // FUNCTION: SHH 0x10ee5930 // FUNCTION: SHH 0x10ee5940 // FUNCTION: SHH 0x10ee5950 // FUNCTION: SHH 0x10ee5960 // FUNCTION: SHH360 0x82ba6698 // FUNCTION: SHH360 0x82ba66a8 // FUNCTION: SHH360 0x82ba66b8 // FUNCTION: SHH360 0x82ba66c0 // STUB: SHH360 0x82ba66d0
 
-ISilentHillLoadSaveManager::ISilentHillLoadSaveManager() // FUNCTION: SHH 0x10ee59a0
+ISilentHillLoadSaveManager::ISilentHillLoadSaveManager() // FUNCTION: SHH 0x10ee59a0 // FUNCTION: SHH360 0x82ba7398
 {
 	managerFlags |= 0x8408;
 	m_timerGroup = 20;
@@ -761,7 +761,7 @@ ISilentHillLoadSaveManager::ISilentHillLoadSaveManager() // FUNCTION: SHH 0x10ee
 	Sessions::TSilentHillLoadSaveInterface::Instance()->Init();
 }
 
-bool ISilentHillLoadSaveManager::Init() // FUNCTION: SHH 0x10ee5a30
+bool ISilentHillLoadSaveManager::Init() // FUNCTION: SHH 0x10ee5a30 // FUNCTION: SHH360 0x82ba7598
 {
 	if (!IObject::Init())
 	{
@@ -777,28 +777,28 @@ bool ISilentHillLoadSaveManager::Init() // FUNCTION: SHH 0x10ee5a30
 	return true;
 }
 
-void ISilentHillLoadSaveManager::InitInLevel() // FUNCTION: SHH 0x10ee5a80
+void ISilentHillLoadSaveManager::InitInLevel() // FUNCTION: SHH 0x10ee5a80 // STUB: SHH360 0x82ba6700
 {
 	Sessions::TSilentHillLoadSaveInterface::Instance()->InitInLevel();
 }
 
-void ISilentHillLoadSaveManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ee5aa0
+void ISilentHillLoadSaveManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ee5aa0 // FUNCTION: SHH360 0x82ba6750
 {
 	Sessions::TSilentHillLoadSaveInterface::Instance()->Tick();
 }
 
-void ISilentHillLoadSaveManager::Object_Remove() // FUNCTION: SHH 0x10ee5ad0
+void ISilentHillLoadSaveManager::Object_Remove() // FUNCTION: SHH 0x10ee5ad0 // FUNCTION: SHH360 0x82ba6768
 {
 	Sessions::TSilentHillLoadSaveInterface::Reset();
 }
 
 // Compiler-generated and template instances in this object:
-// FUNCTION: SHH 0x10ee6500 ??1TSilentHillSaveGameData@Sessions@@QAE@XZ
-// FUNCTION: SHH 0x10ee66f0 ??_GISilentHillLoadSaveManager@@UAEPAXI@Z
-// FUNCTION: SHH 0x10ee6730 ?CreateInstance@?$TScriptDefTemplate@UISilentHillLoadSaveManager@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10ee68b0 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillLoadSaveManager@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10ee68e0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillLoadSaveManager@@@@MAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10ee6a80 ??_G?$TScriptDefTemplate@UISilentHillLoadSaveManager@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10ee6500 ??1TSilentHillSaveGameData@Sessions@@QAE@XZ // FUNCTION: SHH360 0x82ba5e20
+// FUNCTION: SHH 0x10ee66f0 ??_GISilentHillLoadSaveManager@@UAEPAXI@Z // FUNCTION: SHH360 0x82ba7548
+// FUNCTION: SHH 0x10ee6730 ?CreateInstance@?$TScriptDefTemplate@UISilentHillLoadSaveManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82ba67c8
+// FUNCTION: SHH 0x10ee68b0 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillLoadSaveManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82ba71e8
+// FUNCTION: SHH 0x10ee68e0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillLoadSaveManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82ba7610
+// FUNCTION: SHH 0x10ee6a80 ??_G?$TScriptDefTemplate@UISilentHillLoadSaveManager@@@@UAEPAXI@Z // STUB: SHH360 0x82ba68a0
 
 // GLOBAL: SHH 0x118ff370
 const char* UNLOCKABLE_COSTUMES[] =

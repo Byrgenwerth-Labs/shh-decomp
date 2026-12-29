@@ -98,7 +98,7 @@ static unsigned hash(char *str, size_t n)
 ** of the table to 0.
 */
 
-LPXMLHTABLE XMLAPI XMLHTable_Create(LPXMLHTABLE table, size_t size) // FUNCTION: SHH 0x10f6d340
+LPXMLHTABLE XMLAPI XMLHTable_Create(LPXMLHTABLE table, size_t size) // FUNCTION: SHH 0x10f6d340 // FUNCTION: SHH360 0x82c50fe0
 {
       size_t i;
       XMLHTABLEBUCKET **temp;
@@ -124,7 +124,7 @@ LPXMLHTABLE XMLAPI XMLHTable_Create(LPXMLHTABLE table, size_t size) // FUNCTION:
 ** NULL if the key wasn't in the table previously.
 */
 
-void XMLAPI *XMLHTable_Insert(LPXMLHTABLE table, char *key, void *data) // FUNCTION: SHH 0x10f6d3b0
+void XMLAPI *XMLHTable_Insert(LPXMLHTABLE table, char *key, void *data) // FUNCTION: SHH 0x10f6d3b0 // FUNCTION: SHH360 0x82c51058
 {
       unsigned val = hash(key, table->size);
       XMLHTABLEBUCKET *ptr;
@@ -186,7 +186,7 @@ void XMLAPI *XMLHTable_Insert(LPXMLHTABLE table, char *key, void *data) // FUNCT
 ** the key is not in the table.
 */
 
-void XMLAPI *XMLHTable_Lookup(LPXMLHTABLE table, char *key) // FUNCTION: SHH 0x10f6d630
+void XMLAPI *XMLHTable_Lookup(LPXMLHTABLE table, char *key) // FUNCTION: SHH 0x10f6d630 // FUNCTION: SHH360 0x82c511a8
 {
       unsigned val = hash(key, table->size);
       XMLHTABLEBUCKET *ptr;
@@ -207,7 +207,7 @@ void XMLAPI *XMLHTable_Lookup(LPXMLHTABLE table, char *key) // FUNCTION: SHH 0x1
 ** data, or NULL if not present.
 */
 
-void XMLAPI *XMLHTable_Remove(LPXMLHTABLE table, char *key) // FUNCTION: SHH 0x10f6d6f0
+void XMLAPI *XMLHTable_Remove(LPXMLHTABLE table, char *key) // FUNCTION: SHH 0x10f6d6f0 // FUNCTION: SHH360 0x82c51250
 {
       unsigned val = hash(key, table->size);
       void *data;
@@ -286,7 +286,7 @@ static int free_node(char *key, void *data, void *table)
 ** structure itself belongs to the caller.
 */
 
-int XMLAPI XMLHTable_Destroy(LPXMLHTABLE table, int (*func)(char *, void *, void *), int FreeTable) // FUNCTION: SHH 0x10f6d840
+int XMLAPI XMLHTable_Destroy(LPXMLHTABLE table, int (*func)(char *, void *, void *), int FreeTable) // FUNCTION: SHH 0x10f6d840 // FUNCTION: SHH360 0x82c51408
 {	
 	int ret;
 	table->userdata = table; /* can use userdata, since it will be trashed anyway... */
@@ -310,7 +310,7 @@ int XMLAPI XMLHTable_Destroy(LPXMLHTABLE table, int (*func)(char *, void *, void
 ** for copying hashtable for example).
 */
 
-int XMLAPI XMLHTable_Enumerate(LPXMLHTABLE table, int (*func)(char *, void *, void *)) // FUNCTION: SHH 0x10f6d8e0
+int XMLAPI XMLHTable_Enumerate(LPXMLHTABLE table, int (*func)(char *, void *, void *)) // FUNCTION: SHH 0x10f6d8e0 // FUNCTION: SHH360 0x82c51378
 {
       unsigned i, ret;
       XMLHTABLEBUCKET *temp, *next;

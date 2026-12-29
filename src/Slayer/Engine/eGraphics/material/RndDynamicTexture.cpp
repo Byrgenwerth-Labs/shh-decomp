@@ -102,7 +102,7 @@ static const unsigned int g_TextureSizes[RND_PROCTEXTURE_FORMAT_NUMTYPES][2] =
 
 
 
-TRndPixelFormat TRndDynamicTexture::GetInternalPixelFormat(TRndDynamicTextureFormat format) // FUNCTION: SHH 0x1106a8f0
+TRndPixelFormat TRndDynamicTexture::GetInternalPixelFormat(TRndDynamicTextureFormat format) // FUNCTION: SHH 0x1106a8f0 // FUNCTION: SHH360 0x828808a8
 {
 
 	TRndPixelFormat pixFormat = RND_NUM_PIXELFORMATS;
@@ -141,7 +141,7 @@ TRndPixelFormat TRndDynamicTexture::GetInternalPixelFormat(TRndDynamicTextureFor
 
 
 
-bool TRndDynamicTexture::IsInternallySharedFormat(TRndDynamicTextureFormat format) // FUNCTION: SHH 0x1106a9b0
+bool TRndDynamicTexture::IsInternallySharedFormat(TRndDynamicTextureFormat format) // FUNCTION: SHH 0x1106a9b0 // FUNCTION: SHH360 0x828809a8
 {
 
 	if (format >= RND_PROCTEXTURE_FORMAT_8BITINTEGER_64x64 &&
@@ -152,7 +152,7 @@ bool TRndDynamicTexture::IsInternallySharedFormat(TRndDynamicTextureFormat forma
 
 
 
-unsigned int TRndDynamicTexture::GetNumberOfTextureChannels(TRndDynamicTextureFormat format) // FUNCTION: SHH 0x1106a9d0
+unsigned int TRndDynamicTexture::GetNumberOfTextureChannels(TRndDynamicTextureFormat format) // FUNCTION: SHH 0x1106a9d0 // FUNCTION: SHH360 0x828809b8
 {
 
 	unsigned int numChannels = 0;
@@ -181,7 +181,7 @@ unsigned int TRndDynamicTexture::GetNumberOfTextureChannels(TRndDynamicTextureFo
 
 
 
-void TRndDynamicTexture::GetPixelShaderMask(const TRndDynamicTextureMaskChannel mask, float* pDestFloatMask) // FUNCTION: SHH 0x1106aad0
+void TRndDynamicTexture::GetPixelShaderMask(const TRndDynamicTextureMaskChannel mask, float* pDestFloatMask) // FUNCTION: SHH 0x1106aad0 // FUNCTION: SHH360 0x82880a98
 {
 
 	for (unsigned int i = 0; i < RND_PROCTEXTUREMASKCHANNEL_NUMTYPES; ++i)
@@ -201,7 +201,7 @@ void TRndDynamicTexture::GetPixelShaderMask(const TRndDynamicTextureMaskChannel 
 
 
 
-void TRndDynamicTexture::GetDriverMask(const TRndDynamicTextureMaskChannel mask, unsigned int& destDriverMask) // FUNCTION: SHH 0x1106ab70
+void TRndDynamicTexture::GetDriverMask(const TRndDynamicTextureMaskChannel mask, unsigned int& destDriverMask) // FUNCTION: SHH 0x1106ab70 // FUNCTION: SHH360 0x82880b10
 {
 	destDriverMask = 0;
 
@@ -219,7 +219,7 @@ void TRndDynamicTexture::GetDriverMask(const TRndDynamicTextureMaskChannel mask,
 
 
 
-const char* TRndDynamicTexture::GetStringFromFormat(TRndDynamicTextureFormat format) // FUNCTION: SHH 0x1106abd0
+const char* TRndDynamicTexture::GetStringFromFormat(TRndDynamicTextureFormat format) // FUNCTION: SHH 0x1106abd0 // FUNCTION: SHH360 0x82880b68
 {
 	ASSERT(format < RND_PROCTEXTURE_FORMAT_NUMTYPES);
 
@@ -229,7 +229,7 @@ const char* TRndDynamicTexture::GetStringFromFormat(TRndDynamicTextureFormat for
 
 
 
-TRndDynamicTextureFormat TRndDynamicTexture::GetFormatFromString(const char* strFormat) // FUNCTION: SHH 0x1106ac10
+TRndDynamicTextureFormat TRndDynamicTexture::GetFormatFromString(const char* strFormat) // FUNCTION: SHH 0x1106ac10 // FUNCTION: SHH360 0x82880bc0
 {
 
 	TRndDynamicTextureFormat format = RND_PROCTEXTURE_FORMAT_NUMTYPES;
@@ -252,12 +252,12 @@ TRndDynamicTextureFormat TRndDynamicTexture::GetFormatFromString(const char* str
 
 
 
-unsigned int TRndDynamicTexture::GetWidthOfFormat(TRndDynamicTextureFormat format) // FUNCTION: SHH 0x1106ad10
+unsigned int TRndDynamicTexture::GetWidthOfFormat(TRndDynamicTextureFormat format) // FUNCTION: SHH 0x1106ad10 // FUNCTION: SHH360 0x82880c80
 {
 	return g_TextureSizes[format][0];
 }
 
-unsigned int TRndDynamicTexture::GetHeightOfFormat(TRndDynamicTextureFormat format) // FUNCTION: SHH 0x1106ad20
+unsigned int TRndDynamicTexture::GetHeightOfFormat(TRndDynamicTextureFormat format) // FUNCTION: SHH 0x1106ad20 // FUNCTION: SHH360 0x82880c98
 {
 	return g_TextureSizes[format][1];
 }

@@ -6,9 +6,9 @@
 
 
 short sq_idx_Alex_Investigation_Enter_WorkBench;
-SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_WorkBench, char_script_Alex, "Alex_Investigation_Enter_WorkBench", sq_idx_Alex_Investigation_Enter_WorkBench) // FUNCTION: SHH 0x108f66e0
+SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_WorkBench, char_script_Alex, "Alex_Investigation_Enter_WorkBench", sq_idx_Alex_Investigation_Enter_WorkBench) // FUNCTION: SHH 0x108f66e0 // FUNCTION: SHH360 0x82c8b780
 
-SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_WorkBench) // FUNCTION: SHH 0x108f6730
+SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_WorkBench) // FUNCTION: SHH 0x108f6730 // STUB: SHH360 0x82c89d18
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_suspended);
@@ -22,9 +22,9 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_WorkBench) // FUNCTION: SHH 0x
 	m_stylePoseCounts[2] = 5;
 	m_stylePoseCounts[3] = 3;
 	m_pPoseViewSightBoneName = "bind_sight";
-SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_WorkBench) // FUNCTION: SHH 0x108f67b0
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_WorkBench, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f6870
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_WorkBench, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.SetupNPoseBlendRatios(0.0f, 0.0f); c.UpdateBlendRatio(0, 1.0f); c.SendMessageToInvestigation(18, 0);) // FUNCTION: SHH 0x108f6890
+SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_WorkBench) // FUNCTION: SHH 0x108f67b0 // FUNCTION: SHH360 0x82c89d78
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_WorkBench, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f6870 // FUNCTION: SHH360 0x82c894f8
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_WorkBench, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.SetupNPoseBlendRatios(0.0f, 0.0f); c.UpdateBlendRatio(0, 1.0f); c.SendMessageToInvestigation(18, 0);) // FUNCTION: SHH 0x108f6890 // FUNCTION: SHH360 0x82c89500
 
 
 
@@ -32,9 +32,9 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_WorkBench) // FUNCTION: SHH 
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_WorkBench, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f68e0
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_WorkBench, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f6900
-SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_WorkBench, char_script_Alex) // FUNCTION: SHH 0x108f6920
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_WorkBench, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f68e0 // FUNCTION: SHH360 0x82c89560
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_WorkBench, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f6900 // FUNCTION: SHH360 0x82c89568
+SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_WorkBench, char_script_Alex) // FUNCTION: SHH 0x108f6920 // FUNCTION: SHH360 0x82c89570
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_WorkBench)
 
@@ -44,9 +44,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_WorkBench)
 
 
 short sq_idx_Alex_Investigation_Enter_Desk_Slider_Puzzle;
-SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_Desk_Slider_Puzzle, char_script_Alex, "Alex_Investigation_Enter_Desk_Slider_Puzzle", sq_idx_Alex_Investigation_Enter_Desk_Slider_Puzzle) // FUNCTION: SHH 0x108f6950
+SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_Desk_Slider_Puzzle, char_script_Alex, "Alex_Investigation_Enter_Desk_Slider_Puzzle", sq_idx_Alex_Investigation_Enter_Desk_Slider_Puzzle) // FUNCTION: SHH 0x108f6950 // FUNCTION: SHH360 0x82c8ae28
 
-SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_Desk_Slider_Puzzle) // FUNCTION: SHH 0x108f69a0
+SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_Desk_Slider_Puzzle) // FUNCTION: SHH 0x108f69a0 // STUB: SHH360 0x82c89e50
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_suspended);
@@ -60,9 +60,9 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_Desk_Slider_Puzzle) // FUNCTIO
 	m_stylePoseCounts[2] = 5;
 	m_stylePoseCounts[3] = 3;
 	m_pPoseViewSightBoneName = "bind_sight";
-SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_Desk_Slider_Puzzle) // FUNCTION: SHH 0x108f6a20
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Desk_Slider_Puzzle, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f6ae0
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Desk_Slider_Puzzle, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.InvestigationCamera_SetFOV(30.0f, 0.0f); c.SetupNPoseBlendRatios(0.0f, -0.6f); c.UpdateBlendRatio(0, 1.0f); c.SendMessageToInvestigation(18, 0);) // FUNCTION: SHH 0x108f6b00
+SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_Desk_Slider_Puzzle) // FUNCTION: SHH 0x108f6a20 // FUNCTION: SHH360 0x82c89eb0
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Desk_Slider_Puzzle, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f6ae0 // FUNCTION: SHH360 0x82c89578
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Desk_Slider_Puzzle, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.InvestigationCamera_SetFOV(30.0f, 0.0f); c.SetupNPoseBlendRatios(0.0f, -0.6f); c.UpdateBlendRatio(0, 1.0f); c.SendMessageToInvestigation(18, 0);) // FUNCTION: SHH 0x108f6b00 // FUNCTION: SHH360 0x82c89580
 
 
 
@@ -71,9 +71,9 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_Desk_Slider_Puzzle) // FUNCT
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Desk_Slider_Puzzle, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f6b70
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Desk_Slider_Puzzle, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f6b90
-SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_Desk_Slider_Puzzle, char_script_Alex) // FUNCTION: SHH 0x108f6bb0
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Desk_Slider_Puzzle, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f6b70 // FUNCTION: SHH360 0x82c89608
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Desk_Slider_Puzzle, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f6b90 // FUNCTION: SHH360 0x82c89610
+SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_Desk_Slider_Puzzle, char_script_Alex) // FUNCTION: SHH 0x108f6bb0 // FUNCTION: SHH360 0x82c89618
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_Desk_Slider_Puzzle)
 
@@ -83,9 +83,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_Desk_Slider_Puzzle)
 
 
 short sq_idx_Alex_Investigation_Enter_ToiletTub;
-SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_ToiletTub, char_script_Alex, "Alex_Investigation_Enter_ToiletTub", sq_idx_Alex_Investigation_Enter_ToiletTub) // FUNCTION: SHH 0x108f6be0
+SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_ToiletTub, char_script_Alex, "Alex_Investigation_Enter_ToiletTub", sq_idx_Alex_Investigation_Enter_ToiletTub) // FUNCTION: SHH 0x108f6be0 // FUNCTION: SHH360 0x82c8aee0
 
-SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_ToiletTub) // FUNCTION: SHH 0x108f6c30
+SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_ToiletTub) // FUNCTION: SHH 0x108f6c30 // STUB: SHH360 0x82c89f88
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_suspended);
 
@@ -96,19 +96,19 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_ToiletTub) // FUNCTION: SHH 0x
 	m_stylePoseCounts[2] = 3;
 	m_stylePoseCounts[3] = 3;
 
-SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_ToiletTub) // FUNCTION: SHH 0x108f6ca0
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_ToiletTub, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f6d60
+SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_ToiletTub) // FUNCTION: SHH 0x108f6ca0 // FUNCTION: SHH360 0x82c89fd0
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_ToiletTub, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f6d60 // FUNCTION: SHH360 0x82c89620
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_ToiletTub, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
 		c.InvestigationCamera_SetFOV(40.0f, 0.0f);
 		c.SetupNPoseBlendRatios(0.0f, 0.0f);
 
-		c.UpdateBlendRatio(0, 1.0f);) // FUNCTION: SHH 0x108f6d80
+		c.UpdateBlendRatio(0, 1.0f);) // FUNCTION: SHH 0x108f6d80 // FUNCTION: SHH360 0x82c89628
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_ToiletTub, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f6de0
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_ToiletTub, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f6e00
-SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_ToiletTub, char_script_Alex) // FUNCTION: SHH 0x108f6e20
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_ToiletTub, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f6de0 // FUNCTION: SHH360 0x82c89698
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_ToiletTub, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f6e00 // FUNCTION: SHH360 0x82c896a0
+SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_ToiletTub, char_script_Alex) // FUNCTION: SHH 0x108f6e20 // FUNCTION: SHH360 0x82c896a8
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_ToiletTub)
 
@@ -117,9 +117,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_ToiletTub)
 
 
 short sq_idx_Alex_Investigation_Enter_Keypad_Standing;
-SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_Keypad_Standing, char_script_Alex, "Alex_Investigation_Enter_Keypad_Standing", sq_idx_Alex_Investigation_Enter_Keypad_Standing) // FUNCTION: SHH 0x108f6e50
+SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_Keypad_Standing, char_script_Alex, "Alex_Investigation_Enter_Keypad_Standing", sq_idx_Alex_Investigation_Enter_Keypad_Standing) // FUNCTION: SHH 0x108f6e50 // FUNCTION: SHH360 0x82c8af98
 
-SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_Keypad_Standing) // FUNCTION: SHH 0x108f6ea0
+SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_Keypad_Standing) // FUNCTION: SHH 0x108f6ea0 // STUB: SHH360 0x82c8a0a8
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_defaultCategory.Set(_sqcat_looped);
@@ -133,9 +133,9 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_Keypad_Standing) // FUNCTION: 
 	m_stylePoseCounts[2] = 3;
 	m_stylePoseCounts[3] = 3;
 	m_pPoseViewSightBoneName = "bind_sight";
-SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_Keypad_Standing) // FUNCTION: SHH 0x108f6f20
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Keypad_Standing, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f6fe0
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Keypad_Standing, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.InvestigationCamera_SetFOV(30.0f, 0.0f); c.SetupNPoseBlendRatios(0.0f, 0.0f); c.UpdateBlendRatio(0, 1.0f); c.SendMessageToInvestigation(16, 0);) // FUNCTION: SHH 0x108f7000
+SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_Keypad_Standing) // FUNCTION: SHH 0x108f6f20 // FUNCTION: SHH360 0x82c8a108
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Keypad_Standing, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f6fe0 // FUNCTION: SHH360 0x82c896b0
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Keypad_Standing, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.InvestigationCamera_SetFOV(30.0f, 0.0f); c.SetupNPoseBlendRatios(0.0f, 0.0f); c.UpdateBlendRatio(0, 1.0f); c.SendMessageToInvestigation(16, 0);) // FUNCTION: SHH 0x108f7000 // FUNCTION: SHH360 0x82c896b8
 
 
 
@@ -144,9 +144,9 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_Keypad_Standing) // FUNCTION
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Keypad_Standing, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f7060
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Keypad_Standing, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f7080
-SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_Keypad_Standing, char_script_Alex) // FUNCTION: SHH 0x108f70a0
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Keypad_Standing, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f7060 // FUNCTION: SHH360 0x82c89738
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Keypad_Standing, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f7080 // FUNCTION: SHH360 0x82c89740
+SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_Keypad_Standing, char_script_Alex) // FUNCTION: SHH 0x108f70a0 // FUNCTION: SHH360 0x82c89748
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_Keypad_Standing)
 
@@ -156,9 +156,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_Keypad_Standing)
 
 
 short sq_idx_Alex_Investigation_Enter_XRay_Standing;
-SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_XRay_Standing, char_script_Alex, "Alex_Investigation_Enter_XRay_Standing", sq_idx_Alex_Investigation_Enter_XRay_Standing) // FUNCTION: SHH 0x108f70d0
+SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_XRay_Standing, char_script_Alex, "Alex_Investigation_Enter_XRay_Standing", sq_idx_Alex_Investigation_Enter_XRay_Standing) // FUNCTION: SHH 0x108f70d0 // FUNCTION: SHH360 0x82c8b050
 
-SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_XRay_Standing) // FUNCTION: SHH 0x108f7120
+SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_XRay_Standing) // FUNCTION: SHH 0x108f7120 // STUB: SHH360 0x82c8a1e0
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_defaultCategory.Set(_sqcat_looped);
@@ -170,18 +170,18 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_XRay_Standing) // FUNCTION: SH
 	m_stylePoseCounts[2] = 3;
 	m_stylePoseCounts[3] = 3;
 
-SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_XRay_Standing) // FUNCTION: SHH 0x108f7190
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_XRay_Standing, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f7250
+SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_XRay_Standing) // FUNCTION: SHH 0x108f7190 // FUNCTION: SHH360 0x82c8a230
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_XRay_Standing, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f7250 // FUNCTION: SHH360 0x82c89750
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_XRay_Standing, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter),
 		c.SetupNPoseBlendRatios(0.0f, 0.0f);
-		c.UpdateBlendRatio(0, 1.0f);) // FUNCTION: SHH 0x108f7270
+		c.UpdateBlendRatio(0, 1.0f);) // FUNCTION: SHH 0x108f7270 // FUNCTION: SHH360 0x82c89758
 
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_XRay_Standing, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f72b0
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_XRay_Standing, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f72d0
-SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_XRay_Standing, char_script_Alex) // FUNCTION: SHH 0x108f72f0
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_XRay_Standing, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f72b0 // FUNCTION: SHH360 0x82c897a8
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_XRay_Standing, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f72d0 // FUNCTION: SHH360 0x82c897b0
+SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_XRay_Standing, char_script_Alex) // FUNCTION: SHH 0x108f72f0 // FUNCTION: SHH360 0x82c897b8
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_XRay_Standing)
 
@@ -190,9 +190,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_XRay_Standing)
 
 
 short sq_idx_Alex_Investigation_Enter_CoffinPuzzle;
-SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_CoffinPuzzle, char_script_Alex, "Alex_Investigation_Enter_CoffinPuzzle", sq_idx_Alex_Investigation_Enter_CoffinPuzzle) // FUNCTION: SHH 0x108f7320
+SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_CoffinPuzzle, char_script_Alex, "Alex_Investigation_Enter_CoffinPuzzle", sq_idx_Alex_Investigation_Enter_CoffinPuzzle) // FUNCTION: SHH 0x108f7320 // FUNCTION: SHH360 0x82c8b108
 
-SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_CoffinPuzzle) // FUNCTION: SHH 0x108f7370
+SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_CoffinPuzzle) // FUNCTION: SHH 0x108f7370 // STUB: SHH360 0x82c8a308
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_suspended);
 
@@ -203,9 +203,9 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_CoffinPuzzle) // FUNCTION: SHH
 	m_stylePoseCounts[2] = 3;
 	m_stylePoseCounts[3] = 3;
 
-SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_CoffinPuzzle) // FUNCTION: SHH 0x108f73e0
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_CoffinPuzzle, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f74a0
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_CoffinPuzzle, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.InvestigationCamera_SetFOV(45.0f, 0.0f); c.SetupNPoseBlendRatios(0.0f, 0.0f); c.UpdateBlendRatio(0, 1.0f); c.SendMessageToInvestigation(18, 0);) // FUNCTION: SHH 0x108f74c0
+SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_CoffinPuzzle) // FUNCTION: SHH 0x108f73e0 // FUNCTION: SHH360 0x82c8a350
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_CoffinPuzzle, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f74a0 // FUNCTION: SHH360 0x82c897c0
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_CoffinPuzzle, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.InvestigationCamera_SetFOV(45.0f, 0.0f); c.SetupNPoseBlendRatios(0.0f, 0.0f); c.UpdateBlendRatio(0, 1.0f); c.SendMessageToInvestigation(18, 0);) // FUNCTION: SHH 0x108f74c0 // FUNCTION: SHH360 0x82c897c8
 
 
 
@@ -214,9 +214,9 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_CoffinPuzzle) // FUNCTION: S
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_CoffinPuzzle, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f7520
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_CoffinPuzzle, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f7540
-SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_CoffinPuzzle, char_script_Alex) // FUNCTION: SHH 0x108f7560
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_CoffinPuzzle, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f7520 // FUNCTION: SHH360 0x82c89848
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_CoffinPuzzle, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f7540 // FUNCTION: SHH360 0x82c89850
+SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_CoffinPuzzle, char_script_Alex) // FUNCTION: SHH 0x108f7560 // FUNCTION: SHH360 0x82c89858
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_CoffinPuzzle)
 
@@ -226,9 +226,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_CoffinPuzzle)
 
 
 short sq_idx_Alex_Investigation_Enter_Bookshelf;
-SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_Bookshelf, char_script_Alex, "Alex_Investigation_Enter_Bookshelf", sq_idx_Alex_Investigation_Enter_Bookshelf) // FUNCTION: SHH 0x108f7590
+SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_Bookshelf, char_script_Alex, "Alex_Investigation_Enter_Bookshelf", sq_idx_Alex_Investigation_Enter_Bookshelf) // FUNCTION: SHH 0x108f7590 // FUNCTION: SHH360 0x82c8b1c0
 
-SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_Bookshelf) // FUNCTION: SHH 0x108f75e0
+SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_Bookshelf) // FUNCTION: SHH 0x108f75e0 // STUB: SHH360 0x82c8a428
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_defaultCategory.Set(_sqcat_looped);
@@ -242,9 +242,9 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_Bookshelf) // FUNCTION: SHH 0x
 	m_stylePoseCounts[2] = 3;
 	m_stylePoseCounts[3] = 3;
 	m_pPoseViewSightBoneName = "bind_sight";
-SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_Bookshelf) // FUNCTION: SHH 0x108f7660
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Bookshelf, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f7720
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Bookshelf, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.SetupNPoseBlendRatios(0.0f, 0.0f); c.UpdateBlendRatio(0, 1.0f); c.SendMessageToInvestigation(18, 0);) // FUNCTION: SHH 0x108f7740
+SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_Bookshelf) // FUNCTION: SHH 0x108f7660 // FUNCTION: SHH360 0x82c8a488
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Bookshelf, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f7720 // FUNCTION: SHH360 0x82c89860
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Bookshelf, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.SetupNPoseBlendRatios(0.0f, 0.0f); c.UpdateBlendRatio(0, 1.0f); c.SendMessageToInvestigation(18, 0);) // FUNCTION: SHH 0x108f7740 // FUNCTION: SHH360 0x82c89868
 
 
 
@@ -252,9 +252,9 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_Bookshelf) // FUNCTION: SHH 
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Bookshelf, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f7790
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Bookshelf, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f77b0
-SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_Bookshelf, char_script_Alex) // FUNCTION: SHH 0x108f77d0
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Bookshelf, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f7790 // FUNCTION: SHH360 0x82c898c8
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Bookshelf, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f77b0 // FUNCTION: SHH360 0x82c898d0
+SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_Bookshelf, char_script_Alex) // FUNCTION: SHH 0x108f77d0 // FUNCTION: SHH360 0x82c898d8
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_Bookshelf)
 
@@ -263,9 +263,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_Bookshelf)
 
 
 short sq_idx_Alex_Investigation_Enter_FoundCross;
-SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_FoundCross, char_script_Alex, "Alex_Investigation_Enter_FoundCross", sq_idx_Alex_Investigation_Enter_FoundCross) // FUNCTION: SHH 0x108f7800
+SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_FoundCross, char_script_Alex, "Alex_Investigation_Enter_FoundCross", sq_idx_Alex_Investigation_Enter_FoundCross) // FUNCTION: SHH 0x108f7800 // FUNCTION: SHH360 0x82c8b278
 
-SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_FoundCross) // FUNCTION: SHH 0x108f7850
+SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_FoundCross) // FUNCTION: SHH 0x108f7850 // STUB: SHH360 0x82c8a560
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_defaultCategory.Set(_sqcat_looped);
@@ -279,9 +279,9 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_FoundCross) // FUNCTION: SHH 0
 	m_stylePoseCounts[2] = 3;
 	m_stylePoseCounts[3] = 3;
 	m_pPoseViewSightBoneName = "bind_sight";
-SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_FoundCross) // FUNCTION: SHH 0x108f78d0
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_FoundCross, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f7990
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_FoundCross, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.InvestigationCamera_SetFOV(80.0f, 0.0f); c.SetupNPoseBlendRatios(0.0f, 0.0f); c.UpdateBlendRatio(0, 1.0f); c.SendMessageToInvestigation(16, 0);) // FUNCTION: SHH 0x108f79b0
+SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_FoundCross) // FUNCTION: SHH 0x108f78d0 // FUNCTION: SHH360 0x82c8a5c0
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_FoundCross, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f7990 // FUNCTION: SHH360 0x82c898e0
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_FoundCross, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.InvestigationCamera_SetFOV(80.0f, 0.0f); c.SetupNPoseBlendRatios(0.0f, 0.0f); c.UpdateBlendRatio(0, 1.0f); c.SendMessageToInvestigation(16, 0);) // FUNCTION: SHH 0x108f79b0 // FUNCTION: SHH360 0x82c898e8
 
 
 
@@ -290,9 +290,9 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_FoundCross) // FUNCTION: SHH
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_FoundCross, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f7a10
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_FoundCross, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f7a30
-SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_FoundCross, char_script_Alex) // FUNCTION: SHH 0x108f7a50
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_FoundCross, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f7a10 // FUNCTION: SHH360 0x82c89968
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_FoundCross, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f7a30 // FUNCTION: SHH360 0x82c89970
+SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_FoundCross, char_script_Alex) // FUNCTION: SHH 0x108f7a50 // FUNCTION: SHH360 0x82c89978
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_FoundCross)
 
@@ -301,9 +301,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_FoundCross)
 
 
 short sq_idx_Alex_Investigation_Enter_IronCurtain;
-SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_IronCurtain, char_script_Alex, "Alex_Investigation_Enter_IronCurtain", sq_idx_Alex_Investigation_Enter_IronCurtain) // FUNCTION: SHH 0x108f7a80
+SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_IronCurtain, char_script_Alex, "Alex_Investigation_Enter_IronCurtain", sq_idx_Alex_Investigation_Enter_IronCurtain) // FUNCTION: SHH 0x108f7a80 // FUNCTION: SHH360 0x82c8b330
 
-SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_IronCurtain) // FUNCTION: SHH 0x108f7ad0
+SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_IronCurtain) // FUNCTION: SHH 0x108f7ad0 // STUB: SHH360 0x82c8a698
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_defaultCategory.Set(_sqcat_looped);
@@ -317,9 +317,9 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_IronCurtain) // FUNCTION: SHH 
 	m_stylePoseCounts[2] = 3;
 	m_stylePoseCounts[3] = 3;
 	m_pPoseViewSightBoneName = "bind_sight";
-SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_IronCurtain) // FUNCTION: SHH 0x108f7b50
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_IronCurtain, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f7c10
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_IronCurtain, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.InvestigationCamera_SetFOV(80.0f, 0.0f); c.SetupNPoseBlendRatios(0.0f, -0.6f); c.UpdateBlendRatio(0, 1.0f); c.SendMessageToInvestigation(17, 0);) // FUNCTION: SHH 0x108f7c30
+SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_IronCurtain) // FUNCTION: SHH 0x108f7b50 // FUNCTION: SHH360 0x82c8a6f8
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_IronCurtain, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f7c10 // FUNCTION: SHH360 0x82c89980
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_IronCurtain, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.InvestigationCamera_SetFOV(80.0f, 0.0f); c.SetupNPoseBlendRatios(0.0f, -0.6f); c.UpdateBlendRatio(0, 1.0f); c.SendMessageToInvestigation(17, 0);) // FUNCTION: SHH 0x108f7c30 // FUNCTION: SHH360 0x82c89988
 
 
 
@@ -328,9 +328,9 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_IronCurtain) // FUNCTION: SH
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_IronCurtain, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f7ca0
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_IronCurtain, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f7cc0
-SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_IronCurtain, char_script_Alex) // FUNCTION: SHH 0x108f7ce0
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_IronCurtain, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f7ca0 // FUNCTION: SHH360 0x82c89a10
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_IronCurtain, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f7cc0 // FUNCTION: SHH360 0x82c89a18
+SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_IronCurtain, char_script_Alex) // FUNCTION: SHH 0x108f7ce0 // FUNCTION: SHH360 0x82c89a20
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_IronCurtain)
 
@@ -341,9 +341,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_IronCurtain)
 
 
 short sq_idx_Alex_Investigation_Enter_Table;
-SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_Table, char_script_Alex, "Alex_Investigation_Enter_Table", sq_idx_Alex_Investigation_Enter_Table) // FUNCTION: SHH 0x108f7d10
+SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_Table, char_script_Alex, "Alex_Investigation_Enter_Table", sq_idx_Alex_Investigation_Enter_Table) // FUNCTION: SHH 0x108f7d10 // FUNCTION: SHH360 0x82c8b3e8
 
-SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_Table) // FUNCTION: SHH 0x108f7d60
+SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_Table) // FUNCTION: SHH 0x108f7d60 // STUB: SHH360 0x82c8a7d0
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_defaultCategory.Set(_sqcat_looped);
@@ -357,9 +357,9 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_Table) // FUNCTION: SHH 0x108f
 	m_stylePoseCounts[2] = 3;
 	m_stylePoseCounts[3] = 3;
 	m_pPoseViewSightBoneName = "bind_sight";
-SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_Table) // FUNCTION: SHH 0x108f7de0
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Table, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f7ea0
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Table, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.InvestigationCamera_SetFOV(30.0f, 0.0f); c.SetupNPoseBlendRatios(0.0f, 0.0f); c.UpdateBlendRatio(0, 1.0f); c.SendMessageToInvestigation(16, 0);) // FUNCTION: SHH 0x108f7ec0
+SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_Table) // FUNCTION: SHH 0x108f7de0 // FUNCTION: SHH360 0x82c8a830
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Table, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f7ea0 // FUNCTION: SHH360 0x82c89a28
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Table, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.InvestigationCamera_SetFOV(30.0f, 0.0f); c.SetupNPoseBlendRatios(0.0f, 0.0f); c.UpdateBlendRatio(0, 1.0f); c.SendMessageToInvestigation(16, 0);) // FUNCTION: SHH 0x108f7ec0 // FUNCTION: SHH360 0x82c89a30
 
 
 
@@ -368,9 +368,9 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_Table) // FUNCTION: SHH 0x10
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Table, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f7f20
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Table, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f7f40
-SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_Table, char_script_Alex) // FUNCTION: SHH 0x108f7f60
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Table, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f7f20 // FUNCTION: SHH360 0x82c89ab0
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_Table, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f7f40 // FUNCTION: SHH360 0x82c89ab8
+SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_Table, char_script_Alex) // FUNCTION: SHH 0x108f7f60 // FUNCTION: SHH360 0x82c89ac0
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_Table)
 
@@ -381,9 +381,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_Table)
 
 
 short sq_idx_Alex_Investigation_Enter_WallLook;
-SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_WallLook, char_script_Alex, "Alex_Investigation_Enter_WallLook", sq_idx_Alex_Investigation_Enter_WallLook) // FUNCTION: SHH 0x108f7f90
+SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_WallLook, char_script_Alex, "Alex_Investigation_Enter_WallLook", sq_idx_Alex_Investigation_Enter_WallLook) // FUNCTION: SHH 0x108f7f90 // FUNCTION: SHH360 0x82c8b4a0
 
-SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_WallLook) // FUNCTION: SHH 0x108f7fe0
+SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_WallLook) // FUNCTION: SHH 0x108f7fe0 // STUB: SHH360 0x82c8a908
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_defaultCategory.Set(_sqcat_looped);
@@ -397,9 +397,9 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_WallLook) // FUNCTION: SHH 0x1
 	m_stylePoseCounts[2] = 3;
 	m_stylePoseCounts[3] = 3;
 	m_pPoseViewSightBoneName = "bind_sight";
-SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_WallLook) // FUNCTION: SHH 0x108f8060
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_WallLook, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f8120
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_WallLook, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.InvestigationCamera_SetFOV(80.0f, 0.1f); c.SetupNPoseBlendRatios(0.0f, 0.5f); c.UpdateBlendRatio(0, 1.0f); c.SendMessageToInvestigation(17, 0);) // FUNCTION: SHH 0x108f8140
+SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_WallLook) // FUNCTION: SHH 0x108f8060 // FUNCTION: SHH360 0x82c8a968
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_WallLook, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f8120 // FUNCTION: SHH360 0x82c89ac8
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_WallLook, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.InvestigationCamera_SetFOV(80.0f, 0.1f); c.SetupNPoseBlendRatios(0.0f, 0.5f); c.UpdateBlendRatio(0, 1.0f); c.SendMessageToInvestigation(17, 0);) // FUNCTION: SHH 0x108f8140 // FUNCTION: SHH360 0x82c89ad0
 
 
 
@@ -408,9 +408,9 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_WallLook) // FUNCTION: SHH 0
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_WallLook, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f81b0
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_WallLook, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f81d0
-SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_WallLook, char_script_Alex) // FUNCTION: SHH 0x108f81f0
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_WallLook, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f81b0 // FUNCTION: SHH360 0x82c89b50
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_WallLook, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f81d0 // FUNCTION: SHH360 0x82c89b58
+SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_WallLook, char_script_Alex) // FUNCTION: SHH 0x108f81f0 // FUNCTION: SHH360 0x82c89b60
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_WallLook)
 
@@ -419,9 +419,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_WallLook)
 
 
 short sq_idx_Alex_Investigation_Enter_KnifeBench;
-SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_KnifeBench, char_script_Alex, "Alex_Investigation_Enter_KnifeBench", sq_idx_Alex_Investigation_Enter_KnifeBench) // FUNCTION: SHH 0x108f8220
+SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_KnifeBench, char_script_Alex, "Alex_Investigation_Enter_KnifeBench", sq_idx_Alex_Investigation_Enter_KnifeBench) // FUNCTION: SHH 0x108f8220 // FUNCTION: SHH360 0x82c8b558
 
-SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_KnifeBench) // FUNCTION: SHH 0x108f8270
+SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_KnifeBench) // FUNCTION: SHH 0x108f8270 // STUB: SHH360 0x82c8aa40
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_suspended);
@@ -435,19 +435,19 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_KnifeBench) // FUNCTION: SHH 0
 	m_stylePoseCounts[2] = 5;
 	m_stylePoseCounts[3] = 3;
 	m_pPoseViewSightBoneName = "bind_sight";
-SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_KnifeBench) // FUNCTION: SHH 0x108f82f0
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_KnifeBench, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f83b0
+SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_KnifeBench) // FUNCTION: SHH 0x108f82f0 // FUNCTION: SHH360 0x82c8aaa0
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_KnifeBench, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f83b0 // FUNCTION: SHH360 0x82c89b68
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_KnifeBench, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
 		c.SetupNPoseBlendRatios(0.0f, 0.0f);
-		c.UpdateBlendRatio(0, 1.0f);) // FUNCTION: SHH 0x108f83d0
+		c.UpdateBlendRatio(0, 1.0f);) // FUNCTION: SHH 0x108f83d0 // FUNCTION: SHH360 0x82c89b70
 
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_KnifeBench, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f8410
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_KnifeBench, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f8430
-SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_KnifeBench, char_script_Alex) // FUNCTION: SHH 0x108f8450
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_KnifeBench, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f8410 // FUNCTION: SHH360 0x82c89bc0
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_KnifeBench, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f8430 // FUNCTION: SHH360 0x82c89bc8
+SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_KnifeBench, char_script_Alex) // FUNCTION: SHH 0x108f8450 // FUNCTION: SHH360 0x82c89bd0
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_KnifeBench)
 
@@ -458,9 +458,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_KnifeBench)
 
 
 short sq_idx_Alex_Investigation_Enter_KnifeBench2;
-SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_KnifeBench2, char_script_Alex, "Alex_Investigation_Enter_KnifeBench2", sq_idx_Alex_Investigation_Enter_KnifeBench2) // FUNCTION: SHH 0x108f8480
+SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_KnifeBench2, char_script_Alex, "Alex_Investigation_Enter_KnifeBench2", sq_idx_Alex_Investigation_Enter_KnifeBench2) // FUNCTION: SHH 0x108f8480 // FUNCTION: SHH360 0x82c8b610
 
-SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_KnifeBench2) // FUNCTION: SHH 0x108f84d0
+SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_KnifeBench2) // FUNCTION: SHH 0x108f84d0 // STUB: SHH360 0x82c8ab78
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_suspended);
@@ -474,9 +474,9 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_KnifeBench2) // FUNCTION: SHH 
 
 
 
-SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_KnifeBench2) // FUNCTION: SHH 0x108f8540
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_KnifeBench2, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f8600
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_KnifeBench2, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.InvestigationCamera_SetFOV(60.0f, 0.0f); c.SetupNPoseBlendRatios(0.0f, -0.8f); c.UpdateBlendRatio(0, 1.0f); c.SendMessageToInvestigation(17, 0);) // FUNCTION: SHH 0x108f8620
+SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_KnifeBench2) // FUNCTION: SHH 0x108f8540 // FUNCTION: SHH360 0x82c8abc8
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_KnifeBench2, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f8600 // FUNCTION: SHH360 0x82c89bd8
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_KnifeBench2, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter), c.InvestigationCamera_SetFOV(60.0f, 0.0f); c.SetupNPoseBlendRatios(0.0f, -0.8f); c.UpdateBlendRatio(0, 1.0f); c.SendMessageToInvestigation(17, 0);) // FUNCTION: SHH 0x108f8620 // FUNCTION: SHH360 0x82c89be0
 
 
 
@@ -485,9 +485,9 @@ SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_KnifeBench2) // FUNCTION: SH
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_KnifeBench2, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f8690
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_KnifeBench2, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f86b0
-SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_KnifeBench2, char_script_Alex) // FUNCTION: SHH 0x108f86d0
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_KnifeBench2, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f8690 // FUNCTION: SHH360 0x82c89c68
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_KnifeBench2, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f86b0 // FUNCTION: SHH360 0x82c89c70
+SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_KnifeBench2, char_script_Alex) // FUNCTION: SHH 0x108f86d0 // FUNCTION: SHH360 0x82c89c78
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_KnifeBench2)
 
@@ -495,9 +495,9 @@ SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_KnifeBench2)
 
 
 short sq_idx_Alex_Investigation_Enter_WheelOfFate;
-SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_WheelOfFate, char_script_Alex, "Alex_Investigation_Enter_WheelOfFate", sq_idx_Alex_Investigation_Enter_WheelOfFate) // FUNCTION: SHH 0x108f8700
+SCRIPT_SEQUENCE(seq_Alex_Investigation_Enter_WheelOfFate, char_script_Alex, "Alex_Investigation_Enter_WheelOfFate", sq_idx_Alex_Investigation_Enter_WheelOfFate) // FUNCTION: SHH 0x108f8700 // FUNCTION: SHH360 0x82c8b6c8
 
-SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_WheelOfFate) // FUNCTION: SHH 0x108f8750
+SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_WheelOfFate) // FUNCTION: SHH 0x108f8750 // STUB: SHH360 0x82c8aca0
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_suspended);
 	m_defaultCategory.Set(_sqcat_looped);
@@ -511,19 +511,19 @@ SCRIPT_SEQUENCE_INIT(seq_Alex_Investigation_Enter_WheelOfFate) // FUNCTION: SHH 
 	m_stylePoseCounts[2] = 3;
 	m_stylePoseCounts[3] = 3;
 	m_pPoseViewSightBoneName = "bind_sight";
-SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_WheelOfFate) // FUNCTION: SHH 0x108f87d0
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_WheelOfFate, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f8890
+SCRIPT_SEQUENCE_EVENTS(seq_Alex_Investigation_Enter_WheelOfFate) // FUNCTION: SHH 0x108f87d0 // FUNCTION: SHH360 0x82c8ad00
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_WheelOfFate, char_script_Alex, TDummyCondition condition, ) // FUNCTION: SHH 0x108f8890 // FUNCTION: SHH360 0x82c89c80
 	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_WheelOfFate, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Enter),
 
 		c.InvestigationCamera_SetFOV(80.0f, 0.0f);
 		c.SetupNPoseBlendRatios(0.0f, -0.6f);
 
 
-		c.UpdateBlendRatio(0, 1.0f);) // FUNCTION: SHH 0x108f88b0
+		c.UpdateBlendRatio(0, 1.0f);) // FUNCTION: SHH 0x108f88b0 // FUNCTION: SHH360 0x82c89c88
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_WheelOfFate, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f8910
-	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_WheelOfFate, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f8930
-SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_WheelOfFate, char_script_Alex) // FUNCTION: SHH 0x108f8950
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_WheelOfFate, char_script_Alex, TAnimEventCondition condition(TAnimEventCondition::Exit), ) // FUNCTION: SHH 0x108f8910 // FUNCTION: SHH360 0x82c89d00
+	SCRIPT_SEQUENCE_EVENT(seq_Alex_Investigation_Enter_WheelOfFate, char_script_Alex, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x108f8930 // FUNCTION: SHH360 0x82c89d08
+SCRIPT_SEQUENCE_TICK(seq_Alex_Investigation_Enter_WheelOfFate, char_script_Alex) // FUNCTION: SHH 0x108f8950 // FUNCTION: SHH360 0x82c89d10
 
 SCRIPT_SEQUENCE_INSTANCE(seq_Alex_Investigation_Enter_WheelOfFate)

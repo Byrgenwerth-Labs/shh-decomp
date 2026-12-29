@@ -72,7 +72,7 @@ static TIDString s_vtxFormatName;
 
 
 
-void TRndVtxFormat::Init() // FUNCTION: SHH 0x1105bb90
+void TRndVtxFormat::Init() // FUNCTION: SHH 0x1105bb90 // STUB: SHH360 0x828759f0
 {
 	s_vtxFormatCnt = 0;
 	s_currentAttributeID = 0;
@@ -81,7 +81,7 @@ void TRndVtxFormat::Init() // FUNCTION: SHH 0x1105bb90
 
 
 
-void TRndVtxFormat::ShutDown() // FUNCTION: SHH 0x1105bbc0
+void TRndVtxFormat::ShutDown() // FUNCTION: SHH 0x1105bbc0 // STUB: SHH360 0x82876a40
 {
 	for (unsigned int i = 0; i < s_vtxFormatCnt; ++i)
 	{
@@ -96,7 +96,7 @@ void TRndVtxFormat::ShutDown() // FUNCTION: SHH 0x1105bbc0
 
 
 
-TRndVtxFormat::TRndVtxFormat() // FUNCTION: SHH 0x1105bc60
+TRndVtxFormat::TRndVtxFormat() // FUNCTION: SHH 0x1105bc60 // STUB: SHH360 0x82875a10
 {
 	m_refCount = 0;
 	m_numVtxAttributes = 0;
@@ -107,7 +107,7 @@ TRndVtxFormat::TRndVtxFormat() // FUNCTION: SHH 0x1105bc60
 
 
 
-TRndVtxFormat::TRndVtxFormat(unsigned short numAttributes) // FUNCTION: SHH 0x1105bce0
+TRndVtxFormat::TRndVtxFormat(unsigned short numAttributes) // FUNCTION: SHH 0x1105bce0 // STUB: SHH360 0x82875a58
 {
 	m_refCount = 0;
 	m_numVtxAttributes = numAttributes;
@@ -118,7 +118,7 @@ TRndVtxFormat::TRndVtxFormat(unsigned short numAttributes) // FUNCTION: SHH 0x11
 
 
 
-TRndVtxFormat::~TRndVtxFormat() // FUNCTION: SHH 0x1105bd90
+TRndVtxFormat::~TRndVtxFormat() // FUNCTION: SHH 0x1105bd90 // STUB: SHH360 0x82876808
 {
 	UnRegister(this);
 	ShutdownPlatformSpecific();
@@ -176,7 +176,7 @@ static TIDString MakeVtxFormatName(const TRndVtxAttribute* pAttributes, int numA
 	return TIDString(name);
 }
 
-TRndVtxFormat* TRndVtxFormat::MemoryImagePostLoad() // FUNCTION: SHH 0x1105be20
+TRndVtxFormat* TRndVtxFormat::MemoryImagePostLoad() // FUNCTION: SHH 0x1105be20 // STUB: SHH360 0x82876858
 {
 	s_vtxFormatName = MakeVtxFormatName(m_pVtxAttributes, m_numVtxAttributes);
 	return Register(true, m_pVtxAttributes, m_numVtxAttributes, true);
@@ -191,7 +191,7 @@ TRndVtxFormat* TRndVtxFormat::MemoryImagePostLoad() // FUNCTION: SHH 0x1105be20
 
 
 
-void TRndVtxFormat::Begin(unsigned short numAttributes) // FUNCTION: SHH 0x1105bf70
+void TRndVtxFormat::Begin(unsigned short numAttributes) // FUNCTION: SHH 0x1105bf70 // FUNCTION: SHH360 0x82875b70
 {
 	s_numVtxAttributes = numAttributes;
 	s_currentAttributeID = 0;
@@ -212,7 +212,7 @@ void TRndVtxFormat::Begin(unsigned short numAttributes) // FUNCTION: SHH 0x1105b
 
 
 
-void TRndVtxFormat::Destroy(TRndVtxFormat* pVtxFormat) // FUNCTION: SHH 0x1105c040
+void TRndVtxFormat::Destroy(TRndVtxFormat* pVtxFormat) // FUNCTION: SHH 0x1105c040 // STUB: SHH360 0x828769b0
 {
 	if (!pVtxFormat)
 	{
@@ -230,7 +230,7 @@ void TRndVtxFormat::Destroy(TRndVtxFormat* pVtxFormat) // FUNCTION: SHH 0x1105c0
 }
 
 
-void TRndVtxFormat::UnRegister(TRndVtxFormat* pVtxFormat) // FUNCTION: SHH 0x1105c0d0
+void TRndVtxFormat::UnRegister(TRndVtxFormat* pVtxFormat) // FUNCTION: SHH 0x1105c0d0 // FUNCTION: SHH360 0x82875b88
 {
 	for (unsigned int i = 0; i < MAX_REGISTERED_FORMATS; ++i)
 	{
@@ -336,7 +336,7 @@ TRndVtxFormat* TRndVtxFormat::Register(bool createPlatformData, const TRndVtxAtt
 
 
 
-TRndVtxFormat* TRndVtxFormat::LoadFromArchive(TArchive& archive, bool addToDB) // FUNCTION: SHH 0x1105c610
+TRndVtxFormat* TRndVtxFormat::LoadFromArchive(TArchive& archive, bool addToDB) // FUNCTION: SHH 0x1105c610 // STUB: SHH360 0x82875eb0
 {
 	unsigned short numAttributes;
 	archive << numAttributes;
@@ -385,7 +385,7 @@ TRndVtxFormat* TRndVtxFormat::LoadFromArchive(TArchive& archive, bool addToDB) /
 
 
 
-void TRndVtxFormat::AddVtxAttribute(TRndVtxAttributeUsage usage, TRndVtxAttributeSize size) // FUNCTION: SHH 0x1105c750
+void TRndVtxFormat::AddVtxAttribute(TRndVtxAttributeUsage usage, TRndVtxAttributeSize size) // FUNCTION: SHH 0x1105c750 // STUB: SHH360 0x82875fc0
 {
 	ASSERTMSG(s_numVtxAttributes, TString("Cannot set vertex attribute - attributes not allocated"));
 	ASSERTMSG(s_currentAttributeID < s_numVtxAttributes, TString("Tried to add too many attributes"));
@@ -396,7 +396,7 @@ void TRndVtxFormat::AddVtxAttribute(TRndVtxAttributeUsage usage, TRndVtxAttribut
 
 
 
-void TRndVtxFormat::AddStreamDelimiter(unsigned short streamIdx) // FUNCTION: SHH 0x1105c910
+void TRndVtxFormat::AddStreamDelimiter(unsigned short streamIdx) // FUNCTION: SHH 0x1105c910 // STUB: SHH360 0x828760f0
 {
 	ASSERTMSG(s_numVtxAttributes, TString("Cannot set vertex attribute - attributes not allocated"));
 	ASSERTMSG(s_currentAttributeID < s_numVtxAttributes, TString("Tried to add too many attributes"));
@@ -442,7 +442,7 @@ void TRndVtxFormat::AddStreamDelimiter(unsigned short streamIdx) // FUNCTION: SH
 
 
 
-unsigned short TRndVtxFormat::CalculateVtxSizeForStream(unsigned short streamIdx) // FUNCTION: SHH 0x1105cae0
+unsigned short TRndVtxFormat::CalculateVtxSizeForStream(unsigned short streamIdx) // FUNCTION: SHH 0x1105cae0 // FUNCTION: SHH360 0x82876228
 {
 	unsigned short vtxSize = 0;
 	unsigned short delimiterIdx = 0;
@@ -477,7 +477,7 @@ unsigned short TRndVtxFormat::CalculateVtxSizeForStream(unsigned short streamIdx
 
 
 
-bool TRndVtxFormat::StreamContainsSkinningMatrices(unsigned short streamIdx) // FUNCTION: SHH 0x1105cbc0
+bool TRndVtxFormat::StreamContainsSkinningMatrices(unsigned short streamIdx) // FUNCTION: SHH 0x1105cbc0 // FUNCTION: SHH360 0x828762f0
 {
 	unsigned short currentStream = 0;
 	bool bContainsMatrices = false;
@@ -502,7 +502,7 @@ bool TRndVtxFormat::StreamContainsSkinningMatrices(unsigned short streamIdx) // 
 
 
 
-unsigned int TRndVtxFormat::GetByteOffsetForUsage(TRndVtxAttributeUsage usage, unsigned short streamID, unsigned short ordinal) const // FUNCTION: SHH 0x1105cc40
+unsigned int TRndVtxFormat::GetByteOffsetForUsage(TRndVtxAttributeUsage usage, unsigned short streamID, unsigned short ordinal) const // FUNCTION: SHH 0x1105cc40 // FUNCTION: SHH360 0x82876360
 {
 	unsigned int i = 0;
 	unsigned int usageCount = 0;
@@ -547,7 +547,7 @@ unsigned int TRndVtxFormat::GetByteOffsetForUsage(TRndVtxAttributeUsage usage, u
 
 
 
-unsigned int TRndVtxFormat::GetByteOffsetForUsageLastOrdinal(TRndVtxAttributeUsage usage, unsigned int& lastOrdinalCount, unsigned short streamID) const // FUNCTION: SHH 0x1105cd50
+unsigned int TRndVtxFormat::GetByteOffsetForUsageLastOrdinal(TRndVtxAttributeUsage usage, unsigned int& lastOrdinalCount, unsigned short streamID) const // FUNCTION: SHH 0x1105cd50 // FUNCTION: SHH360 0x82876448
 {
 	unsigned int i = 0;
 	unsigned int usageCount = 0;
@@ -595,7 +595,7 @@ unsigned int TRndVtxFormat::GetByteOffsetForUsageLastOrdinal(TRndVtxAttributeUsa
 
 
 
-TRndVtxFormat* TRndVtxFormat::CreateStaticVtxFormat(const TRndVtxFormat* pSrcVtxFormat) // FUNCTION: SHH 0x1105ce70
+TRndVtxFormat* TRndVtxFormat::CreateStaticVtxFormat(const TRndVtxFormat* pSrcVtxFormat) // FUNCTION: SHH 0x1105ce70 // STUB: SHH360 0x82876528
 {
 	s_numVtxAttributes = static_cast<unsigned short>(pSrcVtxFormat->m_numVtxAttributes + 2);
 	unsigned short i = 0;
@@ -651,7 +651,7 @@ TRndVtxFormat* TRndVtxFormat::CreateStaticVtxFormat(const TRndVtxFormat* pSrcVtx
 
 
 
-TRndVtxFormat* TRndVtxFormat::CreateStaticLightmappedVtxFormat(const TRndVtxFormat* pSrcVtxFormat) // FUNCTION: SHH 0x1105cfe0
+TRndVtxFormat* TRndVtxFormat::CreateStaticLightmappedVtxFormat(const TRndVtxFormat* pSrcVtxFormat) // FUNCTION: SHH 0x1105cfe0 // STUB: SHH360 0x82876620
 {
 	s_numVtxAttributes = static_cast<unsigned short>(pSrcVtxFormat->m_numVtxAttributes + 1);
 	unsigned short i = 0;
@@ -703,7 +703,7 @@ TRndVtxFormat* TRndVtxFormat::CreateStaticLightmappedVtxFormat(const TRndVtxForm
 
 
 
-TRndVtxFormat* TRndVtxFormat::CreateSkinnedVtxFormat(const TRndVtxFormat* pSrcVtxFormat) // FUNCTION: SHH 0x1105d130
+TRndVtxFormat* TRndVtxFormat::CreateSkinnedVtxFormat(const TRndVtxFormat* pSrcVtxFormat) // FUNCTION: SHH 0x1105d130 // STUB: SHH360 0x82876710
 {
 	s_numVtxAttributes = static_cast<unsigned short>(pSrcVtxFormat->m_numVtxAttributes + 2);
 	unsigned short i = 0;

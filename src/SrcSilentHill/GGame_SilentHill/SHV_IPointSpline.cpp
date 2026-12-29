@@ -14,50 +14,50 @@
 struct TControlPoint;
 struct TSplineCR;
 struct TStrippedIPointSpline;
-// FUNCTION: SHH 0x10ebcfa0 ??0?$TArray@PAUTControlPoint@@@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x10ebd070 ??0?$TArray@PAUTControlPoint@@@@QAE@XZ
-// FUNCTION: SHH 0x10ebd0f0 ??1?$TArray@PAUTControlPoint@@@@UAE@XZ
-// FUNCTION: SHH 0x10ebd1e0 ?Clear@?$TArray@PAUTControlPoint@@@@QAEXXZ
-// FUNCTION: SHH 0x10ebd260 ?Reset@?$TArray@PAUTControlPoint@@@@QAEXXZ
-// FUNCTION: SHH 0x10ebd310 ?OnHeapSwitch@?$TArray@PAUTControlPoint@@@@UAEXXZ
-// FUNCTION: SHH 0x10ebd350 ?OnHeapReset@?$TArray@PAUTControlPoint@@@@UAEXXZ
-// FUNCTION: SHH 0x10ebd410 ?Add@?$TArray@PAUTControlPoint@@@@QAEHABQAUTControlPoint@@@Z
-// FUNCTION: SHH 0x10ebd830 ?Remove@?$TArray@PAUTControlPoint@@@@QAE_NH@Z
-// FUNCTION: SHH 0x10ebde60 ??0?$TArray@PAUTSplineCR@@@@QAE@XZ
-// FUNCTION: SHH 0x10ebdee0 ??1?$TArray@PAUTSplineCR@@@@UAE@XZ
-// FUNCTION: SHH 0x10ebdfd0 ?OnHeapSwitch@?$TArray@PAUTSplineCR@@@@UAEXXZ
-// FUNCTION: SHH 0x10ebe010 ?OnHeapReset@?$TArray@PAUTSplineCR@@@@UAEXXZ
-// FUNCTION: SHH 0x10ebe0d0 ?Add@?$TArray@PAUTSplineCR@@@@QAEHABQAUTSplineCR@@@Z
-// FUNCTION: SHH 0x10ebe230 ?Remove@?$TArray@PAUTSplineCR@@@@QAE_NH@Z
-// FUNCTION: SHH 0x10ebe2a0 ?Contains@?$TArray@PAUTSplineCR@@@@QBE_NABQAUTSplineCR@@@Z
-// FUNCTION: SHH 0x10ebe3c0 ??0?$TArray@PAUTStrippedIPointSpline@@@@QAE@XZ
-// FUNCTION: SHH 0x10ebe440 ??1?$TArray@PAUTStrippedIPointSpline@@@@UAE@XZ
-// FUNCTION: SHH 0x10ebe530 ?OnHeapSwitch@?$TArray@PAUTStrippedIPointSpline@@@@UAEXXZ
-// FUNCTION: SHH 0x10ebe570 ?OnHeapReset@?$TArray@PAUTStrippedIPointSpline@@@@UAEXXZ
-// FUNCTION: SHH 0x10ebe630 ?Add@?$TArray@PAUTStrippedIPointSpline@@@@QAEHABQAUTStrippedIPointSpline@@@Z
-// FUNCTION: SHH 0x10ebe790 ?Contains@?$TArray@PAUTStrippedIPointSpline@@@@QBE_NABQAUTStrippedIPointSpline@@@Z
-// FUNCTION: SHH 0x10ebe890 ??_G?$TArray@PAUTControlPoint@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10ebea30 ??_E?$TArray@PAUTSplineCR@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10ebea70 ??_G?$TArray@PAUTStrippedIPointSpline@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10ebeab0 ?At@?$TArray@PAUTControlPoint@@@@QAEAAPAUTControlPoint@@H@Z
-// FUNCTION: SHH 0x10ebeba0 ?At@?$TArray@PAUTControlPoint@@@@QBEABQAUTControlPoint@@H@Z
-// FUNCTION: SHH 0x10ebed20 ?Erase@?$TArray@PAUTControlPoint@@@@QAEXPAPAUTControlPoint@@0@Z
-// FUNCTION: SHH 0x10ebee00 ?Expand@?$TArray@PAUTControlPoint@@@@AAEXH@Z
-// FUNCTION: SHH 0x10ebeea0 ?MoveToNewBuffer@?$TArray@PAUTControlPoint@@@@AAEXXZ
-// FUNCTION: SHH 0x10ebf160 ?At@?$TArray@PAUTSplineCR@@@@QAEAAPAUTSplineCR@@H@Z
-// FUNCTION: SHH 0x10ebf250 ?Erase@?$TArray@PAUTSplineCR@@@@QAEXPAPAUTSplineCR@@0@Z
-// FUNCTION: SHH 0x10ebf330 ?Expand@?$TArray@PAUTSplineCR@@@@AAEXH@Z
-// FUNCTION: SHH 0x10ebf3d0 ?MoveToNewBuffer@?$TArray@PAUTSplineCR@@@@AAEXXZ
-// FUNCTION: SHH 0x10ebf7d0 ?Expand@?$TArray@PAUTStrippedIPointSpline@@@@AAEXH@Z
-// FUNCTION: SHH 0x10ebf870 ?MoveToNewBuffer@?$TArray@PAUTStrippedIPointSpline@@@@AAEXXZ
-// FUNCTION: SHH 0x10ec0370 ?SetAllocLength@?$TArray@PAUTControlPoint@@@@QAEXH@Z
-// FUNCTION: SHH 0x10ec0520 ?Allocate@?$TArray@PAUTControlPoint@@@@CAPAPAUTControlPoint@@H@Z
-// FUNCTION: SHH 0x10ec0570 ??$Add@PBQAUTControlPoint@@@?$TArray@PAUTControlPoint@@@@QAEXPBQAUTControlPoint@@0@Z
-// FUNCTION: SHH 0x10ec09d0 ?SetAllocLength@?$TArray@PAUTSplineCR@@@@QAEXH@Z
-// FUNCTION: SHH 0x10ec0b80 ?Allocate@?$TArray@PAUTSplineCR@@@@CAPAPAUTSplineCR@@H@Z
-// FUNCTION: SHH 0x10ec0bd0 ?SetAllocLength@?$TArray@PAUTStrippedIPointSpline@@@@QAEXH@Z
-// FUNCTION: SHH 0x10ec0d80 ?Allocate@?$TArray@PAUTStrippedIPointSpline@@@@CAPAPAUTStrippedIPointSpline@@H@Z
-// FUNCTION: SHH 0x10ec1010 ?Erase@?$TArray@PAUTStrippedIPointSpline@@@@QAEXPAPAUTStrippedIPointSpline@@0@Z
+// FUNCTION: SHH 0x10ebcfa0 ??0?$TArray@PAUTControlPoint@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82b8e548
+// FUNCTION: SHH 0x10ebd070 ??0?$TArray@PAUTControlPoint@@@@QAE@XZ // FUNCTION: SHH360 0x82b80be0
+// FUNCTION: SHH 0x10ebd0f0 ??1?$TArray@PAUTControlPoint@@@@UAE@XZ // FUNCTION: SHH360 0x82b87438
+// FUNCTION: SHH 0x10ebd1e0 ?Clear@?$TArray@PAUTControlPoint@@@@QAEXXZ // FUNCTION: SHH360 0x82b874b0
+// FUNCTION: SHH 0x10ebd260 ?Reset@?$TArray@PAUTControlPoint@@@@QAEXXZ // FUNCTION: SHH360 0x82b874f8
+// FUNCTION: SHH 0x10ebd310 ?OnHeapSwitch@?$TArray@PAUTControlPoint@@@@UAEXXZ // FUNCTION: SHH360 0x82b80c38
+// FUNCTION: SHH 0x10ebd350 ?OnHeapReset@?$TArray@PAUTControlPoint@@@@UAEXXZ // FUNCTION: SHH360 0x82b87560
+// FUNCTION: SHH 0x10ebd410 ?Add@?$TArray@PAUTControlPoint@@@@QAEHABQAUTControlPoint@@@Z // FUNCTION: SHH360 0x82b890a8
+// FUNCTION: SHH 0x10ebd830 ?Remove@?$TArray@PAUTControlPoint@@@@QAE_NH@Z // FUNCTION: SHH360 0x82b88a00
+// FUNCTION: SHH 0x10ebde60 ??0?$TArray@PAUTSplineCR@@@@QAE@XZ // FUNCTION: SHH360 0x82b80ce8
+// FUNCTION: SHH 0x10ebdee0 ??1?$TArray@PAUTSplineCR@@@@UAE@XZ // FUNCTION: SHH360 0x82b87710
+// FUNCTION: SHH 0x10ebdfd0 ?OnHeapSwitch@?$TArray@PAUTSplineCR@@@@UAEXXZ // FUNCTION: SHH360 0x82b80d40
+// FUNCTION: SHH 0x10ebe010 ?OnHeapReset@?$TArray@PAUTSplineCR@@@@UAEXXZ // FUNCTION: SHH360 0x82b87788
+// FUNCTION: SHH 0x10ebe0d0 ?Add@?$TArray@PAUTSplineCR@@@@QAEHABQAUTSplineCR@@@Z // FUNCTION: SHH360 0x82b892e8
+// FUNCTION: SHH 0x10ebe230 ?Remove@?$TArray@PAUTSplineCR@@@@QAE_NH@Z // FUNCTION: SHH360 0x82b88a60
+// FUNCTION: SHH 0x10ebe2a0 ?Contains@?$TArray@PAUTSplineCR@@@@QBE_NABQAUTSplineCR@@@Z // FUNCTION: SHH360 0x82b80d68
+// FUNCTION: SHH 0x10ebe3c0 ??0?$TArray@PAUTStrippedIPointSpline@@@@QAE@XZ // FUNCTION: SHH360 0x82b80db0
+// FUNCTION: SHH 0x10ebe440 ??1?$TArray@PAUTStrippedIPointSpline@@@@UAE@XZ // FUNCTION: SHH360 0x82b877f0
+// FUNCTION: SHH 0x10ebe530 ?OnHeapSwitch@?$TArray@PAUTStrippedIPointSpline@@@@UAEXXZ // FUNCTION: SHH360 0x82b80e08
+// FUNCTION: SHH 0x10ebe570 ?OnHeapReset@?$TArray@PAUTStrippedIPointSpline@@@@UAEXXZ // FUNCTION: SHH360 0x82b87868
+// FUNCTION: SHH 0x10ebe630 ?Add@?$TArray@PAUTStrippedIPointSpline@@@@QAEHABQAUTStrippedIPointSpline@@@Z // FUNCTION: SHH360 0x82b893c8
+// FUNCTION: SHH 0x10ebe790 ?Contains@?$TArray@PAUTStrippedIPointSpline@@@@QBE_NABQAUTStrippedIPointSpline@@@Z // FUNCTION: SHH360 0x82b80e28
+// FUNCTION: SHH 0x10ebe890 ??_G?$TArray@PAUTControlPoint@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b87a08
+// FUNCTION: SHH 0x10ebea30 ??_E?$TArray@PAUTSplineCR@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b87aa8
+// FUNCTION: SHH 0x10ebea70 ??_G?$TArray@PAUTStrippedIPointSpline@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b87af8
+// FUNCTION: SHH 0x10ebeab0 ?At@?$TArray@PAUTControlPoint@@@@QAEAAPAUTControlPoint@@H@Z // FUNCTION: SHH360 0x82b80ec0
+// FUNCTION: SHH 0x10ebeba0 ?At@?$TArray@PAUTControlPoint@@@@QBEABQAUTControlPoint@@H@Z // FUNCTION: SHH360 0x82b80f48
+// FUNCTION: SHH 0x10ebed20 ?Erase@?$TArray@PAUTControlPoint@@@@QAEXPAPAUTControlPoint@@0@Z // FUNCTION: SHH360 0x82b87b48
+// FUNCTION: SHH 0x10ebee00 ?Expand@?$TArray@PAUTControlPoint@@@@AAEXH@Z // STUB: SHH360 0x82b88ac0
+// FUNCTION: SHH 0x10ebeea0 ?MoveToNewBuffer@?$TArray@PAUTControlPoint@@@@AAEXXZ // FUNCTION: SHH360 0x82b87bf0
+// FUNCTION: SHH 0x10ebf160 ?At@?$TArray@PAUTSplineCR@@@@QAEAAPAUTSplineCR@@H@Z // FUNCTION: SHH360 0x82b810a8
+// FUNCTION: SHH 0x10ebf250 ?Erase@?$TArray@PAUTSplineCR@@@@QAEXPAPAUTSplineCR@@0@Z // FUNCTION: SHH360 0x82b87c80
+// FUNCTION: SHH 0x10ebf330 ?Expand@?$TArray@PAUTSplineCR@@@@AAEXH@Z // STUB: SHH360 0x82b88b68
+// FUNCTION: SHH 0x10ebf3d0 ?MoveToNewBuffer@?$TArray@PAUTSplineCR@@@@AAEXXZ // FUNCTION: SHH360 0x82b87d28
+// FUNCTION: SHH 0x10ebf7d0 ?Expand@?$TArray@PAUTStrippedIPointSpline@@@@AAEXH@Z // STUB: SHH360 0x82b88c10
+// FUNCTION: SHH 0x10ebf870 ?MoveToNewBuffer@?$TArray@PAUTStrippedIPointSpline@@@@AAEXXZ // FUNCTION: SHH360 0x82b87db8
+// FUNCTION: SHH 0x10ec0370 ?SetAllocLength@?$TArray@PAUTControlPoint@@@@QAEXH@Z // FUNCTION: SHH360 0x82b87e48
+// FUNCTION: SHH 0x10ec0520 ?Allocate@?$TArray@PAUTControlPoint@@@@CAPAPAUTControlPoint@@H@Z // FUNCTION: SHH360 0x82b81158
+// FUNCTION: SHH 0x10ec0570 ??$Add@PBQAUTControlPoint@@@?$TArray@PAUTControlPoint@@@@QAEXPBQAUTControlPoint@@0@Z // FUNCTION: SHH360 0x82b899e8
+// FUNCTION: SHH 0x10ec09d0 ?SetAllocLength@?$TArray@PAUTSplineCR@@@@QAEXH@Z // FUNCTION: SHH360 0x82b87fc8
+// FUNCTION: SHH 0x10ec0b80 ?Allocate@?$TArray@PAUTSplineCR@@@@CAPAPAUTSplineCR@@H@Z // FUNCTION: SHH360 0x82b81240
+// FUNCTION: SHH 0x10ec0bd0 ?SetAllocLength@?$TArray@PAUTStrippedIPointSpline@@@@QAEXH@Z // FUNCTION: SHH360 0x82b880e0
+// FUNCTION: SHH 0x10ec0d80 ?Allocate@?$TArray@PAUTStrippedIPointSpline@@@@CAPAPAUTStrippedIPointSpline@@H@Z // FUNCTION: SHH360 0x82b81278
+// FUNCTION: SHH 0x10ec1010 ?Erase@?$TArray@PAUTStrippedIPointSpline@@@@QAEXPAPAUTStrippedIPointSpline@@0@Z // FUNCTION: SHH360 0x82b83ab8
 #include "TInstRenderData.hpp"
 template TArray<TControlPoint*>::TArray(TArray<TControlPoint*> const&);
 template TArray<TControlPoint*>::TArray();
@@ -81,7 +81,7 @@ template void TArray<TStrippedIPointSpline*>::OnHeapSwitch();
 template void TArray<TStrippedIPointSpline*>::OnHeapReset();
 template int TArray<TStrippedIPointSpline*>::Add(TStrippedIPointSpline* const&);
 template bool TArray<TStrippedIPointSpline*>::Contains(TStrippedIPointSpline* const&)const ;
-// FUNCTION: SHH 0x10ebd570 ?Insert@?$TArray@PAUTControlPoint@@@@QAEPAPAUTControlPoint@@PAPAU2@ABQAU2@@Z
+// FUNCTION: SHH 0x10ebd570 ?Insert@?$TArray@PAUTControlPoint@@@@QAEPAPAUTControlPoint@@PAPAU2@ABQAU2@@Z // FUNCTION: SHH360 0x82b89188
 template TControlPoint*& TArray<TControlPoint*>::At(int);
 template TControlPoint* const& TArray<TControlPoint*>::At(int)const ;
 template void TArray<TControlPoint*>::Erase(TControlPoint**, TControlPoint**);
@@ -101,7 +101,7 @@ template TSplineCR** TArray<TSplineCR*>::Allocate(int);
 template void TArray<TStrippedIPointSpline*>::SetAllocLength(int);
 template TStrippedIPointSpline** TArray<TStrippedIPointSpline*>::Allocate(int);
 template void TArray<TStrippedIPointSpline*>::Erase(TStrippedIPointSpline**, TStrippedIPointSpline**);
-// FUNCTION: SHH 0x10ebec90 ?Add@?$TArray@PAUTControlPoint@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x10ebec90 ?Add@?$TArray@PAUTControlPoint@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82b8cd00
 template void TArray<TControlPoint*>::Add(TArray<TControlPoint*> const&);
 
 INSTANCE_IMPLEMENT(IPointSpline, IPoint) // FUNCTION: SHH 0x10ea8380 // FUNCTION: SHH 0x10ea8390 // FUNCTION: SHH 0x10ea83a0 // FUNCTION: SHH 0x10ea83b0 // FUNCTION: SHH 0x10ea83c0
@@ -332,9 +332,9 @@ int IPointSpline::SlayEd_Tick(float elapsed) // FUNCTION: SHH 0x10eab8e0
 
 ISplineManager* ISplineManager::s_pSplineManager = 0;
 
-INSTANCE_IMPLEMENT(ISplineManager, IObject) // FUNCTION: SHH 0x10eab9e0 // FUNCTION: SHH 0x10eab9f0 // FUNCTION: SHH 0x10eaba00 // FUNCTION: SHH 0x10eaba10 // FUNCTION: SHH 0x10eaba20
+INSTANCE_IMPLEMENT(ISplineManager, IObject) // FUNCTION: SHH 0x10eab9e0 // FUNCTION: SHH 0x10eab9f0 // FUNCTION: SHH 0x10eaba00 // FUNCTION: SHH 0x10eaba10 // FUNCTION: SHH 0x10eaba20 // FUNCTION: SHH360 0x82b80670 // FUNCTION: SHH360 0x82b80680 // FUNCTION: SHH360 0x82b80690 // FUNCTION: SHH360 0x82b80698 // STUB: SHH360 0x82b806a8
 
-ISplineManager::ISplineManager() // FUNCTION: SHH 0x10eaba60
+ISplineManager::ISplineManager() // FUNCTION: SHH 0x10eaba60 // FUNCTION: SHH360 0x82b88358
 {
 	m_nextID = 0;
 	managerFlags |= 0x2000000;
@@ -342,7 +342,7 @@ ISplineManager::ISplineManager() // FUNCTION: SHH 0x10eaba60
 	m_timerGroup = 9;
 }
 
-ISplineManager::~ISplineManager() // FUNCTION: SHH 0x10eabb10
+ISplineManager::~ISplineManager() // FUNCTION: SHH 0x10eabb10 // FUNCTION: SHH360 0x82b89be8
 {
 	for (unsigned int i = 0, nSplines = m_dpSplines.Length(); i < nSplines; ++i)
 	{
@@ -381,13 +381,13 @@ bool ISplineManager::SlayEd_BorrowData(IObject* pObj) // FUNCTION: SHH 0x10eabc3
 	return false;
 }
 
-void ISplineManager::Prop_Serialize() // FUNCTION: SHH 0x10eabe10
+void ISplineManager::Prop_Serialize() // FUNCTION: SHH 0x10eabe10 // FUNCTION: SHH360 0x82b8f6d8
 {
 	IObject::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddGrpList_("MGR_StrippedIPointSplines", m_dSlayEdControlPoints, 1000, 6, __FILE__, __LINE__);
 }
 
-void ISplineManager::Event_Delete() // FUNCTION: SHH 0x10eac6e0
+void ISplineManager::Event_Delete() // FUNCTION: SHH 0x10eac6e0 // FUNCTION: SHH360 0x82b88d80
 {
 	for (unsigned int i = 0, nSplines = m_dpSplines.Length(); i < nSplines; ++i)
 	{
@@ -396,7 +396,7 @@ void ISplineManager::Event_Delete() // FUNCTION: SHH 0x10eac6e0
 	}
 }
 
-void ISplineManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10eac790
+void ISplineManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10eac790 // STUB: SHH360 0x82b88520
 {
 	if (TGSilentHillInterface::GetInterface()->GetOptions().m_DrawSpline)
 	{
@@ -410,7 +410,7 @@ void ISplineManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10eac79
 	}
 }
 
-TSplineCR* ISplineManager::GetSpline(int objectID) // FUNCTION: SHH 0x10eac950
+TSplineCR* ISplineManager::GetSpline(int objectID) // FUNCTION: SHH 0x10eac950 // FUNCTION: SHH360 0x82b847b0
 {
 	unsigned int i = 0;
 	for (unsigned int length = m_dpSplines.Length(); i < length; ++i)
@@ -420,7 +420,7 @@ TSplineCR* ISplineManager::GetSpline(int objectID) // FUNCTION: SHH 0x10eac950
 	}
 	return 0;
 }
-int ISplineManager::AddSpline(TSplineCR* pSpline) // FUNCTION: SHH 0x10eac9d0
+int ISplineManager::AddSpline(TSplineCR* pSpline) // FUNCTION: SHH 0x10eac9d0 // FUNCTION: SHH360 0x82b89dd8
 {
 	if (!pSpline)
 		return -1;
@@ -431,7 +431,7 @@ int ISplineManager::AddSpline(TSplineCR* pSpline) // FUNCTION: SHH 0x10eac9d0
 	return pSpline->m_id;
 }
 
-TSplineCR* ISplineManager::CreateSpline(TArray<TVector>& dControlPoints, const TVector& up, bool bLinear, float DeviationRight, float DeviationLeft, float DeviationUp, float DeviationDown) // FUNCTION: SHH 0x10eaca50
+TSplineCR* ISplineManager::CreateSpline(TArray<TVector>& dControlPoints, const TVector& up, bool bLinear, float DeviationRight, float DeviationLeft, float DeviationUp, float DeviationDown) // FUNCTION: SHH 0x10eaca50 // FUNCTION: SHH360 0x82b8dc50
 {
 	if (dControlPoints.Length() < 2)
 		return 0;
@@ -449,7 +449,7 @@ TSplineCR* ISplineManager::CreateSpline(TArray<TVector>& dControlPoints, const T
 	}
 	return pSpline;
 }
-TSplineCR* ISplineManager::CreateSpline(TArray<TVector>& dControlPoints, TArray<TVector>& dControlUp, bool bLinear, float DeviationRight, float DeviationLeft, float DeviationUp, float DeviationDown) // FUNCTION: SHH 0x10eacb50
+TSplineCR* ISplineManager::CreateSpline(TArray<TVector>& dControlPoints, TArray<TVector>& dControlUp, bool bLinear, float DeviationRight, float DeviationLeft, float DeviationUp, float DeviationDown) // FUNCTION: SHH 0x10eacb50 // FUNCTION: SHH360 0x82b8dd20
 {
 	if (dControlPoints.Length() < 2)
 		return 0;
@@ -467,7 +467,7 @@ TSplineCR* ISplineManager::CreateSpline(TArray<TVector>& dControlPoints, TArray<
 	return pSpline;
 }
 
-TSplineCR* ISplineManager::CreateSpline(TArray<TVector>& dControlPoints, TArray<TVector>& dControlUp, TArray<bool>& dbLinear, TArray<float>& dDeviationRight, TArray<float>& dDeviationLeft, TArray<float>& dDeviationUp, TArray<float>& dDeviationDown) // FUNCTION: SHH 0x10eacc40
+TSplineCR* ISplineManager::CreateSpline(TArray<TVector>& dControlPoints, TArray<TVector>& dControlUp, TArray<bool>& dbLinear, TArray<float>& dDeviationRight, TArray<float>& dDeviationLeft, TArray<float>& dDeviationUp, TArray<float>& dDeviationDown) // FUNCTION: SHH 0x10eacc40 // FUNCTION: SHH360 0x82b8ddf0
 {
 	if (dControlPoints.Length() < 2)
 		return 0;
@@ -485,7 +485,7 @@ TSplineCR* ISplineManager::CreateSpline(TArray<TVector>& dControlPoints, TArray<
 	return pSpline;
 }
 
-TSplineCR* ISplineManager::CreateRandomSpline(int id) // FUNCTION: SHH 0x10eacd20
+TSplineCR* ISplineManager::CreateRandomSpline(int id) // FUNCTION: SHH 0x10eacd20 // FUNCTION: SHH360 0x82b8f608
 {
 	if (id < 0)
 		return 0;
@@ -495,7 +495,7 @@ TSplineCR* ISplineManager::CreateRandomSpline(int id) // FUNCTION: SHH 0x10eacd2
 	return CreateRandomSpline(pSpline);
 }
 
-TSplineCR* ISplineManager::CreateRandomSpline(TSplineCR* pSpline) // FUNCTION: SHH 0x10eacd60
+TSplineCR* ISplineManager::CreateRandomSpline(TSplineCR* pSpline) // FUNCTION: SHH 0x10eacd60 // FUNCTION: SHH360 0x82b8eb70
 {
 	if (!pSpline)
 		return 0;
@@ -507,7 +507,7 @@ TSplineCR* ISplineManager::CreateRandomSpline(TSplineCR* pSpline) // FUNCTION: S
 	return pNewSpline;
 }
 
-void ISplineManager::ReleaseSpline(int id) // FUNCTION: SHH 0x10eacdb0
+void ISplineManager::ReleaseSpline(int id) // FUNCTION: SHH 0x10eacdb0 // FUNCTION: SHH360 0x82b89e98
 {
 	if (id < 0)
 		return;
@@ -517,7 +517,7 @@ void ISplineManager::ReleaseSpline(int id) // FUNCTION: SHH 0x10eacdb0
 	ReleaseSpline(pSpline);
 }
 
-void ISplineManager::ReleaseSpline(TSplineCR* pSpline) // FUNCTION: SHH 0x10eacdf0
+void ISplineManager::ReleaseSpline(TSplineCR* pSpline) // FUNCTION: SHH 0x10eacdf0 // FUNCTION: SHH360 0x82b88e98
 {
 	if (!pSpline)
 		return;
@@ -529,7 +529,7 @@ void ISplineManager::ReleaseSpline(TSplineCR* pSpline) // FUNCTION: SHH 0x10eacd
 	delete pSpline;
 }
 
-TStrippedIPointSpline::TStrippedIPointSpline() // FUNCTION: SHH 0x10eaceb0
+TStrippedIPointSpline::TStrippedIPointSpline() // FUNCTION: SHH 0x10eaceb0 // FUNCTION: SHH360 0x82b81b28
 {
 	m_id = -1;
 	m_position.Zero();
@@ -544,7 +544,7 @@ TStrippedIPointSpline::TStrippedIPointSpline() // FUNCTION: SHH 0x10eaceb0
 	m_bNextPointIsNewSpline = false;
 }
 
-void TStrippedIPointSpline::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10eacfa0
+void TStrippedIPointSpline::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10eacfa0 // FUNCTION: SHH360 0x82b806d8
 {
 	pScriptDef->Prop_AddInt("MGR_THE_ID", m_id, 6, INT_MIN, INT_MAX);
 	pScriptDef->Prop_AddInt("MGR_NEXTPOINT_ID", m_nextPointID, 6, INT_MIN, INT_MAX);
@@ -562,7 +562,7 @@ void TStrippedIPointSpline::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: 
 	pScriptDef->Prop_AddBool("MGR_NEXTPOINTISNEWSPLINE", m_bNextPointIsNewSpline, 6);
 }
 
-TControlPoint::TControlPoint() // FUNCTION: SHH 0x10ead200
+TControlPoint::TControlPoint() // FUNCTION: SHH 0x10ead200 // FUNCTION: SHH360 0x82b81b88
 {
 	m_position.Zero();
 	m_up.Zero();
@@ -582,7 +582,7 @@ TControlPoint::TControlPoint() // FUNCTION: SHH 0x10ead200
 	m_eighthEighthDistance = 0.0f;
 }
 
-TControlPoint::TControlPoint(const TVector& position, const TVector& up, bool bLinear, float DeviationUp, float DeviationDown, float DeviationRight, float DeviationLeft) // FUNCTION: SHH 0x10ead350
+TControlPoint::TControlPoint(const TVector& position, const TVector& up, bool bLinear, float DeviationUp, float DeviationDown, float DeviationRight, float DeviationLeft) // FUNCTION: SHH 0x10ead350 // FUNCTION: SHH360 0x82b80990
 {
 	m_distanceToNextPoint = 0.0f;
 	m_firstEighthDistance = 0.0f;
@@ -602,7 +602,7 @@ TControlPoint::TControlPoint(const TVector& position, const TVector& up, bool bL
 	m_deviationLeft = DeviationLeft;
 }
 static inline int MinInt(int a, int b) { return a <= b ? a : b; }
-TSplineCR::TSplineCR() : m_id(-1) // FUNCTION: SHH 0x10ead470
+TSplineCR::TSplineCR() : m_id(-1) // FUNCTION: SHH 0x10ead470 // FUNCTION: SHH360 0x82b88708
 {
 	m_bInited = false;
 	m_bArcLengthsCalculated = false;
@@ -614,7 +614,7 @@ TSplineCR::TSplineCR() : m_id(-1) // FUNCTION: SHH 0x10ead470
 	m_numCombinedSegments = 0;
 }
 
-TSplineCR::TSplineCR(TArray<TVector>& dPosition, const TVector& Up, bool bLinear, float DeviationUp, float DeviationDown, float DeviationRight, float DeviationLeft) : m_id(-1) // FUNCTION: SHH 0x10ead4e0
+TSplineCR::TSplineCR(TArray<TVector>& dPosition, const TVector& Up, bool bLinear, float DeviationUp, float DeviationDown, float DeviationRight, float DeviationLeft) : m_id(-1) // FUNCTION: SHH 0x10ead4e0 // FUNCTION: SHH360 0x82b89ee0
 {
 	m_bInited = false;
 	m_bArcLengthsCalculated = false;
@@ -630,7 +630,7 @@ TSplineCR::TSplineCR(TArray<TVector>& dPosition, const TVector& Up, bool bLinear
 	}
 }
 
-TSplineCR::TSplineCR(TArray<TVector>& dPosition, TArray<TVector>& dUp, bool bLinear, float DeviationUp, float DeviationDown, float DeviationRight, float DeviationLeft) : m_id(-1) // FUNCTION: SHH 0x10ead640
+TSplineCR::TSplineCR(TArray<TVector>& dPosition, TArray<TVector>& dUp, bool bLinear, float DeviationUp, float DeviationDown, float DeviationRight, float DeviationLeft) : m_id(-1) // FUNCTION: SHH 0x10ead640 // FUNCTION: SHH360 0x82b8a0c0
 {
 	m_bInited = false;
 	m_bArcLengthsCalculated = false;
@@ -646,7 +646,7 @@ TSplineCR::TSplineCR(TArray<TVector>& dPosition, TArray<TVector>& dUp, bool bLin
 	}
 }
 
-TSplineCR::TSplineCR(TArray<TVector>& dPosition, TArray<TVector>& dUp, TArray<bool>& dbLinear, TArray<float>& dDeviationUp, TArray<float>& dDeviationDown, TArray<float>& dDeviationRight, TArray<float>& dDeviationLeft) : m_id(-1) // FUNCTION: SHH 0x10ead7d0
+TSplineCR::TSplineCR(TArray<TVector>& dPosition, TArray<TVector>& dUp, TArray<bool>& dbLinear, TArray<float>& dDeviationUp, TArray<float>& dDeviationDown, TArray<float>& dDeviationRight, TArray<float>& dDeviationLeft) : m_id(-1) // FUNCTION: SHH 0x10ead7d0 // FUNCTION: SHH360 0x82b8a308
 {
 	m_bInited = false;
 	m_bArcLengthsCalculated = false;
@@ -662,7 +662,7 @@ TSplineCR::TSplineCR(TArray<TVector>& dPosition, TArray<TVector>& dUp, TArray<bo
 	}
 }
 
-void TSplineCR::GetNearestPointByTime(float time, TSplineCRQueryParams& outputParams, bool ignoreDerivatives) // FUNCTION: SHH 0x10eaee30
+void TSplineCR::GetNearestPointByTime(float time, TSplineCRQueryParams& outputParams, bool ignoreDerivatives) // FUNCTION: SHH 0x10eaee30 // FUNCTION: SHH360 0x82b8dea8
 {
 	outputParams.m_nearestSplinePoint = InterpVector(time);
 	outputParams.m_nearestSplinePointTime = time;
@@ -673,7 +673,7 @@ void TSplineCR::GetNearestPointByTime(float time, TSplineCRQueryParams& outputPa
 	}
 }
 
-TControlPoint* TSplineCR::GetControlPoint(unsigned int index) // FUNCTION: SHH 0x10eaeef0
+TControlPoint* TSplineCR::GetControlPoint(unsigned int index) // FUNCTION: SHH 0x10eaeef0 // FUNCTION: SHH360 0x82b85940
 {
 	// guess: the original returns a point only past the end of the array (the compare is unsigned, index > count)
 	if (index > m_dpControlPoints.Length())
@@ -683,12 +683,12 @@ TControlPoint* TSplineCR::GetControlPoint(unsigned int index) // FUNCTION: SHH 0
 	return 0;
 }
 
-TControlPoint* TSplineCR::GetFirstTruControlPoint() // FUNCTION: SHH 0x10eaef30
+TControlPoint* TSplineCR::GetFirstTruControlPoint() // FUNCTION: SHH 0x10eaef30 // FUNCTION: SHH360 0x82b85988
 {
 	return GetControlPoint(1);
 }
 
-TControlPoint* TSplineCR::GetLastTruControlPoint() // FUNCTION: SHH 0x10eaef50
+TControlPoint* TSplineCR::GetLastTruControlPoint() // FUNCTION: SHH 0x10eaef50 // FUNCTION: SHH360 0x82b859d8
 {
 	if (m_pNextSpline)
 	{
@@ -698,7 +698,7 @@ TControlPoint* TSplineCR::GetLastTruControlPoint() // FUNCTION: SHH 0x10eaef50
 	return GetControlPoint(nCount - 2);
 }
 
-float TSplineCR::GetSplineTime() // FUNCTION: SHH 0x10eaef90
+float TSplineCR::GetSplineTime() // FUNCTION: SHH 0x10eaef90 // STUB: SHH360 0x82b81be8
 {
 	float fTime = (float)m_dpControlPoints.Length() - (double)2.00001f;
 	fTime = (0.0 > fTime) ? 0.0f : fTime;
@@ -709,7 +709,7 @@ float TSplineCR::GetSplineTime() // FUNCTION: SHH 0x10eaef90
 	return fTime;
 }
 
-bool TSplineCR::PrependControlPoint(TControlPoint* pControlPoint) // FUNCTION: SHH 0x10eaf150
+bool TSplineCR::PrependControlPoint(TControlPoint* pControlPoint) // FUNCTION: SHH 0x10eaf150 // STUB: SHH360 0x82b8ad38
 {
 	if (!pControlPoint)
 		return false;
@@ -731,7 +731,7 @@ bool TSplineCR::PrependControlPoint(TControlPoint* pControlPoint) // FUNCTION: S
 	return true;
 }
 
-bool TSplineCR::AppendControlPoint(TVector& Position, const TVector& Up, bool bLinear, float DeviationUp, float DeviationDown, float DeviationRight, float DeviationLeft) // FUNCTION: SHH 0x10eaf3d0
+bool TSplineCR::AppendControlPoint(TVector& Position, const TVector& Up, bool bLinear, float DeviationUp, float DeviationDown, float DeviationRight, float DeviationLeft) // FUNCTION: SHH 0x10eaf3d0 // FUNCTION: SHH360 0x82b8afc8
 {
 	unsigned int nControlPoints = m_dpControlPoints.Length();
 	// Original quirk: inverted IsSplineValid() check.
@@ -755,7 +755,7 @@ bool TSplineCR::AppendControlPoint(TVector& Position, const TVector& Up, bool bL
 	return true;
 }
 
-bool TSplineCR::AppendControlPoint(TControlPoint* pControlPoint) // FUNCTION: SHH 0x10eaf8a0
+bool TSplineCR::AppendControlPoint(TControlPoint* pControlPoint) // FUNCTION: SHH 0x10eaf8a0 // FUNCTION: SHH360 0x82b8b308
 {
 	unsigned int nControlPoints = m_dpControlPoints.Length();
 	if (!m_bInited || nControlPoints < 4)
@@ -775,7 +775,7 @@ bool TSplineCR::AppendControlPoint(TControlPoint* pControlPoint) // FUNCTION: SH
 	return true;
 }
 
-bool TSplineCR::InsertControlPoint(int segmentIndex, TVector& Position, const TVector& Up, bool bLinear, float DeviationUp, float DeviationDown, float DeviationRight, float DeviationLeft) // FUNCTION: SHH 0x10eafc90
+bool TSplineCR::InsertControlPoint(int segmentIndex, TVector& Position, const TVector& Up, bool bLinear, float DeviationUp, float DeviationDown, float DeviationRight, float DeviationLeft) // FUNCTION: SHH 0x10eafc90 // FUNCTION: SHH360 0x82b8e170
 {
 	unsigned int pointCount = m_dpControlPoints.Length();
 	if (pointCount < 4)
@@ -795,7 +795,7 @@ bool TSplineCR::InsertControlPoint(int segmentIndex, TVector& Position, const TV
 	return true;
 }
 
-bool TSplineCR::InsertControlPoint(int segmentIndex, TControlPoint* pControlPoint) // FUNCTION: SHH 0x10eafd90
+bool TSplineCR::InsertControlPoint(int segmentIndex, TControlPoint* pControlPoint) // FUNCTION: SHH 0x10eafd90 // FUNCTION: SHH360 0x82b8b588
 {
 	if (!IsSplineValid())
 	{
@@ -827,7 +827,7 @@ bool TSplineCR::InsertControlPoint(int segmentIndex, TControlPoint* pControlPoin
 	}
 }
 
-void TSplineCR::RemoveAll() // FUNCTION: SHH 0x10eafea0
+void TSplineCR::RemoveAll() // FUNCTION: SHH 0x10eafea0 // FUNCTION: SHH360 0x82b88f90
 {
 	for (unsigned int i = 0, nPoints = m_dpControlPoints.Length(); i < nPoints; ++i)
 	{
@@ -843,7 +843,7 @@ void TSplineCR::RemoveAll() // FUNCTION: SHH 0x10eafea0
 	m_numCombinedSegments = 0;
 }
 
-TVector TSplineCR::InterpVector(float time) // FUNCTION: SHH 0x10eaff40
+TVector TSplineCR::InterpVector(float time) // FUNCTION: SHH 0x10eaff40 // STUB: SHH360 0x82b8b6d0
 {
 	if (!m_bInited && !Init())
 		return TVector::ZERO;
@@ -863,7 +863,7 @@ TVector TSplineCR::InterpVector(float time) // FUNCTION: SHH 0x10eaff40
 	return SplineCRInterp(time, m_dpControlPoints);
 }
 
-TMatrix3 TSplineCR::InterpMatrix3(float time, float& velocity) // FUNCTION: SHH 0x10eb00f0
+TMatrix3 TSplineCR::InterpMatrix3(float time, float& velocity) // FUNCTION: SHH 0x10eb00f0 // STUB: SHH360 0x82b8b7f0
 {
 	if (!m_bInited && !Init())
 		return TMatrix3::IDENTITY;
@@ -883,7 +883,7 @@ TMatrix3 TSplineCR::InterpMatrix3(float time, float& velocity) // FUNCTION: SHH 
 	return SplineCRMatrix3(time, m_dpControlPoints, velocity);
 }
 
-TMatrix4 TSplineCR::InterpMatrix4(float time, float& velocity) // FUNCTION: SHH 0x10eb02d0
+TMatrix4 TSplineCR::InterpMatrix4(float time, float& velocity) // FUNCTION: SHH 0x10eb02d0 // STUB: SHH360 0x82b8b950
 {
 	if (!m_bInited && !Init())
 		return TMatrix4::IDENTITY;
@@ -904,7 +904,7 @@ TMatrix4 TSplineCR::InterpMatrix4(float time, float& velocity) // FUNCTION: SHH 
 }
 
 
-TVector TSplineCR::FirstDerivative(float time) // FUNCTION: SHH 0x10eb0470
+TVector TSplineCR::FirstDerivative(float time) // FUNCTION: SHH 0x10eb0470 // STUB: SHH360 0x82b8bac0
 {
 	if (!m_bInited && !Init())
 		return TVector::ZERO;
@@ -925,7 +925,7 @@ TVector TSplineCR::FirstDerivative(float time) // FUNCTION: SHH 0x10eb0470
 }
 
 
-TVector TSplineCR::SecondDerivative(float time) // FUNCTION: SHH 0x10eb0620
+TVector TSplineCR::SecondDerivative(float time) // FUNCTION: SHH 0x10eb0620 // STUB: SHH360 0x82b8bbe0
 {
 	if (!m_bInited && !Init())
 		return TVector::ZERO;
@@ -946,7 +946,7 @@ TVector TSplineCR::SecondDerivative(float time) // FUNCTION: SHH 0x10eb0620
 }
 
 
-void TSplineCR::GetNearestPointOnSpline(TVector& inputLocation, TSplineCRQueryParams& outputParams) // FUNCTION: SHH 0x10eae9a0
+void TSplineCR::GetNearestPointOnSpline(TVector& inputLocation, TSplineCRQueryParams& outputParams) // FUNCTION: SHH 0x10eae9a0 // FUNCTION: SHH360 0x82b8ebd0
 {
 	float bestControlPointDistSq = 1e38f;
 	int bestControlPointIdx = 0;
@@ -1017,7 +1017,7 @@ void TSplineCR::GetNearestPointOnSpline(TVector& inputLocation, TSplineCRQueryPa
 	outputParams.m_acceleration = iterativeParams.m_acceleration;
 }
 
-bool TSplineCR::Init() // FUNCTION: SHH 0x10ead9b0
+bool TSplineCR::Init() // FUNCTION: SHH 0x10ead9b0 // FUNCTION: SHH360 0x82b8a720
 {
 	if (m_bInited)
 		return true;
@@ -1058,7 +1058,7 @@ bool TSplineCR::Init() // FUNCTION: SHH 0x10ead9b0
 	return true;
 }
 
-void TSplineCR::ComputeArcLengths() // FUNCTION: SHH 0x10eae110
+void TSplineCR::ComputeArcLengths() // FUNCTION: SHH 0x10eae110 // STUB: SHH360 0x82b848d0
 {
 	if (m_bArcLengthsCalculated)
 		return;
@@ -1081,7 +1081,7 @@ void TSplineCR::ComputeArcLengths() // FUNCTION: SHH 0x10eae110
 	}
 }
 
-bool ISplineManager::Init() // FUNCTION: SHH 0x10eabe70
+bool ISplineManager::Init() // FUNCTION: SHH 0x10eabe70 // FUNCTION: SHH360 0x82b8d360
 {
 	if (!IObject::Init())
 		return false;
@@ -1204,7 +1204,7 @@ bool ISplineManager::Init() // FUNCTION: SHH 0x10eabe70
 	return true;
 }
 
-float TSplineCR::ArcLength(float Time1, float Time2) // FUNCTION: SHH 0x10eb07d0
+float TSplineCR::ArcLength(float Time1, float Time2) // FUNCTION: SHH 0x10eb07d0 // STUB: SHH360 0x82b8ef50
 {
 	if (!m_bInited && !Init())
 		return 0.0f;
@@ -1224,7 +1224,7 @@ float TSplineCR::ArcLength(float Time1, float Time2) // FUNCTION: SHH 0x10eb07d0
 	return ArcLength(Time2) - ArcLength(Time1);
 }
 
-float TSplineCR::ArcLength(float Time) // FUNCTION: SHH 0x10eb08f0
+float TSplineCR::ArcLength(float Time) // FUNCTION: SHH 0x10eb08f0 // STUB: SHH360 0x82b8e2c8
 {
 	if (!m_bInited && !Init())
 		return 0.0f;
@@ -1255,7 +1255,7 @@ float TSplineCR::ArcLength(float Time) // FUNCTION: SHH 0x10eb08f0
 	return len1 + len2;
 }
 
-float TSplineCR::SegmentArcLength(unsigned int seg) // FUNCTION: SHH 0x10eb0aa0
+float TSplineCR::SegmentArcLength(unsigned int seg) // FUNCTION: SHH 0x10eb0aa0 // FUNCTION: SHH360 0x82b8bd00
 {
 	if (!m_bInited && !Init())
 	{
@@ -1276,7 +1276,7 @@ float TSplineCR::SegmentArcLength(unsigned int seg) // FUNCTION: SHH 0x10eb0aa0
 	return 0.0f;
 }
 
-float TSplineCR::FindTime(float dist, float accuracy) // FUNCTION: SHH 0x10eb0b50
+float TSplineCR::FindTime(float dist, float accuracy) // FUNCTION: SHH 0x10eb0b50 // STUB: SHH360 0x82b8bdb0
 {
 	if (!m_bInited && !Init())
 		return 0.0f;
@@ -1385,7 +1385,7 @@ float TSplineCR::FindTime(float dist, float accuracy) // FUNCTION: SHH 0x10eb0b5
 	return time;
 }
 
-void TSplineCR::SetRenderSpline(bool bEnable) // FUNCTION: SHH 0x10eb1590
+void TSplineCR::SetRenderSpline(bool bEnable) // FUNCTION: SHH 0x10eb1590 // FUNCTION: SHH360 0x82b80a00
 {
 	m_bRenderSpline = bEnable;
 	if (m_pNextSpline)
@@ -1394,7 +1394,7 @@ void TSplineCR::SetRenderSpline(bool bEnable) // FUNCTION: SHH 0x10eb1590
 	}
 }
 
-void TSplineCR::SetRenderVolume(bool bEnable) // FUNCTION: SHH 0x10eb15c0
+void TSplineCR::SetRenderVolume(bool bEnable) // FUNCTION: SHH 0x10eb15c0 // FUNCTION: SHH360 0x82b80a30
 {
 	m_bRenderVolume = bEnable;
 	if (m_pNextSpline)
@@ -1403,7 +1403,7 @@ void TSplineCR::SetRenderVolume(bool bEnable) // FUNCTION: SHH 0x10eb15c0
 	}
 }
 
-void TSplineCR::RenderSpline(float Increment, bool bWholeSpline) // FUNCTION: SHH 0x10eb15f0
+void TSplineCR::RenderSpline(float Increment, bool bWholeSpline) // FUNCTION: SHH 0x10eb15f0 // FUNCTION: SHH360 0x82b85a40
 {
 	bool First = true;
 	unsigned int num = NumSegments();
@@ -1461,7 +1461,7 @@ void TSplineCR::RenderSpline(float Increment, bool bWholeSpline) // FUNCTION: SH
 	}
 }
 
-void TSplineCR::RenderVolume(float Increment, bool bWholeSpline) // FUNCTION: SHH 0x10eb1f40
+void TSplineCR::RenderVolume(float Increment, bool bWholeSpline) // FUNCTION: SHH 0x10eb1f40 // STUB: SHH360 0x82b86308
 {
 	bool First = true;
 	unsigned int num = NumSegments();
@@ -1545,7 +1545,7 @@ void TSplineCR::RenderVolume(float Increment, bool bWholeSpline) // FUNCTION: SH
 	}
 }
 
-void TSplineCR::Deviation(float time, float& DeviationUp, float& DeviationDown, float& DeviationRight, float& DeviationLeft) // FUNCTION: SHH 0x10eb2e80
+void TSplineCR::Deviation(float time, float& DeviationUp, float& DeviationDown, float& DeviationRight, float& DeviationLeft) // FUNCTION: SHH 0x10eb2e80 // STUB: SHH360 0x82b8c1d8
 {
 	if (!m_bInited && !Init())
 		return;
@@ -1568,7 +1568,7 @@ void TSplineCR::Deviation(float time, float& DeviationUp, float& DeviationDown, 
 	SplineCRDeviation(time, m_dpControlPoints, DeviationUp, DeviationDown, DeviationRight, DeviationLeft);
 }
 
-unsigned int TSplineCR::CalculateNumCombinedSegments() // FUNCTION: SHH 0x10eb3000
+unsigned int TSplineCR::CalculateNumCombinedSegments() // FUNCTION: SHH 0x10eb3000 // FUNCTION: SHH360 0x82b81c68
 {
 	m_numCombinedSegments = 0;
 	TSplineCR* pSpline = this;
@@ -1587,7 +1587,7 @@ unsigned int TSplineCR::CalculateNumCombinedSegments() // FUNCTION: SHH 0x10eb30
 	return m_numCombinedSegments;
 }
 
-TVector TSplineCR::GenerateRandomPoint(float time) // FUNCTION: SHH 0x10eb3070
+TVector TSplineCR::GenerateRandomPoint(float time) // FUNCTION: SHH 0x10eb3070 // FUNCTION: SHH360 0x82b8c2e8
 {
 	if (time < 0.0)
 		time = TGO::Rand(NumCombinedSegments());
@@ -1601,7 +1601,7 @@ TVector TSplineCR::GenerateRandomPoint(float time) // FUNCTION: SHH 0x10eb3070
 		+ mat.ry * TGO::Rand(DeviationUp) - mat.ry * TGO::Rand(DeviationDown);
 }
 
-TControlPoint TSplineCR::GenerateRandomControlPoint(float time) // FUNCTION: SHH 0x10eb31e0
+TControlPoint TSplineCR::GenerateRandomControlPoint(float time) // FUNCTION: SHH 0x10eb31e0 // FUNCTION: SHH360 0x82b8c450
 {
 	if (time < 0.0)
 		time = TGO::Rand(NumCombinedSegments());
@@ -1615,9 +1615,9 @@ TControlPoint TSplineCR::GenerateRandomControlPoint(float time) // FUNCTION: SHH
 	return ControlPoint;
 }
 
-// FUNCTION: SHH 0x10ebc1f0 ??0TControlPoint@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10ebc1f0 ??0TControlPoint@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82b81ca8
 
-TSplineCR::~TSplineCR() // FUNCTION: SHH 0x10eb3ab0 // MATCH-PENDING: R17, one code-free statement (line 1626, after the loop) at X360 _d lines 1890-1895 (no code there; owner ruling 2026-12-11)
+TSplineCR::~TSplineCR() // FUNCTION: SHH 0x10eb3ab0 // MATCH-PENDING: R17, one code-free statement (line 1626, after the loop) at X360 _d lines 1890-1895 (no code there; owner ruling 2026-12-11) // FUNCTION: SHH360 0x82b887a8
 {
 	for (unsigned int i = 0, num = m_dpControlPoints.Length(); i < num; ++i)
 	{
@@ -1627,14 +1627,14 @@ TSplineCR::~TSplineCR() // FUNCTION: SHH 0x10eb3ab0 // MATCH-PENDING: R17, one c
 	m_pNextSpline = 0;
 }
 
-TSplineCR* TSplineCR::Reverse() // FUNCTION: SHH 0x10eb3b60
+TSplineCR* TSplineCR::Reverse() // FUNCTION: SHH 0x10eb3b60 // FUNCTION: SHH360 0x82b8f670
 {
 	TSplineCR* pReversed = Reverse(0);
 	pReversed->CalculateNumCombinedSegments();
 	return pReversed;
 }
 
-TSplineCR* TSplineCR::Reverse(TSplineCR* pPrevSpline) // FUNCTION: SHH 0x10eb3b90
+TSplineCR* TSplineCR::Reverse(TSplineCR* pPrevSpline) // FUNCTION: SHH 0x10eb3b90 // FUNCTION: SHH360 0x82b8f048
 {
 	TSplineCR* pReturnSpline = this;
 	TArray<TControlPoint *> dTemp(m_dpControlPoints);
@@ -1661,7 +1661,7 @@ TSplineCR* TSplineCR::Reverse(TSplineCR* pPrevSpline) // FUNCTION: SHH 0x10eb3b9
 	return pReturnSpline;
 }
 
-float SplineCRArcLength(const float t1, const float t2, TControlPoint& ControlPoint0, TControlPoint& ControlPoint1, TControlPoint& ControlPoint2, TControlPoint& ControlPoint3, const float Increment) // FUNCTION: SHH 0x10eb3c90
+float SplineCRArcLength(const float t1, const float t2, TControlPoint& ControlPoint0, TControlPoint& ControlPoint1, TControlPoint& ControlPoint2, TControlPoint& ControlPoint3, const float Increment) // FUNCTION: SHH 0x10eb3c90 // STUB: SHH360 0x82b81d50
 {
 	if (t1 == 0.0)
 	{
@@ -1997,85 +1997,85 @@ struct TControlPoint;
 struct TArchive;
 struct TProperty;
 struct TRTTI;
-// FUNCTION: SHH 0x10ebd8a0 ??0?$TArray@UTStrippedIPointSpline@@@@QAE@XZ
+// FUNCTION: SHH 0x10ebd8a0 ??0?$TArray@UTStrippedIPointSpline@@@@QAE@XZ // FUNCTION: SHH360 0x82b80c68
 template TArray<TStrippedIPointSpline>::TArray();
-// FUNCTION: SHH 0x10ebd920 ??1?$TArray@UTStrippedIPointSpline@@@@UAE@XZ
+// FUNCTION: SHH 0x10ebd920 ??1?$TArray@UTStrippedIPointSpline@@@@UAE@XZ // FUNCTION: SHH360 0x82b875c8
 template TArray<TStrippedIPointSpline>::~TArray();
-// FUNCTION: SHH 0x10ebda30 ?Reset@?$TArray@UTStrippedIPointSpline@@@@QAEXXZ
+// FUNCTION: SHH 0x10ebda30 ?Reset@?$TArray@UTStrippedIPointSpline@@@@QAEXXZ // FUNCTION: SHH360 0x82b87640
 template void TArray<TStrippedIPointSpline>::Reset();
-// FUNCTION: SHH 0x10ebdb00 ?OnHeapSwitch@?$TArray@UTStrippedIPointSpline@@@@UAEXXZ
+// FUNCTION: SHH 0x10ebdb00 ?OnHeapSwitch@?$TArray@UTStrippedIPointSpline@@@@UAEXXZ // FUNCTION: SHH360 0x82b80cc0
 template void TArray<TStrippedIPointSpline>::OnHeapSwitch();
-// FUNCTION: SHH 0x10ebdb40 ?OnHeapReset@?$TArray@UTStrippedIPointSpline@@@@UAEXXZ
+// FUNCTION: SHH 0x10ebdb40 ?OnHeapReset@?$TArray@UTStrippedIPointSpline@@@@UAEXXZ // FUNCTION: SHH360 0x82b876a8
 template void TArray<TStrippedIPointSpline>::OnHeapReset();
-// FUNCTION: SHH 0x10ebdc20 ?Add@?$TArray@UTStrippedIPointSpline@@@@QAEHABUTStrippedIPointSpline@@@Z
+// FUNCTION: SHH 0x10ebdc20 ?Add@?$TArray@UTStrippedIPointSpline@@@@QAEHABUTStrippedIPointSpline@@@Z // FUNCTION: SHH360 0x82b8e9d0
 template int TArray<TStrippedIPointSpline>::Add(TStrippedIPointSpline const&);
-// FUNCTION: SHH 0x10ebe7f0 ??$ClearAndDelete@U?$TArray@PAUTControlPoint@@@@@@YAXAAU?$TArray@PAUTControlPoint@@@@@Z
+// FUNCTION: SHH 0x10ebe7f0 ??$ClearAndDelete@U?$TArray@PAUTControlPoint@@@@@@YAXAAU?$TArray@PAUTControlPoint@@@@@Z // FUNCTION: SHH360 0x82b878d0
 template void ClearAndDelete<TArray<TControlPoint*> >(TArray<TControlPoint*>&);
-// FUNCTION: SHH 0x10ebef50 ?At@?$TArray@UTStrippedIPointSpline@@@@QAEAAUTStrippedIPointSpline@@H@Z
+// FUNCTION: SHH 0x10ebef50 ?At@?$TArray@UTStrippedIPointSpline@@@@QAEAAUTStrippedIPointSpline@@H@Z // FUNCTION: SHH360 0x82b80ff8
 template TStrippedIPointSpline& TArray<TStrippedIPointSpline>::At(int);
-// FUNCTION: SHH 0x10ebf040 ?Expand@?$TArray@UTStrippedIPointSpline@@@@AAEXH@Z
+// FUNCTION: SHH 0x10ebf040 ?Expand@?$TArray@UTStrippedIPointSpline@@@@AAEXH@Z // STUB: SHH360 0x82b8d268
 template void TArray<TStrippedIPointSpline>::Expand(int);
-// FUNCTION: SHH 0x10ebf0e0 ?MoveToNewBuffer@?$TArray@UTStrippedIPointSpline@@@@AAEXXZ
+// FUNCTION: SHH 0x10ebf0e0 ?MoveToNewBuffer@?$TArray@UTStrippedIPointSpline@@@@AAEXXZ // FUNCTION: SHH360 0x82b89a28
 template void TArray<TStrippedIPointSpline>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10ebf920 ??1?$TProperty_GroupList@UTStrippedIPointSpline@@@@UAE@XZ
+// FUNCTION: SHH 0x10ebf920 ??1?$TProperty_GroupList@UTStrippedIPointSpline@@@@UAE@XZ // FUNCTION: SHH360 0x82b8cd68
 template TProperty_GroupList<TStrippedIPointSpline>::~TProperty_GroupList();
-// FUNCTION: SHH 0x10ebf940 ?GetTypeInfo@?$TProperty_GroupList@UTStrippedIPointSpline@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10ebf940 ?GetTypeInfo@?$TProperty_GroupList@UTStrippedIPointSpline@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b8d070
 template TTypeInfoPrim TProperty_GroupList<TStrippedIPointSpline>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x10ebf970 ?IsTypeOf@?$TProperty_GroupList@UTStrippedIPointSpline@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x10ebf970 ?IsTypeOf@?$TProperty_GroupList@UTStrippedIPointSpline@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82b8d0a8
 template bool TProperty_GroupList<TStrippedIPointSpline>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x10ebf9f0 ?GetParentTypeInfo@?$TProperty_GroupList@UTStrippedIPointSpline@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10ebf9f0 ?GetParentTypeInfo@?$TProperty_GroupList@UTStrippedIPointSpline@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b8cf70
 template TTypeInfoPrim TProperty_GroupList<TStrippedIPointSpline>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x10ebfa20 ?GetTypeName@?$TProperty_GroupList@UTStrippedIPointSpline@@@@UAEPBDXZ
+// FUNCTION: SHH 0x10ebfa20 ?GetTypeName@?$TProperty_GroupList@UTStrippedIPointSpline@@@@UAEPBDXZ // FUNCTION: SHH360 0x82b8ce00
 template char const* TProperty_GroupList<TStrippedIPointSpline>::GetTypeName();
-// FUNCTION: SHH 0x10ebfa40 ?NewProperty@?$TProperty_GroupList@UTStrippedIPointSpline@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x10ebfa40 ?NewProperty@?$TProperty_GroupList@UTStrippedIPointSpline@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82b8d138
 template TProperty* TProperty_GroupList<TStrippedIPointSpline>::NewProperty()const ;
-// FUNCTION: SHH 0x10ebfb20 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTStrippedIPointSpline@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x10ebfb20 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTStrippedIPointSpline@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x82b8ce10
 template void* TProperty_GroupList<TStrippedIPointSpline>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x10ebfb50 ?GetValue@?$TProperty_GroupList@UTStrippedIPointSpline@@@@UBEPAUTStrippedIPointSpline@@QAXF@Z
+// FUNCTION: SHH 0x10ebfb50 ?GetValue@?$TProperty_GroupList@UTStrippedIPointSpline@@@@UBEPAUTStrippedIPointSpline@@QAXF@Z // FUNCTION: SHH360 0x82b8ce20
 template TStrippedIPointSpline* TProperty_GroupList<TStrippedIPointSpline>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x10ebfbf0 ?SetValue@?$TProperty_GroupList@UTStrippedIPointSpline@@@@UAEXPAXABQAUTStrippedIPointSpline@@F@Z
+// FUNCTION: SHH 0x10ebfbf0 ?SetValue@?$TProperty_GroupList@UTStrippedIPointSpline@@@@UAEXPAXABQAUTStrippedIPointSpline@@F@Z // FUNCTION: SHH360 0x82b8cfa8
 template void TProperty_GroupList<TStrippedIPointSpline>::SetValue(void*, TStrippedIPointSpline* const&, short);
-// FUNCTION: SHH 0x10ebfc70 ?SerializeList@?$TProperty_GroupList@UTStrippedIPointSpline@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x10ebfc70 ?SerializeList@?$TProperty_GroupList@UTStrippedIPointSpline@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x82b8f410
 template void TProperty_GroupList<TStrippedIPointSpline>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x10ebfd70 ?SerializeItem@?$TProperty_GroupList@UTStrippedIPointSpline@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10ebfd70 ?SerializeItem@?$TProperty_GroupList@UTStrippedIPointSpline@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82b8ceb8
 template void TProperty_GroupList<TStrippedIPointSpline>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10ebfdd0 ?ConstrainItem@?$TProperty_GroupList@UTStrippedIPointSpline@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x10ebfdd0 ?ConstrainItem@?$TProperty_GroupList@UTStrippedIPointSpline@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x82b8cf28
 template void TProperty_GroupList<TStrippedIPointSpline>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x10ebfe10 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTStrippedIPointSpline@@@@UTStrippedIPointSpline@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x10ebfe10 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTStrippedIPointSpline@@@@UTStrippedIPointSpline@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82b8e5b8
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<TStrippedIPointSpline>, TStrippedIPointSpline, TProperty_GroupInterface, TStrippedIPointSpline*>::NewProperty()const ;
-// FUNCTION: SHH 0x10ebfec0 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTStrippedIPointSpline@@@@UTStrippedIPointSpline@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x10ebfec0 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTStrippedIPointSpline@@@@UTStrippedIPointSpline@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z // FUNCTION: SHH360 0x82b8f548
 template int TPropertyTemplateBase<TProperty_GroupList<TStrippedIPointSpline>, TStrippedIPointSpline, TProperty_GroupInterface, TStrippedIPointSpline*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x10ebff40 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTStrippedIPointSpline@@@@UTStrippedIPointSpline@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x10ebff40 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTStrippedIPointSpline@@@@UTStrippedIPointSpline@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z // FUNCTION: SHH360 0x82b89900
 template void TPropertyTemplateBase<TProperty_GroupList<TStrippedIPointSpline>, TStrippedIPointSpline, TProperty_GroupInterface, TStrippedIPointSpline*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x10ebff80 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTStrippedIPointSpline@@@@UTStrippedIPointSpline@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z
+// FUNCTION: SHH 0x10ebff80 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTStrippedIPointSpline@@@@UTStrippedIPointSpline@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z // FUNCTION: SHH360 0x82b89540
 template int TPropertyTemplateBase<TProperty_GroupList<TStrippedIPointSpline>, TStrippedIPointSpline, TProperty_GroupInterface, TStrippedIPointSpline*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x10ebffc0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTStrippedIPointSpline@@@@UTStrippedIPointSpline@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x10ebffc0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTStrippedIPointSpline@@@@UTStrippedIPointSpline@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x82b89570
 template void TPropertyTemplateBase<TProperty_GroupList<TStrippedIPointSpline>, TStrippedIPointSpline, TProperty_GroupInterface, TStrippedIPointSpline*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x10ec0020 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTStrippedIPointSpline@@@@UTStrippedIPointSpline@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10ec0020 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTStrippedIPointSpline@@@@UTStrippedIPointSpline@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82b895d0
 template void TPropertyTemplateBase<TProperty_GroupList<TStrippedIPointSpline>, TStrippedIPointSpline, TProperty_GroupInterface, TStrippedIPointSpline*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10ec00a0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTStrippedIPointSpline@@@@UTStrippedIPointSpline@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x10ec00a0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTStrippedIPointSpline@@@@UTStrippedIPointSpline@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82b89608
 template void TPropertyTemplateBase<TProperty_GroupList<TStrippedIPointSpline>, TStrippedIPointSpline, TProperty_GroupInterface, TStrippedIPointSpline*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10ec0150 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTStrippedIPointSpline@@@@UTStrippedIPointSpline@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTStrippedIPointSpline@@@@QAX@Z
+// FUNCTION: SHH 0x10ec0150 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTStrippedIPointSpline@@@@UTStrippedIPointSpline@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTStrippedIPointSpline@@@@QAX@Z // STUB: SHH360 0x82b896a8
 template TArray<TStrippedIPointSpline>& TPropertyTemplateBase<TProperty_GroupList<TStrippedIPointSpline>, TStrippedIPointSpline, TProperty_GroupInterface, TStrippedIPointSpline*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x10ec01b0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTStrippedIPointSpline@@@@UTStrippedIPointSpline@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTStrippedIPointSpline@@QAXF@Z
+// FUNCTION: SHH 0x10ec01b0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTStrippedIPointSpline@@@@UTStrippedIPointSpline@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTStrippedIPointSpline@@QAXF@Z // STUB: SHH360 0x82b89728
 template TStrippedIPointSpline& TPropertyTemplateBase<TProperty_GroupList<TStrippedIPointSpline>, TStrippedIPointSpline, TProperty_GroupInterface, TStrippedIPointSpline*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x10ec0270 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTStrippedIPointSpline@@@@UTStrippedIPointSpline@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x10ec0270 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTStrippedIPointSpline@@@@UTStrippedIPointSpline@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82b89850
 template bool TPropertyTemplateBase<TProperty_GroupList<TStrippedIPointSpline>, TStrippedIPointSpline, TProperty_GroupInterface, TStrippedIPointSpline*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x10ec05b0 ?SetLength@?$TArray@UTStrippedIPointSpline@@@@QAEXHABUTStrippedIPointSpline@@@Z
+// FUNCTION: SHH 0x10ec05b0 ?SetLength@?$TArray@UTStrippedIPointSpline@@@@QAEXHABUTStrippedIPointSpline@@@Z // FUNCTION: SHH360 0x82b8e630
 template void TArray<TStrippedIPointSpline>::SetLength(int, TStrippedIPointSpline const&);
-// FUNCTION: SHH 0x10ec06f0 ?Remove@?$TArray@UTStrippedIPointSpline@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10ec06f0 ?Remove@?$TArray@UTStrippedIPointSpline@@@@QAE_NH@Z // FUNCTION: SHH360 0x82b87f60
 template bool TArray<TStrippedIPointSpline>::Remove(int);
-// FUNCTION: SHH 0x10ec0760 ?SetAllocLength@?$TArray@UTStrippedIPointSpline@@@@QAEXH@Z
+// FUNCTION: SHH 0x10ec0760 ?SetAllocLength@?$TArray@UTStrippedIPointSpline@@@@QAEXH@Z // FUNCTION: SHH360 0x82b89ac8
 template void TArray<TStrippedIPointSpline>::SetAllocLength(int);
-// FUNCTION: SHH 0x10ec08c0 ?Allocate@?$TArray@UTStrippedIPointSpline@@@@CAPAUTStrippedIPointSpline@@H@Z
+// FUNCTION: SHH 0x10ec08c0 ?Allocate@?$TArray@UTStrippedIPointSpline@@@@CAPAUTStrippedIPointSpline@@H@Z // FUNCTION: SHH360 0x82b81350
 template TStrippedIPointSpline* TArray<TStrippedIPointSpline>::Allocate(int);
-// FUNCTION: SHH 0x10ec0dd0 ??$rtti_cast@U?$TProperty_GroupList@UTStrippedIPointSpline@@@@@@YAPAU?$TProperty_GroupList@UTStrippedIPointSpline@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10ec0dd0 ??$rtti_cast@U?$TProperty_GroupList@UTStrippedIPointSpline@@@@@@YAPAU?$TProperty_GroupList@UTStrippedIPointSpline@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82b897e0
 template TProperty_GroupList<TStrippedIPointSpline>* rtti_cast<TProperty_GroupList<TStrippedIPointSpline> >(TRTTI*);
-// FUNCTION: SHH 0x10ec0e40 ?Erase@?$TArray@UTStrippedIPointSpline@@@@QAEXPAUTStrippedIPointSpline@@0@Z
+// FUNCTION: SHH 0x10ec0e40 ?Erase@?$TArray@UTStrippedIPointSpline@@@@QAEXPAUTStrippedIPointSpline@@0@Z // FUNCTION: SHH360 0x82b839c0
 template void TArray<TStrippedIPointSpline>::Erase(TStrippedIPointSpline*, TStrippedIPointSpline*);
-// FUNCTION: SHH 0x10ebe8d0 ??_G?$TArray@UTStrippedIPointSpline@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10ec02f0 ??_G?$TProperty_GroupList@UTStrippedIPointSpline@@@@UAEPAXI@Z
-bool TSplineCR::PrependControlPoint(TVector& Position, const TVector& Up, bool bLinear, float DeviationUp, float DeviationDown, float DeviationRight, float DeviationLeft) // FUNCTION: SHH 0x10eaf020
+// FUNCTION: SHH 0x10ebe8d0 ??_G?$TArray@UTStrippedIPointSpline@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b87a58
+// FUNCTION: SHH 0x10ec02f0 ??_G?$TProperty_GroupList@UTStrippedIPointSpline@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b8d1a8
+bool TSplineCR::PrependControlPoint(TVector& Position, const TVector& Up, bool bLinear, float DeviationUp, float DeviationDown, float DeviationRight, float DeviationLeft) // FUNCTION: SHH 0x10eaf020 // STUB: SHH360 0x82b8df50
 {
 	if (!m_bInited || IsSplineValid())
 		return false;
@@ -2100,8 +2100,8 @@ bool TSplineCR::PrependControlPoint(TVector& Position, const TVector& Up, bool b
 
 	return true;
 }
-// FUNCTION: SHH 0x10ec1640 ?CreateDefaultInstance@?$TScriptDefTemplate@UISplineManager@@@@MAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10ec17e0 ??_G?$TScriptDefTemplate@UISplineManager@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10ec1640 ?CreateDefaultInstance@?$TScriptDefTemplate@UISplineManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b88908
+// FUNCTION: SHH 0x10ec17e0 ??_G?$TScriptDefTemplate@UISplineManager@@@@UAEPAXI@Z // STUB: SHH360 0x82b80b90
 
 // FUNCTION: SHH 0x10eba660 ?GetTypeInfo@IPointSpline@@UBE?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH 0x10eba690 ?IsTypeOf@IPointSpline@@UBE_NUTTypeInfoPrim@@@Z
@@ -2109,24 +2109,24 @@ bool TSplineCR::PrependControlPoint(TVector& Position, const TVector& Up, bool b
 // FUNCTION: SHH 0x10eba760 ?GetTypeName@IPointSpline@@UAEPBDXZ
 // FUNCTION: SHH 0x10eba780 ?IsEditorType@IPointSpline@@UBE_NXZ
 // FUNCTION: SHH 0x10eba7a0 ??_EIPointSpline@@UAEPAXI@Z
-// FUNCTION: SHH 0x10ebb060 ?GetTypeInfo@ISplineManager@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10ebb090 ?IsTypeOf@ISplineManager@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10ebb110 ?GetParentTypeInfo@ISplineManager@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10ebb140 ?GetTypeName@ISplineManager@@UAEPBDXZ
-// FUNCTION: SHH 0x10ebb160 ?IsEditorType@ISplineManager@@UBE_NXZ
-// FUNCTION: SHH 0x10ebb170 ??_EISplineManager@@UAEPAXI@Z
+// FUNCTION: SHH 0x10ebb060 ?GetTypeInfo@ISplineManager@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b88420
+// FUNCTION: SHH 0x10ebb090 ?IsTypeOf@ISplineManager@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82b88458
+// FUNCTION: SHH 0x10ebb110 ?GetParentTypeInfo@ISplineManager@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b884e8
+// FUNCTION: SHH 0x10ebb140 ?GetTypeName@ISplineManager@@UAEPBDXZ // FUNCTION: SHH360 0x82b88408
+// FUNCTION: SHH 0x10ebb160 ?IsEditorType@ISplineManager@@UBE_NXZ // FUNCTION: SHH360 0x82b88418
+// FUNCTION: SHH 0x10ebb170 ??_EISplineManager@@UAEPAXI@Z // FUNCTION: SHH360 0x82b8d310
 // FUNCTION: SHH 0x10ebe300 ??$Prop_AddInstPtr@UIPointSpline@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIPointSpline@@@@G@Z
-// FUNCTION: SHH 0x10ebe910 ??0TStrippedIPointSpline@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x10ebf480 ??$Prop_AddGrpList__@UTStrippedIPointSpline@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTStrippedIPointSpline@@@@FG0H@Z
-// FUNCTION: SHH 0x10ec0330 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTStrippedIPointSpline@@@@UTStrippedIPointSpline@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10ec0910 ??$UninitializedCopy@PAUTStrippedIPointSpline@@PAU1@@opt@@YAXPAUTStrippedIPointSpline@@00@Z
-// FUNCTION: SHH 0x10ec0f50 ??$Move@PAUTStrippedIPointSpline@@PAU1@@opt@@YAXPAUTStrippedIPointSpline@@00@Z
+// FUNCTION: SHH 0x10ebe910 ??0TStrippedIPointSpline@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82b83920
+// FUNCTION: SHH 0x10ebf480 ??$Prop_AddGrpList__@UTStrippedIPointSpline@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTStrippedIPointSpline@@@@FG0H@Z // STUB: SHH360 0x82b8f1c8
+// FUNCTION: SHH 0x10ec0330 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTStrippedIPointSpline@@@@UTStrippedIPointSpline@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b89968
+// FUNCTION: SHH 0x10ec0910 ??$UninitializedCopy@PAUTStrippedIPointSpline@@PAU1@@opt@@YAXPAUTStrippedIPointSpline@@00@Z // FUNCTION: SHH360 0x82b88cd0
+// FUNCTION: SHH 0x10ec0f50 ??$Move@PAUTStrippedIPointSpline@@PAU1@@opt@@YAXPAUTStrippedIPointSpline@@00@Z // FUNCTION: SHH360 0x82b88d00
 // FUNCTION: SHH 0x10ec10f0 ?CreateInstance@?$TScriptDefTemplate@UIPointSpline@@@@UAEPAUIInstance@@XZ
 // FUNCTION: SHH 0x10ec1270 ?GetTypeInfo@?$TScriptDefTemplate@UIPointSpline@@@@UAE?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH 0x10ec12a0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPointSpline@@@@MAEPAUIInstance@@XZ
 // FUNCTION: SHH 0x10ec1440 ??_G?$TScriptDefTemplate@UIPointSpline@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10ec1490 ?CreateInstance@?$TScriptDefTemplate@UISplineManager@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10ec1610 ?GetTypeInfo@?$TScriptDefTemplate@UISplineManager@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10ec1490 ?CreateInstance@?$TScriptDefTemplate@UISplineManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b80ab8
+// FUNCTION: SHH 0x10ec1610 ?GetTypeInfo@?$TScriptDefTemplate@UISplineManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b837f0
 
 
 
@@ -2524,7 +2524,7 @@ bool TSplineCR::PrependControlPoint(TVector& Position, const TVector& Up, bool b
 
 
 
-void TSplineCR::GenerateRandomSpline(TArray<TVector>& dControlPoint, TArray<TVector>& dControlUp) // FUNCTION: SHH 0x10eb3300
+void TSplineCR::GenerateRandomSpline(TArray<TVector>& dControlPoint, TArray<TVector>& dControlUp) // FUNCTION: SHH 0x10eb3300 // FUNCTION: SHH360 0x82b8c560
 {
 	for (unsigned int i = 1, len = m_dpControlPoints.Length() - 1; i < len; ++i)
 	{
@@ -2539,7 +2539,7 @@ void TSplineCR::GenerateRandomSpline(TArray<TVector>& dControlPoint, TArray<TVec
 	}
 }
 
-void TSplineCR::GenerateRandomSpline(TArray<TVector>& dControlPoint, TArray<TVector>& dControlUp, TVector& startPoint) // FUNCTION: SHH 0x10eb3560
+void TSplineCR::GenerateRandomSpline(TArray<TVector>& dControlPoint, TArray<TVector>& dControlUp, TVector& startPoint) // FUNCTION: SHH 0x10eb3560 // FUNCTION: SHH360 0x82b8c888
 {
 	for (unsigned int i = 1, len = m_dpControlPoints.Length() - 1; i < len; ++i)
 	{
@@ -2562,7 +2562,7 @@ void TSplineCR::GenerateRandomSpline(TArray<TVector>& dControlPoint, TArray<TVec
 	}
 }
 
-TSplineCR* TSplineCR::GenerateRandomSpline() // FUNCTION: SHH 0x10eb37f0
+TSplineCR* TSplineCR::GenerateRandomSpline() // FUNCTION: SHH 0x10eb37f0 // FUNCTION: SHH360 0x82b8e420
 {
 	TArray<TVector> dControlPoint;
 	TArray<TVector> dControlUp;
@@ -2580,7 +2580,7 @@ TSplineCR* TSplineCR::GenerateRandomSpline() // FUNCTION: SHH 0x10eb37f0
 }
 
 
-TSplineCR* TSplineCR::GenerateRandomSpline(TVector& startPoint) // FUNCTION: SHH 0x10eb3950
+TSplineCR* TSplineCR::GenerateRandomSpline(TVector& startPoint) // FUNCTION: SHH 0x10eb3950 // FUNCTION: SHH360 0x82b8cbd0
 {
 	TArray<TVector> dControlPoint;
 	TArray<TVector> dControlUp;
@@ -2597,7 +2597,7 @@ TSplineCR* TSplineCR::GenerateRandomSpline(TVector& startPoint) // FUNCTION: SHH
 	return pNewSpline;
 }
 
-void SplineCRRender(const float Increment, const TVector& ControlPoint0, const TVector& ControlPoint1, const TVector& ControlPoint2, const TVector& ControlPoint3, const TVector& Up0, const TVector& Up1, const TVector& Up2, const TVector& Up3, const bool bRenderUp) // FUNCTION: SHH 0x10eb68f0
+void SplineCRRender(const float Increment, const TVector& ControlPoint0, const TVector& ControlPoint1, const TVector& ControlPoint2, const TVector& ControlPoint3, const TVector& Up0, const TVector& Up1, const TVector& Up2, const TVector& Up3, const bool bRenderUp) // FUNCTION: SHH 0x10eb68f0 // FUNCTION: SHH360 0x82b835e0
 {
 	bool first = true;
 	TRGBA lineColor(1.0f, 1.0f, 0.0f, 1.0f);

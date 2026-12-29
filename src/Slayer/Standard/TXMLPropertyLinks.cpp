@@ -17,7 +17,7 @@ bool TXMLPropNodeLink::sm_bAttrsOnSeparateLines;
 
 
 
-TXMLPropNodeLink::~TXMLPropNodeLink() // FUNCTION: SHH 0x10cb3320
+TXMLPropNodeLink::~TXMLPropNodeLink() // FUNCTION: SHH 0x10cb3320 // FUNCTION: SHH360 0x827dcdf8
 {
 	TXMLPropNodeLink* pChild = m_pChild;
 	while (pChild)
@@ -40,7 +40,7 @@ static void L_WriteString(TArchive& archive, const char* str) // FUNCTION: SHH 0
 	}
 }
 
-void TXMLPropNodeLink::Serialize(TArchive& archive, int indent) // FUNCTION: SHH 0x10cb34a0
+void TXMLPropNodeLink::Serialize(TArchive& archive, int indent) // FUNCTION: SHH 0x10cb34a0 // FUNCTION: SHH360 0x827dc8e0
 {
 	if (!archive.IsReading())
 	{
@@ -123,7 +123,7 @@ void TXMLPropNodeLink::Serialize(TArchive& archive, int indent) // FUNCTION: SHH
 
 
 
-bool TXMLPropNodeLink::MeetsCriteria(const char* name, const char* selectAttrValue, const char* selectAttrName) const // FUNCTION: SHH 0x10cb38d0
+bool TXMLPropNodeLink::MeetsCriteria(const char* name, const char* selectAttrValue, const char* selectAttrName) const // FUNCTION: SHH 0x10cb38d0 // FUNCTION: SHH360 0x827dcd28
 {
 	if (StrICmp(name, *m_name) != 0)
 		return false;
@@ -142,7 +142,7 @@ bool TXMLPropNodeLink::MeetsCriteria(const char* name, const char* selectAttrVal
 
 
 
-TXMLPropAttrLink* TXMLPropNodeLink::FindAttr(const char* name) const // FUNCTION: SHH 0x10cb3950
+TXMLPropAttrLink* TXMLPropNodeLink::FindAttr(const char* name) const // FUNCTION: SHH 0x10cb3950 // FUNCTION: SHH360 0x827dc7f0
 {
 	for (TXMLPropAttrLink* const* it = m_attrList.Begin(); it != m_attrList.End(); ++it)
 	{
@@ -156,7 +156,7 @@ TXMLPropAttrLink* TXMLPropNodeLink::FindAttr(const char* name) const // FUNCTION
 
 
 
-const TXMLPropNodeLink* TXMLPropNodeLink::GetSibling(const char* name) const // FUNCTION: SHH 0x10cb39d0
+const TXMLPropNodeLink* TXMLPropNodeLink::GetSibling(const char* name) const // FUNCTION: SHH 0x10cb39d0 // FUNCTION: SHH360 0x827dc870
 {
 	for (const TXMLPropNodeLink* pSibling = m_pSibling; pSibling; pSibling = pSibling->m_pSibling)
 	{
@@ -166,5 +166,5 @@ const TXMLPropNodeLink* TXMLPropNodeLink::GetSibling(const char* name) const // 
 	return 0;
 }
 
-// FUNCTION: SHH 0x10cb3be0 ?Clear@?$TArray@PAUTXMLPropAttrLink@@@@QAEXXZ
-// FUNCTION: SHH 0x10cb3c60 ?At@?$TArray@PAUTXMLPropAttrLink@@@@QAEAAPAUTXMLPropAttrLink@@H@Z
+// FUNCTION: SHH 0x10cb3be0 ?Clear@?$TArray@PAUTXMLPropAttrLink@@@@QAEXXZ // FUNCTION: SHH360 0x827dcdb0
+// FUNCTION: SHH 0x10cb3c60 ?At@?$TArray@PAUTXMLPropAttrLink@@@@QAEAAPAUTXMLPropAttrLink@@H@Z // FUNCTION: SHH360 0x827dc6b8

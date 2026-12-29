@@ -20,7 +20,7 @@
 
 
 
-INSTANCE_IMPLEMENT(IPartnerCheckpoint, IContainmentRegion) // FUNCTION: SHH 0x106c8cb0 // FUNCTION: SHH 0x106c8cc0 // FUNCTION: SHH 0x106c8cd0 // FUNCTION: SHH 0x106c8ce0 // FUNCTION: SHH 0x106c8cf0
+INSTANCE_IMPLEMENT(IPartnerCheckpoint, IContainmentRegion) // FUNCTION: SHH 0x106c8cb0 // FUNCTION: SHH 0x106c8cc0 // FUNCTION: SHH 0x106c8cd0 // FUNCTION: SHH 0x106c8ce0 // FUNCTION: SHH 0x106c8cf0 // FUNCTION: SHH360 0x8265c970 // FUNCTION: SHH360 0x8265c980 // FUNCTION: SHH360 0x8265c990 // FUNCTION: SHH360 0x8265c998 // STUB: SHH360 0x8265c9a8
 
 
 
@@ -29,7 +29,7 @@ struct TSortHintsDistance
 	TSortHintsDistance(TAI* pAI, const TVector& location) : pAI(pAI), location(location) {}
 
 
-	bool operator()(IInstancePtr<IAIHint>& pHint1, IInstancePtr<IAIHint>& pHint2) // FUNCTION: SHH 0x106c9c10
+	bool operator()(IInstancePtr<IAIHint>& pHint1, IInstancePtr<IAIHint>& pHint2) // FUNCTION: SHH 0x106c9c10 // FUNCTION: SHH360 0x8265d188
 	{
 		float fDistance1 = (location - pHint1->GetHintUsePosition(pAI)).Length();
 		float fDistance2 = (location - pHint2->GetHintUsePosition(pAI)).Length();
@@ -44,12 +44,12 @@ struct TSortHintsDistance
 
 
 
-IPartnerCheckpoint::IPartnerCheckpoint() // FUNCTION: SHH 0x106c8d30
+IPartnerCheckpoint::IPartnerCheckpoint() // FUNCTION: SHH 0x106c8d30 // FUNCTION: SHH360 0x8265c9d8
 	: m_bForceContainment(true), m_bAllowRetreat(false), m_bSelectClosestHint(false)
 {
 	m_bIgnoreAfterCombat = false;
 }
-bool IPartnerCheckpoint::Init() // FUNCTION: SHH 0x106c8dc0
+bool IPartnerCheckpoint::Init() // FUNCTION: SHH 0x106c8dc0 // FUNCTION: SHH360 0x8265ca60
 {
 	if (!Parent::Init())
 		return false;
@@ -64,7 +64,7 @@ bool IPartnerCheckpoint::Init() // FUNCTION: SHH 0x106c8dc0
 }
 
 
-void IPartnerCheckpoint::Prop_Serialize() // FUNCTION: SHH 0x106c8e10
+void IPartnerCheckpoint::Prop_Serialize() // FUNCTION: SHH 0x106c8e10 // FUNCTION: SHH360 0x8265cad8
 {
 	Parent::Prop_Serialize();
 
@@ -73,7 +73,7 @@ void IPartnerCheckpoint::Prop_Serialize() // FUNCTION: SHH 0x106c8e10
 	GetClassScriptDef()->Prop_AddBool("Select Closest Hint", m_bSelectClosestHint, 0)->SetHelpText("If True, selects the closest delegate to the leader.");
 }
 
-void IPartnerCheckpoint::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x106c8ec0
+void IPartnerCheckpoint::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x106c8ec0 // FUNCTION: SHH360 0x8265cb80
 {
 	Parent::SlayEd_QueryDrawInfo(dList);
 }
@@ -83,12 +83,12 @@ const char* IPartnerCheckpoint::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10
 	return "containment_region";
 }
 
-void IPartnerCheckpoint::SortHintsByClosestDistance(TAI* pAI, const TVector& location) // FUNCTION: SHH 0x106c8ef0
+void IPartnerCheckpoint::SortHintsByClosestDistance(TAI* pAI, const TVector& location) // FUNCTION: SHH 0x106c8ef0 // FUNCTION: SHH360 0x8265df20
 {
 	Std::Sort(m_dHintList.Begin(), m_dHintList.End(), TSortHintsDistance(pAI, location));
 }
 
-IAIHint* IPartnerCheckpoint::SelectDelegateHint(TAI* pAI, const TVector* pAttractPos, const TVector* pRepelPos, bool bClaimAutomatically) // FUNCTION: SHH 0x106c8f90
+IAIHint* IPartnerCheckpoint::SelectDelegateHint(TAI* pAI, const TVector* pAttractPos, const TVector* pRepelPos, bool bClaimAutomatically) // FUNCTION: SHH 0x106c8f90 // FUNCTION: SHH360 0x8265df80
 {
 	IAIHint* pHint = 0;
 	if (SelectClosestHint())
@@ -118,25 +118,25 @@ IAIHint* IPartnerCheckpoint::SelectDelegateHint(TAI* pAI, const TVector* pAttrac
 
 }
 
-// FUNCTION: SHH 0x106c92d0 ??_GIPartnerCheckpoint@@UAEPAXI@Z
-// FUNCTION: SHH 0x106c9310 ??$Sort@PAU?$IInstancePtr@UIAIHint@@@@UTSortHintsDistance@@@Std@@YAXPAU?$IInstancePtr@UIAIHint@@@@0UTSortHintsDistance@@@Z // Frame 0xd0, retail 0xec: the declined inline calls reserve different bytes.
-// FUNCTION: SHH 0x106c9390 ??$sort@PAU?$IInstancePtr@UIAIHint@@@@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@0UTSortHintsDistance@@@Z // Frame 0xd8, retail 0xf8: the declined inline calls reserve different bytes.
-// FUNCTION: SHH 0x106c9420 ??$_Sort@PAU?$IInstancePtr@UIAIHint@@@@HUTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@0HUTSortHintsDistance@@@Z // Frame 0x100, retail 0x110: the declined inline calls reserve different bytes.
-// FUNCTION: SHH 0x106c97e0 ??$_Unguarded_partition@PAU?$IInstancePtr@UIAIHint@@@@UTSortHintsDistance@@@std@@YA?AU?$pair@PAU?$IInstancePtr@UIAIHint@@@@PAU1@@0@PAU?$IInstancePtr@UIAIHint@@@@0UTSortHintsDistance@@@Z // Frame 0x1b8, retail 0x1cc: the declined inline calls reserve different bytes.
-// FUNCTION: SHH 0x106c9d10 ??$make_heap@PAU?$IInstancePtr@UIAIHint@@@@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@0UTSortHintsDistance@@@Z
-// FUNCTION: SHH 0x106c9db0 ??$sort_heap@PAU?$IInstancePtr@UIAIHint@@@@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@0UTSortHintsDistance@@@Z // Frame 0xc8, retail 0xcc: the declined inline calls reserve different bytes.
-// FUNCTION: SHH 0x106c9e40 ??$_Insertion_sort@PAU?$IInstancePtr@UIAIHint@@@@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@0UTSortHintsDistance@@@Z // Frame 0x124, retail 0x134: the declined inline calls reserve different bytes.
-// FUNCTION: SHH 0x106ca070 ??$_Median@PAU?$IInstancePtr@UIAIHint@@@@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@00UTSortHintsDistance@@@Z
-// FUNCTION: SHH 0x106ca390 ??$_Make_heap@PAU?$IInstancePtr@UIAIHint@@@@HU1@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@0UTSortHintsDistance@@PAH0@Z
-// FUNCTION: SHH 0x106ca480 ??$_Sort_heap@PAU?$IInstancePtr@UIAIHint@@@@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@0UTSortHintsDistance@@@Z // Frame 0xa8, retail 0xac: the declined inline calls reserve different bytes.
-// FUNCTION: SHH 0x106ca520 ??$_Med3@PAU?$IInstancePtr@UIAIHint@@@@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@00UTSortHintsDistance@@@Z // Frame 0xec, retail 0xf0: the declined inline calls reserve different bytes.
-// FUNCTION: SHH 0x106ca600 ??$swap@U?$IInstancePtr@UIAIHint@@@@@std@@YAXAAU?$IInstancePtr@UIAIHint@@@@0@Z
-// FUNCTION: SHH 0x106ca630 ??$_Adjust_heap@PAU?$IInstancePtr@UIAIHint@@@@HU1@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@HHU1@UTSortHintsDistance@@@Z // Frame 0xec, retail 0xdc: the declined inline calls reserve different bytes.
-// FUNCTION: SHH 0x106ca890 ??$pop_heap@PAU?$IInstancePtr@UIAIHint@@@@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@0UTSortHintsDistance@@@Z // Frame 0xcc, retail 0xd0: the declined inline calls reserve different bytes.
-// FUNCTION: SHH 0x106ca930 ??$_Pop_heap_0@PAU?$IInstancePtr@UIAIHint@@@@U1@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@0UTSortHintsDistance@@0@Z
-// FUNCTION: SHH 0x106ca9e0 ??$_Rotate@PAU?$IInstancePtr@UIAIHint@@@@HU1@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@00PAH0@Z
-// FUNCTION: SHH 0x106cab40 ??$_Pop_heap@PAU?$IInstancePtr@UIAIHint@@@@HU1@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@00U1@UTSortHintsDistance@@PAH@Z
-// FUNCTION: SHH 0x106cac30 ?CreateInstance@?$TScriptDefTemplate@UIPartnerCheckpoint@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x106cadb0 ?GetTypeInfo@?$TScriptDefTemplate@UIPartnerCheckpoint@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x106cade0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPartnerCheckpoint@@@@MAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x106caf80 ??_E?$TScriptDefTemplate@UIPartnerCheckpoint@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x106c92d0 ??_GIPartnerCheckpoint@@UAEPAXI@Z // FUNCTION: SHH360 0x8265d0a8
+// FUNCTION: SHH 0x106c9310 ??$Sort@PAU?$IInstancePtr@UIAIHint@@@@UTSortHintsDistance@@@Std@@YAXPAU?$IInstancePtr@UIAIHint@@@@0UTSortHintsDistance@@@Z // Frame 0xd0, retail 0xec: the declined inline calls reserve different bytes. // FUNCTION: SHH360 0x8265ded0
+// FUNCTION: SHH 0x106c9390 ??$sort@PAU?$IInstancePtr@UIAIHint@@@@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@0UTSortHintsDistance@@@Z // Frame 0xd8, retail 0xf8: the declined inline calls reserve different bytes. // FUNCTION: SHH360 0x8265de80
+// FUNCTION: SHH 0x106c9420 ??$_Sort@PAU?$IInstancePtr@UIAIHint@@@@HUTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@0HUTSortHintsDistance@@@Z // Frame 0x100, retail 0x110: the declined inline calls reserve different bytes. // FUNCTION: SHH360 0x8265dca0
+// FUNCTION: SHH 0x106c97e0 ??$_Unguarded_partition@PAU?$IInstancePtr@UIAIHint@@@@UTSortHintsDistance@@@std@@YA?AU?$pair@PAU?$IInstancePtr@UIAIHint@@@@PAU1@@0@PAU?$IInstancePtr@UIAIHint@@@@0UTSortHintsDistance@@@Z // Frame 0x1b8, retail 0x1cc: the declined inline calls reserve different bytes. // FUNCTION: SHH360 0x8265d760
+// FUNCTION: SHH 0x106c9d10 ??$make_heap@PAU?$IInstancePtr@UIAIHint@@@@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@0UTSortHintsDistance@@@Z // FUNCTION: SHH360 0x8265db00
+// FUNCTION: SHH 0x106c9db0 ??$sort_heap@PAU?$IInstancePtr@UIAIHint@@@@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@0UTSortHintsDistance@@@Z // Frame 0xc8, retail 0xcc: the declined inline calls reserve different bytes. // FUNCTION: SHH360 0x8265dc58
+// FUNCTION: SHH 0x106c9e40 ??$_Insertion_sort@PAU?$IInstancePtr@UIAIHint@@@@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@0UTSortHintsDistance@@@Z // Frame 0x124, retail 0x134: the declined inline calls reserve different bytes. // FUNCTION: SHH360 0x8265d400
+// FUNCTION: SHH 0x106ca070 ??$_Median@PAU?$IInstancePtr@UIAIHint@@@@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@00UTSortHintsDistance@@@Z // FUNCTION: SHH360 0x8265d4e8
+// FUNCTION: SHH 0x106ca390 ??$_Make_heap@PAU?$IInstancePtr@UIAIHint@@@@HU1@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@0UTSortHintsDistance@@PAH0@Z // FUNCTION: SHH360 0x8265d9f8
+// FUNCTION: SHH 0x106ca480 ??$_Sort_heap@PAU?$IInstancePtr@UIAIHint@@@@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@0UTSortHintsDistance@@@Z // Frame 0xa8, retail 0xac: the declined inline calls reserve different bytes. // FUNCTION: SHH360 0x8265dbc0
+// FUNCTION: SHH 0x106ca520 ??$_Med3@PAU?$IInstancePtr@UIAIHint@@@@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@00UTSortHintsDistance@@@Z // Frame 0xec, retail 0xf0: the declined inline calls reserve different bytes. // FUNCTION: SHH360 0x8265d2c8
+// FUNCTION: SHH 0x106ca600 ??$swap@U?$IInstancePtr@UIAIHint@@@@@std@@YAXAAU?$IInstancePtr@UIAIHint@@@@0@Z // FUNCTION: SHH360 0x8265d160
+// FUNCTION: SHH 0x106ca630 ??$_Adjust_heap@PAU?$IInstancePtr@UIAIHint@@@@HU1@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@HHU1@UTSortHintsDistance@@@Z // Frame 0xec, retail 0xdc: the declined inline calls reserve different bytes. // FUNCTION: SHH360 0x8265d608
+// FUNCTION: SHH 0x106ca890 ??$pop_heap@PAU?$IInstancePtr@UIAIHint@@@@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@0UTSortHintsDistance@@@Z // Frame 0xcc, retail 0xd0: the declined inline calls reserve different bytes. // FUNCTION: SHH360 0x8265db60
+// FUNCTION: SHH 0x106ca930 ??$_Pop_heap_0@PAU?$IInstancePtr@UIAIHint@@@@U1@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@0UTSortHintsDistance@@0@Z // FUNCTION: SHH360 0x8265da88
+// FUNCTION: SHH 0x106ca9e0 ??$_Rotate@PAU?$IInstancePtr@UIAIHint@@@@HU1@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@00PAH0@Z // FUNCTION: SHH360 0x8265ce60
+// FUNCTION: SHH 0x106cab40 ??$_Pop_heap@PAU?$IInstancePtr@UIAIHint@@@@HU1@UTSortHintsDistance@@@std@@YAXPAU?$IInstancePtr@UIAIHint@@@@00U1@UTSortHintsDistance@@PAH@Z // FUNCTION: SHH360 0x8265d6f0
+// FUNCTION: SHH 0x106cac30 ?CreateInstance@?$TScriptDefTemplate@UIPartnerCheckpoint@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8265cbe0
+// FUNCTION: SHH 0x106cadb0 ?GetTypeInfo@?$TScriptDefTemplate@UIPartnerCheckpoint@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8265d0f8
+// FUNCTION: SHH 0x106cade0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPartnerCheckpoint@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8265ccb8
+// FUNCTION: SHH 0x106caf80 ??_E?$TScriptDefTemplate@UIPartnerCheckpoint@@@@UAEPAXI@Z // STUB: SHH360 0x8265cdd8

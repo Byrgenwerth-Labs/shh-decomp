@@ -35,7 +35,7 @@ bool char_script_Alex::m_unDeadStripped;
 
 
 
-SCRIPT_CHARACTER_CLASS_INFO(char_script_Alex) // FUNCTION: SHH 0x108c2e70 // FUNCTION: SHH 0x108c2ef0
+SCRIPT_CHARACTER_CLASS_INFO(char_script_Alex) // FUNCTION: SHH 0x108c2e70 // FUNCTION: SHH 0x108c2ef0 // FUNCTION: SHH360 0x82c67548 // FUNCTION: SHH360 0x82c6e568
 	m_classInfo->m_attackTable.Add("a_Human");
 	m_classInfo->m_reactionTable.Add("r_Human");
 	m_classInfo->m_reactionTable.Add("r_projectile");
@@ -82,7 +82,7 @@ SCRIPT_CHARACTER_CLASS_INFO(char_script_Alex) // FUNCTION: SHH 0x108c2e70 // FUN
 
 
 
-void char_script_Alex::AddStates() // FUNCTION: SHH 0x108c30e0
+void char_script_Alex::AddStates() // FUNCTION: SHH 0x108c30e0 // FUNCTION: SHH360 0x82c68770
 {
 
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex); parent::AddStates();
@@ -97,7 +97,7 @@ void char_script_Alex::AddStates() // FUNCTION: SHH 0x108c30e0
 
 
 
-void char_script_Alex::PreCache() // FUNCTION: SHH 0x108c33e0
+void char_script_Alex::PreCache() // FUNCTION: SHH 0x108c33e0 // FUNCTION: SHH360 0x82c658a8
 {
 	parent::PreCache(); SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 	c.SoundPreCache("radio_switch");
@@ -106,7 +106,7 @@ void char_script_Alex::PreCache() // FUNCTION: SHH 0x108c33e0
 	c.SoundPreCache("drill_struggle2_lp");
 
 }
-void char_script_Alex::PreCacheLevelSpecific() // FUNCTION: SHH 0x108c3430
+void char_script_Alex::PreCacheLevelSpecific() // FUNCTION: SHH 0x108c3430 // FUNCTION: SHH360 0x82c65918
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -119,7 +119,7 @@ void char_script_Alex::PreCacheLevelSpecific() // FUNCTION: SHH 0x108c3430
 
 
 
-void char_script_Alex::InitScript() // FUNCTION: SHH 0x108c3470
+void char_script_Alex::InitScript() // FUNCTION: SHH 0x108c3470 // STUB: SHH360 0x82c6e9c0
 {
 	char_script_Human::InitScript();
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
@@ -267,7 +267,7 @@ void char_script_Alex::InitScript() // FUNCTION: SHH 0x108c3470
 
 
 
-void char_script_Alex::InitLevelSpecific() // FUNCTION: SHH 0x108c4070
+void char_script_Alex::InitLevelSpecific() // FUNCTION: SHH 0x108c4070 // STUB: SHH360 0x82c675b8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -303,7 +303,7 @@ void char_script_Alex::InitLevelSpecific() // FUNCTION: SHH 0x108c4070
 
 
 
-void char_script_Alex::InitInLevel() // FUNCTION: SHH 0x108c4270
+void char_script_Alex::InitInLevel() // FUNCTION: SHH 0x108c4270 // STUB: SHH360 0x82c65968
 {
 	parent::InitInLevel(); SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -320,19 +320,19 @@ void char_script_Alex::InitInLevel() // FUNCTION: SHH 0x108c4270
 
 
 
-void char_script_Alex::StartFX() // FUNCTION: SHH 0x108c42b0
+void char_script_Alex::StartFX() // FUNCTION: SHH 0x108c42b0 // FUNCTION: SHH360 0x82c659b0
 { parent::StartFX(); SCRIPT_CHARACTER_CONTEXT(char_script_Alex); }
 
 
 
 
-void char_script_Alex::StopFX() // FUNCTION: SHH 0x108c42d0
+void char_script_Alex::StopFX() // FUNCTION: SHH 0x108c42d0 // FUNCTION: SHH360 0x82c659b8
 { parent::StopFX(); SCRIPT_CHARACTER_CONTEXT(char_script_Alex); }
 
 
 
 
-void char_script_Alex::TickScript(float elapsed) // FUNCTION: SHH 0x108c42f0
+void char_script_Alex::TickScript(float elapsed) // FUNCTION: SHH 0x108c42f0 // STUB: SHH360 0x82c659c0
 {
 	parent::TickScript(elapsed); SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -350,7 +350,7 @@ void char_script_Alex::TickScript(float elapsed) // FUNCTION: SHH 0x108c42f0
 
 
 
-bool char_script_Alex::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x108c4380
+bool char_script_Alex::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x108c4380 // FUNCTION: SHH360 0x82c65a48
 { SCRIPT_CHARACTER_CONTEXT(char_script_Alex); bool pass = true;
 	pass &= parent::IsMoveConditionMet(moveCondition, damage, hitLocation, stun); return pass; }
 
@@ -365,7 +365,7 @@ bool char_script_Alex::IsMoveConditionMet(unsigned int moveCondition, float dama
 
 
 
-void char_script_Alex::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x108c43d0
+void char_script_Alex::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x108c43d0 // STUB: SHH360 0x82c65a70
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 	if (IsAsphyxiaInTargetList() && c.bFinishAsphyxia)
@@ -459,7 +459,7 @@ void char_script_Alex::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x108c
 
 
 
-bool char_script_Alex::CheckActionPreconditions(EAIActionType action, TAIBrain& Brain) // FUNCTION: SHH 0x108c4550
+bool char_script_Alex::CheckActionPreconditions(EAIActionType action, TAIBrain& Brain) // FUNCTION: SHH 0x108c4550 // FUNCTION: SHH360 0x82c65c80
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 	switch (action) { default: return parent::CheckActionPreconditions(action, Brain); }
@@ -468,7 +468,7 @@ bool char_script_Alex::CheckActionPreconditions(EAIActionType action, TAIBrain& 
 
 
 }
-void char_script_Alex::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x108c4580
+void char_script_Alex::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x108c4580 // FUNCTION: SHH360 0x82c65c88
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 	switch (action)
@@ -480,11 +480,11 @@ void char_script_Alex::HandleAction(EAIActionType action, EAIScriptEvent event, 
 
 
 
-void char_script_Alex::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x108c45e0
+void char_script_Alex::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x108c45e0 // FUNCTION: SHH360 0x82c65c98
 { SCRIPT_CHARACTER_CONTEXT(char_script_Alex); if (!bHandled)
 	parent::DetermineWoundDamageType(bHandled, attackerCharacterClass, weaponName, hitLocation, damageType, boneIndex, impactPos, impactNormal, powerLevel); }
 
-void char_script_Alex::HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x108c4630
+void char_script_Alex::HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x108c4630 // FUNCTION: SHH360 0x82c65cd8
 { SCRIPT_CHARACTER_CONTEXT(char_script_Alex); if (!bHandled)
 	parent::HandleWoundDamageType(bHandled, attackerCharacterClass, weaponName, hitLocation, damageType, boneIndex, impactPos, impactNormal, powerLevel); }
 
@@ -492,7 +492,7 @@ void char_script_Alex::HandleWoundDamageType(bool& bHandled, EAICharClass& attac
 
 
 
-bool char_script_Alex::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x108c4680
+bool char_script_Alex::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x108c4680 // STUB: SHH360 0x82c68998
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -846,7 +846,7 @@ bool char_script_Alex::Script_ExecuteScript(const TIDString& ScriptName, void* _
 
 
 
-bool char_script_Alex::ScriptReactToNavigationResults() // FUNCTION: SHH 0x108c6820
+bool char_script_Alex::ScriptReactToNavigationResults() // FUNCTION: SHH 0x108c6820 // FUNCTION: SHH360 0x82c65d18
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 	return false;
@@ -858,7 +858,7 @@ bool char_script_Alex::ScriptReactToNavigationResults() // FUNCTION: SHH 0x108c6
 
 
 
-bool char_script_Alex::SetNavigationTestsFromScriptRequests() // FUNCTION: SHH 0x108c6840
+bool char_script_Alex::SetNavigationTestsFromScriptRequests() // FUNCTION: SHH 0x108c6840 // STUB: SHH360 0x82c6c7b0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -897,7 +897,7 @@ bool char_script_Alex::SetNavigationTestsFromScriptRequests() // FUNCTION: SHH 0
 
 
 
-void char_script_Alex::TickStateManager(float elapsed) // FUNCTION: SHH 0x108c68e0
+void char_script_Alex::TickStateManager(float elapsed) // FUNCTION: SHH 0x108c68e0 // STUB: SHH360 0x82c65d20
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -929,7 +929,7 @@ void char_script_Alex::TickStateManager(float elapsed) // FUNCTION: SHH 0x108c68
 
 
 
-void char_script_Alex::UpdateVariables(float elapsed) // FUNCTION: SHH 0x108c6960
+void char_script_Alex::UpdateVariables(float elapsed) // FUNCTION: SHH 0x108c6960 // STUB: SHH360 0x82c6c858
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -1013,7 +1013,7 @@ void char_script_Alex::UpdateVariables(float elapsed) // FUNCTION: SHH 0x108c696
 
 
 
-void char_script_Alex::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x108c6fd0
+void char_script_Alex::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x108c6fd0 // STUB: SHH360 0x82c65db0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -1079,7 +1079,7 @@ void char_script_Alex::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x
 
 
 
-void char_script_Alex::OnMapUnload() // FUNCTION: SHH 0x108c7270
+void char_script_Alex::OnMapUnload() // FUNCTION: SHH 0x108c7270 // STUB: SHH360 0x82c677a8
 {
 	parent::OnMapUnload(); SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -1108,7 +1108,7 @@ void char_script_Alex::OnMapUnload() // FUNCTION: SHH 0x108c7270
 
 
 
-void char_script_Alex::SetupHealth() // FUNCTION: SHH 0x108c7310
+void char_script_Alex::SetupHealth() // FUNCTION: SHH 0x108c7310 // FUNCTION: SHH360 0x82c65f60
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -1128,7 +1128,7 @@ void char_script_Alex::SetupHealth() // FUNCTION: SHH 0x108c7310
 
 
 
-void char_script_Alex::RecoverFromDeath() // FUNCTION: SHH 0x108c7390
+void char_script_Alex::RecoverFromDeath() // FUNCTION: SHH 0x108c7390 // STUB: SHH360 0x82c65fc8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -1156,7 +1156,7 @@ void char_script_Alex::RecoverFromDeath() // FUNCTION: SHH 0x108c7390
 
 
 
-void char_script_Alex::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x108c7470
+void char_script_Alex::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x108c7470 // STUB: SHH360 0x82c6e0f8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -1233,7 +1233,7 @@ void char_script_Alex::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH
 
 
 
-void char_script_Alex::Unlockable_OverrideStatus(bool& bUnlockableFlag, int& iDebugFlag) // FUNCTION: SHH 0x108c7770
+void char_script_Alex::Unlockable_OverrideStatus(bool& bUnlockableFlag, int& iDebugFlag) // FUNCTION: SHH 0x108c7770 // FUNCTION: SHH360 0x82c660a8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 	if (iDebugFlag != -1)
@@ -1245,7 +1245,7 @@ void char_script_Alex::Unlockable_OverrideStatus(bool& bUnlockableFlag, int& iDe
 
 
 
-void char_script_Alex::Mesh_UpdateHiddenStatus() // FUNCTION: SHH 0x108c77a0
+void char_script_Alex::Mesh_UpdateHiddenStatus() // FUNCTION: SHH 0x108c77a0 // STUB: SHH360 0x82c69a00
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -1301,7 +1301,7 @@ void char_script_Alex::Mesh_UpdateHiddenStatus() // FUNCTION: SHH 0x108c77a0
 
 
 
-void char_script_Alex::AnimCam_StopFinisherCam() // FUNCTION: SHH 0x108c7910
+void char_script_Alex::AnimCam_StopFinisherCam() // FUNCTION: SHH 0x108c7910 // STUB: SHH360 0x82c660c8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -1318,7 +1318,7 @@ void char_script_Alex::AnimCam_StopFinisherCam() // FUNCTION: SHH 0x108c7910
 
 
 
-void char_script_Alex::Camera_UpdateMode() // FUNCTION: SHH 0x108c7980
+void char_script_Alex::Camera_UpdateMode() // FUNCTION: SHH 0x108c7980 // STUB: SHH360 0x82c6d040
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -1578,7 +1578,7 @@ void char_script_Alex::Camera_UpdateMode() // FUNCTION: SHH 0x108c7980
 
 
 
-void char_script_Alex::Camera_UpdateRotationLock() // FUNCTION: SHH 0x108c8ce0
+void char_script_Alex::Camera_UpdateRotationLock() // FUNCTION: SHH 0x108c8ce0 // STUB: SHH360 0x82c66150
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -1597,7 +1597,7 @@ void char_script_Alex::Camera_UpdateRotationLock() // FUNCTION: SHH 0x108c8ce0
 
 
 
-void char_script_Alex::Item_UpdateTarget() // FUNCTION: SHH 0x108c8d50
+void char_script_Alex::Item_UpdateTarget() // FUNCTION: SHH 0x108c8d50 // STUB: SHH360 0x82c6d8e0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -1765,7 +1765,7 @@ void char_script_Alex::Item_UpdateTarget() // FUNCTION: SHH 0x108c8d50
 
 
 
-void char_script_Alex::Melee_OfferAttacks() // FUNCTION: SHH 0x108c94c0
+void char_script_Alex::Melee_OfferAttacks() // FUNCTION: SHH 0x108c94c0 // STUB: SHH360 0x82c661b0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -1870,7 +1870,7 @@ void char_script_Alex::Melee_OfferAttacks() // FUNCTION: SHH 0x108c94c0
 
 
 
-void char_script_Alex::Melee_OfferFinishers() // FUNCTION: SHH 0x108c9810
+void char_script_Alex::Melee_OfferFinishers() // FUNCTION: SHH 0x108c9810 // STUB: SHH360 0x82c69c38
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -2058,7 +2058,7 @@ void char_script_Alex::Melee_OfferFinishers() // FUNCTION: SHH 0x108c9810
 
 
 
-void char_script_Alex::Melee_OfferDefenses() // FUNCTION: SHH 0x108ca090
+void char_script_Alex::Melee_OfferDefenses() // FUNCTION: SHH 0x108ca090 // FUNCTION: SHH360 0x82c66540
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Alex);
 
@@ -2096,117 +2096,117 @@ void char_script_Alex::Melee_OfferDefenses() // FUNCTION: SHH 0x108ca090
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x108cbf10 ??0TScriptState@scripting@@QAE@PBDIH@Z
-// FUNCTION: SHH 0x108cbfe0 ??_ETScriptState@scripting@@UAEPAXI@Z
-// FUNCTION: SHH 0x108cc0a0 ??1TNavCamMessage@@QAE@XZ
-// FUNCTION: SHH 0x108cc300 ?GetTypeInfo@?$TScriptStateImpl@Uchar_script_Alex@@@scripting@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x108cbf10 ??0TScriptState@scripting@@QAE@PBDIH@Z // FUNCTION: SHH360 0x82c65730
+// FUNCTION: SHH 0x108cbfe0 ??_ETScriptState@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82c66ae0
+// FUNCTION: SHH 0x108cc0a0 ??1TNavCamMessage@@QAE@XZ // FUNCTION: SHH360 0x82c66148
+// FUNCTION: SHH 0x108cc300 ?GetTypeInfo@?$TScriptStateImpl@Uchar_script_Alex@@@scripting@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c6a3f0
 template TTypeInfoPrim scripting::TScriptStateImpl<char_script_Alex>::GetTypeInfo() const;
-// FUNCTION: SHH 0x108cc330 ?IsTypeOf@?$TScriptStateImpl@Uchar_script_Alex@@@scripting@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x108cc330 ?IsTypeOf@?$TScriptStateImpl@Uchar_script_Alex@@@scripting@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82c6a428
 template bool scripting::TScriptStateImpl<char_script_Alex>::IsTypeOf(TTypeInfoPrim) const;
-// FUNCTION: SHH 0x108cc3b0 ?GetParentTypeInfo@?$TScriptStateImpl@Uchar_script_Alex@@@scripting@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x108cc3b0 ?GetParentTypeInfo@?$TScriptStateImpl@Uchar_script_Alex@@@scripting@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c67940
 template TTypeInfoPrim scripting::TScriptStateImpl<char_script_Alex>::GetParentTypeInfo() const;
-// FUNCTION: SHH 0x108cc3e0 ?GetTypeName@?$TScriptStateImpl@Uchar_script_Alex@@@scripting@@UAEPBDXZ
+// FUNCTION: SHH 0x108cc3e0 ?GetTypeName@?$TScriptStateImpl@Uchar_script_Alex@@@scripting@@UAEPBDXZ // FUNCTION: SHH360 0x82c668c8
 template const char* scripting::TScriptStateImpl<char_script_Alex>::GetTypeName();
 
-// FUNCTION: SHH 0x108cc120 ?Init@?$TScriptState_wade_nav@Uchar_script_Alex@@@@UAEXXZ
+// FUNCTION: SHH 0x108cc120 ?Init@?$TScriptState_wade_nav@Uchar_script_Alex@@@@UAEXXZ // FUNCTION: SHH360 0x82c678b8
 template void TScriptState_wade_nav<char_script_Alex>::Init();
-// FUNCTION: SHH 0x108cc140 ?Enter@?$TScriptState_wade_nav@Uchar_script_Alex@@@@UAEXXZ
+// FUNCTION: SHH 0x108cc140 ?Enter@?$TScriptState_wade_nav@Uchar_script_Alex@@@@UAEXXZ // STUB: SHH360 0x82c678c0
 template void TScriptState_wade_nav<char_script_Alex>::Enter();
-// FUNCTION: SHH 0x108cc190 ?Exit@?$TScriptState_wade_nav@Uchar_script_Alex@@@@UAEXXZ
+// FUNCTION: SHH 0x108cc190 ?Exit@?$TScriptState_wade_nav@Uchar_script_Alex@@@@UAEXXZ // FUNCTION: SHH360 0x82c678e0
 template void TScriptState_wade_nav<char_script_Alex>::Exit();
-// FUNCTION: SHH 0x108cc1c0 ?SetAnim@?$TScriptState_wade_nav@Uchar_script_Alex@@@@UAEXXZ
+// FUNCTION: SHH 0x108cc1c0 ?SetAnim@?$TScriptState_wade_nav@Uchar_script_Alex@@@@UAEXXZ // STUB: SHH360 0x82c678e8
 template void TScriptState_wade_nav<char_script_Alex>::SetAnim();
-// FUNCTION: SHH 0x108cc200 ?ScoreControl@?$TScriptState_wade_nav@Uchar_script_Alex@@@@UAE_NXZ
+// FUNCTION: SHH 0x108cc200 ?ScoreControl@?$TScriptState_wade_nav@Uchar_script_Alex@@@@UAE_NXZ // STUB: SHH360 0x82c67900
 template bool TScriptState_wade_nav<char_script_Alex>::ScoreControl();
 // frame wall: retail keeps c at [ebp-4] and sTargetSequence at [ebp-8]; ours swaps the two slots
-// FUNCTION: SHH 0x108cc240 ?ExecuteNavigation@?$TScriptState_wade_nav@Uchar_script_Alex@@@@UAEXM@Z
+// FUNCTION: SHH 0x108cc240 ?ExecuteNavigation@?$TScriptState_wade_nav@Uchar_script_Alex@@@@UAEXM@Z // STUB: SHH360 0x82c6a350
 template void TScriptState_wade_nav<char_script_Alex>::ExecuteNavigation(float);
-// FUNCTION: SHH 0x108cc2c0 ?ExecuteMoves@?$TScriptState_wade_nav@Uchar_script_Alex@@@@UAEXM@Z
+// FUNCTION: SHH 0x108cc2c0 ?ExecuteMoves@?$TScriptState_wade_nav@Uchar_script_Alex@@@@UAEXM@Z // FUNCTION: SHH360 0x82c67920
 template void TScriptState_wade_nav<char_script_Alex>::ExecuteMoves(float);
-// FUNCTION: SHH 0x108cc2e0 ?DuringCommitted@?$TScriptState_wade_nav@Uchar_script_Alex@@@@UAEXM@Z
+// FUNCTION: SHH 0x108cc2e0 ?DuringCommitted@?$TScriptState_wade_nav@Uchar_script_Alex@@@@UAEXM@Z // FUNCTION: SHH360 0x82c67928
 template void TScriptState_wade_nav<char_script_Alex>::DuringCommitted(float);
-// FUNCTION: SHH 0x108cf1c0 ??_G?$TScriptState_wade_nav@Uchar_script_Alex@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x108cf1c0 ??_G?$TScriptState_wade_nav@Uchar_script_Alex@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82c68330
 template TScriptState_wade_nav<char_script_Alex>::TScriptState_wade_nav(char_script_Alex*);
-// FUNCTION: SHH 0x108cc400 ?Init@?$TScriptState_lookat@Uchar_script_Alex@@@@UAEXXZ
+// FUNCTION: SHH 0x108cc400 ?Init@?$TScriptState_lookat@Uchar_script_Alex@@@@UAEXXZ // FUNCTION: SHH360 0x82c679a8
 template void TScriptState_lookat<char_script_Alex>::Init();
-// FUNCTION: SHH 0x108cc420 ?Enter@?$TScriptState_lookat@Uchar_script_Alex@@@@UAEXXZ
+// FUNCTION: SHH 0x108cc420 ?Enter@?$TScriptState_lookat@Uchar_script_Alex@@@@UAEXXZ // STUB: SHH360 0x82c679b0
 template void TScriptState_lookat<char_script_Alex>::Enter();
-// FUNCTION: SHH 0x108cc490 ?Exit@?$TScriptState_lookat@Uchar_script_Alex@@@@UAEXXZ
+// FUNCTION: SHH 0x108cc490 ?Exit@?$TScriptState_lookat@Uchar_script_Alex@@@@UAEXXZ // STUB: SHH360 0x82c67a18
 template void TScriptState_lookat<char_script_Alex>::Exit();
-// FUNCTION: SHH 0x108cc4f0 ?SetAnim@?$TScriptState_lookat@Uchar_script_Alex@@@@UAEXXZ
+// FUNCTION: SHH 0x108cc4f0 ?SetAnim@?$TScriptState_lookat@Uchar_script_Alex@@@@UAEXXZ // STUB: SHH360 0x82c67a80
 template void TScriptState_lookat<char_script_Alex>::SetAnim();
-// FUNCTION: SHH 0x108cc530 ?ScoreControl@?$TScriptState_lookat@Uchar_script_Alex@@@@UAE_NXZ
+// FUNCTION: SHH 0x108cc530 ?ScoreControl@?$TScriptState_lookat@Uchar_script_Alex@@@@UAE_NXZ // STUB: SHH360 0x82c6a4b8
 template bool TScriptState_lookat<char_script_Alex>::ScoreControl();
-// FUNCTION: SHH 0x108cc680 ?ExecuteNavigation@?$TScriptState_lookat@Uchar_script_Alex@@@@UAEXM@Z
+// FUNCTION: SHH 0x108cc680 ?ExecuteNavigation@?$TScriptState_lookat@Uchar_script_Alex@@@@UAEXM@Z // FUNCTION: SHH360 0x82c67a98
 template void TScriptState_lookat<char_script_Alex>::ExecuteNavigation(float);
-// FUNCTION: SHH 0x108cc6a0 ?ExecuteMoves@?$TScriptState_lookat@Uchar_script_Alex@@@@UAEXM@Z
+// FUNCTION: SHH 0x108cc6a0 ?ExecuteMoves@?$TScriptState_lookat@Uchar_script_Alex@@@@UAEXM@Z // FUNCTION: SHH360 0x82c67aa0
 template void TScriptState_lookat<char_script_Alex>::ExecuteMoves(float);
-// FUNCTION: SHH 0x108cc6c0 ?DuringCommitted@?$TScriptState_lookat@Uchar_script_Alex@@@@UAEXM@Z
+// FUNCTION: SHH 0x108cc6c0 ?DuringCommitted@?$TScriptState_lookat@Uchar_script_Alex@@@@UAEXM@Z // FUNCTION: SHH360 0x82c67aa8
 template void TScriptState_lookat<char_script_Alex>::DuringCommitted(float);
-// FUNCTION: SHH 0x108cf200 ??_G?$TScriptState_lookat@Uchar_script_Alex@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x108cf200 ??_G?$TScriptState_lookat@Uchar_script_Alex@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82c68378
 template TScriptState_lookat<char_script_Alex>::TScriptState_lookat(char_script_Alex*);
-// FUNCTION: SHH 0x108cc6e0 ?Init@?$TScriptState_stalk@Uchar_script_Alex@@@@UAEXXZ
+// FUNCTION: SHH 0x108cc6e0 ?Init@?$TScriptState_stalk@Uchar_script_Alex@@@@UAEXXZ // FUNCTION: SHH360 0x82c67b48
 template void TScriptState_stalk<char_script_Alex>::Init();
-// FUNCTION: SHH 0x108cc700 ?Enter@?$TScriptState_stalk@Uchar_script_Alex@@@@UAEXXZ
+// FUNCTION: SHH 0x108cc700 ?Enter@?$TScriptState_stalk@Uchar_script_Alex@@@@UAEXXZ // STUB: SHH360 0x82c67b50
 template void TScriptState_stalk<char_script_Alex>::Enter();
-// FUNCTION: SHH 0x108cc810 ?Exit@?$TScriptState_stalk@Uchar_script_Alex@@@@UAEXXZ
+// FUNCTION: SHH 0x108cc810 ?Exit@?$TScriptState_stalk@Uchar_script_Alex@@@@UAEXXZ // STUB: SHH360 0x82c67c30
 template void TScriptState_stalk<char_script_Alex>::Exit();
-// FUNCTION: SHH 0x108cce10 ?ExecuteNavigation@?$TScriptState_stalk@Uchar_script_Alex@@@@UAEXM@Z
+// FUNCTION: SHH 0x108cce10 ?ExecuteNavigation@?$TScriptState_stalk@Uchar_script_Alex@@@@UAEXM@Z // STUB: SHH360 0x82c6a9f8
 template void TScriptState_stalk<char_script_Alex>::ExecuteNavigation(float);
-// FUNCTION: SHH 0x108cd410 ?DuringCommitted@?$TScriptState_stalk@Uchar_script_Alex@@@@UAEXM@Z
+// FUNCTION: SHH 0x108cd410 ?DuringCommitted@?$TScriptState_stalk@Uchar_script_Alex@@@@UAEXM@Z // FUNCTION: SHH360 0x82c67e78
 template void TScriptState_stalk<char_script_Alex>::DuringCommitted(float);
-// FUNCTION: SHH 0x108cf240 ??_G?$TScriptState_stalk@Uchar_script_Alex@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x108cf240 ??_G?$TScriptState_stalk@Uchar_script_Alex@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82c683c0
 template TScriptState_stalk<char_script_Alex>::TScriptState_stalk(char_script_Alex*);
-// FUNCTION: SHH 0x108cd450 ?Init@?$TScriptState_precision@Uchar_script_Alex@@@@UAEXXZ
+// FUNCTION: SHH 0x108cd450 ?Init@?$TScriptState_precision@Uchar_script_Alex@@@@UAEXXZ // FUNCTION: SHH360 0x82c67f20
 template void TScriptState_precision<char_script_Alex>::Init();
-// FUNCTION: SHH 0x108cd470 ?Enter@?$TScriptState_precision@Uchar_script_Alex@@@@UAEXXZ
+// FUNCTION: SHH 0x108cd470 ?Enter@?$TScriptState_precision@Uchar_script_Alex@@@@UAEXXZ // STUB: SHH360 0x82c67f28
 template void TScriptState_precision<char_script_Alex>::Enter();
-// FUNCTION: SHH 0x108cd5e0 ?Exit@?$TScriptState_precision@Uchar_script_Alex@@@@UAEXXZ
+// FUNCTION: SHH 0x108cd5e0 ?Exit@?$TScriptState_precision@Uchar_script_Alex@@@@UAEXXZ // STUB: SHH360 0x82c68050
 template void TScriptState_precision<char_script_Alex>::Exit();
-// FUNCTION: SHH 0x108cd730 ?SetAnim@?$TScriptState_precision@Uchar_script_Alex@@@@UAEXXZ
+// FUNCTION: SHH 0x108cd730 ?SetAnim@?$TScriptState_precision@Uchar_script_Alex@@@@UAEXXZ // FUNCTION: SHH360 0x82c68170
 template void TScriptState_precision<char_script_Alex>::SetAnim();
-// FUNCTION: SHH 0x108cdef0 ?DuringCommitted@?$TScriptState_precision@Uchar_script_Alex@@@@UAEXM@Z
+// FUNCTION: SHH 0x108cdef0 ?DuringCommitted@?$TScriptState_precision@Uchar_script_Alex@@@@UAEXM@Z // STUB: SHH360 0x82c6b0c8
 template void TScriptState_precision<char_script_Alex>::DuringCommitted(float);
-// FUNCTION: SHH 0x108cded0 ?ExecuteMoves@?$TScriptState_precision@Uchar_script_Alex@@@@UAEXM@Z
+// FUNCTION: SHH 0x108cded0 ?ExecuteMoves@?$TScriptState_precision@Uchar_script_Alex@@@@UAEXM@Z // FUNCTION: SHH360 0x82c68190
 template void TScriptState_precision<char_script_Alex>::ExecuteMoves(float);
-// FUNCTION: SHH 0x108cf280 ??_G?$TScriptState_precision@Uchar_script_Alex@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x108cf280 ??_G?$TScriptState_precision@Uchar_script_Alex@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82c68408
 template TScriptState_precision<char_script_Alex>::TScriptState_precision(char_script_Alex*);
-// FUNCTION: SHH 0x108cdfa0 ?Init@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXXZ
+// FUNCTION: SHH 0x108cdfa0 ?Init@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXXZ // FUNCTION: SHH360 0x82c681d8
 template void TScriptState_investigation<char_script_Alex>::Init();
-// FUNCTION: SHH 0x108cdfc0 ?Enter@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXXZ
+// FUNCTION: SHH 0x108cdfc0 ?Enter@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXXZ // STUB: SHH360 0x82c681e0
 template void TScriptState_investigation<char_script_Alex>::Enter();
-// FUNCTION: SHH 0x108ce0a0 ?Exit@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXXZ
+// FUNCTION: SHH 0x108ce0a0 ?Exit@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXXZ // STUB: SHH360 0x82c68278
 template void TScriptState_investigation<char_script_Alex>::Exit();
-// FUNCTION: SHH 0x108ce180 ?SetAnim@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXXZ
+// FUNCTION: SHH 0x108ce180 ?SetAnim@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXXZ // STUB: SHH360 0x82c6b158
 template void TScriptState_investigation<char_script_Alex>::SetAnim();
-// FUNCTION: SHH 0x108ce250 ?ScoreControl@?$TScriptState_investigation@Uchar_script_Alex@@@@UAE_NXZ
+// FUNCTION: SHH 0x108ce250 ?ScoreControl@?$TScriptState_investigation@Uchar_script_Alex@@@@UAE_NXZ // FUNCTION: SHH360 0x82c68308
 template bool TScriptState_investigation<char_script_Alex>::ScoreControl();
-// FUNCTION: SHH 0x108ce270 ?ExecuteNavigation@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXM@Z
+// FUNCTION: SHH 0x108ce270 ?ExecuteNavigation@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXM@Z // FUNCTION: SHH360 0x82c68310
 template void TScriptState_investigation<char_script_Alex>::ExecuteNavigation(float);
-// FUNCTION: SHH 0x108ce290 ?ExecuteMoves@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXM@Z
+// FUNCTION: SHH 0x108ce290 ?ExecuteMoves@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXM@Z // FUNCTION: SHH360 0x82c68318
 template void TScriptState_investigation<char_script_Alex>::ExecuteMoves(float);
-// FUNCTION: SHH 0x108ce2b0 ?DuringCommitted@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXM@Z
+// FUNCTION: SHH 0x108ce2b0 ?DuringCommitted@?$TScriptState_investigation@Uchar_script_Alex@@@@UAEXM@Z // STUB: SHH360 0x82c6b218
 template void TScriptState_investigation<char_script_Alex>::DuringCommitted(float);
-// FUNCTION: SHH 0x108cf2c0 ??_G?$TScriptState_investigation@Uchar_script_Alex@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x108cf2c0 ??_G?$TScriptState_investigation@Uchar_script_Alex@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82c68450
 template TScriptState_investigation<char_script_Alex>::TScriptState_investigation(char_script_Alex*);
-// FUNCTION: SHH 0x108cf300 ??_E?$TScriptStateImpl@Uchar_script_Alex@@@scripting@@UAEPAXI@Z
+// FUNCTION: SHH 0x108cf300 ??_E?$TScriptStateImpl@Uchar_script_Alex@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82c668d8
 template scripting::TScriptStateImpl<char_script_Alex>::TScriptStateImpl(char_script_Alex*, const char*, unsigned int, int);
-// FUNCTION: SHH 0x108d2540 ??_Echar_script_BaseCharacter@@UAEPAXI@Z
-// FUNCTION: SHH 0x108d25c0 ??1char_script_BaseCharacter@@UAE@XZ
-// FUNCTION: SHH 0x108d3ec0 ??_Echar_script_Human@@UAEPAXI@Z
-// FUNCTION: SHH 0x108d3f60 ??1char_script_Human@@UAE@XZ
-// FUNCTION: SHH 0x108d4920 ??_Echar_script_Alex@@UAEPAXI@Z
-// FUNCTION: SHH 0x108d4960 ??1char_script_Alex@@UAE@XZ
+// FUNCTION: SHH 0x108d2540 ??_Echar_script_BaseCharacter@@UAEPAXI@Z // STUB: SHH360 0x82c67338
+// FUNCTION: SHH 0x108d25c0 ??1char_script_BaseCharacter@@UAE@XZ // STUB: SHH360 0x82c667d0
+// FUNCTION: SHH 0x108d3ec0 ??_Echar_script_Human@@UAEPAXI@Z // STUB: SHH360 0x82c6e020
+// FUNCTION: SHH 0x108d3f60 ??1char_script_Human@@UAE@XZ // STUB: SHH360 0x82c6c388
+// FUNCTION: SHH 0x108d4920 ??_Echar_script_Alex@@UAEPAXI@Z // STUB: SHH360 0x82c6e088
+// FUNCTION: SHH 0x108d4960 ??1char_script_Alex@@UAE@XZ // STUB: SHH360 0x82c6c768
 
-// FUNCTION: SHH 0x108cfa70 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Alex@@@scripting@@UAEPAUTScriptCharacter@2@XZ
+// FUNCTION: SHH 0x108cfa70 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Alex@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82c6dda0
 template scripting::TScriptCharacter* scripting::TScriptCharacterDefImpl<char_script_Alex>::Construct();
-// FUNCTION: SHH 0x108cf340 ?Add@?$TArray@UTScrWatch@@@@QAEHABUTScrWatch@@@Z
-// FUNCTION: SHH 0x108cf4c0 ??$rtti_cast@Uchar_script_Sepulcher@@@@YAPAUchar_script_Sepulcher@@PAUTRTTI@@@Z
-// FUNCTION: SHH 0x108cf530 ?Expand@?$TArray@UTScrWatch@@@@AAEXH@Z
-// FUNCTION: SHH 0x108cf5d0 ?MoveToNewBuffer@?$TArray@UTScrWatch@@@@AAEXXZ
-// FUNCTION: SHH 0x108cf6c0 ?SetAllocLength@?$TArray@UTScrWatch@@@@QAEXH@Z
-// FUNCTION: SHH 0x108cf910 ?Allocate@?$TArray@UTScrWatch@@@@CAPAUTScrWatch@@H@Z
-// FUNCTION: SHH 0x108cf960 ?Erase@?$TArray@UTScrWatch@@@@QAEXPAUTScrWatch@@0@Z
+// FUNCTION: SHH 0x108cf340 ?Add@?$TArray@UTScrWatch@@@@QAEHABUTScrWatch@@@Z // FUNCTION: SHH360 0x82c6e7d8
+// FUNCTION: SHH 0x108cf4c0 ??$rtti_cast@Uchar_script_Sepulcher@@@@YAPAUchar_script_Sepulcher@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82c685a8
+// FUNCTION: SHH 0x108cf530 ?Expand@?$TArray@UTScrWatch@@@@AAEXH@Z // STUB: SHH360 0x82c6e370
+// FUNCTION: SHH 0x108cf5d0 ?MoveToNewBuffer@?$TArray@UTScrWatch@@@@AAEXXZ // FUNCTION: SHH360 0x82c6de08
+// FUNCTION: SHH 0x108cf6c0 ?SetAllocLength@?$TArray@UTScrWatch@@@@QAEXH@Z // FUNCTION: SHH360 0x82c6deb8
+// FUNCTION: SHH 0x108cf910 ?Allocate@?$TArray@UTScrWatch@@@@CAPAUTScrWatch@@H@Z // FUNCTION: SHH360 0x82c66940
+// FUNCTION: SHH 0x108cf960 ?Erase@?$TArray@UTScrWatch@@@@QAEXPAUTScrWatch@@0@Z // FUNCTION: SHH360 0x82c68618
 
 template int TArray<TScrWatch>::Add(TScrWatch const&);
 template char_script_Sepulcher* rtti_cast<char_script_Sepulcher>(TRTTI*);
@@ -2215,9 +2215,9 @@ template void TArray<TScrWatch>::MoveToNewBuffer();
 template void TArray<TScrWatch>::SetAllocLength(int);
 template TScrWatch* TArray<TScrWatch>::Allocate(int);
 template void TArray<TScrWatch>::Erase(TScrWatch*, TScrWatch*);
-// FUNCTION: SHH 0x108cdb50 ?ExecuteNavigation@?$TScriptState_precision@Uchar_script_Alex@@@@UAEXM@Z
+// FUNCTION: SHH 0x108cdb50 ?ExecuteNavigation@?$TScriptState_precision@Uchar_script_Alex@@@@UAEXM@Z // STUB: SHH360 0x82c6ae68
 template void TScriptState_precision<char_script_Alex>::ExecuteNavigation(float);
-// FUNCTION: SHH 0x108ccf30 ?ExecuteMoves@?$TScriptState_stalk@Uchar_script_Alex@@@@UAEXM@Z
+// FUNCTION: SHH 0x108ccf30 ?ExecuteMoves@?$TScriptState_stalk@Uchar_script_Alex@@@@UAEXM@Z // STUB: SHH360 0x82c67ce0
 template void TScriptState_stalk<char_script_Alex>::ExecuteMoves(float);
 
 
@@ -2246,7 +2246,7 @@ void scripting::TScriptCharacter::InitLocals() // FUNCTION: SHH 0x108d2410
 }
 
 // X360 home shv_humanrecordplayerims.h:53. char_script_Human::InitLocals calls it out of line; the PC map gives its copy to this object.
-inline void RecordPlayerVariables::Init(char_script_BaseCharacter* pChar) // FUNCTION: SHH 0x108d3840
+inline void RecordPlayerVariables::Init(char_script_BaseCharacter* pChar) // FUNCTION: SHH 0x108d3840 // FUNCTION: SHH360 0x82c6b958
 {
 	pMe = pChar;
 	Input_CurrAngle = 1.0e38f;
@@ -2261,7 +2261,7 @@ inline void RecordPlayerVariables::Init(char_script_BaseCharacter* pChar) // FUN
 }
 
 // X360 home shv_humaninventory.h:143. char_script_Human::InitLocals calls it out of line; the PC map gives its copy to this object.
-inline void HumanInventoryVariables::Init(char_script_BaseCharacter* pChar) // FUNCTION: SHH 0x108d3900
+inline void HumanInventoryVariables::Init(char_script_BaseCharacter* pChar) // FUNCTION: SHH 0x108d3900 // STUB: SHH360 0x82c6bcb0
 {
 	pMe = pChar;
 	State = STATE_Ready;
@@ -2341,7 +2341,7 @@ inline void HumanInventoryVariables::Init(char_script_BaseCharacter* pChar) // F
 }
 
 // X360 home shv_basecharacter.h:1021. A declined inline: char_script_Human::InitLocals reserves its frame and calls it out of line.
-inline void char_script_BaseCharacter::InitLocals() // FUNCTION: SHH 0x108d07d0
+inline void char_script_BaseCharacter::InitLocals() // FUNCTION: SHH 0x108d07d0 // STUB: SHH360 0x82c66c50
 {
 	parent::InitLocals();
 	bUseRStickCombatControl = false;
@@ -2618,7 +2618,7 @@ inline void char_script_BaseCharacter::InitLocals() // FUNCTION: SHH 0x108d07d0
 }
 
 // X360 home shv_humancharacter.h:380. char_script_Alex::InitLocals calls it out of line; the PC map gives its copy to this object.
-void char_script_Human::InitLocals() // FUNCTION: SHH 0x108d2830
+void char_script_Human::InitLocals() // FUNCTION: SHH 0x108d2830 // STUB: SHH360 0x82c6be50
 {
 	parent::InitLocals();
 	RV.Init(this);
@@ -2801,9 +2801,9 @@ void char_script_Human::InitLocals() // FUNCTION: SHH 0x108d2830
 	bIdleOnly = false;
 }
 
-// FUNCTION: SHH 0x108cca40 ?ScoreControl@?$TScriptState_stalk@Uchar_script_Alex@@@@UAE_NXZ
+// FUNCTION: SHH 0x108cca40 ?ScoreControl@?$TScriptState_stalk@Uchar_script_Alex@@@@UAE_NXZ // STUB: SHH360 0x82c6a700
 template bool TScriptState_stalk<char_script_Alex>::ScoreControl();
-// FUNCTION: SHH 0x108cd770 ?ScoreControl@?$TScriptState_precision@Uchar_script_Alex@@@@UAE_NXZ
+// FUNCTION: SHH 0x108cd770 ?ScoreControl@?$TScriptState_precision@Uchar_script_Alex@@@@UAE_NXZ // STUB: SHH360 0x82c6ab20
 template bool TScriptState_precision<char_script_Alex>::ScoreControl();
-// FUNCTION: SHH 0x108cc8b0 ?SetAnim@?$TScriptState_stalk@Uchar_script_Alex@@@@UAEXXZ
+// FUNCTION: SHH 0x108cc8b0 ?SetAnim@?$TScriptState_stalk@Uchar_script_Alex@@@@UAEXXZ // STUB: SHH360 0x82c6a5d8
 template void TScriptState_stalk<char_script_Alex>::SetAnim();

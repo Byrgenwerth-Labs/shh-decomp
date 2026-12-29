@@ -19,7 +19,7 @@
 
 
 
-TWthrVolume::TWthrVolume() // FUNCTION: SHH 0x111827f0
+TWthrVolume::TWthrVolume() // FUNCTION: SHH 0x111827f0 // FUNCTION: SHH360 0x829a1280
 {
 	m_radius = 240.0f;
 	m_ceiling = 300.0f;
@@ -31,25 +31,25 @@ TWthrVolume::TWthrVolume() // FUNCTION: SHH 0x111827f0
 
 
 
-TRndWeatherParticleSys::TRndWeatherParticleSys() : m_numParticles(128) // FUNCTION: SHH 0x111828b0
+TRndWeatherParticleSys::TRndWeatherParticleSys() : m_numParticles(128) // FUNCTION: SHH 0x111828b0 // FUNCTION: SHH360 0x829a12d8
 {
 	m_pOcclusionHint = 0;
 	m_bBlockableByGeometry = true;
 }
 
 
-TRndWeatherParticleSys::~TRndWeatherParticleSys() // FUNCTION: SHH 0x111828f0
+TRndWeatherParticleSys::~TRndWeatherParticleSys() // FUNCTION: SHH 0x111828f0 // FUNCTION: SHH360 0x829a11e0
 {
 }
 
 
-void TRndWeatherParticleSys::InitVolume() // FUNCTION: SHH 0x11182910
+void TRndWeatherParticleSys::InitVolume() // FUNCTION: SHH 0x11182910 // FUNCTION: SHH360 0x829a11f8
 {
 	m_weatherVolume.m_height = m_weatherVolume.m_ceiling + m_weatherVolume.m_floor;
 }
 
 
-bool TRndWeatherParticleSys::UpdateVolume(const TMatrix4& cameraMatrix, float elapsedTime) // FUNCTION: SHH 0x11182940
+bool TRndWeatherParticleSys::UpdateVolume(const TMatrix4& cameraMatrix, float elapsedTime) // FUNCTION: SHH 0x11182940 // FUNCTION: SHH360 0x829a1210
 {
 	if (elapsedTime <= 0.0)
 		return false;

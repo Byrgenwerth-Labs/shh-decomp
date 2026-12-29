@@ -43,32 +43,32 @@ TCharScriptData* TCharScriptData::pScriptDataList = 0; // GLOBAL: SHH 0x11a9d1c8
 
 
 
-TCapsuleRef::TCapsuleRef(ICharacter* pCharacter, const TIDString& name) // FUNCTION: SHH 0x10588930
+TCapsuleRef::TCapsuleRef(ICharacter* pCharacter, const TIDString& name) // FUNCTION: SHH 0x10588930 // FUNCTION: SHH360 0x8257dad0
 {
 	m_pCapsule = Find(pCharacter, name);
 	if (m_pCapsule)
 		m_index = m_pCapsule->index;
 }
 
-TCapsuleRef::TCapsuleRef(ICharacter* pCharacter, const TCapsuleRef& copy) // FUNCTION: SHH 0x10588970
+TCapsuleRef::TCapsuleRef(ICharacter* pCharacter, const TCapsuleRef& copy) // FUNCTION: SHH 0x10588970 // FUNCTION: SHH360 0x8257e198
 {
 	m_pCapsule = Find(pCharacter, pCharacter->pCapsules->m_dList[copy.m_index].pCreatedFrom->m_name);
 	if (m_pCapsule)
 		m_index = m_pCapsule->index;
 }
 
-TCapsuleRef::TCapsuleRef(TRegisterCapsule* pCapsule) // FUNCTION: SHH 0x105889e0
+TCapsuleRef::TCapsuleRef(TRegisterCapsule* pCapsule) // FUNCTION: SHH 0x105889e0 // FUNCTION: SHH360 0x8257c338
 {
 	m_pCapsule = pCapsule;
 	if (m_pCapsule)
 		m_index = m_pCapsule->index;
 }
-TRegisterCapsule* TCapsuleRef::Find(ICharacter* pCharacter, const TIDString& name) // FUNCTION: SHH 0x10588a10
+TRegisterCapsule* TCapsuleRef::Find(ICharacter* pCharacter, const TIDString& name) // FUNCTION: SHH 0x10588a10 // FUNCTION: SHH360 0x8257c350
 {
 	return pCharacter->FindCapsule(name);
 }
 
-TCharScript_Navigation::TRule_WallNav* TCharScript_Navigation::Search_WallNav(float distance, const TVector& _velocity, const TVector& normal, const char* category, float height) // FUNCTION: SHH 0x10588a30
+TCharScript_Navigation::TRule_WallNav* TCharScript_Navigation::Search_WallNav(float distance, const TVector& _velocity, const TVector& normal, const char* category, float height) // FUNCTION: SHH 0x10588a30 // STUB: SHH360 0x8257e208
 {
 	TVector velocity = _velocity;
 
@@ -87,7 +87,7 @@ TCharScript_Navigation::TRule_WallNav* TCharScript_Navigation::Search_WallNav(fl
 	return 0;
 }
 
-TRule_PickupRule* TCharScript_Navigation::GetPickupRule(TTypeInfoPrim typeInfo) // FUNCTION: SHH 0x10588c50
+TRule_PickupRule* TCharScript_Navigation::GetPickupRule(TTypeInfoPrim typeInfo) // FUNCTION: SHH 0x10588c50 // FUNCTION: SHH360 0x8257e3f0
 {
 	for (int i = 0; i < dPickupRules.Length(); ++i)
 	{
@@ -98,7 +98,7 @@ TRule_PickupRule* TCharScript_Navigation::GetPickupRule(TTypeInfoPrim typeInfo) 
 	return 0;
 }
 
-TRule_PickupRule* TCharScript_Navigation::GetPickupRule(IPickup* pPickup) // FUNCTION: SHH 0x10588cc0
+TRule_PickupRule* TCharScript_Navigation::GetPickupRule(IPickup* pPickup) // FUNCTION: SHH 0x10588cc0 // STUB: SHH360 0x8257e4d0
 {
 	for (int i = 0; i < dPickupRules.Length(); ++i)
 	{
@@ -114,7 +114,7 @@ TRule_PickupRule* TCharScript_Navigation::GetPickupRule(IPickup* pPickup) // FUN
 
 
 
-void TCharScript_Navigation::Tick(float elapsed, ICharacter* pCharacter) // FUNCTION: SHH 0x10588d70
+void TCharScript_Navigation::Tick(float elapsed, ICharacter* pCharacter) // FUNCTION: SHH 0x10588d70 // STUB: SHH360 0x8257e648
 {
 	if (fScriptSpeed != 0.0f && vScriptDir.LengthSquared() > 0.01f)
 	{
@@ -194,7 +194,7 @@ void TCharScript_Navigation::Tick(float elapsed, ICharacter* pCharacter) // FUNC
 
 
 
-TCharScript_LocalHealth::TCharScript_LocalHealth() // FUNCTION: SHH 0x10589220
+TCharScript_LocalHealth::TCharScript_LocalHealth() // FUNCTION: SHH 0x10589220 // FUNCTION: SHH360 0x825806a8
 {
 	m_pEventHandler = 0;
 	m_dHPGroups.Reset();
@@ -203,11 +203,11 @@ TCharScript_LocalHealth::TCharScript_LocalHealth() // FUNCTION: SHH 0x10589220
 
 
 
-TCharScript_LocalHealth::HPGroup::HPGroup() : m_HitPoints(0.0f), m_InitHitPoints(0.0f), m_partState(PART_DESTROYED) // FUNCTION: SHH 0x10589290
+TCharScript_LocalHealth::HPGroup::HPGroup() : m_HitPoints(0.0f), m_InitHitPoints(0.0f), m_partState(PART_DESTROYED) // FUNCTION: SHH 0x10589290 // FUNCTION: SHH360 0x82580748
 {
 }
 
-void TCharScript_LocalHealth::HPGroup::ResetToInitalState() // FUNCTION: SHH 0x10589310
+void TCharScript_LocalHealth::HPGroup::ResetToInitalState() // FUNCTION: SHH 0x10589310 // FUNCTION: SHH360 0x8257c360
 {
 	m_HitPoints = m_InitHitPoints;
 	m_partState = m_HitPoints <= 0.0f ? PART_DESTROYED : PART_ACTIVE;
@@ -215,7 +215,7 @@ void TCharScript_LocalHealth::HPGroup::ResetToInitalState() // FUNCTION: SHH 0x1
 
 
 
-TCharScript_LocalHealth::TCharScript_LocalHealth(ICharacter* pRefChar, const TCharScript_LocalHealth& copy) : m_pEventHandler(0) // FUNCTION: SHH 0x10589360
+TCharScript_LocalHealth::TCharScript_LocalHealth(ICharacter* pRefChar, const TCharScript_LocalHealth& copy) : m_pEventHandler(0) // FUNCTION: SHH 0x10589360 // FUNCTION: SHH360 0x82583390
 {
 
 	for (int i = 0; i < copy.m_dHPGroups.Length(); ++i)
@@ -237,7 +237,7 @@ TCharScript_LocalHealth::TCharScript_LocalHealth(ICharacter* pRefChar, const TCh
 	}
 }
 
-TCharScript_LocalHealth::~TCharScript_LocalHealth() // FUNCTION: SHH 0x10589490
+TCharScript_LocalHealth::~TCharScript_LocalHealth() // FUNCTION: SHH 0x10589490 // FUNCTION: SHH360 0x82582a20
 {
 	ClearAndDelete(m_dHPGroups);
 	delete m_pEventHandler;
@@ -245,7 +245,7 @@ TCharScript_LocalHealth::~TCharScript_LocalHealth() // FUNCTION: SHH 0x10589490
 }
 
 
-bool TCharScript_LocalHealth::AddToGroup(const TCapsuleRef& capsule, const TIDString& pGroupName) // FUNCTION: SHH 0x10589530
+bool TCharScript_LocalHealth::AddToGroup(const TCapsuleRef& capsule, const TIDString& pGroupName) // FUNCTION: SHH 0x10589530 // FUNCTION: SHH360 0x82583600
 {
 	HPGroup* pGroup = FindGroup(pGroupName);
 	if (pGroup)
@@ -259,7 +259,7 @@ bool TCharScript_LocalHealth::AddToGroup(const TCapsuleRef& capsule, const TIDSt
 		return false;
 	}
 }
-bool TCharScript_LocalHealth::SetGroupHitPoints(const TIDString& pGroupName, float newHitPoints) // FUNCTION: SHH 0x10589630
+bool TCharScript_LocalHealth::SetGroupHitPoints(const TIDString& pGroupName, float newHitPoints) // FUNCTION: SHH 0x10589630 // FUNCTION: SHH360 0x825807d0
 {
 	HPGroup* pGroup = FindGroup(pGroupName);
 	if (pGroup)
@@ -273,7 +273,7 @@ bool TCharScript_LocalHealth::SetGroupHitPoints(const TIDString& pGroupName, flo
 		return false;
 	}
 }
-bool TCharScript_LocalHealth::DefineGroup(const TIDString& pGroupName, float hitPoints) // FUNCTION: SHH 0x10589740
+bool TCharScript_LocalHealth::DefineGroup(const TIDString& pGroupName, float hitPoints) // FUNCTION: SHH 0x10589740 // FUNCTION: SHH360 0x82582a98
 {
 
 
@@ -285,7 +285,7 @@ bool TCharScript_LocalHealth::DefineGroup(const TIDString& pGroupName, float hit
 
 	m_pCurrentGroup = newGroup; return true;
 }
-float TCharScript_LocalHealth::GetHitPoints(const TIDString& pGroupName) // FUNCTION: SHH 0x10589830
+float TCharScript_LocalHealth::GetHitPoints(const TIDString& pGroupName) // FUNCTION: SHH 0x10589830 // FUNCTION: SHH360 0x825808a8
 {
 	HPGroup* pGroup = FindGroup(pGroupName);
 	if (pGroup)
@@ -296,7 +296,7 @@ float TCharScript_LocalHealth::GetHitPoints(const TIDString& pGroupName) // FUNC
 
 
 
-bool TCharScript_LocalHealth::UpdateGroupHitPoints(const TIDString& pGroupName, float hpDelta) // FUNCTION: SHH 0x10589860
+bool TCharScript_LocalHealth::UpdateGroupHitPoints(const TIDString& pGroupName, float hpDelta) // FUNCTION: SHH 0x10589860 // FUNCTION: SHH360 0x825818f0
 {
 	HPGroup* pGroup = FindGroup(pGroupName);
 
@@ -313,7 +313,7 @@ bool TCharScript_LocalHealth::UpdateGroupHitPoints(const TIDString& pGroupName, 
 		return false;
 	}
 }
-bool TCharScript_LocalHealth::UpdateHitPoints(const TIDString& BoneName, float HPDelta) // FUNCTION: SHH 0x105899d0
+bool TCharScript_LocalHealth::UpdateHitPoints(const TIDString& BoneName, float HPDelta) // FUNCTION: SHH 0x105899d0 // STUB: SHH360 0x82581a18
 {
 
 	for (int i = 0; i < m_dHPGroups.Length(); ++i)
@@ -341,7 +341,7 @@ bool TCharScript_LocalHealth::UpdateHitPoints(const TIDString& BoneName, float H
 }
 
 
-void TCharScript_LocalHealth::NotifyEventHandler(const TIDString& groupName, const TIDString& boneName) // FUNCTION: SHH 0x10589b20
+void TCharScript_LocalHealth::NotifyEventHandler(const TIDString& groupName, const TIDString& boneName) // FUNCTION: SHH 0x10589b20 // FUNCTION: SHH360 0x825808f0
 {
 	HPGroup* pGroup = FindGroup(groupName);
 	if (m_pEventHandler && pGroup->m_partState != HPGroup::PART_DESTROYED)
@@ -364,7 +364,7 @@ void TCharScript_LocalHealth::NotifyEventHandler(const TIDString& groupName, con
 
 
 
-bool TCharScript_LocalHealth::BlockPartDestruction(const TIDString& groupName) // FUNCTION: SHH 0x10589bc0
+bool TCharScript_LocalHealth::BlockPartDestruction(const TIDString& groupName) // FUNCTION: SHH 0x10589bc0 // FUNCTION: SHH360 0x825809a0
 {
 	HPGroup* pGroup = FindGroup(groupName);
 	if (pGroup)
@@ -381,7 +381,7 @@ bool TCharScript_LocalHealth::BlockPartDestruction(const TIDString& groupName) /
 	return false;
 }
 
-bool TCharScript_LocalHealth::UnblockPartDestruction(const TIDString& groupName) // FUNCTION: SHH 0x10589c10
+bool TCharScript_LocalHealth::UnblockPartDestruction(const TIDString& groupName) // FUNCTION: SHH 0x10589c10 // FUNCTION: SHH360 0x82580a10
 {
 	HPGroup* pGroup = FindGroup(groupName);
 	if (pGroup)
@@ -408,7 +408,7 @@ bool TCharScript_LocalHealth::UnblockPartDestruction(const TIDString& groupName)
 	return false;
 }
 
-TCharScript_LocalHealth::HPGroup* TCharScript_LocalHealth::FindGroup(const TIDString& pGroupName) // FUNCTION: SHH 0x10589cf0
+TCharScript_LocalHealth::HPGroup* TCharScript_LocalHealth::FindGroup(const TIDString& pGroupName) // FUNCTION: SHH 0x10589cf0 // STUB: SHH360 0x8257e860
 {
 	for (int i = 0; i < m_dHPGroups.Length(); ++i)
 	{
@@ -419,7 +419,7 @@ TCharScript_LocalHealth::HPGroup* TCharScript_LocalHealth::FindGroup(const TIDSt
 }
 
 
-bool TCharScript_LocalHealth::RemoveGroup(const TIDString& pGroupName) // FUNCTION: SHH 0x10589d70
+bool TCharScript_LocalHealth::RemoveGroup(const TIDString& pGroupName) // FUNCTION: SHH 0x10589d70 // STUB: SHH360 0x82581cc8
 {
 	for (int i = 0; i < m_dHPGroups.Length(); ++i)
 	{
@@ -443,19 +443,19 @@ bool TCharScript_LocalHealth::RemoveGroup(const TIDString& pGroupName) // FUNCTI
 
 
 
-TCharScript_Render::TBoneCreator::TBoneCreator() : m_bUseGinFile(false), m_boneId(-1), m_effectID(0), m_randomScale(0.0f), m_meshHandle(-1), m_chunkGravity(1.5f) // FUNCTION: SHH 0x10589df0
+TCharScript_Render::TBoneCreator::TBoneCreator() : m_bUseGinFile(false), m_boneId(-1), m_effectID(0), m_randomScale(0.0f), m_meshHandle(-1), m_chunkGravity(1.5f) // FUNCTION: SHH 0x10589df0 // FUNCTION: SHH360 0x8257c388
 {
 }
 
 
 
-TCharScript_Render::TCharScript_Render() : m_chunksAssignedName(NULL), m_pCurrent(NULL) // FUNCTION: SHH 0x10589e90
+TCharScript_Render::TCharScript_Render() : m_chunksAssignedName(NULL), m_pCurrent(NULL) // FUNCTION: SHH 0x10589e90 // FUNCTION: SHH360 0x82581df8
 {
 	m_dGroup.Reset();
 	m_dBoneCreator.Reset();
 }
 
-TCharScript_Render::TCharScript_Render(ICharacter* pCharRef, const TCharScript_Render& copy) // FUNCTION: SHH 0x10589f50
+TCharScript_Render::TCharScript_Render(ICharacter* pCharRef, const TCharScript_Render& copy) // FUNCTION: SHH 0x10589f50 // FUNCTION: SHH360 0x82583fc0
 {
 
 	SetChunksFilename(pCharRef, copy.m_chunksAssignedName);
@@ -499,12 +499,12 @@ TCharScript_Render::TCharScript_Render(ICharacter* pCharRef, const TCharScript_R
 		}
 	}
 }
-TCharScript_Render::~TCharScript_Render() // FUNCTION: SHH 0x1058a200
+TCharScript_Render::~TCharScript_Render() // FUNCTION: SHH 0x1058a200 // FUNCTION: SHH360 0x82582b38
 {
 	ClearAndDelete(m_dGroup);
 }
 
-void TCharScript_Render::DefMaterialGroup(const TIDString& pName) // FUNCTION: SHH 0x1058a270
+void TCharScript_Render::DefMaterialGroup(const TIDString& pName) // FUNCTION: SHH 0x1058a270 // FUNCTION: SHH360 0x82582b88
 {
 	TGroup* pGroup = FindGroup(pName);
 	if (!pGroup)
@@ -516,14 +516,14 @@ void TCharScript_Render::DefMaterialGroup(const TIDString& pName) // FUNCTION: S
 	m_pCurrent = pGroup;
 }
 
-bool TCharScript_Render::AddMaterialToGroup(const char* pMaterial) // FUNCTION: SHH 0x1058a330
+bool TCharScript_Render::AddMaterialToGroup(const char* pMaterial) // FUNCTION: SHH 0x1058a330 // FUNCTION: SHH360 0x82582c10
 {
 	if (!m_pCurrent)
 		return false;
 	m_pCurrent->m_dMaterialName.Add(pMaterial);
 	return true;
 }
-bool TCharScript_Render::SetChunksFilename(ICharacter* pCharacter, const char* pName) // FUNCTION: SHH 0x1058a360
+bool TCharScript_Render::SetChunksFilename(ICharacter* pCharacter, const char* pName) // FUNCTION: SHH 0x1058a360 // FUNCTION: SHH360 0x8257c468
 {
 	m_chunksAssignedName = pName;
 	m_chunksFilename.SetPath(pCharacter->m_meshSpec.m_file.GetPath());
@@ -540,7 +540,7 @@ bool TCharScript_Render::SetChunksFilename(ICharacter* pCharacter, const char* p
 
 
 
-int TCharScript_Render::AddBodyPartName(ICharacter* pCharacter, const TIDString& meshname, const TIDString& nameOfBone, int effectId, bool bPrecache) // FUNCTION: SHH 0x1058a3c0
+int TCharScript_Render::AddBodyPartName(ICharacter* pCharacter, const TIDString& meshname, const TIDString& nameOfBone, int effectId, bool bPrecache) // FUNCTION: SHH 0x1058a3c0 // FUNCTION: SHH360 0x825836e0
 {
 
 	if (!StrLen(m_chunksFilename.GetFile(REMOVE_EXT)))
@@ -578,7 +578,7 @@ int TCharScript_Render::AddBodyPartName(ICharacter* pCharacter, const TIDString&
 }
 
 
-bool TCharScript_Render::AddBodyPartToGroup(int index) // FUNCTION: SHH 0x1058a650
+bool TCharScript_Render::AddBodyPartToGroup(int index) // FUNCTION: SHH 0x1058a650 // FUNCTION: SHH360 0x82582c60
 {
 	if (!m_pCurrent)
 		return false;
@@ -590,7 +590,7 @@ bool TCharScript_Render::AddBodyPartToGroup(int index) // FUNCTION: SHH 0x1058a6
 	return true;
 }
 
-bool TCharScript_Render::HideMaterialGroup(const TIDString& pGroupName, ICharacter* pCharacter, const TVector& vChSVelocity, float fRotSpeed, float fRandomize, int nEffectID) // FUNCTION: SHH 0x1058a6a0
+bool TCharScript_Render::HideMaterialGroup(const TIDString& pGroupName, ICharacter* pCharacter, const TVector& vChSVelocity, float fRotSpeed, float fRandomize, int nEffectID) // FUNCTION: SHH 0x1058a6a0 // STUB: SHH360 0x82582cc8
 {
 	TCharScript_Render::TGroup* pGroup = FindGroup(pGroupName);
 	if (!pGroup) return false;
@@ -624,17 +624,17 @@ bool TCharScript_Render::HideMaterialGroup(const TIDString& pGroupName, ICharact
 	}
 	return true;
 }
-bool TCharScript_Render::EnableMaterialGroup(const TIDString& pGroupName, ICharacter* pCharacter) // FUNCTION: SHH 0x1058ad40
+bool TCharScript_Render::EnableMaterialGroup(const TIDString& pGroupName, ICharacter* pCharacter) // FUNCTION: SHH 0x1058ad40 // FUNCTION: SHH360 0x82581ee0
 {
 	return SetMaterialGroupState(pGroupName, pCharacter, true);
 }
 
-bool TCharScript_Render::DisableMaterialGroup(const TIDString& pGroupName, ICharacter* pCharacter) // FUNCTION: SHH 0x1058ad60
+bool TCharScript_Render::DisableMaterialGroup(const TIDString& pGroupName, ICharacter* pCharacter) // FUNCTION: SHH 0x1058ad60 // FUNCTION: SHH360 0x82581ee8
 {
 	return SetMaterialGroupState(pGroupName, pCharacter, false);
 }
 
-bool TCharScript_Render::SetMaterialGroupState(const TIDString& pGroupName, ICharacter* pCharacter, bool bActive) // FUNCTION: SHH 0x1058ad80
+bool TCharScript_Render::SetMaterialGroupState(const TIDString& pGroupName, ICharacter* pCharacter, bool bActive) // FUNCTION: SHH 0x1058ad80 // FUNCTION: SHH360 0x82580b80
 {
 	TGroup* pGroup = FindGroup(pGroupName);
 	if (!pGroup)
@@ -661,7 +661,7 @@ bool TCharScript_Render::SetMaterialGroupState(const TIDString& pGroupName, ICha
 	return true;
 }
 
-TCharScript_Render::TGroup* TCharScript_Render::FindGroup(const TIDString& pName) // FUNCTION: SHH 0x1058afb0
+TCharScript_Render::TGroup* TCharScript_Render::FindGroup(const TIDString& pName) // FUNCTION: SHH 0x1058afb0 // STUB: SHH360 0x8257e9b0
 {
 	for (int i = 0; i < m_dGroup.Length(); ++i)
 	{
@@ -670,7 +670,7 @@ TCharScript_Render::TGroup* TCharScript_Render::FindGroup(const TIDString& pName
 	}
 	return 0;
 }
-bool TCharScript_Render::AddBoneToGroup(const TCapsuleRef& capsule) // FUNCTION: SHH 0x1058b030
+bool TCharScript_Render::AddBoneToGroup(const TCapsuleRef& capsule) // FUNCTION: SHH 0x1058b030 // FUNCTION: SHH360 0x825838b8
 {
 	m_pCurrent->m_dBones.Add(capsule);
 	return true;
@@ -680,7 +680,7 @@ bool TCharScript_Render::AddBoneToGroup(const TCapsuleRef& capsule) // FUNCTION:
 
 
 
-void TCharScriptData::PreAITick(float elapsed) // FUNCTION: SHH 0x1058b060
+void TCharScriptData::PreAITick(float elapsed) // FUNCTION: SHH 0x1058b060 // FUNCTION: SHH360 0x8257db20
 {
 	if (elapsed <= 0.0)
 		return;
@@ -695,7 +695,7 @@ void TCharScriptData::PreAITick(float elapsed) // FUNCTION: SHH 0x1058b060
 
 
 
-void TCharScriptData::PostAITick(float elapsed) // FUNCTION: SHH 0x1058b0d0
+void TCharScriptData::PostAITick(float elapsed) // FUNCTION: SHH 0x1058b0d0 // FUNCTION: SHH360 0x8257eb00
 {
 	if (elapsed <= 0.0)
 		return;
@@ -704,13 +704,13 @@ void TCharScriptData::PostAITick(float elapsed) // FUNCTION: SHH 0x1058b0d0
 
 
 
-bool TCharScriptData::IsActive() // FUNCTION: SHH 0x1058b110
+bool TCharScriptData::IsActive() // FUNCTION: SHH 0x1058b110 // FUNCTION: SHH360 0x8257c500
 {
 	return true;
 }
 
 
-void TCharScriptData::Activate() // FUNCTION: SHH 0x1058b120
+void TCharScriptData::Activate() // FUNCTION: SHH 0x1058b120 // FUNCTION: SHH360 0x8257c508
 {
 	omniMatrix = *TGO::Interface_MasterCamera()->GetCachedCameraMatrix().Get_Matrix3();
 
@@ -722,43 +722,43 @@ void TCharScriptData::Activate() // FUNCTION: SHH 0x1058b120
 }
 
 
-void TCharScriptData::Activation_Push(const char* pSource) // FUNCTION: SHH 0x1058b1a0
+void TCharScriptData::Activation_Push(const char* pSource) // FUNCTION: SHH 0x1058b1a0 // FUNCTION: SHH360 0x8257c598
 {
 }
 
-void TCharScriptData::Activation_Pop() // FUNCTION: SHH 0x1058b1b0
+void TCharScriptData::Activation_Pop() // FUNCTION: SHH 0x1058b1b0 // FUNCTION: SHH360 0x8257c5a0
 {
 }
 
 
-void TCharScriptData::ConvertCharToGlob(const TVector& charSpace, TVector& globSpace) // FUNCTION: SHH 0x1058b1c0
+void TCharScriptData::ConvertCharToGlob(const TVector& charSpace, TVector& globSpace) // FUNCTION: SHH 0x1058b1c0 // STUB: SHH360 0x8257c5a8
 {
 	Matrix3Transform(&globSpace, &charMatrix, &charSpace);
 }
 
-void TCharScriptData::ConvertGlobToChar(const TVector& globSpace, TVector& charSpace) // FUNCTION: SHH 0x1058b1f0
+void TCharScriptData::ConvertGlobToChar(const TVector& globSpace, TVector& charSpace) // FUNCTION: SHH 0x1058b1f0 // STUB: SHH360 0x8257c660
 {
 	Matrix3Transform(&charSpace, &inverse_charMatrix, &globSpace);
 }
 
-void TCharScriptData::ConvertCtrlToGlob(const TVector& ctrlSpace, TVector& globSpace) // FUNCTION: SHH 0x1058b220
+void TCharScriptData::ConvertCtrlToGlob(const TVector& ctrlSpace, TVector& globSpace) // FUNCTION: SHH 0x1058b220 // STUB: SHH360 0x8257c718
 {
 	Matrix3Transform(&globSpace, &omniMatrix, &ctrlSpace);
 }
 
-void TCharScriptData::ConvertGlobToCtrl(const TVector& globSpace, TVector& ctrlSpace) // FUNCTION: SHH 0x1058b250
+void TCharScriptData::ConvertGlobToCtrl(const TVector& globSpace, TVector& ctrlSpace) // FUNCTION: SHH 0x1058b250 // STUB: SHH360 0x8257c7d0
 {
 	Matrix3Transform(&ctrlSpace, &inverse_omniMatrix, &globSpace);
 }
 
-void TCharScriptData::ConvertCharToCtrl(const TVector& charSpace, TVector& ctrlSpace) // FUNCTION: SHH 0x1058b280
+void TCharScriptData::ConvertCharToCtrl(const TVector& charSpace, TVector& ctrlSpace) // FUNCTION: SHH 0x1058b280 // STUB: SHH360 0x8257c888
 {
 	TVector globSpace;
 	ConvertCharToGlob(charSpace, globSpace);
 	ConvertGlobToCtrl(globSpace, ctrlSpace);
 }
 
-TCharScriptData::TCharScriptData(ICharacter* pCharacter) // FUNCTION: SHH 0x1058b2c0
+TCharScriptData::TCharScriptData(ICharacter* pCharacter) // FUNCTION: SHH 0x1058b2c0 // FUNCTION: SHH360 0x82584580
 	: m_bUsingCharacterRelativeControls(true)
 {
 	lCommandLockCount = 0;
@@ -794,7 +794,7 @@ TCharScriptData::TCharScriptData(ICharacter* pCharacter) // FUNCTION: SHH 0x1058
 
 
 
-TCharScriptData::~TCharScriptData() // FUNCTION: SHH 0x1058b4b0
+TCharScriptData::~TCharScriptData() // FUNCTION: SHH 0x1058b4b0 // FUNCTION: SHH360 0x82584698
 {
 	if (pPrev)
 		pPrev->pNext = pNext;
@@ -811,7 +811,7 @@ TCharScriptData::~TCharScriptData() // FUNCTION: SHH 0x1058b4b0
 	delete m_pGroupMeshRender;
 }
 
-void TCharScriptData::FinishInit() // FUNCTION: SHH 0x1058b770
+void TCharScriptData::FinishInit() // FUNCTION: SHH 0x1058b770 // FUNCTION: SHH360 0x8257c928
 {
 	m_pTargetFinder = new TTargetFinder(pCharacter);
 	m_pTargetHomer = new TTargetHomer(pCharacter);
@@ -819,24 +819,24 @@ void TCharScriptData::FinishInit() // FUNCTION: SHH 0x1058b770
 	m_pInteractRecord = 0;
 }
 
-// FUNCTION: SHH 0x1058c670 ??0TCharScript_Physical@@QAE@XZ
-// FUNCTION: SHH 0x1058c780 ??0TCharScript_Navigation@@QAE@XZ
-// FUNCTION: SHH 0x1058c960 ??1TCharScript_Navigation@@UAE@XZ
-// FUNCTION: SHH 0x1058cb20 ??_GTCharScript_Navigation@@UAEPAXI@Z
-// FUNCTION: SHH 0x1058cb70 ??0TCharScript_Interact@@QAE@XZ
-// FUNCTION: SHH 0x1058cc00 ??1TCharScript_Interact@@QAE@XZ
-// FUNCTION: SHH 0x1058cc80 ??_GTCharScriptData@@UAEPAXI@Z
-// FUNCTION: SHH 0x1058ccc0 ??1TCharScript_Physical@@QAE@XZ
-// FUNCTION: SHH 0x1058cce0 ??1TTargetFinder@@QAE@XZ
+// FUNCTION: SHH 0x1058c670 ??0TCharScript_Physical@@QAE@XZ // FUNCTION: SHH360 0x82580508
+// FUNCTION: SHH 0x1058c780 ??0TCharScript_Navigation@@QAE@XZ // FUNCTION: SHH360 0x82583bf8
+// FUNCTION: SHH 0x1058c960 ??1TCharScript_Navigation@@UAE@XZ // FUNCTION: SHH360 0x82583ec0
+// FUNCTION: SHH 0x1058cb20 ??_GTCharScript_Navigation@@UAEPAXI@Z // FUNCTION: SHH360 0x82583f70
+// FUNCTION: SHH 0x1058cb70 ??0TCharScript_Interact@@QAE@XZ // FUNCTION: SHH360 0x825805b0
+// FUNCTION: SHH 0x1058cc00 ??1TCharScript_Interact@@QAE@XZ // FUNCTION: SHH360 0x82580668
+// FUNCTION: SHH 0x1058cc80 ??_GTCharScriptData@@UAEPAXI@Z // FUNCTION: SHH360 0x825847e0
+// FUNCTION: SHH 0x1058ccc0 ??1TCharScript_Physical@@QAE@XZ // FUNCTION: SHH360 0x82580e28
+// FUNCTION: SHH 0x1058cce0 ??1TTargetFinder@@QAE@XZ // FUNCTION: SHH360 0x82580e30
 
 // FUNCTION: SHH 0x1058f000 ??0?$TArray@PAUTReactionTable@@@@QAE@XZ
 // FUNCTION: SHH 0x1058f080 ??0?$TArray@PAUTAttackTable@@@@QAE@XZ
 // FUNCTION: SHH 0x1058f100 ??0?$TArray@PAUTDodgeTable@@@@QAE@XZ
-// FUNCTION: SHH 0x105905d0 ??0?$TArray@PAUTAIBranch@@@@QAE@XZ
-// FUNCTION: SHH 0x10590650 ??1?$TArray@PAUTAIBranch@@@@UAE@XZ
-// FUNCTION: SHH 0x10590740 ?OnHeapSwitch@?$TArray@PAUTAIBranch@@@@UAEXXZ
-// FUNCTION: SHH 0x10590780 ?OnHeapReset@?$TArray@PAUTAIBranch@@@@UAEXXZ
-// FUNCTION: SHH 0x10590e80 ??_E?$TArray@PAUTAIBranch@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x105905d0 ??0?$TArray@PAUTAIBranch@@@@QAE@XZ // FUNCTION: SHH360 0x8257d1a8
+// FUNCTION: SHH 0x10590650 ??1?$TArray@PAUTAIBranch@@@@UAE@XZ // FUNCTION: SHH360 0x8257f898
+// FUNCTION: SHH 0x10590740 ?OnHeapSwitch@?$TArray@PAUTAIBranch@@@@UAEXXZ // FUNCTION: SHH360 0x8257d200
+// FUNCTION: SHH 0x10590780 ?OnHeapReset@?$TArray@PAUTAIBranch@@@@UAEXXZ // FUNCTION: SHH360 0x8257f910
+// FUNCTION: SHH 0x10590e80 ??_E?$TArray@PAUTAIBranch@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8257fdd8
 
 template TArray<TReactionTable*>::TArray();
 template TArray<TAttackTable*>::TArray();
@@ -845,271 +845,271 @@ template TArray<TAIBranch*>::TArray();
 template TArray<TAIBranch*>::~TArray();
 template void TArray<TAIBranch*>::OnHeapSwitch();
 template void TArray<TAIBranch*>::OnHeapReset();
-// FUNCTION: SHH 0x1058f180 ??0?$TArray@UTCapsuleRef@@@@QAE@XZ
+// FUNCTION: SHH 0x1058f180 ??0?$TArray@UTCapsuleRef@@@@QAE@XZ // FUNCTION: SHH360 0x8257cfb0
 template TArray<TCapsuleRef>::TArray();
-// FUNCTION: SHH 0x1058f200 ??1?$TArray@UTCapsuleRef@@@@UAE@XZ
+// FUNCTION: SHH 0x1058f200 ??1?$TArray@UTCapsuleRef@@@@UAE@XZ // FUNCTION: SHH360 0x8257f528
 template TArray<TCapsuleRef>::~TArray();
-// FUNCTION: SHH 0x1058f310 ?OnHeapSwitch@?$TArray@UTCapsuleRef@@@@UAEXXZ
+// FUNCTION: SHH 0x1058f310 ?OnHeapSwitch@?$TArray@UTCapsuleRef@@@@UAEXXZ // FUNCTION: SHH360 0x8257d008
 template void TArray<TCapsuleRef>::OnHeapSwitch();
-// FUNCTION: SHH 0x1058f350 ?OnHeapReset@?$TArray@UTCapsuleRef@@@@UAEXXZ
+// FUNCTION: SHH 0x1058f350 ?OnHeapReset@?$TArray@UTCapsuleRef@@@@UAEXXZ // FUNCTION: SHH360 0x8257f5a0
 template void TArray<TCapsuleRef>::OnHeapReset();
-// FUNCTION: SHH 0x1058f430 ?Add@?$TArray@UTCapsuleRef@@@@QAEHABUTCapsuleRef@@@Z
+// FUNCTION: SHH 0x1058f430 ?Add@?$TArray@UTCapsuleRef@@@@QAEHABUTCapsuleRef@@@Z // FUNCTION: SHH360 0x82583140
 template int TArray<TCapsuleRef>::Add(TCapsuleRef const&);
-// FUNCTION: SHH 0x105917e0 ?At@?$TArray@UTCapsuleRef@@@@QAEAAUTCapsuleRef@@H@Z
+// FUNCTION: SHH 0x105917e0 ?At@?$TArray@UTCapsuleRef@@@@QAEAAUTCapsuleRef@@H@Z // FUNCTION: SHH360 0x8257d468
 template TCapsuleRef& TArray<TCapsuleRef>::At(int);
-// FUNCTION: SHH 0x105918d0 ?Expand@?$TArray@UTCapsuleRef@@@@AAEXH@Z
+// FUNCTION: SHH 0x105918d0 ?Expand@?$TArray@UTCapsuleRef@@@@AAEXH@Z // STUB: SHH360 0x825827b0
 template void TArray<TCapsuleRef>::Expand(int);
-// FUNCTION: SHH 0x10591970 ?MoveToNewBuffer@?$TArray@UTCapsuleRef@@@@AAEXXZ
+// FUNCTION: SHH 0x10591970 ?MoveToNewBuffer@?$TArray@UTCapsuleRef@@@@AAEXXZ // FUNCTION: SHH360 0x82581380
 template void TArray<TCapsuleRef>::MoveToNewBuffer();
-// FUNCTION: SHH 0x105927e0 ?SetAllocLength@?$TArray@UTCapsuleRef@@@@QAEXH@Z
+// FUNCTION: SHH 0x105927e0 ?SetAllocLength@?$TArray@UTCapsuleRef@@@@QAEXH@Z // FUNCTION: SHH360 0x825816f8
 template void TArray<TCapsuleRef>::SetAllocLength(int);
-// FUNCTION: SHH 0x10592a10 ?Allocate@?$TArray@UTCapsuleRef@@@@CAPAUTCapsuleRef@@H@Z
+// FUNCTION: SHH 0x10592a10 ?Allocate@?$TArray@UTCapsuleRef@@@@CAPAUTCapsuleRef@@H@Z // FUNCTION: SHH360 0x8257d8b8
 template TCapsuleRef* TArray<TCapsuleRef>::Allocate(int);
-// FUNCTION: SHH 0x10592e60 ?Erase@?$TArray@UTCapsuleRef@@@@QAEXPAUTCapsuleRef@@0@Z
+// FUNCTION: SHH 0x10592e60 ?Erase@?$TArray@UTCapsuleRef@@@@QAEXPAUTCapsuleRef@@0@Z // FUNCTION: SHH360 0x8257df90
 template void TArray<TCapsuleRef>::Erase(TCapsuleRef*, TCapsuleRef*);
-// FUNCTION: SHH 0x10590d80 ??_G?$TArray@UTCapsuleRef@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1058cd70 ??1?$TArray@UTGTargetProspect@@@@UAE@XZ
+// FUNCTION: SHH 0x10590d80 ??_G?$TArray@UTCapsuleRef@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8257fce8
+// FUNCTION: SHH 0x1058cd70 ??1?$TArray@UTGTargetProspect@@@@UAE@XZ // FUNCTION: SHH360 0x8257eb28
 template TArray<TGTargetProspect>::~TArray();
-// FUNCTION: SHH 0x1058ce80 ?OnHeapSwitch@?$TArray@UTGTargetProspect@@@@UAEXXZ
+// FUNCTION: SHH 0x1058ce80 ?OnHeapSwitch@?$TArray@UTGTargetProspect@@@@UAEXXZ // FUNCTION: SHH360 0x8257eba0
 template void TArray<TGTargetProspect>::OnHeapSwitch();
-// FUNCTION: SHH 0x1058cec0 ?OnHeapReset@?$TArray@UTGTargetProspect@@@@UAEXXZ
+// FUNCTION: SHH 0x1058cec0 ?OnHeapReset@?$TArray@UTGTargetProspect@@@@UAEXXZ // FUNCTION: SHH360 0x8257ebc0
 template void TArray<TGTargetProspect>::OnHeapReset();
-// FUNCTION: SHH 0x1058d730 ??0?$TArray@UTRule_LayerRule@@@@QAE@XZ
+// FUNCTION: SHH 0x1058d730 ??0?$TArray@UTRule_LayerRule@@@@QAE@XZ // FUNCTION: SHH360 0x8257cb78
 template TArray<TRule_LayerRule>::TArray();
-// FUNCTION: SHH 0x1058d7b0 ??1?$TArray@UTRule_LayerRule@@@@UAE@XZ
+// FUNCTION: SHH 0x1058d7b0 ??1?$TArray@UTRule_LayerRule@@@@UAE@XZ // FUNCTION: SHH360 0x82583a28
 template TArray<TRule_LayerRule>::~TArray();
-// FUNCTION: SHH 0x1058d8b0 ?OnHeapSwitch@?$TArray@UTRule_LayerRule@@@@UAEXXZ
+// FUNCTION: SHH 0x1058d8b0 ?OnHeapSwitch@?$TArray@UTRule_LayerRule@@@@UAEXXZ // FUNCTION: SHH360 0x8257cbd0
 template void TArray<TRule_LayerRule>::OnHeapSwitch();
-// FUNCTION: SHH 0x1058d8f0 ?OnHeapReset@?$TArray@UTRule_LayerRule@@@@UAEXXZ
+// FUNCTION: SHH 0x1058d8f0 ?OnHeapReset@?$TArray@UTRule_LayerRule@@@@UAEXXZ // FUNCTION: SHH360 0x82583ac8
 template void TArray<TRule_LayerRule>::OnHeapReset();
-// FUNCTION: SHH 0x10591490 ??$Destroy@PAUTRule_LayerRule@@@opt@@YAXPAUTRule_LayerRule@@0@Z
+// FUNCTION: SHH 0x10591490 ??$Destroy@PAUTRule_LayerRule@@@opt@@YAXPAUTRule_LayerRule@@0@Z // FUNCTION: SHH360 0x82583310
 template void opt::Destroy<TRule_LayerRule*>(TRule_LayerRule*, TRule_LayerRule*);
-// FUNCTION: SHH 0x10591500 ??1?$TArray@UTRule_LayerRuleData@@@@UAE@XZ
+// FUNCTION: SHH 0x10591500 ??1?$TArray@UTRule_LayerRuleData@@@@UAE@XZ // FUNCTION: SHH360 0x8257ec28
 template TArray<TRule_LayerRuleData>::~TArray();
-// FUNCTION: SHH 0x10591610 ?OnHeapSwitch@?$TArray@UTRule_LayerRuleData@@@@UAEXXZ
+// FUNCTION: SHH 0x10591610 ?OnHeapSwitch@?$TArray@UTRule_LayerRuleData@@@@UAEXXZ // FUNCTION: SHH360 0x8257eca0
 template void TArray<TRule_LayerRuleData>::OnHeapSwitch();
-// FUNCTION: SHH 0x10591650 ?OnHeapReset@?$TArray@UTRule_LayerRuleData@@@@UAEXXZ
+// FUNCTION: SHH 0x10591650 ?OnHeapReset@?$TArray@UTRule_LayerRuleData@@@@UAEXXZ // FUNCTION: SHH360 0x8257ecc0
 template void TArray<TRule_LayerRuleData>::OnHeapReset();
-// FUNCTION: SHH 0x10590a40 ??_G?$TArray@UTGTargetProspect@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10590b40 ??_G?$TArray@UTRule_LayerRule@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10591730 ??_E?$TArray@UTRule_LayerRuleData@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10590a40 ??_G?$TArray@UTGTargetProspect@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8257f978
+// FUNCTION: SHH 0x10590b40 ??_G?$TArray@UTRule_LayerRule@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82583ba8
+// FUNCTION: SHH 0x10591730 ??_E?$TArray@UTRule_LayerRuleData@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8257f9c8
 
 
 struct TRule_PickupRule;
 struct TGCharInteraction;
 
-// FUNCTION: SHH 0x1058cfa0 ??0?$TArray@UTRule_PickupRule@@@@QAE@XZ
+// FUNCTION: SHH 0x1058cfa0 ??0?$TArray@UTRule_PickupRule@@@@QAE@XZ // FUNCTION: SHH360 0x8257ca00
 template TArray<TRule_PickupRule>::TArray();
-// FUNCTION: SHH 0x1058d020 ??1?$TArray@UTRule_PickupRule@@@@UAE@XZ
+// FUNCTION: SHH 0x1058d020 ??1?$TArray@UTRule_PickupRule@@@@UAE@XZ // FUNCTION: SHH360 0x825838e8
 template TArray<TRule_PickupRule>::~TArray();
-// FUNCTION: SHH 0x1058d120 ?OnHeapSwitch@?$TArray@UTRule_PickupRule@@@@UAEXXZ
+// FUNCTION: SHH 0x1058d120 ?OnHeapSwitch@?$TArray@UTRule_PickupRule@@@@UAEXXZ // FUNCTION: SHH360 0x8257ca58
 template void TArray<TRule_PickupRule>::OnHeapSwitch();
-// FUNCTION: SHH 0x1058d160 ?OnHeapReset@?$TArray@UTRule_PickupRule@@@@UAEXXZ
+// FUNCTION: SHH 0x1058d160 ?OnHeapReset@?$TArray@UTRule_PickupRule@@@@UAEXXZ // FUNCTION: SHH360 0x82583990
 template void TArray<TRule_PickupRule>::OnHeapReset();
-// FUNCTION: SHH 0x1058d230 ??0?$TArray@PAUTRule_WallNav@TCharScript_Navigation@@@@QAE@XZ
+// FUNCTION: SHH 0x1058d230 ??0?$TArray@PAUTRule_WallNav@TCharScript_Navigation@@@@QAE@XZ // FUNCTION: SHH360 0x8257ca80
 template TArray<TCharScript_Navigation::TRule_WallNav*>::TArray();
-// FUNCTION: SHH 0x1058d2b0 ??1?$TArray@PAUTRule_WallNav@TCharScript_Navigation@@@@UAE@XZ
+// FUNCTION: SHH 0x1058d2b0 ??1?$TArray@PAUTRule_WallNav@TCharScript_Navigation@@@@UAE@XZ // FUNCTION: SHH360 0x8257ee28
 template TArray<TCharScript_Navigation::TRule_WallNav*>::~TArray();
-// FUNCTION: SHH 0x1058d3a0 ?OnHeapSwitch@?$TArray@PAUTRule_WallNav@TCharScript_Navigation@@@@UAEXXZ
+// FUNCTION: SHH 0x1058d3a0 ?OnHeapSwitch@?$TArray@PAUTRule_WallNav@TCharScript_Navigation@@@@UAEXXZ // FUNCTION: SHH360 0x8257cad8
 template void TArray<TCharScript_Navigation::TRule_WallNav*>::OnHeapSwitch();
-// FUNCTION: SHH 0x1058d3e0 ?OnHeapReset@?$TArray@PAUTRule_WallNav@TCharScript_Navigation@@@@UAEXXZ
+// FUNCTION: SHH 0x1058d3e0 ?OnHeapReset@?$TArray@PAUTRule_WallNav@TCharScript_Navigation@@@@UAEXXZ // FUNCTION: SHH360 0x8257eea0
 template void TArray<TCharScript_Navigation::TRule_WallNav*>::OnHeapReset();
-// FUNCTION: SHH 0x1058d4a0 ??0?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@QAE@XZ
+// FUNCTION: SHH 0x1058d4a0 ??0?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@QAE@XZ // FUNCTION: SHH360 0x8257cb00
 template TArray<TCharScript_Navigation::TRule_WallSplat>::TArray();
-// FUNCTION: SHH 0x1058d520 ??1?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@UAE@XZ
+// FUNCTION: SHH 0x1058d520 ??1?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@UAE@XZ // FUNCTION: SHH360 0x82581f40
 template TArray<TCharScript_Navigation::TRule_WallSplat>::~TArray();
-// FUNCTION: SHH 0x1058d620 ?OnHeapSwitch@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@UAEXXZ
+// FUNCTION: SHH 0x1058d620 ?OnHeapSwitch@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@UAEXXZ // FUNCTION: SHH360 0x8257cb58
 template void TArray<TCharScript_Navigation::TRule_WallSplat>::OnHeapSwitch();
-// FUNCTION: SHH 0x1058d660 ?OnHeapReset@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@UAEXXZ
+// FUNCTION: SHH 0x1058d660 ?OnHeapReset@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@UAEXXZ // FUNCTION: SHH360 0x82581fe0
 template void TArray<TCharScript_Navigation::TRule_WallSplat>::OnHeapReset();
-// FUNCTION: SHH 0x1058d9c0 ??0?$TArray@UTRule_PickupDropRule@TCharScript_Navigation@@@@QAE@XZ
+// FUNCTION: SHH 0x1058d9c0 ??0?$TArray@UTRule_PickupDropRule@TCharScript_Navigation@@@@QAE@XZ // FUNCTION: SHH360 0x8257cbf0
 template TArray<TCharScript_Navigation::TRule_PickupDropRule>::TArray();
-// FUNCTION: SHH 0x1058da40 ??1?$TArray@UTRule_PickupDropRule@TCharScript_Navigation@@@@UAE@XZ
+// FUNCTION: SHH 0x1058da40 ??1?$TArray@UTRule_PickupDropRule@TCharScript_Navigation@@@@UAE@XZ // FUNCTION: SHH360 0x8257ef08
 template TArray<TCharScript_Navigation::TRule_PickupDropRule>::~TArray();
-// FUNCTION: SHH 0x1058db50 ?OnHeapSwitch@?$TArray@UTRule_PickupDropRule@TCharScript_Navigation@@@@UAEXXZ
+// FUNCTION: SHH 0x1058db50 ?OnHeapSwitch@?$TArray@UTRule_PickupDropRule@TCharScript_Navigation@@@@UAEXXZ // FUNCTION: SHH360 0x8257cc48
 template void TArray<TCharScript_Navigation::TRule_PickupDropRule>::OnHeapSwitch();
-// FUNCTION: SHH 0x1058db90 ?OnHeapReset@?$TArray@UTRule_PickupDropRule@TCharScript_Navigation@@@@UAEXXZ
+// FUNCTION: SHH 0x1058db90 ?OnHeapReset@?$TArray@UTRule_PickupDropRule@TCharScript_Navigation@@@@UAEXXZ // FUNCTION: SHH360 0x8257ef80
 template void TArray<TCharScript_Navigation::TRule_PickupDropRule>::OnHeapReset();
-// FUNCTION: SHH 0x1058dc70 ??0?$TArray@UTRule_CarryRule@TCharScript_Navigation@@@@QAE@XZ
+// FUNCTION: SHH 0x1058dc70 ??0?$TArray@UTRule_CarryRule@TCharScript_Navigation@@@@QAE@XZ // FUNCTION: SHH360 0x8257cc68
 template TArray<TCharScript_Navigation::TRule_CarryRule>::TArray();
-// FUNCTION: SHH 0x1058dcf0 ??1?$TArray@UTRule_CarryRule@TCharScript_Navigation@@@@UAE@XZ
+// FUNCTION: SHH 0x1058dcf0 ??1?$TArray@UTRule_CarryRule@TCharScript_Navigation@@@@UAE@XZ // FUNCTION: SHH360 0x8257efe8
 template TArray<TCharScript_Navigation::TRule_CarryRule>::~TArray();
-// FUNCTION: SHH 0x1058de00 ?OnHeapSwitch@?$TArray@UTRule_CarryRule@TCharScript_Navigation@@@@UAEXXZ
+// FUNCTION: SHH 0x1058de00 ?OnHeapSwitch@?$TArray@UTRule_CarryRule@TCharScript_Navigation@@@@UAEXXZ // FUNCTION: SHH360 0x8257ccc0
 template void TArray<TCharScript_Navigation::TRule_CarryRule>::OnHeapSwitch();
-// FUNCTION: SHH 0x1058de40 ?OnHeapReset@?$TArray@UTRule_CarryRule@TCharScript_Navigation@@@@UAEXXZ
+// FUNCTION: SHH 0x1058de40 ?OnHeapReset@?$TArray@UTRule_CarryRule@TCharScript_Navigation@@@@UAEXXZ // FUNCTION: SHH360 0x8257f060
 template void TArray<TCharScript_Navigation::TRule_CarryRule>::OnHeapReset();
-// FUNCTION: SHH 0x1058df20 ??0?$TArray@UTRule_Magnet@@@@QAE@XZ
+// FUNCTION: SHH 0x1058df20 ??0?$TArray@UTRule_Magnet@@@@QAE@XZ // FUNCTION: SHH360 0x8257cce0
 template TArray<TRule_Magnet>::TArray();
-// FUNCTION: SHH 0x1058dfa0 ??1?$TArray@UTRule_Magnet@@@@UAE@XZ
+// FUNCTION: SHH 0x1058dfa0 ??1?$TArray@UTRule_Magnet@@@@UAE@XZ // FUNCTION: SHH360 0x8257f0c8
 template TArray<TRule_Magnet>::~TArray();
-// FUNCTION: SHH 0x1058e0b0 ?OnHeapSwitch@?$TArray@UTRule_Magnet@@@@UAEXXZ
+// FUNCTION: SHH 0x1058e0b0 ?OnHeapSwitch@?$TArray@UTRule_Magnet@@@@UAEXXZ // FUNCTION: SHH360 0x8257cd38
 template void TArray<TRule_Magnet>::OnHeapSwitch();
-// FUNCTION: SHH 0x1058e0f0 ?OnHeapReset@?$TArray@UTRule_Magnet@@@@UAEXXZ
+// FUNCTION: SHH 0x1058e0f0 ?OnHeapReset@?$TArray@UTRule_Magnet@@@@UAEXXZ // FUNCTION: SHH360 0x8257f140
 template void TArray<TRule_Magnet>::OnHeapReset();
-// FUNCTION: SHH 0x1058e1d0 ??0?$TArray@UTRule_PutAwayTakeOutRule@TCharScript_Navigation@@@@QAE@XZ
+// FUNCTION: SHH 0x1058e1d0 ??0?$TArray@UTRule_PutAwayTakeOutRule@TCharScript_Navigation@@@@QAE@XZ // FUNCTION: SHH360 0x8257cd58
 template TArray<TCharScript_Navigation::TRule_PutAwayTakeOutRule>::TArray();
-// FUNCTION: SHH 0x1058e250 ??1?$TArray@UTRule_PutAwayTakeOutRule@TCharScript_Navigation@@@@UAE@XZ
+// FUNCTION: SHH 0x1058e250 ??1?$TArray@UTRule_PutAwayTakeOutRule@TCharScript_Navigation@@@@UAE@XZ // FUNCTION: SHH360 0x8257f1a8
 template TArray<TCharScript_Navigation::TRule_PutAwayTakeOutRule>::~TArray();
-// FUNCTION: SHH 0x1058e360 ?OnHeapSwitch@?$TArray@UTRule_PutAwayTakeOutRule@TCharScript_Navigation@@@@UAEXXZ
+// FUNCTION: SHH 0x1058e360 ?OnHeapSwitch@?$TArray@UTRule_PutAwayTakeOutRule@TCharScript_Navigation@@@@UAEXXZ // FUNCTION: SHH360 0x8257cdb0
 template void TArray<TCharScript_Navigation::TRule_PutAwayTakeOutRule>::OnHeapSwitch();
-// FUNCTION: SHH 0x1058e3a0 ?OnHeapReset@?$TArray@UTRule_PutAwayTakeOutRule@TCharScript_Navigation@@@@UAEXXZ
+// FUNCTION: SHH 0x1058e3a0 ?OnHeapReset@?$TArray@UTRule_PutAwayTakeOutRule@TCharScript_Navigation@@@@UAEXXZ // FUNCTION: SHH360 0x8257f220
 template void TArray<TCharScript_Navigation::TRule_PutAwayTakeOutRule>::OnHeapReset();
-// FUNCTION: SHH 0x1058e480 ??0?$TArray@UTRule_WeaponLayerRule@TCharScript_Navigation@@@@QAE@XZ
+// FUNCTION: SHH 0x1058e480 ??0?$TArray@UTRule_WeaponLayerRule@TCharScript_Navigation@@@@QAE@XZ // FUNCTION: SHH360 0x8257cdd0
 template TArray<TCharScript_Navigation::TRule_WeaponLayerRule>::TArray();
-// FUNCTION: SHH 0x1058e500 ??1?$TArray@UTRule_WeaponLayerRule@TCharScript_Navigation@@@@UAE@XZ
+// FUNCTION: SHH 0x1058e500 ??1?$TArray@UTRule_WeaponLayerRule@TCharScript_Navigation@@@@UAE@XZ // FUNCTION: SHH360 0x8257f288
 template TArray<TCharScript_Navigation::TRule_WeaponLayerRule>::~TArray();
-// FUNCTION: SHH 0x1058e610 ?OnHeapSwitch@?$TArray@UTRule_WeaponLayerRule@TCharScript_Navigation@@@@UAEXXZ
+// FUNCTION: SHH 0x1058e610 ?OnHeapSwitch@?$TArray@UTRule_WeaponLayerRule@TCharScript_Navigation@@@@UAEXXZ // FUNCTION: SHH360 0x8257ce28
 template void TArray<TCharScript_Navigation::TRule_WeaponLayerRule>::OnHeapSwitch();
-// FUNCTION: SHH 0x1058e650 ?OnHeapReset@?$TArray@UTRule_WeaponLayerRule@TCharScript_Navigation@@@@UAEXXZ
+// FUNCTION: SHH 0x1058e650 ?OnHeapReset@?$TArray@UTRule_WeaponLayerRule@TCharScript_Navigation@@@@UAEXXZ // FUNCTION: SHH360 0x8257f300
 template void TArray<TCharScript_Navigation::TRule_WeaponLayerRule>::OnHeapReset();
-// FUNCTION: SHH 0x1058e730 ??0?$TArray@UTRule_ReloadRule@TCharScript_Navigation@@@@QAE@XZ
+// FUNCTION: SHH 0x1058e730 ??0?$TArray@UTRule_ReloadRule@TCharScript_Navigation@@@@QAE@XZ // FUNCTION: SHH360 0x8257ce48
 template TArray<TCharScript_Navigation::TRule_ReloadRule>::TArray();
-// FUNCTION: SHH 0x1058e7b0 ??1?$TArray@UTRule_ReloadRule@TCharScript_Navigation@@@@UAE@XZ
+// FUNCTION: SHH 0x1058e7b0 ??1?$TArray@UTRule_ReloadRule@TCharScript_Navigation@@@@UAE@XZ // FUNCTION: SHH360 0x8257f368
 template TArray<TCharScript_Navigation::TRule_ReloadRule>::~TArray();
-// FUNCTION: SHH 0x1058e8c0 ?OnHeapSwitch@?$TArray@UTRule_ReloadRule@TCharScript_Navigation@@@@UAEXXZ
+// FUNCTION: SHH 0x1058e8c0 ?OnHeapSwitch@?$TArray@UTRule_ReloadRule@TCharScript_Navigation@@@@UAEXXZ // FUNCTION: SHH360 0x8257cea0
 template void TArray<TCharScript_Navigation::TRule_ReloadRule>::OnHeapSwitch();
-// FUNCTION: SHH 0x1058e900 ?OnHeapReset@?$TArray@UTRule_ReloadRule@TCharScript_Navigation@@@@UAEXXZ
+// FUNCTION: SHH 0x1058e900 ?OnHeapReset@?$TArray@UTRule_ReloadRule@TCharScript_Navigation@@@@UAEXXZ // FUNCTION: SHH360 0x8257f3e0
 template void TArray<TCharScript_Navigation::TRule_ReloadRule>::OnHeapReset();
-// FUNCTION: SHH 0x1058e9e0 ??0?$TArray@UTRule_IdleRule@TCharScript_Navigation@@@@QAE@XZ
+// FUNCTION: SHH 0x1058e9e0 ??0?$TArray@UTRule_IdleRule@TCharScript_Navigation@@@@QAE@XZ // FUNCTION: SHH360 0x8257cec0
 template TArray<TCharScript_Navigation::TRule_IdleRule>::TArray();
-// FUNCTION: SHH 0x1058ea60 ??1?$TArray@UTRule_IdleRule@TCharScript_Navigation@@@@UAE@XZ
+// FUNCTION: SHH 0x1058ea60 ??1?$TArray@UTRule_IdleRule@TCharScript_Navigation@@@@UAE@XZ // FUNCTION: SHH360 0x8257f448
 template TArray<TCharScript_Navigation::TRule_IdleRule>::~TArray();
-// FUNCTION: SHH 0x1058eb70 ?OnHeapSwitch@?$TArray@UTRule_IdleRule@TCharScript_Navigation@@@@UAEXXZ
+// FUNCTION: SHH 0x1058eb70 ?OnHeapSwitch@?$TArray@UTRule_IdleRule@TCharScript_Navigation@@@@UAEXXZ // FUNCTION: SHH360 0x8257cf18
 template void TArray<TCharScript_Navigation::TRule_IdleRule>::OnHeapSwitch();
-// FUNCTION: SHH 0x1058ebb0 ?OnHeapReset@?$TArray@UTRule_IdleRule@TCharScript_Navigation@@@@UAEXXZ
+// FUNCTION: SHH 0x1058ebb0 ?OnHeapReset@?$TArray@UTRule_IdleRule@TCharScript_Navigation@@@@UAEXXZ // FUNCTION: SHH360 0x8257f4c0
 template void TArray<TCharScript_Navigation::TRule_IdleRule>::OnHeapReset();
-// FUNCTION: SHH 0x1058ec90 ??0?$TArray@UTGCharInteraction@@@@QAE@XZ
+// FUNCTION: SHH 0x1058ec90 ??0?$TArray@UTGCharInteraction@@@@QAE@XZ // FUNCTION: SHH360 0x8257cf38
 template TArray<TGCharInteraction>::TArray();
-// FUNCTION: SHH 0x1058ed10 ??1?$TArray@UTGCharInteraction@@@@UAE@XZ
+// FUNCTION: SHH 0x1058ed10 ??1?$TArray@UTGCharInteraction@@@@UAE@XZ // FUNCTION: SHH360 0x82582070
 template TArray<TGCharInteraction>::~TArray();
-// FUNCTION: SHH 0x1058ee10 ?OnHeapSwitch@?$TArray@UTGCharInteraction@@@@UAEXXZ
+// FUNCTION: SHH 0x1058ee10 ?OnHeapSwitch@?$TArray@UTGCharInteraction@@@@UAEXXZ // FUNCTION: SHH360 0x8257cf90
 template void TArray<TGCharInteraction>::OnHeapSwitch();
-// FUNCTION: SHH 0x1058ee50 ?OnHeapReset@?$TArray@UTGCharInteraction@@@@UAEXXZ
+// FUNCTION: SHH 0x1058ee50 ?OnHeapReset@?$TArray@UTGCharInteraction@@@@UAEXXZ // FUNCTION: SHH360 0x82582110
 template void TArray<TGCharInteraction>::OnHeapReset();
-// FUNCTION: SHH 0x1058ef20 ??$ClearAndDelete@U?$TArray@PAUTRule_WallNav@TCharScript_Navigation@@@@@@YAXAAU?$TArray@PAUTRule_WallNav@TCharScript_Navigation@@@@@Z
+// FUNCTION: SHH 0x1058ef20 ??$ClearAndDelete@U?$TArray@PAUTRule_WallNav@TCharScript_Navigation@@@@@@YAXAAU?$TArray@PAUTRule_WallNav@TCharScript_Navigation@@@@@Z // FUNCTION: SHH360 0x82580ec8
 template void ClearAndDelete<TArray<TCharScript_Navigation::TRule_WallNav*> >(TArray<TCharScript_Navigation::TRule_WallNav*>&);
-// FUNCTION: SHH 0x1058f590 ??0?$TArray@PAUTGroup@TCharScript_Render@@@@QAE@XZ
+// FUNCTION: SHH 0x1058f590 ??0?$TArray@PAUTGroup@TCharScript_Render@@@@QAE@XZ // FUNCTION: SHH360 0x8257d030
 template TArray<TCharScript_Render::TGroup*>::TArray();
-// FUNCTION: SHH 0x1058f610 ??1?$TArray@PAUTGroup@TCharScript_Render@@@@UAE@XZ
+// FUNCTION: SHH 0x1058f610 ??1?$TArray@PAUTGroup@TCharScript_Render@@@@UAE@XZ // FUNCTION: SHH360 0x8257f608
 template TArray<TCharScript_Render::TGroup*>::~TArray();
-// FUNCTION: SHH 0x1058f700 ?Reset@?$TArray@PAUTGroup@TCharScript_Render@@@@QAEXXZ
+// FUNCTION: SHH 0x1058f700 ?Reset@?$TArray@PAUTGroup@TCharScript_Render@@@@QAEXXZ // FUNCTION: SHH360 0x8257f680
 template void TArray<TCharScript_Render::TGroup*>::Reset();
-// FUNCTION: SHH 0x1058f7b0 ?OnHeapSwitch@?$TArray@PAUTGroup@TCharScript_Render@@@@UAEXXZ
+// FUNCTION: SHH 0x1058f7b0 ?OnHeapSwitch@?$TArray@PAUTGroup@TCharScript_Render@@@@UAEXXZ // FUNCTION: SHH360 0x8257d088
 template void TArray<TCharScript_Render::TGroup*>::OnHeapSwitch();
-// FUNCTION: SHH 0x1058f7f0 ?OnHeapReset@?$TArray@PAUTGroup@TCharScript_Render@@@@UAEXXZ
+// FUNCTION: SHH 0x1058f7f0 ?OnHeapReset@?$TArray@PAUTGroup@TCharScript_Render@@@@UAEXXZ // FUNCTION: SHH360 0x8257f6e8
 template void TArray<TCharScript_Render::TGroup*>::OnHeapReset();
-// FUNCTION: SHH 0x1058f8b0 ?Add@?$TArray@PAUTGroup@TCharScript_Render@@@@QAEHABQAUTGroup@TCharScript_Render@@@Z
+// FUNCTION: SHH 0x1058f8b0 ?Add@?$TArray@PAUTGroup@TCharScript_Render@@@@QAEHABQAUTGroup@TCharScript_Render@@@Z // FUNCTION: SHH360 0x825821a0
 template int TArray<TCharScript_Render::TGroup*>::Add(TCharScript_Render::TGroup* const&);
-// FUNCTION: SHH 0x1058fa10 ??0?$TArray@UTBoneCreator@TCharScript_Render@@@@QAE@XZ
+// FUNCTION: SHH 0x1058fa10 ??0?$TArray@UTBoneCreator@TCharScript_Render@@@@QAE@XZ // FUNCTION: SHH360 0x8257d0b0
 template TArray<TCharScript_Render::TBoneCreator>::TArray();
-// FUNCTION: SHH 0x1058fa90 ??1?$TArray@UTBoneCreator@TCharScript_Render@@@@UAE@XZ
+// FUNCTION: SHH 0x1058fa90 ??1?$TArray@UTBoneCreator@TCharScript_Render@@@@UAE@XZ // FUNCTION: SHH360 0x82581010
 template TArray<TCharScript_Render::TBoneCreator>::~TArray();
-// FUNCTION: SHH 0x1058fb90 ?Reset@?$TArray@UTBoneCreator@TCharScript_Render@@@@QAEXXZ
+// FUNCTION: SHH 0x1058fb90 ?Reset@?$TArray@UTBoneCreator@TCharScript_Render@@@@QAEXXZ // FUNCTION: SHH360 0x825810b0
 template void TArray<TCharScript_Render::TBoneCreator>::Reset();
-// FUNCTION: SHH 0x1058fc50 ?OnHeapSwitch@?$TArray@UTBoneCreator@TCharScript_Render@@@@UAEXXZ
+// FUNCTION: SHH 0x1058fc50 ?OnHeapSwitch@?$TArray@UTBoneCreator@TCharScript_Render@@@@UAEXXZ // FUNCTION: SHH360 0x8257d108
 template void TArray<TCharScript_Render::TBoneCreator>::OnHeapSwitch();
-// FUNCTION: SHH 0x1058fc90 ?OnHeapReset@?$TArray@UTBoneCreator@TCharScript_Render@@@@UAEXXZ
+// FUNCTION: SHH 0x1058fc90 ?OnHeapReset@?$TArray@UTBoneCreator@TCharScript_Render@@@@UAEXXZ // FUNCTION: SHH360 0x82581140
 template void TArray<TCharScript_Render::TBoneCreator>::OnHeapReset();
-// FUNCTION: SHH 0x1058fd60 ?Add@?$TArray@UTBoneCreator@TCharScript_Render@@@@QAEHABUTBoneCreator@TCharScript_Render@@@Z
+// FUNCTION: SHH 0x1058fd60 ?Add@?$TArray@UTBoneCreator@TCharScript_Render@@@@QAEHABUTBoneCreator@TCharScript_Render@@@Z // FUNCTION: SHH360 0x82583200
 template int TArray<TCharScript_Render::TBoneCreator>::Add(TCharScript_Render::TBoneCreator const&);
-// FUNCTION: SHH 0x1058ff10 ?SetAllocLength@?$TArray@UTBoneCreator@TCharScript_Render@@@@QAEXH@Z
+// FUNCTION: SHH 0x1058ff10 ?SetAllocLength@?$TArray@UTBoneCreator@TCharScript_Render@@@@QAEXH@Z // FUNCTION: SHH360 0x82582280
 template void TArray<TCharScript_Render::TBoneCreator>::SetAllocLength(int);
-// FUNCTION: SHH 0x105900e0 ??0?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@QAE@XZ
+// FUNCTION: SHH 0x105900e0 ??0?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@QAE@XZ // FUNCTION: SHH360 0x8257d130
 template TArray<TCharScript_LocalHealth::HPGroup*>::TArray();
-// FUNCTION: SHH 0x10590160 ??1?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@UAE@XZ
+// FUNCTION: SHH 0x10590160 ??1?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@UAE@XZ // FUNCTION: SHH360 0x8257f750
 template TArray<TCharScript_LocalHealth::HPGroup*>::~TArray();
-// FUNCTION: SHH 0x10590250 ?Reset@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@QAEXXZ
+// FUNCTION: SHH 0x10590250 ?Reset@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@QAEXXZ // FUNCTION: SHH360 0x8257f7c8
 template void TArray<TCharScript_LocalHealth::HPGroup*>::Reset();
-// FUNCTION: SHH 0x10590300 ?OnHeapSwitch@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@UAEXXZ
+// FUNCTION: SHH 0x10590300 ?OnHeapSwitch@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@UAEXXZ // FUNCTION: SHH360 0x8257d188
 template void TArray<TCharScript_LocalHealth::HPGroup*>::OnHeapSwitch();
-// FUNCTION: SHH 0x10590340 ?OnHeapReset@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@UAEXXZ
+// FUNCTION: SHH 0x10590340 ?OnHeapReset@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@UAEXXZ // FUNCTION: SHH360 0x8257f830
 template void TArray<TCharScript_LocalHealth::HPGroup*>::OnHeapReset();
-// FUNCTION: SHH 0x10590400 ?Add@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@QAEHABQAUHPGroup@TCharScript_LocalHealth@@@Z
+// FUNCTION: SHH 0x10590400 ?Add@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@QAEHABQAUHPGroup@TCharScript_LocalHealth@@@Z // FUNCTION: SHH360 0x82582380
 template int TArray<TCharScript_LocalHealth::HPGroup*>::Add(TCharScript_LocalHealth::HPGroup* const&);
-// FUNCTION: SHH 0x10590560 ?Remove@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10590560 ?Remove@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@QAE_NH@Z // FUNCTION: SHH360 0x825811d0
 template bool TArray<TCharScript_LocalHealth::HPGroup*>::Remove(int);
-// FUNCTION: SHH 0x10590840 ??$ClearAndDelete@U?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@@@YAXAAU?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@@Z
+// FUNCTION: SHH 0x10590840 ??$ClearAndDelete@U?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@@@YAXAAU?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@@Z // FUNCTION: SHH360 0x82582460
 template void ClearAndDelete<TArray<TCharScript_LocalHealth::HPGroup*> >(TArray<TCharScript_LocalHealth::HPGroup*>&);
-// FUNCTION: SHH 0x10590960 ??$ClearAndDelete@U?$TArray@PAUTGroup@TCharScript_Render@@@@@@YAXAAU?$TArray@PAUTGroup@TCharScript_Render@@@@@Z
+// FUNCTION: SHH 0x10590960 ??$ClearAndDelete@U?$TArray@PAUTGroup@TCharScript_Render@@@@@@YAXAAU?$TArray@PAUTGroup@TCharScript_Render@@@@@Z // FUNCTION: SHH360 0x825825b0
 template void ClearAndDelete<TArray<TCharScript_Render::TGroup*> >(TArray<TCharScript_Render::TGroup*>&);
-// FUNCTION: SHH 0x10590f50 ?At@?$TArray@UTRule_PickupRule@@@@QAEAAUTRule_PickupRule@@H@Z
+// FUNCTION: SHH 0x10590f50 ?At@?$TArray@UTRule_PickupRule@@@@QAEAAUTRule_PickupRule@@H@Z // FUNCTION: SHH360 0x8257d2c8
 template TRule_PickupRule& TArray<TRule_PickupRule>::At(int);
-// FUNCTION: SHH 0x10591040 ??$Destroy@PAUTRule_PickupRule@@@opt@@YAXPAUTRule_PickupRule@@0@Z
+// FUNCTION: SHH 0x10591040 ??$Destroy@PAUTRule_PickupRule@@@opt@@YAXPAUTRule_PickupRule@@0@Z // FUNCTION: SHH360 0x825832e0
 template void opt::Destroy<TRule_PickupRule*>(TRule_PickupRule*, TRule_PickupRule*);
-// FUNCTION: SHH 0x105910b0 ??1?$TArray@UTIKRule@@@@UAE@XZ
+// FUNCTION: SHH 0x105910b0 ??1?$TArray@UTIKRule@@@@UAE@XZ // FUNCTION: SHH360 0x8257ed28
 template TArray<TIKRule>::~TArray();
-// FUNCTION: SHH 0x105911c0 ?OnHeapSwitch@?$TArray@UTIKRule@@@@UAEXXZ
+// FUNCTION: SHH 0x105911c0 ?OnHeapSwitch@?$TArray@UTIKRule@@@@UAEXXZ // FUNCTION: SHH360 0x8257eda0
 template void TArray<TIKRule>::OnHeapSwitch();
-// FUNCTION: SHH 0x10591200 ?OnHeapReset@?$TArray@UTIKRule@@@@UAEXXZ
+// FUNCTION: SHH 0x10591200 ?OnHeapReset@?$TArray@UTIKRule@@@@UAEXXZ // FUNCTION: SHH360 0x8257edc0
 template void TArray<TIKRule>::OnHeapReset();
-// FUNCTION: SHH 0x10591320 ?Clear@?$TArray@PAUTRule_WallNav@TCharScript_Navigation@@@@QAEXXZ
+// FUNCTION: SHH 0x10591320 ?Clear@?$TArray@PAUTRule_WallNav@TCharScript_Navigation@@@@QAEXXZ // FUNCTION: SHH360 0x8257fea8
 template void TArray<TCharScript_Navigation::TRule_WallNav*>::Clear();
-// FUNCTION: SHH 0x105913a0 ?At@?$TArray@PAUTRule_WallNav@TCharScript_Navigation@@@@QAEAAPAUTRule_WallNav@TCharScript_Navigation@@H@Z
+// FUNCTION: SHH 0x105913a0 ?At@?$TArray@PAUTRule_WallNav@TCharScript_Navigation@@@@QAEAAPAUTRule_WallNav@TCharScript_Navigation@@H@Z // FUNCTION: SHH360 0x8257d378
 template TCharScript_Navigation::TRule_WallNav*& TArray<TCharScript_Navigation::TRule_WallNav*>::At(int);
-// FUNCTION: SHH 0x10591770 ??$Destroy@PAUTGCharInteraction@@@opt@@YAXPAUTGCharInteraction@@0@Z
+// FUNCTION: SHH 0x10591770 ??$Destroy@PAUTGCharInteraction@@@opt@@YAXPAUTGCharInteraction@@0@Z // FUNCTION: SHH360 0x82581350
 template void opt::Destroy<TGCharInteraction*>(TGCharInteraction*, TGCharInteraction*);
-// FUNCTION: SHH 0x10591a50 ?Clear@?$TArray@PAUTGroup@TCharScript_Render@@@@QAEXXZ
+// FUNCTION: SHH 0x10591a50 ?Clear@?$TArray@PAUTGroup@TCharScript_Render@@@@QAEXXZ // FUNCTION: SHH360 0x8257fef0
 template void TArray<TCharScript_Render::TGroup*>::Clear();
-// FUNCTION: SHH 0x10591ad0 ?At@?$TArray@PAUTGroup@TCharScript_Render@@@@QAEAAPAUTGroup@TCharScript_Render@@H@Z
+// FUNCTION: SHH 0x10591ad0 ?At@?$TArray@PAUTGroup@TCharScript_Render@@@@QAEAAPAUTGroup@TCharScript_Render@@H@Z // FUNCTION: SHH360 0x8257d510
 template TCharScript_Render::TGroup*& TArray<TCharScript_Render::TGroup*>::At(int);
-// FUNCTION: SHH 0x10591bc0 ?At@?$TArray@PAUTGroup@TCharScript_Render@@@@QBEABQAUTGroup@TCharScript_Render@@H@Z
+// FUNCTION: SHH 0x10591bc0 ?At@?$TArray@PAUTGroup@TCharScript_Render@@@@QBEABQAUTGroup@TCharScript_Render@@H@Z // FUNCTION: SHH360 0x8257d598
 template TCharScript_Render::TGroup* const& TArray<TCharScript_Render::TGroup*>::At(int)const ;
-// FUNCTION: SHH 0x10591cb0 ?Expand@?$TArray@PAUTGroup@TCharScript_Render@@@@AAEXH@Z
+// FUNCTION: SHH 0x10591cb0 ?Expand@?$TArray@PAUTGroup@TCharScript_Render@@@@AAEXH@Z // STUB: SHH360 0x82581420
 template void TArray<TCharScript_Render::TGroup*>::Expand(int);
-// FUNCTION: SHH 0x10591d50 ?MoveToNewBuffer@?$TArray@PAUTGroup@TCharScript_Render@@@@AAEXXZ
+// FUNCTION: SHH 0x10591d50 ?MoveToNewBuffer@?$TArray@PAUTGroup@TCharScript_Render@@@@AAEXXZ // FUNCTION: SHH360 0x8257ff38
 template void TArray<TCharScript_Render::TGroup*>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10591e00 ?At@?$TArray@UTBoneCreator@TCharScript_Render@@@@QAEAAUTBoneCreator@TCharScript_Render@@H@Z
+// FUNCTION: SHH 0x10591e00 ?At@?$TArray@UTBoneCreator@TCharScript_Render@@@@QAEAAUTBoneCreator@TCharScript_Render@@H@Z // FUNCTION: SHH360 0x8257d640
 template TCharScript_Render::TBoneCreator& TArray<TCharScript_Render::TBoneCreator>::At(int);
-// FUNCTION: SHH 0x10591ef0 ?At@?$TArray@UTBoneCreator@TCharScript_Render@@@@QBEABUTBoneCreator@TCharScript_Render@@H@Z
+// FUNCTION: SHH 0x10591ef0 ?At@?$TArray@UTBoneCreator@TCharScript_Render@@@@QBEABUTBoneCreator@TCharScript_Render@@H@Z // FUNCTION: SHH360 0x8257d6c8
 template TCharScript_Render::TBoneCreator const& TArray<TCharScript_Render::TBoneCreator>::At(int)const ;
-// FUNCTION: SHH 0x10591fe0 ?Erase@?$TArray@UTBoneCreator@TCharScript_Render@@@@QAEXPAUTBoneCreator@TCharScript_Render@@0@Z
+// FUNCTION: SHH 0x10591fe0 ?Erase@?$TArray@UTBoneCreator@TCharScript_Render@@@@QAEXPAUTBoneCreator@TCharScript_Render@@0@Z // FUNCTION: SHH360 0x825814c8
 template void TArray<TCharScript_Render::TBoneCreator>::Erase(TCharScript_Render::TBoneCreator*, TCharScript_Render::TBoneCreator*);
-// FUNCTION: SHH 0x105920d0 ?Expand@?$TArray@UTBoneCreator@TCharScript_Render@@@@AAEXH@Z
+// FUNCTION: SHH 0x105920d0 ?Expand@?$TArray@UTBoneCreator@TCharScript_Render@@@@AAEXH@Z // STUB: SHH360 0x82582858
 template void TArray<TCharScript_Render::TBoneCreator>::Expand(int);
-// FUNCTION: SHH 0x10592170 ?Allocate@?$TArray@UTBoneCreator@TCharScript_Render@@@@CAPAUTBoneCreator@TCharScript_Render@@H@Z
+// FUNCTION: SHH 0x10592170 ?Allocate@?$TArray@UTBoneCreator@TCharScript_Render@@@@CAPAUTBoneCreator@TCharScript_Render@@H@Z // FUNCTION: SHH360 0x8257d750
 template TCharScript_Render::TBoneCreator* TArray<TCharScript_Render::TBoneCreator>::Allocate(int);
-// FUNCTION: SHH 0x105921c0 ?MoveToNewBuffer@?$TArray@UTBoneCreator@TCharScript_Render@@@@AAEXXZ
+// FUNCTION: SHH 0x105921c0 ?MoveToNewBuffer@?$TArray@UTBoneCreator@TCharScript_Render@@@@AAEXXZ // FUNCTION: SHH360 0x825815d0
 template void TArray<TCharScript_Render::TBoneCreator>::MoveToNewBuffer();
-// FUNCTION: SHH 0x105922a0 ??$Destroy@PAUTBoneCreator@TCharScript_Render@@@opt@@YAXPAUTBoneCreator@TCharScript_Render@@0@Z
+// FUNCTION: SHH 0x105922a0 ??$Destroy@PAUTBoneCreator@TCharScript_Render@@@opt@@YAXPAUTBoneCreator@TCharScript_Render@@0@Z // FUNCTION: SHH360 0x8257ffc8
 template void opt::Destroy<TCharScript_Render::TBoneCreator*>(TCharScript_Render::TBoneCreator*, TCharScript_Render::TBoneCreator*);
-// FUNCTION: SHH 0x10592440 ?Clear@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@QAEXXZ
+// FUNCTION: SHH 0x10592440 ?Clear@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@QAEXXZ // FUNCTION: SHH360 0x82580078
 template void TArray<TCharScript_LocalHealth::HPGroup*>::Clear();
-// FUNCTION: SHH 0x105924c0 ?At@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@QBEABQAUHPGroup@TCharScript_LocalHealth@@H@Z
+// FUNCTION: SHH 0x105924c0 ?At@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@QBEABQAUHPGroup@TCharScript_LocalHealth@@H@Z // FUNCTION: SHH360 0x8257d798
 template TCharScript_LocalHealth::HPGroup* const& TArray<TCharScript_LocalHealth::HPGroup*>::At(int)const ;
-// FUNCTION: SHH 0x105925b0 ?Erase@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@QAEXPAPAUHPGroup@TCharScript_LocalHealth@@0@Z
+// FUNCTION: SHH 0x105925b0 ?Erase@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@QAEXPAPAUHPGroup@TCharScript_LocalHealth@@0@Z // FUNCTION: SHH360 0x825800c0
 template void TArray<TCharScript_LocalHealth::HPGroup*>::Erase(TCharScript_LocalHealth::HPGroup**, TCharScript_LocalHealth::HPGroup**);
-// FUNCTION: SHH 0x10592690 ?Expand@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@AAEXH@Z
+// FUNCTION: SHH 0x10592690 ?Expand@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@AAEXH@Z // STUB: SHH360 0x82581650
 template void TArray<TCharScript_LocalHealth::HPGroup*>::Expand(int);
-// FUNCTION: SHH 0x10592730 ?MoveToNewBuffer@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@AAEXXZ
+// FUNCTION: SHH 0x10592730 ?MoveToNewBuffer@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@AAEXXZ // FUNCTION: SHH360 0x82580168
 template void TArray<TCharScript_LocalHealth::HPGroup*>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10592a60 ?SetAllocLength@?$TArray@PAUTGroup@TCharScript_Render@@@@QAEXH@Z
+// FUNCTION: SHH 0x10592a60 ?SetAllocLength@?$TArray@PAUTGroup@TCharScript_Render@@@@QAEXH@Z // FUNCTION: SHH360 0x82580288
 template void TArray<TCharScript_Render::TGroup*>::SetAllocLength(int);
-// FUNCTION: SHH 0x10592c10 ?Allocate@?$TArray@PAUTGroup@TCharScript_Render@@@@CAPAPAUTGroup@TCharScript_Render@@H@Z
+// FUNCTION: SHH 0x10592c10 ?Allocate@?$TArray@PAUTGroup@TCharScript_Render@@@@CAPAPAUTGroup@TCharScript_Render@@H@Z // FUNCTION: SHH360 0x8257d8e8
 template TCharScript_Render::TGroup** TArray<TCharScript_Render::TGroup*>::Allocate(int);
-// FUNCTION: SHH 0x10592c60 ?SetAllocLength@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@QAEXH@Z
+// FUNCTION: SHH 0x10592c60 ?SetAllocLength@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@QAEXH@Z // FUNCTION: SHH360 0x825803a0
 template void TArray<TCharScript_LocalHealth::HPGroup*>::SetAllocLength(int);
-// FUNCTION: SHH 0x10592e10 ?Allocate@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@CAPAPAUHPGroup@TCharScript_LocalHealth@@H@Z
+// FUNCTION: SHH 0x10592e10 ?Allocate@?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@CAPAPAUHPGroup@TCharScript_LocalHealth@@H@Z // FUNCTION: SHH360 0x8257d918
 template TCharScript_LocalHealth::HPGroup** TArray<TCharScript_LocalHealth::HPGroup*>::Allocate(int);
-// FUNCTION: SHH 0x10592f60 ?Erase@?$TArray@PAUTGroup@TCharScript_Render@@@@QAEXPAPAUTGroup@TCharScript_Render@@0@Z
+// FUNCTION: SHH 0x10592f60 ?Erase@?$TArray@PAUTGroup@TCharScript_Render@@@@QAEXPAPAUTGroup@TCharScript_Render@@0@Z // FUNCTION: SHH360 0x8257e078
 template void TArray<TCharScript_Render::TGroup*>::Erase(TCharScript_Render::TGroup**, TCharScript_Render::TGroup**);
-// FUNCTION: SHH 0x10590a80 ??_G?$TArray@UTRule_PickupRule@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10590ac0 ??_G?$TArray@PAUTRule_WallNav@TCharScript_Navigation@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10590b00 ??_E?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10590b80 ??_G?$TArray@UTRule_PickupDropRule@TCharScript_Navigation@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10590bc0 ??_E?$TArray@UTRule_CarryRule@TCharScript_Navigation@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10590c00 ??_E?$TArray@UTRule_Magnet@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10590c40 ??_G?$TArray@UTRule_PutAwayTakeOutRule@TCharScript_Navigation@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10590c80 ??_G?$TArray@UTRule_WeaponLayerRule@TCharScript_Navigation@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10590cc0 ??_E?$TArray@UTRule_ReloadRule@TCharScript_Navigation@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10590d00 ??_E?$TArray@UTRule_IdleRule@TCharScript_Navigation@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10590d40 ??_E?$TArray@UTGCharInteraction@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10590dc0 ??_G?$TArray@PAUTGroup@TCharScript_Render@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10590e00 ??_E?$TArray@UTBoneCreator@TCharScript_Render@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10590e40 ??_E?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x105912e0 ??_E?$TArray@UTIKRule@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1058c580 ??0TGroup@TCharScript_Render@@QAE@XZ
-// FUNCTION: SHH 0x1058c4e0 ??4TBoneCreator@TCharScript_Render@@QAEAAU01@ABU01@@Z
-// FUNCTION: SHH 0x1058c610 ??1TBoneCreator@TCharScript_Render@@QAE@XZ
-// FUNCTION: SHH 0x10590ec0 ??1TGroup@TCharScript_Render@@QAE@XZ
-// FUNCTION: SHH 0x10592350 ??$Move@PAUTBoneCreator@TCharScript_Render@@PAU12@@opt@@YAXPAUTBoneCreator@TCharScript_Render@@00@Z
-// FUNCTION: SHH 0x1058c4a0 ??_ETCharScript_LocalHealth@@UAEPAXI@Z
+// FUNCTION: SHH 0x10590a80 ??_G?$TArray@UTRule_PickupRule@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82583b58
+// FUNCTION: SHH 0x10590ac0 ??_G?$TArray@PAUTRule_WallNav@TCharScript_Navigation@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8257fa68
+// FUNCTION: SHH 0x10590b00 ??_E?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82582710
+// FUNCTION: SHH 0x10590b80 ??_G?$TArray@UTRule_PickupDropRule@TCharScript_Navigation@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8257fab8
+// FUNCTION: SHH 0x10590bc0 ??_E?$TArray@UTRule_CarryRule@TCharScript_Navigation@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8257fb08
+// FUNCTION: SHH 0x10590c00 ??_E?$TArray@UTRule_Magnet@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8257fb58
+// FUNCTION: SHH 0x10590c40 ??_G?$TArray@UTRule_PutAwayTakeOutRule@TCharScript_Navigation@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8257fba8
+// FUNCTION: SHH 0x10590c80 ??_G?$TArray@UTRule_WeaponLayerRule@TCharScript_Navigation@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8257fbf8
+// FUNCTION: SHH 0x10590cc0 ??_E?$TArray@UTRule_ReloadRule@TCharScript_Navigation@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8257fc48
+// FUNCTION: SHH 0x10590d00 ??_E?$TArray@UTRule_IdleRule@TCharScript_Navigation@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8257fc98
+// FUNCTION: SHH 0x10590d40 ??_E?$TArray@UTGCharInteraction@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82582760
+// FUNCTION: SHH 0x10590dc0 ??_G?$TArray@PAUTGroup@TCharScript_Render@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8257fd38
+// FUNCTION: SHH 0x10590e00 ??_E?$TArray@UTBoneCreator@TCharScript_Render@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82581230
+// FUNCTION: SHH 0x10590e40 ??_E?$TArray@PAUHPGroup@TCharScript_LocalHealth@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8257fd88
+// FUNCTION: SHH 0x105912e0 ??_E?$TArray@UTIKRule@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8257fa18
+// FUNCTION: SHH 0x1058c580 ??0TGroup@TCharScript_Render@@QAE@XZ // FUNCTION: SHH360 0x82580ac8
+// FUNCTION: SHH 0x1058c4e0 ??4TBoneCreator@TCharScript_Render@@QAEAAU01@ABU01@@Z // FUNCTION: SHH360 0x8257c3f0
+// FUNCTION: SHH 0x1058c610 ??1TBoneCreator@TCharScript_Render@@QAE@XZ // FUNCTION: SHH360 0x8257c4c8
+// FUNCTION: SHH 0x10590ec0 ??1TGroup@TCharScript_Render@@QAE@XZ // FUNCTION: SHH360 0x8257fe60
+// FUNCTION: SHH 0x10592350 ??$Move@PAUTBoneCreator@TCharScript_Render@@PAU12@@opt@@YAXPAUTBoneCreator@TCharScript_Render@@00@Z // FUNCTION: SHH360 0x82580048
+// FUNCTION: SHH 0x1058c4a0 ??_ETCharScript_LocalHealth@@UAEPAXI@Z // FUNCTION: SHH360 0x82583340

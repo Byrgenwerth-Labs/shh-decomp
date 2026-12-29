@@ -72,7 +72,7 @@ inline TCommandState::TCommandState()
 	Clear();
 }
 
-inline void TCommandState::Clear() // FUNCTION: SHH 0x101134f0
+inline void TCommandState::Clear() // FUNCTION: SHH 0x101134f0 // STUB: SHH360 0x82256718
 {
 	m_Info.m_value = 0.0f;
 	m_Info.m_Time = 0.0f;
@@ -83,7 +83,7 @@ inline void TCommandState::Clear() // FUNCTION: SHH 0x101134f0
 	m_Info.m_device = 3;
 }
 
-inline void TCommandState::Pressed(float Elapsed, float RepeatDelay) // FUNCTION: SHH 0x10113d50
+inline void TCommandState::Pressed(float Elapsed, float RepeatDelay) // FUNCTION: SHH 0x10113d50 // STUB: SHH360 0x82256760
 {
 	m_Info.m_FirstOn = 0;
 	if (!m_Info.m_on)
@@ -102,7 +102,7 @@ inline void TCommandState::Pressed(float Elapsed, float RepeatDelay) // FUNCTION
 	}
 }
 
-inline void TCommandState::Released(float Elapsed) // FUNCTION: SHH 0x10113e60
+inline void TCommandState::Released(float Elapsed) // FUNCTION: SHH 0x10113e60 // STUB: SHH360 0x822567c0
 {
 	if (m_Info.m_on)
 	{
@@ -124,7 +124,7 @@ inline TCommandConfigRecord::TCommandConfigRecord(unsigned char cmd, unsigned ch
 {
 }
 
-inline TCommandBinding::TCommandBinding() // FUNCTION: SHH 0x10113960
+inline TCommandBinding::TCommandBinding() // FUNCTION: SHH 0x10113960 // STUB: SHH360 0x82259128
 	: minrange(0.0f), maxrange(0.0f), scaler(1.0f), unk10(0), unk10_1(0)
 {
 	input.device = 3;
@@ -133,7 +133,7 @@ inline TCommandBinding::TCommandBinding() // FUNCTION: SHH 0x10113960
 	input.binding = 0;
 }
 
-inline bool TCommandBinding::IsValid(float test) const // FUNCTION: SHH 0x10113f30
+inline bool TCommandBinding::IsValid(float test) const // FUNCTION: SHH 0x10113f30 // FUNCTION: SHH360 0x82256828
 {
 	return test != 0.0f && MAbs(test) > 0.0001f && test >= minrange && test <= maxrange;
 }
@@ -180,7 +180,7 @@ struct TInputStream
 	TInputStream();
 };
 
-inline TInputStream::TInputStream() // FUNCTION: SHH 0x10113a30
+inline TInputStream::TInputStream() // FUNCTION: SHH 0x10113a30 // STUB: SHH360 0x8225c348
 	: m_fBufferedTriggerThisFrame(false), m_fUnbufferedTriggerThisFrame(false), m_fRumbling(false),
 	  m_bDevID(0xFF), m_rLastUnbufferedTriggerTime(0.0f), m_rLastBufferedTriggerTime(0.0f),
 	  m_device(INPUT_DEVICE_COUNT), m_pConsumer(0)
@@ -230,7 +230,7 @@ public:
 	virtual void ComputeForce() = 0;
 };
 
-inline TRumble::TRumble() // FUNCTION: SHH 0x10114000 // Verify PC member initializers and constructor emission.
+inline TRumble::TRumble() // FUNCTION: SHH 0x10114000 // Verify PC member initializers and constructor emission. // STUB: SHH360 0x82256660
 	: m_device(INPUT_DEVICE_COUNT), m_stream(INPUT_STREAM_COUNT),
 	  m_rForce(0.0f), m_rMag(0.0f), m_rMotor1(0.0f), m_rMotor2(0.0f),
 	  m_ulAttackStep(0), m_ulFadeStep(0), m_rMagnitude(0.0f), m_rPan(0.0f),

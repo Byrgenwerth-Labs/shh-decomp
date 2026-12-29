@@ -17,13 +17,13 @@ bool TXMLDataLoader::m_lastSerializationStatus;
 
 
 
-void* TXMLDataLoader::ResourceSerialize(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x100fa480
+void* TXMLDataLoader::ResourceSerialize(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x100fa480 // FUNCTION: SHH360 0x82c3ff00
 {
 	TXMLTextReaderParams params;
 	return new TTextReader(archive, archiveLength, params);
 }
 
-void TXMLDataLoader::ResourceFree(void* pData) // FUNCTION: SHH 0x100fa540
+void TXMLDataLoader::ResourceFree(void* pData) // FUNCTION: SHH 0x100fa540 // FUNCTION: SHH360 0x82c3ffb8
 {
 	delete static_cast<TTextReader*>(pData);
 }

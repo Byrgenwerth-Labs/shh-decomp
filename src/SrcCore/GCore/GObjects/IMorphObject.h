@@ -16,7 +16,7 @@ struct IMorphObject : public IAnimatedMesh
 
 
 
-	INSTANCE_DECLARE(IMorphObject, IAnimatedMesh, true) // FUNCTION: SHH 0x102b0a20 // FUNCTION: SHH 0x102b0a50 // FUNCTION: SHH 0x102b0b90 // FUNCTION: SHH 0x102b0bc0 // FUNCTION: SHH 0x102b0be0
+	INSTANCE_DECLARE(IMorphObject, IAnimatedMesh, true) // FUNCTION: SHH 0x102b0a20 // FUNCTION: SHH 0x102b0a50 // FUNCTION: SHH 0x102b0b90 // FUNCTION: SHH 0x102b0bc0 // FUNCTION: SHH 0x102b0be0 // FUNCTION: SHH360 0x8238fb30 // FUNCTION: SHH360 0x8238fb68 // FUNCTION: SHH360 0x8238fbf8 // FUNCTION: SHH360 0x8238fa88 // FUNCTION: SHH360 0x8238fa98
 protected:
 	IInstancePtr<IMaterialBlendControl> m_pMaterialBlendControl;
 	TGMMeshSpec m_MorphedMeshSpec;

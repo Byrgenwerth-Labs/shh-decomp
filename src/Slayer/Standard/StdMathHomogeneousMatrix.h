@@ -15,8 +15,8 @@ struct TMatrix4x4
 
 	TMatrix4x4() {}
 	TMatrix4x4(bool bInit) { if (bInit) Identity(); }
-	TMatrix4x4(const TMatrix4x4& src) { Set(src); } // FUNCTION: SHH 0x10c8db40
-	TMatrix4x4(const TMatrix4& pMat) { Set(pMat); } // FUNCTION: SHH 0x11145b30
+	TMatrix4x4(const TMatrix4x4& src) { Set(src); } // FUNCTION: SHH 0x10c8db40 // STUB: SHH360 0x82400618
+	TMatrix4x4(const TMatrix4& pMat) { Set(pMat); } // FUNCTION: SHH 0x11145b30 // STUB: SHH360 0x82400590
 	void Set(const TMatrix4x4& src);
 	void Set(const TMatrix4& src);
 	void Multiply(const TMatrix4x4& pMat1, const TMatrix4x4& pMat2);
@@ -45,7 +45,7 @@ inline void TMatrix4x4::Set(const TMatrix4x4& pMat)
 	rl = pMat.rl;
 }
 
-inline void TMatrix4x4::Identity() // FUNCTION: SHH 0x1007b7b0
+inline void TMatrix4x4::Identity() // FUNCTION: SHH 0x1007b7b0 // FUNCTION: SHH360 0x8239b478
 {
 	rx.Set(1.0f, 0.0f, 0.0f, 0.0f);
 	ry.Set(0.0f, 1.0f, 0.0f, 0.0f);
@@ -54,19 +54,19 @@ inline void TMatrix4x4::Identity() // FUNCTION: SHH 0x1007b7b0
 }
 
 void Matrix4x4Mul(TMatrix4x4* dst, const TMatrix4x4* lhs, const TMatrix4x4* rhs);
-inline void TMatrix4x4::Multiply(const TMatrix4x4& pMat1, const TMatrix4x4& pMat2) // FUNCTION: SHH 0x10c8db60
+inline void TMatrix4x4::Multiply(const TMatrix4x4& pMat1, const TMatrix4x4& pMat2) // FUNCTION: SHH 0x10c8db60 // STUB: SHH360 0x82400678
 {
 	Matrix4x4Mul(this, &pMat1, &pMat2);
 }
 
-inline TMatrix4x4 TMatrix4x4::operator*(const TMatrix4x4& mtx) const // FUNCTION: SHH 0x10c8db80
+inline TMatrix4x4 TMatrix4x4::operator*(const TMatrix4x4& mtx) const // FUNCTION: SHH 0x10c8db80 // STUB: SHH360 0x82400680
 {
 	TMatrix4x4 result;
 	result.Multiply(*this, mtx);
 	return result;
 }
 
-inline TVector4 TMatrix4x4::operator*(const TVector4& vec) const // FUNCTION: SHH 0x110e2de0
+inline TVector4 TMatrix4x4::operator*(const TVector4& vec) const // FUNCTION: SHH 0x110e2de0 // FUNCTION: SHH360 0x8290ca30
 {
 	return TVector4(
 		rx.x * vec.x + ry.x * vec.y + rz.x * vec.z + rl.x * vec.w,
@@ -75,7 +75,7 @@ inline TVector4 TMatrix4x4::operator*(const TVector4& vec) const // FUNCTION: SH
 		rx.w * vec.x + ry.w * vec.y + rz.w * vec.z + rl.w * vec.w);
 }
 
-inline void Matrix4x4Transpose(TMatrix4x4* dst, const TMatrix4x4* src) // FUNCTION: SHH 0x110e2b70
+inline void Matrix4x4Transpose(TMatrix4x4* dst, const TMatrix4x4* src) // FUNCTION: SHH 0x110e2b70 // FUNCTION: SHH360 0x8290b8d8
 {
 	dst->rx.x = src->rx.x; dst->ry.x = src->rx.y; dst->rz.x = src->rx.z; dst->rl.x = src->rx.w;
 	dst->rx.y = src->ry.x; dst->ry.y = src->ry.y; dst->rz.y = src->ry.z; dst->rl.y = src->ry.w;

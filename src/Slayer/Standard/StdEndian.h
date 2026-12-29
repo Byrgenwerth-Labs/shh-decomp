@@ -11,7 +11,7 @@ inline void SwapEndian16(unsigned char* bytes)
 
 // Retail keeps the four below inline in stdfile.h (X360 PDB: lines 361..387), and StdFile.cpp emits them. Declared
 // in StdFile.h they change /O2 code in its includers (ExecuteGame, MXML::ReadNodes), so they live here.
-inline void SwapEndian2(void* pData) // FUNCTION: SHH 0x100a80c0
+inline void SwapEndian2(void* pData) // FUNCTION: SHH 0x100a80c0 // STUB: SHH360 0x827ce918
 {
 	unsigned char* data = static_cast<unsigned char*>(pData);
 	unsigned char first = data[0];
@@ -19,7 +19,7 @@ inline void SwapEndian2(void* pData) // FUNCTION: SHH 0x100a80c0
 	data[1] = first;
 }
 
-inline void SwapEndian4(void* pData) // FUNCTION: SHH 0x100a80e0
+inline void SwapEndian4(void* pData) // FUNCTION: SHH 0x100a80e0 // STUB: SHH360 0x827d0528
 {
 	unsigned char* data = static_cast<unsigned char*>(pData);
 	unsigned char first = data[0];
@@ -30,12 +30,12 @@ inline void SwapEndian4(void* pData) // FUNCTION: SHH 0x100a80e0
 	data[2] = second;
 }
 
-inline void SwapEndian(unsigned int& data) // FUNCTION: SHH 0x100a8110
+inline void SwapEndian(unsigned int& data) // FUNCTION: SHH 0x100a8110 // STUB: SHH360 0x827d0550
 {
 	SwapEndian4(&data);
 }
 
-inline void SwapEndian(int& data) // FUNCTION: SHH 0x100a8140
+inline void SwapEndian(int& data) // FUNCTION: SHH 0x100a8140 // STUB: SHH360 0x827d0578
 {
 	SwapEndian4(&data);
 }

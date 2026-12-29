@@ -20,7 +20,7 @@ struct TWeaponRecoilData {
 struct TWeaponComponentWallRecoil : public TWeaponComponentBase
 {
 	virtual const char* XML_GetInstName() const { return XML_GetName(); }
-	RTTI_DECLARE(TWeaponComponentWallRecoil, TWeaponComponentBase) // FUNCTION: SHH 0x10ee96d0 // FUNCTION: SHH 0x10ee96f0 // FUNCTION: SHH 0x10ee9720 // FUNCTION: SHH 0x10ee97a0 // FUNCTION: SHH 0x10ee97d0
+	RTTI_DECLARE(TWeaponComponentWallRecoil, TWeaponComponentBase) // FUNCTION: SHH 0x10ee96d0 // FUNCTION: SHH 0x10ee96f0 // FUNCTION: SHH 0x10ee9720 // FUNCTION: SHH 0x10ee97a0 // FUNCTION: SHH 0x10ee97d0 // FUNCTION: SHH360 0x82baa010 // FUNCTION: SHH360 0x82baa078 // FUNCTION: SHH360 0x82baa0b0 // FUNCTION: SHH360 0x82baa140 // FUNCTION: SHH360 0x82baa030
 	static const char* XML_GetName() { return "WeaponRecoil"; }
 	TWeaponComponentWallRecoil();
 	virtual ~TWeaponComponentWallRecoil();

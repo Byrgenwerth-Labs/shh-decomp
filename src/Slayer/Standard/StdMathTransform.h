@@ -96,7 +96,7 @@ struct TRotation {
 	TRotation(const TVector& _axis, float _angle) { axis = _axis; angle = _angle; } // stdmathtransform.h:208
 	TRotation(const TRotation& other) { axis = other.axis; angle = other.angle; }
 	TRotation(const TQuat& quat) { TAxisAngle aa = MAxisAngFromQuat(quat); axis.Set(aa.x, aa.y, aa.z); angle = aa.w * (float)(180.0 / 3.14159265358979323846); }
-	TRotation(const TMatrix3& matrix) { TQuat q = MQuatFromMatrix3(matrix); TAxisAngle aa = MAxisAngFromQuat(q); axis.Set(aa.x, aa.y, aa.z); angle = aa.w * (float)(180.0 / 3.14159265358979323846); } // stdmathtransform.h:211 // FUNCTION: SHH 0x1021bfb0
+	TRotation(const TMatrix3& matrix) { TQuat q = MQuatFromMatrix3(matrix); TAxisAngle aa = MAxisAngFromQuat(q); axis.Set(aa.x, aa.y, aa.z); angle = aa.w * (float)(180.0 / 3.14159265358979323846); } // stdmathtransform.h:211 // FUNCTION: SHH 0x1021bfb0 // FUNCTION: SHH360 0x82315340
 	void Identity();
 	void Normalize();
 	bool operator==(const TRotation&) const;
@@ -108,15 +108,15 @@ struct TRotation {
 	void Post(TMatrix4& matrix) const;
 	TQuat ToQuat() const;
 	TMatrix3 ToMatrix() const;
-	void Set(const TAxisAngle& other) // FUNCTION: SHH 0x106ee2c0
+	void Set(const TAxisAngle& other) // FUNCTION: SHH 0x106ee2c0 // FUNCTION: SHH360 0x82674dc0
 	{
 		axis.Set(other.x, other.y, other.z);
 		angle = other.w * (float)(180.0 / 3.14159265358979323846);
 	}
 	void Set(const TVector& _axis, float _angle) { axis = _axis; angle = _angle; } // stdmathtransform.h:231
 	void Set(const TRotation&);
-	void Set(const TQuat& quat) { TAxisAngle aa = MAxisAngFromQuat(quat); axis.Set(aa.x, aa.y, aa.z); angle = aa.w * (float)(180.0 / 3.14159265358979323846); } // FUNCTION: SHH 0x10583b60
-	void Set(const TMatrix3& matrix) { TQuat q = MQuatFromMatrix3(matrix); TAxisAngle aa = MAxisAngFromQuat(q); axis.Set(aa.x, aa.y, aa.z); angle = aa.w * (float)(180.0 / 3.14159265358979323846); } // stdmathtransform.h:234 // FUNCTION: SHH 0x1021bb40
+	void Set(const TQuat& quat) { TAxisAngle aa = MAxisAngFromQuat(quat); axis.Set(aa.x, aa.y, aa.z); angle = aa.w * (float)(180.0 / 3.14159265358979323846); } // FUNCTION: SHH 0x10583b60 // FUNCTION: SHH360 0x82576378
+	void Set(const TMatrix3& matrix) { TQuat q = MQuatFromMatrix3(matrix); TAxisAngle aa = MAxisAngFromQuat(q); axis.Set(aa.x, aa.y, aa.z); angle = aa.w * (float)(180.0 / 3.14159265358979323846); } // stdmathtransform.h:234 // FUNCTION: SHH 0x1021bb40 // FUNCTION: SHH360 0x823153b0
 }; // sizeof 0x20
 
 struct TRotator {
@@ -144,7 +144,7 @@ struct TRotator {
 	TRotator& operator+=(const TRotator&);
 	TRotator& operator-=(const TRotator&);
 	TRotator& operator*=(float);
-	TRotator Interpolate(TRotator& to, float t) const { return TRotator(m_pitch + (to.m_pitch - m_pitch) * t, m_yaw + (to.m_yaw - m_yaw) * t, m_roll + (to.m_roll - m_roll) * t); } // FUNCTION: SHH 0x10e0baa0
+	TRotator Interpolate(TRotator& to, float t) const { return TRotator(m_pitch + (to.m_pitch - m_pitch) * t, m_yaw + (to.m_yaw - m_yaw) * t, m_roll + (to.m_roll - m_roll) * t); } // FUNCTION: SHH 0x10e0baa0 // FUNCTION: SHH360 0x82b13598
 	TQuat ToQuat() const;
 	TVector ToVector(int pitchOrder, int yawOrder, int rollOrder) const;
 	TMatrix3 ToMatrix3(int pitchOrder, int yawOrder, int rollOrder) const;

@@ -35,7 +35,7 @@ const char* g_FadeTypeNameList[] =
 
 
 
-INSTANCE_IMPLEMENT(IAudio, IEntity) // FUNCTION: SHH 0x104b2fa0 // FUNCTION: SHH 0x104b2fb0 // FUNCTION: SHH 0x104b2fc0 // FUNCTION: SHH 0x104b2fd0 // FUNCTION: SHH 0x104b2fe0
+INSTANCE_IMPLEMENT(IAudio, IEntity) // FUNCTION: SHH 0x104b2fa0 // FUNCTION: SHH 0x104b2fb0 // FUNCTION: SHH 0x104b2fc0 // FUNCTION: SHH 0x104b2fd0 // FUNCTION: SHH 0x104b2fe0 // FUNCTION: SHH360 0x824ef8b0 // FUNCTION: SHH360 0x824ef8c0 // FUNCTION: SHH360 0x824ef8d0 // FUNCTION: SHH360 0x824ef8d8 // STUB: SHH360 0x824ef8e8
 
 
 
@@ -48,12 +48,12 @@ INSTANCE_IMPLEMENT(IAudio, IEntity) // FUNCTION: SHH 0x104b2fa0 // FUNCTION: SHH
 
 
 
-IAudio::IAudio() // FUNCTION: SHH 0x104b3020
+IAudio::IAudio() // FUNCTION: SHH 0x104b3020 // STUB: SHH360 0x824f0670
 	: m_triggerType(ATT_EVENT_TRIGGERED), m_bLastTriggerState(false), m_bDisabled(false), m_bSelected(false), m_bIsTriggered(false), m_fFadeInTime(0.0f), m_FadeInType(TSoundFadeCtrl::FT_EQUALPOWER), m_fFadeOutTime(0.0f), m_FadeOutType(TSoundFadeCtrl::FT_EQUALPOWER), m_fVolume(1.0f)
 {
 }
 
-IAudio::~IAudio() // FUNCTION: SHH 0x104b3160
+IAudio::~IAudio() // FUNCTION: SHH 0x104b3160 // STUB: SHH360 0x824f0898
 {
 	if (IAudioManager::GetSingleton()->IsRegistered(this))
 	{
@@ -61,7 +61,7 @@ IAudio::~IAudio() // FUNCTION: SHH 0x104b3160
 	}
 }
 
-bool IAudio::Init() // FUNCTION: SHH 0x104b3230
+bool IAudio::Init() // FUNCTION: SHH 0x104b3230 // STUB: SHH360 0x824f0bc0
 {
 
 	if (mSound.Init())
@@ -108,7 +108,7 @@ void IAudio::SlayEd_Init() // FUNCTION: SHH 0x104b33e0
 }
 
 
-void IAudio::Prop_Serialize() // FUNCTION: SHH 0x104b3420
+void IAudio::Prop_Serialize() // FUNCTION: SHH 0x104b3420 // STUB: SHH360 0x824f0ce0
 {
 	TScriptDef* pScriptDef = GetClassScriptDef();
 
@@ -129,7 +129,7 @@ void IAudio::Prop_Serialize() // FUNCTION: SHH 0x104b3420
 }
 
 
-void IAudio::Trigger() // FUNCTION: SHH 0x104b3590
+void IAudio::Trigger() // FUNCTION: SHH 0x104b3590 // STUB: SHH360 0x824ef920
 {
 	if (!m_bIsTriggered)
 	{
@@ -163,7 +163,7 @@ void IAudio::Trigger() // FUNCTION: SHH 0x104b3590
 }
 
 
-void IAudio::UnTrigger() // FUNCTION: SHH 0x104b3680
+void IAudio::UnTrigger() // FUNCTION: SHH 0x104b3680 // STUB: SHH360 0x824ef9e8
 {
 
 	if (m_bIsTriggered)
@@ -183,7 +183,7 @@ void IAudio::UnTrigger() // FUNCTION: SHH 0x104b3680
 		}
 	}
 }
-void IAudio::Ghost() // FUNCTION: SHH 0x104b3710
+void IAudio::Ghost() // FUNCTION: SHH 0x104b3710 // STUB: SHH360 0x824efa78
 {
 	IObject::Ghost();
 	m_bDisabled = true;
@@ -191,7 +191,7 @@ void IAudio::Ghost() // FUNCTION: SHH 0x104b3710
 
 
 
-void IAudio::UnGhost() // FUNCTION: SHH 0x104b3730
+void IAudio::UnGhost() // FUNCTION: SHH 0x104b3730 // STUB: SHH360 0x824efab0
 {
 	IObject::UnGhost();
 	m_bDisabled = false;
@@ -224,7 +224,7 @@ void IAudio::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: 
 
 
 
-void IAudio::UpdateTriggers(float fElapsed) // FUNCTION: SHH 0x104b39f0
+void IAudio::UpdateTriggers(float fElapsed) // FUNCTION: SHH 0x104b39f0 // STUB: SHH360 0x824f0028
 {
 	if (m_bIsTriggered && mSound.IsStopped())
 		UnTrigger();
@@ -268,7 +268,7 @@ void IAudio::UpdateTriggers(float fElapsed) // FUNCTION: SHH 0x104b39f0
 
 
 
-void IAudio::DisplayDebugInfo() // FUNCTION: SHH 0x104b3b40
+void IAudio::DisplayDebugInfo() // FUNCTION: SHH 0x104b3b40 // STUB: SHH360 0x824f02d8
 {
 	if (mSound.IsValid())
 	{
@@ -308,7 +308,7 @@ void IAudio::SlayEd_Link(IInstance* pInstance) // FUNCTION: SHH 0x104b3c20
 
 
 
-void IAudio::SetVolume(float fVolume) // FUNCTION: SHH 0x104b3d20
+void IAudio::SetVolume(float fVolume) // FUNCTION: SHH 0x104b3d20 // STUB: SHH360 0x824efaf8
 {
 	if (mSound.IsValid())
 	{
@@ -318,42 +318,42 @@ void IAudio::SetVolume(float fVolume) // FUNCTION: SHH 0x104b3d20
 
 
 
-// FUNCTION: SHH 0x104b4210 ??_EIAudio@@UAEPAXI@Z
-// FUNCTION: SHH 0x104b4df0 ?CreateInstance@?$TScriptDefTemplate@UIAudio@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x104b4f70 ?GetTypeInfo@?$TScriptDefTemplate@UIAudio@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x104b4fa0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAudio@@@@MAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x104b5140 ??_E?$TScriptDefTemplate@UIAudio@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x104b4210 ??_EIAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x824f0ab8
+// FUNCTION: SHH 0x104b4df0 ?CreateInstance@?$TScriptDefTemplate@UIAudio@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x824efb98
+// FUNCTION: SHH 0x104b4f70 ?GetTypeInfo@?$TScriptDefTemplate@UIAudio@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x824eff08
+// FUNCTION: SHH 0x104b4fa0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAudio@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x824f0918
+// FUNCTION: SHH 0x104b5140 ??_E?$TScriptDefTemplate@UIAudio@@@@UAEPAXI@Z // STUB: SHH360 0x824efc70
 
 struct IAudioBound;
 
 
-// FUNCTION: SHH 0x104b4250 ??0?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@QAE@XZ
+// FUNCTION: SHH 0x104b4250 ??0?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@QAE@XZ // FUNCTION: SHH360 0x824efcc0
 template TArray<IInstancePtr<IAudioBound> >::TArray();
-// FUNCTION: SHH 0x104b42d0 ??1?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@UAE@XZ
+// FUNCTION: SHH 0x104b42d0 ??1?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@UAE@XZ // FUNCTION: SHH360 0x824f0370
 template TArray<IInstancePtr<IAudioBound> >::~TArray();
-// FUNCTION: SHH 0x104b4400 ?OnHeapSwitch@?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@UAEXXZ
+// FUNCTION: SHH 0x104b4400 ?OnHeapSwitch@?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@UAEXXZ // FUNCTION: SHH360 0x824efd18
 template void TArray<IInstancePtr<IAudioBound> >::OnHeapSwitch();
-// FUNCTION: SHH 0x104b4440 ?OnHeapReset@?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@UAEXXZ
+// FUNCTION: SHH 0x104b4440 ?OnHeapReset@?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@UAEXXZ // FUNCTION: SHH360 0x824f03e8
 template void TArray<IInstancePtr<IAudioBound> >::OnHeapReset();
-// FUNCTION: SHH 0x104b46e0 ??1?$IInstancePtr@UIAudioBound@@@@QAE@XZ
+// FUNCTION: SHH 0x104b46e0 ??1?$IInstancePtr@UIAudioBound@@@@QAE@XZ // FUNCTION: SHH360 0x824efd98
 template IInstancePtr<IAudioBound>::~IInstancePtr();
-// FUNCTION: SHH 0x104b46f0 ??$rtti_cast@UIAudioBound@@@@YAPAUIAudioBound@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x104b46f0 ??$rtti_cast@UIAudioBound@@@@YAPAUIAudioBound@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x824eff50
 template IAudioBound* rtti_cast<IAudioBound>(TRTTI*);
-// FUNCTION: SHH 0x104b47a0 ?At@?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@QAEAAU?$IInstancePtr@UIAudioBound@@@@H@Z
+// FUNCTION: SHH 0x104b47a0 ?At@?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@QAEAAU?$IInstancePtr@UIAudioBound@@@@H@Z // FUNCTION: SHH360 0x824efdd0
 template IInstancePtr<IAudioBound>& TArray<IInstancePtr<IAudioBound> >::At(int);
-// FUNCTION: SHH 0x104b4890 ?Expand@?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@AAEXH@Z
+// FUNCTION: SHH 0x104b4890 ?Expand@?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@AAEXH@Z // STUB: SHH360 0x824f0a10
 template void TArray<IInstancePtr<IAudioBound> >::Expand(int);
-// FUNCTION: SHH 0x104b4be0 ?Allocate@?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@CAPAU?$IInstancePtr@UIAudioBound@@@@H@Z
+// FUNCTION: SHH 0x104b4be0 ?Allocate@?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@CAPAU?$IInstancePtr@UIAudioBound@@@@H@Z // FUNCTION: SHH360 0x824efe70
 template IInstancePtr<IAudioBound>* TArray<IInstancePtr<IAudioBound> >::Allocate(int);
-// FUNCTION: SHH 0x104b4c30 ?Erase@?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@QAEXPAU?$IInstancePtr@UIAudioBound@@@@0@Z
+// FUNCTION: SHH 0x104b4c30 ?Erase@?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@QAEXPAU?$IInstancePtr@UIAudioBound@@@@0@Z // FUNCTION: SHH360 0x824f0200
 template void TArray<IInstancePtr<IAudioBound> >::Erase(IInstancePtr<IAudioBound>*, IInstancePtr<IAudioBound>*);
-// FUNCTION: SHH 0x104b4760 ??_E?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x104b4760 ??_E?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824f0450
 
-// FUNCTION: SHH 0x104b4540 ?Add@?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@QAEHABU?$IInstancePtr@UIAudioBound@@@@@Z
+// FUNCTION: SHH 0x104b4540 ?Add@?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@QAEHABU?$IInstancePtr@UIAudioBound@@@@@Z // FUNCTION: SHH360 0x824f0b08
 template int TArray<IInstancePtr<IAudioBound> >::Add(IInstancePtr<IAudioBound> const&);
-// FUNCTION: SHH 0x104b4930 ?MoveToNewBuffer@?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@AAEXXZ
+// FUNCTION: SHH 0x104b4930 ?MoveToNewBuffer@?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@AAEXXZ // FUNCTION: SHH360 0x824f04a0
 template void TArray<IInstancePtr<IAudioBound> >::MoveToNewBuffer();
-// FUNCTION: SHH 0x104b4a10 ?SetAllocLength@?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@QAEXH@Z
+// FUNCTION: SHH 0x104b4a10 ?SetAllocLength@?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@QAEXH@Z // FUNCTION: SHH360 0x824f0538
 template void TArray<IInstancePtr<IAudioBound> >::SetAllocLength(int);
-// FUNCTION: SHH 0x104b4d50 ??$Move@PAU?$IInstancePtr@UIAudioBound@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UIAudioBound@@@@00@Z
+// FUNCTION: SHH 0x104b4d50 ??$Move@PAU?$IInstancePtr@UIAudioBound@@@@PAU1@@opt@@YAXPAU?$IInstancePtr@UIAudioBound@@@@00@Z // FUNCTION: SHH360 0x824f02a8
 template void opt::Move<IInstancePtr<IAudioBound>*, IInstancePtr<IAudioBound>*>(IInstancePtr<IAudioBound>*, IInstancePtr<IAudioBound>*, IInstancePtr<IAudioBound>*);

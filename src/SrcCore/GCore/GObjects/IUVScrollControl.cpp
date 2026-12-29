@@ -8,7 +8,7 @@
 #include "GO.h"
 // include: c:\slayer\PC
 #include "../../GMesh/GMMesh.h"
-INSTANCE_IMPLEMENT(IUVScrollControl, IEntity) // FUNCTION: SHH 0x102b8830 // FUNCTION: SHH 0x102b8840 // FUNCTION: SHH 0x102b8850 // FUNCTION: SHH 0x102b8860 // FUNCTION: SHH 0x102b8870
+INSTANCE_IMPLEMENT(IUVScrollControl, IEntity) // FUNCTION: SHH 0x102b8830 // FUNCTION: SHH 0x102b8840 // FUNCTION: SHH 0x102b8850 // FUNCTION: SHH 0x102b8860 // FUNCTION: SHH 0x102b8870 // FUNCTION: SHH360 0x823964d0 // FUNCTION: SHH360 0x823964e0 // FUNCTION: SHH360 0x823964f0 // FUNCTION: SHH360 0x823964f8 // STUB: SHH360 0x82396508
 #include "TCinematic.h"
 #include "TCinematics.h"
 // flags: /D RND_EXTERNAL
@@ -21,7 +21,7 @@ INSTANCE_IMPLEMENT(IUVScrollControl, IEntity) // FUNCTION: SHH 0x102b8830 // FUN
 #include "../../../Slayer/Engine/eGraphics/Scene/RndWorld.h"
 #include "../../../Slayer/Engine/eGraphics/Scene/RndSector.h"
 static inline TEInterface* Interface_GetGameInterface() { return IStandard->base.pIF; }
-IUVScrollControl::IUVScrollControl() // FUNCTION: SHH 0x102b88b0
+IUVScrollControl::IUVScrollControl() // FUNCTION: SHH 0x102b88b0 // FUNCTION: SHH360 0x8239a0d8
 {
 	m_Timer = 0.0f;
 }
@@ -29,7 +29,7 @@ IUVScrollControl::IUVScrollControl() // FUNCTION: SHH 0x102b88b0
 
 
 
-IUVScrollControl::~IUVScrollControl() // FUNCTION: SHH 0x102b8920
+IUVScrollControl::~IUVScrollControl() // FUNCTION: SHH 0x102b8920 // FUNCTION: SHH360 0x8239a278
 {
 }
 
@@ -90,7 +90,7 @@ const char* IUVScrollControl::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x102b
 
 
 
-void IUVScrollControl::Prop_Serialize() // FUNCTION: SHH 0x102b8d30
+void IUVScrollControl::Prop_Serialize() // FUNCTION: SHH 0x102b8d30 // FUNCTION: SHH360 0x8239b148
 {
 	IEntity::Prop_Serialize();
 
@@ -101,7 +101,7 @@ void IUVScrollControl::Prop_Serialize() // FUNCTION: SHH 0x102b8d30
 
 
 
-bool IUVScrollControl::Init() // FUNCTION: SHH 0x102b8da0
+bool IUVScrollControl::Init() // FUNCTION: SHH 0x102b8da0 // FUNCTION: SHH360 0x82396548
 {
 	return true;
 }
@@ -177,7 +177,7 @@ static void InitScrollMesh(TUVScrollMesh* mesh) // FUNCTION: SHH 0x102b8e00 stat
 	}
 }
 
-void IUVScrollControl::InitInLevel() // FUNCTION: SHH 0x102b8db0
+void IUVScrollControl::InitInLevel() // FUNCTION: SHH 0x102b8db0 // FUNCTION: SHH360 0x82399238
 {
 	for (int i = 0; i < m_dUVScrollMesh.Length(); ++i)
 		InitScrollMesh(&m_dUVScrollMesh.At(i));
@@ -202,7 +202,7 @@ void IUVScrollControl::InitInLevel() // FUNCTION: SHH 0x102b8db0
 
 
 
-void IUVScrollControl::Tick(const TGTickParams& params) // FUNCTION: SHH 0x102b93a0
+void IUVScrollControl::Tick(const TGTickParams& params) // FUNCTION: SHH 0x102b93a0 // FUNCTION: SHH360 0x82398360
 {
 	if (m_pCinematics)
 	{
@@ -238,7 +238,7 @@ void IUVScrollControl::Tick(const TGTickParams& params) // FUNCTION: SHH 0x102b9
 	}
 }
 
-void IUVScrollControl::ControlTexture(TUVScrollMesh& UVScrollMesh, int TextureIndex, TCineList& PositionList, TCineList& RotationList, TCineList& ScaleList) // FUNCTION: SHH 0x102b9590
+void IUVScrollControl::ControlTexture(TUVScrollMesh& UVScrollMesh, int TextureIndex, TCineList& PositionList, TCineList& RotationList, TCineList& ScaleList) // FUNCTION: SHH 0x102b9590 // FUNCTION: SHH360 0x82397ea8
 {
 	bool bModified = false;
 	TVector2& center = UVScrollMesh.m_CenterPoint;
@@ -301,7 +301,7 @@ void IUVScrollControl::ControlTexture(TUVScrollMesh& UVScrollMesh, int TextureIn
 
 
 
-void IUVScrollControl::Trigger() // FUNCTION: SHH 0x102b98b0
+void IUVScrollControl::Trigger() // FUNCTION: SHH 0x102b98b0 // FUNCTION: SHH360 0x823980d0
 {
 	StartScroll();
 }
@@ -310,7 +310,7 @@ void IUVScrollControl::Trigger() // FUNCTION: SHH 0x102b98b0
 
 
 
-void IUVScrollControl::UnTrigger() // FUNCTION: SHH 0x102b98d0
+void IUVScrollControl::UnTrigger() // FUNCTION: SHH 0x102b98d0 // FUNCTION: SHH360 0x823980d8
 {
 	EndScroll();
 }
@@ -319,7 +319,7 @@ void IUVScrollControl::UnTrigger() // FUNCTION: SHH 0x102b98d0
 
 
 
-bool IUVScrollControl::Cine_IsEventTypeSupported(int nType) // FUNCTION: SHH 0x102b98f0 // The original-unit byte and referent check is pending.
+bool IUVScrollControl::Cine_IsEventTypeSupported(int nType) // FUNCTION: SHH 0x102b98f0 // The original-unit byte and referent check is pending. // FUNCTION: SHH360 0x82396550
 {
 	switch (nType)
 	{
@@ -348,7 +348,7 @@ bool IUVScrollControl::Cine_IsEventTypeSupported(int nType) // FUNCTION: SHH 0x1
 
 
 
-void IUVScrollControl::StartScroll() // FUNCTION: SHH 0x102b9930
+void IUVScrollControl::StartScroll() // FUNCTION: SHH 0x102b9930 // FUNCTION: SHH360 0x823977a8
 {
 	SetManagerFlags(managerFlags | MANAGERFLAG_UNK8);
 
@@ -367,7 +367,7 @@ void IUVScrollControl::StartScroll() // FUNCTION: SHH 0x102b9930
 
 
 
-void IUVScrollControl::EndScroll() // FUNCTION: SHH 0x102b9a50 // The revised loop needs comparison in the original unit.
+void IUVScrollControl::EndScroll() // FUNCTION: SHH 0x102b9a50 // The revised loop needs comparison in the original unit. // FUNCTION: SHH360 0x823978f8
 {
 	SetManagerFlags(managerFlags & ~MANAGERFLAG_UNK8);
 
@@ -383,7 +383,7 @@ void IUVScrollControl::EndScroll() // FUNCTION: SHH 0x102b9a50 // The revised lo
 
 
 
-void IUVScrollControl::ProcessEvents(TCineList& List, TMatrix3& Matrix, void (*ProcessEventFunction)(float, TCine_Event*, TCine_Event*, TMatrix3&)) // FUNCTION: SHH 0x102b9ac0
+void IUVScrollControl::ProcessEvents(TCineList& List, TMatrix3& Matrix, void (*ProcessEventFunction)(float, TCine_Event*, TCine_Event*, TMatrix3&)) // FUNCTION: SHH 0x102b9ac0 // STUB: SHH360 0x823979b8
 {
 	TCineList::TEventIterator i = List.Begin();
 	TCineList::TEventIterator iEnd;
@@ -425,7 +425,7 @@ void IUVScrollControl::ProcessEvents(TCineList& List, TMatrix3& Matrix, void (*P
 
 
 
-void IUVScrollControl::ProcessPositionEvent(float Scale, TCine_Event* pPrevEvent, TCine_Event* pEvent, TMatrix3& Matrix) // FUNCTION: SHH 0x102b9cf0
+void IUVScrollControl::ProcessPositionEvent(float Scale, TCine_Event* pPrevEvent, TCine_Event* pEvent, TMatrix3& Matrix) // FUNCTION: SHH 0x102b9cf0 // STUB: SHH360 0x82397078
 {
 	ASSERT( ( cineDiffusePosition == pEvent->GetEventType() ) || ( cineSpecularPosition == pEvent->GetEventType() ) || ( cineNormalPosition == pEvent->GetEventType() ) || ( cineAlphaPosition == pEvent->GetEventType() ) );
 	ASSERT( pEvent->IsTypeOf( GETID( TCine_ScrollingTexturePosition ) ) );
@@ -442,7 +442,7 @@ void IUVScrollControl::ProcessPositionEvent(float Scale, TCine_Event* pPrevEvent
 
 
 
-void IUVScrollControl::ProcessRotationEvent(float Scale, TCine_Event* pPrevEvent, TCine_Event* pEvent, TMatrix3& Matrix) // FUNCTION: SHH 0x102b9ec0
+void IUVScrollControl::ProcessRotationEvent(float Scale, TCine_Event* pPrevEvent, TCine_Event* pEvent, TMatrix3& Matrix) // FUNCTION: SHH 0x102b9ec0 // STUB: SHH360 0x823971f8
 {
 	ASSERT( ( cineDiffuseRotation == pEvent->GetEventType() ) || ( cineSpecularRotation == pEvent->GetEventType() ) || ( cineNormalRotation == pEvent->GetEventType() ) || ( cineAlphaRotation == pEvent->GetEventType() ) );
 	ASSERT( pEvent->IsTypeOf( GETID( TCine_ScrollingTextureRotation ) ) );
@@ -472,7 +472,7 @@ void IUVScrollControl::ProcessRotationEvent(float Scale, TCine_Event* pPrevEvent
 
 
 
-void IUVScrollControl::ProcessScaleEvent(float Scale, TCine_Event* pPrevEvent, TCine_Event* pEvent, TMatrix3& Matrix) // FUNCTION: SHH 0x102ba120
+void IUVScrollControl::ProcessScaleEvent(float Scale, TCine_Event* pPrevEvent, TCine_Event* pEvent, TMatrix3& Matrix) // FUNCTION: SHH 0x102ba120 // STUB: SHH360 0x823973b0
 {
 	ASSERT( ( cineDiffuseScale == pEvent->GetEventType() ) || ( cineSpecularScale == pEvent->GetEventType() ) || ( cineNormalScale == pEvent->GetEventType() ) || ( cineAlphaScale == pEvent->GetEventType() ) );
 	ASSERT( pEvent->IsTypeOf( GETID( TCine_ScrollingTextureScale ) ) );
@@ -509,7 +509,7 @@ void IUVScrollControl::ProcessScaleEvent(float Scale, TCine_Event* pPrevEvent, T
 
 
 
-TUVScrollMesh::TUVScrollMesh() : m_pObject(0), m_CenterPoint(0.5f, 0.5f) // FUNCTION: SHH 0x102ba380
+TUVScrollMesh::TUVScrollMesh() : m_pObject(0), m_CenterPoint(0.5f, 0.5f) // FUNCTION: SHH 0x102ba380 // FUNCTION: SHH360 0x82399ca0
 {
 	m_IsScrolling = false;
 	if (TGO::RunningEditor())
@@ -519,7 +519,7 @@ TUVScrollMesh::TUVScrollMesh() : m_pObject(0), m_CenterPoint(0.5f, 0.5f) // FUNC
 }
 
 
-void TUVScrollMesh::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x102ba480
+void TUVScrollMesh::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x102ba480 // FUNCTION: SHH360 0x82399da0
 {
 
 
@@ -545,23 +545,23 @@ void TUVScrollMesh::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10
 	}
 }
 
-// FUNCTION: SHH 0x102bb310 ??0?$TArray@PAUTRndMeshStatic@@@@QAE@XZ
-// FUNCTION: SHH 0x102bb390 ??1?$TArray@PAUTRndMeshStatic@@@@UAE@XZ
-// FUNCTION: SHH 0x102bb480 ?OnHeapSwitch@?$TArray@PAUTRndMeshStatic@@@@UAEXXZ
-// FUNCTION: SHH 0x102bb4c0 ?OnHeapReset@?$TArray@PAUTRndMeshStatic@@@@UAEXXZ
-// FUNCTION: SHH 0x102bb580 ?SetLength@?$TArray@PAUTRndMeshStatic@@@@QAEXHABQAUTRndMeshStatic@@@Z
-// FUNCTION: SHH 0x102bb980 ??_G?$TArray@PAUTRndMeshStatic@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x102bba00 ?At@?$TArray@PAUTRndMeshStatic@@@@QAEAAPAUTRndMeshStatic@@H@Z
-// FUNCTION: SHH 0x102bbaf0 ?Erase@?$TArray@PAUTRndMeshStatic@@@@QAEXPAPAUTRndMeshStatic@@0@Z
-// FUNCTION: SHH 0x102bbbd0 ?Expand@?$TArray@PAUTRndMeshStatic@@@@AAEXH@Z
-// FUNCTION: SHH 0x102bbdc0 ?At@?$TArray@PAUTCinematic@@@@QAEAAPAUTCinematic@@H@Z
-// FUNCTION: SHH 0x102bcfc0 ?SetAllocLength@?$TArray@PAUTRndMeshStatic@@@@QAEXH@Z
-// FUNCTION: SHH 0x102bd710 ??0?$TArray@PAUTRndMeshStatic@@@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x102bd7e0 ?Reset@?$TArray@PAUTRndMeshStatic@@@@QAEXXZ
-// FUNCTION: SHH 0x102bd920 ?Add@?$TArray@PAUTRndMeshStatic@@@@QAEHABQAUTRndMeshStatic@@@Z
-// FUNCTION: SHH 0x102bda80 ?Allocate@?$TArray@PAUTRndMeshStatic@@@@CAPAPAUTRndMeshStatic@@H@Z
-// FUNCTION: SHH 0x102bdce0 ?MoveToNewBuffer@?$TArray@PAUTRndMeshStatic@@@@AAEXXZ
-// FUNCTION: SHH 0x102bdd90 ??$Add@PBQAUTRndMeshStatic@@@?$TArray@PAUTRndMeshStatic@@@@QAEXPBQAUTRndMeshStatic@@0@Z
+// FUNCTION: SHH 0x102bb310 ??0?$TArray@PAUTRndMeshStatic@@@@QAE@XZ // FUNCTION: SHH360 0x82396750
+// FUNCTION: SHH 0x102bb390 ??1?$TArray@PAUTRndMeshStatic@@@@UAE@XZ // FUNCTION: SHH360 0x82397ba0
+// FUNCTION: SHH 0x102bb480 ?OnHeapSwitch@?$TArray@PAUTRndMeshStatic@@@@UAEXXZ // FUNCTION: SHH360 0x823967a8
+// FUNCTION: SHH 0x102bb4c0 ?OnHeapReset@?$TArray@PAUTRndMeshStatic@@@@UAEXXZ // FUNCTION: SHH360 0x82397c18
+// FUNCTION: SHH 0x102bb580 ?SetLength@?$TArray@PAUTRndMeshStatic@@@@QAEXHABQAUTRndMeshStatic@@@Z // FUNCTION: SHH360 0x82398538
+// FUNCTION: SHH 0x102bb980 ??_G?$TArray@PAUTRndMeshStatic@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82397c80
+// FUNCTION: SHH 0x102bba00 ?At@?$TArray@PAUTRndMeshStatic@@@@QAEAAPAUTRndMeshStatic@@H@Z // FUNCTION: SHH360 0x82396880
+// FUNCTION: SHH 0x102bbaf0 ?Erase@?$TArray@PAUTRndMeshStatic@@@@QAEXPAPAUTRndMeshStatic@@0@Z // FUNCTION: SHH360 0x82397cd0
+// FUNCTION: SHH 0x102bbbd0 ?Expand@?$TArray@PAUTRndMeshStatic@@@@AAEXH@Z // STUB: SHH360 0x823980e0
+// FUNCTION: SHH 0x102bbdc0 ?At@?$TArray@PAUTCinematic@@@@QAEAAPAUTCinematic@@H@Z // FUNCTION: SHH360 0x823969b0
+// FUNCTION: SHH 0x102bcfc0 ?SetAllocLength@?$TArray@PAUTRndMeshStatic@@@@QAEXH@Z // FUNCTION: SHH360 0x82397d78
+// FUNCTION: SHH 0x102bd710 ??0?$TArray@PAUTRndMeshStatic@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x823997e0
+// FUNCTION: SHH 0x102bd7e0 ?Reset@?$TArray@PAUTRndMeshStatic@@@@QAEXXZ // FUNCTION: SHH360 0x82397668
+// FUNCTION: SHH 0x102bd920 ?Add@?$TArray@PAUTRndMeshStatic@@@@QAEHABQAUTRndMeshStatic@@@Z // FUNCTION: SHH360 0x82398240
+// FUNCTION: SHH 0x102bda80 ?Allocate@?$TArray@PAUTRndMeshStatic@@@@CAPAPAUTRndMeshStatic@@H@Z // FUNCTION: SHH360 0x82396af8
+// FUNCTION: SHH 0x102bdce0 ?MoveToNewBuffer@?$TArray@PAUTRndMeshStatic@@@@AAEXXZ // FUNCTION: SHH360 0x82397718
+// FUNCTION: SHH 0x102bdd90 ??$Add@PBQAUTRndMeshStatic@@@?$TArray@PAUTRndMeshStatic@@@@QAEXPBQAUTRndMeshStatic@@0@Z // FUNCTION: SHH360 0x82398320
 
 template TArray<TRndMeshStatic*>::TArray();
 template TArray<TRndMeshStatic*>::~TArray();
@@ -579,109 +579,109 @@ template int TArray<TRndMeshStatic*>::Add(TRndMeshStatic* const&);
 template TRndMeshStatic** TArray<TRndMeshStatic*>::Allocate(int);
 template void TArray<TRndMeshStatic*>::MoveToNewBuffer();
 template void TArray<TRndMeshStatic*>::Add<TRndMeshStatic* const*>(TRndMeshStatic* const*, TRndMeshStatic* const*);
-// FUNCTION: SHH 0x102bb680 ??0?$TArray@UTUVScrollMesh@@@@QAE@XZ
+// FUNCTION: SHH 0x102bb680 ??0?$TArray@UTUVScrollMesh@@@@QAE@XZ // FUNCTION: SHH360 0x823967d0
 template TArray<TUVScrollMesh>::TArray();
-// FUNCTION: SHH 0x102bb700 ??1?$TArray@UTUVScrollMesh@@@@UAE@XZ
+// FUNCTION: SHH 0x102bb700 ??1?$TArray@UTUVScrollMesh@@@@UAE@XZ // FUNCTION: SHH360 0x82399ee0
 template TArray<TUVScrollMesh>::~TArray();
-// FUNCTION: SHH 0x102bb800 ?OnHeapSwitch@?$TArray@UTUVScrollMesh@@@@UAEXXZ
+// FUNCTION: SHH 0x102bb800 ?OnHeapSwitch@?$TArray@UTUVScrollMesh@@@@UAEXXZ // FUNCTION: SHH360 0x82396828
 template void TArray<TUVScrollMesh>::OnHeapSwitch();
-// FUNCTION: SHH 0x102bb840 ?OnHeapReset@?$TArray@UTUVScrollMesh@@@@UAEXXZ
+// FUNCTION: SHH 0x102bb840 ?OnHeapReset@?$TArray@UTUVScrollMesh@@@@UAEXXZ // FUNCTION: SHH360 0x82399f80
 template void TArray<TUVScrollMesh>::OnHeapReset();
-// FUNCTION: SHH 0x102bbc70 ?At@?$TArray@UTUVScrollMesh@@@@QAEAAUTUVScrollMesh@@H@Z
+// FUNCTION: SHH 0x102bbc70 ?At@?$TArray@UTUVScrollMesh@@@@QAEAAUTUVScrollMesh@@H@Z // FUNCTION: SHH360 0x82396928
 template TUVScrollMesh& TArray<TUVScrollMesh>::At(int);
-// FUNCTION: SHH 0x102bbd60 ??$Destroy@PAUTUVScrollMesh@@@opt@@YAXPAUTUVScrollMesh@@0@Z
+// FUNCTION: SHH 0x102bbd60 ??$Destroy@PAUTUVScrollMesh@@@opt@@YAXPAUTUVScrollMesh@@0@Z // FUNCTION: SHH360 0x823992e8
 template void opt::Destroy<TUVScrollMesh*>(TUVScrollMesh*, TUVScrollMesh*);
-// FUNCTION: SHH 0x102bd170 ?SetLength@?$TArray@UTUVScrollMesh@@@@QAEXHABUTUVScrollMesh@@@Z
+// FUNCTION: SHH 0x102bd170 ?SetLength@?$TArray@UTUVScrollMesh@@@@QAEXHABUTUVScrollMesh@@@Z // FUNCTION: SHH360 0x8239abf0
 template void TArray<TUVScrollMesh>::SetLength(int, TUVScrollMesh const&);
-// FUNCTION: SHH 0x102bd2b0 ?Add@?$TArray@UTUVScrollMesh@@@@QAEHABUTUVScrollMesh@@@Z
+// FUNCTION: SHH 0x102bd2b0 ?Add@?$TArray@UTUVScrollMesh@@@@QAEHABUTUVScrollMesh@@@Z // FUNCTION: SHH360 0x8239ac98
 template int TArray<TUVScrollMesh>::Add(TUVScrollMesh const&);
-// FUNCTION: SHH 0x102bd510 ?Remove@?$TArray@UTUVScrollMesh@@@@QAE_NH@Z
+// FUNCTION: SHH 0x102bd510 ?Remove@?$TArray@UTUVScrollMesh@@@@QAE_NH@Z // FUNCTION: SHH360 0x8239a748
 template bool TArray<TUVScrollMesh>::Remove(int);
-// FUNCTION: SHH 0x102bdad0 ?Erase@?$TArray@UTUVScrollMesh@@@@QAEXPAUTUVScrollMesh@@0@Z
+// FUNCTION: SHH 0x102bdad0 ?Erase@?$TArray@UTUVScrollMesh@@@@QAEXPAUTUVScrollMesh@@0@Z // FUNCTION: SHH360 0x8239a5c0
 template void TArray<TUVScrollMesh>::Erase(TUVScrollMesh*, TUVScrollMesh*);
-// FUNCTION: SHH 0x102bdbc0 ?Expand@?$TArray@UTUVScrollMesh@@@@AAEXH@Z
+// FUNCTION: SHH 0x102bdbc0 ?Expand@?$TArray@UTUVScrollMesh@@@@AAEXH@Z // STUB: SHH360 0x8239ab48
 template void TArray<TUVScrollMesh>::Expand(int);
-// FUNCTION: SHH 0x102bdc60 ?MoveToNewBuffer@?$TArray@UTUVScrollMesh@@@@AAEXXZ
+// FUNCTION: SHH 0x102bdc60 ?MoveToNewBuffer@?$TArray@UTUVScrollMesh@@@@AAEXXZ // FUNCTION: SHH360 0x8239a9a0
 template void TArray<TUVScrollMesh>::MoveToNewBuffer();
-// FUNCTION: SHH 0x102bddd0 ?SetAllocLength@?$TArray@UTUVScrollMesh@@@@QAEXH@Z
+// FUNCTION: SHH 0x102bddd0 ?SetAllocLength@?$TArray@UTUVScrollMesh@@@@QAEXH@Z // FUNCTION: SHH360 0x8239aa30
 template void TArray<TUVScrollMesh>::SetAllocLength(int);
-// FUNCTION: SHH 0x102bdf40 ?Allocate@?$TArray@UTUVScrollMesh@@@@CAPAUTUVScrollMesh@@H@Z
+// FUNCTION: SHH 0x102bdf40 ?Allocate@?$TArray@UTUVScrollMesh@@@@CAPAUTUVScrollMesh@@H@Z // FUNCTION: SHH360 0x82396b78
 template TUVScrollMesh* TArray<TUVScrollMesh>::Allocate(int);
-// FUNCTION: SHH 0x102bb9c0 ??_G?$TArray@UTUVScrollMesh@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x102bd890 ?Add@?$TArray@PAUTRndMeshStatic@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x102bb9c0 ??_G?$TArray@UTUVScrollMesh@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8239a010
+// FUNCTION: SHH 0x102bd890 ?Add@?$TArray@PAUTRndMeshStatic@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82398b60
 template void TArray<TRndMeshStatic*>::Add(TArray<TRndMeshStatic*> const&);
-// FUNCTION: SHH 0x102bcee0 ??4?$TArray@PAUTRndMeshStatic@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x102bcee0 ??4?$TArray@PAUTRndMeshStatic@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82399750
 template TArray<TRndMeshStatic*>& TArray<TRndMeshStatic*>::operator=(TArray<TRndMeshStatic*> const&);
 
-// FUNCTION: SHH 0x102bc1d0 ??1?$TProperty_GroupList@UTUVScrollMesh@@@@UAE@XZ
+// FUNCTION: SHH 0x102bc1d0 ??1?$TProperty_GroupList@UTUVScrollMesh@@@@UAE@XZ // FUNCTION: SHH360 0x82399318
 template TProperty_GroupList<TUVScrollMesh>::~TProperty_GroupList();
-// FUNCTION: SHH 0x102bc280 ?GetTypeInfo@?$TProperty_GroupList@UTUVScrollMesh@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x102bc280 ?GetTypeInfo@?$TProperty_GroupList@UTUVScrollMesh@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82399558
 template TTypeInfoPrim TProperty_GroupList<TUVScrollMesh>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x102bc2b0 ?IsTypeOf@?$TProperty_GroupList@UTUVScrollMesh@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x102bc2b0 ?IsTypeOf@?$TProperty_GroupList@UTUVScrollMesh@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82399590
 template bool TProperty_GroupList<TUVScrollMesh>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x102bc330 ?GetParentTypeInfo@?$TProperty_GroupList@UTUVScrollMesh@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x102bc330 ?GetParentTypeInfo@?$TProperty_GroupList@UTUVScrollMesh@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82399520
 template TTypeInfoPrim TProperty_GroupList<TUVScrollMesh>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x102bc360 ?GetTypeName@?$TProperty_GroupList@UTUVScrollMesh@@@@UAEPBDXZ
+// FUNCTION: SHH 0x102bc360 ?GetTypeName@?$TProperty_GroupList@UTUVScrollMesh@@@@UAEPBDXZ // FUNCTION: SHH360 0x823993b0
 template char const* TProperty_GroupList<TUVScrollMesh>::GetTypeName();
-// FUNCTION: SHH 0x102bc380 ?NewProperty@?$TProperty_GroupList@UTUVScrollMesh@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x102bc380 ?NewProperty@?$TProperty_GroupList@UTUVScrollMesh@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82399620
 template TProperty* TProperty_GroupList<TUVScrollMesh>::NewProperty()const ;
-// FUNCTION: SHH 0x102bc460 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTUVScrollMesh@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x102bc460 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTUVScrollMesh@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x823993c0
 template void* TProperty_GroupList<TUVScrollMesh>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x102bc490 ?GetValue@?$TProperty_GroupList@UTUVScrollMesh@@@@UBEPAUTUVScrollMesh@@QAXF@Z
+// FUNCTION: SHH 0x102bc490 ?GetValue@?$TProperty_GroupList@UTUVScrollMesh@@@@UBEPAUTUVScrollMesh@@QAXF@Z // FUNCTION: SHH360 0x823993d0
 template TUVScrollMesh* TProperty_GroupList<TUVScrollMesh>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x102bc530 ?SetValue@?$TProperty_GroupList@UTUVScrollMesh@@@@UAEXPAXABQAUTUVScrollMesh@@F@Z
+// FUNCTION: SHH 0x102bc530 ?SetValue@?$TProperty_GroupList@UTUVScrollMesh@@@@UAEXPAXABQAUTUVScrollMesh@@F@Z // FUNCTION: SHH360 0x8239a6a8
 template void TProperty_GroupList<TUVScrollMesh>::SetValue(void*, TUVScrollMesh* const&, short);
-// FUNCTION: SHH 0x102bc660 ?SerializeList@?$TProperty_GroupList@UTUVScrollMesh@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x102bc660 ?SerializeList@?$TProperty_GroupList@UTUVScrollMesh@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x8239af98
 template void TProperty_GroupList<TUVScrollMesh>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x102bc7c0 ?SerializeItem@?$TProperty_GroupList@UTUVScrollMesh@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x102bc7c0 ?SerializeItem@?$TProperty_GroupList@UTUVScrollMesh@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82399468
 template void TProperty_GroupList<TUVScrollMesh>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x102bc820 ?ConstrainItem@?$TProperty_GroupList@UTUVScrollMesh@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x102bc820 ?ConstrainItem@?$TProperty_GroupList@UTUVScrollMesh@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x823994d8
 template void TProperty_GroupList<TUVScrollMesh>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x102bc860 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x102bc860 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x8239a060
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<TUVScrollMesh>, TUVScrollMesh, TProperty_GroupInterface, TUVScrollMesh*>::NewProperty()const ;
-// FUNCTION: SHH 0x102bc910 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x102bc910 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z // FUNCTION: SHH360 0x8239b0a8
 template int TPropertyTemplateBase<TProperty_GroupList<TUVScrollMesh>, TUVScrollMesh, TProperty_GroupInterface, TUVScrollMesh*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x102bca00 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x102bca00 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z // FUNCTION: SHH360 0x8239a8c0
 template void TPropertyTemplateBase<TProperty_GroupList<TUVScrollMesh>, TUVScrollMesh, TProperty_GroupInterface, TUVScrollMesh*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x102bca40 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z
+// FUNCTION: SHH 0x102bca40 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z // FUNCTION: SHH360 0x82398678
 template int TPropertyTemplateBase<TProperty_GroupList<TUVScrollMesh>, TUVScrollMesh, TProperty_GroupInterface, TUVScrollMesh*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x102bca80 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x102bca80 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x823986a8
 template void TPropertyTemplateBase<TProperty_GroupList<TUVScrollMesh>, TUVScrollMesh, TProperty_GroupInterface, TUVScrollMesh*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x102bcae0 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x102bcae0 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82398708
 template void TPropertyTemplateBase<TProperty_GroupList<TUVScrollMesh>, TUVScrollMesh, TProperty_GroupInterface, TUVScrollMesh*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x102bcb60 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x102bcb60 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82398740
 template void TPropertyTemplateBase<TProperty_GroupList<TUVScrollMesh>, TUVScrollMesh, TProperty_GroupInterface, TUVScrollMesh*>::Constrain(void*, short);
-// FUNCTION: SHH 0x102bcc10 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTUVScrollMesh@@@@QAX@Z
+// FUNCTION: SHH 0x102bcc10 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTUVScrollMesh@@@@QAX@Z // STUB: SHH360 0x823987e0
 template TArray<TUVScrollMesh>& TPropertyTemplateBase<TProperty_GroupList<TUVScrollMesh>, TUVScrollMesh, TProperty_GroupInterface, TUVScrollMesh*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x102bcc70 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTUVScrollMesh@@QAXF@Z
+// FUNCTION: SHH 0x102bcc70 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTUVScrollMesh@@QAXF@Z // STUB: SHH360 0x82398860
 template TUVScrollMesh& TPropertyTemplateBase<TProperty_GroupList<TUVScrollMesh>, TUVScrollMesh, TProperty_GroupInterface, TUVScrollMesh*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x102bcd30 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x102bcd30 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82398988
 template bool TPropertyTemplateBase<TProperty_GroupList<TUVScrollMesh>, TUVScrollMesh, TProperty_GroupInterface, TUVScrollMesh*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x102bcdb0 ??_G?$TProperty_GroupList@UTUVScrollMesh@@@@UAEPAXI@Z // The original-unit byte and referent check is pending.
-// FUNCTION: SHH 0x102bcea0 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // The original-unit byte and referent check is pending.
-// FUNCTION: SHH 0x102bd580 ??$rtti_cast@U?$TProperty_GroupList@UTUVScrollMesh@@@@@@YAPAU?$TProperty_GroupList@UTUVScrollMesh@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x102bcdb0 ??_G?$TProperty_GroupList@UTUVScrollMesh@@@@UAEPAXI@Z // The original-unit byte and referent check is pending. // FUNCTION: SHH360 0x82399690
+// FUNCTION: SHH 0x102bcea0 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTUVScrollMesh@@@@UTUVScrollMesh@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // The original-unit byte and referent check is pending. // FUNCTION: SHH360 0x82398a38
+// FUNCTION: SHH 0x102bd580 ??$rtti_cast@U?$TProperty_GroupList@UTUVScrollMesh@@@@@@YAPAU?$TProperty_GroupList@UTUVScrollMesh@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82398918
 template TProperty_GroupList<TUVScrollMesh>* rtti_cast<TProperty_GroupList<TUVScrollMesh> >(TRTTI*);
 
-// FUNCTION: SHH 0x102bb910 ??$rtti_cast@UTCine_Interp@@@@YAPAUTCine_Interp@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x102bb910 ??$rtti_cast@UTCine_Interp@@@@YAPAUTCine_Interp@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x823975f0
 template TCine_Interp* rtti_cast<TCine_Interp>(TRTTI*);
 
-// FUNCTION: SHH 0x102bae60 ??_EIUVScrollControl@@UAEPAXI@Z
-// FUNCTION: SHH 0x102be110 ?CreateInstance@?$TScriptDefTemplate@UIUVScrollControl@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x102be290 ?GetTypeInfo@?$TScriptDefTemplate@UIUVScrollControl@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x102be2c0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIUVScrollControl@@@@MAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x102be460 ??_G?$TScriptDefTemplate@UIUVScrollControl@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x102bae60 ??_EIUVScrollControl@@UAEPAXI@Z // FUNCTION: SHH360 0x8239a3b8
+// FUNCTION: SHH 0x102be110 ?CreateInstance@?$TScriptDefTemplate@UIUVScrollControl@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82396620
+// FUNCTION: SHH 0x102be290 ?GetTypeInfo@?$TScriptDefTemplate@UIUVScrollControl@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82397580
+// FUNCTION: SHH 0x102be2c0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIUVScrollControl@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8239a2c0
+// FUNCTION: SHH 0x102be460 ??_G?$TScriptDefTemplate@UIUVScrollControl@@@@UAEPAXI@Z // STUB: SHH360 0x823966f8
 
-// FUNCTION: SHH 0x102bc1f0 ??1TUVScrollMesh@@QAE@XZ // Verify the generated record destructor.
-// FUNCTION: SHH 0x102bcdf0 ??4TUVScrollMesh@@QAEAAU0@ABU0@@Z // Verify the generated record assignment.
-// FUNCTION: SHH 0x102bd5f0 ??0TUVScrollMesh@@QAE@ABU0@@Z // Verify the generated record copy constructor.
-// FUNCTION: SHH 0x102bdf90 ??$UninitializedCopy@PAUTUVScrollMesh@@PAU1@@opt@@YAXPAUTUVScrollMesh@@00@Z // Verify the copy constructor referent.
+// FUNCTION: SHH 0x102bc1f0 ??1TUVScrollMesh@@QAE@XZ // Verify the generated record destructor. // FUNCTION: SHH360 0x82398188
+// FUNCTION: SHH 0x102bcdf0 ??4TUVScrollMesh@@QAEAAU0@ABU0@@Z // Verify the generated record assignment. // FUNCTION: SHH360 0x8239a420
+// FUNCTION: SHH 0x102bd5f0 ??0TUVScrollMesh@@QAE@ABU0@@Z // Verify the generated record copy constructor. // FUNCTION: SHH360 0x8239a4b8
+// FUNCTION: SHH 0x102bdf90 ??$UninitializedCopy@PAUTUVScrollMesh@@PAU1@@opt@@YAXPAUTUVScrollMesh@@00@Z // Verify the copy constructor referent. // FUNCTION: SHH360 0x8239a920
 template void opt::UninitializedCopy<TUVScrollMesh*, TUVScrollMesh*>(TUVScrollMesh*, TUVScrollMesh*, TUVScrollMesh*);
-// FUNCTION: SHH 0x102be050 ??$MoveOpt@PAUTUVScrollMesh@@PAU1@@detail@opt@@YAXPAUTUVScrollMesh@@00U?$IsPODTag@$0A@@01@@Z // Verify the record copy and destructor referents.
+// FUNCTION: SHH 0x102be050 ??$MoveOpt@PAUTUVScrollMesh@@PAU1@@detail@opt@@YAXPAUTUVScrollMesh@@00U?$IsPODTag@$0A@@01@@Z // Verify the record copy and destructor referents. // FUNCTION: SHH360 0x8239a7f8
 template void opt::detail::MoveOpt<TUVScrollMesh*, TUVScrollMesh*>(TUVScrollMesh*, TUVScrollMesh*, TUVScrollMesh*, opt::detail::IsPODTag<false>);
 
-// FUNCTION: SHH 0x102bbeb0 ??$Prop_AddGrpList__@UTUVScrollMesh@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTUVScrollMesh@@@@FG0H@Z
-// FUNCTION: SHH 0x102baea0 ??0TRndVisualHint_UVMod@@QAE@ABUTMatrix3@@I@Z
-// FUNCTION: SHH 0x102bb0c0 ??3TRndVisualHint_UVMod@@SAXPAX@Z
-// FUNCTION: SHH 0x102bb0d0 ?Duplicate@TRndVisualHint_UVMod@@MAEPAUTRndVisualHint@@XZ
-// FUNCTION: SHH 0x102bb170 ??0TRndVisualHint_UVMod@@QAE@PAU0@@Z
-// FUNCTION: SHH 0x102bb2e0 ??_ETRndVisualHint_UVMod@@UAEPAXI@Z
+// FUNCTION: SHH 0x102bbeb0 ??$Prop_AddGrpList__@UTUVScrollMesh@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTUVScrollMesh@@@@FG0H@Z // STUB: SHH360 0x8239ad80
+// FUNCTION: SHH 0x102baea0 ??0TRndVisualHint_UVMod@@QAE@ABUTMatrix3@@I@Z // FUNCTION: SHH360 0x82396cb8
+// FUNCTION: SHH 0x102bb0c0 ??3TRndVisualHint_UVMod@@SAXPAX@Z // FUNCTION: SHH360 0x82396f98
+// FUNCTION: SHH 0x102bb0d0 ?Duplicate@TRndVisualHint_UVMod@@MAEPAUTRndVisualHint@@XZ // STUB: SHH360 0x82396fa0
+// FUNCTION: SHH 0x102bb170 ??0TRndVisualHint_UVMod@@QAE@PAU0@@Z // STUB: SHH360 0x82396e60
+// FUNCTION: SHH 0x102bb2e0 ??_ETRndVisualHint_UVMod@@UAEPAXI@Z // FUNCTION: SHH360 0x82397000

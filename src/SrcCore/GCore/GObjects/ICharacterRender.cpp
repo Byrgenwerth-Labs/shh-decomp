@@ -33,7 +33,7 @@ inline TActiveProfilerGuard::TActiveProfilerGuard(ICharacter* pCharacter, EActiv
 
 
 
-void ICharacter::ElapseRenderAlpha(float elapsed) // FUNCTION: SHH 0x10576ee0
+void ICharacter::ElapseRenderAlpha(float elapsed) // FUNCTION: SHH 0x10576ee0 // FUNCTION: SHH360 0x82573d48
 {
 	for (int i = m_dFadeSequence.Length() - 1; i >= 0; --i)
 	{
@@ -57,7 +57,7 @@ void ICharacter::ElapseRenderAlpha(float elapsed) // FUNCTION: SHH 0x10576ee0
 
 
 }
-float ICharacter::QueryRenderAlpha(bool applyNearFade) // FUNCTION: SHH 0x10576fc0
+float ICharacter::QueryRenderAlpha(bool applyNearFade) // FUNCTION: SHH 0x10576fc0 // FUNCTION: SHH360 0x825735e8
 {
 	m_ambient.a = 1.0f;
 	float alpha = IObject::QueryRenderAlpha(applyNearFade);
@@ -81,12 +81,12 @@ float ICharacter::QueryRenderAlpha(bool applyNearFade) // FUNCTION: SHH 0x10576f
 
 }
 
-float ICharacter::Render_ComputeAlphaFadeDistance(const TMatrix4& cameraMatrix) // FUNCTION: SHH 0x105770c0
+float ICharacter::Render_ComputeAlphaFadeDistance(const TMatrix4& cameraMatrix) // FUNCTION: SHH 0x105770c0 // FUNCTION: SHH360 0x82573050
 {
 	const float fadeOpacity = m_fadeOpacity;
 	return fadeOpacity;
 }
-void ICharacter::Render_InitiateFadeSequence(float from, float to, float duration, unsigned int flags) // FUNCTION: SHH 0x105770e0
+void ICharacter::Render_InitiateFadeSequence(float from, float to, float duration, unsigned int flags) // FUNCTION: SHH 0x105770e0 // FUNCTION: SHH360 0x825762e0
 {
 	TFadeSequence sequence;
 	sequence.elapsed = 0.0f;
@@ -97,7 +97,7 @@ void ICharacter::Render_InitiateFadeSequence(float from, float to, float duratio
 	m_dFadeSequence.Add(sequence);
 }
 
-TVector ICharacter::Render_GetOffset() // FUNCTION: SHH 0x10577140
+TVector ICharacter::Render_GetOffset() // FUNCTION: SHH 0x10577140 // FUNCTION: SHH360 0x825731a8
 {
 	if (IStreamedCinematicManager::IsStreamingCinePlaying())
 	{
@@ -110,7 +110,7 @@ TVector ICharacter::Render_GetOffset() // FUNCTION: SHH 0x10577140
 	TVector unk1 = m_renderOffsetPosition + m_idleOffsetPositionCurrent + m_PhysicsOffset;
 	return unk1;
 }
-TVector ICharacter::Render_GetPosition() // FUNCTION: SHH 0x10577200
+TVector ICharacter::Render_GetPosition() // FUNCTION: SHH 0x10577200 // STUB: SHH360 0x82573248
 {
 	return Mtx_GetPosition() + Render_GetOffset();
 }
@@ -118,7 +118,7 @@ TVector ICharacter::Render_GetPosition() // FUNCTION: SHH 0x10577200
 
 
 
-void ICharacter::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x10577240 // MATCH-PENDING: R17, two code-free statements (lines 555-556) at X360 _d lines 537-556 (no code there; owner ruling 2026-12-11)
+void ICharacter::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x10577240 // MATCH-PENDING: R17, two code-free statements (lines 555-556) at X360 _d lines 537-556 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x82574318
 {
 	TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_DEBUG);
 
@@ -743,7 +743,7 @@ static void L_Toward0(float& x, float& delta) // FUNCTION: SHH 0x1057c3b0 static
 
 
 
-void ICharacter::Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigidBodies) // FUNCTION: SHH 0x1057c1e0
+void ICharacter::Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigidBodies) // FUNCTION: SHH 0x1057c1e0 // FUNCTION: SHH360 0x825732c8
 {
 	if (IStandard->base.pIF->pStaticParams && TGO::GetPlayer() == this && Cine_IsPlaying())
 	{
@@ -788,7 +788,7 @@ void ICharacter::Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigidBodies) //
 
 
 
-void ICharacter::Mtx_SetWorldNoInterp(const TMatrix4& input, bool UpdateProxy) // FUNCTION: SHH 0x1057c4e0
+void ICharacter::Mtx_SetWorldNoInterp(const TMatrix4& input, bool UpdateProxy) // FUNCTION: SHH 0x1057c4e0 // FUNCTION: SHH360 0x825730b0
 {
 	IObject::Mtx_SetWorld(input, true);
 
@@ -799,7 +799,7 @@ void ICharacter::Mtx_SetWorldNoInterp(const TMatrix4& input, bool UpdateProxy) /
 }
 
 
-void ICharacter::Mtx_SnapInterpolation() // FUNCTION: SHH 0x1057c550
+void ICharacter::Mtx_SnapInterpolation() // FUNCTION: SHH 0x1057c550 // FUNCTION: SHH360 0x82573118
 {
 	m_renderOffsetPosition.Set(0.0f, 0.0f, 0.0f);
 
@@ -809,7 +809,7 @@ void ICharacter::Mtx_SnapInterpolation() // FUNCTION: SHH 0x1057c550
 
 
 
-void ICharacter::MarkUnloadedStreamingModel() // FUNCTION: SHH 0x1057c5a0
+void ICharacter::MarkUnloadedStreamingModel() // FUNCTION: SHH 0x1057c5a0 // STUB: SHH360 0x825736e0
 {
 	TMatrix4 CylMat;
 	// Original quirk (R36): CharTop and CharBottom are computed and never used.
@@ -844,7 +844,7 @@ void ICharacter::MarkUnloadedStreamingModel() // FUNCTION: SHH 0x1057c5a0
 
 
 
-void ICharacter::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x1057c8b0
+void ICharacter::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x1057c8b0 // STUB: SHH360 0x82573e98
 {
 	if (!m_pMesh->m_pModel.IsPtrValid())
 		return;
@@ -912,18 +912,18 @@ void ICharacter::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x1057
 
 
 
-// FUNCTION: SHH 0x1057e760 ?Add@?$TArray@UTFadeSequence@ICharacter@@@@QAEHABUTFadeSequence@ICharacter@@@Z // Needs a retail caller with access to the protected TFadeSequence type.
+// FUNCTION: SHH 0x1057e760 ?Add@?$TArray@UTFadeSequence@ICharacter@@@@QAEHABUTFadeSequence@ICharacter@@@Z // Needs a retail caller with access to the protected TFadeSequence type. // FUNCTION: SHH360 0x825761c0
 
-// FUNCTION: SHH 0x1057e900 ?Remove@?$TArray@UTFadeSequence@ICharacter@@@@QAE_NH@Z // Needs a retail caller with access to the protected TFadeSequence type.
+// FUNCTION: SHH 0x1057e900 ?Remove@?$TArray@UTFadeSequence@ICharacter@@@@QAE_NH@Z // Needs a retail caller with access to the protected TFadeSequence type. // FUNCTION: SHH360 0x82573a88
 
-// FUNCTION: SHH 0x1057e970 ?Erase@?$TArray@UTFadeSequence@ICharacter@@@@QAEXPAUTFadeSequence@ICharacter@@0@Z // Needs a retail caller with access to the protected TFadeSequence type.
+// FUNCTION: SHH 0x1057e970 ?Erase@?$TArray@UTFadeSequence@ICharacter@@@@QAEXPAUTFadeSequence@ICharacter@@0@Z // Needs a retail caller with access to the protected TFadeSequence type. // FUNCTION: SHH360 0x82573910
 
-// FUNCTION: SHH 0x1057ea90 ?Expand@?$TArray@UTFadeSequence@ICharacter@@@@AAEXH@Z // Needs a retail caller with access to the protected TFadeSequence type.
+// FUNCTION: SHH 0x1057ea90 ?Expand@?$TArray@UTFadeSequence@ICharacter@@@@AAEXH@Z // Needs a retail caller with access to the protected TFadeSequence type. // STUB: SHH360 0x82574270
 
-// FUNCTION: SHH 0x1057eb30 ?MoveToNewBuffer@?$TArray@UTFadeSequence@ICharacter@@@@AAEXXZ // Needs a retail caller with access to the protected TFadeSequence type.
+// FUNCTION: SHH 0x1057eb30 ?MoveToNewBuffer@?$TArray@UTFadeSequence@ICharacter@@@@AAEXXZ // Needs a retail caller with access to the protected TFadeSequence type. // FUNCTION: SHH360 0x82573af0
 
-// FUNCTION: SHH 0x1057ec20 ?SetAllocLength@?$TArray@UTFadeSequence@ICharacter@@@@QAEXH@Z // Needs a retail caller with access to the protected TFadeSequence type.
+// FUNCTION: SHH 0x1057ec20 ?SetAllocLength@?$TArray@UTFadeSequence@ICharacter@@@@QAEXH@Z // Needs a retail caller with access to the protected TFadeSequence type. // FUNCTION: SHH360 0x82573bb0
 
-// FUNCTION: SHH 0x1057ee80 ?Allocate@?$TArray@UTFadeSequence@ICharacter@@@@CAPAUTFadeSequence@ICharacter@@H@Z // Needs a retail caller with access to the protected TFadeSequence type.
+// FUNCTION: SHH 0x1057ee80 ?Allocate@?$TArray@UTFadeSequence@ICharacter@@@@CAPAUTFadeSequence@ICharacter@@H@Z // Needs a retail caller with access to the protected TFadeSequence type. // FUNCTION: SHH360 0x82573140
 
-inline TActiveProfilerGuard::~TActiveProfilerGuard() { m_pCharacter->m_profile->End(m_type); } // FUNCTION: SHH 0x1057e730
+inline TActiveProfilerGuard::~TActiveProfilerGuard() { m_pCharacter->m_profile->End(m_type); } // FUNCTION: SHH 0x1057e730 // FUNCTION: SHH360 0x82573040

@@ -168,7 +168,7 @@ enum eWeaponQuestions {
 };
 
 struct TWeaponComponentBase : public TRTTI /* +0x0 */ {
-	RTTI_DECLARE(TWeaponComponentBase, TRTTI) // FUNCTION: SHH 0x10440c20 // FUNCTION: SHH 0x10440c50 // FUNCTION: SHH 0x10440cf0 // FUNCTION: SHH 0x10440d20 // iweapon.h:242
+	RTTI_DECLARE(TWeaponComponentBase, TRTTI) // FUNCTION: SHH 0x10440c20 // FUNCTION: SHH 0x10440c50 // FUNCTION: SHH 0x10440cf0 // FUNCTION: SHH 0x10440d20 // iweapon.h:242 // FUNCTION: SHH360 0x824a00f8 // FUNCTION: SHH360 0x824a0130 // FUNCTION: SHH360 0x824a01c8 // FUNCTION: SHH360 0x8249e518
 	virtual const char* XML_GetInstName() const; // vtbl slot 5, iweapon.h:241
 	static const char* XML_GetName(); // iweapon.h:241
 	unsigned int GetType() { return m_type; } // iweapon.h:264
@@ -222,7 +222,7 @@ struct TWeaponAnimationData {
 
 // Member offsets in the comments are PC (X360 + 0x10 from IInstance).
 struct IWeapon : public IPickup /* +0x0 */ {
-	INSTANCE_DECLARE(IWeapon, IPickup, true) // FUNCTION: SHH 0x10440db0 // FUNCTION: SHH 0x10440de0 // FUNCTION: SHH 0x10440e80 // FUNCTION: SHH 0x10440eb0 // FUNCTION: SHH 0x10440ed0 // FUNCTION: SHH 0x10440f90
+	INSTANCE_DECLARE(IWeapon, IPickup, true) // FUNCTION: SHH 0x10440db0 // FUNCTION: SHH 0x10440de0 // FUNCTION: SHH 0x10440e80 // FUNCTION: SHH 0x10440eb0 // FUNCTION: SHH 0x10440ed0 // FUNCTION: SHH 0x10440f90 // FUNCTION: SHH360 0x824a6e78 // FUNCTION: SHH360 0x824a6eb0 // FUNCTION: SHH360 0x824a6f40 // FUNCTION: SHH360 0x824a6e38 // FUNCTION: SHH360 0x824a6e48 // FUNCTION: SHH360 0x824a7f10
 	TString m_name; /* +0x640 */
 	TString m_fileName; /* +0x644 */
 	int m_defaultFireGroup; /* +0x648 */
@@ -273,7 +273,7 @@ public:
 	virtual void Event_Die(TEventParams_Die& params); // override, iweapon.cpp:727
 	virtual void Event_TakeDamage(TEventParams_TakeDamage& params); // override, iweapon.cpp:732
 	virtual void FireEvent(int group, int mode, int style, const TVector& target); // override, iweapon.cpp:760
-	virtual const char* GetName() const { return *m_name; } // override, iweapon.h:477 // FUNCTION: SHH 0x10440ee0
+	virtual const char* GetName() const { return *m_name; } // override, iweapon.h:477 // FUNCTION: SHH 0x10440ee0 // FUNCTION: SHH360 0x824a6e50
 	virtual int HasActionAvailable(const int actionToFulfill, void* actionData); // vtbl slot 320, iweapon.cpp:888
 	virtual bool Init(); // override, iweapon.cpp:899
 	virtual void InitInLevel(); // override, iweapon.cpp:1037
@@ -300,9 +300,9 @@ public:
 	virtual TMatrix4 UpdateHeldPosition(float elapsedTime, bool bApplyNewMatrix); // override, iweapon.cpp:1503
 	virtual void XML_Serialize(TXMLPropertyFormatter& f); // vtbl slot 322, iweapon.cpp:1796
 	bool m_bHasRangedComponent; /* +0x784 */
-	virtual bool Weapon_HasRangedComponent() { return m_bHasRangedComponent; } // override, iweapon.h:536 // FUNCTION: SHH 0x10440f10
+	virtual bool Weapon_HasRangedComponent() { return m_bHasRangedComponent; } // override, iweapon.h:536 // FUNCTION: SHH 0x10440f10 // FUNCTION: SHH360 0x824a6e58
 	bool m_bHasMeleeComponent; /* +0x785 */
-	virtual bool Weapon_HasMeleeComponent() { return m_bHasMeleeComponent; } // override, iweapon.h:538 // FUNCTION: SHH 0x10440f30
+	virtual bool Weapon_HasMeleeComponent() { return m_bHasMeleeComponent; } // override, iweapon.h:538 // FUNCTION: SHH 0x10440f30 // FUNCTION: SHH360 0x824a6e60
 	virtual bool Weapon_CanAutoFire(); // override, iweapon.cpp:1527
 	virtual bool Weapon_CanBurstFire(); // override, iweapon.cpp:1532
 	virtual bool Weapon_CanFastFire(); // vtbl slot 323, iweapon.cpp:1537
@@ -322,7 +322,7 @@ public:
 	virtual bool Weapon_IsFiring(); // vtbl slot 333, iweapon.cpp:1726
 	virtual bool Weapon_GeneralComponentQuestion(int eQuestion, void* pData); // vtbl slot 334, iweapon.cpp:1738
 	virtual void Weapon_ReloadAmmo(bool bUnlimited); // override, iweapon.cpp:1750
-	virtual void Weapon_SetAccuracyMod(float accuracyMod, float interpSecs) { m_accuracyMod.SetNewTarget(accuracyMod); m_accuracyMod.SetSmoothTime(interpSecs); } // vtbl slot 335, iweapon.h:562 // FUNCTION: SHH 0x10440f50
+	virtual void Weapon_SetAccuracyMod(float accuracyMod, float interpSecs) { m_accuracyMod.SetNewTarget(accuracyMod); m_accuracyMod.SetSmoothTime(interpSecs); } // vtbl slot 335, iweapon.h:562 // FUNCTION: SHH 0x10440f50 // FUNCTION: SHH360 0x824a6f78
 	virtual bool Weapon_AddAmmo(int amount); // override, iweapon.cpp:1518
 	virtual void GetComponents(const char* componentName, TArray<TWeaponComponentBase *>& dComponentList) const; // vtbl slot 336, iweapon.cpp:1769
 	virtual TWeaponComponentBase* GetComponent(const char* componentName) const; // vtbl slot 337, iweapon.cpp:1781

@@ -21,12 +21,12 @@ protected:
 	virtual bool StimulateSensor(TAIStimulusRecord* pStimulusRecord);
 	virtual void DestimulateSensor();
 	virtual float GetSenseDistSq(float) = 0;
-	virtual bool DoComplexCheck(TAIStimulusRecord* pRecord, float& fRateModifier) { return true; } // FUNCTION: SHH 0x1068ddc0
+	virtual bool DoComplexCheck(TAIStimulusRecord* pRecord, float& fRateModifier) { return true; } // FUNCTION: SHH 0x1068ddc0 // FUNCTION: SHH360 0x82637620
 	virtual TAIWMFact* CreateWorkingMemoryFact(TAIStimulusRecord*) = 0;
 	virtual void SetFactTargetObject(TAIWMFact* pFact, TAIStimulusRecord* pStimRecord);
 	virtual void SetFactStimulus(TAIWMFact* pFact, TAIStimulusRecord* pStimRecord, float fConfidence);
 	virtual void SetFactStimulusPos(TAIWMFact* pFact, TAIStimulusRecord* pStimRecord, float fConfidence);
-	virtual void FindUnstimulatedWorkingMemoryFacts(TArray<TAIWMFact*>* pFactList) {} // FUNCTION: SHH 0x1068dde0
+	virtual void FindUnstimulatedWorkingMemoryFacts(TArray<TAIWMFact*>* pFactList) {} // FUNCTION: SHH 0x1068dde0 // FUNCTION: SHH360 0x82637628
 	bool ReactionDelayexists(TAIWMFact* pFact);
 	void DispatchStimulus(const TAIStimulusRecordCreateStruct& createStruct);
 	virtual float IncreaseStimulation(float fCurrentStim, float fRateModifier, TAIStimulusRecord* pStimRecord, TAIDB_StimulusRecord* pStimulus);

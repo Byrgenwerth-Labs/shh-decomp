@@ -10,7 +10,7 @@ bool TConRenderOptions::s_bInitialized;
 
 
 
-TConRenderOptions::TConRenderOptions() // FUNCTION: SHH 0x10f0b4f0
+TConRenderOptions::TConRenderOptions() // FUNCTION: SHH 0x10f0b4f0 // FUNCTION: SHH360 0x82a16208
 {
 	if (!s_bInitialized)
 	{
@@ -64,12 +64,12 @@ TConRenderOptions::TConRenderOptions() // FUNCTION: SHH 0x10f0b4f0
 
 }
 
-TConRenderOptions::~TConRenderOptions() // FUNCTION: SHH 0x10f0bd30
+TConRenderOptions::~TConRenderOptions() // FUNCTION: SHH 0x10f0bd30 // FUNCTION: SHH360 0x82a132a8
 {
 	s_bInitialized = false;
 }
 
-void TConRenderOptions::Defaults() // FUNCTION: SHH 0x10f0bd50
+void TConRenderOptions::Defaults() // FUNCTION: SHH 0x10f0bd50 // FUNCTION: SHH360 0x82a132b8
 {
 	MemSet(this, 0, sizeof(*this));
 	wire = false;
@@ -107,7 +107,7 @@ void TConRenderOptions::Defaults() // FUNCTION: SHH 0x10f0bd50
 	particleBoundSphere = false;
 }
 
-void TDynamicParams::InitConsole() // FUNCTION: SHH 0x10f0be70
+void TDynamicParams::InitConsole() // FUNCTION: SHH 0x10f0be70 // STUB: SHH360 0x82a13378
 {
 	Mem_PushCategory("Console", MEMORYGROUP_PROGRAMMING);
 	IStandard->base.pIF->lpConsole->Variables().AddVariable("warn_animation", &IStandard->base.pIF->pStaticParams->warnCategories[0], "Show animation warnings", 0, true);
@@ -304,7 +304,7 @@ void TDynamicParams::InitConsole() // FUNCTION: SHH 0x10f0be70
 
 
 
-void TDebugDrawOptions::Defaults() // FUNCTION: SHH 0x10f0f330
+void TDebugDrawOptions::Defaults() // FUNCTION: SHH 0x10f0f330 // FUNCTION: SHH360 0x82a15d68
 {
 	drawGrid = 0.0f;
 	drawBoundingSpheres = false;
@@ -333,7 +333,7 @@ void TDebugDrawOptions::Defaults() // FUNCTION: SHH 0x10f0f330
 }
 
 
-void TDynamicParams::Defaults() // FUNCTION: SHH 0x10f0f3f0
+void TDynamicParams::Defaults() // FUNCTION: SHH 0x10f0f3f0 // STUB: SHH360 0x82a15dd8
 {
 	fpsLimit = 30;
 	maxFPSLimit = 30;

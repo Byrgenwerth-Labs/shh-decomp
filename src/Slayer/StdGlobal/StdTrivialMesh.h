@@ -62,7 +62,7 @@ public:
 	virtual void SetLighting_StaticLightingHandles(int* dStaticLightingHandles); // override, stdtrivialmesh.cpp:242
 }; // sizeof 0x44
 
-inline TTrivialMeshRenderList::TTrivialMeshRenderList() // FUNCTION: SHH 0x10f43b10
+inline TTrivialMeshRenderList::TTrivialMeshRenderList() // FUNCTION: SHH 0x10f43b10 // FUNCTION: SHH360 0x82a36ff0
 {
 	m_nMatrix = 0;
 	m_bAddMode = false;
@@ -77,7 +77,7 @@ inline TTrivialMeshRenderList::TTrivialMeshRenderList() // FUNCTION: SHH 0x10f43
 	m_dStandardLight = 0;
 }
 
-inline TTrivialMeshRenderList::~TTrivialMeshRenderList() // FUNCTION: SHH 0x10f43bc0
+inline TTrivialMeshRenderList::~TTrivialMeshRenderList() // FUNCTION: SHH 0x10f43bc0 // FUNCTION: SHH360 0x82a37030
 {
 }
 

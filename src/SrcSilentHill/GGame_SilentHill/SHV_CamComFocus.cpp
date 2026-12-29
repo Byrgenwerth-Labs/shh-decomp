@@ -15,7 +15,7 @@
 
 
 
-TCamComFocus::TCamComFocus() : m_FocusXUpdateRateScale(5.0f), m_FocusXUpdateRateMinimum(85.0f), m_FocusYUpdateRateScale(5.0f), m_FocusYUpdateRateMinimum(85.0f), m_FocusZUpdateRateScale(5.0f), m_FocusZUpdateRateMinimum(85.0f) // FUNCTION: SHH 0x10d23bd0
+TCamComFocus::TCamComFocus() : m_FocusXUpdateRateScale(5.0f), m_FocusXUpdateRateMinimum(85.0f), m_FocusYUpdateRateScale(5.0f), m_FocusYUpdateRateMinimum(85.0f), m_FocusZUpdateRateScale(5.0f), m_FocusZUpdateRateMinimum(85.0f) // FUNCTION: SHH 0x10d23bd0 // FUNCTION: SHH360 0x82a762c8
 {
 }
 
@@ -31,7 +31,7 @@ TCamComFocus::TCamComFocus() : m_FocusXUpdateRateScale(5.0f), m_FocusXUpdateRate
 
 
 
-TCamComFocus::~TCamComFocus() // FUNCTION: SHH 0x10d23ca0
+TCamComFocus::~TCamComFocus() // FUNCTION: SHH 0x10d23ca0 // FUNCTION: SHH360 0x82a75da8
 {
 }
 
@@ -39,7 +39,7 @@ TCamComFocus::~TCamComFocus() // FUNCTION: SHH 0x10d23ca0
 
 
 
-void TCamComFocus::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d23cd0
+void TCamComFocus::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d23cd0 // FUNCTION: SHH360 0x82a75f28
 {
 
 	pScriptDef->Prop_AddGrp_("Focus Object", m_Focus, 0, __FILE__, __LINE__)->SetHelpText("A focal object.");
@@ -59,7 +59,7 @@ void TCamComFocus::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d
 
 
 
-void TCamComFocus::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d23e90
+void TCamComFocus::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d23e90 // FUNCTION: SHH360 0x82a76470
 {
 	f.XML_Element("Focus", m_Focus);
 	f.XML_Attr("FocusXUpdateRateScale", m_FocusXUpdateRateScale);
@@ -79,7 +79,7 @@ void TCamComFocus::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10
 
 
 
-void TCamComFocus::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10d23f50
+void TCamComFocus::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10d23f50 // FUNCTION: SHH360 0x82a75c38
 {
 	Parent::Init(pOwner);
 
@@ -92,7 +92,7 @@ void TCamComFocus::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10d23f50
 
 
 
-void TCamComFocus::Trigger() // FUNCTION: SHH 0x10d23fb0
+void TCamComFocus::Trigger() // FUNCTION: SHH 0x10d23fb0 // FUNCTION: SHH360 0x82a75ca0
 {
 	m_Focus.Update(0);
 	m_Focus.GetFocalPoint(m_FocusPoint);
@@ -102,7 +102,7 @@ void TCamComFocus::Trigger() // FUNCTION: SHH 0x10d23fb0
 
 
 
-void TCamComFocus::Reset(TCamData& camData, float resetTime) // FUNCTION: SHH 0x10d23ff0
+void TCamComFocus::Reset(TCamData& camData, float resetTime) // FUNCTION: SHH 0x10d23ff0 // FUNCTION: SHH360 0x82a75cf0
 {
 	m_FocusPoint = camData.m_foc;
 }
@@ -111,7 +111,7 @@ void TCamComFocus::Reset(TCamData& camData, float resetTime) // FUNCTION: SHH 0x
 
 
 
-void TCamComFocus::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10d24030
+void TCamComFocus::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10d24030 // FUNCTION: SHH360 0x82a760b8
 {
 	float fElapsed = TGO::GetElapsedTimeThisFrame();
 	m_Focus.Update(0);
@@ -160,7 +160,7 @@ void TCamComFocus::ModifyCameraData(TCamData& modified, TControlInput& input, bo
 
 
 
-void TCamComFocus::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10d245d0
+void TCamComFocus::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10d245d0 // FUNCTION: SHH360 0x82a76398
 {
 
 
@@ -176,7 +176,7 @@ void TCamComFocus::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: 
 
 
 
-void TCamComFocus::RenderCameraDebug() // FUNCTION: SHH 0x10d24710
+void TCamComFocus::RenderCameraDebug() // FUNCTION: SHH 0x10d24710 // FUNCTION: SHH360 0x82a75d10
 {
 	TMatrix4 mat(true);
 
@@ -191,6 +191,6 @@ void TCamComFocus::RenderCameraDebug() // FUNCTION: SHH 0x10d24710
 
 
 
-// FUNCTION: SHH 0x10d24d30 ??_ETCamComFocus@@UAEPAXI@Z // Body requires reconstruction. 
+// FUNCTION: SHH 0x10d24d30 ??_ETCamComFocus@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a76338
 
 // FUNCTION: SHH 0x10d24790 static ValidateName

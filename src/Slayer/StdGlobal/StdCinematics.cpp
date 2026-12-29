@@ -67,7 +67,7 @@ static const char* S_GetNext_String(const TFileName& filename, TTextReader& read
 
 
 
-bool TAnimatedCinematicData::TCinematicObject::LoadAnims() // FUNCTION: SHH 0x10eeb040
+bool TAnimatedCinematicData::TCinematicObject::LoadAnims() // FUNCTION: SHH 0x10eeb040 // FUNCTION: SHH360 0x829fbf38
 {
 	ASSERT(m_dAnimationFilename.Length());
 	ASSERT(!m_dAnimationData.Length());
@@ -96,7 +96,7 @@ bool TAnimatedCinematicData::TCinematicObject::LoadAnims() // FUNCTION: SHH 0x10
 }
 
 
-void TAnimatedCinematicData::TCinematicObject::FreeAnims() // FUNCTION: SHH 0x10eeb340
+void TAnimatedCinematicData::TCinematicObject::FreeAnims() // FUNCTION: SHH 0x10eeb340 // FUNCTION: SHH360 0x829facd0
 {
 	for (int i = 0; i < m_dAnimationData.Length(); ++i)
 	{
@@ -107,7 +107,7 @@ void TAnimatedCinematicData::TCinematicObject::FreeAnims() // FUNCTION: SHH 0x10
 	m_dAnimationData.Reset();
 }
 
-int TAnimatedCinematicData::TCinematicObject::GetAnimSize() // FUNCTION: SHH 0x10eeb3f0
+int TAnimatedCinematicData::TCinematicObject::GetAnimSize() // FUNCTION: SHH 0x10eeb3f0 // STUB: SHH360 0x829f9eb0
 {
 	int fileSize = 0;
 	TFileName fullPath;
@@ -143,7 +143,7 @@ int TAnimatedCinematicData::TCinematicObject::GetAnimSize() // FUNCTION: SHH 0x1
 
 
 
-TAnimatedCinematicData::TCinematicObject::~TCinematicObject() // FUNCTION: SHH 0x10eeb640
+TAnimatedCinematicData::TCinematicObject::~TCinematicObject() // FUNCTION: SHH 0x10eeb640 // FUNCTION: SHH360 0x829fb240
 {
 	for (int i = 0; i < m_dAnimationData.Length(); ++i)
 		if (m_dAnimationData[i].IsPtrValid())
@@ -159,19 +159,19 @@ TAnimatedCinematicData::TCinematicObject::~TCinematicObject() // FUNCTION: SHH 0
 
 
 
-TAnimatedCinematicData::TAnimatedCinematicData() // FUNCTION: SHH 0x10eeb760
+TAnimatedCinematicData::TAnimatedCinematicData() // FUNCTION: SHH 0x10eeb760 // FUNCTION: SHH360 0x829fb448
 	: m_duration(0.0f), m_pCamera(0), m_IsAnimationLoaded(false)
 {
 }
 
-TAnimatedCinematicData::~TAnimatedCinematicData() // FUNCTION: SHH 0x10eeb830
+TAnimatedCinematicData::~TAnimatedCinematicData() // FUNCTION: SHH 0x10eeb830 // FUNCTION: SHH360 0x829fbab0
 {
 	delete m_pCamera;
 	ClearAndDelete(m_dObject);
 }
 
 
-bool TAnimatedCinematicData::GetObjectShotStartingPos(int objectIndex, int shotIndex, TVector& position, TQuat& rotation) // FUNCTION: SHH 0x10eeb900
+bool TAnimatedCinematicData::GetObjectShotStartingPos(int objectIndex, int shotIndex, TVector& position, TQuat& rotation) // FUNCTION: SHH 0x10eeb900 // FUNCTION: SHH360 0x829fa0b0
 {
 	position = m_dObject[objectIndex]->m_dStartingTransform[shotIndex].m_translation;
 	rotation = m_dObject[objectIndex]->m_dStartingTransform[shotIndex].m_rotation;
@@ -179,7 +179,7 @@ bool TAnimatedCinematicData::GetObjectShotStartingPos(int objectIndex, int shotI
 }
 
 
-bool TAnimatedCinematicData::GetObjectShotStartingPos(int objectIndex, int shotIndex, TMatrix4& transform) // FUNCTION: SHH 0x10eeb9b0
+bool TAnimatedCinematicData::GetObjectShotStartingPos(int objectIndex, int shotIndex, TMatrix4& transform) // FUNCTION: SHH 0x10eeb9b0 // FUNCTION: SHH360 0x829fa140
 {
 	transform = MMatrixFromQuat(m_dObject[objectIndex]->m_dStartingTransform[shotIndex].m_rotation);
 	transform.GetTranslation() = m_dObject[objectIndex]->m_dStartingTransform[shotIndex].m_translation;
@@ -188,13 +188,13 @@ bool TAnimatedCinematicData::GetObjectShotStartingPos(int objectIndex, int shotI
 
 
 
-bool TAnimatedCinematicData::IsObjectVisible(int index, float time) const // FUNCTION: SHH 0x10eeba80
+bool TAnimatedCinematicData::IsObjectVisible(int index, float time) const // FUNCTION: SHH 0x10eeba80 // FUNCTION: SHH360 0x829f9660
 {
 	return true;
 }
 
 
-int TAnimatedCinematicData::GetShotIndex(float time) const // FUNCTION: SHH 0x10eeba90
+int TAnimatedCinematicData::GetShotIndex(float time) const // FUNCTION: SHH 0x10eeba90 // FUNCTION: SHH360 0x829fa1e8
 {
 	for (int i = 0; i < m_dShot.Length(); ++i)
 	{
@@ -207,7 +207,7 @@ int TAnimatedCinematicData::GetShotIndex(float time) const // FUNCTION: SHH 0x10
 }
 
 
-bool TAnimatedCinematicData::LoadAnims() // FUNCTION: SHH 0x10eebb30
+bool TAnimatedCinematicData::LoadAnims() // FUNCTION: SHH 0x10eebb30 // FUNCTION: SHH360 0x829fc1e8
 {
 
 	bool bResult = true;
@@ -223,7 +223,7 @@ bool TAnimatedCinematicData::LoadAnims() // FUNCTION: SHH 0x10eebb30
 	return bResult;
 }
 
-void TAnimatedCinematicData::FreeAnims() // FUNCTION: SHH 0x10eebc10
+void TAnimatedCinematicData::FreeAnims() // FUNCTION: SHH 0x10eebc10 // FUNCTION: SHH360 0x829fae58
 {
 	if (m_pCamera)
 		m_pCamera->FreeAnims();
@@ -234,7 +234,7 @@ void TAnimatedCinematicData::FreeAnims() // FUNCTION: SHH 0x10eebc10
 	m_IsAnimationLoaded = false;
 }
 
-int TAnimatedCinematicData::GetAnimSize() const // FUNCTION: SHH 0x10eebc90
+int TAnimatedCinematicData::GetAnimSize() const // FUNCTION: SHH 0x10eebc90 // FUNCTION: SHH360 0x829fa320
 {
 
 	int nSize = 0;
@@ -248,7 +248,7 @@ int TAnimatedCinematicData::GetAnimSize() const // FUNCTION: SHH 0x10eebc90
 }
 
 
-void* TAnimatedCinematicData::Resource_Load(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x10eebd20
+void* TAnimatedCinematicData::Resource_Load(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x10eebd20 // STUB: SHH360 0x829fc7a0
 {
 	TAnimatedCinematicData* pDst = new TAnimatedCinematicData;
 
@@ -364,7 +364,7 @@ void* TAnimatedCinematicData::Resource_Load(TArchive& archive, int archiveLength
 
 
 
-void TAnimatedCinematicData::Resource_Init(void* pData) // FUNCTION: SHH 0x10eecdb0
+void TAnimatedCinematicData::Resource_Init(void* pData) // FUNCTION: SHH 0x10eecdb0 // STUB: SHH360 0x829fe988
 {
 	TAnimatedCinematicData* pCin = static_cast<TAnimatedCinematicData*>(pData);
 	if (!pCin->m_nameOfNextShot.Length())
@@ -394,13 +394,13 @@ void TAnimatedCinematicData::Resource_Init(void* pData) // FUNCTION: SHH 0x10eec
 
 
 
-void TAnimatedCinematicData::Resource_Unload(void* pData) // FUNCTION: SHH 0x10eecf90
+void TAnimatedCinematicData::Resource_Unload(void* pData) // FUNCTION: SHH 0x10eecf90 // FUNCTION: SHH360 0x829fc330
 {
 	TAnimatedCinematicData* pCinematic = static_cast<TAnimatedCinematicData*>(pData);
 	delete pCinematic;
 }
 
-void TAnimatedCinematicData::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x10eecfe0
+void TAnimatedCinematicData::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x10eecfe0 // FUNCTION: SHH360 0x829fd2a0
 {
 	TTextReader reader(archive, archive.Length(), TTextReaderParams(" ", "'\"", " \t", "#"));
 	TString filename(archive.GetName());
@@ -489,7 +489,7 @@ void TAnimatedCinematicData::Resource_GetDependencies(TArchiveReadFile& archive,
 
 
 
-void TAnimatedCinematicData::IntegrateSequentialShot(TAnimatedCinematicData* pNextShot) // FUNCTION: SHH 0x10eed7d0
+void TAnimatedCinematicData::IntegrateSequentialShot(TAnimatedCinematicData* pNextShot) // FUNCTION: SHH 0x10eed7d0 // STUB: SHH360 0x829fdde0
 {
 	ASSERTMSG((m_pCamera == NULL) == (pNextShot->m_pCamera == NULL), TErrorString("You have a chain of cinematics (%s), but some have cameras while others don't.  They must either all have cameras or none have cameras.", m_filename.GetFilePath(KEEP_EXT)));
 
@@ -573,63 +573,63 @@ void TAnimatedCinematicData::IntegrateSequentialShot(TAnimatedCinematicData* pNe
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10eeec70 ??0TCinematicObject@TAnimatedCinematicData@@QAE@XZ
-// FUNCTION: SHH 0x10eeed10 ??4TCinematicObject@TAnimatedCinematicData@@QAEAAU01@ABU01@@Z
-// FUNCTION: SHH 0x10ef0080 ??_G?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10ef00c0 ??0TInitialTransform@TAnimatedCinematicData@@QAE@ABU01@@Z
-// FUNCTION: SHH 0x10ef0160 ??_E?$TArray@UTShot@TAnimatedCinematicData@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10ef01a0 ??_E?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10eeec70 ??0TCinematicObject@TAnimatedCinematicData@@QAE@XZ // FUNCTION: SHH360 0x829fb580
+// FUNCTION: SHH 0x10eeed10 ??4TCinematicObject@TAnimatedCinematicData@@QAEAAU01@ABU01@@Z // FUNCTION: SHH360 0x829fdd60
+// FUNCTION: SHH 0x10ef0080 ??_G?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@UAEPAXI@Z // FUNCTION: SHH360 0x829fa690
+// FUNCTION: SHH 0x10ef00c0 ??0TInitialTransform@TAnimatedCinematicData@@QAE@ABU01@@Z // FUNCTION: SHH360 0x829f9b70
+// FUNCTION: SHH 0x10ef0160 ??_E?$TArray@UTShot@TAnimatedCinematicData@@@@UAEPAXI@Z // FUNCTION: SHH360 0x829fa6e0
+// FUNCTION: SHH 0x10ef01a0 ??_E?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@UAEPAXI@Z // FUNCTION: SHH360 0x829fa730
 
 template void TArray<TString>::InsertAtIndex(int, const TString&);
 template void TArray<TResource<HavokAnimationAPI::THavokAnimData> >::InsertAtIndex(int, const TResource<HavokAnimationAPI::THavokAnimData>&);
-// FUNCTION: SHH 0x10eeedb0 ?InsertAtIndex@?$TArray@UTString@@@@QAEXHABUTString@@@Z
-// FUNCTION: SHH 0x10eeeeb0 ?InsertAtIndex@?$TArray@U?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@@@QAEXHABU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@@Z
-// FUNCTION: SHH 0x10eeefb0 ??0?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAE@XZ
-// FUNCTION: SHH 0x10eef030 ??1?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@UAE@XZ
-// FUNCTION: SHH 0x10eef140 ??4?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAEAAU0@ABU0@@Z // Shared array assignment uses a different clearing and copy path.
-// FUNCTION: SHH 0x10eef220 ?OnHeapSwitch@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@UAEXXZ
-// FUNCTION: SHH 0x10eef260 ?OnHeapReset@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@UAEXXZ
-// FUNCTION: SHH 0x10eef340 ?Add@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAEXABU1@@Z // Shared array growth, element construction and exception cleanup differ.
-// FUNCTION: SHH 0x10eef3d0 ?Add@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAEHABUTInitialTransform@TAnimatedCinematicData@@@Z
-// FUNCTION: SHH 0x10eef630 ?InsertAtIndex@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAEXHABUTInitialTransform@TAnimatedCinematicData@@@Z
-// FUNCTION: SHH 0x10eef730 ??0?$TArray@UTShot@TAnimatedCinematicData@@@@QAE@XZ
-// FUNCTION: SHH 0x10eef7b0 ??1?$TArray@UTShot@TAnimatedCinematicData@@@@UAE@XZ
-// FUNCTION: SHH 0x10eef8c0 ?OnHeapSwitch@?$TArray@UTShot@TAnimatedCinematicData@@@@UAEXXZ
-// FUNCTION: SHH 0x10eef900 ?OnHeapReset@?$TArray@UTShot@TAnimatedCinematicData@@@@UAEXXZ
-// FUNCTION: SHH 0x10eef9e0 ?Add@?$TArray@UTShot@TAnimatedCinematicData@@@@QAEXABU1@@Z // Shared array growth, element construction and exception cleanup differ.
-// FUNCTION: SHH 0x10eefa70 ?Add@?$TArray@UTShot@TAnimatedCinematicData@@@@QAEHABUTShot@TAnimatedCinematicData@@@Z
-// FUNCTION: SHH 0x10eefbd0 ??0?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@QAE@XZ
-// FUNCTION: SHH 0x10eefc50 ??1?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@UAE@XZ
-// FUNCTION: SHH 0x10eefd40 ?OnHeapSwitch@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@UAEXXZ
-// FUNCTION: SHH 0x10eefd80 ?OnHeapReset@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@UAEXXZ
-// FUNCTION: SHH 0x10eefe40 ?Add@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@QAEHABQAUTCinematicObject@TAnimatedCinematicData@@@Z
-// FUNCTION: SHH 0x10eeffa0 ??$ClearAndDelete@U?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@@@YAXAAU?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@@Z
-// FUNCTION: SHH 0x10ef01e0 ?Insert@?$TArray@UTString@@@@QAEPAUTString@@PAU2@ABU2@@Z
-// FUNCTION: SHH 0x10ef04a0 ?Insert@?$TArray@U?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@@@QAEPAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@PAU2@ABU2@@Z
-// FUNCTION: SHH 0x10ef0770 ?Reset@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAEXXZ
-// FUNCTION: SHH 0x10ef0840 ?At@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAEAAUTInitialTransform@TAnimatedCinematicData@@H@Z
-// FUNCTION: SHH 0x10ef0930 ?Insert@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAEPAUTInitialTransform@TAnimatedCinematicData@@PAU23@ABU23@@Z // The shared pointer-position TArray::Insert overload still needs its definition.
-// FUNCTION: SHH 0x10ef0cc0 ?Erase@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAEXPAUTInitialTransform@TAnimatedCinematicData@@0@Z
-// FUNCTION: SHH 0x10ef0dc0 ?Expand@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@AAEXH@Z
-// FUNCTION: SHH 0x10ef0e60 ?MoveToNewBuffer@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@AAEXXZ
-// FUNCTION: SHH 0x10ef0ee0 ??$Add@PBUTInitialTransform@TAnimatedCinematicData@@@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAEXPBUTInitialTransform@TAnimatedCinematicData@@0@Z
-// FUNCTION: SHH 0x10ef0f20 ?At@?$TArray@UTShot@TAnimatedCinematicData@@@@QAEAAUTShot@TAnimatedCinematicData@@H@Z
-// FUNCTION: SHH 0x10ef1010 ?Expand@?$TArray@UTShot@TAnimatedCinematicData@@@@AAEXH@Z
-// FUNCTION: SHH 0x10ef10b0 ?MoveToNewBuffer@?$TArray@UTShot@TAnimatedCinematicData@@@@AAEXXZ
-// FUNCTION: SHH 0x10ef1190 ??$Add@PBUTShot@TAnimatedCinematicData@@@?$TArray@UTShot@TAnimatedCinematicData@@@@QAEXPBUTShot@TAnimatedCinematicData@@0@Z
-// FUNCTION: SHH 0x10ef11d0 ?Clear@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@QAEXXZ
-// FUNCTION: SHH 0x10ef1250 ?At@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@QAEAAPAUTCinematicObject@TAnimatedCinematicData@@H@Z
-// FUNCTION: SHH 0x10ef1340 ?Expand@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@AAEXH@Z
-// FUNCTION: SHH 0x10ef13e0 ?MoveToNewBuffer@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@AAEXXZ
-// FUNCTION: SHH 0x10ef1490 ?SetAllocLength@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAEXH@Z // Buffer relocation and exception cleanup differ in the shared array implementation.
-// FUNCTION: SHH 0x10ef15f0 ?Allocate@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@CAPAUTInitialTransform@TAnimatedCinematicData@@H@Z
-// FUNCTION: SHH 0x10ef1640 ??$UninitializedCopy@PAUTInitialTransform@TAnimatedCinematicData@@PAU12@@opt@@YAXPAUTInitialTransform@TAnimatedCinematicData@@00@Z
-// FUNCTION: SHH 0x10ef1700 ?SetAllocLength@?$TArray@UTShot@TAnimatedCinematicData@@@@QAEXH@Z
-// FUNCTION: SHH 0x10ef1930 ?Allocate@?$TArray@UTShot@TAnimatedCinematicData@@@@CAPAUTShot@TAnimatedCinematicData@@H@Z
-// FUNCTION: SHH 0x10ef1980 ?SetAllocLength@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@QAEXH@Z
-// FUNCTION: SHH 0x10ef1b30 ?Allocate@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@CAPAPAUTCinematicObject@TAnimatedCinematicData@@H@Z
-// FUNCTION: SHH 0x10ef1b80 ??$MoveBackwardsOpt@PAUTString@@PAU1@@detail@opt@@YAXPAUTString@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10ef1c40 ??$Move@PAUTInitialTransform@TAnimatedCinematicData@@PAU12@@opt@@YAXPAUTInitialTransform@TAnimatedCinematicData@@00@Z
-// FUNCTION: SHH 0x10ef1d00 ?Erase@?$TArray@UTShot@TAnimatedCinematicData@@@@QAEXPAUTShot@TAnimatedCinematicData@@0@Z
-// FUNCTION: SHH 0x10ef1e00 ?Erase@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@QAEXPAPAUTCinematicObject@TAnimatedCinematicData@@0@Z
-// FUNCTION: SHH 0x10ef1ee0 ??$placement_new@UTInitialTransform@TAnimatedCinematicData@@U12@@@YAPAUTInitialTransform@TAnimatedCinematicData@@PAXABU01@@Z
+// FUNCTION: SHH 0x10eeedb0 ?InsertAtIndex@?$TArray@UTString@@@@QAEXHABUTString@@@Z // FUNCTION: SHH360 0x829fc370
+// FUNCTION: SHH 0x10eeeeb0 ?InsertAtIndex@?$TArray@U?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@@@QAEXHABU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@@Z // FUNCTION: SHH360 0x829fc408
+// FUNCTION: SHH 0x10eeefb0 ??0?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAE@XZ // FUNCTION: SHH360 0x829f9668
+// FUNCTION: SHH 0x10eef030 ??1?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@UAE@XZ // FUNCTION: SHH360 0x829fa3f0
+// FUNCTION: SHH 0x10eef140 ??4?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAEAAU0@ABU0@@Z // Shared array assignment uses a different clearing and copy path. // FUNCTION: SHH360 0x829fdcd0
+// FUNCTION: SHH 0x10eef220 ?OnHeapSwitch@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@UAEXXZ // FUNCTION: SHH360 0x829f96c0
+// FUNCTION: SHH 0x10eef260 ?OnHeapReset@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@UAEXXZ // FUNCTION: SHH360 0x829fa468
+// FUNCTION: SHH 0x10eef340 ?Add@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAEXABU1@@Z // Shared array growth, element construction and exception cleanup differ. // FUNCTION: SHH360 0x829fdbd0
+// FUNCTION: SHH 0x10eef3d0 ?Add@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAEHABUTInitialTransform@TAnimatedCinematicData@@@Z // FUNCTION: SHH360 0x829fc4a0
+// FUNCTION: SHH 0x10eef630 ?InsertAtIndex@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAEXHABUTInitialTransform@TAnimatedCinematicData@@@Z // FUNCTION: SHH360 0x829fdc38
+// FUNCTION: SHH 0x10eef730 ??0?$TArray@UTShot@TAnimatedCinematicData@@@@QAE@XZ // FUNCTION: SHH360 0x829f96e8
+// FUNCTION: SHH 0x10eef7b0 ??1?$TArray@UTShot@TAnimatedCinematicData@@@@UAE@XZ // FUNCTION: SHH360 0x829fa4d0
+// FUNCTION: SHH 0x10eef8c0 ?OnHeapSwitch@?$TArray@UTShot@TAnimatedCinematicData@@@@UAEXXZ // FUNCTION: SHH360 0x829f9740
+// FUNCTION: SHH 0x10eef900 ?OnHeapReset@?$TArray@UTShot@TAnimatedCinematicData@@@@UAEXXZ // FUNCTION: SHH360 0x829fa548
+// FUNCTION: SHH 0x10eef9e0 ?Add@?$TArray@UTShot@TAnimatedCinematicData@@@@QAEXABU1@@Z // Shared array growth, element construction and exception cleanup differ. // FUNCTION: SHH360 0x829fc5c8
+// FUNCTION: SHH 0x10eefa70 ?Add@?$TArray@UTShot@TAnimatedCinematicData@@@@QAEHABUTShot@TAnimatedCinematicData@@@Z // FUNCTION: SHH360 0x829fbb78
+// FUNCTION: SHH 0x10eefbd0 ??0?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@QAE@XZ // FUNCTION: SHH360 0x829f9760
+// FUNCTION: SHH 0x10eefc50 ??1?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@UAE@XZ // FUNCTION: SHH360 0x829fa5b0
+// FUNCTION: SHH 0x10eefd40 ?OnHeapSwitch@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@UAEXXZ // FUNCTION: SHH360 0x829f97b8
+// FUNCTION: SHH 0x10eefd80 ?OnHeapReset@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@UAEXXZ // FUNCTION: SHH360 0x829fa628
+// FUNCTION: SHH 0x10eefe40 ?Add@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@QAEHABQAUTCinematicObject@TAnimatedCinematicData@@@Z // FUNCTION: SHH360 0x829fb640
+// FUNCTION: SHH 0x10eeffa0 ??$ClearAndDelete@U?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@@@YAXAAU?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@@Z // FUNCTION: SHH360 0x829fb720
+// FUNCTION: SHH 0x10ef01e0 ?Insert@?$TArray@UTString@@@@QAEPAUTString@@PAU2@ABU2@@Z // FUNCTION: SHH360 0x829fbc38
+// FUNCTION: SHH 0x10ef04a0 ?Insert@?$TArray@U?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@@@QAEPAU?$TResource@UTHavokAnimData@HavokAnimationAPI@@@@PAU2@ABU2@@Z // FUNCTION: SHH360 0x829fbd40
+// FUNCTION: SHH 0x10ef0770 ?Reset@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAEXXZ // FUNCTION: SHH360 0x829fa780
+// FUNCTION: SHH 0x10ef0840 ?At@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAEAAUTInitialTransform@TAnimatedCinematicData@@H@Z // FUNCTION: SHH360 0x829f9848
+// FUNCTION: SHH 0x10ef0930 ?Insert@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAEPAUTInitialTransform@TAnimatedCinematicData@@PAU23@ABU23@@Z // The shared pointer-position TArray::Insert overload still needs its definition. // FUNCTION: SHH360 0x829fc630
+// FUNCTION: SHH 0x10ef0cc0 ?Erase@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAEXPAUTInitialTransform@TAnimatedCinematicData@@0@Z // FUNCTION: SHH360 0x829fa7e8
+// FUNCTION: SHH 0x10ef0dc0 ?Expand@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@AAEXH@Z // STUB: SHH360 0x829fbe50
+// FUNCTION: SHH 0x10ef0e60 ?MoveToNewBuffer@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@AAEXXZ // FUNCTION: SHH360 0x829fb868
+// FUNCTION: SHH 0x10ef0ee0 ??$Add@PBUTInitialTransform@TAnimatedCinematicData@@@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAEXPBUTInitialTransform@TAnimatedCinematicData@@0@Z // FUNCTION: SHH360 0x829fc760
+// FUNCTION: SHH 0x10ef0f20 ?At@?$TArray@UTShot@TAnimatedCinematicData@@@@QAEAAUTShot@TAnimatedCinematicData@@H@Z // FUNCTION: SHH360 0x829f9910
+// FUNCTION: SHH 0x10ef1010 ?Expand@?$TArray@UTShot@TAnimatedCinematicData@@@@AAEXH@Z // STUB: SHH360 0x829fb910
+// FUNCTION: SHH 0x10ef10b0 ?MoveToNewBuffer@?$TArray@UTShot@TAnimatedCinematicData@@@@AAEXXZ // FUNCTION: SHH360 0x829faf20
+// FUNCTION: SHH 0x10ef1190 ??$Add@PBUTShot@TAnimatedCinematicData@@@?$TArray@UTShot@TAnimatedCinematicData@@@@QAEXPBUTShot@TAnimatedCinematicData@@0@Z // FUNCTION: SHH360 0x829fbef8
+// FUNCTION: SHH 0x10ef11d0 ?Clear@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@QAEXXZ // FUNCTION: SHH360 0x829fa8b0
+// FUNCTION: SHH 0x10ef1250 ?At@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@QAEAAPAUTCinematicObject@TAnimatedCinematicData@@H@Z // FUNCTION: SHH360 0x829f99b8
+// FUNCTION: SHH 0x10ef1340 ?Expand@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@AAEXH@Z // STUB: SHH360 0x829fafc0
+// FUNCTION: SHH 0x10ef13e0 ?MoveToNewBuffer@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@AAEXXZ // FUNCTION: SHH360 0x829fa8f8
+// FUNCTION: SHH 0x10ef1490 ?SetAllocLength@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAEXH@Z // Buffer relocation and exception cleanup differ in the shared array implementation. // FUNCTION: SHH360 0x829fb9b8
+// FUNCTION: SHH 0x10ef15f0 ?Allocate@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@CAPAUTInitialTransform@TAnimatedCinematicData@@H@Z // FUNCTION: SHH360 0x829f9a50
+// FUNCTION: SHH 0x10ef1640 ??$UninitializedCopy@PAUTInitialTransform@TAnimatedCinematicData@@PAU12@@opt@@YAXPAUTInitialTransform@TAnimatedCinematicData@@00@Z // FUNCTION: SHH360 0x829fb098
+// FUNCTION: SHH 0x10ef1700 ?SetAllocLength@?$TArray@UTShot@TAnimatedCinematicData@@@@QAEXH@Z // FUNCTION: SHH360 0x829fb0c8
+// FUNCTION: SHH 0x10ef1930 ?Allocate@?$TArray@UTShot@TAnimatedCinematicData@@@@CAPAUTShot@TAnimatedCinematicData@@H@Z // FUNCTION: SHH360 0x829f9a80
+// FUNCTION: SHH 0x10ef1980 ?SetAllocLength@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@QAEXH@Z // FUNCTION: SHH360 0x829faa28
+// FUNCTION: SHH 0x10ef1b30 ?Allocate@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@CAPAPAUTCinematicObject@TAnimatedCinematicData@@H@Z // FUNCTION: SHH360 0x829f9ab0
+// FUNCTION: SHH 0x10ef1b80 ??$MoveBackwardsOpt@PAUTString@@PAU1@@detail@opt@@YAXPAUTString@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x829f9bf0
+// FUNCTION: SHH 0x10ef1c40 ??$Move@PAUTInitialTransform@TAnimatedCinematicData@@PAU12@@opt@@YAXPAUTInitialTransform@TAnimatedCinematicData@@00@Z // FUNCTION: SHH360 0x829fb210
+// FUNCTION: SHH 0x10ef1d00 ?Erase@?$TArray@UTShot@TAnimatedCinematicData@@@@QAEXPAUTShot@TAnimatedCinematicData@@0@Z // FUNCTION: SHH360 0x829f9c78
+// FUNCTION: SHH 0x10ef1e00 ?Erase@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@QAEXPAPAUTCinematicObject@TAnimatedCinematicData@@0@Z // FUNCTION: SHH360 0x829f9d60
+// FUNCTION: SHH 0x10ef1ee0 ??$placement_new@UTInitialTransform@TAnimatedCinematicData@@U12@@@YAPAUTInitialTransform@TAnimatedCinematicData@@PAXABU01@@Z // FUNCTION: SHH360 0x829f9e28

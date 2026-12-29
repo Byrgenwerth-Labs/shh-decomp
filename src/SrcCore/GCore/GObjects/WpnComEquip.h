@@ -13,8 +13,8 @@ struct TXMLPropertyFormatter;
 
 struct TWeaponComponentEquip : public TWeaponComponentBase {
 	static const char* XML_GetName() { return "Equip"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10441440
-	RTTI_DECLARE(TWeaponComponentEquip, TWeaponComponentBase) // FUNCTION: SHH 0x10441460 // FUNCTION: SHH 0x10441490 // FUNCTION: SHH 0x10441510 // FUNCTION: SHH 0x10441540
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10441440 // FUNCTION: SHH360 0x824a1ed8
+	RTTI_DECLARE(TWeaponComponentEquip, TWeaponComponentBase) // FUNCTION: SHH 0x10441460 // FUNCTION: SHH 0x10441490 // FUNCTION: SHH 0x10441510 // FUNCTION: SHH 0x10441540 // FUNCTION: SHH360 0x824a1f90 // FUNCTION: SHH360 0x824a1fc8 // FUNCTION: SHH360 0x824a2058 // FUNCTION: SHH360 0x824a1ef8
 private:
 	int m_handedness; /* +0x010 */
 	bool m_CharacterLocked; /* +0x014 */

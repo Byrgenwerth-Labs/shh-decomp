@@ -13,7 +13,7 @@
 	CONTROLLERS_ATTRIBUTES(this) \
 	bool bUse = false; \
 	if (bUse) {} if (Parent::GetRTTI() == ICharacter::GetRTTI()) DefineDefaultControllers(this); Parent::DefineControllers();
-void DefineDefaultControllers(ICharacter* pCharacter) // FUNCTION: SHH 0x10ce7450
+void DefineDefaultControllers(ICharacter* pCharacter) // FUNCTION: SHH 0x10ce7450 // FUNCTION: SHH360 0x82a4b760
 {
 	CONTROLLERS_ATTRIBUTES(pCharacter)
 
@@ -29,7 +29,7 @@ void DefineDefaultControllers(ICharacter* pCharacter) // FUNCTION: SHH 0x10ce745
 
 
 
-void ICharacterSilentHill::DefineControllers() // FUNCTION: SHH 0x10ce74d0
+void ICharacterSilentHill::DefineControllers() // FUNCTION: SHH 0x10ce74d0 // FUNCTION: SHH360 0x82a4b7e0
 {
 
 	CONTROLLERS_INHERIT();
@@ -45,7 +45,7 @@ void ICharacterSilentHill::DefineControllers() // FUNCTION: SHH 0x10ce74d0
 
 
 
-void IAlex::DefineControllers() // FUNCTION: SHH 0x10ce7550
+void IAlex::DefineControllers() // FUNCTION: SHH 0x10ce7550 // FUNCTION: SHH360 0x82a4b858
 {
 
 	CONTROLLERS_INHERIT();
@@ -63,7 +63,7 @@ void IAlex::DefineControllers() // FUNCTION: SHH 0x10ce7550
 
 
 
-void IElle::DefineControllers() // FUNCTION: SHH 0x10ce75e0
+void IElle::DefineControllers() // FUNCTION: SHH 0x10ce75e0 // FUNCTION: SHH360 0x82a4b8e8
 {
 
 	CONTROLLERS_INHERIT();
@@ -83,7 +83,7 @@ void IElle::DefineControllers() // FUNCTION: SHH 0x10ce75e0
 
 
 
-void ISheriff::DefineControllers() // FUNCTION: SHH 0x10ce76d0
+void ISheriff::DefineControllers() // FUNCTION: SHH 0x10ce76d0 // STUB: SHH360 0x82a4b9c0
 {
 
 	CONTROLLERS_INHERIT();
@@ -110,7 +110,7 @@ void ISheriff::DefineControllers() // FUNCTION: SHH 0x10ce76d0
 
 
 
-void IDoctor::DefineControllers() // FUNCTION: SHH 0x10ce77b0
+void IDoctor::DefineControllers() // FUNCTION: SHH 0x10ce77b0 // FUNCTION: SHH360 0x82a4ba98
 {
 
 	CONTROLLERS_INHERIT();
@@ -130,7 +130,7 @@ void IDoctor::DefineControllers() // FUNCTION: SHH 0x10ce77b0
 
 
 
-void ICurtis::DefineControllers() // FUNCTION: SHH 0x10ce78a0
+void ICurtis::DefineControllers() // FUNCTION: SHH 0x10ce78a0 // FUNCTION: SHH360 0x82a4bb70
 {
 
 	CONTROLLERS_INHERIT();
@@ -150,7 +150,7 @@ void ICurtis::DefineControllers() // FUNCTION: SHH 0x10ce78a0
 
 
 
-void IJoshua::DefineControllers() // FUNCTION: SHH 0x10ce7990
+void IJoshua::DefineControllers() // FUNCTION: SHH 0x10ce7990 // FUNCTION: SHH360 0x82a4bc48
 {
 
 	CONTROLLERS_INHERIT();
@@ -168,7 +168,7 @@ void IJoshua::DefineControllers() // FUNCTION: SHH 0x10ce7990
 
 
 
-void IAdam::DefineControllers() // FUNCTION: SHH 0x10ce7a80
+void IAdam::DefineControllers() // FUNCTION: SHH 0x10ce7a80 // FUNCTION: SHH360 0x82a4bd20
 {
 
 	CONTROLLERS_INHERIT();
@@ -176,16 +176,7 @@ void IAdam::DefineControllers() // FUNCTION: SHH 0x10ce7a80
 }
 
 
-void IMayor::DefineControllers() // FUNCTION: SHH 0x10ce7b00
-{
-
-	CONTROLLERS_INHERIT();
-
-}
-
-
-
-void IJudge::DefineControllers() // FUNCTION: SHH 0x10ce7b80
+void IMayor::DefineControllers() // FUNCTION: SHH 0x10ce7b00 // FUNCTION: SHH360 0x82a4bd90
 {
 
 	CONTROLLERS_INHERIT();
@@ -194,7 +185,16 @@ void IJudge::DefineControllers() // FUNCTION: SHH 0x10ce7b80
 
 
 
-void ILillian::DefineControllers() // FUNCTION: SHH 0x10ce7c00
+void IJudge::DefineControllers() // FUNCTION: SHH 0x10ce7b80 // FUNCTION: SHH360 0x82a4be00
+{
+
+	CONTROLLERS_INHERIT();
+
+}
+
+
+
+void ILillian::DefineControllers() // FUNCTION: SHH 0x10ce7c00 // FUNCTION: SHH360 0x82a4be70
 {
 
 	CONTROLLERS_INHERIT();
@@ -209,7 +209,7 @@ void ILillian::DefineControllers() // FUNCTION: SHH 0x10ce7c00
 
 
 
-void IFeral::DefineControllers() // FUNCTION: SHH 0x10ce7c80
+void IFeral::DefineControllers() // FUNCTION: SHH 0x10ce7c80 // FUNCTION: SHH360 0x82a4bee0
 {
 
 	CONTROLLERS_INHERIT();
@@ -229,7 +229,7 @@ void IFeral::DefineControllers() // FUNCTION: SHH 0x10ce7c80
 
 
 
-void IAxeHead::DefineControllers() // FUNCTION: SHH 0x10ce7d70
+void IAxeHead::DefineControllers() // FUNCTION: SHH 0x10ce7d70 // FUNCTION: SHH360 0x82a4bfb8
 {
 
 	CONTROLLERS_INHERIT();
@@ -249,7 +249,7 @@ void IAxeHead::DefineControllers() // FUNCTION: SHH 0x10ce7d70
 
 
 
-void ILurker::DefineControllers() // FUNCTION: SHH 0x10ce7e60
+void ILurker::DefineControllers() // FUNCTION: SHH 0x10ce7e60 // FUNCTION: SHH360 0x82a4c090
 {
 
 	CONTROLLERS_INHERIT();
@@ -269,7 +269,7 @@ void ILurker::DefineControllers() // FUNCTION: SHH 0x10ce7e60
 
 
 
-void ISwarm::DefineControllers() // FUNCTION: SHH 0x10ce7f50
+void ISwarm::DefineControllers() // FUNCTION: SHH 0x10ce7f50 // FUNCTION: SHH360 0x82a4c168
 {
 
 	CONTROLLERS_INHERIT();
@@ -289,7 +289,7 @@ void ISwarm::DefineControllers() // FUNCTION: SHH 0x10ce7f50
 
 
 
-void ISmog::DefineControllers() // FUNCTION: SHH 0x10ce8040
+void ISmog::DefineControllers() // FUNCTION: SHH 0x10ce8040 // FUNCTION: SHH360 0x82a4c240
 {
 
 	CONTROLLERS_INHERIT();
@@ -309,7 +309,7 @@ void ISmog::DefineControllers() // FUNCTION: SHH 0x10ce8040
 
 
 
-void INeedler::DefineControllers() // FUNCTION: SHH 0x10ce8130
+void INeedler::DefineControllers() // FUNCTION: SHH 0x10ce8130 // FUNCTION: SHH360 0x82a4c318
 {
 
 	CONTROLLERS_INHERIT();
@@ -329,7 +329,7 @@ void INeedler::DefineControllers() // FUNCTION: SHH 0x10ce8130
 
 
 
-void INurse::DefineControllers() // FUNCTION: SHH 0x10ce8220
+void INurse::DefineControllers() // FUNCTION: SHH 0x10ce8220 // FUNCTION: SHH360 0x82a4c3f0
 {
 
 	CONTROLLERS_INHERIT();
@@ -349,7 +349,7 @@ void INurse::DefineControllers() // FUNCTION: SHH 0x10ce8220
 
 
 
-void IOrder::DefineControllers() // FUNCTION: SHH 0x10ce8310
+void IOrder::DefineControllers() // FUNCTION: SHH 0x10ce8310 // FUNCTION: SHH360 0x82a4c4c8
 {
 
 	CONTROLLERS_INHERIT();
@@ -369,7 +369,7 @@ void IOrder::DefineControllers() // FUNCTION: SHH 0x10ce8310
 
 
 
-void ISiam::DefineControllers() // FUNCTION: SHH 0x10ce8400
+void ISiam::DefineControllers() // FUNCTION: SHH 0x10ce8400 // FUNCTION: SHH360 0x82a4c5a0
 {
 
 	CONTROLLERS_INHERIT();
@@ -396,7 +396,7 @@ void ISiam::DefineControllers() // FUNCTION: SHH 0x10ce8400
 
 
 
-void IPyramidHead::DefineControllers() // FUNCTION: SHH 0x10ce84f0
+void IPyramidHead::DefineControllers() // FUNCTION: SHH 0x10ce84f0 // FUNCTION: SHH360 0x82a4c678
 {
 
 	CONTROLLERS_INHERIT();
@@ -416,7 +416,7 @@ void IPyramidHead::DefineControllers() // FUNCTION: SHH 0x10ce84f0
 
 
 
-void ISepulcher::DefineControllers() // FUNCTION: SHH 0x10ce85e0
+void ISepulcher::DefineControllers() // FUNCTION: SHH 0x10ce85e0 // FUNCTION: SHH360 0x82a4c750
 {
 
 	CONTROLLERS_INHERIT();
@@ -436,7 +436,7 @@ void ISepulcher::DefineControllers() // FUNCTION: SHH 0x10ce85e0
 
 
 
-void IMeatsack::DefineControllers() // FUNCTION: SHH 0x10ce86d0
+void IMeatsack::DefineControllers() // FUNCTION: SHH 0x10ce86d0 // FUNCTION: SHH360 0x82a4c828
 {
 
 	CONTROLLERS_INHERIT();
@@ -454,7 +454,7 @@ void IMeatsack::DefineControllers() // FUNCTION: SHH 0x10ce86d0
 
 
 
-void IBloodBoss::DefineControllers() // FUNCTION: SHH 0x10ce87c0
+void IBloodBoss::DefineControllers() // FUNCTION: SHH 0x10ce87c0 // FUNCTION: SHH360 0x82a4c900
 {
 
 	CONTROLLERS_INHERIT();
@@ -474,7 +474,7 @@ void IBloodBoss::DefineControllers() // FUNCTION: SHH 0x10ce87c0
 
 
 
-void IAsphyxia::DefineControllers() // FUNCTION: SHH 0x10ce88b0
+void IAsphyxia::DefineControllers() // FUNCTION: SHH 0x10ce88b0 // FUNCTION: SHH360 0x82a4c9d8
 {
 
 	CONTROLLERS_INHERIT();
@@ -494,7 +494,7 @@ void IAsphyxia::DefineControllers() // FUNCTION: SHH 0x10ce88b0
 
 
 
-void IAmnion::DefineControllers() // FUNCTION: SHH 0x10ce89a0
+void IAmnion::DefineControllers() // FUNCTION: SHH 0x10ce89a0 // FUNCTION: SHH360 0x82a4cab0
 {
 
 	CONTROLLERS_INHERIT();

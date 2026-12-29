@@ -10,7 +10,7 @@ struct TGTickParams;
 namespace physics { struct TPhantom; }
 
 struct IPhysicsEnabler : public IEntity /* +0x0 */ {
-	INSTANCE_DECLARE(IPhysicsEnabler, IEntity, true) // FUNCTION: SHH 0x1030be70 // FUNCTION: SHH 0x1030bea0 // FUNCTION: SHH 0x1030bf30 // FUNCTION: SHH 0x1030bf60 // FUNCTION: SHH 0x1030bf80
+	INSTANCE_DECLARE(IPhysicsEnabler, IEntity, true) // FUNCTION: SHH 0x1030be70 // FUNCTION: SHH 0x1030bea0 // FUNCTION: SHH 0x1030bf30 // FUNCTION: SHH 0x1030bf60 // FUNCTION: SHH 0x1030bf80 // FUNCTION: SHH360 0x823d4218 // FUNCTION: SHH360 0x823d4250 // FUNCTION: SHH360 0x823d42e0 // FUNCTION: SHH360 0x823d4200 // FUNCTION: SHH360 0x823d4210
 	IPhysicsEnabler(); // rigidbodydynamics.cpp:10
 	virtual void InitInLevel(); // override, rigidbodydynamics.cpp:20
 	virtual void Prop_Serialize(); // override, rigidbodydynamics.cpp:14
@@ -23,7 +23,7 @@ private:
 }; // sizeof 0x250 (X360: 0x240)
 
 struct IRigidBodyRadialImpulse : public IEntity /* +0x0 */ {
-	INSTANCE_DECLARE(IRigidBodyRadialImpulse, IEntity, true) // FUNCTION: SHH 0x1030c020 // FUNCTION: SHH 0x1030c050 // FUNCTION: SHH 0x1030c0e0 // FUNCTION: SHH 0x1030c110 // FUNCTION: SHH 0x1030c130
+	INSTANCE_DECLARE(IRigidBodyRadialImpulse, IEntity, true) // FUNCTION: SHH 0x1030c020 // FUNCTION: SHH 0x1030c050 // FUNCTION: SHH 0x1030c0e0 // FUNCTION: SHH 0x1030c110 // FUNCTION: SHH 0x1030c130 // FUNCTION: SHH360 0x823d3738 // FUNCTION: SHH360 0x823d3770 // FUNCTION: SHH360 0x823d3800 // FUNCTION: SHH360 0x823d23e8 // FUNCTION: SHH360 0x823d23f8
 	IRigidBodyRadialImpulse(); // rigidbodydynamics.cpp:50
 	virtual void Prop_Serialize(); // override, rigidbodydynamics.cpp:57
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& renderList); // vtbl slot 130, rigidbodydynamics.cpp:81
@@ -41,7 +41,7 @@ private:
 }; // sizeof 0x240 (X360: 0x230)
 
 struct IRigidBodyLineImpulse : public IEntity /* +0x0 */ {
-	INSTANCE_DECLARE(IRigidBodyLineImpulse, IEntity, true) // FUNCTION: SHH 0x1030c180 // FUNCTION: SHH 0x1030c1b0 // FUNCTION: SHH 0x1030c240 // FUNCTION: SHH 0x1030c270 // FUNCTION: SHH 0x1030c290
+	INSTANCE_DECLARE(IRigidBodyLineImpulse, IEntity, true) // FUNCTION: SHH 0x1030c180 // FUNCTION: SHH 0x1030c1b0 // FUNCTION: SHH 0x1030c240 // FUNCTION: SHH 0x1030c270 // FUNCTION: SHH 0x1030c290 // FUNCTION: SHH360 0x823d3870 // FUNCTION: SHH360 0x823d38a8 // FUNCTION: SHH360 0x823d3938 // FUNCTION: SHH360 0x823d2820 // FUNCTION: SHH360 0x823d2830
 	IRigidBodyLineImpulse(); // rigidbodydynamics.cpp:131
 	virtual void Prop_Serialize(); // override, rigidbodydynamics.cpp:136
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& renderList); // vtbl slot 130, rigidbodydynamics.cpp:159
@@ -55,7 +55,7 @@ private:
 }; // sizeof 0x230 (X360: 0x220)
 
 struct IRigidBodyObjectImpulse : public IEntity /* +0x0 */ {
-	INSTANCE_DECLARE(IRigidBodyObjectImpulse, IEntity, true) // FUNCTION: SHH 0x1030c430 // FUNCTION: SHH 0x1030c460 // FUNCTION: SHH 0x1030c4f0 // FUNCTION: SHH 0x1030c520 // FUNCTION: SHH 0x1030c540
+	INSTANCE_DECLARE(IRigidBodyObjectImpulse, IEntity, true) // FUNCTION: SHH 0x1030c430 // FUNCTION: SHH 0x1030c460 // FUNCTION: SHH 0x1030c4f0 // FUNCTION: SHH 0x1030c520 // FUNCTION: SHH 0x1030c540 // FUNCTION: SHH360 0x823d43f0 // FUNCTION: SHH360 0x823d4428 // FUNCTION: SHH360 0x823d44b8 // FUNCTION: SHH360 0x823d43d8 // FUNCTION: SHH360 0x823d43e8
 	IRigidBodyObjectImpulse(); // rigidbodydynamics.cpp:184
 	virtual void Prop_Serialize(); // override, rigidbodydynamics.cpp:189
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& renderList); // vtbl slot 130, rigidbodydynamics.cpp:196

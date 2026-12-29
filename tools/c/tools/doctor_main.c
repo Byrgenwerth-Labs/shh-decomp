@@ -56,6 +56,51 @@ static char *from_note(const char *path, const char *from)
     return xsprintf("%s (%s)", path, from);
 }
 
+static void check_xdk(const Project *p)
+{
+    char *cl = xsprintf("%s\\bin\\win32\\cl.exe", p->xdk_dir);
+    if (!file_exists(cl)) {
+        char *d = xsprintf("%s not found. Extract XDK 6534 to _tools\\xdk6534\\XDK, or set xdk_dir in config\\local.tsv", cl);
+        fail("XDK 6534 compiler", d);
+        free(d);
+        free(cl);
+        return;
+    }
+    char *path = xsprintf("%s\\bin\\win32;C:\\Windows\\System32", p->xdk_dir);
+    char tmpdir[MAX_PATH], tmp[MAX_PATH];
+    GetTempPathA(MAX_PATH, tmpdir);
+    GetTempFileNameA(tmpdir, "shh", 0, tmp);
+    char *cmd = xsprintf("\"%s\"", cl);
+    run_process(cmd, NULL, tmp, NULL, path, NULL, NULL);
+    char *out = (char *)read_file(tmp, NULL);
+    DeleteFileA(tmp);
+    if (!out) out = xstrdup("");
+    char *nl = strpbrk(out, "\r\n");
+    if (nl) *nl = 0;
+    if (strstr(out, "14.00.6502")) {
+        char *d = xsprintf("%s, 14.00.6502 (%s)", cl, p->xdk_dir_from);
+        line("ok", "XDK 6534 compiler", d);
+        free(d);
+    } else {
+        char *d = xsprintf("%s says \"%s\"; expected XDK 6534, 14.00.6502", cl, trim(out));
+        line("WRONG", "XDK 6534 compiler", d);
+        g_failed++;
+        free(d);
+    }
+    free(out);
+    free(cmd);
+    free(path);
+    free(cl);
+    char *inc = xsprintf("%s\\include\\xbox\\xtl.h", p->xdk_dir);
+    if (file_exists(inc)) line("ok", "XDK 6534 headers", "include\\xbox");
+    else {
+        char *d = xsprintf("%s not found: extract XDK\\include\\* from XDKSetupXenon6534.exe", inc);
+        fail("XDK 6534 headers", d);
+        free(d);
+    }
+    free(inc);
+}
+
 static void check_vc8(const Project *p)
 {
     char *cl = xsprintf("%s\\VC\\bin\\cl.exe", p->vc8_dir);
@@ -259,6 +304,7 @@ static int get_key(const Project *p, const char *key)
     else if (!strcmp(key, "x360_pdb")) v = path_join(p->x360_dir, "Slayer_r.pdb");
     else if (!strcmp(key, "x360_map")) v = path_join(p->x360_dir, "Slayer_r.map");
     else if (!strcmp(key, "vc8_dir")) v = xstrdup(p->vc8_dir);
+    else if (!strcmp(key, "xdk_dir")) v = xstrdup(p->xdk_dir);
     else if (!strcmp(key, "include_extra")) v = xstrdup(p->include_extra);
     else if (!strcmp(key, "orig_root")) v = xstrdup(p->orig_root);
     else if (!strcmp(key, "game_dir")) v = xstrdup(p->game_dir);
@@ -298,8 +344,12 @@ int main(int argc, char **argv)
                            "config\\local.tsv";
     check_file("X360 PDB", pdb, p.x360_pdb_sha256, x360_fix);
     check_file("X360 map", xmap, p.x360_map_sha256, x360_fix);
-    check_vc8(&p);
-    check_dx(&p);
+    if (p.is_ppc) {
+        check_xdk(&p);
+    } else {
+        check_vc8(&p);
+        check_dx(&p);
+    }
     check_junction(&p);
     check_shaders(&p);
     free(bin);

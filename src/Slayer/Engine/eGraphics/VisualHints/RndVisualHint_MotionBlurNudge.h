@@ -23,14 +23,14 @@ public:
 	static void* operator new(unsigned int size) { return TRndStackPool::Alloc(size, RND_MEM_ALIGN_16); }
 	static void operator delete(void* ptr) {}
 RND_PROTECTED:
-	virtual TRndVisualHint_MotionBlurNudge* Duplicate() // FUNCTION: SHH 0x10de3740
+	virtual TRndVisualHint_MotionBlurNudge* Duplicate() // FUNCTION: SHH 0x10de3740 // STUB: SHH360 0x82af04c8
 	{
 		TRndVisualHint_MotionBlurNudge* pHint = new TRndVisualHint_MotionBlurNudge(this);
 		return pHint;
 	}
 };
 
-inline void TRndRenderable::VisualHint_MotionBlurNudge(const TVector& nudge, const TResource<TRndMaterial>& pMaterial) // FUNCTION: SHH 0x10de3660
+inline void TRndRenderable::VisualHint_MotionBlurNudge(const TVector& nudge, const TResource<TRndMaterial>& pMaterial) // FUNCTION: SHH 0x10de3660 // FUNCTION: SHH360 0x82af0568
 {
 	AddVisualHintToMaterial(pMaterial, new TRndVisualHint_MotionBlurNudge(nudge));
 }

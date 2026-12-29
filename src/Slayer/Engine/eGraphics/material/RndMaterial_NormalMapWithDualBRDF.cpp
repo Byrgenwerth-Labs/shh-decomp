@@ -19,7 +19,7 @@
 
 
 
-TRndMaterial_NormalMapWithDualBRDF::TRndMaterial_NormalMapWithDualBRDF() // FUNCTION: SHH 0x110c0000
+TRndMaterial_NormalMapWithDualBRDF::TRndMaterial_NormalMapWithDualBRDF() // FUNCTION: SHH 0x110c0000 // STUB: SHH360 0x828e8878
 {
 	m_type = RND_MATERIAL_NORMALMAPWITHDUALBRDF;
 	m_subTypeID = 0;
@@ -34,14 +34,14 @@ TRndMaterial_NormalMapWithDualBRDF::TRndMaterial_NormalMapWithDualBRDF() // FUNC
 
 
 
-TRndMaterial_NormalMapWithDualBRDF::~TRndMaterial_NormalMapWithDualBRDF() // FUNCTION: SHH 0x110c0160
+TRndMaterial_NormalMapWithDualBRDF::~TRndMaterial_NormalMapWithDualBRDF() // FUNCTION: SHH 0x110c0160 // STUB: SHH360 0x828e8920
 {
 }
 
 
 
 
-void TRndMaterial_NormalMapWithDualBRDF::LoadShaders() // FUNCTION: SHH 0x110c0180
+void TRndMaterial_NormalMapWithDualBRDF::LoadShaders() // FUNCTION: SHH 0x110c0180 // STUB: SHH360 0x828e90c0
 {
 	LoadMaterialShaders("M_NMWDBRDF");
 }
@@ -49,14 +49,14 @@ void TRndMaterial_NormalMapWithDualBRDF::LoadShaders() // FUNCTION: SHH 0x110c01
 
 
 
-void TRndMaterial_NormalMapWithDualBRDF::UnloadShaders() // FUNCTION: SHH 0x110c0d30
+void TRndMaterial_NormalMapWithDualBRDF::UnloadShaders() // FUNCTION: SHH 0x110c0d30 // STUB: SHH360 0x828e8930
 {
 	UnloadMaterialShaders();
 }
 
 
 
-void TRndMaterial_NormalMapWithDualBRDF::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110c0f30
+void TRndMaterial_NormalMapWithDualBRDF::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110c0f30 // STUB: SHH360 0x828e8938
 {
 
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
@@ -76,7 +76,7 @@ void TRndMaterial_NormalMapWithDualBRDF::LoadFromArchive(TArchive& archive, bool
 	delete[] static_cast<char*>(pParameterBlock);
 }
 
-void TRndMaterial_NormalMapWithDualBRDF::Enable() // FUNCTION: SHH 0x110c10b0
+void TRndMaterial_NormalMapWithDualBRDF::Enable() // FUNCTION: SHH 0x110c10b0 // STUB: SHH360 0x828e90d0
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 	float normalAndParallaxScale[2];
@@ -143,7 +143,7 @@ void TRndMaterial_NormalMapWithDualBRDF::Enable() // FUNCTION: SHH 0x110c10b0
 
 
 
-void TRndMaterial_NormalMapWithDualBRDF::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c1630
+void TRndMaterial_NormalMapWithDualBRDF::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c1630 // STUB: SHH360 0x828e8a18
 {
 	AttachCommonToRenderable(pRenderable);
 }
@@ -151,12 +151,12 @@ void TRndMaterial_NormalMapWithDualBRDF::AttachToRenderable(TRndRenderable* pRen
 
 
 
-void TRndMaterial_NormalMapWithDualBRDF::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c1650
+void TRndMaterial_NormalMapWithDualBRDF::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c1650 // STUB: SHH360 0x828e8a20
 {
 }
 
 
-inline void TRndMaterial_NormalMapWithDualBRDF::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110c1e90
+inline void TRndMaterial_NormalMapWithDualBRDF::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110c1e90 // STUB: SHH360 0x828eb008
 {
 #include "RndVisualHintProcess.hpp"
 }
@@ -165,7 +165,7 @@ inline void TRndMaterial_NormalMapWithDualBRDF::ProcessVisualHints(TRndRenderabl
 
 
 
-void TRndMaterial_NormalMapWithDualBRDF::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c1660
+void TRndMaterial_NormalMapWithDualBRDF::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c1660 // STUB: SHH360 0x828ec1e8
 {
 	const TRndRenderableType renderableType = pRenderable->GetRenderableType();
 	const TRndMode mode = TRndDriver::GetRenderMode();
@@ -200,7 +200,7 @@ void TRndMaterial_NormalMapWithDualBRDF::Render(TRndRenderable* pRenderable) // 
 }
 
 
-// FUNCTION: SHH 0x110c1e50 ??_ETRndMaterial_NormalMapWithDualBRDF@@UAEPAXI@Z
+// FUNCTION: SHH 0x110c1e50 ??_ETRndMaterial_NormalMapWithDualBRDF@@UAEPAXI@Z // STUB: SHH360 0x828e9060
 
 // FUNCTION: SHH 0x110c01a0 static LoadMaterialShaders
 // FUNCTION: SHH 0x110c0d40 static UnloadMaterialShaders

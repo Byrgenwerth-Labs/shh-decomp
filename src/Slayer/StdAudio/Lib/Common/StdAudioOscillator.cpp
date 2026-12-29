@@ -19,19 +19,19 @@
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioTriangle::Attach() // FUNCTION: SHH 0x10c48860
+StdAudio::SA_ERROR StdAudio::StdAudioTriangle::Attach() // FUNCTION: SHH 0x10c48860 // STUB: SHH360 0x82bca180
 {
 	m_pkFrequency = 0;
 	return StdAudioPipe::Attach();
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioTriangle::Detach() // FUNCTION: SHH 0x10c48880
+StdAudio::SA_ERROR StdAudio::StdAudioTriangle::Detach() // FUNCTION: SHH 0x10c48880 // STUB: SHH360 0x82bca190
 {
 	m_pkFrequency = 0;
 	return StdAudioPipe::Detach();
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioTriangle::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c488a0
+StdAudio::SA_ERROR StdAudio::StdAudioTriangle::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c488a0 // STUB: SHH360 0x82bca238
 { // pfTriangleOriginal, fVolume and fFreqAccel are declared ahead of their first use: the X360 _d frame keeps that declaration order (one hash bucket).
 	unsigned int nRequestedSamples = 1024;
 	if (!m_ppOutput)
@@ -179,7 +179,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioTriangle::Heartbeat(const double& timeToWor
 
 
 
-void StdAudio::StdAudioOscillator::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c48cc0 // The existing XML_Attr dispatch expands differently from the retail stream helpers.
+void StdAudio::StdAudioOscillator::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c48cc0 // The existing XML_Attr dispatch expands differently from the retail stream helpers. // STUB: SHH360 0x82bca438
 {
 	StdAudioProcess::XML_Serialize(f);
 	f.XML_Attr("Current", m_fCurrent);

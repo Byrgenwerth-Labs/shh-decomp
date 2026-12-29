@@ -13,12 +13,12 @@ using namespace physics;
 // GLOBAL: SHH 0x11df5038
 TRagdollCollisionListener* TRagdollCollisionListener::ms_pInstance;
 
-TGlobalCollisionListener::TGlobalCollisionListener(TWorld* world) // FUNCTION: SHH 0x10f78780
+TGlobalCollisionListener::TGlobalCollisionListener(TWorld* world) // FUNCTION: SHH 0x10f78780 // STUB: SHH360 0x829ae3d8
 {
 	m_world = world;
 	m_world->GetHavokWorld()->addCollisionListener(this);
 }
-void TGlobalCollisionListener::contactPointAddedCallback(hkpContactPointAddedEvent& event) // FUNCTION: SHH 0x10f78870
+void TGlobalCollisionListener::contactPointAddedCallback(hkpContactPointAddedEvent& event) // FUNCTION: SHH 0x10f78870 // STUB: SHH360 0x829ae468
 {
 	const hkpCollidable* pCollidableA = event.m_bodyA->getRootCollidable();
 	const hkpCollidable* pCollidableB = event.m_bodyB->getRootCollidable();
@@ -90,21 +90,21 @@ void TGlobalCollisionListener::contactPointAddedCallback(hkpContactPointAddedEve
 
 
 
-void TGlobalCollisionListener::contactPointRemovedCallback(hkpContactPointRemovedEvent& event) // FUNCTION: SHH 0x10f78e70
+void TGlobalCollisionListener::contactPointRemovedCallback(hkpContactPointRemovedEvent& event) // FUNCTION: SHH 0x10f78e70 // FUNCTION: SHH360 0x829ae3c0
 {
 
 }
-void TGlobalCollisionListener::contactProcessCallback(hkpContactProcessEvent& event) // FUNCTION: SHH 0x10f78e80
+void TGlobalCollisionListener::contactProcessCallback(hkpContactProcessEvent& event) // FUNCTION: SHH 0x10f78e80 // FUNCTION: SHH360 0x829ae3c8
 {
 
 }
-void TGlobalCollisionListener::contactPointConfirmedCallback(hkpContactPointConfirmedEvent& event) // FUNCTION: SHH 0x10f78e90
+void TGlobalCollisionListener::contactPointConfirmedCallback(hkpContactPointConfirmedEvent& event) // FUNCTION: SHH 0x10f78e90 // FUNCTION: SHH360 0x829ae3d0
 {
 
 }
 
 
-void TRagdollCollisionListener::contactPointAddedCallback(hkpContactPointAddedEvent& event) // FUNCTION: SHH 0x10f78ea0
+void TRagdollCollisionListener::contactPointAddedCallback(hkpContactPointAddedEvent& event) // FUNCTION: SHH 0x10f78ea0 // FUNCTION: SHH360 0x829ae778
 {
 	TGlobalCollisionListener::contactPointAddedCallback(event);
 }
@@ -126,7 +126,7 @@ void TRagdollCollisionListener::contactPointAddedCallback(hkpContactPointAddedEv
 
 
 
-TRagdollCollisionListener* TRagdollCollisionListener::Instance(TWorld* world) // FUNCTION: SHH 0x10f78ec0
+TRagdollCollisionListener* TRagdollCollisionListener::Instance(TWorld* world) // FUNCTION: SHH 0x10f78ec0 // STUB: SHH360 0x829ae830
 {
 	if (!ms_pInstance)
 	{
@@ -135,17 +135,17 @@ TRagdollCollisionListener* TRagdollCollisionListener::Instance(TWorld* world) //
 	return ms_pInstance;
 }
 
-TGlobalCollisionListener::~TGlobalCollisionListener() // FUNCTION: SHH 0x10f78800
+TGlobalCollisionListener::~TGlobalCollisionListener() // FUNCTION: SHH 0x10f78800 // STUB: SHH360 0x829ae3a0
 {
 	m_world->GetHavokWorld()->removeCollisionListener(this);
 }
 
-// FUNCTION: SHH 0x10f791c0 // Compiler-generated global listener deleting destructor.
-// FUNCTION: SHH 0x10f79200 // Compiler-generated ragdoll listener deleting destructor.
+// FUNCTION: SHH 0x10f791c0 // Compiler-generated global listener deleting destructor. // STUB: SHH360 0x829ae420
+// FUNCTION: SHH 0x10f79200 // Compiler-generated ragdoll listener deleting destructor. // STUB: SHH360 0x829ae7e8
 
-void hkpCollisionListener::contactProcessCallback(hkpContactProcessEvent& event) // FUNCTION: SHH 0x10f79150
+void hkpCollisionListener::contactProcessCallback(hkpContactProcessEvent& event) // FUNCTION: SHH 0x10f79150 // FUNCTION: SHH360 0x829ae350
 {
 }
 
-// FUNCTION: SHH 0x10f79160 ??1hkpCollisionListener@@UAE@XZ
-// FUNCTION: SHH 0x10f79180 ??_EhkpCollisionListener@@UAEPAXI@Z
+// FUNCTION: SHH 0x10f79160 ??1hkpCollisionListener@@UAE@XZ // FUNCTION: SHH360 0x829ae340
+// FUNCTION: SHH 0x10f79180 ??_EhkpCollisionListener@@UAEPAXI@Z // FUNCTION: SHH360 0x829ae358

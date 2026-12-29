@@ -2,7 +2,7 @@
 #include "SHV_AsphyxiaCharacter.h"
 #include "../../SrcCore/GCore/AIBrain.h"
 
-void char_script_Asphyxia::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10a798b0
+void char_script_Asphyxia::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10a798b0 // STUB: SHH360 0x82da2ec0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Asphyxia);
 	switch (action)

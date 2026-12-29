@@ -21,7 +21,7 @@ TAICondition_Tgt_IsVisible* TAICondition_Tgt_IsVisible::s_pInstance = 0;
 
 
 
-bool TAICondition_Tgt_IsCharacter::Evaluate(TAI* pAI, TAIConditionControllerBase* pCondition) // FUNCTION: SHH 0x10629070
+bool TAICondition_Tgt_IsCharacter::Evaluate(TAI* pAI, TAIConditionControllerBase* pCondition) // FUNCTION: SHH 0x10629070 // FUNCTION: SHH360 0x825ee528
 { ASSERT(pAI);
 
 
@@ -38,7 +38,7 @@ bool TAICondition_Tgt_IsCharacter::Evaluate(TAI* pAI, TAIConditionControllerBase
 
 
 
-float TAICondition_Tgt_Distance::Evaluate(TAI* pAI, TAIConditionControllerBase* pCondition) // FUNCTION: SHH 0x106290f0
+float TAICondition_Tgt_Distance::Evaluate(TAI* pAI, TAIConditionControllerBase* pCondition) // FUNCTION: SHH 0x106290f0 // FUNCTION: SHH360 0x825ee598
 { ASSERT(pAI);
 
 	return pAI->GetBrain()->Get_DistanceToEnemy();
@@ -50,7 +50,7 @@ float TAICondition_Tgt_Distance::Evaluate(TAI* pAI, TAIConditionControllerBase* 
 
 
 
-bool TAICondition_Tgt_IsVisible::Evaluate(TAI* pAI, TAIConditionControllerBase* pCondition) // FUNCTION: SHH 0x10629150
+bool TAICondition_Tgt_IsVisible::Evaluate(TAI* pAI, TAIConditionControllerBase* pCondition) // FUNCTION: SHH 0x10629150 // FUNCTION: SHH360 0x825ee5e8
 { ASSERT(pAI);
 
 	return pAI->GetBrain()->Get_TargetVisibleFromEye();

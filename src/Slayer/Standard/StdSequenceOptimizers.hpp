@@ -13,7 +13,7 @@ namespace detail {
 	template <class T> struct ValueOf<T*> { typedef T Type; };
 
 	template <class In, class Out>
-	inline void UninitializedCopyOpt(In first, In last, Out where, IsPODTag<false>) // FUNCTION: SHH 0x100974d0 // FUNCTION: SHH 0x1009e070
+	inline void UninitializedCopyOpt(In first, In last, Out where, IsPODTag<false>) // FUNCTION: SHH 0x100974d0 // FUNCTION: SHH 0x1009e070 // FUNCTION: SHH360 0x827cacb8 // FUNCTION: SHH360 0x82238610
 	{
 
 		for (; first != last; ++first, ++where)
@@ -42,7 +42,7 @@ namespace detail {
 
 
 	template <class In, class Out>
-	inline void MoveOpt(In first, In last, Out where, IsPODTag<false>) // FUNCTION: SHH 0x10097510
+	inline void MoveOpt(In first, In last, Out where, IsPODTag<false>) // FUNCTION: SHH 0x10097510 // FUNCTION: SHH360 0x827cacf0
 	{
 		typedef typename ValueOf<In>::Type T;
 
@@ -115,7 +115,7 @@ namespace detail {
 
 
 	template <class In>
-	inline void DestroyOpt(In first, In last, IsPODTag<false>) // FUNCTION: SHH 0x10097480 // FUNCTION: SHH 0x1009e040
+	inline void DestroyOpt(In first, In last, IsPODTag<false>) // FUNCTION: SHH 0x10097480 // FUNCTION: SHH 0x1009e040 // FUNCTION: SHH360 0x827cac60 // FUNCTION: SHH360 0x82236108
 	{
 		typedef typename ValueOf<In>::Type T;
 		for (; first != last; ++first)
@@ -136,7 +136,7 @@ namespace detail {
 
 
 	template <class In, class Out>
-	inline void UninitializedCopy(In first, In last, Out where) // FUNCTION: SHH 0x100976f0
+	inline void UninitializedCopy(In first, In last, Out where) // FUNCTION: SHH 0x100976f0 // FUNCTION: SHH360 0x827caf08
 	{
 
 
@@ -149,7 +149,7 @@ namespace detail {
 
 
 	template <class In, class Out>
-	inline void Move(In first, In last, Out where) // FUNCTION: SHH 0x10097730 // FUNCTION: SHH 0x1009e100
+	inline void Move(In first, In last, Out where) // FUNCTION: SHH 0x10097730 // FUNCTION: SHH 0x1009e100 // FUNCTION: SHH360 0x827caf48 // FUNCTION: SHH360 0x822385e0
 	{
 
 
@@ -175,7 +175,7 @@ namespace detail {
 
 
 	template <class In>
-	inline void Destroy(In first, In last) // FUNCTION: SHH 0x100974c0
+	inline void Destroy(In first, In last) // FUNCTION: SHH 0x100974c0 // FUNCTION: SHH360 0x827cacb0
 	{
 
 

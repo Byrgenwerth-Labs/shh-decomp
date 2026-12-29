@@ -18,7 +18,7 @@ TSimpleParticleSystem* TSimpleParticleSystem::s_pSystems;
 
 
 
-TSimpleParticleMaterial::~TSimpleParticleMaterial() // FUNCTION: SHH 0x10fea0d0
+TSimpleParticleMaterial::~TSimpleParticleMaterial() // FUNCTION: SHH 0x10fea0d0 // FUNCTION: SHH360 0x8282a988
 {
 	m_pRenderable->MarkForDeletion();
 
@@ -26,7 +26,7 @@ TSimpleParticleMaterial::~TSimpleParticleMaterial() // FUNCTION: SHH 0x10fea0d0
 }
 
 
-void TSimpleParticleMaterial::SetRenderable(TRndImmGeometry* pRenderable) // FUNCTION: SHH 0x10fea170
+void TSimpleParticleMaterial::SetRenderable(TRndImmGeometry* pRenderable) // FUNCTION: SHH 0x10fea170 // FUNCTION: SHH360 0x8282aa10
 {
 
 
@@ -41,13 +41,13 @@ void TSimpleParticleMaterial::SetRenderable(TRndImmGeometry* pRenderable) // FUN
 
 
 // TSimpleParticleSystem::TSimpleParticleSystem
-TSimpleParticleSystem::TSimpleParticleSystem() : m_pMaterials(0), m_vFreeHead(0), m_pParticles(0), m_pParticlesBase(0) // FUNCTION: SHH 0x10fea1b0
+TSimpleParticleSystem::TSimpleParticleSystem() : m_pMaterials(0), m_vFreeHead(0), m_pParticles(0), m_pParticlesBase(0) // FUNCTION: SHH 0x10fea1b0 // FUNCTION: SHH360 0x8282aa58
 {
 
 }
 
 // TSimpleParticleSystem::~TSimpleParticleSystem
-TSimpleParticleSystem::~TSimpleParticleSystem() // FUNCTION: SHH 0x10fea1f0
+TSimpleParticleSystem::~TSimpleParticleSystem() // FUNCTION: SHH 0x10fea1f0 // FUNCTION: SHH360 0x8282ad10
 {
 	TSimpleParticleSystem* pSystem = s_pSystems;
 	TSimpleParticleSystem** ppSystem = &s_pSystems;
@@ -105,7 +105,7 @@ TSimpleParticleSystem::~TSimpleParticleSystem() // FUNCTION: SHH 0x10fea1f0
 
 }
 
-TSimpleParticleMaterial* TSimpleParticleSystem::RegisterMaterial(TResource<TRndMaterial>& pMaterial, TRndImmGeometry* pGeometry, unsigned int renderList) // FUNCTION: SHH 0x10fea330
+TSimpleParticleMaterial* TSimpleParticleSystem::RegisterMaterial(TResource<TRndMaterial>& pMaterial, TRndImmGeometry* pGeometry, unsigned int renderList) // FUNCTION: SHH 0x10fea330 // FUNCTION: SHH360 0x8282ae58
 {
 	TSimpleParticleMaterial* pMat = s_pMaterialList;
 	TSimpleParticleMaterial** ppLink = &s_pMaterialList;
@@ -141,7 +141,7 @@ TSimpleParticleMaterial* TSimpleParticleSystem::RegisterMaterial(TResource<TRndM
 
 
 // TSimpleParticleSystem::ShutDown
-void TSimpleParticleSystem::ShutDown() // FUNCTION: SHH 0x10fea450
+void TSimpleParticleSystem::ShutDown() // FUNCTION: SHH 0x10fea450 // FUNCTION: SHH360 0x8282aad0
 {
 	TSimpleParticleSystem* pSimpleSystem = s_pSystems;
 	while (pSimpleSystem)
@@ -160,7 +160,7 @@ void TSimpleParticleSystem::ShutDown() // FUNCTION: SHH 0x10fea450
 	s_pMaterialList = 0;
 }
 
-TSimpleParticle* TSimpleParticleMaterial::SpawnNewParticle() // FUNCTION: SHH 0x10fea520
+TSimpleParticle* TSimpleParticleMaterial::SpawnNewParticle() // FUNCTION: SHH 0x10fea520 // FUNCTION: SHH360 0x8282abb0
 {
 	TSimpleParticle* pParticle = m_pSystem->m_vFreeHead;
 
@@ -181,7 +181,7 @@ TSimpleParticle* TSimpleParticleMaterial::SpawnNewParticle() // FUNCTION: SHH 0x
 
 
 // TSimpleParticleSystem::GetNumParticlesUsed
-int TSimpleParticleSystem::GetNumParticlesUsed() // FUNCTION: SHH 0x10fea590
+int TSimpleParticleSystem::GetNumParticlesUsed() // FUNCTION: SHH 0x10fea590 // FUNCTION: SHH360 0x8282abf8
 {
 	if (m_pMaterials)
 
@@ -190,7 +190,7 @@ int TSimpleParticleSystem::GetNumParticlesUsed() // FUNCTION: SHH 0x10fea590
 	return 0;
 }
 // TSimpleParticleSystem::UpdateParticles
-void TSimpleParticleSystem::UpdateParticles(const float elapsedTime) // FUNCTION: SHH 0x10fea5c0
+void TSimpleParticleSystem::UpdateParticles(const float elapsedTime) // FUNCTION: SHH 0x10fea5c0 // FUNCTION: SHH360 0x8282ac18
 {
 	if (elapsedTime < 0.00001f)
 		return;
@@ -207,7 +207,7 @@ void TSimpleParticleSystem::UpdateParticles(const float elapsedTime) // FUNCTION
 }
 
 
-void TSimpleParticleSystem::RenderParticles(TRndCamera* camera) // FUNCTION: SHH 0x10fea610
+void TSimpleParticleSystem::RenderParticles(TRndCamera* camera) // FUNCTION: SHH 0x10fea610 // FUNCTION: SHH360 0x8282af88
 {
 	if (!camera)
 		return;
@@ -237,7 +237,7 @@ void TSimpleParticleSystem::RenderParticles(TRndCamera* camera) // FUNCTION: SHH
 
 
 
-void TPointSpriteParticle::RenderParticles(TSimpleParticleMaterial* pMaterial, TRndCamera* camera) // FUNCTION: SHH 0x10fea680
+void TPointSpriteParticle::RenderParticles(TSimpleParticleMaterial* pMaterial, TRndCamera* camera) // FUNCTION: SHH 0x10fea680 // FUNCTION: SHH360 0x8282b008
 {
 	pMaterial->m_pRenderable->VisualHint_Texture(pMaterial->m_pTexture, TResource<TRndMaterial>::Null, 0, false);
 	pMaterial->m_pRenderable->AddToRenderList(pMaterial->m_renderList, -1);
@@ -246,7 +246,7 @@ void TPointSpriteParticle::RenderParticles(TSimpleParticleMaterial* pMaterial, T
 
 
 
-void TVelocitySpriteParticle::RenderParticles(TSimpleParticleMaterial* pMaterial, TRndCamera* camera) // FUNCTION: SHH 0x10fea740
+void TVelocitySpriteParticle::RenderParticles(TSimpleParticleMaterial* pMaterial, TRndCamera* camera) // FUNCTION: SHH 0x10fea740 // FUNCTION: SHH360 0x8282b060
 {
 	pMaterial->m_pRenderable->VisualHint_Texture(pMaterial->m_pTexture, TResource<TRndMaterial>::Null, 0, false);
 	pMaterial->m_pRenderable->AddToRenderList(pMaterial->m_renderList, -1);
@@ -254,5 +254,5 @@ void TVelocitySpriteParticle::RenderParticles(TSimpleParticleMaterial* pMaterial
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10fea9d0 ??_GTSimpleParticleSystem@@UAEPAXI@Z
+// FUNCTION: SHH 0x10fea9d0 ??_GTSimpleParticleSystem@@UAEPAXI@Z // FUNCTION: SHH360 0x8282b0b8
 

@@ -32,20 +32,20 @@
 
 
 
-TAIMovementControllerAvoidCharacters::TAIMovementControllerAvoidCharacters() : m_fAvoidanceDot(0.0f), m_bControllerActive(false), m_bQueueing(false) // FUNCTION: SHH 0x1069b8c0
+TAIMovementControllerAvoidCharacters::TAIMovementControllerAvoidCharacters() : m_fAvoidanceDot(0.0f), m_bControllerActive(false), m_bQueueing(false) // FUNCTION: SHH 0x1069b8c0 // FUNCTION: SHH360 0x826404f0
 {
 	TAIDatabaseMgr::GetInstance()->RegisterNotifyOnRefresh(this);
 	m_dCharacters.Reserve(5);
 	m_dIgnoreList.SetLength(1, 0);
 }
 
-TAIMovementControllerAvoidCharacters::~TAIMovementControllerAvoidCharacters() // FUNCTION: SHH 0x1069b9b0
+TAIMovementControllerAvoidCharacters::~TAIMovementControllerAvoidCharacters() // FUNCTION: SHH 0x1069b9b0 // FUNCTION: SHH360 0x82640410
 {
 	TAIDatabaseMgr::GetInstance()->UnRegisterNotifyOnRefresh(this);
 }
 
 
-bool TAIMovementControllerAvoidCharacters::Initialize(TAI* pAI, const TMovementControllerEntry& xmlData, TAIMovement* pMovement) // FUNCTION: SHH 0x1069ba30
+bool TAIMovementControllerAvoidCharacters::Initialize(TAI* pAI, const TMovementControllerEntry& xmlData, TAIMovement* pMovement) // FUNCTION: SHH 0x1069ba30 // FUNCTION: SHH360 0x82640300
 {
 	if (!Parent::Initialize(pAI, xmlData, pMovement))
 		return false;
@@ -62,7 +62,7 @@ bool TAIMovementControllerAvoidCharacters::Initialize(TAI* pAI, const TMovementC
 
 
 
-void TAIMovementControllerAvoidCharacters::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x1069ba70
+void TAIMovementControllerAvoidCharacters::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x1069ba70 // FUNCTION: SHH360 0x82640368
 {
 
 	m_fAvoidanceDot = m_pAI->GetAttributes()->Get_Nav_CharAvoidanceDotCompare();
@@ -77,7 +77,7 @@ void TAIMovementControllerAvoidCharacters::NotifyDatabaseRefreshed() // FUNCTION
 
 
 
-unsigned int TAIMovementControllerAvoidCharacters::Evaluate(bool bControllersBypassed) // FUNCTION: SHH 0x1069bab0
+unsigned int TAIMovementControllerAvoidCharacters::Evaluate(bool bControllersBypassed) // FUNCTION: SHH 0x1069bab0 // FUNCTION: SHH360 0x82641358
 {
 	return TestForCharacterAvoidance(bControllersBypassed);
 }
@@ -92,7 +92,7 @@ unsigned int TAIMovementControllerAvoidCharacters::Evaluate(bool bControllersByp
 
 
 
-unsigned int TAIMovementControllerAvoidCharacters::TestForCharacterAvoidance(bool bControllersBypassed) // FUNCTION: SHH 0x1069bad0
+unsigned int TAIMovementControllerAvoidCharacters::TestForCharacterAvoidance(bool bControllersBypassed) // FUNCTION: SHH 0x1069bad0 // STUB: SHH360 0x826405d0
 {
 	ICharacter* pCharacter = NULL;
 
@@ -354,7 +354,7 @@ unsigned int TAIMovementControllerAvoidCharacters::TestForCharacterAvoidance(boo
 }
 
 
-void TAIMovementControllerAvoidCharacters::DebugText(TArray<TString>& text, TAI* pAI) const // FUNCTION: SHH 0x1069dcb0
+void TAIMovementControllerAvoidCharacters::DebugText(TArray<TString>& text, TAI* pAI) const // FUNCTION: SHH 0x1069dcb0 // FUNCTION: SHH360 0x82641360
 {
 	if (m_bControllerActive)
 	{
@@ -364,11 +364,11 @@ void TAIMovementControllerAvoidCharacters::DebugText(TArray<TString>& text, TAI*
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1069e650 ??_GTAIMovementControllerAvoidCharacters@@UAEPAXI@Z
-// FUNCTION: SHH 0x1069e640 ?NotifyBypassed@TAIMovementControllerBase@@UAEXXZ
+// FUNCTION: SHH 0x1069e650 ??_GTAIMovementControllerAvoidCharacters@@UAEPAXI@Z // FUNCTION: SHH360 0x82640470
+// FUNCTION: SHH 0x1069e640 ?NotifyBypassed@TAIMovementControllerBase@@UAEXXZ // FUNCTION: SHH360 0x82640468
 
-// FUNCTION: SHH 0x1069e690 ?Clear@?$TArray@PAUICharacter@@@@QAEXXZ
-// FUNCTION: SHH 0x1069e710 ?Contains@?$TArray@PAUICharacter@@@@QBE_NABQAUICharacter@@@Z
+// FUNCTION: SHH 0x1069e690 ?Clear@?$TArray@PAUICharacter@@@@QAEXXZ // FUNCTION: SHH360 0x826403c8
+// FUNCTION: SHH 0x1069e710 ?Contains@?$TArray@PAUICharacter@@@@QBE_NABQAUICharacter@@@Z // FUNCTION: SHH360 0x82640380
 
 template void TArray<ICharacter*>::Clear();
 template bool TArray<ICharacter*>::Contains(ICharacter* const&)const ;

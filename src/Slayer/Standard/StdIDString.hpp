@@ -5,7 +5,7 @@ struct TString;
 struct TArchive;
 
 // The legacy ID mask discards the upper word and the high bit of the lower word.
-inline unsigned __int64 ConvertToCRC64(unsigned int crc1, unsigned int crc2) // FUNCTION: SHH 0x100cc110
+inline unsigned __int64 ConvertToCRC64(unsigned int crc1, unsigned int crc2) // FUNCTION: SHH 0x100cc110 // STUB: SHH360 0x82220278
 {
 	return ((static_cast<unsigned __int64>(crc1) << 32) | crc2) & 0x7fffffff;
 }
@@ -52,7 +52,7 @@ inline unsigned __int64 TIDString::ToUlong() const
 // The comparisons combine the CRCs themselves: retail builds their left operand high word first, which a nested
 // ToUlong() expansion does not.
 
-inline bool operator==(const TIDString& lhs, const TIDString& rhs) // FUNCTION: SHH 0x1009a4b0
+inline bool operator==(const TIDString& lhs, const TIDString& rhs) // FUNCTION: SHH 0x1009a4b0 // STUB: SHH360 0x82220288
 {
 	return ConvertToCRC64(lhs.m_CRC_1, lhs.m_CRC_2) == ConvertToCRC64(rhs.m_CRC_1, rhs.m_CRC_2);
 }
@@ -62,7 +62,7 @@ inline bool operator!=(const TIDString& lhs, const TIDString& rhs)
 	return ConvertToCRC64(lhs.m_CRC_1, lhs.m_CRC_2) != ConvertToCRC64(rhs.m_CRC_1, rhs.m_CRC_2);
 }
 
-inline bool operator<(const TIDString& l, const TIDString& r) // FUNCTION: SHH 0x10ef8dd0
+inline bool operator<(const TIDString& l, const TIDString& r) // FUNCTION: SHH 0x10ef8dd0 // STUB: SHH360 0x82875988
 {
 	return ConvertToCRC64(l.m_CRC_1, l.m_CRC_2) < ConvertToCRC64(r.m_CRC_1, r.m_CRC_2);
 }

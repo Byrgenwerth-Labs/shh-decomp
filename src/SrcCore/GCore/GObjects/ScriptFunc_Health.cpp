@@ -23,22 +23,22 @@
 
 
 
-void scripting::TScriptCharacter::Health_SetCritical(float critical) // FUNCTION: SHH 0x105bbe90
+void scripting::TScriptCharacter::Health_SetCritical(float critical) // FUNCTION: SHH 0x105bbe90 // FUNCTION: SHH360 0x825a19c8
 {
 	m_owner->m_fCriticalHealth = critical;
 }
 
-bool scripting::TScriptCharacter::Health_Critical() // FUNCTION: SHH 0x105bbeb0
+bool scripting::TScriptCharacter::Health_Critical() // FUNCTION: SHH 0x105bbeb0 // STUB: SHH360 0x825a19d8
 {
 	return m_owner->Health_Critical();
 }
 
-float scripting::TScriptCharacter::Health_GetCriticalPoints() // FUNCTION: SHH 0x105bbf00
+float scripting::TScriptCharacter::Health_GetCriticalPoints() // FUNCTION: SHH 0x105bbf00 // FUNCTION: SHH360 0x825a1a08
 {
 	return m_owner->m_fCriticalHealth;
 }
 
-bool scripting::TScriptCharacter::Target_IsDeathInitiated() // FUNCTION: SHH 0x105bbf20
+bool scripting::TScriptCharacter::Target_IsDeathInitiated() // FUNCTION: SHH 0x105bbf20 // FUNCTION: SHH360 0x825a1ca8
 {
 	ICharacter* pTarget = rtti_cast<ICharacter>(TGO::GetObject(m_scriptData->m_pTargetFinder->GetTarget(), false));
 	if (!pTarget)
@@ -46,7 +46,7 @@ bool scripting::TScriptCharacter::Target_IsDeathInitiated() // FUNCTION: SHH 0x1
 	return pTarget->IsDeathInitiated();
 }
 
-bool scripting::TScriptCharacter::Target_Health_Critical() // FUNCTION: SHH 0x105bbf70
+bool scripting::TScriptCharacter::Target_Health_Critical() // FUNCTION: SHH 0x105bbf70 // STUB: SHH360 0x825a1d40
 {
 	ICharacter* pTarget = rtti_cast<ICharacter>(TGO::GetObject(m_scriptData->m_pTargetFinder->GetTarget(), false));
 	if (!pTarget)
@@ -54,48 +54,48 @@ bool scripting::TScriptCharacter::Target_Health_Critical() // FUNCTION: SHH 0x10
 	return pTarget->Health_Critical();
 }
 
-void scripting::TScriptCharacter::Health_InitialSetup(float health) // FUNCTION: SHH 0x105bbff0
+void scripting::TScriptCharacter::Health_InitialSetup(float health) // FUNCTION: SHH 0x105bbff0 // FUNCTION: SHH360 0x825a1a18
 {
 	m_owner->Health_InitialSetup(health);
 }
 
 
-void scripting::TScriptCharacter::Health_InitialSetup(float health, float max) // FUNCTION: SHH 0x105bc010
+void scripting::TScriptCharacter::Health_InitialSetup(float health, float max) // FUNCTION: SHH 0x105bc010 // STUB: SHH360 0x825a1a20
 {
 	m_owner->Health_InitialSetup(health, max);
 }
 
-float scripting::TScriptCharacter::Health_GetPercentage() // FUNCTION: SHH 0x105bc050
+float scripting::TScriptCharacter::Health_GetPercentage() // FUNCTION: SHH 0x105bc050 // FUNCTION: SHH360 0x825a1a38
 {
 	return m_owner->Health_Get() * 100.0f / m_owner->Health_GetMax();
 }
 
-float scripting::TScriptCharacter::Health_GetPoints() // FUNCTION: SHH 0x105bc090
+float scripting::TScriptCharacter::Health_GetPoints() // FUNCTION: SHH 0x105bc090 // FUNCTION: SHH360 0x825a1a88
 {
 	return m_owner->Health_Get();
 }
 
-float scripting::TScriptCharacter::Health_GetMax() // FUNCTION: SHH 0x105bc0b0
+float scripting::TScriptCharacter::Health_GetMax() // FUNCTION: SHH 0x105bc0b0 // FUNCTION: SHH360 0x825a1a90
 {
 	return m_owner->Health_GetMax();
 }
 
-void scripting::TScriptCharacter::Health_SetAmount(float amount) // FUNCTION: SHH 0x105bc0d0
+void scripting::TScriptCharacter::Health_SetAmount(float amount) // FUNCTION: SHH 0x105bc0d0 // FUNCTION: SHH360 0x825a1a98
 {
 	m_owner->Health_SetAmount(amount);
 }
 
-void scripting::TScriptCharacter::Health_RestorePoints(float amount) // FUNCTION: SHH 0x105bc0f0
+void scripting::TScriptCharacter::Health_RestorePoints(float amount) // FUNCTION: SHH 0x105bc0f0 // STUB: SHH360 0x825a1aa0
 {
 	m_owner->Health_Change(amount, false, 0);
 }
 
-void scripting::TScriptCharacter::Health_RestorePercentage(float amount) // FUNCTION: SHH 0x105bc120
+void scripting::TScriptCharacter::Health_RestorePercentage(float amount) // FUNCTION: SHH 0x105bc120 // STUB: SHH360 0x825a1ac0
 {
 	m_owner->Health_Change(
 		m_owner->Health_GetMax() * amount / 100.0, false, 0);
 }
-float scripting::TScriptCharacter::TargetHealth_GetPercentage() // FUNCTION: SHH 0x105bc170
+float scripting::TScriptCharacter::TargetHealth_GetPercentage() // FUNCTION: SHH 0x105bc170 // FUNCTION: SHH360 0x825a1df8
 {
 	ICharacter* pTarget = rtti_cast<ICharacter>(TGO::GetObject(m_scriptData->m_pTargetFinder->GetTarget(), false));
 
@@ -108,7 +108,7 @@ float scripting::TScriptCharacter::TargetHealth_GetPercentage() // FUNCTION: SHH
 		return 0.0f;
 }
 
-float scripting::TScriptCharacter::TargetHealth_GetPoints(int optionalID) // FUNCTION: SHH 0x105bc210
+float scripting::TScriptCharacter::TargetHealth_GetPoints(int optionalID) // FUNCTION: SHH 0x105bc210 // FUNCTION: SHH360 0x825a1ee0
 {
 	IObject* obj = TGO::GetObject(optionalID ? optionalID : m_scriptData->m_pTargetFinder->GetTarget(), false);
 	ICharacter* pTarget = rtti_cast<ICharacter>(obj);
@@ -126,7 +126,7 @@ float scripting::TScriptCharacter::TargetHealth_GetPoints(int optionalID) // FUN
 	}
 }
 
-void scripting::TScriptCharacter::Damage(float amount, int optionalType) // FUNCTION: SHH 0x105bc2c0
+void scripting::TScriptCharacter::Damage(float amount, int optionalType) // FUNCTION: SHH 0x105bc2c0 // STUB: SHH360 0x825a1b38
 {
 	TScriptData_Damage dmg;
 	dmg.m_attackerID = 0;
@@ -143,7 +143,7 @@ void scripting::TScriptCharacter::Damage(float amount, int optionalType) // FUNC
 	m_scriptData->pState->ExecuteScript(TIDStringLiteral("DamageReceived"), &dmg);
 }
 
-void scripting::TScriptCharacter::Damage_Target(float amount, int optionalType, int optionalID) // FUNCTION: SHH 0x105bc3f0
+void scripting::TScriptCharacter::Damage_Target(float amount, int optionalType, int optionalID) // FUNCTION: SHH 0x105bc3f0 // STUB: SHH360 0x825a1fc8
 {
 	if (ScriptFunc_GetStreamMode())
 		return;
@@ -177,13 +177,13 @@ void scripting::TScriptCharacter::Damage_Target(float amount, int optionalType, 
 	}
 }
 
-void scripting::TScriptCharacter::Damage_Kill() // FUNCTION: SHH 0x105bc590
+void scripting::TScriptCharacter::Damage_Kill() // FUNCTION: SHH 0x105bc590 // FUNCTION: SHH360 0x825a1c20
 {
 	Damage(Health_GetPoints() + 1.0f, 0);
 }
 
 
-void scripting::TScriptCharacter::Wounds_KillAll(int CharID) // FUNCTION: SHH 0x105bc5c0
+void scripting::TScriptCharacter::Wounds_KillAll(int CharID) // FUNCTION: SHH 0x105bc5c0 // FUNCTION: SHH360 0x825a1c68
 {
 	GetWoundManager()->KillAll(CharID);
 }

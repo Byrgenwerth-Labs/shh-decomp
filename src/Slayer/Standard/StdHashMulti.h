@@ -3,7 +3,11 @@
 
 #include <new>
 #include <string.h>
+#ifdef _XBOX
+#include <xtl.h>
+#else
 #include <windows.h>
+#endif
 #include "StdAssert.h"
 #include "StdMem_Track.h"
 

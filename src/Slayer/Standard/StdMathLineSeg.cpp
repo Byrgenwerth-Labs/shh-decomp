@@ -4,7 +4,7 @@
 #include <math.h>
 
 
-TVector ClosestPointOnLineToPosition(const TVector& vStart, const TVector& vEnd, const TVector& vPos) // FUNCTION: SHH 0x1007d940
+TVector ClosestPointOnLineToPosition(const TVector& vStart, const TVector& vEnd, const TVector& vPos) // FUNCTION: SHH 0x1007d940 // FUNCTION: SHH360 0x827bc600
 {
 	float fLineLengthSq = (vEnd - vStart).LengthSquared();
 	float fU = ((vPos.x - vStart.x) * (vEnd.x - vStart.x)
@@ -31,7 +31,7 @@ TVector ClosestPointOnLineToPosition(const TVector& vStart, const TVector& vEnd,
 
 
 
-TLineSegment::TLineSegment(const TLineSegment& other) // FUNCTION: SHH 0x1007dad0
+TLineSegment::TLineSegment(const TLineSegment& other) // FUNCTION: SHH 0x1007dad0 // FUNCTION: SHH360 0x827bc678
 	: m_vEnd(other.m_vEnd), m_vDir(other.m_vDir)
 {
 	// RULE-EXCEPTION: R36, retail leaves the cached squared length untouched.
@@ -39,7 +39,7 @@ TLineSegment::TLineSegment(const TLineSegment& other) // FUNCTION: SHH 0x1007dad
 
 
 
-TLineSegment& TLineSegment::operator=(const TLineSegment& other) // FUNCTION: SHH 0x1007db40
+TLineSegment& TLineSegment::operator=(const TLineSegment& other) // FUNCTION: SHH 0x1007db40 // FUNCTION: SHH360 0x827bc5c8
 {
 
 	if (this == &other)
@@ -56,7 +56,7 @@ TLineSegment& TLineSegment::operator=(const TLineSegment& other) // FUNCTION: SH
 }
 
 
-bool TLineSegment::Intersect(TLineSegment& otherseg, TVector& vIntersectPos) // FUNCTION: SHH 0x1007dba0
+bool TLineSegment::Intersect(TLineSegment& otherseg, TVector& vIntersectPos) // FUNCTION: SHH 0x1007dba0 // FUNCTION: SHH360 0x827bcd00
 {
 
 
@@ -88,7 +88,7 @@ bool TLineSegment::Intersect(TLineSegment& otherseg, TVector& vIntersectPos) // 
 
 
 
-float TLineSegment::DistanceSquared(const TLineSegment& otherseg, float& fOriginDist, float& fEndDist) // FUNCTION: SHH 0x1007dca0
+float TLineSegment::DistanceSquared(const TLineSegment& otherseg, float& fOriginDist, float& fEndDist) // FUNCTION: SHH 0x1007dca0 // FUNCTION: SHH360 0x827bc6b0
 {
 	TVector w0 = m_vEnd - otherseg.m_vEnd;
 	float b = m_vDir ^ otherseg.m_vDir;
@@ -186,7 +186,7 @@ float TLineSegment::DistanceSquared(const TLineSegment& otherseg, float& fOrigin
 }
 
 
-float TLineSegment::DistanceSquared(const TVector& point, float& SegmentRatio) // FUNCTION: SHH 0x1007e0e0
+float TLineSegment::DistanceSquared(const TVector& point, float& SegmentRatio) // FUNCTION: SHH 0x1007e0e0 // FUNCTION: SHH360 0x827bc8a8
 {
 	TVector vOffset = point - m_vEnd;
 	float fDot = vOffset ^ m_vDir;
@@ -214,7 +214,7 @@ float TLineSegment::DistanceSquared(const TVector& point, float& SegmentRatio) /
 }
 
 
-TVector TLineSegment::ClosestPoint(TVector& vPos) // FUNCTION: SHH 0x1007e1f0
+TVector TLineSegment::ClosestPoint(TVector& vPos) // FUNCTION: SHH 0x1007e1f0 // STUB: SHH360 0x827bc960
 {
 	TVector vOffset = vPos - m_vEnd;
 	float fDot = vOffset ^ m_vDir;
@@ -239,7 +239,7 @@ TVector TLineSegment::ClosestPoint(TVector& vPos) // FUNCTION: SHH 0x1007e1f0
 }
 
 
-void TLineSegment::ClosestPoints(TLineSegment& otherseg, TVector& point1, TVector& point2) // FUNCTION: SHH 0x1007e2e0
+void TLineSegment::ClosestPoints(TLineSegment& otherseg, TVector& point1, TVector& point2) // FUNCTION: SHH 0x1007e2e0 // FUNCTION: SHH360 0x827bca28
 {
 	float fOriginDist, fEndDist;
 	TVector w0 = m_vEnd - otherseg.m_vEnd;
@@ -337,7 +337,7 @@ void TLineSegment::ClosestPoints(TLineSegment& otherseg, TVector& point1, TVecto
 }
 
 
-void TLineSegment::GetAABB(TBoundBox& bBoundBox) // FUNCTION: SHH 0x1007e740
+void TLineSegment::GetAABB(TBoundBox& bBoundBox) // FUNCTION: SHH 0x1007e740 // FUNCTION: SHH360 0x827bcc58
 {
 	bBoundBox.Reset();
 	bBoundBox.AddPoint(m_vEnd);

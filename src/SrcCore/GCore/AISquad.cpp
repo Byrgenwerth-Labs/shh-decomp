@@ -42,7 +42,7 @@
 
 
 
-TAISquad::TAISquad() // FUNCTION: SHH 0x106e1d30
+TAISquad::TAISquad() // FUNCTION: SHH 0x106e1d30 // FUNCTION: SHH360 0x8266f300
 	: m_pCurrentActivity(0), m_squadID(~0u), m_eCharClass(CHARCLASS_INVALID), m_pSquadLeader(0), m_bTestedAllActivities(true), m_iNextActivityToTest(0)
 {
 
@@ -68,7 +68,7 @@ TAISquad::TAISquad() // FUNCTION: SHH 0x106e1d30
 	m_dActivityList.Sort((int (*)(TAIActivity* const*, TAIActivity* const*))CompareActivities);
 }
 
-TAISquad::~TAISquad() // FUNCTION: SHH 0x106e1f80
+TAISquad::~TAISquad() // FUNCTION: SHH 0x106e1f80 // FUNCTION: SHH360 0x8266eb68
 {
 
 
@@ -84,7 +84,7 @@ TAISquad::~TAISquad() // FUNCTION: SHH 0x106e1f80
 
 }
 
-int TAISquad::CompareActivities(const TAIActivity** ppActivity1, const TAIActivity** ppActivity2) // FUNCTION: SHH 0x106e2060
+int TAISquad::CompareActivities(const TAIActivity** ppActivity1, const TAIActivity** ppActivity2) // FUNCTION: SHH 0x106e2060 // FUNCTION: SHH360 0x8266dd20
 {
 	int iPriority1 = (*ppActivity1)->GetPriority();
 	int iPriority2 = (*ppActivity2)->GetPriority();
@@ -102,7 +102,7 @@ int TAISquad::CompareActivities(const TAIActivity** ppActivity1, const TAIActivi
 
 
 
-bool TAISquad::Initialize(unsigned int squadID, EAICharClass eCharClass) // FUNCTION: SHH 0x106e20a0
+bool TAISquad::Initialize(unsigned int squadID, EAICharClass eCharClass) // FUNCTION: SHH 0x106e20a0 // FUNCTION: SHH360 0x8266eec0
 {
 	m_squadID = squadID;
 	m_eCharClass = eCharClass;
@@ -122,12 +122,12 @@ bool TAISquad::Initialize(unsigned int squadID, EAICharClass eCharClass) // FUNC
 
 
 
-void TAISquad::SetSquadID(unsigned int squadID) // FUNCTION: SHH 0x106e2130
+void TAISquad::SetSquadID(unsigned int squadID) // FUNCTION: SHH 0x106e2130 // FUNCTION: SHH360 0x8266dd50
 {
 	m_squadID = squadID;
 }
 
-void TAISquad::SetCharClass(EAICharClass eCharClass) // FUNCTION: SHH 0x106e2150
+void TAISquad::SetCharClass(EAICharClass eCharClass) // FUNCTION: SHH 0x106e2150 // FUNCTION: SHH360 0x8266dd58
 {
 	m_eCharClass = eCharClass;
 }
@@ -140,7 +140,7 @@ void TAISquad::SetCharClass(EAICharClass eCharClass) // FUNCTION: SHH 0x106e2150
 
 
 
-void TAISquad::AddSquadMember(TAI* pAI, TBoundBox& bbox) // FUNCTION: SHH 0x106e2170
+void TAISquad::AddSquadMember(TAI* pAI, TBoundBox& bbox) // FUNCTION: SHH 0x106e2170 // FUNCTION: SHH360 0x8266f5a8
 {
 
 
@@ -170,7 +170,7 @@ void TAISquad::AddSquadMember(TAI* pAI, TBoundBox& bbox) // FUNCTION: SHH 0x106e
 
 
 
-void TAISquad::HandleDeath(TAI* pAI) // FUNCTION: SHH 0x106e21f0
+void TAISquad::HandleDeath(TAI* pAI) // FUNCTION: SHH 0x106e21f0 // STUB: SHH360 0x8266efb0
 {
 	int iAt = -1;
 	if (m_dSquadMembers.FindItem(pAI, iAt))
@@ -219,7 +219,7 @@ void TAISquad::HandleDeath(TAI* pAI) // FUNCTION: SHH 0x106e21f0
 
 
 
-void TAISquad::ClearMembers() // FUNCTION: SHH 0x106e2340
+void TAISquad::ClearMembers() // FUNCTION: SHH 0x106e2340 // FUNCTION: SHH360 0x8266ed10
 {
 	ClearSquadLeader();
 	m_dSquadMembers.Clear();
@@ -233,7 +233,7 @@ void TAISquad::ClearMembers() // FUNCTION: SHH 0x106e2340
 
 
 
-void TAISquad::MergeSquad(TAISquad* pSquad) // FUNCTION: SHH 0x106e2370
+void TAISquad::MergeSquad(TAISquad* pSquad) // FUNCTION: SHH 0x106e2370 // FUNCTION: SHH360 0x8266f678
 {
 	if (!pSquad)
 		return;
@@ -272,7 +272,7 @@ void TAISquad::MergeSquad(TAISquad* pSquad) // FUNCTION: SHH 0x106e2370
 
 
 
-void TAISquad::InitActivities() // FUNCTION: SHH 0x106e2410
+void TAISquad::InitActivities() // FUNCTION: SHH 0x106e2410 // FUNCTION: SHH360 0x8266e150
 {
 	for (int unk1 = 0; unk1 < m_dActivityList.Length(); unk1++)
 	{
@@ -286,7 +286,7 @@ void TAISquad::InitActivities() // FUNCTION: SHH 0x106e2410
 
 
 
-void TAISquad::Reset() // FUNCTION: SHH 0x106e2470
+void TAISquad::Reset() // FUNCTION: SHH 0x106e2470 // FUNCTION: SHH360 0x8266ed68
 {
 	m_squadID = ~0u;
 	ClearMembers();
@@ -351,7 +351,7 @@ bool TAISquad::ClearDeadMembers() // FUNCTION: SHH 0x106e2490
 
 
 
-bool TAISquad::Update() // FUNCTION: SHH 0x106e25a0
+bool TAISquad::Update() // FUNCTION: SHH 0x106e25a0 // STUB: SHH360 0x8266e218
 {
 	float fElapsedTime = TAITools::GetElapsedTime();
 
@@ -434,7 +434,7 @@ bool TAISquad::Update() // FUNCTION: SHH 0x106e25a0
 
 
 
-bool TAISquad::HasTarget(EAITargetType eTargetType) // FUNCTION: SHH 0x106e2790
+bool TAISquad::HasTarget(EAITargetType eTargetType) // FUNCTION: SHH 0x106e2790 // FUNCTION: SHH360 0x8266e450
 {
 	for (unsigned int unk1 = 0; unk1 < m_dSquadMembers.Length(); unk1++)
 	{
@@ -449,7 +449,7 @@ bool TAISquad::HasTarget(EAITargetType eTargetType) // FUNCTION: SHH 0x106e2790
 	}
 	return false;
 }
-bool TAISquad::SquadCanSeeTarget(EAITargetType eTargetType, unsigned int hTarget) // FUNCTION: SHH 0x106e2820
+bool TAISquad::SquadCanSeeTarget(EAITargetType eTargetType, unsigned int hTarget) // FUNCTION: SHH 0x106e2820 // FUNCTION: SHH360 0x8266e530
 {
 	for (unsigned int unk1 = 0; unk1 < m_dSquadMembers.Length(); unk1++)
 	{
@@ -465,7 +465,7 @@ bool TAISquad::SquadCanSeeTarget(EAITargetType eTargetType, unsigned int hTarget
 
 
 
-bool TAISquad::SquadRecentlySawTarget(EAITargetType eTargetType, unsigned int hTarget) // FUNCTION: SHH 0x106e28d0
+bool TAISquad::SquadRecentlySawTarget(EAITargetType eTargetType, unsigned int hTarget) // FUNCTION: SHH 0x106e28d0 // FUNCTION: SHH360 0x8266e628
 {
 	for (unsigned int unk1 = 0; unk1 < m_dSquadMembers.Length(); unk1++)
 	{
@@ -489,7 +489,7 @@ bool TAISquad::SquadRecentlySawTarget(EAITargetType eTargetType, unsigned int hT
 
 
 
-bool TAISquad::IsSquadEngaged() // FUNCTION: SHH 0x106e2980
+bool TAISquad::IsSquadEngaged() // FUNCTION: SHH 0x106e2980 // FUNCTION: SHH360 0x8266dd60
 {
 	return m_pCurrentActivity != 0;
 }
@@ -502,7 +502,7 @@ bool TAISquad::IsSquadEngaged() // FUNCTION: SHH 0x106e2980
 
 
 
-bool TAISquad::OverlapsSquad(TBoundBox& boundBox) // FUNCTION: SHH 0x106e29a0
+bool TAISquad::OverlapsSquad(TBoundBox& boundBox) // FUNCTION: SHH 0x106e29a0 // FUNCTION: SHH360 0x8266dd78
 {
 	if (!m_squadBound.IsValid())
 		return false;
@@ -520,7 +520,7 @@ bool TAISquad::OverlapsSquad(TBoundBox& boundBox) // FUNCTION: SHH 0x106e29a0
 
 
 
-void TAISquad::UpdateSquadLeader() // FUNCTION: SHH 0x106e29e0
+void TAISquad::UpdateSquadLeader() // FUNCTION: SHH 0x106e29e0 // FUNCTION: SHH360 0x8266e720
 {
 	if (!m_pSquadLeader || !m_dSquadMembers.Contains(m_pSquadLeader))
 	{
@@ -549,7 +549,7 @@ void TAISquad::UpdateSquadLeader() // FUNCTION: SHH 0x106e29e0
 
 
 
-void TAISquad::MonitorStanceChanges() // FUNCTION: SHH 0x106e2a80
+void TAISquad::MonitorStanceChanges() // FUNCTION: SHH 0x106e2a80 // FUNCTION: SHH360 0x8266f170
 {
 
 
@@ -572,22 +572,22 @@ void TAISquad::MonitorStanceChanges() // FUNCTION: SHH 0x106e2a80
 	}
 }
 
-// FUNCTION: SHH 0x106e2f90 ??0?$TArray@PAUTAIActivity@@@@QAE@XZ
-// FUNCTION: SHH 0x106e3010 ??1?$TArray@PAUTAIActivity@@@@UAE@XZ
-// FUNCTION: SHH 0x106e3100 ?Clear@?$TArray@PAUTAIActivity@@@@QAEXXZ
-// FUNCTION: SHH 0x106e3180 ?OnHeapSwitch@?$TArray@PAUTAIActivity@@@@UAEXXZ
-// FUNCTION: SHH 0x106e31c0 ?OnHeapReset@?$TArray@PAUTAIActivity@@@@UAEXXZ
-// FUNCTION: SHH 0x106e3280 ?Add@?$TArray@PAUTAIActivity@@@@QAEHABQAUTAIActivity@@@Z
-// FUNCTION: SHH 0x106e33e0 ?Sort@?$TArray@PAUTAIActivity@@@@QAEXP6AHPBQAUTAIActivity@@0@Z@Z
-// FUNCTION: SHH 0x106e3410 ??_G?$TArray@PAUTAIActivity@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x106e3450 ?At@?$TArray@PAUTAIActivity@@@@QAEAAPAUTAIActivity@@H@Z
-// FUNCTION: SHH 0x106e3540 ?Sort@?$TArray@PAUTAIActivity@@@@QAEXHHP6AHPBQAUTAIActivity@@0@Z@Z
-// FUNCTION: SHH 0x106e3650 ?Expand@?$TArray@PAUTAIActivity@@@@AAEXH@Z
-// FUNCTION: SHH 0x106e36f0 ?MoveToNewBuffer@?$TArray@PAUTAIActivity@@@@AAEXXZ
-// FUNCTION: SHH 0x106e37a0 ?SetAllocLength@?$TArray@PAUTAIActivity@@@@QAEXH@Z
-// FUNCTION: SHH 0x106e3950 ?Allocate@?$TArray@PAUTAIActivity@@@@CAPAPAUTAIActivity@@H@Z
-// FUNCTION: SHH 0x106e39a0 ?Erase@?$TArray@PAUTAIActivity@@@@QAEXPAPAUTAIActivity@@0@Z
-// FUNCTION: SHH 0x106e2ed0 ??_GTAISquad@@UAEPAXI@Z
+// FUNCTION: SHH 0x106e2f90 ??0?$TArray@PAUTAIActivity@@@@QAE@XZ // FUNCTION: SHH360 0x8266ddd8
+// FUNCTION: SHH 0x106e3010 ??1?$TArray@PAUTAIActivity@@@@UAE@XZ // FUNCTION: SHH360 0x8266e848
+// FUNCTION: SHH 0x106e3100 ?Clear@?$TArray@PAUTAIActivity@@@@QAEXXZ // FUNCTION: SHH360 0x8266e8c0
+// FUNCTION: SHH 0x106e3180 ?OnHeapSwitch@?$TArray@PAUTAIActivity@@@@UAEXXZ // FUNCTION: SHH360 0x8266de30
+// FUNCTION: SHH 0x106e31c0 ?OnHeapReset@?$TArray@PAUTAIActivity@@@@UAEXXZ // FUNCTION: SHH360 0x8266e908
+// FUNCTION: SHH 0x106e3280 ?Add@?$TArray@PAUTAIActivity@@@@QAEHABQAUTAIActivity@@@Z // FUNCTION: SHH360 0x8266f220
+// FUNCTION: SHH 0x106e33e0 ?Sort@?$TArray@PAUTAIActivity@@@@QAEXP6AHPBQAUTAIActivity@@0@Z@Z // FUNCTION: SHH360 0x8266e048
+// FUNCTION: SHH 0x106e3410 ??_G?$TArray@PAUTAIActivity@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8266e970
+// FUNCTION: SHH 0x106e3450 ?At@?$TArray@PAUTAIActivity@@@@QAEAAPAUTAIActivity@@H@Z // FUNCTION: SHH360 0x8266de88
+// FUNCTION: SHH 0x106e3540 ?Sort@?$TArray@PAUTAIActivity@@@@QAEXHHP6AHPBQAUTAIActivity@@0@Z@Z // FUNCTION: SHH360 0x8266df10
+// FUNCTION: SHH 0x106e3650 ?Expand@?$TArray@PAUTAIActivity@@@@AAEXH@Z // STUB: SHH360 0x8266edc8
+// FUNCTION: SHH 0x106e36f0 ?MoveToNewBuffer@?$TArray@PAUTAIActivity@@@@AAEXXZ // FUNCTION: SHH360 0x8266e9c0
+// FUNCTION: SHH 0x106e37a0 ?SetAllocLength@?$TArray@PAUTAIActivity@@@@QAEXH@Z // FUNCTION: SHH360 0x8266ea50
+// FUNCTION: SHH 0x106e3950 ?Allocate@?$TArray@PAUTAIActivity@@@@CAPAPAUTAIActivity@@H@Z // FUNCTION: SHH360 0x8266dfc0
+// FUNCTION: SHH 0x106e39a0 ?Erase@?$TArray@PAUTAIActivity@@@@QAEXPAPAUTAIActivity@@0@Z // FUNCTION: SHH360 0x8266e088
+// FUNCTION: SHH 0x106e2ed0 ??_GTAISquad@@UAEPAXI@Z // FUNCTION: SHH360 0x8266ee70
 
 template TArray<TAIActivity*>::TArray();
 template TArray<TAIActivity*>::~TArray();

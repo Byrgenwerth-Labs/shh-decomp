@@ -57,7 +57,7 @@ namespace
 	};
 }
 
-bool TSilentHillControllerBinding::Serialize(TArchive& arch) // FUNCTION: SHH 0x10e1fb10
+bool TSilentHillControllerBinding::Serialize(TArchive& arch) // FUNCTION: SHH 0x10e1fb10 // STUB: SHH360 0x82b20310
 {
 	arch << m_command;
 	arch << m_stream;
@@ -76,7 +76,7 @@ bool TSilentHillControllerBinding::Serialize(TArchive& arch) // FUNCTION: SHH 0x
 
 	return arch.errorMessage == 0;
 }
-void TSilentHillControllerBinding::ClearBinding() // FUNCTION: SHH 0x10e1fc40
+void TSilentHillControllerBinding::ClearBinding() // FUNCTION: SHH 0x10e1fc40 // STUB: SHH360 0x82b203b0
 {
 	m_previousDevice = m_currentDevice;
 	m_currentDevice = m_defaultDevice;
@@ -88,14 +88,14 @@ void TSilentHillControllerBinding::ClearBinding() // FUNCTION: SHH 0x10e1fc40
 	m_currentBinding = m_defaultBinding;
 }
 
-INSTANCE_IMPLEMENT(ISilentHillControllerRemapManager, IEntity) // FUNCTION: SHH 0x10e1fd20 // FUNCTION: SHH 0x10e1fd30 // FUNCTION: SHH 0x10e1fd40 // FUNCTION: SHH 0x10e1fd50 // FUNCTION: SHH 0x10e1fd60
+INSTANCE_IMPLEMENT(ISilentHillControllerRemapManager, IEntity) // FUNCTION: SHH 0x10e1fd20 // FUNCTION: SHH 0x10e1fd30 // FUNCTION: SHH 0x10e1fd40 // FUNCTION: SHH 0x10e1fd50 // FUNCTION: SHH 0x10e1fd60 // FUNCTION: SHH360 0x82b203e0 // FUNCTION: SHH360 0x82b203f0 // FUNCTION: SHH360 0x82b20400 // FUNCTION: SHH360 0x82b20408 // STUB: SHH360 0x82b20418
 
-ISilentHillControllerRemapManager::ISilentHillControllerRemapManager() // FUNCTION: SHH 0x10e1fda0
+ISilentHillControllerRemapManager::ISilentHillControllerRemapManager() // FUNCTION: SHH 0x10e1fda0 // FUNCTION: SHH360 0x82b21850
 {
 	managerFlags |= MANAGERFLAG_SINGLETON;
 }
 
-bool ISilentHillControllerRemapManager::SerializePersistentData(TArchive& arch) // FUNCTION: SHH 0x10e1fe10
+bool ISilentHillControllerRemapManager::SerializePersistentData(TArchive& arch) // FUNCTION: SHH 0x10e1fe10 // STUB: SHH360 0x82b229e8
 {
 	if (m_dBindingList.Length() < 1)
 		CreateBindingList();
@@ -111,7 +111,7 @@ bool ISilentHillControllerRemapManager::SerializePersistentData(TArchive& arch) 
 	return arch.errorMessage == 0;
 }
 
-bool ISilentHillControllerRemapManager::Init() // FUNCTION: SHH 0x10e1ff00
+bool ISilentHillControllerRemapManager::Init() // FUNCTION: SHH 0x10e1ff00 // FUNCTION: SHH360 0x82b22ac0
 {
 	if (!Parent::Init())
 		return false;
@@ -122,12 +122,12 @@ bool ISilentHillControllerRemapManager::Init() // FUNCTION: SHH 0x10e1ff00
 	return true;
 }
 
-void ISilentHillControllerRemapManager::InitInLevel() // FUNCTION: SHH 0x10e1ff40
+void ISilentHillControllerRemapManager::InitInLevel() // FUNCTION: SHH 0x10e1ff40 // FUNCTION: SHH360 0x82b219f0
 {
 	UpdateManager();
 }
 
-void ISilentHillControllerRemapManager::Object_Remove() // FUNCTION: SHH 0x10e1ff60
+void ISilentHillControllerRemapManager::Object_Remove() // FUNCTION: SHH 0x10e1ff60 // FUNCTION: SHH360 0x82b20448
 {
 }
 
@@ -136,12 +136,12 @@ unsigned char ISilentHillControllerRemapManager::GetInputStreamID() const // FUN
 	return static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream);
 }
 
-TInputStream* ISilentHillControllerRemapManager::GetInputStream() const // FUNCTION: SHH 0x10e1ff90
+TInputStream* ISilentHillControllerRemapManager::GetInputStream() const // FUNCTION: SHH 0x10e1ff90 // STUB: SHH360 0x82b20468
 {
 	return static_cast<TCommandManager*>(TCommandManager::GetSingleton())->GetInputStream(GetInputStreamID());
 }
 
-void ISilentHillControllerRemapManager::CreateBindingList() // FUNCTION: SHH 0x10e1ffd0
+void ISilentHillControllerRemapManager::CreateBindingList() // FUNCTION: SHH 0x10e1ffd0 // STUB: SHH360 0x82b22888
 {
 	for (unsigned char stream = 0; stream < REMAPPABLE_STREAMS; ++stream)
 	{
@@ -239,7 +239,7 @@ void ISilentHillControllerRemapManager::CreateBindingByCommand(unsigned char com
 		m_dBindingList.Add(controllerBinding);
 	}
 }
-void ISilentHillControllerRemapManager::UpdateManager() // FUNCTION: SHH 0x10e20380
+void ISilentHillControllerRemapManager::UpdateManager() // FUNCTION: SHH 0x10e20380 // STUB: SHH360 0x82b20e78
 {
 	for (int i = 0, numBindings = m_dBindingList.Length(); i < numBindings; ++i)
 	{
@@ -299,7 +299,7 @@ void ISilentHillControllerRemapManager::RemapCommand(unsigned char stream, unsig
 	ASSERT(FALSE);
 }
 
-bool ISilentHillControllerRemapManager::AreAllCommandsMapped() const // FUNCTION: SHH 0x10e20790
+bool ISilentHillControllerRemapManager::AreAllCommandsMapped() const // FUNCTION: SHH 0x10e20790 // STUB: SHH360 0x82b21c70
 {
 	static unsigned char commands[] =
 	{
@@ -417,7 +417,7 @@ const char* ISilentHillControllerRemapManager::GetIconFileNameFromCommand(unsign
 	return 0;
 }
 
-void ISilentHillControllerRemapManager::ResetAllCommandsToDefault() // FUNCTION: SHH 0x10e20c20
+void ISilentHillControllerRemapManager::ResetAllCommandsToDefault() // FUNCTION: SHH 0x10e20c20 // STUB: SHH360 0x82b222a8
 {
 	for (int i = 0; i < m_dBindingList.Length(); ++i)
 		ResetCommandToDefault(m_dBindingList.At(i).GetCommand());
@@ -575,18 +575,18 @@ unsigned char ISilentHillControllerRemapManager::GetDefaultBinding(unsigned char
 	return INPUT_OBJECT_INVALID;
 }
 
-// FUNCTION: SHH 0x10e21be0
-// FUNCTION: SHH 0x10e21c10
-// FUNCTION: SHH 0x10e21ca0
-// FUNCTION: SHH 0x10e21cd0
-// FUNCTION: SHH 0x10e21cf0
-// FUNCTION: SHH 0x10e21d00 ??_EISilentHillControllerRemapManager@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e21be0 // FUNCTION: SHH360 0x82b218f0
+// FUNCTION: SHH 0x10e21c10 // FUNCTION: SHH360 0x82b21928
+// FUNCTION: SHH 0x10e21ca0 // FUNCTION: SHH360 0x82b219b8
+// FUNCTION: SHH 0x10e21cd0 // FUNCTION: SHH360 0x82b218d8
+// FUNCTION: SHH 0x10e21cf0 // FUNCTION: SHH360 0x82b218e8
+// FUNCTION: SHH 0x10e21d00 ??_EISilentHillControllerRemapManager@@UAEPAXI@Z // FUNCTION: SHH360 0x82b22640
 // FUNCTION: SHH 0x10e21f20
 // FUNCTION: SHH 0x10e220e0
-// FUNCTION: SHH 0x10e22b00
-// FUNCTION: SHH 0x10e22c80
-// FUNCTION: SHH 0x10e22cb0
-// FUNCTION: SHH 0x10e22e50 ??_G?$TScriptDefTemplate@UISilentHillControllerRemapManager@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e22b00 // STUB: SHH360 0x82b209e8
+// FUNCTION: SHH 0x10e22c80 // FUNCTION: SHH360 0x82b20d10
+// FUNCTION: SHH 0x10e22cb0 // STUB: SHH360 0x82b22360
+// FUNCTION: SHH 0x10e22e50 ??_G?$TScriptDefTemplate@UISilentHillControllerRemapManager@@@@UAEPAXI@Z // STUB: SHH360 0x82b20ac0
 
 void TSilentHillControllerBinding::Create(unsigned char command, unsigned char stream, unsigned char device,
 	unsigned char deviceID, unsigned char object, unsigned char binding) // FUNCTION: SHH 0x10e1fa80
@@ -622,7 +622,7 @@ void TSilentHillControllerBinding::UpdateBinding(unsigned char device, unsigned 
 
 #include "StdDynArray.hpp"
 
-// FUNCTION: SHH 0x10e21d90 ??0?$TArray@UTSilentHillControllerBinding@@@@QAE@XZ
+// FUNCTION: SHH 0x10e21d90 ??0?$TArray@UTSilentHillControllerBinding@@@@QAE@XZ // FUNCTION: SHH360 0x82b20b10
 template TArray<TSilentHillControllerBinding>::TArray();
 // FUNCTION: SHH 0x10e21e10 ??1?$TArray@UTSilentHillControllerBinding@@@@UAE@XZ
 template TArray<TSilentHillControllerBinding>::~TArray();
@@ -630,20 +630,20 @@ template TArray<TSilentHillControllerBinding>::~TArray();
 template void TArray<TSilentHillControllerBinding>::OnHeapSwitch();
 // FUNCTION: SHH 0x10e22000 ?OnHeapReset@?$TArray@UTSilentHillControllerBinding@@@@UAEXXZ
 template void TArray<TSilentHillControllerBinding>::OnHeapReset();
-// FUNCTION: SHH 0x10e22200 ?Add@?$TArray@UTSilentHillControllerBinding@@@@QAEHABUTSilentHillControllerBinding@@@Z
+// FUNCTION: SHH 0x10e22200 ?Add@?$TArray@UTSilentHillControllerBinding@@@@QAEHABUTSilentHillControllerBinding@@@Z // STUB: SHH360 0x82b22748
 template int TArray<TSilentHillControllerBinding>::Add(TSilentHillControllerBinding const&);
-// FUNCTION: SHH 0x10e223d0 ?At@?$TArray@UTSilentHillControllerBinding@@@@QAEAAUTSilentHillControllerBinding@@H@Z
+// FUNCTION: SHH 0x10e223d0 ?At@?$TArray@UTSilentHillControllerBinding@@@@QAEAAUTSilentHillControllerBinding@@H@Z // STUB: SHH360 0x82b20b78
 template TSilentHillControllerBinding& TArray<TSilentHillControllerBinding>::At(int);
-// FUNCTION: SHH 0x10e224c0 ?At@?$TArray@UTSilentHillControllerBinding@@@@QBEABUTSilentHillControllerBinding@@H@Z
+// FUNCTION: SHH 0x10e224c0 ?At@?$TArray@UTSilentHillControllerBinding@@@@QBEABUTSilentHillControllerBinding@@H@Z // STUB: SHH360 0x82b20c00
 template TSilentHillControllerBinding const& TArray<TSilentHillControllerBinding>::At(int)const ;
-// FUNCTION: SHH 0x10e225b0 ?Erase@?$TArray@UTSilentHillControllerBinding@@@@QAEXPAUTSilentHillControllerBinding@@0@Z
+// FUNCTION: SHH 0x10e225b0 ?Erase@?$TArray@UTSilentHillControllerBinding@@@@QAEXPAUTSilentHillControllerBinding@@0@Z // STUB: SHH360 0x82b20d58
 template void TArray<TSilentHillControllerBinding>::Erase(TSilentHillControllerBinding*, TSilentHillControllerBinding*);
-// FUNCTION: SHH 0x10e226d0 ?Expand@?$TArray@UTSilentHillControllerBinding@@@@AAEXH@Z
+// FUNCTION: SHH 0x10e226d0 ?Expand@?$TArray@UTSilentHillControllerBinding@@@@AAEXH@Z // STUB: SHH360 0x82b226a0
 template void TArray<TSilentHillControllerBinding>::Expand(int);
-// FUNCTION: SHH 0x10e22770 ?MoveToNewBuffer@?$TArray@UTSilentHillControllerBinding@@@@AAEXXZ
+// FUNCTION: SHH 0x10e22770 ?MoveToNewBuffer@?$TArray@UTSilentHillControllerBinding@@@@AAEXXZ // STUB: SHH360 0x82b22458
 template void TArray<TSilentHillControllerBinding>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10e22860 ?SetAllocLength@?$TArray@UTSilentHillControllerBinding@@@@QAEXH@Z
+// FUNCTION: SHH 0x10e22860 ?SetAllocLength@?$TArray@UTSilentHillControllerBinding@@@@QAEXH@Z // STUB: SHH360 0x82b224f8
 template void TArray<TSilentHillControllerBinding>::SetAllocLength(int);
-// FUNCTION: SHH 0x10e22ab0 ?Allocate@?$TArray@UTSilentHillControllerBinding@@@@CAPAUTSilentHillControllerBinding@@H@Z
+// FUNCTION: SHH 0x10e22ab0 ?Allocate@?$TArray@UTSilentHillControllerBinding@@@@CAPAUTSilentHillControllerBinding@@H@Z // STUB: SHH360 0x82b20c88
 template TSilentHillControllerBinding* TArray<TSilentHillControllerBinding>::Allocate(int);
 // FUNCTION: SHH 0x10e22390

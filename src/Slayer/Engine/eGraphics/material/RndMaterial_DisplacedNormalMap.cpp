@@ -27,7 +27,7 @@
 
 
 
-TRndMaterial_DisplacedNormalMap::TRndMaterial_DisplacedNormalMap() // FUNCTION: SHH 0x11081dc0
+TRndMaterial_DisplacedNormalMap::TRndMaterial_DisplacedNormalMap() // FUNCTION: SHH 0x11081dc0 // STUB: SHH360 0x8289c8c8
 {
 	m_type = RND_MATERIAL_DISPLACEDNORMALMAP;
 	m_subTypeID = 0;
@@ -46,14 +46,14 @@ TRndMaterial_DisplacedNormalMap::TRndMaterial_DisplacedNormalMap() // FUNCTION: 
 
 
 
-TRndMaterial_DisplacedNormalMap::~TRndMaterial_DisplacedNormalMap() // FUNCTION: SHH 0x11081f50
+TRndMaterial_DisplacedNormalMap::~TRndMaterial_DisplacedNormalMap() // FUNCTION: SHH 0x11081f50 // STUB: SHH360 0x8289c988
 {
 }
 
 
 
 
-void TRndMaterial_DisplacedNormalMap::LoadShaders() // FUNCTION: SHH 0x11081f70
+void TRndMaterial_DisplacedNormalMap::LoadShaders() // FUNCTION: SHH 0x11081f70 // STUB: SHH360 0x8289d048
 {
 	LoadMaterialShaders("M_DISPNM");
 	for (unsigned int i = 0; i < RND_MATERIALGEOM_NUM_TYPES; ++i)
@@ -79,13 +79,13 @@ void TRndMaterial_DisplacedNormalMap::LoadShaders() // FUNCTION: SHH 0x11081f70
 
 
 
-void TRndMaterial_DisplacedNormalMap::UnloadShaders() // FUNCTION: SHH 0x11082bf0
+void TRndMaterial_DisplacedNormalMap::UnloadShaders() // FUNCTION: SHH 0x11082bf0 // STUB: SHH360 0x8289c998
 {
 	UnloadMaterialShaders();
 }
 
 
-void TRndMaterial_DisplacedNormalMap::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x11082df0
+void TRndMaterial_DisplacedNormalMap::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x11082df0 // STUB: SHH360 0x8289d120
 {
 
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
@@ -120,7 +120,7 @@ void TRndMaterial_DisplacedNormalMap::LoadFromArchive(TArchive& archive, bool ig
 	delete[] static_cast<char*>(pParameterBlock);
 }
 
-void TRndMaterial_DisplacedNormalMap::Enable() // FUNCTION: SHH 0x11083080
+void TRndMaterial_DisplacedNormalMap::Enable() // FUNCTION: SHH 0x11083080 // STUB: SHH360 0x8289d800
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 	float normalAndParallaxScale[2];
@@ -204,7 +204,7 @@ void TRndMaterial_DisplacedNormalMap::Enable() // FUNCTION: SHH 0x11083080
 
 
 
-void TRndMaterial_DisplacedNormalMap::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11083690
+void TRndMaterial_DisplacedNormalMap::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11083690 // STUB: SHH360 0x8289c9a0
 {
 	AttachCommonToRenderable(pRenderable);
 }
@@ -212,12 +212,12 @@ void TRndMaterial_DisplacedNormalMap::AttachToRenderable(TRndRenderable* pRender
 
 
 
-void TRndMaterial_DisplacedNormalMap::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110836b0
+void TRndMaterial_DisplacedNormalMap::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110836b0 // STUB: SHH360 0x8289c9a8
 {
 }
 
 
-inline void TRndMaterial_DisplacedNormalMap::ProcessLerpVisualHint(TRndVisualHint* pHint, int& frameNumber, float& percentile) // FUNCTION: SHH 0x11085b30
+inline void TRndMaterial_DisplacedNormalMap::ProcessLerpVisualHint(TRndVisualHint* pHint, int& frameNumber, float& percentile) // FUNCTION: SHH 0x11085b30 // STUB: SHH360 0x8289d288
 {
 	TRndVisualHint_Lerp* pLerpHint = static_cast<TRndVisualHint_Lerp*>(pHint);
 
@@ -231,7 +231,7 @@ inline void TRndMaterial_DisplacedNormalMap::ProcessLerpVisualHint(TRndVisualHin
 	percentile = pLerpHint->m_percentile;
 }
 
-inline void TRndMaterial_DisplacedNormalMap::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x11084270
+inline void TRndMaterial_DisplacedNormalMap::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x11084270 // STUB: SHH360 0x8289e960
 {
 	int frameNumber = 0;
 	float percentile = 0.0f;
@@ -338,7 +338,7 @@ inline void TRndMaterial_DisplacedNormalMap::ProcessVisualHints(TRndRenderable* 
 
 
 
-inline void TRndMaterial_DisplacedNormalMap::ProcessVisualHintsShadowPass(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11085c90
+inline void TRndMaterial_DisplacedNormalMap::ProcessVisualHintsShadowPass(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11085c90 // STUB: SHH360 0x8289d360
 {
 
 
@@ -386,7 +386,7 @@ inline void TRndMaterial_DisplacedNormalMap::ProcessVisualHintsShadowPass(TRndRe
 
 
 
-bool TRndMaterial_DisplacedNormalMap::PreProcessVisualHints(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110836c0
+bool TRndMaterial_DisplacedNormalMap::PreProcessVisualHints(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110836c0 // STUB: SHH360 0x828a02c8
 {
 	bool bMaterialInvalid = pRenderable->IsInvisible();
 	if (!bMaterialInvalid)
@@ -478,7 +478,7 @@ bool TRndMaterial_DisplacedNormalMap::PreProcessVisualHints(TRndRenderable* pRen
 
 
 
-void TRndMaterial_DisplacedNormalMap::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110838c0
+void TRndMaterial_DisplacedNormalMap::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110838c0 // STUB: SHH360 0x828a0468
 {
 	const TRndRenderableType renderableType = pRenderable->GetRenderableType();
 	const TRndMode mode = TRndDriver::GetRenderMode();
@@ -518,7 +518,7 @@ void TRndMaterial_DisplacedNormalMap::Render(TRndRenderable* pRenderable) // FUN
 
 
 
-// FUNCTION: SHH 0x11084230 ??_GTRndMaterial_DisplacedNormalMap@@UAEPAXI@Z
+// FUNCTION: SHH 0x11084230 ??_GTRndMaterial_DisplacedNormalMap@@UAEPAXI@Z // STUB: SHH360 0x8289cfe8
 
 
 

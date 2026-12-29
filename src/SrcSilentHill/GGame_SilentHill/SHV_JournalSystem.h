@@ -26,13 +26,13 @@ enum EJournalEntryType {
 struct TSilentHillJournalEntry {
 	TSilentHillJournalEntry();
 	static const char* XML_GetName() { return "Entry"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d70b70
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d70b70 // FUNCTION: SHH360 0x82aad910
 	void XML_Serialize(TXMLPropertyFormatter& f);
 	bool SerializePersistentData(TArchive& aArchive);
 	void SetJournalEntryState(EJournalEntryState eState) { m_eJournalEntryState = eState; }
 	EJournalEntryState GetJournalEntryState() const { return m_eJournalEntryState; }
 	EJournalEntryType GetJournalEntryType() const { return m_eJournalEntryType; }
-	TIDString GetEntryName() const { return m_entryName; } // FUNCTION: SHH 0x10d70bb0
+	TIDString GetEntryName() const { return m_entryName; } // FUNCTION: SHH 0x10d70bb0 // FUNCTION: SHH360 0x82aad738
 	TIDString GetTextTag() const { return m_textTag; }
 private:
 	TIDString m_entryName; /* +0x004 */
@@ -44,7 +44,7 @@ private:
 struct TSilentHillJournalDatabase {
 	TSilentHillJournalDatabase();
 	static const char* XML_GetName() { return "Journal"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d70b90
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10d70b90 // FUNCTION: SHH360 0x82aafcc0
 	void XML_Serialize(TXMLPropertyFormatter& f);
 	bool SerializePersistentData(TArchive& aArchive);
 	void SetJournalEntryState(TIDString entryName, EJournalEntryState eState);
@@ -60,7 +60,7 @@ private:
 void TriggerJournalAchievements(TSilentHillJournalEntry* pEntry, EJournalEntryState eState);
 
 struct ISilentHillJournalTrigger : public IEntity /* +0x0 */ {
-	INSTANCE_DECLARE(ISilentHillJournalTrigger, IEntity, true) // FUNCTION: SHH 0x10d709d0 // FUNCTION: SHH 0x10d70a00 // FUNCTION: SHH 0x10d70a90 // FUNCTION: SHH 0x10d70ac0 // FUNCTION: SHH 0x10d70ae0
+	INSTANCE_DECLARE(ISilentHillJournalTrigger, IEntity, true) // FUNCTION: SHH 0x10d709d0 // FUNCTION: SHH 0x10d70a00 // FUNCTION: SHH 0x10d70a90 // FUNCTION: SHH 0x10d70ac0 // FUNCTION: SHH 0x10d70ae0 // FUNCTION: SHH360 0x82aae9c8 // FUNCTION: SHH360 0x82aaea00 // FUNCTION: SHH360 0x82aaea90 // FUNCTION: SHH360 0x82aad858 // FUNCTION: SHH360 0x82aad868
 	ISilentHillJournalTrigger();
 	virtual void Prop_Serialize();
 	virtual void Trigger();
@@ -71,7 +71,7 @@ private:
 };
 
 struct ISilentHillJournalManager : public IEntity /* +0x0 */ {
-	INSTANCE_DECLARE(ISilentHillJournalManager, IEntity, false) // FUNCTION: SHH 0x10d70c00 // FUNCTION: SHH 0x10d70c30 // FUNCTION: SHH 0x10d70cc0 // FUNCTION: SHH 0x10d70cf0 // FUNCTION: SHH 0x10d70d10
+	INSTANCE_DECLARE(ISilentHillJournalManager, IEntity, false) // FUNCTION: SHH 0x10d70c00 // FUNCTION: SHH 0x10d70c30 // FUNCTION: SHH 0x10d70cc0 // FUNCTION: SHH 0x10d70cf0 // FUNCTION: SHH 0x10d70d10 // FUNCTION: SHH360 0x82aaeb00 // FUNCTION: SHH360 0x82aaeb38 // FUNCTION: SHH360 0x82aaebc8 // FUNCTION: SHH360 0x82aada40 // FUNCTION: SHH360 0x82aada50
 	ISilentHillJournalManager();
 	virtual void PreCache();
 	virtual bool Init();
@@ -88,7 +88,7 @@ private:
 };
 
 struct ISilentHillTriggerJournalScreen : public IEntity /* +0x0 */ {
-	INSTANCE_DECLARE(ISilentHillTriggerJournalScreen, IEntity, true) // FUNCTION: SHH 0x10d70d60 // FUNCTION: SHH 0x10d70d90 // FUNCTION: SHH 0x10d70e20 // FUNCTION: SHH 0x10d70e50 // FUNCTION: SHH 0x10d70e70
+	INSTANCE_DECLARE(ISilentHillTriggerJournalScreen, IEntity, true) // FUNCTION: SHH 0x10d70d60 // FUNCTION: SHH 0x10d70d90 // FUNCTION: SHH 0x10d70e20 // FUNCTION: SHH 0x10d70e50 // FUNCTION: SHH 0x10d70e70 // FUNCTION: SHH360 0x82aaec38 // FUNCTION: SHH360 0x82aaec70 // FUNCTION: SHH360 0x82aaed00 // FUNCTION: SHH360 0x82aadbf8 // FUNCTION: SHH360 0x82aadc08
 	ISilentHillTriggerJournalScreen();
 	virtual void Trigger();
 };

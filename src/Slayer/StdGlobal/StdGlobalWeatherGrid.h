@@ -134,7 +134,7 @@ struct TWeatherGridExclusionSurfaceList {
 }; // sizeof 0x34
 
 
-inline void TWeatherGridArea::Construct(const TVector2& min, const TVector2& max) // FUNCTION: SHH 0x10f3e440
+inline void TWeatherGridArea::Construct(const TVector2& min, const TVector2& max) // FUNCTION: SHH 0x10f3e440 // STUB: SHH360 0x82a31800
 {
 	m_radiusw = (max.x - min.x) / 2.0;
 	m_radiush = (max.y - min.y) / 2.0;
@@ -142,7 +142,7 @@ inline void TWeatherGridArea::Construct(const TVector2& min, const TVector2& max
 	m_center.y = min.y + m_radiush;
 }
 
-inline void TWeatherGridTreeNodes::RemoveEmptyNode() // FUNCTION: SHH 0x10f3e500
+inline void TWeatherGridTreeNodes::RemoveEmptyNode() // FUNCTION: SHH 0x10f3e500 // FUNCTION: SHH360 0x82a32208
 {
 	for (unsigned int i = 0; i < 4; i++)
 	{
@@ -159,7 +159,7 @@ inline void TWeatherGridTreeNodes::RemoveEmptyNode() // FUNCTION: SHH 0x10f3e500
 	}
 }
 
-inline bool TWeatherGridTreeNodes::IsEmpty() // FUNCTION: SHH 0x10f3e5c0
+inline bool TWeatherGridTreeNodes::IsEmpty() // FUNCTION: SHH 0x10f3e5c0 // FUNCTION: SHH360 0x82a31e40
 {
 	if (m_nPoints || m_nExclusionSurface || m_nCeilingSurface)
 		return false;
@@ -168,7 +168,7 @@ inline bool TWeatherGridTreeNodes::IsEmpty() // FUNCTION: SHH 0x10f3e5c0
 	return true;
 }
 
-inline void TWeatherGridTreeNodes::Destroy() // FUNCTION: SHH 0x10f3e630
+inline void TWeatherGridTreeNodes::Destroy() // FUNCTION: SHH 0x10f3e630 // FUNCTION: SHH360 0x82a31e98
 {
 	for (unsigned int i = 0; i < 4; i++)
 	{
@@ -203,7 +203,7 @@ inline void TWeatherGridTreeNodes::Destroy() // FUNCTION: SHH 0x10f3e630
 	}
 }
 
-inline bool TWeatherGridArea::IsInArea(float x, float y, float radius) // FUNCTION: SHH 0x10f3e870
+inline bool TWeatherGridArea::IsInArea(float x, float y, float radius) // FUNCTION: SHH 0x10f3e870 // FUNCTION: SHH360 0x82a31858
 {
 	float dx = x - m_center.x;
 	if (dx > m_radiusw + radius || dx < -m_radiusw - radius)
@@ -214,7 +214,7 @@ inline bool TWeatherGridArea::IsInArea(float x, float y, float radius) // FUNCTI
 	return true;
 }
 
-inline bool TWeatherGridArea::SimpleCollide(const TWeatherGridArea& a) // FUNCTION: SHH 0x10f3ebe0
+inline bool TWeatherGridArea::SimpleCollide(const TWeatherGridArea& a) // FUNCTION: SHH 0x10f3ebe0 // FUNCTION: SHH360 0x82a318b8
 {
 	float dx = a.m_center.x - m_center.x;
 	float combinedWidth = a.m_radiusw + m_radiusw;
@@ -228,7 +228,7 @@ inline bool TWeatherGridArea::SimpleCollide(const TWeatherGridArea& a) // FUNCTI
 	return true;
 }
 
-inline void TWeatherGrid::ConstructQuadTrees(TVector2& min, TVector2& max) // FUNCTION: SHH 0x10f3ee20
+inline void TWeatherGrid::ConstructQuadTrees(TVector2& min, TVector2& max) // FUNCTION: SHH 0x10f3ee20 // FUNCTION: SHH360 0x82a32510
 {
 	if (m_grid)
 	{
@@ -239,7 +239,7 @@ inline void TWeatherGrid::ConstructQuadTrees(TVector2& min, TVector2& max) // FU
 	m_grid = new TWeatherGridTreeNodes;
 	m_grid->Construct(min, max);
 }
-inline TWeatherGridTreeNodes::TWeatherGridTreeNodes() // FUNCTION: SHH 0x10f3ef20
+inline TWeatherGridTreeNodes::TWeatherGridTreeNodes() // FUNCTION: SHH 0x10f3ef20 // FUNCTION: SHH360 0x82a31df0
 {
 	m_points = 0;
 	m_Ceilings = 0;
@@ -255,7 +255,7 @@ inline TWeatherGridTreeNodes::TWeatherGridTreeNodes() // FUNCTION: SHH 0x10f3ef2
 		m_Nodes[i] = 0;
 }
 
-inline void TWeatherGridTreeNodes::Construct(TVector2& min, TVector2& max) // FUNCTION: SHH 0x10f3f010
+inline void TWeatherGridTreeNodes::Construct(TVector2& min, TVector2& max) // FUNCTION: SHH 0x10f3f010 // STUB: SHH360 0x82a31f40
 {
 	m_bounds.Construct(min, max);
 	unsigned int maxSize = static_cast<unsigned int>((m_bounds.m_radiusw > m_bounds.m_radiush) ? m_bounds.m_radiusw : m_bounds.m_radiush);
@@ -285,7 +285,7 @@ inline void TWeatherGridTreeNodes::Construct(TVector2& min, TVector2& max) // FU
 }
 
 
-inline bool TWeatherGridTreeNodes::GetFitNode(TVector& p, TWeatherGridTreeNodes** node) // FUNCTION: SHH 0x10f3e790
+inline bool TWeatherGridTreeNodes::GetFitNode(TVector& p, TWeatherGridTreeNodes** node) // FUNCTION: SHH 0x10f3e790 // STUB: SHH360 0x82a322b8
 {
 	if (*node)
 		return true;
@@ -308,7 +308,7 @@ inline bool TWeatherGridTreeNodes::GetFitNode(TVector& p, TWeatherGridTreeNodes*
 	return true;
 }
 
-inline bool TWeatherGridTreeNodes::GetFitNode(TWeatherGridArea& p, TWeatherGridTreeNodes** node) // FUNCTION: SHH 0x10f3e980
+inline bool TWeatherGridTreeNodes::GetFitNode(TWeatherGridArea& p, TWeatherGridTreeNodes** node) // FUNCTION: SHH 0x10f3e980 // STUB: SHH360 0x82a323a0
 {
 	if (*node)
 		return true;
@@ -331,7 +331,7 @@ inline bool TWeatherGridTreeNodes::GetFitNode(TWeatherGridArea& p, TWeatherGridT
 	return true;
 }
 
-inline unsigned int TWeatherGridArea::Collide(const TWeatherGridArea& a) // FUNCTION: SHH 0x10f3ea50
+inline unsigned int TWeatherGridArea::Collide(const TWeatherGridArea& a) // FUNCTION: SHH 0x10f3ea50 // FUNCTION: SHH360 0x82a31920
 {
 	if (!SimpleCollide(a))
 		return 0;
@@ -350,7 +350,7 @@ inline unsigned int TWeatherGridArea::Collide(const TWeatherGridArea& a) // FUNC
 	return sides;
 }
 
-inline void TWeatherGridTreeNodes::RetriveNodeCounts() // FUNCTION: SHH 0x10f3ed00
+inline void TWeatherGridTreeNodes::RetriveNodeCounts() // FUNCTION: SHH 0x10f3ed00 // FUNCTION: SHH360 0x82a32448
 {
 	m_nNodesCeilings += m_nCeilingSurface;
 	m_nNodesExclusions += m_nExclusionSurface;

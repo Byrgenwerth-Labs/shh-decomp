@@ -240,9 +240,9 @@ inline unsigned short TRndMesh::GetNumGeometries() const { return m_numGeometrie
 inline TRndGeometry* TRndMesh::GetGeometryList() const { return m_pGeometries; }
 inline TResource<TRndMaterial>* TRndMesh::GetMaterialList() const { return m_pMaterials; }
 
-inline void TRndMeshStatic::PrepareRender() {} // FUNCTION: SHH 0x1104f5b0
-inline void TRndMeshDynamic::PrepareRender() {} // FUNCTION: SHH 0x1104f6c0
-inline void TRndMeshRef::PrepareRender() {} // FUNCTION: SHH 0x1104f830
-inline TRndMeshDynamic::~TRndMeshDynamic() {} // FUNCTION: SHH 0x1104f710
+inline void TRndMeshStatic::PrepareRender() {} // FUNCTION: SHH 0x1104f5b0 // FUNCTION: SHH360 0x82868db0
+inline void TRndMeshDynamic::PrepareRender() {} // FUNCTION: SHH 0x1104f6c0 // FUNCTION: SHH360 0x82868e80
+inline void TRndMeshRef::PrepareRender() {} // FUNCTION: SHH 0x1104f830 // FUNCTION: SHH360 0x82867760
+inline TRndMeshDynamic::~TRndMeshDynamic() {} // FUNCTION: SHH 0x1104f710 // FUNCTION: SHH360 0x82868e90
 
 #endif

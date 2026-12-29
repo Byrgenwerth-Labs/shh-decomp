@@ -20,7 +20,7 @@ TSurfaceEdgePropertyManager* TSurfaceEdgePropertyManager::m_instance;
 		p->XML_Serialize(f); \
 		return p; \
 	}
-TBaseProperty* TBasePropertyController::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x108b7320
+TBaseProperty* TBasePropertyController::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x108b7320 // FUNCTION: SHH360 0x827b7f68
 {
 
 	XML_CREATE_PROPERTY(TBaseProperty, TBaseEdgeProperty, PROPERTY_EDGE_BASE)
@@ -35,23 +35,23 @@ TBaseProperty* TBasePropertyController::operator()(TXMLPropertyFormatter& f, con
 
 	return 0;
 }
-void TBaseProperty::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x108b7910 // Retail reserves a larger frame and initializes one additional XML helper local.
+void TBaseProperty::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x108b7910 // Retail reserves a larger frame and initializes one additional XML helper local. // FUNCTION: SHH360 0x827ba2f8
 {
 	f.XML_Attr("name", m_name);
 }
 
 
 
-void TNavMeshEdgeFlag1::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x108b7940
+void TNavMeshEdgeFlag1::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x108b7940 // FUNCTION: SHH360 0x827ba310
 {
 	TBaseProperty::XML_Serialize(f);
 }
-void TNavMeshEdgeCost1::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x108b7960 // Retail initializes an additional XML helper local before writing the cost attribute.
+void TNavMeshEdgeCost1::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x108b7960 // Retail initializes an additional XML helper local before writing the cost attribute. // FUNCTION: SHH360 0x827ba328
 {
 	TBaseProperty::XML_Serialize(f);
 	f.XML_Attr("cost", m_fVal);
 }
-void TNavMeshEdgeAssoc1::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x108b79a0 // Retail initializes an additional XML helper local before writing the link attribute.
+void TNavMeshEdgeAssoc1::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x108b79a0 // Retail initializes an additional XML helper local before writing the link attribute. // FUNCTION: SHH360 0x827ba388
 {
 	TBaseProperty::XML_Serialize(f);
 	f.XML_Attr("link", m_String);
@@ -59,7 +59,7 @@ void TNavMeshEdgeAssoc1::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SH
 
 
 
-void THavokFaceProperty::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x108b79e0 // The attribute call sequence agrees, but the shared formatter expansion leaves a larger frame.
+void THavokFaceProperty::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x108b79e0 // The attribute call sequence agrees, but the shared formatter expansion leaves a larger frame. // FUNCTION: SHH360 0x827ba3e8
 {
 	TBaseProperty::XML_Serialize(f);
 	f.XML_Attr("bulletImpactSound", m_bulletImpactSound);
@@ -73,32 +73,32 @@ void THavokFaceProperty::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SH
 }
 
 
-void TNavMeshFaceFlag::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x108b7aa0
+void TNavMeshFaceFlag::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x108b7aa0 // FUNCTION: SHH360 0x827ba4d0
 {
 	TBaseProperty::XML_Serialize(f);
 }
 
-void TNavMeshFacePropertyGroupDisallowChars::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x108b7ac0
+void TNavMeshFacePropertyGroupDisallowChars::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x108b7ac0 // FUNCTION: SHH360 0x827ba868
 {
 	TNavMeshFacePropertyGroup::XML_Serialize(f);
 }
 
 
-void TBasePropertyGroup::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x108b7ae0
+void TBasePropertyGroup::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x108b7ae0 // FUNCTION: SHH360 0x827ba4e8
 {
 	f.XML_Attr("name", m_name);
 	f.XML_ElementInstanceList(TBasePropertyController(), m_properties, INT_MAX);
 }
 
 
-void TNavMeshFacePropertyGroup::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x108b7b40
+void TNavMeshFacePropertyGroup::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x108b7b40 // FUNCTION: SHH360 0x827ba558
 {
 	f.XML_Attr("name", m_name);
 	f.XML_ElementInstanceList(TBasePropertyController(), m_properties, INT_MAX);
 }
 
 
-void TNavMeshEdgePropertyGroup::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x108b7ba0
+void TNavMeshEdgePropertyGroup::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x108b7ba0 // FUNCTION: SHH360 0x827ba5c8
 {
 	f.XML_Attr("name", m_name);
 	f.XML_ElementInstanceList(TBasePropertyController(), m_properties, INT_MAX);
@@ -115,7 +115,7 @@ void TNavMeshEdgePropertyGroup::XML_Serialize(TXMLPropertyFormatter& f) // FUNCT
 
 
 
-inline TBasePropertyGroup* TPropertyGroupController::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x108bb1a0
+inline TBasePropertyGroup* TPropertyGroupController::operator()(TXMLPropertyFormatter& f, const char* name) const // FUNCTION: SHH 0x108bb1a0 // FUNCTION: SHH360 0x827b9cf8
 {
 
 	XML_CREATE_PROPERTY(TBasePropertyGroup, TBasePropertyGroup, GROUP_BASE)
@@ -134,7 +134,7 @@ inline TBasePropertyGroup* TPropertyGroupController::operator()(TXMLPropertyForm
 
 
 
-void TSurfaceEdgePropertyManager::TPropertyGroupList::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x108b7c00
+void TSurfaceEdgePropertyManager::TPropertyGroupList::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x108b7c00 // FUNCTION: SHH360 0x827ba638
 {
 	f.XML_ElementInstanceList(TPropertyGroupController(), m_dGroups, INT_MAX);
 }
@@ -149,24 +149,24 @@ void TSurfaceEdgePropertyManager::TPropertyGroupList::XML_Serialize(TXMLProperty
 
 
 
-TSurfaceEdgePropertyManager::TSurfaceEdgePropertyManager() // FUNCTION: SHH 0x108b7c40
+TSurfaceEdgePropertyManager::TSurfaceEdgePropertyManager() // FUNCTION: SHH 0x108b7c40 // STUB: SHH360 0x827b99e0
 {
 }
 
 
-TSurfaceEdgePropertyManager::~TSurfaceEdgePropertyManager() // FUNCTION: SHH 0x108b7cd0
+TSurfaceEdgePropertyManager::~TSurfaceEdgePropertyManager() // FUNCTION: SHH 0x108b7cd0 // STUB: SHH360 0x827b9070
 {
 }
 
 
-void TSurfaceEdgePropertyManager::CreateInstance() // FUNCTION: SHH 0x108b7d50
+void TSurfaceEdgePropertyManager::CreateInstance() // FUNCTION: SHH 0x108b7d50 // STUB: SHH360 0x827b9a70
 {
 	ASSERT(!m_instance);
 	m_instance = new TSurfaceEdgePropertyManager;
 }
 
 
-void TSurfaceEdgePropertyManager::DeleteInstance() // FUNCTION: SHH 0x108b7e00
+void TSurfaceEdgePropertyManager::DeleteInstance() // FUNCTION: SHH 0x108b7e00 // STUB: SHH360 0x827b9b00
 {
 	ASSERT(m_instance);
 	delete m_instance;
@@ -174,13 +174,13 @@ void TSurfaceEdgePropertyManager::DeleteInstance() // FUNCTION: SHH 0x108b7e00
 }
 
 
-TSurfaceEdgePropertyManager* TSurfaceEdgePropertyManager::GetInstance() // FUNCTION: SHH 0x108b7e90
+TSurfaceEdgePropertyManager* TSurfaceEdgePropertyManager::GetInstance() // FUNCTION: SHH 0x108b7e90 // FUNCTION: SHH360 0x827b75a8
 {
 	ASSERT(m_instance);
 	return m_instance;
 }
 
-void PreCacheXML(const char* szFilename) // FUNCTION: SHH 0x108b7ed0
+void PreCacheXML(const char* szFilename) // FUNCTION: SHH 0x108b7ed0 // STUB: SHH360 0x827b75f8
 {
 	if (IStandard->base.pIF->pStaticParams &&
 		IStandard->base.pIF->pStaticParams->enableBinaryXML &&
@@ -193,13 +193,13 @@ void PreCacheXML(const char* szFilename) // FUNCTION: SHH 0x108b7ed0
 		IStandard->base.pIF->pRes->PreCache(szFilename, RESOURCETYPE_XML, 0);
 	}
 }
-void TSurfaceEdgePropertyManager::PreCache() // FUNCTION: SHH 0x108b8070
+void TSurfaceEdgePropertyManager::PreCache() // FUNCTION: SHH 0x108b8070 // FUNCTION: SHH360 0x827b7708
 {
 	PreCacheXML("gameinfo\\SurfaceProps");
 	PreCacheXML("gameinfo\\NavProps");
 }
 
-void SerializeXML(const char* szFilename, const char* szNodeName, TSurfaceEdgePropertyManager::TPropertyGroupList& groupList) // FUNCTION: SHH 0x108b8090
+void SerializeXML(const char* szFilename, const char* szNodeName, TSurfaceEdgePropertyManager::TPropertyGroupList& groupList) // FUNCTION: SHH 0x108b8090 // STUB: SHH360 0x827bba90
 {
 	TFileName file(szFilename, LOWERCASE);
 	file.SetExt("xmb");
@@ -212,7 +212,7 @@ void SerializeXML(const char* szFilename, const char* szNodeName, TSurfaceEdgePr
 		TXMLDataLoader::XML_Deserialize(szNodeName, groupList, path, true);
 	}
 }
-bool TSurfaceEdgePropertyManager::Init() // FUNCTION: SHH 0x108b81b0 // Verify the fallback loops and array calls against retail.
+bool TSurfaceEdgePropertyManager::Init() // FUNCTION: SHH 0x108b81b0 // Verify the fallback loops and array calls against retail. // STUB: SHH360 0x827bbb98
 {
 	CRASH_TRACE();
 
@@ -308,7 +308,7 @@ bool TSurfaceEdgePropertyManager::Init() // FUNCTION: SHH 0x108b81b0 // Verify t
 }
 
 
-TBaseProperty* TSurfaceEdgePropertyManager::FindMaterial(const TIDString& propertyName) const // FUNCTION: SHH 0x108b8a90
+TBaseProperty* TSurfaceEdgePropertyManager::FindMaterial(const TIDString& propertyName) const // FUNCTION: SHH 0x108b8a90 // STUB: SHH360 0x827b8730
 {
 	CRASH_TRACE();
 	for (int iGroup = 0, GroupCount = m_SurfaceMaterials.m_dGroups.Length(); iGroup < GroupCount; ++iGroup)
@@ -327,7 +327,7 @@ TBaseProperty* TSurfaceEdgePropertyManager::FindMaterial(const TIDString& proper
 
 
 
-const TBaseProperty* TSurfaceEdgePropertyManager::GetBaseProperty(unsigned int MaterialId) const // FUNCTION: SHH 0x108b8c30
+const TBaseProperty* TSurfaceEdgePropertyManager::GetBaseProperty(unsigned int MaterialId) const // FUNCTION: SHH 0x108b8c30 // FUNCTION: SHH360 0x827b7740
 {
 	if (MaterialId == 0)
 		return &m_DefaultMaterial;
@@ -345,90 +345,90 @@ TSurfaceEdgePropertyManager* TSurfaceEdgePropertyManager::GetToolInstance() // F
 	return GetInstance();
 }
 
-inline THavokFaceProperty::THavokFaceProperty(unsigned int type) : TBaseFaceProperty(type) // FUNCTION: SHH 0x108b9570
+inline THavokFaceProperty::THavokFaceProperty(unsigned int type) : TBaseFaceProperty(type) // FUNCTION: SHH 0x108b9570 // FUNCTION: SHH360 0x827b7eb8
 {
 }
 
 #undef XML_CREATE_PROPERTY
 
-// FUNCTION: SHH 0x108b94f0 ??1TBaseEdgeProperty@@QAE@XZ
-// FUNCTION: SHH 0x108b96b0 ??1TBaseFaceProperty@@QAE@XZ
-// FUNCTION: SHH 0x108b9730 ??1TBaseProperty@@QAE@XZ
-// FUNCTION: SHH 0x108b9750 ??1TPropertyGroupList@TSurfaceEdgePropertyManager@@QAE@XZ
+// FUNCTION: SHH 0x108b94f0 ??1TBaseEdgeProperty@@QAE@XZ // FUNCTION: SHH360 0x827b7328
+// FUNCTION: SHH 0x108b96b0 ??1TBaseFaceProperty@@QAE@XZ // FUNCTION: SHH360 0x827b73e0
+// FUNCTION: SHH 0x108b9730 ??1TBaseProperty@@QAE@XZ // FUNCTION: SHH360 0x827b7310
+// FUNCTION: SHH 0x108b9750 ??1TPropertyGroupList@TSurfaceEdgePropertyManager@@QAE@XZ // FUNCTION: SHH360 0x827b9068
 
 
-// FUNCTION: SHH 0x108b9770 ??0?$TArray@PAUTBasePropertyGroup@@@@QAE@XZ
-// FUNCTION: SHH 0x108b97f0 ??1?$TArray@PAUTBasePropertyGroup@@@@UAE@XZ
-// FUNCTION: SHH 0x108b98e0 ?OnHeapSwitch@?$TArray@PAUTBasePropertyGroup@@@@UAEXXZ
-// FUNCTION: SHH 0x108b9920 ?OnHeapReset@?$TArray@PAUTBasePropertyGroup@@@@UAEXXZ
-// FUNCTION: SHH 0x108b99e0 ?Add@?$TArray@PAUTBasePropertyGroup@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x108b9770 ??0?$TArray@PAUTBasePropertyGroup@@@@QAE@XZ // FUNCTION: SHH360 0x827b77d0
+// FUNCTION: SHH 0x108b97f0 ??1?$TArray@PAUTBasePropertyGroup@@@@UAE@XZ // FUNCTION: SHH360 0x827b89d0
+// FUNCTION: SHH 0x108b98e0 ?OnHeapSwitch@?$TArray@PAUTBasePropertyGroup@@@@UAEXXZ // FUNCTION: SHH360 0x827b7828
+// FUNCTION: SHH 0x108b9920 ?OnHeapReset@?$TArray@PAUTBasePropertyGroup@@@@UAEXXZ // FUNCTION: SHH360 0x827b8a48
+// FUNCTION: SHH 0x108b99e0 ?Add@?$TArray@PAUTBasePropertyGroup@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x827b9e80
 template void TArray<TBasePropertyGroup*>::Add(const TArray<TBasePropertyGroup*>&);
-// FUNCTION: SHH 0x108b9a70 ??$XML_ElementInstanceList@UTBaseProperty@@UTBasePropertyController@@@TXMLPropertyFormatter@@QAEXABUTBasePropertyController@@AAU?$TArray@PAUTBaseProperty@@@@H@Z
-// FUNCTION: SHH 0x108b9bd0 ??$XML_ElementInstanceList@UTBasePropertyGroup@@UTPropertyGroupController@@@TXMLPropertyFormatter@@QAEXABUTPropertyGroupController@@AAU?$TArray@PAUTBasePropertyGroup@@@@H@Z
-// FUNCTION: SHH 0x108b9d30 ??$XML_Deserialize@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLDataLoader@@SA_NPBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@ABUTFileName@@_N@Z
-// FUNCTION: SHH 0x108baaf0 ??_G?$TArray@PAUTBasePropertyGroup@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x108bab30 ??$Add@PBQAUTBasePropertyGroup@@@?$TArray@PAUTBasePropertyGroup@@@@QAEXPBQAUTBasePropertyGroup@@0@Z
+// FUNCTION: SHH 0x108b9a70 ??$XML_ElementInstanceList@UTBaseProperty@@UTBasePropertyController@@@TXMLPropertyFormatter@@QAEXABUTBasePropertyController@@AAU?$TArray@PAUTBaseProperty@@@@H@Z // STUB: SHH360 0x827ba1b8
+// FUNCTION: SHH 0x108b9bd0 ??$XML_ElementInstanceList@UTBasePropertyGroup@@UTPropertyGroupController@@@TXMLPropertyFormatter@@QAEXABUTPropertyGroupController@@AAU?$TArray@PAUTBasePropertyGroup@@@@H@Z // STUB: SHH360 0x827ba258
+// FUNCTION: SHH 0x108b9d30 ??$XML_Deserialize@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLDataLoader@@SA_NPBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@ABUTFileName@@_N@Z // STUB: SHH360 0x827bb320
+// FUNCTION: SHH 0x108baaf0 ??_G?$TArray@PAUTBasePropertyGroup@@@@UAEPAXI@Z // FUNCTION: SHH360 0x827b8b00
+// FUNCTION: SHH 0x108bab30 ??$Add@PBQAUTBasePropertyGroup@@@?$TArray@PAUTBasePropertyGroup@@@@QAEXPBQAUTBasePropertyGroup@@0@Z // FUNCTION: SHH360 0x827b9b88
 template void TArray<TBasePropertyGroup*>::Add<TBasePropertyGroup* const*>(TBasePropertyGroup* const*, TBasePropertyGroup* const*);
-// FUNCTION: SHH 0x108bab70 ??$XML_ElementInstanceList@UTBaseProperty@@UTBasePropertyController@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTBasePropertyController@@AAU?$TArray@PAUTBaseProperty@@@@H@Z
-// FUNCTION: SHH 0x108bac60 ??$XML_ElementInstanceList@UTBaseProperty@@UTBasePropertyController@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTBasePropertyController@@AAU?$TArray@PAUTBaseProperty@@@@H@Z // The owning XML stream dispatch does not yet instantiate this template.
-// FUNCTION: SHH 0x108bad80 ??$XML_ElementInstanceList@UTBaseProperty@@UTBasePropertyController@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTBasePropertyController@@AAU?$TArray@PAUTBaseProperty@@@@H@Z
-// FUNCTION: SHH 0x108baf80 ??$XML_ElementInstanceList@UTBaseProperty@@UTBasePropertyController@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTBasePropertyController@@AAU?$TArray@PAUTBaseProperty@@@@H@Z
-// FUNCTION: SHH 0x108bb0b0 ??$XML_ElementInstanceList@UTBasePropertyGroup@@UTPropertyGroupController@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTPropertyGroupController@@AAU?$TArray@PAUTBasePropertyGroup@@@@H@Z
-// FUNCTION: SHH 0x108bb5e0 ??0?$TArray@PAUTBaseProperty@@@@QAE@XZ
-// FUNCTION: SHH 0x108bb660 ?OnHeapSwitch@?$TArray@PAUTBaseProperty@@@@UAEXXZ
-// FUNCTION: SHH 0x108bb6a0 ?OnHeapReset@?$TArray@PAUTBaseProperty@@@@UAEXXZ
-// FUNCTION: SHH 0x108bb760 ??_G?$TArray@PAUTBaseProperty@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x108bb7a0 ??1?$TArray@PAUTBaseProperty@@@@UAE@XZ
-// FUNCTION: SHH 0x108bb890 ??$XML_ElementInstanceList@UTBasePropertyGroup@@UTPropertyGroupController@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTPropertyGroupController@@AAU?$TArray@PAUTBasePropertyGroup@@@@H@Z
-// FUNCTION: SHH 0x108bb9b0 ??$XML_ElementInstanceList@UTBasePropertyGroup@@UTPropertyGroupController@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTPropertyGroupController@@AAU?$TArray@PAUTBasePropertyGroup@@@@H@Z
-// FUNCTION: SHH 0x108bbbb0 ??$XML_ElementInstanceList@UTBasePropertyGroup@@UTPropertyGroupController@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTPropertyGroupController@@AAU?$TArray@PAUTBasePropertyGroup@@@@H@Z
-// FUNCTION: SHH 0x108bbce0 ??$Res_DeserializeBinary@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z
+// FUNCTION: SHH 0x108bab70 ??$XML_ElementInstanceList@UTBaseProperty@@UTBasePropertyController@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTBasePropertyController@@AAU?$TArray@PAUTBaseProperty@@@@H@Z // FUNCTION: SHH360 0x827b9ee8
+// FUNCTION: SHH 0x108bac60 ??$XML_ElementInstanceList@UTBaseProperty@@UTBasePropertyController@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTBasePropertyController@@AAU?$TArray@PAUTBaseProperty@@@@H@Z // The owning XML stream dispatch does not yet instantiate this template. // FUNCTION: SHH360 0x827b9f98
+// FUNCTION: SHH 0x108bad80 ??$XML_ElementInstanceList@UTBaseProperty@@UTBasePropertyController@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTBasePropertyController@@AAU?$TArray@PAUTBaseProperty@@@@H@Z // STUB: SHH360 0x827b9278
+// FUNCTION: SHH 0x108baf80 ??$XML_ElementInstanceList@UTBaseProperty@@UTBasePropertyController@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTBasePropertyController@@AAU?$TArray@PAUTBaseProperty@@@@H@Z // FUNCTION: SHH360 0x827b8270
+// FUNCTION: SHH 0x108bb0b0 ??$XML_ElementInstanceList@UTBasePropertyGroup@@UTPropertyGroupController@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTPropertyGroupController@@AAU?$TArray@PAUTBasePropertyGroup@@@@H@Z // FUNCTION: SHH360 0x827ba050
+// FUNCTION: SHH 0x108bb5e0 ??0?$TArray@PAUTBaseProperty@@@@QAE@XZ // FUNCTION: SHH360 0x827b7758
+// FUNCTION: SHH 0x108bb660 ?OnHeapSwitch@?$TArray@PAUTBaseProperty@@@@UAEXXZ // FUNCTION: SHH360 0x827b77b0
+// FUNCTION: SHH 0x108bb6a0 ?OnHeapReset@?$TArray@PAUTBaseProperty@@@@UAEXXZ // FUNCTION: SHH360 0x827b8968
+// FUNCTION: SHH 0x108bb760 ??_G?$TArray@PAUTBaseProperty@@@@UAEPAXI@Z // FUNCTION: SHH360 0x827b8ab0
+// FUNCTION: SHH 0x108bb7a0 ??1?$TArray@PAUTBaseProperty@@@@UAE@XZ // FUNCTION: SHH360 0x827b88f0
+// FUNCTION: SHH 0x108bb890 ??$XML_ElementInstanceList@UTBasePropertyGroup@@UTPropertyGroupController@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTPropertyGroupController@@AAU?$TArray@PAUTBasePropertyGroup@@@@H@Z // FUNCTION: SHH360 0x827ba100
+// FUNCTION: SHH 0x108bb9b0 ??$XML_ElementInstanceList@UTBasePropertyGroup@@UTPropertyGroupController@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTPropertyGroupController@@AAU?$TArray@PAUTBasePropertyGroup@@@@H@Z // STUB: SHH360 0x827b9488
+// FUNCTION: SHH 0x108bbbb0 ??$XML_ElementInstanceList@UTBasePropertyGroup@@UTPropertyGroupController@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTPropertyGroupController@@AAU?$TArray@PAUTBasePropertyGroup@@@@H@Z // FUNCTION: SHH360 0x827b83e0
+// FUNCTION: SHH 0x108bbce0 ??$Res_DeserializeBinary@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x827bae40
 #include "XMLDataLoader.hpp"
 template void* TXMLDataLoader::Res_DeserializeBinary<TSurfaceEdgePropertyManager::TPropertyGroupList>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x108bbe80 ??$XML_DeserializeDelegate@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLDataLoader@@SA_NPBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z
-// FUNCTION: SHH 0x108bc200 ??$Res_DeserializeText@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // The shared XML data loader templates still need their serialization and archive dispatch paths.
+// FUNCTION: SHH 0x108bbe80 ??$XML_DeserializeDelegate@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLDataLoader@@SA_NPBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x827b7a10
+// FUNCTION: SHH 0x108bc200 ??$Res_DeserializeText@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // The shared XML data loader templates still need their serialization and archive dispatch paths. // STUB: SHH360 0x827bb200
 template void* TXMLDataLoader::Res_DeserializeText<TSurfaceEdgePropertyManager::TPropertyGroupList>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x108bc3c0 ??$XML_SerializeBinaryOnlyIfNeeded@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLDataLoader@@SAXAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@ABUTFileName@@I@Z
-// FUNCTION: SHH 0x108bc730 ?Add@?$TArray@PAUTBaseProperty@@@@QAEHABQAUTBaseProperty@@@Z
+// FUNCTION: SHH 0x108bc3c0 ??$XML_SerializeBinaryOnlyIfNeeded@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLDataLoader@@SAXAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@ABUTFileName@@I@Z // STUB: SHH360 0x827baf40
+// FUNCTION: SHH 0x108bc730 ?Add@?$TArray@PAUTBaseProperty@@@@QAEHABQAUTBaseProperty@@@Z // FUNCTION: SHH360 0x827b9bc8
 template int TArray<TBaseProperty*>::Add(TBaseProperty* const&);
 // FUNCTION: SHH 0x108bc890 ??4?$TArray@PAUTBasePropertyGroup@@@@QAEAAU0@ABU0@@Z
 template TArray<TBasePropertyGroup*>& TArray<TBasePropertyGroup*>::operator=(const TArray<TBasePropertyGroup*>&);
-// FUNCTION: SHH 0x108bc970 ?Add@?$TArray@PAUTBasePropertyGroup@@@@QAEHABQAUTBasePropertyGroup@@@Z
+// FUNCTION: SHH 0x108bc970 ?Add@?$TArray@PAUTBasePropertyGroup@@@@QAEHABQAUTBasePropertyGroup@@@Z // FUNCTION: SHH360 0x827b9698
 template int TArray<TBasePropertyGroup*>::Add(TBasePropertyGroup* const&);
-// FUNCTION: SHH 0x108bcad0 ?SetAllocLength@?$TArray@PAUTBasePropertyGroup@@@@QAEXH@Z
+// FUNCTION: SHH 0x108bcad0 ?SetAllocLength@?$TArray@PAUTBasePropertyGroup@@@@QAEXH@Z // FUNCTION: SHH360 0x827b8b98
 template void TArray<TBasePropertyGroup*>::SetAllocLength(int);
-// FUNCTION: SHH 0x108bcc80 ??$XML_DeserializeBinary@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLPropertyArchiveHandler@@QAE_NAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x108bcc80 ??$XML_DeserializeBinary@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLPropertyArchiveHandler@@QAE_NAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@AAUTArchive@@@Z // STUB: SHH360 0x827bab18
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TSurfaceEdgePropertyManager::TPropertyGroupList>(TSurfaceEdgePropertyManager::TPropertyGroupList&, TArchive&);
-// FUNCTION: SHH 0x108bced0 ??$XML_DeserializeText@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // The shared XML data loader templates still need their serialization and archive dispatch paths.
+// FUNCTION: SHH 0x108bced0 ??$XML_DeserializeText@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // The shared XML data loader templates still need their serialization and archive dispatch paths. // FUNCTION: SHH360 0x827bb138
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSurfaceEdgePropertyManager::TPropertyGroupList>(char const*, TSurfaceEdgePropertyManager::TPropertyGroupList&, TArchive&, int, TSaxParserInterface*);
-// FUNCTION: SHH 0x108bd000 ??$XML_SerializeBinary@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLPropertyArchiveHandler@@QAE_NAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x108bd000 ??$XML_SerializeBinary@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLPropertyArchiveHandler@@QAE_NAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@AAUTArchive@@@Z // FUNCTION: SHH360 0x827baca0
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TSurfaceEdgePropertyManager::TPropertyGroupList>(TSurfaceEdgePropertyManager::TPropertyGroupList&, TArchive&);
-// FUNCTION: SHH 0x108bd100 ?Expand@?$TArray@PAUTBaseProperty@@@@AAEXH@Z
+// FUNCTION: SHH 0x108bd100 ?Expand@?$TArray@PAUTBaseProperty@@@@AAEXH@Z // STUB: SHH360 0x827b9778
 template void TArray<TBaseProperty*>::Expand(int);
-// FUNCTION: SHH 0x108bd1a0 ?MoveToNewBuffer@?$TArray@PAUTBaseProperty@@@@AAEXXZ
+// FUNCTION: SHH 0x108bd1a0 ?MoveToNewBuffer@?$TArray@PAUTBaseProperty@@@@AAEXXZ // FUNCTION: SHH360 0x827b8cb0
 template void TArray<TBaseProperty*>::MoveToNewBuffer();
 // FUNCTION: SHH 0x108bd250 ?Reset@?$TArray@PAUTBasePropertyGroup@@@@QAEXXZ
 template void TArray<TBasePropertyGroup*>::Reset();
-// FUNCTION: SHH 0x108bd300 ?Erase@?$TArray@PAUTBasePropertyGroup@@@@QAEXPAPAUTBasePropertyGroup@@0@Z
+// FUNCTION: SHH 0x108bd300 ?Erase@?$TArray@PAUTBasePropertyGroup@@@@QAEXPAPAUTBasePropertyGroup@@0@Z // FUNCTION: SHH360 0x827b8550
 template void TArray<TBasePropertyGroup*>::Erase(TBasePropertyGroup**, TBasePropertyGroup**);
-// FUNCTION: SHH 0x108bd3e0 ?Expand@?$TArray@PAUTBasePropertyGroup@@@@AAEXH@Z
+// FUNCTION: SHH 0x108bd3e0 ?Expand@?$TArray@PAUTBasePropertyGroup@@@@AAEXH@Z // STUB: SHH360 0x827b8d40
 template void TArray<TBasePropertyGroup*>::Expand(int);
-// FUNCTION: SHH 0x108bd480 ?Allocate@?$TArray@PAUTBasePropertyGroup@@@@CAPAPAUTBasePropertyGroup@@H@Z
+// FUNCTION: SHH 0x108bd480 ?Allocate@?$TArray@PAUTBasePropertyGroup@@@@CAPAPAUTBasePropertyGroup@@H@Z // FUNCTION: SHH360 0x827b7ba0
 template TBasePropertyGroup** TArray<TBasePropertyGroup*>::Allocate(int);
-// FUNCTION: SHH 0x108bd4d0 ?MoveToNewBuffer@?$TArray@PAUTBasePropertyGroup@@@@AAEXXZ
+// FUNCTION: SHH 0x108bd4d0 ?MoveToNewBuffer@?$TArray@PAUTBasePropertyGroup@@@@AAEXXZ // FUNCTION: SHH360 0x827b8de8
 template void TArray<TBasePropertyGroup*>::MoveToNewBuffer();
-// FUNCTION: SHH 0x108bd580 ??$Serialize@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLPropertyFormatter@@AAEXPBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@AAUTArchive@@@Z // The owning XML stream dispatch does not yet instantiate this template.
+// FUNCTION: SHH 0x108bd580 ??$Serialize@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLPropertyFormatter@@AAEXPBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@AAUTArchive@@@Z // The owning XML stream dispatch does not yet instantiate this template. // STUB: SHH360 0x827ba8d8
 template void TXMLPropertyFormatter::Serialize<TSurfaceEdgePropertyManager::TPropertyGroupList>(char const*, TSurfaceEdgePropertyManager::TPropertyGroupList&, TArchive&);
-// FUNCTION: SHH 0x108bd690 ??$XML_DeserializeText@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // The shared XML data loader templates still need their serialization and archive dispatch paths.
+// FUNCTION: SHH 0x108bd690 ??$XML_DeserializeText@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // The shared XML data loader templates still need their serialization and archive dispatch paths. // STUB: SHH360 0x827bad80
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSurfaceEdgePropertyManager::TPropertyGroupList>(char const*, TSurfaceEdgePropertyManager::TPropertyGroupList&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x108bd780 ?SetAllocLength@?$TArray@PAUTBaseProperty@@@@QAEXH@Z
+// FUNCTION: SHH 0x108bd780 ?SetAllocLength@?$TArray@PAUTBaseProperty@@@@QAEXH@Z // FUNCTION: SHH360 0x827b8e78
 template void TArray<TBaseProperty*>::SetAllocLength(int);
-// FUNCTION: SHH 0x108bd930 ?Allocate@?$TArray@PAUTBaseProperty@@@@CAPAPAUTBaseProperty@@H@Z
+// FUNCTION: SHH 0x108bd930 ?Allocate@?$TArray@PAUTBaseProperty@@@@CAPAPAUTBaseProperty@@H@Z // FUNCTION: SHH360 0x827b7bc8
 template TBaseProperty** TArray<TBaseProperty*>::Allocate(int);
-// FUNCTION: SHH 0x108bd980 ??$Serialize@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@AAUTArchive@@@Z // The owning XML stream dispatch does not yet instantiate this template.
+// FUNCTION: SHH 0x108bd980 ??$Serialize@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@AAUTArchive@@@Z // The owning XML stream dispatch does not yet instantiate this template. // FUNCTION: SHH360 0x827ba6b8
 template void TXMLPropertyTextStreamWriter::Serialize<TSurfaceEdgePropertyManager::TPropertyGroupList>(TXMLPropertyFormatter&, char const*, TSurfaceEdgePropertyManager::TPropertyGroupList&, TArchive&);
-// FUNCTION: SHH 0x108bdae0 ??$Deserialize@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLPropertyFormatter@@AAEXPBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@PBUTXMLPropNodeLink@@@Z // The owning XML stream dispatch does not yet instantiate this template.
+// FUNCTION: SHH 0x108bdae0 ??$Deserialize@UTPropertyGroupList@TSurfaceEdgePropertyManager@@@TXMLPropertyFormatter@@AAEXPBDAAUTPropertyGroupList@TSurfaceEdgePropertyManager@@PBUTXMLPropNodeLink@@@Z // The owning XML stream dispatch does not yet instantiate this template. // STUB: SHH360 0x827ba9e8
 template void TXMLPropertyFormatter::Deserialize<TSurfaceEdgePropertyManager::TPropertyGroupList>(char const*, TSurfaceEdgePropertyManager::TPropertyGroupList&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x108bdcc0 ?Erase@?$TArray@PAUTBaseProperty@@@@QAEXPAPAUTBaseProperty@@0@Z
+// FUNCTION: SHH 0x108bdcc0 ?Erase@?$TArray@PAUTBaseProperty@@@@QAEXPAPAUTBaseProperty@@0@Z // FUNCTION: SHH360 0x827b8668
 template void TArray<TBaseProperty*>::Erase(TBaseProperty**, TBaseProperty**);
 // FUNCTION: SHH 0x108b8c80 static ValidateName

@@ -11,7 +11,7 @@
 // nothing.
 static void load_stamp_masks(RunContext *c)
 {
-    char *path = project_path(c->p, "config\\stamp-masks.tsv");
+    char *path = project_path(c->p, c->p->is_ppc ? "config\\stamp-masks-x360.tsv" : "config\\stamp-masks.tsv");
     char *text = (char *)read_file(path, NULL);
     VEC(uint32_t) vas = {0};
     char *next = NULL;
@@ -132,8 +132,9 @@ static bool file_stamp(const char *path, char *out, size_t n, uint64_t *written)
 static char *dep_key(const RunContext *c)
 {
     const Project *p = c->p;
-    return xsprintf("%s|%s|%d|%s|%s|%s|%s", p->cflags, c->extra_flags ? c->extra_flags : "", c->skip_unit_flags,
-                    p->vc8_dir, p->include_dirs, p->include_extra, p->orig_root);
+    return xsprintf("%s|%s|%s|%d|%s|%s|%s|%s", p->module, p->cflags, c->extra_flags ? c->extra_flags : "",
+                    c->skip_unit_flags, p->is_ppc ? p->xdk_dir : p->vc8_dir, p->include_dirs,
+                    p->is_ppc ? "" : p->include_extra, p->orig_root);
 }
 
 static bool dep_fresh(const RunContext *c, const char *dep_path, const char *obj_path)

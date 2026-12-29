@@ -41,11 +41,11 @@
 
 
 
-TAISensorNeedlerFleshSack::TAISensorNeedlerFleshSack() // FUNCTION: SHH 0x10dfb7b0
+TAISensorNeedlerFleshSack::TAISensorNeedlerFleshSack() // FUNCTION: SHH 0x10dfb7b0 // FUNCTION: SHH360 0x82b0c0a0
 {
 	m_nFleshSackBoneIndex = -1;
 }
-TAISensorNeedlerFleshSack::~TAISensorNeedlerFleshSack() // FUNCTION: SHH 0x10dfb7e0
+TAISensorNeedlerFleshSack::~TAISensorNeedlerFleshSack() // FUNCTION: SHH 0x10dfb7e0 // FUNCTION: SHH360 0x82b0c0e8
 {
 
 }
@@ -58,7 +58,7 @@ TAISensorNeedlerFleshSack::~TAISensorNeedlerFleshSack() // FUNCTION: SHH 0x10dfb
 
 
 
-void TAISensorNeedlerFleshSack::InitSensor(EAISensorType eSensorType, TAI* pAI) // FUNCTION: SHH 0x10dfb800
+void TAISensorNeedlerFleshSack::InitSensor(EAISensorType eSensorType, TAI* pAI) // FUNCTION: SHH 0x10dfb800 // FUNCTION: SHH360 0x82b0c0f8
 {
 	Parent::InitSensor(eSensorType, pAI);
 	NotifyDatabaseRefreshed();
@@ -72,7 +72,7 @@ void TAISensorNeedlerFleshSack::InitSensor(EAISensorType eSensorType, TAI* pAI) 
 
 
 
-void TAISensorNeedlerFleshSack::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10dfb830
+void TAISensorNeedlerFleshSack::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10dfb830 // FUNCTION: SHH360 0x82b0c330
 {
 	Parent::NotifyDatabaseRefreshed();
 
@@ -96,7 +96,7 @@ void TAISensorNeedlerFleshSack::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10d
 
 
 
-bool TAISensorNeedlerFleshSack::UpdateSensor() // FUNCTION: SHH 0x10dfb9c0
+bool TAISensorNeedlerFleshSack::UpdateSensor() // FUNCTION: SHH 0x10dfb9c0 // FUNCTION: SHH360 0x82b0c848
 {
 	if (CheckAimingAtFleshSack())
 		return true;
@@ -126,7 +126,7 @@ bool TAISensorNeedlerFleshSack::UpdateSensor() // FUNCTION: SHH 0x10dfb9c0
 
 
 
-bool TAISensorNeedlerFleshSack::CheckAimingAtFleshSack() // FUNCTION: SHH 0x10dfba00
+bool TAISensorNeedlerFleshSack::CheckAimingAtFleshSack() // FUNCTION: SHH 0x10dfba00 // STUB: SHH360 0x82b0c458
 {
 
 
@@ -249,7 +249,7 @@ bool TAISensorNeedlerFleshSack::CheckAimingAtFleshSack() // FUNCTION: SHH 0x10df
 
 
 
-bool TAISensorNeedlerFleshSack::CheckAggressionLevel() // FUNCTION: SHH 0x10dfc120
+bool TAISensorNeedlerFleshSack::CheckAggressionLevel() // FUNCTION: SHH 0x10dfc120 // FUNCTION: SHH360 0x82b0c138
 {
 
 
@@ -295,4 +295,4 @@ bool TAISensorNeedlerFleshSack::CheckAggressionLevel() // FUNCTION: SHH 0x10dfc1
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10dfc6e0 ??_ETAISensorNeedlerFleshSack@@UAEPAXI@Z
+// FUNCTION: SHH 0x10dfc6e0 ??_ETAISensorNeedlerFleshSack@@UAEPAXI@Z // FUNCTION: SHH360 0x82b0c2d0

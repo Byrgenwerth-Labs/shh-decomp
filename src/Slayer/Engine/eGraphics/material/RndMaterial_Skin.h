@@ -39,6 +39,6 @@ public:
 
 
 
-inline unsigned int TRndMaterial_Skin::GetVersion() { return 1; } // FUNCTION: SHH 0x110d3210
+inline unsigned int TRndMaterial_Skin::GetVersion() { return 1; } // FUNCTION: SHH 0x110d3210 // STUB: SHH360 0x828fd9b0
 
 #endif

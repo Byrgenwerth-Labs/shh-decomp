@@ -5,13 +5,13 @@
 
 
 
-physics::TCollisionRep::TCollisionRep(IObject* owner) // FUNCTION: SHH 0x10261350
+physics::TCollisionRep::TCollisionRep(IObject* owner) // FUNCTION: SHH 0x10261350 // FUNCTION: SHH360 0x823516b0
 	: m_enableCollisionEvents(true), m_pSurfaceMaterial(0), m_owner(owner), m_id(-1), m_enabled(true), m_physics(0)
 {
 	if (owner) m_physics = owner->GetPhysics();
 }
 
-void physics::TRigidBodyData::Prop_Serialize(TScriptDef* scriptDef) // FUNCTION: SHH 0x102613d0
+void physics::TRigidBodyData::Prop_Serialize(TScriptDef* scriptDef) // FUNCTION: SHH 0x102613d0 // FUNCTION: SHH360 0x82351778
 {
 	scriptDef->Prop_AddFlg_Begin_("Options", m_options, 0, __FILE__, __LINE__);
 	scriptDef->Prop_AddFlgBit("Calculate mass automatically", m_options, 0, CalculateMass);
@@ -29,9 +29,9 @@ void physics::TRigidBodyData::Prop_Serialize(TScriptDef* scriptDef) // FUNCTION:
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10261610 ?GetTypeInfo@TCollisionRep@physics@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10261640 ?IsTypeOf@TCollisionRep@physics@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x102616e0 ?GetParentTypeInfo@TCollisionRep@physics@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10261710 ?GetTypeName@TCollisionRep@physics@@UAEPBDXZ
-// FUNCTION: SHH 0x10261730 ?IsEnabled@TCollisionRep@physics@@UBE_NXZ
-// FUNCTION: SHH 0x10261750 ??_ETCollisionRep@physics@@MAEPAXI@Z
+// FUNCTION: SHH 0x10261610 ?GetTypeInfo@TCollisionRep@physics@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x823519a0
+// FUNCTION: SHH 0x10261640 ?IsTypeOf@TCollisionRep@physics@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x823519d8
+// FUNCTION: SHH 0x102616e0 ?GetParentTypeInfo@TCollisionRep@physics@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82351a70
+// FUNCTION: SHH 0x10261710 ?GetTypeName@TCollisionRep@physics@@UAEPBDXZ // FUNCTION: SHH360 0x82351708
+// FUNCTION: SHH 0x10261730 ?IsEnabled@TCollisionRep@physics@@UBE_NXZ // FUNCTION: SHH360 0x82351718
+// FUNCTION: SHH 0x10261750 ??_ETCollisionRep@physics@@MAEPAXI@Z // FUNCTION: SHH360 0x82351730

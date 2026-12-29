@@ -23,7 +23,7 @@
 
 
 
-inline int StringsManager::TStrHashNode::RefCount() const // FUNCTION: SHH 0x10c99940
+inline int StringsManager::TStrHashNode::RefCount() const // FUNCTION: SHH 0x10c99940 // FUNCTION: SHH360 0x82c03c70
 {
 	ASSERT(IsRegistered());
 	return m_RefCount - 1;
@@ -32,7 +32,7 @@ inline int StringsManager::TStrHashNode::RefCount() const // FUNCTION: SHH 0x10c
 
 
 
-inline void StringsManager::TStrHashNode::AddRef() // FUNCTION: SHH 0x10c99400
+inline void StringsManager::TStrHashNode::AddRef() // FUNCTION: SHH 0x10c99400 // FUNCTION: SHH360 0x82c03cc8
 {
 	ASSERT(IsRegistered());
 	++m_RefCount;
@@ -41,7 +41,7 @@ inline void StringsManager::TStrHashNode::AddRef() // FUNCTION: SHH 0x10c99400
 
 
 
-inline bool StringsManager::TStrHashNode::RemoveRef() // FUNCTION: SHH 0x10c99740
+inline bool StringsManager::TStrHashNode::RemoveRef() // FUNCTION: SHH 0x10c99740 // FUNCTION: SHH360 0x82c03d20
 {
 	ASSERT(IsRegistered());
 	--m_RefCount;

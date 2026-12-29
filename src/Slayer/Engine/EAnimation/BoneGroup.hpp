@@ -53,7 +53,7 @@
 
 
 
-inline const TXMLBoneGroup& TXMLBoneGroupSkeletonData::GetBoneGroup(int boneGroup) const // FUNCTION: SHH 0x10faebc0
+inline const TXMLBoneGroup& TXMLBoneGroupSkeletonData::GetBoneGroup(int boneGroup) const // FUNCTION: SHH 0x10faebc0 // FUNCTION: SHH360 0x82220dd8
 {
 	ASSERTMSG(boneGroup >=0 && boneGroup < m_dBoneGroups.Length(), TString("INVALID BONE GROUP HANDLE"));
 	return m_dBoneGroups.At(boneGroup);
@@ -172,7 +172,7 @@ inline const TXMLBoneGroup& TXMLBoneGroupSkeletonData::GetBoneGroup(int boneGrou
 
 
 
-inline const TArray<TBoneInstance>& THierarchicalBoneInstance::GetChildBones() const // FUNCTION: SHH 0x10faee70
+inline const TArray<TBoneInstance>& THierarchicalBoneInstance::GetChildBones() const // FUNCTION: SHH 0x10faee70 // FUNCTION: SHH360 0x82221020
 {
 	ASSERTMSG(m_bBonesFound, TString("Trying to use an uninitialized hierarchical bone instance without this is not allowed"));
 	return m_bones;
@@ -203,7 +203,7 @@ inline const TArray<TBoneInstance>& THierarchicalBoneInstance::GetChildBones() c
 
 
 
-inline TArray<TBoneInstance>& TBoneGroupInstance::GetBoneInstances() // FUNCTION: SHH 0x10faf100
+inline TArray<TBoneInstance>& TBoneGroupInstance::GetBoneInstances() // FUNCTION: SHH 0x10faf100 // FUNCTION: SHH360 0x822210d0
 {
 	ASSERTMSG(m_dUnfinishedGroups.Length()==0, TString("Illegal call to GetBoneInstances initialization is not complete"));
 	return m_dBones;
@@ -241,7 +241,7 @@ inline TArray<TBoneInstance>& TBoneGroupInstance::GetBoneInstances() // FUNCTION
 
 
 
-inline const TCBoneAnimTarget& TBoneGroupInstance::GetTCBoneAnimTarget() const // FUNCTION: SHH 0x10fca600
+inline const TCBoneAnimTarget& TBoneGroupInstance::GetTCBoneAnimTarget() const // FUNCTION: SHH 0x10fca600 // FUNCTION: SHH360 0x8223dd30
 {
 	ASSERTMSG(m_dUnfinishedGroups.Length()==0, TString("Illegal call to GetTCBoneAnimTarget initialization is not complete"));
 	return *m_pAnimTarget;
@@ -303,13 +303,13 @@ inline const TCBoneAnimTarget& TBoneGroupInstance::GetTCBoneAnimTarget() const /
 
 
 
-inline TXMLBoneGroupSkeletonData& TBoneGroupManager::GetBoneGroupSkeletonData(int skeletonData) // FUNCTION: SHH 0x10faed40
+inline TXMLBoneGroupSkeletonData& TBoneGroupManager::GetBoneGroupSkeletonData(int skeletonData) // FUNCTION: SHH 0x10faed40 // FUNCTION: SHH360 0x82221420
 {
 	ASSERTMSG((skeletonData<m_dBoneGroupSkeletonData.Length() && skeletonData >= 0), TString("INVALID BONE GROUP SKELETON DATA HANDLE"));
 	return m_dBoneGroupSkeletonData.At(skeletonData);
 }
 
-inline TBoneGroupInstance* TBoneGroupManager::GetBoneGroupInstance(const int& boneGroup) // FUNCTION: SHH 0x10faf220
+inline TBoneGroupInstance* TBoneGroupManager::GetBoneGroupInstance(const int& boneGroup) // FUNCTION: SHH 0x10faf220 // FUNCTION: SHH360 0x822214c0
 {
 	ASSERTMSG(((Slong)boneGroup<m_dBoneGroupInstances.Length() && (Slong)boneGroup >= 0), TString("INVALID BONE HANDLE"));
 	return m_dBoneGroupInstances[boneGroup];

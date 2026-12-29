@@ -72,7 +72,7 @@ private:
 
 THavokIKFootRaycastInterface* THavokIKFoot::m_pHavokFootIKRaycastInterface = NULL;
 
-hkBool THavokIKFootRaycastInterface::castRay(const hkVector4& fromWS, const hkVector4& toWS, float& hitFractionOut, hkVector4& normalWSOut) // FUNCTION: SHH 0x10f8d8f0
+hkBool THavokIKFootRaycastInterface::castRay(const hkVector4& fromWS, const hkVector4& toWS, float& hitFractionOut, hkVector4& normalWSOut) // FUNCTION: SHH 0x10f8d8f0 // STUB: SHH360 0x829bca50
 {
 	hkpWorldRayCastInput input;
 	input.m_from = fromWS;
@@ -126,13 +126,13 @@ hkBool THavokIKFootRaycastInterface::castRay(const hkVector4& fromWS, const hkVe
 
 
 
-THavokIKFoot::THavokIKFoot(void* skelInst) // FUNCTION: SHH 0x10f8dc70
+THavokIKFoot::THavokIKFoot(void* skelInst) // FUNCTION: SHH 0x10f8dc70 // STUB: SHH360 0x829bcbb8
 	: TAnimationCallback(skelInst), m_isOnGround(false), m_VerticalOffset(0.0f),
 	  m_leftSolver(0), m_rightSolver(0), unk7C(0), unk80(0)
 {
 }
 
-THavokIKFoot::~THavokIKFoot() // FUNCTION: SHH 0x10f8dcf0
+THavokIKFoot::~THavokIKFoot() // FUNCTION: SHH 0x10f8dcf0 // STUB: SHH360 0x829bcbf0
 {
 	if (m_leftSolver)
 	{
@@ -165,12 +165,12 @@ THavokIKFoot::~THavokIKFoot() // FUNCTION: SHH 0x10f8dcf0
 	}
 }
 
-void THavokIKFoot::Update(float Elapsed) // FUNCTION: SHH 0x10f8de70
+void THavokIKFoot::Update(float Elapsed) // FUNCTION: SHH 0x10f8de70 // FUNCTION: SHH360 0x829bd858
 {
 	SolveFootPlacementIK(false);
 }
 
-void THavokIKFoot::SetupFootIKSolver() // FUNCTION: SHH 0x10f8de90
+void THavokIKFoot::SetupFootIKSolver() // FUNCTION: SHH 0x10f8de90 // STUB: SHH360 0x829bd080
 {
 	if (m_pHavokFootIKRaycastInterface)
 	{
@@ -322,7 +322,7 @@ void THavokIKFoot::CreateFootPlacementIkSolvers() // FUNCTION: SHH 0x10f8e010
 
 
 
-void THavokIKFoot::SolveFootPlacementIK(bool ResetIK) // FUNCTION: SHH 0x10f8e880
+void THavokIKFoot::SolveFootPlacementIK(bool ResetIK) // FUNCTION: SHH 0x10f8e880 // STUB: SHH360 0x829bd450
 {
 	TTimerManager::PushTimer(__FILE__, __LINE__, "HavokFootIK_AnimCB");
 
@@ -428,7 +428,7 @@ void THavokIKFoot::SolveFootPlacementIK(bool ResetIK) // FUNCTION: SHH 0x10f8e88
 	TTimerManager::PopTimer(__FILE__, __LINE__);
 }
 
-void THavokIKFoot::Teleport() // FUNCTION: SHH 0x10f8ecb0
+void THavokIKFoot::Teleport() // FUNCTION: SHH 0x10f8ecb0 // STUB: SHH360 0x829bd7d8
 {
 	CreateFootPlacementIkSolvers();
 }
@@ -458,24 +458,24 @@ void THavokIKFoot::Teleport() // FUNCTION: SHH 0x10f8ecb0
 
 
 THavokSpring::THavokSpring(void* skelInst, TIDString boneName, float springConstant, float springSpeed,
-	float maxValue, float dampening, SpringDirection eDirection) // FUNCTION: SHH 0x10f8ecd0
+	float maxValue, float dampening, SpringDirection eDirection) // FUNCTION: SHH 0x10f8ecd0 // STUB: SHH360 0x829bd860
 	: TAnimationCallback(skelInst), m_sineMultiplier(0.0f), m_totalElapsed(0.0f), m_springConstant(springConstant),
 	  m_springSpeed(springSpeed), m_maxValue(maxValue), m_dampening(dampening), m_eSpringDirection(eDirection)
 {
 	m_endBoneIndex = GetBoneIndexFromName(skelInst, boneName);
 }
 
-THavokSpring::~THavokSpring() // FUNCTION: SHH 0x10f8edd0
+THavokSpring::~THavokSpring() // FUNCTION: SHH 0x10f8edd0 // FUNCTION: SHH360 0x829bccc8
 {
 }
-int THavokSpring::GetBoneIndexFromName(void* skelInst, TIDString boneName) // FUNCTION: SHH 0x10f8ee10
+int THavokSpring::GetBoneIndexFromName(void* skelInst, TIDString boneName) // FUNCTION: SHH 0x10f8ee10 // STUB: SHH360 0x829bd7e0
 {
 	THavokSkeletonInst* pInst = static_cast<THavokSkeletonInst*>(m_SkelInst);
 	ASSERT(pInst != NULL);
 	return pInst->GetBoneIndex(boneName);
 }
 
-void THavokSpring::Update(float Elapsed) // FUNCTION: SHH 0x10f8eeb0
+void THavokSpring::Update(float Elapsed) // FUNCTION: SHH 0x10f8eeb0 // STUB: SHH360 0x829bce48
 {
 	if (Elapsed == 0.0f)
 		return;
@@ -524,14 +524,14 @@ void THavokSpring::Update(float Elapsed) // FUNCTION: SHH 0x10f8eeb0
 	pInst->SetBonePoseModelSpace(m_endBoneIndex, rootBoneLS, 1);
 }
 
-// FUNCTION: SHH 0x10f8fa20 // Inline closest ray hit collector constructor (HavokWorldApi.h).
-// FUNCTION: SHH 0x10f8fb20 // Compiler-generated closest ray hit collector deleting destructor.
-// FUNCTION: SHH 0x10f8fb70 // Inline closest ray hit collector destructor (HavokWorldApi.h).
-// FUNCTION: SHH 0x10f8fba0 // Compiler-generated foot IK deleting destructor.
+// FUNCTION: SHH 0x10f8fa20 // Inline closest ray hit collector constructor (HavokWorldApi.h). // FUNCTION: SHH360 0x829bc8f8
+// FUNCTION: SHH 0x10f8fb20 // Compiler-generated closest ray hit collector deleting destructor. // FUNCTION: SHH360 0x829bcd38
+// FUNCTION: SHH 0x10f8fb70 // Inline closest ray hit collector destructor (HavokWorldApi.h). // FUNCTION: SHH360 0x829bc948
+// FUNCTION: SHH 0x10f8fba0 // Compiler-generated foot IK deleting destructor. // FUNCTION: SHH360 0x829bcdf8
 // FUNCTION: SHH 0x10f8fbe0 // The stand-alone animation callback destructor depends on the foot solver cleanup.
-// FUNCTION: SHH 0x10f8fc20 // Compiler-generated raycast interface deleting destructor.
-// FUNCTION: SHH 0x10f8fc60 // Compiler-generated foot IK raycast interface deleting destructor.
-// FUNCTION: SHH 0x10f8ffb0 // Compiler-generated spring deleting destructor.
+// FUNCTION: SHH 0x10f8fc20 // Compiler-generated raycast interface deleting destructor. // FUNCTION: SHH360 0x829bc988
+// FUNCTION: SHH 0x10f8fc60 // Compiler-generated foot IK raycast interface deleting destructor. // FUNCTION: SHH360 0x829bcdb0
+// FUNCTION: SHH 0x10f8ffb0 // Compiler-generated spring deleting destructor. // FUNCTION: SHH360 0x829bd948
 
 // FUNCTION: SHH 0x10f8fff0 ??C?$TResource@UTHavokSkeletonData@HavokAnimationAPI@@@@QAEPAUTHavokSkeletonData@HavokAnimationAPI@@XZ
 template HavokAnimationAPI::THavokSkeletonData* TResource<HavokAnimationAPI::THavokSkeletonData>::operator->();

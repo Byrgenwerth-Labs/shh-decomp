@@ -20,14 +20,14 @@ static char* g_cameraDebugModes[4] = { "Camera Debug Mode Normal", "Camera Debug
 static CAMERA_DEBUG_MODES g_eCameraModes[3] = { CAMERA_DEBUG_MODE_NORMAL, CAMERA_DEBUG_MODE_SLAYED, CAMERA_DEBUG_MODE_OBJECT_CAM };
 
 // TControllerCheatDisplay::~TControllerCheatDisplay
-TControllerCheatDisplay::~TControllerCheatDisplay() // FUNCTION: SHH 0x10118470
+TControllerCheatDisplay::~TControllerCheatDisplay() // FUNCTION: SHH 0x10118470 // FUNCTION: SHH360 0x82261b68
 {
 	for (int i = 0; i < m_dCheats.Length(); i++)
 	{
 		delete m_dCheats.At(i).m_pCheat;
 	}
 }
-void TControllerCheatDisplay::Tick() // FUNCTION: SHH 0x10118550
+void TControllerCheatDisplay::Tick() // FUNCTION: SHH 0x10118550 // STUB: SHH360 0x822638c8
 {
 	if (!Instance()->CanDisplay())
 	{
@@ -95,7 +95,7 @@ void TControllerCheatDisplay::Tick() // FUNCTION: SHH 0x10118550
 
 
 
-bool TControllerCheatDisplay::Init() // FUNCTION: SHH 0x10118810
+bool TControllerCheatDisplay::Init() // FUNCTION: SHH 0x10118810 // STUB: SHH360 0x822650a8
 {
 	if (!TInteractiveConsoleDebugDisplay::Init())
 		return false;
@@ -122,7 +122,7 @@ bool TControllerCheatDisplay::Init() // FUNCTION: SHH 0x10118810
 }
 
 
-TControllerCheatDisplay* TControllerCheatDisplay::Instance() // FUNCTION: SHH 0x10118b10
+TControllerCheatDisplay* TControllerCheatDisplay::Instance() // FUNCTION: SHH 0x10118b10 // FUNCTION: SHH360 0x82261ca8
 {
 	if (!ms_pInstance)
 	{
@@ -132,7 +132,7 @@ TControllerCheatDisplay* TControllerCheatDisplay::Instance() // FUNCTION: SHH 0x
 	return ms_pInstance;
 }
 
-void TControllerCheatDisplay::AddCheat(TCheatDisplayEntry* pCheat) // FUNCTION: SHH 0x10118bb0
+void TControllerCheatDisplay::AddCheat(TCheatDisplayEntry* pCheat) // FUNCTION: SHH 0x10118bb0 // FUNCTION: SHH360 0x82263b40
 {
 	ASSERT(!m_pJustExecutedCheat);
 	TCheatDisplayEntryWithFlag newCheat;
@@ -159,7 +159,7 @@ void TControllerCheatDisplay::AddCheat(TCheatDisplayEntry* pCheat) // FUNCTION: 
 	pFlags->AddFlag(pCheat->m_name);
 }
 
-void TControllerCheatDisplay::CreateMainGroup(TI_C_D_D_ElementGroup* pMainGroup) // FUNCTION: SHH 0x10118cc0
+void TControllerCheatDisplay::CreateMainGroup(TI_C_D_D_ElementGroup* pMainGroup) // FUNCTION: SHH 0x10118cc0 // FUNCTION: SHH360 0x8225fa18
 {
 	TInteractiveConsoleDebugDisplay::CreateMainGroup(pMainGroup);
 	TI_C_D_D_ElementToggleFlags* pFlags = new TI_C_D_D_ElementToggleFlags(this, TString("In Game Cheats"), m_cheatModeFlags);
@@ -168,7 +168,7 @@ void TControllerCheatDisplay::CreateMainGroup(TI_C_D_D_ElementGroup* pMainGroup)
 	m_pMainGroup->AddElement(pFlags);
 }
 
-void TControllerCheatDisplay::DrawDebugInfo(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x10118dd0
+void TControllerCheatDisplay::DrawDebugInfo(const TRectangle& rectangle, const TVector2& textExtent) // FUNCTION: SHH 0x10118dd0 // FUNCTION: SHH360 0x82261d20
 {
 	ASSERT(m_visibilityLockCount >=0);
 
@@ -333,7 +333,7 @@ void TControllerCheatDisplay::DrawDebugInfo(const TRectangle& rectangle, const T
 
 
 
-void TControllerCheatDisplay::DeleteCheats() // FUNCTION: SHH 0x101196c0
+void TControllerCheatDisplay::DeleteCheats() // FUNCTION: SHH 0x101196c0 // FUNCTION: SHH360 0x822622c0
 {
 	for (int i = m_dCheats.Length() - 1; i >= 0; i--)
 	{
@@ -342,22 +342,22 @@ void TControllerCheatDisplay::DeleteCheats() // FUNCTION: SHH 0x101196c0
 	m_dCheats.Clear();
 }
 // TControllerCheatDisplay::CanDisplay
-bool TControllerCheatDisplay::CanDisplay() // FUNCTION: SHH 0x10119740
+bool TControllerCheatDisplay::CanDisplay() // FUNCTION: SHH 0x10119740 // FUNCTION: SHH360 0x8225fad8
 {
 	return m_bCanDisplay;
 }
 // TControllerCheatDisplay::IsPhysicsCheatActive
-bool TControllerCheatDisplay::IsPhysicsCheatActive() // FUNCTION: SHH 0x10119760
+bool TControllerCheatDisplay::IsPhysicsCheatActive() // FUNCTION: SHH 0x10119760 // FUNCTION: SHH360 0x8225fae0
 {
 	return m_bPhysicsCheatActive;
 }
 // TCheatDisplayEntry::Init
-bool TCheatDisplayEntry::Init() // FUNCTION: SHH 0x10119780
+bool TCheatDisplayEntry::Init() // FUNCTION: SHH 0x10119780 // FUNCTION: SHH360 0x8225fae8
 {
 	return false;
 }
 // TCheatDisplayEntry::Tick
-void TCheatDisplayEntry::Tick() // FUNCTION: SHH 0x10119790
+void TCheatDisplayEntry::Tick() // FUNCTION: SHH 0x10119790 // FUNCTION: SHH360 0x8225faf0
 {
 
 }
@@ -368,25 +368,25 @@ void TCheatDisplayEntry::Tick() // FUNCTION: SHH 0x10119790
 
 
 // TCheatDisplayEntry::ContinueDisplay
-bool TCheatDisplayEntry::ContinueDisplay() // FUNCTION: SHH 0x101197f0
+bool TCheatDisplayEntry::ContinueDisplay() // FUNCTION: SHH 0x101197f0 // FUNCTION: SHH360 0x8225fb50
 {
 	return false;
 }
 // TCheatDisplayEntry::EndDisplay
-void TCheatDisplayEntry::EndDisplay() // FUNCTION: SHH 0x10119800
+void TCheatDisplayEntry::EndDisplay() // FUNCTION: SHH 0x10119800 // FUNCTION: SHH360 0x8225fb58
 {
 
 
 }
 
-TCheatDisplayEntry::~TCheatDisplayEntry() // FUNCTION: SHH 0x10119810
+TCheatDisplayEntry::~TCheatDisplayEntry() // FUNCTION: SHH 0x10119810 // FUNCTION: SHH360 0x8225fb60
 {
 	if (m_pCheatDisplay)
 		delete m_pCheatDisplay;
 
 
 }
-bool TCameraCheatDisplay::Init() // FUNCTION: SHH 0x101198a0
+bool TCameraCheatDisplay::Init() // FUNCTION: SHH 0x101198a0 // FUNCTION: SHH360 0x82263410
 {
 	ICameraControlManager* pCam = rtti_cast<ICameraControlManager>(TGO::GetCamera());
 	if (pCam)
@@ -404,7 +404,7 @@ bool TCameraCheatDisplay::Init() // FUNCTION: SHH 0x101198a0
 	return true;
 }
 
-TCameraCheatDisplay::TCameraCheatDisplay() // FUNCTION: SHH 0x10119a80
+TCameraCheatDisplay::TCameraCheatDisplay() // FUNCTION: SHH 0x10119a80 // STUB: SHH360 0x82264390
 	: m_eDebugMode(CAMERA_DEBUG_MODE_NORMAL), m_flags(1), m_bDrawCameraMenu(false), m_pCameraMenu(0),
 	  m_bPauseGame(false), m_bIncrementLightComplexity(false), m_pInitEdit(0), m_cameraObjectIndex(0)
 {
@@ -476,7 +476,7 @@ TCameraCheatDisplay::TCameraCheatDisplay() // FUNCTION: SHH 0x10119a80
 	m_bMutualyExclusive = true;
 }
 
-void TCameraCheatDisplay::Tick() // FUNCTION: SHH 0x1011a7c0
+void TCameraCheatDisplay::Tick() // FUNCTION: SHH 0x1011a7c0 // FUNCTION: SHH360 0x822623a8
 {
 	int oldCameraIndex = m_cameraObjectIndex;
 	unsigned int oldFlags = m_flags;
@@ -529,13 +529,13 @@ void TCameraCheatDisplay::Tick() // FUNCTION: SHH 0x1011a7c0
 	IStandard->base.pIF->pDynamicParams->conRenderOptions.lightComplexity = MClamp((int)IStandard->base.pIF->pDynamicParams->conRenderOptions.lightComplexity, 0, 2);
 }
 
-TCameraCheatDisplay::~TCameraCheatDisplay() // FUNCTION: SHH 0x1011aa60
+TCameraCheatDisplay::~TCameraCheatDisplay() // FUNCTION: SHH 0x1011aa60 // FUNCTION: SHH360 0x8225fbc0
 {
 	m_pCameraMenu->DeleteAllElements();
 	delete m_pCameraMenu;
 }
 
-TCameraCheatDisplay::TCameraCheatDisplayEditElement::TCameraCheatDisplayEditElement(TInteractiveConsoleDebugDisplay* pMaster) // FUNCTION: SHH 0x1011aaf0
+TCameraCheatDisplay::TCameraCheatDisplayEditElement::TCameraCheatDisplayEditElement(TInteractiveConsoleDebugDisplay* pMaster) // FUNCTION: SHH 0x1011aaf0 // STUB: SHH360 0x82263d00
 	: TI_C_D_D_ElementEdit(pMaster), m_valueTickUpCommands(pMaster), m_valueTickDownCommands(pMaster)
 {
 	m_bDrawParent = false;
@@ -543,7 +543,7 @@ TCameraCheatDisplay::TCameraCheatDisplayEditElement::TCameraCheatDisplayEditElem
 	m_valueTickUpCommands.AddCommand(4);
 }
 
-void TCameraCheatDisplay::TCameraCheatDisplayEditElement::Tick() // FUNCTION: SHH 0x1011ac00
+void TCameraCheatDisplay::TCameraCheatDisplayEditElement::Tick() // FUNCTION: SHH 0x1011ac00 // FUNCTION: SHH360 0x822611e0
 {
 	TI_C_D_D_ElementEdit::Tick();
 	if (m_valueTickDownCommands.On(false) && m_bFocus)
@@ -559,7 +559,7 @@ void TCameraCheatDisplay::TCameraCheatDisplayEditElement::Tick() // FUNCTION: SH
 }
 
 
-bool TPhysicsCheatDisplay::Init() // FUNCTION: SHH 0x1011ac80
+bool TPhysicsCheatDisplay::Init() // FUNCTION: SHH 0x1011ac80 // STUB: SHH360 0x82262690
 {
 	ICharacter* unk1 = rtti_cast<ICharacter>(TGO::GetPlayer());
 	if (unk1)
@@ -571,7 +571,7 @@ bool TPhysicsCheatDisplay::Init() // FUNCTION: SHH 0x1011ac80
 	return true;
 }
 
-void TPhysicsCheatDisplay::EndDisplay() // FUNCTION: SHH 0x1011ace0
+void TPhysicsCheatDisplay::EndDisplay() // FUNCTION: SHH 0x1011ace0 // STUB: SHH360 0x82262748
 {
 	ICharacter* unk1 = rtti_cast<ICharacter>(TGO::GetPlayer());
 	if (unk1)
@@ -582,72 +582,72 @@ void TPhysicsCheatDisplay::EndDisplay() // FUNCTION: SHH 0x1011ace0
 	}
 }
 
-TPhysicsCheatDisplay::TPhysicsCheatDisplay() // FUNCTION: SHH 0x1011ad40
+TPhysicsCheatDisplay::TPhysicsCheatDisplay() // FUNCTION: SHH 0x1011ad40 // FUNCTION: SHH360 0x8225fc50
 {
 	m_name.Set("Physics Cheat");
 }
 
-bool TKillAllCheatDisplay::Init() // FUNCTION: SHH 0x1011ada0
+bool TKillAllCheatDisplay::Init() // FUNCTION: SHH 0x1011ada0 // FUNCTION: SHH360 0x8225fd30
 {
 	gGame->KillAllVisibleCharacters();
 	return false;
 }
 
-TKillAllCheatDisplay::TKillAllCheatDisplay() // FUNCTION: SHH 0x1011adc0
+TKillAllCheatDisplay::TKillAllCheatDisplay() // FUNCTION: SHH 0x1011adc0 // FUNCTION: SHH360 0x8225fd60
 {
 	m_name.Set("Kill All");
 }
 
-TKillNearestCheatDisplay::TKillNearestCheatDisplay() // FUNCTION: SHH 0x1011ae20
+TKillNearestCheatDisplay::TKillNearestCheatDisplay() // FUNCTION: SHH 0x1011ae20 // FUNCTION: SHH360 0x8225fe40
 {
 	m_name.Set("Kill Nearest Character");
 }
 
-bool TKillNearestCheatDisplay::Init() // FUNCTION: SHH 0x1011ae80
+bool TKillNearestCheatDisplay::Init() // FUNCTION: SHH 0x1011ae80 // FUNCTION: SHH360 0x8225ff20
 {
 	gGame->KillNearestCharacterToCamera(true);
 	return false;
 }
 
-TKillAllButNearestCheatDisplay::TKillAllButNearestCheatDisplay() // FUNCTION: SHH 0x1011aea0
+TKillAllButNearestCheatDisplay::TKillAllButNearestCheatDisplay() // FUNCTION: SHH 0x1011aea0 // FUNCTION: SHH360 0x8225ff50
 {
 	m_name.Set("Kill All But Nearest");
 }
 
-bool TKillAllButNearestCheatDisplay::Init() // FUNCTION: SHH 0x1011af00
+bool TKillAllButNearestCheatDisplay::Init() // FUNCTION: SHH 0x1011af00 // FUNCTION: SHH360 0x82260030
 {
 	gGame->KillAllButNearestCharacterToPlayer();
 	return false;
 }
 
-TGodModeCheatDisplay::TGodModeCheatDisplay() // FUNCTION: SHH 0x1011af20
+TGodModeCheatDisplay::TGodModeCheatDisplay() // FUNCTION: SHH 0x1011af20 // FUNCTION: SHH360 0x82260060
 {
 	m_name.Set("God Mode");
 }
 
-bool TGodModeCheatDisplay::Init() // FUNCTION: SHH 0x1011af80
+bool TGodModeCheatDisplay::Init() // FUNCTION: SHH 0x1011af80 // FUNCTION: SHH360 0x82260140
 {
 	IStandard->base.pIF->pDynamicParams->godMode = true;
 	return true;
 }
 
-void TGodModeCheatDisplay::EndDisplay() // FUNCTION: SHH 0x1011afa0
+void TGodModeCheatDisplay::EndDisplay() // FUNCTION: SHH 0x1011afa0 // FUNCTION: SHH360 0x82260160
 {
 	IStandard->base.pIF->pDynamicParams->godMode = false;
 }
 
-TPauseCheatDisplay::TPauseCheatDisplay() // FUNCTION: SHH 0x1011afc0
+TPauseCheatDisplay::TPauseCheatDisplay() // FUNCTION: SHH 0x1011afc0 // FUNCTION: SHH360 0x82260180
 {
 	m_name.Set("Pause Game");
 }
 
-bool TPauseCheatDisplay::Init() // FUNCTION: SHH 0x1011b020
+bool TPauseCheatDisplay::Init() // FUNCTION: SHH 0x1011b020 // FUNCTION: SHH360 0x82260260
 {
 	gGame->m_pManagerTime->SetFrozen(true);
 	return true;
 }
 
-void TPauseCheatDisplay::EndDisplay() // FUNCTION: SHH 0x1011b040
+void TPauseCheatDisplay::EndDisplay() // FUNCTION: SHH 0x1011b040 // FUNCTION: SHH360 0x82260298
 {
 	gGame->m_pManagerTime->SetFrozen(false);
 }
@@ -658,13 +658,13 @@ struct TI_C_D_D_Field;
 
 // FUNCTION: SHH 0x1011c960 ?Contains@?$TArray@E@@QBE_NABE@Z
 // FUNCTION: SHH 0x1011c9c0 ?Contains@?$TArray@H@@QBE_NABH@Z
-// FUNCTION: SHH 0x1011ca20 ?Add@?$TArray@PAUTI_C_D_D_Field@@@@QAEHABQAUTI_C_D_D_Field@@@Z
-// FUNCTION: SHH 0x1011d3b0 ?At@?$TArray@PAUTI_C_D_D_Field@@@@QAEAAPAUTI_C_D_D_Field@@H@Z
-// FUNCTION: SHH 0x1011d4a0 ?Expand@?$TArray@PAUTI_C_D_D_Field@@@@AAEXH@Z
-// FUNCTION: SHH 0x1011d540 ?MoveToNewBuffer@?$TArray@PAUTI_C_D_D_Field@@@@AAEXXZ
-// FUNCTION: SHH 0x1011d910 ?SetAllocLength@?$TArray@PAUTI_C_D_D_Field@@@@QAEXH@Z
-// FUNCTION: SHH 0x1011dac0 ?Allocate@?$TArray@PAUTI_C_D_D_Field@@@@CAPAPAUTI_C_D_D_Field@@H@Z
-// FUNCTION: SHH 0x1011dda0 ?Erase@?$TArray@PAUTI_C_D_D_Field@@@@QAEXPAPAUTI_C_D_D_Field@@0@Z
+// FUNCTION: SHH 0x1011ca20 ?Add@?$TArray@PAUTI_C_D_D_Field@@@@QAEHABQAUTI_C_D_D_Field@@@Z // FUNCTION: SHH360 0x82262ef8
+// FUNCTION: SHH 0x1011d3b0 ?At@?$TArray@PAUTI_C_D_D_Field@@@@QAEAAPAUTI_C_D_D_Field@@H@Z // FUNCTION: SHH360 0x822603f0
+// FUNCTION: SHH 0x1011d4a0 ?Expand@?$TArray@PAUTI_C_D_D_Field@@@@AAEXH@Z // STUB: SHH360 0x82262890
+// FUNCTION: SHH 0x1011d540 ?MoveToNewBuffer@?$TArray@PAUTI_C_D_D_Field@@@@AAEXXZ // FUNCTION: SHH360 0x82261430
+// FUNCTION: SHH 0x1011d910 ?SetAllocLength@?$TArray@PAUTI_C_D_D_Field@@@@QAEXH@Z // FUNCTION: SHH360 0x822614f0
+// FUNCTION: SHH 0x1011dac0 ?Allocate@?$TArray@PAUTI_C_D_D_Field@@@@CAPAPAUTI_C_D_D_Field@@H@Z // FUNCTION: SHH360 0x82260590
+// FUNCTION: SHH 0x1011dda0 ?Erase@?$TArray@PAUTI_C_D_D_Field@@@@QAEXPAPAUTI_C_D_D_Field@@0@Z // FUNCTION: SHH360 0x82260e08
 
 template bool TArray<unsigned char>::Contains(unsigned char const&)const ;
 template bool TArray<int>::Contains(int const&)const ;
@@ -676,90 +676,90 @@ template void TArray<TI_C_D_D_Field*>::SetAllocLength(int);
 template TI_C_D_D_Field** TArray<TI_C_D_D_Field*>::Allocate(int);
 template void TArray<TI_C_D_D_Field*>::Erase(TI_C_D_D_Field**, TI_C_D_D_Field**);
 
-// FUNCTION: SHH 0x1011d250 ??$rtti_cast@UTI_C_D_D_ElementToggleFlags@@@@YAPAUTI_C_D_D_ElementToggleFlags@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1011d250 ??$rtti_cast@UTI_C_D_D_ElementToggleFlags@@@@YAPAUTI_C_D_D_ElementToggleFlags@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82260b78
 template TI_C_D_D_ElementToggleFlags* rtti_cast<TI_C_D_D_ElementToggleFlags>(TRTTI*);
-TControllerCheatDisplay::TControllerCheatDisplay() // FUNCTION: SHH 0x10118380
+TControllerCheatDisplay::TControllerCheatDisplay() // FUNCTION: SHH 0x10118380 // FUNCTION: SHH360 0x82261780
 	: m_displayCommand(0), m_cheatModeFlags(0), m_bIsMutualyExclusiveCheat(false), m_inputTimer(-1),
 	  m_pJustExecutedCheat(0), m_bCanDisplay(false), m_visibilityLockCount(0), m_bDoDisplay(false), m_bPhysicsCheatActive(false)
 {
 	m_displayCommand.SetMasterDisplay(this);
 }
 
-TCheatDisplayEntry::TCheatDisplayEntry() // FUNCTION: SHH 0x101197a0
+TCheatDisplayEntry::TCheatDisplayEntry() // FUNCTION: SHH 0x101197a0 // FUNCTION: SHH360 0x8225faf8
 	: m_pCheatDisplay(0), m_bMutualyExclusive(false), m_bLockVisibility(false), m_bTick(false)
 {
 }
 
-// FUNCTION: SHH 0x1011bc10 ?GetTypeInfo@TControllerCheatDisplay@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1011bc40 ?IsTypeOf@TControllerCheatDisplay@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x1011bcc0 ?IsTypeOf@TInteractiveConsoleDebugDisplay@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x1011bd40 ?IsTypeOf@TConsoleDebugDisplay@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x1011bde0 ?GetParentTypeInfo@TControllerCheatDisplay@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1011be10 ?GetTypeName@TControllerCheatDisplay@@UAEPBDXZ
-// FUNCTION: SHH 0x1011be30 ??_ETControllerCheatDisplay@@EAEPAXI@Z
-// FUNCTION: SHH 0x1011c130 ??_ETCheatDisplayEntry@@UAEPAXI@Z
+// FUNCTION: SHH 0x1011bc10 ?GetTypeInfo@TControllerCheatDisplay@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82261a68
+// FUNCTION: SHH 0x1011bc40 ?IsTypeOf@TControllerCheatDisplay@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82261aa0
+// FUNCTION: SHH 0x1011bcc0 ?IsTypeOf@TInteractiveConsoleDebugDisplay@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822619a0
+// FUNCTION: SHH 0x1011bd40 ?IsTypeOf@TConsoleDebugDisplay@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x822618d0
+// FUNCTION: SHH 0x1011bde0 ?GetParentTypeInfo@TControllerCheatDisplay@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82261b30
+// FUNCTION: SHH 0x1011be10 ?GetTypeName@TControllerCheatDisplay@@UAEPBDXZ // FUNCTION: SHH360 0x82261888
+// FUNCTION: SHH 0x1011be30 ??_ETControllerCheatDisplay@@EAEPAXI@Z // FUNCTION: SHH360 0x82262ea8
+// FUNCTION: SHH 0x1011c130 ??_ETCheatDisplayEntry@@UAEPAXI@Z // FUNCTION: SHH360 0x82260798
 
 #include "GameInfoManager.h"
 #include "StdSequenceOptimizers.hpp"
 
-// FUNCTION: SHH 0x1011cb80 ??0?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@QAE@XZ
+// FUNCTION: SHH 0x1011cb80 ??0?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@QAE@XZ // FUNCTION: SHH360 0x82260300
 template TArray<TControllerCheatDisplay::TCheatDisplayEntryWithFlag>::TArray();
-// FUNCTION: SHH 0x1011cc00 ??1?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@UAE@XZ
+// FUNCTION: SHH 0x1011cc00 ??1?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@UAE@XZ // FUNCTION: SHH360 0x822612b8
 template TArray<TControllerCheatDisplay::TCheatDisplayEntryWithFlag>::~TArray();
-// FUNCTION: SHH 0x1011cd10 ?Clear@?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@QAEXXZ
+// FUNCTION: SHH 0x1011cd10 ?Clear@?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@QAEXXZ // FUNCTION: SHH360 0x82261330
 template void TArray<TControllerCheatDisplay::TCheatDisplayEntryWithFlag>::Clear();
-// FUNCTION: SHH 0x1011cdb0 ?OnHeapSwitch@?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@UAEXXZ
+// FUNCTION: SHH 0x1011cdb0 ?OnHeapSwitch@?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@UAEXXZ // FUNCTION: SHH360 0x82260358
 template void TArray<TControllerCheatDisplay::TCheatDisplayEntryWithFlag>::OnHeapSwitch();
-// FUNCTION: SHH 0x1011cdf0 ?OnHeapReset@?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@UAEXXZ
+// FUNCTION: SHH 0x1011cdf0 ?OnHeapReset@?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@UAEXXZ // FUNCTION: SHH360 0x82261378
 template void TArray<TControllerCheatDisplay::TCheatDisplayEntryWithFlag>::OnHeapReset();
-// FUNCTION: SHH 0x1011ced0 ?Add@?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@QAEHABUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@Z
+// FUNCTION: SHH 0x1011ced0 ?Add@?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@QAEHABUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@Z // FUNCTION: SHH360 0x82263730
 template int TArray<TControllerCheatDisplay::TCheatDisplayEntryWithFlag>::Add(TControllerCheatDisplay::TCheatDisplayEntryWithFlag const&);
-// FUNCTION: SHH 0x1011d040 ??1?$TArray@UTGlobalCue@@@@UAE@XZ
+// FUNCTION: SHH 0x1011d040 ??1?$TArray@UTGlobalCue@@@@UAE@XZ // FUNCTION: SHH360 0x82262fd8
 template TArray<TGlobalCue>::~TArray();
-// FUNCTION: SHH 0x1011d140 ?OnHeapSwitch@?$TArray@UTGlobalCue@@@@UAEXXZ
+// FUNCTION: SHH 0x1011d140 ?OnHeapSwitch@?$TArray@UTGlobalCue@@@@UAEXXZ // FUNCTION: SHH360 0x82263078
 template void TArray<TGlobalCue>::OnHeapSwitch();
-// FUNCTION: SHH 0x1011d180 ?OnHeapReset@?$TArray@UTGlobalCue@@@@UAEXXZ
+// FUNCTION: SHH 0x1011d180 ?OnHeapReset@?$TArray@UTGlobalCue@@@@UAEXXZ // FUNCTION: SHH360 0x82263098
 template void TArray<TGlobalCue>::OnHeapReset();
-// FUNCTION: SHH 0x1011d330 ??_G?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1011d370 ??_E?$TArray@UTGlobalCue@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1011d5f0 ?At@?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@QAEAAUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@H@Z
-// FUNCTION: SHH 0x1011d6e0 ?Expand@?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@AAEXH@Z
+// FUNCTION: SHH 0x1011d330 ??_G?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@UAEPAXI@Z // FUNCTION: SHH360 0x822613e0
+// FUNCTION: SHH 0x1011d370 ??_E?$TArray@UTGlobalCue@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82263128
+// FUNCTION: SHH 0x1011d5f0 ?At@?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@QAEAAUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@H@Z // FUNCTION: SHH360 0x822604a8
+// FUNCTION: SHH 0x1011d6e0 ?Expand@?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@AAEXH@Z // STUB: SHH360 0x822632c8
 template void TArray<TControllerCheatDisplay::TCheatDisplayEntryWithFlag>::Expand(int);
-// FUNCTION: SHH 0x1011d780 ?MoveToNewBuffer@?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@AAEXXZ
+// FUNCTION: SHH 0x1011d780 ?MoveToNewBuffer@?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@AAEXXZ // FUNCTION: SHH360 0x822629d0
 template void TArray<TControllerCheatDisplay::TCheatDisplayEntryWithFlag>::MoveToNewBuffer();
-// FUNCTION: SHH 0x1011d860 ??$Destroy@PAUTGlobalCue@@@opt@@YAXPAUTGlobalCue@@0@Z
+// FUNCTION: SHH 0x1011d860 ??$Destroy@PAUTGlobalCue@@@opt@@YAXPAUTGlobalCue@@0@Z // FUNCTION: SHH360 0x82262a88
 template void opt::Destroy<TGlobalCue*>(TGlobalCue*, TGlobalCue*);
-// FUNCTION: SHH 0x1011db10 ?SetAllocLength@?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@QAEXH@Z
+// FUNCTION: SHH 0x1011db10 ?SetAllocLength@?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@QAEXH@Z // FUNCTION: SHH360 0x82262d28
 template void TArray<TControllerCheatDisplay::TCheatDisplayEntryWithFlag>::SetAllocLength(int);
-// FUNCTION: SHH 0x1011dd50 ?Allocate@?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@CAPAUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@H@Z
-// FUNCTION: SHH 0x1011de80 ?Erase@?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@QAEXPAUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@0@Z
+// FUNCTION: SHH 0x1011dd50 ?Allocate@?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@CAPAUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@H@Z // FUNCTION: SHH360 0x822605f8
+// FUNCTION: SHH 0x1011de80 ?Erase@?$TArray@UTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@@@QAEXPAUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@0@Z // FUNCTION: SHH360 0x82260fa8
 template void TArray<TControllerCheatDisplay::TCheatDisplayEntryWithFlag>::Erase(TControllerCheatDisplay::TCheatDisplayEntryWithFlag*, TControllerCheatDisplay::TCheatDisplayEntryWithFlag*);
-// FUNCTION: SHH 0x1011c7e0 ??_ETPhysicsCheatDisplay@@UAEPAXI@Z
-// FUNCTION: SHH 0x1011c820 ??_GTKillAllCheatDisplay@@UAEPAXI@Z
-// FUNCTION: SHH 0x1011c860 ??_GTKillNearestCheatDisplay@@UAEPAXI@Z
-// FUNCTION: SHH 0x1011c8a0 ??_ETKillAllButNearestCheatDisplay@@UAEPAXI@Z
-// FUNCTION: SHH 0x1011c8e0 ??_ETGodModeCheatDisplay@@UAEPAXI@Z
-// FUNCTION: SHH 0x1011c920 ??_ETPauseCheatDisplay@@UAEPAXI@Z
+// FUNCTION: SHH 0x1011c7e0 ??_ETPhysicsCheatDisplay@@UAEPAXI@Z // FUNCTION: SHH360 0x82260868
+// FUNCTION: SHH 0x1011c820 ??_GTKillAllCheatDisplay@@UAEPAXI@Z // FUNCTION: SHH360 0x822608e8
+// FUNCTION: SHH 0x1011c860 ??_GTKillNearestCheatDisplay@@UAEPAXI@Z // FUNCTION: SHH360 0x82260968
+// FUNCTION: SHH 0x1011c8a0 ??_ETKillAllButNearestCheatDisplay@@UAEPAXI@Z // FUNCTION: SHH360 0x822609e8
+// FUNCTION: SHH 0x1011c8e0 ??_ETGodModeCheatDisplay@@UAEPAXI@Z // FUNCTION: SHH360 0x82260a68
+// FUNCTION: SHH 0x1011c920 ??_ETPauseCheatDisplay@@UAEPAXI@Z // FUNCTION: SHH360 0x82260ae8
 
-// FUNCTION: SHH 0x1011d2c0 ??$rtti_cast@UICameraControlManager@@@@YAPAUICameraControlManager@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1011d2c0 ??$rtti_cast@UICameraControlManager@@@@YAPAUICameraControlManager@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82260be8
 template ICameraControlManager* rtti_cast<ICameraControlManager>(TRTTI*);
 
-// FUNCTION: SHH 0x1011bee0 ?GetSingleton@TGameInfoManager@@SAPAU1@XZ
-// FUNCTION: SHH 0x1011bf70 ??1TGameInfoManager@@QAE@XZ
-// FUNCTION: SHH 0x1011c020 ??1TGlobalAudioInfo@@QAE@XZ
-// FUNCTION: SHH 0x1011c090 ??1TGlobalAudioCues@@QAE@XZ
-// FUNCTION: SHH 0x1011c230 ??_ETCameraCheatDisplay@@UAEPAXI@Z
-// FUNCTION: SHH 0x1011c5f0 ??_GTCameraCheatDisplayEditElement@TCameraCheatDisplay@@UAEPAXI@Z
-// FUNCTION: SHH 0x1011c400 ?IsTypeOf@TI_C_D_D_ElementEdit@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x1011c480 ?IsTypeOf@TI_C_D_D_Element@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x1011c500 ?IsTypeOf@TI_C_D_D_Base@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x1011bbd0 ?HasInputBeenUsed@TInteractiveConsoleDebugDisplay@@MBE_NXZ
-// FUNCTION: SHH 0x1011bbf0 ?SetInputHasBeenUsed@TInteractiveConsoleDebugDisplay@@MAEX_N@Z
+// FUNCTION: SHH 0x1011bee0 ?GetSingleton@TGameInfoManager@@SAPAU1@XZ // FUNCTION: SHH360 0x82264318
+// FUNCTION: SHH 0x1011bf70 ??1TGameInfoManager@@QAE@XZ // FUNCTION: SHH360 0x82263878
+// FUNCTION: SHH 0x1011c020 ??1TGlobalAudioInfo@@QAE@XZ // FUNCTION: SHH360 0x8225f9e0
+// FUNCTION: SHH 0x1011c090 ??1TGlobalAudioCues@@QAE@XZ // FUNCTION: SHH360 0x82263408
+// FUNCTION: SHH 0x1011c230 ??_ETCameraCheatDisplay@@UAEPAXI@Z // FUNCTION: SHH360 0x82260818
+// FUNCTION: SHH 0x1011c5f0 ??_GTCameraCheatDisplayEditElement@TCameraCheatDisplay@@UAEPAXI@Z // FUNCTION: SHH360 0x822642b0
+// FUNCTION: SHH 0x1011c400 ?IsTypeOf@TI_C_D_D_ElementEdit@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822640e8
+// FUNCTION: SHH 0x1011c480 ?IsTypeOf@TI_C_D_D_Element@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82264020
+// FUNCTION: SHH 0x1011c500 ?IsTypeOf@TI_C_D_D_Base@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82263f50
+// FUNCTION: SHH 0x1011bbd0 ?HasInputBeenUsed@TInteractiveConsoleDebugDisplay@@MBE_NXZ // FUNCTION: SHH360 0x82261868
+// FUNCTION: SHH 0x1011bbf0 ?SetInputHasBeenUsed@TInteractiveConsoleDebugDisplay@@MAEX_N@Z // FUNCTION: SHH360 0x82261870
 // FUNCTION: SHH 0x1011be70 ?AddCommand@TI_C_D_D_CommandList@@QAEXABE@Z
-// FUNCTION: SHH 0x1011c0b0 ?AddFlag@TI_C_D_D_ElementToggleFlags@@QAEXABUTString@@@Z
-// FUNCTION: SHH 0x1011c1d0 ?AddToGroup@TI_C_D_D_Base@@QAEXXZ
-// FUNCTION: SHH 0x1011c270 ?HasInputBeenUsed@TI_C_D_D_Base@@MBE_NXZ
-// FUNCTION: SHH 0x1011c2d0 ?SetFocusPrefix@TI_C_D_D_Element@@UAEXABUTString@@@Z
-// FUNCTION: SHH 0x1011c310 ?SetIndent@TI_C_D_D_ElementEdit@@UAEXH@Z
-// FUNCTION: SHH 0x1011c690 ?SetInputHasBeenUsed@TI_C_D_D_Base@@IBEX_N@Z
-// FUNCTION: SHH 0x115bdbf0 ??__FsgManager@?1??GetSingleton@TGameInfoManager@@SAPAU1@XZ@YAXXZ
+// FUNCTION: SHH 0x1011c0b0 ?AddFlag@TI_C_D_D_ElementToggleFlags@@QAEXABUTString@@@Z // FUNCTION: SHH360 0x82263810
+// FUNCTION: SHH 0x1011c1d0 ?AddToGroup@TI_C_D_D_Base@@QAEXXZ // FUNCTION: SHH360 0x8225f898
+// FUNCTION: SHH 0x1011c270 ?HasInputBeenUsed@TI_C_D_D_Base@@MBE_NXZ // FUNCTION: SHH360 0x82263dc0
+// FUNCTION: SHH 0x1011c2d0 ?SetFocusPrefix@TI_C_D_D_Element@@UAEXABUTString@@@Z // FUNCTION: SHH360 0x82263e20
+// FUNCTION: SHH 0x1011c310 ?SetIndent@TI_C_D_D_ElementEdit@@UAEXH@Z // FUNCTION: SHH360 0x82263e68
+// FUNCTION: SHH 0x1011c690 ?SetInputHasBeenUsed@TI_C_D_D_Base@@IBEX_N@Z // FUNCTION: SHH360 0x8225f900
+// FUNCTION: SHH 0x115bdbf0 ??__FsgManager@?1??GetSingleton@TGameInfoManager@@SAPAU1@XZ@YAXXZ // FUNCTION: SHH360 0x832ddc08

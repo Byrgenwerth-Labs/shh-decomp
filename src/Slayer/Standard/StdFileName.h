@@ -38,10 +38,10 @@ private:
 public:
 	TFileName(const char* path, CaseType eLowerCase = LOWERCASE); // stdfilename.cpp:138
 	TFileName(const TString& path, CaseType eLowerCase = LOWERCASE); // stdfilename.cpp:129
-	TFileName(const TFileName& name, CaseType eLowerCase = LOWERCASE) { useCase = eLowerCase; Set(name); } // FUNCTION: SHH 0x10c9ef60
-	TFileName(CaseType eLowerCase = LOWERCASE) { useCase = eLowerCase; Clear(); } // FUNCTION: SHH 0x100b7d70
-	~TFileName() {} // FUNCTION: SHH 0x101333d0
-	void Clear() { bAbsolutePath = false; pathIndex = -1; fileComponent[0] = 0; extComponent[0] = 0; } // FUNCTION: SHH 0x100b6b10
+	TFileName(const TFileName& name, CaseType eLowerCase = LOWERCASE) { useCase = eLowerCase; Set(name); } // FUNCTION: SHH 0x10c9ef60 // FUNCTION: SHH360 0x82220318
+	TFileName(CaseType eLowerCase = LOWERCASE) { useCase = eLowerCase; Clear(); } // FUNCTION: SHH 0x100b7d70 // FUNCTION: SHH360 0x822202f8
+	~TFileName() {} // FUNCTION: SHH 0x101333d0 // FUNCTION: SHH360 0x82220350
+	void Clear() { bAbsolutePath = false; pathIndex = -1; fileComponent[0] = 0; extComponent[0] = 0; } // FUNCTION: SHH 0x100b6b10 // FUNCTION: SHH360 0x82220358
 	static void InitRoot(const TString& root, bool ignoreCase); // stdfilename.cpp:151
 	static const char* GetRoot(); // stdfilename.cpp:195
 	static int GetRootLength(); // stdfilename.cpp:200

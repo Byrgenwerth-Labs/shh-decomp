@@ -22,7 +22,7 @@
 
 
 
-TRndMaterial_LerpNormalMap::TRndMaterial_LerpNormalMap() // FUNCTION: SHH 0x110b02a0
+TRndMaterial_LerpNormalMap::TRndMaterial_LerpNormalMap() // FUNCTION: SHH 0x110b02a0 // STUB: SHH360 0x828d5ae8
 {
 	m_type = RND_MATERIAL_LERPNORMALMAP;
 	m_subTypeID = 0;
@@ -43,14 +43,14 @@ TRndMaterial_LerpNormalMap::TRndMaterial_LerpNormalMap() // FUNCTION: SHH 0x110b
 
 
 
-TRndMaterial_LerpNormalMap::~TRndMaterial_LerpNormalMap() // FUNCTION: SHH 0x110b0480
+TRndMaterial_LerpNormalMap::~TRndMaterial_LerpNormalMap() // FUNCTION: SHH 0x110b0480 // STUB: SHH360 0x828d5bb8
 {
 
 }
 
 
 
-void TRndMaterial_LerpNormalMap::LoadShaders() // FUNCTION: SHH 0x110b04a0
+void TRndMaterial_LerpNormalMap::LoadShaders() // FUNCTION: SHH 0x110b04a0 // STUB: SHH360 0x828d6388
 {
 	LoadMaterialShaders("M_LNM");
 }
@@ -58,14 +58,14 @@ void TRndMaterial_LerpNormalMap::LoadShaders() // FUNCTION: SHH 0x110b04a0
 
 
 
-void TRndMaterial_LerpNormalMap::UnloadShaders() // FUNCTION: SHH 0x110b1050
+void TRndMaterial_LerpNormalMap::UnloadShaders() // FUNCTION: SHH 0x110b1050 // STUB: SHH360 0x828d5bc8
 {
 	UnloadMaterialShaders();
 }
 
 
 
-void TRndMaterial_LerpNormalMap::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110b1250
+void TRndMaterial_LerpNormalMap::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110b1250 // STUB: SHH360 0x828d5bd0
 {
 
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
@@ -89,7 +89,7 @@ void TRndMaterial_LerpNormalMap::LoadFromArchive(TArchive& archive, bool ignoreT
 	delete[] static_cast<char*>(pParameterBlock);
 }
 
-void TRndMaterial_LerpNormalMap::Enable() // FUNCTION: SHH 0x110b1450
+void TRndMaterial_LerpNormalMap::Enable() // FUNCTION: SHH 0x110b1450 // STUB: SHH360 0x828d6398
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 	float normalAndParallaxScale[2];
@@ -168,7 +168,7 @@ void TRndMaterial_LerpNormalMap::Enable() // FUNCTION: SHH 0x110b1450
 
 
 
-void TRndMaterial_LerpNormalMap::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b1ad0
+void TRndMaterial_LerpNormalMap::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b1ad0 // STUB: SHH360 0x828d7d78
 {
 	AttachCommonToRenderable(pRenderable);
 
@@ -177,7 +177,7 @@ void TRndMaterial_LerpNormalMap::AttachToRenderable(TRndRenderable* pRenderable)
 
 
 
-void TRndMaterial_LerpNormalMap::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b1b10
+void TRndMaterial_LerpNormalMap::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b1b10 // STUB: SHH360 0x828d5ce8
 {
 
 }
@@ -199,14 +199,14 @@ void TRndMaterial_LerpNormalMap::DetachFromRenderable(TRndRenderable* pRenderabl
 
 
 
-inline void TRndMaterial_LerpNormalMap::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110b23e0
+inline void TRndMaterial_LerpNormalMap::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110b23e0 // STUB: SHH360 0x828d7df8
 {
 #define RND_VISUALHINT_PROCESS_LERP
 #include "RndVisualHintProcess.hpp"
 #undef RND_VISUALHINT_PROCESS_LERP
 }
 
-void TRndMaterial_LerpNormalMap::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b1b20
+void TRndMaterial_LerpNormalMap::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b1b20 // STUB: SHH360 0x828d9030
 {
 	const TRndRenderableType renderableType = pRenderable->GetRenderableType();
 	const TRndMode mode = TRndDriver::GetRenderMode();
@@ -256,7 +256,7 @@ void TRndMaterial_LerpNormalMap::Render(TRndRenderable* pRenderable) // FUNCTION
 
 
 
-// FUNCTION: SHH 0x110b23a0 ??_ETRndMaterial_LerpNormalMap@@UAEPAXI@Z
+// FUNCTION: SHH 0x110b23a0 ??_ETRndMaterial_LerpNormalMap@@UAEPAXI@Z // STUB: SHH360 0x828d6328
 
 // FUNCTION: SHH 0x110b04c0 static LoadMaterialShaders
 // FUNCTION: SHH 0x110b1060 static UnloadMaterialShaders

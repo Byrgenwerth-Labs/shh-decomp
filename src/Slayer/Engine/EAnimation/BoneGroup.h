@@ -35,7 +35,7 @@ struct TXMLBoneGroup
 	TXMLBoneGroup& operator=(const TXMLBoneGroup& other);
 	bool operator==(const TXMLBoneGroup& other) const { return m_name == other.m_name; }
 	bool operator!=(const TXMLBoneGroup& other) const { return m_name != other.m_name; }
-	virtual const char* XML_GetInstName() const { return "\"BoneGroup\""; } // FUNCTION: SHH 0x10faeb10
+	virtual const char* XML_GetInstName() const { return "\"BoneGroup\""; } // FUNCTION: SHH 0x10faeb10 // FUNCTION: SHH360 0x82220c70
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	void GetName(TString& name) const;
 	void GetBoneNames(TArray<TString>& names) const;
@@ -126,7 +126,7 @@ protected:
 public:
 	virtual bool Init();
 	virtual bool FinishInit();
-	virtual bool InitComplete() const { return m_dUnfinishedGroups.Length() == 0; } // FUNCTION: SHH 0x10faeb50
+	virtual bool InitComplete() const { return m_dUnfinishedGroups.Length() == 0; } // FUNCTION: SHH 0x10faeb50 // FUNCTION: SHH360 0x82221178
 protected:
 	virtual void ResolveReference(const TBoneGroupInstance* group);
 	void CreateTCBoneAnimTarget();

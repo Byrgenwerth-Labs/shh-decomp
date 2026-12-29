@@ -13,8 +13,8 @@ struct TCamComAlignedMelee : public TCameraControlComponentBase /* +0x0 */, publ
 
 
 
-	RTTI_DECLARE(TCamComAlignedMelee, TCameraControlComponentBase) // FUNCTION: SHH 0x10cfaf90 // FUNCTION: SHH 0x10cfafc0 // FUNCTION: SHH 0x10cfb040 // FUNCTION: SHH 0x10cfb070 // shv_camcomalignedmelee.h:16
-    CAMERA_COMPONENT_XML_DECLARE("ComponentAlignedMelee") // override, shv_camcomalignedmelee.h:17 // FUNCTION: SHH 0x10cfb090
+	RTTI_DECLARE(TCamComAlignedMelee, TCameraControlComponentBase) // FUNCTION: SHH 0x10cfaf90 // FUNCTION: SHH 0x10cfafc0 // FUNCTION: SHH 0x10cfb040 // FUNCTION: SHH 0x10cfb070 // shv_camcomalignedmelee.h:16 // FUNCTION: SHH360 0x82a57718 // FUNCTION: SHH360 0x82a57750 // FUNCTION: SHH360 0x82a577e0 // FUNCTION: SHH360 0x82a57628
+    CAMERA_COMPONENT_XML_DECLARE("ComponentAlignedMelee") // override, shv_camcomalignedmelee.h:17 // FUNCTION: SHH 0x10cfb090 // FUNCTION: SHH360 0x82a57638
     TCamComAlignedMelee(); // shv_camcomalignedmelee.cpp:36
     virtual ~TCamComAlignedMelee(); // override, shv_camcomalignedmelee.cpp:43
     virtual void Prop_Serialize(TScriptDef* pScriptDef); // override, shv_camcomalignedmelee.cpp:51
@@ -22,7 +22,7 @@ struct TCamComAlignedMelee : public TCameraControlComponentBase /* +0x0 */, publ
 
 
 
-    virtual int GetComponentId() const { return 0x15; } // override, shv_camcomalignedmelee.h:25 // FUNCTION: SHH 0x10cfb0b0
+    virtual int GetComponentId() const { return 0x15; } // override, shv_camcomalignedmelee.h:25 // FUNCTION: SHH 0x10cfb0b0 // FUNCTION: SHH360 0x82a57648
     virtual void ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime); // override, shv_camcomalignedmelee.cpp:130
     virtual void GetDebugStrings(TArray<TColorString>& dStrings); // override, shv_camcomalignedmelee.cpp:240
     virtual void Trigger(); // override, shv_camcomalignedmelee.cpp:189

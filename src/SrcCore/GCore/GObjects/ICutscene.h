@@ -37,24 +37,24 @@ protected:
 	static bool s_bLastCutsceneWasSkipped;
 	static bool s_bAllowCombat;
 public:
-	INSTANCE_DECLARE(ICutscene, IEntity, true) // FUNCTION: SHH 0x10761420 // FUNCTION: SHH 0x10761450 // FUNCTION: SHH 0x107614e0 // FUNCTION: SHH 0x10761510 // FUNCTION: SHH 0x10761530
+	INSTANCE_DECLARE(ICutscene, IEntity, true) // FUNCTION: SHH 0x10761420 // FUNCTION: SHH 0x10761450 // FUNCTION: SHH 0x107614e0 // FUNCTION: SHH 0x10761510 // FUNCTION: SHH 0x10761530 // FUNCTION: SHH360 0x826c98e8 // FUNCTION: SHH360 0x826c9920 // FUNCTION: SHH360 0x826c99b0 // FUNCTION: SHH360 0x826c9878 // FUNCTION: SHH360 0x826c9888
 	ICutscene();
 	virtual ~ICutscene();
 	virtual void Prop_Serialize();
-	virtual bool Cine_IsEventTypeSupported(int nType) { return false; } // FUNCTION: SHH 0x10761540
+	virtual bool Cine_IsEventTypeSupported(int nType) { return false; } // FUNCTION: SHH 0x10761540 // FUNCTION: SHH360 0x826c9890
 	virtual bool Init();
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList);
 	virtual void Tick(const TGTickParams& params);
 	virtual void Trigger();
 	virtual void UnTrigger();
 	virtual bool StreamingEnabledSkip();
-	virtual unsigned int GetSkipMode() { return m_nSkipMode; } // FUNCTION: SHH 0x10761560
-	virtual bool FadeUponSkip() { return m_bFadeUponSkip; } // FUNCTION: SHH 0x10761580
-	virtual float FadeTime() { return m_fadeTime; } // FUNCTION: SHH 0x107615a0
-	virtual TRGB FadeColor() { return m_fadeColor; } // FUNCTION: SHH 0x107615c0
-	virtual int FadeHoldTicks() { return m_numHoldFadeTicks; } // FUNCTION: SHH 0x10761610
-	virtual void SetFadeUponSkip(bool bFade) { m_bFadeUponSkip = bFade; } // FUNCTION: SHH 0x10761630
-	virtual void SetFlags(unsigned int nFlags) { m_aFlags = nFlags; } // FUNCTION: SHH 0x10761650
+	virtual unsigned int GetSkipMode() { return m_nSkipMode; } // FUNCTION: SHH 0x10761560 // FUNCTION: SHH360 0x826c9898
+	virtual bool FadeUponSkip() { return m_bFadeUponSkip; } // FUNCTION: SHH 0x10761580 // FUNCTION: SHH360 0x826c98a0
+	virtual float FadeTime() { return m_fadeTime; } // FUNCTION: SHH 0x107615a0 // FUNCTION: SHH360 0x826c98a8
+	virtual TRGB FadeColor() { return m_fadeColor; } // FUNCTION: SHH 0x107615c0 // FUNCTION: SHH360 0x826c98b0
+	virtual int FadeHoldTicks() { return m_numHoldFadeTicks; } // FUNCTION: SHH 0x10761610 // FUNCTION: SHH360 0x826c98d0
+	virtual void SetFadeUponSkip(bool bFade) { m_bFadeUponSkip = bFade; } // FUNCTION: SHH 0x10761630 // FUNCTION: SHH360 0x826c98d8
+	virtual void SetFlags(unsigned int nFlags) { m_aFlags = nFlags; } // FUNCTION: SHH 0x10761650 // FUNCTION: SHH360 0x826c98e0
 	virtual void Pause();
 	virtual void UnPause();
 	float GetClosePercentage() const { return m_fLetterBoxClosePercentage; }

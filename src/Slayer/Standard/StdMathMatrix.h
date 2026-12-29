@@ -48,7 +48,7 @@ struct TMatrix4 {
 	void ExtractScale(TVector* pDst);
 	void WriteToLog(const char* prefix);
 	bool IsEqualTo(const TMatrix4& other, float threshold);
-	bool ValidNumbers() const { return rx.ValidNumbers() && ry.ValidNumbers() && rz.ValidNumbers() && rl.ValidNumbers(); } // FUNCTION: SHH 0x1021bc10
+	bool ValidNumbers() const { return rx.ValidNumbers() && ry.ValidNumbers() && rz.ValidNumbers() && rl.ValidNumbers(); } // FUNCTION: SHH 0x1021bc10 // STUB: SHH360 0x82315128
 	TArchive& Serialize(TArchive& archive);
 	static const TMatrix4 IDENTITY;
 	void InsertScale(const TVector& vSrc);
@@ -91,13 +91,13 @@ struct TMatrix3
 	TMatrix3(const TMatrix3& pMat) { rx = pMat.rx; ry = pMat.ry; rz = pMat.rz; }
 	void Multiply(const TMatrix3& pMat1, const TMatrix3& pMat2);
 	TMatrix3& operator*=(const TMatrix3& p);
-	TMatrix3 operator*(const TMatrix3& p) const { TMatrix3 result; Matrix3Mul(&result, this, &p); return result; } // FUNCTION: SHH 0x102e8890
+	TMatrix3 operator*(const TMatrix3& p) const { TMatrix3 result; Matrix3Mul(&result, this, &p); return result; } // FUNCTION: SHH 0x102e8890 // FUNCTION: SHH360 0x823150f8
 	TVector operator*(const TVector& p) const;
 	void ExtractScale(TVector* pDst);
 	void InsertScale(const TVector& vSrc);
 	static const TMatrix3 IDENTITY;
 };
-inline TMatrix4::TMatrix4(const TMatrix3& pMat, const TVector& pLoc) // FUNCTION: SHH 0x102e8940
+inline TMatrix4::TMatrix4(const TMatrix3& pMat, const TVector& pLoc) // FUNCTION: SHH 0x102e8940 // FUNCTION: SHH360 0x8239b2f0
 {
 	rx = pMat.rx;
 	ry = pMat.ry;
@@ -120,7 +120,7 @@ inline void TMatrix4::Identity()
 	rl.Set(0.0f, 0.0f, 0.0f);
 }
 
-inline void TMatrix3::Identity() // FUNCTION: SHH 0x1021bed0
+inline void TMatrix3::Identity() // FUNCTION: SHH 0x1021bed0 // FUNCTION: SHH360 0x823152a0
 {
 	rx.Set(1.0f, 0.0f, 0.0f);
 	ry.Set(0.0f, 1.0f, 0.0f);
@@ -137,7 +137,7 @@ inline void TMatrix4::Normalize()
 	ry = yAxis;
 }
 
-inline TArchive& operator<<(TArchive& archive, TMatrix3& matrix) // FUNCTION: SHH 0x110201f0
+inline TArchive& operator<<(TArchive& archive, TMatrix3& matrix) // FUNCTION: SHH 0x110201f0 // FUNCTION: SHH360 0x828486f0
 {
 	archive.LabelBegin("TMatrix3");
 	archive << matrix.rx << matrix.ry << matrix.rz;
@@ -171,7 +171,7 @@ void Matrix4LookAt(TMatrix4& mOut, const TVector& vEyeLoc, const TVector& vAtLoc
 void Matrix3Construct(TMatrix3& dst, float xRot, float yRot, float zRot);
 void Matrix4Construct(TMatrix4& dst, float xRot, float yRot, float zRot, const TVector& translation);
 
-inline TArchive& TMatrix4::Serialize(TArchive& archive) // FUNCTION: SHH 0x100d0dd0
+inline TArchive& TMatrix4::Serialize(TArchive& archive) // FUNCTION: SHH 0x100d0dd0 // STUB: SHH360 0x8236a2e8
 {
 	archive.LabelBegin("TMatrix4");
 	archive << rx;
@@ -182,7 +182,7 @@ inline TArchive& TMatrix4::Serialize(TArchive& archive) // FUNCTION: SHH 0x100d0
 	return archive;
 }
 
-inline TArchive& operator<<(TArchive& archive, TMatrix4& matrix) // FUNCTION: SHH 0x100d0ed0
+inline TArchive& operator<<(TArchive& archive, TMatrix4& matrix) // FUNCTION: SHH 0x100d0ed0 // STUB: SHH360 0x8236a368
 {
 	return matrix.Serialize(archive);
 }
@@ -205,7 +205,7 @@ inline bool TMatrix4::operator==(const TMatrix4& src) const
 	return true;
 }
 
-inline void TMatrix3::InsertScale(const TVector& vSrc) // FUNCTION: SHH 0x107af350
+inline void TMatrix3::InsertScale(const TVector& vSrc) // FUNCTION: SHH 0x107af350 // FUNCTION: SHH360 0x826e8b38
 {
 	rx *= vSrc.x;
 	ry *= vSrc.y;
@@ -216,7 +216,7 @@ inline void TMatrix4::InsertScale(const TVector& vSrc)
 {
 	Get_Matrix3()->InsertScale(vSrc);
 }
-inline bool TMatrix4::operator!=(const TMatrix4& src) const { if (rx != src.rx) return true; if (ry != src.ry) return true; if (rz != src.rz) return true; if (rl != src.rl) return true; return false; } // FUNCTION: SHH 0x102e0f70
+inline bool TMatrix4::operator!=(const TMatrix4& src) const { if (rx != src.rx) return true; if (ry != src.ry) return true; if (rz != src.rz) return true; if (rl != src.rl) return true; return false; } // FUNCTION: SHH 0x102e0f70 // FUNCTION: SHH360 0x8239b348
 inline TVector TMatrix3::operator*(const TVector& p) const
 {
 	TVector result;

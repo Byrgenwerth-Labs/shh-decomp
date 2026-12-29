@@ -34,6 +34,6 @@ public:
 
 
 
-inline unsigned int TRndMaterial_DualTexturedNormalMapWithBlendTexture::GetVersion() { return 1; } // FUNCTION: SHH 0x11091230
+inline unsigned int TRndMaterial_DualTexturedNormalMapWithBlendTexture::GetVersion() { return 1; } // FUNCTION: SHH 0x11091230 // STUB: SHH360 0x828ac838
 
 #endif

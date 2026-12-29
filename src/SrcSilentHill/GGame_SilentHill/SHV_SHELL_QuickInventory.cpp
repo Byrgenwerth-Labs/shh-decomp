@@ -43,12 +43,12 @@
 
 
 static inline float operator^(const TVector2& a, const TVector2& b) { return b.x * a.x + b.y * a.y; }
-_UI::TInventoryWheelNode::TInventoryWheelNode() : m_pWeapon(0), m_pWeaponInfo(0) // FUNCTION: SHH 0x10db97a0
+_UI::TInventoryWheelNode::TInventoryWheelNode() : m_pWeapon(0), m_pWeaponInfo(0) // FUNCTION: SHH 0x10db97a0 // FUNCTION: SHH360 0x82adf0b8
 {
 
 }
 
-void _UI::TInventoryWheelNode::Setup(const TIDString& screenItemName, const TIDString& turnOnController, const TIDString& turnOffController, const TIDString& selectController) // FUNCTION: SHH 0x10db9830
+void _UI::TInventoryWheelNode::Setup(const TIDString& screenItemName, const TIDString& turnOnController, const TIDString& turnOffController, const TIDString& selectController) // FUNCTION: SHH 0x10db9830 // FUNCTION: SHH360 0x82ade560
 {
 	m_screenItemName = screenItemName;
 	m_turnOnControllerName = turnOnController;
@@ -56,7 +56,7 @@ void _UI::TInventoryWheelNode::Setup(const TIDString& screenItemName, const TIDS
 	m_selectControllerName = selectController;
 }
 
-void _UI::TInventoryWheelNode::SetItem(IWeapon* pWeapon, TWeaponComponentSHVInfo* pWeaponInfo) // FUNCTION: SHH 0x10db9880
+void _UI::TInventoryWheelNode::SetItem(IWeapon* pWeapon, TWeaponComponentSHVInfo* pWeaponInfo) // FUNCTION: SHH 0x10db9880 // FUNCTION: SHH360 0x82adf1f0
 {
 	m_pWeapon = pWeapon;
 	m_pWeaponInfo = pWeaponInfo;
@@ -70,7 +70,7 @@ void _UI::TInventoryWheelNode::SetItem(IWeapon* pWeapon, TWeaponComponentSHVInfo
 	}
 }
 
-void _UI::TInventoryWheelNode::Reset() // FUNCTION: SHH 0x10db99b0
+void _UI::TInventoryWheelNode::Reset() // FUNCTION: SHH 0x10db99b0 // FUNCTION: SHH360 0x82adf2f8
 {
 	TUITextureScreenItem* pScreenItem = rtti_cast<TUITextureScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetScreenItem(m_screenItemName));
 
@@ -84,7 +84,7 @@ void _UI::TInventoryWheelNode::Reset() // FUNCTION: SHH 0x10db99b0
 	m_pWeaponInfo = 0;
 }
 
-void _UI::TInventoryWheelNode::Clear() // FUNCTION: SHH 0x10db9ab0
+void _UI::TInventoryWheelNode::Clear() // FUNCTION: SHH 0x10db9ab0 // FUNCTION: SHH360 0x82adf3c8
 {
 	TUIScreenItem* pScreenItem = rtti_cast<TUIScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetScreenItem(m_screenItemName));
 
@@ -95,7 +95,7 @@ void _UI::TInventoryWheelNode::Clear() // FUNCTION: SHH 0x10db9ab0
 	m_pWeaponInfo = 0;
 }
 
-void _UI::TInventoryWheelNode::TurnOn() // FUNCTION: SHH 0x10db9ba0
+void _UI::TInventoryWheelNode::TurnOn() // FUNCTION: SHH 0x10db9ba0 // FUNCTION: SHH360 0x82adf490
 {
 	TUIController* pController = rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetController(m_turnOnControllerName));
 
@@ -103,7 +103,7 @@ void _UI::TInventoryWheelNode::TurnOn() // FUNCTION: SHH 0x10db9ba0
 		pController->Trigger(0);
 }
 
-void _UI::TInventoryWheelNode::TurnOff() // FUNCTION: SHH 0x10db9c60
+void _UI::TInventoryWheelNode::TurnOff() // FUNCTION: SHH 0x10db9c60 // FUNCTION: SHH360 0x82adf568
 {
 	TUIController* pController = rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetController(m_turnOffControllerName));
 
@@ -111,7 +111,7 @@ void _UI::TInventoryWheelNode::TurnOff() // FUNCTION: SHH 0x10db9c60
 		pController->Trigger(0);
 }
 
-void _UI::TInventoryWheelNode::Select() // FUNCTION: SHH 0x10db9d20
+void _UI::TInventoryWheelNode::Select() // FUNCTION: SHH 0x10db9d20 // FUNCTION: SHH360 0x82adf640
 {
 	TUIController* pController = rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetController(m_selectControllerName));
 
@@ -119,12 +119,12 @@ void _UI::TInventoryWheelNode::Select() // FUNCTION: SHH 0x10db9d20
 		pController->Trigger(0);
 }
 
-bool _UI::TInventoryWheelNode::IsAvailable() const // FUNCTION: SHH 0x10db9de0
+bool _UI::TInventoryWheelNode::IsAvailable() const // FUNCTION: SHH 0x10db9de0 // FUNCTION: SHH360 0x82adf718
 {
 	return m_pWeapon.GetPtr() != 0;
 }
 
-_UI::TUIScriptInterface* _UI::TInventoryWheelNode::GetScriptInterface() const // FUNCTION: SHH 0x10db9e00
+_UI::TUIScriptInterface* _UI::TInventoryWheelNode::GetScriptInterface() const // FUNCTION: SHH 0x10db9e00 // FUNCTION: SHH360 0x82ade5b0
 {
 	return ((ISilentHillUIManager*)ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript();
 }
@@ -134,19 +134,19 @@ _UI::TUIScriptInterface* _UI::TInventoryWheelNode::GetScriptInterface() const //
 
 
 
-_UI::TInventoryHealthItem::TInventoryHealthItem() : m_pWeapon(0), m_pWeaponInfo(0) // FUNCTION: SHH 0x10db9e20
+_UI::TInventoryHealthItem::TInventoryHealthItem() : m_pWeapon(0), m_pWeaponInfo(0) // FUNCTION: SHH 0x10db9e20 // FUNCTION: SHH360 0x82adf110
 {
 
 }
 
-void _UI::TInventoryHealthItem::Setup(const TString& pickupName, const TIDString& screenItemName) // FUNCTION: SHH 0x10db9e90
+void _UI::TInventoryHealthItem::Setup(const TString& pickupName, const TIDString& screenItemName) // FUNCTION: SHH 0x10db9e90 // FUNCTION: SHH360 0x82ae1038
 {
 	Clear();
 	m_pickupName = pickupName;
 	m_screenItemName = screenItemName;
 }
 
-void _UI::TInventoryHealthItem::SetItem(IWeapon* pWeapon, TWeaponComponentSHVInfo* pWeaponInfo, int count) // FUNCTION: SHH 0x10db9ed0
+void _UI::TInventoryHealthItem::SetItem(IWeapon* pWeapon, TWeaponComponentSHVInfo* pWeaponInfo, int count) // FUNCTION: SHH 0x10db9ed0 // STUB: SHH360 0x82adf748
 {
 	m_pWeapon = pWeapon;
 	m_pWeaponInfo = pWeaponInfo;
@@ -167,13 +167,13 @@ void _UI::TInventoryHealthItem::SetItem(IWeapon* pWeapon, TWeaponComponentSHVInf
 	}
 }
 
-void _UI::TInventoryHealthItem::Reset() // FUNCTION: SHH 0x10dba080
+void _UI::TInventoryHealthItem::Reset() // FUNCTION: SHH 0x10dba080 // FUNCTION: SHH360 0x82adf158
 {
 	m_pWeapon = 0;
 	m_pWeaponInfo = 0;
 }
 
-void _UI::TInventoryHealthItem::Clear() // FUNCTION: SHH 0x10dba0d0
+void _UI::TInventoryHealthItem::Clear() // FUNCTION: SHH 0x10dba0d0 // STUB: SHH360 0x82adf8b8
 {
 	TUIScreenItem* pScreenItem = rtti_cast<TUIScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetScreenItem(m_screenItemName));
 
@@ -194,12 +194,12 @@ void _UI::TInventoryHealthItem::Clear() // FUNCTION: SHH 0x10dba0d0
 	m_pWeaponInfo = 0;
 }
 
-bool _UI::TInventoryHealthItem::IsAvailable() const // FUNCTION: SHH 0x10dba280
+bool _UI::TInventoryHealthItem::IsAvailable() const // FUNCTION: SHH 0x10dba280 // FUNCTION: SHH360 0x82adfa00
 {
 	return m_pWeapon.GetPtr() != 0;
 }
 
-_UI::TUIScriptInterface* _UI::TInventoryHealthItem::GetScriptInterface() const // FUNCTION: SHH 0x10dba2a0
+_UI::TUIScriptInterface* _UI::TInventoryHealthItem::GetScriptInterface() const // FUNCTION: SHH 0x10dba2a0 // FUNCTION: SHH360 0x82ade5d8
 {
 	return ((ISilentHillUIManager*)ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript();
 }
@@ -213,12 +213,12 @@ _UI::TUIScriptInterface* _UI::TInventoryHealthItem::GetScriptInterface() const /
 
 
 
-_UI::TUIInventoryWheelScript::TUIInventoryWheelScript(_UI::TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10dba2c0
+_UI::TUIInventoryWheelScript::TUIInventoryWheelScript(_UI::TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10dba2c0 // FUNCTION: SHH360 0x82adfa30
 	: TUISilentHillScript(pMasterScript), m_pInspectItem(0), m_wheelButtonHeldElapsed(0.0f), m_currentSelectedIndex(-1), m_wheelDisabledCounter(0), m_bWheelActive(false), m_bLockedOn(false)
 {
 }
 
-_UI::TUIInventoryWheelScript::~TUIInventoryWheelScript() // FUNCTION: SHH 0x10dba3a0
+_UI::TUIInventoryWheelScript::~TUIInventoryWheelScript() // FUNCTION: SHH 0x10dba3a0 // STUB: SHH360 0x82ae1678
 {
 	if (m_pInspectItem)
 	{
@@ -227,13 +227,13 @@ _UI::TUIInventoryWheelScript::~TUIInventoryWheelScript() // FUNCTION: SHH 0x10db
 	}
 }
 
-void _UI::TUIInventoryWheelScript::InitInLevel() // FUNCTION: SHH 0x10dba4a0
+void _UI::TUIInventoryWheelScript::InitInLevel() // FUNCTION: SHH 0x10dba4a0 // FUNCTION: SHH360 0x82ae12d8
 {
 	SetupNodeList();
 	SetupHealthItems();
 }
 
-void _UI::TUIInventoryWheelScript::DisableWheel(bool bDisable) // FUNCTION: SHH 0x10dba4c0
+void _UI::TUIInventoryWheelScript::DisableWheel(bool bDisable) // FUNCTION: SHH 0x10dba4c0 // FUNCTION: SHH360 0x82ade600
 {
 	if (bDisable)
 		m_wheelDisabledCounter++;
@@ -245,17 +245,17 @@ void _UI::TUIInventoryWheelScript::DisableWheel(bool bDisable) // FUNCTION: SHH 
 
 }
 
-bool _UI::TUIInventoryWheelScript::IsWheelDisabled() const // FUNCTION: SHH 0x10dba5b0
+bool _UI::TUIInventoryWheelScript::IsWheelDisabled() const // FUNCTION: SHH 0x10dba5b0 // FUNCTION: SHH360 0x82ade6a0
 {
 	return m_wheelDisabledCounter > 0;
 }
 
-void _UI::TUIInventoryWheelScript::Activate() // FUNCTION: SHH 0x10dba5d0
+void _UI::TUIInventoryWheelScript::Activate() // FUNCTION: SHH 0x10dba5d0 // FUNCTION: SHH360 0x82ae2080
 {
 	TurnOnWheel(true);
 }
 
-bool _UI::TUIInventoryWheelScript::ShouldWheelTick() const // FUNCTION: SHH 0x10dba5f0
+bool _UI::TUIInventoryWheelScript::ShouldWheelTick() const // FUNCTION: SHH 0x10dba5f0 // FUNCTION: SHH360 0x82adfc88
 {
 	if (!GetSilentHillScriptInterface()->IsHUDActive())
 		return false;
@@ -285,7 +285,7 @@ bool _UI::TUIInventoryWheelScript::ShouldWheelTick() const // FUNCTION: SHH 0x10
 	return true;
 }
 
-void _UI::TUIInventoryWheelScript::CleanupLevelData() // FUNCTION: SHH 0x10dba7b0
+void _UI::TUIInventoryWheelScript::CleanupLevelData() // FUNCTION: SHH 0x10dba7b0 // FUNCTION: SHH360 0x82adfdf0
 {
 
 
@@ -300,14 +300,14 @@ void _UI::TUIInventoryWheelScript::CleanupLevelData() // FUNCTION: SHH 0x10dba7b
 	}
 }
 
-void _UI::TUIInventoryWheelScript::OnMapUnload() // FUNCTION: SHH 0x10dba820
+void _UI::TUIInventoryWheelScript::OnMapUnload() // FUNCTION: SHH 0x10dba820 // FUNCTION: SHH360 0x82ae1768
 {
 	if (IsWheelActive())
 		TurnOffWheel(false);
 }
 
 
-void _UI::TUIInventoryWheelScript::Tick(float elapsed) // FUNCTION: SHH 0x10dba850
+void _UI::TUIInventoryWheelScript::Tick(float elapsed) // FUNCTION: SHH 0x10dba850 // STUB: SHH360 0x82ae2088
 {
 	if (elapsed == 0.0f)
 		return;
@@ -452,7 +452,7 @@ void _UI::TUIInventoryWheelScript::Tick(float elapsed) // FUNCTION: SHH 0x10dba8
 	}
 }
 
-void _UI::TUIInventoryWheelScript::EnterInspectionMode() // FUNCTION: SHH 0x10dbaf70
+void _UI::TUIInventoryWheelScript::EnterInspectionMode() // FUNCTION: SHH 0x10dbaf70 // STUB: SHH360 0x82adfe50
 {
 	m_pInspectItem = new TInspectItem;
 	IInstancePtr<IWeapon> pWeapon = m_dNodeList[m_currentSelectedIndex].GetWeapon();
@@ -474,7 +474,7 @@ void _UI::TUIInventoryWheelScript::EnterInspectionMode() // FUNCTION: SHH 0x10db
 		pController->Trigger(0);
 }
 
-void _UI::TUIInventoryWheelScript::ClearInspectionMode() // FUNCTION: SHH 0x10dbb350
+void _UI::TUIInventoryWheelScript::ClearInspectionMode() // FUNCTION: SHH 0x10dbb350 // STUB: SHH360 0x82ae1310
 {
 	if (m_pInspectItem)
 	{
@@ -489,7 +489,7 @@ void _UI::TUIInventoryWheelScript::ClearInspectionMode() // FUNCTION: SHH 0x10db
 		pController->Trigger(0);
 }
 
-void _UI::TUIInventoryWheelScript::UpdateCurrentItemTitle() // FUNCTION: SHH 0x10dbb4b0
+void _UI::TUIInventoryWheelScript::UpdateCurrentItemTitle() // FUNCTION: SHH 0x10dbb4b0 // STUB: SHH360 0x82ae1078
 {
 	TUITextScreenItem* pTitle = rtti_cast<TUITextScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetScreenItem("QuickInventory_CurrentItem_Title"));
 	if (pTitle)
@@ -511,7 +511,7 @@ void _UI::TUIInventoryWheelScript::UpdateCurrentItemTitle() // FUNCTION: SHH 0x1
 	}
 }
 
-int _UI::TUIInventoryWheelScript::GetClosestSelectedIndex(int index) const // FUNCTION: SHH 0x10dbb670
+int _UI::TUIInventoryWheelScript::GetClosestSelectedIndex(int index) const // FUNCTION: SHH 0x10dbb670 // STUB: SHH360 0x82ae0110
 {
 	if (m_dNodeList[index].IsAvailable())
 		return index;
@@ -537,7 +537,7 @@ int _UI::TUIInventoryWheelScript::GetClosestSelectedIndex(int index) const // FU
 	return closestIndex;
 }
 
-int _UI::TUIInventoryWheelScript::GetSelectedIndex() const // FUNCTION: SHH 0x10dbb790
+int _UI::TUIInventoryWheelScript::GetSelectedIndex() const // FUNCTION: SHH 0x10dbb790 // STUB: SHH360 0x82ade6c0
 {
 	if (!IStandard->base.pIF->pDynamicParams->inputstream || static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->IsCursorEnabled())
 	{
@@ -598,7 +598,7 @@ int _UI::TUIInventoryWheelScript::GetSelectedIndex() const // FUNCTION: SHH 0x10
 	}
 }
 
-int _UI::TUIInventoryWheelScript::GetNumberOfActiveNodes() const // FUNCTION: SHH 0x10dbbd70
+int _UI::TUIInventoryWheelScript::GetNumberOfActiveNodes() const // FUNCTION: SHH 0x10dbbd70 // STUB: SHH360 0x82ae01e8
 {
 	int nActive = 0;
 	for (int i = 0; i < 12; i++)
@@ -609,7 +609,7 @@ int _UI::TUIInventoryWheelScript::GetNumberOfActiveNodes() const // FUNCTION: SH
 	return nActive;
 }
 
-void _UI::TUIInventoryWheelScript::TurnOnWheel(bool bLockOn) // FUNCTION: SHH 0x10dbbdd0
+void _UI::TUIInventoryWheelScript::TurnOnWheel(bool bLockOn) // FUNCTION: SHH 0x10dbbdd0 // STUB: SHH360 0x82ae1fa8
 {
 	if (IsWheelActive())
 		return;
@@ -632,7 +632,7 @@ void _UI::TUIInventoryWheelScript::TurnOnWheel(bool bLockOn) // FUNCTION: SHH 0x
 		pTurnOn->Trigger(0);
 }
 
-void _UI::TUIInventoryWheelScript::TurnOffWheel(bool bEquipSelectedItem) // FUNCTION: SHH 0x10dbbef0
+void _UI::TUIInventoryWheelScript::TurnOffWheel(bool bEquipSelectedItem) // FUNCTION: SHH 0x10dbbef0 // STUB: SHH360 0x82ae1470
 {
 	ClearInspectionMode();
 	m_bWheelActive = false;
@@ -657,25 +657,25 @@ void _UI::TUIInventoryWheelScript::TurnOffWheel(bool bEquipSelectedItem) // FUNC
 	}
 }
 
-void _UI::TUIInventoryWheelScript::TurnOnController(int nodeIndex) // FUNCTION: SHH 0x10dbc160
+void _UI::TUIInventoryWheelScript::TurnOnController(int nodeIndex) // FUNCTION: SHH 0x10dbc160 // FUNCTION: SHH360 0x82ae0230
 {
 	m_dNodeList[nodeIndex].TurnOn();
 }
 
 
-void _UI::TUIInventoryWheelScript::TurnOffController(int nodeIndex) // FUNCTION: SHH 0x10dbc180
+void _UI::TUIInventoryWheelScript::TurnOffController(int nodeIndex) // FUNCTION: SHH 0x10dbc180 // FUNCTION: SHH360 0x82ae0240
 {
 	m_dNodeList[nodeIndex].TurnOff();
 }
 
 
-void _UI::TUIInventoryWheelScript::AnimateSelectedWeapon(int nodeIndex) // FUNCTION: SHH 0x10dbc1a0
+void _UI::TUIInventoryWheelScript::AnimateSelectedWeapon(int nodeIndex) // FUNCTION: SHH 0x10dbc1a0 // FUNCTION: SHH360 0x82ae0250
 {
 	m_dNodeList[nodeIndex].Select();
 }
 
 
-bool _UI::TUIInventoryWheelScript::UseCurrentItem() // FUNCTION: SHH 0x10dbc1c0
+bool _UI::TUIInventoryWheelScript::UseCurrentItem() // FUNCTION: SHH 0x10dbc1c0 // STUB: SHH360 0x82ae0260
 {
 	if (m_currentSelectedIndex == -1)
 		return false;
@@ -921,7 +921,7 @@ bool _UI::TUIInventoryWheelScript::UseCurrentItem() // FUNCTION: SHH 0x10dbc1c0
 
 
 
-bool _UI::TUIInventoryWheelScript::UseHealthItem(int healthItemIndex) // FUNCTION: SHH 0x10dbd180
+bool _UI::TUIInventoryWheelScript::UseHealthItem(int healthItemIndex) // FUNCTION: SHH 0x10dbd180 // STUB: SHH360 0x82ae0c88
 {
 	if (healthItemIndex < 0 || healthItemIndex >= 2)
 		return false;
@@ -954,7 +954,7 @@ bool _UI::TUIInventoryWheelScript::UseHealthItem(int healthItemIndex) // FUNCTIO
 	return true;
 }
 
-void _UI::TUIInventoryWheelScript::SetupNodeList() // FUNCTION: SHH 0x10dbd400
+void _UI::TUIInventoryWheelScript::SetupNodeList() // FUNCTION: SHH 0x10dbd400 // FUNCTION: SHH360 0x82ade8a8
 {
 	m_dNodeList[0].Setup(TIDStringLiteral("QuickInventory_Item_Container_1"), TIDStringLiteral("QuickInventory_Item_TurnOn_1"), TIDStringLiteral("QuickInventory_Item_TurnOff_1"), TIDStringLiteral("QuickInventory_Item_Select_1"));
 	m_dNodeList[1].Setup(TIDStringLiteral("QuickInventory_Item_Container_2"), TIDStringLiteral("QuickInventory_Item_TurnOn_2"), TIDStringLiteral("QuickInventory_Item_TurnOff_2"), TIDStringLiteral("QuickInventory_Item_Select_2"));
@@ -970,13 +970,13 @@ void _UI::TUIInventoryWheelScript::SetupNodeList() // FUNCTION: SHH 0x10dbd400
 	m_dNodeList[11].Setup(TIDStringLiteral("QuickInventory_Item_Container_12"), TIDStringLiteral("QuickInventory_Item_TurnOn_12"), TIDStringLiteral("QuickInventory_Item_TurnOff_12"), TIDStringLiteral("QuickInventory_Item_Select_12"));
 }
 
-void _UI::TUIInventoryWheelScript::ClearNodeList() // FUNCTION: SHH 0x10dbe110
+void _UI::TUIInventoryWheelScript::ClearNodeList() // FUNCTION: SHH 0x10dbe110 // FUNCTION: SHH360 0x82ae0e28
 {
 	for (int i = 0; i < 12; i++)
 		m_dNodeList[i].Clear();
 }
 
-void _UI::TUIInventoryWheelScript::PopulateNodeList() // FUNCTION: SHH 0x10dbe150
+void _UI::TUIInventoryWheelScript::PopulateNodeList() // FUNCTION: SHH 0x10dbe150 // STUB: SHH360 0x82ae1780
 {
 	ICharacter* pCharacter = rtti_cast<ICharacter>(TGO::GetPlayer());
 	if (!pCharacter)
@@ -1023,19 +1023,19 @@ void _UI::TUIInventoryWheelScript::PopulateNodeList() // FUNCTION: SHH 0x10dbe15
 	}
 }
 
-void _UI::TUIInventoryWheelScript::SetupHealthItems() // FUNCTION: SHH 0x10dbe590
+void _UI::TUIInventoryWheelScript::SetupHealthItems() // FUNCTION: SHH 0x10dbe590 // FUNCTION: SHH360 0x82ae1210
 {
 	m_dHealthList[0].Setup("pill_bottle", TIDStringLiteral("QuickInventory_HealthDrink"));
 	m_dHealthList[1].Setup("firstaid", TIDStringLiteral("QuickInventory_FirstAidKit"));
 }
 
-void _UI::TUIInventoryWheelScript::ClearHealthItems() // FUNCTION: SHH 0x10dbe690
+void _UI::TUIInventoryWheelScript::ClearHealthItems() // FUNCTION: SHH 0x10dbe690 // FUNCTION: SHH360 0x82ae0e78
 {
 	for (int i = 0; i < 2; i++)
 		m_dHealthList[i].Clear();
 }
 
-void _UI::TUIInventoryWheelScript::PopulateHealthItems() // FUNCTION: SHH 0x10dbe6d0
+void _UI::TUIInventoryWheelScript::PopulateHealthItems() // FUNCTION: SHH 0x10dbe6d0 // STUB: SHH360 0x82ae1c98
 {
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 	if (!pPlayer)
@@ -1056,18 +1056,18 @@ void _UI::TUIInventoryWheelScript::PopulateHealthItems() // FUNCTION: SHH 0x10db
 	}
 }
 
-_UI::TUIController* _UI::TUIInventoryWheelScript::GetWheelTurnOnController() const // FUNCTION: SHH 0x10dbe8a0
+_UI::TUIController* _UI::TUIInventoryWheelScript::GetWheelTurnOnController() const // FUNCTION: SHH 0x10dbe8a0 // FUNCTION: SHH360 0x82ae0ec8
 {
 	return rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetController("QuickInventory_TurnOn"));
 }
 
-_UI::TUIController* _UI::TUIInventoryWheelScript::GetWheelTurnOffController() const // FUNCTION: SHH 0x10dbe950
+_UI::TUIController* _UI::TUIInventoryWheelScript::GetWheelTurnOffController() const // FUNCTION: SHH 0x10dbe950 // FUNCTION: SHH360 0x82ae0f80
 {
 	return rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetController("QuickInventory_TurnOff"));
 }
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10dbffd0 ??_GTUIInventoryWheelScript@_UI@@UAEPAXI@Z
-// FUNCTION: SHH 0x10dc0010 ??1TInventoryWheelNode@_UI@@QAE@XZ
-// FUNCTION: SHH 0x10dc00a0 ??1TInventoryHealthItem@_UI@@QAE@XZ
+// FUNCTION: SHH 0x10dbffd0 ??_GTUIInventoryWheelScript@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82ae1f58
+// FUNCTION: SHH 0x10dc0010 ??1TInventoryWheelNode@_UI@@QAE@XZ // FUNCTION: SHH360 0x82adf170
+// FUNCTION: SHH 0x10dc00a0 ??1TInventoryHealthItem@_UI@@QAE@XZ // FUNCTION: SHH360 0x82adf1b8

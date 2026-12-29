@@ -37,7 +37,7 @@
 // GLOBAL: SHH 0x11a558a8
 static TFileSystem s_fileSystem;
 
-TFileSystem& SlayerFileSystem() // FUNCTION: SHH 0x100bb760
+TFileSystem& SlayerFileSystem() // FUNCTION: SHH 0x100bb760 // FUNCTION: SHH360 0x82c13a10
 {
 	return s_fileSystem;
 }
@@ -46,7 +46,7 @@ TFileSystem& SlayerFileSystem() // FUNCTION: SHH 0x100bb760
 
 
 
-void TFileSystem::Init() // FUNCTION: SHH 0x100bb770
+void TFileSystem::Init() // FUNCTION: SHH 0x100bb770 // STUB: SHH360 0x82c13a20
 {
 	m_root[0] = 0;
 	if (!m_pWorkEvent)
@@ -64,7 +64,7 @@ void TFileSystem::Init() // FUNCTION: SHH 0x100bb770
 
 
 
-void TFileSystem::Destroy() // FUNCTION: SHH 0x100bb8d0
+void TFileSystem::Destroy() // FUNCTION: SHH 0x100bb8d0 // STUB: SHH360 0x82c13cd8
 {
 	delete m_pWorkEvent;
 	delete m_pTerminateEvent;
@@ -81,7 +81,7 @@ void TFileSystem::Destroy() // FUNCTION: SHH 0x100bb8d0
 
 
 
-void TFileSystem::SetRoot(const char* pRoot) // FUNCTION: SHH 0x100bb9f0
+void TFileSystem::SetRoot(const char* pRoot) // FUNCTION: SHH 0x100bb9f0 // FUNCTION: SHH360 0x82c13b28
 {
 	ASSERTMSG(StrLen(pRoot)<MAX_ROOT_LENGTH, "Name to TFileSystem::SetRoot() is too long!");
 	StrCpy(m_root, pRoot);
@@ -106,7 +106,7 @@ void TFileSystem::SetRoot(const char* pRoot) // FUNCTION: SHH 0x100bb9f0
 
 
 
-void TFileSystem::ConstructFullFilename(char* pBuffer, const char* pName, bool bHDD) // FUNCTION: SHH 0x100bbab0
+void TFileSystem::ConstructFullFilename(char* pBuffer, const char* pName, bool bHDD) // FUNCTION: SHH 0x100bbab0 // FUNCTION: SHH360 0x82c13bb0
 {
 	unsigned int nameLen = StrLen(pName);
 	if (nameLen > 0)
@@ -184,7 +184,7 @@ void TFileSystem::ConstructFullFilename(char* pBuffer, const char* pName, bool b
 // FUNCTION: SHH 0x100bbff0 ?FreeNode@?$THash@UTDataEntry@TPlatformDataFactory@@@@IAEXPAUTHashNode@1@@Z
 
 
-inline TFileSystem::TFileSystem() // FUNCTION: SHH 0x100bbd60
+inline TFileSystem::TFileSystem() // FUNCTION: SHH 0x100bbd60 // STUB: SHH360 0x82c13d80
 {
 	m_pWorkEvent = 0;
 	m_pTerminateEvent = 0;
@@ -192,9 +192,9 @@ inline TFileSystem::TFileSystem() // FUNCTION: SHH 0x100bbd60
 	m_bDoingAsyncWork = false;
 }
 
-inline TFileSystem::~TFileSystem() // FUNCTION: SHH 0x100bbe60
+inline TFileSystem::~TFileSystem() // FUNCTION: SHH 0x100bbe60 // STUB: SHH360 0x82c13de0
 {
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x100bbe40 ??1TFileHandleMgr@@QAE@XZ
+// FUNCTION: SHH 0x100bbe40 ??1TFileHandleMgr@@QAE@XZ // FUNCTION: SHH360 0x82c13d78

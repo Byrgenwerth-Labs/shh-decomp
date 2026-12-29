@@ -32,12 +32,12 @@
 
 
 
-TAIActionAttackMeleeWait::TAIActionAttackMeleeWait() // FUNCTION: SHH 0x10678120
+TAIActionAttackMeleeWait::TAIActionAttackMeleeWait() // FUNCTION: SHH 0x10678120 // FUNCTION: SHH360 0x82628d60
 {
 
 }
 
-TAIActionAttackMeleeWait::~TAIActionAttackMeleeWait() // FUNCTION: SHH 0x10678140
+TAIActionAttackMeleeWait::~TAIActionAttackMeleeWait() // FUNCTION: SHH 0x10678140 // FUNCTION: SHH360 0x82628da0
 {
 
 }
@@ -51,7 +51,7 @@ TAIActionAttackMeleeWait::~TAIActionAttackMeleeWait() // FUNCTION: SHH 0x1067814
 
 
 
-void TAIActionAttackMeleeWait::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10678160
+void TAIActionAttackMeleeWait::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10678160 // FUNCTION: SHH360 0x82628db0
 {
 	Parent::InitAction(pActionRecord);
 
@@ -78,7 +78,7 @@ void TAIActionAttackMeleeWait::InitAction(TAIDB_ActionRecord* pActionRecord) // 
 
 
 
-void TAIActionAttackMeleeWait::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x106781a0
+void TAIActionAttackMeleeWait::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x106781a0 // FUNCTION: SHH360 0x82628e10
 {
 	TAITools::HandleAIInCombat(pAI);
 
@@ -109,7 +109,7 @@ void TAIActionAttackMeleeWait::ActivateAction(TAI* pAI, TAIWorldState& worldStat
 
 
 
-bool TAIActionAttackMeleeWait::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10678250
+bool TAIActionAttackMeleeWait::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10678250 // FUNCTION: SHH360 0x82628e98
 {
 
 
@@ -172,7 +172,7 @@ bool TAIActionAttackMeleeWait::ValidateContextPreconditions(TAI* pAI, TAIWorldSt
 
 
 
-bool TAIActionAttackMeleeWait::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10678380
+bool TAIActionAttackMeleeWait::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10678380 // FUNCTION: SHH360 0x82628f58
 {
 	if (!Parent::ValidateAction(pAI))
 	{
@@ -221,7 +221,7 @@ bool TAIActionAttackMeleeWait::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10678
 
 
 
-bool TAIActionAttackMeleeWait::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10678460
+bool TAIActionAttackMeleeWait::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10678460 // FUNCTION: SHH360 0x82628ff8
 {
 	TAIStateBase* pState = pAI->GetActiveState(STATE_Stalk);
 	if (pState && pState->GetStatus() == STATESTATUS_Complete)
@@ -242,7 +242,7 @@ bool TAIActionAttackMeleeWait::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x106
 
 
 
-void TAIActionAttackMeleeWait::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x106784a0
+void TAIActionAttackMeleeWait::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x106784a0 // FUNCTION: SHH360 0x82629040
 {
 	Parent::DeactivateAction(pAI);
 
@@ -264,14 +264,14 @@ void TAIActionAttackMeleeWait::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x106
 
 
 
-bool TAIActionAttackMeleeWait::UpdateAction(TAI* pAI, float fElapsed) // FUNCTION: SHH 0x106784e0
+bool TAIActionAttackMeleeWait::UpdateAction(TAI* pAI, float fElapsed) // FUNCTION: SHH 0x106784e0 // FUNCTION: SHH360 0x82629090
 {
 	Parent::UpdateAction(pAI, fElapsed);
 	TAITools::OfferDialog(pAI, "TNT");
 	return true;
 }
 
-void TAIActionAttackMeleeWait::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x10678520
+void TAIActionAttackMeleeWait::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x10678520 // FUNCTION: SHH360 0x82629130
 {
 	Parent::DebugText(debugText, pAI);
 
@@ -280,4 +280,4 @@ void TAIActionAttackMeleeWait::DebugText(TArray<TString>& debugText, TAI* pAI) c
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10678700 ??_ETAIActionAttackMeleeWait@@UAEPAXI@Z
+// FUNCTION: SHH 0x10678700 ??_ETAIActionAttackMeleeWait@@UAEPAXI@Z // FUNCTION: SHH360 0x826290d0

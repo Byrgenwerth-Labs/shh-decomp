@@ -59,7 +59,7 @@ struct TAIStateFeralStalk : public TAIStateStalk
 	float GetMinStalkRadius();
 	void SetMinStalkRadius(float fMinRadius) { m_fMinStalkRadius = fMinRadius; }
 
-	virtual void NotifyDatabaseRefreshed() { RefreshCustomData(); } // FUNCTION: SHH 0x10df8c80
+	virtual void NotifyDatabaseRefreshed() { RefreshCustomData(); } // FUNCTION: SHH 0x10df8c80 // FUNCTION: SHH360 0x82b0a860
 
 	virtual void DebugText(TArray<TString>& debugText, TAI* pAI) const;
 

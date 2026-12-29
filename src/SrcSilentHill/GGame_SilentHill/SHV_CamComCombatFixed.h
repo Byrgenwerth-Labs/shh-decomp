@@ -23,8 +23,8 @@ struct TCamComCombatFixed : public TCameraControlComponentBase /* +0x0 */, publi
 
 
 
-	RTTI_DECLARE(TCamComCombatFixed, TCameraControlComponentBase) // FUNCTION: SHH 0x10d08b90 // FUNCTION: SHH 0x10d08bc0 // FUNCTION: SHH 0x10d08c40 // FUNCTION: SHH 0x10d08c70 // shv_camcomcombatfixed.h:26
-    CAMERA_COMPONENT_XML_DECLARE("ComponentCombatFixed_05312007") // override, shv_camcomcombatfixed.h:27 // FUNCTION: SHH 0x10d08c90
+	RTTI_DECLARE(TCamComCombatFixed, TCameraControlComponentBase) // FUNCTION: SHH 0x10d08b90 // FUNCTION: SHH 0x10d08bc0 // FUNCTION: SHH 0x10d08c40 // FUNCTION: SHH 0x10d08c70 // shv_camcomcombatfixed.h:26 // FUNCTION: SHH360 0x82a62e58 // FUNCTION: SHH360 0x82a62e90 // FUNCTION: SHH360 0x82a62f20 // FUNCTION: SHH360 0x82a62df8
+    CAMERA_COMPONENT_XML_DECLARE("ComponentCombatFixed_05312007") // override, shv_camcomcombatfixed.h:27 // FUNCTION: SHH 0x10d08c90 // FUNCTION: SHH360 0x82a62e08
     struct TCombatTargetSequenceCategory {
         TIDString m_Name; /* +0x000 */
         TBitField<96> m_Category; /* +0x00C */
@@ -119,7 +119,7 @@ public:
 
 
 
-    virtual int GetComponentId() const { return 0x1b; } // override, shv_camcomcombatfixed.h:122 // FUNCTION: SHH 0x10d08cb0
+    virtual int GetComponentId() const { return 0x1b; } // override, shv_camcomcombatfixed.h:122 // FUNCTION: SHH 0x10d08cb0 // FUNCTION: SHH360 0x82a62e18
     virtual void Trigger(); // override, shv_camcomcombatfixed.cpp:160
     virtual void ReceiveMessage(int MessageId, TScriptMessage* pScriptMessage); // override, shv_camcomcombatfixed.cpp:350
     virtual void Reset(TCamData& camData, float resetTime); // override, shv_camcomcombatfixed.cpp:169

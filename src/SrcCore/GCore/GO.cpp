@@ -137,7 +137,7 @@ static void PopSpawnStack() // FUNCTION: SHH 0x10212e10 static PopSpawnStack
 
 
 
-void TGO::Init() // FUNCTION: SHH 0x10211190
+void TGO::Init() // FUNCTION: SHH 0x10211190 // FUNCTION: SHH360 0x8231b0d8
 {
 	s_pEditor = 0;
 	s_bGOInitialized = true;
@@ -183,7 +183,7 @@ void TGO::Init() // FUNCTION: SHH 0x10211190
 
 
 
-void TGO::CreateFontManager() // FUNCTION: SHH 0x10211290
+void TGO::CreateFontManager() // FUNCTION: SHH 0x10211290 // FUNCTION: SHH360 0x823157d8
 {
 	if (!m_spFontManager)
 		m_spFontManager = new TFontManager;
@@ -192,7 +192,7 @@ void TGO::CreateFontManager() // FUNCTION: SHH 0x10211290
 
 
 
-void TGO::Term() // FUNCTION: SHH 0x10211310
+void TGO::Term() // FUNCTION: SHH 0x10211310 // STUB: SHH360 0x8231b218
 {
 	s_bGOInitialized = false;
 	s_dDummyList.Reset();
@@ -223,14 +223,14 @@ void TGO::Term() // FUNCTION: SHH 0x10211310
 
 
 
-TGameMapManager* TGO::Interface_GameMapManager() // FUNCTION: SHH 0x10211400
+TGameMapManager* TGO::Interface_GameMapManager() // FUNCTION: SHH 0x10211400 // FUNCTION: SHH360 0x823158a0
 {
 	return gGame->m_pManager_Map;
 }
 
 
 
-ICameraControlManager* TGO::Interface_MasterCamera() // FUNCTION: SHH 0x10211410
+ICameraControlManager* TGO::Interface_MasterCamera() // FUNCTION: SHH 0x10211410 // FUNCTION: SHH360 0x82319c88
 {
 	ASSERT( TGO::GetCamera()->IsTypeOf( GETID( ICameraControlManager ) ) );
 	return static_cast<ICameraControlManager*>(GetCamera());
@@ -238,7 +238,7 @@ ICameraControlManager* TGO::Interface_MasterCamera() // FUNCTION: SHH 0x10211410
 
 
 
-TDialogueEngine* TGO::Interface_DialogueEngine() // FUNCTION: SHH 0x10211490
+TDialogueEngine* TGO::Interface_DialogueEngine() // FUNCTION: SHH 0x10211490 // FUNCTION: SHH360 0x823158b0
 {
 	return gGame ? gGame->m_pDialogueEngine : 0;
 }
@@ -246,7 +246,7 @@ TDialogueEngine* TGO::Interface_DialogueEngine() // FUNCTION: SHH 0x10211490
 
 
 
-const char* TGO::Interface_GetGameName() // FUNCTION: SHH 0x102114c0
+const char* TGO::Interface_GetGameName() // FUNCTION: SHH 0x102114c0 // STUB: SHH360 0x823158d0
 {
 	if (gGame && IStandard->base.pIF->pStaticParams)
 		return TGCoreInterface::GetGCoreInterface()->GetGameName();
@@ -256,7 +256,7 @@ const char* TGO::Interface_GetGameName() // FUNCTION: SHH 0x102114c0
 
 
 
-const char* TGO::Interface_GetVersionNumber() // FUNCTION: SHH 0x10211510
+const char* TGO::Interface_GetVersionNumber() // FUNCTION: SHH 0x10211510 // STUB: SHH360 0x82315920
 {
 	if (gGame && IStandard->base.pIF->pStaticParams)
 		return TGCoreInterface::GetGCoreInterface()->GetVersionNumber();
@@ -266,7 +266,7 @@ const char* TGO::Interface_GetVersionNumber() // FUNCTION: SHH 0x10211510
 
 
 
-const char* TGO::Interface_GetLevelName() // FUNCTION: SHH 0x10211560
+const char* TGO::Interface_GetLevelName() // FUNCTION: SHH 0x10211560 // STUB: SHH360 0x82315970
 {
 	if (gGame && IStandard->base.pIF->pStaticParams)
 		return *IStandard->base.pIF->pStaticParams->levelName;
@@ -274,15 +274,15 @@ const char* TGO::Interface_GetLevelName() // FUNCTION: SHH 0x10211560
 		return "";
 
 }
-TMapSequencer* TGO::Interface_GetMapSequencer() // FUNCTION: SHH 0x102115a0
+TMapSequencer* TGO::Interface_GetMapSequencer() // FUNCTION: SHH 0x102115a0 // FUNCTION: SHH360 0x823159b0
 {
 	return IEngine()->pMapSequencer;
 }
-unsigned int TGO::GetSceneVersion() // FUNCTION: SHH 0x102115c0
+unsigned int TGO::GetSceneVersion() // FUNCTION: SHH 0x102115c0 // FUNCTION: SHH360 0x823159c8
 {
 	return gGame ? gGame->m_sceneVersion : 0;
 }
-float TGO::QueryTargetLOD() // FUNCTION: SHH 0x102115f0
+float TGO::QueryTargetLOD() // FUNCTION: SHH 0x102115f0 // FUNCTION: SHH360 0x823159e8
 {
 	return gGame ? gGame->m_targetLOD : 1.0f;
 }
@@ -293,7 +293,7 @@ float TGO::QueryTargetLOD() // FUNCTION: SHH 0x102115f0
 
 
 
-void TGO::UIMessage(const char* message, bool warning, float messageAdjustTime, const TRGBA& color, bool treatAsGameplay) // FUNCTION: SHH 0x10211630
+void TGO::UIMessage(const char* message, bool warning, float messageAdjustTime, const TRGBA& color, bool treatAsGameplay) // FUNCTION: SHH 0x10211630 // STUB: SHH360 0x82315a10
 {
 	if (!gGame || !gGame->m_pUI)
 		return;
@@ -306,7 +306,7 @@ void TGO::UIMessage(const char* message, bool warning, float messageAdjustTime, 
 
 
 
-void TGO::UIMessage(const TString& message, bool warning, float messageAdjustTime, const TRGBA& color, bool treatAsGameplay) // FUNCTION: SHH 0x102116f0
+void TGO::UIMessage(const TString& message, bool warning, float messageAdjustTime, const TRGBA& color, bool treatAsGameplay) // FUNCTION: SHH 0x102116f0 // FUNCTION: SHH360 0x82315ad8
 {
 	UIMessage(*message, warning, messageAdjustTime, color, treatAsGameplay);
 }
@@ -314,14 +314,14 @@ void TGO::UIMessage(const TString& message, bool warning, float messageAdjustTim
 
 
 
-void TGO::UIAddReaction(const TReactionDesc& desc) // FUNCTION: SHH 0x10211720
+void TGO::UIAddReaction(const TReactionDesc& desc) // FUNCTION: SHH 0x10211720 // FUNCTION: SHH360 0x82315ae0
 {
 	gGame->m_pUI->AddReaction(desc);
 }
 
 
 
-TReactionDescDetailed& TGO::GetDetailedReaction() // FUNCTION: SHH 0x10211740
+TReactionDescDetailed& TGO::GetDetailedReaction() // FUNCTION: SHH 0x10211740 // FUNCTION: SHH360 0x82315af8
 {
 	return gGame->m_pUI->GetDetailedReaction();
 }
@@ -329,7 +329,7 @@ TReactionDescDetailed& TGO::GetDetailedReaction() // FUNCTION: SHH 0x10211740
 
 
 
-void TGO::UIGameInfo(const TString& text, bool add) // FUNCTION: SHH 0x10211750
+void TGO::UIGameInfo(const TString& text, bool add) // FUNCTION: SHH 0x10211750 // FUNCTION: SHH360 0x8231c050
 {
 	if (add)
 		gGame->m_dDisplayGameInfo.Add(const_cast<TString*>(&text));
@@ -339,7 +339,7 @@ void TGO::UIGameInfo(const TString& text, bool add) // FUNCTION: SHH 0x10211750
 
 
 
-scripting::TSequence* TGO::EnvironmentalAttack(IObject* pTarget, IObject* pAttacker, const TVector& attackPoint, int damageType, float damageOverride, bool haltTargetVelocity) // FUNCTION: SHH 0x102117b0
+scripting::TSequence* TGO::EnvironmentalAttack(IObject* pTarget, IObject* pAttacker, const TVector& attackPoint, int damageType, float damageOverride, bool haltTargetVelocity) // FUNCTION: SHH 0x102117b0 // STUB: SHH360 0x8231c0a8
 {
 	ICharacter* pChar = rtti_cast<ICharacter>(pTarget);
 	if (!pChar)
@@ -366,7 +366,7 @@ scripting::TSequence* TGO::EnvironmentalAttack(IObject* pTarget, IObject* pAttac
 	return pSequence;
 }
 
-scripting::TSequence* TGO::EnvironmentalAttack(IObject* pTarget, IObject* attacker, const char* attackName, const TVector& attackPoint, int damageType, float damageOverride, bool haltTargetVelocity, TAttackCollision* pData) // FUNCTION: SHH 0x10211960
+scripting::TSequence* TGO::EnvironmentalAttack(IObject* pTarget, IObject* attacker, const char* attackName, const TVector& attackPoint, int damageType, float damageOverride, bool haltTargetVelocity, TAttackCollision* pData) // FUNCTION: SHH 0x10211960 // STUB: SHH360 0x8231bb70
 {
 	ICharacter* pChar = rtti_cast<ICharacter>(pTarget);
 	if (!pChar)
@@ -417,7 +417,7 @@ scripting::TSequence* TGO::EnvironmentalAttack(IObject* pTarget, IObject* attack
 
 
 
-void TGO::ScaleTime(float timeScale, int rampUpTicks, int holdTicks, int rampDownTicks) // FUNCTION: SHH 0x10211b70
+void TGO::ScaleTime(float timeScale, int rampUpTicks, int holdTicks, int rampDownTicks) // FUNCTION: SHH 0x10211b70 // FUNCTION: SHH360 0x82315b10
 {
 	ASSERTMSG(timeScale >= 0 && timeScale <= 1000.0f, TErrorString("timeScale has scale %f which must be between 0 and 1000.", timeScale));
 	gGame->m_pManagerTime->ScaleTime(timeScale, rampUpTicks, holdTicks, rampDownTicks);
@@ -425,14 +425,14 @@ void TGO::ScaleTime(float timeScale, int rampUpTicks, int holdTicks, int rampDow
 
 
 
-void TGO::TimeScaleReset() // FUNCTION: SHH 0x10211c50
+void TGO::TimeScaleReset() // FUNCTION: SHH 0x10211c50 // FUNCTION: SHH360 0x82315bc8
 {
 	gGame->m_pManagerTime->ResetTimeScale();
 }
 
 
 
-void TGO::TimeScalePush(int nInterpTicks, float scaleTimeSpeed) // FUNCTION: SHH 0x10211c70
+void TGO::TimeScalePush(int nInterpTicks, float scaleTimeSpeed) // FUNCTION: SHH 0x10211c70 // FUNCTION: SHH360 0x8231c1e8
 {
 	ASSERTMSG(scaleTimeSpeed >= 0 && scaleTimeSpeed <= 1000.0f, TErrorString("TimeScalePush has scale %f which must be between 0 and 1000.", scaleTimeSpeed));
 	gGame->m_pManagerTime->TimeScalePush(nInterpTicks, scaleTimeSpeed);
@@ -440,20 +440,20 @@ void TGO::TimeScalePush(int nInterpTicks, float scaleTimeSpeed) // FUNCTION: SHH
 
 
 
-void TGO::TimeScalePop(int nInterpTicks) // FUNCTION: SHH 0x10211d50
+void TGO::TimeScalePop(int nInterpTicks) // FUNCTION: SHH 0x10211d50 // FUNCTION: SHH360 0x8231bd08
 {
 	gGame->m_pManagerTime->TimeScalePop(nInterpTicks);
 }
 
 
 
-void TGO::TimeScaleSetOneTick(float fScale) // FUNCTION: SHH 0x10211d70
+void TGO::TimeScaleSetOneTick(float fScale) // FUNCTION: SHH 0x10211d70 // FUNCTION: SHH360 0x82315bd8
 {
 	gGame->m_pManagerTime->TimeScaleSetOneTick(fScale);
 }
 
 
-float TGO::TimeScaleGet() // FUNCTION: SHH 0x10211da0
+float TGO::TimeScaleGet() // FUNCTION: SHH 0x10211da0 // FUNCTION: SHH360 0x82315bf8
 {
 	if (gGame && gGame->m_pManagerTime)
 		return gGame->m_pManagerTime->QueryApplyTimescale();
@@ -461,7 +461,7 @@ float TGO::TimeScaleGet() // FUNCTION: SHH 0x10211da0
 }
 
 
-float TGO::TimeGetTotalElapsed() // FUNCTION: SHH 0x10211de0
+float TGO::TimeGetTotalElapsed() // FUNCTION: SHH 0x10211de0 // FUNCTION: SHH360 0x82315c28
 {
 	if (gGame && gGame->m_pManagerTime)
 		return gGame->m_pManagerTime->totalElapsedGameTime;
@@ -469,7 +469,7 @@ float TGO::TimeGetTotalElapsed() // FUNCTION: SHH 0x10211de0
 }
 
 
-float TGO::TimeGetTotalElapsedWithPause() // FUNCTION: SHH 0x10211e10
+float TGO::TimeGetTotalElapsedWithPause() // FUNCTION: SHH 0x10211e10 // FUNCTION: SHH360 0x82315c60
 {
 	if (gGame && gGame->m_pManagerTime)
 		return gGame->m_pManagerTime->totalElapsedGameTimeWithPause;
@@ -481,7 +481,7 @@ float TGO::TimeGetTotalElapsedWithPause() // FUNCTION: SHH 0x10211e10
 
 
 
-bool TGO::InShellMode() // FUNCTION: SHH 0x10211e40
+bool TGO::InShellMode() // FUNCTION: SHH 0x10211e40 // FUNCTION: SHH360 0x82315c98
 {
 	if (IEngine()->pMapSequencer)
 		return IEngine()->pMapSequencer->InShellMode();
@@ -489,7 +489,7 @@ bool TGO::InShellMode() // FUNCTION: SHH 0x10211e40
 }
 
 
-bool TGO::Map_IsValid() // FUNCTION: SHH 0x10211e80
+bool TGO::Map_IsValid() // FUNCTION: SHH 0x10211e80 // STUB: SHH360 0x82315cc0
 {
 	if (RunningEditor())
 	{
@@ -502,7 +502,7 @@ bool TGO::Map_IsValid() // FUNCTION: SHH 0x10211e80
 }
 
 
-bool TGO::Map_QueryName(TString& dst) // FUNCTION: SHH 0x10211f00
+bool TGO::Map_QueryName(TString& dst) // FUNCTION: SHH 0x10211f00 // STUB: SHH360 0x82315cd8
 {
 	if (RunningEditor())
 		return Editor_GetMapName(dst);
@@ -513,7 +513,7 @@ bool TGO::Map_QueryName(TString& dst) // FUNCTION: SHH 0x10211f00
 	return gGame->m_pManager_Map->Query_Name(dst);
 }
 
-bool TGO::Map_Set(const TParamsMapSet& params) // FUNCTION: SHH 0x10211f60
+bool TGO::Map_Set(const TParamsMapSet& params) // FUNCTION: SHH 0x10211f60 // FUNCTION: SHH360 0x82315d18
 {
 	((TCommandManager*)TCommandManager::GetSingleton())->StopAllRumble();
 	if (params.mapCompleted)
@@ -535,7 +535,7 @@ bool TGO::Map_Set(const TParamsMapSet& params) // FUNCTION: SHH 0x10211f60
 
 
 
-TArray<TString>& TGO::GetCurrentLaunchParameterList() // FUNCTION: SHH 0x10212060
+TArray<TString>& TGO::GetCurrentLaunchParameterList() // FUNCTION: SHH 0x10212060 // FUNCTION: SHH360 0x82315de0
 {
 	return IEngine()->Game()->GetCurrentParameterList();
 }
@@ -543,7 +543,7 @@ TArray<TString>& TGO::GetCurrentLaunchParameterList() // FUNCTION: SHH 0x1021206
 
 
 
-void TGO::WakeObject(IObject* pObject) // FUNCTION: SHH 0x10212080
+void TGO::WakeObject(IObject* pObject) // FUNCTION: SHH 0x10212080 // FUNCTION: SHH360 0x82315df0
 {
 	if (pObject->m_sleepData.Asleep())
 	{
@@ -555,7 +555,7 @@ void TGO::WakeObject(IObject* pObject) // FUNCTION: SHH 0x10212080
 
 
 
-bool TGO::PlayerDeathReload(const char* message) // FUNCTION: SHH 0x102120e0
+bool TGO::PlayerDeathReload(const char* message) // FUNCTION: SHH 0x102120e0 // FUNCTION: SHH360 0x82315e30
 {
 	TString curName;
 	if (gGame->m_pManager_Map->Query_Name(curName))
@@ -576,25 +576,25 @@ bool TGO::PlayerDeathReload(const char* message) // FUNCTION: SHH 0x102120e0
 
 
 
-bool TGO::RunningEngine() // FUNCTION: SHH 0x10212210
+bool TGO::RunningEngine() // FUNCTION: SHH 0x10212210 // FUNCTION: SHH360 0x82315ef0
 {
 	return !IEngine()->bSlayEd;
 }
 
 
-bool TGO::RunningEditor() // FUNCTION: SHH 0x10212240
+bool TGO::RunningEditor() // FUNCTION: SHH 0x10212240 // FUNCTION: SHH360 0x82315f10
 {
 	return IEngine()->bSlayEd;
 }
 
-bool TGO::GameShuttingDown() // FUNCTION: SHH 0x10212260 // Awaiting byte verification through the compile junction.
+bool TGO::GameShuttingDown() // FUNCTION: SHH 0x10212260 // Awaiting byte verification through the compile junction. // FUNCTION: SHH360 0x82315f28
 {
 	if (IEngine()->bSlayEd)
 		return false;
 	return !gGame->m_pManagerObject || gGame->m_pManagerObject->m_shuttingDown;
 }
 
-bool TGO::IsMapUnloading() // FUNCTION: SHH 0x102122c0 // Awaiting byte verification through the compile junction.
+bool TGO::IsMapUnloading() // FUNCTION: SHH 0x102122c0 // Awaiting byte verification through the compile junction. // FUNCTION: SHH360 0x82315f80
 {
 	if (IEngine()->bSlayEd)
 		return false;
@@ -608,66 +608,66 @@ bool TGO::IsMapUnloading() // FUNCTION: SHH 0x102122c0 // Awaiting byte verifica
 
 
 
-void TGO::RandSeed(unsigned int seed) // FUNCTION: SHH 0x10212320
+void TGO::RandSeed(unsigned int seed) // FUNCTION: SHH 0x10212320 // FUNCTION: SHH360 0x82315fd8
 {
 	TRandom::Seed(seed);
 }
 
 
 
-float TGO::Rand(float max) // FUNCTION: SHH 0x10212340
+float TGO::Rand(float max) // FUNCTION: SHH 0x10212340 // FUNCTION: SHH360 0x82315fe0
 {
 	return TRandom::Rand(max);
 }
 
 
-float TGO::RandUnit() // FUNCTION: SHH 0x10212360
+float TGO::RandUnit() // FUNCTION: SHH 0x10212360 // FUNCTION: SHH360 0x82315fe8
 {
 	return TRandom::RandUnit();
 }
 
 
-int TGO::RandInt(int max) // FUNCTION: SHH 0x10212370
+int TGO::RandInt(int max) // FUNCTION: SHH 0x10212370 // FUNCTION: SHH360 0x82315ff0
 {
 	return TRandom::RandInt(max);
 }
 
 
 
-float TGO::RandInRange(float min, float max) // FUNCTION: SHH 0x10212390
+float TGO::RandInRange(float min, float max) // FUNCTION: SHH 0x10212390 // FUNCTION: SHH360 0x82315ff8
 {
 	return TRandom::RandInRange(min, max);
 }
 
 
 
-float TGO::RandPlusMinus(float baseline, float percent) // FUNCTION: SHH 0x102123b0
+float TGO::RandPlusMinus(float baseline, float percent) // FUNCTION: SHH 0x102123b0 // FUNCTION: SHH360 0x82316000
 {
 	return TRandom::RandPlusMinus(baseline, percent);
 }
 
 
 
-TVector TGO::RandInRange(const TVector& min, const TVector& max) // FUNCTION: SHH 0x102123d0
+TVector TGO::RandInRange(const TVector& min, const TVector& max) // FUNCTION: SHH 0x102123d0 // FUNCTION: SHH360 0x82316008
 {
 	return TRandom::RandInRange(min, max);
 }
 
 
-TVector2 TGO::RandNormal2() // FUNCTION: SHH 0x102123f0
+TVector2 TGO::RandNormal2() // FUNCTION: SHH 0x102123f0 // FUNCTION: SHH360 0x82316038
 {
 	return TRandom::RandNormal2();
 }
 
 
-TVector TGO::RandNormal() // FUNCTION: SHH 0x10212410
+TVector TGO::RandNormal() // FUNCTION: SHH 0x10212410 // FUNCTION: SHH360 0x82316068
 {
 	return TRandom::RandNormal();
 }
 
 
 
-TVector2 TGO::RandInUnitCircle() // FUNCTION: SHH 0x10212430
+TVector2 TGO::RandInUnitCircle() // FUNCTION: SHH 0x10212430 // FUNCTION: SHH360 0x82316098
 {
 	return TRandom::RandInUnitCircle();
 }
@@ -675,14 +675,14 @@ TVector2 TGO::RandInUnitCircle() // FUNCTION: SHH 0x10212430
 
 
 
-TVector TGO::RandInUnitSphere() // FUNCTION: SHH 0x10212450
+TVector TGO::RandInUnitSphere() // FUNCTION: SHH 0x10212450 // FUNCTION: SHH360 0x823160c8
 {
 	return TRandom::RandInUnitSphere();
 }
 
 
 
-TVector TGO::InterpolateNormal(const TVector& normal1, const TVector& normal2, float t) // FUNCTION: SHH 0x10212470
+TVector TGO::InterpolateNormal(const TVector& normal1, const TVector& normal2, float t) // FUNCTION: SHH 0x10212470 // STUB: SHH360 0x82319d40
 {
 	TVector cross = normal1 % normal2;
 	if (cross.IsZero())
@@ -701,7 +701,7 @@ TVector TGO::InterpolateNormal(const TVector& normal1, const TVector& normal2, f
 }
 
 
-void TGO::Transform_GetDelta(const TMatrix4& matrixFrom, const TMatrix4& matrixTo, TVector& output_delta, TRotation& output_rotation) // FUNCTION: SHH 0x10212640
+void TGO::Transform_GetDelta(const TMatrix4& matrixFrom, const TMatrix4& matrixTo, TVector& output_delta, TRotation& output_rotation) // FUNCTION: SHH 0x10212640 // FUNCTION: SHH360 0x823187a8
 {
 	TMatrix3 matrix3PrevInverse;
 	TMatrix3 matrix3Current = *matrixTo.Get_Matrix3();
@@ -717,7 +717,7 @@ void TGO::Transform_GetDelta(const TMatrix4& matrixFrom, const TMatrix4& matrixT
 
 
 
-float TGO::GetElapsedTimeThisFrame() // FUNCTION: SHH 0x10212790
+float TGO::GetElapsedTimeThisFrame() // FUNCTION: SHH 0x10212790 // FUNCTION: SHH360 0x823160f8
 {
 	if (gGame)
 		return gGame->m_elapsed;
@@ -725,7 +725,7 @@ float TGO::GetElapsedTimeThisFrame() // FUNCTION: SHH 0x10212790
 }
 
 
-float TGO::GetTotalElapsedGameTime() // FUNCTION: SHH 0x102127b0
+float TGO::GetTotalElapsedGameTime() // FUNCTION: SHH 0x102127b0 // FUNCTION: SHH360 0x82316120
 {
 	if (gGame)
 		return gGame->m_pManagerTime->totalElapsedGameTime;
@@ -733,7 +733,7 @@ float TGO::GetTotalElapsedGameTime() // FUNCTION: SHH 0x102127b0
 }
 
 
-float TGO::GetTotalElapsedGameTimeWithPause() // FUNCTION: SHH 0x102127d0
+float TGO::GetTotalElapsedGameTimeWithPause() // FUNCTION: SHH 0x102127d0 // FUNCTION: SHH360 0x82316148
 {
 	if (gGame)
 		return gGame->m_pManagerTime->totalElapsedGameTimeWithPause;
@@ -741,7 +741,7 @@ float TGO::GetTotalElapsedGameTimeWithPause() // FUNCTION: SHH 0x102127d0
 }
 
 
-bool TGO::InTimeFreezeMode() // FUNCTION: SHH 0x102127f0
+bool TGO::InTimeFreezeMode() // FUNCTION: SHH 0x102127f0 // FUNCTION: SHH360 0x82316170
 {
 	if (gGame)
 		return gGame->m_pManagerTime->inTimeFreezeMode;
@@ -749,14 +749,14 @@ bool TGO::InTimeFreezeMode() // FUNCTION: SHH 0x102127f0
 }
 
 
-void TGO::SetTimeFreezeMode(bool bOn) // FUNCTION: SHH 0x10212810
+void TGO::SetTimeFreezeMode(bool bOn) // FUNCTION: SHH 0x10212810 // FUNCTION: SHH360 0x82316198
 {
 	if (gGame)
 		gGame->m_pManagerTime->inTimeFreezeMode = bOn;
 }
 
 
-float TGO::Time_GetTrueElapsed() // FUNCTION: SHH 0x10212830
+float TGO::Time_GetTrueElapsed() // FUNCTION: SHH 0x10212830 // FUNCTION: SHH360 0x823161b8
 {
 	if (gGame)
 		return gGame->m_pManagerTime->GetTrueElapsed();
@@ -764,13 +764,13 @@ float TGO::Time_GetTrueElapsed() // FUNCTION: SHH 0x10212830
 }
 
 
-bool TGO::FullFrameHasElapsed() // FUNCTION: SHH 0x10212860
+bool TGO::FullFrameHasElapsed() // FUNCTION: SHH 0x10212860 // FUNCTION: SHH360 0x823161e0
 {
 	return gGame->m_fullFrameElapsed;
 }
 
 
-float TGO::Time_GetModifiedElapsed() // FUNCTION: SHH 0x10212870
+float TGO::Time_GetModifiedElapsed() // FUNCTION: SHH 0x10212870 // FUNCTION: SHH360 0x823161f0
 {
 	if (gGame)
 		return gGame->m_pManagerTime->GetModifiedElapsed();
@@ -778,7 +778,7 @@ float TGO::Time_GetModifiedElapsed() // FUNCTION: SHH 0x10212870
 }
 
 
-TIMER_HANDLE TGO::TimerBegin() // FUNCTION: SHH 0x102128a0
+TIMER_HANDLE TGO::TimerBegin() // FUNCTION: SHH 0x102128a0 // FUNCTION: SHH360 0x82316218
 {
 	TIMER_HANDLE handle;
 	handle.mark = TTimerManager::GetClocks();
@@ -789,14 +789,14 @@ TIMER_HANDLE TGO::TimerBegin() // FUNCTION: SHH 0x102128a0
 
 
 
-float TGO::TimerElapsed(const TIMER_HANDLE& handle) // FUNCTION: SHH 0x102128c0
+float TGO::TimerElapsed(const TIMER_HANDLE& handle) // FUNCTION: SHH 0x102128c0 // FUNCTION: SHH360 0x82316220
 {
 	return TTimerManager::GetClocksDeltaAndConvertMs(handle.mark);
 }
 
 
 
-float TGO::TimerElapsedAndReset(TIMER_HANDLE& handle) // FUNCTION: SHH 0x102128e0
+float TGO::TimerElapsedAndReset(TIMER_HANDLE& handle) // FUNCTION: SHH 0x102128e0 // FUNCTION: SHH360 0x82316228
 {
 
 	unsigned __int64 prev = handle.mark;
@@ -809,13 +809,13 @@ float TGO::TimerElapsedAndReset(TIMER_HANDLE& handle) // FUNCTION: SHH 0x102128e
 }
 
 
-void TGO::CreateObjectTimer(IObject* pObject, int handle, int milisecondDelay, bool continuallyRepeat) // FUNCTION: SHH 0x10212920
+void TGO::CreateObjectTimer(IObject* pObject, int handle, int milisecondDelay, bool continuallyRepeat) // FUNCTION: SHH 0x10212920 // FUNCTION: SHH360 0x82316270
 {
 	TManager_Object::CreateObjectTimer(pObject, handle, milisecondDelay, continuallyRepeat);
 }
 
 
-bool TGO::DestroyObjectTimer(IObject* pObject, int handle) // FUNCTION: SHH 0x10212940
+bool TGO::DestroyObjectTimer(IObject* pObject, int handle) // FUNCTION: SHH 0x10212940 // FUNCTION: SHH360 0x82316278
 {
 	return TManager_Object::DestroyObjectTimer(pObject, handle);
 }
@@ -825,20 +825,20 @@ bool TGO::DestroyObjectTimer(IObject* pObject, int handle) // FUNCTION: SHH 0x10
 
 
 
-bool TGO::Object_IsPersistent(IObject* pObject) // FUNCTION: SHH 0x10212960
+bool TGO::Object_IsPersistent(IObject* pObject) // FUNCTION: SHH 0x10212960 // FUNCTION: SHH360 0x82316280
 {
 	return gGame->m_pManagerObject->IsObjectPersistent(pObject);
 }
 
 
-void TGO::Object_UpdateManagerFlags(IObject* pObject, bool bForceUpdate) // FUNCTION: SHH 0x10212980
+void TGO::Object_UpdateManagerFlags(IObject* pObject, bool bForceUpdate) // FUNCTION: SHH 0x10212980 // FUNCTION: SHH360 0x82316298
 {
 	if (gGame && gGame->m_pManagerObject)
 		gGame->m_pManagerObject->UpdateInstanceManagerFlags(pObject, bForceUpdate);
 }
 
 
-IObject* TGO::Object_Spawn(TTypeInfoPrim id, IObject* pOwner, const TMatrix4& matrix) // FUNCTION: SHH 0x102129c0
+IObject* TGO::Object_Spawn(TTypeInfoPrim id, IObject* pOwner, const TMatrix4& matrix) // FUNCTION: SHH 0x102129c0 // FUNCTION: SHH360 0x823188b8
 {
 	TScriptDef* pDef = TInstanceManager::FindScriptDef(id);
 	if (!pDef)
@@ -887,7 +887,7 @@ static IObject* Object_Spawn_Internal(TScriptDef* pDef, IObject* pOwner, const T
 
 
 
-IObject* TGO::Object_Spawn(TScriptDef* pDef, IObject* pOwner, const TMatrix4& matrix) // FUNCTION: SHH 0x10212af0
+IObject* TGO::Object_Spawn(TScriptDef* pDef, IObject* pOwner, const TMatrix4& matrix) // FUNCTION: SHH 0x10212af0 // FUNCTION: SHH360 0x82316398
 {
 	Mem_PushCategory("Game Objects: Initialized", MEMORYGROUP_PROGRAMMING);
 	char desc[256];
@@ -898,7 +898,7 @@ IObject* TGO::Object_Spawn(TScriptDef* pDef, IObject* pOwner, const TMatrix4& ma
 	Mem_PopCategory("Game Objects: Initialized");
 	return pReturn;
 }
-IObject* TGO::Object_SpawnBegin(TTypeInfoPrim id) // FUNCTION: SHH 0x10212e60
+IObject* TGO::Object_SpawnBegin(TTypeInfoPrim id) // FUNCTION: SHH 0x10212e60 // FUNCTION: SHH360 0x82318988
 {
 	TScriptDef* pDef = TInstanceManager::FindScriptDef(id);
 	if (!pDef)
@@ -915,7 +915,7 @@ IObject* TGO::Object_SpawnBegin(TTypeInfoPrim id) // FUNCTION: SHH 0x10212e60
 
 
 
-IObject* TGO::Object_SpawnBegin(TScriptDef* pDef) // FUNCTION: SHH 0x10212f90
+IObject* TGO::Object_SpawnBegin(TScriptDef* pDef) // FUNCTION: SHH 0x10212f90 // FUNCTION: SHH360 0x82316498
 {
 	Mem_PushCategory("Game Objects: Initialized", MEMORYGROUP_PROGRAMMING);
 	IObject* pObject = (IObject*)TInstanceManager::CreateInstance(pDef);
@@ -924,7 +924,7 @@ IObject* TGO::Object_SpawnBegin(TScriptDef* pDef) // FUNCTION: SHH 0x10212f90
 }
 
 
-bool TGO::Object_SpawnAbort(IObject* pObject) // FUNCTION: SHH 0x10212fd0
+bool TGO::Object_SpawnAbort(IObject* pObject) // FUNCTION: SHH 0x10212fd0 // FUNCTION: SHH360 0x823164f8
 {
 	delete pObject;
 	return true;
@@ -938,7 +938,7 @@ bool TGO::Object_SpawnAbort(IObject* pObject) // FUNCTION: SHH 0x10212fd0
 
 
 
-bool TGO::Object_SpawnEnd(IObject* pObject, IObject* pOwner, const TMatrix4& matrix, bool allowInitInLevel) // FUNCTION: SHH 0x10213010
+bool TGO::Object_SpawnEnd(IObject* pObject, IObject* pOwner, const TMatrix4& matrix, bool allowInitInLevel) // FUNCTION: SHH 0x10213010 // FUNCTION: SHH360 0x82316538
 {
 	if (!gGame)
 		return false;
@@ -982,7 +982,7 @@ bool TGO::Object_SpawnEnd(IObject* pObject, IObject* pOwner, const TMatrix4& mat
 
 
 
-bool TGO::Object_Damage(IObject* pObject, const TGDamage& damage) // FUNCTION: SHH 0x102134f0
+bool TGO::Object_Damage(IObject* pObject, const TGDamage& damage) // FUNCTION: SHH 0x102134f0 // FUNCTION: SHH360 0x82319f80
 {
 	ASSERTMSG(pObject, TErrorString("You are passing a NULL object to a TGO interface function '%s'", "Object_Damage"));
 	TConsoleDebugDisplayDamage::AddDamageInfo(damage);
@@ -1026,7 +1026,7 @@ bool TGO::Object_Damage(IObject* pObject, const TGDamage& damage) // FUNCTION: S
 
 
 
-bool TGO::Object_Destroy(IObject* pObject, IObject* pKilledBy, const TGDamage& damage, bool forceDeath) // FUNCTION: SHH 0x102136e0
+bool TGO::Object_Destroy(IObject* pObject, IObject* pKilledBy, const TGDamage& damage, bool forceDeath) // FUNCTION: SHH 0x102136e0 // FUNCTION: SHH360 0x82318ad0
 {
 	ASSERTMSG(pObject, TErrorString("You are passing a NULL object to a TGO interface function '%s'", "Object_Destroy"));
 
@@ -1049,7 +1049,7 @@ bool TGO::Object_Destroy(IObject* pObject, IObject* pKilledBy, const TGDamage& d
 }
 
 
-void TGO::Object_Delete(IObject* pObject) // FUNCTION: SHH 0x102137e0
+void TGO::Object_Delete(IObject* pObject) // FUNCTION: SHH 0x102137e0 // FUNCTION: SHH360 0x823168e0
 {
 	ASSERTMSG(pObject, TErrorString("You are passing a NULL object to a TGO interface function '%s'", "Object_Delete"));
 
@@ -1067,7 +1067,7 @@ void TGO::Object_Delete(IObject* pObject) // FUNCTION: SHH 0x102137e0
 }
 
 
-bool TGO::Object_DestroyDelayed(IObject* pObject, float time, const TGDamage& damage) // FUNCTION: SHH 0x102138a0
+bool TGO::Object_DestroyDelayed(IObject* pObject, float time, const TGDamage& damage) // FUNCTION: SHH 0x102138a0 // STUB: SHH360 0x82318bb8
 {
 	ASSERTMSG(pObject, TErrorString("You are passing a NULL object to a TGO interface function '%s'", "Object_DestroyDelayed"));
 
@@ -1089,7 +1089,7 @@ bool TGO::Object_DestroyDelayed(IObject* pObject, float time, const TGDamage& da
 }
 
 
-bool TGO::Object_DestroyAllOwned(IObject* pObject) // FUNCTION: SHH 0x102139a0
+bool TGO::Object_DestroyAllOwned(IObject* pObject) // FUNCTION: SHH 0x102139a0 // FUNCTION: SHH360 0x82316988
 {
 	if (gGame && gGame->m_pManagerObject)
 		gGame->m_pManagerObject->DestroyAllOwned(pObject);
@@ -1097,7 +1097,7 @@ bool TGO::Object_DestroyAllOwned(IObject* pObject) // FUNCTION: SHH 0x102139a0
 }
 
 
-inline void TypeQuery_GetClassNames_Recursive(TArray<TString>& dOutput, TScriptDef* pRoot) // FUNCTION: SHH 0x1021bd40
+inline void TypeQuery_GetClassNames_Recursive(TArray<TString>& dOutput, TScriptDef* pRoot) // FUNCTION: SHH 0x1021bd40 // STUB: SHH360 0x8231e028
 {
 	if (!pRoot)
 		return;
@@ -1108,7 +1108,7 @@ inline void TypeQuery_GetClassNames_Recursive(TArray<TString>& dOutput, TScriptD
 	}
 }
 
-bool TGO::TypeQuery_GetClassNames(TArray<TString>& dList, TTypeInfoPrim idRoot, bool sortOutput) // FUNCTION: SHH 0x102139e0
+bool TGO::TypeQuery_GetClassNames(TArray<TString>& dList, TTypeInfoPrim idRoot, bool sortOutput) // FUNCTION: SHH 0x102139e0 // STUB: SHH360 0x8231e0a0
 {
 	TScriptDef* pDef = TInstanceManager::FindScriptDef(idRoot);
 	if (!pDef)
@@ -1142,7 +1142,7 @@ bool TGO::TypeQuery_GetClassNames(TArray<TString>& dList, TTypeInfoPrim idRoot, 
 
 
 
-TVector TGO::GetEyeLocation(IObject* pObject) // FUNCTION: SHH 0x10213bb0
+TVector TGO::GetEyeLocation(IObject* pObject) // FUNCTION: SHH 0x10213bb0 // STUB: SHH360 0x8231a0c0
 {
 	ASSERTMSG(pObject, TErrorString("You are passing a NULL object to a TGO interface function '%s'", "GetEyeLocation"));
 
@@ -1171,7 +1171,7 @@ TVector TGO::GetEyeLocation(IObject* pObject) // FUNCTION: SHH 0x10213bb0
 }
 
 
-TVector TGO::GetEyeDirection(IObject* pObject) // FUNCTION: SHH 0x10213e80
+TVector TGO::GetEyeDirection(IObject* pObject) // FUNCTION: SHH 0x10213e80 // STUB: SHH360 0x8231a368
 {
 	ASSERTMSG(pObject, TErrorString("You are passing a NULL object to a TGO interface function '%s'", "GetEyeLocation"));
 
@@ -1190,7 +1190,7 @@ TVector TGO::GetEyeDirection(IObject* pObject) // FUNCTION: SHH 0x10213e80
 }
 
 
-float TGO::GetChestOffset(IObject* pObject) // FUNCTION: SHH 0x10214140
+float TGO::GetChestOffset(IObject* pObject) // FUNCTION: SHH 0x10214140 // STUB: SHH360 0x8231a640
 {
 	ASSERTMSG(pObject, TErrorString("You are passing a NULL object to a TGO interface function '%s'", "GetChestOffset"));
 
@@ -1213,7 +1213,7 @@ float TGO::GetChestOffset(IObject* pObject) // FUNCTION: SHH 0x10214140
 }
 
 
-TVector TGO::GetChestLocation(IObject* pObject) // FUNCTION: SHH 0x102142b0
+TVector TGO::GetChestLocation(IObject* pObject) // FUNCTION: SHH 0x102142b0 // FUNCTION: SHH360 0x8231a7a0
 {
 	ASSERTMSG(pObject, TErrorString("You are passing a NULL object to a TGO interface function '%s'", "GetChestLocation"));
 
@@ -1222,14 +1222,14 @@ TVector TGO::GetChestLocation(IObject* pObject) // FUNCTION: SHH 0x102142b0
 	return location;
 }
 
-TVector TGO::GetCenter(IObject* pObject) // FUNCTION: SHH 0x102143d0
+TVector TGO::GetCenter(IObject* pObject) // FUNCTION: SHH 0x102143d0 // FUNCTION: SHH360 0x82318c88
 {
 	ASSERTMSG(pObject, TErrorString("You are passing a NULL object to a TGO interface function '%s'", "GetCenter"));
 	return pObject->Mtx_GetPosition();
 }
 
 
-void TGO::GetBoundBox(IObject* pObject, TBoundBox& box) // FUNCTION: SHH 0x102144a0
+void TGO::GetBoundBox(IObject* pObject, TBoundBox& box) // FUNCTION: SHH 0x102144a0 // FUNCTION: SHH360 0x823169d0
 {
 	ASSERTMSG(pObject, TErrorString("You are passing a NULL object to a TGO interface function '%s'", "GetBoundBox"));
 
@@ -1239,14 +1239,14 @@ void TGO::GetBoundBox(IObject* pObject, TBoundBox& box) // FUNCTION: SHH 0x10214
 
 
 
-IObject* TGO::GetCamera() // FUNCTION: SHH 0x102145a0
+IObject* TGO::GetCamera() // FUNCTION: SHH 0x102145a0 // FUNCTION: SHH360 0x82318d10
 {
 	return (IObject*)GetCameraManager();
 }
 
 
 
-ICameraControlManager* TGO::GetCameraManager() // FUNCTION: SHH 0x102145b0
+ICameraControlManager* TGO::GetCameraManager() // FUNCTION: SHH 0x102145b0 // FUNCTION: SHH360 0x82316a78
 {
 	TStandardPersistent* p = TStandardPersistent::Get(false);
 	if (p)
@@ -1254,7 +1254,7 @@ ICameraControlManager* TGO::GetCameraManager() // FUNCTION: SHH 0x102145b0
 	return 0;
 }
 
-IObject* TGO::GetPlayer() // FUNCTION: SHH 0x102145e0
+IObject* TGO::GetPlayer() // FUNCTION: SHH 0x102145e0 // FUNCTION: SHH360 0x82316ac0
 {
 	IObject* pRet = 0;
 	if (IStandard->base.pIF->pStaticParams && !gGame->m_bNoPlayer)
@@ -1270,21 +1270,21 @@ IObject* TGO::GetPlayer() // FUNCTION: SHH 0x102145e0
 }
 
 
-ICharacter* TGO::GetPrimaryCharacter() // FUNCTION: SHH 0x10214630
+ICharacter* TGO::GetPrimaryCharacter() // FUNCTION: SHH 0x10214630 // FUNCTION: SHH360 0x82316b40
 {
 	return gGame->GetPrimaryCharacter();
 }
 
 
 
-ICharacter* TGO::GetSecondaryCharacter() // FUNCTION: SHH 0x10214640
+ICharacter* TGO::GetSecondaryCharacter() // FUNCTION: SHH 0x10214640 // FUNCTION: SHH360 0x82316b50
 {
 	return gGame->GetSecondaryCharacter();
 }
 
 
 
-void TGO::SetPlayer(ICharacter* player) // FUNCTION: SHH 0x10214650
+void TGO::SetPlayer(ICharacter* player) // FUNCTION: SHH 0x10214650 // STUB: SHH360 0x82316b60
 {
 	ICharacter* pOldPlayer = TStandardPersistent::Get(false)->pCharacter;
 
@@ -1312,7 +1312,7 @@ void TGO::SetPlayer(ICharacter* player) // FUNCTION: SHH 0x10214650
 
 
 
-IObject* TGO::GetObject(int id, bool bIncludeDisabled) // FUNCTION: SHH 0x102146e0
+IObject* TGO::GetObject(int id, bool bIncludeDisabled) // FUNCTION: SHH 0x102146e0 // STUB: SHH360 0x82316c08
 {
 
 
@@ -1331,109 +1331,109 @@ IObject* TGO::GetObject(int id, bool bIncludeDisabled) // FUNCTION: SHH 0x102146
 
 
 
-bool TGO::AIDisabled() // FUNCTION: SHH 0x10214740
+bool TGO::AIDisabled() // FUNCTION: SHH 0x10214740 // FUNCTION: SHH360 0x82316c48
 {
 	return IStandard->base.pIF->pDynamicParams->aiDisabled;
 }
 
 
-void TGO::ToggleAI() // FUNCTION: SHH 0x10214760
+void TGO::ToggleAI() // FUNCTION: SHH 0x10214760 // FUNCTION: SHH360 0x82316c60
 {
 	if (gGame)
 		gGame->ToggleAllAICharsFreeze();
 }
 
 
-int TGO::GetMaxLights() // FUNCTION: SHH 0x10214780
+int TGO::GetMaxLights() // FUNCTION: SHH 0x10214780 // FUNCTION: SHH360 0x82316c78
 {
 	return IStandard->base.pIF->pDynamicParams->maxLights;
 }
 
 
-bool TGO::GodMode() // FUNCTION: SHH 0x102147a0
+bool TGO::GodMode() // FUNCTION: SHH 0x102147a0 // FUNCTION: SHH360 0x82316c90
 {
 	return IStandard->base.pIF->pDynamicParams->godMode;
 }
 
 
-bool TGO::UseAttackRanges() // FUNCTION: SHH 0x102147c0
+bool TGO::UseAttackRanges() // FUNCTION: SHH 0x102147c0 // FUNCTION: SHH360 0x82316ca8
 {
 	return IStandard->base.pIF->pDynamicParams->useRanges;
 }
 
 
 
-void TGO::RecomputeSceneAmbient() // FUNCTION: SHH 0x102147e0
+void TGO::RecomputeSceneAmbient() // FUNCTION: SHH 0x102147e0 // FUNCTION: SHH360 0x82316cc0
 {
 
 }
 
-bool TGO::PlayCinematics() // FUNCTION: SHH 0x102147f0
+bool TGO::PlayCinematics() // FUNCTION: SHH 0x102147f0 // FUNCTION: SHH360 0x82316cc8
 {
 	return true;
 
 }
-bool TGO::ParticlesEnabled() // FUNCTION: SHH 0x10214800
+bool TGO::ParticlesEnabled() // FUNCTION: SHH 0x10214800 // FUNCTION: SHH360 0x82316cd0
 {
 	if (RunningEditor())
 		return true;
 	return IStandard->base.pIF->pDynamicParams->conRenderOptions.particles;
 }
 
-bool TGO::MPServer() // FUNCTION: SHH 0x10214830
+bool TGO::MPServer() // FUNCTION: SHH 0x10214830 // STUB: SHH360 0x82316d00
 {
 	if (RunningEditor())
 		return false;
 	return (IStandard->base.pIF->pStaticParams->multiplayerMode & MultiplayerServer) != 0;
 }
-bool TGO::MPClient() // FUNCTION: SHH 0x10214860
+bool TGO::MPClient() // FUNCTION: SHH 0x10214860 // STUB: SHH360 0x82316d30
 {
 	if (RunningEditor())
 		return false;
 	return (IStandard->base.pIF->pStaticParams->multiplayerMode & MultiplayerClient) != 0;
 }
-bool TGO::MPDedicatedClient() // FUNCTION: SHH 0x10214890
+bool TGO::MPDedicatedClient() // FUNCTION: SHH 0x10214890 // STUB: SHH360 0x82316d60
 {
 	if (RunningEditor())
 		return false;
 	return IStandard->base.pIF->pStaticParams->multiplayerMode == MultiplayerClient;
 }
-bool TGO::MPDedicatedServer() // FUNCTION: SHH 0x102148c0
+bool TGO::MPDedicatedServer() // FUNCTION: SHH 0x102148c0 // STUB: SHH360 0x82316d98
 {
 	if (RunningEditor())
 		return false;
 	return IStandard->base.pIF->pStaticParams->multiplayerMode == MultiplayerServer;
 }
-bool TGO::MPServerOrClient() // FUNCTION: SHH 0x102148f0
+bool TGO::MPServerOrClient() // FUNCTION: SHH 0x102148f0 // STUB: SHH360 0x82316dd0
 {
 	if (RunningEditor())
 		return false;
 	return MPClient() || MPServer();
 }
-bool TGO::MPServerAndClient() // FUNCTION: SHH 0x10214940
+bool TGO::MPServerAndClient() // FUNCTION: SHH 0x10214940 // STUB: SHH360 0x82316e20
 {
 	if (RunningEditor())
 		return false;
 	return MPClient() && MPServer();
 }
-bool TGO::DisableDefaultPlayerSpawn() // FUNCTION: SHH 0x10214990
+bool TGO::DisableDefaultPlayerSpawn() // FUNCTION: SHH 0x10214990 // STUB: SHH360 0x82316e70
 {
 	if (IStandard->base.pIF->pStaticParams)
 		return IStandard->base.pIF->pStaticParams->disableDefaultPlayerSpawn;
 	return false;
 }
-bool TGO::ShouldLogPackets() // FUNCTION: SHH 0x102149c0
+bool TGO::ShouldLogPackets() // FUNCTION: SHH 0x102149c0 // STUB: SHH360 0x82316e98
 {
 	if (IStandard->base.pIF->pStaticParams)
 		return IStandard->base.pIF->pStaticParams->logPackets;
 	return false;
 }
-TNetworkManager* TGO::NetworkManager() // FUNCTION: SHH 0x102149f0
+TNetworkManager* TGO::NetworkManager() // FUNCTION: SHH 0x102149f0 // FUNCTION: SHH360 0x82316ec0
 {
 	return gGame->m_pNetworkManager;
 }
 
-bool TGO::GetWorldBoundBox(TBoundBox& aWorldBound) // FUNCTION: SHH 0x10214a00
+bool TGO::GetWorldBoundBox(TBoundBox& aWorldBound) // FUNCTION: SHH 0x10214a00 // FUNCTION: SHH360 0x82316ed0
 {
 	return false;
 }
@@ -1442,7 +1442,7 @@ bool TGO::GetWorldBoundBox(TBoundBox& aWorldBound) // FUNCTION: SHH 0x10214a00
 
 
 
-bool TGO::InViewFrustum(const TVector& position, float radius) // FUNCTION: SHH 0x10214a10
+bool TGO::InViewFrustum(const TVector& position, float radius) // FUNCTION: SHH 0x10214a10 // STUB: SHH360 0x82316ed8
 {
 	if (!TRndCamera::GetCurrent()) return false;
 
@@ -1454,14 +1454,14 @@ bool TGO::InViewFrustum(const TVector& position, float radius) // FUNCTION: SHH 
 }
 
 
-bool TGO::InViewFrustum(const TBoundBox& box) // FUNCTION: SHH 0x10214ac0
+bool TGO::InViewFrustum(const TBoundBox& box) // FUNCTION: SHH 0x10214ac0 // STUB: SHH360 0x82316fa0
 {
 	if (!TRndCamera::GetCurrent()) return false;
 	return TRndCamera::GetCurrent()->GetBoxVisibility(box) != VISIBILITY_INVISIBLE;
 }
 
 
-bool TGO::InViewFrustumEntirely(const TVector& position, float radius) // FUNCTION: SHH 0x10214b00
+bool TGO::InViewFrustumEntirely(const TVector& position, float radius) // FUNCTION: SHH 0x10214b00 // STUB: SHH360 0x82317030
 {
 	if (!TRndCamera::GetCurrent()) return false;
 
@@ -1473,7 +1473,7 @@ bool TGO::InViewFrustumEntirely(const TVector& position, float radius) // FUNCTI
 }
 
 
-bool TGO::WorldToScreen(TVector2& screen, const TVector& world, const bool ignoreFrustrum) // FUNCTION: SHH 0x10214bb0
+bool TGO::WorldToScreen(TVector2& screen, const TVector& world, const bool ignoreFrustrum) // FUNCTION: SHH 0x10214bb0 // FUNCTION: SHH360 0x823170f8
 {
 	if (!TRndCamera::GetCurrent()) return false;
 	ASSERT(TRndCamera::GetCurrent());
@@ -1482,7 +1482,7 @@ bool TGO::WorldToScreen(TVector2& screen, const TVector& world, const bool ignor
 }
 
 
-bool TGO::ScreenToWorld(TVector& world, const TVector2& screen, const bool clipNearDepth, const float depth) // FUNCTION: SHH 0x10214c20
+bool TGO::ScreenToWorld(TVector& world, const TVector2& screen, const bool clipNearDepth, const float depth) // FUNCTION: SHH 0x10214c20 // FUNCTION: SHH360 0x82317128
 {
 	if (!TRndCamera::GetCurrent()) return false;
 	ASSERT(TRndCamera::GetCurrent());
@@ -1497,7 +1497,7 @@ bool TGO::ScreenToWorld(TVector& world, const TVector2& screen, const bool clipN
 
 
 
-bool TGO::Cine_IsCutsceneRunning() // FUNCTION: SHH 0x10214c90
+bool TGO::Cine_IsCutsceneRunning() // FUNCTION: SHH 0x10214c90 // STUB: SHH360 0x82317180
 {
 	bool bLetterBox = false;
 	ILetterBox* pLetterbox = static_cast<ILetterBox*>(ILetterBox::GetSingleton());
@@ -1513,14 +1513,14 @@ bool TGO::Cine_IsCutsceneRunning() // FUNCTION: SHH 0x10214c90
 
 
 
-void TGO::Cine_UserCutSceneRunning_Lock() // FUNCTION: SHH 0x10214d20
+void TGO::Cine_UserCutSceneRunning_Lock() // FUNCTION: SHH 0x10214d20 // FUNCTION: SHH360 0x82317228
 {
 	s_userCineIsRunningLock++;
 }
 
 
 
-void TGO::Cine_UserCutSceneRunning_UnLock() // FUNCTION: SHH 0x10214d40
+void TGO::Cine_UserCutSceneRunning_UnLock() // FUNCTION: SHH 0x10214d40 // FUNCTION: SHH360 0x82317240
 {
 	if (--s_userCineIsRunningLock < 0)
 		Warning(WARNING_Programming, "TGO::Cine_UserCutSceneRunning_UnLock() called more than TGO::Cine_UserCutSceneRunning_Lock()");
@@ -1529,28 +1529,28 @@ void TGO::Cine_UserCutSceneRunning_UnLock() // FUNCTION: SHH 0x10214d40
 
 
 
-bool TGO::Cine_IsCutsceneSkipping() // FUNCTION: SHH 0x10214de0
+bool TGO::Cine_IsCutsceneSkipping() // FUNCTION: SHH 0x10214de0 // FUNCTION: SHH360 0x823172d8
 {
 	return ICutscene::IsCurrentSkipping();
 }
 
 
 
-bool TGO::Cine_IsCutsceneFastForwarding() // FUNCTION: SHH 0x10214df0
+bool TGO::Cine_IsCutsceneFastForwarding() // FUNCTION: SHH 0x10214df0 // FUNCTION: SHH360 0x823172e0
 {
 	return ICutscene::IsCurrentFastForwarding();
 }
 
 
 
-bool TGO::Cine_WasLastCutsceneSkipped() // FUNCTION: SHH 0x10214e00
+bool TGO::Cine_WasLastCutsceneSkipped() // FUNCTION: SHH 0x10214e00 // FUNCTION: SHH360 0x823172e8
 {
 	return ICutscene::WasLastCutsceneSkipped();
 }
 
 
 
-bool TGO::Cine_GetStreamingStatus(TStreamCinematicStatus* pOutputData) // FUNCTION: SHH 0x10214e10
+bool TGO::Cine_GetStreamingStatus(TStreamCinematicStatus* pOutputData) // FUNCTION: SHH 0x10214e10 // STUB: SHH360 0x8231e3a8
 {
 	if (!IStreamedCinematicManager::IsStreamingCinePlaying())
 		return false;
@@ -1573,14 +1573,14 @@ bool TGO::Cine_GetStreamingStatus(TStreamCinematicStatus* pOutputData) // FUNCTI
 }
 
 
-void TGO::Cine_SetStreamTime(float t) // FUNCTION: SHH 0x10214f30
+void TGO::Cine_SetStreamTime(float t) // FUNCTION: SHH 0x10214f30 // FUNCTION: SHH360 0x823172f8
 {
 	s_streamCinematicTime = t;
 }
 
 
 
-void TGO::DumpTimerHierarchy() // FUNCTION: SHH 0x10214f50
+void TGO::DumpTimerHierarchy() // FUNCTION: SHH 0x10214f50 // FUNCTION: SHH360 0x82317308
 {
 
 	TConsoleDebugDisplayTimer::s_bLogNextFrame = true;
@@ -1589,21 +1589,21 @@ void TGO::DumpTimerHierarchy() // FUNCTION: SHH 0x10214f50
 
 
 
-bool TGO::WasRenderedThisFrame(IObject* pObject) // FUNCTION: SHH 0x10214f60
+bool TGO::WasRenderedThisFrame(IObject* pObject) // FUNCTION: SHH 0x10214f60 // FUNCTION: SHH360 0x82317318
 {
 
 	return false;
 }
 
 
-bool TGO::WasRenderedLastFrame(IObject* pObject) // FUNCTION: SHH 0x10214f70
+bool TGO::WasRenderedLastFrame(IObject* pObject) // FUNCTION: SHH 0x10214f70 // FUNCTION: SHH360 0x82317320
 {
 
 	return false;
 }
 
 
-bool TGO::ConsideredOnscreen(IObject* pObject) // FUNCTION: SHH 0x10214f80
+bool TGO::ConsideredOnscreen(IObject* pObject) // FUNCTION: SHH 0x10214f80 // FUNCTION: SHH360 0x82317328
 {
 
 	return false;
@@ -1618,7 +1618,7 @@ bool TGO::ConsideredOnscreen(IObject* pObject) // FUNCTION: SHH 0x10214f80
 
 
 
-void TGO::OverrideFreezeState(bool bPauseGame, bool bPauseSound, bool bPauseDialog, bool bPauseMusic) // FUNCTION: SHH 0x10214f90
+void TGO::OverrideFreezeState(bool bPauseGame, bool bPauseSound, bool bPauseDialog, bool bPauseMusic) // FUNCTION: SHH 0x10214f90 // FUNCTION: SHH360 0x8231e480
 {
 	s_saveStates.Add(SaveState(gGame->m_bFrozen, gGame->m_bSoundFrozen, gGame->m_bDialogFrozen, gGame->m_bMusicFrozen));
 	FreezeGame(bPauseGame, bPauseSound, bPauseDialog, bPauseMusic);
@@ -1628,7 +1628,7 @@ void TGO::OverrideFreezeState(bool bPauseGame, bool bPauseSound, bool bPauseDial
 
 
 
-void TGO::ResumeFreezeState() // FUNCTION: SHH 0x10215010
+void TGO::ResumeFreezeState() // FUNCTION: SHH 0x10215010 // FUNCTION: SHH360 0x8231e4f0
 {
 	if (s_saveStates.Length())
 	{
@@ -1641,7 +1641,7 @@ void TGO::ResumeFreezeState() // FUNCTION: SHH 0x10215010
 
 
 
-void TGO::FreezeGame(bool bPauseGame, bool bPauseSound, bool bPauseDialog, bool bPauseMusic) // FUNCTION: SHH 0x102150a0
+void TGO::FreezeGame(bool bPauseGame, bool bPauseSound, bool bPauseDialog, bool bPauseMusic) // FUNCTION: SHH 0x102150a0 // STUB: SHH360 0x8231c2a8
 {
 	if (!gGame)
 		return;
@@ -1704,44 +1704,44 @@ void TGO::FreezeGame(bool bPauseGame, bool bPauseSound, bool bPauseDialog, bool 
 
 
 
-bool TGO::IsGameFrozen() // FUNCTION: SHH 0x102152c0
+bool TGO::IsGameFrozen() // FUNCTION: SHH 0x102152c0 // FUNCTION: SHH360 0x82317330
 {
 	return gGame->m_bFrozen || gGame->m_pManagerTime->inTimeFreezeMode;
 }
 
 
-bool TGO::IsSoundFrozen() // FUNCTION: SHH 0x10215300
+bool TGO::IsSoundFrozen() // FUNCTION: SHH 0x10215300 // FUNCTION: SHH360 0x82317368
 {
 	return gGame->m_bSoundFrozen;
 }
 
 
-bool TGO::IsMusicFrozen() // FUNCTION: SHH 0x10215310
+bool TGO::IsMusicFrozen() // FUNCTION: SHH 0x10215310 // FUNCTION: SHH360 0x82317378
 {
 	return gGame->m_bMusicFrozen;
 }
 
 
-bool TGO::IsFrozenTimeStepped() // FUNCTION: SHH 0x10215320
+bool TGO::IsFrozenTimeStepped() // FUNCTION: SHH 0x10215320 // FUNCTION: SHH360 0x82317388
 {
 	return IsGameFrozen() && gGame->m_pManagerTime->IsDebugTimeStepped();
 }
 
 
-void TGO::EnableHUD(bool enabled) // FUNCTION: SHH 0x10215370
+void TGO::EnableHUD(bool enabled) // FUNCTION: SHH 0x10215370 // FUNCTION: SHH360 0x823173e0
 {
 	s_hudEnabled = enabled;
 }
 
 
-bool TGO::IsHUDEnabled() // FUNCTION: SHH 0x10215380
+bool TGO::IsHUDEnabled() // FUNCTION: SHH 0x10215380 // FUNCTION: SHH360 0x823173f0
 {
 	return s_hudEnabled;
 }
 
 
 
-bool TGO::SetRelativeObjectTickOrder(IObject* pTickFirst, IObject* pTickAfter) // FUNCTION: SHH 0x10215390
+bool TGO::SetRelativeObjectTickOrder(IObject* pTickFirst, IObject* pTickAfter) // FUNCTION: SHH 0x10215390 // FUNCTION: SHH360 0x82317400
 {
 	if (!pTickFirst || !pTickAfter || pTickFirst == pTickAfter || pTickFirst->managerSortOrder != pTickAfter->managerSortOrder)
 		return false;
@@ -1752,7 +1752,7 @@ bool TGO::SetRelativeObjectTickOrder(IObject* pTickFirst, IObject* pTickAfter) /
 
 
 
-void TGO::ResetCamera(float resetTime) // FUNCTION: SHH 0x102153e0 // Awaiting byte verification through the compile junction.
+void TGO::ResetCamera(float resetTime) // FUNCTION: SHH 0x102153e0 // Awaiting byte verification through the compile junction. // FUNCTION: SHH360 0x8231a838
 {
 	Interface_MasterCamera()->Reset(resetTime);
 }
@@ -1772,7 +1772,7 @@ void TGO::ResetCamera(float resetTime) // FUNCTION: SHH 0x102153e0 // Awaiting b
 
 
 
-bool TGO::TestCollision_LineTrace(physics::tests::TWorldTraceOutput& output, const TVector& p1, const TVector& p2, float radius, unsigned int physicsClass, IObject** pHitObject, TArray<IObject*>* pdpIgnore) // FUNCTION: SHH 0x10215400
+bool TGO::TestCollision_LineTrace(physics::tests::TWorldTraceOutput& output, const TVector& p1, const TVector& p2, float radius, unsigned int physicsClass, IObject** pHitObject, TArray<IObject*>* pdpIgnore) // FUNCTION: SHH 0x10215400 // STUB: SHH360 0x82317448
 {
 	ASSERTMSG((p1).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (p1).x, (p1).y, (p1).z, __LINE__, __FILE__));
 	ASSERTMSG((p2).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (p2).x, (p2).y, (p2).z, __LINE__, __FILE__));
@@ -1794,7 +1794,7 @@ bool TGO::TestCollision_LineTrace(physics::tests::TWorldTraceOutput& output, con
 
 
 
-bool TGO::ProjectileLineTrace(TArray<physics::tests::TWorldTraceOutput>& dOutputs, const TVector& p1, const TVector& p2, float radius, unsigned int physicsClass, TArray<IObject*>* pdpObjectsHits, TArray<IObject*>* pdpIgnore) // FUNCTION: SHH 0x10215600
+bool TGO::ProjectileLineTrace(TArray<physics::tests::TWorldTraceOutput>& dOutputs, const TVector& p1, const TVector& p2, float radius, unsigned int physicsClass, TArray<IObject*>* pdpObjectsHits, TArray<IObject*>* pdpIgnore) // FUNCTION: SHH 0x10215600 // STUB: SHH360 0x8231c4f8
 {
 	ASSERTMSG((p1).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (p1).x, (p1).y, (p1).z, __LINE__, __FILE__));
 	ASSERTMSG((p2).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (p2).x, (p2).y, (p2).z, __LINE__, __FILE__));
@@ -1824,7 +1824,7 @@ bool TGO::ProjectileLineTrace(TArray<physics::tests::TWorldTraceOutput>& dOutput
 
 
 
-bool TGO::TestCollision_LineTrace(TCollision& coll, const TVector& p1, const TVector& p2, float radius, unsigned int physicsClass, IObject** pHitObject, TArray<IObject*>* pdpIgnore) // FUNCTION: SHH 0x10215840
+bool TGO::TestCollision_LineTrace(TCollision& coll, const TVector& p1, const TVector& p2, float radius, unsigned int physicsClass, IObject** pHitObject, TArray<IObject*>* pdpIgnore) // FUNCTION: SHH 0x10215840 // STUB: SHH360 0x82318d58
 {
 	ASSERTMSG((p1).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (p1).x, (p1).y, (p1).z, __LINE__, __FILE__));
 	ASSERTMSG((p2).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (p2).x, (p2).y, (p2).z, __LINE__, __FILE__));
@@ -1855,7 +1855,7 @@ bool TGO::TestCollision_LineTrace(TCollision& coll, const TVector& p1, const TVe
 
 
 
-bool TGO::TestCollision_LineTrace(IObject* pTestAgainst, physics::tests::TWorldTraceOutput& output, const TVector& p1, const TVector& p2, float radius, unsigned int nPhysicsClassesToTestFor, bool bCollideIfGhosted) // FUNCTION: SHH 0x10215aa0
+bool TGO::TestCollision_LineTrace(IObject* pTestAgainst, physics::tests::TWorldTraceOutput& output, const TVector& p1, const TVector& p2, float radius, unsigned int nPhysicsClassesToTestFor, bool bCollideIfGhosted) // FUNCTION: SHH 0x10215aa0 // STUB: SHH360 0x82317658
 {
 	ASSERTMSG((p1).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (p1).x, (p1).y, (p1).z, __LINE__, __FILE__));
 	ASSERTMSG((p2).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (p2).x, (p2).y, (p2).z, __LINE__, __FILE__));
@@ -1872,7 +1872,7 @@ bool TGO::TestCollision_LineTrace(IObject* pTestAgainst, physics::tests::TWorldT
 
 
 
-bool TGO::TestCollision_LineTrace(IObject* pTestAgainst, TCollision& coll, const TVector& p1, const TVector& p2, float radius, unsigned int nPhysicsClassesToTestFor, bool bCollideIfGhosted) // FUNCTION: SHH 0x10215c80
+bool TGO::TestCollision_LineTrace(IObject* pTestAgainst, TCollision& coll, const TVector& p1, const TVector& p2, float radius, unsigned int nPhysicsClassesToTestFor, bool bCollideIfGhosted) // FUNCTION: SHH 0x10215c80 // STUB: SHH360 0x82318fd8
 {
 	ASSERTMSG((p1).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (p1).x, (p1).y, (p1).z, __LINE__, __FILE__));
 	ASSERTMSG((p2).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (p2).x, (p2).y, (p2).z, __LINE__, __FILE__));
@@ -1894,7 +1894,7 @@ bool TGO::TestCollision_LineTrace(IObject* pTestAgainst, TCollision& coll, const
 
 
 
-bool TGO::TestCollision_CylinderTrace(TCollision& coll, const TVector& p1, const TVector& p2, float radius, float height, unsigned int physicsClass, IObject** pHitObject, TArray<IObject*>* pdpIgnore) // FUNCTION: SHH 0x10215ed0
+bool TGO::TestCollision_CylinderTrace(TCollision& coll, const TVector& p1, const TVector& p2, float radius, float height, unsigned int physicsClass, IObject** pHitObject, TArray<IObject*>* pdpIgnore) // FUNCTION: SHH 0x10215ed0 // STUB: SHH360 0x82319248
 {
 	ASSERTMSG((p2 - p1).Length() < 100000.0f, TErrorString("TestCollision_CylinderTrace distance exceeds 100,000 inches.  Movement from (%.2f %.2f %.2f) to (%.2f %.2f %.2f)", p1.x, p1.y, p1.z, p2.x, p2.y, p2.z));
 
@@ -1914,14 +1914,14 @@ bool TGO::TestCollision_CylinderTrace(TCollision& coll, const TVector& p1, const
 
 
 
-IObject* TGO::GetObjectByName(const TIDString& name) // FUNCTION: SHH 0x10216290
+IObject* TGO::GetObjectByName(const TIDString& name) // FUNCTION: SHH 0x10216290 // STUB: SHH360 0x8231a870
 {
 	TArray<IObject*>& dObjects = gGame->m_pManagerObject->QueryObjects();
 	for (int i = 0, n = dObjects.Length(); i != n; ++i)
 		if (dObjects[i]->m_instanceName == name)
 			return dObjects.At(i);
 	return 0;
-}void TGO::GetObjectsByName(TArray<IObject *> dpObjects, const TArray<TIDString>& names) // FUNCTION: SHH 0x10216310
+}void TGO::GetObjectsByName(TArray<IObject *> dpObjects, const TArray<TIDString>& names) // FUNCTION: SHH 0x10216310 // STUB: SHH360 0x8231edd0
 {
 	TArray<IObject *> dpAll;
 	List_GetAllObjects(dpAll);
@@ -1949,7 +1949,7 @@ IObject* TGO::GetObjectByName(const TIDString& name) // FUNCTION: SHH 0x10216290
 
 
 
-IObject* TGO::Hier_GetParent(IObject* pObject) // FUNCTION: SHH 0x102164f0
+IObject* TGO::Hier_GetParent(IObject* pObject) // FUNCTION: SHH 0x102164f0 // FUNCTION: SHH360 0x8231a9c8
 {
 	ASSERTMSG(pObject, TErrorString("You are passing a NULL object to a TGO interface function '%s'", "Hier_GetParent"));
 	return pObject->Hier_GetParent();
@@ -1957,7 +1957,7 @@ IObject* TGO::Hier_GetParent(IObject* pObject) // FUNCTION: SHH 0x102164f0
 
 
 
-bool TGO::Hier_SetParent(IObject* pParent, IObject* pChild) // FUNCTION: SHH 0x102165a0
+bool TGO::Hier_SetParent(IObject* pParent, IObject* pChild) // FUNCTION: SHH 0x102165a0 // FUNCTION: SHH360 0x8231e570
 {
 	ASSERTMSG(pChild, "Invalid child pointer!");
 	ASSERT(pParent != pChild);
@@ -2046,7 +2046,7 @@ bool TGO::Hier_SetParent(IObject* pParent, IObject* pChild) // FUNCTION: SHH 0x1
 
 
 
-void TGO::Hier_FreeChildren(IObject* pObject) // FUNCTION: SHH 0x10216ce0
+void TGO::Hier_FreeChildren(IObject* pObject) // FUNCTION: SHH 0x10216ce0 // FUNCTION: SHH360 0x8231e968
 {
 
 
@@ -2063,7 +2063,7 @@ void TGO::Hier_FreeChildren(IObject* pObject) // FUNCTION: SHH 0x10216ce0
 }
 
 
-bool TGO::Hier_IsChildOf(IObject* pParent, IObject* pChild) // FUNCTION: SHH 0x10216d70
+bool TGO::Hier_IsChildOf(IObject* pParent, IObject* pChild) // FUNCTION: SHH 0x10216d70 // FUNCTION: SHH360 0x8231aa50
 {
 	return pParent->Hier_GetChildren().Contains(pChild);
 }
@@ -2076,7 +2076,7 @@ bool TGO::Hier_IsChildOf(IObject* pParent, IObject* pChild) // FUNCTION: SHH 0x1
 
 
 
-void TGO::MoveRelative(IObject* pObject, float dynamicsTime, const TVector& worldDelta, const TRotation* pExtraRotation, bool checkForCollisions) // FUNCTION: SHH 0x10216df0
+void TGO::MoveRelative(IObject* pObject, float dynamicsTime, const TVector& worldDelta, const TRotation* pExtraRotation, bool checkForCollisions) // FUNCTION: SHH 0x10216df0 // STUB: SHH360 0x8231c758
 {
 
 
@@ -2184,7 +2184,7 @@ void TGO::MoveRelative(IObject* pObject, float dynamicsTime, const TVector& worl
 	}
 }
 
-void TGO::MoveRotate(IObject* pObject, const TRotation& rotation) // FUNCTION: SHH 0x10217800
+void TGO::MoveRotate(IObject* pObject, const TRotation& rotation) // FUNCTION: SHH 0x10217800 // FUNCTION: SHH360 0x8231cdb0
 {
 	ASSERTMSG(pObject, TErrorString("You are passing a NULL object to a TGO interface function '%s'", "MoveRotate"));
 
@@ -2192,7 +2192,7 @@ void TGO::MoveRotate(IObject* pObject, const TRotation& rotation) // FUNCTION: S
 }
 
 
-void TGO::MoveRotatePan(IObject* pObject, float angle) // FUNCTION: SHH 0x102178f0
+void TGO::MoveRotatePan(IObject* pObject, float angle) // FUNCTION: SHH 0x102178f0 // FUNCTION: SHH360 0x8231ce40
 {
 	ASSERTMSG(pObject, TErrorString("You are passing a NULL object to a TGO interface function '%s'", "MoveRotatePan"));
 	MoveRotate(pObject, TRotation(TVector(0.0f, 1.0f, 0.0f), angle));
@@ -2200,7 +2200,7 @@ void TGO::MoveRotatePan(IObject* pObject, float angle) // FUNCTION: SHH 0x102178
 
 
 
-void TGO::MoveTo(IObject* pObject, float dynamicsTime, const TMatrix4& matrix, bool checkForCollisions) // FUNCTION: SHH 0x10217a00
+void TGO::MoveTo(IObject* pObject, float dynamicsTime, const TMatrix4& matrix, bool checkForCollisions) // FUNCTION: SHH 0x10217a00 // FUNCTION: SHH360 0x8231cf10
 {
 	TRotation rotation;
 	TVector vDelta;
@@ -2210,7 +2210,7 @@ void TGO::MoveTo(IObject* pObject, float dynamicsTime, const TMatrix4& matrix, b
 }
 
 
-void TGO::MoveTo(IObject* pObject, float dynamicsTime, const TVector& worldPos, const TRotation& rotation, bool checkForCollisions) // FUNCTION: SHH 0x10217a90
+void TGO::MoveTo(IObject* pObject, float dynamicsTime, const TVector& worldPos, const TRotation& rotation, bool checkForCollisions) // FUNCTION: SHH 0x10217a90 // FUNCTION: SHH360 0x8231cf90
 {
 	const TMatrix4& oldMatrix = pObject->Mtx_GetWorld();
 
@@ -2232,7 +2232,7 @@ void TGO::MoveTo(IObject* pObject, float dynamicsTime, const TVector& worldPos, 
 
 
 
-bool TGO::RenderEnabled(IObject* pObject) // FUNCTION: SHH 0x10217bd0
+bool TGO::RenderEnabled(IObject* pObject) // FUNCTION: SHH 0x10217bd0 // FUNCTION: SHH360 0x82317840
 {
 	if (pObject->Disabled() || pObject->m_waitingForDeletion)
 		return false;
@@ -2299,7 +2299,7 @@ bool TGO::RenderEnabled(IObject* pObject) // FUNCTION: SHH 0x10217bd0
 
 
 
-bool TGO::RenderHUDEnabled() // FUNCTION: SHH 0x10217da0 // Awaiting byte verification through the compile junction.
+bool TGO::RenderHUDEnabled() // FUNCTION: SHH 0x10217da0 // Awaiting byte verification through the compile junction. // FUNCTION: SHH360 0x823179a0
 {
 	return IStandard->base.pIF->pDynamicParams->drawHUD != 0.0
 		&& s_hudEnabled
@@ -2311,7 +2311,7 @@ bool TGO::RenderHUDEnabled() // FUNCTION: SHH 0x10217da0 // Awaiting byte verifi
 
 
 
-void TGO::List_SortByDistance(TArray<IObject*>& dList, const TVector& location) // FUNCTION: SHH 0x10217e00
+void TGO::List_SortByDistance(TArray<IObject*>& dList, const TVector& location) // FUNCTION: SHH 0x10217e00 // FUNCTION: SHH360 0x8231d090
 {
 	TArray<float> dDist;
 	for (int i = 0; i < dList.Length(); ++i)
@@ -2341,7 +2341,7 @@ void TGO::List_SortByDistance(TArray<IObject*>& dList, const TVector& location) 
 
 
 
-void TGO::List_GetNearObject(TArray<IInstancePtr<IObject> >& dList, const TProximity& proximity, TScriptDef* pScriptDef, bool includeChildren, unsigned int requiredManagerFlags, bool bIncludeGhosted) // FUNCTION: SHH 0x102180f0
+void TGO::List_GetNearObject(TArray<IInstancePtr<IObject> >& dList, const TProximity& proximity, TScriptDef* pScriptDef, bool includeChildren, unsigned int requiredManagerFlags, bool bIncludeGhosted) // FUNCTION: SHH 0x102180f0 // FUNCTION: SHH360 0x8231ea28
 {
 	s_dDummyList.Clear();
 	IObject::Object_QueryList(s_dDummyList, pScriptDef, includeChildren);
@@ -2384,7 +2384,7 @@ void TGO::List_GetNearObject(TArray<IInstancePtr<IObject> >& dList, const TProxi
 
 
 
-void TGO::List_GetNearObject(TArray<IObject*>& dList, const TProximity& proximity, TScriptDef* pScriptDef, bool includeChildren, unsigned int requiredManagerFlags, bool bIncludeGhosted) // FUNCTION: SHH 0x10218350
+void TGO::List_GetNearObject(TArray<IObject*>& dList, const TProximity& proximity, TScriptDef* pScriptDef, bool includeChildren, unsigned int requiredManagerFlags, bool bIncludeGhosted) // FUNCTION: SHH 0x10218350 // FUNCTION: SHH360 0x8231d5a0
 {
 	s_dDummyList.Clear();
 	IObject::Object_QueryList(s_dDummyList, pScriptDef, includeChildren);
@@ -2412,7 +2412,7 @@ void TGO::List_GetNearObject(TArray<IObject*>& dList, const TProximity& proximit
 	}
 }
 
-void TGO::List_GetNearObject(TArray<IObject*>& dList, const TProximity& proximity, unsigned int managerFlag) // FUNCTION: SHH 0x102184d0
+void TGO::List_GetNearObject(TArray<IObject*>& dList, const TProximity& proximity, unsigned int managerFlag) // FUNCTION: SHH 0x102184d0 // FUNCTION: SHH360 0x8231d710
 {
 	IObject* const* pIter;
 	const TArray<IObject*>& dGroup = gGame->m_pManagerObject->QueryGroup(managerFlag);
@@ -2466,7 +2466,7 @@ void TGO::List_GetNearObject(TArray<IObject*>& dList, const TProximity& proximit
 
 
 
-void TGO::List_GetTypeNames(TArray<TString>& dName, TTypeInfoPrim runTimeId, bool includeSlayerOnlyInstances) // FUNCTION: SHH 0x10218630
+void TGO::List_GetTypeNames(TArray<TString>& dName, TTypeInfoPrim runTimeId, bool includeSlayerOnlyInstances) // FUNCTION: SHH 0x10218630 // STUB: SHH360 0x8231ebd0
 {
 	TScriptDef* pDef = TInstanceManager::FindScriptDef(runTimeId);
 	if (!pDef)
@@ -2488,7 +2488,7 @@ void TGO::List_GetTypeNames(TArray<TString>& dName, TTypeInfoPrim runTimeId, boo
 }
 
 
-void TGO::List_GetTypeNames(TArray<const char*>& dName, TTypeInfoPrim runTimeId, bool includeSlayerOnlyInstances) // FUNCTION: SHH 0x10218760
+void TGO::List_GetTypeNames(TArray<const char*>& dName, TTypeInfoPrim runTimeId, bool includeSlayerOnlyInstances) // FUNCTION: SHH 0x10218760 // STUB: SHH360 0x8231d8b8
 {
 	TScriptDef* pDef = TInstanceManager::FindScriptDef(runTimeId);
 	if (!pDef)
@@ -2509,7 +2509,7 @@ void TGO::List_GetTypeNames(TArray<const char*>& dName, TTypeInfoPrim runTimeId,
 	}
 }
 
-void TGO::List_GetAllObjects(TArray<IObject *>& dOutput) // FUNCTION: SHH 0x10218870
+void TGO::List_GetAllObjects(TArray<IObject *>& dOutput) // FUNCTION: SHH 0x10218870 // FUNCTION: SHH360 0x8231ed48
 {
 	dOutput.Add(gGame->m_pManagerObject->QueryObjects());
 }
@@ -2517,7 +2517,7 @@ void TGO::List_GetAllObjects(TArray<IObject *>& dOutput) // FUNCTION: SHH 0x1021
 
 
 
-void TGO::List_DeleteAllObjects(const char* pName) // FUNCTION: SHH 0x10218890
+void TGO::List_DeleteAllObjects(const char* pName) // FUNCTION: SHH 0x10218890 // STUB: SHH360 0x82317a10
 {
 	TScriptDef* pDef = TInstanceManager::FindScriptDef(pName);
 
@@ -2533,14 +2533,14 @@ void TGO::List_DeleteAllObjects(const char* pName) // FUNCTION: SHH 0x10218890
 
 
 
-void TGO::UpdateTouchList(IObject* pObject) // FUNCTION: SHH 0x102188b0
+void TGO::UpdateTouchList(IObject* pObject) // FUNCTION: SHH 0x102188b0 // FUNCTION: SHH360 0x82317a78
 {
 	ASSERTMSG(pObject, TErrorString("You are passing a NULL object to a TGO interface function '%s'", "UpdateTouchList"));
 
 }
 
 
-TTypeInfoPrim TGO::TypeIdFromString(const char* string) // FUNCTION: SHH 0x10218950
+TTypeInfoPrim TGO::TypeIdFromString(const char* string) // FUNCTION: SHH 0x10218950 // FUNCTION: SHH360 0x82317ae8
 {
 	TScriptDef* pDef = TInstanceManager::FindScriptDef(string);
 	if (!pDef)
@@ -2640,7 +2640,7 @@ TTypeInfoPrim TGO::TypeIdFromString(const char* string) // FUNCTION: SHH 0x10218
 
 
 
-void TGO::MakeNoise(IObject* pNoiseMaker, const TVector& location, const float volume, EAIStimulusType eStimType, unsigned int nDetectionFlags) // FUNCTION: SHH 0x102189c0
+void TGO::MakeNoise(IObject* pNoiseMaker, const TVector& location, const float volume, EAIStimulusType eStimType, unsigned int nDetectionFlags) // FUNCTION: SHH 0x102189c0 // FUNCTION: SHH360 0x82319568
 {
 	if (IStandard->base.pIF->pDynamicParams->noMakeNoise)
 		return;
@@ -2676,13 +2676,13 @@ void TGO::MakeNoise(IObject* pNoiseMaker, const TVector& location, const float v
 
 
 
-void TGO::SetEditorInterface(TGO_Editor* pInterface) // FUNCTION: SHH 0x10218b50
+void TGO::SetEditorInterface(TGO_Editor* pInterface) // FUNCTION: SHH 0x10218b50 // FUNCTION: SHH360 0x82317b68
 {
 	s_pEditor = pInterface;
 }
 
 
-TGO_Editor* TGO::GetEditorInterface() // FUNCTION: SHH 0x10218b60
+TGO_Editor* TGO::GetEditorInterface() // FUNCTION: SHH 0x10218b60 // FUNCTION: SHH360 0x82317b78
 {
 	return s_pEditor;
 }
@@ -2692,7 +2692,7 @@ TGO_Editor* TGO::GetEditorInterface() // FUNCTION: SHH 0x10218b60
 
 
 
-unsigned int TGO::AddNewTriggerEvent(const TTriggerInfo& aInfo) // FUNCTION: SHH 0x10218b70
+unsigned int TGO::AddNewTriggerEvent(const TTriggerInfo& aInfo) // FUNCTION: SHH 0x10218b70 // FUNCTION: SHH360 0x82317b88
 {
 	if (IStandard->base.pIF->pStaticParams)
 		return TConsoleDebugDisplayTrigger::AddNewTriggerEvent(aInfo);
@@ -2745,7 +2745,7 @@ float TGO::GetControl(unsigned char com, unsigned char is) // FUNCTION: SHH 0x10
 
 
 
-void TGO::SceneShutdown() // FUNCTION: SHH 0x10218c70
+void TGO::SceneShutdown() // FUNCTION: SHH 0x10218c70 // FUNCTION: SHH360 0x82317cb0
 {
 
 
@@ -2756,7 +2756,7 @@ void TGO::SceneShutdown() // FUNCTION: SHH 0x10218c70
 
 
 
-void TGO::PostRender() // FUNCTION: SHH 0x10218c80
+void TGO::PostRender() // FUNCTION: SHH 0x10218c80 // STUB: SHH360 0x8231f158
 {
 	bool bDebugRender = false;
 	int countLine = (reinterpret_cast<unsigned char*>(&IStandard->base.pIF->pDynamicParams->drawDebug.dummyAlwaysLast) - reinterpret_cast<unsigned char*>(&IStandard->base.pIF->pDynamicParams->drawDebug)) + 1;
@@ -2809,12 +2809,12 @@ void TGO::PostRender() // FUNCTION: SHH 0x10218c80
 
 
 
-void TGO::RenderCollisionInfo() // FUNCTION: SHH 0x10218f50
+void TGO::RenderCollisionInfo() // FUNCTION: SHH 0x10218f50 // FUNCTION: SHH360 0x82317cc0
 {
 }
 
 
-void TGO::RenderAwakeCharacters() // FUNCTION: SHH 0x10218f60
+void TGO::RenderAwakeCharacters() // FUNCTION: SHH 0x10218f60 // FUNCTION: SHH360 0x8231da28
 {
 	TArray<ICharacter*> dCharacter;
 	List_GetNearObject(reinterpret_cast<TArray<IObject*>&>(dCharacter), TProximity(), ICharacter::GetClassScriptDef(), true, 0xFFFFFFFF, false);
@@ -2857,14 +2857,14 @@ void TGO::RenderAwakeCharacters() // FUNCTION: SHH 0x10218f60
 
 
 
-THash<IObject *>* TGO::HashedInstances() // FUNCTION: SHH 0x10219410
+THash<IObject *>* TGO::HashedInstances() // FUNCTION: SHH 0x10219410 // FUNCTION: SHH360 0x82317cc8
 {
 	if (gGame->m_pManagerObject)
 		return gGame->m_pManagerObject->HashedInstances();
 	return 0;
 }
 
-void TGO::AppendLanguageString(TString& strFile) // FUNCTION: SHH 0x10219440
+void TGO::AppendLanguageString(TString& strFile) // FUNCTION: SHH 0x10219440 // FUNCTION: SHH360 0x82317cf0
 {
 	if (IStandard->base.pIF)
 		strFile.Append(IStandard->base.pIF->pLanguageString);
@@ -2877,7 +2877,7 @@ void TGO::AppendLanguageString(TString& strFile) // FUNCTION: SHH 0x10219440
 
 
 
-bool TGO::ParseXMLFile(const TFileName& xmlFileName, TSaxXMLHandlerInterface* pParseHandler) // FUNCTION: SHH 0x102194b0
+bool TGO::ParseXMLFile(const TFileName& xmlFileName, TSaxXMLHandlerInterface* pParseHandler) // FUNCTION: SHH 0x102194b0 // FUNCTION: SHH360 0x82317d50
 {
 	TTextReaderParams textReaderParams("", "", "", "#");
 	textReaderParams.bLeaveNewLinesInBuffer = true;
@@ -2905,33 +2905,33 @@ bool TGO::ParseXMLFile(const TFileName& xmlFileName, TSaxXMLHandlerInterface* pP
 
 
 
-// FUNCTION: SHH 0x1021c9f0 ?Add@?$TArray@PAUTString@@@@QAEHABQAUTString@@@Z
-// FUNCTION: SHH 0x1021cb50 ??0?$TArray@PAUIObject@@@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x1021cc20 ?Pop@?$TArray@M@@QAEMXZ
-// FUNCTION: SHH 0x1021cd10 ?Add@?$TArray@USaveState@@@@QAEHABUSaveState@@@Z
+// FUNCTION: SHH 0x1021c9f0 ?Add@?$TArray@PAUTString@@@@QAEHABQAUTString@@@Z // FUNCTION: SHH360 0x8231bd20
+// FUNCTION: SHH 0x1021cb50 ??0?$TArray@PAUIObject@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8231ed60
+// FUNCTION: SHH 0x1021cc20 ?Pop@?$TArray@M@@QAEMXZ // FUNCTION: SHH360 0x8231b428
+// FUNCTION: SHH 0x1021cd10 ?Add@?$TArray@USaveState@@@@QAEHABUSaveState@@@Z // FUNCTION: SHH360 0x8231df58
 // FUNCTION: SHH 0x1021ce60 ??0?$TArray@PAUTScriptDef@@@@QAE@XZ
-// FUNCTION: SHH 0x1021cee0 ?Pop@?$TArray@PAUTScriptDef@@@@QAEPAUTScriptDef@@XZ
-// FUNCTION: SHH 0x1021cf40 ?Remove@?$TArray@PAUTString@@@@QAE_NH@Z
-// FUNCTION: SHH 0x1021cfb0 ?Idx@?$TArray@PAUTString@@@@QBEHABQAUTString@@@Z
-// FUNCTION: SHH 0x1021d010 ?Expand@?$TArray@PAUTString@@@@AAEXH@Z
-// FUNCTION: SHH 0x1021d0b0 ?MoveToNewBuffer@?$TArray@PAUTString@@@@AAEXXZ
-// FUNCTION: SHH 0x1021d160 ?At@?$TArray@PAUIObject@@@@QBEABQAUIObject@@H@Z
-// FUNCTION: SHH 0x1021d250 ?Remove@?$TArray@U?$IInstancePtr@UIObject@@@@@@QAE_NH@Z
-// FUNCTION: SHH 0x1021d350 ?At@?$TArray@USaveState@@@@QAEAAUSaveState@@H@Z
-// FUNCTION: SHH 0x1021d440 ?Erase@?$TArray@USaveState@@@@QAEXPAUSaveState@@0@Z
-// FUNCTION: SHH 0x1021d540 ?Expand@?$TArray@USaveState@@@@AAEXH@Z
-// FUNCTION: SHH 0x1021d5e0 ?MoveToNewBuffer@?$TArray@USaveState@@@@AAEXXZ
-// FUNCTION: SHH 0x1021d6b0 ?At@?$TArray@UTWorldTraceOutput@tests@physics@@@@QAEAAUTWorldTraceOutput@tests@physics@@H@Z
-// FUNCTION: SHH 0x1021d7a0 ?Erase@?$TArray@PAUTString@@@@QAEXPAPAUTString@@0@Z
-// FUNCTION: SHH 0x1021d880 ?SetAllocLength@?$TArray@PAUTString@@@@QAEXH@Z
-// FUNCTION: SHH 0x1021da30 ?Allocate@?$TArray@PAUTString@@@@CAPAPAUTString@@H@Z
-// FUNCTION: SHH 0x1021da80 ?SetAllocLength@?$TArray@USaveState@@@@QAEXH@Z
-// FUNCTION: SHH 0x1021dca0 ?Allocate@?$TArray@USaveState@@@@CAPAUSaveState@@H@Z
-// FUNCTION: SHH 0x1021dcf0 ??0?$TArray@USaveState@@@@QAE@XZ
-// FUNCTION: SHH 0x1021dd70 ?OnHeapSwitch@?$TArray@USaveState@@@@UAEXXZ
-// FUNCTION: SHH 0x1021ddb0 ?OnHeapReset@?$TArray@USaveState@@@@UAEXXZ
-// FUNCTION: SHH 0x1021de90 ??_G?$TArray@USaveState@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1021ded0 ??1?$TArray@USaveState@@@@UAE@XZ
+// FUNCTION: SHH 0x1021cee0 ?Pop@?$TArray@PAUTScriptDef@@@@QAEPAUTScriptDef@@XZ // FUNCTION: SHH360 0x8231b478
+// FUNCTION: SHH 0x1021cf40 ?Remove@?$TArray@PAUTString@@@@QAE_NH@Z // FUNCTION: SHH360 0x8231ac60
+// FUNCTION: SHH 0x1021cfb0 ?Idx@?$TArray@PAUTString@@@@QBEHABQAUTString@@@Z // FUNCTION: SHH360 0x823181a0
+// FUNCTION: SHH 0x1021d010 ?Expand@?$TArray@PAUTString@@@@AAEXH@Z // STUB: SHH360 0x8231b4c0
+// FUNCTION: SHH 0x1021d0b0 ?MoveToNewBuffer@?$TArray@PAUTString@@@@AAEXXZ // FUNCTION: SHH360 0x8231acc0
+// FUNCTION: SHH 0x1021d160 ?At@?$TArray@PAUIObject@@@@QBEABQAUIObject@@H@Z // FUNCTION: SHH360 0x823181e8
+// FUNCTION: SHH 0x1021d250 ?Remove@?$TArray@U?$IInstancePtr@UIObject@@@@@@QAE_NH@Z // FUNCTION: SHH360 0x8231b568
+// FUNCTION: SHH 0x1021d350 ?At@?$TArray@USaveState@@@@QAEAAUSaveState@@H@Z // FUNCTION: SHH360 0x823182d8
+// FUNCTION: SHH 0x1021d440 ?Erase@?$TArray@USaveState@@@@QAEXPAUSaveState@@0@Z // FUNCTION: SHH360 0x8231ad50
+// FUNCTION: SHH 0x1021d540 ?Expand@?$TArray@USaveState@@@@AAEXH@Z // STUB: SHH360 0x8231bf28
+// FUNCTION: SHH 0x1021d5e0 ?MoveToNewBuffer@?$TArray@USaveState@@@@AAEXXZ // FUNCTION: SHH360 0x8231b660
+// FUNCTION: SHH 0x1021d6b0 ?At@?$TArray@UTWorldTraceOutput@tests@physics@@@@QAEAAUTWorldTraceOutput@tests@physics@@H@Z // FUNCTION: SHH360 0x82318360
+// FUNCTION: SHH 0x1021d7a0 ?Erase@?$TArray@PAUTString@@@@QAEXPAPAUTString@@0@Z // FUNCTION: SHH360 0x823199e8
+// FUNCTION: SHH 0x1021d880 ?SetAllocLength@?$TArray@PAUTString@@@@QAEXH@Z // FUNCTION: SHH360 0x8231ae18
+// FUNCTION: SHH 0x1021da30 ?Allocate@?$TArray@PAUTString@@@@CAPAPAUTString@@H@Z // FUNCTION: SHH360 0x823183f0
+// FUNCTION: SHH 0x1021da80 ?SetAllocLength@?$TArray@USaveState@@@@QAEXH@Z // FUNCTION: SHH360 0x8231b848
+// FUNCTION: SHH 0x1021dca0 ?Allocate@?$TArray@USaveState@@@@CAPAUSaveState@@H@Z // FUNCTION: SHH360 0x82318440
+// FUNCTION: SHH 0x1021dcf0 ??0?$TArray@USaveState@@@@QAE@XZ // FUNCTION: SHH360 0x823180d0
+// FUNCTION: SHH 0x1021dd70 ?OnHeapSwitch@?$TArray@USaveState@@@@UAEXXZ // FUNCTION: SHH360 0x82318128
+// FUNCTION: SHH 0x1021ddb0 ?OnHeapReset@?$TArray@USaveState@@@@UAEXXZ // FUNCTION: SHH360 0x8231aba8
+// FUNCTION: SHH 0x1021de90 ??_G?$TArray@USaveState@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8231ac10
+// FUNCTION: SHH 0x1021ded0 ??1?$TArray@USaveState@@@@UAE@XZ // FUNCTION: SHH360 0x8231ab30
 
 template int TArray<TString*>::Add(TString* const&);
 template TArray<IObject*>::TArray(TArray<IObject*> const&);
@@ -2960,8 +2960,8 @@ template void TArray<SaveState>::OnHeapSwitch();
 template void TArray<SaveState>::OnHeapReset();
 template TArray<SaveState>::~TArray();
 
-// FUNCTION: SHH 0x1021cc80 ?Contains@?$TArray@U?$IInstancePtr@UIObject@@@@@@QBE_NABU?$IInstancePtr@UIObject@@@@@Z
+// FUNCTION: SHH 0x1021cc80 ?Contains@?$TArray@U?$IInstancePtr@UIObject@@@@@@QBE_NABU?$IInstancePtr@UIObject@@@@@Z // FUNCTION: SHH360 0x82319888
 template bool TArray<IInstancePtr<IObject> >::Contains(IInstancePtr<IObject> const&)const ;
-// FUNCTION: SHH 0x1021d2c0 ?Idx@?$TArray@U?$IInstancePtr@UIObject@@@@@@QBEHABU?$IInstancePtr@UIObject@@@@@Z
+// FUNCTION: SHH 0x1021d2c0 ?Idx@?$TArray@U?$IInstancePtr@UIObject@@@@@@QBEHABU?$IInstancePtr@UIObject@@@@@Z // FUNCTION: SHH360 0x82319968
 template int TArray<IInstancePtr<IObject> >::Idx(IInstancePtr<IObject> const&)const ;
 // FUNCTION: SHH 0x1021b730 ??8TRGBA@@QBE_NABU0@@Z

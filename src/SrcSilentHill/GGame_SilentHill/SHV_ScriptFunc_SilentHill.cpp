@@ -118,7 +118,7 @@ enum { CAMERA_COMPONENT_GRAPPLE = 0x20, CAMERA_COMPONENT_ALIGNED_MELEE = 0x15 };
 
 
 
-inline float TSortProspectsStalkStateSHV::Score(TGTargetProspect& pTarg) // FUNCTION: SHH 0x10de4110
+inline float TSortProspectsStalkStateSHV::Score(TGTargetProspect& pTarg) // FUNCTION: SHH 0x10de4110 // STUB: SHH360 0x82af2e50
 {
 	IObject* PotentialTarget = TGO::GetObject(pTarg.id, false);
 	IObject* CurrentTarget = TGO::GetObject(static_cast<char_script_BaseCharacter*>(pMe->pState->pLocals)->stalkTarget, false);
@@ -162,7 +162,7 @@ inline float TSortProspectsStalkStateSHV::Score(TGTargetProspect& pTarg) // FUNC
 
 
 
-scripting::TScriptCharacter* char_script_BaseCharacter::GetScriptCharacter(int id) // FUNCTION: SHH 0x10dd9d30 // Pending comparison with the retail body.
+scripting::TScriptCharacter* char_script_BaseCharacter::GetScriptCharacter(int id) // FUNCTION: SHH 0x10dd9d30 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af3f40
 {
 	ICharacter* pCharacter = rtti_cast<ICharacter>(TGO::GetObject(id, false));
 	if (pCharacter)
@@ -172,7 +172,7 @@ scripting::TScriptCharacter* char_script_BaseCharacter::GetScriptCharacter(int i
 }
 
 
-void char_script_BaseCharacter::List_GetNearCharacters(TArray<scripting::TScriptCharacter*>& list, float range) // FUNCTION: SHH 0x10dd9d70
+void char_script_BaseCharacter::List_GetNearCharacters(TArray<scripting::TScriptCharacter*>& list, float range) // FUNCTION: SHH 0x10dd9d70 // FUNCTION: SHH360 0x82af8d58
 {
 	TArray<ICharacter*> dChars;
 	ICharacter* pChar = m_owner;
@@ -182,7 +182,7 @@ void char_script_BaseCharacter::List_GetNearCharacters(TArray<scripting::TScript
 }
 
 
-void char_script_BaseCharacter::EnableNormalGravity(bool bStickToGravity) // FUNCTION: SHH 0x10dd9e80 // Pending comparison with the retail body.
+void char_script_BaseCharacter::EnableNormalGravity(bool bStickToGravity) // FUNCTION: SHH 0x10dd9e80 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af0670
 {
 	const float gravityScale = Phys_GetGravityScale();
 	if (gravityScale <= 0.0)
@@ -193,7 +193,7 @@ void char_script_BaseCharacter::EnableNormalGravity(bool bStickToGravity) // FUN
 
 
 
-void char_script_BaseCharacter::EnableInvertedGravity(bool bStickToGravity) // FUNCTION: SHH 0x10dd9ec0 // Pending comparison with the retail body.
+void char_script_BaseCharacter::EnableInvertedGravity(bool bStickToGravity) // FUNCTION: SHH 0x10dd9ec0 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af06c0
 {
 	const float gravityScale = Phys_GetGravityScale();
 	if (gravityScale >= 0.0)
@@ -205,7 +205,7 @@ void char_script_BaseCharacter::EnableInvertedGravity(bool bStickToGravity) // F
 
 
 
-bool char_script_BaseCharacter::GetFlashlightDirection(TVector& vDir) // FUNCTION: SHH 0x10dd9f00
+bool char_script_BaseCharacter::GetFlashlightDirection(TVector& vDir) // FUNCTION: SHH 0x10dd9f00 // STUB: SHH360 0x82af3fd0
 {
 	IAlex* pAlex = rtti_cast<IAlex>(TGO::GetPlayer());
 	if (pAlex && TFlashlight::m_bOn)
@@ -216,7 +216,7 @@ bool char_script_BaseCharacter::GetFlashlightDirection(TVector& vDir) // FUNCTIO
 	return false;
 }
 
-void char_script_BaseCharacter::SetFrontHitAngle(float degrees) // FUNCTION: SHH 0x10dd9f70
+void char_script_BaseCharacter::SetFrontHitAngle(float degrees) // FUNCTION: SHH 0x10dd9f70 // STUB: SHH360 0x82af0710
 {
 	ICharacterSilentHill* pChar = static_cast<ICharacterSilentHill*>(m_owner);
 
@@ -225,7 +225,7 @@ void char_script_BaseCharacter::SetFrontHitAngle(float degrees) // FUNCTION: SHH
 	pChar->m_hitAngleFront = cosf(degrees * RADIANS_PER_DEGREE);
 }
 
-void char_script_BaseCharacter::SetBackHitAngle(float degrees) // FUNCTION: SHH 0x10dda040
+void char_script_BaseCharacter::SetBackHitAngle(float degrees) // FUNCTION: SHH 0x10dda040 // STUB: SHH360 0x82af07c0
 {
 	ICharacterSilentHill* pChar = static_cast<ICharacterSilentHill*>(m_owner);
 
@@ -235,7 +235,7 @@ void char_script_BaseCharacter::SetBackHitAngle(float degrees) // FUNCTION: SHH 
 }
 
 
-bool char_script_BaseCharacter::StartWeaponArmed() // FUNCTION: SHH 0x10dda110
+bool char_script_BaseCharacter::StartWeaponArmed() // FUNCTION: SHH 0x10dda110 // STUB: SHH360 0x82af4080
 {
 	ICharacterSilentHill* pCharacter = rtti_cast<ICharacterSilentHill>(m_owner);
 	if (pCharacter && pCharacter->m_bScriptStartWeaponArmed)
@@ -243,7 +243,7 @@ bool char_script_BaseCharacter::StartWeaponArmed() // FUNCTION: SHH 0x10dda110
 	return false;
 }
 
-int char_script_BaseCharacter::GetCharacterClass(int characterID) // FUNCTION: SHH 0x10dda150
+int char_script_BaseCharacter::GetCharacterClass(int characterID) // FUNCTION: SHH 0x10dda150 // FUNCTION: SHH360 0x82af0870
 {
 
 
@@ -271,11 +271,11 @@ int char_script_BaseCharacter::GetCharacterClass(int characterID) // FUNCTION: S
 }
 
 
-void char_script_BaseCharacter::SetOldMeleeWeaponCollisionFlag(bool flag) // FUNCTION: SHH 0x10dda220
+void char_script_BaseCharacter::SetOldMeleeWeaponCollisionFlag(bool flag) // FUNCTION: SHH 0x10dda220 // FUNCTION: SHH360 0x82af0920
 {
 	TWeaponComponentMelee::s_bUseOldCollisionMethod = flag;
 }
-bool char_script_BaseCharacter::Inventory_CanPickup(int entityID) // FUNCTION: SHH 0x10dda240
+bool char_script_BaseCharacter::Inventory_CanPickup(int entityID) // FUNCTION: SHH 0x10dda240 // STUB: SHH360 0x82af6f60
 {
 	IWeapon* pWeapon = rtti_cast<IWeapon>(TGO::GetObject(entityID, false));
 
@@ -311,7 +311,7 @@ bool char_script_BaseCharacter::Inventory_CanPickup(int entityID) // FUNCTION: S
 	return true;
 }
 
-void char_script_BaseCharacter::Inventory_ShowCantPickupMessage(int entityID) // FUNCTION: SHH 0x10dda3d0
+void char_script_BaseCharacter::Inventory_ShowCantPickupMessage(int entityID) // FUNCTION: SHH 0x10dda3d0 // FUNCTION: SHH360 0x82af0930
 {
 
 	bool bShowMessage = !static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->TextMessage_IsCurrent(TIDStringLiteral("IDS_PICKUP_CANT_CARRY_ANY_MORE")) && !static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->TextMessage_IsInQueue(TIDStringLiteral("IDS_PICKUP_CANT_CARRY_ANY_MORE"));
@@ -320,19 +320,19 @@ void char_script_BaseCharacter::Inventory_ShowCantPickupMessage(int entityID) //
 
 }
 
-bool char_script_BaseCharacter::Inventory_ViewPickup(int entityID, bool bPauseGame) // FUNCTION: SHH 0x10dda5d0 // Pending comparison with the retail body.
+bool char_script_BaseCharacter::Inventory_ViewPickup(int entityID, bool bPauseGame) // FUNCTION: SHH 0x10dda5d0 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af0ac0
 {
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->Inspection_Activate(entityID, bPauseGame);
 	return true;
 }
 
-bool char_script_BaseCharacter::Inventory_IsViewingPickup() // FUNCTION: SHH 0x10dda600 // Pending comparison with the retail body.
+bool char_script_BaseCharacter::Inventory_IsViewingPickup() // FUNCTION: SHH 0x10dda600 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af0b10
 {
 	return static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->Inspection_IsActive();
 }
 
 
-void char_script_BaseCharacter::Inventory_Load(const char* itemName) // FUNCTION: SHH 0x10dda620
+void char_script_BaseCharacter::Inventory_Load(const char* itemName) // FUNCTION: SHH 0x10dda620 // STUB: SHH360 0x82af40f8
 {
 	int itemID = TWeaponManager::GetInstance()->GetWeaponID(itemName);
 	ICharacterSilentHill* pCharacter = rtti_cast<ICharacterSilentHill>(m_owner);
@@ -342,7 +342,7 @@ void char_script_BaseCharacter::Inventory_Load(const char* itemName) // FUNCTION
 
 
 
-bool char_script_BaseCharacter::Inventory_IsObjectWaitingForDeletion(int entityID) // FUNCTION: SHH 0x10dda680
+bool char_script_BaseCharacter::Inventory_IsObjectWaitingForDeletion(int entityID) // FUNCTION: SHH 0x10dda680 // FUNCTION: SHH360 0x82af0b38
 {
 	IObject* pObject = TGO::GetObject(entityID, false);
 	if (pObject && pObject->WaitingForDeletion())
@@ -354,7 +354,7 @@ bool char_script_BaseCharacter::Inventory_IsObjectWaitingForDeletion(int entityI
 
 
 
-bool char_script_BaseCharacter::Item_IsRangedInHand(int target) // FUNCTION: SHH 0x10dda6c0
+bool char_script_BaseCharacter::Item_IsRangedInHand(int target) // FUNCTION: SHH 0x10dda6c0 // FUNCTION: SHH360 0x82af41a0
 {
 
 
@@ -374,7 +374,7 @@ bool char_script_BaseCharacter::Item_IsRangedInHand(int target) // FUNCTION: SHH
 
 
 
-bool char_script_BaseCharacter::Item_IsMeleeInHand(int target) // FUNCTION: SHH 0x10dda780
+bool char_script_BaseCharacter::Item_IsMeleeInHand(int target) // FUNCTION: SHH 0x10dda780 // FUNCTION: SHH360 0x82af4290
 {
 
 
@@ -394,7 +394,7 @@ bool char_script_BaseCharacter::Item_IsMeleeInHand(int target) // FUNCTION: SHH 
 
 
 
-bool char_script_BaseCharacter::Item_IsWeaponInHand(int weaponType, int target) // FUNCTION: SHH 0x10dda840
+bool char_script_BaseCharacter::Item_IsWeaponInHand(int weaponType, int target) // FUNCTION: SHH 0x10dda840 // STUB: SHH360 0x82af0b80
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
 
@@ -431,7 +431,7 @@ bool char_script_BaseCharacter::Item_IsWeaponInHand(int weaponType, int target) 
 	return bWeaponInHand;
 }
 
-bool char_script_BaseCharacter::IsFirstFrame() // FUNCTION: SHH 0x10ddb1c0
+bool char_script_BaseCharacter::IsFirstFrame() // FUNCTION: SHH 0x10ddb1c0 // FUNCTION: SHH360 0x82af0fa0
 {
 	if (TGO::GetTotalElapsedGameTime() < 0.25f)
 		return true;
@@ -446,12 +446,12 @@ bool char_script_BaseCharacter::IsFirstFrame() // FUNCTION: SHH 0x10ddb1c0
 
 
 
-const char* char_script_BaseCharacter::GetAIClassName() // FUNCTION: SHH 0x10ddb1f0
+const char* char_script_BaseCharacter::GetAIClassName() // FUNCTION: SHH 0x10ddb1f0 // FUNCTION: SHH360 0x82af0fd8
 {
 	return TAITools::CharClassNameFromEnum(GetOwner()->GetAI()->GetAttributes()->Get_CharClass());
 }
 
-TAIAttributesSHV& char_script_BaseCharacter::AI_GetAttributesSHV() // FUNCTION: SHH 0x10ddb230
+TAIAttributesSHV& char_script_BaseCharacter::AI_GetAttributesSHV() // FUNCTION: SHH 0x10ddb230 // FUNCTION: SHH360 0x82af0ff0
 {
 	TAIAttributesSHV* pAttribsSHV = static_cast<TAIAttributesSHV*>(m_owner->GetAI()->GetAttributes());
 	ASSERT(pAttribsSHV);
@@ -459,7 +459,7 @@ TAIAttributesSHV& char_script_BaseCharacter::AI_GetAttributesSHV() // FUNCTION: 
 	return *pAttribsSHV;
 }
 
-bool char_script_BaseCharacter::AI_IsInFormation() // FUNCTION: SHH 0x10ddb290
+bool char_script_BaseCharacter::AI_IsInFormation() // FUNCTION: SHH 0x10ddb290 // FUNCTION: SHH360 0x82af1048
 {
 
 
@@ -477,7 +477,7 @@ bool char_script_BaseCharacter::AI_IsInFormation() // FUNCTION: SHH 0x10ddb290
 	return false;
 }
 
-bool char_script_BaseCharacter::AI_IsAwareOfLight() // FUNCTION: SHH 0x10ddb2f0
+bool char_script_BaseCharacter::AI_IsAwareOfLight() // FUNCTION: SHH 0x10ddb2f0 // FUNCTION: SHH360 0x82af4380
 {
 	const TArray<TAIWMFact*>& dFacts = m_owner->GetAI()->GetWorkingMemory()->GetFactList();
 	for (unsigned int i = 0; i < dFacts.Length(); ++i)
@@ -498,7 +498,7 @@ bool char_script_BaseCharacter::AI_IsAwareOfLight() // FUNCTION: SHH 0x10ddb2f0
 	return false;
 }
 
-bool char_script_BaseCharacter::AI_IsInFlashlight() // FUNCTION: SHH 0x10ddb3a0
+bool char_script_BaseCharacter::AI_IsInFlashlight() // FUNCTION: SHH 0x10ddb3a0 // STUB: SHH360 0x82af4480
 {
 
 
@@ -520,7 +520,7 @@ bool char_script_BaseCharacter::AI_IsInFlashlight() // FUNCTION: SHH 0x10ddb3a0
 	return false;
 }
 
-void char_script_BaseCharacter::AI_RestoreDefaultAttributes() // FUNCTION: SHH 0x10ddb480
+void char_script_BaseCharacter::AI_RestoreDefaultAttributes() // FUNCTION: SHH 0x10ddb480 // FUNCTION: SHH360 0x82af10c8
 {
 	if (!m_owner->GetAI())
 	{
@@ -536,7 +536,7 @@ void char_script_BaseCharacter::AI_RestoreDefaultAttributes() // FUNCTION: SHH 0
 
 }
 
-void char_script_BaseCharacter::AI_RestoreDefaultAwarenessRadii() // FUNCTION: SHH 0x10ddb500
+void char_script_BaseCharacter::AI_RestoreDefaultAwarenessRadii() // FUNCTION: SHH 0x10ddb500 // FUNCTION: SHH360 0x82af1138
 {
 	if (!m_owner->GetAI())
 	{
@@ -553,7 +553,7 @@ void char_script_BaseCharacter::AI_RestoreDefaultAwarenessRadii() // FUNCTION: S
 		pAttribs->Set_SightRadius(pRecord->attributeData.m_fSightRadius); }
 }
 
-bool char_script_BaseCharacter::AI_ElleIsFollowingAlex() // FUNCTION: SHH 0x10ddb5a0
+bool char_script_BaseCharacter::AI_ElleIsFollowingAlex() // FUNCTION: SHH 0x10ddb5a0 // FUNCTION: SHH360 0x82af4598
 {
 	IObject* pPlayer = TGO::GetPlayer();
 	if (!pPlayer)
@@ -574,7 +574,7 @@ bool char_script_BaseCharacter::AI_ElleIsFollowingAlex() // FUNCTION: SHH 0x10dd
 	return false;
 }
 
-float char_script_BaseCharacter::AI_ElleGetDistanceToAlexSq() // FUNCTION: SHH 0x10ddb620
+float char_script_BaseCharacter::AI_ElleGetDistanceToAlexSq() // FUNCTION: SHH 0x10ddb620 // FUNCTION: SHH360 0x82af4620
 {
 	IObject* pAlex = TGO::GetPlayer();
 	if (!pAlex)
@@ -589,7 +589,7 @@ float char_script_BaseCharacter::AI_ElleGetDistanceToAlexSq() // FUNCTION: SHH 0
 	return (pAlex->Mtx_GetPosition() - m_owner->Mtx_GetPosition()).LengthSquared();
 }
 
-bool char_script_BaseCharacter::Needler_TargetIsAimingAtMyFleshSack() // FUNCTION: SHH 0x10ddb6a0
+bool char_script_BaseCharacter::Needler_TargetIsAimingAtMyFleshSack() // FUNCTION: SHH 0x10ddb6a0 // FUNCTION: SHH360 0x82af11a0
 {
 	if (!m_owner)
 		return false;
@@ -609,7 +609,7 @@ bool char_script_BaseCharacter::Needler_TargetIsAimingAtMyFleshSack() // FUNCTIO
 	return false;
 }
 
-bool char_script_BaseCharacter::Needler_SnapToCeiling(float castDistance) // FUNCTION: SHH 0x10ddb710
+bool char_script_BaseCharacter::Needler_SnapToCeiling(float castDistance) // FUNCTION: SHH 0x10ddb710 // STUB: SHH360 0x82af3068
 {
 
 	TCollision collision;
@@ -634,7 +634,7 @@ bool char_script_BaseCharacter::Needler_SnapToCeiling(float castDistance) // FUN
 }
 
 
-bool char_script_BaseCharacter::Needler_StartOnCeiling() // FUNCTION: SHH 0x10ddb840
+bool char_script_BaseCharacter::Needler_StartOnCeiling() // FUNCTION: SHH 0x10ddb840 // STUB: SHH360 0x82af46b0
 {
 	INeedler* pNeedler = rtti_cast<INeedler>(m_owner);
 	if (pNeedler)
@@ -645,7 +645,7 @@ bool char_script_BaseCharacter::Needler_StartOnCeiling() // FUNCTION: SHH 0x10dd
 
 
 
-bool char_script_BaseCharacter::Order_WeaponIsNone() // FUNCTION: SHH 0x10ddb880
+bool char_script_BaseCharacter::Order_WeaponIsNone() // FUNCTION: SHH 0x10ddb880 // STUB: SHH360 0x82af4730
 {
 	IOrder* pOrder = rtti_cast<IOrder>(m_owner);
 	if (pOrder && pOrder->m_sOrderWeapon == "None")
@@ -656,7 +656,7 @@ bool char_script_BaseCharacter::Order_WeaponIsNone() // FUNCTION: SHH 0x10ddb880
 
 
 
-bool char_script_BaseCharacter::Order_WeaponIsPipe() // FUNCTION: SHH 0x10ddb8d0
+bool char_script_BaseCharacter::Order_WeaponIsPipe() // FUNCTION: SHH 0x10ddb8d0 // STUB: SHH360 0x82af47b8
 {
 	IOrder* pOrder = rtti_cast<IOrder>(m_owner);
 	if (pOrder && pOrder->m_sOrderWeapon == "Pipe")
@@ -666,7 +666,7 @@ bool char_script_BaseCharacter::Order_WeaponIsPipe() // FUNCTION: SHH 0x10ddb8d0
 
 
 
-bool char_script_BaseCharacter::Order_WeaponIsRifle() // FUNCTION: SHH 0x10ddb920
+bool char_script_BaseCharacter::Order_WeaponIsRifle() // FUNCTION: SHH 0x10ddb920 // STUB: SHH360 0x82af4840
 {
 	IOrder* pOrder = rtti_cast<IOrder>(m_owner);
 	if (pOrder && pOrder->m_sOrderWeapon == "Rifle")
@@ -677,7 +677,7 @@ bool char_script_BaseCharacter::Order_WeaponIsRifle() // FUNCTION: SHH 0x10ddb92
 
 
 
-void char_script_BaseCharacter::Order_SetWeapon(const char* weaponName) // FUNCTION: SHH 0x10ddb970
+void char_script_BaseCharacter::Order_SetWeapon(const char* weaponName) // FUNCTION: SHH 0x10ddb970 // STUB: SHH360 0x82af48c8
 {
 	IOrder* pOrder = rtti_cast<IOrder>(m_owner);
 	if (pOrder)
@@ -685,7 +685,7 @@ void char_script_BaseCharacter::Order_SetWeapon(const char* weaponName) // FUNCT
 }
 
 
-void char_script_BaseCharacter::Sepulcher_AlertMeatSacks(float angleRange, int facing, float distance) // FUNCTION: SHH 0x10ddb9b0
+void char_script_BaseCharacter::Sepulcher_AlertMeatSacks(float angleRange, int facing, float distance) // FUNCTION: SHH 0x10ddb9b0 // FUNCTION: SHH360 0x82af7130
 {
 	float facingAngle = L_EnumToFacing(facing);
 
@@ -705,7 +705,7 @@ void char_script_BaseCharacter::Sepulcher_AlertMeatSacks(float angleRange, int f
 }
 
 
-bool char_script_BaseCharacter::Sepulcher_QueueGlassAttack(scripting::TSequence* attack, int blend, int skip) // FUNCTION: SHH 0x10ddbb70
+bool char_script_BaseCharacter::Sepulcher_QueueGlassAttack(scripting::TSequence* attack, int blend, int skip) // FUNCTION: SHH 0x10ddbb70 // FUNCTION: SHH360 0x82af4948
 {
 	ISepulcher* pSepulcher = rtti_cast<ISepulcher>(m_owner);
 	if (pSepulcher)
@@ -717,7 +717,7 @@ bool char_script_BaseCharacter::Sepulcher_QueueGlassAttack(scripting::TSequence*
 
 
 
-void char_script_BaseCharacter::Sepulcher_UnqueueGlassAttack() // FUNCTION: SHH 0x10ddbbb0
+void char_script_BaseCharacter::Sepulcher_UnqueueGlassAttack() // FUNCTION: SHH 0x10ddbbb0 // FUNCTION: SHH360 0x82af49c8
 {
 	ISepulcher* pSepulcher = rtti_cast<ISepulcher>(m_owner);
 	if (pSepulcher)
@@ -727,7 +727,7 @@ void char_script_BaseCharacter::Sepulcher_UnqueueGlassAttack() // FUNCTION: SHH 
 
 
 
-bool char_script_BaseCharacter::Sepulcher_SpawnGlassAttack(const TVector& location, float radius, int targetID) // FUNCTION: SHH 0x10ddbbe0
+bool char_script_BaseCharacter::Sepulcher_SpawnGlassAttack(const TVector& location, float radius, int targetID) // FUNCTION: SHH 0x10ddbbe0 // FUNCTION: SHH360 0x82af4a38
 {
 	ISepulcher* pSepulcher = rtti_cast<ISepulcher>(m_owner);
 	if (pSepulcher)
@@ -738,7 +738,7 @@ bool char_script_BaseCharacter::Sepulcher_SpawnGlassAttack(const TVector& locati
 
 
 
-void char_script_BaseCharacter::Sepulcher_DestroyAllBreakables() // FUNCTION: SHH 0x10ddbc30
+void char_script_BaseCharacter::Sepulcher_DestroyAllBreakables() // FUNCTION: SHH 0x10ddbc30 // FUNCTION: SHH360 0x82af7368
 {
 	TArray<IObject*> dBreakableList;
 
@@ -750,7 +750,7 @@ void char_script_BaseCharacter::Sepulcher_DestroyAllBreakables() // FUNCTION: SH
 
 }
 
-void char_script_BaseCharacter::Sepulcher_PwnMeatSacks(float distance) // FUNCTION: SHH 0x10ddbd40
+void char_script_BaseCharacter::Sepulcher_PwnMeatSacks(float distance) // FUNCTION: SHH 0x10ddbd40 // FUNCTION: SHH360 0x82af74e8
 {
 	TArray<IObject*> dSackList;
 
@@ -766,7 +766,7 @@ void char_script_BaseCharacter::Sepulcher_PwnMeatSacks(float distance) // FUNCTI
 }
 
 
-void char_script_BaseCharacter::Sepulcher_Kill(int sepulcher) // FUNCTION: SHH 0x10ddbe90
+void char_script_BaseCharacter::Sepulcher_Kill(int sepulcher) // FUNCTION: SHH 0x10ddbe90 // FUNCTION: SHH360 0x82af4ac8
 {
 	ISepulcher* pSepulcher;
 	if (sepulcher)
@@ -785,7 +785,7 @@ void char_script_BaseCharacter::Sepulcher_Kill(int sepulcher) // FUNCTION: SHH 0
 
 
 
-const TVector& char_script_BaseCharacter::Feral_GetRetreatDir() // FUNCTION: SHH 0x10ddbef0
+const TVector& char_script_BaseCharacter::Feral_GetRetreatDir() // FUNCTION: SHH 0x10ddbef0 // FUNCTION: SHH360 0x82af1208
 {
 	TAIStateFeralStalk* pState = static_cast<TAIStateFeralStalk*>(m_owner->GetAI()->GetActiveState(STATE_Stalk));
 	if (pState)
@@ -794,7 +794,7 @@ const TVector& char_script_BaseCharacter::Feral_GetRetreatDir() // FUNCTION: SHH
 	return TVector::ZERO;
 }
 
-bool char_script_BaseCharacter::Feral_IsRetreatEnabled() // FUNCTION: SHH 0x10ddbf30
+bool char_script_BaseCharacter::Feral_IsRetreatEnabled() // FUNCTION: SHH 0x10ddbf30 // FUNCTION: SHH360 0x82af1258
 {
 	TAIStateFeralStalk* pState = static_cast<TAIStateFeralStalk*>(m_owner->GetAI()->GetActiveState(STATE_Stalk));
 	if (pState)
@@ -803,14 +803,14 @@ bool char_script_BaseCharacter::Feral_IsRetreatEnabled() // FUNCTION: SHH 0x10dd
 	return false;
 }
 
-void char_script_BaseCharacter::Feral_SetRetreatEnabled(bool bEnabled) // FUNCTION: SHH 0x10ddbf70
+void char_script_BaseCharacter::Feral_SetRetreatEnabled(bool bEnabled) // FUNCTION: SHH 0x10ddbf70 // FUNCTION: SHH360 0x82af12a8
 {
 	TAIStateFeralStalk* pState = static_cast<TAIStateFeralStalk*>(m_owner->GetAI()->GetActiveState(STATE_Stalk));
 	if (pState)
 		pState->EnableRetreat(bEnabled);
 }
 
-bool char_script_BaseCharacter::Siam_CanRetreat(float minDist) // FUNCTION: SHH 0x10ddbfb0
+bool char_script_BaseCharacter::Siam_CanRetreat(float minDist) // FUNCTION: SHH 0x10ddbfb0 // FUNCTION: SHH360 0x82af76a8
 {
 	TVector dir = Siam_GetRetreatDir();
 
@@ -822,7 +822,7 @@ bool char_script_BaseCharacter::Siam_CanRetreat(float minDist) // FUNCTION: SHH 
 	return false;
 }
 
-TVector char_script_BaseCharacter::Siam_GetRetreatDir() // FUNCTION: SHH 0x10ddc050
+TVector char_script_BaseCharacter::Siam_GetRetreatDir() // FUNCTION: SHH 0x10ddc050 // FUNCTION: SHH360 0x82af4b18
 {
 	ICharacter* pTarget = rtti_cast<ICharacter>(TGO::GetObject(static_cast<char_script_BaseCharacter*>(m_owner->pState->pLocals)->stalkTarget, false));
 
@@ -837,7 +837,7 @@ TVector char_script_BaseCharacter::Siam_GetRetreatDir() // FUNCTION: SHH 0x10ddc
 }
 
 
-int char_script_BaseCharacter::GetCharacterStance(ICharacter* pCharacter) // FUNCTION: SHH 0x10ddc170
+int char_script_BaseCharacter::GetCharacterStance(ICharacter* pCharacter) // FUNCTION: SHH 0x10ddc170 // FUNCTION: SHH360 0x82af12f0
 {
 	if (pCharacter)
 	{
@@ -847,7 +847,7 @@ int char_script_BaseCharacter::GetCharacterStance(ICharacter* pCharacter) // FUN
 	return CHARCLASS_INVALID;
 }
 
-int char_script_BaseCharacter::GetCharacterStanceTowardAlex(ICharacter* pCharacter) // FUNCTION: SHH 0x10ddc1e0
+int char_script_BaseCharacter::GetCharacterStanceTowardAlex(ICharacter* pCharacter) // FUNCTION: SHH 0x10ddc1e0 // FUNCTION: SHH360 0x82af1328
 {
 	if (!pCharacter)
 		return CHARCLASS_INVALID;
@@ -855,7 +855,7 @@ int char_script_BaseCharacter::GetCharacterStanceTowardAlex(ICharacter* pCharact
 }
 
 
-int char_script_BaseCharacter::GetCharacterStanceTowardAlex(int id) // FUNCTION: SHH 0x10ddc230
+int char_script_BaseCharacter::GetCharacterStanceTowardAlex(int id) // FUNCTION: SHH 0x10ddc230 // FUNCTION: SHH360 0x82af4c38
 {
 	ICharacter* pCharacter = rtti_cast<ICharacter>(TGO::GetObject(id, false));
 	if (!pCharacter)
@@ -864,7 +864,7 @@ int char_script_BaseCharacter::GetCharacterStanceTowardAlex(int id) // FUNCTION:
 }
 
 
-int char_script_BaseCharacter::GetHomingTarget() // FUNCTION: SHH 0x10ddc290 // Verify the homing target lookup and health check.
+int char_script_BaseCharacter::GetHomingTarget() // FUNCTION: SHH 0x10ddc290 // Verify the homing target lookup and health check. // FUNCTION: SHH360 0x82af4ce0
 {
 	int idTarget = m_owner->pScriptData->m_pTargetHomer->GetHomingTarget();
 
@@ -881,12 +881,12 @@ int char_script_BaseCharacter::GetHomingTarget() // FUNCTION: SHH 0x10ddc290 // 
 }
 
 
-int char_script_BaseCharacter::GetCurrentDifficulty() // FUNCTION: SHH 0x10ddc300 // Pending comparison with the retail body.
+int char_script_BaseCharacter::GetCurrentDifficulty() // FUNCTION: SHH 0x10ddc300 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af1358
 {
 	return IStandard->base.pIF->pDynamicParams->nDifficultyLevel;
 }
 #include "../../Slayer/Engine/eGraphics/VisualHints/RndVisualHint_MotionBlurNudge.h"
-void char_script_BaseCharacter::SetMotionBlurNudge(float x, float y, float z, int target) // FUNCTION: SHH 0x10ddc320
+void char_script_BaseCharacter::SetMotionBlurNudge(float x, float y, float z, int target) // FUNCTION: SHH 0x10ddc320 // FUNCTION: SHH360 0x82af7740
 {
 	ICharacter* pCharacter = m_owner;
 	if (target > 0)
@@ -901,7 +901,7 @@ void char_script_BaseCharacter::SetMotionBlurNudge(float x, float y, float z, in
 	if (pCharacter->m_pMesh->m_pModel.IsResourceValid())
 		pCharacter->m_pMesh->m_pModel->VisualHint_MotionBlurNudge(nudge, TResource<TRndMaterial>::Null);
 }
-void char_script_BaseCharacter::SetTint(int target, const float opacity, const TRGBA& tintCol, const TRGBA& addCol, const bool bApplyAsAmbient) // FUNCTION: SHH 0x10ddc430
+void char_script_BaseCharacter::SetTint(int target, const float opacity, const TRGBA& tintCol, const TRGBA& addCol, const bool bApplyAsAmbient) // FUNCTION: SHH 0x10ddc430 // FUNCTION: SHH360 0x82af7840
 {
 	ICharacter* pCharacter = m_owner;
 	if (target > 0)
@@ -914,7 +914,7 @@ void char_script_BaseCharacter::SetTint(int target, const float opacity, const T
 		pCharacter->m_pMesh->m_pModel->VisualHint_Tint(opacity, tintCol, addCol, bApplyAsAmbient);
 }
 
-const char* char_script_BaseCharacter::Inventory_GetWeaponAimAnim() // FUNCTION: SHH 0x10ddc4c0
+const char* char_script_BaseCharacter::Inventory_GetWeaponAimAnim() // FUNCTION: SHH 0x10ddc4c0 // STUB: SHH360 0x82af4d88
 {
 	ICharacter* pChar = m_owner;
 	IPickup* pItem = pChar->Inventory()->HeldItem();
@@ -933,7 +933,7 @@ const char* char_script_BaseCharacter::Inventory_GetWeaponAimAnim() // FUNCTION:
 	return 0;
 }
 
-scripting::TSequence* char_script_BaseCharacter::Inventory_GetPrimaryWeaponCarrySequence() // FUNCTION: SHH 0x10ddc6b0
+scripting::TSequence* char_script_BaseCharacter::Inventory_GetPrimaryWeaponCarrySequence() // FUNCTION: SHH 0x10ddc6b0 // STUB: SHH360 0x82af4fb0
 {
 	ICharacter* pChar = m_owner;
 	IPickup* pItem = pChar->Inventory()->HeldItem();
@@ -952,7 +952,7 @@ scripting::TSequence* char_script_BaseCharacter::Inventory_GetPrimaryWeaponCarry
 	return 0;
 }
 
-int char_script_BaseCharacter::Get_PlayerID() // FUNCTION: SHH 0x10ddc810
+int char_script_BaseCharacter::Get_PlayerID() // FUNCTION: SHH 0x10ddc810 // FUNCTION: SHH360 0x82af1370
 {
 	return TGO::GetPlayer()->GetID();
 }
@@ -961,7 +961,7 @@ int char_script_BaseCharacter::Get_PlayerID() // FUNCTION: SHH 0x10ddc810
 
 
 
-bool char_script_BaseCharacter::Dialogue_IsActive() // FUNCTION: SHH 0x10ddc840 // Verify the inlined manager accessor.
+bool char_script_BaseCharacter::Dialogue_IsActive() // FUNCTION: SHH 0x10ddc840 // Verify the inlined manager accessor. // FUNCTION: SHH360 0x82af13a0
 {
 	IDialogueTreeManager* pManager = IDialogueTreeManager::Instance();
 
@@ -971,7 +971,7 @@ bool char_script_BaseCharacter::Dialogue_IsActive() // FUNCTION: SHH 0x10ddc840 
 }
 
 
-void char_script_BaseCharacter::Dialogue_Interrupt(int interruptID) // FUNCTION: SHH 0x10ddc870 // Pending comparison with the retail body.
+void char_script_BaseCharacter::Dialogue_Interrupt(int interruptID) // FUNCTION: SHH 0x10ddc870 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af13c0
 {
 
 }
@@ -979,7 +979,7 @@ void char_script_BaseCharacter::Dialogue_Interrupt(int interruptID) // FUNCTION:
 
 
 
-void char_script_BaseCharacter::Target_StalkState_FindProspects() // FUNCTION: SHH 0x10ddc880
+void char_script_BaseCharacter::Target_StalkState_FindProspects() // FUNCTION: SHH 0x10ddc880 // STUB: SHH360 0x82af96c8
 {
 	ICharacter* pCharacter = m_owner;
 	if (!pCharacter->m_bUpdateProspects)
@@ -1012,7 +1012,7 @@ void char_script_BaseCharacter::Target_StalkState_FindProspects() // FUNCTION: S
 
 
 
-void char_script_BaseCharacter::Target_StalkState_FindCharacterProspects() // FUNCTION: SHH 0x10ddc9f0
+void char_script_BaseCharacter::Target_StalkState_FindCharacterProspects() // FUNCTION: SHH 0x10ddc9f0 // FUNCTION: SHH360 0x82af9818
 {
 	ICharacter* pMe = m_owner;
 
@@ -1042,7 +1042,7 @@ void char_script_BaseCharacter::Target_StalkState_FindCharacterProspects() // FU
 
 
 
-bool char_script_BaseCharacter::Weapon_FireReady(int group, int mode) // FUNCTION: SHH 0x10ddcab0
+bool char_script_BaseCharacter::Weapon_FireReady(int group, int mode) // FUNCTION: SHH 0x10ddcab0 // STUB: SHH360 0x82af5148
 {
 	if (m_owner->Inventory()->HeldItem())
 	{
@@ -1056,7 +1056,7 @@ bool char_script_BaseCharacter::Weapon_FireReady(int group, int mode) // FUNCTIO
 }
 
 
-bool char_script_BaseCharacter::Weapon_HasAmmo() // FUNCTION: SHH 0x10ddcb80
+bool char_script_BaseCharacter::Weapon_HasAmmo() // FUNCTION: SHH 0x10ddcb80 // STUB: SHH360 0x82af13c8
 {
 
 
@@ -1066,7 +1066,7 @@ bool char_script_BaseCharacter::Weapon_HasAmmo() // FUNCTION: SHH 0x10ddcb80
 	return false;
 }
 
-bool char_script_BaseCharacter::Weapon_WillHitFriendly(float range, float angle) // FUNCTION: SHH 0x10ddcc00
+bool char_script_BaseCharacter::Weapon_WillHitFriendly(float range, float angle) // FUNCTION: SHH 0x10ddcc00 // STUB: SHH360 0x82af78d0
 {
 	TMatrix4 myMtx = m_owner->Mtx_GetWorld();
 	TArray<IObject*> dChars;
@@ -1089,7 +1089,7 @@ bool char_script_BaseCharacter::Weapon_WillHitFriendly(float range, float angle)
 	return false;
 }
 
-int char_script_BaseCharacter::Weapon_GetFirstHitType(const TVector& vFrom, const TVector& vTo, float fRadius) // FUNCTION: SHH 0x10ddcf40
+int char_script_BaseCharacter::Weapon_GetFirstHitType(const TVector& vFrom, const TVector& vTo, float fRadius) // FUNCTION: SHH 0x10ddcf40 // FUNCTION: SHH360 0x82af8ee8
 {
 	IObject* pHitObject = 0;
 	TCollision coll;
@@ -1108,7 +1108,7 @@ int char_script_BaseCharacter::Weapon_GetFirstHitType(const TVector& vFrom, cons
 
 
 
-int char_script_BaseCharacter::Weapon_GetFirstHitTypeAccurate(const TVector& vFrom, const TVector& vTo, float fRadius) // FUNCTION: SHH 0x10ddd0b0
+int char_script_BaseCharacter::Weapon_GetFirstHitTypeAccurate(const TVector& vFrom, const TVector& vTo, float fRadius) // FUNCTION: SHH 0x10ddd0b0 // STUB: SHH360 0x82af9050
 {
 	IObject* pHitObject = 0;
 	TCollision coll;
@@ -1133,7 +1133,7 @@ int char_script_BaseCharacter::Weapon_GetFirstHitTypeAccurate(const TVector& vFr
 
 
 
-int char_script_BaseCharacter::Weapon_GetFirstHitCharacter(const TVector& vFrom, const TVector& vTo, float fRadius) // FUNCTION: SHH 0x10ddd350
+int char_script_BaseCharacter::Weapon_GetFirstHitCharacter(const TVector& vFrom, const TVector& vTo, float fRadius) // FUNCTION: SHH 0x10ddd350 // FUNCTION: SHH360 0x82af9288
 {
 	IObject* pHitObject = 0;
 	TCollision coll;
@@ -1151,7 +1151,7 @@ int char_script_BaseCharacter::Weapon_GetFirstHitCharacter(const TVector& vFrom,
 
 
 
-int char_script_BaseCharacter::Weapon_RangedGetTargetType(bool accurate) // FUNCTION: SHH 0x10ddd4c0
+int char_script_BaseCharacter::Weapon_RangedGetTargetType(bool accurate) // FUNCTION: SHH 0x10ddd4c0 // STUB: SHH360 0x82af7c28
 {
 	IWeapon* pWeapon;
 	if (!m_owner->Inventory()->HeldItem() || !(pWeapon = rtti_cast<IWeapon>(m_owner->Inventory()->HeldItem())))
@@ -1193,7 +1193,7 @@ int char_script_BaseCharacter::Weapon_RangedGetTargetType(bool accurate) // FUNC
 
 
 
-int char_script_BaseCharacter::Weapon_GetCharacterUnderCursor(int stance) // FUNCTION: SHH 0x10ddd9d0
+int char_script_BaseCharacter::Weapon_GetCharacterUnderCursor(int stance) // FUNCTION: SHH 0x10ddd9d0 // STUB: SHH360 0x82af7ea0
 {
 	IWeapon* pWeapon;
 	if (!m_owner->Inventory()->HeldItem() || !(pWeapon = rtti_cast<IWeapon>(m_owner->Inventory()->HeldItem())))
@@ -1249,7 +1249,7 @@ int char_script_BaseCharacter::Weapon_GetCharacterUnderCursor(int stance) // FUN
 
 
 
-bool char_script_BaseCharacter::IsTargetingReticleEnabled() // FUNCTION: SHH 0x10ddded0 // Pending comparison with the retail body.
+bool char_script_BaseCharacter::IsTargetingReticleEnabled() // FUNCTION: SHH 0x10ddded0 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af1450
 {
 	return static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->Reticule_IsActive();
 
@@ -1289,7 +1289,7 @@ bool char_script_BaseCharacter::IsTargetingReticleEnabled() // FUNCTION: SHH 0x1
 
 
 
-void char_script_BaseCharacter::AddWeaponRise(float rise, float decayTime) // FUNCTION: SHH 0x10dddef0
+void char_script_BaseCharacter::AddWeaponRise(float rise, float decayTime) // FUNCTION: SHH 0x10dddef0 // FUNCTION: SHH360 0x82af1478
 {
 }
 
@@ -1299,7 +1299,7 @@ void char_script_BaseCharacter::AddWeaponRise(float rise, float decayTime) // FU
 
 
 
-void char_script_BaseCharacter::SetReticuleColor(const TRGBA& color) // FUNCTION: SHH 0x10dddf00 // Pending comparison with the retail body.
+void char_script_BaseCharacter::SetReticuleColor(const TRGBA& color) // FUNCTION: SHH 0x10dddf00 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af1480
 {
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->Reticule_SetColor(color);
 
@@ -1309,19 +1309,19 @@ void char_script_BaseCharacter::SetReticuleColor(const TRGBA& color) // FUNCTION
 
 }
 
-void char_script_BaseCharacter::Reticule_Enable() // FUNCTION: SHH 0x10dddf30 // Pending comparison with the retail body.
+void char_script_BaseCharacter::Reticule_Enable() // FUNCTION: SHH 0x10dddf30 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af14b8
 {
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->Reticule_Enable();
 }
 
-void char_script_BaseCharacter::Reticule_Disable() // FUNCTION: SHH 0x10dddf50 // Pending comparison with the retail body.
+void char_script_BaseCharacter::Reticule_Disable() // FUNCTION: SHH 0x10dddf50 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af14e0
 {
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->Reticule_Disable();
 }
 
 
 
-bool char_script_BaseCharacter::GetTargetLocUnderFlashlight(TVector* vec) // FUNCTION: SHH 0x10dddf70
+bool char_script_BaseCharacter::GetTargetLocUnderFlashlight(TVector* vec) // FUNCTION: SHH 0x10dddf70 // FUNCTION: SHH360 0x82af5208
 {
 	IAlex* pAlex = rtti_cast<IAlex>(m_owner);
 	// The PC implementation leaves the output vector untouched.
@@ -1334,7 +1334,7 @@ bool char_script_BaseCharacter::GetTargetLocUnderFlashlight(TVector* vec) // FUN
 
 
 
-void char_script_BaseCharacter::SetAccuracy(float accuracy) // FUNCTION: SHH 0x10dddfa0
+void char_script_BaseCharacter::SetAccuracy(float accuracy) // FUNCTION: SHH 0x10dddfa0 // STUB: SHH360 0x82af5278
 {
 	ICharacter* pCharacter = rtti_cast<ICharacter>(m_owner);
 	if (pCharacter && pCharacter->Inventory() && pCharacter->Inventory()->HeldItem())
@@ -1344,7 +1344,7 @@ void char_script_BaseCharacter::SetAccuracy(float accuracy) // FUNCTION: SHH 0x1
 			pWeapon->Weapon_SetAccuracyMod(accuracy, 0.0f);
 	}
 }
-void char_script_BaseCharacter::SetInaccuracy(float inaccuracy) // FUNCTION: SHH 0x10dde050
+void char_script_BaseCharacter::SetInaccuracy(float inaccuracy) // FUNCTION: SHH 0x10dde050 // STUB: SHH360 0x82af5368
 {
 	ICharacter* pCharacter = rtti_cast<ICharacter>(m_owner);
 	if (pCharacter && pCharacter->Inventory() && pCharacter->Inventory()->HeldItem())
@@ -1360,12 +1360,12 @@ void char_script_BaseCharacter::SetInaccuracy(float inaccuracy) // FUNCTION: SHH
 
 
 
-void char_script_BaseCharacter::EnableHeadTracking() // FUNCTION: SHH 0x10dde180
+void char_script_BaseCharacter::EnableHeadTracking() // FUNCTION: SHH 0x10dde180 // FUNCTION: SHH360 0x82af1508
 {
 	m_owner->m_headtrackmgr.GetController_BlockAllTargeting().Unblock();
 }
 
-void char_script_BaseCharacter::DisableHeadTracking() // FUNCTION: SHH 0x10dde1b0
+void char_script_BaseCharacter::DisableHeadTracking() // FUNCTION: SHH 0x10dde1b0 // FUNCTION: SHH360 0x82af1518
 {
 	m_owner->m_headtrackmgr.GetController_BlockAllTargeting().Block();
 }
@@ -1382,20 +1382,20 @@ void char_script_BaseCharacter::DisableHeadTracking() // FUNCTION: SHH 0x10dde1b
 
 
 
-const TVector& char_script_BaseCharacter::GetWeaponTargetBodyFollow() // FUNCTION: SHH 0x10dde1e0
+const TVector& char_script_BaseCharacter::GetWeaponTargetBodyFollow() // FUNCTION: SHH 0x10dde1e0 // STUB: SHH360 0x82af1528
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	return pCharacter->m_weaponTargetBodyFollow;
 }
 
-const TVector& char_script_BaseCharacter::GetWeaponTargetHeadFollow() // FUNCTION: SHH 0x10dde200
+const TVector& char_script_BaseCharacter::GetWeaponTargetHeadFollow() // FUNCTION: SHH 0x10dde200 // STUB: SHH360 0x82af1538
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	return pCharacter->m_weaponTargetHeadFollow;
 }
 
 
-void char_script_BaseCharacter::SetWeaponTarget(const TVector& target) // FUNCTION: SHH 0x10dde220 // Pending comparison with the retail body.
+void char_script_BaseCharacter::SetWeaponTarget(const TVector& target) // FUNCTION: SHH 0x10dde220 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af1548
 {
 	ICharacter* pCharacter = m_owner;
 	pCharacter->m_weaponTarget = target;
@@ -1404,19 +1404,19 @@ void char_script_BaseCharacter::SetWeaponTarget(const TVector& target) // FUNCTI
 
 
 
-void char_script_BaseCharacter::TwoHandWeaponIK_Enable(bool enable) // FUNCTION: SHH 0x10dde260
+void char_script_BaseCharacter::TwoHandWeaponIK_Enable(bool enable) // FUNCTION: SHH 0x10dde260 // FUNCTION: SHH360 0x82af1568
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	pCharacter->m_bTwoHandWeaponIKEnabled = enable;
 }
 
 
-bool char_script_BaseCharacter::TwoHandWeaponIK_IsEnabled() // FUNCTION: SHH 0x10dde290
+bool char_script_BaseCharacter::TwoHandWeaponIK_IsEnabled() // FUNCTION: SHH 0x10dde290 // FUNCTION: SHH360 0x82af1578
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	return pCharacter->m_bTwoHandWeaponIKEnabled;
 }
-void char_script_BaseCharacter::SetWeaponTargetStraightAhead(float numInches) // FUNCTION: SHH 0x10dde2b0
+void char_script_BaseCharacter::SetWeaponTargetStraightAhead(float numInches) // FUNCTION: SHH 0x10dde2b0 // FUNCTION: SHH360 0x82af31f0
 {
 	ICharacter* pCharacter = m_owner;
 	pCharacter->m_weaponTarget = pCharacter->Mtx_GetWorld().rl + pCharacter->Mtx_GetWorld().rz * numInches;
@@ -1428,19 +1428,19 @@ void char_script_BaseCharacter::SetWeaponTargetStraightAhead(float numInches) //
 
 
 
-void char_script_BaseCharacter::Strafe_SetTranslation(const TVector& trans) // FUNCTION: SHH 0x10dde350
+void char_script_BaseCharacter::Strafe_SetTranslation(const TVector& trans) // FUNCTION: SHH 0x10dde350 // STUB: SHH360 0x82af1588
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	pCharacter->m_rangedTranslationVec = trans;
 }
 
 
-const TVector& char_script_BaseCharacter::Camera_LookDirection() // FUNCTION: SHH 0x10dde390
+const TVector& char_script_BaseCharacter::Camera_LookDirection() // FUNCTION: SHH 0x10dde390 // FUNCTION: SHH360 0x82af15a8
 {
 	return TGO::GetCamera()->Mtx_GetWorld().rz;
 }
 
-const TVector& char_script_BaseCharacter::Camera_Position() // FUNCTION: SHH 0x10dde3b0
+const TVector& char_script_BaseCharacter::Camera_Position() // FUNCTION: SHH 0x10dde3b0 // FUNCTION: SHH360 0x82af15d0
 {
 	return TGO::GetCamera()->Mtx_GetPosition();
 }
@@ -1448,23 +1448,23 @@ const TVector& char_script_BaseCharacter::Camera_Position() // FUNCTION: SHH 0x1
 
 
 
-void char_script_BaseCharacter::SetScreenFilter(TRGBA color, int ticks_fadein, int ticks_hold, int ticks_fadeout) // FUNCTION: SHH 0x10dde3d0
+void char_script_BaseCharacter::SetScreenFilter(TRGBA color, int ticks_fadein, int ticks_hold, int ticks_fadeout) // FUNCTION: SHH 0x10dde3d0 // STUB: SHH360 0x82af15f8
 {
 	static_cast<IScreenFilterMgr*>(IScreenFilterMgr::GetSingleton())->SetScreenFilter(color, (float)(ticks_fadein + ticks_hold + ticks_fadeout) / 60.0, (float)ticks_fadein / 60.0, (float)ticks_fadeout / 60.0);
 }
 
-void char_script_BaseCharacter::SetScreenFilter_off() // FUNCTION: SHH 0x10dde450
+void char_script_BaseCharacter::SetScreenFilter_off() // FUNCTION: SHH 0x10dde450 // FUNCTION: SHH360 0x82af16a8
 {
 	static_cast<IScreenFilterMgr*>(IScreenFilterMgr::GetSingleton())->StopScreenFilter();
 }
 
-void char_script_BaseCharacter::SnapBodyAndHeadToTarget(const TVector& target) // FUNCTION: SHH 0x10dde470
+void char_script_BaseCharacter::SnapBodyAndHeadToTarget(const TVector& target) // FUNCTION: SHH 0x10dde470 // STUB: SHH360 0x82af16d0
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	pCharacter->m_weaponTargetBodyFollow = pCharacter->m_weaponTargetHeadFollow = target;
 }
 
-void char_script_BaseCharacter::HeadTrackingAdditionalRotation(float yawDegrees, float pitchDegrees, float secsToFalloffToZero) // FUNCTION: SHH 0x10dde4d0
+void char_script_BaseCharacter::HeadTrackingAdditionalRotation(float yawDegrees, float pitchDegrees, float secsToFalloffToZero) // FUNCTION: SHH 0x10dde4d0 // STUB: SHH360 0x82af5480
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -1475,7 +1475,7 @@ void char_script_BaseCharacter::HeadTrackingAdditionalRotation(float yawDegrees,
 }
 
 
-void char_script_BaseCharacter::StartRagdoll() // FUNCTION: SHH 0x10dde560
+void char_script_BaseCharacter::StartRagdoll() // FUNCTION: SHH 0x10dde560 // FUNCTION: SHH360 0x82af1700
 {
 
 	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
@@ -1494,7 +1494,7 @@ void char_script_BaseCharacter::StartRagdoll() // FUNCTION: SHH 0x10dde560
 
 
 
-void char_script_BaseCharacter::StopRagdoll() // FUNCTION: SHH 0x10dde600
+void char_script_BaseCharacter::StopRagdoll() // FUNCTION: SHH 0x10dde600 // FUNCTION: SHH360 0x82af1770
 {
 
 	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
@@ -1504,7 +1504,7 @@ void char_script_BaseCharacter::StopRagdoll() // FUNCTION: SHH 0x10dde600
 
 }
 
-void char_script_BaseCharacter::SetRagdollBlendPercent(float blendPercent, float timeToBlend) // FUNCTION: SHH 0x10dde6a0
+void char_script_BaseCharacter::SetRagdollBlendPercent(float blendPercent, float timeToBlend) // FUNCTION: SHH 0x10dde6a0 // FUNCTION: SHH360 0x82af17e0
 {
 
 	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
@@ -1514,7 +1514,7 @@ void char_script_BaseCharacter::SetRagdollBlendPercent(float blendPercent, float
 
 }
 
-float char_script_BaseCharacter::GetRagdollBlendPercent() // FUNCTION: SHH 0x10dde740
+float char_script_BaseCharacter::GetRagdollBlendPercent() // FUNCTION: SHH 0x10dde740 // FUNCTION: SHH360 0x82af1850
 {
 
 	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
@@ -1527,7 +1527,7 @@ float char_script_BaseCharacter::GetRagdollBlendPercent() // FUNCTION: SHH 0x10d
 
 }
 
-bool char_script_BaseCharacter::IsRagdolling() // FUNCTION: SHH 0x10dde7e0
+bool char_script_BaseCharacter::IsRagdolling() // FUNCTION: SHH 0x10dde7e0 // FUNCTION: SHH360 0x82af18c8
 {
 
 	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
@@ -1539,21 +1539,7 @@ bool char_script_BaseCharacter::IsRagdolling() // FUNCTION: SHH 0x10dde7e0
 
 }
 
-bool char_script_BaseCharacter::InitDeathPoseLibrary(int libraryIndex, const char* libraryAnim, int bone0, int bone1, int bone2) // FUNCTION: SHH 0x10dde880
-{
-
-	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
-
-
-
-
-
-
-
-	return false;
-}
-
-bool char_script_BaseCharacter::UseDeathPoseLibrary(int libraryIndex) // FUNCTION: SHH 0x10dde920
+bool char_script_BaseCharacter::InitDeathPoseLibrary(int libraryIndex, const char* libraryAnim, int bone0, int bone1, int bone2) // FUNCTION: SHH 0x10dde880 // FUNCTION: SHH360 0x82af1940
 {
 
 	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
@@ -1567,7 +1553,21 @@ bool char_script_BaseCharacter::UseDeathPoseLibrary(int libraryIndex) // FUNCTIO
 	return false;
 }
 
-void char_script_BaseCharacter::SetStartRagdollDeathFrame(int frame) // FUNCTION: SHH 0x10dde9c0
+bool char_script_BaseCharacter::UseDeathPoseLibrary(int libraryIndex) // FUNCTION: SHH 0x10dde920 // FUNCTION: SHH360 0x82af19b8
+{
+
+	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
+
+
+
+
+
+
+
+	return false;
+}
+
+void char_script_BaseCharacter::SetStartRagdollDeathFrame(int frame) // FUNCTION: SHH 0x10dde9c0 // FUNCTION: SHH360 0x82af1a30
 {
 
 	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
@@ -1581,7 +1581,7 @@ void char_script_BaseCharacter::SetStartRagdollDeathFrame(int frame) // FUNCTION
 
 }
 
-void char_script_BaseCharacter::SetNumberOfFramesToSample(int numberOfFrames) // FUNCTION: SHH 0x10ddea60
+void char_script_BaseCharacter::SetNumberOfFramesToSample(int numberOfFrames) // FUNCTION: SHH 0x10ddea60 // FUNCTION: SHH360 0x82af1aa0
 {
 
 	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
@@ -1595,7 +1595,7 @@ void char_script_BaseCharacter::SetNumberOfFramesToSample(int numberOfFrames) //
 
 }
 
-void char_script_BaseCharacter::ApplyLinearImpulseToRagdollBone(const TVector& impulse, int boneIndex) // FUNCTION: SHH 0x10ddeb00
+void char_script_BaseCharacter::ApplyLinearImpulseToRagdollBone(const TVector& impulse, int boneIndex) // FUNCTION: SHH 0x10ddeb00 // FUNCTION: SHH360 0x82af1b10
 {
 
 	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
@@ -1609,7 +1609,7 @@ void char_script_BaseCharacter::ApplyLinearImpulseToRagdollBone(const TVector& i
 
 }
 
-void char_script_BaseCharacter::ApplyLinearImpulseToRagdollBone(const TVector& impulse, const TIDString& boneName) // FUNCTION: SHH 0x10ddeba0
+void char_script_BaseCharacter::ApplyLinearImpulseToRagdollBone(const TVector& impulse, const TIDString& boneName) // FUNCTION: SHH 0x10ddeba0 // FUNCTION: SHH360 0x82af1b80
 {
 
 	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
@@ -1623,7 +1623,7 @@ void char_script_BaseCharacter::ApplyLinearImpulseToRagdollBone(const TVector& i
 
 }
 
-void char_script_BaseCharacter::ApplyAngularImpulseToRagdollBone(const TVector& impulse, int boneIndex) // FUNCTION: SHH 0x10ddec40
+void char_script_BaseCharacter::ApplyAngularImpulseToRagdollBone(const TVector& impulse, int boneIndex) // FUNCTION: SHH 0x10ddec40 // FUNCTION: SHH360 0x82af1bf0
 {
 
 	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
@@ -1637,7 +1637,7 @@ void char_script_BaseCharacter::ApplyAngularImpulseToRagdollBone(const TVector& 
 
 }
 
-void char_script_BaseCharacter::ApplyAngularImpulseToRagdollBone(const TVector& impulse, const TIDString& boneName) // FUNCTION: SHH 0x10ddece0
+void char_script_BaseCharacter::ApplyAngularImpulseToRagdollBone(const TVector& impulse, const TIDString& boneName) // FUNCTION: SHH 0x10ddece0 // FUNCTION: SHH360 0x82af1c60
 {
 
 	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
@@ -1651,7 +1651,7 @@ void char_script_BaseCharacter::ApplyAngularImpulseToRagdollBone(const TVector& 
 
 }
 
-void char_script_BaseCharacter::ApplyModelSpaceLinearImpulseToRagdollBone(const TVector& impulse, int boneIndex) // FUNCTION: SHH 0x10dded80
+void char_script_BaseCharacter::ApplyModelSpaceLinearImpulseToRagdollBone(const TVector& impulse, int boneIndex) // FUNCTION: SHH 0x10dded80 // FUNCTION: SHH360 0x82af1cd0
 {
 
 	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
@@ -1665,7 +1665,7 @@ void char_script_BaseCharacter::ApplyModelSpaceLinearImpulseToRagdollBone(const 
 
 }
 
-void char_script_BaseCharacter::ApplyModelSpaceLinearImpulseToRagdollBone(const TVector& impulse, const TIDString& boneName) // FUNCTION: SHH 0x10ddee20
+void char_script_BaseCharacter::ApplyModelSpaceLinearImpulseToRagdollBone(const TVector& impulse, const TIDString& boneName) // FUNCTION: SHH 0x10ddee20 // FUNCTION: SHH360 0x82af1d40
 {
 
 	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
@@ -1679,7 +1679,7 @@ void char_script_BaseCharacter::ApplyModelSpaceLinearImpulseToRagdollBone(const 
 
 }
 
-void char_script_BaseCharacter::ApplyModelSpaceAngularImpulseToRagdollBone(const TVector& impulse, int boneIndex) // FUNCTION: SHH 0x10ddeec0
+void char_script_BaseCharacter::ApplyModelSpaceAngularImpulseToRagdollBone(const TVector& impulse, int boneIndex) // FUNCTION: SHH 0x10ddeec0 // FUNCTION: SHH360 0x82af1db0
 {
 
 	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
@@ -1693,7 +1693,7 @@ void char_script_BaseCharacter::ApplyModelSpaceAngularImpulseToRagdollBone(const
 
 }
 
-void char_script_BaseCharacter::ApplyModelSpaceAngularImpulseToRagdollBone(const TVector& impulse, const TIDString& boneName) // FUNCTION: SHH 0x10ddef60
+void char_script_BaseCharacter::ApplyModelSpaceAngularImpulseToRagdollBone(const TVector& impulse, const TIDString& boneName) // FUNCTION: SHH 0x10ddef60 // FUNCTION: SHH360 0x82af1e20
 {
 
 	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
@@ -1707,7 +1707,7 @@ void char_script_BaseCharacter::ApplyModelSpaceAngularImpulseToRagdollBone(const
 
 }
 
-int char_script_BaseCharacter::GetRagdollBoneIndex(const TIDString& name) // FUNCTION: SHH 0x10ddf000
+int char_script_BaseCharacter::GetRagdollBoneIndex(const TIDString& name) // FUNCTION: SHH 0x10ddf000 // FUNCTION: SHH360 0x82af1e90
 {
 
 	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
@@ -1723,7 +1723,7 @@ int char_script_BaseCharacter::GetRagdollBoneIndex(const TIDString& name) // FUN
 
 }
 
-void char_script_BaseCharacter::SetRagdollOnDeathAngularVelocityScale(float scale) // FUNCTION: SHH 0x10ddf0b0
+void char_script_BaseCharacter::SetRagdollOnDeathAngularVelocityScale(float scale) // FUNCTION: SHH 0x10ddf0b0 // FUNCTION: SHH360 0x82af1f08
 {
 
 	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
@@ -1737,7 +1737,7 @@ void char_script_BaseCharacter::SetRagdollOnDeathAngularVelocityScale(float scal
 
 }
 
-void char_script_BaseCharacter::SetRagdollOnDeathLinearVelocityScale(float scale) // FUNCTION: SHH 0x10ddf150
+void char_script_BaseCharacter::SetRagdollOnDeathLinearVelocityScale(float scale) // FUNCTION: SHH 0x10ddf150 // FUNCTION: SHH360 0x82af1f78
 {
 
 	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
@@ -1751,7 +1751,7 @@ void char_script_BaseCharacter::SetRagdollOnDeathLinearVelocityScale(float scale
 
 }
 
-void char_script_BaseCharacter::SetRagdollFriction(float friction) // FUNCTION: SHH 0x10ddf1f0
+void char_script_BaseCharacter::SetRagdollFriction(float friction) // FUNCTION: SHH 0x10ddf1f0 // FUNCTION: SHH360 0x82af1fe8
 {
 
 	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
@@ -1764,7 +1764,7 @@ void char_script_BaseCharacter::SetRagdollFriction(float friction) // FUNCTION: 
 
 
 }
-void char_script_BaseCharacter::SetRagdollBoneFriction(float friction, int boneIndex) // FUNCTION: SHH 0x10ddf290
+void char_script_BaseCharacter::SetRagdollBoneFriction(float friction, int boneIndex) // FUNCTION: SHH 0x10ddf290 // FUNCTION: SHH360 0x82af2058
 {
 
 	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
@@ -1777,7 +1777,7 @@ void char_script_BaseCharacter::SetRagdollBoneFriction(float friction, int boneI
 
 
 }
-void char_script_BaseCharacter::SetRagdollBoneFriction(float friction, const TIDString& boneName) // FUNCTION: SHH 0x10ddf330
+void char_script_BaseCharacter::SetRagdollBoneFriction(float friction, const TIDString& boneName) // FUNCTION: SHH 0x10ddf330 // FUNCTION: SHH360 0x82af20c8
 {
 
 	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
@@ -1790,7 +1790,7 @@ void char_script_BaseCharacter::SetRagdollBoneFriction(float friction, const TID
 
 
 }
-void char_script_BaseCharacter::SetRagdollBoneMass(float mass, int boneIndex) // FUNCTION: SHH 0x10ddf3d0
+void char_script_BaseCharacter::SetRagdollBoneMass(float mass, int boneIndex) // FUNCTION: SHH 0x10ddf3d0 // FUNCTION: SHH360 0x82af2138
 {
 
 	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
@@ -1803,7 +1803,7 @@ void char_script_BaseCharacter::SetRagdollBoneMass(float mass, int boneIndex) //
 
 
 }
-void char_script_BaseCharacter::SetRagdollBoneMass(float mass, const TIDString& boneName) // FUNCTION: SHH 0x10ddf470
+void char_script_BaseCharacter::SetRagdollBoneMass(float mass, const TIDString& boneName) // FUNCTION: SHH 0x10ddf470 // FUNCTION: SHH360 0x82af21a8
 {
 
 	ASSERTMSG(FALSE, TErrorString("Function Deprecated talk to Neal"));
@@ -1820,7 +1820,7 @@ void char_script_BaseCharacter::SetRagdollBoneMass(float mass, const TIDString& 
 
 
 
-void char_script_BaseCharacter::GrappleCam_AddBehavior(float tweenFrames, TINTERPTYPE interpolation, int priority, unsigned int slotFlags, int behaviorType, int objectID, const TIDString& boneName, const TVector& vector, float roll) // FUNCTION: SHH 0x10ddf510
+void char_script_BaseCharacter::GrappleCam_AddBehavior(float tweenFrames, TINTERPTYPE interpolation, int priority, unsigned int slotFlags, int behaviorType, int objectID, const TIDString& boneName, const TVector& vector, float roll) // FUNCTION: SHH 0x10ddf510 // FUNCTION: SHH360 0x82af5520
 {
 	TCamComGrapple* pCam = rtti_cast<TCamComGrapple>(TGO::GetCameraManager()->GetPrimaryCamera()->FindComponent(CAMERA_COMPONENT_GRAPPLE));
 	if (pCam)
@@ -1828,7 +1828,7 @@ void char_script_BaseCharacter::GrappleCam_AddBehavior(float tweenFrames, TINTER
 }
 
 
-void char_script_BaseCharacter::GrappleCam_AddBehavior(float tweenFrames, TINTERPTYPE interpolation, int priority, unsigned int slotFlags, int behaviorType, int objectID, const TIDString& boneName, const TVector& vector, float roll, int behaviorType2, int objectID2, const TIDString& boneName2, const TVector& vector2, float roll2) // FUNCTION: SHH 0x10ddf5a0
+void char_script_BaseCharacter::GrappleCam_AddBehavior(float tweenFrames, TINTERPTYPE interpolation, int priority, unsigned int slotFlags, int behaviorType, int objectID, const TIDString& boneName, const TVector& vector, float roll, int behaviorType2, int objectID2, const TIDString& boneName2, const TVector& vector2, float roll2) // FUNCTION: SHH 0x10ddf5a0 // FUNCTION: SHH360 0x82af55f8
 {
 	TCamComGrapple* pCam = rtti_cast<TCamComGrapple>(TGO::GetCameraManager()->GetPrimaryCamera()->FindComponent(CAMERA_COMPONENT_GRAPPLE));
 	if (pCam)
@@ -1836,41 +1836,41 @@ void char_script_BaseCharacter::GrappleCam_AddBehavior(float tweenFrames, TINTER
 }
 
 
-void char_script_BaseCharacter::GrappleCam_AddTranslateBehavior(float deltaX, float deltaY, float deltaZ, int tweenFrames, TINTERPTYPE interpolation, int priority, unsigned int slotFlags) // FUNCTION: SHH 0x10ddf650
+void char_script_BaseCharacter::GrappleCam_AddTranslateBehavior(float deltaX, float deltaY, float deltaZ, int tweenFrames, TINTERPTYPE interpolation, int priority, unsigned int slotFlags) // FUNCTION: SHH 0x10ddf650 // FUNCTION: SHH360 0x82af5700
 {
 	TCamComGrapple* pCam = rtti_cast<TCamComGrapple>(TGO::GetCameraManager()->GetPrimaryCamera()->FindComponent(CAMERA_COMPONENT_GRAPPLE));
 	if (pCam)
 		pCam->AddTranslateBehavior(TVector(deltaX, deltaY, deltaZ), static_cast<float>(tweenFrames) * (1.0f / 60.0f), interpolation, priority, slotFlags);
 }
 
-void char_script_BaseCharacter::GrappleCam_AddTranslateToBehavior(const TAttachmentInfo& att, int tweenFrames, TINTERPTYPE interpolation, int priority, unsigned int slotFlags) // FUNCTION: SHH 0x10ddf6f0
+void char_script_BaseCharacter::GrappleCam_AddTranslateToBehavior(const TAttachmentInfo& att, int tweenFrames, TINTERPTYPE interpolation, int priority, unsigned int slotFlags) // FUNCTION: SHH 0x10ddf6f0 // FUNCTION: SHH360 0x82af57e0
 {
 	TCamComGrapple* pCam = rtti_cast<TCamComGrapple>(TGO::GetCameraManager()->GetPrimaryCamera()->FindComponent(CAMERA_COMPONENT_GRAPPLE));
 	if (pCam)
 		pCam->AddTranslateToBehavior(att.GetObjectID(), att.GetBoneName(), att.GetOffset(), static_cast<float>(tweenFrames) * (1.0f / 60.0f), interpolation, priority, slotFlags);
 }
 
-void char_script_BaseCharacter::GrappleCam_AddFocusToBehavior(const TAttachmentInfo& att, float roll, int tweenFrames, TINTERPTYPE interpolation, int priority, unsigned int slotFlags) // FUNCTION: SHH 0x10ddf7c0
+void char_script_BaseCharacter::GrappleCam_AddFocusToBehavior(const TAttachmentInfo& att, float roll, int tweenFrames, TINTERPTYPE interpolation, int priority, unsigned int slotFlags) // FUNCTION: SHH 0x10ddf7c0 // FUNCTION: SHH360 0x82af58b0
 {
 	TCamComGrapple* pCam = rtti_cast<TCamComGrapple>(TGO::GetCameraManager()->GetPrimaryCamera()->FindComponent(CAMERA_COMPONENT_GRAPPLE));
 	if (pCam)
 		pCam->AddFocusToBehavior(att.GetObjectID(), att.GetBoneName(), att.GetOffset(), roll * RADIANS_PER_DEGREE, static_cast<float>(tweenFrames) * (1.0f / 60.0f), interpolation, priority, slotFlags);
 }
 
-void char_script_BaseCharacter::GrappleCam_AddTranslateToFocusToBehavior(const TAttachmentInfo& pos, const TAttachmentInfo& foc, float roll, int tweenFrames, TINTERPTYPE interpolation, int priority, unsigned int slotFlags) // FUNCTION: SHH 0x10ddf8a0
+void char_script_BaseCharacter::GrappleCam_AddTranslateToFocusToBehavior(const TAttachmentInfo& pos, const TAttachmentInfo& foc, float roll, int tweenFrames, TINTERPTYPE interpolation, int priority, unsigned int slotFlags) // FUNCTION: SHH 0x10ddf8a0 // FUNCTION: SHH360 0x82af5998
 {
 	TCamComGrapple* pCam = rtti_cast<TCamComGrapple>(TGO::GetCameraManager()->GetPrimaryCamera()->FindComponent(CAMERA_COMPONENT_GRAPPLE));
 	if (pCam)
 		pCam->AddTranslateToFocusToBehavior(pos.GetObjectID(), pos.GetBoneName(), pos.GetOffset(), foc.GetObjectID(), foc.GetBoneName(), foc.GetOffset(), roll * RADIANS_PER_DEGREE, static_cast<float>(tweenFrames) * (1.0f / 60.0f), interpolation, priority, slotFlags);
 }
 
-void char_script_BaseCharacter::GrappleCam_AddRotateBehavior(float pitch, float yaw, float roll, int tweenFrames, TINTERPTYPE interpolation, int priority, unsigned int slotFlags) // FUNCTION: SHH 0x10ddf9d0
+void char_script_BaseCharacter::GrappleCam_AddRotateBehavior(float pitch, float yaw, float roll, int tweenFrames, TINTERPTYPE interpolation, int priority, unsigned int slotFlags) // FUNCTION: SHH 0x10ddf9d0 // FUNCTION: SHH360 0x82af5aa8
 {
 	TCamComGrapple* pCam = rtti_cast<TCamComGrapple>(TGO::GetCameraManager()->GetPrimaryCamera()->FindComponent(CAMERA_COMPONENT_GRAPPLE));
 	if (pCam)
 		pCam->AddRotateBehavior(TVector(pitch * RADIANS_PER_DEGREE, yaw * RADIANS_PER_DEGREE, roll * RADIANS_PER_DEGREE), static_cast<float>(tweenFrames) * (1.0f / 60.0f), interpolation, priority, slotFlags);
 }
-void char_script_BaseCharacter::GrappleCam_ExecuteBestBehavior(bool sortByDistance, bool untriggerOnFail) // FUNCTION: SHH 0x10ddfa90
+void char_script_BaseCharacter::GrappleCam_ExecuteBestBehavior(bool sortByDistance, bool untriggerOnFail) // FUNCTION: SHH 0x10ddfa90 // FUNCTION: SHH360 0x82af5b98
 {
 	TCamComGrapple* pCam = rtti_cast<TCamComGrapple>(TGO::GetCameraManager()->GetPrimaryCamera()->FindComponent(CAMERA_COMPONENT_GRAPPLE));
 	if (pCam)
@@ -1882,7 +1882,7 @@ void char_script_BaseCharacter::GrappleCam_ExecuteBestBehavior(bool sortByDistan
 }
 
 
-void char_script_BaseCharacter::GrappleCam_Trigger() // FUNCTION: SHH 0x10ddfaf0
+void char_script_BaseCharacter::GrappleCam_Trigger() // FUNCTION: SHH 0x10ddfaf0 // FUNCTION: SHH360 0x82af2218
 {
 	ICameraControl* pCam = TGO::GetCameraManager()->FindDefaultCamera("Grapple");
 	if (pCam)
@@ -1890,12 +1890,12 @@ void char_script_BaseCharacter::GrappleCam_Trigger() // FUNCTION: SHH 0x10ddfaf0
 }
 
 
-void char_script_BaseCharacter::GrappleCam_UnTrigger() // FUNCTION: SHH 0x10ddfb30
+void char_script_BaseCharacter::GrappleCam_UnTrigger() // FUNCTION: SHH 0x10ddfb30 // FUNCTION: SHH360 0x82af2268
 {
 	ICameraControl* pCam = TGO::GetCameraManager()->FindDefaultCamera("Grapple");
 	if (pCam) pCam->UnTrigger();
 }
-void char_script_BaseCharacter::GrappleCam_ClearBehaviors() // FUNCTION: SHH 0x10ddfb70
+void char_script_BaseCharacter::GrappleCam_ClearBehaviors() // FUNCTION: SHH 0x10ddfb70 // FUNCTION: SHH360 0x82af5c38
 {
 	TCamComGrapple* pCam = rtti_cast<TCamComGrapple>(TGO::GetCameraManager()->GetPrimaryCamera()->FindComponent(CAMERA_COMPONENT_GRAPPLE));
 	if (pCam)
@@ -1903,17 +1903,17 @@ void char_script_BaseCharacter::GrappleCam_ClearBehaviors() // FUNCTION: SHH 0x1
 
 }
 
-bool char_script_BaseCharacter::IsCameraBlendingActive() // FUNCTION: SHH 0x10ddfbb0
+bool char_script_BaseCharacter::IsCameraBlendingActive() // FUNCTION: SHH 0x10ddfbb0 // FUNCTION: SHH360 0x82af22b8
 {
 	return TGO::GetCameraManager()->m_blender.IsActive();
 }
 
-bool char_script_BaseCharacter::IsCameraInputLocked() // FUNCTION: SHH 0x10ddfbe0
+bool char_script_BaseCharacter::IsCameraInputLocked() // FUNCTION: SHH 0x10ddfbe0 // FUNCTION: SHH360 0x82af22e0
 {
 	return TGO::GetCameraManager()->IsCameraInputLocked();
 }
 
-void char_script_BaseCharacter::AlignedMeleeCam_Move(const TVector& offset, float seconds) // FUNCTION: SHH 0x10ddfc10
+void char_script_BaseCharacter::AlignedMeleeCam_Move(const TVector& offset, float seconds) // FUNCTION: SHH 0x10ddfc10 // FUNCTION: SHH360 0x82af5cb8
 {
 	TCamComAlignedMelee* pCam = rtti_cast<TCamComAlignedMelee>(TGO::GetCameraManager()->GetPrimaryCamera()->FindComponent(CAMERA_COMPONENT_ALIGNED_MELEE));
 	if (pCam)
@@ -1925,47 +1925,47 @@ void char_script_BaseCharacter::AlignedMeleeCam_Move(const TVector& offset, floa
 
 
 
-void char_script_BaseCharacter::Hud_TriggerStrugglePrompt(int buttonType) // FUNCTION: SHH 0x10ddfc60 // Pending comparison with the retail body.
+void char_script_BaseCharacter::Hud_TriggerStrugglePrompt(int buttonType) // FUNCTION: SHH 0x10ddfc60 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af2308
 {
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->StrugglePrompt_Activate(buttonType);
 }
 
-void char_script_BaseCharacter::Hud_UntriggerStrugglePrompt() // FUNCTION: SHH 0x10ddfc90 // Pending comparison with the retail body.
+void char_script_BaseCharacter::Hud_UntriggerStrugglePrompt() // FUNCTION: SHH 0x10ddfc90 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af2340
 {
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->StrugglePrompt_Deactivate();
 }
 
-void char_script_BaseCharacter::Hud_TriggerTextMessage(TIDString textTag, float timeToDisplay) // FUNCTION: SHH 0x10ddfcb0 // Verify the queued message arguments and string lifetimes.
+void char_script_BaseCharacter::Hud_TriggerTextMessage(TIDString textTag, float timeToDisplay) // FUNCTION: SHH 0x10ddfcb0 // Verify the queued message arguments and string lifetimes. // FUNCTION: SHH360 0x82af2368
 {
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->TextMessage_Queue(textTag, TIDStringLiteral("White"), timeToDisplay, TML_Bottom, _UI::Justify_Center_Left_Aligned, false);
 }
 
-void char_script_BaseCharacter::Hud_UntriggerTextMessage(TIDString message) // FUNCTION: SHH 0x10ddfd70 // Verify parameter copy and destruction.
+void char_script_BaseCharacter::Hud_UntriggerTextMessage(TIDString message) // FUNCTION: SHH 0x10ddfd70 // Verify parameter copy and destruction. // FUNCTION: SHH360 0x82af2410
 {
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->TextMessage_Remove(message);
 }
 
-void char_script_BaseCharacter::Hud_TriggerDeathScreen() // FUNCTION: SHH 0x10ddfde0 // Pending comparison with the retail body.
+void char_script_BaseCharacter::Hud_TriggerDeathScreen() // FUNCTION: SHH 0x10ddfde0 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af2470
 {
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->Death_TriggerScreen();
 }
 
-void char_script_BaseCharacter::Hud_UntriggerDeathScreen() // FUNCTION: SHH 0x10ddfe00 // Pending comparison with the retail body.
+void char_script_BaseCharacter::Hud_UntriggerDeathScreen() // FUNCTION: SHH 0x10ddfe00 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af2498
 {
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->Death_UnTriggerScreen();
 }
 
-void char_script_BaseCharacter::Hud_DisableCombatWheel(bool bDisable) // FUNCTION: SHH 0x10ddfe20 // Pending comparison with the retail body.
+void char_script_BaseCharacter::Hud_DisableCombatWheel(bool bDisable) // FUNCTION: SHH 0x10ddfe20 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af24c0
 {
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->CombatWheel_DisableWheel(bDisable);
 }
 
-void char_script_BaseCharacter::Hud_DisableInventoryWheel(bool bDisable) // FUNCTION: SHH 0x10ddfe50 // Pending comparison with the retail body.
+void char_script_BaseCharacter::Hud_DisableInventoryWheel(bool bDisable) // FUNCTION: SHH 0x10ddfe50 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af24f8
 {
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->QuickInventory_DisableWheel(bDisable);
 }
 
-void char_script_BaseCharacter::Hud_IncreaseMaxHealth() // FUNCTION: SHH 0x10ddfe80
+void char_script_BaseCharacter::Hud_IncreaseMaxHealth() // FUNCTION: SHH 0x10ddfe80 // FUNCTION: SHH360 0x82af32b0
 {
 	TVariableDefinition variableDef;
 
@@ -1978,7 +1978,7 @@ void char_script_BaseCharacter::Hud_IncreaseMaxHealth() // FUNCTION: SHH 0x10ddf
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->HealthBar_IncreaseMax();
 }
 
-void char_script_BaseCharacter::IncreaseMaxHealthPickedUp() // FUNCTION: SHH 0x10ddff60
+void char_script_BaseCharacter::IncreaseMaxHealthPickedUp() // FUNCTION: SHH 0x10ddff60 // FUNCTION: SHH360 0x82af33a8
 {
 	TVariableDefinition variableDef;
 
@@ -1991,7 +1991,7 @@ void char_script_BaseCharacter::IncreaseMaxHealthPickedUp() // FUNCTION: SHH 0x1
 	}
 }
 
-void char_script_BaseCharacter::IncreasePicturePickups() // FUNCTION: SHH 0x10de0040
+void char_script_BaseCharacter::IncreasePicturePickups() // FUNCTION: SHH 0x10de0040 // FUNCTION: SHH360 0x82af34c0
 {
 	TVariableDefinition variableDef;
 
@@ -2004,17 +2004,17 @@ void char_script_BaseCharacter::IncreasePicturePickups() // FUNCTION: SHH 0x10de
 	}
 }
 
-void char_script_BaseCharacter::Hud_ActivateHealthBar(float time) // FUNCTION: SHH 0x10de0120 // Pending comparison with the retail body.
+void char_script_BaseCharacter::Hud_ActivateHealthBar(float time) // FUNCTION: SHH 0x10de0120 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af2530
 {
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->HealthBar_Activate(time);
 }
 
-void char_script_BaseCharacter::Hud_DeactivateHealthBar() // FUNCTION: SHH 0x10de0150 // Pending comparison with the retail body.
+void char_script_BaseCharacter::Hud_DeactivateHealthBar() // FUNCTION: SHH 0x10de0150 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af2568
 {
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->HealthBar_Deactivate();
 }
 
-void char_script_BaseCharacter::Hud_ActivateFlashlightBar() // FUNCTION: SHH 0x10de0170
+void char_script_BaseCharacter::Hud_ActivateFlashlightBar() // FUNCTION: SHH 0x10de0170 // FUNCTION: SHH360 0x82af2590
 {
 }
 
@@ -2034,32 +2034,32 @@ void char_script_BaseCharacter::Hud_ActivateFlashlightBar() // FUNCTION: SHH 0x1
 
 
 
-bool char_script_BaseCharacter::Hud_IsStrugglePromptActive() // FUNCTION: SHH 0x10de0230 // Pending comparison with the retail body.
+bool char_script_BaseCharacter::Hud_IsStrugglePromptActive() // FUNCTION: SHH 0x10de0230 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af25f0
 {
 	return static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->StrugglePrompt_IsActive();
 }
 
-bool char_script_BaseCharacter::Hud_IsCombatWheelActive() // FUNCTION: SHH 0x10de0250 // Pending comparison with the retail body.
+bool char_script_BaseCharacter::Hud_IsCombatWheelActive() // FUNCTION: SHH 0x10de0250 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af2618
 {
 	return static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->CombatWheel_IsActive();
 }
 
-bool char_script_BaseCharacter::Hud_IsCombatWheelDisabled() // FUNCTION: SHH 0x10de0270 // Pending comparison with the retail body.
+bool char_script_BaseCharacter::Hud_IsCombatWheelDisabled() // FUNCTION: SHH 0x10de0270 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af2640
 {
 	return static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->CombatWheel_IsDisabled();
 }
 
-bool char_script_BaseCharacter::Hud_IsPrecisionCameraVerticallyInverted() // FUNCTION: SHH 0x10de0290 // Awaiting comparison of the global parameter lookup.
+bool char_script_BaseCharacter::Hud_IsPrecisionCameraVerticallyInverted() // FUNCTION: SHH 0x10de0290 // Awaiting comparison of the global parameter lookup. // FUNCTION: SHH360 0x82af2668
 {
 	return IStandard->base.pIF->pDynamicParams->cameraInvertFirstVert;
 }
 
-bool char_script_BaseCharacter::Hud_IsPlayerInTextMessage() // FUNCTION: SHH 0x10de02b0
+bool char_script_BaseCharacter::Hud_IsPlayerInTextMessage() // FUNCTION: SHH 0x10de02b0 // FUNCTION: SHH360 0x82af2680
 {
 	return ISilentHillTextMessageBound::GetCurrentBound() != 0;
 }
 
-bool char_script_BaseCharacter::ConsoleAddVariable(const char* const name, int* varRef, const char* const description) // FUNCTION: SHH 0x10de02d0
+bool char_script_BaseCharacter::ConsoleAddVariable(const char* const name, int* varRef, const char* const description) // FUNCTION: SHH 0x10de02d0 // FUNCTION: SHH360 0x82af2698
 {
 	return IStandard->base.pIF->lpConsole->Variables().AddVariable(name, varRef, description, 0, true, INT_MIN + 2, INT_MAX);
 }
@@ -2069,7 +2069,7 @@ bool char_script_BaseCharacter::ConsoleAddVariable(const char* const name, int* 
 
 
 
-bool char_script_BaseCharacter::Swarm_AreAttachmentPointsAvailable() // FUNCTION: SHH 0x10de0330
+bool char_script_BaseCharacter::Swarm_AreAttachmentPointsAvailable() // FUNCTION: SHH 0x10de0330 // FUNCTION: SHH360 0x82af2710
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	return pCharacter->GetSwarmAttachmentManager()->AreAttachmentPointsAvailable();
@@ -2077,28 +2077,28 @@ bool char_script_BaseCharacter::Swarm_AreAttachmentPointsAvailable() // FUNCTION
 
 
 
-bool char_script_BaseCharacter::Swarm_IsAnyAttachmentPointOccupied() // FUNCTION: SHH 0x10de0360
+bool char_script_BaseCharacter::Swarm_IsAnyAttachmentPointOccupied() // FUNCTION: SHH 0x10de0360 // FUNCTION: SHH360 0x82af2738
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	return pCharacter->GetSwarmAttachmentManager()->IsAnyAttachmentPointOccupied();
 }
 
 
-bool char_script_BaseCharacter::Swarm_IsAnyAttachmentPointClaimed() // FUNCTION: SHH 0x10de0390
+bool char_script_BaseCharacter::Swarm_IsAnyAttachmentPointClaimed() // FUNCTION: SHH 0x10de0390 // FUNCTION: SHH360 0x82af2760
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	return pCharacter->GetSwarmAttachmentManager()->IsAnyAttachmentPointClaimed();
 }
 
 
-int char_script_BaseCharacter::Swarm_GetNextAvailableAttachment(int startFrom) // FUNCTION: SHH 0x10de03c0
+int char_script_BaseCharacter::Swarm_GetNextAvailableAttachment(int startFrom) // FUNCTION: SHH 0x10de03c0 // FUNCTION: SHH360 0x82af2788
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	return pCharacter->GetSwarmAttachmentManager()->GetNextAttachment(true, startFrom);
 }
 
 
-int char_script_BaseCharacter::Swarm_GetNextOccupiedAttachment(int startFrom) // FUNCTION: SHH 0x10de03f0
+int char_script_BaseCharacter::Swarm_GetNextOccupiedAttachment(int startFrom) // FUNCTION: SHH 0x10de03f0 // FUNCTION: SHH360 0x82af27c8
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	return pCharacter->GetSwarmAttachmentManager()->GetNextAttachment(false, startFrom);
@@ -2106,21 +2106,21 @@ int char_script_BaseCharacter::Swarm_GetNextOccupiedAttachment(int startFrom) //
 
 
 
-bool char_script_BaseCharacter::Swarm_StartFlyingToAttachment(int attachmentID, float travelTime) // FUNCTION: SHH 0x10de0420
+bool char_script_BaseCharacter::Swarm_StartFlyingToAttachment(int attachmentID, float travelTime) // FUNCTION: SHH 0x10de0420 // FUNCTION: SHH360 0x82af2808
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	return pCharacter->GetSwarmAttachmentManager()->StartFlyingToAttachment(attachmentID, travelTime);
 }
 
 
-void char_script_BaseCharacter::Swarm_StartFlyingToCharacter(int targetID, const TVector& offset, float speed) // FUNCTION: SHH 0x10de0460
+void char_script_BaseCharacter::Swarm_StartFlyingToCharacter(int targetID, const TVector& offset, float speed) // FUNCTION: SHH 0x10de0460 // FUNCTION: SHH360 0x82af2850
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	pCharacter->GetSwarmAttachmentManager()->StartFlyingToCharacter(targetID, offset, speed);
 }
 
 
-void char_script_BaseCharacter::Swarm_StopFlying() // FUNCTION: SHH 0x10de04a0
+void char_script_BaseCharacter::Swarm_StopFlying() // FUNCTION: SHH 0x10de04a0 // FUNCTION: SHH360 0x82af28a8
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	pCharacter->GetSwarmAttachmentManager()->StopFlying();
@@ -2128,14 +2128,14 @@ void char_script_BaseCharacter::Swarm_StopFlying() // FUNCTION: SHH 0x10de04a0
 
 
 
-void char_script_BaseCharacter::Swarm_RegisterAttachment(const char* pBoneName, float priority, short attachSeq, const char* detachSeq) // FUNCTION: SHH 0x10de04d0
+void char_script_BaseCharacter::Swarm_RegisterAttachment(const char* pBoneName, float priority, short attachSeq, const char* detachSeq) // FUNCTION: SHH 0x10de04d0 // FUNCTION: SHH360 0x82af28d0
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	pCharacter->GetSwarmAttachmentManager()->RegisterAttachment(pBoneName, priority, attachSeq, detachSeq);
 }
 
 
-void char_script_BaseCharacter::Swarm_AllAttachmentsRegistered() // FUNCTION: SHH 0x10de0510
+void char_script_BaseCharacter::Swarm_AllAttachmentsRegistered() // FUNCTION: SHH 0x10de0510 // FUNCTION: SHH360 0x82af2918
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	pCharacter->GetSwarmAttachmentManager()->AllAttachmentsRegistered();
@@ -2143,48 +2143,48 @@ void char_script_BaseCharacter::Swarm_AllAttachmentsRegistered() // FUNCTION: SH
 
 
 
-float char_script_BaseCharacter::Swarm_HowMuchFlightIsComplete() // FUNCTION: SHH 0x10de0540
+float char_script_BaseCharacter::Swarm_HowMuchFlightIsComplete() // FUNCTION: SHH 0x10de0540 // FUNCTION: SHH360 0x82af2940
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	return pCharacter->GetSwarmAttachmentManager()->HowMuchFlightIsComplete();
 }
 
 
-float char_script_BaseCharacter::Swarm_GetDistanceSqFromPlayer() // FUNCTION: SHH 0x10de0570
+float char_script_BaseCharacter::Swarm_GetDistanceSqFromPlayer() // FUNCTION: SHH 0x10de0570 // FUNCTION: SHH360 0x82af2968
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	return pCharacter->GetSwarmAttachmentManager()->GetDistanceSqFromPlayer();
 }
 
 
-void char_script_BaseCharacter::Swarm_SetFlightSpeed(float speed0to1) // FUNCTION: SHH 0x10de05a0
+void char_script_BaseCharacter::Swarm_SetFlightSpeed(float speed0to1) // FUNCTION: SHH 0x10de05a0 // FUNCTION: SHH360 0x82af2990
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	pCharacter->GetSwarmAttachmentManager()->SetFlightSpeed(speed0to1);
 }
 
 
-void char_script_BaseCharacter::Swarm_MakeFacingBlendTargetTheAttachment() // FUNCTION: SHH 0x10de05d0
+void char_script_BaseCharacter::Swarm_MakeFacingBlendTargetTheAttachment() // FUNCTION: SHH 0x10de05d0 // FUNCTION: SHH360 0x82af29c8
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	pCharacter->GetSwarmAttachmentManager()->SetBlendToAttachment(true);
 }
 
 
-void char_script_BaseCharacter::Swarm_MakeFacingBlendTargetTheGround() // FUNCTION: SHH 0x10de0600
+void char_script_BaseCharacter::Swarm_MakeFacingBlendTargetTheGround() // FUNCTION: SHH 0x10de0600 // FUNCTION: SHH360 0x82af29f8
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	pCharacter->GetSwarmAttachmentManager()->SetBlendToAttachment(false);
 }
 
 
-void char_script_BaseCharacter::Swarm_SetFacingBlendTarget(float blend0to1) // FUNCTION: SHH 0x10de0630
+void char_script_BaseCharacter::Swarm_SetFacingBlendTarget(float blend0to1) // FUNCTION: SHH 0x10de0630 // FUNCTION: SHH360 0x82af2a28
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	pCharacter->GetSwarmAttachmentManager()->SetBlendAmount(blend0to1);
 }
 
-bool char_script_BaseCharacter::Swarm_AttachToAttachmentPoint() // FUNCTION: SHH 0x10de0660
+bool char_script_BaseCharacter::Swarm_AttachToAttachmentPoint() // FUNCTION: SHH 0x10de0660 // STUB: SHH360 0x82af5d58
 {
 	ICharacterSilentHill* pSHVChar = static_cast<ICharacterSilentHill*>(m_owner);
 	if (pSHVChar->GetSwarmAttachmentManager()->Attach())
@@ -2209,41 +2209,41 @@ bool char_script_BaseCharacter::Swarm_AttachToAttachmentPoint() // FUNCTION: SHH
 
 
 
-bool char_script_BaseCharacter::Swarm_MidairCollision() // FUNCTION: SHH 0x10de0700
+bool char_script_BaseCharacter::Swarm_MidairCollision() // FUNCTION: SHH 0x10de0700 // FUNCTION: SHH360 0x82af2a60
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	return pCharacter->GetSwarmAttachmentManager()->MidairCollision();
 }
 
 
-void char_script_BaseCharacter::Swarm_SetStartTangentOffset(float x, float y, float z, float blendTimeInSecs) // FUNCTION: SHH 0x10de0730
+void char_script_BaseCharacter::Swarm_SetStartTangentOffset(float x, float y, float z, float blendTimeInSecs) // FUNCTION: SHH 0x10de0730 // FUNCTION: SHH360 0x82af35d8
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	pCharacter->GetSwarmAttachmentManager()->SetTangentOffset(true, TVector(x, y, z), blendTimeInSecs);
 }
 
 
-void char_script_BaseCharacter::Swarm_SetEndTangentOffset(float x, float y, float z, float blendTimeInSecs) // FUNCTION: SHH 0x10de0790
+void char_script_BaseCharacter::Swarm_SetEndTangentOffset(float x, float y, float z, float blendTimeInSecs) // FUNCTION: SHH 0x10de0790 // FUNCTION: SHH360 0x82af3630
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	pCharacter->GetSwarmAttachmentManager()->SetTangentOffset(false, TVector(x, y, z), blendTimeInSecs);
 }
 
 
-void char_script_BaseCharacter::Swarm_SetStartOffset(float x, float y, float z, float blendTimeInSecs) // FUNCTION: SHH 0x10de07f0
+void char_script_BaseCharacter::Swarm_SetStartOffset(float x, float y, float z, float blendTimeInSecs) // FUNCTION: SHH 0x10de07f0 // FUNCTION: SHH360 0x82af3688
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	pCharacter->GetSwarmAttachmentManager()->SetOffset(true, TVector(x, y, z), blendTimeInSecs);
 }
 
 
-void char_script_BaseCharacter::Swarm_SetEndOffset(float x, float y, float z, float blendTimeInSecs) // FUNCTION: SHH 0x10de0850
+void char_script_BaseCharacter::Swarm_SetEndOffset(float x, float y, float z, float blendTimeInSecs) // FUNCTION: SHH 0x10de0850 // FUNCTION: SHH360 0x82af36e0
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	pCharacter->GetSwarmAttachmentManager()->SetOffset(false, TVector(x, y, z), blendTimeInSecs);
 }
 
-void char_script_BaseCharacter::Swarm_DetachBugOnAttachment(int attachmentID) // FUNCTION: SHH 0x10de08b0
+void char_script_BaseCharacter::Swarm_DetachBugOnAttachment(int attachmentID) // FUNCTION: SHH 0x10de08b0 // STUB: SHH360 0x82af5df8
 {
 
 
@@ -2259,7 +2259,7 @@ void char_script_BaseCharacter::Swarm_DetachBugOnAttachment(int attachmentID) //
 
 }
 
-bool char_script_BaseCharacter::Swarm_AmIAttached() // FUNCTION: SHH 0x10de0930
+bool char_script_BaseCharacter::Swarm_AmIAttached() // FUNCTION: SHH 0x10de0930 // FUNCTION: SHH360 0x82af5ed0
 {
 	TCommit_FlyToTarget* pPhys = rtti_cast<TCommit_FlyToTarget>(m_owner->m_pPhysicsControl);
 	if (!pPhys)
@@ -2269,7 +2269,7 @@ bool char_script_BaseCharacter::Swarm_AmIAttached() // FUNCTION: SHH 0x10de0930
 
 
 
-void char_script_BaseCharacter::Swarm_ClaimOrUnClaimBone(bool claim, int attachID, int optionalSwarm) // FUNCTION: SHH 0x10de0970
+void char_script_BaseCharacter::Swarm_ClaimOrUnClaimBone(bool claim, int attachID, int optionalSwarm) // FUNCTION: SHH 0x10de0970 // STUB: SHH360 0x82af5f58
 {
 
 
@@ -2290,7 +2290,7 @@ void char_script_BaseCharacter::Swarm_ClaimOrUnClaimBone(bool claim, int attachI
 	if (pSHVChar)
 		pSHVChar->GetSwarmAttachmentManager()->ClaimOrUnClaimBone(claim, attachID);
 }
-bool char_script_BaseCharacter::Swarm_DetachMyself() // FUNCTION: SHH 0x10de0a00
+bool char_script_BaseCharacter::Swarm_DetachMyself() // FUNCTION: SHH 0x10de0a00 // FUNCTION: SHH360 0x82af2a88
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	TSwarmAttachmentManager* pAttachmentManager = pCharacter->GetSwarmAttachmentManager();
@@ -2298,56 +2298,56 @@ bool char_script_BaseCharacter::Swarm_DetachMyself() // FUNCTION: SHH 0x10de0a00
 }
 
 
-bool char_script_BaseCharacter::Swarm_CanSeeAttachmentPoint(int attachmentID) // FUNCTION: SHH 0x10de0a30
+bool char_script_BaseCharacter::Swarm_CanSeeAttachmentPoint(int attachmentID) // FUNCTION: SHH 0x10de0a30 // FUNCTION: SHH360 0x82af2ab8
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	return pCharacter->GetSwarmAttachmentManager()->CanSeeAttachmentPoint(attachmentID);
 }
 
 
-const char* char_script_BaseCharacter::Swarm_GetDetachSequence(int attachmentID) // FUNCTION: SHH 0x10de0a60
+const char* char_script_BaseCharacter::Swarm_GetDetachSequence(int attachmentID) // FUNCTION: SHH 0x10de0a60 // FUNCTION: SHH360 0x82af2af0
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	return pCharacter->GetSwarmAttachmentManager()->GetDetachSequence(attachmentID);
 }
 
 
-short char_script_BaseCharacter::Swarm_GetAttachSequence(int attachmentID) // FUNCTION: SHH 0x10de0a90
+short char_script_BaseCharacter::Swarm_GetAttachSequence(int attachmentID) // FUNCTION: SHH 0x10de0a90 // FUNCTION: SHH360 0x82af2b28
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	return pCharacter->GetSwarmAttachmentManager()->GetAttachSequence(attachmentID);
 }
 
 
-int char_script_BaseCharacter::Swarm_WhatAmIAttachedTo() // FUNCTION: SHH 0x10de0ac0
+int char_script_BaseCharacter::Swarm_WhatAmIAttachedTo() // FUNCTION: SHH 0x10de0ac0 // FUNCTION: SHH360 0x82af2b60
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	return pCharacter->GetSwarmAttachmentManager()->GetFlyingToBone();
 }
 
 
-int char_script_BaseCharacter::Swarm_GetBugOnAttachment(int attachmentID) // FUNCTION: SHH 0x10de0af0
+int char_script_BaseCharacter::Swarm_GetBugOnAttachment(int attachmentID) // FUNCTION: SHH 0x10de0af0 // FUNCTION: SHH360 0x82af2b88
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	return pCharacter->GetSwarmAttachmentManager()->GetBugOnAttachment(attachmentID);
 }
 
 
-bool char_script_BaseCharacter::Swarm_IsBugOnAttachment(int attachmentID) // FUNCTION: SHH 0x10de0b20
+bool char_script_BaseCharacter::Swarm_IsBugOnAttachment(int attachmentID) // FUNCTION: SHH 0x10de0b20 // FUNCTION: SHH360 0x82af2bc0
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	return pCharacter->GetSwarmAttachmentManager()->IsBugOnAttachment(attachmentID);
 }
 
 
-bool char_script_BaseCharacter::Swarm_IsCharacterAttached(int character) // FUNCTION: SHH 0x10de0b50
+bool char_script_BaseCharacter::Swarm_IsCharacterAttached(int character) // FUNCTION: SHH 0x10de0b50 // FUNCTION: SHH360 0x82af2bf8
 {
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	return pCharacter->GetSwarmAttachmentManager()->IsCharacterAttached(character);
 }
 
 
-void char_script_BaseCharacter::Swarm_HurtPlayer(int damage) // FUNCTION: SHH 0x10de0b80
+void char_script_BaseCharacter::Swarm_HurtPlayer(int damage) // FUNCTION: SHH 0x10de0b80 // FUNCTION: SHH360 0x82af2c30
 {
 	IObject* pPlayer = TGO::GetPlayer();
 	if (pPlayer)
@@ -2362,7 +2362,7 @@ void char_script_BaseCharacter::Swarm_HurtPlayer(int damage) // FUNCTION: SHH 0x
 
 
 
-bool char_script_BaseCharacter::InvestigationTransitionRequested() // FUNCTION: SHH 0x10de0bd0
+bool char_script_BaseCharacter::InvestigationTransitionRequested() // FUNCTION: SHH 0x10de0bd0 // STUB: SHH360 0x82af5fe8
 {
 	int seq_idx = -1; // Original quirk: the transition query leaves this sequence index unused.
 
@@ -2382,7 +2382,7 @@ bool char_script_BaseCharacter::InvestigationTransitionRequested() // FUNCTION: 
 
 
 
-int char_script_BaseCharacter::InvestigationGetSequenceIdx() // FUNCTION: SHH 0x10de0c30
+int char_script_BaseCharacter::InvestigationGetSequenceIdx() // FUNCTION: SHH 0x10de0c30 // STUB: SHH360 0x82af6080
 {
 	int sequenceIdx = -1;
 
@@ -2438,7 +2438,7 @@ int char_script_BaseCharacter::InvestigationGetSequenceIdx() // FUNCTION: SHH 0x
 
 
 
-bool char_script_BaseCharacter::InvestigationInvitationActive() // FUNCTION: SHH 0x10de0ca0
+bool char_script_BaseCharacter::InvestigationInvitationActive() // FUNCTION: SHH 0x10de0ca0 // STUB: SHH360 0x82af6118
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2453,7 +2453,7 @@ bool char_script_BaseCharacter::InvestigationInvitationActive() // FUNCTION: SHH
 
 
 
-bool char_script_BaseCharacter::InvestigationNotActive() // FUNCTION: SHH 0x10de0cf0
+bool char_script_BaseCharacter::InvestigationNotActive() // FUNCTION: SHH 0x10de0cf0 // STUB: SHH360 0x82af61b0
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2468,7 +2468,7 @@ bool char_script_BaseCharacter::InvestigationNotActive() // FUNCTION: SHH 0x10de
 
 
 
-void char_script_BaseCharacter::InvestigationInterrupted() // FUNCTION: SHH 0x10de0d40
+void char_script_BaseCharacter::InvestigationInterrupted() // FUNCTION: SHH 0x10de0d40 // STUB: SHH360 0x82af6280
 {
 	IAlex* pAlex = rtti_cast<IAlex>(m_owner);
 
@@ -2483,7 +2483,7 @@ void char_script_BaseCharacter::InvestigationInterrupted() // FUNCTION: SHH 0x10
 
 
 
-void char_script_BaseCharacter::InvestigationAction() // FUNCTION: SHH 0x10de0d80
+void char_script_BaseCharacter::InvestigationAction() // FUNCTION: SHH 0x10de0d80 // STUB: SHH360 0x82af62f8
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2496,7 +2496,7 @@ void char_script_BaseCharacter::InvestigationAction() // FUNCTION: SHH 0x10de0d8
 
 
 
-void char_script_BaseCharacter::InvestigationAction2() // FUNCTION: SHH 0x10de0dc0
+void char_script_BaseCharacter::InvestigationAction2() // FUNCTION: SHH 0x10de0dc0 // STUB: SHH360 0x82af6370
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2509,7 +2509,7 @@ void char_script_BaseCharacter::InvestigationAction2() // FUNCTION: SHH 0x10de0d
 
 
 
-void char_script_BaseCharacter::InvestigationBack() // FUNCTION: SHH 0x10de0e00
+void char_script_BaseCharacter::InvestigationBack() // FUNCTION: SHH 0x10de0e00 // STUB: SHH360 0x82af63e8
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2522,7 +2522,7 @@ void char_script_BaseCharacter::InvestigationBack() // FUNCTION: SHH 0x10de0e00
 
 
 
-void char_script_BaseCharacter::InvestigationInput(unsigned int BitPackedStickControls, unsigned int BitPackedDPadControls) // FUNCTION: SHH 0x10de0e40
+void char_script_BaseCharacter::InvestigationInput(unsigned int BitPackedStickControls, unsigned int BitPackedDPadControls) // FUNCTION: SHH 0x10de0e40 // STUB: SHH360 0x82af6460
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2538,7 +2538,7 @@ void char_script_BaseCharacter::InvestigationInput(unsigned int BitPackedStickCo
 
 
 
-bool char_script_BaseCharacter::InvestigationGrabInitiated() // FUNCTION: SHH 0x10de0eb0
+bool char_script_BaseCharacter::InvestigationGrabInitiated() // FUNCTION: SHH 0x10de0eb0 // STUB: SHH360 0x82af64f8
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2553,7 +2553,7 @@ bool char_script_BaseCharacter::InvestigationGrabInitiated() // FUNCTION: SHH 0x
 
 
 
-bool char_script_BaseCharacter::InvestigationGrabDone() // FUNCTION: SHH 0x10de0f00
+bool char_script_BaseCharacter::InvestigationGrabDone() // FUNCTION: SHH 0x10de0f00 // STUB: SHH360 0x82af6588
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2568,7 +2568,7 @@ bool char_script_BaseCharacter::InvestigationGrabDone() // FUNCTION: SHH 0x10de0
 
 
 
-bool char_script_BaseCharacter::InvestigationSwipeInitiated() // FUNCTION: SHH 0x10de0f50
+bool char_script_BaseCharacter::InvestigationSwipeInitiated() // FUNCTION: SHH 0x10de0f50 // STUB: SHH360 0x82af6618
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2583,7 +2583,7 @@ bool char_script_BaseCharacter::InvestigationSwipeInitiated() // FUNCTION: SHH 0
 
 
 
-bool char_script_BaseCharacter::InvestigationOverTargetObject() // FUNCTION: SHH 0x10de0fa0
+bool char_script_BaseCharacter::InvestigationOverTargetObject() // FUNCTION: SHH 0x10de0fa0 // STUB: SHH360 0x82af66a8
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2598,7 +2598,7 @@ bool char_script_BaseCharacter::InvestigationOverTargetObject() // FUNCTION: SHH
 
 
 
-void char_script_BaseCharacter::Investigation_PerformAction(bool bPerformAction) // FUNCTION: SHH 0x10de1030
+void char_script_BaseCharacter::Investigation_PerformAction(bool bPerformAction) // FUNCTION: SHH 0x10de1030 // STUB: SHH360 0x82af6768
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2612,7 +2612,7 @@ void char_script_BaseCharacter::Investigation_PerformAction(bool bPerformAction)
 
 
 
-void char_script_BaseCharacter::SendMessageToInvestigation(int MessageId, TScriptMessage* pMessage) // FUNCTION: SHH 0x10de1080
+void char_script_BaseCharacter::SendMessageToInvestigation(int MessageId, TScriptMessage* pMessage) // FUNCTION: SHH 0x10de1080 // STUB: SHH360 0x82af67f0
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2625,7 +2625,7 @@ void char_script_BaseCharacter::SendMessageToInvestigation(int MessageId, TScrip
 
 
 
-void char_script_BaseCharacter::Investigation_SetActionDelay(float actionDelay) // FUNCTION: SHH 0x10de10e0
+void char_script_BaseCharacter::Investigation_SetActionDelay(float actionDelay) // FUNCTION: SHH 0x10de10e0 // STUB: SHH360 0x82af6870
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2638,7 +2638,7 @@ void char_script_BaseCharacter::Investigation_SetActionDelay(float actionDelay) 
 
 
 
-void char_script_BaseCharacter::Investigation_SetExitDelay(float exitDelay) // FUNCTION: SHH 0x10de1130
+void char_script_BaseCharacter::Investigation_SetExitDelay(float exitDelay) // FUNCTION: SHH 0x10de1130 // STUB: SHH360 0x82af68f8
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2651,7 +2651,7 @@ void char_script_BaseCharacter::Investigation_SetExitDelay(float exitDelay) // F
 
 
 
-void char_script_BaseCharacter::Investigation_GhostAllPlaceItems() // FUNCTION: SHH 0x10de1180
+void char_script_BaseCharacter::Investigation_GhostAllPlaceItems() // FUNCTION: SHH 0x10de1180 // STUB: SHH360 0x82af6980
 {
 	if (IAlex* pAlex = rtti_cast<IAlex>(m_owner))
 	{
@@ -2665,7 +2665,7 @@ void char_script_BaseCharacter::Investigation_GhostAllPlaceItems() // FUNCTION: 
 
 
 
-float char_script_BaseCharacter::GetRotationAnimAmountComplete(float targetRotation) // FUNCTION: SHH 0x10de11c0
+float char_script_BaseCharacter::GetRotationAnimAmountComplete(float targetRotation) // FUNCTION: SHH 0x10de11c0 // STUB: SHH360 0x82af69f8
 {
 	float targetRad = targetRotation * 0.0174532925f;
 	ICharacter* pBossChar = rtti_cast<ICharacter>(m_owner);
@@ -2717,14 +2717,14 @@ float char_script_BaseCharacter::GetRotationAnimAmountComplete(float targetRotat
 
 
 
-void char_script_BaseCharacter::EnableFootLeveling(bool enable) // FUNCTION: SHH 0x10de14a0
+void char_script_BaseCharacter::EnableFootLeveling(bool enable) // FUNCTION: SHH 0x10de14a0 // STUB: SHH360 0x82af3738
 {
 	ASSERT(m_owner->IsTypeOf( ICharacterSilentHill::GetRTTI() ));
 	ICharacterSilentHill* pCharacter = static_cast<ICharacterSilentHill*>(m_owner);
 	if (pCharacter->m_pFootIK)
 		pCharacter->m_pFootIK->m_footIKData.m_footPlacementOn = enable;
 }
-void char_script_BaseCharacter::BloodBoss_TriggerCine(int iCine) // FUNCTION: SHH 0x10de1540
+void char_script_BaseCharacter::BloodBoss_TriggerCine(int iCine) // FUNCTION: SHH 0x10de1540 // STUB: SHH360 0x82af6bb0
 {
 	IBloodBoss* pBloodBoss = rtti_cast<IBloodBoss>(m_owner);
 	if (iCine == 1)
@@ -2740,7 +2740,7 @@ void char_script_BaseCharacter::BloodBoss_TriggerCine(int iCine) // FUNCTION: SH
 
 }
 
-void char_script_BaseCharacter::Asphyxia_TriggerCine() // FUNCTION: SHH 0x10de1600
+void char_script_BaseCharacter::Asphyxia_TriggerCine() // FUNCTION: SHH 0x10de1600 // STUB: SHH360 0x82af6c90
 {
 	IAsphyxia* pAsphyxia = IAsphyxia::GetAsphyxia();
 	if (pAsphyxia && pAsphyxia->m_pTriggerCine)
@@ -2748,14 +2748,14 @@ void char_script_BaseCharacter::Asphyxia_TriggerCine() // FUNCTION: SHH 0x10de16
 }
 
 
-void char_script_BaseCharacter::Amnion_TriggerCine() // FUNCTION: SHH 0x10de1660
+void char_script_BaseCharacter::Amnion_TriggerCine() // FUNCTION: SHH 0x10de1660 // STUB: SHH360 0x82af6cf8
 {
 	IAmnion* pAmnion = rtti_cast<IAmnion>(m_owner);
 	if (pAmnion && pAmnion->m_pTriggerCine1)
 		pAmnion->SendTrigger(pAmnion->m_pTriggerCine1, false);
 }
 
-bool char_script_BaseCharacter::Swarm_IsTargetSequenceAppropriateForReaction(int target) // FUNCTION: SHH 0x10de16d0
+bool char_script_BaseCharacter::Swarm_IsTargetSequenceAppropriateForReaction(int target) // FUNCTION: SHH 0x10de16d0 // FUNCTION: SHH360 0x82af8170
 {
 	ICharacter* pTarget = rtti_cast<ICharacter>(TGO::GetObject(target, false));
 
@@ -2774,13 +2774,13 @@ bool char_script_BaseCharacter::Swarm_IsTargetSequenceAppropriateForReaction(int
 
 
 
-void char_script_BaseCharacter::SetAchievement(unsigned int nAchievementId) // FUNCTION: SHH 0x10de1740
+void char_script_BaseCharacter::SetAchievement(unsigned int nAchievementId) // FUNCTION: SHH 0x10de1740 // FUNCTION: SHH360 0x82af2cb8
 {
 	Sessions::TSilentHillLoadSaveInterface::Instance()->GetStorageManager()->RegisterAchievement(nAchievementId);
 }
 
 
-void char_script_BaseCharacter::SetRichPresence(unsigned int nPresenceId, unsigned int nLocationId) // FUNCTION: SHH 0x10de1780
+void char_script_BaseCharacter::SetRichPresence(unsigned int nPresenceId, unsigned int nLocationId) // FUNCTION: SHH 0x10de1780 // FUNCTION: SHH360 0x82af2cd8
 {
 	Sessions::TSilentHillLoadSaveInterface::Instance()->GetStorageManager()->RichPresence(nPresenceId, nLocationId, false);
 }
@@ -3115,7 +3115,7 @@ void char_script_BaseCharacter::SetRichPresence(unsigned int nPresenceId, unsign
 
 
 
-// FUNCTION: SHH 0x10de4fd0 ??$_Insertion_sort@PAUTGTargetProspect@@UTSortProspectsStalkStateSHV@@@std@@YAXPAUTGTargetProspect@@0UTSortProspectsStalkStateSHV@@@Z // Template emission or compiler-generated body remains to be verified.
+// FUNCTION: SHH 0x10de4fd0 ??$_Insertion_sort@PAUTGTargetProspect@@UTSortProspectsStalkStateSHV@@@std@@YAXPAUTGTargetProspect@@0UTSortProspectsStalkStateSHV@@@Z // Template emission or compiler-generated body remains to be verified. // FUNCTION: SHH360 0x82af8ba8
 
 
 
@@ -3140,7 +3140,7 @@ void char_script_BaseCharacter::SetRichPresence(unsigned int nPresenceId, unsign
 
 
 
-// FUNCTION: SHH 0x10de5480 ??$_Med3@PAUTGTargetProspect@@UTSortProspectsStalkStateSHV@@@std@@YAXPAUTGTargetProspect@@00UTSortProspectsStalkStateSHV@@@Z // Template emission or compiler-generated body remains to be verified.
+// FUNCTION: SHH 0x10de5480 ??$_Med3@PAUTGTargetProspect@@UTSortProspectsStalkStateSHV@@@std@@YAXPAUTGTargetProspect@@00UTSortProspectsStalkStateSHV@@@Z // Template emission or compiler-generated body remains to be verified. // FUNCTION: SHH360 0x82af3c38
 
 
 
@@ -3152,7 +3152,7 @@ void char_script_BaseCharacter::SetRichPresence(unsigned int nPresenceId, unsign
 
 
 
-// FUNCTION: SHH 0x10de5200 ??$_Median@PAUTGTargetProspect@@UTSortProspectsStalkStateSHV@@@std@@YAXPAUTGTargetProspect@@00UTSortProspectsStalkStateSHV@@@Z // Template emission or compiler-generated body remains to be verified.
+// FUNCTION: SHH 0x10de5200 ??$_Median@PAUTGTargetProspect@@UTSortProspectsStalkStateSHV@@@std@@YAXPAUTGTargetProspect@@00UTSortProspectsStalkStateSHV@@@Z // Template emission or compiler-generated body remains to be verified. // FUNCTION: SHH360 0x82af6d90
 
 
 
@@ -3169,7 +3169,7 @@ void char_script_BaseCharacter::SetRichPresence(unsigned int nPresenceId, unsign
 
 
 
-// FUNCTION: SHH 0x10de4570 ??$_Unguarded_partition@PAUTGTargetProspect@@UTSortProspectsStalkStateSHV@@@std@@YA?AU?$pair@PAUTGTargetProspect@@PAU1@@0@PAUTGTargetProspect@@0UTSortProspectsStalkStateSHV@@@Z // Template emission or compiler-generated body remains to be verified.
+// FUNCTION: SHH 0x10de4570 ??$_Unguarded_partition@PAUTGTargetProspect@@UTSortProspectsStalkStateSHV@@@std@@YA?AU?$pair@PAUTGTargetProspect@@PAU1@@0@PAUTGTargetProspect@@0UTSortProspectsStalkStateSHV@@@Z // Template emission or compiler-generated body remains to be verified. // FUNCTION: SHH360 0x82af8228
 
 
 
@@ -3228,7 +3228,7 @@ void char_script_BaseCharacter::SetRichPresence(unsigned int nPresenceId, unsign
 
 
 
-// FUNCTION: SHH 0x10de43e0 ??$_Sort@PAUTGTargetProspect@@HUTSortProspectsStalkStateSHV@@@std@@YAXPAUTGTargetProspect@@0HUTSortProspectsStalkStateSHV@@@Z // Template emission or compiler-generated body remains to be verified.
+// FUNCTION: SHH 0x10de43e0 ??$_Sort@PAUTGTargetProspect@@HUTSortProspectsStalkStateSHV@@@std@@YAXPAUTGTargetProspect@@0HUTSortProspectsStalkStateSHV@@@Z // Template emission or compiler-generated body remains to be verified. // FUNCTION: SHH360 0x82af9418
 
 struct TRTTI;
 
@@ -3242,19 +3242,19 @@ template int TArray<scripting::TScriptCharacter*>::Add(scripting::TScriptCharact
 template void TArray<scripting::TScriptCharacter*>::Expand(int);
 template void TArray<scripting::TScriptCharacter*>::MoveToNewBuffer();
 
-// FUNCTION: SHH 0x10de3bd0 ??$rtti_cast@UTCamComGrapple@@@@YAPAUTCamComGrapple@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10de3bd0 ??$rtti_cast@UTCamComGrapple@@@@YAPAUTCamComGrapple@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82af3a78
 template TCamComGrapple* rtti_cast<TCamComGrapple>(TRTTI*);
-// FUNCTION: SHH 0x10de3c40 ??$rtti_cast@UTCamComAlignedMelee@@@@YAPAUTCamComAlignedMelee@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10de3c40 ??$rtti_cast@UTCamComAlignedMelee@@@@YAPAUTCamComAlignedMelee@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82af3ae8
 template TCamComAlignedMelee* rtti_cast<TCamComAlignedMelee>(TRTTI*);
 
 
-void char_script_BaseCharacter::Hud_DeactivateFlashlightBar() // FUNCTION: SHH 0x10de0180 // Pending comparison with the retail body.
+void char_script_BaseCharacter::Hud_DeactivateFlashlightBar() // FUNCTION: SHH 0x10de0180 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af2598
 {
 }
-void char_script_BaseCharacter::Hud_UpdateFlashlightPercentage(float percent) // FUNCTION: SHH 0x10de0190 // Pending comparison with the retail body.
+void char_script_BaseCharacter::Hud_UpdateFlashlightPercentage(float percent) // FUNCTION: SHH 0x10de0190 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af25a0
 {
 }
-void char_script_BaseCharacter::Hud_SetLoadingScreenTip(const char* loadingScreenTip) // FUNCTION: SHH 0x10de01a0 // Pending comparison with the retail body.
+void char_script_BaseCharacter::Hud_SetLoadingScreenTip(const char* loadingScreenTip) // FUNCTION: SHH 0x10de01a0 // Pending comparison with the retail body. // FUNCTION: SHH360 0x82af25a8
 {
 	IStandard->base.pIF->pStaticParams->strLoadingScreenTip = TString(loadingScreenTip);
 }
@@ -3269,19 +3269,19 @@ void char_script_BaseCharacter::Hud_TurnOffAmmoCountInstantly() // FUNCTION: SHH
 
 
 
-// FUNCTION: SHH 0x10de3810 ??_ETRndVisualHint_MotionBlurNudge@@UAEPAXI@Z
-template IElle* rtti_cast<IElle>(TRTTI*); // FUNCTION: SHH 0x10de39a0
-template INeedler* rtti_cast<INeedler>(TRTTI*); // FUNCTION: SHH 0x10de3a10
-template IOrder* rtti_cast<IOrder>(TRTTI*); // FUNCTION: SHH 0x10de3a80
-template ISepulcher* rtti_cast<ISepulcher>(TRTTI*); // FUNCTION: SHH 0x10de3af0
-template TWeaponComponentAmmo* rtti_cast<TWeaponComponentAmmo>(TRTTI*); // FUNCTION: SHH 0x10de3b60
-template IBloodBoss* rtti_cast<IBloodBoss>(TRTTI*); // FUNCTION: SHH 0x10de3cb0
-template IAmnion* rtti_cast<IAmnion>(TRTTI*); // FUNCTION: SHH 0x10de3d20
-// FUNCTION: SHH 0x10de3d90 ?At@?$TArray@UTRule_WeaponLayerRule@TCharScript_Navigation@@@@QAEAAUTRule_WeaponLayerRule@TCharScript_Navigation@@H@Z // Verify the weapon-layer array instance.
+// FUNCTION: SHH 0x10de3810 ??_ETRndVisualHint_MotionBlurNudge@@UAEPAXI@Z // FUNCTION: SHH360 0x82af0558
+template IElle* rtti_cast<IElle>(TRTTI*); // FUNCTION: SHH 0x10de39a0 // FUNCTION: SHH360 0x82af3848
+template INeedler* rtti_cast<INeedler>(TRTTI*); // FUNCTION: SHH 0x10de3a10 // FUNCTION: SHH360 0x82af38b8
+template IOrder* rtti_cast<IOrder>(TRTTI*); // FUNCTION: SHH 0x10de3a80 // FUNCTION: SHH360 0x82af3928
+template ISepulcher* rtti_cast<ISepulcher>(TRTTI*); // FUNCTION: SHH 0x10de3af0 // FUNCTION: SHH360 0x82af3998
+template TWeaponComponentAmmo* rtti_cast<TWeaponComponentAmmo>(TRTTI*); // FUNCTION: SHH 0x10de3b60 // FUNCTION: SHH360 0x82af3a08
+template IBloodBoss* rtti_cast<IBloodBoss>(TRTTI*); // FUNCTION: SHH 0x10de3cb0 // FUNCTION: SHH360 0x82af3b58
+template IAmnion* rtti_cast<IAmnion>(TRTTI*); // FUNCTION: SHH 0x10de3d20 // FUNCTION: SHH360 0x82af3bc8
+// FUNCTION: SHH 0x10de3d90 ?At@?$TArray@UTRule_WeaponLayerRule@TCharScript_Navigation@@@@QAEAAUTRule_WeaponLayerRule@TCharScript_Navigation@@H@Z // Verify the weapon-layer array instance. // FUNCTION: SHH360 0x82af2cf8
 template TCharScript_Navigation::TRule_WeaponLayerRule& TArray<TCharScript_Navigation::TRule_WeaponLayerRule>::At(int);
-// FUNCTION: SHH 0x10de3fd0 ??$SortProspects@UTSortProspectsStalkStateSHV@@@TTargetFinder@@IAEXAAU?$TArray@UTGTargetProspect@@@@AAUTSortProspectsStalkStateSHV@@@Z
+// FUNCTION: SHH 0x10de3fd0 ??$SortProspects@UTSortProspectsStalkStateSHV@@@TTargetFinder@@IAEXAAU?$TArray@UTGTargetProspect@@@@AAUTSortProspectsStalkStateSHV@@@Z // FUNCTION: SHH360 0x82af9570
 template void TTargetFinder::SortProspects<TSortProspectsStalkStateSHV>(TArray<TGTargetProspect>&, TSortProspectsStalkStateSHV&);
-// FUNCTION: SHH 0x10de4ed0 ??$make_heap@PAUTGTargetProspect@@UTSortProspectsStalkStateSHV@@@std@@YAXPAUTGTargetProspect@@0UTSortProspectsStalkStateSHV@@@Z // Template emission or compiler-generated body remains to be verified.
-// FUNCTION: SHH 0x10de5340 ??$_Sort_heap@PAUTGTargetProspect@@UTSortProspectsStalkStateSHV@@@std@@YAXPAUTGTargetProspect@@0UTSortProspectsStalkStateSHV@@@Z // Template emission or compiler-generated body remains to be verified.
-// FUNCTION: SHH 0x10de56f0 ??$_Adjust_heap@PAUTGTargetProspect@@HU1@UTSortProspectsStalkStateSHV@@@std@@YAXPAUTGTargetProspect@@HHU1@UTSortProspectsStalkStateSHV@@@Z // Template emission or compiler-generated body remains to be verified.
-// FUNCTION: SHH 0x10de5890 ??$_Push_heap@PAUTGTargetProspect@@HU1@UTSortProspectsStalkStateSHV@@@std@@YAXPAUTGTargetProspect@@HHU1@UTSortProspectsStalkStateSHV@@@Z // Template emission or compiler-generated body remains to be verified.
+// FUNCTION: SHH 0x10de4ed0 ??$make_heap@PAUTGTargetProspect@@UTSortProspectsStalkStateSHV@@@std@@YAXPAUTGTargetProspect@@0UTSortProspectsStalkStateSHV@@@Z // Template emission or compiler-generated body remains to be verified. // FUNCTION: SHH360 0x82af8b80
+// FUNCTION: SHH 0x10de5340 ??$_Sort_heap@PAUTGTargetProspect@@UTSortProspectsStalkStateSHV@@@std@@YAXPAUTGTargetProspect@@0UTSortProspectsStalkStateSHV@@@Z // Template emission or compiler-generated body remains to be verified. // FUNCTION: SHH360 0x82af8ca0
+// FUNCTION: SHH 0x10de56f0 ??$_Adjust_heap@PAUTGTargetProspect@@HU1@UTSortProspectsStalkStateSHV@@@std@@YAXPAUTGTargetProspect@@HHU1@UTSortProspectsStalkStateSHV@@@Z // Template emission or compiler-generated body remains to be verified. // FUNCTION: SHH360 0x82af3df0
+// FUNCTION: SHH 0x10de5890 ??$_Push_heap@PAUTGTargetProspect@@HU1@UTSortProspectsStalkStateSHV@@@std@@YAXPAUTGTargetProspect@@HHU1@UTSortProspectsStalkStateSHV@@@Z // Template emission or compiler-generated body remains to be verified. // FUNCTION: SHH360 0x82af2d80

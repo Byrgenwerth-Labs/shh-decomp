@@ -7,8 +7,8 @@ struct TRndModel;
 namespace physics { struct TRigidBody; }
 struct TShellCasing
 {
-	TShellCasing() : m_pPlinkSound(0), m_collisionRep(0), m_state(STATE_FREE), m_age(0.0f), m_minVelForSfxSq(10000.0f) {} // FUNCTION: SHH 0x1023c150
-	~TShellCasing() {} // FUNCTION: SHH 0x1023c1d0
+	TShellCasing() : m_pPlinkSound(0), m_collisionRep(0), m_state(STATE_FREE), m_age(0.0f), m_minVelForSfxSq(10000.0f) {} // FUNCTION: SHH 0x1023c150 // FUNCTION: SHH360 0x82335230
+	~TShellCasing() {} // FUNCTION: SHH 0x1023c1d0 // FUNCTION: SHH360 0x82334c68
 	void Tick(const TGTickParams& params);
 	void Init(int ndxInCasingsArray, TResource<TRndModel>& pModelTemplate, const TMatrix4& startMtx, const TVector& startLinVel, const TVector& startAngVel, float cylRadius, float cylHeight, float stopTime, float deathTime, float mass, float friction, float angularDamping, float linearDamping, const TString& sfxName, float minVelForSfx, float restitution);
 	void UnInit();
@@ -51,7 +51,7 @@ protected:
 
 struct IShellCasingManager : public IEntity
 {
-	INSTANCE_DECLARE(IShellCasingManager, IEntity, false) // FUNCTION: SHH 0x1023c1e0 // FUNCTION: SHH 0x1023c210 // FUNCTION: SHH 0x1023c2a0 // FUNCTION: SHH 0x1023c2d0 // FUNCTION: SHH 0x1023c2f0
+	INSTANCE_DECLARE(IShellCasingManager, IEntity, false) // FUNCTION: SHH 0x1023c1e0 // FUNCTION: SHH 0x1023c210 // FUNCTION: SHH 0x1023c2a0 // FUNCTION: SHH 0x1023c2d0 // FUNCTION: SHH 0x1023c2f0 // FUNCTION: SHH360 0x82335298 // FUNCTION: SHH360 0x823352d0 // FUNCTION: SHH360 0x82335360 // FUNCTION: SHH360 0x82334e88 // FUNCTION: SHH360 0x82334e98
 	virtual ~IShellCasingManager();
 	IShellCasingManager();
 	virtual bool Init();

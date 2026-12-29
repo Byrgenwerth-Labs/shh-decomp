@@ -33,7 +33,7 @@ static bool SimpleSceneRayTrace(const TVector& from, const TVector& to) // FUNCT
 
 
 
-void physics::InitPhysics(IObject* object, const physics::TObjectParams& params) // FUNCTION: SHH 0x10223190
+void physics::InitPhysics(IObject* object, const physics::TObjectParams& params) // FUNCTION: SHH 0x10223190 // FUNCTION: SHH360 0x82320a30
 {
 	if (!object->m_physicsRep)
 	{
@@ -41,7 +41,7 @@ void physics::InitPhysics(IObject* object, const physics::TObjectParams& params)
 	}
 }
 
-void physics::ReleasePhysics(IObject* object) // FUNCTION: SHH 0x10223220
+void physics::ReleasePhysics(IObject* object) // FUNCTION: SHH 0x10223220 // FUNCTION: SHH360 0x82321198
 {
 	delete object->m_physicsRep;
 	object->m_physicsRep = 0;
@@ -49,17 +49,17 @@ void physics::ReleasePhysics(IObject* object) // FUNCTION: SHH 0x10223220
 
 
 
-void physics::system::Init() // FUNCTION: SHH 0x10223280
+void physics::system::Init() // FUNCTION: SHH 0x10223280 // FUNCTION: SHH360 0x82320af8
 {
 	TPhysicsManager::Initialize();
 }
 
-void physics::system::UnInit() // FUNCTION: SHH 0x10223290
+void physics::system::UnInit() // FUNCTION: SHH 0x10223290 // FUNCTION: SHH360 0x82320b00
 {
 	TPhysicsManager::Uninitialize();
 }
 
-void physics::system::StartSimulation() // FUNCTION: SHH 0x102232a0
+void physics::system::StartSimulation() // FUNCTION: SHH 0x102232a0 // STUB: SHH360 0x82320b08
 {
 	TPhysicsManager::Instance()->StartSimulation();
 }
@@ -67,19 +67,19 @@ void physics::system::StartSimulation() // FUNCTION: SHH 0x102232a0
 
 
 
-void physics::world::PreCache(const TString& map) // FUNCTION: SHH 0x102232e0
+void physics::world::PreCache(const TString& map) // FUNCTION: SHH 0x102232e0 // STUB: SHH360 0x82320b60
 {
 	TPhysicsManager::Instance()->GetWorld()->PreCache(map);
 }
 
-void physics::world::Init(const TString& map) // FUNCTION: SHH 0x10223340
+void physics::world::Init(const TString& map) // FUNCTION: SHH 0x10223340 // STUB: SHH360 0x823211f0
 {
 	TPhysicsManager::Instance()->GetWorld()->Init(map);
 	TRndDeviceManager::SetRayTraceCallback(SimpleSceneRayTrace);
 }
 
 
-TVector physics::world::GetGravity() // FUNCTION: SHH 0x10223400
+TVector physics::world::GetGravity() // FUNCTION: SHH 0x10223400 // STUB: SHH360 0x82321268
 {
 	return ToSlayerVector(TPhysicsManager::Instance()->GetWorld()->GetHavokWorld()->getGravity());
 }
@@ -87,17 +87,17 @@ TVector physics::world::GetGravity() // FUNCTION: SHH 0x10223400
 
 
 
-physics::TRigidBody* physics::collision::CreateRigidBody(IObject* object, const physics::TRigidBodyProps& props, const physics::TShape& shape) // FUNCTION: SHH 0x10223470
+physics::TRigidBody* physics::collision::CreateRigidBody(IObject* object, const physics::TRigidBodyProps& props, const physics::TShape& shape) // FUNCTION: SHH 0x10223470 // FUNCTION: SHH360 0x82320bc8
 {
 	return object->m_physicsRep->CreateRigidBody(props, shape);
 }
-physics::TPhantom* physics::collision::CreatePhantom(IObject* object, const physics::TPhantomProps& props, const physics::TShape& shape) // FUNCTION: SHH 0x10223490
+physics::TPhantom* physics::collision::CreatePhantom(IObject* object, const physics::TPhantomProps& props, const physics::TShape& shape) // FUNCTION: SHH 0x10223490 // FUNCTION: SHH360 0x82320bd0
 {
 	return object->m_physicsRep->CreatePhantom(props, shape);
 }
 
 
-physics::TCharacterProxy* physics::collision::CreateCharacterProxy(IObject* object, const physics::TCharacterProxyProps& props) // FUNCTION: SHH 0x102234b0
+physics::TCharacterProxy* physics::collision::CreateCharacterProxy(IObject* object, const physics::TCharacterProxyProps& props) // FUNCTION: SHH 0x102234b0 // FUNCTION: SHH360 0x82320bd8
 {
 	return object->m_physicsRep->CreateCharacterProxy(props);
 }
@@ -113,7 +113,7 @@ physics::TCharacterProxy* physics::collision::CreateCharacterProxy(IObject* obje
 
 
 
-void physics::collision::DeletePhysicsEntity(physics::TCollisionRep* rep) // FUNCTION: SHH 0x102234d0
+void physics::collision::DeletePhysicsEntity(physics::TCollisionRep* rep) // FUNCTION: SHH 0x102234d0 // FUNCTION: SHH360 0x82320be0
 {
 
 	rep->GetOwner()->GetPhysics()->DeleteCollision(rep);
@@ -121,23 +121,23 @@ void physics::collision::DeletePhysicsEntity(physics::TCollisionRep* rep) // FUN
 
 
 
-void physics::sim::AllowInterEntityCollision(IObject* object, bool allow) // FUNCTION: SHH 0x10223500
+void physics::sim::AllowInterEntityCollision(IObject* object, bool allow) // FUNCTION: SHH 0x10223500 // FUNCTION: SHH360 0x82320bf0
 {
 	if (!object || !object->m_physicsRep) return;
 	object->m_physicsRep->AllowInterEntityCollision(allow);
 }
-void physics::sim::SetPostVelocityDelta(IObject* object, const TVector& linearDelta) // FUNCTION: SHH 0x10223540
+void physics::sim::SetPostVelocityDelta(IObject* object, const TVector& linearDelta) // FUNCTION: SHH 0x10223540 // FUNCTION: SHH360 0x82320c10
 {
 	if (!object || !object->m_physicsRep) return;
 	object->m_physicsRep->SetPostVelocityDelta(linearDelta);
 }
-void physics::sim::SetPostVelocityDelta(IObject* object, const TRotation& angularDelta) // FUNCTION: SHH 0x10223570
+void physics::sim::SetPostVelocityDelta(IObject* object, const TRotation& angularDelta) // FUNCTION: SHH 0x10223570 // FUNCTION: SHH360 0x82320c30
 {
 	if (!object || !object->m_physicsRep) return;
 	object->m_physicsRep->SetPostAngularDelta(angularDelta);
 }
 
-void physics::sim::ApplyLinearImpulse(IObject* object, const TVector& impulse) { // FUNCTION: SHH 0x102235a0
+void physics::sim::ApplyLinearImpulse(IObject* object, const TVector& impulse) { // FUNCTION: SHH 0x102235a0 // FUNCTION: SHH360 0x823213e0
 	if (!object || !object->m_physicsRep)
 		return;
 	const TArray<TRigidBody*>& rigidBodies = object->m_physicsRep->GetRigidBodies();
@@ -145,7 +145,7 @@ void physics::sim::ApplyLinearImpulse(IObject* object, const TVector& impulse) {
 		rigidBodies[i]->ApplyLinearImpulse(impulse);
 }
 
-void physics::sim::ApplyPointImpulse(IObject* object, const TVector& impulse, const TVector& point) { // FUNCTION: SHH 0x10223610
+void physics::sim::ApplyPointImpulse(IObject* object, const TVector& impulse, const TVector& point) { // FUNCTION: SHH 0x10223610 // FUNCTION: SHH360 0x82321448
 	if (!object || !object->m_physicsRep)
 		return;
 	const TArray<TRigidBody*>& rigidBodies = object->m_physicsRep->GetRigidBodies();
@@ -153,7 +153,7 @@ void physics::sim::ApplyPointImpulse(IObject* object, const TVector& impulse, co
 		rigidBodies[i]->ApplyPointImpulse(impulse, point);
 }
 
-void physics::sim::ApplyAngularImpulse(IObject* object, const TRotation& impulse) { // FUNCTION: SHH 0x10223690
+void physics::sim::ApplyAngularImpulse(IObject* object, const TRotation& impulse) { // FUNCTION: SHH 0x10223690 // FUNCTION: SHH360 0x823214b8
 	if (!object || !object->m_physicsRep)
 		return;
 	const TArray<TRigidBody*>& rigidBodies = object->m_physicsRep->GetRigidBodies();
@@ -161,7 +161,7 @@ void physics::sim::ApplyAngularImpulse(IObject* object, const TRotation& impulse
 		rigidBodies[i]->ApplyAngularImpulse(impulse);
 }
 
-void physics::sim::ApplyForce(IObject* object, float elapsed, const TVector& force) { // FUNCTION: SHH 0x10223700
+void physics::sim::ApplyForce(IObject* object, float elapsed, const TVector& force) { // FUNCTION: SHH 0x10223700 // FUNCTION: SHH360 0x82321520
 	if (!object || !object->m_physicsRep)
 		return;
 	const TArray<TRigidBody*>& rigidBodies = object->m_physicsRep->GetRigidBodies();
@@ -169,7 +169,7 @@ void physics::sim::ApplyForce(IObject* object, float elapsed, const TVector& for
 		rigidBodies[i]->ApplyForce(elapsed, force);
 }
 
-void physics::sim::ApplyForce(IObject* object, float elapsed, const TVector& force, const TVector& point) { // FUNCTION: SHH 0x10223780
+void physics::sim::ApplyForce(IObject* object, float elapsed, const TVector& force, const TVector& point) { // FUNCTION: SHH 0x10223780 // FUNCTION: SHH360 0x82321598
 	if (!object || !object->m_physicsRep)
 		return;
 	const TArray<TRigidBody*>& rigidBodies = object->m_physicsRep->GetRigidBodies();
@@ -177,14 +177,14 @@ void physics::sim::ApplyForce(IObject* object, float elapsed, const TVector& for
 		rigidBodies[i]->ApplyForce(elapsed, force, point);
 }
 
-void physics::sim::ApplyTorque(IObject* object, float elapsed, const TRotation& torque) { // FUNCTION: SHH 0x10223800
+void physics::sim::ApplyTorque(IObject* object, float elapsed, const TRotation& torque) { // FUNCTION: SHH 0x10223800 // FUNCTION: SHH360 0x82321618
 	if (!object || !object->m_physicsRep)
 		return;
 	const TArray<TRigidBody*>& rigidBodies = object->m_physicsRep->GetRigidBodies();
 	for (int i = 0; i < rigidBodies.Length(); ++i)
 		rigidBodies[i]->ApplyTorque(elapsed, torque);
 }
-void physics::sim::SetupRagdoll(IObject* object) // FUNCTION: SHH 0x10223880
+void physics::sim::SetupRagdoll(IObject* object) // FUNCTION: SHH 0x10223880 // FUNCTION: SHH360 0x82320c50
 {
 	if (!object || !object->m_physicsRep)
 		return;
@@ -200,7 +200,7 @@ void physics::sim::SetupRagdoll(IObject* object) // FUNCTION: SHH 0x10223880
 		}
 	}
 }
-void physics::sim::StartRagdoll(IObject* object, float elapsed) // FUNCTION: SHH 0x10223920
+void physics::sim::StartRagdoll(IObject* object, float elapsed) // FUNCTION: SHH 0x10223920 // FUNCTION: SHH360 0x82320d10
 {
 	if (!object || !object->m_physicsRep)
 		return;
@@ -296,7 +296,7 @@ void physics::sim::StartRagdoll(IObject* object, float elapsed) // FUNCTION: SHH
 
 
 
-bool physics::sim::GetCharacterProxyVelocity(IObject* pObject, TVector& vVelocity) // FUNCTION: SHH 0x102239b0
+bool physics::sim::GetCharacterProxyVelocity(IObject* pObject, TVector& vVelocity) // FUNCTION: SHH 0x102239b0 // STUB: SHH360 0x82321310
 {
 	if (pObject->m_physicsRep && pObject->m_physicsRep->GetCharacterProxy())
 	{
@@ -311,7 +311,7 @@ bool physics::sim::GetCharacterProxyVelocity(IObject* pObject, TVector& vVelocit
 }
 
 
-bool physics::helpers::GetObjectAABB(TBoundBox& bound, const IObject* pObj) // FUNCTION: SHH 0x10223a40
+bool physics::helpers::GetObjectAABB(TBoundBox& bound, const IObject* pObj) // FUNCTION: SHH 0x10223a40 // STUB: SHH360 0x82321690
 {
 	ASSERT(pObj);
 	ASSERT(pObj->m_physicsRep);
@@ -344,7 +344,7 @@ bool physics::helpers::GetObjectAABB(TBoundBox& bound, const IObject* pObj) // F
 }
 
 
-bool physics::helpers::GetCharacterAABB(TBoundBox& bound, const ICharacter* pCharacter) // FUNCTION: SHH 0x10223cf0
+bool physics::helpers::GetCharacterAABB(TBoundBox& bound, const ICharacter* pCharacter) // FUNCTION: SHH 0x10223cf0 // FUNCTION: SHH360 0x82320db8
 {
 	ASSERT(pCharacter);
 	ASSERT(pCharacter->m_physicsRep);
@@ -363,15 +363,15 @@ bool physics::helpers::GetCharacterAABB(TBoundBox& bound, const ICharacter* pCha
 
 
 
-void physics::debug::RenderScene(int eRenderFlags) // FUNCTION: SHH 0x10223e20
+void physics::debug::RenderScene(int eRenderFlags) // FUNCTION: SHH 0x10223e20 // STUB: SHH360 0x82320e78
 {
 	TPhysicsManager::Instance()->RenderDebug(eRenderFlags);
 }
-void physics::debug::DumpObjectsToLog() // FUNCTION: SHH 0x10223e70
+void physics::debug::DumpObjectsToLog() // FUNCTION: SHH 0x10223e70 // STUB: SHH360 0x82320ee0
 {
 	TPhysicsManager::Instance()->DumpObjectsToLog();
 }
-bool physics::debug::SnapshotWorld() // FUNCTION: SHH 0x10223eb0
+bool physics::debug::SnapshotWorld() // FUNCTION: SHH 0x10223eb0 // STUB: SHH360 0x82320f38
 {
 	return TPhysicsManager::Instance()->GetWorld()->SnapshotWorld();
 }
@@ -384,20 +384,20 @@ bool physics::debug::SnapshotWorld() // FUNCTION: SHH 0x10223eb0
 
 namespace physics { struct TRigidBody; }
 
-// FUNCTION: SHH 0x10224a40 ?At@?$TArray@PAUTRigidBody@physics@@@@QAEAAPAUTRigidBody@physics@@H@Z
-// FUNCTION: SHH 0x10224b30 ?At@?$TArray@PAUTRigidBody@physics@@@@QBEABQAUTRigidBody@physics@@H@Z
+// FUNCTION: SHH 0x10224a40 ?At@?$TArray@PAUTRigidBody@physics@@@@QAEAAPAUTRigidBody@physics@@H@Z // FUNCTION: SHH360 0x82320f98
+// FUNCTION: SHH 0x10224b30 ?At@?$TArray@PAUTRigidBody@physics@@@@QBEABQAUTRigidBody@physics@@H@Z // FUNCTION: SHH360 0x82321020
 
 template physics::TRigidBody*& TArray<physics::TRigidBody*>::At(int);
 template physics::TRigidBody* const& TArray<physics::TRigidBody*>::At(int)const ;
 
-// FUNCTION: SHH 0x10224430 ?SetPostVelocityDelta@TObjectInterface@physics@@QAEXABUTVector@@@Z
+// FUNCTION: SHH 0x10224430 ?SetPostVelocityDelta@TObjectInterface@physics@@QAEXABUTVector@@@Z // STUB: SHH360 0x82320910
 
 
 
 
-// FUNCTION: SHH 0x10224710 ??0hkTransform@@QAE@ABV0@@Z
+// FUNCTION: SHH 0x10224710 ??0hkTransform@@QAE@ABV0@@Z // STUB: SHH360 0x82320800
 
-// FUNCTION: SHH 0x10224260 ?ToSlayerVector@physics@@YA?AUTVector@@ABVhkVector4@@@Z
+// FUNCTION: SHH 0x10224260 ?ToSlayerVector@physics@@YA?AUTVector@@ABVhkVector4@@@Z // STUB: SHH360 0x823210d0
 
 
 
@@ -414,12 +414,12 @@ template physics::TRigidBody* const& TArray<physics::TRigidBody*>::At(int)const 
 
 
 
-// FUNCTION: SHH 0x102243a0 ?CastVector@physics@@YA?AUTVector@@ABVhkVector4@@@Z
+// FUNCTION: SHH 0x102243a0 ?CastVector@physics@@YA?AUTVector@@ABVhkVector4@@@Z // FUNCTION: SHH360 0x823210b0
 
 
 
 
-// FUNCTION: SHH 0x10224510 ?setIdentity@hkMatrix3@@QAEXXZ
+// FUNCTION: SHH 0x10224510 ?setIdentity@hkMatrix3@@QAEXXZ // STUB: SHH360 0x823207c8
 
 
 
@@ -428,7 +428,7 @@ template physics::TRigidBody* const& TArray<physics::TRigidBody*>::At(int)const 
 
 
 
-// FUNCTION: SHH 0x102245a0
+// FUNCTION: SHH 0x102245a0 // STUB: SHH360 0x823207a0
 
 
 

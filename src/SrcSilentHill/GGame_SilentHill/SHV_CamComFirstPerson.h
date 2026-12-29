@@ -25,8 +25,8 @@ struct TSHVCamComFirstPerson : public TCameraControlComponentBase /* +0x0 */, pu
 
 
 
-	RTTI_DECLARE(TSHVCamComFirstPerson, TCameraControlComponentBase) // FUNCTION: SHH 0x10ede730 // FUNCTION: SHH 0x10ede760 // FUNCTION: SHH 0x10ede7e0 // FUNCTION: SHH 0x10ede810 // shv_camcomfirstperson.h:27
-    CAMERA_COMPONENT_XML_DECLARE("ComponentSHVFirstPerson_112607") // override, shv_camcomfirstperson.h:28 // FUNCTION: SHH 0x10ede830
+	RTTI_DECLARE(TSHVCamComFirstPerson, TCameraControlComponentBase) // FUNCTION: SHH 0x10ede730 // FUNCTION: SHH 0x10ede760 // FUNCTION: SHH 0x10ede7e0 // FUNCTION: SHH 0x10ede810 // shv_camcomfirstperson.h:27 // FUNCTION: SHH360 0x82ba0ae0 // FUNCTION: SHH360 0x82ba0b18 // FUNCTION: SHH360 0x82ba0ba8 // FUNCTION: SHH360 0x82ba0a28
+    CAMERA_COMPONENT_XML_DECLARE("ComponentSHVFirstPerson_112607") // override, shv_camcomfirstperson.h:28 // FUNCTION: SHH 0x10ede830 // FUNCTION: SHH360 0x82ba0a38
 protected:
     IPickup* m_pFadedPickup; // PC-only state preceding the yaw and pitch.
     float m_localYaw; /* +0x008 */
@@ -49,7 +49,7 @@ public:
 
 
 
-    virtual int GetComponentId() const { return 0x25; } // override, shv_camcomfirstperson.h:51 // FUNCTION: SHH 0x10ede850
+    virtual int GetComponentId() const { return 0x25; } // override, shv_camcomfirstperson.h:51 // FUNCTION: SHH 0x10ede850 // FUNCTION: SHH360 0x82ba0a48
     virtual void Trigger(); // override, shv_camcomfirstperson.cpp:240
     virtual void UnTrigger(); // override, shv_camcomfirstperson.cpp:246
     virtual void ReceiveMessage(int MessageId, TScriptMessage* pScriptMessage); // override, shv_camcomfirstperson.cpp:252

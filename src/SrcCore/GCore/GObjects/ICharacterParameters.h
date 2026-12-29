@@ -21,7 +21,7 @@ struct ICharacterParams {
 	float fDrop_Distance;
 	float fVertical_Escape_Velocity;
 	float fMovement_Drop_Linetrace_Epsilon;
-	ICharacterParams() // FUNCTION: SHH 0x1055d7c0
+	ICharacterParams() // FUNCTION: SHH 0x1055d7c0 // FUNCTION: SHH360 0x8252f998
 		: fHeight_Top_Cylinder(30.0f),
 		  fHeight_Bottom_Cylinder(12.0f),
 		  fHeight_Step(22.0f),

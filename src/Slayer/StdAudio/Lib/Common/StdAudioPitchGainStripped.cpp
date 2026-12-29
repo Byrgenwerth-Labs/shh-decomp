@@ -20,17 +20,17 @@
 
 
 
-StdAudio::StdAudioPitchGainStripped::StdAudioPitchGainStripped() // FUNCTION: SHH 0x10c4c510
+StdAudio::StdAudioPitchGainStripped::StdAudioPitchGainStripped() // FUNCTION: SHH 0x10c4c510 // STUB: SHH360 0x82bcc538
 {
 	m_Type = SA_ITEM_PITCH_GAIN;
 	m_Size = sizeof(StdAudioPitchGainStripped);
 }
 
-StdAudio::StdAudioPitchGainStripped::~StdAudioPitchGainStripped() // FUNCTION: SHH 0x10c4c550
+StdAudio::StdAudioPitchGainStripped::~StdAudioPitchGainStripped() // FUNCTION: SHH 0x10c4c550 // FUNCTION: SHH360 0x82bcc598
 {
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioPitchGainStripped::PollControlPatches() // FUNCTION: SHH 0x10c4c570
+StdAudio::SA_ERROR StdAudio::StdAudioPitchGainStripped::PollControlPatches() // FUNCTION: SHH 0x10c4c570 // STUB: SHH360 0x82bcc5a8
 {
 	float fOriginalPitch = m_fPitch;
 	float fOriginalVolume = m_fVolume;
@@ -67,7 +67,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPitchGainStripped::PollControlPatches() // 
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioPitchGainStripped::Attach() // FUNCTION: SHH 0x10c4c730
+StdAudio::SA_ERROR StdAudio::StdAudioPitchGainStripped::Attach() // FUNCTION: SHH 0x10c4c730 // STUB: SHH360 0x82bcc768
 {
 	m_ppfInput = CacheInputPatch<StdAudioPatchFloat>("Input");
 	if (!m_ppfInput)
@@ -94,7 +94,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPitchGainStripped::Attach() // FUNCTION: SH
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioPitchGainStripped::CreatePatches() // FUNCTION: SHH 0x10c4c7d0
+StdAudio::SA_ERROR StdAudio::StdAudioPitchGainStripped::CreatePatches() // FUNCTION: SHH 0x10c4c7d0 // FUNCTION: SHH360 0x82bcc6b0
 {
 	SA_ERROR error = StdAudioPipe::CreatePatches();
 	if (IsError(error))
@@ -105,15 +105,15 @@ StdAudio::SA_ERROR StdAudio::StdAudioPitchGainStripped::CreatePatches() // FUNCT
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioPitchGainStripped::CreatePlugs() // FUNCTION: SHH 0x10c4c810
+StdAudio::SA_ERROR StdAudio::StdAudioPitchGainStripped::CreatePlugs() // FUNCTION: SHH 0x10c4c810 // FUNCTION: SHH360 0x82bcc6f8
 {
 	return StdAudioPipe::CreatePlugs();
 }
 
-void StdAudio::StdAudioPitchGainStripped::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c4c830
+void StdAudio::StdAudioPitchGainStripped::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c4c830 // FUNCTION: SHH360 0x82bcc700
 {
 	StdAudioPitchGain::XML_Serialize(f);
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10c4c940 ??_GStdAudioPitchGainStripped@StdAudio@@UAEPAXI@Z
+// FUNCTION: SHH 0x10c4c940 ??_GStdAudioPitchGainStripped@StdAudio@@UAEPAXI@Z // FUNCTION: SHH360 0x82bcc708

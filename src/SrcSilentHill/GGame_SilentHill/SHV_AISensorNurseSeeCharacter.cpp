@@ -39,7 +39,7 @@
 
 
 
-TAISensorNurseSeeCharacter::TAISensorNurseSeeCharacter() // FUNCTION: SHH 0x10dfe1a0
+TAISensorNurseSeeCharacter::TAISensorNurseSeeCharacter() // FUNCTION: SHH 0x10dfe1a0 // FUNCTION: SHH360 0x82b0d898
 {
 	m_fInstantSeeDistSqNotAttacking = 1296.0f;
 	m_fInstantSeeDistSqAttacking = 1296.0f;
@@ -52,7 +52,7 @@ TAISensorNurseSeeCharacter::TAISensorNurseSeeCharacter() // FUNCTION: SHH 0x10df
 
 
 
-void TAISensorNurseSeeCharacter::InitSensor(EAISensorType eSensorType, TAI* pAI) // FUNCTION: SHH 0x10dfe200
+void TAISensorNurseSeeCharacter::InitSensor(EAISensorType eSensorType, TAI* pAI) // FUNCTION: SHH 0x10dfe200 // FUNCTION: SHH360 0x82b0d3d8
 {
 	Parent::InitSensor(eSensorType, pAI);
 
@@ -67,7 +67,7 @@ void TAISensorNurseSeeCharacter::InitSensor(EAISensorType eSensorType, TAI* pAI)
 
 
 
-void TAISensorNurseSeeCharacter::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10dfe230
+void TAISensorNurseSeeCharacter::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10dfe230 // FUNCTION: SHH360 0x82b0d708
 {
 	Parent::NotifyDatabaseRefreshed();
 
@@ -115,7 +115,7 @@ void TAISensorNurseSeeCharacter::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10
 
 
 
-bool TAISensorNurseSeeCharacter::DoComplexCheck(TAIStimulusRecord* pRecord, float& fRateModifier) // FUNCTION: SHH 0x10dfe600
+bool TAISensorNurseSeeCharacter::DoComplexCheck(TAIStimulusRecord* pRecord, float& fRateModifier) // FUNCTION: SHH 0x10dfe600 // FUNCTION: SHH360 0x82b0d4f0
 {
 
 
@@ -200,7 +200,7 @@ bool TAISensorNurseSeeCharacter::DoComplexCheck(TAIStimulusRecord* pRecord, floa
 
 
 
-bool TAISensorNurseSeeCharacter::CheckVisibility(const TVector& vMyPos, float fSeeDistSq, unsigned int hObject, bool bHostile) // FUNCTION: SHH 0x10dfe940
+bool TAISensorNurseSeeCharacter::CheckVisibility(const TVector& vMyPos, float fSeeDistSq, unsigned int hObject, bool bHostile) // FUNCTION: SHH 0x10dfe940 // STUB: SHH360 0x82b0d418
 {
 
 
@@ -353,4 +353,4 @@ bool TAISensorNurseSeeCharacter::CheckVisibility(const TVector& vMyPos, float fS
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10dfed90 ??_ETAISensorNurseSeeCharacter@@UAEPAXI@Z
+// FUNCTION: SHH 0x10dfed90 ??_ETAISensorNurseSeeCharacter@@UAEPAXI@Z // FUNCTION: SHH360 0x82b0d948

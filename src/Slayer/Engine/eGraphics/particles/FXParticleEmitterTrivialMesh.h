@@ -17,9 +17,9 @@ public:
 	virtual ~TFXParticleEmitterTrivialMesh();
 	virtual bool GetVector(TVector& aPosition, TVector& aDirection);
 	virtual void UpdateEmitter();
-	virtual TVector* GetDims() { return 0; } // FUNCTION: SHH 0x10fee440
+	virtual TVector* GetDims() { return 0; } // FUNCTION: SHH 0x10fee440 // FUNCTION: SHH360 0x8282c9f0
 	virtual void SetMesh(TFXMeshInstance* pFXMeshInst);
-	virtual void GetOptionsList(TOptionsList&) {} // FUNCTION: SHH 0x10fee450
+	virtual void GetOptionsList(TOptionsList&) {} // FUNCTION: SHH 0x10fee450 // FUNCTION: SHH360 0x8282c9f8
 
 
 };

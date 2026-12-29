@@ -23,7 +23,7 @@ struct TObjectTrackingInfo
 	bool m_bTestLineOfSight;
 	TVector m_offset;
 
-	TObjectTrackingInfo() // FUNCTION: SHH 0x10df33d0
+	TObjectTrackingInfo() // FUNCTION: SHH 0x10df33d0 // FUNCTION: SHH360 0x82b05b88
 		: m_fDelayBeforeLook(0.0f), m_fMinStareTime(3.0f), m_fLookDuration(-1.0f),
 		  m_bTrackGhosted(false), m_fFOV(115.0f), m_pTarget(0), m_pBlurTarget(0),
 		  m_fTrackingDistSq(0.0f), m_bTestLineOfSight(true), m_offset(0.0f, 0.0f, 0.0f),
@@ -59,7 +59,7 @@ struct TObjectTrackingInfo
 	void RangeToChar(float val) { m_fRangeToChar = val; }
 	bool IsVisible();
 	bool IsSelf(ICharacter* pSelf) { return m_pTarget.GetPtr() == reinterpret_cast<IObject*>(pSelf); }
-	bool IsGoodTarget(ICharacter* pSelf) { return InFOV() && InRange() && HasLineOfSight() && IsVisible() && !IsSelf(pSelf); } // FUNCTION: SHH 0x10df36e0
+	bool IsGoodTarget(ICharacter* pSelf) { return InFOV() && InRange() && HasLineOfSight() && IsVisible() && !IsSelf(pSelf); } // FUNCTION: SHH 0x10df36e0 // FUNCTION: SHH360 0x82b065e8
 
 private:
 	bool m_bActive;
@@ -74,7 +74,7 @@ private:
 };
 
 struct TLookAtTargetTracker : public TTargetConditionBase {
-	RTTI_DECLARE_NO_ID(TLookAtTargetTracker, TTargetConditionBase) // FUNCTION: SHH 0x10df3530 // FUNCTION: SHH 0x10df3560 // FUNCTION: SHH 0x10df3600 // FUNCTION: SHH 0x10df3630
+	RTTI_DECLARE_NO_ID(TLookAtTargetTracker, TTargetConditionBase) // FUNCTION: SHH 0x10df3530 // FUNCTION: SHH 0x10df3560 // FUNCTION: SHH 0x10df3600 // FUNCTION: SHH 0x10df3630 // FUNCTION: SHH360 0x82b06cf8 // STUB: SHH360 0x82b06d30 // STUB: SHH360 0x82b06dc8 // FUNCTION: SHH360 0x82b06cb0
 	TLookAtTargetTracker(); // shv_tlookattargettracker.cpp:36
 	virtual void Reset(); // override, shv_tlookattargettracker.cpp:42
 	virtual void UpdateCondition(ICharacter* pChar, float elapsed); // override, shv_tlookattargettracker.cpp:55

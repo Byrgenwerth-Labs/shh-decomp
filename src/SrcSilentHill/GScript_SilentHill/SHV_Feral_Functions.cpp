@@ -11,7 +11,7 @@
 
 
 
-void char_script_Feral::TickStateManager(float elapsed) // FUNCTION: SHH 0x1095d990
+void char_script_Feral::TickStateManager(float elapsed) // FUNCTION: SHH 0x1095d990 // STUB: SHH360 0x82cd6e90
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Feral);
 	c.UpdateVariables(elapsed);
@@ -27,7 +27,7 @@ void char_script_Feral::TickStateManager(float elapsed) // FUNCTION: SHH 0x1095d
 
 
 
-void char_script_Feral::UpdateVariables(float elapsed) // FUNCTION: SHH 0x1095da10
+void char_script_Feral::UpdateVariables(float elapsed) // FUNCTION: SHH 0x1095da10 // STUB: SHH360 0x82cd7338
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Feral);
 	parent::UpdateVariables(elapsed);
@@ -86,7 +86,7 @@ void char_script_Feral::UpdateVariables(float elapsed) // FUNCTION: SHH 0x1095da
 
 
 
-void char_script_Feral::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x1095dd80
+void char_script_Feral::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x1095dd80 // FUNCTION: SHH360 0x82cd6f20
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Feral);
 	parent::ExecuteFirstScriptTick(elapsed);
@@ -97,7 +97,7 @@ void char_script_Feral::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0
 
 
 
-void char_script_Feral::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x1095ddb0
+void char_script_Feral::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x1095ddb0 // STUB: SHH360 0x82cd6f28
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Feral);
 	parent::ExecuteConditionalScripts(elapsed);
@@ -152,7 +152,7 @@ void char_script_Feral::ExecuteConditionalScripts(float elapsed) // FUNCTION: SH
 
 
 
-void char_script_Feral::Stalk_UpdateState() // FUNCTION: SHH 0x1095e050
+void char_script_Feral::Stalk_UpdateState() // FUNCTION: SHH 0x1095e050 // STUB: SHH360 0x82cd76e8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Feral);
 	if (IMS_IsUsingIMS(0))
@@ -343,7 +343,7 @@ void char_script_Feral::Stalk_UpdateState() // FUNCTION: SHH 0x1095e050
 
 
 
-void char_script_Feral::Action_UpdateAttackAIInput(int iStalkMode, TVector& vRetreatDir) // FUNCTION: SHH 0x1095eb30
+void char_script_Feral::Action_UpdateAttackAIInput(int iStalkMode, TVector& vRetreatDir) // FUNCTION: SHH 0x1095eb30 // STUB: SHH360 0x82cd7058
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Feral);
 	c.bRetreating = false;
@@ -407,7 +407,7 @@ void char_script_Feral::Action_UpdateAttackAIInput(int iStalkMode, TVector& vRet
 
 
 
-void char_script_Feral::Bounds_Update() // FUNCTION: SHH 0x1095ed10
+void char_script_Feral::Bounds_Update() // FUNCTION: SHH 0x1095ed10 // STUB: SHH360 0x82cd7c28
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Feral);
 	const bool bSideStalkSqCat = c.IsSqCat(TBitField<96>(_sqcat_Stalk_Left, _sqcat_Stalk_Right), -1);
@@ -443,7 +443,7 @@ void char_script_Feral::Bounds_Update() // FUNCTION: SHH 0x1095ed10
 
 
 
-void char_script_Feral::Bounds_SetEndPoints(bool bPerpendicular) // FUNCTION: SHH 0x1095ee50
+void char_script_Feral::Bounds_SetEndPoints(bool bPerpendicular) // FUNCTION: SHH 0x1095ee50 // STUB: SHH360 0x82cd71d8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Feral);
 	TVector vBoundBottomPoint;

@@ -3,9 +3,9 @@
 #include "IWeapon.h"
 #include "TInstRenderData.h"
 #include "StdDynArray.hpp"
-INSTANCE_IMPLEMENT(IWeaponGlowControl, IEntity) // FUNCTION: SHH 0x1044da00 // FUNCTION: SHH 0x1044da10 // FUNCTION: SHH 0x1044da20 // FUNCTION: SHH 0x1044da30 // FUNCTION: SHH 0x1044da40
+INSTANCE_IMPLEMENT(IWeaponGlowControl, IEntity) // FUNCTION: SHH 0x1044da00 // FUNCTION: SHH 0x1044da10 // FUNCTION: SHH 0x1044da20 // FUNCTION: SHH 0x1044da30 // FUNCTION: SHH 0x1044da40 // FUNCTION: SHH360 0x824ad8c8 // FUNCTION: SHH360 0x824ad8d8 // FUNCTION: SHH360 0x824ad8e8 // FUNCTION: SHH360 0x824ad8f0 // STUB: SHH360 0x824ad900
 
-IWeaponGlowControl::IWeaponGlowControl() // FUNCTION: SHH 0x1044da80
+IWeaponGlowControl::IWeaponGlowControl() // FUNCTION: SHH 0x1044da80 // FUNCTION: SHH360 0x824adf58
 {
 	m_dPickups.Clear();
 }
@@ -24,7 +24,7 @@ void IWeaponGlowControl::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) /
 	Parent::SlayEd_QueryDrawInfo(dList);
 }
 
-void IWeaponGlowControl::Prop_Serialize() // FUNCTION: SHH 0x1044dd80
+void IWeaponGlowControl::Prop_Serialize() // FUNCTION: SHH 0x1044dd80 // FUNCTION: SHH360 0x824ae6d0
 {
 	Parent::Prop_Serialize();
 
@@ -35,7 +35,7 @@ void IWeaponGlowControl::Prop_Serialize() // FUNCTION: SHH 0x1044dd80
 }
 
 
-void IWeaponGlowControl::Trigger() // FUNCTION: SHH 0x1044ddd0
+void IWeaponGlowControl::Trigger() // FUNCTION: SHH 0x1044ddd0 // STUB: SHH360 0x824ae300
 {
 	if (m_dPickups.Length())
 	{
@@ -53,7 +53,7 @@ void IWeaponGlowControl::Trigger() // FUNCTION: SHH 0x1044ddd0
 }
 
 
-void IWeaponGlowControl::UnTrigger() // FUNCTION: SHH 0x1044df30
+void IWeaponGlowControl::UnTrigger() // FUNCTION: SHH 0x1044df30 // STUB: SHH360 0x824add08
 {
 	if (m_dPickups.Length())
 	{
@@ -73,14 +73,14 @@ void IWeaponGlowControl::UnTrigger() // FUNCTION: SHH 0x1044df30
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1044e320 ??_GIWeaponGlowControl@@UAEPAXI@Z
+// FUNCTION: SHH 0x1044e320 ??_GIWeaponGlowControl@@UAEPAXI@Z // FUNCTION: SHH360 0x824ae668
 // FUNCTION: SHH 0x1044e8b0 ??_G?$TArray@U?$IInstancePtr@UIWeapon@@@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1044ed30 ??_E?$TScriptDefTemplate@UIWeaponGlowControl@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x1044ed30 ??_E?$TScriptDefTemplate@UIWeaponGlowControl@@@@UAEPAXI@Z // STUB: SHH360 0x824ada60
 
-// FUNCTION: SHH 0x1044e3c0 ?Clear@?$TArray@_N@@QAEXXZ
-// FUNCTION: SHH 0x1044e440 ??0?$TArray@U?$IInstancePtr@UIWeapon@@@@@@QAE@XZ
+// FUNCTION: SHH 0x1044e3c0 ?Clear@?$TArray@_N@@QAEXXZ // FUNCTION: SHH360 0x824adc38
+// FUNCTION: SHH 0x1044e440 ??0?$TArray@U?$IInstancePtr@UIWeapon@@@@@@QAE@XZ // FUNCTION: SHH360 0x824adab0
 // FUNCTION: SHH 0x1044e4c0 ??1?$TArray@U?$IInstancePtr@UIWeapon@@@@@@UAE@XZ
-// FUNCTION: SHH 0x1044e5f0 ?Clear@?$TArray@U?$IInstancePtr@UIWeapon@@@@@@QAEXXZ
+// FUNCTION: SHH 0x1044e5f0 ?Clear@?$TArray@U?$IInstancePtr@UIWeapon@@@@@@QAEXXZ // FUNCTION: SHH360 0x824adf10
 // FUNCTION: SHH 0x1044e6b0 ?OnHeapSwitch@?$TArray@U?$IInstancePtr@UIWeapon@@@@@@UAEXXZ
 // FUNCTION: SHH 0x1044e6f0 ?OnHeapReset@?$TArray@U?$IInstancePtr@UIWeapon@@@@@@UAEXXZ
-// FUNCTION: SHH 0x1044e8f0 ?At@?$TArray@U?$IInstancePtr@UIWeapon@@@@@@QAEAAU?$IInstancePtr@UIWeapon@@@@H@Z
+// FUNCTION: SHH 0x1044e8f0 ?At@?$TArray@U?$IInstancePtr@UIWeapon@@@@@@QAEAAU?$IInstancePtr@UIWeapon@@@@H@Z // FUNCTION: SHH360 0x824adb28

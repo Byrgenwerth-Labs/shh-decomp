@@ -16,7 +16,7 @@
 
 
 
-void ChunkSystem::THelpers::AlignChunkToBone(ChunkSystem::TChunk* chunk, ICharacter* pCharacter, const TIDString& boneName) // FUNCTION: SHH 0x1050cfb0
+void ChunkSystem::THelpers::AlignChunkToBone(ChunkSystem::TChunk* chunk, ICharacter* pCharacter, const TIDString& boneName) // FUNCTION: SHH 0x1050cfb0 // FUNCTION: SHH360 0x8252b478
 {
 	short boneIndex = -1;
 	if (pCharacter->GetBoneIndex(boneName, boneIndex))

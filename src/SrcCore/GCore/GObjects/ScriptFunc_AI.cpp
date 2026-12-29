@@ -39,14 +39,14 @@
 
 
 
-const TMatrix4& scripting::TScriptCharacter::AI_GetCharMtx(int* pOptionalID) // FUNCTION: SHH 0x1059c140
+const TMatrix4& scripting::TScriptCharacter::AI_GetCharMtx(int* pOptionalID) // FUNCTION: SHH 0x1059c140 // FUNCTION: SHH360 0x8258c010
 {
 	ICharacter* pCharacter = pOptionalID ? TAITools::FastCharacterCast(*pOptionalID) : m_owner;
 	if (pCharacter)
 		return pCharacter->Mtx_GetWorld();
 	return TMatrix4::IDENTITY;
 }
-bool scripting::TScriptCharacter::AI_IsMovementOverriden() // FUNCTION: SHH 0x1059c190
+bool scripting::TScriptCharacter::AI_IsMovementOverriden() // FUNCTION: SHH 0x1059c190 // FUNCTION: SHH360 0x8258c068
 {
 	TAI* pAI = m_owner->GetAI();
 	if (pAI && pAI->GetMovement()->IsBypassed())
@@ -58,7 +58,7 @@ bool scripting::TScriptCharacter::AI_IsMovementOverriden() // FUNCTION: SHH 0x10
 
 
 
-void scripting::TScriptCharacter::AI_NotifySound(int eStimType, float volume, bool bTrackNoisemaker, int* pOptionalID, TVector* pOptionalLocation, bool bRequireLOS) // FUNCTION: SHH 0x1059c1e0
+void scripting::TScriptCharacter::AI_NotifySound(int eStimType, float volume, bool bTrackNoisemaker, int* pOptionalID, TVector* pOptionalLocation, bool bRequireLOS) // FUNCTION: SHH 0x1059c1e0 // FUNCTION: SHH360 0x8258d840
 {
 	unsigned int hSource = GetMyID();
 	if (pOptionalID)
@@ -98,7 +98,7 @@ void scripting::TScriptCharacter::AI_NotifySound(int eStimType, float volume, bo
 
 
 
-int scripting::TScriptCharacter::AI_ExecuteInterpretedScript(const char* szScript) // FUNCTION: SHH 0x1059c3b0
+int scripting::TScriptCharacter::AI_ExecuteInterpretedScript(const char* szScript) // FUNCTION: SHH 0x1059c3b0 // FUNCTION: SHH360 0x8258c098
 {
 	return 0;
 }
@@ -108,7 +108,7 @@ int scripting::TScriptCharacter::AI_ExecuteInterpretedScript(const char* szScrip
 
 
 
-bool scripting::TScriptCharacter::AI_AllowAttackMovement() // FUNCTION: SHH 0x1059c3c0
+bool scripting::TScriptCharacter::AI_AllowAttackMovement() // FUNCTION: SHH 0x1059c3c0 // STUB: SHH360 0x8258d980
 {
 	TAI* pAI = m_owner->GetAI();
 
@@ -141,7 +141,7 @@ bool scripting::TScriptCharacter::AI_AllowAttackMovement() // FUNCTION: SHH 0x10
 	return true;
 }
 
-int scripting::TScriptCharacter::AI_GetBestKnownEnemy() // FUNCTION: SHH 0x1059c500
+int scripting::TScriptCharacter::AI_GetBestKnownEnemy() // FUNCTION: SHH 0x1059c500 // STUB: SHH360 0x8258dac0
 {
 
 	TAIWMFact* pBestEnemy = m_owner->GetAI()->GetWorkingMemory()->FindFactCharacterMax(m_owner->GetAI(), true, false);
@@ -153,14 +153,14 @@ int scripting::TScriptCharacter::AI_GetBestKnownEnemy() // FUNCTION: SHH 0x1059c
 	return 0;
 }
 
-TAISquad* scripting::AI_GetSquad(scripting::TScriptCharacter* pChar) // FUNCTION: SHH 0x1059c570
+TAISquad* scripting::AI_GetSquad(scripting::TScriptCharacter* pChar) // FUNCTION: SHH 0x1059c570 // FUNCTION: SHH360 0x8258c0a0
 {
 	unsigned int squadID = TAIMgr::GetSquadMgr()->GetSquadID(pChar->GetOwner()->GetAI());
 	TAISquad* pSquad = TAIMgr::GetSquadMgr()->FindSquad(squadID);
 	return pSquad;
 }
 
-int scripting::TScriptCharacter::AI_GetNumSquadMembers() // FUNCTION: SHH 0x1059c5d0
+int scripting::TScriptCharacter::AI_GetNumSquadMembers() // FUNCTION: SHH 0x1059c5d0 // FUNCTION: SHH360 0x8258db28
 {
 	TAISquad* pSquad = AI_GetSquad(this);
 	if (pSquad)
@@ -170,7 +170,7 @@ int scripting::TScriptCharacter::AI_GetNumSquadMembers() // FUNCTION: SHH 0x1059
 	return 0;
 }
 
-void scripting::TScriptCharacter::AI_GetSquadPartnerID(int iPartnerIndex, int& nPartnerID) // FUNCTION: SHH 0x1059c610
+void scripting::TScriptCharacter::AI_GetSquadPartnerID(int iPartnerIndex, int& nPartnerID) // FUNCTION: SHH 0x1059c610 // FUNCTION: SHH360 0x8258ec90
 {
 	TAISquad* pSquad = AI_GetSquad(this);
 
@@ -182,7 +182,7 @@ void scripting::TScriptCharacter::AI_GetSquadPartnerID(int iPartnerIndex, int& n
 	nPartnerID = 0; // BUG: original clears the ID it has just found
 }
 
-bool scripting::TScriptCharacter::AI_IsSquadLeader() // FUNCTION: SHH 0x1059c680
+bool scripting::TScriptCharacter::AI_IsSquadLeader() // FUNCTION: SHH 0x1059c680 // FUNCTION: SHH360 0x8258c0e8
 {
 
 	TAISquad* pSquad = AI_GetSquad(this);
@@ -197,7 +197,7 @@ bool scripting::TScriptCharacter::AI_IsSquadLeader() // FUNCTION: SHH 0x1059c680
 	return false;
 }
 
-bool scripting::TScriptCharacter::AI_GetSquadLeaderInfo(int* id, int* charClass) // FUNCTION: SHH 0x1059c6d0
+bool scripting::TScriptCharacter::AI_GetSquadLeaderInfo(int* id, int* charClass) // FUNCTION: SHH 0x1059c6d0 // FUNCTION: SHH360 0x8258c160
 {
 	TAISquad* pSquad = AI_GetSquad(this);
 	if (pSquad)
@@ -217,7 +217,7 @@ bool scripting::TScriptCharacter::AI_GetSquadLeaderInfo(int* id, int* charClass)
 	return false;
 }
 
-TVector scripting::TScriptCharacter::AI_GetTargetAimPosition() // FUNCTION: SHH 0x1059c740
+TVector scripting::TScriptCharacter::AI_GetTargetAimPosition() // FUNCTION: SHH 0x1059c740 // FUNCTION: SHH360 0x8258db90
 {
 	TAIBrain* pBrain = m_owner->GetAI()->GetBrain();
 	const TVector& vVisiblePos = m_owner->GetAI()->GetTarget()->GetVisiblePosition();
@@ -253,7 +253,7 @@ TVector scripting::TScriptCharacter::AI_GetTargetAimPosition() // FUNCTION: SHH 
 
 
 
-void scripting::TScriptCharacter::AI_AddSquadConfidence(float change) // FUNCTION: SHH 0x1059c8f0
+void scripting::TScriptCharacter::AI_AddSquadConfidence(float change) // FUNCTION: SHH 0x1059c8f0 // FUNCTION: SHH360 0x8258ed08
 {
 	unsigned int squadID = TAIMgr::GetSquadMgr()->GetSquadID(m_owner->GetAI());
 
@@ -276,7 +276,7 @@ void scripting::TScriptCharacter::AI_AddSquadConfidence(float change) // FUNCTIO
 	}
 }
 
-void scripting::TScriptCharacter::AI_MultSquadConfidence(float change) // FUNCTION: SHH 0x1059c9b0
+void scripting::TScriptCharacter::AI_MultSquadConfidence(float change) // FUNCTION: SHH 0x1059c9b0 // FUNCTION: SHH360 0x8258ede0
 {
 	unsigned int squadID = TAIMgr::GetSquadMgr()->GetSquadID(m_owner->GetAI());
 
@@ -299,12 +299,12 @@ void scripting::TScriptCharacter::AI_MultSquadConfidence(float change) // FUNCTI
 	}
 }
 
-void scripting::TScriptCharacter::AI_OfferDialog(char* szType) // FUNCTION: SHH 0x1059ca70
+void scripting::TScriptCharacter::AI_OfferDialog(char* szType) // FUNCTION: SHH 0x1059ca70 // STUB: SHH360 0x8258c1e8
 {
 	m_owner->PlayDialogLine(szType, 0, false, false, 0);
 }
 
-bool scripting::TScriptCharacter::AI_HasPartner(float fWithinRadius, int* pID) // FUNCTION: SHH 0x1059caa0
+bool scripting::TScriptCharacter::AI_HasPartner(float fWithinRadius, int* pID) // FUNCTION: SHH 0x1059caa0 // STUB: SHH360 0x8258eeb8
 {
 	const TArray<IPartnerManager*>& dManagers = IPartnerManager::s_dPartnerManagers;
 	for (unsigned int iMgr = 0; iMgr < dManagers.Length(); ++iMgr)
@@ -337,7 +337,7 @@ bool scripting::TScriptCharacter::AI_HasPartner(float fWithinRadius, int* pID) /
 	return false;
 }
 
-bool scripting::TScriptCharacter::AI_GetDestinationHintFacing(TVector& hintFacing) // FUNCTION: SHH 0x1059cc50
+bool scripting::TScriptCharacter::AI_GetDestinationHintFacing(TVector& hintFacing) // FUNCTION: SHH 0x1059cc50 // FUNCTION: SHH360 0x8258c210
 {
 	TAIStateGoto* pStateGoto = static_cast<TAIStateGoto*>(m_owner->GetAI()->GetActiveState(STATE_Goto));
 	unsigned int hHint = 0;
@@ -366,12 +366,12 @@ bool scripting::TScriptCharacter::AI_GetDestinationHintFacing(TVector& hintFacin
 	return false;
 }
 
-void scripting::TScriptCharacter::AI_Log(const TString& str) // FUNCTION: SHH 0x1059cd30
+void scripting::TScriptCharacter::AI_Log(const TString& str) // FUNCTION: SHH 0x1059cd30 // FUNCTION: SHH360 0x8258c2e0
 {
 	Log(str.GetBufPtr());
 }
 
-bool scripting::TScriptCharacter::AI_IsRunningToCover() // FUNCTION: SHH 0x1059cdb0
+bool scripting::TScriptCharacter::AI_IsRunningToCover() // FUNCTION: SHH 0x1059cdb0 // FUNCTION: SHH360 0x8258c360
 {
 	TAIStateGoto* pStateGoto = static_cast<TAIStateGoto*>(m_owner->GetAI()->GetActiveState(STATE_Goto));
 	if (pStateGoto)
@@ -389,7 +389,7 @@ bool scripting::TScriptCharacter::AI_IsRunningToCover() // FUNCTION: SHH 0x1059c
 	return false;
 }
 
-int scripting::TScriptCharacter::AI_GetCurrentActionID(int optionalID) // FUNCTION: SHH 0x1059ce20
+int scripting::TScriptCharacter::AI_GetCurrentActionID(int optionalID) // FUNCTION: SHH 0x1059ce20 // FUNCTION: SHH360 0x8258c3c8
 {
 	ICharacter* pOwner = m_owner;
 	if (optionalID > 0)
@@ -404,7 +404,7 @@ int scripting::TScriptCharacter::AI_GetCurrentActionID(int optionalID) // FUNCTI
 
 
 
-int scripting::TScriptCharacter::AI_GetCurrentGoalID(int optionalID) // FUNCTION: SHH 0x1059cea0
+int scripting::TScriptCharacter::AI_GetCurrentGoalID(int optionalID) // FUNCTION: SHH 0x1059cea0 // FUNCTION: SHH360 0x8258c448
 {
 	ICharacter* pOwner = m_owner;
 	if (optionalID > 0)
@@ -418,12 +418,12 @@ int scripting::TScriptCharacter::AI_GetCurrentGoalID(int optionalID) // FUNCTION
 
 
 
-int scripting::TScriptCharacter::AI_GetAggressionLevelIndex() // FUNCTION: SHH 0x1059cf30
+int scripting::TScriptCharacter::AI_GetAggressionLevelIndex() // FUNCTION: SHH 0x1059cf30 // FUNCTION: SHH360 0x8258c4a8
 {
 	return m_owner->GetAI()->GetBrain()->Get_AggressionLevel();
 }
 
-const TIDString& scripting::TScriptCharacter::AI_GetAggressionLevel() // FUNCTION: SHH 0x1059cf70
+const TIDString& scripting::TScriptCharacter::AI_GetAggressionLevel() // FUNCTION: SHH 0x1059cf70 // FUNCTION: SHH360 0x8258f0d0
 {
 
 	const TArray<TIDString>& dAggressionLevels = TAIDatabaseMgr::GetInstance()->GetConstantsRecord()->m_dAggressionLevels;
@@ -437,12 +437,12 @@ const TIDString& scripting::TScriptCharacter::AI_GetAggressionLevel() // FUNCTIO
 	return invalidAggression;
 }
 
-void scripting::TScriptCharacter::SetCharOpenLevel(int openness) // FUNCTION: SHH 0x1059d030
+void scripting::TScriptCharacter::SetCharOpenLevel(int openness) // FUNCTION: SHH 0x1059d030 // FUNCTION: SHH360 0x8258c4c0
 {
 	m_owner->m_openLevel = openness;
 }
 
-bool scripting::TScriptCharacter::AI_ShouldAttack(int id, bool bAlsoCheckTheirStance) // FUNCTION: SHH 0x1059d050
+bool scripting::TScriptCharacter::AI_ShouldAttack(int id, bool bAlsoCheckTheirStance) // FUNCTION: SHH 0x1059d050 // FUNCTION: SHH360 0x8258c4d0
 {
 	if (TAITools::ShouldAttack(m_owner->GetAI(), id, true))
 	{
@@ -468,7 +468,7 @@ bool scripting::TScriptCharacter::AI_ShouldAttack(int id, bool bAlsoCheckTheirSt
 	return false;
 }
 
-int scripting::TScriptCharacter::AI_GetObjectIDByName(const TIDString& name) // FUNCTION: SHH 0x1059d0f0
+int scripting::TScriptCharacter::AI_GetObjectIDByName(const TIDString& name) // FUNCTION: SHH 0x1059d0f0 // FUNCTION: SHH360 0x8258c570
 {
 	IObject* pObject = TGO::GetObjectByName(name);
 	if (pObject)
@@ -478,7 +478,7 @@ int scripting::TScriptCharacter::AI_GetObjectIDByName(const TIDString& name) // 
 	return 0;
 }
 
-void scripting::TScriptCharacter::AI_TriggerHint(int id, int pOptionalCharacter) // FUNCTION: SHH 0x1059d130
+void scripting::TScriptCharacter::AI_TriggerHint(int id, int pOptionalCharacter) // FUNCTION: SHH 0x1059d130 // FUNCTION: SHH360 0x8258c5c0
 {
 
 	IAIHint* pHint = static_cast<IAIHint*>(TGO::GetObject(id, false));
@@ -508,7 +508,7 @@ void scripting::TScriptCharacter::AI_TriggerHint(int id, int pOptionalCharacter)
 }
 
 
-void scripting::TScriptCharacter::AI_TriggerBestHint(int id1, int id2, const TVector& vAvoidPos, int* pOptionalCharacter) // FUNCTION: SHH 0x1059d1a0
+void scripting::TScriptCharacter::AI_TriggerBestHint(int id1, int id2, const TVector& vAvoidPos, int* pOptionalCharacter) // FUNCTION: SHH 0x1059d1a0 // FUNCTION: SHH360 0x8258f188
 {
 	int ids[] = { id1, id2 };
 	AI_TriggerBestHint(ids, 2, vAvoidPos, pOptionalCharacter);
@@ -516,7 +516,7 @@ void scripting::TScriptCharacter::AI_TriggerBestHint(int id1, int id2, const TVe
 
 
 
-void scripting::TScriptCharacter::AI_TriggerBestHint(int* hintIDArray, int numHints, const TVector& vAvoidPos, int* pOptionalCharacter) // FUNCTION: SHH 0x1059d1e0
+void scripting::TScriptCharacter::AI_TriggerBestHint(int* hintIDArray, int numHints, const TVector& vAvoidPos, int* pOptionalCharacter) // FUNCTION: SHH 0x1059d1e0 // STUB: SHH360 0x8258dc90
 {
 	TVector vToAvoidPosNM = (vAvoidPos - m_owner->Mtx_GetPosition()).Normal();
 
@@ -556,7 +556,7 @@ void scripting::TScriptCharacter::AI_TriggerBestHint(int* hintIDArray, int numHi
 	}
 }
 
-bool scripting::TScriptCharacter::AI_HintTasksComplete() // FUNCTION: SHH 0x1059d340
+bool scripting::TScriptCharacter::AI_HintTasksComplete() // FUNCTION: SHH 0x1059d340 // FUNCTION: SHH360 0x8258c650
 {
 	ICharacter* pChar = m_scriptData->pCharacter;
 	TAIStateUseHint* pStateUseHint = static_cast<TAIStateUseHint*>(pChar->GetAI()->GetActiveState(STATE_UseHint));
@@ -570,12 +570,12 @@ bool scripting::TScriptCharacter::AI_HintTasksComplete() // FUNCTION: SHH 0x1059
 
 
 
-float scripting::TScriptCharacter::AI_GetElapsed() // FUNCTION: SHH 0x1059d390
+float scripting::TScriptCharacter::AI_GetElapsed() // FUNCTION: SHH 0x1059d390 // FUNCTION: SHH360 0x8258c6a0
 {
 	return TAITools::GetLastDelta();
 }
 
-bool scripting::TScriptCharacter::AI_EnRouteToCover() // FUNCTION: SHH 0x1059d3a0
+bool scripting::TScriptCharacter::AI_EnRouteToCover() // FUNCTION: SHH 0x1059d3a0 // FUNCTION: SHH360 0x8258f1c0
 {
 	ICharacter* pChar = m_scriptData->pCharacter;
 	IAIHint* pHint = pChar->GetAI()->GetBrain()->Get_DestinationHint();
@@ -587,7 +587,7 @@ bool scripting::TScriptCharacter::AI_EnRouteToCover() // FUNCTION: SHH 0x1059d3a
 
 
 
-int scripting::TScriptCharacter::AI_GetCurrentHint() // FUNCTION: SHH 0x1059d400
+int scripting::TScriptCharacter::AI_GetCurrentHint() // FUNCTION: SHH 0x1059d400 // FUNCTION: SHH360 0x8258c6a8
 {
 	ICharacter* pCharacter = m_scriptData->pCharacter;
 	IAIHint* pHint = pCharacter->GetAI()->GetCurrentHint(false);
@@ -598,7 +598,7 @@ int scripting::TScriptCharacter::AI_GetCurrentHint() // FUNCTION: SHH 0x1059d400
 
 
 
-EAIHintType scripting::TScriptCharacter::AI_GetCurrentHintType() // FUNCTION: SHH 0x1059d450
+EAIHintType scripting::TScriptCharacter::AI_GetCurrentHintType() // FUNCTION: SHH 0x1059d450 // FUNCTION: SHH360 0x8258c708
 {
 	ICharacter* pCharacter = m_scriptData->pCharacter;
 	IAIHint* pHint = pCharacter->GetAI()->GetCurrentHint(false);
@@ -610,7 +610,7 @@ EAIHintType scripting::TScriptCharacter::AI_GetCurrentHintType() // FUNCTION: SH
 
 
 
-int scripting::TScriptCharacter::AI_GetDestinationHint() // FUNCTION: SHH 0x1059d4a0
+int scripting::TScriptCharacter::AI_GetDestinationHint() // FUNCTION: SHH 0x1059d4a0 // FUNCTION: SHH360 0x8258c758
 {
 	TAIStateGoto* pStateGoto = static_cast<TAIStateGoto*>(m_owner->GetAI()->GetActiveState(STATE_Goto));
 	if (pStateGoto)
@@ -624,17 +624,17 @@ int scripting::TScriptCharacter::AI_GetDestinationHint() // FUNCTION: SHH 0x1059
 	return 0;
 }
 
-bool scripting::TScriptCharacter::AI_AtHint() // FUNCTION: SHH 0x1059d4f0
+bool scripting::TScriptCharacter::AI_AtHint() // FUNCTION: SHH 0x1059d4f0 // FUNCTION: SHH360 0x8258c7a0
 {
 	return AI_GetCurrentHint() != 0;
 }
 
-bool scripting::TScriptCharacter::AI_DisableDefaultAnim() // FUNCTION: SHH 0x1059d510
+bool scripting::TScriptCharacter::AI_DisableDefaultAnim() // FUNCTION: SHH 0x1059d510 // FUNCTION: SHH360 0x8258ddf0
 {
 	return AI_GetBrain().Get_OverrideAnims();
 }
 
-void scripting::TScriptCharacter::AI_NotifyDisengageHint() // FUNCTION: SHH 0x1059d540
+void scripting::TScriptCharacter::AI_NotifyDisengageHint() // FUNCTION: SHH 0x1059d540 // FUNCTION: SHH360 0x8258c800
 {
 	ICharacter* pChar = m_scriptData->pCharacter;
 	if (pChar)
@@ -653,7 +653,7 @@ void scripting::TScriptCharacter::AI_NotifyDisengageHint() // FUNCTION: SHH 0x10
 	}
 }
 
-bool scripting::TScriptCharacter::AI_GetFacingDirWorld(TVector& dir, float* pfTurnAngleDeg) // FUNCTION: SHH 0x1059d620
+bool scripting::TScriptCharacter::AI_GetFacingDirWorld(TVector& dir, float* pfTurnAngleDeg) // FUNCTION: SHH 0x1059d620 // STUB: SHH360 0x8258de18
 {
 	ICharacter* pChar = m_scriptData->pCharacter;
 	if (pChar)
@@ -688,7 +688,7 @@ bool scripting::TScriptCharacter::AI_GetFacingDirWorld(TVector& dir, float* pfTu
 
 
 
-bool scripting::TScriptCharacter::AI_GetMovementDirection(TVector& dir) // FUNCTION: SHH 0x1059d7e0
+bool scripting::TScriptCharacter::AI_GetMovementDirection(TVector& dir) // FUNCTION: SHH 0x1059d7e0 // STUB: SHH360 0x8258c8e8
 {
 	ICharacter* pChar = m_owner;
 
@@ -702,12 +702,12 @@ bool scripting::TScriptCharacter::AI_GetMovementDirection(TVector& dir) // FUNCT
 	return false;
 }
 
-bool scripting::TScriptCharacter::AI_GetNavMessage(const TVector& position, const TVector& destination, float& urgency) // FUNCTION: SHH 0x1059d8e0
+bool scripting::TScriptCharacter::AI_GetNavMessage(const TVector& position, const TVector& destination, float& urgency) // FUNCTION: SHH 0x1059d8e0 // FUNCTION: SHH360 0x8258c9a8
 {
 	return false;
 }
 
-void scripting::TScriptCharacter::AI_NotifyActionComplete() // FUNCTION: SHH 0x1059d8f0
+void scripting::TScriptCharacter::AI_NotifyActionComplete() // FUNCTION: SHH 0x1059d8f0 // FUNCTION: SHH360 0x8258c9b0
 {
 	ICharacter* pCharacter = m_scriptData->pCharacter;
 	if (pCharacter)
@@ -728,7 +728,7 @@ void scripting::TScriptCharacter::AI_NotifyActionComplete() // FUNCTION: SHH 0x1
 	}
 }
 
-TAIBrain& scripting::TScriptCharacter::AI_GetBrain() // FUNCTION: SHH 0x1059d990
+TAIBrain& scripting::TScriptCharacter::AI_GetBrain() // FUNCTION: SHH 0x1059d990 // FUNCTION: SHH360 0x8258ca60
 {
 	ICharacter* pChar = m_scriptData->pCharacter;
 	ASSERTMSG(pChar, "TScriptCharacter::AI_GetBrain(): FATAL - unable to find ICharacter.  See BillM");
@@ -736,7 +736,7 @@ TAIBrain& scripting::TScriptCharacter::AI_GetBrain() // FUNCTION: SHH 0x1059d990
 	return *pChar->GetAI()->GetBrain();
 }
 
-TAIAttributes& scripting::TScriptCharacter::AI_GetAttributes() // FUNCTION: SHH 0x1059dad0
+TAIAttributes& scripting::TScriptCharacter::AI_GetAttributes() // FUNCTION: SHH 0x1059dad0 // FUNCTION: SHH360 0x8258cb30
 {
 	ICharacter* pChar = m_scriptData->pCharacter;
 	ASSERTMSG(pChar, "TScriptCharacter::AI_GetAttributes(): FATAL - unable to find ICharacter.  See BillM");
@@ -744,7 +744,7 @@ TAIAttributes& scripting::TScriptCharacter::AI_GetAttributes() // FUNCTION: SHH 
 	return *pChar->GetAI()->GetAttributes();
 }
 
-TAIEvents& scripting::TScriptCharacter::AI_GetEvents() // FUNCTION: SHH 0x1059dc10
+TAIEvents& scripting::TScriptCharacter::AI_GetEvents() // FUNCTION: SHH 0x1059dc10 // FUNCTION: SHH360 0x8258cc00
 {
 	ICharacter* pChar = m_scriptData->pCharacter;
 	ASSERTMSG(pChar, "TScriptCharacter::AI_GetEvents(): FATAL - unable to find ICharacter.  See BillM");
@@ -752,7 +752,7 @@ TAIEvents& scripting::TScriptCharacter::AI_GetEvents() // FUNCTION: SHH 0x1059dc
 	return *pChar->GetAI()->GetEvents();
 }
 
-void scripting::TScriptCharacter::AI_DirWorldToCharRel(TVector& dir) // FUNCTION: SHH 0x1059dd80
+void scripting::TScriptCharacter::AI_DirWorldToCharRel(TVector& dir) // FUNCTION: SHH 0x1059dd80 // STUB: SHH360 0x8258df98
 {
 	TMatrix4 mWorld = m_owner->Mtx_GetWorld();
 	TMatrix3 mWorldRot(mWorld.rx, mWorld.ry, mWorld.rz);
@@ -762,14 +762,14 @@ void scripting::TScriptCharacter::AI_DirWorldToCharRel(TVector& dir) // FUNCTION
 	dir = mWorldRotInv * dir;
 }
 
-void scripting::TScriptCharacter::AI_DirCharRelToWorld(TVector& dir) // FUNCTION: SHH 0x1059dea0
+void scripting::TScriptCharacter::AI_DirCharRelToWorld(TVector& dir) // FUNCTION: SHH 0x1059dea0 // STUB: SHH360 0x8258e0f0
 {
 	const TMatrix4& mWorld = m_owner->Mtx_GetWorld();
 	TMatrix3 mWorldRot(*mWorld.Get_Matrix3());
 	dir = mWorldRot * dir;
 }
 
-void scripting::TScriptCharacter::AI_PressMovementWorld(const TVector& dir, float magnitude, bool noBackwards) // FUNCTION: SHH 0x1059df80
+void scripting::TScriptCharacter::AI_PressMovementWorld(const TVector& dir, float magnitude, bool noBackwards) // FUNCTION: SHH 0x1059df80 // FUNCTION: SHH360 0x8258f218
 {
 	if (dir.IsZero())
 		return;
@@ -784,7 +784,7 @@ void scripting::TScriptCharacter::AI_PressMovementWorld(const TVector& dir, floa
 	AI_PressMovementLocal(vDir, magnitude, noBackwards);
 }
 
-void scripting::TScriptCharacter::AI_PressMovementLocal(const TVector& dir, float magnitude, bool noBackwards) // FUNCTION: SHH 0x1059e040
+void scripting::TScriptCharacter::AI_PressMovementLocal(const TVector& dir, float magnitude, bool noBackwards) // FUNCTION: SHH 0x1059e040 // FUNCTION: SHH360 0x8258e200
 {
 	if (dir.IsZero())
 		return;
@@ -813,7 +813,7 @@ void scripting::TScriptCharacter::AI_PressMovementLocal(const TVector& dir, floa
 	m_owner->GetAI()->PressStick(v.x, v.z);
 }
 
-void scripting::TScriptCharacter::AI_PressRightStickWorld(const TVector& dir, float magnitude, bool noBackwards) // FUNCTION: SHH 0x1059e1e0
+void scripting::TScriptCharacter::AI_PressRightStickWorld(const TVector& dir, float magnitude, bool noBackwards) // FUNCTION: SHH 0x1059e1e0 // FUNCTION: SHH360 0x8258f2d0
 {
 	if (dir.IsZero())
 		return;
@@ -828,7 +828,7 @@ void scripting::TScriptCharacter::AI_PressRightStickWorld(const TVector& dir, fl
 	AI_PressRightStickLocal(vDirLoc, magnitude, noBackwards);
 }
 
-void scripting::TScriptCharacter::AI_PressRightStickLocal(const TVector& dir, float magnitude, bool noBackwards) // FUNCTION: SHH 0x1059e2a0
+void scripting::TScriptCharacter::AI_PressRightStickLocal(const TVector& dir, float magnitude, bool noBackwards) // FUNCTION: SHH 0x1059e2a0 // FUNCTION: SHH360 0x8258e2c0
 {
 	if (dir.IsZero())
 		return;
@@ -853,7 +853,7 @@ void scripting::TScriptCharacter::AI_PressRightStickLocal(const TVector& dir, fl
 	m_owner->GetAI()->PressStickSecondary(v.x, v.z);
 }
 
-const TIDString& scripting::TScriptCharacter::AI_GetInterestPointType() // FUNCTION: SHH 0x1059e3d0
+const TIDString& scripting::TScriptCharacter::AI_GetInterestPointType() // FUNCTION: SHH 0x1059e3d0 // STUB: SHH360 0x8258e360
 {
 
 
@@ -874,7 +874,7 @@ const TIDString& scripting::TScriptCharacter::AI_GetInterestPointType() // FUNCT
 	return dummyString;
 }
 
-int scripting::TScriptCharacter::AI_GetCharClass() // FUNCTION: SHH 0x1059e4a0
+int scripting::TScriptCharacter::AI_GetCharClass() // FUNCTION: SHH 0x1059e4a0 // FUNCTION: SHH360 0x8258ccf8
 {
 	if (m_owner)
 	{
@@ -882,7 +882,7 @@ int scripting::TScriptCharacter::AI_GetCharClass() // FUNCTION: SHH 0x1059e4a0
 	}
 	return -1;
 }
-int scripting::TScriptCharacter::AI_GetTargetCharClass() // FUNCTION: SHH 0x1059e4e0
+int scripting::TScriptCharacter::AI_GetTargetCharClass() // FUNCTION: SHH 0x1059e4e0 // FUNCTION: SHH360 0x8258cd20
 {
 	ICharacter* pTarget = TAITools::FastCharacterCast(m_scriptData->m_pTargetFinder->GetTarget());
 	if (pTarget)
@@ -891,7 +891,7 @@ int scripting::TScriptCharacter::AI_GetTargetCharClass() // FUNCTION: SHH 0x1059
 }
 
 
-void scripting::TScriptCharacter::AI_GetFacingToTarget(TVector& facing) // FUNCTION: SHH 0x1059e540
+void scripting::TScriptCharacter::AI_GetFacingToTarget(TVector& facing) // FUNCTION: SHH 0x1059e540 // STUB: SHH360 0x8258e410
 {
 	TAI* pAI = m_owner->AI();
 	if (pAI)
@@ -904,7 +904,7 @@ void scripting::TScriptCharacter::AI_GetFacingToTarget(TVector& facing) // FUNCT
 	}
 }
 
-void scripting::TScriptCharacter::AI_GetFacingToAimPosition(TVector& facing) // FUNCTION: SHH 0x1059e5f0
+void scripting::TScriptCharacter::AI_GetFacingToAimPosition(TVector& facing) // FUNCTION: SHH 0x1059e5f0 // STUB: SHH360 0x8258e4e0
 {
 	TAI* pAI = m_owner->AI();
 
@@ -917,7 +917,7 @@ void scripting::TScriptCharacter::AI_GetFacingToAimPosition(TVector& facing) // 
 	}
 }
 
-bool scripting::TScriptCharacter::AI_GetPositionOfObjectByID(int id, TVector& position) // FUNCTION: SHH 0x1059e690
+bool scripting::TScriptCharacter::AI_GetPositionOfObjectByID(int id, TVector& position) // FUNCTION: SHH 0x1059e690 // FUNCTION: SHH360 0x8258cd78
 {
 	IObject* pObj = TGO::GetObject(id, false);
 	if (pObj)
@@ -930,7 +930,7 @@ bool scripting::TScriptCharacter::AI_GetPositionOfObjectByID(int id, TVector& po
 	return false;
 }
 
-void scripting::TScriptCharacter::AI_GetFacingToObjectByID(int id, TVector& facing) // FUNCTION: SHH 0x1059e710
+void scripting::TScriptCharacter::AI_GetFacingToObjectByID(int id, TVector& facing) // FUNCTION: SHH 0x1059e710 // STUB: SHH360 0x8258e5a8
 {
 	if (!m_owner->AI())
 		return;
@@ -950,7 +950,7 @@ void scripting::TScriptCharacter::AI_GetFacingToObjectByID(int id, TVector& faci
 
 
 
-void scripting::TScriptCharacter::AI_GetPositionOfTarget(TVector& position) // FUNCTION: SHH 0x1059e8e0
+void scripting::TScriptCharacter::AI_GetPositionOfTarget(TVector& position) // FUNCTION: SHH 0x1059e8e0 // STUB: SHH360 0x8258cdf8
 {
 	TAI* pAI = m_owner->AI();
 	if (pAI)
@@ -966,7 +966,7 @@ void scripting::TScriptCharacter::AI_GetPositionOfTarget(TVector& position) // F
 	}
 }
 
-void scripting::TScriptCharacter::AI_GetAngleToTarget(float& angleDegs) // FUNCTION: SHH 0x1059e980
+void scripting::TScriptCharacter::AI_GetAngleToTarget(float& angleDegs) // FUNCTION: SHH 0x1059e980 // STUB: SHH360 0x8258f388
 {
 	TAI* pAI = m_owner->AI();
 	if (pAI)
@@ -980,7 +980,7 @@ void scripting::TScriptCharacter::AI_GetAngleToTarget(float& angleDegs) // FUNCT
 }
 
 
-float scripting::TScriptCharacter::AI_GetAngleToFacing(const TVector& facing) // FUNCTION: SHH 0x1059e9f0
+float scripting::TScriptCharacter::AI_GetAngleToFacing(const TVector& facing) // FUNCTION: SHH 0x1059e9f0 // STUB: SHH360 0x8258e718
 {
 	ASSERT(m_owner);
 	float angleDegs = 0.0f; // NOTE: original sets this and never reads it
@@ -991,7 +991,7 @@ float scripting::TScriptCharacter::AI_GetAngleToFacing(const TVector& facing) //
 	return AI_GetAngleBetweenFacings(vLook, vFace);
 }
 
-float scripting::TScriptCharacter::AI_GetAngleBetweenFacings(const TVector& facing1, const TVector& facing2) // FUNCTION: SHH 0x1059eab0
+float scripting::TScriptCharacter::AI_GetAngleBetweenFacings(const TVector& facing1, const TVector& facing2) // FUNCTION: SHH 0x1059eab0 // FUNCTION: SHH360 0x8258ce78
 {
 	float angleDegs = 0.0f;
 	float dot = facing1 ^ facing2;
@@ -1001,12 +1001,12 @@ float scripting::TScriptCharacter::AI_GetAngleBetweenFacings(const TVector& faci
 	return angleDegs;
 }
 
-bool scripting::TScriptCharacter::AI_SafeToShoot() // FUNCTION: SHH 0x1059eb70
+bool scripting::TScriptCharacter::AI_SafeToShoot() // FUNCTION: SHH 0x1059eb70 // FUNCTION: SHH360 0x8258cf30
 {
 	return TAIActionAttack::SafeToAttack(m_owner->GetAI(), 0);
 }
 
-void scripting::TScriptCharacter::AI_DisallowFightOwnership(float fSeconds) // FUNCTION: SHH 0x1059eba0
+void scripting::TScriptCharacter::AI_DisallowFightOwnership(float fSeconds) // FUNCTION: SHH 0x1059eba0 // STUB: SHH360 0x8258cf40
 {
 	TAI* pAI = m_owner->AI();
 	if (pAI)
@@ -1015,7 +1015,7 @@ void scripting::TScriptCharacter::AI_DisallowFightOwnership(float fSeconds) // F
 	}
 }
 
-void scripting::TScriptCharacter::AI_ResetGuardVars() // FUNCTION: SHH 0x1059ec00 ?AI_ResetGuardVars@TScriptCharacter@scripting@@QAEXXZ
+void scripting::TScriptCharacter::AI_ResetGuardVars() // FUNCTION: SHH 0x1059ec00 ?AI_ResetGuardVars@TScriptCharacter@scripting@@QAEXXZ // FUNCTION: SHH360 0x8258cfa0
 {
 	TAI* unk1 = m_owner->GetAI();
 
@@ -1025,7 +1025,7 @@ void scripting::TScriptCharacter::AI_ResetGuardVars() // FUNCTION: SHH 0x1059ec0
 
 
 
-bool scripting::TScriptCharacter::AI_GetCoverInfo(TAICoverWallInfo& coverInfo) // FUNCTION: SHH 0x1059ec40
+bool scripting::TScriptCharacter::AI_GetCoverInfo(TAICoverWallInfo& coverInfo) // FUNCTION: SHH 0x1059ec40 // STUB: SHH360 0x8258f408
 {
 	ICharacter* pChar = m_owner;
 	IAIHint* pHint = pChar->GetAI()->GetCurrentHint(false);
@@ -1090,7 +1090,7 @@ bool scripting::TScriptCharacter::AI_GetCoverInfo(TAICoverWallInfo& coverInfo) /
 
 
 
-bool scripting::TScriptCharacter::AI_IsSuppressed(float fSuppressionTimeOverride) // FUNCTION: SHH 0x1059f0a0
+bool scripting::TScriptCharacter::AI_IsSuppressed(float fSuppressionTimeOverride) // FUNCTION: SHH 0x1059f0a0 // FUNCTION: SHH360 0x8258cfc0
 {
 	if (!AI_GetAttributes().Get_CanBeSuppressed())
 	{
@@ -1109,7 +1109,7 @@ bool scripting::TScriptCharacter::AI_IsSuppressed(float fSuppressionTimeOverride
 	return false;
 }
 
-bool scripting::TScriptCharacter::AI_IsPausedAtHint() // FUNCTION: SHH 0x1059f180
+bool scripting::TScriptCharacter::AI_IsPausedAtHint() // FUNCTION: SHH 0x1059f180 // STUB: SHH360 0x8258d060
 {
 	ICharacter* pChar = m_owner;
 	if (pChar->AI())
@@ -1124,7 +1124,7 @@ bool scripting::TScriptCharacter::AI_IsPausedAtHint() // FUNCTION: SHH 0x1059f18
 	return false;
 }
 
-int scripting::TScriptCharacter::AI_GetNumEnemiesInRange(float range) // FUNCTION: SHH 0x1059f1e0
+int scripting::TScriptCharacter::AI_GetNumEnemiesInRange(float range) // FUNCTION: SHH 0x1059f1e0 // FUNCTION: SHH360 0x8258f5e0
 {
 	ICharacter* pChar = m_owner;
 	if (pChar->GetAI())
@@ -1150,7 +1150,7 @@ int scripting::TScriptCharacter::AI_GetNumEnemiesInRange(float range) // FUNCTIO
 	return 0;
 }
 
-bool scripting::TScriptCharacter::AI_StraightPathExistsTo(const TVector& vWorldPos, const TVector* pOptionalFrom) // FUNCTION: SHH 0x1059f310
+bool scripting::TScriptCharacter::AI_StraightPathExistsTo(const TVector& vWorldPos, const TVector* pOptionalFrom) // FUNCTION: SHH 0x1059f310 // FUNCTION: SHH360 0x8258d0d8
 {
 	ICharacter* pChar = m_owner;
 	return TAIMgr::GetPathFinder()->StraightPathExists(m_owner->GetAI(), vWorldPos, pOptionalFrom, NULL);
@@ -1158,7 +1158,7 @@ bool scripting::TScriptCharacter::AI_StraightPathExistsTo(const TVector& vWorldP
 
 
 
-bool scripting::TScriptCharacter::AI_CanMoveInDirectionCharRel(const TVector& vDirCharRel, float fDist) // FUNCTION: SHH 0x1059f360
+bool scripting::TScriptCharacter::AI_CanMoveInDirectionCharRel(const TVector& vDirCharRel, float fDist) // FUNCTION: SHH 0x1059f360 // FUNCTION: SHH360 0x8258e8a0
 {
 
 
@@ -1169,13 +1169,13 @@ bool scripting::TScriptCharacter::AI_CanMoveInDirectionCharRel(const TVector& vD
 	return AI_StraightPathExistsTo(vWorldPos, 0);
 }
 
-bool scripting::TScriptCharacter::AI_CanMoveInDirectionWorld(const TVector& vDirWorld, float fDist) // FUNCTION: SHH 0x1059f400
+bool scripting::TScriptCharacter::AI_CanMoveInDirectionWorld(const TVector& vDirWorld, float fDist) // FUNCTION: SHH 0x1059f400 // FUNCTION: SHH360 0x8258e990
 {
 	TVector vWorldPos = m_owner->Mtx_GetPosition() + vDirWorld.Normal() * fDist;
 	return AI_StraightPathExistsTo(vWorldPos, 0);
 }
 
-void scripting::TScriptCharacter::AI_GetTurnSpeedRange(float& fMin, float& fMax) // FUNCTION: SHH 0x1059f470
+void scripting::TScriptCharacter::AI_GetTurnSpeedRange(float& fMin, float& fMax) // FUNCTION: SHH 0x1059f470 // FUNCTION: SHH360 0x8258d0f8
 {
 
 
@@ -1200,27 +1200,27 @@ void scripting::TScriptCharacter::AI_GetTurnSpeedRange(float& fMin, float& fMax)
 
 
 
-bool scripting::TScriptCharacter::AI_Controlled() // FUNCTION: SHH 0x1059f590
+bool scripting::TScriptCharacter::AI_Controlled() // FUNCTION: SHH 0x1059f590 // FUNCTION: SHH360 0x8258d170
 {
 	return m_owner->IsAIControlled();
 }
 
-void scripting::TScriptCharacter::AI_Declare_Branch(scripting::TSequence* pSequence, float weight) // FUNCTION: SHH 0x1059f5b0
+void scripting::TScriptCharacter::AI_Declare_Branch(scripting::TSequence* pSequence, float weight) // FUNCTION: SHH 0x1059f5b0 // FUNCTION: SHH360 0x8258ffd0
 {
 	m_scriptData->m_dAIBranches.Add(new TAIBranch(pSequence, weight));
 }
 
-void scripting::TScriptCharacter::AI_Enable(bool bEnabled) // FUNCTION: SHH 0x1059f620
+void scripting::TScriptCharacter::AI_Enable(bool bEnabled) // FUNCTION: SHH 0x1059f620 // FUNCTION: SHH360 0x8258d178
 {
 	m_owner->EnableAI(bEnabled);
 }
 
-bool scripting::TScriptCharacter::AI_IsGloballyDisabled() // FUNCTION: SHH 0x1059f640
+bool scripting::TScriptCharacter::AI_IsGloballyDisabled() // FUNCTION: SHH 0x1059f640 // FUNCTION: SHH360 0x8258d180
 {
 	return TGO::AIDisabled();
 }
 
-bool scripting::TScriptCharacter::AI_IsDisabled() // FUNCTION: SHH 0x1059f650
+bool scripting::TScriptCharacter::AI_IsDisabled() // FUNCTION: SHH 0x1059f650 // FUNCTION: SHH360 0x8258d188
 {
 	if (AI_IsGloballyDisabled())
 		return true;
@@ -1232,7 +1232,7 @@ bool scripting::TScriptCharacter::AI_IsDisabled() // FUNCTION: SHH 0x1059f650
 }
 
 
-bool scripting::TScriptCharacter::AI_Counter_Valid() // FUNCTION: SHH 0x1059f6a0
+bool scripting::TScriptCharacter::AI_Counter_Valid() // FUNCTION: SHH 0x1059f6a0 // FUNCTION: SHH360 0x8258d1f0
 {
 	if (m_owner->GetAI() && m_owner->GetAI()->m_counterCharacterID)
 		return true;
@@ -1240,7 +1240,7 @@ bool scripting::TScriptCharacter::AI_Counter_Valid() // FUNCTION: SHH 0x1059f6a0
 	return false;
 }
 
-void scripting::TScriptCharacter::AI_Counter_Offer(const char* key, bool bActivate, float overrideCounterRuleChance) // FUNCTION: SHH 0x1059f6f0
+void scripting::TScriptCharacter::AI_Counter_Offer(const char* key, bool bActivate, float overrideCounterRuleChance) // FUNCTION: SHH 0x1059f6f0 // FUNCTION: SHH360 0x8258d218
 {
 
 
@@ -1251,7 +1251,7 @@ void scripting::TScriptCharacter::AI_Counter_Offer(const char* key, bool bActiva
 
 
 
-void scripting::TScriptCharacter::AI_Counter_Offer_Group(const char* key, bool bActive, float Radius, bool check360, int coolDownTicks, float overrideCounterRuleChance) // FUNCTION: SHH 0x1059f740
+void scripting::TScriptCharacter::AI_Counter_Offer_Group(const char* key, bool bActive, float Radius, bool check360, int coolDownTicks, float overrideCounterRuleChance) // FUNCTION: SHH 0x1059f740 // FUNCTION: SHH360 0x8258d238
 {
 
 
@@ -1259,7 +1259,7 @@ void scripting::TScriptCharacter::AI_Counter_Offer_Group(const char* key, bool b
 }
 
 
-void scripting::TScriptCharacter::AI_Counter_Rule(const char* key, short counterAttack, float chanceUse) // FUNCTION: SHH 0x1059f7a0
+void scripting::TScriptCharacter::AI_Counter_Rule(const char* key, short counterAttack, float chanceUse) // FUNCTION: SHH 0x1059f7a0 // FUNCTION: SHH360 0x82590168
 {
 
 
@@ -1277,7 +1277,7 @@ void scripting::TScriptCharacter::AI_Counter_Rule(const char* key, short counter
 
 
 
-void scripting::TScriptCharacter::AI_Offer_Dodge(const char* key, int index, bool bActivate) // FUNCTION: SHH 0x1059f8a0
+void scripting::TScriptCharacter::AI_Offer_Dodge(const char* key, int index, bool bActivate) // FUNCTION: SHH 0x1059f8a0 // FUNCTION: SHH360 0x8258d290
 {
 	m_owner->OfferDodgeToTarget(key, bActivate, index);
 }
@@ -1286,7 +1286,7 @@ void scripting::TScriptCharacter::AI_Offer_Dodge(const char* key, int index, boo
 
 
 
-void scripting::TScriptCharacter::AI_Accept_Dodge() // FUNCTION: SHH 0x1059f8d0
+void scripting::TScriptCharacter::AI_Accept_Dodge() // FUNCTION: SHH 0x1059f8d0 // FUNCTION: SHH360 0x8258d2a8
 {
 	if (m_owner->GetAI())
 	{
@@ -1296,14 +1296,14 @@ void scripting::TScriptCharacter::AI_Accept_Dodge() // FUNCTION: SHH 0x1059f8d0
 
 
 
-bool scripting::TScriptCharacter::AI_IsDodgeActive() // FUNCTION: SHH 0x1059f910
+bool scripting::TScriptCharacter::AI_IsDodgeActive() // FUNCTION: SHH 0x1059f910 // FUNCTION: SHH360 0x8258d2c0
 {
 	if (m_owner->GetAI())
 		return m_owner->GetAI()->IsDodgeActive();
 	return false;
 }
 
-bool scripting::TScriptCharacter::AI_InvalidateFightOwner() // FUNCTION: SHH 0x1059f970
+bool scripting::TScriptCharacter::AI_InvalidateFightOwner() // FUNCTION: SHH 0x1059f970 // FUNCTION: SHH360 0x8258d300
 {
 
 
@@ -1324,7 +1324,7 @@ bool scripting::TScriptCharacter::AI_InvalidateFightOwner() // FUNCTION: SHH 0x1
 	return false;
 }
 
-bool scripting::TScriptCharacter::AI_ForceFightOwner() // FUNCTION: SHH 0x1059fa40
+bool scripting::TScriptCharacter::AI_ForceFightOwner() // FUNCTION: SHH 0x1059fa40 // FUNCTION: SHH360 0x8258d3b0
 {
 
 
@@ -1350,19 +1350,19 @@ bool scripting::TScriptCharacter::AI_ForceFightOwner() // FUNCTION: SHH 0x1059fa
 
 
 
-void scripting::TScriptCharacter::AI_SetCanBeATarget(bool canBeATarget) // FUNCTION: SHH 0x1059fb30
+void scripting::TScriptCharacter::AI_SetCanBeATarget(bool canBeATarget) // FUNCTION: SHH 0x1059fb30 // FUNCTION: SHH360 0x8258d450
 {
 	m_owner->m_canBeATarget = canBeATarget;
 }
 
 
-bool scripting::TScriptCharacter::AI_CanIBeATarget() // FUNCTION: SHH 0x1059fb50
+bool scripting::TScriptCharacter::AI_CanIBeATarget() // FUNCTION: SHH 0x1059fb50 // FUNCTION: SHH360 0x8258d460
 {
 	return m_owner->m_canBeATarget;
 }
 
 
-bool scripting::TScriptCharacter::AI_FriendlyInWayOfTarget(int targetID, float fAngleThreshold) // FUNCTION: SHH 0x1059fb70
+bool scripting::TScriptCharacter::AI_FriendlyInWayOfTarget(int targetID, float fAngleThreshold) // FUNCTION: SHH 0x1059fb70 // STUB: SHH360 0x8258f718
 {
 	if (!m_owner->GetAI()->GetBrain()->Get_TargetObject())
 		return false;
@@ -1403,40 +1403,40 @@ bool scripting::TScriptCharacter::AI_FriendlyInWayOfTarget(int targetID, float f
 struct TAIBranch;
 struct IPartnerManager;
 
-// FUNCTION: SHH 0x105a0cf0 ?Add_Confidence@TAIBrain@@QAEXM@Z
-// FUNCTION: SHH 0x105a0dc0 ?Mult_Confidence@TAIBrain@@QAEXM@Z
-// FUNCTION: SHH 0x105a0e90 ??1TAICounterRule@@QAE@XZ
-// FUNCTION: SHH 0x105a0eb0 ?Add@?$TArray@UTAICounterRule@@@@QAEHABUTAICounterRule@@@Z
+// FUNCTION: SHH 0x105a0cf0 ?Add_Confidence@TAIBrain@@QAEXM@Z // FUNCTION: SHH360 0x8258be58
+// FUNCTION: SHH 0x105a0dc0 ?Mult_Confidence@TAIBrain@@QAEXM@Z // FUNCTION: SHH360 0x8258be98
+// FUNCTION: SHH 0x105a0e90 ??1TAICounterRule@@QAE@XZ // FUNCTION: SHH360 0x8258d288
+// FUNCTION: SHH 0x105a0eb0 ?Add@?$TArray@UTAICounterRule@@@@QAEHABUTAICounterRule@@@Z // FUNCTION: SHH360 0x82590058
 template int TArray<TAICounterRule>::Add(TAICounterRule const&);
-// FUNCTION: SHH 0x105a10d0 ?Add@?$TArray@PAUTAIBranch@@@@QAEHABQAUTAIBranch@@@Z
+// FUNCTION: SHH 0x105a10d0 ?Add@?$TArray@PAUTAIBranch@@@@QAEHABQAUTAIBranch@@@Z // FUNCTION: SHH360 0x8258fe48
 template int TArray<TAIBranch*>::Add(TAIBranch* const&);
-// FUNCTION: SHH 0x105a1230 ?At@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QBEABU?$IInstancePtr@UICharacter@@@@H@Z
+// FUNCTION: SHH 0x105a1230 ?At@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QBEABU?$IInstancePtr@UICharacter@@@@H@Z // FUNCTION: SHH360 0x8258d4e8
 template IInstancePtr<ICharacter> const& TArray<IInstancePtr<ICharacter> >::At(int)const ;
-// FUNCTION: SHH 0x105a1320 ?Expand@?$TArray@UTAICounterRule@@@@AAEXH@Z
+// FUNCTION: SHH 0x105a1320 ?Expand@?$TArray@UTAICounterRule@@@@AAEXH@Z // STUB: SHH360 0x8258ff28
 template void TArray<TAICounterRule>::Expand(int);
-// FUNCTION: SHH 0x105a13c0 ?MoveToNewBuffer@?$TArray@UTAICounterRule@@@@AAEXXZ
+// FUNCTION: SHH 0x105a13c0 ?MoveToNewBuffer@?$TArray@UTAICounterRule@@@@AAEXXZ // FUNCTION: SHH360 0x8258fbe0
 template void TArray<TAICounterRule>::MoveToNewBuffer();
-// FUNCTION: SHH 0x105a1440 ?At@?$TArray@UTSequenceMapping@scripting@@@@QBEABUTSequenceMapping@scripting@@H@Z
+// FUNCTION: SHH 0x105a1440 ?At@?$TArray@UTSequenceMapping@scripting@@@@QBEABUTSequenceMapping@scripting@@H@Z // FUNCTION: SHH360 0x8258d578
 template scripting::TSequenceMapping const& TArray<scripting::TSequenceMapping>::At(int)const ;
-// FUNCTION: SHH 0x105a1530 ?Expand@?$TArray@PAUTAIBranch@@@@AAEXH@Z
+// FUNCTION: SHH 0x105a1530 ?Expand@?$TArray@PAUTAIBranch@@@@AAEXH@Z // STUB: SHH360 0x8258fc80
 template void TArray<TAIBranch*>::Expand(int);
-// FUNCTION: SHH 0x105a15d0 ?MoveToNewBuffer@?$TArray@PAUTAIBranch@@@@AAEXXZ
+// FUNCTION: SHH 0x105a15d0 ?MoveToNewBuffer@?$TArray@PAUTAIBranch@@@@AAEXXZ // FUNCTION: SHH360 0x8258f8e0
 template void TArray<TAIBranch*>::MoveToNewBuffer();
-// FUNCTION: SHH 0x105a1680 ?At@?$TArray@PAUIPartnerManager@@@@QBEABQAUIPartnerManager@@H@Z
+// FUNCTION: SHH 0x105a1680 ?At@?$TArray@PAUIPartnerManager@@@@QBEABQAUIPartnerManager@@H@Z // FUNCTION: SHH360 0x8258d608
 template IPartnerManager* const& TArray<IPartnerManager*>::At(int)const ;
-// FUNCTION: SHH 0x105a1770 ?SetAllocLength@?$TArray@UTAICounterRule@@@@QAEXH@Z
+// FUNCTION: SHH 0x105a1770 ?SetAllocLength@?$TArray@UTAICounterRule@@@@QAEXH@Z // FUNCTION: SHH360 0x8258fd28
 template void TArray<TAICounterRule>::SetAllocLength(int);
-// FUNCTION: SHH 0x105a18e0 ?Allocate@?$TArray@UTAICounterRule@@@@CAPAUTAICounterRule@@H@Z
+// FUNCTION: SHH 0x105a18e0 ?Allocate@?$TArray@UTAICounterRule@@@@CAPAUTAICounterRule@@H@Z // FUNCTION: SHH360 0x8258d698
 template TAICounterRule* TArray<TAICounterRule>::Allocate(int);
-// FUNCTION: SHH 0x105a1930 ??$UninitializedCopy@PAUTAICounterRule@@PAU1@@opt@@YAXPAUTAICounterRule@@00@Z
-// FUNCTION: SHH 0x105a1a10 ?SetAllocLength@?$TArray@PAUTAIBranch@@@@QAEXH@Z
+// FUNCTION: SHH 0x105a1930 ??$UninitializedCopy@PAUTAICounterRule@@PAU1@@opt@@YAXPAUTAICounterRule@@00@Z // FUNCTION: SHH360 0x8258f970
+// FUNCTION: SHH 0x105a1a10 ?SetAllocLength@?$TArray@PAUTAIBranch@@@@QAEXH@Z // FUNCTION: SHH360 0x8258f9a0
 template void TArray<TAIBranch*>::SetAllocLength(int);
-// FUNCTION: SHH 0x105a1bc0 ?Allocate@?$TArray@PAUTAIBranch@@@@CAPAPAUTAIBranch@@H@Z
+// FUNCTION: SHH 0x105a1bc0 ?Allocate@?$TArray@PAUTAIBranch@@@@CAPAPAUTAIBranch@@H@Z // FUNCTION: SHH360 0x8258d6c8
 template TAIBranch** TArray<TAIBranch*>::Allocate(int);
-// FUNCTION: SHH 0x105a1c10 ?Erase@?$TArray@UTAICounterRule@@@@QAEXPAUTAICounterRule@@0@Z
+// FUNCTION: SHH 0x105a1c10 ?Erase@?$TArray@UTAICounterRule@@@@QAEXPAUTAICounterRule@@0@Z // FUNCTION: SHH360 0x8258fab8
 template void TArray<TAICounterRule>::Erase(TAICounterRule*, TAICounterRule*);
-// FUNCTION: SHH 0x105a1d10 ??$Destroy@PAUTAICounterRule@@@opt@@YAXPAUTAICounterRule@@0@Z
+// FUNCTION: SHH 0x105a1d10 ??$Destroy@PAUTAICounterRule@@@opt@@YAXPAUTAICounterRule@@0@Z // FUNCTION: SHH360 0x8258f8b0
 template void opt::Destroy<TAICounterRule*>(TAICounterRule*, TAICounterRule*);
-// FUNCTION: SHH 0x105a1d70 ?Erase@?$TArray@PAUTAIBranch@@@@QAEXPAPAUTAIBranch@@0@Z
+// FUNCTION: SHH 0x105a1d70 ?Erase@?$TArray@PAUTAIBranch@@@@QAEXPAPAUTAIBranch@@0@Z // FUNCTION: SHH360 0x8258eb50
 template void TArray<TAIBranch*>::Erase(TAIBranch**, TAIBranch**);
-// FUNCTION: SHH 0x105a1e50 ??$MoveOpt@PAUTAICounterRule@@PAU1@@detail@opt@@YAXPAUTAICounterRule@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x105a1e50 ??$MoveOpt@PAUTAICounterRule@@PAU1@@detail@opt@@YAXPAUTAICounterRule@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8258ec18

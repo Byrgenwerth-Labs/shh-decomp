@@ -16,7 +16,7 @@
 
 
 
-bool TGameLinkManager::Add(char* name, void (*callback)(float&, unsigned int&), unsigned int type, const char* pTimerName, ETimerGroup group) // FUNCTION: SHH 0x10f689b0
+bool TGameLinkManager::Add(char* name, void (*callback)(float&, unsigned int&), unsigned int type, const char* pTimerName, ETimerGroup group) // FUNCTION: SHH 0x10f689b0 // FUNCTION: SHH360 0x829f3bf0
 {
 	TGameLink* link = new TGameLink;
 
@@ -40,7 +40,7 @@ bool TGameLinkManager::Add(char* name, void (*callback)(float&, unsigned int&), 
 	}
 	return true;
 }
-bool TGameLinkManager::Insert(char* name, void (*callback)(float&, unsigned int&), char* insertto_name, bool insertBefore, unsigned int type) // FUNCTION: SHH 0x10f68aa0
+bool TGameLinkManager::Insert(char* name, void (*callback)(float&, unsigned int&), char* insertto_name, bool insertBefore, unsigned int type) // FUNCTION: SHH 0x10f68aa0 // FUNCTION: SHH360 0x829f3cc0
 {
 	TGameLink* anchor = Find(insertto_name);
 
@@ -91,7 +91,7 @@ bool TGameLinkManager::Insert(char* name, void (*callback)(float&, unsigned int&
 }
 
 
-void TGameLinkManager::Remove(char* name) // FUNCTION: SHH 0x10f68c30
+void TGameLinkManager::Remove(char* name) // FUNCTION: SHH 0x10f68c30 // FUNCTION: SHH360 0x829f3df0
 {
 	TGameLink* link = Find(name);
 
@@ -116,7 +116,7 @@ void TGameLinkManager::Remove(char* name) // FUNCTION: SHH 0x10f68c30
 	}
 }
 
-void TGameLinkManager::Exec(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f68d80
+void TGameLinkManager::Exec(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f68d80 // STUB: SHH360 0x829f3eb8
 {
 	TGameLink* link = m_head;
 
@@ -153,7 +153,7 @@ void TGameLinkManager::Exec(float& elapse, unsigned int& flags) // FUNCTION: SHH
 }
 
 
-void TGameLinkManager::Modify(char* name, void (*callback)(float&, unsigned int&)) // FUNCTION: SHH 0x10f68eb0
+void TGameLinkManager::Modify(char* name, void (*callback)(float&, unsigned int&)) // FUNCTION: SHH 0x10f68eb0 // FUNCTION: SHH360 0x829f3fb0
 {
 	TGameLink* link = Find(name);
 

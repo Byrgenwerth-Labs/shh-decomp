@@ -7,11 +7,11 @@
 struct IInvestigationFocusState_Inspect : public IInvestigationFocusState
 {
 	IInvestigationFocusState_Inspect();
-	virtual void StartState() { m_eState = INSPECT_HAND_SETUP; } // FUNCTION: SHH 0x10e6ab60
+	virtual void StartState() { m_eState = INSPECT_HAND_SETUP; } // FUNCTION: SHH 0x10e6ab60 // STUB: SHH360 0x82b57c68
 	virtual void NextState(TInvestigationInputEnum input);
 	virtual bool ProcessInterrupt();
 	virtual void ProcessState(TInvestigationInputEnum input, float elapsed);
-	virtual bool IsDone() { return m_eState == INSPECT_DONE; } // FUNCTION: SHH 0x10e6ab80
+	virtual bool IsDone() { return m_eState == INSPECT_DONE; } // FUNCTION: SHH 0x10e6ab80 // STUB: SHH360 0x82b57c78
 	virtual void Prop_Serialize(TScriptDef* pDef);
 	virtual bool SerializePersistentData(TArchive& aArchive);
 	void SetToRunOutsideOfInvestigation() { m_bOutsideOfInvestigation = true; }

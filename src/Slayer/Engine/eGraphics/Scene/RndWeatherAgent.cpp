@@ -6,14 +6,14 @@
 
 
 
-TRndWeatherAgent::TRndWeatherAgent() // FUNCTION: SHH 0x11142180
+TRndWeatherAgent::TRndWeatherAgent() // FUNCTION: SHH 0x11142180 // STUB: SHH360 0x82960470
 {
 	InitLists(1, 0, 1);
 }
 
 
 
-TRndWeatherAgent::~TRndWeatherAgent() // FUNCTION: SHH 0x11142210
+TRndWeatherAgent::~TRndWeatherAgent() // FUNCTION: SHH 0x11142210 // STUB: SHH360 0x829604d8
 {
 }
 
@@ -21,7 +21,7 @@ TRndWeatherAgent::~TRndWeatherAgent() // FUNCTION: SHH 0x11142210
 
 
 
-void TRndWeatherAgent::Execute() // FUNCTION: SHH 0x11142290
+void TRndWeatherAgent::Execute() // FUNCTION: SHH 0x11142290 // STUB: SHH360 0x82960530
 {
 	if (g_pRndWeatherMgr && g_pRndWeatherMgr->GetFogManager().GetEnabled())
 		g_pRndWeatherMgr->GetFogManager().Render(TRndCameraState::GetCurrent());
@@ -73,4 +73,4 @@ void TRndWeatherAgent::Execute() // FUNCTION: SHH 0x11142290
 
 
 
-// FUNCTION: SHH 0x11142340
+// FUNCTION: SHH 0x11142340 // STUB: SHH360 0x829605e0

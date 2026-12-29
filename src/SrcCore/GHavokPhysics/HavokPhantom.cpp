@@ -11,7 +11,7 @@
 #include "../GCore/GObjects/GOTypes.h"
 #include "StdTimer.h"
 namespace physics { TPhantomOverlapListener g_PhantomOverlapListener; } // GLOBAL: SHH 0x11df510c
-void physics::TPhantomOverlapListener::collidableAddedCallback(const hkpCollidableAddedEvent& event) // FUNCTION: SHH 0x10f947a0
+void physics::TPhantomOverlapListener::collidableAddedCallback(const hkpCollidableAddedEvent& event) // FUNCTION: SHH 0x10f947a0 // FUNCTION: SHH360 0x829bf1d0
 {
 	TPhantom* pPhantom = reinterpret_cast<TPhantom*>(event.m_phantom->getUserData());
 	TCollisionRep* pOtherRep = 0;
@@ -41,7 +41,7 @@ void physics::TPhantomOverlapListener::collidableAddedCallback(const hkpCollidab
 	hkDebugDisplay::getInstance().setGeometryColor(hkColor::rgbFromChars(0xff, 0, 0, 0xff), (hkUlong)event.m_collidable, 0);
 }
 
-void physics::TPhantomOverlapListener::collidableRemovedCallback(const hkpCollidableRemovedEvent& event) // FUNCTION: SHH 0x10f948d0
+void physics::TPhantomOverlapListener::collidableRemovedCallback(const hkpCollidableRemovedEvent& event) // FUNCTION: SHH 0x10f948d0 // STUB: SHH360 0x829c0d30
 {
 	if (!event.m_collidableWasAdded)
 		return;
@@ -81,7 +81,7 @@ void physics::TPhantomOverlapListener::collidableRemovedCallback(const hkpCollid
 
 
 
-physics::TPhantom::TPhantom(IObject* owner, const TPhantomProps& props, hkpShape* shape) // FUNCTION: SHH 0x10f92450
+physics::TPhantom::TPhantom(IObject* owner, const TPhantomProps& props, hkpShape* shape) // FUNCTION: SHH 0x10f92450 // STUB: SHH360 0x829bf5e0
 	: TCollisionRep(owner), m_props(props), m_phantom(0), m_shape(shape), m_bActiveListCount(0)
 {
 	SetEntityNodeData(this);
@@ -145,7 +145,7 @@ physics::TPhantom::TPhantom(IObject* owner, const TPhantomProps& props, hkpShape
 
 
 
-physics::TPhantom::~TPhantom() // FUNCTION: SHH 0x10f92970
+physics::TPhantom::~TPhantom() // FUNCTION: SHH 0x10f92970 // FUNCTION: SHH360 0x829c0698
 {
 	Disable();
 	TPhysicsManager::Instance()->UnregisterEntity(this);
@@ -153,18 +153,18 @@ physics::TPhantom::~TPhantom() // FUNCTION: SHH 0x10f92970
 	m_phantom->removeReference();
 	m_phantom = 0;
 }
-TMatrix4 physics::TPhantom::GetWorldTransform() const // FUNCTION: SHH 0x10f92a50
+TMatrix4 physics::TPhantom::GetWorldTransform() const // FUNCTION: SHH 0x10f92a50 // STUB: SHH360 0x829bf270
 {
 	return ToSlayerTransform(m_phantom->getTransform());
 }
 
-void physics::TPhantom::Init() // FUNCTION: SHH 0x10f92a90
+void physics::TPhantom::Init() // FUNCTION: SHH 0x10f92a90 // FUNCTION: SHH360 0x829bece0
 {
 	if (IsEnabled())
 		AddToWorld(m_phantom);
 }
 
-void physics::TPhantom::Teleport(const TMatrix4& transform, bool translation) // FUNCTION: SHH 0x10f92ad0
+void physics::TPhantom::Teleport(const TMatrix4& transform, bool translation) // FUNCTION: SHH 0x10f92ad0 // STUB: SHH360 0x829c0e40
 {
 	if (IsOffset())
 		m_phantom->setTransform(ToHavokTransform(transform));
@@ -175,7 +175,7 @@ void physics::TPhantom::Teleport(const TMatrix4& transform, bool translation) //
 		UpdateTouchList();
 }
 
-void physics::TPhantom::Teleport(const hkTransform& transform, bool translation) // FUNCTION: SHH 0x10f92bb0
+void physics::TPhantom::Teleport(const hkTransform& transform, bool translation) // FUNCTION: SHH 0x10f92bb0 // FUNCTION: SHH360 0x829c0f38
 {
 	m_phantom->setTransform(transform);
 
@@ -191,7 +191,7 @@ void physics::TPhantom::Teleport(const hkTransform& transform, bool translation)
 
 
 
-void physics::TPhantom::Enable() // FUNCTION: SHH 0x10f92be0
+void physics::TPhantom::Enable() // FUNCTION: SHH 0x10f92be0 // STUB: SHH360 0x829c0f88
 {
 	const TMatrix4& transform = m_owner->Mtx_GetWorld();
 
@@ -212,7 +212,7 @@ void physics::TPhantom::Enable() // FUNCTION: SHH 0x10f92be0
 }
 
 
-void physics::TPhantom::Disable() // FUNCTION: SHH 0x10f92d20
+void physics::TPhantom::Disable() // FUNCTION: SHH 0x10f92d20 // FUNCTION: SHH360 0x829c03e8
 {
 	if (m_enabled)
 	{
@@ -248,7 +248,7 @@ void physics::TPhantom::Disable() // FUNCTION: SHH 0x10f92d20
 
 
 
-void physics::TPhantom::PostStep(float elapsed) // FUNCTION: SHH 0x10f92eb0
+void physics::TPhantom::PostStep(float elapsed) // FUNCTION: SHH 0x10f92eb0 // FUNCTION: SHH360 0x829c10b0
 {
 	if (m_owner && IsEnabled() && GetActiveListFlag())
 	{
@@ -256,7 +256,7 @@ void physics::TPhantom::PostStep(float elapsed) // FUNCTION: SHH 0x10f92eb0
 	}
 }
 
-void physics::TPhantom::UpdateProps(const TPhantomProps& props) // FUNCTION: SHH 0x10f92f00
+void physics::TPhantom::UpdateProps(const TPhantomProps& props) // FUNCTION: SHH 0x10f92f00 // FUNCTION: SHH360 0x829bed30
 {
 	m_props = props;
 }
@@ -265,12 +265,12 @@ void physics::TPhantom::UpdateProps(const TPhantomProps& props) // FUNCTION: SHH
 
 
 
-void physics::TPhantom::SetWorldTransform(const TMatrix4& world) // FUNCTION: SHH 0x10f92f30
+void physics::TPhantom::SetWorldTransform(const TMatrix4& world) // FUNCTION: SHH 0x10f92f30 // FUNCTION: SHH360 0x829bf2a8
 {
 	m_phantom->setTransform(ToHavokTransform(world));
 }
 
-void physics::TPhantom::GenerateTouchEvent(TCollisionRep* rep, TCollisionRep* otherRep) // FUNCTION: SHH 0x10f92f70
+void physics::TPhantom::GenerateTouchEvent(TCollisionRep* rep, TCollisionRep* otherRep) // FUNCTION: SHH 0x10f92f70 // STUB: SHH360 0x829c0740
 {
 	TTimerManager::PushTimer(__FILE__, __LINE__, "PostStep_Phantoms_GenTouchEvent");
 	IObject* pMe = rep->GetOwner();
@@ -312,7 +312,7 @@ void physics::TPhantom::GenerateTouchEvent(TCollisionRep* rep, TCollisionRep* ot
 	TTimerManager::PopTimer(__FILE__, __LINE__);
 }
 
-void physics::TPhantom::GenerateUnTouchEvent(TCollisionRep* rep, TCollisionRep* otherRep) // FUNCTION: SHH 0x10f930e0
+void physics::TPhantom::GenerateUnTouchEvent(TCollisionRep* rep, TCollisionRep* otherRep) // FUNCTION: SHH 0x10f930e0 // STUB: SHH360 0x829bff38
 {
 	TTimerManager::PushTimer(__FILE__, __LINE__, "PostStep_Phantoms_GenUntouch");
 	IObject* pMe = rep->GetOwner();
@@ -372,7 +372,7 @@ void physics::TPhantom::GenerateUnTouchEvent(TCollisionRep* rep, TCollisionRep* 
 
 
 
-void physics::TPhantom::UpdateTouchList() // FUNCTION: SHH 0x10f932b0
+void physics::TPhantom::UpdateTouchList() // FUNCTION: SHH 0x10f932b0 // STUB: SHH360 0x829c0888
 {
 	if (!m_props.m_generateTouchEvents)
 		return;
@@ -458,7 +458,7 @@ void physics::TPhantom::UpdateTouchList() // FUNCTION: SHH 0x10f932b0
 
 
 
-void physics::TPhantom::SetPassive() // FUNCTION: SHH 0x10f937c0
+void physics::TPhantom::SetPassive() // FUNCTION: SHH 0x10f937c0 // STUB: SHH360 0x829c0ce0
 {
 	if (m_bActiveListCount)
 	{
@@ -472,7 +472,7 @@ void physics::TPhantom::SetPassive() // FUNCTION: SHH 0x10f937c0
 }
 
 
-void physics::TPhantom::SetActive() // FUNCTION: SHH 0x10f93840
+void physics::TPhantom::SetActive() // FUNCTION: SHH 0x10f93840 // FUNCTION: SHH360 0x829bed58
 {
 	++m_bActiveListCount;
 	if (m_bActiveListCount == 1)
@@ -484,39 +484,39 @@ void physics::TPhantom::SetActive() // FUNCTION: SHH 0x10f93840
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10f93f00 ??_GTPhantom@physics@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f93f40 ??_GhkpCdBodyPairCollector@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f94060 ??_GhkpAllCdBodyPairCollector@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f94760 ??_EhkpPhantomOverlapListener@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f94a10 ??_GTPhantomOverlapListener@physics@@UAEPAXI@Z
+// FUNCTION: SHH 0x10f93f00 ??_GTPhantom@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x829c0df0
+// FUNCTION: SHH 0x10f93f40 ??_GhkpCdBodyPairCollector@@UAEPAXI@Z // STUB: SHH360 0x829bf0d0
+// FUNCTION: SHH 0x10f94060 ??_GhkpAllCdBodyPairCollector@@UAEPAXI@Z // STUB: SHH360 0x829c0318
+// FUNCTION: SHH 0x10f94760 ??_EhkpPhantomOverlapListener@@UAEPAXI@Z // FUNCTION: SHH360 0x829bead0
+// FUNCTION: SHH 0x10f94a10 ??_GTPhantomOverlapListener@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x829bf188
 
 
 struct TOverlapData;
 namespace physics { struct TCollisionRep; }
 
-// FUNCTION: SHH 0x10f941a0 ?Remove@?$TArray@UTOverlapData@@@@QAE_NH@Z
-// FUNCTION: SHH 0x10f94610 ?Clear@?$TArray@PAUTCollisionRep@physics@@@@QAEXXZ
-// FUNCTION: SHH 0x10f94690 ?Contains@?$TArray@PAUTCollisionRep@physics@@@@QBE_NABQAUTCollisionRep@physics@@@Z
+// FUNCTION: SHH 0x10f941a0 ?Remove@?$TArray@UTOverlapData@@@@QAE_NH@Z // FUNCTION: SHH360 0x829bfb98
+// FUNCTION: SHH 0x10f94610 ?Clear@?$TArray@PAUTCollisionRep@physics@@@@QAEXXZ // FUNCTION: SHH360 0x829bf440
+// FUNCTION: SHH 0x10f94690 ?Contains@?$TArray@PAUTCollisionRep@physics@@@@QBE_NABQAUTCollisionRep@physics@@@Z // FUNCTION: SHH360 0x829beff0
 
 template bool TArray<TOverlapData>::Remove(int);
 template void TArray<physics::TCollisionRep*>::Clear();
 template bool TArray<physics::TCollisionRep*>::Contains(physics::TCollisionRep* const&)const ;
 
 
-// FUNCTION: SHH 0x10f94210 ?Contains@?$TArray@UTOverlapData@@@@QBE_NABUTOverlapData@@@Z
+// FUNCTION: SHH 0x10f94210 ?Contains@?$TArray@UTOverlapData@@@@QBE_NABUTOverlapData@@@Z // FUNCTION: SHH360 0x829bee18
 template bool TArray<TOverlapData>::Contains(TOverlapData const&)const ;
-// FUNCTION: SHH 0x10f93dc0 ?GetTypeInfo@TPhantom@physics@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10f93df0 ?IsTypeOf@TPhantom@physics@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10f93e70 ?GetParentTypeInfo@TPhantom@physics@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10f93ea0 ?GetTypeName@TPhantom@physics@@UAEPBDXZ
-// FUNCTION: SHH 0x10f93ec0 ?GetPhysClass@TPhantom@physics@@UBEIXZ
-// FUNCTION: SHH 0x10f93ee0 ?GetUserData@TPhantom@physics@@UBEPAXXZ
-// FUNCTION: SHH 0x10f93fa0 ??1hkpCdBodyPairCollector@@UAE@XZ
-// FUNCTION: SHH 0x10f93fc0 ??0hkpAllCdBodyPairCollector@@QAE@XZ
-// FUNCTION: SHH 0x10f94120 ??1hkpAllCdBodyPairCollector@@UAE@XZ
-// FUNCTION: SHH 0x10f942c0 ??$Instantiate@VhkpConvexTranslateShape@@PAVhkpConvexShape@@VhkVector4@@@operator_new@@YAPAVhkpConvexTranslateShape@@AAPAVhkpConvexShape@@AAVhkVector4@@@Z
+// FUNCTION: SHH 0x10f93dc0 ?GetTypeInfo@TPhantom@physics@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x829bfa68
+// FUNCTION: SHH 0x10f93df0 ?IsTypeOf@TPhantom@physics@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x829bfaa0
+// FUNCTION: SHH 0x10f93e70 ?GetParentTypeInfo@TPhantom@physics@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x829bfb30
+// FUNCTION: SHH 0x10f93ea0 ?GetTypeName@TPhantom@physics@@UAEPBDXZ // FUNCTION: SHH360 0x829bfa48
+// FUNCTION: SHH 0x10f93ec0 ?GetPhysClass@TPhantom@physics@@UBEIXZ // FUNCTION: SHH360 0x829bfa58
+// FUNCTION: SHH 0x10f93ee0 ?GetUserData@TPhantom@physics@@UBEPAXXZ // FUNCTION: SHH360 0x829bfa60
+// FUNCTION: SHH 0x10f93fa0 ??1hkpCdBodyPairCollector@@UAE@XZ // FUNCTION: SHH360 0x829beb90
+// FUNCTION: SHH 0x10f93fc0 ??0hkpAllCdBodyPairCollector@@QAE@XZ // FUNCTION: SHH360 0x829bfe38
+// FUNCTION: SHH 0x10f94120 ??1hkpAllCdBodyPairCollector@@UAE@XZ // STUB: SHH360 0x829bfec8
+// FUNCTION: SHH 0x10f942c0 ??$Instantiate@VhkpConvexTranslateShape@@PAVhkpConvexShape@@VhkVector4@@@operator_new@@YAPAVhkpConvexTranslateShape@@AAPAVhkpConvexShape@@AAVhkVector4@@@Z // STUB: SHH360 0x829bee90
 // FUNCTION: SHH 0x10f94380 ??3hkpConvexTranslateShape@@SAXPAX@Z
-// FUNCTION: SHH 0x10f943d0 ??$Instantiate@VhkpTransformShape@@PAVhkpShape@@VhkTransform@@@operator_new@@YAPAVhkpTransformShape@@AAPAVhkpShape@@AAVhkTransform@@@Z
-// FUNCTION: SHH 0x10f94490 ??$InstantiateHavokClass@VhkpSimpleShapePhantom@@PAVhkpShape@@VhkTransform@@W4PHYSICS_CLASS@@@factory@physics@@YAPAVhkpSimpleShapePhantom@@AAPAVhkpShape@@AAVhkTransform@@AAW4PHYSICS_CLASS@@@Z
-// FUNCTION: SHH 0x10f94550 ??$InstantiateHavokClass@VhkpCachingShapePhantom@@PAVhkpShape@@VhkTransform@@W4PHYSICS_CLASS@@@factory@physics@@YAPAVhkpCachingShapePhantom@@AAPAVhkpShape@@AAVhkTransform@@AAW4PHYSICS_CLASS@@@Z
-// FUNCTION: SHH 0x10f946f0 ?releaseMemory@?$hkArray@UhkpRootCdBodyPair@@@@IAEXXZ
+// FUNCTION: SHH 0x10f943d0 ??$Instantiate@VhkpTransformShape@@PAVhkpShape@@VhkTransform@@@operator_new@@YAPAVhkpTransformShape@@AAPAVhkpShape@@AAVhkTransform@@@Z // STUB: SHH360 0x829beef0
+// FUNCTION: SHH 0x10f94490 ??$InstantiateHavokClass@VhkpSimpleShapePhantom@@PAVhkpShape@@VhkTransform@@W4PHYSICS_CLASS@@@factory@physics@@YAPAVhkpSimpleShapePhantom@@AAPAVhkpShape@@AAVhkTransform@@AAW4PHYSICS_CLASS@@@Z // STUB: SHH360 0x829bef50
+// FUNCTION: SHH 0x10f94550 ??$InstantiateHavokClass@VhkpCachingShapePhantom@@PAVhkpShape@@VhkTransform@@W4PHYSICS_CLASS@@@factory@physics@@YAPAVhkpCachingShapePhantom@@AAPAVhkpShape@@AAVhkTransform@@AAW4PHYSICS_CLASS@@@Z // STUB: SHH360 0x829befa0
+// FUNCTION: SHH 0x10f946f0 ?releaseMemory@?$hkArray@UhkpRootCdBodyPair@@@@IAEXXZ // STUB: SHH360 0x829bf2e8

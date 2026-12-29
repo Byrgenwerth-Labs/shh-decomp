@@ -13,8 +13,8 @@ struct TCamComConstantBlur : public TCameraControlComponentBase /* +0x0 */, publ
 
 
 
-	RTTI_DECLARE(TCamComConstantBlur, TCameraControlComponentBase) // FUNCTION: SHH 0x10d22740 // FUNCTION: SHH 0x10d22770 // FUNCTION: SHH 0x10d227f0 // FUNCTION: SHH 0x10d22820 // shv_camcomconstantblur.h:16
-    CAMERA_COMPONENT_XML_DECLARE("ComponentBlur") // override, shv_camcomconstantblur.h:17 // FUNCTION: SHH 0x10d22840
+	RTTI_DECLARE(TCamComConstantBlur, TCameraControlComponentBase) // FUNCTION: SHH 0x10d22740 // FUNCTION: SHH 0x10d22770 // FUNCTION: SHH 0x10d227f0 // FUNCTION: SHH 0x10d22820 // shv_camcomconstantblur.h:16 // FUNCTION: SHH360 0x82a74c78 // FUNCTION: SHH360 0x82a74cb0 // FUNCTION: SHH360 0x82a74d40 // FUNCTION: SHH360 0x82a74ab8
+    CAMERA_COMPONENT_XML_DECLARE("ComponentBlur") // override, shv_camcomconstantblur.h:17 // FUNCTION: SHH 0x10d22840 // FUNCTION: SHH360 0x82a74ac8
     TCamComConstantBlur(); // shv_camcomconstantblur.cpp:13
     virtual ~TCamComConstantBlur(); // override, shv_camcomconstantblur.cpp:20
     virtual void Prop_Serialize(TScriptDef* pScriptDef); // override, shv_camcomconstantblur.cpp:28
@@ -22,7 +22,7 @@ struct TCamComConstantBlur : public TCameraControlComponentBase /* +0x0 */, publ
 
 
 
-    virtual int GetComponentId() const { return 0x14; } // override, shv_camcomconstantblur.h:25 // FUNCTION: SHH 0x10d22860
+    virtual int GetComponentId() const { return 0x14; } // override, shv_camcomconstantblur.h:25 // FUNCTION: SHH 0x10d22860 // FUNCTION: SHH360 0x82a74ad8
     virtual void Init(ICameraControl* pOwner); // override, shv_camcomconstantblur.cpp:44
     virtual void Trigger(); // override, shv_camcomconstantblur.cpp:58
     virtual void UnTrigger(); // override, shv_camcomconstantblur.cpp:66

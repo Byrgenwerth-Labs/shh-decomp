@@ -24,27 +24,27 @@
 
 
 
-TAISensorSafeFirePosition::TAISensorSafeFirePosition() // FUNCTION: SHH 0x10e00200
+TAISensorSafeFirePosition::TAISensorSafeFirePosition() // FUNCTION: SHH 0x10e00200 // FUNCTION: SHH360 0x82b0e350
 {
 
 }
 
-TAISensorSafeFirePosition::~TAISensorSafeFirePosition() // FUNCTION: SHH 0x10e00220
+TAISensorSafeFirePosition::~TAISensorSafeFirePosition() // FUNCTION: SHH 0x10e00220 // FUNCTION: SHH360 0x82b0e390
 {
 
 }
 
-void TAISensorSafeFirePosition::InitSensor(EAISensorType eSensorType, TAI* pAI) // FUNCTION: SHH 0x10e00240
+void TAISensorSafeFirePosition::InitSensor(EAISensorType eSensorType, TAI* pAI) // FUNCTION: SHH 0x10e00240 // FUNCTION: SHH360 0x82b0e3a0
 {
 	Parent::InitSensor(eSensorType, pAI);
 }
 
-void TAISensorSafeFirePosition::ResetPosition() // FUNCTION: SHH 0x10e00260
+void TAISensorSafeFirePosition::ResetPosition() // FUNCTION: SHH 0x10e00260 // FUNCTION: SHH360 0x82b0e3a8
 {
 	m_bPositionValid = false;
 }
 
-bool TAISensorSafeFirePosition::UpdateSensor() // FUNCTION: SHH 0x10e00280
+bool TAISensorSafeFirePosition::UpdateSensor() // FUNCTION: SHH 0x10e00280 // FUNCTION: SHH360 0x82b0e6e8
 {
 	if (!m_pAI->GetBrain()->Get_TargetObject() ||
 		!m_pAI->GetBrain()->Get_TargetVisibleRecently() ||
@@ -113,7 +113,7 @@ bool TAISensorSafeFirePosition::UpdateSensor() // FUNCTION: SHH 0x10e00280
 
 }
 
-bool TAISensorSafeFirePosition::IsGoodMovement(TAI* pAI, const TVector& vMoveDir, const float fDist, TVector& vGoodDest) // FUNCTION: SHH 0x10e00560
+bool TAISensorSafeFirePosition::IsGoodMovement(TAI* pAI, const TVector& vMoveDir, const float fDist, TVector& vGoodDest) // FUNCTION: SHH 0x10e00560 // STUB: SHH360 0x82b0e418
 {
 	TVector vToTarget = pAI->GetBrain()->Get_TargetPosition() - pAI->GetPosition();
 	TVector vRight = (vToTarget % TVector::UNITY).Normal();
@@ -174,4 +174,4 @@ bool TAISensorSafeFirePosition::IsGoodMovement(TAI* pAI, const TVector& vMoveDir
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10e00960 ??_ETAISensorSafeFirePosition@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e00960 ??_ETAISensorSafeFirePosition@@UAEPAXI@Z // FUNCTION: SHH360 0x82b0e3b8

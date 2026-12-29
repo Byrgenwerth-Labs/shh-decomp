@@ -39,7 +39,7 @@
 
 
 
-bool TAIActivityOrderlySearch::InitializeSquad() // FUNCTION: SHH 0x106e0740
+bool TAIActivityOrderlySearch::InitializeSquad() // FUNCTION: SHH 0x106e0740 // FUNCTION: SHH360 0x8266cea0
 {
 	if (!Parent::InitializeSquad())
 		return false;
@@ -65,7 +65,7 @@ bool TAIActivityOrderlySearch::InitializeSquad() // FUNCTION: SHH 0x106e0740
 
 
 
-bool TAIActivityOrderlySearch::FindActivityParticipants() // FUNCTION: SHH 0x106e07d0
+bool TAIActivityOrderlySearch::FindActivityParticipants() // FUNCTION: SHH 0x106e07d0 // STUB: SHH360 0x8266d760
 {
 	TAI* pAI = 0;
 	TAI* pPointAI = 0;
@@ -139,7 +139,7 @@ bool TAIActivityOrderlySearch::FindActivityParticipants() // FUNCTION: SHH 0x106
 
 
 
-bool TAIActivityOrderlySearch::Activate() // FUNCTION: SHH 0x106e0d40
+bool TAIActivityOrderlySearch::Activate() // FUNCTION: SHH 0x106e0d40 // FUNCTION: SHH360 0x8266d1f0
 {
 	if (!Parent::Activate())
 		return false;
@@ -170,7 +170,7 @@ bool TAIActivityOrderlySearch::Activate() // FUNCTION: SHH 0x106e0d40
 
 
 
-void TAIActivityOrderlySearch::Deactivate() // FUNCTION: SHH 0x106e0d80
+void TAIActivityOrderlySearch::Deactivate() // FUNCTION: SHH 0x106e0d80 // FUNCTION: SHH360 0x8266d260
 {
 	Parent::Deactivate();
 
@@ -194,7 +194,7 @@ void TAIActivityOrderlySearch::Deactivate() // FUNCTION: SHH 0x106e0d80
 
 
 
-bool TAIActivityOrderlySearch::Update() // FUNCTION: SHH 0x106e0e40
+bool TAIActivityOrderlySearch::Update() // FUNCTION: SHH 0x106e0e40 // FUNCTION: SHH360 0x8266da60
 {
 	unsigned int nOrders = 0;
 
@@ -328,7 +328,7 @@ bool TAIActivityOrderlySearch::Update() // FUNCTION: SHH 0x106e0e40
 
 
 
-unsigned int TAIActivityOrderlySearch::ClearCompleted() // FUNCTION: SHH 0x106e1030
+unsigned int TAIActivityOrderlySearch::ClearCompleted() // FUNCTION: SHH 0x106e1030 // FUNCTION: SHH360 0x8266d5a0
 {
 	for (TArray<TAI*>::iterator it = m_dSearchingAI.Begin(); it != m_dSearchingAI.End(); ++it)
 	{
@@ -351,7 +351,7 @@ unsigned int TAIActivityOrderlySearch::ClearCompleted() // FUNCTION: SHH 0x106e1
 
 
 
-unsigned int TAIActivityOrderlySearch::SendRegroupOrders() // FUNCTION: SHH 0x106e1100
+unsigned int TAIActivityOrderlySearch::SendRegroupOrders() // FUNCTION: SHH 0x106e1100 // FUNCTION: SHH360 0x8266d380
 {
 	SetAllMembersAlert();
 
@@ -386,7 +386,7 @@ unsigned int TAIActivityOrderlySearch::SendRegroupOrders() // FUNCTION: SHH 0x10
 
 
 
-unsigned int TAIActivityOrderlySearch::SendSearchOrders() // FUNCTION: SHH 0x106e12a0
+unsigned int TAIActivityOrderlySearch::SendSearchOrders() // FUNCTION: SHH 0x106e12a0 // FUNCTION: SHH360 0x8266cf80
 {
 	TAIWMFact factQuery;
 	factQuery.SetFactType(FACT_Task, 1.0f);
@@ -431,7 +431,7 @@ unsigned int TAIActivityOrderlySearch::SendSearchOrders() // FUNCTION: SHH 0x106
 
 
 
-bool TAIActivityOrderlySearch::AllCharactersReachedPoint() // FUNCTION: SHH 0x106e1430
+bool TAIActivityOrderlySearch::AllCharactersReachedPoint() // FUNCTION: SHH 0x106e1430 // FUNCTION: SHH360 0x8266d490
 {
 	if (!m_pPointAI)
 	{
@@ -491,7 +491,7 @@ bool TAIActivityOrderlySearch::AllCharactersReachedPoint() // FUNCTION: SHH 0x10
 
 
 
-void TAIActivityOrderlySearch::IgnoreMember(TAI* pAI) // FUNCTION: SHH 0x106e15d0
+void TAIActivityOrderlySearch::IgnoreMember(TAI* pAI) // FUNCTION: SHH 0x106e15d0 // STUB: SHH360 0x8266d678
 {
 	Parent::IgnoreMember(pAI);
 
@@ -524,7 +524,7 @@ void TAIActivityOrderlySearch::IgnoreMember(TAI* pAI) // FUNCTION: SHH 0x106e15d
 
 
 
-bool TAIActivityOrderlySearch::ValidParticipantsRemain() // FUNCTION: SHH 0x106e1680
+bool TAIActivityOrderlySearch::ValidParticipantsRemain() // FUNCTION: SHH 0x106e1680 // FUNCTION: SHH360 0x8266d080
 {
 	for (TArray<TAI*>::iterator it = m_dSearchingAI.Begin(); it != m_dSearchingAI.End(); ++it)
 	{
@@ -558,7 +558,7 @@ bool TAIActivityOrderlySearch::ValidParticipantsRemain() // FUNCTION: SHH 0x106e
 
 
 
-void TAIActivityOrderlySearch::SetScriptedTarget(unsigned int hTarget) // FUNCTION: SHH 0x106e1730
+void TAIActivityOrderlySearch::SetScriptedTarget(unsigned int hTarget) // FUNCTION: SHH 0x106e1730 // FUNCTION: SHH360 0x8266d100
 {
 
 	for (TAI** iter = m_dSearchingAI.Begin(); iter != m_dSearchingAI.End(); ++iter)
@@ -576,7 +576,7 @@ void TAIActivityOrderlySearch::SetScriptedTarget(unsigned int hTarget) // FUNCTI
 
 
 
-void TAIActivityOrderlySearch::ClearScriptedTarget() // FUNCTION: SHH 0x106e17a0
+void TAIActivityOrderlySearch::ClearScriptedTarget() // FUNCTION: SHH 0x106e17a0 // FUNCTION: SHH360 0x8266d150
 {
 	SetScriptedTarget(0);
 }
@@ -589,7 +589,7 @@ void TAIActivityOrderlySearch::ClearScriptedTarget() // FUNCTION: SHH 0x106e17a0
 
 
 
-void TAIActivityOrderlySearch::SetAllMembersAlert() // FUNCTION: SHH 0x106e17c0
+void TAIActivityOrderlySearch::SetAllMembersAlert() // FUNCTION: SHH 0x106e17c0 // FUNCTION: SHH360 0x8266d1a0
 {
 
 	for (TAI** iter = m_dSearchingAI.Begin(); iter != m_dSearchingAI.End(); ++iter)
@@ -607,7 +607,7 @@ void TAIActivityOrderlySearch::SetAllMembersAlert() // FUNCTION: SHH 0x106e17c0
 
 
 
-void TAIActivityOrderlySearch::ClearSearchTasks(TAI* pAI) // FUNCTION: SHH 0x106e1830
+void TAIActivityOrderlySearch::ClearSearchTasks(TAI* pAI) // FUNCTION: SHH 0x106e1830 // FUNCTION: SHH360 0x8266cf08
 {
 	TAIWMFact factQuery;
 	factQuery.SetFactType(FACT_Task, 1.0f);

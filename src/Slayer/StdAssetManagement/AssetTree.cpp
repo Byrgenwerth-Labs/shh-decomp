@@ -43,7 +43,7 @@ namespace
 }
 TAssetTree::TAssetTree()
 	: m_foundDuplicates(false), m_dSubdirectory(0), m_nSubdirectory(0),
-	  m_timeAndDateSerialized(0), m_fileStringTable(2048, 64) // FUNCTION: SHH 0x10bceca0
+	  m_timeAndDateSerialized(0), m_fileStringTable(2048, 64) // FUNCTION: SHH 0x10bceca0 // STUB: SHH360 0x82ea7290
 {
 
 	m_pHashAllocator = new THashAllocator<unsigned short>(0);
@@ -55,7 +55,7 @@ TAssetTree::TAssetTree()
 
 
 
-TAssetTree::~TAssetTree() // FUNCTION: SHH 0x10bcee20
+TAssetTree::~TAssetTree() // FUNCTION: SHH 0x10bcee20 // STUB: SHH360 0x82ea65c0
 {
 	for (int i = 0; i < RESOURCETYPE_COUNT_SAFETYMARGIN; ++i)
 	{
@@ -70,7 +70,7 @@ TAssetTree::~TAssetTree() // FUNCTION: SHH 0x10bcee20
 	m_pHashAllocator = 0;
 }
 
-bool TAssetTree::QueryAssetExists(const char* pName, unsigned int type) const // FUNCTION: SHH 0x10bcefc0
+bool TAssetTree::QueryAssetExists(const char* pName, unsigned int type) const // FUNCTION: SHH 0x10bcefc0 // STUB: SHH360 0x82ea5420
 {
 	ASSERTMSG(type<RESOURCETYPE_COUNT_SAFETYMARGIN, "Resource type out of range!");
 
@@ -83,7 +83,7 @@ bool TAssetTree::QueryAssetExists(const char* pName, unsigned int type) const //
 	return false;
 }
 
-bool TAssetTree::QueryAssetPath(const char* pName, unsigned int type, TFileName& output) const // FUNCTION: SHH 0x10bcf0a0
+bool TAssetTree::QueryAssetPath(const char* pName, unsigned int type, TFileName& output) const // FUNCTION: SHH 0x10bcf0a0 // STUB: SHH360 0x82ea54d0
 {
 	ASSERTMSG(type<RESOURCETYPE_COUNT_SAFETYMARGIN, "Resource type out of range!");
 
@@ -107,7 +107,7 @@ bool TAssetTree::QueryAssetPath(const char* pName, unsigned int type, TFileName&
 	return false;
 }
 
-void TAssetTree::QueryWildcards(const char* pName, unsigned int type, TArray<TFileName>& dName) const // FUNCTION: SHH 0x10bcf1e0
+void TAssetTree::QueryWildcards(const char* pName, unsigned int type, TArray<TFileName>& dName) const // FUNCTION: SHH 0x10bcf1e0 // STUB: SHH360 0x82ea82a8
 {
 	dName.Clear();
 	int len = StrLen(pName);
@@ -161,7 +161,7 @@ void TAssetTree::QueryWildcards(const char* pName, unsigned int type, TArray<TFi
 	}
 }
 
-void TAssetTree::QueryAll(TArray<const char*>& dOutput, unsigned int type) const // FUNCTION: SHH 0x10bcf760
+void TAssetTree::QueryAll(TArray<const char*>& dOutput, unsigned int type) const // FUNCTION: SHH 0x10bcf760 // STUB: SHH360 0x82ea8818
 {
 	m_dGroup[type].m_pHash->AccumulateNames(dOutput);
 }
@@ -231,7 +231,7 @@ void TAssetTree::QueryAll(TArray<const char*>& dOutput, unsigned int type) const
 
 
 
-unsigned int TAssetTree::QueryAssetTimestamp(const char* pName, unsigned int type) const // FUNCTION: SHH 0x10bcfa90
+unsigned int TAssetTree::QueryAssetTimestamp(const char* pName, unsigned int type) const // FUNCTION: SHH 0x10bcfa90 // STUB: SHH360 0x82ea55e0
 {
 	ASSERTMSG(type<RESOURCETYPE_COUNT_SAFETYMARGIN, "Resource type out of range!");
 	ASSERTMSG(QueryAssetExists(pName, type), "Resource does not exist!");
@@ -243,19 +243,19 @@ unsigned int TAssetTree::QueryAssetTimestamp(const char* pName, unsigned int typ
 }
 
 
-const char* TAssetTree::QueryAssetDesc(unsigned int type) const // FUNCTION: SHH 0x10bcfc00
+const char* TAssetTree::QueryAssetDesc(unsigned int type) const // FUNCTION: SHH 0x10bcfc00 // STUB: SHH360 0x82ea32f8
 {
 	ASSERTMSG(type<RESOURCETYPE_COUNT_SAFETYMARGIN, "Resource type out of range!");
 	return m_dGroup[type].m_typeDescription;
 }
 
-const char* TAssetTree::QueryAssetExt(unsigned int type) const // FUNCTION: SHH 0x10bcfcb0
+const char* TAssetTree::QueryAssetExt(unsigned int type) const // FUNCTION: SHH 0x10bcfcb0 // STUB: SHH360 0x82ea3378
 {
 	ASSERTMSG(type<RESOURCETYPE_COUNT_SAFETYMARGIN, "Resource type out of range!");
 	return m_dGroup[type].m_typeExtension;
 }
 
-bool TAssetTree::QueryTypeExt(const char* pszExt, unsigned int& outResType) const // FUNCTION: SHH 0x10bcfd60
+bool TAssetTree::QueryTypeExt(const char* pszExt, unsigned int& outResType) const // FUNCTION: SHH 0x10bcfd60 // STUB: SHH360 0x82ea33f8
 {
 	for (int i = 0; i < RESOURCETYPE_COUNT_SAFETYMARGIN; ++i)
 	{
@@ -269,7 +269,7 @@ bool TAssetTree::QueryTypeExt(const char* pszExt, unsigned int& outResType) cons
 }
 
 
-char* TAssetTree::BuildSubPath(const short index, const unsigned int strLength) const // FUNCTION: SHH 0x10bcfdc0
+char* TAssetTree::BuildSubPath(const short index, const unsigned int strLength) const // FUNCTION: SHH 0x10bcfdc0 // STUB: SHH360 0x82ea3458
 {
 
 	char* pPath;
@@ -295,7 +295,7 @@ char* TAssetTree::BuildSubPath(const short index, const unsigned int strLength) 
 
 
 
-void TAssetTree::SerializeBinary(TArchive& archive) // FUNCTION: SHH 0x10bcfeb0
+void TAssetTree::SerializeBinary(TArchive& archive) // FUNCTION: SHH 0x10bcfeb0 // STUB: SHH360 0x82ea9790
 {
 	unsigned int nTotalFilesPos;
 	unsigned int magicNum = ASSET_TREE_HEADER_MAGICNUM;
@@ -390,7 +390,7 @@ void TAssetTree::SerializeBinary(TArchive& archive) // FUNCTION: SHH 0x10bcfeb0
 }
 
 
-int TAssetTree::TAssetGroup::SerializeBinary(TArchive& archive, TAssetTree* pParentTree, THashAllocator<unsigned short>* pAllocator) // FUNCTION: SHH 0x10bd0510
+int TAssetTree::TAssetGroup::SerializeBinary(TArchive& archive, TAssetTree* pParentTree, THashAllocator<unsigned short>* pAllocator) // FUNCTION: SHH 0x10bd0510 // STUB: SHH360 0x82ea8828
 {
 	int numFiles = 0;
 	unsigned int magicNum = ASSET_TREE_GROUP_MAGICNUM;
@@ -464,7 +464,7 @@ int TAssetTree::TAssetGroup::SerializeBinary(TArchive& archive, TAssetTree* pPar
 	return numFiles;
 }
 
-void TAssetTree::TFileDirPair::SerializeBinary(TArchive& archive, TAssetTree* pParentTree, unsigned short iFileIdx) // FUNCTION: SHH 0x10bd09f0
+void TAssetTree::TFileDirPair::SerializeBinary(TArchive& archive, TAssetTree* pParentTree, unsigned short iFileIdx) // FUNCTION: SHH 0x10bd09f0 // STUB: SHH360 0x82ea5700
 {
 	unsigned int magicNum = ASSET_TREE_FILEDIR_MAGICNUM;
 	archive << magicNum;
@@ -489,7 +489,7 @@ void TAssetTree::TFileDirPair::SerializeBinary(TArchive& archive, TAssetTree* pP
 
 
 
-void TAssetTree::TSubdirectory::SerializeBinary(TArchive& archive, TAssetTree* pParentTree) // FUNCTION: SHH 0x10bd0ba0
+void TAssetTree::TSubdirectory::SerializeBinary(TArchive& archive, TAssetTree* pParentTree) // FUNCTION: SHH 0x10bd0ba0 // FUNCTION: SHH360 0x82ea3590
 {
 	unsigned int magicNum = ASSET_TREE_DIRECTORY_MAGICNUM;
 	archive << magicNum;
@@ -503,7 +503,7 @@ void TAssetTree::TSubdirectory::SerializeBinary(TArchive& archive, TAssetTree* p
 }
 
 
-void TAssetTree::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10bd0ca0
+void TAssetTree::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10bd0ca0 // STUB: SHH360 0x82eabf88
 {
 	if (formatter.XML_IsReading())
 	{
@@ -530,7 +530,7 @@ void TAssetTree::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SH
 
 
 
-void TAssetTree::TAssetGroup::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10bd0ee0
+void TAssetTree::TAssetGroup::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10bd0ee0 // STUB: SHH360 0x82eab5f8
 {
 
 
@@ -597,7 +597,7 @@ void TAssetTree::TAssetGroup::XML_Serialize(TXMLPropertyFormatter& formatter) //
 	}
 }
 
-void TAssetTree::TSubdirectory::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10bd1490 // The XML branches agree in length but still differ in this and condition temporary offsets.
+void TAssetTree::TSubdirectory::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10bd1490 // The XML branches agree in length but still differ in this and condition temporary offsets. // FUNCTION: SHH360 0x82ea9d98
 {
 	if (formatter.XML_IsReading())
 	{
@@ -615,7 +615,7 @@ void TAssetTree::TSubdirectory::XML_Serialize(TXMLPropertyFormatter& formatter) 
 
 
 
-void TAssetTree::TFileDirPair::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10bd1580 // The attribute calls agree, but the stack reservation and this offset differ.
+void TAssetTree::TFileDirPair::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10bd1580 // The attribute calls agree, but the stack reservation and this offset differ. // FUNCTION: SHH360 0x82ea9e60
 {
 	formatter.XML_Attr("Name", m_Filename);
 	formatter.XML_Attr("Timestamp", m_Timestamp);
@@ -661,7 +661,7 @@ void TAssetTree::TFileDirPair::XML_Serialize(TXMLPropertyFormatter& formatter) /
 
 
 
-bool TAssetTree::Scan(TScanContext& context) // FUNCTION: SHH 0x10bd15d0
+bool TAssetTree::Scan(TScanContext& context) // FUNCTION: SHH 0x10bd15d0 // STUB: SHH360 0x82eaba88
 {
 	bool success = false;
 	TString strOldRoot(TFileName::GetRoot());
@@ -693,7 +693,7 @@ bool TAssetTree::Scan(TScanContext& context) // FUNCTION: SHH 0x10bd15d0
 
 
 
-bool TAssetTree::ReadConfiguration(TScanContext& context) const // FUNCTION: SHH 0x10bd1750
+bool TAssetTree::ReadConfiguration(TScanContext& context) const // FUNCTION: SHH 0x10bd1750 // FUNCTION: SHH360 0x82ea7ea8
 {
 	TAssetConfiguration config(context.m_Platform);
 	if (StdFile::Exists(TFileName("Resource.cfg", LOWERCASE).GetFilePath(KEEP_EXT), false))
@@ -728,7 +728,7 @@ bool TAssetTree::ReadConfiguration(TScanContext& context) const // FUNCTION: SHH
 
 
 
-bool TAssetTree::ScanTree(TScanContext& context) const // FUNCTION: SHH 0x10bd1a40 // MATCH-PENDING: R17, bare block scoping nFiles (PC-only code; the frame puts the first sort loop's j above nFiles)
+bool TAssetTree::ScanTree(TScanContext& context) const // FUNCTION: SHH 0x10bd1a40 // MATCH-PENDING: R17, bare block scoping nFiles (PC-only code; the frame puts the first sort loop's j above nFiles) // STUB: SHH360 0x82eaaa18
 {
 	unsigned int dirCount = 0;
 	TArray<TPathFilePair> fileList;
@@ -860,7 +860,7 @@ bool TAssetTree::ScanTree(TScanContext& context) const // FUNCTION: SHH 0x10bd1a
 
 
 
-bool PackageSystem::AreFilesDifferent(TDuplicateTracker* pEntry) // FUNCTION: SHH 0x10bd2330
+bool PackageSystem::AreFilesDifferent(TDuplicateTracker* pEntry) // FUNCTION: SHH 0x10bd2330 // FUNCTION: SHH360 0x82ea5870
 {
 	if (!memoryBuffer1)
 	{
@@ -905,7 +905,7 @@ bool PackageSystem::AreFilesDifferent(TDuplicateTracker* pEntry) // FUNCTION: SH
 
 
 
-bool TAssetTree::FindDuplicates(TScanContext& context, int typeIndex, TArray<TPathFilePair>& allFilesOfType) const // FUNCTION: SHH 0x10bd2610
+bool TAssetTree::FindDuplicates(TScanContext& context, int typeIndex, TArray<TPathFilePair>& allFilesOfType) const // FUNCTION: SHH 0x10bd2610 // FUNCTION: SHH360 0x82ea8bf8
 {
 	THashString<TDuplicateTracker*, 317> hFile;
 	for (int i = 0; i < allFilesOfType.Length(); ++i)
@@ -962,7 +962,7 @@ bool TAssetTree::FindDuplicates(TScanContext& context, int typeIndex, TArray<TPa
 	return false;
 }
 
-bool TAssetTree::ConvertContext(TScanContext& context) // FUNCTION: SHH 0x10bd2d70
+bool TAssetTree::ConvertContext(TScanContext& context) // FUNCTION: SHH 0x10bd2d70 // STUB: SHH360 0x82eaaa90
 {
 
 	TDirectoryTree directoryTree;
@@ -1137,13 +1137,13 @@ bool TAssetTree::SlayEd_QueryTypeSubtree(unsigned int type, TAssetSubtree::TSubE
 
 
 
-TAssetTree::TAssetGroup::TAssetGroup() : m_pHash(0), m_stringTable(256, 64), m_pDirectoryHash(0) // FUNCTION: SHH 0x10bd4bc0
+TAssetTree::TAssetGroup::TAssetGroup() : m_pHash(0), m_stringTable(256, 64), m_pDirectoryHash(0) // FUNCTION: SHH 0x10bd4bc0 // STUB: SHH360 0x82ea7218
 {
 	m_typeDescription[0] = 0;
 	m_typeExtension[0] = 0;
 }
 
-TAssetTree::TAssetGroup::~TAssetGroup() // FUNCTION: SHH 0x10bd4c90
+TAssetTree::TAssetGroup::~TAssetGroup() // FUNCTION: SHH 0x10bd4c90 // FUNCTION: SHH360 0x82ea6560
 {
 	m_pHash = 0;
 }
@@ -1166,47 +1166,47 @@ bool TAssetTree::FoundDuplicates() const
 	return m_foundDuplicates;
 }
 
-// FUNCTION: SHH 0x10bd4d10 ??_F?$THashString@G$0BDN@@@QAEXXZ
+// FUNCTION: SHH 0x10bd4d10 ??_F?$THashString@G$0BDN@@@QAEXXZ // FUNCTION: SHH360 0x82ea4530
 // FUNCTION: SHH 0x10bd4d90 ??1TSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@QAE@XZ
-// FUNCTION: SHH 0x10bd4e40 ??1TFileDirPair@TAssetTree@PackageSystem@@QAE@XZ
-// FUNCTION: SHH 0x10bd53c0 ??1?$THashString@G$0BDN@@@UAE@XZ
-// FUNCTION: SHH 0x10bd5480 ?AccumulateNames@?$THashString@G$0BDN@@@QBEXAAU?$TArray@PBD@@@Z
-// FUNCTION: SHH 0x10bd54f0 ?Find@?$THashString@G$0BDN@@@QBEGPBD@Z
-// FUNCTION: SHH 0x10bd55b0 ?Find@?$THashString@G$0BDN@@@QBE_NAAGPBD@Z
-// FUNCTION: SHH 0x10bd5670 ?Insert@?$THashString@G$0BDN@@@QAEXPBDG@Z
-// FUNCTION: SHH 0x10bd5830 ?Clear@?$THashString@G$0BDN@@@QAEXXZ
-// FUNCTION: SHH 0x10bd5980 ??1?$THashAllocator@G@@QAE@XZ
-// FUNCTION: SHH 0x10bd59e0 ??1?$THashString@PAUTDuplicateTracker@PackageSystem@@$0BDN@@@UAE@XZ
-// FUNCTION: SHH 0x10bd5aa0 ?Find@?$THashString@PAUTDuplicateTracker@PackageSystem@@$0BDN@@@QBE_NAAPAUTDuplicateTracker@PackageSystem@@PBD@Z
-// FUNCTION: SHH 0x10bd5b60 ?Insert@?$THashString@PAUTDuplicateTracker@PackageSystem@@$0BDN@@@QAEXPBDPAUTDuplicateTracker@PackageSystem@@@Z
-// FUNCTION: SHH 0x10bd5d20 ??_G?$THashString@G$0BDN@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10bd5d60 ??_G?$THashString@PAUTDuplicateTracker@PackageSystem@@$0BDN@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10bd5da0 ?HashKey@?$THashString@G$0BDN@@@QBEIPBD@Z
-// FUNCTION: SHH 0x10bd5e70 ?Allocate@?$THashAllocator@G@@QAEPAU?$THashNode@G@@XZ
-// FUNCTION: SHH 0x10bd5f30 ?Free@?$THashAllocator@G@@QAEPAU?$THashNode@G@@PAU2@@Z
-// FUNCTION: SHH 0x10bd5fb0 ?PreAllocate@?$THashAllocator@G@@QAEXH@Z
-// FUNCTION: SHH 0x10bd61b0 ?HashKey@?$THashString@PAUTDuplicateTracker@PackageSystem@@$0BDN@@@QBEIPBD@Z
-// FUNCTION: SHH 0x10bd6280 ?Clear@?$THashString@PAUTDuplicateTracker@PackageSystem@@$0BDN@@@QAEXXZ
-// FUNCTION: SHH 0x10bd63d0 ??1?$THashAllocator@PAUTDuplicateTracker@PackageSystem@@@@QAE@XZ
-// FUNCTION: SHH 0x10bd6430 ?Allocate@?$THashAllocator@PAUTDuplicateTracker@PackageSystem@@@@QAEPAU?$THashNode@PAUTDuplicateTracker@PackageSystem@@@@XZ
-// FUNCTION: SHH 0x10bd64f0 ?Free@?$THashAllocator@PAUTDuplicateTracker@PackageSystem@@@@QAEPAU?$THashNode@PAUTDuplicateTracker@PackageSystem@@@@PAU2@@Z
-// FUNCTION: SHH 0x10bd6570 ?Sort_CmpProc_LessThan@?$TArray@UTString@@@@SAHPBUTString@@0@Z
-// FUNCTION: SHH 0x10bd6600 ??1?$TArray@UTPathFilePair@Helpers@PackageSystem@@@@UAE@XZ
-// FUNCTION: SHH 0x10bd6700 ?OnHeapSwitch@?$TArray@UTPathFilePair@Helpers@PackageSystem@@@@UAEXXZ
-// FUNCTION: SHH 0x10bd6740 ?OnHeapReset@?$TArray@UTPathFilePair@Helpers@PackageSystem@@@@UAEXXZ
+// FUNCTION: SHH 0x10bd4e40 ??1TFileDirPair@TAssetTree@PackageSystem@@QAE@XZ // FUNCTION: SHH360 0x82ea3588
+// FUNCTION: SHH 0x10bd53c0 ??1?$THashString@G$0BDN@@@UAE@XZ // FUNCTION: SHH360 0x82ea5b18
+// FUNCTION: SHH 0x10bd5480 ?AccumulateNames@?$THashString@G$0BDN@@@QBEXAAU?$TArray@PBD@@@Z // FUNCTION: SHH360 0x82ea8070
+// FUNCTION: SHH 0x10bd54f0 ?Find@?$THashString@G$0BDN@@@QBEGPBD@Z // FUNCTION: SHH360 0x82ea4610
+// FUNCTION: SHH 0x10bd55b0 ?Find@?$THashString@G$0BDN@@@QBE_NAAGPBD@Z // FUNCTION: SHH360 0x82ea4698
+// FUNCTION: SHH 0x10bd5670 ?Insert@?$THashString@G$0BDN@@@QAEXPBDG@Z // FUNCTION: SHH360 0x82ea4730
+// FUNCTION: SHH 0x10bd5830 ?Clear@?$THashString@G$0BDN@@@QAEXXZ // FUNCTION: SHH360 0x82ea4838
+// FUNCTION: SHH 0x10bd5980 ??1?$THashAllocator@G@@QAE@XZ // FUNCTION: SHH360 0x82ea36e0
+// FUNCTION: SHH 0x10bd59e0 ??1?$THashString@PAUTDuplicateTracker@PackageSystem@@$0BDN@@@UAE@XZ // FUNCTION: SHH360 0x82ea5be8
+// FUNCTION: SHH 0x10bd5aa0 ?Find@?$THashString@PAUTDuplicateTracker@PackageSystem@@$0BDN@@@QBE_NAAPAUTDuplicateTracker@PackageSystem@@PBD@Z // FUNCTION: SHH360 0x82ea4940
+// FUNCTION: SHH 0x10bd5b60 ?Insert@?$THashString@PAUTDuplicateTracker@PackageSystem@@$0BDN@@@QAEXPBDPAUTDuplicateTracker@PackageSystem@@@Z // FUNCTION: SHH360 0x82ea49d8
+// FUNCTION: SHH 0x10bd5d20 ??_G?$THashString@G$0BDN@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ea5c68
+// FUNCTION: SHH 0x10bd5d60 ??_G?$THashString@PAUTDuplicateTracker@PackageSystem@@$0BDN@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ea5cb8
+// FUNCTION: SHH 0x10bd5da0 ?HashKey@?$THashString@G$0BDN@@@QBEIPBD@Z // FUNCTION: SHH360 0x82ea37b0
+// FUNCTION: SHH 0x10bd5e70 ?Allocate@?$THashAllocator@G@@QAEPAU?$THashNode@G@@XZ // FUNCTION: SHH360 0x82ea38a0
+// FUNCTION: SHH 0x10bd5f30 ?Free@?$THashAllocator@G@@QAEPAU?$THashNode@G@@PAU2@@Z // FUNCTION: SHH360 0x82ea3918
+// FUNCTION: SHH 0x10bd5fb0 ?PreAllocate@?$THashAllocator@G@@QAEXH@Z // FUNCTION: SHH360 0x82ea4b58
+// FUNCTION: SHH 0x10bd61b0 ?HashKey@?$THashString@PAUTDuplicateTracker@PackageSystem@@$0BDN@@@QBEIPBD@Z // FUNCTION: SHH360 0x82ea3958
+// FUNCTION: SHH 0x10bd6280 ?Clear@?$THashString@PAUTDuplicateTracker@PackageSystem@@$0BDN@@@QAEXXZ // FUNCTION: SHH360 0x82ea4c98
+// FUNCTION: SHH 0x10bd63d0 ??1?$THashAllocator@PAUTDuplicateTracker@PackageSystem@@@@QAE@XZ // FUNCTION: SHH360 0x82ea3a78
+// FUNCTION: SHH 0x10bd6430 ?Allocate@?$THashAllocator@PAUTDuplicateTracker@PackageSystem@@@@QAEPAU?$THashNode@PAUTDuplicateTracker@PackageSystem@@@@XZ // FUNCTION: SHH360 0x82ea3ad0
+// FUNCTION: SHH 0x10bd64f0 ?Free@?$THashAllocator@PAUTDuplicateTracker@PackageSystem@@@@QAEPAU?$THashNode@PAUTDuplicateTracker@PackageSystem@@@@PAU2@@Z // FUNCTION: SHH360 0x82ea3b48
+// FUNCTION: SHH 0x10bd6570 ?Sort_CmpProc_LessThan@?$TArray@UTString@@@@SAHPBUTString@@0@Z // STUB: SHH360 0x82ea4da0
+// FUNCTION: SHH 0x10bd6600 ??1?$TArray@UTPathFilePair@Helpers@PackageSystem@@@@UAE@XZ // FUNCTION: SHH360 0x82ea9f88
+// FUNCTION: SHH 0x10bd6700 ?OnHeapSwitch@?$TArray@UTPathFilePair@Helpers@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82ea3c08
+// FUNCTION: SHH 0x10bd6740 ?OnHeapReset@?$TArray@UTPathFilePair@Helpers@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82eaa030
 // FUNCTION: SHH 0x10bd6810 ??0?$TArray@UTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@@@QAE@XZ
 // FUNCTION: SHH 0x10bd6890 ??1?$TArray@UTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@@@UAE@XZ
 // FUNCTION: SHH 0x10bd6990 ?OnHeapSwitch@?$TArray@UTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@@@UAEXXZ
 // FUNCTION: SHH 0x10bd69d0 ?OnHeapReset@?$TArray@UTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@@@UAEXXZ
 // FUNCTION: SHH 0x10bd6aa0 ?Add@?$TArray@UTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@@@QAEHABUTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@@Z
-// FUNCTION: SHH 0x10bd6d70 ??0?$TArray@UTSubdirectory@TAssetTree@PackageSystem@@@@QAE@XZ
-// FUNCTION: SHH 0x10bd6df0 ??1?$TArray@UTSubdirectory@TAssetTree@PackageSystem@@@@UAE@XZ
-// FUNCTION: SHH 0x10bd6f00 ?OnHeapSwitch@?$TArray@UTSubdirectory@TAssetTree@PackageSystem@@@@UAEXXZ
-// FUNCTION: SHH 0x10bd6f40 ?OnHeapReset@?$TArray@UTSubdirectory@TAssetTree@PackageSystem@@@@UAEXXZ
-// FUNCTION: SHH 0x10bd7020 ??0?$TArray@UTSubDirPair@TDirectoryTree@PackageSystem@@@@QAE@XZ
-// FUNCTION: SHH 0x10bd70a0 ??1?$TArray@UTSubDirPair@TDirectoryTree@PackageSystem@@@@UAE@XZ
-// FUNCTION: SHH 0x10bd71a0 ?OnHeapSwitch@?$TArray@UTSubDirPair@TDirectoryTree@PackageSystem@@@@UAEXXZ
-// FUNCTION: SHH 0x10bd71e0 ?OnHeapReset@?$TArray@UTSubDirPair@TDirectoryTree@PackageSystem@@@@UAEXXZ
+// FUNCTION: SHH 0x10bd6d70 ??0?$TArray@UTSubdirectory@TAssetTree@PackageSystem@@@@QAE@XZ // FUNCTION: SHH360 0x82ea3c58
+// FUNCTION: SHH 0x10bd6df0 ??1?$TArray@UTSubdirectory@TAssetTree@PackageSystem@@@@UAE@XZ // FUNCTION: SHH360 0x82ea5d08
+// FUNCTION: SHH 0x10bd6f00 ?OnHeapSwitch@?$TArray@UTSubdirectory@TAssetTree@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82ea3cb0
+// FUNCTION: SHH 0x10bd6f40 ?OnHeapReset@?$TArray@UTSubdirectory@TAssetTree@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82ea5d80
+// FUNCTION: SHH 0x10bd7020 ??0?$TArray@UTSubDirPair@TDirectoryTree@PackageSystem@@@@QAE@XZ // FUNCTION: SHH360 0x82ea3cd0
+// FUNCTION: SHH 0x10bd70a0 ??1?$TArray@UTSubDirPair@TDirectoryTree@PackageSystem@@@@UAE@XZ // FUNCTION: SHH360 0x82ea75e0
+// FUNCTION: SHH 0x10bd71a0 ?OnHeapSwitch@?$TArray@UTSubDirPair@TDirectoryTree@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82ea3d28
+// FUNCTION: SHH 0x10bd71e0 ?OnHeapReset@?$TArray@UTSubDirPair@TDirectoryTree@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82ea7680
 // FUNCTION: SHH 0x10bd72b0 ??0?$THashMulti@PBD@@QAE@XZ
 // FUNCTION: SHH 0x10bd7310 ??1?$THashMulti@PBD@@QAE@XZ
 // FUNCTION: SHH 0x10bd7360 ?SetDivisor@?$THashMulti@PBD@@QAEXI@Z
@@ -1214,88 +1214,88 @@ bool TAssetTree::FoundDuplicates() const
 // FUNCTION: SHH 0x10bd7540 ?Insert@?$THashMulti@PBD@@QAEXIPBD@Z
 // FUNCTION: SHH 0x10bd7600 ?Clear@?$TArray@UTFileName@@@@QAEXXZ
 // FUNCTION: SHH 0x10bd76c0 ?GetNextWithKey@?$THashNodeMulti@PBD@@QAEPAU1@I@Z
-// FUNCTION: SHH 0x10bd7710 ??0?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@QAE@XZ
-// FUNCTION: SHH 0x10bd7790 ??1?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@UAE@XZ
-// FUNCTION: SHH 0x10bd7890 ?OnHeapSwitch@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@UAEXXZ
-// FUNCTION: SHH 0x10bd78d0 ?OnHeapReset@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@UAEXXZ
-// FUNCTION: SHH 0x10bd79a0 ?Add@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@QAEHABUTFileDirPair@TAssetTree@PackageSystem@@@Z
-// FUNCTION: SHH 0x10bd7b60 ??$XML_ElementList@UTSubdirectory@TAssetTree@PackageSystem@@@TXMLPropertyFormatter@@QAEXPBDPAUTSubdirectory@TAssetTree@PackageSystem@@AAHH@Z
-// FUNCTION: SHH 0x10bd7d70 ??$XML_ElementList@UTAssetGroup@TAssetTree@PackageSystem@@@TXMLPropertyFormatter@@QAEXPBDPAUTAssetGroup@TAssetTree@PackageSystem@@AAHH@Z
-// FUNCTION: SHH 0x10bd7f80 ??$XML_ElementList@UTFileDirPair@TAssetTree@PackageSystem@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@H@Z
-// FUNCTION: SHH 0x10bd8180 ??0?$TArray@UTAssetType@TAssetConfiguration@PackageSystem@@@@QAE@XZ
-// FUNCTION: SHH 0x10bd8200 ??1?$TArray@UTAssetType@TAssetConfiguration@PackageSystem@@@@UAE@XZ
-// FUNCTION: SHH 0x10bd8300 ?OnHeapSwitch@?$TArray@UTAssetType@TAssetConfiguration@PackageSystem@@@@UAEXXZ
-// FUNCTION: SHH 0x10bd8340 ?OnHeapReset@?$TArray@UTAssetType@TAssetConfiguration@PackageSystem@@@@UAEXXZ
-// FUNCTION: SHH 0x10bd8410 ??1?$TArray@PAUTDuplicateTracker@PackageSystem@@@@UAE@XZ
-// FUNCTION: SHH 0x10bd8500 ?OnHeapSwitch@?$TArray@PAUTDuplicateTracker@PackageSystem@@@@UAEXXZ
-// FUNCTION: SHH 0x10bd8540 ?OnHeapReset@?$TArray@PAUTDuplicateTracker@PackageSystem@@@@UAEXXZ
-// FUNCTION: SHH 0x10bd8600 ?Add@?$TArray@PAUTDuplicateTracker@PackageSystem@@@@QAEHABQAUTDuplicateTracker@PackageSystem@@@Z
-// FUNCTION: SHH 0x10bd8760 ??$ClearAndDelete@U?$TArray@PAUTDuplicateTracker@PackageSystem@@@@@@YAXAAU?$TArray@PAUTDuplicateTracker@PackageSystem@@@@@Z
-// FUNCTION: SHH 0x10bd8840 ??_E?$TArray@UTPathFilePair@Helpers@PackageSystem@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10bd7710 ??0?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@QAE@XZ // FUNCTION: SHH360 0x82ea3d48
+// FUNCTION: SHH 0x10bd7790 ??1?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@UAE@XZ // FUNCTION: SHH360 0x82ea6918
+// FUNCTION: SHH 0x10bd7890 ?OnHeapSwitch@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82ea3da0
+// FUNCTION: SHH 0x10bd78d0 ?OnHeapReset@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82ea69c0
+// FUNCTION: SHH 0x10bd79a0 ?Add@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@QAEHABUTFileDirPair@TAssetTree@PackageSystem@@@Z // FUNCTION: SHH360 0x82ea8120
+// FUNCTION: SHH 0x10bd7b60 ??$XML_ElementList@UTSubdirectory@TAssetTree@PackageSystem@@@TXMLPropertyFormatter@@QAEXPBDPAUTSubdirectory@TAssetTree@PackageSystem@@AAHH@Z // STUB: SHH360 0x82eab498
+// FUNCTION: SHH 0x10bd7d70 ??$XML_ElementList@UTAssetGroup@TAssetTree@PackageSystem@@@TXMLPropertyFormatter@@QAEXPBDPAUTAssetGroup@TAssetTree@PackageSystem@@AAHH@Z // STUB: SHH360 0x82eabec8
+// FUNCTION: SHH 0x10bd7f80 ??$XML_ElementList@UTFileDirPair@TAssetTree@PackageSystem@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@H@Z // STUB: SHH360 0x82eab558
+// FUNCTION: SHH 0x10bd8180 ??0?$TArray@UTAssetType@TAssetConfiguration@PackageSystem@@@@QAE@XZ // FUNCTION: SHH360 0x82ea3df0
+// FUNCTION: SHH 0x10bd8200 ??1?$TArray@UTAssetType@TAssetConfiguration@PackageSystem@@@@UAE@XZ // FUNCTION: SHH360 0x82ea7710
+// FUNCTION: SHH 0x10bd8300 ?OnHeapSwitch@?$TArray@UTAssetType@TAssetConfiguration@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82ea3e48
+// FUNCTION: SHH 0x10bd8340 ?OnHeapReset@?$TArray@UTAssetType@TAssetConfiguration@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82ea77b8
+// FUNCTION: SHH 0x10bd8410 ??1?$TArray@PAUTDuplicateTracker@PackageSystem@@@@UAE@XZ // FUNCTION: SHH360 0x82ea5de8
+// FUNCTION: SHH 0x10bd8500 ?OnHeapSwitch@?$TArray@PAUTDuplicateTracker@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82ea3ec0
+// FUNCTION: SHH 0x10bd8540 ?OnHeapReset@?$TArray@PAUTDuplicateTracker@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82ea5e60
+// FUNCTION: SHH 0x10bd8600 ?Add@?$TArray@PAUTDuplicateTracker@PackageSystem@@@@QAEHABQAUTDuplicateTracker@PackageSystem@@@Z // FUNCTION: SHH360 0x82ea7850
+// FUNCTION: SHH 0x10bd8760 ??$ClearAndDelete@U?$TArray@PAUTDuplicateTracker@PackageSystem@@@@@@YAXAAU?$TArray@PAUTDuplicateTracker@PackageSystem@@@@@Z // FUNCTION: SHH360 0x82ea7930
+// FUNCTION: SHH 0x10bd8840 ??_E?$TArray@UTPathFilePair@Helpers@PackageSystem@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82eaa0d8
 // FUNCTION: SHH 0x10bd8880 ??_G?$TArray@UTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10bd88c0 ??_E?$TArray@UTSubdirectory@TAssetTree@PackageSystem@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10bd8900 ??_G?$TArray@UTSubDirPair@TDirectoryTree@PackageSystem@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10bd8940 ??_E?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10bd8980 ??0TFileDirPair@TAssetTree@PackageSystem@@QAE@ABU012@@Z
-// FUNCTION: SHH 0x10bd8a00 ??_G?$TArray@UTAssetType@TAssetConfiguration@PackageSystem@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10bd8a40 ??_E?$TArray@PAUTDuplicateTracker@PackageSystem@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10bd8a80 ?At@?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@QAEAAUTFileTimePair@Helpers@PackageSystem@@H@Z
-// FUNCTION: SHH 0x10bd8b70 ?At@?$TArray@UTPathFilePair@Helpers@PackageSystem@@@@QAEAAUTPathFilePair@Helpers@PackageSystem@@H@Z
-// FUNCTION: SHH 0x10bd8c60 ??$Destroy@PAUTPathFilePair@Helpers@PackageSystem@@@opt@@YAXPAUTPathFilePair@Helpers@PackageSystem@@0@Z
-// FUNCTION: SHH 0x10bd8d10 ??1?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@UAE@XZ
-// FUNCTION: SHH 0x10bd8e10 ?OnHeapSwitch@?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@UAEXXZ
-// FUNCTION: SHH 0x10bd8e50 ?OnHeapReset@?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@UAEXXZ
-// FUNCTION: SHH 0x10bd8f20 ??_G?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10bd8f60 ??$Destroy@PAUTFileTimePair@Helpers@PackageSystem@@@opt@@YAXPAUTFileTimePair@Helpers@PackageSystem@@0@Z
+// FUNCTION: SHH 0x10bd88c0 ??_E?$TArray@UTSubdirectory@TAssetTree@PackageSystem@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ea5ec8
+// FUNCTION: SHH 0x10bd8900 ??_G?$TArray@UTSubDirPair@TDirectoryTree@PackageSystem@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ea7ac8
+// FUNCTION: SHH 0x10bd8940 ??_E?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ea6a58
+// FUNCTION: SHH 0x10bd8980 ??0TFileDirPair@TAssetTree@PackageSystem@@QAE@ABU012@@Z // FUNCTION: SHH360 0x82ea3ee8
+// FUNCTION: SHH 0x10bd8a00 ??_G?$TArray@UTAssetType@TAssetConfiguration@PackageSystem@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ea7b18
+// FUNCTION: SHH 0x10bd8a40 ??_E?$TArray@PAUTDuplicateTracker@PackageSystem@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ea5f18
+// FUNCTION: SHH 0x10bd8a80 ?At@?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@QAEAAUTFileTimePair@Helpers@PackageSystem@@H@Z // FUNCTION: SHH360 0x82ea3f98
+// FUNCTION: SHH 0x10bd8b70 ?At@?$TArray@UTPathFilePair@Helpers@PackageSystem@@@@QAEAAUTPathFilePair@Helpers@PackageSystem@@H@Z // FUNCTION: SHH360 0x82ea4020
+// FUNCTION: SHH 0x10bd8c60 ??$Destroy@PAUTPathFilePair@Helpers@PackageSystem@@@opt@@YAXPAUTPathFilePair@Helpers@PackageSystem@@0@Z // FUNCTION: SHH360 0x82ea9ed0
+// FUNCTION: SHH 0x10bd8d10 ??1?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@UAE@XZ // FUNCTION: SHH360 0x82ea7490
+// FUNCTION: SHH 0x10bd8e10 ?OnHeapSwitch@?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82ea7530
+// FUNCTION: SHH 0x10bd8e50 ?OnHeapReset@?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82ea7550
+// FUNCTION: SHH 0x10bd8f20 ??_G?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ea7a78
+// FUNCTION: SHH 0x10bd8f60 ??$Destroy@PAUTFileTimePair@Helpers@PackageSystem@@@opt@@YAXPAUTFileTimePair@Helpers@PackageSystem@@0@Z // FUNCTION: SHH360 0x82ea6b00
 // FUNCTION: SHH 0x10bd8fc0 ??0?$TArray@PBD@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x10bd9090 ??0?$TArray@UTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x10bd9160 ?Expand@?$TArray@UTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@@@AAEXH@Z
 // FUNCTION: SHH 0x10bd9200 ?MoveToNewBuffer@?$TArray@UTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@@@AAEXXZ
 // FUNCTION: SHH 0x10bd92c0 ??$Destroy@PAUTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@@opt@@YAXPAUTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@0@Z
-// FUNCTION: SHH 0x10bd9370 ??$Destroy@PAUTSubDirPair@TDirectoryTree@PackageSystem@@@opt@@YAXPAUTSubDirPair@TDirectoryTree@PackageSystem@@0@Z
+// FUNCTION: SHH 0x10bd9370 ??$Destroy@PAUTSubDirPair@TDirectoryTree@PackageSystem@@@opt@@YAXPAUTSubDirPair@TDirectoryTree@PackageSystem@@0@Z // FUNCTION: SHH360 0x82ea6b30
 // FUNCTION: SHH 0x10bd93d0 ?GetNewNode@?$THashMulti@PBD@@AAEPAU?$THashNodeMulti@PBD@@XZ
-// FUNCTION: SHH 0x10bd9480 ?At@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@QAEAAUTFileDirPair@TAssetTree@PackageSystem@@H@Z
-// FUNCTION: SHH 0x10bd9570 ?Expand@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@AAEXH@Z
-// FUNCTION: SHH 0x10bd9610 ?MoveToNewBuffer@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@AAEXXZ
-// FUNCTION: SHH 0x10bd9690 ??$Destroy@PAUTFileDirPair@TAssetTree@PackageSystem@@@opt@@YAXPAUTFileDirPair@TAssetTree@PackageSystem@@0@Z
-// FUNCTION: SHH 0x10bd9700 ??$XML_ElementList@UTSubdirectory@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDPAUTSubdirectory@TAssetTree@PackageSystem@@AAHH@Z // XML reader dispatch and element construction differ.
-// FUNCTION: SHH 0x10bd97c0 ??$XML_ElementList@UTSubdirectory@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDPAUTSubdirectory@TAssetTree@PackageSystem@@AAHH@Z // XML writer child construction and stream state differ.
-// FUNCTION: SHH 0x10bd9980 ??$XML_ElementList@UTAssetGroup@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDPAUTAssetGroup@TAssetTree@PackageSystem@@AAHH@Z // XML reader dispatch and element construction differ.
-// FUNCTION: SHH 0x10bd9a40 ??$XML_ElementList@UTAssetGroup@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDPAUTAssetGroup@TAssetTree@PackageSystem@@AAHH@Z // XML writer child construction and stream state differ.
-// FUNCTION: SHH 0x10bd9c00 ??$XML_ElementList@UTFileDirPair@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@H@Z // XML reader dispatch and element construction differ.
-// FUNCTION: SHH 0x10bd9da0 ??$XML_ElementList@UTFileDirPair@TAssetTree@PackageSystem@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@H@Z // XML reader dispatch and element construction differ.
-// FUNCTION: SHH 0x10bd9ec0 ??$XML_ElementList@UTFileDirPair@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@H@Z // XML writer child construction and stream state differ.
-// FUNCTION: SHH 0x10bda090 ?Clear@?$TArray@PAUTDuplicateTracker@PackageSystem@@@@QAEXXZ
-// FUNCTION: SHH 0x10bda110 ?At@?$TArray@PAUTDuplicateTracker@PackageSystem@@@@QAEAAPAUTDuplicateTracker@PackageSystem@@H@Z
-// FUNCTION: SHH 0x10bda200 ?Expand@?$TArray@PAUTDuplicateTracker@PackageSystem@@@@AAEXH@Z
-// FUNCTION: SHH 0x10bda2a0 ?MoveToNewBuffer@?$TArray@PAUTDuplicateTracker@PackageSystem@@@@AAEXXZ
+// FUNCTION: SHH 0x10bd9480 ?At@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@QAEAAUTFileDirPair@TAssetTree@PackageSystem@@H@Z // FUNCTION: SHH360 0x82ea40c0
+// FUNCTION: SHH 0x10bd9570 ?Expand@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@AAEXH@Z // STUB: SHH360 0x82ea7b68
+// FUNCTION: SHH 0x10bd9610 ?MoveToNewBuffer@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@AAEXXZ // FUNCTION: SHH360 0x82ea6b60
+// FUNCTION: SHH 0x10bd9690 ??$Destroy@PAUTFileDirPair@TAssetTree@PackageSystem@@@opt@@YAXPAUTFileDirPair@TAssetTree@PackageSystem@@0@Z // FUNCTION: SHH360 0x82ea5f70
+// FUNCTION: SHH 0x10bd9700 ??$XML_ElementList@UTSubdirectory@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDPAUTSubdirectory@TAssetTree@PackageSystem@@AAHH@Z // XML reader dispatch and element construction differ. // FUNCTION: SHH360 0x82eaa128
+// FUNCTION: SHH 0x10bd97c0 ??$XML_ElementList@UTSubdirectory@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDPAUTSubdirectory@TAssetTree@PackageSystem@@AAHH@Z // XML writer child construction and stream state differ. // STUB: SHH360 0x82eaa250
+// FUNCTION: SHH 0x10bd9980 ??$XML_ElementList@UTAssetGroup@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDPAUTAssetGroup@TAssetTree@PackageSystem@@AAHH@Z // XML reader dispatch and element construction differ. // STUB: SHH360 0x82eabbb8
+// FUNCTION: SHH 0x10bd9a40 ??$XML_ElementList@UTAssetGroup@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDPAUTAssetGroup@TAssetTree@PackageSystem@@AAHH@Z // XML writer child construction and stream state differ. // STUB: SHH360 0x82eabcd8
+// FUNCTION: SHH 0x10bd9c00 ??$XML_ElementList@UTFileDirPair@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@H@Z // XML reader dispatch and element construction differ. // FUNCTION: SHH360 0x82eaa440
+// FUNCTION: SHH 0x10bd9da0 ??$XML_ElementList@UTFileDirPair@TAssetTree@PackageSystem@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@H@Z // XML reader dispatch and element construction differ. // FUNCTION: SHH360 0x82eaa5d8
+// FUNCTION: SHH 0x10bd9ec0 ??$XML_ElementList@UTFileDirPair@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@H@Z // XML writer child construction and stream state differ. // STUB: SHH360 0x82eaa740
+// FUNCTION: SHH 0x10bda090 ?Clear@?$TArray@PAUTDuplicateTracker@PackageSystem@@@@QAEXXZ // FUNCTION: SHH360 0x82ea5fa0
+// FUNCTION: SHH 0x10bda110 ?At@?$TArray@PAUTDuplicateTracker@PackageSystem@@@@QAEAAPAUTDuplicateTracker@PackageSystem@@H@Z // FUNCTION: SHH360 0x82ea4170
+// FUNCTION: SHH 0x10bda200 ?Expand@?$TArray@PAUTDuplicateTracker@PackageSystem@@@@AAEXH@Z // STUB: SHH360 0x82ea6c00
+// FUNCTION: SHH 0x10bda2a0 ?MoveToNewBuffer@?$TArray@PAUTDuplicateTracker@PackageSystem@@@@AAEXXZ // FUNCTION: SHH360 0x82ea5fe8
 // FUNCTION: SHH 0x10bda350 ?Add@?$TArray@UTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@@@QAEXABU1@@Z // Array growth or copy still differs in inlined element and heap handling.
 // FUNCTION: SHH 0x10bda3e0 ?SetAllocLength@?$TArray@UTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@@@QAEXH@Z
 // FUNCTION: SHH 0x10bda5d0 ?Allocate@?$TArray@UTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@@@CAPAUTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@H@Z
 // FUNCTION: SHH 0x10bda620 ?Clear@?$THashMulti@PBD@@QAEXXZ
-// FUNCTION: SHH 0x10bda6d0 ?SetLength@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@QAEXHABUTFileDirPair@TAssetTree@PackageSystem@@@Z
-// FUNCTION: SHH 0x10bda810 ?SetAllocLength@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@QAEXH@Z
-// FUNCTION: SHH 0x10bda980 ?Allocate@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@CAPAUTFileDirPair@TAssetTree@PackageSystem@@H@Z
-// FUNCTION: SHH 0x10bda9d0 ??$UninitializedCopy@PAUTFileDirPair@TAssetTree@PackageSystem@@PAU123@@opt@@YAXPAUTFileDirPair@TAssetTree@PackageSystem@@00@Z
+// FUNCTION: SHH 0x10bda6d0 ?SetLength@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@QAEXHABUTFileDirPair@TAssetTree@PackageSystem@@@Z // FUNCTION: SHH360 0x82ea7c10
+// FUNCTION: SHH 0x10bda810 ?SetAllocLength@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@QAEXH@Z // FUNCTION: SHH360 0x82ea6ca8
+// FUNCTION: SHH 0x10bda980 ?Allocate@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@CAPAUTFileDirPair@TAssetTree@PackageSystem@@H@Z // FUNCTION: SHH360 0x82ea4210
+// FUNCTION: SHH 0x10bda9d0 ??$UninitializedCopy@PAUTFileDirPair@TAssetTree@PackageSystem@@PAU123@@opt@@YAXPAUTFileDirPair@TAssetTree@PackageSystem@@00@Z // FUNCTION: SHH360 0x82ea6118
 // FUNCTION: SHH 0x10bdaa90 ??$_Sort@PAUTPathFilePair@Helpers@PackageSystem@@H@std@@YAXPAUTPathFilePair@Helpers@PackageSystem@@0H@Z
 // FUNCTION: SHH 0x10bdac50 ??$_Sort@PAUTFileTimePair@Helpers@PackageSystem@@H@std@@YAXPAUTFileTimePair@Helpers@PackageSystem@@0H@Z
-// FUNCTION: SHH 0x10bdadf0 ?SetAllocLength@?$TArray@PAUTDuplicateTracker@PackageSystem@@@@QAEXH@Z
-// FUNCTION: SHH 0x10bdafa0 ?Allocate@?$TArray@PAUTDuplicateTracker@PackageSystem@@@@CAPAPAUTDuplicateTracker@PackageSystem@@H@Z
-// FUNCTION: SHH 0x10bdaff0 ??$_Sort@PAUTString@@H@std@@YAXPAUTString@@0H@Z
+// FUNCTION: SHH 0x10bdadf0 ?SetAllocLength@?$TArray@PAUTDuplicateTracker@PackageSystem@@@@QAEXH@Z // FUNCTION: SHH360 0x82ea6148
+// FUNCTION: SHH 0x10bdafa0 ?Allocate@?$TArray@PAUTDuplicateTracker@PackageSystem@@@@CAPAPAUTDuplicateTracker@PackageSystem@@H@Z // FUNCTION: SHH360 0x82ea4240
+// FUNCTION: SHH 0x10bdaff0 ??$_Sort@PAUTString@@H@std@@YAXPAUTString@@0H@Z // FUNCTION: SHH360 0x82ea9680
 // FUNCTION: SHH 0x10bdb170 ?Erase@?$TArray@UTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@@@QAEXPAUTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@0@Z
 // FUNCTION: SHH 0x10bdb280 ??$Add@PBUTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@@?$TArray@UTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@@@QAEXPBUTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@0@Z
 // FUNCTION: SHH 0x10bdb2c0 ?FreeNode@?$THashMulti@PBD@@AAEXPAU?$THashNodeMulti@PBD@@@Z
-// FUNCTION: SHH 0x10bdb360 ?Erase@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@QAEXPAUTFileDirPair@TAssetTree@PackageSystem@@0@Z
+// FUNCTION: SHH 0x10bdb360 ?Erase@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@QAEXPAUTFileDirPair@TAssetTree@PackageSystem@@0@Z // FUNCTION: SHH360 0x82ea6260
 // FUNCTION: SHH 0x10bdb450 ??$_Unguarded_partition@PAUTPathFilePair@Helpers@PackageSystem@@@std@@YA?AU?$pair@PAUTPathFilePair@Helpers@PackageSystem@@PAU123@@0@PAUTPathFilePair@Helpers@PackageSystem@@0@Z
-// FUNCTION: SHH 0x10bdb8c0 ??1TPathFilePair@Helpers@PackageSystem@@QAE@XZ
+// FUNCTION: SHH 0x10bdb8c0 ??1TPathFilePair@Helpers@PackageSystem@@QAE@XZ // FUNCTION: SHH360 0x82ea7ce8
 // FUNCTION: SHH 0x10bdb920 ??$_Unguarded_partition@PAUTFileTimePair@Helpers@PackageSystem@@@std@@YA?AU?$pair@PAUTFileTimePair@Helpers@PackageSystem@@PAU123@@0@PAUTFileTimePair@Helpers@PackageSystem@@0@Z
-// FUNCTION: SHH 0x10bdbd00 ?Erase@?$TArray@PAUTDuplicateTracker@PackageSystem@@@@QAEXPAPAUTDuplicateTracker@PackageSystem@@0@Z
-// FUNCTION: SHH 0x10bdbde0 ??$_Unguarded_partition@PAUTString@@@std@@YA?AU?$pair@PAUTString@@PAU1@@0@PAUTString@@0@Z
-// FUNCTION: SHH 0x10bdc300 ??4TFileDirPair@TAssetTree@PackageSystem@@QAEAAU012@ABU012@@Z
+// FUNCTION: SHH 0x10bdbd00 ?Erase@?$TArray@PAUTDuplicateTracker@PackageSystem@@@@QAEXPAPAUTDuplicateTracker@PackageSystem@@0@Z // FUNCTION: SHH360 0x82ea5008
+// FUNCTION: SHH 0x10bdbde0 ??$_Unguarded_partition@PAUTString@@@std@@YA?AU?$pair@PAUTString@@PAU1@@0@PAUTString@@0@Z // FUNCTION: SHH360 0x82ea6dc8
+// FUNCTION: SHH 0x10bdc300 ??4TFileDirPair@TAssetTree@PackageSystem@@QAEAAU012@ABU012@@Z // FUNCTION: SHH360 0x82ea4318
 // FUNCTION: SHH 0x10bdc370 ??4?$TArray@UTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@@@QAEAAU0@ABU0@@Z // Array growth or copy still differs in inlined element and heap handling.
 // FUNCTION: SHH 0x10bdc450 ??$MoveOpt@PAUTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@PAU1234@@detail@opt@@YAXPAUTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH 0x10bdc510 ??$placement_new@UTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@U1234@@@YAPAUTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@PAXABU0123@@Z
-// FUNCTION: SHH 0x10bdc5d0 ??$MoveOpt@PAUTFileDirPair@TAssetTree@PackageSystem@@PAU123@@detail@opt@@YAXPAUTFileDirPair@TAssetTree@PackageSystem@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x10bdc5d0 ??$MoveOpt@PAUTFileDirPair@TAssetTree@PackageSystem@@PAU123@@detail@opt@@YAXPAUTFileDirPair@TAssetTree@PackageSystem@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82ea50d0
 // FUNCTION: SHH 0x10bdc6a0 ??$_Median@PAUTPathFilePair@Helpers@PackageSystem@@@std@@YAXPAUTPathFilePair@Helpers@PackageSystem@@00@Z
 // FUNCTION: SHH 0x10bdc7c0 ??$_Make_heap@PAUTPathFilePair@Helpers@PackageSystem@@HU123@@std@@YAXPAUTPathFilePair@Helpers@PackageSystem@@0PAH0@Z
 // FUNCTION: SHH 0x10bdc8a0 ??$_Sort_heap@PAUTPathFilePair@Helpers@PackageSystem@@@std@@YAXPAUTPathFilePair@Helpers@PackageSystem@@0@Z
@@ -1304,11 +1304,11 @@ bool TAssetTree::FoundDuplicates() const
 // FUNCTION: SHH 0x10bdcbe0 ??$_Make_heap@PAUTFileTimePair@Helpers@PackageSystem@@HU123@@std@@YAXPAUTFileTimePair@Helpers@PackageSystem@@0PAH0@Z
 // FUNCTION: SHH 0x10bdcc80 ??$_Sort_heap@PAUTFileTimePair@Helpers@PackageSystem@@@std@@YAXPAUTFileTimePair@Helpers@PackageSystem@@0@Z
 // FUNCTION: SHH 0x10bdccf0 ??$_Insertion_sort1@PAUTFileTimePair@Helpers@PackageSystem@@U123@@std@@YAXPAUTFileTimePair@Helpers@PackageSystem@@00@Z
-// FUNCTION: SHH 0x10bdceb0 ??1TFileTimePair@Helpers@PackageSystem@@QAE@XZ
-// FUNCTION: SHH 0x10bdced0 ??$_Median@PAUTString@@@std@@YAXPAUTString@@00@Z
-// FUNCTION: SHH 0x10bdcfe0 ??$_Make_heap@PAUTString@@HU1@@std@@YAXPAUTString@@0PAH0@Z
-// FUNCTION: SHH 0x10bdd060 ??$_Sort_heap@PAUTString@@@std@@YAXPAUTString@@0@Z
-// FUNCTION: SHH 0x10bdd0d0 ??$_Insertion_sort1@PAUTString@@U1@@std@@YAXPAUTString@@00@Z
+// FUNCTION: SHH 0x10bdceb0 ??1TFileTimePair@Helpers@PackageSystem@@QAE@XZ // FUNCTION: SHH360 0x82ea42c8
+// FUNCTION: SHH 0x10bdced0 ??$_Median@PAUTString@@@std@@YAXPAUTString@@00@Z // FUNCTION: SHH360 0x82ea6398
+// FUNCTION: SHH 0x10bdcfe0 ??$_Make_heap@PAUTString@@HU1@@std@@YAXPAUTString@@0PAH0@Z // FUNCTION: SHH360 0x82ea6430
+// FUNCTION: SHH 0x10bdd060 ??$_Sort_heap@PAUTString@@@std@@YAXPAUTString@@0@Z // FUNCTION: SHH360 0x82ea7d28
+// FUNCTION: SHH 0x10bdd0d0 ??$_Insertion_sort1@PAUTString@@U1@@std@@YAXPAUTString@@00@Z // FUNCTION: SHH360 0x82ea7100
 // FUNCTION: SHH 0x10bdd210 ??0TPathFilePair@Helpers@PackageSystem@@QAE@ABU012@@Z
 // FUNCTION: SHH 0x10bdd290 ??4TPathFilePair@Helpers@PackageSystem@@QAEAAU012@ABU012@@Z
 // FUNCTION: SHH 0x10bdd2d0 ?Reset@?$TArray@UTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@@@QAEXXZ
@@ -1319,9 +1319,9 @@ bool TAssetTree::FoundDuplicates() const
 // FUNCTION: SHH 0x10bdd740 ??$_Med3@PAUTFileTimePair@Helpers@PackageSystem@@@std@@YAXPAUTFileTimePair@Helpers@PackageSystem@@00@Z
 // FUNCTION: SHH 0x10bdd7d0 ??$swap@UTFileTimePair@Helpers@PackageSystem@@@std@@YAXAAUTFileTimePair@Helpers@PackageSystem@@0@Z
 // FUNCTION: SHH 0x10bdd880 ??$_Adjust_heap@PAUTFileTimePair@Helpers@PackageSystem@@HU123@@std@@YAXPAUTFileTimePair@Helpers@PackageSystem@@HHU123@@Z
-// FUNCTION: SHH 0x10bdda10 ??$_Med3@PAUTString@@@std@@YAXPAUTString@@00@Z
-// FUNCTION: SHH 0x10bddb70 ??$_Adjust_heap@PAUTString@@HU1@@std@@YAXPAUTString@@HHU1@@Z
-// FUNCTION: SHH 0x10bddcb0 ??$unchecked_copy_backward@PAUTString@@PAU1@@stdext@@YAPAUTString@@PAU1@00@Z
+// FUNCTION: SHH 0x10bdda10 ??$_Med3@PAUTString@@@std@@YAXPAUTString@@00@Z // FUNCTION: SHH360 0x82ea51b0
+// FUNCTION: SHH 0x10bddb70 ??$_Adjust_heap@PAUTString@@HU1@@std@@YAXPAUTString@@HHU1@@Z // FUNCTION: SHH360 0x82ea52a0
+// FUNCTION: SHH 0x10bddcb0 ??$unchecked_copy_backward@PAUTString@@PAU1@@stdext@@YAPAUTString@@PAU1@00@Z // FUNCTION: SHH360 0x82ea6498
 // FUNCTION: SHH 0x10bddd70 ??0?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x10bdde40 ??4?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@QAEAAU0@ABU0@@Z // Array growth or copy still differs in inlined element and heap handling.
 // FUNCTION: SHH 0x10bddf20 ??$_Push_heap@PAUTPathFilePair@Helpers@PackageSystem@@HU123@@std@@YAXPAUTPathFilePair@Helpers@PackageSystem@@HHU123@@Z
@@ -1330,8 +1330,8 @@ bool TAssetTree::FoundDuplicates() const
 // FUNCTION: SHH 0x10bde1b0 ??$_Push_heap@PAUTFileTimePair@Helpers@PackageSystem@@HU123@@std@@YAXPAUTFileTimePair@Helpers@PackageSystem@@HHU123@@Z
 // FUNCTION: SHH 0x10bde2c0 ??$_Pop_heap_0@PAUTFileTimePair@Helpers@PackageSystem@@U123@@std@@YAXPAUTFileTimePair@Helpers@PackageSystem@@00@Z
 // FUNCTION: SHH 0x10bde330 ??$_Copy_backward_opt@PAUTFileTimePair@Helpers@PackageSystem@@PAU123@@std@@YAPAUTFileTimePair@Helpers@PackageSystem@@PAU123@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
-// FUNCTION: SHH 0x10bde3d0 ??$_Push_heap@PAUTString@@HU1@@std@@YAXPAUTString@@HHU1@@Z
-// FUNCTION: SHH 0x10bde4b0 ??$_Pop_heap_0@PAUTString@@U1@@std@@YAXPAUTString@@00@Z
+// FUNCTION: SHH 0x10bde3d0 ??$_Push_heap@PAUTString@@HU1@@std@@YAXPAUTString@@HHU1@@Z // FUNCTION: SHH360 0x82ea4440
+// FUNCTION: SHH 0x10bde4b0 ??$_Pop_heap_0@PAUTString@@U1@@std@@YAXPAUTString@@00@Z // FUNCTION: SHH360 0x82ea64f0
 // FUNCTION: SHH 0x10bde560 ?Reset@?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@QAEXXZ
 // FUNCTION: SHH 0x10bde620 ?Add@?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@QAEXABU1@@Z // Array growth or copy still differs in inlined element and heap handling.
 // FUNCTION: SHH 0x10bde6b0 ?Add@?$TArray@UTFileTimePair@Helpers@PackageSystem@@@@QAEHABUTFileTimePair@Helpers@PackageSystem@@@Z

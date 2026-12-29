@@ -33,13 +33,13 @@
 
 
 
-TExplosionProperties::TExplosionProperties() // FUNCTION: SHH 0x10357c50
+TExplosionProperties::TExplosionProperties() // FUNCTION: SHH 0x10357c50 // FUNCTION: SHH360 0x82415788
 	: m_offset(0.0f, 0.0f, 0.0f), m_pParent(0), m_reactionName("EXPLOSION"), m_dealDamage(0),
 	  m_fxRotationOffset(0.0f, 0.0f, 0.0f), m_startRadius(128.0f), m_endRadius(128.0f),
 	  m_explosionForce(6250.0f), m_maxDamage(10.0f), m_minDamage(0.0f), m_lifetime(0.5f),
 	  m_explodeOnce(true), m_hitReactingCharacters(true), m_attenuateDamage(false), m_attenuateForce(false)
 {}
-void TExplosionProperties::Init(IObject* pParent) // FUNCTION: SHH 0x10357db0
+void TExplosionProperties::Init(IObject* pParent) // FUNCTION: SHH 0x10357db0 // FUNCTION: SHH360 0x82415180
 {
 	m_pParent = pParent;
 	TReactionTable::Cache("r_projectile", 0);
@@ -58,7 +58,7 @@ void TExplosionProperties::Init(IObject* pParent) // FUNCTION: SHH 0x10357db0
 
 
 
-void TExplosionProperties::PreCache(IObject* pParent) // FUNCTION: SHH 0x10357eb0
+void TExplosionProperties::PreCache(IObject* pParent) // FUNCTION: SHH 0x10357eb0 // FUNCTION: SHH360 0x82415250
 {
 	TReactionTable::Cache("r_projectile", 0);
 	if (!m_fxID.IsEmpty())
@@ -68,7 +68,7 @@ void TExplosionProperties::PreCache(IObject* pParent) // FUNCTION: SHH 0x10357eb
 
 
 
-void TExplosionProperties::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x10357f10
+void TExplosionProperties::Prop_Serialize(TScriptDef* pDef) // FUNCTION: SHH 0x10357f10 // FUNCTION: SHH360 0x82415e08
 {
 	pDef->Prop_AddBool("Attenuate Damage?", m_attenuateDamage, 0);
 	pDef->Prop_AddBool("Attenuate Force?", m_attenuateForce, 0);
@@ -110,10 +110,10 @@ void TExplosionProperties::SlayEd_QueryDrawInfo(IObject* pParent, TArray<TInstRe
 
 
 
-INSTANCE_IMPLEMENT(IExplosion, IEntity) // FUNCTION: SHH 0x10358460 // FUNCTION: SHH 0x10358470 // FUNCTION: SHH 0x10358480 // FUNCTION: SHH 0x10358490 // FUNCTION: SHH 0x103584a0
+INSTANCE_IMPLEMENT(IExplosion, IEntity) // FUNCTION: SHH 0x10358460 // FUNCTION: SHH 0x10358470 // FUNCTION: SHH 0x10358480 // FUNCTION: SHH 0x10358490 // FUNCTION: SHH 0x103584a0 // FUNCTION: SHH360 0x824152c8 // FUNCTION: SHH360 0x824152d8 // FUNCTION: SHH360 0x824152e8 // FUNCTION: SHH360 0x824152f0 // STUB: SHH360 0x82415300
 
 
-IExplosion::IExplosion() // FUNCTION: SHH 0x103584e0
+IExplosion::IExplosion() // FUNCTION: SHH 0x103584e0 // FUNCTION: SHH360 0x824163c0
 	: m_active(false), m_deleteMe(false), m_elapsed(0.0f), m_radius(0.0f),
 	  m_pReaction(0), m_pReactionTable(0), m_explosionHandle(0), m_pOnlyDamageThisObject(0)
 {
@@ -121,7 +121,7 @@ IExplosion::IExplosion() // FUNCTION: SHH 0x103584e0
 }
 
 
-IExplosion::~IExplosion() // FUNCTION: SHH 0x103585d0
+IExplosion::~IExplosion() // FUNCTION: SHH 0x103585d0 // FUNCTION: SHH360 0x82416f38
 {
 	if (m_pReactionTable)
 		TReactionTable::Uncache(m_pReactionTable, true);
@@ -130,7 +130,7 @@ IExplosion::~IExplosion() // FUNCTION: SHH 0x103585d0
 
 
 
-void IExplosion::Prop_Serialize() // FUNCTION: SHH 0x103586b0
+void IExplosion::Prop_Serialize() // FUNCTION: SHH 0x103586b0 // FUNCTION: SHH360 0x82416148
 {
 	Parent::Prop_Serialize();
 	m_props.Prop_Serialize(GetClassScriptDef());
@@ -138,14 +138,14 @@ void IExplosion::Prop_Serialize() // FUNCTION: SHH 0x103586b0
 
 
 
-void IExplosion::PreCache() // FUNCTION: SHH 0x103586e0
+void IExplosion::PreCache() // FUNCTION: SHH 0x103586e0 // FUNCTION: SHH360 0x82415330
 {
 	IStandard->base.pIF->pRes->PreCache(IFXHandleManager::GetStringTable()->GetGroupFilePath(m_props.m_fxID), RESOURCETYPE_PARTICLE_GROUP, 0);
 
 }
 
 
-bool IExplosion::Init() // FUNCTION: SHH 0x10358760
+bool IExplosion::Init() // FUNCTION: SHH 0x10358760 // FUNCTION: SHH360 0x824166f8
 {
 	if (!IObject::Init())
 		return false;
@@ -176,7 +176,7 @@ bool IExplosion::Init() // FUNCTION: SHH 0x10358760
 }
 
 
-void IExplosion::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10358980
+void IExplosion::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10358980 // FUNCTION: SHH360 0x82416870
 {
 
 
@@ -212,7 +212,7 @@ void IExplosion::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10358980
 
 
 
-void IExplosion::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x10358b00 // Verify the debug flag load and inline color constructor.
+void IExplosion::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x10358b00 // Verify the debug flag load and inline color constructor. // FUNCTION: SHH360 0x82415398
 {
 
 	if (IStandard->base.pIF->pDynamicParams->drawProjectiles)
@@ -221,13 +221,13 @@ void IExplosion::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH
 
 }
 
-void IExplosion::OnlyCauseDamageTo(IObject* onlyDamageThisObject) // FUNCTION: SHH 0x10358b90
+void IExplosion::OnlyCauseDamageTo(IObject* onlyDamageThisObject) // FUNCTION: SHH 0x10358b90 // FUNCTION: SHH360 0x82415440
 {
 	m_pOnlyDamageThisObject = onlyDamageThisObject;
 }
 
 
-void IExplosion::Trigger() // FUNCTION: SHH 0x10358bb0 // Verify the matrix copy and translation helper.
+void IExplosion::Trigger() // FUNCTION: SHH 0x10358bb0 // Verify the matrix copy and translation helper. // FUNCTION: SHH360 0x82416188
 {
 	if (m_active)
 		return;
@@ -242,7 +242,7 @@ void IExplosion::Trigger() // FUNCTION: SHH 0x10358bb0 // Verify the matrix copy
 }
 
 
-void IExplosion::Explode() // FUNCTION: SHH 0x10358c20
+void IExplosion::Explode() // FUNCTION: SHH 0x10358c20 // FUNCTION: SHH360 0x82415858
 {
 	SetManagerFlags(managerFlags | MANAGERFLAG_UNK8);
 	m_active = true;
@@ -289,7 +289,7 @@ void IExplosion::Explode() // FUNCTION: SHH 0x10358c20
 	UnGhost();
 }
 
-void IExplosion::RemoveFromVictimList(IObject* pObjToRemove) // FUNCTION: SHH 0x103593d0 // Verify the length reload in the loop condition.
+void IExplosion::RemoveFromVictimList(IObject* pObjToRemove) // FUNCTION: SHH 0x103593d0 // Verify the length reload in the loop condition. // FUNCTION: SHH360 0x82416268
 {
 	int victimID = pObjToRemove->GetID();
 	for (int i = 0; i < m_victimList.Length(); ++i)
@@ -299,7 +299,7 @@ void IExplosion::RemoveFromVictimList(IObject* pObjToRemove) // FUNCTION: SHH 0x
 
 
 
-void IExplosion::Extinguish() // FUNCTION: SHH 0x10359460
+void IExplosion::Extinguish() // FUNCTION: SHH 0x10359460 // FUNCTION: SHH360 0x82416578
 {
 	m_active = false;
 	m_victimList.Clear();
@@ -315,7 +315,7 @@ void IExplosion::Extinguish() // FUNCTION: SHH 0x10359460
 }
 
 
-void IExplosion::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x103594c0
+void IExplosion::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x103594c0 // FUNCTION: SHH360 0x82415448
 {
 	output.m_ignoreCollision = true;
 }
@@ -323,7 +323,7 @@ void IExplosion::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& 
 
 
 
-void IExplosion::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x103594e0
+void IExplosion::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x103594e0 // STUB: SHH360 0x824169b0
 {
 
 	IObject* pObj = params.m_pObject;
@@ -454,7 +454,7 @@ void IExplosion::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 
 
 
 
-void IExplosion::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0x10359fa0
+void IExplosion::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0x10359fa0 // FUNCTION: SHH360 0x82416390
 {
 	*params.m_healthAfter = *params.m_healthBefore;
 	params.m_bDestroyObject = false;
@@ -468,27 +468,27 @@ void IExplosion::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTI
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1035ab60 ??_GIExplosion@@UAEPAXI@Z
-// FUNCTION: SHH 0x1035aba0 ??_GTAttackCollision@@QAEPAXI@Z
-// FUNCTION: SHH 0x1035b270 ??_E?$TScriptDefTemplate@UIExplosion@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1035aa40 ?GetTypeInfo@IExplosion@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1035aa70 ?IsTypeOf@IExplosion@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x1035ab00 ?GetParentTypeInfo@IExplosion@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1035ab30 ?GetTypeName@IExplosion@@UAEPBDXZ
-// FUNCTION: SHH 0x1035ab50 ?IsEditorType@IExplosion@@UBE_NXZ
-// FUNCTION: SHH 0x1035af20 ?CreateInstance@?$TScriptDefTemplate@UIExplosion@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x1035b0a0 ?GetTypeInfo@?$TScriptDefTemplate@UIExplosion@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1035b0d0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIExplosion@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x1035ab60 ??_GIExplosion@@UAEPAXI@Z // FUNCTION: SHH360 0x82416fd8
+// FUNCTION: SHH 0x1035aba0 ??_GTAttackCollision@@QAEPAXI@Z // FUNCTION: SHH360 0x82416948
+// FUNCTION: SHH 0x1035b270 ??_E?$TScriptDefTemplate@UIExplosion@@@@UAEPAXI@Z // STUB: SHH360 0x82415578
+// FUNCTION: SHH 0x1035aa40 ?GetTypeInfo@IExplosion@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82416478
+// FUNCTION: SHH 0x1035aa70 ?IsTypeOf@IExplosion@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x824164b0
+// FUNCTION: SHH 0x1035ab00 ?GetParentTypeInfo@IExplosion@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82416540
+// FUNCTION: SHH 0x1035ab30 ?GetTypeName@IExplosion@@UAEPBDXZ // FUNCTION: SHH360 0x82416460
+// FUNCTION: SHH 0x1035ab50 ?IsEditorType@IExplosion@@UBE_NXZ // FUNCTION: SHH360 0x82416470
+// FUNCTION: SHH 0x1035af20 ?CreateInstance@?$TScriptDefTemplate@UIExplosion@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x824154a0
+// FUNCTION: SHH 0x1035b0a0 ?GetTypeInfo@?$TScriptDefTemplate@UIExplosion@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82415c70
+// FUNCTION: SHH 0x1035b0d0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIExplosion@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82416600
 
 
-// FUNCTION: SHH 0x1035ac40 ??$rtti_cast@UIExplosion@@@@YAPAUIExplosion@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1035ac40 ??$rtti_cast@UIExplosion@@@@YAPAUIExplosion@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82415cb8
 template IExplosion* rtti_cast<IExplosion>(TRTTI*);
 
-// FUNCTION: SHH 0x1035acb0 ??$rtti_cast@UICharacterCapsules@@@@YAPAUICharacterCapsules@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1035acb0 ??$rtti_cast@UICharacterCapsules@@@@YAPAUICharacterCapsules@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82415d28
 template ICharacterCapsules* rtti_cast<ICharacterCapsules>(TRTTI*);
 
-// FUNCTION: SHH 0x1035ad20 ??$rtti_cast@UIChunkSystemManager@ChunkSystem@@@@YAPAUIChunkSystemManager@ChunkSystem@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1035ad20 ??$rtti_cast@UIChunkSystemManager@ChunkSystem@@@@YAPAUIChunkSystemManager@ChunkSystem@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82415d98
 template ChunkSystem::IChunkSystemManager* rtti_cast<ChunkSystem::IChunkSystemManager>(TRTTI*);
-// FUNCTION: SHH 0x1035ad90 ?At@?$TArray@UTRegisterCapsule@@@@QAEAAUTRegisterCapsule@@H@Z
+// FUNCTION: SHH 0x1035ad90 ?At@?$TArray@UTRegisterCapsule@@@@QAEAAUTRegisterCapsule@@H@Z // FUNCTION: SHH360 0x824155c8
 template TRegisterCapsule& TArray<TRegisterCapsule>::At(int);
-// FUNCTION: SHH 0x1035ae80 ??$Prop_AddGrp__@UGSound@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUGSound@@G0H@Z
+// FUNCTION: SHH 0x1035ae80 ??$Prop_AddGrp__@UGSound@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUGSound@@G0H@Z // FUNCTION: SHH360 0x82415650

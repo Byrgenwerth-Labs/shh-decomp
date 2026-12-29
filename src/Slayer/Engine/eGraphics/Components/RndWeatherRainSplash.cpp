@@ -38,7 +38,7 @@ static TSplashParticleSystem* s_pSplashParticleSystem;
 
 
 
-TSplashParticleSystem::TSplashParticleSystem(const unsigned short availableParticles) // FUNCTION: SHH 0x11184da0
+TSplashParticleSystem::TSplashParticleSystem(const unsigned short availableParticles) // FUNCTION: SHH 0x11184da0 // FUNCTION: SHH360 0x829a38a8
 {
 	m_numParticlesAllocated = availableParticles;
 	unsigned int size = availableParticles * sizeof(TSplashParticle);
@@ -67,7 +67,7 @@ static TVectorP s_SplashPointsArray[MAX_SPLASH_PARTICLES];
 static TVector4 s_gridArea;
 static TVector4 s_prevGridArea;
 
-void TSplashParticleSystem::Reset() // FUNCTION: SHH 0x11184ef0
+void TSplashParticleSystem::Reset() // FUNCTION: SHH 0x11184ef0 // FUNCTION: SHH360 0x829a29d0
 {
 	if (m_pMaterials)
 	{
@@ -83,7 +83,7 @@ void TSplashParticleSystem::Reset() // FUNCTION: SHH 0x11184ef0
 	pParticle->m_vNext = 0;
 }
 
-void TSplashParticleSystem::Update(const float elapsedTime) // FUNCTION: SHH 0x11184f90
+void TSplashParticleSystem::Update(const float elapsedTime) // FUNCTION: SHH 0x11184f90 // STUB: SHH360 0x829a3010
 {
 	TSimpleParticleMaterial* pMaterialGroup = m_pMaterials;
 	while (pMaterialGroup)
@@ -139,13 +139,13 @@ void TSplashParticleSystem::Update(const float elapsedTime) // FUNCTION: SHH 0x1
 
 
 
-void TSplashParticle::RenderParticles(TSimpleParticleMaterial* pMaterial, TRndCamera* camera) // FUNCTION: SHH 0x11185270
+void TSplashParticle::RenderParticles(TSimpleParticleMaterial* pMaterial, TRndCamera* camera) // FUNCTION: SHH 0x11185270 // FUNCTION: SHH360 0x829a3450
 {
 	pMaterial->m_pRenderable->VisualHint_Texture(pMaterial->m_pTexture, TResource<TRndMaterial>::Null, 0, false);
 	pMaterial->m_pRenderable->AddToRenderList(pMaterial->m_renderList, -1);
 }
 
-TRndRainSplash::TRndRainSplash() // FUNCTION: SHH 0x11185330
+TRndRainSplash::TRndRainSplash() // FUNCTION: SHH 0x11185330 // FUNCTION: SHH360 0x829a4118
 {
 	m_texHandle.m_pResBase = TResource<TRndTexture>().GetResourceBase();
 	m_pParticleMaterial = 0;
@@ -163,13 +163,13 @@ TRndRainSplash::TRndRainSplash() // FUNCTION: SHH 0x11185330
 
 }
 
-TRndRainSplash::~TRndRainSplash() // FUNCTION: SHH 0x11185490
+TRndRainSplash::~TRndRainSplash() // FUNCTION: SHH 0x11185490 // FUNCTION: SHH360 0x829a41e8
 {
 	Release();
 }
 
 
-void TRndRainSplash::Release() // FUNCTION: SHH 0x11185530
+void TRndRainSplash::Release() // FUNCTION: SHH 0x11185530 // FUNCTION: SHH360 0x829a39f8
 {
 	delete s_pSplashParticleSystem;
 	s_pSplashParticleSystem = 0;
@@ -184,7 +184,7 @@ void TRndRainSplash::Release() // FUNCTION: SHH 0x11185530
 }
 
 
-void TRndRainSplash::OnMapUnload() // FUNCTION: SHH 0x11185630
+void TRndRainSplash::OnMapUnload() // FUNCTION: SHH 0x11185630 // STUB: SHH360 0x829a2a30
 {
 	if (m_pParticleMaterial->m_pRenderable)
 	{
@@ -197,7 +197,7 @@ void TRndRainSplash::OnMapUnload() // FUNCTION: SHH 0x11185630
 }
 
 
-void TRndRainSplash::OnMapLoad() // FUNCTION: SHH 0x11185690
+void TRndRainSplash::OnMapLoad() // FUNCTION: SHH 0x11185690 // STUB: SHH360 0x829a3ab0
 {
 	TRndImmGeometry* pRenderable = TRndImmGeometry::Create(4, MAX_SPLASH_PARTICLES, 2, 3, static_cast<eRndCoordSystem>(0));
 	pRenderable->VisualHintPersist_WeatherData(TVector(0.0f, 0.0f, 0.0f), TVector2(0.0f, 0.0f));
@@ -229,7 +229,7 @@ void TRndRainSplash::OnMapLoad() // FUNCTION: SHH 0x11185690
 }
 
 
-bool TRndRainSplash::Init() // FUNCTION: SHH 0x11185900
+bool TRndRainSplash::Init() // FUNCTION: SHH 0x11185900 // STUB: SHH360 0x829a3c10
 {
 	enum { SPLASH_BIAS_BUCKETS = 1024 };
 	s_pSplashParticleSystem = new TSplashParticleSystem(MAX_SPLASH_PARTICLES);
@@ -243,7 +243,7 @@ bool TRndRainSplash::Init() // FUNCTION: SHH 0x11185900
 }
 
 
-void TRndRainSplash::TurnOff() // FUNCTION: SHH 0x111859f0
+void TRndRainSplash::TurnOff() // FUNCTION: SHH 0x111859f0 // STUB: SHH360 0x829a3ea8
 {
 	if (!s_pSplashParticleSystem)
 		return;
@@ -273,14 +273,14 @@ void TRndRainSplash::TurnOff() // FUNCTION: SHH 0x111859f0
 
 }
 
-bool TRndRainSplash::ShouldWeSpawn() const // FUNCTION: SHH 0x11185b90
+bool TRndRainSplash::ShouldWeSpawn() const // FUNCTION: SHH 0x11185b90 // FUNCTION: SHH360 0x829a2a98
 {
 	return true;
 
 }
 
 
-void TRndRainSplash::SetTexture(TResource<TRndTexture>& texture) // FUNCTION: SHH 0x11185ba0
+void TRndRainSplash::SetTexture(TResource<TRndTexture>& texture) // FUNCTION: SHH 0x11185ba0 // STUB: SHH360 0x829a34a8
 {
 	m_texHandle = texture;
 	if (m_pMaterial.IsPtrValid())
@@ -290,7 +290,7 @@ void TRndRainSplash::SetTexture(TResource<TRndTexture>& texture) // FUNCTION: SH
 }
 
 
-float TRndRainSplash::GetRandomLifetime() const // FUNCTION: SHH 0x11185c90
+float TRndRainSplash::GetRandomLifetime() const // FUNCTION: SHH 0x11185c90 // FUNCTION: SHH360 0x829a2aa0
 {
 	return TRndWeatherManager::RandInRange(m_rainSplashLifeSpanMin, m_rainSplashLifeSpanMax);
 }
@@ -301,7 +301,7 @@ static inline unsigned int GetKeyFromPointer(const void* ptr)
 }
 
 
-void TRndRainSplash::AddRainSplashBiasModel(TRndModel* pModel) // FUNCTION: SHH 0x11185cc0
+void TRndRainSplash::AddRainSplashBiasModel(TRndModel* pModel) // FUNCTION: SHH 0x11185cc0 // FUNCTION: SHH360 0x829a4318
 {
 	unsigned int key = GetKeyFromPointer(pModel);
 	if (!m_rainSplashBiasModels.Contains(key))
@@ -312,7 +312,7 @@ void TRndRainSplash::AddRainSplashBiasModel(TRndModel* pModel) // FUNCTION: SHH 
 }
 
 
-void TRndRainSplash::RemoveRainSplashBiasModel(TRndModel* pModel) // FUNCTION: SHH 0x11185d10
+void TRndRainSplash::RemoveRainSplashBiasModel(TRndModel* pModel) // FUNCTION: SHH 0x11185d10 // FUNCTION: SHH360 0x829a4360
 {
 	unsigned int key = GetKeyFromPointer(pModel);
 	if (m_rainSplashBiasModels.Contains(key))
@@ -323,7 +323,7 @@ void TRndRainSplash::RemoveRainSplashBiasModel(TRndModel* pModel) // FUNCTION: S
 }
 
 
-bool TRndRainSplash::GetModelBiasedSpawnPoint(float& dx, float& dz) // FUNCTION: SHH 0x11185d60
+bool TRndRainSplash::GetModelBiasedSpawnPoint(float& dx, float& dz) // FUNCTION: SHH 0x11185d60 // STUB: SHH360 0x829a43b8
 {
 	if (!m_rainSplashBiasModels.Length())
 		return false;
@@ -358,7 +358,7 @@ bool TRndRainSplash::GetModelBiasedSpawnPoint(float& dx, float& dz) // FUNCTION:
 
 }
 
-bool TRndRainSplash::Tick(const TMatrix4& cameraMatrix, float elapsedTime) // FUNCTION: SHH 0x11186530
+bool TRndRainSplash::Tick(const TMatrix4& cameraMatrix, float elapsedTime) // FUNCTION: SHH 0x11186530 // STUB: SHH360 0x829a4510
 {
 
 	if (!m_texHandle.IsPtrValid() || !m_pParticleMaterial)
@@ -492,7 +492,7 @@ bool TRndRainSplash::Tick(const TMatrix4& cameraMatrix, float elapsedTime) // FU
 }
 
 
-void TRndRainSplash::AddSplash(const TVector& pos) // FUNCTION: SHH 0x11186b90
+void TRndRainSplash::AddSplash(const TVector& pos) // FUNCTION: SHH 0x11186b90 // STUB: SHH360 0x829a2ab8
 {
 	TSplashParticle* pParticle = static_cast<TSplashParticle*>(m_pParticleMaterial->SpawnNewParticle());
 	if (pParticle)
@@ -511,21 +511,21 @@ void TRndRainSplash::AddSplash(const TVector& pos) // FUNCTION: SHH 0x11186b90
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x11187470 ??_GTSplashParticleSystem@@UAEPAXI@Z
+// FUNCTION: SHH 0x11187470 ??_GTSplashParticleSystem@@UAEPAXI@Z // FUNCTION: SHH360 0x829a3998
 
 // Header-owned archive and particle helpers.
-// FUNCTION: SHH 0x111875d0 ??Eiterator@?$THash@PAUTRndModel@@@@QAEAAU01@XZ
-// FUNCTION: SHH 0x111876a0 ??Eiterator@?$THash@PAUTRndModel@@@@QAE?AU01@H@Z
-// FUNCTION: SHH 0x11187710 ??1?$THash@PAUTRndModel@@@@QAE@XZ
-// FUNCTION: SHH 0x11187760 ?SetDivisor@?$THash@PAUTRndModel@@@@QAEXI@Z
-// FUNCTION: SHH 0x11187940 ?Insert@?$THash@PAUTRndModel@@@@QAE_NIPAUTRndModel@@@Z
-// FUNCTION: SHH 0x111879d0 ?Contains@?$THash@PAUTRndModel@@@@QAE_NI@Z
-// FUNCTION: SHH 0x11187a50 ??0iterator@?$THash@PAUTRndModel@@@@QAE@PBU1@@Z
-// FUNCTION: SHH 0x11187aa0 ?Remove@?$THash@PAUTRndModel@@@@QAE_NI@Z
-// FUNCTION: SHH 0x11187b60 ?Clear@?$THash@PAUTRndModel@@@@QAEXXZ
-// FUNCTION: SHH 0x11187c00 ?FindItem@?$THash@PAUTRndModel@@@@QBE?AUiterator@1@I@Z
-// FUNCTION: SHH 0x11187cc0 ?AllocNode@?$THash@PAUTRndModel@@@@IAEPAUTHashNode@1@@XZ
-// FUNCTION: SHH 0x11187d40 ?FreeNode@?$THash@PAUTRndModel@@@@IAEXPAUTHashNode@1@@Z
+// FUNCTION: SHH 0x111875d0 ??Eiterator@?$THash@PAUTRndModel@@@@QAEAAU01@XZ // FUNCTION: SHH360 0x829a2b98
+// FUNCTION: SHH 0x111876a0 ??Eiterator@?$THash@PAUTRndModel@@@@QAE?AU01@H@Z // FUNCTION: SHH360 0x829a35e0
+// FUNCTION: SHH 0x11187710 ??1?$THash@PAUTRndModel@@@@QAE@XZ // FUNCTION: SHH360 0x829a4008
+// FUNCTION: SHH 0x11187760 ?SetDivisor@?$THash@PAUTRndModel@@@@QAEXI@Z // STUB: SHH360 0x829a2c70
+// FUNCTION: SHH 0x11187940 ?Insert@?$THash@PAUTRndModel@@@@QAE_NIPAUTRndModel@@@Z // FUNCTION: SHH360 0x829a3630
+// FUNCTION: SHH 0x111879d0 ?Contains@?$THash@PAUTRndModel@@@@QAE_NI@Z // FUNCTION: SHH360 0x829a4298
+// FUNCTION: SHH 0x11187a50 ??0iterator@?$THash@PAUTRndModel@@@@QAE@PBU1@@Z // FUNCTION: SHH360 0x829a3fc0
+// FUNCTION: SHH 0x11187aa0 ?Remove@?$THash@PAUTRndModel@@@@QAE_NI@Z // FUNCTION: SHH360 0x829a36e0
+// FUNCTION: SHH 0x11187b60 ?Clear@?$THash@PAUTRndModel@@@@QAEXXZ // FUNCTION: SHH360 0x829a37a0
+// FUNCTION: SHH 0x11187c00 ?FindItem@?$THash@PAUTRndModel@@@@QBE?AUiterator@1@I@Z // FUNCTION: SHH360 0x829a4090
+// FUNCTION: SHH 0x11187cc0 ?AllocNode@?$THash@PAUTRndModel@@@@IAEPAUTHashNode@1@@XZ // FUNCTION: SHH360 0x829a2dc8
+// FUNCTION: SHH 0x11187d40 ?FreeNode@?$THash@PAUTRndModel@@@@IAEXPAUTHashNode@1@@Z // FUNCTION: SHH360 0x829a2e10
 
-// FUNCTION: SHH 0x111874c0 ?SetPointSprite@TRndImmStreamAPI@@QAEXABUTVectorP@@ABUTColor@@M@Z
+// FUNCTION: SHH 0x111874c0 ?SetPointSprite@TRndImmStreamAPI@@QAEXABUTVectorP@@ABUTColor@@M@Z // STUB: SHH360 0x829a2ea8
 // FUNCTION: SHH 0x11187570 ?SetRenderPassHint_Particles@TRndRenderable@@QAEXXZ

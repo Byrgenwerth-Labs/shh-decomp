@@ -15,18 +15,18 @@ struct TUIScriptInterface;
 struct TUIScript : public TRTTI
 {
 	TUIScript(TUIScriptInterface* pScriptInterface);
-	RTTI_DECLARE(TUIScript, TRTTI) // FUNCTION: SHH 0x10897730 // FUNCTION: SHH 0x10897760 // FUNCTION: SHH 0x10897800 // FUNCTION: SHH 0x10897830
+	RTTI_DECLARE(TUIScript, TRTTI) // FUNCTION: SHH 0x10897730 // FUNCTION: SHH 0x10897760 // FUNCTION: SHH 0x10897800 // FUNCTION: SHH 0x10897830 // FUNCTION: SHH360 0x827a4188 // FUNCTION: SHH360 0x827a41c0 // FUNCTION: SHH360 0x827a4258 // FUNCTION: SHH360 0x827a3ce0
 
 	virtual ~TUIScript() {}
-	virtual void PreCache() {} // FUNCTION: SHH 0x10897850
-	virtual void SerializePersistentData(TArchive&) {} // FUNCTION: SHH 0x10897860
-	virtual void Init() {} // FUNCTION: SHH 0x10897870
-	virtual void InitInLevel() {} // FUNCTION: SHH 0x10897880
-	virtual void Tick(float) {} // FUNCTION: SHH 0x10897890
-	virtual void Render() {} // FUNCTION: SHH 0x108978a0
-	virtual void CleanupLevelData() {} // FUNCTION: SHH 0x108978b0
-	virtual void OnMapUnload() {} // FUNCTION: SHH 0x108978c0
-	virtual bool Call(TIDString) { return false; } // FUNCTION: SHH 0x108978d0
+	virtual void PreCache() {} // FUNCTION: SHH 0x10897850 // FUNCTION: SHH360 0x827a3d00
+	virtual void SerializePersistentData(TArchive&) {} // FUNCTION: SHH 0x10897860 // FUNCTION: SHH360 0x827a3d08
+	virtual void Init() {} // FUNCTION: SHH 0x10897870 // FUNCTION: SHH360 0x827a3d10
+	virtual void InitInLevel() {} // FUNCTION: SHH 0x10897880 // FUNCTION: SHH360 0x827a3d18
+	virtual void Tick(float) {} // FUNCTION: SHH 0x10897890 // FUNCTION: SHH360 0x827a3d20
+	virtual void Render() {} // FUNCTION: SHH 0x108978a0 // FUNCTION: SHH360 0x827a3d28
+	virtual void CleanupLevelData() {} // FUNCTION: SHH 0x108978b0 // FUNCTION: SHH360 0x827a3d30
+	virtual void OnMapUnload() {} // FUNCTION: SHH 0x108978c0 // FUNCTION: SHH360 0x827a3d38
+	virtual bool Call(TIDString) { return false; } // FUNCTION: SHH 0x108978d0 // FUNCTION: SHH360 0x827a3d40
 	virtual TIDString GetScriptName() = 0;
 
 	TUIScriptInterface* GetScriptInterface() const { return m_pScriptInterface; }
@@ -39,7 +39,7 @@ struct TUIScriptInterface : public TRTTI
 {
 	TUIScriptInterface(IUIManager* pManager);
 	virtual ~TUIScriptInterface();
-	RTTI_DECLARE(TUIScriptInterface, TRTTI) // FUNCTION: SHH 0x10897950 // FUNCTION: SHH 0x10897980 // FUNCTION: SHH 0x10897a20 // FUNCTION: SHH 0x10897a50
+	RTTI_DECLARE(TUIScriptInterface, TRTTI) // FUNCTION: SHH 0x10897950 // FUNCTION: SHH 0x10897980 // FUNCTION: SHH 0x10897a20 // FUNCTION: SHH 0x10897a50 // FUNCTION: SHH360 0x827a4ef0 // FUNCTION: SHH360 0x827a4f28 // FUNCTION: SHH360 0x827a4fc0 // FUNCTION: SHH360 0x827a4ea0
 
 	virtual void ReceiveEvent(int eEventType);
 	virtual void SerializePersistentData(TArchive& archive);
@@ -59,7 +59,7 @@ protected:
 	void AddScript(TUIScript* pScript);
 
 	virtual float GetElapsedTime() const;
-	virtual void CreateScripts() {} // FUNCTION: SHH 0x10897a70
+	virtual void CreateScripts() {} // FUNCTION: SHH 0x10897a70 // FUNCTION: SHH360 0x827a4eb0
 	virtual void PreCacheEvent();
 	virtual void InitEvent();
 	virtual void InitInLevelEvent();

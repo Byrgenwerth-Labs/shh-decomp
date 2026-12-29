@@ -53,12 +53,12 @@
 
 
 
-TAIStateUseHint::TAIStateUseHint() // FUNCTION: SHH 0x106da470
+TAIStateUseHint::TAIStateUseHint() // FUNCTION: SHH 0x106da470 // FUNCTION: SHH360 0x82668ca0
 	: m_pSeq(0), m_pFullyCommittedSeq(0), m_iCurrentDependency(-1), m_nNumDependencies(0), m_bTaskInProgress(false), m_bScriptTaskComplete(false), m_bHandledFacing(false), m_bNeedToShiftZAfterInteract(false), m_bIgnoreFacing(false), m_pUseHint(0)
 {
 }
 
-TAIStateUseHint::~TAIStateUseHint() // FUNCTION: SHH 0x106da530
+TAIStateUseHint::~TAIStateUseHint() // FUNCTION: SHH 0x106da530 // FUNCTION: SHH360 0x82668d20
 {
 }
 
@@ -70,7 +70,7 @@ TAIStateUseHint::~TAIStateUseHint() // FUNCTION: SHH 0x106da530
 
 
 
-bool TAIStateUseHint::Initialize(TAI* pAI) // FUNCTION: SHH 0x106da5b0
+bool TAIStateUseHint::Initialize(TAI* pAI) // FUNCTION: SHH 0x106da5b0 // FUNCTION: SHH360 0x82668d80
 {
 	if (!Parent::Initialize(pAI))
 	{
@@ -97,7 +97,7 @@ bool TAIStateUseHint::Initialize(TAI* pAI) // FUNCTION: SHH 0x106da5b0
 
 
 
-void TAIStateUseHint::Uninitialize() // FUNCTION: SHH 0x106da650
+void TAIStateUseHint::Uninitialize() // FUNCTION: SHH 0x106da650 // FUNCTION: SHH360 0x82668aa0
 {
 	m_pAI->GetBrain()->Set_SequenceStatus(SEQSTATUS_Unset);
 	m_pAI->GetBrain()->Set_FaceObject(0);
@@ -129,7 +129,7 @@ void TAIStateUseHint::Uninitialize() // FUNCTION: SHH 0x106da650
 
 
 
-void TAIStateUseHint::Update() // FUNCTION: SHH 0x106da7a0
+void TAIStateUseHint::Update() // FUNCTION: SHH 0x106da7a0 // FUNCTION: SHH360 0x82669f18
 {
 
 	bool bTaskComplete = false;
@@ -220,7 +220,7 @@ void TAIStateUseHint::Update() // FUNCTION: SHH 0x106da7a0
 
 
 
-TAIStateBase* TAIStateUseHint::Clone() // FUNCTION: SHH 0x106da910
+TAIStateBase* TAIStateUseHint::Clone() // FUNCTION: SHH 0x106da910 // FUNCTION: SHH360 0x82668e00
 {
 	TAIStateUseHint* pState = new TAIStateUseHint;
 
@@ -235,7 +235,7 @@ TAIStateBase* TAIStateUseHint::Clone() // FUNCTION: SHH 0x106da910
 
 
 
-bool TAIStateUseHint::TasksComplete() const // FUNCTION: SHH 0x106da990
+bool TAIStateUseHint::TasksComplete() const // FUNCTION: SHH 0x106da990 // FUNCTION: SHH360 0x82668b50
 {
 
 
@@ -255,7 +255,7 @@ bool TAIStateUseHint::TasksComplete() const // FUNCTION: SHH 0x106da990
 
 
 
-bool TAIStateUseHint::IsFacingComplete() const // FUNCTION: SHH 0x106da9c0
+bool TAIStateUseHint::IsFacingComplete() const // FUNCTION: SHH 0x106da9c0 // STUB: SHH360 0x82669290
 {
 	if (!m_pUseHint)
 	{
@@ -299,7 +299,7 @@ bool TAIStateUseHint::IsFacingComplete() const // FUNCTION: SHH 0x106da9c0
 
 
 
-void TAIStateUseHint::SetHint(IAIHint* pHint) // FUNCTION: SHH 0x106dab20
+void TAIStateUseHint::SetHint(IAIHint* pHint) // FUNCTION: SHH 0x106dab20 // FUNCTION: SHH360 0x82668e58
 {
 	ASSERT(pHint != NULL);
 
@@ -326,7 +326,7 @@ void TAIStateUseHint::SetHint(IAIHint* pHint) // FUNCTION: SHH 0x106dab20
 
 
 
-bool TAIStateUseHint::IsCommitted() // FUNCTION: SHH 0x106dac10
+bool TAIStateUseHint::IsCommitted() // FUNCTION: SHH 0x106dac10 // STUB: SHH360 0x82668f18
 {
 	return m_pAI->m_pCharacter->m_script->m_scriptData->pState->IsCurCategory(_sqcat_fullycommitted);
 }
@@ -339,7 +339,7 @@ bool TAIStateUseHint::IsCommitted() // FUNCTION: SHH 0x106dac10
 
 
 
-void TAIStateUseHint::NotifyActionComplete() // FUNCTION: SHH 0x106dac50
+void TAIStateUseHint::NotifyActionComplete() // FUNCTION: SHH 0x106dac50 // FUNCTION: SHH360 0x826697b8
 {
 	m_bScriptTaskComplete = true;
 	m_bHandledFacing = true;
@@ -362,7 +362,7 @@ void TAIStateUseHint::NotifyActionComplete() // FUNCTION: SHH 0x106dac50
 
 
 
-bool TAIStateUseHint::UpdateCurrentTask() // FUNCTION: SHH 0x106dacb0
+bool TAIStateUseHint::UpdateCurrentTask() // FUNCTION: SHH 0x106dacb0 // FUNCTION: SHH360 0x82669de0
 {
 
 
@@ -422,7 +422,7 @@ bool TAIStateUseHint::UpdateCurrentTask() // FUNCTION: SHH 0x106dacb0
 
 
 
-void TAIStateUseHint::SetUseHintComplete() // FUNCTION: SHH 0x106dae20
+void TAIStateUseHint::SetUseHintComplete() // FUNCTION: SHH 0x106dae20 // FUNCTION: SHH360 0x82669440
 {
 	m_eStateStatus = STATESTATUS_Complete;
 	if (m_pUseHint)
@@ -441,7 +441,7 @@ void TAIStateUseHint::SetUseHintComplete() // FUNCTION: SHH 0x106dae20
 
 
 
-void TAIStateUseHint::SetUseHintBegun() // FUNCTION: SHH 0x106daea0
+void TAIStateUseHint::SetUseHintBegun() // FUNCTION: SHH 0x106daea0 // FUNCTION: SHH360 0x826694b0
 {
 	if (m_pUseHint)
 	{
@@ -457,7 +457,7 @@ void TAIStateUseHint::SetUseHintBegun() // FUNCTION: SHH 0x106daea0
 
 
 
-bool TAIStateUseHint::IsPaused() // FUNCTION: SHH 0x106daef0
+bool TAIStateUseHint::IsPaused() // FUNCTION: SHH 0x106daef0 // FUNCTION: SHH360 0x82669508
 {
 
 
@@ -483,7 +483,7 @@ bool TAIStateUseHint::IsPaused() // FUNCTION: SHH 0x106daef0
 
 
 
-bool TAIStateUseHint::UpdateCurrentTask_PlaySequence(const TAIHintDependency& hintDep) // FUNCTION: SHH 0x106dafa0
+bool TAIStateUseHint::UpdateCurrentTask_PlaySequence(const TAIHintDependency& hintDep) // FUNCTION: SHH 0x106dafa0 // FUNCTION: SHH360 0x82668f38
 {
 
 	TAIHintDependency::TAIHintDependencyInfo_PlaySequence* pTask = (TAIHintDependency::TAIHintDependencyInfo_PlaySequence*)hintDep.GetData();
@@ -575,7 +575,7 @@ bool TAIStateUseHint::UpdateCurrentTask_PlaySequence(const TAIHintDependency& hi
 
 
 
-bool TAIStateUseHint::UpdateCurrentTask_Pause(const TAIHintDependency& hintDep) // FUNCTION: SHH 0x106db200
+bool TAIStateUseHint::UpdateCurrentTask_Pause(const TAIHintDependency& hintDep) // FUNCTION: SHH 0x106db200 // FUNCTION: SHH360 0x826690c0
 {
 
 	const TAIHintDependency::TAIHintDependencyInfo_Pause* pTask = (const TAIHintDependency::TAIHintDependencyInfo_Pause*)hintDep.GetData();
@@ -623,7 +623,7 @@ bool TAIStateUseHint::UpdateCurrentTask_Pause(const TAIHintDependency& hintDep) 
 
 
 
-bool TAIStateUseHint::UpdateCurrentTask_Interact(const TAIHintDependency& hintDep) // FUNCTION: SHH 0x106db330
+bool TAIStateUseHint::UpdateCurrentTask_Interact(const TAIHintDependency& hintDep) // FUNCTION: SHH 0x106db330 // STUB: SHH360 0x82669828
 {
 	TAIHintDependency::TAIHintDependencyInfo_Interact* pTask = (TAIHintDependency::TAIHintDependencyInfo_Interact*)hintDep.GetData();
 	if (!pTask)
@@ -769,7 +769,7 @@ bool TAIStateUseHint::UpdateCurrentTask_Interact(const TAIHintDependency& hintDe
 
 
 
-void TAIStateUseHint::ClearHintTask() // FUNCTION: SHH 0x106dbcc0
+void TAIStateUseHint::ClearHintTask() // FUNCTION: SHH 0x106dbcc0 // FUNCTION: SHH360 0x82669598
 {
 	if (m_pUseHint)
 	{
@@ -788,7 +788,7 @@ void TAIStateUseHint::ClearHintTask() // FUNCTION: SHH 0x106dbcc0
 
 
 
-void TAIStateUseHint::Interact_ShiftZ(const TAIHintDependency::TAIHintDependencyInfo_Interact* pTask) // FUNCTION: SHH 0x106dbdb0
+void TAIStateUseHint::Interact_ShiftZ(const TAIHintDependency::TAIHintDependencyInfo_Interact* pTask) // FUNCTION: SHH 0x106dbdb0 // STUB: SHH360 0x82669638
 {
 	if (pTask && m_pUseHint && MAbs(pTask->m_fShiftOnZAfterIMSUse) > 0.0f)
 	{
@@ -809,7 +809,7 @@ void TAIStateUseHint::Interact_ShiftZ(const TAIHintDependency::TAIHintDependency
 
 
 
-void TAIStateUseHint::OnMapUnload() // FUNCTION: SHH 0x106dbf10
+void TAIStateUseHint::OnMapUnload() // FUNCTION: SHH 0x106dbf10 // FUNCTION: SHH360 0x82669198
 {
 	Parent::OnMapUnload();
 
@@ -824,7 +824,7 @@ void TAIStateUseHint::OnMapUnload() // FUNCTION: SHH 0x106dbf10
 
 
 
-void TAIStateUseHint::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x106dbf60
+void TAIStateUseHint::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x106dbf60 // FUNCTION: SHH360 0x8266a068
 {
 	if (!m_pUseHint || m_pUseHint->GetDependencies().Length() <= m_iCurrentDependency || m_iCurrentDependency < 0)
 		return;
@@ -872,9 +872,9 @@ void TAIStateUseHint::DebugText(TArray<TString>& debugText, TAI* pAI) const // F
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x106dcc00 ??_GTAIStateUseHint@@UAEPAXI@Z
+// FUNCTION: SHH 0x106dcc00 ??_GTAIStateUseHint@@UAEPAXI@Z // FUNCTION: SHH360 0x82669210
 
-// FUNCTION: SHH 0x106dcc40 ?At@?$TArray@UTAIConditionProps@@@@QBEABUTAIConditionProps@@H@Z
+// FUNCTION: SHH 0x106dcc40 ?At@?$TArray@UTAIConditionProps@@@@QBEABUTAIConditionProps@@H@Z // FUNCTION: SHH360 0x82668b88
 template TAIConditionProps const& TArray<TAIConditionProps>::At(int)const ;
-// FUNCTION: SHH 0x106dcd30 ?At@?$TArray@UTAIHintDependency@@@@QBEABUTAIHintDependency@@H@Z
+// FUNCTION: SHH 0x106dcd30 ?At@?$TArray@UTAIHintDependency@@@@QBEABUTAIHintDependency@@H@Z // FUNCTION: SHH360 0x82668c18
 template TAIHintDependency const& TArray<TAIHintDependency>::At(int)const ;

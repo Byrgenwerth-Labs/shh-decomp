@@ -14,17 +14,17 @@
 
 
 
-TAIActionUseObject::TAIActionUseObject() // FUNCTION: SHH 0x10683be0
+TAIActionUseObject::TAIActionUseObject() // FUNCTION: SHH 0x10683be0 // FUNCTION: SHH360 0x826309e0
 {
 
 }
 
-TAIActionUseObject::~TAIActionUseObject() // FUNCTION: SHH 0x10683c00
+TAIActionUseObject::~TAIActionUseObject() // FUNCTION: SHH 0x10683c00 // FUNCTION: SHH360 0x82630a20
 {
 
 }
 
-void TAIActionUseObject::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10683c20
+void TAIActionUseObject::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10683c20 // FUNCTION: SHH360 0x82630a30
 {
 	Parent::InitAction(pActionRecord);
 
@@ -42,7 +42,7 @@ void TAIActionUseObject::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTI
 
 }
 
-bool TAIActionUseObject::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10683c60
+bool TAIActionUseObject::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10683c60 // FUNCTION: SHH360 0x82630a90
 {
 	if (!Parent::ValidateContextPreconditions(pAI, worldStateGoal, bIsPlanning))
 		return false;
@@ -56,7 +56,7 @@ bool TAIActionUseObject::ValidateContextPreconditions(TAI* pAI, TAIWorldState& w
 
 }
 
-void TAIActionUseObject::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10683c90
+void TAIActionUseObject::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10683c90 // FUNCTION: SHH360 0x82630ac0
 {
 	Parent::ActivateAction(pAI, worldState);
 
@@ -70,7 +70,7 @@ void TAIActionUseObject::ActivateAction(TAI* pAI, TAIWorldState& worldState) // 
 	}
 }
 
-void TAIActionUseObject::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10683d00
+void TAIActionUseObject::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10683d00 // FUNCTION: SHH360 0x82630b30
 {
 	Parent::DeactivateAction(pAI);
 
@@ -78,7 +78,7 @@ void TAIActionUseObject::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10683d00
 	pAI->GetBrain()->Set_FaceObject(0);
 }
 
-bool TAIActionUseObject::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10683d50
+bool TAIActionUseObject::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10683d50 // FUNCTION: SHH360 0x82630b70
 {
 	if (!Parent::ValidateAction(pAI))
 		return false;
@@ -97,7 +97,7 @@ bool TAIActionUseObject::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10683d50
 
 }
 
-bool TAIActionUseObject::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10683d90
+bool TAIActionUseObject::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10683d90 // FUNCTION: SHH360 0x82630bd8
 {
 	if (StateComplete(pAI, STATE_Sequence))
 		return true;
@@ -109,4 +109,4 @@ bool TAIActionUseObject::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10683d90
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10683e30 ??_GTAIActionUseObject@@UAEPAXI@Z
+// FUNCTION: SHH 0x10683e30 ??_GTAIActionUseObject@@UAEPAXI@Z // FUNCTION: SHH360 0x82630c10

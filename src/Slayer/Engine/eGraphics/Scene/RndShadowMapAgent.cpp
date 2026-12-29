@@ -377,7 +377,7 @@ static TRndPersonalizedProjectorGroup* GetPersonalizedProjectorGroup(TRndProject
 
 
 }
-bool TRndProjListGroup::Demote(unsigned int index) // FUNCTION: SHH 0x111283c0
+bool TRndProjListGroup::Demote(unsigned int index) // FUNCTION: SHH 0x111283c0 // STUB: SHH360 0x82949210
 {
 	for (int i = index; i >= 0; --i)
 	{
@@ -427,7 +427,7 @@ bool TRndProjListGroup::Demote(unsigned int index) // FUNCTION: SHH 0x111283c0
 }
 
 
-bool TRndProjListGroup::Add(TRndProjectorLight* pProjector, unsigned int originalIndex, unsigned int desiredIndex) // FUNCTION: SHH 0x11128570
+bool TRndProjListGroup::Add(TRndProjectorLight* pProjector, unsigned int originalIndex, unsigned int desiredIndex) // FUNCTION: SHH 0x11128570 // STUB: SHH360 0x82949358
 {
 	if (originalIndex > 3) originalIndex = 3;
 	if (desiredIndex > 3) desiredIndex = 3;
@@ -506,7 +506,7 @@ bool TRndProjListGroup::Add(TRndProjectorLight* pProjector, unsigned int origina
 
 
 
-void TRndShadowMapAgent::PreAllocateTexturesAndShaders() // FUNCTION: SHH 0x11128780
+void TRndShadowMapAgent::PreAllocateTexturesAndShaders() // FUNCTION: SHH 0x11128780 // STUB: SHH360 0x82949568
 {
 
 
@@ -546,7 +546,7 @@ void TRndShadowMapAgent::PreAllocateTexturesAndShaders() // FUNCTION: SHH 0x1112
 
 
 
-TRndShadowMapAgent::TRndShadowMapAgent() // FUNCTION: SHH 0x11128790
+TRndShadowMapAgent::TRndShadowMapAgent() // FUNCTION: SHH 0x11128790 // STUB: SHH360 0x8294f470
 {
 
 
@@ -608,7 +608,7 @@ TRndShadowMapAgent::TRndShadowMapAgent() // FUNCTION: SHH 0x11128790
 }
 
 
-TRndShadowMapAgent::~TRndShadowMapAgent() // FUNCTION: SHH 0x11128a70
+TRndShadowMapAgent::~TRndShadowMapAgent() // FUNCTION: SHH 0x11128a70 // STUB: SHH360 0x8294b098
 {
 
 	s_sunlightGrid.Free();
@@ -636,13 +636,13 @@ TRndShadowMapAgent::~TRndShadowMapAgent() // FUNCTION: SHH 0x11128a70
 }
 
 
-void TRndShadowMapAgent::EnableProjectorRegistry(bool bIsEnabled) // FUNCTION: SHH 0x11128c40
+void TRndShadowMapAgent::EnableProjectorRegistry(bool bIsEnabled) // FUNCTION: SHH 0x11128c40 // STUB: SHH360 0x82949570
 {
 	s_bRegistryEnabled = bIsEnabled;
 }
 
 
-void TRndShadowMapAgent::InvalidateProjectorTextureAtlas(TRndProjectorLight* pProjector) // FUNCTION: SHH 0x11128c50
+void TRndShadowMapAgent::InvalidateProjectorTextureAtlas(TRndProjectorLight* pProjector) // FUNCTION: SHH 0x11128c50 // STUB: SHH360 0x82949580
 {
 	s_projectorRegistry[0].m_mergeStateFlags = 1;
 
@@ -669,7 +669,7 @@ void TRndShadowMapAgent::InvalidateProjectorTextureAtlas(TRndProjectorLight* pPr
 }
 
 
-void TRndShadowMapAgent::RegisterProjector(TRndProjectorLight* pLight, bool bSynchronizeMe, int threadList, bool bJustLink) // FUNCTION: SHH 0x11128c60
+void TRndShadowMapAgent::RegisterProjector(TRndProjectorLight* pLight, bool bSynchronizeMe, int threadList, bool bJustLink) // FUNCTION: SHH 0x11128c60 // STUB: SHH360 0x829495d0
 {
 	if (s_bRegistryEnabled)
 	{
@@ -715,7 +715,7 @@ void TRndShadowMapAgent::RegisterProjector(TRndProjectorLight* pLight, bool bSyn
 }
 
 
-void TRndShadowMapAgent::UnregisterProjector(TRndProjectorLight* pLight) // FUNCTION: SHH 0x11128d30
+void TRndShadowMapAgent::UnregisterProjector(TRndProjectorLight* pLight) // FUNCTION: SHH 0x11128d30 // STUB: SHH360 0x829496d0
 {
 	if (s_bRegistryEnabled)
 	{
@@ -747,7 +747,7 @@ void TRndShadowMapAgent::UnregisterProjector(TRndProjectorLight* pLight) // FUNC
 }
 
 
-void TRndShadowMapAgent::SynchronizeRegisteredProjectors() // FUNCTION: SHH 0x11128e00
+void TRndShadowMapAgent::SynchronizeRegisteredProjectors() // FUNCTION: SHH 0x11128e00 // STUB: SHH360 0x8294b1e0
 {
 
 
@@ -901,7 +901,7 @@ void TRndShadowMapAgent::SynchronizeRegisteredProjectors() // FUNCTION: SHH 0x11
 }
 
 
-void TRndShadowMapAgent::ResetEverything() // FUNCTION: SHH 0x11129080
+void TRndShadowMapAgent::ResetEverything() // FUNCTION: SHH 0x11129080 // STUB: SHH360 0x82949798
 {
 	if (s_shadowMapScaleRequested != s_shadowMapScale)
 	{
@@ -970,19 +970,19 @@ void TRndShadowMapAgent::ResetEverything() // FUNCTION: SHH 0x11129080
 }
 
 
-void TRndShadowMapAgent::EnableHiResShadowMapping(const bool bIsActive) // FUNCTION: SHH 0x111294f0
+void TRndShadowMapAgent::EnableHiResShadowMapping(const bool bIsActive) // FUNCTION: SHH 0x111294f0 // STUB: SHH360 0x8294a778
 {
 	s_bDoHiResShadowMapping = bIsActive;
 }
 
 
-bool TRndShadowMapAgent::HiResShadowMappingEnabled() // FUNCTION: SHH 0x11129500
+bool TRndShadowMapAgent::HiResShadowMappingEnabled() // FUNCTION: SHH 0x11129500 // STUB: SHH360 0x8294a788
 {
 	return s_bDoHiResShadowMapping;
 }
 
 
-void TRndShadowMapAgent::ResetResources(const bool bDelete) // FUNCTION: SHH 0x11129510
+void TRndShadowMapAgent::ResetResources(const bool bDelete) // FUNCTION: SHH 0x11129510 // STUB: SHH360 0x8294a798
 {
 	s_bUpdateGlobalProjector = true;
 	s_projectorRegistry[0].m_mergeStateFlags = 1;
@@ -990,7 +990,7 @@ void TRndShadowMapAgent::ResetResources(const bool bDelete) // FUNCTION: SHH 0x1
 }
 
 
-void TRndGridProj::Allocate(TGridData& gridData) // FUNCTION: SHH 0x11129530
+void TRndGridProj::Allocate(TGridData& gridData) // FUNCTION: SHH 0x11129530 // STUB: SHH360 0x8294b838
 {
 	m_matrix.rl = TVector(gridData.m_xOffset, gridData.m_yOffset, 0.0f);
 	for (unsigned int i = 0; i < 2; ++i)
@@ -1037,7 +1037,7 @@ void TRndGridProj::Allocate(TGridData& gridData) // FUNCTION: SHH 0x11129530
 }
 
 
-void TRndSunlightGrid::Allocate(const unsigned int numSegments) // FUNCTION: SHH 0x11129a50
+void TRndSunlightGrid::Allocate(const unsigned int numSegments) // FUNCTION: SHH 0x11129a50 // STUB: SHH360 0x8294bf68
 {
 	if (m_numSegments == 0)
 	{
@@ -1060,7 +1060,7 @@ void TRndSunlightGrid::Allocate(const unsigned int numSegments) // FUNCTION: SHH
 }
 
 
-void TRndSunlightGrid::Free() // FUNCTION: SHH 0x11129bb0
+void TRndSunlightGrid::Free() // FUNCTION: SHH 0x11129bb0 // STUB: SHH360 0x8294a808
 {
 	for (unsigned int i = 0; i < m_numSegments; ++i)
 	{
@@ -1074,7 +1074,7 @@ void TRndSunlightGrid::Free() // FUNCTION: SHH 0x11129bb0
 }
 
 
-void TRndSunlightGrid::Update(TRndCamera* pCamera, TRndProjectorLight* pMasterLight, unsigned int& numLights, TRndProjectorLight** ppLight) // FUNCTION: SHH 0x11129c80
+void TRndSunlightGrid::Update(TRndCamera* pCamera, TRndProjectorLight* pMasterLight, unsigned int& numLights, TRndProjectorLight** ppLight) // FUNCTION: SHH 0x11129c80 // STUB: SHH360 0x8294c0f0
 {
 	unsigned int numSegments = m_numSegments;
 	TRndGridProj* pSegment = m_pSegment;
@@ -1148,7 +1148,7 @@ void TRndSunlightGrid::Update(TRndCamera* pCamera, TRndProjectorLight* pMasterLi
 
 }
 
-unsigned int TRndShadowMapAgent::UpdateGridProjectors(TRndCamera* pCamera, TRndProjectorLight* pMasterLight, TRndProjectorLight** ppLight, bool sunLightStatusHasChanged) // FUNCTION: SHH 0x1112a0b0
+unsigned int TRndShadowMapAgent::UpdateGridProjectors(TRndCamera* pCamera, TRndProjectorLight* pMasterLight, TRndProjectorLight** ppLight, bool sunLightStatusHasChanged) // FUNCTION: SHH 0x1112a0b0 // STUB: SHH360 0x8294c438
 {
 
 	unsigned int numLights = 0;
@@ -1381,7 +1381,7 @@ unsigned int TRndShadowMapAgent::UpdateGridProjectors(TRndCamera* pCamera, TRndP
 	s_pMasterSunlight = pMasterLight;
 	return numLights;
 }
-void TRndShadowMapAgent::UpdateGlobalProjector() // FUNCTION: SHH 0x1112a940
+void TRndShadowMapAgent::UpdateGlobalProjector() // FUNCTION: SHH 0x1112a940 // STUB: SHH360 0x8294a8b8
 {
 	s_bUpdateGlobalProjector = false;
 
@@ -1411,7 +1411,7 @@ void TRndShadowMapAgent::UpdateGlobalProjector() // FUNCTION: SHH 0x1112a940
 }
 
 
-void TRndShadowMapAgent::ClearSharedShadowMap() // FUNCTION: SHH 0x1112a950
+void TRndShadowMapAgent::ClearSharedShadowMap() // FUNCTION: SHH 0x1112a950 // STUB: SHH360 0x8294cd68
 {
 
 
@@ -1488,14 +1488,14 @@ void TRndShadowMapAgent::ClearSharedShadowMap() // FUNCTION: SHH 0x1112a950
 
 
 
-TRndTexture* TRndShadowMapAgent::GetShadowmapTexture() // FUNCTION: SHH 0x1112ab20
+TRndTexture* TRndShadowMapAgent::GetShadowmapTexture() // FUNCTION: SHH 0x1112ab20 // STUB: SHH360 0x8294d738
 {
 	TRndTexture* pTexture = s_gridProjCache[2].GetBuffer(RND_SHADOWMAP_STATIC);
 	return pTexture;
 }
 
 
-void TRndShadowMapAgent::SetReservedSunAtlasData(TRndProjectorLight* pSunProjector) // FUNCTION: SHH 0x1112ab60
+void TRndShadowMapAgent::SetReservedSunAtlasData(TRndProjectorLight* pSunProjector) // FUNCTION: SHH 0x1112ab60 // STUB: SHH360 0x8294d760
 {
 
 
@@ -1545,7 +1545,7 @@ void TRndShadowMapAgent::SetReservedSunAtlasData(TRndProjectorLight* pSunProject
 	pSunProjector->m_shadowMap.BorrowBuffer(RND_SHADOWMAP_STATIC, s_gridProjCache[2], RND_SHADOWMAP_STATIC);
 	pSunProjector->m_shadowMap.BorrowBuffer(RND_SHADOWMAP_DYNAMIC, s_gridProjCache[2], RND_SHADOWMAP_STATIC);
 }
-void TRndShadowMapAgent::CreateGridPool() // FUNCTION: SHH 0x1112add0
+void TRndShadowMapAgent::CreateGridPool() // FUNCTION: SHH 0x1112add0 // STUB: SHH360 0x8294dab8
 {
 	s_bGridCreated = true;
 	if (!s_bAllocatedSharedShadowMap)
@@ -1688,7 +1688,7 @@ void TRndShadowMapAgent::CreateGridPool() // FUNCTION: SHH 0x1112add0
 }
 
 
-unsigned int TRndShadowMapAgent::CalcClippedFrustumViewport(TRndCamera* pCamera, TRndProjectorLight* pProjector, const TBoundSphere& bound, TRectangle& viewport) // FUNCTION: SHH 0x1112b390
+unsigned int TRndShadowMapAgent::CalcClippedFrustumViewport(TRndCamera* pCamera, TRndProjectorLight* pProjector, const TBoundSphere& bound, TRectangle& viewport) // FUNCTION: SHH 0x1112b390 // STUB: SHH360 0x8294f820
 {
 
 
@@ -1901,7 +1901,7 @@ unsigned int TRndShadowMapAgent::CalcClippedFrustumViewport(TRndCamera* pCamera,
 	if (viewport.width > 0.0 && viewport.height > 0.0) return totalPoints;
 	return 0;
 }
-bool TRndShadowMapAgent::RequestPersonalizedProjector(TRndModel* pModel, TRndProjectorLight* pProjector, TRndCamera* pCamera) // FUNCTION: SHH 0x1112cff0
+bool TRndShadowMapAgent::RequestPersonalizedProjector(TRndModel* pModel, TRndProjectorLight* pProjector, TRndCamera* pCamera) // FUNCTION: SHH 0x1112cff0 // STUB: SHH360 0x8294e1d8
 {
 	TRndSMData eyeMask(0);
 
@@ -1990,7 +1990,7 @@ bool TRndShadowMapAgent::RequestPersonalizedProjector(TRndModel* pModel, TRndPro
 }
 
 
-bool TRndShadowMapAgent::CalculateProjectionForPersonalizedProjector(TRndCamera* pCamera, TRndProjectorLight* pOriginalProjector, TRndProjectorLight* pPersonalizedProjector, const TBoundSphere& focusBound, const TRndAtlas& srcAtlas) // FUNCTION: SHH 0x1112d970
+bool TRndShadowMapAgent::CalculateProjectionForPersonalizedProjector(TRndCamera* pCamera, TRndProjectorLight* pOriginalProjector, TRndProjectorLight* pPersonalizedProjector, const TBoundSphere& focusBound, const TRndAtlas& srcAtlas) // FUNCTION: SHH 0x1112d970 // STUB: SHH360 0x82950430
 {
 	TRectangle viewport;
 	if (CalcClippedFrustumViewport(pCamera, pOriginalProjector, focusBound, viewport))
@@ -2023,7 +2023,7 @@ bool TRndShadowMapAgent::CalculateProjectionForPersonalizedProjector(TRndCamera*
 }
 
 
-void TRndShadowMapAgent::ProcessPersonalizedProjectorRequests() // FUNCTION: SHH 0x1112dd50
+void TRndShadowMapAgent::ProcessPersonalizedProjectorRequests() // FUNCTION: SHH 0x1112dd50 // STUB: SHH360 0x829535a0
 {
 	if (s_numPersonalizedProjectorGroups)
 	{
@@ -2142,7 +2142,7 @@ void TRndShadowMapAgent::ProcessPersonalizedProjectorRequests() // FUNCTION: SHH
 }
 
 
-TRndPersonalizedProjectorGroup::TCandidateLink* TRndShadowMapAgent::AddPersonalizedProjector(TRndProjectorLight* pProjector, const TBoundSphere& concatBound, TRndPersonalizedProjectorGroup::TCandidateLink* pCandidate, unsigned int numCandidates) // FUNCTION: SHH 0x1112e490
+TRndPersonalizedProjectorGroup::TCandidateLink* TRndShadowMapAgent::AddPersonalizedProjector(TRndProjectorLight* pProjector, const TBoundSphere& concatBound, TRndPersonalizedProjectorGroup::TCandidateLink* pCandidate, unsigned int numCandidates) // FUNCTION: SHH 0x1112e490 // STUB: SHH360 0x82950600
 {
 	TRndProjectorLight* pPersonalizedProjector = s_pPersonalizedProjectors[s_numPersonalizedProjectors++];
 	TRndSMData lightingExcludeFlags(0);
@@ -2275,7 +2275,7 @@ TRndPersonalizedProjectorGroup::TCandidateLink* TRndShadowMapAgent::AddPersonali
 
 
 
-void TRndShadowMapAgent::AddModelToPersonalizedList(TRndModel* pModel, TRndSMData& inclusionFlags) // FUNCTION: SHH 0x1112eca0
+void TRndShadowMapAgent::AddModelToPersonalizedList(TRndModel* pModel, TRndSMData& inclusionFlags) // FUNCTION: SHH 0x1112eca0 // STUB: SHH360 0x8294a8d0
 {
 	unsigned char i;
 	for (i = 0; i < s_numPersonalizedClubMembers; ++i)
@@ -2301,7 +2301,7 @@ void TRndShadowMapAgent::AddModelToPersonalizedList(TRndModel* pModel, TRndSMDat
 }
 
 
-void TRndShadowMapAgent::SetExclusionFlagsForModelsThatHavePersonalizedProjectors() // FUNCTION: SHH 0x1112ee20
+void TRndShadowMapAgent::SetExclusionFlagsForModelsThatHavePersonalizedProjectors() // FUNCTION: SHH 0x1112ee20 // STUB: SHH360 0x8294aa40
 {
 	TRndSMData globalLightingExcludeFlags(0);
 
@@ -2341,7 +2341,7 @@ void TRndShadowMapAgent::SetExclusionFlagsForModelsThatHavePersonalizedProjector
 }
 
 
-void TRndShadowMapAgent::CreateTextureFromMaterial(TRndProjectorLight* pLight) // FUNCTION: SHH 0x1112ef80
+void TRndShadowMapAgent::CreateTextureFromMaterial(TRndProjectorLight* pLight) // FUNCTION: SHH 0x1112ef80 // STUB: SHH360 0x8294ac28
 {
 
 
@@ -2504,7 +2504,7 @@ static inline void RenderTextureToColorAtlas(bool bAllocateFromAtlas, TArray<TRn
 }
 
 
-void TRndShadowMapAgent::PackProjectorTextures() // FUNCTION: SHH 0x1112ef90
+void TRndShadowMapAgent::PackProjectorTextures() // FUNCTION: SHH 0x1112ef90 // STUB: SHH360 0x82954ef8
 {
 	TRndProjectorRegistry& projectorRegistry = s_projectorRegistry[1];
 	static bool s_bDrawColorTexture = false;
@@ -2736,7 +2736,7 @@ void TRndShadowMapAgent::PackProjectorTextures() // FUNCTION: SHH 0x1112ef90
 
 
 
-void TRndShadowMapAgent::PackShadowMaps() // FUNCTION: SHH 0x11130940
+void TRndShadowMapAgent::PackShadowMaps() // FUNCTION: SHH 0x11130940 // STUB: SHH360 0x82951010
 {
 	if (s_numProjectorsToAllocate)
 	{
@@ -2904,7 +2904,7 @@ void TRndShadowMapAgent::PackShadowMaps() // FUNCTION: SHH 0x11130940
 }
 
 
-inline void TRndShadowMapAgent::BodgeNonShadowCasterAtlas(TRndProjectorLight* pLight) // FUNCTION: SHH 0x11137da0
+inline void TRndShadowMapAgent::BodgeNonShadowCasterAtlas(TRndProjectorLight* pLight) // FUNCTION: SHH 0x11137da0 // STUB: SHH360 0x8294e660
 {
 	float xpos = 0.0f;
 	float ypos = 0.0f;
@@ -2955,7 +2955,7 @@ inline void TRndShadowMapAgent::BodgeNonShadowCasterAtlas(TRndProjectorLight* pL
 }
 
 
-void TRndShadowMapAgent::AssignShadowBuffer(TRndProjectorLight* pLight) // FUNCTION: SHH 0x11131410
+void TRndShadowMapAgent::AssignShadowBuffer(TRndProjectorLight* pLight) // FUNCTION: SHH 0x11131410 // STUB: SHH360 0x8294e908
 {
 	if (!(pLight->m_flags & RND_LIGHT_FLAG_SUNLIGHT))
 	{
@@ -3003,7 +3003,7 @@ void TRndShadowMapAgent::AssignShadowBuffer(TRndProjectorLight* pLight) // FUNCT
 
 
 
-TVector4 GetShadowToColorAtlasScales(const TRectangle& shadowViewportTexelSpace, const TRndTexture* pShadowMap, const TRectangle& colvp, const TRndTexture* pColorMap, bool bIsPersonalized) // FUNCTION: SHH 0x11131540
+TVector4 GetShadowToColorAtlasScales(const TRectangle& shadowViewportTexelSpace, const TRndTexture* pShadowMap, const TRectangle& colvp, const TRndTexture* pColorMap, bool bIsPersonalized) // FUNCTION: SHH 0x11131540 // STUB: SHH360 0x8294e9d0
 {
 	float cxpos = colvp.x;
 	float cypos = colvp.y;
@@ -3044,7 +3044,7 @@ TVector4 GetShadowToColorAtlasScales(const TRectangle& shadowViewportTexelSpace,
 }
 
 
-inline void TRndShadowMapAgent::GenerateAtlasScales(TRndProjectorLight* pProjectorLight) // FUNCTION: SHH 0x111380e0
+inline void TRndShadowMapAgent::GenerateAtlasScales(TRndProjectorLight* pProjectorLight) // FUNCTION: SHH 0x111380e0 // STUB: SHH360 0x8294ead0
 {
 	TRndAtlas& atlasData = pProjectorLight->m_atlas;
 	if (pProjectorLight->m_flags & (RND_LIGHT_FLAG_SUNLIGHT | RND_LIGHT_FLAG_FADE_TO_FAKE_SUNLIGHT))
@@ -3081,7 +3081,7 @@ inline void TRndShadowMapAgent::GenerateAtlasScales(TRndProjectorLight* pProject
 
 
 
-void TRndShadowMapAgent::DoFullScreenPass(TRndProjectorLight* pProjectorLight, bool bHiResPass) // FUNCTION: SHH 0x111317b0
+void TRndShadowMapAgent::DoFullScreenPass(TRndProjectorLight* pProjectorLight, bool bHiResPass) // FUNCTION: SHH 0x111317b0 // STUB: SHH360 0x8294ac78
 {
 
 
@@ -3295,7 +3295,7 @@ void TRndShadowMapAgent::DoFullScreenPass(TRndProjectorLight* pProjectorLight, b
 
 
 
-void TRndShadowMapAgent::DoFullScreenPasses() // FUNCTION: SHH 0x111317c0
+void TRndShadowMapAgent::DoFullScreenPasses() // FUNCTION: SHH 0x111317c0 // STUB: SHH360 0x8294ac80
 {
 
 
@@ -3355,7 +3355,7 @@ void TRndShadowMapAgent::DoFullScreenPasses() // FUNCTION: SHH 0x111317c0
 }
 
 
-void TRndShadowMapAgent::TemporarilyDisableShadowCasting(TRndProjectorLight* pProjector) // FUNCTION: SHH 0x111317d0
+void TRndShadowMapAgent::TemporarilyDisableShadowCasting(TRndProjectorLight* pProjector) // FUNCTION: SHH 0x111317d0 // STUB: SHH360 0x8294ebf8
 {
 	pProjector->m_flags &= ~(RND_LIGHT_FLAG_ACTIVELYSHADOWCASTING | RND_LIGHT_FLAG_SM_UPDATESTATIC | RND_LIGHT_FLAG_SM_UPDATEDYNAMIC);
 	BodgeNonShadowCasterAtlas(pProjector);
@@ -3367,7 +3367,7 @@ void TRndShadowMapAgent::TemporarilyDisableShadowCasting(TRndProjectorLight* pPr
 
 
 
-void TRndShadowMapAgent::ProcessPixelLight(TRndLight* pLight) // FUNCTION: SHH 0x11131820
+void TRndShadowMapAgent::ProcessPixelLight(TRndLight* pLight) // FUNCTION: SHH 0x11131820 // STUB: SHH360 0x8294ec58
 {
 	TRndPixelLight* pPixelLight = static_cast<TRndPixelLight*>(pLight);
 	TRndCameraState::PushCurrent(pPixelLight);
@@ -3409,7 +3409,7 @@ void TRndShadowMapAgent::ProcessPixelLight(TRndLight* pLight) // FUNCTION: SHH 0
 
 
 
-void TRndShadowMapAgent::ProcessProjectorLight(TRndProjectorLight* pProjectorLight) // FUNCTION: SHH 0x11131930
+void TRndShadowMapAgent::ProcessProjectorLight(TRndProjectorLight* pProjectorLight) // FUNCTION: SHH 0x11131930 // STUB: SHH360 0x82951770
 {
 
 	if (pProjectorLight->m_pMaterial.IsPtrValid())
@@ -3648,7 +3648,7 @@ void TRndShadowMapAgent::ProcessProjectorLight(TRndProjectorLight* pProjectorLig
 
 
 
-void TRndShadowMapAgent::AddExclusiveLightToObjects(TRndLight* pLight) // FUNCTION: SHH 0x11132400
+void TRndShadowMapAgent::AddExclusiveLightToObjects(TRndLight* pLight) // FUNCTION: SHH 0x11132400 // STUB: SHH360 0x8294ac88
 {
 	TRndProjectorLightShaderConstants* pProjectorShaderConstants[2];
 	pProjectorShaderConstants[0] = 0;
@@ -3685,7 +3685,7 @@ void TRndShadowMapAgent::AddExclusiveLightToObjects(TRndLight* pLight) // FUNCTI
 }
 
 
-void TRndShadowMapAgent::PrepPersistentObjectListForThisProjector(TRndProjectorLight* pProjectorLight) // FUNCTION: SHH 0x111324d0
+void TRndShadowMapAgent::PrepPersistentObjectListForThisProjector(TRndProjectorLight* pProjectorLight) // FUNCTION: SHH 0x111324d0 // STUB: SHH360 0x8294ad60
 {
 
 
@@ -3718,7 +3718,7 @@ void TRndShadowMapAgent::PrepPersistentObjectListForThisProjector(TRndProjectorL
 }
 
 
-void TRndShadowMapAgent::GatherVisibleObjects(TRndLight* pLight, const TRndSceneLinkType lightType) // FUNCTION: SHH 0x11132680
+void TRndShadowMapAgent::GatherVisibleObjects(TRndLight* pLight, const TRndSceneLinkType lightType) // FUNCTION: SHH 0x11132680 // STUB: SHH360 0x829526e0
 {
 	if (lightType == RND_SCENELINK_STATIC_LIGHT)
 	{
@@ -3944,7 +3944,7 @@ void TRndShadowMapAgent::GatherVisibleObjects(TRndLight* pLight, const TRndScene
 
 
 
-void TRndShadowMapAgent::ExecuteSceneManagement() // FUNCTION: SHH 0x11133170
+void TRndShadowMapAgent::ExecuteSceneManagement() // FUNCTION: SHH 0x11133170 // STUB: SHH360 0x82955e68
 {
 	TRndProjectorLight::ClearShaderConstantsList();
 	PackProjectorTextures();
@@ -4007,7 +4007,7 @@ void TRndShadowMapAgent::ExecuteSceneManagement() // FUNCTION: SHH 0x11133170
 }
 
 
-void TRndShadowMapAgent::Execute() // FUNCTION: SHH 0x11133260
+void TRndShadowMapAgent::Execute() // FUNCTION: SHH 0x11133260 // STUB: SHH360 0x82953100
 {
 	ClearSharedShadowMap();
 
@@ -4109,10 +4109,10 @@ void TRndShadowMapAgent::Execute() // FUNCTION: SHH 0x11133260
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x111365e0 ??_ETRndShadowMapAgent@@UAEPAXI@Z
-// FUNCTION: SHH 0x11137040 ??_ETRndGridProj@@QAEPAXI@Z
-// FUNCTION: SHH 0x11137d70 ??1TRndProjListGroup@@QAE@XZ
-// FUNCTION: SHH 0x11138810 ??_G?$TArray@UTRndAtlasCache@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x111365e0 ??_ETRndShadowMapAgent@@UAEPAXI@Z // STUB: SHH360 0x8294f7d0
+// FUNCTION: SHH 0x11137040 ??_ETRndGridProj@@QAEPAXI@Z // STUB: SHH360 0x82953bb8
+// FUNCTION: SHH 0x11137d70 ??1TRndProjListGroup@@QAE@XZ // STUB: SHH360 0x8294ac30
+// FUNCTION: SHH 0x11138810 ??_G?$TArray@UTRndAtlasCache@@@@UAEPAXI@Z // STUB: SHH360 0x82953428
 
 
 
@@ -4121,9 +4121,9 @@ void TRndShadowMapAgent::Execute() // FUNCTION: SHH 0x11133260
 
 
 
-// FUNCTION: SHH 0x111370d0 ?Reserve@TRndAtlasOverlay@@QAE_NIIII@Z
-// FUNCTION: SHH 0x11137290 ??KTVector4@@QBE?AU0@M@Z
-inline void TRndPersonalizedProjectorGroup::AddCandidate(TRndCamera* pCamera, TRndModel* pModel, float heightRatio) // FUNCTION: SHH 0x11137390
+// FUNCTION: SHH 0x111370d0 ?Reserve@TRndAtlasOverlay@@QAE_NIIII@Z // STUB: SHH360 0x82948b98
+// FUNCTION: SHH 0x11137290 ??KTVector4@@QBE?AU0@M@Z // STUB: SHH360 0x8294b058
+inline void TRndPersonalizedProjectorGroup::AddCandidate(TRndCamera* pCamera, TRndModel* pModel, float heightRatio) // FUNCTION: SHH 0x11137390 // STUB: SHH360 0x829490a8
 {
 	TCandidateLink* pNewLink = static_cast<TCandidateLink*>(TRndStackPool::Alloc(sizeof(TCandidateLink), RND_MEM_ALIGN_4));
 	if (pNewLink)
@@ -4148,11 +4148,11 @@ inline void TRndPersonalizedProjectorGroup::AddCandidate(TRndCamera* pCamera, TR
 		pNewLink->m_pNext = pNext;
 	}
 }
-// FUNCTION: SHH 0x11137450 ?ScaleAtlasToViewport@TRndAtlas@@QAEXABUTRectangle@@ABU1@@Z
+// FUNCTION: SHH 0x11137450 ?ScaleAtlasToViewport@TRndAtlas@@QAEXABUTRectangle@@ABU1@@Z // STUB: SHH360 0x82948388
 // FUNCTION: SHH 0x111375e0 ?SetBit@TRndSMData@@QAEXI@Z
 // FUNCTION: SHH 0x11137640 ??0TColor@@QAE@EEEE@Z
-// FUNCTION: SHH 0x11137680 ??0TRndRectanglePrim@@QAE@XZ
-inline bool TRndAtlasOverlay::Alloc(const unsigned int width, const unsigned int height, unsigned int& allocX, unsigned int& allocY, bool bTopToBottom) // FUNCTION: SHH 0x111377c0
+// FUNCTION: SHH 0x11137680 ??0TRndRectanglePrim@@QAE@XZ // STUB: SHH360 0x829482d0
+inline bool TRndAtlasOverlay::Alloc(const unsigned int width, const unsigned int height, unsigned int& allocX, unsigned int& allocY, bool bTopToBottom) // FUNCTION: SHH 0x111377c0 // STUB: SHH360 0x82948c50
 {
 	unsigned int widthBits = width >> m_texUnitsShift;
 	unsigned int heightBits = height >> m_texUnitsShift;
@@ -4242,18 +4242,18 @@ inline bool TRndAtlasOverlay::Alloc(const unsigned int width, const unsigned int
 
 
 
-// FUNCTION: SHH 0x11138380 ??1?$TRndStructPool@UTRndShadowMap@@@@QAE@XZ
-// FUNCTION: SHH 0x111383a0 ?Shutdown@?$TRndStructPool@UTRndShadowMap@@@@QAEXXZ
-// FUNCTION: SHH 0x11138480 ??1?$TArray@UTRndAtlasCache@@@@UAE@XZ
-// FUNCTION: SHH 0x11138590 ?OnHeapSwitch@?$TArray@UTRndAtlasCache@@@@UAEXXZ
-// FUNCTION: SHH 0x111385d0 ?OnHeapReset@?$TArray@UTRndAtlasCache@@@@UAEXXZ
-// FUNCTION: SHH 0x111386b0 ?Add@?$TArray@UTRndAtlasCache@@@@QAEHABUTRndAtlasCache@@@Z
-// FUNCTION: SHH 0x11138850 ?At@?$TArray@UTRndAtlasCache@@@@QAEAAUTRndAtlasCache@@H@Z
-// FUNCTION: SHH 0x11138940 ?SetAllocLength@?$TArray@UTRndAtlasCache@@@@QAEXH@Z
-// FUNCTION: SHH 0x11138b70 ?Expand@?$TArray@UTRndAtlasCache@@@@AAEXH@Z
-// FUNCTION: SHH 0x11138c10 ?MoveToNewBuffer@?$TArray@UTRndAtlasCache@@@@AAEXXZ
-// FUNCTION: SHH 0x11138cf0 ?Erase@?$TArray@UTRndAtlasCache@@@@QAEXPAUTRndAtlasCache@@0@Z
-// FUNCTION: SHH 0x11138df0 ?Allocate@?$TArray@UTRndAtlasCache@@@@CAPAUTRndAtlasCache@@H@Z
+// FUNCTION: SHH 0x11138380 ??1?$TRndStructPool@UTRndShadowMap@@@@QAE@XZ // STUB: SHH360 0x82953340
+// FUNCTION: SHH 0x111383a0 ?Shutdown@?$TRndStructPool@UTRndShadowMap@@@@QAEXXZ // STUB: SHH360 0x8294edc0
+// FUNCTION: SHH 0x11138480 ??1?$TArray@UTRndAtlasCache@@@@UAE@XZ // STUB: SHH360 0x82953348
+// FUNCTION: SHH 0x11138590 ?OnHeapSwitch@?$TArray@UTRndAtlasCache@@@@UAEXXZ // STUB: SHH360 0x8294af20
+// FUNCTION: SHH 0x111385d0 ?OnHeapReset@?$TArray@UTRndAtlasCache@@@@UAEXXZ // STUB: SHH360 0x829533c0
+// FUNCTION: SHH 0x111386b0 ?Add@?$TArray@UTRndAtlasCache@@@@QAEHABUTRndAtlasCache@@@Z // STUB: SHH360 0x82953cc0
+// FUNCTION: SHH 0x11138850 ?At@?$TArray@UTRndAtlasCache@@@@QAEAAUTRndAtlasCache@@H@Z // STUB: SHH360 0x8294af78
+// FUNCTION: SHH 0x11138940 ?SetAllocLength@?$TArray@UTRndAtlasCache@@@@QAEXH@Z // STUB: SHH360 0x829538c8
+// FUNCTION: SHH 0x11138b70 ?Expand@?$TArray@UTRndAtlasCache@@@@AAEXH@Z // STUB: SHH360 0x82953a10
+// FUNCTION: SHH 0x11138c10 ?MoveToNewBuffer@?$TArray@UTRndAtlasCache@@@@AAEXXZ // STUB: SHH360 0x82953ab8
+// FUNCTION: SHH 0x11138cf0 ?Erase@?$TArray@UTRndAtlasCache@@@@QAEXPAUTRndAtlasCache@@0@Z // STUB: SHH360 0x8294ee68
+// FUNCTION: SHH 0x11138df0 ?Allocate@?$TArray@UTRndAtlasCache@@@@CAPAUTRndAtlasCache@@H@Z // STUB: SHH360 0x8294b000
 
 
 template TArray<TRndAtlasCache>::~TArray();

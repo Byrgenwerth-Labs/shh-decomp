@@ -18,21 +18,21 @@
 
 
 TFXInstance::TFXInstance() : m_ptmOffset(0), m_ptmFrozen(0), m_aCurrentState(FXINACTIVE), m_aNextState(FXNONE),
-	m_fNextStateTime(0.0f), m_fScale(1.0f), m_fTimeToFreeze(-0.0001f), m_bPropUpdated(true), m_bHidden(false) // FUNCTION: SHH 0x10ff9eb0
+	m_fNextStateTime(0.0f), m_fScale(1.0f), m_fTimeToFreeze(-0.0001f), m_bPropUpdated(true), m_bHidden(false) // FUNCTION: SHH 0x10ff9eb0 // STUB: SHH360 0x828341e8
 {
 }
 // TFXInstance::~TFXInstance
-TFXInstance::~TFXInstance() // FUNCTION: SHH 0x10ff9f50
+TFXInstance::~TFXInstance() // FUNCTION: SHH 0x10ff9f50 // STUB: SHH360 0x82834568
 {
 	Cleanup();
 }
 // TFXInstance::Cleanup
-void TFXInstance::Cleanup() // FUNCTION: SHH 0x10ff9fb0
+void TFXInstance::Cleanup() // FUNCTION: SHH 0x10ff9fb0 // STUB: SHH360 0x828342d0
 {
 	Reset(TMatrix4(false));
 }
 // TFXInstance::Reset
-void TFXInstance::Reset(const TMatrix4& ptmParent) // FUNCTION: SHH 0x10ff9fe0
+void TFXInstance::Reset(const TMatrix4& ptmParent) // FUNCTION: SHH 0x10ff9fe0 // FUNCTION: SHH360 0x828345b8
 {
 	if (m_ptmFrozen)
 	{
@@ -43,7 +43,7 @@ void TFXInstance::Reset(const TMatrix4& ptmParent) // FUNCTION: SHH 0x10ff9fe0
 	m_tmActive = ptmParent;
 }
 // TFXInstance::GetStateName
-const char* TFXInstance::GetStateName(unsigned char aState) // FUNCTION: SHH 0x10ffa030
+const char* TFXInstance::GetStateName(unsigned char aState) // FUNCTION: SHH 0x10ffa030 // FUNCTION: SHH360 0x82833d60
 {
 	switch (aState)
 	{
@@ -59,13 +59,13 @@ const char* TFXInstance::GetStateName(unsigned char aState) // FUNCTION: SHH 0x1
 	}
 }
 // TFXInstance::Tick
-int TFXInstance::Tick(float fTimeElapsed, const TMatrix4& ptmParent) // FUNCTION: SHH 0x10ffa0b0
+int TFXInstance::Tick(float fTimeElapsed, const TMatrix4& ptmParent) // FUNCTION: SHH 0x10ffa0b0 // FUNCTION: SHH360 0x82833e10
 {
 	m_tmActive = ptmParent;
 	return 0;
 }
 // TFXInstance::UpdateState
-unsigned char TFXInstance::UpdateState(float fTimeElapsed) // FUNCTION: SHH 0x10ffa0e0
+unsigned char TFXInstance::UpdateState(float fTimeElapsed) // FUNCTION: SHH 0x10ffa0e0 // FUNCTION: SHH360 0x82834630
 {
 	if (m_fNextStateTime > 0.0f)
 	{
@@ -99,7 +99,7 @@ unsigned char TFXInstance::UpdateState(float fTimeElapsed) // FUNCTION: SHH 0x10
 
 
 // TFXInstance::SetTemplate
-bool TFXInstance::SetTemplate(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10ffa2c0
+bool TFXInstance::SetTemplate(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10ffa2c0 // STUB: SHH360 0x82834300
 {
 	m_pTemplate = 0;
 	Reset(TMatrix4(false));
@@ -107,7 +107,7 @@ bool TFXInstance::SetTemplate(TResource<TFXTemplate>& pTemplate) // FUNCTION: SH
 	return true;
 }
 // TFXInstance::ApplyNextState
-void TFXInstance::ApplyNextState(unsigned char state) // FUNCTION: SHH 0x10ffa320
+void TFXInstance::ApplyNextState(unsigned char state) // FUNCTION: SHH 0x10ffa320 // FUNCTION: SHH360 0x82833e40
 {
 	switch (state)
 	{
@@ -129,7 +129,7 @@ void TFXInstance::ApplyNextState(unsigned char state) // FUNCTION: SHH 0x10ffa32
 }
 
 // TFXInstance::ChangeState
-void TFXInstance::ChangeState(unsigned char aState, float fTimeToChange) // FUNCTION: SHH 0x10ffa380
+void TFXInstance::ChangeState(unsigned char aState, float fTimeToChange) // FUNCTION: SHH 0x10ffa380 // FUNCTION: SHH360 0x82833e98
 {
 	ASSERTMSG(aState != FXACTIVE, TString("Invalid TFXInstance state passed in: %s!", GetStateName(FXACTIVE)));
 	ASSERTMSG(aState != FXINACTIVE, TString("Invalid TFXInstance state passed in: %s!", GetStateName(FXINACTIVE)));
@@ -151,25 +151,25 @@ void TFXInstance::ChangeState(unsigned char aState, float fTimeToChange) // FUNC
 	}
 }
 // TFXInstance::Finish
-void TFXInstance::Finish(float fTimeToFinish) // FUNCTION: SHH 0x10ffa620
+void TFXInstance::Finish(float fTimeToFinish) // FUNCTION: SHH 0x10ffa620 // STUB: SHH360 0x828340b8
 { ChangeState(FXFINISH, fTimeToFinish); }
 
 
 // TFXInstance::IsFinished
-bool TFXInstance::IsFinished() const // FUNCTION: SHH 0x10ffa650
+bool TFXInstance::IsFinished() const // FUNCTION: SHH 0x10ffa650 // FUNCTION: SHH360 0x828340d0
 {
 	return m_aCurrentState == FXFINISHED;
 }
 // TFXInstance::toString
-TString TFXInstance::toString() const // FUNCTION: SHH 0x10ffa670
+TString TFXInstance::toString() const // FUNCTION: SHH 0x10ffa670 // FUNCTION: SHH360 0x828340e8
 {
 	return TString("pTemplate = 0x%x\nCurrent State = %s; Next = %s\nState Time = %0.3f\n", m_pTemplate.m_pResBase, GetStateName(m_aCurrentState), GetStateName(m_aNextState), m_fNextStateTime);
 }
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10ffa990 ??_GTFXInstance@@UAEPAXI@Z
+// FUNCTION: SHH 0x10ffa990 ??_GTFXInstance@@UAEPAXI@Z // STUB: SHH360 0x82834760
 
-// FUNCTION: SHH 0x10ffa9d0 ?Allocate@?$TParticlePool@UTMatrix4Data@TMatrix4List@@@@QAEPAUTMatrix4Data@TMatrix4List@@XZ
-// FUNCTION: SHH 0x10ffaae0 ?Free@?$TParticlePool@UTMatrix4Data@TMatrix4List@@@@QAEPAUTMatrix4Data@TMatrix4List@@PAU23@@Z
-// FUNCTION: SHH 0x10ffac20 ?GetIndex@?$TParticlePool@UTMatrix4Data@TMatrix4List@@@@QAEHPAUTMatrix4Data@TMatrix4List@@@Z
+// FUNCTION: SHH 0x10ffa9d0 ?Allocate@?$TParticlePool@UTMatrix4Data@TMatrix4List@@@@QAEPAUTMatrix4Data@TMatrix4List@@XZ // FUNCTION: SHH360 0x82834360
+// FUNCTION: SHH 0x10ffaae0 ?Free@?$TParticlePool@UTMatrix4Data@TMatrix4List@@@@QAEPAUTMatrix4Data@TMatrix4List@@PAU23@@Z // FUNCTION: SHH360 0x82834440
+// FUNCTION: SHH 0x10ffac20 ?GetIndex@?$TParticlePool@UTMatrix4Data@TMatrix4List@@@@QAEHPAUTMatrix4Data@TMatrix4List@@@Z // FUNCTION: SHH360 0x82834150

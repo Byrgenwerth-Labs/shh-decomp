@@ -1,7 +1,7 @@
 // flags: /O2 /Ob2
 #include "StdBitArray.h"
 #include "StdAssert.h"
-unsigned int GetBits(const unsigned char* pBits, int bitOffs, int bitLength) // FUNCTION: SHH 0x10c9b300
+unsigned int GetBits(const unsigned char* pBits, int bitOffs, int bitLength) // FUNCTION: SHH 0x10c9b300 // FUNCTION: SHH360 0x82c05ce0
 {
 
 	unsigned int value = 0;
@@ -70,7 +70,7 @@ unsigned int GetBits(const unsigned char* pBits, int bitOffs, int bitLength) // 
 
 
 
-void PrintBits(const unsigned char* pBits, int numBits, TString& str) // FUNCTION: SHH 0x10c9b3f0
+void PrintBits(const unsigned char* pBits, int numBits, TString& str) // FUNCTION: SHH 0x10c9b3f0 // FUNCTION: SHH360 0x82c05dc8
 {
 	str = "";
 	for (int bit = 0; bit < numBits; ++bit)
@@ -92,7 +92,7 @@ void PrintBits(const unsigned char* pBits, int numBits, TString& str) // FUNCTIO
 
 
 
-void SetBits(unsigned char* pBits, int bitOffs, int bitLength, unsigned int value) // FUNCTION: SHH 0x10c9b540
+void SetBits(unsigned char* pBits, int bitOffs, int bitLength, unsigned int value) // FUNCTION: SHH 0x10c9b540 // FUNCTION: SHH360 0x82c05eb0
 {
 	unsigned char* pBitsOrig = pBits;
 	int bitOffsOrig = bitOffs;

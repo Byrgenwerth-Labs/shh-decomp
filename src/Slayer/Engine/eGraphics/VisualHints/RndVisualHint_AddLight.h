@@ -67,7 +67,7 @@ struct TRndVisualHintT_AddLight : public TRndVisualHintP_AddLight
 
 	virtual ~TRndVisualHintT_AddLight() {}
 	static void* operator new(size_t size) { return TRndStackPool::Alloc(size, RND_MEM_ALIGN_16); }
-	static void operator delete(void*) {} // FUNCTION: SHH 0x1115b2a0
+	static void operator delete(void*) {} // FUNCTION: SHH 0x1115b2a0 // FUNCTION: SHH360 0x82973920
 };
 
 struct TRndVisualHintT_LightBatch : public TRndVisualHint
@@ -100,7 +100,7 @@ inline TRndVisualHintP_AddLight::TRndVisualHintP_AddLight(const TRndLight* pLigh
 	m_lifespan = RND_VISUALHINTLIFE_PERSISTENT;
 }
 
-inline TRndVisualHintP_AddLight::~TRndVisualHintP_AddLight() // FUNCTION: SHH 0x1115b240
+inline TRndVisualHintP_AddLight::~TRndVisualHintP_AddLight() // FUNCTION: SHH 0x1115b240 // FUNCTION: SHH360 0x82942db0
 {
 	delete[] m_pAmbient;
 	m_pAmbient = 0;

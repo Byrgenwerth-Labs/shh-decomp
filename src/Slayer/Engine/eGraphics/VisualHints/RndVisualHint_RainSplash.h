@@ -53,7 +53,7 @@ struct TRndVisualHintT_WeatherData : public TRndVisualHintP_WeatherData
 	TRndVisualHintT_WeatherData(const TVector& gridCenter, const TVector2& offset);
 	virtual ~TRndVisualHintT_WeatherData() {}
 	static void* operator new(size_t size) { return TRndStackPool::Alloc(size, RND_MEM_ALIGN_16); }
-	static void operator delete(void*) {} // FUNCTION: SHH 0x1115b4f0
+	static void operator delete(void*) {} // FUNCTION: SHH 0x1115b4f0 // FUNCTION: SHH360 0x82973c48
 	virtual TRndVisualHint* Duplicate();
 };
 

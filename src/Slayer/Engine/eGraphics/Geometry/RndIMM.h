@@ -151,14 +151,14 @@ struct TRndInstancedImmGeometry : public TRndDynamicRenderable
 	TRndInstancedImmGeometry();
 	virtual ~TRndInstancedImmGeometry() {}
 	static void* operator new(unsigned int size) { return TRndStackPool::Alloc(size, RND_MEM_ALIGN_16); }
-	static void operator delete(void* p) {} // FUNCTION: SHH 0x10fe9e10
+	static void operator delete(void* p) {} // FUNCTION: SHH 0x10fe9e10 // FUNCTION: SHH360 0x82828af0
 	void AddToRenderList(int renderPipeID);
 	virtual void Render();
 	virtual void PrepareRender();
 	virtual void SynchronizeForMultiThreading();
 };
 
-inline TRndInstancedImmGeometry::TRndInstancedImmGeometry() // FUNCTION: SHH 0x10fe8c50
+inline TRndInstancedImmGeometry::TRndInstancedImmGeometry() // FUNCTION: SHH 0x10fe8c50 // STUB: SHH360 0x828289c8
 {
 	SetRenderableType(RND_RENDERABLE_INSTANCEDIMMBATCH);
 	ClearCalcRadianceAndLightingFlag();

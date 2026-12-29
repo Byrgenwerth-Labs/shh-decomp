@@ -22,7 +22,7 @@ struct TCharEventPool
 
 struct TCharEvent_TickEvent : public TCharEventNode
 {
-	RTTI_DECLARE_NO_ID(TCharEvent_TickEvent, TCharEventNode) // FUNCTION: SHH 0x10725fe0 ?GetTypeInfo@TCharEvent_TickEvent@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10726010 ?IsTypeOf@TCharEvent_TickEvent@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x10726090 ?GetParentTypeInfo@TCharEvent_TickEvent@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x107260c0 ?GetTypeName@TCharEvent_TickEvent@@UAEPBDXZ
+	RTTI_DECLARE_NO_ID(TCharEvent_TickEvent, TCharEventNode) // FUNCTION: SHH 0x10725fe0 ?GetTypeInfo@TCharEvent_TickEvent@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10726010 ?IsTypeOf@TCharEvent_TickEvent@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x10726090 ?GetParentTypeInfo@TCharEvent_TickEvent@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x107260c0 ?GetTypeName@TCharEvent_TickEvent@@UAEPBDXZ // FUNCTION: SHH360 0x8269cfe8 // FUNCTION: SHH360 0x8269d020 // FUNCTION: SHH360 0x8269d0b0 // FUNCTION: SHH360 0x8269bd50
 	TCharEvent_TickEvent() : m_tick(0), m_flags(0) {}
 	virtual void Event_Trigger(TCharEventManager*) = 0;
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
@@ -36,10 +36,10 @@ private:
 };
 struct TCharEvent_AINotifySound : public TCharEvent_TickEvent, public TCharEventPool<TCharEvent_AINotifySound>
 {
-	RTTI_DECLARE_NO_ID(TCharEvent_AINotifySound, TCharEvent_TickEvent) // FUNCTION: SHH 0x107284a0 ?GetTypeInfo@TCharEvent_AINotifySound@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x107284d0 ?IsTypeOf@TCharEvent_AINotifySound@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x10728550 ?GetParentTypeInfo@TCharEvent_AINotifySound@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10728580 ?GetTypeName@TCharEvent_AINotifySound@@UAEPBDXZ
-	virtual const char* XML_GetInstName() const { return "CharEvent_AINotifySound"; } // FUNCTION: SHH 0x107285a0 ?XML_GetInstName@TCharEvent_AINotifySound@@UBEPBDXZ
+	RTTI_DECLARE_NO_ID(TCharEvent_AINotifySound, TCharEvent_TickEvent) // FUNCTION: SHH 0x107284a0 ?GetTypeInfo@TCharEvent_AINotifySound@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x107284d0 ?IsTypeOf@TCharEvent_AINotifySound@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x10728550 ?GetParentTypeInfo@TCharEvent_AINotifySound@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10728580 ?GetTypeName@TCharEvent_AINotifySound@@UAEPBDXZ // FUNCTION: SHH360 0x826a0a28 // FUNCTION: SHH360 0x826a0a60 // FUNCTION: SHH360 0x826a0af0 // FUNCTION: SHH360 0x826a09d0
+	virtual const char* XML_GetInstName() const { return "CharEvent_AINotifySound"; } // FUNCTION: SHH 0x107285a0 ?XML_GetInstName@TCharEvent_AINotifySound@@UBEPBDXZ // FUNCTION: SHH360 0x826a09e0
 	static const char* XML_GetName();
-	TCharEvent_AINotifySound() : m_eStimType(0), m_fVolume(0.0f), m_fNextTriggerTime(0.0f), m_fInterval(0.0f) {} // FUNCTION: SHH 0x10728390
+	TCharEvent_AINotifySound() : m_eStimType(0), m_fVolume(0.0f), m_fNextTriggerTime(0.0f), m_fInterval(0.0f) {} // FUNCTION: SHH 0x10728390 // FUNCTION: SHH360 0x826a0930
 	virtual void Event_Trigger(TCharEventManager* pParent);
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	struct TXMLMoveCondition
@@ -63,7 +63,7 @@ private:
 struct TCharEvent_LoadSound : public TCharEventNode, public TCharEventPool<TCharEvent_LoadSound>
 {
 	RTTI_DECLARE_NO_ID(TCharEvent_LoadSound, TCharEventNode)
-	virtual const char* XML_GetInstName() const { return "CharEvent_LoadSound"; } // FUNCTION: SHH 0x1071e200
+	virtual const char* XML_GetInstName() const { return "CharEvent_LoadSound"; } // FUNCTION: SHH 0x1071e200 // FUNCTION: SHH360 0x82690658
 	static const char* XML_GetName();
 	TCharEvent_LoadSound() : m_pSound(0) {}
 	virtual void Init(TCharEventManager* pParent);
@@ -76,8 +76,8 @@ private: friend struct TCharEventManager; friend struct TI_C_D_D_Creator;
 
 struct TCharEvent_Sequence : public TCharEventNode, public TCharEventPool<TCharEvent_Sequence>
 {
-	RTTI_DECLARE_NO_ID(TCharEvent_Sequence, TCharEventNode) // FUNCTION: SHH 0x10725e00 ?GetTypeInfo@TCharEvent_Sequence@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10725e30 ?IsTypeOf@TCharEvent_Sequence@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x10725eb0 ?GetParentTypeInfo@TCharEvent_Sequence@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10725ee0 ?GetTypeName@TCharEvent_Sequence@@UAEPBDXZ
-	virtual const char* XML_GetInstName() const { return "CharEvent_Sequence"; } // FUNCTION: SHH 0x10725f00 ?XML_GetInstName@TCharEvent_Sequence@@UBEPBDXZ
+	RTTI_DECLARE_NO_ID(TCharEvent_Sequence, TCharEventNode) // FUNCTION: SHH 0x10725e00 ?GetTypeInfo@TCharEvent_Sequence@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10725e30 ?IsTypeOf@TCharEvent_Sequence@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x10725eb0 ?GetParentTypeInfo@TCharEvent_Sequence@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10725ee0 ?GetTypeName@TCharEvent_Sequence@@UAEPBDXZ // FUNCTION: SHH360 0x8269fd88 // FUNCTION: SHH360 0x8269fdc0 // FUNCTION: SHH360 0x8269fe50 // FUNCTION: SHH360 0x8269fd68
+	virtual const char* XML_GetInstName() const { return "CharEvent_Sequence"; } // FUNCTION: SHH 0x10725f00 ?XML_GetInstName@TCharEvent_Sequence@@UBEPBDXZ // FUNCTION: SHH360 0x8269fd78
 	static const char* XML_GetName();
 	TCharEvent_Sequence();
 	virtual ~TCharEvent_Sequence();
@@ -108,8 +108,8 @@ private:
 
 struct TCharEvent_Footstep : public TCharEvent_TickEvent, public TCharEventPool<TCharEvent_Footstep>
 {
-	RTTI_DECLARE_NO_ID(TCharEvent_Footstep, TCharEvent_TickEvent) // FUNCTION: SHH 0x10726140 ?GetTypeInfo@TCharEvent_Footstep@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10726170 ?IsTypeOf@TCharEvent_Footstep@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x107261f0 ?GetParentTypeInfo@TCharEvent_Footstep@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10726220 ?GetTypeName@TCharEvent_Footstep@@UAEPBDXZ
-	virtual const char* XML_GetInstName() const { return "CharEvent_Footstep"; } // FUNCTION: SHH 0x10726240 ?XML_GetInstName@TCharEvent_Footstep@@UBEPBDXZ
+	RTTI_DECLARE_NO_ID(TCharEvent_Footstep, TCharEvent_TickEvent) // FUNCTION: SHH 0x10726140 ?GetTypeInfo@TCharEvent_Footstep@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10726170 ?IsTypeOf@TCharEvent_Footstep@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x107261f0 ?GetParentTypeInfo@TCharEvent_Footstep@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10726220 ?GetTypeName@TCharEvent_Footstep@@UAEPBDXZ // FUNCTION: SHH360 0x8269d498 // FUNCTION: SHH360 0x8269d4d0 // FUNCTION: SHH360 0x8269d560 // FUNCTION: SHH360 0x8269c508
+	virtual const char* XML_GetInstName() const { return "CharEvent_Footstep"; } // FUNCTION: SHH 0x10726240 ?XML_GetInstName@TCharEvent_Footstep@@UBEPBDXZ // FUNCTION: SHH360 0x8269c518
 	static const char* XML_GetName();
 	TCharEvent_Footstep();
 	virtual void Event_Trigger(TCharEventManager* pParent);
@@ -127,10 +127,10 @@ private: friend struct TI_C_D_D_Creator;
 
 struct TCharEvent_TriggerFX : public TCharEvent_TickEvent, public TCharEventPool<TCharEvent_TriggerFX>
 {
-	RTTI_DECLARE_NO_ID(TCharEvent_TriggerFX, TCharEvent_TickEvent) // FUNCTION: SHH 0x10728bd0 ?GetTypeInfo@TCharEvent_TriggerFX@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10728c00 ?IsTypeOf@TCharEvent_TriggerFX@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x10728c80 ?GetParentTypeInfo@TCharEvent_TriggerFX@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10728cb0 ?GetTypeName@TCharEvent_TriggerFX@@UAEPBDXZ
-	virtual const char* XML_GetInstName() const { return "CharEvent_TriggerFX"; } // FUNCTION: SHH 0x10728cd0 ?XML_GetInstName@TCharEvent_TriggerFX@@UBEPBDXZ
+	RTTI_DECLARE_NO_ID(TCharEvent_TriggerFX, TCharEvent_TickEvent) // FUNCTION: SHH 0x10728bd0 ?GetTypeInfo@TCharEvent_TriggerFX@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10728c00 ?IsTypeOf@TCharEvent_TriggerFX@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x10728c80 ?GetParentTypeInfo@TCharEvent_TriggerFX@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10728cb0 ?GetTypeName@TCharEvent_TriggerFX@@UAEPBDXZ // FUNCTION: SHH360 0x8269d768 // FUNCTION: SHH360 0x8269d7a0 // FUNCTION: SHH360 0x8269d830 // FUNCTION: SHH360 0x8269c0b8
+	virtual const char* XML_GetInstName() const { return "CharEvent_TriggerFX"; } // FUNCTION: SHH 0x10728cd0 ?XML_GetInstName@TCharEvent_TriggerFX@@UBEPBDXZ // FUNCTION: SHH360 0x8269c0c8
 	static const char* XML_GetName();
-	TCharEvent_TriggerFX() : m_event(1) {} // FUNCTION: SHH 0x10728b10
+	TCharEvent_TriggerFX() : m_event(1) {} // FUNCTION: SHH 0x10728b10 // FUNCTION: SHH360 0x8269c048
 	virtual void Event_Trigger(TCharEventManager* pParent);
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	TString eventName;
@@ -141,8 +141,8 @@ private:
 
 struct TCharEvent_StopSound : public TCharEvent_TickEvent, public TCharEventPool<TCharEvent_StopSound>
 {
-	RTTI_DECLARE_NO_ID(TCharEvent_StopSound, TCharEvent_TickEvent) // FUNCTION: SHH 0x10728730 ?GetTypeInfo@TCharEvent_StopSound@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10728760 ?IsTypeOf@TCharEvent_StopSound@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x107287e0 ?GetParentTypeInfo@TCharEvent_StopSound@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10728810 ?GetTypeName@TCharEvent_StopSound@@UAEPBDXZ
-	virtual const char* XML_GetInstName() const { return "CharEvent_StopSound"; } // FUNCTION: SHH 0x10728830 ?XML_GetInstName@TCharEvent_StopSound@@UBEPBDXZ
+	RTTI_DECLARE_NO_ID(TCharEvent_StopSound, TCharEvent_TickEvent) // FUNCTION: SHH 0x10728730 ?GetTypeInfo@TCharEvent_StopSound@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10728760 ?IsTypeOf@TCharEvent_StopSound@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x107287e0 ?GetParentTypeInfo@TCharEvent_StopSound@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10728810 ?GetTypeName@TCharEvent_StopSound@@UAEPBDXZ // FUNCTION: SHH360 0x8269d300 // FUNCTION: SHH360 0x8269d338 // FUNCTION: SHH360 0x8269d3c8 // FUNCTION: SHH360 0x8269bef8
+	virtual const char* XML_GetInstName() const { return "CharEvent_StopSound"; } // FUNCTION: SHH 0x10728830 ?XML_GetInstName@TCharEvent_StopSound@@UBEPBDXZ // FUNCTION: SHH360 0x8269bf08
 	static const char* XML_GetName();
 	TCharEvent_StopSound();
 	virtual void Event_Trigger(TCharEventManager* pParent);
@@ -153,8 +153,8 @@ private:
 
 struct TCharEvent_StopFootstep : public TCharEvent_TickEvent, public TCharEventPool<TCharEvent_StopFootstep>
 {
-	RTTI_DECLARE_NO_ID(TCharEvent_StopFootstep, TCharEvent_TickEvent) // FUNCTION: SHH 0x10728970 ?GetTypeInfo@TCharEvent_StopFootstep@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x107289a0 ?IsTypeOf@TCharEvent_StopFootstep@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x10728a20 ?GetParentTypeInfo@TCharEvent_StopFootstep@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10728a50 ?GetTypeName@TCharEvent_StopFootstep@@UAEPBDXZ
-	virtual const char* XML_GetInstName() const { return "CharEvent_StopFootstep"; } // FUNCTION: SHH 0x10728a70 ?XML_GetInstName@TCharEvent_StopFootstep@@UBEPBDXZ
+	RTTI_DECLARE_NO_ID(TCharEvent_StopFootstep, TCharEvent_TickEvent) // FUNCTION: SHH 0x10728970 ?GetTypeInfo@TCharEvent_StopFootstep@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x107289a0 ?IsTypeOf@TCharEvent_StopFootstep@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x10728a20 ?GetParentTypeInfo@TCharEvent_StopFootstep@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10728a50 ?GetTypeName@TCharEvent_StopFootstep@@UAEPBDXZ // FUNCTION: SHH360 0x8269d5d0 // FUNCTION: SHH360 0x8269d608 // FUNCTION: SHH360 0x8269d698 // FUNCTION: SHH360 0x8269bfd8
+	virtual const char* XML_GetInstName() const { return "CharEvent_StopFootstep"; } // FUNCTION: SHH 0x10728a70 ?XML_GetInstName@TCharEvent_StopFootstep@@UBEPBDXZ // FUNCTION: SHH360 0x8269bfe8
 	static const char* XML_GetName();
 	TCharEvent_StopFootstep();
 	virtual void Event_Trigger(TCharEventManager* pParent);
@@ -165,8 +165,8 @@ private:
 
 struct TCharEvent_SetAnimSpeed : public TCharEvent_TickEvent, public TCharEventPool<TCharEvent_SetAnimSpeed>
 {
-	RTTI_DECLARE_NO_ID(TCharEvent_SetAnimSpeed, TCharEvent_TickEvent) // FUNCTION: SHH 0x10726600 ?GetTypeInfo@TCharEvent_SetAnimSpeed@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10726630 ?IsTypeOf@TCharEvent_SetAnimSpeed@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x107266b0 ?GetParentTypeInfo@TCharEvent_SetAnimSpeed@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x107266e0 ?GetTypeName@TCharEvent_SetAnimSpeed@@UAEPBDXZ
-	virtual const char* XML_GetInstName() const { return "CharEvent_SetAnimSpeed"; } // FUNCTION: SHH 0x10726700 ?XML_GetInstName@TCharEvent_SetAnimSpeed@@UBEPBDXZ
+	RTTI_DECLARE_NO_ID(TCharEvent_SetAnimSpeed, TCharEvent_TickEvent) // FUNCTION: SHH 0x10726600 ?GetTypeInfo@TCharEvent_SetAnimSpeed@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10726630 ?IsTypeOf@TCharEvent_SetAnimSpeed@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x107266b0 ?GetParentTypeInfo@TCharEvent_SetAnimSpeed@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x107266e0 ?GetTypeName@TCharEvent_SetAnimSpeed@@UAEPBDXZ // FUNCTION: SHH360 0x8269dd58 // FUNCTION: SHH360 0x8269dd90 // FUNCTION: SHH360 0x8269de20 // FUNCTION: SHH360 0x8269c828
+	virtual const char* XML_GetInstName() const { return "CharEvent_SetAnimSpeed"; } // FUNCTION: SHH 0x10726700 ?XML_GetInstName@TCharEvent_SetAnimSpeed@@UBEPBDXZ // FUNCTION: SHH360 0x8269c838
 	static const char* XML_GetName();
 	TCharEvent_SetAnimSpeed();
 	virtual void Event_Trigger(TCharEventManager* pParent);
@@ -177,10 +177,10 @@ private:
 
 struct TCharEvent_PlaySound : public TCharEvent_TickEvent, public TCharEventPool<TCharEvent_PlaySound>
 {
-	RTTI_DECLARE_NO_ID(TCharEvent_PlaySound, TCharEvent_TickEvent) // FUNCTION: SHH 0x107281f0 ?GetTypeInfo@TCharEvent_PlaySound@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10728220 ?IsTypeOf@TCharEvent_PlaySound@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x107282a0 ?GetParentTypeInfo@TCharEvent_PlaySound@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x107282d0 ?GetTypeName@TCharEvent_PlaySound@@UAEPBDXZ
-	virtual const char* XML_GetInstName() const { return "CharEvent_PlaySound"; } // FUNCTION: SHH 0x107282f0 ?XML_GetInstName@TCharEvent_PlaySound@@UBEPBDXZ
+	RTTI_DECLARE_NO_ID(TCharEvent_PlaySound, TCharEvent_TickEvent) // FUNCTION: SHH 0x107281f0 ?GetTypeInfo@TCharEvent_PlaySound@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10728220 ?IsTypeOf@TCharEvent_PlaySound@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x107282a0 ?GetParentTypeInfo@TCharEvent_PlaySound@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x107282d0 ?GetTypeName@TCharEvent_PlaySound@@UAEPBDXZ // FUNCTION: SHH360 0x8269d168 // FUNCTION: SHH360 0x8269d1a0 // FUNCTION: SHH360 0x8269d230 // FUNCTION: SHH360 0x8269be18
+	virtual const char* XML_GetInstName() const { return "CharEvent_PlaySound"; } // FUNCTION: SHH 0x107282f0 ?XML_GetInstName@TCharEvent_PlaySound@@UBEPBDXZ // FUNCTION: SHH360 0x8269be28
 	static const char* XML_GetName();
-	TCharEvent_PlaySound() : m_volume(100.0f), m_pitchVariation(0.0f), m_loopCount(1), m_range(1000.0f) {} // FUNCTION: SHH 0x10728100
+	TCharEvent_PlaySound() : m_volume(100.0f), m_pitchVariation(0.0f), m_loopCount(1), m_range(1000.0f) {} // FUNCTION: SHH 0x10728100 // FUNCTION: SHH360 0x8269bd90
 	virtual void Event_Trigger(TCharEventManager* pParent);
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 private: friend struct TI_C_D_D_Creator;
@@ -193,8 +193,8 @@ private: friend struct TI_C_D_D_Creator;
 
 struct TCharEvent_ItemCollision : public TCharEvent_TickEvent, public TCharEventPool<TCharEvent_ItemCollision>
 {
-	RTTI_DECLARE_NO_ID(TCharEvent_ItemCollision, TCharEvent_TickEvent) // FUNCTION: SHH 0x10726340 ?GetTypeInfo@TCharEvent_ItemCollision@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10726370 ?IsTypeOf@TCharEvent_ItemCollision@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x107263f0 ?GetParentTypeInfo@TCharEvent_ItemCollision@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10726420 ?GetTypeName@TCharEvent_ItemCollision@@UAEPBDXZ
-	virtual const char* XML_GetInstName() const { return "CharEvent_ItemCollision"; } // FUNCTION: SHH 0x10726440 ?XML_GetInstName@TCharEvent_ItemCollision@@UBEPBDXZ
+	RTTI_DECLARE_NO_ID(TCharEvent_ItemCollision, TCharEvent_TickEvent) // FUNCTION: SHH 0x10726340 ?GetTypeInfo@TCharEvent_ItemCollision@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10726370 ?IsTypeOf@TCharEvent_ItemCollision@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x107263f0 ?GetParentTypeInfo@TCharEvent_ItemCollision@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10726420 ?GetTypeName@TCharEvent_ItemCollision@@UAEPBDXZ // FUNCTION: SHH360 0x8269daa0 // FUNCTION: SHH360 0x8269dad8 // FUNCTION: SHH360 0x8269db68 // FUNCTION: SHH360 0x8269c670
+	virtual const char* XML_GetInstName() const { return "CharEvent_ItemCollision"; } // FUNCTION: SHH 0x10726440 ?XML_GetInstName@TCharEvent_ItemCollision@@UBEPBDXZ // FUNCTION: SHH360 0x8269c680
 	static const char* XML_GetName();
 	TCharEvent_ItemCollision();
 	virtual void Event_Trigger(TCharEventManager* pParent);
@@ -211,8 +211,8 @@ private:
 
 struct TCharEvent_ChangeVelocity : public TCharEvent_TickEvent, public TCharEventPool<TCharEvent_ChangeVelocity>
 {
-	RTTI_DECLARE_NO_ID(TCharEvent_ChangeVelocity, TCharEvent_TickEvent) // FUNCTION: SHH 0x107264a0 ?GetTypeInfo@TCharEvent_ChangeVelocity@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x107264d0 ?IsTypeOf@TCharEvent_ChangeVelocity@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x10726550 ?GetParentTypeInfo@TCharEvent_ChangeVelocity@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10726580 ?GetTypeName@TCharEvent_ChangeVelocity@@UAEPBDXZ
-	virtual const char* XML_GetInstName() const { return "CharEvent_ChangeVelocity"; } // FUNCTION: SHH 0x107265a0 ?XML_GetInstName@TCharEvent_ChangeVelocity@@UBEPBDXZ
+	RTTI_DECLARE_NO_ID(TCharEvent_ChangeVelocity, TCharEvent_TickEvent) // FUNCTION: SHH 0x107264a0 ?GetTypeInfo@TCharEvent_ChangeVelocity@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x107264d0 ?IsTypeOf@TCharEvent_ChangeVelocity@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x10726550 ?GetParentTypeInfo@TCharEvent_ChangeVelocity@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10726580 ?GetTypeName@TCharEvent_ChangeVelocity@@UAEPBDXZ // FUNCTION: SHH360 0x8269e6c8 // FUNCTION: SHH360 0x8269e700 // FUNCTION: SHH360 0x8269e790 // FUNCTION: SHH360 0x8269e660
+	virtual const char* XML_GetInstName() const { return "CharEvent_ChangeVelocity"; } // FUNCTION: SHH 0x107265a0 ?XML_GetInstName@TCharEvent_ChangeVelocity@@UBEPBDXZ // FUNCTION: SHH360 0x8269e670
 	static const char* XML_GetName();
 	TCharEvent_ChangeVelocity();
 	virtual void Event_Trigger(TCharEventManager* pParent);
@@ -226,8 +226,8 @@ private:
 
 struct TCharEvent_AICounterOffer : public TCharEvent_TickEvent, public TCharEventPool<TCharEvent_AICounterOffer>
 {
-	RTTI_DECLARE_NO_ID(TCharEvent_AICounterOffer, TCharEvent_TickEvent) // FUNCTION: SHH 0x10726760 ?GetTypeInfo@TCharEvent_AICounterOffer@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10726790 ?IsTypeOf@TCharEvent_AICounterOffer@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x10726810 ?GetParentTypeInfo@TCharEvent_AICounterOffer@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10726840 ?GetTypeName@TCharEvent_AICounterOffer@@UAEPBDXZ
-	virtual const char* XML_GetInstName() const { return "CharEvent_AICounterOffer"; } // FUNCTION: SHH 0x10726860 ?XML_GetInstName@TCharEvent_AICounterOffer@@UBEPBDXZ
+	RTTI_DECLARE_NO_ID(TCharEvent_AICounterOffer, TCharEvent_TickEvent) // FUNCTION: SHH 0x10726760 ?GetTypeInfo@TCharEvent_AICounterOffer@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10726790 ?IsTypeOf@TCharEvent_AICounterOffer@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x10726810 ?GetParentTypeInfo@TCharEvent_AICounterOffer@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10726840 ?GetTypeName@TCharEvent_AICounterOffer@@UAEPBDXZ // FUNCTION: SHH360 0x8269de90 // FUNCTION: SHH360 0x8269dec8 // FUNCTION: SHH360 0x8269df58 // FUNCTION: SHH360 0x8269c8d8
+	virtual const char* XML_GetInstName() const { return "CharEvent_AICounterOffer"; } // FUNCTION: SHH 0x10726860 ?XML_GetInstName@TCharEvent_AICounterOffer@@UBEPBDXZ // FUNCTION: SHH360 0x8269c8e8
 	static const char* XML_GetName();
 	TCharEvent_AICounterOffer();
 	virtual void Event_Trigger(TCharEventManager* pParent);
@@ -239,8 +239,8 @@ private:
 
 struct TCharEvent_ExecuteScript : public TCharEvent_TickEvent, public TCharEventPool<TCharEvent_ExecuteScript>
 {
-	RTTI_DECLARE_NO_ID(TCharEvent_ExecuteScript, TCharEvent_TickEvent) // FUNCTION: SHH 0x10728d90 ?GetTypeInfo@TCharEvent_ExecuteScript@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10728dc0 ?IsTypeOf@TCharEvent_ExecuteScript@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x10728e40 ?GetParentTypeInfo@TCharEvent_ExecuteScript@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10728e70 ?GetTypeName@TCharEvent_ExecuteScript@@UAEPBDXZ
-	virtual const char* XML_GetInstName() const { return "CharEvent_ExecuteScript"; } // FUNCTION: SHH 0x10728e90 ?XML_GetInstName@TCharEvent_ExecuteScript@@UBEPBDXZ
+	RTTI_DECLARE_NO_ID(TCharEvent_ExecuteScript, TCharEvent_TickEvent) // FUNCTION: SHH 0x10728d90 ?GetTypeInfo@TCharEvent_ExecuteScript@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10728dc0 ?IsTypeOf@TCharEvent_ExecuteScript@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x10728e40 ?GetParentTypeInfo@TCharEvent_ExecuteScript@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10728e70 ?GetTypeName@TCharEvent_ExecuteScript@@UAEPBDXZ // FUNCTION: SHH360 0x8269d908 // FUNCTION: SHH360 0x8269d940 // FUNCTION: SHH360 0x8269d9d0 // FUNCTION: SHH360 0x8269c190
+	virtual const char* XML_GetInstName() const { return "CharEvent_ExecuteScript"; } // FUNCTION: SHH 0x10728e90 ?XML_GetInstName@TCharEvent_ExecuteScript@@UBEPBDXZ // FUNCTION: SHH360 0x8269c1a0
 	static const char* XML_GetName();
 	TCharEvent_ExecuteScript() {} // STUB: members not initialised yet; the constructor emits the vtable here
 	virtual void Event_Trigger(TCharEventManager* pParent);
@@ -252,8 +252,8 @@ private:
 
 struct TCharEvent_ChangeHealth : public TCharEvent_TickEvent, public TCharEventPool<TCharEvent_ChangeHealth>
 {
-	RTTI_DECLARE_NO_ID(TCharEvent_ChangeHealth, TCharEvent_TickEvent) // FUNCTION: SHH 0x10728f30 ?GetTypeInfo@TCharEvent_ChangeHealth@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10728f60 ?IsTypeOf@TCharEvent_ChangeHealth@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x10728fe0 ?GetParentTypeInfo@TCharEvent_ChangeHealth@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10729010 ?GetTypeName@TCharEvent_ChangeHealth@@UAEPBDXZ
-	virtual const char* XML_GetInstName() const { return "CharEvent_ChangeHealth"; } // FUNCTION: SHH 0x10729030 ?XML_GetInstName@TCharEvent_ChangeHealth@@UBEPBDXZ
+	RTTI_DECLARE_NO_ID(TCharEvent_ChangeHealth, TCharEvent_TickEvent) // FUNCTION: SHH 0x10728f30 ?GetTypeInfo@TCharEvent_ChangeHealth@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10728f60 ?IsTypeOf@TCharEvent_ChangeHealth@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH 0x10728fe0 ?GetParentTypeInfo@TCharEvent_ChangeHealth@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH 0x10729010 ?GetTypeName@TCharEvent_ChangeHealth@@UAEPBDXZ // FUNCTION: SHH360 0x8269dbd8 // FUNCTION: SHH360 0x8269dc10 // FUNCTION: SHH360 0x8269dca0 // FUNCTION: SHH360 0x8269c258
+	virtual const char* XML_GetInstName() const { return "CharEvent_ChangeHealth"; } // FUNCTION: SHH 0x10729030 ?XML_GetInstName@TCharEvent_ChangeHealth@@UBEPBDXZ // FUNCTION: SHH360 0x8269c268
 	static const char* XML_GetName();
 	TCharEvent_ChangeHealth() : m_delta(0.0f) {}
 	virtual void Event_Trigger(TCharEventManager* pParent);
@@ -265,9 +265,9 @@ private:
 struct TCharEvent_LoadFX : public TCharEventNode, public TCharEventPool<TCharEvent_LoadFX>
 {
 	RTTI_DECLARE_NO_ID(TCharEvent_LoadFX, TCharEventNode)
-	virtual const char* XML_GetInstName() const { return "CharEvent_LoadFX"; } // FUNCTION: SHH 0x1071e4e0
+	virtual const char* XML_GetInstName() const { return "CharEvent_LoadFX"; } // FUNCTION: SHH 0x1071e4e0 // FUNCTION: SHH360 0x82692898
 	static const char* XML_GetName();
-	TCharEvent_LoadFX() : m_offset(0.0f, 0.0f, 0.0f), m_rotation(0.0f, 0.0f, 0.0f) {} // FUNCTION: SHH 0x1071e2a0
+	TCharEvent_LoadFX() : m_offset(0.0f, 0.0f, 0.0f), m_rotation(0.0f, 0.0f, 0.0f) {} // FUNCTION: SHH 0x1071e2a0 // FUNCTION: SHH360 0x82692800
 	virtual void PreCache();
 	virtual void Init(TCharEventManager* pParent);
 	virtual void InitInLevel(TCharEventManager* pParent);

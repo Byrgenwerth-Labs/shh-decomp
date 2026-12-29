@@ -277,7 +277,7 @@ public:
 
 
 
-inline TRndFrameBuffer::TRndFrameBuffer(TRndTexture* pTexture, const bool bUseBoundDepth) // FUNCTION: SHH 0x11076410
+inline TRndFrameBuffer::TRndFrameBuffer(TRndTexture* pTexture, const bool bUseBoundDepth) // FUNCTION: SHH 0x11076410 // STUB: SHH360 0x8288a2a8
 {
 	Clear();
 	SetRenderTarget(0, pTexture, 0, RND_CUBEFACE_FIRST, bUseBoundDepth);
@@ -322,7 +322,7 @@ struct TRndXBoxCopyStates
 	unsigned int m_prevFrameBufferFlags;
 	TRndXBoxCopyStates();
 };
-inline TRndXBoxCopyStates::TRndXBoxCopyStates() // FUNCTION: SHH 0x11160dc0
+inline TRndXBoxCopyStates::TRndXBoxCopyStates() // FUNCTION: SHH 0x11160dc0 // STUB: SHH360 0x829800b0
 	: m_pVtxDecl(0), m_pVShader(0), m_pPShader(0), m_prevFrameBufferFlags(0)
 {
 	m_stateName[0] = RND_SMP_ADDRESSU;

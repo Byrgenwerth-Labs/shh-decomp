@@ -15,7 +15,7 @@ void ApplyRotationAnglesToMatrix(TMatrix4x4& applyTo, const TVector& vAngle);
 
 
 
-TTransform::TTransform() // FUNCTION: SHH 0x10c8dfa0
+TTransform::TTransform() // FUNCTION: SHH 0x10c8dfa0 // STUB: SHH360 0x827c32e0
 {
 	m_eAppliedFlags = appliedNone;
 
@@ -26,12 +26,12 @@ TTransform::TTransform() // FUNCTION: SHH 0x10c8dfa0
 
 
 
-TTransform::TTransform(const TTransform& tt) // FUNCTION: SHH 0x10c8e0f0
+TTransform::TTransform(const TTransform& tt) // FUNCTION: SHH 0x10c8e0f0 // FUNCTION: SHH360 0x827c3358
 {
 	Set(tt);
 }
 
-TTransform::TTransform(const TMatrix4x4& in) // FUNCTION: SHH 0x10c8fd60
+TTransform::TTransform(const TMatrix4x4& in) // FUNCTION: SHH 0x10c8fd60 // STUB: SHH360 0x827c4730
 {
 	m_eAppliedFlags = appliedNone;
 
@@ -44,11 +44,11 @@ TTransform::TTransform(const TMatrix4x4& in) // FUNCTION: SHH 0x10c8fd60
 
 
 
-TTransform::~TTransform() // FUNCTION: SHH 0x10c8d300
+TTransform::~TTransform() // FUNCTION: SHH 0x10c8d300 // FUNCTION: SHH360 0x827c2a38
 {
 }
 
-void TTransform::Identity() // FUNCTION: SHH 0x10c8d310
+void TTransform::Identity() // FUNCTION: SHH 0x10c8d310 // FUNCTION: SHH360 0x827c2a40
 {
 	m_tm.Identity();
 	m_tmInverse.Identity();
@@ -56,7 +56,7 @@ void TTransform::Identity() // FUNCTION: SHH 0x10c8d310
 	m_eDirtyFlags = dirtyAllFull;
 }
 
-void TTransform::ResetMatrix() // FUNCTION: SHH 0x10c8fed0
+void TTransform::ResetMatrix() // FUNCTION: SHH 0x10c8fed0 // FUNCTION: SHH360 0x827c47d0
 {
 	TVector translation = GetTranslation();
 	Identity();
@@ -64,7 +64,7 @@ void TTransform::ResetMatrix() // FUNCTION: SHH 0x10c8fed0
 }
 
 
-void TTransform::Set(const TTransform& tt) // FUNCTION: SHH 0x10c8d400
+void TTransform::Set(const TTransform& tt) // FUNCTION: SHH 0x10c8d400 // FUNCTION: SHH360 0x827c2af0
 {
 	m_tm = tt.m_tm;
 	m_tmInverse = tt.m_tmInverse;
@@ -78,7 +78,7 @@ void TTransform::Set(const TTransform& tt) // FUNCTION: SHH 0x10c8d400
 	m_eAppliedFlags = tt.m_eAppliedFlags;
 }
 
-void TTransform::ResetLocalRotation() // FUNCTION: SHH 0x10c8d4d0
+void TTransform::ResetLocalRotation() // FUNCTION: SHH 0x10c8d4d0 // FUNCTION: SHH360 0x827c2bc8
 {
 	m_vRotation.Zero();
 
@@ -86,7 +86,7 @@ void TTransform::ResetLocalRotation() // FUNCTION: SHH 0x10c8d4d0
 	m_eDirtyFlags = dirtyAllFull;
 }
 
-void TTransform::SetLocalRotation(const TVector& vRotation) // FUNCTION: SHH 0x10c8d510
+void TTransform::SetLocalRotation(const TVector& vRotation) // FUNCTION: SHH 0x10c8d510 // STUB: SHH360 0x827c2bf8
 {
 	m_vRotation = vRotation;
 
@@ -94,7 +94,7 @@ void TTransform::SetLocalRotation(const TVector& vRotation) // FUNCTION: SHH 0x1
 	m_eDirtyFlags = dirtyAllFull;
 }
 
-void TTransform::ApplyLocalRotation(const TVector& vRotation) // FUNCTION: SHH 0x10c8d550
+void TTransform::ApplyLocalRotation(const TVector& vRotation) // FUNCTION: SHH 0x10c8d550 // FUNCTION: SHH360 0x827c2c28
 {
 	m_vRotation.x = vRotation.x + m_vRotation.x;
 	m_vRotation.y = vRotation.y + m_vRotation.y;
@@ -106,12 +106,12 @@ void TTransform::ApplyLocalRotation(const TVector& vRotation) // FUNCTION: SHH 0
 
 
 
-TVector TTransform::GetLocalRotation() // FUNCTION: SHH 0x10c8e110
+TVector TTransform::GetLocalRotation() // FUNCTION: SHH 0x10c8e110 // FUNCTION: SHH360 0x827c3360
 {
 	return m_vRotation;
 }
 
-void TTransform::ResetLocalScale() // FUNCTION: SHH 0x10c8d5f0
+void TTransform::ResetLocalScale() // FUNCTION: SHH 0x10c8d5f0 // FUNCTION: SHH360 0x827c2c70
 {
 	m_vScale.Set(1.0f, 1.0f, 1.0f);
 
@@ -119,7 +119,7 @@ void TTransform::ResetLocalScale() // FUNCTION: SHH 0x10c8d5f0
 	m_eDirtyFlags = dirtyAllFull;
 }
 
-void TTransform::SetLocalScale(const TVector& vScale) // FUNCTION: SHH 0x10c8d630
+void TTransform::SetLocalScale(const TVector& vScale) // FUNCTION: SHH 0x10c8d630 // STUB: SHH360 0x827c2ca0
 {
 	m_vScale = vScale;
 
@@ -127,7 +127,7 @@ void TTransform::SetLocalScale(const TVector& vScale) // FUNCTION: SHH 0x10c8d63
 	m_eDirtyFlags = dirtyAllFull;
 }
 
-void TTransform::ApplyLocalScale(const TVector& vScale) // FUNCTION: SHH 0x10c8d670
+void TTransform::ApplyLocalScale(const TVector& vScale) // FUNCTION: SHH 0x10c8d670 // FUNCTION: SHH360 0x827c2cd0
 {
 	m_vScale.x = MMax(MIN_TRANSFORM_SCALE, m_vScale.x * vScale.x);
 	m_vScale.y = MMax(MIN_TRANSFORM_SCALE, m_vScale.y * vScale.y);
@@ -137,12 +137,12 @@ void TTransform::ApplyLocalScale(const TVector& vScale) // FUNCTION: SHH 0x10c8d
 	m_eDirtyFlags = dirtyAllFull;
 }
 
-TVector TTransform::GetLocalScale() // FUNCTION: SHH 0x10c8e140
+TVector TTransform::GetLocalScale() // FUNCTION: SHH 0x10c8e140 // FUNCTION: SHH360 0x827c3380
 {
 	return m_vScale;
 }
 
-void TTransform::SetMatrix(const TMatrix4x4& in) // FUNCTION: SHH 0x10c8d760
+void TTransform::SetMatrix(const TMatrix4x4& in) // FUNCTION: SHH 0x10c8d760 // FUNCTION: SHH360 0x827c2d48
 {
 	m_tm = in;
 
@@ -150,7 +150,7 @@ void TTransform::SetMatrix(const TMatrix4x4& in) // FUNCTION: SHH 0x10c8d760
 	m_eDirtyFlags = dirtyAll;
 }
 
-void TTransform::ApplyMatrix(const TMatrix4x4& in) // FUNCTION: SHH 0x10c8e170
+void TTransform::ApplyMatrix(const TMatrix4x4& in) // FUNCTION: SHH 0x10c8e170 // FUNCTION: SHH360 0x827c33a0
 {
 	m_tm *= in;
 
@@ -174,7 +174,7 @@ void TTransform::ApplyMatrix(const TMatrix4x4& in) // FUNCTION: SHH 0x10c8e170
 
 
 
-void TTransform::ApplyRotation(const TVector& vAxis, float fAlpha) // FUNCTION: SHH 0x10c8e380
+void TTransform::ApplyRotation(const TVector& vAxis, float fAlpha) // FUNCTION: SHH 0x10c8e380 // FUNCTION: SHH360 0x827c34a0
 {
 	TMatrix4x4 rotation(true);
 	ApplyRotationToMatrix(rotation, vAxis, fAlpha);
@@ -185,7 +185,7 @@ void TTransform::ApplyRotation(const TVector& vAxis, float fAlpha) // FUNCTION: 
 
 
 
-void TTransform::ApplyScale(const TVector& vScale) // FUNCTION: SHH 0x10c8e460
+void TTransform::ApplyScale(const TVector& vScale) // FUNCTION: SHH 0x10c8e460 // FUNCTION: SHH360 0x827c3540
 {
 	TMatrix4x4 scale(true);
 	scale.InsertScale(vScale);
@@ -196,7 +196,7 @@ void TTransform::ApplyScale(const TVector& vScale) // FUNCTION: SHH 0x10c8e460
 
 
 
-void TTransform::ApplyTranslation(const TVector& vOffset) // FUNCTION: SHH 0x10c8e570
+void TTransform::ApplyTranslation(const TVector& vOffset) // FUNCTION: SHH 0x10c8e570 // FUNCTION: SHH360 0x827c35e0
 {
 	TMatrix4x4 translation(true);
 	translation.rl.Set(vOffset.x, vOffset.y, vOffset.z, 1.0f);
@@ -209,12 +209,12 @@ void TTransform::ApplyTranslation(const TVector& vOffset) // FUNCTION: SHH 0x10c
 
 
 
-void TTransform::ApplyRotateParallelToPlane(const TPlane& tpOrig, const TPlane& tpNew) // FUNCTION: SHH 0x10c91670
+void TTransform::ApplyRotateParallelToPlane(const TPlane& tpOrig, const TPlane& tpNew) // FUNCTION: SHH 0x10c91670 // FUNCTION: SHH360 0x827c5390
 {
 	ApplyRotateParallelToPlane(TVector(tpOrig.n), TVector(tpNew.n));
 }
 
-void TTransform::ApplyRotateParallelToPlane(const TVector& vOrig, const TVector& vNew) // FUNCTION: SHH 0x10c908e0
+void TTransform::ApplyRotateParallelToPlane(const TVector& vOrig, const TVector& vNew) // FUNCTION: SHH 0x10c908e0 // STUB: SHH360 0x827c4df8
 {
 	if (!vOrig.Compare(vNew, 0.00005f))
 	{
@@ -255,7 +255,7 @@ void TTransform::ApplyRotateParallelToPlane(const TVector& vOrig, const TVector&
 
 
 
-void TTransform::ApplyRotateNormal(const TVector& vOrig, const TVector& vNew) // FUNCTION: SHH 0x10c90000
+void TTransform::ApplyRotateNormal(const TVector& vOrig, const TVector& vNew) // FUNCTION: SHH 0x10c90000 // STUB: SHH360 0x827c4810
 {
 	if (!vOrig.Compare(vNew, 0.00005f))
 	{
@@ -275,19 +275,19 @@ void TTransform::ApplyRotateNormal(const TVector& vOrig, const TVector& vNew) //
 
 
 
-TVector TTransform::GetTranslation() // FUNCTION: SHH 0x10c8e650
+TVector TTransform::GetTranslation() // FUNCTION: SHH 0x10c8e650 // FUNCTION: SHH360 0x827c3688
 {
 	return TVector(m_tm.rl.x, m_tm.rl.y, m_tm.rl.z);
 }
 
-TVector TTransform::GetInverseTranslation() // FUNCTION: SHH 0x10c8e670
+TVector TTransform::GetInverseTranslation() // FUNCTION: SHH 0x10c8e670 // FUNCTION: SHH360 0x827c36a8
 {
 	const TMatrix4x4& inverse = GetInversePrim();
 	return TVector(inverse.rl.x, inverse.rl.y, inverse.rl.z);
 }
 
 
-TMatrix4x4& TTransform::GetInversePrim() // FUNCTION: SHH 0x10c8d790
+TMatrix4x4& TTransform::GetInversePrim() // FUNCTION: SHH 0x10c8d790 // FUNCTION: SHH360 0x827c2d80
 {
 	if (m_eDirtyFlags & dirtyInverse)
 	{
@@ -300,17 +300,17 @@ TMatrix4x4& TTransform::GetInversePrim() // FUNCTION: SHH 0x10c8d790
 	return m_tmInverse;
 }
 
-TMatrix4x4 TTransform::GetInverse() // FUNCTION: SHH 0x10c8e6c0
+TMatrix4x4 TTransform::GetInverse() // FUNCTION: SHH 0x10c8e6c0 // FUNCTION: SHH360 0x827c36f8
 {
 	return GetInversePrim();
 }
 
-void TTransform::GetInverse(TMatrix4x4& out) // FUNCTION: SHH 0x10c8d7d0
+void TTransform::GetInverse(TMatrix4x4& out) // FUNCTION: SHH 0x10c8d7d0 // FUNCTION: SHH360 0x827c2df8
 {
 	out = GetInversePrim();
 }
 
-TMatrix4x4& TTransform::GetFullInversePrim() // FUNCTION: SHH 0x10c90420
+TMatrix4x4& TTransform::GetFullInversePrim() // FUNCTION: SHH 0x10c90420 // FUNCTION: SHH360 0x827c4a38
 {
 	if (m_eDirtyFlags & dirtyFullInverse)
 	{
@@ -323,27 +323,27 @@ TMatrix4x4& TTransform::GetFullInversePrim() // FUNCTION: SHH 0x10c90420
 	return m_tmFullInverse;
 }
 
-TMatrix4x4 TTransform::GetFullInverseMatrix() // FUNCTION: SHH 0x10c90470
+TMatrix4x4 TTransform::GetFullInverseMatrix() // FUNCTION: SHH 0x10c90470 // FUNCTION: SHH360 0x827c4ab0
 {
 	return GetFullInversePrim();
 }
 
-void TTransform::GetFullInverseMatrix(TMatrix4x4& out) // FUNCTION: SHH 0x10c904d0
+void TTransform::GetFullInverseMatrix(TMatrix4x4& out) // FUNCTION: SHH 0x10c904d0 // FUNCTION: SHH360 0x827c4b30
 {
 	out = GetFullInversePrim();
 }
 
-TMatrix4x4 TTransform::GetMatrix() // FUNCTION: SHH 0x10c8e710
+TMatrix4x4 TTransform::GetMatrix() // FUNCTION: SHH 0x10c8e710 // FUNCTION: SHH360 0x827c3778
 {
 	return m_tm;
 }
 
-void TTransform::GetMatrix(TMatrix4x4& out) // FUNCTION: SHH 0x10c8d820
+void TTransform::GetMatrix(TMatrix4x4& out) // FUNCTION: SHH 0x10c8d820 // FUNCTION: SHH360 0x827c2e48
 {
 	out = m_tm;
 }
 
-TMatrix4x4& TTransform::GetFullPrim() // FUNCTION: SHH 0x10c8e730
+TMatrix4x4& TTransform::GetFullPrim() // FUNCTION: SHH 0x10c8e730 // FUNCTION: SHH360 0x827c37e0
 {
 	if (m_eDirtyFlags & dirtyFull)
 	{
@@ -359,37 +359,37 @@ TMatrix4x4& TTransform::GetFullPrim() // FUNCTION: SHH 0x10c8e730
 }
 
 
-TMatrix4x4 TTransform::GetFullMatrix() // FUNCTION: SHH 0x10c8e890
+TMatrix4x4 TTransform::GetFullMatrix() // FUNCTION: SHH 0x10c8e890 // FUNCTION: SHH360 0x827c38c8
 {
 	return GetFullPrim();
 }
 
-void TTransform::GetFullMatrix(TMatrix4x4& out) // FUNCTION: SHH 0x10c8e8b0
+void TTransform::GetFullMatrix(TMatrix4x4& out) // FUNCTION: SHH 0x10c8e8b0 // FUNCTION: SHH360 0x827c3948
 {
 	out = GetFullPrim();
 }
 
-void TTransform::Transform(TVector* pvDst, const TVector* pvSrc, int nCount) // FUNCTION: SHH 0x10c8e8d0
+void TTransform::Transform(TVector* pvDst, const TVector* pvSrc, int nCount) // FUNCTION: SHH 0x10c8e8d0 // FUNCTION: SHH360 0x827c3998
 {
 	const TMatrix4& temp = GetFullPrim();
 	Matrix4Transform(pvDst, &temp, pvSrc, nCount, sizeof(TVector));
 }
 
-void TTransform::Transform(TVector& vDst, const TVector& vSrc) // FUNCTION: SHH 0x10c8e9b0
+void TTransform::Transform(TVector& vDst, const TVector& vSrc) // FUNCTION: SHH 0x10c8e9b0 // STUB: SHH360 0x827c3a38
 {
 	const TMatrix4 matrix(GetFullPrim());
 	Matrix4Transform(&vDst, &matrix, &vSrc);
 }
 
 
-TVector TTransform::Transform(const TVector& vSrc) // FUNCTION: SHH 0x10c8ea90
+TVector TTransform::Transform(const TVector& vSrc) // FUNCTION: SHH 0x10c8ea90 // FUNCTION: SHH360 0x827c3ae8
 {
 	TVector vDst;
 	Transform(vDst, vSrc);
 	return vDst;
 }
 
-int TTransform::Mapping_GetMajorAxis(const TVector& vNormal) // FUNCTION: SHH 0x10c8eb70
+int TTransform::Mapping_GetMajorAxis(const TVector& vNormal) // FUNCTION: SHH 0x10c8eb70 // FUNCTION: SHH360 0x827c3b20
 {
 	TVector vAbs = vNormal.Abs();
 
@@ -407,12 +407,12 @@ int TTransform::Mapping_GetMajorAxis(const TVector& vNormal) // FUNCTION: SHH 0x
 
 
 
-TPlane TTransform::Transform(const TPlane& tp) // FUNCTION: SHH 0x10c916f0
+TPlane TTransform::Transform(const TPlane& tp) // FUNCTION: SHH 0x10c916f0 // FUNCTION: SHH360 0x827c53f0
 {
 	return TransformPrim(tp, false);
 }
 
-TPlane TTransform::TransformPrim(const TPlane& tp, bool bInverse) // FUNCTION: SHH 0x10c90da0
+TPlane TTransform::TransformPrim(const TPlane& tp, bool bInverse) // FUNCTION: SHH 0x10c90da0 // FUNCTION: SHH360 0x827c50b8
 {
 	TPlane tpReturn;
 	TVector v1(tp.n);
@@ -491,20 +491,20 @@ TPlane TTransform::TransformPrim(const TPlane& tp, bool bInverse) // FUNCTION: S
 
 
 
-void TTransform::InverseTransform(TVector* pvDst, const TVector* pvSrc, int nCount) // FUNCTION: SHH 0x10c90530
+void TTransform::InverseTransform(TVector* pvDst, const TVector* pvSrc, int nCount) // FUNCTION: SHH 0x10c90530 // FUNCTION: SHH360 0x827c4b80
 {
 	const TMatrix4 matrix(GetFullInversePrim());
 	Matrix4Transform(pvDst, &matrix, pvSrc, nCount, sizeof(TVector));
 }
 
-void TTransform::InverseTransform(TVector& vDst, const TVector& vSrc) // FUNCTION: SHH 0x10c90670
+void TTransform::InverseTransform(TVector& vDst, const TVector& vSrc) // FUNCTION: SHH 0x10c90670 // FUNCTION: SHH360 0x827c4c20
 {
 	const TMatrix4& temp = GetFullInversePrim();
 	Matrix4Transform(&vDst, &temp, &vSrc);
 }
 
 
-TVector TTransform::InverseTransform(const TVector& vSrc) // FUNCTION: SHH 0x10c907b0
+TVector TTransform::InverseTransform(const TVector& vSrc) // FUNCTION: SHH 0x10c907b0 // FUNCTION: SHH360 0x827c4cd0
 {
 	TVector vDst;
 
@@ -513,7 +513,7 @@ TVector TTransform::InverseTransform(const TVector& vSrc) // FUNCTION: SHH 0x10c
 	return vDst;
 }
 
-TPlane TTransform::InverseTransform(const TPlane& tp) // FUNCTION: SHH 0x10c91650
+TPlane TTransform::InverseTransform(const TPlane& tp) // FUNCTION: SHH 0x10c91650 // FUNCTION: SHH360 0x827c5358
 {
 	return TransformPrim(tp, true);
 }
@@ -532,7 +532,7 @@ TPlane TTransform::InverseTransform(const TPlane& tp) // FUNCTION: SHH 0x10c9165
 
 
 
-TArchive& operator<<(TArchive& aArchive, TTransform& tt) // FUNCTION: SHH 0x10c8d840
+TArchive& operator<<(TArchive& aArchive, TTransform& tt) // FUNCTION: SHH 0x10c8d840 // FUNCTION: SHH360 0x827c2e70
 {
 	aArchive << tt.m_tm;
 
@@ -564,7 +564,7 @@ TArchive& operator<<(TArchive& aArchive, TTransform& tt) // FUNCTION: SHH 0x10c8
 }
 
 
-TRotation& TRotation::operator*=(const TRotation& other) // FUNCTION: SHH 0x10c8efb0
+TRotation& TRotation::operator*=(const TRotation& other) // FUNCTION: SHH 0x10c8efb0 // STUB: SHH360 0x827c3ed8
 {
 	TQuat q = ToQuat();
 	q = q * other.ToQuat();
@@ -573,7 +573,7 @@ TRotation& TRotation::operator*=(const TRotation& other) // FUNCTION: SHH 0x10c8
 }
 
 
-TRotation& TRotation::operator+=(const TRotation& other) // FUNCTION: SHH 0x10c8f120
+TRotation& TRotation::operator+=(const TRotation& other) // FUNCTION: SHH 0x10c8f120 // FUNCTION: SHH360 0x827c3fe0
 {
 	TVector vThis = axis.Normal();
 	vThis *= angle * DEGREES_TO_RADIANS;
@@ -589,7 +589,7 @@ TRotation& TRotation::operator+=(const TRotation& other) // FUNCTION: SHH 0x10c8
 }
 
 
-TRotation TRotation::operator*(const TRotation& other) const // FUNCTION: SHH 0x10c8f4c0
+TRotation TRotation::operator*(const TRotation& other) const // FUNCTION: SHH 0x10c8f4c0 // STUB: SHH360 0x827c4100
 {
 	TQuat q = ToQuat(); // R36: Retail converts this rotation once more before composing it.
 	return TRotation(ToQuat() * other.ToQuat());
@@ -601,14 +601,14 @@ TRotation TRotation::operator*(const TRotation& other) const // FUNCTION: SHH 0x
 
 
 
-void TRotation::Post(TMatrix3& matrix) const // FUNCTION: SHH 0x10c8f670
+void TRotation::Post(TMatrix3& matrix) const // FUNCTION: SHH 0x10c8f670 // STUB: SHH360 0x827c4210
 {
 	matrix *= ToMatrix();
 }
 
 
 
-void TRotation::Post(TMatrix4& matrix) const // FUNCTION: SHH 0x10c8f710
+void TRotation::Post(TMatrix4& matrix) const // FUNCTION: SHH 0x10c8f710 // STUB: SHH360 0x827c4288
 {
 	*matrix.Get_Matrix3() *= ToMatrix();
 }
@@ -620,7 +620,7 @@ void TRotation::Post(TMatrix4& matrix) const // FUNCTION: SHH 0x10c8f710
 
 
 
-TQuat TRotation::ToQuat() const // FUNCTION: SHH 0x10c8d920
+TQuat TRotation::ToQuat() const // FUNCTION: SHH 0x10c8d920 // FUNCTION: SHH360 0x827c2f48
 {
 	TAxisAngle aa; aa.SetAxis(axis); aa.SetAngle(angle * DEGREES_TO_RADIANS);
 	return MQuatFromAxisAng(aa);
@@ -631,7 +631,7 @@ TQuat TRotation::ToQuat() const // FUNCTION: SHH 0x10c8d920
 
 
 
-TMatrix3 TRotation::ToMatrix() const // FUNCTION: SHH 0x10c8d9a0
+TMatrix3 TRotation::ToMatrix() const // FUNCTION: SHH 0x10c8d9a0 // FUNCTION: SHH360 0x827c2fb0
 {
 	return MMatrix3FromQuat(ToQuat());
 }
@@ -639,20 +639,20 @@ TMatrix3 TRotation::ToMatrix() const // FUNCTION: SHH 0x10c8d9a0
 // FUNCTION: SHH 0x10c8cd30 ?Get_Matrix3@TMatrix4@@QAEPAUTMatrix3@@XZ
 // FUNCTION: SHH 0x10c8cd50 ??0TMatrix4x4@@QAE@XZ
 // FUNCTION: SHH 0x10c8dac0 ??0TMatrix4x4@@QAE@_N@Z
-// FUNCTION: SHH 0x10c8d260 ?GetAppliedFlags@TTransform@@QBEIXZ
+// FUNCTION: SHH 0x10c8d260 ?GetAppliedFlags@TTransform@@QBEIXZ // FUNCTION: SHH360 0x827c29b0
 
-inline TVector TVector::Abs() const // FUNCTION: SHH 0x10c8da30
+inline TVector TVector::Abs() const // FUNCTION: SHH 0x10c8da30 // FUNCTION: SHH360 0x827c3028
 {
 	return TVector(x < 0.0f ? -x : x, y < 0.0f ? -y : y, z < 0.0f ? -z : z);
 }
 
-bool TVector4::Compare(const TVector4& v, float fEpsilon) const // FUNCTION: SHH 0x10c8cba0
+bool TVector4::Compare(const TVector4& v, float fEpsilon) const // FUNCTION: SHH 0x10c8cba0 // FUNCTION: SHH360 0x827c2470
 {
 	return MathIsEqual(x, v.x, fEpsilon) && MathIsEqual(y, v.y, fEpsilon) &&
 		MathIsEqual(z, v.z, fEpsilon) && MathIsEqual(w, v.w, fEpsilon);
 }
 
-TArchive& operator<<(TArchive& archive, TVector4& vector) // FUNCTION: SHH 0x10c8cce0
+TArchive& operator<<(TArchive& archive, TVector4& vector) // FUNCTION: SHH 0x10c8cce0 // FUNCTION: SHH360 0x827c2540
 {
 	archive << vector.x;
 	archive << vector.y;
@@ -666,19 +666,19 @@ TArchive& operator<<(TArchive& archive, TVector4& vector) // FUNCTION: SHH 0x10c
 
 
 
-TArchive& operator<<(TArchive& archive, TMatrix4x4& matrix) // FUNCTION: SHH 0x10c8cfd0
+TArchive& operator<<(TArchive& archive, TMatrix4x4& matrix) // FUNCTION: SHH 0x10c8cfd0 // FUNCTION: SHH360 0x827c2818
 {
 	return matrix.Serialize(archive);
 }
 
-void TMatrix4x4::InsertScale(const TVector& vSrc) // FUNCTION: SHH 0x10c8cff0
+void TMatrix4x4::InsertScale(const TVector& vSrc) // FUNCTION: SHH 0x10c8cff0 // FUNCTION: SHH360 0x827c2828
 {
 	rx *= vSrc.x;
 	ry *= vSrc.y;
 	rz *= vSrc.z;
 }
 
-TMatrix4::TMatrix4(const TMatrix4x4& src) // FUNCTION: SHH 0x10c8d170
+TMatrix4::TMatrix4(const TMatrix4x4& src) // FUNCTION: SHH 0x10c8d170 // FUNCTION: SHH360 0x827c28d0
 {
 	rx.x = src.rx.x; rx.y = src.rx.y; rx.z = src.rx.z;
 	ry.x = src.ry.x; ry.y = src.ry.y; ry.z = src.ry.z;
@@ -698,7 +698,7 @@ TMatrix4::TMatrix4(const TMatrix4x4& src) // FUNCTION: SHH 0x10c8d170
 
 
 
-TMatrix4x4& TMatrix4x4::operator*=(const TMatrix4x4& mtx) // FUNCTION: SHH 0x10c8dbb0
+TMatrix4x4& TMatrix4x4::operator*=(const TMatrix4x4& mtx) // FUNCTION: SHH 0x10c8dbb0 // FUNCTION: SHH360 0x827c3080
 {
 	TMatrix4x4 tmp;
 	tmp.rx = rx;
@@ -709,7 +709,7 @@ TMatrix4x4& TMatrix4x4::operator*=(const TMatrix4x4& mtx) // FUNCTION: SHH 0x10c
 	return *this;
 }
 
-void ApplyRotationToMatrix(TMatrix4x4& applyTo, const TVector& vAxis, float fAlpha) // FUNCTION: SHH 0x10c8dc50
+void ApplyRotationToMatrix(TMatrix4x4& applyTo, const TVector& vAxis, float fAlpha) // FUNCTION: SHH 0x10c8dc50 // FUNCTION: SHH360 0x827c3108
 {
 	TMatrix4x4 tmRotation;
 	float S = sinf(fAlpha), C = cosf(fAlpha);
@@ -731,21 +731,21 @@ void ApplyRotationToMatrix(TMatrix4x4& applyTo, const TVector& vAxis, float fAlp
 
 
 
-void ApplyRotationAnglesToMatrix(TMatrix4x4& applyTo, const TVector& vAngle) // FUNCTION: SHH 0x10c8de80
+void ApplyRotationAnglesToMatrix(TMatrix4x4& applyTo, const TVector& vAngle) // FUNCTION: SHH 0x10c8de80 // STUB: SHH360 0x827c3220
 {
 	ApplyRotationToMatrix(applyTo, TVector(1.0f, 0.0f, 0.0f), vAngle.x * DEGREES_TO_RADIANS);
 	ApplyRotationToMatrix(applyTo, TVector(0.0f, 1.0f, 0.0f), vAngle.y * DEGREES_TO_RADIANS);
 	ApplyRotationToMatrix(applyTo, TVector(0.0f, 0.0f, 1.0f), vAngle.z * DEGREES_TO_RADIANS);
 }
 
-void TRotator::Set(const TVector& v) // FUNCTION: SHH 0x10c8d270
+void TRotator::Set(const TVector& v) // FUNCTION: SHH 0x10c8d270 // FUNCTION: SHH360 0x827c29b8
 {
 	m_pitch = -(float)atan2(v.y, sqrtf(v.z * v.z + v.x * v.x));
 	m_yaw = (float)atan2(v.x, v.z);
 	m_roll = 0.0f;
 }
 
-TQuat& TQuat::operator*=(const TQuat& q) // FUNCTION: SHH 0x10c8d1e0
+TQuat& TQuat::operator*=(const TQuat& q) // FUNCTION: SHH 0x10c8d1e0 // FUNCTION: SHH360 0x827c2938
 {
 	*this = *this * q;
 	return *this;
@@ -753,7 +753,7 @@ TQuat& TQuat::operator*=(const TQuat& q) // FUNCTION: SHH 0x10c8d1e0
 
 
 
-void TTransform::ApplyTransform(const TTransform& tt) // FUNCTION: SHH 0x10c8e1a0
+void TTransform::ApplyTransform(const TTransform& tt) // FUNCTION: SHH 0x10c8e1a0 // STUB: SHH360 0x827c33e0
 {
 	m_tm *= tt.m_tm;
 
@@ -771,29 +771,29 @@ void TTransform::ApplyTransform(const TTransform& tt) // FUNCTION: SHH 0x10c8e1a
 	m_eAppliedFlags |= tt.m_eAppliedFlags;
 }
 
-TRotator::TRotator(const TMatrix4& matrix) // FUNCTION: SHH 0x10c908a0
+TRotator::TRotator(const TMatrix4& matrix) // FUNCTION: SHH 0x10c908a0 // FUNCTION: SHH360 0x827c4da8
 {
 	*this = TRotator(*matrix.Get_Matrix3());
 }
 
-TMatrix4 TRotator::ToMatrix4(int pitchOrder, int yawOrder, int rollOrder) const // FUNCTION: SHH 0x10c8fb40
+TMatrix4 TRotator::ToMatrix4(int pitchOrder, int yawOrder, int rollOrder) const // FUNCTION: SHH 0x10c8fb40 // FUNCTION: SHH360 0x827c45f8
 {
 	TMatrix4 ret(true);
 	*ret.Get_Matrix3() = ToMatrix3(pitchOrder, yawOrder, rollOrder);
 	return ret;
 }
 
-TVector TRotator::ToVector(int pitchOrder, int yawOrder, int rollOrder) const // FUNCTION: SHH 0x10c8fc20
+TVector TRotator::ToVector(int pitchOrder, int yawOrder, int rollOrder) const // FUNCTION: SHH 0x10c8fc20 // FUNCTION: SHH360 0x827c4690
 {
 	return ToMatrix3(pitchOrder, yawOrder, rollOrder).rz;
 }
 
-TQuat TRotator::ToQuat() const // FUNCTION: SHH 0x10c8fc70
+TQuat TRotator::ToQuat() const // FUNCTION: SHH 0x10c8fc70 // FUNCTION: SHH360 0x827c46e0
 {
 	return MQuatFromMatrix3(ToMatrix3(1, 2, 3));
 }
 
-TArchive& TMatrix4x4::Serialize(TArchive& archive) // FUNCTION: SHH 0x10c8cd60
+TArchive& TMatrix4x4::Serialize(TArchive& archive) // FUNCTION: SHH 0x10c8cd60 // FUNCTION: SHH360 0x827c2608
 {
 	archive.LabelBegin("TMatrix4x4");
 	if (archive.version < 0x20030)
@@ -824,7 +824,7 @@ TArchive& TMatrix4x4::Serialize(TArchive& archive) // FUNCTION: SHH 0x10c8cd60
 
 
 
-bool TTransform::IsInverseValid() // FUNCTION: SHH 0x10c8ec20
+bool TTransform::IsInverseValid() // FUNCTION: SHH 0x10c8ec20 // STUB: SHH360 0x827c3b98
 {
 	bool bValid = false;
 	TMatrix4x4 tmIdentity = m_tm * GetInversePrim();
@@ -837,7 +837,7 @@ bool TTransform::IsInverseValid() // FUNCTION: SHH 0x10c8ec20
 	return bValid;
 }
 
-TRotator::TRotator(const TMatrix3& matrix) // FUNCTION: SHH 0x10c907e0
+TRotator::TRotator(const TMatrix3& matrix) // FUNCTION: SHH 0x10c907e0 // FUNCTION: SHH360 0x827c4d08
 {
 	Set(matrix.rz);
 	TMatrix3 tm = ToMatrix3(1, 2, 3);
@@ -846,7 +846,7 @@ TRotator::TRotator(const TMatrix3& matrix) // FUNCTION: SHH 0x10c907e0
 
 
 
-TMatrix3 TRotator::ToMatrix3(int pitchOrder, int yawOrder, int rollOrder) const // FUNCTION: SHH 0x10c8f7b0
+TMatrix3 TRotator::ToMatrix3(int pitchOrder, int yawOrder, int rollOrder) const // FUNCTION: SHH 0x10c8f7b0 // FUNCTION: SHH360 0x827c4300
 {
 	float sin, cos;
 	TMatrix3 m;

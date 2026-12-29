@@ -27,15 +27,15 @@
 
 
 
-TCamComCockpitHat::TCamComCockpitHat() : m_lookLeft(-90.0f), m_lookRight(90.0f), m_lookUp(-90.0f), m_lookDown(90.0f), m_dip(1.0f), m_slideOutWhileLookingDown(0.5f), m_slideInWhileLookingUp(0.5f), m_distAwayFromPlayer(50.0f), m_curLookDeg(0.0f, 0.0f), m_targetLookDeg(0.0f, 0.0f), m_useAltFocusLogic(false), m_curAltFocusVertDeg(0.0f), m_curAltFocusHorzDeg(0.0f), m_smoothHorzVel(0.0f), m_smoothVertVel(0.0f), m_curLookVel(0.0f, 0.0f), m_smoothTime(0.1f) // FUNCTION: SHH 0x10d03d10
+TCamComCockpitHat::TCamComCockpitHat() : m_lookLeft(-90.0f), m_lookRight(90.0f), m_lookUp(-90.0f), m_lookDown(90.0f), m_dip(1.0f), m_slideOutWhileLookingDown(0.5f), m_slideInWhileLookingUp(0.5f), m_distAwayFromPlayer(50.0f), m_curLookDeg(0.0f, 0.0f), m_targetLookDeg(0.0f, 0.0f), m_useAltFocusLogic(false), m_curAltFocusVertDeg(0.0f), m_curAltFocusHorzDeg(0.0f), m_smoothHorzVel(0.0f), m_smoothVertVel(0.0f), m_curLookVel(0.0f, 0.0f), m_smoothTime(0.1f) // FUNCTION: SHH 0x10d03d10 // FUNCTION: SHH360 0x82a5e9d0
 {
 }
 
-TCamComCockpitHat::~TCamComCockpitHat() // FUNCTION: SHH 0x10d03e90
+TCamComCockpitHat::~TCamComCockpitHat() // FUNCTION: SHH 0x10d03e90 // FUNCTION: SHH360 0x82a5ead0
 {
 }
 
-void TCamComCockpitHat::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d03eb0
+void TCamComCockpitHat::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10d03eb0 // FUNCTION: SHH360 0x82a5eae0
 {
 	pScriptDef->Prop_AddFlt("LookLeft", m_lookLeft, (unsigned short)-90, -1.0e38f, 1.0e38f);
 	pScriptDef->Prop_AddFlt("LookRight", m_lookRight, 90, -1.0e38f, 1.0e38f);
@@ -65,7 +65,7 @@ void TCamComCockpitHat::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 
 
 
 
-void TCamComCockpitHat::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10d040c0
+void TCamComCockpitHat::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x10d040c0 // FUNCTION: SHH360 0x82a5fa38
 {
 	formatter.XML_Attr("LookLeft", m_lookLeft);
 	formatter.XML_Attr("LookRight", m_lookRight);
@@ -100,21 +100,21 @@ void TCamComCockpitHat::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCT
 
 
 
-void TCamComCockpitHat::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10d04200
+void TCamComCockpitHat::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10d04200 // FUNCTION: SHH360 0x82a5ed20
 {
 	Parent::Init(pOwner);
 }
 
-void TCamComCockpitHat::Trigger() // FUNCTION: SHH 0x10d04220
+void TCamComCockpitHat::Trigger() // FUNCTION: SHH 0x10d04220 // FUNCTION: SHH360 0x82a5ed28
 {
 }
 
 
-void TCamComCockpitHat::UnTrigger() // FUNCTION: SHH 0x10d04230
+void TCamComCockpitHat::UnTrigger() // FUNCTION: SHH 0x10d04230 // FUNCTION: SHH360 0x82a5ed30
 {
 }
 
-void TCamComCockpitHat::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10d04240
+void TCamComCockpitHat::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10d04240 // STUB: SHH360 0x82a5efb8
 {
 	m_targetLookDeg.x = (input.m_rotInput.x > 0.0) ? input.m_rotInput.x * m_lookRight : -input.m_rotInput.x * m_lookLeft;
 	m_targetLookDeg.y = (input.m_rotInput.y > 0.0) ? input.m_rotInput.y * m_lookDown : -input.m_rotInput.y * m_lookUp;
@@ -214,7 +214,7 @@ void TCamComCockpitHat::ModifyCameraData(TCamData& modified, TControlInput& inpu
 
 
 
-void TCamComCockpitHat::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10d04c20
+void TCamComCockpitHat::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10d04c20 // FUNCTION: SHH360 0x82a5f598
 {
 	dStrings.Add(TColorString(g_colorCyan, "    << COCKPIT HAT >>"));
 	dStrings.Add(TColorString(g_colorWhite, *TString("      Look left/right/up/down: %.1f/%.1f/%.1f/%.1f", m_lookLeft, m_lookRight, m_lookUp, m_lookDown)));
@@ -245,8 +245,8 @@ void TCamComCockpitHat::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCT
 
 
 
-// FUNCTION: SHH 0x10d05f90 ??_GTCamComCockpitHat@@UAEPAXI@Z // Body requires reconstruction. 
+// FUNCTION: SHH 0x10d05f90 ??_GTCamComCockpitHat@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a5ef58
 
-// FUNCTION: SHH 0x10d05fd0 ??$Smooth@UTVector2@@@@YA?AUTVector2@@ABU0@0AAU0@MM@Z
+// FUNCTION: SHH 0x10d05fd0 ??$Smooth@UTVector2@@@@YA?AUTVector2@@ABU0@0AAU0@MM@Z // STUB: SHH360 0x82a5ed38
 
 // FUNCTION: SHH 0x10d05680 static ValidateName

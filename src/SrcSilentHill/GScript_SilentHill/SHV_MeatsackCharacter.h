@@ -5,11 +5,11 @@
 
 struct char_script_Meatsack : public char_script_Nightmare
 {
-	SCRIPT_RTTI_DECLARE(char_script_Meatsack, char_script_Nightmare) // FUNCTION: SHH 0x10abee50 // FUNCTION: SHH 0x10abee80 // FUNCTION: SHH 0x10abef00 // FUNCTION: SHH 0x10abef30
+	SCRIPT_RTTI_DECLARE(char_script_Meatsack, char_script_Nightmare) // FUNCTION: SHH 0x10abee50 // FUNCTION: SHH 0x10abee80 // FUNCTION: SHH 0x10abef00 // FUNCTION: SHH 0x10abef30 // FUNCTION: SHH360 0x82dcf5b8 // FUNCTION: SHH360 0x82dcf5f0 // FUNCTION: SHH360 0x82dcf680 // FUNCTION: SHH360 0x82dcf418
 	typedef char_script_Nightmare parent;
 	char_script_Meatsack(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {}
-	virtual const char* GetScriptName() const { return "Meatsack"; } // FUNCTION: SHH 0x10abef50
-	virtual void GetHierarchyNames(TArray<const char*>& names) // FUNCTION: SHH 0x10abef70
+	virtual const char* GetScriptName() const { return "Meatsack"; } // FUNCTION: SHH 0x10abef50 // FUNCTION: SHH360 0x82dcf428
+	virtual void GetHierarchyNames(TArray<const char*>& names) // FUNCTION: SHH 0x10abef70 // FUNCTION: SHH360 0x82dcfd68
 	{
 		names.Add("Meatsack"); names.Add("Nightmare"); names.Add("BaseCharacter"); names.Add("base");
 	}

@@ -7,7 +7,7 @@ TRndDecalInterface::TDecal TRndDecalInterface::m_Decals[s_MaxDecals]; // GLOBAL:
 
 
 
-bool TRndDecalInterface::AddDecal(const TVector& position, const TVector& normal, const TVector& up, float depth, float width, float height, float surfaceNormalACosTolerance, bool includeNegativeTolerance, TResource<TRndMaterial> material, float lifetimeMS, float fadeTimeMS, bool allowMerge) // FUNCTION: SHH 0x110e7d50
+bool TRndDecalInterface::AddDecal(const TVector& position, const TVector& normal, const TVector& up, float depth, float width, float height, float surfaceNormalACosTolerance, bool includeNegativeTolerance, TResource<TRndMaterial> material, float lifetimeMS, float fadeTimeMS, bool allowMerge) // FUNCTION: SHH 0x110e7d50 // FUNCTION: SHH360 0x82911f08
 {
 	TDecal* pDecal = 0;
 	for (int i = 0; i < s_MaxDecals; ++i)
@@ -141,7 +141,7 @@ bool TRndDecalInterface::AddDecal(const TVector& position, const TVector& normal
 
 
 
-void TRndDecalInterface::ClearDecals() // FUNCTION: SHH 0x110e83c0
+void TRndDecalInterface::ClearDecals() // FUNCTION: SHH 0x110e83c0 // FUNCTION: SHH360 0x82911d80
 {
 	for (unsigned int i = 0; i < s_MaxDecals; ++i)
 		m_Decals[i].Clear();

@@ -200,7 +200,7 @@ TStreamManager::TStreamingTransactionTrail TStreamManager::StreamingTransactions
 
 
 
-void TStreamManager::StreamingLog(TString logString) // FUNCTION: SHH 0x10f2a3e0
+void TStreamManager::StreamingLog(TString logString) // FUNCTION: SHH 0x10f2a3e0 // STUB: SHH360 0x82a24e10
 {
 	if (m_bStreamLogEnabled)
 	{
@@ -238,7 +238,7 @@ void TStreamManager::StreamingLog(TString logString) // FUNCTION: SHH 0x10f2a3e0
 
 
 
-void TStreamManager::Init() // FUNCTION: SHH 0x10f2a4c0
+void TStreamManager::Init() // FUNCTION: SHH 0x10f2a4c0 // STUB: SHH360 0x82a2b5e8
 {
 	m_bInitialLoadPhase = false;
 	m_bAllowGroupActivation = false;
@@ -314,7 +314,7 @@ void TStreamManager::Init() // FUNCTION: SHH 0x10f2a4c0
 
 
 
-void TStreamManager::ReInit() // FUNCTION: SHH 0x10f2a950 // Open. The calls agree, and the array-reset path reserves a different stack frame.
+void TStreamManager::ReInit() // FUNCTION: SHH 0x10f2a950 // Open. The calls agree, and the array-reset path reserves a different stack frame. // STUB: SHH360 0x82a2e130
 {
 	m_StreamingResourceCatalog.Reset();
 	FreeStreamBuckets();
@@ -342,7 +342,7 @@ void TStreamManager::ReInit() // FUNCTION: SHH 0x10f2a950 // Open. The calls agr
 
 
 
-void TStreamManager::CleanupExternalJobs() // FUNCTION: SHH 0x10f2a990
+void TStreamManager::CleanupExternalJobs() // FUNCTION: SHH 0x10f2a990 // STUB: SHH360 0x82a26f98
 {
 	TStreamingJob* pActiveJob = m_pStreamJobHead;
 	while (pActiveJob)
@@ -369,7 +369,7 @@ void TStreamManager::CleanupExternalJobs() // FUNCTION: SHH 0x10f2a990
 
 
 
-TTrivialMemoryPool* TStreamManager::AllocateStreamingBuffer(TIDString bucketName, int IdBuffer, float Size, unsigned int& outBufferSize, TMemoryGroup category) // FUNCTION: SHH 0x10f2aa70
+TTrivialMemoryPool* TStreamManager::AllocateStreamingBuffer(TIDString bucketName, int IdBuffer, float Size, unsigned int& outBufferSize, TMemoryGroup category) // FUNCTION: SHH 0x10f2aa70 // STUB: SHH360 0x82a24f38
 {
 	TTrivialMemoryPool* pBuffer = NULL;
 	const unsigned int AlignmentMod = 4095;
@@ -411,7 +411,7 @@ TTrivialMemoryPool* TStreamManager::AllocateStreamingBuffer(TIDString bucketName
 
 
 
-void TStreamManager::AddExternalJob(TIDString& jobID, void (*pExecCallback)(const TIDString&, void*), void (*pSyncCallback)(const TIDString&, void*), void* pUserData) // FUNCTION: SHH 0x10f2ac50
+void TStreamManager::AddExternalJob(TIDString& jobID, void (*pExecCallback)(const TIDString&, void*), void (*pSyncCallback)(const TIDString&, void*), void* pUserData) // FUNCTION: SHH 0x10f2ac50 // STUB: SHH360 0x82a26650
 {
 	m_streamJobListCritSec.Enter();
 
@@ -460,7 +460,7 @@ void TStreamManager::AddExternalJob(TIDString& jobID, void (*pExecCallback)(cons
 
 
 
-signed char TStreamManager::RegisterStreamBucket(TIDString name, float Size, TMemoryGroup category) // FUNCTION: SHH 0x10f2ae10
+signed char TStreamManager::RegisterStreamBucket(TIDString name, float Size, TMemoryGroup category) // FUNCTION: SHH 0x10f2ae10 // STUB: SHH360 0x82a2e210
 {
 	if (!m_bStreamingEnabled)
 		return -1;
@@ -518,7 +518,7 @@ signed char TStreamManager::RegisterStreamBucket(TIDString name, float Size, TMe
 
 
 
-TTrivialMemoryPool* TStreamManager::GetStreamBucketFromGroup(int IdGroup) // FUNCTION: SHH 0x10f2b1c0
+TTrivialMemoryPool* TStreamManager::GetStreamBucketFromGroup(int IdGroup) // FUNCTION: SHH 0x10f2b1c0 // STUB: SHH360 0x82a27038
 {
 	ASSERT(IdGroup > GlobalStreamingGroup);
 	if (IdGroup < 0)
@@ -538,7 +538,7 @@ TTrivialMemoryPool* TStreamManager::GetStreamBucketFromGroup(int IdGroup) // FUN
 
 
 
-int TStreamManager::GetStreamBucketIndexFromGroupIndex(int IdGroup) // FUNCTION: SHH 0x10f2b240
+int TStreamManager::GetStreamBucketIndexFromGroupIndex(int IdGroup) // FUNCTION: SHH 0x10f2b240 // STUB: SHH360 0x82a270c0
 {
 	int index = m_Groups[IdGroup].bucketIndex;
 	return index;
@@ -546,7 +546,7 @@ int TStreamManager::GetStreamBucketIndexFromGroupIndex(int IdGroup) // FUNCTION:
 
 
 
-float TStreamManager::GetStreamBucketSizeFromIndex(int IdBucket) // FUNCTION: SHH 0x10f2b270
+float TStreamManager::GetStreamBucketSizeFromIndex(int IdBucket) // FUNCTION: SHH 0x10f2b270 // STUB: SHH360 0x82a270e8
 {
 	return m_Buckets[IdBucket].size;
 }
@@ -554,7 +554,7 @@ float TStreamManager::GetStreamBucketSizeFromIndex(int IdBucket) // FUNCTION: SH
 
 
 
-const char* TStreamManager::GetStreamBucketNameFromIndex(int IdBucket) // FUNCTION: SHH 0x10f2b2a0
+const char* TStreamManager::GetStreamBucketNameFromIndex(int IdBucket) // FUNCTION: SHH 0x10f2b2a0 // STUB: SHH360 0x82a27110
 {
 	return m_Buckets[IdBucket].name.ToCharPtr();
 }
@@ -562,7 +562,7 @@ const char* TStreamManager::GetStreamBucketNameFromIndex(int IdBucket) // FUNCTI
 
 
 
-signed char TStreamManager::RegisterStreamGroup(TIDString groupName, TIDString bucketName, unsigned int Flags) // FUNCTION: SHH 0x10f2b2d0
+signed char TStreamManager::RegisterStreamGroup(TIDString groupName, TIDString bucketName, unsigned int Flags) // FUNCTION: SHH 0x10f2b2d0 // STUB: SHH360 0x82a2e4b8
 {
 	if (!m_bStreamingEnabled)
 		return -1;
@@ -657,7 +657,7 @@ signed char TStreamManager::RegisterStreamGroup(TIDString groupName, TIDString b
 
 
 
-float TStreamManager::GetStreamGroupSizeFromIndex(int IdGroup) // FUNCTION: SHH 0x10f2b850
+float TStreamManager::GetStreamGroupSizeFromIndex(int IdGroup) // FUNCTION: SHH 0x10f2b850 // STUB: SHH360 0x82a27138
 {
 
 
@@ -666,14 +666,14 @@ float TStreamManager::GetStreamGroupSizeFromIndex(int IdGroup) // FUNCTION: SHH 
 
 
 
-TStreamGroupState TStreamManager::GetStreamGroupStateByIndex(int groupIndex) // FUNCTION: SHH 0x10f2b880
+TStreamGroupState TStreamManager::GetStreamGroupStateByIndex(int groupIndex) // FUNCTION: SHH 0x10f2b880 // STUB: SHH360 0x82a27160
 {
 	return m_Groups[groupIndex].status;
 }
 
 
 
-float TStreamManager::GetStreamGroupEstimatedSizeFromIndex(int IdGroup) // FUNCTION: SHH 0x10f2b8b0
+float TStreamManager::GetStreamGroupEstimatedSizeFromIndex(int IdGroup) // FUNCTION: SHH 0x10f2b8b0 // STUB: SHH360 0x82a27188
 {
 
 
@@ -682,14 +682,14 @@ float TStreamManager::GetStreamGroupEstimatedSizeFromIndex(int IdGroup) // FUNCT
 
 
 
-int TStreamManager::GetCurrentStreamGroup() // FUNCTION: SHH 0x10f2b8e0
+int TStreamManager::GetCurrentStreamGroup() // FUNCTION: SHH 0x10f2b8e0 // STUB: SHH360 0x82a25118
 {
 	return m_CurrentStreamingGroup;
 }
 
 
 
-void TStreamManager::SetCurrentStreamGroup(int nGroup) // FUNCTION: SHH 0x10f2b900
+void TStreamManager::SetCurrentStreamGroup(int nGroup) // FUNCTION: SHH 0x10f2b900 // STUB: SHH360 0x82a25120
 {
 	m_CurrentStreamingGroup = nGroup;
 }
@@ -697,7 +697,7 @@ void TStreamManager::SetCurrentStreamGroup(int nGroup) // FUNCTION: SHH 0x10f2b9
 
 
 
-const char* TStreamManager::GetStreamGroupNameFromIndex(int IdGroup) // FUNCTION: SHH 0x10f2b920
+const char* TStreamManager::GetStreamGroupNameFromIndex(int IdGroup) // FUNCTION: SHH 0x10f2b920 // STUB: SHH360 0x82a271b0
 {
 	return m_Groups[IdGroup].name.ToCharPtr();
 }
@@ -706,7 +706,7 @@ const char* TStreamManager::GetStreamGroupNameFromIndex(int IdGroup) // FUNCTION
 
 
 
-void TStreamManager::SetStreamGroupDummyTexture(int groupIndex, void* pDummyTexture) // FUNCTION: SHH 0x10f2b950
+void TStreamManager::SetStreamGroupDummyTexture(int groupIndex, void* pDummyTexture) // FUNCTION: SHH 0x10f2b950 // STUB: SHH360 0x82a271d8
 {
 	if (groupIndex > GlobalStreamingGroup)
 	{
@@ -725,7 +725,7 @@ void TStreamManager::SetStreamGroupDummyTexture(int groupIndex, void* pDummyText
 
 
 
-void* TStreamManager::GetStreamGroupDummyTexture(int groupIndex) // FUNCTION: SHH 0x10f2ba10
+void* TStreamManager::GetStreamGroupDummyTexture(int groupIndex) // FUNCTION: SHH 0x10f2ba10 // STUB: SHH360 0x82a27250
 {
 	if (groupIndex > GlobalStreamingGroup && groupIndex < m_Groups.Length())
 		return m_Groups[groupIndex].pDummyTexture;
@@ -746,14 +746,14 @@ void* TStreamManager::GetStreamGroupDummyTexture(int groupIndex) // FUNCTION: SH
 
 
 
-TResource_Base* TStreamManager::GetStreamingResourceByIndex(int resourceIndex) // FUNCTION: SHH 0x10f2ba60
+TResource_Base* TStreamManager::GetStreamingResourceByIndex(int resourceIndex) // FUNCTION: SHH 0x10f2ba60 // STUB: SHH360 0x82a272a0
 {
 	return m_StreamingResources[resourceIndex];
 }
 
 
 
-void TStreamManager::RegisterStreamingCallback(void (*callback)(int, void*), void* pData) // FUNCTION: SHH 0x10f2ba90
+void TStreamManager::RegisterStreamingCallback(void (*callback)(int, void*), void* pData) // FUNCTION: SHH 0x10f2ba90 // STUB: SHH360 0x82a2e8a0
 {
 	StreamingCallback handler = { callback, pData };
 	unsigned int i;
@@ -774,7 +774,7 @@ void TStreamManager::RegisterStreamingCallback(void (*callback)(int, void*), voi
 
 
 
-signed char TStreamManager::GetStreamGroupIndexFromGroupName(TIDString groupName) // FUNCTION: SHH 0x10f2bb40
+signed char TStreamManager::GetStreamGroupIndexFromGroupName(TIDString groupName) // FUNCTION: SHH 0x10f2bb40 // STUB: SHH360 0x82a272c8
 {
 	int i = m_Groups.Length();
 	while (i--)
@@ -787,7 +787,7 @@ signed char TStreamManager::GetStreamGroupIndexFromGroupName(TIDString groupName
 }
 
 
-signed char TStreamManager::GetStreamGroupIndexFromSectorName(const char* pSectorName) // FUNCTION: SHH 0x10f2bc50
+signed char TStreamManager::GetStreamGroupIndexFromSectorName(const char* pSectorName) // FUNCTION: SHH 0x10f2bc50 // STUB: SHH360 0x82a273d8
 {
 	if (!StrLen(pSectorName))
 	{
@@ -818,7 +818,7 @@ signed char TStreamManager::GetStreamGroupIndexFromSectorName(const char* pSecto
 
 
 
-void TStreamManager::RegisterStreamSector(const char* sectorName, TIDString groupName) // FUNCTION: SHH 0x10f2bd50
+void TStreamManager::RegisterStreamSector(const char* sectorName, TIDString groupName) // FUNCTION: SHH 0x10f2bd50 // STUB: SHH360 0x82a2e9e0
 {
 	if (!m_bStreamingEnabled)
 		return;
@@ -853,7 +853,7 @@ void TStreamManager::RegisterStreamSector(const char* sectorName, TIDString grou
 
 
 
-void TStreamManager::RegisterStreamingResource(TResource_Base* pRes) // FUNCTION: SHH 0x10f2c040
+void TStreamManager::RegisterStreamingResource(TResource_Base* pRes) // FUNCTION: SHH 0x10f2c040 // STUB: SHH360 0x82a2d490
 {
 	if (!m_bStreamingEnabled)
 		return;
@@ -863,21 +863,21 @@ void TStreamManager::RegisterStreamingResource(TResource_Base* pRes) // FUNCTION
 
 
 
-void TStreamManager::RegisterLoadCallback(void*(*callback)(TArchive&, int, const TFileName&, void*), RESOURCETYPE type) // FUNCTION: SHH 0x10f2c070
+void TStreamManager::RegisterLoadCallback(void*(*callback)(TArchive&, int, const TFileName&, void*), RESOURCETYPE type) // FUNCTION: SHH 0x10f2c070 // STUB: SHH360 0x82a25128
 {
 	m_LoadCallback[type] = callback;
 }
 
 
 
-void TStreamManager::RegisterUnloadCallback(void (*callback)(void*), RESOURCETYPE type) // FUNCTION: SHH 0x10f2c090
+void TStreamManager::RegisterUnloadCallback(void (*callback)(void*), RESOURCETYPE type) // FUNCTION: SHH 0x10f2c090 // STUB: SHH360 0x82a25138
 {
 	m_UnloadCallback[type] = callback;
 }
 
 
 
-void TStreamManager::RegisterInitCallback(void (*callback)(void*), RESOURCETYPE type) // FUNCTION: SHH 0x10f2c0b0
+void TStreamManager::RegisterInitCallback(void (*callback)(void*), RESOURCETYPE type) // FUNCTION: SHH 0x10f2c0b0 // STUB: SHH360 0x82a25148
 {
 	m_InitCallback[type] = callback;
 }
@@ -891,7 +891,7 @@ void TStreamManager::RegisterInitCallback(void (*callback)(void*), RESOURCETYPE 
 
 
 
-void TStreamManager::RegisterInstanceCallback(TResource_Base* pMaster, void* pThis, void* pData, void (*pCallbackLoad)(TResource_Base*, void*, void*), void (*pCallbackActivate)(TResource_Base*, void*, void*), void (*pCallbackDeactivate)(TResource_Base*, void*, void*), void (*pCallbackUnload)(TResource_Base*, void*, void*)) // FUNCTION: SHH 0x10f2c0d0
+void TStreamManager::RegisterInstanceCallback(TResource_Base* pMaster, void* pThis, void* pData, void (*pCallbackLoad)(TResource_Base*, void*, void*), void (*pCallbackActivate)(TResource_Base*, void*, void*), void (*pCallbackDeactivate)(TResource_Base*, void*, void*), void (*pCallbackUnload)(TResource_Base*, void*, void*)) // FUNCTION: SHH 0x10f2c0d0 // STUB: SHH360 0x82a2ebe8
 {
 	if (!m_bStreamingEnabled || m_bEmulateStreaming)
 		return;
@@ -931,7 +931,7 @@ void TStreamManager::RegisterInstanceCallback(TResource_Base* pMaster, void* pTh
 
 
 
-void TStreamManager::RemoveInstanceCallback(TResource_Base* pMaster, void* pThis) // FUNCTION: SHH 0x10f2c190
+void TStreamManager::RemoveInstanceCallback(TResource_Base* pMaster, void* pThis) // FUNCTION: SHH 0x10f2c190 // STUB: SHH360 0x82a2b978
 {
 	int i = m_StreamingInstanceData.Length();
 	while (i--)
@@ -951,7 +951,7 @@ void TStreamManager::RemoveInstanceCallback(TResource_Base* pMaster, void* pThis
 
 
 
-void TStreamManager::RemoveInstanceCallbacks(void* pInstance) // FUNCTION: SHH 0x10f2c200
+void TStreamManager::RemoveInstanceCallbacks(void* pInstance) // FUNCTION: SHH 0x10f2c200 // STUB: SHH360 0x82a2ba68
 {
 	int i = m_StreamingInstanceData.Length();
 	while (i--)
@@ -962,7 +962,7 @@ void TStreamManager::RemoveInstanceCallbacks(void* pInstance) // FUNCTION: SHH 0
 	}
 }
 
-void TStreamManager::BeginShutDown() // FUNCTION: SHH 0x10f2c260
+void TStreamManager::BeginShutDown() // FUNCTION: SHH 0x10f2c260 // STUB: SHH360 0x82a25158
 {
 	ASSERTMSG(Threading_GetCurrentThreadIndex() == 0, "StreamMgr Shutdown() can only be called from the main thread!");
 	m_ShutDownState = SD_ForceUnloadStreamGroups;
@@ -985,7 +985,7 @@ void TStreamManager::BeginShutDown() // FUNCTION: SHH 0x10f2c260
 
 
 
-void TStreamManager::CompleteShutDown() // FUNCTION: SHH 0x10f2c310
+void TStreamManager::CompleteShutDown() // FUNCTION: SHH 0x10f2c310 // STUB: SHH360 0x82a2ed00
 {
 	delete [] m_pTempStreamBuffer;
 	m_pTempStreamBuffer = 0;
@@ -1015,7 +1015,7 @@ void TStreamManager::CompleteShutDown() // FUNCTION: SHH 0x10f2c310
 
 
 
-void TStreamManager::FreeStreamBuckets() // FUNCTION: SHH 0x10f2c3e0
+void TStreamManager::FreeStreamBuckets() // FUNCTION: SHH 0x10f2c3e0 // STUB: SHH360 0x82a2d4c8
 {
 	int numBuffers = m_Buckets.Length();
 	while (numBuffers--)
@@ -1039,7 +1039,7 @@ void TStreamManager::FreeStreamBuckets() // FUNCTION: SHH 0x10f2c3e0
 
 
 
-TStreamManager::TStreamManager() // FUNCTION: SHH 0x10f2c4d0
+TStreamManager::TStreamManager() // FUNCTION: SHH 0x10f2c4d0 // STUB: SHH360 0x82a2eeb8
 {
 	Mem_PushCategory("Streaming Compression Buffers", MEMORYGROUP_FIXED_OVERHEAD);
 	s_pIOSyncEvent = new TSynchronizationEvent(true, true);
@@ -1066,7 +1066,7 @@ TStreamManager::TStreamManager() // FUNCTION: SHH 0x10f2c4d0
 
 
 
-TStreamManager::~TStreamManager() // FUNCTION: SHH 0x10f2c6b0
+TStreamManager::~TStreamManager() // FUNCTION: SHH 0x10f2c6b0 // STUB: SHH360 0x82a2f2a0
 {
 	ASSERTMSG(IsShutdownComplete(), "Cannot delete the StreamMgr without first shutting it down!");
 	delete s_pIOSyncEvent;
@@ -1105,7 +1105,7 @@ TStreamManager::~TStreamManager() // FUNCTION: SHH 0x10f2c6b0
 
 
 
-void TStreamManager::SynchronizeWithRender() // FUNCTION: SHH 0x10f2c900
+void TStreamManager::SynchronizeWithRender() // FUNCTION: SHH 0x10f2c900 // STUB: SHH360 0x82a2bb48
 {
 	if (!m_bStreamingEnabled)
 		return;
@@ -1391,7 +1391,7 @@ void TStreamManager::SynchronizeWithRender() // FUNCTION: SHH 0x10f2c900
 
 
 // The PC frame orders the group and sector loop locals as other names do: the X360 PDB's groupIndex, iGroupParent and sectorIndex give the reverse slots.
-bool TStreamManager::ValidateStreamingScheme() // FUNCTION: SHH 0x10f2d660
+bool TStreamManager::ValidateStreamingScheme() // FUNCTION: SHH 0x10f2d660 // STUB: SHH360 0x82a2f3f8
 {
 	int numErrors = 0;
 	int numAbortErrors = 0;
@@ -1541,13 +1541,13 @@ bool TStreamManager::ValidateStreamingScheme() // FUNCTION: SHH 0x10f2d660
 
 
 
-bool TStreamManager::GroupIsInitiallyLoaded(int groupIndex) // FUNCTION: SHH 0x10f2ddb0
+bool TStreamManager::GroupIsInitiallyLoaded(int groupIndex) // FUNCTION: SHH 0x10f2ddb0 // STUB: SHH360 0x82a274f8
 {
 	return (bool)(m_Groups[groupIndex].flags & STREAMGROUP_INITIALLY_LOADED);
 }
 
 
-void TStreamManager::EnableStreaming(bool bEnable, bool bEmulate, bool bFromPak, bool bLogEnabled) // FUNCTION: SHH 0x10f2dde0
+void TStreamManager::EnableStreaming(bool bEnable, bool bEmulate, bool bFromPak, bool bLogEnabled) // FUNCTION: SHH 0x10f2dde0 // STUB: SHH360 0x82a251e8
 {
 	m_bStreamingEnabled = bEnable;
 	m_bStreamLogEnabled = bLogEnabled != 0;
@@ -1615,7 +1615,7 @@ void TStreamManager::EnableStreaming(bool bEnable, bool bEmulate, bool bFromPak,
 
 
 
-void TStreamManager::SetMap(const char* szMapName) // FUNCTION: SHH 0x10f2e000
+void TStreamManager::SetMap(const char* szMapName) // FUNCTION: SHH 0x10f2e000 // STUB: SHH360 0x82a25390
 {
 	m_PakFilename = szMapName;
 	m_PakFilename.SetExt(".pak");
@@ -1623,7 +1623,7 @@ void TStreamManager::SetMap(const char* szMapName) // FUNCTION: SHH 0x10f2e000
 
 
 
-int TStreamManager::GetAutoDownResSetting(int setting) // FUNCTION: SHH 0x10f2e050
+int TStreamManager::GetAutoDownResSetting(int setting) // FUNCTION: SHH 0x10f2e050 // STUB: SHH360 0x82a253e8
 {
 	int downRes = setting;
 	if (m_SavedSetting == -1)
@@ -1672,7 +1672,7 @@ int TStreamManager::GetAutoDownResSetting(int setting) // FUNCTION: SHH 0x10f2e0
 
 
 
-void TStreamManager::GetGroupOffsetAndCount(int group, int& Index, int& Count) // FUNCTION: SHH 0x10f2e160
+void TStreamManager::GetGroupOffsetAndCount(int group, int& Index, int& Count) // FUNCTION: SHH 0x10f2e160 // STUB: SHH360 0x82a27528
 {
 	if (group < m_Groups.Length())
 	{
@@ -1713,7 +1713,7 @@ void TStreamManager::GetGroupOffsetAndCount(int group, int& Index, int& Count) /
 
 
 
-int TStreamManager::GetTotalStreamGroupAssetSizes() // FUNCTION: SHH 0x10f2e2b0
+int TStreamManager::GetTotalStreamGroupAssetSizes() // FUNCTION: SHH 0x10f2e2b0 // STUB: SHH360 0x82a275f0
 {
 	int TotalSize = 0;
 	int count = m_Groups.Length();
@@ -1736,21 +1736,21 @@ int TStreamManager::GetTotalStreamGroupAssetSizes() // FUNCTION: SHH 0x10f2e2b0
 
 
 
-int TStreamManager::GetNumStreamGroups() // FUNCTION: SHH 0x10f2e350
+int TStreamManager::GetNumStreamGroups() // FUNCTION: SHH 0x10f2e350 // STUB: SHH360 0x82a26768
 {
 	return m_Groups.Length();
 }
 
 
 
-int TStreamManager::GetNumStreamBuckets() // FUNCTION: SHH 0x10f2e370
+int TStreamManager::GetNumStreamBuckets() // FUNCTION: SHH 0x10f2e370 // STUB: SHH360 0x82a26770
 {
 	return m_Buckets.Length();
 }
 
 
 
-int TStreamManager::GetBucketAllocationsForCategory(TMemoryGroup category) // FUNCTION: SHH 0x10f2e390
+int TStreamManager::GetBucketAllocationsForCategory(TMemoryGroup category) // FUNCTION: SHH 0x10f2e390 // STUB: SHH360 0x82a276f0
 {
 	int i = m_Buckets.Length();
 	int nBytes = 0;
@@ -1769,7 +1769,7 @@ int TStreamManager::GetBucketAllocationsForCategory(TMemoryGroup category) // FU
 
 
 
-void TStreamManager::SortStreamingResources(TArray<TResource_Base *>& Resources) // FUNCTION: SHH 0x10f2e400
+void TStreamManager::SortStreamingResources(TArray<TResource_Base *>& Resources) // FUNCTION: SHH 0x10f2e400 // STUB: SHH360 0x82a277c0
 {
 	if (m_bPackModeEnabled)
 		return;
@@ -1799,7 +1799,7 @@ void TStreamManager::SortStreamingResources(TArray<TResource_Base *>& Resources)
 
 
 
-void TStreamManager::CatalogStreamingResources(TArray<TResource_Base *>& Resources, TArray<TStreamManager::StreamingResourceCatalog>& Catalog) // FUNCTION: SHH 0x10f2e510
+void TStreamManager::CatalogStreamingResources(TArray<TResource_Base *>& Resources, TArray<TStreamManager::StreamingResourceCatalog>& Catalog) // FUNCTION: SHH 0x10f2e510 // STUB: SHH360 0x82a2fd48
 {
 	SortStreamingResources(Resources);
 
@@ -1937,7 +1937,7 @@ void TStreamManager::CatalogStreamingResources(TArray<TResource_Base *>& Resourc
 
 
 
-void TStreamManager::InitStreamGroups() // FUNCTION: SHH 0x10f2ea80
+void TStreamManager::InitStreamGroups() // FUNCTION: SHH 0x10f2ea80 // STUB: SHH360 0x82a304f8
 {
 	CatalogStreamingResources(m_StreamingResources, m_StreamingResourceCatalog);
 	m_TotalSizeOfAssets = GetTotalStreamGroupAssetSizes();
@@ -1998,7 +1998,7 @@ void TStreamManager::InitStreamGroups() // FUNCTION: SHH 0x10f2ea80
 
 
 
-void TStreamManager::Start() // FUNCTION: SHH 0x10f2eb70
+void TStreamManager::Start() // FUNCTION: SHH 0x10f2eb70 // STUB: SHH360 0x82a2c348
 {
 	m_dQueuedGroupsForActivation.Reserve(m_Groups.Length());
 	s_bStreamingStarted = true;
@@ -2013,7 +2013,7 @@ void TStreamManager::Start() // FUNCTION: SHH 0x10f2eb70
 
 
 
-void TStreamManager::TallyAssetSizesCallback(TResource_Base* pResource, void* pAppData) // FUNCTION: SHH 0x10f2ebb0
+void TStreamManager::TallyAssetSizesCallback(TResource_Base* pResource, void* pAppData) // FUNCTION: SHH 0x10f2ebb0 // STUB: SHH360 0x82a25508
 {
 	int* pTotalSize = static_cast<int*>(pAppData);
 	int assetSize = (int)pResource->m_origSize;
@@ -2054,7 +2054,7 @@ void TStreamManager::TallyAssetSizesCallback(TResource_Base* pResource, void* pA
 
 
 
-void TStreamManager::NotifyInstances(TResource_Base* pResource, TStreamingCallbackType type) // FUNCTION: SHH 0x10f2ebe0
+void TStreamManager::NotifyInstances(TResource_Base* pResource, TStreamingCallbackType type) // FUNCTION: SHH 0x10f2ebe0 // STUB: SHH360 0x82a27a68
 {
 	int i = m_StreamingInstanceData.Length();
 	while (i--)
@@ -2129,7 +2129,7 @@ void TStreamManager::NotifyInstances(TResource_Base* pResource, TStreamingCallba
 
 
 
-void TStreamManager::RemoveGroupCallback(TResource_Base* pResource, void* pAppData) // FUNCTION: SHH 0x10f2ed40
+void TStreamManager::RemoveGroupCallback(TResource_Base* pResource, void* pAppData) // FUNCTION: SHH 0x10f2ed40 // STUB: SHH360 0x82a25530
 {
 	if (!m_bEmulateStreaming)
 	{
@@ -2161,7 +2161,7 @@ void TStreamManager::RemoveGroupCallback(TResource_Base* pResource, void* pAppDa
 
 
 
-void TStreamManager::ResetGroupCallback(TResource_Base* pResource, void* pAppData) // FUNCTION: SHH 0x10f2ee10
+void TStreamManager::ResetGroupCallback(TResource_Base* pResource, void* pAppData) // FUNCTION: SHH 0x10f2ee10 // STUB: SHH360 0x82a255e8
 {
 	if (!m_bEmulateStreaming && pResource->m_type != RESOURCETYPE_TEXTURE)
 		pResource->m_pData = 0;
@@ -2179,7 +2179,7 @@ void TStreamManager::ResetGroupCallback(TResource_Base* pResource, void* pAppDat
 
 
 
-void TStreamManager::GetNextAssetInGroupCallback(TResource_Base* pResource, void* pAppData) // FUNCTION: SHH 0x10f2ee50
+void TStreamManager::GetNextAssetInGroupCallback(TResource_Base* pResource, void* pAppData) // FUNCTION: SHH 0x10f2ee50 // STUB: SHH360 0x82a25610
 {
 	TResource_Base** pNext = static_cast<TResource_Base**>(pAppData);
 	if (!*pNext && !(pResource->m_flags & (RESOURCEFLAG_IN_MEMORY)) && pResource->m_origSize > 0.0)
@@ -2200,7 +2200,7 @@ void TStreamManager::GetNextAssetInGroupCallback(TResource_Base* pResource, void
 
 
 
-void StreamingAsyncCallback(StdFileCallbackResults& Result, void* pReturnData) // FUNCTION: SHH 0x10f2eea0
+void StreamingAsyncCallback(StdFileCallbackResults& Result, void* pReturnData) // FUNCTION: SHH 0x10f2eea0 // STUB: SHH360 0x82a25648
 {
 	StdFileAsyncCallbackResults* pResult = static_cast<StdFileAsyncCallbackResults*>(pReturnData);
 	pResult->ErrorCode = Result.ErrorCode;
@@ -2212,7 +2212,7 @@ void StreamingAsyncCallback(StdFileCallbackResults& Result, void* pReturnData) /
 }
 
 
-int TStreamManager::GetNextStreamGroup() // FUNCTION: SHH 0x10f2eed0
+int TStreamManager::GetNextStreamGroup() // FUNCTION: SHH 0x10f2eed0 // STUB: SHH360 0x82a29488
 {
 
 	ProcessPendingGroupList(false);
@@ -2322,7 +2322,7 @@ int TStreamManager::GetNextStreamGroup() // FUNCTION: SHH 0x10f2eed0
 
 
 
-void TStreamManager::Update(float& elapsedTime, unsigned int& flags) // FUNCTION: SHH 0x10f2f180
+void TStreamManager::Update(float& elapsedTime, unsigned int& flags) // FUNCTION: SHH 0x10f2f180 // STUB: SHH360 0x82a2d5e8
 {
 	if (m_bInitialLoadPhase && m_bAllowGroupActivation)
 		SynchronizeWithRender();
@@ -2475,7 +2475,7 @@ void TStreamManager::Update(float& elapsedTime, unsigned int& flags) // FUNCTION
 
 
 
-bool TStreamManager::StreamManagerThreadShouldExit() // FUNCTION: SHH 0x10f2f460
+bool TStreamManager::StreamManagerThreadShouldExit() // FUNCTION: SHH 0x10f2f460 // STUB: SHH360 0x82a27be0
 {
 
 	if (m_ShutDownState == SD_EndingThread)
@@ -2551,7 +2551,7 @@ bool TStreamManager::StreamManagerThreadShouldExit() // FUNCTION: SHH 0x10f2f460
 
 
 
-unsigned long TStreamManager::StreamManagerThread(void* pData) // FUNCTION: SHH 0x10f2f600
+unsigned long TStreamManager::StreamManagerThread(void* pData) // FUNCTION: SHH 0x10f2f600 // STUB: SHH360 0x82a2d850
 {
 
 	return 0;
@@ -2603,7 +2603,7 @@ unsigned long TStreamManager::StreamManagerThread(void* pData) // FUNCTION: SHH 
 
 
 
-void TStreamManager::Tick(float& elapsedTime, unsigned int& flags) // FUNCTION: SHH 0x10f2f610
+void TStreamManager::Tick(float& elapsedTime, unsigned int& flags) // FUNCTION: SHH 0x10f2f610 // STUB: SHH360 0x82a25668
 {
 	Update(elapsedTime, flags);
 
@@ -2612,7 +2612,7 @@ void TStreamManager::Tick(float& elapsedTime, unsigned int& flags) // FUNCTION: 
 
 
 
-void TStreamManager::ProcessStreamingStateResourceOpen(TStreamManager::StreamingGroup& group) // FUNCTION: SHH 0x10f2f630
+void TStreamManager::ProcessStreamingStateResourceOpen(TStreamManager::StreamingGroup& group) // FUNCTION: SHH 0x10f2f630 // STUB: SHH360 0x82a2c400
 {
 	if (m_bEmulateStreaming)
 	{
@@ -2741,7 +2741,7 @@ void TStreamManager::ProcessStreamingStateResourceOpen(TStreamManager::Streaming
 
 
 
-void TStreamManager::ProcessStreamingStateResourceSeek(TStreamManager::StreamingGroup& group) // FUNCTION: SHH 0x10f2fbf0
+void TStreamManager::ProcessStreamingStateResourceSeek(TStreamManager::StreamingGroup& group) // FUNCTION: SHH 0x10f2fbf0 // STUB: SHH360 0x82a2c770
 {
 
 
@@ -2827,7 +2827,7 @@ void TStreamManager::ProcessStreamingStateResourceSeek(TStreamManager::Streaming
 	}
 }
 
-void TStreamManager::ProcessStreamingStateResourceSerialize(TStreamManager::StreamingGroup& group) // FUNCTION: SHH 0x10f2fee0
+void TStreamManager::ProcessStreamingStateResourceSerialize(TStreamManager::StreamingGroup& group) // FUNCTION: SHH 0x10f2fee0 // STUB: SHH360 0x82a296f8
 {
 
 	ASSERT(!m_bEmulateStreaming);
@@ -3209,7 +3209,7 @@ void TStreamManager::ProcessStreamingStateResourceSerialize(TStreamManager::Stre
 
 
 #define MAX_DEFERRED_CALLBACK_QUEUE 8
-void TStreamManager::ProcessStreamingState() // FUNCTION: SHH 0x10f30900
+void TStreamManager::ProcessStreamingState() // FUNCTION: SHH 0x10f30900 // STUB: SHH360 0x82a2c990
 {
 	if (GetCurrentStreamGroup() < 0)
 		return;
@@ -3564,7 +3564,7 @@ void TStreamManager::ProcessStreamingState() // FUNCTION: SHH 0x10f30900
 	}
 }
 
-TStreamGroupState TStreamManager::QueryStreamGroupStatus(int groupIndex, float* pLoadTime) // FUNCTION: SHH 0x10f311f0
+TStreamGroupState TStreamManager::QueryStreamGroupStatus(int groupIndex, float* pLoadTime) // FUNCTION: SHH 0x10f311f0 // STUB: SHH360 0x82a27db0
 {
 	if (groupIndex < 0)
 		return STREAM_INMEMORY;
@@ -3579,7 +3579,7 @@ TStreamGroupState TStreamManager::QueryStreamGroupStatus(int groupIndex, float* 
 
 
 
-void TStreamManager::AddSizeToStreamGroup(int GroupIndex, unsigned int Size) // FUNCTION: SHH 0x10f31270
+void TStreamManager::AddSizeToStreamGroup(int GroupIndex, unsigned int Size) // FUNCTION: SHH 0x10f31270 // STUB: SHH360 0x82a27e28
 {
 	if (m_bStreamingEnabled && GroupIndex > GlobalStreamingGroup && GroupIndex < m_Groups.Length())
 		m_Groups[GroupIndex].totalAssetSize += Size;
@@ -3592,7 +3592,7 @@ void TStreamManager::AddSizeToStreamGroup(int GroupIndex, unsigned int Size) // 
 
 
 
-bool TStreamManager::IsStreamGroupUnloaded(int groupIndex) // FUNCTION: SHH 0x10f312e0
+bool TStreamManager::IsStreamGroupUnloaded(int groupIndex) // FUNCTION: SHH 0x10f312e0 // STUB: SHH360 0x82a27e90
 {
 	if (groupIndex == GlobalStreamingGroup)
 		return false;
@@ -3606,7 +3606,7 @@ bool TStreamManager::IsStreamGroupUnloaded(int groupIndex) // FUNCTION: SHH 0x10
 
 
 
-void TStreamManager::UnloadStreamGroup(int GroupIndex) // FUNCTION: SHH 0x10f31320
+void TStreamManager::UnloadStreamGroup(int GroupIndex) // FUNCTION: SHH 0x10f31320 // STUB: SHH360 0x82a27ee0
 {
 	if (!m_bStreamingEnabled)
 		return;
@@ -3629,7 +3629,7 @@ void TStreamManager::UnloadStreamGroup(int GroupIndex) // FUNCTION: SHH 0x10f313
 
 
 
-void TStreamManager::LoadStreamGroup(int GroupIndex) // FUNCTION: SHH 0x10f31370
+void TStreamManager::LoadStreamGroup(int GroupIndex) // FUNCTION: SHH 0x10f31370 // STUB: SHH360 0x82a25670
 {
 	if (!m_bStreamingEnabled)
 		return;
@@ -3676,7 +3676,7 @@ void TStreamManager::LoadStreamGroup(int GroupIndex) // FUNCTION: SHH 0x10f31370
 
 
 
-void TStreamManager::ProcessPendingGroupList(bool bCheckCancellationOnly) // FUNCTION: SHH 0x10f314c0
+void TStreamManager::ProcessPendingGroupList(bool bCheckCancellationOnly) // FUNCTION: SHH 0x10f314c0 // STUB: SHH360 0x82a27f30
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_STREAMGROUPTRIGGERLIST_PC));
 	int GroupIndex = -1;
@@ -3818,7 +3818,7 @@ void TStreamManager::ProcessPendingGroupList(bool bCheckCancellationOnly) // FUN
 
 
 
-void TStreamManager::WaitForStreamGroup(int GroupIndex) // FUNCTION: SHH 0x10f31d50
+void TStreamManager::WaitForStreamGroup(int GroupIndex) // FUNCTION: SHH 0x10f31d50 // STUB: SHH360 0x82a29f08
 {
 
 
@@ -3831,7 +3831,7 @@ void TStreamManager::WaitForStreamGroup(int GroupIndex) // FUNCTION: SHH 0x10f31
 
 
 
-void TStreamManager::LoadAndWaitForStreamGroup(int GroupIndex) // FUNCTION: SHH 0x10f31d60
+void TStreamManager::LoadAndWaitForStreamGroup(int GroupIndex) // FUNCTION: SHH 0x10f31d60 // STUB: SHH360 0x82a29fb8
 {
 	LoadStreamGroup(GroupIndex);
 	WaitForStreamGroup(GroupIndex);
@@ -3839,7 +3839,7 @@ void TStreamManager::LoadAndWaitForStreamGroup(int GroupIndex) // FUNCTION: SHH 
 
 
 
-bool TStreamManager::IsStreamGroupLoaded(int groupIndex) // FUNCTION: SHH 0x10f31d90
+bool TStreamManager::IsStreamGroupLoaded(int groupIndex) // FUNCTION: SHH 0x10f31d90 // STUB: SHH360 0x82a28378
 {
 	if (groupIndex == GlobalStreamingGroup)
 		return true;
@@ -3916,7 +3916,7 @@ bool TStreamManager::IsStreamGroupLoaded(int groupIndex) // FUNCTION: SHH 0x10f3
 
 
 
-bool TStreamManager::IsStreamGroupReadyForActivation(int groupIndex) // FUNCTION: SHH 0x10f31df0
+bool TStreamManager::IsStreamGroupReadyForActivation(int groupIndex) // FUNCTION: SHH 0x10f31df0 // STUB: SHH360 0x82a283f0
 {
 
 	ASSERTMSG(RunningFromMainThread && !m_bAllowGroupActivation, "This can only be called during initial group loading.");
@@ -3942,7 +3942,7 @@ bool TStreamManager::IsStreamGroupReadyForActivation(int groupIndex) // FUNCTION
 
 
 
-bool TStreamManager::IsStreamGroupLargest(int groupIndex) // FUNCTION: SHH 0x10f31f20
+bool TStreamManager::IsStreamGroupLargest(int groupIndex) // FUNCTION: SHH 0x10f31f20 // STUB: SHH360 0x82a28518
 {
 	if (groupIndex == GlobalStreamingGroup)
 		return false;
@@ -3955,7 +3955,7 @@ bool TStreamManager::IsStreamGroupLargest(int groupIndex) // FUNCTION: SHH 0x10f
 
 
 
-void TStreamManager::QueryStreamInfo(int bucketFocusIndex, bool bExpandAll, TArray<TString>& dString, TArray<StreamingStatusAttributes>& dAttributes, TArray<TString>& dWarningStrings) // FUNCTION: SHH 0x10f31f60
+void TStreamManager::QueryStreamInfo(int bucketFocusIndex, bool bExpandAll, TArray<TString>& dString, TArray<StreamingStatusAttributes>& dAttributes, TArray<TString>& dWarningStrings) // FUNCTION: SHH 0x10f31f60 // STUB: SHH360 0x82a306b0
 {
 	StreamingStatusAttributes Attributes;
 	if (m_Buckets.Length() == 0)
@@ -4200,7 +4200,7 @@ void TStreamManager::QueryStreamInfo(int bucketFocusIndex, bool bExpandAll, TArr
 
 
 
-void TStreamManager::UpdatePlayerSegment() // FUNCTION: SHH 0x10f331e0
+void TStreamManager::UpdatePlayerSegment() // FUNCTION: SHH 0x10f331e0 // STUB: SHH360 0x82a257a8
 {
 
 
@@ -4219,7 +4219,7 @@ void TStreamManager::UpdatePlayerSegment() // FUNCTION: SHH 0x10f331e0
 
 
 
-void TStreamManager::Segment_SkipDebugDelay() // FUNCTION: SHH 0x10f331f0
+void TStreamManager::Segment_SkipDebugDelay() // FUNCTION: SHH 0x10f331f0 // STUB: SHH360 0x82a257b0
 {
 
 
@@ -4237,7 +4237,7 @@ void TStreamManager::Segment_SkipDebugDelay() // FUNCTION: SHH 0x10f331f0
 
 
 
-bool TStreamManager::AllowDataDeletion(void* pData) // FUNCTION: SHH 0x10f33200
+bool TStreamManager::AllowDataDeletion(void* pData) // FUNCTION: SHH 0x10f33200 // STUB: SHH360 0x82a257b8
 {
 	if (pData == m_pDummyStreamTexture)
 		return false;
@@ -4251,26 +4251,26 @@ bool TStreamManager::AllowDataDeletion(void* pData) // FUNCTION: SHH 0x10f33200
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10f355c0 ??1StreamingBucket@TStreamManager@@QAE@XZ
-// FUNCTION: SHH 0x10f355e0 ??1StreamingGroup@TStreamManager@@QAE@XZ
-// FUNCTION: SHH 0x10f35600 ??_ETStreamManager@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f35640 ??1TDuplicateResource@@QAE@XZ
-// FUNCTION: SHH 0x10f37b30 ??_E?$TArray@UStreamingBucket@TStreamManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f37b70 ??_G?$TArray@UStreamingGroup@TStreamManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f37bb0 ??_E?$TArray@UStreamingSector@TStreamManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f37bf0 ??_E?$TArray@UStreamingCallback@TStreamManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f37c30 ??_E?$TArray@UStreamingResourceCatalog@TStreamManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f37c70 ??_E?$TArray@UStreamingInstanceData@TStreamManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f37cb0 ??_E?$TArray@UTDuplicateResource@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f392b0 ??4StreamingBucket@TStreamManager@@QAEAAU01@ABU01@@Z
-// FUNCTION: SHH 0x10f3ace0 ??4StreamingGroup@TStreamManager@@QAEAAU01@ABU01@@Z
+// FUNCTION: SHH 0x10f355c0 ??1StreamingBucket@TStreamManager@@QAE@XZ // STUB: SHH360 0x82a250d8
+// FUNCTION: SHH 0x10f355e0 ??1StreamingGroup@TStreamManager@@QAE@XZ // STUB: SHH360 0x82a25110
+// FUNCTION: SHH 0x10f35600 ??_ETStreamManager@@UAEPAXI@Z // STUB: SHH360 0x82a31798
+// FUNCTION: SHH 0x10f35640 ??1TDuplicateResource@@QAE@XZ // STUB: SHH360 0x82a25500
+// FUNCTION: SHH 0x10f37b30 ??_E?$TArray@UStreamingBucket@TStreamManager@@@@UAEPAXI@Z // STUB: SHH360 0x82a2a528
+// FUNCTION: SHH 0x10f37b70 ??_G?$TArray@UStreamingGroup@TStreamManager@@@@UAEPAXI@Z // STUB: SHH360 0x82a2a578
+// FUNCTION: SHH 0x10f37bb0 ??_E?$TArray@UStreamingSector@TStreamManager@@@@UAEPAXI@Z // STUB: SHH360 0x82a28ae8
+// FUNCTION: SHH 0x10f37bf0 ??_E?$TArray@UStreamingCallback@TStreamManager@@@@UAEPAXI@Z // STUB: SHH360 0x82a28b38
+// FUNCTION: SHH 0x10f37c30 ??_E?$TArray@UStreamingResourceCatalog@TStreamManager@@@@UAEPAXI@Z // STUB: SHH360 0x82a28b88
+// FUNCTION: SHH 0x10f37c70 ??_E?$TArray@UStreamingInstanceData@TStreamManager@@@@UAEPAXI@Z // STUB: SHH360 0x82a28bd8
+// FUNCTION: SHH 0x10f37cb0 ??_E?$TArray@UTDuplicateResource@@@@UAEPAXI@Z // STUB: SHH360 0x82a2a5c8
+// FUNCTION: SHH 0x10f392b0 ??4StreamingBucket@TStreamManager@@QAEAAU01@ABU01@@Z // STUB: SHH360 0x82a26098
+// FUNCTION: SHH 0x10f3ace0 ??4StreamingGroup@TStreamManager@@QAEAAU01@ABU01@@Z // STUB: SHH360 0x82a26358
 
 void TStreamManager::ForceShutDownImmediate() // FUNCTION: SHH 0x10f2f440
 {
 	m_ShutDownState = SD_Complete;
 }
 
-bool TStreamManager::StateIsStreamThreadManaged(TStreamManager::eStreamingResourceState eState) // FUNCTION: SHH 0x10f2a490
+bool TStreamManager::StateIsStreamThreadManaged(TStreamManager::eStreamingResourceState eState) // FUNCTION: SHH 0x10f2a490 // STUB: SHH360 0x82a24ed8
 {
 	switch (eState)
 	{
@@ -4295,103 +4295,103 @@ bool TStreamManager::StateIsStreamThreadManaged(TStreamManager::eStreamingResour
 
 
 
-// FUNCTION: SHH 0x10f35660 ??0?$TArray@UStreamingBucket@TStreamManager@@@@QAE@XZ
-// FUNCTION: SHH 0x10f356e0 ??1?$TArray@UStreamingBucket@TStreamManager@@@@UAE@XZ
-// FUNCTION: SHH 0x10f357e0 ?Reset@?$TArray@UStreamingBucket@TStreamManager@@@@QAEXXZ
-// FUNCTION: SHH 0x10f358a0 ?OnHeapSwitch@?$TArray@UStreamingBucket@TStreamManager@@@@UAEXXZ
-// FUNCTION: SHH 0x10f358e0 ?OnHeapReset@?$TArray@UStreamingBucket@TStreamManager@@@@UAEXXZ
-// FUNCTION: SHH 0x10f359b0 ?Add@?$TArray@UStreamingBucket@TStreamManager@@@@QAEHABUStreamingBucket@TStreamManager@@@Z
-// FUNCTION: SHH 0x10f35b40 ?Remove@?$TArray@UStreamingBucket@TStreamManager@@@@QAE_NH@Z
-// FUNCTION: SHH 0x10f35bb0 ??0?$TArray@UStreamingGroup@TStreamManager@@@@QAE@XZ
-// FUNCTION: SHH 0x10f35c30 ??1?$TArray@UStreamingGroup@TStreamManager@@@@UAE@XZ
-// FUNCTION: SHH 0x10f35d30 ?Reset@?$TArray@UStreamingGroup@TStreamManager@@@@QAEXXZ
-// FUNCTION: SHH 0x10f35df0 ?OnHeapSwitch@?$TArray@UStreamingGroup@TStreamManager@@@@UAEXXZ
-// FUNCTION: SHH 0x10f35e30 ?OnHeapReset@?$TArray@UStreamingGroup@TStreamManager@@@@UAEXXZ
-// FUNCTION: SHH 0x10f35f00 ?Add@?$TArray@UStreamingGroup@TStreamManager@@@@QAEHABUStreamingGroup@TStreamManager@@@Z
-// FUNCTION: SHH 0x10f36090 ??0?$TArray@UStreamingSector@TStreamManager@@@@QAE@XZ
-// FUNCTION: SHH 0x10f36110 ??1?$TArray@UStreamingSector@TStreamManager@@@@UAE@XZ
-// FUNCTION: SHH 0x10f36220 ?Reset@?$TArray@UStreamingSector@TStreamManager@@@@QAEXXZ
-// FUNCTION: SHH 0x10f362f0 ?OnHeapSwitch@?$TArray@UStreamingSector@TStreamManager@@@@UAEXXZ
-// FUNCTION: SHH 0x10f36330 ?OnHeapReset@?$TArray@UStreamingSector@TStreamManager@@@@UAEXXZ
-// FUNCTION: SHH 0x10f36410 ?Add@?$TArray@UStreamingSector@TStreamManager@@@@QAEHABUStreamingSector@TStreamManager@@@Z
-// FUNCTION: SHH 0x10f36570 ??0?$TArray@UStreamingCallback@TStreamManager@@@@QAE@XZ
-// FUNCTION: SHH 0x10f365f0 ??1?$TArray@UStreamingCallback@TStreamManager@@@@UAE@XZ
-// FUNCTION: SHH 0x10f36700 ?Reset@?$TArray@UStreamingCallback@TStreamManager@@@@QAEXXZ
-// FUNCTION: SHH 0x10f367d0 ?OnHeapSwitch@?$TArray@UStreamingCallback@TStreamManager@@@@UAEXXZ
-// FUNCTION: SHH 0x10f36810 ?OnHeapReset@?$TArray@UStreamingCallback@TStreamManager@@@@UAEXXZ
-// FUNCTION: SHH 0x10f368f0 ?Add@?$TArray@UStreamingCallback@TStreamManager@@@@QAEHABUStreamingCallback@TStreamManager@@@Z
-// FUNCTION: SHH 0x10f36a50 ?Reset@?$TArray@PAUTResource_Base@@@@QAEXXZ
-// FUNCTION: SHH 0x10f36b00 ??0?$TArray@UStreamingResourceCatalog@TStreamManager@@@@QAE@XZ
-// FUNCTION: SHH 0x10f36b80 ??1?$TArray@UStreamingResourceCatalog@TStreamManager@@@@UAE@XZ
-// FUNCTION: SHH 0x10f36c90 ?Reset@?$TArray@UStreamingResourceCatalog@TStreamManager@@@@QAEXXZ
-// FUNCTION: SHH 0x10f36d60 ?OnHeapSwitch@?$TArray@UStreamingResourceCatalog@TStreamManager@@@@UAEXXZ
-// FUNCTION: SHH 0x10f36da0 ?OnHeapReset@?$TArray@UStreamingResourceCatalog@TStreamManager@@@@UAEXXZ
-// FUNCTION: SHH 0x10f36e80 ?SetLength@?$TArray@UStreamingResourceCatalog@TStreamManager@@@@QAEXHABUStreamingResourceCatalog@TStreamManager@@@Z
-// FUNCTION: SHH 0x10f36f90 ??0?$TArray@UStreamingInstanceData@TStreamManager@@@@QAE@XZ
-// FUNCTION: SHH 0x10f37010 ??1?$TArray@UStreamingInstanceData@TStreamManager@@@@UAE@XZ
-// FUNCTION: SHH 0x10f37120 ?Reset@?$TArray@UStreamingInstanceData@TStreamManager@@@@QAEXXZ
-// FUNCTION: SHH 0x10f371f0 ?OnHeapSwitch@?$TArray@UStreamingInstanceData@TStreamManager@@@@UAEXXZ
-// FUNCTION: SHH 0x10f37230 ?OnHeapReset@?$TArray@UStreamingInstanceData@TStreamManager@@@@UAEXXZ
-// FUNCTION: SHH 0x10f37310 ?Add@?$TArray@UStreamingInstanceData@TStreamManager@@@@QAEHABUStreamingInstanceData@TStreamManager@@@Z
-// FUNCTION: SHH 0x10f37460 ?Remove@?$TArray@UStreamingInstanceData@TStreamManager@@@@QAE_NH@Z
-// FUNCTION: SHH 0x10f37530 ??1?$TArray@UTDuplicateResource@@@@UAE@XZ
-// FUNCTION: SHH 0x10f37630 ?OnHeapSwitch@?$TArray@UTDuplicateResource@@@@UAEXXZ
-// FUNCTION: SHH 0x10f37670 ?OnHeapReset@?$TArray@UTDuplicateResource@@@@UAEXXZ
-// FUNCTION: SHH 0x10f37740 ?Add@?$TArray@UTDuplicateResource@@@@QAEHABUTDuplicateResource@@@Z
-// FUNCTION: SHH 0x10f37900 ?Add@?$TArray@UStreamingStatusAttributes@@@@QAEHABUStreamingStatusAttributes@@@Z
-// FUNCTION: SHH 0x10f37cf0 ?At@?$TArray@UStreamingBucket@TStreamManager@@@@QAEAAUStreamingBucket@TStreamManager@@H@Z
-// FUNCTION: SHH 0x10f37de0 ?Erase@?$TArray@UStreamingBucket@TStreamManager@@@@QAEXPAUStreamingBucket@TStreamManager@@0@Z
-// FUNCTION: SHH 0x10f37ed0 ?Expand@?$TArray@UStreamingBucket@TStreamManager@@@@AAEXH@Z
-// FUNCTION: SHH 0x10f37f70 ?MoveToNewBuffer@?$TArray@UStreamingBucket@TStreamManager@@@@AAEXXZ
-// FUNCTION: SHH 0x10f38050 ??$Destroy@PAUStreamingBucket@TStreamManager@@@opt@@YAXPAUStreamingBucket@TStreamManager@@0@Z
-// FUNCTION: SHH 0x10f380b0 ?At@?$TArray@UStreamingGroup@TStreamManager@@@@QAEAAUStreamingGroup@TStreamManager@@H@Z
-// FUNCTION: SHH 0x10f381a0 ?Expand@?$TArray@UStreamingGroup@TStreamManager@@@@AAEXH@Z
-// FUNCTION: SHH 0x10f38240 ?MoveToNewBuffer@?$TArray@UStreamingGroup@TStreamManager@@@@AAEXXZ
-// FUNCTION: SHH 0x10f38320 ??$Destroy@PAUStreamingGroup@TStreamManager@@@opt@@YAXPAUStreamingGroup@TStreamManager@@0@Z
-// FUNCTION: SHH 0x10f38380 ?At@?$TArray@UStreamingSector@TStreamManager@@@@QAEAAUStreamingSector@TStreamManager@@H@Z
-// FUNCTION: SHH 0x10f38470 ?Expand@?$TArray@UStreamingSector@TStreamManager@@@@AAEXH@Z
-// FUNCTION: SHH 0x10f38510 ?MoveToNewBuffer@?$TArray@UStreamingSector@TStreamManager@@@@AAEXXZ
-// FUNCTION: SHH 0x10f385f0 ?At@?$TArray@UStreamingCallback@TStreamManager@@@@QAEAAUStreamingCallback@TStreamManager@@H@Z
-// FUNCTION: SHH 0x10f386e0 ?Expand@?$TArray@UStreamingCallback@TStreamManager@@@@AAEXH@Z
-// FUNCTION: SHH 0x10f38780 ?MoveToNewBuffer@?$TArray@UStreamingCallback@TStreamManager@@@@AAEXXZ
-// FUNCTION: SHH 0x10f38860 ?At@?$TArray@UStreamingResourceCatalog@TStreamManager@@@@QAEAAUStreamingResourceCatalog@TStreamManager@@H@Z
-// FUNCTION: SHH 0x10f38950 ?Erase@?$TArray@UStreamingResourceCatalog@TStreamManager@@@@QAEXPAUStreamingResourceCatalog@TStreamManager@@0@Z
-// FUNCTION: SHH 0x10f38a50 ?Expand@?$TArray@UStreamingResourceCatalog@TStreamManager@@@@AAEXH@Z
-// FUNCTION: SHH 0x10f38af0 ?At@?$TArray@UStreamingInstanceData@TStreamManager@@@@QAEAAUStreamingInstanceData@TStreamManager@@H@Z
-// FUNCTION: SHH 0x10f38be0 ?Erase@?$TArray@UStreamingInstanceData@TStreamManager@@@@QAEXPAUStreamingInstanceData@TStreamManager@@0@Z
-// FUNCTION: SHH 0x10f38cf0 ?Expand@?$TArray@UStreamingInstanceData@TStreamManager@@@@AAEXH@Z
-// FUNCTION: SHH 0x10f38d90 ?MoveToNewBuffer@?$TArray@UStreamingInstanceData@TStreamManager@@@@AAEXXZ
-// FUNCTION: SHH 0x10f38e70 ?At@?$TArray@UTDuplicateResource@@@@QAEAAUTDuplicateResource@@H@Z
-// FUNCTION: SHH 0x10f38f60 ?Expand@?$TArray@UTDuplicateResource@@@@AAEXH@Z
-// FUNCTION: SHH 0x10f39000 ?MoveToNewBuffer@?$TArray@UTDuplicateResource@@@@AAEXXZ
-// FUNCTION: SHH 0x10f390f0 ??$Destroy@PAUTDuplicateResource@@@opt@@YAXPAUTDuplicateResource@@0@Z
-// FUNCTION: SHH 0x10f39150 ?Expand@?$TArray@UStreamingStatusAttributes@@@@AAEXH@Z
-// FUNCTION: SHH 0x10f391f0 ?MoveToNewBuffer@?$TArray@UStreamingStatusAttributes@@@@AAEXXZ
-// FUNCTION: SHH 0x10f39310 ?SetAllocLength@?$TArray@UStreamingBucket@TStreamManager@@@@QAEXH@Z
-// FUNCTION: SHH 0x10f394e0 ?Allocate@?$TArray@UStreamingBucket@TStreamManager@@@@CAPAUStreamingBucket@TStreamManager@@H@Z
-// FUNCTION: SHH 0x10f39530 ?SetAllocLength@?$TArray@UStreamingGroup@TStreamManager@@@@QAEXH@Z
-// FUNCTION: SHH 0x10f39700 ?Allocate@?$TArray@UStreamingGroup@TStreamManager@@@@CAPAUStreamingGroup@TStreamManager@@H@Z
-// FUNCTION: SHH 0x10f39750 ?SetAllocLength@?$TArray@UStreamingSector@TStreamManager@@@@QAEXH@Z
-// FUNCTION: SHH 0x10f39980 ?Allocate@?$TArray@UStreamingSector@TStreamManager@@@@CAPAUStreamingSector@TStreamManager@@H@Z
-// FUNCTION: SHH 0x10f399d0 ?SetAllocLength@?$TArray@UStreamingCallback@TStreamManager@@@@QAEXH@Z
-// FUNCTION: SHH 0x10f39c00 ?Allocate@?$TArray@UStreamingCallback@TStreamManager@@@@CAPAUStreamingCallback@TStreamManager@@H@Z
-// FUNCTION: SHH 0x10f39c50 ?SetAllocLength@?$TArray@UStreamingResourceCatalog@TStreamManager@@@@QAEXH@Z
-// FUNCTION: SHH 0x10f39e80 ?SetAllocLength@?$TArray@UStreamingInstanceData@TStreamManager@@@@QAEXH@Z
-// FUNCTION: SHH 0x10f3a0b0 ?Allocate@?$TArray@UStreamingInstanceData@TStreamManager@@@@CAPAUStreamingInstanceData@TStreamManager@@H@Z
-// FUNCTION: SHH 0x10f3a100 ?SetAllocLength@?$TArray@UTDuplicateResource@@@@QAEXH@Z
-// FUNCTION: SHH 0x10f3a2e0 ?Allocate@?$TArray@UTDuplicateResource@@@@CAPAUTDuplicateResource@@H@Z
-// FUNCTION: SHH 0x10f3a330 ?SetAllocLength@?$TArray@UStreamingStatusAttributes@@@@QAEXH@Z
-// FUNCTION: SHH 0x10f3a510 ?Allocate@?$TArray@UStreamingStatusAttributes@@@@CAPAUStreamingStatusAttributes@@H@Z
-// FUNCTION: SHH 0x10f3a560 ??$Move@PAUStreamingBucket@TStreamManager@@PAU12@@opt@@YAXPAUStreamingBucket@TStreamManager@@00@Z
-// FUNCTION: SHH 0x10f3a610 ?Erase@?$TArray@UStreamingGroup@TStreamManager@@@@QAEXPAUStreamingGroup@TStreamManager@@0@Z
-// FUNCTION: SHH 0x10f3a700 ??$Move@PAUStreamingGroup@TStreamManager@@PAU12@@opt@@YAXPAUStreamingGroup@TStreamManager@@00@Z
-// FUNCTION: SHH 0x10f3a7b0 ?Erase@?$TArray@UStreamingSector@TStreamManager@@@@QAEXPAUStreamingSector@TStreamManager@@0@Z
-// FUNCTION: SHH 0x10f3a8b0 ?Erase@?$TArray@UStreamingCallback@TStreamManager@@@@QAEXPAUStreamingCallback@TStreamManager@@0@Z
-// FUNCTION: SHH 0x10f3a9b0 ?Allocate@?$TArray@UStreamingResourceCatalog@TStreamManager@@@@CAPAUStreamingResourceCatalog@TStreamManager@@H@Z
-// FUNCTION: SHH 0x10f3aa00 ?Erase@?$TArray@UTDuplicateResource@@@@QAEXPAUTDuplicateResource@@0@Z
-// FUNCTION: SHH 0x10f3ab00 ??$Move@PAUTDuplicateResource@@PAU1@@opt@@YAXPAUTDuplicateResource@@00@Z
-// FUNCTION: SHH 0x10f3abc0 ?Erase@?$TArray@UStreamingStatusAttributes@@@@QAEXPAUStreamingStatusAttributes@@0@Z
-// FUNCTION: SHH 0x10f3ad70 ??$placement_new@UStreamingStatusAttributes@@U1@@@YAPAUStreamingStatusAttributes@@PAXABU0@@Z
+// FUNCTION: SHH 0x10f35660 ??0?$TArray@UStreamingBucket@TStreamManager@@@@QAE@XZ // STUB: SHH360 0x82a257d0
+// FUNCTION: SHH 0x10f356e0 ??1?$TArray@UStreamingBucket@TStreamManager@@@@UAE@XZ // STUB: SHH360 0x82a2a000
+// FUNCTION: SHH 0x10f357e0 ?Reset@?$TArray@UStreamingBucket@TStreamManager@@@@QAEXXZ // STUB: SHH360 0x82a2a0a0
+// FUNCTION: SHH 0x10f358a0 ?OnHeapSwitch@?$TArray@UStreamingBucket@TStreamManager@@@@UAEXXZ // STUB: SHH360 0x82a25828
+// FUNCTION: SHH 0x10f358e0 ?OnHeapReset@?$TArray@UStreamingBucket@TStreamManager@@@@UAEXXZ // STUB: SHH360 0x82a2a130
+// FUNCTION: SHH 0x10f359b0 ?Add@?$TArray@UStreamingBucket@TStreamManager@@@@QAEHABUStreamingBucket@TStreamManager@@@Z // STUB: SHH360 0x82a2d980
+// FUNCTION: SHH 0x10f35b40 ?Remove@?$TArray@UStreamingBucket@TStreamManager@@@@QAE_NH@Z // STUB: SHH360 0x82a2cef0
+// FUNCTION: SHH 0x10f35bb0 ??0?$TArray@UStreamingGroup@TStreamManager@@@@QAE@XZ // STUB: SHH360 0x82a25850
+// FUNCTION: SHH 0x10f35c30 ??1?$TArray@UStreamingGroup@TStreamManager@@@@UAE@XZ // STUB: SHH360 0x82a2a1c0
+// FUNCTION: SHH 0x10f35d30 ?Reset@?$TArray@UStreamingGroup@TStreamManager@@@@QAEXXZ // STUB: SHH360 0x82a2a268
+// FUNCTION: SHH 0x10f35df0 ?OnHeapSwitch@?$TArray@UStreamingGroup@TStreamManager@@@@UAEXXZ // STUB: SHH360 0x82a258a8
+// FUNCTION: SHH 0x10f35e30 ?OnHeapReset@?$TArray@UStreamingGroup@TStreamManager@@@@UAEXXZ // STUB: SHH360 0x82a2a300
+// FUNCTION: SHH 0x10f35f00 ?Add@?$TArray@UStreamingGroup@TStreamManager@@@@QAEHABUStreamingGroup@TStreamManager@@@Z // STUB: SHH360 0x82a2da98
+// FUNCTION: SHH 0x10f36090 ??0?$TArray@UStreamingSector@TStreamManager@@@@QAE@XZ // STUB: SHH360 0x82a258d0
+// FUNCTION: SHH 0x10f36110 ??1?$TArray@UStreamingSector@TStreamManager@@@@UAE@XZ // STUB: SHH360 0x82a28560
+// FUNCTION: SHH 0x10f36220 ?Reset@?$TArray@UStreamingSector@TStreamManager@@@@QAEXXZ // STUB: SHH360 0x82a285d8
+// FUNCTION: SHH 0x10f362f0 ?OnHeapSwitch@?$TArray@UStreamingSector@TStreamManager@@@@UAEXXZ // STUB: SHH360 0x82a25928
+// FUNCTION: SHH 0x10f36330 ?OnHeapReset@?$TArray@UStreamingSector@TStreamManager@@@@UAEXXZ // STUB: SHH360 0x82a28640
+// FUNCTION: SHH 0x10f36410 ?Add@?$TArray@UStreamingSector@TStreamManager@@@@QAEHABUStreamingSector@TStreamManager@@@Z // STUB: SHH360 0x82a2dbc0
+// FUNCTION: SHH 0x10f36570 ??0?$TArray@UStreamingCallback@TStreamManager@@@@QAE@XZ // STUB: SHH360 0x82a25950
+// FUNCTION: SHH 0x10f365f0 ??1?$TArray@UStreamingCallback@TStreamManager@@@@UAE@XZ // STUB: SHH360 0x82a286a8
+// FUNCTION: SHH 0x10f36700 ?Reset@?$TArray@UStreamingCallback@TStreamManager@@@@QAEXXZ // STUB: SHH360 0x82a28720
+// FUNCTION: SHH 0x10f367d0 ?OnHeapSwitch@?$TArray@UStreamingCallback@TStreamManager@@@@UAEXXZ // STUB: SHH360 0x82a259a8
+// FUNCTION: SHH 0x10f36810 ?OnHeapReset@?$TArray@UStreamingCallback@TStreamManager@@@@UAEXXZ // STUB: SHH360 0x82a28788
+// FUNCTION: SHH 0x10f368f0 ?Add@?$TArray@UStreamingCallback@TStreamManager@@@@QAEHABUStreamingCallback@TStreamManager@@@Z // STUB: SHH360 0x82a2dc80
+// FUNCTION: SHH 0x10f36a50 ?Reset@?$TArray@PAUTResource_Base@@@@QAEXXZ // STUB: SHH360 0x82a287f0
+// FUNCTION: SHH 0x10f36b00 ??0?$TArray@UStreamingResourceCatalog@TStreamManager@@@@QAE@XZ // STUB: SHH360 0x82a259d0
+// FUNCTION: SHH 0x10f36b80 ??1?$TArray@UStreamingResourceCatalog@TStreamManager@@@@UAE@XZ // STUB: SHH360 0x82a28858
+// FUNCTION: SHH 0x10f36c90 ?Reset@?$TArray@UStreamingResourceCatalog@TStreamManager@@@@QAEXXZ // STUB: SHH360 0x82a288d0
+// FUNCTION: SHH 0x10f36d60 ?OnHeapSwitch@?$TArray@UStreamingResourceCatalog@TStreamManager@@@@UAEXXZ // STUB: SHH360 0x82a25a28
+// FUNCTION: SHH 0x10f36da0 ?OnHeapReset@?$TArray@UStreamingResourceCatalog@TStreamManager@@@@UAEXXZ // STUB: SHH360 0x82a28938
+// FUNCTION: SHH 0x10f36e80 ?SetLength@?$TArray@UStreamingResourceCatalog@TStreamManager@@@@QAEXHABUStreamingResourceCatalog@TStreamManager@@@Z // STUB: SHH360 0x82a2dd40
+// FUNCTION: SHH 0x10f36f90 ??0?$TArray@UStreamingInstanceData@TStreamManager@@@@QAE@XZ // STUB: SHH360 0x82a25a50
+// FUNCTION: SHH 0x10f37010 ??1?$TArray@UStreamingInstanceData@TStreamManager@@@@UAE@XZ // STUB: SHH360 0x82a289a0
+// FUNCTION: SHH 0x10f37120 ?Reset@?$TArray@UStreamingInstanceData@TStreamManager@@@@QAEXXZ // STUB: SHH360 0x82a28a18
+// FUNCTION: SHH 0x10f371f0 ?OnHeapSwitch@?$TArray@UStreamingInstanceData@TStreamManager@@@@UAEXXZ // STUB: SHH360 0x82a25aa8
+// FUNCTION: SHH 0x10f37230 ?OnHeapReset@?$TArray@UStreamingInstanceData@TStreamManager@@@@UAEXXZ // STUB: SHH360 0x82a28a80
+// FUNCTION: SHH 0x10f37310 ?Add@?$TArray@UStreamingInstanceData@TStreamManager@@@@QAEHABUStreamingInstanceData@TStreamManager@@@Z // STUB: SHH360 0x82a2ddf0
+// FUNCTION: SHH 0x10f37460 ?Remove@?$TArray@UStreamingInstanceData@TStreamManager@@@@QAE_NH@Z // STUB: SHH360 0x82a2a398
+// FUNCTION: SHH 0x10f37530 ??1?$TArray@UTDuplicateResource@@@@UAE@XZ // STUB: SHH360 0x82a2a3f8
+// FUNCTION: SHH 0x10f37630 ?OnHeapSwitch@?$TArray@UTDuplicateResource@@@@UAEXXZ // STUB: SHH360 0x82a25b28
+// FUNCTION: SHH 0x10f37670 ?OnHeapReset@?$TArray@UTDuplicateResource@@@@UAEXXZ // STUB: SHH360 0x82a2a498
+// FUNCTION: SHH 0x10f37740 ?Add@?$TArray@UTDuplicateResource@@@@QAEHABUTDuplicateResource@@@Z // STUB: SHH360 0x82a2df00
+// FUNCTION: SHH 0x10f37900 ?Add@?$TArray@UStreamingStatusAttributes@@@@QAEHABUStreamingStatusAttributes@@@Z // STUB: SHH360 0x82a2e018
+// FUNCTION: SHH 0x10f37cf0 ?At@?$TArray@UStreamingBucket@TStreamManager@@@@QAEAAUStreamingBucket@TStreamManager@@H@Z // STUB: SHH360 0x82a25c10
+// FUNCTION: SHH 0x10f37de0 ?Erase@?$TArray@UStreamingBucket@TStreamManager@@@@QAEXPAUStreamingBucket@TStreamManager@@0@Z // STUB: SHH360 0x82a2a618
+// FUNCTION: SHH 0x10f37ed0 ?Expand@?$TArray@UStreamingBucket@TStreamManager@@@@AAEXH@Z // STUB: SHH360 0x82a2cf50
+// FUNCTION: SHH 0x10f37f70 ?MoveToNewBuffer@?$TArray@UStreamingBucket@TStreamManager@@@@AAEXXZ // STUB: SHH360 0x82a2a708
+// FUNCTION: SHH 0x10f38050 ??$Destroy@PAUStreamingBucket@TStreamManager@@@opt@@YAXPAUStreamingBucket@TStreamManager@@0@Z // STUB: SHH360 0x82a28c28
+// FUNCTION: SHH 0x10f380b0 ?At@?$TArray@UStreamingGroup@TStreamManager@@@@QAEAAUStreamingGroup@TStreamManager@@H@Z // STUB: SHH360 0x82a25cc0
+// FUNCTION: SHH 0x10f381a0 ?Expand@?$TArray@UStreamingGroup@TStreamManager@@@@AAEXH@Z // STUB: SHH360 0x82a2cff8
+// FUNCTION: SHH 0x10f38240 ?MoveToNewBuffer@?$TArray@UStreamingGroup@TStreamManager@@@@AAEXXZ // STUB: SHH360 0x82a2a7b8
+// FUNCTION: SHH 0x10f38320 ??$Destroy@PAUStreamingGroup@TStreamManager@@@opt@@YAXPAUStreamingGroup@TStreamManager@@0@Z // STUB: SHH360 0x82a28c58
+// FUNCTION: SHH 0x10f38380 ?At@?$TArray@UStreamingSector@TStreamManager@@@@QAEAAUStreamingSector@TStreamManager@@H@Z // STUB: SHH360 0x82a25d70
+// FUNCTION: SHH 0x10f38470 ?Expand@?$TArray@UStreamingSector@TStreamManager@@@@AAEXH@Z // STUB: SHH360 0x82a2d0a0
+// FUNCTION: SHH 0x10f38510 ?MoveToNewBuffer@?$TArray@UStreamingSector@TStreamManager@@@@AAEXXZ // STUB: SHH360 0x82a2a878
+// FUNCTION: SHH 0x10f385f0 ?At@?$TArray@UStreamingCallback@TStreamManager@@@@QAEAAUStreamingCallback@TStreamManager@@H@Z // STUB: SHH360 0x82a25e18
+// FUNCTION: SHH 0x10f386e0 ?Expand@?$TArray@UStreamingCallback@TStreamManager@@@@AAEXH@Z // STUB: SHH360 0x82a2d148
+// FUNCTION: SHH 0x10f38780 ?MoveToNewBuffer@?$TArray@UStreamingCallback@TStreamManager@@@@AAEXXZ // STUB: SHH360 0x82a2a918
+// FUNCTION: SHH 0x10f38860 ?At@?$TArray@UStreamingResourceCatalog@TStreamManager@@@@QAEAAUStreamingResourceCatalog@TStreamManager@@H@Z // STUB: SHH360 0x82a25ec0
+// FUNCTION: SHH 0x10f38950 ?Erase@?$TArray@UStreamingResourceCatalog@TStreamManager@@@@QAEXPAUStreamingResourceCatalog@TStreamManager@@0@Z // STUB: SHH360 0x82a28c88
+// FUNCTION: SHH 0x10f38a50 ?Expand@?$TArray@UStreamingResourceCatalog@TStreamManager@@@@AAEXH@Z // STUB: SHH360 0x82a2d1f0
+// FUNCTION: SHH 0x10f38af0 ?At@?$TArray@UStreamingInstanceData@TStreamManager@@@@QAEAAUStreamingInstanceData@TStreamManager@@H@Z // STUB: SHH360 0x82a25f68
+// FUNCTION: SHH 0x10f38be0 ?Erase@?$TArray@UStreamingInstanceData@TStreamManager@@@@QAEXPAUStreamingInstanceData@TStreamManager@@0@Z // STUB: SHH360 0x82a28d38
+// FUNCTION: SHH 0x10f38cf0 ?Expand@?$TArray@UStreamingInstanceData@TStreamManager@@@@AAEXH@Z // STUB: SHH360 0x82a2d298
+// FUNCTION: SHH 0x10f38d90 ?MoveToNewBuffer@?$TArray@UStreamingInstanceData@TStreamManager@@@@AAEXXZ // STUB: SHH360 0x82a2a9b8
+// FUNCTION: SHH 0x10f38e70 ?At@?$TArray@UTDuplicateResource@@@@QAEAAUTDuplicateResource@@H@Z // STUB: SHH360 0x82a26010
+// FUNCTION: SHH 0x10f38f60 ?Expand@?$TArray@UTDuplicateResource@@@@AAEXH@Z // STUB: SHH360 0x82a2d340
+// FUNCTION: SHH 0x10f39000 ?MoveToNewBuffer@?$TArray@UTDuplicateResource@@@@AAEXXZ // STUB: SHH360 0x82a2aa68
+// FUNCTION: SHH 0x10f390f0 ??$Destroy@PAUTDuplicateResource@@@opt@@YAXPAUTDuplicateResource@@0@Z // STUB: SHH360 0x82a28e00
+// FUNCTION: SHH 0x10f39150 ?Expand@?$TArray@UStreamingStatusAttributes@@@@AAEXH@Z // STUB: SHH360 0x82a2d3e8
+// FUNCTION: SHH 0x10f391f0 ?MoveToNewBuffer@?$TArray@UStreamingStatusAttributes@@@@AAEXXZ // STUB: SHH360 0x82a2ab18
+// FUNCTION: SHH 0x10f39310 ?SetAllocLength@?$TArray@UStreamingBucket@TStreamManager@@@@QAEXH@Z // STUB: SHH360 0x82a2aba8
+// FUNCTION: SHH 0x10f394e0 ?Allocate@?$TArray@UStreamingBucket@TStreamManager@@@@CAPAUStreamingBucket@TStreamManager@@H@Z // STUB: SHH360 0x82a260f8
+// FUNCTION: SHH 0x10f39530 ?SetAllocLength@?$TArray@UStreamingGroup@TStreamManager@@@@QAEXH@Z // STUB: SHH360 0x82a2ace8
+// FUNCTION: SHH 0x10f39700 ?Allocate@?$TArray@UStreamingGroup@TStreamManager@@@@CAPAUStreamingGroup@TStreamManager@@H@Z // STUB: SHH360 0x82a26120
+// FUNCTION: SHH 0x10f39750 ?SetAllocLength@?$TArray@UStreamingSector@TStreamManager@@@@QAEXH@Z // STUB: SHH360 0x82a2ae50
+// FUNCTION: SHH 0x10f39980 ?Allocate@?$TArray@UStreamingSector@TStreamManager@@@@CAPAUStreamingSector@TStreamManager@@H@Z // STUB: SHH360 0x82a26150
+// FUNCTION: SHH 0x10f399d0 ?SetAllocLength@?$TArray@UStreamingCallback@TStreamManager@@@@QAEXH@Z // STUB: SHH360 0x82a2af98
+// FUNCTION: SHH 0x10f39c00 ?Allocate@?$TArray@UStreamingCallback@TStreamManager@@@@CAPAUStreamingCallback@TStreamManager@@H@Z // STUB: SHH360 0x82a26180
+// FUNCTION: SHH 0x10f39c50 ?SetAllocLength@?$TArray@UStreamingResourceCatalog@TStreamManager@@@@QAEXH@Z // STUB: SHH360 0x82a2b0e0
+// FUNCTION: SHH 0x10f39e80 ?SetAllocLength@?$TArray@UStreamingInstanceData@TStreamManager@@@@QAEXH@Z // STUB: SHH360 0x82a2b228
+// FUNCTION: SHH 0x10f3a0b0 ?Allocate@?$TArray@UStreamingInstanceData@TStreamManager@@@@CAPAUStreamingInstanceData@TStreamManager@@H@Z // STUB: SHH360 0x82a261b8
+// FUNCTION: SHH 0x10f3a100 ?SetAllocLength@?$TArray@UTDuplicateResource@@@@QAEXH@Z // STUB: SHH360 0x82a2b398
+// FUNCTION: SHH 0x10f3a2e0 ?Allocate@?$TArray@UTDuplicateResource@@@@CAPAUTDuplicateResource@@H@Z // STUB: SHH360 0x82a261e8
+// FUNCTION: SHH 0x10f3a330 ?SetAllocLength@?$TArray@UStreamingStatusAttributes@@@@QAEXH@Z // STUB: SHH360 0x82a2b4d0
+// FUNCTION: SHH 0x10f3a510 ?Allocate@?$TArray@UStreamingStatusAttributes@@@@CAPAUStreamingStatusAttributes@@H@Z // STUB: SHH360 0x82a26210
+// FUNCTION: SHH 0x10f3a560 ??$Move@PAUStreamingBucket@TStreamManager@@PAU12@@opt@@YAXPAUStreamingBucket@TStreamManager@@00@Z // STUB: SHH360 0x82a29050
+// FUNCTION: SHH 0x10f3a610 ?Erase@?$TArray@UStreamingGroup@TStreamManager@@@@QAEXPAUStreamingGroup@TStreamManager@@0@Z // STUB: SHH360 0x82a29080
+// FUNCTION: SHH 0x10f3a700 ??$Move@PAUStreamingGroup@TStreamManager@@PAU12@@opt@@YAXPAUStreamingGroup@TStreamManager@@00@Z // STUB: SHH360 0x82a291a0
+// FUNCTION: SHH 0x10f3a7b0 ?Erase@?$TArray@UStreamingSector@TStreamManager@@@@QAEXPAUStreamingSector@TStreamManager@@0@Z // STUB: SHH360 0x82a26950
+// FUNCTION: SHH 0x10f3a8b0 ?Erase@?$TArray@UStreamingCallback@TStreamManager@@@@QAEXPAUStreamingCallback@TStreamManager@@0@Z // STUB: SHH360 0x82a26a38
+// FUNCTION: SHH 0x10f3a9b0 ?Allocate@?$TArray@UStreamingResourceCatalog@TStreamManager@@@@CAPAUStreamingResourceCatalog@TStreamManager@@H@Z // STUB: SHH360 0x82a26330
+// FUNCTION: SHH 0x10f3aa00 ?Erase@?$TArray@UTDuplicateResource@@@@QAEXPAUTDuplicateResource@@0@Z // STUB: SHH360 0x82a29320
+// FUNCTION: SHH 0x10f3ab00 ??$Move@PAUTDuplicateResource@@PAU1@@opt@@YAXPAUTDuplicateResource@@00@Z // STUB: SHH360 0x82a293f8
+// FUNCTION: SHH 0x10f3abc0 ?Erase@?$TArray@UStreamingStatusAttributes@@@@QAEXPAUStreamingStatusAttributes@@0@Z // STUB: SHH360 0x82a26bb0
+// FUNCTION: SHH 0x10f3ad70 ??$placement_new@UStreamingStatusAttributes@@U1@@@YAPAUStreamingStatusAttributes@@PAXABU0@@Z // STUB: SHH360 0x82a26550
 
 // Template instances emitted by this object.
 template TArray<TStreamManager::StreamingBucket>::TArray();

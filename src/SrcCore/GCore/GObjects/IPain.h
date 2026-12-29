@@ -26,7 +26,7 @@ struct IPain : public IEntity /* +0x0 */ {
 		scripting::TSequence* m_pSequence; /* +0x008 */
 		int m_handle; /* +0x00C */
 	}; // sizeof 0x10
-	INSTANCE_DECLARE(IPain, IEntity, true) // FUNCTION: SHH 0x104d6e50 // FUNCTION: SHH 0x104d6e80 // FUNCTION: SHH 0x104d6f10 // FUNCTION: SHH 0x104d6f40 // FUNCTION: SHH 0x104d6f60
+	INSTANCE_DECLARE(IPain, IEntity, true) // FUNCTION: SHH 0x104d6e50 // FUNCTION: SHH 0x104d6e80 // FUNCTION: SHH 0x104d6f10 // FUNCTION: SHH 0x104d6f40 // FUNCTION: SHH 0x104d6f60 // FUNCTION: SHH360 0x825066c0 // FUNCTION: SHH360 0x825066f8 // FUNCTION: SHH360 0x82506788 // FUNCTION: SHH360 0x82506690 // FUNCTION: SHH360 0x825066a0
 	bool m_enabled; /* +0x210 */
 	bool m_triggerToggles; /* +0x211 */
 	bool m_TurnOffAfterHit; /* +0x212 */
@@ -60,7 +60,7 @@ struct IPain : public IEntity /* +0x0 */ {
 	virtual void Event_Delete(); // override, ipain.cpp:370
 	virtual void InitInLevel(); // override, ipain.cpp:101
 	virtual void SetState(bool bState); // ipain.cpp:345
-	virtual bool ModifiesPaths() { return m_affectsEnemies; } // FUNCTION: SHH 0x104d6f70
+	virtual bool ModifiesPaths() { return m_affectsEnemies; } // FUNCTION: SHH 0x104d6f70 // FUNCTION: SHH360 0x825066a8
 	virtual bool InitModifyNetworkOn(); // ipain.cpp:96
 	virtual void UnTrigger(); // override, ipain.cpp:329
 	virtual bool QueryReactionClassify(TArray<TString>& dList) const; // override, ipain.cpp:136
@@ -70,8 +70,8 @@ struct IPain : public IEntity /* +0x0 */ {
 protected:
 	virtual bool Affects(IObject* pObject); // ipain.cpp:453
 	virtual float Multisample(IObject* pObject, int handle); // ipain.cpp:472
-	virtual void Object_Enter(IObject* pObject) { } // FUNCTION: SHH 0x104d6f90
-	virtual void Object_Exit(IObject* pObject) { } // FUNCTION: SHH 0x104d6fa0
+	virtual void Object_Enter(IObject* pObject) { } // FUNCTION: SHH 0x104d6f90 // FUNCTION: SHH360 0x825066b0
+	virtual void Object_Exit(IObject* pObject) { } // FUNCTION: SHH 0x104d6fa0 // FUNCTION: SHH360 0x825066b8
 }; // sizeof 0x2B0
 
 #endif

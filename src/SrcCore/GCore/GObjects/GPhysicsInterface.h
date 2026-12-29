@@ -19,8 +19,8 @@ struct TRigidBody;
 struct TCollisionRep;
 
 struct TShapeCreator : public TRTTI /* +0x0 */ {
-	RTTI_DECLARE_NO_ID(TShapeCreator, TRTTI) // FUNCTION: SHH 0x10f9f530 // FUNCTION: SHH 0x10f9f560 // FUNCTION: SHH 0x10f9f600 // FUNCTION: SHH 0x10f9f630
-	virtual ~TShapeCreator() {} // FUNCTION: SHH 0x10f9f650
+	RTTI_DECLARE_NO_ID(TShapeCreator, TRTTI) // FUNCTION: SHH 0x10f9f530 // FUNCTION: SHH 0x10f9f560 // FUNCTION: SHH 0x10f9f600 // FUNCTION: SHH 0x10f9f630 // FUNCTION: SHH360 0x829c8d20 // FUNCTION: SHH360 0x829c8d58 // FUNCTION: SHH360 0x829c8df0 // FUNCTION: SHH360 0x829c84a8
+	virtual ~TShapeCreator() {} // FUNCTION: SHH 0x10f9f650 // FUNCTION: SHH360 0x829c8458
 	virtual void AddShape(const physics::TShape&, const TMatrix4&) = 0; // vtbl slot 5
 }; // sizeof 0x4
 

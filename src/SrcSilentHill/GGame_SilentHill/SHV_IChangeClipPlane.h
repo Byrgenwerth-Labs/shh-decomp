@@ -9,7 +9,7 @@ struct IInstance;
 struct TRndCamera;
 struct IChangeClipPlane : public IEntity
 {
-	INSTANCE_DECLARE(IChangeClipPlane, IEntity, true) // FUNCTION: SHH 0x10e28250 // FUNCTION: SHH 0x10e28280 // FUNCTION: SHH 0x10e28310 // FUNCTION: SHH 0x10e28340 // FUNCTION: SHH 0x10e28360
+	INSTANCE_DECLARE(IChangeClipPlane, IEntity, true) // FUNCTION: SHH 0x10e28250 // FUNCTION: SHH 0x10e28280 // FUNCTION: SHH 0x10e28310 // FUNCTION: SHH 0x10e28340 // FUNCTION: SHH 0x10e28360 // FUNCTION: SHH360 0x82b26cf8 // FUNCTION: SHH360 0x82b26d30 // FUNCTION: SHH360 0x82b26dc0 // FUNCTION: SHH360 0x82b26838 // FUNCTION: SHH360 0x82b26848
 	IChangeClipPlane(); // shv_ichangeclipplane.cpp:15
 	virtual void Prop_Serialize(); // override, shv_ichangeclipplane.cpp:61
 	virtual void Trigger(); // override, shv_ichangeclipplane.cpp:20

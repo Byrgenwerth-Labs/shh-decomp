@@ -20,7 +20,7 @@ static const char* s_dSkipActionDesc[] =
 #include "TInstRenderData.h"
 #include "StdDynArray.hpp"
 #include "StdTime.h"
-INSTANCE_IMPLEMENT(ICharacterGoto, IAIHint) // FUNCTION: SHH 0x107541b0 // FUNCTION: SHH 0x107541c0 // FUNCTION: SHH 0x107541d0 // FUNCTION: SHH 0x107541e0 // FUNCTION: SHH 0x107541f0 // Script registration and instance size await matching.
+INSTANCE_IMPLEMENT(ICharacterGoto, IAIHint) // FUNCTION: SHH 0x107541b0 // FUNCTION: SHH 0x107541c0 // FUNCTION: SHH 0x107541d0 // FUNCTION: SHH 0x107541e0 // FUNCTION: SHH 0x107541f0 // Script registration and instance size await matching. // FUNCTION: SHH360 0x826c0898 // FUNCTION: SHH360 0x826c08a8 // FUNCTION: SHH360 0x826c08b8 // FUNCTION: SHH360 0x826c08c0 // STUB: SHH360 0x826c08d0
 
 
 
@@ -94,7 +94,7 @@ INSTANCE_IMPLEMENT(ICharacterGoto, IAIHint) // FUNCTION: SHH 0x107541b0 // FUNCT
 
 
 
-ICharacterGoto::ICharacterGoto() // FUNCTION: SHH 0x10754230 // Array construction and member-initialization unwind states await matching.
+ICharacterGoto::ICharacterGoto() // FUNCTION: SHH 0x10754230 // Array construction and member-initialization unwind states await matching. // FUNCTION: SHH360 0x826c1440
 	: m_bKillOffScreen(false), m_bWaitingForKill(false)
 {
 	m_bKill = false;
@@ -109,13 +109,13 @@ ICharacterGoto::ICharacterGoto() // FUNCTION: SHH 0x10754230 // Array constructi
 	m_eHintType = HINTTYPE_CharacterGoto;
 	m_bObeyFacing = false;
 }
-void ICharacterGoto::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0x10754420 // The controller and base serialization calls await matching.
+void ICharacterGoto::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0x10754420 // The controller and base serialization calls await matching. // FUNCTION: SHH360 0x826c0900
 {
 	controller.Serialize();
 	IAIHint::SerializeProperties(aArchive);
 }
 
-void ICharacterGoto::Prop_Serialize() // FUNCTION: SHH 0x10754450
+void ICharacterGoto::Prop_Serialize() // FUNCTION: SHH 0x10754450 // FUNCTION: SHH360 0x826c2318
 {
 	Parent::Prop_Serialize();
 
@@ -153,7 +153,7 @@ const char* ICharacterGoto::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10754a
 {
 	return "CharacterGoto";
 }
-bool ICharacterGoto::Init() // FUNCTION: SHH 0x10754a10
+bool ICharacterGoto::Init() // FUNCTION: SHH 0x10754a10 // FUNCTION: SHH360 0x826c23f0
 {
 	if (!Parent::Init())
 		return false;
@@ -177,7 +177,7 @@ bool ICharacterGoto::Init() // FUNCTION: SHH 0x10754a10
 	return !m_dTaskCharacters.IsEmpty();
 }
 
-void ICharacterGoto::AddFactoryCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x10754bb0
+void ICharacterGoto::AddFactoryCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x10754bb0 // FUNCTION: SHH360 0x826c1800
 {
 	bool bFound = false;
 	for (int i = 0; i < m_dMoreCharacters.Length(); ++i)
@@ -189,12 +189,12 @@ void ICharacterGoto::AddFactoryCharacter(ICharacter* pCharacter) // FUNCTION: SH
 		m_dMoreCharacters.Add(pCharacter->GetID());
 }
 
-TString ICharacterGoto::GetSequence() // FUNCTION: SHH 0x10754c50 // The controller's returned string awaits matching.
+TString ICharacterGoto::GetSequence() // FUNCTION: SHH 0x10754c50 // The controller's returned string awaits matching. // FUNCTION: SHH360 0x826c0948
 {
 	return controller.GetSequence();
 }
 
-void ICharacterGoto::TriggerCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x10754c90
+void ICharacterGoto::TriggerCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x10754c90 // STUB: SHH360 0x826c0980
 {
 	if (pCharacter)
 	{
@@ -214,7 +214,7 @@ void ICharacterGoto::TriggerCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0
 }
 
 
-void ICharacterGoto::Trigger() // FUNCTION: SHH 0x10754d10
+void ICharacterGoto::Trigger() // FUNCTION: SHH 0x10754d10 // FUNCTION: SHH360 0x826c0f80
 {
 
 	Parent::Trigger();
@@ -229,7 +229,7 @@ void ICharacterGoto::Trigger() // FUNCTION: SHH 0x10754d10
 	}
 }
 
-bool ICharacterGoto::Activate(ICharacter* pCharacter) // FUNCTION: SHH 0x10754db0
+bool ICharacterGoto::Activate(ICharacter* pCharacter) // FUNCTION: SHH 0x10754db0 // STUB: SHH360 0x826c1908
 {
 	ResetOneTimeEvents(pCharacter);
 
@@ -248,7 +248,7 @@ bool ICharacterGoto::Activate(ICharacter* pCharacter) // FUNCTION: SHH 0x10754db
 }
 
 
-void ICharacterGoto::ResetOneTimeEvents(ICharacter* pCharacter) // FUNCTION: SHH 0x10754e70
+void ICharacterGoto::ResetOneTimeEvents(ICharacter* pCharacter) // FUNCTION: SHH 0x10754e70 // FUNCTION: SHH360 0x826c1a28
 {
 	for (int i = m_dDidTriggerWhenReachedForTheseCharacters.Length() - 1; i >= 0; --i)
 	{
@@ -263,7 +263,7 @@ void ICharacterGoto::ResetOneTimeEvents(ICharacter* pCharacter) // FUNCTION: SHH
 	}
 }
 
-bool ICharacterGoto::Deactivate(ICharacter* pCharacter) // FUNCTION: SHH 0x10754f50
+bool ICharacterGoto::Deactivate(ICharacter* pCharacter) // FUNCTION: SHH 0x10754f50 // FUNCTION: SHH360 0x826c1bd0
 {
 	for (int i = 0; i < m_dMovingCharacters.Length(); ++i)
 	{
@@ -277,7 +277,7 @@ bool ICharacterGoto::Deactivate(ICharacter* pCharacter) // FUNCTION: SHH 0x10754
 }
 
 
-void ICharacterGoto::UnTrigger() // FUNCTION: SHH 0x10754fd0
+void ICharacterGoto::UnTrigger() // FUNCTION: SHH 0x10754fd0 // STUB: SHH360 0x826c1068
 {
 	for (int i = 0; i < m_dMovingCharacters.Length(); ++i)
 	{
@@ -290,7 +290,7 @@ void ICharacterGoto::UnTrigger() // FUNCTION: SHH 0x10754fd0
 }
 
 
-void ICharacterGoto::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10755060
+void ICharacterGoto::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10755060 // STUB: SHH360 0x826c1150
 {
 	if (params.elapsed == 0.0)
 		return;
@@ -325,7 +325,7 @@ void ICharacterGoto::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1075506
 	TTimerManager::PopTimer(__FILE__, __LINE__);
 }
 
-TMatrix4 ICharacterGoto::SkipLocation(ICharacter* pCharacter) // FUNCTION: SHH 0x10755200
+TMatrix4 ICharacterGoto::SkipLocation(ICharacter* pCharacter) // FUNCTION: SHH 0x10755200 // FUNCTION: SHH360 0x826c0d78
 {
 	ASSERTMSG(pCharacter, "Invalid Character! Do not call Skip Location. Internal Error - Tell Michel.");
 
@@ -342,7 +342,7 @@ TMatrix4 ICharacterGoto::SkipLocation(ICharacter* pCharacter) // FUNCTION: SHH 0
 	return mat;
 }
 
-void ICharacterGoto::StopMoving(ICharacter* pCharacter) // FUNCTION: SHH 0x10755370
+void ICharacterGoto::StopMoving(ICharacter* pCharacter) // FUNCTION: SHH 0x10755370 // STUB: SHH360 0x826c0a18
 {
 
 
@@ -363,12 +363,12 @@ void ICharacterGoto::StopMoving(ICharacter* pCharacter) // FUNCTION: SHH 0x10755
 }
 
 
-void ICharacterGoto::Pausing(ICharacter* pCharacter) // FUNCTION: SHH 0x10755490 // The virtual TriggerWhenReached call awaits matching.
+void ICharacterGoto::Pausing(ICharacter* pCharacter) // FUNCTION: SHH 0x10755490 // The virtual TriggerWhenReached call awaits matching. // STUB: SHH360 0x826c0af0
 {
 	TriggerWhenReached(pCharacter);
 }
 
-void ICharacterGoto::TriggerWhenReached(ICharacter* pCharacter) // FUNCTION: SHH 0x107554c0
+void ICharacterGoto::TriggerWhenReached(ICharacter* pCharacter) // FUNCTION: SHH 0x107554c0 // FUNCTION: SHH360 0x826c1ce0
 {
 
 	for (int i = 0; i < m_dDidTriggerWhenReachedForTheseCharacters.Length(); ++i)
@@ -386,12 +386,12 @@ void ICharacterGoto::TriggerWhenReached(ICharacter* pCharacter) // FUNCTION: SHH
 }
 
 
-void ICharacterGoto::HandleArrival(TAI* pAI) // FUNCTION: SHH 0x10755590 // The base arrival call awaits matching.
+void ICharacterGoto::HandleArrival(TAI* pAI) // FUNCTION: SHH 0x10755590 // The base arrival call awaits matching. // FUNCTION: SHH360 0x826c0b00
 {
 	IAIHint::HandleArrival(pAI);
 }
 
-void ICharacterGoto::HandleUseComplete(TAI* pAI) // FUNCTION: SHH 0x107555b0
+void ICharacterGoto::HandleUseComplete(TAI* pAI) // FUNCTION: SHH 0x107555b0 // STUB: SHH360 0x826c1318
 {
 	IAIHint::HandleUseComplete(pAI);
 
@@ -417,7 +417,7 @@ void ICharacterGoto::HandleUseComplete(TAI* pAI) // FUNCTION: SHH 0x107555b0
 
 
 
-void ICharacterGoto::OnReachedGoto(ICharacter* pCharacter) // FUNCTION: SHH 0x10755630
+void ICharacterGoto::OnReachedGoto(ICharacter* pCharacter) // FUNCTION: SHH 0x10755630 // STUB: SHH360 0x826c1e10
 {
 	if (!pCharacter)
 		return;
@@ -500,14 +500,14 @@ void ICharacterGoto::OnReachedGoto(ICharacter* pCharacter) // FUNCTION: SHH 0x10
 
 
 
-ICharacter* ICharacterGoto::GetPrimaryCharacter() const // FUNCTION: SHH 0x10755870 // The array access and instance-pointer expansion await matching.
+ICharacter* ICharacterGoto::GetPrimaryCharacter() const // FUNCTION: SHH 0x10755870 // The array access and instance-pointer expansion await matching. // FUNCTION: SHH360 0x826c1398
 {
 	if (m_dTaskCharacters.Length() > 0)
 		return m_dTaskCharacters[0];
 
 	return 0;
 }
-void ICharacterGoto::OnSkip(ICharacter* pCharacter) // FUNCTION: SHH 0x107558c0
+void ICharacterGoto::OnSkip(ICharacter* pCharacter) // FUNCTION: SHH 0x107558c0 // STUB: SHH360 0x826c0b08
 {
 	switch (m_nSkipAction)
 	{
@@ -526,7 +526,7 @@ void ICharacterGoto::OnSkip(ICharacter* pCharacter) // FUNCTION: SHH 0x107558c0
 	}
 }
 
-bool ICharacterGoto::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x10755980
+bool ICharacterGoto::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x10755980 // STUB: SHH360 0x826c2510
 {
 	IObject::GetDebugWatchInfo(dList, mode, worldOrigin);
 	for (int i = 0; i < m_dMovingCharacters.Length(); ++i)
@@ -542,7 +542,7 @@ bool ICharacterGoto::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int m
 	}
 	return true;
 }
-void ICharacterGoto::GatherSequences(TSequenceUsageTracker* pTracker) // FUNCTION: SHH 0x10755ab0
+void ICharacterGoto::GatherSequences(TSequenceUsageTracker* pTracker) // FUNCTION: SHH 0x10755ab0 // STUB: SHH360 0x826c2070
 {
 	TArray<ICharacter*> dCharacters;
 	TGO::List_GetNearObject(reinterpret_cast<TArray<IObject*>&>(dCharacters), TProximity(), ICharacter::GetClassScriptDef(), true, -1, true);
@@ -561,13 +561,13 @@ void ICharacterGoto::GatherSequences(TSequenceUsageTracker* pTracker) // FUNCTIO
 	}
 }
 
-// FUNCTION: SHH 0x10756420 ??_EICharacterGoto@@UAEPAXI@Z // The character-goto behavior, property bindings or generated body needs retail verification.
+// FUNCTION: SHH 0x10756420 ??_EICharacterGoto@@UAEPAXI@Z // The character-goto behavior, property bindings or generated body needs retail verification. // FUNCTION: SHH360 0x826c17b0
 // FUNCTION: SHH 0x10756460 ??1ICharacterGoto@@UAE@XZ // The character-goto behavior, property bindings or generated body needs retail verification.
-// FUNCTION: SHH 0x10756580 ?FindItem@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QBE_NABU?$IInstancePtr@UICharacter@@@@AAH@Z
+// FUNCTION: SHH 0x10756580 ?FindItem@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QBE_NABU?$IInstancePtr@UICharacter@@@@AAH@Z // FUNCTION: SHH360 0x826c0ee8
 template bool TArray<IInstancePtr<ICharacter> >::FindItem(const IInstancePtr<ICharacter>&, int&) const;
-// FUNCTION: SHH 0x10756620 ??$Prop_AddInstPtr@UICharacterGoto@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UICharacterGoto@@@@G@Z
+// FUNCTION: SHH 0x10756620 ??$Prop_AddInstPtr@UICharacterGoto@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UICharacterGoto@@@@G@Z // FUNCTION: SHH360 0x826c2270
 template TProperty* TScriptDef::Prop_AddInstPtr<ICharacterGoto>(const char*, IInstancePtr<ICharacterGoto>&, unsigned short);
-// FUNCTION: SHH 0x107566e0 ?CreateInstance@?$TScriptDefTemplate@UICharacterGoto@@@@UAEPAUIInstance@@XZ // The character-goto behavior, property bindings or generated body needs retail verification.
-// FUNCTION: SHH 0x10756860 ?GetTypeInfo@?$TScriptDefTemplate@UICharacterGoto@@@@UAE?AUTTypeInfoPrim@@XZ // The character-goto behavior, property bindings or generated body needs retail verification.
-// FUNCTION: SHH 0x10756890 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharacterGoto@@@@MAEPAUIInstance@@XZ // The character-goto behavior, property bindings or generated body needs retail verification.
-// FUNCTION: SHH 0x10756a30 ??_G?$TScriptDefTemplate@UICharacterGoto@@@@UAEPAXI@Z // The character-goto behavior, property bindings or generated body needs retail verification.
+// FUNCTION: SHH 0x107566e0 ?CreateInstance@?$TScriptDefTemplate@UICharacterGoto@@@@UAEPAUIInstance@@XZ // The character-goto behavior, property bindings or generated body needs retail verification. // STUB: SHH360 0x826c0c10
+// FUNCTION: SHH 0x10756860 ?GetTypeInfo@?$TScriptDefTemplate@UICharacterGoto@@@@UAE?AUTTypeInfoPrim@@XZ // The character-goto behavior, property bindings or generated body needs retail verification. // FUNCTION: SHH360 0x826c0eb0
+// FUNCTION: SHH 0x10756890 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharacterGoto@@@@MAEPAUIInstance@@XZ // The character-goto behavior, property bindings or generated body needs retail verification. // STUB: SHH360 0x826c16b8
+// FUNCTION: SHH 0x10756a30 ??_G?$TScriptDefTemplate@UICharacterGoto@@@@UAEPAXI@Z // The character-goto behavior, property bindings or generated body needs retail verification. // STUB: SHH360 0x826c0ce8

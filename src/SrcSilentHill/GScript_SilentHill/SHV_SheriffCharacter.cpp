@@ -8,7 +8,7 @@ bool char_script_Sheriff::m_unDeadStripped;
 #include "SHV_HumanState_Wade.h"
 #include "SHV_HumanState_Precision.h"
 
-SCRIPT_CHARACTER_CLASS_INFO(char_script_Sheriff) // FUNCTION: SHH 0x109144a0 // FUNCTION: SHH 0x10914520
+SCRIPT_CHARACTER_CLASS_INFO(char_script_Sheriff) // FUNCTION: SHH 0x109144a0 // FUNCTION: SHH 0x10914520 // FUNCTION: SHH360 0x82ca0420 // FUNCTION: SHH360 0x82ca1500
 
 	m_classInfo->m_attackTable.Add("a_Human");
 	m_classInfo->m_reactionTable.Add("r_Human");
@@ -48,7 +48,7 @@ SCRIPT_CHARACTER_CLASS_INFO(char_script_Sheriff) // FUNCTION: SHH 0x109144a0 // 
 
 }
 
-void char_script_Sheriff::AddStates() // FUNCTION: SHH 0x109146e0
+void char_script_Sheriff::AddStates() // FUNCTION: SHH 0x109146e0 // FUNCTION: SHH360 0x82ca0900
 {
 
 	SCRIPT_CHARACTER_CONTEXT(char_script_Sheriff); parent::AddStates();
@@ -58,9 +58,9 @@ void char_script_Sheriff::AddStates() // FUNCTION: SHH 0x109146e0
 
 }
 
-void char_script_Sheriff::PreCache() // FUNCTION: SHH 0x10914830
+void char_script_Sheriff::PreCache() // FUNCTION: SHH 0x10914830 // FUNCTION: SHH360 0x82c9ffa0
 { parent::PreCache(); SCRIPT_CHARACTER_CONTEXT(char_script_Sheriff); }
-void char_script_Sheriff::InitScript() // FUNCTION: SHH 0x10914850
+void char_script_Sheriff::InitScript() // FUNCTION: SHH 0x10914850 // STUB: SHH360 0x82c9ffa8
 {
 
 
@@ -87,24 +87,24 @@ void char_script_Sheriff::InitScript() // FUNCTION: SHH 0x10914850
 	c.iCurrentWatch = 5;
 }
 
-void char_script_Sheriff::InitInLevel() // FUNCTION: SHH 0x109148b0
+void char_script_Sheriff::InitInLevel() // FUNCTION: SHH 0x109148b0 // FUNCTION: SHH360 0x82ca0000
 { parent::InitInLevel(); SCRIPT_CHARACTER_CONTEXT(char_script_Sheriff); }
-void char_script_Sheriff::StartFX() // FUNCTION: SHH 0x109148d0
+void char_script_Sheriff::StartFX() // FUNCTION: SHH 0x109148d0 // FUNCTION: SHH360 0x82ca0008
 { parent::StartFX(); SCRIPT_CHARACTER_CONTEXT(char_script_Sheriff); }
-void char_script_Sheriff::StopFX() // FUNCTION: SHH 0x109148f0
+void char_script_Sheriff::StopFX() // FUNCTION: SHH 0x109148f0 // FUNCTION: SHH360 0x82ca0010
 { parent::StopFX(); SCRIPT_CHARACTER_CONTEXT(char_script_Sheriff); }
 
 
-void char_script_Sheriff::TickScript(float elapsed) // FUNCTION: SHH 0x10914910
+void char_script_Sheriff::TickScript(float elapsed) // FUNCTION: SHH 0x10914910 // FUNCTION: SHH360 0x82ca0018
 { parent::TickScript(elapsed); SCRIPT_CHARACTER_CONTEXT(char_script_Sheriff); }
-bool char_script_Sheriff::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x10914940
+bool char_script_Sheriff::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x10914940 // FUNCTION: SHH360 0x82ca0020
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Sheriff);
 	bool pass = true;
 	pass &= parent::IsMoveConditionMet(moveCondition, damage, hitLocation, stun);
 	return pass;
 }
-void char_script_Sheriff::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10914990
+void char_script_Sheriff::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10914990 // FUNCTION: SHH360 0x82ca0048
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Sheriff);
 	parent::ExecuteCommonMoves(elapsed);
@@ -113,7 +113,7 @@ void char_script_Sheriff::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x1
 
 
 
-bool char_script_Sheriff::CheckActionPreconditions(EAIActionType action, TAIBrain& Brain) // FUNCTION: SHH 0x109149c0
+bool char_script_Sheriff::CheckActionPreconditions(EAIActionType action, TAIBrain& Brain) // FUNCTION: SHH 0x109149c0 // FUNCTION: SHH360 0x82ca0050
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Sheriff);
 	switch (action)
@@ -126,7 +126,7 @@ bool char_script_Sheriff::CheckActionPreconditions(EAIActionType action, TAIBrai
 
 }
 
-void char_script_Sheriff::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x109149f0
+void char_script_Sheriff::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x109149f0 // STUB: SHH360 0x82ca0058
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Sheriff);
 	switch (action)
@@ -201,18 +201,18 @@ void char_script_Sheriff::HandleAction(EAIActionType action, EAIScriptEvent even
 	}
 }
 
-bool char_script_Sheriff::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10914db0
+bool char_script_Sheriff::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10914db0 // FUNCTION: SHH360 0x82ca00b0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Sheriff);
 	return parent::Script_ExecuteScript(ScriptName, __pOptionalData);
 }
-void char_script_Sheriff::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10914de0
+void char_script_Sheriff::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10914de0 // FUNCTION: SHH360 0x82ca00b8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Sheriff);
 	if (!bHandled)
 		parent::DetermineWoundDamageType(bHandled, attackerCharacterClass, weaponName, hitLocation, damageType, boneIndex, impactPos, impactNormal, powerLevel);
 }
-void char_script_Sheriff::HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10914e30
+void char_script_Sheriff::HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10914e30 // FUNCTION: SHH360 0x82ca00f8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Sheriff);
 	if (!bHandled)
@@ -226,7 +226,7 @@ void char_script_Sheriff::HandleWoundDamageType(bool& bHandled, EAICharClass& at
 
 
 
-void char_script_Sheriff::TickStateManager(float elapsed) // FUNCTION: SHH 0x10914e80
+void char_script_Sheriff::TickStateManager(float elapsed) // FUNCTION: SHH 0x10914e80 // STUB: SHH360 0x82ca0138
 {
 
 	SCRIPT_CHARACTER_CONTEXT(char_script_Sheriff);
@@ -243,7 +243,7 @@ void char_script_Sheriff::TickStateManager(float elapsed) // FUNCTION: SHH 0x109
 
 
 
-void char_script_Sheriff::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10914f00
+void char_script_Sheriff::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10914f00 // FUNCTION: SHH360 0x82ca01c8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Sheriff);
 	parent::UpdateVariables(elapsed);
@@ -255,7 +255,7 @@ void char_script_Sheriff::UpdateVariables(float elapsed) // FUNCTION: SHH 0x1091
 
 
 
-void char_script_Sheriff::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x10914f30
+void char_script_Sheriff::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x10914f30 // STUB: SHH360 0x82ca01d0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Sheriff);
 	int iMeleeWeaponID = -1;
@@ -291,7 +291,7 @@ void char_script_Sheriff::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH
 
 
 
-void char_script_Sheriff::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x10915150
+void char_script_Sheriff::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x10915150 // FUNCTION: SHH360 0x82ca0310
 {
 
 
@@ -331,20 +331,20 @@ void char_script_Sheriff::ExecuteConditionalScripts(float elapsed) // FUNCTION: 
 
 
 
-// FUNCTION: SHH 0x10916640 ??_Echar_script_Sheriff@@UAEPAXI@Z
-// FUNCTION: SHH 0x109163b0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Sheriff@@@scripting@@UAEPAUTScriptCharacter@2@XZ
+// FUNCTION: SHH 0x10916640 ??_Echar_script_Sheriff@@UAEPAXI@Z // STUB: SHH360 0x82ca1410
+// FUNCTION: SHH 0x109163b0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Sheriff@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82ca0fc0
 
-TTypeInfoPrim char_script_Sheriff::GetTypeInfo() const // FUNCTION: SHH 0x10916470
+TTypeInfoPrim char_script_Sheriff::GetTypeInfo() const // FUNCTION: SHH 0x10916470 // STUB: SHH360 0x82ca0e78
 {
 	return GetRTTI();
 }
 
-bool char_script_Sheriff::IsTypeOf(TTypeInfoPrim aTypeInfo) const // FUNCTION: SHH 0x109164a0
+bool char_script_Sheriff::IsTypeOf(TTypeInfoPrim aTypeInfo) const // FUNCTION: SHH 0x109164a0 // STUB: SHH360 0x82ca0eb0
 {
 	return GetRTTI() == aTypeInfo || Parent::IsTypeOf(aTypeInfo);
 }
 
-TTypeInfoPrim char_script_Sheriff::GetParentTypeInfo() const // FUNCTION: SHH 0x10916520
+TTypeInfoPrim char_script_Sheriff::GetParentTypeInfo() const // FUNCTION: SHH 0x10916520 // STUB: SHH360 0x82ca0f40
 {
 	return Parent::GetRTTI();
 }
@@ -354,19 +354,19 @@ inline const char* char_script_Sheriff::GetRTTIName()
 	return "char_script_Sheriff";
 }
 
-const char* char_script_Sheriff::GetTypeName() // FUNCTION: SHH 0x10916550
+const char* char_script_Sheriff::GetTypeName() // FUNCTION: SHH 0x10916550 // FUNCTION: SHH360 0x82ca0e20
 {
 	return GetRTTIName();
 }
 
 
 
-const char* char_script_Sheriff::GetScriptName() const // FUNCTION: SHH 0x10916570
+const char* char_script_Sheriff::GetScriptName() const // FUNCTION: SHH 0x10916570 // FUNCTION: SHH360 0x82ca0e30
 {
 	return "Sheriff";
 }
 
-void char_script_Sheriff::GetHierarchyNames(TArray<const char*>& names) // FUNCTION: SHH 0x10916590
+void char_script_Sheriff::GetHierarchyNames(TArray<const char*>& names) // FUNCTION: SHH 0x10916590 // FUNCTION: SHH360 0x82ca1478
 {
 	names.Add("Sheriff");
 	names.Add("Human");
@@ -374,55 +374,55 @@ void char_script_Sheriff::GetHierarchyNames(TArray<const char*>& names) // FUNCT
 	names.Add("base");
 }
 
-void char_script_Sheriff::InitLocals() // FUNCTION: SHH 0x10916610
+void char_script_Sheriff::InitLocals() // FUNCTION: SHH 0x10916610 // STUB: SHH360 0x82ca0f78
 {
 	parent::InitLocals();
 	m_bFacePlayerWithoutTarget = false;
 }
 
-// FUNCTION: SHH 0x109154c0 ?Init@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEXXZ
+// FUNCTION: SHH 0x109154c0 ?Init@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEXXZ // FUNCTION: SHH360 0x82ca04c0
 template void TScriptState_wade_nav<char_script_Sheriff>::Init();
-// FUNCTION: SHH 0x109154e0 ?Enter@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEXXZ
+// FUNCTION: SHH 0x109154e0 ?Enter@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEXXZ // STUB: SHH360 0x82ca04c8
 template void TScriptState_wade_nav<char_script_Sheriff>::Enter();
-// FUNCTION: SHH 0x10915530 ?Exit@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEXXZ
+// FUNCTION: SHH 0x10915530 ?Exit@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEXXZ // FUNCTION: SHH360 0x82ca04e8
 template void TScriptState_wade_nav<char_script_Sheriff>::Exit();
-// FUNCTION: SHH 0x10915560 ?SetAnim@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEXXZ
+// FUNCTION: SHH 0x10915560 ?SetAnim@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEXXZ // STUB: SHH360 0x82ca04f0
 template void TScriptState_wade_nav<char_script_Sheriff>::SetAnim();
-// FUNCTION: SHH 0x109155a0 ?ScoreControl@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAE_NXZ
+// FUNCTION: SHH 0x109155a0 ?ScoreControl@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAE_NXZ // STUB: SHH360 0x82ca0508
 template bool TScriptState_wade_nav<char_script_Sheriff>::ScoreControl();
-// FUNCTION: SHH 0x109155e0 ?ExecuteNavigation@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEXM@Z // retail keeps c at [ebp-4] and the short at [ebp-8]
+// FUNCTION: SHH 0x109155e0 ?ExecuteNavigation@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEXM@Z // retail keeps c at [ebp-4] and the short at [ebp-8] // STUB: SHH360 0x82ca0a08
 template void TScriptState_wade_nav<char_script_Sheriff>::ExecuteNavigation(float);
-// FUNCTION: SHH 0x10915660 ?ExecuteMoves@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEXM@Z
+// FUNCTION: SHH 0x10915660 ?ExecuteMoves@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEXM@Z // FUNCTION: SHH360 0x82ca0528
 template void TScriptState_wade_nav<char_script_Sheriff>::ExecuteMoves(float);
-// FUNCTION: SHH 0x10915680 ?DuringCommitted@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEXM@Z
+// FUNCTION: SHH 0x10915680 ?DuringCommitted@?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEXM@Z // FUNCTION: SHH360 0x82ca0530
 template void TScriptState_wade_nav<char_script_Sheriff>::DuringCommitted(float);
-// FUNCTION: SHH 0x109162f0 ??_G?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x109162f0 ??_G?$TScriptState_wade_nav@Uchar_script_Sheriff@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ca0838
 template TScriptState_wade_nav<char_script_Sheriff>::TScriptState_wade_nav(char_script_Sheriff*);
-// FUNCTION: SHH 0x109156a0 ?GetTypeInfo@?$TScriptStateImpl@Uchar_script_Sheriff@@@scripting@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x109156a0 ?GetTypeInfo@?$TScriptStateImpl@Uchar_script_Sheriff@@@scripting@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82ca0aa8
 template TTypeInfoPrim scripting::TScriptStateImpl<char_script_Sheriff>::GetTypeInfo() const;
-// FUNCTION: SHH 0x109156d0 ?IsTypeOf@?$TScriptStateImpl@Uchar_script_Sheriff@@@scripting@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x109156d0 ?IsTypeOf@?$TScriptStateImpl@Uchar_script_Sheriff@@@scripting@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82ca0ae0
 template bool scripting::TScriptStateImpl<char_script_Sheriff>::IsTypeOf(TTypeInfoPrim) const;
-// FUNCTION: SHH 0x10915750 ?GetParentTypeInfo@?$TScriptStateImpl@Uchar_script_Sheriff@@@scripting@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10915750 ?GetParentTypeInfo@?$TScriptStateImpl@Uchar_script_Sheriff@@@scripting@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82ca0548
 template TTypeInfoPrim scripting::TScriptStateImpl<char_script_Sheriff>::GetParentTypeInfo() const;
-// FUNCTION: SHH 0x10915780 ?GetTypeName@?$TScriptStateImpl@Uchar_script_Sheriff@@@scripting@@UAEPBDXZ
+// FUNCTION: SHH 0x10915780 ?GetTypeName@?$TScriptStateImpl@Uchar_script_Sheriff@@@scripting@@UAEPBDXZ // FUNCTION: SHH360 0x82ca03b8
 template const char* scripting::TScriptStateImpl<char_script_Sheriff>::GetTypeName();
-// FUNCTION: SHH 0x10916370 ??_G?$TScriptStateImpl@Uchar_script_Sheriff@@@scripting@@UAEPAXI@Z
+// FUNCTION: SHH 0x10916370 ??_G?$TScriptStateImpl@Uchar_script_Sheriff@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82ca03c8
 template scripting::TScriptStateImpl<char_script_Sheriff>::TScriptStateImpl(char_script_Sheriff*, const char*, unsigned int, int);
-// FUNCTION: SHH 0x109157a0 ?Init@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXXZ
+// FUNCTION: SHH 0x109157a0 ?Init@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXXZ // FUNCTION: SHH360 0x82ca05b0
 template void TScriptState_precision<char_script_Sheriff>::Init();
-// FUNCTION: SHH 0x109157c0 ?Enter@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXXZ
+// FUNCTION: SHH 0x109157c0 ?Enter@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXXZ // STUB: SHH360 0x82ca05b8
 template void TScriptState_precision<char_script_Sheriff>::Enter();
-// FUNCTION: SHH 0x10915930 ?Exit@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXXZ
+// FUNCTION: SHH 0x10915930 ?Exit@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXXZ // STUB: SHH360 0x82ca06e0
 template void TScriptState_precision<char_script_Sheriff>::Exit();
-// FUNCTION: SHH 0x10915a80 ?SetAnim@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXXZ
+// FUNCTION: SHH 0x10915a80 ?SetAnim@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXXZ // FUNCTION: SHH360 0x82ca0800
 template void TScriptState_precision<char_script_Sheriff>::SetAnim();
-// FUNCTION: SHH 0x10915ac0 ?ScoreControl@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAE_NXZ
+// FUNCTION: SHH 0x10915ac0 ?ScoreControl@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAE_NXZ // STUB: SHH360 0x82ca1038
 template bool TScriptState_precision<char_script_Sheriff>::ScoreControl();
-// FUNCTION: SHH 0x10915ea0 ?ExecuteNavigation@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXM@Z
+// FUNCTION: SHH 0x10915ea0 ?ExecuteNavigation@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXM@Z // STUB: SHH360 0x82ca0b70
 template void TScriptState_precision<char_script_Sheriff>::ExecuteNavigation(float);
-// FUNCTION: SHH 0x10916220 ?ExecuteMoves@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXM@Z
+// FUNCTION: SHH 0x10916220 ?ExecuteMoves@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXM@Z // FUNCTION: SHH360 0x82ca0820
 template void TScriptState_precision<char_script_Sheriff>::ExecuteMoves(float);
-// FUNCTION: SHH 0x10916240 ?DuringCommitted@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXM@Z
+// FUNCTION: SHH 0x10916240 ?DuringCommitted@?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEXM@Z // STUB: SHH360 0x82ca1380
 template void TScriptState_precision<char_script_Sheriff>::DuringCommitted(float);
-// FUNCTION: SHH 0x10916330 ??_G?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10916330 ??_G?$TScriptState_precision@Uchar_script_Sheriff@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ca0880
 template TScriptState_precision<char_script_Sheriff>::TScriptState_precision(char_script_Sheriff*);

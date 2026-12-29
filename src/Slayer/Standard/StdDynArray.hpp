@@ -34,7 +34,7 @@ namespace detail
 
 
 template <class T>
-inline TArray<T>::TArray() : maxItem(0), nItem(0), pData(0) // FUNCTION: SHH 0x100973b0
+inline TArray<T>::TArray() : maxItem(0), nItem(0), pData(0) // FUNCTION: SHH 0x100973b0 // FUNCTION: SHH360 0x827cab88
 {
 }
 
@@ -66,7 +66,7 @@ inline TArray<T>::TArray(int n) : maxItem(0), nItem(0), pData(0)
 
 
 template <class T>
-inline TArray<T>::~TArray() // FUNCTION: SHH 0x10097550
+inline TArray<T>::~TArray() // FUNCTION: SHH 0x10097550 // FUNCTION: SHH360 0x827cad28
 {
 	Managed_UnRegister();
 	if (!(Mem_IsInLevelHeap() && Mem_DataIsInGlobalHeap(pData)))
@@ -170,7 +170,7 @@ inline void TArray<T>::Reset()
 
 
 template <class T>
-inline bool TArray<T>::IsEmpty() const // FUNCTION: SHH 0x100974b0
+inline bool TArray<T>::IsEmpty() const // FUNCTION: SHH 0x100974b0 // FUNCTION: SHH360 0x827cac90
 {
 	return Length() <= 0;
 }
@@ -180,7 +180,7 @@ inline bool TArray<T>::IsEmpty() const // FUNCTION: SHH 0x100974b0
 
 
 template <class T>
-inline int TArray<T>::Length() const // FUNCTION: SHH 0x10097400 // FUNCTION: SHH 0x1009b230
+inline int TArray<T>::Length() const // FUNCTION: SHH 0x10097400 // FUNCTION: SHH 0x1009b230 // FUNCTION: SHH360 0x827cac00 // FUNCTION: SHH360 0x8222e7e0
 {
 	return nItem;
 }
@@ -208,7 +208,7 @@ void TArray<T>::SetLength(int nElement, T const& value)
 
 
 template <class T>
-inline void TArray<T>::Reserve(int lengthToReserve) // FUNCTION: SHH 0x10097980
+inline void TArray<T>::Reserve(int lengthToReserve) // FUNCTION: SHH 0x10097980 // FUNCTION: SHH360 0x827cb270
 {
 	if (maxItem < lengthToReserve) SetAllocLength(lengthToReserve);
 }
@@ -259,7 +259,7 @@ inline T const* TArray<T>::End() const
 
 
 template <class T>
-inline T* TArray<T>::Begin() // FUNCTION: SHH 0x10097410 // FUNCTION: SHH 0x1009b220
+inline T* TArray<T>::Begin() // FUNCTION: SHH 0x10097410 // FUNCTION: SHH 0x1009b220 // FUNCTION: SHH360 0x827cac08 // FUNCTION: SHH360 0x822322f8
 {
 	return pData;
 }
@@ -269,7 +269,7 @@ inline T* TArray<T>::Begin() // FUNCTION: SHH 0x10097410 // FUNCTION: SHH 0x1009
 
 
 template <class T>
-inline T* TArray<T>::End() // FUNCTION: SHH 0x10097420 // FUNCTION: SHH 0x1009db40
+inline T* TArray<T>::End() // FUNCTION: SHH 0x10097420 // FUNCTION: SHH 0x1009db40 // FUNCTION: SHH360 0x827cac10 // FUNCTION: SHH360 0x82232300
 {
 	return pData + Length();
 }
@@ -360,7 +360,7 @@ inline T& TArray<T>::At(int _idx)
 
 
 template <class T>
-int TArray<T>::Add(T const& value) // FUNCTION: SHH 0x100979a0
+int TArray<T>::Add(T const& value) // FUNCTION: SHH 0x100979a0 // FUNCTION: SHH360 0x827cb288
 {
 	Managed_Register();
 
@@ -507,7 +507,7 @@ inline void TArray<T>::Erase(T* where)
 
 
 template <class T>
-void TArray<T>::Erase(T* first, T* last) // FUNCTION: SHH 0x10097670
+void TArray<T>::Erase(T* first, T* last) // FUNCTION: SHH 0x10097670 // FUNCTION: SHH360 0x827cae58
 {
 	if (first != last)
 	{
@@ -529,7 +529,7 @@ void TArray<T>::Erase(T* first, T* last) // FUNCTION: SHH 0x10097670
 
 
 template <class T>
-void TArray<T>::Expand(int newCount) // FUNCTION: SHH 0x100978a0
+void TArray<T>::Expand(int newCount) // FUNCTION: SHH 0x100978a0 // STUB: SHH360 0x827cb128
 {
 	Managed_Register();
 	if (newCount == -1)
@@ -543,7 +543,7 @@ void TArray<T>::Expand(int newCount) // FUNCTION: SHH 0x100978a0
 
 
 template <class T>
-T* TArray<T>::Allocate(int numElements) // FUNCTION: SHH 0x10097450
+T* TArray<T>::Allocate(int numElements) // FUNCTION: SHH 0x10097450 // FUNCTION: SHH360 0x827cac38
 {
 	return numElements ? (T*)new char[numElements * sizeof(T)] : 0;
 
@@ -720,7 +720,7 @@ bool TArray<T>::Remove(int i, int count)
 
 
 template <class T>
-void TArray<T>::MoveToNewBuffer() // FUNCTION: SHH 0x10097910
+void TArray<T>::MoveToNewBuffer() // FUNCTION: SHH 0x10097910 // FUNCTION: SHH360 0x827cb1d0
 {
 	T* pNewData = Allocate(maxItem);
 	opt::UninitializedCopy(Begin(), End(), pNewData);
@@ -730,7 +730,7 @@ void TArray<T>::MoveToNewBuffer() // FUNCTION: SHH 0x10097910
 
 
 template <class T>
-void TArray<T>::SetAllocLength(int nElement) // FUNCTION: SHH 0x100977b0
+void TArray<T>::SetAllocLength(int nElement) // FUNCTION: SHH 0x100977b0 // FUNCTION: SHH360 0x827cafe0
 {
 	if (nItem > nElement)
 		Erase(Begin() + nElement, End());
@@ -771,7 +771,7 @@ void TArray<T>::SetAllocLengthAndClear(int nElement)
 
 
 template <class T>
-inline void TArray<T>::Push(T const& value) // FUNCTION: SHH 0x10097a90
+inline void TArray<T>::Push(T const& value) // FUNCTION: SHH 0x10097a90 // FUNCTION: SHH360 0x827cb348
 {
 	Add(value);
 }
@@ -781,7 +781,7 @@ inline void TArray<T>::Push(T const& value) // FUNCTION: SHH 0x10097a90
 
 
 template <class T>
-inline T TArray<T>::Pop() // FUNCTION: SHH 0x10097770
+inline T TArray<T>::Pop() // FUNCTION: SHH 0x10097770 // FUNCTION: SHH360 0x827caf88
 {
 	T* pEnd = End();
 	T item = *(pEnd - 1);
@@ -869,7 +869,7 @@ void TArray<T>::Sort(int (*proc)(T const*, T const*))
 	Sort(0, nItem, proc);
 }
 template <class T>
-void TArray<T>::OnHeapSwitch() // FUNCTION: SHH 0x100973e0
+void TArray<T>::OnHeapSwitch() // FUNCTION: SHH 0x100973e0 // FUNCTION: SHH360 0x827cabe0
 {
 	pData_GlobalHeap = pData;
 	nItem_GlobalHeap = nItem;
@@ -877,7 +877,7 @@ void TArray<T>::OnHeapSwitch() // FUNCTION: SHH 0x100973e0
 }
 
 template <class T>
-void TArray<T>::OnHeapReset() // FUNCTION: SHH 0x100975f0
+void TArray<T>::OnHeapReset() // FUNCTION: SHH 0x100975f0 // FUNCTION: SHH360 0x827cada0
 {
 	if (pData != pData_GlobalHeap)
 	{

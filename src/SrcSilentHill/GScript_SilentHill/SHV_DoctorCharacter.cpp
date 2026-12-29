@@ -4,9 +4,9 @@
 static scripting::TScriptCharacterDefImpl<char_script_Doctor> tmp_cs_Doctor_("Doctor");
 
 bool char_script_Doctor::m_unDeadStripped;
-// FUNCTION: SHH 0x1090cfc0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Doctor@@@scripting@@UAEPAUTScriptCharacter@2@XZ
+// FUNCTION: SHH 0x1090cfc0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Doctor@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82c9b640
 
-SCRIPT_CHARACTER_CLASS_INFO(char_script_Doctor) // FUNCTION: SHH 0x1090c7a0 // FUNCTION: SHH 0x1090c820
+SCRIPT_CHARACTER_CLASS_INFO(char_script_Doctor) // FUNCTION: SHH 0x1090c7a0 // FUNCTION: SHH 0x1090c820 // FUNCTION: SHH360 0x82c9b428 // FUNCTION: SHH360 0x82c9b7a8
 
 	m_classInfo->m_reactionTable.Add("r_Human");
 	m_classInfo->m_reactionTable.Add("r_projectile");
@@ -45,16 +45,16 @@ SCRIPT_CHARACTER_CLASS_INFO(char_script_Doctor) // FUNCTION: SHH 0x1090c7a0 // F
 	FacialAnimation_SetupHeadTracking("bind_head", "bind_head", "bind_leftShoulder", "bind_rightShoulder");
 
 }
-void char_script_Doctor::AddStates() // FUNCTION: SHH 0x1090c9b0
+void char_script_Doctor::AddStates() // FUNCTION: SHH 0x1090c9b0 // FUNCTION: SHH360 0x82c9b148
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Doctor); parent::AddStates();
 }
 
 // PreCache
-void char_script_Doctor::PreCache() // FUNCTION: SHH 0x1090c9d0
+void char_script_Doctor::PreCache() // FUNCTION: SHH 0x1090c9d0 // FUNCTION: SHH360 0x82c9b150
 { parent::PreCache(); SCRIPT_CHARACTER_CONTEXT(char_script_Doctor); }
 // InitScript
-void char_script_Doctor::InitScript() // FUNCTION: SHH 0x1090c9f0
+void char_script_Doctor::InitScript() // FUNCTION: SHH 0x1090c9f0 // STUB: SHH360 0x82c9b158
 {
 	parent::InitScript();
 	SCRIPT_CHARACTER_CONTEXT(char_script_Doctor);
@@ -86,22 +86,22 @@ void char_script_Doctor::InitScript() // FUNCTION: SHH 0x1090c9f0
 
 
 }
-void char_script_Doctor::InitInLevel() // FUNCTION: SHH 0x1090ca80
+void char_script_Doctor::InitInLevel() // FUNCTION: SHH 0x1090ca80 // FUNCTION: SHH360 0x82c9b1e0
 { parent::InitInLevel(); SCRIPT_CHARACTER_CONTEXT(char_script_Doctor); }
 // StartFX
-void char_script_Doctor::StartFX() // FUNCTION: SHH 0x1090caa0
+void char_script_Doctor::StartFX() // FUNCTION: SHH 0x1090caa0 // FUNCTION: SHH360 0x82c9b1e8
 { parent::StartFX(); SCRIPT_CHARACTER_CONTEXT(char_script_Doctor); }
 // StopFX
-void char_script_Doctor::StopFX() // FUNCTION: SHH 0x1090cac0
+void char_script_Doctor::StopFX() // FUNCTION: SHH 0x1090cac0 // FUNCTION: SHH360 0x82c9b1f0
 { parent::StopFX(); SCRIPT_CHARACTER_CONTEXT(char_script_Doctor); }
 // TickScript
-void char_script_Doctor::TickScript(float elapsed) // FUNCTION: SHH 0x1090cae0
+void char_script_Doctor::TickScript(float elapsed) // FUNCTION: SHH 0x1090cae0 // FUNCTION: SHH360 0x82c9b1f8
 { parent::TickScript(elapsed); SCRIPT_CHARACTER_CONTEXT(char_script_Doctor); }
 // IsMoveConditionMet
-bool char_script_Doctor::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x1090cb10
+bool char_script_Doctor::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x1090cb10 // FUNCTION: SHH360 0x82c9b200
 { SCRIPT_CHARACTER_CONTEXT(char_script_Doctor); bool pass = true;
 	pass &= parent::IsMoveConditionMet(moveCondition, damage, hitLocation, stun); return pass; }
-void char_script_Doctor::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x1090cb60
+void char_script_Doctor::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x1090cb60 // FUNCTION: SHH360 0x82c9b228
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Doctor);
 	parent::ExecuteCommonMoves(elapsed);
@@ -110,13 +110,13 @@ void char_script_Doctor::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10
 	c.Coll_EnableAllDefensive(false);
 	c.Coll_EnableAllOffensive(false);
 }
-bool char_script_Doctor::CheckActionPreconditions(EAIActionType action, TAIBrain& Brain) // FUNCTION: SHH 0x1090cba0
+bool char_script_Doctor::CheckActionPreconditions(EAIActionType action, TAIBrain& Brain) // FUNCTION: SHH 0x1090cba0 // FUNCTION: SHH360 0x82c9b270
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Doctor);
 	switch (action) { default: return parent::CheckActionPreconditions(action, Brain); }
 
 }
-void char_script_Doctor::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x1090cbd0
+void char_script_Doctor::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x1090cbd0 // FUNCTION: SHH360 0x82c9b278
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Doctor);
 	switch (action)
@@ -124,14 +124,14 @@ void char_script_Doctor::HandleAction(EAIActionType action, EAIScriptEvent event
 	case ACTIONTYPE_INVALID: switch (event) { default: break; } break;
 	default: parent::HandleAction(action, event, timeInAction, elapsedFrame, Brain, interrupted); break;
 	} }
-bool char_script_Doctor::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x1090cc30
+bool char_script_Doctor::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x1090cc30 // FUNCTION: SHH360 0x82c9b288
 { SCRIPT_CHARACTER_CONTEXT(char_script_Doctor); return parent::Script_ExecuteScript(ScriptName, __pOptionalData);
 
 }
-void char_script_Doctor::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x1090cc60
+void char_script_Doctor::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x1090cc60 // FUNCTION: SHH360 0x82c9b290
 { SCRIPT_CHARACTER_CONTEXT(char_script_Doctor); if (!bHandled)
 	parent::DetermineWoundDamageType(bHandled, attackerCharacterClass, weaponName, hitLocation, damageType, boneIndex, impactPos, impactNormal, powerLevel); }
-void char_script_Doctor::HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x1090ccb0
+void char_script_Doctor::HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x1090ccb0 // FUNCTION: SHH360 0x82c9b2d0
 { SCRIPT_CHARACTER_CONTEXT(char_script_Doctor); if (!bHandled)
 	parent::HandleWoundDamageType(bHandled, attackerCharacterClass, weaponName, hitLocation, damageType, boneIndex, impactPos, impactNormal, powerLevel); }
 
@@ -141,7 +141,7 @@ void char_script_Doctor::HandleWoundDamageType(bool& bHandled, EAICharClass& att
 
 
 // TickStateManager
-void char_script_Doctor::TickStateManager(float elapsed) // FUNCTION: SHH 0x1090cd00
+void char_script_Doctor::TickStateManager(float elapsed) // FUNCTION: SHH 0x1090cd00 // STUB: SHH360 0x82c9b310
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Doctor);
 
@@ -158,7 +158,7 @@ void char_script_Doctor::TickStateManager(float elapsed) // FUNCTION: SHH 0x1090
 
 
 // UpdateVariables
-void char_script_Doctor::UpdateVariables(float elapsed) // FUNCTION: SHH 0x1090cd80
+void char_script_Doctor::UpdateVariables(float elapsed) // FUNCTION: SHH 0x1090cd80 // FUNCTION: SHH360 0x82c9b3a0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Doctor);
 	parent::UpdateVariables(elapsed);
@@ -170,7 +170,7 @@ void char_script_Doctor::UpdateVariables(float elapsed) // FUNCTION: SHH 0x1090c
 
 
 // ExecuteFirstScriptTick
-void char_script_Doctor::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x1090cdb0
+void char_script_Doctor::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x1090cdb0 // FUNCTION: SHH360 0x82c9b3a8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Doctor);
 	parent::ExecuteFirstScriptTick(elapsed);
@@ -185,7 +185,7 @@ void char_script_Doctor::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 
 
 
 // ExecuteConditionalScripts
-void char_script_Doctor::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x1090cde0
+void char_script_Doctor::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x1090cde0 // FUNCTION: SHH360 0x82c9b3b0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Doctor);
 
@@ -219,4 +219,4 @@ void char_script_Doctor::ExecuteConditionalScripts(float elapsed) // FUNCTION: S
 
 
 // Deleting destructor frame differs around the inlined base destructors.
-// FUNCTION: SHH 0x1090d240 ??_Echar_script_Doctor@@UAEPAXI@Z
+// FUNCTION: SHH 0x1090d240 ??_Echar_script_Doctor@@UAEPAXI@Z // STUB: SHH360 0x82c9b6b8

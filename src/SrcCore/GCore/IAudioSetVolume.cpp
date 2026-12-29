@@ -13,7 +13,7 @@ static const float MAX_RAMP = 10.0f;
 
 
 
-INSTANCE_IMPLEMENT(IAudioSetVolume, IEntity) // FUNCTION: SHH 0x104b8610 // FUNCTION: SHH 0x104b8620 // FUNCTION: SHH 0x104b8630 // FUNCTION: SHH 0x104b8640 // FUNCTION: SHH 0x104b8650
+INSTANCE_IMPLEMENT(IAudioSetVolume, IEntity) // FUNCTION: SHH 0x104b8610 // FUNCTION: SHH 0x104b8620 // FUNCTION: SHH 0x104b8630 // FUNCTION: SHH 0x104b8640 // FUNCTION: SHH 0x104b8650 // FUNCTION: SHH360 0x824f36f0 // FUNCTION: SHH360 0x824f3700 // FUNCTION: SHH360 0x824f3710 // FUNCTION: SHH360 0x824f3718 // STUB: SHH360 0x824f3728
 
 
 
@@ -27,7 +27,7 @@ INSTANCE_IMPLEMENT(IAudioSetVolume, IEntity) // FUNCTION: SHH 0x104b8610 // FUNC
 
 
 
-bool IAudioSetVolume::Init() // FUNCTION: SHH 0x104b8690
+bool IAudioSetVolume::Init() // FUNCTION: SHH 0x104b8690 // STUB: SHH360 0x824f3758
 {
 	mfTriggerVolume = (mfTriggerVolume < MIN_VOLUME) ? MIN_VOLUME : mfTriggerVolume;
 	mfTriggerVolume = (mfTriggerVolume > MAX_VOLUME) ? MAX_VOLUME : mfTriggerVolume;
@@ -61,7 +61,7 @@ void IAudioSetVolume::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // 
 }
 
 
-void IAudioSetVolume::Prop_Serialize() // FUNCTION: SHH 0x104b8ba0
+void IAudioSetVolume::Prop_Serialize() // FUNCTION: SHH 0x104b8ba0 // FUNCTION: SHH360 0x824f3fc0
 {
 	TScriptDef* pScriptDef = GetClassScriptDef();
 	pScriptDef->Prop_AddInstPtrList<IObject>("IAudio Objects", mSoundList, 0x1e, 0);
@@ -89,7 +89,7 @@ void IAudioSetVolume::SlayEd_Link(IInstance* pInstance) // FUNCTION: SHH 0x104b8
 }
 
 
-void IAudioSetVolume::Trigger() // FUNCTION: SHH 0x104b8db0
+void IAudioSetVolume::Trigger() // FUNCTION: SHH 0x104b8db0 // FUNCTION: SHH360 0x824f3a68
 {
 	for (unsigned int i = 0; i < mSoundList.Length(); ++i)
 	{
@@ -101,7 +101,7 @@ void IAudioSetVolume::Trigger() // FUNCTION: SHH 0x104b8db0
 	}
 }
 
-void IAudioSetVolume::UnTrigger() // FUNCTION: SHH 0x104b8e40
+void IAudioSetVolume::UnTrigger() // FUNCTION: SHH 0x104b8e40 // FUNCTION: SHH360 0x824f3b68
 {
 	for (unsigned int i = 0; i < mSoundList.Length(); ++i)
 	{
@@ -117,10 +117,10 @@ void IAudioSetVolume::UnTrigger() // FUNCTION: SHH 0x104b8e40
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x104b9650 ??_EIAudioSetVolume@@UAEPAXI@Z // The scalar deleting destructor differs in its emitted extent and the base-destructor call sequence.
-// FUNCTION: SHH 0x104b96e0 ??_G?$TScriptDefTemplate@UIAudioSetVolume@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x104b9100 ?CreateInstance@?$TScriptDefTemplate@UIAudioSetVolume@@@@UAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x104b9280 ?GetTypeInfo@?$TScriptDefTemplate@UIAudioSetVolume@@@@UAE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x104b92b0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAudioSetVolume@@@@MAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller.
+// FUNCTION: SHH 0x104b96e0 ??_G?$TScriptDefTemplate@UIAudioSetVolume@@@@UAEPAXI@Z // STUB: SHH360 0x824f3968
+// FUNCTION: SHH 0x104b9100 ?CreateInstance@?$TScriptDefTemplate@UIAudioSetVolume@@@@UAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // STUB: SHH360 0x824f3890
+// FUNCTION: SHH 0x104b9280 ?GetTypeInfo@?$TScriptDefTemplate@UIAudioSetVolume@@@@UAE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824f39b8
+// FUNCTION: SHH 0x104b92b0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAudioSetVolume@@@@MAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // STUB: SHH360 0x824f3c68
 // FUNCTION: SHH 0x104b9450 ??0IAudioSetVolume@@QAE@XZ // Needs the corresponding declaration, inline body or caller.
 // FUNCTION: SHH 0x104b9520 ?GetTypeInfo@IAudioSetVolume@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller.
 // FUNCTION: SHH 0x104b9550 ?IsTypeOf@IAudioSetVolume@@UBE_NUTTypeInfoPrim@@@Z // Needs the corresponding declaration, inline body or caller.

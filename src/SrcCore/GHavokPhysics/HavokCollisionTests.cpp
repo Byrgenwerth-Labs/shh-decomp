@@ -23,7 +23,7 @@ TPhantom* cylinderCaster; // GLOBAL: SHH 0x11df5050
 hkpCylinderShape* cylinderShape; // GLOBAL: SHH 0x11df5054
 TPhantom* capsuleCaster; // GLOBAL: SHH 0x11df5058
 hkpCapsuleShape* capsuleShape; } }
-void physics::tests::OnMapUnload() // FUNCTION: SHH 0x10f7d020
+void physics::tests::OnMapUnload() // FUNCTION: SHH 0x10f7d020 // FUNCTION: SHH360 0x829b2020
 {
 
 	if (sphereCaster && !Mem_DataIsInGlobalHeap(sphereCaster))
@@ -52,7 +52,7 @@ void physics::tests::OnMapUnload() // FUNCTION: SHH 0x10f7d020
 }
 
 
-void physics::tests::Shutdown() // FUNCTION: SHH 0x10f7d200
+void physics::tests::Shutdown() // FUNCTION: SHH 0x10f7d200 // FUNCTION: SHH360 0x829b2198
 {
 	ASSERT(!sphereShape || sphereShape->m_referenceCount == 1);
 	ASSERT(!cylinderShape || cylinderShape->m_referenceCount == 1);
@@ -70,7 +70,7 @@ void physics::tests::Shutdown() // FUNCTION: SHH 0x10f7d200
 	capsuleShape = 0;
 }
 
-void physics::tests::ActivateSphereCaster(float radius, unsigned int testAgainstClass) // FUNCTION: SHH 0x10f7d390
+void physics::tests::ActivateSphereCaster(float radius, unsigned int testAgainstClass) // FUNCTION: SHH 0x10f7d390 // FUNCTION: SHH360 0x829b2510
 {
 	Instance()->GetWorld()->SetWorldCollisionFilter(PHYSICS_CLASS_TEST, testAgainstClass);
 
@@ -87,7 +87,7 @@ void physics::tests::ActivateSphereCaster(float radius, unsigned int testAgainst
 	sphereShape->setRadius(ToHavokUnits(radius));
 }
 
-void physics::tests::ActivateCapsuleCaster(const TVector& endPoint1, const TVector& endPoint2, float radius, unsigned int testAgainstClass) // FUNCTION: SHH 0x10f7d570
+void physics::tests::ActivateCapsuleCaster(const TVector& endPoint1, const TVector& endPoint2, float radius, unsigned int testAgainstClass) // FUNCTION: SHH 0x10f7d570 // STUB: SHH360 0x829b2670
 {
 	Instance()->GetWorld()->SetWorldCollisionFilter(PHYSICS_CLASS_TEST, testAgainstClass);
 
@@ -106,7 +106,7 @@ void physics::tests::ActivateCapsuleCaster(const TVector& endPoint1, const TVect
 	capsuleShape->setRadius(ToHavokUnits(radius));
 }
 
-void physics::tests::ActivateCylinderCaster(float radius, float height, unsigned int testAgainstClass) // FUNCTION: SHH 0x10f7d8e0
+void physics::tests::ActivateCylinderCaster(float radius, float height, unsigned int testAgainstClass) // FUNCTION: SHH 0x10f7d8e0 // STUB: SHH360 0x829b28a0
 {
 	Instance()->GetWorld()->SetWorldCollisionFilter(PHYSICS_CLASS_TEST, testAgainstClass);
 
@@ -127,7 +127,7 @@ void physics::tests::ActivateCylinderCaster(float radius, float height, unsigned
 	cylinderShape->setVertex(1, hkVector4(0.0f, ToHavokUnits(height), 0.0f, 0.0f));
 }
 namespace physics { namespace tests {
-void FillInfo(TWorldTraceOutput& info, const hkpWorldRayCastOutput& result, const TVector& from, const TVector& to) // FUNCTION: SHH 0x10f7dc80
+void FillInfo(TWorldTraceOutput& info, const hkpWorldRayCastOutput& result, const TVector& from, const TVector& to) // FUNCTION: SHH 0x10f7dc80 // STUB: SHH360 0x829b2a88
 {
 	info.m_details.t = result.m_hitFraction;
 	info.m_details.normal = TVector(result.m_normal(0), result.m_normal(1), result.m_normal(2));
@@ -160,7 +160,7 @@ void FillInfo(TWorldTraceOutput& info, const hkpWorldRayCastOutput& result, cons
 	}
 	info.m_details.m_surfaceMaterialId = reinterpret_cast<unsigned int>(pMat);
 }
-void FillInfo(TWorldTraceOutput& info, const hkpRootCdPoint& result, const TVector& from, const TVector& to) // FUNCTION: SHH 0x10f7df40
+void FillInfo(TWorldTraceOutput& info, const hkpRootCdPoint& result, const TVector& from, const TVector& to) // FUNCTION: SHH 0x10f7df40 // STUB: SHH360 0x829b2c98
 {
 	info.m_details.t = result.m_contact.getDistance();
 	info.m_details.normal = CastVector(result.m_contact.getNormal());
@@ -192,7 +192,7 @@ void FillInfo(TWorldTraceOutput& info, const hkpRootCdPoint& result, const TVect
 	}
 	info.m_details.m_surfaceMaterialId = reinterpret_cast<unsigned int>(pMat);
 }
-bool ClampToBroadPhase(hkpWorld* world, TVector& from, TVector& to) // FUNCTION: SHH 0x10f7e270
+bool ClampToBroadPhase(hkpWorld* world, TVector& from, TVector& to) // FUNCTION: SHH 0x10f7e270 // STUB: SHH360 0x829b2ea0
 {
 	TVector bpMin = ToSlayerVector(world->m_broadPhaseExtents[0]) * 0.996f;
 	TVector bpMax = ToSlayerVector(world->m_broadPhaseExtents[1]) * 0.996f;
@@ -273,7 +273,7 @@ bool ClampToBroadPhase(hkpWorld* world, TVector& from, TVector& to) // FUNCTION:
 
 
 
-bool physics::tests::LineTrace(TWorldTraceOutput& output, const TVector& from, const TVector& to, unsigned int testAgainstClass, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f7eac0
+bool physics::tests::LineTrace(TWorldTraceOutput& output, const TVector& from, const TVector& to, unsigned int testAgainstClass, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f7eac0 // STUB: SHH360 0x829b3aa0
 {	TScopeTimer timer(__FILE__, __LINE__, "LineTrace");
 	hkpWorld* world = Instance()->GetWorld()->GetHavokWorld();
 	TVector clampedFrom(from);
@@ -333,7 +333,7 @@ bool physics::tests::LineTrace(TWorldTraceOutput& output, const TVector& from, c
 
 
 
-bool physics::tests::LineTrace(TArray<TWorldTraceOutput>& output, const TVector& from, const TVector& to, unsigned int testAgainstClass, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f7f130
+bool physics::tests::LineTrace(TArray<TWorldTraceOutput>& output, const TVector& from, const TVector& to, unsigned int testAgainstClass, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f7f130 // STUB: SHH360 0x829b4f48
 {	TScopeTimer timer(__FILE__, __LINE__, "LineTrace");
 	hkpWorld* world = Instance()->GetWorld()->GetHavokWorld();
 	TVector clampedFrom(from);
@@ -377,7 +377,7 @@ bool physics::tests::LineTrace(TArray<TWorldTraceOutput>& output, const TVector&
 
 
 
-bool physics::tests::LineTrace(TWorldTraceOutput& output, IObject* testAgainst, const TVector& from, const TVector& to, unsigned int testAgainstClass, bool collideIfGhosted) // FUNCTION: SHH 0x10f7f5c0
+bool physics::tests::LineTrace(TWorldTraceOutput& output, IObject* testAgainst, const TVector& from, const TVector& to, unsigned int testAgainstClass, bool collideIfGhosted) // FUNCTION: SHH 0x10f7f5c0 // STUB: SHH360 0x829b3dc8
 {	TScopeTimer timer(__FILE__, __LINE__, "LineTrace_Against");
 	hkpWorld* world = Instance()->GetWorld()->GetHavokWorld();
 
@@ -417,7 +417,7 @@ bool physics::tests::LineTrace(TWorldTraceOutput& output, IObject* testAgainst, 
 
 
 
-bool physics::tests::ShapeTrace(TWorldTraceOutput& output, hkpShapePhantom* phantom, const TVector& from, const TVector& to, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f7fac0
+bool physics::tests::ShapeTrace(TWorldTraceOutput& output, hkpShapePhantom* phantom, const TVector& from, const TVector& to, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f7fac0 // STUB: SHH360 0x829b4088
 {
 	hkpWorld* world = Instance()->GetWorld()->GetHavokWorld();
 	hkpLinearCastInput input;
@@ -479,7 +479,7 @@ bool physics::tests::ShapeTrace(TWorldTraceOutput& output, hkpShapePhantom* phan
 
 
 
-bool physics::tests::ShapeTrace(TArray<TWorldTraceOutput>& output, hkpShapePhantom* phantom, const TVector& from, const TVector& to, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f80250
+bool physics::tests::ShapeTrace(TArray<TWorldTraceOutput>& output, hkpShapePhantom* phantom, const TVector& from, const TVector& to, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f80250 // STUB: SHH360 0x829b5288
 {
 	hkpWorld* world = Instance()->GetWorld()->GetHavokWorld();
 	hkpLinearCastInput input;
@@ -529,7 +529,7 @@ bool physics::tests::ShapeTrace(TArray<TWorldTraceOutput>& output, hkpShapePhant
 
 
 
-bool physics::tests::SphereTrace(TWorldTraceOutput& output, const TVector& from, const TVector& to, float radius, unsigned int testAgainstClass, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f805e0
+bool physics::tests::SphereTrace(TWorldTraceOutput& output, const TVector& from, const TVector& to, float radius, unsigned int testAgainstClass, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f805e0 // STUB: SHH360 0x829b45c8
 {
 	TScopeTimer timer(__FILE__, __LINE__, "SphereTrace");
 	ActivateSphereCaster(radius, testAgainstClass);
@@ -538,7 +538,7 @@ bool physics::tests::SphereTrace(TWorldTraceOutput& output, const TVector& from,
 }
 
 
-bool physics::tests::SphereTrace(TArray<TWorldTraceOutput>& output, const TVector& from, const TVector& to, float radius, unsigned int testAgainstClass, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f806a0
+bool physics::tests::SphereTrace(TArray<TWorldTraceOutput>& output, const TVector& from, const TVector& to, float radius, unsigned int testAgainstClass, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f806a0 // STUB: SHH360 0x829b55b0
 {
 	TScopeTimer timer(__FILE__, __LINE__, "SphereTrace");
 	ActivateSphereCaster(radius, testAgainstClass);
@@ -548,7 +548,7 @@ bool physics::tests::SphereTrace(TArray<TWorldTraceOutput>& output, const TVecto
 
 
 
-bool physics::tests::SphereTrace(TWorldTraceOutput& output, IObject* testAgainst, const TVector& from, const TVector& to, float radius, unsigned int testAgainstClass, bool collideIfGhosted) // FUNCTION: SHH 0x10f80760
+bool physics::tests::SphereTrace(TWorldTraceOutput& output, IObject* testAgainst, const TVector& from, const TVector& to, float radius, unsigned int testAgainstClass, bool collideIfGhosted) // FUNCTION: SHH 0x10f80760 // STUB: SHH360 0x829b4658
 {	TScopeTimer timer(__FILE__, __LINE__, "SphereTrace_Against");
 	if (!testAgainst->m_physicsRep)
 	{
@@ -586,14 +586,14 @@ bool physics::tests::SphereTrace(TWorldTraceOutput& output, IObject* testAgainst
 
 
 
-bool physics::tests::CapsuleTrace(TWorldTraceOutput& output, const TVector& from, const TVector& to, const TVector& endPoint1, const TVector& endPoint2, float radius, unsigned int testAgainstClass, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f80bf0
+bool physics::tests::CapsuleTrace(TWorldTraceOutput& output, const TVector& from, const TVector& to, const TVector& endPoint1, const TVector& endPoint2, float radius, unsigned int testAgainstClass, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f80bf0 // STUB: SHH360 0x829b4968
 {
 	TScopeTimer timer(__FILE__, __LINE__, "CapsuleTrace");
 	ActivateCapsuleCaster(endPoint1, endPoint2, radius, testAgainstClass);
 	bool hit = ShapeTrace(output, capsuleCaster->GetPhantom(), from, to, ignoreList);
 	return hit;
 }
-bool physics::tests::CylinderTrace(TWorldTraceOutput& output, const TVector& from, const TVector& to, float radius, float height, unsigned int testAgainstClass, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f80cb0
+bool physics::tests::CylinderTrace(TWorldTraceOutput& output, const TVector& from, const TVector& to, float radius, float height, unsigned int testAgainstClass, TArray<IObject*>* ignoreList) // FUNCTION: SHH 0x10f80cb0 // STUB: SHH360 0x829b4a08
 {
 	TScopeTimer timer(__FILE__, __LINE__, "CylinderTrace");
 	ActivateCylinderCaster(radius, height, testAgainstClass);
@@ -608,36 +608,36 @@ bool physics::tests::CylinderTrace(TWorldTraceOutput& output, const TVector& fro
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10f81e60 ??_GhkpRayHitCollector@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f81f50 ??_EhkpAllRayHitCollector@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f820c0 ??_GhkpClosestCdPointCollector@@UAEPAXI@Z // 81/81 (91.4%); frame size 0x8 vs 0x14 from failed inline of deallocateChunkConstSize.
-// FUNCTION: SHH 0x10f82680 ??0TCollision@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10f81e60 ??_GhkpRayHitCollector@@UAEPAXI@Z // FUNCTION: SHH360 0x829b1f38
+// FUNCTION: SHH 0x10f81f50 ??_EhkpAllRayHitCollector@@UAEPAXI@Z // FUNCTION: SHH360 0x829b4b08
+// FUNCTION: SHH 0x10f820c0 ??_GhkpClosestCdPointCollector@@UAEPAXI@Z // 81/81 (91.4%); frame size 0x8 vs 0x14 from failed inline of deallocateChunkConstSize. // STUB: SHH360 0x829b2480
+// FUNCTION: SHH 0x10f82680 ??0TCollision@@QAE@ABU0@@Z // FUNCTION: SHH360 0x829b3328
 
 
 
-// FUNCTION: SHH 0x10f822a0 ?Clear@?$TArray@UTWorldTraceOutput@tests@physics@@@@QAEXXZ
+// FUNCTION: SHH 0x10f822a0 ?Clear@?$TArray@UTWorldTraceOutput@tests@physics@@@@QAEXXZ // FUNCTION: SHH360 0x829b35d0
 template void TArray<physics::tests::TWorldTraceOutput>::Clear();
-// FUNCTION: SHH 0x10f823b0 ?Add@?$TArray@UTWorldTraceOutput@tests@physics@@@@QAEHABUTWorldTraceOutput@tests@physics@@@Z
+// FUNCTION: SHH 0x10f823b0 ?Add@?$TArray@UTWorldTraceOutput@tests@physics@@@@QAEHABUTWorldTraceOutput@tests@physics@@@Z // FUNCTION: SHH360 0x829b4dc0
 template int TArray<physics::tests::TWorldTraceOutput>::Add(physics::tests::TWorldTraceOutput const&);
-// FUNCTION: SHH 0x10f82780 ?Expand@?$TArray@UTWorldTraceOutput@tests@physics@@@@AAEXH@Z
+// FUNCTION: SHH 0x10f82780 ?Expand@?$TArray@UTWorldTraceOutput@tests@physics@@@@AAEXH@Z // STUB: SHH360 0x829b4d18
 template void TArray<physics::tests::TWorldTraceOutput>::Expand(int);
-// FUNCTION: SHH 0x10f82820 ?MoveToNewBuffer@?$TArray@UTWorldTraceOutput@tests@physics@@@@AAEXXZ
+// FUNCTION: SHH 0x10f82820 ?MoveToNewBuffer@?$TArray@UTWorldTraceOutput@tests@physics@@@@AAEXXZ // FUNCTION: SHH360 0x829b4b58
 template void TArray<physics::tests::TWorldTraceOutput>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10f828e0 ?SetAllocLength@?$TArray@UTWorldTraceOutput@tests@physics@@@@QAEXH@Z
+// FUNCTION: SHH 0x10f828e0 ?SetAllocLength@?$TArray@UTWorldTraceOutput@tests@physics@@@@QAEXH@Z // FUNCTION: SHH360 0x829b4bf8
 template void TArray<physics::tests::TWorldTraceOutput>::SetAllocLength(int);
-// FUNCTION: SHH 0x10f82ac0 ?Allocate@?$TArray@UTWorldTraceOutput@tests@physics@@@@CAPAUTWorldTraceOutput@tests@physics@@H@Z
+// FUNCTION: SHH 0x10f82ac0 ?Allocate@?$TArray@UTWorldTraceOutput@tests@physics@@@@CAPAUTWorldTraceOutput@tests@physics@@H@Z // FUNCTION: SHH360 0x829b2338
 template physics::tests::TWorldTraceOutput* TArray<physics::tests::TWorldTraceOutput>::Allocate(int);
-// FUNCTION: SHH 0x10f82b10 ?Erase@?$TArray@UTWorldTraceOutput@tests@physics@@@@QAEXPAUTWorldTraceOutput@tests@physics@@0@Z
+// FUNCTION: SHH 0x10f82b10 ?Erase@?$TArray@UTWorldTraceOutput@tests@physics@@@@QAEXPAUTWorldTraceOutput@tests@physics@@0@Z // FUNCTION: SHH360 0x829b3398
 template void TArray<physics::tests::TWorldTraceOutput>::Erase(physics::tests::TWorldTraceOutput*, physics::tests::TWorldTraceOutput*);
 
-// FUNCTION: SHH 0x10f82c20 ??$placement_new@UTWorldTraceOutput@tests@physics@@U123@@@YAPAUTWorldTraceOutput@tests@physics@@PAXABU012@@Z
+// FUNCTION: SHH 0x10f82c20 ??$placement_new@UTWorldTraceOutput@tests@physics@@U123@@@YAPAUTWorldTraceOutput@tests@physics@@PAXABU012@@Z // FUNCTION: SHH360 0x829b36a0
 template physics::tests::TWorldTraceOutput* placement_new<physics::tests::TWorldTraceOutput, physics::tests::TWorldTraceOutput>(void*, const physics::tests::TWorldTraceOutput&);
-// FUNCTION: SHH 0x10f81cc0 ?IntersectLine@TPlane@@QAEXAAUTVector@@ABU2@1@Z
-// FUNCTION: SHH 0x10f81e40 ??1hkpRayHitCollector@@UAE@XZ
-// FUNCTION: SHH 0x10f81ea0 ??0hkpAllRayHitCollector@@QAE@XZ
-// FUNCTION: SHH 0x10f81ff0 ??1hkpAllRayHitCollector@@UAE@XZ
-// FUNCTION: SHH 0x10f82070 ?reset@hkpClosestCdPointCollector@@QAEXXZ
-// FUNCTION: SHH 0x10f82130 ??1hkpClosestCdPointCollector@@UAE@XZ
+// FUNCTION: SHH 0x10f81cc0 ?IntersectLine@TPlane@@QAEXAAUTVector@@ABU2@1@Z // FUNCTION: SHH360 0x829b2368
+// FUNCTION: SHH 0x10f81e40 ??1hkpRayHitCollector@@UAE@XZ // FUNCTION: SHH360 0x829b1f28
+// FUNCTION: SHH 0x10f81ea0 ??0hkpAllRayHitCollector@@QAE@XZ // STUB: SHH360 0x829b38e8
+// FUNCTION: SHH 0x10f81ff0 ??1hkpAllRayHitCollector@@UAE@XZ // STUB: SHH360 0x829b3a28
+// FUNCTION: SHH 0x10f82070 ?reset@hkpClosestCdPointCollector@@QAEXXZ // FUNCTION: SHH360 0x829b1fb8
+// FUNCTION: SHH 0x10f82130 ??1hkpClosestCdPointCollector@@UAE@XZ // FUNCTION: SHH360 0x829b1fd8
 // FUNCTION: SHH 0x10f82160 ??1hkpAllCdPointCollector@@UAE@XZ
-// FUNCTION: SHH 0x10f821e0 ??0?$hkInplaceArray@UhkpWorldRayCastOutput@@$07@@QAE@H@Z
-// FUNCTION: SHH 0x10f82340 ?releaseMemory@?$hkArray@UhkpWorldRayCastOutput@@@@IAEXXZ
+// FUNCTION: SHH 0x10f821e0 ??0?$hkInplaceArray@UhkpWorldRayCastOutput@@$07@@QAE@H@Z // FUNCTION: SHH360 0x829b34b0
+// FUNCTION: SHH 0x10f82340 ?releaseMemory@?$hkArray@UhkpWorldRayCastOutput@@@@IAEXXZ // STUB: SHH360 0x829b32d8

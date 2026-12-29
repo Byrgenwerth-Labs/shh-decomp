@@ -31,12 +31,12 @@
 
 
 
-TAIActionAttack::TAIActionAttack() // FUNCTION: SHH 0x10676990
+TAIActionAttack::TAIActionAttack() // FUNCTION: SHH 0x10676990 // FUNCTION: SHH360 0x82627bf8
 {
 
 }
 
-TAIActionAttack::~TAIActionAttack() // FUNCTION: SHH 0x106769b0
+TAIActionAttack::~TAIActionAttack() // FUNCTION: SHH 0x106769b0 // FUNCTION: SHH360 0x82627c38
 {
 
 }
@@ -50,7 +50,7 @@ TAIActionAttack::~TAIActionAttack() // FUNCTION: SHH 0x106769b0
 
 
 
-void TAIActionAttack::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x106769d0
+void TAIActionAttack::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x106769d0 // FUNCTION: SHH360 0x82627c48
 {
 	Parent::InitAction(pActionRecord);
 
@@ -82,7 +82,7 @@ void TAIActionAttack::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION:
 
 
 
-void TAIActionAttack::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10676a30
+void TAIActionAttack::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10676a30 // FUNCTION: SHH360 0x82627cc8
 {
 	Parent::ActivateAction(pAI, worldState);
 }
@@ -98,7 +98,7 @@ void TAIActionAttack::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUN
 
 
 
-bool TAIActionAttack::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10676a50
+bool TAIActionAttack::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10676a50 // FUNCTION: SHH360 0x82627cd0
 {
 
 
@@ -125,7 +125,7 @@ bool TAIActionAttack::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worl
 
 
 
-bool TAIActionAttack::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10676aa0
+bool TAIActionAttack::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10676aa0 // FUNCTION: SHH360 0x82627d38
 {
 	if (!Parent::ValidateAction(pAI))
 		return false;
@@ -151,7 +151,7 @@ bool TAIActionAttack::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10676aa0
 
 
 
-bool TAIActionAttack::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10676ad0
+bool TAIActionAttack::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10676ad0 // FUNCTION: SHH360 0x82627d68
 {
 
 
@@ -167,7 +167,7 @@ bool TAIActionAttack::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10676ad0
 
 
 
-void TAIActionAttack::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10676ae0
+void TAIActionAttack::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10676ae0 // FUNCTION: SHH360 0x82627d70
 {
 	Parent::DeactivateAction(pAI);
 }
@@ -177,13 +177,13 @@ void TAIActionAttack::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10676ae0
 
 
 
-void TAIActionAttack::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x10676b00
+void TAIActionAttack::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x10676b00 // FUNCTION: SHH360 0x82627d78
 {
 	Parent::DebugText(debugText, pAI);
 }
 
 
-bool TAIActionAttack::SafeToAttack(TAI* pAI, const TVector* pvAltFromPos) // FUNCTION: SHH 0x10676b20
+bool TAIActionAttack::SafeToAttack(TAI* pAI, const TVector* pvAltFromPos) // FUNCTION: SHH 0x10676b20 // FUNCTION: SHH360 0x826280c8
 {
 	TAISquadMgr* pSquadMgr = TAIMgr::GetSquadMgr();
 	unsigned int nSquadID = pSquadMgr->GetSquadID(pAI);
@@ -276,7 +276,7 @@ bool TAIActionAttack::SafeToAttack(TAI* pAI, const TVector* pvAltFromPos) // FUN
 
 }
 
-bool TAIActionAttack::PartnerInWay(TAI* pAI, TAI* pSquadPartner, const TVector& vMyPos, const TVector& vToTarget, float fDistToTargetSq) // FUNCTION: SHH 0x10676d10
+bool TAIActionAttack::PartnerInWay(TAI* pAI, TAI* pSquadPartner, const TVector& vMyPos, const TVector& vToTarget, float fDistToTargetSq) // FUNCTION: SHH 0x10676d10 // STUB: SHH360 0x82627e88
 {
 	if (pSquadPartner)
 	{
@@ -368,7 +368,7 @@ bool TAIActionAttack::PartnerInWay(TAI* pAI, TAI* pSquadPartner, const TVector& 
 
 }
 
-void TAIActionAttack::CreateDesireToMove(TAI* pAI) // FUNCTION: SHH 0x10676f70
+void TAIActionAttack::CreateDesireToMove(TAI* pAI) // FUNCTION: SHH 0x10676f70 // FUNCTION: SHH360 0x82627d80
 {
 	TAIWMFact factQuery;
 	factQuery.SetFactType(FACT_Desire, 1.0f);
@@ -394,4 +394,4 @@ void TAIActionAttack::CreateDesireToMove(TAI* pAI) // FUNCTION: SHH 0x10676f70
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10677210 ??_GTAIActionAttack@@UAEPAXI@Z
+// FUNCTION: SHH 0x10677210 ??_GTAIActionAttack@@UAEPAXI@Z // FUNCTION: SHH360 0x82627e28

@@ -8,10 +8,10 @@
 struct TRndTexture;
 
 struct TCinemaFilterGrainFX : public TXMLSpecialFX /* +0x0 */ {
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10364ae0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10364ae0 // FUNCTION: SHH360 0x82749478
 	static const char* XML_GetName() { return "CinemaFilterGrain"; }
 
-	TCinemaFilterGrainFX() // FUNCTION: SHH 0x103649c0
+	TCinemaFilterGrainFX() // FUNCTION: SHH 0x103649c0 // FUNCTION: SHH360 0x82749368
 		: TXMLSpecialFX(XML_SFX_CINEMAFILTERGRAIN),
 		  m_noiseIntensity(0.0f),
 		  m_noiseWidthScale(1.0f),
@@ -21,7 +21,7 @@ struct TCinemaFilterGrainFX : public TXMLSpecialFX /* +0x0 */ {
 private:
 	TCinemaFilterGrainFX(TCinemaFilterGrainFX&);
 public:
-	virtual ~TCinemaFilterGrainFX() // FUNCTION: SHH 0x103653a0
+	virtual ~TCinemaFilterGrainFX() // FUNCTION: SHH 0x103653a0 // FUNCTION: SHH360 0x82751d50
 	{
 		UnlockResources();
 	}
@@ -33,7 +33,7 @@ public:
 	virtual void SetRnDEffect(TRndVFX* pFX);
 	virtual bool Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio);
 	template <class T> void XML_SerializeCommon(T& f);
-	virtual void UnlockResources() // FUNCTION: SHH 0x10364e20
+	virtual void UnlockResources() // FUNCTION: SHH 0x10364e20 // FUNCTION: SHH360 0x827498e8
 	{
 		if (m_noiseTexture.IsPtrValid())
 		{
@@ -56,7 +56,7 @@ private:
 	float m_framesPerSecond; /* +0x028 */
 }; // sizeof 0x2C
 
-inline void TCinemaFilterGrainFX::InitRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10364b60
+inline void TCinemaFilterGrainFX::InitRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10364b60 // FUNCTION: SHH360 0x82749488
 {
 	if (m_inited)
 		return;
@@ -66,7 +66,7 @@ inline void TCinemaFilterGrainFX::InitRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0
 	pCF->Init();
 }
 
-inline void TCinemaFilterGrainFX::Release(TRndVFX* pFX) // FUNCTION: SHH 0x10364ba0
+inline void TCinemaFilterGrainFX::Release(TRndVFX* pFX) // FUNCTION: SHH 0x10364ba0 // FUNCTION: SHH360 0x827494a8
 {
 	TRndVFXCinemaFilters* pCF = static_cast<TRndVFXCinemaFilters*>(pFX);
 	pCF->Release();
@@ -74,7 +74,7 @@ inline void TCinemaFilterGrainFX::Release(TRndVFX* pFX) // FUNCTION: SHH 0x10364
 
 #include "StdMem_Track.h"
 
-inline TXMLSpecialFX* TCinemaFilterGrainFX::CreateCopy() // FUNCTION: SHH 0x10365170
+inline TXMLSpecialFX* TCinemaFilterGrainFX::CreateCopy() // FUNCTION: SHH 0x10365170 // FUNCTION: SHH360 0x82749968
 {
 	Mem_PushCategory("XML SFXManager Data", MEMORYGROUP_FX_UI);
 	TCinemaFilterGrainFX* pNewFx = new TCinemaFilterGrainFX;
@@ -93,19 +93,19 @@ inline void TCinemaFilterGrainFX::XML_SerializeCommon(T& f)
 	f.XML_Attr("FramesPerSecond", m_framesPerSecond);
 }
 
-inline void TCinemaFilterGrainFX::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10364b00
+inline void TCinemaFilterGrainFX::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10364b00 // FUNCTION: SHH360 0x82759ac8
 {
 	TXMLSpecialFX::XML_Serialize(f);
 	XML_SerializeCommon(f);
 }
 
-inline void TCinemaFilterGrainFX::Dbg_Serialize(TDbgXmlPropertyReader& f) // FUNCTION: SHH 0x10364b30
+inline void TCinemaFilterGrainFX::Dbg_Serialize(TDbgXmlPropertyReader& f) // FUNCTION: SHH 0x10364b30 // FUNCTION: SHH360 0x827498a0
 {
 	TXMLSpecialFX::Dbg_Serialize(f);
 	XML_SerializeCommon(f);
 }
 
-inline void TCinemaFilterGrainFX::SetRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10364bd0
+inline void TCinemaFilterGrainFX::SetRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10364bd0 // FUNCTION: SHH360 0x827494c0
 {
 	TRndVFXCinemaFilters* pCF = static_cast<TRndVFXCinemaFilters*>(pFX);
 	pCF->SetActiveGrain(m_enable);
@@ -113,7 +113,7 @@ inline void TCinemaFilterGrainFX::SetRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x
 	pCF->SetFilmGrainParams(m_noiseTexture, m_noiseIntensity, m_noiseWidthScale, m_noiseHeightScale, m_framesPerSecond);
 }
 
-inline bool TCinemaFilterGrainFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio) // FUNCTION: SHH 0x10364c60
+inline bool TCinemaFilterGrainFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio) // FUNCTION: SHH 0x10364c60 // FUNCTION: SHH360 0x82749590
 {
 	if (MixRatio > 1.0)
 	{
@@ -141,7 +141,7 @@ inline bool TCinemaFilterGrainFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXM
 
 
 
-inline TXMLSpecialFX& TCinemaFilterGrainFX::operator=(const TXMLSpecialFX& otherEffect) // FUNCTION: SHH 0x10365240
+inline TXMLSpecialFX& TCinemaFilterGrainFX::operator=(const TXMLSpecialFX& otherEffect) // FUNCTION: SHH 0x10365240 // FUNCTION: SHH360 0x82749660
 {
 	AssertType(otherEffect.GetType());
 	TXMLSpecialFX::operator=(otherEffect);
@@ -158,7 +158,7 @@ inline TXMLSpecialFX& TCinemaFilterGrainFX::operator=(const TXMLSpecialFX& other
 	return *this;
 }
 
-inline void TCinemaFilterGrainFX::LockResources() // FUNCTION: SHH 0x10364eb0
+inline void TCinemaFilterGrainFX::LockResources() // FUNCTION: SHH 0x10364eb0 // FUNCTION: SHH360 0x82751da8
 {
 	if (!m_noiseTextureName.IsEmpty() && !m_noiseTexture.IsPtrValid() && IStandard->base.pIF->pRes)
 	{
@@ -169,7 +169,7 @@ inline void TCinemaFilterGrainFX::LockResources() // FUNCTION: SHH 0x10364eb0
 	}
 }
 
-inline void TCinemaFilterGrainFX::PreCacheResources() // FUNCTION: SHH 0x10365060
+inline void TCinemaFilterGrainFX::PreCacheResources() // FUNCTION: SHH 0x10365060 // FUNCTION: SHH360 0x82751e80
 {
 	if (!m_noiseTextureName.IsEmpty())
 	{

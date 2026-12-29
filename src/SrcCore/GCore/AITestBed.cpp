@@ -9,7 +9,7 @@
 
 
 
-void AITests() // FUNCTION: SHH 0x10672990
+void AITests() // FUNCTION: SHH 0x10672990 // FUNCTION: SHH360 0x82625168
 {
 
 

@@ -17,7 +17,7 @@
 
 
 
-void TMeshAttachmentInfo::TAttachment::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10efc590
+void TMeshAttachmentInfo::TAttachment::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10efc590 // FUNCTION: SHH360 0x82a0d548
 {
 	f.XML_Attr("name", m_name);
 	f.XML_Attr("boneName", m_boneName);
@@ -27,14 +27,14 @@ void TMeshAttachmentInfo::TAttachment::XML_Serialize(TXMLPropertyFormatter& f) /
 
 
 
-void TMeshAttachmentInfo::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10efc610
+void TMeshAttachmentInfo::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10efc610 // FUNCTION: SHH360 0x82a10238
 {
 	f.XML_ElementList("Attachment", m_attachmentPoints, INT_MAX);
 }
 
 
 
-void TMeshCapsuleInfo::TCapsule::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10efc650
+void TMeshCapsuleInfo::TCapsule::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10efc650 // FUNCTION: SHH360 0x82a0d5d8
 {
 	f.XML_Attr("name", m_name);
 	f.XML_Attr("boneName", m_boneName);
@@ -47,34 +47,34 @@ void TMeshCapsuleInfo::TCapsule::XML_Serialize(TXMLPropertyFormatter& f) // FUNC
 
 
 
-void TMeshCapsuleInfo::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10efc700
+void TMeshCapsuleInfo::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10efc700 // FUNCTION: SHH360 0x82a10258
 {
 	f.XML_ElementList("Capsule", m_capsules, INT_MAX);
 }
 
 
 
-void TMeshBoundInfo::TBound::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10efc740 // The shared XML formatter helpers leave different inline stack reservations.
+void TMeshBoundInfo::TBound::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10efc740 // The shared XML formatter helpers leave different inline stack reservations. // FUNCTION: SHH360 0x82a0c248
 {
 	f.XML_Attr("Name", m_name);
 	f.XML_Attr("File", m_dstFile);
 }
 
-void TMeshBoundInfo::TBound::Binary_Serialize(TArchive& archive) // FUNCTION: SHH 0x10efc780
+void TMeshBoundInfo::TBound::Binary_Serialize(TArchive& archive) // FUNCTION: SHH 0x10efc780 // FUNCTION: SHH360 0x82a06550
 {
 	archive << m_name;
 }
 
 
 
-void TMeshBoundInfo::TSphere::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10efc7a0
+void TMeshBoundInfo::TSphere::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10efc7a0 // FUNCTION: SHH360 0x82a0d6a0
 {
 	TBound::XML_Serialize(f);
 	f.XML_Attr("radius", m_radius);
 	f.XML_Element("vector3", m_offset, "Offset", "id");
 }
 
-void TMeshBoundInfo::TSphere::Binary_Serialize(TArchive& archive) // FUNCTION: SHH 0x10efc800
+void TMeshBoundInfo::TSphere::Binary_Serialize(TArchive& archive) // FUNCTION: SHH 0x10efc800 // FUNCTION: SHH360 0x82a06560
 {
 	TBound::Binary_Serialize(archive);
 	archive << m_radius;
@@ -83,7 +83,7 @@ void TMeshBoundInfo::TSphere::Binary_Serialize(TArchive& archive) // FUNCTION: S
 
 
 
-void TMeshBoundInfo::TCapsule::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10efc840
+void TMeshBoundInfo::TCapsule::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10efc840 // FUNCTION: SHH360 0x82a0d738
 {
 	TBound::XML_Serialize(f);
 	f.XML_Attr("radius", m_radius);
@@ -91,7 +91,7 @@ void TMeshBoundInfo::TCapsule::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTI
 	f.XML_Element("vector3", m_endPoint2, "EndPoint2", "id");
 }
 
-void TMeshBoundInfo::TCapsule::Binary_Serialize(TArchive& archive) // FUNCTION: SHH 0x10efc8d0
+void TMeshBoundInfo::TCapsule::Binary_Serialize(TArchive& archive) // FUNCTION: SHH 0x10efc8d0 // FUNCTION: SHH360 0x82a065c8
 {
 	TBound::Binary_Serialize(archive);
 	archive << m_radius;
@@ -101,7 +101,7 @@ void TMeshBoundInfo::TCapsule::Binary_Serialize(TArchive& archive) // FUNCTION: 
 
 
 
-void TMeshBoundInfo::TCylinder::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10efc930
+void TMeshBoundInfo::TCylinder::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10efc930 // FUNCTION: SHH360 0x82a0d7d8
 {
 	TBound::XML_Serialize(f);
 	f.XML_Attr("radius", m_radius);
@@ -110,7 +110,7 @@ void TMeshBoundInfo::TCylinder::XML_Serialize(TXMLPropertyFormatter& f) // FUNCT
 	f.XML_Element("quat", m_transform, "Transform", "id");
 }
 
-void TMeshBoundInfo::TCylinder::Binary_Serialize(TArchive& archive) // FUNCTION: SHH 0x10efc9c0
+void TMeshBoundInfo::TCylinder::Binary_Serialize(TArchive& archive) // FUNCTION: SHH 0x10efc9c0 // FUNCTION: SHH360 0x82a06638
 {
 	TBound::Binary_Serialize(archive);
 	archive << m_radius;
@@ -121,7 +121,7 @@ void TMeshBoundInfo::TCylinder::Binary_Serialize(TArchive& archive) // FUNCTION:
 
 
 
-void TMeshBoundInfo::TBox::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10efca30
+void TMeshBoundInfo::TBox::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10efca30 // FUNCTION: SHH360 0x82a0d890
 {
 	TBound::XML_Serialize(f);
 	f.XML_Element("vector3", m_offset, "Offset", "id");
@@ -129,7 +129,7 @@ void TMeshBoundInfo::TBox::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: 
 	f.XML_Element("quat", m_transform, "Transform", "id");
 }
 
-void TMeshBoundInfo::TBox::Binary_Serialize(TArchive& archive) // FUNCTION: SHH 0x10efcab0
+void TMeshBoundInfo::TBox::Binary_Serialize(TArchive& archive) // FUNCTION: SHH 0x10efcab0 // FUNCTION: SHH360 0x82a066c0
 {
 	TBound::Binary_Serialize(archive);
 	archive << m_offset;
@@ -139,12 +139,12 @@ void TMeshBoundInfo::TBox::Binary_Serialize(TArchive& archive) // FUNCTION: SHH 
 
 
 
-void TMeshBoundInfo::TMesh::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10efcb10
+void TMeshBoundInfo::TMesh::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10efcb10 // FUNCTION: SHH360 0x82a0c2a8
 {
 	TBound::XML_Serialize(f);
 }
 
-void TMeshBoundInfo::TMesh::Binary_Serialize(TArchive& archive) // FUNCTION: SHH 0x10efcb30
+void TMeshBoundInfo::TMesh::Binary_Serialize(TArchive& archive) // FUNCTION: SHH 0x10efcb30 // STUB: SHH360 0x82a0b888
 {
 	TBound::Binary_Serialize(archive);
 	archive << m_vertices;
@@ -174,12 +174,12 @@ void TMeshBoundInfo::TMesh::Binary_Serialize(TArchive& archive) // FUNCTION: SHH
 
 
 
-void TMeshBoundInfo::THull::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10efcf80
+void TMeshBoundInfo::THull::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10efcf80 // FUNCTION: SHH360 0x82a0c308
 {
 	TBound::XML_Serialize(f);
 }
 
-void TMeshBoundInfo::THull::Binary_Serialize(TArchive& archive) // FUNCTION: SHH 0x10efcfa0
+void TMeshBoundInfo::THull::Binary_Serialize(TArchive& archive) // FUNCTION: SHH 0x10efcfa0 // FUNCTION: SHH360 0x82a0bbd0
 {
 	TBound::Binary_Serialize(archive);
 	archive << m_vertices;
@@ -187,7 +187,7 @@ void TMeshBoundInfo::THull::Binary_Serialize(TArchive& archive) // FUNCTION: SHH
 
 
 
-void TMeshBoundInfo::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10efcfd0
+void TMeshBoundInfo::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10efcfd0 // FUNCTION: SHH360 0x82a10278
 {
 	f.XML_ElementList("Sphere", m_boundingSpheres, INT_MAX);
 	f.XML_ElementList("Cylinder", m_boundingCylinders, INT_MAX);
@@ -195,7 +195,7 @@ void TMeshBoundInfo::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x
 	f.XML_ElementList("Capsule", m_boundingCapsules, INT_MAX);
 }
 
-void TMeshBoundInfo::Binary_Serialize(TArchive& archive) // FUNCTION: SHH 0x10efd060
+void TMeshBoundInfo::Binary_Serialize(TArchive& archive) // FUNCTION: SHH 0x10efd060 // FUNCTION: SHH360 0x82a11630
 {
 	archive << m_boundingSpheres;
 	archive << m_boundingCylinders;
@@ -207,7 +207,7 @@ void TMeshBoundInfo::Binary_Serialize(TArchive& archive) // FUNCTION: SHH 0x10ef
 
 
 
-void TMeshBoundInfo::TBox::QueryBoundBoxPoints(TVector dst[8], const TMatrix4* pAdditionalTransform) const // FUNCTION: SHH 0x10efd0d0
+void TMeshBoundInfo::TBox::QueryBoundBoxPoints(TVector dst[8], const TMatrix4* pAdditionalTransform) const // FUNCTION: SHH 0x10efd0d0 // STUB: SHH360 0x82a07708
 {
 	TVector src[8];
 	TVector minv(-m_dims.x * 0.5, -m_dims.y * 0.5, -m_dims.z * 0.5);
@@ -240,7 +240,7 @@ void TMeshBoundInfo::TBox::QueryBoundBoxPoints(TVector dst[8], const TMatrix4* p
 
 
 
-void TMeshBoundInfo::TSphere::Transform(TSphere& dst, const TSphere& src, const TMatrix4& transform) // FUNCTION: SHH 0x10efd6c0
+void TMeshBoundInfo::TSphere::Transform(TSphere& dst, const TSphere& src, const TMatrix4& transform) // FUNCTION: SHH 0x10efd6c0 // STUB: SHH360 0x82a08930
 {
 	TVector test_in = Normal(TVector(1.0f, 1.0f, 1.0f));
 	TVector test_out;
@@ -253,7 +253,7 @@ void TMeshBoundInfo::TSphere::Transform(TSphere& dst, const TSphere& src, const 
 
 
 
-void TMeshBoundInfo::TCylinder::Transform(TCylinder& dst, const TCylinder& src, const TMatrix4& transform) // FUNCTION: SHH 0x10efd790
+void TMeshBoundInfo::TCylinder::Transform(TCylinder& dst, const TCylinder& src, const TMatrix4& transform) // FUNCTION: SHH 0x10efd790 // STUB: SHH360 0x82a07818
 {
 	TVector src_p1(src.m_offset);
 	TVector src_p2 = src_p1 + TVector(0.0f, src.m_height, 0.0f);
@@ -281,12 +281,12 @@ void TMeshBoundInfo::TCylinder::Transform(TCylinder& dst, const TCylinder& src, 
 
 
 
-void TMeshBoundInfo::TBox::Transform(TVector* dst, const TVector* src, const TMatrix4& transform) // FUNCTION: SHH 0x10efdba0
+void TMeshBoundInfo::TBox::Transform(TVector* dst, const TVector* src, const TMatrix4& transform) // FUNCTION: SHH 0x10efdba0 // FUNCTION: SHH360 0x82a06728
 {
 	Matrix4TransformList(dst, &transform, src, 8, sizeof(TVector));
 }
 
-inline int GetIndex(const TVector& v, TArray<float>& verts) // FUNCTION: SHH 0x10efec80
+inline int GetIndex(const TVector& v, TArray<float>& verts) // FUNCTION: SHH 0x10efec80 // FUNCTION: SHH360 0x82a0a1d0
 {
 	for (int i = 0; i < verts.Length() / 3; ++i)
 	{
@@ -308,7 +308,7 @@ inline int GetIndex(const TVector& v, TArray<float>& verts) // FUNCTION: SHH 0x1
 
 
 
-void TMeshBoundInfo::TMesh::BuildMeshBound(TMesh& output, const TArray<TVector>& input, TArray<TSurfaceOptions>& surfaceIn) // FUNCTION: SHH 0x10efdbc0
+void TMeshBoundInfo::TMesh::BuildMeshBound(TMesh& output, const TArray<TVector>& input, TArray<TSurfaceOptions>& surfaceIn) // FUNCTION: SHH 0x10efdbc0 // STUB: SHH360 0x82a104c0
 {
 	TArray<float>& outputVerts = output.m_vertices;
 	TArray<unsigned short>& outputIndices = output.m_indices;
@@ -388,158 +388,158 @@ template bool TArray<unsigned short>::Remove(int index);
 // FUNCTION: SHH 0x10efe390 static ValidateName
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10efedd0 ??1TFaceInformation@TMeshBoundInfo@@QAE@XZ
-// FUNCTION: SHH 0x10f00fa0 ??1TBound@TMeshBoundInfo@@QAE@XZ
-// FUNCTION: SHH 0x10f011a0 ??_G?$TArray@UTFaceInformation@TMeshBoundInfo@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f012e0 ??1TSphere@TMeshBoundInfo@@QAE@XZ
-// FUNCTION: SHH 0x10f01350 ??1TCylinder@TMeshBoundInfo@@QAE@XZ
-// FUNCTION: SHH 0x10f013c0 ??1TBox@TMeshBoundInfo@@QAE@XZ
-// FUNCTION: SHH 0x10f01430 ??1TCapsule@TMeshBoundInfo@@QAE@XZ
-// FUNCTION: SHH 0x10f014a0 ??1TMesh@TMeshBoundInfo@@QAE@XZ // The generated destructor differs in cleanup or unwind code.
-// FUNCTION: SHH 0x10f04380 ??0TSphere@TMeshBoundInfo@@QAE@ABU01@@Z
-// FUNCTION: SHH 0x10f044c0 ??0TCylinder@TMeshBoundInfo@@QAE@ABU01@@Z
-// FUNCTION: SHH 0x10f04610 ??0TBox@TMeshBoundInfo@@QAE@ABU01@@Z
-// FUNCTION: SHH 0x10f04780 ??0TCapsule@TMeshBoundInfo@@QAE@ABU01@@Z
-// FUNCTION: SHH 0x10f04940 ??0TMesh@TMeshBoundInfo@@QAE@ABU01@@Z
+// FUNCTION: SHH 0x10efedd0 ??1TFaceInformation@TMeshBoundInfo@@QAE@XZ // FUNCTION: SHH360 0x82a09780
+// FUNCTION: SHH 0x10f00fa0 ??1TBound@TMeshBoundInfo@@QAE@XZ // FUNCTION: SHH360 0x82a06440
+// FUNCTION: SHH 0x10f011a0 ??_G?$TArray@UTFaceInformation@TMeshBoundInfo@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82a0d048
+// FUNCTION: SHH 0x10f012e0 ??1TSphere@TMeshBoundInfo@@QAE@XZ // FUNCTION: SHH360 0x82a067c0
+// FUNCTION: SHH 0x10f01350 ??1TCylinder@TMeshBoundInfo@@QAE@XZ // FUNCTION: SHH360 0x82a067f8
+// FUNCTION: SHH 0x10f013c0 ??1TBox@TMeshBoundInfo@@QAE@XZ // FUNCTION: SHH360 0x82a06830
+// FUNCTION: SHH 0x10f01430 ??1TCapsule@TMeshBoundInfo@@QAE@XZ // FUNCTION: SHH360 0x82a06868
+// FUNCTION: SHH 0x10f014a0 ??1TMesh@TMeshBoundInfo@@QAE@XZ // The generated destructor differs in cleanup or unwind code. // FUNCTION: SHH360 0x82a0d098
+// FUNCTION: SHH 0x10f04380 ??0TSphere@TMeshBoundInfo@@QAE@ABU01@@Z // FUNCTION: SHH360 0x82a08010
+// FUNCTION: SHH 0x10f044c0 ??0TCylinder@TMeshBoundInfo@@QAE@ABU01@@Z // FUNCTION: SHH360 0x82a080d0
+// FUNCTION: SHH 0x10f04610 ??0TBox@TMeshBoundInfo@@QAE@ABU01@@Z // FUNCTION: SHH360 0x82a08198
+// FUNCTION: SHH 0x10f04780 ??0TCapsule@TMeshBoundInfo@@QAE@ABU01@@Z // FUNCTION: SHH360 0x82a08268
+// FUNCTION: SHH 0x10f04940 ??0TMesh@TMeshBoundInfo@@QAE@ABU01@@Z // FUNCTION: SHH360 0x82a10d28
 // FUNCTION: SHH 0x10f04ae0 ??1TCapsule@TMeshCapsuleInfo@@QAE@XZ
-// FUNCTION: SHH 0x10f06110 ??0TCapsule@TMeshCapsuleInfo@@QAE@ABU01@@Z
-// FUNCTION: SHH 0x10f06220 ??4TSphere@TMeshBoundInfo@@QAEAAU01@ABU01@@Z
-// FUNCTION: SHH 0x10f062d0 ??4TCylinder@TMeshBoundInfo@@QAEAAU01@ABU01@@Z
-// FUNCTION: SHH 0x10f06390 ??4TBox@TMeshBoundInfo@@QAEAAU01@ABU01@@Z
-// FUNCTION: SHH 0x10f06450 ??4TCapsule@TMeshBoundInfo@@QAEAAU01@ABU01@@Z
-// FUNCTION: SHH 0x10f06550 ??4TMesh@TMeshBoundInfo@@QAEAAU01@ABU01@@Z
-// FUNCTION: SHH 0x10f07fe0 ??4TCapsule@TMeshCapsuleInfo@@QAEAAU01@ABU01@@Z
+// FUNCTION: SHH 0x10f06110 ??0TCapsule@TMeshCapsuleInfo@@QAE@ABU01@@Z // FUNCTION: SHH360 0x82a084c0
+// FUNCTION: SHH 0x10f06220 ??4TSphere@TMeshBoundInfo@@QAEAAU01@ABU01@@Z // FUNCTION: SHH360 0x82a08548
+// FUNCTION: SHH 0x10f062d0 ??4TCylinder@TMeshBoundInfo@@QAEAAU01@ABU01@@Z // FUNCTION: SHH360 0x82a085d0
+// FUNCTION: SHH 0x10f06390 ??4TBox@TMeshBoundInfo@@QAEAAU01@ABU01@@Z // FUNCTION: SHH360 0x82a08660
+// FUNCTION: SHH 0x10f06450 ??4TCapsule@TMeshBoundInfo@@QAEAAU01@ABU01@@Z // FUNCTION: SHH360 0x82a086f8
+// FUNCTION: SHH 0x10f06550 ??4TMesh@TMeshBoundInfo@@QAEAAU01@ABU01@@Z // FUNCTION: SHH360 0x82a10e80
+// FUNCTION: SHH 0x10f07fe0 ??4TCapsule@TMeshCapsuleInfo@@QAEAAU01@ABU01@@Z // FUNCTION: SHH360 0x82a06fb0
 
-// FUNCTION: SHH 0x10efee30 ?Clear@?$TArray@M@@QAEXXZ
-// FUNCTION: SHH 0x10efeeb0 ?Remove@?$TArray@G@@QAE_NH@Z
-// FUNCTION: SHH 0x10efef20 ?Add@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@QAEHABUTFaceInformation@TMeshBoundInfo@@@Z
-// FUNCTION: SHH 0x10eff1b0 ??$XML_ElementList@UTAttachment@TMeshAttachmentInfo@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTAttachment@TMeshAttachmentInfo@@@@H@Z // The list dispatch reserves 128 fewer stack bytes than retail for the reader branches.
-// FUNCTION: SHH 0x10eff3b0 ??$XML_ElementList@UTCapsule@TMeshCapsuleInfo@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCapsule@TMeshCapsuleInfo@@@@H@Z // The list dispatch reserves 160 fewer stack bytes than retail for the reader branches.
-// FUNCTION: SHH 0x10eff5b0 ??$?6G@@YAAAUTArchive@@AAU0@AAU?$TArray@G@@@Z
-// FUNCTION: SHH 0x10eff6f0 ??$XML_ElementList@UTSphere@TMeshBoundInfo@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTSphere@TMeshBoundInfo@@@@H@Z // The list dispatch reserves 128 fewer stack bytes than retail for the reader branches.
-// FUNCTION: SHH 0x10eff8f0 ??$XML_ElementList@UTCylinder@TMeshBoundInfo@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCylinder@TMeshBoundInfo@@@@H@Z // The list dispatch reserves 128 fewer stack bytes than retail for the reader branches.
-// FUNCTION: SHH 0x10effaf0 ??$XML_ElementList@UTBox@TMeshBoundInfo@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTBox@TMeshBoundInfo@@@@H@Z // The list dispatch reserves 160 fewer stack bytes than retail for the reader branches.
-// FUNCTION: SHH 0x10effcf0 ??$XML_ElementList@UTCapsule@TMeshBoundInfo@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCapsule@TMeshBoundInfo@@@@H@Z // The list dispatch reserves 192 fewer stack bytes than retail for the reader branches.
-// FUNCTION: SHH 0x10effef0 ??$?6UTSphere@TMeshBoundInfo@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTSphere@TMeshBoundInfo@@@@@Z
-// FUNCTION: SHH 0x10f000b0 ??0TSphere@TMeshBoundInfo@@QAE@XZ
-// FUNCTION: SHH 0x10f001f0 ?GetType@TSphere@TMeshBoundInfo@@UBE?AW4TBoundType@2@XZ
-// FUNCTION: SHH 0x10f00200 ??$?6UTCylinder@TMeshBoundInfo@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTCylinder@TMeshBoundInfo@@@@@Z
-// FUNCTION: SHH 0x10f003c0 ??0TCylinder@TMeshBoundInfo@@QAE@XZ
-// FUNCTION: SHH 0x10f00520 ?GetType@TCylinder@TMeshBoundInfo@@UBE?AW4TBoundType@2@XZ
-// FUNCTION: SHH 0x10f00540 ??$?6UTBox@TMeshBoundInfo@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTBox@TMeshBoundInfo@@@@@Z
-// FUNCTION: SHH 0x10f00700 ??0TBox@TMeshBoundInfo@@QAE@XZ
-// FUNCTION: SHH 0x10f00870 ?GetType@TBox@TMeshBoundInfo@@UBE?AW4TBoundType@2@XZ
-// FUNCTION: SHH 0x10f00890 ??$?6UTCapsule@TMeshBoundInfo@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTCapsule@TMeshBoundInfo@@@@@Z
-// FUNCTION: SHH 0x10f00a70 ??0TCapsule@TMeshBoundInfo@@QAE@XZ
-// FUNCTION: SHH 0x10f00c40 ?GetType@TCapsule@TMeshBoundInfo@@UBE?AW4TBoundType@2@XZ
-// FUNCTION: SHH 0x10f00c60 ??$?6UTMesh@TMeshBoundInfo@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTMesh@TMeshBoundInfo@@@@@Z
-// FUNCTION: SHH 0x10f00e10 ??0TMesh@TMeshBoundInfo@@QAE@XZ
-// FUNCTION: SHH 0x10f00f80 ?GetType@TMesh@TMeshBoundInfo@@UBE?AW4TBoundType@2@XZ
-// FUNCTION: SHH 0x10f01010 ??0?$TArray@UTFaceInformation@TMeshBoundInfo@@@@QAE@XZ
-// FUNCTION: SHH 0x10f01090 ?OnHeapSwitch@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@UAEXXZ
-// FUNCTION: SHH 0x10f010d0 ?OnHeapReset@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@UAEXXZ
-// FUNCTION: SHH 0x10f011e0 ??1?$TArray@UTFaceInformation@TMeshBoundInfo@@@@UAE@XZ
-// FUNCTION: SHH 0x10f01540 ??0?$TArray@_N@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x10f01610 ?Expand@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@AAEXH@Z
-// FUNCTION: SHH 0x10f016b0 ?MoveToNewBuffer@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@AAEXXZ
-// FUNCTION: SHH 0x10f01730 ??$Destroy@PAUTFaceInformation@TMeshBoundInfo@@@opt@@YAXPAUTFaceInformation@TMeshBoundInfo@@0@Z
-// FUNCTION: SHH 0x10f017e0 ?SetLength@?$TArray@UTSphere@TMeshBoundInfo@@@@QAEXHABUTSphere@TMeshBoundInfo@@@Z
-// FUNCTION: SHH 0x10f01920 ?SetLength@?$TArray@UTCylinder@TMeshBoundInfo@@@@QAEXHABUTCylinder@TMeshBoundInfo@@@Z
-// FUNCTION: SHH 0x10f01a60 ?SetLength@?$TArray@UTBox@TMeshBoundInfo@@@@QAEXHABUTBox@TMeshBoundInfo@@@Z
-// FUNCTION: SHH 0x10f01ba0 ?SetLength@?$TArray@UTCapsule@TMeshBoundInfo@@@@QAEXHABUTCapsule@TMeshBoundInfo@@@Z
-// FUNCTION: SHH 0x10f01ce0 ?SetLength@?$TArray@UTMesh@TMeshBoundInfo@@@@QAEXHABUTMesh@TMeshBoundInfo@@@Z
-// FUNCTION: SHH 0x10f01e30 ??$XML_ElementList@UTAttachment@TMeshAttachmentInfo@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAttachment@TMeshAttachmentInfo@@@@H@Z // The shared text reader builds a different child traversal and item temporary.
-// FUNCTION: SHH 0x10f02010 ??$XML_ElementList@UTAttachment@TMeshAttachmentInfo@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAttachment@TMeshAttachmentInfo@@@@H@Z // The shared binary reader emits different list resize and loop code.
-// FUNCTION: SHH 0x10f02170 ??$XML_ElementList@UTAttachment@TMeshAttachmentInfo@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAttachment@TMeshAttachmentInfo@@@@H@Z // The shared text writer emits different node creation and cleanup.
-// FUNCTION: SHH 0x10f02340 ??$XML_ElementList@UTCapsule@TMeshCapsuleInfo@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCapsule@TMeshCapsuleInfo@@@@H@Z // The shared text reader builds a different child traversal and item temporary.
-// FUNCTION: SHH 0x10f02540 ??0TCapsule@TMeshCapsuleInfo@@QAE@XZ
-// FUNCTION: SHH 0x10f02670 ??$XML_ElementList@UTCapsule@TMeshCapsuleInfo@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCapsule@TMeshCapsuleInfo@@@@H@Z // The shared binary reader emits different list resize and loop code.
-// FUNCTION: SHH 0x10f027d0 ??$XML_ElementList@UTCapsule@TMeshCapsuleInfo@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCapsule@TMeshCapsuleInfo@@@@H@Z // The shared text writer emits different node creation and cleanup.
-// FUNCTION: SHH 0x10f029a0 ??$WriteArrayHeader@G@detail@@YAXAAUTArchive@@ABU?$TArray@G@@@Z
-// FUNCTION: SHH 0x10f02a60 ??$XML_ElementList@UTSphere@TMeshBoundInfo@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSphere@TMeshBoundInfo@@@@H@Z // The shared text reader builds a different child traversal and item temporary.
-// FUNCTION: SHH 0x10f02c50 ??$XML_ElementList@UTSphere@TMeshBoundInfo@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSphere@TMeshBoundInfo@@@@H@Z // The shared binary reader emits different list resize and loop code.
-// FUNCTION: SHH 0x10f02dc0 ??$XML_ElementList@UTSphere@TMeshBoundInfo@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSphere@TMeshBoundInfo@@@@H@Z // The shared text writer emits different node creation and cleanup.
-// FUNCTION: SHH 0x10f02f90 ??$XML_ElementList@UTCylinder@TMeshBoundInfo@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCylinder@TMeshBoundInfo@@@@H@Z // The shared text reader builds a different child traversal and item temporary.
-// FUNCTION: SHH 0x10f03180 ??$XML_ElementList@UTCylinder@TMeshBoundInfo@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCylinder@TMeshBoundInfo@@@@H@Z // The shared binary reader emits different list resize and loop code.
-// FUNCTION: SHH 0x10f032f0 ??$XML_ElementList@UTCylinder@TMeshBoundInfo@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCylinder@TMeshBoundInfo@@@@H@Z // The shared text writer emits different node creation and cleanup.
-// FUNCTION: SHH 0x10f034c0 ??$XML_ElementList@UTBox@TMeshBoundInfo@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTBox@TMeshBoundInfo@@@@H@Z // The shared text reader builds a different child traversal and item temporary.
-// FUNCTION: SHH 0x10f036d0 ??$XML_ElementList@UTBox@TMeshBoundInfo@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTBox@TMeshBoundInfo@@@@H@Z // The shared binary reader emits different list resize and loop code.
-// FUNCTION: SHH 0x10f03840 ??$XML_ElementList@UTBox@TMeshBoundInfo@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTBox@TMeshBoundInfo@@@@H@Z // The shared text writer emits different node creation and cleanup.
-// FUNCTION: SHH 0x10f03a10 ??$XML_ElementList@UTCapsule@TMeshBoundInfo@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCapsule@TMeshBoundInfo@@@@H@Z // The shared text reader builds a different child traversal and item temporary.
-// FUNCTION: SHH 0x10f03c60 ??$XML_ElementList@UTCapsule@TMeshBoundInfo@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCapsule@TMeshBoundInfo@@@@H@Z // The shared binary reader emits different list resize and loop code.
-// FUNCTION: SHH 0x10f03df0 ??$XML_ElementList@UTCapsule@TMeshBoundInfo@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCapsule@TMeshBoundInfo@@@@H@Z // The shared text writer emits different node creation and cleanup.
-// FUNCTION: SHH 0x10f03fc0 ??$WriteArrayHeader@UTSphere@TMeshBoundInfo@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTSphere@TMeshBoundInfo@@@@@Z
-// FUNCTION: SHH 0x10f04080 ??$WriteArrayHeader@UTCylinder@TMeshBoundInfo@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTCylinder@TMeshBoundInfo@@@@@Z
-// FUNCTION: SHH 0x10f04140 ??$WriteArrayHeader@UTBox@TMeshBoundInfo@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTBox@TMeshBoundInfo@@@@@Z
-// FUNCTION: SHH 0x10f04200 ??$WriteArrayHeader@UTCapsule@TMeshBoundInfo@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTCapsule@TMeshBoundInfo@@@@@Z
-// FUNCTION: SHH 0x10f042c0 ??$WriteArrayHeader@UTMesh@TMeshBoundInfo@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTMesh@TMeshBoundInfo@@@@@Z
-// FUNCTION: SHH 0x10f04b40 ?SetLength@?$TArray@UTAttachment@TMeshAttachmentInfo@@@@QAEXHABUTAttachment@TMeshAttachmentInfo@@@Z
-// FUNCTION: SHH 0x10f04c80 ?SetLength@?$TArray@UTCapsule@TMeshCapsuleInfo@@@@QAEXHABUTCapsule@TMeshCapsuleInfo@@@Z
-// FUNCTION: SHH 0x10f04dc0 ??0?$TArray@UTFaceInformation@TMeshBoundInfo@@@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x10f04e90 ?SetAllocLength@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@QAEXH@Z
-// FUNCTION: SHH 0x10f05040 ?Allocate@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@CAPAUTFaceInformation@TMeshBoundInfo@@H@Z
-// FUNCTION: SHH 0x10f05090 ??$UninitializedCopy@PAUTFaceInformation@TMeshBoundInfo@@PAU12@@opt@@YAXPAUTFaceInformation@TMeshBoundInfo@@00@Z
-// FUNCTION: SHH 0x10f05170 ?At@?$TArray@UTSphere@TMeshBoundInfo@@@@QAEAAUTSphere@TMeshBoundInfo@@H@Z
-// FUNCTION: SHH 0x10f05260 ?Erase@?$TArray@UTSphere@TMeshBoundInfo@@@@QAEXPAUTSphere@TMeshBoundInfo@@0@Z
-// FUNCTION: SHH 0x10f05340 ??$Destroy@PAUTSphere@TMeshBoundInfo@@@opt@@YAXPAUTSphere@TMeshBoundInfo@@0@Z
-// FUNCTION: SHH 0x10f053f0 ?Expand@?$TArray@UTSphere@TMeshBoundInfo@@@@AAEXH@Z
-// FUNCTION: SHH 0x10f05490 ?At@?$TArray@UTCylinder@TMeshBoundInfo@@@@QAEAAUTCylinder@TMeshBoundInfo@@H@Z
-// FUNCTION: SHH 0x10f05580 ?Erase@?$TArray@UTCylinder@TMeshBoundInfo@@@@QAEXPAUTCylinder@TMeshBoundInfo@@0@Z
-// FUNCTION: SHH 0x10f05660 ??$Destroy@PAUTCylinder@TMeshBoundInfo@@@opt@@YAXPAUTCylinder@TMeshBoundInfo@@0@Z
-// FUNCTION: SHH 0x10f05710 ?Expand@?$TArray@UTCylinder@TMeshBoundInfo@@@@AAEXH@Z
-// FUNCTION: SHH 0x10f057b0 ?At@?$TArray@UTBox@TMeshBoundInfo@@@@QAEAAUTBox@TMeshBoundInfo@@H@Z
-// FUNCTION: SHH 0x10f058a0 ?Erase@?$TArray@UTBox@TMeshBoundInfo@@@@QAEXPAUTBox@TMeshBoundInfo@@0@Z
-// FUNCTION: SHH 0x10f05990 ??$Destroy@PAUTBox@TMeshBoundInfo@@@opt@@YAXPAUTBox@TMeshBoundInfo@@0@Z
-// FUNCTION: SHH 0x10f05a40 ?Expand@?$TArray@UTBox@TMeshBoundInfo@@@@AAEXH@Z
-// FUNCTION: SHH 0x10f05ae0 ?At@?$TArray@UTCapsule@TMeshBoundInfo@@@@QAEAAUTCapsule@TMeshBoundInfo@@H@Z
-// FUNCTION: SHH 0x10f05bd0 ?Erase@?$TArray@UTCapsule@TMeshBoundInfo@@@@QAEXPAUTCapsule@TMeshBoundInfo@@0@Z
-// FUNCTION: SHH 0x10f05cc0 ??$Destroy@PAUTCapsule@TMeshBoundInfo@@@opt@@YAXPAUTCapsule@TMeshBoundInfo@@0@Z
-// FUNCTION: SHH 0x10f05d70 ?Expand@?$TArray@UTCapsule@TMeshBoundInfo@@@@AAEXH@Z
-// FUNCTION: SHH 0x10f05e10 ?At@?$TArray@UTMesh@TMeshBoundInfo@@@@QAEAAUTMesh@TMeshBoundInfo@@H@Z
-// FUNCTION: SHH 0x10f05f10 ?Erase@?$TArray@UTMesh@TMeshBoundInfo@@@@QAEXPAUTMesh@TMeshBoundInfo@@0@Z // The shared removal differs in iterator and erase code.
-// FUNCTION: SHH 0x10f06010 ??$Destroy@PAUTMesh@TMeshBoundInfo@@@opt@@YAXPAUTMesh@TMeshBoundInfo@@0@Z // The shared sequence optimizer emits a different copy or destruction loop.
-// FUNCTION: SHH 0x10f06070 ?Expand@?$TArray@UTMesh@TMeshBoundInfo@@@@AAEXH@Z
-// FUNCTION: SHH 0x10f06640 ?Add@?$TArray@UTCapsule@TMeshCapsuleInfo@@@@QAEHABUTCapsule@TMeshCapsuleInfo@@@Z
-// FUNCTION: SHH 0x10f068b0 ?Erase@?$TArray@UTCapsule@TMeshCapsuleInfo@@@@QAEXPAUTCapsule@TMeshCapsuleInfo@@0@Z
-// FUNCTION: SHH 0x10f069a0 ?SetAllocLength@?$TArray@UTCapsule@TMeshCapsuleInfo@@@@QAEXH@Z // The shared reallocation differs in its frame and copy path.
-// FUNCTION: SHH 0x10f06b10 ?Expand@?$TArray@UTCapsule@TMeshCapsuleInfo@@@@AAEXH@Z
+// FUNCTION: SHH 0x10efee30 ?Clear@?$TArray@M@@QAEXXZ // FUNCTION: SHH360 0x82a08a40
+// FUNCTION: SHH 0x10efeeb0 ?Remove@?$TArray@G@@QAE_NH@Z // FUNCTION: SHH360 0x82a09430
+// FUNCTION: SHH 0x10efef20 ?Add@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@QAEHABUTFaceInformation@TMeshBoundInfo@@@Z // FUNCTION: SHH360 0x82a103a8
+// FUNCTION: SHH 0x10eff1b0 ??$XML_ElementList@UTAttachment@TMeshAttachmentInfo@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTAttachment@TMeshAttachmentInfo@@@@H@Z // The list dispatch reserves 128 fewer stack bytes than retail for the reader branches. // STUB: SHH360 0x82a0fcb8
+// FUNCTION: SHH 0x10eff3b0 ??$XML_ElementList@UTCapsule@TMeshCapsuleInfo@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCapsule@TMeshCapsuleInfo@@@@H@Z // The list dispatch reserves 160 fewer stack bytes than retail for the reader branches. // STUB: SHH360 0x82a0fd58
+// FUNCTION: SHH 0x10eff5b0 ??$?6G@@YAAAUTArchive@@AAU0@AAU?$TArray@G@@@Z // FUNCTION: SHH360 0x82a0a5d0
+// FUNCTION: SHH 0x10eff6f0 ??$XML_ElementList@UTSphere@TMeshBoundInfo@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTSphere@TMeshBoundInfo@@@@H@Z // The list dispatch reserves 128 fewer stack bytes than retail for the reader branches. // STUB: SHH360 0x82a0fdf8
+// FUNCTION: SHH 0x10eff8f0 ??$XML_ElementList@UTCylinder@TMeshBoundInfo@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCylinder@TMeshBoundInfo@@@@H@Z // The list dispatch reserves 128 fewer stack bytes than retail for the reader branches. // STUB: SHH360 0x82a0fe98
+// FUNCTION: SHH 0x10effaf0 ??$XML_ElementList@UTBox@TMeshBoundInfo@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTBox@TMeshBoundInfo@@@@H@Z // The list dispatch reserves 160 fewer stack bytes than retail for the reader branches. // STUB: SHH360 0x82a0ff38
+// FUNCTION: SHH 0x10effcf0 ??$XML_ElementList@UTCapsule@TMeshBoundInfo@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCapsule@TMeshBoundInfo@@@@H@Z // The list dispatch reserves 192 fewer stack bytes than retail for the reader branches. // STUB: SHH360 0x82a0ffd8
+// FUNCTION: SHH 0x10effef0 ??$?6UTSphere@TMeshBoundInfo@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTSphere@TMeshBoundInfo@@@@@Z // FUNCTION: SHH360 0x82a0c498
+// FUNCTION: SHH 0x10f000b0 ??0TSphere@TMeshBoundInfo@@QAE@XZ // FUNCTION: SHH360 0x82a072c0
+// FUNCTION: SHH 0x10f001f0 ?GetType@TSphere@TMeshBoundInfo@@UBE?AW4TBoundType@2@XZ // FUNCTION: SHH360 0x82a07358
+// FUNCTION: SHH 0x10f00200 ??$?6UTCylinder@TMeshBoundInfo@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTCylinder@TMeshBoundInfo@@@@@Z // FUNCTION: SHH360 0x82a0c788
+// FUNCTION: SHH 0x10f003c0 ??0TCylinder@TMeshBoundInfo@@QAE@XZ // FUNCTION: SHH360 0x82a073c8
+// FUNCTION: SHH 0x10f00520 ?GetType@TCylinder@TMeshBoundInfo@@UBE?AW4TBoundType@2@XZ // FUNCTION: SHH360 0x82a07468
+// FUNCTION: SHH 0x10f00540 ??$?6UTBox@TMeshBoundInfo@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTBox@TMeshBoundInfo@@@@@Z // FUNCTION: SHH360 0x82a0cac0
+// FUNCTION: SHH 0x10f00700 ??0TBox@TMeshBoundInfo@@QAE@XZ // FUNCTION: SHH360 0x82a074a8
+// FUNCTION: SHH 0x10f00870 ?GetType@TBox@TMeshBoundInfo@@UBE?AW4TBoundType@2@XZ // FUNCTION: SHH360 0x82a07558
+// FUNCTION: SHH 0x10f00890 ??$?6UTCapsule@TMeshBoundInfo@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTCapsule@TMeshBoundInfo@@@@@Z // FUNCTION: SHH360 0x82a0cd78
+// FUNCTION: SHH 0x10f00a70 ??0TCapsule@TMeshBoundInfo@@QAE@XZ // FUNCTION: SHH360 0x82a075c8
+// FUNCTION: SHH 0x10f00c40 ?GetType@TCapsule@TMeshBoundInfo@@UBE?AW4TBoundType@2@XZ // FUNCTION: SHH360 0x82a07690
+// FUNCTION: SHH 0x10f00c60 ??$?6UTMesh@TMeshBoundInfo@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTMesh@TMeshBoundInfo@@@@@Z // FUNCTION: SHH360 0x82a114b8
+// FUNCTION: SHH 0x10f00e10 ??0TMesh@TMeshBoundInfo@@QAE@XZ // FUNCTION: SHH360 0x82a0d1a8
+// FUNCTION: SHH 0x10f00f80 ?GetType@TMesh@TMeshBoundInfo@@UBE?AW4TBoundType@2@XZ // FUNCTION: SHH360 0x82a0d2c0
+// FUNCTION: SHH 0x10f01010 ??0?$TArray@UTFaceInformation@TMeshBoundInfo@@@@QAE@XZ // FUNCTION: SHH360 0x82a06740
+// FUNCTION: SHH 0x10f01090 ?OnHeapSwitch@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@UAEXXZ // FUNCTION: SHH360 0x82a06798
+// FUNCTION: SHH 0x10f010d0 ?OnHeapReset@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@UAEXXZ // FUNCTION: SHH360 0x82a0c408
+// FUNCTION: SHH 0x10f011e0 ??1?$TArray@UTFaceInformation@TMeshBoundInfo@@@@UAE@XZ // FUNCTION: SHH360 0x82a0c368
+// FUNCTION: SHH 0x10f01540 ??0?$TArray@_N@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82a0bc20
+// FUNCTION: SHH 0x10f01610 ?Expand@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@AAEXH@Z // STUB: SHH360 0x82a10300
+// FUNCTION: SHH 0x10f016b0 ?MoveToNewBuffer@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@AAEXXZ // FUNCTION: SHH360 0x82a10078
+// FUNCTION: SHH 0x10f01730 ??$Destroy@PAUTFaceInformation@TMeshBoundInfo@@@opt@@YAXPAUTFaceInformation@TMeshBoundInfo@@0@Z // FUNCTION: SHH360 0x82a0bc90
+// FUNCTION: SHH 0x10f017e0 ?SetLength@?$TArray@UTSphere@TMeshBoundInfo@@@@QAEXHABUTSphere@TMeshBoundInfo@@@Z // FUNCTION: SHH360 0x82a0bcc0
+// FUNCTION: SHH 0x10f01920 ?SetLength@?$TArray@UTCylinder@TMeshBoundInfo@@@@QAEXHABUTCylinder@TMeshBoundInfo@@@Z // FUNCTION: SHH360 0x82a0bd68
+// FUNCTION: SHH 0x10f01a60 ?SetLength@?$TArray@UTBox@TMeshBoundInfo@@@@QAEXHABUTBox@TMeshBoundInfo@@@Z // FUNCTION: SHH360 0x82a0be10
+// FUNCTION: SHH 0x10f01ba0 ?SetLength@?$TArray@UTCapsule@TMeshBoundInfo@@@@QAEXHABUTCapsule@TMeshBoundInfo@@@Z // FUNCTION: SHH360 0x82a0bed0
+// FUNCTION: SHH 0x10f01ce0 ?SetLength@?$TArray@UTMesh@TMeshBoundInfo@@@@QAEXHABUTMesh@TMeshBoundInfo@@@Z // FUNCTION: SHH360 0x82a113f8
+// FUNCTION: SHH 0x10f01e30 ??$XML_ElementList@UTAttachment@TMeshAttachmentInfo@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAttachment@TMeshAttachmentInfo@@@@H@Z // The shared text reader builds a different child traversal and item temporary. // FUNCTION: SHH360 0x82a0daa0
+// FUNCTION: SHH 0x10f02010 ??$XML_ElementList@UTAttachment@TMeshAttachmentInfo@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAttachment@TMeshAttachmentInfo@@@@H@Z // The shared binary reader emits different list resize and loop code. // FUNCTION: SHH360 0x82a0dcd0
+// FUNCTION: SHH 0x10f02170 ??$XML_ElementList@UTAttachment@TMeshAttachmentInfo@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAttachment@TMeshAttachmentInfo@@@@H@Z // The shared text writer emits different node creation and cleanup. // STUB: SHH360 0x82a0de70
+// FUNCTION: SHH 0x10f02340 ??$XML_ElementList@UTCapsule@TMeshCapsuleInfo@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCapsule@TMeshCapsuleInfo@@@@H@Z // The shared text reader builds a different child traversal and item temporary. // FUNCTION: SHH360 0x82a0e1b0
+// FUNCTION: SHH 0x10f02540 ??0TCapsule@TMeshCapsuleInfo@@QAE@XZ // FUNCTION: SHH360 0x82a07238
+// FUNCTION: SHH 0x10f02670 ??$XML_ElementList@UTCapsule@TMeshCapsuleInfo@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCapsule@TMeshCapsuleInfo@@@@H@Z // The shared binary reader emits different list resize and loop code. // FUNCTION: SHH360 0x82a0e358
+// FUNCTION: SHH 0x10f027d0 ??$XML_ElementList@UTCapsule@TMeshCapsuleInfo@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCapsule@TMeshCapsuleInfo@@@@H@Z // The shared text writer emits different node creation and cleanup. // STUB: SHH360 0x82a0e480
+// FUNCTION: SHH 0x10f029a0 ??$WriteArrayHeader@G@detail@@YAXAAUTArchive@@ABU?$TArray@G@@@Z // FUNCTION: SHH360 0x82a07b60
+// FUNCTION: SHH 0x10f02a60 ??$XML_ElementList@UTSphere@TMeshBoundInfo@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSphere@TMeshBoundInfo@@@@H@Z // The shared text reader builds a different child traversal and item temporary. // FUNCTION: SHH360 0x82a0e6d8
+// FUNCTION: SHH 0x10f02c50 ??$XML_ElementList@UTSphere@TMeshBoundInfo@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSphere@TMeshBoundInfo@@@@H@Z // The shared binary reader emits different list resize and loop code. // FUNCTION: SHH360 0x82a0e898
+// FUNCTION: SHH 0x10f02dc0 ??$XML_ElementList@UTSphere@TMeshBoundInfo@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSphere@TMeshBoundInfo@@@@H@Z // The shared text writer emits different node creation and cleanup. // STUB: SHH360 0x82a0ea28
+// FUNCTION: SHH 0x10f02f90 ??$XML_ElementList@UTCylinder@TMeshBoundInfo@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCylinder@TMeshBoundInfo@@@@H@Z // The shared text reader builds a different child traversal and item temporary. // FUNCTION: SHH360 0x82a0ed58
+// FUNCTION: SHH 0x10f03180 ??$XML_ElementList@UTCylinder@TMeshBoundInfo@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCylinder@TMeshBoundInfo@@@@H@Z // The shared binary reader emits different list resize and loop code. // FUNCTION: SHH360 0x82a0eea8
+// FUNCTION: SHH 0x10f032f0 ??$XML_ElementList@UTCylinder@TMeshBoundInfo@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCylinder@TMeshBoundInfo@@@@H@Z // The shared text writer emits different node creation and cleanup. // STUB: SHH360 0x82a0efc8
+// FUNCTION: SHH 0x10f034c0 ??$XML_ElementList@UTBox@TMeshBoundInfo@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTBox@TMeshBoundInfo@@@@H@Z // The shared text reader builds a different child traversal and item temporary. // FUNCTION: SHH360 0x82a0f288
+// FUNCTION: SHH 0x10f036d0 ??$XML_ElementList@UTBox@TMeshBoundInfo@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTBox@TMeshBoundInfo@@@@H@Z // The shared binary reader emits different list resize and loop code. // FUNCTION: SHH360 0x82a0f3e0
+// FUNCTION: SHH 0x10f03840 ??$XML_ElementList@UTBox@TMeshBoundInfo@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTBox@TMeshBoundInfo@@@@H@Z // The shared text writer emits different node creation and cleanup. // STUB: SHH360 0x82a0f508
+// FUNCTION: SHH 0x10f03a10 ??$XML_ElementList@UTCapsule@TMeshBoundInfo@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCapsule@TMeshBoundInfo@@@@H@Z // The shared text reader builds a different child traversal and item temporary. // FUNCTION: SHH360 0x82a0f760
+// FUNCTION: SHH 0x10f03c60 ??$XML_ElementList@UTCapsule@TMeshBoundInfo@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCapsule@TMeshBoundInfo@@@@H@Z // The shared binary reader emits different list resize and loop code. // FUNCTION: SHH360 0x82a0f8b8
+// FUNCTION: SHH 0x10f03df0 ??$XML_ElementList@UTCapsule@TMeshBoundInfo@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCapsule@TMeshBoundInfo@@@@H@Z // The shared text writer emits different node creation and cleanup. // STUB: SHH360 0x82a0f9e0
+// FUNCTION: SHH 0x10f03fc0 ??$WriteArrayHeader@UTSphere@TMeshBoundInfo@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTSphere@TMeshBoundInfo@@@@@Z // FUNCTION: SHH360 0x82a07c28
+// FUNCTION: SHH 0x10f04080 ??$WriteArrayHeader@UTCylinder@TMeshBoundInfo@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTCylinder@TMeshBoundInfo@@@@@Z // FUNCTION: SHH360 0x82a07cf0
+// FUNCTION: SHH 0x10f04140 ??$WriteArrayHeader@UTBox@TMeshBoundInfo@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTBox@TMeshBoundInfo@@@@@Z // FUNCTION: SHH360 0x82a07db8
+// FUNCTION: SHH 0x10f04200 ??$WriteArrayHeader@UTCapsule@TMeshBoundInfo@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTCapsule@TMeshBoundInfo@@@@@Z // FUNCTION: SHH360 0x82a07e80
+// FUNCTION: SHH 0x10f042c0 ??$WriteArrayHeader@UTMesh@TMeshBoundInfo@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTMesh@TMeshBoundInfo@@@@@Z // FUNCTION: SHH360 0x82a07f48
+// FUNCTION: SHH 0x10f04b40 ?SetLength@?$TArray@UTAttachment@TMeshAttachmentInfo@@@@QAEXHABUTAttachment@TMeshAttachmentInfo@@@Z // FUNCTION: SHH360 0x82a0a7f0
+// FUNCTION: SHH 0x10f04c80 ?SetLength@?$TArray@UTCapsule@TMeshCapsuleInfo@@@@QAEXHABUTCapsule@TMeshCapsuleInfo@@@Z // FUNCTION: SHH360 0x82a0ab48
+// FUNCTION: SHH 0x10f04dc0 ??0?$TArray@UTFaceInformation@TMeshBoundInfo@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82a10c28
+// FUNCTION: SHH 0x10f04e90 ?SetAllocLength@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@QAEXH@Z // FUNCTION: SHH360 0x82a10108
+// FUNCTION: SHH 0x10f05040 ?Allocate@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@CAPAUTFaceInformation@TMeshBoundInfo@@H@Z // FUNCTION: SHH360 0x82a069e8
+// FUNCTION: SHH 0x10f05090 ??$UninitializedCopy@PAUTFaceInformation@TMeshBoundInfo@@PAU12@@opt@@YAXPAUTFaceInformation@TMeshBoundInfo@@00@Z // FUNCTION: SHH360 0x82a0fc38
+// FUNCTION: SHH 0x10f05170 ?At@?$TArray@UTSphere@TMeshBoundInfo@@@@QAEAAUTSphere@TMeshBoundInfo@@H@Z // FUNCTION: SHH360 0x82a06a18
+// FUNCTION: SHH 0x10f05260 ?Erase@?$TArray@UTSphere@TMeshBoundInfo@@@@QAEXPAUTSphere@TMeshBoundInfo@@0@Z // FUNCTION: SHH360 0x82a08b48
+// FUNCTION: SHH 0x10f05340 ??$Destroy@PAUTSphere@TMeshBoundInfo@@@opt@@YAXPAUTSphere@TMeshBoundInfo@@0@Z // FUNCTION: SHH360 0x82a08a88
+// FUNCTION: SHH 0x10f053f0 ?Expand@?$TArray@UTSphere@TMeshBoundInfo@@@@AAEXH@Z // STUB: SHH360 0x82a0b040
+// FUNCTION: SHH 0x10f05490 ?At@?$TArray@UTCylinder@TMeshBoundInfo@@@@QAEAAUTCylinder@TMeshBoundInfo@@H@Z // FUNCTION: SHH360 0x82a06aa8
+// FUNCTION: SHH 0x10f05580 ?Erase@?$TArray@UTCylinder@TMeshBoundInfo@@@@QAEXPAUTCylinder@TMeshBoundInfo@@0@Z // FUNCTION: SHH360 0x82a08c58
+// FUNCTION: SHH 0x10f05660 ??$Destroy@PAUTCylinder@TMeshBoundInfo@@@opt@@YAXPAUTCylinder@TMeshBoundInfo@@0@Z // FUNCTION: SHH360 0x82a08ab8
+// FUNCTION: SHH 0x10f05710 ?Expand@?$TArray@UTCylinder@TMeshBoundInfo@@@@AAEXH@Z // STUB: SHH360 0x82a0b100
+// FUNCTION: SHH 0x10f057b0 ?At@?$TArray@UTBox@TMeshBoundInfo@@@@QAEAAUTBox@TMeshBoundInfo@@H@Z // FUNCTION: SHH360 0x82a06b38
+// FUNCTION: SHH 0x10f058a0 ?Erase@?$TArray@UTBox@TMeshBoundInfo@@@@QAEXPAUTBox@TMeshBoundInfo@@0@Z // FUNCTION: SHH360 0x82a08d20
+// FUNCTION: SHH 0x10f05990 ??$Destroy@PAUTBox@TMeshBoundInfo@@@opt@@YAXPAUTBox@TMeshBoundInfo@@0@Z // FUNCTION: SHH360 0x82a08ae8
+// FUNCTION: SHH 0x10f05a40 ?Expand@?$TArray@UTBox@TMeshBoundInfo@@@@AAEXH@Z // STUB: SHH360 0x82a0b1c0
+// FUNCTION: SHH 0x10f05ae0 ?At@?$TArray@UTCapsule@TMeshBoundInfo@@@@QAEAAUTCapsule@TMeshBoundInfo@@H@Z // FUNCTION: SHH360 0x82a06bd0
+// FUNCTION: SHH 0x10f05bd0 ?Erase@?$TArray@UTCapsule@TMeshBoundInfo@@@@QAEXPAUTCapsule@TMeshBoundInfo@@0@Z // FUNCTION: SHH360 0x82a08e08
+// FUNCTION: SHH 0x10f05cc0 ??$Destroy@PAUTCapsule@TMeshBoundInfo@@@opt@@YAXPAUTCapsule@TMeshBoundInfo@@0@Z // FUNCTION: SHH360 0x82a08b18
+// FUNCTION: SHH 0x10f05d70 ?Expand@?$TArray@UTCapsule@TMeshBoundInfo@@@@AAEXH@Z // STUB: SHH360 0x82a0b280
+// FUNCTION: SHH 0x10f05e10 ?At@?$TArray@UTMesh@TMeshBoundInfo@@@@QAEAAUTMesh@TMeshBoundInfo@@H@Z // FUNCTION: SHH360 0x82a06c68
+// FUNCTION: SHH 0x10f05f10 ?Erase@?$TArray@UTMesh@TMeshBoundInfo@@@@QAEXPAUTMesh@TMeshBoundInfo@@0@Z // The shared removal differs in iterator and erase code. // FUNCTION: SHH360 0x82a10f40
+// FUNCTION: SHH 0x10f06010 ??$Destroy@PAUTMesh@TMeshBoundInfo@@@opt@@YAXPAUTMesh@TMeshBoundInfo@@0@Z // The shared sequence optimizer emits a different copy or destruction loop. // FUNCTION: SHH360 0x82a0d940
+// FUNCTION: SHH 0x10f06070 ?Expand@?$TArray@UTMesh@TMeshBoundInfo@@@@AAEXH@Z // STUB: SHH360 0x82a11350
+// FUNCTION: SHH 0x10f06640 ?Add@?$TArray@UTCapsule@TMeshCapsuleInfo@@@@QAEHABUTCapsule@TMeshCapsuleInfo@@@Z // FUNCTION: SHH360 0x82a0b328
+// FUNCTION: SHH 0x10f068b0 ?Erase@?$TArray@UTCapsule@TMeshCapsuleInfo@@@@QAEXPAUTCapsule@TMeshCapsuleInfo@@0@Z // FUNCTION: SHH360 0x82a08ef0
+// FUNCTION: SHH 0x10f069a0 ?SetAllocLength@?$TArray@UTCapsule@TMeshCapsuleInfo@@@@QAEXH@Z // The shared reallocation differs in its frame and copy path. // FUNCTION: SHH360 0x82a09818
+// FUNCTION: SHH 0x10f06b10 ?Expand@?$TArray@UTCapsule@TMeshCapsuleInfo@@@@AAEXH@Z // STUB: SHH360 0x82a09938
 // FUNCTION: SHH 0x10f06bb0 ??4?$TArray@M@@QAEAAU0@ABU0@@Z // The assignment differs in its array copy and temporary expansion.
-// FUNCTION: SHH 0x10f06c90 ??4?$TArray@UTFaceInformation@TMeshBoundInfo@@@@QAEAAU0@ABU0@@Z // The assignment differs in its array copy and temporary expansion.
-// FUNCTION: SHH 0x10f06d70 ?Add@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@QAEXABU1@@Z // The shared insertion differs in its copy and expansion path.
-// FUNCTION: SHH 0x10f06e00 ?Erase@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@QAEXPAUTFaceInformation@TMeshBoundInfo@@0@Z
-// FUNCTION: SHH 0x10f06f00 ?Add@?$TArray@UTSphere@TMeshBoundInfo@@@@QAEHABUTSphere@TMeshBoundInfo@@@Z
-// FUNCTION: SHH 0x10f07150 ?SetAllocLength@?$TArray@UTSphere@TMeshBoundInfo@@@@QAEXH@Z
-// FUNCTION: SHH 0x10f072c0 ?Add@?$TArray@UTCylinder@TMeshBoundInfo@@@@QAEHABUTCylinder@TMeshBoundInfo@@@Z
-// FUNCTION: SHH 0x10f07510 ?SetAllocLength@?$TArray@UTCylinder@TMeshBoundInfo@@@@QAEXH@Z
-// FUNCTION: SHH 0x10f07680 ?Add@?$TArray@UTBox@TMeshBoundInfo@@@@QAEHABUTBox@TMeshBoundInfo@@@Z
-// FUNCTION: SHH 0x10f07900 ?SetAllocLength@?$TArray@UTBox@TMeshBoundInfo@@@@QAEXH@Z // The shared reallocation differs in its frame and copy path.
-// FUNCTION: SHH 0x10f07a70 ?Add@?$TArray@UTCapsule@TMeshBoundInfo@@@@QAEHABUTCapsule@TMeshBoundInfo@@@Z
-// FUNCTION: SHH 0x10f07cf0 ?SetAllocLength@?$TArray@UTCapsule@TMeshBoundInfo@@@@QAEXH@Z // The shared reallocation differs in its frame and copy path.
-// FUNCTION: SHH 0x10f07e60 ?SetAllocLength@?$TArray@UTMesh@TMeshBoundInfo@@@@QAEXH@Z
-// FUNCTION: SHH 0x10f080a0 ?Allocate@?$TArray@UTCapsule@TMeshCapsuleInfo@@@@CAPAUTCapsule@TMeshCapsuleInfo@@H@Z
-// FUNCTION: SHH 0x10f080f0 ?MoveToNewBuffer@?$TArray@UTCapsule@TMeshCapsuleInfo@@@@AAEXXZ
-// FUNCTION: SHH 0x10f08170 ??$UninitializedCopy@PAUTCapsule@TMeshCapsuleInfo@@PAU12@@opt@@YAXPAUTCapsule@TMeshCapsuleInfo@@00@Z
+// FUNCTION: SHH 0x10f06c90 ??4?$TArray@UTFaceInformation@TMeshBoundInfo@@@@QAEAAU0@ABU0@@Z // The assignment differs in its array copy and temporary expansion. // FUNCTION: SHH360 0x82a10c98
+// FUNCTION: SHH 0x10f06d70 ?Add@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@QAEXABU1@@Z // The shared insertion differs in its copy and expansion path. // FUNCTION: SHH360 0x82a10bc0
+// FUNCTION: SHH 0x10f06e00 ?Erase@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@QAEXPAUTFaceInformation@TMeshBoundInfo@@0@Z // FUNCTION: SHH360 0x82a0d458
+// FUNCTION: SHH 0x10f06f00 ?Add@?$TArray@UTSphere@TMeshBoundInfo@@@@QAEHABUTSphere@TMeshBoundInfo@@@Z // FUNCTION: SHH360 0x82a0b480
+// FUNCTION: SHH 0x10f07150 ?SetAllocLength@?$TArray@UTSphere@TMeshBoundInfo@@@@QAEXH@Z // FUNCTION: SHH360 0x82a09a20
+// FUNCTION: SHH 0x10f072c0 ?Add@?$TArray@UTCylinder@TMeshBoundInfo@@@@QAEHABUTCylinder@TMeshBoundInfo@@@Z // FUNCTION: SHH360 0x82a0b558
+// FUNCTION: SHH 0x10f07510 ?SetAllocLength@?$TArray@UTCylinder@TMeshBoundInfo@@@@QAEXH@Z // FUNCTION: SHH360 0x82a09b38
+// FUNCTION: SHH 0x10f07680 ?Add@?$TArray@UTBox@TMeshBoundInfo@@@@QAEHABUTBox@TMeshBoundInfo@@@Z // FUNCTION: SHH360 0x82a0b630
+// FUNCTION: SHH 0x10f07900 ?SetAllocLength@?$TArray@UTBox@TMeshBoundInfo@@@@QAEXH@Z // The shared reallocation differs in its frame and copy path. // FUNCTION: SHH360 0x82a09c50
+// FUNCTION: SHH 0x10f07a70 ?Add@?$TArray@UTCapsule@TMeshBoundInfo@@@@QAEHABUTCapsule@TMeshBoundInfo@@@Z // FUNCTION: SHH360 0x82a0b718
+// FUNCTION: SHH 0x10f07cf0 ?SetAllocLength@?$TArray@UTCapsule@TMeshBoundInfo@@@@QAEXH@Z // The shared reallocation differs in its frame and copy path. // FUNCTION: SHH360 0x82a09d90
+// FUNCTION: SHH 0x10f07e60 ?SetAllocLength@?$TArray@UTMesh@TMeshBoundInfo@@@@QAEXH@Z // FUNCTION: SHH360 0x82a11210
+// FUNCTION: SHH 0x10f080a0 ?Allocate@?$TArray@UTCapsule@TMeshCapsuleInfo@@@@CAPAUTCapsule@TMeshCapsuleInfo@@H@Z // FUNCTION: SHH360 0x82a07090
+// FUNCTION: SHH 0x10f080f0 ?MoveToNewBuffer@?$TArray@UTCapsule@TMeshCapsuleInfo@@@@AAEXXZ // FUNCTION: SHH360 0x82a09ed0
+// FUNCTION: SHH 0x10f08170 ??$UninitializedCopy@PAUTCapsule@TMeshCapsuleInfo@@PAU12@@opt@@YAXPAUTCapsule@TMeshCapsuleInfo@@00@Z // FUNCTION: SHH360 0x82a094a8
 // FUNCTION: SHH 0x10f08230 ?Reset@?$TArray@M@@QAEXXZ
-// FUNCTION: SHH 0x10f082e0 ?Reset@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@QAEXXZ
-// FUNCTION: SHH 0x10f083a0 ??$Add@PBUTFaceInformation@TMeshBoundInfo@@@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@QAEXPBUTFaceInformation@TMeshBoundInfo@@0@Z
-// FUNCTION: SHH 0x10f083e0 ??$MoveOpt@PAUTFaceInformation@TMeshBoundInfo@@PAU12@@detail@opt@@YAXPAUTFaceInformation@TMeshBoundInfo@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10f084f0 ?Allocate@?$TArray@UTSphere@TMeshBoundInfo@@@@CAPAUTSphere@TMeshBoundInfo@@H@Z
-// FUNCTION: SHH 0x10f08540 ?MoveToNewBuffer@?$TArray@UTSphere@TMeshBoundInfo@@@@AAEXXZ
-// FUNCTION: SHH 0x10f085c0 ??$UninitializedCopy@PAUTSphere@TMeshBoundInfo@@PAU12@@opt@@YAXPAUTSphere@TMeshBoundInfo@@00@Z
-// FUNCTION: SHH 0x10f08680 ?Allocate@?$TArray@UTCylinder@TMeshBoundInfo@@@@CAPAUTCylinder@TMeshBoundInfo@@H@Z
-// FUNCTION: SHH 0x10f086d0 ?MoveToNewBuffer@?$TArray@UTCylinder@TMeshBoundInfo@@@@AAEXXZ
-// FUNCTION: SHH 0x10f08750 ??$UninitializedCopy@PAUTCylinder@TMeshBoundInfo@@PAU12@@opt@@YAXPAUTCylinder@TMeshBoundInfo@@00@Z
-// FUNCTION: SHH 0x10f08810 ?Allocate@?$TArray@UTBox@TMeshBoundInfo@@@@CAPAUTBox@TMeshBoundInfo@@H@Z
-// FUNCTION: SHH 0x10f08860 ?MoveToNewBuffer@?$TArray@UTBox@TMeshBoundInfo@@@@AAEXXZ
-// FUNCTION: SHH 0x10f088e0 ??$UninitializedCopy@PAUTBox@TMeshBoundInfo@@PAU12@@opt@@YAXPAUTBox@TMeshBoundInfo@@00@Z
-// FUNCTION: SHH 0x10f089a0 ?Allocate@?$TArray@UTCapsule@TMeshBoundInfo@@@@CAPAUTCapsule@TMeshBoundInfo@@H@Z
-// FUNCTION: SHH 0x10f089f0 ?MoveToNewBuffer@?$TArray@UTCapsule@TMeshBoundInfo@@@@AAEXXZ
-// FUNCTION: SHH 0x10f08a70 ??$UninitializedCopy@PAUTCapsule@TMeshBoundInfo@@PAU12@@opt@@YAXPAUTCapsule@TMeshBoundInfo@@00@Z
-// FUNCTION: SHH 0x10f08b30 ?Allocate@?$TArray@UTMesh@TMeshBoundInfo@@@@CAPAUTMesh@TMeshBoundInfo@@H@Z
-// FUNCTION: SHH 0x10f08b80 ??$UninitializedCopy@PAUTMesh@TMeshBoundInfo@@PAU12@@opt@@YAXPAUTMesh@TMeshBoundInfo@@00@Z
-// FUNCTION: SHH 0x10f08c50 ??$MoveOpt@PAUTCapsule@TMeshCapsuleInfo@@PAU12@@detail@opt@@YAXPAUTCapsule@TMeshCapsuleInfo@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10f08d40 ??$MoveOpt@PAUTSphere@TMeshBoundInfo@@PAU12@@detail@opt@@YAXPAUTSphere@TMeshBoundInfo@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10f08e30 ??$MoveOpt@PAUTCylinder@TMeshBoundInfo@@PAU12@@detail@opt@@YAXPAUTCylinder@TMeshBoundInfo@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10f08f20 ??$MoveOpt@PAUTBox@TMeshBoundInfo@@PAU12@@detail@opt@@YAXPAUTBox@TMeshBoundInfo@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10f09010 ??$MoveOpt@PAUTCapsule@TMeshBoundInfo@@PAU12@@detail@opt@@YAXPAUTCapsule@TMeshBoundInfo@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10f09100 ??$MoveOpt@PAUTMesh@TMeshBoundInfo@@PAU12@@detail@opt@@YAXPAUTMesh@TMeshBoundInfo@@00U?$IsPODTag@$0A@@01@@Z // The shared sequence optimizer emits a different copy or destruction loop.
+// FUNCTION: SHH 0x10f082e0 ?Reset@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@QAEXXZ // FUNCTION: SHH360 0x82a0c180
+// FUNCTION: SHH 0x10f083a0 ??$Add@PBUTFaceInformation@TMeshBoundInfo@@@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@QAEXPBUTFaceInformation@TMeshBoundInfo@@0@Z // FUNCTION: SHH360 0x82a10480
+// FUNCTION: SHH 0x10f083e0 ??$MoveOpt@PAUTFaceInformation@TMeshBoundInfo@@PAU12@@detail@opt@@YAXPAUTFaceInformation@TMeshBoundInfo@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82a0d9f0
+// FUNCTION: SHH 0x10f084f0 ?Allocate@?$TArray@UTSphere@TMeshBoundInfo@@@@CAPAUTSphere@TMeshBoundInfo@@H@Z // FUNCTION: SHH360 0x82a070e0
+// FUNCTION: SHH 0x10f08540 ?MoveToNewBuffer@?$TArray@UTSphere@TMeshBoundInfo@@@@AAEXXZ // FUNCTION: SHH360 0x82a09f70
+// FUNCTION: SHH 0x10f085c0 ??$UninitializedCopy@PAUTSphere@TMeshBoundInfo@@PAU12@@opt@@YAXPAUTSphere@TMeshBoundInfo@@00@Z // FUNCTION: SHH360 0x82a09508
+// FUNCTION: SHH 0x10f08680 ?Allocate@?$TArray@UTCylinder@TMeshBoundInfo@@@@CAPAUTCylinder@TMeshBoundInfo@@H@Z // FUNCTION: SHH360 0x82a07108
+// FUNCTION: SHH 0x10f086d0 ?MoveToNewBuffer@?$TArray@UTCylinder@TMeshBoundInfo@@@@AAEXXZ // FUNCTION: SHH360 0x82a0a000
+// FUNCTION: SHH 0x10f08750 ??$UninitializedCopy@PAUTCylinder@TMeshBoundInfo@@PAU12@@opt@@YAXPAUTCylinder@TMeshBoundInfo@@00@Z // FUNCTION: SHH360 0x82a09588
+// FUNCTION: SHH 0x10f08810 ?Allocate@?$TArray@UTBox@TMeshBoundInfo@@@@CAPAUTBox@TMeshBoundInfo@@H@Z // FUNCTION: SHH360 0x82a07130
+// FUNCTION: SHH 0x10f08860 ?MoveToNewBuffer@?$TArray@UTBox@TMeshBoundInfo@@@@AAEXXZ // FUNCTION: SHH360 0x82a0a090
+// FUNCTION: SHH 0x10f088e0 ??$UninitializedCopy@PAUTBox@TMeshBoundInfo@@PAU12@@opt@@YAXPAUTBox@TMeshBoundInfo@@00@Z // FUNCTION: SHH360 0x82a09608
+// FUNCTION: SHH 0x10f089a0 ?Allocate@?$TArray@UTCapsule@TMeshBoundInfo@@@@CAPAUTCapsule@TMeshBoundInfo@@H@Z // FUNCTION: SHH360 0x82a07160
+// FUNCTION: SHH 0x10f089f0 ?MoveToNewBuffer@?$TArray@UTCapsule@TMeshBoundInfo@@@@AAEXXZ // FUNCTION: SHH360 0x82a0a130
+// FUNCTION: SHH 0x10f08a70 ??$UninitializedCopy@PAUTCapsule@TMeshBoundInfo@@PAU12@@opt@@YAXPAUTCapsule@TMeshBoundInfo@@00@Z // FUNCTION: SHH360 0x82a09688
+// FUNCTION: SHH 0x10f08b30 ?Allocate@?$TArray@UTMesh@TMeshBoundInfo@@@@CAPAUTMesh@TMeshBoundInfo@@H@Z // FUNCTION: SHH360 0x82a07190
+// FUNCTION: SHH 0x10f08b80 ??$UninitializedCopy@PAUTMesh@TMeshBoundInfo@@PAU12@@opt@@YAXPAUTMesh@TMeshBoundInfo@@00@Z // FUNCTION: SHH360 0x82a11190
+// FUNCTION: SHH 0x10f08c50 ??$MoveOpt@PAUTCapsule@TMeshCapsuleInfo@@PAU12@@detail@opt@@YAXPAUTCapsule@TMeshCapsuleInfo@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82a09090
+// FUNCTION: SHH 0x10f08d40 ??$MoveOpt@PAUTSphere@TMeshBoundInfo@@PAU12@@detail@opt@@YAXPAUTSphere@TMeshBoundInfo@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82a091c0
+// FUNCTION: SHH 0x10f08e30 ??$MoveOpt@PAUTCylinder@TMeshBoundInfo@@PAU12@@detail@opt@@YAXPAUTCylinder@TMeshBoundInfo@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82a09270
+// FUNCTION: SHH 0x10f08f20 ??$MoveOpt@PAUTBox@TMeshBoundInfo@@PAU12@@detail@opt@@YAXPAUTBox@TMeshBoundInfo@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82a09320
+// FUNCTION: SHH 0x10f09010 ??$MoveOpt@PAUTCapsule@TMeshBoundInfo@@PAU12@@detail@opt@@YAXPAUTCapsule@TMeshBoundInfo@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82a093d0
+// FUNCTION: SHH 0x10f09100 ??$MoveOpt@PAUTMesh@TMeshBoundInfo@@PAU12@@detail@opt@@YAXPAUTMesh@TMeshBoundInfo@@00U?$IsPODTag@$0A@@01@@Z // The shared sequence optimizer emits a different copy or destruction loop. // FUNCTION: SHH360 0x82a11078

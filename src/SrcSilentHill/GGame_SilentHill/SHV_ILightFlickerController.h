@@ -26,7 +26,7 @@ struct ILightFlickerController : public IEntity
 
 
 
-	INSTANCE_DECLARE(ILightFlickerController, IEntity, true) // FUNCTION: SHH 0x10e2adf0 // FUNCTION: SHH 0x10e2ae20 // FUNCTION: SHH 0x10e2aeb0 // FUNCTION: SHH 0x10e2aee0 // FUNCTION: SHH 0x10e2af00
+	INSTANCE_DECLARE(ILightFlickerController, IEntity, true) // FUNCTION: SHH 0x10e2adf0 // FUNCTION: SHH 0x10e2ae20 // FUNCTION: SHH 0x10e2aeb0 // FUNCTION: SHH 0x10e2aee0 // FUNCTION: SHH 0x10e2af00 // FUNCTION: SHH360 0x82b2adc0 // FUNCTION: SHH360 0x82b2adf8 // FUNCTION: SHH360 0x82b2ae88 // FUNCTION: SHH360 0x82b2ada8 // FUNCTION: SHH360 0x82b2adb8
 	enum EFlickerPhaseType
 	{
 		PHASETYPE_Strobe = 0,

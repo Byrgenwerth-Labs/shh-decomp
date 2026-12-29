@@ -1,4 +1,4 @@
-// coff.h -- x86 COFF object files as VC8's cl writes them (the classic header; /bigobj is rejected).
+// coff.h -- x86 and PowerPC-BE COFF object files as VC8/XDK cl writes them (the classic header; /bigobj is rejected).
 #pragma once
 #include "util.h"
 
@@ -10,10 +10,27 @@ enum {
     REL_I386_REL32 = 0x14,
 };
 
+enum {
+    REL_PPC_ADDR32 = 0x02,
+    REL_PPC_ADDR24 = 0x03,
+    REL_PPC_ADDR16 = 0x04,
+    REL_PPC_ADDR14 = 0x05,
+    REL_PPC_REL24 = 0x06,
+    REL_PPC_REL14 = 0x07,
+    REL_PPC_ADDR32NB = 0x0a,
+    REL_PPC_SECREL = 0x0b,
+    REL_PPC_SECTION = 0x0c,
+    REL_PPC_REFHI = 0x10,
+    REL_PPC_REFLO = 0x11,
+    REL_PPC_PAIR = 0x12,
+};
+
 typedef struct {
     uint32_t va;            // offset in the section
     uint32_t sym;           // symbol table index
     uint16_t type;
+    bool has_pair;          // PowerPC: followed by REL_PPC_PAIR folded into pair_val
+    uint32_t pair_val;      // PowerPC: the REL_PPC_PAIR record's SymbolTableIndex (addend/offset)
 } CoffReloc;
 
 typedef struct {
@@ -38,6 +55,7 @@ typedef struct {
 typedef struct {
     uint8_t *data;
     size_t size;
+    uint16_t machine;       // 0x14c (i386) or 0x1f2 (PowerPC-BE)
     CoffSection *sec;       // index 0 is section 1
     int nsec;
     CoffSym *sym;           // one entry per table slot; aux slots have name NULL
@@ -46,6 +64,7 @@ typedef struct {
 
 bool coff_load(CoffObj *o, const char *path, char *err, size_t errsize);
 void coff_free(CoffObj *o);
+bool coff_is_ppc(const CoffObj *o);
 bool coff_sym_is_func(const CoffSym *s);   // complex type "function"
 // Finds a defined symbol by name; returns its index or -1.
 int64_t coff_find(const CoffObj *o, const char *name);

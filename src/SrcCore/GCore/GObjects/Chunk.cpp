@@ -18,11 +18,11 @@
 
 
 
-ChunkSystem::TChunkEffect::TChunkEffect(const ChunkSystem::TChunkEffectProperties& props) // FUNCTION: SHH 0x10500c50
+ChunkSystem::TChunkEffect::TChunkEffect(const ChunkSystem::TChunkEffectProperties& props) // FUNCTION: SHH 0x10500c50 // FUNCTION: SHH360 0x82523240
 	: m_active(false), m_fx(0), m_props(props)
 {}
 
-ChunkSystem::TChunkEffect::~TChunkEffect() // FUNCTION: SHH 0x10500c90
+ChunkSystem::TChunkEffect::~TChunkEffect() // FUNCTION: SHH 0x10500c90 // FUNCTION: SHH360 0x82522b40
 {
 	if (m_fx)
 	{
@@ -31,7 +31,7 @@ ChunkSystem::TChunkEffect::~TChunkEffect() // FUNCTION: SHH 0x10500c90
 	}
 }
 
-void ChunkSystem::TChunkEffect::Start(const ChunkSystem::TChunk* chunk) // FUNCTION: SHH 0x10500d00
+void ChunkSystem::TChunkEffect::Start(const ChunkSystem::TChunk* chunk) // FUNCTION: SHH 0x10500d00 // FUNCTION: SHH360 0x82522ba0
 {
 	if (!m_fx)
 		m_fx = IFXHandleManager::SpawnHandle(m_props.m_fxId, 0);
@@ -46,14 +46,14 @@ void ChunkSystem::TChunkEffect::Start(const ChunkSystem::TChunk* chunk) // FUNCT
 	m_active = true;
 }
 
-void ChunkSystem::TChunkEffect::Stop() // FUNCTION: SHH 0x10500db0
+void ChunkSystem::TChunkEffect::Stop() // FUNCTION: SHH 0x10500db0 // FUNCTION: SHH360 0x82522c48
 {
 	if (m_fx)
 		m_fx->ProcEvent(TFXEvent(PEM_UNTRIGGER));
 	m_active = false;
 }
 
-void ChunkSystem::TChunkEffect::Kill() // FUNCTION: SHH 0x10500df0
+void ChunkSystem::TChunkEffect::Kill() // FUNCTION: SHH 0x10500df0 // FUNCTION: SHH360 0x82522c98
 {
 	if (m_fx)
 	{
@@ -65,7 +65,7 @@ void ChunkSystem::TChunkEffect::Kill() // FUNCTION: SHH 0x10500df0
 	m_active = false;
 }
 
-bool ChunkSystem::TChunkEffect::Tick(float elapsed, const ChunkSystem::TChunk* chunk) // FUNCTION: SHH 0x10500e50
+bool ChunkSystem::TChunkEffect::Tick(float elapsed, const ChunkSystem::TChunk* chunk) // FUNCTION: SHH 0x10500e50 // FUNCTION: SHH360 0x82522d08
 {
 	if (!m_fx)
 		return false;
@@ -92,13 +92,13 @@ bool ChunkSystem::TChunkEffect::Tick(float elapsed, const ChunkSystem::TChunk* c
 	return true;
 }
 
-ChunkSystem::TChunk::TChunk() // FUNCTION: SHH 0x10500f50
+ChunkSystem::TChunk::TChunk() // FUNCTION: SHH 0x10500f50 // FUNCTION: SHH360 0x82523730
 	: m_pMeshRef(0), m_chunkEffect(0), m_collideChunkEffect(0)
 {
 	Reset();
 	m_chunkID = -1;
 }
-void ChunkSystem::TChunk::Reset() // FUNCTION: SHH 0x10500fe0
+void ChunkSystem::TChunk::Reset() // FUNCTION: SHH 0x10500fe0 // FUNCTION: SHH360 0x82523278
 {
 	DeleteSimulation();
 
@@ -133,7 +133,7 @@ void ChunkSystem::TChunk::Reset() // FUNCTION: SHH 0x10500fe0
 		m_collideChunkEffect->Kill();
 }
 
-void ChunkSystem::TChunk::Event_Spawned() // FUNCTION: SHH 0x105011c0
+void ChunkSystem::TChunk::Event_Spawned() // FUNCTION: SHH 0x105011c0 // FUNCTION: SHH360 0x82522e48
 {
 	SetupSimulation(0);
 
@@ -144,7 +144,7 @@ void ChunkSystem::TChunk::Event_Spawned() // FUNCTION: SHH 0x105011c0
 	}
 }
 
-void ChunkSystem::TChunk::Event_Delete() // FUNCTION: SHH 0x10501210
+void ChunkSystem::TChunk::Event_Delete() // FUNCTION: SHH 0x10501210 // FUNCTION: SHH360 0x82522ea0
 {
 	DeleteSimulation();
 	if (m_pMeshRef)
@@ -160,7 +160,7 @@ void ChunkSystem::TChunk::Event_Delete() // FUNCTION: SHH 0x10501210
 	m_collideChunkEffect = 0;
 }
 
-void ChunkSystem::TChunk::Event_Bump(const TEventParams_Bump& params) // FUNCTION: SHH 0x10501300
+void ChunkSystem::TChunk::Event_Bump(const TEventParams_Bump& params) // FUNCTION: SHH 0x10501300 // FUNCTION: SHH360 0x82522f60
 {
 	if (m_collideChunkEffect && !m_collideChunkEffect->IsActive())
 		m_collideChunkEffect->Start(this);
@@ -168,7 +168,7 @@ void ChunkSystem::TChunk::Event_Bump(const TEventParams_Bump& params) // FUNCTIO
 
 
 
-void ChunkSystem::TChunk::Tick(float elapsed) // FUNCTION: SHH 0x10501350
+void ChunkSystem::TChunk::Tick(float elapsed) // FUNCTION: SHH 0x10501350 // STUB: SHH360 0x825233b0
 {
 
 
@@ -233,7 +233,7 @@ void ChunkSystem::TChunk::Tick(float elapsed) // FUNCTION: SHH 0x10501350
 	}
 }
 
-void ChunkSystem::TChunk::SetForRender(float elapsed) // FUNCTION: SHH 0x105017f0
+void ChunkSystem::TChunk::SetForRender(float elapsed) // FUNCTION: SHH 0x105017f0 // FUNCTION: SHH360 0x82522f88
 {
 
 
@@ -243,7 +243,7 @@ void ChunkSystem::TChunk::SetForRender(float elapsed) // FUNCTION: SHH 0x105017f
 
 
 
-void ChunkSystem::TChunk::AssignMesh(int meshHandle) // FUNCTION: SHH 0x10501830
+void ChunkSystem::TChunk::AssignMesh(int meshHandle) // FUNCTION: SHH 0x10501830 // STUB: SHH360 0x82523b30
 {
 	m_meshHandle = meshHandle;
 	TCachedChunkMesh* pMesh = IChunkSystemManager::Instance()->GetChunkMesh(m_meshHandle);
@@ -265,7 +265,7 @@ void ChunkSystem::TChunk::AssignMesh(int meshHandle) // FUNCTION: SHH 0x10501830
 	}
 }
 
-void ChunkSystem::TChunk::SetupMeshBounds(unsigned short meshIndex, TResource<TRndModel>& meshIF) // FUNCTION: SHH 0x10501b80
+void ChunkSystem::TChunk::SetupMeshBounds(unsigned short meshIndex, TResource<TRndModel>& meshIF) // FUNCTION: SHH 0x10501b80 // STUB: SHH360 0x82523798
 {
 	meshIF->GetLocalBoundBox(meshIndex, m_localBound);
 
@@ -279,12 +279,12 @@ void ChunkSystem::TChunk::SetupMeshBounds(unsigned short meshIndex, TResource<TR
 	m_localBound.m_vMax += m_pivot;
 }
 
-void ChunkSystem::TChunk::SetLifetime(float time) // FUNCTION: SHH 0x10501ea0
+void ChunkSystem::TChunk::SetLifetime(float time) // FUNCTION: SHH 0x10501ea0 // FUNCTION: SHH360 0x82522fa8
 {
 	m_lifetime = time;
 }
 
-void ChunkSystem::TChunk::Freeze(bool freeze) // FUNCTION: SHH 0x10501ec0
+void ChunkSystem::TChunk::Freeze(bool freeze) // FUNCTION: SHH 0x10501ec0 // FUNCTION: SHH360 0x82522fb0
 {
 	if (((m_flags & 0x20) > 0) == freeze)
 		return;
@@ -303,7 +303,7 @@ void ChunkSystem::TChunk::Freeze(bool freeze) // FUNCTION: SHH 0x10501ec0
 }
 
 
-void ChunkSystem::TChunk::Render_Debug() // FUNCTION: SHH 0x10501f60
+void ChunkSystem::TChunk::Render_Debug() // FUNCTION: SHH 0x10501f60 // FUNCTION: SHH360 0x825235f8
 {
 
 
@@ -328,7 +328,7 @@ void ChunkSystem::TChunk::Render_Debug() // FUNCTION: SHH 0x10501f60
 
 }
 
-void ChunkSystem::TChunk::Render_Bounds() // FUNCTION: SHH 0x10502130
+void ChunkSystem::TChunk::Render_Bounds() // FUNCTION: SHH 0x10502130 // FUNCTION: SHH360 0x82523010
 {
 
 
@@ -344,7 +344,7 @@ void ChunkSystem::TChunk::Render_Bounds() // FUNCTION: SHH 0x10502130
 
 }
 
-void ChunkSystem::TChunk::SetupExternalPhysics() // FUNCTION: SHH 0x10502260
+void ChunkSystem::TChunk::SetupExternalPhysics() // FUNCTION: SHH 0x10502260 // FUNCTION: SHH360 0x82523aa8
 {
 	if (m_meshHandle == -1)
 		return;
@@ -370,6 +370,6 @@ void ChunkSystem::TChunk::SetupExternalPhysics() // FUNCTION: SHH 0x10502260
 
 namespace ChunkSystem { struct TCachedChunkMesh; }
 
-// FUNCTION: SHH 0x10502990 ?At@?$TArray@PAUTCachedChunkMesh@ChunkSystem@@@@QBEABQAUTCachedChunkMesh@ChunkSystem@@H@Z
+// FUNCTION: SHH 0x10502990 ?At@?$TArray@PAUTCachedChunkMesh@ChunkSystem@@@@QBEABQAUTCachedChunkMesh@ChunkSystem@@H@Z // FUNCTION: SHH360 0x825230d0
 
 template ChunkSystem::TCachedChunkMesh* const& TArray<ChunkSystem::TCachedChunkMesh*>::At(int)const ;

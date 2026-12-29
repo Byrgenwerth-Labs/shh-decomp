@@ -19,19 +19,19 @@
 
 
 
-INSTANCE_IMPLEMENT(ITriggerForceTarget, IEntity) // FUNCTION: SHH 0x106d3a40 // FUNCTION: SHH 0x106d3a50 // FUNCTION: SHH 0x106d3a60 // FUNCTION: SHH 0x106d3a70 // FUNCTION: SHH 0x106d3a80
+INSTANCE_IMPLEMENT(ITriggerForceTarget, IEntity) // FUNCTION: SHH 0x106d3a40 // FUNCTION: SHH 0x106d3a50 // FUNCTION: SHH 0x106d3a60 // FUNCTION: SHH 0x106d3a70 // FUNCTION: SHH 0x106d3a80 // FUNCTION: SHH360 0x82664658 // FUNCTION: SHH360 0x82664668 // FUNCTION: SHH360 0x82664678 // FUNCTION: SHH360 0x82664680 // STUB: SHH360 0x82664690
 
 
 
 
 
 
-ITriggerForceTarget::ITriggerForceTarget() : m_pForcedTarget(0) // FUNCTION: SHH 0x106d3ac0
+ITriggerForceTarget::ITriggerForceTarget() : m_pForcedTarget(0) // FUNCTION: SHH 0x106d3ac0 // FUNCTION: SHH360 0x82664b08
 {
 
 }
 
-bool ITriggerForceTarget::Init() // FUNCTION: SHH 0x106d3b40
+bool ITriggerForceTarget::Init() // FUNCTION: SHH 0x106d3b40 // FUNCTION: SHH360 0x82664888
 {
 
 
@@ -43,7 +43,7 @@ bool ITriggerForceTarget::Init() // FUNCTION: SHH 0x106d3b40
 	return true;
 }
 
-void ITriggerForceTarget::TriggerCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x106d3bc0
+void ITriggerForceTarget::TriggerCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x106d3bc0 // FUNCTION: SHH360 0x826648f0
 {
 	if (pCharacter && m_pForcedTarget)
 	{
@@ -51,7 +51,7 @@ void ITriggerForceTarget::TriggerCharacter(ICharacter* pCharacter) // FUNCTION: 
 	}
 }
 
-void ITriggerForceTarget::UnTriggerCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x106d3c40
+void ITriggerForceTarget::UnTriggerCharacter(ICharacter* pCharacter) // FUNCTION: SHH 0x106d3c40 // FUNCTION: SHH360 0x826646c0
 {
 	if (pCharacter)
 	{
@@ -59,7 +59,7 @@ void ITriggerForceTarget::UnTriggerCharacter(ICharacter* pCharacter) // FUNCTION
 	}
 }
 
-void ITriggerForceTarget::Trigger() // FUNCTION: SHH 0x106d3c80
+void ITriggerForceTarget::Trigger() // FUNCTION: SHH 0x106d3c80 // STUB: SHH360 0x82664960
 {
 
 
@@ -82,7 +82,7 @@ void ITriggerForceTarget::Trigger() // FUNCTION: SHH 0x106d3c80
 	}
 }
 
-void ITriggerForceTarget::UnTrigger() // FUNCTION: SHH 0x106d3d90
+void ITriggerForceTarget::UnTrigger() // FUNCTION: SHH 0x106d3d90 // FUNCTION: SHH360 0x82664a18
 {
 
 
@@ -97,7 +97,7 @@ void ITriggerForceTarget::UnTrigger() // FUNCTION: SHH 0x106d3d90
 	}
 }
 
-void ITriggerForceTarget::Prop_Serialize() // FUNCTION: SHH 0x106d3e30
+void ITriggerForceTarget::Prop_Serialize() // FUNCTION: SHH 0x106d3e30 // FUNCTION: SHH360 0x82664fe8
 {
 	Parent::Prop_Serialize();
 
@@ -125,7 +125,7 @@ void ITriggerForceTarget::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) 
 
 
 
-void ITriggerForceTarget::Tick(const TGTickParams& params) // FUNCTION: SHH 0x106d4200
+void ITriggerForceTarget::Tick(const TGTickParams& params) // FUNCTION: SHH 0x106d4200 // FUNCTION: SHH360 0x82664a90
 {
 
 	if (m_pForcedTarget && TAITools::ObjectIsDead(m_pForcedTarget->GetID()))
@@ -138,5 +138,5 @@ void ITriggerForceTarget::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x106d45a0 ??_EITriggerForceTarget@@UAEPAXI@Z
-// FUNCTION: SHH 0x106d4980 ??_E?$TScriptDefTemplate@UITriggerForceTarget@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x106d45a0 ??_EITriggerForceTarget@@UAEPAXI@Z // FUNCTION: SHH360 0x82664d80
+// FUNCTION: SHH 0x106d4980 ??_E?$TScriptDefTemplate@UITriggerForceTarget@@@@UAEPAXI@Z // STUB: SHH360 0x82664800

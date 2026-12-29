@@ -353,7 +353,7 @@ namespace StringsManager
 
 
 
-void StringsManager::QueryStringAllocs(int& output, bool clear) // FUNCTION: SHH 0x10c98460
+void StringsManager::QueryStringAllocs(int& output, bool clear) // FUNCTION: SHH 0x10c98460 // FUNCTION: SHH360 0x82c042e0
 {
 	TCriticalSectionLocker __aStdCriticalSectionLocker__(TCriticalSection::StdCriticalSection(STD_CRITSEC_TSTRING_REGISTERY));
 	TStringRegistry& table = TheHashTable();
@@ -363,7 +363,7 @@ void StringsManager::QueryStringAllocs(int& output, bool clear) // FUNCTION: SHH
 }
 
 
-const char* StringsManager::RegisterString(const char* str) // FUNCTION: SHH 0x10c98510
+const char* StringsManager::RegisterString(const char* str) // FUNCTION: SHH 0x10c98510 // FUNCTION: SHH360 0x82c04758
 {
 	TCriticalSectionLocker __aStdCriticalSectionLocker__(TCriticalSection::StdCriticalSection(STD_CRITSEC_TSTRING_REGISTERY));
 	const char* pString = TheHashTable().Insert(str ? str : "");
@@ -373,7 +373,7 @@ const char* StringsManager::RegisterString(const char* str) // FUNCTION: SHH 0x1
 
 
 
-void StringsManager::AddStringRef(char* str) // FUNCTION: SHH 0x10c985d0
+void StringsManager::AddStringRef(char* str) // FUNCTION: SHH 0x10c985d0 // FUNCTION: SHH360 0x82c03d88
 {
 	TCriticalSectionLocker __aStdCriticalSectionLocker__(TCriticalSection::StdCriticalSection(STD_CRITSEC_TSTRING_REGISTERY));
 	TStrHashNode* n = TStrHashNode::CastFromCharPtr(str);
@@ -383,7 +383,7 @@ void StringsManager::AddStringRef(char* str) // FUNCTION: SHH 0x10c985d0
 
 
 
-void StringsManager::UnregisterString(char* str) // FUNCTION: SHH 0x10c98650
+void StringsManager::UnregisterString(char* str) // FUNCTION: SHH 0x10c98650 // FUNCTION: SHH360 0x82c047e0
 {
 	TCriticalSectionLocker __aStdCriticalSectionLocker__(TCriticalSection::StdCriticalSection(STD_CRITSEC_TSTRING_REGISTERY));
 	ASSERT(str);
@@ -394,7 +394,7 @@ void StringsManager::UnregisterString(char* str) // FUNCTION: SHH 0x10c98650
 
 
 
-void StringsManager::ClearStringUseCounts() // FUNCTION: SHH 0x10c98730
+void StringsManager::ClearStringUseCounts() // FUNCTION: SHH 0x10c98730 // FUNCTION: SHH360 0x82c04360
 {
 	TheHashTable().ClearStringUseCounts();
 }
@@ -414,7 +414,7 @@ void StringsManager::ClearStringUseCounts() // FUNCTION: SHH 0x10c98730
 
 
 
-int StringsManager::L_CompareEntry(const StringsManager::TStrEntry* p1, const StringsManager::TStrEntry* p2) // FUNCTION: SHH 0x10c987a0
+int StringsManager::L_CompareEntry(const StringsManager::TStrEntry* p1, const StringsManager::TStrEntry* p2) // FUNCTION: SHH 0x10c987a0 // FUNCTION: SHH360 0x82c03950
 {
 	if (p1->useCount > p2->useCount)
 		return -1;
@@ -427,7 +427,7 @@ int StringsManager::L_CompareEntry(const StringsManager::TStrEntry* p1, const St
 	return StrICmp(p1->pString, p2->pString);
 }
 
-void StringsManager::LogStrings() // FUNCTION: SHH 0x10c98810
+void StringsManager::LogStrings() // FUNCTION: SHH 0x10c98810 // FUNCTION: SHH360 0x82c04de0
 {
 	TStringRegistry& t = TheHashTable();
 
@@ -478,12 +478,12 @@ void StringsManager::LogStrings() // FUNCTION: SHH 0x10c98810
 		Log(TErrorString("%d", dHashDistribution[i]));
 }
 
-void StringsManager::Init() // FUNCTION: SHH 0x10c99020
+void StringsManager::Init() // FUNCTION: SHH 0x10c99020 // FUNCTION: SHH360 0x82c03998
 {
 
 }
 
-void StringsManager::Shutdown() // FUNCTION: SHH 0x10c99030
+void StringsManager::Shutdown() // FUNCTION: SHH 0x10c99030 // FUNCTION: SHH360 0x82c043a8
 {
 	delete &TheHashTable();
 }
@@ -505,7 +505,7 @@ void StringsManager::Shutdown() // FUNCTION: SHH 0x10c99030
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10c99e80 ??_G?$TStrHashTable@$0BLFJ@@?A0x13561710@StringsManager@@UAEPAXI@Z
-// FUNCTION: SHH 0x10c99fa0 ??_E?$TArray@UTStrEntry@StringsManager@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10c99fa0 ??_E?$TArray@UTStrEntry@StringsManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82c04678
 
 
 // FUNCTION: SHH 0x10c99470 ??0?$TStrHashTable@$0BLFJ@@?A0x13561710@StringsManager@@QAE@XZ
@@ -520,18 +520,18 @@ void StringsManager::Shutdown() // FUNCTION: SHH 0x10c99030
 
 // FUNCTION: SHH 0x10c999a0 ?AccumulateUseCounts@?$TStrHashTable@$0BLFJ@@?A0x13561710@StringsManager@@QAEXAAU?$TArray@H@@@Z
 // FUNCTION: SHH 0x10c99a20 ?ComputeHashDistribution@?$TStrHashTable@$0BLFJ@@?A0x13561710@StringsManager@@QAEXAAU?$TArray@H@@@Z
-// FUNCTION: SHH 0x10c99ab0 ??1?$TArray@UTStrEntry@StringsManager@@@@UAE@XZ
-// FUNCTION: SHH 0x10c99bc0 ?OnHeapSwitch@?$TArray@UTStrEntry@StringsManager@@@@UAEXXZ
-// FUNCTION: SHH 0x10c99c00 ?OnHeapReset@?$TArray@UTStrEntry@StringsManager@@@@UAEXXZ
-// FUNCTION: SHH 0x10c99ce0 ?Add@?$TArray@UTStrEntry@StringsManager@@@@QAEHABUTStrEntry@StringsManager@@@Z
-// FUNCTION: SHH 0x10c99e50 ?Sort@?$TArray@UTStrEntry@StringsManager@@@@QAEXP6AHPBUTStrEntry@StringsManager@@0@Z@Z
+// FUNCTION: SHH 0x10c99ab0 ??1?$TArray@UTStrEntry@StringsManager@@@@UAE@XZ // FUNCTION: SHH360 0x82c04598
+// FUNCTION: SHH 0x10c99bc0 ?OnHeapSwitch@?$TArray@UTStrEntry@StringsManager@@@@UAEXXZ // FUNCTION: SHH360 0x82c03a00
+// FUNCTION: SHH 0x10c99c00 ?OnHeapReset@?$TArray@UTStrEntry@StringsManager@@@@UAEXXZ // FUNCTION: SHH360 0x82c04610
+// FUNCTION: SHH 0x10c99ce0 ?Add@?$TArray@UTStrEntry@StringsManager@@@@QAEHABUTStrEntry@StringsManager@@@Z // FUNCTION: SHH360 0x82c04d00
+// FUNCTION: SHH 0x10c99e50 ?Sort@?$TArray@UTStrEntry@StringsManager@@@@QAEXP6AHPBUTStrEntry@StringsManager@@0@Z@Z // FUNCTION: SHH360 0x82c03f18
 // FUNCTION: SHH 0x10c99ec0 ??1?$TStrHashTable@$0BLFJ@@?A0x13561710@StringsManager@@UAE@XZ
 // FUNCTION: SHH 0x10c99fe0 ?Find@?$TStrHashTable@$0BLFJ@@?A0x13561710@StringsManager@@QBEPBQAUTStrHashNode@3@PBDAAI_N2@Z
-// FUNCTION: SHH 0x10c9a1d0 ?At@?$TArray@UTStrEntry@StringsManager@@@@QAEAAUTStrEntry@StringsManager@@H@Z
-// FUNCTION: SHH 0x10c9a2c0 ?Sort@?$TArray@UTStrEntry@StringsManager@@@@QAEXHHP6AHPBUTStrEntry@StringsManager@@0@Z@Z
-// FUNCTION: SHH 0x10c9a3d0 ?Expand@?$TArray@UTStrEntry@StringsManager@@@@AAEXH@Z
-// FUNCTION: SHH 0x10c9a470 ?MoveToNewBuffer@?$TArray@UTStrEntry@StringsManager@@@@AAEXXZ
+// FUNCTION: SHH 0x10c9a1d0 ?At@?$TArray@UTStrEntry@StringsManager@@@@QAEAAUTStrEntry@StringsManager@@H@Z // FUNCTION: SHH360 0x82c03a68
+// FUNCTION: SHH 0x10c9a2c0 ?Sort@?$TArray@UTStrEntry@StringsManager@@@@QAEXHHP6AHPBUTStrEntry@StringsManager@@0@Z@Z // FUNCTION: SHH360 0x82c03af8
+// FUNCTION: SHH 0x10c9a3d0 ?Expand@?$TArray@UTStrEntry@StringsManager@@@@AAEXH@Z // STUB: SHH360 0x82c04aa0
+// FUNCTION: SHH 0x10c9a470 ?MoveToNewBuffer@?$TArray@UTStrEntry@StringsManager@@@@AAEXXZ // FUNCTION: SHH360 0x82c04868
 // FUNCTION: SHH 0x10c9a550 ?ComputeHash@?$TStrHashTable@$0BLFJ@@?A0x13561710@StringsManager@@ABEIPBDAAI@Z
-// FUNCTION: SHH 0x10c9a5e0 ?SetAllocLength@?$TArray@UTStrEntry@StringsManager@@@@QAEXH@Z
-// FUNCTION: SHH 0x10c9a820 ?Allocate@?$TArray@UTStrEntry@StringsManager@@@@CAPAUTStrEntry@StringsManager@@H@Z
-// FUNCTION: SHH 0x10c9a870 ?Erase@?$TArray@UTStrEntry@StringsManager@@@@QAEXPAUTStrEntry@StringsManager@@0@Z
+// FUNCTION: SHH 0x10c9a5e0 ?SetAllocLength@?$TArray@UTStrEntry@StringsManager@@@@QAEXH@Z // FUNCTION: SHH360 0x82c04920
+// FUNCTION: SHH 0x10c9a820 ?Allocate@?$TArray@UTStrEntry@StringsManager@@@@CAPAUTStrEntry@StringsManager@@H@Z // FUNCTION: SHH360 0x82c03c08
+// FUNCTION: SHH 0x10c9a870 ?Erase@?$TArray@UTStrEntry@StringsManager@@@@QAEXPAUTStrEntry@StringsManager@@0@Z // FUNCTION: SHH360 0x82c040d0

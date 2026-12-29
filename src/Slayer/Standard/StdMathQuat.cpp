@@ -50,7 +50,7 @@ inline TQuat TQuat::operator-(const TQuat& q) const
 
 
 
-void TQuat::Normalize() // FUNCTION: SHH 0x10085cf0
+void TQuat::Normalize() // FUNCTION: SHH 0x10085cf0 // STUB: SHH360 0x827c03b8
 {
 	float l = x * x + y * y + z * z + w * w;
 	if (l == 0.0f)
@@ -88,7 +88,7 @@ void TQuat::Normalize() // FUNCTION: SHH 0x10085cf0
 
 
 
-void TQuat::Set(const TAxisAngle& aa) // FUNCTION: SHH 0x100870a0
+void TQuat::Set(const TAxisAngle& aa) // FUNCTION: SHH 0x100870a0 // STUB: SHH360 0x827c0e30
 {
 	float angle = aa.w;
 	TVector4 axis(aa);
@@ -135,7 +135,7 @@ void TQuat::Set(const TAxisAngle& aa) // FUNCTION: SHH 0x100870a0
 
 
 
-void TQuat::MakeMatrix(TMatrix4& mat) const // FUNCTION: SHH 0x10085e30
+void TQuat::MakeMatrix(TMatrix4& mat) const // FUNCTION: SHH 0x10085e30 // STUB: SHH360 0x827c0440
 {
 	if (w == 1.0f)
 	{
@@ -173,7 +173,7 @@ void TQuat::MakeMatrix(TMatrix4& mat) const // FUNCTION: SHH 0x10085e30
 
 
 
-void TQuat::MakeAxisAngle(TAxisAngle& axisAng) const // FUNCTION: SHH 0x10087300
+void TQuat::MakeAxisAngle(TAxisAngle& axisAng) const // FUNCTION: SHH 0x10087300 // STUB: SHH360 0x827c0fc0
 {
 	TVector axis(x, y, z);
 	axis.Normalize();
@@ -190,7 +190,7 @@ void TQuat::MakeAxisAngle(TAxisAngle& axisAng) const // FUNCTION: SHH 0x10087300
 
 
 
-TQuat TQuat::operator*(const TQuat& q) const // FUNCTION: SHH 0x10087450
+TQuat TQuat::operator*(const TQuat& q) const // FUNCTION: SHH 0x10087450 // STUB: SHH360 0x827c1090
 {
 	TQuat out;
 	out.w = w * q.w - x * q.x - y * q.y - z * q.z;
@@ -205,7 +205,7 @@ TQuat TQuat::operator*(const TQuat& q) const // FUNCTION: SHH 0x10087450
 
 
 
-TQuat TQuat::operator/(const TQuat& q) const // FUNCTION: SHH 0x10087600
+TQuat TQuat::operator/(const TQuat& q) const // FUNCTION: SHH 0x10087600 // STUB: SHH360 0x827c1108
 {
 
 	TQuat qq;
@@ -224,7 +224,7 @@ TQuat TQuat::operator/(const TQuat& q) const // FUNCTION: SHH 0x10087600
 
 
 
-void TQuat::Set(const TMatrix4& mat) // FUNCTION: SHH 0x100878c0
+void TQuat::Set(const TMatrix4& mat) // FUNCTION: SHH 0x100878c0 // STUB: SHH360 0x827c11d8
 {
 	Set(*mat.Get_Matrix3());
 }
@@ -232,7 +232,7 @@ void TQuat::Set(const TMatrix4& mat) // FUNCTION: SHH 0x100878c0
 
 
 
-void TQuat::Set(const TMatrix3& mat) // FUNCTION: SHH 0x100861a0
+void TQuat::Set(const TMatrix3& mat) // FUNCTION: SHH 0x100861a0 // STUB: SHH360 0x827c0570
 {
 	float tr, s;
 	int i, j, k;
@@ -280,7 +280,7 @@ void TQuat::Set(const TMatrix3& mat) // FUNCTION: SHH 0x100861a0
 
 
 
-TQuat MQuatInverse(const TQuat& q) // FUNCTION: SHH 0x100878d0
+TQuat MQuatInverse(const TQuat& q) // FUNCTION: SHH 0x100878d0 // STUB: SHH360 0x827c11e0
 {
 	float len = q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w;
 	if (len == 0.0f)
@@ -306,7 +306,7 @@ TQuat MQuatInverse(const TQuat& q) // FUNCTION: SHH 0x100878d0
 
 
 
-TQuat MQuatConjugate(const TQuat& q) // FUNCTION: SHH 0x10087a10
+TQuat MQuatConjugate(const TQuat& q) // FUNCTION: SHH 0x10087a10 // STUB: SHH360 0x827c1260
 {
 	TQuat conjugate;
 	conjugate.x = -q.x;
@@ -325,7 +325,7 @@ TQuat MQuatConjugate(const TQuat& q) // FUNCTION: SHH 0x10087a10
 
 
 
-TQuat MQuatLogN(const TQuat& q) // FUNCTION: SHH 0x10087a60
+TQuat MQuatLogN(const TQuat& q) // FUNCTION: SHH 0x10087a60 // STUB: SHH360 0x827c1290
 {
 	TQuat qq;
 	float scale = MSqrt(q.x * q.x + q.y * q.y + q.z * q.z);
@@ -338,7 +338,7 @@ TQuat MQuatLogN(const TQuat& q) // FUNCTION: SHH 0x10087a60
 	qq.w = 0.0f;
 	return qq;
 }
-TQuat MQuatExp(const TQuat& q) // FUNCTION: SHH 0x10087bc0
+TQuat MQuatExp(const TQuat& q) // FUNCTION: SHH 0x10087bc0 // STUB: SHH360 0x827c1350
 {
 	float theta = sqrtf(q.x * q.x + q.y * q.y + q.z * q.z);
 	float sinAng = sinf(theta);
@@ -365,7 +365,7 @@ TQuat MQuatExp(const TQuat& q) // FUNCTION: SHH 0x10087bc0
 
 
 
-inline float Tbl_ACos(const float* tbl, float input) // FUNCTION: SHH 0x100864e0
+inline float Tbl_ACos(const float* tbl, float input) // FUNCTION: SHH 0x100864e0 // STUB: SHH360 0x827c0780
 {
 	bool negate = false;
 	if (input < 0.0f)
@@ -397,7 +397,7 @@ inline float Tbl_ACos(const float* tbl, float input) // FUNCTION: SHH 0x100864e0
 
 
 
-inline float Tbl_Sin(const float* tbl, float input) // FUNCTION: SHH 0x10086610
+inline float Tbl_Sin(const float* tbl, float input) // FUNCTION: SHH 0x10086610 // STUB: SHH360 0x827c0858
 {
 	const float samplesPerRadian = (TABLE_LEN_SIN - 2) / QUAT_PI;
 	input *= (double)samplesPerRadian;
@@ -571,7 +571,7 @@ inline float Tbl_Sin(const float* tbl, float input) // FUNCTION: SHH 0x10086610
 
 // The aligned frame copies the return address into [esp+4] for stack walking.
 // VC8 emits that prologue with debug information (/Z7 or /Zi).
-// FUNCTION: SHH 0x10087d00 // ORIGINAL-ASM: original PC inline __asm SSE/x87 slerp inside disabled if(false) (no #pragma optimize; checked C/intrinsics: __asm jump to C labels disables /O2 across the function and emits dead push ebx/ecx, rcpss, x87 fld/fsqrt/fdivrp/fstp under /arch:SSE2, and original xmm3 overwrite bug; X360 skips straight to scalar path at lines 599-605); needs owner ruling on counting ORIGINAL-ASM functions
+// FUNCTION: SHH 0x10087d00 // ORIGINAL-ASM: original PC inline __asm SSE/x87 slerp inside disabled if(false) (no #pragma optimize; checked C/intrinsics: __asm jump to C labels disables /O2 across the function and emits dead push ebx/ecx, rcpss, x87 fld/fsqrt/fdivrp/fstp under /arch:SSE2, and original xmm3 overwrite bug; X360 skips straight to scalar path at lines 599-605); needs owner ruling on counting ORIGINAL-ASM functions // STUB: SHH360 0x827c1420
 
 TQuat MQuatSlerp(const TQuat& quat_p, const TQuat& quat_q, float t, bool bMakeClosest)
 {
@@ -1121,7 +1121,7 @@ TQuat MQuatSlerp(const TQuat& quat_p, const TQuat& quat_q, float t, bool bMakeCl
 
 
 
-TQuat MQuatLnDif(const TQuat& p, const TQuat& q) // FUNCTION: SHH 0x10088730
+TQuat MQuatLnDif(const TQuat& p, const TQuat& q) // FUNCTION: SHH 0x10088730 // STUB: SHH360 0x827c17f0
 {
 	TQuat r;
 	r = q / p;
@@ -1132,7 +1132,7 @@ TQuat MQuatLnDif(const TQuat& p, const TQuat& q) // FUNCTION: SHH 0x10088730
 
 
 
-TQuat MQuatCompA(const TQuat& qprev, const TQuat& q, const TQuat& qnext) // FUNCTION: SHH 0x10088a20
+TQuat MQuatCompA(const TQuat& qprev, const TQuat& q, const TQuat& qnext) // FUNCTION: SHH 0x10088a20 // STUB: SHH360 0x827c1858
 {
 	TQuat qm, qp, r;
 
@@ -1146,7 +1146,7 @@ TQuat MQuatCompA(const TQuat& qprev, const TQuat& q, const TQuat& qnext) // FUNC
 
 
 
-TQuat MQuatSquad(const TQuat& p, const TQuat& a, const TQuat& b, const TQuat& q, float t) // FUNCTION: SHH 0x10088d40
+TQuat MQuatSquad(const TQuat& p, const TQuat& a, const TQuat& b, const TQuat& q, float t) // FUNCTION: SHH 0x10088d40 // STUB: SHH360 0x827c19c8
 {
 	return MQuatSlerp(MQuatSlerp(p, q, t, true), MQuatSlerp(a, b, t, true), 2.0 * (1.0 - t) * t, true);
 }
@@ -1155,12 +1155,12 @@ TQuat MQuatSquad(const TQuat& p, const TQuat& a, const TQuat& b, const TQuat& q,
 
 
 
-TQuat MQuatOrthog(const TQuat& p, const TVector& axis) // FUNCTION: SHH 0x10088df0
+TQuat MQuatOrthog(const TQuat& p, const TVector& axis) // FUNCTION: SHH 0x10088df0 // STUB: SHH360 0x827c1a68
 {
 	return p * axis;
 }
 
-TQuat MQuatSquadrev(float angle, const TVector& axis, const TQuat& p, const TQuat& a, const TQuat& b, const TQuat& q, float t) // FUNCTION: SHH 0x10088f90
+TQuat MQuatSquadrev(float angle, const TVector& axis, const TQuat& p, const TQuat& a, const TQuat& b, const TQuat& q, float t) // FUNCTION: SHH 0x10088f90 // STUB: SHH360 0x827c1ae0
 {
 	float omega = angle * 0.5f;
 	float nrevs = 0.0f;
@@ -1200,14 +1200,14 @@ TQuat MQuatSquadrev(float angle, const TVector& axis, const TQuat& p, const TQua
 
 	return r;
 }
-TQuat MQuatFromAxisAng(float ang, const TVector& axis) // FUNCTION: SHH 0x10086680
+TQuat MQuatFromAxisAng(float ang, const TVector& axis) // FUNCTION: SHH 0x10086680 // STUB: SHH360 0x827c08b8
 {
 	ang *= 0.5f;
 	float scale = sinf(ang);
 	return TQuat(axis.x * scale, axis.y * scale, axis.z * scale, cosf(ang));
 }
 
-TQuat MQuatFromAxisAng(const TAxisAngle& aa) // FUNCTION: SHH 0x10086700
+TQuat MQuatFromAxisAng(const TAxisAngle& aa) // FUNCTION: SHH 0x10086700 // STUB: SHH360 0x827c0948
 {
 	float halfAngle = aa.w * 0.5f;
 	float scale = sinf(halfAngle);
@@ -1219,7 +1219,7 @@ TQuat MQuatFromAxisAng(const TAxisAngle& aa) // FUNCTION: SHH 0x10086700
 
 
 
-TAxisAngle MAxisAngFromQuat(const TQuat& q) // FUNCTION: SHH 0x100896d0
+TAxisAngle MAxisAngFromQuat(const TQuat& q) // FUNCTION: SHH 0x100896d0 // STUB: SHH360 0x827c1dd0
 {
 	TQuat qn(q);
 	TAxisAngle axisAngle;
@@ -1249,13 +1249,13 @@ TAxisAngle MAxisAngFromQuat(const TQuat& q) // FUNCTION: SHH 0x100896d0
 
 
 
-TAxisAngle MAxisAngFromQuatToQuat(const TQuat& p, const TQuat& q) // FUNCTION: SHH 0x10089980
+TAxisAngle MAxisAngFromQuatToQuat(const TQuat& p, const TQuat& q) // FUNCTION: SHH 0x10089980 // STUB: SHH360 0x827c1f08
 {
 	return MAxisAngFromQuat(q / p);
 }
 
 
-TQuat MQuatFromMatrix(const TMatrix4& mat) // FUNCTION: SHH 0x10089c60
+TQuat MQuatFromMatrix(const TMatrix4& mat) // FUNCTION: SHH 0x10089c60 // STUB: SHH360 0x827c1f58
 {
 	TQuat q;
 	q.Set(mat);
@@ -1265,14 +1265,14 @@ TQuat MQuatFromMatrix(const TMatrix4& mat) // FUNCTION: SHH 0x10089c60
 
 
 
-TMatrix4 MMatrixFromQuat(const TQuat& q) // FUNCTION: SHH 0x10089c80
+TMatrix4 MMatrixFromQuat(const TQuat& q) // FUNCTION: SHH 0x10089c80 // STUB: SHH360 0x827c1f60
 {
 	TMatrix4 mat;
 	q.MakeMatrix(mat);
 	return mat;
 }
 
-TQuat MQuatFromMatrix3(const TMatrix3& mat) // FUNCTION: SHH 0x10089ca0
+TQuat MQuatFromMatrix3(const TMatrix3& mat) // FUNCTION: SHH 0x10089ca0 // STUB: SHH360 0x827c1f90
 {
 	TMatrix4 mat4;
 	mat4.rx = mat.rx;
@@ -1282,12 +1282,12 @@ TQuat MQuatFromMatrix3(const TMatrix3& mat) // FUNCTION: SHH 0x10089ca0
 	return TQuat(TMatrix4(mat4));
 }
 
-TMatrix4 MMatrixFromQuatConjugate(const TQuat& q) // FUNCTION: SHH 0x10089dd0
+TMatrix4 MMatrixFromQuatConjugate(const TQuat& q) // FUNCTION: SHH 0x10089dd0 // STUB: SHH360 0x827c2070
 {
 	return MMatrixFromQuat(~q);
 }
 
-TMatrix3 MMatrix3FromQuat(const TQuat& q) // FUNCTION: SHH 0x10086780
+TMatrix3 MMatrix3FromQuat(const TQuat& q) // FUNCTION: SHH 0x10086780 // STUB: SHH360 0x827c09e0
 {
 	TMatrix4 mat;
 	q.MakeMatrix(mat);
@@ -1306,13 +1306,13 @@ TMatrix3 MMatrix3FromQuat(const TQuat& q) // FUNCTION: SHH 0x10086780
 
 
 
-TMatrix4 MMatrixFromAxisAng(float ang, const TVector& axis) // FUNCTION: SHH 0x10089e40
+TMatrix4 MMatrixFromAxisAng(float ang, const TVector& axis) // FUNCTION: SHH 0x10089e40 // STUB: SHH360 0x827c20d0
 {
 	TQuat q = MQuatFromAxisAng(ang, axis);
 	return MMatrixFromQuat(q);
 }
 
-void MMatrixFromRotTrans(TMatrix4& mat, const TQuat& q, const TVector& r) // FUNCTION: SHH 0x10086800
+void MMatrixFromRotTrans(TMatrix4& mat, const TQuat& q, const TVector& r) // FUNCTION: SHH 0x10086800 // STUB: SHH360 0x827c0a60
 {
 
 	if (q.w == 1.0f && q.x == 0.0f && q.y == 0.0f && q.z == 0.0f)
@@ -1350,7 +1350,7 @@ void MMatrixFromRotTrans(TMatrix4& mat, const TQuat& q, const TVector& r) // FUN
 
 
 
-void MMatrixFromRotTransMultiply(TMatrix4& out, const TQuat& q, const TVector& r) // FUNCTION: SHH 0x10089e90
+void MMatrixFromRotTransMultiply(TMatrix4& out, const TQuat& q, const TVector& r) // FUNCTION: SHH 0x10089e90 // STUB: SHH360 0x827c2110
 {
 	TMatrix4 in(out), tmp;
 	MMatrixFromRotTrans(tmp, q, r);
@@ -1358,7 +1358,7 @@ void MMatrixFromRotTransMultiply(TMatrix4& out, const TQuat& q, const TVector& r
 }
 
 
-void MQuatScale(TQuat& out, const TQuat& q, float scale) // FUNCTION: SHH 0x10086b90
+void MQuatScale(TQuat& out, const TQuat& q, float scale) // FUNCTION: SHH 0x10086b90 // STUB: SHH360 0x827c0bc0
 {
 	if (scale == 1.0f)
 	{
@@ -1400,7 +1400,7 @@ void MQuatScale(TQuat& out, const TQuat& q, float scale) // FUNCTION: SHH 0x1008
 
 
 
-bool MQuatValid(TQuat& q) // FUNCTION: SHH 0x10086d70
+bool MQuatValid(TQuat& q) // FUNCTION: SHH 0x10086d70 // STUB: SHH360 0x827c0cb8
 {
 	if (!MValidFloat(q.x) || !MValidFloat(q.y) || !MValidFloat(q.z) || !MValidFloat(q.w))
 		return false;
@@ -1409,7 +1409,7 @@ bool MQuatValid(TQuat& q) // FUNCTION: SHH 0x10086d70
 
 
 
-float MQuatError(TQuat& q1, TQuat& q2) // FUNCTION: SHH 0x10089f80
+float MQuatError(TQuat& q1, TQuat& q2) // FUNCTION: SHH 0x10089f80 // STUB: SHH360 0x827c21a8
 {
 	float maxError = 0.0f;
 	TVector4 error = (q1 - q2).Abs();
@@ -1424,14 +1424,14 @@ float MQuatError(TQuat& q1, TQuat& q2) // FUNCTION: SHH 0x10089f80
 	return maxError;
 }
 
-void MVectMAXToSlayer(TVector& Vect) // FUNCTION: SHH 0x1008a0e0
+void MVectMAXToSlayer(TVector& Vect) // FUNCTION: SHH 0x1008a0e0 // STUB: SHH360 0x827c2238
 {
 	TMatrix4 MaxToSlayerTM(TVector(-1.0f, 0.0f, 0.0f), TVector(0.0f, 0.0f, -1.0f),
 		TVector(0.0f, 1.0f, 0.0f), TVector(0.0f, 0.0f, 0.0f));
 	Vect = MaxToSlayerTM * Vect;
 }
 
-void MQuatMAXToSlayer(TQuat& Quat) // FUNCTION: SHH 0x1008a1e0
+void MQuatMAXToSlayer(TQuat& Quat) // FUNCTION: SHH 0x1008a1e0 // STUB: SHH360 0x827c22a0
 {
 	TMatrix4 Rot;
 	TMatrix4 MaxToSlayerTM(TVector(-1.0f, 0.0f, 0.0f), TVector(0.0f, 0.0f, -1.0f),
@@ -1449,24 +1449,24 @@ void MQuatMAXToSlayer(TQuat& Quat) // FUNCTION: SHH 0x1008a1e0
 // FUNCTION: SHH 0x10085890 ?MClamp@@YAMMMM@Z
 // FUNCTION: SHH 0x10085960 ?MACos@@YAMM@Z
 // FUNCTION: SHH 0x100859f0 ?MATan@@YAMMM@Z
-// FUNCTION: SHH 0x10085a30 ?Set@TVector4@@QAEXABU1@@Z
+// FUNCTION: SHH 0x10085a30 ?Set@TVector4@@QAEXABU1@@Z // STUB: SHH360 0x827c02e8
 // FUNCTION: SHH 0x10085a60 ?Set@TVector4@@QAEXMMMM@Z
 // FUNCTION: SHH 0x10085aa0 ??0TMatrix4@@QAE@ABUTVector@@000@Z
 // FUNCTION: SHH 0x10085b20 ?Get_Matrix3@TMatrix4@@QBEPBUTMatrix3@@XZ
 // FUNCTION: SHH 0x10085b30 ??0TAxisAngle@@QAE@XZ
-// FUNCTION: SHH 0x10085b40 ?SetAngle@TAxisAngle@@QAEXM@Z
-// FUNCTION: SHH 0x10085b60 ?SetAxis@TAxisAngle@@QAEXABUTVector@@@Z
+// FUNCTION: SHH 0x10085b40 ?SetAngle@TAxisAngle@@QAEXM@Z // STUB: SHH360 0x827c0310
+// FUNCTION: SHH 0x10085b60 ?SetAxis@TAxisAngle@@QAEXABUTVector@@@Z // STUB: SHH360 0x827c0318
 // FUNCTION: SHH 0x10085b80 ??0TQuat@@QAE@MMMM@Z
 // FUNCTION: SHH 0x10085bc0 ??0TQuat@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x10085bf0 ??ATQuat@@QAEAAMH@Z
-// FUNCTION: SHH 0x10085c00 ??ATQuat@@QBEABMH@Z
-// FUNCTION: SHH 0x10085c10 ??GTQuat@@QBE?AU0@XZ
-// FUNCTION: SHH 0x10085c60 ??DTQuat@@QBE?AU0@M@Z
+// FUNCTION: SHH 0x10085c00 ??ATQuat@@QBEABMH@Z // STUB: SHH360 0x827c0338
+// FUNCTION: SHH 0x10085c10 ??GTQuat@@QBE?AU0@XZ // STUB: SHH360 0x827c0348
+// FUNCTION: SHH 0x10085c60 ??DTQuat@@QBE?AU0@M@Z // STUB: SHH360 0x827c0380
 // FUNCTION: SHH 0x10086e80 ??0TVector4@@QAE@MMMM@Z
-// FUNCTION: SHH 0x10086ec0 ??0TVector4@@QAE@ABU0@@Z // A user-defined TVector4 copy constructor would prevent the existing renderer aggregate initializers from compiling.
-// FUNCTION: SHH 0x10086ef0 ??GTVector4@@QBE?AU0@XZ
-// FUNCTION: SHH 0x10086f40 ?Abs@TVector4@@QBE?AU1@XZ
+// FUNCTION: SHH 0x10086ec0 ??0TVector4@@QAE@ABU0@@Z // A user-defined TVector4 copy constructor would prevent the existing renderer aggregate initializers from compiling. // STUB: SHH360 0x827c0d38
+// FUNCTION: SHH 0x10086ef0 ??GTVector4@@QBE?AU0@XZ // STUB: SHH360 0x827c0d60
+// FUNCTION: SHH 0x10086f40 ?Abs@TVector4@@QBE?AU1@XZ // STUB: SHH360 0x827c0d98
 // FUNCTION: SHH 0x10086fe0 ??DTMatrix4@@QBE?AU0@ABU0@@Z
 // FUNCTION: SHH 0x10087010 ??DTMatrix4@@QBE?AUTVector@@ABU1@@Z
-// FUNCTION: SHH 0x10087040 ??0TIdentityQuat@@QAE@XZ
-// FUNCTION: SHH 0x10087070 ??0TAxisAngle@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10087040 ??0TIdentityQuat@@QAE@XZ // STUB: SHH360 0x827c0de0
+// FUNCTION: SHH 0x10087070 ??0TAxisAngle@@QAE@ABU0@@Z // STUB: SHH360 0x827c0e08

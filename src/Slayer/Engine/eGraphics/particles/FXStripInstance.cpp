@@ -49,13 +49,13 @@ static TMatrix4 s_heatHazeView;
 
 
 
-TFXStripInstance::TFXStripInstance(TResource<TFXStripTemplate>& pTemplate) // FUNCTION: SHH 0x1100abd0
+TFXStripInstance::TFXStripInstance(TResource<TFXStripTemplate>& pTemplate) // FUNCTION: SHH 0x1100abd0 // FUNCTION: SHH360 0x8283dcd0
 	: m_persistent(false), m_StripTemplate(pTemplate.m_pResBase), m_active(false), m_cameraFacing(true), m_alphaMul(1.0f),
 	  m_timeElapsed(0.0f), m_currentTextureFrame(0), m_segList(InitStripSegments), m_totalSegsCreated(0)
 {
 }
 
-TFXStripInstance::~TFXStripInstance() // FUNCTION: SHH 0x1100ad40
+TFXStripInstance::~TFXStripInstance() // FUNCTION: SHH 0x1100ad40 // FUNCTION: SHH360 0x8283ddf8
 {
 }
 
@@ -65,7 +65,7 @@ TFXStripInstance::~TFXStripInstance() // FUNCTION: SHH 0x1100ad40
 
 
 
-bool TFXStripInstance::Init(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x1100adb0 // Recover template reference conversion and initialization frame.
+bool TFXStripInstance::Init(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x1100adb0 // Recover template reference conversion and initialization frame. // STUB: SHH360 0x8283e2e0
 {
 	if (!TFXInstance::Init(pTemplate))
 		return false;
@@ -84,7 +84,7 @@ bool TFXStripInstance::Init(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 
 
 
 
-bool TFXStripInstance::IsActive() const // FUNCTION: SHH 0x1100ae10
+bool TFXStripInstance::IsActive() const // FUNCTION: SHH 0x1100ae10 // STUB: SHH360 0x8283d748
 {
 	return m_active || GetState() == FXACTIVE || m_aNextState == FXACTIVATE;
 }
@@ -95,7 +95,7 @@ bool TFXStripInstance::IsActive() const // FUNCTION: SHH 0x1100ae10
 
 
 
-bool TFXStripInstance::SetTemplate(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x1100ae60
+bool TFXStripInstance::SetTemplate(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x1100ae60 // FUNCTION: SHH360 0x8283e348
 {
 	m_StripTemplate.m_pResBase = pTemplate.m_pResBase;
 	TFXModMapper::SetModNormalizedAge(0.0f);
@@ -109,7 +109,7 @@ bool TFXStripInstance::SetTemplate(TResource<TFXTemplate>& pTemplate) // FUNCTIO
 
 
 
-void TFXStripInstance::Reset() // FUNCTION: SHH 0x1100af30
+void TFXStripInstance::Reset() // FUNCTION: SHH 0x1100af30 // FUNCTION: SHH360 0x8283e3f0
 {
 	TFXInstance::Reset(TMatrix4(false));
 	m_timeElapsed = 0.0f;
@@ -126,7 +126,7 @@ void TFXStripInstance::Reset() // FUNCTION: SHH 0x1100af30
 
 
 
-int TFXStripInstance::Tick(float elapsed, const TMatrix4& tmParent) // FUNCTION: SHH 0x1100afc0 // Recover the tick's branch temporaries and template access frame.
+int TFXStripInstance::Tick(float elapsed, const TMatrix4& tmParent) // FUNCTION: SHH 0x1100afc0 // Recover the tick's branch temporaries and template access frame. // STUB: SHH360 0x8283e490
 {
 	int result = TFXInstance::Tick(elapsed, tmParent);
 	unsigned char state = UpdateState(elapsed);
@@ -166,7 +166,7 @@ int TFXStripInstance::Tick(float elapsed, const TMatrix4& tmParent) // FUNCTION:
 
 
 
-void TFXStripInstance::TickTextureFrame(float elapsed) // FUNCTION: SHH 0x1100b180
+void TFXStripInstance::TickTextureFrame(float elapsed) // FUNCTION: SHH 0x1100b180 // FUNCTION: SHH360 0x8283e600
 {
 	m_texFrameElapsed += elapsed;
 	if (m_texFrameElapsed >= m_StripTemplate->m_texFrameTime.Result())
@@ -186,7 +186,7 @@ void TFXStripInstance::TickTextureFrame(float elapsed) // FUNCTION: SHH 0x1100b1
 
 
 
-void TFXStripInstance::TickInterpolators(float elapsed) // FUNCTION: SHH 0x1100b250
+void TFXStripInstance::TickInterpolators(float elapsed) // FUNCTION: SHH 0x1100b250 // FUNCTION: SHH360 0x8283e688
 {
 	if (m_fadeInSlider.IsActive())
 	{
@@ -207,7 +207,7 @@ void TFXStripInstance::TickInterpolators(float elapsed) // FUNCTION: SHH 0x1100b
 
 
 
-int TFXStripInstance::Render(const TMatrix4& cameraPos, const TMatrix4& objectPos, float fade) // FUNCTION: SHH 0x1100b370
+int TFXStripInstance::Render(const TMatrix4& cameraPos, const TMatrix4& objectPos, float fade) // FUNCTION: SHH 0x1100b370 // STUB: SHH360 0x8283d770
 {
 	if (IsActive())
 		RenderStrip(cameraPos.rl);
@@ -219,7 +219,7 @@ int TFXStripInstance::Render(const TMatrix4& cameraPos, const TMatrix4& objectPo
 
 
 
-void TFXStripInstance::Trigger() // FUNCTION: SHH 0x1100b3b0
+void TFXStripInstance::Trigger() // FUNCTION: SHH 0x1100b3b0 // STUB: SHH360 0x8283e800
 {
 	Reset();
 	TFXInstance::ChangeState(FXACTIVATE, 0.0f);
@@ -234,7 +234,7 @@ void TFXStripInstance::Trigger() // FUNCTION: SHH 0x1100b3b0
 
 
 
-void TFXStripInstance::UnTrigger() // FUNCTION: SHH 0x1100b4e0
+void TFXStripInstance::UnTrigger() // FUNCTION: SHH 0x1100b4e0 // FUNCTION: SHH360 0x8283e8f0
 {
 	if (m_StripTemplate->m_fadeOutTime.Result() > 0.0)
 		m_fadeOutSlider = TFXStripInterpolator<float>(0.0f, 1.0f, m_StripTemplate->m_fadeOutTime.Result());
@@ -249,7 +249,7 @@ void TFXStripInstance::UnTrigger() // FUNCTION: SHH 0x1100b4e0
 
 
 
-void TFXStripInstance::UpdateStrip(float elapsed) // FUNCTION: SHH 0x1100b630
+void TFXStripInstance::UpdateStrip(float elapsed) // FUNCTION: SHH 0x1100b630 // FUNCTION: SHH360 0x8283ea00
 {
 	float tipAlpha = m_StripTemplate->m_tipAlpha.Result();
 	float baseAlpha = m_StripTemplate->m_baseAlpha.Result();
@@ -277,7 +277,7 @@ void TFXStripInstance::UpdateStrip(float elapsed) // FUNCTION: SHH 0x1100b630
 
 
 
-void TFXStripInstance::PushNewSegment(const TFXStripSegment& seg) // FUNCTION: SHH 0x1100b950
+void TFXStripInstance::PushNewSegment(const TFXStripSegment& seg) // FUNCTION: SHH 0x1100b950 // FUNCTION: SHH360 0x8283ff60
 {
 	m_segList.Push(seg);
 	++m_totalSegsCreated;
@@ -285,7 +285,7 @@ void TFXStripInstance::PushNewSegment(const TFXStripSegment& seg) // FUNCTION: S
 
 
 
-bool TFXStripInstance::CheckDeletion() // FUNCTION: SHH 0x1100b990
+bool TFXStripInstance::CheckDeletion() // FUNCTION: SHH 0x1100b990 // FUNCTION: SHH360 0x8283de40
 {
 	if (m_persistent)
 		return false;
@@ -297,7 +297,7 @@ bool TFXStripInstance::CheckDeletion() // FUNCTION: SHH 0x1100b990
 
 
 
-void TFXStripInstance::InsertDegenerate(const TVector& start, const TVector& end) // FUNCTION: SHH 0x1100b9e0
+void TFXStripInstance::InsertDegenerate(const TVector& start, const TVector& end) // FUNCTION: SHH 0x1100b9e0 // FUNCTION: SHH360 0x8283ffa0
 {
 	TFXStripSegment degSeg;
 	degSeg.m_color.Set(0.0f, 0.0f, 0.0f, 0.0f);
@@ -315,7 +315,7 @@ void TFXStripInstance::InsertDegenerate(const TVector& start, const TVector& end
 
 
 
-void TFXStripInstance::ShiftColor(const TRGBA& targetColor, float time) // FUNCTION: SHH 0x1100baf0
+void TFXStripInstance::ShiftColor(const TRGBA& targetColor, float time) // FUNCTION: SHH 0x1100baf0 // FUNCTION: SHH360 0x8283de80
 {
 	if (time > 0.0)
 		m_colorShifter = TFXStripInterpolator<TRGBA>(m_stripColor, targetColor, time);
@@ -329,7 +329,7 @@ void TFXStripInstance::ShiftColor(const TRGBA& targetColor, float time) // FUNCT
 
 
 
-inline TResource<TRndTexture> TFXStripInstance::GetCurrentTexture() const // FUNCTION: SHH 0x1100ce40
+inline TResource<TRndTexture> TFXStripInstance::GetCurrentTexture() const // FUNCTION: SHH 0x1100ce40 // FUNCTION: SHH360 0x8283ec10
 {
 	TResource<TRndTexture> texture;
 	if (!m_StripTemplate->m_textures.IsEmpty())
@@ -343,7 +343,7 @@ inline TResource<TRndTexture> TFXStripInstance::GetCurrentTexture() const // FUN
 
 
 
-inline float L_CalcAlphaFade(const TFXStripSegment& firstSeg, const TFXStripSegment& thisSeg, const TVector& dir, float len, float fadeInRatio, float fadeOutRatio) // FUNCTION: SHH 0x1100d9a0
+inline float L_CalcAlphaFade(const TFXStripSegment& firstSeg, const TFXStripSegment& thisSeg, const TVector& dir, float len, float fadeInRatio, float fadeOutRatio) // FUNCTION: SHH 0x1100d9a0 // STUB: SHH360 0x8283df10
 {
 	float alpha = 1.0f;
 	float ratio = MClamp((dir ^ (thisSeg.m_tip - firstSeg.m_tip)) / len, 0.0f, 1.0f);
@@ -362,7 +362,7 @@ inline float L_CalcAlphaFade(const TFXStripSegment& firstSeg, const TFXStripSegm
 
 
 
-void TFXStripInstance::RecordSegmentJoint(const TFXStripSegment& seg, const TFXStripBuildData& buildData) // FUNCTION: SHH 0x1100cef0
+void TFXStripInstance::RecordSegmentJoint(const TFXStripSegment& seg, const TFXStripBuildData& buildData) // FUNCTION: SHH 0x1100cef0 // STUB: SHH360 0x8283ec88
 {
 	float alpha = L_CalcAlphaFade(*buildData.m_firstSeg, seg, buildData.m_dirtyDir, buildData.m_dirtyLen, buildData.m_fadeInRatio, buildData.m_fadeOutRatio) * m_alphaMul;
 
@@ -434,7 +434,7 @@ void TFXStripInstance::RecordSegmentJoint(const TFXStripSegment& seg, const TFXS
 
 
 
-void TFXStripInstance::RecordSegment(const TFXStripSegment& curSeg, const TFXStripSegment& nextSeg, TFXStripBuildData& buildData, int i) // FUNCTION: SHH 0x1100dba0
+void TFXStripInstance::RecordSegment(const TFXStripSegment& curSeg, const TFXStripSegment& nextSeg, TFXStripBuildData& buildData, int i) // FUNCTION: SHH 0x1100dba0 // FUNCTION: SHH360 0x8283f4a8
 {
 
 
@@ -460,7 +460,7 @@ void TFXStripInstance::RecordSegment(const TFXStripSegment& curSeg, const TFXStr
 
 
 
-void TFXStripInstance::RenderStrip(const TVector& cameraPos) // FUNCTION: SHH 0x1100bb60
+void TFXStripInstance::RenderStrip(const TVector& cameraPos) // FUNCTION: SHH 0x1100bb60 // STUB: SHH360 0x8283f660
 {
 	if (m_segList.GetSize() < 2)
 		return;
@@ -514,7 +514,7 @@ void TFXStripInstance::RenderStrip(const TVector& cameraPos) // FUNCTION: SHH 0x
 
 
 
-void TFXStripInstance::RenderStripDebug() // FUNCTION: SHH 0x1100c240
+void TFXStripInstance::RenderStripDebug() // FUNCTION: SHH 0x1100c240 // STUB: SHH360 0x8283fc60
 {
 	TString lifetime;
 	TMatrix4 pos(true);
@@ -552,21 +552,21 @@ void TFXStripInstance::RenderStripDebug() // FUNCTION: SHH 0x1100c240
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1100ce00 ??_ETFXStripInstance@@UAEPAXI@Z
-// FUNCTION: SHH 0x1100cd80 ?GetTypeInfo@TFXStripInstance@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1100cdb0 ?GetParentTypeInfo@TFXStripInstance@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1100cde0 ?GetTypeName@TFXStripInstance@@UAEPBDXZ
-// FUNCTION: SHH 0x1100dd20 ??C?$TResource@UTFXStripTemplate@@@@QBEPBUTFXStripTemplate@@XZ // Recover the const resource dereference and its assertion site.
-// FUNCTION: SHH 0x1100ddd0 ?Tick@?$TFXStripInterpolator@M@@QAEXM@Z
-// FUNCTION: SHH 0x1100de50 ?GetInterpolant@?$TFXStripInterpolator@M@@QBEMXZ
-// FUNCTION: SHH 0x1100df00 ??0?$TFXStripInterpolator@UTRGBA@@@@QAE@ABUTRGBA@@0M@Z
-// FUNCTION: SHH 0x1100dff0 ?Tick@?$TFXStripInterpolator@UTRGBA@@@@QAEXM@Z
-// FUNCTION: SHH 0x1100e070 ?GetCurrent@?$TFXStripInterpolator@UTRGBA@@@@QBE?AUTRGBA@@XZ
-// FUNCTION: SHH 0x1100e100 ?GetNext@iterator@?$TCircularArray@UTFXStripSegment@@@@QBE?AU12@XZ
-// FUNCTION: SHH 0x1100e170 ?GetInterpolant@?$TFXStripInterpolator@UTRGBA@@@@QBEMXZ
-// FUNCTION: SHH 0x1100e220 ??0?$TCircularArray@UTFXStripSegment@@@@QAE@I@Z
-// FUNCTION: SHH 0x1100e330 ?Push@?$TCircularArray@UTFXStripSegment@@@@QAE_NABUTFXStripSegment@@@Z
-// FUNCTION: SHH 0x1100e420 ?At@?$TArray@U?$TResource@UTRndTexture@@@@@@QBEABU?$TResource@UTRndTexture@@@@H@Z
-// FUNCTION: SHH 0x1100e510 ?Expand@?$TCircularArray@UTFXStripSegment@@@@QAEXH@Z // Recover circular array capacity rounding and wrapped data migration.
-// FUNCTION: SHH 0x1100e6a0 ??1?$TCircularArray@UTFXStripSegment@@@@QAE@XZ
-// FUNCTION: SHH 0x1100e6d0 ?Copy@?$TCircularArray@UTFXStripSegment@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x1100ce00 ??_ETFXStripInstance@@UAEPAXI@Z // FUNCTION: SHH360 0x8283e278
+// FUNCTION: SHH 0x1100cd80 ?GetTypeInfo@TFXStripInstance@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8283dd88
+// FUNCTION: SHH 0x1100cdb0 ?GetParentTypeInfo@TFXStripInstance@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8283ddc0
+// FUNCTION: SHH 0x1100cde0 ?GetTypeName@TFXStripInstance@@UAEPBDXZ // FUNCTION: SHH360 0x8283dd78
+// FUNCTION: SHH 0x1100dd20 ??C?$TResource@UTFXStripTemplate@@@@QBEPBUTFXStripTemplate@@XZ // Recover the const resource dereference and its assertion site. // STUB: SHH360 0x8283dff0
+// FUNCTION: SHH 0x1100ddd0 ?Tick@?$TFXStripInterpolator@M@@QAEXM@Z // FUNCTION: SHH360 0x8283d848
+// FUNCTION: SHH 0x1100de50 ?GetInterpolant@?$TFXStripInterpolator@M@@QBEMXZ // FUNCTION: SHH360 0x8283d880
+// FUNCTION: SHH 0x1100df00 ??0?$TFXStripInterpolator@UTRGBA@@@@QAE@ABUTRGBA@@0M@Z // FUNCTION: SHH360 0x8283d8e8
+// FUNCTION: SHH 0x1100dff0 ?Tick@?$TFXStripInterpolator@UTRGBA@@@@QAEXM@Z // FUNCTION: SHH360 0x8283d958
+// FUNCTION: SHH 0x1100e070 ?GetCurrent@?$TFXStripInterpolator@UTRGBA@@@@QBE?AUTRGBA@@XZ // FUNCTION: SHH360 0x8283e070
+// FUNCTION: SHH 0x1100e100 ?GetNext@iterator@?$TCircularArray@UTFXStripSegment@@@@QBE?AU12@XZ // FUNCTION: SHH360 0x8283e110
+// FUNCTION: SHH 0x1100e170 ?GetInterpolant@?$TFXStripInterpolator@UTRGBA@@@@QBEMXZ // FUNCTION: SHH360 0x8283d9f8
+// FUNCTION: SHH 0x1100e220 ??0?$TCircularArray@UTFXStripSegment@@@@QAE@I@Z // FUNCTION: SHH360 0x8283da38
+// FUNCTION: SHH 0x1100e330 ?Push@?$TCircularArray@UTFXStripSegment@@@@QAE_NABUTFXStripSegment@@@Z // FUNCTION: SHH360 0x8283e170
+// FUNCTION: SHH 0x1100e420 ?At@?$TArray@U?$TResource@UTRndTexture@@@@@@QBEABU?$TResource@UTRndTexture@@@@H@Z // FUNCTION: SHH360 0x8283daf8
+// FUNCTION: SHH 0x1100e510 ?Expand@?$TCircularArray@UTFXStripSegment@@@@QAEXH@Z // Recover circular array capacity rounding and wrapped data migration. // FUNCTION: SHH360 0x8283fec8
+// FUNCTION: SHH 0x1100e6a0 ??1?$TCircularArray@UTFXStripSegment@@@@QAE@XZ // FUNCTION: SHH360 0x8283dad0
+// FUNCTION: SHH 0x1100e6d0 ?Copy@?$TCircularArray@UTFXStripSegment@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x8283dbc8

@@ -245,7 +245,7 @@ inline TResource<THavokSkeletonData> THavokSkeletonInst::GetSkeletonData() const
 	return m_pSkeletonData;
 }
 
-inline const char* THavokSkeletonInst::GetBoneName(int boneId) // FUNCTION: SHH 0x10fca3a0
+inline const char* THavokSkeletonInst::GetBoneName(int boneId) // FUNCTION: SHH 0x10fca3a0 // FUNCTION: SHH360 0x8223d8d0
 {
 	return m_pSkeletonData->GetBoneName(boneId);
 }
@@ -314,7 +314,7 @@ inline int HavokAnimationAPI::THavokAnimData::GetNumAnimations() const
 	return m_pHKAnimContainer->m_numAnimations;
 }
 
-inline const hkaSkeletalAnimation* HavokAnimationAPI::THavokAnimData::GetHKAnimation(unsigned char index) const // FUNCTION: SHH 0x10fca570
+inline const hkaSkeletalAnimation* HavokAnimationAPI::THavokAnimData::GetHKAnimation(unsigned char index) const // FUNCTION: SHH 0x10fca570 // FUNCTION: SHH360 0x8223d648
 {
 	// The original checks both bounds even though the index is unsigned.
 	if (index >= 0 && index < m_pHKAnimContainer->m_numAnimations)

@@ -19,7 +19,7 @@
 
 
 
-TRndMaterial_DualTexturedNormalMapWithBlendTexture::TRndMaterial_DualTexturedNormalMapWithBlendTexture() // FUNCTION: SHH 0x1108f510
+TRndMaterial_DualTexturedNormalMapWithBlendTexture::TRndMaterial_DualTexturedNormalMapWithBlendTexture() // FUNCTION: SHH 0x1108f510 // STUB: SHH360 0x828ac798
 {
 	m_type = RND_MATERIAL_DUALTEXTUREDNORMALMAPWITHBLENDTEXTURE;
 	m_subTypeID = 0;
@@ -34,14 +34,14 @@ TRndMaterial_DualTexturedNormalMapWithBlendTexture::TRndMaterial_DualTexturedNor
 
 
 
-TRndMaterial_DualTexturedNormalMapWithBlendTexture::~TRndMaterial_DualTexturedNormalMapWithBlendTexture() // FUNCTION: SHH 0x1108f670
+TRndMaterial_DualTexturedNormalMapWithBlendTexture::~TRndMaterial_DualTexturedNormalMapWithBlendTexture() // FUNCTION: SHH 0x1108f670 // STUB: SHH360 0x828ac840
 {
 }
 
 
 
 
-void TRndMaterial_DualTexturedNormalMapWithBlendTexture::LoadShaders() // FUNCTION: SHH 0x1108f690
+void TRndMaterial_DualTexturedNormalMapWithBlendTexture::LoadShaders() // FUNCTION: SHH 0x1108f690 // STUB: SHH360 0x828acfe8
 {
 	LoadMaterialShaders("M_DTNMWBT");
 }
@@ -49,14 +49,14 @@ void TRndMaterial_DualTexturedNormalMapWithBlendTexture::LoadShaders() // FUNCTI
 
 
 
-void TRndMaterial_DualTexturedNormalMapWithBlendTexture::UnloadShaders() // FUNCTION: SHH 0x11090240
+void TRndMaterial_DualTexturedNormalMapWithBlendTexture::UnloadShaders() // FUNCTION: SHH 0x11090240 // STUB: SHH360 0x828ac850
 {
 	UnloadMaterialShaders();
 }
 
 
 
-void TRndMaterial_DualTexturedNormalMapWithBlendTexture::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x11090440
+void TRndMaterial_DualTexturedNormalMapWithBlendTexture::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x11090440 // STUB: SHH360 0x828ac858
 {
 
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
@@ -77,7 +77,7 @@ void TRndMaterial_DualTexturedNormalMapWithBlendTexture::LoadFromArchive(TArchiv
 	delete[] static_cast<char*>(pParameterBlock);
 }
 
-void TRndMaterial_DualTexturedNormalMapWithBlendTexture::Enable() // FUNCTION: SHH 0x110905e0
+void TRndMaterial_DualTexturedNormalMapWithBlendTexture::Enable() // FUNCTION: SHH 0x110905e0 // STUB: SHH360 0x828acff8
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 	float normalAndParallaxScale[2];
@@ -142,7 +142,7 @@ void TRndMaterial_DualTexturedNormalMapWithBlendTexture::Enable() // FUNCTION: S
 
 
 
-void TRndMaterial_DualTexturedNormalMapWithBlendTexture::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11090a60
+void TRndMaterial_DualTexturedNormalMapWithBlendTexture::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11090a60 // STUB: SHH360 0x828ac940
 {
 	AttachCommonToRenderable(pRenderable);
 }
@@ -150,12 +150,12 @@ void TRndMaterial_DualTexturedNormalMapWithBlendTexture::AttachToRenderable(TRnd
 
 
 
-void TRndMaterial_DualTexturedNormalMapWithBlendTexture::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11090a80
+void TRndMaterial_DualTexturedNormalMapWithBlendTexture::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11090a80 // STUB: SHH360 0x828ac948
 {
 }
 
 
-inline void TRndMaterial_DualTexturedNormalMapWithBlendTexture::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x11091290
+inline void TRndMaterial_DualTexturedNormalMapWithBlendTexture::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x11091290 // STUB: SHH360 0x828ae680
 {
 #include "RndVisualHintProcess.hpp"
 }
@@ -164,7 +164,7 @@ inline void TRndMaterial_DualTexturedNormalMapWithBlendTexture::ProcessVisualHin
 
 
 
-void TRndMaterial_DualTexturedNormalMapWithBlendTexture::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11090a90
+void TRndMaterial_DualTexturedNormalMapWithBlendTexture::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x11090a90 // STUB: SHH360 0x828af860
 {
 	const TRndRenderableType renderableType = pRenderable->GetRenderableType();
 	const TRndMode mode = TRndDriver::GetRenderMode();
@@ -199,7 +199,7 @@ void TRndMaterial_DualTexturedNormalMapWithBlendTexture::Render(TRndRenderable* 
 }
 
 
-// FUNCTION: SHH 0x11091250 ??_GTRndMaterial_DualTexturedNormalMapWithBlendTexture@@UAEPAXI@Z
+// FUNCTION: SHH 0x11091250 ??_GTRndMaterial_DualTexturedNormalMapWithBlendTexture@@UAEPAXI@Z // STUB: SHH360 0x828acf88
 
 // FUNCTION: SHH 0x1108f6b0 static LoadMaterialShaders
 // FUNCTION: SHH 0x11090250 static UnloadMaterialShaders

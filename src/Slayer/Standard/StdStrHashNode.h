@@ -8,20 +8,20 @@
 namespace StringsManager
 {
 	struct TStrHashNode {
-		const char* Value() const { return m_Value; } // FUNCTION: SHH 0x1009a580
-		int Length() const { return m_Length; } // FUNCTION: SHH 0x1009a590
+		const char* Value() const { return m_Value; } // FUNCTION: SHH 0x1009a580 // FUNCTION: SHH360 0x82bff630
+		int Length() const { return m_Length; } // FUNCTION: SHH 0x1009a590 // STUB: SHH360 0x827cd9f8
 		int RefCount() const; // stdstrhashnode.hpp:27
 		void AddRef(); // stdstrhashnode.hpp:36
 		bool RemoveRef(); // stdstrhashnode.hpp:45
-		void AddUse() {} // FUNCTION: SHH 0x1009a5a0
+		void AddUse() {} // FUNCTION: SHH 0x1009a5a0 // FUNCTION: SHH360 0x82bff638
 		int UseCount() const; // stdstrhashnode.hpp:54
 		void ClearUseCount(); // stdstrhashnode.hpp:66
 		TStrHashNode*& Next(); // stdstrhashnode.hpp:94
 		const TStrHashNode* Next() const; // stdstrhashnode.hpp:86
 		bool IsRegistered() const; // stdstrhashnode.hpp:101
 		// A registered string's characters are the tail of its node, so the node is found from them.
-		static TStrHashNode* CastFromCharPtr(char* str) { return reinterpret_cast<TStrHashNode*>(str - offsetof(TStrHashNode, m_Value)); } // FUNCTION: SHH 0x1009a5c0
-		static const TStrHashNode* CastFromCharPtr(const char* str) { return reinterpret_cast<const TStrHashNode*>(str - offsetof(TStrHashNode, m_Value)); } // FUNCTION: SHH 0x1009a5b0
+		static TStrHashNode* CastFromCharPtr(char* str) { return reinterpret_cast<TStrHashNode*>(str - offsetof(TStrHashNode, m_Value)); } // FUNCTION: SHH 0x1009a5c0 // FUNCTION: SHH360 0x82bff648
+		static const TStrHashNode* CastFromCharPtr(const char* str) { return reinterpret_cast<const TStrHashNode*>(str - offsetof(TStrHashNode, m_Value)); } // FUNCTION: SHH 0x1009a5b0 // FUNCTION: SHH360 0x82bff640
 		static unsigned int ComputeRawMemorySize(int length); // stdstrhashnode.cpp:687
 		struct empty_ctor_helper {
 		}; // sizeof 0x1

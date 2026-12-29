@@ -33,7 +33,7 @@
 
 
 
-TAISensorHearCharacter::TAISensorHearCharacter() // FUNCTION: SHH 0x1068fa90
+TAISensorHearCharacter::TAISensorHearCharacter() // FUNCTION: SHH 0x1068fa90 // FUNCTION: SHH360 0x82638bb8
 {
 
 }
@@ -46,12 +46,12 @@ TAISensorHearCharacter::TAISensorHearCharacter() // FUNCTION: SHH 0x1068fa90
 
 
 
-void TAISensorHearCharacter::Save() // FUNCTION: SHH 0x1068fab0
+void TAISensorHearCharacter::Save() // FUNCTION: SHH 0x1068fab0 // FUNCTION: SHH360 0x82638c00
 {
 
 }
 
-void TAISensorHearCharacter::Load() // FUNCTION: SHH 0x1068fac0
+void TAISensorHearCharacter::Load() // FUNCTION: SHH 0x1068fac0 // FUNCTION: SHH360 0x82638c08
 {
 
 }
@@ -65,7 +65,7 @@ void TAISensorHearCharacter::Load() // FUNCTION: SHH 0x1068fac0
 
 
 
-float TAISensorHearCharacter::GetSenseDistSq(float fStimRadius) // FUNCTION: SHH 0x1068fad0
+float TAISensorHearCharacter::GetSenseDistSq(float fStimRadius) // FUNCTION: SHH 0x1068fad0 // FUNCTION: SHH360 0x82638c10
 {
 	float fSenseDist = m_pAI->GetHearingRange() + fStimRadius;
 	return fSenseDist * fSenseDist;
@@ -79,7 +79,7 @@ float TAISensorHearCharacter::GetSenseDistSq(float fStimRadius) // FUNCTION: SHH
 
 
 
-TAIWMFact* TAISensorHearCharacter::CreateWorkingMemoryFact(TAIStimulusRecord* pStimRecord) // FUNCTION: SHH 0x1068fb10
+TAIWMFact* TAISensorHearCharacter::CreateWorkingMemoryFact(TAIStimulusRecord* pStimRecord) // FUNCTION: SHH 0x1068fb10 // STUB: SHH360 0x82638c58
 {
 
 
@@ -140,7 +140,7 @@ TAIWMFact* TAISensorHearCharacter::CreateWorkingMemoryFact(TAIStimulusRecord* pS
 
 
 
-float TAISensorHearCharacter::IncreaseStimulation(float fCurrentStim, float fRateModifier, TAIStimulusRecord* pStimRecord, TAIDB_StimulusRecord* pStimulus) // FUNCTION: SHH 0x1068fd90
+float TAISensorHearCharacter::IncreaseStimulation(float fCurrentStim, float fRateModifier, TAIStimulusRecord* pStimRecord, TAIDB_StimulusRecord* pStimulus) // FUNCTION: SHH 0x1068fd90 // FUNCTION: SHH360 0x82638dd0
 {
 
 
@@ -184,7 +184,7 @@ float TAISensorHearCharacter::IncreaseStimulation(float fCurrentStim, float fRat
 
 
 
-void TAISensorHearCharacter::FindUnstimulatedWorkingMemoryFacts(TArray<TAIWMFact *>* pFactList) // FUNCTION: SHH 0x1068fef0
+void TAISensorHearCharacter::FindUnstimulatedWorkingMemoryFacts(TArray<TAIWMFact *>* pFactList) // FUNCTION: SHH 0x1068fef0 // FUNCTION: SHH360 0x82638ed0
 {
 	if (!pFactList)
 	{
@@ -207,7 +207,7 @@ void TAISensorHearCharacter::FindUnstimulatedWorkingMemoryFacts(TArray<TAIWMFact
 
 
 
-bool TAISensorHearCharacter::DoComplexCheck(TAIStimulusRecord* pRecord, float& fRateModifier) // FUNCTION: SHH 0x1068ff60
+bool TAISensorHearCharacter::DoComplexCheck(TAIStimulusRecord* pRecord, float& fRateModifier) // FUNCTION: SHH 0x1068ff60 // FUNCTION: SHH360 0x82638f00
 {
 
 
@@ -232,4 +232,4 @@ bool TAISensorHearCharacter::DoComplexCheck(TAIStimulusRecord* pRecord, float& f
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10690150 ??_GTAISensorHearCharacter@@UAEPAXI@Z
+// FUNCTION: SHH 0x10690150 ??_GTAISensorHearCharacter@@UAEPAXI@Z // FUNCTION: SHH360 0x82638fa8

@@ -26,7 +26,7 @@ TRndWeatherManager* g_pRndWeatherMgr;
 
 
 
-void TRndWeathrIntensityMgr::Init() // FUNCTION: SHH 0x1117d520
+void TRndWeathrIntensityMgr::Init() // FUNCTION: SHH 0x1117d520 // FUNCTION: SHH360 0x8299ae00
 {
 	m_intensityMin = 0.1f;
 	m_changeTimeMin = 3.0f;
@@ -44,7 +44,7 @@ void TRndWeathrIntensityMgr::Init() // FUNCTION: SHH 0x1117d520
 
 
 
-float TRndWeathrIntensityMgr::Tick(const float elapseTime) // FUNCTION: SHH 0x1117d5d0
+float TRndWeathrIntensityMgr::Tick(const float elapseTime) // FUNCTION: SHH 0x1117d5d0 // FUNCTION: SHH360 0x8299ae58
 {
 	m_timer -= elapseTime;
 	if (m_timer < 0.0)
@@ -77,7 +77,7 @@ float TRndWeathrIntensityMgr::Tick(const float elapseTime) // FUNCTION: SHH 0x11
 
 
 
-TRndWeatherManager::~TRndWeatherManager() // FUNCTION: SHH 0x1117d750
+TRndWeatherManager::~TRndWeatherManager() // FUNCTION: SHH 0x1117d750 // FUNCTION: SHH360 0x8299af40
 {
 	g_pRndWeatherMgr = 0;
 }
@@ -87,7 +87,7 @@ TRndWeatherManager::~TRndWeatherManager() // FUNCTION: SHH 0x1117d750
 
 
 
-TRndWeatherManager::TRndWeatherManager() // FUNCTION: SHH 0x1117d7f0
+TRndWeatherManager::TRndWeatherManager() // FUNCTION: SHH 0x1117d7f0 // FUNCTION: SHH360 0x8299b2b0
 	: m_enable(false), m_elapsedTime(0.0f), m_intensity(1.0f),
 	  m_vWind(0.0f, 0.0f, 0.0f), m_vWindSmooth(0.0f, 0.0f, 0.0f)
 {
@@ -95,7 +95,7 @@ TRndWeatherManager::TRndWeatherManager() // FUNCTION: SHH 0x1117d7f0
 }
 
 
-bool TRndWeatherManager::Init() // FUNCTION: SHH 0x1117d960
+bool TRndWeatherManager::Init() // FUNCTION: SHH 0x1117d960 // FUNCTION: SHH360 0x8299afa8
 {
 	if (m_enable)
 	{
@@ -114,7 +114,7 @@ bool TRndWeatherManager::Init() // FUNCTION: SHH 0x1117d960
 
 
 
-bool TRndWeatherManager::PreCache() // FUNCTION: SHH 0x1117da00
+bool TRndWeatherManager::PreCache() // FUNCTION: SHH 0x1117da00 // FUNCTION: SHH360 0x8299b080
 {
 	if (m_enable)
 	{
@@ -126,7 +126,7 @@ bool TRndWeatherManager::PreCache() // FUNCTION: SHH 0x1117da00
 
 
 
-bool TRndWeatherManager::ShutDown() // FUNCTION: SHH 0x1117da30
+bool TRndWeatherManager::ShutDown() // FUNCTION: SHH 0x1117da30 // FUNCTION: SHH360 0x8299b0c8
 {
 	m_particleFog.Enable(false);
 	for (unsigned int i = 0; i < 3; ++i)
@@ -143,7 +143,7 @@ bool TRndWeatherManager::ShutDown() // FUNCTION: SHH 0x1117da30
 
 
 
-void TRndWeatherManager::OnMapUnload() // FUNCTION: SHH 0x1117dab0
+void TRndWeatherManager::OnMapUnload() // FUNCTION: SHH 0x1117dab0 // FUNCTION: SHH360 0x8299b140
 {
 	m_RainMgr.OnMapUnload();
 	m_SnowMgr.OnMapUnload();
@@ -154,7 +154,7 @@ void TRndWeatherManager::OnMapUnload() // FUNCTION: SHH 0x1117dab0
 
 
 
-void TRndWeatherManager::OnMapLoad() // FUNCTION: SHH 0x1117db00
+void TRndWeatherManager::OnMapLoad() // FUNCTION: SHH 0x1117db00 // FUNCTION: SHH360 0x8299b1a8
 {
 	m_RainMgr.OnMapLoad();
 	m_SnowMgr.OnMapLoad();
@@ -162,13 +162,13 @@ void TRndWeatherManager::OnMapLoad() // FUNCTION: SHH 0x1117db00
 }
 
 
-bool TRndWeatherManager::AffectedByWeather(const TVector& pos) // FUNCTION: SHH 0x1117db50
+bool TRndWeatherManager::AffectedByWeather(const TVector& pos) // FUNCTION: SHH 0x1117db50 // FUNCTION: SHH360 0x8299b210
 {
 	return true;
 }
 
 
-bool TRndWeatherManager::Tick(const float elapseTime, TRndCamera* camera) // FUNCTION: SHH 0x1117db60
+bool TRndWeatherManager::Tick(const float elapseTime, TRndCamera* camera) // FUNCTION: SHH 0x1117db60 // FUNCTION: SHH360 0x8299b368
 {
 	if (!camera)
 		return false;
@@ -212,7 +212,7 @@ bool TRndWeatherManager::Tick(const float elapseTime, TRndCamera* camera) // FUN
 
 
 
-bool TRndWeatherManager::Render(TRndCamera* camera) // FUNCTION: SHH 0x1117de00
+bool TRndWeatherManager::Render(TRndCamera* camera) // FUNCTION: SHH 0x1117de00 // FUNCTION: SHH360 0x8299b570
 {
 	if (!m_enable)
 		return false;
@@ -233,7 +233,7 @@ bool TRndWeatherManager::Render(TRndCamera* camera) // FUNCTION: SHH 0x1117de00
 
 
 
-void TRndWeatherManager::SetSplashPoint(const TVector& pos, const TVector& nrm) // FUNCTION: SHH 0x1117deb0
+void TRndWeatherManager::SetSplashPoint(const TVector& pos, const TVector& nrm) // FUNCTION: SHH 0x1117deb0 // STUB: SHH360 0x8299b5f8
 {
 	const TVector wind(m_vWind);
 	const float fDot = nrm ^ wind;
@@ -248,7 +248,7 @@ void TRndWeatherManager::SetSplashPoint(const TVector& pos, const TVector& nrm) 
 
 
 
-void TRndWeatherManager::SynchronizeForMultithreading() // FUNCTION: SHH 0x1117df40
+void TRndWeatherManager::SynchronizeForMultithreading() // FUNCTION: SHH 0x1117df40 // STUB: SHH360 0x8299b218
 {
 
 
@@ -259,17 +259,17 @@ void TRndWeatherManager::SynchronizeForMultithreading() // FUNCTION: SHH 0x1117d
 
 
 
-void TRndWeatherManager::SetSnowTextures(TResource<TRndTexture> texture) // FUNCTION: SHH 0x1117df50
+void TRndWeatherManager::SetSnowTextures(TResource<TRndTexture> texture) // FUNCTION: SHH 0x1117df50 // FUNCTION: SHH360 0x8299b238
 {
 	m_SnowMgr.SetSnowTexture(texture);
 }
 
-void TRndWeatherManager::SetRainTextures(TResource<TRndTexture> diffuse, TResource<TRndTexture> normal, TResource<TRndTexture> splash) // FUNCTION: SHH 0x1117df70
+void TRndWeatherManager::SetRainTextures(TResource<TRndTexture> diffuse, TResource<TRndTexture> normal, TResource<TRndTexture> splash) // FUNCTION: SHH 0x1117df70 // FUNCTION: SHH360 0x8299b268
 {
 	m_RainMgr.SetTextures(diffuse, normal, splash);
 }
 
-void TRndWeatherManager::SetFogTexture(const char* textureRootName) // FUNCTION: SHH 0x1117dfa0
+void TRndWeatherManager::SetFogTexture(const char* textureRootName) // FUNCTION: SHH 0x1117dfa0 // FUNCTION: SHH360 0x8299b2a8
 {
 
 }
@@ -289,6 +289,6 @@ void TRndWeatherManager::SetFogTexture(const char* textureRootName) // FUNCTION:
 
 
 
-// FUNCTION: SHH 0x1117e2f0 ??1TRndWthrWind@@QAE@XZ
-// FUNCTION: SHH 0x1117e300 ?OnMapUnload@TRndComponent@@UAEXXZ
-// FUNCTION: SHH 0x1117e310 ?OnMapLoad@TRndComponent@@UAEXXZ
+// FUNCTION: SHH 0x1117e2f0 ??1TRndWthrWind@@QAE@XZ // FUNCTION: SHH360 0x8299ad30
+// FUNCTION: SHH 0x1117e300 ?OnMapUnload@TRndComponent@@UAEXXZ // FUNCTION: SHH360 0x8299ad20
+// FUNCTION: SHH 0x1117e310 ?OnMapLoad@TRndComponent@@UAEXXZ // FUNCTION: SHH360 0x8299ad28

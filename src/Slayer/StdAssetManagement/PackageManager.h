@@ -12,7 +12,7 @@ struct TPackage
 	static void SetEngineMode();
 	struct TAssetReference
 	{
-		bool operator<(const TAssetReference& rhs) const // FUNCTION: SHH 0x10bec550
+		bool operator<(const TAssetReference& rhs) const // FUNCTION: SHH 0x10bec550 // FUNCTION: SHH360 0x82eafbb0
 		{
 			if (m_type != rhs.m_type)
 				return m_type < rhs.m_type;
@@ -52,7 +52,7 @@ struct TPackage
 	bool IsAssetInTree(const char* name, unsigned int type) const;
 	struct TAssetReference_Internal
 	{
-		virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10be7170
+		virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10be7170 // FUNCTION: SHH360 0x82eafd70
 		static const char* XML_GetName() { return "TAssetReference_Internal"; }
 		void XML_Serialize(TXMLPropertyFormatter& formatter);
 		unsigned short m_nameIndex;
@@ -62,7 +62,7 @@ struct TPackage
 	typedef TArray<TPackage*> TPackagePtrList;
 	struct TAssetRefSerializer
 	{
-		virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10be7130
+		virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10be7130 // FUNCTION: SHH360 0x82eb1a18
 		static const char* XML_GetName() { return "TAssetRefSerializer"; }
 		void XML_Serialize(TXMLPropertyFormatter& formatter);
 		TAssetRefSerializer() : m_Type(0) {}

@@ -22,8 +22,8 @@ struct TUIMapScript : public TUISilentHillScript
 {
 	TUIMapScript(TUISilentHillScriptInterface* pMasterScript);
 	virtual ~TUIMapScript();
-	virtual TIDString GetScriptName() { return TIDStringLiteral("MapScript"); } // FUNCTION: SHH 0x10d9d4b0
-	RTTI_DECLARE(TUIMapScript, TUISilentHillScript) // FUNCTION: SHH 0x10d9d4f0 // FUNCTION: SHH 0x10d9d520 // FUNCTION: SHH 0x10d9d5a0 // FUNCTION: SHH 0x10d9d5d0
+	virtual TIDString GetScriptName() { return TIDStringLiteral("MapScript"); } // FUNCTION: SHH 0x10d9d4b0 // FUNCTION: SHH360 0x82accab8
+	RTTI_DECLARE(TUIMapScript, TUISilentHillScript) // FUNCTION: SHH 0x10d9d4f0 // FUNCTION: SHH 0x10d9d520 // FUNCTION: SHH 0x10d9d5a0 // FUNCTION: SHH 0x10d9d5d0 // FUNCTION: SHH360 0x82accb48 // FUNCTION: SHH360 0x82accb80 // FUNCTION: SHH360 0x82accc10 // FUNCTION: SHH360 0x82accb00
 	virtual void Init();
 	virtual bool Call(TIDString);
 	virtual void Tick(float elapsed);

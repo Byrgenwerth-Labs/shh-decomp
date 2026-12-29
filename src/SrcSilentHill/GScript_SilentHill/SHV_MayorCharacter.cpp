@@ -4,9 +4,9 @@
 static scripting::TScriptCharacterDefImpl<char_script_Mayor> tmp_cs_Mayor_("Mayor");
 
 bool char_script_Mayor::m_unDeadStripped;
-// FUNCTION: SHH 0x109243b0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Mayor@@@scripting@@UAEPAUTScriptCharacter@2@XZ
+// FUNCTION: SHH 0x109243b0 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Mayor@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82cac628
 
-SCRIPT_CHARACTER_CLASS_INFO(char_script_Mayor) // FUNCTION: SHH 0x10923c20 // FUNCTION: SHH 0x10923ca0
+SCRIPT_CHARACTER_CLASS_INFO(char_script_Mayor) // FUNCTION: SHH 0x10923c20 // FUNCTION: SHH 0x10923ca0 // FUNCTION: SHH360 0x82cac3c8 // FUNCTION: SHH360 0x82cac790
 
 	m_classInfo->m_reactionTable.Add("r_projectile");
 	m_classInfo->m_bodyTable = "b_HumanFemale";
@@ -41,16 +41,16 @@ SCRIPT_CHARACTER_CLASS_INFO(char_script_Mayor) // FUNCTION: SHH 0x10923c20 // FU
 	FacialAnimation_Setup("mayor_MeshAnim_EyeBalls", "mayor_MeshAnim_EyeBrows", "mayor_MeshAnim_Eyes", "mayor_MeshAnim_Mouth", "Alex_MeshAnim_Head");
 
 }
-void char_script_Mayor::AddStates() // FUNCTION: SHH 0x10923e00
+void char_script_Mayor::AddStates() // FUNCTION: SHH 0x10923e00 // FUNCTION: SHH360 0x82cac158
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Mayor); parent::AddStates();
 }
 
 // PreCache
-void char_script_Mayor::PreCache() // FUNCTION: SHH 0x10923e20
+void char_script_Mayor::PreCache() // FUNCTION: SHH 0x10923e20 // FUNCTION: SHH360 0x82cac160
 { parent::PreCache(); SCRIPT_CHARACTER_CONTEXT(char_script_Mayor); }
 // InitScript
-void char_script_Mayor::InitScript() // FUNCTION: SHH 0x10923e40
+void char_script_Mayor::InitScript() // FUNCTION: SHH 0x10923e40 // STUB: SHH360 0x82cac168
 {
 	parent::InitScript();
 	SCRIPT_CHARACTER_CONTEXT(char_script_Mayor);
@@ -81,34 +81,34 @@ void char_script_Mayor::InitScript() // FUNCTION: SHH 0x10923e40
 
 
 }
-void char_script_Mayor::InitInLevel() // FUNCTION: SHH 0x10923ea0
+void char_script_Mayor::InitInLevel() // FUNCTION: SHH 0x10923ea0 // FUNCTION: SHH360 0x82cac1c0
 { parent::InitInLevel(); SCRIPT_CHARACTER_CONTEXT(char_script_Mayor); }
 // StartFX
-void char_script_Mayor::StartFX() // FUNCTION: SHH 0x10923ec0
+void char_script_Mayor::StartFX() // FUNCTION: SHH 0x10923ec0 // FUNCTION: SHH360 0x82cac1c8
 { parent::StartFX(); SCRIPT_CHARACTER_CONTEXT(char_script_Mayor); }
 // StopFX
-void char_script_Mayor::StopFX() // FUNCTION: SHH 0x10923ee0
+void char_script_Mayor::StopFX() // FUNCTION: SHH 0x10923ee0 // FUNCTION: SHH360 0x82cac1d0
 { parent::StopFX(); SCRIPT_CHARACTER_CONTEXT(char_script_Mayor); }
 // TickScript
-void char_script_Mayor::TickScript(float elapsed) // FUNCTION: SHH 0x10923f00
+void char_script_Mayor::TickScript(float elapsed) // FUNCTION: SHH 0x10923f00 // FUNCTION: SHH360 0x82cac1d8
 { parent::TickScript(elapsed); SCRIPT_CHARACTER_CONTEXT(char_script_Mayor); }
 // IsMoveConditionMet
-bool char_script_Mayor::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x10923f30
+bool char_script_Mayor::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x10923f30 // FUNCTION: SHH360 0x82cac1e0
 { SCRIPT_CHARACTER_CONTEXT(char_script_Mayor); bool pass = true;
 	pass &= parent::IsMoveConditionMet(moveCondition, damage, hitLocation, stun); return pass; }
-void char_script_Mayor::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10923f80
+void char_script_Mayor::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10923f80 // FUNCTION: SHH360 0x82cac208
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Mayor); parent::ExecuteCommonMoves(elapsed);
 }
 
 // CheckActionPreconditions
-bool char_script_Mayor::CheckActionPreconditions(EAIActionType action, TAIBrain& Brain) // FUNCTION: SHH 0x10923fb0
+bool char_script_Mayor::CheckActionPreconditions(EAIActionType action, TAIBrain& Brain) // FUNCTION: SHH 0x10923fb0 // FUNCTION: SHH360 0x82cac210
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Mayor);
 	switch (action) { default: return parent::CheckActionPreconditions(action, Brain); }
 
 }
-void char_script_Mayor::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10923fe0
+void char_script_Mayor::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10923fe0 // FUNCTION: SHH360 0x82cac218
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Mayor);
 	switch (action)
@@ -116,14 +116,14 @@ void char_script_Mayor::HandleAction(EAIActionType action, EAIScriptEvent event,
 	case ACTIONTYPE_INVALID: switch (event) { default: break; } break;
 	default: parent::HandleAction(action, event, timeInAction, elapsedFrame, Brain, interrupted); break;
 	} }
-bool char_script_Mayor::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10924040
+bool char_script_Mayor::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10924040 // FUNCTION: SHH360 0x82cac228
 { SCRIPT_CHARACTER_CONTEXT(char_script_Mayor); return parent::Script_ExecuteScript(ScriptName, __pOptionalData);
 
 }
-void char_script_Mayor::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10924070
+void char_script_Mayor::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10924070 // FUNCTION: SHH360 0x82cac230
 { SCRIPT_CHARACTER_CONTEXT(char_script_Mayor); if (!bHandled)
 	parent::DetermineWoundDamageType(bHandled, attackerCharacterClass, weaponName, hitLocation, damageType, boneIndex, impactPos, impactNormal, powerLevel); }
-void char_script_Mayor::HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x109240c0
+void char_script_Mayor::HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x109240c0 // FUNCTION: SHH360 0x82cac270
 { SCRIPT_CHARACTER_CONTEXT(char_script_Mayor); if (!bHandled)
 	parent::HandleWoundDamageType(bHandled, attackerCharacterClass, weaponName, hitLocation, damageType, boneIndex, impactPos, impactNormal, powerLevel); }
 
@@ -133,7 +133,7 @@ void char_script_Mayor::HandleWoundDamageType(bool& bHandled, EAICharClass& atta
 
 
 // TickStateManager
-void char_script_Mayor::TickStateManager(float elapsed) // FUNCTION: SHH 0x10924110
+void char_script_Mayor::TickStateManager(float elapsed) // FUNCTION: SHH 0x10924110 // STUB: SHH360 0x82cac2b0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Mayor);
 
@@ -150,7 +150,7 @@ void char_script_Mayor::TickStateManager(float elapsed) // FUNCTION: SHH 0x10924
 
 
 // UpdateVariables
-void char_script_Mayor::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10924190
+void char_script_Mayor::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10924190 // FUNCTION: SHH360 0x82cac340
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Mayor);
 	parent::UpdateVariables(elapsed);
@@ -162,7 +162,7 @@ void char_script_Mayor::UpdateVariables(float elapsed) // FUNCTION: SHH 0x109241
 
 
 // ExecuteFirstScriptTick
-void char_script_Mayor::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x109241c0
+void char_script_Mayor::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x109241c0 // FUNCTION: SHH360 0x82cac348
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Mayor);
 	parent::ExecuteFirstScriptTick(elapsed);
@@ -173,7 +173,7 @@ void char_script_Mayor::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0
 
 
 // ExecuteConditionalScripts
-void char_script_Mayor::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x109241f0
+void char_script_Mayor::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x109241f0 // FUNCTION: SHH360 0x82cac350
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Mayor);
 
@@ -207,4 +207,4 @@ void char_script_Mayor::ExecuteConditionalScripts(float elapsed) // FUNCTION: SH
 
 
 // Deleting destructor frame differs around the inlined base destructors.
-// FUNCTION: SHH 0x10924630 ??_Gchar_script_Mayor@@UAEPAXI@Z
+// FUNCTION: SHH 0x10924630 ??_Gchar_script_Mayor@@UAEPAXI@Z // STUB: SHH360 0x82cac6a0

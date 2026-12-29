@@ -11,11 +11,11 @@ struct TIDString;
 struct TVector;
 struct char_script_PyramidHead : public char_script_Nightmare
 {
-	SCRIPT_RTTI_DECLARE(char_script_PyramidHead, char_script_Nightmare) // FUNCTION: SHH 0x10a60fe0 // FUNCTION: SHH 0x10a61010 // FUNCTION: SHH 0x10a61090 // FUNCTION: SHH 0x10a610c0
+	SCRIPT_RTTI_DECLARE(char_script_PyramidHead, char_script_Nightmare) // FUNCTION: SHH 0x10a60fe0 // FUNCTION: SHH 0x10a61010 // FUNCTION: SHH 0x10a61090 // FUNCTION: SHH 0x10a610c0 // FUNCTION: SHH360 0x82d90a50 // FUNCTION: SHH360 0x82d90a88 // FUNCTION: SHH360 0x82d90b18 // FUNCTION: SHH360 0x82d908b0
 	typedef char_script_Nightmare parent;
 	char_script_PyramidHead(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {}
-	virtual const char* GetScriptName() const { return "PyramidHead"; } // FUNCTION: SHH 0x10a610e0
-	virtual void GetHierarchyNames(TArray<char const *>& names) // FUNCTION: SHH 0x10a61100
+	virtual const char* GetScriptName() const { return "PyramidHead"; } // FUNCTION: SHH 0x10a610e0 // FUNCTION: SHH360 0x82d908c0
+	virtual void GetHierarchyNames(TArray<char const *>& names) // FUNCTION: SHH 0x10a61100 // FUNCTION: SHH360 0x82d91b48
 	{
 		
 names.Add("PyramidHead"); names.Add("Nightmare"); names.Add("BaseCharacter"); names.Add("base");
@@ -36,7 +36,7 @@ names.Add("PyramidHead"); names.Add("Nightmare"); names.Add("BaseCharacter"); na
 	virtual void HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel);
 	virtual void AddStates();
 	bool bPyramidHeadJog;
-	virtual void InitLocals() // FUNCTION: SHH 0x10a61180
+	virtual void InitLocals() // FUNCTION: SHH 0x10a61180 // STUB: SHH360 0x82d90b50
 	{
 		parent::InitLocals();
 		sIdle = sq_idx_PH_Idle;

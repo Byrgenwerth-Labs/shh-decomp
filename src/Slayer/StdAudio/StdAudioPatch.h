@@ -86,7 +86,7 @@ public:
 enum { SA_MAX_PATCH_READERS = 16 };
 
 template <class T>
-inline SA_ERROR StdAudioPatchBase<T>::AcquireOutputBuffer(const unsigned int requestedSize, T** outputBuffer, unsigned int& actualSize) // FUNCTION: SHH 0x10c384f0 // MATCH-PENDING: R17, one code-free statement (line 91) at X360 _d lines 506-509 (no code there; owner ruling 2026-12-11)
+inline SA_ERROR StdAudioPatchBase<T>::AcquireOutputBuffer(const unsigned int requestedSize, T** outputBuffer, unsigned int& actualSize) // FUNCTION: SHH 0x10c384f0 // MATCH-PENDING: R17, one code-free statement (line 91) at X360 _d lines 506-509 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x82bbe110
 {
 	m_nReaders++; if (0) {}
 	if (!IsBufferEnabled())
@@ -661,7 +661,7 @@ inline SA_ERROR StdAudioPatchBase<T>::ReleaseInputBuffer()
 
 
 template <class T>
-inline SA_ERROR StdAudioPatchBase<T>::ReleaseOutputBuffer() // FUNCTION: SHH 0x10c386e0
+inline SA_ERROR StdAudioPatchBase<T>::ReleaseOutputBuffer() // FUNCTION: SHH 0x10c386e0 // STUB: SHH360 0x82bbdad8
 {
 	m_nReaders--;
 	if (m_nReaders == UINT_MAX)

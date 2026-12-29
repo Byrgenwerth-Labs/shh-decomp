@@ -44,7 +44,7 @@
 
 
 
-void ScriptUnDeadStrip(bool pass) // FUNCTION: SHH 0x108bdda0 // MATCH-PENDING: R1, AutoGen.h redeclares each sequence struct (SCRIPT_SEQUENCE defines it inside its own .cpp)
+void ScriptUnDeadStrip(bool pass) // FUNCTION: SHH 0x108bdda0 // MATCH-PENDING: R1, AutoGen.h redeclares each sequence struct (SCRIPT_SEQUENCE defines it inside its own .cpp) // STUB: SHH360 0x82c60c48
 {
 	char_script_Adam::m_unDeadStripped = true;
 	char_script_Alex::m_unDeadStripped = true;

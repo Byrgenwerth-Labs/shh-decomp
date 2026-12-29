@@ -8,22 +8,22 @@
 #include "StdMathTrig.h"
 
 
-TCamComUnroller::TCamComUnroller() : m_divisor(1.01f), m_curRoll(0.0f) // FUNCTION: SHH 0x10d32550
+TCamComUnroller::TCamComUnroller() : m_divisor(1.01f), m_curRoll(0.0f) // FUNCTION: SHH 0x10d32550 // FUNCTION: SHH360 0x82a7f030
 {
 }
 
-TCamComUnroller::~TCamComUnroller() // FUNCTION: SHH 0x10d32590
+TCamComUnroller::~TCamComUnroller() // FUNCTION: SHH 0x10d32590 // FUNCTION: SHH360 0x82a7f0c0
 {
 }
 
-void TCamComUnroller::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d325b0
+void TCamComUnroller::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d325b0 // FUNCTION: SHH360 0x82a7f3f8
 {
 	f.XML_Attr("Divisor", m_divisor);
 	TCameraControlComponentBase::XML_Serialize(f);
 }
 
 
-void TCamComUnroller::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10d325e0
+void TCamComUnroller::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10d325e0 // FUNCTION: SHH360 0x82a7f0d0
 {
 	if (modified.m_roll != 0.0f)
 	{
@@ -33,7 +33,7 @@ void TCamComUnroller::ModifyCameraData(TCamData& modified, TControlInput& input,
 	}
 	m_curRoll = modified.m_roll;
 }
-void TCamComUnroller::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10d326a0
+void TCamComUnroller::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10d326a0 // FUNCTION: SHH360 0x82a7f2b0
 {
 	dStrings.Add(TColorString(g_colorCyan, "    << UNROLLER >>"));
 	{
@@ -57,6 +57,6 @@ void TCamComUnroller::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTIO
 
 
 
-// FUNCTION: SHH 0x10d32c50 ??_GTCamComUnroller@@UAEPAXI@Z // Body requires reconstruction. 
+// FUNCTION: SHH 0x10d32c50 ??_GTCamComUnroller@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a7f250
 
 // FUNCTION: SHH 0x10d328c0 static ValidateName

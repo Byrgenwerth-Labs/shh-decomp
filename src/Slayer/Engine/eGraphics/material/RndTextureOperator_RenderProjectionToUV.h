@@ -37,6 +37,6 @@ private:
 	void UploadProjectionAttenuation();
 	unsigned int m_BatchModeColorMask;
 };
-inline TRndTextureOperator* TRndTextureOperator_OverrideModelRenderToTexture::CreateInstance() const { ASSERTMSG(FALSE, "XML Serialisation of TRndTextureProcedure_ProjectedDamage"); return 0; } // FUNCTION: SHH 0x11077820
+inline TRndTextureOperator* TRndTextureOperator_OverrideModelRenderToTexture::CreateInstance() const { ASSERTMSG(FALSE, "XML Serialisation of TRndTextureProcedure_ProjectedDamage"); return 0; } // FUNCTION: SHH 0x11077820 // STUB: SHH360 0x8288e578
 
 #endif

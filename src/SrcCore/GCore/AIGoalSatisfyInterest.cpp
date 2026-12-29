@@ -32,12 +32,12 @@
 
 
 
-TAIGoalSatisfyInterest::TAIGoalSatisfyInterest() : m_nBestHintID(0), m_nCurrentHintID(0) // FUNCTION: SHH 0x10689f00
+TAIGoalSatisfyInterest::TAIGoalSatisfyInterest() : m_nBestHintID(0), m_nCurrentHintID(0) // FUNCTION: SHH 0x10689f00 // FUNCTION: SHH360 0x82634ea8
 {
 
 }
 
-TAIGoalSatisfyInterest::~TAIGoalSatisfyInterest() // FUNCTION: SHH 0x10689f40
+TAIGoalSatisfyInterest::~TAIGoalSatisfyInterest() // FUNCTION: SHH 0x10689f40 // FUNCTION: SHH360 0x82634ef0
 {
 
 }
@@ -50,7 +50,7 @@ TAIGoalSatisfyInterest::~TAIGoalSatisfyInterest() // FUNCTION: SHH 0x10689f40
 
 
 
-void TAIGoalSatisfyInterest::CalculateGoalRelevance() // FUNCTION: SHH 0x10689f60
+void TAIGoalSatisfyInterest::CalculateGoalRelevance() // FUNCTION: SHH 0x10689f60 // STUB: SHH360 0x82635130
 {
 
 	if (m_pAI->GetBrain()->Get_CurrentGoal() == this && m_nBestHintID != -1 && m_nBestHintID != m_pAI->GetWorldState()->GetWSProp(WSK_AtNode)->m_hWSValue)
@@ -80,7 +80,7 @@ void TAIGoalSatisfyInterest::CalculateGoalRelevance() // FUNCTION: SHH 0x10689f6
 
 
 
-void TAIGoalSatisfyInterest::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x1068a050
+void TAIGoalSatisfyInterest::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x1068a050 // FUNCTION: SHH360 0x82634f00
 {
 	TAI* pAI = m_pAI;
 	unsigned int subjectID = TAITools::GetAIObjectID(pAI);
@@ -94,7 +94,7 @@ void TAIGoalSatisfyInterest::SetWSSatisfaction(TAIWorldState& worldState) // FUN
 
 
 
-bool TAIGoalSatisfyInterest::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x1068a090
+bool TAIGoalSatisfyInterest::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x1068a090 // STUB: SHH360 0x82634f58
 {
 	TAIWorldStateProperty* pProp = worldState.GetWSProp(WSK_UsingNode, TAITools::GetAIObjectID(m_pAI));
 	if (pProp && pProp->m_nWSValue && pProp->m_nWSValue == m_nCurrentHintID)
@@ -107,7 +107,7 @@ bool TAIGoalSatisfyInterest::IsWSSatisfied(TAIWorldState& worldState) // FUNCTIO
 
 }
 
-bool TAIGoalSatisfyInterest::FindBestHint() // FUNCTION: SHH 0x1068a0e0
+bool TAIGoalSatisfyInterest::FindBestHint() // FUNCTION: SHH 0x1068a0e0 // FUNCTION: SHH360 0x82634fd0
 {
 
 
@@ -135,14 +135,14 @@ bool TAIGoalSatisfyInterest::FindBestHint() // FUNCTION: SHH 0x1068a0e0
 	return true;
 }
 
-void TAIGoalSatisfyInterest::ActivateGoal() // FUNCTION: SHH 0x1068a170
+void TAIGoalSatisfyInterest::ActivateGoal() // FUNCTION: SHH 0x1068a170 // FUNCTION: SHH360 0x82635060
 {
 	Parent::ActivateGoal();
 	m_nCurrentHintID = m_nBestHintID;
 
 }
 
-void TAIGoalSatisfyInterest::DeactivateGoal() // FUNCTION: SHH 0x1068a190
+void TAIGoalSatisfyInterest::DeactivateGoal() // FUNCTION: SHH 0x1068a190 // FUNCTION: SHH360 0x82635098
 {
 	Parent::DeactivateGoal();
 	m_nCurrentHintID = 0;
@@ -151,4 +151,4 @@ void TAIGoalSatisfyInterest::DeactivateGoal() // FUNCTION: SHH 0x1068a190
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1068a260 ??_ETAIGoalSatisfyInterest@@UAEPAXI@Z
+// FUNCTION: SHH 0x1068a260 ??_ETAIGoalSatisfyInterest@@UAEPAXI@Z // FUNCTION: SHH360 0x826350d0

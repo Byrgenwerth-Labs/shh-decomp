@@ -34,12 +34,12 @@ TResource<TRndMaterial> TRndPlaybackInterface::m_pFullscreenMovieMaterialResourc
 
 
 
-TRndMovieFile::TRndMovieFile() // FUNCTION: SHH 0x1117a280
+TRndMovieFile::TRndMovieFile() // FUNCTION: SHH 0x1117a280 // FUNCTION: SHH360 0x82997e90
 {
 	m_pMovieFileData = 0;
 	m_movieFileSize = 0;
 }
-TRndMovieFile::~TRndMovieFile() // FUNCTION: SHH 0x1117a2b0
+TRndMovieFile::~TRndMovieFile() // FUNCTION: SHH 0x1117a2b0 // FUNCTION: SHH360 0x82997ea0
 {
 	if (m_pMovieFileData)
 	{
@@ -47,14 +47,14 @@ TRndMovieFile::~TRndMovieFile() // FUNCTION: SHH 0x1117a2b0
 		Mem_Free(pMovieFileData);
 	}
 }
-void TRndMovieFile::LoadFromArchive(TArchiveReadFile& archive, int archiveLength) // FUNCTION: SHH 0x1117a2e0
+void TRndMovieFile::LoadFromArchive(TArchiveReadFile& archive, int archiveLength) // FUNCTION: SHH 0x1117a2e0 // FUNCTION: SHH360 0x82997eb8
 {
 	m_movieFileSize = archiveLength;
 	void* pMovieFileData = operator new(m_movieFileSize);
 	m_pMovieFileData = pMovieFileData;
 	archive.Serialize(m_pMovieFileData, m_movieFileSize);
 }
-void* TRndMovieFile::Resource_Load(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x1117a340
+void* TRndMovieFile::Resource_Load(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x1117a340 // FUNCTION: SHH360 0x829987e0
 {
 	TMemoryGroup group;
 	bool bHeapPushed = false; // R36: Retail sets this flag for FX/UI resources and never reads it.
@@ -66,14 +66,14 @@ void* TRndMovieFile::Resource_Load(TArchive& archive, int archiveLength, const T
 	if (bPushNewGroup) Mem_PopCategory("Movies");
 	return movieFile;
 }
-void TRndMovieFile::Resource_Unload(void* pData) // FUNCTION: SHH 0x1117a3e0
+void TRndMovieFile::Resource_Unload(void* pData) // FUNCTION: SHH 0x1117a3e0 // FUNCTION: SHH360 0x829988e0
 {
 	if (pData)
 	{
 		delete static_cast<TRndMovieFile*>(pData);
 	}
 }
-void TRndPlaybackInterface::CreateMoviePlaybackQuadAndMaterial() // FUNCTION: SHH 0x1117a430
+void TRndPlaybackInterface::CreateMoviePlaybackQuadAndMaterial() // FUNCTION: SHH 0x1117a430 // STUB: SHH360 0x82998f08
 {
 	if (!m_pFullscreenMovieMaterial)
 	{
@@ -130,7 +130,7 @@ void TRndPlaybackInterface::CreateMoviePlaybackQuadAndMaterial() // FUNCTION: SH
 
 
 
-void TRndPlaybackInterface::DeleteMoviePlaybackQuadAndMaterial() // FUNCTION: SHH 0x1117a7a0
+void TRndPlaybackInterface::DeleteMoviePlaybackQuadAndMaterial() // FUNCTION: SHH 0x1117a7a0 // FUNCTION: SHH360 0x82999e30
 {
 	if (m_pFullscreenMovieMaterial)
 	{
@@ -150,7 +150,7 @@ void TRndPlaybackInterface::DeleteMoviePlaybackQuadAndMaterial() // FUNCTION: SH
 
 
 
-TRndPlaybackInterface::TRndPlaybackInterface() // FUNCTION: SHH 0x1117a830
+TRndPlaybackInterface::TRndPlaybackInterface() // FUNCTION: SHH 0x1117a830 // FUNCTION: SHH360 0x82997f88
 {
 	m_bIsFullScreen = false;
 	m_bPlayBehindUI = false;
@@ -162,13 +162,13 @@ TRndPlaybackInterface::TRndPlaybackInterface() // FUNCTION: SHH 0x1117a830
 	m_alpha = 1.0f;
 	m_enableAlphaBlend = false;
 }
-TRndPlaybackInterface::~TRndPlaybackInterface() // FUNCTION: SHH 0x1117a900
+TRndPlaybackInterface::~TRndPlaybackInterface() // FUNCTION: SHH 0x1117a900 // FUNCTION: SHH360 0x82998010
 {
 }
 
 
 
-void TRndPlaybackInterface::Init() // FUNCTION: SHH 0x1117a920
+void TRndPlaybackInterface::Init() // FUNCTION: SHH 0x1117a920 // FUNCTION: SHH360 0x829996d8
 {
 	m_pDataHash = new THash<TRndPlaybackInterface*>;
 	m_pDataHash->SetDivisor(1001);
@@ -182,7 +182,7 @@ void TRndPlaybackInterface::Init() // FUNCTION: SHH 0x1117a920
 
 
 
-void TRndPlaybackInterface::Shutdown() // FUNCTION: SHH 0x1117aa60
+void TRndPlaybackInterface::Shutdown() // FUNCTION: SHH 0x1117aa60 // FUNCTION: SHH360 0x8299a0f0
 {
 	if (m_pDataHash)
 	{
@@ -224,21 +224,21 @@ static inline unsigned int GetHashKey(const TRndPlaybackInterface* pPlayerInterf
 
 
 
-TRndPlaybackInterface* TRndPlaybackInterface::GetFullscreenPlaybackInterface() // FUNCTION: SHH 0x1117ac90
+TRndPlaybackInterface* TRndPlaybackInterface::GetFullscreenPlaybackInterface() // FUNCTION: SHH 0x1117ac90 // FUNCTION: SHH360 0x82998028
 {
 	return m_pFullscreenMovieInterface;
 }
 
 
 
-TRndImmGeometry* TRndPlaybackInterface::GetFullscreenQuadGeometry() // FUNCTION: SHH 0x1117aca0
+TRndImmGeometry* TRndPlaybackInterface::GetFullscreenQuadGeometry() // FUNCTION: SHH 0x1117aca0 // FUNCTION: SHH360 0x82998038
 {
 	return m_pFullscreenMovieQuad;
 }
 
 
 
-TRndMoviePlayer* TRndPlaybackInterface::CreateMovieInterfacePrivate(bool bLoadFullScreenMovie, bool bPlayBehindUI) // FUNCTION: SHH 0x1117acb0
+TRndMoviePlayer* TRndPlaybackInterface::CreateMovieInterfacePrivate(bool bLoadFullScreenMovie, bool bPlayBehindUI) // FUNCTION: SHH 0x1117acb0 // FUNCTION: SHH360 0x82998970
 {
 	TRndMoviePlayer* pMoviePlayer = new TRndMoviePlayer;
 	if (bLoadFullScreenMovie)
@@ -267,7 +267,7 @@ TRndMoviePlayer* TRndPlaybackInterface::CreateMovieInterfacePrivate(bool bLoadFu
 
 
 
-void TRndPlaybackInterface::PrepareMemoryFileMovie(void* pMemoryFile, unsigned int fileSize) // FUNCTION: SHH 0x1117ae00
+void TRndPlaybackInterface::PrepareMemoryFileMovie(void* pMemoryFile, unsigned int fileSize) // FUNCTION: SHH 0x1117ae00 // STUB: SHH360 0x82998048
 {
 	ASSERT(pMemoryFile != NULL);
 	ASSERT(( fileSize % 4 ) == 0);
@@ -285,7 +285,7 @@ void TRndPlaybackInterface::PrepareMemoryFileMovie(void* pMemoryFile, unsigned i
 
 
 
-TRndPlaybackInterface* TRndPlaybackInterface::LoadMovie(const char* pMovieFilename, bool bLoadFullScreenMovie, bool bPlayBehindUI) // FUNCTION: SHH 0x1117ae70
+TRndPlaybackInterface* TRndPlaybackInterface::LoadMovie(const char* pMovieFilename, bool bLoadFullScreenMovie, bool bPlayBehindUI) // FUNCTION: SHH 0x1117ae70 // FUNCTION: SHH360 0x82998a50
 {
 	TRndMoviePlayer* pMoviePlayer = CreateMovieInterfacePrivate(bLoadFullScreenMovie, bPlayBehindUI);
 	pMoviePlayer->SetFilenameToOpen(pMovieFilename);
@@ -301,7 +301,7 @@ TRndPlaybackInterface* TRndPlaybackInterface::LoadMovie(const char* pMovieFilena
 
 
 
-TRndPlaybackInterface* TRndPlaybackInterface::LoadMovieFromMemoryFile(const void* pMemoryFile, bool bLoadFullScreenMovie, bool bPlayBehindUI) // FUNCTION: SHH 0x1117aeb0
+TRndPlaybackInterface* TRndPlaybackInterface::LoadMovieFromMemoryFile(const void* pMemoryFile, bool bLoadFullScreenMovie, bool bPlayBehindUI) // FUNCTION: SHH 0x1117aeb0 // FUNCTION: SHH360 0x82998aa8
 {
 	TRndMoviePlayer* pMoviePlayer = CreateMovieInterfacePrivate(bLoadFullScreenMovie, bPlayBehindUI);
 	pMoviePlayer->SetMemoryFileToOpen(pMemoryFile);
@@ -317,7 +317,7 @@ TRndPlaybackInterface* TRndPlaybackInterface::LoadMovieFromMemoryFile(const void
 
 
 
-void TRndPlaybackInterface::Free(TRndPlaybackInterface* pPlaybackInterfaceToFree) // FUNCTION: SHH 0x1117aef0
+void TRndPlaybackInterface::Free(TRndPlaybackInterface* pPlaybackInterfaceToFree) // FUNCTION: SHH 0x1117aef0 // FUNCTION: SHH360 0x8299a458
 {
 	unsigned int hashKey = GetHashKey(pPlaybackInterfaceToFree);
 
@@ -329,7 +329,7 @@ void TRndPlaybackInterface::Free(TRndPlaybackInterface* pPlaybackInterfaceToFree
 
 
 
-void TRndPlaybackInterface::FreePrivate(TRndPlaybackInterface* pPlaybackInterfaceToFree) // FUNCTION: SHH 0x1117af70
+void TRndPlaybackInterface::FreePrivate(TRndPlaybackInterface* pPlaybackInterfaceToFree) // FUNCTION: SHH 0x1117af70 // FUNCTION: SHH360 0x82999840
 {
 
 	unsigned int hashKey = GetHashKey(pPlaybackInterfaceToFree);
@@ -350,7 +350,7 @@ void TRndPlaybackInterface::FreePrivate(TRndPlaybackInterface* pPlaybackInterfac
 }
 
 
-void TRndPlaybackInterface::OnMapUnload() // FUNCTION: SHH 0x1117aff0
+void TRndPlaybackInterface::OnMapUnload() // FUNCTION: SHH 0x1117aff0 // FUNCTION: SHH360 0x8299a558
 {
 	DeleteDeferredData();
 
@@ -374,7 +374,7 @@ void TRndPlaybackInterface::OnMapUnload() // FUNCTION: SHH 0x1117aff0
 }
 
 
-void TRndPlaybackInterface::AddDeferredData() // FUNCTION: SHH 0x1117b0d0
+void TRndPlaybackInterface::AddDeferredData() // FUNCTION: SHH 0x1117b0d0 // FUNCTION: SHH360 0x829998c0
 {
 	for (TSList<TRndPlaybackInterface*>::iterator it = m_pDataToBeAdded->begin(); it != m_pDataToBeAdded->end(); ++it)
 	{
@@ -395,7 +395,7 @@ void TRndPlaybackInterface::AddDeferredData() // FUNCTION: SHH 0x1117b0d0
 
 
 
-void TRndPlaybackInterface::DeleteDeferredData() // FUNCTION: SHH 0x1117b160
+void TRndPlaybackInterface::DeleteDeferredData() // FUNCTION: SHH 0x1117b160 // FUNCTION: SHH360 0x82999928
 {
 	for (TSList<TRndPlaybackInterface*>::iterator it = m_pDataToBeDeleted->begin(); it != m_pDataToBeAdded->end(); ++it)
 	{
@@ -413,7 +413,7 @@ void TRndPlaybackInterface::DeleteDeferredData() // FUNCTION: SHH 0x1117b160
 
 
 
-void TRndPlaybackInterface::SetEnabledPlaybackForAllMovies(bool enable) // FUNCTION: SHH 0x1117b1e0
+void TRndPlaybackInterface::SetEnabledPlaybackForAllMovies(bool enable) // FUNCTION: SHH 0x1117b1e0 // FUNCTION: SHH360 0x829980f0
 {
 	if (enable)
 	{
@@ -429,7 +429,7 @@ void TRndPlaybackInterface::SetEnabledPlaybackForAllMovies(bool enable) // FUNCT
 
 
 
-void TRndPlaybackInterface::SynchronizeForMultithreading() // FUNCTION: SHH 0x1117b230
+void TRndPlaybackInterface::SynchronizeForMultithreading() // FUNCTION: SHH 0x1117b230 // FUNCTION: SHH360 0x829999c0
 {
 	AddDeferredData();
 	DeleteDeferredData();
@@ -457,41 +457,41 @@ void TRndPlaybackInterface::SynchronizeForMultithreading() // FUNCTION: SHH 0x11
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1117b700 ??_ETRndPlaybackInterface@@MAEPAXI@Z
-// FUNCTION: SHH 0x1117b740 ??_G?$THash@PAUTRndPlaybackInterface@@@@QAEPAXI@Z
-// FUNCTION: SHH 0x1117c370 ??_G?$TArray@PAUTRndPlaybackInterface@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x1117b700 ??_ETRndPlaybackInterface@@MAEPAXI@Z // FUNCTION: SHH360 0x82998928
+// FUNCTION: SHH 0x1117b740 ??_G?$THash@PAUTRndPlaybackInterface@@@@QAEPAXI@Z // FUNCTION: SHH360 0x82999ec8
+// FUNCTION: SHH 0x1117c370 ??_G?$TArray@PAUTRndPlaybackInterface@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82999c38
 
-void TRndPlaybackInterface::RenderIntoBackBuffer() // FUNCTION: SHH 0x1117b6f0
+void TRndPlaybackInterface::RenderIntoBackBuffer() // FUNCTION: SHH 0x1117b6f0 // FUNCTION: SHH360 0x82998008
 {
 }
 
 
 // Out-of-line instances owned by this object.
-// FUNCTION: SHH 0x1117b7b0 ??Eiterator@?$THash@PAUTRndPlaybackInterface@@@@QAEAAU01@XZ
-// FUNCTION: SHH 0x1117b880 ??Eiterator@?$THash@PAUTRndPlaybackInterface@@@@QAE?AU01@H@Z
-// FUNCTION: SHH 0x1117b8f0 ??$pool_new@UTRndMovieFile@@@@YAPAUTRndMovieFile@@XZ
-// FUNCTION: SHH 0x1117b990 ?SetDivisor@?$THash@PAUTRndPlaybackInterface@@@@QAEXI@Z
-// FUNCTION: SHH 0x1117bb70 ?Insert@?$THash@PAUTRndPlaybackInterface@@@@QAE_NIPAUTRndPlaybackInterface@@@Z
-// FUNCTION: SHH 0x1117bc00 ?Contains@?$THash@PAUTRndPlaybackInterface@@@@QAE_NI@Z
-// FUNCTION: SHH 0x1117bc80 ??0iterator@?$THash@PAUTRndPlaybackInterface@@@@QAE@PBU1@@Z
-// FUNCTION: SHH 0x1117bcd0 ?Find@?$THash@PAUTRndPlaybackInterface@@@@QAEPAUTRndPlaybackInterface@@I@Z
-// FUNCTION: SHH 0x1117bd60 ?Remove@?$THash@PAUTRndPlaybackInterface@@@@QAE_NI@Z
-// FUNCTION: SHH 0x1117be20 ?Clear@?$THash@PAUTRndPlaybackInterface@@@@QAEXXZ
-// FUNCTION: SHH 0x1117bec0 ?Accumulate@?$THash@PAUTRndPlaybackInterface@@@@QBEHAAU?$TArray@PAUTRndPlaybackInterface@@@@@Z
-// FUNCTION: SHH 0x1117bf50 ?Clear@?$TSList@PAUTRndPlaybackInterface@@@@QAEXXZ
-// FUNCTION: SHH 0x1117bfc0 ?PushBack@?$TSList@PAUTRndPlaybackInterface@@@@QAEXABQAUTRndPlaybackInterface@@@Z
-// FUNCTION: SHH 0x1117c050 ??0?$TArray@PAUTRndPlaybackInterface@@@@QAE@XZ
-// FUNCTION: SHH 0x1117c0d0 ??1?$TArray@PAUTRndPlaybackInterface@@@@UAE@XZ
-// FUNCTION: SHH 0x1117c1c0 ?Reset@?$TArray@PAUTRndPlaybackInterface@@@@QAEXXZ
-// FUNCTION: SHH 0x1117c270 ?OnHeapSwitch@?$TArray@PAUTRndPlaybackInterface@@@@UAEXXZ
-// FUNCTION: SHH 0x1117c2b0 ?OnHeapReset@?$TArray@PAUTRndPlaybackInterface@@@@UAEXXZ
-// FUNCTION: SHH 0x1117c3b0 ?FindItem@?$THash@PAUTRndPlaybackInterface@@@@QBE?AUiterator@1@I@Z
-// FUNCTION: SHH 0x1117c470 ?AllocNode@?$THash@PAUTRndPlaybackInterface@@@@IAEPAUTHashNode@1@XZ
-// FUNCTION: SHH 0x1117c4f0 ?FreeNode@?$THash@PAUTRndPlaybackInterface@@@@IAEXPAUTHashNode@1@@Z
-// FUNCTION: SHH 0x1117c580 ?At@?$TArray@PAUTRndPlaybackInterface@@@@QAEAAPAUTRndPlaybackInterface@@H@Z
-// FUNCTION: SHH 0x1117c670 ?Add@?$TArray@PAUTRndPlaybackInterface@@@@QAEHABQAUTRndPlaybackInterface@@@Z
-// FUNCTION: SHH 0x1117c7d0 ?Expand@?$TArray@PAUTRndPlaybackInterface@@@@AAEXH@Z
-// FUNCTION: SHH 0x1117c870 ?MoveToNewBuffer@?$TArray@PAUTRndPlaybackInterface@@@@AAEXXZ
-// FUNCTION: SHH 0x1117c920 ?SetAllocLength@?$TArray@PAUTRndPlaybackInterface@@@@QAEXH@Z
-// FUNCTION: SHH 0x1117cad0 ?Allocate@?$TArray@PAUTRndPlaybackInterface@@@@CAPAPAUTRndPlaybackInterface@@H@Z
-// FUNCTION: SHH 0x1117cb20 ?Erase@?$TArray@PAUTRndPlaybackInterface@@@@QAEXPAPAUTRndPlaybackInterface@@0@Z
+// FUNCTION: SHH 0x1117b7b0 ??Eiterator@?$THash@PAUTRndPlaybackInterface@@@@QAEAAU01@XZ // FUNCTION: SHH360 0x82998150
+// FUNCTION: SHH 0x1117b880 ??Eiterator@?$THash@PAUTRndPlaybackInterface@@@@QAE?AU01@H@Z // FUNCTION: SHH360 0x82998b38
+// FUNCTION: SHH 0x1117b8f0 ??$pool_new@UTRndMovieFile@@@@YAPAUTRndMovieFile@@XZ // FUNCTION: SHH360 0x82998278
+// FUNCTION: SHH 0x1117b990 ?SetDivisor@?$THash@PAUTRndPlaybackInterface@@@@QAEXI@Z // STUB: SHH360 0x82998308
+// FUNCTION: SHH 0x1117bb70 ?Insert@?$THash@PAUTRndPlaybackInterface@@@@QAE_NIPAUTRndPlaybackInterface@@@Z // FUNCTION: SHH360 0x82998b88
+// FUNCTION: SHH 0x1117bc00 ?Contains@?$THash@PAUTRndPlaybackInterface@@@@QAE_NI@Z // FUNCTION: SHH360 0x8299a268
+// FUNCTION: SHH 0x1117bc80 ??0iterator@?$THash@PAUTRndPlaybackInterface@@@@QAE@PBU1@@Z // FUNCTION: SHH360 0x82999a68
+// FUNCTION: SHH 0x1117bcd0 ?Find@?$THash@PAUTRndPlaybackInterface@@@@QAEPAUTRndPlaybackInterface@@I@Z // FUNCTION: SHH360 0x8299a2e8
+// FUNCTION: SHH 0x1117bd60 ?Remove@?$THash@PAUTRndPlaybackInterface@@@@QAE_NI@Z // FUNCTION: SHH360 0x82998c38
+// FUNCTION: SHH 0x1117be20 ?Clear@?$THash@PAUTRndPlaybackInterface@@@@QAEXXZ // FUNCTION: SHH360 0x82998cf8
+// FUNCTION: SHH 0x1117bec0 ?Accumulate@?$THash@PAUTRndPlaybackInterface@@@@QBEHAAU?$TArray@PAUTRndPlaybackInterface@@@@@Z // FUNCTION: SHH360 0x8299a4e0
+// FUNCTION: SHH 0x1117bf50 ?Clear@?$TSList@PAUTRndPlaybackInterface@@@@QAEXXZ // FUNCTION: SHH360 0x82998440
+// FUNCTION: SHH 0x1117bfc0 ?PushBack@?$TSList@PAUTRndPlaybackInterface@@@@QAEXABQAUTRndPlaybackInterface@@@Z // FUNCTION: SHH360 0x829984a8
+// FUNCTION: SHH 0x1117c050 ??0?$TArray@PAUTRndPlaybackInterface@@@@QAE@XZ // FUNCTION: SHH360 0x82998520
+// FUNCTION: SHH 0x1117c0d0 ??1?$TArray@PAUTRndPlaybackInterface@@@@UAE@XZ // FUNCTION: SHH360 0x82999af0
+// FUNCTION: SHH 0x1117c1c0 ?Reset@?$TArray@PAUTRndPlaybackInterface@@@@QAEXXZ // FUNCTION: SHH360 0x82999b68
+// FUNCTION: SHH 0x1117c270 ?OnHeapSwitch@?$TArray@PAUTRndPlaybackInterface@@@@UAEXXZ // FUNCTION: SHH360 0x82998578
+// FUNCTION: SHH 0x1117c2b0 ?OnHeapReset@?$TArray@PAUTRndPlaybackInterface@@@@UAEXXZ // FUNCTION: SHH360 0x82999bd0
+// FUNCTION: SHH 0x1117c3b0 ?FindItem@?$THash@PAUTRndPlaybackInterface@@@@QBE?AUiterator@1@I@Z // FUNCTION: SHH360 0x82999fc0
+// FUNCTION: SHH 0x1117c470 ?AllocNode@?$THash@PAUTRndPlaybackInterface@@@@IAEPAUTHashNode@1@XZ // FUNCTION: SHH360 0x829985d0
+// FUNCTION: SHH 0x1117c4f0 ?FreeNode@?$THash@PAUTRndPlaybackInterface@@@@IAEXPAUTHashNode@1@@Z // FUNCTION: SHH360 0x82998618
+// FUNCTION: SHH 0x1117c580 ?At@?$TArray@PAUTRndPlaybackInterface@@@@QAEAAPAUTRndPlaybackInterface@@H@Z // FUNCTION: SHH360 0x829986c0
+// FUNCTION: SHH 0x1117c670 ?Add@?$TArray@PAUTRndPlaybackInterface@@@@QAEHABQAUTRndPlaybackInterface@@@Z // FUNCTION: SHH360 0x8299a378
+// FUNCTION: SHH 0x1117c7d0 ?Expand@?$TArray@PAUTRndPlaybackInterface@@@@AAEXH@Z // STUB: SHH360 0x8299a048
+// FUNCTION: SHH 0x1117c870 ?MoveToNewBuffer@?$TArray@PAUTRndPlaybackInterface@@@@AAEXXZ // FUNCTION: SHH360 0x82999c88
+// FUNCTION: SHH 0x1117c920 ?SetAllocLength@?$TArray@PAUTRndPlaybackInterface@@@@QAEXH@Z // FUNCTION: SHH360 0x82999d18
+// FUNCTION: SHH 0x1117cad0 ?Allocate@?$TArray@PAUTRndPlaybackInterface@@@@CAPAPAUTRndPlaybackInterface@@H@Z // FUNCTION: SHH360 0x82998770
+// FUNCTION: SHH 0x1117cb20 ?Erase@?$TArray@PAUTRndPlaybackInterface@@@@QAEXPAPAUTRndPlaybackInterface@@0@Z // FUNCTION: SHH360 0x82998e40

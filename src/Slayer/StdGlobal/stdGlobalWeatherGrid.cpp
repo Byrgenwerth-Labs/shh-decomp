@@ -31,7 +31,7 @@ inline WVectorList::WVectorList(TVector& p) { m_p = p; m_next = 0; m_end = 0; }
 
 
 
-bool WVectorList::Equal(TVector& p1, TVector& p2) // FUNCTION: SHH 0x10f3f530
+bool WVectorList::Equal(TVector& p1, TVector& p2) // FUNCTION: SHH 0x10f3f530 // FUNCTION: SHH360 0x82a325f0
 {
 	float tolerance = 0.3f;
 	float delta = p1.x - p2.x;
@@ -56,7 +56,7 @@ bool WVectorList::Equal(TVector& p1, TVector& p2) // FUNCTION: SHH 0x10f3f530
 
 }
 
-inline void WVectorList::RemoveSamePositionFromList(unsigned int* nVectors) // FUNCTION: SHH 0x10f3f3d0
+inline void WVectorList::RemoveSamePositionFromList(unsigned int* nVectors) // FUNCTION: SHH 0x10f3f3d0 // FUNCTION: SHH360 0x82a32678
 {
 	WVectorList* tail = m_next;
 	WVectorList* previous = this;
@@ -148,7 +148,7 @@ struct TWeatherGridCeilingSurfaceList
 
 
 
-TWeatherGridExclusionSurfaceList::TWeatherGridExclusionSurfaceList(TVector* list, unsigned int nPoints) // FUNCTION: SHH 0x10f3fa90
+TWeatherGridExclusionSurfaceList::TWeatherGridExclusionSurfaceList(TVector* list, unsigned int nPoints) // FUNCTION: SHH 0x10f3fa90 // FUNCTION: SHH360 0x82a33888
 {
 	m_surface.Construct(list, nPoints);
 	m_next = 0;
@@ -187,7 +187,7 @@ static bool gFirst = true;
 
 
 
-bool TWeatherGridExclusionSurface::Construct(TVector* pList, unsigned int nPoints) // FUNCTION: SHH 0x10f3ae00
+bool TWeatherGridExclusionSurface::Construct(TVector* pList, unsigned int nPoints) // FUNCTION: SHH 0x10f3ae00 // STUB: SHH360 0x82a32990
 {
 	if (!nPoints)
 		return false;
@@ -237,7 +237,7 @@ bool TWeatherGridExclusionSurface::Construct(TVector* pList, unsigned int nPoint
 }
 
 
-void TWeatherGridTreeNodes::ProcessFromRawList() // FUNCTION: SHH 0x10f3b200
+void TWeatherGridTreeNodes::ProcessFromRawList() // FUNCTION: SHH 0x10f3b200 // FUNCTION: SHH360 0x82a32e08
 {
 	WVectorList* pointList = reinterpret_cast<WVectorList*>(m_points);
 	TWeatherGridCeilingSurfaceList* ceilList = reinterpret_cast<TWeatherGridCeilingSurfaceList*>(m_Ceilings);
@@ -364,7 +364,7 @@ void TWeatherGridTreeNodes::ProcessFromRawList() // FUNCTION: SHH 0x10f3b200
 
 
 
-bool TWeatherGrid::ProcessAll() // FUNCTION: SHH 0x10f3b9f0
+bool TWeatherGrid::ProcessAll() // FUNCTION: SHH 0x10f3b9f0 // FUNCTION: SHH360 0x82a33338
 {
 	if (!gTotalPoints)
 		return false;
@@ -530,7 +530,7 @@ bool TWeatherGrid::ProcessAll() // FUNCTION: SHH 0x10f3b9f0
 
 
 
-void TWeatherGrid::AddSurface(TVector* vertexList, unsigned int numVerts, unsigned int surfaceType) // FUNCTION: SHH 0x10f3c220
+void TWeatherGrid::AddSurface(TVector* vertexList, unsigned int numVerts, unsigned int surfaceType) // FUNCTION: SHH 0x10f3c220 // FUNCTION: SHH360 0x82a33e88
 {
 	if (!vertexList)
 		return;
@@ -635,7 +635,7 @@ void TWeatherGrid::AddSurface(TVector* vertexList, unsigned int numVerts, unsign
 
 
 
-void* TWeatherGrid::TessilateTri(void* vList, unsigned int* nVectors) // FUNCTION: SHH 0x10f3c9e0
+void* TWeatherGrid::TessilateTri(void* vList, unsigned int* nVectors) // FUNCTION: SHH 0x10f3c9e0 // STUB: SHH360 0x82a338e8
 {
 	WVectorList* list = reinterpret_cast<WVectorList*>(vList);
 	TVector t1; t1 = list->m_p;
@@ -774,7 +774,7 @@ void* TWeatherGrid::TessilateTri(void* vList, unsigned int* nVectors) // FUNCTIO
 
 
 
-bool TWeatherGridCeilingSurface::Construct(TVector* pList, unsigned int nPoints) // FUNCTION: SHH 0x10f3f6a0
+bool TWeatherGridCeilingSurface::Construct(TVector* pList, unsigned int nPoints) // FUNCTION: SHH 0x10f3f6a0 // STUB: SHH360 0x82a31a10
 {
 	if (!pList || nPoints < 3)
 		return false;

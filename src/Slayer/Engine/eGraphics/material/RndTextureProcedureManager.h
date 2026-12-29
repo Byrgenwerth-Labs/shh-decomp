@@ -75,7 +75,7 @@ private:
 
 
 
-inline TRndTextureProcedureManager& TRndTextureProcedureManager::GetInstance() // FUNCTION: SHH 0x11071bb0
+inline TRndTextureProcedureManager& TRndTextureProcedureManager::GetInstance() // FUNCTION: SHH 0x11071bb0 // STUB: SHH360 0x82885cb8
 {
 	ASSERTMSG(s_Instance.m_bInitialized, "Accessing TRndTextureProcedureManager without it being initialised. Horrible things will happen now.");
 	return s_Instance;

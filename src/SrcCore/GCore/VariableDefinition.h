@@ -83,7 +83,7 @@ extern const char* s_varTypeNames[];
 
 
 
-inline void TXMLVariableList::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1025ab70
+inline void TXMLVariableList::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1025ab70 // FUNCTION: SHH360 0x82350768
 {
 	f.XML_ElementList("Variable", m_dVariables, INT_MAX);
 }

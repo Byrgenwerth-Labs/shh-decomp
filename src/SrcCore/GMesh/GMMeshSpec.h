@@ -14,8 +14,8 @@ struct TGMMeshSpec {
 	bool m_useMapDir; /* +0x050 */
 	unsigned short m_meshIndex; /* +0x052 */
 	const char* m_ragdollName; /* +0x054 */
-	TGMMeshSpec(const TGMMeshSpec& copy) { Set(copy); } // gmmeshspec.h:31 // FUNCTION: SHH 0x102fc0c0
-	TGMMeshSpec() // FUNCTION: SHH 0x102b0950
+	TGMMeshSpec(const TGMMeshSpec& copy) { Set(copy); } // gmmeshspec.h:31 // FUNCTION: SHH 0x102fc0c0 // FUNCTION: SHH360 0x8239f120
+	TGMMeshSpec() // FUNCTION: SHH 0x102b0950 // FUNCTION: SHH360 0x8238f950
 	{
 		m_useMapDir = false;
 		m_pOverridePath = 0;
@@ -25,7 +25,7 @@ struct TGMMeshSpec {
 	void GetResourceLockName(TFileName& name) const; // gmmesh.cpp:130
 	bool AcceptFileRemap(TFileName& remap) { m_file.Set(remap); return true; } // gmmeshspec.h:39
 	bool operator==(const TGMMeshSpec& rhs) const; // gmmeshspec.h:46
-	void Set(const TGMMeshSpec& copy) // FUNCTION: SHH 0x102fc160
+	void Set(const TGMMeshSpec& copy) // FUNCTION: SHH 0x102fc160 // FUNCTION: SHH360 0x8239b690
 	{
 		m_file.Set(copy.m_file);
 		m_pOverridePath = copy.m_pOverridePath;
@@ -45,13 +45,13 @@ struct TGMMeshSpec {
 }; // sizeof 0x58
 
 // gmmeshspec.h:46
-inline bool TGMMeshSpec::operator==(const TGMMeshSpec& rhs) const // FUNCTION: SHH 0x1050b310
+inline bool TGMMeshSpec::operator==(const TGMMeshSpec& rhs) const // FUNCTION: SHH 0x1050b310 // STUB: SHH360 0x825286c0
 {
 	return m_file.Compare(rhs.m_file, COMPARE_ALL) && m_baseMeshName == rhs.m_baseMeshName;
 }
 
 // gmmeshspec.h:84
-inline TArchive& operator<<(TArchive& aArchive, TGMMeshSpec& aMeshSpec) // FUNCTION: SHH 0x1031a950
+inline TArchive& operator<<(TArchive& aArchive, TGMMeshSpec& aMeshSpec) // FUNCTION: SHH 0x1031a950 // FUNCTION: SHH360 0x823db9d0
 {
 	if (aArchive.IsReading())
 	{

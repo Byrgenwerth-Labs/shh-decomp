@@ -35,12 +35,12 @@
 
 
 
-TAISensorHintBase::TAISensorHintBase() : m_nKnownNodes(0) // FUNCTION: SHH 0x10690760
+TAISensorHintBase::TAISensorHintBase() : m_nKnownNodes(0) // FUNCTION: SHH 0x10690760 // FUNCTION: SHH360 0x826397c0
 {
 	m_dHints.Reserve(128);
 }
 
-TAISensorHintBase::~TAISensorHintBase() // FUNCTION: SHH 0x106907f0
+TAISensorHintBase::~TAISensorHintBase() // FUNCTION: SHH 0x106907f0 // FUNCTION: SHH360 0x82639650
 {
 
 }
@@ -53,12 +53,12 @@ TAISensorHintBase::~TAISensorHintBase() // FUNCTION: SHH 0x106907f0
 
 
 
-void TAISensorHintBase::Load() // FUNCTION: SHH 0x10690850
+void TAISensorHintBase::Load() // FUNCTION: SHH 0x10690850 // FUNCTION: SHH360 0x82639398
 {
 	Parent::Load();
 }
 
-void TAISensorHintBase::Save() // FUNCTION: SHH 0x10690870
+void TAISensorHintBase::Save() // FUNCTION: SHH 0x10690870 // FUNCTION: SHH360 0x826393a0
 {
 	Parent::Save();
 }
@@ -71,7 +71,7 @@ void TAISensorHintBase::Save() // FUNCTION: SHH 0x10690870
 
 
 
-bool TAISensorHintBase::UpdateSensor() // FUNCTION: SHH 0x10690890
+bool TAISensorHintBase::UpdateSensor() // FUNCTION: SHH 0x10690890 // FUNCTION: SHH360 0x82639698
 {
 	if (!Parent::UpdateSensor())
 	{
@@ -116,7 +116,7 @@ bool TAISensorHintBase::UpdateSensor() // FUNCTION: SHH 0x10690890
 	return false;
 }
 
-bool TAISensorHintBase::SetupValidator(TAIHintValidatorStruct& validator) // FUNCTION: SHH 0x10690a60
+bool TAISensorHintBase::SetupValidator(TAIHintValidatorStruct& validator) // FUNCTION: SHH 0x10690a60 // FUNCTION: SHH360 0x826393d0
 {
 	validator.pSensor = this;
 	validator.pAI = m_pAI;
@@ -125,7 +125,7 @@ bool TAISensorHintBase::SetupValidator(TAIHintValidatorStruct& validator) // FUN
 
 }
 
-bool TAISensorHintBase::HintValidatorCallback(TAI* pAI, TAISensorHintBase* pSensor, IAIHint* pHint) // FUNCTION: SHH 0x10690a90
+bool TAISensorHintBase::HintValidatorCallback(TAI* pAI, TAISensorHintBase* pSensor, IAIHint* pHint) // FUNCTION: SHH 0x10690a90 // FUNCTION: SHH360 0x826393a8
 {
 	if (!pHint)
 	{
@@ -150,7 +150,7 @@ bool TAISensorHintBase::HintValidatorCallback(TAI* pAI, TAISensorHintBase* pSens
 
 
 
-void TAISensorHintBase::CreateHintMemories(TArray<IInstancePtr<IAIHint> >& dValidNodes) // FUNCTION: SHH 0x10690ac0
+void TAISensorHintBase::CreateHintMemories(TArray<IInstancePtr<IAIHint> >& dValidNodes) // FUNCTION: SHH 0x10690ac0 // FUNCTION: SHH360 0x826393f8
 {
 	IAIHint* pHint = 0;
 	float fDistSq = 0.0f;
@@ -215,4 +215,4 @@ void TAISensorHintBase::CreateHintMemories(TArray<IInstancePtr<IAIHint> >& dVali
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10690f70 ??_GTAISensorHintBase@@UAEPAXI@Z
+// FUNCTION: SHH 0x10690f70 ??_GTAISensorHintBase@@UAEPAXI@Z // FUNCTION: SHH360 0x82639840

@@ -41,12 +41,12 @@
 
 
 
-TAIStateStalk::TAIStateStalk() // FUNCTION: SHH 0x106d84c0
+TAIStateStalk::TAIStateStalk() // FUNCTION: SHH 0x106d84c0 // FUNCTION: SHH360 0x82667830
 	: m_fNextMotionChangeTime(0.0f), m_fApproachAggression(1.0f), m_fInnerRadius(0.0f), m_fOuterRadius(FLT_MAX) {
 
 }
 
-TAIStateStalk::~TAIStateStalk() // FUNCTION: SHH 0x106d8520
+TAIStateStalk::~TAIStateStalk() // FUNCTION: SHH 0x106d8520 // FUNCTION: SHH360 0x82667898
 {
 }
 
@@ -58,7 +58,7 @@ TAIStateStalk::~TAIStateStalk() // FUNCTION: SHH 0x106d8520
 
 
 
-bool TAIStateStalk::Initialize(TAI* pAI) // FUNCTION: SHH 0x106d8580
+bool TAIStateStalk::Initialize(TAI* pAI) // FUNCTION: SHH 0x106d8580 // FUNCTION: SHH360 0x82667ee8
 {
 	if (!Parent::Initialize(pAI))
 		return false;
@@ -85,7 +85,7 @@ bool TAIStateStalk::Initialize(TAI* pAI) // FUNCTION: SHH 0x106d8580
 
 
 
-void TAIStateStalk::Uninitialize() // FUNCTION: SHH 0x106d8650
+void TAIStateStalk::Uninitialize() // FUNCTION: SHH 0x106d8650 // FUNCTION: SHH360 0x826678e0
 {
 	m_pAI->GetBrain()->Set_StalkMode(STALK_None);
 
@@ -109,7 +109,7 @@ void TAIStateStalk::Uninitialize() // FUNCTION: SHH 0x106d8650
 
 
 
-void TAIStateStalk::Update() // FUNCTION: SHH 0x106d8700
+void TAIStateStalk::Update() // FUNCTION: SHH 0x106d8700 // FUNCTION: SHH360 0x82668a58
 {
 	if (m_pAI->GetBrain()->Get_TargetType() == TARGET_Character)
 		UpdateQuadrantStalk();
@@ -129,7 +129,7 @@ void TAIStateStalk::Update() // FUNCTION: SHH 0x106d8700
 
 
 
-TAIStateBase* TAIStateStalk::Clone() // FUNCTION: SHH 0x106d8740
+TAIStateBase* TAIStateStalk::Clone() // FUNCTION: SHH 0x106d8740 // FUNCTION: SHH360 0x82667958
 {
 
 	TAIStateStalk* pState = new TAIStateStalk;
@@ -144,7 +144,7 @@ TAIStateBase* TAIStateStalk::Clone() // FUNCTION: SHH 0x106d8740
 
 
 
-void TAIStateStalk::UpdateNormal() // FUNCTION: SHH 0x106d87c0
+void TAIStateStalk::UpdateNormal() // FUNCTION: SHH 0x106d87c0 // FUNCTION: SHH360 0x82668900
 {
 	if (m_eStateStatus != STATESTATUS_Complete)
 		StalkObject();
@@ -160,7 +160,7 @@ void TAIStateStalk::UpdateNormal() // FUNCTION: SHH 0x106d87c0
 
 
 
-void TAIStateStalk::UpdateQuadrantStalk() // FUNCTION: SHH 0x106d87e0
+void TAIStateStalk::UpdateQuadrantStalk() // FUNCTION: SHH 0x106d87e0 // FUNCTION: SHH360 0x826689f8
 {
 	TAI* pTargetAI = TAITools::GetCharacterAI(m_pAI->GetBrain()->Get_TargetObject());
 	if (!pTargetAI)
@@ -184,7 +184,7 @@ void TAIStateStalk::UpdateQuadrantStalk() // FUNCTION: SHH 0x106d87e0
 
 
 
-void TAIStateStalk::EvaluateStalkZone(TAI* pAI) // FUNCTION: SHH 0x106d8840
+void TAIStateStalk::EvaluateStalkZone(TAI* pAI) // FUNCTION: SHH 0x106d8840 // FUNCTION: SHH360 0x82667f98
 {
 	TAI* pTargetAI = TAITools::GetCharacterAI(pAI->GetBrain()->Get_TargetObject());
 
@@ -217,7 +217,7 @@ void TAIStateStalk::EvaluateStalkZone(TAI* pAI) // FUNCTION: SHH 0x106d8840
 
 
 
-bool TAIStateStalk::SelectUserPreferredStalkZone(TAI* pAI, TAI* pTargetAI) // FUNCTION: SHH 0x106d89e0
+bool TAIStateStalk::SelectUserPreferredStalkZone(TAI* pAI, TAI* pTargetAI) // FUNCTION: SHH 0x106d89e0 // FUNCTION: SHH360 0x826679b0
 {
 	EAIAttackQuadrant ePreferredQuadrant = pAI->GetBrain()->Get_PreferredStalkQuadrant();
 
@@ -249,7 +249,7 @@ bool TAIStateStalk::SelectUserPreferredStalkZone(TAI* pAI, TAI* pTargetAI) // FU
 
 
 
-void TAIStateStalk::SelectStalkZone(TAI* pAI, TAI* pTargetAI, EAIAttackQuadrant preferredQuadrant) // FUNCTION: SHH 0x106d8ae0
+void TAIStateStalk::SelectStalkZone(TAI* pAI, TAI* pTargetAI, EAIAttackQuadrant preferredQuadrant) // FUNCTION: SHH 0x106d8ae0 // FUNCTION: SHH360 0x82667a90
 {
 	int nMyID = TAITools::GetAIObjectID(pAI);
 	int nOccupant = pTargetAI->GetBrain()->Get_AttackZoneTarget(preferredQuadrant);
@@ -314,7 +314,7 @@ void TAIStateStalk::SelectStalkZone(TAI* pAI, TAI* pTargetAI, EAIAttackQuadrant 
 
 
 
-TVector TAIStateStalk::GetStalkModeDirection(EAIStalkMode dir) // FUNCTION: SHH 0x106d8d30
+TVector TAIStateStalk::GetStalkModeDirection(EAIStalkMode dir) // FUNCTION: SHH 0x106d8d30 // STUB: SHH360 0x82668038
 {
 	unsigned int hTarget = m_pAI->GetBrain()->Get_TargetObject();
 	TVector vTargetPos;
@@ -349,7 +349,7 @@ TVector TAIStateStalk::GetStalkModeDirection(EAIStalkMode dir) // FUNCTION: SHH 
 
 
 
-void TAIStateStalk::StalkAttemptMove(EAIStalkMode dir, float fDistance, float fVertOffset) // FUNCTION: SHH 0x106d9260
+void TAIStateStalk::StalkAttemptMove(EAIStalkMode dir, float fDistance, float fVertOffset) // FUNCTION: SHH 0x106d9260 // FUNCTION: SHH360 0x82668328
 {
 
 	// A blocked move falls back to the opposite side, then to standing still.
@@ -410,7 +410,7 @@ void TAIStateStalk::StalkAttemptMove(EAIStalkMode dir, float fDistance, float fV
 
 
 
-void TAIStateStalk::StalkToQuadrant() // FUNCTION: SHH 0x106d9570
+void TAIStateStalk::StalkToQuadrant() // FUNCTION: SHH 0x106d9570 // FUNCTION: SHH360 0x82668918
 {
 
 
@@ -442,7 +442,7 @@ void TAIStateStalk::StalkToQuadrant() // FUNCTION: SHH 0x106d9570
 
 
 
-void TAIStateStalk::StalkObject() // FUNCTION: SHH 0x106d9600
+void TAIStateStalk::StalkObject() // FUNCTION: SHH 0x106d9600 // FUNCTION: SHH360 0x82668520
 {
 
 
@@ -468,7 +468,7 @@ void TAIStateStalk::StalkObject() // FUNCTION: SHH 0x106d9600
 
 
 
-bool TAIStateStalk::SelectDir_QuadrantStalk(EAIStalkMode& eStalkMode) // FUNCTION: SHH 0x106d9680
+bool TAIStateStalk::SelectDir_QuadrantStalk(EAIStalkMode& eStalkMode) // FUNCTION: SHH 0x106d9680 // STUB: SHH360 0x826685e0
 {
 	if (m_pAI->GetBrain()->Get_IgnoreQuadrantToAttack())
 	{
@@ -522,7 +522,7 @@ bool TAIStateStalk::SelectDir_QuadrantStalk(EAIStalkMode& eStalkMode) // FUNCTIO
 
 
 
-bool TAIStateStalk::SelectDir_RadiusLimits(EAIStalkMode& eStalkMode) // FUNCTION: SHH 0x106d99c0
+bool TAIStateStalk::SelectDir_RadiusLimits(EAIStalkMode& eStalkMode) // FUNCTION: SHH 0x106d99c0 // FUNCTION: SHH360 0x82667c58
 {
 
 
@@ -548,7 +548,7 @@ bool TAIStateStalk::SelectDir_RadiusLimits(EAIStalkMode& eStalkMode) // FUNCTION
 
 
 
-bool TAIStateStalk::SelectDir_IdleMovement(EAIStalkMode& eStalkMode) // FUNCTION: SHH 0x106d9a50
+bool TAIStateStalk::SelectDir_IdleMovement(EAIStalkMode& eStalkMode) // FUNCTION: SHH 0x106d9a50 // STUB: SHH360 0x82667ca8
 {
 	// Every few seconds the stalker picks a new motion.
 
@@ -609,7 +609,7 @@ bool TAIStateStalk::SelectDir_IdleMovement(EAIStalkMode& eStalkMode) // FUNCTION
 
 
 
-bool TAIStateStalk::SelectDir_Attacking(EAIStalkMode& eStalkMode) // FUNCTION: SHH 0x106d9c00
+bool TAIStateStalk::SelectDir_Attacking(EAIStalkMode& eStalkMode) // FUNCTION: SHH 0x106d9c00 // FUNCTION: SHH360 0x82667df0
 {
 
 
@@ -649,7 +649,7 @@ bool TAIStateStalk::SelectDir_Attacking(EAIStalkMode& eStalkMode) // FUNCTION: S
 
 
 
-bool TAIStateStalk::IsStalkDirectionValid(const TVector& origin, const TVector& dir, float height, float length) // FUNCTION: SHH 0x106d9d00
+bool TAIStateStalk::IsStalkDirectionValid(const TVector& origin, const TVector& dir, float height, float length) // FUNCTION: SHH 0x106d9d00 // FUNCTION: SHH360 0x82668848
 {
 
 	TVector dest = origin + dir * length;
@@ -663,4 +663,4 @@ bool TAIStateStalk::IsStalkDirectionValid(const TVector& origin, const TVector& 
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x106da430 ??_GTAIStateStalk@@UAEPAXI@Z
+// FUNCTION: SHH 0x106da430 ??_GTAIStateStalk@@UAEPAXI@Z // FUNCTION: SHH360 0x82667e78

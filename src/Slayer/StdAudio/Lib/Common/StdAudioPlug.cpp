@@ -16,7 +16,7 @@
 
 
 
-int StdAudio::StdAudioPlug::MoveToContext(StdAudio::StdAudioContext& context, THashMulti<int>& idHash) // FUNCTION: SHH 0x10c50710
+int StdAudio::StdAudioPlug::MoveToContext(StdAudio::StdAudioContext& context, THashMulti<int>& idHash) // FUNCTION: SHH 0x10c50710 // STUB: SHH360 0x82bced50
 {
 
 
@@ -36,7 +36,7 @@ int StdAudio::StdAudioPlug::MoveToContext(StdAudio::StdAudioContext& context, TH
 	return m_Id;
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioPlug::CanConnectTo(const StdAudio::StdAudioPlug* otherPlug) const // FUNCTION: SHH 0x10c50780
+StdAudio::SA_ERROR StdAudio::StdAudioPlug::CanConnectTo(const StdAudio::StdAudioPlug* otherPlug) const // FUNCTION: SHH 0x10c50780 // STUB: SHH360 0x82bceda8
 {
 
 	if (otherPlug->m_bIsInput == m_bIsInput)
@@ -68,7 +68,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPlug::CanConnectTo(const StdAudio::StdAudio
 	return SA_ERROR_OK;
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioPlug::ConnectTo(StdAudio::StdAudioPlug* otherPlug) // FUNCTION: SHH 0x10c50860
+StdAudio::SA_ERROR StdAudio::StdAudioPlug::ConnectTo(StdAudio::StdAudioPlug* otherPlug) // FUNCTION: SHH 0x10c50860 // STUB: SHH360 0x82bcee88
 {
 	SA_ERROR result = CanConnectTo(otherPlug);
 	if (result == SA_ERROR_OK)

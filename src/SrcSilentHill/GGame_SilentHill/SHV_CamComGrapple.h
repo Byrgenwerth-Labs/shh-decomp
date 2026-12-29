@@ -8,8 +8,8 @@
 #include "../../SrcCore/GCore/IInstancePtr.hpp"
 struct TCamComBlending;
 struct TCamComGrapple : public TCameraControlComponentBase /* +0x0 */, public TControllerItemInterface<TCamComGrapple> /* +0x8 */ {
-	RTTI_DECLARE(TCamComGrapple, TCameraControlComponentBase) // FUNCTION: SHH 0x10d270b0 // FUNCTION: SHH 0x10d270e0 // FUNCTION: SHH 0x10d27160 // FUNCTION: SHH 0x10d27190 // shv_camcomgrapple.h:11
-    CAMERA_COMPONENT_XML_DECLARE("ComponentGrapple") // override, shv_camcomgrapple.h:12 // FUNCTION: SHH 0x10d271b0
+	RTTI_DECLARE(TCamComGrapple, TCameraControlComponentBase) // FUNCTION: SHH 0x10d270b0 // FUNCTION: SHH 0x10d270e0 // FUNCTION: SHH 0x10d27160 // FUNCTION: SHH 0x10d27190 // shv_camcomgrapple.h:11 // FUNCTION: SHH360 0x82a78198 // FUNCTION: SHH360 0x82a781d0 // FUNCTION: SHH360 0x82a78260 // FUNCTION: SHH360 0x82a78138
+    CAMERA_COMPONENT_XML_DECLARE("ComponentGrapple") // override, shv_camcomgrapple.h:12 // FUNCTION: SHH 0x10d271b0 // FUNCTION: SHH360 0x82a78148
     TCamComGrapple(); // shv_camcomgrapple.cpp:15
     virtual ~TCamComGrapple(); // override, shv_camcomgrapple.cpp:22
     virtual void Reset(TCamData& camData, float resetTime); // override, shv_camcomgrapple.cpp:36
@@ -64,7 +64,7 @@ private:
 
 
 
-    virtual int GetComponentId() const { return 0x20; } // override, shv_camcomgrapple.h:67 // FUNCTION: SHH 0x10d271d0
+    virtual int GetComponentId() const { return 0x20; } // override, shv_camcomgrapple.h:67 // FUNCTION: SHH 0x10d271d0 // FUNCTION: SHH360 0x82a78158
     struct TBehavior {
 
 
@@ -76,11 +76,11 @@ private:
 
 
 
-        TBehavior() { Reset(); } // FUNCTION: SHH 0x10d271f0 // shv_camcomgrapple.h:79
+        TBehavior() { Reset(); } // FUNCTION: SHH 0x10d271f0 // shv_camcomgrapple.h:79 // FUNCTION: SHH360 0x82a76990
         TBehavior(const TCamComGrapple::TBehaviorData&, float, TINTERPTYPE, unsigned int);
-        TBehavior(const TCamComGrapple::TBehaviorData& data, const TCamComGrapple::TBehaviorData& secondary, float tweenTime, TINTERPTYPE interpolation, unsigned int slotFlags) : m_tweenTime(tweenTime), m_interpolation(interpolation), m_slotFlags(slotFlags) { Reset(); m_data[0] = data; m_data[1] = secondary; } // FUNCTION: SHH 0x10d27350 // shv_camcomgrapple.h:81
+        TBehavior(const TCamComGrapple::TBehaviorData& data, const TCamComGrapple::TBehaviorData& secondary, float tweenTime, TINTERPTYPE interpolation, unsigned int slotFlags) : m_tweenTime(tweenTime), m_interpolation(interpolation), m_slotFlags(slotFlags) { Reset(); m_data[0] = data; m_data[1] = secondary; } // FUNCTION: SHH 0x10d27350 // shv_camcomgrapple.h:81 // FUNCTION: SHH360 0x82a76a00
 
-        void Reset() { for (int i = 0; i < NUM_BEHAVIORS; ++i) { m_data[i].m_type = BEHAVIOR_Undefined; } active = false; failedCollision = false; allowed = false; } // FUNCTION: SHH 0x10d272b0 // shv_camcomgrapple.h:83
+        void Reset() { for (int i = 0; i < NUM_BEHAVIORS; ++i) { m_data[i].m_type = BEHAVIOR_Undefined; } active = false; failedCollision = false; allowed = false; } // FUNCTION: SHH 0x10d272b0 // shv_camcomgrapple.h:83 // FUNCTION: SHH360 0x82a76540
         static int SortDistance(TCamComGrapple::TBehavior** pObject1, TCamComGrapple::TBehavior** pObject2); // shv_camcomgrapple.cpp:394
         TCamComGrapple::TBehaviorData m_data[2]; /* +0x000 */ // check alignment (holds TVector)
         float m_tweenTime; /* +0x060 */

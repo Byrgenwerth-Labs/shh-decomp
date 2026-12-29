@@ -25,11 +25,11 @@ struct TGObjectBind;
 
 struct IFXGroup : public IGroupEntity /* +0x0 */
 {
-	// FUNCTION: SHH 0x107b8c90 ?GetTypeInfo@IFXGroup@@UBE?AUTTypeInfoPrim@@XZ
-	// FUNCTION: SHH 0x10740360 ?IsTypeOf@IFXGroup@@UBE_NUTTypeInfoPrim@@@Z
-	// FUNCTION: SHH 0x107b8cc0 ?GetParentTypeInfo@IFXGroup@@UBE?AUTTypeInfoPrim@@XZ
-	// FUNCTION: SHH 0x107b8cf0 ?GetTypeName@IFXGroup@@UAEPBDXZ
-	// FUNCTION: SHH 0x107b8d10 ?IsEditorType@IFXGroup@@UBE_NXZ
+	// FUNCTION: SHH 0x107b8c90 ?GetTypeInfo@IFXGroup@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826fa018
+	// FUNCTION: SHH 0x10740360 ?IsTypeOf@IFXGroup@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826b1ff0
+	// FUNCTION: SHH 0x107b8cc0 ?GetParentTypeInfo@IFXGroup@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826fa050
+	// FUNCTION: SHH 0x107b8cf0 ?GetTypeName@IFXGroup@@UAEPBDXZ // FUNCTION: SHH360 0x826fa000
+	// FUNCTION: SHH 0x107b8d10 ?IsEditorType@IFXGroup@@UBE_NXZ // FUNCTION: SHH360 0x826fa010
 	INSTANCE_DECLARE(IFXGroup, IGroupEntity, false)
 
 protected:
@@ -77,8 +77,8 @@ public:
 	virtual void Prop_Serialize(); // override, ifxgroup.cpp:423
 	static IFXGroup* Alloc(const char* pszFilename, const TIDString& pID); // ifxgroup.cpp:461
 	void UnLock(); // ifxgroup.cpp:482
-	virtual void Enable(bool bEnabled) { m_GroupInstance.Enable(bEnabled); } // FUNCTION: SHH 0x10740240
-	virtual bool IsEnabled() { return true; } // FUNCTION: SHH 0x10740260
+	virtual void Enable(bool bEnabled) { m_GroupInstance.Enable(bEnabled); } // FUNCTION: SHH 0x10740240 // FUNCTION: SHH360 0x826b1ef8
+	virtual bool IsEnabled() { return true; } // FUNCTION: SHH 0x10740260 // FUNCTION: SHH360 0x826b1f00
 	void PreTick(float fElapsed, int nCount); // ifxgroup.cpp:133
 	void SetMatrixSeries(TMatrix4* pMatrixList, int numMatrices); // ifxgroup.cpp:204
 	void SetOwnerNameDebug(TString name) { m_GroupInstance.SetOwnerNameDebug(name); }
@@ -99,7 +99,7 @@ public:
 	void PlaySingleInstance(int);
 	virtual void SendEvent(const TFXEvent& aEvent); // vtbl slot 155, ifxgroup.cpp:497
 	virtual bool SetGroupTemplate(TResource<TFXGroupTemplate>& pGroup); // vtbl slot 156, ifxgroup.cpp:712
-	virtual TResource<TFXGroupTemplate>& GetGroupTemplate() { return m_GroupInstance.GetGroupTemplate(); } // FUNCTION: SHH 0x10740270
+	virtual TResource<TFXGroupTemplate>& GetGroupTemplate() { return m_GroupInstance.GetGroupTemplate(); } // FUNCTION: SHH 0x10740270 // FUNCTION: SHH360 0x826b1f08
 	void UpdateOffsets(); // ifxgroup.cpp:722
 	void UpdatePosition(const TVector& pos); // ifxgroup.cpp:531
 	void UpdatePosition(const TMatrix4& mat); // ifxgroup.cpp:547

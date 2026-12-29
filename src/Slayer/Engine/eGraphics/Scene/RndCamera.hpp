@@ -29,7 +29,7 @@ inline void TRndCameraBase::SetAspectRatio(const float aspectRatio)
 
 struct TRndVFXLink;
 struct TRndVFX;
-inline void TRndCameraBase::SetNearClip(const float innear) // FUNCTION: SHH 0x10297cd0
+inline void TRndCameraBase::SetNearClip(const float innear) // FUNCTION: SHH 0x10297cd0 // FUNCTION: SHH360 0x8237b160
 {
 	ASSERTMSG((m_usageFlags & RND_CAMUSAGE_LIMITED_ACCESS)==0, "Can not edit a sector light!");
 	_SetNearClip(innear);
@@ -37,7 +37,7 @@ inline void TRndCameraBase::SetNearClip(const float innear) // FUNCTION: SHH 0x1
 
 
 
-inline void TRndCameraBase::SetFarClip(const float infar) // FUNCTION: SHH 0x10297a80
+inline void TRndCameraBase::SetFarClip(const float infar) // FUNCTION: SHH 0x10297a80 // FUNCTION: SHH360 0x8237b208
 {
 	ASSERTMSG((m_usageFlags & RND_CAMUSAGE_LIMITED_ACCESS)==0, "Can not edit a sector light!");
 	_SetFarClip(infar);
@@ -62,7 +62,7 @@ inline TRndConvexHull& TRndCameraBase::GetFrustumHull(const bool forceUpdate)
 		Update();
 	return m_frustumHull;
 }
-inline void TRndCameraBase::SetLookAtMatrix(const TVector& look, const TVector& at) // FUNCTION: SHH 0x104af960
+inline void TRndCameraBase::SetLookAtMatrix(const TVector& look, const TVector& at) // FUNCTION: SHH 0x104af960 // FUNCTION: SHH360 0x824ec070
 {
 	ASSERTMSG((m_usageFlags & RND_CAMUSAGE_LIMITED_ACCESS)==0, "Can not edit a sector light!");
 	_SetLookAtMatrix(look, at);
@@ -152,7 +152,7 @@ public:
 };
 
 
-inline ePlaneClipTest TRndCameraBase::GetSphereVisibility(const TBoundSphere& sphere) // FUNCTION: SHH 0x1021be10
+inline ePlaneClipTest TRndCameraBase::GetSphereVisibility(const TBoundSphere& sphere) // FUNCTION: SHH 0x1021be10 // FUNCTION: SHH360 0x82315560
 {
 	unsigned char coherency = RND_PLANECACHE_UNKNOWN_PLANE;
 
@@ -166,7 +166,7 @@ inline ePlaneClipTest TRndCameraBase::GetSphereVisibility(const TBoundSphere& sp
 
 
 
-inline ePlaneClipTest TRndCameraBase::GetBoxVisibility(const TBoundBox& box) // FUNCTION: SHH 0x1021be70
+inline ePlaneClipTest TRndCameraBase::GetBoxVisibility(const TBoundBox& box) // FUNCTION: SHH 0x1021be70 // FUNCTION: SHH360 0x823155c8
 {
 	unsigned char coherencyTest = RND_PLANECACHE_UNKNOWN_PLANE;
 

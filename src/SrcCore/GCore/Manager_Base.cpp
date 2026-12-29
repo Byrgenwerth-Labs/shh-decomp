@@ -35,7 +35,7 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 
 
 
-TStandardPersistent* TStandardPersistent::Get(bool required) // FUNCTION: SHH 0x1023c980
+TStandardPersistent* TStandardPersistent::Get(bool required) // FUNCTION: SHH 0x1023c980 // FUNCTION: SHH360 0x82335fe8
 {
 	if (required)
 		ASSERTMSG(TManager_Base::s_pPersistent, "Required data pointer not valid!");
@@ -43,7 +43,7 @@ TStandardPersistent* TStandardPersistent::Get(bool required) // FUNCTION: SHH 0x
 }
 
 
-void TStandardPersistent::Create() // FUNCTION: SHH 0x1023ca20
+void TStandardPersistent::Create() // FUNCTION: SHH 0x1023ca20 // FUNCTION: SHH360 0x82336518
 {
 	static TIDString idCameraManager(TIDStringLiteral("camera manager"));
 	m_pCameraManager = ICameraControlManager::GetCameraControlManager();
@@ -55,7 +55,7 @@ void TStandardPersistent::Create() // FUNCTION: SHH 0x1023ca20
 
 
 
-void TStandardPersistent::Create(const TString& playerClass, int playerMesh) // FUNCTION: SHH 0x1023cb10
+void TStandardPersistent::Create(const TString& playerClass, int playerMesh) // FUNCTION: SHH 0x1023cb10 // STUB: SHH360 0x823365d8
 {
 	Create();
 
@@ -79,7 +79,7 @@ void TStandardPersistent::Create(const TString& playerClass, int playerMesh) // 
 		gGame->m_bNoPlayer = true;
 }
 
-void TStandardPersistent::AddAndInit() // FUNCTION: SHH 0x1023cc90
+void TStandardPersistent::AddAndInit() // FUNCTION: SHH 0x1023cc90 // FUNCTION: SHH360 0x82336080
 {
 	gGame->m_pManagerObject->Add_Persistent(m_pCameraManager, false, true);
 
@@ -94,7 +94,7 @@ void TStandardPersistent::AddAndInit() // FUNCTION: SHH 0x1023cc90
 	}
 }
 
-void TStandardPersistent::PreCacheLevelSpecific() // FUNCTION: SHH 0x1023cd90
+void TStandardPersistent::PreCacheLevelSpecific() // FUNCTION: SHH 0x1023cd90 // FUNCTION: SHH360 0x82336140
 {
 	if (m_pCameraManager)
 		m_pCameraManager->PreCacheForLevelSpecificSingleton();
@@ -104,7 +104,7 @@ void TStandardPersistent::PreCacheLevelSpecific() // FUNCTION: SHH 0x1023cd90
 }
 
 
-void TStandardPersistent::InitLevelSpecific() // FUNCTION: SHH 0x1023cdf0
+void TStandardPersistent::InitLevelSpecific() // FUNCTION: SHH 0x1023cdf0 // FUNCTION: SHH360 0x82336708
 {
 	if (pCharacter)
 	{
@@ -128,7 +128,7 @@ void TStandardPersistent::InitLevelSpecific() // FUNCTION: SHH 0x1023cdf0
 
 TArray<IObject*> s_dTempObjects;
 
-void TStandardPersistent::ReAddToLevel(TArray<IObject*>& dEntities) // FUNCTION: SHH 0x1023cf10
+void TStandardPersistent::ReAddToLevel(TArray<IObject*>& dEntities) // FUNCTION: SHH 0x1023cf10 // FUNCTION: SHH360 0x82336840
 {
 	for (unsigned int i = 0; i < dEntities.Length(); ++i)
 	{
@@ -139,12 +139,12 @@ void TStandardPersistent::ReAddToLevel(TArray<IObject*>& dEntities) // FUNCTION:
 	}
 }
 
-void TStandardPersistent::FinishLoad() // FUNCTION: SHH 0x1023cfa0
+void TStandardPersistent::FinishLoad() // FUNCTION: SHH 0x1023cfa0 // STUB: SHH360 0x823361b8
 {
 	gGame->BindPlayerToInputStream(static_cast<unsigned char>(IStandard->base.pIF->pDynamicParams->inputstream));
 }
 
-void TStandardPersistent::Singleton_OnMapEvent(const char* szMapName, unsigned int eEvent, unsigned int flags) // FUNCTION: SHH 0x1023cfd0 // Both virtual calls need byte and vtable verification.
+void TStandardPersistent::Singleton_OnMapEvent(const char* szMapName, unsigned int eEvent, unsigned int flags) // FUNCTION: SHH 0x1023cfd0 // Both virtual calls need byte and vtable verification. // FUNCTION: SHH360 0x823361d8
 {
 	if (pCharacter)
 	{
@@ -158,7 +158,7 @@ void TStandardPersistent::Singleton_OnMapEvent(const char* szMapName, unsigned i
 }
 
 
-void TStandardPersistent::GetPersistedEntities(TArray<IObject*>& dPersistentEntities) // FUNCTION: SHH 0x1023d040
+void TStandardPersistent::GetPersistedEntities(TArray<IObject*>& dPersistentEntities) // FUNCTION: SHH 0x1023d040 // FUNCTION: SHH360 0x823370e0
 {
 	enum { SPAWNCATEGORY_PERSISTENT = 1 };
 	TArray<IObject*>& dObjects = gGame->m_pManagerObject->QueryObjects();
@@ -198,7 +198,7 @@ void TStandardPersistent::GetPersistedEntities(TArray<IObject*>& dPersistentEnti
 
 
 
-TManager_Base::TManager_Base(TGameStatus* pStatus) // FUNCTION: SHH 0x1023d0d0
+TManager_Base::TManager_Base(TGameStatus* pStatus) // FUNCTION: SHH 0x1023d0d0 // FUNCTION: SHH360 0x823371c0
 {
 	m_pGameStatus = pStatus;
 
@@ -207,24 +207,24 @@ TManager_Base::TManager_Base(TGameStatus* pStatus) // FUNCTION: SHH 0x1023d0d0
 
 
 }
-TManager_Base::~TManager_Base() // FUNCTION: SHH 0x1023d120
+TManager_Base::~TManager_Base() // FUNCTION: SHH 0x1023d120 // FUNCTION: SHH360 0x82336248
 {
 }
 
-void TManager_Base::CreatePersistent(const TString& playerName, int playerMesh) // FUNCTION: SHH 0x1023d140
+void TManager_Base::CreatePersistent(const TString& playerName, int playerMesh) // FUNCTION: SHH 0x1023d140 // FUNCTION: SHH360 0x82336b30
 {
 	ASSERT(!s_pPersistent);
 
 	s_pPersistent = new TStandardPersistent;
 	s_pPersistent->Create(playerName, playerMesh == -1 ? gGame->m_initMesh : playerMesh);
 }
-void TManager_Base::CreatePersistent_CameraOnly() // FUNCTION: SHH 0x1023d240
+void TManager_Base::CreatePersistent_CameraOnly() // FUNCTION: SHH 0x1023d240 // FUNCTION: SHH360 0x82336c18
 {
 	ASSERT(!s_pPersistent);
 	s_pPersistent = new TStandardPersistent;
 	s_pPersistent->Create();
 }
-void TManager_Base::RemovePersistent() // FUNCTION: SHH 0x1023d320
+void TManager_Base::RemovePersistent() // FUNCTION: SHH 0x1023d320 // FUNCTION: SHH360 0x82337220
 {
 	delete s_pPersistent;
 	s_pPersistent = 0;
@@ -236,7 +236,7 @@ void TManager_Base::RemovePersistent() // FUNCTION: SHH 0x1023d320
 
 
 
-bool TManager_Base::ConvertMapName(const TString& inputName, TFileName& outputName) // FUNCTION: SHH 0x1023d380
+bool TManager_Base::ConvertMapName(const TString& inputName, TFileName& outputName) // FUNCTION: SHH 0x1023d380 // FUNCTION: SHH360 0x82336e68
 {
 	TArray<TFileName> foundMatches;
 	TFileName fileName(inputName);
@@ -280,34 +280,34 @@ bool TManager_Base::ConvertMapName(const TString& inputName, TFileName& outputNa
 
 
 
-void TManager_Base::Game_SetManager(TManager_Base* pValue) // FUNCTION: SHH 0x1023d6a0
+void TManager_Base::Game_SetManager(TManager_Base* pValue) // FUNCTION: SHH 0x1023d6a0 // FUNCTION: SHH360 0x82336300
 {
 	s_pManager = pValue;
 }
-TManager_Base* TManager_Base::Game_GetManager() // FUNCTION: SHH 0x1023d6b0
+TManager_Base* TManager_Base::Game_GetManager() // FUNCTION: SHH 0x1023d6b0 // FUNCTION: SHH360 0x82336310
 {
 	return s_pManager;
 }
 
-// FUNCTION: SHH 0x1023db60 ??_ETManager_Base@@UAEPAXI@Z
+// FUNCTION: SHH 0x1023db60 ??_ETManager_Base@@UAEPAXI@Z // FUNCTION: SHH360 0x823367c8
 
-// FUNCTION: SHH 0x1023de50 ??1?$TArray@UTFileName@@@@UAE@XZ
-// FUNCTION: SHH 0x1023df80 ?OnHeapSwitch@?$TArray@UTFileName@@@@UAEXXZ
-// FUNCTION: SHH 0x1023dfc0 ?OnHeapReset@?$TArray@UTFileName@@@@UAEXXZ
-// FUNCTION: SHH 0x1023e100 ??_G?$TArray@UTFileName@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1023e140 ?At@?$TArray@UTFileName@@@@QAEAAUTFileName@@H@Z
+// FUNCTION: SHH 0x1023de50 ??1?$TArray@UTFileName@@@@UAE@XZ // FUNCTION: SHH360 0x82336ce0
+// FUNCTION: SHH 0x1023df80 ?OnHeapSwitch@?$TArray@UTFileName@@@@UAEXXZ // FUNCTION: SHH360 0x823363f0
+// FUNCTION: SHH 0x1023dfc0 ?OnHeapReset@?$TArray@UTFileName@@@@UAEXXZ // FUNCTION: SHH360 0x82336d58
+// FUNCTION: SHH 0x1023e100 ??_G?$TArray@UTFileName@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82336dc0
+// FUNCTION: SHH 0x1023e140 ?At@?$TArray@UTFileName@@@@QAEAAUTFileName@@H@Z // FUNCTION: SHH360 0x82336440
 
 template TArray<TFileName>::~TArray();
 template void TArray<TFileName>::OnHeapSwitch();
 template void TArray<TFileName>::OnHeapReset();
 template TFileName& TArray<TFileName>::At(int);
 
-// FUNCTION: SHH 0x1023dba0 ??0?$TArray@UTPair@TStandardPersistent@@@@QAE@XZ
+// FUNCTION: SHH 0x1023dba0 ??0?$TArray@UTPair@TStandardPersistent@@@@QAE@XZ // FUNCTION: SHH360 0x82336320
 template TArray<TStandardPersistent::TPair>::TArray();
-// FUNCTION: SHH 0x1023dc20 ??1?$TArray@UTPair@TStandardPersistent@@@@UAE@XZ
+// FUNCTION: SHH 0x1023dc20 ??1?$TArray@UTPair@TStandardPersistent@@@@UAE@XZ // FUNCTION: SHH360 0x82336998
 template TArray<TStandardPersistent::TPair>::~TArray();
-// FUNCTION: SHH 0x1023dd30 ?OnHeapSwitch@?$TArray@UTPair@TStandardPersistent@@@@UAEXXZ
+// FUNCTION: SHH 0x1023dd30 ?OnHeapSwitch@?$TArray@UTPair@TStandardPersistent@@@@UAEXXZ // FUNCTION: SHH360 0x82336378
 template void TArray<TStandardPersistent::TPair>::OnHeapSwitch();
-// FUNCTION: SHH 0x1023dd70 ?OnHeapReset@?$TArray@UTPair@TStandardPersistent@@@@UAEXXZ
+// FUNCTION: SHH 0x1023dd70 ?OnHeapReset@?$TArray@UTPair@TStandardPersistent@@@@UAEXXZ // FUNCTION: SHH360 0x82336a10
 template void TArray<TStandardPersistent::TPair>::OnHeapReset();
-// FUNCTION: SHH 0x1023e0c0 ??_E?$TArray@UTPair@TStandardPersistent@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x1023e0c0 ??_E?$TArray@UTPair@TStandardPersistent@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82336a78

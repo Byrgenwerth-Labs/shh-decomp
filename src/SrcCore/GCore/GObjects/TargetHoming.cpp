@@ -19,7 +19,7 @@ inline float TTargetHomer::NormalizeAngle(float angle)
 	while (angle < -3.14159265358979323846f)
 		angle += 2.0f * 3.14159265358979323846f;
 	return angle;
-}TTargetHomer::TTargetHomer(ICharacter* pCharacter) // FUNCTION: SHH 0x106ec560
+}TTargetHomer::TTargetHomer(ICharacter* pCharacter) // FUNCTION: SHH 0x106ec560 // FUNCTION: SHH360 0x82674e60
 {
 	m_pMe = pCharacter;
 	m_idTarget = 0;
@@ -38,7 +38,7 @@ inline float TTargetHomer::NormalizeAngle(float angle)
 
 }
 
-TMatrix4 TTargetHomer::GetTargetMatrix(IObject* pObject) // FUNCTION: SHH 0x106ec620
+TMatrix4 TTargetHomer::GetTargetMatrix(IObject* pObject) // FUNCTION: SHH 0x106ec620 // STUB: SHH360 0x82674fb8
 {
 	ICharacter* pChar = rtti_cast<ICharacter>(pObject);
 	TMatrix4 m = pObject->Mtx_GetWorld();
@@ -66,7 +66,7 @@ TMatrix4 TTargetHomer::GetTargetMatrix(IObject* pObject) // FUNCTION: SHH 0x106e
 
 }
 
-void TTargetHomer::LockOnTarget(const THoming& homing) // FUNCTION: SHH 0x106ec810
+void TTargetHomer::LockOnTarget(const THoming& homing) // FUNCTION: SHH 0x106ec810 // FUNCTION: SHH360 0x82675820
 {
 	ASSERTMSG(homing.m_homeTime < 5.0f, "Dangerous homing time.");
 
@@ -117,7 +117,7 @@ void TTargetHomer::LockOnTarget(const THoming& homing) // FUNCTION: SHH 0x106ec8
 
 }
 
-void TTargetHomer::Initialize(float rotationOffset) // FUNCTION: SHH 0x106ecbc0
+void TTargetHomer::Initialize(float rotationOffset) // FUNCTION: SHH 0x106ecbc0 // STUB: SHH360 0x826751f0
 {
 	IObject* pObj = TGO::GetObject(m_idTarget, false);
 	if (pObj)
@@ -170,7 +170,7 @@ void TTargetHomer::Initialize(float rotationOffset) // FUNCTION: SHH 0x106ecbc0
 
 }
 
-void TTargetHomer::ApplyMovement(const TVector& movement, const TVector& facing, const TRotation& rotation) // FUNCTION: SHH 0x106ed1b0
+void TTargetHomer::ApplyMovement(const TVector& movement, const TVector& facing, const TRotation& rotation) // FUNCTION: SHH 0x106ed1b0 // STUB: SHH360 0x82674ea8
 {
 	const TRotation* pRot = NULL;
 	if (rotation.angle != 0.0)
@@ -210,7 +210,7 @@ inline float TTargetHomer::SmoothScale(float scale)
 	return sq * 3.0 - sq * 2.0 * scale;
 }
 
-void TTargetHomer::Tick(float elapsed) // FUNCTION: SHH 0x106ed350
+void TTargetHomer::Tick(float elapsed) // FUNCTION: SHH 0x106ed350 // STUB: SHH360 0x826754c0
 {
 	if (m_pMe->pScriptData->m_grappleManager->IsGrappling())
 		UnlockTarget();

@@ -4,10 +4,10 @@
 #include "XMLSpecialFXObjects.h"
 
 struct TCinemaFilterToneMapFX : public TXMLSpecialFX /* +0x0 */ {
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10365dc0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10365dc0 // FUNCTION: SHH360 0x82744bd8
 	static const char* XML_GetName() { return "CinemaFilterToneMap"; }
 
-	TCinemaFilterToneMapFX() // FUNCTION: SHH 0x10365cf0
+	TCinemaFilterToneMapFX() // FUNCTION: SHH 0x10365cf0 // FUNCTION: SHH360 0x82744ac8
 		: TXMLSpecialFX(XML_SFX_CINEMAFILTERTONEMAP),
 		  m_toneMappingDarkThreshold(0.0f),
 		  m_toneMappingDarkClamp(0.0f),
@@ -34,7 +34,7 @@ struct TCinemaFilterToneMapFX : public TXMLSpecialFX /* +0x0 */ {
 
 #include "../../../Slayer/Engine/eGraphics/ViewportFX/RndVFXCinemaFilters.h"
 
-inline void TCinemaFilterToneMapFX::InitRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10365e40
+inline void TCinemaFilterToneMapFX::InitRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10365e40 // FUNCTION: SHH360 0x82744be8
 {
 	if (m_inited)
 		return;
@@ -44,7 +44,7 @@ inline void TCinemaFilterToneMapFX::InitRnDEffect(TRndVFX* pFX) // FUNCTION: SHH
 	pCF->Init();
 }
 
-inline void TCinemaFilterToneMapFX::Release(TRndVFX* pFX) // FUNCTION: SHH 0x10365f60
+inline void TCinemaFilterToneMapFX::Release(TRndVFX* pFX) // FUNCTION: SHH 0x10365f60 // FUNCTION: SHH360 0x82744cd0
 {
 	TRndVFXCinemaFilters* pCF = static_cast<TRndVFXCinemaFilters*>(pFX);
 	pCF->Release();
@@ -52,7 +52,7 @@ inline void TCinemaFilterToneMapFX::Release(TRndVFX* pFX) // FUNCTION: SHH 0x103
 
 #include "StdMem_Track.h"
 
-inline TXMLSpecialFX* TCinemaFilterToneMapFX::CreateCopy() // FUNCTION: SHH 0x103661a0
+inline TXMLSpecialFX* TCinemaFilterToneMapFX::CreateCopy() // FUNCTION: SHH 0x103661a0 // FUNCTION: SHH360 0x82749b48
 {
 	Mem_PushCategory("XML SFXManager Data", MEMORYGROUP_FX_UI);
 	TCinemaFilterToneMapFX* pNewFx = new TCinemaFilterToneMapFX;
@@ -92,19 +92,19 @@ inline void TCinemaFilterToneMapFX::XML_SerializeCommon(T& f)
 		m_toneMappingDampening = 1.0f;
 }
 
-inline void TCinemaFilterToneMapFX::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10365de0
+inline void TCinemaFilterToneMapFX::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10365de0 // FUNCTION: SHH360 0x82759b10
 {
 	TXMLSpecialFX::XML_Serialize(f);
 	XML_SerializeCommon(f);
 }
 
-inline void TCinemaFilterToneMapFX::Dbg_Serialize(TDbgXmlPropertyReader& f) // FUNCTION: SHH 0x10365e10
+inline void TCinemaFilterToneMapFX::Dbg_Serialize(TDbgXmlPropertyReader& f) // FUNCTION: SHH 0x10365e10 // FUNCTION: SHH360 0x82749b00
 {
 	TXMLSpecialFX::Dbg_Serialize(f);
 	XML_SerializeCommon(f);
 }
 
-inline void TCinemaFilterToneMapFX::SetRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10365e80
+inline void TCinemaFilterToneMapFX::SetRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10365e80 // FUNCTION: SHH360 0x82744c08
 {
 	TRndVFXCinemaFilters* pCF = static_cast<TRndVFXCinemaFilters*>(pFX);
 	pCF->SetActiveToneMap(m_enable);
@@ -113,7 +113,7 @@ inline void TCinemaFilterToneMapFX::SetRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 
 	pCF->SetToneMappingDampening(m_toneMappingDampening);
 }
 
-inline bool TCinemaFilterToneMapFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio) // FUNCTION: SHH 0x10365f90
+inline bool TCinemaFilterToneMapFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio) // FUNCTION: SHH 0x10365f90 // FUNCTION: SHH360 0x82744ce8
 {
 	if (MixRatio > 1.0)
 	{
@@ -133,7 +133,7 @@ inline bool TCinemaFilterToneMapFX::Interpolate(TXMLSpecialFX* pTargetFXState, T
 	return true;
 }
 
-inline TXMLSpecialFX& TCinemaFilterToneMapFX::operator=(const TXMLSpecialFX& otherEffect) // FUNCTION: SHH 0x10366270
+inline TXMLSpecialFX& TCinemaFilterToneMapFX::operator=(const TXMLSpecialFX& otherEffect) // FUNCTION: SHH 0x10366270 // FUNCTION: SHH360 0x82744dc8
 {
 	AssertType(otherEffect.GetType());
 	TXMLSpecialFX::operator=(otherEffect);

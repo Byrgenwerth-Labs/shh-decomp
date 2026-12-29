@@ -25,8 +25,8 @@ struct TCamComInvestigation : public TCameraControlComponentBase /* +0x0 */, pub
 
 
 
-	RTTI_DECLARE(TCamComInvestigation, TCameraControlComponentBase) // FUNCTION: SHH 0x10d2a690 // FUNCTION: SHH 0x10d2a6c0 // FUNCTION: SHH 0x10d2a740 // FUNCTION: SHH 0x10d2a770 // shv_camcominvestigation.h:28
-    CAMERA_COMPONENT_XML_DECLARE("ComponentInvestigation") // override, shv_camcominvestigation.h:29 // FUNCTION: SHH 0x10d2a790
+	RTTI_DECLARE(TCamComInvestigation, TCameraControlComponentBase) // FUNCTION: SHH 0x10d2a690 // FUNCTION: SHH 0x10d2a6c0 // FUNCTION: SHH 0x10d2a740 // FUNCTION: SHH 0x10d2a770 // shv_camcominvestigation.h:28 // FUNCTION: SHH360 0x82a79e68 // FUNCTION: SHH360 0x82a79ea0 // FUNCTION: SHH360 0x82a79f30 // FUNCTION: SHH360 0x82a79c18
+    CAMERA_COMPONENT_XML_DECLARE("ComponentInvestigation") // override, shv_camcominvestigation.h:29 // FUNCTION: SHH 0x10d2a790 // FUNCTION: SHH360 0x82a79c28
     TCamComInvestigation(); // shv_camcominvestigation.cpp:54
     virtual ~TCamComInvestigation(); // override, shv_camcominvestigation.cpp:62
     virtual void Trigger(); // override, shv_camcominvestigation.cpp:67
@@ -36,7 +36,7 @@ struct TCamComInvestigation : public TCameraControlComponentBase /* +0x0 */, pub
 
 
 
-    virtual int GetComponentId() const { return 0x24; } // override, shv_camcominvestigation.h:39 // FUNCTION: SHH 0x10d2a7b0
+    virtual int GetComponentId() const { return 0x24; } // override, shv_camcominvestigation.h:39 // FUNCTION: SHH 0x10d2a7b0 // FUNCTION: SHH360 0x82a79c38
     virtual void ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime); // override, shv_camcominvestigation.cpp:115
     virtual void GetDebugStrings(TArray<TColorString>& dStrings); // override, shv_camcominvestigation.cpp:154
     virtual const TVector GetAimSource(); // vtbl slot 21, shv_camcominvestigation.cpp:249

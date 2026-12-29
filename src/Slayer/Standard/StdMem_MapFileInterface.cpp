@@ -46,7 +46,7 @@ static DWORD s_dummy;
 
 
 
-void TStdMem_MapFileInterface::ProcessMapFile(const char* szMapFile, unsigned int* pForAddresses, unsigned int nNumAddress, TStackEntry* pDestEntries) // FUNCTION: SHH 0x10103780
+void TStdMem_MapFileInterface::ProcessMapFile(const char* szMapFile, unsigned int* pForAddresses, unsigned int nNumAddress, TStackEntry* pDestEntries) // FUNCTION: SHH 0x10103780 // STUB: SHH360 0x827e16e0
 {
 	TStackEntry* pEntry = m_pEntryHead;
 	while (pEntry)
@@ -222,7 +222,7 @@ void TStdMem_MapFileInterface::ProcessMapFile(const char* szMapFile, unsigned in
 
 
 
-bool IsHex(char c) // FUNCTION: SHH 0x10103f00
+bool IsHex(char c) // FUNCTION: SHH 0x10103f00 // STUB: SHH360 0x827e12a8
 {
 	if ((c >= '0' && c <= '9')
 		|| (c >= 'a' && c <= 'f')
@@ -235,7 +235,7 @@ bool IsHex(char c) // FUNCTION: SHH 0x10103f00
 
 
 
-bool TStdMem_MapFileInterface::ProcessLine(const char* szLine, unsigned int nLineLen, TStackEntry& entry) // FUNCTION: SHH 0x10103f50
+bool TStdMem_MapFileInterface::ProcessLine(const char* szLine, unsigned int nLineLen, TStackEntry& entry) // FUNCTION: SHH 0x10103f50 // STUB: SHH360 0x827e12f0
 {
 	if (nLineLen == 0)
 	{
@@ -603,7 +603,7 @@ bool TStdMem_MapFileInterface::ProcessLine(const char* szLine, unsigned int nLin
 
 
 
-void TStdMem_MapFileInterface::GetCallstackInfoForAddresses(const char* szMapFile, unsigned int* pAddresses, unsigned int nNumAddresses, TStackEntry* pDestEntries) // FUNCTION: SHH 0x10104570
+void TStdMem_MapFileInterface::GetCallstackInfoForAddresses(const char* szMapFile, unsigned int* pAddresses, unsigned int nNumAddresses, TStackEntry* pDestEntries) // FUNCTION: SHH 0x10104570 // STUB: SHH360 0x827e1b60
 {
 	ProcessMapFile(szMapFile, pAddresses, nNumAddresses, pDestEntries);
 }

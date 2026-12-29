@@ -32,24 +32,24 @@
 
 
 
-TAIAStarNodePlanner::TAIAStarNodePlanner() // FUNCTION: SHH 0x105df560
+TAIAStarNodePlanner::TAIAStarNodePlanner() // FUNCTION: SHH 0x105df560 // FUNCTION: SHH360 0x825ba348
 	: m_pAStar(0)
 {
 	m_worldStateCur.ResetWS();
 	m_worldStateGoal.ResetWS();
 }
 
-TAIAStarNodePlanner::~TAIAStarNodePlanner() // FUNCTION: SHH 0x105df660
+TAIAStarNodePlanner::~TAIAStarNodePlanner() // FUNCTION: SHH 0x105df660 // FUNCTION: SHH360 0x825b9b18
 {
 
 }
 
-void TAIAStarNodePlanner::RenderDebug(TAI* pAI) const // FUNCTION: SHH 0x105df6d0
+void TAIAStarNodePlanner::RenderDebug(TAI* pAI) const // FUNCTION: SHH 0x105df6d0 // FUNCTION: SHH360 0x825b9b68
 {
 
 }
 
-void TAIAStarNodePlanner::DebugText(TString& text, TAI* pAI) const // FUNCTION: SHH 0x105df6e0
+void TAIAStarNodePlanner::DebugText(TString& text, TAI* pAI) const // FUNCTION: SHH 0x105df6e0 // FUNCTION: SHH360 0x825ba468
 {
 	TAIAStarMapPlanner* pMap = m_pAStar->GetAStarMap();
 	if (pMap)
@@ -81,14 +81,14 @@ void TAIAStarNodePlanner::DebugText(TString& text, TAI* pAI) const // FUNCTION: 
 
 
 
-TAIAStarGoalPlanner::TAIAStarGoalPlanner() // FUNCTION: SHH 0x105df760
+TAIAStarGoalPlanner::TAIAStarGoalPlanner() // FUNCTION: SHH 0x105df760 // FUNCTION: SHH360 0x825b9b70
 {
 	m_AStarNodeDestID = (unsigned int)-1;
 	m_pAStarMapPlanner = 0;
 	m_pAIGoal = 0;
 }
 
-TAIAStarGoalPlanner::~TAIAStarGoalPlanner() // FUNCTION: SHH 0x105df790
+TAIAStarGoalPlanner::~TAIAStarGoalPlanner() // FUNCTION: SHH 0x105df790 // FUNCTION: SHH360 0x825b9b88
 {
 }
 
@@ -100,7 +100,7 @@ TAIAStarGoalPlanner::~TAIAStarGoalPlanner() // FUNCTION: SHH 0x105df790
 
 
 
-void TAIAStarGoalPlanner::InitAStarGoalPlanner(TAI* pAI, TAIAStarMapPlanner* pAStarMapPlanner, TAIGoalBase* pGoal) // FUNCTION: SHH 0x105df7a0
+void TAIAStarGoalPlanner::InitAStarGoalPlanner(TAI* pAI, TAIAStarMapPlanner* pAStarMapPlanner, TAIGoalBase* pGoal) // FUNCTION: SHH 0x105df7a0 // FUNCTION: SHH360 0x825b9b90
 {
 	m_pAI = pAI;
 	m_pAStarMapPlanner = pAStarMapPlanner;
@@ -116,7 +116,7 @@ void TAIAStarGoalPlanner::InitAStarGoalPlanner(TAI* pAI, TAIAStarMapPlanner* pAS
 
 
 
-float TAIAStarGoalPlanner::GetHeuristicDistance(TAIAStarNodePlanner* pAStarNode) // FUNCTION: SHH 0x105df7d0
+float TAIAStarGoalPlanner::GetHeuristicDistance(TAIAStarNodePlanner* pAStarNode) // FUNCTION: SHH 0x105df7d0 // FUNCTION: SHH360 0x825ba500
 {
 
 
@@ -174,7 +174,7 @@ float TAIAStarGoalPlanner::GetHeuristicDistance(TAIAStarNodePlanner* pAStarNode)
 
 
 
-float TAIAStarGoalPlanner::GetActualCost(TAI* pAI, TAIAStarNodePlanner* pAStarNodeA, TAIAStarNodePlanner* pAStarNodeB) // FUNCTION: SHH 0x105df8e0
+float TAIAStarGoalPlanner::GetActualCost(TAI* pAI, TAIAStarNodePlanner* pAStarNodeA, TAIAStarNodePlanner* pAStarNodeB) // FUNCTION: SHH 0x105df8e0 // FUNCTION: SHH360 0x825ba5e8
 {
 
 
@@ -203,7 +203,7 @@ float TAIAStarGoalPlanner::GetActualCost(TAI* pAI, TAIAStarNodePlanner* pAStarNo
 
 
 
-bool TAIAStarGoalPlanner::IsSearchFinished(TAIAStarNodePlanner* pAStarNode) // FUNCTION: SHH 0x105df950
+bool TAIAStarGoalPlanner::IsSearchFinished(TAIAStarNodePlanner* pAStarNode) // FUNCTION: SHH 0x105df950 // FUNCTION: SHH360 0x825bac68
 {
 
 
@@ -231,7 +231,7 @@ bool TAIAStarGoalPlanner::IsSearchFinished(TAIAStarNodePlanner* pAStarNode) // F
 
 
 
-bool TAIAStarGoalPlanner::IsPlanValid(TAIAStarNodePlanner* pAStarNode) // FUNCTION: SHH 0x105df990
+bool TAIAStarGoalPlanner::IsPlanValid(TAIAStarNodePlanner* pAStarNode) // FUNCTION: SHH 0x105df990 // FUNCTION: SHH360 0x825ba660
 {
 
 
@@ -336,7 +336,7 @@ bool TAIAStarGoalPlanner::IsPlanValid(TAIAStarNodePlanner* pAStarNode) // FUNCTI
 
 
 
-void TAIAStarStoragePlanner::InitAStarStoragePlanner(TAIAStarPlanner* pAStarMachine) // FUNCTION: SHH 0x105dff10
+void TAIAStarStoragePlanner::InitAStarStoragePlanner(TAIAStarPlanner* pAStarMachine) // FUNCTION: SHH 0x105dff10 // FUNCTION: SHH360 0x825baa40
 {
 	m_pAIAStarMachine = pAStarMachine;
 	m_NodePool.PreAllocate(TAITools::GetNumActions() + 1);
@@ -350,7 +350,7 @@ void TAIAStarStoragePlanner::InitAStarStoragePlanner(TAIAStarPlanner* pAStarMach
 
 
 
-TAIAStarNodePlanner* TAIAStarStoragePlanner::CreateAStarNode(unsigned int AStarNodeID) // FUNCTION: SHH 0x105dff40
+TAIAStarNodePlanner* TAIAStarStoragePlanner::CreateAStarNode(unsigned int AStarNodeID) // FUNCTION: SHH 0x105dff40 // FUNCTION: SHH360 0x825bb378
 {
 
 
@@ -375,7 +375,7 @@ TAIAStarNodePlanner* TAIAStarStoragePlanner::CreateAStarNode(unsigned int AStarN
 
 
 
-void TAIAStarStoragePlanner::DestroyAStarNode(TAIAStarNodePlanner* pAStarNode) // FUNCTION: SHH 0x105dffa0
+void TAIAStarStoragePlanner::DestroyAStarNode(TAIAStarNodePlanner* pAStarNode) // FUNCTION: SHH 0x105dffa0 // FUNCTION: SHH360 0x825baa80
 {
 	m_NodePool.Free(pAStarNode);
 }
@@ -396,7 +396,7 @@ void TAIAStarStoragePlanner::DestroyAStarNode(TAIAStarNodePlanner* pAStarNode) /
 
 
 
-TAIAStarMapPlanner::TAIAStarMapPlanner() // FUNCTION: SHH 0x105dffc0
+TAIAStarMapPlanner::TAIAStarMapPlanner() // FUNCTION: SHH 0x105dffc0 // FUNCTION: SHH360 0x825bb058
 {
 	m_pAI = 0;
 	m_bEffectTableBuilt = false;
@@ -404,7 +404,7 @@ TAIAStarMapPlanner::TAIAStarMapPlanner() // FUNCTION: SHH 0x105dffc0
 
 }
 
-TAIAStarMapPlanner::~TAIAStarMapPlanner() // FUNCTION: SHH 0x105e0030
+TAIAStarMapPlanner::~TAIAStarMapPlanner() // FUNCTION: SHH 0x105e0030 // FUNCTION: SHH360 0x825bb0e0
 {
 }
 
@@ -416,7 +416,7 @@ TAIAStarMapPlanner::~TAIAStarMapPlanner() // FUNCTION: SHH 0x105e0030
 
 
 
-void TAIAStarMapPlanner::BuildEffectActionsTable() // FUNCTION: SHH 0x105e0080
+void TAIAStarMapPlanner::BuildEffectActionsTable() // FUNCTION: SHH 0x105e0080 // STUB: SHH360 0x825bc100
 {
 	if (m_bEffectTableBuilt)
 		return;
@@ -495,7 +495,7 @@ void TAIAStarMapPlanner::BuildEffectActionsTable() // FUNCTION: SHH 0x105e0080
 
 
 
-void TAIAStarMapPlanner::InitAStarMapPlanner(TAI* pAI) // FUNCTION: SHH 0x105e01d0
+void TAIAStarMapPlanner::InitAStarMapPlanner(TAI* pAI) // FUNCTION: SHH 0x105e01d0 // FUNCTION: SHH360 0x825b9ba0
 {
 	if (m_pAI == pAI)
 		return;
@@ -511,7 +511,7 @@ void TAIAStarMapPlanner::InitAStarMapPlanner(TAI* pAI) // FUNCTION: SHH 0x105e01
 
 
 
-int CompareActions(const EAIActionType* arg1, const EAIActionType* arg2) // FUNCTION: SHH 0x105e0200
+int CompareActions(const EAIActionType* arg1, const EAIActionType* arg2) // FUNCTION: SHH 0x105e0200 // FUNCTION: SHH360 0x825b9bb8
 {
 	if (!arg1 || !arg2)
 		return 0;
@@ -550,7 +550,7 @@ int CompareActions(const EAIActionType* arg1, const EAIActionType* arg2) // FUNC
 
 
 
-int TAIAStarMapPlanner::GetNumAStarNeighbors(TAI* pAI, TAIAStarNodePlanner* pAStarNode) // FUNCTION: SHH 0x105e02c0
+int TAIAStarMapPlanner::GetNumAStarNeighbors(TAI* pAI, TAIAStarNodePlanner* pAStarNode) // FUNCTION: SHH 0x105e02c0 // STUB: SHH360 0x825bb570
 {
 
 	if (!pAStarNode)
@@ -689,7 +689,7 @@ int TAIAStarMapPlanner::GetNumAStarNeighbors(TAI* pAI, TAIAStarNodePlanner* pASt
 
 
 
-unsigned int TAIAStarMapPlanner::GetAStarNeighbor(TAI* pAI, TAIAStarNodePlanner* pAStarNode, int iNeighbor, TAIAStarStoragePlanner* pAStarStorage) // FUNCTION: SHH 0x105e0830
+unsigned int TAIAStarMapPlanner::GetAStarNeighbor(TAI* pAI, TAIAStarNodePlanner* pAStarNode, int iNeighbor, TAIAStarStoragePlanner* pAStarStorage) // FUNCTION: SHH 0x105e0830 // FUNCTION: SHH360 0x825bacb8
 {
 	return m_dNeighborActions[iNeighbor];
 }
@@ -702,7 +702,7 @@ unsigned int TAIAStarMapPlanner::GetAStarNeighbor(TAI* pAI, TAIAStarNodePlanner*
 
 
 
-void TAIAStarMapPlanner::SetAStarFlags(unsigned int AStarNodeID, unsigned int dwFlags, unsigned int dwMask) // FUNCTION: SHH 0x105e0850
+void TAIAStarMapPlanner::SetAStarFlags(unsigned int AStarNodeID, unsigned int dwFlags, unsigned int dwMask) // FUNCTION: SHH 0x105e0850 // FUNCTION: SHH360 0x825b9c70
 {
 
 
@@ -717,7 +717,7 @@ void TAIAStarMapPlanner::SetAStarFlags(unsigned int AStarNodeID, unsigned int dw
 
 
 
-unsigned int TAIAStarMapPlanner::GetAStarFlags(unsigned int AStarNodeID) // FUNCTION: SHH 0x105e0860
+unsigned int TAIAStarMapPlanner::GetAStarFlags(unsigned int AStarNodeID) // FUNCTION: SHH 0x105e0860 // FUNCTION: SHH360 0x825b9c78
 {
 	return 0;
 }
@@ -730,88 +730,88 @@ unsigned int TAIAStarMapPlanner::GetAStarFlags(unsigned int AStarNodeID) // FUNC
 
 
 
-TAIActionBase* TAIAStarMapPlanner::GetAIAction(unsigned int AStarNodeID) // FUNCTION: SHH 0x105e0870
+TAIActionBase* TAIAStarMapPlanner::GetAIAction(unsigned int AStarNodeID) // FUNCTION: SHH 0x105e0870 // FUNCTION: SHH360 0x825b9c80
 {
 	return TAIMgr::GetActionMgr()->GetAIAction((EAIActionType)AStarNodeID);
 }
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x105e0d60 ??_GTAIAStarNodePlanner@@UAEPAXI@Z
+// FUNCTION: SHH 0x105e0d60 ??_GTAIAStarNodePlanner@@UAEPAXI@Z // FUNCTION: SHH360 0x825ba3f0
 
-// FUNCTION: SHH 0x105e0da0 ?IsSet@?$TBitField@$0IA@@@QBE_NI@Z
+// FUNCTION: SHH 0x105e0da0 ?IsSet@?$TBitField@$0IA@@@QBE_NI@Z // STUB: SHH360 0x825b9c90
 template bool TBitField<128>::IsSet(unsigned int) const;
 
-// FUNCTION: SHH 0x105e0e20 ??0?$TArray@W4EAIActionType@@@@QAE@XZ
+// FUNCTION: SHH 0x105e0e20 ??0?$TArray@W4EAIActionType@@@@QAE@XZ // FUNCTION: SHH360 0x825b9d10
 template TArray<EAIActionType>::TArray();
-// FUNCTION: SHH 0x105e0ea0 ??1?$TArray@W4EAIActionType@@@@UAE@XZ
+// FUNCTION: SHH 0x105e0ea0 ??1?$TArray@W4EAIActionType@@@@UAE@XZ // FUNCTION: SHH360 0x825bace8
 template TArray<EAIActionType>::~TArray();
-// FUNCTION: SHH 0x105e0fb0 ?Clear@?$TArray@W4EAIActionType@@@@QAEXXZ
+// FUNCTION: SHH 0x105e0fb0 ?Clear@?$TArray@W4EAIActionType@@@@QAEXXZ // FUNCTION: SHH360 0x825bad60
 template void TArray<EAIActionType>::Clear();
-// FUNCTION: SHH 0x105e1050 ?OnHeapSwitch@?$TArray@W4EAIActionType@@@@UAEXXZ
+// FUNCTION: SHH 0x105e1050 ?OnHeapSwitch@?$TArray@W4EAIActionType@@@@UAEXXZ // FUNCTION: SHH360 0x825b9d68
 template void TArray<EAIActionType>::OnHeapSwitch();
-// FUNCTION: SHH 0x105e1090 ?OnHeapReset@?$TArray@W4EAIActionType@@@@UAEXXZ
+// FUNCTION: SHH 0x105e1090 ?OnHeapReset@?$TArray@W4EAIActionType@@@@UAEXXZ // FUNCTION: SHH360 0x825bada8
 template void TArray<EAIActionType>::OnHeapReset();
-// FUNCTION: SHH 0x105e1170 ?Add@?$TArray@W4EAIActionType@@@@QAEHABW4EAIActionType@@@Z
+// FUNCTION: SHH 0x105e1170 ?Add@?$TArray@W4EAIActionType@@@@QAEHABW4EAIActionType@@@Z // FUNCTION: SHH360 0x825bb478
 template int TArray<EAIActionType>::Add(EAIActionType const&);
-// FUNCTION: SHH 0x105e12c0 ?Sort@?$TArray@W4EAIActionType@@@@QAEXP6AHPBW4EAIActionType@@0@Z@Z
+// FUNCTION: SHH 0x105e12c0 ?Sort@?$TArray@W4EAIActionType@@@@QAEXP6AHPBW4EAIActionType@@0@Z@Z // FUNCTION: SHH360 0x825baa90
 template void TArray<EAIActionType>::Sort(int (__cdecl*)(EAIActionType const*, EAIActionType const*));
-// FUNCTION: SHH 0x105e15c0 ??0?$TArray@U?$TArray@W4EAIActionType@@@@@@QAE@XZ
+// FUNCTION: SHH 0x105e15c0 ??0?$TArray@U?$TArray@W4EAIActionType@@@@@@QAE@XZ // FUNCTION: SHH360 0x825b9ef0
 template TArray<TArray<EAIActionType> >::TArray();
-// FUNCTION: SHH 0x105e1640 ??1?$TArray@U?$TArray@W4EAIActionType@@@@@@UAE@XZ
+// FUNCTION: SHH 0x105e1640 ??1?$TArray@U?$TArray@W4EAIActionType@@@@@@UAE@XZ // FUNCTION: SHH360 0x825bae10
 template TArray<TArray<EAIActionType> >::~TArray();
-// FUNCTION: SHH 0x105e1770 ?OnHeapSwitch@?$TArray@U?$TArray@W4EAIActionType@@@@@@UAEXXZ
+// FUNCTION: SHH 0x105e1770 ?OnHeapSwitch@?$TArray@U?$TArray@W4EAIActionType@@@@@@UAEXXZ // FUNCTION: SHH360 0x825b9f48
 template void TArray<TArray<EAIActionType> >::OnHeapSwitch();
-// FUNCTION: SHH 0x105e17b0 ?OnHeapReset@?$TArray@U?$TArray@W4EAIActionType@@@@@@UAEXXZ
+// FUNCTION: SHH 0x105e17b0 ?OnHeapReset@?$TArray@U?$TArray@W4EAIActionType@@@@@@UAEXXZ // FUNCTION: SHH360 0x825baeb0
 template void TArray<TArray<EAIActionType> >::OnHeapReset();
-// FUNCTION: SHH 0x105e18b0 ?SetLength@?$TArray@U?$TArray@W4EAIActionType@@@@@@QAEXHABU?$TArray@W4EAIActionType@@@@@Z
+// FUNCTION: SHH 0x105e18b0 ?SetLength@?$TArray@U?$TArray@W4EAIActionType@@@@@@QAEXHABU?$TArray@W4EAIActionType@@@@@Z // FUNCTION: SHH360 0x825bc058
 template void TArray<TArray<EAIActionType> >::SetLength(int, TArray<EAIActionType> const&);
-// FUNCTION: SHH 0x105e19f0 ??_E?$TArray@W4EAIActionType@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x105e1a30 ??_G?$TArray@U?$TArray@W4EAIActionType@@@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x105e1a70 ??0?$TArray@W4EAIActionType@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x105e19f0 ??_E?$TArray@W4EAIActionType@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825baf40
+// FUNCTION: SHH 0x105e1a30 ??_G?$TArray@U?$TArray@W4EAIActionType@@@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825baf90
+// FUNCTION: SHH 0x105e1a70 ??0?$TArray@W4EAIActionType@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x825bbaf0
 template TArray<EAIActionType>::TArray(TArray<EAIActionType> const&);
-// FUNCTION: SHH 0x105e1b40 ?At@?$TArray@W4EAIActionType@@@@QAEAAW4EAIActionType@@H@Z
+// FUNCTION: SHH 0x105e1b40 ?At@?$TArray@W4EAIActionType@@@@QAEAAW4EAIActionType@@H@Z // FUNCTION: SHH360 0x825b9fa0
 template EAIActionType& TArray<EAIActionType>::At(int);
-// FUNCTION: SHH 0x105e1c30 ?Sort@?$TArray@W4EAIActionType@@@@QAEXHHP6AHPBW4EAIActionType@@0@Z@Z
+// FUNCTION: SHH 0x105e1c30 ?Sort@?$TArray@W4EAIActionType@@@@QAEXHHP6AHPBW4EAIActionType@@0@Z@Z // FUNCTION: SHH360 0x825ba028
 template void TArray<EAIActionType>::Sort(int, int, int (__cdecl*)(EAIActionType const*, EAIActionType const*));
-// FUNCTION: SHH 0x105e1d40 ?Expand@?$TArray@W4EAIActionType@@@@AAEXH@Z
+// FUNCTION: SHH 0x105e1d40 ?Expand@?$TArray@W4EAIActionType@@@@AAEXH@Z // STUB: SHH360 0x825bb3d0
 template void TArray<EAIActionType>::Expand(int);
-// FUNCTION: SHH 0x105e1de0 ?MoveToNewBuffer@?$TArray@W4EAIActionType@@@@AAEXXZ
+// FUNCTION: SHH 0x105e1de0 ?MoveToNewBuffer@?$TArray@W4EAIActionType@@@@AAEXXZ // FUNCTION: SHH360 0x825bb190
 template void TArray<EAIActionType>::MoveToNewBuffer();
-// FUNCTION: SHH 0x105e1fb0 ?At@?$TArray@U?$TArray@W4EAIActionType@@@@@@QAEAAU?$TArray@W4EAIActionType@@@@H@Z
+// FUNCTION: SHH 0x105e1fb0 ?At@?$TArray@U?$TArray@W4EAIActionType@@@@@@QAEAAU?$TArray@W4EAIActionType@@@@H@Z // FUNCTION: SHH360 0x825ba1b8
 template TArray<EAIActionType>& TArray<TArray<EAIActionType> >::At(int);
-// FUNCTION: SHH 0x105e20a0 ?Erase@?$TArray@U?$TArray@W4EAIActionType@@@@@@QAEXPAU?$TArray@W4EAIActionType@@@@0@Z
+// FUNCTION: SHH 0x105e20a0 ?Erase@?$TArray@U?$TArray@W4EAIActionType@@@@@@QAEXPAU?$TArray@W4EAIActionType@@@@0@Z // FUNCTION: SHH360 0x825bbc08
 template void TArray<TArray<EAIActionType> >::Erase(TArray<EAIActionType>*, TArray<EAIActionType>*);
-// FUNCTION: SHH 0x105e21c0 ?Expand@?$TArray@U?$TArray@W4EAIActionType@@@@@@AAEXH@Z
+// FUNCTION: SHH 0x105e21c0 ?Expand@?$TArray@U?$TArray@W4EAIActionType@@@@@@AAEXH@Z // STUB: SHH360 0x825bbfb0
 template void TArray<TArray<EAIActionType> >::Expand(int);
-// FUNCTION: SHH 0x105e2260 ??4?$TArray@W4EAIActionType@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x105e2260 ??4?$TArray@W4EAIActionType@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x825bbb60
 template TArray<EAIActionType>& TArray<EAIActionType>::operator=(TArray<EAIActionType> const&);
-// FUNCTION: SHH 0x105e2340 ?Add@?$TArray@W4EAIActionType@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x105e2340 ?Add@?$TArray@W4EAIActionType@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x825bba88
 template void TArray<EAIActionType>::Add(TArray<EAIActionType> const&);
-// FUNCTION: SHH 0x105e23d0 ?SetAllocLength@?$TArray@W4EAIActionType@@@@QAEXH@Z
+// FUNCTION: SHH 0x105e23d0 ?SetAllocLength@?$TArray@W4EAIActionType@@@@QAEXH@Z // FUNCTION: SHH360 0x825bb228
 template void TArray<EAIActionType>::SetAllocLength(int);
-// FUNCTION: SHH 0x105e25f0 ?Allocate@?$TArray@W4EAIActionType@@@@CAPAW4EAIActionType@@H@Z
+// FUNCTION: SHH 0x105e25f0 ?Allocate@?$TArray@W4EAIActionType@@@@CAPAW4EAIActionType@@H@Z // FUNCTION: SHH360 0x825ba240
 template EAIActionType* TArray<EAIActionType>::Allocate(int);
-// FUNCTION: SHH 0x105e2640 ?SetAllocLength@?$TArray@U?$TArray@W4EAIActionType@@@@@@QAEXH@Z
+// FUNCTION: SHH 0x105e2640 ?SetAllocLength@?$TArray@U?$TArray@W4EAIActionType@@@@@@QAEXH@Z // FUNCTION: SHH360 0x825bbeb8
 template void TArray<TArray<EAIActionType> >::SetAllocLength(int);
-// FUNCTION: SHH 0x105e27a0 ?Reset@?$TArray@W4EAIActionType@@@@QAEXXZ
+// FUNCTION: SHH 0x105e27a0 ?Reset@?$TArray@W4EAIActionType@@@@QAEXXZ // FUNCTION: SHH360 0x825baaf8
 template void TArray<EAIActionType>::Reset();
-// FUNCTION: SHH 0x105e2870 ?Erase@?$TArray@W4EAIActionType@@@@QAEXPAW4EAIActionType@@0@Z
+// FUNCTION: SHH 0x105e2870 ?Erase@?$TArray@W4EAIActionType@@@@QAEXPAW4EAIActionType@@0@Z // FUNCTION: SHH360 0x825bab60
 template void TArray<EAIActionType>::Erase(EAIActionType*, EAIActionType*);
-// FUNCTION: SHH 0x105e2970 ??$Add@PBW4EAIActionType@@@?$TArray@W4EAIActionType@@@@QAEXPBW4EAIActionType@@0@Z
+// FUNCTION: SHH 0x105e2970 ??$Add@PBW4EAIActionType@@@?$TArray@W4EAIActionType@@@@QAEXPBW4EAIActionType@@0@Z // FUNCTION: SHH360 0x825bb530
 template void TArray<EAIActionType>::Add<EAIActionType const*>(EAIActionType const*, EAIActionType const*);
-// FUNCTION: SHH 0x105e29b0 ?Allocate@?$TArray@U?$TArray@W4EAIActionType@@@@@@CAPAU?$TArray@W4EAIActionType@@@@H@Z
+// FUNCTION: SHH 0x105e29b0 ?Allocate@?$TArray@U?$TArray@W4EAIActionType@@@@@@CAPAU?$TArray@W4EAIActionType@@@@H@Z // FUNCTION: SHH360 0x825ba2f0
 template TArray<EAIActionType>* TArray<TArray<EAIActionType> >::Allocate(int);
-// FUNCTION: SHH 0x105e2a00 ??$UninitializedCopy@PAU?$TArray@W4EAIActionType@@@@PAU1@@opt@@YAXPAU?$TArray@W4EAIActionType@@@@00@Z
+// FUNCTION: SHH 0x105e2a00 ??$UninitializedCopy@PAU?$TArray@W4EAIActionType@@@@PAU1@@opt@@YAXPAU?$TArray@W4EAIActionType@@@@00@Z // FUNCTION: SHH360 0x825bbe58
 template void opt::UninitializedCopy<TArray<EAIActionType>*, TArray<EAIActionType>*>(TArray<EAIActionType>*, TArray<EAIActionType>*, TArray<EAIActionType>*);
-// FUNCTION: SHH 0x105e2ac0 ??$Move@PAU?$TArray@W4EAIActionType@@@@PAU1@@opt@@YAXPAU?$TArray@W4EAIActionType@@@@00@Z
+// FUNCTION: SHH 0x105e2ac0 ??$Move@PAU?$TArray@W4EAIActionType@@@@PAU1@@opt@@YAXPAU?$TArray@W4EAIActionType@@@@00@Z // FUNCTION: SHH360 0x825bbe88
 template void opt::Move<TArray<EAIActionType>*, TArray<EAIActionType>*>(TArray<EAIActionType>*, TArray<EAIActionType>*, TArray<EAIActionType>*);
 
-// FUNCTION: SHH 0x105e12f0 ?PreAllocate@?$TSimplePool@UTAIAStarNodePlanner@@@@QAEXH@Z
+// FUNCTION: SHH 0x105e12f0 ?PreAllocate@?$TSimplePool@UTAIAStarNodePlanner@@@@QAEXH@Z // FUNCTION: SHH360 0x825b9d90
 template void TSimplePool<TAIAStarNodePlanner>::PreAllocate(int);
-// FUNCTION: SHH 0x105e1400 ?Alloc@?$TSimplePool@UTAIAStarNodePlanner@@@@QAEPAUTAIAStarNodePlanner@@XZ
+// FUNCTION: SHH 0x105e1400 ?Alloc@?$TSimplePool@UTAIAStarNodePlanner@@@@QAEPAUTAIAStarNodePlanner@@XZ // STUB: SHH360 0x825bb118
 template TAIAStarNodePlanner* TSimplePool<TAIAStarNodePlanner>::Alloc();
-// FUNCTION: SHH 0x105e14d0 ?Free@?$TSimplePool@UTAIAStarNodePlanner@@@@QAEXPAUTAIAStarNodePlanner@@@Z
+// FUNCTION: SHH 0x105e14d0 ?Free@?$TSimplePool@UTAIAStarNodePlanner@@@@QAEXPAUTAIAStarNodePlanner@@@Z // FUNCTION: SHH360 0x825b9e58
 template void TSimplePool<TAIAStarNodePlanner>::Free(TAIAStarNodePlanner*);
-// FUNCTION: SHH 0x105e1eb0 ?GetMemory@?$TSimplePool@UTAIAStarNodePlanner@@@@AAEPAUSimplePoolNode@1@XZ
+// FUNCTION: SHH 0x105e1eb0 ?GetMemory@?$TSimplePool@UTAIAStarNodePlanner@@@@AAEPAUSimplePoolNode@1@XZ // STUB: SHH360 0x825ba0d8
 template TSimplePool<TAIAStarNodePlanner>::SimplePoolNode* TSimplePool<TAIAStarNodePlanner>::GetMemory();

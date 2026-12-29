@@ -12,18 +12,18 @@ float* TModulatorFunction::m_fCollisionList;
 
 
 
-TModulatorFunction::TModulatorFunction() // FUNCTION: SHH 0x10cad090
+TModulatorFunction::TModulatorFunction() // FUNCTION: SHH 0x10cad090 // FUNCTION: SHH360 0x827db030
 {
 	m_fProgram = 1.0f;
 	m_fProgramList = 0;
 }
 
-TModulatorFunction::~TModulatorFunction() // FUNCTION: SHH 0x10cad2d0
+TModulatorFunction::~TModulatorFunction() // FUNCTION: SHH 0x10cad2d0 // FUNCTION: SHH360 0x827db2d0
 {
 
 }
 
-void TModulatorFunction::GetValueList(int count, float* list) // FUNCTION: SHH 0x10cad2e0
+void TModulatorFunction::GetValueList(int count, float* list) // FUNCTION: SHH 0x10cad2e0 // STUB: SHH360 0x827db2e0
 {
 	switch (m_Function)
 	{
@@ -156,7 +156,7 @@ void TModulatorFunction::GetValueList(int count, float* list) // FUNCTION: SHH 0
 
 }
 
-const char* TModulatorFunction::GetName() // FUNCTION: SHH 0x10cadc20
+const char* TModulatorFunction::GetName() // FUNCTION: SHH 0x10cadc20 // FUNCTION: SHH360 0x827db9c0
 {
 	switch (m_Function)
 	{
@@ -201,12 +201,12 @@ const char* TModulatorFunction::GetName() // FUNCTION: SHH 0x10cadc20
 	return 0;
 }
 
-void TModulatorFunction::SetProgramValue(float fValue) // FUNCTION: SHH 0x10cadd20
+void TModulatorFunction::SetProgramValue(float fValue) // FUNCTION: SHH 0x10cadd20 // FUNCTION: SHH360 0x827dbb10
 {
 	m_fProgram = fValue;
 }
 
-bool TModulatorFunction::IsName(const char* isname) // FUNCTION: SHH 0x10cadd40
+bool TModulatorFunction::IsName(const char* isname) // FUNCTION: SHH 0x10cadd40 // FUNCTION: SHH360 0x827dbb18
 {
 	if (StrCmp(GetName(), isname) == 0) return true;
 	return false;
@@ -214,4 +214,4 @@ bool TModulatorFunction::IsName(const char* isname) // FUNCTION: SHH 0x10cadd40
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10cadd70 ??_GTModulatorFunction@@UAEPAXI@Z
+// FUNCTION: SHH 0x10cadd70 ??_GTModulatorFunction@@UAEPAXI@Z // STUB: SHH360 0x827dbb60

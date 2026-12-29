@@ -13,7 +13,7 @@
 #include "../../GHavokPhysics/HavokShapes.h"
 
 
-INSTANCE_IMPLEMENT(ICollisionPrimitive, IEntity) // FUNCTION: SHH 0x10280110 // FUNCTION: SHH 0x10280120 // FUNCTION: SHH 0x10280130 // FUNCTION: SHH 0x10280140 // FUNCTION: SHH 0x10280150
+INSTANCE_IMPLEMENT(ICollisionPrimitive, IEntity) // FUNCTION: SHH 0x10280110 // FUNCTION: SHH 0x10280120 // FUNCTION: SHH 0x10280130 // FUNCTION: SHH 0x10280140 // FUNCTION: SHH 0x10280150 // FUNCTION: SHH360 0x8236a398 // FUNCTION: SHH360 0x8236a3a8 // FUNCTION: SHH360 0x8236a3b8 // FUNCTION: SHH360 0x8236a3c0 // STUB: SHH360 0x8236a3d0
 
 
 
@@ -53,7 +53,7 @@ INSTANCE_IMPLEMENT(ICollisionPrimitive, IEntity) // FUNCTION: SHH 0x10280110 // 
 
 
 
-ICollisionPrimitive::ICollisionPrimitive() // FUNCTION: SHH 0x10280190
+ICollisionPrimitive::ICollisionPrimitive() // FUNCTION: SHH 0x10280190 // FUNCTION: SHH360 0x8236aa80
 	: m_Invulnerable(true)
 	, m_BoundRadius(16.0f)
 	, m_BoundWidth(64.0f)
@@ -72,7 +72,7 @@ ICollisionPrimitive::ICollisionPrimitive() // FUNCTION: SHH 0x10280190
 
 
 
-const char* ICollisionPrimitive::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x102802f0
+const char* ICollisionPrimitive::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x102802f0 // FUNCTION: SHH360 0x8236a400
 {
 	return "CollisionPrimitive";
 }
@@ -81,7 +81,7 @@ const char* ICollisionPrimitive::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x1
 
 
 
-void ICollisionPrimitive::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x10280300
+void ICollisionPrimitive::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x10280300 // STUB: SHH360 0x8236c898
 {
 	dList.Add(new TCollisionPrimitiveShapeHandler(this));
 
@@ -93,7 +93,7 @@ void ICollisionPrimitive::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) 
 
 
 
-void ICollisionPrimitive::Prop_Serialize() // FUNCTION: SHH 0x102803a0
+void ICollisionPrimitive::Prop_Serialize() // FUNCTION: SHH 0x102803a0 // STUB: SHH360 0x8236ca00
 {
 	IObject::Prop_Serialize();
 
@@ -176,7 +176,7 @@ void ICollisionPrimitive::Prop_Serialize() // FUNCTION: SHH 0x102803a0
 
 
 
-bool ICollisionPrimitive::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10280670
+bool ICollisionPrimitive::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10280670 // FUNCTION: SHH360 0x8236ac98
 {
 	IEntity::SerializePersistentData(aArchive);
 
@@ -206,7 +206,7 @@ bool ICollisionPrimitive::SerializePersistentData(TArchive& aArchive) // FUNCTIO
 
 	return aArchive.errorMessage == 0;
 }
-bool ICollisionPrimitive::Init() // FUNCTION: SHH 0x10280780
+bool ICollisionPrimitive::Init() // FUNCTION: SHH 0x10280780 // STUB: SHH360 0x8236b150
 {
 	if (!IObject::Init())
 		return false;
@@ -283,7 +283,7 @@ bool ICollisionPrimitive::Init() // FUNCTION: SHH 0x10280780
 	return true;
 }
 
-void ICollisionPrimitive::Ghost() // FUNCTION: SHH 0x102814c0
+void ICollisionPrimitive::Ghost() // FUNCTION: SHH 0x102814c0 // FUNCTION: SHH360 0x8236a410
 {
 	IEntity::Ghost();
 	if (m_physicsRep)
@@ -296,7 +296,7 @@ void ICollisionPrimitive::Ghost() // FUNCTION: SHH 0x102814c0
 
 
 
-void ICollisionPrimitive::UnGhost() // FUNCTION: SHH 0x10281500
+void ICollisionPrimitive::UnGhost() // FUNCTION: SHH 0x10281500 // FUNCTION: SHH360 0x8236a450
 {
 	IEntity::UnGhost();
 	if (m_physicsRep)
@@ -309,7 +309,7 @@ void ICollisionPrimitive::UnGhost() // FUNCTION: SHH 0x10281500
 
 
 
-void ICollisionPrimitive::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x10281540
+void ICollisionPrimitive::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x10281540 // FUNCTION: SHH360 0x8236b828
 {
 	IEntity::Event_Bump(params, output);
 
@@ -321,7 +321,7 @@ void ICollisionPrimitive::Event_Bump(const TEventParams_Bump& params, TEventOutp
 
 
 
-void ICollisionPrimitive::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0x102815a0
+void ICollisionPrimitive::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0x102815a0 // FUNCTION: SHH360 0x8236b888
 {
 
 
@@ -351,7 +351,7 @@ void ICollisionPrimitive::Event_TakeDamage(TEventParams_TakeDamage& params) // F
 
 
 
-bool ICollisionPrimitive::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x102816c0
+bool ICollisionPrimitive::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x102816c0 // STUB: SHH360 0x8236cc68
 {
 	IObject::GetDebugWatchInfo(dList, mode, worldOrigin);
 
@@ -406,44 +406,44 @@ bool ICollisionPrimitive::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned 
 	return true;
 }
 
-// FUNCTION: SHH 0x10283b80 ?GetTypeInfo@ICollisionPrimitive@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10283bb0 ?IsTypeOf@ICollisionPrimitive@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10283c40 ?GetParentTypeInfo@ICollisionPrimitive@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10283c70 ?GetTypeName@ICollisionPrimitive@@UAEPBDXZ
-// FUNCTION: SHH 0x10283c90 ?IsEditorType@ICollisionPrimitive@@UBE_NXZ
-// FUNCTION: SHH 0x10283ca0 ??_EICollisionPrimitive@@UAEPAXI@Z
+// FUNCTION: SHH 0x10283b80 ?GetTypeInfo@ICollisionPrimitive@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8236ab58
+// FUNCTION: SHH 0x10283bb0 ?IsTypeOf@ICollisionPrimitive@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8236ab90
+// FUNCTION: SHH 0x10283c40 ?GetParentTypeInfo@ICollisionPrimitive@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8236ac20
+// FUNCTION: SHH 0x10283c70 ?GetTypeName@ICollisionPrimitive@@UAEPBDXZ // FUNCTION: SHH360 0x8236ab40
+// FUNCTION: SHH 0x10283c90 ?IsEditorType@ICollisionPrimitive@@UBE_NXZ // FUNCTION: SHH360 0x8236ab50
+// FUNCTION: SHH 0x10283ca0 ??_EICollisionPrimitive@@UAEPAXI@Z // FUNCTION: SHH360 0x8236b0e8
 
 
 
 struct TWatchText;
 
 // FUNCTION: SHH 0x10283d40 ??1TWatchText@@QAE@XZ
-// FUNCTION: SHH 0x10284030 ?Expand@?$TArray@UTWatchText@@@@AAEXH@Z
-// FUNCTION: SHH 0x102842c0 ?Allocate@?$TArray@UTWatchText@@@@CAPAUTWatchText@@H@Z
-// FUNCTION: SHH 0x10284310 ??$UninitializedCopy@PAUTWatchText@@PAU1@@opt@@YAXPAUTWatchText@@00@Z
-// FUNCTION: SHH 0x102843f0 ?Erase@?$TArray@UTWatchText@@@@QAEXPAUTWatchText@@0@Z
-// FUNCTION: SHH 0x102844e0 ??$MoveOpt@PAUTWatchText@@PAU1@@detail@opt@@YAXPAUTWatchText@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x10284030 ?Expand@?$TArray@UTWatchText@@@@AAEXH@Z // STUB: SHH360 0x8236c7f0
+// FUNCTION: SHH 0x102842c0 ?Allocate@?$TArray@UTWatchText@@@@CAPAUTWatchText@@H@Z // FUNCTION: SHH360 0x8236a910
+// FUNCTION: SHH 0x10284310 ??$UninitializedCopy@PAUTWatchText@@PAU1@@opt@@YAXPAUTWatchText@@00@Z // FUNCTION: SHH360 0x8236bd98
+// FUNCTION: SHH 0x102843f0 ?Erase@?$TArray@UTWatchText@@@@QAEXPAUTWatchText@@0@Z // FUNCTION: SHH360 0x8236bdc8
+// FUNCTION: SHH 0x102844e0 ??$MoveOpt@PAUTWatchText@@PAU1@@detail@opt@@YAXPAUTWatchText@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8236b088
 
 template void TArray<TWatchText>::Expand(int);
 template TWatchText* TArray<TWatchText>::Allocate(int);
 template void TArray<TWatchText>::Erase(TWatchText*, TWatchText*);
 
-// FUNCTION: SHH 0x10283e00 ?Add@?$TArray@UTWatchText@@@@QAEHABUTWatchText@@@Z
+// FUNCTION: SHH 0x10283e00 ?Add@?$TArray@UTWatchText@@@@QAEHABUTWatchText@@@Z // FUNCTION: SHH360 0x8236c918
 template int TArray<TWatchText>::Add(TWatchText const&);
-// FUNCTION: SHH 0x102840d0 ?MoveToNewBuffer@?$TArray@UTWatchText@@@@AAEXXZ
+// FUNCTION: SHH 0x102840d0 ?MoveToNewBuffer@?$TArray@UTWatchText@@@@AAEXXZ // FUNCTION: SHH360 0x8236c538
 template void TArray<TWatchText>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10284150 ?SetAllocLength@?$TArray@UTWatchText@@@@QAEXH@Z
+// FUNCTION: SHH 0x10284150 ?SetAllocLength@?$TArray@UTWatchText@@@@QAEXH@Z // FUNCTION: SHH360 0x8236c5c8
 template void TArray<TWatchText>::SetAllocLength(int);
 
-// FUNCTION: SHH 0x102845d0 ?CreateInstance@?$TScriptDefTemplate@UICollisionPrimitive@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10284750 ?GetTypeInfo@?$TScriptDefTemplate@UICollisionPrimitive@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10284780 ?CreateDefaultInstance@?$TScriptDefTemplate@UICollisionPrimitive@@@@MAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10284920 ??_G?$TScriptDefTemplate@UICollisionPrimitive@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x102845d0 ?CreateInstance@?$TScriptDefTemplate@UICollisionPrimitive@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8236a4f8
+// FUNCTION: SHH 0x10284750 ?GetTypeInfo@?$TScriptDefTemplate@UICollisionPrimitive@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8236add0
+// FUNCTION: SHH 0x10284780 ?CreateDefaultInstance@?$TScriptDefTemplate@UICollisionPrimitive@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8236ae08
+// FUNCTION: SHH 0x10284920 ??_G?$TScriptDefTemplate@UICollisionPrimitive@@@@UAEPAXI@Z // STUB: SHH360 0x8236a5d0
 
 // FUNCTION: SHH 0x10283d60 ??0TInstHandleData@@QAE@XZ
-// FUNCTION: SHH 0x10283dc0 ??_GTCollisionPrimitiveShapeHandler@@UAEPAXI@Z
+// FUNCTION: SHH 0x10283dc0 ??_GTCollisionPrimitiveShapeHandler@@UAEPAXI@Z // FUNCTION: SHH360 0x8236c6c0
 
-TCollisionPrimitiveShapeHandler::TCollisionPrimitiveShapeHandler(ICollisionPrimitive* pBound) // FUNCTION: SHH 0x10281b30
+TCollisionPrimitiveShapeHandler::TCollisionPrimitiveShapeHandler(ICollisionPrimitive* pBound) // FUNCTION: SHH 0x10281b30 // STUB: SHH360 0x8236c438
 {
 	m_pBound = pBound;
 
@@ -500,7 +500,7 @@ TCollisionPrimitiveShapeHandler::TCollisionPrimitiveShapeHandler(ICollisionPrimi
 	}
 }
 
-bool TCollisionPrimitiveShapeHandler::OnHandleUpdate(TInstHandleData* pInstHandleData) // FUNCTION: SHH 0x10282950
+bool TCollisionPrimitiveShapeHandler::OnHandleUpdate(TInstHandleData* pInstHandleData) // FUNCTION: SHH 0x10282950 // STUB: SHH360 0x8236a490
 {
 	switch (m_pBound->GetBoundType())
 	{

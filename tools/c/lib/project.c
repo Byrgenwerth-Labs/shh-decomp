@@ -105,10 +105,18 @@ void project_load(Project *p)
     p->main_root = main_checkout(p->root);
     StrMap k = {0};
     StrVec v = {0};
-    char *tp = path_join(p->root, "config\\target.tsv");
+    const char *tgt = getenv("SHH_TARGET");
+    char *trel = (tgt && *tgt) ? xsprintf("config\\target-%s.tsv", tgt) : xstrdup("config\\target.tsv");
+    char *tp = path_join(p->root, trel);
+    if (tgt && *tgt && !file_exists(tp)) { free(tp); tp = path_join(p->root, "config\\target.tsv"); }
+    free(trel);
     if (!read_kv(tp, &k, &v)) die("cannot read %s", tp);
     free(tp);
     p->module = kv(&k, &v, "module", NULL);
+    char *arch = kv(&k, &v, "arch", "x86");
+    p->is_ppc = !_stricmp(arch, "ppc") || !_stricmp(arch, "x360") || !_stricmp(arch, "xenon");
+    free(arch);
+    p->flags_directive = kv(&k, &v, "flags_directive", p->is_ppc ? "// flags-x360:" : "// flags:");
     p->binary = kv(&k, &v, "binary", NULL);
     p->binary_sha256 = kv(&k, &v, "binary_sha256", NULL);
     p->map_name = kv(&k, &v, "map", NULL);
@@ -132,19 +140,22 @@ void project_load(Project *p)
         if (!read_kv(lp, &lk, &lv)) { free(lp); lp = NULL; }
     }
     p->local_path = lp;
-    char *def_retail = path_join(p->main_root, "_extracted\\WIN");
-    p->retail_dir = local_or(&lk, &lv, "retail_dir", NULL, def_retail, &p->retail_dir_from);
+    char *def_x360 = path_join(p->main_root, "_extracted\\X360");
+    p->x360_dir = local_or(&lk, &lv, "x360_dir", NULL, def_x360, &p->x360_dir_from);
+    char *def_retail = p->is_ppc ? xstrdup(p->x360_dir) : path_join(p->main_root, "_extracted\\WIN");
+    p->retail_dir = local_or(&lk, &lv, p->is_ppc ? "x360_dir" : "retail_dir", NULL, def_retail, &p->retail_dir_from);
     // VS80COMNTOOLS, set by the VS 2005 installer, is "<vc8_dir>\Common7\Tools\".
     char *def_vc8 = env_dir("VS80COMNTOOLS", 2);
     p->vc8_dir = local_or(&lk, &lv, "vc8_dir", def_vc8 ? "VS80COMNTOOLS" : NULL,
                           def_vc8 ? def_vc8 : "C:\\Program Files (x86)\\Microsoft Visual Studio 8", &p->vc8_dir_from);
+    char *def_xdk = path_join(p->main_root, "_tools\\xdk6534\\XDK");
+    p->xdk_dir = local_or(&lk, &lv, "xdk_dir", NULL, def_xdk, &p->xdk_dir_from);
     // DXSDK_DIR, set by the DirectX SDK installer, is the SDK's root.
     char *dx = env_dir("DXSDK_DIR", 0), *def_dx = dx ? path_join(dx, "Include") : NULL;
     p->include_extra = local_or(&lk, &lv, "include_extra", def_dx ? "DXSDK_DIR" : NULL, def_dx ? def_dx : "",
                                 &p->include_extra_from);
-    char *def_x360 = path_join(p->main_root, "_extracted\\X360");
-    p->x360_dir = local_or(&lk, &lv, "x360_dir", NULL, def_x360, &p->x360_dir_from);
     p->game_dir = local_or(&lk, &lv, "game_dir", NULL, "", &p->game_dir_from);
+    free(def_xdk);
     free(def_x360);
     free(def_retail);
     free(def_vc8);
@@ -364,23 +375,30 @@ static char *combine_flags(const char *cflags, const char *uf)
     return out;
 }
 
-// The unit's directives in its first 40 lines: "// flags:", "// path:" and any number of "// include:" (an original
-// include directory of the unit's own project, spelled as that project spelled it; searched before include_dirs).
-static void unit_options(const char *src_path, bool use_flags, char **flags, char **path, char **includes)
+// The unit's directives in its first 40 lines: flags_directive ("// flags:" or "// flags-x360:"), "// path:" and
+// any number of "// include:".
+static void unit_options(const Project *p, const char *src_path, bool use_flags, char **flags, char **path, char **includes)
 {
     char *text = (char *)read_file(src_path, NULL);
     char *line = text;
+    size_t flen = strlen(p->flags_directive);
     for (int lineno = 1; line && lineno <= 40; lineno++) {
         char *nl = strchr(line, '\n');
         if (nl) *nl = '\0';
         char *l = trim(line);
-        if (use_flags && !*flags && starts_with(l, "// flags:")) *flags = xstrdup(trim(l + 9));
+        if (use_flags && !*flags && starts_with(l, p->flags_directive)) *flags = xstrdup(trim(l + flen));
         if (starts_with(l, "// path:")) {
             if (*path) die("%s:%d: duplicate // path: directive", src_path, lineno);
             *path = xstrdup(trim(l + 8));
         }
         if (starts_with(l, "// include:")) {
-            char *t = xsprintf("%s /I\"%s\"", *includes ? *includes : "", trim(l + 11));
+            const char *incd = trim(l + 11);
+            char *rewritten = NULL;
+            if (p->is_ppc && *p->orig_root && !_strnicmp(incd, "c:\\slayer\\PC", 12) &&
+                (!incd[12] || incd[12] == '\\' || incd[12] == '/'))
+                rewritten = xsprintf("%s%s", p->orig_root, incd + 12);
+            char *t = xsprintf("%s /I\"%s\"", *includes ? *includes : "", rewritten ? rewritten : incd);
+            free(rewritten);
             free(*includes);
             *includes = t;
         }
@@ -555,10 +573,17 @@ static char *orig_spelling(const Project *p, const char *path, const char *unit_
 
 static int run_cl(const Project *p, const char *args, const char *out_path, const char *err_path)
 {
-    char *cmd = xsprintf("\"%s\\VC\\bin\\cl.exe\" %s", p->vc8_dir, args);
-    char *path = xsprintf("%s\\VC\\bin;%s\\Common7\\IDE;C:\\Windows\\System32", p->vc8_dir, p->vc8_dir);
-    char *include = xsprintf("%s\\VC\\include;%s\\VC\\PlatformSDK\\Include%s%s", p->vc8_dir, p->vc8_dir,
-                             *p->include_extra ? ";" : "", p->include_extra);
+    char *cmd, *path, *include;
+    if (p->is_ppc) {
+        cmd = xsprintf("\"%s\\bin\\win32\\cl.exe\" %s", p->xdk_dir, args);
+        path = xsprintf("%s\\bin\\win32;C:\\Windows\\System32", p->xdk_dir);
+        include = xsprintf("%s\\include\\xbox", p->xdk_dir);
+    } else {
+        cmd = xsprintf("\"%s\\VC\\bin\\cl.exe\" %s", p->vc8_dir, args);
+        path = xsprintf("%s\\VC\\bin;%s\\Common7\\IDE;C:\\Windows\\System32", p->vc8_dir, p->vc8_dir);
+        include = xsprintf("%s\\VC\\include;%s\\VC\\PlatformSDK\\Include%s%s", p->vc8_dir, p->vc8_dir,
+                           *p->include_extra ? ";" : "", p->include_extra);
+    }
     int code = run_process(cmd, NULL, out_path, err_path, path, include, "");
     free(cmd);
     free(path);
@@ -679,7 +704,7 @@ int compile_unit(const Project *p, const char *src_path, const char *obj_path, c
                  const char *extra_flags, bool use_unit_flags)
 {
     char *uf = NULL, *unit_path = NULL, *unit_inc = NULL;
-    unit_options(src_path, use_unit_flags, &uf, &unit_path, &unit_inc);
+    unit_options(p, src_path, use_unit_flags, &uf, &unit_path, &unit_inc);
     char *inc = project_path(p, "include");
     char *orig = orig_spelling(p, src_path, unit_path);
     const char *cl_src = orig ? orig : src_path;

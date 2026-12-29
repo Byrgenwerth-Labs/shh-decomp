@@ -49,7 +49,7 @@ struct TCollisionResponseParams;
 
 // Member offsets in the comments are PC (X360 + 0x10 from IInstance).
 struct IPickup : public IMesh /* +0x0 */ {
-	INSTANCE_DECLARE(IPickup, IMesh, true) // FUNCTION: SHH 0x10437310 // FUNCTION: SHH 0x10437340 // FUNCTION: SHH 0x104373e0 // FUNCTION: SHH 0x10437410 // FUNCTION: SHH 0x10437430
+	INSTANCE_DECLARE(IPickup, IMesh, true) // FUNCTION: SHH 0x10437310 // FUNCTION: SHH 0x10437340 // FUNCTION: SHH 0x104373e0 // FUNCTION: SHH 0x10437410 // FUNCTION: SHH 0x10437430 // FUNCTION: SHH360 0x8249d370 // FUNCTION: SHH360 0x8249d3a8 // FUNCTION: SHH360 0x8249d438 // FUNCTION: SHH360 0x8249d0b8 // FUNCTION: SHH360 0x8249d0c8
 	int m_moveMode; /* +0x390 */
 	IObject* GetPickedUpTrigger();
 	void SetPickedUpTrigger(IObject*);
@@ -59,8 +59,8 @@ struct IPickup : public IMesh /* +0x0 */ {
 	virtual bool QueryReactionClassify(TArray<TString>& dList) const; // override, ipickup.cpp:2281
 	virtual int GetPower() const; // vtbl slot 175, ipickup.cpp:1137
 	virtual void GetAsTarget(TGTargetProspect& aProspect, const IObject* pTriggerer, const TGTargeterTransform& aTransform) const; // override, ipickup.cpp:3140
-	virtual bool IsObjectTriggerActivateReady() { return true; } // vtbl slot 176, ipickup.h:91 // FUNCTION: SHH 0x10437440
-	virtual bool CanInteractFade() { return GetHand() == 2; } // vtbl slot 177, ipickup.h:92 // FUNCTION: SHH 0x10437450
+	virtual bool IsObjectTriggerActivateReady() { return true; } // vtbl slot 176, ipickup.h:91 // FUNCTION: SHH 0x10437440 // FUNCTION: SHH360 0x8249d0d0
+	virtual bool CanInteractFade() { return GetHand() == 2; } // vtbl slot 177, ipickup.h:92 // FUNCTION: SHH 0x10437450 // STUB: SHH360 0x8249d0d8
 	virtual bool SetAnimation(TString, bool, float); // vtbl slot 178, ipickup.cpp:662
 	virtual void Position(); // vtbl slot 179, ipickup.cpp:3160
 	virtual bool HandlePickup(IPickup* pickedUpItem); // vtbl slot 180, ipickup.cpp:2679
@@ -84,11 +84,11 @@ struct IPickup : public IMesh /* +0x0 */ {
 	virtual void Pack(); // vtbl slot 196, ipickup.cpp:2987
 	virtual void SpecialTickCases(); // vtbl slot 197, ipickup.cpp:1157
 	virtual void SetGravity(); // vtbl slot 198, ipickup.cpp:3023
-	virtual bool HandAttackSticks(ICharacter* pCharacter) { return true; } // vtbl slot 199, ipickup.h:121 // FUNCTION: SHH 0x10437480
+	virtual bool HandAttackSticks(ICharacter* pCharacter) { return true; } // vtbl slot 199, ipickup.h:121 // FUNCTION: SHH 0x10437480 // FUNCTION: SHH360 0x8249d110
 	virtual bool CanPickup(ICharacter* pCharacter) const; // vtbl slot 200, ipickup.cpp:1235
-	virtual bool CanAIPickup() const { return m_pickupRule == 0; } // vtbl slot 201, ipickup.h:123 // FUNCTION: SHH 0x104374a0
-	virtual bool HandleProcessUse(ICharacter* pCharacter) const { return pCharacter != 0; } // vtbl slot 202, ipickup.h:124 // FUNCTION: SHH 0x104374d0
-	virtual void SetPickupMode(unsigned int mode) { m_pickupRule = mode; } // vtbl slot 203, ipickup.h:125 // FUNCTION: SHH 0x104374f0
+	virtual bool CanAIPickup() const { return m_pickupRule == 0; } // vtbl slot 201, ipickup.h:123 // FUNCTION: SHH 0x104374a0 // FUNCTION: SHH360 0x8249d118
+	virtual bool HandleProcessUse(ICharacter* pCharacter) const { return pCharacter != 0; } // vtbl slot 202, ipickup.h:124 // FUNCTION: SHH 0x104374d0 // FUNCTION: SHH360 0x8249d128
+	virtual void SetPickupMode(unsigned int mode) { m_pickupRule = mode; } // vtbl slot 203, ipickup.h:125 // FUNCTION: SHH 0x104374f0 // FUNCTION: SHH360 0x8249d138
 	virtual void SetAttackerSequence(ICharacter* pCharacter); // vtbl slot 204, ipickup.cpp:1810
 	virtual void FireEvent(int style, const TVector& target); // vtbl slot 206, ipickup.cpp:1987
 	virtual void FireEvent(int group, int mode, int style, const TVector& target); // vtbl slot 205, ipickup.cpp:1993
@@ -100,30 +100,30 @@ struct IPickup : public IMesh /* +0x0 */ {
 	virtual void UnFire(const scripting::TSequence* pSequence, const TVector& target); // vtbl slot 212, ipickup.cpp:2044
 	virtual const TMatrix4& GetRenderPosition() const; // override, ipickup.cpp:2337
 	virtual void RenderSetup(const TGTickParams& params); // override, ipickup.cpp:3308
-	virtual bool IsVisible() { return m_bVisible; } // vtbl slot 213, ipickup.h:138 // FUNCTION: SHH 0x10437510
-	virtual bool Inventory_Use() { return false; } // vtbl slot 214, ipickup.h:139 // FUNCTION: SHH 0x10437530
+	virtual bool IsVisible() { return m_bVisible; } // vtbl slot 213, ipickup.h:138 // FUNCTION: SHH 0x10437510 // FUNCTION: SHH360 0x8249d140
+	virtual bool Inventory_Use() { return false; } // vtbl slot 214, ipickup.h:139 // FUNCTION: SHH 0x10437530 // FUNCTION: SHH360 0x8249d148
 	virtual bool Inventory_MeshGet(TGMMeshSpec*& _spec, TGMMesh*& _mesh); // vtbl slot 215, ipickup.cpp:2359
 	virtual void Ghost(); // override, ipickup.cpp:2392
 	virtual void UnGhost(); // override, ipickup.cpp:2429
-	virtual bool ForceInstantPack(ICharacter* pCharacter) { return false; } // vtbl slot 216, ipickup.h:143 // FUNCTION: SHH 0x10437540
+	virtual bool ForceInstantPack(ICharacter* pCharacter) { return false; } // vtbl slot 216, ipickup.h:143 // FUNCTION: SHH 0x10437540 // FUNCTION: SHH360 0x8249d150
 	virtual ICharacter* CharacterOwner() const; // vtbl slot 217, ipickup.cpp:2708
 	virtual IObject* Owner() const; // vtbl slot 218, ipickup.cpp:2715
 	virtual void SetOwner(IObject* pObject); // vtbl slot 219, ipickup.cpp:1123
-	virtual const int& GetOwnerID() const { return m_owner; } // vtbl slot 220, ipickup.h:148 // FUNCTION: SHH 0x10437560
-	virtual bool HasOwner() const { return m_owner != 0; } // vtbl slot 221, ipickup.h:149 // FUNCTION: SHH 0x10437580
+	virtual const int& GetOwnerID() const { return m_owner; } // vtbl slot 220, ipickup.h:148 // FUNCTION: SHH 0x10437560 // FUNCTION: SHH360 0x8249d158
+	virtual bool HasOwner() const { return m_owner != 0; } // vtbl slot 221, ipickup.h:149 // FUNCTION: SHH 0x10437580 // FUNCTION: SHH360 0x8249d160
 	virtual void Trigger(); // override, ipickup.cpp:844
-	virtual void SnapTween() { m_bSnapTween = true; } // vtbl slot 222, ipickup.h:152 // FUNCTION: SHH 0x104375b0
-	virtual bool AllowImpact() { return true; } // vtbl slot 223, ipickup.h:153 // FUNCTION: SHH 0x104375d0
+	virtual void SnapTween() { m_bSnapTween = true; } // vtbl slot 222, ipickup.h:152 // FUNCTION: SHH 0x104375b0 // FUNCTION: SHH360 0x8249d178
+	virtual bool AllowImpact() { return true; } // vtbl slot 223, ipickup.h:153 // FUNCTION: SHH 0x104375d0 // FUNCTION: SHH360 0x8249d188
 	virtual void FadeUp(float rate, int delayTicks); // vtbl slot 224, ipickup.cpp:870
 	virtual void FadeDown(float rate); // vtbl slot 225, ipickup.cpp:886
 	virtual void SetFadePercent(float percent); // vtbl slot 226, ipickup.cpp:901
 	virtual bool Faded(); // vtbl slot 227, ipickup.cpp:857
 	virtual TReactionTable* UseReactionTable(); // vtbl slot 228, ipickup.cpp:1885
-	virtual bool CanProvideTargetRequirement(TTypeInfoPrim type) { return IsTypeOf(type); } // vtbl slot 229, ipickup.h:159 // FUNCTION: SHH 0x104375e0
-	virtual bool AllowFXImpact() { return true; } // vtbl slot 230, ipickup.h:160 // FUNCTION: SHH 0x10437620
+	virtual bool CanProvideTargetRequirement(TTypeInfoPrim type) { return IsTypeOf(type); } // vtbl slot 229, ipickup.h:159 // FUNCTION: SHH 0x104375e0 // FUNCTION: SHH360 0x8249d190
+	virtual bool AllowFXImpact() { return true; } // vtbl slot 230, ipickup.h:160 // FUNCTION: SHH 0x10437620 // FUNCTION: SHH360 0x8249d1e0
 	virtual void PlayHitEnemyDialog(ICharacter* pEnemy); // vtbl slot 231, ipickup.cpp:1966
-	virtual const char* GetPickupRuleName() const { return GetScriptName() + 1; } // vtbl slot 232, ipickup.h:163 // FUNCTION: SHH 0x10437630
-	virtual TMatrix4 Weapon_GetMuzzle(bool bSecondWeaponMode) { return Mtx_GetWorld(); } // vtbl slot 233, ipickup.h:165 // FUNCTION: SHH 0x10437660
+	virtual const char* GetPickupRuleName() const { return GetScriptName() + 1; } // vtbl slot 232, ipickup.h:163 // FUNCTION: SHH 0x10437630 // FUNCTION: SHH360 0x8249d1e8
+	virtual TMatrix4 Weapon_GetMuzzle(bool bSecondWeaponMode) { return Mtx_GetWorld(); } // vtbl slot 233, ipickup.h:165 // FUNCTION: SHH 0x10437660 // FUNCTION: SHH360 0x8249d470
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // override on PC, ipickup.cpp:2324
 	virtual void Render_Debug(const TDebugDrawOptions& options); // override, ipickup.cpp:2487
 	virtual void SetCollision(bool bEnable, bool bIgnoreCharacters, bool bAllowSelfDamage, bool bKeyframe); // vtbl slot 234, ipickup.cpp:1718
@@ -140,10 +140,10 @@ struct IPickup : public IMesh /* +0x0 */ {
 	virtual void Event_ComeToRest(IObject* pRestUponObject); // vtbl slot 239, ipickup.cpp:2128
 	virtual bool StickToWorld(const TEventParams_Bump& params, TEventOutput_Bump& output); // vtbl slot 240, ipickup.cpp:2097
 	virtual bool StickToCharacter(ICharacter* pCharacter, const TMatrix4& stickPoint, short boneIndex); // vtbl slot 241, ipickup.cpp:1789
-	virtual void ModifyAttackData(TAttackCollision& data) {} // vtbl slot 242, ipickup.h:190 // FUNCTION: SHH 0x10437690
+	virtual void ModifyAttackData(TAttackCollision& data) {} // vtbl slot 242, ipickup.h:190 // FUNCTION: SHH 0x10437690 // FUNCTION: SHH360 0x8249d218
 	virtual void CauseReaction(ICharacter* pCharacter, int capsuleIndex); // vtbl slot 243, ipickup.cpp:1829
-	virtual const scripting::TSequence* GetAttackSequence() { return m_pPickupAttackerSequence; } // vtbl slot 244, ipickup.h:192 // FUNCTION: SHH 0x104376a0
-	virtual TString GetAttackLabel() { return m_pickupAttackerLabel; } // vtbl slot 245, ipickup.h:193 // FUNCTION: SHH 0x104376c0
+	virtual const scripting::TSequence* GetAttackSequence() { return m_pPickupAttackerSequence; } // vtbl slot 244, ipickup.h:192 // FUNCTION: SHH 0x104376a0 // FUNCTION: SHH360 0x8249d220
+	virtual TString GetAttackLabel() { return m_pickupAttackerLabel; } // vtbl slot 245, ipickup.h:193 // FUNCTION: SHH 0x104376c0 // FUNCTION: SHH360 0x8249d228
 	virtual ICharacter* GetAttackOwningCharacter() const; // override, ipickup.cpp:1821
 	virtual void RestOnPlane(IObject* pRestUponObject, const TMatrix4& tmStartMatrix, const TPlane& aPlane, float fTween); // vtbl slot 246, ipickup.cpp:2246
 	IPickup(); // ipickup.cpp:294
@@ -155,34 +155,34 @@ struct IPickup : public IMesh /* +0x0 */ {
 	virtual bool GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin); // override, ipickup.cpp:3241
 	virtual bool Sleep_AttemptToSleep(); // override, ipickup.cpp:419
 	virtual bool AutoGhostForGiveController(); // vtbl slot 247, ipickup.cpp:2366
-	virtual int SpecialPickupCode() { return 0; } // vtbl slot 248, ipickup.h:210 // FUNCTION: SHH 0x10437700
+	virtual int SpecialPickupCode() { return 0; } // vtbl slot 248, ipickup.h:210 // FUNCTION: SHH 0x10437700 // FUNCTION: SHH360 0x8249d260
 	void SetHandedness(int Handedness) { m_handedness = Handedness; } // ipickup.h:212
 	void SetHoldPosition(bool);
 	virtual int GetHand() const; // vtbl slot 249, ipickup.cpp:1142
 	virtual TMatrix4 UpdateHeldPosition(float elapsedTime, bool bApplyNewMatrix); // vtbl slot 250, ipickup.cpp:673
 	virtual bool CanEquip() const; // vtbl slot 251, ipickup.cpp:2102
-	virtual void SetCanEquip(bool bCanEquip) { m_bCanEquip = bCanEquip; } // vtbl slot 252, ipickup.h:219 // FUNCTION: SHH 0x10437710
+	virtual void SetCanEquip(bool bCanEquip) { m_bCanEquip = bCanEquip; } // vtbl slot 252, ipickup.h:219 // FUNCTION: SHH 0x10437710 // FUNCTION: SHH360 0x8249d268
 	virtual bool CanPack(ICharacter* pCharacter) const; // vtbl slot 253, ipickup.cpp:3102
-	virtual bool IsWearWhenPacked() const { return m_bWearWhenPacked; } // vtbl slot 254, ipickup.h:221 // FUNCTION: SHH 0x10437730
-	virtual void SetWearWhenPacked(bool bState) { m_bWearWhenPacked = bState; } // vtbl slot 255, ipickup.h:222 // FUNCTION: SHH 0x10437750
-	virtual void SetWearAttachmentPoint(const TIDString& pName) { m_wearAttachmentPoint = pName; } // vtbl slot 256, ipickup.h:224 // FUNCTION: SHH 0x10437770
-	virtual const TIDString& GetWearAttachmentPoint() const { return m_wearAttachmentPoint; } // vtbl slot 257, ipickup.h:225 // FUNCTION: SHH 0x104377a0
+	virtual bool IsWearWhenPacked() const { return m_bWearWhenPacked; } // vtbl slot 254, ipickup.h:221 // FUNCTION: SHH 0x10437730 // FUNCTION: SHH360 0x8249d270
+	virtual void SetWearWhenPacked(bool bState) { m_bWearWhenPacked = bState; } // vtbl slot 255, ipickup.h:222 // FUNCTION: SHH 0x10437750 // FUNCTION: SHH360 0x8249d278
+	virtual void SetWearAttachmentPoint(const TIDString& pName) { m_wearAttachmentPoint = pName; } // vtbl slot 256, ipickup.h:224 // FUNCTION: SHH 0x10437770 // FUNCTION: SHH360 0x8249d280
+	virtual const TIDString& GetWearAttachmentPoint() const { return m_wearAttachmentPoint; } // vtbl slot 257, ipickup.h:225 // FUNCTION: SHH 0x104377a0 // FUNCTION: SHH360 0x8249d288
 	virtual void BeWorn(); // vtbl slot 258, ipickup.cpp:2836
 	virtual bool StraightToInventory(IPickup* pCurrentHeldItem) const; // vtbl slot 259, ipickup.cpp:2107
-	virtual void IgnoreObject(IObject* pObject) { m_dIgnoreObjects.Add(pObject->GetID()); } // vtbl slot 260, ipickup.h:230 // FUNCTION: SHH 0x104377c0
+	virtual void IgnoreObject(IObject* pObject) { m_dIgnoreObjects.Add(pObject->GetID()); } // vtbl slot 260, ipickup.h:230 // FUNCTION: SHH 0x104377c0 // FUNCTION: SHH360 0x8249d8d0
 	virtual bool Ignores(const IObject* pObject) const; // vtbl slot 261, ipickup.cpp:3119
 	virtual const GSound& GetPickupSound() const; // vtbl slot 262, ipickup.cpp:548
 	virtual void SetDefaultPickupSound(); // vtbl slot 263, ipickup.cpp:553
 	virtual bool PlayPickupSound(); // vtbl slot 264, ipickup.cpp:567
-	virtual bool CanPlayerDrop() { return !m_bPlayerCannotDrop; } // vtbl slot 265, ipickup.h:237 // FUNCTION: SHH 0x10437810
-	virtual void SetDroppable(bool bDrop) { m_bDrop = bDrop; } // vtbl slot 266, ipickup.h:238 // FUNCTION: SHH 0x10437840
+	virtual bool CanPlayerDrop() { return !m_bPlayerCannotDrop; } // vtbl slot 265, ipickup.h:237 // FUNCTION: SHH 0x10437810 // FUNCTION: SHH360 0x8249d290
+	virtual void SetDroppable(bool bDrop) { m_bDrop = bDrop; } // vtbl slot 266, ipickup.h:238 // FUNCTION: SHH 0x10437840 // FUNCTION: SHH360 0x8249d2a0
 	const bool& CanBeDropped() { return m_bDrop; } // ipickup.h:239
 	virtual void Event_TakeDamage(TEventParams_TakeDamage& params); // override, ipickup.cpp:2766
-	virtual void SetSetupMode(const SETUPMODE mode) { m_nSetupMode = mode; } // vtbl slot 267, ipickup.h:242 // FUNCTION: SHH 0x10437860
+	virtual void SetSetupMode(const SETUPMODE mode) { m_nSetupMode = mode; } // vtbl slot 267, ipickup.h:242 // FUNCTION: SHH 0x10437860 // FUNCTION: SHH360 0x8249d2a8
 	void TerminateFX();
 	virtual void CapsuleScale(float scaleRadius, float scaleLength); // vtbl slot 268, ipickup.cpp:1404
 	virtual void Reset(); // vtbl slot 269, ipickup.cpp:1710
-	virtual bool ReadyToUse() { return true; } // vtbl slot 270, ipickup.h:251 // FUNCTION: SHH 0x10437880
+	virtual bool ReadyToUse() { return true; } // vtbl slot 270, ipickup.h:251 // FUNCTION: SHH 0x10437880 // FUNCTION: SHH360 0x8249d2b0
 	virtual void LockPosition(bool bLock); // vtbl slot 271, ipickup.cpp:2930
 	virtual bool MatchDialogCondition(const char* pName); // vtbl slot 272, ipickup.cpp:394
 	virtual void Event_Used(); // vtbl slot 273, ipickup.cpp:865
@@ -198,35 +198,35 @@ struct IPickup : public IMesh /* +0x0 */ {
 	const int& GetPickupID() const { return m_pickupID; } // ipickup.h:274
 	const TString& GetPickupName() const { return m_PickupName; }
 	TString& GetPickupName() { return m_PickupName; } // ipickup.h:277
-	virtual void SetSwitchHand(bool bState) { m_bSwitchHand = bState; } // vtbl slot 280, ipickup.h:279 // FUNCTION: SHH 0x10437890
-	virtual void AmmoRequestCollisionFX(const TVector& collPoint, const TVector& collNorm, float offset) {} // vtbl slot 281, ipickup.h:280 // FUNCTION: SHH 0x104378b0
-	virtual void WeaponAnimSet(TString, bool, float, short, float) {} // vtbl slot 282, ipickup.h:281 // FUNCTION: SHH 0x104378c0
-	virtual void Weapon_ReloadAmmo(bool bUnlimited) {} // vtbl slot 283, ipickup.h:283 // FUNCTION: SHH 0x104378e0
-	virtual bool Weapon_IsAbleToReload() { return false; } // vtbl slot 284, ipickup.h:284 // FUNCTION: SHH 0x104378f0
-	virtual bool Weapon_FireReady(int group, int mode) { return false; } // vtbl slot 285, ipickup.h:285 // FUNCTION: SHH 0x10437900
-	virtual bool Weapon_PointingAt(IObject* pTarget, float maxDot) { return false; } // vtbl slot 286, ipickup.h:286 // FUNCTION: SHH 0x10437920
-	virtual bool Weapon_HasAmmo() { return false; } // vtbl slot 287, ipickup.h:287 // FUNCTION: SHH 0x10437940
-	virtual bool Weapon_HasRangedComponent() { return false; } // vtbl slot 288, ipickup.h:288 // FUNCTION: SHH 0x10437950
-	virtual bool Weapon_HasMeleeComponent() { return false; } // vtbl slot 289, ipickup.h:289 // FUNCTION: SHH 0x10437960
-	virtual bool Weapon_CanAutoFire() { return false; } // vtbl slot 290, ipickup.h:290 // FUNCTION: SHH 0x10437970
-	virtual bool Weapon_CanBurstFire() { return false; } // vtbl slot 291, ipickup.h:291 // FUNCTION: SHH 0x10437980
-	virtual TVector Weapon_AimVector() { return Mtx_GetWorld().rz; } // vtbl slot 292, ipickup.h:292 // FUNCTION: SHH 0x10437990
-	virtual bool Weapon_AddAmmo(int amount) { return false; } // vtbl slot 293, ipickup.h:293 // FUNCTION: SHH 0x104379f0
-	virtual void SetWearingAcessory(bool bWear, bool bSnapped) { m_bWearAccessory = bWear; } // vtbl slot 294, ipickup.h:294 // FUNCTION: SHH 0x10437a10
-	virtual bool IsWearingAcessory() { return m_bWearAccessory; } // vtbl slot 295, ipickup.h:295 // FUNCTION: SHH 0x10437a30
+	virtual void SetSwitchHand(bool bState) { m_bSwitchHand = bState; } // vtbl slot 280, ipickup.h:279 // FUNCTION: SHH 0x10437890 // FUNCTION: SHH360 0x8249d2b8
+	virtual void AmmoRequestCollisionFX(const TVector& collPoint, const TVector& collNorm, float offset) {} // vtbl slot 281, ipickup.h:280 // FUNCTION: SHH 0x104378b0 // FUNCTION: SHH360 0x8249d2c0
+	virtual void WeaponAnimSet(TString, bool, float, short, float) {} // vtbl slot 282, ipickup.h:281 // FUNCTION: SHH 0x104378c0 // FUNCTION: SHH360 0x8249d2c8
+	virtual void Weapon_ReloadAmmo(bool bUnlimited) {} // vtbl slot 283, ipickup.h:283 // FUNCTION: SHH 0x104378e0 // FUNCTION: SHH360 0x8249d2d0
+	virtual bool Weapon_IsAbleToReload() { return false; } // vtbl slot 284, ipickup.h:284 // FUNCTION: SHH 0x104378f0 // FUNCTION: SHH360 0x8249d2d8
+	virtual bool Weapon_FireReady(int group, int mode) { return false; } // vtbl slot 285, ipickup.h:285 // FUNCTION: SHH 0x10437900 // FUNCTION: SHH360 0x8249d2e0
+	virtual bool Weapon_PointingAt(IObject* pTarget, float maxDot) { return false; } // vtbl slot 286, ipickup.h:286 // FUNCTION: SHH 0x10437920 // FUNCTION: SHH360 0x8249d2e8
+	virtual bool Weapon_HasAmmo() { return false; } // vtbl slot 287, ipickup.h:287 // FUNCTION: SHH 0x10437940 // FUNCTION: SHH360 0x8249d2f0
+	virtual bool Weapon_HasRangedComponent() { return false; } // vtbl slot 288, ipickup.h:288 // FUNCTION: SHH 0x10437950 // FUNCTION: SHH360 0x8249d2f8
+	virtual bool Weapon_HasMeleeComponent() { return false; } // vtbl slot 289, ipickup.h:289 // FUNCTION: SHH 0x10437960 // FUNCTION: SHH360 0x8249d300
+	virtual bool Weapon_CanAutoFire() { return false; } // vtbl slot 290, ipickup.h:290 // FUNCTION: SHH 0x10437970 // FUNCTION: SHH360 0x8249d308
+	virtual bool Weapon_CanBurstFire() { return false; } // vtbl slot 291, ipickup.h:291 // FUNCTION: SHH 0x10437980 // FUNCTION: SHH360 0x8249d310
+	virtual TVector Weapon_AimVector() { return Mtx_GetWorld().rz; } // vtbl slot 292, ipickup.h:292 // FUNCTION: SHH 0x10437990 // FUNCTION: SHH360 0x8249d508
+	virtual bool Weapon_AddAmmo(int amount) { return false; } // vtbl slot 293, ipickup.h:293 // FUNCTION: SHH 0x104379f0 // FUNCTION: SHH360 0x8249d318
+	virtual void SetWearingAcessory(bool bWear, bool bSnapped) { m_bWearAccessory = bWear; } // vtbl slot 294, ipickup.h:294 // FUNCTION: SHH 0x10437a10 // FUNCTION: SHH360 0x8249d320
+	virtual bool IsWearingAcessory() { return m_bWearAccessory; } // vtbl slot 295, ipickup.h:295 // FUNCTION: SHH 0x10437a30 // FUNCTION: SHH360 0x8249d328
 	virtual bool UseSameWearAttachment(IPickup* pCompare); // vtbl slot 296, ipickup.cpp:2849
-	virtual bool IsRootRelForced() { return m_bRootRelForced; } // vtbl slot 297, ipickup.h:297 // FUNCTION: SHH 0x10437a50
-	virtual void SetRootRelForced(bool bForced) { m_bRootRelForced = bForced; } // vtbl slot 298, ipickup.h:298 // FUNCTION: SHH 0x10437a70
-	virtual bool IsWorn() { return m_bUseWearAttachment; } // vtbl slot 299, ipickup.h:299 // FUNCTION: SHH 0x10437a90
+	virtual bool IsRootRelForced() { return m_bRootRelForced; } // vtbl slot 297, ipickup.h:297 // FUNCTION: SHH 0x10437a50 // FUNCTION: SHH360 0x8249d330
+	virtual void SetRootRelForced(bool bForced) { m_bRootRelForced = bForced; } // vtbl slot 298, ipickup.h:298 // FUNCTION: SHH 0x10437a70 // FUNCTION: SHH360 0x8249d338
+	virtual bool IsWorn() { return m_bUseWearAttachment; } // vtbl slot 299, ipickup.h:299 // FUNCTION: SHH 0x10437a90 // FUNCTION: SHH360 0x8249d340
 	void ApplyAccuracy(TVector& vDir, float fAccuracy); // ipickup.cpp:3296
 	virtual void Inventory_Ghost(); // vtbl slot 300, ipickup.cpp:2375
 	virtual void Inventory_UnGhost(); // vtbl slot 301, ipickup.cpp:2384
-	virtual TRule_PickupRule* GetPickupRules() { return m_pPickupRules; } // vtbl slot 302, ipickup.h:304 // FUNCTION: SHH 0x10437ab0
-	virtual int GetMaxPack() { return m_maxPack; } // vtbl slot 303, ipickup.h:306 // FUNCTION: SHH 0x10437ad0
+	virtual TRule_PickupRule* GetPickupRules() { return m_pPickupRules; } // vtbl slot 302, ipickup.h:304 // FUNCTION: SHH 0x10437ab0 // FUNCTION: SHH360 0x8249d348
+	virtual int GetMaxPack() { return m_maxPack; } // vtbl slot 303, ipickup.h:306 // FUNCTION: SHH 0x10437ad0 // FUNCTION: SHH360 0x8249d350
 	virtual bool MustStayInHand(ICharacter* pOwner); // vtbl slot 304, ipickup.cpp:350
-	virtual void SetCanPack(const bool CanPack) { m_bCanPack = CanPack; } // vtbl slot 305, ipickup.h:310 // FUNCTION: SHH 0x10437af0
+	virtual void SetCanPack(const bool CanPack) { m_bCanPack = CanPack; } // vtbl slot 305, ipickup.h:310 // FUNCTION: SHH 0x10437af0 // FUNCTION: SHH360 0x8249d358
 	virtual bool SpawnParticleEventProcessor(const TIDString& __formal, const TIDString& strAttachment); // vtbl slot 306, ipickup.cpp:645
-	virtual TFXHandle* GetEventProcessor() { return m_pFXEvent; } // vtbl slot 307, ipickup.h:313 // FUNCTION: SHH 0x10437b10
+	virtual TFXHandle* GetEventProcessor() { return m_pFXEvent; } // vtbl slot 307, ipickup.h:313 // FUNCTION: SHH 0x10437b10 // FUNCTION: SHH360 0x8249d360
 	void SetAttachment(TGMAttachment* pAttach); // ipickup.cpp:2720
 	void SetAttachment2(TGMAttachment* pAttach); // ipickup.cpp:2730
 	TGMAttachment* GetAttachment() const;
@@ -240,7 +240,7 @@ protected:
 	virtual void Execute_HitChar(ICharacterCapsules* pCapsules, int capsuleIndex); // vtbl slot 308, ipickup.cpp:1916
 	virtual void AdjustStickPoint(ICharacter* pCharacter, TMatrix4& stickPoint); // vtbl slot 309, ipickup.cpp:1910
 	virtual TMatrix4 GetTwoHandedTransform(); // vtbl slot 310, ipickup.cpp:1258
-	virtual void Event_Stopped() {} // vtbl slot 311, ipickup.h:332 // FUNCTION: SHH 0x10437b30
+	virtual void Event_Stopped() {} // vtbl slot 311, ipickup.h:332 // FUNCTION: SHH 0x10437b30 // FUNCTION: SHH360 0x8249d368
 	virtual const char* GetAttackSequenceName(); // vtbl slot 312, ipickup.cpp:1816
 	void Tween(const TMatrix4& target, float percent); // ipickup.cpp:822
 	bool Serializing();

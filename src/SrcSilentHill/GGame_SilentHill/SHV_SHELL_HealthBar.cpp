@@ -37,22 +37,22 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 
 
 
-_UI::TUIHealthBarScript::TUIHealthBarScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10d8e2d0
+_UI::TUIHealthBarScript::TUIHealthBarScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10d8e2d0 // FUNCTION: SHH360 0x82ac49e8
 	: TUISilentHillScript(pMasterScript), m_pHealthBarFill(0), m_activeTimeCountdown(0.0f), m_currentHealth(0.0f), m_bActive(false)
 {
 }
 
-_UI::TUIHealthBarScript::~TUIHealthBarScript() // FUNCTION: SHH 0x10d8e380
+_UI::TUIHealthBarScript::~TUIHealthBarScript() // FUNCTION: SHH 0x10d8e380 // FUNCTION: SHH360 0x82ac4038
 {
 }
 
 
-void _UI::TUIHealthBarScript::Init() // FUNCTION: SHH 0x10d8e400
+void _UI::TUIHealthBarScript::Init() // FUNCTION: SHH 0x10d8e400 // FUNCTION: SHH360 0x82ac4ab8
 {
 	InitHealthBarData();
 }
 
-void _UI::TUIHealthBarScript::InitInLevel() // FUNCTION: SHH 0x10d8e420
+void _UI::TUIHealthBarScript::InitInLevel() // FUNCTION: SHH 0x10d8e420 // STUB: SHH360 0x82ac40f8
 {
 	int savedPlayerHealth = static_cast<int>(IEngine()->pStaticParams->playerHealth);
 	if (savedPlayerHealth == 0)
@@ -67,7 +67,7 @@ void _UI::TUIHealthBarScript::InitInLevel() // FUNCTION: SHH 0x10d8e420
 	}
 }
 
-void _UI::TUIHealthBarScript::Tick(float elapsed) // FUNCTION: SHH 0x10d8e4b0
+void _UI::TUIHealthBarScript::Tick(float elapsed) // FUNCTION: SHH 0x10d8e4b0 // STUB: SHH360 0x82ac54d8
 {
 	if (!GetSilentHillScriptInterface()->IsHUDActive())
 		return;
@@ -124,7 +124,7 @@ void _UI::TUIHealthBarScript::Tick(float elapsed) // FUNCTION: SHH 0x10d8e4b0
 	}
 }
 
-void _UI::TUIHealthBarScript::Activate(float activeTime) // FUNCTION: SHH 0x10d8e8b0
+void _UI::TUIHealthBarScript::Activate(float activeTime) // FUNCTION: SHH 0x10d8e8b0 // FUNCTION: SHH360 0x82ac5200
 {
 	if (m_activeTimeCountdown < activeTime)
 		m_activeTimeCountdown = activeTime;
@@ -148,7 +148,7 @@ void _UI::TUIHealthBarScript::Activate(float activeTime) // FUNCTION: SHH 0x10d8
 		pController->Trigger(0);
 }
 
-void _UI::TUIHealthBarScript::Deactivate() // FUNCTION: SHH 0x10d8ea90
+void _UI::TUIHealthBarScript::Deactivate() // FUNCTION: SHH 0x10d8ea90 // FUNCTION: SHH360 0x82ac5358
 {
 	if (!IsActive())
 		return;
@@ -165,7 +165,7 @@ void _UI::TUIHealthBarScript::Deactivate() // FUNCTION: SHH 0x10d8ea90
 
 
 
-void _UI::TUIHealthBarScript::IncreaseMax() // FUNCTION: SHH 0x10d8eb10
+void _UI::TUIHealthBarScript::IncreaseMax() // FUNCTION: SHH 0x10d8eb10 // STUB: SHH360 0x82ac53e0
 {
 	m_activeBarIndex = GetMaxHealthIncreasesFound();
 	m_pHealthBarFill = rtti_cast<TUIHeavyTextureScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetScreenItem(m_dHealthBarDataList[m_activeBarIndex].fillName));
@@ -178,7 +178,7 @@ void _UI::TUIHealthBarScript::IncreaseMax() // FUNCTION: SHH 0x10d8eb10
 		pController->Trigger(0);
 }
 
-void _UI::TUIHealthBarScript::TurnOffAllHealthBars() // FUNCTION: SHH 0x10d8ec80
+void _UI::TUIHealthBarScript::TurnOffAllHealthBars() // FUNCTION: SHH 0x10d8ec80 // FUNCTION: SHH360 0x82ac4c90
 {
 	for (int i = 0; i < static_cast<int>(sizeof(m_dHealthBarDataList) / sizeof(m_dHealthBarDataList[0])); ++i)
 	{
@@ -195,7 +195,7 @@ void _UI::TUIHealthBarScript::TurnOffAllHealthBars() // FUNCTION: SHH 0x10d8ec80
 	}
 }
 
-void _UI::TUIHealthBarScript::TurnOnActiveHealthBar() // FUNCTION: SHH 0x10d8eea0
+void _UI::TUIHealthBarScript::TurnOnActiveHealthBar() // FUNCTION: SHH 0x10d8eea0 // FUNCTION: SHH360 0x82ac4e78
 {
 	TUIHeavyTextureScreenItem* pTopVeil = rtti_cast<TUIHeavyTextureScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetScreenItem(m_dHealthBarDataList[m_activeBarIndex].topVeilName));
 	TUIHeavyTextureScreenItem* pBottomVeil = rtti_cast<TUIHeavyTextureScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetScreenItem(m_dHealthBarDataList[m_activeBarIndex].bottomVeilName));
@@ -213,7 +213,7 @@ void _UI::TUIHealthBarScript::TurnOnActiveHealthBar() // FUNCTION: SHH 0x10d8eea
 	}
 }
 
-int _UI::TUIHealthBarScript::GetMaxHealthIncreasesFound() const // FUNCTION: SHH 0x10d8f130
+int _UI::TUIHealthBarScript::GetMaxHealthIncreasesFound() const // FUNCTION: SHH 0x10d8f130 // FUNCTION: SHH360 0x82ac4ac0
 {
 	TVariableDefinition variableDef;
 	if (TVariableSystem::GetInstance()->GetVariableDefinition(TIDStringLiteral("MaxHealthIncreasesFound"), variableDef))
@@ -228,17 +228,17 @@ int _UI::TUIHealthBarScript::GetMaxHealthIncreasesFound() const // FUNCTION: SHH
 	return 0;
 }
 
-_UI::TUIController* _UI::TUIHealthBarScript::GetHealthBarActivateController() const // FUNCTION: SHH 0x10d8f2c0
+_UI::TUIController* _UI::TUIHealthBarScript::GetHealthBarActivateController() const // FUNCTION: SHH 0x10d8f2c0 // FUNCTION: SHH360 0x82ac5090
 {
 	return rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetController("HealthBarActivate"));
 }
 
-_UI::TUIController* _UI::TUIHealthBarScript::GetHealthBarDeactivateController() const // FUNCTION: SHH 0x10d8f370
+_UI::TUIController* _UI::TUIHealthBarScript::GetHealthBarDeactivateController() const // FUNCTION: SHH 0x10d8f370 // FUNCTION: SHH360 0x82ac5148
 {
 	return rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetController("HealthBarDeactivate"));
 }
 
-void _UI::TUIHealthBarScript::InitHealthBarData() // FUNCTION: SHH 0x10d8f420
+void _UI::TUIHealthBarScript::InitHealthBarData() // FUNCTION: SHH 0x10d8f420 // FUNCTION: SHH360 0x82ac4178
 {
 	m_dHealthBarDataList[0].topVeilName = TIDStringLiteral("Test_HealthBar_Veil_100_Top");
 	m_dHealthBarDataList[0].bottomVeilName = TIDStringLiteral("Test_HealthBar_Veil_100_Bottom");
@@ -346,9 +346,9 @@ void _UI::TUIHealthBarScript::OnMapUnload() // FUNCTION: SHH 0x10d8e480
 		Deactivate();
 }
 
-// FUNCTION: SHH 0x10d911a0 ??$rtti_cast@UTUIControllerTimer@_UI@@@@YAPAUTUIControllerTimer@_UI@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10d911a0 ??$rtti_cast@UTUIControllerTimer@_UI@@@@YAPAUTUIControllerTimer@_UI@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82ac4c20
 template _UI::TUIControllerTimer* rtti_cast<_UI::TUIControllerTimer>(TRTTI*);
 
-// FUNCTION: SHH 0x10d91040 ??_ETUIHealthBarScript@_UI@@UAEPAXI@Z
-// FUNCTION: SHH 0x10d91080 ??0THealthBarData@@QAE@XZ
-// FUNCTION: SHH 0x10d91110 ??1THealthBarData@@QAE@XZ
+// FUNCTION: SHH 0x10d91040 ??_ETUIHealthBarScript@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82ac4a68
+// FUNCTION: SHH 0x10d91080 ??0THealthBarData@@QAE@XZ // FUNCTION: SHH360 0x82ac3fa8
+// FUNCTION: SHH 0x10d91110 ??1THealthBarData@@QAE@XZ // FUNCTION: SHH360 0x82ac3ff0

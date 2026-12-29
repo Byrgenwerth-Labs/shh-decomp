@@ -28,12 +28,12 @@
 
 
 
-TAIActionArmWeapon::TAIActionArmWeapon() // FUNCTION: SHH 0x10676770
+TAIActionArmWeapon::TAIActionArmWeapon() // FUNCTION: SHH 0x10676770 // FUNCTION: SHH360 0x826279d8
 {
 
 }
 
-TAIActionArmWeapon::~TAIActionArmWeapon() // FUNCTION: SHH 0x10676790
+TAIActionArmWeapon::~TAIActionArmWeapon() // FUNCTION: SHH 0x10676790 // FUNCTION: SHH360 0x82627a18
 {
 
 }
@@ -47,7 +47,7 @@ TAIActionArmWeapon::~TAIActionArmWeapon() // FUNCTION: SHH 0x10676790
 
 
 
-void TAIActionArmWeapon::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x106767b0
+void TAIActionArmWeapon::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x106767b0 // FUNCTION: SHH360 0x82627a28
 {
 	Parent::InitAction(pActionRecord);
 
@@ -74,7 +74,7 @@ void TAIActionArmWeapon::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTI
 
 
 
-void TAIActionArmWeapon::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x106767e0
+void TAIActionArmWeapon::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x106767e0 // FUNCTION: SHH360 0x82627a70
 {
 	Parent::ActivateAction(pAI, worldState);
 	pAI->SetState(STATE_Sequence);
@@ -92,7 +92,7 @@ void TAIActionArmWeapon::ActivateAction(TAI* pAI, TAIWorldState& worldState) // 
 
 
 
-bool TAIActionArmWeapon::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10676810
+bool TAIActionArmWeapon::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10676810 // FUNCTION: SHH360 0x82627aa8
 {
 
 
@@ -119,7 +119,7 @@ bool TAIActionArmWeapon::ValidateContextPreconditions(TAI* pAI, TAIWorldState& w
 
 
 
-bool TAIActionArmWeapon::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10676860
+bool TAIActionArmWeapon::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10676860 // FUNCTION: SHH360 0x82627b10
 {
 
 
@@ -135,7 +135,7 @@ bool TAIActionArmWeapon::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10676860
 
 
 
-bool TAIActionArmWeapon::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10676870
+bool TAIActionArmWeapon::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10676870 // FUNCTION: SHH360 0x82627b18
 {
 
 
@@ -152,17 +152,17 @@ bool TAIActionArmWeapon::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10676870
 }
 
 
-void TAIActionArmWeapon::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x106768c0
+void TAIActionArmWeapon::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x106768c0 // FUNCTION: SHH360 0x82627b78
 {
 	Parent::DebugText(debugText, pAI);
 }
 
 
-void TAIActionArmWeapon::ApplyContextEffect(TAI* pAI, TAIWorldState* pWorldStateCur, TAIWorldState* pWorldStateGoal) // FUNCTION: SHH 0x106768e0
+void TAIActionArmWeapon::ApplyContextEffect(TAI* pAI, TAIWorldState* pWorldStateCur, TAIWorldState* pWorldStateGoal) // FUNCTION: SHH 0x106768e0 // FUNCTION: SHH360 0x82627b80
 {
 
 }
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10676950 ??_ETAIActionArmWeapon@@UAEPAXI@Z
+// FUNCTION: SHH 0x10676950 ??_ETAIActionArmWeapon@@UAEPAXI@Z // FUNCTION: SHH360 0x82627b88

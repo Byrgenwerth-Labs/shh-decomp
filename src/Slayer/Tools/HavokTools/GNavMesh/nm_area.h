@@ -124,7 +124,7 @@ inline TNMEdgeAtr* TNMArea::GetEdgeAttribute(unsigned short edgeidx)
 		? &m_EdgeAtrList[m_EdgeList[edgeidx].GetAtrIdx()] : 0;
 }
 
-inline void TNMArea::GetUniqueFaceVerts(unsigned short faceidx, unsigned int* pVerts) // FUNCTION: SHH 0x1069ae90
+inline void TNMArea::GetUniqueFaceVerts(unsigned short faceidx, unsigned int* pVerts) // FUNCTION: SHH 0x1069ae90 // FUNCTION: SHH360 0x8263e260
 {
 	TNMFace* pFace = GetFace(faceidx);
 	TNMEdge* pEdge[2];

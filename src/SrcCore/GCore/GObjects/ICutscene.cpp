@@ -50,21 +50,21 @@ bool ICutscene::s_bAllowCombat; // GLOBAL: SHH 0x11aa175d
 
 
 
-INSTANCE_IMPLEMENT(ICutscene, IEntity) // FUNCTION: SHH 0x1075dfa0 // FUNCTION: SHH 0x1075dfb0 // FUNCTION: SHH 0x1075dfc0 // FUNCTION: SHH 0x1075dfd0 // FUNCTION: SHH 0x1075dfe0
+INSTANCE_IMPLEMENT(ICutscene, IEntity) // FUNCTION: SHH 0x1075dfa0 // FUNCTION: SHH 0x1075dfb0 // FUNCTION: SHH 0x1075dfc0 // FUNCTION: SHH 0x1075dfd0 // FUNCTION: SHH 0x1075dfe0 // FUNCTION: SHH360 0x826c7fd8 // FUNCTION: SHH360 0x826c7fe8 // FUNCTION: SHH360 0x826c7ff8 // FUNCTION: SHH360 0x826c8000 // STUB: SHH360 0x826c8010
 
 
 
 
 
 
-const char* ICutscene::GetSkipModeName(unsigned int nSkipMode) // FUNCTION: SHH 0x1075e020 // The table relocation and byte-count bounds check await matching.
+const char* ICutscene::GetSkipModeName(unsigned int nSkipMode) // FUNCTION: SHH 0x1075e020 // The table relocation and byte-count bounds check await matching. // FUNCTION: SHH360 0x826c8040
 {
 	if (nSkipMode < sizeof(s_dSkipModeDesc)) // BUG: The original uses the table's byte size as the index limit.
 		return s_dSkipModeDesc[nSkipMode];
 	return 0;
 }
 
-bool ICutscene::SetCurrent(ICutscene* pNew) // FUNCTION: SHH 0x1075e040
+bool ICutscene::SetCurrent(ICutscene* pNew) // FUNCTION: SHH 0x1075e040 // STUB: SHH360 0x826c8068
 {
 
 	// Retail initializes the result before stopping the previous cutscene.
@@ -82,7 +82,7 @@ bool ICutscene::SetCurrent(ICutscene* pNew) // FUNCTION: SHH 0x1075e040
 	return bResult;
 }
 
-bool ICutscene::IsCurrentSkipping() // FUNCTION: SHH 0x1075e090
+bool ICutscene::IsCurrentSkipping() // FUNCTION: SHH 0x1075e090 // FUNCTION: SHH360 0x826c80d0
 {
 
 
@@ -95,7 +95,7 @@ bool ICutscene::IsCurrentSkipping() // FUNCTION: SHH 0x1075e090
 }
 
 
-bool ICutscene::IsCurrentFastForwarding() // FUNCTION: SHH 0x1075e0c0 // The dynamic-parameter and skip-mode checks await matching.
+bool ICutscene::IsCurrentFastForwarding() // FUNCTION: SHH 0x1075e0c0 // The dynamic-parameter and skip-mode checks await matching. // FUNCTION: SHH360 0x826c80f8
 {
 
 
@@ -107,7 +107,7 @@ bool ICutscene::IsCurrentFastForwarding() // FUNCTION: SHH 0x1075e0c0 // The dyn
 	return bFastForwarding;
 }
 
-unsigned int ICutscene::GetCurrentSkipMode() // FUNCTION: SHH 0x1075e130
+unsigned int ICutscene::GetCurrentSkipMode() // FUNCTION: SHH 0x1075e130 // FUNCTION: SHH360 0x826c8150
 {
 
 
@@ -120,7 +120,7 @@ unsigned int ICutscene::GetCurrentSkipMode() // FUNCTION: SHH 0x1075e130
 }
 
 
-bool ICutscene::SkipCutscene() // FUNCTION: SHH 0x1075e170
+bool ICutscene::SkipCutscene() // FUNCTION: SHH 0x1075e170 // STUB: SHH360 0x826c8178
 {
 	if (s_pCurrent && s_pCurrent->m_nState == CUTSCENE_PLAYING)
 		return s_pCurrent->DoSkip();
@@ -132,7 +132,7 @@ bool ICutscene::SkipCutscene() // FUNCTION: SHH 0x1075e170
 
 
 
-ICutscene::ICutscene() // FUNCTION: SHH 0x1075e1b0
+ICutscene::ICutscene() // FUNCTION: SHH 0x1075e1b0 // STUB: SHH360 0x826c96b8
 	: m_bPendingTrigger(false)
 {
 	m_playerItemFadeMode = 2;
@@ -171,7 +171,7 @@ ICutscene::ICutscene() // FUNCTION: SHH 0x1075e1b0
 
 
 
-ICutscene::~ICutscene() // FUNCTION: SHH 0x1075e540
+ICutscene::~ICutscene() // FUNCTION: SHH 0x1075e540 // FUNCTION: SHH360 0x826c99e8
 {
 	if (m_nState != CUTSCENE_STOPPED)
 	{
@@ -187,7 +187,7 @@ ICutscene::~ICutscene() // FUNCTION: SHH 0x1075e540
 
 
 
-void ICutscene::Prop_Serialize() // FUNCTION: SHH 0x1075e600
+void ICutscene::Prop_Serialize() // FUNCTION: SHH 0x1075e600 // STUB: SHH360 0x826c9e20
 {
 	IObject::Prop_Serialize();
 	GetScriptDef()->Prop_AddFlg_Begin_("CutScene Flags", m_aFlags, 0, __FILE__, __LINE__);
@@ -244,7 +244,7 @@ void ICutscene::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTIO
 
 
 
-bool ICutscene::Init() // FUNCTION: SHH 0x1075f1f0
+bool ICutscene::Init() // FUNCTION: SHH 0x1075f1f0 // STUB: SHH360 0x826c9bb8
 {
 
 
@@ -276,7 +276,7 @@ bool ICutscene::Init() // FUNCTION: SHH 0x1075f1f0
 }
 
 
-void ICutscene::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1075f3d0
+void ICutscene::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1075f3d0 // STUB: SHH360 0x826c81b0
 {
 	if (m_bPendingTrigger)
 	{
@@ -326,7 +326,7 @@ void ICutscene::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1075f3d0
 	}
 }
 
-bool L_PlayIfPlayerIsDead(IObject* obj) // FUNCTION: SHH 0x1075f780 // The director cast's retail call boundary awaits matching.
+bool L_PlayIfPlayerIsDead(IObject* obj) // FUNCTION: SHH 0x1075f780 // The director cast's retail call boundary awaits matching. // STUB: SHH360 0x826c8be0
 {
 	IDirector* pDirector = rtti_cast<IDirector>(obj);
 	if (pDirector)
@@ -334,7 +334,7 @@ bool L_PlayIfPlayerIsDead(IObject* obj) // FUNCTION: SHH 0x1075f780 // The direc
 	return true;
 }
 
-void ICutscene::Trigger() // FUNCTION: SHH 0x1075f7c0
+void ICutscene::Trigger() // FUNCTION: SHH 0x1075f7c0 // STUB: SHH360 0x826c8c60
 {
 	static bool s_bPauseHack = false;
 	if (s_bPauseHack)
@@ -372,7 +372,7 @@ void ICutscene::Trigger() // FUNCTION: SHH 0x1075f7c0
 			DoStop(true);
 		break;
 	}
-}bool ICutscene::StreamingEnabledSkip() // FUNCTION: SHH 0x1075fa10 // The instance-pointer and streaming state checks await matching.
+}bool ICutscene::StreamingEnabledSkip() // FUNCTION: SHH 0x1075fa10 // The instance-pointer and streaming state checks await matching. // FUNCTION: SHH360 0x826c8d38
 {
 	if (!m_pAllowSkipWhenStreamGroupIsLoaded)
 		return true;
@@ -390,7 +390,7 @@ void ICutscene::Trigger() // FUNCTION: SHH 0x1075f7c0
 	return false;
 }
 
-void ICutscene::UnTrigger() // FUNCTION: SHH 0x1075fac0 // The switch lowering and virtual call need byte verification.
+void ICutscene::UnTrigger() // FUNCTION: SHH 0x1075fac0 // The switch lowering and virtual call need byte verification. // STUB: SHH360 0x826c8258
 {
 	switch (m_nState)
 	{
@@ -403,7 +403,7 @@ void ICutscene::UnTrigger() // FUNCTION: SHH 0x1075fac0 // The switch lowering a
 
 
 
-bool ICutscene::StopCutsceneButDontStopCin() // FUNCTION: SHH 0x1075fb00
+bool ICutscene::StopCutsceneButDontStopCin() // FUNCTION: SHH 0x1075fb00 // STUB: SHH360 0x826c8280
 {
 	if (s_pCurrent)
 	{
@@ -413,7 +413,7 @@ bool ICutscene::StopCutsceneButDontStopCin() // FUNCTION: SHH 0x1075fb00
 
 	return false;
 }
-void ICutscene::DoStart() // FUNCTION: SHH 0x1075fb30
+void ICutscene::DoStart() // FUNCTION: SHH 0x1075fb30 // STUB: SHH360 0x826c9238
 {
 	if (TGO::PlayCinematics())
 	{
@@ -458,7 +458,7 @@ void ICutscene::DoStart() // FUNCTION: SHH 0x1075fb30
 
 
 
-void ICutscene::DoStop(bool bStopUnderlyingCinematic) // FUNCTION: SHH 0x1075fcd0
+void ICutscene::DoStop(bool bStopUnderlyingCinematic) // FUNCTION: SHH 0x1075fcd0 // STUB: SHH360 0x826c9490
 {
 	if (m_bDelayStop)
 	{
@@ -539,7 +539,7 @@ void ICutscene::DoStop(bool bStopUnderlyingCinematic) // FUNCTION: SHH 0x1075fcd
 	IEngine()->Input()->UnBlockAllDevices();
 }
 
-void ICutscene::UpdateHeldItem(bool bFadeDown) // FUNCTION: SHH 0x1075ff00
+void ICutscene::UpdateHeldItem(bool bFadeDown) // FUNCTION: SHH 0x1075ff00 // STUB: SHH360 0x826c82d8
 {
 	ICharacter* pPlayer = static_cast<ICharacter*>(TGO::GetPlayer());
 	if (!pPlayer)
@@ -627,13 +627,13 @@ void ICutscene::UpdateHeldItem(bool bFadeDown) // FUNCTION: SHH 0x1075ff00
 
 
 
-void ICutscene::UpdateAfterInventorySerialization() // FUNCTION: SHH 0x107603a0
+void ICutscene::UpdateAfterInventorySerialization() // FUNCTION: SHH 0x107603a0 // STUB: SHH360 0x826c86f8
 {
 	if (s_pCurrent)
 		s_pCurrent->UpdateHeldItem(true);
 }
 
-void ICutscene::HaltCinematics() // FUNCTION: SHH 0x107603d0
+void ICutscene::HaltCinematics() // FUNCTION: SHH 0x107603d0 // STUB: SHH360 0x826c89c0
 {
 
 
@@ -650,7 +650,7 @@ void ICutscene::HaltCinematics() // FUNCTION: SHH 0x107603d0
 	}
 }
 
-bool ICutscene::DoSkip() // FUNCTION: SHH 0x107604b0
+bool ICutscene::DoSkip() // FUNCTION: SHH 0x107604b0 // STUB: SHH360 0x826c8de8
 {
 	s_bLastCutsceneWasSkipped = true;
 	unsigned int nSkipMode = m_nSkipMode;
@@ -762,12 +762,12 @@ bool ICutscene::DoSkip() // FUNCTION: SHH 0x107604b0
 
 
 
-void ICutscene::Pause() // FUNCTION: SHH 0x10760940
+void ICutscene::Pause() // FUNCTION: SHH 0x10760940 // FUNCTION: SHH360 0x826c8720
 {
 	static_cast<ICinematicsManager*>(ICinematicsManager::GetSingleton())->Pause(true);
 }
 
-void ICutscene::UnPause() // FUNCTION: SHH 0x10760970
+void ICutscene::UnPause() // FUNCTION: SHH 0x10760970 // FUNCTION: SHH360 0x826c8758
 {
 	static_cast<ICinematicsManager*>(ICinematicsManager::GetSingleton())->Pause(false);
 }
@@ -775,22 +775,22 @@ void ICutscene::UnPause() // FUNCTION: SHH 0x10760970
 
 
 
-// FUNCTION: SHH 0x10761670 ??_EICutscene@@UAEPAXI@Z
+// FUNCTION: SHH 0x10761670 ??_EICutscene@@UAEPAXI@Z // FUNCTION: SHH360 0x826c9b68
 
 
 
 struct TRTTI;
 
-// FUNCTION: SHH 0x107616b0 ??1?$IInstancePtr@UIMapTrigger@@@@QAE@XZ
-// FUNCTION: SHH 0x10761780 ??$rtti_cast@UIMapTrigger@@@@YAPAUIMapTrigger@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x107616b0 ??1?$IInstancePtr@UIMapTrigger@@@@QAE@XZ // FUNCTION: SHH360 0x826c8920
+// FUNCTION: SHH 0x10761780 ??$rtti_cast@UIMapTrigger@@@@YAPAUIMapTrigger@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826c8b70
 
 template IInstancePtr<IMapTrigger>::~IInstancePtr();
 template IMapTrigger* rtti_cast<IMapTrigger>(TRTTI*);
 
-// FUNCTION: SHH 0x107617f0 ?CreateInstance@?$TScriptDefTemplate@UICutscene@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10761970 ?GetTypeInfo@?$TScriptDefTemplate@UICutscene@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x107619a0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICutscene@@@@MAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10761b40 ??_G?$TScriptDefTemplate@UICutscene@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x107617f0 ?CreateInstance@?$TScriptDefTemplate@UICutscene@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826c87e8
+// FUNCTION: SHH 0x10761970 ?GetTypeInfo@?$TScriptDefTemplate@UICutscene@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826c8ab8
+// FUNCTION: SHH 0x107619a0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICutscene@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826c9a70
+// FUNCTION: SHH 0x10761b40 ??_G?$TScriptDefTemplate@UICutscene@@@@UAEPAXI@Z // STUB: SHH360 0x826c88c0
 
-// FUNCTION: SHH 0x107616c0 ??$Prop_AddInstPtr@UIMapTrigger@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIMapTrigger@@@@G@Z
+// FUNCTION: SHH 0x107616c0 ??$Prop_AddInstPtr@UIMapTrigger@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIMapTrigger@@@@G@Z // FUNCTION: SHH360 0x826c9d78
 template TProperty* TScriptDef::Prop_AddInstPtr<IMapTrigger>(const char*, IInstancePtr<IMapTrigger>&, unsigned short);

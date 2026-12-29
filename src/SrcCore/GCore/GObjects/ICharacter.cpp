@@ -195,15 +195,15 @@ TDataCache<TCharacterBoneInfo> g_CharacterBoneInfoCache;
 
 
 
-TCharacterLoadInfo::TCharacterLoadInfo() // FUNCTION: SHH 0x10512200
+TCharacterLoadInfo::TCharacterLoadInfo() // FUNCTION: SHH 0x10512200 // FUNCTION: SHH360 0x825458f0
 {
 }
 
-TCharacterLoadInfo::~TCharacterLoadInfo() // FUNCTION: SHH 0x10512280
+TCharacterLoadInfo::~TCharacterLoadInfo() // FUNCTION: SHH 0x10512280 // FUNCTION: SHH360 0x82545988
 {
 }
 
-void TCharacterLoadInfo::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10512300
+void TCharacterLoadInfo::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10512300 // FUNCTION: SHH360 0x8254e408
 {
 	f.XML_ChildValue("FootstepRuleFile", m_customFootstepRuleFile);
 	f.XML_ChildValueList("EventFile", m_eventFiles);
@@ -211,7 +211,7 @@ void TCharacterLoadInfo::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SH
 	f.XML_ChildValue("BoneInfoFile", m_customBoneInfoFile);
 }
 
-void TCharacterLoadInfo::PreCache() // FUNCTION: SHH 0x10512380
+void TCharacterLoadInfo::PreCache() // FUNCTION: SHH 0x10512380 // STUB: SHH360 0x8253a828
 {
 	if (!m_customFootstepRuleFile.IsEmpty())
 	{
@@ -261,15 +261,15 @@ void TCharacterLoadInfo::PreCache() // FUNCTION: SHH 0x10512380
 
 
 
-TCharacterBoneInfo::TCharacterBoneInfo() // FUNCTION: SHH 0x105127b0
+TCharacterBoneInfo::TCharacterBoneInfo() // FUNCTION: SHH 0x105127b0 // FUNCTION: SHH360 0x825301e0
 {
 }
 
-TCharacterBoneInfo::~TCharacterBoneInfo() // FUNCTION: SHH 0x10512840
+TCharacterBoneInfo::~TCharacterBoneInfo() // FUNCTION: SHH 0x10512840 // FUNCTION: SHH360 0x82530240
 {
 }
 
-void TCharacterBoneInfo::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x105128d0
+void TCharacterBoneInfo::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x105128d0 // FUNCTION: SHH360 0x82548118
 {
 	f.XML_ChildValue("HeadBone", m_headBoneName);
 	f.XML_ChildValue("ChestBone", m_chestBoneName);
@@ -278,7 +278,7 @@ void TCharacterBoneInfo::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SH
 	f.XML_ChildValue("LeftWeaponAttachment", m_leftWeaponAttachment);
 }
 
-void TCharacterBoneInfo::PreCache() // FUNCTION: SHH 0x10512950
+void TCharacterBoneInfo::PreCache() // FUNCTION: SHH 0x10512950 // FUNCTION: SHH360 0x825302a0
 {
 }
 
@@ -434,32 +434,32 @@ static bool CheckTeleportOK(ICharacter* pTarget, ICharacter* pTeleporter, const 
 
 
 
-INSTANCE_IMPLEMENT(IModifyCharacter, IEntity) // FUNCTION: SHH 0x10512960 // FUNCTION: SHH 0x10512970 // FUNCTION: SHH 0x10512980 // FUNCTION: SHH 0x10512990 // FUNCTION: SHH 0x105129a0
+INSTANCE_IMPLEMENT(IModifyCharacter, IEntity) // FUNCTION: SHH 0x10512960 // FUNCTION: SHH 0x10512970 // FUNCTION: SHH 0x10512980 // FUNCTION: SHH 0x10512990 // FUNCTION: SHH 0x105129a0 // FUNCTION: SHH360 0x825302b0 // FUNCTION: SHH360 0x825302c0 // FUNCTION: SHH360 0x825302d0 // FUNCTION: SHH360 0x825302d8 // STUB: SHH360 0x825302e8
 
-IModifyCharacter::IModifyCharacter() // FUNCTION: SHH 0x105129e0
+IModifyCharacter::IModifyCharacter() // FUNCTION: SHH 0x105129e0 // FUNCTION: SHH360 0x825459e0
 {
 }
 
 
-IModifyCharacter::TCharacterModification::TCharacterModification() // FUNCTION: SHH 0x10512a40
+IModifyCharacter::TCharacterModification::TCharacterModification() // FUNCTION: SHH 0x10512a40 // FUNCTION: SHH360 0x82537078
 {
 	m_bEnable = true;
 }
 
-const char* IModifyCharacter::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10512aa0
+const char* IModifyCharacter::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10512aa0 // FUNCTION: SHH360 0x82530318
 {
 	return "modifycharacter";
 }
 
 
-void IModifyCharacter::TCharacterModification::SlayEd_QueryDrawInfo(IModifyCharacter* pIModifyCharacter, TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10512ab0
+void IModifyCharacter::TCharacterModification::SlayEd_QueryDrawInfo(IModifyCharacter* pIModifyCharacter, TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10512ab0 // STUB: SHH360 0x82530328
 {
 	if (m_pCharacter)
 	{
 		dList.Add(new TInstRenderDataLink(pIModifyCharacter, m_pCharacter, TRGB(0.5f, 0.5f, 0.0f), true, 1.0f, false));
 	}
 }
-void IModifyCharacter::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10512c10
+void IModifyCharacter::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10512c10 // STUB: SHH360 0x82530330
 {
 	IEntity::SlayEd_QueryDrawInfo(dList);
 	for (unsigned int i = 0; i < m_dModifications.Length(); ++i)
@@ -469,28 +469,28 @@ void IModifyCharacter::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) //
 
 
 
-void IModifyCharacter::TCharacterModification::Prop_Serialize(TScriptDef* pScriptdef) // FUNCTION: SHH 0x10512c80
+void IModifyCharacter::TCharacterModification::Prop_Serialize(TScriptDef* pScriptdef) // FUNCTION: SHH 0x10512c80 // FUNCTION: SHH360 0x8254a7b8
 {
 	pScriptdef->Prop_AddInstPtr("Character", m_pCharacter, 0)->SetHelpText("Set this to the character you want to modify. Leave Blank for the Player.")->nSlayEdPropType = 2;
 	pScriptdef->Prop_AddIDStr("MeshPart", m_idsPart, 0);
 	pScriptdef->Prop_AddBool("Enable", m_bEnable, 0)->SetHelpText("Set to True to turn the part on, False to turn it off.");
 }
 
-void IModifyCharacter::Prop_Serialize() // FUNCTION: SHH 0x10512d00
+void IModifyCharacter::Prop_Serialize() // FUNCTION: SHH 0x10512d00 // FUNCTION: SHH360 0x825525b8
 {
 	IObject::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddGrpList_("Character Modifications", m_dModifications, 32, 0, __FILE__, __LINE__)->SetHelpText("Character Modification Entries.")->nSlayEdPropType = 2;
 }
 
 
-bool IModifyCharacter::TCharacterModification::Init() // FUNCTION: SHH 0x10512d70
+bool IModifyCharacter::TCharacterModification::Init() // FUNCTION: SHH 0x10512d70 // FUNCTION: SHH360 0x8253ab80
 {
 	if (!m_pCharacter)
 		m_pCharacter = rtti_cast<ICharacter>(TGO::GetPlayer());
 
 	return true;
 }
-bool IModifyCharacter::Init() // FUNCTION: SHH 0x10512de0
+bool IModifyCharacter::Init() // FUNCTION: SHH 0x10512de0 // FUNCTION: SHH360 0x8253abf0
 {
 	for (unsigned int i = 0; i < m_dModifications.Length(); ++i)
 		m_dModifications[i].Init();
@@ -498,7 +498,7 @@ bool IModifyCharacter::Init() // FUNCTION: SHH 0x10512de0
 	return IObject::Init();
 }
 
-void IModifyCharacter::TCharacterModification::Trigger() // FUNCTION: SHH 0x10512e40
+void IModifyCharacter::TCharacterModification::Trigger() // FUNCTION: SHH 0x10512e40 // STUB: SHH360 0x82542d80
 {
 	ICharacterVariationManager* pVariationManager = static_cast<ICharacterVariationManager*>(ICharacterVariationManager::GetSingleton());
 	if (m_bEnable)
@@ -507,7 +507,7 @@ void IModifyCharacter::TCharacterModification::Trigger() // FUNCTION: SHH 0x1051
 		pVariationManager->TurnPartOff(m_pCharacter, m_idsPart);
 }
 
-void IModifyCharacter::Trigger() // FUNCTION: SHH 0x10512ee0
+void IModifyCharacter::Trigger() // FUNCTION: SHH 0x10512ee0 // FUNCTION: SHH360 0x82542e30
 {
 	for (unsigned int i = 0; i < m_dModifications.Length(); ++i)
 		m_dModifications[i].Trigger();
@@ -516,22 +516,22 @@ void IModifyCharacter::Trigger() // FUNCTION: SHH 0x10512ee0
 
 
 
-INSTANCE_IMPLEMENT(ICharacterVariationManager, IObject) // FUNCTION: SHH 0x10512f30 // FUNCTION: SHH 0x10512f40 // FUNCTION: SHH 0x10512f50 // FUNCTION: SHH 0x10512f60 // FUNCTION: SHH 0x10512f70
+INSTANCE_IMPLEMENT(ICharacterVariationManager, IObject) // FUNCTION: SHH 0x10512f30 // FUNCTION: SHH 0x10512f40 // FUNCTION: SHH 0x10512f50 // FUNCTION: SHH 0x10512f60 // FUNCTION: SHH 0x10512f70 // FUNCTION: SHH360 0x82530340 // FUNCTION: SHH360 0x82530350 // FUNCTION: SHH360 0x82530360 // FUNCTION: SHH360 0x82530368 // STUB: SHH360 0x82530378
 
 
 
 
-ICharacterVariationManager::ICharacterVariationManager() // FUNCTION: SHH 0x10512fb0
+ICharacterVariationManager::ICharacterVariationManager() // FUNCTION: SHH 0x10512fb0 // FUNCTION: SHH360 0x8255b6c8
 {
 	m_bInited = false;
 	managerFlags |= MANAGERFLAG_SINGLETON;
 	managerFlags |= 0x800;
 }
-ICharacterVariationManager::~ICharacterVariationManager() // FUNCTION: SHH 0x10513070
+ICharacterVariationManager::~ICharacterVariationManager() // FUNCTION: SHH 0x10513070 // FUNCTION: SHH360 0x8255b488
 {
 }
 
-bool ICharacterVariationManager::Init() // FUNCTION: SHH 0x105130f0
+bool ICharacterVariationManager::Init() // FUNCTION: SHH 0x105130f0 // FUNCTION: SHH360 0x825623c0
 {
 	if (!m_bInited && !InitXML())
 		return false;
@@ -540,7 +540,7 @@ bool ICharacterVariationManager::Init() // FUNCTION: SHH 0x105130f0
 }
 
 
-void ICharacterVariationManager::PreCache() // FUNCTION: SHH 0x10513130
+void ICharacterVariationManager::PreCache() // FUNCTION: SHH 0x10513130 // STUB: SHH360 0x82545b70
 {
 	TFileName finalFile("gameinfo\\FinalCharacterVariations.xml");
 	if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->enableBinaryXML &&
@@ -576,7 +576,7 @@ void ICharacterVariationManager::PreCache() // FUNCTION: SHH 0x10513130
 
 
 
-bool ICharacterVariationManager::InitXML() // FUNCTION: SHH 0x10513330
+bool ICharacterVariationManager::InitXML() // FUNCTION: SHH 0x10513330 // STUB: SHH360 0x82560828
 {
 	m_bInited = true;
 	bool bForceGen = false;
@@ -668,13 +668,13 @@ bool ICharacterVariationManager::InitXML() // FUNCTION: SHH 0x10513330
 		TXMLDataLoader::XML_SerializeBinary(m_XML, finalFile);
 	return true;
 }
-void ICharacterVariationManager::SlayEd_SetVariation(ICharacter* pChar, TInstRenderDataMesh* pMesh, TIDString) // FUNCTION: SHH 0x105139d0
+void ICharacterVariationManager::SlayEd_SetVariation(ICharacter* pChar, TInstRenderDataMesh* pMesh, TIDString) // FUNCTION: SHH 0x105139d0 // FUNCTION: SHH360 0x825303a8
 {
 }
 
 
 
-void ICharacterVariationManager::GetVariationNamesForCharacter(ICharacter* pChar, TArray<TIDString>& dVariatonNames) // FUNCTION: SHH 0x105139f0
+void ICharacterVariationManager::GetVariationNamesForCharacter(ICharacter* pChar, TArray<TIDString>& dVariatonNames) // FUNCTION: SHH 0x105139f0 // STUB: SHH360 0x82560d78
 {
 	if (!m_bInited && !InitXML())
 		return;
@@ -699,7 +699,7 @@ void ICharacterVariationManager::GetVariationNamesForCharacter(ICharacter* pChar
 
 
 
-bool ICharacterVariationManager::InitCharacterVariation(ICharacter* pChar) // FUNCTION: SHH 0x10513bc0
+bool ICharacterVariationManager::InitCharacterVariation(ICharacter* pChar) // FUNCTION: SHH 0x10513bc0 // FUNCTION: SHH360 0x82560f08
 {
 	if (!m_bInited)
 		if (!InitXML())
@@ -709,7 +709,7 @@ bool ICharacterVariationManager::InitCharacterVariation(ICharacter* pChar) // FU
 	return m_XML.InitCharacterVariation(pChar, name);
 }
 
-bool ICharacterVariationManager::TXML::InitCharacterVariation(ICharacter* pChar, TIDString name) // FUNCTION: SHH 0x10513c70
+bool ICharacterVariationManager::TXML::InitCharacterVariation(ICharacter* pChar, TIDString name) // FUNCTION: SHH 0x10513c70 // STUB: SHH360 0x8255ab18
 {
 	for (unsigned int i = 0, nCharacters = m_dCharacter.Length(); i < nCharacters; i++)
 	{
@@ -725,14 +725,14 @@ bool ICharacterVariationManager::TXML::InitCharacterVariation(ICharacter* pChar,
 	return false;
 }
 
-void ICharacterVariationManager::TXML::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10513dd0
+void ICharacterVariationManager::TXML::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10513dd0 // FUNCTION: SHH360 0x8255f390
 {
 	f.XML_ElementList("Character", m_dCharacter, INT_MAX);
 	f.XML_ElementList("CharacterBoneMap", m_dBoneMap, INT_MAX);
 	f.XML_Element("IKTuningParameters", m_IK_TuningParams, 0, "id");
 }
 
-bool ICharacterVariationManager::TXML::TCharacter::InitCharacterVariation(ICharacter* pChar) // FUNCTION: SHH 0x10513e50
+bool ICharacterVariationManager::TXML::TCharacter::InitCharacterVariation(ICharacter* pChar) // FUNCTION: SHH 0x10513e50 // STUB: SHH360 0x82545dc8
 {
 
 
@@ -750,7 +750,7 @@ bool ICharacterVariationManager::TXML::TCharacter::InitCharacterVariation(IChara
 	return false;
 }
 
-void ICharacterVariationManager::TXML::TCharacter::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10513ef0
+void ICharacterVariationManager::TXML::TCharacter::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10513ef0 // FUNCTION: SHH360 0x8255e6c8
 {
 	f.XML_Attr("Name", m_idsCharacterName);
 	f.XML_Element("SharedCharacterVariation", m_sharedVariation, 0, "id");
@@ -761,7 +761,7 @@ void ICharacterVariationManager::TXML::TCharacter::XML_Serialize(TXMLPropertyFor
 
 
 
-void ICharacterVariationManager::TXML::TCharacter::CreateLodNames(ICharacter* pChar) // FUNCTION: SHH 0x10513fa0
+void ICharacterVariationManager::TXML::TCharacter::CreateLodNames(ICharacter* pChar) // FUNCTION: SHH 0x10513fa0 // STUB: SHH360 0x8255a048
 {
 	m_meshNames.Add(pChar->m_pMesh->GetNameID());
 	for (unsigned short i = 0, numi = pChar->m_pMesh->m_pModel->GetNumMeshes(); i < numi; ++i)
@@ -802,7 +802,7 @@ void ICharacterVariationManager::TXML::TCharacter::CreateLodNames(ICharacter* pC
 				}
 			}
 		} } }
-bool ICharacterVariationManager::PartExists(ICharacter* pChar, TIDString idsMeshPartName) // FUNCTION: SHH 0x105145a0
+bool ICharacterVariationManager::PartExists(ICharacter* pChar, TIDString idsMeshPartName) // FUNCTION: SHH 0x105145a0 // STUB: SHH360 0x8253ad18
 {
 	if (!pChar->m_pCharacterVarition)
 		return false;
@@ -817,7 +817,7 @@ bool ICharacterVariationManager::PartExists(ICharacter* pChar, TIDString idsMesh
 	return false;
 }
 
-void ICharacterVariationManager::GetPartList(ICharacter* pChar, TArray<TIDString>& dPartList) // FUNCTION: SHH 0x10514700
+void ICharacterVariationManager::GetPartList(ICharacter* pChar, TArray<TIDString>& dPartList) // FUNCTION: SHH 0x10514700 // FUNCTION: SHH360 0x8254a858
 {
 	if (!pChar->m_pCharacterVarition)
 		return;
@@ -830,7 +830,7 @@ void ICharacterVariationManager::GetPartList(ICharacter* pChar, TArray<TIDString
 }
 
 
-void ICharacterVariationManager::GetPartList(TIDString idsCharName, TArray<TIDString>& dPartList) // FUNCTION: SHH 0x10514780
+void ICharacterVariationManager::GetPartList(TIDString idsCharName, TArray<TIDString>& dPartList) // FUNCTION: SHH 0x10514780 // STUB: SHH360 0x8254a920
 {
 	for (unsigned int i = 0, numi = m_XML.m_dCharacter.Length(); i < numi; ++i)
 	{
@@ -847,7 +847,7 @@ void ICharacterVariationManager::GetPartList(TIDString idsCharName, TArray<TIDSt
 	}
 }
 
-bool ICharacterVariationManager::IsPartOn(ICharacter* pChar, TIDString idsMeshPartName) // FUNCTION: SHH 0x105148f0
+bool ICharacterVariationManager::IsPartOn(ICharacter* pChar, TIDString idsMeshPartName) // FUNCTION: SHH 0x105148f0 // STUB: SHH360 0x8253ae38
 {
 	if (!pChar->m_pCharacterVarition)
 		return false;
@@ -873,7 +873,7 @@ bool ICharacterVariationManager::IsPartOn(ICharacter* pChar, TIDString idsMeshPa
 }
 
 
-void ICharacterVariationManager::TurnPartOn(ICharacter* pChar, TIDString idsMeshPartName) // FUNCTION: SHH 0x10514b20
+void ICharacterVariationManager::TurnPartOn(ICharacter* pChar, TIDString idsMeshPartName) // FUNCTION: SHH 0x10514b20 // STUB: SHH360 0x8253b160
 {
 	if (!pChar->m_pCharacterVarition)
 		return;
@@ -898,7 +898,7 @@ void ICharacterVariationManager::TurnPartOn(ICharacter* pChar, TIDString idsMesh
 }
 
 
-void ICharacterVariationManager::TurnPartOff(ICharacter* pChar, TIDString idsMeshPartName) // FUNCTION: SHH 0x10514d20
+void ICharacterVariationManager::TurnPartOff(ICharacter* pChar, TIDString idsMeshPartName) // FUNCTION: SHH 0x10514d20 // STUB: SHH360 0x8253b480
 {
 	if (!pChar->m_pCharacterVarition)
 		return;
@@ -922,7 +922,7 @@ void ICharacterVariationManager::TurnPartOff(ICharacter* pChar, TIDString idsMes
 	}
 }
 
-bool ICharacterVariationManager::TXML::TCharacter::TVariation::InitCharacterVariation(ICharacter* pChar) // FUNCTION: SHH 0x10514f20
+bool ICharacterVariationManager::TXML::TCharacter::TVariation::InitCharacterVariation(ICharacter* pChar) // FUNCTION: SHH 0x10514f20 // STUB: SHH360 0x82542ee0
 {
 	ICharacterVariationManager* pCharVarMan = static_cast<ICharacterVariationManager*>(ICharacterVariationManager::GetSingleton());
 
@@ -961,7 +961,7 @@ bool ICharacterVariationManager::TXML::TCharacter::TVariation::InitCharacterVari
 
 
 
-void ICharacterVariationManager::TXML::TCharacter::TVariation::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x105151f0
+void ICharacterVariationManager::TXML::TCharacter::TVariation::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x105151f0 // FUNCTION: SHH360 0x8255d380
 {
 	f.XML_Attr("Name", m_idsVariationName);
 	f.XML_ChildValueList("TurnPartOn", m_dTurnPartOn);
@@ -973,7 +973,7 @@ void ICharacterVariationManager::TXML::TCharacter::TVariation::XML_Serialize(TXM
 	f.XML_ElementList("IfPartOn", m_dIfPartOn, INT_MAX);
 }
 
-bool ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn::InitCharacterVariation(ICharacter* pChar) // FUNCTION: SHH 0x105152c0
+bool ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn::InitCharacterVariation(ICharacter* pChar) // FUNCTION: SHH 0x105152c0 // STUB: SHH360 0x8253b7a0
 {
 	if (m_dTurnPartOn.IsEmpty())
 		return true;
@@ -992,11 +992,11 @@ bool ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn
 	return true;
 }
 
-void ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x105153b0
+void ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x105153b0 // FUNCTION: SHH360 0x8254e490
 {
 	f.XML_ChildValueList("TurnPartOn", m_dTurnPartOn);
 }
-bool ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff::InitCharacterVariation(ICharacter* pChar) // FUNCTION: SHH 0x105153e0
+bool ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff::InitCharacterVariation(ICharacter* pChar) // FUNCTION: SHH 0x105153e0 // STUB: SHH360 0x8253b888
 {
 	if (m_dTurnPartOff.IsEmpty())
 		return true;
@@ -1015,13 +1015,13 @@ bool ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOf
 	return true;
 }
 
-void ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x105154d0
+void ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x105154d0 // FUNCTION: SHH360 0x8254e4a8
 {
 	f.XML_ChildValueList("TurnPartOff", m_dTurnPartOff);
 }
 
 
-bool ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn::InitCharacterVariation(ICharacter* pChar) // FUNCTION: SHH 0x10515500
+bool ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn::InitCharacterVariation(ICharacter* pChar) // FUNCTION: SHH 0x10515500 // STUB: SHH360 0x8253b970
 {
 	if (m_name.IsEmpty())
 		return false;
@@ -1065,7 +1065,7 @@ bool ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn::InitCh
 
 
 
-void ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10515830
+void ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10515830 // FUNCTION: SHH360 0x8255a4b8
 {
 	f.XML_Attr("Name", m_name);
 	f.XML_ChildValueList("TurnPartOn", m_dTurnPartOn);
@@ -1078,7 +1078,7 @@ void ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn::XML_Se
 }
 
 
-bool ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff::InitCharacterVariation(ICharacter* pChar) // FUNCTION: SHH 0x10515900
+bool ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff::InitCharacterVariation(ICharacter* pChar) // FUNCTION: SHH 0x10515900 // STUB: SHH360 0x8253be40
 {
 	ICharacterVariationManager* pCharVarMan = static_cast<ICharacterVariationManager*>(ICharacterVariationManager::GetSingleton());
 
@@ -1119,7 +1119,7 @@ bool ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff::InitC
 
 
 
-void ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10515c00
+void ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10515c00 // FUNCTION: SHH360 0x8255c148
 {
 	f.XML_Attr("Name", m_name);
 	f.XML_ChildValueList("TurnPartOn", m_dTurnPartOn);
@@ -1132,7 +1132,7 @@ void ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff::XML_S
 }
 
 
-void ICharacterVariationManager::GetMappedBoneName(TIDString& idsMappedBoneName, TIDString idsScriptName, TIDString idsGenericName) // FUNCTION: SHH 0x10515cd0
+void ICharacterVariationManager::GetMappedBoneName(TIDString& idsMappedBoneName, TIDString idsScriptName, TIDString idsGenericName) // FUNCTION: SHH 0x10515cd0 // STUB: SHH360 0x82560f98
 {
 	static TIDString idsError1 = TIDStringLiteral("CharacterVariationXMLnotLoaded");
 	static TIDString idsError2 = TIDStringLiteral("BoneNotLocated");
@@ -1176,7 +1176,7 @@ void ICharacterVariationManager::GetMappedBoneName(TIDString& idsMappedBoneName,
 
 
 
-void ICharacterVariationManager::GetIKTuningParameters(ICharacterVariationManager::TXML::TIKTuningParameters& IKParams, TIDString idsScriptName) // FUNCTION: SHH 0x10516160
+void ICharacterVariationManager::GetIKTuningParameters(ICharacterVariationManager::TXML::TIKTuningParameters& IKParams, TIDString idsScriptName) // FUNCTION: SHH 0x10516160 // STUB: SHH360 0x82561360
 {
 	if (!m_bInited && !InitXML())
 	{
@@ -1202,7 +1202,7 @@ void ICharacterVariationManager::GetIKTuningParameters(ICharacterVariationManage
 
 
 
-void ICharacterVariationManager::TXML::TIKTuningParameters::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10516310
+void ICharacterVariationManager::TXML::TIKTuningParameters::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10516310 // FUNCTION: SHH360 0x8254e4c0
 {
 	f.XML_Attr("toeBoneScalar", m_toeBoneScalar);
 	f.XML_Attr("invertKneeRtVector", m_KneeTmInvertRtVec);
@@ -1242,7 +1242,7 @@ void ICharacterVariationManager::TXML::TIKTuningParameters::XML_Serialize(TXMLPr
 
 
 
-ICharacterVariationManager::TXML::TIKTuningParameters::TIKTuningParameters() // FUNCTION: SHH 0x10516460
+ICharacterVariationManager::TXML::TIKTuningParameters::TIKTuningParameters() // FUNCTION: SHH 0x10516460 // FUNCTION: SHH360 0x825303d8
 	: m_toeBoneScalar(0.75f), m_KneeTmInvertRtVec(true), m_minAnkleHeightMS(-15.748f), m_maxAnkleHeightMS(47.2f),
 	  m_footPlantedAnkleHeightMS(4.72f), m_footRaisedAnkleHeightMS(27.559f), m_MaxKneeAngle(180.0f), m_MinKneeAngle(0.0f),
 	  m_raycastDistanceUp(20.0f), m_raycastDistanceDown(20.0f), m_groundAscendingGain(0.5f), m_groundDescendingGain(0.5f),
@@ -1250,7 +1250,7 @@ ICharacterVariationManager::TXML::TIKTuningParameters::TIKTuningParameters() // 
 {
 }
 
-void ICharacterVariationManager::TXML::TBoneMap::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10516560
+void ICharacterVariationManager::TXML::TBoneMap::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10516560 // FUNCTION: SHH360 0x8254e638
 {
 	f.XML_Attr("GenericName", lowercase);
 	if (f.XML_IsReading())
@@ -1266,23 +1266,23 @@ void ICharacterVariationManager::TXML::TBoneMap::XML_Serialize(TXMLPropertyForma
 
 
 
-INSTANCE_IMPLEMENT(ICharacter, IEntity) // FUNCTION: SHH 0x10516630 // FUNCTION: SHH 0x10516640 // FUNCTION: SHH 0x10516650 // FUNCTION: SHH 0x10516660 // FUNCTION: SHH 0x10516670
+INSTANCE_IMPLEMENT(ICharacter, IEntity) // FUNCTION: SHH 0x10516630 // FUNCTION: SHH 0x10516640 // FUNCTION: SHH 0x10516650 // FUNCTION: SHH 0x10516660 // FUNCTION: SHH 0x10516670 // FUNCTION: SHH360 0x82530488 // FUNCTION: SHH360 0x82530498 // FUNCTION: SHH360 0x825304a8 // FUNCTION: SHH360 0x825304b0 // STUB: SHH360 0x825304c0
 
 
 
-const char* ICharacter::ClassName() // FUNCTION: SHH 0x105166b0
+const char* ICharacter::ClassName() // FUNCTION: SHH 0x105166b0 // FUNCTION: SHH360 0x825304f0
 {
 	return m_script->GetScriptName();
 }
 
 
 
-float ICharacter::GetDefaultHeight() // FUNCTION: SHH 0x105166e0
+float ICharacter::GetDefaultHeight() // FUNCTION: SHH 0x105166e0 // FUNCTION: SHH360 0x82530508
 {
 	return pBaseInformation ? (float)pBaseInformation->m_characterBoundDefaultHeight : 0.0f;
 }
 
-float ICharacter::GetDefaultRadius() // FUNCTION: SHH 0x10516720
+float ICharacter::GetDefaultRadius() // FUNCTION: SHH 0x10516720 // FUNCTION: SHH360 0x82530540
 {
 	return pBaseInformation ? (float)pBaseInformation->m_characterBoundDefaultRadius : 0.0f;
 }
@@ -1379,7 +1379,7 @@ float ICharacter::GetDefaultRadius() // FUNCTION: SHH 0x10516720
 
 
 
-ICharacter::ICharacter() // FUNCTION: SHH 0x10516760
+ICharacter::ICharacter() // FUNCTION: SHH 0x10516760 // STUB: SHH360 0x82552618
 	: m_pAttachedPhantom(0),
 	  m_pTextureSuffixOverride(0),
 	  m_animationTranslationLastApplied(0.0f, 0.0f, 0.0f),
@@ -1597,7 +1597,7 @@ ICharacter::ICharacter() // FUNCTION: SHH 0x10516760
 	m_dVariationNames.Add(g_idsDefault);
 	m_pCharacterVarition = 0;
 }
-ICharacter::~ICharacter() // FUNCTION: SHH 0x10517bf0
+ICharacter::~ICharacter() // FUNCTION: SHH 0x10517bf0 // FUNCTION: SHH360 0x8254e708
 {
 	if (IStandard->base.pIF->pStreamMgr)
 		IStandard->base.pIF->pStreamMgr->RemoveInstanceCallbacks(this);
@@ -1657,7 +1657,7 @@ ICharacter::~ICharacter() // FUNCTION: SHH 0x10517bf0
 #include "../TGCoreInterface.h"
 #include "GWatchState.h"
 
-bool ICharacter::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x10518400
+bool ICharacter::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x10518400 // STUB: SHH360 0x8254aaa8
 {
 	IObject::GetDebugWatchInfo(dList, mode, worldOrigin);
 
@@ -1847,7 +1847,7 @@ bool ICharacter::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode,
 
 
 
-bool ICharacter::Sleep_AttemptToSleep() // FUNCTION: SHH 0x10519d70
+bool ICharacter::Sleep_AttemptToSleep() // FUNCTION: SHH 0x10519d70 // STUB: SHH360 0x82530700
 {
 	if (this == TGO::GetPlayer())
 		return false;
@@ -1859,7 +1859,7 @@ bool ICharacter::Sleep_AttemptToSleep() // FUNCTION: SHH 0x10519d70
 }
 
 
-void ICharacter::LockToTriggerSequence(ITriggerSequence* pTriggerSequence) // FUNCTION: SHH 0x10519db0
+void ICharacter::LockToTriggerSequence(ITriggerSequence* pTriggerSequence) // FUNCTION: SHH 0x10519db0 // FUNCTION: SHH360 0x82530770
 {
 	if (pTriggerSequence == m_pTriggerSequence)
 	{
@@ -1885,30 +1885,30 @@ void ICharacter::SlayEd_Init() // FUNCTION: SHH 0x10519e10
 
 
 
-void ICharacter::Prop_ConstructDefaults() // FUNCTION: SHH 0x10519e80
+void ICharacter::Prop_ConstructDefaults() // FUNCTION: SHH 0x10519e80 // STUB: SHH360 0x82537128
 {
 	SetupAIControllers();
 }
 
 
-void ICharacter::DefineControllers() // FUNCTION: SHH 0x10519ea0
+void ICharacter::DefineControllers() // FUNCTION: SHH 0x10519ea0 // FUNCTION: SHH360 0x825307d0
 {
 }
 
 
-void ICharacter::SetupAIControllers() // FUNCTION: SHH 0x10519eb0
+void ICharacter::SetupAIControllers() // FUNCTION: SHH 0x10519eb0 // STUB: SHH360 0x825307d8
 {
 	DefineControllers();
 }
 
 
-bool ICharacter::CanDieFromDamage(const TGDamage* damage) // FUNCTION: SHH 0x10519ed0
+bool ICharacter::CanDieFromDamage(const TGDamage* damage) // FUNCTION: SHH 0x10519ed0 // FUNCTION: SHH360 0x825307e8
 {
 	return false;
 }
 
 
-void ICharacter::Prop_Serialize() // FUNCTION: SHH 0x10519ee0
+void ICharacter::Prop_Serialize() // FUNCTION: SHH 0x10519ee0 // STUB: SHH360 0x8254b620
 {
 	IObject::Prop_Serialize();
 
@@ -2036,7 +2036,7 @@ void ICharacter::Prop_Serialize() // FUNCTION: SHH 0x10519ee0
 
 
 
-bool ICharacter::Set_Mesh(int index) // FUNCTION: SHH 0x1051b220
+bool ICharacter::Set_Mesh(int index) // FUNCTION: SHH 0x1051b220 // FUNCTION: SHH360 0x82537138
 {
 	if (!pBaseInformation)
 	{
@@ -2074,19 +2074,19 @@ bool ICharacter::Set_Mesh(int index) // FUNCTION: SHH 0x1051b220
 
 
 
-bool ICharacter::Load_Mesh() // FUNCTION: SHH 0x1051b440
+bool ICharacter::Load_Mesh() // FUNCTION: SHH 0x1051b440 // FUNCTION: SHH360 0x825307f0
 {
 	if (m_pMesh) {
 		return m_pMesh->Load(m_meshSpec);
 	}
 	return false;
 }
-bool ICharacter::IsPlayingDieDialog() // FUNCTION: SHH 0x1051b480
+bool ICharacter::IsPlayingDieDialog() // FUNCTION: SHH 0x1051b480 // FUNCTION: SHH360 0x82537300
 {
 	return IsThreadPlaying(m_lastDieDialogThread);
 }
 
-bool ICharacter::IsMatchForDialogName(const char* pName) // FUNCTION: SHH 0x1051b4a0
+bool ICharacter::IsMatchForDialogName(const char* pName) // FUNCTION: SHH 0x1051b4a0 // FUNCTION: SHH360 0x82530820
 {
 	if (StrICmp(pName, m_script->GetClassInfo()->m_charType1) == 0)
 		return true;
@@ -2098,7 +2098,7 @@ bool ICharacter::IsMatchForDialogName(const char* pName) // FUNCTION: SHH 0x1051
 }
 
 
-int ICharacter::PlayDialogLine(const char* type, const char* tag, bool bForceTime, bool bPlayDuringCine, const char* conditionOverride) // FUNCTION: SHH 0x1051b510
+int ICharacter::PlayDialogLine(const char* type, const char* tag, bool bForceTime, bool bPlayDuringCine, const char* conditionOverride) // FUNCTION: SHH 0x1051b510 // FUNCTION: SHH360 0x82530898
 {
 	if (DLG.m_bDisabled)
 		return 0;
@@ -2141,21 +2141,21 @@ int ICharacter::PlayDialogLine(const char* type, const char* tag, bool bForceTim
 
 
 
-void ICharacter::BufferDialogLine(TString type, int bufferTicks) // FUNCTION: SHH 0x1051b6d0
+void ICharacter::BufferDialogLine(TString type, int bufferTicks) // FUNCTION: SHH 0x1051b6d0 // FUNCTION: SHH360 0x82530a00
 {
 	DLG.m_bufferDialog = type;
 	DLG.m_bufferTicks = bufferTicks;
 }
 
 
-bool ICharacter::Mesh_Get(TGMMeshSpec*& spec, TGMMesh*& mesh) // FUNCTION: SHH 0x1051b730
+bool ICharacter::Mesh_Get(TGMMeshSpec*& spec, TGMMesh*& mesh) // FUNCTION: SHH 0x1051b730 // FUNCTION: SHH360 0x82530a38
 {
 	spec = &m_meshSpec;
 	mesh = m_pMesh;
 	return true;
 }
 
-bool ICharacter::ForceToSequence(const char* pSeqName, float tween, float offset, TString& resultError) // FUNCTION: SHH 0x1051b760
+bool ICharacter::ForceToSequence(const char* pSeqName, float tween, float offset, TString& resultError) // FUNCTION: SHH 0x1051b760 // STUB: SHH360 0x82530a58
 {	scripting::TSequence* pSeq = m_script->FindSequence(pSeqName);
 	if (pSeq)
 	{	int nTween = static_cast<int>(tween / TTickTime::m_tickTime);
@@ -2167,7 +2167,7 @@ bool ICharacter::ForceToSequence(const char* pSeqName, float tween, float offset
 	return false;
 }
 
-void ICharacter::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1051b860
+void ICharacter::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1051b860 // FUNCTION: SHH360 0x82558170
 {
 	IObject::Serialize(aArchive);
 
@@ -2176,7 +2176,7 @@ void ICharacter::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1051b860
 		pCounter->m_CharacterNames.AddName(pBaseInformation->m_ScriptName);
 }
 
-bool ICharacter::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x1051b8b0
+bool ICharacter::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x1051b8b0 // FUNCTION: SHH360 0x82537338
 {
 	if (!IObject::SerializePersistentData(aArchive))
 		return false;
@@ -2219,14 +2219,14 @@ bool ICharacter::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x
 
 
 
-TRegisterCapsule* ICharacter::QueryCapsule(int index) // FUNCTION: SHH 0x1051b9d0
+TRegisterCapsule* ICharacter::QueryCapsule(int index) // FUNCTION: SHH 0x1051b9d0 // STUB: SHH360 0x8253c348
 {
 	ASSERT(pCapsules);
 	ASSERTMSG(index >= 0 && index < pCapsules->m_dList.Length(), TErrorString("Your capsule index is out of bounds!"));
 	return &pCapsules->m_dList[index];
 }
 
-TRegisterCapsule* ICharacter::QueryCapsule(const physics::TCollisionRep* rep) // FUNCTION: SHH 0x1051bae0
+TRegisterCapsule* ICharacter::QueryCapsule(const physics::TCollisionRep* rep) // FUNCTION: SHH 0x1051bae0 // STUB: SHH360 0x82530b60
 {
 	ASSERT(pCapsules);
 	return pCapsules->GetRegisterCapsule(rep);
@@ -2235,7 +2235,7 @@ TRegisterCapsule* ICharacter::QueryCapsule(const physics::TCollisionRep* rep) //
 
 
 
-bool ICharacter::InitMinimal() // FUNCTION: SHH 0x1051bb40
+bool ICharacter::InitMinimal() // FUNCTION: SHH 0x1051bb40 // STUB: SHH360 0x8253c400
 {	if (initialized) return true;
 	TTimerManager::PushTimer(__FILE__, __LINE__, "InitCharMin");
 	if (!pBaseInformation) return false;
@@ -2339,7 +2339,7 @@ bool ICharacter::InitMinimal() // FUNCTION: SHH 0x1051bb40
 	return true;
 }
 
-bool ICharacter::SetHeadBoneIndex(const TIDString& bonename) // FUNCTION: SHH 0x1051c0d0
+bool ICharacter::SetHeadBoneIndex(const TIDString& bonename) // FUNCTION: SHH 0x1051c0d0 // STUB: SHH360 0x825374b8
 {
 	if (m_headtrackmgr.HeadBoneIndex() == -1)
 	{
@@ -2349,19 +2349,19 @@ bool ICharacter::SetHeadBoneIndex(const TIDString& bonename) // FUNCTION: SHH 0x
 	}
 	return m_headtrackmgr.HeadBoneIndex() != -1;
 }
-bool ICharacter::SetChestBoneIndex(const TIDString& bonename) // FUNCTION: SHH 0x1051c140
+bool ICharacter::SetChestBoneIndex(const TIDString& bonename) // FUNCTION: SHH 0x1051c140 // STUB: SHH360 0x82537518
 {
 	if (m_chestBoneIndex == -1)
 		GetBoneIndex(bonename, m_chestBoneIndex);
 	return m_chestBoneIndex != -1;
 }
-bool ICharacter::SetTargetingBoneIndex(const TIDString& bonename) // FUNCTION: SHH 0x1051c190
+bool ICharacter::SetTargetingBoneIndex(const TIDString& bonename) // FUNCTION: SHH 0x1051c190 // FUNCTION: SHH360 0x82537570
 {
 	if (m_idTargetingBone == -1)
 		GetBoneIndex(bonename, m_idTargetingBone);
 	return m_idTargetingBone != -1;
 }
-TCharacterInventory* ICharacter::SpawnInventory() // FUNCTION: SHH 0x1051c1e0
+TCharacterInventory* ICharacter::SpawnInventory() // FUNCTION: SHH 0x1051c1e0 // FUNCTION: SHH360 0x82530bc8
 {
 	return new TCharacterInventory(this);
 }
@@ -2376,7 +2376,7 @@ TCharacterInventory* ICharacter::SpawnInventory() // FUNCTION: SHH 0x1051c1e0
 
 
 
-void ICharacter::PreCache() // FUNCTION: SHH 0x1051c260
+void ICharacter::PreCache() // FUNCTION: SHH 0x1051c260 // STUB: SHH360 0x82552e40
 {
 	if (!pBaseInformation)
 		return;
@@ -2626,7 +2626,7 @@ void ICharacter::PreCache() // FUNCTION: SHH 0x1051c260
 
 
 
-void ICharacter::StreamingCallbackLoad(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x1051d490
+void ICharacter::StreamingCallbackLoad(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x1051d490 // STUB: SHH360 0x82530c30
 {
 	Mem_PushCategory("Stream_CharLoad", MEMORYGROUP_PROGRAMMING);
 	ICharacter* pCharacter = static_cast<ICharacter*>(pThisInstance);
@@ -2644,7 +2644,7 @@ void ICharacter::StreamingCallbackLoad(TResource_Base* pMasterResource, void* pT
 
 
 
-void ICharacter::StreamingCallbackActivate(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x1051d600
+void ICharacter::StreamingCallbackActivate(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x1051d600 // STUB: SHH360 0x825614d8
 {
 	Mem_PushCategory("Stream_CharAct", MEMORYGROUP_PROGRAMMING);
 	ICharacter* pCharacter = static_cast<ICharacter*>(pThisInstance); ASSERT(pCharacter != NULL);
@@ -2688,7 +2688,7 @@ void ICharacter::StreamingCallbackActivate(TResource_Base* pMasterResource, void
 
 
 
-void ICharacter::StreamingCallbackDeactivate(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x1051d8d0
+void ICharacter::StreamingCallbackDeactivate(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x1051d8d0 // STUB: SHH360 0x825375c8
 {
 	Mem_PushCategory("Stream_CharDeact", MEMORYGROUP_PROGRAMMING);
 	ICharacter* pCharacter = static_cast<ICharacter*>(pThisInstance); ASSERT(pCharacter != NULL);
@@ -2720,7 +2720,7 @@ void ICharacter::StreamingCallbackDeactivate(TResource_Base* pMasterResource, vo
 
 
 
-void ICharacter::StreamingCallbackUnload(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x1051da70
+void ICharacter::StreamingCallbackUnload(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x1051da70 // STUB: SHH360 0x825376f0
 {	Mem_PushCategory("Stream_CharUnload", MEMORYGROUP_PROGRAMMING); ICharacter* pCharacter = static_cast<ICharacter*>(pThisInstance);
 	ASSERT(pCharacter != NULL);
 	ASSERTMSG(pCharacter->m_pMesh != NULL, TErrorString("Invalid mesh for character \"%s\"", pCharacter->m_instanceName.ToCharPtr()));
@@ -2729,7 +2729,7 @@ void ICharacter::StreamingCallbackUnload(TResource_Base* pMasterResource, void* 
 	static_cast<TRndModel*>(pBase->m_pData)->ReleaseStreamingInstance();
 	Mem_PopCategory("Stream_CharUnload");
 }
-void ICharacter::RegisterStreamingCharacter() // FUNCTION: SHH 0x1051dbc0
+void ICharacter::RegisterStreamingCharacter() // FUNCTION: SHH 0x1051dbc0 // FUNCTION: SHH360 0x82561748
 {	TResource<TRndModel> pTemplate;
 	TFileName fileName;
 	m_meshSpec.GetResourceLockName(fileName);
@@ -2738,12 +2738,12 @@ void ICharacter::RegisterStreamingCharacter() // FUNCTION: SHH 0x1051dbc0
 	if (pTemplate.CanBeStreamed())
 		IStandard->base.pIF->pStreamMgr->RegisterInstanceCallback(pTemplate.m_pResBase, this, 0, StreamingCallbackLoad, StreamingCallbackActivate, StreamingCallbackDeactivate, StreamingCallbackUnload);
 }
-bool ICharacter::InitRequest() // FUNCTION: SHH 0x1051dd20
+bool ICharacter::InitRequest() // FUNCTION: SHH 0x1051dd20 // FUNCTION: SHH360 0x82530d40
 {	IStandard->base.pIF->pRes->SuspendStreamGroup(true); physics::SetAllocationMark(5);
 	bool bResult = IObject::InitRequest();
 	physics::ClearAllocationMark(); IStandard->base.pIF->pRes->SuspendStreamGroup(false); return bResult;
 }
-bool ICharacter::Init() // FUNCTION: SHH 0x1051dd70
+bool ICharacter::Init() // FUNCTION: SHH 0x1051dd70 // STUB: SHH360 0x82561868
 {
 	SetManagerFlags(managerFlags);
 	if (TGO::GetPlayer() == this)
@@ -3000,7 +3000,7 @@ bool ICharacter::Init() // FUNCTION: SHH 0x1051dd70
 }
 
 
-bool ICharacter::InitScriptMinimal() // FUNCTION: SHH 0x1051ee50
+bool ICharacter::InitScriptMinimal() // FUNCTION: SHH 0x1051ee50 // FUNCTION: SHH360 0x825377d0
 {
 	delete pScriptData;
 	pScriptData = NULL;
@@ -3062,7 +3062,7 @@ bool ICharacter::InitScriptMinimal() // FUNCTION: SHH 0x1051ee50
 
 
 
-bool ICharacter::InitScript() // FUNCTION: SHH 0x1051f0c0
+bool ICharacter::InitScript() // FUNCTION: SHH 0x1051f0c0 // STUB: SHH360 0x8254f3b0
 {	TTimerManager::PushTimer(__FILE__, __LINE__, "InitCharCSVTables");
 	TReactionTable* pBodyTable = 0;
 	TReactionTable* pGrappleTable = 0;
@@ -3129,7 +3129,7 @@ bool ICharacter::InitScript() // FUNCTION: SHH 0x1051f0c0
 	return true;
 }
 
-void ICharacter::SpawnCapsules() // FUNCTION: SHH 0x1051f740
+void ICharacter::SpawnCapsules() // FUNCTION: SHH 0x1051f740 // FUNCTION: SHH360 0x82530db8
 {
 	if (!m_UseCharacterCapsules) return;
 	if (!pCapsules)
@@ -3145,13 +3145,13 @@ void ICharacter::SpawnCapsules() // FUNCTION: SHH 0x1051f740
 		if (m_bInitialCapsuleDefensiveEnabled) pCapsules->Cap_DefenseStatusAll(true);
 	}
 }
-void ICharacter::DumpCapsules() // FUNCTION: SHH 0x1051f860
+void ICharacter::DumpCapsules() // FUNCTION: SHH 0x1051f860 // FUNCTION: SHH360 0x82530ea0
 {
 	if (pCapsules)
 		TGO::Object_Delete(pCapsules);
 	pCapsules = 0;
 }
-void ICharacter::ToggleInputStreamId() // FUNCTION: SHH 0x1051f8a0
+void ICharacter::ToggleInputStreamId() // FUNCTION: SHH 0x1051f8a0 // STUB: SHH360 0x82537988
 {
 	if (QueryInputStreamId() >= 4)
 	{
@@ -3167,7 +3167,7 @@ void ICharacter::ToggleInputStreamId() // FUNCTION: SHH 0x1051f8a0
 	else
 		SetInputStreamId(4);
 }
-void ICharacter::InitPhysics() // FUNCTION: SHH 0x1051f980
+void ICharacter::InitPhysics() // FUNCTION: SHH 0x1051f980 // FUNCTION: SHH360 0x82537a58
 {
 	if (pBaseInformation)
 		m_primaryBoundHeight = (float)pBaseInformation->m_characterBoundDefaultHeight;
@@ -3184,20 +3184,20 @@ void ICharacter::InitPhysics() // FUNCTION: SHH 0x1051f980
 			m_pAttachedPhantom->Enable();
 	}
 }
-void ICharacter::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x1051fbc0
+void ICharacter::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x1051fbc0 // FUNCTION: SHH360 0x82530ee0
 {
 }
-void ICharacter::Event_UnTouch(const TEventParams_UnTouch& params) // FUNCTION: SHH 0x1051fbd0
+void ICharacter::Event_UnTouch(const TEventParams_UnTouch& params) // FUNCTION: SHH 0x1051fbd0 // FUNCTION: SHH360 0x82530ee8
 {
 }
-void ICharacter::DynamicSpawnSetIndex(int index) // FUNCTION: SHH 0x1051fbe0
+void ICharacter::DynamicSpawnSetIndex(int index) // FUNCTION: SHH 0x1051fbe0 // FUNCTION: SHH360 0x82530ef0
 {
 }
 
 
 
 
-void ICharacter::SetPlayerHealth(void* lpvData) // FUNCTION: SHH 0x1051fbf0
+void ICharacter::SetPlayerHealth(void* lpvData) // FUNCTION: SHH 0x1051fbf0 // FUNCTION: SHH360 0x82530ef8
 {
 	ICharacter* pChar;
 	int value = *(int*)lpvData;
@@ -3205,7 +3205,7 @@ void ICharacter::SetPlayerHealth(void* lpvData) // FUNCTION: SHH 0x1051fbf0
 	pChar->m_health.current = (float)value;
 }
 
-void ICharacter::SetPlayerMaxHealth(void* lpvData) // FUNCTION: SHH 0x1051fc20
+void ICharacter::SetPlayerMaxHealth(void* lpvData) // FUNCTION: SHH 0x1051fc20 // FUNCTION: SHH360 0x82530f40
 {
 	ICharacter* pChar;
 	int value = *(int*)lpvData;
@@ -3213,7 +3213,7 @@ void ICharacter::SetPlayerMaxHealth(void* lpvData) // FUNCTION: SHH 0x1051fc20
 	pChar->m_health.current = (float)value;
 	pChar->m_health.max = pChar->m_health.current;
 }
-void ICharacter::SetTargetHealth(void* lpvData) // FUNCTION: SHH 0x1051fc60
+void ICharacter::SetTargetHealth(void* lpvData) // FUNCTION: SHH 0x1051fc60 // FUNCTION: SHH360 0x82530f88
 {
 	ICharacter* pChar;
 	int value = *(int*)lpvData;
@@ -3224,7 +3224,7 @@ void ICharacter::SetTargetHealth(void* lpvData) // FUNCTION: SHH 0x1051fc60
 }
 
 
-void ICharacter::SetTargetMaxHealth(void* lpvData) // FUNCTION: SHH 0x1051fc90
+void ICharacter::SetTargetMaxHealth(void* lpvData) // FUNCTION: SHH 0x1051fc90 // FUNCTION: SHH360 0x82530fd8
 {
 	ICharacter* pChar;
 	int value = *(int*)lpvData;
@@ -3236,7 +3236,7 @@ void ICharacter::SetTargetMaxHealth(void* lpvData) // FUNCTION: SHH 0x1051fc90
 	}
 }
 
-void ICharacter::SetPlayerUnlimitedAmmo(void* lpvData) // FUNCTION: SHH 0x1051fce0
+void ICharacter::SetPlayerUnlimitedAmmo(void* lpvData) // FUNCTION: SHH 0x1051fce0 // FUNCTION: SHH360 0x82531028
 {
 	ICharacter* pChar;
 	int nValue = *static_cast<int*>(lpvData);
@@ -3276,7 +3276,7 @@ void ICharacter::SetPlayerUnlimitedAmmo(void* lpvData) // FUNCTION: SHH 0x1051fc
 
 
 
-IPickup* ICharacter::LoadInventoryItem(TTypeInfoPrim inventoryID, unsigned int state, bool bDrop) // FUNCTION: SHH 0x1051fd10
+IPickup* ICharacter::LoadInventoryItem(TTypeInfoPrim inventoryID, unsigned int state, bool bDrop) // FUNCTION: SHH 0x1051fd10 // STUB: SHH360 0x8253c7d0
 {
 	IObject* pObject = TGO::Object_Spawn(inventoryID, NULL, TMatrix4(true));
 	if (!pObject)
@@ -3292,14 +3292,14 @@ IPickup* ICharacter::LoadInventoryItem(TTypeInfoPrim inventoryID, unsigned int s
 	}
 	if (pPickup->ExceedsMaximum(this)) { IPickup* pOther = Inventory()->Find(pPickup->GetTypeInfo()); if (pOther) { if (state == 2) Inventory()->Equip(pOther, false, false); TGO::Object_Delete(pPickup); return NULL; } }
 	pPickup->SetDroppable(bDrop); switch (state) { case 2: Inventory()->Equip(pPickup, false, false); break; case 0: Inventory()->Pack(pPickup); break; case 1: Inventory()->Wear(pPickup, false); break; } return pPickup; }
-void ICharacter::SetInputStreamId(int id) // FUNCTION: SHH 0x10520070
+void ICharacter::SetInputStreamId(int id) // FUNCTION: SHH 0x10520070 // STUB: SHH360 0x82531068
 {
 	inputId = id;
 	static_cast<TCommandManager*>(TCommandManager::GetSingleton())->BindToStream(this, id);
 }
 
 
-void ICharacter::InitInLevel() // FUNCTION: SHH 0x105200a0
+void ICharacter::InitInLevel() // FUNCTION: SHH 0x105200a0 // STUB: SHH360 0x8254bb28
 {
 	if (Disabled())
 		return;
@@ -3357,7 +3357,7 @@ void ICharacter::InitInLevel() // FUNCTION: SHH 0x105200a0
 
 
 
-void ICharacter::GatherSequences(TSequenceUsageTracker* pSequences) // FUNCTION: SHH 0x10520440
+void ICharacter::GatherSequences(TSequenceUsageTracker* pSequences) // FUNCTION: SHH 0x10520440 // FUNCTION: SHH360 0x82548210
 {
 	IObject::GatherSequences(pSequences);
 
@@ -3381,7 +3381,7 @@ void ICharacter::GatherSequences(TSequenceUsageTracker* pSequences) // FUNCTION:
 	pSequences->Mesh_End();
 }
 
-void ICharacter::OfferCounterToTarget(const char* key, bool activate, float chanceToCounterOverride, bool failBlockOnCounterRollFail) // FUNCTION: SHH 0x10520530
+void ICharacter::OfferCounterToTarget(const char* key, bool activate, float chanceToCounterOverride, bool failBlockOnCounterRollFail) // FUNCTION: SHH 0x10520530 // FUNCTION: SHH360 0x8253caa8
 {
 	if (!IStandard->base.pIF->pDynamicParams->counters)
 		return;
@@ -3424,7 +3424,7 @@ void ICharacter::OfferCounterToTarget(const char* key, bool activate, float chan
 
 
 
-void ICharacter::OfferCounterToGroup(const char* key, bool activate, float Radius, bool checkHalfCircle, int coolDownTicks, float chanceToCounterOverride, bool failBlockOnCounterRollFail) // FUNCTION: SHH 0x105205c0 // MATCH-PENDING: R17, two code-free statements (line 3459, else branch) at X360 _d lines 3449-3450 (no code there; owner ruling 2026-12-11)
+void ICharacter::OfferCounterToGroup(const char* key, bool activate, float Radius, bool checkHalfCircle, int coolDownTicks, float chanceToCounterOverride, bool failBlockOnCounterRollFail) // FUNCTION: SHH 0x105205c0 // MATCH-PENDING: R17, two code-free statements (line 3459, else branch) at X360 _d lines 3449-3450 (no code there; owner ruling 2026-12-11) // FUNCTION: SHH360 0x82537bb0
 {
 	if (!IStandard->base.pIF->pDynamicParams->counters)
 		return;
@@ -3464,7 +3464,7 @@ void ICharacter::OfferCounterToGroup(const char* key, bool activate, float Radiu
 }
 
 
-void ICharacter::OfferDodgeToTarget(const char* key, bool activate, int index) // FUNCTION: SHH 0x105207b0
+void ICharacter::OfferDodgeToTarget(const char* key, bool activate, int index) // FUNCTION: SHH 0x105207b0 // STUB: SHH360 0x8253cb38
 {
 	ICharacter* pTarget = rtti_cast<ICharacter>(TGO::GetObject(pScriptData->m_pTargetFinder->GetTarget(), false));
 	if (pTarget)
@@ -3497,7 +3497,7 @@ void ICharacter::OfferDodgeToTarget(const char* key, bool activate, int index) /
 
 
 
-void ICharacter::InformLoopedSequence(const scripting::TSequence* pSequence) // FUNCTION: SHH 0x105209a0
+void ICharacter::InformLoopedSequence(const scripting::TSequence* pSequence) // FUNCTION: SHH 0x105209a0 // STUB: SHH360 0x825310b0
 {
 	if (m_pTriggerSequence)
 	{
@@ -3505,7 +3505,7 @@ void ICharacter::InformLoopedSequence(const scripting::TSequence* pSequence) // 
 	}
 }
 
-void ICharacter::InformEnteredSequence(const scripting::TSequence* pSequence) // FUNCTION: SHH 0x105209e0
+void ICharacter::InformEnteredSequence(const scripting::TSequence* pSequence) // FUNCTION: SHH 0x105209e0 // FUNCTION: SHH360 0x825433a0
 {
 	UpdateLayerRule();
 }
@@ -3515,7 +3515,7 @@ void ICharacter::InformEnteredSequence(const scripting::TSequence* pSequence) //
 
 
 
-void ICharacter::UpdateLayerRule() // FUNCTION: SHH 0x10520a00 // MATCH-PENDING: R17, one code-free statement (line 3543) at X360 _d lines 3550-3558 (no code there; owner ruling 2026-12-11)
+void ICharacter::UpdateLayerRule() // FUNCTION: SHH 0x10520a00 // MATCH-PENDING: R17, one code-free statement (line 3543) at X360 _d lines 3550-3558 (no code there; owner ruling 2026-12-11) // FUNCTION: SHH360 0x8253cd50
 {
 	for (int n = 0; n < pScriptData->nav.dRule_LayerRule.Length(); ++n)
 	{
@@ -3564,7 +3564,7 @@ void ICharacter::UpdateLayerRule() // FUNCTION: SHH 0x10520a00 // MATCH-PENDING:
 
 
 
-void ICharacter::InformEnteringSequence(const scripting::TSequence* pSequence, int tweenTicks, int skipTicks, int slot) // FUNCTION: SHH 0x10520c20 // MATCH-PENDING: R17, one code-free statement (line 3626) at X360 _d lines 3654-3665 (no code there; owner ruling 2026-12-11)
+void ICharacter::InformEnteringSequence(const scripting::TSequence* pSequence, int tweenTicks, int skipTicks, int slot) // FUNCTION: SHH 0x10520c20 // MATCH-PENDING: R17, one code-free statement (line 3626) at X360 _d lines 3654-3665 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x825482d0
 {
 	if (IStandard->base.pIF->pStaticParams->logTransitions)
 	{
@@ -3691,7 +3691,7 @@ void ICharacter::InformEnteringSequence(const scripting::TSequence* pSequence, i
 
 
 
-void ICharacter::InformLeavingSequence(const scripting::TSequence* pSequence, int slot) // FUNCTION: SHH 0x10521720
+void ICharacter::InformLeavingSequence(const scripting::TSequence* pSequence, int slot) // FUNCTION: SHH 0x10521720 // STUB: SHH360 0x8254be20
 {
 	m_hitScriptExecute = TIDString();
 	m_script->wallSplat = 0;
@@ -3769,12 +3769,12 @@ void ICharacter::InformLeavingSequence(const scripting::TSequence* pSequence, in
 
 
 
-void ICharacter::Event_HearNoise(TEventParams_HearNoise& params) // FUNCTION: SHH 0x105219a0
+void ICharacter::Event_HearNoise(TEventParams_HearNoise& params) // FUNCTION: SHH 0x105219a0 // FUNCTION: SHH360 0x825310f0
 {
 }
 
 
-void ICharacter::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0x105219b0
+void ICharacter::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0x105219b0 // STUB: SHH360 0x8253cfc8
 {
 	if (m_bInvincible)
 	{
@@ -3787,7 +3787,7 @@ void ICharacter::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: 
 	if (!CanDieFromDamage(params.m_pDamage))
 		params.m_bDestroyObject = false;
 }
-void ICharacter::Event_ScriptFrame(int frame) // FUNCTION: SHH 0x10521960
+void ICharacter::Event_ScriptFrame(int frame) // FUNCTION: SHH 0x10521960 // STUB: SHH360 0x825310d8
 {
 	ASSERT(0);
 }
@@ -3796,7 +3796,7 @@ void ICharacter::Event_ScriptFrame(int frame) // FUNCTION: SHH 0x10521960
 
 
 
-void ICharacter::Event_DestroyedObject(IObject* pObject) // FUNCTION: SHH 0x10521a60
+void ICharacter::Event_DestroyedObject(IObject* pObject) // FUNCTION: SHH 0x10521a60 // FUNCTION: SHH360 0x825310f8
 {
 }
 
@@ -3810,21 +3810,21 @@ void ICharacter::Event_DestroyedObject(IObject* pObject) // FUNCTION: SHH 0x1052
 
 
 
-void ICharacter::Event_KilledEnemy(ICharacter* pEnemy) // FUNCTION: SHH 0x10521a70
+void ICharacter::Event_KilledEnemy(ICharacter* pEnemy) // FUNCTION: SHH 0x10521a70 // STUB: SHH360 0x82531100
 {
 	PlayDialogLine("KIL", 0, false, false, 0);
 }
 
 
 
-bool ICharacter::IsThreadPlaying(int thread) // FUNCTION: SHH 0x10521aa0
+bool ICharacter::IsThreadPlaying(int thread) // FUNCTION: SHH 0x10521aa0 // FUNCTION: SHH360 0x82531128
 {
 	return TGO::Interface_DialogueEngine()->IsThreadPlaying(thread);
 }
 
 
 
-void ICharacter::Event_InitiateDeathFade() // FUNCTION: SHH 0x10521ac0
+void ICharacter::Event_InitiateDeathFade() // FUNCTION: SHH 0x10521ac0 // STUB: SHH360 0x8253d078
 {
 	m_health.isDead = true;
 
@@ -3863,7 +3863,7 @@ void ICharacter::Event_InitiateDeathFade() // FUNCTION: SHH 0x10521ac0
 
 
 
-void ICharacter::Event_InitiateDeath(TEventParams_InitiateDeath& params) // FUNCTION: SHH 0x10521be0
+void ICharacter::Event_InitiateDeath(TEventParams_InitiateDeath& params) // FUNCTION: SHH 0x10521be0 // FUNCTION: SHH360 0x8253d190
 {
 	if (m_isDeathInitiated)
 		return;
@@ -3892,7 +3892,7 @@ void ICharacter::Event_InitiateDeath(TEventParams_InitiateDeath& params) // FUNC
 
 
 
-void ICharacter::Respawn(TEventParams_Die& params) // FUNCTION: SHH 0x10521d80
+void ICharacter::Respawn(TEventParams_Die& params) // FUNCTION: SHH 0x10521d80 // STUB: SHH360 0x82537d18
 {
 	TMatrix4 newPosition; newPosition = Mtx_GetWorld();
 	newPosition.rl.Set(0.0f, 0.0f, 0.0f);
@@ -3919,7 +3919,7 @@ void ICharacter::Respawn(TEventParams_Die& params) // FUNCTION: SHH 0x10521d80
 
 
 
-void ICharacter::KilledByDebugCommand() // FUNCTION: SHH 0x10521ee0
+void ICharacter::KilledByDebugCommand() // FUNCTION: SHH 0x10521ee0 // FUNCTION: SHH360 0x8253d2e8
 {
 	if (m_pTriggerWhenDying)
 		SendTrigger(m_pTriggerWhenDying, false);
@@ -3927,7 +3927,7 @@ void ICharacter::KilledByDebugCommand() // FUNCTION: SHH 0x10521ee0
 
 
 
-void ICharacter::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x10521f30
+void ICharacter::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x10521f30 // STUB: SHH360 0x8254f9e8
 {
 
 	if (TGO::MPServerOrClient())
@@ -3949,7 +3949,7 @@ void ICharacter::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x10521f30
 	if (TGO::GetPlayer() == this && !TGO::GodMode())
 		DieAsPlayer(params);
 }
-void ICharacter::Event_Delete() // FUNCTION: SHH 0x10522020
+void ICharacter::Event_Delete() // FUNCTION: SHH 0x10522020 // STUB: SHH360 0x82531160
 {
 
 	TAITools::HandleDeadAI(GetAI(), false);
@@ -3974,7 +3974,7 @@ void ICharacter::Event_Delete() // FUNCTION: SHH 0x10522020
 }
 
 
-void ICharacter::Object_Remove() // FUNCTION: SHH 0x105220b0
+void ICharacter::Object_Remove() // FUNCTION: SHH 0x105220b0 // STUB: SHH360 0x82537e50
 {
 	if (m_pMesh && m_pMesh->m_pModel.CanBeStreamed())
 	{
@@ -4000,7 +4000,7 @@ void ICharacter::Object_Remove() // FUNCTION: SHH 0x105220b0
 }
 
 
-void ICharacter::DumpData() // FUNCTION: SHH 0x10522280
+void ICharacter::DumpData() // FUNCTION: SHH 0x10522280 // FUNCTION: SHH360 0x82548a20
 {
 	if (TGO::GetPlayer() == this)
 		return;
@@ -4094,7 +4094,7 @@ void ICharacter::DumpData() // FUNCTION: SHH 0x10522280
 
 
 
-void ICharacter::PlayFootstep(const char* footstepType, const char* option, const TIDString& boneName, float volume, float range, const float pitch) // FUNCTION: SHH 0x10522880
+void ICharacter::PlayFootstep(const char* footstepType, const char* option, const TIDString& boneName, float volume, float range, const float pitch) // FUNCTION: SHH 0x10522880 // STUB: SHH360 0x82537fb8
 {
 	if (m_pFootstepManager)
 	{
@@ -4138,19 +4138,19 @@ void ICharacter::PlayFootstep(const char* footstepType, const char* option, cons
 
 
 
-void ICharacter::PlayLoopingFootstep(const char* loopID, const char* footstepType, const char* option, const TIDString& boneName, float volume, float range) // FUNCTION: SHH 0x10522dc0
+void ICharacter::PlayLoopingFootstep(const char* loopID, const char* footstepType, const char* option, const TIDString& boneName, float volume, float range) // FUNCTION: SHH 0x10522dc0 // FUNCTION: SHH360 0x82531200
 {
 	if (m_pFootstepManager)
 		m_pFootstepManager->PlayLooping(loopID, TIDStringLiteral("Default"), footstepType, option, boneName, volume, range);
 }
 
-void ICharacter::StopLoopingFootstep(const char* loopID) // FUNCTION: SHH 0x10522e60
+void ICharacter::StopLoopingFootstep(const char* loopID) // FUNCTION: SHH 0x10522e60 // FUNCTION: SHH360 0x82531288
 {
 	if (m_pFootstepManager)
 		m_pFootstepManager->StopLooping(loopID);
 }
 
-void ICharacter::Event_Footstep(unsigned int nType) // FUNCTION: SHH 0x10522e90
+void ICharacter::Event_Footstep(unsigned int nType) // FUNCTION: SHH 0x10522e90 // FUNCTION: SHH360 0x825312a0
 {
 }
 
@@ -4178,7 +4178,7 @@ void ICharacter::Event_Footstep(unsigned int nType) // FUNCTION: SHH 0x10522e90
 
 
 
-bool ICharacter::Event_Timer(const TEventParams_Timer& params) // FUNCTION: SHH 0x10522ea0
+bool ICharacter::Event_Timer(const TEventParams_Timer& params) // FUNCTION: SHH 0x10522ea0 // FUNCTION: SHH360 0x825433a8
 {
 	switch (params.handle)
 	{
@@ -4215,19 +4215,19 @@ bool ICharacter::Event_Timer(const TEventParams_Timer& params) // FUNCTION: SHH 
 
 
 
-const char* ICharacter::Cine_GetScriptName() // FUNCTION: SHH 0x10522ff0
+const char* ICharacter::Cine_GetScriptName() // FUNCTION: SHH 0x10522ff0 // FUNCTION: SHH360 0x82531328
 {	return pBaseInformation ? pBaseInformation->m_ScriptName : ""; }
-bool ICharacter::Cine_IsEventTypeSupported(int nType) // FUNCTION: SHH 0x10523030
+bool ICharacter::Cine_IsEventTypeSupported(int nType) // FUNCTION: SHH 0x10523030 // FUNCTION: SHH360 0x82531348
 {	return nType == 20007 || nType == 20005 || nType == 1007 || nType == 20004 || nType == 20003 || nType == 20006 || nType == 10001 || IObject::Cine_IsEventTypeSupported(nType); }
-bool ICharacter::Cine_IsPlaying() // FUNCTION: SHH 0x105230b0
+bool ICharacter::Cine_IsPlaying() // FUNCTION: SHH 0x105230b0 // FUNCTION: SHH360 0x825313b8
 {	return m_bExternalCineControlled || IObject::Cine_IsPlaying(); }
-bool ICharacter::Cine_IsOnSpline() // FUNCTION: SHH 0x105230f0
+bool ICharacter::Cine_IsOnSpline() // FUNCTION: SHH 0x105230f0 // FUNCTION: SHH360 0x82531400
 {	return m_bExternalCineControlledOnSpline || IObject::Cine_IsOnSpline(); }
-bool ICharacter::IsAICinematicDisabled() // FUNCTION: SHH 0x10523130
+bool ICharacter::IsAICinematicDisabled() // FUNCTION: SHH 0x10523130 // FUNCTION: SHH360 0x82531448
 {	return Cine_IsPlaying() || (!m_bAIEnabledDuringCutscenes && TGO::Cine_IsCutsceneRunning()); }
-bool ICharacter::IsAIGotoAllowed() // FUNCTION: SHH 0x10523190
+bool ICharacter::IsAIGotoAllowed() // FUNCTION: SHH 0x10523190 // FUNCTION: SHH360 0x825314b8
 {	return !Cine_IsPlaying(); }
-TVector ICharacter::GetTranslation(scripting::TSequence* pSequence) // FUNCTION: SHH 0x10523270
+TVector ICharacter::GetTranslation(scripting::TSequence* pSequence) // FUNCTION: SHH 0x10523270 // FUNCTION: SHH360 0x82538220
 {	TVector translation(0.0f, 0.0f, 0.0f); return translation; }
 
 
@@ -4240,7 +4240,7 @@ TVector ICharacter::GetTranslation(scripting::TSequence* pSequence) // FUNCTION:
 
 
 
-void ICharacter::Event_ReceivedMessage_Script(TScriptMessage* pMessage) // FUNCTION: SHH 0x10522f40
+void ICharacter::Event_ReceivedMessage_Script(TScriptMessage* pMessage) // FUNCTION: SHH 0x10522f40 // STUB: SHH360 0x825312a8
 {
 	ASSERTMSG(pMessage->m_Size, TErrorString("Size of message structure must be initialized"));
 }
@@ -4276,12 +4276,12 @@ void ICharacter::Event_ReceivedMessage_Script(TScriptMessage* pMessage) // FUNCT
 
 
 
-void ICharacter::Cine_AdjustAnimationSpeed(float fElapsed) // FUNCTION: SHH 0x105231c0
+void ICharacter::Cine_AdjustAnimationSpeed(float fElapsed) // FUNCTION: SHH 0x105231c0 // STUB: SHH360 0x825314f0
 {
 	ASSERTMSG(m_pCinematics, TErrorString("NULL m_pCinematics. Internal Error. Tell Michel."));
 }
 
-void ICharacter::Cine_Tick(float fElapsed) // FUNCTION: SHH 0x105232e0
+void ICharacter::Cine_Tick(float fElapsed) // FUNCTION: SHH 0x105232e0 // STUB: SHH360 0x82538238
 {
 	if (IStandard->base.pIF->pStaticParams->disableNPC && TGO::GetPlayer() != this)
 		return;
@@ -4307,7 +4307,7 @@ void ICharacter::Cine_Tick(float fElapsed) // FUNCTION: SHH 0x105232e0
 
 
 
-void ICharacter::Event_CutSceneStart() // FUNCTION: SHH 0x10523440
+void ICharacter::Event_CutSceneStart() // FUNCTION: SHH 0x10523440 // FUNCTION: SHH360 0x8254fad0
 {
 	if (pState->IsCurCategory(7))
 		if (!pState->IsCurCategory(2))
@@ -4322,12 +4322,12 @@ void ICharacter::Event_CutSceneStart() // FUNCTION: SHH 0x10523440
 
 
 
-void ICharacter::Event_CutSceneStop() // FUNCTION: SHH 0x10523500
+void ICharacter::Event_CutSceneStop() // FUNCTION: SHH 0x10523500 // FUNCTION: SHH360 0x82531570
 {
 }
 
 
-void ICharacter::Event_CineStart(IStreamedCinematicManager* cine) // FUNCTION: SHH 0x10523510
+void ICharacter::Event_CineStart(IStreamedCinematicManager* cine) // FUNCTION: SHH 0x10523510 // STUB: SHH360 0x82538350
 {
 	if (!m_cineSaveInfo.bInitialized)
 	{
@@ -4360,7 +4360,7 @@ void ICharacter::Event_CineStart(IStreamedCinematicManager* cine) // FUNCTION: S
 
 
 
-void ICharacter::Event_CineEnd() // FUNCTION: SHH 0x10523640
+void ICharacter::Event_CineEnd() // FUNCTION: SHH 0x10523640 // STUB: SHH360 0x82538448
 {
 	if (pCapsules)
 		pCapsules->UnGhost();
@@ -4402,7 +4402,7 @@ void ICharacter::Event_CineEnd() // FUNCTION: SHH 0x10523640
 
 
 
-void ICharacter::DieAsPlayer(TEventParams_Die& params) // FUNCTION: SHH 0x10523790
+void ICharacter::DieAsPlayer(TEventParams_Die& params) // FUNCTION: SHH 0x10523790 // FUNCTION: SHH360 0x82531578
 {
 	if (m_physicsRep && m_physicsRep->GetCharacterProxy())
 		m_physicsRep->GetCharacterProxy()->SetEnabled(false);
@@ -4412,7 +4412,7 @@ void ICharacter::DieAsPlayer(TEventParams_Die& params) // FUNCTION: SHH 0x105237
 
 
 
-void ICharacter::DeathBegin(float delayTime) // FUNCTION: SHH 0x10523800
+void ICharacter::DeathBegin(float delayTime) // FUNCTION: SHH 0x10523800 // FUNCTION: SHH360 0x825315c8
 {
 	if (m_bInvincible)
 		return;
@@ -4421,7 +4421,7 @@ void ICharacter::DeathBegin(float delayTime) // FUNCTION: SHH 0x10523800
 	m_deathCountdown = delayTime;
 }
 
-void ICharacter::InstantKill(IObject* pKilledBy) // FUNCTION: SHH 0x10523840
+void ICharacter::InstantKill(IObject* pKilledBy) // FUNCTION: SHH 0x10523840 // STUB: SHH360 0x8253d348
 {
 	if (m_bInvincible)
 		return;
@@ -4474,7 +4474,7 @@ void ICharacter::InstantKill(IObject* pKilledBy) // FUNCTION: SHH 0x10523840
 
 
 
-void ICharacter::Teleport(const TMatrix4& matrix, bool affectRotation, bool affectCamera, bool bClearSequence, bool onGround, bool removeController, bool bNotifyAI) // FUNCTION: SHH 0x10523ab0
+void ICharacter::Teleport(const TMatrix4& matrix, bool affectRotation, bool affectCamera, bool bClearSequence, bool onGround, bool removeController, bool bNotifyAI) // FUNCTION: SHH 0x10523ab0 // STUB: SHH360 0x8254fb60
 {
 	if (GetInteractiveMesh())
 		Event_IMSInterrupt();
@@ -4603,7 +4603,7 @@ void ICharacter::Teleport(const TMatrix4& matrix, bool affectRotation, bool affe
 
 
 
-void ICharacter::Teleport_TargetRelative(unsigned int nTargetID, float distance, float targetAngle, float angleFOV, int nDelayTicks) // FUNCTION: SHH 0x10524050
+void ICharacter::Teleport_TargetRelative(unsigned int nTargetID, float distance, float targetAngle, float angleFOV, int nDelayTicks) // FUNCTION: SHH 0x10524050 // STUB: SHH360 0x8253d4f0
 {
 	if (nDelayTicks)
 	{
@@ -4711,7 +4711,7 @@ void ICharacter::Teleport_TargetRelative(unsigned int nTargetID, float distance,
 	}
 }
 
-void ICharacter::Teleport_ToTargetPoint(float fDelayTime) // FUNCTION: SHH 0x10525a60
+void ICharacter::Teleport_ToTargetPoint(float fDelayTime) // FUNCTION: SHH 0x10525a60 // STUB: SHH360 0x8253de60
 {
 	if (fDelayTime > 0.0)
 	{
@@ -4772,7 +4772,7 @@ void ICharacter::Teleport_ToTargetPoint(float fDelayTime) // FUNCTION: SHH 0x105
 		m_dTeleportTarget[nIx]->TeleportCharacter(this, false);
 }
 
-bool ICharacter::GetSequenceByDescription(TString& output, const TString& input) // FUNCTION: SHH 0x10525d80
+bool ICharacter::GetSequenceByDescription(TString& output, const TString& input) // FUNCTION: SHH 0x10525d80 // STUB: SHH360 0x82545fe0
 {
 	if (input.IsEmpty() || !pBaseInformation)
 		return false;
@@ -4790,7 +4790,7 @@ bool ICharacter::GetSequenceByDescription(TString& output, const TString& input)
 	return false;
 }
 
-void ICharacter::Ghost() // FUNCTION: SHH 0x10525f10
+void ICharacter::Ghost() // FUNCTION: SHH 0x10525f10 // STUB: SHH360 0x825315e8
 {
 	if (Ghosted())
 		return;
@@ -4811,7 +4811,7 @@ void ICharacter::Ghost() // FUNCTION: SHH 0x10525f10
 		m_worldCollisionRep->Disable();
 }
 
-void ICharacter::UnGhost() // FUNCTION: SHH 0x10525ff0
+void ICharacter::UnGhost() // FUNCTION: SHH 0x10525ff0 // STUB: SHH360 0x825460f8
 {
 	if (!Ghosted())
 		return;
@@ -4862,7 +4862,7 @@ void ICharacter::UnGhost() // FUNCTION: SHH 0x10525ff0
 	}
 }
 
-void ICharacter::Trigger() // FUNCTION: SHH 0x105262a0
+void ICharacter::Trigger() // FUNCTION: SHH 0x105262a0 // FUNCTION: SHH360 0x825316c8
 {
 	IObject::Trigger();
 	if (m_sleepData.Asleep())
@@ -4871,22 +4871,22 @@ void ICharacter::Trigger() // FUNCTION: SHH 0x105262a0
 	}
 }
 
-scripting::TSequence* ICharacter::FindSequence(const char* name) const // FUNCTION: SHH 0x105262e0
+scripting::TSequence* ICharacter::FindSequence(const char* name) const // FUNCTION: SHH 0x105262e0 // FUNCTION: SHH360 0x82531710
 {
 	return m_script->FindSequence(name);
 }
 
-scripting::TSequence* ICharacter::FindSequence(const TIDString name) const // FUNCTION: SHH 0x10526300
+scripting::TSequence* ICharacter::FindSequence(const TIDString name) const // FUNCTION: SHH 0x10526300 // FUNCTION: SHH360 0x82531718
 {
 	return m_script->FindSequence(name);
 }
 
-bool ICharacter::IsInSequence(const TIDString name) const // FUNCTION: SHH 0x10526360
+bool ICharacter::IsInSequence(const TIDString name) const // FUNCTION: SHH 0x10526360 // STUB: SHH360 0x82531760
 {
 	return pState->IsInSequence(name);
 }
 
-bool ICharacter::TriggerToSequence(IInstance* pCaller, const char* pSequenceName, float tweenTime, unsigned int skip, bool bDelayTransition, float speedScale, bool allowSelfTrans) // FUNCTION: SHH 0x105263d0
+bool ICharacter::TriggerToSequence(IInstance* pCaller, const char* pSequenceName, float tweenTime, unsigned int skip, bool bDelayTransition, float speedScale, bool allowSelfTrans) // FUNCTION: SHH 0x105263d0 // FUNCTION: SHH360 0x825317b0
 {
 	if (Disabled())
 		return false;
@@ -4903,11 +4903,11 @@ bool ICharacter::TriggerToSequence(IInstance* pCaller, const char* pSequenceName
 	return true;
 }
 
-bool TGCharConditionChecker::Check(const TAttackInfo* pAttack, const TReactionRule* pReaction, unsigned int hitLoc) const // FUNCTION: SHH 0x1053b290
+bool TGCharConditionChecker::Check(const TAttackInfo* pAttack, const TReactionRule* pReaction, unsigned int hitLoc) const // FUNCTION: SHH 0x1053b290 // FUNCTION: SHH360 0x82538748
 {	return pChar->m_script->IsMoveConditionMet(pReaction->flagConditions, pReaction->GetDamage(pAttack), hitLoc, pAttack->stunDamage); }
-float ICharacter::GetScriptEditorTick() const // FUNCTION: SHH 0x10526570
+float ICharacter::GetScriptEditorTick() const // FUNCTION: SHH 0x10526570 // FUNCTION: SHH360 0x82531978
 {	return TInGameSequenceEditor::Instance()->GetTickTime(); }
-void ICharacter::Momentum_Clear() // FUNCTION: SHH 0x105265a0
+void ICharacter::Momentum_Clear() // FUNCTION: SHH 0x105265a0 // FUNCTION: SHH360 0x82543448
 {	pScriptData->physical.dQueuedMomentum.Clear(); }
 
 
@@ -4931,7 +4931,7 @@ void ICharacter::Momentum_Clear() // FUNCTION: SHH 0x105265a0
 
 
 
-bool ICharacter::TriggerToSequence(scripting::TSequence* pSequence, float tweenTime, unsigned int skip, bool bDelayTransition, float speedScale) // FUNCTION: SHH 0x10526460
+bool ICharacter::TriggerToSequence(scripting::TSequence* pSequence, float tweenTime, unsigned int skip, bool bDelayTransition, float speedScale) // FUNCTION: SHH 0x10526460 // STUB: SHH360 0x82531868
 {	if (Disabled())
 		return false;
 	ASSERTMSG(tweenTime <= 1.01f, TErrorString("Tween Time (%.2f) is greater than 1 second - you probably are thinking that this is ticks.", tweenTime));
@@ -4969,7 +4969,7 @@ bool ICharacter::TriggerToSequence(scripting::TSequence* pSequence, float tweenT
 
 
 
-void ICharacter::Momentum_ConvertOldSystem(bool horiz, bool vert) // FUNCTION: SHH 0x105265d0
+void ICharacter::Momentum_ConvertOldSystem(bool horiz, bool vert) // FUNCTION: SHH 0x105265d0 // STUB: SHH360 0x8254c078
 {
 	IObject* pAttacker = TGO::GetObject(m_unconvertedMomentumAttacker, false);
 
@@ -5054,22 +5054,22 @@ void ICharacter::Momentum_ConvertOldSystem(bool horiz, bool vert) // FUNCTION: S
 	m_unconvertedMomentumAttacker = 0;
 }
 
-void ICharacter::Rumble(const char* pName, float time, float fadeUpTime, float fadeDownTime, bool bLoop, int rumbleSource, float range) // FUNCTION: SHH 0x105273b0
+void ICharacter::Rumble(const char* pName, float time, float fadeUpTime, float fadeDownTime, bool bLoop, int rumbleSource, float range) // FUNCTION: SHH 0x105273b0 // STUB: SHH360 0x825319a0
 {
 	static_cast<IRumbleRecorder*>(IRumbleRecorder::GetSingleton())->PlayRumble(inputId, pName, time, fadeUpTime, fadeDownTime, bLoop, rumbleSource, range);
 }
-void ICharacter::StopRumble(const char* pName) // FUNCTION: SHH 0x10527410
+void ICharacter::StopRumble(const char* pName) // FUNCTION: SHH 0x10527410 // STUB: SHH360 0x82531a18
 {
 	static_cast<IRumbleRecorder*>(IRumbleRecorder::GetSingleton())->StopRumble(inputId, pName);
 }
-bool ICharacter::GetInfo(const scripting::TSequence* pSequence, TAttackInfo& info) // FUNCTION: SHH 0x10527450
+bool ICharacter::GetInfo(const scripting::TSequence* pSequence, TAttackInfo& info) // FUNCTION: SHH 0x10527450 // FUNCTION: SHH360 0x8253e090
 {
 	if (!pSequence)
 		return false;
 	scripting::TScrSequenceInstanceData* pData = m_script->GetSequenceData(pSequence->GetSeqIndex());
 	return GetInfoByTable(pSequence, info, m_script->m_attackTable[pData->tableIndex]);
 }
-void ICharacter::Stun_Change(float amount) // FUNCTION: SHH 0x105274e0
+void ICharacter::Stun_Change(float amount) // FUNCTION: SHH 0x105274e0 // FUNCTION: SHH360 0x82531a68
 {
 	if (amount < 0.0)
 	{
@@ -5081,7 +5081,7 @@ void ICharacter::Stun_Change(float amount) // FUNCTION: SHH 0x105274e0
 		m_StunCurrentPoints = m_StunMaxPoints;
 	}
 }
-bool ICharacter::GetInfoByTable(const scripting::TSequence* pSequence, TAttackInfo& info, TAttackTable* pTable) // FUNCTION: SHH 0x10527570
+bool ICharacter::GetInfoByTable(const scripting::TSequence* pSequence, TAttackInfo& info, TAttackTable* pTable) // FUNCTION: SHH 0x10527570 // FUNCTION: SHH360 0x82531aa0
 {
 	if (!pTable)
 		return false;
@@ -5090,7 +5090,7 @@ bool ICharacter::GetInfoByTable(const scripting::TSequence* pSequence, TAttackIn
 		return false;
 	return pTable->Get(info, pData->attackTableEntry);
 }
-bool ICharacter::ModifyAttackerPowerLevel(ICharacter* pAttacker, int& powerLevel) // FUNCTION: SHH 0x105275e0
+bool ICharacter::ModifyAttackerPowerLevel(ICharacter* pAttacker, int& powerLevel) // FUNCTION: SHH 0x105275e0 // FUNCTION: SHH360 0x82538560
 {
 	int newPower = powerLevel;
 	if (pAttacker && pAttacker->m_setAttackPowerLevel)
@@ -5117,7 +5117,7 @@ bool ICharacter::ModifyAttackerPowerLevel(ICharacter* pAttacker, int& powerLevel
 	return bModified;
 }
 enum { IMMUNITY_KEEP_ON_CLEAR = 0x10000000 };
-void ICharacter::Immunity_Clear(unsigned int options) // FUNCTION: SHH 0x105276e0
+void ICharacter::Immunity_Clear(unsigned int options) // FUNCTION: SHH 0x105276e0 // FUNCTION: SHH360 0x82546340
 {
 	for (int n = m_dImmunity.Length() - 1; n >= 0; --n)
 	{
@@ -5133,7 +5133,7 @@ void ICharacter::Immunity_Clear(unsigned int options) // FUNCTION: SHH 0x105276e
 		}
 	}
 }
-TImmunityEntry* ICharacter::Immunity_Check(int powerLevel, int rankFlags, ICharacter* pAttacker) // FUNCTION: SHH 0x10527790
+TImmunityEntry* ICharacter::Immunity_Check(int powerLevel, int rankFlags, ICharacter* pAttacker) // FUNCTION: SHH 0x10527790 // FUNCTION: SHH360 0x8253e128
 {
 	TImmunityEntry* pResult = NULL;
 	float minDamage = 1.0e38f;
@@ -5150,7 +5150,7 @@ TImmunityEntry* ICharacter::Immunity_Check(int powerLevel, int rankFlags, IChara
 	}
 	return pResult;
 }
-void ICharacter::Immunity_Add(const TImmunityEntry& immunity) // FUNCTION: SHH 0x105278f0
+void ICharacter::Immunity_Add(const TImmunityEntry& immunity) // FUNCTION: SHH 0x105278f0 // FUNCTION: SHH360 0x8254c790
 {
 	for (int i = 0; i < m_dImmunity.Length(); ++i)
 	{
@@ -5168,13 +5168,13 @@ void ICharacter::Immunity_Add(const TImmunityEntry& immunity) // FUNCTION: SHH 0
 	}
 	m_dImmunity.Add(immunity);
 }
-bool ICharacter::QueryAttackerClassify(TArray<TString>& dList) const // FUNCTION: SHH 0x10527a40
+bool ICharacter::QueryAttackerClassify(TArray<TString>& dList) const // FUNCTION: SHH 0x10527a40 // FUNCTION: SHH360 0x8254fee8
 {
 	dList.Add(m_script->GetClassificationList());
 	return false;
 }
 
-bool ICharacter::Reaction_Call(const TEventParams_Bump* params, TAttackCollision& data, scripting::TSequence** ppSequence) // FUNCTION: SHH 0x10527a70
+bool ICharacter::Reaction_Call(const TEventParams_Bump* params, TAttackCollision& data, scripting::TSequence** ppSequence) // FUNCTION: SHH 0x10527a70 // STUB: SHH360 0x82555bb0
 {
 
 	if (m_bInvincible)
@@ -5875,7 +5875,7 @@ bool ICharacter::Reaction_Call(const TEventParams_Bump* params, TAttackCollision
 
 }
 
-void ICharacter::QueryAdditionalSimpleDebugInfo(TArray<TString>& dInfo) // FUNCTION: SHH 0x1052a760
+void ICharacter::QueryAdditionalSimpleDebugInfo(TArray<TString>& dInfo) // FUNCTION: SHH 0x1052a760 // FUNCTION: SHH360 0x8254c990
 {
 	TAIBrain* brain = GetAI()->GetBrain();
 	TString guardInfo("Guard Erosion Timer: %f [%f]", brain->Get_GuardErosionTimer(), GetAI()->GetAttributes()->Get_GuardErosionTimeCap());
@@ -5893,7 +5893,7 @@ void ICharacter::QueryAdditionalSimpleDebugInfo(TArray<TString>& dInfo) // FUNCT
 
 
 
-void ICharacter::DoTableEffect(const TEventParams_Bump* params, const TReactionExt& reaction, const TAttackCollision* pAttackCollision) // FUNCTION: SHH 0x1052a900
+void ICharacter::DoTableEffect(const TEventParams_Bump* params, const TReactionExt& reaction, const TAttackCollision* pAttackCollision) // FUNCTION: SHH 0x1052a900 // FUNCTION: SHH360 0x82538868
 {
 	const TAttackCollisionBoneData* pBoneData = pAttackCollision ? &pAttackCollision->m_boneData : NULL;
 
@@ -5919,7 +5919,7 @@ void ICharacter::DoTableEffect(const TEventParams_Bump* params, const TReactionE
 
 
 
-bool ICharacter::Reaction_Handle(const TEventParams_Bump* params, const TReactionExt& reaction, unsigned int hitLocation, const TAttackCollision* pAttackCollision, TImmunityEntry* pImmunity, int damageType) // FUNCTION: SHH 0x1052aae0
+bool ICharacter::Reaction_Handle(const TEventParams_Bump* params, const TReactionExt& reaction, unsigned int hitLocation, const TAttackCollision* pAttackCollision, TImmunityEntry* pImmunity, int damageType) // FUNCTION: SHH 0x1052aae0 // STUB: SHH360 0x8254ff20
 {
 	if (!GetInteractiveMesh())
 	{
@@ -6388,7 +6388,7 @@ bool ICharacter::Reaction_Handle(const TEventParams_Bump* params, const TReactio
 }
 
 
-void ICharacter::HandleRumble(IObject* pAttackObject, ICharacter* pAttackerCharacter, float damage) // FUNCTION: SHH 0x1052cbe0
+void ICharacter::HandleRumble(IObject* pAttackObject, ICharacter* pAttackerCharacter, float damage) // FUNCTION: SHH 0x1052cbe0 // STUB: SHH360 0x82531b98
 {
 	if (pAttackerCharacter && pAttackerCharacter->inputId < 4 && m_lastReactionPowerLevel > 1)
 	{
@@ -6430,7 +6430,7 @@ void ICharacter::HandleRumble(IObject* pAttackObject, ICharacter* pAttackerChara
 
 
 
-void ICharacter::Event_HitByProjectile(IScriptProjectile* pProjectile, TImmunityEntry* pImmunity) // FUNCTION: SHH 0x1052cde0
+void ICharacter::Event_HitByProjectile(IScriptProjectile* pProjectile, TImmunityEntry* pImmunity) // FUNCTION: SHH 0x1052cde0 // FUNCTION: SHH360 0x82531d10
 {
 }
 
@@ -6438,7 +6438,7 @@ void ICharacter::Event_HitByProjectile(IScriptProjectile* pProjectile, TImmunity
 
 
 
-unsigned int ICharacter::SetDialogHitZone(const TVector& defenderLocalHitPos, const TRegisterCapsule* pCapsule) // FUNCTION: SHH 0x1052cdf0
+unsigned int ICharacter::SetDialogHitZone(const TVector& defenderLocalHitPos, const TRegisterCapsule* pCapsule) // FUNCTION: SHH 0x1052cdf0 // FUNCTION: SHH360 0x82531d18
 {
 	unsigned int zone = (pCapsule && pCapsule->m_scriptDef) ? pCapsule->m_scriptDef->m_zone : 4;
 	if (zone & 1)
@@ -6460,7 +6460,7 @@ unsigned int ICharacter::SetDialogHitZone(const TVector& defenderLocalHitPos, co
 }
 
 
-bool ICharacter::Blocking() // FUNCTION: SHH 0x1052cf00
+bool ICharacter::Blocking() // FUNCTION: SHH 0x1052cf00 // STUB: SHH360 0x8253e300
 {
 	if (pState->IsCurCategory(2) && !pState->IsCurCategory(4))
 		return false;
@@ -6475,7 +6475,7 @@ bool ICharacter::Blocking() // FUNCTION: SHH 0x1052cf00
 }
 
 
-unsigned int ICharacter::Reaction_QueryHitLocation(ICharacter* attacker, const TVector& defenderLocalHitPos, const TVector& defenderLocalHitVelocity, const TRegisterCapsule* pCapsule) // FUNCTION: SHH 0x1052cfd0
+unsigned int ICharacter::Reaction_QueryHitLocation(ICharacter* attacker, const TVector& defenderLocalHitPos, const TVector& defenderLocalHitVelocity, const TRegisterCapsule* pCapsule) // FUNCTION: SHH 0x1052cfd0 // FUNCTION: SHH360 0x8253e3f8
 {
 	TVector normDefenderLocalHitPos(defenderLocalHitPos);
 	normDefenderLocalHitPos.Normalize();
@@ -6538,7 +6538,7 @@ unsigned int ICharacter::Reaction_QueryHitLocation(ICharacter* attacker, const T
 
 
 
-int ICharacter::ConvertIncomingNormalToSide(const TVector& n) // FUNCTION: SHH 0x1052d240
+int ICharacter::ConvertIncomingNormalToSide(const TVector& n) // FUNCTION: SHH 0x1052d240 // FUNCTION: SHH360 0x82531df0
 {
 
 	unsigned int side = 0;
@@ -6551,17 +6551,17 @@ int ICharacter::ConvertIncomingNormalToSide(const TVector& n) // FUNCTION: SHH 0
 	else side |= 0x800000;
 	return side;
 }
-bool ICharacter::QueryReactionClassify(TArray<TString>& dList) const // FUNCTION: SHH 0x1052d300
+bool ICharacter::QueryReactionClassify(TArray<TString>& dList) const // FUNCTION: SHH 0x1052d300 // FUNCTION: SHH360 0x82531e58
 {
 	return false;
 }
 
-void ICharacter::DeleteEventManagers() // FUNCTION: SHH 0x1052d310
+void ICharacter::DeleteEventManagers() // FUNCTION: SHH 0x1052d310 // FUNCTION: SHH360 0x82546498
 {
 	ClearAndDelete(m_eventManagers);
 }
 
-bool ICharacter::Script_QueryDrawInfo(TString& dstName, int indexSubcategory, const TString& className) // FUNCTION: SHH 0x1052d330
+bool ICharacter::Script_QueryDrawInfo(TString& dstName, int indexSubcategory, const TString& className) // FUNCTION: SHH 0x1052d330 // FUNCTION: SHH360 0x82531e60
 {
 	return true;
 }
@@ -6569,7 +6569,7 @@ bool ICharacter::Script_QueryDrawInfo(TString& dstName, int indexSubcategory, co
 
 
 
-void ICharacter::Dynamic_Spawn(ICharacter* pSource) // FUNCTION: SHH 0x1052d340
+void ICharacter::Dynamic_Spawn(ICharacter* pSource) // FUNCTION: SHH 0x1052d340 // FUNCTION: SHH360 0x8253e620
 {
 
 	m_soundHandle = pSource->m_soundHandle;
@@ -6578,7 +6578,7 @@ void ICharacter::Dynamic_Spawn(ICharacter* pSource) // FUNCTION: SHH 0x1052d340
 		SendTrigger(m_pTriggerWhenSpawned, false);
 }
 
-bool ICharacter::ObjectInFOV(IObject* pObject, float angleDirection, float angleRange, bool bUseHeadAlignment) // FUNCTION: SHH 0x1052d3b0
+bool ICharacter::ObjectInFOV(IObject* pObject, float angleDirection, float angleRange, bool bUseHeadAlignment) // FUNCTION: SHH 0x1052d3b0 // FUNCTION: SHH360 0x825464a0
 {
 	if (!pObject)
 		return false;
@@ -6588,7 +6588,7 @@ bool ICharacter::ObjectInFOV(IObject* pObject, float angleDirection, float angle
 
 
 
-bool ICharacter::VectorInFOVForScript(const TVector& target, float angleDirection, float angleRange, bool bUseHeadAlignment) // FUNCTION: SHH 0x1052d430
+bool ICharacter::VectorInFOVForScript(const TVector& target, float angleDirection, float angleRange, bool bUseHeadAlignment) // FUNCTION: SHH 0x1052d430 // STUB: SHH360 0x82543490
 {
 	if (angleRange >= 360.0)
 		return true;
@@ -6681,7 +6681,7 @@ bool ICharacter::VectorInFOVForScript(const TVector& target, float angleDirectio
 
 
 
-TMatrix4 ICharacter::GetSightMatrix() // FUNCTION: SHH 0x1052d790
+TMatrix4 ICharacter::GetSightMatrix() // FUNCTION: SHH 0x1052d790 // FUNCTION: SHH360 0x82543668
 {
 	TMatrix4 headBone;
 	if (!GetHeadBoneWorldMatrix(headBone))
@@ -6706,7 +6706,7 @@ TMatrix4 ICharacter::GetSightMatrix() // FUNCTION: SHH 0x1052d790
 }
 
 
-bool ICharacter::VectorInFOV(const TVector& target, float horizontalFOV, float verticalFOV, bool bUseHeadAlignment) // FUNCTION: SHH 0x1052da10
+bool ICharacter::VectorInFOV(const TVector& target, float horizontalFOV, float verticalFOV, bool bUseHeadAlignment) // FUNCTION: SHH 0x1052da10 // STUB: SHH360 0x82543958
 {
 	TVector toVector = target - Mtx_GetWorld().rl;
 	toVector.Normalize();
@@ -6761,7 +6761,7 @@ bool ICharacter::VectorInFOV(const TVector& target, float horizontalFOV, float v
 
 
 
-void ICharacter::GetAsTarget(TGTargetProspect& aProspect, const IObject* pTriggerer, const TGTargeterTransform& aTransform) const // FUNCTION: SHH 0x1052dd40
+void ICharacter::GetAsTarget(TGTargetProspect& aProspect, const IObject* pTriggerer, const TGTargeterTransform& aTransform) const // FUNCTION: SHH 0x1052dd40 // FUNCTION: SHH360 0x82531e68
 {
 	IObject::GetAsTarget(aProspect, pTriggerer, aTransform);
 	aProspect.type = GTARGETTYPE_CHARACTER;
@@ -6770,7 +6770,7 @@ void ICharacter::GetAsTarget(TGTargetProspect& aProspect, const IObject* pTrigge
 
 
 
-bool ICharacter::GetCameraShotLocation(TMatrix4& m) // FUNCTION: SHH 0x1052dd70
+bool ICharacter::GetCameraShotLocation(TMatrix4& m) // FUNCTION: SHH 0x1052dd70 // FUNCTION: SHH360 0x82543c90
 {
 	if (!pCapsules)
 		return false;
@@ -6815,7 +6815,7 @@ bool ICharacter::GetCameraShotLocation(TMatrix4& m) // FUNCTION: SHH 0x1052dd70
 
 
 
-bool ICharacter::SetTargetingBone(short boneIndex) // FUNCTION: SHH 0x1052ddb0
+bool ICharacter::SetTargetingBone(short boneIndex) // FUNCTION: SHH 0x1052ddb0 // STUB: SHH360 0x82531ea0
 {
 	ASSERTMSG(boneIndex >= 0, TErrorString("Cannot find targeting bone %d. Targeting bone will not be changed!", boneIndex));
 
@@ -6827,7 +6827,7 @@ bool ICharacter::SetTargetingBone(short boneIndex) // FUNCTION: SHH 0x1052ddb0
 	return boneIndex >= 0;
 }
 
-bool ICharacter::SetTargetingBone(const char* name) // FUNCTION: SHH 0x1052de70
+bool ICharacter::SetTargetingBone(const char* name) // FUNCTION: SHH 0x1052de70 // STUB: SHH360 0x825389f8
 {
 	short boneIndex;
 
@@ -6843,7 +6843,7 @@ bool ICharacter::SetTargetingBone(const char* name) // FUNCTION: SHH 0x1052de70
 	return boneIndex >= 0;
 }
 
-void ICharacter::ResetTargetingBone() // FUNCTION: SHH 0x1052df70
+void ICharacter::ResetTargetingBone() // FUNCTION: SHH 0x1052df70 // STUB: SHH360 0x82538aa8
 {
 	ASSERTMSG(m_pBoneInfo != NULL, "No bone info to reset the targeting bone to!");
 
@@ -6853,7 +6853,7 @@ void ICharacter::ResetTargetingBone() // FUNCTION: SHH 0x1052df70
 
 }
 
-bool ICharacter::GetBoneIndex(const TIDString& pBoneName, short& boneOut) // FUNCTION: SHH 0x1052e040
+bool ICharacter::GetBoneIndex(const TIDString& pBoneName, short& boneOut) // FUNCTION: SHH 0x1052e040 // FUNCTION: SHH360 0x82531f28
 {
 
 	if (!m_pMesh)
@@ -6864,7 +6864,7 @@ bool ICharacter::GetBoneIndex(const TIDString& pBoneName, short& boneOut) // FUN
 	return boneOut != -1;
 }
 
-bool ICharacter::GetBoneWorldMatrixByName(const TIDString& pBoneName, TMatrix4& m) // FUNCTION: SHH 0x1052e0a0
+bool ICharacter::GetBoneWorldMatrixByName(const TIDString& pBoneName, TMatrix4& m) // FUNCTION: SHH 0x1052e0a0 // STUB: SHH360 0x8253e688
 {
 	short index;
 
@@ -6877,7 +6877,7 @@ bool ICharacter::GetBoneWorldMatrixByName(const TIDString& pBoneName, TMatrix4& 
 	return GetBoneWorldMatrixByIndex(index, m);
 }
 
-bool ICharacter::GetBoneWorldMatrixByIndex(short index, TMatrix4& m) // FUNCTION: SHH 0x1052e120
+bool ICharacter::GetBoneWorldMatrixByIndex(short index, TMatrix4& m) // FUNCTION: SHH 0x1052e120 // FUNCTION: SHH360 0x8253e738
 {
 	if (!m_pMesh || !m_pMesh->m_pModel.IsResourceValid())
 	{
@@ -6905,7 +6905,7 @@ bool ICharacter::GetBoneWorldMatrixByIndex(short index, TMatrix4& m) // FUNCTION
 
 	return true;
 }
-bool ICharacter::GetHeadBoneWorldMatrix(TMatrix4& m) // FUNCTION: SHH 0x1052e200
+bool ICharacter::GetHeadBoneWorldMatrix(TMatrix4& m) // FUNCTION: SHH 0x1052e200 // FUNCTION: SHH360 0x8253e838
 {
 
 	short headBone = m_headtrackmgr.HeadBoneIndex();
@@ -6928,7 +6928,7 @@ bool ICharacter::GetHeadBoneWorldMatrix(TMatrix4& m) // FUNCTION: SHH 0x1052e200
 
 	return false;
 }
-bool ICharacter::GetChestBoneWorldMatrix(TMatrix4& m) // FUNCTION: SHH 0x1052e2c0
+bool ICharacter::GetChestBoneWorldMatrix(TMatrix4& m) // FUNCTION: SHH 0x1052e2c0 // FUNCTION: SHH360 0x8253e8f0
 {
 
 	if (m_chestBoneIndex >= 0 && m_pMesh && m_pMesh->m_pModel.IsResourceValid())
@@ -6945,7 +6945,7 @@ bool ICharacter::GetChestBoneWorldMatrix(TMatrix4& m) // FUNCTION: SHH 0x1052e2c
 
 	return false;
 }
-bool ICharacter::GetTargetingBoneWorldMatrix(TMatrix4& m) // FUNCTION: SHH 0x1052e390
+bool ICharacter::GetTargetingBoneWorldMatrix(TMatrix4& m) // FUNCTION: SHH 0x1052e390 // FUNCTION: SHH360 0x8253e9d8
 {
 	if (m_pMesh && m_idTargetingBone >= 0 && m_pMesh->m_pModel.IsResourceValid())
 	{
@@ -6962,7 +6962,7 @@ bool ICharacter::GetTargetingBoneWorldMatrix(TMatrix4& m) // FUNCTION: SHH 0x105
 	return false;
 }
 
-bool ICharacter::IsMoving(bool ignoreParent) // FUNCTION: SHH 0x1052e460
+bool ICharacter::IsMoving(bool ignoreParent) // FUNCTION: SHH 0x1052e460 // FUNCTION: SHH360 0x8253eac0
 {
 	if (!ignoreParent)
 	{
@@ -6984,26 +6984,26 @@ bool ICharacter::IsMoving(bool ignoreParent) // FUNCTION: SHH 0x1052e460
 
 
 
-bool ICharacter::CanPlayAmbientDialogue() // FUNCTION: SHH 0x1052e550
+bool ICharacter::CanPlayAmbientDialogue() // FUNCTION: SHH 0x1052e550 // STUB: SHH360 0x82531fa8
 {
 	return !GetEnemy(true) || GetEnemy(true)->m_health.isDead || GetEnemy(true)->IsDeathInitiated();
 }
 
-bool ICharacter::IsCurrentState(const char* pszState) const // FUNCTION: SHH 0x1052e5d0
+bool ICharacter::IsCurrentState(const char* pszState) const // FUNCTION: SHH 0x1052e5d0 // FUNCTION: SHH360 0x8253ebb0
 {
 	if (!pState)
 		return false;
 
 	return StrICmp(m_script->GetCurrentState()->GetName(), pszState) == 0;
 }
-bool ICharacter::Condition_IsValid(const char* val) const // FUNCTION: SHH 0x1052e650
+bool ICharacter::Condition_IsValid(const char* val) const // FUNCTION: SHH 0x1052e650 // FUNCTION: SHH360 0x82532040
 {
 	return false;
 }
 
 
 
-TAI* ICharacter::AI() // FUNCTION: SHH 0x1052e660
+TAI* ICharacter::AI() // FUNCTION: SHH 0x1052e660 // FUNCTION: SHH360 0x8253ec38
 {
 	if (!ai) {
 		return 0;
@@ -7018,7 +7018,7 @@ TAI* ICharacter::AI() // FUNCTION: SHH 0x1052e660
 }
 
 
-bool ICharacter::IsAIControlled() const // FUNCTION: SHH 0x1052e6c0
+bool ICharacter::IsAIControlled() const // FUNCTION: SHH 0x1052e6c0 // STUB: SHH360 0x82538b50
 {
 	if (inputId >= INPUT_STREAM_COUNT)
 		return true;
@@ -7028,13 +7028,13 @@ bool ICharacter::IsAIControlled() const // FUNCTION: SHH 0x1052e6c0
 }
 
 
-void ICharacter::EnableAI(bool fEnable) // FUNCTION: SHH 0x1052e700
+void ICharacter::EnableAI(bool fEnable) // FUNCTION: SHH 0x1052e700 // FUNCTION: SHH360 0x82532048
 {
 	if (ai) {
 		ai->Enable(fEnable);
 	}
 }
-bool ICharacter::ExecutingGoto(IObject* pGotoPt) const // FUNCTION: SHH 0x1052e730
+bool ICharacter::ExecutingGoto(IObject* pGotoPt) const // FUNCTION: SHH 0x1052e730 // FUNCTION: SHH360 0x82532060
 {
 	if (!ai)
 		return false;
@@ -7043,7 +7043,7 @@ bool ICharacter::ExecutingGoto(IObject* pGotoPt) const // FUNCTION: SHH 0x1052e7
 }
 
 
-bool ICharacter::AI_Init() // FUNCTION: SHH 0x1052e760
+bool ICharacter::AI_Init() // FUNCTION: SHH 0x1052e760 // STUB: SHH360 0x82532078
 {
 
 
@@ -7056,7 +7056,7 @@ bool ICharacter::AI_Init() // FUNCTION: SHH 0x1052e760
 
 	return true;
 }
-unsigned int ICharacter::GetTargetTypes() // FUNCTION: SHH 0x1052e820
+unsigned int ICharacter::GetTargetTypes() // FUNCTION: SHH 0x1052e820 // FUNCTION: SHH360 0x82532120
 {
 	if (TGO::GetPlayer() == this)
 	{
@@ -7070,12 +7070,12 @@ unsigned int ICharacter::GetTargetTypes() // FUNCTION: SHH 0x1052e820
 
 
 
-void ICharacter::Health_InitialSetup(float health) // FUNCTION: SHH 0x1052e850
+void ICharacter::Health_InitialSetup(float health) // FUNCTION: SHH 0x1052e850 // STUB: SHH360 0x82532160
 {
 	Health_InitialSetup(health, health);
 }
 
-void ICharacter::Health_InitialSetup(float Health, float Max) // FUNCTION: SHH 0x1052e880
+void ICharacter::Health_InitialSetup(float Health, float Max) // FUNCTION: SHH 0x1052e880 // FUNCTION: SHH360 0x82532178
 {
 	if (m_health.isDead || m_isDeathInitiated)
 		return;
@@ -7089,22 +7089,22 @@ void ICharacter::Health_InitialSetup(float Health, float Max) // FUNCTION: SHH 0
 
 
 
-float ICharacter::Health_Get() const // FUNCTION: SHH 0x1052e8f0
+float ICharacter::Health_Get() const // FUNCTION: SHH 0x1052e8f0 // FUNCTION: SHH360 0x825321b0
 {
 	return m_health.current;
 }
 
-float ICharacter::Health_GetMax() const // FUNCTION: SHH 0x1052e910
+float ICharacter::Health_GetMax() const // FUNCTION: SHH 0x1052e910 // FUNCTION: SHH360 0x825321b8
 {
 	return m_health.max;
 }
 
-void ICharacter::Health_SetMax(float max) // FUNCTION: SHH 0x1052e930
+void ICharacter::Health_SetMax(float max) // FUNCTION: SHH 0x1052e930 // FUNCTION: SHH360 0x825321c0
 {
 	m_health.max = max;
 }
 
-void ICharacter::Health_SetAmount(float amt) // FUNCTION: SHH 0x1052e950
+void ICharacter::Health_SetAmount(float amt) // FUNCTION: SHH 0x1052e950 // FUNCTION: SHH360 0x825321c8
 {
 	if (m_bInvincible)
 		return;
@@ -7114,7 +7114,7 @@ void ICharacter::Health_SetAmount(float amt) // FUNCTION: SHH 0x1052e950
 	m_health.current = amt;
 }
 
-void ICharacter::Health_Change(float delta, bool overrideGodeMode, IObject* pAttacker) // FUNCTION: SHH 0x1052e9a0
+void ICharacter::Health_Change(float delta, bool overrideGodeMode, IObject* pAttacker) // FUNCTION: SHH 0x1052e9a0 // FUNCTION: SHH360 0x8253ecb0
 {
 	if (m_bInvincible)
 		return;
@@ -7192,7 +7192,7 @@ void ICharacter::Health_Change(float delta, bool overrideGodeMode, IObject* pAtt
 
 
 
-TGMAttachment* ICharacter::Attachment_Add(const TIDString& strName, const TMatrix4& worldPosition) // FUNCTION: SHH 0x1052ebf0
+TGMAttachment* ICharacter::Attachment_Add(const TIDString& strName, const TMatrix4& worldPosition) // FUNCTION: SHH 0x1052ebf0 // STUB: SHH360 0x825321f0
 {
 	ASSERTMSG(0, "ICharacter::Attachment_Add is horribly broken.");
 	return 0;
@@ -7222,14 +7222,14 @@ TGMAttachment* ICharacter::Attachment_Add(const TIDString& strName, const TMatri
 
 
 
-TGMAttachment* ICharacter::Attachment_AddWorld(const TIDString& strName, const TMatrix4& worldPosition, short boneIndex) // FUNCTION: SHH 0x1052ec90
+TGMAttachment* ICharacter::Attachment_AddWorld(const TIDString& strName, const TMatrix4& worldPosition, short boneIndex) // FUNCTION: SHH 0x1052ec90 // STUB: SHH360 0x82532268
 {
 	ASSERTMSG(0, "ICharacter::Attachment_AddWorld is horribly broken.");
 	return 0;
 }
 
 
-ICharacter* ICharacter::GetEnemy(bool bIncludeSearchEnemy) // FUNCTION: SHH 0x1052ede0
+ICharacter* ICharacter::GetEnemy(bool bIncludeSearchEnemy) // FUNCTION: SHH 0x1052ede0 // STUB: SHH360 0x8253ee28
 {
 	if (TGO::GetPlayer() == this)
 	{
@@ -7249,18 +7249,18 @@ ICharacter* ICharacter::GetEnemy(bool bIncludeSearchEnemy) // FUNCTION: SHH 0x10
 
 
 
-TGMAttachment* ICharacter::Attachment_AddLocal(const TIDString& strName, const TMatrix4& localPosition, short boneIndex) // FUNCTION: SHH 0x1052ed30
+TGMAttachment* ICharacter::Attachment_AddLocal(const TIDString& strName, const TMatrix4& localPosition, short boneIndex) // FUNCTION: SHH 0x1052ed30 // STUB: SHH360 0x825322e0
 {
 	ASSERTMSG(0, "ICharacter::Attachment_AddLocal is horribly broken.");
 	return 0;
 }
 
-void ICharacter::FX_Init() // FUNCTION: SHH 0x1052edd0
+void ICharacter::FX_Init() // FUNCTION: SHH 0x1052edd0 // FUNCTION: SHH360 0x82532358
 {
 }
 
 
-void ICharacter::GetCharacterAnimationData(const TString& scriptName, TArray<TString>& dName, TResourceManager* pRes) // FUNCTION: SHH 0x1052efa0
+void ICharacter::GetCharacterAnimationData(const TString& scriptName, TArray<TString>& dName, TResourceManager* pRes) // FUNCTION: SHH 0x1052efa0 // FUNCTION: SHH360 0x82532360
 {
 }
 
@@ -7268,7 +7268,7 @@ void ICharacter::GetCharacterAnimationData(const TString& scriptName, TArray<TSt
 
 
 
-void ICharacter::GetCharacterSequences(const TString& scriptName, TArray<const char*>& sequenceNames, TArray<const char*>& animationNames) // FUNCTION: SHH 0x1052efb0
+void ICharacter::GetCharacterSequences(const TString& scriptName, TArray<const char*>& sequenceNames, TArray<const char*>& animationNames) // FUNCTION: SHH 0x1052efb0 // FUNCTION: SHH360 0x82548e50
 {
 	const scripting::TScriptCharacterSequenceInfo* info = GetScriptCharacterSequenceInfo();
 	if (info)
@@ -7309,7 +7309,7 @@ void ICharacter::GetCharacterSequences(const TString& scriptName, TArray<const c
 
 
 
-void ICharacter::GetCharacterNames(TArray<const char*>& names) // FUNCTION: SHH 0x1052f0b0
+void ICharacter::GetCharacterNames(TArray<const char*>& names) // FUNCTION: SHH 0x1052f0b0 // FUNCTION: SHH360 0x82548f48
 {
 	scripting::TScriptCharacterSequenceInfo* seqInfo = GetScriptCharacterSequenceInfo();
 	if (seqInfo)
@@ -7327,20 +7327,20 @@ void ICharacter::GetCharacterNames(TArray<const char*>& names) // FUNCTION: SHH 
 
 
 
-void ICharacter::GetScriptCharacterHierarchyNames(TArray<const char*>& names) // FUNCTION: SHH 0x1052f100
+void ICharacter::GetScriptCharacterHierarchyNames(TArray<const char*>& names) // FUNCTION: SHH 0x1052f100 // FUNCTION: SHH360 0x82532368
 {
 	m_script->GetHierarchyNames(names);
 }
-void ICharacter::GetMeshAnimExpressionList(TArray<char const *>& names) // FUNCTION: SHH 0x1052f130
+void ICharacter::GetMeshAnimExpressionList(TArray<char const *>& names) // FUNCTION: SHH 0x1052f130 // FUNCTION: SHH360 0x82532380
 {
 }
 
-bool ICharacter::GetMeshAnimFrameDescriptions(const TString& animName, TArray<char const *>& names) // FUNCTION: SHH 0x1052f140
+bool ICharacter::GetMeshAnimFrameDescriptions(const TString& animName, TArray<char const *>& names) // FUNCTION: SHH 0x1052f140 // FUNCTION: SHH360 0x82532388
 {
 	return false;
 }
 
-bool ICharacter::Mtx_GetCapsuleMatrix(TMatrix4& world) // FUNCTION: SHH 0x1052f150
+bool ICharacter::Mtx_GetCapsuleMatrix(TMatrix4& world) // FUNCTION: SHH 0x1052f150 // FUNCTION: SHH360 0x82532390
 {
 	world = Mtx_GetWorld();
 	return false;
@@ -7348,7 +7348,7 @@ bool ICharacter::Mtx_GetCapsuleMatrix(TMatrix4& world) // FUNCTION: SHH 0x1052f1
 
 
 
-bool ICharacter::BlockVelocityChanges() // FUNCTION: SHH 0x1052f180
+bool ICharacter::BlockVelocityChanges() // FUNCTION: SHH 0x1052f180 // STUB: SHH360 0x825323e8
 {
 	if (inputId < INPUT_STREAM_COUNT)
 		return false;
@@ -7363,7 +7363,7 @@ bool ICharacter::BlockVelocityChanges() // FUNCTION: SHH 0x1052f180
 }
 
 
-void ICharacter::ExecuteScript(const TIDString& ScriptName, float delayTime, void* pData) // FUNCTION: SHH 0x1052f1f0
+void ICharacter::ExecuteScript(const TIDString& ScriptName, float delayTime, void* pData) // FUNCTION: SHH 0x1052f1f0 // FUNCTION: SHH360 0x8254ca80
 {
 	if (ScriptName.IsEmpty())
 		return;
@@ -7379,7 +7379,7 @@ void ICharacter::ExecuteScript(const TIDString& ScriptName, float delayTime, voi
 	}
 }
 
-int ICharacter::FindCapsuleIndex(const TIDString& name) const // FUNCTION: SHH 0x1052f2c0
+int ICharacter::FindCapsuleIndex(const TIDString& name) const // FUNCTION: SHH 0x1052f2c0 // STUB: SHH360 0x8253eff0
 {
 	if (name.IsEmpty())
 		return -1;
@@ -7392,7 +7392,7 @@ int ICharacter::FindCapsuleIndex(const TIDString& name) const // FUNCTION: SHH 0
 	}
 	return -1;
 }
-TRegisterCapsule* ICharacter::FindCapsule(const TIDString& name) // FUNCTION: SHH 0x1052f370
+TRegisterCapsule* ICharacter::FindCapsule(const TIDString& name) // FUNCTION: SHH 0x1052f370 // STUB: SHH360 0x8253f118
 {
 	if (name.IsEmpty())
 		return 0;
@@ -7409,14 +7409,14 @@ TRegisterCapsule* ICharacter::FindCapsule(const TIDString& name) // FUNCTION: SH
 
 	return 0;
 }
-void ICharacter::RegisterBoneGroup(int slot, const char* boneGroupName) // FUNCTION: SHH 0x1052f430
+void ICharacter::RegisterBoneGroup(int slot, const char* boneGroupName) // FUNCTION: SHH 0x1052f430 // FUNCTION: SHH360 0x82532458
 {
 	m_pMesh->RegisterBoneGroup(slot, boneGroupName);
 }
 
 
 
-void ICharacter::UpdateCarryRule(int tween, bool bForceLayer) // FUNCTION: SHH 0x1052f460
+void ICharacter::UpdateCarryRule(int tween, bool bForceLayer) // FUNCTION: SHH 0x1052f460 // STUB: SHH360 0x8253f1f0
 {
 	TMatrix4 tmAttachment;
 	bool bLogCarryRules = IStandard->base.pIF->pDynamicParams && IStandard->base.pIF->pDynamicParams->bDebugCarryRules;
@@ -7531,12 +7531,12 @@ void ICharacter::UpdateCarryRule(int tween, bool bForceLayer) // FUNCTION: SHH 0
 	}
 }
 
-localization::TText ICharacter::GetSpeakerName() // FUNCTION: SHH 0x1052fff0
+localization::TText ICharacter::GetSpeakerName() // FUNCTION: SHH 0x1052fff0 // FUNCTION: SHH360 0x8253f720
 {
 	return m_pSpeakerName;
 }
 
-TVector ICharacter::GetAimAtPosition() // FUNCTION: SHH 0x10530060
+TVector ICharacter::GetAimAtPosition() // FUNCTION: SHH 0x10530060 // FUNCTION: SHH360 0x8253f748
 {
 	TMatrix4 aimMat;
 
@@ -7549,7 +7549,7 @@ TVector ICharacter::GetAimAtPosition() // FUNCTION: SHH 0x10530060
 
 
 
-void ICharacter::GetAnimTime(float& time) const // FUNCTION: SHH 0x105300b0
+void ICharacter::GetAnimTime(float& time) const // FUNCTION: SHH 0x105300b0 // STUB: SHH360 0x82532460
 {
 	pState->GetAnimTime(time);
 	float tickFraction = (double)m_elapsedSinceTick / (double)TTickTime::m_tickTime;
@@ -7566,7 +7566,7 @@ void ICharacter::GetAnimTime(float& time) const // FUNCTION: SHH 0x105300b0
 
 
 
-void ICharacter::Cinematic_Play(short idxBoneAnim) // FUNCTION: SHH 0x105301c0
+void ICharacter::Cinematic_Play(short idxBoneAnim) // FUNCTION: SHH 0x105301c0 // FUNCTION: SHH360 0x82538bb0
 {
 
 
@@ -7579,7 +7579,7 @@ void ICharacter::Cinematic_Play(short idxBoneAnim) // FUNCTION: SHH 0x105301c0
 	pState->PushRunMode(3);
 	m_applyGravity = false;
 }
-void ICharacter::Cinematic_Stop() // FUNCTION: SHH 0x10530250
+void ICharacter::Cinematic_Stop() // FUNCTION: SHH 0x10530250 // STUB: SHH360 0x82532530
 {
 	pState->m_idxCinematic = -1;
 	pState->PopRunMode();
@@ -7591,7 +7591,7 @@ void ICharacter::Cinematic_Stop() // FUNCTION: SHH 0x10530250
 }
 
 
-void ICharacter::ApplyMomentumDistance(bool horiz, bool vert, float time, float power, float scale) // FUNCTION: SHH 0x105302d0
+void ICharacter::ApplyMomentumDistance(bool horiz, bool vert, float time, float power, float scale) // FUNCTION: SHH 0x105302d0 // STUB: SHH360 0x8253f798
 {
 	if (m_unconvertedMomentumVector.IsZero())
 		return;
@@ -7676,7 +7676,7 @@ void ICharacter::ApplyMomentumDistance(bool horiz, bool vert, float time, float 
 	}
 }
 
-void ICharacter::SetupPowerSlide(const TVector& distance, float time, float power) // FUNCTION: SHH 0x10530d60
+void ICharacter::SetupPowerSlide(const TVector& distance, float time, float power) // FUNCTION: SHH 0x10530d60 // STUB: SHH360 0x82538c68
 {
 	ASSERTMSG((distance).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", distance.x, distance.y, distance.z, __LINE__, __FILE__));
 
@@ -7726,30 +7726,30 @@ void ICharacter::SetupPowerSlide(const TVector& distance, float time, float powe
 
 
 
-void ICharacter::BeginScriptProfiler(const char* name) // FUNCTION: SHH 0x10531030
+void ICharacter::BeginScriptProfiler(const char* name) // FUNCTION: SHH 0x10531030 // FUNCTION: SHH360 0x825325b0
 {
 	m_profile->m_scriptProfiler.BeginProfiler(name);
 }
 
 
 
-void ICharacter::EndScriptProfiler(const char* name) // FUNCTION: SHH 0x10531060
+void ICharacter::EndScriptProfiler(const char* name) // FUNCTION: SHH 0x10531060 // FUNCTION: SHH360 0x825325c0
 {
 	m_profile->m_scriptProfiler.EndProfiler(name);
 }
 
 
-void ICharacter::Event_HeldItemPutAway(IPickup* pPickup) // FUNCTION: SHH 0x10531090
+void ICharacter::Event_HeldItemPutAway(IPickup* pPickup) // FUNCTION: SHH 0x10531090 // FUNCTION: SHH360 0x825325d0
 {
 }
 
-void ICharacter::Event_GaveHit(const scripting::TSequence* pSequence, ICharacter* pDefender) // FUNCTION: SHH 0x105310a0
+void ICharacter::Event_GaveHit(const scripting::TSequence* pSequence, ICharacter* pDefender) // FUNCTION: SHH 0x105310a0 // FUNCTION: SHH360 0x825325d8
 {
 	++m_hitsGivenThisSequence;
 }
 
 
-void ICharacter::BindSequenceTrigger(int objID, const scripting::TSequence* pSequence, int onAnimTick, int offAnimTick, bool onEnter, bool onExit) // FUNCTION: SHH 0x105310d0
+void ICharacter::BindSequenceTrigger(int objID, const scripting::TSequence* pSequence, int onAnimTick, int offAnimTick, bool onEnter, bool onExit) // FUNCTION: SHH 0x105310d0 // FUNCTION: SHH360 0x8254cb30
 {
 	m_dSeqBoundTriggers.Add(TObjectTriggerSeqBind(objID, pSequence, onAnimTick, offAnimTick, onEnter, onExit));
 }
@@ -7758,7 +7758,7 @@ void ICharacter::BindSequenceTrigger(int objID, const scripting::TSequence* pSeq
 
 
 
-void ICharacter::CheckSequenceTriggers(int tick) // FUNCTION: SHH 0x10531120
+void ICharacter::CheckSequenceTriggers(int tick) // FUNCTION: SHH 0x10531120 // FUNCTION: SHH360 0x8253fb38
 {
 	for (int i = 0; i < m_dSeqBoundTriggers.Length(); ++i)
 	{
@@ -7791,7 +7791,7 @@ void ICharacter::CheckSequenceTriggers(int tick) // FUNCTION: SHH 0x10531120
 
 
 
-void ICharacter::CheckSequenceEnterTriggers(const scripting::TSequence* pSequence) // FUNCTION: SHH 0x10531230
+void ICharacter::CheckSequenceEnterTriggers(const scripting::TSequence* pSequence) // FUNCTION: SHH 0x10531230 // FUNCTION: SHH360 0x8253fc80
 {
 	for (int i = 0; i < m_dSeqBoundTriggers.Length(); ++i)
 	{
@@ -7806,7 +7806,7 @@ void ICharacter::CheckSequenceEnterTriggers(const scripting::TSequence* pSequenc
 		}
 	}
 }
-void ICharacter::CheckSequenceExitTriggers(const scripting::TSequence* pSequence) // FUNCTION: SHH 0x105312c0
+void ICharacter::CheckSequenceExitTriggers(const scripting::TSequence* pSequence) // FUNCTION: SHH 0x105312c0 // FUNCTION: SHH360 0x8253fd70
 {
 	for (int i = 0; i < m_dSeqBoundTriggers.Length(); ++i)
 	{
@@ -7827,7 +7827,7 @@ void ICharacter::CheckSequenceExitTriggers(const scripting::TSequence* pSequence
 
 
 
-bool ICharacter::CanSeeCharacter(ICharacter* pCheckAgainst) // FUNCTION: SHH 0x10531350
+bool ICharacter::CanSeeCharacter(ICharacter* pCheckAgainst) // FUNCTION: SHH 0x10531350 // FUNCTION: SHH360 0x825325e8
 {
 	if (!pCheckAgainst)
 	{
@@ -7852,7 +7852,7 @@ bool ICharacter::CanSeeCharacter(ICharacter* pCheckAgainst) // FUNCTION: SHH 0x1
 
 }
 
-void ICharacter::PlayFacialAnimation(int facialAnimId, float time, float weight, int facialAnimOldId, float timeOld, float weightOld) // FUNCTION: SHH 0x10531480
+void ICharacter::PlayFacialAnimation(int facialAnimId, float time, float weight, int facialAnimOldId, float timeOld, float weightOld) // FUNCTION: SHH 0x10531480 // FUNCTION: SHH360 0x825326c8
 {
 	m_pMesh->PlayFacialAnimation(facialAnimId, time, weight, facialAnimOldId, timeOld, weightOld, 0.0f, -1.0f, false);
 }
@@ -7861,7 +7861,7 @@ void ICharacter::PlayFacialAnimation(int facialAnimId, float time, float weight,
 
 
 
-void ICharacter::Event_PlayStreamedCinematic() // FUNCTION: SHH 0x105314e0
+void ICharacter::Event_PlayStreamedCinematic() // FUNCTION: SHH 0x105314e0 // FUNCTION: SHH360 0x82532748
 {
 	m_nIdleTransitionCountdown = 1;
 	TGO::TimeScaleReset();
@@ -7869,14 +7869,14 @@ void ICharacter::Event_PlayStreamedCinematic() // FUNCTION: SHH 0x105314e0
 
 
 
-void ICharacter::EnableFootstepsHACK() // FUNCTION: SHH 0x10531500
+void ICharacter::EnableFootstepsHACK() // FUNCTION: SHH 0x10531500 // FUNCTION: SHH360 0x82532758
 {
 	if (m_pFootstepManager)
 	{
 		m_pFootstepManager->EnableHACK();
 	}
 }
-void ICharacter::DisableFootstepsHACK() // FUNCTION: SHH 0x10531530
+void ICharacter::DisableFootstepsHACK() // FUNCTION: SHH 0x10531530 // FUNCTION: SHH360 0x82532770
 {
 	if (m_pFootstepManager)
 	{
@@ -7891,7 +7891,7 @@ void ICharacter::DisableFootstepsHACK() // FUNCTION: SHH 0x10531530
 
 
 
-bool ICharacter::AddLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x10531560
+bool ICharacter::AddLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x10531560 // STUB: SHH360 0x82532788
 {
 	if (IObject::AddLightExclusion(pLight))
 	{
@@ -7904,7 +7904,7 @@ bool ICharacter::AddLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x1053156
 	return false;
 }
 
-bool ICharacter::RemoveLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x105315c0
+bool ICharacter::RemoveLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x105315c0 // STUB: SHH360 0x82532810
 {
 	if (IObject::RemoveLightExclusion(pLight))
 	{
@@ -7917,13 +7917,13 @@ bool ICharacter::RemoveLightExclusion(TRndLight* pLight) // FUNCTION: SHH 0x1053
 	return false;
 }
 
-TGameFacialAnimation& ICharacter::GetFA() // FUNCTION: SHH 0x10531620
+TGameFacialAnimation& ICharacter::GetFA() // FUNCTION: SHH 0x10531620 // FUNCTION: SHH360 0x82532898
 {
 	return m_pMesh->m_facialAnimation;
 }
 
 
-void ICharacter::SetPlayerStun(void* lpvData) // FUNCTION: SHH 0x10531640
+void ICharacter::SetPlayerStun(void* lpvData) // FUNCTION: SHH 0x10531640 // FUNCTION: SHH360 0x825328a8
 {
 	ICharacter* pChar;
 	int value = *static_cast<int*>(lpvData);
@@ -7931,7 +7931,7 @@ void ICharacter::SetPlayerStun(void* lpvData) // FUNCTION: SHH 0x10531640
 	pChar->m_StunCurrentPoints = (float)value;
 }
 
-void ICharacter::SetPlayerMaxStun(void* lpvData) // FUNCTION: SHH 0x10531670
+void ICharacter::SetPlayerMaxStun(void* lpvData) // FUNCTION: SHH 0x10531670 // FUNCTION: SHH360 0x825328f0
 {
 	ICharacter* pChar;
 	int value = *static_cast<int*>(lpvData);
@@ -7939,7 +7939,7 @@ void ICharacter::SetPlayerMaxStun(void* lpvData) // FUNCTION: SHH 0x10531670
 	pChar->m_StunCurrentPoints = (float)value;
 	pChar->m_StunMaxPoints = pChar->m_StunCurrentPoints;
 }
-void ICharacter::SetTargetStun(void* lpvData) // FUNCTION: SHH 0x105316b0
+void ICharacter::SetTargetStun(void* lpvData) // FUNCTION: SHH 0x105316b0 // FUNCTION: SHH360 0x82532938
 {
 	ICharacter* pChar;
 	int value = *static_cast<int*>(lpvData);
@@ -7950,7 +7950,7 @@ void ICharacter::SetTargetStun(void* lpvData) // FUNCTION: SHH 0x105316b0
 
 
 
-void ICharacter::SetTargetMaxStun(void* lpvData) // FUNCTION: SHH 0x105316e0
+void ICharacter::SetTargetMaxStun(void* lpvData) // FUNCTION: SHH 0x105316e0 // FUNCTION: SHH360 0x82532988
 {
 	ICharacter* pChar;
 	int value = *static_cast<int*>(lpvData);
@@ -7963,19 +7963,19 @@ void ICharacter::SetTargetMaxStun(void* lpvData) // FUNCTION: SHH 0x105316e0
 }
 
 
-void ICharacter::Event_IMSBegin(IInteractiveMesh* pInteractiveMesh) // FUNCTION: SHH 0x10531730
+void ICharacter::Event_IMSBegin(IInteractiveMesh* pInteractiveMesh) // FUNCTION: SHH 0x10531730 // FUNCTION: SHH360 0x8254cb78
 {
 	m_pLastInteractiveMesh = pInteractiveMesh;
 	m_pInteractiveMesh = pInteractiveMesh;
 	ExecuteScript(TIDStringLiteral("IMS_Begin"), 0.0f, 0);
 }
 
-void ICharacter::Event_IMSInterrupt() // FUNCTION: SHH 0x105317c0
+void ICharacter::Event_IMSInterrupt() // FUNCTION: SHH 0x105317c0 // FUNCTION: SHH360 0x8254cbe8
 {
 	ExecuteScript(TIDStringLiteral("IMS_Interrupt"), 0.0f, 0);
 }
 
-void ICharacter::Event_IMSEnd() // FUNCTION: SHH 0x10531830
+void ICharacter::Event_IMSEnd() // FUNCTION: SHH 0x10531830 // STUB: SHH360 0x8254cc50
 {
 	ExecuteScript(TIDStringLiteral("IMS_End"), 0.0f, 0);
 
@@ -7985,18 +7985,18 @@ void ICharacter::Event_IMSEnd() // FUNCTION: SHH 0x10531830
 	if (AI())
 		GetAI()->GetBrain()->Set_InvalidatePath(true);
 }
-void ICharacter::Event_IMSEquip() // FUNCTION: SHH 0x105318e0
+void ICharacter::Event_IMSEquip() // FUNCTION: SHH 0x105318e0 // FUNCTION: SHH360 0x8254cce8
 {
 	ExecuteScript(TIDStringLiteral("IMS_EquipEvent"), 0.0f, 0);
 }
 
-void ICharacter::EnableAllIK(bool bEnable) // FUNCTION: SHH 0x10531950
+void ICharacter::EnableAllIK(bool bEnable) // FUNCTION: SHH 0x10531950 // FUNCTION: SHH360 0x825329d8
 {
 	if (m_pMesh)
 		m_pMesh->m_updateIK = bEnable;
 }
 
-void ICharacter::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEvent, unsigned int flags) // FUNCTION: SHH 0x10531980
+void ICharacter::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEvent, unsigned int flags) // FUNCTION: SHH 0x10531980 // STUB: SHH360 0x82551090
 {
 
 
@@ -8042,11 +8042,11 @@ void ICharacter::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent 
 
 
 
-void ICharacter::Script_Setup() // FUNCTION: SHH 0x10531ac0
+void ICharacter::Script_Setup() // FUNCTION: SHH 0x10531ac0 // FUNCTION: SHH360 0x825329f0
 {
 }
 
-void ICharacter::SendTriggerEvent(int idx, bool untrigger) // FUNCTION: SHH 0x1052ef00
+void ICharacter::SendTriggerEvent(int idx, bool untrigger) // FUNCTION: SHH 0x1052ef00 // FUNCTION: SHH360 0x8253ef70
 {
 	if (idx >= 5 || idx < 0)
 		return;
@@ -8063,120 +8063,120 @@ void ICharacter::SendTriggerEvent(int idx, bool untrigger) // FUNCTION: SHH 0x10
 
 
 // FUNCTION: SHH 0x1053d210 ?Remove@?$TArray@PAUTInstRenderData@@@@QAE_NH@Z
-// FUNCTION: SHH 0x1053d3f0 ??1?$TArray@PAUTAttackTable@@@@UAE@XZ
-// FUNCTION: SHH 0x1053d5c0 ?Clear@?$TArray@PAUTAttackTable@@@@QAEXXZ
-// FUNCTION: SHH 0x1053d640 ?OnHeapSwitch@?$TArray@PAUTAttackTable@@@@UAEXXZ
-// FUNCTION: SHH 0x1053d680 ?OnHeapReset@?$TArray@PAUTAttackTable@@@@UAEXXZ
-// FUNCTION: SHH 0x1053d740 ?Add@?$TArray@PAUTAttackTable@@@@QAEHABQAUTAttackTable@@@Z
-// FUNCTION: SHH 0x1053d8a0 ??0?$TArray@PAUTReactionGenericTable@@@@QAE@XZ
-// FUNCTION: SHH 0x1053d920 ??1?$TArray@PAUTReactionGenericTable@@@@UAE@XZ
-// FUNCTION: SHH 0x1053da10 ?OnHeapSwitch@?$TArray@PAUTReactionGenericTable@@@@UAEXXZ
-// FUNCTION: SHH 0x1053da50 ?OnHeapReset@?$TArray@PAUTReactionGenericTable@@@@UAEXXZ
-// FUNCTION: SHH 0x1053db10 ?Add@?$TArray@PAUTReactionGenericTable@@@@QAEHABQAUTReactionGenericTable@@@Z
-// FUNCTION: SHH 0x1053dc70 ??1?$TArray@PAUTDodgeTable@@@@UAE@XZ
-// FUNCTION: SHH 0x1053de40 ?Clear@?$TArray@PAUTDodgeTable@@@@QAEXXZ
-// FUNCTION: SHH 0x1053dec0 ?OnHeapSwitch@?$TArray@PAUTDodgeTable@@@@UAEXXZ
-// FUNCTION: SHH 0x1053df00 ?OnHeapReset@?$TArray@PAUTDodgeTable@@@@UAEXXZ
-// FUNCTION: SHH 0x1053dfc0 ?Add@?$TArray@PAUTDodgeTable@@@@QAEHABQAUTDodgeTable@@@Z
-// FUNCTION: SHH 0x1053e120 ??1?$TArray@PAUTTargetConditionBase@@@@UAE@XZ
-// FUNCTION: SHH 0x1053e210 ?OnHeapSwitch@?$TArray@PAUTTargetConditionBase@@@@UAEXXZ
-// FUNCTION: SHH 0x1053e250 ?OnHeapReset@?$TArray@PAUTTargetConditionBase@@@@UAEXXZ
-// FUNCTION: SHH 0x1053ef50 ??0?$TArray@PAUTCharEventManager@@@@QAE@XZ
-// FUNCTION: SHH 0x1053efd0 ??1?$TArray@PAUTCharEventManager@@@@UAE@XZ
-// FUNCTION: SHH 0x1053f0c0 ?Reset@?$TArray@PAUTCharEventManager@@@@QAEXXZ
-// FUNCTION: SHH 0x1053f170 ?OnHeapSwitch@?$TArray@PAUTCharEventManager@@@@UAEXXZ
-// FUNCTION: SHH 0x1053f1b0 ?OnHeapReset@?$TArray@PAUTCharEventManager@@@@UAEXXZ
-// FUNCTION: SHH 0x1053f270 ?Add@?$TArray@PAUTCharEventManager@@@@QAEHABQAUTCharEventManager@@@Z
-// FUNCTION: SHH 0x1053f3d0 ??0?$TArray@U?$TArray@H@@@@QAE@XZ
-// FUNCTION: SHH 0x1053f450 ??1?$TArray@U?$TArray@H@@@@UAE@XZ
-// FUNCTION: SHH 0x1053f580 ?Reset@?$TArray@U?$TArray@H@@@@QAEXXZ
-// FUNCTION: SHH 0x1053f670 ?OnHeapSwitch@?$TArray@U?$TArray@H@@@@UAEXXZ
-// FUNCTION: SHH 0x1053f6b0 ?OnHeapReset@?$TArray@U?$TArray@H@@@@UAEXXZ
-// FUNCTION: SHH 0x105403c0 ??0?$TArray@U?$IInstancePtr@UITeleportTarget@@@@@@QAE@XZ
-// FUNCTION: SHH 0x10540440 ??1?$TArray@U?$IInstancePtr@UITeleportTarget@@@@@@UAE@XZ
-// FUNCTION: SHH 0x10540570 ?OnHeapSwitch@?$TArray@U?$IInstancePtr@UITeleportTarget@@@@@@UAEXXZ
-// FUNCTION: SHH 0x105405b0 ?OnHeapReset@?$TArray@U?$IInstancePtr@UITeleportTarget@@@@@@UAEXXZ
-// FUNCTION: SHH 0x10540720 ??1?$TArray@PAUTReactionTable@@@@UAE@XZ
-// FUNCTION: SHH 0x105408f0 ?Clear@?$TArray@PAUTReactionTable@@@@QAEXXZ
-// FUNCTION: SHH 0x10540970 ?OnHeapSwitch@?$TArray@PAUTReactionTable@@@@UAEXXZ
-// FUNCTION: SHH 0x105409b0 ?OnHeapReset@?$TArray@PAUTReactionTable@@@@UAEXXZ
-// FUNCTION: SHH 0x10540a70 ?Add@?$TArray@PAUTReactionTable@@@@QAEHABQAUTReactionTable@@@Z
+// FUNCTION: SHH 0x1053d3f0 ??1?$TArray@PAUTAttackTable@@@@UAE@XZ // FUNCTION: SHH360 0x82540160
+// FUNCTION: SHH 0x1053d5c0 ?Clear@?$TArray@PAUTAttackTable@@@@QAEXXZ // FUNCTION: SHH360 0x825401d8
+// FUNCTION: SHH 0x1053d640 ?OnHeapSwitch@?$TArray@PAUTAttackTable@@@@UAEXXZ // FUNCTION: SHH360 0x82533420
+// FUNCTION: SHH 0x1053d680 ?OnHeapReset@?$TArray@PAUTAttackTable@@@@UAEXXZ // FUNCTION: SHH360 0x82540220
+// FUNCTION: SHH 0x1053d740 ?Add@?$TArray@PAUTAttackTable@@@@QAEHABQAUTAttackTable@@@Z // FUNCTION: SHH360 0x82546720
+// FUNCTION: SHH 0x1053d8a0 ??0?$TArray@PAUTReactionGenericTable@@@@QAE@XZ // FUNCTION: SHH360 0x82533440
+// FUNCTION: SHH 0x1053d920 ??1?$TArray@PAUTReactionGenericTable@@@@UAE@XZ // FUNCTION: SHH360 0x82540288
+// FUNCTION: SHH 0x1053da10 ?OnHeapSwitch@?$TArray@PAUTReactionGenericTable@@@@UAEXXZ // FUNCTION: SHH360 0x82533498
+// FUNCTION: SHH 0x1053da50 ?OnHeapReset@?$TArray@PAUTReactionGenericTable@@@@UAEXXZ // FUNCTION: SHH360 0x82540300
+// FUNCTION: SHH 0x1053db10 ?Add@?$TArray@PAUTReactionGenericTable@@@@QAEHABQAUTReactionGenericTable@@@Z // FUNCTION: SHH360 0x82546800
+// FUNCTION: SHH 0x1053dc70 ??1?$TArray@PAUTDodgeTable@@@@UAE@XZ // FUNCTION: SHH360 0x82540368
+// FUNCTION: SHH 0x1053de40 ?Clear@?$TArray@PAUTDodgeTable@@@@QAEXXZ // FUNCTION: SHH360 0x825403e0
+// FUNCTION: SHH 0x1053dec0 ?OnHeapSwitch@?$TArray@PAUTDodgeTable@@@@UAEXXZ // FUNCTION: SHH360 0x82533518
+// FUNCTION: SHH 0x1053df00 ?OnHeapReset@?$TArray@PAUTDodgeTable@@@@UAEXXZ // FUNCTION: SHH360 0x82540428
+// FUNCTION: SHH 0x1053dfc0 ?Add@?$TArray@PAUTDodgeTable@@@@QAEHABQAUTDodgeTable@@@Z // FUNCTION: SHH360 0x825468e0
+// FUNCTION: SHH 0x1053e120 ??1?$TArray@PAUTTargetConditionBase@@@@UAE@XZ // FUNCTION: SHH360 0x82540490
+// FUNCTION: SHH 0x1053e210 ?OnHeapSwitch@?$TArray@PAUTTargetConditionBase@@@@UAEXXZ // FUNCTION: SHH360 0x82540508
+// FUNCTION: SHH 0x1053e250 ?OnHeapReset@?$TArray@PAUTTargetConditionBase@@@@UAEXXZ // FUNCTION: SHH360 0x82540528
+// FUNCTION: SHH 0x1053ef50 ??0?$TArray@PAUTCharEventManager@@@@QAE@XZ // FUNCTION: SHH360 0x82533748
+// FUNCTION: SHH 0x1053efd0 ??1?$TArray@PAUTCharEventManager@@@@UAE@XZ // FUNCTION: SHH360 0x82540670
+// FUNCTION: SHH 0x1053f0c0 ?Reset@?$TArray@PAUTCharEventManager@@@@QAEXXZ // FUNCTION: SHH360 0x825406e8
+// FUNCTION: SHH 0x1053f170 ?OnHeapSwitch@?$TArray@PAUTCharEventManager@@@@UAEXXZ // FUNCTION: SHH360 0x825337a0
+// FUNCTION: SHH 0x1053f1b0 ?OnHeapReset@?$TArray@PAUTCharEventManager@@@@UAEXXZ // FUNCTION: SHH360 0x82540750
+// FUNCTION: SHH 0x1053f270 ?Add@?$TArray@PAUTCharEventManager@@@@QAEHABQAUTCharEventManager@@@Z // FUNCTION: SHH360 0x825469c0
+// FUNCTION: SHH 0x1053f3d0 ??0?$TArray@U?$TArray@H@@@@QAE@XZ // FUNCTION: SHH360 0x825337c8
+// FUNCTION: SHH 0x1053f450 ??1?$TArray@U?$TArray@H@@@@UAE@XZ // FUNCTION: SHH360 0x825407b8
+// FUNCTION: SHH 0x1053f580 ?Reset@?$TArray@U?$TArray@H@@@@QAEXXZ // FUNCTION: SHH360 0x82540858
+// FUNCTION: SHH 0x1053f670 ?OnHeapSwitch@?$TArray@U?$TArray@H@@@@UAEXXZ // FUNCTION: SHH360 0x82533820
+// FUNCTION: SHH 0x1053f6b0 ?OnHeapReset@?$TArray@U?$TArray@H@@@@UAEXXZ // FUNCTION: SHH360 0x825408e8
+// FUNCTION: SHH 0x105403c0 ??0?$TArray@U?$IInstancePtr@UITeleportTarget@@@@@@QAE@XZ // FUNCTION: SHH360 0x825339c0
+// FUNCTION: SHH 0x10540440 ??1?$TArray@U?$IInstancePtr@UITeleportTarget@@@@@@UAE@XZ // FUNCTION: SHH360 0x82546aa0
+// FUNCTION: SHH 0x10540570 ?OnHeapSwitch@?$TArray@U?$IInstancePtr@UITeleportTarget@@@@@@UAEXXZ // FUNCTION: SHH360 0x82533a18
+// FUNCTION: SHH 0x105405b0 ?OnHeapReset@?$TArray@U?$IInstancePtr@UITeleportTarget@@@@@@UAEXXZ // FUNCTION: SHH360 0x82546b18
+// FUNCTION: SHH 0x10540720 ??1?$TArray@PAUTReactionTable@@@@UAE@XZ // FUNCTION: SHH360 0x82540c60
+// FUNCTION: SHH 0x105408f0 ?Clear@?$TArray@PAUTReactionTable@@@@QAEXXZ // FUNCTION: SHH360 0x82540cd8
+// FUNCTION: SHH 0x10540970 ?OnHeapSwitch@?$TArray@PAUTReactionTable@@@@UAEXXZ // FUNCTION: SHH360 0x82533ac0
+// FUNCTION: SHH 0x105409b0 ?OnHeapReset@?$TArray@PAUTReactionTable@@@@UAEXXZ // FUNCTION: SHH360 0x82540d20
+// FUNCTION: SHH 0x10540a70 ?Add@?$TArray@PAUTReactionTable@@@@QAEHABQAUTReactionTable@@@Z // FUNCTION: SHH360 0x82546b80
 // FUNCTION: SHH 0x10542e00 ??$rtti_cast@UTInstRenderDataDefault@@@@YAPAUTInstRenderDataDefault@@PAUTRTTI@@@Z
-// FUNCTION: SHH 0x10544ad0 ??0?$TArray@PBUTCharacterLoadInfo@@@@QAE@XZ
-// FUNCTION: SHH 0x10544b50 ??1?$TArray@PBUTCharacterLoadInfo@@@@UAE@XZ
-// FUNCTION: SHH 0x10544c40 ?OnHeapSwitch@?$TArray@PBUTCharacterLoadInfo@@@@UAEXXZ
-// FUNCTION: SHH 0x10544c80 ?OnHeapReset@?$TArray@PBUTCharacterLoadInfo@@@@UAEXXZ
-// FUNCTION: SHH 0x10544d40 ?Add@?$TArray@PBUTCharacterLoadInfo@@@@QAEHABQBUTCharacterLoadInfo@@@Z
-// FUNCTION: SHH 0x10544ea0 ??0?$TArray@PBUTCharacterBoneInfo@@@@QAE@XZ
-// FUNCTION: SHH 0x10544f20 ??1?$TArray@PBUTCharacterBoneInfo@@@@UAE@XZ
-// FUNCTION: SHH 0x10545010 ?OnHeapSwitch@?$TArray@PBUTCharacterBoneInfo@@@@UAEXXZ
-// FUNCTION: SHH 0x10545050 ?OnHeapReset@?$TArray@PBUTCharacterBoneInfo@@@@UAEXXZ
-// FUNCTION: SHH 0x10545110 ?Add@?$TArray@PBUTCharacterBoneInfo@@@@QAEHABQBUTCharacterBoneInfo@@@Z
-// FUNCTION: SHH 0x10545270 ??_E?$TArray@PAUTAttackTable@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x105452b0 ??_E?$TArray@PAUTReactionGenericTable@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x105452f0 ??_G?$TArray@PAUTDodgeTable@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10545330 ??_G?$TArray@PAUTTargetConditionBase@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10545470 ??_G?$TArray@PAUTCharEventManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x105454b0 ??_G?$TArray@U?$TArray@H@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x105455b0 ??_E?$TArray@U?$IInstancePtr@UITeleportTarget@@@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x105455f0 ??_G?$TArray@PAUTReactionTable@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10545630 ??_E?$TArray@PBUTCharacterLoadInfo@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10545670 ??_E?$TArray@PBUTCharacterBoneInfo@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10545a10 ?At@?$TArray@UTBoneGroup@TScriptCharacterInfo@scripting@@@@QBEABUTBoneGroup@TScriptCharacterInfo@scripting@@H@Z
-// FUNCTION: SHH 0x10545c90 ?At@?$TArray@UTScrWatch@@@@QBEABUTScrWatch@@H@Z
-// FUNCTION: SHH 0x10545d80 ?Reset@?$TArray@PAUTAttackTable@@@@QAEXXZ
-// FUNCTION: SHH 0x10545e30 ?At@?$TArray@PAUTAttackTable@@@@QAEAAPAUTAttackTable@@H@Z
-// FUNCTION: SHH 0x10545fb0 ?Erase@?$TArray@PAUTAttackTable@@@@QAEXPAPAUTAttackTable@@0@Z
-// FUNCTION: SHH 0x10546090 ?Expand@?$TArray@PAUTAttackTable@@@@AAEXH@Z
-// FUNCTION: SHH 0x10546130 ?MoveToNewBuffer@?$TArray@PAUTAttackTable@@@@AAEXXZ
-// FUNCTION: SHH 0x105461e0 ?At@?$TArray@PAUTReactionGenericTable@@@@QAEAAPAUTReactionGenericTable@@H@Z
-// FUNCTION: SHH 0x105462d0 ?Expand@?$TArray@PAUTReactionGenericTable@@@@AAEXH@Z
-// FUNCTION: SHH 0x10546370 ?MoveToNewBuffer@?$TArray@PAUTReactionGenericTable@@@@AAEXXZ
-// FUNCTION: SHH 0x10546420 ?Reset@?$TArray@PAUTDodgeTable@@@@QAEXXZ
-// FUNCTION: SHH 0x105464d0 ?At@?$TArray@PAUTDodgeTable@@@@QAEAAPAUTDodgeTable@@H@Z
-// FUNCTION: SHH 0x10546650 ?Erase@?$TArray@PAUTDodgeTable@@@@QAEXPAPAUTDodgeTable@@0@Z
-// FUNCTION: SHH 0x10546730 ?Expand@?$TArray@PAUTDodgeTable@@@@AAEXH@Z
-// FUNCTION: SHH 0x105467d0 ?MoveToNewBuffer@?$TArray@PAUTDodgeTable@@@@AAEXXZ
-// FUNCTION: SHH 0x10547790 ?Clear@?$TArray@PAUTCharEventManager@@@@QAEXXZ
-// FUNCTION: SHH 0x10547810 ?At@?$TArray@PAUTCharEventManager@@@@QAEAAPAUTCharEventManager@@H@Z
-// FUNCTION: SHH 0x10547900 ?Expand@?$TArray@PAUTCharEventManager@@@@AAEXH@Z
-// FUNCTION: SHH 0x105479a0 ?MoveToNewBuffer@?$TArray@PAUTCharEventManager@@@@AAEXXZ
-// FUNCTION: SHH 0x10548130 ?At@?$TArray@U?$IInstancePtr@UITeleportTarget@@@@@@QAEAAU?$IInstancePtr@UITeleportTarget@@@@H@Z
-// FUNCTION: SHH 0x10548820 ?Reset@?$TArray@PAUTReactionTable@@@@QAEXXZ
-// FUNCTION: SHH 0x105488d0 ?At@?$TArray@PAUTReactionTable@@@@QAEAAPAUTReactionTable@@H@Z
-// FUNCTION: SHH 0x10548a50 ?Erase@?$TArray@PAUTReactionTable@@@@QAEXPAPAUTReactionTable@@0@Z
-// FUNCTION: SHH 0x10548b30 ?Expand@?$TArray@PAUTReactionTable@@@@AAEXH@Z
-// FUNCTION: SHH 0x10548bd0 ?MoveToNewBuffer@?$TArray@PAUTReactionTable@@@@AAEXXZ
-// FUNCTION: SHH 0x1054db00 ?At@?$TArray@PBUTCharacterLoadInfo@@@@QAEAAPBUTCharacterLoadInfo@@H@Z
-// FUNCTION: SHH 0x1054dbf0 ?Expand@?$TArray@PBUTCharacterLoadInfo@@@@AAEXH@Z
-// FUNCTION: SHH 0x1054dc90 ?MoveToNewBuffer@?$TArray@PBUTCharacterLoadInfo@@@@AAEXXZ
-// FUNCTION: SHH 0x1054dd40 ?At@?$TArray@PBUTCharacterBoneInfo@@@@QAEAAPBUTCharacterBoneInfo@@H@Z
-// FUNCTION: SHH 0x1054de30 ?Expand@?$TArray@PBUTCharacterBoneInfo@@@@AAEXH@Z
-// FUNCTION: SHH 0x1054ded0 ?MoveToNewBuffer@?$TArray@PBUTCharacterBoneInfo@@@@AAEXXZ
-// FUNCTION: SHH 0x10550950 ?SetAllocLength@?$TArray@PAUTAttackTable@@@@QAEXH@Z
-// FUNCTION: SHH 0x10550b00 ?Allocate@?$TArray@PAUTAttackTable@@@@CAPAPAUTAttackTable@@H@Z
-// FUNCTION: SHH 0x10550b50 ??$Add@PBQAUTAttackTable@@@?$TArray@PAUTAttackTable@@@@QAEXPBQAUTAttackTable@@0@Z
-// FUNCTION: SHH 0x10550b90 ?SetAllocLength@?$TArray@PAUTReactionGenericTable@@@@QAEXH@Z
-// FUNCTION: SHH 0x10550d40 ?Allocate@?$TArray@PAUTReactionGenericTable@@@@CAPAPAUTReactionGenericTable@@H@Z
-// FUNCTION: SHH 0x10550d90 ?SetAllocLength@?$TArray@PAUTDodgeTable@@@@QAEXH@Z
-// FUNCTION: SHH 0x10550f40 ?Allocate@?$TArray@PAUTDodgeTable@@@@CAPAPAUTDodgeTable@@H@Z
-// FUNCTION: SHH 0x10550f90 ??$Add@PBQAUTDodgeTable@@@?$TArray@PAUTDodgeTable@@@@QAEXPBQAUTDodgeTable@@0@Z
-// FUNCTION: SHH 0x10552720 ?SetAllocLength@?$TArray@PAUTCharEventManager@@@@QAEXH@Z
-// FUNCTION: SHH 0x105528d0 ?Allocate@?$TArray@PAUTCharEventManager@@@@CAPAPAUTCharEventManager@@H@Z
-// FUNCTION: SHH 0x10552e50 ?SetAllocLength@?$TArray@PAUTReactionTable@@@@QAEXH@Z
-// FUNCTION: SHH 0x10553000 ?Allocate@?$TArray@PAUTReactionTable@@@@CAPAPAUTReactionTable@@H@Z
-// FUNCTION: SHH 0x10553050 ??$Add@PBQAUTReactionTable@@@?$TArray@PAUTReactionTable@@@@QAEXPBQAUTReactionTable@@0@Z
-// FUNCTION: SHH 0x10553e20 ?SetAllocLength@?$TArray@PBUTCharacterLoadInfo@@@@QAEXH@Z
-// FUNCTION: SHH 0x10553fd0 ?Allocate@?$TArray@PBUTCharacterLoadInfo@@@@CAPAPBUTCharacterLoadInfo@@H@Z
-// FUNCTION: SHH 0x10554020 ?SetAllocLength@?$TArray@PBUTCharacterBoneInfo@@@@QAEXH@Z
-// FUNCTION: SHH 0x105541d0 ?Allocate@?$TArray@PBUTCharacterBoneInfo@@@@CAPAPBUTCharacterBoneInfo@@H@Z
-// FUNCTION: SHH 0x10554810 ?Erase@?$TArray@PAUTReactionGenericTable@@@@QAEXPAPAUTReactionGenericTable@@0@Z
-// FUNCTION: SHH 0x10558480 ?Erase@?$TArray@PAUTCharEventManager@@@@QAEXPAPAUTCharEventManager@@0@Z
-// FUNCTION: SHH 0x10558cf0 ?Erase@?$TArray@PBUTCharacterLoadInfo@@@@QAEXPAPBUTCharacterLoadInfo@@0@Z
-// FUNCTION: SHH 0x10558dd0 ?Erase@?$TArray@PBUTCharacterBoneInfo@@@@QAEXPAPBUTCharacterBoneInfo@@0@Z
-// FUNCTION: SHH 0x1055c8b0 ?Free@?$THashAllocator@PBUTCharacterLoadInfo@@@@QAEPAU?$THashNode@PBUTCharacterLoadInfo@@@@PAU2@@Z
-// FUNCTION: SHH 0x1055cc60 ?Free@?$THashAllocator@PBUTCharacterBoneInfo@@@@QAEPAU?$THashNode@PBUTCharacterBoneInfo@@@@PAU2@@Z
-// FUNCTION: SHH 0x1055d5a0 ?GetTypeInfo@?$TScriptDefTemplate@UICharacter@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10544ad0 ??0?$TArray@PBUTCharacterLoadInfo@@@@QAE@XZ // FUNCTION: SHH360 0x82533ae8
+// FUNCTION: SHH 0x10544b50 ??1?$TArray@PBUTCharacterLoadInfo@@@@UAE@XZ // FUNCTION: SHH360 0x82540d88
+// FUNCTION: SHH 0x10544c40 ?OnHeapSwitch@?$TArray@PBUTCharacterLoadInfo@@@@UAEXXZ // FUNCTION: SHH360 0x82533b40
+// FUNCTION: SHH 0x10544c80 ?OnHeapReset@?$TArray@PBUTCharacterLoadInfo@@@@UAEXXZ // FUNCTION: SHH360 0x82540e00
+// FUNCTION: SHH 0x10544d40 ?Add@?$TArray@PBUTCharacterLoadInfo@@@@QAEHABQBUTCharacterLoadInfo@@@Z // FUNCTION: SHH360 0x82546c60
+// FUNCTION: SHH 0x10544ea0 ??0?$TArray@PBUTCharacterBoneInfo@@@@QAE@XZ // FUNCTION: SHH360 0x82533b68
+// FUNCTION: SHH 0x10544f20 ??1?$TArray@PBUTCharacterBoneInfo@@@@UAE@XZ // FUNCTION: SHH360 0x82540e68
+// FUNCTION: SHH 0x10545010 ?OnHeapSwitch@?$TArray@PBUTCharacterBoneInfo@@@@UAEXXZ // FUNCTION: SHH360 0x82533bc0
+// FUNCTION: SHH 0x10545050 ?OnHeapReset@?$TArray@PBUTCharacterBoneInfo@@@@UAEXXZ // FUNCTION: SHH360 0x82540ee0
+// FUNCTION: SHH 0x10545110 ?Add@?$TArray@PBUTCharacterBoneInfo@@@@QAEHABQBUTCharacterBoneInfo@@@Z // FUNCTION: SHH360 0x82546d40
+// FUNCTION: SHH 0x10545270 ??_E?$TArray@PAUTAttackTable@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82540f48
+// FUNCTION: SHH 0x105452b0 ??_E?$TArray@PAUTReactionGenericTable@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82540f98
+// FUNCTION: SHH 0x105452f0 ??_G?$TArray@PAUTDodgeTable@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82540fe8
+// FUNCTION: SHH 0x10545330 ??_G?$TArray@PAUTTargetConditionBase@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82541038
+// FUNCTION: SHH 0x10545470 ??_G?$TArray@PAUTCharEventManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825410d8
+// FUNCTION: SHH 0x105454b0 ??_G?$TArray@U?$TArray@H@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82541128
+// FUNCTION: SHH 0x105455b0 ??_E?$TArray@U?$IInstancePtr@UITeleportTarget@@@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82546e20
+// FUNCTION: SHH 0x105455f0 ??_G?$TArray@PAUTReactionTable@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82541268
+// FUNCTION: SHH 0x10545630 ??_E?$TArray@PBUTCharacterLoadInfo@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825412b8
+// FUNCTION: SHH 0x10545670 ??_E?$TArray@PBUTCharacterBoneInfo@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82541308
+// FUNCTION: SHH 0x10545a10 ?At@?$TArray@UTBoneGroup@TScriptCharacterInfo@scripting@@@@QBEABUTBoneGroup@TScriptCharacterInfo@scripting@@H@Z // FUNCTION: SHH360 0x82533cd8
+// FUNCTION: SHH 0x10545c90 ?At@?$TArray@UTScrWatch@@@@QBEABUTScrWatch@@H@Z // FUNCTION: SHH360 0x82533d80
+// FUNCTION: SHH 0x10545d80 ?Reset@?$TArray@PAUTAttackTable@@@@QAEXXZ // FUNCTION: SHH360 0x82541358
+// FUNCTION: SHH 0x10545e30 ?At@?$TArray@PAUTAttackTable@@@@QAEAAPAUTAttackTable@@H@Z // FUNCTION: SHH360 0x82533e48
+// FUNCTION: SHH 0x10545fb0 ?Erase@?$TArray@PAUTAttackTable@@@@QAEXPAPAUTAttackTable@@0@Z // FUNCTION: SHH360 0x825413c0
+// FUNCTION: SHH 0x10546090 ?Expand@?$TArray@PAUTAttackTable@@@@AAEXH@Z // STUB: SHH360 0x82544258
+// FUNCTION: SHH 0x10546130 ?MoveToNewBuffer@?$TArray@PAUTAttackTable@@@@AAEXXZ // FUNCTION: SHH360 0x82541468
+// FUNCTION: SHH 0x105461e0 ?At@?$TArray@PAUTReactionGenericTable@@@@QAEAAPAUTReactionGenericTable@@H@Z // FUNCTION: SHH360 0x82533ef0
+// FUNCTION: SHH 0x105462d0 ?Expand@?$TArray@PAUTReactionGenericTable@@@@AAEXH@Z // STUB: SHH360 0x82544300
+// FUNCTION: SHH 0x10546370 ?MoveToNewBuffer@?$TArray@PAUTReactionGenericTable@@@@AAEXXZ // FUNCTION: SHH360 0x825414f8
+// FUNCTION: SHH 0x10546420 ?Reset@?$TArray@PAUTDodgeTable@@@@QAEXXZ // FUNCTION: SHH360 0x82541588
+// FUNCTION: SHH 0x105464d0 ?At@?$TArray@PAUTDodgeTable@@@@QAEAAPAUTDodgeTable@@H@Z // FUNCTION: SHH360 0x82533fb8
+// FUNCTION: SHH 0x10546650 ?Erase@?$TArray@PAUTDodgeTable@@@@QAEXPAPAUTDodgeTable@@0@Z // FUNCTION: SHH360 0x825415f0
+// FUNCTION: SHH 0x10546730 ?Expand@?$TArray@PAUTDodgeTable@@@@AAEXH@Z // STUB: SHH360 0x825443a8
+// FUNCTION: SHH 0x105467d0 ?MoveToNewBuffer@?$TArray@PAUTDodgeTable@@@@AAEXXZ // FUNCTION: SHH360 0x82541698
+// FUNCTION: SHH 0x10547790 ?Clear@?$TArray@PAUTCharEventManager@@@@QAEXXZ // FUNCTION: SHH360 0x82541788
+// FUNCTION: SHH 0x10547810 ?At@?$TArray@PAUTCharEventManager@@@@QAEAAPAUTCharEventManager@@H@Z // FUNCTION: SHH360 0x825346e8
+// FUNCTION: SHH 0x10547900 ?Expand@?$TArray@PAUTCharEventManager@@@@AAEXH@Z // STUB: SHH360 0x82544500
+// FUNCTION: SHH 0x105479a0 ?MoveToNewBuffer@?$TArray@PAUTCharEventManager@@@@AAEXXZ // FUNCTION: SHH360 0x825417d0
+// FUNCTION: SHH 0x10548130 ?At@?$TArray@U?$IInstancePtr@UITeleportTarget@@@@@@QAEAAU?$IInstancePtr@UITeleportTarget@@@@H@Z // FUNCTION: SHH360 0x825349b0
+// FUNCTION: SHH 0x10548820 ?Reset@?$TArray@PAUTReactionTable@@@@QAEXXZ // FUNCTION: SHH360 0x82541920
+// FUNCTION: SHH 0x105488d0 ?At@?$TArray@PAUTReactionTable@@@@QAEAAPAUTReactionTable@@H@Z // FUNCTION: SHH360 0x82534d40
+// FUNCTION: SHH 0x10548a50 ?Erase@?$TArray@PAUTReactionTable@@@@QAEXPAPAUTReactionTable@@0@Z // FUNCTION: SHH360 0x82541988
+// FUNCTION: SHH 0x10548b30 ?Expand@?$TArray@PAUTReactionTable@@@@AAEXH@Z // STUB: SHH360 0x82544750
+// FUNCTION: SHH 0x10548bd0 ?MoveToNewBuffer@?$TArray@PAUTReactionTable@@@@AAEXXZ // FUNCTION: SHH360 0x82541a30
+// FUNCTION: SHH 0x1054db00 ?At@?$TArray@PBUTCharacterLoadInfo@@@@QAEAAPBUTCharacterLoadInfo@@H@Z // FUNCTION: SHH360 0x82535210
+// FUNCTION: SHH 0x1054dbf0 ?Expand@?$TArray@PBUTCharacterLoadInfo@@@@AAEXH@Z // STUB: SHH360 0x825447f8
+// FUNCTION: SHH 0x1054dc90 ?MoveToNewBuffer@?$TArray@PBUTCharacterLoadInfo@@@@AAEXXZ // FUNCTION: SHH360 0x82541ac0
+// FUNCTION: SHH 0x1054dd40 ?At@?$TArray@PBUTCharacterBoneInfo@@@@QAEAAPBUTCharacterBoneInfo@@H@Z // FUNCTION: SHH360 0x825352b8
+// FUNCTION: SHH 0x1054de30 ?Expand@?$TArray@PBUTCharacterBoneInfo@@@@AAEXH@Z // STUB: SHH360 0x825448a0
+// FUNCTION: SHH 0x1054ded0 ?MoveToNewBuffer@?$TArray@PBUTCharacterBoneInfo@@@@AAEXXZ // FUNCTION: SHH360 0x82541b50
+// FUNCTION: SHH 0x10550950 ?SetAllocLength@?$TArray@PAUTAttackTable@@@@QAEXH@Z // FUNCTION: SHH360 0x82541be0
+// FUNCTION: SHH 0x10550b00 ?Allocate@?$TArray@PAUTAttackTable@@@@CAPAPAUTAttackTable@@H@Z // FUNCTION: SHH360 0x82535498
+// FUNCTION: SHH 0x10550b50 ??$Add@PBQAUTAttackTable@@@?$TArray@PAUTAttackTable@@@@QAEXPBQAUTAttackTable@@0@Z // FUNCTION: SHH360 0x82547798
+// FUNCTION: SHH 0x10550b90 ?SetAllocLength@?$TArray@PAUTReactionGenericTable@@@@QAEXH@Z // FUNCTION: SHH360 0x82541cf8
+// FUNCTION: SHH 0x10550d40 ?Allocate@?$TArray@PAUTReactionGenericTable@@@@CAPAPAUTReactionGenericTable@@H@Z // FUNCTION: SHH360 0x825354c8
+// FUNCTION: SHH 0x10550d90 ?SetAllocLength@?$TArray@PAUTDodgeTable@@@@QAEXH@Z // FUNCTION: SHH360 0x82541e10
+// FUNCTION: SHH 0x10550f40 ?Allocate@?$TArray@PAUTDodgeTable@@@@CAPAPAUTDodgeTable@@H@Z // FUNCTION: SHH360 0x825354f8
+// FUNCTION: SHH 0x10550f90 ??$Add@PBQAUTDodgeTable@@@?$TArray@PAUTDodgeTable@@@@QAEXPBQAUTDodgeTable@@0@Z // FUNCTION: SHH360 0x825477d8
+// FUNCTION: SHH 0x10552720 ?SetAllocLength@?$TArray@PAUTCharEventManager@@@@QAEXH@Z // FUNCTION: SHH360 0x82541f78
+// FUNCTION: SHH 0x105528d0 ?Allocate@?$TArray@PAUTCharEventManager@@@@CAPAPAUTCharEventManager@@H@Z // FUNCTION: SHH360 0x82535940
+// FUNCTION: SHH 0x10552e50 ?SetAllocLength@?$TArray@PAUTReactionTable@@@@QAEXH@Z // FUNCTION: SHH360 0x82542188
+// FUNCTION: SHH 0x10553000 ?Allocate@?$TArray@PAUTReactionTable@@@@CAPAPAUTReactionTable@@H@Z // FUNCTION: SHH360 0x82535a48
+// FUNCTION: SHH 0x10553050 ??$Add@PBQAUTReactionTable@@@?$TArray@PAUTReactionTable@@@@QAEXPBQAUTReactionTable@@0@Z // FUNCTION: SHH360 0x82547a40
+// FUNCTION: SHH 0x10553e20 ?SetAllocLength@?$TArray@PBUTCharacterLoadInfo@@@@QAEXH@Z // FUNCTION: SHH360 0x825422a0
+// FUNCTION: SHH 0x10553fd0 ?Allocate@?$TArray@PBUTCharacterLoadInfo@@@@CAPAPBUTCharacterLoadInfo@@H@Z // FUNCTION: SHH360 0x82535a78
+// FUNCTION: SHH 0x10554020 ?SetAllocLength@?$TArray@PBUTCharacterBoneInfo@@@@QAEXH@Z // FUNCTION: SHH360 0x825423b8
+// FUNCTION: SHH 0x105541d0 ?Allocate@?$TArray@PBUTCharacterBoneInfo@@@@CAPAPBUTCharacterBoneInfo@@H@Z // FUNCTION: SHH360 0x82535aa8
+// FUNCTION: SHH 0x10554810 ?Erase@?$TArray@PAUTReactionGenericTable@@@@QAEXPAPAUTReactionGenericTable@@0@Z // FUNCTION: SHH360 0x82539be0
+// FUNCTION: SHH 0x10558480 ?Erase@?$TArray@PAUTCharEventManager@@@@QAEXPAPAUTCharEventManager@@0@Z // FUNCTION: SHH360 0x82539da8
+// FUNCTION: SHH 0x10558cf0 ?Erase@?$TArray@PBUTCharacterLoadInfo@@@@QAEXPAPBUTCharacterLoadInfo@@0@Z // FUNCTION: SHH360 0x82539ff8
+// FUNCTION: SHH 0x10558dd0 ?Erase@?$TArray@PBUTCharacterBoneInfo@@@@QAEXPAPBUTCharacterBoneInfo@@0@Z // FUNCTION: SHH360 0x8253a0c0
+// FUNCTION: SHH 0x1055c8b0 ?Free@?$THashAllocator@PBUTCharacterLoadInfo@@@@QAEPAU?$THashNode@PBUTCharacterLoadInfo@@@@PAU2@@Z // FUNCTION: SHH360 0x82533298
+// FUNCTION: SHH 0x1055cc60 ?Free@?$THashAllocator@PBUTCharacterBoneInfo@@@@QAEPAU?$THashNode@PBUTCharacterBoneInfo@@@@PAU2@@Z // FUNCTION: SHH360 0x82533370
+// FUNCTION: SHH 0x1055d5a0 ?GetTypeInfo@?$TScriptDefTemplate@UICharacter@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82538ec0
 
 template bool TArray<TInstRenderData*>::Remove(int);
 template TArray<TAttackTable*>::~TArray();
@@ -8283,43 +8283,43 @@ template void TArray<TCharacterBoneInfo const*>::Erase(TCharacterBoneInfo const*
 template THashNode<TCharacterLoadInfo const*>* THashAllocator<TCharacterLoadInfo const*>::Free(THashNode<TCharacterLoadInfo const*>*);
 template THashNode<TCharacterBoneInfo const*>* THashAllocator<TCharacterBoneInfo const*>::Free(THashNode<TCharacterBoneInfo const*>*);
 template TTypeInfoPrim TScriptDefTemplate<ICharacter>::GetTypeInfo();
-// FUNCTION: SHH 0x1053cdf0 ?HashKey@?$THashString@PBUTCharacterLoadInfo@@$0CF@@@QBEIPBD@Z
+// FUNCTION: SHH 0x1053cdf0 ?HashKey@?$THashString@PBUTCharacterLoadInfo@@$0CF@@@QBEIPBD@Z // FUNCTION: SHH360 0x82533008
 template unsigned int THashString<TCharacterLoadInfo const*, 37>::HashKey(char const*)const ;
-// FUNCTION: SHH 0x1053cec0 ?HashKey@?$THashString@PBUTCharacterBoneInfo@@$0CF@@@QBEIPBD@Z
+// FUNCTION: SHH 0x1053cec0 ?HashKey@?$THashString@PBUTCharacterBoneInfo@@$0CF@@@QBEIPBD@Z // FUNCTION: SHH360 0x82533108
 template unsigned int THashString<TCharacterBoneInfo const*, 37>::HashKey(char const*)const ;
-// FUNCTION: SHH 0x1055c640 ??1?$THashString@PBUTCharacterLoadInfo@@$0CF@@@UAE@XZ
+// FUNCTION: SHH 0x1055c640 ??1?$THashString@PBUTCharacterLoadInfo@@$0CF@@@UAE@XZ // FUNCTION: SHH360 0x8253ff10
 template THashString<TCharacterLoadInfo const*, 37>::~THashString();
-// FUNCTION: SHH 0x1055c700 ?Clear@?$THashString@PBUTCharacterLoadInfo@@$0CF@@@QAEXXZ
+// FUNCTION: SHH 0x1055c700 ?Clear@?$THashString@PBUTCharacterLoadInfo@@$0CF@@@QAEXXZ // FUNCTION: SHH360 0x82539248
 template void THashString<TCharacterLoadInfo const*, 37>::Clear();
-// FUNCTION: SHH 0x1055c850 ??1?$THashAllocator@PBUTCharacterLoadInfo@@@@QAE@XZ
+// FUNCTION: SHH 0x1055c850 ??1?$THashAllocator@PBUTCharacterLoadInfo@@@@QAE@XZ // FUNCTION: SHH360 0x82532f58
 template THashAllocator<TCharacterLoadInfo const*>::~THashAllocator();
-// FUNCTION: SHH 0x1055c9f0 ??1?$THashString@PBUTCharacterBoneInfo@@$0CF@@@UAE@XZ
+// FUNCTION: SHH 0x1055c9f0 ??1?$THashString@PBUTCharacterBoneInfo@@$0CF@@@UAE@XZ // FUNCTION: SHH360 0x82540040
 template THashString<TCharacterBoneInfo const*, 37>::~THashString();
-// FUNCTION: SHH 0x1055cab0 ?Clear@?$THashString@PBUTCharacterBoneInfo@@$0CF@@@QAEXXZ
+// FUNCTION: SHH 0x1055cab0 ?Clear@?$THashString@PBUTCharacterBoneInfo@@$0CF@@@QAEXXZ // FUNCTION: SHH360 0x825395b0
 template void THashString<TCharacterBoneInfo const*, 37>::Clear();
-// FUNCTION: SHH 0x1055cc00 ??1?$THashAllocator@PBUTCharacterBoneInfo@@@@QAE@XZ
+// FUNCTION: SHH 0x1055cc00 ??1?$THashAllocator@PBUTCharacterBoneInfo@@@@QAE@XZ // FUNCTION: SHH360 0x82532fb0
 template THashAllocator<TCharacterBoneInfo const*>::~THashAllocator();
-// FUNCTION: SHH 0x1055c600 ??_E?$THashString@PBUTCharacterLoadInfo@@$0CF@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1055c9b0 ??_E?$THashString@PBUTCharacterBoneInfo@@$0CF@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10545f20 ?Add@?$TArray@PAUTAttackTable@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x1055c600 ??_E?$THashString@PBUTCharacterLoadInfo@@$0CF@@@UAEPAXI@Z // FUNCTION: SHH360 0x825400c0
+// FUNCTION: SHH 0x1055c9b0 ??_E?$THashString@PBUTCharacterBoneInfo@@$0CF@@@UAEPAXI@Z // FUNCTION: SHH360 0x82540110
+// FUNCTION: SHH 0x10545f20 ?Add@?$TArray@PAUTAttackTable@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82549540
 template void TArray<TAttackTable*>::Add(TArray<TAttackTable*> const&);
-// FUNCTION: SHH 0x105465c0 ?Add@?$TArray@PAUTDodgeTable@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x105465c0 ?Add@?$TArray@PAUTDodgeTable@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x825495a8
 template void TArray<TDodgeTable*>::Add(TArray<TDodgeTable*> const&);
-// FUNCTION: SHH 0x105489c0 ?Add@?$TArray@PAUTReactionTable@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x105489c0 ?Add@?$TArray@PAUTReactionTable@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82549670
 template void TArray<TReactionTable*>::Add(TArray<TReactionTable*> const&);
-// FUNCTION: SHH 0x1053d4e0 ??4?$TArray@PAUTAttackTable@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x1053d4e0 ??4?$TArray@PAUTAttackTable@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8254d0c0
 template TArray<TAttackTable*>& TArray<TAttackTable*>::operator=(TArray<TAttackTable*> const&);
-// FUNCTION: SHH 0x1053dd60 ??4?$TArray@PAUTDodgeTable@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x1053dd60 ??4?$TArray@PAUTDodgeTable@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8254d150
 template TArray<TDodgeTable*>& TArray<TDodgeTable*>::operator=(TArray<TDodgeTable*> const&);
-// FUNCTION: SHH 0x10540810 ??4?$TArray@PAUTReactionTable@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10540810 ??4?$TArray@PAUTReactionTable@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8254d440
 template TArray<TReactionTable*>& TArray<TReactionTable*>::operator=(TArray<TReactionTable*> const&);
 
-// FUNCTION: SHH 0x10539a70 ??_GTCharacterLoadInfo@@UAEPAXI@Z
-// FUNCTION: SHH 0x10539ab0 ??_GTCharacterBoneInfo@@UAEPAXI@Z
-// FUNCTION: SHH 0x10539c10 ??_EIModifyCharacter@@UAEPAXI@Z
-// FUNCTION: SHH 0x10539db0 ??_GICharacterVariationManager@@UAEPAXI@Z
-// FUNCTION: SHH 0x1053c2e0 ??1TDelayedScript@@QAE@XZ // The generated destructor still needs an out-of-line use in this unit.
-// FUNCTION: SHH 0x1053e310 ??0?$TArray@UTCharacterModification@IModifyCharacter@@@@QAE@XZ
+// FUNCTION: SHH 0x10539a70 ??_GTCharacterLoadInfo@@UAEPAXI@Z // FUNCTION: SHH360 0x825480a0
+// FUNCTION: SHH 0x10539ab0 ??_GTCharacterBoneInfo@@UAEPAXI@Z // FUNCTION: SHH360 0x82536ad8
+// FUNCTION: SHH 0x10539c10 ??_EIModifyCharacter@@UAEPAXI@Z // FUNCTION: SHH360 0x825481b0
+// FUNCTION: SHH 0x10539db0 ??_GICharacterVariationManager@@UAEPAXI@Z // FUNCTION: SHH360 0x8255b720
+// FUNCTION: SHH 0x1053c2e0 ??1TDelayedScript@@QAE@XZ // The generated destructor still needs an out-of-line use in this unit. // FUNCTION: SHH360 0x82532450
+// FUNCTION: SHH 0x1053e310 ??0?$TArray@UTCharacterModification@IModifyCharacter@@@@QAE@XZ // FUNCTION: SHH360 0x82533540
 template TArray<IModifyCharacter::TCharacterModification>::TArray();
 // FUNCTION: SHH 0x1053e390 ??1?$TArray@UTCharacterModification@IModifyCharacter@@@@UAE@XZ
 template TArray<IModifyCharacter::TCharacterModification>::~TArray();
@@ -8327,610 +8327,610 @@ template TArray<IModifyCharacter::TCharacterModification>::~TArray();
 template void TArray<IModifyCharacter::TCharacterModification>::OnHeapSwitch();
 // FUNCTION: SHH 0x1053e4d0 ?OnHeapReset@?$TArray@UTCharacterModification@IModifyCharacter@@@@UAEXXZ
 template void TArray<IModifyCharacter::TCharacterModification>::OnHeapReset();
-// FUNCTION: SHH 0x1053e5a0 ??0?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAE@XZ
+// FUNCTION: SHH 0x1053e5a0 ??0?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAE@XZ // FUNCTION: SHH360 0x825335c0
 template TArray<ICharacterVariationManager::TXML::TBoneMap>::TArray();
-// FUNCTION: SHH 0x1053e620 ??1?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@UAE@XZ
+// FUNCTION: SHH 0x1053e620 ??1?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@UAE@XZ // FUNCTION: SHH360 0x82543ca8
 template TArray<ICharacterVariationManager::TXML::TBoneMap>::~TArray();
-// FUNCTION: SHH 0x1053e740 ?OnHeapSwitch@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@UAEXXZ
+// FUNCTION: SHH 0x1053e740 ?OnHeapSwitch@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@UAEXXZ // FUNCTION: SHH360 0x82533618
 template void TArray<ICharacterVariationManager::TXML::TBoneMap>::OnHeapSwitch();
-// FUNCTION: SHH 0x1053e780 ?OnHeapReset@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@UAEXXZ
+// FUNCTION: SHH 0x1053e780 ?OnHeapReset@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@UAEXXZ // FUNCTION: SHH360 0x82543d48
 template void TArray<ICharacterVariationManager::TXML::TBoneMap>::OnHeapReset();
-// FUNCTION: SHH 0x1053e870 ??0?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@QAE@XZ
+// FUNCTION: SHH 0x1053e870 ??0?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@QAE@XZ // FUNCTION: SHH360 0x82533650
 template TArray<ICharacterVariationManager::TXML::TCharacter>::TArray();
-// FUNCTION: SHH 0x1053e8f0 ??1?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@UAE@XZ
+// FUNCTION: SHH 0x1053e8f0 ??1?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@UAE@XZ // FUNCTION: SHH360 0x8255b0b0
 template TArray<ICharacterVariationManager::TXML::TCharacter>::~TArray();
-// FUNCTION: SHH 0x1053e9f0 ?OnHeapSwitch@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ
+// FUNCTION: SHH 0x1053e9f0 ?OnHeapSwitch@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ // FUNCTION: SHH360 0x825336a8
 template void TArray<ICharacterVariationManager::TXML::TCharacter>::OnHeapSwitch();
-// FUNCTION: SHH 0x1053ea30 ?OnHeapReset@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ
+// FUNCTION: SHH 0x1053ea30 ?OnHeapReset@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ // FUNCTION: SHH360 0x8255b150
 template void TArray<ICharacterVariationManager::TXML::TCharacter>::OnHeapReset();
-// FUNCTION: SHH 0x1053eb00 ??0?$TArray@UTDelayedScript@@@@QAE@XZ
+// FUNCTION: SHH 0x1053eb00 ??0?$TArray@UTDelayedScript@@@@QAE@XZ // FUNCTION: SHH360 0x825336d0
 template TArray<TDelayedScript>::TArray();
-// FUNCTION: SHH 0x1053eb80 ??1?$TArray@UTDelayedScript@@@@UAE@XZ
+// FUNCTION: SHH 0x1053eb80 ??1?$TArray@UTDelayedScript@@@@UAE@XZ // FUNCTION: SHH360 0x82543dd8
 template TArray<TDelayedScript>::~TArray();
-// FUNCTION: SHH 0x1053ec80 ?OnHeapSwitch@?$TArray@UTDelayedScript@@@@UAEXXZ
+// FUNCTION: SHH 0x1053ec80 ?OnHeapSwitch@?$TArray@UTDelayedScript@@@@UAEXXZ // FUNCTION: SHH360 0x82533728
 template void TArray<TDelayedScript>::OnHeapSwitch();
-// FUNCTION: SHH 0x1053ecc0 ?OnHeapReset@?$TArray@UTDelayedScript@@@@UAEXXZ
+// FUNCTION: SHH 0x1053ecc0 ?OnHeapReset@?$TArray@UTDelayedScript@@@@UAEXXZ // FUNCTION: SHH360 0x82543e78
 template void TArray<TDelayedScript>::OnHeapReset();
-// FUNCTION: SHH 0x1053ed90 ?Add@?$TArray@UTDelayedScript@@@@QAEHABUTDelayedScript@@@Z
+// FUNCTION: SHH 0x1053ed90 ?Add@?$TArray@UTDelayedScript@@@@QAEHABUTDelayedScript@@@Z // FUNCTION: SHH360 0x825490f0
 template int TArray<TDelayedScript>::Add(TDelayedScript const&);
-// FUNCTION: SHH 0x1053f7b0 ??0?$TArray@UTImmunityEntry@@@@QAE@XZ
+// FUNCTION: SHH 0x1053f7b0 ??0?$TArray@UTImmunityEntry@@@@QAE@XZ // FUNCTION: SHH360 0x82533840
 template TArray<TImmunityEntry>::TArray();
-// FUNCTION: SHH 0x1053f830 ??1?$TArray@UTImmunityEntry@@@@UAE@XZ
+// FUNCTION: SHH 0x1053f830 ??1?$TArray@UTImmunityEntry@@@@UAE@XZ // FUNCTION: SHH360 0x82540978
 template TArray<TImmunityEntry>::~TArray();
-// FUNCTION: SHH 0x1053f940 ?OnHeapSwitch@?$TArray@UTImmunityEntry@@@@UAEXXZ
+// FUNCTION: SHH 0x1053f940 ?OnHeapSwitch@?$TArray@UTImmunityEntry@@@@UAEXXZ // FUNCTION: SHH360 0x82533898
 template void TArray<TImmunityEntry>::OnHeapSwitch();
-// FUNCTION: SHH 0x1053f980 ?OnHeapReset@?$TArray@UTImmunityEntry@@@@UAEXXZ
+// FUNCTION: SHH 0x1053f980 ?OnHeapReset@?$TArray@UTImmunityEntry@@@@UAEXXZ // FUNCTION: SHH360 0x825409f0
 template void TArray<TImmunityEntry>::OnHeapReset();
-// FUNCTION: SHH 0x1053fa60 ?Add@?$TArray@UTImmunityEntry@@@@QAEHABUTImmunityEntry@@@Z
+// FUNCTION: SHH 0x1053fa60 ?Add@?$TArray@UTImmunityEntry@@@@QAEHABUTImmunityEntry@@@Z // FUNCTION: SHH360 0x82549208
 template int TArray<TImmunityEntry>::Add(TImmunityEntry const&);
-// FUNCTION: SHH 0x1053fbb0 ?Remove@?$TArray@UTImmunityEntry@@@@QAE_NH@Z
+// FUNCTION: SHH 0x1053fbb0 ?Remove@?$TArray@UTImmunityEntry@@@@QAE_NH@Z // FUNCTION: SHH360 0x82543f08
 template bool TArray<TImmunityEntry>::Remove(int);
 // FUNCTION: SHH 0x10545370 ??_E?$TArray@UTCharacterModification@IModifyCharacter@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x105453b0 ??_E?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x105453f0 ??_G?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10545430 ??_G?$TArray@UTDelayedScript@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x105454f0 ??_E?$TArray@UTImmunityEntry@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10546880 ?At@?$TArray@UTCharacterModification@IModifyCharacter@@@@QAEAAUTCharacterModification@IModifyCharacter@@H@Z
+// FUNCTION: SHH 0x105453b0 ??_E?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825440b0
+// FUNCTION: SHH 0x105453f0 ??_G?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8255b1e0
+// FUNCTION: SHH 0x10545430 ??_G?$TArray@UTDelayedScript@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82544100
+// FUNCTION: SHH 0x105454f0 ??_E?$TArray@UTImmunityEntry@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82541178
+// FUNCTION: SHH 0x10546880 ?At@?$TArray@UTCharacterModification@IModifyCharacter@@@@QAEAAUTCharacterModification@IModifyCharacter@@H@Z // FUNCTION: SHH360 0x82534048
 template IModifyCharacter::TCharacterModification& TArray<IModifyCharacter::TCharacterModification>::At(int);
 // FUNCTION: SHH 0x10546970 ??$Destroy@PAUTCharacterModification@IModifyCharacter@@@opt@@YAXPAUTCharacterModification@IModifyCharacter@@0@Z
 template void opt::Destroy<IModifyCharacter::TCharacterModification*>(IModifyCharacter::TCharacterModification*, IModifyCharacter::TCharacterModification*);
-// FUNCTION: SHH 0x10546a10 ?At@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEAAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH 0x10546a10 ?At@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEAAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@H@Z // FUNCTION: SHH360 0x825340f8
 template ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff& TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff>::At(int);
-// FUNCTION: SHH 0x10546b00 ?At@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEAAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH 0x10546b00 ?At@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEAAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@H@Z // FUNCTION: SHH360 0x825341a0
 template ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn& TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn>::At(int);
-// FUNCTION: SHH 0x10546bf0 ?At@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEAAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH 0x10546bf0 ?At@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEAAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@H@Z // FUNCTION: SHH360 0x82534248
 template ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff& TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>::At(int);
-// FUNCTION: SHH 0x10546cf0 ?At@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEAAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH 0x10546cf0 ?At@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEAAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@H@Z // FUNCTION: SHH360 0x825342f0
 template ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn& TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>::At(int);
-// FUNCTION: SHH 0x10546df0 ?At@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEAAUTVariation@TCharacter@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH 0x10546df0 ?At@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEAAUTVariation@TCharacter@TXML@ICharacterVariationManager@@H@Z // FUNCTION: SHH360 0x82534398
 template ICharacterVariationManager::TXML::TCharacter::TVariation& TArray<ICharacterVariationManager::TXML::TCharacter::TVariation>::At(int);
-// FUNCTION: SHH 0x10546ef0 ?At@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAEAAUTBoneMap@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH 0x10546ef0 ?At@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAEAAUTBoneMap@TXML@ICharacterVariationManager@@H@Z // FUNCTION: SHH360 0x82534440
 template ICharacterVariationManager::TXML::TBoneMap& TArray<ICharacterVariationManager::TXML::TBoneMap>::At(int);
-// FUNCTION: SHH 0x10546fe0 ?At@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAEAAUTIKTuningParameters@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH 0x10546fe0 ?At@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAEAAUTIKTuningParameters@TXML@ICharacterVariationManager@@H@Z // FUNCTION: SHH360 0x825344e8
 template ICharacterVariationManager::TXML::TIKTuningParameters& TArray<ICharacterVariationManager::TXML::TIKTuningParameters>::At(int);
-// FUNCTION: SHH 0x105470d0 ?At@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAEAAUTLod@TCharacter@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH 0x105470d0 ?At@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAEAAUTLod@TCharacter@TXML@ICharacterVariationManager@@H@Z // FUNCTION: SHH360 0x82534590
 template ICharacterVariationManager::TXML::TCharacter::TLod& TArray<ICharacterVariationManager::TXML::TCharacter::TLod>::At(int);
-// FUNCTION: SHH 0x105471c0 ?Add@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAEHABUTLod@TCharacter@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH 0x105471c0 ?Add@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAEHABUTLod@TCharacter@TXML@ICharacterVariationManager@@@Z // FUNCTION: SHH360 0x82559428
 template int TArray<ICharacterVariationManager::TXML::TCharacter::TLod>::Add(ICharacterVariationManager::TXML::TCharacter::TLod const&);
-// FUNCTION: SHH 0x10547420 ?At@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@QAEAAUTCharacter@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH 0x10547420 ?At@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@QAEAAUTCharacter@TXML@ICharacterVariationManager@@H@Z // FUNCTION: SHH360 0x82534638
 template ICharacterVariationManager::TXML::TCharacter& TArray<ICharacterVariationManager::TXML::TCharacter>::At(int);
-// FUNCTION: SHH 0x10547520 ??$Destroy@PAUTCharacter@TXML@ICharacterVariationManager@@@opt@@YAXPAUTCharacter@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH 0x10547520 ??$Destroy@PAUTCharacter@TXML@ICharacterVariationManager@@@opt@@YAXPAUTCharacter@TXML@ICharacterVariationManager@@0@Z // FUNCTION: SHH360 0x8255aff0
 template void opt::Destroy<ICharacterVariationManager::TXML::TCharacter*>(ICharacterVariationManager::TXML::TCharacter*, ICharacterVariationManager::TXML::TCharacter*);
-// FUNCTION: SHH 0x105475a0 ?Expand@?$TArray@UTDelayedScript@@@@AAEXH@Z
+// FUNCTION: SHH 0x105475a0 ?Expand@?$TArray@UTDelayedScript@@@@AAEXH@Z // STUB: SHH360 0x82546f98
 template void TArray<TDelayedScript>::Expand(int);
-// FUNCTION: SHH 0x10547640 ?MoveToNewBuffer@?$TArray@UTDelayedScript@@@@AAEXXZ
+// FUNCTION: SHH 0x10547640 ?MoveToNewBuffer@?$TArray@UTDelayedScript@@@@AAEXXZ // FUNCTION: SHH360 0x82544450
 template void TArray<TDelayedScript>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10547730 ??$Destroy@PAUTDelayedScript@@@opt@@YAXPAUTDelayedScript@@0@Z
+// FUNCTION: SHH 0x10547730 ??$Destroy@PAUTDelayedScript@@@opt@@YAXPAUTDelayedScript@@0@Z // FUNCTION: SHH360 0x82541758
 template void opt::Destroy<TDelayedScript*>(TDelayedScript*, TDelayedScript*);
-// FUNCTION: SHH 0x10547a50 ?At@?$TArray@UTImmunityEntry@@@@QAEAAUTImmunityEntry@@H@Z
+// FUNCTION: SHH 0x10547a50 ?At@?$TArray@UTImmunityEntry@@@@QAEAAUTImmunityEntry@@H@Z // FUNCTION: SHH360 0x82534798
 template TImmunityEntry& TArray<TImmunityEntry>::At(int);
-// FUNCTION: SHH 0x10547b40 ?Erase@?$TArray@UTImmunityEntry@@@@QAEXPAUTImmunityEntry@@0@Z
+// FUNCTION: SHH 0x10547b40 ?Erase@?$TArray@UTImmunityEntry@@@@QAEXPAUTImmunityEntry@@0@Z // FUNCTION: SHH360 0x82541860
 template void TArray<TImmunityEntry>::Erase(TImmunityEntry*, TImmunityEntry*);
-// FUNCTION: SHH 0x10547c40 ?Expand@?$TArray@UTImmunityEntry@@@@AAEXH@Z
+// FUNCTION: SHH 0x10547c40 ?Expand@?$TArray@UTImmunityEntry@@@@AAEXH@Z // STUB: SHH360 0x82547040
 template void TArray<TImmunityEntry>::Expand(int);
-// FUNCTION: SHH 0x10547ce0 ?MoveToNewBuffer@?$TArray@UTImmunityEntry@@@@AAEXXZ
+// FUNCTION: SHH 0x10547ce0 ?MoveToNewBuffer@?$TArray@UTImmunityEntry@@@@AAEXXZ // FUNCTION: SHH360 0x825445a8
 template void TArray<TImmunityEntry>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10548310 ?At@?$TArray@UTRule_LayerRuleData@@@@QAEAAUTRule_LayerRuleData@@H@Z
+// FUNCTION: SHH 0x10548310 ?At@?$TArray@UTRule_LayerRuleData@@@@QAEAAUTRule_LayerRuleData@@H@Z // FUNCTION: SHH360 0x82534ac0
 template TRule_LayerRuleData& TArray<TRule_LayerRuleData>::At(int);
-// FUNCTION: SHH 0x10548640 ?At@?$TArray@UTRule_LayerRule@@@@QAEAAUTRule_LayerRule@@H@Z
+// FUNCTION: SHH 0x10548640 ?At@?$TArray@UTRule_LayerRule@@@@QAEAAUTRule_LayerRule@@H@Z // FUNCTION: SHH360 0x82534bf0
 template TRule_LayerRule& TArray<TRule_LayerRule>::At(int);
-// FUNCTION: SHH 0x10549b40 ??$XML_ElementList@UTCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x10549b40 ??$XML_ElementList@UTCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@H@Z // FUNCTION: SHH360 0x8255f1a8
 template void TXMLPropertyTextStreamReader::XML_ElementList<ICharacterVariationManager::TXML::TCharacter>(TXMLPropertyFormatter&, char const*, TArray<ICharacterVariationManager::TXML::TCharacter>&, int);
-// FUNCTION: SHH 0x10549d10 ??$XML_ElementList@UTCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x10549d10 ??$XML_ElementList@UTCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@H@Z // FUNCTION: SHH360 0x8255f050
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<ICharacterVariationManager::TXML::TCharacter>(TXMLPropertyFormatter&, char const*, TArray<ICharacterVariationManager::TXML::TCharacter>&, int);
-// FUNCTION: SHH 0x10549e70 ??$XML_ElementList@UTCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x10549e70 ??$XML_ElementList@UTCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@H@Z // STUB: SHH360 0x8255e930
 template void TXMLPropertyTextStreamWriter::XML_ElementList<ICharacterVariationManager::TXML::TCharacter>(TXMLPropertyFormatter&, char const*, TArray<ICharacterVariationManager::TXML::TCharacter>&, int);
-// FUNCTION: SHH 0x1054a040 ??$XML_ElementList@UTBoneMap@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x1054a040 ??$XML_ElementList@UTBoneMap@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@H@Z // FUNCTION: SHH360 0x825541d8
 template void TXMLPropertyTextStreamReader::XML_ElementList<ICharacterVariationManager::TXML::TBoneMap>(TXMLPropertyFormatter&, char const*, TArray<ICharacterVariationManager::TXML::TBoneMap>&, int);
-// FUNCTION: SHH 0x1054a220 ??$XML_ElementList@UTBoneMap@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x1054a220 ??$XML_ElementList@UTBoneMap@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@H@Z // FUNCTION: SHH360 0x82554340
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<ICharacterVariationManager::TXML::TBoneMap>(TXMLPropertyFormatter&, char const*, TArray<ICharacterVariationManager::TXML::TBoneMap>&, int);
-// FUNCTION: SHH 0x1054a390 ??$XML_ElementList@UTBoneMap@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x1054a390 ??$XML_ElementList@UTBoneMap@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@H@Z // STUB: SHH360 0x82554478
 template void TXMLPropertyTextStreamWriter::XML_ElementList<ICharacterVariationManager::TXML::TBoneMap>(TXMLPropertyFormatter&, char const*, TArray<ICharacterVariationManager::TXML::TBoneMap>&, int);
-// FUNCTION: SHH 0x1054aaa0 ??$XML_ElementList@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x1054aaa0 ??$XML_ElementList@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z // FUNCTION: SHH360 0x8255e190
 template void TXMLPropertyTextStreamReader::XML_ElementList<ICharacterVariationManager::TXML::TCharacter::TVariation>(TXMLPropertyFormatter&, char const*, TArray<ICharacterVariationManager::TXML::TCharacter::TVariation>&, int);
-// FUNCTION: SHH 0x1054ac70 ??$XML_ElementList@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x1054ac70 ??$XML_ElementList@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z // FUNCTION: SHH360 0x8255df98
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<ICharacterVariationManager::TXML::TCharacter::TVariation>(TXMLPropertyFormatter&, char const*, TArray<ICharacterVariationManager::TXML::TCharacter::TVariation>&, int);
-// FUNCTION: SHH 0x1054add0 ??$XML_ElementList@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x1054add0 ??$XML_ElementList@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z // STUB: SHH360 0x8255d758
 template void TXMLPropertyTextStreamWriter::XML_ElementList<ICharacterVariationManager::TXML::TCharacter::TVariation>(TXMLPropertyFormatter&, char const*, TArray<ICharacterVariationManager::TXML::TCharacter::TVariation>&, int);
-// FUNCTION: SHH 0x1054afa0 ??$XML_ElementList@UTIKTuningParameters@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x1054afa0 ??$XML_ElementList@UTIKTuningParameters@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@H@Z // FUNCTION: SHH360 0x82554950
 template void TXMLPropertyTextStreamReader::XML_ElementList<ICharacterVariationManager::TXML::TIKTuningParameters>(TXMLPropertyFormatter&, char const*, TArray<ICharacterVariationManager::TXML::TIKTuningParameters>&, int);
-// FUNCTION: SHH 0x1054b0e0 ??$XML_ElementList@UTIKTuningParameters@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x1054b0e0 ??$XML_ElementList@UTIKTuningParameters@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@H@Z // FUNCTION: SHH360 0x82554b38
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<ICharacterVariationManager::TXML::TIKTuningParameters>(TXMLPropertyFormatter&, char const*, TArray<ICharacterVariationManager::TXML::TIKTuningParameters>&, int);
-// FUNCTION: SHH 0x1054b1b0 ??$XML_ElementList@UTIKTuningParameters@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x1054b1b0 ??$XML_ElementList@UTIKTuningParameters@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@H@Z // STUB: SHH360 0x82554c40
 template void TXMLPropertyTextStreamWriter::XML_ElementList<ICharacterVariationManager::TXML::TIKTuningParameters>(TXMLPropertyFormatter&, char const*, TArray<ICharacterVariationManager::TXML::TIKTuningParameters>&, int);
-// FUNCTION: SHH 0x1054b380 ??$XML_ElementList@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x1054b380 ??$XML_ElementList@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z // STUB: SHH360 0x82559500
 template void TXMLPropertyTextStreamReader::XML_ElementList<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff>(TXMLPropertyFormatter&, char const*, TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff>&, int);
-// FUNCTION: SHH 0x1054b510 ??$XML_ElementList@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x1054b510 ??$XML_ElementList@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z // STUB: SHH360 0x82558940
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff>(TXMLPropertyFormatter&, char const*, TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff>&, int);
-// FUNCTION: SHH 0x1054b630 ??$XML_ElementList@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x1054b630 ??$XML_ElementList@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z // STUB: SHH360 0x82554f00
 template void TXMLPropertyTextStreamWriter::XML_ElementList<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff>(TXMLPropertyFormatter&, char const*, TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff>&, int);
-// FUNCTION: SHH 0x1054b800 ??$XML_ElementList@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x1054b800 ??$XML_ElementList@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z // STUB: SHH360 0x82559728
 template void TXMLPropertyTextStreamReader::XML_ElementList<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn>(TXMLPropertyFormatter&, char const*, TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn>&, int);
-// FUNCTION: SHH 0x1054b990 ??$XML_ElementList@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x1054b990 ??$XML_ElementList@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z // STUB: SHH360 0x82558b20
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn>(TXMLPropertyFormatter&, char const*, TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn>&, int);
-// FUNCTION: SHH 0x1054bab0 ??$XML_ElementList@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x1054bab0 ??$XML_ElementList@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z // STUB: SHH360 0x82555278
 template void TXMLPropertyTextStreamWriter::XML_ElementList<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn>(TXMLPropertyFormatter&, char const*, TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn>&, int);
-// FUNCTION: SHH 0x1054bc80 ??$XML_ElementList@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x1054bc80 ??$XML_ElementList@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z // FUNCTION: SHH360 0x8255cdb8
 template void TXMLPropertyTextStreamReader::XML_ElementList<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>(TXMLPropertyFormatter&, char const*, TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>&, int);
-// FUNCTION: SHH 0x1054be50 ??$XML_ElementList@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x1054be50 ??$XML_ElementList@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z // FUNCTION: SHH360 0x8255cf38
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>(TXMLPropertyFormatter&, char const*, TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>&, int);
-// FUNCTION: SHH 0x1054bfb0 ??$XML_ElementList@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x1054bfb0 ??$XML_ElementList@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z // STUB: SHH360 0x8255c308
 template void TXMLPropertyTextStreamWriter::XML_ElementList<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>(TXMLPropertyFormatter&, char const*, TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>&, int);
-// FUNCTION: SHH 0x1054c180 ??$XML_ElementList@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x1054c180 ??$XML_ElementList@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z // FUNCTION: SHH360 0x8255bbb0
 template void TXMLPropertyTextStreamReader::XML_ElementList<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>(TXMLPropertyFormatter&, char const*, TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>&, int);
-// FUNCTION: SHH 0x1054c350 ??$XML_ElementList@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x1054c350 ??$XML_ElementList@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z // FUNCTION: SHH360 0x8255bd30
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>(TXMLPropertyFormatter&, char const*, TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>&, int);
-// FUNCTION: SHH 0x1054c4b0 ??$XML_ElementList@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x1054c4b0 ??$XML_ElementList@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z // STUB: SHH360 0x8255ac60
 template void TXMLPropertyTextStreamWriter::XML_ElementList<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>(TXMLPropertyFormatter&, char const*, TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>&, int);
-// FUNCTION: SHH 0x1054e0d0 ??1?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UAE@XZ
+// FUNCTION: SHH 0x1054e0d0 ??1?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UAE@XZ // FUNCTION: SHH360 0x82549918
 template TProperty_GroupList<IModifyCharacter::TCharacterModification>::~TProperty_GroupList();
-// FUNCTION: SHH 0x1054e230 ??1?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAE@XZ
+// FUNCTION: SHH 0x1054e230 ??1?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAE@XZ // FUNCTION: SHH360 0x8255a598
 template TArray<ICharacterVariationManager::TXML::TCharacter::TVariation>::~TArray();
-// FUNCTION: SHH 0x1054e330 ?OnHeapSwitch@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ
+// FUNCTION: SHH 0x1054e330 ?OnHeapSwitch@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ // FUNCTION: SHH360 0x825357f8
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation>::OnHeapSwitch();
-// FUNCTION: SHH 0x1054e370 ?OnHeapReset@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ
+// FUNCTION: SHH 0x1054e370 ?OnHeapReset@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ // FUNCTION: SHH360 0x8255a638
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation>::OnHeapReset();
-// FUNCTION: SHH 0x1054e440 ??1?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@UAE@XZ
+// FUNCTION: SHH 0x1054e440 ??1?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@UAE@XZ // FUNCTION: SHH360 0x82540590
 template TArray<ICharacterVariationManager::TXML::TIKTuningParameters>::~TArray();
-// FUNCTION: SHH 0x1054e550 ?OnHeapSwitch@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@UAEXXZ
+// FUNCTION: SHH 0x1054e550 ?OnHeapSwitch@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@UAEXXZ // FUNCTION: SHH360 0x82535870
 template void TArray<ICharacterVariationManager::TXML::TIKTuningParameters>::OnHeapSwitch();
-// FUNCTION: SHH 0x1054e590 ?OnHeapReset@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@UAEXXZ
+// FUNCTION: SHH 0x1054e590 ?OnHeapReset@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@UAEXXZ // FUNCTION: SHH360 0x82540608
 template void TArray<ICharacterVariationManager::TXML::TIKTuningParameters>::OnHeapReset();
-// FUNCTION: SHH 0x1054e670 ??_G?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1054e6b0 ??_G?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1054e6f0 ??$Destroy@PAUTVariation@TCharacter@TXML@ICharacterVariationManager@@@opt@@YAXPAUTVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH 0x1054e670 ??_G?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8255a6c8
+// FUNCTION: SHH 0x1054e6b0 ??_G?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82541088
+// FUNCTION: SHH 0x1054e6f0 ??$Destroy@PAUTVariation@TCharacter@TXML@ICharacterVariationManager@@@opt@@YAXPAUTVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z // FUNCTION: SHH360 0x82559d98
 template void opt::Destroy<ICharacterVariationManager::TXML::TCharacter::TVariation*>(ICharacterVariationManager::TXML::TCharacter::TVariation*, ICharacterVariationManager::TXML::TCharacter::TVariation*);
-// FUNCTION: SHH 0x1054e870 ??1?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@UAE@XZ
+// FUNCTION: SHH 0x1054e870 ??1?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@UAE@XZ // FUNCTION: SHH360 0x82551170
 template TArray<ICharacterVariationManager::TXML::TCharacter::TLod>::~TArray();
-// FUNCTION: SHH 0x1054e970 ?OnHeapSwitch@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ
+// FUNCTION: SHH 0x1054e970 ?OnHeapSwitch@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ // FUNCTION: SHH360 0x825358f0
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TLod>::OnHeapSwitch();
-// FUNCTION: SHH 0x1054e9b0 ?OnHeapReset@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ
+// FUNCTION: SHH 0x1054e9b0 ?OnHeapReset@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ // FUNCTION: SHH360 0x82551210
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TLod>::OnHeapReset();
-// FUNCTION: SHH 0x1054ea80 ??_G?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1054eac0 ??$Destroy@PAUTLod@TCharacter@TXML@ICharacterVariationManager@@@opt@@YAXPAUTLod@TCharacter@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH 0x1054ea80 ??_G?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82552258
+// FUNCTION: SHH 0x1054eac0 ??$Destroy@PAUTLod@TCharacter@TXML@ICharacterVariationManager@@@opt@@YAXPAUTLod@TCharacter@TXML@ICharacterVariationManager@@0@Z // FUNCTION: SHH360 0x8254d570
 template void opt::Destroy<ICharacterVariationManager::TXML::TCharacter::TLod*>(ICharacterVariationManager::TXML::TCharacter::TLod*, ICharacterVariationManager::TXML::TCharacter::TLod*);
-// FUNCTION: SHH 0x1054ecc0 ??1?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAE@XZ
+// FUNCTION: SHH 0x1054ecc0 ??1?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAE@XZ // FUNCTION: SHH360 0x8254d1e0
 template TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff>::~TArray();
-// FUNCTION: SHH 0x1054edc0 ?OnHeapSwitch@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ
+// FUNCTION: SHH 0x1054edc0 ?OnHeapSwitch@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ // FUNCTION: SHH360 0x82535618
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff>::OnHeapSwitch();
-// FUNCTION: SHH 0x1054ee00 ?OnHeapReset@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ
+// FUNCTION: SHH 0x1054ee00 ?OnHeapReset@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ // FUNCTION: SHH360 0x8254d280
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff>::OnHeapReset();
-// FUNCTION: SHH 0x1054eed0 ??1?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAE@XZ
+// FUNCTION: SHH 0x1054eed0 ??1?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAE@XZ // FUNCTION: SHH360 0x8254d310
 template TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn>::~TArray();
-// FUNCTION: SHH 0x1054efd0 ?OnHeapSwitch@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ
+// FUNCTION: SHH 0x1054efd0 ?OnHeapSwitch@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ // FUNCTION: SHH360 0x82535690
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn>::OnHeapSwitch();
-// FUNCTION: SHH 0x1054f010 ?OnHeapReset@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ
+// FUNCTION: SHH 0x1054f010 ?OnHeapReset@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ // FUNCTION: SHH360 0x8254d3b0
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn>::OnHeapReset();
-// FUNCTION: SHH 0x1054f0e0 ??1?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAE@XZ
+// FUNCTION: SHH 0x1054f0e0 ??1?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAE@XZ // FUNCTION: SHH360 0x825587c0
 template TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>::~TArray();
-// FUNCTION: SHH 0x1054f1e0 ?OnHeapSwitch@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ
+// FUNCTION: SHH 0x1054f1e0 ?OnHeapSwitch@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ // FUNCTION: SHH360 0x82535708
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>::OnHeapSwitch();
-// FUNCTION: SHH 0x1054f220 ?OnHeapReset@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ
+// FUNCTION: SHH 0x1054f220 ?OnHeapReset@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ // FUNCTION: SHH360 0x82558860
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>::OnHeapReset();
-// FUNCTION: SHH 0x1054f2f0 ??_G?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1054f330 ??_E?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1054f370 ??_G?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1054f3b0 ??$Destroy@PAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@opt@@YAXPAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH 0x1054f2f0 ??_G?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8254d4d0
+// FUNCTION: SHH 0x1054f330 ??_E?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8254d520
+// FUNCTION: SHH 0x1054f370 ??_G?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825588f0
+// FUNCTION: SHH 0x1054f3b0 ??$Destroy@PAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@opt@@YAXPAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z // FUNCTION: SHH360 0x82549610
 template void opt::Destroy<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff*>(ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff*, ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff*);
-// FUNCTION: SHH 0x1054f410 ??$Destroy@PAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@opt@@YAXPAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH 0x1054f410 ??$Destroy@PAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@opt@@YAXPAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z // FUNCTION: SHH360 0x82549640
 template void opt::Destroy<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn*>(ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn*, ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn*);
-// FUNCTION: SHH 0x1054f470 ??$Destroy@PAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@opt@@YAXPAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH 0x1054f470 ??$Destroy@PAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@opt@@YAXPAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z // FUNCTION: SHH360 0x825581c0
 template void opt::Destroy<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff*>(ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff*, ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff*);
-// FUNCTION: SHH 0x1054f600 ??1?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAE@XZ
+// FUNCTION: SHH 0x1054f600 ??1?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAE@XZ // FUNCTION: SHH360 0x825574f0
 template TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>::~TArray();
-// FUNCTION: SHH 0x1054f700 ?OnHeapSwitch@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ
+// FUNCTION: SHH 0x1054f700 ?OnHeapSwitch@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ // FUNCTION: SHH360 0x82535780
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>::OnHeapSwitch();
-// FUNCTION: SHH 0x1054f740 ?OnHeapReset@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ
+// FUNCTION: SHH 0x1054f740 ?OnHeapReset@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEXXZ // FUNCTION: SHH360 0x82557590
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>::OnHeapReset();
-// FUNCTION: SHH 0x1054f810 ??_E?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1054f850 ??$Destroy@PAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@opt@@YAXPAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH 0x1054f810 ??_E?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82557840
+// FUNCTION: SHH 0x1054f850 ??$Destroy@PAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@opt@@YAXPAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z // FUNCTION: SHH360 0x825541a8
 template void opt::Destroy<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn*>(ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn*, ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn*);
-// FUNCTION: SHH 0x1054fdf0 ?GetTypeInfo@?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x1054fdf0 ?GetTypeInfo@?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82549b58
 template TTypeInfoPrim TProperty_GroupList<IModifyCharacter::TCharacterModification>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x1054fe20 ?IsTypeOf@?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x1054fe20 ?IsTypeOf@?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82549b90
 template bool TProperty_GroupList<IModifyCharacter::TCharacterModification>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x1054fea0 ?GetParentTypeInfo@?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x1054fea0 ?GetParentTypeInfo@?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82549b20
 template TTypeInfoPrim TProperty_GroupList<IModifyCharacter::TCharacterModification>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x1054fed0 ?GetTypeName@?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UAEPBDXZ
+// FUNCTION: SHH 0x1054fed0 ?GetTypeName@?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UAEPBDXZ // FUNCTION: SHH360 0x825499b0
 template char const* TProperty_GroupList<IModifyCharacter::TCharacterModification>::GetTypeName();
-// FUNCTION: SHH 0x1054fef0 ?NewProperty@?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x1054fef0 ?NewProperty@?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82549cc0
 template TProperty* TProperty_GroupList<IModifyCharacter::TCharacterModification>::NewProperty()const ;
-// FUNCTION: SHH 0x1054ffd0 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x1054ffd0 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x825499c0
 template void* TProperty_GroupList<IModifyCharacter::TCharacterModification>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x10550000 ?GetValue@?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UBEPAUTCharacterModification@IModifyCharacter@@QAXF@Z
+// FUNCTION: SHH 0x10550000 ?GetValue@?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UBEPAUTCharacterModification@IModifyCharacter@@QAXF@Z // FUNCTION: SHH360 0x825499d0
 template IModifyCharacter::TCharacterModification* TProperty_GroupList<IModifyCharacter::TCharacterModification>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x105500a0 ?SetValue@?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UAEXPAXABQAUTCharacterModification@IModifyCharacter@@F@Z
+// FUNCTION: SHH 0x105500a0 ?SetValue@?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UAEXPAXABQAUTCharacterModification@IModifyCharacter@@F@Z // FUNCTION: SHH360 0x82549c20
 template void TProperty_GroupList<IModifyCharacter::TCharacterModification>::SetValue(void*, IModifyCharacter::TCharacterModification* const&, short);
-// FUNCTION: SHH 0x105501c0 ?SerializeList@?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x105501c0 ?SerializeList@?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x8254de38
 template void TProperty_GroupList<IModifyCharacter::TCharacterModification>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x10550300 ?SerializeItem@?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10550300 ?SerializeItem@?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82549a68
 template void TProperty_GroupList<IModifyCharacter::TCharacterModification>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10550360 ?ConstrainItem@?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x10550360 ?ConstrainItem@?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x82549ad8
 template void TProperty_GroupList<IModifyCharacter::TCharacterModification>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x105503a0 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x105503a0 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x8254df40
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<IModifyCharacter::TCharacterModification>, IModifyCharacter::TCharacterModification, TProperty_GroupInterface, IModifyCharacter::TCharacterModification*>::NewProperty()const ;
-// FUNCTION: SHH 0x10550450 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x10550450 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@UAEHQAX0@Z // FUNCTION: SHH360 0x8254dfb8
 template int TPropertyTemplateBase<TProperty_GroupList<IModifyCharacter::TCharacterModification>, IModifyCharacter::TCharacterModification, TProperty_GroupInterface, IModifyCharacter::TCharacterModification*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x10550520 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x10550520 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@UAEXQAXF@Z // FUNCTION: SHH360 0x825476b0
 template void TPropertyTemplateBase<TProperty_GroupList<IModifyCharacter::TCharacterModification>, IModifyCharacter::TCharacterModification, TProperty_GroupInterface, IModifyCharacter::TCharacterModification*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x10550560 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@UBEHQAX@Z
+// FUNCTION: SHH 0x10550560 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@UBEHQAX@Z // FUNCTION: SHH360 0x825472f0
 template int TPropertyTemplateBase<TProperty_GroupList<IModifyCharacter::TCharacterModification>, IModifyCharacter::TCharacterModification, TProperty_GroupInterface, IModifyCharacter::TCharacterModification*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x105505a0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x105505a0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x82547320
 template void TPropertyTemplateBase<TProperty_GroupList<IModifyCharacter::TCharacterModification>, IModifyCharacter::TCharacterModification, TProperty_GroupInterface, IModifyCharacter::TCharacterModification*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x10550600 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10550600 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82547380
 template void TPropertyTemplateBase<TProperty_GroupList<IModifyCharacter::TCharacterModification>, IModifyCharacter::TCharacterModification, TProperty_GroupInterface, IModifyCharacter::TCharacterModification*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10550680 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x10550680 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@UAEXPAXF@Z // FUNCTION: SHH360 0x825473b8
 template void TPropertyTemplateBase<TProperty_GroupList<IModifyCharacter::TCharacterModification>, IModifyCharacter::TCharacterModification, TProperty_GroupInterface, IModifyCharacter::TCharacterModification*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10550730 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@MBEAAU?$TArray@UTCharacterModification@IModifyCharacter@@@@QAX@Z
+// FUNCTION: SHH 0x10550730 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@MBEAAU?$TArray@UTCharacterModification@IModifyCharacter@@@@QAX@Z // STUB: SHH360 0x82547458
 template TArray<IModifyCharacter::TCharacterModification>& TPropertyTemplateBase<TProperty_GroupList<IModifyCharacter::TCharacterModification>, IModifyCharacter::TCharacterModification, TProperty_GroupInterface, IModifyCharacter::TCharacterModification*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x10550790 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@MBEAAUTCharacterModification@IModifyCharacter@@QAXF@Z
+// FUNCTION: SHH 0x10550790 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@MBEAAUTCharacterModification@IModifyCharacter@@QAXF@Z // STUB: SHH360 0x825474d8
 template IModifyCharacter::TCharacterModification& TPropertyTemplateBase<TProperty_GroupList<IModifyCharacter::TCharacterModification>, IModifyCharacter::TCharacterModification, TProperty_GroupInterface, IModifyCharacter::TCharacterModification*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x10550850 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x10550850 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82547600
 template bool TPropertyTemplateBase<TProperty_GroupList<IModifyCharacter::TCharacterModification>, IModifyCharacter::TCharacterModification, TProperty_GroupInterface, IModifyCharacter::TCharacterModification*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x105508d0 ??_E?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10550fd0 ?SetLength@?$TArray@UTCharacterModification@IModifyCharacter@@@@QAEXHABUTCharacterModification@IModifyCharacter@@@Z
+// FUNCTION: SHH 0x105508d0 ??_E?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82549d30
+// FUNCTION: SHH 0x10550fd0 ?SetLength@?$TArray@UTCharacterModification@IModifyCharacter@@@@QAEXHABUTCharacterModification@IModifyCharacter@@@Z // FUNCTION: SHH360 0x82549df0
 template void TArray<IModifyCharacter::TCharacterModification>::SetLength(int, IModifyCharacter::TCharacterModification const&);
-// FUNCTION: SHH 0x10551110 ?Add@?$TArray@UTCharacterModification@IModifyCharacter@@@@QAEHABUTCharacterModification@IModifyCharacter@@@Z
+// FUNCTION: SHH 0x10551110 ?Add@?$TArray@UTCharacterModification@IModifyCharacter@@@@QAEHABUTCharacterModification@IModifyCharacter@@@Z // FUNCTION: SHH360 0x82549ed8
 template int TArray<IModifyCharacter::TCharacterModification>::Add(IModifyCharacter::TCharacterModification const&);
-// FUNCTION: SHH 0x10551350 ?Remove@?$TArray@UTCharacterModification@IModifyCharacter@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10551350 ?Remove@?$TArray@UTCharacterModification@IModifyCharacter@@@@QAE_NH@Z // FUNCTION: SHH360 0x82544a38
 template bool TArray<IModifyCharacter::TCharacterModification>::Remove(int);
-// FUNCTION: SHH 0x105513c0 ??0?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAE@XZ
+// FUNCTION: SHH 0x105513c0 ??0?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAE@XZ // FUNCTION: SHH360 0x825355c0
 template TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff>::TArray();
-// FUNCTION: SHH 0x10551440 ?SetLength@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXHABUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH 0x10551440 ?SetLength@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXHABUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@Z // FUNCTION: SHH360 0x825581f0
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff>::SetLength(int, ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff const&);
-// FUNCTION: SHH 0x10551590 ??0?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAE@XZ
+// FUNCTION: SHH 0x10551590 ??0?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAE@XZ // FUNCTION: SHH360 0x82535638
 template TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn>::TArray();
-// FUNCTION: SHH 0x10551610 ?SetLength@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXHABUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH 0x10551610 ?SetLength@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXHABUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@Z // FUNCTION: SHH360 0x825582b0
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn>::SetLength(int, ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn const&);
-// FUNCTION: SHH 0x10551760 ??0?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAE@XZ
+// FUNCTION: SHH 0x10551760 ??0?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAE@XZ // FUNCTION: SHH360 0x825356b0
 template TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>::TArray();
-// FUNCTION: SHH 0x105517e0 ?SetLength@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXHABUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH 0x105517e0 ?SetLength@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXHABUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@Z // FUNCTION: SHH360 0x8255cc90
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>::SetLength(int, ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff const&);
-// FUNCTION: SHH 0x10551930 ??0?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAE@XZ
+// FUNCTION: SHH 0x10551930 ??0?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAE@XZ // FUNCTION: SHH360 0x82535728
 template TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>::TArray();
-// FUNCTION: SHH 0x105519b0 ?SetLength@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXHABUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH 0x105519b0 ?SetLength@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXHABUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@Z // FUNCTION: SHH360 0x8255ba88
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>::SetLength(int, ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn const&);
-// FUNCTION: SHH 0x10551b00 ??0?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAE@XZ
+// FUNCTION: SHH 0x10551b00 ??0?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAE@XZ // FUNCTION: SHH360 0x825357a0
 template TArray<ICharacterVariationManager::TXML::TCharacter::TVariation>::TArray();
-// FUNCTION: SHH 0x10551b80 ?SetLength@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXHABUTVariation@TCharacter@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH 0x10551b80 ?SetLength@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXHABUTVariation@TCharacter@TXML@ICharacterVariationManager@@@Z // FUNCTION: SHH360 0x8255ddc8
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation>::SetLength(int, ICharacterVariationManager::TXML::TCharacter::TVariation const&);
-// FUNCTION: SHH 0x10551cd0 ??4?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10551cd0 ??4?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8254e1b8
 template TArray<ICharacterVariationManager::TXML::TBoneMap>& TArray<ICharacterVariationManager::TXML::TBoneMap>::operator=(TArray<ICharacterVariationManager::TXML::TBoneMap> const&);
-// FUNCTION: SHH 0x10551db0 ?SetLength@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAEXHABUTBoneMap@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH 0x10551db0 ?SetLength@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAEXHABUTBoneMap@TXML@ICharacterVariationManager@@@Z // FUNCTION: SHH360 0x825478b8
 template void TArray<ICharacterVariationManager::TXML::TBoneMap>::SetLength(int, ICharacterVariationManager::TXML::TBoneMap const&);
-// FUNCTION: SHH 0x10551f60 ??0?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAE@XZ
+// FUNCTION: SHH 0x10551f60 ??0?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAE@XZ // FUNCTION: SHH360 0x82535818
 template TArray<ICharacterVariationManager::TXML::TIKTuningParameters>::TArray();
-// FUNCTION: SHH 0x10551fe0 ?SetLength@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAEXHABUTIKTuningParameters@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH 0x10551fe0 ?SetLength@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAEXHABUTIKTuningParameters@TXML@ICharacterVariationManager@@@Z // FUNCTION: SHH360 0x82547978
 template void TArray<ICharacterVariationManager::TXML::TIKTuningParameters>::SetLength(int, ICharacterVariationManager::TXML::TIKTuningParameters const&);
-// FUNCTION: SHH 0x105520f0 ??0?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAE@XZ
+// FUNCTION: SHH 0x105520f0 ??0?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAE@XZ // FUNCTION: SHH360 0x82535898
 template TArray<ICharacterVariationManager::TXML::TCharacter::TLod>::TArray();
-// FUNCTION: SHH 0x10552170 ?Expand@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@AAEXH@Z
+// FUNCTION: SHH 0x10552170 ?Expand@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@AAEXH@Z // STUB: SHH360 0x82559220
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TLod>::Expand(int);
-// FUNCTION: SHH 0x10552210 ?MoveToNewBuffer@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@AAEXXZ
+// FUNCTION: SHH 0x10552210 ?MoveToNewBuffer@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@AAEXXZ // FUNCTION: SHH360 0x82558370
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TLod>::MoveToNewBuffer();
 // FUNCTION: SHH 0x10552290 ??4?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@QAEAAU0@ABU0@@Z
 template TArray<ICharacterVariationManager::TXML::TCharacter>& TArray<ICharacterVariationManager::TXML::TCharacter>::operator=(TArray<ICharacterVariationManager::TXML::TCharacter> const&);
-// FUNCTION: SHH 0x105523a0 ?SetLength@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@QAEXHABUTCharacter@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH 0x105523a0 ?SetLength@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@QAEXHABUTCharacter@TXML@ICharacterVariationManager@@@Z // FUNCTION: SHH360 0x8255eec0
 template void TArray<ICharacterVariationManager::TXML::TCharacter>::SetLength(int, ICharacterVariationManager::TXML::TCharacter const&);
-// FUNCTION: SHH 0x105524f0 ?SetAllocLength@?$TArray@UTDelayedScript@@@@QAEXH@Z
+// FUNCTION: SHH 0x105524f0 ?SetAllocLength@?$TArray@UTDelayedScript@@@@QAEXH@Z // FUNCTION: SHH360 0x82544aa0
 template void TArray<TDelayedScript>::SetAllocLength(int);
-// FUNCTION: SHH 0x105526d0 ?Allocate@?$TArray@UTDelayedScript@@@@CAPAUTDelayedScript@@H@Z
+// FUNCTION: SHH 0x105526d0 ?Allocate@?$TArray@UTDelayedScript@@@@CAPAUTDelayedScript@@H@Z // FUNCTION: SHH360 0x82535918
 template TDelayedScript* TArray<TDelayedScript>::Allocate(int);
-// FUNCTION: SHH 0x10552920 ?SetAllocLength@?$TArray@UTImmunityEntry@@@@QAEXH@Z
+// FUNCTION: SHH 0x10552920 ?SetAllocLength@?$TArray@UTImmunityEntry@@@@QAEXH@Z // FUNCTION: SHH360 0x82544bd8
 template void TArray<TImmunityEntry>::SetAllocLength(int);
-// FUNCTION: SHH 0x10552b50 ?Allocate@?$TArray@UTImmunityEntry@@@@CAPAUTImmunityEntry@@H@Z
+// FUNCTION: SHH 0x10552b50 ?Allocate@?$TArray@UTImmunityEntry@@@@CAPAUTImmunityEntry@@H@Z // FUNCTION: SHH360 0x825359d8
 template TImmunityEntry* TArray<TImmunityEntry>::Allocate(int);
-// FUNCTION: SHH 0x10554220 ??$rtti_cast@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@@@YAPAU?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10554220 ??$rtti_cast@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@@@YAPAU?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82547590
 template TProperty_GroupList<IModifyCharacter::TCharacterModification>* rtti_cast<TProperty_GroupList<IModifyCharacter::TCharacterModification> >(TRTTI*);
-// FUNCTION: SHH 0x105548f0 ?Erase@?$TArray@UTCharacterModification@IModifyCharacter@@@@QAEXPAUTCharacterModification@IModifyCharacter@@0@Z
+// FUNCTION: SHH 0x105548f0 ?Erase@?$TArray@UTCharacterModification@IModifyCharacter@@@@QAEXPAUTCharacterModification@IModifyCharacter@@0@Z // FUNCTION: SHH360 0x825424d0
 template void TArray<IModifyCharacter::TCharacterModification>::Erase(IModifyCharacter::TCharacterModification*, IModifyCharacter::TCharacterModification*);
-// FUNCTION: SHH 0x10554a00 ?Expand@?$TArray@UTCharacterModification@IModifyCharacter@@@@AAEXH@Z
+// FUNCTION: SHH 0x10554a00 ?Expand@?$TArray@UTCharacterModification@IModifyCharacter@@@@AAEXH@Z // STUB: SHH360 0x82547c70
 template void TArray<IModifyCharacter::TCharacterModification>::Expand(int);
-// FUNCTION: SHH 0x10554aa0 ?MoveToNewBuffer@?$TArray@UTCharacterModification@IModifyCharacter@@@@AAEXXZ
+// FUNCTION: SHH 0x10554aa0 ?MoveToNewBuffer@?$TArray@UTCharacterModification@IModifyCharacter@@@@AAEXXZ // FUNCTION: SHH360 0x82544f98
 template void TArray<IModifyCharacter::TCharacterModification>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10554b20 ??0?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10554b20 ??0?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x825599d8
 template TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff>::TArray(TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff> const&);
-// FUNCTION: SHH 0x10554bf0 ?Add@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEHABUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH 0x10554bf0 ?Add@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEHABUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@Z // FUNCTION: SHH360 0x82558400
 template int TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff>::Add(ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff const&);
-// FUNCTION: SHH 0x10554dc0 ?Erase@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXPAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH 0x10554dc0 ?Erase@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXPAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z // FUNCTION: SHH360 0x82555668
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff>::Erase(ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff*, ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff*);
-// FUNCTION: SHH 0x10554ea0 ?SetAllocLength@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXH@Z
+// FUNCTION: SHH 0x10554ea0 ?SetAllocLength@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXH@Z // FUNCTION: SHH360 0x82557cb0
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff>::SetAllocLength(int);
-// FUNCTION: SHH 0x10555010 ?Expand@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@AAEXH@Z
+// FUNCTION: SHH 0x10555010 ?Expand@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@AAEXH@Z // STUB: SHH360 0x82557da8
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff>::Expand(int);
-// FUNCTION: SHH 0x105550b0 ??0?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x105550b0 ??0?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82559a48
 template TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn>::TArray(TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn> const&);
-// FUNCTION: SHH 0x10555180 ?Add@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEHABUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH 0x10555180 ?Add@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEHABUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@Z // FUNCTION: SHH360 0x825584d0
 template int TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn>::Add(ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn const&);
-// FUNCTION: SHH 0x10555350 ?Erase@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXPAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH 0x10555350 ?Erase@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXPAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z // FUNCTION: SHH360 0x82555730
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn>::Erase(ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn*, ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn*);
-// FUNCTION: SHH 0x10555430 ?SetAllocLength@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXH@Z
+// FUNCTION: SHH 0x10555430 ?SetAllocLength@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXH@Z // FUNCTION: SHH360 0x82557e50
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn>::SetAllocLength(int);
-// FUNCTION: SHH 0x105555a0 ?Expand@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@AAEXH@Z
+// FUNCTION: SHH 0x105555a0 ?Expand@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@AAEXH@Z // STUB: SHH360 0x82557f48
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn>::Expand(int);
-// FUNCTION: SHH 0x10555640 ??0?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10555640 ??0?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8255d088
 template TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>::TArray(TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff> const&);
-// FUNCTION: SHH 0x10555710 ?Add@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEHABUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH 0x10555710 ?Add@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEHABUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@Z // FUNCTION: SHH360 0x8255c6d8
 template int TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>::Add(ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff const&);
-// FUNCTION: SHH 0x10555980 ?Erase@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXPAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH 0x10555980 ?Erase@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXPAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z // FUNCTION: SHH360 0x8255c9d8
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>::Erase(ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff*, ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff*);
-// FUNCTION: SHH 0x10555a80 ?SetAllocLength@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXH@Z
+// FUNCTION: SHH 0x10555a80 ?SetAllocLength@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXH@Z // FUNCTION: SHH360 0x8255caa8
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>::SetAllocLength(int);
-// FUNCTION: SHH 0x10555c40 ?Expand@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@AAEXH@Z
+// FUNCTION: SHH 0x10555c40 ?Expand@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@AAEXH@Z // STUB: SHH360 0x82535d28
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>::Expand(int);
-// FUNCTION: SHH 0x10555ce0 ??0?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10555ce0 ??0?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8255be80
 template TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>::TArray(TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn> const&);
-// FUNCTION: SHH 0x10555db0 ?Add@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEHABUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH 0x10555db0 ?Add@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEHABUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@Z // FUNCTION: SHH360 0x8255b230
 template int TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>::Add(ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn const&);
-// FUNCTION: SHH 0x10556020 ?Erase@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXPAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH 0x10556020 ?Erase@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXPAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z // FUNCTION: SHH360 0x8255b8a0
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>::Erase(ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn*, ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn*);
-// FUNCTION: SHH 0x10556120 ?SetAllocLength@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXH@Z
+// FUNCTION: SHH 0x10556120 ?SetAllocLength@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXH@Z // FUNCTION: SHH360 0x8255b970
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>::SetAllocLength(int);
-// FUNCTION: SHH 0x105562e0 ?Expand@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@AAEXH@Z
+// FUNCTION: SHH 0x105562e0 ?Expand@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@AAEXH@Z // STUB: SHH360 0x82535de0
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>::Expand(int);
-// FUNCTION: SHH 0x10556380 ??0?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10556380 ??0?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8255e310
 template TArray<ICharacterVariationManager::TXML::TCharacter::TVariation>::TArray(TArray<ICharacterVariationManager::TXML::TCharacter::TVariation> const&);
-// FUNCTION: SHH 0x10556450 ?Add@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEHABUTVariation@TCharacter@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH 0x10556450 ?Add@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEHABUTVariation@TCharacter@TXML@ICharacterVariationManager@@@Z // FUNCTION: SHH360 0x8255de88
 template int TArray<ICharacterVariationManager::TXML::TCharacter::TVariation>::Add(ICharacterVariationManager::TXML::TCharacter::TVariation const&);
-// FUNCTION: SHH 0x105566c0 ?Erase@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXPAUTVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH 0x105566c0 ?Erase@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXPAUTVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z // FUNCTION: SHH360 0x8255cbc0
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation>::Erase(ICharacterVariationManager::TXML::TCharacter::TVariation*, ICharacterVariationManager::TXML::TCharacter::TVariation*);
-// FUNCTION: SHH 0x105567c0 ?SetAllocLength@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXH@Z
+// FUNCTION: SHH 0x105567c0 ?SetAllocLength@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXH@Z // FUNCTION: SHH360 0x8255db78
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation>::SetAllocLength(int);
-// FUNCTION: SHH 0x10556980 ?Expand@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@AAEXH@Z
+// FUNCTION: SHH 0x10556980 ?Expand@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@AAEXH@Z // STUB: SHH360 0x8255dc90
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation>::Expand(int);
-// FUNCTION: SHH 0x10556a20 ??0?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10556a20 ??0?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8254e0d8
 template TArray<ICharacterVariationManager::TXML::TBoneMap>::TArray(TArray<ICharacterVariationManager::TXML::TBoneMap> const&);
-// FUNCTION: SHH 0x10556af0 ?Reset@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAEXXZ
+// FUNCTION: SHH 0x10556af0 ?Reset@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAEXXZ // FUNCTION: SHH360 0x82542c10
 template void TArray<ICharacterVariationManager::TXML::TBoneMap>::Reset();
-// FUNCTION: SHH 0x10556bd0 ?Add@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x10556bd0 ?Add@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x8254a5c8
 template void TArray<ICharacterVariationManager::TXML::TBoneMap>::Add(TArray<ICharacterVariationManager::TXML::TBoneMap> const&);
-// FUNCTION: SHH 0x10556c60 ?Add@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAEHABUTBoneMap@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH 0x10556c60 ?Add@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAEHABUTBoneMap@TXML@ICharacterVariationManager@@@Z // FUNCTION: SHH360 0x82547d18
 template int TArray<ICharacterVariationManager::TXML::TBoneMap>::Add(ICharacterVariationManager::TXML::TBoneMap const&);
-// FUNCTION: SHH 0x10556f40 ?Erase@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAEXPAUTBoneMap@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH 0x10556f40 ?Erase@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAEXPAUTBoneMap@TXML@ICharacterVariationManager@@0@Z // FUNCTION: SHH360 0x825425c8
 template void TArray<ICharacterVariationManager::TXML::TBoneMap>::Erase(ICharacterVariationManager::TXML::TBoneMap*, ICharacterVariationManager::TXML::TBoneMap*);
-// FUNCTION: SHH 0x10557060 ?SetAllocLength@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAEXH@Z
+// FUNCTION: SHH 0x10557060 ?SetAllocLength@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAEXH@Z // FUNCTION: SHH360 0x82545038
 template void TArray<ICharacterVariationManager::TXML::TBoneMap>::SetAllocLength(int);
-// FUNCTION: SHH 0x105571d0 ?Expand@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@AAEXH@Z
+// FUNCTION: SHH 0x105571d0 ?Expand@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@AAEXH@Z // STUB: SHH360 0x82545130
 template void TArray<ICharacterVariationManager::TXML::TBoneMap>::Expand(int);
-// FUNCTION: SHH 0x10557270 ??0?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10557270 ??0?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8254e148
 template TArray<ICharacterVariationManager::TXML::TIKTuningParameters>::TArray(TArray<ICharacterVariationManager::TXML::TIKTuningParameters> const&);
-// FUNCTION: SHH 0x10557340 ?Add@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAEHABUTIKTuningParameters@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH 0x10557340 ?Add@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAEHABUTIKTuningParameters@TXML@ICharacterVariationManager@@@Z // FUNCTION: SHH360 0x82547df8
 template int TArray<ICharacterVariationManager::TXML::TIKTuningParameters>::Add(ICharacterVariationManager::TXML::TIKTuningParameters const&);
-// FUNCTION: SHH 0x10557490 ?Erase@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAEXPAUTIKTuningParameters@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH 0x10557490 ?Erase@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAEXPAUTIKTuningParameters@TXML@ICharacterVariationManager@@0@Z // FUNCTION: SHH360 0x82539cc8
 template void TArray<ICharacterVariationManager::TXML::TIKTuningParameters>::Erase(ICharacterVariationManager::TXML::TIKTuningParameters*, ICharacterVariationManager::TXML::TIKTuningParameters*);
-// FUNCTION: SHH 0x10557590 ?SetAllocLength@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAEXH@Z
+// FUNCTION: SHH 0x10557590 ?SetAllocLength@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAEXH@Z // FUNCTION: SHH360 0x825451d8
 template void TArray<ICharacterVariationManager::TXML::TIKTuningParameters>::SetAllocLength(int);
-// FUNCTION: SHH 0x105577c0 ?Expand@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@AAEXH@Z
+// FUNCTION: SHH 0x105577c0 ?Expand@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@AAEXH@Z // STUB: SHH360 0x825452c8
 template void TArray<ICharacterVariationManager::TXML::TIKTuningParameters>::Expand(int);
-// FUNCTION: SHH 0x10557860 ??0?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10557860 ??0?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8255a938
 template TArray<ICharacterVariationManager::TXML::TCharacter::TLod>::TArray(TArray<ICharacterVariationManager::TXML::TCharacter::TLod> const&);
-// FUNCTION: SHH 0x10557930 ?SetAllocLength@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAEXH@Z
+// FUNCTION: SHH 0x10557930 ?SetAllocLength@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAEXH@Z // FUNCTION: SHH360 0x825585a0
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TLod>::SetAllocLength(int);
-// FUNCTION: SHH 0x10557aa0 ?Allocate@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@CAPAUTLod@TCharacter@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH 0x10557aa0 ?Allocate@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@CAPAUTLod@TCharacter@TXML@ICharacterVariationManager@@H@Z // FUNCTION: SHH360 0x82535eb8
 template ICharacterVariationManager::TXML::TCharacter::TLod* TArray<ICharacterVariationManager::TXML::TCharacter::TLod>::Allocate(int);
 // FUNCTION: SHH 0x10557be0 ?Reset@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@QAEXXZ
 template void TArray<ICharacterVariationManager::TXML::TCharacter>::Reset();
 // FUNCTION: SHH 0x10557ca0 ?Add@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@QAEXABU1@@Z
 template void TArray<ICharacterVariationManager::TXML::TCharacter>::Add(TArray<ICharacterVariationManager::TXML::TCharacter> const&);
-// FUNCTION: SHH 0x10557d40 ?Add@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@QAEHABUTCharacter@TXML@ICharacterVariationManager@@@Z
+// FUNCTION: SHH 0x10557d40 ?Add@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@QAEHABUTCharacter@TXML@ICharacterVariationManager@@@Z // FUNCTION: SHH360 0x8255ef80
 template int TArray<ICharacterVariationManager::TXML::TCharacter>::Add(ICharacterVariationManager::TXML::TCharacter const&);
-// FUNCTION: SHH 0x10557fb0 ?Erase@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@QAEXPAUTCharacter@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH 0x10557fb0 ?Erase@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@QAEXPAUTCharacter@TXML@ICharacterVariationManager@@0@Z // FUNCTION: SHH360 0x8255e770
 template void TArray<ICharacterVariationManager::TXML::TCharacter>::Erase(ICharacterVariationManager::TXML::TCharacter*, ICharacterVariationManager::TXML::TCharacter*);
-// FUNCTION: SHH 0x105580b0 ?SetAllocLength@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@QAEXH@Z
+// FUNCTION: SHH 0x105580b0 ?SetAllocLength@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@QAEXH@Z // FUNCTION: SHH360 0x8255ec70
 template void TArray<ICharacterVariationManager::TXML::TCharacter>::SetAllocLength(int);
-// FUNCTION: SHH 0x10558230 ?Expand@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@AAEXH@Z
+// FUNCTION: SHH 0x10558230 ?Expand@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@AAEXH@Z // STUB: SHH360 0x8255ed88
 template void TArray<ICharacterVariationManager::TXML::TCharacter>::Expand(int);
-// FUNCTION: SHH 0x105582d0 ?Erase@?$TArray@UTDelayedScript@@@@QAEXPAUTDelayedScript@@0@Z
+// FUNCTION: SHH 0x105582d0 ?Erase@?$TArray@UTDelayedScript@@@@QAEXPAUTDelayedScript@@0@Z // FUNCTION: SHH360 0x825426b0
 template void TArray<TDelayedScript>::Erase(TDelayedScript*, TDelayedScript*);
-// FUNCTION: SHH 0x10559270 ?SetAllocLength@?$TArray@UTCharacterModification@IModifyCharacter@@@@QAEXH@Z
+// FUNCTION: SHH 0x10559270 ?SetAllocLength@?$TArray@UTCharacterModification@IModifyCharacter@@@@QAEXH@Z // FUNCTION: SHH360 0x825454f0
 template void TArray<IModifyCharacter::TCharacterModification>::SetAllocLength(int);
-// FUNCTION: SHH 0x105593e0 ?Allocate@?$TArray@UTCharacterModification@IModifyCharacter@@@@CAPAUTCharacterModification@IModifyCharacter@@H@Z
+// FUNCTION: SHH 0x105593e0 ?Allocate@?$TArray@UTCharacterModification@IModifyCharacter@@@@CAPAUTCharacterModification@IModifyCharacter@@H@Z // FUNCTION: SHH360 0x82536130
 template IModifyCharacter::TCharacterModification* TArray<IModifyCharacter::TCharacterModification>::Allocate(int);
-// FUNCTION: SHH 0x105594f0 ??4?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x105594f0 ??4?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82559ab8
 template TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff>& TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff>::operator=(TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff> const&);
-// FUNCTION: SHH 0x105595d0 ?Add@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x105595d0 ?Add@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82559358
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff>::Add(TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff> const&);
-// FUNCTION: SHH 0x10559660 ?Allocate@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@CAPAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH 0x10559660 ?Allocate@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@CAPAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@H@Z // FUNCTION: SHH360 0x82536160
 template ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff* TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff>::Allocate(int);
-// FUNCTION: SHH 0x105596b0 ?MoveToNewBuffer@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@AAEXXZ
+// FUNCTION: SHH 0x105596b0 ?MoveToNewBuffer@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@AAEXXZ // FUNCTION: SHH360 0x82558020
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff>::MoveToNewBuffer();
-// FUNCTION: SHH 0x105597f0 ??4?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x105597f0 ??4?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82559b48
 template TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn>& TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn>::operator=(TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn> const&);
-// FUNCTION: SHH 0x105598d0 ?Add@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x105598d0 ?Add@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x825593c0
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn>::Add(TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn> const&);
-// FUNCTION: SHH 0x10559960 ?Allocate@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@CAPAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH 0x10559960 ?Allocate@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@CAPAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@H@Z // FUNCTION: SHH360 0x82536188
 template ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn* TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn>::Allocate(int);
-// FUNCTION: SHH 0x105599b0 ?MoveToNewBuffer@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@AAEXXZ
+// FUNCTION: SHH 0x105599b0 ?MoveToNewBuffer@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@AAEXXZ // FUNCTION: SHH360 0x825580b0
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10559af0 ??4?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10559af0 ??4?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8255c7a8
 template TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>& TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>::operator=(TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff> const&);
-// FUNCTION: SHH 0x10559be0 ?Add@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x10559be0 ?Add@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x8255cd50
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>::Add(TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff> const&);
-// FUNCTION: SHH 0x10559c80 ?Allocate@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@CAPAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH 0x10559c80 ?Allocate@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@CAPAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@H@Z // FUNCTION: SHH360 0x825361b0
 template ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff* TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>::Allocate(int);
-// FUNCTION: SHH 0x10559cd0 ?MoveToNewBuffer@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@AAEXXZ
+// FUNCTION: SHH 0x10559cd0 ?MoveToNewBuffer@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@AAEXXZ // FUNCTION: SHH360 0x8255c648
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10559e20 ??4?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10559e20 ??4?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8255b300
 template TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>& TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>::operator=(TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn> const&);
-// FUNCTION: SHH 0x10559f10 ?Add@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x10559f10 ?Add@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x8255bb48
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>::Add(TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn> const&);
-// FUNCTION: SHH 0x10559fb0 ?Allocate@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@CAPAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH 0x10559fb0 ?Allocate@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@CAPAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@H@Z // FUNCTION: SHH360 0x825361d8
 template ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn* TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>::Allocate(int);
-// FUNCTION: SHH 0x1055a000 ?MoveToNewBuffer@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@AAEXXZ
+// FUNCTION: SHH 0x1055a000 ?MoveToNewBuffer@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@AAEXXZ // FUNCTION: SHH360 0x8255b020
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>::MoveToNewBuffer();
-// FUNCTION: SHH 0x1055a150 ??4?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x1055a150 ??4?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8255e380
 template TArray<ICharacterVariationManager::TXML::TCharacter::TVariation>& TArray<ICharacterVariationManager::TXML::TCharacter::TVariation>::operator=(TArray<ICharacterVariationManager::TXML::TCharacter::TVariation> const&);
-// FUNCTION: SHH 0x1055a260 ?Add@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x1055a260 ?Add@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x8255e128
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation>::Add(TArray<ICharacterVariationManager::TXML::TCharacter::TVariation> const&);
-// FUNCTION: SHH 0x1055a300 ?Allocate@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@CAPAUTVariation@TCharacter@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH 0x1055a300 ?Allocate@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@CAPAUTVariation@TCharacter@TXML@ICharacterVariationManager@@H@Z // FUNCTION: SHH360 0x82536200
 template ICharacterVariationManager::TXML::TCharacter::TVariation* TArray<ICharacterVariationManager::TXML::TCharacter::TVariation>::Allocate(int);
-// FUNCTION: SHH 0x1055a350 ?MoveToNewBuffer@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@AAEXXZ
+// FUNCTION: SHH 0x1055a350 ?MoveToNewBuffer@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@AAEXXZ // FUNCTION: SHH360 0x8255dd38
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation>::MoveToNewBuffer();
-// FUNCTION: SHH 0x1055a4a0 ?Allocate@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@CAPAUTBoneMap@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH 0x1055a4a0 ?Allocate@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@CAPAUTBoneMap@TXML@ICharacterVariationManager@@H@Z // FUNCTION: SHH360 0x82536228
 template ICharacterVariationManager::TXML::TBoneMap* TArray<ICharacterVariationManager::TXML::TBoneMap>::Allocate(int);
-// FUNCTION: SHH 0x1055a4f0 ?MoveToNewBuffer@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@AAEXXZ
+// FUNCTION: SHH 0x1055a4f0 ?MoveToNewBuffer@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@AAEXXZ // FUNCTION: SHH360 0x82545610
 template void TArray<ICharacterVariationManager::TXML::TBoneMap>::MoveToNewBuffer();
-// FUNCTION: SHH 0x1055a570 ??$Add@PBUTBoneMap@TXML@ICharacterVariationManager@@@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAEXPBUTBoneMap@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH 0x1055a570 ??$Add@PBUTBoneMap@TXML@ICharacterVariationManager@@@?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@QAEXPBUTBoneMap@TXML@ICharacterVariationManager@@0@Z // FUNCTION: SHH360 0x82548020
 template void TArray<ICharacterVariationManager::TXML::TBoneMap>::Add<ICharacterVariationManager::TXML::TBoneMap const*>(ICharacterVariationManager::TXML::TBoneMap const*, ICharacterVariationManager::TXML::TBoneMap const*);
-// FUNCTION: SHH 0x1055a6d0 ??4?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x1055a6d0 ??4?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8254e248
 template TArray<ICharacterVariationManager::TXML::TIKTuningParameters>& TArray<ICharacterVariationManager::TXML::TIKTuningParameters>::operator=(TArray<ICharacterVariationManager::TXML::TIKTuningParameters> const&);
-// FUNCTION: SHH 0x1055a7b0 ?Add@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x1055a7b0 ?Add@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x8254a630
 template void TArray<ICharacterVariationManager::TXML::TIKTuningParameters>::Add(TArray<ICharacterVariationManager::TXML::TIKTuningParameters> const&);
-// FUNCTION: SHH 0x1055a840 ?Allocate@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@CAPAUTIKTuningParameters@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH 0x1055a840 ?Allocate@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@CAPAUTIKTuningParameters@TXML@ICharacterVariationManager@@H@Z // FUNCTION: SHH360 0x82536250
 template ICharacterVariationManager::TXML::TIKTuningParameters* TArray<ICharacterVariationManager::TXML::TIKTuningParameters>::Allocate(int);
-// FUNCTION: SHH 0x1055a890 ?MoveToNewBuffer@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@AAEXXZ
+// FUNCTION: SHH 0x1055a890 ?MoveToNewBuffer@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@AAEXXZ // FUNCTION: SHH360 0x825456a0
 template void TArray<ICharacterVariationManager::TXML::TIKTuningParameters>::MoveToNewBuffer();
-// FUNCTION: SHH 0x1055a970 ??4?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x1055a970 ??4?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8255a9a8
 template TArray<ICharacterVariationManager::TXML::TCharacter::TLod>& TArray<ICharacterVariationManager::TXML::TCharacter::TLod>::operator=(TArray<ICharacterVariationManager::TXML::TCharacter::TLod> const&);
-// FUNCTION: SHH 0x1055aa50 ?Add@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x1055aa50 ?Add@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82559f38
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TLod>::Add(TArray<ICharacterVariationManager::TXML::TCharacter::TLod> const&);
-// FUNCTION: SHH 0x1055aae0 ?Erase@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAEXPAUTLod@TCharacter@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH 0x1055aae0 ?Erase@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAEXPAUTLod@TCharacter@TXML@ICharacterVariationManager@@0@Z // FUNCTION: SHH360 0x825524b0
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TLod>::Erase(ICharacterVariationManager::TXML::TCharacter::TLod*, ICharacterVariationManager::TXML::TCharacter::TLod*);
-// FUNCTION: SHH 0x1055abe0 ?Allocate@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@CAPAUTCharacter@TXML@ICharacterVariationManager@@H@Z
+// FUNCTION: SHH 0x1055abe0 ?Allocate@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@CAPAUTCharacter@TXML@ICharacterVariationManager@@H@Z // FUNCTION: SHH360 0x82536278
 template ICharacterVariationManager::TXML::TCharacter* TArray<ICharacterVariationManager::TXML::TCharacter>::Allocate(int);
-// FUNCTION: SHH 0x1055ac30 ?MoveToNewBuffer@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@AAEXXZ
+// FUNCTION: SHH 0x1055ac30 ?MoveToNewBuffer@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@AAEXXZ // FUNCTION: SHH360 0x8255ee30
 template void TArray<ICharacterVariationManager::TXML::TCharacter>::MoveToNewBuffer();
 // FUNCTION: SHH 0x1055acb0 ??$Add@PBUTCharacter@TXML@ICharacterVariationManager@@@?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@QAEXPBUTCharacter@TXML@ICharacterVariationManager@@0@Z
 template void TArray<ICharacterVariationManager::TXML::TCharacter>::Add<ICharacterVariationManager::TXML::TCharacter const*>(ICharacterVariationManager::TXML::TCharacter const*, ICharacterVariationManager::TXML::TCharacter const*);
-// FUNCTION: SHH 0x1055b620 ?Reset@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXXZ
+// FUNCTION: SHH 0x1055b620 ?Reset@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXXZ // FUNCTION: SHH360 0x8254a698
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff>::Reset();
-// FUNCTION: SHH 0x1055b6e0 ??$Add@PBUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXPBUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH 0x1055b6e0 ??$Add@PBUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXPBUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z // FUNCTION: SHH360 0x82558698
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff>::Add<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff const*>(ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff const*, ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff const*);
-// FUNCTION: SHH 0x1055b7f0 ?Reset@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXXZ
+// FUNCTION: SHH 0x1055b7f0 ?Reset@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXXZ // FUNCTION: SHH360 0x8254a728
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn>::Reset();
-// FUNCTION: SHH 0x1055b8b0 ??$Add@PBUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXPBUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH 0x1055b8b0 ??$Add@PBUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXPBUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z // FUNCTION: SHH360 0x825586d8
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn>::Add<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn const*>(ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn const*, ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn const*);
-// FUNCTION: SHH 0x1055b9c0 ?Reset@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXXZ
+// FUNCTION: SHH 0x1055b9c0 ?Reset@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXXZ // FUNCTION: SHH360 0x82558718
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>::Reset();
-// FUNCTION: SHH 0x1055ba80 ??$Add@PBUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXPBUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH 0x1055ba80 ??$Add@PBUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXPBUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z // FUNCTION: SHH360 0x8255c838
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>::Add<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff const*>(ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff const*, ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff const*);
-// FUNCTION: SHH 0x1055bba0 ?Reset@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXXZ
+// FUNCTION: SHH 0x1055bba0 ?Reset@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXXZ // FUNCTION: SHH360 0x82555b08
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>::Reset();
-// FUNCTION: SHH 0x1055bc60 ??$Add@PBUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXPBUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH 0x1055bc60 ??$Add@PBUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXPBUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z // FUNCTION: SHH360 0x8255b390
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>::Add<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn const*>(ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn const*, ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn const*);
-// FUNCTION: SHH 0x1055bd80 ?Reset@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXXZ
+// FUNCTION: SHH 0x1055bd80 ?Reset@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXXZ // FUNCTION: SHH360 0x82559fa0
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation>::Reset();
-// FUNCTION: SHH 0x1055be40 ??$Add@PBUTVariation@TCharacter@TXML@ICharacterVariationManager@@@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXPBUTVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH 0x1055be40 ??$Add@PBUTVariation@TCharacter@TXML@ICharacterVariationManager@@@?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@QAEXPBUTVariation@TCharacter@TXML@ICharacterVariationManager@@0@Z // FUNCTION: SHH360 0x8255df58
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TVariation>::Add<ICharacterVariationManager::TXML::TCharacter::TVariation const*>(ICharacterVariationManager::TXML::TCharacter::TVariation const*, ICharacterVariationManager::TXML::TCharacter::TVariation const*);
-// FUNCTION: SHH 0x1055c070 ?Reset@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAEXXZ
+// FUNCTION: SHH 0x1055c070 ?Reset@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAEXXZ // FUNCTION: SHH360 0x8253a400
 template void TArray<ICharacterVariationManager::TXML::TIKTuningParameters>::Reset();
-// FUNCTION: SHH 0x1055c140 ??$Add@PBUTIKTuningParameters@TXML@ICharacterVariationManager@@@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAEXPBUTIKTuningParameters@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH 0x1055c140 ??$Add@PBUTIKTuningParameters@TXML@ICharacterVariationManager@@@?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@QAEXPBUTIKTuningParameters@TXML@ICharacterVariationManager@@0@Z // FUNCTION: SHH360 0x82548060
 template void TArray<ICharacterVariationManager::TXML::TIKTuningParameters>::Add<ICharacterVariationManager::TXML::TIKTuningParameters const*>(ICharacterVariationManager::TXML::TIKTuningParameters const*, ICharacterVariationManager::TXML::TIKTuningParameters const*);
-// FUNCTION: SHH 0x1055c180 ?Reset@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAEXXZ
+// FUNCTION: SHH 0x1055c180 ?Reset@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAEXXZ // FUNCTION: SHH360 0x8254e320
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TLod>::Reset();
-// FUNCTION: SHH 0x1055c240 ??$Add@PBUTLod@TCharacter@TXML@ICharacterVariationManager@@@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAEXPBUTLod@TCharacter@TXML@ICharacterVariationManager@@0@Z
+// FUNCTION: SHH 0x1055c240 ??$Add@PBUTLod@TCharacter@TXML@ICharacterVariationManager@@@?$TArray@UTLod@TCharacter@TXML@ICharacterVariationManager@@@@QAEXPBUTLod@TCharacter@TXML@ICharacterVariationManager@@0@Z // FUNCTION: SHH360 0x82559bd8
 template void TArray<ICharacterVariationManager::TXML::TCharacter::TLod>::Add<ICharacterVariationManager::TXML::TCharacter::TLod const*>(ICharacterVariationManager::TXML::TCharacter::TLod const*, ICharacterVariationManager::TXML::TCharacter::TLod const*);
-// FUNCTION: SHH 0x1055cce0 ?CreateInstance@?$TScriptDefTemplate@UIModifyCharacter@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x1055cce0 ?CreateInstance@?$TScriptDefTemplate@UIModifyCharacter@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82532b40
 template IInstance* TScriptDefTemplate<IModifyCharacter>::CreateInstance();
-// FUNCTION: SHH 0x1055ce60 ?GetTypeInfo@?$TScriptDefTemplate@UIModifyCharacter@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x1055ce60 ?GetTypeInfo@?$TScriptDefTemplate@UIModifyCharacter@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82538e50
 template TTypeInfoPrim TScriptDefTemplate<IModifyCharacter>::GetTypeInfo();
-// FUNCTION: SHH 0x1055ce90 ?CreateDefaultInstance@?$TScriptDefTemplate@UIModifyCharacter@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x1055ce90 ?CreateDefaultInstance@?$TScriptDefTemplate@UIModifyCharacter@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82546538
 template IInstance* TScriptDefTemplate<IModifyCharacter>::CreateDefaultInstance();
-// FUNCTION: SHH 0x1055d080 ?CreateInstance@?$TScriptDefTemplate@UICharacterVariationManager@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x1055d080 ?CreateInstance@?$TScriptDefTemplate@UICharacterVariationManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82532c70
 template IInstance* TScriptDefTemplate<ICharacterVariationManager>::CreateInstance();
-// FUNCTION: SHH 0x1055d200 ?GetTypeInfo@?$TScriptDefTemplate@UICharacterVariationManager@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x1055d200 ?GetTypeInfo@?$TScriptDefTemplate@UICharacterVariationManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82538e88
 template TTypeInfoPrim TScriptDefTemplate<ICharacterVariationManager>::GetTypeInfo();
-// FUNCTION: SHH 0x1055d230 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharacterVariationManager@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x1055d230 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharacterVariationManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8255b780
 template IInstance* TScriptDefTemplate<ICharacterVariationManager>::CreateDefaultInstance();
 
-// FUNCTION: SHH 0x1053a660 ??_EICharacter@@UAEPAXI@Z
-// FUNCTION: SHH 0x1053fc20 ??0?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@QAE@XZ
+// FUNCTION: SHH 0x1053a660 ??_EICharacter@@UAEPAXI@Z // FUNCTION: SHH360 0x82552df0
+// FUNCTION: SHH 0x1053fc20 ??0?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@QAE@XZ // FUNCTION: SHH360 0x825338c0
 template TArray<ICharacter::TObjectTriggerSeqBind>::TArray();
-// FUNCTION: SHH 0x1053fca0 ??1?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@UAE@XZ
+// FUNCTION: SHH 0x1053fca0 ??1?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@UAE@XZ // FUNCTION: SHH360 0x82540a58
 template TArray<ICharacter::TObjectTriggerSeqBind>::~TArray();
-// FUNCTION: SHH 0x1053fdb0 ?OnHeapSwitch@?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@UAEXXZ
+// FUNCTION: SHH 0x1053fdb0 ?OnHeapSwitch@?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@UAEXXZ // FUNCTION: SHH360 0x82533918
 template void TArray<ICharacter::TObjectTriggerSeqBind>::OnHeapSwitch();
-// FUNCTION: SHH 0x1053fdf0 ?OnHeapReset@?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@UAEXXZ
+// FUNCTION: SHH 0x1053fdf0 ?OnHeapReset@?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@UAEXXZ // FUNCTION: SHH360 0x82540ad0
 template void TArray<ICharacter::TObjectTriggerSeqBind>::OnHeapReset();
-// FUNCTION: SHH 0x1053fed0 ?Add@?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@QAEHABUTObjectTriggerSeqBind@ICharacter@@@Z
+// FUNCTION: SHH 0x1053fed0 ?Add@?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@QAEHABUTObjectTriggerSeqBind@ICharacter@@@Z // FUNCTION: SHH360 0x82549318
 template int TArray<ICharacter::TObjectTriggerSeqBind>::Add(ICharacter::TObjectTriggerSeqBind const&);
-// FUNCTION: SHH 0x10540070 ??0?$TArray@UTFadeSequence@ICharacter@@@@QAE@XZ
+// FUNCTION: SHH 0x10540070 ??0?$TArray@UTFadeSequence@ICharacter@@@@QAE@XZ // FUNCTION: SHH360 0x82533940
 template TArray<ICharacter::TFadeSequence>::TArray();
-// FUNCTION: SHH 0x105400f0 ??1?$TArray@UTFadeSequence@ICharacter@@@@UAE@XZ
+// FUNCTION: SHH 0x105400f0 ??1?$TArray@UTFadeSequence@ICharacter@@@@UAE@XZ // FUNCTION: SHH360 0x82540b38
 template TArray<ICharacter::TFadeSequence>::~TArray();
-// FUNCTION: SHH 0x10540200 ?Clear@?$TArray@UTFadeSequence@ICharacter@@@@QAEXXZ
+// FUNCTION: SHH 0x10540200 ?Clear@?$TArray@UTFadeSequence@ICharacter@@@@QAEXXZ // FUNCTION: SHH360 0x82540bb0
 template void TArray<ICharacter::TFadeSequence>::Clear();
-// FUNCTION: SHH 0x105402a0 ?OnHeapSwitch@?$TArray@UTFadeSequence@ICharacter@@@@UAEXXZ
+// FUNCTION: SHH 0x105402a0 ?OnHeapSwitch@?$TArray@UTFadeSequence@ICharacter@@@@UAEXXZ // FUNCTION: SHH360 0x82533998
 template void TArray<ICharacter::TFadeSequence>::OnHeapSwitch();
-// FUNCTION: SHH 0x105402e0 ?OnHeapReset@?$TArray@UTFadeSequence@ICharacter@@@@UAEXXZ
+// FUNCTION: SHH 0x105402e0 ?OnHeapReset@?$TArray@UTFadeSequence@ICharacter@@@@UAEXXZ // FUNCTION: SHH360 0x82540bf8
 template void TArray<ICharacter::TFadeSequence>::OnHeapReset();
-// FUNCTION: SHH 0x10545530 ??_G?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10545570 ??_G?$TArray@UTFadeSequence@ICharacter@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10547dc0 ?At@?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@QAEAAUTObjectTriggerSeqBind@ICharacter@@H@Z
-// FUNCTION: SHH 0x10547eb0 ?Expand@?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@AAEXH@Z
+// FUNCTION: SHH 0x10545530 ??_G?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825411c8
+// FUNCTION: SHH 0x10545570 ??_G?$TArray@UTFadeSequence@ICharacter@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82541218
+// FUNCTION: SHH 0x10547dc0 ?At@?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@QAEAAUTObjectTriggerSeqBind@ICharacter@@H@Z // FUNCTION: SHH360 0x82534848
+// FUNCTION: SHH 0x10547eb0 ?Expand@?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@AAEXH@Z // STUB: SHH360 0x825470e8
 template void TArray<ICharacter::TObjectTriggerSeqBind>::Expand(int);
-// FUNCTION: SHH 0x10547f50 ?MoveToNewBuffer@?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@AAEXXZ
+// FUNCTION: SHH 0x10547f50 ?MoveToNewBuffer@?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@AAEXXZ // FUNCTION: SHH360 0x82544658
 template void TArray<ICharacter::TObjectTriggerSeqBind>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10548040 ?At@?$TArray@UTFadeSequence@ICharacter@@@@QAEAAUTFadeSequence@ICharacter@@H@Z
-// FUNCTION: SHH 0x10552ba0 ?SetAllocLength@?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@QAEXH@Z
+// FUNCTION: SHH 0x10548040 ?At@?$TArray@UTFadeSequence@ICharacter@@@@QAEAAUTFadeSequence@ICharacter@@H@Z // FUNCTION: SHH360 0x82534900
+// FUNCTION: SHH 0x10552ba0 ?SetAllocLength@?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@QAEXH@Z // FUNCTION: SHH360 0x82544d48
 template void TArray<ICharacter::TObjectTriggerSeqBind>::SetAllocLength(int);
-// FUNCTION: SHH 0x10552e00 ?Allocate@?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@CAPAUTObjectTriggerSeqBind@ICharacter@@H@Z // VC8 rejects the protected nested return type in an explicit instantiation.
-// FUNCTION: SHH 0x10558560 ?Erase@?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@QAEXPAUTObjectTriggerSeqBind@ICharacter@@0@Z
+// FUNCTION: SHH 0x10552e00 ?Allocate@?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@CAPAUTObjectTriggerSeqBind@ICharacter@@H@Z // VC8 rejects the protected nested return type in an explicit instantiation. // FUNCTION: SHH360 0x82535a08
+// FUNCTION: SHH 0x10558560 ?Erase@?$TArray@UTObjectTriggerSeqBind@ICharacter@@@@QAEXPAUTObjectTriggerSeqBind@ICharacter@@0@Z // FUNCTION: SHH360 0x82539eb8
 template void TArray<ICharacter::TObjectTriggerSeqBind>::Erase(ICharacter::TObjectTriggerSeqBind*, ICharacter::TObjectTriggerSeqBind*);
-// FUNCTION: SHH 0x1055d420 ?CreateInstance@?$TScriptDefTemplate@UICharacter@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x1055d420 ?CreateInstance@?$TScriptDefTemplate@UICharacter@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82532d90
 template IInstance* TScriptDefTemplate<ICharacter>::CreateInstance();
-// FUNCTION: SHH 0x1055d5d0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharacter@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x1055d5d0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharacter@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x825540b0
 template IInstance* TScriptDefTemplate<ICharacter>::CreateDefaultInstance();
 
 
 
 
-// FUNCTION: SHH 0x10539df0 ??0TLod@TCharacter@TXML@ICharacterVariationManager@@QAE@XZ
-// FUNCTION: SHH 0x10539e60 ??1TLod@TCharacter@TXML@ICharacterVariationManager@@QAE@XZ
-// FUNCTION: SHH 0x1053a6a0 ??1TDialogueData@@QAE@XZ
-// FUNCTION: SHH 0x1053a720 ??1TCharacterHeadTracker@@QAE@XZ
-// FUNCTION: SHH 0x1053a7d0 ??1TWounds@IWoundManager@@QAE@XZ
-// FUNCTION: SHH 0x1053a830 ??1TAnimPreview@@QAE@XZ
-// FUNCTION: SHH 0x1053d110 ?InsertAtIndex@?$TArray@UTVector@@@@QAEXHABUTVector@@@Z
+// FUNCTION: SHH 0x10539df0 ??0TLod@TCharacter@TXML@ICharacterVariationManager@@QAE@XZ // FUNCTION: SHH360 0x82545ed8
+// FUNCTION: SHH 0x10539e60 ??1TLod@TCharacter@TXML@ICharacterVariationManager@@QAE@XZ // FUNCTION: SHH360 0x82545f48
+// FUNCTION: SHH 0x1053a6a0 ??1TDialogueData@@QAE@XZ // FUNCTION: SHH360 0x82530578
+// FUNCTION: SHH 0x1053a720 ??1TCharacterHeadTracker@@QAE@XZ // FUNCTION: SHH360 0x82545f80
+// FUNCTION: SHH 0x1053a7d0 ??1TWounds@IWoundManager@@QAE@XZ // FUNCTION: SHH360 0x8254e6d0
+// FUNCTION: SHH 0x1053a830 ??1TAnimPreview@@QAE@XZ // FUNCTION: SHH360 0x82545fa8
+// FUNCTION: SHH 0x1053d110 ?InsertAtIndex@?$TArray@UTVector@@@@QAEXHABUTVector@@@Z // FUNCTION: SHH360 0x82549058
 template void TArray<TVector>::InsertAtIndex(int, const TVector&);
 // FUNCTION: SHH 0x1054e0f0 ??1TCharacterModification@IModifyCharacter@@QAE@XZ
-// FUNCTION: SHH 0x1054e150 ??0TCharacter@TXML@ICharacterVariationManager@@QAE@XZ
-// FUNCTION: SHH 0x1054e770 ??1TCharacter@TXML@ICharacterVariationManager@@QAE@XZ
-// FUNCTION: SHH 0x1054eb70 ??1TBoneMap@TXML@ICharacterVariationManager@@QAE@XZ
-// FUNCTION: SHH 0x1054ebe0 ??0TVariation@TCharacter@TXML@ICharacterVariationManager@@QAE@XZ
-// FUNCTION: SHH 0x1054f4f0 ??1TVariation@TCharacter@TXML@ICharacterVariationManager@@QAE@XZ
-// FUNCTION: SHH 0x1054f8d0 ??1TRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAE@XZ
-// FUNCTION: SHH 0x1054f8f0 ??1TRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAE@XZ
-// FUNCTION: SHH 0x1054f910 ??0TIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAE@XZ
-// FUNCTION: SHH 0x1054f9f0 ??1TIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAE@XZ
-// FUNCTION: SHH 0x1054fb00 ??0TIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAE@XZ
-// FUNCTION: SHH 0x1054fbe0 ??1TIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAE@XZ
+// FUNCTION: SHH 0x1054e150 ??0TCharacter@TXML@ICharacterVariationManager@@QAE@XZ // FUNCTION: SHH360 0x8255a718
+// FUNCTION: SHH 0x1054e770 ??1TCharacter@TXML@ICharacterVariationManager@@QAE@XZ // FUNCTION: SHH360 0x8255a838
+// FUNCTION: SHH 0x1054eb70 ??1TBoneMap@TXML@ICharacterVariationManager@@QAE@XZ // FUNCTION: SHH360 0x82535440
+// FUNCTION: SHH 0x1054ebe0 ??0TVariation@TCharacter@TXML@ICharacterVariationManager@@QAE@XZ // FUNCTION: SHH360 0x82558d00
+// FUNCTION: SHH 0x1054f4f0 ??1TVariation@TCharacter@TXML@ICharacterVariationManager@@QAE@XZ // FUNCTION: SHH360 0x82558e68
+// FUNCTION: SHH 0x1054f8d0 ??1TRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAE@XZ // FUNCTION: SHH360 0x825449a0
+// FUNCTION: SHH 0x1054f8f0 ??1TRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAE@XZ // FUNCTION: SHH360 0x82544a00
+// FUNCTION: SHH 0x1054f910 ??0TIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAE@XZ // FUNCTION: SHH360 0x82558ed0
+// FUNCTION: SHH 0x1054f9f0 ??1TIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAE@XZ // FUNCTION: SHH360 0x82557890
+// FUNCTION: SHH 0x1054fb00 ??0TIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAE@XZ // FUNCTION: SHH360 0x82559038
+// FUNCTION: SHH 0x1054fbe0 ??1TIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAE@XZ // FUNCTION: SHH360 0x8254ddd0
 // FUNCTION: SHH 0x1054fcf0 ??4TCharacterLoadInfo@@QAEAAU0@ABU0@@Z // Needs a cache loading caller that emits the implicit record assignment.
 // FUNCTION: SHH 0x1054fd60 ??4TCharacterBoneInfo@@QAEAAU0@ABU0@@Z // Needs a cache loading caller that emits the implicit record assignment.
-// FUNCTION: SHH 0x10550910 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10554290 ??0TIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAE@ABU01234@@Z
-// FUNCTION: SHH 0x105543d0 ??0TIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAE@ABU01234@@Z
-// FUNCTION: SHH 0x10554510 ??0TVariation@TCharacter@TXML@ICharacterVariationManager@@QAE@ABU0123@@Z
-// FUNCTION: SHH 0x10554650 ??_GTBoneMap@TXML@ICharacterVariationManager@@QAEPAXI@Z
-// FUNCTION: SHH 0x105546e0 ??0TCharacter@TXML@ICharacterVariationManager@@QAE@ABU012@@Z
-// FUNCTION: SHH 0x10558eb0 ??4TIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAEAAU01234@ABU01234@@Z
-// FUNCTION: SHH 0x10558f90 ??4TIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAEAAU01234@ABU01234@@Z
-// FUNCTION: SHH 0x10559070 ??4TVariation@TCharacter@TXML@ICharacterVariationManager@@QAEAAU0123@ABU0123@@Z
-// FUNCTION: SHH 0x10559150 ??4TBoneMap@TXML@ICharacterVariationManager@@QAEAAU012@ABU012@@Z
-// FUNCTION: SHH 0x105591a0 ??4TCharacter@TXML@ICharacterVariationManager@@QAEAAU012@ABU012@@Z
-// FUNCTION: SHH 0x1055d030 ??_E?$TScriptDefTemplate@UIModifyCharacter@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1055d3d0 ??_E?$TScriptDefTemplate@UICharacterVariationManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1055d770 ??_G?$TScriptDefTemplate@UICharacter@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10550910 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCharacterModification@IModifyCharacter@@@@UTCharacterModification@IModifyCharacter@@UTProperty_GroupInterface@@PAU23@@@UAEPAXI@Z // FUNCTION: SHH360 0x82547718
+// FUNCTION: SHH 0x10554290 ??0TIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAE@ABU01234@@Z // FUNCTION: SHH360 0x8255bf90
+// FUNCTION: SHH 0x105543d0 ??0TIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAE@ABU01234@@Z // FUNCTION: SHH360 0x82559dc8
+// FUNCTION: SHH 0x10554510 ??0TVariation@TCharacter@TXML@ICharacterVariationManager@@QAE@ABU0123@@Z // FUNCTION: SHH360 0x8255d198
+// FUNCTION: SHH 0x10554650 ??_GTBoneMap@TXML@ICharacterVariationManager@@QAEPAXI@Z // FUNCTION: SHH360 0x82535b88
+// FUNCTION: SHH 0x105546e0 ??0TCharacter@TXML@ICharacterVariationManager@@QAE@ABU012@@Z // FUNCTION: SHH360 0x8255e4b0
+// FUNCTION: SHH 0x10558eb0 ??4TIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAEAAU01234@ABU01234@@Z // FUNCTION: SHH360 0x8255c8b8
+// FUNCTION: SHH 0x10558f90 ??4TIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@QAEAAU01234@ABU01234@@Z // FUNCTION: SHH360 0x8255b638
+// FUNCTION: SHH 0x10559070 ??4TVariation@TCharacter@TXML@ICharacterVariationManager@@QAEAAU0123@ABU0123@@Z // FUNCTION: SHH360 0x8255c948
+// FUNCTION: SHH 0x10559150 ??4TBoneMap@TXML@ICharacterVariationManager@@QAEAAU012@ABU012@@Z // FUNCTION: SHH360 0x82535fb0
+// FUNCTION: SHH 0x105591a0 ??4TCharacter@TXML@ICharacterVariationManager@@QAEAAU012@ABU012@@Z // FUNCTION: SHH360 0x8255e628
+// FUNCTION: SHH 0x1055d030 ??_E?$TScriptDefTemplate@UIModifyCharacter@@@@UAEPAXI@Z // STUB: SHH360 0x82532e68
+// FUNCTION: SHH 0x1055d3d0 ??_E?$TScriptDefTemplate@UICharacterVariationManager@@@@UAEPAXI@Z // STUB: SHH360 0x82532eb8
+// FUNCTION: SHH 0x1055d770 ??_G?$TScriptDefTemplate@UICharacter@@@@UAEPAXI@Z // STUB: SHH360 0x82532f08
 
-// FUNCTION: SHH 0x105406b0 ?Remove@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@QAE_NH@Z
+// FUNCTION: SHH 0x105406b0 ?Remove@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@QAE_NH@Z // FUNCTION: SHH360 0x82549438
 template bool TArray<TCharScript_Navigation::TRule_WallSplat>::Remove(int);
-// FUNCTION: SHH 0x105449f0 ??$ClearAndDelete@U?$TArray@PAUTCharEventManager@@@@@@YAXAAU?$TArray@PAUTCharEventManager@@@@@Z
+// FUNCTION: SHH 0x105449f0 ??$ClearAndDelete@U?$TArray@PAUTCharEventManager@@@@@@YAXAAU?$TArray@PAUTCharEventManager@@@@@Z // FUNCTION: SHH360 0x82543f68
 template void ClearAndDelete<TArray<TCharEventManager*> >(TArray<TCharEventManager*>&);
-// FUNCTION: SHH 0x10548400 ?At@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@QAEAAUTRule_WallSplat@TCharScript_Navigation@@H@Z
+// FUNCTION: SHH 0x10548400 ?At@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@QAEAAUTRule_WallSplat@TCharScript_Navigation@@H@Z // FUNCTION: SHH360 0x82534b68
 template TCharScript_Navigation::TRule_WallSplat& TArray<TCharScript_Navigation::TRule_WallSplat>::At(int);
-// FUNCTION: SHH 0x105484f0 ?Erase@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@QAEXPAUTRule_WallSplat@TCharScript_Navigation@@0@Z
+// FUNCTION: SHH 0x105484f0 ?Erase@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@QAEXPAUTRule_WallSplat@TCharScript_Navigation@@0@Z // FUNCTION: SHH360 0x82547190
 template void TArray<TCharScript_Navigation::TRule_WallSplat>::Erase(TCharScript_Navigation::TRule_WallSplat*, TCharScript_Navigation::TRule_WallSplat*);
-// FUNCTION: SHH 0x105485d0 ??$Destroy@PAUTRule_WallSplat@TCharScript_Navigation@@@opt@@YAXPAUTRule_WallSplat@TCharScript_Navigation@@0@Z
+// FUNCTION: SHH 0x105485d0 ??$Destroy@PAUTRule_WallSplat@TCharScript_Navigation@@@opt@@YAXPAUTRule_WallSplat@TCharScript_Navigation@@0@Z // FUNCTION: SHH360 0x82544720
 template void opt::Destroy<TCharScript_Navigation::TRule_WallSplat*>(TCharScript_Navigation::TRule_WallSplat*, TCharScript_Navigation::TRule_WallSplat*);
-// FUNCTION: SHH 0x10548730 ?At@?$TArray@UTRule_CarryRule@TCharScript_Navigation@@@@QAEAAUTRule_CarryRule@TCharScript_Navigation@@H@Z
+// FUNCTION: SHH 0x10548730 ?At@?$TArray@UTRule_CarryRule@TCharScript_Navigation@@@@QAEAAUTRule_CarryRule@TCharScript_Navigation@@H@Z // FUNCTION: SHH360 0x82534c78
 template TCharScript_Navigation::TRule_CarryRule& TArray<TCharScript_Navigation::TRule_CarryRule>::At(int);
 
 inline TGCharConditionChecker::~TGCharConditionChecker()
 {
 }
-// FUNCTION: SHH 0x1053ac40 ??_GTGReactionConditionChecker@@UAEPAXI@Z
-// FUNCTION: SHH 0x1053b3d0 ??1TGCharConditionChecker@@UAE@XZ
-// FUNCTION: SHH 0x1053b400 ??_GTGCharConditionChecker@@UAEPAXI@Z
+// FUNCTION: SHH 0x1053ac40 ??_GTGReactionConditionChecker@@UAEPAXI@Z // FUNCTION: SHH360 0x8252fe50
+// FUNCTION: SHH 0x1053b3d0 ??1TGCharConditionChecker@@UAE@XZ // FUNCTION: SHH360 0x82531968
+// FUNCTION: SHH 0x1053b400 ??_GTGCharConditionChecker@@UAEPAXI@Z // FUNCTION: SHH360 0x825387b0
 
 
 void ICharacter::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x1051a710
@@ -8992,167 +8992,167 @@ int ICharacter::SlayEd_Tick(float fElapsed) // FUNCTION: SHH 0x1051b1e0
 	return 0;
 }
 
-// FUNCTION: SHH 0x10548220 ?At@?$TArray@UTRegisterCapsule@@@@QBEABUTRegisterCapsule@@H@Z
+// FUNCTION: SHH 0x10548220 ?At@?$TArray@UTRegisterCapsule@@@@QBEABUTRegisterCapsule@@H@Z // FUNCTION: SHH360 0x82534a38
 template TRegisterCapsule const& TArray<TRegisterCapsule>::At(int)const ;
-// FUNCTION: SHH 0x10558770 ??$Serialize@UTXML@ICharacterVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTXML@ICharacterVariationManager@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x10558770 ??$Serialize@UTXML@ICharacterVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTXML@ICharacterVariationManager@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8255f428
 template void TXMLPropertyTextStreamWriter::Serialize<ICharacterVariationManager::TXML>(TXMLPropertyFormatter&, char const*, ICharacterVariationManager::TXML&, TArchive&);
-// FUNCTION: SHH 0x1055afa0 ??$Serialize@UTCharacterLoadInfo@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTCharacterLoadInfo@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x1055afa0 ??$Serialize@UTCharacterLoadInfo@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTCharacterLoadInfo@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82545720
 template void TXMLPropertyTextStreamWriter::Serialize<TCharacterLoadInfo>(TXMLPropertyFormatter&, char const*, TCharacterLoadInfo&, TArchive&);
-// FUNCTION: SHH 0x1055b2e0 ??$Serialize@UTCharacterBoneInfo@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTCharacterBoneInfo@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x1055b2e0 ??$Serialize@UTCharacterBoneInfo@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTCharacterBoneInfo@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82545808
 template void TXMLPropertyTextStreamWriter::Serialize<TCharacterBoneInfo>(TXMLPropertyFormatter&, char const*, TCharacterBoneInfo&, TArchive&);
 
-// FUNCTION: SHH 0x1054df80 ??4TRule_WallSplat@TCharScript_Navigation@@QAEAAU01@ABU01@@Z
-// FUNCTION: SHH 0x10557af0 ??$UninitializedCopy@PAUTLod@TCharacter@TXML@ICharacterVariationManager@@PAU1234@@opt@@YAXPAUTLod@TCharacter@TXML@ICharacterVariationManager@@00@Z
-// FUNCTION: SHH 0x105583c0 ??$Move@PAUTDelayedScript@@PAU1@@opt@@YAXPAUTDelayedScript@@00@Z
-// FUNCTION: SHH 0x10559430 ??$UninitializedCopy@PAUTCharacterModification@IModifyCharacter@@PAU12@@opt@@YAXPAUTCharacterModification@IModifyCharacter@@00@Z
-// FUNCTION: SHH 0x10559730 ??$UninitializedCopy@PAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAU12345@@opt@@YAXPAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@00@Z
-// FUNCTION: SHH 0x10559a30 ??$UninitializedCopy@PAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAU12345@@opt@@YAXPAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@00@Z
-// FUNCTION: SHH 0x10559d50 ??$UninitializedCopy@PAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAU12345@@opt@@YAXPAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@00@Z
-// FUNCTION: SHH 0x1055a080 ??$UninitializedCopy@PAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAU12345@@opt@@YAXPAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@00@Z
-// FUNCTION: SHH 0x1055a3d0 ??$UninitializedCopy@PAUTVariation@TCharacter@TXML@ICharacterVariationManager@@PAU1234@@opt@@YAXPAUTVariation@TCharacter@TXML@ICharacterVariationManager@@00@Z
-// FUNCTION: SHH 0x1055a5b0 ??$UninitializedCopy@PAUTBoneMap@TXML@ICharacterVariationManager@@PAU123@@opt@@YAXPAUTBoneMap@TXML@ICharacterVariationManager@@00@Z
-// FUNCTION: SHH 0x1055acf0 ??$UninitializedCopy@PAUTCharacter@TXML@ICharacterVariationManager@@PAU123@@opt@@YAXPAUTCharacter@TXML@ICharacterVariationManager@@00@Z
-// FUNCTION: SHH 0x1055b720 ??$MoveOpt@PAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAU12345@@detail@opt@@YAXPAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x1055b8f0 ??$MoveOpt@PAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAU12345@@detail@opt@@YAXPAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x1055bac0 ??$MoveOpt@PAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAU12345@@detail@opt@@YAXPAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x1055bca0 ??$MoveOpt@PAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAU12345@@detail@opt@@YAXPAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x1055be80 ??$MoveOpt@PAUTVariation@TCharacter@TXML@ICharacterVariationManager@@PAU1234@@detail@opt@@YAXPAUTVariation@TCharacter@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x1055bf60 ??$MoveOpt@PAUTBoneMap@TXML@ICharacterVariationManager@@PAU123@@detail@opt@@YAXPAUTBoneMap@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x1055c280 ??$MoveOpt@PAUTLod@TCharacter@TXML@ICharacterVariationManager@@PAU1234@@detail@opt@@YAXPAUTLod@TCharacter@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x1055c3a0 ??$MoveOpt@PAUTCharacter@TXML@ICharacterVariationManager@@PAU123@@detail@opt@@YAXPAUTCharacter@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x1055c480 ??$MoveOpt@PAUTCharacterModification@IModifyCharacter@@PAU12@@detail@opt@@YAXPAUTCharacterModification@IModifyCharacter@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x1054df80 ??4TRule_WallSplat@TCharScript_Navigation@@QAEAAU01@ABU01@@Z // FUNCTION: SHH360 0x82535340
+// FUNCTION: SHH 0x10557af0 ??$UninitializedCopy@PAUTLod@TCharacter@TXML@ICharacterVariationManager@@PAU1234@@opt@@YAXPAUTLod@TCharacter@TXML@ICharacterVariationManager@@00@Z // FUNCTION: SHH360 0x82557ff0
+// FUNCTION: SHH 0x105583c0 ??$Move@PAUTDelayedScript@@PAU1@@opt@@YAXPAUTDelayedScript@@00@Z // FUNCTION: SHH360 0x82542780
+// FUNCTION: SHH 0x10559430 ??$UninitializedCopy@PAUTCharacterModification@IModifyCharacter@@PAU12@@opt@@YAXPAUTCharacterModification@IModifyCharacter@@00@Z // FUNCTION: SHH360 0x82542850
+// FUNCTION: SHH 0x10559730 ??$UninitializedCopy@PAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAU12345@@opt@@YAXPAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@00@Z // FUNCTION: SHH360 0x82557988
+// FUNCTION: SHH 0x10559a30 ??$UninitializedCopy@PAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAU12345@@opt@@YAXPAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@00@Z // FUNCTION: SHH360 0x825579e8
+// FUNCTION: SHH 0x10559d50 ??$UninitializedCopy@PAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAU12345@@opt@@YAXPAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@00@Z // FUNCTION: SHH360 0x8255c5c8
+// FUNCTION: SHH 0x1055a080 ??$UninitializedCopy@PAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAU12345@@opt@@YAXPAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@00@Z // FUNCTION: SHH360 0x8255af70
+// FUNCTION: SHH 0x1055a3d0 ??$UninitializedCopy@PAUTVariation@TCharacter@TXML@ICharacterVariationManager@@PAU1234@@opt@@YAXPAUTVariation@TCharacter@TXML@ICharacterVariationManager@@00@Z // FUNCTION: SHH360 0x8255da18
+// FUNCTION: SHH 0x1055a5b0 ??$UninitializedCopy@PAUTBoneMap@TXML@ICharacterVariationManager@@PAU123@@opt@@YAXPAUTBoneMap@TXML@ICharacterVariationManager@@00@Z // FUNCTION: SHH360 0x82542880
+// FUNCTION: SHH 0x1055acf0 ??$UninitializedCopy@PAUTCharacter@TXML@ICharacterVariationManager@@PAU123@@opt@@YAXPAUTCharacter@TXML@ICharacterVariationManager@@00@Z // FUNCTION: SHH360 0x8255ebf0
+// FUNCTION: SHH 0x1055b720 ??$MoveOpt@PAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAU12345@@detail@opt@@YAXPAUTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x825558b8
+// FUNCTION: SHH 0x1055b8f0 ??$MoveOpt@PAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAU12345@@detail@opt@@YAXPAUTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82555a40
+// FUNCTION: SHH 0x1055bac0 ??$MoveOpt@PAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAU12345@@detail@opt@@YAXPAUTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8255c278
+// FUNCTION: SHH 0x1055bca0 ??$MoveOpt@PAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@PAU12345@@detail@opt@@YAXPAUTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8255aa88
+// FUNCTION: SHH 0x1055be80 ??$MoveOpt@PAUTVariation@TCharacter@TXML@ICharacterVariationManager@@PAU1234@@detail@opt@@YAXPAUTVariation@TCharacter@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8255d4b0
+// FUNCTION: SHH 0x1055bf60 ??$MoveOpt@PAUTBoneMap@TXML@ICharacterVariationManager@@PAU123@@detail@opt@@YAXPAUTBoneMap@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8253a360
+// FUNCTION: SHH 0x1055c280 ??$MoveOpt@PAUTLod@TCharacter@TXML@ICharacterVariationManager@@PAU1234@@detail@opt@@YAXPAUTLod@TCharacter@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82557b30
+// FUNCTION: SHH 0x1055c3a0 ??$MoveOpt@PAUTCharacter@TXML@ICharacterVariationManager@@PAU123@@detail@opt@@YAXPAUTCharacter@TXML@ICharacterVariationManager@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8255e8d8
+// FUNCTION: SHH 0x1055c480 ??$MoveOpt@PAUTCharacterModification@IModifyCharacter@@PAU12@@detail@opt@@YAXPAUTCharacterModification@IModifyCharacter@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8253a5e8
 
-// FUNCTION: SHH 0x1053c350 ?OnMapUnload@?$TDataCache@UTCharacterLoadInfo@@@@QAEXXZ
+// FUNCTION: SHH 0x1053c350 ?OnMapUnload@?$TDataCache@UTCharacterLoadInfo@@@@QAEXXZ // FUNCTION: SHH360 0x8254cd50
 template void TDataCache<TCharacterLoadInfo>::OnMapUnload();
-// FUNCTION: SHH 0x1053c4d0 ?OnMapUnload@?$TDataCache@UTCharacterBoneInfo@@@@QAEXXZ
+// FUNCTION: SHH 0x1053c4d0 ?OnMapUnload@?$TDataCache@UTCharacterBoneInfo@@@@QAEXXZ // FUNCTION: SHH360 0x8254cf08
 template void TDataCache<TCharacterBoneInfo>::OnMapUnload();
-// FUNCTION: SHH 0x1053c650 ?OnMapUnload@?$THashString@PBUTCharacterLoadInfo@@$0CF@@@QAEXXZ
+// FUNCTION: SHH 0x1053c650 ?OnMapUnload@?$THashString@PBUTCharacterLoadInfo@@$0CF@@@QAEXXZ // FUNCTION: SHH360 0x82538fe8
 template void THashString<TCharacterLoadInfo const*, 37>::OnMapUnload();
-// FUNCTION: SHH 0x1053c7a0 ?Find@?$THashString@PBUTCharacterLoadInfo@@$0CF@@@QBE_NAAPBUTCharacterLoadInfo@@PBD@Z
+// FUNCTION: SHH 0x1053c7a0 ?Find@?$THashString@PBUTCharacterLoadInfo@@$0CF@@@QBE_NAAPBUTCharacterLoadInfo@@PBD@Z // FUNCTION: SHH360 0x825390a8
 template bool THashString<TCharacterLoadInfo const*, 37>::Find(TCharacterLoadInfo const*&, const char*) const;
-// FUNCTION: SHH 0x1053c860 ?Insert@?$THashString@PBUTCharacterLoadInfo@@$0CF@@@QAEXPBDPBUTCharacterLoadInfo@@@Z
+// FUNCTION: SHH 0x1053c860 ?Insert@?$THashString@PBUTCharacterLoadInfo@@$0CF@@@QAEXPBDPBUTCharacterLoadInfo@@@Z // FUNCTION: SHH360 0x82539140
 template void THashString<TCharacterLoadInfo const*, 37>::Insert(const char*, TCharacterLoadInfo const*);
-// FUNCTION: SHH 0x1053ca20 ?OnMapUnload@?$THashString@PBUTCharacterBoneInfo@@$0CF@@@QAEXXZ
+// FUNCTION: SHH 0x1053ca20 ?OnMapUnload@?$THashString@PBUTCharacterBoneInfo@@$0CF@@@QAEXXZ // FUNCTION: SHH360 0x82539350
 template void THashString<TCharacterBoneInfo const*, 37>::OnMapUnload();
-// FUNCTION: SHH 0x1053cb70 ?Find@?$THashString@PBUTCharacterBoneInfo@@$0CF@@@QBE_NAAPBUTCharacterBoneInfo@@PBD@Z
+// FUNCTION: SHH 0x1053cb70 ?Find@?$THashString@PBUTCharacterBoneInfo@@$0CF@@@QBE_NAAPBUTCharacterBoneInfo@@PBD@Z // FUNCTION: SHH360 0x82539410
 template bool THashString<TCharacterBoneInfo const*, 37>::Find(TCharacterBoneInfo const*&, const char*) const;
-// FUNCTION: SHH 0x1053cc30 ?Insert@?$THashString@PBUTCharacterBoneInfo@@$0CF@@@QAEXPBDPBUTCharacterBoneInfo@@@Z
+// FUNCTION: SHH 0x1053cc30 ?Insert@?$THashString@PBUTCharacterBoneInfo@@$0CF@@@QAEXPBDPBUTCharacterBoneInfo@@@Z // FUNCTION: SHH360 0x825394a8
 template void THashString<TCharacterBoneInfo const*, 37>::Insert(const char*, TCharacterBoneInfo const*);
-// FUNCTION: SHH 0x1053cf90 ?Allocate@?$THashAllocator@PBUTCharacterLoadInfo@@@@QAEPAU?$THashNode@PBUTCharacterLoadInfo@@@@XZ
+// FUNCTION: SHH 0x1053cf90 ?Allocate@?$THashAllocator@PBUTCharacterLoadInfo@@@@QAEPAU?$THashNode@PBUTCharacterLoadInfo@@@@XZ // STUB: SHH360 0x82533220
 template THashNode<TCharacterLoadInfo const*>* THashAllocator<TCharacterLoadInfo const*>::Allocate();
-// FUNCTION: SHH 0x1053d050 ?Allocate@?$THashAllocator@PBUTCharacterBoneInfo@@@@QAEPAU?$THashNode@PBUTCharacterBoneInfo@@@@XZ
+// FUNCTION: SHH 0x1053d050 ?Allocate@?$THashAllocator@PBUTCharacterBoneInfo@@@@QAEPAU?$THashNode@PBUTCharacterBoneInfo@@@@XZ // STUB: SHH360 0x825332f8
 template THashNode<TCharacterBoneInfo const*>* THashAllocator<TCharacterBoneInfo const*>::Allocate();
-// FUNCTION: SHH 0x10541b80 ??$XML_ElementList@UTCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x10541b80 ??$XML_ElementList@UTCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCharacter@TXML@ICharacterVariationManager@@@@H@Z // STUB: SHH360 0x8255f2f0
 template void TXMLPropertyFormatter::XML_ElementList(const char*, TArray<ICharacterVariationManager::TXML::TCharacter>&, int);
-// FUNCTION: SHH 0x10541d80 ??$XML_ElementList@UTBoneMap@TXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x10541d80 ??$XML_ElementList@UTBoneMap@TXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTBoneMap@TXML@ICharacterVariationManager@@@@H@Z // STUB: SHH360 0x82557620
 template void TXMLPropertyFormatter::XML_ElementList(const char*, TArray<ICharacterVariationManager::TXML::TBoneMap>&, int);
-// FUNCTION: SHH 0x10541f80 ??$XML_Element@UTIKTuningParameters@TXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAUTIKTuningParameters@TXML@ICharacterVariationManager@@00@Z
+// FUNCTION: SHH 0x10541f80 ??$XML_Element@UTIKTuningParameters@TXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAUTIKTuningParameters@TXML@ICharacterVariationManager@@00@Z // STUB: SHH360 0x825576c0
 template void TXMLPropertyFormatter::XML_Element(const char*, ICharacterVariationManager::TXML::TIKTuningParameters&, const char*, const char*);
-// FUNCTION: SHH 0x105420c0 ??$XML_Element@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAUTVariation@TCharacter@TXML@ICharacterVariationManager@@00@Z
+// FUNCTION: SHH 0x105420c0 ??$XML_Element@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAUTVariation@TCharacter@TXML@ICharacterVariationManager@@00@Z // STUB: SHH360 0x8255da98
 template void TXMLPropertyFormatter::XML_Element(const char*, ICharacterVariationManager::TXML::TCharacter::TVariation&, const char*, const char*);
-// FUNCTION: SHH 0x10542200 ??$XML_ElementList@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x10542200 ??$XML_ElementList@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z // STUB: SHH360 0x8255e410
 template void TXMLPropertyFormatter::XML_ElementList(const char*, TArray<ICharacterVariationManager::TXML::TCharacter::TVariation>&, int);
-// FUNCTION: SHH 0x10542400 ??$XML_ElementList@UTIKTuningParameters@TXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x10542400 ??$XML_ElementList@UTIKTuningParameters@TXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTIKTuningParameters@TXML@ICharacterVariationManager@@@@H@Z // STUB: SHH360 0x825577a0
 template void TXMLPropertyFormatter::XML_ElementList(const char*, TArray<ICharacterVariationManager::TXML::TIKTuningParameters>&, int);
-// FUNCTION: SHH 0x10542600 ??$XML_ElementList@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x10542600 ??$XML_ElementList@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTRandomPickPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z // STUB: SHH360 0x82559c58
 template void TXMLPropertyFormatter::XML_ElementList(const char*, TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOff>&, int);
-// FUNCTION: SHH 0x10542800 ??$XML_ElementList@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x10542800 ??$XML_ElementList@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTRandomPickPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z // STUB: SHH360 0x82559cf8
 template void TXMLPropertyFormatter::XML_ElementList(const char*, TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TRandomPickPartOn>&, int);
-// FUNCTION: SHH 0x10542a00 ??$XML_ElementList@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x10542a00 ??$XML_ElementList@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTIfPartOff@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z // STUB: SHH360 0x8255d0f8
 template void TXMLPropertyFormatter::XML_ElementList(const char*, TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOff>&, int);
-// FUNCTION: SHH 0x10542c00 ??$XML_ElementList@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z
+// FUNCTION: SHH 0x10542c00 ??$XML_ElementList@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTIfPartOn@TVariation@TCharacter@TXML@ICharacterVariationManager@@@@H@Z // STUB: SHH360 0x8255bef0
 template void TXMLPropertyFormatter::XML_ElementList(const char*, TArray<ICharacterVariationManager::TXML::TCharacter::TVariation::TIfPartOn>&, int);
-// FUNCTION: SHH 0x10548c80 ??$Prop_AddGrpList__@UTCharacterModification@IModifyCharacter@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTCharacterModification@IModifyCharacter@@@@FG0H@Z
-// FUNCTION: SHH 0x1055c580 ??0?$TDataCache@UTCharacterLoadInfo@@@@QAE@XZ
-// FUNCTION: SHH 0x1055c930 ??0?$TDataCache@UTCharacterBoneInfo@@@@QAE@XZ
-// FUNCTION: SHH 0x1053d280 ??$XML_ChildValue@UTString@@@TXMLPropertyFormatter@@QAEXPBDAAUTString@@@Z
+// FUNCTION: SHH 0x10548c80 ??$Prop_AddGrpList__@UTCharacterModification@IModifyCharacter@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTCharacterModification@IModifyCharacter@@@@FG0H@Z // STUB: SHH360 0x8254d5a0
+// FUNCTION: SHH 0x1055c580 ??0?$TDataCache@UTCharacterLoadInfo@@@@QAE@XZ // FUNCTION: SHH360 0x82542ca0
+// FUNCTION: SHH 0x1055c930 ??0?$TDataCache@UTCharacterBoneInfo@@@@QAE@XZ // FUNCTION: SHH360 0x82542d10
+// FUNCTION: SHH 0x1053d280 ??$XML_ChildValue@UTString@@@TXMLPropertyFormatter@@QAEXPBDAAUTString@@@Z // STUB: SHH360 0x82546630
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_ChildValue<TString>(char const*, TString&);
-// FUNCTION: SHH 0x10541990 ??$XML_SerializeBinary@UTXML@ICharacterVariationManager@@@TXMLDataLoader@@SA_NAAUTXML@ICharacterVariationManager@@ABUTFileName@@@Z
+// FUNCTION: SHH 0x10541990 ??$XML_SerializeBinary@UTXML@ICharacterVariationManager@@@TXMLDataLoader@@SA_NAAUTXML@ICharacterVariationManager@@ABUTFileName@@@Z // STUB: SHH360 0x8255fa60
 template bool TXMLDataLoader::XML_SerializeBinary<ICharacterVariationManager::TXML>(ICharacterVariationManager::TXML&, TFileName const&);
-// FUNCTION: SHH 0x10545b00 ??$XML_ChildValue@UTString@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTString@@@Z
+// FUNCTION: SHH 0x10545b00 ??$XML_ChildValue@UTString@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTString@@@Z // FUNCTION: SHH360 0x82544150
 template void TXMLPropertyTextStreamWriter::XML_ChildValue<TString>(TXMLPropertyFormatter&, char const*, TString&);
-// FUNCTION: SHH 0x10548fb0 ??$Res_DeserializeBinary@UTXML@ICharacterVariationManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z
+// FUNCTION: SHH 0x10548fb0 ??$Res_DeserializeBinary@UTXML@ICharacterVariationManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x8255fb58
 template void* TXMLDataLoader::Res_DeserializeBinary<ICharacterVariationManager::TXML>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10549510 ??$Res_DeserializeText@UTXML@ICharacterVariationManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z
+// FUNCTION: SHH 0x10549510 ??$Res_DeserializeText@UTXML@ICharacterVariationManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x8255ff30
 template void* TXMLDataLoader::Res_DeserializeText<ICharacterVariationManager::TXML>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10549a40 ??$XML_SerializeBinary@UTXML@ICharacterVariationManager@@@TXMLPropertyArchiveHandler@@QAE_NAAUTXML@ICharacterVariationManager@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x10549a40 ??$XML_SerializeBinary@UTXML@ICharacterVariationManager@@@TXMLPropertyArchiveHandler@@QAE_NAAUTXML@ICharacterVariationManager@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8255f738
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<ICharacterVariationManager::TXML>(ICharacterVariationManager::TXML&, TArchive&);
-// FUNCTION: SHH 0x1054a560 ??$XML_Element@UTIKTuningParameters@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTIKTuningParameters@TXML@ICharacterVariationManager@@11@Z
+// FUNCTION: SHH 0x1054a560 ??$XML_Element@UTIKTuningParameters@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTIKTuningParameters@TXML@ICharacterVariationManager@@11@Z // FUNCTION: SHH360 0x82554798
 template void TXMLPropertyTextStreamWriter::XML_Element<ICharacterVariationManager::TXML::TIKTuningParameters>(TXMLPropertyFormatter&, char const*, ICharacterVariationManager::TXML::TIKTuningParameters&, char const*, char const*);
-// FUNCTION: SHH 0x1054a800 ??$XML_Element@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTVariation@TCharacter@TXML@ICharacterVariationManager@@11@Z
+// FUNCTION: SHH 0x1054a800 ??$XML_Element@UTVariation@TCharacter@TXML@ICharacterVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTVariation@TCharacter@TXML@ICharacterVariationManager@@11@Z // FUNCTION: SHH360 0x8255d5a0
 template void TXMLPropertyTextStreamWriter::XML_Element<ICharacterVariationManager::TXML::TCharacter::TVariation>(TXMLPropertyFormatter&, char const*, ICharacterVariationManager::TXML::TCharacter::TVariation&, char const*, char const*);
-// FUNCTION: SHH 0x1054c680 ??$Res_DeserializeBinary@UTCharacterLoadInfo@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z
+// FUNCTION: SHH 0x1054c680 ??$Res_DeserializeBinary@UTCharacterLoadInfo@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x8254d7b0
 template void* TXMLDataLoader::Res_DeserializeBinary<TCharacterLoadInfo>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x1054cb90 ??$Res_DeserializeText@UTCharacterLoadInfo@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z
+// FUNCTION: SHH 0x1054cb90 ??$Res_DeserializeText@UTCharacterLoadInfo@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x825496d8
 template void* TXMLDataLoader::Res_DeserializeText<TCharacterLoadInfo>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x1054d0c0 ??$Res_DeserializeBinary@UTCharacterBoneInfo@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z
+// FUNCTION: SHH 0x1054d0c0 ??$Res_DeserializeBinary@UTCharacterBoneInfo@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x8254dac0
 template void* TXMLDataLoader::Res_DeserializeBinary<TCharacterBoneInfo>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x1054d5d0 ??$Res_DeserializeText@UTCharacterBoneInfo@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z
+// FUNCTION: SHH 0x1054d5d0 ??$Res_DeserializeText@UTCharacterBoneInfo@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x825497f8
 template void* TXMLDataLoader::Res_DeserializeText<TCharacterBoneInfo>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10553090 ??$XML_DeserializeBinary@UTXML@ICharacterVariationManager@@@TXMLPropertyArchiveHandler@@QAE_NAAUTXML@ICharacterVariationManager@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x10553090 ??$XML_DeserializeBinary@UTXML@ICharacterVariationManager@@@TXMLPropertyArchiveHandler@@QAE_NAAUTXML@ICharacterVariationManager@@AAUTArchive@@@Z // STUB: SHH360 0x8255f818
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<ICharacterVariationManager::TXML>(ICharacterVariationManager::TXML&, TArchive&);
-// FUNCTION: SHH 0x105532e0 ??$XML_DeserializeText@UTXML@ICharacterVariationManager@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTXML@ICharacterVariationManager@@AAUTArchive@@HPAUTSaxParserInterface@@@Z
+// FUNCTION: SHH 0x105532e0 ??$XML_DeserializeText@UTXML@ICharacterVariationManager@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTXML@ICharacterVariationManager@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x8255fe68
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<ICharacterVariationManager::TXML>(char const*, ICharacterVariationManager::TXML&, TArchive&, int, TSaxParserInterface*);
-// FUNCTION: SHH 0x10553410 ??$Serialize@UTXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@AAEXPBDAAUTXML@ICharacterVariationManager@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x10553410 ??$Serialize@UTXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@AAEXPBDAAUTXML@ICharacterVariationManager@@AAUTArchive@@@Z // STUB: SHH360 0x8255f570
 template void TXMLPropertyFormatter::Serialize<ICharacterVariationManager::TXML>(char const*, ICharacterVariationManager::TXML&, TArchive&);
-// FUNCTION: SHH 0x10553520 ??$XML_DeserializeBinary@UTCharacterLoadInfo@@@TXMLPropertyArchiveHandler@@QAE_NAAUTCharacterLoadInfo@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x10553520 ??$XML_DeserializeBinary@UTCharacterLoadInfo@@@TXMLPropertyArchiveHandler@@QAE_NAAUTCharacterLoadInfo@@AAUTArchive@@@Z // STUB: SHH360 0x8254a0f8
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TCharacterLoadInfo>(TCharacterLoadInfo&, TArchive&);
-// FUNCTION: SHH 0x10553770 ??$XML_DeserializeText@UTCharacterLoadInfo@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTCharacterLoadInfo@@AAUTArchive@@HPAUTSaxParserInterface@@@Z
+// FUNCTION: SHH 0x10553770 ??$XML_DeserializeText@UTCharacterLoadInfo@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTCharacterLoadInfo@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x82547a80
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TCharacterLoadInfo>(char const*, TCharacterLoadInfo&, TArchive&, int, TSaxParserInterface*);
-// FUNCTION: SHH 0x105538a0 ??$XML_SerializeBinary@UTCharacterLoadInfo@@@TXMLPropertyArchiveHandler@@QAE_NAAUTCharacterLoadInfo@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x105538a0 ??$XML_SerializeBinary@UTCharacterLoadInfo@@@TXMLPropertyArchiveHandler@@QAE_NAAUTCharacterLoadInfo@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8254a280
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TCharacterLoadInfo>(TCharacterLoadInfo&, TArchive&);
-// FUNCTION: SHH 0x105539a0 ??$XML_DeserializeBinary@UTCharacterBoneInfo@@@TXMLPropertyArchiveHandler@@QAE_NAAUTCharacterBoneInfo@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x105539a0 ??$XML_DeserializeBinary@UTCharacterBoneInfo@@@TXMLPropertyArchiveHandler@@QAE_NAAUTCharacterBoneInfo@@AAUTArchive@@@Z // STUB: SHH360 0x8254a360
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TCharacterBoneInfo>(TCharacterBoneInfo&, TArchive&);
-// FUNCTION: SHH 0x10553bf0 ??$XML_DeserializeText@UTCharacterBoneInfo@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTCharacterBoneInfo@@AAUTArchive@@HPAUTSaxParserInterface@@@Z
+// FUNCTION: SHH 0x10553bf0 ??$XML_DeserializeText@UTCharacterBoneInfo@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTCharacterBoneInfo@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x82547b48
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TCharacterBoneInfo>(char const*, TCharacterBoneInfo&, TArchive&, int, TSaxParserInterface*);
-// FUNCTION: SHH 0x10553d20 ??$XML_SerializeBinary@UTCharacterBoneInfo@@@TXMLPropertyArchiveHandler@@QAE_NAAUTCharacterBoneInfo@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x10553d20 ??$XML_SerializeBinary@UTCharacterBoneInfo@@@TXMLPropertyArchiveHandler@@QAE_NAAUTCharacterBoneInfo@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8254a4e8
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TCharacterBoneInfo>(TCharacterBoneInfo&, TArchive&);
-// FUNCTION: SHH 0x10558680 ??$XML_DeserializeText@UTXML@ICharacterVariationManager@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTXML@ICharacterVariationManager@@AAUTTextReader@@PAUTSaxParserInterface@@@Z
+// FUNCTION: SHH 0x10558680 ??$XML_DeserializeText@UTXML@ICharacterVariationManager@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTXML@ICharacterVariationManager@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x8255f9a0
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<ICharacterVariationManager::TXML>(char const*, ICharacterVariationManager::TXML&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x105588d0 ??$Serialize@UTCharacterLoadInfo@@@TXMLPropertyFormatter@@AAEXPBDAAUTCharacterLoadInfo@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x105588d0 ??$Serialize@UTCharacterLoadInfo@@@TXMLPropertyFormatter@@AAEXPBDAAUTCharacterLoadInfo@@AAUTArchive@@@Z // STUB: SHH360 0x82547ec0
 template void TXMLPropertyFormatter::Serialize<TCharacterLoadInfo>(char const*, TCharacterLoadInfo&, TArchive&);
-// FUNCTION: SHH 0x105589f0 ??$XML_DeserializeText@UTCharacterLoadInfo@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTCharacterLoadInfo@@AAUTTextReader@@PAUTSaxParserInterface@@@Z
+// FUNCTION: SHH 0x105589f0 ??$XML_DeserializeText@UTCharacterLoadInfo@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTCharacterLoadInfo@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x82545370
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TCharacterLoadInfo>(char const*, TCharacterLoadInfo&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x10558ae0 ??$Serialize@UTCharacterBoneInfo@@@TXMLPropertyFormatter@@AAEXPBDAAUTCharacterBoneInfo@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x10558ae0 ??$Serialize@UTCharacterBoneInfo@@@TXMLPropertyFormatter@@AAEXPBDAAUTCharacterBoneInfo@@AAUTArchive@@@Z // STUB: SHH360 0x82547f70
 template void TXMLPropertyFormatter::Serialize<TCharacterBoneInfo>(char const*, TCharacterBoneInfo&, TArchive&);
-// FUNCTION: SHH 0x10558c00 ??$XML_DeserializeText@UTCharacterBoneInfo@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTCharacterBoneInfo@@AAUTTextReader@@PAUTSaxParserInterface@@@Z
+// FUNCTION: SHH 0x10558c00 ??$XML_DeserializeText@UTCharacterBoneInfo@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTCharacterBoneInfo@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x82545430
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TCharacterBoneInfo>(char const*, TCharacterBoneInfo&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x1055adc0 ??$Deserialize@UTXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@AAEXPBDAAUTXML@ICharacterVariationManager@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH 0x1055adc0 ??$Deserialize@UTXML@ICharacterVariationManager@@@TXMLPropertyFormatter@@AAEXPBDAAUTXML@ICharacterVariationManager@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x8255f608
 template void TXMLPropertyFormatter::Deserialize<ICharacterVariationManager::TXML>(char const*, ICharacterVariationManager::TXML&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x1055b100 ??$Deserialize@UTCharacterLoadInfo@@@TXMLPropertyFormatter@@AAEXPBDAAUTCharacterLoadInfo@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH 0x1055b100 ??$Deserialize@UTCharacterLoadInfo@@@TXMLPropertyFormatter@@AAEXPBDAAUTCharacterLoadInfo@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x82542980
 template void TXMLPropertyFormatter::Deserialize<TCharacterLoadInfo>(char const*, TCharacterLoadInfo&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x1055b440 ??$Deserialize@UTCharacterBoneInfo@@@TXMLPropertyFormatter@@AAEXPBDAAUTCharacterBoneInfo@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH 0x1055b440 ??$Deserialize@UTCharacterBoneInfo@@@TXMLPropertyFormatter@@AAEXPBDAAUTCharacterBoneInfo@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x82542ab0
 template void TXMLPropertyFormatter::Deserialize<TCharacterBoneInfo>(char const*, TCharacterBoneInfo&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x10540bd0 ??$XML_Deserialize@UTXML@ICharacterVariationManager@@@TXMLDataLoader@@SA_NPBDAAUTXML@ICharacterVariationManager@@ABUTFileName@@_N@Z
+// FUNCTION: SHH 0x10540bd0 ??$XML_Deserialize@UTXML@ICharacterVariationManager@@@TXMLDataLoader@@SA_NPBDAAUTXML@ICharacterVariationManager@@ABUTFileName@@_N@Z // STUB: SHH360 0x82560050
 template bool TXMLDataLoader::XML_Deserialize<ICharacterVariationManager::TXML>(const char*, ICharacterVariationManager::TXML&, const TFileName&, bool);
-// FUNCTION: SHH 0x10549150 ??$XML_DeserializeDelegate@UTXML@ICharacterVariationManager@@@TXMLDataLoader@@SA_NPBDAAUTXML@ICharacterVariationManager@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z
+// FUNCTION: SHH 0x10549150 ??$XML_DeserializeDelegate@UTXML@ICharacterVariationManager@@@TXMLDataLoader@@SA_NPBDAAUTXML@ICharacterVariationManager@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82534dc8
 template bool TXMLDataLoader::XML_DeserializeDelegate<ICharacterVariationManager::TXML>(const char*, ICharacterVariationManager::TXML&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
-// FUNCTION: SHH 0x105496d0 ??$XML_SerializeBinaryOnlyIfNeeded@UTXML@ICharacterVariationManager@@@TXMLDataLoader@@SAXAAUTXML@ICharacterVariationManager@@ABUTFileName@@I@Z
+// FUNCTION: SHH 0x105496d0 ??$XML_SerializeBinaryOnlyIfNeeded@UTXML@ICharacterVariationManager@@@TXMLDataLoader@@SAXAAUTXML@ICharacterVariationManager@@ABUTFileName@@I@Z // STUB: SHH360 0x8255fc58
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<ICharacterVariationManager::TXML>(ICharacterVariationManager::TXML&, const TFileName&, unsigned int);
-// FUNCTION: SHH 0x10542e70 ??$XML_Deserialize@UTCharacterLoadInfo@@@TXMLDataLoader@@SA_NPBDAAUTCharacterLoadInfo@@ABUTFileName@@_N@Z
+// FUNCTION: SHH 0x10542e70 ??$XML_Deserialize@UTCharacterLoadInfo@@@TXMLDataLoader@@SA_NPBDAAUTCharacterLoadInfo@@ABUTFileName@@_N@Z // STUB: SHH360 0x825512a8
 template bool TXMLDataLoader::XML_Deserialize<TCharacterLoadInfo>(const char*, TCharacterLoadInfo&, const TFileName&, bool);
-// FUNCTION: SHH 0x1054c820 ??$XML_DeserializeDelegate@UTCharacterLoadInfo@@@TXMLDataLoader@@SA_NPBDAAUTCharacterLoadInfo@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z
+// FUNCTION: SHH 0x1054c820 ??$XML_DeserializeDelegate@UTCharacterLoadInfo@@@TXMLDataLoader@@SA_NPBDAAUTCharacterLoadInfo@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82534f28
 template bool TXMLDataLoader::XML_DeserializeDelegate<TCharacterLoadInfo>(const char*, TCharacterLoadInfo&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
-// FUNCTION: SHH 0x1054cd50 ??$XML_SerializeBinaryOnlyIfNeeded@UTCharacterLoadInfo@@@TXMLDataLoader@@SAXAAUTCharacterLoadInfo@@ABUTFileName@@I@Z
+// FUNCTION: SHH 0x1054cd50 ??$XML_SerializeBinaryOnlyIfNeeded@UTCharacterLoadInfo@@@TXMLDataLoader@@SAXAAUTCharacterLoadInfo@@ABUTFileName@@I@Z // STUB: SHH360 0x8254d8b0
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TCharacterLoadInfo>(TCharacterLoadInfo&, const TFileName&, unsigned int);
-// FUNCTION: SHH 0x10543c30 ??$XML_Deserialize@UTCharacterBoneInfo@@@TXMLDataLoader@@SA_NPBDAAUTCharacterBoneInfo@@ABUTFileName@@_N@Z
+// FUNCTION: SHH 0x10543c30 ??$XML_Deserialize@UTCharacterBoneInfo@@@TXMLDataLoader@@SA_NPBDAAUTCharacterBoneInfo@@ABUTFileName@@_N@Z // STUB: SHH360 0x82551a80
 template bool TXMLDataLoader::XML_Deserialize<TCharacterBoneInfo>(const char*, TCharacterBoneInfo&, const TFileName&, bool);
-// FUNCTION: SHH 0x1054d260 ??$XML_DeserializeDelegate@UTCharacterBoneInfo@@@TXMLDataLoader@@SA_NPBDAAUTCharacterBoneInfo@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z
+// FUNCTION: SHH 0x1054d260 ??$XML_DeserializeDelegate@UTCharacterBoneInfo@@@TXMLDataLoader@@SA_NPBDAAUTCharacterBoneInfo@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82535088
 template bool TXMLDataLoader::XML_DeserializeDelegate<TCharacterBoneInfo>(const char*, TCharacterBoneInfo&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
-// FUNCTION: SHH 0x1054d790 ??$XML_SerializeBinaryOnlyIfNeeded@UTCharacterBoneInfo@@@TXMLDataLoader@@SAXAAUTCharacterBoneInfo@@ABUTFileName@@I@Z
+// FUNCTION: SHH 0x1054d790 ??$XML_SerializeBinaryOnlyIfNeeded@UTCharacterBoneInfo@@@TXMLDataLoader@@SAXAAUTCharacterBoneInfo@@ABUTFileName@@I@Z // STUB: SHH360 0x8254dbc0
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TCharacterBoneInfo>(TCharacterBoneInfo&, const TFileName&, unsigned int);
-// FUNCTION: SHH 0x105456b0 ?Insert@?$TArray@UTVector@@@@QAEPAUTVector@@PAU2@ABU2@@Z
-// FUNCTION: SHH 0x1053a890 ??1TReaction@@QAE@XZ
-// FUNCTION: SHH 0x1053a950 ??1TApplyData@TReaction@@QAE@XZ
-// FUNCTION: SHH 0x1053b040 ??4TApplyData@TReaction@@QAEAAU01@ABU01@@Z
-// FUNCTION: SHH 0x1053c130 ??4TReaction@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x1053b250 ??1TReactionExt@@QAE@XZ
-// FUNCTION: SHH 0x1053b450 ??0TReactionDescDetailed@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x1053ba10 ??4TReactionDescDetailed@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x1053bf30 ??0TReactionExt@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x105456b0 ?Insert@?$TArray@UTVector@@@@QAEPAUTVector@@PAU2@ABU2@@Z // FUNCTION: SHH360 0x82546e70
+// FUNCTION: SHH 0x1053a890 ??1TReaction@@QAE@XZ // FUNCTION: SHH360 0x825306a8
+// FUNCTION: SHH 0x1053a950 ??1TApplyData@TReaction@@QAE@XZ // FUNCTION: SHH360 0x8252ffd8
+// FUNCTION: SHH 0x1053b040 ??4TApplyData@TReaction@@QAEAAU01@ABU01@@Z // FUNCTION: SHH360 0x8252ffe0
+// FUNCTION: SHH 0x1053c130 ??4TReaction@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82531b08
+// FUNCTION: SHH 0x1053b250 ??1TReactionExt@@QAE@XZ // FUNCTION: SHH360 0x825370c0
+// FUNCTION: SHH 0x1053b450 ??0TReactionDescDetailed@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82553bb0
+// FUNCTION: SHH 0x1053ba10 ??4TReactionDescDetailed@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82553e78
+// FUNCTION: SHH 0x1053bf30 ??0TReactionExt@@QAE@ABU0@@Z // FUNCTION: SHH360 0x825387f8
 
-inline TReaction::TReaction(const TReaction& source) // FUNCTION: SHH 0x1053bfb0
+inline TReaction::TReaction(const TReaction& source) // FUNCTION: SHH 0x1053bfb0 // FUNCTION: SHH360 0x82536988
 {
 	cueName = source.cueName;
 	soundVolume = source.soundVolume;
@@ -9164,7 +9164,7 @@ inline TReaction::TReaction(const TReaction& source) // FUNCTION: SHH 0x1053bfb0
 	woundDamageType = source.woundDamageType;
 }
 
-inline void TReaction::TApplyData::Clear() // FUNCTION: SHH 0x1053ae40
+inline void TReaction::TApplyData::Clear() // FUNCTION: SHH 0x1053ae40 // FUNCTION: SHH360 0x8252fec8
 {
 	reaction = "";
 	damage = -1;
@@ -9179,7 +9179,7 @@ inline void TReaction::TApplyData::Clear() // FUNCTION: SHH 0x1053ae40
 	stunDamage = -1;
 }
 
-inline void TReaction::Clear() // FUNCTION: SHH 0x1053ad50
+inline void TReaction::Clear() // FUNCTION: SHH 0x1053ad50 // FUNCTION: SHH360 0x8252ff60
 {
 	cueName.Empty();
 	effect = TIDString();
@@ -9188,7 +9188,7 @@ inline void TReaction::Clear() // FUNCTION: SHH 0x1053ad50
 	defender.Clear();
 }
 
-inline void TReaction::SwapDefenderAttacker() // FUNCTION: SHH 0x1053af20
+inline void TReaction::SwapDefenderAttacker() // FUNCTION: SHH 0x1053af20 // FUNCTION: SHH360 0x82536a38
 {
 	TApplyData temp(attacker);
 	attacker = defender;
@@ -9197,4 +9197,4 @@ inline void TReaction::SwapDefenderAttacker() // FUNCTION: SHH 0x1053af20
 	effect = TIDString();
 	woundDamageType = TIDString();
 }
-// FUNCTION: SHH 0x1053b140 ??0TApplyData@TReaction@@QAE@ABU01@@Z
+// FUNCTION: SHH 0x1053b140 ??0TApplyData@TReaction@@QAE@ABU01@@Z // FUNCTION: SHH360 0x825300b8

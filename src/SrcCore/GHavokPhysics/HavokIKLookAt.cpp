@@ -21,7 +21,7 @@ public:
 
 
 
-THavokIKLookAt::THavokIKLookAt(void* skelInst) : TAnimationCallback(skelInst) // FUNCTION: SHH 0x10f90150
+THavokIKLookAt::THavokIKLookAt(void* skelInst) : TAnimationCallback(skelInst) // FUNCTION: SHH 0x10f90150 // FUNCTION: SHH360 0x829bd9e0
 
 {
 }
@@ -30,14 +30,14 @@ THavokIKLookAt::THavokIKLookAt(void* skelInst) : TAnimationCallback(skelInst) //
 
 
 
-THavokIKLookAt::~THavokIKLookAt() // FUNCTION: SHH 0x10f90190
+THavokIKLookAt::~THavokIKLookAt() // FUNCTION: SHH 0x10f90190 // FUNCTION: SHH360 0x829bd9c0
 {
 }
 
 
 
 
-void THavokIKLookAt::SolveLookAtIK() // FUNCTION: SHH 0x10f901d0
+void THavokIKLookAt::SolveLookAtIK() // FUNCTION: SHH 0x10f901d0 // STUB: SHH360 0x829bda58
 {
 	THavokSkeletonInst* pInst = static_cast<THavokSkeletonInst*>(m_SkelInst);
 	ASSERT(pInst != NULL);
@@ -67,12 +67,12 @@ void THavokIKLookAt::SolveLookAtIK() // FUNCTION: SHH 0x10f901d0
 
 
 
-void THavokIKLookAt::Update(float Elapsed) // FUNCTION: SHH 0x10f904a0
+void THavokIKLookAt::Update(float Elapsed) // FUNCTION: SHH 0x10f904a0 // FUNCTION: SHH360 0x829bdc18
 {
 	SolveLookAtIK();
 }
 
-// FUNCTION: SHH 0x10f90590 // Compiler-generated deleting destructor.
+// FUNCTION: SHH 0x10f90590 // Compiler-generated deleting destructor. // FUNCTION: SHH360 0x829bda00
 
 // FUNCTION: SHH 0x10f90720 ?setAdd4@hkVector4@@QAEXABV1@0@Z
 

@@ -25,7 +25,7 @@ static float s_fMousePitchSensitivity = 22.5f;
 
 
 
-void TSHVCamComFirstPerson::ResetVariables() // FUNCTION: SHH 0x10edce60
+void TSHVCamComFirstPerson::ResetVariables() // FUNCTION: SHH 0x10edce60 // STUB: SHH360 0x82ba0c40
 {
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 
@@ -78,17 +78,17 @@ void TSHVCamComFirstPerson::ResetVariables() // FUNCTION: SHH 0x10edce60
 
 
 
-TSHVCamComFirstPerson::TSHVCamComFirstPerson() : m_pFadedPickup(0), m_localYaw(0.0f), m_localPitch(0.0f), m_fadeInDistanceSquared(0.0f), m_fadeOutDistanceSquared(0.0f), m_bFadingIn(false), m_bFadingOut(false), m_bFadedOut(false) // FUNCTION: SHH 0x10edd330
+TSHVCamComFirstPerson::TSHVCamComFirstPerson() : m_pFadedPickup(0), m_localYaw(0.0f), m_localPitch(0.0f), m_fadeInDistanceSquared(0.0f), m_fadeOutDistanceSquared(0.0f), m_bFadingIn(false), m_bFadingOut(false), m_bFadedOut(false) // FUNCTION: SHH 0x10edd330 // STUB: SHH360 0x82ba09b0
 {
 }
 
 
-TSHVCamComFirstPerson::~TSHVCamComFirstPerson() // FUNCTION: SHH 0x10edd3b0
+TSHVCamComFirstPerson::~TSHVCamComFirstPerson() // FUNCTION: SHH 0x10edd3b0 // FUNCTION: SHH360 0x82ba0a50
 {
 }
 
 
-void TSHVCamComFirstPerson::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10edd3d0
+void TSHVCamComFirstPerson::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10edd3d0 // STUB: SHH360 0x82ba15f0
 {
 	f.XML_Attr("FadeInDistance", m_fadeInDistanceSquared);
 	f.XML_Attr("FadeOutDistance", m_fadeOutDistanceSquared);
@@ -96,14 +96,14 @@ void TSHVCamComFirstPerson::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION:
 }
 
 
-void TSHVCamComFirstPerson::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10edd410
+void TSHVCamComFirstPerson::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10edd410 // STUB: SHH360 0x82ba0a60
 {
 	m_fadeInDistanceSquared *= m_fadeInDistanceSquared;
 	m_fadeOutDistanceSquared *= m_fadeOutDistanceSquared;
 	Parent::Init(pOwner);
 }
 
-void TSHVCamComFirstPerson::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10edd470
+void TSHVCamComFirstPerson::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10edd470 // STUB: SHH360 0x82ba1198
 {
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 	if (!pPlayer)
@@ -222,46 +222,46 @@ void TSHVCamComFirstPerson::ModifyCameraData(TCamData& modified, TControlInput& 
 
 
 
-void TSHVCamComFirstPerson::PreCache(ICameraControl* pOwner) // FUNCTION: SHH 0x10eddde0
+void TSHVCamComFirstPerson::PreCache(ICameraControl* pOwner) // FUNCTION: SHH 0x10eddde0 // FUNCTION: SHH360 0x82ba0a80
 {
 }
 
 
-void TSHVCamComFirstPerson::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10edddf0
+void TSHVCamComFirstPerson::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10edddf0 // FUNCTION: SHH360 0x82ba0a88
 {
 	Parent::Prop_Serialize(pScriptDef);
 }
 
-void TSHVCamComFirstPerson::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10edde10
+void TSHVCamComFirstPerson::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10edde10 // STUB: SHH360 0x82ba1538
 {
 	Parent::GetDebugStrings(dStrings);
 	dStrings.Add(TColorString(g_colorRed, TString("pitch = %f yaw = %f", m_localPitch, m_localYaw)));
 }
-void TSHVCamComFirstPerson::Trigger() // FUNCTION: SHH 0x10eddf20
+void TSHVCamComFirstPerson::Trigger() // FUNCTION: SHH 0x10eddf20 // FUNCTION: SHH360 0x82ba1020
 {
 	ResetVariables();
 }
 
 
-void TSHVCamComFirstPerson::UnTrigger() // FUNCTION: SHH 0x10eddf40
+void TSHVCamComFirstPerson::UnTrigger() // FUNCTION: SHH 0x10eddf40 // STUB: SHH360 0x82ba0a90
 {
 	m_bFadingIn = true;
 }
 
 
-void TSHVCamComFirstPerson::ReceiveMessage(int MessageId, TScriptMessage* pScriptMessage) // FUNCTION: SHH 0x10eddf60
+void TSHVCamComFirstPerson::ReceiveMessage(int MessageId, TScriptMessage* pScriptMessage) // FUNCTION: SHH 0x10eddf60 // FUNCTION: SHH360 0x82ba0aa0
 {
 }
 
 
-void TSHVCamComFirstPerson::Reset(TCamData& camData, float resetTime) // FUNCTION: SHH 0x10eddf70
+void TSHVCamComFirstPerson::Reset(TCamData& camData, float resetTime) // FUNCTION: SHH 0x10eddf70 // FUNCTION: SHH360 0x82ba1028
 {
 	ResetVariables();
 }
 
 
 
-void TSHVCamComFirstPerson::BlendFinal(bool BlendingIn) // FUNCTION: SHH 0x10eddf90
+void TSHVCamComFirstPerson::BlendFinal(bool BlendingIn) // FUNCTION: SHH 0x10eddf90 // FUNCTION: SHH360 0x82ba1520
 {
 	if (!BlendingIn)
 	{
@@ -269,7 +269,7 @@ void TSHVCamComFirstPerson::BlendFinal(bool BlendingIn) // FUNCTION: SHH 0x10edd
 	}
 }
 
-void TSHVCamComFirstPerson::FadePlayer(bool bFadeOut) // FUNCTION: SHH 0x10eddfb0
+void TSHVCamComFirstPerson::FadePlayer(bool bFadeOut) // FUNCTION: SHH 0x10eddfb0 // STUB: SHH360 0x82ba1030
 {
 	if (m_bFadedOut && !bFadeOut)
 	{
@@ -346,6 +346,6 @@ void TSHVCamComFirstPerson::FadePlayer(bool bFadeOut) // FUNCTION: SHH 0x10eddfb
 
 
 
-// FUNCTION: SHH 0x10ede870 ??_ETSHVCamComFirstPerson@@UAEPAXI@Z // Body requires reconstruction. 
+// FUNCTION: SHH 0x10ede870 ??_ETSHVCamComFirstPerson@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82ba0be0
 
 // FUNCTION: SHH 0x10ede110 static ValidateName

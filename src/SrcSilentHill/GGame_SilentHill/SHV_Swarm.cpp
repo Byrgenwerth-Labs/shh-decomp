@@ -9,7 +9,7 @@
 TArray<TSwarmAttachmentManager::TSwarmBone> TSwarmAttachmentManager::sm_bones;
 bool TSwarmAttachmentManager::sm_bonesSetup = false;
 
-bool TSwarmAttachmentManager::TSwarmBone::IsOccupied() // FUNCTION: SHH 0x10ce9020
+bool TSwarmAttachmentManager::TSwarmBone::IsOccupied() // FUNCTION: SHH 0x10ce9020 // FUNCTION: SHH360 0x82a4ccd8
 {
 	if (GetOccupant() == 0)
 	{
@@ -18,17 +18,17 @@ bool TSwarmAttachmentManager::TSwarmBone::IsOccupied() // FUNCTION: SHH 0x10ce90
 	return true;
 }
 
-void TSwarmAttachmentManager::TSwarmBone::SetOccupant(int occupantID) // FUNCTION: SHH 0x10ce9050
+void TSwarmAttachmentManager::TSwarmBone::SetOccupant(int occupantID) // FUNCTION: SHH 0x10ce9050 // FUNCTION: SHH360 0x82a4ccf0
 {
 	m_occupantID = occupantID;
 }
 
-TSwarmAttachmentManager::TSwarmAttachmentManager(int ownerID) // FUNCTION: SHH 0x10ce9070
+TSwarmAttachmentManager::TSwarmAttachmentManager(int ownerID) // FUNCTION: SHH 0x10ce9070 // FUNCTION: SHH360 0x82a4ccf8
 	: m_ownerID(ownerID), m_flyingToBone(-1)
 {
 }
 
-TSwarmAttachmentManager::~TSwarmAttachmentManager() // FUNCTION: SHH 0x10ce90a0
+TSwarmAttachmentManager::~TSwarmAttachmentManager() // FUNCTION: SHH 0x10ce90a0 // FUNCTION: SHH360 0x82a4d930
 {
 	if (!sm_bones.IsEmpty() && m_flyingToBone >= 0 && sm_bones[m_flyingToBone].GetOccupant() == m_ownerID)
 	{
@@ -37,7 +37,7 @@ TSwarmAttachmentManager::~TSwarmAttachmentManager() // FUNCTION: SHH 0x10ce90a0
 	}
 }
 
-void TSwarmAttachmentManager::RegisterAttachment(const char* pBoneName, float priLowerIsHigherPri, short attachSeq, const char* detachSeq) // FUNCTION: SHH 0x10ce9140
+void TSwarmAttachmentManager::RegisterAttachment(const char* pBoneName, float priLowerIsHigherPri, short attachSeq, const char* detachSeq) // FUNCTION: SHH 0x10ce9140 // FUNCTION: SHH360 0x82a50b58
 {
 	if (sm_bonesSetup)
 		return;
@@ -52,12 +52,12 @@ void TSwarmAttachmentManager::RegisterAttachment(const char* pBoneName, float pr
 	sm_bones.InsertAtIndex(insertionNdx, TSwarmBone(TIDString(pBoneName), priLowerIsHigherPri, attachSeq, detachSeq));
 }
 
-void TSwarmAttachmentManager::AllAttachmentsRegistered() // FUNCTION: SHH 0x10ce9260
+void TSwarmAttachmentManager::AllAttachmentsRegistered() // FUNCTION: SHH 0x10ce9260 // FUNCTION: SHH360 0x82a4cd08
 {
 	sm_bonesSetup = true;
 }
 
-bool TSwarmAttachmentManager::AreAttachmentPointsAvailable() const // FUNCTION: SHH 0x10ce9280
+bool TSwarmAttachmentManager::AreAttachmentPointsAvailable() const // FUNCTION: SHH 0x10ce9280 // FUNCTION: SHH360 0x82a4d9c0
 {
 	for (int i = 0; i < sm_bones.Length(); ++i)
 	{
@@ -69,7 +69,7 @@ bool TSwarmAttachmentManager::AreAttachmentPointsAvailable() const // FUNCTION: 
 #include "../../SrcCore/GHavokPhysics/HavokCharacterPhysics.h"
 #include "../../SrcCore/GCore/AITools.h"
 #include "../../Slayer/Standard/PC/StdMathMatrix_pc.hpp"
-bool TSwarmAttachmentManager::IsAnyAttachmentPointOccupied() const // FUNCTION: SHH 0x10ce9300
+bool TSwarmAttachmentManager::IsAnyAttachmentPointOccupied() const // FUNCTION: SHH 0x10ce9300 // FUNCTION: SHH360 0x82a4daf0
 {
 	int count = 0;
 	for (int i = 0; i < sm_bones.Length(); ++i)
@@ -89,7 +89,7 @@ bool TSwarmAttachmentManager::IsAnyAttachmentPointOccupied() const // FUNCTION: 
 	return count > 0;
 }
 
-bool TSwarmAttachmentManager::IsAnyAttachmentPointClaimed() const // FUNCTION: SHH 0x10ce9410
+bool TSwarmAttachmentManager::IsAnyAttachmentPointClaimed() const // FUNCTION: SHH 0x10ce9410 // FUNCTION: SHH360 0x82a4dcd0
 {
 	int count = 0;
 	for (int i = 0; i < sm_bones.Length(); ++i)
@@ -188,7 +188,7 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 
 
 
-int TSwarmAttachmentManager::GetNextAttachment(bool available, int startingSwarmAttachPtID) const // FUNCTION: SHH 0x10ce9520
+int TSwarmAttachmentManager::GetNextAttachment(bool available, int startingSwarmAttachPtID) const // FUNCTION: SHH 0x10ce9520 // FUNCTION: SHH360 0x82a4de98
 {
 	int maxIters = sm_bones.Length();
 	int SwarmAttachPtID = startingSwarmAttachPtID;
@@ -259,7 +259,7 @@ int TSwarmAttachmentManager::GetNextAttachment(bool available, int startingSwarm
 
 
 
-bool TSwarmAttachmentManager::Attach() // FUNCTION: SHH 0x10ce98f0
+bool TSwarmAttachmentManager::Attach() // FUNCTION: SHH 0x10ce98f0 // STUB: SHH360 0x82a4e2f8
 {
 	int bone = m_flyingToBone;
 	if (bone < 0 || bone >= sm_bones.Length())
@@ -303,7 +303,7 @@ bool TSwarmAttachmentManager::Attach() // FUNCTION: SHH 0x10ce98f0
 
 
 
-bool TSwarmAttachmentManager::DetachBugOnAttachment(int bone) // FUNCTION: SHH 0x10ce9b80
+bool TSwarmAttachmentManager::DetachBugOnAttachment(int bone) // FUNCTION: SHH 0x10ce9b80 // STUB: SHH360 0x82a4e480
 {
 	if (bone < 0)
 		return false;
@@ -329,7 +329,7 @@ bool TSwarmAttachmentManager::DetachBugOnAttachment(int bone) // FUNCTION: SHH 0
 
 
 
-void TSwarmAttachmentManager::ClaimOrUnClaimBone(bool claim, int bone) // FUNCTION: SHH 0x10ce9cd0
+void TSwarmAttachmentManager::ClaimOrUnClaimBone(bool claim, int bone) // FUNCTION: SHH 0x10ce9cd0 // STUB: SHH360 0x82a4e578
 {
 	ASSERTMSG(bone >= 0 && bone < sm_bones.Length(), "invalid bone id in TSwarmAttachmentManager::ClaimOrUnClaimBone");
 	if (bone < 0 || bone >= sm_bones.Length())
@@ -348,7 +348,7 @@ void TSwarmAttachmentManager::ClaimOrUnClaimBone(bool claim, int bone) // FUNCTI
 
 
 
-bool TSwarmAttachmentManager::StartFlyingToAttachment(int bone, float travelTimeInSecs) // FUNCTION: SHH 0x10ce9dd0
+bool TSwarmAttachmentManager::StartFlyingToAttachment(int bone, float travelTimeInSecs) // FUNCTION: SHH 0x10ce9dd0 // STUB: SHH360 0x82a4e648
 {
 	ASSERTMSG(bone >= 0 && bone < sm_bones.Length(), "invalid bone id in TSwarmAttachmentManager::StartFlyingToAttachment");
 	if (bone < 0 || bone >= sm_bones.Length())
@@ -377,7 +377,7 @@ bool TSwarmAttachmentManager::StartFlyingToAttachment(int bone, float travelTime
 
 
 
-void TSwarmAttachmentManager::StartFlyingToCharacter(int targetID, const TVector& offset, float speed) // FUNCTION: SHH 0x10cea060
+void TSwarmAttachmentManager::StartFlyingToCharacter(int targetID, const TVector& offset, float speed) // FUNCTION: SHH 0x10cea060 // STUB: SHH360 0x82a4f9a0
 {
 	ICharacter* pMe = rtti_cast<ICharacter>(TGO::GetObject(m_ownerID, false));
 	ASSERT(pMe);
@@ -399,7 +399,7 @@ void TSwarmAttachmentManager::StartFlyingToCharacter(int targetID, const TVector
 
 
 
-void TSwarmAttachmentManager::StopFlying() // FUNCTION: SHH 0x10cea230
+void TSwarmAttachmentManager::StopFlying() // FUNCTION: SHH 0x10cea230 // STUB: SHH360 0x82a4e850
 {
 	ICharacter* pMe = rtti_cast<ICharacter>(TGO::GetObject(m_ownerID, false));
 	ASSERT(pMe);
@@ -417,7 +417,7 @@ void TSwarmAttachmentManager::StopFlying() // FUNCTION: SHH 0x10cea230
 
 
 
-void TSwarmAttachmentManager::SetTangentOffset(bool startTangent, const TVector& value, float blendTime) // FUNCTION: SHH 0x10cea2d0
+void TSwarmAttachmentManager::SetTangentOffset(bool startTangent, const TVector& value, float blendTime) // FUNCTION: SHH 0x10cea2d0 // STUB: SHH360 0x82a4e910
 {
 	ICharacter* pMe = rtti_cast<ICharacter>(TGO::GetObject(m_ownerID, false));
 	ASSERT(pMe);
@@ -434,7 +434,7 @@ void TSwarmAttachmentManager::SetTangentOffset(bool startTangent, const TVector&
 }
 
 
-void TSwarmAttachmentManager::SetOffset(bool start, const TVector& value, float blendTime) // FUNCTION: SHH 0x10cea3a0
+void TSwarmAttachmentManager::SetOffset(bool start, const TVector& value, float blendTime) // FUNCTION: SHH 0x10cea3a0 // STUB: SHH360 0x82a4ea40
 {
 	ICharacter* pMe = rtti_cast<ICharacter>(TGO::GetObject(m_ownerID, false));
 	ASSERT(pMe);
@@ -451,7 +451,7 @@ void TSwarmAttachmentManager::SetOffset(bool start, const TVector& value, float 
 }
 
 
-void TSwarmAttachmentManager::SetBlendToAttachment(bool blendToAttachment) // FUNCTION: SHH 0x10cea470
+void TSwarmAttachmentManager::SetBlendToAttachment(bool blendToAttachment) // FUNCTION: SHH 0x10cea470 // STUB: SHH360 0x82a4eb70
 {
 	ICharacter* pMe = rtti_cast<ICharacter>(TGO::GetObject(m_ownerID, false));
 	ASSERT(pMe);
@@ -468,7 +468,7 @@ void TSwarmAttachmentManager::SetBlendToAttachment(bool blendToAttachment) // FU
 }
 
 
-void TSwarmAttachmentManager::SetBlendAmount(float amount) // FUNCTION: SHH 0x10cea530
+void TSwarmAttachmentManager::SetBlendAmount(float amount) // FUNCTION: SHH 0x10cea530 // STUB: SHH360 0x82a4ec50
 {
 	ICharacter* pMe = rtti_cast<ICharacter>(TGO::GetObject(m_ownerID, false));
 	ASSERT(pMe);
@@ -486,7 +486,7 @@ void TSwarmAttachmentManager::SetBlendAmount(float amount) // FUNCTION: SHH 0x10
 
 
 
-bool TSwarmAttachmentManager::MidairCollision() // FUNCTION: SHH 0x10cea5f0
+bool TSwarmAttachmentManager::MidairCollision() // FUNCTION: SHH 0x10cea5f0 // STUB: SHH360 0x82a4ed50
 {
 	ICharacter* pMe = rtti_cast<ICharacter>(TGO::GetObject(m_ownerID, false));
 	ASSERT(pMe);
@@ -503,7 +503,7 @@ bool TSwarmAttachmentManager::MidairCollision() // FUNCTION: SHH 0x10cea5f0
 }
 
 
-float TSwarmAttachmentManager::HowMuchFlightIsComplete() const // FUNCTION: SHH 0x10cea6b0
+float TSwarmAttachmentManager::HowMuchFlightIsComplete() const // FUNCTION: SHH 0x10cea6b0 // STUB: SHH360 0x82a4ee48
 {
 	ICharacter* pMe = rtti_cast<ICharacter>(TGO::GetObject(m_ownerID, false));
 	ASSERT(pMe);
@@ -518,7 +518,7 @@ float TSwarmAttachmentManager::HowMuchFlightIsComplete() const // FUNCTION: SHH 
 }
 
 
-bool TSwarmAttachmentManager::CanSeeAttachmentPoint(int bone) // FUNCTION: SHH 0x10cea760
+bool TSwarmAttachmentManager::CanSeeAttachmentPoint(int bone) // FUNCTION: SHH 0x10cea760 // STUB: SHH360 0x82a4ef40
 {
 	ICharacter* pMe = rtti_cast<ICharacter>(TGO::GetObject(m_ownerID, false));
 	ASSERT(pMe);
@@ -545,7 +545,7 @@ bool TSwarmAttachmentManager::CanSeeAttachmentPoint(int bone) // FUNCTION: SHH 0
 
 
 
-const char* TSwarmAttachmentManager::GetDetachSequence(int attachID) const // FUNCTION: SHH 0x10cea9c0
+const char* TSwarmAttachmentManager::GetDetachSequence(int attachID) const // FUNCTION: SHH 0x10cea9c0 // STUB: SHH360 0x82a4f0f0
 {
 	ASSERTMSG(attachID >= 0 && attachID < sm_bones.Length(), "invalid bone id in TSwarmAttachmentManager::GetDetachSequence");
 	if (attachID < 0 || attachID >= sm_bones.Length())
@@ -558,7 +558,7 @@ const char* TSwarmAttachmentManager::GetDetachSequence(int attachID) const // FU
 
 
 
-void TSwarmAttachmentManager::SetFlightSpeed(float speed0to1) // FUNCTION: SHH 0x10ceaae0
+void TSwarmAttachmentManager::SetFlightSpeed(float speed0to1) // FUNCTION: SHH 0x10ceaae0 // STUB: SHH360 0x82a4f1d8
 {
 	ICharacter* pMe = rtti_cast<ICharacter>(TGO::GetObject(m_ownerID, false));
 	ASSERT(pMe);
@@ -575,7 +575,7 @@ void TSwarmAttachmentManager::SetFlightSpeed(float speed0to1) // FUNCTION: SHH 0
 	pPhys->SetFlightSpeed(speed0to1);
 }
 
-float TSwarmAttachmentManager::GetDistanceSqFromPlayer() const // FUNCTION: SHH 0x10ceaba0
+float TSwarmAttachmentManager::GetDistanceSqFromPlayer() const // FUNCTION: SHH 0x10ceaba0 // STUB: SHH360 0x82a4f2d8
 {	ICharacter* pMe = rtti_cast<ICharacter>(TGO::GetObject(m_ownerID, false));
 	ASSERT(pMe);
 	if (!pMe)
@@ -592,7 +592,7 @@ float TSwarmAttachmentManager::GetDistanceSqFromPlayer() const // FUNCTION: SHH 
 }
 
 
-short TSwarmAttachmentManager::GetAttachSequence(int attachID) const // FUNCTION: SHH 0x10ceac90
+short TSwarmAttachmentManager::GetAttachSequence(int attachID) const // FUNCTION: SHH 0x10ceac90 // STUB: SHH360 0x82a4f3e8
 {
 	ASSERTMSG(attachID >= 0 && attachID < sm_bones.Length(), "invalid bone id in TSwarmAttachmentManager::GetAttachSequence");
 	if (attachID < 0 || attachID >= sm_bones.Length())
@@ -605,7 +605,7 @@ short TSwarmAttachmentManager::GetAttachSequence(int attachID) const // FUNCTION
 
 
 
-int TSwarmAttachmentManager::GetBugOnAttachment(int attachmentID) const // FUNCTION: SHH 0x10ceadc0
+int TSwarmAttachmentManager::GetBugOnAttachment(int attachmentID) const // FUNCTION: SHH 0x10ceadc0 // STUB: SHH360 0x82a4f4c0
 {
 	ASSERTMSG(sm_bones.Length() == 0 || (attachmentID >= 0 && attachmentID < sm_bones.Length()), "invalid bone id in TSwarmAttachmentManager::GetBugOnAttachment");
 	if (sm_bones.Length() == 0 || attachmentID < 0 || attachmentID >= sm_bones.Length())
@@ -618,7 +618,7 @@ int TSwarmAttachmentManager::GetBugOnAttachment(int attachmentID) const // FUNCT
 }
 
 
-int TSwarmAttachmentManager::GetBugOnClaimedAttachment(int attachmentID) const // FUNCTION: SHH 0x10ceaf00
+int TSwarmAttachmentManager::GetBugOnClaimedAttachment(int attachmentID) const // FUNCTION: SHH 0x10ceaf00 // STUB: SHH360 0x82a4f5b8
 {
 	ASSERTMSG(sm_bones.Length() == 0 || (attachmentID >= 0 && attachmentID < sm_bones.Length()), "invalid bone id in TSwarmAttachmentManager::GetBugOnAttachment");
 	if (sm_bones.Length() == 0 || attachmentID < 0 || attachmentID >= sm_bones.Length())
@@ -627,14 +627,14 @@ int TSwarmAttachmentManager::GetBugOnClaimedAttachment(int attachmentID) const /
 	return theBone.GetClaimed();
 }
 
-int TSwarmAttachmentManager::GetNumAttachmentPoints() const // FUNCTION: SHH 0x10ceb000
+int TSwarmAttachmentManager::GetNumAttachmentPoints() const // FUNCTION: SHH 0x10ceb000 // FUNCTION: SHH360 0x82a4d010
 {
 	return sm_bones.Length();
 }
 
 
 
-bool TSwarmAttachmentManager::IsBugOnAttachment(int attachmentID) const // FUNCTION: SHH 0x10ceb020
+bool TSwarmAttachmentManager::IsBugOnAttachment(int attachmentID) const // FUNCTION: SHH 0x10ceb020 // STUB: SHH360 0x82a4f678
 {
 	ASSERTMSG(sm_bones.Length() == 0 || (attachmentID >= 0 && attachmentID < sm_bones.Length()), "invalid bone id in TSwarmAttachmentManager::GetBugOnAttachment");
 	if (sm_bones.Length() == 0 || attachmentID < 0 || attachmentID >= sm_bones.Length())
@@ -643,7 +643,7 @@ bool TSwarmAttachmentManager::IsBugOnAttachment(int attachmentID) const // FUNCT
 	return theBone.IsOccupied();
 }
 
-bool TSwarmAttachmentManager::IsCharacterAttached(int characterID) const // FUNCTION: SHH 0x10ceb120
+bool TSwarmAttachmentManager::IsCharacterAttached(int characterID) const // FUNCTION: SHH 0x10ceb120 // FUNCTION: SHH360 0x82a4d020
 {
 	bool attached = false;
 	for (TSwarmBone* it = sm_bones.Begin(); it != sm_bones.End(); ++it)
@@ -665,7 +665,7 @@ bool TSwarmAttachmentManager::IsCharacterAttached(int characterID) const // FUNC
 
 // Template and compiler-generated instances in this object:
 
-TCommit_FlyToTarget::TCommit_FlyToTarget(ICharacter* pCharacter, float travelTime, TIDString boneName, int targetID) // FUNCTION: SHH 0x10ceb180
+TCommit_FlyToTarget::TCommit_FlyToTarget(ICharacter* pCharacter, float travelTime, TIDString boneName, int targetID) // FUNCTION: SHH 0x10ceb180 // FUNCTION: SHH360 0x82a4d068
 	: TCommitCharacterPhysics(pCharacter)
 	, m_travelDist(0.0f)
 	, m_bFaceFlightPath(true)
@@ -699,7 +699,7 @@ TCommit_FlyToTarget::TCommit_FlyToTarget(ICharacter* pCharacter, float travelTim
 	TGO::SetRelativeObjectTickOrder(TGO::GetObject(m_targetID, false), pCharacter);
 }
 
-TCommit_FlyToTarget::~TCommit_FlyToTarget() // FUNCTION: SHH 0x10ceb760
+TCommit_FlyToTarget::~TCommit_FlyToTarget() // FUNCTION: SHH 0x10ceb760 // FUNCTION: SHH360 0x82a4d470
 {
 	pCharacter->m_canBeATarget = true;
 	if (pCharacter->m_worldCollisionRep)
@@ -708,7 +708,7 @@ TCommit_FlyToTarget::~TCommit_FlyToTarget() // FUNCTION: SHH 0x10ceb760
 	pCharacter->Phys_SetStickToGround(false);
 }
 
-bool TCommit_FlyToTarget::Tick(float elapsed) // FUNCTION: SHH 0x10ceb890
+bool TCommit_FlyToTarget::Tick(float elapsed) // FUNCTION: SHH 0x10ceb890 // STUB: SHH360 0x82a4fb48
 {
 	bool shouldGetDeleted = false;
 	if (m_useSpeed)
@@ -844,7 +844,7 @@ bool TCommit_FlyToTarget::Tick(float elapsed) // FUNCTION: SHH 0x10ceb890
 	return !shouldGetDeleted;
 }
 
-void TCommit_FlyToTarget::ApplyAnimationDelta(TVector& translation, float& rotationAngle, float t) // FUNCTION: SHH 0x10cec610
+void TCommit_FlyToTarget::ApplyAnimationDelta(TVector& translation, float& rotationAngle, float t) // FUNCTION: SHH 0x10cec610 // FUNCTION: SHH360 0x82a4d518
 {
 	if (!m_isAttached && m_useSpeed)
 	{
@@ -852,7 +852,7 @@ void TCommit_FlyToTarget::ApplyAnimationDelta(TVector& translation, float& rotat
 	}
 }
 
-void TCommit_FlyToTarget::SetTangentOffset(bool startTangent, const TVector& value, float blendTime) // FUNCTION: SHH 0x10cec680
+void TCommit_FlyToTarget::SetTangentOffset(bool startTangent, const TVector& value, float blendTime) // FUNCTION: SHH 0x10cec680 // FUNCTION: SHH360 0x82a4d580
 {
 	if (startTangent)
 	{
@@ -866,7 +866,7 @@ void TCommit_FlyToTarget::SetTangentOffset(bool startTangent, const TVector& val
 	}
 }
 
-void TCommit_FlyToTarget::SetOffset(bool start, const TVector& value, float blendTime) // FUNCTION: SHH 0x10cec700
+void TCommit_FlyToTarget::SetOffset(bool start, const TVector& value, float blendTime) // FUNCTION: SHH 0x10cec700 // FUNCTION: SHH360 0x82a4d5c0
 {
 	if (start)
 	{
@@ -881,30 +881,30 @@ void TCommit_FlyToTarget::SetOffset(bool start, const TVector& value, float blen
 }
 
 // FUNCTION: SHH 0x10ced5d0 ??1TCommitCharacterPhysics@@UAE@XZ
-// FUNCTION: SHH 0x10ced740 ??_GTCommit_FlyToTarget@@UAEPAXI@Z
-// FUNCTION: SHH 0x10cedb50 ??$rtti_cast@UTCommit_FlyToTarget@@@@YAPAUTCommit_FlyToTarget@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10ced740 ??_GTCommit_FlyToTarget@@UAEPAXI@Z // FUNCTION: SHH360 0x82a4f748
+// FUNCTION: SHH 0x10cedb50 ??$rtti_cast@UTCommit_FlyToTarget@@@@YAPAUTCommit_FlyToTarget@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82a4d698
 // FUNCTION: SHH 0x10ced560 ??1TSwarmBone@TSwarmAttachmentManager@@QAE@XZ
 // FUNCTION: SHH 0x10ced780 ??GTVector@@QBE?AU0@XZ // emitted once Tick declines its second unary minus (same Matrix3Transform body)
-// FUNCTION: SHH 0x10ced900 ??1?$TSmoother@UTVector@@@@QAE@XZ
-// FUNCTION: SHH 0x10ced910 ?Update@?$TSmoother@UTVector@@@@QAEXM@Z
-// FUNCTION: SHH 0x10ced9e0 ?InsertAtIndex@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@QAEXHABUTSwarmBone@TSwarmAttachmentManager@@@Z
-// FUNCTION: SHH 0x10cedae0 ??$rtti_cast@UISwarm@@@@YAPAUISwarm@@PAUTRTTI@@@Z
-// FUNCTION: SHH 0x10cedbc0 ??$Smooth@UTVector@@@@YA?AUTVector@@ABU0@0AAU0@MM@Z
-// FUNCTION: SHH 0x10cede30 ?At@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@QAEAAUTSwarmBone@TSwarmAttachmentManager@@H@Z
-// FUNCTION: SHH 0x10cedf20 ?Insert@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@QAEPAUTSwarmBone@TSwarmAttachmentManager@@PAU23@ABU23@@Z
-// FUNCTION: SHH 0x10cee1d0 ?Expand@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@AAEXH@Z
-// FUNCTION: SHH 0x10cee270 ?MoveToNewBuffer@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@AAEXXZ
-// FUNCTION: SHH 0x10cee350 ??$MoveBackwards@PAUTSwarmBone@TSwarmAttachmentManager@@PAU12@@opt@@YAXPAUTSwarmBone@TSwarmAttachmentManager@@00@Z
-// FUNCTION: SHH 0x10cee400 ?SetAllocLength@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@QAEXH@Z
-// FUNCTION: SHH 0x10cee5d0 ?Allocate@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@CAPAUTSwarmBone@TSwarmAttachmentManager@@H@Z
-// FUNCTION: SHH 0x10cee620 ?Erase@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@QAEXPAUTSwarmBone@TSwarmAttachmentManager@@0@Z
-// FUNCTION: SHH 0x10cee700 ??$Move@PAUTSwarmBone@TSwarmAttachmentManager@@PAU12@@opt@@YAXPAUTSwarmBone@TSwarmAttachmentManager@@00@Z
-// FUNCTION: SHH 0x10cee7b0 ??4TSwarmBone@TSwarmAttachmentManager@@QAEAAU01@ABU01@@Z
-// FUNCTION: SHH 0x10cee830 ??0?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@QAE@XZ
-// FUNCTION: SHH 0x10cee8b0 ?OnHeapSwitch@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@UAEXXZ
-// FUNCTION: SHH 0x10cee8f0 ?OnHeapReset@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@UAEXXZ
-// FUNCTION: SHH 0x10cee9c0 ??_E?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10ceea00 ??1?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@UAE@XZ
+// FUNCTION: SHH 0x10ced900 ??1?$TSmoother@UTVector@@@@QAE@XZ // FUNCTION: SHH360 0x82a4cd20
+// FUNCTION: SHH 0x10ced910 ?Update@?$TSmoother@UTVector@@@@QAEXM@Z // FUNCTION: SHH360 0x82a4f798
+// FUNCTION: SHH 0x10ced9e0 ?InsertAtIndex@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@QAEXHABUTSwarmBone@TSwarmAttachmentManager@@@Z // FUNCTION: SHH360 0x82a50ac0
+// FUNCTION: SHH 0x10cedae0 ??$rtti_cast@UISwarm@@@@YAPAUISwarm@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82a4d628
+// FUNCTION: SHH 0x10cedbc0 ??$Smooth@UTVector@@@@YA?AUTVector@@ABU0@0AAU0@MM@Z // STUB: SHH360 0x82a4d708
+// FUNCTION: SHH 0x10cede30 ?At@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@QAEAAUTSwarmBone@TSwarmAttachmentManager@@H@Z // FUNCTION: SHH360 0x82a4cdf8
+// FUNCTION: SHH 0x10cedf20 ?Insert@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@QAEPAUTSwarmBone@TSwarmAttachmentManager@@PAU23@ABU23@@Z // FUNCTION: SHH360 0x82a50988
+// FUNCTION: SHH 0x10cee1d0 ?Expand@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@AAEXH@Z // STUB: SHH360 0x82a508e0
+// FUNCTION: SHH 0x10cee270 ?MoveToNewBuffer@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@AAEXXZ // FUNCTION: SHH360 0x82a506f0
+// FUNCTION: SHH 0x10cee350 ??$MoveBackwards@PAUTSwarmBone@TSwarmAttachmentManager@@PAU12@@opt@@YAXPAUTSwarmBone@TSwarmAttachmentManager@@00@Z // FUNCTION: SHH360 0x82a4f830
+// FUNCTION: SHH 0x10cee400 ?SetAllocLength@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@QAEXH@Z // FUNCTION: SHH360 0x82a507a0
+// FUNCTION: SHH 0x10cee5d0 ?Allocate@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@CAPAUTSwarmBone@TSwarmAttachmentManager@@H@Z // FUNCTION: SHH360 0x82a4ce98
+// FUNCTION: SHH 0x10cee620 ?Erase@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@QAEXPAUTSwarmBone@TSwarmAttachmentManager@@0@Z // FUNCTION: SHH360 0x82a4f8b0
+// FUNCTION: SHH 0x10cee700 ??$Move@PAUTSwarmBone@TSwarmAttachmentManager@@PAU12@@opt@@YAXPAUTSwarmBone@TSwarmAttachmentManager@@00@Z // FUNCTION: SHH360 0x82a4d8b8
+// FUNCTION: SHH 0x10cee7b0 ??4TSwarmBone@TSwarmAttachmentManager@@QAEAAU01@ABU01@@Z // FUNCTION: SHH360 0x82a4cef8
+// FUNCTION: SHH 0x10cee830 ??0?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@QAE@XZ // FUNCTION: SHH360 0x82a4cd80
+// FUNCTION: SHH 0x10cee8b0 ?OnHeapSwitch@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@UAEXXZ // FUNCTION: SHH360 0x82a4cdd8
+// FUNCTION: SHH 0x10cee8f0 ?OnHeapReset@?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@UAEXXZ // FUNCTION: SHH360 0x82a50610
+// FUNCTION: SHH 0x10cee9c0 ??_E?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82a506a0
+// FUNCTION: SHH 0x10ceea00 ??1?$TArray@UTSwarmBone@TSwarmAttachmentManager@@@@UAE@XZ // FUNCTION: SHH360 0x82a50570
 
 template ISwarm* rtti_cast<ISwarm>(TRTTI*);
 template TSwarmAttachmentManager::TSwarmBone* TArray<TSwarmAttachmentManager::TSwarmBone>::Insert(TSwarmAttachmentManager::TSwarmBone*, const TSwarmAttachmentManager::TSwarmBone&);

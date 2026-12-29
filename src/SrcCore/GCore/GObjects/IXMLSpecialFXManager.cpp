@@ -17,11 +17,11 @@
 
 
 
-INSTANCE_IMPLEMENT(IXMLSpecialFXTrigger, IEntity) // FUNCTION: SHH 0x1073c530 // FUNCTION: SHH 0x1073c540 // FUNCTION: SHH 0x1073c550 // FUNCTION: SHH 0x1073c560 // FUNCTION: SHH 0x1073c570
+INSTANCE_IMPLEMENT(IXMLSpecialFXTrigger, IEntity) // FUNCTION: SHH 0x1073c530 // FUNCTION: SHH 0x1073c540 // FUNCTION: SHH 0x1073c550 // FUNCTION: SHH 0x1073c560 // FUNCTION: SHH 0x1073c570 // FUNCTION: SHH360 0x826afed0 // FUNCTION: SHH360 0x826afee0 // FUNCTION: SHH360 0x826afef0 // FUNCTION: SHH360 0x826afef8 // STUB: SHH360 0x826aff08
 
 
 
-void IXMLSpecialFXTrigger::Prop_Serialize() // FUNCTION: SHH 0x1073c5b0
+void IXMLSpecialFXTrigger::Prop_Serialize() // FUNCTION: SHH 0x1073c5b0 // FUNCTION: SHH360 0x826b0408
 {
 	Parent::Prop_Serialize();
 
@@ -39,7 +39,7 @@ void IXMLSpecialFXTrigger::Prop_Serialize() // FUNCTION: SHH 0x1073c5b0
 }
 
 
-void IXMLSpecialFXTrigger::Trigger() // FUNCTION: SHH 0x1073c6f0
+void IXMLSpecialFXTrigger::Trigger() // FUNCTION: SHH 0x1073c6f0 // FUNCTION: SHH360 0x826aff38
 {
 	Parent::Trigger();
 	for (int i = 0; i < 4; i++)
@@ -63,7 +63,7 @@ void IXMLSpecialFXTrigger::Trigger() // FUNCTION: SHH 0x1073c6f0
 
 
 
-void IXMLSpecialFXTrigger::UnTrigger() // FUNCTION: SHH 0x1073c810
+void IXMLSpecialFXTrigger::UnTrigger() // FUNCTION: SHH 0x1073c810 // FUNCTION: SHH360 0x826afff8
 {
 	Parent::UnTrigger();
 	for (int i = 0; i < 4; i++)
@@ -88,15 +88,15 @@ void IXMLSpecialFXTrigger::UnTrigger() // FUNCTION: SHH 0x1073c810
 
 
 
-void IXMLSpecialFXTrigger::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& list) // FUNCTION: SHH 0x1073c930
+void IXMLSpecialFXTrigger::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& list) // FUNCTION: SHH 0x1073c930 // FUNCTION: SHH360 0x826b0348
 {
 	list.Add(new TInstRenderDataSprite("Glow", 32.0f));
 }
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1073d030 ??_G?$TScriptDefTemplate@UIXMLSpecialFXTrigger@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x1073d030 ??_G?$TScriptDefTemplate@UIXMLSpecialFXTrigger@@@@UAEPAXI@Z // STUB: SHH360 0x826b01c8
 // FUNCTION: SHH 0x1073d080 ??_GIXMLSpecialFXTrigger@@UAEPAXI@Z
-// FUNCTION: SHH 0x1073cb80 ?CreateInstance@?$TScriptDefTemplate@UIXMLSpecialFXTrigger@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x1073cd00 ?GetTypeInfo@?$TScriptDefTemplate@UIXMLSpecialFXTrigger@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1073cd30 ?CreateDefaultInstance@?$TScriptDefTemplate@UIXMLSpecialFXTrigger@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x1073cb80 ?CreateInstance@?$TScriptDefTemplate@UIXMLSpecialFXTrigger@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826b00f0
+// FUNCTION: SHH 0x1073cd00 ?GetTypeInfo@?$TScriptDefTemplate@UIXMLSpecialFXTrigger@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826b0218
+// FUNCTION: SHH 0x1073cd30 ?CreateDefaultInstance@?$TScriptDefTemplate@UIXMLSpecialFXTrigger@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826b0250

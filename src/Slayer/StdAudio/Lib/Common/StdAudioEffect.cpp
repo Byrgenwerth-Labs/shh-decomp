@@ -20,13 +20,13 @@
 
 
 
-StdAudio::StdAudioEffect::StdAudioEffect() // FUNCTION: SHH 0x10c36af0
+StdAudio::StdAudioEffect::StdAudioEffect() // FUNCTION: SHH 0x10c36af0 // STUB: SHH360 0x82bbd5b8
 {
 	m_bIsBusProcess = false;
 	m_bOutputSizeForced = false;
 }
 
-StdAudio::StdAudioPatchFloat* StdAudio::StdAudioEffect::ProvideInputPatch(StdAudio::StdAudioString sPatchName) // FUNCTION: SHH 0x10c36b20
+StdAudio::StdAudioPatchFloat* StdAudio::StdAudioEffect::ProvideInputPatch(StdAudio::StdAudioString sPatchName) // FUNCTION: SHH 0x10c36b20 // STUB: SHH360 0x82bbe848
 {
 	StdAudioPatchFloat* ppfInput = CacheInputPatch<StdAudioPatchFloat>(sPatchName);
 	if (!ppfInput)
@@ -81,7 +81,7 @@ StdAudio::StdAudioPatchFloat* StdAudio::StdAudioEffect::ProvideInputPatch(StdAud
 
 
 
-StdAudio::StdAudioPlug* StdAudio::StdAudioEffect::ProvideInputPlug(StdAudio::StdAudioString sPatchName) // FUNCTION: SHH 0x10c36d90
+StdAudio::StdAudioPlug* StdAudio::StdAudioEffect::ProvideInputPlug(StdAudio::StdAudioString sPatchName) // FUNCTION: SHH 0x10c36d90 // STUB: SHH360 0x82bbdd40
 {
 	StdAudioPatchFloat* ppfInput = CacheInputPatch<StdAudioPatchFloat>(sPatchName);
 	if (!ppfInput)
@@ -127,7 +127,7 @@ StdAudio::StdAudioPlug* StdAudio::StdAudioEffect::ProvideInputPlug(StdAudio::Std
 
 
 
-bool StdAudio::StdAudioEffect::PollControlPatch(StdAudio::StdAudioPatchFloat* ppfControlPatch, float& fControlValue) // FUNCTION: SHH 0x10c37070
+bool StdAudio::StdAudioEffect::PollControlPatch(StdAudio::StdAudioPatchFloat* ppfControlPatch, float& fControlValue) // FUNCTION: SHH 0x10c37070 // STUB: SHH360 0x82bbe270
 {
 	if (ppfControlPatch)
 	{
@@ -156,24 +156,24 @@ bool StdAudio::StdAudioEffect::PollControlPatch(StdAudio::StdAudioPatchFloat* pp
 	return false;
 }
 
-unsigned int StdAudio::StdAudioEffect::CalculateRequestedOutputSamples(const double& timeToWork) // FUNCTION: SHH 0x10c37170
+unsigned int StdAudio::StdAudioEffect::CalculateRequestedOutputSamples(const double& timeToWork) // FUNCTION: SHH 0x10c37170 // STUB: SHH360 0x82bbd6b0
 {
 	if (!m_bIsBusProcess)
 		return DetermineFramesToProcess(timeToWork) * m_MinorType.m_NumChannels * 15 / 16;
 	return DetermineFramesToProcess(timeToWork) * m_MinorType.m_NumChannels * 5 / 8;
 }
 
-unsigned int StdAudio::StdAudioEffect::CalculateRequestedInputSamples(unsigned int nActualOutputSamples) // FUNCTION: SHH 0x10c371e0
+unsigned int StdAudio::StdAudioEffect::CalculateRequestedInputSamples(unsigned int nActualOutputSamples) // FUNCTION: SHH 0x10c371e0 // FUNCTION: SHH360 0x82bbd738
 {
 	return nActualOutputSamples;
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioEffect::PollControlPatches() // FUNCTION: SHH 0x10c371f0
+StdAudio::SA_ERROR StdAudio::StdAudioEffect::PollControlPatches() // FUNCTION: SHH 0x10c371f0 // FUNCTION: SHH360 0x82bbd740
 {
 	return SA_ERROR_OK;
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioEffect::ProcessEvent(StdAudio::StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c37200
+StdAudio::SA_ERROR StdAudio::StdAudioEffect::ProcessEvent(StdAudio::StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c37200 // STUB: SHH360 0x82bbd748
 {
 	switch (pCurrentEvent->m_EventType)
 	{
@@ -193,7 +193,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioEffect::ProcessEvent(StdAudio::StdAudioEven
 	return StdAudioProcess::ProcessEvent(pCurrentEvent);
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioEffect::GetEffectRatio(unsigned int& nDividend, unsigned int& nDivisor) // FUNCTION: SHH 0x10c372a0
+StdAudio::SA_ERROR StdAudio::StdAudioEffect::GetEffectRatio(unsigned int& nDividend, unsigned int& nDivisor) // FUNCTION: SHH 0x10c372a0 // FUNCTION: SHH360 0x82bbd7e8
 {
 	nDividend = 1;
 	nDivisor = 1;
@@ -220,7 +220,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioEffect::GetEffectRatio(unsigned int& nDivid
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioEffect::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c372d0
+StdAudio::SA_ERROR StdAudio::StdAudioEffect::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c372d0 // STUB: SHH360 0x82bbe390
 {
 	if (!m_ppOutput || !m_ppfInput)
 		return SA_ERROR_CANNOT_ATTACH;
@@ -362,7 +362,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioEffect::Heartbeat(const double& timeToWork)
 }
 
 
-void StdAudio::StdAudioEffect::Render(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c37950
+void StdAudio::StdAudioEffect::Render(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c37950 // FUNCTION: SHH360 0x82bbd800
 {
 	// The input count wraps when the final decrement tests zero.
 	while (nActualInputSamples--)
@@ -373,7 +373,7 @@ void StdAudio::StdAudioEffect::Render(unsigned int& nActualInputSamples, float*&
 		nActualOutputSamples--;
 	}
 }
-StdAudio::SA_ERROR StdAudio::StdAudioEffect::KickInputPatch() // FUNCTION: SHH 0x10c379c0
+StdAudio::SA_ERROR StdAudio::StdAudioEffect::KickInputPatch() // FUNCTION: SHH 0x10c379c0 // STUB: SHH360 0x82bbd870
 {
 	if (m_bIsAttached && m_ppfInput)
 	{
@@ -390,7 +390,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioEffect::KickInputPatch() // FUNCTION: SHH 0
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioEffect::ChangeImpedance(StdAudio::SA_PATCH_MAJOR_TYPE* pMajorType, StdAudio::StdAudioPatchMinorType* pMinorType) // FUNCTION: SHH 0x10c37a80
+StdAudio::SA_ERROR StdAudio::StdAudioEffect::ChangeImpedance(StdAudio::SA_PATCH_MAJOR_TYPE* pMajorType, StdAudio::StdAudioPatchMinorType* pMinorType) // FUNCTION: SHH 0x10c37a80 // STUB: SHH360 0x82bbd948
 {
 	if (m_bIsBusProcess)
 	{
@@ -425,7 +425,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioEffect::ChangeImpedance(StdAudio::SA_PATCH_
 	return SA_INFORMATION_IMPEDANCE_CHANGED;
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioEffect::BecomeBusProcess() // FUNCTION: SHH 0x10c37c60
+StdAudio::SA_ERROR StdAudio::StdAudioEffect::BecomeBusProcess() // FUNCTION: SHH 0x10c37c60 // STUB: SHH360 0x82bbdf80
 {
 	if (!m_bIsBusProcess)
 	{
@@ -461,4 +461,4 @@ StdAudio::SA_ERROR StdAudio::StdAudioEffect::BecomeBusProcess() // FUNCTION: SHH
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10c38450 ??_GStdAudioEffect@StdAudio@@UAEPAXI@Z
+// FUNCTION: SHH 0x10c38450 ??_GStdAudioEffect@StdAudio@@UAEPAXI@Z // STUB: SHH360 0x82bbd648

@@ -19,40 +19,40 @@ TFXSimType g_SimTypeNames[] = { { "Collision" } };
 
 
 // TFXParticleSim::TFXParticleSim
-TFXParticleSim::TFXParticleSim() // FUNCTION: SHH 0x11026a00
+TFXParticleSim::TFXParticleSim() // FUNCTION: SHH 0x11026a00 // FUNCTION: SHH360 0x8284d590
 {
 	m_pNext = 0;
 	m_fAge = 0.0f;
 	m_vPosition.Zero();
 }
 // TFXParticleSim::~TFXParticleSim
-TFXParticleSim::~TFXParticleSim() // FUNCTION: SHH 0x11026a80
+TFXParticleSim::~TFXParticleSim() // FUNCTION: SHH 0x11026a80 // FUNCTION: SHH360 0x8284d5d0
 {
 
 }
 // TFXParticleSim::SetNext
-void TFXParticleSim::SetNext(TFXParticleSim* pNext) // FUNCTION: SHH 0x11026aa0
+void TFXParticleSim::SetNext(TFXParticleSim* pNext) // FUNCTION: SHH 0x11026aa0 // FUNCTION: SHH360 0x8284d5e0
 {
 	m_pNext = pNext;
 }
 // TFXParticleSim::Next
-TFXParticleSim* TFXParticleSim::Next() // FUNCTION: SHH 0x11026ac0
+TFXParticleSim* TFXParticleSim::Next() // FUNCTION: SHH 0x11026ac0 // FUNCTION: SHH360 0x8284d5e8
 {
 	return m_pNext;
 }
 // TFXParticleSim::SetPosition
-void TFXParticleSim::SetPosition(const TVector& vPos) // FUNCTION: SHH 0x11026ae0
+void TFXParticleSim::SetPosition(const TVector& vPos) // FUNCTION: SHH 0x11026ae0 // FUNCTION: SHH360 0x8284d5f0
 {
 	m_vPosition = vPos;
 }
 // TFXParticleSim::Tick
-void TFXParticleSim::Tick(float fElapsed) // FUNCTION: SHH 0x11026b10
+void TFXParticleSim::Tick(float fElapsed) // FUNCTION: SHH 0x11026b10 // FUNCTION: SHH360 0x8284d608
 {
 	m_fAge += fElapsed;
 	m_fElapsedTime = fElapsed;
 }
 // TFXParticleSim::CountSims
-int TFXParticleSim::CountSims(TFXParticleSim* pSim) // FUNCTION: SHH 0x11026b50
+int TFXParticleSim::CountSims(TFXParticleSim* pSim) // FUNCTION: SHH 0x11026b50 // FUNCTION: SHH360 0x8284d620
 {
 	TFXParticleSim* pCurrent = pSim;
 	int nCount = 0;
@@ -64,7 +64,7 @@ int TFXParticleSim::CountSims(TFXParticleSim* pSim) // FUNCTION: SHH 0x11026b50
 	return nCount;
 
 }
-bool TFXParticleSim::DeleteSim(TFXParticleSim* pSim) // FUNCTION: SHH 0x11026b90
+bool TFXParticleSim::DeleteSim(TFXParticleSim* pSim) // FUNCTION: SHH 0x11026b90 // FUNCTION: SHH360 0x8284d648
 {
 	ASSERT(pSim);
 
@@ -84,7 +84,7 @@ bool TFXParticleSim::DeleteSim(TFXParticleSim* pSim) // FUNCTION: SHH 0x11026b90
 
 
 // TFXParticleSim::DeleteAllSims
-void TFXParticleSim::DeleteAllSims(TFXParticleSim*& pSim) // FUNCTION: SHH 0x11026c20
+void TFXParticleSim::DeleteAllSims(TFXParticleSim*& pSim) // FUNCTION: SHH 0x11026c20 // FUNCTION: SHH360 0x8284d6e0
 {
 	while (pSim)
 	{
@@ -99,12 +99,12 @@ void TFXParticleSim::DeleteAllSims(TFXParticleSim*& pSim) // FUNCTION: SHH 0x110
 }
 
 // TFXParticleSim::EnumerateSimulationTypes
-int TFXParticleSim::EnumerateSimulationTypes() // FUNCTION: SHH 0x11026c60
+int TFXParticleSim::EnumerateSimulationTypes() // FUNCTION: SHH 0x11026c60 // FUNCTION: SHH360 0x8284d780
 {
 	return sizeof(g_SimTypeNames) / sizeof(g_SimTypeNames[0]);
 }
 // TFXParticleSim::SimulationTypeName
-const char* TFXParticleSim::SimulationTypeName(int nIdx) // FUNCTION: SHH 0x11026c70
+const char* TFXParticleSim::SimulationTypeName(int nIdx) // FUNCTION: SHH 0x11026c70 // FUNCTION: SHH360 0x8284d788
 {
 	if (nIdx >= 0 && nIdx < static_cast<int>(sizeof(g_SimTypeNames) / sizeof(g_SimTypeNames[0])))
 		return g_SimTypeNames[nIdx].m_pszName;
@@ -114,7 +114,7 @@ const char* TFXParticleSim::SimulationTypeName(int nIdx) // FUNCTION: SHH 0x1102
 
 
 }
-TFXParticleSim* TFXParticleSim::CreateSimulation(const char* pszSimulationName) // FUNCTION: SHH 0x11026c90
+TFXParticleSim* TFXParticleSim::CreateSimulation(const char* pszSimulationName) // FUNCTION: SHH 0x11026c90 // FUNCTION: SHH360 0x8284d7b0
 {
 	ASSERTMSG(pszSimulationName, TString("Unable to create an unnamed simulation!"));
 
@@ -128,7 +128,7 @@ TFXParticleSim* TFXParticleSim::CreateSimulation(const char* pszSimulationName) 
 	return pSim;
 }
 // TFXParticleSim::SerializeSim
-void TFXParticleSim::SerializeSim(TArchive& aArchive, TFXParticleSim*& pSim) // FUNCTION: SHH 0x11026dd0
+void TFXParticleSim::SerializeSim(TArchive& aArchive, TFXParticleSim*& pSim) // FUNCTION: SHH 0x11026dd0 // FUNCTION: SHH360 0x8284d8a0
 {
 	int nClassID;
 	if (aArchive.IsReading())
@@ -158,7 +158,7 @@ void TFXParticleSim::SerializeSim(TArchive& aArchive, TFXParticleSim*& pSim) // 
 }
 
 
-TArchive& operator<<(TArchive& aArchive, TFXParticleSim*& pSim) // FUNCTION: SHH 0x11026f20
+TArchive& operator<<(TArchive& aArchive, TFXParticleSim*& pSim) // FUNCTION: SHH 0x11026f20 // FUNCTION: SHH360 0x8284d9c8
 {
 	int nCount;
 	if (aArchive.IsReading())
@@ -215,4 +215,4 @@ TArchive& operator<<(TArchive& aArchive, TFXParticleSim*& pSim) // FUNCTION: SHH
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x11027230 ??_GTFXParticleSim@@UAEPAXI@Z
+// FUNCTION: SHH 0x11027230 ??_GTFXParticleSim@@UAEPAXI@Z // FUNCTION: SHH360 0x8284db70

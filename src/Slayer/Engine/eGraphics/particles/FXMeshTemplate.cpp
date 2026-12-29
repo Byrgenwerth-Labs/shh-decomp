@@ -27,7 +27,7 @@
 
 
 // TFXMeshTemplate::TFXMeshTemplate
-TFXMeshTemplate::TFXMeshTemplate() : m_fLifetime(5.0f), m_flgOptions(0), m_bRequiresMaterialOveride(false) // FUNCTION: SHH 0x110117a0
+TFXMeshTemplate::TFXMeshTemplate() : m_fLifetime(5.0f), m_flgOptions(0), m_bRequiresMaterialOveride(false) // FUNCTION: SHH 0x110117a0 // FUNCTION: SHH360 0x82842b08
 {
 	m_aRotation.x = 0.0f;
 	m_aRotation.y = 0.0f;
@@ -39,7 +39,7 @@ TFXMeshTemplate::TFXMeshTemplate() : m_fLifetime(5.0f), m_flgOptions(0), m_bRequ
 	m_aTextureCoords.v = 0.0f;
 }
 // TFXMeshTemplate::~TFXMeshTemplate
-TFXMeshTemplate::~TFXMeshTemplate() // FUNCTION: SHH 0x11011a20
+TFXMeshTemplate::~TFXMeshTemplate() // FUNCTION: SHH 0x11011a20 // FUNCTION: SHH360 0x82842e18
 {
 	TEInterface* pInterface = IStandard->base.pIF;
 	if (pInterface->pStaticParams)
@@ -48,12 +48,12 @@ TFXMeshTemplate::~TFXMeshTemplate() // FUNCTION: SHH 0x11011a20
 
 
 // TFXMeshTemplate::Setup
-void TFXMeshTemplate::Setup() // FUNCTION: SHH 0x11011b30
+void TFXMeshTemplate::Setup() // FUNCTION: SHH 0x11011b30 // FUNCTION: SHH360 0x82843300
 {
 	TResourceManager::RegisterAssetType(RESOURCETYPE_MESHFX_TEMPLATE, false, ResourceSerialize, 0, ResourceFree, 0, Resource_GetDependencies, 0);
 }
 // TFXMeshTemplate::PreCache
-bool TFXMeshTemplate::PreCache() // FUNCTION: SHH 0x11011b60
+bool TFXMeshTemplate::PreCache() // FUNCTION: SHH 0x11011b60 // FUNCTION: SHH360 0x82843008
 {
 	Mem_PushCategory("FXMesh", MEMORYGROUP_FX_UI);
 	IStandard->base.pIF->Res()->PreCache(*m_strMeshName, RESOURCETYPE_MODEL, 0);
@@ -68,7 +68,7 @@ bool TFXMeshTemplate::PreCache() // FUNCTION: SHH 0x11011b60
 
 
 
-void TFXMeshTemplate::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11011d10
+void TFXMeshTemplate::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11011d10 // FUNCTION: SHH360 0x82842438
 {
 	if (aArchive.IsFileEIFF() || !aArchive.IsReading())
 	{
@@ -163,12 +163,12 @@ void TFXMeshTemplate::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11011d10
 
 
 // TFXMeshTemplate::toString
-TString TFXMeshTemplate::toString() const // FUNCTION: SHH 0x110121a0
+TString TFXMeshTemplate::toString() const // FUNCTION: SHH 0x110121a0 // FUNCTION: SHH360 0x82842ea0
 {
 	return TString("TFXMeshTemplate = %s\nMesh = %s\nLifetime = %0.3f\n", *m_strMeshName, *m_strMeshFilename, m_fLifetime) + TFXTemplate::toString();
 }
 // TFXMeshTemplate::ResourceSerialize
-void* TFXMeshTemplate::ResourceSerialize(TArchive& aArchive, int archiveLength, const TFileName& filename, void* pAppData) // FUNCTION: SHH 0x11012270
+void* TFXMeshTemplate::ResourceSerialize(TArchive& aArchive, int archiveLength, const TFileName& filename, void* pAppData) // FUNCTION: SHH 0x11012270 // FUNCTION: SHH360 0x82842f18
 {
 	Mem_PushCategory("Particles", MEMORYGROUP_FX_UI);
 	TFXMeshTemplate* pTemplate = new TFXMeshTemplate;
@@ -185,12 +185,12 @@ void* TFXMeshTemplate::ResourceSerialize(TArchive& aArchive, int archiveLength, 
 
 
 // TFXMeshTemplate::ResourceFree
-void TFXMeshTemplate::ResourceFree(void* pData) // FUNCTION: SHH 0x11012330
+void TFXMeshTemplate::ResourceFree(void* pData) // FUNCTION: SHH 0x11012330 // FUNCTION: SHH360 0x828428a0
 { delete static_cast<TFXMeshTemplate*>(pData); }
 
 
 
-void TFXMeshTemplate::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x11012370
+void TFXMeshTemplate::Resource_GetDependencies(TArchiveReadFile& archive, TArray<TFileDependency>& fileDependencies) // FUNCTION: SHH 0x11012370 // STUB: SHH360 0x82843100
 {
 	if (archive.IsFileEIFF())
 	{
@@ -286,5 +286,5 @@ void TFXMeshTemplate::GetTemplateOptions(TOptionsList& aOptionsList) // FUNCTION
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x11013ec0 ??_GTFXMeshTemplate@@UAEPAXI@Z
+// FUNCTION: SHH 0x11013ec0 ??_GTFXMeshTemplate@@UAEPAXI@Z // FUNCTION: SHH360 0x82842fb8
 

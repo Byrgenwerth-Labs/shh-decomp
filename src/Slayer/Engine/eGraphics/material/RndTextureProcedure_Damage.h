@@ -7,7 +7,7 @@
 
 struct TRndTextureProcedure_Damage : public TRndTextureProcedure
 {
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x11078fc0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x11078fc0 // FUNCTION: SHH360 0x828900e8
 	static const char* XML_GetName() { return "TRndTextureProcedure"; }
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 
@@ -35,7 +35,7 @@ struct TRndTextureProcedure_Damage : public TRndTextureProcedure
 	void ClearSplats();
 	virtual void SynchronizeForMultithreadingInternal();
 	virtual void ExecuteUpdate();
-	virtual void ExecuteVisible(TRndRenderable*) {} // FUNCTION: SHH 0x11078fe0
+	virtual void ExecuteVisible(TRndRenderable*) {} // FUNCTION: SHH 0x11078fe0 // FUNCTION: SHH360 0x828900f8
 private:
 	virtual TRndTextureProcedure* CreateInstance() const;
 	enum BlitMethod
@@ -57,8 +57,8 @@ private:
 	TRndTextureOperator_BlendBlit m_BlendBlitOperator;
 	TRndTextureOperator_RenderImmToTexture m_RenderImmToTextureOperator;
 	TRndTextureProcedureData* m_pProcedureOutputData;
-	virtual unsigned int GetOutputTextureSlotCount() { return 0; } // FUNCTION: SHH 0x11078ff0
-	virtual TRndDynamicTexture* GetOutputTextureInternal(int) { return 0; } // FUNCTION: SHH 0x11079000
+	virtual unsigned int GetOutputTextureSlotCount() { return 0; } // FUNCTION: SHH 0x11078ff0 // FUNCTION: SHH360 0x82890100
+	virtual TRndDynamicTexture* GetOutputTextureInternal(int) { return 0; } // FUNCTION: SHH 0x11079000 // FUNCTION: SHH360 0x82890108
 };
 
 #endif

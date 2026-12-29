@@ -27,12 +27,12 @@
 
 
 
-TAIActionGotoObject::TAIActionGotoObject() // FUNCTION: SHH 0x1067c530
+TAIActionGotoObject::TAIActionGotoObject() // FUNCTION: SHH 0x1067c530 // FUNCTION: SHH360 0x8262bf40
 {
 
 }
 
-TAIActionGotoObject::~TAIActionGotoObject() // FUNCTION: SHH 0x1067c550
+TAIActionGotoObject::~TAIActionGotoObject() // FUNCTION: SHH 0x1067c550 // FUNCTION: SHH360 0x8262bf80
 {
 
 }
@@ -45,7 +45,7 @@ TAIActionGotoObject::~TAIActionGotoObject() // FUNCTION: SHH 0x1067c550
 
 
 
-void TAIActionGotoObject::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x1067c570
+void TAIActionGotoObject::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x1067c570 // FUNCTION: SHH360 0x8262bf90
 {
 	Parent::InitAction(pActionRecord);
 
@@ -71,7 +71,7 @@ void TAIActionGotoObject::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCT
 
 
 
-bool TAIActionGotoObject::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067c5a0
+bool TAIActionGotoObject::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067c5a0 // STUB: SHH360 0x8262c150
 {
 
 
@@ -121,7 +121,7 @@ bool TAIActionGotoObject::ValidateContextPreconditions(TAI* pAI, TAIWorldState& 
 
 
 
-void TAIActionGotoObject::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067c660
+void TAIActionGotoObject::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067c660 // FUNCTION: SHH360 0x8262c208
 {
 
 	unsigned int hObject = GetWorldStateObject(worldState);
@@ -149,7 +149,7 @@ void TAIActionGotoObject::ActivateAction(TAI* pAI, TAIWorldState& worldState) //
 
 
 
-void TAIActionGotoObject::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x1067c6e0
+void TAIActionGotoObject::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x1067c6e0 // FUNCTION: SHH360 0x8262bfd8
 {
 	Parent::DeactivateAction(pAI);
 
@@ -164,7 +164,7 @@ void TAIActionGotoObject::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x1067c6e0
 
 
 
-bool TAIActionGotoObject::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067c710
+bool TAIActionGotoObject::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067c710 // FUNCTION: SHH360 0x8262c010
 {
 	if (!Parent::ValidateAction(pAI))
 	{
@@ -190,7 +190,7 @@ bool TAIActionGotoObject::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067c710
 
 
 
-bool TAIActionGotoObject::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067c750
+bool TAIActionGotoObject::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067c750 // FUNCTION: SHH360 0x8262c078
 {
 	if (StateComplete(pAI, STATE_Goto))
 		return true;
@@ -208,7 +208,7 @@ bool TAIActionGotoObject::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067c750
 
 
 
-void TAIActionGotoObject::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x1067c780
+void TAIActionGotoObject::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x1067c780 // FUNCTION: SHH360 0x8262c298
 {
 	Parent::DebugText(debugText, pAI);
 
@@ -228,7 +228,7 @@ void TAIActionGotoObject::DebugText(TArray<TString>& debugText, TAI* pAI) const 
 
 
 
-unsigned int TAIActionGotoObject::GetWorldStateObject(TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x1067c840
+unsigned int TAIActionGotoObject::GetWorldStateObject(TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x1067c840 // FUNCTION: SHH360 0x8262c0b0
 {
 	TAIWorldStateProperty* pProp = worldStateGoal.GetWSProp(WSK_AtObjectPos);
 	if (pProp && pProp->m_hWSValue)
@@ -241,4 +241,4 @@ unsigned int TAIActionGotoObject::GetWorldStateObject(TAIWorldState& worldStateG
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1067c950 ??_ETAIActionGotoObject@@UAEPAXI@Z
+// FUNCTION: SHH 0x1067c950 ??_ETAIActionGotoObject@@UAEPAXI@Z // FUNCTION: SHH360 0x8262c0f0

@@ -17,12 +17,12 @@ struct TUISilentHillScriptInterface;
 struct TUISilentHillScript : public TUIScript
 {
 	TUISilentHillScript(TUISilentHillScriptInterface* pScriptInterface);
-	// FUNCTION: SHH 0x10d8bf10
-	// FUNCTION: SHH 0x10d8bf40
-	// FUNCTION: SHH 0x10d8bfc0
-	// FUNCTION: SHH 0x10d8bff0
+	// FUNCTION: SHH 0x10d8bf10 // FUNCTION: SHH360 0x82ae8f38
+	// FUNCTION: SHH 0x10d8bf40 // FUNCTION: SHH360 0x82ac0218
+	// FUNCTION: SHH 0x10d8bfc0 // FUNCTION: SHH360 0x82ae8f70
+	// FUNCTION: SHH 0x10d8bff0 // FUNCTION: SHH360 0x82ae8710
 	RTTI_DECLARE(TUISilentHillScript, TUIScript)
-	virtual ~TUISilentHillScript() {} // FUNCTION: SHH 0x10d8bee0
+	virtual ~TUISilentHillScript() {} // FUNCTION: SHH 0x10d8bee0 // FUNCTION: SHH360 0x82abe520
 	TUISilentHillScriptInterface* GetSilentHillScriptInterface() const;
 };
 
@@ -30,10 +30,10 @@ struct TUISilentHillScriptInterface : public TUIScriptInterface
 {
 	TUISilentHillScriptInterface(IUIManager* pManager);
 	virtual ~TUISilentHillScriptInterface();
-	// FUNCTION: SHH 0x10dd5c60
-	// FUNCTION: SHH 0x10dd5c90
-	// FUNCTION: SHH 0x10dd5d10
-	// FUNCTION: SHH 0x10dd5d40
+	// FUNCTION: SHH 0x10dd5c60 // FUNCTION: SHH360 0x82ae8d38
+	// FUNCTION: SHH 0x10dd5c90 // FUNCTION: SHH360 0x82ae8d70
+	// FUNCTION: SHH 0x10dd5d10 // FUNCTION: SHH360 0x82ae8e00
+	// FUNCTION: SHH 0x10dd5d40 // FUNCTION: SHH360 0x82ae87b0
 	RTTI_DECLARE(TUISilentHillScriptInterface, TUIScriptInterface)
 	virtual void ReceiveEvent(int eEventType);
 	virtual void SerializePersistentData(TArchive& archive);
@@ -127,16 +127,16 @@ struct TUISilentHillLoadingScreenScriptInterface : public TUIScriptInterface
 {
 	TUISilentHillLoadingScreenScriptInterface(IUIManager* pManager);
 	virtual ~TUISilentHillLoadingScreenScriptInterface();
-	// FUNCTION: SHH 0x10dd5da0
-	// FUNCTION: SHH 0x10dd5dd0
-	// FUNCTION: SHH 0x10dd5e50
-	// FUNCTION: SHH 0x10dd5e80
+	// FUNCTION: SHH 0x10dd5da0 // FUNCTION: SHH360 0x82ae8e38
+	// FUNCTION: SHH 0x10dd5dd0 // FUNCTION: SHH360 0x82ae8e70
+	// FUNCTION: SHH 0x10dd5e50 // FUNCTION: SHH360 0x82ae8f00
+	// FUNCTION: SHH 0x10dd5e80 // FUNCTION: SHH360 0x82ae8ca0
 	RTTI_DECLARE(TUISilentHillLoadingScreenScriptInterface, TUIScriptInterface)
 	virtual void ReceiveEvent(int eEventType);
 	virtual bool CallScript(TIDString scriptName, TIDString scriptMessage);
 	bool LoadingScreen_IsTitleScreenLoading();
 private:
-	// FUNCTION: SHH 0x10dd5ea0
+	// FUNCTION: SHH 0x10dd5ea0 // FUNCTION: SHH360 0x82ae8cb0
 	virtual float GetElapsedTime() const { return 0.04f; }
 	virtual void CreateScripts();
 };

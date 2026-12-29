@@ -37,7 +37,7 @@ public:
 	virtual bool IsThisInputConsumed(TInvestigationInputEnum input);
 	virtual bool DoesThisInputActivateThisFocusPoint();
 	virtual bool IsCursorInBounds(int player);
-	TInvestigationFocusState_PuzzleDigitLock() // FUNCTION: SHH 0x10e61720
+	TInvestigationFocusState_PuzzleDigitLock() // FUNCTION: SHH 0x10e61720 // STUB: SHH360 0x82b508d8
 		: m_numberOfSlots(0), m_successSlot(0), m_myID(-1), m_currentSlot(0), m_bLeftRight(true),
 		  m_timer(0.0f), unk120(m_timer), m_fTargetRotation(0.0f), m_fCurrentRotation(0.0f),
 		  m_eInput(INPUT_NONE), m_turnSound(""), m_bUpdateInitialOrientation(false)

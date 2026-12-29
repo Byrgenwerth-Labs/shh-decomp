@@ -9,7 +9,7 @@
 
 enum { PROPERTY_READ_ONLY = 1, PROPERTY_WRITE_DEFAULT = 4, PROPERTY_NO_SERIALIZE = 0x100, PROPERTY_DATA_TYPE = 1 };
 
-unsigned char* TPropertyHandler::GetData(int nDataType, unsigned int& nSize) // FUNCTION: SHH 0x10cabf40
+unsigned char* TPropertyHandler::GetData(int nDataType, unsigned int& nSize) // FUNCTION: SHH 0x10cabf40 // FUNCTION: SHH360 0x827d9bb0
 {
 	CRASH_TRACE();
 
@@ -37,7 +37,7 @@ unsigned char* TPropertyHandler::GetData(int nDataType, unsigned int& nSize) // 
 
 	return pReturn;
 }
-bool TPropertyHandler::SetData(int nDataType, unsigned char* pData, unsigned int nSize, bool bArchiveDefaults) // FUNCTION: SHH 0x10cac140
+bool TPropertyHandler::SetData(int nDataType, unsigned char* pData, unsigned int nSize, bool bArchiveDefaults) // FUNCTION: SHH 0x10cac140 // FUNCTION: SHH360 0x827d9cf8
 {
 	CRASH_TRACE();
 
@@ -66,7 +66,7 @@ bool TPropertyHandler::SetData(int nDataType, unsigned char* pData, unsigned int
 }
 
 
-void TPropertyHandler::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10cac340
+void TPropertyHandler::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10cac340 // FUNCTION: SHH360 0x827d9e38
 {
 	CRASH_TRACE();
 
@@ -75,7 +75,7 @@ void TPropertyHandler::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10cac340
 
 
 
-void TPropertyHandler::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0x10cac400
+void TPropertyHandler::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0x10cac400 // FUNCTION: SHH360 0x827d9ec0
 {
 	CRASH_TRACE();
 
@@ -167,4 +167,4 @@ void TPropertyHandler::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 
 	}
 }
 
-// FUNCTION: SHH 0x10cac3e0 ?Reserve@?$TArray@PAUTProperty@@@@QAEXH@Z
+// FUNCTION: SHH 0x10cac3e0 ?Reserve@?$TArray@PAUTProperty@@@@QAEXH@Z // FUNCTION: SHH360 0x827d9ea8

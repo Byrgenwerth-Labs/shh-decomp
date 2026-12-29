@@ -15,7 +15,7 @@
 
 
 
-void char_script_Amnion::SwitchToAmnBellyForward() // FUNCTION: SHH 0x10a87680
+void char_script_Amnion::SwitchToAmnBellyForward() // FUNCTION: SHH 0x10a87680 // STUB: SHH360 0x82dace88
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Amnion);
 	bAmnIsHF = false;
@@ -53,7 +53,7 @@ void char_script_Amnion::SwitchToAmnBellyForward() // FUNCTION: SHH 0x10a87680
 
 
 
-bool char_script_Amnion::UpdateAmnionFacing() // FUNCTION: SHH 0x10a877b0
+bool char_script_Amnion::UpdateAmnionFacing() // FUNCTION: SHH 0x10a877b0 // STUB: SHH360 0x82dad0e0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Amnion);
 	if (c.AI_IsDisabled())
@@ -208,7 +208,7 @@ bool char_script_Amnion::UpdateAmnionFacing() // FUNCTION: SHH 0x10a877b0
 
 
 
-void char_script_Amnion::CheckForLegArmorBreakThrough() // FUNCTION: SHH 0x10a87f00
+void char_script_Amnion::CheckForLegArmorBreakThrough() // FUNCTION: SHH 0x10a87f00 // STUB: SHH360 0x82dacf60
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Amnion);
 	if (c.bAmnIsHF)
@@ -258,7 +258,7 @@ void char_script_Amnion::CheckForLegArmorBreakThrough() // FUNCTION: SHH 0x10a87
 
 
 
-void char_script_Amnion::UpdateAmnionAmbientFX() // FUNCTION: SHH 0x10a880b0
+void char_script_Amnion::UpdateAmnionAmbientFX() // FUNCTION: SHH 0x10a880b0 // STUB: SHH360 0x82dad508
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Amnion);
 	if (c.bAmnIsHF)

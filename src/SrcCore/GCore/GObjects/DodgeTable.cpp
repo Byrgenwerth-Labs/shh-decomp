@@ -395,7 +395,7 @@ static bool ProcessMoveCondition(const char* string, bool required, unsigned int
 
 
 
-bool TDodgeEntry::Process(const char* string, int index) // FUNCTION: SHH 0x10701370
+bool TDodgeEntry::Process(const char* string, int index) // FUNCTION: SHH 0x10701370 // FUNCTION: SHH360 0x82682fe0
 {
 	ASSERT(index < LAST_DODGETABLE_INDEX);
 
@@ -477,7 +477,7 @@ bool TDodgeEntry::Process(const char* string, int index) // FUNCTION: SHH 0x1070
 
 
 
-TDodgeTable* TDodgeTable::Cache(const char* szTableName, const scripting::TScriptCharacter* pDst, unsigned char type) // FUNCTION: SHH 0x10701ca0
+TDodgeTable* TDodgeTable::Cache(const char* szTableName, const scripting::TScriptCharacter* pDst, unsigned char type) // FUNCTION: SHH 0x10701ca0 // FUNCTION: SHH360 0x82683f50
 {
 	if (!szTableName)
 	{
@@ -527,7 +527,7 @@ TDodgeTable* TDodgeTable::Cache(const char* szTableName, const scripting::TScrip
 
 
 
-void TDodgeTable::Uncache(TDodgeTable* pTable, bool bDeleteIfNoRefs) // FUNCTION: SHH 0x10702010
+void TDodgeTable::Uncache(TDodgeTable* pTable, bool bDeleteIfNoRefs) // FUNCTION: SHH 0x10702010 // FUNCTION: SHH360 0x82683478
 {
 	if (!pTable)
 	{
@@ -557,7 +557,7 @@ void TDodgeTable::Uncache(TDodgeTable* pTable, bool bDeleteIfNoRefs) // FUNCTION
 	}
 }
 
-TDodgeTable* TDodgeTable::LoadTable(const TString& fullPath) // FUNCTION: SHH 0x10702120
+TDodgeTable* TDodgeTable::LoadTable(const TString& fullPath) // FUNCTION: SHH 0x10702120 // STUB: SHH360 0x826838a0
 {
 	TCSVTable csv;
 	if (!csv.LoadTable(fullPath)) {
@@ -650,12 +650,12 @@ TDodgeTable* TDodgeTable::LoadTable(const TString& fullPath) // FUNCTION: SHH 0x
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10702f00 ??_ETDodgeTable@@UAEPAXI@Z
-// FUNCTION: SHH 0x10702fb0 ??0TDodgeEntry@@QAE@XZ
-// FUNCTION: SHH 0x10703060 ??0TAIDefenseEntry@@QAE@XZ
-// FUNCTION: SHH 0x107030d0 ??1TAIDefenseEntry@@QAE@XZ
-// FUNCTION: SHH 0x10703220 ??1TDodgeEntry@@QAE@XZ
+// FUNCTION: SHH 0x10702f00 ??_ETDodgeTable@@UAEPAXI@Z // FUNCTION: SHH360 0x82683840
+// FUNCTION: SHH 0x10702fb0 ??0TDodgeEntry@@QAE@XZ // FUNCTION: SHH360 0x82683410
+// FUNCTION: SHH 0x10703060 ??0TAIDefenseEntry@@QAE@XZ // FUNCTION: SHH360 0x82683398
+// FUNCTION: SHH 0x107030d0 ??1TAIDefenseEntry@@QAE@XZ // FUNCTION: SHH360 0x826833d8
+// FUNCTION: SHH 0x10703220 ??1TDodgeEntry@@QAE@XZ // FUNCTION: SHH360 0x826835e0
 
-// FUNCTION: SHH 0x10703140 ??$ClearAndDelete@U?$TArray@PAUTDodgeEntry@@@@@@YAXAAU?$TArray@PAUTDodgeEntry@@@@@Z
+// FUNCTION: SHH 0x10703140 ??$ClearAndDelete@U?$TArray@PAUTDodgeEntry@@@@@@YAXAAU?$TArray@PAUTDodgeEntry@@@@@Z // FUNCTION: SHH360 0x82683698
 template void ClearAndDelete<TArray<TDodgeEntry*> >(TArray<TDodgeEntry*>&);
 

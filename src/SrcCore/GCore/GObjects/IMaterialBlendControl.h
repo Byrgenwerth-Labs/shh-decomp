@@ -33,7 +33,7 @@ struct TGTickParams;
 
 struct IMaterialBlendControl : public IEntity
 {
-	INSTANCE_DECLARE(IMaterialBlendControl, IEntity, true) // FUNCTION: SHH 0x102ac970 // FUNCTION: SHH 0x102ac9a0 // FUNCTION: SHH 0x102aca30 // FUNCTION: SHH 0x102aca60 // FUNCTION: SHH 0x102aca80
+	INSTANCE_DECLARE(IMaterialBlendControl, IEntity, true) // FUNCTION: SHH 0x102ac970 // FUNCTION: SHH 0x102ac9a0 // FUNCTION: SHH 0x102aca30 // FUNCTION: SHH 0x102aca60 // FUNCTION: SHH 0x102aca80 // FUNCTION: SHH360 0x8238e660 // FUNCTION: SHH360 0x8238e698 // FUNCTION: SHH360 0x8238e728 // FUNCTION: SHH360 0x8238e648 // FUNCTION: SHH360 0x8238e658
 private:
 	void FindMeshes(); // imaterialblendcontrol.cpp:162
 	void ForgetMeshes(); // imaterialblendcontrol.cpp:253

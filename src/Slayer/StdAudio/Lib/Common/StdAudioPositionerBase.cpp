@@ -17,7 +17,7 @@
 
 
 
-StdAudio::StdAudioPositionerBase::StdAudioPositionerBase() // FUNCTION: SHH 0x10c519d0
+StdAudio::StdAudioPositionerBase::StdAudioPositionerBase() // FUNCTION: SHH 0x10c519d0 // STUB: SHH360 0x82bcfa88
 {
 	m_ppfInput = 0;
 	m_ppOutput = 0;
@@ -30,7 +30,7 @@ StdAudio::StdAudioPositionerBase::StdAudioPositionerBase() // FUNCTION: SHH 0x10
 		m_fScale[i] = 1.0f;
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioPositionerBase::DetermineOutputChannels() // FUNCTION: SHH 0x10c51a70
+StdAudio::SA_ERROR StdAudio::StdAudioPositionerBase::DetermineOutputChannels() // FUNCTION: SHH 0x10c51a70 // STUB: SHH360 0x82bd02c8
 {
 	int idSpeaker = m_pContext->Find("Default Output");
 	if (IsError(idSpeaker))
@@ -52,7 +52,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPositionerBase::DetermineOutputChannels() /
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioPositionerBase::Attach() // FUNCTION: SHH 0x10c51ba0
+StdAudio::SA_ERROR StdAudio::StdAudioPositionerBase::Attach() // FUNCTION: SHH 0x10c51ba0 // STUB: SHH360 0x82bd03e0
 {
 	SA_ERROR error = DetermineOutputChannels();
 	if (IsError(error))
@@ -74,7 +74,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPositionerBase::Attach() // FUNCTION: SHH 0
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioPositionerBase::CheckImpedance() // FUNCTION: SHH 0x10c51c60
+StdAudio::SA_ERROR StdAudio::StdAudioPositionerBase::CheckImpedance() // FUNCTION: SHH 0x10c51c60 // STUB: SHH360 0x82bcfb10
 {
 	StdAudioPlug* pOutput = GetOutputPlug();
 	if (!IsError(pOutput) && m_nChannels != pOutput->m_MinorType.m_NumChannels)
@@ -102,7 +102,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPositionerBase::CheckImpedance() // FUNCTIO
 
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioPositionerBase::Detach() // FUNCTION: SHH 0x10c51ce0
+StdAudio::SA_ERROR StdAudio::StdAudioPositionerBase::Detach() // FUNCTION: SHH 0x10c51ce0 // STUB: SHH360 0x82bcfbb0
 {
 	if (m_ppfInput)
 		m_ppfInput->RemoveReader(m_Id);
@@ -112,7 +112,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPositionerBase::Detach() // FUNCTION: SHH 0
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioPositionerBase::CreatePatches() // FUNCTION: SHH 0x10c51d30
+StdAudio::SA_ERROR StdAudio::StdAudioPositionerBase::CreatePatches() // FUNCTION: SHH 0x10c51d30 // STUB: SHH360 0x82bcfc08
 {
 	if (m_nChannels == 0)
 	{
@@ -123,7 +123,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPositionerBase::CreatePatches() // FUNCTION
 	return StdAudioPipe::CreatePatches();
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioPositionerBase::CreatePlugs() // FUNCTION: SHH 0x10c51d80
+StdAudio::SA_ERROR StdAudio::StdAudioPositionerBase::CreatePlugs() // FUNCTION: SHH 0x10c51d80 // STUB: SHH360 0x82bcfc78
 {
 
 
@@ -152,7 +152,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPositionerBase::CreatePlugs() // FUNCTION: 
 
 }
 
-unsigned int StdAudio::StdAudioPositionerBase::CalculateRequestedOutputSamples(const double& timeToWork) // FUNCTION: SHH 0x10c51e30
+unsigned int StdAudio::StdAudioPositionerBase::CalculateRequestedOutputSamples(const double& timeToWork) // FUNCTION: SHH 0x10c51e30 // STUB: SHH360 0x82bcfd48
 {
 	if (!m_nChannels)
 		return 0;
@@ -168,7 +168,7 @@ unsigned int StdAudio::StdAudioPositionerBase::CalculateRequestedOutputSamples(c
 
 }
 
-unsigned int StdAudio::StdAudioPositionerBase::CalculateRequestedInputSamples(unsigned int nActualOutputSamples) // FUNCTION: SHH 0x10c51e80
+unsigned int StdAudio::StdAudioPositionerBase::CalculateRequestedInputSamples(unsigned int nActualOutputSamples) // FUNCTION: SHH 0x10c51e80 // STUB: SHH360 0x82bcfdc0
 {
 	if (!m_nChannels)
 		return 0;
@@ -176,7 +176,7 @@ unsigned int StdAudio::StdAudioPositionerBase::CalculateRequestedInputSamples(un
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioPositionerBase::GetEffectRatio(unsigned int& nDividend, unsigned int& nDivisor) // FUNCTION: SHH 0x10c51ec0
+StdAudio::SA_ERROR StdAudio::StdAudioPositionerBase::GetEffectRatio(unsigned int& nDividend, unsigned int& nDivisor) // FUNCTION: SHH 0x10c51ec0 // STUB: SHH360 0x82bcfde8
 {
 	nDividend = m_MinorType.m_NumChannels;
 	nDivisor = m_nChannels;
@@ -187,7 +187,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioPositionerBase::GetEffectRatio(unsigned int
 
 }
 
-void StdAudio::StdAudioPositionerBase::RenderMono(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c51f00
+void StdAudio::StdAudioPositionerBase::RenderMono(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c51f00 // STUB: SHH360 0x82bcfe20
 {
 	unsigned int iFirstIndex = 0;
 	unsigned int iSecondIndex = 0;
@@ -230,7 +230,7 @@ void StdAudio::StdAudioPositionerBase::RenderMono(unsigned int& nActualInputSamp
 
 
 
-void StdAudio::StdAudioPositionerBase::RenderLowFrequencyEffect(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c52090
+void StdAudio::StdAudioPositionerBase::RenderLowFrequencyEffect(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c52090 // STUB: SHH360 0x82bcff28
 {
 	unsigned int nChannels = m_nChannels;
 	nActualOutputSamples -= m_nChannels * nActualInputSamples;
@@ -244,7 +244,7 @@ void StdAudio::StdAudioPositionerBase::RenderLowFrequencyEffect(unsigned int& nA
 
 
 
-void StdAudio::StdAudioPositionerBase::RenderGeneric(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c52120
+void StdAudio::StdAudioPositionerBase::RenderGeneric(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c52120 // STUB: SHH360 0x82bcffa8
 {
 	unsigned int nIncomingMultiSamples = nActualInputSamples / m_MinorType.m_NumChannels;
 	unsigned int nOutgoingMultiSamples = nActualOutputSamples / m_nChannels;
@@ -293,7 +293,7 @@ void StdAudio::StdAudioPositionerBase::RenderGeneric(unsigned int& nActualInputS
 
 
 
-void StdAudio::StdAudioPositionerBase::RenderStereo(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c52360
+void StdAudio::StdAudioPositionerBase::RenderStereo(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c52360 // STUB: SHH360 0x82bd0138
 {
 	unsigned int nInputFrames = nActualInputSamples / m_MinorType.m_NumChannels;
 	unsigned int nOutputFrames = nActualOutputSamples / m_nChannels;
@@ -312,7 +312,7 @@ void StdAudio::StdAudioPositionerBase::RenderStereo(unsigned int& nActualInputSa
 
 
 
-void StdAudio::StdAudioPositionerBase::Render(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c52460
+void StdAudio::StdAudioPositionerBase::Render(unsigned int& nActualInputSamples, float*& pfInput, unsigned int& nActualOutputSamples, float*& pfOutput) // FUNCTION: SHH 0x10c52460 // STUB: SHH360 0x82bd01d0
 {
 	if (m_MinorType.m_NumChannels == 1)
 	{
@@ -347,12 +347,12 @@ void StdAudio::StdAudioPositionerBase::Render(unsigned int& nActualInputSamples,
 
 
 
-bool StdAudio::StdAudioPositionerBase::GetLowFrequencyEffectChannel() // FUNCTION: SHH 0x10c52540
+bool StdAudio::StdAudioPositionerBase::GetLowFrequencyEffectChannel() // FUNCTION: SHH 0x10c52540 // STUB: SHH360 0x82bd0248
 {
 	return m_bLowFrequencyEffectChannel;
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioPositionerBase::SetLowFrequencyEffectChannel(bool bIsLowFrequencyEffectChannel) // FUNCTION: SHH 0x10c52560
+StdAudio::SA_ERROR StdAudio::StdAudioPositionerBase::SetLowFrequencyEffectChannel(bool bIsLowFrequencyEffectChannel) // FUNCTION: SHH 0x10c52560 // STUB: SHH360 0x82bd0250
 {
 	m_bLowFrequencyEffectChannel = bIsLowFrequencyEffectChannel;
 	return SA_ERROR_OK;
@@ -360,4 +360,4 @@ StdAudio::SA_ERROR StdAudio::StdAudioPositionerBase::SetLowFrequencyEffectChanne
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10c52870 ??_EStdAudioPositionerBase@StdAudio@@UAEPAXI@Z
+// FUNCTION: SHH 0x10c52870 ??_EStdAudioPositionerBase@StdAudio@@UAEPAXI@Z // STUB: SHH360 0x82bd0260

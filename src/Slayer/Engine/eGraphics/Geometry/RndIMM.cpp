@@ -113,7 +113,7 @@ enum { RND_IMM_CONSTRUCTED = 0x10 };
 enum { IMM_MAX_ORDINALS = 4 };
 
 
-TRndImmGeometryBatch::TRndImmGeometryBatch(unsigned int numHandles) // FUNCTION: SHH 0x11044e80
+TRndImmGeometryBatch::TRndImmGeometryBatch(unsigned int numHandles) // FUNCTION: SHH 0x11044e80 // STUB: SHH360 0x82862028
 {
 	m_pHandles = reinterpret_cast<TRndImmGeometry*>(new unsigned char[numHandles * sizeof(TRndImmGeometry)]);
 	if (m_pHandles)
@@ -147,7 +147,7 @@ TRndImmGeometryBatch::TRndImmGeometryBatch(unsigned int numHandles) // FUNCTION:
 }
 
 
-TRndImmGeometryBatch::~TRndImmGeometryBatch() // FUNCTION: SHH 0x11044f70
+TRndImmGeometryBatch::~TRndImmGeometryBatch() // FUNCTION: SHH 0x11044f70 // STUB: SHH360 0x828620d8
 {
 	TRndImmGeometry* pHandle = m_pHandles;
 	while (m_numHandles--)
@@ -174,7 +174,7 @@ TRndImmGeometryBatch::~TRndImmGeometryBatch() // FUNCTION: SHH 0x11044f70
 
 
 
-void TRndImmBank::Create(const int allocatedBytes, eIMMBankType bankType) // FUNCTION: SHH 0x11045020
+void TRndImmBank::Create(const int allocatedBytes, eIMMBankType bankType) // FUNCTION: SHH 0x11045020 // STUB: SHH360 0x82862178
 {
 	m_totalSpace = allocatedBytes;
 	m_allocatedSpace = 0;
@@ -182,7 +182,7 @@ void TRndImmBank::Create(const int allocatedBytes, eIMMBankType bankType) // FUN
 }
 
 
-void TRndImmBank::Destroy(eIMMBankType bankType) // FUNCTION: SHH 0x11045050
+void TRndImmBank::Destroy(eIMMBankType bankType) // FUNCTION: SHH 0x11045050 // STUB: SHH360 0x82862190
 {
 	if (bankType == IMMBANKTYPE_VERTEX)
 	{
@@ -196,7 +196,7 @@ void TRndImmBank::Destroy(eIMMBankType bankType) // FUNCTION: SHH 0x11045050
 	m_totalSpace = 0;
 	m_pBuffer = 0;
 }
-void TRndImmBankPool::Create(const unsigned int allocatedBanks, const int allocatedBytes, const int remainderBytes, eIMMBankType bankType) // FUNCTION: SHH 0x110450a0
+void TRndImmBankPool::Create(const unsigned int allocatedBanks, const int allocatedBytes, const int remainderBytes, eIMMBankType bankType) // FUNCTION: SHH 0x110450a0 // STUB: SHH360 0x828621e0
 {
 	m_numBanksAllocated = static_cast<unsigned short>(allocatedBanks);
 	m_bankType = static_cast<unsigned short>(bankType);
@@ -215,7 +215,7 @@ void TRndImmBankPool::Create(const unsigned int allocatedBanks, const int alloca
 
 }
 
-void TRndImmBankPool::Destroy() // FUNCTION: SHH 0x11045150
+void TRndImmBankPool::Destroy() // FUNCTION: SHH 0x11045150 // STUB: SHH360 0x82862270
 {
 	for (unsigned int i = 0; i < RND_IMM_NUM_BUFFER_SETS; ++i)
 	{
@@ -229,7 +229,7 @@ void TRndImmBankPool::Destroy() // FUNCTION: SHH 0x11045150
 }
 
 
-void TRndImmBankPool::OnMapUnload() // FUNCTION: SHH 0x110451d0
+void TRndImmBankPool::OnMapUnload() // FUNCTION: SHH 0x110451d0 // STUB: SHH360 0x828622f8
 {
 	for (unsigned int i = 0; i < RND_IMM_NUM_BUFFER_SETS; ++i)
 	{
@@ -250,7 +250,7 @@ void TRndImmBankPool::OnMapUnload() // FUNCTION: SHH 0x110451d0
 }
 
 
-unsigned int TRndImmBankPool::GetBuffer(const unsigned int numElements, const int elementSize, void** ppBuffer) // FUNCTION: SHH 0x110452c0
+unsigned int TRndImmBankPool::GetBuffer(const unsigned int numElements, const int elementSize, void** ppBuffer) // FUNCTION: SHH 0x110452c0 // STUB: SHH360 0x82862390
 {
 	const unsigned int bufferIndex = s_bankBufferIndex[0];
 	for (unsigned short i = 0; i < m_numBanksAllocated; ++i)
@@ -308,7 +308,7 @@ unsigned int TRndImmBankPool::GetBuffer(const unsigned int numElements, const in
 
 
 
-void TRndImmStream::Init(const int memoryAllowance) // FUNCTION: SHH 0x11045420
+void TRndImmStream::Init(const int memoryAllowance) // FUNCTION: SHH 0x11045420 // STUB: SHH360 0x828624d8
 {
 	for (int i = 0; i < RND_IMM_NUM_BUFFER_SETS; ++i)
 	{
@@ -349,7 +349,7 @@ void TRndImmStream::Init(const int memoryAllowance) // FUNCTION: SHH 0x11045420
 
 
 
-void TRndImmStream::ShutDown() // FUNCTION: SHH 0x11045540
+void TRndImmStream::ShutDown() // FUNCTION: SHH 0x11045540 // STUB: SHH360 0x828625a0
 {
 	for (int i = 0; i < RND_IMM_NUM_BUFFER_SETS; ++i)
 	{
@@ -360,7 +360,7 @@ void TRndImmStream::ShutDown() // FUNCTION: SHH 0x11045540
 }
 
 
-void TRndImmStream::OnMapUnload() // FUNCTION: SHH 0x11045590
+void TRndImmStream::OnMapUnload() // FUNCTION: SHH 0x11045590 // STUB: SHH360 0x828625f8
 {
 	for (int i = 0; i < RND_IMM_NUM_BUFFER_SETS; ++i)
 	{
@@ -371,7 +371,7 @@ void TRndImmStream::OnMapUnload() // FUNCTION: SHH 0x11045590
 
 
 
-void TRndImmGeometry::Init(const int numHandles, const int numPreAllocHandles, const int numPreAllocMaterials, const int memoryAllowance, const int resolutionWidth, const int resolutionHeight, const int virtualScreenWidth, const int virtualScreenHeight) // FUNCTION: SHH 0x110455e0
+void TRndImmGeometry::Init(const int numHandles, const int numPreAllocHandles, const int numPreAllocMaterials, const int memoryAllowance, const int resolutionWidth, const int resolutionHeight, const int virtualScreenWidth, const int virtualScreenHeight) // FUNCTION: SHH 0x110455e0 // STUB: SHH360 0x82865558
 {
 	Mem_PushCategory("IMM Handles", MEMORYGROUP_RENDERER_SYSTEM);
 	for (int i = 0; i < RND_IMM_NUM_BUFFER_SETS; ++i)
@@ -499,7 +499,7 @@ void TRndImmGeometry::Init(const int numHandles, const int numPreAllocHandles, c
 }
 
 
-void TRndImmGeometry::ShutDown() // FUNCTION: SHH 0x11045bf0
+void TRndImmGeometry::ShutDown() // FUNCTION: SHH 0x11045bf0 // STUB: SHH360 0x828663f8
 {
 	for (int i = 0; i < RND_IMM_NUM_BUFFER_SETS; ++i)
 	{
@@ -542,7 +542,7 @@ void TRndImmGeometry::ShutDown() // FUNCTION: SHH 0x11045bf0
 }
 
 
-void TRndImmGeometry::OnMapUnload() // FUNCTION: SHH 0x11045d30
+void TRndImmGeometry::OnMapUnload() // FUNCTION: SHH 0x11045d30 // STUB: SHH360 0x828661f0
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_IMMEDIATEMODE_HANDLE));
 
@@ -674,7 +674,7 @@ void TRndImmGeometry::OnMapUnload() // FUNCTION: SHH 0x11045d30
 }
 
 
-TRndImmGeometry::TRndImmGeometry() // FUNCTION: SHH 0x11046050
+TRndImmGeometry::TRndImmGeometry() // FUNCTION: SHH 0x11046050 // STUB: SHH360 0x82865a50
 {
 	m_pImmMaterial = 0;
 	m_pMaterial = 0;
@@ -702,7 +702,7 @@ TRndImmGeometry::TRndImmGeometry() // FUNCTION: SHH 0x11046050
 	SetAsStatic();
 }
 
-TRndImmGeometry::~TRndImmGeometry() // FUNCTION: SHH 0x11046240
+TRndImmGeometry::~TRndImmGeometry() // FUNCTION: SHH 0x11046240 // STUB: SHH360 0x82865008
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_IMMEDIATEMODE_HANDLE));
 
@@ -729,7 +729,7 @@ TRndImmGeometry::~TRndImmGeometry() // FUNCTION: SHH 0x11046240
 }
 
 
-void TRndImmGeometry::FreeVtxData() // FUNCTION: SHH 0x11046330
+void TRndImmGeometry::FreeVtxData() // FUNCTION: SHH 0x11046330 // STUB: SHH360 0x82864348
 {
 	if (m_handlePoolIndex != RND_IMM_UNUSED_HANDLE)
 	{
@@ -746,7 +746,7 @@ void TRndImmGeometry::FreeVtxData() // FUNCTION: SHH 0x11046330
 }
 
 
-inline void TRndImmGeometry::FreeMaterial() // FUNCTION: SHH 0x11048d90
+inline void TRndImmGeometry::FreeMaterial() // FUNCTION: SHH 0x11048d90 // STUB: SHH360 0x828626a0
 {
 	if (m_pImmMaterial)
 	{
@@ -762,13 +762,13 @@ inline void TRndImmGeometry::FreeMaterial() // FUNCTION: SHH 0x11048d90
 }
 
 
-void TRndImmGeometry::MarkForDeletion() // FUNCTION: SHH 0x110463a0
+void TRndImmGeometry::MarkForDeletion() // FUNCTION: SHH 0x110463a0 // STUB: SHH360 0x82862730
 {
 	TRndDeviceManager::AddDeadRenderable(this);
 }
 
 
-void TRndImmStreamFormat::Clean() // FUNCTION: SHH 0x110463c0
+void TRndImmStreamFormat::Clean() // FUNCTION: SHH 0x110463c0 // STUB: SHH360 0x82862738
 {
 	for (int i = 0; i < static_cast<int>(sizeof(m_element) / sizeof(m_element[0])); ++i)
 	{
@@ -782,7 +782,7 @@ void TRndImmStreamFormat::Clean() // FUNCTION: SHH 0x110463c0
 }
 
 
-void TRndImmStreamFormat::SetStreamFormat(TRndVtxFormat* pVtxFormat, unsigned short streamID) // FUNCTION: SHH 0x11046420
+void TRndImmStreamFormat::SetStreamFormat(TRndVtxFormat* pVtxFormat, unsigned short streamID) // FUNCTION: SHH 0x11046420 // STUB: SHH360 0x82862778
 {
 	if (pVtxFormat)
 	{
@@ -838,7 +838,7 @@ void TRndImmStreamFormat::SetStreamFormat(TRndVtxFormat* pVtxFormat, unsigned sh
 }
 
 
-void TRndImmGeometry::SetVertexFormat(const TRndVtxFormat* pFormat) // FUNCTION: SHH 0x11046610
+void TRndImmGeometry::SetVertexFormat(const TRndVtxFormat* pFormat) // FUNCTION: SHH 0x11046610 // STUB: SHH360 0x82864408
 {
 	TRndVtxFormat* pVtxFormat = const_cast<TRndVtxFormat*>(pFormat);
 	TRndImmStream* pStreams = m_dataStream[m_renderBufferIndex];
@@ -857,7 +857,7 @@ void TRndImmGeometry::SetVertexFormat(const TRndVtxFormat* pFormat) // FUNCTION:
 }
 
 
-void TRndImmGeometry::SetWorldMtx(const TMatrix4* pMatrix) // FUNCTION: SHH 0x11046690
+void TRndImmGeometry::SetWorldMtx(const TMatrix4* pMatrix) // FUNCTION: SHH 0x11046690 // STUB: SHH360 0x82864468
 {
 	if (m_coordSystem == RND3DCOORD)
 	{
@@ -884,7 +884,7 @@ void TRndImmGeometry::SetWorldMtx(const TMatrix4* pMatrix) // FUNCTION: SHH 0x11
 }
 
 
-void TRndImmGeometry::SetBound(const TBoundSphere& bound) // FUNCTION: SHH 0x110467a0
+void TRndImmGeometry::SetBound(const TBoundSphere& bound) // FUNCTION: SHH 0x110467a0 // STUB: SHH360 0x828645d0
 {
 	m_boundSphere[m_renderBufferIndex] = bound;
 	m_stateFlags[m_renderBufferIndex] += 0x400000;
@@ -894,7 +894,7 @@ void TRndImmGeometry::SetBound(const TBoundSphere& bound) // FUNCTION: SHH 0x110
 }
 
 
-TRndImmMaterial* TRndImmGeometry::CreateMaterial(TRndTexture* pTexture, const unsigned int renderStateFlags, TRndFinalBlendType blendType, TRndAlphaTestType alphaTestType, float alphaTestThreshold) // FUNCTION: SHH 0x11046830
+TRndImmMaterial* TRndImmGeometry::CreateMaterial(TRndTexture* pTexture, const unsigned int renderStateFlags, TRndFinalBlendType blendType, TRndAlphaTestType alphaTestType, float alphaTestThreshold) // FUNCTION: SHH 0x11046830 // STUB: SHH360 0x82865c28
 {
 	TCriticalSectionLocker locker(TCriticalSection::StdCriticalSection(STD_CRITSEC_IMMEDIATEMODE_MATERIAL));
 
@@ -960,7 +960,7 @@ TRndImmMaterial* TRndImmGeometry::CreateMaterial(TRndTexture* pTexture, const un
 }
 
 
-void TRndImmGeometry::InitialiseBatch(const unsigned int primType, const int maxVertices, const unsigned int buffType, const unsigned int vtxComponents, const eRndCoordSystem coordSystem) // FUNCTION: SHH 0x11046af0
+void TRndImmGeometry::InitialiseBatch(const unsigned int primType, const int maxVertices, const unsigned int buffType, const unsigned int vtxComponents, const eRndCoordSystem coordSystem) // FUNCTION: SHH 0x11046af0 // STUB: SHH360 0x82864688
 {
 	const unsigned int multiStripMask = primType & 0x40;
 	const unsigned int basePrim = primType & 0x3f;
@@ -1015,7 +1015,7 @@ void TRndImmGeometry::InitialiseBatch(const unsigned int primType, const int max
 }
 
 
-TRndImmGeometry* TRndImmGeometry::CreateBatch(const unsigned int primType, const int maxVertices, const unsigned int buffType, const unsigned int vtxComponents, const eRndCoordSystem coordSystem) // FUNCTION: SHH 0x11046e60
+TRndImmGeometry* TRndImmGeometry::CreateBatch(const unsigned int primType, const int maxVertices, const unsigned int buffType, const unsigned int vtxComponents, const eRndCoordSystem coordSystem) // FUNCTION: SHH 0x11046e60 // STUB: SHH360 0x82865ea0
 {
 
 	TCriticalSectionLocker locker(TCriticalSection::StdCriticalSection(STD_CRITSEC_IMMEDIATEMODE_HANDLE));
@@ -1104,7 +1104,7 @@ TRndImmGeometry* TRndImmGeometry::CreateBatch(const unsigned int primType, const
 }
 
 
-void TRndImmGeometry::SetMaterial(const TResource<TRndMaterial>& pMaterial, TRndImmMaterial* pImmMaterial) // FUNCTION: SHH 0x110470a0
+void TRndImmGeometry::SetMaterial(const TResource<TRndMaterial>& pMaterial, TRndImmMaterial* pImmMaterial) // FUNCTION: SHH 0x110470a0 // STUB: SHH360 0x82864990
 {
 	FreeMaterial();
 	if (pImmMaterial)
@@ -1118,7 +1118,7 @@ void TRndImmGeometry::SetMaterial(const TResource<TRndMaterial>& pMaterial, TRnd
 	m_pMaterial->AttachToRenderable(this);
 	m_pImmMaterial = pImmMaterial;
 }
-void TRndImmGeometry::AddToRenderList(const int renderPipeID, const int numVerts) // FUNCTION: SHH 0x11047110
+void TRndImmGeometry::AddToRenderList(const int renderPipeID, const int numVerts) // FUNCTION: SHH 0x11047110 // STUB: SHH360 0x82864a48
 {
 	ASSERTMSG((renderPipeID > -1) && (renderPipeID < Int(TRndScene::GetNumActiveLists())), TString("Invalid render list!"));
 	ASSERTMSG(m_pMaterial.IsPtrValid(), TString("TRndImmGeometry::AddToRenderList::No material defined! You need to set a material for the ImmGeometry before rendering!"));
@@ -1131,13 +1131,13 @@ void TRndImmGeometry::AddToRenderList(const int renderPipeID, const int numVerts
 
 
 
-void TRndImmGeometry::PrepareRender() // FUNCTION: SHH 0x11047310
+void TRndImmGeometry::PrepareRender() // FUNCTION: SHH 0x11047310 // STUB: SHH360 0x82862928
 {
 	TRndCameraState::SetWorldMtx((m_flags & RND_IMM_HAS_WORLD_MATRIX) ? m_worldTransform : 0);
 }
 
 
-void TRndImmGeometry::SwapBuffers() // FUNCTION: SHH 0x110473a0
+void TRndImmGeometry::SwapBuffers() // FUNCTION: SHH 0x110473a0 // STUB: SHH360 0x828629b8
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_IMMEDIATEMODE_HANDLE));
 
@@ -1182,7 +1182,7 @@ void TRndImmGeometry::SwapBuffers() // FUNCTION: SHH 0x110473a0
 
 
 
-void TRndImmGeometry::SynchronizeForMultiThreading() // FUNCTION: SHH 0x11047520
+void TRndImmGeometry::SynchronizeForMultiThreading() // FUNCTION: SHH 0x11047520 // STUB: SHH360 0x828650c8
 {
 
 
@@ -1213,7 +1213,7 @@ void TRndImmGeometry::SynchronizeForMultiThreading() // FUNCTION: SHH 0x11047520
 
 
 
-void TRndInstancedImmGeometry::AddToRenderList(const int renderPipeID) // FUNCTION: SHH 0x11047530
+void TRndInstancedImmGeometry::AddToRenderList(const int renderPipeID) // FUNCTION: SHH 0x11047530 // STUB: SHH360 0x82862ae0
 {
 	ASSERTMSG((renderPipeID > -1) && (renderPipeID < Int(TRndScene::GetNumActiveLists())), TString("Invalid render list!"));
 
@@ -1229,19 +1229,19 @@ void TRndInstancedImmGeometry::AddToRenderList(const int renderPipeID) // FUNCTI
 
 
 
-void TRndInstancedImmGeometry::Render() // FUNCTION: SHH 0x11047660
+void TRndInstancedImmGeometry::Render() // FUNCTION: SHH 0x11047660 // STUB: SHH360 0x82862c88
 {
 	m_pTemplateGeometry->Render();
 }
 
 
-void TRndInstancedImmGeometry::PrepareRender() // FUNCTION: SHH 0x11047690
+void TRndInstancedImmGeometry::PrepareRender() // FUNCTION: SHH 0x11047690 // STUB: SHH360 0x82862ca0
 {
 	TRndCameraState::SetWorldMtx(m_worldTransform);
 }
 
 
-void TRndInstancedImmGeometry::SynchronizeForMultiThreading() // FUNCTION: SHH 0x11047700
+void TRndInstancedImmGeometry::SynchronizeForMultiThreading() // FUNCTION: SHH 0x11047700 // STUB: SHH360 0x82864c50
 {
 
 
@@ -1268,7 +1268,7 @@ void TRndInstancedImmGeometry::SynchronizeForMultiThreading() // FUNCTION: SHH 0
 
 
 
-TRndImmMaterialBatch::TRndImmMaterialBatch(unsigned int numMaterials) // FUNCTION: SHH 0x11047710
+TRndImmMaterialBatch::TRndImmMaterialBatch(unsigned int numMaterials) // FUNCTION: SHH 0x11047710 // STUB: SHH360 0x828651a0
 {
 	TRndImmMaterial* pImmMat = new TRndImmMaterial[numMaterials];
 	TResource<TRndMaterial_IMM>* pMat = new TResource<TRndMaterial_IMM>[numMaterials];
@@ -1327,7 +1327,7 @@ TRndImmMaterialBatch::TRndImmMaterialBatch(unsigned int numMaterials) // FUNCTIO
 }
 
 
-TRndImmMaterialBatch::~TRndImmMaterialBatch() // FUNCTION: SHH 0x11047a00
+TRndImmMaterialBatch::~TRndImmMaterialBatch() // FUNCTION: SHH 0x11047a00 // STUB: SHH360 0x82866068
 {
 	for (unsigned int i = 0; i < m_numMaterials; ++i)
 	{
@@ -1362,7 +1362,7 @@ TRndImmMaterialBatch::~TRndImmMaterialBatch() // FUNCTION: SHH 0x11047a00
 
 
 
-void TRndImm::AddSquare(const TVector& p0, const TVector& p1, const TVector& p2, const TVector& p3, const TColor& c0, const TColor& c1, const TColor& c2, const TColor& c3, const TVector2& uv0, const TVector2& uv1, const TVector2& uv2, const TVector2& uv3) // FUNCTION: SHH 0x11047b60
+void TRndImm::AddSquare(const TVector& p0, const TVector& p1, const TVector& p2, const TVector& p3, const TColor& c0, const TColor& c1, const TColor& c2, const TColor& c3, const TVector2& uv0, const TVector2& uv1, const TVector2& uv2, const TVector2& uv3) // FUNCTION: SHH 0x11047b60 // STUB: SHH360 0x82862d20
 {
 	TRndImmHelperData& helperData = s_helperData[0];
 	TRndImmStreamAPI* pStream = helperData.m_pIMMStream;
@@ -1389,7 +1389,7 @@ void TRndImm::AddSquare(const TVector& p0, const TVector& p1, const TVector& p2,
 }
 
 
-void TRndImmGeometry::AddSquare(const TVector& p0, const TVector& p1, const TVector& p2, const TVector& p3, const TColor& c0, const TColor& c1, const TColor& c2, const TColor& c3, const TVector2& uv0, const TVector2& uv1, const TVector2& uv2, const TVector2& uv3) // FUNCTION: SHH 0x11047d90
+void TRndImmGeometry::AddSquare(const TVector& p0, const TVector& p1, const TVector& p2, const TVector& p3, const TColor& c0, const TColor& c1, const TColor& c2, const TColor& c3, const TVector2& uv0, const TVector2& uv1, const TVector2& uv2, const TVector2& uv3) // FUNCTION: SHH 0x11047d90 // STUB: SHH360 0x82863598
 {
 	TRndImmStreamAPI* pStream = &GetStream(IMMSTREAM_VERTEX);
 
@@ -1426,9 +1426,9 @@ void TRndImmGeometry::AddSquare(const TVector& p0, const TVector& p1, const TVec
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x11048d70 ??_GTRndImmGeometry@@UAEPAXI@Z
+// FUNCTION: SHH 0x11048d70 ??_GTRndImmGeometry@@UAEPAXI@Z // STUB: SHH360 0x82865bf8
 
-TRndImm::TRndImmHelperData::TRndImmHelperData() // FUNCTION: SHH 0x11049510
+TRndImm::TRndImmHelperData::TRndImmHelperData() // FUNCTION: SHH 0x11049510 // STUB: SHH360 0x828642c0
 	: m_pIMMTexture(0), m_IMMMaterialType(-1), m_pIMMGeom(0), m_IMMRenderPipe(0), m_pIMMStream(0),
 	  m_FinalBlendType(RND_FINALBLEND_INVALID), m_alphaTestType(RND_ALPHATEST_NONE), m_alphaTestThreshold(0.0f)
 {
@@ -1438,12 +1438,12 @@ TRndImm::TRndImmHelperData TRndImm::s_helperData[RND_IMM_NUM_BUFFER_SETS];
 
 
 // Out-of-line instances owned by this object.
-// FUNCTION: SHH 0x11048e30 ?SetColor@TRndImmStreamAPI@@QAEXIIII@Z
-// FUNCTION: SHH 0x11048e80 ??C?$TResource@UTRndMaterial_IMM@@@@QAEPAUTRndMaterial_IMM@@XZ
-// FUNCTION: SHH 0x11048fe0 ?Allocate@?$TResource@UTRndMaterial_IMM@@@@QAE_NW4RESOURCETYPE@@@Z
-// FUNCTION: SHH 0x110491c0 ?Free@?$TResource@UTRndMaterial_IMM@@@@QAE_N_N@Z
+// FUNCTION: SHH 0x11048e30 ?SetColor@TRndImmStreamAPI@@QAEXIIII@Z // STUB: SHH360 0x82861fa0
+// FUNCTION: SHH 0x11048e80 ??C?$TResource@UTRndMaterial_IMM@@@@QAEPAUTRndMaterial_IMM@@XZ // STUB: SHH360 0x82864da0
+// FUNCTION: SHH 0x11048fe0 ?Allocate@?$TResource@UTRndMaterial_IMM@@@@QAE_NW4RESOURCETYPE@@@Z // STUB: SHH360 0x82864eb0
+// FUNCTION: SHH 0x110491c0 ?Free@?$TResource@UTRndMaterial_IMM@@@@QAE_N_N@Z // STUB: SHH360 0x82865408
 
-TRndImmHandleCoordinator::TRndImmHandleCoordinator() // FUNCTION: SHH 0x11049460
+TRndImmHandleCoordinator::TRndImmHandleCoordinator() // FUNCTION: SHH 0x11049460 // STUB: SHH360 0x82861f60
 {
 	m_pFreeHandle = 0;
 	m_ppDeadHandle = 0;

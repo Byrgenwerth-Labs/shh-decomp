@@ -36,14 +36,14 @@ enum { RADIO_RADIUS = 1200, RADIO_HEIGHT = 72 };
 
 
 
-INSTANCE_IMPLEMENT(ISilentHillRadioControl, IEntity) // FUNCTION: SHH 0x10dd75c0 // FUNCTION: SHH 0x10dd75d0 // FUNCTION: SHH 0x10dd75e0 // FUNCTION: SHH 0x10dd75f0 // FUNCTION: SHH 0x10dd7600
+INSTANCE_IMPLEMENT(ISilentHillRadioControl, IEntity) // FUNCTION: SHH 0x10dd75c0 // FUNCTION: SHH 0x10dd75d0 // FUNCTION: SHH 0x10dd75e0 // FUNCTION: SHH 0x10dd75f0 // FUNCTION: SHH 0x10dd7600 // FUNCTION: SHH360 0x82aee710 // FUNCTION: SHH360 0x82aee720 // FUNCTION: SHH360 0x82aee730 // FUNCTION: SHH360 0x82aee738 // STUB: SHH360 0x82aee748
 
-ISilentHillRadioControl::ISilentHillRadioControl() // FUNCTION: SHH 0x10dd7640
+ISilentHillRadioControl::ISilentHillRadioControl() // FUNCTION: SHH 0x10dd7640 // FUNCTION: SHH360 0x82aee778
 {
 
 }
 
-bool ISilentHillRadioControl::Init() // FUNCTION: SHH 0x10dd7660
+bool ISilentHillRadioControl::Init() // FUNCTION: SHH 0x10dd7660 // FUNCTION: SHH360 0x82aee7e8
 {
 	if (!Parent::Init())
 		return false;
@@ -51,13 +51,13 @@ bool ISilentHillRadioControl::Init() // FUNCTION: SHH 0x10dd7660
 	return true;
 }
 
-void ISilentHillRadioControl::Trigger() // FUNCTION: SHH 0x10dd7680
+void ISilentHillRadioControl::Trigger() // FUNCTION: SHH 0x10dd7680 // FUNCTION: SHH360 0x82aee818
 {
 	Parent::Trigger();
 	UnGhost();
 }
 
-void ISilentHillRadioControl::UnTrigger() // FUNCTION: SHH 0x10dd76b0
+void ISilentHillRadioControl::UnTrigger() // FUNCTION: SHH 0x10dd76b0 // FUNCTION: SHH360 0x82aee858
 {
 	Parent::UnTrigger();
 	UnGhost();
@@ -66,17 +66,17 @@ void ISilentHillRadioControl::UnTrigger() // FUNCTION: SHH 0x10dd76b0
 
 
 
-INSTANCE_IMPLEMENT(ISilentHillRadio, IEntity) // FUNCTION: SHH 0x10dd76e0 // FUNCTION: SHH 0x10dd76f0 // FUNCTION: SHH 0x10dd7700 // FUNCTION: SHH 0x10dd7710 // FUNCTION: SHH 0x10dd7720
+INSTANCE_IMPLEMENT(ISilentHillRadio, IEntity) // FUNCTION: SHH 0x10dd76e0 // FUNCTION: SHH 0x10dd76f0 // FUNCTION: SHH 0x10dd7700 // FUNCTION: SHH 0x10dd7710 // FUNCTION: SHH 0x10dd7720 // FUNCTION: SHH360 0x82aee8a0 // FUNCTION: SHH360 0x82aee8b0 // FUNCTION: SHH360 0x82aee8c0 // FUNCTION: SHH360 0x82aee8c8 // STUB: SHH360 0x82aee8d8
 // GLOBAL: SHH 0x118f9998
 float ISilentHillRadio::s_globalRadioVolume = 0.9f;
 // GLOBAL: SHH 0x118f999c
 bool ISilentHillRadio::s_bToggledOn = true;
-ISilentHillRadio::ISilentHillRadio() : m_countdownUntilNextPoll(0.25f), m_currentVolume(0.0f), m_bInitialized(false) // FUNCTION: SHH 0x10dd7760
+ISilentHillRadio::ISilentHillRadio() : m_countdownUntilNextPoll(0.25f), m_currentVolume(0.0f), m_bInitialized(false) // FUNCTION: SHH 0x10dd7760 // FUNCTION: SHH360 0x82aee908
 {
 	managerFlags |= MANAGERFLAG_UNK8 | MANAGERFLAG_SINGLETON;
 }
 
-ISilentHillRadio::~ISilentHillRadio() // FUNCTION: SHH 0x10dd7800
+ISilentHillRadio::~ISilentHillRadio() // FUNCTION: SHH 0x10dd7800 // FUNCTION: SHH360 0x82aee9a0
 {
 
 }
@@ -89,7 +89,7 @@ ISilentHillRadio::~ISilentHillRadio() // FUNCTION: SHH 0x10dd7800
 
 
 
-bool ISilentHillRadio::Init() // FUNCTION: SHH 0x10dd7860
+bool ISilentHillRadio::Init() // FUNCTION: SHH 0x10dd7860 // FUNCTION: SHH360 0x82aee9e8
 {
 	if (!Parent::Init())
 		return false;
@@ -105,7 +105,7 @@ bool ISilentHillRadio::Init() // FUNCTION: SHH 0x10dd7860
 
 }
 
-void ISilentHillRadio::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10dd7910
+void ISilentHillRadio::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10dd7910 // STUB: SHH360 0x82aef968
 {
 	TScopeTimer timer(__FILE__, __LINE__, "ISilentHillRadio");
 
@@ -150,7 +150,7 @@ void ISilentHillRadio::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10dd7
 	TSoundAPI::GetSingleton()->SetSoundRPC(m_radioSound.GetSoundHandle(), "static_volume", volumeDB);
 }
 
-bool ISilentHillRadio::CheckRadioVariable() const // FUNCTION: SHH 0x10dd7c60
+bool ISilentHillRadio::CheckRadioVariable() const // FUNCTION: SHH 0x10dd7c60 // FUNCTION: SHH360 0x82aef280
 {
 	TVariableDefinition variableDef;
 
@@ -164,7 +164,7 @@ bool ISilentHillRadio::CheckRadioVariable() const // FUNCTION: SHH 0x10dd7c60
 }
 
 
-void ISilentHillRadio::GetNearbyNightmareCharacterList(TArray<IInstancePtr<IObject> >& dNightmareCharacterList) const // FUNCTION: SHH 0x10dd7e20
+void ISilentHillRadio::GetNearbyNightmareCharacterList(TArray<IInstancePtr<IObject> >& dNightmareCharacterList) const // FUNCTION: SHH 0x10dd7e20 // FUNCTION: SHH360 0x82aef5e0
 {
 	IObject* pPlayer = TGO::GetPlayer();
 
@@ -186,7 +186,7 @@ void ISilentHillRadio::GetNearbyNightmareCharacterList(TArray<IInstancePtr<IObje
 	}
 }
 
-void ISilentHillRadio::GetNearbyRadioControlList(TArray<IInstancePtr<IObject> >& dRadioControlList) const // FUNCTION: SHH 0x10dd7fd0
+void ISilentHillRadio::GetNearbyRadioControlList(TArray<IInstancePtr<IObject> >& dRadioControlList) const // FUNCTION: SHH 0x10dd7fd0 // FUNCTION: SHH360 0x82aef7b0
 {
 	IObject* pPlayer = TGO::GetPlayer();
 
@@ -204,7 +204,7 @@ void ISilentHillRadio::GetNearbyRadioControlList(TArray<IInstancePtr<IObject> >&
 	}
 }
 
-float ISilentHillRadio::GetVolumeIntensity(const TArray<IInstancePtr<IObject> >& dMonsterList) const // FUNCTION: SHH 0x10dd8150
+float ISilentHillRadio::GetVolumeIntensity(const TArray<IInstancePtr<IObject> >& dMonsterList) const // FUNCTION: SHH 0x10dd8150 // FUNCTION: SHH360 0x82aef470
 {
 	IObject* pPlayer = TGO::GetPlayer();
 
@@ -229,14 +229,14 @@ float ISilentHillRadio::GetVolumeIntensity(const TArray<IInstancePtr<IObject> >&
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10dd8730 ??_EISilentHillRadioControl@@UAEPAXI@Z
-// FUNCTION: SHH 0x10dd8890 ??_GISilentHillRadio@@UAEPAXI@Z
-// FUNCTION: SHH 0x10dd8c20 ??_E?$TScriptDefTemplate@UISilentHillRadioControl@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10dd8fc0 ??_E?$TScriptDefTemplate@UISilentHillRadio@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10dd8730 ??_EISilentHillRadioControl@@UAEPAXI@Z // FUNCTION: SHH360 0x82aef1c8
+// FUNCTION: SHH 0x10dd8890 ??_GISilentHillRadio@@UAEPAXI@Z // FUNCTION: SHH360 0x82aef218
+// FUNCTION: SHH 0x10dd8c20 ??_E?$TScriptDefTemplate@UISilentHillRadioControl@@@@UAEPAXI@Z // STUB: SHH360 0x82aeeeb8
+// FUNCTION: SHH 0x10dd8fc0 ??_E?$TScriptDefTemplate@UISilentHillRadio@@@@UAEPAXI@Z // STUB: SHH360 0x82aeef08
 
-// FUNCTION: SHH 0x10dd88d0
-// FUNCTION: SHH 0x10dd8a50
-// FUNCTION: SHH 0x10dd8a80
-// FUNCTION: SHH 0x10dd8c70
-// FUNCTION: SHH 0x10dd8df0
-// FUNCTION: SHH 0x10dd8e20
+// FUNCTION: SHH 0x10dd88d0 // STUB: SHH360 0x82aeeac8
+// FUNCTION: SHH 0x10dd8a50 // FUNCTION: SHH360 0x82aef400
+// FUNCTION: SHH 0x10dd8a80 // STUB: SHH360 0x82aeeba0
+// FUNCTION: SHH 0x10dd8c70 // STUB: SHH360 0x82aeece8
+// FUNCTION: SHH 0x10dd8df0 // FUNCTION: SHH360 0x82aef438
+// FUNCTION: SHH 0x10dd8e20 // STUB: SHH360 0x82aeedc0

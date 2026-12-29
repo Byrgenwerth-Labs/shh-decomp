@@ -5,11 +5,11 @@
 
 struct char_script_Swarm : public char_script_Nightmare
 {
-	SCRIPT_RTTI_DECLARE(char_script_Swarm, char_script_Nightmare) // FUNCTION: SHH 0x109c9df0 // FUNCTION: SHH 0x109c9e20 // FUNCTION: SHH 0x109c9ea0 // FUNCTION: SHH 0x109c9ed0
+	SCRIPT_RTTI_DECLARE(char_script_Swarm, char_script_Nightmare) // FUNCTION: SHH 0x109c9df0 // FUNCTION: SHH 0x109c9e20 // FUNCTION: SHH 0x109c9ea0 // FUNCTION: SHH 0x109c9ed0 // FUNCTION: SHH360 0x82d23ef0 // FUNCTION: SHH360 0x82d23f28 // FUNCTION: SHH360 0x82d23fb8 // FUNCTION: SHH360 0x82d23d38
 	typedef char_script_Nightmare parent;
-	char_script_Swarm(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x109c9d50
-	virtual const char* GetScriptName() const { return "Swarm"; } // FUNCTION: SHH 0x109c9ef0
-	virtual void GetHierarchyNames(TArray<char const *>& names) // FUNCTION: SHH 0x109c9f10
+	char_script_Swarm(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x109c9d50 // STUB: SHH360 0x82d23cd0
+	virtual const char* GetScriptName() const { return "Swarm"; } // FUNCTION: SHH 0x109c9ef0 // FUNCTION: SHH360 0x82d23d48
+	virtual void GetHierarchyNames(TArray<char const *>& names) // FUNCTION: SHH 0x109c9f10 // FUNCTION: SHH360 0x82d25288
 	{
 		names.Add("Swarm"); names.Add("Nightmare"); names.Add("BaseCharacter"); names.Add("base");
 	}
@@ -43,7 +43,7 @@ struct char_script_Swarm : public char_script_Nightmare
 	unsigned int fxSWARMSUCK;
 	unsigned int fxSWARMDETACH;
 	unsigned int fxSWARMIMPACT;
-	virtual void InitLocals() // FUNCTION: SHH 0x109c9f90
+	virtual void InitLocals() // FUNCTION: SHH 0x109c9f90 // STUB: SHH360 0x82d23ff0
 	{
 		parent::InitLocals();
 		sDeath = sq_idx_Swarm_Death;

@@ -3,7 +3,7 @@
 #include "../../SrcCore/GCore/AIBrain.h"
 #include "../../Slayer/Standard/StdMathTrig.h"
 
-void char_script_Nurse::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10a1ac50
+void char_script_Nurse::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10a1ac50 // STUB: SHH360 0x82d60140
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nurse);
 

@@ -24,7 +24,7 @@ TRndPShader* TRndTextureOperator_BlendBlit::m_pPxlShader_CopyColorWithMask;
 
 
 
-TRndTextureOperator_BlendBlit::TRndTextureOperator_BlendBlit() : m_blitInitialized(false) // FUNCTION: SHH 0x11073ec0
+TRndTextureOperator_BlendBlit::TRndTextureOperator_BlendBlit() : m_blitInitialized(false) // FUNCTION: SHH 0x11073ec0 // STUB: SHH360 0x8288c280
 {
 	m_Type = RND_TEXTUREOPERATOR_BLENDBLIT;
 	LoadShaders();
@@ -32,7 +32,7 @@ TRndTextureOperator_BlendBlit::TRndTextureOperator_BlendBlit() : m_blitInitializ
 
 
 
-void TRndTextureOperator_BlendBlit::LoadShaders() // FUNCTION: SHH 0x11073fa0
+void TRndTextureOperator_BlendBlit::LoadShaders() // FUNCTION: SHH 0x11073fa0 // STUB: SHH360 0x8288a138
 {
 	if (!m_pPxlShader_TextureBlendDiffuse)
 	{
@@ -50,7 +50,7 @@ void TRndTextureOperator_BlendBlit::LoadShaders() // FUNCTION: SHH 0x11073fa0
 
 
 
-void TRndTextureOperator_BlendBlit::UnloadShaders() // FUNCTION: SHH 0x11074010
+void TRndTextureOperator_BlendBlit::UnloadShaders() // FUNCTION: SHH 0x11074010 // STUB: SHH360 0x8288a1d8
 {
 	if (m_pPxlShader_TextureBlendDiffuse)
 	{
@@ -73,14 +73,14 @@ void TRndTextureOperator_BlendBlit::UnloadShaders() // FUNCTION: SHH 0x11074010
 
 
 
-TRndTextureOperator_BlendBlit::~TRndTextureOperator_BlendBlit() // FUNCTION: SHH 0x11074080
+TRndTextureOperator_BlendBlit::~TRndTextureOperator_BlendBlit() // FUNCTION: SHH 0x11074080 // STUB: SHH360 0x8288c1f0
 {
 	UnloadShaders();
 }
 
 
 
-void TRndTextureOperator_BlendBlit::SetupBlit(const TRndTextureOperator_BlendBlit::BlitInfo& blitInfo) // FUNCTION: SHH 0x110740d0
+void TRndTextureOperator_BlendBlit::SetupBlit(const TRndTextureOperator_BlendBlit::BlitInfo& blitInfo) // FUNCTION: SHH 0x110740d0 // STUB: SHH360 0x8288a250
 {
 	m_BlitInfo = blitInfo;
 	m_blitInitialized = true;
@@ -88,14 +88,14 @@ void TRndTextureOperator_BlendBlit::SetupBlit(const TRndTextureOperator_BlendBli
 
 
 
-TRndTextureOperator* TRndTextureOperator_BlendBlit::CreateInstance() const // FUNCTION: SHH 0x11074100
+TRndTextureOperator* TRndTextureOperator_BlendBlit::CreateInstance() const // FUNCTION: SHH 0x11074100 // STUB: SHH360 0x8288a290
 {
 	return 0;
 }
 
 
 
-void TRndTextureOperator_BlendBlit::CopyBufferAlphaMask(TRndTexture* pSrc, TRndTexture* pDest, TRndDynamicTextureMaskChannel colorReadMask, TRndDynamicTextureMaskChannel colorWriteMask) // FUNCTION: SHH 0x11074110
+void TRndTextureOperator_BlendBlit::CopyBufferAlphaMask(TRndTexture* pSrc, TRndTexture* pDest, TRndDynamicTextureMaskChannel colorReadMask, TRndDynamicTextureMaskChannel colorWriteMask) // FUNCTION: SHH 0x11074110 // STUB: SHH360 0x8288a918
 {
 	TRndCameraState::PushCurrent(0);
 	TRndCameraState::BeginContext(0, false);
@@ -140,7 +140,7 @@ void TRndTextureOperator_BlendBlit::CopyBufferAlphaMask(TRndTexture* pSrc, TRndT
 
 }
 
-void TRndTextureOperator_BlendBlit::Execute() // FUNCTION: SHH 0x11074320
+void TRndTextureOperator_BlendBlit::Execute() // FUNCTION: SHH 0x11074320 // STUB: SHH360 0x8288b330
 {
 	ASSERTMSG(m_blitInitialized == TRUE, "You need to setup the blit before calling execute!");
 
@@ -361,25 +361,25 @@ void TRndTextureOperator_BlendBlit::Execute() // FUNCTION: SHH 0x11074320
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x11074d50 ??_GTRndTextureOperator@@UAEPAXI@Z
-// FUNCTION: SHH 0x11074d90 ??_GTRndTextureOperator_BlendBlit@@UAEPAXI@Z
+// FUNCTION: SHH 0x11074d50 ??_GTRndTextureOperator@@UAEPAXI@Z // STUB: SHH360 0x8288c180
+// FUNCTION: SHH 0x11074d90 ??_GTRndTextureOperator_BlendBlit@@UAEPAXI@Z // STUB: SHH360 0x8288c2f8
 
 // Header-owned functions emitted by this unit.
-// FUNCTION: SHH 0x11074c50 ??1TRndTextureOperator@@UAE@XZ
-// FUNCTION: SHH 0x11074cf0 ??1TRndTextureProcedureDataList@@QAE@XZ
-// FUNCTION: SHH 0x11075c30 ??1?$TSList@PAUTRndTextureProcedureData@@@@QAE@XZ
+// FUNCTION: SHH 0x11074c50 ??1TRndTextureOperator@@UAE@XZ // STUB: SHH360 0x8288c130
+// FUNCTION: SHH 0x11074cf0 ??1TRndTextureProcedureDataList@@QAE@XZ // STUB: SHH360 0x8288c0f8
+// FUNCTION: SHH 0x11075c30 ??1?$TSList@PAUTRndTextureProcedureData@@@@QAE@XZ // STUB: SHH360 0x8288c0f0
 
-// FUNCTION: SHH 0x11074dd0 ??0TRenderTarget@TRndFrameBuffer@@QAE@XZ
-// FUNCTION: SHH 0x11074e00 ?Clear@TRndFrameBuffer@@QAEXXZ
-// FUNCTION: SHH 0x11074e90 ?PushCurrent@TRndCameraState@@SAXPAUTRndCameraBase@@@Z
-// FUNCTION: SHH 0x11074f10 ?PopCurrent@TRndCameraState@@SAXXZ
-// FUNCTION: SHH 0x11074f80 ?SetRenderTarget@TRndCameraState@@SAXABUTRndFrameBuffer@@_N@Z
-// FUNCTION: SHH 0x11075120 ?SetViewport@TRndCameraState@@SAXABUTRectangle@@_NMM@Z
+// FUNCTION: SHH 0x11074dd0 ??0TRenderTarget@TRndFrameBuffer@@QAE@XZ // STUB: SHH360 0x82889880
+// FUNCTION: SHH 0x11074e00 ?Clear@TRndFrameBuffer@@QAEXXZ // STUB: SHH360 0x82889890
+// FUNCTION: SHH 0x11074e90 ?PushCurrent@TRndCameraState@@SAXPAUTRndCameraBase@@@Z // STUB: SHH360 0x828898d0
+// FUNCTION: SHH 0x11074f10 ?PopCurrent@TRndCameraState@@SAXXZ // STUB: SHH360 0x82889958
+// FUNCTION: SHH 0x11074f80 ?SetRenderTarget@TRndCameraState@@SAXABUTRndFrameBuffer@@_N@Z // STUB: SHH360 0x8288a3f0
+// FUNCTION: SHH 0x11075120 ?SetViewport@TRndCameraState@@SAXABUTRectangle@@_NMM@Z // STUB: SHH360 0x828899c8
 
-// FUNCTION: SHH 0x11075420 ?SetRenderTarget@TRndFrameBuffer@@QAEXIPAUTRndTexture@@IW4eRndCubeFaceID@@_N@Z
+// FUNCTION: SHH 0x11075420 ?SetRenderTarget@TRndFrameBuffer@@QAEXIPAUTRndTexture@@IW4eRndCubeFaceID@@_N@Z // STUB: SHH360 0x82889b68
 // FUNCTION: SHH 0x11075540 ?SetPixelShaderConstant@TRndDriver@@SAXIPBMHHH@Z
-// FUNCTION: SHH 0x110755a0 ?GetFrameBufferDimension@TRndDriver@@SA_NAAI0@Z
-// FUNCTION: SHH 0x11075630 ?SetFrameBuffer@TRndDriver@@CAXABUTRndFrameBuffer@@@Z
-// FUNCTION: SHH 0x11075a10 ?StencilTestEnable_Set@TRndDriver@@SAXI@Z
-// FUNCTION: SHH 0x11075af0 ?SetPixelShader@TRndDriver@@SAXPAUTRndPShader@@@Z
+// FUNCTION: SHH 0x110755a0 ?GetFrameBufferDimension@TRndDriver@@SA_NAAI0@Z // STUB: SHH360 0x82889ce8
+// FUNCTION: SHH 0x11075630 ?SetFrameBuffer@TRndDriver@@CAXABUTRndFrameBuffer@@@Z // STUB: SHH360 0x82889d40
+// FUNCTION: SHH 0x11075a10 ?StencilTestEnable_Set@TRndDriver@@SAXI@Z // STUB: SHH360 0x82889ae0
+// FUNCTION: SHH 0x11075af0 ?SetPixelShader@TRndDriver@@SAXPAUTRndPShader@@@Z // STUB: SHH360 0x8288a0c8
 // FUNCTION: SHH 0x11075b60 ??0TRectangle@@QAE@ABU0@@Z

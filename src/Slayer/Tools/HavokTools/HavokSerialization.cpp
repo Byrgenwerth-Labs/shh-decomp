@@ -50,7 +50,7 @@ struct TPhysicsMeshMaterial : public hkpMeshMaterial { const TBaseProperty* m_pM
 static int s_debugFaceIndex = 2724; inline void Error(const TErrorString& msg) { TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_GLOBAL)); IStandard->base.pError(msg.GetBuffer()); } // FUNCTION: SHH 0x108b3a70
 
 
-PHYSICS_CLASS GetPhysClassFromFaceString(const char* physClassStr) // FUNCTION: SHH 0x108b02d0
+PHYSICS_CLASS GetPhysClassFromFaceString(const char* physClassStr) // FUNCTION: SHH 0x108b02d0 // FUNCTION: SHH360 0x827b2618
 {
 	int i = 0;
 	while (s_physClassNames[i])
@@ -64,7 +64,7 @@ PHYSICS_CLASS GetPhysClassFromFaceString(const char* physClassStr) // FUNCTION: 
 }
 
 
-PHYSICS_CLASS GetPhysClassFromFaceList(const TArray<TString>& physClassList) // FUNCTION: SHH 0x108b0330
+PHYSICS_CLASS GetPhysClassFromFaceList(const TArray<TString>& physClassList) // FUNCTION: SHH 0x108b0330 // FUNCTION: SHH360 0x827b3058
 {
 	for (int i = 0, num = physClassList.Length(); i < num; ++i)
 	{
@@ -155,7 +155,7 @@ namespace physics
 
 
 namespace physics {
-hkpMeshShape* CreateMeshShape(const TArray<float>& vertexBuffer, const TArray<unsigned short>& dIndexBuffer, const TMeshBoundInfo::TMesh* pCollisionData, TFaceContainer* pFaceContainer) // FUNCTION: SHH 0x108b03a0
+hkpMeshShape* CreateMeshShape(const TArray<float>& vertexBuffer, const TArray<unsigned short>& dIndexBuffer, const TMeshBoundInfo::TMesh* pCollisionData, TFaceContainer* pFaceContainer) // FUNCTION: SHH 0x108b03a0 // STUB: SHH360 0x827b3110
 {	ASSERT(pCollisionData || pFaceContainer);
 
 
@@ -309,7 +309,7 @@ hkpMeshShape* CreateMeshShape(const TArray<float>& vertexBuffer, const TArray<un
 
 
 
-bool physics::exporter::ExportSceneSector(const TString& outputFilename, const TMeshBoundInfo::TMesh& collisionData) // FUNCTION: SHH 0x108b0940
+bool physics::exporter::ExportSceneSector(const TString& outputFilename, const TMeshBoundInfo::TMesh& collisionData) // FUNCTION: SHH 0x108b0940 // STUB: SHH360 0x827b2728
 {
 	TString filename(outputFilename);
 	filename.Path_ReplaceExtension(".hcl");
@@ -399,7 +399,7 @@ bool physics::exporter::ExportSceneSector(const TString& outputFilename, const T
 
 
 
-TSectorCollisionData* physics::import::ImportSceneSector(TArchive& a) // FUNCTION: SHH 0x108b1430
+TSectorCollisionData* physics::import::ImportSceneSector(TArchive& a) // FUNCTION: SHH 0x108b1430 // STUB: SHH360 0x827b4f08
 {	memory::TScopeMemTracker catScope("Havok Scene Collision", MEMORYGROUP_LEVEL_DESIGN);
 
 
@@ -478,7 +478,7 @@ TSectorCollisionData* physics::import::ImportSceneSector(TArchive& a) // FUNCTIO
 	} return 0; }
 
 
-TMeshCollisionData* physics::import::ImportHavokCollision(TArchive& archive, int archiveLength) // FUNCTION: SHH 0x108b1c20
+TMeshCollisionData* physics::import::ImportHavokCollision(TArchive& archive, int archiveLength) // FUNCTION: SHH 0x108b1c20 // STUB: SHH360 0x827b42f0
 { memory::TScopeMemTracker catScope("Havok Prop Collision", MEMORYGROUP_LEVEL_DESIGN);
 
 
@@ -588,7 +588,7 @@ TMeshCollisionData* physics::import::ImportHavokCollision(TArchive& archive, int
 
 
 
-void physics::import::THavokDataLoader::Init() // FUNCTION: SHH 0x108b21a0
+void physics::import::THavokDataLoader::Init() // FUNCTION: SHH 0x108b21a0 // FUNCTION: SHH360 0x827b5798
 {
 	for (unsigned short i = 0; i < TC_Count; ++i)
 		m_currentType[i] = RES_Count;
@@ -598,7 +598,7 @@ void physics::import::THavokDataLoader::Init() // FUNCTION: SHH 0x108b21a0
 }
 
 
-TResource<void> physics::import::THavokDataLoader::Lock(const TString& filename, TResType type, unsigned int flags) // FUNCTION: SHH 0x108b2220
+TResource<void> physics::import::THavokDataLoader::Lock(const TString& filename, TResType type, unsigned int flags) // FUNCTION: SHH 0x108b2220 // FUNCTION: SHH360 0x827b37a8
 {
 	unsigned short iThreadContext = Threading_GetCurrentThreadIndex() != 0;
 	m_currentType[iThreadContext] = type;
@@ -618,20 +618,20 @@ TResource<void> physics::import::THavokDataLoader::Lock(const TString& filename,
 	}
 	return resource;
 }
-void physics::import::THavokDataLoader::Free(TResource<void>& data) // FUNCTION: SHH 0x108b23e0
+void physics::import::THavokDataLoader::Free(TResource<void>& data) // FUNCTION: SHH 0x108b23e0 // FUNCTION: SHH360 0x827b2ee8
 {
 	if (data.IsPtrValid())
 		IStandard->base.pIF->Res()->Unlock(data.m_pResBase, false, false);
 }
 
 
-void physics::import::THavokDataLoader::Cleanup() // FUNCTION: SHH 0x108b2440
+void physics::import::THavokDataLoader::Cleanup() // FUNCTION: SHH 0x108b2440 // FUNCTION: SHH360 0x827b2740
 {
 	for (unsigned short i = 0; i < TC_Count; ++i)
 		m_currentType[i] = RES_Count;
 }
 
-void* physics::import::THavokDataLoader::ResourceSerialize(TArchive& archive, int archiveLen, const TFileName& filename, void* extendedData) // FUNCTION: SHH 0x108b2480
+void* physics::import::THavokDataLoader::ResourceSerialize(TArchive& archive, int archiveLen, const TFileName& filename, void* extendedData) // FUNCTION: SHH 0x108b2480 // FUNCTION: SHH360 0x827b56c0
 {
 	void* pData = 0;
 	unsigned short iThreadContext = Threading_GetCurrentThreadIndex() != 0;
@@ -653,7 +653,7 @@ void* physics::import::THavokDataLoader::ResourceSerialize(TArchive& archive, in
 }
 
 
-void physics::import::THavokDataLoader::ResourceFree(void* data) // FUNCTION: SHH 0x108b25b0
+void physics::import::THavokDataLoader::ResourceFree(void* data) // FUNCTION: SHH 0x108b25b0 // FUNCTION: SHH360 0x827b2770
 {
 	bool bDeleted = false;
 	if (!data)
@@ -679,27 +679,27 @@ void physics::import::THavokDataLoader::ResourceFree(void* data) // FUNCTION: SH
 }
 
 
-const TResource<TSectorCollisionData> physics::import::ImportSceneSector(const TString& filepath) // FUNCTION: SHH 0x108b26b0
+const TResource<TSectorCollisionData> physics::import::ImportSceneSector(const TString& filepath) // FUNCTION: SHH 0x108b26b0 // FUNCTION: SHH360 0x827b38a0
 {
 	return reinterpret_cast<const TResource<TSectorCollisionData>&>(THavokDataLoader::Lock(filepath, RES_SectorCollision, 0));
 }
 
-const TResource<TMeshCollisionData> physics::import::ImportHavokCollision(const TString& filepath) // FUNCTION: SHH 0x108b26e0
+const TResource<TMeshCollisionData> physics::import::ImportHavokCollision(const TString& filepath) // FUNCTION: SHH 0x108b26e0 // FUNCTION: SHH360 0x827b3950
 {
 	return reinterpret_cast<const TResource<TMeshCollisionData>&>(THavokDataLoader::Lock(filepath, RES_HavokCollision, 0));
 }
 
-void physics::import::Init() // FUNCTION: SHH 0x108b2710
+void physics::import::Init() // FUNCTION: SHH 0x108b2710 // FUNCTION: SHH360 0x827b5838
 {
 	THavokDataLoader::Init();
 }
 
-void physics::import::Cleanup() // FUNCTION: SHH 0x108b2720
+void physics::import::Cleanup() // FUNCTION: SHH 0x108b2720 // FUNCTION: SHH360 0x827b2810
 {
 	THavokDataLoader::Cleanup();
 }
 
-void physics::import::Shutdown() // FUNCTION: SHH 0x108b2730
+void physics::import::Shutdown() // FUNCTION: SHH 0x108b2730 // FUNCTION: SHH360 0x827b2840
 {
 }
 
@@ -767,36 +767,36 @@ void physics::import::Shutdown() // FUNCTION: SHH 0x108b2730
 
 
 
-TFileStreamReader::TFileStreamReader(TArchive& archive) : m_archive(archive) // FUNCTION: SHH 0x108b2900
+TFileStreamReader::TFileStreamReader(TArchive& archive) : m_archive(archive) // FUNCTION: SHH 0x108b2900 // FUNCTION: SHH360 0x827b2848
 {
 }
 
-hkBool TFileStreamReader::isOk() const // FUNCTION: SHH 0x108b2950
+hkBool TFileStreamReader::isOk() const // FUNCTION: SHH 0x108b2950 // FUNCTION: SHH360 0x827b28e0
 {
 	return m_archive.IsReading();
 }
 
-int TFileStreamReader::read(void* buf, int bytes) // FUNCTION: SHH 0x108b2980
+int TFileStreamReader::read(void* buf, int bytes) // FUNCTION: SHH 0x108b2980 // FUNCTION: SHH360 0x827b2928
 {
 	m_archive.Serialize(buf, bytes);
 	return bytes;
 }
 
-int TFileStreamReader::skip(int bytes) // FUNCTION: SHH 0x108b29b0
+int TFileStreamReader::skip(int bytes) // FUNCTION: SHH 0x108b29b0 // FUNCTION: SHH360 0x827b2968
 {
 	int start = m_archive.Pos();
 	m_archive.SeekPosition(bytes);
 	return m_archive.Pos() - start;
 }
 
-int TFileStreamReader::tell() const // FUNCTION: SHH 0x108b2a10
+int TFileStreamReader::tell() const // FUNCTION: SHH 0x108b2a10 // FUNCTION: SHH360 0x827b29d0
 {
 	return m_archive.Pos();
 }
 
 
 
-TSectorCollisionData::~TSectorCollisionData() // FUNCTION: SHH 0x108b2a30
+TSectorCollisionData::~TSectorCollisionData() // FUNCTION: SHH 0x108b2a30 // STUB: SHH360 0x827b3e20
 {
 	if (m_moppShape)
 	{
@@ -831,7 +831,7 @@ TSectorCollisionData::~TSectorCollisionData() // FUNCTION: SHH 0x108b2a30
 
 
 
-TMeshCollisionData::TMeshCollisionData() // FUNCTION: SHH 0x108b2b60
+TMeshCollisionData::TMeshCollisionData() // FUNCTION: SHH 0x108b2b60 // FUNCTION: SHH360 0x827b3ff8
 {
 	m_ragdollInstance = 0;
 	m_mapperAtoB = 0;
@@ -839,7 +839,7 @@ TMeshCollisionData::TMeshCollisionData() // FUNCTION: SHH 0x108b2b60
 	m_pPackfileData = 0;
 	m_pPhysicsData = 0;
 }
-TMeshCollisionData::~TMeshCollisionData() // FUNCTION: SHH 0x108b2c00
+TMeshCollisionData::~TMeshCollisionData() // FUNCTION: SHH 0x108b2c00 // FUNCTION: SHH360 0x827b4088
 {
 	m_ragdollInstance = 0;
 	m_mapperBtoA = 0;
@@ -855,27 +855,27 @@ TMeshCollisionData::~TMeshCollisionData() // FUNCTION: SHH 0x108b2c00
 		m_pPhysicsData = 0;
 	}
 }
-void physics::ResetLoader() // FUNCTION: SHH 0x108b2cc0
+void physics::ResetLoader() // FUNCTION: SHH 0x108b2cc0 // FUNCTION: SHH360 0x827b29e8
 {
 }
 
-const char* physics::exporter::GetErrorString() // FUNCTION: SHH 0x108b08a0
+const char* physics::exporter::GetErrorString() // FUNCTION: SHH 0x108b08a0 // FUNCTION: SHH360 0x827b2690
 {
 	return errorString;
 }
 
-inline TSectorCollisionData::TSectorCollisionData() // FUNCTION: SHH 0x108b38b0
+inline TSectorCollisionData::TSectorCollisionData() // FUNCTION: SHH 0x108b38b0 // FUNCTION: SHH360 0x827b3d80
 {
 	m_moppShape = 0;
 	m_pMeshShape = 0;
 }
 
-hkResult TFileStreamReader::seek(int offset, SeekWhence whence) // FUNCTION: SHH 0x108b3cc0
+hkResult TFileStreamReader::seek(int offset, SeekWhence whence) // FUNCTION: SHH 0x108b3cc0 // FUNCTION: SHH360 0x827b2868
 {
 	return HK_FAILURE;
 }
 
-hkBool TFileStreamReader::seekTellSupported() const // FUNCTION: SHH 0x108b3ce0
+hkBool TFileStreamReader::seekTellSupported() const // FUNCTION: SHH 0x108b3ce0 // FUNCTION: SHH360 0x827b2870
 {
 	return false;
 }
@@ -946,7 +946,7 @@ hkBool TFileStreamWriter::seekTellSupported() const // FUNCTION: SHH 0x108b3bc0
 	return true;
 }
 
-bool physics::exporter::ExportMeshCollision(const TString& outputFilename, TMeshBoundInfo& collisionData) // FUNCTION: SHH 0x108b08b0
+bool physics::exporter::ExportMeshCollision(const TString& outputFilename, TMeshBoundInfo& collisionData) // FUNCTION: SHH 0x108b08b0 // FUNCTION: SHH360 0x827b26a0
 {
 	Warning(WARNING_MiscArt, "HCL collision for meshes is obsolete!");
 	return false;
@@ -966,75 +966,75 @@ bool physics::exporter::ExportMeshCollision(const TString& outputFilename, TMesh
 
 
 
-// FUNCTION: SHH 0x108b37d0 ??_EhkBaseObject@@UAEPAXI@Z // The deleting destructor differs in the SDK base cleanup expansion.
-// FUNCTION: SHH 0x108b3810 ??_GhkReferencedObject@@UAEPAXI@Z
-// FUNCTION: SHH 0x108b3860 ??3hkReferencedObject@@SAXPAX@Z
-// FUNCTION: SHH 0x108b3980 ??_ETCollisionDataBase@physics@@UAEPAXI@Z
-// FUNCTION: SHH 0x108b39c0 ??_ETSectorCollisionData@physics@@UAEPAXI@Z
-// FUNCTION: SHH 0x108b3a00 ??1TFileStreamReader@physics@@UAE@XZ
-// FUNCTION: SHH 0x108b3a30 ??1TFaceContainer@physics@@QAE@XZ
-// FUNCTION: SHH 0x108b3a50 ??1TFace@TFaceContainer@physics@@QAE@XZ
+// FUNCTION: SHH 0x108b37d0 ??_EhkBaseObject@@UAEPAXI@Z // The deleting destructor differs in the SDK base cleanup expansion. // FUNCTION: SHH360 0x827b22d8
+// FUNCTION: SHH 0x108b3810 ??_GhkReferencedObject@@UAEPAXI@Z // STUB: SHH360 0x827b2368
+// FUNCTION: SHH 0x108b3860 ??3hkReferencedObject@@SAXPAX@Z // STUB: SHH360 0x827b2348
+// FUNCTION: SHH 0x108b3980 ??_ETCollisionDataBase@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x827b25d0
+// FUNCTION: SHH 0x108b39c0 ??_ETSectorCollisionData@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x827b4240
+// FUNCTION: SHH 0x108b3a00 ??1TFileStreamReader@physics@@UAE@XZ // FUNCTION: SHH360 0x827b2730
+// FUNCTION: SHH 0x108b3a30 ??1TFaceContainer@physics@@QAE@XZ // FUNCTION: SHH360 0x827b4a18
+// FUNCTION: SHH 0x108b3a50 ??1TFace@TFaceContainer@physics@@QAE@XZ // FUNCTION: SHH360 0x827b42e8
 // FUNCTION: SHH 0x108b3b10 ?flush@hkStreamWriter@@UAEXXZ
 // FUNCTION: SHH 0x108b3b20 ??_EhkStreamWriter@@UAEPAXI@Z
 // FUNCTION: SHH 0x108b3b70 ??3hkStreamWriter@@SAXPAX@Z
 // FUNCTION: SHH 0x108b3be0 ??_ETFileStreamWriter@physics@@UAEPAXI@Z
-// FUNCTION: SHH 0x108b3c20 ??_EhkStreamReader@@UAEPAXI@Z
-// FUNCTION: SHH 0x108b3c70 ??3hkStreamReader@@SAXPAX@Z
-// FUNCTION: SHH 0x108b3d00 ??_GTFileStreamReader@physics@@UAEPAXI@Z
-// FUNCTION: SHH 0x108b3d50 ??_GTMeshCollisionData@physics@@UAEPAXI@Z
+// FUNCTION: SHH 0x108b3c20 ??_EhkStreamReader@@UAEPAXI@Z // STUB: SHH360 0x827b2df0
+// FUNCTION: SHH 0x108b3c70 ??3hkStreamReader@@SAXPAX@Z // STUB: SHH360 0x827b23e0
+// FUNCTION: SHH 0x108b3d00 ??_GTFileStreamReader@physics@@UAEPAXI@Z // STUB: SHH360 0x827b2880
+// FUNCTION: SHH 0x108b3d50 ??_GTMeshCollisionData@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x827b4668
 // FUNCTION: SHH 0x108b3d90 ??0?$TArray@M@@QAE@ABU0@@Z
 template TArray<float>::TArray(const TArray<float>&);
 // FUNCTION: SHH 0x108b3e60 ?SetLength@?$TArray@G@@QAEXHABG@Z
 template void TArray<unsigned short>::SetLength(int, const unsigned short&);
-// FUNCTION: SHH 0x108b3f70 ??0?$TArray@PAVhkpPhysicsSystem@@@@QAE@XZ
-// FUNCTION: SHH 0x108b3ff0 ??1?$TArray@PAVhkpPhysicsSystem@@@@UAE@XZ
-// FUNCTION: SHH 0x108b40e0 ?OnHeapSwitch@?$TArray@PAVhkpPhysicsSystem@@@@UAEXXZ
-// FUNCTION: SHH 0x108b4120 ?OnHeapReset@?$TArray@PAVhkpPhysicsSystem@@@@UAEXXZ
-// FUNCTION: SHH 0x108b41e0 ?Add@?$TArray@PAVhkpPhysicsSystem@@@@QAEHABQAVhkpPhysicsSystem@@@Z
+// FUNCTION: SHH 0x108b3f70 ??0?$TArray@PAVhkpPhysicsSystem@@@@QAE@XZ // FUNCTION: SHH360 0x827b2a48
+// FUNCTION: SHH 0x108b3ff0 ??1?$TArray@PAVhkpPhysicsSystem@@@@UAE@XZ // FUNCTION: SHH360 0x827b3a00
+// FUNCTION: SHH 0x108b40e0 ?OnHeapSwitch@?$TArray@PAVhkpPhysicsSystem@@@@UAEXXZ // FUNCTION: SHH360 0x827b2aa0
+// FUNCTION: SHH 0x108b4120 ?OnHeapReset@?$TArray@PAVhkpPhysicsSystem@@@@UAEXXZ // FUNCTION: SHH360 0x827b3a78
+// FUNCTION: SHH 0x108b41e0 ?Add@?$TArray@PAVhkpPhysicsSystem@@@@QAEHABQAVhkpPhysicsSystem@@@Z // FUNCTION: SHH360 0x827b4160
 template int TArray<hkpPhysicsSystem*>::Add(hkpPhysicsSystem* const&);
-// FUNCTION: SHH 0x108b4340 ??1?$TArray@UTFace@TFaceContainer@physics@@@@UAE@XZ
+// FUNCTION: SHH 0x108b4340 ??1?$TArray@UTFace@TFaceContainer@physics@@@@UAE@XZ // FUNCTION: SHH360 0x827b4788
 template TArray<physics::TFaceContainer::TFace>::~TArray();
-// FUNCTION: SHH 0x108b4440 ?OnHeapSwitch@?$TArray@UTFace@TFaceContainer@physics@@@@UAEXXZ
+// FUNCTION: SHH 0x108b4440 ?OnHeapSwitch@?$TArray@UTFace@TFaceContainer@physics@@@@UAEXXZ // FUNCTION: SHH360 0x827b2b18
 template void TArray<physics::TFaceContainer::TFace>::OnHeapSwitch();
-// FUNCTION: SHH 0x108b4480 ?OnHeapReset@?$TArray@UTFace@TFaceContainer@physics@@@@UAEXXZ
+// FUNCTION: SHH 0x108b4480 ?OnHeapReset@?$TArray@UTFace@TFaceContainer@physics@@@@UAEXXZ // FUNCTION: SHH360 0x827b4828
 template void TArray<physics::TFaceContainer::TFace>::OnHeapReset();
-// FUNCTION: SHH 0x108b4550 ?SetLength@?$TArray@UTFace@TFaceContainer@physics@@@@QAEXHABUTFace@TFaceContainer@physics@@@Z
+// FUNCTION: SHH 0x108b4550 ?SetLength@?$TArray@UTFace@TFaceContainer@physics@@@@QAEXHABUTFace@TFaceContainer@physics@@@Z // FUNCTION: SHH360 0x827b4e60
 template void TArray<physics::TFaceContainer::TFace>::SetLength(int, const physics::TFaceContainer::TFace&);
-// FUNCTION: SHH 0x108b46a0 ??$Instantiate@VhkpMeshShape@@@operator_new@@YAPAVhkpMeshShape@@XZ
+// FUNCTION: SHH 0x108b46a0 ??$Instantiate@VhkpMeshShape@@@operator_new@@YAPAVhkpMeshShape@@XZ // STUB: SHH360 0x827b2b40
 // FUNCTION: SHH 0x108b4760 ??3hkpMeshShape@@SAXPAX@Z
-// FUNCTION: SHH 0x108b47b0 ??$Instantiate@VhkpMoppBvTreeShape@@PAVhkpMeshShape@@PAVhkpMoppCode@@@operator_new@@YAPAVhkpMoppBvTreeShape@@AAPAVhkpMeshShape@@AAPAVhkpMoppCode@@@Z
+// FUNCTION: SHH 0x108b47b0 ??$Instantiate@VhkpMoppBvTreeShape@@PAVhkpMeshShape@@PAVhkpMoppCode@@@operator_new@@YAPAVhkpMoppBvTreeShape@@AAPAVhkpMeshShape@@AAPAVhkpMoppCode@@@Z // STUB: SHH360 0x827b2b90
 // FUNCTION: SHH 0x108b4870 ??3hkpShape@@SAXPAX@Z
-// FUNCTION: SHH 0x108b48c0 ??_E?$TArray@PAVhkpPhysicsSystem@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x108b4900 ??_G?$TArray@UTFace@TFaceContainer@physics@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x108b48c0 ??_E?$TArray@PAVhkpPhysicsSystem@@@@UAEPAXI@Z // FUNCTION: SHH360 0x827b3ae0
+// FUNCTION: SHH 0x108b4900 ??_G?$TArray@UTFace@TFaceContainer@physics@@@@UAEPAXI@Z // FUNCTION: SHH360 0x827b48b8
 // FUNCTION: SHH 0x108b4940 ?Add@?$TArray@M@@QAEXABU1@@Z
 template void TArray<float>::Add(const TArray<float>&);
-// FUNCTION: SHH 0x108b49d0 ?At@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@QBEABUTFaceInformation@TMeshBoundInfo@@H@Z // Verify the const accessor and its assertion path.
-// FUNCTION: SHH 0x108b4ac0 ?SetAllocLength@?$TArray@PAVhkpPhysicsSystem@@@@QAEXH@Z
+// FUNCTION: SHH 0x108b49d0 ?At@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@QBEABUTFaceInformation@TMeshBoundInfo@@H@Z // Verify the const accessor and its assertion path. // FUNCTION: SHH360 0x827b2c10
+// FUNCTION: SHH 0x108b4ac0 ?SetAllocLength@?$TArray@PAVhkpPhysicsSystem@@@@QAEXH@Z // FUNCTION: SHH360 0x827b3b30
 template void TArray<hkpPhysicsSystem*>::SetAllocLength(int);
-// FUNCTION: SHH 0x108b4c70 ?Expand@?$TArray@PAVhkpPhysicsSystem@@@@AAEXH@Z
+// FUNCTION: SHH 0x108b4c70 ?Expand@?$TArray@PAVhkpPhysicsSystem@@@@AAEXH@Z // STUB: SHH360 0x827b3c48
 template void TArray<hkpPhysicsSystem*>::Expand(int);
-// FUNCTION: SHH 0x108b4d10 ?MoveToNewBuffer@?$TArray@PAVhkpPhysicsSystem@@@@AAEXXZ
+// FUNCTION: SHH 0x108b4d10 ?MoveToNewBuffer@?$TArray@PAVhkpPhysicsSystem@@@@AAEXXZ // FUNCTION: SHH360 0x827b3cf0
 template void TArray<hkpPhysicsSystem*>::MoveToNewBuffer();
-// FUNCTION: SHH 0x108b4dc0 ?At@?$TArray@UTFace@TFaceContainer@physics@@@@QAEAAUTFace@TFaceContainer@physics@@H@Z
-// FUNCTION: SHH 0x108b4eb0 ?Erase@?$TArray@UTFace@TFaceContainer@physics@@@@QAEXPAUTFace@TFaceContainer@physics@@0@Z
+// FUNCTION: SHH 0x108b4dc0 ?At@?$TArray@UTFace@TFaceContainer@physics@@@@QAEAAUTFace@TFaceContainer@physics@@H@Z // FUNCTION: SHH360 0x827b2cc0
+// FUNCTION: SHH 0x108b4eb0 ?Erase@?$TArray@UTFace@TFaceContainer@physics@@@@QAEXPAUTFace@TFaceContainer@physics@@0@Z // FUNCTION: SHH360 0x827b4a20
 template void TArray<physics::TFaceContainer::TFace>::Erase(physics::TFaceContainer::TFace*, physics::TFaceContainer::TFace*);
-// FUNCTION: SHH 0x108b4f90 ?Expand@?$TArray@UTFace@TFaceContainer@physics@@@@AAEXH@Z
+// FUNCTION: SHH 0x108b4f90 ?Expand@?$TArray@UTFace@TFaceContainer@physics@@@@AAEXH@Z // STUB: SHH360 0x827b4db8
 template void TArray<physics::TFaceContainer::TFace>::Expand(int);
-// FUNCTION: SHH 0x108b5030 ??$Destroy@PAUTFace@TFaceContainer@physics@@@opt@@YAXPAUTFace@TFaceContainer@physics@@0@Z
+// FUNCTION: SHH 0x108b5030 ??$Destroy@PAUTFace@TFaceContainer@physics@@@opt@@YAXPAUTFace@TFaceContainer@physics@@0@Z // FUNCTION: SHH360 0x827b4758
 template void opt::Destroy<physics::TFaceContainer::TFace*>(physics::TFaceContainer::TFace*, physics::TFaceContainer::TFace*);
 // FUNCTION: SHH 0x108b5090 ??$Add@PBM@?$TArray@M@@QAEXPBM0@Z
 template void TArray<float>::Add<const float*>(const float*, const float*);
-// FUNCTION: SHH 0x108b50d0 ?Erase@?$TArray@PAVhkpPhysicsSystem@@@@QAEXPAPAVhkpPhysicsSystem@@0@Z
+// FUNCTION: SHH 0x108b50d0 ?Erase@?$TArray@PAVhkpPhysicsSystem@@@@QAEXPAPAVhkpPhysicsSystem@@0@Z // FUNCTION: SHH360 0x827b2f68
 template void TArray<hkpPhysicsSystem*>::Erase(hkpPhysicsSystem**, hkpPhysicsSystem**);
-// FUNCTION: SHH 0x108b51b0 ?Allocate@?$TArray@PAVhkpPhysicsSystem@@@@CAPAPAVhkpPhysicsSystem@@H@Z
+// FUNCTION: SHH 0x108b51b0 ?Allocate@?$TArray@PAVhkpPhysicsSystem@@@@CAPAPAVhkpPhysicsSystem@@H@Z // FUNCTION: SHH360 0x827b2d50
 template hkpPhysicsSystem** TArray<hkpPhysicsSystem*>::Allocate(int);
-// FUNCTION: SHH 0x108b5200 ?SetAllocLength@?$TArray@UTFace@TFaceContainer@physics@@@@QAEXH@Z
+// FUNCTION: SHH 0x108b5200 ?SetAllocLength@?$TArray@UTFace@TFaceContainer@physics@@@@QAEXH@Z // FUNCTION: SHH360 0x827b4cc0
 template void TArray<physics::TFaceContainer::TFace>::SetAllocLength(int);
-// FUNCTION: SHH 0x108b5370 ?Allocate@?$TArray@UTFace@TFaceContainer@physics@@@@CAPAUTFace@TFaceContainer@physics@@H@Z
+// FUNCTION: SHH 0x108b5370 ?Allocate@?$TArray@UTFace@TFaceContainer@physics@@@@CAPAUTFace@TFaceContainer@physics@@H@Z // FUNCTION: SHH360 0x827b2dc8
 template physics::TFaceContainer::TFace* TArray<physics::TFaceContainer::TFace>::Allocate(int);
-// FUNCTION: SHH 0x108b53c0 ??$UninitializedCopy@PAUTFace@TFaceContainer@physics@@PAU123@@opt@@YAXPAUTFace@TFaceContainer@physics@@00@Z
+// FUNCTION: SHH 0x108b53c0 ??$UninitializedCopy@PAUTFace@TFaceContainer@physics@@PAU123@@opt@@YAXPAUTFace@TFaceContainer@physics@@00@Z // FUNCTION: SHH360 0x827b4c60
 template void opt::UninitializedCopy<physics::TFaceContainer::TFace*, physics::TFaceContainer::TFace*>(physics::TFaceContainer::TFace*, physics::TFaceContainer::TFace*, physics::TFaceContainer::TFace*);
-// FUNCTION: SHH 0x108b5480 ??$MoveOpt@PAUTFace@TFaceContainer@physics@@PAU123@@detail@opt@@YAXPAUTFace@TFaceContainer@physics@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x108b5480 ??$MoveOpt@PAUTFace@TFaceContainer@physics@@PAU123@@detail@opt@@YAXPAUTFace@TFaceContainer@physics@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x827b4ba0
 template void opt::detail::MoveOpt<physics::TFaceContainer::TFace*, physics::TFaceContainer::TFace*>(physics::TFaceContainer::TFace*, physics::TFaceContainer::TFace*, physics::TFaceContainer::TFace*, opt::detail::IsPODTag<false>);
 
 

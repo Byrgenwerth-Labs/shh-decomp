@@ -50,7 +50,7 @@ inline TRndSMData::TRndSMData(unsigned int flag)
 	SetBits(flag);
 }
 
-inline TRndSMData& TRndSMData::operator|=(const TRndSMData& mask) // FUNCTION: SHH 0x110de330
+inline TRndSMData& TRndSMData::operator|=(const TRndSMData& mask) // FUNCTION: SHH 0x110de330 // FUNCTION: SHH360 0x8290b038
 {
 	m_current[0] |= mask.m_current[0];
 	m_current[1] |= mask.m_current[1];
@@ -59,13 +59,13 @@ inline TRndSMData& TRndSMData::operator|=(const TRndSMData& mask) // FUNCTION: S
 	return *this;
 }
 
-inline unsigned int TRndSMData::operator&(const TRndSMData& mask) const // FUNCTION: SHH 0x1110d9c0
+inline unsigned int TRndSMData::operator&(const TRndSMData& mask) const // FUNCTION: SHH 0x1110d9c0 // FUNCTION: SHH360 0x82866698
 {
 	return (m_current[0] & mask.m_current[0]) | (m_current[1] & mask.m_current[1]) |
 		(m_current[2] & mask.m_current[2]) | (m_current[3] & mask.m_current[3]);
 }
 
-inline TRndSMData& TRndSMData::operator&=(const TRndSMData& mask) // FUNCTION: SHH 0x1110da20
+inline TRndSMData& TRndSMData::operator&=(const TRndSMData& mask) // FUNCTION: SHH 0x1110da20 // FUNCTION: SHH360 0x8292da28
 {
 	// This overload clears the mask's bits.
 	m_current[0] &= ~mask.m_current[0];

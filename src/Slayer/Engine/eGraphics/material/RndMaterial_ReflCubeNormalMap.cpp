@@ -28,7 +28,7 @@
 
 
 
-TRndMaterial_ReflCubeNormalMap::TRndMaterial_ReflCubeNormalMap() // FUNCTION: SHH 0x110c81c0
+TRndMaterial_ReflCubeNormalMap::TRndMaterial_ReflCubeNormalMap() // FUNCTION: SHH 0x110c81c0 // STUB: SHH360 0x828f2258
 {
 	m_type = RND_MATERIAL_REFLCUBENORMALMAP;
 	m_subTypeID = 0;
@@ -45,14 +45,14 @@ TRndMaterial_ReflCubeNormalMap::TRndMaterial_ReflCubeNormalMap() // FUNCTION: SH
 
 
 
-TRndMaterial_ReflCubeNormalMap::~TRndMaterial_ReflCubeNormalMap() // FUNCTION: SHH 0x110c8330
+TRndMaterial_ReflCubeNormalMap::~TRndMaterial_ReflCubeNormalMap() // FUNCTION: SHH 0x110c8330 // STUB: SHH360 0x828f2308
 {
 }
 
 
 
 
-void TRndMaterial_ReflCubeNormalMap::LoadShaders() // FUNCTION: SHH 0x110c8350
+void TRndMaterial_ReflCubeNormalMap::LoadShaders() // FUNCTION: SHH 0x110c8350 // STUB: SHH360 0x828f2b08
 {
 	LoadMaterialShaders("M_RCNM");
 }
@@ -60,14 +60,14 @@ void TRndMaterial_ReflCubeNormalMap::LoadShaders() // FUNCTION: SHH 0x110c8350
 
 
 
-void TRndMaterial_ReflCubeNormalMap::UnloadShaders() // FUNCTION: SHH 0x110c8f00
+void TRndMaterial_ReflCubeNormalMap::UnloadShaders() // FUNCTION: SHH 0x110c8f00 // STUB: SHH360 0x828f2318
 {
 	UnloadMaterialShaders();
 }
 
 
 
-void TRndMaterial_ReflCubeNormalMap::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110c9100
+void TRndMaterial_ReflCubeNormalMap::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110c9100 // STUB: SHH360 0x828f2320
 {
 
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
@@ -93,7 +93,7 @@ void TRndMaterial_ReflCubeNormalMap::LoadFromArchive(TArchive& archive, bool ign
 	delete[] static_cast<char*>(pParameterBlock);
 }
 
-void TRndMaterial_ReflCubeNormalMap::Enable() // FUNCTION: SHH 0x110c9330
+void TRndMaterial_ReflCubeNormalMap::Enable() // FUNCTION: SHH 0x110c9330 // STUB: SHH360 0x828f2b18
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 	float normalAndParallaxScale[2];
@@ -157,7 +157,7 @@ void TRndMaterial_ReflCubeNormalMap::Enable() // FUNCTION: SHH 0x110c9330
 
 
 
-void TRndMaterial_ReflCubeNormalMap::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c9740
+void TRndMaterial_ReflCubeNormalMap::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c9740 // STUB: SHH360 0x828f2460
 {
 	AttachCommonToRenderable(pRenderable);
 }
@@ -165,17 +165,17 @@ void TRndMaterial_ReflCubeNormalMap::AttachToRenderable(TRndRenderable* pRendera
 
 
 
-void TRndMaterial_ReflCubeNormalMap::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c9760
+void TRndMaterial_ReflCubeNormalMap::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c9760 // STUB: SHH360 0x828f2468
 {
 }
 
 
-inline void TRndMaterial_ReflCubeNormalMap::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110ca050
+inline void TRndMaterial_ReflCubeNormalMap::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110ca050 // STUB: SHH360 0x828f3ec0
 {
 #include "RndVisualHintProcess.hpp"
 }
 
-void TRndMaterial_ReflCubeNormalMap::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c9770
+void TRndMaterial_ReflCubeNormalMap::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110c9770 // STUB: SHH360 0x828f50a0
 {
 	const TRndRenderableType renderableType = pRenderable->GetRenderableType();
 	const TRndMode mode = TRndDriver::GetRenderMode();
@@ -214,7 +214,7 @@ void TRndMaterial_ReflCubeNormalMap::Render(TRndRenderable* pRenderable) // FUNC
 	ResetDebugHints(pRenderable);
 }
 
-// FUNCTION: SHH 0x110ca010 ??_GTRndMaterial_ReflCubeNormalMap@@UAEPAXI@Z
+// FUNCTION: SHH 0x110ca010 ??_GTRndMaterial_ReflCubeNormalMap@@UAEPAXI@Z // STUB: SHH360 0x828f2aa8
 // FUNCTION: SHH 0x110c8370 static LoadMaterialShaders
 // FUNCTION: SHH 0x110c8f10 static UnloadMaterialShaders
 // FUNCTION: SHH 0x110c9930 static SetMaterialShaders

@@ -26,7 +26,7 @@ static TRndProjectorLight* s_pGridProjector; // GLOBAL: SHH 0x11e56160
 
 
 
-void TRndRainSplashAgent::PreAllocateTextures() // FUNCTION: SHH 0x11123e20
+void TRndRainSplashAgent::PreAllocateTextures() // FUNCTION: SHH 0x11123e20 // STUB: SHH360 0x829436f8
 {
 	const unsigned int width = 512;
 	const unsigned int height = 512;
@@ -52,7 +52,7 @@ void TRndRainSplashAgent::PreAllocateTextures() // FUNCTION: SHH 0x11123e20
 
 
 
-TRndRainSplashAgent::TRndRainSplashAgent() // FUNCTION: SHH 0x11123f50
+TRndRainSplashAgent::TRndRainSplashAgent() // FUNCTION: SHH 0x11123f50 // STUB: SHH360 0x829437d8
 {
 	InitLists(1, 0, 1);
 
@@ -76,7 +76,7 @@ TRndRainSplashAgent::TRndRainSplashAgent() // FUNCTION: SHH 0x11123f50
 }
 
 
-TRndRainSplashAgent::~TRndRainSplashAgent() // FUNCTION: SHH 0x111241a0
+TRndRainSplashAgent::~TRndRainSplashAgent() // FUNCTION: SHH 0x111241a0 // STUB: SHH360 0x82943b18
 {
 	if (--s_ReferenceCount == 0)
 	{
@@ -118,7 +118,7 @@ TRndRainSplashAgent::~TRndRainSplashAgent() // FUNCTION: SHH 0x111241a0
 
 
 
-bool TRndRainSplashAgent::SetupRainSplashDepthTexture(TRndSceneList* pSceneList) // FUNCTION: SHH 0x11124310
+bool TRndRainSplashAgent::SetupRainSplashDepthTexture(TRndSceneList* pSceneList) // FUNCTION: SHH 0x11124310 // STUB: SHH360 0x82943c10
 {
 	return true;
 }
@@ -129,7 +129,7 @@ bool TRndRainSplashAgent::SetupRainSplashDepthTexture(TRndSceneList* pSceneList)
 
 
 
-void TRndRainSplashAgent::Execute() // FUNCTION: SHH 0x11124320
+void TRndRainSplashAgent::Execute() // FUNCTION: SHH 0x11124320 // STUB: SHH360 0x82943c68
 {
 	static TRndVisualHintT_WeatherData* s_pCeilingHint[8];
 	unsigned int numHints = 0;
@@ -383,4 +383,4 @@ void TRndRainSplashAgent::Execute() // FUNCTION: SHH 0x11124320
 
 
 
-// FUNCTION: SHH 0x11124c30
+// FUNCTION: SHH 0x11124c30 // STUB: SHH360 0x82943c18

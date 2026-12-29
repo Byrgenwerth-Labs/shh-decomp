@@ -42,8 +42,8 @@ struct TUIScreenItem : public TUIElement
 {
 	TUIScreenItem(TUIScreenItem* pParent, TUIScreen* pScreen);
 	virtual ~TUIScreenItem();
-	UI_XML_DECLARE("ScreenItem") // FUNCTION: SHH 0x108047a0
-	RTTI_DECLARE(TUIScreenItem, TUIElement) // FUNCTION: SHH 0x108047c0 // FUNCTION: SHH 0x108047f0 // FUNCTION: SHH 0x10804870 // FUNCTION: SHH 0x108048a0
+	UI_XML_DECLARE("ScreenItem") // FUNCTION: SHH 0x108047a0 // FUNCTION: SHH360 0x82732b58
+	RTTI_DECLARE(TUIScreenItem, TUIElement) // FUNCTION: SHH 0x108047c0 // FUNCTION: SHH 0x108047f0 // FUNCTION: SHH 0x10804870 // FUNCTION: SHH 0x108048a0 // FUNCTION: SHH360 0x82732b78 // FUNCTION: SHH360 0x82732bb0 // FUNCTION: SHH360 0x82732c40 // FUNCTION: SHH360 0x82732b68
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	virtual void GetOptions(TOptionsList& aOptionsList);
 	virtual void PreCache();
@@ -115,8 +115,8 @@ struct TUITextScreenItem : public TUIScreenItem
 
 
 
-	UI_XML_DECLARE("Text") // FUNCTION: SHH 0x10804900
-	RTTI_DECLARE(TUITextScreenItem, TUIScreenItem) // FUNCTION: SHH 0x10804920 // FUNCTION: SHH 0x10804950 // FUNCTION: SHH 0x108049d0 // FUNCTION: SHH 0x10804a00
+	UI_XML_DECLARE("Text") // FUNCTION: SHH 0x10804900 // FUNCTION: SHH360 0x82733cf0
+	RTTI_DECLARE(TUITextScreenItem, TUIScreenItem) // FUNCTION: SHH 0x10804920 // FUNCTION: SHH 0x10804950 // FUNCTION: SHH 0x108049d0 // FUNCTION: SHH 0x10804a00 // FUNCTION: SHH360 0x82733d10 // FUNCTION: SHH360 0x82733d48 // FUNCTION: SHH360 0x82733dd8 // FUNCTION: SHH360 0x82733d00
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	virtual void GetOptions(TOptionsList& aOptionsList);
 	virtual void Init();
@@ -125,7 +125,7 @@ struct TUITextScreenItem : public TUIScreenItem
 	virtual void Clone(TUITextScreenItem* pScreenItem);
 	virtual void SetText(TIDString);
 
-	virtual void SetText(const unsigned short* pText) { m_pText = pText; } // FUNCTION: SHH 0x10804a20
+	virtual void SetText(const unsigned short* pText) { m_pText = pText; } // FUNCTION: SHH 0x10804a20 // FUNCTION: SHH360 0x8272d6c8
 	virtual void ClearText();
 	virtual int GetWidth() const;
 
@@ -136,8 +136,8 @@ struct TUITextScreenItem : public TUIScreenItem
 	void SetVerticalJustification(UIJustification eJustification) { m_eVerticalJustification = eJustification; }
 	TIDString GetFontName() const;
 
-	TIDString GetColorName() const { return m_colorName; } // FUNCTION: SHH 0x10804b10
-	TIDString GetTextTag() const { return m_textTag; } // FUNCTION: SHH 0x10804b80
+	TIDString GetColorName() const { return m_colorName; } // FUNCTION: SHH 0x10804b10 // FUNCTION: SHH360 0x8272d6e0
+	TIDString GetTextTag() const { return m_textTag; } // FUNCTION: SHH 0x10804b80 // FUNCTION: SHH360 0x8272d700
 
 	const unsigned short* GetText() const { return m_pText; }
 	void GetColor(TColor& color) const;
@@ -204,8 +204,8 @@ struct TUIWordWrappedTextScreenItem : public TUITextScreenItem
 
 
 
-	UI_XML_DECLARE("WordWrappedText") // FUNCTION: SHH 0x10804dd0
-	RTTI_DECLARE(TUIWordWrappedTextScreenItem, TUITextScreenItem) // FUNCTION: SHH 0x10804df0 // FUNCTION: SHH 0x10804e20 // FUNCTION: SHH 0x10804ea0 // FUNCTION: SHH 0x10804ed0
+	UI_XML_DECLARE("WordWrappedText") // FUNCTION: SHH 0x10804dd0 // FUNCTION: SHH360 0x82734158
+	RTTI_DECLARE(TUIWordWrappedTextScreenItem, TUITextScreenItem) // FUNCTION: SHH 0x10804df0 // FUNCTION: SHH 0x10804e20 // FUNCTION: SHH 0x10804ea0 // FUNCTION: SHH 0x10804ed0 // FUNCTION: SHH360 0x82734188 // FUNCTION: SHH360 0x827341c0 // FUNCTION: SHH360 0x82734250 // FUNCTION: SHH360 0x82734168
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	virtual void GetOptions(TOptionsList& aOptionsList);
 	virtual void Init();
@@ -234,9 +234,9 @@ protected:
 
 
 
-	virtual bool OnSpaceEvent() { return false; } // FUNCTION: SHH 0x10804ef0
+	virtual bool OnSpaceEvent() { return false; } // FUNCTION: SHH 0x10804ef0 // FUNCTION: SHH360 0x82734178
 	virtual bool OnCharacterEvent(unsigned short* pText, unsigned short pCharacter, int& currentIndex, int& lineWidth, int& lastSpaceIndex, int& totalStringLength, int& currentLine, int& lineStartIndex, bool& bSpaceFound);
-	virtual bool OnLineEndEvent() { return false; } // FUNCTION: SHH 0x10804f00
+	virtual bool OnLineEndEvent() { return false; } // FUNCTION: SHH 0x10804f00 // FUNCTION: SHH360 0x82734180
 private:
 	int m_maxWidth;
 	int m_maxLines;
@@ -248,8 +248,8 @@ private:
 struct TUINonLocalizedTextScreenItem : public TUITextScreenItem
 {
 	TUINonLocalizedTextScreenItem(TUIScreenItem* pParent, TUIScreen* pScreen);
-	UI_XML_DECLARE("NonLocalizedText") // FUNCTION: SHH 0x10804c10
-	RTTI_DECLARE(TUINonLocalizedTextScreenItem, TUITextScreenItem) // FUNCTION: SHH 0x10804c30 // FUNCTION: SHH 0x10804c60 // FUNCTION: SHH 0x10804ce0 // FUNCTION: SHH 0x10804d10
+	UI_XML_DECLARE("NonLocalizedText") // FUNCTION: SHH 0x10804c10 // FUNCTION: SHH360 0x82733ef8
+	RTTI_DECLARE(TUINonLocalizedTextScreenItem, TUITextScreenItem) // FUNCTION: SHH 0x10804c30 // FUNCTION: SHH 0x10804c60 // FUNCTION: SHH 0x10804ce0 // FUNCTION: SHH 0x10804d10 // FUNCTION: SHH360 0x82733f60 // FUNCTION: SHH360 0x82733f98 // FUNCTION: SHH360 0x82734028 // FUNCTION: SHH360 0x82733f18
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	virtual void GetOptions(TOptionsList& aOptionsList);
 	virtual void Init();
@@ -264,8 +264,8 @@ struct TUILightScreenItem : public TUIScreenItem
 {
 	TUILightScreenItem(TUIScreenItem* pParent, TUIScreen* pScreen);
 	virtual ~TUILightScreenItem();
-	UI_XML_DECLARE("Light") // FUNCTION: SHH 0x108055f0
-	RTTI_DECLARE(TUILightScreenItem, TUIScreenItem) // FUNCTION: SHH 0x10805610 // FUNCTION: SHH 0x10805640 // FUNCTION: SHH 0x108056c0 // FUNCTION: SHH 0x108056f0
+	UI_XML_DECLARE("Light") // FUNCTION: SHH 0x108055f0 // FUNCTION: SHH360 0x82734c90
+	RTTI_DECLARE(TUILightScreenItem, TUIScreenItem) // FUNCTION: SHH 0x10805610 // FUNCTION: SHH 0x10805640 // FUNCTION: SHH 0x108056c0 // FUNCTION: SHH 0x108056f0 // FUNCTION: SHH360 0x82734cb0 // FUNCTION: SHH360 0x82734ce8 // FUNCTION: SHH360 0x82734d78 // FUNCTION: SHH360 0x82734ca0
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	virtual void GetOptions(TOptionsList& aOptionsList);
 	virtual void Init();
@@ -283,14 +283,14 @@ struct TUIStreamingScreenItem : public TUIScreenItem
 	virtual ~TUIStreamingScreenItem();
 
 
-	RTTI_DECLARE(TUIStreamingScreenItem, TUIScreenItem) // FUNCTION: SHH 0x10804f50 // FUNCTION: SHH 0x10804f80 // FUNCTION: SHH 0x10805000 // FUNCTION: SHH 0x10805030
+	RTTI_DECLARE(TUIStreamingScreenItem, TUIScreenItem) // FUNCTION: SHH 0x10804f50 // FUNCTION: SHH 0x10804f80 // FUNCTION: SHH 0x10805000 // FUNCTION: SHH 0x10805030 // FUNCTION: SHH360 0x827344d8 // FUNCTION: SHH360 0x82734510 // FUNCTION: SHH360 0x827345a0 // FUNCTION: SHH360 0x82734490
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	virtual void GetOptions(TOptionsList& aOptionsList);
 	virtual void PreCache();
 	virtual void Init();
 
-	virtual void OnStreamGroupLoaded() {} // FUNCTION: SHH 0x10805050
-	virtual void OnStreamGroupUnloaded() {} // FUNCTION: SHH 0x10805060
+	virtual void OnStreamGroupLoaded() {} // FUNCTION: SHH 0x10805050 // FUNCTION: SHH360 0x8272d740
+	virtual void OnStreamGroupUnloaded() {} // FUNCTION: SHH 0x10805060 // FUNCTION: SHH360 0x8272d748
 	bool IsLoaded() const;
 
 	bool IsStreamed() const { return m_pStreamGroup != 0; }
@@ -310,8 +310,8 @@ struct TUITextureScreenItem : public TUIStreamingScreenItem
 
 
 
-	UI_XML_DECLARE("Texture") // FUNCTION: SHH 0x108050b0
-	RTTI_DECLARE(TUITextureScreenItem, TUIStreamingScreenItem) // FUNCTION: SHH 0x108050d0 // FUNCTION: SHH 0x10805100 // FUNCTION: SHH 0x10805180 // FUNCTION: SHH 0x108051b0
+	UI_XML_DECLARE("Texture") // FUNCTION: SHH 0x108050b0 // FUNCTION: SHH360 0x827346e0
+	RTTI_DECLARE(TUITextureScreenItem, TUIStreamingScreenItem) // FUNCTION: SHH 0x108050d0 // FUNCTION: SHH 0x10805100 // FUNCTION: SHH 0x10805180 // FUNCTION: SHH 0x108051b0 // FUNCTION: SHH360 0x82734700 // FUNCTION: SHH360 0x82734738 // FUNCTION: SHH360 0x827347c8 // FUNCTION: SHH360 0x827346f0
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	virtual void GetOptions(TOptionsList& aOptionsList);
 	virtual void PreCache();
@@ -330,8 +330,8 @@ struct TUITextureScreenItem : public TUIStreamingScreenItem
 
 
 
-	virtual int GetRenderWidth() const { return GetBaseWidth(); } // FUNCTION: SHH 0x108051d0
-	virtual int GetRenderHeight() const { return GetBaseHeight(); } // FUNCTION: SHH 0x108051f0
+	virtual int GetRenderWidth() const { return GetBaseWidth(); } // FUNCTION: SHH 0x108051d0 // FUNCTION: SHH360 0x8272f958
+	virtual int GetRenderHeight() const { return GetBaseHeight(); } // FUNCTION: SHH 0x108051f0 // FUNCTION: SHH360 0x8272f960
 	virtual unsigned int GetRenderFlags() const;
 	virtual unsigned int GetFinalBlendType() const;
 	virtual TResource<TRndTexture> GetTexture() const;
@@ -358,8 +358,8 @@ struct TUIHeavyTextureScreenItem : public TUITextureScreenItem
 
 
 
-	UI_XML_DECLARE("HeavyTexture") // FUNCTION: SHH 0x10805490
-	RTTI_DECLARE(TUIHeavyTextureScreenItem, TUITextureScreenItem) // FUNCTION: SHH 0x108054b0 // FUNCTION: SHH 0x108054e0 // FUNCTION: SHH 0x10805560 // FUNCTION: SHH 0x10805590
+	UI_XML_DECLARE("HeavyTexture") // FUNCTION: SHH 0x10805490 // FUNCTION: SHH360 0x82734920
+	RTTI_DECLARE(TUIHeavyTextureScreenItem, TUITextureScreenItem) // FUNCTION: SHH 0x108054b0 // FUNCTION: SHH 0x108054e0 // FUNCTION: SHH 0x10805560 // FUNCTION: SHH 0x10805590 // FUNCTION: SHH360 0x82734940 // FUNCTION: SHH360 0x82734978 // FUNCTION: SHH360 0x82734a08 // FUNCTION: SHH360 0x82734930
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	virtual void GetOptions(TOptionsList& aOptionsList);
 	virtual void GetRenderParams(TUISimpleRenderParameters& params) const;
@@ -444,8 +444,8 @@ struct TUIMeshScreenItem : public TUIStreamingScreenItem
 
 
 
-	UI_XML_DECLARE("Mesh") // FUNCTION: SHH 0x108057e0
-	RTTI_DECLARE(TUIMeshScreenItem, TUIStreamingScreenItem) // FUNCTION: SHH 0x10805800 // FUNCTION: SHH 0x10805830 // FUNCTION: SHH 0x108058b0 // FUNCTION: SHH 0x108058e0
+	UI_XML_DECLARE("Mesh") // FUNCTION: SHH 0x108057e0 // FUNCTION: SHH360 0x82734f28
+	RTTI_DECLARE(TUIMeshScreenItem, TUIStreamingScreenItem) // FUNCTION: SHH 0x10805800 // FUNCTION: SHH 0x10805830 // FUNCTION: SHH 0x108058b0 // FUNCTION: SHH 0x108058e0 // FUNCTION: SHH360 0x82734f48 // FUNCTION: SHH360 0x82734f80 // FUNCTION: SHH360 0x82735010 // FUNCTION: SHH360 0x82734f38
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	virtual void GetOptions(TOptionsList& aOptionsList);
 	virtual void PreCache();

@@ -15,7 +15,7 @@ static const double TWO_PI = 2.0f * 3.1415927f;
 
 
 
-void TRndWthrWind::SetWind(float windDirInDegrees, float windMagnitude, float windChangeMinInSecond, float windChangeMaxInSecond) // FUNCTION: SHH 0x1118a970
+void TRndWthrWind::SetWind(float windDirInDegrees, float windMagnitude, float windChangeMinInSecond, float windChangeMaxInSecond) // FUNCTION: SHH 0x1118a970 // STUB: SHH360 0x829a6898
 {
 	m_constWindDir = windDirInDegrees;
 	if (m_constWindDir < 0.0)
@@ -68,7 +68,7 @@ void TRndWthrWind::SetWind(float windDirInDegrees, float windMagnitude, float wi
 
 
 
-TRndWthrWind::TRndWthrWind() // FUNCTION: SHH 0x1118abc0
+TRndWthrWind::TRndWthrWind() // FUNCTION: SHH 0x1118abc0 // STUB: SHH360 0x829a6cb8
 {
 	m_constWindMag = 0.25f;
 	m_constWindDir = 90.0f;
@@ -103,7 +103,7 @@ TRndWthrWind::TRndWthrWind() // FUNCTION: SHH 0x1118abc0
 }
 
 
-void TRndWthrWind::Tick(const float elapseTime) // FUNCTION: SHH 0x1118aea0
+void TRndWthrWind::Tick(const float elapseTime) // FUNCTION: SHH 0x1118aea0 // STUB: SHH360 0x829a69f0
 {
 	TVector2 vChopNoise(0.0f, 0.0f);
 	float chopFactor = 0.0f;

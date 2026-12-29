@@ -20,10 +20,10 @@
 
 
 
-INSTANCE_IMPLEMENT(ITeleportTarget, IEntity) // FUNCTION: SHH 0x10380ba0 // FUNCTION: SHH 0x10380bb0 // FUNCTION: SHH 0x10380bc0 // FUNCTION: SHH 0x10380bd0 // FUNCTION: SHH 0x10380be0
+INSTANCE_IMPLEMENT(ITeleportTarget, IEntity) // FUNCTION: SHH 0x10380ba0 // FUNCTION: SHH 0x10380bb0 // FUNCTION: SHH 0x10380bc0 // FUNCTION: SHH 0x10380bd0 // FUNCTION: SHH 0x10380be0 // FUNCTION: SHH360 0x82423c98 // FUNCTION: SHH360 0x82423ca8 // FUNCTION: SHH360 0x82423cb8 // FUNCTION: SHH360 0x82423cc0 // STUB: SHH360 0x82423cd0
 
 
-ITeleportTarget::ITeleportTarget() // FUNCTION: SHH 0x10380c20
+ITeleportTarget::ITeleportTarget() // FUNCTION: SHH 0x10380c20 // FUNCTION: SHH360 0x82423ec0
 {
 	m_affectRotation = true;
 	m_teleportCamera = true;
@@ -32,10 +32,10 @@ ITeleportTarget::ITeleportTarget() // FUNCTION: SHH 0x10380c20
 	m_bSnapToGround = true;
 	m_bResetSequence = true;
 }
-ITeleportTarget::~ITeleportTarget() // FUNCTION: SHH 0x10380d00
+ITeleportTarget::~ITeleportTarget() // FUNCTION: SHH 0x10380d00 // FUNCTION: SHH360 0x82424040
 {
 }
-bool ITeleportTarget::Init() // FUNCTION: SHH 0x10380d20
+bool ITeleportTarget::Init() // FUNCTION: SHH 0x10380d20 // FUNCTION: SHH360 0x824244f8
 {
 	TMatrix4 m(Mtx_GetWorld());
 	m.ry.Set(0.0f, 1.0f, 0.0f);
@@ -54,7 +54,7 @@ bool ITeleportTarget::Init() // FUNCTION: SHH 0x10380d20
 	return Parent::Init();
 }
 
-void ITeleportTarget::Trigger() // FUNCTION: SHH 0x10380f80
+void ITeleportTarget::Trigger() // FUNCTION: SHH 0x10380f80 // FUNCTION: SHH360 0x824247b8
 {
 	m_triggeredCount++;
 
@@ -67,7 +67,7 @@ void ITeleportTarget::Trigger() // FUNCTION: SHH 0x10380f80
 	TeleportCharacter(pCharacter, m_bResetSequence);
 }
 
-void ITeleportTarget::TeleportCharacter(ICharacter* pCharacter, bool bResetSequence) // FUNCTION: SHH 0x10381000
+void ITeleportTarget::TeleportCharacter(ICharacter* pCharacter, bool bResetSequence) // FUNCTION: SHH 0x10381000 // STUB: SHH360 0x82424050
 {
 	TMatrix4 m(Mtx_GetWorld());
 	bool bOnGround = false;
@@ -93,7 +93,7 @@ void ITeleportTarget::TeleportCharacter(ICharacter* pCharacter, bool bResetSeque
 
 
 
-void ITeleportTarget::Prop_Serialize() // FUNCTION: SHH 0x103811d0
+void ITeleportTarget::Prop_Serialize() // FUNCTION: SHH 0x103811d0 // FUNCTION: SHH360 0x82424830
 {
 	Parent::Prop_Serialize();
 
@@ -113,7 +113,7 @@ void ITeleportTarget::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // F
 
 
 
-ICharacter* ITeleportTarget::GetCharacter() const // FUNCTION: SHH 0x103816a0
+ICharacter* ITeleportTarget::GetCharacter() const // FUNCTION: SHH 0x103816a0 // STUB: SHH360 0x82424700
 {
 	IPointSpawnPlayer* pSpawnPlayer = rtti_cast<IPointSpawnPlayer>(m_pCharacter);
 	if (pSpawnPlayer) return pSpawnPlayer->m_pPlayer;
@@ -124,5 +124,5 @@ ICharacter* ITeleportTarget::GetCharacter() const // FUNCTION: SHH 0x103816a0
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10381be0 ??_GITeleportTarget@@UAEPAXI@Z
-// FUNCTION: SHH 0x10381f70 ??_G?$TScriptDefTemplate@UITeleportTarget@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10381be0 ??_GITeleportTarget@@UAEPAXI@Z // FUNCTION: SHH360 0x82424330
+// FUNCTION: SHH 0x10381f70 ??_G?$TScriptDefTemplate@UITeleportTarget@@@@UAEPAXI@Z // STUB: SHH360 0x82423e38

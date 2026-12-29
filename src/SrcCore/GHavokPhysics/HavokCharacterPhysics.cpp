@@ -90,7 +90,7 @@ struct TCharacterProxyPointCollector : public hkpAllCdPointCollector { virtual v
 
 
 
-void physics::TCharacterProxyPointCollector::addCdPoint(const hkpCdPoint& event) // FUNCTION: SHH 0x10f6db00
+void physics::TCharacterProxyPointCollector::addCdPoint(const hkpCdPoint& event) // FUNCTION: SHH 0x10f6db00 // FUNCTION: SHH360 0x829a8030
 {
 	const hkpCollidable* collidable = event.m_cdBodyB.getRootCollidable();
 	if (hkGetRigidBody(collidable) || GetCharacterProxy(collidable))
@@ -99,7 +99,7 @@ void physics::TCharacterProxyPointCollector::addCdPoint(const hkpCdPoint& event)
 	}
 }
 
-void physics::TCharacterProxyListener::processConstraintsCallback(const hkArray<hkpRootCdPoint>& manifold, hkpSimplexSolverInput& input) // FUNCTION: SHH 0x10f6db80
+void physics::TCharacterProxyListener::processConstraintsCallback(const hkArray<hkpRootCdPoint>& manifold, hkpSimplexSolverInput& input) // FUNCTION: SHH 0x10f6db80 // STUB: SHH360 0x829a92d8
 {
 	m_owner->GetOwner()->Event_ProcessProxyConstraints(manifold, input);
 
@@ -133,7 +133,7 @@ void physics::TCharacterProxyListener::processConstraintsCallback(const hkArray<
 
 	ASSERTMSG(input.m_numConstraints <= TOTAL_CONSTRAINTS, TString("Too many constraints for proxy! (%d/%d) Object %s", input.m_numConstraints, TOTAL_CONSTRAINTS, *m_owner->GetOwner()->m_instanceName.ToString()));
 }
-void physics::TCharacterProxyListener::objectInteractionCallback(hkpCharacterProxy* proxy, const hkpCharacterObjectInteractionEvent& input, hkpCharacterObjectInteractionResult& output) // FUNCTION: SHH 0x10f6dd80
+void physics::TCharacterProxyListener::objectInteractionCallback(hkpCharacterProxy* proxy, const hkpCharacterObjectInteractionEvent& input, hkpCharacterObjectInteractionResult& output) // FUNCTION: SHH 0x10f6dd80 // STUB: SHH360 0x829a80c0
 {
 	if (input.m_body)
 	{
@@ -151,7 +151,7 @@ void physics::TCharacterProxyListener::objectInteractionCallback(hkpCharacterPro
 		output.m_objectImpulse.setZero4();
 	}
 }
-void physics::TCharacterProxyListener::characterInteractionCallback(hkpCharacterProxy* proxy, hkpCharacterProxy* otherProxy, const hkContactPoint& contact) // FUNCTION: SHH 0x10f6de70
+void physics::TCharacterProxyListener::characterInteractionCallback(hkpCharacterProxy* proxy, hkpCharacterProxy* otherProxy, const hkContactPoint& contact) // FUNCTION: SHH 0x10f6de70 // FUNCTION: SHH360 0x829a8170
 {
 
 
@@ -160,7 +160,7 @@ void physics::TCharacterProxyListener::characterInteractionCallback(hkpCharacter
 
 }
 
-bool physics::TBoundShapeSetupData::Init() // FUNCTION: SHH 0x10f6de80
+bool physics::TBoundShapeSetupData::Init() // FUNCTION: SHH 0x10f6de80 // STUB: SHH360 0x829a8178
 {
 	SetAllocationMark(12);
 	if (m_idsBoneOrAttachmentName != TIDStringLiteral("THISISANINVALIDBOUNDNAME"))
@@ -199,7 +199,7 @@ bool physics::TBoundShapeSetupData::Init() // FUNCTION: SHH 0x10f6de80
 
 
 
-unsigned int physics::TBoundShapeSetupData::GetFlags() const // FUNCTION: SHH 0x10f6e190
+unsigned int physics::TBoundShapeSetupData::GetFlags() const // FUNCTION: SHH 0x10f6e190 // STUB: SHH360 0x829a8358
 {
 
 	ASSERTMSG(m_pShape != NULL, TString("You are trying to set up a bound with invalid or uninitialized set up data"));
@@ -233,7 +233,7 @@ unsigned int physics::TBoundShapeSetupData::GetFlags() const // FUNCTION: SHH 0x
 
 }
 
-void physics::TBoundShapeSetupData::RemoveShapeReference() // FUNCTION: SHH 0x10f6e2e0
+void physics::TBoundShapeSetupData::RemoveShapeReference() // FUNCTION: SHH 0x10f6e2e0 // FUNCTION: SHH360 0x829a8588
 {
 	if (!m_pShape)
 		return;
@@ -242,7 +242,7 @@ void physics::TBoundShapeSetupData::RemoveShapeReference() // FUNCTION: SHH 0x10
 	m_pShape = 0;
 }
 
-EBoundType physics::TBoundShapeSetupData::GetBoundType() // FUNCTION: SHH 0x10f6e3e0
+EBoundType physics::TBoundShapeSetupData::GetBoundType() // FUNCTION: SHH 0x10f6e3e0 // STUB: SHH360 0x829a9440
 {
 	if (IsTypeOf(TBoundCylinderSetupData::GetRTTI()))
 		return BOUND_TYPE_CYLINDER;
@@ -263,7 +263,7 @@ EBoundType physics::TBoundShapeSetupData::GetBoundType() // FUNCTION: SHH 0x10f6
 	return BOUND_TYPE_INVALID;
 }
 
-void physics::TBoundShape::RemoveBound() // FUNCTION: SHH 0x10f6e570
+void physics::TBoundShape::RemoveBound() // FUNCTION: SHH 0x10f6e570 // STUB: SHH360 0x829a8600
 {
 	ASSERTMSG(((m_operationFlags != BOUNDSHAPE_FLAG_NONE)&&(m_operationFlags & BOUNDSHAPE_FLAG_VALID)), TString("USE OF PROTECTED FLAG IN BOUND SHAPE functionName"));
 	m_operationFlags = BOUNDSHAPE_FLAG_NONE;
@@ -276,7 +276,7 @@ void physics::TBoundShape::RemoveBound() // FUNCTION: SHH 0x10f6e570
 }
 
 
-void physics::TBoundShape::GetSlayerTransform(TMatrix4& chararacterLocalTransform) // FUNCTION: SHH 0x10f6e6b0
+void physics::TBoundShape::GetSlayerTransform(TMatrix4& chararacterLocalTransform) // FUNCTION: SHH 0x10f6e6b0 // STUB: SHH360 0x829a9598
 {
 	TVector boundLocation;
 
@@ -334,13 +334,13 @@ void physics::TBoundShape::GetSlayerTransform(TMatrix4& chararacterLocalTransfor
 	}
 }
 
-void physics::TBoundShape::SetUpBound(physics::TBoundShapeSetupData* pInitInfo) // FUNCTION: SHH 0x10f6efa0
+void physics::TBoundShape::SetUpBound(physics::TBoundShapeSetupData* pInitInfo) // FUNCTION: SHH 0x10f6efa0 // FUNCTION: SHH360 0x829a86e8
 {
 	m_operationFlags = pInitInfo->GetFlags();
 	m_pSetupData = pInitInfo;
 }
 
-void physics::TBoundShape::UpdateBoundOffset(const TMatrix4& offset) // FUNCTION: SHH 0x10f6efd0
+void physics::TBoundShape::UpdateBoundOffset(const TMatrix4& offset) // FUNCTION: SHH 0x10f6efd0 // STUB: SHH360 0x829a8730
 {
 	ASSERTMSG(m_pSetupData, TString("Invalid access TBoundShape not yet inited in functionName"));
 	if (offset == TMatrix4::IDENTITY)
@@ -350,7 +350,7 @@ void physics::TBoundShape::UpdateBoundOffset(const TMatrix4& offset) // FUNCTION
 	m_pSetupData->SetOffset(offset);
 }
 
-void physics::TBoundTransform::SetUpBoundTransfom(physics::TBoundShape* pBoundShape) // FUNCTION: SHH 0x10f6f100
+void physics::TBoundTransform::SetUpBoundTransfom(physics::TBoundShape* pBoundShape) // FUNCTION: SHH 0x10f6f100 // STUB: SHH360 0x829a9d90
 {
 	SetAllocationMark(12);
 	m_pBoundShape = pBoundShape;
@@ -362,7 +362,7 @@ void physics::TBoundTransform::SetUpBoundTransfom(physics::TBoundShape* pBoundSh
 	ClearAllocationMark();
 }
 
-void physics::TBoundTransform::UpdateTransformShape() // FUNCTION: SHH 0x10f6f190
+void physics::TBoundTransform::UpdateTransformShape() // FUNCTION: SHH 0x10f6f190 // STUB: SHH360 0x829a9e28
 {
 
 
@@ -379,7 +379,7 @@ void physics::TBoundTransform::UpdateTransformShape() // FUNCTION: SHH 0x10f6f19
 	}
 }
 
-void physics::TBoundTransform::RemoveBoundTransform() // FUNCTION: SHH 0x10f6f390
+void physics::TBoundTransform::RemoveBoundTransform() // FUNCTION: SHH 0x10f6f390 // FUNCTION: SHH360 0x829aa978
 {
 	if (m_pBoundShape)
 	{
@@ -393,7 +393,7 @@ void physics::TBoundTransform::RemoveBoundTransform() // FUNCTION: SHH 0x10f6f39
 	}
 }
 
-void physics::TBoundTransform::SetBoundUpdating(bool bBoundUpdating) // FUNCTION: SHH 0x10f6f410
+void physics::TBoundTransform::SetBoundUpdating(bool bBoundUpdating) // FUNCTION: SHH 0x10f6f410 // STUB: SHH360 0x829a8938
 {
 	ASSERTMSG(m_pTransformShape && m_pBoundShape, TString("TBoundTransform referenced without initialization"));
 	if (bBoundUpdating)
@@ -402,13 +402,13 @@ void physics::TBoundTransform::SetBoundUpdating(bool bBoundUpdating) // FUNCTION
 		m_pBoundShape->RemoveOperationFlag(BOUNDSHAPE_FLAG_UPDATING);
 }
 
-physics::TBoundTransform::TBoundTransform(const physics::TBoundTransform& other) // FUNCTION: SHH 0x10f6f530
+physics::TBoundTransform::TBoundTransform(const physics::TBoundTransform& other) // FUNCTION: SHH 0x10f6f530 // FUNCTION: SHH360 0x829a8a00
 {
 	m_pTransformShape = other.m_pTransformShape;
 	m_pBoundShape = other.m_pBoundShape;
 }
 
-void physics::TBoundTransform::SetBoundInPhantom(bool bInPhantom) // FUNCTION: SHH 0x10f6f560
+void physics::TBoundTransform::SetBoundInPhantom(bool bInPhantom) // FUNCTION: SHH 0x10f6f560 // STUB: SHH360 0x829a8a18
 {
 	if (!m_pBoundShape)
 		return;
@@ -427,7 +427,7 @@ void physics::TBoundTransform::SetBoundInPhantom(bool bInPhantom) // FUNCTION: S
 
 
 
-void physics::TBoundShapeManager::CreatePhantom() // FUNCTION: SHH 0x10f6f680
+void physics::TBoundShapeManager::CreatePhantom() // FUNCTION: SHH 0x10f6f680 // STUB: SHH360 0x829abb38
 {
 	SetupListShape(&m_pListShape);
 	TMatrix4 dummy;
@@ -463,7 +463,7 @@ void physics::TBoundShapeManager::CreatePhantom() // FUNCTION: SHH 0x10f6f680
 
 }
 
-int physics::TBoundShapeManager::AddBoundShape(physics::TBoundShapeSetupData* pBoundShapeSetupData) // FUNCTION: SHH 0x10f6f7e0
+int physics::TBoundShapeManager::AddBoundShape(physics::TBoundShapeSetupData* pBoundShapeSetupData) // FUNCTION: SHH 0x10f6f7e0 // STUB: SHH360 0x829ae078
 {
 
 
@@ -488,7 +488,7 @@ int physics::TBoundShapeManager::AddBoundShape(physics::TBoundShapeSetupData* pB
 	return newHandle;
 }
 
-bool physics::TBoundShapeManager::AddBoundShapeToPhantom(int boundHandle) // FUNCTION: SHH 0x10f6fa00
+bool physics::TBoundShapeManager::AddBoundShapeToPhantom(int boundHandle) // FUNCTION: SHH 0x10f6fa00 // STUB: SHH360 0x829abc08
 {
 
 
@@ -513,7 +513,7 @@ bool physics::TBoundShapeManager::AddBoundShapeToPhantom(int boundHandle) // FUN
 
 }
 
-void physics::TBoundShapeManager::SetupListShape(hkpListShape** ppListShape) // FUNCTION: SHH 0x10f6fc00
+void physics::TBoundShapeManager::SetupListShape(hkpListShape** ppListShape) // FUNCTION: SHH 0x10f6fc00 // STUB: SHH360 0x829aaa00
 {
 	SetAllocationMark(12);
 	hkArray<hkpShape*> ShapeArray;
@@ -549,7 +549,7 @@ void physics::TBoundShapeManager::SetupListShape(hkpListShape** ppListShape) // 
 
 
 }
-void physics::TBoundShapeManager::RemoveBoundShapeFromPhantom(int boundHandle) // FUNCTION: SHH 0x10f6ff30
+void physics::TBoundShapeManager::RemoveBoundShapeFromPhantom(int boundHandle) // FUNCTION: SHH 0x10f6ff30 // STUB: SHH360 0x829abd60
 {
 	ASSERTMSG((boundHandle < m_dBoundTransforms.Length())&&(boundHandle >= 0), TString("Invalid TBoundHandle in functionName"));
 	if (!m_dBoundTransforms[boundHandle].BoundInPhantom())
@@ -569,7 +569,7 @@ void physics::TBoundShapeManager::RemoveBoundShapeFromPhantom(int boundHandle) /
 
 }
 
-bool physics::TBoundShapeManager::BoundShapeExists(int boundHandle) // FUNCTION: SHH 0x10f70130 // Verify the restored flag comparison and relocation to TArray::At.
+bool physics::TBoundShapeManager::BoundShapeExists(int boundHandle) // FUNCTION: SHH 0x10f70130 // Verify the restored flag comparison and relocation to TArray::At. // FUNCTION: SHH360 0x829aad98
 {
 	if (boundHandle < 0 || boundHandle >= m_dBoundTransforms.Length())
 		return false;
@@ -579,7 +579,7 @@ bool physics::TBoundShapeManager::BoundShapeExists(int boundHandle) // FUNCTION:
 
 }
 
-void physics::TBoundShapeManager::UpdateBounds() // FUNCTION: SHH 0x10f701a0
+void physics::TBoundShapeManager::UpdateBounds() // FUNCTION: SHH 0x10f701a0 // FUNCTION: SHH360 0x829aae08
 {
 	for (int i = m_dBoundTransforms.Length() - 1; i >= 0; --i)
 	{
@@ -594,7 +594,7 @@ void physics::TBoundShapeManager::UpdateBounds() // FUNCTION: SHH 0x10f701a0
 
 }
 
-void physics::TBoundShapeManager::RemoveAllBounds() // FUNCTION: SHH 0x10f702a0
+void physics::TBoundShapeManager::RemoveAllBounds() // FUNCTION: SHH 0x10f702a0 // FUNCTION: SHH360 0x829ad5e8
 {
 	for (unsigned int i = 0; i < (unsigned int)m_dBoundTransforms.Length(); i++)
 		m_dBoundTransforms.At(i).RemoveBoundTransform();
@@ -604,7 +604,7 @@ void physics::TBoundShapeManager::RemoveAllBounds() // FUNCTION: SHH 0x10f702a0
 
 }
 
-void physics::TBoundShapeManager::UpdatePhantomShape() // FUNCTION: SHH 0x10f70300
+void physics::TBoundShapeManager::UpdatePhantomShape() // FUNCTION: SHH 0x10f70300 // FUNCTION: SHH360 0x829aaf48
 {
 	if (m_pPhantom)
 	{
@@ -623,7 +623,7 @@ void physics::TBoundShapeManager::UpdatePhantomShape() // FUNCTION: SHH 0x10f703
 
 }
 
-void physics::TBoundShapeManager::DestroyPhantom() // FUNCTION: SHH 0x10f70360
+void physics::TBoundShapeManager::DestroyPhantom() // FUNCTION: SHH 0x10f70360 // FUNCTION: SHH360 0x829a8ae0
 {
 	if (m_pPhantom)
 	{
@@ -637,7 +637,7 @@ void physics::TBoundShapeManager::DestroyPhantom() // FUNCTION: SHH 0x10f70360
 	}
 }
 
-void physics::TBoundShapeManager::ChangeGroupFilterInfo(unsigned int groupID, PHYSICS_CLASS myClass) // FUNCTION: SHH 0x10f703b0
+void physics::TBoundShapeManager::ChangeGroupFilterInfo(unsigned int groupID, PHYSICS_CLASS myClass) // FUNCTION: SHH 0x10f703b0 // FUNCTION: SHH360 0x829abeb0
 {
 	for (int i = m_dBoundTransforms.Length() - 1; i >= 0; --i)
 	{
@@ -648,7 +648,7 @@ void physics::TBoundShapeManager::ChangeGroupFilterInfo(unsigned int groupID, PH
 
 }
 
-bool physics::TBoundShapeManager::GroupIDExists(unsigned int groupID) // FUNCTION: SHH 0x10f70460
+bool physics::TBoundShapeManager::GroupIDExists(unsigned int groupID) // FUNCTION: SHH 0x10f70460 // FUNCTION: SHH360 0x829aaff0
 {
 	for (int i = m_dBoundTransforms.Length() - 1; i >= 0; i--)
 	{
@@ -660,7 +660,7 @@ bool physics::TBoundShapeManager::GroupIDExists(unsigned int groupID) // FUNCTIO
 
 }
 
-void physics::TBoundShapeManager::CalculateGroupBound(unsigned int groupID, TBoundBox& bbox) const // FUNCTION: SHH 0x10f704c0
+void physics::TBoundShapeManager::CalculateGroupBound(unsigned int groupID, TBoundBox& bbox) const // FUNCTION: SHH 0x10f704c0 // STUB: SHH360 0x829ab0a0
 {
 	ASSERT(m_pListShape);
 	bbox.Reset();
@@ -679,7 +679,7 @@ void physics::TBoundShapeManager::CalculateGroupBound(unsigned int groupID, TBou
 
 }
 
-void physics::TBoundShapeManager::ChangeFilterInfo(int boundHandle, PHYSICS_CLASS myClass) // FUNCTION: SHH 0x10f70720
+void physics::TBoundShapeManager::ChangeFilterInfo(int boundHandle, PHYSICS_CLASS myClass) // FUNCTION: SHH 0x10f70720 // STUB: SHH360 0x829ab2b0
 {
 	ASSERTMSG((boundHandle < m_dBoundTransforms.Length())&&(boundHandle >= 0), TString("Invalid TBoundHandle in functionName"));
 	m_dBoundTransforms[boundHandle].SetPhysicsClass(myClass);
@@ -689,14 +689,14 @@ void physics::TBoundShapeManager::ChangeFilterInfo(int boundHandle, PHYSICS_CLAS
 	}
 }
 
-hkpShape* physics::TBoundSphereSetupData::CreateShape() // FUNCTION: SHH 0x10f708a0
+hkpShape* physics::TBoundSphereSetupData::CreateShape() // FUNCTION: SHH 0x10f708a0 // STUB: SHH360 0x829a9f90
 {
 	float radius = ToHavokUnits(m_radius);
 	hkpShape* pShape = factory::InstantiateHavokClass<hkpSphereShape>(radius);
 	return pShape;
 }
 
-hkpShape* physics::TBoundCapsuleSetupData::CreateShape() // FUNCTION: SHH 0x10f708e0
+hkpShape* physics::TBoundCapsuleSetupData::CreateShape() // FUNCTION: SHH 0x10f708e0 // STUB: SHH360 0x829ab3b8
 {
 
 	if (!TBoundCapsuleCylinderSetupData::CreateShape())
@@ -710,7 +710,7 @@ hkpShape* physics::TBoundCapsuleSetupData::CreateShape() // FUNCTION: SHH 0x10f7
 	return pShape;
 }
 
-hkpShape* physics::TBoundCylinderSetupData::CreateShape() // FUNCTION: SHH 0x10f70980
+hkpShape* physics::TBoundCylinderSetupData::CreateShape() // FUNCTION: SHH 0x10f70980 // STUB: SHH360 0x829ab4b0
 {
 
 	if (!TBoundCapsuleCylinderSetupData::CreateShape())
@@ -724,7 +724,7 @@ hkpShape* physics::TBoundCylinderSetupData::CreateShape() // FUNCTION: SHH 0x10f
 	return pShape;
 }
 
-hkpShape* physics::TBoundCapsuleCylinderSetupData::CreateShape() // FUNCTION: SHH 0x10f70a20
+hkpShape* physics::TBoundCapsuleCylinderSetupData::CreateShape() // FUNCTION: SHH 0x10f70a20 // STUB: SHH360 0x829a9ff0
 {
 	if (m_idsBoneOrAttachment2Name != TIDStringLiteral("THISISANINVALIDBOUNDNAME"))
 	{
@@ -801,19 +801,19 @@ hkpShape* physics::TBoundCapsuleCylinderSetupData::CreateShape() // FUNCTION: SH
 
 }
 
-physics::TCharacterProxy::TCharacterProxy(IObject* owner, const physics::TCharacterProxyProps& props) // FUNCTION: SHH 0x10f71210
+physics::TCharacterProxy::TCharacterProxy(IObject* owner, const physics::TCharacterProxyProps& props) // FUNCTION: SHH 0x10f71210 // FUNCTION: SHH360 0x829adb50
 	: TCollisionRep(owner), m_props(props), m_startingProps(props), m_disabledProps(props), m_proxy(0), m_boundShapeManager(owner, 0), m_newOffset(TVector::ZERO), m_timer(1.0f), m_totalTime(0.0f), m_OffsetSmoothing(0.0f), m_pListener(0), m_bTranslationEnabled(true)
 {
 	SetEntityNodeData(this);
 	m_boundShapeManager.SetCharacerProxy(this);
 }
 
-physics::TCharacterProxy::~TCharacterProxy() // FUNCTION: SHH 0x10f713e0
+physics::TCharacterProxy::~TCharacterProxy() // FUNCTION: SHH 0x10f713e0 // FUNCTION: SHH360 0x829adeb8
 {
 	DestroyHavokProxy();
 }
 
-void physics::TCharacterProxy::CreateHavokProxy() // FUNCTION: SHH 0x10f71470
+void physics::TCharacterProxy::CreateHavokProxy() // FUNCTION: SHH 0x10f71470 // STUB: SHH360 0x829ac190
 {
 	SetAllocationMark(12);
 	TPhysicsManager::Instance()->RegisterEntity(this);
@@ -839,7 +839,7 @@ void physics::TCharacterProxy::CreateHavokProxy() // FUNCTION: SHH 0x10f71470
 
 }
 
-void physics::TCharacterProxy::DestroyHavokProxy() // FUNCTION: SHH 0x10f71730
+void physics::TCharacterProxy::DestroyHavokProxy() // FUNCTION: SHH 0x10f71730 // STUB: SHH360 0x829ad708
 {
 
 
@@ -858,12 +858,12 @@ void physics::TCharacterProxy::DestroyHavokProxy() // FUNCTION: SHH 0x10f71730
 	m_pListener = 0;
 }
 
-float physics::TCharacterProxy::GetVerticalOffset() const // FUNCTION: SHH 0x10f71880
+float physics::TCharacterProxy::GetVerticalOffset() const // FUNCTION: SHH 0x10f71880 // FUNCTION: SHH360 0x829a8b78
 {
 	return 2.0f;
 }
 
-bool physics::TCharacterProxy::AddBoundShapeToPhantom(int boundHandle) // FUNCTION: SHH 0x10f718a0
+bool physics::TCharacterProxy::AddBoundShapeToPhantom(int boundHandle) // FUNCTION: SHH 0x10f718a0 // FUNCTION: SHH360 0x829ac380
 {
 	if (!m_boundShapeManager.AddBoundShapeToPhantom(boundHandle))
 		return false;
@@ -877,7 +877,7 @@ bool physics::TCharacterProxy::AddBoundShapeToPhantom(int boundHandle) // FUNCTI
 
 }
 
-void physics::TCharacterProxy::RemoveBoundShapeFromPhantom(int boundHandle) // FUNCTION: SHH 0x10f71900
+void physics::TCharacterProxy::RemoveBoundShapeFromPhantom(int boundHandle) // FUNCTION: SHH 0x10f71900 // FUNCTION: SHH360 0x829ad848
 {
 	if (m_boundShapeManager.GetNumberOfBoundsInPhantom() == 1 && ProxyInWorld())
 		DestroyHavokProxy();
@@ -886,7 +886,7 @@ void physics::TCharacterProxy::RemoveBoundShapeFromPhantom(int boundHandle) // F
 
 }
 
-void physics::TCharacterProxy::UpdateProps(const physics::TCharacterProxyProps& props) // FUNCTION: SHH 0x10f71960
+void physics::TCharacterProxy::UpdateProps(const physics::TCharacterProxyProps& props) // FUNCTION: SHH 0x10f71960 // FUNCTION: SHH360 0x829ac3f8
 {
 	m_props = props;
 	if (m_boundShapeManager.GetOrCreatePhantom()->getWorld())
@@ -931,7 +931,7 @@ void physics::TCharacterProxy::UpdateProps(const physics::TCharacterProxyProps& 
 
 
 
-void physics::TCharacterProxy::PreStep(float elapsed) // FUNCTION: SHH 0x10f71a40
+void physics::TCharacterProxy::PreStep(float elapsed) // FUNCTION: SHH 0x10f71a40 // STUB: SHH360 0x829ac9a8
 {
 	if (!IsEnabled())
 	{
@@ -996,7 +996,7 @@ void physics::TCharacterProxy::PreStep(float elapsed) // FUNCTION: SHH 0x10f71a4
 	m_proxy->integrateWithCollectors(si, gravity, castCollector, startCollector);
 }
 
-void physics::TCharacterProxy::PostStep(float elapsed) // FUNCTION: SHH 0x10f726c0
+void physics::TCharacterProxy::PostStep(float elapsed) // FUNCTION: SHH 0x10f726c0 // STUB: SHH360 0x829acdf0
 {
 	if (!IsEnabled())
 		return;
@@ -1101,11 +1101,11 @@ void physics::TCharacterProxy::PostStep(float elapsed) // FUNCTION: SHH 0x10f726
 }
 
 
-void physics::TCharacterProxy::Init() // FUNCTION: SHH 0x10f72d80
+void physics::TCharacterProxy::Init() // FUNCTION: SHH 0x10f72d80 // FUNCTION: SHH360 0x829a8b88
 {
 }
 
-void physics::TCharacterProxy::Enable() // FUNCTION: SHH 0x10f72d90
+void physics::TCharacterProxy::Enable() // FUNCTION: SHH 0x10f72d90 // FUNCTION: SHH360 0x829ac608
 {
 	m_enabled = true;
 	UpdateProps(m_startingProps);
@@ -1113,7 +1113,7 @@ void physics::TCharacterProxy::Enable() // FUNCTION: SHH 0x10f72d90
 	AddToWorld(m_boundShapeManager.GetOrCreatePhantom());
 	TPhysicsManager::Instance()->MoveToActiveList(this);
 }
-void physics::TCharacterProxy::Disable() // FUNCTION: SHH 0x10f72e40
+void physics::TCharacterProxy::Disable() // FUNCTION: SHH 0x10f72e40 // STUB: SHH360 0x829ac6b0
 {
 	UpdateProps(m_disabledProps);
 	m_enabled = false;
@@ -1143,22 +1143,22 @@ void physics::TCharacterProxy::Disable() // FUNCTION: SHH 0x10f72e40
 	m_OffsetSmoothing = 0.0f;
 }
 
-void physics::TCharacterProxy::UpdatePosition(const TVector& position) // FUNCTION: SHH 0x10f72f40
+void physics::TCharacterProxy::UpdatePosition(const TVector& position) // FUNCTION: SHH 0x10f72f40 // STUB: SHH360 0x829a8b90
 {
 	m_proxy->setPosition(ToHavokVector(position));
 }
 
-TVector physics::TCharacterProxy::GetPosition() const // FUNCTION: SHH 0x10f72f80
+TVector physics::TCharacterProxy::GetPosition() const // FUNCTION: SHH 0x10f72f80 // STUB: SHH360 0x829aa328
 {
 	return ToSlayerVector(m_proxy->getPosition());
 }
 
-void physics::TCharacterProxy::UpdatePosition(const hkVector4& position) // FUNCTION: SHH 0x10f72fb0
+void physics::TCharacterProxy::UpdatePosition(const hkVector4& position) // FUNCTION: SHH 0x10f72fb0 // FUNCTION: SHH360 0x829a8c00
 {
 	m_proxy->setPosition(position);
 }
 
-void physics::TCharacterProxy::Teleport(const TVector& position) // FUNCTION: SHH 0x10f72fd0
+void physics::TCharacterProxy::Teleport(const TVector& position) // FUNCTION: SHH 0x10f72fd0 // STUB: SHH360 0x829ab5b0
 {
 	m_proxy->setPosition(ToHavokVector(position));
 	m_proxy->setLinearVelocity(hkVector4(0.0f, 0.0f, 0.0f, 0.0f));
@@ -1185,7 +1185,7 @@ void physics::TCharacterProxy::Teleport(const TVector& position) // FUNCTION: SH
 
 }
 
-physics::TProxyMoveCheckInfo::TSupportedState physics::ConvertState(hkpSurfaceInfo::SupportedState state) // FUNCTION: SHH 0x10f73100
+physics::TProxyMoveCheckInfo::TSupportedState physics::ConvertState(hkpSurfaceInfo::SupportedState state) // FUNCTION: SHH 0x10f73100 // STUB: SHH360 0x829a8c08
 {
 	switch (state)
 	{
@@ -1200,7 +1200,7 @@ physics::TProxyMoveCheckInfo::TSupportedState physics::ConvertState(hkpSurfaceIn
 	return TProxyMoveCheckInfo::Unsupported;
 }
 
-void physics::TCharacterProxy::CheckMovement(physics::TProxyMoveCheckInfo& output, const TVector& direction) const // FUNCTION: SHH 0x10f73170
+void physics::TCharacterProxy::CheckMovement(physics::TProxyMoveCheckInfo& output, const TVector& direction) const // FUNCTION: SHH 0x10f73170 // STUB: SHH360 0x829aa398
 {
 	hkpSurfaceInfo groundInfo;
 	hkVector4 dir = CastVector(direction);
@@ -1212,17 +1212,17 @@ void physics::TCharacterProxy::CheckMovement(physics::TProxyMoveCheckInfo& outpu
 
 }
 
-TVector physics::TCharacterProxy::GetVelocity() const // FUNCTION: SHH 0x10f73290
+TVector physics::TCharacterProxy::GetVelocity() const // FUNCTION: SHH 0x10f73290 // STUB: SHH360 0x829aa520
 {
 	return ToSlayerVector(m_proxy->getLinearVelocity());
 }
 
-float physics::TCharacterProxy::GetSpeed() const // FUNCTION: SHH 0x10f732c0
+float physics::TCharacterProxy::GetSpeed() const // FUNCTION: SHH 0x10f732c0 // STUB: SHH360 0x829aa590
 {
 	return GetVelocity().Length();
 }
 
-float physics::TCharacterProxy::GetBoundRadius(int boundHandle) // FUNCTION: SHH 0x10f732f0
+float physics::TCharacterProxy::GetBoundRadius(int boundHandle) // FUNCTION: SHH 0x10f732f0 // FUNCTION: SHH360 0x829ab768
 {
 	const hkpShape* pShape = m_boundShapeManager.GetBoundShape(boundHandle);
 	if (pShape->m_type == HK_SHAPE_SPHERE)
@@ -1248,7 +1248,7 @@ float physics::TCharacterProxy::GetBoundRadius(int boundHandle) // FUNCTION: SHH
 
 }
 
-void physics::TCharacterProxy::GetBoundEndPoint1(int boundHandle, TVector& ep1) // FUNCTION: SHH 0x10f73400
+void physics::TCharacterProxy::GetBoundEndPoint1(int boundHandle, TVector& ep1) // FUNCTION: SHH 0x10f73400 // STUB: SHH360 0x829ab7f0
 {
 	const hkpShape* pShape = m_boundShapeManager.GetBoundShape(boundHandle);
 	if (pShape->m_type == HK_SHAPE_SPHERE)
@@ -1276,7 +1276,7 @@ void physics::TCharacterProxy::GetBoundEndPoint1(int boundHandle, TVector& ep1) 
 
 }
 
-void physics::TCharacterProxy::GetBoundEndPoint2(int boundHandle, TVector& ep2) // FUNCTION: SHH 0x10f73580
+void physics::TCharacterProxy::GetBoundEndPoint2(int boundHandle, TVector& ep2) // FUNCTION: SHH 0x10f73580 // STUB: SHH360 0x829ab8e8
 {
 	const hkpShape* pShape = m_boundShapeManager.GetBoundShape(boundHandle);
 	if (pShape->m_type == HK_SHAPE_SPHERE)
@@ -1306,7 +1306,7 @@ void physics::TCharacterProxy::GetBoundEndPoint2(int boundHandle, TVector& ep2) 
 
 }
 
-TVector physics::TCharacterProxy::GetSlayerPosition() const // FUNCTION: SHH 0x10f73700
+TVector physics::TCharacterProxy::GetSlayerPosition() const // FUNCTION: SHH 0x10f73700 // STUB: SHH360 0x829aa5f0
 {
 	if (m_proxy)
 		return ToSlayerVector(m_proxy->getPosition());
@@ -1316,36 +1316,36 @@ TVector physics::TCharacterProxy::GetSlayerPosition() const // FUNCTION: SHH 0x1
 
 // Compiler-generated and template instances in this object:
 // FUNCTION: SHH 0x10f76350 ??1TCollisionRep@physics@@MAE@XZ
-// FUNCTION: SHH 0x10f766a0 ??_ETCharacterProxy@physics@@UAEPAXI@Z
+// FUNCTION: SHH 0x10f766a0 ??_ETCharacterProxy@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x829ae000
 // FUNCTION: SHH 0x10f766e0 ?lengthInverse3@hkVector4@@QBEMXZ
-// FUNCTION: SHH 0x10f769f0 ??_GhkpCdPointCollector@@UAEPAXI@Z
+// FUNCTION: SHH 0x10f769f0 ??_GhkpCdPointCollector@@UAEPAXI@Z // STUB: SHH360 0x829a9138
 // FUNCTION: SHH 0x10f76a50 ?deallocateChunkConstSize@hkThreadMemory@@QAEXPAXHW4HK_MEMORY_CLASS@@@Z
 // FUNCTION: SHH 0x10f76af0 ?constSizeToRow@hkThreadMemory@@SAHH@Z
-// FUNCTION: SHH 0x10f76c90 ??1hkpCdPointCollector@@UAE@XZ
-// FUNCTION: SHH 0x10f76cb0 ??0hkpAllCdPointCollector@@QAE@XZ
-// FUNCTION: SHH 0x10f76d80 ??_GhkpAllCdPointCollector@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f76e40 ??0hkpSurfaceInfo@@QAE@XZ
-// FUNCTION: SHH 0x10f77020 ??1TCharacterProxyPointCollector@physics@@UAE@XZ
-// FUNCTION: SHH 0x10f770a0 ??_GTCharacterProxyPointCollector@physics@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f772c0 ??0?$TArray@UTBoundTransform@physics@@@@QAE@XZ
-// FUNCTION: SHH 0x10f77340 ??1?$TArray@UTBoundTransform@physics@@@@UAE@XZ
-// FUNCTION: SHH 0x10f77440 ?Reset@?$TArray@UTBoundTransform@physics@@@@QAEXXZ
-// FUNCTION: SHH 0x10f77500 ?OnHeapSwitch@?$TArray@UTBoundTransform@physics@@@@UAEXXZ
-// FUNCTION: SHH 0x10f77540 ?OnHeapReset@?$TArray@UTBoundTransform@physics@@@@UAEXXZ
-// FUNCTION: SHH 0x10f77610 ?SetAllocLength@?$TArray@UTBoundTransform@physics@@@@QAEXH@Z
-// FUNCTION: SHH 0x10f77e60 ??_EhkpCharacterProxyListener@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f77ea0 ??_GTCharacterProxyListener@physics@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f77f10 ??$Delete@UTCharacterProxyListener@physics@@@operator_new@@YAXPAUTCharacterProxyListener@physics@@@Z
-// FUNCTION: SHH 0x10f77f60 ??_G?$TArray@UTBoundTransform@physics@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f78010 ?At@?$TArray@UTBoundTransform@physics@@@@QBEABUTBoundTransform@physics@@H@Z
-// FUNCTION: SHH 0x10f78100 ?Add@?$TArray@UTBoundTransform@physics@@@@QAEHABUTBoundTransform@physics@@@Z
-// FUNCTION: SHH 0x10f782c0 ?Erase@?$TArray@UTBoundTransform@physics@@@@QAEXPAUTBoundTransform@physics@@0@Z
-// FUNCTION: SHH 0x10f783b0 ?Allocate@?$TArray@UTBoundTransform@physics@@@@CAPAUTBoundTransform@physics@@H@Z
-// FUNCTION: SHH 0x10f78400 ??$Destroy@PAUTBoundTransform@physics@@@opt@@YAXPAUTBoundTransform@physics@@0@Z
-// FUNCTION: SHH 0x10f78460 ??$UninitializedCopy@PAUTBoundTransform@physics@@PAU12@@opt@@YAXPAUTBoundTransform@physics@@00@Z
-// FUNCTION: SHH 0x10f78590 ?Expand@?$TArray@UTBoundTransform@physics@@@@AAEXH@Z
-// FUNCTION: SHH 0x10f78630 ?MoveToNewBuffer@?$TArray@UTBoundTransform@physics@@@@AAEXXZ
-// FUNCTION: SHH 0x10f786b0 ??$MoveOpt@PAUTBoundTransform@physics@@PAU12@@detail@opt@@YAXPAUTBoundTransform@physics@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x10f76c90 ??1hkpCdPointCollector@@UAE@XZ // FUNCTION: SHH360 0x829a7020
+// FUNCTION: SHH 0x10f76cb0 ??0hkpAllCdPointCollector@@QAE@XZ // FUNCTION: SHH360 0x829ac048
+// FUNCTION: SHH 0x10f76d80 ??_GhkpAllCdPointCollector@@UAEPAXI@Z // STUB: SHH360 0x829ac910
+// FUNCTION: SHH 0x10f76e40 ??0hkpSurfaceInfo@@QAE@XZ // STUB: SHH360 0x829a70b8
+// FUNCTION: SHH 0x10f77020 ??1TCharacterProxyPointCollector@physics@@UAE@XZ // FUNCTION: SHH360 0x829ac508
+// FUNCTION: SHH 0x10f770a0 ??_GTCharacterProxyPointCollector@physics@@UAEPAXI@Z // STUB: SHH360 0x829ac510
+// FUNCTION: SHH 0x10f772c0 ??0?$TArray@UTBoundTransform@physics@@@@QAE@XZ // FUNCTION: SHH360 0x829a8cd8
+// FUNCTION: SHH 0x10f77340 ??1?$TArray@UTBoundTransform@physics@@@@UAE@XZ // FUNCTION: SHH360 0x829ad2b8
+// FUNCTION: SHH 0x10f77440 ?Reset@?$TArray@UTBoundTransform@physics@@@@QAEXXZ // FUNCTION: SHH360 0x829ad360
+// FUNCTION: SHH 0x10f77500 ?OnHeapSwitch@?$TArray@UTBoundTransform@physics@@@@UAEXXZ // FUNCTION: SHH360 0x829a8d30
+// FUNCTION: SHH 0x10f77540 ?OnHeapReset@?$TArray@UTBoundTransform@physics@@@@UAEXXZ // FUNCTION: SHH360 0x829ad3f8
+// FUNCTION: SHH 0x10f77610 ?SetAllocLength@?$TArray@UTBoundTransform@physics@@@@QAEXH@Z // FUNCTION: SHH360 0x829ad8a8
+// FUNCTION: SHH 0x10f77e60 ??_EhkpCharacterProxyListener@@UAEPAXI@Z // FUNCTION: SHH360 0x829a7240
+// FUNCTION: SHH 0x10f77ea0 ??_GTCharacterProxyListener@physics@@UAEPAXI@Z // STUB: SHH360 0x829a9258
+// FUNCTION: SHH 0x10f77f10 ??$Delete@UTCharacterProxyListener@physics@@@operator_new@@YAXPAUTCharacterProxyListener@physics@@@Z // FUNCTION: SHH360 0x829a8f88
+// FUNCTION: SHH 0x10f77f60 ??_G?$TArray@UTBoundTransform@physics@@@@UAEPAXI@Z // FUNCTION: SHH360 0x829ad490
+// FUNCTION: SHH 0x10f78010 ?At@?$TArray@UTBoundTransform@physics@@@@QBEABUTBoundTransform@physics@@H@Z // FUNCTION: SHH360 0x829a8fe8
+// FUNCTION: SHH 0x10f78100 ?Add@?$TArray@UTBoundTransform@physics@@@@QAEHABUTBoundTransform@physics@@@Z // FUNCTION: SHH360 0x829adf20
+// FUNCTION: SHH 0x10f782c0 ?Erase@?$TArray@UTBoundTransform@physics@@@@QAEXPAUTBoundTransform@physics@@0@Z // FUNCTION: SHH360 0x829ad4e0
+// FUNCTION: SHH 0x10f783b0 ?Allocate@?$TArray@UTBoundTransform@physics@@@@CAPAUTBoundTransform@physics@@H@Z // FUNCTION: SHH360 0x829a9078
+// FUNCTION: SHH 0x10f78400 ??$Destroy@PAUTBoundTransform@physics@@@opt@@YAXPAUTBoundTransform@physics@@0@Z // FUNCTION: SHH360 0x829ad258
+// FUNCTION: SHH 0x10f78460 ??$UninitializedCopy@PAUTBoundTransform@physics@@PAU12@@opt@@YAXPAUTBoundTransform@physics@@00@Z // FUNCTION: SHH360 0x829aba40
+// FUNCTION: SHH 0x10f78590 ?Expand@?$TArray@UTBoundTransform@physics@@@@AAEXH@Z // STUB: SHH360 0x829ad9f8
+// FUNCTION: SHH 0x10f78630 ?MoveToNewBuffer@?$TArray@UTBoundTransform@physics@@@@AAEXXZ // FUNCTION: SHH360 0x829aba80
+// FUNCTION: SHH 0x10f786b0 ??$MoveOpt@PAUTBoundTransform@physics@@PAU12@@detail@opt@@YAXPAUTBoundTransform@physics@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x829ac850
 // FUNCTION: SHH 0x10f78770 ??_ETCharacterProxyListener@physics@@W7AEPAXI@Z
 
 template const physics::TBoundTransform& TArray<physics::TBoundTransform>::At(int) const;
@@ -1356,23 +1356,23 @@ template void TArray<physics::TBoundTransform>::MoveToNewBuffer();
 template void TArray<physics::TBoundTransform>::SetAllocLength(int);
 template physics::TBoundTransform* TArray<physics::TBoundTransform>::Allocate(int);
 
-// FUNCTION: SHH 0x10f77890 ??1?$hkArray@PAVhkpShape@@@@QAE@XZ
+// FUNCTION: SHH 0x10f77890 ??1?$hkArray@PAVhkpShape@@@@QAE@XZ // STUB: SHH360 0x829aa690
 template hkArray<hkpShape*>::~hkArray();
-// FUNCTION: SHH 0x10f778b0 ?pushBack@?$hkArray@PAVhkpShape@@@@QAEXABQAVhkpShape@@@Z
+// FUNCTION: SHH 0x10f778b0 ?pushBack@?$hkArray@PAVhkpShape@@@@QAEXABQAVhkpShape@@@Z // FUNCTION: SHH360 0x829aa6c0
 template void hkArray<hkpShape*>::pushBack(hkpShape* const&);
-// FUNCTION: SHH 0x10f78520 ?releaseMemory@?$hkArray@PAVhkpShape@@@@IAEXXZ
+// FUNCTION: SHH 0x10f78520 ?releaseMemory@?$hkArray@PAVhkpShape@@@@IAEXXZ // STUB: SHH360 0x829a90b8
 template void hkArray<hkpShape*>::releaseMemory();
-// FUNCTION: SHH 0x10f77fa0 ?releaseMemory@?$hkArray@UhkpRootCdPoint@@@@IAEXXZ
+// FUNCTION: SHH 0x10f77fa0 ?releaseMemory@?$hkArray@UhkpRootCdPoint@@@@IAEXXZ // STUB: SHH360 0x829aa7b0
 template void hkArray<hkpRootCdPoint>::releaseMemory();
 
 // FUNCTION: SHH 0x10f76fd0 ?Instance@TPhysicsManager@physics@@SAPAU12@XZ
-// FUNCTION: SHH 0x10f77780 ??$InstantiateHavokClass@VhkpTransformShape@@PAVhkpShape@@VhkTransform@@@factory@physics@@YAPAVhkpTransformShape@@AAPAVhkpShape@@AAVhkTransform@@@Z
+// FUNCTION: SHH 0x10f77780 ??$InstantiateHavokClass@VhkpTransformShape@@PAVhkpShape@@VhkTransform@@@factory@physics@@YAPAVhkpTransformShape@@AAPAVhkpShape@@AAVhkTransform@@@Z // STUB: SHH360 0x829a8d50
 // FUNCTION: SHH 0x10f77840 ??3hkpTransformShape@@SAXPAX@Z
-// FUNCTION: SHH 0x10f77920 ??$InstantiateHavokClass@VhkpListShape@@PAPAVhkpShape@@H@factory@physics@@YAPAVhkpListShape@@AAPAPAVhkpShape@@AAH@Z
-// FUNCTION: SHH 0x10f779e0 ??$InstantiateHavokClass@VhkpSphereShape@@M@factory@physics@@YAPAVhkpSphereShape@@AAM@Z
-// FUNCTION: SHH 0x10f77aa0 ??$InstantiateHavokClass@VhkpCapsuleShape@@VhkVector4@@V2@M@factory@physics@@YAPAVhkpCapsuleShape@@AAVhkVector4@@0AAM@Z
-// FUNCTION: SHH 0x10f77b60 ??$InstantiateHavokClass@VhkpCylinderShape@@VhkVector4@@V2@M@factory@physics@@YAPAVhkpCylinderShape@@AAVhkVector4@@0AAM@Z
-// FUNCTION: SHH 0x10f77c30 ??$InstantiateHavokClass@VhkpCharacterProxy@@VhkpCharacterProxyCinfo@@@factory@physics@@YAPAVhkpCharacterProxy@@AAVhkpCharacterProxyCinfo@@@Z
+// FUNCTION: SHH 0x10f77920 ??$InstantiateHavokClass@VhkpListShape@@PAPAVhkpShape@@H@factory@physics@@YAPAVhkpListShape@@AAPAPAVhkpShape@@AAH@Z // STUB: SHH360 0x829a8de0
+// FUNCTION: SHH 0x10f779e0 ??$InstantiateHavokClass@VhkpSphereShape@@M@factory@physics@@YAPAVhkpSphereShape@@AAM@Z // STUB: SHH360 0x829a8e40
+// FUNCTION: SHH 0x10f77aa0 ??$InstantiateHavokClass@VhkpCapsuleShape@@VhkVector4@@V2@M@factory@physics@@YAPAVhkpCapsuleShape@@AAVhkVector4@@0AAM@Z // STUB: SHH360 0x829a8e90
+// FUNCTION: SHH 0x10f77b60 ??$InstantiateHavokClass@VhkpCylinderShape@@VhkVector4@@V2@M@factory@physics@@YAPAVhkpCylinderShape@@AAVhkVector4@@0AAM@Z // STUB: SHH360 0x829a8ee0
+// FUNCTION: SHH 0x10f77c30 ??$InstantiateHavokClass@VhkpCharacterProxy@@VhkpCharacterProxyCinfo@@@factory@physics@@YAPAVhkpCharacterProxy@@AAVhkpCharacterProxyCinfo@@@Z // STUB: SHH360 0x829a8f38
 // FUNCTION: SHH 0x10f77cf0 ??3hkpCharacterProxy@@SAXPAX@Z
-// FUNCTION: SHH 0x10f77d40 ??$InstantiateHavokClass@UTCharacterProxyListener@physics@@QAUTCharacterProxy@2@@factory@physics@@YAPAUTCharacterProxyListener@1@ABQAUTCharacterProxy@1@@Z
-// FUNCTION: SHH 0x10f77160 ??1TEventParams_PostPhysics@@QAE@XZ
+// FUNCTION: SHH 0x10f77d40 ??$InstantiateHavokClass@UTCharacterProxyListener@physics@@QAUTCharacterProxy@2@@factory@physics@@YAPAUTCharacterProxyListener@1@ABQAUTCharacterProxy@1@@Z // STUB: SHH360 0x829aa730
+// FUNCTION: SHH 0x10f77160 ??1TEventParams_PostPhysics@@QAE@XZ // FUNCTION: SHH360 0x829ac600

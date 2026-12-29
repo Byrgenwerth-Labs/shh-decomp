@@ -3,17 +3,17 @@
 #include "../../Standard/StdMathTrig.h"
 #include "../../Standard/StdAssert.h"
 
-TPoseSelector::TPoseSelector() : m_fFPSConversion(1.0f) // FUNCTION: SHH 0x10fd2f30
+TPoseSelector::TPoseSelector() : m_fFPSConversion(1.0f) // FUNCTION: SHH 0x10fd2f30 // FUNCTION: SHH360 0x82255d58
 {
 	SetPoseCounts_2Axis(2, 2);
 }
 
-void TPoseSelector::SetFPS(int nFPS) // FUNCTION: SHH 0x10fd2f60
+void TPoseSelector::SetFPS(int nFPS) // FUNCTION: SHH 0x10fd2f60 // STUB: SHH360 0x82255d80
 {
 	m_fFPSConversion = static_cast<float>(nFPS) / 30.0;
 }
 
-void TPoseSelector::SetPoseCounts_2Axis(int nHoriz, int nVert) // FUNCTION: SHH 0x10fd2f90
+void TPoseSelector::SetPoseCounts_2Axis(int nHoriz, int nVert) // FUNCTION: SHH 0x10fd2f90 // FUNCTION: SHH360 0x82255da8
 {
 	m_dPosesCounts[2] = nHoriz;
 	m_dPosesCounts[0] = nHoriz;
@@ -21,7 +21,7 @@ void TPoseSelector::SetPoseCounts_2Axis(int nHoriz, int nVert) // FUNCTION: SHH 
 	m_dPosesCounts[1] = nVert;
 }
 
-void TPoseSelector::SetPoseCounts_Perimiter(int nTop, int nRight, int nBottom, int nLeft) // FUNCTION: SHH 0x10fd2fd0
+void TPoseSelector::SetPoseCounts_Perimiter(int nTop, int nRight, int nBottom, int nLeft) // FUNCTION: SHH 0x10fd2fd0 // FUNCTION: SHH360 0x82255dc0
 {
 	m_dPosesCounts[0] = nTop;
 	m_dPosesCounts[2] = nBottom;
@@ -29,7 +29,7 @@ void TPoseSelector::SetPoseCounts_Perimiter(int nTop, int nRight, int nBottom, i
 	m_dPosesCounts[3] = nLeft;
 }
 
-void TPoseSelector::GetPoseSelector(TPoseResults& result, TPoseWeights& weights) // FUNCTION: SHH 0x10fd3010
+void TPoseSelector::GetPoseSelector(TPoseResults& result, TPoseWeights& weights) // FUNCTION: SHH 0x10fd3010 // STUB: SHH360 0x82255dd8
 {
 	result.fFrame = 0.0f;
 	result.fWeight = 0.0f;

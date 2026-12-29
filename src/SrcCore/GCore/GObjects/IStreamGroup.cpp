@@ -5,12 +5,12 @@
 #include "StdDynArray.hpp"
 #include <limits.h>
 #include "IPoint.h"
-INSTANCE_IMPLEMENT(IStreamGroup, IEntity) // FUNCTION: SHH 0x102b7460 // FUNCTION: SHH 0x102b7470 // FUNCTION: SHH 0x102b7480 // FUNCTION: SHH 0x102b7490 // FUNCTION: SHH 0x102b74a0
+INSTANCE_IMPLEMENT(IStreamGroup, IEntity) // FUNCTION: SHH 0x102b7460 // FUNCTION: SHH 0x102b7470 // FUNCTION: SHH 0x102b7480 // FUNCTION: SHH 0x102b7490 // FUNCTION: SHH 0x102b74a0 // FUNCTION: SHH360 0x823957f0 // FUNCTION: SHH360 0x82395800 // FUNCTION: SHH360 0x82395810 // FUNCTION: SHH360 0x82395818 // STUB: SHH360 0x82395828
 #include "../../../Slayer/StdGlobal/StdGlobalStream.h"
 #include "../../../Slayer/StdGlobal/EGInterface.h"
 
 
-IStreamGroup::IStreamGroup() // FUNCTION: SHH 0x102b74e0
+IStreamGroup::IStreamGroup() // FUNCTION: SHH 0x102b74e0 // FUNCTION: SHH360 0x82395ec0
 {
 	m_index = -1;
 	m_bLoadAtLevelLoad = false;
@@ -19,13 +19,13 @@ IStreamGroup::IStreamGroup() // FUNCTION: SHH 0x102b74e0
 
 
 
-IStreamGroup::~IStreamGroup() // FUNCTION: SHH 0x102b75e0
+IStreamGroup::~IStreamGroup() // FUNCTION: SHH 0x102b75e0 // FUNCTION: SHH360 0x823960a0
 {
 }
 
 
 
-void IStreamGroup::StreamGroupLoadCallback(int groupIndex, void* pData) // FUNCTION: SHH 0x102b7670
+void IStreamGroup::StreamGroupLoadCallback(int groupIndex, void* pData) // FUNCTION: SHH 0x102b7670 // FUNCTION: SHH360 0x82395ac8
 {
 	IStreamGroup* pGroup = static_cast<IStreamGroup*>(pData);
 	ASSERT(pGroup);
@@ -52,7 +52,7 @@ void IStreamGroup::StreamGroupLoadCallback(int groupIndex, void* pData) // FUNCT
 
 
 
-bool IStreamGroup::Init() // FUNCTION: SHH 0x102b77a0
+bool IStreamGroup::Init() // FUNCTION: SHH 0x102b77a0 // FUNCTION: SHH360 0x82395c28
 {
 	if (!Parent::Init())
 		return false;
@@ -69,7 +69,7 @@ bool IStreamGroup::Init() // FUNCTION: SHH 0x102b77a0
 
 
 
-void IStreamGroup::Trigger() // FUNCTION: SHH 0x102b7830
+void IStreamGroup::Trigger() // FUNCTION: SHH 0x102b7830 // FUNCTION: SHH360 0x82395858
 {
 	Parent::Trigger();
 
@@ -78,7 +78,7 @@ void IStreamGroup::Trigger() // FUNCTION: SHH 0x102b7830
 
 
 
-bool IStreamGroup::ShouldLoadAtLevelLoad() const // FUNCTION: SHH 0x102b7860
+bool IStreamGroup::ShouldLoadAtLevelLoad() const // FUNCTION: SHH 0x102b7860 // FUNCTION: SHH360 0x82395cd8
 {
 	if (m_bLoadAtLevelLoad)
 	{
@@ -103,7 +103,7 @@ bool IStreamGroup::ShouldLoadAtLevelLoad() const // FUNCTION: SHH 0x102b7860
 
 
 
-void IStreamGroup::Prop_Serialize() // FUNCTION: SHH 0x102b7a70
+void IStreamGroup::Prop_Serialize() // FUNCTION: SHH 0x102b7a70 // FUNCTION: SHH360 0x82396310
 {
 	Parent::Prop_Serialize();
 
@@ -129,5 +129,5 @@ void IStreamGroup::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNC
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x102b8380 ??_EIStreamGroup@@UAEPAXI@Z
-// FUNCTION: SHH 0x102b87e0 ??_G?$TScriptDefTemplate@UIStreamGroup@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x102b8380 ??_EIStreamGroup@@UAEPAXI@Z // FUNCTION: SHH360 0x823961f0
+// FUNCTION: SHH 0x102b87e0 ??_G?$TScriptDefTemplate@UIStreamGroup@@@@UAEPAXI@Z // STUB: SHH360 0x823959c8

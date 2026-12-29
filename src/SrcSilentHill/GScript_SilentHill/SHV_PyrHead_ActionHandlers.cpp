@@ -1,7 +1,7 @@
 // SHV_PyrHead_ActionHandlers.cpp
 #include "SHV_PyramidHeadCharacter.h"
 #include "../../SrcCore/GCore/AIBrain.h"
-void char_script_PyramidHead::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10a612e0
+void char_script_PyramidHead::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10a612e0 // STUB: SHH360 0x82d91c98
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_PyramidHead);
 	float urgency;

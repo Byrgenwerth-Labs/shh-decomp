@@ -23,17 +23,17 @@
 
 
 
-TAIActionDodgeStrafe::TAIActionDodgeStrafe() // FUNCTION: SHH 0x10e00b80
+TAIActionDodgeStrafe::TAIActionDodgeStrafe() // FUNCTION: SHH 0x10e00b80 // FUNCTION: SHH360 0x82b0eb30
 {
 
 }
 
-TAIActionDodgeStrafe::~TAIActionDodgeStrafe() // FUNCTION: SHH 0x10e00ba0
+TAIActionDodgeStrafe::~TAIActionDodgeStrafe() // FUNCTION: SHH 0x10e00ba0 // FUNCTION: SHH360 0x82b0eb70
 {
 
 }
 
-void TAIActionDodgeStrafe::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10e00bc0
+void TAIActionDodgeStrafe::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10e00bc0 // FUNCTION: SHH360 0x82b0eb80
 {
 	Parent::InitAction(pActionRecord);
 	m_worldStatePreconditions.SetWSProp(WSK_WeaponLoaded, 0, WST_Bool, 1);
@@ -53,7 +53,7 @@ void TAIActionDodgeStrafe::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNC
 
 }
 
-bool TAIActionDodgeStrafe::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10e00c40
+bool TAIActionDodgeStrafe::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10e00c40 // FUNCTION: SHH360 0x82b0ec38
 {
 	if (!Parent::ValidateContextPreconditions(pAI, worldStateGoal, bIsPlanning))
 		return false;
@@ -106,7 +106,7 @@ bool TAIActionDodgeStrafe::ValidateContextPreconditions(TAI* pAI, TAIWorldState&
 
 }
 
-void TAIActionDodgeStrafe::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10e00e10
+void TAIActionDodgeStrafe::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10e00e10 // FUNCTION: SHH360 0x82b0ed58
 {
 	TAIStateBase* pState = pAI->GetActiveState(STATE_Goto);
 	if (!pState || pState->GetStatus() != STATESTATUS_Ready)
@@ -138,7 +138,7 @@ void TAIActionDodgeStrafe::ActivateAction(TAI* pAI, TAIWorldState& worldState) /
 
 }
 
-bool TAIActionDodgeStrafe::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10e00f00
+bool TAIActionDodgeStrafe::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10e00f00 // FUNCTION: SHH360 0x82b0ee30
 {
 	if (StateFailed(pAI, STATE_Goto) || StateComplete(pAI, STATE_Goto))
 	{
@@ -151,7 +151,7 @@ bool TAIActionDodgeStrafe::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10e00f0
 
 }
 
-bool TAIActionDodgeStrafe::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10e00f70
+bool TAIActionDodgeStrafe::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10e00f70 // FUNCTION: SHH360 0x82b0eec0
 {
 	if (!TAIWeaponTools::CanShoot(pAI))
 		return false;
@@ -173,4 +173,4 @@ bool TAIActionDodgeStrafe::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10e00f70
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10e01180 ??_ETAIActionDodgeStrafe@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e01180 ??_ETAIActionDodgeStrafe@@UAEPAXI@Z // FUNCTION: SHH360 0x82b0ef58

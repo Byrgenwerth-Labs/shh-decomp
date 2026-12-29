@@ -21,7 +21,7 @@ TRndPShader* TRndTextureOperator_RenderImmToTexture::m_pPShaderMask; // GLOBAL: 
 
 
 
-TRndTextureOperator_RenderImmToTexture::TRndTextureOperator_RenderImmToTexture() // FUNCTION: SHH 0x11075c50
+TRndTextureOperator_RenderImmToTexture::TRndTextureOperator_RenderImmToTexture() // FUNCTION: SHH 0x11075c50 // STUB: SHH360 0x8288d968
 {
 	LoadShaders();
 	TRndTextureOperator_BlendBlit::LoadShaders();
@@ -30,7 +30,7 @@ TRndTextureOperator_RenderImmToTexture::TRndTextureOperator_RenderImmToTexture()
 
 
 
-TRndTextureOperator_RenderImmToTexture::~TRndTextureOperator_RenderImmToTexture() // FUNCTION: SHH 0x11075d30
+TRndTextureOperator_RenderImmToTexture::~TRndTextureOperator_RenderImmToTexture() // FUNCTION: SHH 0x11075d30 // STUB: SHH360 0x8288d8f8
 {
 	UnloadShaders();
 	TRndTextureOperator_BlendBlit::UnloadShaders();
@@ -38,7 +38,7 @@ TRndTextureOperator_RenderImmToTexture::~TRndTextureOperator_RenderImmToTexture(
 
 
 
-void TRndTextureOperator_RenderImmToTexture::LoadShaders() // FUNCTION: SHH 0x11075d90
+void TRndTextureOperator_RenderImmToTexture::LoadShaders() // FUNCTION: SHH 0x11075d90 // STUB: SHH360 0x8288c8c0
 {
 	m_pVShader = TRndShaderLib::GetVShaderByName("MPT_BlendBlit", "VS_PassThru");
 	m_pPShaderDiffuse = TRndShaderLib::GetPShaderByName("MPT_BlendBlit", "PS_RendIMM2TexDiffuse");
@@ -48,7 +48,7 @@ void TRndTextureOperator_RenderImmToTexture::LoadShaders() // FUNCTION: SHH 0x11
 
 
 
-void TRndTextureOperator_RenderImmToTexture::UnloadShaders() // FUNCTION: SHH 0x11075e00
+void TRndTextureOperator_RenderImmToTexture::UnloadShaders() // FUNCTION: SHH 0x11075e00 // STUB: SHH360 0x8288c950
 {
 	if (m_pVShader)
 	{
@@ -77,21 +77,21 @@ void TRndTextureOperator_RenderImmToTexture::UnloadShaders() // FUNCTION: SHH 0x
 
 
 
-void TRndTextureOperator_RenderImmToTexture::SetupBlit(const TRndTextureOperator_RenderImmToTexture::RenderImmToTextureBlitInfo& input) // FUNCTION: SHH 0x11075e90
+void TRndTextureOperator_RenderImmToTexture::SetupBlit(const TRndTextureOperator_RenderImmToTexture::RenderImmToTextureBlitInfo& input) // FUNCTION: SHH 0x11075e90 // STUB: SHH360 0x8288c9e8
 {
 	m_blitInfo = input;
 }
 
 
 
-TRndTextureOperator* TRndTextureOperator_RenderImmToTexture::CreateInstance() const // FUNCTION: SHH 0x11075ec0
+TRndTextureOperator* TRndTextureOperator_RenderImmToTexture::CreateInstance() const // FUNCTION: SHH 0x11075ec0 // STUB: SHH360 0x8288ca10
 {
 	return 0;
 }
 
 
 
-void TRndTextureOperator_RenderImmToTexture::Execute() // FUNCTION: SHH 0x11075ed0
+void TRndTextureOperator_RenderImmToTexture::Execute() // FUNCTION: SHH 0x11075ed0 // STUB: SHH360 0x8288caf0
 {
 
 	TRndTexture* pRenderTarget = m_blitInfo.PtrResultTexture->GetTexture();
@@ -202,5 +202,5 @@ void TRndTextureOperator_RenderImmToTexture::Execute() // FUNCTION: SHH 0x11075e
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x110763d0 ??_GTRndTextureOperator_RenderImmToTexture@@UAEPAXI@Z
-// FUNCTION: SHH 0x11076620 ?SetVertexShader@TRndDriver@@SAXPAUTRndVShader@@@Z
+// FUNCTION: SHH 0x110763d0 ??_GTRndTextureOperator_RenderImmToTexture@@UAEPAXI@Z // STUB: SHH360 0x8288d9e0
+// FUNCTION: SHH 0x11076620 ?SetVertexShader@TRndDriver@@SAXPAUTRndVShader@@@Z // STUB: SHH360 0x8288c858

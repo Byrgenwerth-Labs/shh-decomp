@@ -5604,7 +5604,7 @@ static malloc_state* init_user_mstate(char* tbase, unsigned int tsize) // FUNCTI
 
 }
 
-void* create_mspace(size_t capacity, int locked) // FUNCTION: SHH 0x10c76fd0
+void* create_mspace(size_t capacity, int locked) // FUNCTION: SHH 0x10c76fd0 // STUB: SHH360 0x82bebce8
 {
 	malloc_state* m = 0;
 	size_t msize = pad_request(sizeof(malloc_state));
@@ -5624,7 +5624,7 @@ void* create_mspace(size_t capacity, int locked) // FUNCTION: SHH 0x10c76fd0
 	return m;
 }
 
-void* create_dl_mspace_with_base(void* base, size_t capacity, int locked) // FUNCTION: SHH 0x10c77500
+void* create_dl_mspace_with_base(void* base, size_t capacity, int locked) // FUNCTION: SHH 0x10c77500 // STUB: SHH360 0x82bebd80
 {
 	malloc_state* m = 0;
 	size_t msize = pad_request(sizeof(malloc_state));
@@ -5639,7 +5639,7 @@ void* create_dl_mspace_with_base(void* base, size_t capacity, int locked) // FUN
 	return m;
 }
 
-size_t destroy_mspace(void* msp) // FUNCTION: SHH 0x10c775f0
+size_t destroy_mspace(void* msp) // FUNCTION: SHH 0x10c775f0 // STUB: SHH360 0x82bebde8
 {
 	size_t freed = 0;
 	malloc_state* ms = (malloc_state*)msp;
@@ -5662,7 +5662,7 @@ size_t destroy_mspace(void* msp) // FUNCTION: SHH 0x10c775f0
 	return freed;
 }
 
-void* dl_mspace_malloc(void* msp, size_t bytes) // FUNCTION: SHH 0x10c776b0
+void* dl_mspace_malloc(void* msp, size_t bytes) // FUNCTION: SHH 0x10c776b0 // STUB: SHH360 0x82bebe70
 {
 	malloc_state* ms = (malloc_state*)msp;
 	if (!ok_magic(ms))
@@ -5935,7 +5935,7 @@ void* dl_mspace_malloc(void* msp, size_t bytes) // FUNCTION: SHH 0x10c776b0
 
 
 
-void dl_mspace_free(void* msp, void* mem) // FUNCTION: SHH 0x10c79fd0
+void dl_mspace_free(void* msp, void* mem) // FUNCTION: SHH 0x10c79fd0 // STUB: SHH360 0x82bec218
 {
 	if (mem != 0)
 	{
@@ -6155,7 +6155,7 @@ error:
 
 
 
-void* dl_mspace_calloc(void* msp, unsigned int n_elements, unsigned int elem_size) // FUNCTION: SHH 0x10c7b3f0
+void* dl_mspace_calloc(void* msp, unsigned int n_elements, unsigned int elem_size) // FUNCTION: SHH 0x10c7b3f0 // STUB: SHH360 0x82bec9c0
 {
 	void* mem;
 	size_t req = 0;
@@ -6179,7 +6179,7 @@ void* dl_mspace_calloc(void* msp, unsigned int n_elements, unsigned int elem_siz
 }
 
 
-void* dl_mspace_realloc(void* msp, void* oldmem, size_t bytes) // FUNCTION: SHH 0x10c7b490
+void* dl_mspace_realloc(void* msp, void* oldmem, size_t bytes) // FUNCTION: SHH 0x10c7b490 // STUB: SHH360 0x82bed310
 {
 	if (oldmem == 0)
 		return dl_mspace_malloc(msp, bytes);
@@ -6222,7 +6222,7 @@ void* dl_mspace_realloc(void* msp, void* oldmem, size_t bytes) // FUNCTION: SHH 
 
 
 
-void* dl_mspace_memalign(void* msp, size_t alignment, size_t bytes) // FUNCTION: SHH 0x10c7b940
+void* dl_mspace_memalign(void* msp, size_t alignment, size_t bytes) // FUNCTION: SHH 0x10c7b940 // STUB: SHH360 0x82bed390
 {
 	malloc_state* ms = (malloc_state*)msp;
 	if (!ok_magic(ms))
@@ -6243,7 +6243,7 @@ void* dl_mspace_memalign(void* msp, size_t alignment, size_t bytes) // FUNCTION:
 
 
 
-void** dl_mspace_independent_calloc(void* msp, size_t n_elements, size_t elem_size, void** chunks) // FUNCTION: SHH 0x10c7bc80
+void** dl_mspace_independent_calloc(void* msp, size_t n_elements, size_t elem_size, void** chunks) // FUNCTION: SHH 0x10c7bc80 // STUB: SHH360 0x82bed3e0
 {
 	size_t sz = elem_size;
 	malloc_state* ms = (malloc_state*)msp;
@@ -6266,7 +6266,7 @@ void** dl_mspace_independent_calloc(void* msp, size_t n_elements, size_t elem_si
 
 
 
-void** dl_mspace_independent_comalloc(void* msp, size_t n_elements, size_t* sizes, void** chunks) // FUNCTION: SHH 0x10c7bfa0
+void** dl_mspace_independent_comalloc(void* msp, size_t n_elements, size_t* sizes, void** chunks) // FUNCTION: SHH 0x10c7bfa0 // STUB: SHH360 0x82bed440
 {
 	malloc_state* ms = (malloc_state*)msp;
 	if (!ok_magic(ms))
@@ -6286,7 +6286,7 @@ void** dl_mspace_independent_comalloc(void* msp, size_t n_elements, size_t* size
 
 
 
-int dl_mspace_trim(void* msp, size_t pad) // FUNCTION: SHH 0x10c7bfe0
+int dl_mspace_trim(void* msp, size_t pad) // FUNCTION: SHH 0x10c7bfe0 // STUB: SHH360 0x82beca88
 {
 	int result = 0;
 	malloc_state* ms = (malloc_state*)msp;
@@ -6320,7 +6320,7 @@ int dl_mspace_trim(void* msp, size_t pad) // FUNCTION: SHH 0x10c7bfe0
 
 
 
-void dl_mspace_malloc_stats(void* msp) // FUNCTION: SHH 0x10c7c030
+void dl_mspace_malloc_stats(void* msp) // FUNCTION: SHH 0x10c7c030 // STUB: SHH360 0x82becae8
 {
 	malloc_state* ms = (malloc_state*)msp;
 	if (ok_magic(ms))
@@ -6334,7 +6334,7 @@ void dl_mspace_malloc_stats(void* msp) // FUNCTION: SHH 0x10c7c030
 
 
 
-unsigned int dl_mspace_footprint(void* msp) // FUNCTION: SHH 0x10c7c200
+unsigned int dl_mspace_footprint(void* msp) // FUNCTION: SHH 0x10c7c200 // STUB: SHH360 0x82becb08
 {
 	size_t result;
 	malloc_state* ms = (malloc_state*)msp;
@@ -6347,7 +6347,7 @@ unsigned int dl_mspace_footprint(void* msp) // FUNCTION: SHH 0x10c7c200
 }
 
 
-unsigned int dl_mspace_max_footprint(void* msp) // FUNCTION: SHH 0x10c7c240
+unsigned int dl_mspace_max_footprint(void* msp) // FUNCTION: SHH 0x10c7c240 // STUB: SHH360 0x82becb58
 {
 	size_t result;
 	malloc_state* ms = (malloc_state*)msp;
@@ -6372,7 +6372,7 @@ unsigned int dl_mspace_max_footprint(void* msp) // FUNCTION: SHH 0x10c7c240
 
 
 
-int dl_mspace_mallopt(int param_number, int value) // FUNCTION: SHH 0x10c7c280
+int dl_mspace_mallopt(int param_number, int value) // FUNCTION: SHH 0x10c7c280 // STUB: SHH360 0x82becba8
 {
 	return change_mparam(param_number, value);
 }

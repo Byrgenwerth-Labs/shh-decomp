@@ -3,7 +3,7 @@
 #include "StdDynArray.hpp"
 
 namespace { const unsigned int InvalidBlocker = -1; const unsigned short InvalidIndex = 0xffff; }
-unsigned int TNMBlockerObjectMgr::RegisterBlocker(IObject* pObj) // FUNCTION: SHH 0x10072820
+unsigned int TNMBlockerObjectMgr::RegisterBlocker(IObject* pObj) // FUNCTION: SHH 0x10072820 // FUNCTION: SHH360 0x829d3740
 {
 	unsigned int id = GetBlockerID(pObj);
 	if (id != InvalidBlocker)
@@ -24,7 +24,7 @@ unsigned int TNMBlockerObjectMgr::RegisterBlocker(IObject* pObj) // FUNCTION: SH
 }
 
 
-void TNMBlockerObjectMgr::UnregisterBlocker(unsigned int id) // FUNCTION: SHH 0x100728a0
+void TNMBlockerObjectMgr::UnregisterBlocker(unsigned int id) // FUNCTION: SHH 0x100728a0 // FUNCTION: SHH360 0x829d3138
 {
 	if (id == InvalidBlocker)
 		return;
@@ -37,7 +37,7 @@ void TNMBlockerObjectMgr::UnregisterBlocker(unsigned int id) // FUNCTION: SHH 0x
 }
 
 
-unsigned int TNMBlockerObjectMgr::GetBlockerID(IObject* pObj) // FUNCTION: SHH 0x100728f0
+unsigned int TNMBlockerObjectMgr::GetBlockerID(IObject* pObj) // FUNCTION: SHH 0x100728f0 // FUNCTION: SHH360 0x829d3190
 {
 	for (int i = 0; i < m_pObjectList.Length(); ++i)
 	{
@@ -48,7 +48,7 @@ unsigned int TNMBlockerObjectMgr::GetBlockerID(IObject* pObj) // FUNCTION: SHH 0
 }
 
 
-IObject* TNMBlockerObjectMgr::GetIObject(unsigned int id) // FUNCTION: SHH 0x10072950
+IObject* TNMBlockerObjectMgr::GetIObject(unsigned int id) // FUNCTION: SHH 0x10072950 // FUNCTION: SHH360 0x829d3250
 {
 	if (id >= 0 && id < m_pObjectList.Length())
 		return m_pObjectList.At(id);
@@ -57,13 +57,13 @@ IObject* TNMBlockerObjectMgr::GetIObject(unsigned int id) // FUNCTION: SHH 0x100
 
 
 
-TNMFaceBlockerIDSet::TNMFaceBlockerIDSet() // FUNCTION: SHH 0x10072990
+TNMFaceBlockerIDSet::TNMFaceBlockerIDSet() // FUNCTION: SHH 0x10072990 // FUNCTION: SHH360 0x829d3510
 {
 	m_blockers.Reserve(8);
 }
 
 
-unsigned short TNMFaceBlockerIDSet::AddBlocker(unsigned int nObjID) // FUNCTION: SHH 0x100729f0
+unsigned short TNMFaceBlockerIDSet::AddBlocker(unsigned int nObjID) // FUNCTION: SHH 0x100729f0 // FUNCTION: SHH360 0x829d3578
 {
 	unsigned short i = GetIndex(nObjID);
 	if (i != InvalidIndex)
@@ -73,7 +73,7 @@ unsigned short TNMFaceBlockerIDSet::AddBlocker(unsigned int nObjID) // FUNCTION:
 }
 
 
-unsigned int TNMFaceBlockerIDSet::GetBlocker(unsigned char n) // FUNCTION: SHH 0x10072a30
+unsigned int TNMFaceBlockerIDSet::GetBlocker(unsigned char n) // FUNCTION: SHH 0x10072a30 // FUNCTION: SHH360 0x829d3298
 {
 	if (n < m_blockers.Length())
 		return m_blockers.At(n);
@@ -81,7 +81,7 @@ unsigned int TNMFaceBlockerIDSet::GetBlocker(unsigned char n) // FUNCTION: SHH 0
 }
 
 
-unsigned short TNMFaceBlockerIDSet::GetIndex(unsigned int nObjID) // FUNCTION: SHH 0x10072a70
+unsigned short TNMFaceBlockerIDSet::GetIndex(unsigned int nObjID) // FUNCTION: SHH 0x10072a70 // FUNCTION: SHH360 0x829d32e0
 {
 	for (int i = 0; i < m_blockers.Length(); ++i)
 	{
@@ -91,7 +91,7 @@ unsigned short TNMFaceBlockerIDSet::GetIndex(unsigned int nObjID) // FUNCTION: S
 	return InvalidIndex;
 }
 
-bool TNMFaceBlockerIDSet::IsBlocker(unsigned int nObjID) // FUNCTION: SHH 0x10072ad0
+bool TNMFaceBlockerIDSet::IsBlocker(unsigned int nObjID) // FUNCTION: SHH 0x10072ad0 // FUNCTION: SHH360 0x829d33a0
 {
 	unsigned short i = GetIndex(nObjID);
 	if (i == InvalidIndex)
@@ -101,7 +101,7 @@ bool TNMFaceBlockerIDSet::IsBlocker(unsigned int nObjID) // FUNCTION: SHH 0x1007
 }
 
 
-void TNMFaceBlockerIDSet::ClearBlocker(unsigned char n) // FUNCTION: SHH 0x10072b10
+void TNMFaceBlockerIDSet::ClearBlocker(unsigned char n) // FUNCTION: SHH 0x10072b10 // FUNCTION: SHH360 0x829d35c8
 {
 	// The original compares the byte index against the 16-bit sentinel.
 	if (n == InvalidIndex)
@@ -112,18 +112,18 @@ void TNMFaceBlockerIDSet::ClearBlocker(unsigned char n) // FUNCTION: SHH 0x10072
 
 
 
-TNMFaceBlockerList::TNMFaceBlockerList() : m_pBlockerSet(0) // FUNCTION: SHH 0x10072b50
+TNMFaceBlockerList::TNMFaceBlockerList() : m_pBlockerSet(0) // FUNCTION: SHH 0x10072b50 // FUNCTION: SHH360 0x829d3128
 {
 }
 
-TNMFaceBlockerList::~TNMFaceBlockerList() // FUNCTION: SHH 0x10072b70
+TNMFaceBlockerList::~TNMFaceBlockerList() // FUNCTION: SHH 0x10072b70 // FUNCTION: SHH360 0x829d37c8
 {
 	delete m_pBlockerSet;
 	m_pBlockerSet = 0;
 }
 
 
-void TNMFaceBlockerList::AddBlocker(unsigned int nObjID) // FUNCTION: SHH 0x10072bd0
+void TNMFaceBlockerList::AddBlocker(unsigned int nObjID) // FUNCTION: SHH 0x10072bd0 // FUNCTION: SHH360 0x829d3638
 {
 	if (!m_pBlockerSet)
 	{
@@ -135,7 +135,7 @@ void TNMFaceBlockerList::AddBlocker(unsigned int nObjID) // FUNCTION: SHH 0x1007
 
 
 
-unsigned int TNMFaceBlockerList::GetBlocker(unsigned char n) // FUNCTION: SHH 0x10072c70
+unsigned int TNMFaceBlockerList::GetBlocker(unsigned char n) // FUNCTION: SHH 0x10072c70 // FUNCTION: SHH360 0x829d33e0
 {
 	if (!m_pBlockerSet)
 		return InvalidBlocker;
@@ -144,7 +144,7 @@ unsigned int TNMFaceBlockerList::GetBlocker(unsigned char n) // FUNCTION: SHH 0x
 }
 
 
-bool TNMFaceBlockerList::IsBlocker(unsigned int nObjID) // FUNCTION: SHH 0x10072ca0
+bool TNMFaceBlockerList::IsBlocker(unsigned int nObjID) // FUNCTION: SHH 0x10072ca0 // FUNCTION: SHH360 0x829d3438
 {
 	if (!m_pBlockerSet)
 		return false;
@@ -157,7 +157,7 @@ bool TNMFaceBlockerList::IsBlocker(unsigned int nObjID) // FUNCTION: SHH 0x10072
 }
 
 
-void TNMFaceBlockerList::ClearBlocker(unsigned int nObjID) // FUNCTION: SHH 0x10072ce0
+void TNMFaceBlockerList::ClearBlocker(unsigned int nObjID) // FUNCTION: SHH 0x10072ce0 // FUNCTION: SHH360 0x829d36d8
 {
 	if (!m_pBlockerSet)
 		return;
@@ -170,7 +170,7 @@ void TNMFaceBlockerList::ClearBlocker(unsigned int nObjID) // FUNCTION: SHH 0x10
 
 
 
-bool TNMFaceBlockerList::IsBlocked() // FUNCTION: SHH 0x10072d30
+bool TNMFaceBlockerList::IsBlocked() // FUNCTION: SHH 0x10072d30 // FUNCTION: SHH360 0x829d3490
 {
 	if (!m_pBlockerSet)
 		return false;

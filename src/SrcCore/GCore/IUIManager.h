@@ -80,7 +80,7 @@ struct TUISimpleRenderParameters
 };
 
 // iuimanager.h:132-165
-inline void TUISimpleRenderParameters::Create(TResource<TRndTexture> pTexture, unsigned int renderFlags, unsigned int finalBlendType, TVector& upperLeftCorner, float width, float height, float alpha, bool bPost3D) // FUNCTION: SHH 0x10805250
+inline void TUISimpleRenderParameters::Create(TResource<TRndTexture> pTexture, unsigned int renderFlags, unsigned int finalBlendType, TVector& upperLeftCorner, float width, float height, float alpha, bool bPost3D) // FUNCTION: SHH 0x10805250 // STUB: SHH360 0x8272d550
 {
 	Texture = pTexture;
 	TextureOverride = NULL;
@@ -365,8 +365,8 @@ struct TUIElement : public TRTTI
 
 
 
-	UI_XML_DECLARE("Element") // FUNCTION: SHH 0x107d56c0
-	RTTI_DECLARE(TUIElement, TRTTI) // FUNCTION: SHH 0x107d56e0 // FUNCTION: SHH 0x107d5710 // FUNCTION: SHH 0x107d57b0 // FUNCTION: SHH 0x107d57e0
+	UI_XML_DECLARE("Element") // FUNCTION: SHH 0x107d56c0 // FUNCTION: SHH360 0x82707bf0
+	RTTI_DECLARE(TUIElement, TRTTI) // FUNCTION: SHH 0x107d56e0 // FUNCTION: SHH 0x107d5710 // FUNCTION: SHH 0x107d57b0 // FUNCTION: SHH 0x107d57e0 // FUNCTION: SHH360 0x8270b4f8 // FUNCTION: SHH360 0x8270b530 // FUNCTION: SHH360 0x8270b5c8 // FUNCTION: SHH360 0x82707c10
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	virtual void GetOptions(TOptionsList& aOptionsList);
 
@@ -381,8 +381,8 @@ struct TUITextColor : public TUIElement
 {
 	TUITextColor();
 	virtual ~TUITextColor();
-	UI_XML_DECLARE("TextColor") // FUNCTION: SHH 0x107d5840
-	RTTI_DECLARE(TUITextColor, TUIElement) // FUNCTION: SHH 0x107d5860 // FUNCTION: SHH 0x107d5890 // FUNCTION: SHH 0x107d5910 // FUNCTION: SHH 0x107d5940
+	UI_XML_DECLARE("TextColor") // FUNCTION: SHH 0x107d5840 // FUNCTION: SHH360 0x82707db0
+	RTTI_DECLARE(TUITextColor, TUIElement) // FUNCTION: SHH 0x107d5860 // FUNCTION: SHH 0x107d5890 // FUNCTION: SHH 0x107d5910 // FUNCTION: SHH 0x107d5940 // FUNCTION: SHH360 0x8270b638 // FUNCTION: SHH360 0x8270b670 // FUNCTION: SHH360 0x8270b700 // FUNCTION: SHH360 0x82707dc0
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	virtual void GetOptions(TOptionsList& aOptionsList);
 	void GetColor(TColor& color) const { color = m_color; }
@@ -393,8 +393,8 @@ private:
 struct TUIFont : public TUIElement
 {
 	TUIFont();
-	UI_XML_DECLARE("Font") // FUNCTION: SHH 0x107d59a0
-	RTTI_DECLARE(TUIFont, TUIElement) // FUNCTION: SHH 0x107d59c0 // FUNCTION: SHH 0x107d59f0 // FUNCTION: SHH 0x107d5a70 // FUNCTION: SHH 0x107d5aa0
+	UI_XML_DECLARE("Font") // FUNCTION: SHH 0x107d59a0 // FUNCTION: SHH360 0x82707ef8
+	RTTI_DECLARE(TUIFont, TUIElement) // FUNCTION: SHH 0x107d59c0 // FUNCTION: SHH 0x107d59f0 // FUNCTION: SHH 0x107d5a70 // FUNCTION: SHH 0x107d5aa0 // FUNCTION: SHH360 0x8270b770 // FUNCTION: SHH360 0x8270b7a8 // FUNCTION: SHH360 0x8270b838 // FUNCTION: SHH360 0x82707f08
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	virtual void GetOptions(TOptionsList& aOptionsList);
 	const char* GetFontName() const { return *m_fontName; }
@@ -457,8 +457,8 @@ struct TUIScreen : public TUIElement
 
 
 
-	UI_XML_DECLARE("Screen") // FUNCTION: SHH 0x107d5b40
-	RTTI_DECLARE(TUIScreen, TUIElement) // FUNCTION: SHH 0x107d5b60 // FUNCTION: SHH 0x107d5b90 // FUNCTION: SHH 0x107d5c10 // FUNCTION: SHH 0x107d5c40
+	UI_XML_DECLARE("Screen") // FUNCTION: SHH 0x107d5b40 // FUNCTION: SHH360 0x827114f0
+	RTTI_DECLARE(TUIScreen, TUIElement) // FUNCTION: SHH 0x107d5b60 // FUNCTION: SHH 0x107d5b90 // FUNCTION: SHH 0x107d5c10 // FUNCTION: SHH 0x107d5c40 // FUNCTION: SHH360 0x82711558 // FUNCTION: SHH360 0x82711590 // FUNCTION: SHH360 0x82711620 // FUNCTION: SHH360 0x82711510
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	virtual void GetOptions(TOptionsList& aOptionsList);
 	void PreCache();
@@ -477,7 +477,7 @@ struct TUIScreen : public TUIElement
 
 
 	TIDString GetCurrentInputFocus() const { return m_currentFocus; }
-	TIDString GetTriggerOnGainFocus() const { return m_triggerOnGainFocus; } // FUNCTION: SHH 0x107d5ca0
+	TIDString GetTriggerOnGainFocus() const { return m_triggerOnGainFocus; } // FUNCTION: SHH 0x107d5ca0 // FUNCTION: SHH360 0x82706f10
 	void SetInputFocus(TIDString);
 	void ChangeInputFocus(TIDString, bool);
 	void ChangeInputFocus(TUIControllerInputListener* pNewFocus, bool bForceRefresh);
@@ -534,7 +534,7 @@ struct TUIScreenList
 
 
 
-	UI_XML_DECLARE("ScreenList") // FUNCTION: SHH 0x107d5cf0
+	UI_XML_DECLARE("ScreenList") // FUNCTION: SHH 0x107d5cf0 // FUNCTION: SHH360 0x827132f0
 	void XML_Serialize(TXMLPropertyFormatter& f);
 	void GetOptions(TOptionsList&);
 	void InitializeFonts();
@@ -668,7 +668,7 @@ private:
 struct IUIManager : public IEntity
 {
 	static IUIManager* Instance() { return m_spInstance; }
-	INSTANCE_DECLARE(IUIManager, IEntity, false) // FUNCTION: SHH 0x107d5d90 // FUNCTION: SHH 0x107d5dc0 // FUNCTION: SHH 0x107d5e50 // FUNCTION: SHH 0x107d5e80 // FUNCTION: SHH 0x107d5ea0
+	INSTANCE_DECLARE(IUIManager, IEntity, false) // FUNCTION: SHH 0x107d5d90 // FUNCTION: SHH 0x107d5dc0 // FUNCTION: SHH 0x107d5e50 // FUNCTION: SHH 0x107d5e80 // FUNCTION: SHH 0x107d5ea0 // FUNCTION: SHH360 0x8270b8b0 // FUNCTION: SHH360 0x8270b8e8 // FUNCTION: SHH360 0x8270b978 // FUNCTION: SHH360 0x82708238 // FUNCTION: SHH360 0x82708248
 	IUIManager();
 	virtual ~IUIManager();
 	virtual void PreCache();
@@ -692,19 +692,19 @@ struct IUIManager : public IEntity
 	void SetInputEnabled(bool bEnabled);
 	bool IsManagerEnabled() const { return m_bManagerEnabled; }
 	bool IsInputEnabled() const;
-	virtual bool IsShell() const { return false; } // FUNCTION: SHH 0x107d5eb0
+	virtual bool IsShell() const { return false; } // FUNCTION: SHH 0x107d5eb0 // FUNCTION: SHH360 0x82708250
 	virtual int GetUIStreamingBucketSize() const;
 	int GetUIStreamingBucketIndex() const;
 	int GetUIDefaultStreamGroupIndex() const;
-	TIDString GetUIStreamingBucketName() const { return m_streamingBucketName; } // FUNCTION: SHH 0x107f8b10
+	TIDString GetUIStreamingBucketName() const { return m_streamingBucketName; } // FUNCTION: SHH 0x107f8b10 // FUNCTION: SHH360 0x8271cf08
 	TIDString GetUIDefaultStreamGroupName() const;
 	void CreateUIStreamingBucket();
 	void CreateUIDefaultStreamGroup();
 	void CreateUICamera();
 	virtual void TriggerTip(TIDString, float, bool, unsigned char) {} // FUNCTION: SHH 0x107d5ec0
-	virtual bool UntriggerTip(TIDString) { return false; } // FUNCTION: SHH 0x107d5ee0
-	virtual void TriggerText(TIDString) {} // FUNCTION: SHH 0x107d5f10
-	virtual void UntriggerText(TIDString) {} // FUNCTION: SHH 0x107d5f30
+	virtual bool UntriggerTip(TIDString) { return false; } // FUNCTION: SHH 0x107d5ee0 // FUNCTION: SHH360 0x82708288
+	virtual void TriggerText(TIDString) {} // FUNCTION: SHH 0x107d5f10 // FUNCTION: SHH360 0x827082b8
+	virtual void UntriggerText(TIDString) {} // FUNCTION: SHH 0x107d5f30 // FUNCTION: SHH360 0x827082e8
 	UILanguage GetUILanguage() const;
 	UIPlatform GetUIPlatform() const;
 	UIAspectRatio GetUIAspectRatio() const;
@@ -753,7 +753,7 @@ protected:
 
 
 
-	virtual TUIScriptInterface* CreateScriptInterface() { return 0; } // FUNCTION: SHH 0x107d5f50
+	virtual TUIScriptInterface* CreateScriptInterface() { return 0; } // FUNCTION: SHH 0x107d5f50 // FUNCTION: SHH360 0x82708318
 	void SetScriptInterface(TUIScriptInterface* pScript);
 	void SetXMLFileName(const TString& fileName);
 	void PreCacheXMLFile();
@@ -779,7 +779,7 @@ struct ILoadingScreenManager : public IUIManager
 	static bool LoadingScreen_IsGameLoading() { return m_bGameIsLoading; }
 	static bool LoadingScreen_ShutdownRequested() { return m_bShutdownThread; }
 	static void LoadingScreen_Shutdown();
-	INSTANCE_DECLARE(ILoadingScreenManager, IUIManager, false) // FUNCTION: SHH 0x107d6100 // FUNCTION: SHH 0x107d6130 // FUNCTION: SHH 0x107d61d0 // FUNCTION: SHH 0x107d6200 // FUNCTION: SHH 0x107d6220
+	INSTANCE_DECLARE(ILoadingScreenManager, IUIManager, false) // FUNCTION: SHH 0x107d6100 // FUNCTION: SHH 0x107d6130 // FUNCTION: SHH 0x107d61d0 // FUNCTION: SHH 0x107d6200 // FUNCTION: SHH 0x107d6220 // FUNCTION: SHH360 0x8270b9e8 // FUNCTION: SHH360 0x8270ba20 // FUNCTION: SHH360 0x8270bab0 // FUNCTION: SHH360 0x82709f28 // FUNCTION: SHH360 0x82709f38
 	ILoadingScreenManager();
 	virtual ~ILoadingScreenManager();
 	virtual void LoadingScreen_Tick(float elapsed);

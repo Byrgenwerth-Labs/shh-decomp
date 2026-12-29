@@ -38,12 +38,12 @@ struct TRndReflectionPlane
 	const TMatrix4& GetMatrix();
 };
 
-inline TIDString TRndReflectionPlane::Name() // FUNCTION: SHH 0x110fd950
+inline TIDString TRndReflectionPlane::Name() // FUNCTION: SHH 0x110fd950 // FUNCTION: SHH360 0x8291e2c8
 {
 	return TIDString(m_pName);
 }
 
-inline TRndReflectionPlane::~TRndReflectionPlane() // FUNCTION: SHH 0x110fcd50
+inline TRndReflectionPlane::~TRndReflectionPlane() // FUNCTION: SHH 0x110fcd50 // FUNCTION: SHH360 0x8291e288
 {
 	if (m_pName)
 	{
@@ -53,7 +53,7 @@ inline TRndReflectionPlane::~TRndReflectionPlane() // FUNCTION: SHH 0x110fcd50
 	}
 }
 
-inline void TRndReflectionPlane::Setup(const TMatrix4& matrix, float width, float height) // FUNCTION: SHH 0x111020f0
+inline void TRndReflectionPlane::Setup(const TMatrix4& matrix, float width, float height) // FUNCTION: SHH 0x111020f0 // STUB: SHH360 0x82924c58
 {
 	m_matrix = matrix;
 	m_width = width;
@@ -84,7 +84,7 @@ inline void TRndReflectionPlane::Setup(const TMatrix4& matrix, float width, floa
 	RecalculateBounds();
 }
 
-inline void TRndReflectionPlane::CommonInitialize() // FUNCTION: SHH 0x110fce40
+inline void TRndReflectionPlane::CommonInitialize() // FUNCTION: SHH 0x110fce40 // FUNCTION: SHH360 0x8291f680
 {
 	m_pName = 0;
 	m_pParentSector = 0;
@@ -99,12 +99,12 @@ inline void TRndReflectionPlane::CommonInitialize() // FUNCTION: SHH 0x110fce40
 	m_bound.m_radius = 0.0f;
 }
 
-inline TRndReflectionPlane::TRndReflectionPlane() // FUNCTION: SHH 0x110fcd90
+inline TRndReflectionPlane::TRndReflectionPlane() // FUNCTION: SHH 0x110fcd90 // FUNCTION: SHH360 0x8291f728
 {
 	CommonInitialize();
 }
 
-inline void TRndReflectionPlane::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110fcfc0
+inline void TRndReflectionPlane::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110fcfc0 // FUNCTION: SHH360 0x829207d8
 {
 	unsigned int nameLen;
 	archive << nameLen;
@@ -121,7 +121,7 @@ inline void TRndReflectionPlane::LoadFromArchive(TArchive& archive) // FUNCTION:
 	RecalculateBounds();
 }
 
-inline void TRndReflectionPlane::RecalculateBounds() // FUNCTION: SHH 0x110fd1f0
+inline void TRndReflectionPlane::RecalculateBounds() // FUNCTION: SHH 0x110fd1f0 // FUNCTION: SHH360 0x8291f770
 {
 	TVector center = m_pVertices[0];
 	TVector minimum = m_pVertices[0];

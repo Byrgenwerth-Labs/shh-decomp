@@ -23,13 +23,13 @@
 
 
 
-TAIMovementControllerMelee::TAIMovementControllerMelee() // FUNCTION: SHH 0x10e0d060
+TAIMovementControllerMelee::TAIMovementControllerMelee() // FUNCTION: SHH 0x10e0d060 // FUNCTION: SHH360 0x82b17080
 {
 	m_bWaitForStragglers = false;
 }
 
 
-TAIMovementControllerMelee::~TAIMovementControllerMelee() // FUNCTION: SHH 0x10e0d090
+TAIMovementControllerMelee::~TAIMovementControllerMelee() // FUNCTION: SHH 0x10e0d090 // FUNCTION: SHH360 0x82b170c8
 {
 
 }
@@ -42,7 +42,7 @@ TAIMovementControllerMelee::~TAIMovementControllerMelee() // FUNCTION: SHH 0x10e
 
 
 
-bool TAIMovementControllerMelee::Initialize(TAI* pAI, const TMovementControllerEntry& xmlData, TAIMovement* pMovement) // FUNCTION: SHH 0x10e0d0b0
+bool TAIMovementControllerMelee::Initialize(TAI* pAI, const TMovementControllerEntry& xmlData, TAIMovement* pMovement) // FUNCTION: SHH 0x10e0d0b0 // FUNCTION: SHH360 0x82b170d8
 {
 	if (!Parent::Initialize(pAI, xmlData, pMovement))
 		return false;
@@ -60,7 +60,7 @@ bool TAIMovementControllerMelee::Initialize(TAI* pAI, const TMovementControllerE
 
 
 
-unsigned int TAIMovementControllerMelee::Evaluate(bool bControllersBypassed) // FUNCTION: SHH 0x10e0d0e0
+unsigned int TAIMovementControllerMelee::Evaluate(bool bControllersBypassed) // FUNCTION: SHH 0x10e0d0e0 // FUNCTION: SHH360 0x82b17338
 {
 
 
@@ -100,7 +100,7 @@ unsigned int TAIMovementControllerMelee::Evaluate(bool bControllersBypassed) // 
 
 
 
-bool TAIMovementControllerMelee::VerifyBestLeader(TAI* pAI) // FUNCTION: SHH 0x10e0d1f0
+bool TAIMovementControllerMelee::VerifyBestLeader(TAI* pAI) // FUNCTION: SHH 0x10e0d1f0 // FUNCTION: SHH360 0x82b17770
 {
 	TAISquad* pSquad = pAI->GetCurrentSquad();
 	if (!pSquad)
@@ -194,7 +194,7 @@ bool TAIMovementControllerMelee::VerifyBestLeader(TAI* pAI) // FUNCTION: SHH 0x1
 
 
 
-bool TAIMovementControllerMelee::IsValidParticipant(TAI* pAI, const TVector& vLeaderDest) // FUNCTION: SHH 0x10e0d3a0
+bool TAIMovementControllerMelee::IsValidParticipant(TAI* pAI, const TVector& vLeaderDest) // FUNCTION: SHH 0x10e0d3a0 // FUNCTION: SHH360 0x82b17108
 {
 
 
@@ -239,7 +239,7 @@ bool TAIMovementControllerMelee::IsValidParticipant(TAI* pAI, const TVector& vLe
 
 
 
-void TAIMovementControllerMelee::DefineFormation() // FUNCTION: SHH 0x10e0d4a0
+void TAIMovementControllerMelee::DefineFormation() // FUNCTION: SHH 0x10e0d4a0 // STUB: SHH360 0x82b17908
 {
 	TMovementControllerEntry& xmlData = m_xmlData;
 
@@ -302,7 +302,7 @@ void TAIMovementControllerMelee::DefineFormation() // FUNCTION: SHH 0x10e0d4a0
 
 
 
-bool TAIMovementControllerMelee::InValidAction(TAI* pAI) // FUNCTION: SHH 0x10e0d9d0
+bool TAIMovementControllerMelee::InValidAction(TAI* pAI) // FUNCTION: SHH 0x10e0d9d0 // FUNCTION: SHH360 0x82b171d8
 {
 	// The original checks the controller's AI regardless of the argument.
 	TAIGoalBase* pGoal = m_pAI->GetBrain()->Get_CurrentGoal();
@@ -334,7 +334,7 @@ bool TAIMovementControllerMelee::InValidAction(TAI* pAI) // FUNCTION: SHH 0x10e0
 
 
 
-void TAIMovementControllerMelee::UpdateFormationMatrix(unsigned int hRelativeTo, bool bInterp) // FUNCTION: SHH 0x10e0da30
+void TAIMovementControllerMelee::UpdateFormationMatrix(unsigned int hRelativeTo, bool bInterp) // FUNCTION: SHH 0x10e0da30 // STUB: SHH360 0x82b17410
 {
 	ICharacter* pLeader = TAITools::FastCharacterCast(m_hFormationLeader);
 	if (!pLeader)
@@ -387,7 +387,7 @@ void TAIMovementControllerMelee::UpdateFormationMatrix(unsigned int hRelativeTo,
 
 
 
-void TAIMovementControllerMelee::RenderDebug(TAI* pAI) const // FUNCTION: SHH 0x10e0dea0
+void TAIMovementControllerMelee::RenderDebug(TAI* pAI) const // FUNCTION: SHH 0x10e0dea0 // FUNCTION: SHH360 0x82b17230
 {
 	Parent::RenderDebug(pAI);
 	if (m_bIsActive)
@@ -399,4 +399,4 @@ void TAIMovementControllerMelee::RenderDebug(TAI* pAI) const // FUNCTION: SHH 0x
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10e0e300 ??_ETAIMovementControllerMelee@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e0e300 ??_ETAIMovementControllerMelee@@UAEPAXI@Z // FUNCTION: SHH360 0x82b172d8

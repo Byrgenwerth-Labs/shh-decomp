@@ -12,7 +12,7 @@
 #include "../GCore/GObjects/TPoseBlendViewMapper.h"
 namespace scripting { TSequence* TSequence::m_sequenceList; }
 
-void TAnimatedCameraPotentialPathSet::AddPotentialPath(const TAnimatedCameraPotentialPath& potentialPath) // FUNCTION: SHH 0x111a50d0
+void TAnimatedCameraPotentialPathSet::AddPotentialPath(const TAnimatedCameraPotentialPath& potentialPath) // FUNCTION: SHH 0x111a50d0 // FUNCTION: SHH360 0x827fa6c8
 {
 	if (m_animCamHandle == -1)
 	{
@@ -45,7 +45,7 @@ int TSequenceTable::m_numSequences;
 bool TSequenceTable::m_initted;
 
 
-void TSequenceTable::Init() // FUNCTION: SHH 0x111a52e0
+void TSequenceTable::Init() // FUNCTION: SHH 0x111a52e0 // FUNCTION: SHH360 0x827fa858
 {
 	if (m_initted)
 		return;
@@ -67,7 +67,7 @@ void TSequenceTable::Init() // FUNCTION: SHH 0x111a52e0
 		seq->Init();
 	}
 }
-void TSequenceTable::Cleanup() // FUNCTION: SHH 0x111a53d0
+void TSequenceTable::Cleanup() // FUNCTION: SHH 0x111a53d0 // FUNCTION: SHH360 0x827fc680
 {
 	for (TSequence* seq = TSequence::GetSequenceList(); seq; seq = seq->GetNext())
 	{
@@ -79,12 +79,12 @@ void TSequenceTable::Cleanup() // FUNCTION: SHH 0x111a53d0
 
 
 
-void TAnimFrameManager::UpdatePrevFrame() // FUNCTION: SHH 0x111a5400
+void TAnimFrameManager::UpdatePrevFrame() // FUNCTION: SHH 0x111a5400 // FUNCTION: SHH360 0x827fa938
 {
 	m_prevFrame = static_cast<int>(m_currentFrame);
 }
 
-void TAnimFrameManager::Enter(int endFrame, float duration, float tweenLength, int defaultTweenOutLength, int currentFrame, float tweenAnimSpeed, bool looping, float speed) // FUNCTION: SHH 0x111a5420 // Retail evaluates the tween-out division left operand first; every MathMax argument spelling tried evaluates m_tps first, and a named local takes the wrong slot.
+void TAnimFrameManager::Enter(int endFrame, float duration, float tweenLength, int defaultTweenOutLength, int currentFrame, float tweenAnimSpeed, bool looping, float speed) // FUNCTION: SHH 0x111a5420 // Retail evaluates the tween-out division left operand first; every MathMax argument spelling tried evaluates m_tps first, and a named local takes the wrong slot. // FUNCTION: SHH360 0x827fa950
 {
 
 
@@ -110,7 +110,7 @@ void TAnimFrameManager::Enter(int endFrame, float duration, float tweenLength, i
 }
 
 
-bool TAnimFrameManager::Tick(float& elapsed, bool& looped, float speed, int nextEventFrame) // FUNCTION: SHH 0x111a55c0
+bool TAnimFrameManager::Tick(float& elapsed, bool& looped, float speed, int nextEventFrame) // FUNCTION: SHH 0x111a55c0 // FUNCTION: SHH360 0x827faa88
 {
 	float scaledElapsed = elapsed * speed;
 	float deltaTime = scaledElapsed;
@@ -458,7 +458,7 @@ bool TAnimFrameManager::Tick(float& elapsed, bool& looped, float speed, int next
 	return bEventReached;
 }
 
-void TAnimFrameManager::UpdateTime(float time) // FUNCTION: SHH 0x111a6200
+void TAnimFrameManager::UpdateTime(float time) // FUNCTION: SHH 0x111a6200 // FUNCTION: SHH360 0x827fb0d8
 {
 	m_currentTime = time;
 	m_currentFrame = m_currentTime * static_cast<float>(TTickTime::m_tps);
@@ -466,7 +466,7 @@ void TAnimFrameManager::UpdateTime(float time) // FUNCTION: SHH 0x111a6200
 }
 
 
-void TAnimFrameManager::CloneExecutionState(const TAnimFrameManager& fm) // FUNCTION: SHH 0x111a6250
+void TAnimFrameManager::CloneExecutionState(const TAnimFrameManager& fm) // FUNCTION: SHH 0x111a6250 // FUNCTION: SHH360 0x827fb110
 {
 	m_currentTime = fm.m_currentTime;
 	m_currentFrame = fm.m_currentFrame;
@@ -484,7 +484,7 @@ void TAnimFrameManager::CloneExecutionState(const TAnimFrameManager& fm) // FUNC
 
 
 
-int TSequence::GetEventBlockAtTime(float seqTime) const // FUNCTION: SHH 0x111a62d0
+int TSequence::GetEventBlockAtTime(float seqTime) const // FUNCTION: SHH 0x111a62d0 // FUNCTION: SHH360 0x827fba68
 {
 	int i = 0;
 	for (const TSequenceEvent<TFrameRangeCondition>* e = m_frameEvents.Begin(); e != m_frameEvents.End(); ++e, ++i)
@@ -498,7 +498,7 @@ int TSequence::GetEventBlockAtTime(float seqTime) const // FUNCTION: SHH 0x111a6
 	return -1;
 }
 
-int TSequence::GetEventBlockAtFrame(int seqFrame) const // FUNCTION: SHH 0x111a6360
+int TSequence::GetEventBlockAtFrame(int seqFrame) const // FUNCTION: SHH 0x111a6360 // FUNCTION: SHH360 0x827fbad0
 {
 	int i = 0;
 	for (const TSequenceEvent<TFrameRangeCondition>* e = m_frameEvents.Begin(); e != m_frameEvents.End(); ++e, ++i)
@@ -512,7 +512,7 @@ int TSequence::GetEventBlockAtFrame(int seqFrame) const // FUNCTION: SHH 0x111a6
 	return -1;
 }
 
-float TSequence::GetRemappedAnimationTime(float seqTime) const // FUNCTION: SHH 0x111a63e0 // Verify the frame-range accessor expansions.
+float TSequence::GetRemappedAnimationTime(float seqTime) const // FUNCTION: SHH 0x111a63e0 // Verify the frame-range accessor expansions. // FUNCTION: SHH360 0x827fc6f0
 {
 
 	int eventBlock = GetEventBlockAtTime(seqTime);
@@ -533,7 +533,7 @@ float TSequence::GetRemappedAnimationTime(float seqTime) const // FUNCTION: SHH 
 }
 
 
-float TSequence::GetRemappedAnimationFrame(float seqFrame) const // FUNCTION: SHH 0x111a64c0 // Verify the frame-range accessor expansions.
+float TSequence::GetRemappedAnimationFrame(float seqFrame) const // FUNCTION: SHH 0x111a64c0 // Verify the frame-range accessor expansions. // FUNCTION: SHH360 0x827fc7a8
 {
 
 
@@ -555,7 +555,7 @@ float TSequence::GetRemappedAnimationFrame(float seqFrame) const // FUNCTION: SH
 }
 
 
-float TSequence::GetMiniTweenWeight(float seqFrame) const // FUNCTION: SHH 0x111a65b0 // Verify the frame accessor expansions and floating-point temporaries.
+float TSequence::GetMiniTweenWeight(float seqFrame) const // FUNCTION: SHH 0x111a65b0 // Verify the frame accessor expansions and floating-point temporaries. // FUNCTION: SHH360 0x827fc8b0
 {
 
 	int eventBlock = GetEventBlockAtFrame(static_cast<int>(seqFrame));
@@ -577,7 +577,7 @@ float TSequence::GetMiniTweenWeight(float seqFrame) const // FUNCTION: SHH 0x111
 
 
 
-TSequence::TSequence(short& seqIndex, const TTypeInfoPrim& ownerType) // FUNCTION: SHH 0x111a6670
+TSequence::TSequence(short& seqIndex, const TTypeInfoPrim& ownerType) // FUNCTION: SHH 0x111a6670 // FUNCTION: SHH360 0x827fe448
 	: m_bExcluded(false), m_pPoseViewMap(0), m_bGeneratePoseMap(false), m_pPoseViewSightBoneName(0),
 	m_name(0), m_animName(0), m_speed(1.0f), m_startFrame(0), m_endFrame(-1), m_boneGroup(0),
 	m_minFrame(-1), m_maxFrame(0), m_style(0), m_styleData(0), m_eventsInitialized(false),
@@ -593,7 +593,7 @@ TSequence::TSequence(short& seqIndex, const TTypeInfoPrim& ownerType) // FUNCTIO
 	m_sequenceList = this;
 }
 
-void TSequence::Trans(TAnimFrameManager& frameManager, int tweenTicks, int skipTicks, int defaultTweenOutLength, float tweenAnimSpeed) // FUNCTION: SHH 0x111a6880
+void TSequence::Trans(TAnimFrameManager& frameManager, int tweenTicks, int skipTicks, int defaultTweenOutLength, float tweenAnimSpeed) // FUNCTION: SHH 0x111a6880 // STUB: SHH360 0x827fbb38
 {
 	ASSERT(m_frameEvents.Length() > 0);
 
@@ -605,12 +605,12 @@ void TSequence::Trans(TAnimFrameManager& frameManager, int tweenTicks, int skipT
 template <class T> struct TSortEvents {
 	bool operator()(const T& a, const T& b) const { return a.m_condition.m_animStartFrame < b.m_condition.m_animStartFrame; }
 };
-void TSequence::SortEvents() { // FUNCTION: SHH 0x111a6970 // Verify the VC8 sort and frame-range comparator.
+void TSequence::SortEvents() { // FUNCTION: SHH 0x111a6970 // Verify the VC8 sort and frame-range comparator. // FUNCTION: SHH360 0x827ff4d0
 	std::sort(m_frameEvents.Begin(), m_frameEvents.End(), TSortEvents<TSequenceEvent<TFrameRangeCondition> >());
 }
 
 
-void TSequence::Validate() // FUNCTION: SHH 0x111a6a20
+void TSequence::Validate() // FUNCTION: SHH 0x111a6a20 // FUNCTION: SHH360 0x827fbc00
 {
 
 
@@ -892,7 +892,7 @@ inline int FindNextEventTime(int& nextFrame, const TArray<T>& events, float time
 
 
 
-void TSequence::InitDefaultEvents() // FUNCTION: SHH 0x111a6be0 // Verify the default frame range construction and argument copy.
+void TSequence::InitDefaultEvents() // FUNCTION: SHH 0x111a6be0 // Verify the default frame range construction and argument copy. // FUNCTION: SHH360 0x827ff438
 {
 	if (m_frameEvents.Length() == 0)
 	{
@@ -905,7 +905,7 @@ void TSequence::InitDefaultEvents() // FUNCTION: SHH 0x111a6be0 // Verify the de
 
 
 
-void TSequence::Cleanup(bool Force) // FUNCTION: SHH 0x111a6c50 // Verify the style teardown against the retail heap guard.
+void TSequence::Cleanup(bool Force) // FUNCTION: SHH 0x111a6c50 // Verify the style teardown against the retail heap guard. // FUNCTION: SHH360 0x827fbd40
 {
 	m_eventsInitialized = false;
 	if (!Mem_DataIsInGlobalHeap(m_styleData))
@@ -917,7 +917,7 @@ void TSequence::Cleanup(bool Force) // FUNCTION: SHH 0x111a6c50 // Verify the st
 	}
 }
 
-void TSequence::InitFrameList() // FUNCTION: SHH 0x111a6ce0
+void TSequence::InitFrameList() // FUNCTION: SHH 0x111a6ce0 // FUNCTION: SHH360 0x827fb160
 {
 }
 
@@ -925,7 +925,7 @@ void TSequence::InitFrameList() // FUNCTION: SHH 0x111a6ce0
 
 
 
-void TSequence::RunCharEventManagers(TScriptCharacter* c, int startFrame, int endFrame) // FUNCTION: SHH 0x111a6cf0
+void TSequence::RunCharEventManagers(TScriptCharacter* c, int startFrame, int endFrame) // FUNCTION: SHH 0x111a6cf0 // FUNCTION: SHH360 0x827fc988
 {
 	ASSERT(c->GetCurrentlyEvaluatingSlot() >= 0 && c->GetCurrentlyEvaluatingSlot() < TScriptCharacter::MaxSequences);
 
@@ -938,7 +938,7 @@ void TSequence::RunCharEventManagers(TScriptCharacter* c, int startFrame, int en
 }
 
 
-void TSequence::Tick(TScriptCharacter* c, int sequenceSlot, TAnimFrameManager& frameManager, float& elapsed) // FUNCTION: SHH 0x111a6dc0
+void TSequence::Tick(TScriptCharacter* c, int sequenceSlot, TAnimFrameManager& frameManager, float& elapsed) // FUNCTION: SHH 0x111a6dc0 // STUB: SHH360 0x827fe630
 {
 	if (GetSequenceDuration() <= 0.0)
 		elapsed = 0.0f;
@@ -1048,7 +1048,7 @@ void TSequence::Tick(TScriptCharacter* c, int sequenceSlot, TAnimFrameManager& f
 }
 
 
-void TSequence::SequenceEditorTick(TScriptCharacter* c, int sequenceSlot, TAnimFrameManager& frameManager, float& elapsed) // FUNCTION: SHH 0x111a7340
+void TSequence::SequenceEditorTick(TScriptCharacter* c, int sequenceSlot, TAnimFrameManager& frameManager, float& elapsed) // FUNCTION: SHH 0x111a7340 // STUB: SHH360 0x827fcaa0
 {
 	if (GetSequenceDuration() <= 0.0)
 		elapsed = 0.0f;
@@ -1111,7 +1111,7 @@ void TSequence::SequenceEditorTick(TScriptCharacter* c, int sequenceSlot, TAnimF
 }
 
 
-int TSequence::GetEventBlockAtAnimFrame(int animFrame) const // FUNCTION: SHH 0x111a7710
+int TSequence::GetEventBlockAtAnimFrame(int animFrame) const // FUNCTION: SHH 0x111a7710 // FUNCTION: SHH360 0x827fbdb0
 {
 	int i = 0;
 	for (const TSequenceEvent<TFrameRangeCondition>* e = m_frameEvents.Begin(); e != m_frameEvents.End(); ++e, ++i)
@@ -1137,7 +1137,7 @@ int TSequence::GetEventBlockAtAnimFrame(int animFrame) const // FUNCTION: SHH 0x
 	return -1;
 }
 
-int TSequence::GetEventBlockAtAnimTime(float animTime) const // FUNCTION: SHH 0x111a77c0
+int TSequence::GetEventBlockAtAnimTime(float animTime) const // FUNCTION: SHH 0x111a77c0 // FUNCTION: SHH360 0x827fbe30
 {
 	int i = 0;
 	for (const TSequenceEvent<TFrameRangeCondition>* e = m_frameEvents.Begin(); e != m_frameEvents.End(); ++e, ++i)
@@ -1165,7 +1165,7 @@ int TSequence::GetEventBlockAtAnimTime(float animTime) const // FUNCTION: SHH 0x
 
 
 
-void TSequence::RunSpecialEvents(int frame, int frameEventIndex, int sequenceSlot, TScriptCharacter* c) // FUNCTION: SHH 0x111a78a0
+void TSequence::RunSpecialEvents(int frame, int frameEventIndex, int sequenceSlot, TScriptCharacter* c) // FUNCTION: SHH 0x111a78a0 // STUB: SHH360 0x827fd9d8
 {
 	if (frame >= 0 && m_slot == sequenceSlot)
 	{
@@ -1205,7 +1205,7 @@ void TSequence::RunSpecialEvents(int frame, int frameEventIndex, int sequenceSlo
 
 
 
-void TSequence::RunFrameEvents(int frame, int& frameEventIndex, int sequenceSlot, TScriptCharacter* c) // FUNCTION: SHH 0x111a7a90
+void TSequence::RunFrameEvents(int frame, int& frameEventIndex, int sequenceSlot, TScriptCharacter* c) // FUNCTION: SHH 0x111a7a90 // FUNCTION: SHH360 0x827fcd98
 {
 	if (frame >= 0 && m_slot == sequenceSlot)
 	{
@@ -1232,7 +1232,7 @@ void TSequence::RunFrameEvents(int frame, int& frameEventIndex, int sequenceSlot
 
 
 
-void TSequence::RunFrameEvent(int frame, TScriptCharacter* c, int sequenceSlot) // FUNCTION: SHH 0x111a7be0
+void TSequence::RunFrameEvent(int frame, TScriptCharacter* c, int sequenceSlot) // FUNCTION: SHH 0x111a7be0 // FUNCTION: SHH360 0x827fce98
 {
 	if (m_slot == sequenceSlot)
 	{
@@ -1269,19 +1269,19 @@ void TSequence::RunFrameEvent(int frame, TScriptCharacter* c, int sequenceSlot) 
 	}
 }
 
-void TSequence::OnEvent(TScriptCharacter* c, TAnimEventCondition::Type e) // FUNCTION: SHH 0x111a7d90
+void TSequence::OnEvent(TScriptCharacter* c, TAnimEventCondition::Type e) // FUNCTION: SHH 0x111a7d90 // FUNCTION: SHH360 0x827fd0e0
 {
 	for (int i = 0; i < m_animEvents.Length(); ++i)
 		if (m_animEvents[i].m_condition.m_event == e)
 			m_animEvents[i].Execute(this, c);
 }
 
-void TSequence::InternalTick(TScriptCharacter* c, float elapsed) // FUNCTION: SHH 0x111a7e20
+void TSequence::InternalTick(TScriptCharacter* c, float elapsed) // FUNCTION: SHH 0x111a7e20 // FUNCTION: SHH360 0x827fb168
 {
 }
 
 
-void TSequence::SetAnim(TResource<HavokAnimationAPI::THavokAnimData> anim) // FUNCTION: SHH 0x111a7e30
+void TSequence::SetAnim(TResource<HavokAnimationAPI::THavokAnimData> anim) // FUNCTION: SHH 0x111a7e30 // FUNCTION: SHH360 0x827fb170
 {
 
 	m_animRef = anim;
@@ -1291,7 +1291,7 @@ void TSequence::SetAnim(TResource<HavokAnimationAPI::THavokAnimData> anim) // FU
 	m_endFrame = TTickTime::TimeToTicks(m_animDuration);
 }
 
-void TSequence::SetupStyle() // FUNCTION: SHH 0x111a7e90
+void TSequence::SetupStyle() // FUNCTION: SHH 0x111a7e90 // FUNCTION: SHH360 0x827fdb60
 {
 	if (!m_styleData)
 	{
@@ -1309,7 +1309,7 @@ void TSequence::SetupStyle() // FUNCTION: SHH 0x111a7e90
 	}
 }
 
-void TSequence::GeneratePoseMap(ICharacter* pChar) // FUNCTION: SHH 0x111a7fb0
+void TSequence::GeneratePoseMap(ICharacter* pChar) // FUNCTION: SHH 0x111a7fb0 // STUB: SHH360 0x827fec18
 {
 	int nCountX = m_stylePoseCounts[0] * 4;
 	int numPosesY = m_stylePoseCounts[1] * 4;
@@ -1350,7 +1350,7 @@ void TSequence::GeneratePoseMap(ICharacter* pChar) // FUNCTION: SHH 0x111a7fb0
 
 
 
-void TSequence::GetAnimTranslationDelta(TVector& translation) const // FUNCTION: SHH 0x111a82b0 // Verify the aligned matrix temporary and animation range.
+void TSequence::GetAnimTranslationDelta(TVector& translation) const // FUNCTION: SHH 0x111a82b0 // Verify the aligned matrix temporary and animation range. // FUNCTION: SHH360 0x827fb1e0
 {
 	TMatrix4 delta;
 
@@ -1365,7 +1365,7 @@ void TSequence::GetAnimTranslationDelta(TVector& translation) const // FUNCTION:
 
 
 
-void TSequence::PrepareMesh(TGMAnimMeshAHO* mesh, int slot, float tweenTicks, float firstFrame, float minFrame, float maxFrame, bool looping, TStyle* overriddenanim) // FUNCTION: SHH 0x111a8320
+void TSequence::PrepareMesh(TGMAnimMeshAHO* mesh, int slot, float tweenTicks, float firstFrame, float minFrame, float maxFrame, bool looping, TStyle* overriddenanim) // FUNCTION: SHH 0x111a8320 // FUNCTION: SHH360 0x827fd210
 {
 	ASSERTMSG((firstFrame >= minFrame) && (firstFrame <= maxFrame), "The skiptick specified is out of bounds of the animation.");
 
@@ -1398,13 +1398,13 @@ void TSequence::PrepareMesh(TGMAnimMeshAHO* mesh, int slot, float tweenTicks, fl
 }
 
 
-void TSequence::AddEvent(int& curSeqFrame, TAnimEventCondition condition, void (*code)(TSequence*, TScriptCharacter*)) // FUNCTION: SHH 0x111a8510 // Verify the inline event construction and array insertion referent.
+void TSequence::AddEvent(int& curSeqFrame, TAnimEventCondition condition, void (*code)(TSequence*, TScriptCharacter*)) // FUNCTION: SHH 0x111a8510 // Verify the inline event construction and array insertion referent. // FUNCTION: SHH360 0x827fefe8
 {
 	m_animEvents.Add(TSequenceEvent<TAnimEventCondition>(condition, code));
 }
 
 
-void TSequence::AddEvent(int& curSeqFrame, TJumpCondition condition, void (*code)(TSequence*, TScriptCharacter*)) // FUNCTION: SHH 0x111a8540 // The original-unit byte and referent check is pending.
+void TSequence::AddEvent(int& curSeqFrame, TJumpCondition condition, void (*code)(TSequence*, TScriptCharacter*)) // FUNCTION: SHH 0x111a8540 // The original-unit byte and referent check is pending. // FUNCTION: SHH360 0x827fb238
 {
 
 
@@ -1413,7 +1413,7 @@ void TSequence::AddEvent(int& curSeqFrame, TJumpCondition condition, void (*code
 }
 
 
-void TSequence::AddEvent(int& curSeqFrame, TLengthModCondition condition, void (*code)(TSequence*, TScriptCharacter*)) // FUNCTION: SHH 0x111a8560 // The original-unit byte and referent check is pending.
+void TSequence::AddEvent(int& curSeqFrame, TLengthModCondition condition, void (*code)(TSequence*, TScriptCharacter*)) // FUNCTION: SHH 0x111a8560 // The original-unit byte and referent check is pending. // FUNCTION: SHH360 0x827fb240
 {
 
 	if (condition.m_minLength <= 0)
@@ -1428,7 +1428,7 @@ void TSequence::AddEvent(int& curSeqFrame, TLengthModCondition condition, void (
 	}
 }
 
-void TSequence::AddEvent(int& curSeqFrame, TFrameRangeCondition condition, void (*code)(TSequence*, TScriptCharacter*)) // FUNCTION: SHH 0x111a85b0
+void TSequence::AddEvent(int& curSeqFrame, TFrameRangeCondition condition, void (*code)(TSequence*, TScriptCharacter*)) // FUNCTION: SHH 0x111a85b0 // STUB: SHH360 0x827ff018
 {
 
 
@@ -1509,13 +1509,13 @@ void TSequence::AddEvent(int& curSeqFrame, TFrameRangeCondition condition, void 
 }
 
 
-void TSequence::AddEvent(int& curSeqFrame, TDummyCondition, void (*)(TSequence*, TScriptCharacter*)) // FUNCTION: SHH 0x111a8a50
+void TSequence::AddEvent(int& curSeqFrame, TDummyCondition, void (*)(TSequence*, TScriptCharacter*)) // FUNCTION: SHH 0x111a8a50 // FUNCTION: SHH360 0x827fb268
 {
 }
 
 
 
-void OnMapUnload() // FUNCTION: SHH 0x111a8a60
+void OnMapUnload() // FUNCTION: SHH 0x111a8a60 // FUNCTION: SHH360 0x827fd368
 {
 	TSequenceTable::Cleanup();
 }
@@ -1524,24 +1524,24 @@ void OnMapUnload() // FUNCTION: SHH 0x111a8a60
 
 
 
-// FUNCTION: SHH 0x111a9b30 ??0?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@QAE@XZ
-// FUNCTION: SHH 0x111a9bb0 ?Add@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@QAEHABU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@Z
-// FUNCTION: SHH 0x111a9d00 ??0?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@QAE@XZ
-// FUNCTION: SHH 0x111a9d80 ?Add@?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@QAEHABU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@Z
-// FUNCTION: SHH 0x111a9ee0 ??0?$TArray@UTLinkedSequence@scripting@@@@QAE@XZ
-// FUNCTION: SHH 0x111aa140 ?At@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@QAEAAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@H@Z
-// FUNCTION: SHH 0x111aa230 ?At@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@QBEABU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@H@Z
-// FUNCTION: SHH 0x111aa320 ?Expand@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@AAEXH@Z
-// FUNCTION: SHH 0x111aa3c0 ?MoveToNewBuffer@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@AAEXXZ
-// FUNCTION: SHH 0x111aa4a0 ?At@?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@QAEAAU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@H@Z
-// FUNCTION: SHH 0x111aa590 ?Expand@?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@AAEXH@Z
-// FUNCTION: SHH 0x111aa630 ?MoveToNewBuffer@?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@AAEXXZ
-// FUNCTION: SHH 0x111aa710 ?SetAllocLength@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@QAEXH@Z
-// FUNCTION: SHH 0x111aa940 ?Allocate@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@CAPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@H@Z
-// FUNCTION: SHH 0x111aa990 ?SetAllocLength@?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@QAEXH@Z
-// FUNCTION: SHH 0x111aabc0 ?Allocate@?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@CAPAU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@H@Z
-// FUNCTION: SHH 0x111aada0 ?Erase@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@QAEXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@0@Z
-// FUNCTION: SHH 0x111aaeb0 ?Erase@?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@QAEXPAU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@0@Z
+// FUNCTION: SHH 0x111a9b30 ??0?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@QAE@XZ // FUNCTION: SHH360 0x827fb330
+// FUNCTION: SHH 0x111a9bb0 ?Add@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@QAEHABU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@Z // FUNCTION: SHH360 0x827fee58
+// FUNCTION: SHH 0x111a9d00 ??0?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@QAE@XZ // FUNCTION: SHH360 0x827fb3f0
+// FUNCTION: SHH 0x111a9d80 ?Add@?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@QAEHABU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@Z // FUNCTION: SHH360 0x827fef20
+// FUNCTION: SHH 0x111a9ee0 ??0?$TArray@UTLinkedSequence@scripting@@@@QAE@XZ // FUNCTION: SHH360 0x827fb470
+// FUNCTION: SHH 0x111aa140 ?At@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@QAEAAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@H@Z // FUNCTION: SHH360 0x827fb510
+// FUNCTION: SHH 0x111aa230 ?At@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@QBEABU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@H@Z // FUNCTION: SHH360 0x827fb598
+// FUNCTION: SHH 0x111aa320 ?Expand@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@AAEXH@Z // STUB: SHH360 0x827fea20
+// FUNCTION: SHH 0x111aa3c0 ?MoveToNewBuffer@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@AAEXXZ // FUNCTION: SHH360 0x827fdc10
+// FUNCTION: SHH 0x111aa4a0 ?At@?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@QAEAAU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@H@Z // FUNCTION: SHH360 0x827fb640
+// FUNCTION: SHH 0x111aa590 ?Expand@?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@AAEXH@Z // STUB: SHH360 0x827feac8
+// FUNCTION: SHH 0x111aa630 ?MoveToNewBuffer@?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@AAEXXZ // FUNCTION: SHH360 0x827fdc90
+// FUNCTION: SHH 0x111aa710 ?SetAllocLength@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@QAEXH@Z // FUNCTION: SHH360 0x827fdd30
+// FUNCTION: SHH 0x111aa940 ?Allocate@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@CAPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@H@Z // FUNCTION: SHH360 0x827fb6e8
+// FUNCTION: SHH 0x111aa990 ?SetAllocLength@?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@QAEXH@Z // FUNCTION: SHH360 0x827fde20
+// FUNCTION: SHH 0x111aabc0 ?Allocate@?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@CAPAU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@H@Z // FUNCTION: SHH360 0x827fb718
+// FUNCTION: SHH 0x111aada0 ?Erase@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@QAEXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@0@Z // FUNCTION: SHH360 0x827fc100
+// FUNCTION: SHH 0x111aaeb0 ?Erase@?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@QAEXPAU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@0@Z // FUNCTION: SHH360 0x827fc1f0
 
 template TArray<scripting::TSequenceEvent<scripting::TFrameRangeCondition> >::TArray();
 template int TArray<scripting::TSequenceEvent<scripting::TFrameRangeCondition> >::Add(scripting::TSequenceEvent<scripting::TFrameRangeCondition> const&);
@@ -1562,13 +1562,13 @@ template scripting::TSequenceEvent<scripting::TAnimEventCondition>* TArray<scrip
 template void TArray<scripting::TSequenceEvent<scripting::TFrameRangeCondition> >::Erase(scripting::TSequenceEvent<scripting::TFrameRangeCondition>*, scripting::TSequenceEvent<scripting::TFrameRangeCondition>*);
 template void TArray<scripting::TSequenceEvent<scripting::TAnimEventCondition> >::Erase(scripting::TSequenceEvent<scripting::TAnimEventCondition>*, scripting::TSequenceEvent<scripting::TAnimEventCondition>*);
 
-// FUNCTION: SHH 0x111aac10 ??$_Sort@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@HU?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@0HU?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@Z // Verify the VC8 sort instantiation against retail.
-// FUNCTION: SHH 0x111aafb0 ??$_Unguarded_partition@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@std@@YA?AU?$pair@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@PAU12@@0@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@0U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@3@@Z // Verify the VC8 sort instantiation against retail.
-// FUNCTION: SHH 0x111ab4d0 ??$make_heap@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@0U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@Z // Verify the VC8 sort instantiation against retail.
-// FUNCTION: SHH 0x111ab5a0 ??$_Insertion_sort@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@0U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@Z // Verify the VC8 sort instantiation against retail.
-// FUNCTION: SHH 0x111ab7c0 ??$_Median@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@00U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@Z // Verify the VC8 sort instantiation against retail.
-// FUNCTION: SHH 0x111abeb0 ??$_Sort_heap@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@0U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@Z // Verify the VC8 sort instantiation against retail.
-// FUNCTION: SHH 0x111abfc0 ??$_Adjust_heap@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@HU12@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@HHU12@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@Z // Verify the VC8 sort instantiation against retail.
-// FUNCTION: SHH 0x111ac160 ??$_Rotate@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@HU12@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@00PAH0@Z // Verify the VC8 sort instantiation against retail.
-// FUNCTION: SHH 0x111a9f60 ??$FindNextEventTime@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@scripting@@YAHAAHABU?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@M_N@Z
+// FUNCTION: SHH 0x111aac10 ??$_Sort@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@HU?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@0HU?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@Z // Verify the VC8 sort instantiation against retail. // FUNCTION: SHH360 0x827ff310
+// FUNCTION: SHH 0x111aafb0 ??$_Unguarded_partition@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@std@@YA?AU?$pair@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@PAU12@@0@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@0U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@3@@Z // Verify the VC8 sort instantiation against retail. // FUNCTION: SHH360 0x827fdf68
+// FUNCTION: SHH 0x111ab4d0 ??$make_heap@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@0U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@Z // Verify the VC8 sort instantiation against retail. // FUNCTION: SHH360 0x827fe2e0
+// FUNCTION: SHH 0x111ab5a0 ??$_Insertion_sort@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@0U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@Z // Verify the VC8 sort instantiation against retail. // FUNCTION: SHH360 0x827fe308
+// FUNCTION: SHH 0x111ab7c0 ??$_Median@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@00U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@Z // Verify the VC8 sort instantiation against retail. // FUNCTION: SHH360 0x827fd820
+// FUNCTION: SHH 0x111abeb0 ??$_Sort_heap@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@0U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@Z // Verify the VC8 sort instantiation against retail. // FUNCTION: SHH360 0x827feb70
+// FUNCTION: SHH 0x111abfc0 ??$_Adjust_heap@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@HU12@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@HHU12@U?$TSortEvents@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@2@@Z // Verify the VC8 sort instantiation against retail. // FUNCTION: SHH360 0x827fc4e8
+// FUNCTION: SHH 0x111ac160 ??$_Rotate@PAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@HU12@@std@@YAXPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@00PAH0@Z // Verify the VC8 sort instantiation against retail. // FUNCTION: SHH360 0x827fb940
+// FUNCTION: SHH 0x111a9f60 ??$FindNextEventTime@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@scripting@@YAHAAHABU?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@M_N@Z // FUNCTION: SHH360 0x827fbec8
 template int scripting::FindNextEventTime<scripting::TSequenceEvent<scripting::TFrameRangeCondition> >(int&, const TArray<scripting::TSequenceEvent<scripting::TFrameRangeCondition> >&, float, bool);

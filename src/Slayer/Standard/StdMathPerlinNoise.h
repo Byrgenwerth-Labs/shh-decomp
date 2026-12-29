@@ -25,7 +25,7 @@ struct TPerlinNoiseSpec
 	float m_threshHigh;
 };
 
-inline TPerlinNoiseSpec::TPerlinNoiseSpec() // FUNCTION: SHH 0x10085660
+inline TPerlinNoiseSpec::TPerlinNoiseSpec() // FUNCTION: SHH 0x10085660 // FUNCTION: SHH360 0x824eaba8
 	: m_phaseVector(0.0f, 1.0f, 0.0f), m_iterations(1), m_noiseType(0)
 {
 	m_matrix.Identity();

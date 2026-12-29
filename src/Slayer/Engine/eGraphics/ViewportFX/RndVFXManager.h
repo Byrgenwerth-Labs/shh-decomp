@@ -29,7 +29,7 @@ public:
 	bool m_bIsEnabled;
 protected:
 	bool m_bRenderedThisFrame;
-	virtual void PreRenderUpdateState() {} // FUNCTION: SHH 0x1081b280
+	virtual void PreRenderUpdateState() {} // FUNCTION: SHH 0x1081b280 // FUNCTION: SHH360 0x827435f8
 public:
 	bool IsEnabled() { return m_bIsEnabled; }
 	static TRndImmGeometry* GetQuadMesh();
@@ -49,8 +49,8 @@ public:
 	static void LoadShaders();
 	static void UnloadShaders();
 	virtual void Render() = 0;
-	virtual void Release() {} // FUNCTION: SHH 0x11160950
-	virtual void SetActive(const bool bEnabled) { m_bIsEnabled = bEnabled; } // FUNCTION: SHH 0x1081b290
+	virtual void Release() {} // FUNCTION: SHH 0x11160950 // STUB: SHH360 0x82743600
+	virtual void SetActive(const bool bEnabled) { m_bIsEnabled = bEnabled; } // FUNCTION: SHH 0x1081b290 // FUNCTION: SHH360 0x82743608
 	TRndVFXType GetType() { return m_type; }
 };
 

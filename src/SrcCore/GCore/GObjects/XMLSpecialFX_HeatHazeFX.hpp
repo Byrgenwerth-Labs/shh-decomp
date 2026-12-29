@@ -6,10 +6,10 @@
 struct TRndVFXHeatHaze;
 
 struct THeatHazeFX : public TXMLSpecialFX /* +0x0 */ {
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x1036c240
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x1036c240 // FUNCTION: SHH360 0x827466b8
 	static const char* XML_GetName() { return "HeatHaze"; }
 
-	THeatHazeFX() // FUNCTION: SHH 0x1036c160
+	THeatHazeFX() // FUNCTION: SHH 0x1036c160 // FUNCTION: SHH360 0x827465d8
 		: TXMLSpecialFX(XML_SFX_HEAT_HAZE),
 		  m_pHeatHazeEffect(0),
 		  m_distanceFalloffExponent(1.6f),
@@ -40,7 +40,7 @@ struct THeatHazeFX : public TXMLSpecialFX /* +0x0 */ {
 
 #include "StdMem_Track.h"
 
-inline TXMLSpecialFX* THeatHazeFX::CreateCopy() // FUNCTION: SHH 0x1036c420
+inline TXMLSpecialFX* THeatHazeFX::CreateCopy() // FUNCTION: SHH 0x1036c420 // FUNCTION: SHH360 0x8274ba28
 {
 	Mem_PushCategory("XML SFXManager Data", MEMORYGROUP_FX_UI);
 	THeatHazeFX* pNewFx = new THeatHazeFX;
@@ -51,7 +51,7 @@ inline TXMLSpecialFX* THeatHazeFX::CreateCopy() // FUNCTION: SHH 0x1036c420
 
 #include "../../../Slayer/Engine/eGraphics/ViewportFX/RndVFXHeatHaze.h"
 
-inline void THeatHazeFX::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1036c260
+inline void THeatHazeFX::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1036c260 // FUNCTION: SHH360 0x82759d10
 {
 	TXMLSpecialFX::XML_Serialize(f);
 	f.XML_Attr("DistanceFalloffExponent", m_distanceFalloffExponent);
@@ -61,7 +61,7 @@ inline void THeatHazeFX::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SH
 	f.XML_Attr("SkyboxBlendFactor", m_skyboxBlendFactor);
 }
 
-inline void THeatHazeFX::Dbg_Serialize(TDbgXmlPropertyReader& f) // FUNCTION: SHH 0x1036c300
+inline void THeatHazeFX::Dbg_Serialize(TDbgXmlPropertyReader& f) // FUNCTION: SHH 0x1036c300 // FUNCTION: SHH360 0x8274b940
 {
 	TXMLSpecialFX::Dbg_Serialize(f);
 	f.XML_Attr("DistanceFalloffExponent", m_distanceFalloffExponent);
@@ -71,7 +71,7 @@ inline void THeatHazeFX::Dbg_Serialize(TDbgXmlPropertyReader& f) // FUNCTION: SH
 	f.XML_Attr("SkyboxBlendFactor", m_skyboxBlendFactor);
 }
 
-inline void THeatHazeFX::SetRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x1036c4f0
+inline void THeatHazeFX::SetRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x1036c4f0 // FUNCTION: SHH360 0x827466c8
 {
 	m_pHeatHazeEffect = static_cast<TRndVFXHeatHaze*>(pFX);
 	m_pHeatHazeEffect->SetActive(m_enable);
@@ -82,28 +82,28 @@ inline void THeatHazeFX::SetRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x1036c4f0
 	m_pHeatHazeEffect->SetSkyboxBlendFactor(m_skyboxBlendFactor);
 }
 
-inline void THeatHazeFX::InitRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x1036c610
+inline void THeatHazeFX::InitRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x1036c610 // FUNCTION: SHH360 0x82746748
 {
 	m_pHeatHazeEffect = static_cast<TRndVFXHeatHaze*>(pFX);
 }
 
-inline void THeatHazeFX::Release(TRndVFX* pFX) // FUNCTION: SHH 0x1036c630
+inline void THeatHazeFX::Release(TRndVFX* pFX) // FUNCTION: SHH 0x1036c630 // FUNCTION: SHH360 0x82746750
 {
 	pFX->Release();
 }
 
-inline void THeatHazeFX::PreCacheResources() // FUNCTION: SHH 0x1036c7e0
+inline void THeatHazeFX::PreCacheResources() // FUNCTION: SHH 0x1036c7e0 // FUNCTION: SHH360 0x827467c0
 {
 	TRndVFXHeatHaze::PreCacheResources();
 }
 
-inline void THeatHazeFX::LockResources() // FUNCTION: SHH 0x1036c800
+inline void THeatHazeFX::LockResources() // FUNCTION: SHH 0x1036c800 // FUNCTION: SHH360 0x827467c8
 {
 	if (m_pHeatHazeEffect)
 		m_pHeatHazeEffect->Initialize();
 }
 
-inline bool THeatHazeFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio) // FUNCTION: SHH 0x1036c650
+inline bool THeatHazeFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio) // FUNCTION: SHH 0x1036c650 // FUNCTION: SHH360 0x82746768
 {
 	if (MixRatio > 1.0)
 	{
@@ -117,7 +117,7 @@ inline bool THeatHazeFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialF
 	return true;
 }
 
-inline TXMLSpecialFX& THeatHazeFX::operator=(const TXMLSpecialFX& otherEffect) // FUNCTION: SHH 0x1036c6b0
+inline TXMLSpecialFX& THeatHazeFX::operator=(const TXMLSpecialFX& otherEffect) // FUNCTION: SHH 0x1036c6b0 // FUNCTION: SHH360 0x8274baa0
 {
 	AssertType(otherEffect.GetType());
 	TXMLSpecialFX::operator=(otherEffect);

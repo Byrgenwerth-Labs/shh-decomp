@@ -30,7 +30,7 @@ struct TCombatWheelNode
 	void Select();
 	bool IsAvailable() const;
 	bool IsUpgraded() const;
-	IInstancePtr<IWeapon> GetWeapon() const { return m_pWeapon; } // FUNCTION: SHH 0x10d8c520 // The inline body still needs a caller that emits the retail out-of-line copy.
+	IInstancePtr<IWeapon> GetWeapon() const { return m_pWeapon; } // FUNCTION: SHH 0x10d8c520 // The inline body still needs a caller that emits the retail out-of-line copy. // FUNCTION: SHH360 0x82abf7f8
 	TWeaponComponentSHVInfo* GetWeaponInfo() const { return m_pWeaponInfo; }
 	IInstancePtr<IWeapon> GetUpgradedWeapon() const;
 	TWeaponComponentSHVInfo* GetUpgradedWeaponInfo() const;
@@ -58,11 +58,11 @@ struct TUICombatWheelScript : public TUISilentHillScript
 {
 	TUICombatWheelScript(TUISilentHillScriptInterface* pMasterScript);
 	virtual ~TUICombatWheelScript();
-	virtual TIDString GetScriptName() { return TIDStringLiteral("CombatWheelScript"); } // FUNCTION: SHH 0x10d8c060
-	// FUNCTION: SHH 0x10d8c0a0
-	// FUNCTION: SHH 0x10d8c0d0
-	// FUNCTION: SHH 0x10d8c150
-	// FUNCTION: SHH 0x10d8c180
+	virtual TIDString GetScriptName() { return TIDStringLiteral("CombatWheelScript"); } // FUNCTION: SHH 0x10d8c060 // FUNCTION: SHH360 0x82ac0188
+	// FUNCTION: SHH 0x10d8c0a0 // FUNCTION: SHH360 0x82ac02e0
+	// FUNCTION: SHH 0x10d8c0d0 // FUNCTION: SHH360 0x82ac0318
+	// FUNCTION: SHH 0x10d8c150 // FUNCTION: SHH360 0x82ac03a8
+	// FUNCTION: SHH 0x10d8c180 // FUNCTION: SHH360 0x82ac01d0
 	RTTI_DECLARE(TUICombatWheelScript, TUISilentHillScript)
 	virtual void InitInLevel();
 	virtual void Tick(float elapsed);

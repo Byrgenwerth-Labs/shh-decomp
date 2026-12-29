@@ -44,6 +44,6 @@ public:
 	virtual unsigned int GetVersion();
 };
 
-inline unsigned int TRndMaterial_DisplacedNormalMap::GetVersion() { return 2; } // FUNCTION: SHH 0x11084210
+inline unsigned int TRndMaterial_DisplacedNormalMap::GetVersion() { return 2; } // FUNCTION: SHH 0x11084210 // STUB: SHH360 0x8289c980
 
 #endif

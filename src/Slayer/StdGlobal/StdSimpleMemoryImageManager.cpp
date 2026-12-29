@@ -15,7 +15,7 @@ TMemoryImageAsset_Base* TMemoryImageAsset_Base::s_pAllList;
 
 
 
-TSimpleMemoryImageManager::TSimpleMemoryImageManager() // FUNCTION: SHH 0x10f41960
+TSimpleMemoryImageManager::TSimpleMemoryImageManager() // FUNCTION: SHH 0x10f41960 // FUNCTION: SHH360 0x82a36910
 {
 	m_pBuffer = 0;
 	m_allocLength = 0;
@@ -26,13 +26,13 @@ TSimpleMemoryImageManager::TSimpleMemoryImageManager() // FUNCTION: SHH 0x10f419
 }
 
 
-TSimpleMemoryImageManager::~TSimpleMemoryImageManager() // FUNCTION: SHH 0x10f419f0
+TSimpleMemoryImageManager::~TSimpleMemoryImageManager() // FUNCTION: SHH 0x10f419f0 // FUNCTION: SHH360 0x82a369a8
 {
 	delete m_pBuffer;
 }
 
 
-void* TSimpleMemoryImageManager::ReadFile(TArchive& archive, int length) // FUNCTION: SHH 0x10f41a60
+void* TSimpleMemoryImageManager::ReadFile(TArchive& archive, int length) // FUNCTION: SHH 0x10f41a60 // FUNCTION: SHH360 0x82a364e0
 {
 	unsigned char* pStart = new unsigned char[length];
 	archive.Serialize(pStart, length);
@@ -41,7 +41,7 @@ void* TSimpleMemoryImageManager::ReadFile(TArchive& archive, int length) // FUNC
 }
 
 
-unsigned int TSimpleMemoryImageManager::GenerateChecksum(void* pStart, int length) // FUNCTION: SHH 0x10f41ac0
+unsigned int TSimpleMemoryImageManager::GenerateChecksum(void* pStart, int length) // FUNCTION: SHH 0x10f41ac0 // FUNCTION: SHH360 0x82a36178
 {
 	unsigned short* pWords = static_cast<unsigned short*>(pStart);
 	int nCount = length / (int)sizeof(unsigned short);
@@ -63,7 +63,7 @@ unsigned int TSimpleMemoryImageManager::GenerateChecksum(void* pStart, int lengt
 }
 
 
-void TSimpleMemoryImageManager::BufferPointerFixup(void* pStart, int length) // FUNCTION: SHH 0x10f41b30
+void TSimpleMemoryImageManager::BufferPointerFixup(void* pStart, int length) // FUNCTION: SHH 0x10f41b30 // FUNCTION: SHH360 0x82a361c8
 {
 	int nOffsets = *reinterpret_cast<int*>(static_cast<unsigned char*>(pStart) + length - sizeof(int));
 	int* pOffset = reinterpret_cast<int*>(static_cast<unsigned char*>(pStart) + length - sizeof(int)) - nOffsets;
@@ -76,7 +76,7 @@ void TSimpleMemoryImageManager::BufferPointerFixup(void* pStart, int length) // 
 
 
 
-void TSimpleMemoryImageManager::PrepareFileImage() // FUNCTION: SHH 0x10f41ba0
+void TSimpleMemoryImageManager::PrepareFileImage() // FUNCTION: SHH 0x10f41ba0 // FUNCTION: SHH360 0x82a36578
 {
 	MemOutput(m_dOffsetToPointer.Begin(), m_dOffsetToPointer.Length() * sizeof(int), sizeof(int));
 
@@ -84,7 +84,7 @@ void TSimpleMemoryImageManager::PrepareFileImage() // FUNCTION: SHH 0x10f41ba0
 }
 
 
-void TSimpleMemoryImageManager::Block_Range_Begin(void** ptr) // FUNCTION: SHH 0x10f41c00
+void TSimpleMemoryImageManager::Block_Range_Begin(void** ptr) // FUNCTION: SHH 0x10f41c00 // FUNCTION: SHH360 0x82a36f48
 {
 	m_dStack.Push(m_address);
 	int offsetInBlock = (long)ptr - m_address.addressBegin;
@@ -98,7 +98,7 @@ void TSimpleMemoryImageManager::Block_Range_Begin(void** ptr) // FUNCTION: SHH 0
 }
 
 
-void TSimpleMemoryImageManager::Block_Range_Define(void* pAddress, int len) // FUNCTION: SHH 0x10f41cb0
+void TSimpleMemoryImageManager::Block_Range_Define(void* pAddress, int len) // FUNCTION: SHH 0x10f41cb0 // FUNCTION: SHH360 0x82a365d0
 {
 	m_address.addressBegin = reinterpret_cast<int>(pAddress);
 	m_address.blockLen = len;
@@ -107,13 +107,13 @@ void TSimpleMemoryImageManager::Block_Range_Define(void* pAddress, int len) // F
 
 
 
-void TSimpleMemoryImageManager::Block_Range_End() // FUNCTION: SHH 0x10f41cf0
+void TSimpleMemoryImageManager::Block_Range_End() // FUNCTION: SHH 0x10f41cf0 // FUNCTION: SHH360 0x82a36c88
 {
 	m_address = m_dStack.Pop();
 }
 
 
-void TSimpleMemoryImageManager::Entry_DefineSelfPointer(void** pAddr) // FUNCTION: SHH 0x10f41d80
+void TSimpleMemoryImageManager::Entry_DefineSelfPointer(void** pAddr) // FUNCTION: SHH 0x10f41d80 // FUNCTION: SHH360 0x82a36d88
 {
 	AssertValidAddress(pAddr);
 	AssertValidAddress(*pAddr);
@@ -123,7 +123,7 @@ void TSimpleMemoryImageManager::Entry_DefineSelfPointer(void** pAddr) // FUNCTIO
 }
 
 
-void TSimpleMemoryImageManager::MemOutput(void* pSrc, int bytes, int align) // FUNCTION: SHH 0x10f41e10
+void TSimpleMemoryImageManager::MemOutput(void* pSrc, int bytes, int align) // FUNCTION: SHH 0x10f41e10 // FUNCTION: SHH360 0x82a36210
 {
 	int alignedBytes = (bytes + align - 1) & ~(align - 1);
 
@@ -154,7 +154,7 @@ void TSimpleMemoryImageManager::MemOutput(void* pSrc, int bytes, int align) // F
 }
 
 
-void TSimpleMemoryImageManager::AssertValidAddress(void* pAddr) // FUNCTION: SHH 0x10f41f20
+void TSimpleMemoryImageManager::AssertValidAddress(void* pAddr) // FUNCTION: SHH 0x10f41f20 // FUNCTION: SHH360 0x82a362f0
 {
 	ASSERT((Slong)pAddr >= m_address.addressBegin && (Slong)pAddr < m_address.addressBegin + m_address.blockLen);
 }
@@ -168,7 +168,7 @@ void TSimpleMemoryImageManager::AssertValidAddress(void* pAddr) // FUNCTION: SHH
 
 
 
-void* TMemoryImageAsset_Base::LoadStandard(const TFileName& filename) // FUNCTION: SHH 0x10f41f80
+void* TMemoryImageAsset_Base::LoadStandard(const TFileName& filename) // FUNCTION: SHH 0x10f41f80 // FUNCTION: SHH360 0x82a36328
 {
 	const TStdFileHandle* fileHandle = StdFile::Open(ReadAccess, filename.GetFilePath(KEEP_EXT), false);
 	if (StdFile::GetError(fileHandle))
@@ -185,15 +185,15 @@ void* TMemoryImageAsset_Base::LoadStandard(const TFileName& filename) // FUNCTIO
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10f424b0 ??_E?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10f424b0 ??_E?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82a36768
 
-// FUNCTION: SHH 0x10f42200 ??0?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@QAE@XZ
-// FUNCTION: SHH 0x10f42280 ??1?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@UAE@XZ
-// FUNCTION: SHH 0x10f42390 ?OnHeapSwitch@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@UAEXXZ
-// FUNCTION: SHH 0x10f423d0 ?OnHeapReset@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@UAEXXZ
-// FUNCTION: SHH 0x10f424f0 ?Add@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@QAEHABUTStackEntry@TSimpleMemoryImageManager@@@Z
-// FUNCTION: SHH 0x10f42660 ?Erase@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@QAEXPAUTStackEntry@TSimpleMemoryImageManager@@0@Z
-// FUNCTION: SHH 0x10f42770 ?Expand@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@AAEXH@Z
-// FUNCTION: SHH 0x10f42810 ?MoveToNewBuffer@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@AAEXXZ
-// FUNCTION: SHH 0x10f428f0 ?SetAllocLength@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@QAEXH@Z
-// FUNCTION: SHH 0x10f42b30 ?Allocate@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@CAPAUTStackEntry@TSimpleMemoryImageManager@@H@Z
+// FUNCTION: SHH 0x10f42200 ??0?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@QAE@XZ // FUNCTION: SHH360 0x82a363e0
+// FUNCTION: SHH 0x10f42280 ??1?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@UAE@XZ // FUNCTION: SHH360 0x82a36688
+// FUNCTION: SHH 0x10f42390 ?OnHeapSwitch@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@UAEXXZ // FUNCTION: SHH360 0x82a36438
+// FUNCTION: SHH 0x10f423d0 ?OnHeapReset@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@UAEXXZ // FUNCTION: SHH360 0x82a36700
+// FUNCTION: SHH 0x10f424f0 ?Add@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@QAEHABUTStackEntry@TSimpleMemoryImageManager@@@Z // FUNCTION: SHH360 0x82a36e60
+// FUNCTION: SHH 0x10f42660 ?Erase@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@QAEXPAUTStackEntry@TSimpleMemoryImageManager@@0@Z // FUNCTION: SHH360 0x82a367b8
+// FUNCTION: SHH 0x10f42770 ?Expand@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@AAEXH@Z // STUB: SHH360 0x82a36ce0
+// FUNCTION: SHH 0x10f42810 ?MoveToNewBuffer@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@AAEXXZ // FUNCTION: SHH360 0x82a36a50
+// FUNCTION: SHH 0x10f428f0 ?SetAllocLength@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@QAEXH@Z // FUNCTION: SHH360 0x82a36b08
+// FUNCTION: SHH 0x10f42b30 ?Allocate@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@CAPAUTStackEntry@TSimpleMemoryImageManager@@H@Z // FUNCTION: SHH360 0x82a36480

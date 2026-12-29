@@ -8,8 +8,8 @@ struct IInvestigationFocusState_Take : public IInvestigationFocusState
 {
 	IInvestigationFocusState_Take();
 	virtual void Init();
-	virtual void StartState() {} // FUNCTION: SHH 0x10e74400
-	virtual void NextState(TInvestigationInputEnum input) {} // FUNCTION: SHH 0x10e74410
+	virtual void StartState() {} // FUNCTION: SHH 0x10e74400 // FUNCTION: SHH360 0x82b5c9a0
+	virtual void NextState(TInvestigationInputEnum input) {} // FUNCTION: SHH 0x10e74410 // FUNCTION: SHH360 0x82b5c9a8
 	virtual bool ProcessInterrupt();
 	virtual void ProcessState(TInvestigationInputEnum input, float elapsed);
 	virtual void Prop_Serialize(TScriptDef* pDef);

@@ -63,7 +63,7 @@ struct TXMLBlockSliderPuzzleControllerData : public TXMLPuzzleControllerData
 	void ActivateFocusPoints(TXMLBlockSliderPiece* pPiece);
 	void DeactivateFocusPoints(TXMLBlockSliderPiece* pPiece);
 	void TickPieceHighlight(float elapsed, const TXML2DGridLocation& location);
-	TXMLBlockSliderPuzzleControllerData() : m_highlightColor(1.0f, 1.0f, 1.0f, 1.0f) // FUNCTION: SHH 0x10e7cc80
+	TXMLBlockSliderPuzzleControllerData() : m_highlightColor(1.0f, 1.0f, 1.0f, 1.0f) // FUNCTION: SHH 0x10e7cc80 // FUNCTION: SHH360 0x82b64098
 	{
 		m_lastPosition.SetInvalidLocation();
 		m_lastHighlightLocation.SetInvalidLocation();
@@ -98,7 +98,7 @@ struct TBlockSliderDebugInfo : public TXMLPuzzleControllerDebugInfo
 
 struct IInvestigationPuzzle_BlockSlider : public IInvestigationPuzzleController
 {
-	INSTANCE_DECLARE(IInvestigationPuzzle_BlockSlider, IInvestigationPuzzleController, true) // FUNCTION: SHH 0x10e7c4b0 // FUNCTION: SHH 0x10e7c4e0 // FUNCTION: SHH 0x10e7c610 // FUNCTION: SHH 0x10e7c640 // FUNCTION: SHH 0x10e7c660
+	INSTANCE_DECLARE(IInvestigationPuzzle_BlockSlider, IInvestigationPuzzleController, true) // FUNCTION: SHH 0x10e7c4b0 // FUNCTION: SHH 0x10e7c4e0 // FUNCTION: SHH 0x10e7c610 // FUNCTION: SHH 0x10e7c640 // FUNCTION: SHH 0x10e7c660 // FUNCTION: SHH360 0x82b5f728 // FUNCTION: SHH360 0x82b5f760 // FUNCTION: SHH360 0x82b5f7f0 // FUNCTION: SHH360 0x82b5ec28 // FUNCTION: SHH360 0x82b5ec38
 	virtual void InitInLevel();
 	virtual void Tick(const TGTickParams& params);
 	virtual bool IsThisInputConsumed(TInvestigationInputEnum input);

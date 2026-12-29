@@ -52,15 +52,15 @@
 
 
 
-TCharacterBoneInfoSilentHill::TCharacterBoneInfoSilentHill() // FUNCTION: SHH 0x10cd2360
+TCharacterBoneInfoSilentHill::TCharacterBoneInfoSilentHill() // FUNCTION: SHH 0x10cd2360 // FUNCTION: SHH360 0x82a3c700
 {
 }
 
-TCharacterBoneInfoSilentHill::~TCharacterBoneInfoSilentHill() // FUNCTION: SHH 0x10cd2430
+TCharacterBoneInfoSilentHill::~TCharacterBoneInfoSilentHill() // FUNCTION: SHH 0x10cd2430 // FUNCTION: SHH360 0x82a3c780
 {
 }
 
-void TCharacterBoneInfoSilentHill::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10cd2500
+void TCharacterBoneInfoSilentHill::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10cd2500 // FUNCTION: SHH360 0x82a3f160
 {
 	TCharacterBoneInfo::XML_Serialize(f);
 
@@ -77,7 +77,7 @@ void TCharacterBoneInfoSilentHill::XML_Serialize(TXMLPropertyFormatter& f) // FU
 
 
 
-INSTANCE_IMPLEMENT(ICharacterSilentHill, ICharacter) // FUNCTION: SHH 0x10cd25d0 // FUNCTION: SHH 0x10cd25e0 // FUNCTION: SHH 0x10cd25f0 // FUNCTION: SHH 0x10cd2600 // FUNCTION: SHH 0x10cd2610
+INSTANCE_IMPLEMENT(ICharacterSilentHill, ICharacter) // FUNCTION: SHH 0x10cd25d0 // FUNCTION: SHH 0x10cd25e0 // FUNCTION: SHH 0x10cd25f0 // FUNCTION: SHH 0x10cd2600 // FUNCTION: SHH 0x10cd2610 // FUNCTION: SHH360 0x82a3c808 // FUNCTION: SHH360 0x82a3c818 // STUB: SHH360 0x82a3c828 // FUNCTION: SHH360 0x82a3c830 // STUB: SHH360 0x82a3c840
 
 
 
@@ -93,7 +93,7 @@ INSTANCE_IMPLEMENT(ICharacterSilentHill, ICharacter) // FUNCTION: SHH 0x10cd25d0
 
 
 
-ICharacterSilentHill::ICharacterSilentHill() // FUNCTION: SHH 0x10cd2650
+ICharacterSilentHill::ICharacterSilentHill() // FUNCTION: SHH 0x10cd2650 // STUB: SHH360 0x82a3f478
 	: m_weaponTargetHeadFollow(0.0f, 0.0f, 0.0f),
 	  m_weaponTargetBodyFollow(0.0f, 0.0f, 0.0f),
 	  m_indirectTargetPos(0.0f, 0.0f, 0.0f),
@@ -117,7 +117,7 @@ ICharacterSilentHill::ICharacterSilentHill() // FUNCTION: SHH 0x10cd2650
 
 
 
-ICharacterSilentHill::~ICharacterSilentHill() // FUNCTION: SHH 0x10cd28a0
+ICharacterSilentHill::~ICharacterSilentHill() // FUNCTION: SHH 0x10cd28a0 // STUB: SHH360 0x82a3f5f0
 {
 	if (m_pSwarmAttachmentManager)
 	{
@@ -139,7 +139,7 @@ ICharacterSilentHill::~ICharacterSilentHill() // FUNCTION: SHH 0x10cd28a0
 
 
 
-bool ICharacterSilentHill::Init() // FUNCTION: SHH 0x10cd29b0
+bool ICharacterSilentHill::Init() // FUNCTION: SHH 0x10cd29b0 // STUB: SHH360 0x82a3c8c0
 {
 	if (!ICharacter::Init())
 		return false;
@@ -148,7 +148,7 @@ bool ICharacterSilentHill::Init() // FUNCTION: SHH 0x10cd29b0
 	ASSERTMSG(m_chestBoneIndex != -1, TString("Cannot find chest bone for %s. It's not called %s", pBaseInformation->m_ScriptName, m_pBoneInfo ? m_pBoneInfo->m_chestBoneName.ToCharPtr() : "(null)"));
 	m_headtrackmgr.GetTargetSelector().InsertBeforeLastCondition(&m_LookAtTracker);
 	return true; }
-void ICharacterSilentHill::InitPhysics() // FUNCTION: SHH 0x10cd2e20
+void ICharacterSilentHill::InitPhysics() // FUNCTION: SHH 0x10cd2e20 // FUNCTION: SHH360 0x82a3ca08
 {
 	ICharacter::InitPhysics();
 }
@@ -164,7 +164,7 @@ void ICharacterSilentHill::InitPhysics() // FUNCTION: SHH 0x10cd2e20
 
 
 
-TVector ICharacterSilentHill::GetAimAtPosition() // FUNCTION: SHH 0x10cd2e40
+TVector ICharacterSilentHill::GetAimAtPosition() // FUNCTION: SHH 0x10cd2e40 // STUB: SHH360 0x82a3dbd0
 {
 	if (m_indirectTargetPos.IsNonZero())
 	{
@@ -176,7 +176,7 @@ TVector ICharacterSilentHill::GetAimAtPosition() // FUNCTION: SHH 0x10cd2e40
 
 
 
-bool ICharacterSilentHill::CalcIndirectTargetPos(IObject* relative, short bone1, short bone2) // FUNCTION: SHH 0x10cd2f00
+bool ICharacterSilentHill::CalcIndirectTargetPos(IObject* relative, short bone1, short bone2) // FUNCTION: SHH 0x10cd2f00 // STUB: SHH360 0x82a3dc70
 {
 	TMatrix4 m1;
 	TMatrix4 m2;
@@ -199,7 +199,7 @@ bool ICharacterSilentHill::CalcIndirectTargetPos(IObject* relative, short bone1,
 
 
 
-void ICharacterSilentHill::InformEnteringSequence(const scripting::TSequence* pSequence, int tweenTicks, int skipTicks, int slot) // FUNCTION: SHH 0x10cd3060
+void ICharacterSilentHill::InformEnteringSequence(const scripting::TSequence* pSequence, int tweenTicks, int skipTicks, int slot) // FUNCTION: SHH 0x10cd3060 // FUNCTION: SHH360 0x82a3ca10
 {
 	ICharacter::InformEnteringSequence(pSequence, tweenTicks, skipTicks, slot);
 	m_lastTweenTicks = (short)tweenTicks;
@@ -208,7 +208,7 @@ void ICharacterSilentHill::InformEnteringSequence(const scripting::TSequence* pS
 
 
 
-void ICharacterSilentHill::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x10cd30b0
+void ICharacterSilentHill::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x10cd30b0 // STUB: SHH360 0x82a3e788
 {
 	ICharacter::Render_Debug(options);
 	if (IStandard->base.pIF->pDynamicParams->dhAimDebug)
@@ -282,7 +282,7 @@ void ICharacterSilentHill::Render_Debug(const TDebugDrawOptions& options) // FUN
 
 
 
-bool ICharacterSilentHill::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x10cd3370
+bool ICharacterSilentHill::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x10cd3370 // FUNCTION: SHH360 0x82a3ca40
 {
 	if (!ICharacter::GetDebugWatchInfo(dList, mode, worldOrigin))
 		return false;
@@ -293,7 +293,7 @@ bool ICharacterSilentHill::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned
 
 
 
-void ICharacterSilentHill::ApplyAnimationDelta(TVector& translation, float& rotationAngle, float t) // FUNCTION: SHH 0x10cd33a0
+void ICharacterSilentHill::ApplyAnimationDelta(TVector& translation, float& rotationAngle, float t) // FUNCTION: SHH 0x10cd33a0 // STUB: SHH360 0x82a3ca70
 {
 	if (IsCurrentState("player_ranged") || IsCurrentState("ranged") || IsCurrentState("player_runandgun") || IsCurrentState("harry_precision"))
 	{
@@ -312,7 +312,7 @@ void ICharacterSilentHill::ApplyAnimationDelta(TVector& translation, float& rota
 
 
 
-bool ICharacterSilentHill::CanPlayAmbientDialogue() // FUNCTION: SHH 0x10cd3480
+bool ICharacterSilentHill::CanPlayAmbientDialogue() // FUNCTION: SHH 0x10cd3480 // STUB: SHH360 0x82a3e9e8
 {
 	if (!ICharacter::CanPlayAmbientDialogue())
 		return false;
@@ -329,7 +329,7 @@ bool ICharacterSilentHill::CanPlayAmbientDialogue() // FUNCTION: SHH 0x10cd3480
 
 
 
-void ICharacterSilentHill::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10cd34f0
+void ICharacterSilentHill::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10cd34f0 // STUB: SHH360 0x82a3ef10
 {
 	const TVector& pos = Mtx_GetPosition();
 	if (pos.y < -6000.0)
@@ -407,7 +407,7 @@ void ICharacterSilentHill::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1
 
 
 
-void ICharacterSilentHill::CalcWeaponTargetHomeIn(TVector& output, float minSpeed, float maxSpeed, float maxSpeedAtDist) // FUNCTION: SHH 0x10cd36a0
+void ICharacterSilentHill::CalcWeaponTargetHomeIn(TVector& output, float minSpeed, float maxSpeed, float maxSpeedAtDist) // FUNCTION: SHH 0x10cd36a0 // STUB: SHH360 0x82a3dde0
 {
 	TVector diff = m_weaponTarget - output;
 	if (diff.LengthSquared() < minSpeed * minSpeed)
@@ -437,7 +437,7 @@ void ICharacterSilentHill::CalcWeaponTargetHomeIn(TVector& output, float minSpee
 
 
 
-void ICharacterSilentHill::UpdateAccuracy() // FUNCTION: SHH 0x10cd3840
+void ICharacterSilentHill::UpdateAccuracy() // FUNCTION: SHH 0x10cd3840 // STUB: SHH360 0x82a3ea68
 {
 	if (TGO::GetPlayer() == this)
 	{
@@ -451,7 +451,7 @@ void ICharacterSilentHill::UpdateAccuracy() // FUNCTION: SHH 0x10cd3840
 
 
 
-void ICharacterSilentHill::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10cd38c0
+void ICharacterSilentHill::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10cd38c0 // STUB: SHH360 0x82a3eb00
 {
 	ICharacter::SlayEd_QueryDrawInfo(dList);
 
@@ -469,7 +469,7 @@ void ICharacterSilentHill::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList
 
 
 
-void ICharacterSilentHill::Respawn(TEventParams_Die& params) // FUNCTION: SHH 0x10cd3960
+void ICharacterSilentHill::Respawn(TEventParams_Die& params) // FUNCTION: SHH 0x10cd3960 // FUNCTION: SHH360 0x82a3cb40
 {
 	ICharacter::Respawn(params);
 }
@@ -477,7 +477,7 @@ void ICharacterSilentHill::Respawn(TEventParams_Die& params) // FUNCTION: SHH 0x
 
 
 
-bool ICharacterSilentHill::DestroyDeadInstances() // FUNCTION: SHH 0x10cd3980
+bool ICharacterSilentHill::DestroyDeadInstances() // FUNCTION: SHH 0x10cd3980 // FUNCTION: SHH360 0x82a3cb48
 {
 	return TGO::MPServerOrClient();
 }
@@ -487,7 +487,7 @@ bool ICharacterSilentHill::DestroyDeadInstances() // FUNCTION: SHH 0x10cd3980
 
 
 
-void ICharacterSilentHill::Prop_Serialize() // FUNCTION: SHH 0x10cd3990
+void ICharacterSilentHill::Prop_Serialize() // FUNCTION: SHH 0x10cd3990 // STUB: SHH360 0x82a3f320
 {
 	ICharacter::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddBool("Script Start Weapon Armed", m_bScriptStartWeaponArmed, 0)->SetHelpText("If TRUE, the character will spawn with his primary weapon armed.");
@@ -500,14 +500,14 @@ void ICharacterSilentHill::Prop_Serialize() // FUNCTION: SHH 0x10cd3990
 
 
 
-TCharacterInventory* ICharacterSilentHill::SpawnInventory() // FUNCTION: SHH 0x10cd3a10
+TCharacterInventory* ICharacterSilentHill::SpawnInventory() // FUNCTION: SHH 0x10cd3a10 // FUNCTION: SHH360 0x82a3cb50
 {
 	return new TCharacterInventorySilentHill(this);
 }
 
 
 
-IPickup* ICharacterSilentHill::LoadInventoryItem(int EntityId, unsigned int state, bool bDrop, bool isWeapon) // FUNCTION: SHH 0x10cd3a90
+IPickup* ICharacterSilentHill::LoadInventoryItem(int EntityId, unsigned int state, bool bDrop, bool isWeapon) // FUNCTION: SHH 0x10cd3a90 // STUB: SHH360 0x82a3cbb8
 {
 	IPickup* pItem = 0;
 	if (!isWeapon)
@@ -558,7 +558,7 @@ IPickup* ICharacterSilentHill::LoadInventoryItem(int EntityId, unsigned int stat
 
 
 
-bool ICharacterSilentHill::LinkWeaponUpgrade(int sourceID, int upgradeID) // FUNCTION: SHH 0x10cd3cc0
+bool ICharacterSilentHill::LinkWeaponUpgrade(int sourceID, int upgradeID) // FUNCTION: SHH 0x10cd3cc0 // STUB: SHH360 0x82a3cde8
 {
 	return Inventory()->AddUpgrade(sourceID, upgradeID);
 }
@@ -566,7 +566,7 @@ bool ICharacterSilentHill::LinkWeaponUpgrade(int sourceID, int upgradeID) // FUN
 
 
 
-bool ICharacterSilentHill::Reaction_Call(const TEventParams_Bump* params, TAttackCollision& data, scripting::TSequence** ppSequence) // FUNCTION: SHH 0x10cd3cf0
+bool ICharacterSilentHill::Reaction_Call(const TEventParams_Bump* params, TAttackCollision& data, scripting::TSequence** ppSequence) // FUNCTION: SHH 0x10cd3cf0 // FUNCTION: SHH360 0x82a3ce38
 {
 
 	bool bResult = ICharacter::Reaction_Call(params, data, ppSequence);
@@ -592,7 +592,7 @@ bool ICharacterSilentHill::Reaction_Call(const TEventParams_Bump* params, TAttac
 }
 
 
-unsigned int ICharacterSilentHill::Reaction_QueryHitLocation(ICharacter* attacker, const TVector& defenderLocalHitPos, const TVector& defenderLocalHitVelocity, const TRegisterCapsule* pCapsule) // FUNCTION: SHH 0x10cd3d40
+unsigned int ICharacterSilentHill::Reaction_QueryHitLocation(ICharacter* attacker, const TVector& defenderLocalHitPos, const TVector& defenderLocalHitVelocity, const TRegisterCapsule* pCapsule) // FUNCTION: SHH 0x10cd3d40 // STUB: SHH360 0x82a3ec20
 {
 	TVector normDefenderLocalHitPos(defenderLocalHitPos);
 	normDefenderLocalHitPos.Normalize();
@@ -651,7 +651,7 @@ unsigned int ICharacterSilentHill::Reaction_QueryHitLocation(ICharacter* attacke
 
 
 
-int ICharacterSilentHill::DetermineHitOrientation(const TVector& n) // FUNCTION: SHH 0x10cd3fb0
+int ICharacterSilentHill::DetermineHitOrientation(const TVector& n) // FUNCTION: SHH 0x10cd3fb0 // STUB: SHH360 0x82a3ce88
 {
 	unsigned int side = 0;
 	if (n.z < -m_hitAngleFront) side |= 0x100;
@@ -665,7 +665,7 @@ int ICharacterSilentHill::DetermineHitOrientation(const TVector& n) // FUNCTION:
 	return side;
 }
 
-void ICharacterSilentHill::Health_Change(float delta, bool overrideGodMode, IObject* pAttacker) // FUNCTION: SHH 0x10cd4080
+void ICharacterSilentHill::Health_Change(float delta, bool overrideGodMode, IObject* pAttacker) // FUNCTION: SHH 0x10cd4080 // FUNCTION: SHH360 0x82a3cee8
 {
 	if (pAttacker == this)
 		return;
@@ -673,7 +673,7 @@ void ICharacterSilentHill::Health_Change(float delta, bool overrideGodMode, IObj
 }
 
 
-void ICharacterSilentHill::Health_InitialSetup(float health, float Max) // FUNCTION: SHH 0x10cd40b0
+void ICharacterSilentHill::Health_InitialSetup(float health, float Max) // FUNCTION: SHH 0x10cd40b0 // STUB: SHH360 0x82a3df40
 {
 	if (TGO::GetPlayer() != this)
 	{
@@ -700,7 +700,7 @@ void ICharacterSilentHill::Health_InitialSetup(float health, float Max) // FUNCT
 
 
 
-void ICharacterSilentHill::Event_CineStart(IStreamedCinematicManager* cine) // FUNCTION: SHH 0x10cd4250
+void ICharacterSilentHill::Event_CineStart(IStreamedCinematicManager* cine) // FUNCTION: SHH 0x10cd4250 // STUB: SHH360 0x82a3cef8
 {
 	ICharacter::Event_CineStart(cine);
 	if (Inventory() && Inventory()->HeldItem())
@@ -711,7 +711,7 @@ void ICharacterSilentHill::Event_CineStart(IStreamedCinematicManager* cine) // F
 
 
 
-void ICharacterSilentHill::Event_CineEnd() // FUNCTION: SHH 0x10cd42e0
+void ICharacterSilentHill::Event_CineEnd() // FUNCTION: SHH 0x10cd42e0 // STUB: SHH360 0x82a3cfa0
 {
 	ICharacter::Event_CineEnd();
 
@@ -722,7 +722,7 @@ void ICharacterSilentHill::Event_CineEnd() // FUNCTION: SHH 0x10cd42e0
 }
 
 
-void ICharacterSilentHill::Event_IMSBegin(IInteractiveMesh* pInteractiveMesh) // FUNCTION: SHH 0x10cd4390
+void ICharacterSilentHill::Event_IMSBegin(IInteractiveMesh* pInteractiveMesh) // FUNCTION: SHH 0x10cd4390 // FUNCTION: SHH360 0x82a3d068
 {
 	ICharacter::Event_IMSBegin(pInteractiveMesh);
 }
@@ -731,7 +731,7 @@ void ICharacterSilentHill::Event_IMSBegin(IInteractiveMesh* pInteractiveMesh) //
 
 
 
-void ICharacterSilentHill::Event_IMSEnd() // FUNCTION: SHH 0x10cd43b0
+void ICharacterSilentHill::Event_IMSEnd() // FUNCTION: SHH 0x10cd43b0 // FUNCTION: SHH360 0x82a3d070
 {
 	ICharacter::Event_IMSEnd();
 }
@@ -739,14 +739,14 @@ void ICharacterSilentHill::Event_IMSEnd() // FUNCTION: SHH 0x10cd43b0
 
 
 
-void ICharacterSilentHill::Event_KilledEnemy(ICharacter* pEnemy) // FUNCTION: SHH 0x10cd43d0
+void ICharacterSilentHill::Event_KilledEnemy(ICharacter* pEnemy) // FUNCTION: SHH 0x10cd43d0 // FUNCTION: SHH360 0x82a3d078
 {
 	ICharacter::Event_KilledEnemy(this);
 	ExecuteScript(TIDStringLiteral("KilledEnemy"), 0.0f, 0);
 }
 
 
-void ICharacterSilentHill::Event_InitiateDeath(TEventParams_InitiateDeath& params) // FUNCTION: SHH 0x10cd4450
+void ICharacterSilentHill::Event_InitiateDeath(TEventParams_InitiateDeath& params) // FUNCTION: SHH 0x10cd4450 // FUNCTION: SHH360 0x82a3ee40
 {
 	ICharacter::Event_InitiateDeath(params);
 	ICharacterSilentHill* pKiller = rtti_cast<ICharacterSilentHill>(TGO::GetObject(DLG.m_lastHitBy, false));
@@ -762,7 +762,7 @@ void ICharacterSilentHill::Event_InitiateDeath(TEventParams_InitiateDeath& param
 
 
 
-void ICharacterSilentHill::Script_Setup() // FUNCTION: SHH 0x10cd4510
+void ICharacterSilentHill::Script_Setup() // FUNCTION: SHH 0x10cd4510 // FUNCTION: SHH360 0x82a3d0e8
 {
 }
 
@@ -779,7 +779,7 @@ void ICharacterSilentHill::Script_Setup() // FUNCTION: SHH 0x10cd4510
 
 
 
-TSwarmAttachmentManager* ICharacterSilentHill::GetSwarmAttachmentManager() // FUNCTION: SHH 0x10cd4520
+TSwarmAttachmentManager* ICharacterSilentHill::GetSwarmAttachmentManager() // FUNCTION: SHH 0x10cd4520 // STUB: SHH360 0x82a3d0f0
 {
 	return m_pSwarmAttachmentManager;
 }
@@ -802,7 +802,7 @@ TSwarmAttachmentManager* ICharacterSilentHill::GetSwarmAttachmentManager() // FU
 
 
 
-bool ICharacterSilentHill::Movement_DropForCeilingCharacters(TVector& Movement) // FUNCTION: SHH 0x10cd4540
+bool ICharacterSilentHill::Movement_DropForCeilingCharacters(TVector& Movement) // FUNCTION: SHH 0x10cd4540 // STUB: SHH360 0x82a3e050
 {
 	Movement.Set(0.0f, 0.0f, 0.0f);
 	const TMatrix4& CharacterMatrix = Mtx_GetWorld();
@@ -995,14 +995,14 @@ bool ICharacterSilentHill::Movement_DropForCeilingCharacters(TVector& Movement) 
 
 
 
-void ICharacterSilentHill::EnableFootIK(bool bEnable) // FUNCTION: SHH 0x10cd4c30
+void ICharacterSilentHill::EnableFootIK(bool bEnable) // FUNCTION: SHH 0x10cd4c30 // STUB: SHH360 0x82a3d0f8
 {
 	if (m_pFootIK)
 		m_pFootIK->m_footIKData.m_footPlacementOn = bEnable;
 }
 
 
-void ICharacterSilentHill::Teleport(const TMatrix4& matrix, bool affectRotation, bool affectCamera, bool bClearSequence, bool onGround, bool removeController, bool bNotifyAI) // FUNCTION: SHH 0x10cd4c60
+void ICharacterSilentHill::Teleport(const TMatrix4& matrix, bool affectRotation, bool affectCamera, bool bClearSequence, bool onGround, bool removeController, bool bNotifyAI) // FUNCTION: SHH 0x10cd4c60 // STUB: SHH360 0x82a3d110
 {
 	ICharacter::Teleport(matrix, affectRotation, affectCamera, bClearSequence, onGround, removeController, bNotifyAI);
 	if (m_pFootIK)
@@ -1028,7 +1028,7 @@ void ICharacterSilentHill::Teleport(const TMatrix4& matrix, bool affectRotation,
 
 
 
-THeldItemIK::THeldItemIK(void* skelInst, ICharacterSilentHill* pCharacter) // FUNCTION: SHH 0x10cd4cc0
+THeldItemIK::THeldItemIK(void* skelInst, ICharacterSilentHill* pCharacter) // FUNCTION: SHH 0x10cd4cc0 // FUNCTION: SHH360 0x82a3e458
 	: HavokAnimationAPI::THavokIKTwoJoint(skelInst), m_pCharacter(pCharacter), m_LeftArmEnabled(false), m_RightArmEnabled(false), m_idLeftArmIK(-1), m_idRightArmIK(-1)
 {
 	Init();
@@ -1037,7 +1037,7 @@ THeldItemIK::THeldItemIK(void* skelInst, ICharacterSilentHill* pCharacter) // FU
 
 
 
-void THeldItemIK::Init() // FUNCTION: SHH 0x10cd4d50
+void THeldItemIK::Init() // FUNCTION: SHH 0x10cd4d50 // FUNCTION: SHH360 0x82a3d160
 {
 	const TCharacterBoneInfoSilentHill* pBoneInfo = (const TCharacterBoneInfoSilentHill*)m_pCharacter->GetBoneInfo();
 	if (!pBoneInfo)
@@ -1116,7 +1116,7 @@ void THeldItemIK::Init() // FUNCTION: SHH 0x10cd4d50
 
 
 
-void THeldItemIK::Update(float Elapsed) // FUNCTION: SHH 0x10cd5090
+void THeldItemIK::Update(float Elapsed) // FUNCTION: SHH 0x10cd5090 // STUB: SHH360 0x82a3d370
 {
 	if (!m_LeftArmEnabled && !m_RightArmEnabled)
 		return;
@@ -1181,7 +1181,7 @@ void THeldItemIK::Update(float Elapsed) // FUNCTION: SHH 0x10cd5090
 
 
 
-TFootIK::TFootIK(void* skelInst, ICharacterSilentHill* pCharacter) // FUNCTION: SHH 0x10cd5260
+TFootIK::TFootIK(void* skelInst, ICharacterSilentHill* pCharacter) // FUNCTION: SHH 0x10cd5260 // STUB: SHH360 0x82a3e520
 	: HavokAnimationAPI::THavokIKFoot(skelInst), m_pCharacter(pCharacter)
 {
 	Init();
@@ -1190,7 +1190,7 @@ TFootIK::TFootIK(void* skelInst, ICharacterSilentHill* pCharacter) // FUNCTION: 
 
 
 
-void TFootIK::Init() // FUNCTION: SHH 0x10cd52d0
+void TFootIK::Init() // FUNCTION: SHH 0x10cd52d0 // STUB: SHH360 0x82a3d498
 {
 	TIDString charname(m_pCharacter->pBaseInformation->m_ScriptName);
 	ICharacterVariationManager* pMgr = (ICharacterVariationManager*)ICharacterVariationManager::GetSingleton();
@@ -1243,7 +1243,7 @@ void TFootIK::Init() // FUNCTION: SHH 0x10cd52d0
 
 
 
-void ICharacterSilentHill::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEvent, unsigned int flags) // FUNCTION: SHH 0x10cd5a00
+void ICharacterSilentHill::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEvent, unsigned int flags) // FUNCTION: SHH 0x10cd5a00 // STUB: SHH360 0x82a3d928
 {
 	if (eEvent == MAPEVENT_Unload)
 	{
@@ -1276,30 +1276,30 @@ void ICharacterSilentHill::InitInLevel() // FUNCTION: SHH 0x10cd2bf0
 }
 
 // Header-owned and compiler-generated in this object:
-// FUNCTION: SHH 0x10cd6870 ??_GTCharacterBoneInfoSilentHill@@UAEPAXI@Z
-// FUNCTION: SHH 0x10cd68b0 ??1TAISilentHill@@QAE@XZ
+// FUNCTION: SHH 0x10cd6870 ??_GTCharacterBoneInfoSilentHill@@UAEPAXI@Z // FUNCTION: SHH360 0x82a3db78
+// FUNCTION: SHH 0x10cd68b0 ??1TAISilentHill@@QAE@XZ // STUB: SHH360 0x82a3f420
 
-// FUNCTION: SHH 0x10cd69f0 ??1TAIBrainSHV@@UAE@XZ
-// FUNCTION: SHH 0x10cd6a10 ??1TAIAttributesSHV@@UAE@XZ
-// FUNCTION: SHH 0x10cd6a30 ?GetTypeInfo@ICharacterSilentHill@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10cd6a60 ?GetParentTypeInfo@ICharacterSilentHill@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10cd6a90 ?GetTypeName@ICharacterSilentHill@@UAEPBDXZ
-// FUNCTION: SHH 0x10cd6ab0 ?IsEditorType@ICharacterSilentHill@@UBE_NXZ
-// FUNCTION: SHH 0x10cd6ac0 ??_GICharacterSilentHill@@UAEPAXI@Z
-// FUNCTION: SHH 0x10cd6b00 ??1TLookAtTargetTracker@@UAE@XZ
+// FUNCTION: SHH 0x10cd69f0 ??1TAIBrainSHV@@UAE@XZ // FUNCTION: SHH360 0x82a3c6c8
+// FUNCTION: SHH 0x10cd6a10 ??1TAIAttributesSHV@@UAE@XZ // FUNCTION: SHH360 0x82a3c6d0
+// FUNCTION: SHH 0x10cd6a30 ?GetTypeInfo@ICharacterSilentHill@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82a3f580
+// FUNCTION: SHH 0x10cd6a60 ?GetParentTypeInfo@ICharacterSilentHill@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82a3f5b8
+// FUNCTION: SHH 0x10cd6a90 ?GetTypeName@ICharacterSilentHill@@UAEPBDXZ // FUNCTION: SHH360 0x82a3f568
+// FUNCTION: SHH 0x10cd6ab0 ?IsEditorType@ICharacterSilentHill@@UBE_NXZ // FUNCTION: SHH360 0x82a3f578
+// FUNCTION: SHH 0x10cd6ac0 ??_GICharacterSilentHill@@UAEPAXI@Z // FUNCTION: SHH360 0x82a3f7a0
+// FUNCTION: SHH 0x10cd6b00 ??1TLookAtTargetTracker@@UAE@XZ // FUNCTION: SHH360 0x82a3f238
 // FUNCTION: SHH 0x10cd6b70 ??1TTargetConditionBase@@UAE@XZ
-// FUNCTION: SHH 0x10cd6b90 ??1TObjectTrackingInfo@@QAE@XZ
-// FUNCTION: SHH 0x10cd6ba0 ??_ETHeldItemIK@@UAEPAXI@Z
-// FUNCTION: SHH 0x10cd6be0 ??_ETFootIK@@UAEPAXI@Z
-// FUNCTION: SHH 0x10cd6c20 ??1?$TArray@UTObjectTrackingInfo@@@@UAE@XZ
-// FUNCTION: SHH 0x10cd6d50 ?OnHeapSwitch@?$TArray@UTObjectTrackingInfo@@@@UAEXXZ
-// FUNCTION: SHH 0x10cd6d90 ?OnHeapReset@?$TArray@UTObjectTrackingInfo@@@@UAEXXZ
-// FUNCTION: SHH 0x10cd6e90 ??1?$IInstancePtr@UIDialogueTree@@@@QAE@XZ
+// FUNCTION: SHH 0x10cd6b90 ??1TObjectTrackingInfo@@QAE@XZ // FUNCTION: SHH360 0x82a3dbc8
+// FUNCTION: SHH 0x10cd6ba0 ??_ETHeldItemIK@@UAEPAXI@Z // FUNCTION: SHH360 0x82a3e4d0
+// FUNCTION: SHH 0x10cd6be0 ??_ETFootIK@@UAEPAXI@Z // FUNCTION: SHH360 0x82a3e580
+// FUNCTION: SHH 0x10cd6c20 ??1?$TArray@UTObjectTrackingInfo@@@@UAE@XZ // FUNCTION: SHH360 0x82a3f010
+// FUNCTION: SHH 0x10cd6d50 ?OnHeapSwitch@?$TArray@UTObjectTrackingInfo@@@@UAEXXZ // FUNCTION: SHH360 0x82a3f088
+// FUNCTION: SHH 0x10cd6d90 ?OnHeapReset@?$TArray@UTObjectTrackingInfo@@@@UAEXXZ // FUNCTION: SHH360 0x82a3f0a8
+// FUNCTION: SHH 0x10cd6e90 ??1?$IInstancePtr@UIDialogueTree@@@@QAE@XZ // FUNCTION: SHH360 0x82a3db20
 template IInstancePtr<IDialogueTree>::~IInstancePtr();
-// FUNCTION: SHH 0x10cd6ea0 ??$Prop_AddInstPtr@UIDialogueTree@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIDialogueTree@@@@G@Z
-// FUNCTION: SHH 0x10cd6f60 ??$rtti_cast@UICharacterSilentHill@@@@YAPAUICharacterSilentHill@@PAUTRTTI@@@Z
-// FUNCTION: SHH 0x10cd6fd0 ??_E?$TArray@UTObjectTrackingInfo@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10cd7010 ?CreateInstance@?$TScriptDefTemplate@UICharacterSilentHill@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10cd7190 ?GetTypeInfo@?$TScriptDefTemplate@UICharacterSilentHill@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10cd71c0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharacterSilentHill@@@@MAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10cd7360 ??_G?$TScriptDefTemplate@UICharacterSilentHill@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10cd6ea0 ??$Prop_AddInstPtr@UIDialogueTree@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIDialogueTree@@@@G@Z // FUNCTION: SHH360 0x82a3f278
+// FUNCTION: SHH 0x10cd6f60 ??$rtti_cast@UICharacterSilentHill@@@@YAPAUICharacterSilentHill@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82a3e6b8
+// FUNCTION: SHH 0x10cd6fd0 ??_E?$TArray@UTObjectTrackingInfo@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82a3f110
+// FUNCTION: SHH 0x10cd7010 ?CreateInstance@?$TScriptDefTemplate@UICharacterSilentHill@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82a3d9e8
+// FUNCTION: SHH 0x10cd7190 ?GetTypeInfo@?$TScriptDefTemplate@UICharacterSilentHill@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82a3e5d0
+// FUNCTION: SHH 0x10cd71c0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharacterSilentHill@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82a3f6a8
+// FUNCTION: SHH 0x10cd7360 ??_G?$TScriptDefTemplate@UICharacterSilentHill@@@@UAEPAXI@Z // STUB: SHH360 0x82a3dac0

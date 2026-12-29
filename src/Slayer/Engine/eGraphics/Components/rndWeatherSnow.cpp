@@ -81,7 +81,7 @@ TVectorP TSnowParticle::s_lastGridPos;
 
 
 
-void TSnowParticleSystem::Reset() // FUNCTION: SHH 0x11187dd0
+void TSnowParticleSystem::Reset() // FUNCTION: SHH 0x11187dd0 // FUNCTION: SHH360 0x829a49d8
 {
 	if (m_pMaterials)
 		m_pMaterials->Reset();
@@ -95,7 +95,7 @@ void TSnowParticleSystem::Reset() // FUNCTION: SHH 0x11187dd0
 	}
 	pParticle->m_vNext = 0;
 }
-void TSnowParticleSystem::CreateFilterKernel(float* kernel, const int kernelSize, const float sigma) // FUNCTION: SHH 0x11187e70
+void TSnowParticleSystem::CreateFilterKernel(float* kernel, const int kernelSize, const float sigma) // FUNCTION: SHH 0x11187e70 // STUB: SHH360 0x829a4a38
 {
 	const double alphaSqrdx2 = sigma * sigma * 2.0;
 	const double const1 = 1.0 / (alphaSqrdx2 * 3.1415927f);
@@ -125,7 +125,7 @@ void TSnowParticleSystem::CreateFilterKernel(float* kernel, const int kernelSize
 		}
 	}
 }
-TSnowParticleSystem::TSnowParticleSystem(const unsigned short availableParticles) // FUNCTION: SHH 0x11188010
+TSnowParticleSystem::TSnowParticleSystem(const unsigned short availableParticles) // FUNCTION: SHH 0x11188010 // STUB: SHH360 0x829a5ee8
 {
 	enum { GRID_SIZE = 43, PERLIN_SIZE = 64, PERLIN_OCTAVES = 5 };
 	m_numParticlesAllocated = availableParticles;
@@ -287,7 +287,7 @@ TSnowParticleSystem::TSnowParticleSystem(const unsigned short availableParticles
 
 
 
-void TSnowParticleSystem::Update(const float elapsedTime) // FUNCTION: SHH 0x11188850
+void TSnowParticleSystem::Update(const float elapsedTime) // FUNCTION: SHH 0x11188850 // STUB: SHH360 0x829a4d18
 {
 	signed char (&motionTable)[64][64][2] = s_perlinTable;
 	float subWindSpeed = elapsedTime * 0.15625;
@@ -383,7 +383,7 @@ void TSnowParticleSystem::Update(const float elapsedTime) // FUNCTION: SHH 0x111
 }
 
 
-void TSnowParticle::RenderParticles(TSimpleParticleMaterial* pMaterial, TRndCamera* camera) // FUNCTION: SHH 0x11188b80
+void TSnowParticle::RenderParticles(TSimpleParticleMaterial* pMaterial, TRndCamera* camera) // FUNCTION: SHH 0x11188b80 // STUB: SHH360 0x829a5750
 {
 	if (!camera)
 		return;
@@ -535,7 +535,7 @@ void TSnowParticle::RenderParticles(TSimpleParticleMaterial* pMaterial, TRndCame
 
 
 
-TRndWeatherSnow::TRndWeatherSnow() // FUNCTION: SHH 0x11189470
+TRndWeatherSnow::TRndWeatherSnow() // FUNCTION: SHH 0x11189470 // FUNCTION: SHH360 0x829a5130
 {
 	m_enable = false;
 	m_texHandle.m_pResBase = TResource<TRndTexture>().GetResourceBase();
@@ -556,13 +556,13 @@ TRndWeatherSnow::TRndWeatherSnow() // FUNCTION: SHH 0x11189470
 }
 
 
-TRndWeatherSnow::~TRndWeatherSnow() // FUNCTION: SHH 0x111895c0
+TRndWeatherSnow::~TRndWeatherSnow() // FUNCTION: SHH 0x111895c0 // FUNCTION: SHH360 0x829a5d48
 {
 	Release();
 }
 
 
-void TRndWeatherSnow::OnMapUnload() // FUNCTION: SHH 0x11189620
+void TRndWeatherSnow::OnMapUnload() // FUNCTION: SHH 0x11189620 // STUB: SHH360 0x829a4be0
 {
 	if (m_pParticleMaterial->m_pRenderable)
 	{
@@ -575,7 +575,7 @@ void TRndWeatherSnow::OnMapUnload() // FUNCTION: SHH 0x11189620
 }
 
 
-void TRndWeatherSnow::OnMapLoad() // FUNCTION: SHH 0x11189680
+void TRndWeatherSnow::OnMapLoad() // FUNCTION: SHH 0x11189680 // STUB: SHH360 0x829a5d88
 {
 	TRndImmGeometry* pGeometry = TRndImmGeometry::Create(4, 1000, 2, 3, static_cast<eRndCoordSystem>(0));
 	pGeometry->VisualHintPersist_WeatherData(TVector(0.0f, 0.0f, 0.0f), TVector2(0.0f, 0.0f));
@@ -599,7 +599,7 @@ void TRndWeatherSnow::OnMapLoad() // FUNCTION: SHH 0x11189680
 }
 
 
-void TRndWeatherSnow::Release() // FUNCTION: SHH 0x11189870
+void TRndWeatherSnow::Release() // FUNCTION: SHH 0x11189870 // FUNCTION: SHH360 0x829a5208
 {
 	m_enable = false;
 	m_pMaterial.m_pResBase = 0;
@@ -615,7 +615,7 @@ void TRndWeatherSnow::Release() // FUNCTION: SHH 0x11189870
 }
 
 
-bool TRndWeatherSnow::Init() // FUNCTION: SHH 0x11189930
+bool TRndWeatherSnow::Init() // FUNCTION: SHH 0x11189930 // STUB: SHH360 0x829a65c8
 {
 	enum { MAX_SNOW_PARTICLES = 1000 };
 
@@ -650,20 +650,20 @@ bool TRndWeatherSnow::Init() // FUNCTION: SHH 0x11189930
 
 
 
-bool TRndWeatherSnow::Render() // FUNCTION: SHH 0x11189a00
+bool TRndWeatherSnow::Render() // FUNCTION: SHH 0x11189a00 // FUNCTION: SHH360 0x829a52c0
 {
 	if (!m_texHandle.IsPtrValid() || !m_enable || !m_pParticleMaterial)
 		return false;
 	return true;
 }
 
-void TRndWeatherSnow::TurnOff() // FUNCTION: SHH 0x11189a60
+void TRndWeatherSnow::TurnOff() // FUNCTION: SHH 0x11189a60 // FUNCTION: SHH360 0x829a4c48
 {
 }
 
 
 
-inline float TRndWeatherSnow::GetSnowSize() const // FUNCTION: SHH 0x1118a8f0
+inline float TRndWeatherSnow::GetSnowSize() const // FUNCTION: SHH 0x1118a8f0 // STUB: SHH360 0x829a4c50
 {
 	return TRndWeatherManager::RandInRange(int((m_snowSizeMin) * 32.0), int((m_snowSizeMax) * 32.0));
 }
@@ -694,7 +694,7 @@ inline float TRndWeatherSnow::GetSnowDensity() const
 
 
 
-bool TRndWeatherSnow::Tick(const TMatrix4& cameraMatrix, float elapsedTime) // FUNCTION: SHH 0x11189a70
+bool TRndWeatherSnow::Tick(const TMatrix4& cameraMatrix, float elapsedTime) // FUNCTION: SHH 0x11189a70 // STUB: SHH360 0x829a5310
 {
 	if (!m_texHandle.IsPtrValid() || !m_enable || !m_pParticleMaterial)
 		return false;
@@ -820,7 +820,7 @@ bool TRndWeatherSnow::Tick(const TMatrix4& cameraMatrix, float elapsedTime) // F
 
 }
 
-void TRndWeatherSnow::SetSnowTexture(TResource<TRndTexture>& texture) // FUNCTION: SHH 0x11189eb0
+void TRndWeatherSnow::SetSnowTexture(TResource<TRndTexture>& texture) // FUNCTION: SHH 0x11189eb0 // STUB: SHH360 0x829a55b0
 {
 	m_texHandle = texture;
 	if (m_pMaterial.IsPtrValid())
@@ -840,4 +840,4 @@ void TRndWeatherSnow::SetSnowTexture(TResource<TRndTexture>& texture) // FUNCTIO
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1118a8a0 ??_ETSnowParticleSystem@@UAEPAXI@Z
+// FUNCTION: SHH 0x1118a8a0 ??_ETSnowParticleSystem@@UAEPAXI@Z // FUNCTION: SHH360 0x829a6568

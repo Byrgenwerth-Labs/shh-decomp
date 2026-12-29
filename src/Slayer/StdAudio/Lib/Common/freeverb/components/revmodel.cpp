@@ -11,7 +11,7 @@ using namespace StdAudio;
 
 
 
-StdAudio::revmodel::revmodel() // FUNCTION: SHH 0x10c75c70
+StdAudio::revmodel::revmodel() // FUNCTION: SHH 0x10c75c70 // FUNCTION: SHH360 0x82be9a48
 {
 
 
@@ -59,7 +59,7 @@ StdAudio::revmodel::revmodel() // FUNCTION: SHH 0x10c75c70
 	mute();
 }
 
-void StdAudio::revmodel::mute() // FUNCTION: SHH 0x10c76120
+void StdAudio::revmodel::mute() // FUNCTION: SHH 0x10c76120 // FUNCTION: SHH360 0x82be99c8
 {
 	if (getmode() >= freezemode)
 		return;
@@ -77,7 +77,7 @@ void StdAudio::revmodel::mute() // FUNCTION: SHH 0x10c76120
 	}
 }
 
-void StdAudio::revmodel::processreplace(float* inputL, float* inputR, float* outputL, float* outputR, long numsamples, int skip) // FUNCTION: SHH 0x10c761d0
+void StdAudio::revmodel::processreplace(float* inputL, float* inputR, float* outputL, float* outputR, long numsamples, int skip) // FUNCTION: SHH 0x10c761d0 // FUNCTION: SHH360 0x82be7d40
 {
 
 
@@ -113,7 +113,7 @@ void StdAudio::revmodel::processreplace(float* inputL, float* inputR, float* out
 
 
 
-void StdAudio::revmodel::processmix(float* inputL, float* inputR, float* outputL, float* outputR, long numsamples, int skip) // FUNCTION: SHH 0x10c763b0
+void StdAudio::revmodel::processmix(float* inputL, float* inputR, float* outputL, float* outputR, long numsamples, int skip) // FUNCTION: SHH 0x10c763b0 // FUNCTION: SHH360 0x82be87d0
 {
 
 
@@ -149,7 +149,7 @@ void StdAudio::revmodel::processmix(float* inputL, float* inputR, float* outputL
 
 
 
-void StdAudio::revmodel::processmixmono(float* inputL, float* outputL, long numsamples, int skip) // FUNCTION: SHH 0x10c765a0
+void StdAudio::revmodel::processmixmono(float* inputL, float* outputL, long numsamples, int skip) // FUNCTION: SHH 0x10c765a0 // FUNCTION: SHH360 0x82be9270
 {
 
 
@@ -180,7 +180,7 @@ void StdAudio::revmodel::processmixmono(float* inputL, float* outputL, long nums
 
 }
 
-void StdAudio::revmodel::update() // FUNCTION: SHH 0x10c766c0
+void StdAudio::revmodel::update() // FUNCTION: SHH 0x10c766c0 // FUNCTION: SHH360 0x82be97c8
 {
 
 
@@ -220,72 +220,72 @@ void StdAudio::revmodel::update() // FUNCTION: SHH 0x10c766c0
 
 
 
-void StdAudio::revmodel::setroomsize(float value) // FUNCTION: SHH 0x10c76850
+void StdAudio::revmodel::setroomsize(float value) // FUNCTION: SHH 0x10c76850 // FUNCTION: SHH360 0x82be98b0
 {
 	roomsize = value * scaleroom + offsetroom;
 	update();
 }
 
 
-float StdAudio::revmodel::getroomsize() // FUNCTION: SHH 0x10c76890
+float StdAudio::revmodel::getroomsize() // FUNCTION: SHH 0x10c76890 // FUNCTION: SHH360 0x82be98d0
 {
 	return (roomsize - offsetroom) / scaleroom;
 }
 
-void StdAudio::revmodel::setdamp(float value) // FUNCTION: SHH 0x10c768c0
+void StdAudio::revmodel::setdamp(float value) // FUNCTION: SHH 0x10c768c0 // FUNCTION: SHH360 0x82be98f0
 {
 	damp = value * scaledamp;
 	update();
 }
 
 
-float StdAudio::revmodel::getdamp() // FUNCTION: SHH 0x10c76900
+float StdAudio::revmodel::getdamp() // FUNCTION: SHH 0x10c76900 // FUNCTION: SHH360 0x82be9908
 {
 	return damp / scaledamp;
 }
 
-void StdAudio::revmodel::setwet(float value) // FUNCTION: SHH 0x10c76920
+void StdAudio::revmodel::setwet(float value) // FUNCTION: SHH 0x10c76920 // FUNCTION: SHH360 0x82be9920
 {
 	wet = value * scalewet;
 	update();
 }
 
 
-float StdAudio::revmodel::getwet() // FUNCTION: SHH 0x10c76960
+float StdAudio::revmodel::getwet() // FUNCTION: SHH 0x10c76960 // FUNCTION: SHH360 0x82be9938
 {
 	return wet / scalewet;
 }
 
-void StdAudio::revmodel::setdry(float value) // FUNCTION: SHH 0x10c76980
+void StdAudio::revmodel::setdry(float value) // FUNCTION: SHH 0x10c76980 // FUNCTION: SHH360 0x82be9950
 {
 	dry = value * scaledry;
 }
 
-float StdAudio::revmodel::getdry() // FUNCTION: SHH 0x10c769b0
+float StdAudio::revmodel::getdry() // FUNCTION: SHH 0x10c769b0 // FUNCTION: SHH360 0x82be9968
 {
 	return dry / scaledry;
 }
 
-void StdAudio::revmodel::setwidth(float value) // FUNCTION: SHH 0x10c769d0
+void StdAudio::revmodel::setwidth(float value) // FUNCTION: SHH 0x10c769d0 // FUNCTION: SHH360 0x82be9980
 {
 	width = value;
 	update();
 }
 
 
-float StdAudio::revmodel::getwidth() // FUNCTION: SHH 0x10c76a00
+float StdAudio::revmodel::getwidth() // FUNCTION: SHH 0x10c76a00 // FUNCTION: SHH360 0x82be9988
 {
 	return width;
 }
 
-void StdAudio::revmodel::setmode(float value) // FUNCTION: SHH 0x10c76a20
+void StdAudio::revmodel::setmode(float value) // FUNCTION: SHH 0x10c76a20 // FUNCTION: SHH360 0x82be9990
 {
 	mode = value;
 	update();
 }
 
 
-float StdAudio::revmodel::getmode() // FUNCTION: SHH 0x10c76a50
+float StdAudio::revmodel::getmode() // FUNCTION: SHH 0x10c76a50 // FUNCTION: SHH360 0x82be9998
 {
 	if (mode >= freezemode)
 		return 1.0f;

@@ -36,12 +36,12 @@ struct TNetworkManager;
 struct TGCoreInterface
 {
 	static TGCoreInterface* GetGCoreInterface() { return sm_pGCoreInterface; } // tgcoreinterface.h:110
-	virtual void BindPlayerToInputStream(int stream) {} // FUNCTION: SHH 0x10dedd20
+	virtual void BindPlayerToInputStream(int stream) {} // FUNCTION: SHH 0x10dedd20 // FUNCTION: SHH360 0x82b029a0
 	static void SetGCoreInterface(TGCoreInterface* pGCoreInterface); // tgcoreinterface.cpp:53
 	static bool CoreInterfaceCreate(TIF_Standard* pIStandard); // gameentry.cpp:26
 	static bool CoreInterfaceDestroy(); // gameentry.cpp:40
 	virtual void GlobalPreCache(); // tgcoreinterface.cpp:59
-	virtual void SortSingletonsForInit(TArray<IObject *>& dObject) {} // FUNCTION: SHH 0x10dedd30
+	virtual void SortSingletonsForInit(TArray<IObject *>& dObject) {} // FUNCTION: SHH 0x10dedd30 // FUNCTION: SHH360 0x82b029a8
 	virtual void Init(); // tgcoreinterface.cpp:65
 	virtual void InitPropertyFiles(); // tgcoreinterface.cpp:115
 	virtual void DeInitPropertyFiles(); // tgcoreinterface.cpp:120
@@ -56,25 +56,25 @@ struct TGCoreInterface
 	virtual void KillDialogText(); // tgcoreinterface.cpp:168
 	virtual const char** GetEnvAttackNames() = 0;
 	virtual unsigned int GetEnvAttackCount() = 0;
-	virtual void GetScriptBindTypeNames(const char**& ppszTypeNames, int& lNumTypes) const // FUNCTION: SHH 0x10dedd50
+	virtual void GetScriptBindTypeNames(const char**& ppszTypeNames, int& lNumTypes) const // FUNCTION: SHH 0x10dedd50 // FUNCTION: SHH360 0x82b029b0
 	{
 		ppszTypeNames = 0;
 		lNumTypes = 0;
 	}
-	virtual void LevelInitScriptBind(TScriptBind& rBind) {} // FUNCTION: SHH 0x10dedd80
-	virtual void InitConsole() {} // FUNCTION: SHH 0x10dedd90
+	virtual void LevelInitScriptBind(TScriptBind& rBind) {} // FUNCTION: SHH 0x10dedd80 // FUNCTION: SHH360 0x82b029c0
+	virtual void InitConsole() {} // FUNCTION: SHH 0x10dedd90 // FUNCTION: SHH360 0x82b029c8
 	virtual ICameraControlManager* CreateCameraManager(); // tgcoreinterface.cpp:142
 	virtual ICharacter* CreateCharacter(const char*) = 0;
 	virtual _UI::ILoadingScreenManager* CreateLoadingScreen(); // tgcoreinterface.cpp:183
 	virtual void GetRelaunchParameters(TArray<TString>& dParam, TArray<TString>& dClearParam, const TString& mapname); // tgcoreinterface.cpp:188
 	virtual void GetAllBoneGroups(void* model, TArray<TCBoneAnimTarget>& dGroups); // tgcoreinterface.cpp:172
-	virtual bool GetDefaultPlayerMeshPath(TFileName& aPlayerMeshFileName) { return false; } // FUNCTION: SHH 0x10dedda0
-	virtual bool GetDefaultPlayerScript(TString& data) { return false; } // FUNCTION: SHH 0x10deddc0
-	virtual void PlayOutroMovie() {} // FUNCTION: SHH 0x10dedde0
-	virtual bool DialogTreeActive() { return false; } // FUNCTION: SHH 0x10deddf0
-	virtual TCinEventNode* ConstructCustomCinEvents(TXMLPropertyFormatter& f, const char* name) { return 0; } // FUNCTION: SHH 0x10dede00
-	virtual TWeaponComponentBase* ConstructCustomWeaponComponents(TXMLPropertyFormatter& f, const char* name) { return 0; } // FUNCTION: SHH 0x10dede20
-	virtual TWeaponComponentBase* PrecacheCustomWeaponComponents(TXMLPropertyFormatter& f, const char* name) { return 0; } // FUNCTION: SHH 0x10dede40
+	virtual bool GetDefaultPlayerMeshPath(TFileName& aPlayerMeshFileName) { return false; } // FUNCTION: SHH 0x10dedda0 // FUNCTION: SHH360 0x82b029d0
+	virtual bool GetDefaultPlayerScript(TString& data) { return false; } // FUNCTION: SHH 0x10deddc0 // FUNCTION: SHH360 0x82b029d8
+	virtual void PlayOutroMovie() {} // FUNCTION: SHH 0x10dedde0 // FUNCTION: SHH360 0x82b029e0
+	virtual bool DialogTreeActive() { return false; } // FUNCTION: SHH 0x10deddf0 // FUNCTION: SHH360 0x82b029e8
+	virtual TCinEventNode* ConstructCustomCinEvents(TXMLPropertyFormatter& f, const char* name) { return 0; } // FUNCTION: SHH 0x10dede00 // FUNCTION: SHH360 0x82b029f0
+	virtual TWeaponComponentBase* ConstructCustomWeaponComponents(TXMLPropertyFormatter& f, const char* name) { return 0; } // FUNCTION: SHH 0x10dede20 // FUNCTION: SHH360 0x82b029f8
+	virtual TWeaponComponentBase* PrecacheCustomWeaponComponents(TXMLPropertyFormatter& f, const char* name) { return 0; } // FUNCTION: SHH 0x10dede40 // FUNCTION: SHH360 0x82b02a00
 	virtual const char* GetGameName() const = 0;
 	virtual char* GetVersionNumber() = 0;
 	virtual void UnDeadstrip(bool bAlwaysTrue); // tgcore_deadstrip.cpp:121
@@ -87,16 +87,16 @@ struct TGCoreInterface
 	virtual void UncacheCharacters(); // tgcoreinterface.cpp:325
 	virtual bool SetSequencerMap(const char* pMap, int spawnIndex); // tgcoreinterface.cpp:330
 	virtual void Nextmap(); // tgcoreinterface.cpp:335
-	virtual void GetOnscreenDebugText(TArray<TString>& dList) {} // FUNCTION: SHH 0x10dede60
+	virtual void GetOnscreenDebugText(TArray<TString>& dList) {} // FUNCTION: SHH 0x10dede60 // FUNCTION: SHH360 0x82b02a08
 	virtual void GetGameModeNames(TArray<TString>& dModeNames, TArray<int>& dModeFlags); // tgcoreinterface.cpp:340
-	virtual float GetParticleCollisionDistanceScale() { return 1.0f; } // FUNCTION: SHH 0x10dede70
+	virtual float GetParticleCollisionDistanceScale() { return 1.0f; } // FUNCTION: SHH 0x10dede70 // FUNCTION: SHH360 0x82b02a10
 	virtual void PlayGlobalRumble(const char* rumbleName, float duration, float fadeUpTime, float fadeDownTime, bool loop, int rumbleSource, float range); // tgcoreinterface.cpp:367
 	virtual void StopGlobalRumble(const char* rumbleName); // tgcoreinterface.cpp:372
 	virtual void Query_Players(TArray<IObject *>& players); // tgcoreinterface.cpp:377
 	virtual TGPropertyReader* GetPropReader(int readerID); // tgcoreinterface.cpp:348
-	virtual const float* QueryMemoryBudgets(bool forcePS2, bool forceXbox) { return 0; } // FUNCTION: SHH 0x10dede80
+	virtual const float* QueryMemoryBudgets(bool forcePS2, bool forceXbox) { return 0; } // FUNCTION: SHH 0x10dede80 // FUNCTION: SHH360 0x82b02a20
 	virtual void QueryMemoryBudgets(float* pDst, bool forcePS2, bool forceXbox); // tgcoreinterface.cpp:360
-	virtual void Prop_SerializeLevelProperties(TScriptDef* pScriptDef) {} // FUNCTION: SHH 0x10dedea0
+	virtual void Prop_SerializeLevelProperties(TScriptDef* pScriptDef) {} // FUNCTION: SHH 0x10dedea0 // FUNCTION: SHH360 0x82b02a28
 	virtual TAIConditionMgr* AI_AllocateConditionManager(); // tgcoreinterface.cpp:389
 	virtual TAIActionBase* AI_AllocateAction(int eAction); // tgcoreinterface.cpp:32
 	virtual TAIGoalBase* AI_AllocateGoal(int eGoal); // tgcoreinterface.cpp:98
@@ -116,22 +116,22 @@ struct TGCoreInterface
 	virtual int AI_GetNumberOfActivities(); // tgcoreinterface.cpp:530
 	virtual int AI_GetNumberOfWorldStateProps(); // tgcoreinterface.cpp:535
 	virtual void AI_GetEvents(TArray<TAIEventDef>& dEventDefs); // tgcoreinterface.cpp:540
-	virtual EAIActionType AI_ActionStringToEnum(const char* actionName) { return ACTIONTYPE_INVALID; } // FUNCTION: SHH 0x10dedeb0
-	virtual EAIGoalType AI_GoalStringToEnum(const char* goalName) { return GOALTYPE_INVALID; } // FUNCTION: SHH 0x10deded0
-	virtual EAISensorType AI_SensorStringToEnum(const char* sensorName) { return SENSORTYPE_INVALID; } // FUNCTION: SHH 0x10dedef0
-	virtual EAICharClass AI_CharacterClassStringToEnum(const char* characterClassName) { return CHARCLASS_INVALID; } // FUNCTION: SHH 0x10dedf10
-	virtual EAIState AI_StateStringToEnum(const char* stateName) { return STATE_INVALID; } // FUNCTION: SHH 0x10dedf30
-	virtual EAIActivityType AI_ActivityStringToEnum(const char* activityName) { return ACTIVITYTYPE_INVALID; } // FUNCTION: SHH 0x10dedf50
-	virtual EAIStimulusType AI_StimulusStringToEnum(const char* stimName) { return STIMTYPE_INVALID; } // FUNCTION: SHH 0x10dedf70
-	virtual EAIMovementController AI_MovementControllerStringToEnum(const char* controllerName) { return MOVEMENTCONTROLLER_INVALID; } // FUNCTION: SHH 0x10dedf90
-	virtual const char* AI_ActionEnumToString(int eAction) { return ""; } // FUNCTION: SHH 0x10dedfb0
-	virtual const char* AI_GoalEnumToString(int eGoal) { return ""; } // FUNCTION: SHH 0x10dedfd0
-	virtual const char* AI_SensorEnumToString(int eSensor) { return ""; } // FUNCTION: SHH 0x10dedff0
-	virtual const char* AI_CharacterClassEnumToString(int eCharClass) { return ""; } // FUNCTION: SHH 0x10dee010
-	virtual const char* AI_StateEnumToString(int eState) { return ""; } // FUNCTION: SHH 0x10dee030
-	virtual const char* AI_ActivityEnumToString(int eActivity) { return ""; } // FUNCTION: SHH 0x10dee050
-	virtual const char* AI_StimulusEnumToString(int eStimType) { return ""; } // FUNCTION: SHH 0x10dee070
-	virtual const char* AI_MovementControllerEnumToString(int eController) { return ""; } // FUNCTION: SHH 0x10dee090
+	virtual EAIActionType AI_ActionStringToEnum(const char* actionName) { return ACTIONTYPE_INVALID; } // FUNCTION: SHH 0x10dedeb0 // FUNCTION: SHH360 0x82afdef8
+	virtual EAIGoalType AI_GoalStringToEnum(const char* goalName) { return GOALTYPE_INVALID; } // FUNCTION: SHH 0x10deded0 // FUNCTION: SHH360 0x82afdf00
+	virtual EAISensorType AI_SensorStringToEnum(const char* sensorName) { return SENSORTYPE_INVALID; } // FUNCTION: SHH 0x10dedef0 // FUNCTION: SHH360 0x82afdf08
+	virtual EAICharClass AI_CharacterClassStringToEnum(const char* characterClassName) { return CHARCLASS_INVALID; } // FUNCTION: SHH 0x10dedf10 // FUNCTION: SHH360 0x82b02a30
+	virtual EAIState AI_StateStringToEnum(const char* stateName) { return STATE_INVALID; } // FUNCTION: SHH 0x10dedf30 // FUNCTION: SHH360 0x82b02a38
+	virtual EAIActivityType AI_ActivityStringToEnum(const char* activityName) { return ACTIVITYTYPE_INVALID; } // FUNCTION: SHH 0x10dedf50 // FUNCTION: SHH360 0x82b02a40
+	virtual EAIStimulusType AI_StimulusStringToEnum(const char* stimName) { return STIMTYPE_INVALID; } // FUNCTION: SHH 0x10dedf70 // FUNCTION: SHH360 0x82afdf10
+	virtual EAIMovementController AI_MovementControllerStringToEnum(const char* controllerName) { return MOVEMENTCONTROLLER_INVALID; } // FUNCTION: SHH 0x10dedf90 // FUNCTION: SHH360 0x82b02a48
+	virtual const char* AI_ActionEnumToString(int eAction) { return ""; } // FUNCTION: SHH 0x10dedfb0 // FUNCTION: SHH360 0x82afdf18
+	virtual const char* AI_GoalEnumToString(int eGoal) { return ""; } // FUNCTION: SHH 0x10dedfd0 // FUNCTION: SHH360 0x82afdf28
+	virtual const char* AI_SensorEnumToString(int eSensor) { return ""; } // FUNCTION: SHH 0x10dedff0 // FUNCTION: SHH360 0x82afdf38
+	virtual const char* AI_CharacterClassEnumToString(int eCharClass) { return ""; } // FUNCTION: SHH 0x10dee010 // FUNCTION: SHH360 0x82b02a50
+	virtual const char* AI_StateEnumToString(int eState) { return ""; } // FUNCTION: SHH 0x10dee030 // FUNCTION: SHH360 0x82b02a60
+	virtual const char* AI_ActivityEnumToString(int eActivity) { return ""; } // FUNCTION: SHH 0x10dee050 // FUNCTION: SHH360 0x82b02a70
+	virtual const char* AI_StimulusEnumToString(int eStimType) { return ""; } // FUNCTION: SHH 0x10dee070 // FUNCTION: SHH360 0x82afdf48
+	virtual const char* AI_MovementControllerEnumToString(int eController) { return ""; } // FUNCTION: SHH 0x10dee090 // FUNCTION: SHH360 0x82b02a80
 	virtual TNetworkManager* CreateNetworkManager(); // tgcoreinterface.cpp:567
 protected:
 	static TGCoreInterface* sm_pGCoreInterface;

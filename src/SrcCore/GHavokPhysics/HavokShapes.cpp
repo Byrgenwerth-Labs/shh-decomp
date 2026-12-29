@@ -11,15 +11,15 @@ static const float CONVEX_RADIUS = 0.025f;
 
 
 
-physics::TShape::TShape(hkpShape* shape) : m_shape(shape) // FUNCTION: SHH 0x10f9e290
+physics::TShape::TShape(hkpShape* shape) : m_shape(shape) // FUNCTION: SHH 0x10f9e290 // FUNCTION: SHH360 0x829c8478
 {
 }
-physics::TShape::~TShape() // FUNCTION: SHH 0x10f9e2b0
+physics::TShape::~TShape() // FUNCTION: SHH 0x10f9e2b0 // FUNCTION: SHH360 0x829c8480
 {
 }
 
 
-physics::TShape physics::CreateShape(const physics::TSphereProps& sphere, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e2c0
+physics::TShape physics::CreateShape(const physics::TSphereProps& sphere, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e2c0 // STUB: SHH360 0x829c8e60
 {
 	float radius = ToHavokUnits(sphere.GetRadius());
 	hkpSphereShape* shape = factory::InstantiateHavokClass<hkpSphereShape>(radius);
@@ -27,7 +27,7 @@ physics::TShape physics::CreateShape(const physics::TSphereProps& sphere, const 
 }
 
 
-physics::TShape physics::CreateShape(const physics::TCylinderProps& cylinder, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e320
+physics::TShape physics::CreateShape(const physics::TCylinderProps& cylinder, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e320 // STUB: SHH360 0x829c8ed0
 {
 	hkVector4 ep1 = ToHavokVector(cylinder.GetEndPoint1());
 	hkVector4 ep2 = ToHavokVector(cylinder.GetEndPoint2());
@@ -37,7 +37,7 @@ physics::TShape physics::CreateShape(const physics::TCylinderProps& cylinder, co
 }
 
 
-physics::TShape physics::CreateShape(const physics::TBoxProps& box, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e3c0
+physics::TShape physics::CreateShape(const physics::TBoxProps& box, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e3c0 // STUB: SHH360 0x829c8fd8
 {
 	hkVector4 halfExtents = ToHavokVector(box.GetHalfExtents());
 	hkpBoxShape* shape = factory::InstantiateHavokClass<hkpBoxShape>(halfExtents);
@@ -46,7 +46,7 @@ physics::TShape physics::CreateShape(const physics::TBoxProps& box, const physic
 }
 
 
-physics::TShape physics::CreateShape(const physics::TSphereProps& sphere, const TVector& translation, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e430
+physics::TShape physics::CreateShape(const physics::TSphereProps& sphere, const TVector& translation, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e430 // STUB: SHH360 0x829c9098
 {
 	float radius = ToHavokUnits(sphere.GetRadius());
 	hkpSphereShape* sphereShape = factory::InstantiateHavokClass<hkpSphereShape>(radius);
@@ -55,7 +55,7 @@ physics::TShape physics::CreateShape(const physics::TSphereProps& sphere, const 
 	return TShape(shape);
 }
 
-physics::TShape physics::CreateShape(const physics::TCylinderProps& cylinder, const TVector& translation, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e4d0
+physics::TShape physics::CreateShape(const physics::TCylinderProps& cylinder, const TVector& translation, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e4d0 // STUB: SHH360 0x829c9170
 {
 	hkVector4 ep1 = ToHavokVector(cylinder.GetEndPoint1());
 	hkVector4 ep2 = ToHavokVector(cylinder.GetEndPoint2());
@@ -66,7 +66,7 @@ physics::TShape physics::CreateShape(const physics::TCylinderProps& cylinder, co
 	return TShape(shape);
 }
 
-physics::TShape physics::CreateShape(const physics::TBoxProps& box, const TVector& translation, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e5a0
+physics::TShape physics::CreateShape(const physics::TBoxProps& box, const TVector& translation, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e5a0 // STUB: SHH360 0x829c92d0
 {
 	hkVector4 halfExtents = ToHavokVector(box.GetHalfExtents());
 	hkpBoxShape* boxShape = factory::InstantiateHavokClass<hkpBoxShape>(halfExtents);
@@ -78,7 +78,7 @@ physics::TShape physics::CreateShape(const physics::TBoxProps& box, const TVecto
 }
 
 
-physics::TShape physics::CreateShape(const physics::TCapsuleProps& capsule, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e650
+physics::TShape physics::CreateShape(const physics::TCapsuleProps& capsule, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e650 // STUB: SHH360 0x829c9418
 {
 	hkVector4 ep1 = ToHavokVector(capsule.GetEndPoint1());
 	hkVector4 ep2 = ToHavokVector(capsule.GetEndPoint2());
@@ -86,7 +86,7 @@ physics::TShape physics::CreateShape(const physics::TCapsuleProps& capsule, cons
 	hkpCapsuleShape* shape = factory::InstantiateHavokClass<hkpCapsuleShape>(ep1, ep2, radius);
 	return TShape(shape);
 }
-physics::TShape physics::CreateShape(const physics::TTriangleProps& triangle, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e6f0
+physics::TShape physics::CreateShape(const physics::TTriangleProps& triangle, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e6f0 // STUB: SHH360 0x829c9b20
 {
 	hkVector4 v0 = ToHavokVector(triangle.GetVertices()[0]);
 	hkVector4 v1 = ToHavokVector(triangle.GetVertices()[1]);
@@ -95,7 +95,7 @@ physics::TShape physics::CreateShape(const physics::TTriangleProps& triangle, co
 	shape->setRadius(CONVEX_RADIUS);
 	return TShape(shape);
 }
-physics::TShape physics::CreateShape(const physics::TConvexPolygonProps& poly, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e7a0
+physics::TShape physics::CreateShape(const physics::TConvexPolygonProps& poly, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e7a0 // STUB: SHH360 0x829ca548
 {
 	hkArray<hkVector4> hkVerts;
 	const TArray<TVector>& verts = poly.GetVertices();
@@ -121,7 +121,7 @@ physics::TShape physics::CreateShape(const physics::TConvexPolygonProps& poly, c
 
 
 
-physics::TShape physics::CreateShape(const physics::TMeshProps& mesh, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e9e0
+physics::TShape physics::CreateShape(const physics::TMeshProps& mesh, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9e9e0 // STUB: SHH360 0x829c9c30
 {
 	const TMeshBoundInfo::TMesh* meshData = mesh.GetMeshData();
 	ASSERT(meshData);
@@ -146,7 +146,7 @@ physics::TShape physics::CreateShape(const physics::TMeshProps& mesh, const phys
 
 
 
-physics::TShape physics::CreateShape(const physics::TConvexHullProps& hull, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9eb80
+physics::TShape physics::CreateShape(const physics::TConvexHullProps& hull, const physics::TShapeProps& props) // FUNCTION: SHH 0x10f9eb80 // STUB: SHH360 0x829ca7d8
 {
 	const TMeshBoundInfo::THull* hullData = hull.GetConvexHullData();
 	ASSERT(hullData);
@@ -165,7 +165,7 @@ physics::TShape physics::CreateShape(const physics::TConvexHullProps& hull, cons
 
 
 
-physics::TShapeCreator* physics::BeginCustomShape() // FUNCTION: SHH 0x10f9ece0
+physics::TShapeCreator* physics::BeginCustomShape() // FUNCTION: SHH 0x10f9ece0 // FUNCTION: SHH360 0x829ca948
 {
 	return new TShapeCreatorImpl();
 }
@@ -173,7 +173,7 @@ physics::TShapeCreator* physics::BeginCustomShape() // FUNCTION: SHH 0x10f9ece0
 
 
 
-physics::TShape physics::EndCustomShape(physics::TShapeCreator* creator) // FUNCTION: SHH 0x10f9ed80
+physics::TShape physics::EndCustomShape(physics::TShapeCreator* creator) // FUNCTION: SHH 0x10f9ed80 // FUNCTION: SHH360 0x829caa00
 {
 	TShapeCreatorImpl* c = rtti_cast<TShapeCreatorImpl>(creator);
 	ASSERT(c);
@@ -182,7 +182,7 @@ physics::TShape physics::EndCustomShape(physics::TShapeCreator* creator) // FUNC
 	return TShape(shape);
 }
 
-hkpShape* physics::ApplyTransform(hkpShape* shape, const TMatrix4& tm) // FUNCTION: SHH 0x10f9ee20
+hkpShape* physics::ApplyTransform(hkpShape* shape, const TMatrix4& tm) // FUNCTION: SHH 0x10f9ee20 // STUB: SHH360 0x829c9518
 {
 	if (tm != TMatrix4::IDENTITY)
 	{
@@ -213,7 +213,7 @@ hkpShape* physics::ApplyTransform(hkpShape* shape, const TMatrix4& tm) // FUNCTI
 	return shape;
 }
 
-hkpShape* physics::TShapeCreatorImpl::ConstructShape() // FUNCTION: SHH 0x10f9ef80
+hkpShape* physics::TShapeCreatorImpl::ConstructShape() // FUNCTION: SHH 0x10f9ef80 // STUB: SHH360 0x829ca348
 {
 	if (m_entries.Length() == 0)
 		return 0;
@@ -233,7 +233,7 @@ hkpShape* physics::TShapeCreatorImpl::ConstructShape() // FUNCTION: SHH 0x10f9ef
 }
 
 
-void physics::TShapeCreatorImpl::AddShape(const physics::TShape& shape, const TMatrix4& transform) // FUNCTION: SHH 0x10f9f0e0
+void physics::TShapeCreatorImpl::AddShape(const physics::TShape& shape, const TMatrix4& transform) // FUNCTION: SHH 0x10f9f0e0 // FUNCTION: SHH360 0x829caeb8
 {
 	TEntry entry;
 	entry.m_shape = shape.GetShape();
@@ -243,43 +243,43 @@ void physics::TShapeCreatorImpl::AddShape(const physics::TShape& shape, const TM
 
 
 // Compiler-generated and template instances in this object:
-// FUNCTION: SHH 0x10f9f680 ??_ETShapeCreator@physics@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f9f7d0 ??_ETShapeCreatorImpl@physics@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f9f900 ??0?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@QAE@XZ
-// FUNCTION: SHH 0x10f9f980 ??1?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@UAE@XZ
-// FUNCTION: SHH 0x10f9fa90 ?OnHeapSwitch@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@UAEXXZ
-// FUNCTION: SHH 0x10f9fad0 ?OnHeapReset@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@UAEXXZ
-// FUNCTION: SHH 0x10f9fbb0 ?Add@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@QAEHABUTEntry@TShapeCreatorImpl@physics@@@Z
-// FUNCTION: SHH 0x10fa07c0 ??$rtti_cast@UTShapeCreatorImpl@physics@@@@YAPAUTShapeCreatorImpl@physics@@PAUTRTTI@@@Z
-// FUNCTION: SHH 0x10fa0a00 ??_G?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10fa0ab0 ?At@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@QAEAAUTEntry@TShapeCreatorImpl@physics@@H@Z
-// FUNCTION: SHH 0x10fa0ba0 ?Expand@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@AAEXH@Z
-// FUNCTION: SHH 0x10fa0c40 ?MoveToNewBuffer@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@AAEXXZ
-// FUNCTION: SHH 0x10fa0cc0 ?SetAllocLength@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@QAEXH@Z
-// FUNCTION: SHH 0x10fa0e70 ?Allocate@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@CAPAUTEntry@TShapeCreatorImpl@physics@@H@Z
-// FUNCTION: SHH 0x10fa0ec0 ??$UninitializedCopy@PAUTEntry@TShapeCreatorImpl@physics@@PAU123@@opt@@YAXPAUTEntry@TShapeCreatorImpl@physics@@00@Z
-// FUNCTION: SHH 0x10fa0fa0 ?Erase@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@QAEXPAUTEntry@TShapeCreatorImpl@physics@@0@Z
-// FUNCTION: SHH 0x10fa10b0 ??$Move@PAUTEntry@TShapeCreatorImpl@physics@@PAU123@@opt@@YAXPAUTEntry@TShapeCreatorImpl@physics@@00@Z
+// FUNCTION: SHH 0x10f9f680 ??_ETShapeCreator@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x829c84b8
+// FUNCTION: SHH 0x10f9f7d0 ??_ETShapeCreatorImpl@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x829ca9a0
+// FUNCTION: SHH 0x10f9f900 ??0?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@QAE@XZ // FUNCTION: SHH360 0x829c8540
+// FUNCTION: SHH 0x10f9f980 ??1?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@UAE@XZ // FUNCTION: SHH360 0x829c9e58
+// FUNCTION: SHH 0x10f9fa90 ?OnHeapSwitch@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@UAEXXZ // FUNCTION: SHH360 0x829c8598
+// FUNCTION: SHH 0x10f9fad0 ?OnHeapReset@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@UAEXXZ // FUNCTION: SHH360 0x829c9ed0
+// FUNCTION: SHH 0x10f9fbb0 ?Add@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@QAEHABUTEntry@TShapeCreatorImpl@physics@@@Z // FUNCTION: SHH360 0x829cad10
+// FUNCTION: SHH 0x10fa07c0 ??$rtti_cast@UTShapeCreatorImpl@physics@@@@YAPAUTShapeCreatorImpl@physics@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x829c9890
+// FUNCTION: SHH 0x10fa0a00 ??_G?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@UAEPAXI@Z // FUNCTION: SHH360 0x829c9f38
+// FUNCTION: SHH 0x10fa0ab0 ?At@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@QAEAAUTEntry@TShapeCreatorImpl@physics@@H@Z // FUNCTION: SHH360 0x829c8948
+// FUNCTION: SHH 0x10fa0ba0 ?Expand@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@AAEXH@Z // STUB: SHH360 0x829cac68
+// FUNCTION: SHH 0x10fa0c40 ?MoveToNewBuffer@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@AAEXXZ // FUNCTION: SHH360 0x829caaa8
+// FUNCTION: SHH 0x10fa0cc0 ?SetAllocLength@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@QAEXH@Z // FUNCTION: SHH360 0x829cab48
+// FUNCTION: SHH 0x10fa0e70 ?Allocate@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@CAPAUTEntry@TShapeCreatorImpl@physics@@H@Z // FUNCTION: SHH360 0x829c89e8
+// FUNCTION: SHH 0x10fa0ec0 ??$UninitializedCopy@PAUTEntry@TShapeCreatorImpl@physics@@PAU123@@opt@@YAXPAUTEntry@TShapeCreatorImpl@physics@@00@Z // FUNCTION: SHH360 0x829ca4e8
+// FUNCTION: SHH 0x10fa0fa0 ?Erase@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@QAEXPAUTEntry@TShapeCreatorImpl@physics@@0@Z // FUNCTION: SHH360 0x829c99c0
+// FUNCTION: SHH 0x10fa10b0 ??$Move@PAUTEntry@TShapeCreatorImpl@physics@@PAU123@@opt@@YAXPAUTEntry@TShapeCreatorImpl@physics@@00@Z // FUNCTION: SHH360 0x829ca518
 
 template physics::TShapeCreatorImpl::TEntry& TArray<physics::TShapeCreatorImpl::TEntry>::At(int);
 
-// FUNCTION: SHH 0x10f9f860 ?pushBack@?$hkArray@VhkVector4@@@@QAEXABVhkVector4@@@Z
+// FUNCTION: SHH 0x10f9f860 ?pushBack@?$hkArray@VhkVector4@@@@QAEXABVhkVector4@@@Z // STUB: SHH360 0x829c9760
 template void hkArray<hkVector4>::pushBack(const hkVector4&);
 
-// FUNCTION: SHH 0x10f9fe30 ??$InstantiateHavokClass@VhkpBoxShape@@VhkVector4@@@factory@physics@@YAPAVhkpBoxShape@@AAVhkVector4@@@Z
-// FUNCTION: SHH 0x10f9fef0 ??$InstantiateHavokClass@VhkpConvexTranslateShape@@PAVhkpSphereShape@@VhkVector4@@@factory@physics@@YAPAVhkpConvexTranslateShape@@AAPAVhkpSphereShape@@AAVhkVector4@@@Z
-// FUNCTION: SHH 0x10f9ffb0 ??$InstantiateHavokClass@VhkpConvexTranslateShape@@PAVhkpCylinderShape@@VhkVector4@@@factory@physics@@YAPAVhkpConvexTranslateShape@@AAPAVhkpCylinderShape@@AAVhkVector4@@@Z
-// FUNCTION: SHH 0x10fa0070 ??$InstantiateHavokClass@VhkpConvexTranslateShape@@PAVhkpBoxShape@@VhkVector4@@@factory@physics@@YAPAVhkpConvexTranslateShape@@AAPAVhkpBoxShape@@AAVhkVector4@@@Z
-// FUNCTION: SHH 0x10fa0830 ??$InstantiateHavokClass@VhkpConvexTranslateShape@@PAVhkpConvexShape@@VhkVector4@@@factory@physics@@YAPAVhkpConvexTranslateShape@@AAPAVhkpConvexShape@@AAVhkVector4@@@Z
-// FUNCTION: SHH 0x10fa08f0 ??$InstantiateHavokClass@VhkpConvexTransformShape@@PAVhkpConvexShape@@VhkTransform@@@factory@physics@@YAPAVhkpConvexTransformShape@@AAPAVhkpConvexShape@@AAVhkTransform@@@Z
+// FUNCTION: SHH 0x10f9fe30 ??$InstantiateHavokClass@VhkpBoxShape@@VhkVector4@@@factory@physics@@YAPAVhkpBoxShape@@AAVhkVector4@@@Z // STUB: SHH360 0x829c85c0
+// FUNCTION: SHH 0x10f9fef0 ??$InstantiateHavokClass@VhkpConvexTranslateShape@@PAVhkpSphereShape@@VhkVector4@@@factory@physics@@YAPAVhkpConvexTranslateShape@@AAPAVhkpSphereShape@@AAVhkVector4@@@Z // STUB: SHH360 0x829c8618
+// FUNCTION: SHH 0x10f9ffb0 ??$InstantiateHavokClass@VhkpConvexTranslateShape@@PAVhkpCylinderShape@@VhkVector4@@@factory@physics@@YAPAVhkpConvexTranslateShape@@AAPAVhkpCylinderShape@@AAVhkVector4@@@Z // STUB: SHH360 0x829c8678
+// FUNCTION: SHH 0x10fa0070 ??$InstantiateHavokClass@VhkpConvexTranslateShape@@PAVhkpBoxShape@@VhkVector4@@@factory@physics@@YAPAVhkpConvexTranslateShape@@AAPAVhkpBoxShape@@AAVhkVector4@@@Z // STUB: SHH360 0x829c86d8
+// FUNCTION: SHH 0x10fa0830 ??$InstantiateHavokClass@VhkpConvexTranslateShape@@PAVhkpConvexShape@@VhkVector4@@@factory@physics@@YAPAVhkpConvexTranslateShape@@AAPAVhkpConvexShape@@AAVhkVector4@@@Z // STUB: SHH360 0x829c87f0
+// FUNCTION: SHH 0x10fa08f0 ??$InstantiateHavokClass@VhkpConvexTransformShape@@PAVhkpConvexShape@@VhkTransform@@@factory@physics@@YAPAVhkpConvexTransformShape@@AAPAVhkpConvexShape@@AAVhkTransform@@@Z // STUB: SHH360 0x829c8850
 // FUNCTION: SHH 0x10fa09b0 ??3hkpConvexTransformShape@@SAXPAX@Z
-// FUNCTION: SHH 0x10f9f4d0 ??1hkGeometry@@QAE@XZ
-// FUNCTION: SHH 0x10fa0130 ??$InstantiateHavokClass@VhkpTriangleShape@@VhkVector4@@V2@V2@@factory@physics@@YAPAVhkpTriangleShape@@AAVhkVector4@@00@Z
-// FUNCTION: SHH 0x10fa0590 ??$InstantiateHavokClass@VhkpConvexVerticesShape@@UhkStridedVertices@@V?$hkArray@VhkVector4@@@@@factory@physics@@YAPAVhkpConvexVerticesShape@@AAUhkStridedVertices@@AAV?$hkArray@VhkVector4@@@@@Z
-// FUNCTION: SHH 0x10fa0650 ??$InstantiateHavokClass@VhkpMeshShape@@@factory@physics@@YAPAVhkpMeshShape@@XZ
-// FUNCTION: SHH 0x10fa0710 ??$InstantiateHavokClass@UhkGeometry@@@factory@physics@@YAPAUhkGeometry@@XZ
-// FUNCTION: SHH 0x10fa0a40 ?releaseMemory@?$hkArray@UTriangle@hkGeometry@@@@IAEXXZ
-// FUNCTION: SHH 0x10fa0430 ??_GhkpShape@@UAEPAXI@Z
-// FUNCTION: SHH 0x10fa0480 ??_EhkpSphereRepShape@@UAEPAXI@Z
-// FUNCTION: SHH 0x10fa04d0 ??_EhkpConvexShape@@UAEPAXI@Z
-// FUNCTION: SHH 0x10fa0540 ??_EhkpTriangleShape@@UAEPAXI@Z
+// FUNCTION: SHH 0x10f9f4d0 ??1hkGeometry@@QAE@XZ // STUB: SHH360 0x829ca0f0
+// FUNCTION: SHH 0x10fa0130 ??$InstantiateHavokClass@VhkpTriangleShape@@VhkVector4@@V2@V2@@factory@physics@@YAPAVhkpTriangleShape@@AAVhkVector4@@00@Z // STUB: SHH360 0x829c97d8
+// FUNCTION: SHH 0x10fa0590 ??$InstantiateHavokClass@VhkpConvexVerticesShape@@UhkStridedVertices@@V?$hkArray@VhkVector4@@@@@factory@physics@@YAPAVhkpConvexVerticesShape@@AAUhkStridedVertices@@AAV?$hkArray@VhkVector4@@@@@Z // STUB: SHH360 0x829c8738
+// FUNCTION: SHH 0x10fa0650 ??$InstantiateHavokClass@VhkpMeshShape@@@factory@physics@@YAPAVhkpMeshShape@@XZ // STUB: SHH360 0x829c87a0
+// FUNCTION: SHH 0x10fa0710 ??$InstantiateHavokClass@UhkGeometry@@@factory@physics@@YAPAUhkGeometry@@XZ // STUB: SHH360 0x829ca450
+// FUNCTION: SHH 0x10fa0a40 ?releaseMemory@?$hkArray@UTriangle@hkGeometry@@@@IAEXXZ // STUB: SHH360 0x829c9978
+// FUNCTION: SHH 0x10fa0430 ??_GhkpShape@@UAEPAXI@Z // STUB: SHH360 0x829c8a78
+// FUNCTION: SHH 0x10fa0480 ??_EhkpSphereRepShape@@UAEPAXI@Z // STUB: SHH360 0x829c8b00
+// FUNCTION: SHH 0x10fa04d0 ??_EhkpConvexShape@@UAEPAXI@Z // STUB: SHH360 0x829c8b88
+// FUNCTION: SHH 0x10fa0540 ??_EhkpTriangleShape@@UAEPAXI@Z // STUB: SHH360 0x829c8c88

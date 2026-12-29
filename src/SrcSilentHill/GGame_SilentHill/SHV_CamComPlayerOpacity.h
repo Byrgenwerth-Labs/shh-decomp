@@ -13,8 +13,8 @@ struct TCamComPlayerOpacity : public TCameraControlComponentBase /* +0x0 */, pub
 
 
 
-	RTTI_DECLARE(TCamComPlayerOpacity, TCameraControlComponentBase) // FUNCTION: SHH 0x10d31890 // FUNCTION: SHH 0x10d318c0 // FUNCTION: SHH 0x10d31940 // FUNCTION: SHH 0x10d31970 // shv_camcomplayeropacity.h:16
-    CAMERA_COMPONENT_XML_DECLARE("ComponentPlayerOpacity") // override, shv_camcomplayeropacity.h:17 // FUNCTION: SHH 0x10d31990
+	RTTI_DECLARE(TCamComPlayerOpacity, TCameraControlComponentBase) // FUNCTION: SHH 0x10d31890 // FUNCTION: SHH 0x10d318c0 // FUNCTION: SHH 0x10d31940 // FUNCTION: SHH 0x10d31970 // shv_camcomplayeropacity.h:16 // FUNCTION: SHH360 0x82a7e6c8 // FUNCTION: SHH360 0x82a7e700 // FUNCTION: SHH360 0x82a7e790 // FUNCTION: SHH360 0x82a7e5f8
+    CAMERA_COMPONENT_XML_DECLARE("ComponentPlayerOpacity") // override, shv_camcomplayeropacity.h:17 // FUNCTION: SHH 0x10d31990 // FUNCTION: SHH360 0x82a7e608
     TCamComPlayerOpacity(); // shv_camcomplayeropacity.cpp:19
     virtual ~TCamComPlayerOpacity(); // override, shv_camcomplayeropacity.cpp:27
     virtual void Prop_Serialize(TScriptDef* pScriptDef); // override, shv_camcomplayeropacity.cpp:35
@@ -22,7 +22,7 @@ struct TCamComPlayerOpacity : public TCameraControlComponentBase /* +0x0 */, pub
 
 
 
-    virtual int GetComponentId() const { return 0x1e; } // override, shv_camcomplayeropacity.h:25 // FUNCTION: SHH 0x10d319b0
+    virtual int GetComponentId() const { return 0x1e; } // override, shv_camcomplayeropacity.h:25 // FUNCTION: SHH 0x10d319b0 // FUNCTION: SHH360 0x82a7e618
     virtual void ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime); // override, shv_camcomplayeropacity.cpp:56
     virtual void GetDebugStrings(TArray<TColorString>& dStrings); // override, shv_camcomplayeropacity.cpp:78
     virtual void Trigger(); // override, shv_camcomplayeropacity.cpp:66

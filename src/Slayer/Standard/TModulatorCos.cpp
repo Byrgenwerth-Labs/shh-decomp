@@ -8,18 +8,18 @@
 
 
 
-TModulatorCos::TModulatorCos() // FUNCTION: SHH 0x10cacc40
+TModulatorCos::TModulatorCos() // FUNCTION: SHH 0x10cacc40 // FUNCTION: SHH360 0x827da5e8
 {
 	spline.AppendKnot(0, 0.0f, 1.0f, 0.0f);
 	spline.AppendKnot(1000, 1.0f, 1.0f, 0.0f);
 }
 
-TModulatorCos::~TModulatorCos() // FUNCTION: SHH 0x10cacd00
+TModulatorCos::~TModulatorCos() // FUNCTION: SHH 0x10cacd00 // FUNCTION: SHH360 0x827da6b8
 {
 
 }
 
-void TModulatorCos::GenerateTable() // FUNCTION: SHH 0x10cacfc0
+void TModulatorCos::GenerateTable() // FUNCTION: SHH 0x10cacfc0 // STUB: SHH360 0x827daa98
 {
 
 	spline.InterpolationAxis(2);
@@ -37,18 +37,18 @@ void TModulatorCos::GenerateTable() // FUNCTION: SHH 0x10cacfc0
 	m_LookupTable[sizeof(m_LookupTable) - 1] = m_LookupTable[sizeof(m_LookupTable) - 2];
 }
 
-void TModulatorCos::AppendKnot(int nKnot, float x, float y) // FUNCTION: SHH 0x10cacd70
+void TModulatorCos::AppendKnot(int nKnot, float x, float y) // FUNCTION: SHH 0x10cacd70 // FUNCTION: SHH360 0x827da700
 {
 	spline.AppendKnot(nKnot, x, y, 0.0f);
 }
 
 
-void TModulatorCos::ClearKnots() // FUNCTION: SHH 0x10cad060
+void TModulatorCos::ClearKnots() // FUNCTION: SHH 0x10cad060 // FUNCTION: SHH360 0x827dab50
 {
 	spline.ClearKnotList();
 }
 
-float TModulatorCos::GetSplineValue(float aTime) // FUNCTION: SHH 0x10cace80
+float TModulatorCos::GetSplineValue(float aTime) // FUNCTION: SHH 0x10cace80 // STUB: SHH360 0x827da8d0
 {
 	float y = 1.0f;
 
@@ -103,12 +103,12 @@ float TModulatorCos::GetSplineValue(float aTime) // FUNCTION: SHH 0x10cace80
 
 }
 
-int TModulatorCos::GetKnotCount() // FUNCTION: SHH 0x10cace20
+int TModulatorCos::GetKnotCount() // FUNCTION: SHH 0x10cace20 // FUNCTION: SHH360 0x827da800
 {
 	return spline.GetKnotListSize();
 }
 
-bool TModulatorCos::GetKnotPos(int index, TVector& vPos) // FUNCTION: SHH 0x10cace30
+bool TModulatorCos::GetKnotPos(int index, TVector& vPos) // FUNCTION: SHH 0x10cace30 // FUNCTION: SHH360 0x827da808
 {
 	bool bSuccess = false;
 
@@ -127,7 +127,7 @@ bool TModulatorCos::GetKnotPos(int index, TVector& vPos) // FUNCTION: SHH 0x10ca
 	return bSuccess;
 }
 
-bool TModulatorCos::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10cacdb0
+bool TModulatorCos::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10cacdb0 // FUNCTION: SHH360 0x827da710
 {
 	bool bSuccess = TModulatorTable::Serialize(aArchive);
 	if (bSuccess)
@@ -142,4 +142,4 @@ bool TModulatorCos::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10cacdb0
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10cacdf0 ??_ETModulatorCos@@UAEPAXI@Z
+// FUNCTION: SHH 0x10cacdf0 ??_ETModulatorCos@@UAEPAXI@Z // FUNCTION: SHH360 0x827da798

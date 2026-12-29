@@ -30,21 +30,21 @@
 
 
 
-_UI::TUICreditsScript::TUICreditsScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10d8cc10
+_UI::TUICreditsScript::TUICreditsScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10d8cc10 // FUNCTION: SHH360 0x82ac3708
 	: TUISilentHillScript(pMasterScript), m_timeUntilNextCredit(0.0f), m_currentCreditIndex(0), m_currentCreditScreenItemIndex(0)
 {
 }
 
-_UI::TUICreditsScript::~TUICreditsScript() // FUNCTION: SHH 0x10d8cca0
+_UI::TUICreditsScript::~TUICreditsScript() // FUNCTION: SHH 0x10d8cca0 // FUNCTION: SHH360 0x82ac3928
 {
 }
 
 
-void _UI::TUICreditsScript::PreCache() // FUNCTION: SHH 0x10d8cd10
+void _UI::TUICreditsScript::PreCache() // FUNCTION: SHH 0x10d8cd10 // FUNCTION: SHH360 0x82ac2f90
 {
 	IStandard->base.pIF->pRes->PreCache("SHVcredits", RESOURCETYPE_STANDARDTEXT, 0);
 }
-void _UI::TUICreditsScript::OnMapUnload() // FUNCTION: SHH 0x10d8cd80
+void _UI::TUICreditsScript::OnMapUnload() // FUNCTION: SHH 0x10d8cd80 // STUB: SHH360 0x82ac2fe0
 {
 	if (TManager_SilentHill::GameMode() == GAMEMODE_Game)
 	{
@@ -58,7 +58,7 @@ void _UI::TUICreditsScript::OnMapUnload() // FUNCTION: SHH 0x10d8cd80
 	}
 }
 
-void _UI::TUICreditsScript::Init() // FUNCTION: SHH 0x10d8cf70
+void _UI::TUICreditsScript::Init() // FUNCTION: SHH 0x10d8cf70 // FUNCTION: SHH360 0x82ac3e08
 {
 	m_dCreditsList.Clear();
 
@@ -81,7 +81,7 @@ void _UI::TUICreditsScript::Init() // FUNCTION: SHH 0x10d8cf70
 	IStandard->base.pIF->Res()->Unlock(pTextReader.m_pResBase, false, false);
 }
 
-bool _UI::TUICreditsScript::Call(TIDString scriptMessage) // FUNCTION: SHH 0x10d8d1a0
+bool _UI::TUICreditsScript::Call(TIDString scriptMessage) // FUNCTION: SHH 0x10d8d1a0 // FUNCTION: SHH360 0x82ac3970
 {
 
 
@@ -92,7 +92,7 @@ bool _UI::TUICreditsScript::Call(TIDString scriptMessage) // FUNCTION: SHH 0x10d
 	return true;
 }
 
-void _UI::TUICreditsScript::Tick(float elapsed) // FUNCTION: SHH 0x10d8d220
+void _UI::TUICreditsScript::Tick(float elapsed) // FUNCTION: SHH 0x10d8d220 // STUB: SHH360 0x82ac39c0
 {
 	if (GetSilentHillScriptInterface()->GetManager()->GetScreenList()->GetCurrentScreen()->GetName() != TIDStringLiteral("CreditsScreen"))
 	{
@@ -185,7 +185,7 @@ void _UI::TUICreditsScript::Tick(float elapsed) // FUNCTION: SHH 0x10d8d220
 }
 
 
-void _UI::TUICreditsScript::IncrementCreditScreenItemIndex() // FUNCTION: SHH 0x10d8d800
+void _UI::TUICreditsScript::IncrementCreditScreenItemIndex() // FUNCTION: SHH 0x10d8d800 // FUNCTION: SHH360 0x82ac32f0
 {
 	++m_currentCreditScreenItemIndex;
 
@@ -200,7 +200,7 @@ void _UI::TUICreditsScript::IncrementCreditScreenItemIndex() // FUNCTION: SHH 0x
 			m_currentCreditScreenItemIndex = 0;
 	}
 }
-_UI::TUINonLocalizedTextScreenItem* _UI::TUICreditsScript::GetNextCredit() const // FUNCTION: SHH 0x10d8d8a0
+_UI::TUINonLocalizedTextScreenItem* _UI::TUICreditsScript::GetNextCredit() const // FUNCTION: SHH 0x10d8d8a0 // FUNCTION: SHH360 0x82ac3398
 {
 	TUIScreenItem* pCreditsList = GetCreditsListScreenItem();
 
@@ -216,7 +216,7 @@ _UI::TUINonLocalizedTextScreenItem* _UI::TUICreditsScript::GetNextCredit() const
 	return 0;
 }
 
-_UI::TUIControllerMovementTimer* _UI::TUICreditsScript::GetNextCreditMover() const // FUNCTION: SHH 0x10d8d960
+_UI::TUIControllerMovementTimer* _UI::TUICreditsScript::GetNextCreditMover() const // FUNCTION: SHH 0x10d8d960 // FUNCTION: SHH360 0x82ac3458
 {
 	TUIController* pCreditsMoverList = GetCreditsMoverListScreenItem();
 
@@ -232,7 +232,7 @@ _UI::TUIControllerMovementTimer* _UI::TUICreditsScript::GetNextCreditMover() con
 	return 0;
 }
 
-void _UI::TUICreditsScript::ResetCreditMovers() // FUNCTION: SHH 0x10d8da20
+void _UI::TUICreditsScript::ResetCreditMovers() // FUNCTION: SHH 0x10d8da20 // FUNCTION: SHH360 0x82ac3518
 {
 	TUIController* pCreditsListController = GetCreditsMoverListScreenItem();
 
@@ -254,12 +254,12 @@ void _UI::TUICreditsScript::ResetCreditMovers() // FUNCTION: SHH 0x10d8da20
 	}
 }
 
-_UI::TUIScreenItem* _UI::TUICreditsScript::GetCreditsListScreenItem() const // FUNCTION: SHH 0x10d8db60
+_UI::TUIScreenItem* _UI::TUICreditsScript::GetCreditsListScreenItem() const // FUNCTION: SHH 0x10d8db60 // FUNCTION: SHH360 0x82ac3180
 {
 	return rtti_cast<TUIScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("CreditsScreen"))->GetScreenItem("CreditsList"));
 }
 
-_UI::TUIController* _UI::TUICreditsScript::GetCreditsMoverListScreenItem() const // FUNCTION: SHH 0x10d8dc10
+_UI::TUIController* _UI::TUICreditsScript::GetCreditsMoverListScreenItem() const // FUNCTION: SHH 0x10d8dc10 // FUNCTION: SHH360 0x82ac3238
 {
 	return rtti_cast<TUIController>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("CreditsScreen"))->GetController("CreditsMoverList"));
 }
@@ -271,7 +271,7 @@ _UI::TUIController* _UI::TUICreditsScript::GetCreditsMoverListScreenItem() const
 
 
 
-// FUNCTION: SHH 0x10d8e260 ??$rtti_cast@UTUIControllerMovementTimer@_UI@@@@YAPAUTUIControllerMovementTimer@_UI@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10d8e260 ??$rtti_cast@UTUIControllerMovementTimer@_UI@@@@YAPAUTUIControllerMovementTimer@_UI@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82ac3110
 template _UI::TUIControllerMovementTimer* rtti_cast<_UI::TUIControllerMovementTimer>(TRTTI*);
 
-// FUNCTION: SHH 0x10d8e220 ??_ETUICreditsScript@_UI@@UAEPAXI@Z
+// FUNCTION: SHH 0x10d8e220 ??_ETUICreditsScript@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82ac3d98

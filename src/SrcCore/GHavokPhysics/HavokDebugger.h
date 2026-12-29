@@ -329,7 +329,7 @@ bool CheckMonitorStream();
 
 struct TConsoleDebugDisplayHavokPerf : public TConsoleDebugDisplay
 {
-	RTTI_DECLARE_NO_ID(TConsoleDebugDisplayHavokPerf, TConsoleDebugDisplay) // FUNCTION: SHH 0x10f8b800 // FUNCTION: SHH 0x10f8b830 // FUNCTION: SHH 0x10f8b8b0 // FUNCTION: SHH 0x10f8b8e0
+	RTTI_DECLARE_NO_ID(TConsoleDebugDisplayHavokPerf, TConsoleDebugDisplay) // FUNCTION: SHH 0x10f8b800 // FUNCTION: SHH 0x10f8b830 // FUNCTION: SHH 0x10f8b8b0 // FUNCTION: SHH 0x10f8b8e0 // FUNCTION: SHH360 0x829b8c38 // FUNCTION: SHH360 0x829b8c70 // STUB: SHH360 0x829b8d00 // FUNCTION: SHH360 0x829b7eb8
 	TConsoleDebugDisplayHavokPerf();
 	virtual void Show();
 	virtual void Hide();

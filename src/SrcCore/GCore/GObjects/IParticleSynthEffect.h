@@ -10,20 +10,20 @@ struct TFXHandle;
 
 struct TFXDataTrait : public TRTTI
 {
-	// FUNCTION: SHH 0x1073fb70 ?GetTypeInfo@TFXDataTrait@@UBE?AUTTypeInfoPrim@@XZ
-	// FUNCTION: SHH 0x1073fba0 ?IsTypeOf@TFXDataTrait@@UBE_NUTTypeInfoPrim@@@Z
-	// FUNCTION: SHH 0x1073fc40 ?GetParentTypeInfo@TFXDataTrait@@UBE?AUTTypeInfoPrim@@XZ
-	// FUNCTION: SHH 0x1073fc70 ?GetTypeName@TFXDataTrait@@UAEPBDXZ
+	// FUNCTION: SHH 0x1073fb70 ?GetTypeInfo@TFXDataTrait@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826b0ca8
+	// FUNCTION: SHH 0x1073fba0 ?IsTypeOf@TFXDataTrait@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826b0ce0
+	// FUNCTION: SHH 0x1073fc40 ?GetParentTypeInfo@TFXDataTrait@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826b0d78
+	// FUNCTION: SHH 0x1073fc70 ?GetTypeName@TFXDataTrait@@UAEPBDXZ // FUNCTION: SHH360 0x826b06b8
 	RTTI_DECLARE(TFXDataTrait, TRTTI)
 	virtual void Prop_Serialize(TScriptDef*) = 0;
 };
 
 struct TFXKeyTrait : public TFXDataTrait, public TControllerItemInterface<TFXKeyTrait>
 {
-	// FUNCTION: SHH 0x1073fc90 ?GetTypeInfo@TFXKeyTrait@@UBE?AUTTypeInfoPrim@@XZ
-	// FUNCTION: SHH 0x1073fcc0 ?IsTypeOf@TFXKeyTrait@@UBE_NUTTypeInfoPrim@@@Z
-	// FUNCTION: SHH 0x1073fd40 ?GetParentTypeInfo@TFXKeyTrait@@UBE?AUTTypeInfoPrim@@XZ
-	// FUNCTION: SHH 0x1073fd70 ?GetTypeName@TFXKeyTrait@@UAEPBDXZ
+	// FUNCTION: SHH 0x1073fc90 ?GetTypeInfo@TFXKeyTrait@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826b0e80
+	// FUNCTION: SHH 0x1073fcc0 ?IsTypeOf@TFXKeyTrait@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826b0eb8
+	// FUNCTION: SHH 0x1073fd40 ?GetParentTypeInfo@TFXKeyTrait@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826b0f48
+	// FUNCTION: SHH 0x1073fd70 ?GetTypeName@TFXKeyTrait@@UAEPBDXZ // FUNCTION: SHH360 0x826b0e38
 	RTTI_DECLARE(TFXKeyTrait, TFXDataTrait)
 	virtual void Prop_Serialize(TScriptDef* pScriptDef);
 	const TIDString& GetFXData() const { return m_data; }
@@ -33,10 +33,10 @@ private:
 
 struct TFXFileTrait : public TFXDataTrait, public TControllerItemInterface<TFXFileTrait>
 {
-	// FUNCTION: SHH 0x1073fd90 ?GetTypeInfo@TFXFileTrait@@UBE?AUTTypeInfoPrim@@XZ
-	// FUNCTION: SHH 0x1073fdc0 ?IsTypeOf@TFXFileTrait@@UBE_NUTTypeInfoPrim@@@Z
-	// FUNCTION: SHH 0x1073fe40 ?GetParentTypeInfo@TFXFileTrait@@UBE?AUTTypeInfoPrim@@XZ
-	// FUNCTION: SHH 0x1073fe70 ?GetTypeName@TFXFileTrait@@UAEPBDXZ
+	// FUNCTION: SHH 0x1073fd90 ?GetTypeInfo@TFXFileTrait@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826b1058
+	// FUNCTION: SHH 0x1073fdc0 ?IsTypeOf@TFXFileTrait@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826b1090
+	// FUNCTION: SHH 0x1073fe40 ?GetParentTypeInfo@TFXFileTrait@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826b1120
+	// FUNCTION: SHH 0x1073fe70 ?GetTypeName@TFXFileTrait@@UAEPBDXZ // FUNCTION: SHH360 0x826b1010
 	RTTI_DECLARE(TFXFileTrait, TFXDataTrait)
 	virtual void Prop_Serialize(TScriptDef* pScriptDef);
 	const TString& GetFXData() const { return m_data; }
@@ -64,11 +64,11 @@ struct TFXDataController : public TControllerInterface<unsigned int, TFXDataTrai
 
 struct IParticleSynthEffect : public IFXGroup /* +0x0 */
 {
-	// FUNCTION: SHH 0x10740290 ?GetTypeInfo@IParticleSynthEffect@@UBE?AUTTypeInfoPrim@@XZ
-	// FUNCTION: SHH 0x107402c0 ?IsTypeOf@IParticleSynthEffect@@UBE_NUTTypeInfoPrim@@@Z
-	// FUNCTION: SHH 0x10740490 ?GetParentTypeInfo@IParticleSynthEffect@@UBE?AUTTypeInfoPrim@@XZ
-	// FUNCTION: SHH 0x107404c0 ?GetTypeName@IParticleSynthEffect@@UAEPBDXZ
-	// FUNCTION: SHH 0x107404e0 ?IsEditorType@IParticleSynthEffect@@UBE_NXZ
+	// FUNCTION: SHH 0x10740290 ?GetTypeInfo@IParticleSynthEffect@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826b2080
+	// FUNCTION: SHH 0x107402c0 ?IsTypeOf@IParticleSynthEffect@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826b20b8
+	// FUNCTION: SHH 0x10740490 ?GetParentTypeInfo@IParticleSynthEffect@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826b2148
+	// FUNCTION: SHH 0x107404c0 ?GetTypeName@IParticleSynthEffect@@UAEPBDXZ // FUNCTION: SHH360 0x826b1f10
+	// FUNCTION: SHH 0x107404e0 ?IsEditorType@IParticleSynthEffect@@UBE_NXZ // FUNCTION: SHH360 0x826b1f20
 	INSTANCE_DECLARE(IParticleSynthEffect, IFXGroup, true)
 
 	IParticleSynthEffect();

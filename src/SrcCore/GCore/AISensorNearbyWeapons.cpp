@@ -27,12 +27,12 @@
 
 
 
-TAISensorNearbyWeapons::TAISensorNearbyWeapons() // FUNCTION: SHH 0x10692050
+TAISensorNearbyWeapons::TAISensorNearbyWeapons() // FUNCTION: SHH 0x10692050 // STUB: SHH360 0x8263a3a0
 {
 
 }
 
-TAISensorNearbyWeapons::~TAISensorNearbyWeapons() // FUNCTION: SHH 0x106920b0
+TAISensorNearbyWeapons::~TAISensorNearbyWeapons() // FUNCTION: SHH 0x106920b0 // STUB: SHH360 0x8263a3e0
 {
 
 }
@@ -45,7 +45,7 @@ TAISensorNearbyWeapons::~TAISensorNearbyWeapons() // FUNCTION: SHH 0x106920b0
 
 
 
-bool TAISensorNearbyWeapons::UpdateSensor() // FUNCTION: SHH 0x10692110
+bool TAISensorNearbyWeapons::UpdateSensor() // FUNCTION: SHH 0x10692110 // STUB: SHH360 0x8263a878
 {
 	m_dNearbyWeapons.Reserve(8);
 	TAIWMFact factQuery;
@@ -79,7 +79,7 @@ bool TAISensorNearbyWeapons::UpdateSensor() // FUNCTION: SHH 0x10692110
 
 
 
-void TAISensorNearbyWeapons::CreateWeaponMemoryFacts(const TArray<IObject *>& dList) // FUNCTION: SHH 0x106922c0
+void TAISensorNearbyWeapons::CreateWeaponMemoryFacts(const TArray<IObject *>& dList) // FUNCTION: SHH 0x106922c0 // FUNCTION: SHH360 0x8263a450
 {
 	IObject* pWeapon = 0;
 	float fMaxDistSq = 0.0f;
@@ -125,7 +125,7 @@ void TAISensorNearbyWeapons::CreateWeaponMemoryFacts(const TArray<IObject *>& dL
 
 
 
-void TAISensorNearbyWeapons::FilterWeapons(TArray<IObject *>& dList) // FUNCTION: SHH 0x106924a0
+void TAISensorNearbyWeapons::FilterWeapons(TArray<IObject *>& dList) // FUNCTION: SHH 0x106924a0 // STUB: SHH360 0x8263a680
 {
 	IWeapon* pWeapon = 0;
 
@@ -171,4 +171,4 @@ void TAISensorNearbyWeapons::FilterWeapons(TArray<IObject *>& dList) // FUNCTION
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x106928c0 ??_ETAISensorNearbyWeapons@@UAEPAXI@Z
+// FUNCTION: SHH 0x106928c0 ??_ETAISensorNearbyWeapons@@UAEPAXI@Z // STUB: SHH360 0x8263a3f0

@@ -16,11 +16,11 @@ public:
 	TFXParticleEmitterMesh();
 
 	virtual bool GetVector(TVector& aPosition, TVector& aVector);
-	virtual void UpdateEmitter() {} // FUNCTION: SHH 0x10feb7a0
+	virtual void UpdateEmitter() {} // FUNCTION: SHH 0x10feb7a0 // FUNCTION: SHH360 0x8282b9f0
 	virtual TVector* GetDims();
 	virtual void SetMesh(TResource<TRndModel>& pMeshInstance);
 	virtual TResource<TRndModel>& GetMesh();
-	virtual void GetOptionsList(TOptionsList&) {} // FUNCTION: SHH 0x10feb7b0
+	virtual void GetOptionsList(TOptionsList&) {} // FUNCTION: SHH 0x10feb7b0 // FUNCTION: SHH360 0x8282b9f8
 
 
 

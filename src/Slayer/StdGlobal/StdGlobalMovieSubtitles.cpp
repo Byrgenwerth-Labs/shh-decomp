@@ -5,7 +5,7 @@
 #include "../Standard/StdTextReader.h"
 #include "../Standard/StdSimple.h"
 // include: c:\slayer\PC\Slayer\Standard
-bool TMovieSubtitleManager::Query(const char* pMovieName, TArray<TMovieSubtitleManager::TLineEntry>& dEntry) // FUNCTION: SHH 0x10f091d0
+bool TMovieSubtitleManager::Query(const char* pMovieName, TArray<TMovieSubtitleManager::TLineEntry>& dEntry) // FUNCTION: SHH 0x10f091d0 // FUNCTION: SHH360 0x82a13238
 {
 	TMovieData* pDst;
 	if (!m_hMovie.Find(pDst, pMovieName))
@@ -16,14 +16,14 @@ bool TMovieSubtitleManager::Query(const char* pMovieName, TArray<TMovieSubtitleM
 }
 
 
-const char* TMovieSubtitleManager::String(unsigned short idx) // FUNCTION: SHH 0x10f09210
+const char* TMovieSubtitleManager::String(unsigned short idx) // FUNCTION: SHH 0x10f09210 // FUNCTION: SHH360 0x82a121a0
 {
 	return m_stringTable[idx];
 }
 
 
 
-void TMovieSubtitleManager::PreCache() // FUNCTION: SHH 0x10f09270
+void TMovieSubtitleManager::PreCache() // FUNCTION: SHH 0x10f09270 // FUNCTION: SHH360 0x82a116a0
 {
 	IStandard->base.pIF->pRes->PreCache("cinematic_dialog.csv", RESOURCETYPE_CSVFILE, 0);
 
@@ -31,7 +31,7 @@ void TMovieSubtitleManager::PreCache() // FUNCTION: SHH 0x10f09270
 }
 
 
-TMovieSubtitleManager* TMovieSubtitleManager::Create() // FUNCTION: SHH 0x10f092d0
+TMovieSubtitleManager* TMovieSubtitleManager::Create() // FUNCTION: SHH 0x10f092d0 // FUNCTION: SHH360 0x82a12d10
 {
 	TTextReaderParams textParams(",", "'\"", " 	", "#");
 	textParams.strSeparators = ",";
@@ -103,34 +103,34 @@ TMovieSubtitleManager* TMovieSubtitleManager::Create() // FUNCTION: SHH 0x10f092
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10f09b00 ??0TMovieSubtitleManager@@QAE@XZ
+// FUNCTION: SHH 0x10f09b00 ??0TMovieSubtitleManager@@QAE@XZ // FUNCTION: SHH360 0x82a127c8
 // FUNCTION: SHH 0x10f09c50 ??1TLineEntry@TMovieSubtitleManager@@QAE@XZ
-// FUNCTION: SHH 0x10f0a070 ??_G?$THashString@PAUTMovieSpeakerData@TMovieSubtitleManager@@$0CF@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f0a0b0 ??_G?$THashString@PAUTMovieData@TMovieSubtitleManager@@$0CF@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f0b0c0 ??4TLineEntry@TMovieSubtitleManager@@QAEAAU01@ABU01@@Z
-// FUNCTION: SHH 0x10f09c70 ??1?$THashString@PAUTMovieSpeakerData@TMovieSubtitleManager@@$0CF@@@UAE@XZ
-// FUNCTION: SHH 0x10f09d30 ??1?$THashString@PAUTMovieData@TMovieSubtitleManager@@$0CF@@@UAE@XZ
-// FUNCTION: SHH 0x10f09df0 ?Find@?$THashString@PAUTMovieData@TMovieSubtitleManager@@$0CF@@@QBE_NAAPAUTMovieData@TMovieSubtitleManager@@PBD@Z
-// FUNCTION: SHH 0x10f09eb0 ?Insert@?$THashString@PAUTMovieData@TMovieSubtitleManager@@$0CF@@@QAEXPBDPAUTMovieData@TMovieSubtitleManager@@@Z
-// FUNCTION: SHH 0x10f0a0f0 ?Clear@?$THashString@PAUTMovieSpeakerData@TMovieSubtitleManager@@$0CF@@@QAEXXZ
-// FUNCTION: SHH 0x10f0a240 ?HashKey@?$THashString@PAUTMovieData@TMovieSubtitleManager@@$0CF@@@QBEIPBD@Z
-// FUNCTION: SHH 0x10f0a310 ?Clear@?$THashString@PAUTMovieData@TMovieSubtitleManager@@$0CF@@@QAEXXZ
-// FUNCTION: SHH 0x10f0a460 ??1?$THashAllocator@PAUTMovieSpeakerData@TMovieSubtitleManager@@@@QAE@XZ
-// FUNCTION: SHH 0x10f0a4c0 ??1?$THashAllocator@PAUTMovieData@TMovieSubtitleManager@@@@QAE@XZ
-// FUNCTION: SHH 0x10f0a520 ?Allocate@?$THashAllocator@PAUTMovieData@TMovieSubtitleManager@@@@QAEPAU?$THashNode@PAUTMovieData@TMovieSubtitleManager@@@@XZ
-// FUNCTION: SHH 0x10f0a5e0 ?Free@?$THashAllocator@PAUTMovieSpeakerData@TMovieSubtitleManager@@@@QAEPAU?$THashNode@PAUTMovieSpeakerData@TMovieSubtitleManager@@@@PAU2@@Z
-// FUNCTION: SHH 0x10f0a660 ?Free@?$THashAllocator@PAUTMovieData@TMovieSubtitleManager@@@@QAEPAU?$THashNode@PAUTMovieData@TMovieSubtitleManager@@@@PAU2@@Z
-// FUNCTION: SHH 0x10f0a6e0 ??4?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QAEAAU0@ABU0@@Z // The current caller and inline paths do not emit this template instance out of line.
-// FUNCTION: SHH 0x10f0a7c0 ?Add@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QAEHABUTLineEntry@TMovieSubtitleManager@@@Z
-// FUNCTION: SHH 0x10f0a950 ?InsertAtIndex@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QAEXHABUTLineEntry@TMovieSubtitleManager@@@Z
-// FUNCTION: SHH 0x10f0aa50 ?Reset@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QAEXXZ
-// FUNCTION: SHH 0x10f0ab10 ?Add@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QAEXABU1@@Z // The current caller and inline paths do not emit this template instance out of line.
-// FUNCTION: SHH 0x10f0aba0 ?Insert@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QAEPAUTLineEntry@TMovieSubtitleManager@@PAU23@ABU23@@Z
-// FUNCTION: SHH 0x10f0ae50 ?Erase@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QAEXPAUTLineEntry@TMovieSubtitleManager@@0@Z
-// FUNCTION: SHH 0x10f0af40 ?Expand@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@AAEXH@Z
-// FUNCTION: SHH 0x10f0afe0 ?MoveToNewBuffer@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@AAEXXZ
-// FUNCTION: SHH 0x10f0b130 ?SetAllocLength@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QAEXH@Z
-// FUNCTION: SHH 0x10f0b300 ?Allocate@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@CAPAUTLineEntry@TMovieSubtitleManager@@H@Z
-// FUNCTION: SHH 0x10f0b350 ??$Add@PBUTLineEntry@TMovieSubtitleManager@@@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QAEXPBUTLineEntry@TMovieSubtitleManager@@0@Z
-// FUNCTION: SHH 0x10f0b390 ??$MoveBackwards@PAUTLineEntry@TMovieSubtitleManager@@PAU12@@opt@@YAXPAUTLineEntry@TMovieSubtitleManager@@00@Z
-// FUNCTION: SHH 0x10f0b440 ??$Move@PAUTLineEntry@TMovieSubtitleManager@@PAU12@@opt@@YAXPAUTLineEntry@TMovieSubtitleManager@@00@Z
+// FUNCTION: SHH 0x10f0a070 ??_G?$THashString@PAUTMovieSpeakerData@TMovieSubtitleManager@@$0CF@@@UAEPAXI@Z // FUNCTION: SHH360 0x82a12308
+// FUNCTION: SHH 0x10f0a0b0 ??_G?$THashString@PAUTMovieData@TMovieSubtitleManager@@$0CF@@@UAEPAXI@Z // FUNCTION: SHH360 0x82a12358
+// FUNCTION: SHH 0x10f0b0c0 ??4TLineEntry@TMovieSubtitleManager@@QAEAAU01@ABU01@@Z // FUNCTION: SHH360 0x82a11b08
+// FUNCTION: SHH 0x10f09c70 ??1?$THashString@PAUTMovieSpeakerData@TMovieSubtitleManager@@$0CF@@@UAE@XZ // FUNCTION: SHH360 0x82a12208
+// FUNCTION: SHH 0x10f09d30 ??1?$THashString@PAUTMovieData@TMovieSubtitleManager@@$0CF@@@UAE@XZ // FUNCTION: SHH360 0x82a12288
+// FUNCTION: SHH 0x10f09df0 ?Find@?$THashString@PAUTMovieData@TMovieSubtitleManager@@$0CF@@@QBE_NAAPAUTMovieData@TMovieSubtitleManager@@PBD@Z // FUNCTION: SHH360 0x82a11bd8
+// FUNCTION: SHH 0x10f09eb0 ?Insert@?$THashString@PAUTMovieData@TMovieSubtitleManager@@$0CF@@@QAEXPBDPAUTMovieData@TMovieSubtitleManager@@@Z // FUNCTION: SHH360 0x82a11c70
+// FUNCTION: SHH 0x10f0a0f0 ?Clear@?$THashString@PAUTMovieSpeakerData@TMovieSubtitleManager@@$0CF@@@QAEXXZ // FUNCTION: SHH360 0x82a11e68
+// FUNCTION: SHH 0x10f0a240 ?HashKey@?$THashString@PAUTMovieData@TMovieSubtitleManager@@$0CF@@@QBEIPBD@Z // FUNCTION: SHH360 0x82a11818
+// FUNCTION: SHH 0x10f0a310 ?Clear@?$THashString@PAUTMovieData@TMovieSubtitleManager@@$0CF@@@QAEXXZ // FUNCTION: SHH360 0x82a11f70
+// FUNCTION: SHH 0x10f0a460 ??1?$THashAllocator@PAUTMovieSpeakerData@TMovieSubtitleManager@@@@QAE@XZ // FUNCTION: SHH360 0x82a11918
+// FUNCTION: SHH 0x10f0a4c0 ??1?$THashAllocator@PAUTMovieData@TMovieSubtitleManager@@@@QAE@XZ // FUNCTION: SHH360 0x82a11988
+// FUNCTION: SHH 0x10f0a520 ?Allocate@?$THashAllocator@PAUTMovieData@TMovieSubtitleManager@@@@QAEPAU?$THashNode@PAUTMovieData@TMovieSubtitleManager@@@@XZ // FUNCTION: SHH360 0x82a119e0
+// FUNCTION: SHH 0x10f0a5e0 ?Free@?$THashAllocator@PAUTMovieSpeakerData@TMovieSubtitleManager@@@@QAEPAU?$THashNode@PAUTMovieSpeakerData@TMovieSubtitleManager@@@@PAU2@@Z // FUNCTION: SHH360 0x82a11a58
+// FUNCTION: SHH 0x10f0a660 ?Free@?$THashAllocator@PAUTMovieData@TMovieSubtitleManager@@@@QAEPAU?$THashNode@PAUTMovieData@TMovieSubtitleManager@@@@PAU2@@Z // FUNCTION: SHH360 0x82a11a98
+// FUNCTION: SHH 0x10f0a6e0 ??4?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QAEAAU0@ABU0@@Z // The current caller and inline paths do not emit this template instance out of line. // FUNCTION: SHH360 0x82a131a8
+// FUNCTION: SHH 0x10f0a7c0 ?Add@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QAEHABUTLineEntry@TMovieSubtitleManager@@@Z // FUNCTION: SHH360 0x82a12980
+// FUNCTION: SHH 0x10f0a950 ?InsertAtIndex@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QAEXHABUTLineEntry@TMovieSubtitleManager@@@Z // FUNCTION: SHH360 0x82a12c10
+// FUNCTION: SHH 0x10f0aa50 ?Reset@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QAEXXZ // FUNCTION: SHH360 0x82a12458
+// FUNCTION: SHH 0x10f0ab10 ?Add@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QAEXABU1@@Z // The current caller and inline paths do not emit this template instance out of line. // FUNCTION: SHH360 0x82a12ca8
+// FUNCTION: SHH 0x10f0aba0 ?Insert@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QAEPAUTLineEntry@TMovieSubtitleManager@@PAU23@ABU23@@Z // FUNCTION: SHH360 0x82a12a98
+// FUNCTION: SHH 0x10f0ae50 ?Erase@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QAEXPAUTLineEntry@TMovieSubtitleManager@@0@Z // FUNCTION: SHH360 0x82a124e8
+// FUNCTION: SHH 0x10f0af40 ?Expand@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@AAEXH@Z // STUB: SHH360 0x82a128c0
+// FUNCTION: SHH 0x10f0afe0 ?MoveToNewBuffer@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@AAEXXZ // FUNCTION: SHH360 0x82a125d8
+// FUNCTION: SHH 0x10f0b130 ?SetAllocLength@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QAEXH@Z // FUNCTION: SHH360 0x82a12688
+// FUNCTION: SHH 0x10f0b300 ?Allocate@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@CAPAUTLineEntry@TMovieSubtitleManager@@H@Z // FUNCTION: SHH360 0x82a11b78
+// FUNCTION: SHH 0x10f0b350 ??$Add@PBUTLineEntry@TMovieSubtitleManager@@@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QAEXPBUTLineEntry@TMovieSubtitleManager@@0@Z // FUNCTION: SHH360 0x82a12bd0
+// FUNCTION: SHH 0x10f0b390 ??$MoveBackwards@PAUTLineEntry@TMovieSubtitleManager@@PAU12@@opt@@YAXPAUTLineEntry@TMovieSubtitleManager@@00@Z // FUNCTION: SHH360 0x82a123a8
+// FUNCTION: SHH 0x10f0b440 ??$Move@PAUTLineEntry@TMovieSubtitleManager@@PAU12@@opt@@YAXPAUTLineEntry@TMovieSubtitleManager@@00@Z // FUNCTION: SHH360 0x82a12428

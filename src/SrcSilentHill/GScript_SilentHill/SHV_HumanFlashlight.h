@@ -47,7 +47,7 @@ struct AlexFlashlightVariables
 };
 
 // shv_humanflashlight.h:118
-inline AlexFlashlightVariables::AlexFlashlightVariables() // FUNCTION: SHH 0x108d3fe0
+inline AlexFlashlightVariables::AlexFlashlightVariables() // FUNCTION: SHH 0x108d3fe0 // FUNCTION: SHH360 0x82c673d0
 	: pMe(0), TargetState(0), TargetTimerMax(30), TargetTimer(0), TargetLoc(0.0f, 0.0f, 0.0f), TargetOldLoc(0.0f, 0.0f, 0.0f),
 	HasBeenSetUp(false), IsOn(false), PlayerInputBlocked(false), PreBlockState(false), IsPrecisionOn(false), IsSuspended(false),
 	IsLocked(false), iCurStalkTargID(0), iCurFLTargBoneID(0), bInGrappleKeepOnTargBone(true), IsInFlicker(false),

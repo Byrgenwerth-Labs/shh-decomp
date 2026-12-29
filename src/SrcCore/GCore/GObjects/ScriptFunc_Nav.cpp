@@ -28,7 +28,7 @@
 
 
 
-const TVector& scripting::TScriptCharacter::Nav_HitWallNormal() // FUNCTION: SHH 0x105c8740
+const TVector& scripting::TScriptCharacter::Nav_HitWallNormal() // FUNCTION: SHH 0x105c8740 // FUNCTION: SHH360 0x825aa340
 {
 	return m_scriptData->hitWallNormal;
 }
@@ -41,7 +41,7 @@ const TVector& scripting::TScriptCharacter::Nav_HitWallNormal() // FUNCTION: SHH
 
 
 
-const char* scripting::TScriptCharacter::Nav_ParentType() // FUNCTION: SHH 0x105c8760
+const char* scripting::TScriptCharacter::Nav_ParentType() // FUNCTION: SHH 0x105c8760 // FUNCTION: SHH360 0x825aa820
 {
 	IObject* pParent = m_owner->Hier_GetParent();
 	if (pParent)
@@ -65,14 +65,14 @@ const char* scripting::TScriptCharacter::Nav_ParentType() // FUNCTION: SHH 0x105
 
 
 
-bool scripting::TScriptCharacter::Nav_IsSlipping() // FUNCTION: SHH 0x105c87b0
+bool scripting::TScriptCharacter::Nav_IsSlipping() // FUNCTION: SHH 0x105c87b0 // FUNCTION: SHH360 0x825aa350
 {
 	enum { NAV_SLIPPING = 0x80 };
 	return (m_scriptData->flags & NAV_SLIPPING) != 0;
 }
 
 
-const TVector& scripting::TScriptCharacter::Nav_SlipDirNormal() // FUNCTION: SHH 0x105c87d0
+const TVector& scripting::TScriptCharacter::Nav_SlipDirNormal() // FUNCTION: SHH 0x105c87d0 // FUNCTION: SHH360 0x825aa360
 {
 	return m_scriptData->slipDirNormal;
 }
@@ -83,14 +83,14 @@ const TVector& scripting::TScriptCharacter::Nav_SlipDirNormal() // FUNCTION: SHH
 
 
 
-bool scripting::TScriptCharacter::Nav_HitWall() // FUNCTION: SHH 0x105c87f0
+bool scripting::TScriptCharacter::Nav_HitWall() // FUNCTION: SHH 0x105c87f0 // FUNCTION: SHH360 0x825aa370
 {
 	enum { NAV_HIT_WALL = 0x02 };
 	return (m_scriptData->flags & NAV_HIT_WALL) != 0;
 }
 
 
-float scripting::TScriptCharacter::Nav_HitWallAngle() // FUNCTION: SHH 0x105c8810
+float scripting::TScriptCharacter::Nav_HitWallAngle() // FUNCTION: SHH 0x105c8810 // FUNCTION: SHH360 0x825aa380
 {
 	return m_scriptData->hitWallAngle * static_cast<float>(180.0 / 3.14159265358979323846);
 }
@@ -99,7 +99,7 @@ float scripting::TScriptCharacter::Nav_HitWallAngle() // FUNCTION: SHH 0x105c881
 
 
 
-bool scripting::TScriptCharacter::Nav_IsBlocked(const TVector& v, bool bFirst) // FUNCTION: SHH 0x105c8840
+bool scripting::TScriptCharacter::Nav_IsBlocked(const TVector& v, bool bFirst) // FUNCTION: SHH 0x105c8840 // FUNCTION: SHH360 0x825aa4d8
 {
 	enum { NAV_HIT_WALL = 0x02 };
 
@@ -124,14 +124,14 @@ bool scripting::TScriptCharacter::Nav_IsBlocked(const TVector& v, bool bFirst) /
 	}
 	return false;
 }
-bool scripting::TScriptCharacter::InFallingDeath() // FUNCTION: SHH 0x105c8990
+bool scripting::TScriptCharacter::InFallingDeath() // FUNCTION: SHH 0x105c8990 // FUNCTION: SHH360 0x825aa398
 {
 	return m_owner->m_bFallingDeath;
 }
 
 
 
-bool scripting::TScriptCharacter::UseTrigger() // FUNCTION: SHH 0x105c89b0
+bool scripting::TScriptCharacter::UseTrigger() // FUNCTION: SHH 0x105c89b0 // FUNCTION: SHH360 0x825aa878
 {
 
 
@@ -150,7 +150,7 @@ bool scripting::TScriptCharacter::UseTrigger() // FUNCTION: SHH 0x105c89b0
 
 
 
-void scripting::TScriptCharacter::WallSplat_DefineRule(scripting::TSequence* sequence, int tween, int skip, bool bUpperBody, bool bLowerBody, float angle, float fov, const TBitField<96>& requiredCategory, const TBitField<96>& preventCategory, float minVelocity, int m_fallMode, bool bTempRule, const char* pScript) // FUNCTION: SHH 0x105c8a50
+void scripting::TScriptCharacter::WallSplat_DefineRule(scripting::TSequence* sequence, int tween, int skip, bool bUpperBody, bool bLowerBody, float angle, float fov, const TBitField<96>& requiredCategory, const TBitField<96>& preventCategory, float minVelocity, int m_fallMode, bool bTempRule, const char* pScript) // FUNCTION: SHH 0x105c8a50 // FUNCTION: SHH360 0x825aaf98
 {
 	ASSERTMSG(bUpperBody || bLowerBody, TErrorString("You can't have Upper Body and Lower Body false for the WallSplat_DefineRule because that would be no splat."));
 	
@@ -175,7 +175,7 @@ void scripting::TScriptCharacter::WallSplat_DefineRule(scripting::TSequence* seq
 }
 
 
-void scripting::TScriptCharacter::WallSplat_RemoveRule(scripting::TSequence* seq) // FUNCTION: SHH 0x105c8d50
+void scripting::TScriptCharacter::WallSplat_RemoveRule(scripting::TSequence* seq) // FUNCTION: SHH 0x105c8d50 // FUNCTION: SHH360 0x825aacb8
 {
 	TArray<TCharScript_Navigation::TRule_WallSplat>& rules = m_scriptData->nav.dRule_WallSplat;
 	TCharScript_Navigation::TRule_WallSplat* it = rules.Begin();
@@ -199,21 +199,21 @@ void scripting::TScriptCharacter::WallSplat_RemoveRule(scripting::TSequence* seq
 
 
 
-bool scripting::TScriptCharacter::Phys_IsActive() // FUNCTION: SHH 0x105c8de0
+bool scripting::TScriptCharacter::Phys_IsActive() // FUNCTION: SHH 0x105c8de0 // FUNCTION: SHH360 0x825aa3a8
 {
 	return m_owner->m_pPhysicsControl != 0;
 }
 
 // FUNCTION: SHH 0x105c9170 ??1TRule_WallSplat@TCharScript_Navigation@@QAE@XZ
-// FUNCTION: SHH 0x105c9190 ?Add@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@QAEHABUTRule_WallSplat@TCharScript_Navigation@@@Z
-// FUNCTION: SHH 0x105c93b0 ?InsertAtIndex@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@QAEXHABUTRule_WallSplat@TCharScript_Navigation@@@Z
-// FUNCTION: SHH 0x105c94b0 ??$rtti_cast@UITriggerActivate@@@@YAPAUITriggerActivate@@PAUTRTTI@@@Z
-// FUNCTION: SHH 0x105c9520 ??0TRule_WallSplat@TCharScript_Navigation@@QAE@ABU01@@Z
-// FUNCTION: SHH 0x105c9670 ?Insert@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@QAEPAUTRule_WallSplat@TCharScript_Navigation@@PAU23@ABU23@@Z
-// FUNCTION: SHH 0x105c99c0 ?Expand@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@AAEXH@Z
-// FUNCTION: SHH 0x105c9a60 ?MoveToNewBuffer@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@AAEXXZ
-// FUNCTION: SHH 0x105c9ae0 ?SetAllocLength@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@QAEXH@Z
-// FUNCTION: SHH 0x105c9c50 ?Allocate@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@CAPAUTRule_WallSplat@TCharScript_Navigation@@H@Z
-// FUNCTION: SHH 0x105c9ca0 ??$UninitializedCopy@PAUTRule_WallSplat@TCharScript_Navigation@@PAU12@@opt@@YAXPAUTRule_WallSplat@TCharScript_Navigation@@00@Z
-// FUNCTION: SHH 0x105c9d60 ??$MoveBackwardsOpt@PAUTRule_WallSplat@TCharScript_Navigation@@PAU12@@detail@opt@@YAXPAUTRule_WallSplat@TCharScript_Navigation@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x105c9e30 ??$MoveOpt@PAUTRule_WallSplat@TCharScript_Navigation@@PAU12@@detail@opt@@YAXPAUTRule_WallSplat@TCharScript_Navigation@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x105c9190 ?Add@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@QAEHABUTRule_WallSplat@TCharScript_Navigation@@@Z // FUNCTION: SHH360 0x825aad28
+// FUNCTION: SHH 0x105c93b0 ?InsertAtIndex@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@QAEXHABUTRule_WallSplat@TCharScript_Navigation@@@Z // FUNCTION: SHH360 0x825aaf00
+// FUNCTION: SHH 0x105c94b0 ??$rtti_cast@UITriggerActivate@@@@YAPAUITriggerActivate@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x825aa5b0
+// FUNCTION: SHH 0x105c9520 ??0TRule_WallSplat@TCharScript_Navigation@@QAE@ABU01@@Z // FUNCTION: SHH360 0x825aa3c0
+// FUNCTION: SHH 0x105c9670 ?Insert@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@QAEPAUTRule_WallSplat@TCharScript_Navigation@@PAU23@ABU23@@Z // FUNCTION: SHH360 0x825aadf8
+// FUNCTION: SHH 0x105c99c0 ?Expand@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@AAEXH@Z // STUB: SHH360 0x825aac10
+// FUNCTION: SHH 0x105c9a60 ?MoveToNewBuffer@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@AAEXXZ // FUNCTION: SHH360 0x825aaa60
+// FUNCTION: SHH 0x105c9ae0 ?SetAllocLength@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@QAEXH@Z // FUNCTION: SHH360 0x825aaaf0
+// FUNCTION: SHH 0x105c9c50 ?Allocate@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@CAPAUTRule_WallSplat@TCharScript_Navigation@@H@Z // FUNCTION: SHH360 0x825aa498
+// FUNCTION: SHH 0x105c9ca0 ??$UninitializedCopy@PAUTRule_WallSplat@TCharScript_Navigation@@PAU12@@opt@@YAXPAUTRule_WallSplat@TCharScript_Navigation@@00@Z // FUNCTION: SHH360 0x825aa9e0
+// FUNCTION: SHH 0x105c9d60 ??$MoveBackwardsOpt@PAUTRule_WallSplat@TCharScript_Navigation@@PAU12@@detail@opt@@YAXPAUTRule_WallSplat@TCharScript_Navigation@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x825aa620
+// FUNCTION: SHH 0x105c9e30 ??$MoveOpt@PAUTRule_WallSplat@TCharScript_Navigation@@PAU12@@detail@opt@@YAXPAUTRule_WallSplat@TCharScript_Navigation@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x825aa6c8

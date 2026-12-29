@@ -75,22 +75,22 @@ unsigned char ConvertOptionCommandToGameCommand(EOptionsScreenCommandType eType)
 }
 
 }
-_UI::TUIOptionToggleScript::TUIOptionToggleScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10dab7c0
+_UI::TUIOptionToggleScript::TUIOptionToggleScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10dab7c0 // STUB: SHH360 0x82ad7870
 	: TUISilentHillScript(pMasterScript)
 {
 }
 
-_UI::TUIOptionToggleScript::~TUIOptionToggleScript() // FUNCTION: SHH 0x10dab7f0
+_UI::TUIOptionToggleScript::~TUIOptionToggleScript() // FUNCTION: SHH 0x10dab7f0 // STUB: SHH360 0x82ad7908
 {
 }
-void _UI::TUIOptionToggleScript::Init() // FUNCTION: SHH 0x10dab820
+void _UI::TUIOptionToggleScript::Init() // FUNCTION: SHH 0x10dab820 // STUB: SHH360 0x82ad8760
 {
 	m_dOptionToggleList[Toggle_InvertedAim] = rtti_cast<TUITextScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("GameOptionsScreen"))->GetScreenItem("AimToggle"));
 	m_dOptionToggleList[Toggle_Subtitles] = rtti_cast<TUITextScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("GameOptionsScreen"))->GetScreenItem("SubtitlesToggle"));
 	m_dOptionToggleList[Toggle_Vibration] = rtti_cast<TUITextScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("GameOptionsScreen"))->GetScreenItem("VibrationToggle"));
 }
 
-bool _UI::TUIOptionToggleScript::Call(TIDString message) // FUNCTION: SHH 0x10dab9c0
+bool _UI::TUIOptionToggleScript::Call(TIDString message) // FUNCTION: SHH 0x10dab9c0 // STUB: SHH360 0x82ad8908
 {
 	if (message == TIDStringLiteral("UpdateToggleList"))
 	{
@@ -127,14 +127,14 @@ bool _UI::TUIOptionToggleScript::Call(TIDString message) // FUNCTION: SHH 0x10da
 	return true;
 }
 
-void _UI::TUIOptionToggleScript::UpdateToggleList() // FUNCTION: SHH 0x10dabf50
+void _UI::TUIOptionToggleScript::UpdateToggleList() // FUNCTION: SHH 0x10dabf50 // STUB: SHH360 0x82ad84a8
 {
 	UpdateToggle(Toggle_InvertedAim, IStandard->base.pIF->pDynamicParams->cameraInvertFirstVert);
 	UpdateToggle(Toggle_Subtitles, IStandard->base.pIF->pDynamicParams->subTitles);
 	UpdateToggle(Toggle_Vibration, IStandard->base.pIF->pDynamicParams->rumble);
 }
 
-void _UI::TUIOptionToggleScript::UpdateToggle(_UI::EOptionsScreenToggleType eType, bool bOn) // FUNCTION: SHH 0x10dabfc0
+void _UI::TUIOptionToggleScript::UpdateToggle(_UI::EOptionsScreenToggleType eType, bool bOn) // FUNCTION: SHH 0x10dabfc0 // STUB: SHH360 0x82ad7978
 {
 	if (!m_dOptionToggleList[eType])
 	{
@@ -147,7 +147,7 @@ void _UI::TUIOptionToggleScript::UpdateToggle(_UI::EOptionsScreenToggleType eTyp
 		m_dOptionToggleList[eType]->SetText(TIDStringLiteral("IDS_SHELL_OFF"));
 }
 
-void _UI::TUIOptionToggleScript::SwitchToggle(_UI::EOptionsScreenToggleType eType) // FUNCTION: SHH 0x10dac150
+void _UI::TUIOptionToggleScript::SwitchToggle(_UI::EOptionsScreenToggleType eType) // FUNCTION: SHH 0x10dac150 // STUB: SHH360 0x82ad7a58
 {
 	bool bValue;
 	switch (eType)
@@ -206,16 +206,16 @@ void _UI::TUIOptionToggleScript::SwitchToggle(_UI::EOptionsScreenToggleType eTyp
 
 
 
-_UI::TUIOptionSliderScript::~TUIOptionSliderScript() // FUNCTION: SHH 0x10dac300
+_UI::TUIOptionSliderScript::~TUIOptionSliderScript() // FUNCTION: SHH 0x10dac300 // STUB: SHH360 0x82ad7c20
 {
 }
 
 
-void _UI::TUIOptionSliderScript::Init() // FUNCTION: SHH 0x10dac330
+void _UI::TUIOptionSliderScript::Init() // FUNCTION: SHH 0x10dac330 // STUB: SHH360 0x82ad8c40
 {
 }
 
-bool _UI::TUIOptionSliderScript::Call(TIDString message) // FUNCTION: SHH 0x10dac340
+bool _UI::TUIOptionSliderScript::Call(TIDString message) // FUNCTION: SHH 0x10dac340 // STUB: SHH360 0x82ad8f68
 {
 	if (message == TIDStringLiteral("UpdateSliderList"))
 	{
@@ -285,7 +285,7 @@ bool _UI::TUIOptionSliderScript::Call(TIDString message) // FUNCTION: SHH 0x10da
 	return true;
 }
 
-_UI::TUIOptionSliderScript::TUIOptionSliderScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10dac290
+_UI::TUIOptionSliderScript::TUIOptionSliderScript(TUISilentHillScriptInterface* pMasterScript) // FUNCTION: SHH 0x10dac290 // STUB: SHH360 0x82ad7b88
 	: TUISilentHillScript(pMasterScript)
 {
 	for (int i = 0; i < Slider_Count; ++i)
@@ -507,7 +507,7 @@ void _UI::TUIOptionSliderScript::Tick(float elapsed) // FUNCTION: SHH 0x10dad260
 	}
 }
 
-void _UI::TUIOptionSliderScript::UpdateSliderList() // FUNCTION: SHH 0x10dad990
+void _UI::TUIOptionSliderScript::UpdateSliderList() // FUNCTION: SHH 0x10dad990 // STUB: SHH360 0x82ad8578
 {
 	if (TManager_SilentHill::GameMode() == 0)
 	{
@@ -564,7 +564,7 @@ void _UI::TUIOptionSliderScript::UpdateSliderList() // FUNCTION: SHH 0x10dad990
 	}
 }
 
-void _UI::TUIOptionSliderScript::UpdateSlider(_UI::EOptionsScreenSliderType eType, float percent) // FUNCTION: SHH 0x10dae5f0
+void _UI::TUIOptionSliderScript::UpdateSlider(_UI::EOptionsScreenSliderType eType, float percent) // FUNCTION: SHH 0x10dae5f0 // STUB: SHH360 0x82ad7c30
 {
 	percent = MClamp(percent, 0.0, 1.0);
 
@@ -574,7 +574,7 @@ void _UI::TUIOptionSliderScript::UpdateSlider(_UI::EOptionsScreenSliderType eTyp
 	if (m_dOptionSliderList[eType]) m_dOptionSliderList[eType]->SetBaseXCoordinate(xCoordinate);
 }
 
-void _UI::TUIOptionSliderScript::IncrementSlider(_UI::EOptionsScreenSliderType eType, float& currentValue, float minValue, float maxValue) // FUNCTION: SHH 0x10dae6b0
+void _UI::TUIOptionSliderScript::IncrementSlider(_UI::EOptionsScreenSliderType eType, float& currentValue, float minValue, float maxValue) // FUNCTION: SHH 0x10dae6b0 // STUB: SHH360 0x82ad7c90
 {
 	if (currentValue > maxValue)
 		currentValue = maxValue;
@@ -589,7 +589,7 @@ void _UI::TUIOptionSliderScript::IncrementSlider(_UI::EOptionsScreenSliderType e
 	UpdateSlider(eType, (currentValue - minValue) / (maxValue - minValue));
 }
 
-void _UI::TUIOptionSliderScript::DecrementSlider(_UI::EOptionsScreenSliderType eType, float& currentValue, float minValue, float maxValue) // FUNCTION: SHH 0x10dae770
+void _UI::TUIOptionSliderScript::DecrementSlider(_UI::EOptionsScreenSliderType eType, float& currentValue, float minValue, float maxValue) // FUNCTION: SHH 0x10dae770 // STUB: SHH360 0x82ad7d30
 {
 	if (currentValue < minValue)
 		currentValue = minValue;
@@ -686,8 +686,8 @@ template _UI::TUIVideoScript::TScreenMode* TArray<_UI::TUIVideoScript::TScreenMo
 // FUNCTION: SHH 0x10db5680 ?Erase@?$TArray@UTScreenMode@TUIVideoScript@_UI@@@@QAEXPAUTScreenMode@TUIVideoScript@_UI@@0@Z
 template void TArray<_UI::TUIVideoScript::TScreenMode>::Erase(_UI::TUIVideoScript::TScreenMode*, _UI::TUIVideoScript::TScreenMode*);
 // FUNCTION: SHH 0x10db4ef0 ??_G?$TArray@UTScreenMode@TUIVideoScript@_UI@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10db42d0 ??_GTUIOptionToggleScript@_UI@@UAEPAXI@Z
-// FUNCTION: SHH 0x10db4600 ??_GTUIOptionSliderScript@_UI@@UAEPAXI@Z
+// FUNCTION: SHH 0x10db42d0 ??_GTUIOptionToggleScript@_UI@@UAEPAXI@Z // STUB: SHH360 0x82ad8460
+// FUNCTION: SHH 0x10db4600 ??_GTUIOptionSliderScript@_UI@@UAEPAXI@Z // STUB: SHH360 0x82ad8530
 // FUNCTION: SHH 0x10db4780 ??_GTUIVideoScript@_UI@@UAEPAXI@Z
 // FUNCTION: SHH 0x10db4920 ??_GTUICursorScript@_UI@@UAEPAXI@Z
 // FUNCTION: SHH 0x10db4aa0 ??_ETUIControlsScript@_UI@@UAEPAXI@Z
@@ -1112,4 +1112,4 @@ void _UI::TUIControlsScript::RemapCommandWithBinding(unsigned char command, unsi
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10db4400 ??1TPopupMessageData@@QAE@XZ
+// FUNCTION: SHH 0x10db4400 ??1TPopupMessageData@@QAE@XZ // STUB: SHH360 0x82ad7918

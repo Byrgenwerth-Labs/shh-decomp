@@ -24,17 +24,17 @@ const char* SHV_PICKUP_TYPES[] = { "item", "weapon", "photo", "clue", "none", 0 
 
 
 
-TWeaponComponentSHVInfo::TWeaponComponentSHVInfo() // FUNCTION: SHH 0x10ee6ad0
+TWeaponComponentSHVInfo::TWeaponComponentSHVInfo() // FUNCTION: SHH 0x10ee6ad0 // FUNCTION: SHH360 0x82ba7a18
 	: m_ePickupType(PICKUP_TYPE_NONE), m_inspectionDepth(20.0f), m_inspectionXRotation(0.0f), m_inspectionYRotation(0.0f), m_inspectionZRotation(0.0f),
 	  m_bBeingInspected(false), m_bDeleteOnUse(false), m_bRemoveFromInventoryOnUse(true), m_bStackItem(true), m_bQuickInventoryItem(false), m_bAddedToCharacterLookAt(false), m_bStopped(false)
 {
 	m_pickupTextTag = TIDStringLiteral("IDS_PICKUP_DEFAULT"); }
-TWeaponComponentSHVInfo::~TWeaponComponentSHVInfo() // FUNCTION: SHH 0x10ee6c50
+TWeaponComponentSHVInfo::~TWeaponComponentSHVInfo() // FUNCTION: SHH 0x10ee6c50 // FUNCTION: SHH360 0x82ba7838
 {
 
 }
 
-void TWeaponComponentSHVInfo::PreCache(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10ee6d00
+void TWeaponComponentSHVInfo::PreCache(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10ee6d00 // FUNCTION: SHH360 0x82ba8528
 {
 
 
@@ -45,7 +45,7 @@ void TWeaponComponentSHVInfo::PreCache(TXMLPropertyFormatter& f) // FUNCTION: SH
 		IStandard->base.pIF->pRes->PreCache(iconFileName, RESOURCETYPE_TEXTURE, 0);
 }
 
-bool TWeaponComponentSHVInfo::Init(IWeapon* owner) // FUNCTION: SHH 0x10ee6db0
+bool TWeaponComponentSHVInfo::Init(IWeapon* owner) // FUNCTION: SHH 0x10ee6db0 // FUNCTION: SHH360 0x82ba7b48
 {
 	Parent::Init(owner);
 
@@ -61,7 +61,7 @@ bool TWeaponComponentSHVInfo::Init(IWeapon* owner) // FUNCTION: SHH 0x10ee6db0
 	return true;
 }
 
-bool TWeaponComponentSHVInfo::ReInitialize() // FUNCTION: SHH 0x10ee6f00
+bool TWeaponComponentSHVInfo::ReInitialize() // FUNCTION: SHH 0x10ee6f00 // FUNCTION: SHH360 0x82ba78d0
 {
 	m_bAddedToCharacterLookAt = false;
 	m_bBeingInspected = false;
@@ -69,7 +69,7 @@ bool TWeaponComponentSHVInfo::ReInitialize() // FUNCTION: SHH 0x10ee6f00
 	return true;
 }
 
-bool TWeaponComponentSHVInfo::Question(eWeaponQuestions questionAsked, void* questionData) // FUNCTION: SHH 0x10ee6f30
+bool TWeaponComponentSHVInfo::Question(eWeaponQuestions questionAsked, void* questionData) // FUNCTION: SHH 0x10ee6f30 // FUNCTION: SHH360 0x82ba78f0
 {
 	switch (questionAsked)
 	{
@@ -80,12 +80,12 @@ bool TWeaponComponentSHVInfo::Question(eWeaponQuestions questionAsked, void* que
 }
 
 
-void TWeaponComponentSHVInfo::GetSmallIconTexture(TResource<TRndTexture>& pTexture) // FUNCTION: SHH 0x10ee6f60
+void TWeaponComponentSHVInfo::GetSmallIconTexture(TResource<TRndTexture>& pTexture) // FUNCTION: SHH 0x10ee6f60 // FUNCTION: SHH360 0x82ba7908
 {
 	pTexture = m_pSmallIconTexture;
 }
 
-void TWeaponComponentSHVInfo::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10ee6f80
+void TWeaponComponentSHVInfo::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10ee6f80 // FUNCTION: SHH360 0x82ba85d8
 {
 	f.XML_EnumAttr("PickupType", reinterpret_cast<int&>(m_ePickupType), SHV_PICKUP_TYPES);
 	f.XML_Attr("SmallIconFileName", m_smallIconFileName);
@@ -107,7 +107,7 @@ void TWeaponComponentSHVInfo::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTIO
 	f.XML_Attr("QuickInventoryItem", m_bQuickInventoryItem);
 }
 
-void TWeaponComponentSHVInfo::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ee70c0
+void TWeaponComponentSHVInfo::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ee70c0 // STUB: SHH360 0x82ba8000
 {
 	if (m_bAddedToCharacterLookAt)
 		return;
@@ -116,7 +116,7 @@ void TWeaponComponentSHVInfo::Tick(const TGTickParams& params) // FUNCTION: SHH 
 		StartHeadTracking();
 }
 
-bool TWeaponComponentSHVInfo::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10ee7160
+bool TWeaponComponentSHVInfo::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10ee7160 // FUNCTION: SHH360 0x82ba8098
 {
 	switch (actionToFulfill)
 	{
@@ -141,7 +141,7 @@ bool TWeaponComponentSHVInfo::BeginAction(const int actionToFulfill, void* actio
 	return Parent::BeginAction(actionToFulfill, actionData);
 }
 
-bool TWeaponComponentSHVInfo::EndAction(const int actionToFinish) // FUNCTION: SHH 0x10ee7210
+bool TWeaponComponentSHVInfo::EndAction(const int actionToFinish) // FUNCTION: SHH 0x10ee7210 // FUNCTION: SHH360 0x82ba8188
 {
 	switch (actionToFinish)
 	{
@@ -173,7 +173,7 @@ bool TWeaponComponentSHVInfo::EndAction(const int actionToFinish) // FUNCTION: S
 	return Parent::EndAction(actionToFinish);
 }
 
-void TWeaponComponentSHVInfo::StopHeadTracking() // FUNCTION: SHH 0x10ee72c0
+void TWeaponComponentSHVInfo::StopHeadTracking() // FUNCTION: SHH 0x10ee72c0 // STUB: SHH360 0x82ba7d78
 {
 	if (!m_bAddedToCharacterLookAt)
 		return;
@@ -196,7 +196,7 @@ void TWeaponComponentSHVInfo::StopHeadTracking() // FUNCTION: SHH 0x10ee72c0
 	}
 }
 
-void TWeaponComponentSHVInfo::StartHeadTracking() // FUNCTION: SHH 0x10ee7430
+void TWeaponComponentSHVInfo::StartHeadTracking() // FUNCTION: SHH 0x10ee7430 // STUB: SHH360 0x82ba7ea8
 {
 	m_bAddedToCharacterLookAt = true;
 
@@ -226,21 +226,21 @@ void TWeaponComponentSHVInfo::StartHeadTracking() // FUNCTION: SHH 0x10ee7430
 
 
 
-TWeaponComponentAmmoSource::TWeaponComponentAmmoSource() // FUNCTION: SHH 0x10ee75a0
+TWeaponComponentAmmoSource::TWeaponComponentAmmoSource() // FUNCTION: SHH 0x10ee75a0 // FUNCTION: SHH360 0x82ba8298
 {
 }
 
-TWeaponComponentAmmoSource::~TWeaponComponentAmmoSource() // FUNCTION: SHH 0x10ee7600
+TWeaponComponentAmmoSource::~TWeaponComponentAmmoSource() // FUNCTION: SHH 0x10ee7600 // FUNCTION: SHH360 0x82ba8478
 {
 }
 
-void TWeaponComponentAmmoSource::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10ee7660
+void TWeaponComponentAmmoSource::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10ee7660 // FUNCTION: SHH360 0x82ba8740
 {
 	Parent::XML_Serialize(f);
 	f.XML_ChildValueList("ReloadWeaponName", m_dReloadWeaponNames);
 }
 
-void TWeaponComponentAmmoSource::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x10ee76b0
+void TWeaponComponentAmmoSource::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x10ee76b0 // STUB: SHH360 0x82ba8790
 {
 	Parent::Event_Bump(params, output);
 
@@ -278,7 +278,7 @@ void TWeaponComponentAmmoSource::Event_Bump(const TEventParams_Bump& params, TEv
 	}
 }
 
-bool TWeaponComponentAmmoSource::ShouldReloadWeapon(IWeapon* pWeapon) // FUNCTION: SHH 0x10ee7850
+bool TWeaponComponentAmmoSource::ShouldReloadWeapon(IWeapon* pWeapon) // FUNCTION: SHH 0x10ee7850 // STUB: SHH360 0x82ba7bf0
 {
 
 
@@ -301,5 +301,5 @@ bool TWeaponComponentAmmoSource::ShouldReloadWeapon(IWeapon* pWeapon) // FUNCTIO
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10ee7f10 ??_ETWeaponComponentSHVInfo@@UAEPAXI@Z
-// FUNCTION: SHH 0x10ee8070 ??_ETWeaponComponentAmmoSource@@UAEPAXI@Z
+// FUNCTION: SHH 0x10ee7f10 ??_ETWeaponComponentSHVInfo@@UAEPAXI@Z // FUNCTION: SHH360 0x82ba7af8
+// FUNCTION: SHH 0x10ee8070 ??_ETWeaponComponentAmmoSource@@UAEPAXI@Z // FUNCTION: SHH360 0x82ba84c0

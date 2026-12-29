@@ -28,7 +28,7 @@ struct TSequenceUsageTracker;
 struct TGMAnimMesh;
 
 struct ITriggerActivate : public ITriggerBound /* +0x0 */ {
-	INSTANCE_DECLARE(ITriggerActivate, ITriggerBound, true) // FUNCTION: SHH 0x104f2db0 // FUNCTION: SHH 0x104f2de0 // FUNCTION: SHH 0x104f2e80 // FUNCTION: SHH 0x104f2eb0 // FUNCTION: SHH 0x104f2ed0
+	INSTANCE_DECLARE(ITriggerActivate, ITriggerBound, true) // FUNCTION: SHH 0x104f2db0 // FUNCTION: SHH 0x104f2de0 // FUNCTION: SHH 0x104f2e80 // FUNCTION: SHH 0x104f2eb0 // FUNCTION: SHH 0x104f2ed0 // FUNCTION: SHH360 0x825180e0 // FUNCTION: SHH360 0x82518118 // FUNCTION: SHH360 0x825181a8 // FUNCTION: SHH360 0x82518090 // FUNCTION: SHH360 0x825180a0
 	ITriggerActivate(); // itriggeractivate.cpp:51
 	// [compiler-generated] ITriggerActivate(const ITriggerActivate&);
 	virtual ~ITriggerActivate(); // override, itriggeractivate.cpp:90
@@ -53,7 +53,7 @@ struct ITriggerActivate : public ITriggerBound /* +0x0 */ {
 	virtual void Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigidBodies); // override, itriggeractivate.cpp:196
 	virtual TString GetSequenceName(); // vtbl slot 160, itriggeractivate.cpp:751
 	virtual void RestoreItem(IPickup* pPickup); // vtbl slot 161, itriggeractivate.cpp:430
-	virtual TString GetDefaultSequenceName() { return ""; } // FUNCTION: SHH 0x104f2ee0
+	virtual TString GetDefaultSequenceName() { return ""; } // FUNCTION: SHH 0x104f2ee0 // FUNCTION: SHH360 0x825180a8
 	virtual void SetMeshToTriggerMat(const TMatrix4& input); // vtbl slot 163, itriggeractivate.cpp:139
 	virtual bool Mesh_Get(TGMMeshSpec*& spec, TGMMesh*& mesh); // override, itriggeractivate.cpp:144
 	virtual void SerializeProperties(TArchive& aArchive); // override, itriggeractivate.cpp:208

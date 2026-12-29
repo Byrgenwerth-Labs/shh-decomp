@@ -77,25 +77,25 @@ static inline void SetLine(const TVector2& p0, const TVector2& p1, float Width, 
 
 
 
-void TRnd2DPrim::SetDefaultRenderList(const int listID) // FUNCTION: SHH 0x10fd3760
+void TRnd2DPrim::SetDefaultRenderList(const int listID) // FUNCTION: SHH 0x10fd3760 // FUNCTION: SHH360 0x8280ad10
 {
 	ASSERTMSG((listID > -1) && (listID < Int(TRndScene::GetNumActiveLists())), TString("Invalid render list!"));
 	s_defaultRenderList = listID;
 
 }
 
-void TRnd2DPrim::SetIgnoreZBuffer(bool bIgnoreZBuffer) // FUNCTION: SHH 0x10fd3840
+void TRnd2DPrim::SetIgnoreZBuffer(bool bIgnoreZBuffer) // FUNCTION: SHH 0x10fd3840 // FUNCTION: SHH360 0x8280adc8
 {
 	s_bIgnoreZBuffer = bIgnoreZBuffer;
 }
 
-bool TRnd2DPrim::GetIgnoreZBuffer() // FUNCTION: SHH 0x10fd3850
+bool TRnd2DPrim::GetIgnoreZBuffer() // FUNCTION: SHH 0x10fd3850 // FUNCTION: SHH360 0x8280add8
 {
 	return s_bIgnoreZBuffer;
 }
 
 
-void TRnd2DPrim::FullScreenRectangle(TColor color, bool fAlphaBlend, float depth, bool ignoreDepthRead, int renderList) // FUNCTION: SHH 0x10fd3860 // The rectangle temporary is evaluated in a different order at the draw call.
+void TRnd2DPrim::FullScreenRectangle(TColor color, bool fAlphaBlend, float depth, bool ignoreDepthRead, int renderList) // FUNCTION: SHH 0x10fd3860 // The rectangle temporary is evaluated in a different order at the draw call. // FUNCTION: SHH360 0x8280d968
 {
 	float w = 0.0f;
 	float h = 0.0f;
@@ -104,7 +104,7 @@ void TRnd2DPrim::FullScreenRectangle(TColor color, bool fAlphaBlend, float depth
 }
 
 
-void TRnd2DPrim::Rectangle(const TRectangle& rect, bool bFill, TColor color, bool fAlphaBlend, float depth, bool ignoreDepthRead, int renderList) // FUNCTION: SHH 0x10fd3910
+void TRnd2DPrim::Rectangle(const TRectangle& rect, bool bFill, TColor color, bool fAlphaBlend, float depth, bool ignoreDepthRead, int renderList) // FUNCTION: SHH 0x10fd3910 // STUB: SHH360 0x8280b320
 {
 	if (!fAlphaBlend)
 		color.a = 255;
@@ -185,7 +185,7 @@ void TRnd2DPrim::Rectangle(const TRectangle& rect, bool bFill, TColor color, boo
 }
 
 
-void TRnd2DPrim::RectangleTextured(const TRndRectanglePrim& aVertexInfo, const TColor& color, int renderList, float depth) // FUNCTION: SHH 0x10fd3d60
+void TRnd2DPrim::RectangleTextured(const TRndRectanglePrim& aVertexInfo, const TColor& color, int renderList, float depth) // FUNCTION: SHH 0x10fd3d60 // STUB: SHH360 0x8280aeb8
 {
 	unsigned int stripOrder[4] = { 0, 3, 1, 2 };
 	if (renderList == -1)
@@ -207,7 +207,7 @@ void TRnd2DPrim::RectangleTextured(const TRndRectanglePrim& aVertexInfo, const T
 
 
 
-void TRnd2DPrim::GetSafeRect(TRectangle& safeRect, bool isText) // FUNCTION: SHH 0x10fd3e50
+void TRnd2DPrim::GetSafeRect(TRectangle& safeRect, bool isText) // FUNCTION: SHH 0x10fd3e50 // FUNCTION: SHH360 0x8280ade8
 {
 	float w, h;
 	TRndDeviceManager::GetCanvasResolution(w, h, 0);
@@ -237,7 +237,7 @@ void TRnd2DPrim::GetSafeRect(TRectangle& safeRect, bool isText) // FUNCTION: SHH
 
 
 
-void TRnd2DPrim::Line(const TVector2& p0, const TVector2& p1, float Width, TColor color, float depth, bool ignoreDepthRead, int renderList, eRndCoordSystem CoordSys) // FUNCTION: SHH 0x10fd3f40
+void TRnd2DPrim::Line(const TVector2& p0, const TVector2& p1, float Width, TColor color, float depth, bool ignoreDepthRead, int renderList, eRndCoordSystem CoordSys) // FUNCTION: SHH 0x10fd3f40 // STUB: SHH360 0x8280c880
 {
 	unsigned int nMaterialType = 6;
 	if (ignoreDepthRead || s_bIgnoreZBuffer)
@@ -261,7 +261,7 @@ void TRnd2DPrim::Line(const TVector2& p0, const TVector2& p1, float Width, TColo
 
 
 
-void TRnd2DPrim::LineList(TArray<TVector2>& dPoint, eHelperPrimType type, const TColor& color, float depth, float Width, bool ignoreDepthRead, int renderList, eRndCoordSystem CoordSys) // FUNCTION: SHH 0x10fd4420
+void TRnd2DPrim::LineList(TArray<TVector2>& dPoint, eHelperPrimType type, const TColor& color, float depth, float Width, bool ignoreDepthRead, int renderList, eRndCoordSystem CoordSys) // FUNCTION: SHH 0x10fd4420 // STUB: SHH360 0x8280cbc8
 {
 	if (dPoint.Length() < 2)
 		return;
@@ -303,7 +303,7 @@ void TRnd2DPrim::LineList(TArray<TVector2>& dPoint, eHelperPrimType type, const 
 	}
 }
 
-void TRnd2DPrim::Ellipse(const TVector2& center, float width, float height, int lineSegsTimes4, const TRGBA& color, float depth, bool ignoreZBuffer, int renderList, eRndCoordSystem CoordSys) // FUNCTION: SHH 0x10fd47b0
+void TRnd2DPrim::Ellipse(const TVector2& center, float width, float height, int lineSegsTimes4, const TRGBA& color, float depth, bool ignoreZBuffer, int renderList, eRndCoordSystem CoordSys) // FUNCTION: SHH 0x10fd47b0 // STUB: SHH360 0x8280da00
 {
 	TArray<TVector2> points;
 	points.SetLength(lineSegsTimes4 * 4, TVector2());
@@ -328,13 +328,13 @@ void TRnd2DPrim::Ellipse(const TVector2& center, float width, float height, int 
 
 }
 
-void TRnd2DPrim::Circle(const TVector2& center, float radius, int lineSegsTimes4, const TRGBA& color, float depth, bool ignoreZBuffer, int renderList, eRndCoordSystem CoordSys) // FUNCTION: SHH 0x10fd4930
+void TRnd2DPrim::Circle(const TVector2& center, float radius, int lineSegsTimes4, const TRGBA& color, float depth, bool ignoreZBuffer, int renderList, eRndCoordSystem CoordSys) // FUNCTION: SHH 0x10fd4930 // FUNCTION: SHH360 0x8280dc08
 {
 	Ellipse(center, radius, radius, lineSegsTimes4, color, depth, ignoreZBuffer, renderList, CoordSys);
 }
 
 
-void TRnd2DPrim::Polygon(TArray<TVector2>& dPoint, const TColor& color, float depth, bool ignoreDepthRead, int renderList, eRndCoordSystem CoordSys) // FUNCTION: SHH 0x10fd4970
+void TRnd2DPrim::Polygon(TArray<TVector2>& dPoint, const TColor& color, float depth, bool ignoreDepthRead, int renderList, eRndCoordSystem CoordSys) // FUNCTION: SHH 0x10fd4970 // STUB: SHH360 0x8280d110
 {
 	if (dPoint.Length() < 2)
 		return;

@@ -75,7 +75,7 @@ struct TXMLCustomField
 
 
 
-	void XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x106524f0 // The calls and branches agree, but the XML attribute calls leave different inline frame slots.
+	void XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x106524f0 // The calls and branches agree, but the XML attribute calls leave different inline frame slots. // FUNCTION: SHH360 0x82601d88
 	{
 		f.XML_Attr("Type", fieldType);
 		f.XML_Attr("Name", m_fieldName);
@@ -123,7 +123,7 @@ struct TXMLCustomField
 struct TXMLCustomFieldContainer
 {
 	TArray<TXMLCustomField> dFields;
-	void XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x106521e0
+	void XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x106521e0 // STUB: SHH360 0x8260b3f8
 	{
 		f.XML_ElementList("CustomField", dFields, INT_MAX);
 		if (f.XML_IsReading())
@@ -253,7 +253,7 @@ struct TAIXMLVector2
 
 struct TAIXMLStimulusType : public TXMLCustomFieldContainer
 {
-	TAIXMLStimulusType() // FUNCTION: SHH 0x10665b90
+	TAIXMLStimulusType() // FUNCTION: SHH 0x10665b90 // FUNCTION: SHH360 0x82600608
 		: fDistance(0.0f), fVerticalRadius(0.0f), fDuration(0.0f), nAlarmLevel(0),
 		  fStimulationIncreaseRateAlert(0.0f), fStimulationIncreaseRateSuspicious(0.0f), fStimulationIncreaseRateUnalert(0.0f),
 		  fStimulationDecreaseRateAlert(0.0f), fStimulationDecreaseRateSuspicious(0.0f), fStimulationDecreaseRateUnalert(0.0f),
@@ -264,7 +264,7 @@ struct TAIXMLStimulusType : public TXMLCustomFieldContainer
 		senseType = "";
 	}
 
-	void XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10664fb0
+	void XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10664fb0 // FUNCTION: SHH360 0x8260b598
 	{
 		TXMLCustomFieldContainer::XML_Serialize(f);
 		f.XML_Attr("Type", stimulusName);
@@ -658,13 +658,13 @@ struct TAIXMLGoalSetList
 
 struct TAIXMLAction : public TXMLCustomFieldContainer
 {
-	TAIXMLAction() // FUNCTION: SHH 0x10664340
+	TAIXMLAction() // FUNCTION: SHH 0x10664340 // FUNCTION: SHH360 0x825fe228
 		: fActionCost(1.0f), fActionPrecedence(1.0f), bInterruptible(false),
 		  fActionProbability(1.0f), fUpdateRate(0.0f), bHeadTrackTarget(false), bFaceTarget(false), bRequired(false)
 	{
 	}
 
-	void XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10663fd0
+	void XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10663fd0 // FUNCTION: SHH360 0x8260b770
 	{
 		TXMLCustomFieldContainer::XML_Serialize(f);
 		f.XML_Attr("Type", typeName);
@@ -784,14 +784,14 @@ struct TAIXMLUseSensorsList
 
 struct TAIXMLGoal : public TXMLCustomFieldContainer
 {
-	TAIXMLGoal() // FUNCTION: SHH 0x10663150
+	TAIXMLGoal() // FUNCTION: SHH 0x10663150 // FUNCTION: SHH360 0x825fe2f0
 		: fIntrinsicRelevance(1.0f), bReEvalOnSatisfaction(false), fRecalcRateMin(0.0f), fRecalcRateMax(0.0f),
 		  fActivateChance(1.0f), fInterruptPriority(1.0f), bRequired(false), fFrequency(0.0f)
 	{
 	}
 
 
-	void XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10662290
+	void XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10662290 // FUNCTION: SHH360 0x8260fec0
 	{
 		TXMLCustomFieldContainer::XML_Serialize(f);
 		f.XML_Attr("Type", goalTypeName);
@@ -910,13 +910,13 @@ struct TAIXMLSensorStimulusTypeList
 
 struct TAIXMLSensor : public TXMLCustomFieldContainer
 {
-	TAIXMLSensor() // FUNCTION: SHH 0x10667550
+	TAIXMLSensor() // FUNCTION: SHH 0x10667550 // FUNCTION: SHH360 0x825fe3d8
 		: fSensorUpdateRate(0.0f)
 	{
 	}
 
 
-	void XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x106667b0
+	void XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x106667b0 // FUNCTION: SHH360 0x82610048
 	{
 		TXMLCustomFieldContainer::XML_Serialize(f);
 		f.XML_Attr("Type", sensorType);
@@ -1080,7 +1080,7 @@ struct TAIXMLActivitySetList
 
 struct TAIXMLActivity : public TXMLCustomFieldContainer
 {
-	TAIXMLActivity() // FUNCTION: SHH 0x10661840
+	TAIXMLActivity() // FUNCTION: SHH 0x10661840 // FUNCTION: SHH360 0x825fe508
 		: eActivity(ACTIVITYTYPE_INVALID), nPriority(0), fUpdateRate(0.0f), fTimeout(0.0f)
 	{
 	}

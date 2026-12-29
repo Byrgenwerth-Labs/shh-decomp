@@ -36,9 +36,9 @@ struct TAnimPlayStateEntry {
 }; // sizeof 0x1C
 
 struct TGMMesh : public TRTTI /* +0x0 */ {
-	// FUNCTION: SHH 0x10c09e90
-	// FUNCTION: SHH 0x10c09ec0
-	// FUNCTION: SHH 0x10c09ef0
+	// FUNCTION: SHH 0x10c09e90 // FUNCTION: SHH360 0x82ea05b8
+	// FUNCTION: SHH 0x10c09ec0 // FUNCTION: SHH360 0x82ea05f0
+	// FUNCTION: SHH 0x10c09ef0 // FUNCTION: SHH360 0x82ea0598
 	RTTI_DECLARE_NO_ID(TGMMesh, TRTTI)
 	TResource<TRndModel> m_pModel; /* +0x004 */
 	TArray<TGMAttachment *> m_dAttachment; /* +0x008 */
@@ -50,8 +50,8 @@ struct TGMMesh : public TRTTI /* +0x0 */ {
 	virtual void Update_Base(const TMatrix4& modelToWorld, float elapsed, float scale, const TVector& vRndBoundOffset); // vtbl slot 5, gmmesh.cpp:481
 	virtual void Render_Debug(); // vtbl slot 6, gmmesh.cpp:759
 	const TArray<TMeshCapsuleInfo::TCapsule const *>& GetMeshCapsules() const { return m_meshCapsules; }
-	virtual THavokRagdollManager* GetRagdollMgr() { return 0; } // FUNCTION: SHH 0x10c09f10
-	virtual void* GetSkelInst() const { return 0; } // FUNCTION: SHH 0x10c09f20
+	virtual THavokRagdollManager* GetRagdollMgr() { return 0; } // FUNCTION: SHH 0x10c09f10 // FUNCTION: SHH360 0x82ea05a8
+	virtual void* GetSkelInst() const { return 0; } // FUNCTION: SHH 0x10c09f20 // FUNCTION: SHH360 0x82ea05b0
 	virtual void GetLocalBounds(unsigned short mesh, TBoundBox& bbLocal); // vtbl slot 9, gmmesh.cpp:562
 	virtual bool Load(const TGMMeshSpec& spec); // vtbl slot 10, gmmesh.cpp:186
 	void SlayEd_Load(const TGMMeshSpec& spec); // gmmesh.cpp:321

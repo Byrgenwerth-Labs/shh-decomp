@@ -40,7 +40,7 @@
 
 
 
-void TAISensorPartnerPosition::InitSensor(EAISensorType eSensorType, TAI* pAI) // FUNCTION: SHH 0x10dff290
+void TAISensorPartnerPosition::InitSensor(EAISensorType eSensorType, TAI* pAI) // FUNCTION: SHH 0x10dff290 // FUNCTION: SHH360 0x82b0dcd0
 {
 	Parent::InitSensor(eSensorType, pAI);
 	NotifyDatabaseRefreshed();
@@ -58,7 +58,7 @@ void TAISensorPartnerPosition::InitSensor(EAISensorType eSensorType, TAI* pAI) /
 
 
 
-void TAISensorPartnerPosition::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10dff2e0
+void TAISensorPartnerPosition::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10dff2e0 // FUNCTION: SHH360 0x82b0e278
 {
 	Parent::NotifyDatabaseRefreshed();
 
@@ -83,7 +83,7 @@ void TAISensorPartnerPosition::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x10df
 
 
 
-bool TAISensorPartnerPosition::UpdateSensor() // FUNCTION: SHH 0x10dff460
+bool TAISensorPartnerPosition::UpdateSensor() // FUNCTION: SHH 0x10dff460 // FUNCTION: SHH360 0x82b0e1b0
 {
 
 
@@ -122,7 +122,7 @@ bool TAISensorPartnerPosition::UpdateSensor() // FUNCTION: SHH 0x10dff460
 
 
 
-void TAISensorPartnerPosition::CheckIfBlockingPartner(unsigned int hPartner) // FUNCTION: SHH 0x10dff540
+void TAISensorPartnerPosition::CheckIfBlockingPartner(unsigned int hPartner) // FUNCTION: SHH 0x10dff540 // STUB: SHH360 0x82b0dd28
 {
 
 

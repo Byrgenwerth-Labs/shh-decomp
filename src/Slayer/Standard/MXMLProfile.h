@@ -19,7 +19,7 @@ public:
 	virtual bool Open(const char* pszFilename);
 	virtual bool Commit(const char* pszComment);
 	virtual bool SaveAs(const char* pszFilename, const char* pszComment);
-	virtual void Debug(bool bDebug) { m_bDebug = bDebug; } // FUNCTION: SHH 0x101049d0
+	virtual void Debug(bool bDebug) { m_bDebug = bDebug; } // FUNCTION: SHH 0x101049d0 // FUNCTION: SHH360 0x827e5378
 	virtual int BranchCount();
 	virtual void DeleteSection(const char* pszBranch, const char* pszSection);
 	virtual bool DeleteSection(const char* pszSection);

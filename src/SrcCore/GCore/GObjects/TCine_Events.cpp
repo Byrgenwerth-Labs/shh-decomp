@@ -84,7 +84,7 @@ static inline bool StrEquals(const char* a, const char* b) { return StrCmp(a, b)
 
 
 
-inline TCine_EventPersistent::TCine_EventPersistent() : m_aEventIDMap(111) // FUNCTION: SHH 0x10796e80
+inline TCine_EventPersistent::TCine_EventPersistent() : m_aEventIDMap(111) // FUNCTION: SHH 0x10796e80 // STUB: SHH360 0x826e4c08
 {
 	m_nNextID = 1;
 	m_fMul = 1.0f;
@@ -97,7 +97,7 @@ inline TCine_EventPersistent::TCine_EventPersistent() : m_aEventIDMap(111) // FU
 
 
 
-inline TCine_EventPersistent::~TCine_EventPersistent() // FUNCTION: SHH 0x10796ff0
+inline TCine_EventPersistent::~TCine_EventPersistent() // FUNCTION: SHH 0x10796ff0 // STUB: SHH360 0x826e4c80
 {
 	ClearAndDelete(m_aDefaultCineEventArray);
 }
@@ -114,7 +114,7 @@ inline TCine_EventPersistent::~TCine_EventPersistent() // FUNCTION: SHH 0x10796f
 
 
 
-bool TCine_Event::IsValidEvent(int nEventType) // FUNCTION: SHH 0x10776e30
+bool TCine_Event::IsValidEvent(int nEventType) // FUNCTION: SHH 0x10776e30 // FUNCTION: SHH360 0x826d8b48
 {
 	// The family boundary names are reconstructed.
 	enum { InterpBegin = 1000, InterpEnd = 1010, PhaseBegin = 10000, PhaseEnd = 10002,
@@ -124,7 +124,7 @@ bool TCine_Event::IsValidEvent(int nEventType) // FUNCTION: SHH 0x10776e30
 		(nEventType > InstantBegin && nEventType < InstantEnd) ||
 		(nEventType > ScrollingTextureBegin && nEventType < ScrollingTextureEnd);
 }
-TCine_Event* TCine_Event::NewEvent(int nEventType) // FUNCTION: SHH 0x10776ea0 // MATCH-PENDING: R17, one-line { } braces on all 30 case bodies supply the /Ob1 IL for the two extra Alloc trials retail makes; X360 _d lines fit either form (owner ruling 2026-12-12)
+TCine_Event* TCine_Event::NewEvent(int nEventType) // FUNCTION: SHH 0x10776ea0 // MATCH-PENDING: R17, one-line { } braces on all 30 case bodies supply the /Ob1 IL for the two extra Alloc trials retail makes; X360 _d lines fit either form (owner ruling 2026-12-12) // FUNCTION: SHH360 0x826e6868
 {
 	TCine_Event* pReturn = 0;
 	switch (nEventType)
@@ -310,7 +310,7 @@ TArray<TCine_Event*>& TCine_Event::GetDefaultCineEventArray() // FUNCTION: SHH 0
 
 
 
-void TCine_Event::OnMapUnload() // FUNCTION: SHH 0x107772d0
+void TCine_Event::OnMapUnload() // FUNCTION: SHH 0x107772d0 // FUNCTION: SHH360 0x826dfb30
 {
 	THash<TCine_Event*>& eventMap = TPersistentData<TCine_EventPersistent>::Get_(__FILE__, __LINE__).m_aEventIDMap;
 	eventMap.OnMapUnload();
@@ -332,7 +332,7 @@ void TCine_Event::OnMapUnload() // FUNCTION: SHH 0x107772d0
 
 
 
-void TCine_Event::Init() // FUNCTION: SHH 0x10777310
+void TCine_Event::Init() // FUNCTION: SHH 0x10777310 // STUB: SHH360 0x826e6b98
 {
 	if (TPersistentData<TCine_EventPersistent>::Init_(__FILE__, __LINE__))
 	{
@@ -349,47 +349,47 @@ void TCine_Event::Init() // FUNCTION: SHH 0x10777310
 
 
 
-void TCine_Event::Deinit() // FUNCTION: SHH 0x107773a0
+void TCine_Event::Deinit() // FUNCTION: SHH 0x107773a0 // FUNCTION: SHH360 0x826e82a0
 {
 	TPersistentData<TCine_EventPersistent>::Deinit_(__FILE__, __LINE__);
 
 }
-void TCine_Event::ReleaseEventMap() // FUNCTION: SHH 0x107773d0
+void TCine_Event::ReleaseEventMap() // FUNCTION: SHH 0x107773d0 // FUNCTION: SHH360 0x826dfb80
 {
 	TPersistentData<TCine_EventPersistent>::Get_(__FILE__, __LINE__).m_aEventIDMap.Clear();
 }
 
-void TCine_Event::AddEvent(TCine_Event* pEvent) // FUNCTION: SHH 0x10777410
+void TCine_Event::AddEvent(TCine_Event* pEvent) // FUNCTION: SHH 0x10777410 // STUB: SHH360 0x826e6bd0
 {
 	TPersistentData<TCine_EventPersistent>::Get_(__FILE__, __LINE__).m_aEventIDMap.Replace(pEvent->GetID(), pEvent);
 }
 
-void TCine_Event::RemoveEvent(TCine_Event* pEvent) // FUNCTION: SHH 0x10777460
+void TCine_Event::RemoveEvent(TCine_Event* pEvent) // FUNCTION: SHH 0x10777460 // STUB: SHH360 0x826dfbd0
 {
 	TPersistentData<TCine_EventPersistent>::Get_(__FILE__, __LINE__).m_aEventIDMap.Remove(pEvent->GetID());
 }
 
-TCine_Event* TCine_Event::FindEvent(int nID) // FUNCTION: SHH 0x107774b0
+TCine_Event* TCine_Event::FindEvent(int nID) // FUNCTION: SHH 0x107774b0 // FUNCTION: SHH360 0x826e6c20
 {
 	return TPersistentData<TCine_EventPersistent>::Get_(__FILE__, __LINE__).m_aEventIDMap.Find(nID);
 }
 
-void TCine_Event::SetAdjustTickMul(float fMul) // FUNCTION: SHH 0x10777500
+void TCine_Event::SetAdjustTickMul(float fMul) // FUNCTION: SHH 0x10777500 // FUNCTION: SHH360 0x826dba40
 {
 	TPersistentData<TCine_EventPersistent>::Get_(__FILE__, __LINE__).m_fMul = fMul;
 }
 
-float TCine_Event::GetAdjustTickMul() // FUNCTION: SHH 0x10777540
+float TCine_Event::GetAdjustTickMul() // FUNCTION: SHH 0x10777540 // FUNCTION: SHH360 0x826dba98
 {
 	return TPersistentData<TCine_EventPersistent>::Get_(__FILE__, __LINE__).m_fMul;
 }
 
-float TCine_Event::GetTickTime() // FUNCTION: SHH 0x10777570
+float TCine_Event::GetTickTime() // FUNCTION: SHH 0x10777570 // FUNCTION: SHH360 0x826dbae8
 {
 	return GetAdjustTickMul() * (1.0f / 60.0f);
 }
 
-void TCine_Event::AdjustTick(float& fTime, bool bMul) // FUNCTION: SHH 0x10777590
+void TCine_Event::AdjustTick(float& fTime, bool bMul) // FUNCTION: SHH 0x10777590 // STUB: SHH360 0x826dbb40
 {
 	if (TGO::RunningEditor())
 	{
@@ -412,24 +412,24 @@ void TCine_Event::AdjustTick(float& fTime, bool bMul) // FUNCTION: SHH 0x1077759
 
 
 
-bool TCine_Event::IsValidTime(TCine_Event* pEvent) // FUNCTION: SHH 0x10777680
+bool TCine_Event::IsValidTime(TCine_Event* pEvent) // FUNCTION: SHH 0x10777680 // STUB: SHH360 0x826d8ba0
 {
 	return MValidFloat(pEvent->m_fTime) && MathAbs(pEvent->m_fTime) <= 60000.0;
 }
 
-void TCine_Event::SetID(int nID) // FUNCTION: SHH 0x10777710
+void TCine_Event::SetID(int nID) // FUNCTION: SHH 0x10777710 // STUB: SHH360 0x826dbc30
 {
 	m_nID = nID;
 	TPersistentData<TCine_EventPersistent>::Get_(__FILE__, __LINE__).m_nNextID = MMax(TPersistentData<TCine_EventPersistent>::Get_(__FILE__, __LINE__).m_nNextID, m_nID + 1);
 }
 
-void TCine_Event::NewID() // FUNCTION: SHH 0x107777b0
+void TCine_Event::NewID() // FUNCTION: SHH 0x107777b0 // STUB: SHH360 0x826e6c80
 {
 	SetID(TPersistentData<TCine_EventPersistent>::Get_(__FILE__, __LINE__).m_nNextID);
 	AddEvent(this);
 }
 
-void TCine_Event::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10777800
+void TCine_Event::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10777800 // STUB: SHH360 0x826e6cf8
 {
 	aArchive << m_fTime;
 	AdjustTick(m_fTime, false);
@@ -450,7 +450,7 @@ void TCine_Event::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10777800
 
 
 
-TArchive& operator<<(TArchive& aArchive, TCine_Event*& pEvent) // FUNCTION: SHH 0x10777880
+TArchive& operator<<(TArchive& aArchive, TCine_Event*& pEvent) // FUNCTION: SHH 0x10777880 // STUB: SHH360 0x826e6da8
 {
 	int nType;
 
@@ -485,7 +485,7 @@ TArchive& operator<<(TArchive& aArchive, TCine_Event*& pEvent) // FUNCTION: SHH 
 
 
 
-void TCine_Interp::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10777990
+void TCine_Interp::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10777990 // STUB: SHH360 0x826e6e78
 {
 	TCine_Event::Serialize(aArchive);
 
@@ -500,7 +500,7 @@ void TCine_Interp::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10777990
 
 
 
-bool TCine_Interp::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x107779f0
+bool TCine_Interp::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x107779f0 // FUNCTION: SHH360 0x826d8c08
 {
 	return true;
 }
@@ -511,7 +511,7 @@ bool TCine_Interp::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x1077
 
 
 
-const char* TCine_Interp::GetModeDesc(CINE_UPDATEMODE nMode) // FUNCTION: SHH 0x10777a00
+const char* TCine_Interp::GetModeDesc(CINE_UPDATEMODE nMode) // FUNCTION: SHH 0x10777a00 // FUNCTION: SHH360 0x826d8c10
 {
 	const char* pszDesc;
 	switch (nMode)
@@ -556,7 +556,7 @@ const char* TCine_Interp::GetModeDesc(CINE_UPDATEMODE nMode) // FUNCTION: SHH 0x
 
 
 
-void TCine_Position::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10777ac0
+void TCine_Position::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10777ac0 // STUB: SHH360 0x826e6f08
 {
 	TCine_Interp::Serialize(aArchive);
 
@@ -591,12 +591,12 @@ void TCine_Position::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10777ac0
 }
 
 
-TString TCine_Position::GetValue() // FUNCTION: SHH 0x10777bc0
+TString TCine_Position::GetValue() // FUNCTION: SHH 0x10777bc0 // STUB: SHH360 0x826d8c58
 {
 	return TString("%s(%0.2f, %0.2f, %0.2f)%s %s", m_fContinuity != 0.0 ? "Spline" : "Linear", m_vPosition.x, m_vPosition.y, m_vPosition.z, m_bHoldToNextEvent ? " [Hold]" : "", GetModeDesc(static_cast<CINE_UPDATEMODE>(m_nUpdateMode)));
 }
 
-bool TCine_Position::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x10777c80
+bool TCine_Position::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x10777c80 // STUB: SHH360 0x826dfc30
 {
 	bool bEqual = false;
 
@@ -639,12 +639,12 @@ bool TCine_Position::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x10
 
 
 
-TString TCine_Rotation::GetValue() // FUNCTION: SHH 0x10777ea0
+TString TCine_Rotation::GetValue() // FUNCTION: SHH 0x10777ea0 // STUB: SHH360 0x826d8d48
 {
 	return TString("(%0.2f, %0.2f, %0.2f)%s %s", m_vRotation.x, m_vRotation.y, m_vRotation.z, m_bHoldToNextEvent ? " [Hold]" : "", GetModeDesc(static_cast<CINE_UPDATEMODE>(m_nUpdateMode)));
 }
 
-bool TCine_Rotation::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x10777f40
+bool TCine_Rotation::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x10777f40 // STUB: SHH360 0x826dfce0
 {
 	bool bEqual = false;
 
@@ -657,7 +657,7 @@ bool TCine_Rotation::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x10
 	}
 	return bEqual;
 }
-void TCine_Rotation::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10778010
+void TCine_Rotation::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10778010 // STUB: SHH360 0x826e7048
 {
 
 	TCine_Interp::Serialize(aArchive);
@@ -696,12 +696,12 @@ void TCine_Rotation::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10778010
 
 
 
-TString TCine_LocalRotation::GetValue() // FUNCTION: SHH 0x10778160
+TString TCine_LocalRotation::GetValue() // FUNCTION: SHH 0x10778160 // STUB: SHH360 0x826d8e10
 {
 	return TString("(%0.2f, %0.2f, %0.2f)%s", m_vRotation.x, m_vRotation.y, m_vRotation.z, m_bHoldToNextEvent ? " [Hold]" : "");
 }
 
-bool TCine_LocalRotation::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x107781f0
+bool TCine_LocalRotation::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x107781f0 // STUB: SHH360 0x826dfd70
 {
 	bool bEqual = false;
 
@@ -715,7 +715,7 @@ bool TCine_LocalRotation::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH
 	return bEqual;
 }
 
-void TCine_LocalRotation::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x107782c0
+void TCine_LocalRotation::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x107782c0 // STUB: SHH360 0x826e70b8
 {
 	TCine_Interp::Serialize(aArchive);
 	aArchive << m_vRotation;
@@ -738,7 +738,7 @@ void TCine_LocalRotation::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10778
 
 
 
-void TCine_LookAt::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x107783a0
+void TCine_LookAt::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x107783a0 // STUB: SHH360 0x826e7100
 {
 	TCine_Interp::Serialize(aArchive);
 
@@ -758,7 +758,7 @@ void TCine_LookAt::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x107783a0
 	}
 }
 
-void TCine_LookAt::UpdateRefLinks(THash<unsigned char*>& aRefLinkHash, unsigned int nRefType) // FUNCTION: SHH 0x10778480
+void TCine_LookAt::UpdateRefLinks(THash<unsigned char*>& aRefLinkHash, unsigned int nRefType) // FUNCTION: SHH 0x10778480 // FUNCTION: SHH360 0x826e7200
 {
 
 
@@ -773,7 +773,7 @@ void TCine_LookAt::UpdateRefLinks(THash<unsigned char*>& aRefLinkHash, unsigned 
 	}
 }
 
-bool TCine_LookAt::IsRef(unsigned char* nRef, unsigned int nRefType) // FUNCTION: SHH 0x10778510
+bool TCine_LookAt::IsRef(unsigned char* nRef, unsigned int nRefType) // FUNCTION: SHH 0x10778510 // FUNCTION: SHH360 0x826dfe00
 {
 	bool bIsRef = false;
 
@@ -786,7 +786,7 @@ bool TCine_LookAt::IsRef(unsigned char* nRef, unsigned int nRefType) // FUNCTION
 	return bIsRef || TRefLinkBase::IsRef(nRef, nRefType);
 }
 
-void TCine_LookAt::UpdateRef(unsigned char* nRefOld, unsigned char* nRefNew, unsigned int nRefType) // FUNCTION: SHH 0x10778570
+void TCine_LookAt::UpdateRef(unsigned char* nRefOld, unsigned char* nRefNew, unsigned int nRefType) // FUNCTION: SHH 0x10778570 // FUNCTION: SHH360 0x826dfe60
 {
 
 
@@ -802,7 +802,7 @@ void TCine_LookAt::UpdateRef(unsigned char* nRefOld, unsigned char* nRefNew, uns
 	}
 }
 
-void TCine_LookAt::AccumulateRef(TArray<unsigned char*>& aRefArray, unsigned int nRefType) // FUNCTION: SHH 0x107785f0
+void TCine_LookAt::AccumulateRef(TArray<unsigned char*>& aRefArray, unsigned int nRefType) // FUNCTION: SHH 0x107785f0 // FUNCTION: SHH360 0x826e82d8
 {
 
 	if (nRefType == ertiInstance)
@@ -812,7 +812,7 @@ void TCine_LookAt::AccumulateRef(TArray<unsigned char*>& aRefArray, unsigned int
 }
 
 
-TString TCine_LookAt::GetValue() // FUNCTION: SHH 0x10778640
+TString TCine_LookAt::GetValue() // FUNCTION: SHH 0x10778640 // STUB: SHH360 0x826dfeb0
 {
 
 
@@ -825,13 +825,13 @@ TString TCine_LookAt::GetValue() // FUNCTION: SHH 0x10778640
 		return TString("Undefined (-1)");
 	}
 }
-TVector TCine_LookAt::GetOrientation() // FUNCTION: SHH 0x107786f0
+TVector TCine_LookAt::GetOrientation() // FUNCTION: SHH 0x107786f0 // FUNCTION: SHH360 0x826dbca8
 {
 
 	return TVector(0.0f, 0.0f, 0.0f);
 }
 
-bool TCine_LookAt::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x10778730
+bool TCine_LookAt::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x10778730 // STUB: SHH360 0x826dff50
 {
 	TCine_LookAt* pLookAt = rtti_cast<TCine_LookAt>(pEvent);
 	return pLookAt ? pLookAt->m_pLookAtObject == m_pLookAtObject : false;
@@ -851,7 +851,7 @@ bool TCine_LookAt::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x1077
 
 
 
-void TCine_Scale::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x107787d0
+void TCine_Scale::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x107787d0 // STUB: SHH360 0x826e7260
 {
 
 	TCine_Interp::Serialize(aArchive);
@@ -865,12 +865,12 @@ void TCine_Scale::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x107787d0
 	}
 }
 
-TString TCine_Scale::GetValue() // FUNCTION: SHH 0x10778830
+TString TCine_Scale::GetValue() // FUNCTION: SHH 0x10778830 // STUB: SHH360 0x826d8e98
 {
 	return TString("(%0.2f, %0.2f, %0.2f)%s", m_vScale.x, m_vScale.y, m_vScale.z, m_bHoldToNextEvent ? " [Hold]" : "");
 }
 
-bool TCine_Scale::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x107788c0
+bool TCine_Scale::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x107788c0 // STUB: SHH360 0x826dffe8
 {
 	bool bEqual = false;
 
@@ -902,7 +902,7 @@ bool TCine_Scale::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x10778
 
 
 
-void TCine_Trigger::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10778a50
+void TCine_Trigger::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10778a50 // STUB: SHH360 0x826e8328
 {
 	TCine_Event::Serialize(aArchive);
 
@@ -969,7 +969,7 @@ void TCine_Trigger::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10778a50
 
 
 
-void TCine_Trigger::UpdateRefLinks(THash<unsigned char*>& aRefLinkHash, unsigned int nRefType) // FUNCTION: SHH 0x10778cf0
+void TCine_Trigger::UpdateRefLinks(THash<unsigned char*>& aRefLinkHash, unsigned int nRefType) // FUNCTION: SHH 0x10778cf0 // FUNCTION: SHH360 0x826e72d8
 {
 	if (nRefType == ertiInstance)
 	{
@@ -1006,7 +1006,7 @@ void TCine_Trigger::UpdateRefLinks(THash<unsigned char*>& aRefLinkHash, unsigned
 
 
 
-bool TCine_Trigger::IsRef(unsigned char* nRef, unsigned int nRefType) // FUNCTION: SHH 0x10778de0
+bool TCine_Trigger::IsRef(unsigned char* nRef, unsigned int nRefType) // FUNCTION: SHH 0x10778de0 // FUNCTION: SHH360 0x826e0098
 {
 	bool bIsRef = false;
 	if (nRefType == ertiInstance)
@@ -1027,7 +1027,7 @@ bool TCine_Trigger::IsRef(unsigned char* nRef, unsigned int nRefType) // FUNCTIO
 }
 
 
-void TCine_Trigger::UpdateRef(unsigned char* nRefOld, unsigned char* nRefNew, unsigned int nRefType) // FUNCTION: SHH 0x10778e80
+void TCine_Trigger::UpdateRef(unsigned char* nRefOld, unsigned char* nRefNew, unsigned int nRefType) // FUNCTION: SHH 0x10778e80 // FUNCTION: SHH360 0x826e73a0
 {
 
 	if (nRefType == ertiInstance)
@@ -1049,7 +1049,7 @@ void TCine_Trigger::UpdateRef(unsigned char* nRefOld, unsigned char* nRefNew, un
 }
 
 
-void TCine_Trigger::AccumulateRef(TArray<unsigned char*>& aRefArray, unsigned int nRefType) // FUNCTION: SHH 0x10778fa0
+void TCine_Trigger::AccumulateRef(TArray<unsigned char*>& aRefArray, unsigned int nRefType) // FUNCTION: SHH 0x10778fa0 // FUNCTION: SHH360 0x826e8680
 {
 
 
@@ -1062,7 +1062,7 @@ void TCine_Trigger::AccumulateRef(TArray<unsigned char*>& aRefArray, unsigned in
 	}
 }
 
-TString TCine_Trigger::GetValue() // FUNCTION: SHH 0x10779020
+TString TCine_Trigger::GetValue() // FUNCTION: SHH 0x10779020 // STUB: SHH360 0x826e0180
 {
 
 	if (m_dTriggerObjects.Length() > 0)
@@ -1084,7 +1084,7 @@ TString TCine_Trigger::GetValue() // FUNCTION: SHH 0x10779020
 
 
 
-bool TCine_Trigger::DoEvent(IObject* pOwner, float fBeginTime, float fEndTime) // FUNCTION: SHH 0x10779170
+bool TCine_Trigger::DoEvent(IObject* pOwner, float fBeginTime, float fEndTime) // FUNCTION: SHH 0x10779170 // STUB: SHH360 0x826e0338
 {
 	if (m_dTriggerObjects.Length())
 	{
@@ -1122,7 +1122,7 @@ bool TCine_Trigger::DoEvent(IObject* pOwner, float fBeginTime, float fEndTime) /
 
 
 
-bool TCine_Trigger::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x10779290
+bool TCine_Trigger::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x10779290 // STUB: SHH360 0x826e4cc8
 {
 	TCine_Trigger* pTrigger = rtti_cast<TCine_Trigger>(pEvent);
 	return pTrigger ? pTrigger->m_bObjectArrayContainsIDs == m_bObjectArrayContainsIDs && m_dTriggerObjects == pTrigger->m_dTriggerObjects && pTrigger->m_bUntrigger == m_bUntrigger && pTrigger->m_bDontTriggerWhenSkipping == m_bDontTriggerWhenSkipping && pTrigger->m_bUntriggerAtEndOfCutscene && m_bUntriggerAtEndOfCutscene : false; // NOTE: The original requires both end-of-cutscene flags to be set.
@@ -1141,7 +1141,7 @@ bool TCine_Trigger::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x107
 
 
 
-void TCine_SequenceTrigger::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10779400
+void TCine_SequenceTrigger::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10779400 // STUB: SHH360 0x826e7548
 {
 	TCine_Event::Serialize(aArchive);
 
@@ -1178,7 +1178,7 @@ void TCine_SequenceTrigger::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x107
 
 
 
-void TCine_SequenceTrigger::UpdateRefLinks(THash<unsigned char*>& aRefLinkHash, unsigned int nRefType) // FUNCTION: SHH 0x10779510
+void TCine_SequenceTrigger::UpdateRefLinks(THash<unsigned char*>& aRefLinkHash, unsigned int nRefType) // FUNCTION: SHH 0x10779510 // FUNCTION: SHH360 0x826e7680
 {
 
 
@@ -1193,7 +1193,7 @@ void TCine_SequenceTrigger::UpdateRefLinks(THash<unsigned char*>& aRefLinkHash, 
 	}
 }
 
-bool TCine_SequenceTrigger::IsRef(unsigned char* nRef, unsigned int nRefType) // FUNCTION: SHH 0x107795a0
+bool TCine_SequenceTrigger::IsRef(unsigned char* nRef, unsigned int nRefType) // FUNCTION: SHH 0x107795a0 // FUNCTION: SHH360 0x826e0490
 {
 	bool bIsRef = false;
 
@@ -1206,7 +1206,7 @@ bool TCine_SequenceTrigger::IsRef(unsigned char* nRef, unsigned int nRefType) //
 	return bIsRef || TRefLinkBase::IsRef(nRef, nRefType);
 }
 
-void TCine_SequenceTrigger::UpdateRef(unsigned char* nRefOld, unsigned char* nRefNew, unsigned int nRefType) // FUNCTION: SHH 0x10779610
+void TCine_SequenceTrigger::UpdateRef(unsigned char* nRefOld, unsigned char* nRefNew, unsigned int nRefType) // FUNCTION: SHH 0x10779610 // FUNCTION: SHH360 0x826e0500
 {
 
 
@@ -1222,7 +1222,7 @@ void TCine_SequenceTrigger::UpdateRef(unsigned char* nRefOld, unsigned char* nRe
 	}
 }
 
-void TCine_SequenceTrigger::AccumulateRef(TArray<unsigned char*>& aRefArray, unsigned int nRefType) // FUNCTION: SHH 0x107796a0
+void TCine_SequenceTrigger::AccumulateRef(TArray<unsigned char*>& aRefArray, unsigned int nRefType) // FUNCTION: SHH 0x107796a0 // FUNCTION: SHH360 0x826e8750
 {
 
 	if (nRefType == ertiInstance)
@@ -1232,7 +1232,7 @@ void TCine_SequenceTrigger::AccumulateRef(TArray<unsigned char*>& aRefArray, uns
 }
 
 
-TString TCine_SequenceTrigger::GetValue() // FUNCTION: SHH 0x107796f0
+TString TCine_SequenceTrigger::GetValue() // FUNCTION: SHH 0x107796f0 // STUB: SHH360 0x826e0568
 {
 
 	if (m_pTriggerObject)
@@ -1245,7 +1245,7 @@ TString TCine_SequenceTrigger::GetValue() // FUNCTION: SHH 0x107796f0
 	}
 }
 
-bool TCine_SequenceTrigger::DoEvent(IObject* pOwner, float fBeginTime, float fEndTime) // FUNCTION: SHH 0x107797b0
+bool TCine_SequenceTrigger::DoEvent(IObject* pOwner, float fBeginTime, float fEndTime) // FUNCTION: SHH 0x107797b0 // STUB: SHH360 0x826e0610
 {
 	if (m_pTriggerObject)
 	{
@@ -1258,7 +1258,7 @@ bool TCine_SequenceTrigger::DoEvent(IObject* pOwner, float fBeginTime, float fEn
 	return false;
 }
 
-bool TCine_SequenceTrigger::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x10779830
+bool TCine_SequenceTrigger::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x10779830 // STUB: SHH360 0x826e0698
 {
 	TCine_SequenceTrigger* pTrigger = rtti_cast<TCine_SequenceTrigger>(pEvent);
 
@@ -1281,7 +1281,7 @@ bool TCine_SequenceTrigger::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: S
 
 
 
-void TCine_AnimationTrigger::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10779970
+void TCine_AnimationTrigger::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10779970 // STUB: SHH360 0x826e76e0
 {
 	TCine_Event::Serialize(aArchive);
 
@@ -1304,14 +1304,14 @@ void TCine_AnimationTrigger::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10
 		aArchive << m_bDisableAutomaticPlaybackSpeedAdjustment;
 	}
 }
-TString TCine_AnimationTrigger::GetValue() // FUNCTION: SHH 0x10779a20
+TString TCine_AnimationTrigger::GetValue() // FUNCTION: SHH 0x10779a20 // STUB: SHH360 0x826d8f20
 {
 	TString strValue;
 	strValue.Set("%s (%.2f) %.2fx ", *m_strAnimationName, m_fTweenSecs, m_fScriptSpeedScale);
 
 	return strValue;
 }
-bool TCine_AnimationTrigger::DoEvent(IObject* pOwner, float fBeginTime, float fEndTime) // FUNCTION: SHH 0x10779ad0
+bool TCine_AnimationTrigger::DoEvent(IObject* pOwner, float fBeginTime, float fEndTime) // FUNCTION: SHH 0x10779ad0 // STUB: SHH360 0x826e4da8
 {
 	bool bReturn = false;
 
@@ -1363,7 +1363,7 @@ bool TCine_AnimationTrigger::DoEvent(IObject* pOwner, float fBeginTime, float fE
 	return bReturn;
 }
 
-bool TCine_AnimationTrigger::UpdatePreview(IEntity* pOwner, float fBeginTime, float fEndTime) // FUNCTION: SHH 0x10779e10
+bool TCine_AnimationTrigger::UpdatePreview(IEntity* pOwner, float fBeginTime, float fEndTime) // FUNCTION: SHH 0x10779e10 // STUB: SHH360 0x826e0740
 {
 	bool bReturn = false;
 	if (TGO::RunningEditor())
@@ -1428,14 +1428,14 @@ bool TCine_AnimationTrigger::UpdatePreview(IEntity* pOwner, float fBeginTime, fl
 
 
 
-bool TCine_AnimationTrigger::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x1077a150
+bool TCine_AnimationTrigger::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x1077a150 // STUB: SHH360 0x826e09e8
 {
 	TCine_AnimationTrigger* pTrigger = rtti_cast<TCine_AnimationTrigger>(pEvent);
 
 	return pTrigger ? StrICmp(*pTrigger->m_strAnimationName, *m_strAnimationName) == 0 && pTrigger->m_fTweenSecs == m_fTweenSecs && pTrigger->m_nSkipFrames == m_nSkipFrames && pTrigger->m_fScriptSpeedScale == m_fScriptSpeedScale : false;
 }
 
-float TCine_AnimationTrigger::GetAnimationTime() const // FUNCTION: SHH 0x1077a210
+float TCine_AnimationTrigger::GetAnimationTime() const // FUNCTION: SHH 0x1077a210 // STUB: SHH360 0x826d8f88
 {
 	float length = 3.0f;
 	if (TGO::RunningEditor())
@@ -1510,12 +1510,12 @@ void TCine_AnimationTrigger::Prop_Serialize() // FUNCTION: SHH 0x1077a5f0
 }
 
 
-void TCine_AnimationTrigger::UpdateAnimationArray(TCinematic* pCinematic) // FUNCTION: SHH 0x1077a720
+void TCine_AnimationTrigger::UpdateAnimationArray(TCinematic* pCinematic) // FUNCTION: SHH 0x1077a720 // STUB: SHH360 0x826e6338
 {
 
 	struct TInline
 	{
-		static int StringCompare(const TString* pLeft, const TString* pRight) // FUNCTION: SHH 0x1077a830
+		static int StringCompare(const TString* pLeft, const TString* pRight) // FUNCTION: SHH 0x1077a830 // FUNCTION: SHH360 0x826d9148
 		{
 			return StrICmp(**pLeft, **pRight);
 		}
@@ -1543,7 +1543,7 @@ void TCine_AnimationTrigger::UpdateAnimationArray(TCinematic* pCinematic) // FUN
 
 
 
-void TCine_FacialTrigger::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077a860
+void TCine_FacialTrigger::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077a860 // STUB: SHH360 0x826e77b8
 {
 
 	TCine_Event::Serialize(aArchive);
@@ -1556,7 +1556,7 @@ void TCine_FacialTrigger::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077a
 		aArchive << m_fDuration;
 	}
 }
-TString TCine_FacialTrigger::GetValue() // FUNCTION: SHH 0x1077a8c0
+TString TCine_FacialTrigger::GetValue() // FUNCTION: SHH 0x1077a8c0 // STUB: SHH360 0x826d9158
 {
 	TString strValue;
 	strValue.Set("%s (%.2f)", *m_strFacialName, m_fTweenTime);
@@ -1564,7 +1564,7 @@ TString TCine_FacialTrigger::GetValue() // FUNCTION: SHH 0x1077a8c0
 	return strValue;
 }
 
-bool TCine_FacialTrigger::DoEvent(IObject* pOwner, float fBeginTime, float fEndTime) // FUNCTION: SHH 0x1077a960
+bool TCine_FacialTrigger::DoEvent(IObject* pOwner, float fBeginTime, float fEndTime) // FUNCTION: SHH 0x1077a960 // FUNCTION: SHH360 0x826e0aa8
 {
 	if (IStandard->base.pIF->pStaticParams)
 	{
@@ -1582,7 +1582,7 @@ bool TCine_FacialTrigger::DoEvent(IObject* pOwner, float fBeginTime, float fEndT
 	return false;
 }
 
-bool TCine_FacialTrigger::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x1077a9c0
+bool TCine_FacialTrigger::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x1077a9c0 // STUB: SHH360 0x826e0b18
 {
 	TCine_FacialTrigger* pTrigger = rtti_cast<TCine_FacialTrigger>(pEvent);
 
@@ -1619,7 +1619,7 @@ void TCine_FacialTrigger::Prop_Serialize() // FUNCTION: SHH 0x1077aa60
 
 
 
-TCine_FacialTriggerExt::TCine_FacialTriggerExt() // FUNCTION: SHH 0x1077aba0
+TCine_FacialTriggerExt::TCine_FacialTriggerExt() // FUNCTION: SHH 0x1077aba0 // STUB: SHH360 0x826dbcc0
 {
 	m_strEyes = m_strEyebrows = m_strEyeballs = m_strMouth = "";
 	m_fTweenEyes = m_fTweenEyebrows = m_fTweenEyeballs = m_fTweenMouth = 0.0f;
@@ -1628,7 +1628,7 @@ TCine_FacialTriggerExt::TCine_FacialTriggerExt() // FUNCTION: SHH 0x1077aba0
 	m_nPriorityEyes = m_nPriorityEyebrows = m_nPriorityEyeballs = m_nPriorityMouth = 5;
 }
 
-TCine_FacialTriggerExt::TCine_FacialTriggerExt(const TCine_FacialTriggerExt& aCineTrigger) // FUNCTION: SHH 0x1077ad60
+TCine_FacialTriggerExt::TCine_FacialTriggerExt(const TCine_FacialTriggerExt& aCineTrigger) // FUNCTION: SHH 0x1077ad60 // STUB: SHH360 0x826dbff0
 	: TPropertyDef<TCine_FacialTriggerExt, TCine_Instant>(aCineTrigger)
 {
 	m_strEyes = aCineTrigger.m_strEyes;
@@ -1653,7 +1653,7 @@ TCine_FacialTriggerExt::TCine_FacialTriggerExt(const TCine_FacialTriggerExt& aCi
 	m_nPriorityMouth = aCineTrigger.m_nPriorityMouth;
 }
 
-void TCine_FacialTriggerExt::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077af20
+void TCine_FacialTriggerExt::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077af20 // STUB: SHH360 0x826e7840
 {
 	TCine_Event::Serialize(aArchive);
 	if (aArchive.version > 0x50004)
@@ -1693,7 +1693,7 @@ void TCine_FacialTriggerExt::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10
 }
 
 
-TString TCine_FacialTriggerExt::GetValue() // FUNCTION: SHH 0x1077b1a0
+TString TCine_FacialTriggerExt::GetValue() // FUNCTION: SHH 0x1077b1a0 // STUB: SHH360 0x826d91b8
 {
 	TString strValue;
 	strValue.Set("%s %s %s %s", *m_strEyes, *m_strEyeballs, *m_strEyebrows, *m_strMouth);
@@ -1701,11 +1701,11 @@ TString TCine_FacialTriggerExt::GetValue() // FUNCTION: SHH 0x1077b1a0
 	return strValue;
 }
 
-bool TCine_FacialTriggerExt::DoEvent(IObject* pOwner, float fBeginTime, float fEndTime) // FUNCTION: SHH 0x1077b250
+bool TCine_FacialTriggerExt::DoEvent(IObject* pOwner, float fBeginTime, float fEndTime) // FUNCTION: SHH 0x1077b250 // FUNCTION: SHH360 0x826e0bc8
 {
 	struct TInline
 	{
-		static int FindItem(TArray<const char*>& list, const char* item) // FUNCTION: SHH 0x1077b2b0
+		static int FindItem(TArray<const char*>& list, const char* item) // FUNCTION: SHH 0x1077b2b0 // FUNCTION: SHH360 0x826e0c38
 		{
 			int idx = -1;
 			for (int i = 0, n = list.Length(); i < n; i++)
@@ -1737,7 +1737,7 @@ bool TCine_FacialTriggerExt::DoEvent(IObject* pOwner, float fBeginTime, float fE
 	return false;
 }
 
-bool TCine_FacialTriggerExt::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x1077b330
+bool TCine_FacialTriggerExt::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x1077b330 // STUB: SHH360 0x826e0d08
 {
 	bool bEqual = false;
 	TCine_FacialTriggerExt* pTrigger = rtti_cast<TCine_FacialTriggerExt>(pEvent);
@@ -1784,19 +1784,19 @@ bool TCine_FacialTriggerExt::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: 
 
 
 
-TCine_FOV::TCine_FOV() // FUNCTION: SHH 0x1077b5d0
+TCine_FOV::TCine_FOV() // FUNCTION: SHH 0x1077b5d0 // STUB: SHH360 0x826e0ec0
 {
 	m_fFOV = 45.0f;
 }
 
-bool TCine_FOV::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x1077b620
+bool TCine_FOV::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x1077b620 // STUB: SHH360 0x826e12b8
 {
 	TCine_FOV* pCineFOV = rtti_cast<TCine_FOV>(pEvent);
 	return pCineFOV ? pCineFOV->m_fFOV == m_fFOV : false;
 }
 
 
-void TCine_FOV::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077b680
+void TCine_FOV::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077b680 // STUB: SHH360 0x826e7b00
 {
 	if (aArchive.IsReading() && aArchive.version < 0x52006)
 		TCine_Event::Serialize(aArchive);
@@ -1824,14 +1824,14 @@ void TCine_FOV::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077b680
 
 
 
-bool TCine_TimeScale::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x1077b730
+bool TCine_TimeScale::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x1077b730 // STUB: SHH360 0x826e1348
 {
 	TCine_TimeScale* pCineTimeScale = rtti_cast<TCine_TimeScale>(pEvent);
 	return pCineTimeScale ? pCineTimeScale->m_fTimeScale == m_fTimeScale : false;
 }
 
 
-void TCine_TimeScale::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077b790
+void TCine_TimeScale::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077b790 // STUB: SHH360 0x826e7ba0
 {
 	if (aArchive.IsReading() && aArchive.version < 0x52006)
 		TCine_Event::Serialize(aArchive);
@@ -1859,14 +1859,14 @@ void TCine_TimeScale::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077b790
 
 
 
-bool TCine_Alpha::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x1077b840
+bool TCine_Alpha::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x1077b840 // STUB: SHH360 0x826e13d8
 {
 	TCine_Alpha* pCineAlpha = rtti_cast<TCine_Alpha>(pEvent);
 	return pCineAlpha ? pCineAlpha->m_fAlpha == m_fAlpha : false;
 }
 
 
-void TCine_Alpha::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077b8a0
+void TCine_Alpha::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077b8a0 // STUB: SHH360 0x826e7c40
 {
 	if (aArchive.IsReading() && aArchive.version < 0x52006)
 		TCine_Event::Serialize(aArchive);
@@ -1894,14 +1894,14 @@ void TCine_Alpha::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077b8a0
 
 
 
-bool TCine_Fade::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x1077b940
+bool TCine_Fade::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x1077b940 // STUB: SHH360 0x826e1468
 {
 	TCine_Fade* pCineFade = rtti_cast<TCine_Fade>(pEvent);
 
 	return !m_bHoldToNextEvent && (pCineFade ? pCineFade->m_rgbaColor == m_rgbaColor : false);
 }
 
-void TCine_Fade::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077b9b0
+void TCine_Fade::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077b9b0 // STUB: SHH360 0x826e7ce0
 {
 	if (aArchive.IsReading() && aArchive.version < 0x52006)
 		TCine_Event::Serialize(aArchive);
@@ -1930,7 +1930,7 @@ void TCine_Fade::Prop_Serialize() // FUNCTION: SHH 0x1077ba10
 
 
 
-bool TCine_CharInterpReset::DoEvent(IObject* pOwner, float fBeginTime, float fEndTime) // FUNCTION: SHH 0x1077ba70
+bool TCine_CharInterpReset::DoEvent(IObject* pOwner, float fBeginTime, float fEndTime) // FUNCTION: SHH 0x1077ba70 // FUNCTION: SHH360 0x826e1560
 {
 	if (IStandard->base.pIF->pStaticParams)
 	{
@@ -1968,7 +1968,7 @@ bool TCine_CharInterpReset::DoEvent(IObject* pOwner, float fBeginTime, float fEn
 bool TCine_Dialog::b_dummy_world_load = true;
 
 
-void TCine_Dialog::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077bb00
+void TCine_Dialog::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077bb00 // STUB: SHH360 0x826e7d70
 {
 	TCine_Event::Serialize(aArchive);
 
@@ -1990,7 +1990,7 @@ void TCine_Dialog::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077bb00
 		aArchive << m_bUseDialogueEngineCamera;
 	}
 }
-bool TCine_Dialog::DoEvent(IObject* pOwner, float fBeginTime, float fEndTime) // FUNCTION: SHH 0x1077bbc0
+bool TCine_Dialog::DoEvent(IObject* pOwner, float fBeginTime, float fEndTime) // FUNCTION: SHH 0x1077bbc0 // STUB: SHH360 0x826d9218
 {
 	if (IStandard->base.pIF->pStaticParams && !TGO::Cine_IsCutsceneSkipping())
 	{
@@ -2026,14 +2026,14 @@ bool TCine_Dialog::DoEvent(IObject* pOwner, float fBeginTime, float fEndTime) //
 
 	return false;
 }
-bool TCine_Dialog::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x1077bd00
+bool TCine_Dialog::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x1077bd00 // STUB: SHH360 0x826e15d8
 {
 	TCine_Dialog* pCineDialog = rtti_cast<TCine_Dialog>(pEvent);
 	return pCineDialog ? m_strType == pCineDialog->m_strType && m_strSpeakerTag == pCineDialog->m_strSpeakerTag && m_strListenerTag == pCineDialog->m_strListenerTag && m_strLineTag == pCineDialog->m_strLineTag : false;
 }
 
 
-TString TCine_Dialog::GetValue() // FUNCTION: SHH 0x1077be70
+TString TCine_Dialog::GetValue() // FUNCTION: SHH 0x1077be70 // STUB: SHH360 0x826d9318
 {
 	TString strReturn;
 
@@ -2072,7 +2072,7 @@ TString TCine_Dialog::GetValue() // FUNCTION: SHH 0x1077be70
 
 
 
-void TCine_SequenceSwitch::UpdateRefLinks(THash<unsigned char*>& aRefLinkHash, unsigned int nRefType) // FUNCTION: SHH 0x1077c520
+void TCine_SequenceSwitch::UpdateRefLinks(THash<unsigned char*>& aRefLinkHash, unsigned int nRefType) // FUNCTION: SHH 0x1077c520 // FUNCTION: SHH360 0x826e7f90
 {
 
 
@@ -2086,7 +2086,7 @@ void TCine_SequenceSwitch::UpdateRefLinks(THash<unsigned char*>& aRefLinkHash, u
 		}
 	}
 }
-bool TCine_SequenceSwitch::IsRef(unsigned char* nRef, unsigned int nRefType) // FUNCTION: SHH 0x1077c5b0
+bool TCine_SequenceSwitch::IsRef(unsigned char* nRef, unsigned int nRefType) // FUNCTION: SHH 0x1077c5b0 // FUNCTION: SHH360 0x826e1758
 {
 	bool bIsRef = false;
 
@@ -2098,7 +2098,7 @@ bool TCine_SequenceSwitch::IsRef(unsigned char* nRef, unsigned int nRefType) // 
 
 	return bIsRef || TRefLinkBase::IsRef(nRef, nRefType);
 }
-void TCine_SequenceSwitch::UpdateRef(unsigned char* nRefOld, unsigned char* nRefNew, unsigned int nRefType) // FUNCTION: SHH 0x1077c620
+void TCine_SequenceSwitch::UpdateRef(unsigned char* nRefOld, unsigned char* nRefNew, unsigned int nRefType) // FUNCTION: SHH 0x1077c620 // FUNCTION: SHH360 0x826e17c8
 {
 
 
@@ -2115,7 +2115,7 @@ void TCine_SequenceSwitch::UpdateRef(unsigned char* nRefOld, unsigned char* nRef
 }
 
 
-void TCine_SequenceSwitch::AccumulateRef(TArray<unsigned char*>& aRefArray, unsigned int nRefType) // FUNCTION: SHH 0x1077c6b0
+void TCine_SequenceSwitch::AccumulateRef(TArray<unsigned char*>& aRefArray, unsigned int nRefType) // FUNCTION: SHH 0x1077c6b0 // FUNCTION: SHH360 0x826e87a0
 {
 
 	if (nRefType == ertiInstance)
@@ -2165,7 +2165,7 @@ void TCine_SequenceSwitch::AccumulateRef(TArray<unsigned char*>& aRefArray, unsi
 
 
 
-TString TCine_Ghost::GetValue() // FUNCTION: SHH 0x1077c290
+TString TCine_Ghost::GetValue() // FUNCTION: SHH 0x1077c290 // STUB: SHH360 0x826d9558
 {
 	TString strValue;
 	if (m_bUnghost)
@@ -2174,7 +2174,7 @@ TString TCine_Ghost::GetValue() // FUNCTION: SHH 0x1077c290
 	return strValue;
 }
 
-bool TCine_Ghost::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x1077c320
+bool TCine_Ghost::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x1077c320 // STUB: SHH360 0x826e16c8
 {
 	TCine_Ghost* pCineGhost = rtti_cast<TCine_Ghost>(pEvent);
 	return pCineGhost ? m_bUnghost == pCineGhost->m_bUnghost : false;
@@ -2233,10 +2233,10 @@ struct IObject;
 // FUNCTION: SHH 0x1079cee0 ??1?$TArray@PAUTCine_Event@@@@UAE@XZ
 // FUNCTION: SHH 0x1079cfd0 ?OnHeapSwitch@?$TArray@PAUTCine_Event@@@@UAEXXZ
 // FUNCTION: SHH 0x1079d010 ?OnHeapReset@?$TArray@PAUTCine_Event@@@@UAEXXZ
-// FUNCTION: SHH 0x1079e030 ??$rtti_cast@UIEnabler@@@@YAPAUIEnabler@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1079e030 ??$rtti_cast@UIEnabler@@@@YAPAUIEnabler@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826dce30
 // FUNCTION: SHH 0x1079e1c0 ??_E?$TArray@PAUTCine_Event@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1079e250 ??Eiterator@?$THash@PAUTCine_Event@@@@QAE?AU01@H@Z
-// FUNCTION: SHH 0x1079e2c0 ??Eiterator@?$THash@PAUTCine_Event@@@@QAEAAU01@XZ
+// FUNCTION: SHH 0x1079e250 ??Eiterator@?$THash@PAUTCine_Event@@@@QAE?AU01@H@Z // FUNCTION: SHH360 0x826dcf60
+// FUNCTION: SHH 0x1079e2c0 ??Eiterator@?$THash@PAUTCine_Event@@@@QAEAAU01@XZ // FUNCTION: SHH360 0x826d97d0
 // FUNCTION: SHH 0x1079e390 ?Clear@?$TArray@PAUTCine_Event@@@@QAEXXZ
 // FUNCTION: SHH 0x1079e410 ?At@?$TArray@PAUTCine_Event@@@@QAEAAPAUTCine_Event@@H@Z
 // FUNCTION: SHH 0x1079e500 ?Add@?$TArray@PAUTCine_Event@@@@QAEHABQAUTCine_Event@@@Z
@@ -2262,93 +2262,93 @@ template void TArray<TCine_Event*>::SetAllocLength(int);
 template TCine_Event** TArray<TCine_Event*>::Allocate(int);
 template void TArray<TCine_Event*>::Erase(TCine_Event**, TCine_Event**);
 
-// FUNCTION: SHH 0x1079cd50 ?SetLength@?$TArray@U?$IInstancePtr@UIObject@@@@@@QAEXHABU?$IInstancePtr@UIObject@@@@@Z
+// FUNCTION: SHH 0x1079cd50 ?SetLength@?$TArray@U?$IInstancePtr@UIObject@@@@@@QAEXHABU?$IInstancePtr@UIObject@@@@@Z // FUNCTION: SHH360 0x826e81a8
 template void TArray<IInstancePtr<IObject> >::SetLength(int, IInstancePtr<IObject> const&);
-// FUNCTION: SHH 0x1079d0d0 ??0?$THash@PAUTCine_Event@@@@QAE@I@Z
+// FUNCTION: SHH 0x1079d0d0 ??0?$THash@PAUTCine_Event@@@@QAE@I@Z // FUNCTION: SHH360 0x826dc3b8
 template THash<TCine_Event*>::THash(unsigned int);
-// FUNCTION: SHH 0x1079d150 ??1?$THash@PAUTCine_Event@@@@QAE@XZ
+// FUNCTION: SHH 0x1079d150 ??1?$THash@PAUTCine_Event@@@@QAE@XZ // FUNCTION: SHH360 0x826e4460
 template THash<TCine_Event*>::~THash();
-// FUNCTION: SHH 0x1079d1a0 ?Replace@?$THash@PAUTCine_Event@@@@QAE_NIPAUTCine_Event@@@Z
+// FUNCTION: SHH 0x1079d1a0 ?Replace@?$THash@PAUTCine_Event@@@@QAE_NIPAUTCine_Event@@@Z // FUNCTION: SHH360 0x826e65e8
 template bool THash<TCine_Event*>::Replace(unsigned int, TCine_Event*);
-// FUNCTION: SHH 0x1079d290 ?Find@?$THash@PAUTCine_Event@@@@QAEPAUTCine_Event@@I@Z
+// FUNCTION: SHH 0x1079d290 ?Find@?$THash@PAUTCine_Event@@@@QAEPAUTCine_Event@@I@Z // FUNCTION: SHH360 0x826e66a8
 template TCine_Event* THash<TCine_Event*>::Find(unsigned int);
-// FUNCTION: SHH 0x1079d320 ?Remove@?$THash@PAUTCine_Event@@@@QAE_NI@Z
+// FUNCTION: SHH 0x1079d320 ?Remove@?$THash@PAUTCine_Event@@@@QAE_NI@Z // FUNCTION: SHH360 0x826dc410
 template bool THash<TCine_Event*>::Remove(unsigned int);
-// FUNCTION: SHH 0x1079d3e0 ?Clear@?$THash@PAUTCine_Event@@@@QAEXXZ
+// FUNCTION: SHH 0x1079d3e0 ?Clear@?$THash@PAUTCine_Event@@@@QAEXXZ // FUNCTION: SHH360 0x826dc4d0
 template void THash<TCine_Event*>::Clear();
-// FUNCTION: SHH 0x1079e200 ??0iterator@?$THash@PAUTCine_Event@@@@QAE@PBU1@@Z
+// FUNCTION: SHH 0x1079e200 ??0iterator@?$THash@PAUTCine_Event@@@@QAE@PBU1@@Z // FUNCTION: SHH360 0x826e45d8
 template THash<TCine_Event*>::iterator::iterator(const THash<TCine_Event*>*);
-// FUNCTION: SHH 0x1079e660 ?SetDivisor@?$THash@PAUTCine_Event@@@@QAEXI@Z
+// FUNCTION: SHH 0x1079e660 ?SetDivisor@?$THash@PAUTCine_Event@@@@QAEXI@Z // FUNCTION: SHH360 0x826d9860
 template void THash<TCine_Event*>::SetDivisor(unsigned int);
-// FUNCTION: SHH 0x1079e840 ?Insert@?$THash@PAUTCine_Event@@@@QAE_NIPAUTCine_Event@@@Z
+// FUNCTION: SHH 0x1079e840 ?Insert@?$THash@PAUTCine_Event@@@@QAE_NIPAUTCine_Event@@@Z // FUNCTION: SHH360 0x826dcfb0
 template bool THash<TCine_Event*>::Insert(unsigned int, TCine_Event*);
-// FUNCTION: SHH 0x1079e8d0 ?FindItem@?$THash@PAUTCine_Event@@@@QBE?AUiterator@1@I@Z
+// FUNCTION: SHH 0x1079e8d0 ?FindItem@?$THash@PAUTCine_Event@@@@QBE?AUiterator@1@I@Z // FUNCTION: SHH360 0x826e58c0
 template THash<TCine_Event*>::iterator THash<TCine_Event*>::FindItem(unsigned int) const;
-// FUNCTION: SHH 0x1079e990 ?FreeNode@?$THash@PAUTCine_Event@@@@IAEXPAUTHashNode@1@@Z
+// FUNCTION: SHH 0x1079e990 ?FreeNode@?$THash@PAUTCine_Event@@@@IAEXPAUTHashNode@1@@Z // FUNCTION: SHH360 0x826d9988
 template void THash<TCine_Event*>::FreeNode(THash<TCine_Event*>::THashNode*);
-// FUNCTION: SHH 0x1079eb70 ?AllocNode@?$THash@PAUTCine_Event@@@@IAEPAUTHashNode@1@XZ
+// FUNCTION: SHH 0x1079eb70 ?AllocNode@?$THash@PAUTCine_Event@@@@IAEPAUTHashNode@1@XZ // FUNCTION: SHH360 0x826d9a78
 template THash<TCine_Event*>::THashNode* THash<TCine_Event*>::AllocNode();
 
-// FUNCTION: SHH 0x10796da0 ?Init@?$TPersistentData@UTCine_EventPersistent@@@@SA_NXZ
+// FUNCTION: SHH 0x10796da0 ?Init@?$TPersistentData@UTCine_EventPersistent@@@@SA_NXZ // STUB: SHH360 0x826e5788
 template bool TPersistentData<TCine_EventPersistent>::Init();
-// FUNCTION: SHH 0x10796f60 ?Deinit@?$TPersistentData@UTCine_EventPersistent@@@@SA_NXZ
+// FUNCTION: SHH 0x10796f60 ?Deinit@?$TPersistentData@UTCine_EventPersistent@@@@SA_NXZ // STUB: SHH360 0x826e6568
 template bool TPersistentData<TCine_EventPersistent>::Deinit();
 
-// FUNCTION: SHH 0x1079da40 ??$?8U?$IInstancePtr@UIObject@@@@@@YA_NABU?$TArray@U?$IInstancePtr@UIObject@@@@@@0@Z
+// FUNCTION: SHH 0x1079da40 ??$?8U?$IInstancePtr@UIObject@@@@@@YA_NABU?$TArray@U?$IInstancePtr@UIObject@@@@@@0@Z // FUNCTION: SHH360 0x826e44a0
 template bool operator==<IInstancePtr<IObject> >(const TArray<IInstancePtr<IObject> >&, const TArray<IInstancePtr<IObject> >&);
 
 
 // FUNCTION: SHH 0x1079d630 ??$ClearAndDelete@U?$TArray@PAUTCine_Event@@@@@@YAXAAU?$TArray@PAUTCine_Event@@@@@Z
 template void ClearAndDelete<TArray<TCine_Event*> >(TArray<TCine_Event*>&);
-// FUNCTION: SHH 0x1079d6f0 ??$rtti_cast@UTCine_Position@@@@YAPAUTCine_Position@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1079d6f0 ??$rtti_cast@UTCine_Position@@@@YAPAUTCine_Position@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826dc6b8
 template TCine_Position* rtti_cast<TCine_Position>(TRTTI*);
-// FUNCTION: SHH 0x1079d760 ??$rtti_cast@UTCine_Rotation@@@@YAPAUTCine_Rotation@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1079d760 ??$rtti_cast@UTCine_Rotation@@@@YAPAUTCine_Rotation@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826dc728
 template TCine_Rotation* rtti_cast<TCine_Rotation>(TRTTI*);
-// FUNCTION: SHH 0x1079d7d0 ??$rtti_cast@UTCine_LocalRotation@@@@YAPAUTCine_LocalRotation@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1079d7d0 ??$rtti_cast@UTCine_LocalRotation@@@@YAPAUTCine_LocalRotation@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826dc798
 template TCine_LocalRotation* rtti_cast<TCine_LocalRotation>(TRTTI*);
-// FUNCTION: SHH 0x1079d840 ??$rtti_cast@UTCine_LookAt@@@@YAPAUTCine_LookAt@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1079d840 ??$rtti_cast@UTCine_LookAt@@@@YAPAUTCine_LookAt@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826dc808
 template TCine_LookAt* rtti_cast<TCine_LookAt>(TRTTI*);
-// FUNCTION: SHH 0x1079d960 ??$rtti_cast@UTCine_Scale@@@@YAPAUTCine_Scale@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1079d960 ??$rtti_cast@UTCine_Scale@@@@YAPAUTCine_Scale@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826dc878
 template TCine_Scale* rtti_cast<TCine_Scale>(TRTTI*);
-// FUNCTION: SHH 0x1079d9d0 ??$rtti_cast@UTCine_Trigger@@@@YAPAUTCine_Trigger@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1079d9d0 ??$rtti_cast@UTCine_Trigger@@@@YAPAUTCine_Trigger@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826dc8e8
 template TCine_Trigger* rtti_cast<TCine_Trigger>(TRTTI*);
-// FUNCTION: SHH 0x1079dbd0 ??$rtti_cast@UTCine_SequenceTrigger@@@@YAPAUTCine_SequenceTrigger@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1079dbd0 ??$rtti_cast@UTCine_SequenceTrigger@@@@YAPAUTCine_SequenceTrigger@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826dc958
 template TCine_SequenceTrigger* rtti_cast<TCine_SequenceTrigger>(TRTTI*);
-// FUNCTION: SHH 0x1079dc40 ??$rtti_cast@UTCine_AnimationTrigger@@@@YAPAUTCine_AnimationTrigger@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1079dc40 ??$rtti_cast@UTCine_AnimationTrigger@@@@YAPAUTCine_AnimationTrigger@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826dca38
 template TCine_AnimationTrigger* rtti_cast<TCine_AnimationTrigger>(TRTTI*);
-// FUNCTION: SHH 0x1079dcb0 ??$rtti_cast@UTCine_FacialTrigger@@@@YAPAUTCine_FacialTrigger@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1079dcb0 ??$rtti_cast@UTCine_FacialTrigger@@@@YAPAUTCine_FacialTrigger@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826dcaa8
 template TCine_FacialTrigger* rtti_cast<TCine_FacialTrigger>(TRTTI*);
-// FUNCTION: SHH 0x1079dd20 ??$rtti_cast@UTCine_FacialTriggerExt@@@@YAPAUTCine_FacialTriggerExt@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1079dd20 ??$rtti_cast@UTCine_FacialTriggerExt@@@@YAPAUTCine_FacialTriggerExt@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826dcb18
 template TCine_FacialTriggerExt* rtti_cast<TCine_FacialTriggerExt>(TRTTI*);
-// FUNCTION: SHH 0x1079dd90 ??$rtti_cast@UTCine_FOV@@@@YAPAUTCine_FOV@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1079dd90 ??$rtti_cast@UTCine_FOV@@@@YAPAUTCine_FOV@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826dcb88
 template TCine_FOV* rtti_cast<TCine_FOV>(TRTTI*);
-// FUNCTION: SHH 0x1079de00 ??$rtti_cast@UTCine_TimeScale@@@@YAPAUTCine_TimeScale@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1079de00 ??$rtti_cast@UTCine_TimeScale@@@@YAPAUTCine_TimeScale@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826dcbf8
 template TCine_TimeScale* rtti_cast<TCine_TimeScale>(TRTTI*);
-// FUNCTION: SHH 0x1079de70 ??$rtti_cast@UTCine_Alpha@@@@YAPAUTCine_Alpha@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1079de70 ??$rtti_cast@UTCine_Alpha@@@@YAPAUTCine_Alpha@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826dcc68
 template TCine_Alpha* rtti_cast<TCine_Alpha>(TRTTI*);
-// FUNCTION: SHH 0x1079dee0 ??$rtti_cast@UTCine_Fade@@@@YAPAUTCine_Fade@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1079dee0 ??$rtti_cast@UTCine_Fade@@@@YAPAUTCine_Fade@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826dccd8
 template TCine_Fade* rtti_cast<TCine_Fade>(TRTTI*);
-// FUNCTION: SHH 0x1079df50 ??$rtti_cast@UTCine_Dialog@@@@YAPAUTCine_Dialog@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1079df50 ??$rtti_cast@UTCine_Dialog@@@@YAPAUTCine_Dialog@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826dcd48
 template TCine_Dialog* rtti_cast<TCine_Dialog>(TRTTI*);
-// FUNCTION: SHH 0x1079dfc0 ??$rtti_cast@UTCine_Ghost@@@@YAPAUTCine_Ghost@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1079dfc0 ??$rtti_cast@UTCine_Ghost@@@@YAPAUTCine_Ghost@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826dcdb8
 template TCine_Ghost* rtti_cast<TCine_Ghost>(TRTTI*);
-// FUNCTION: SHH 0x1079e0a0 ??$rtti_cast@UTCine_SequenceSwitch@@@@YAPAUTCine_SequenceSwitch@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1079e0a0 ??$rtti_cast@UTCine_SequenceSwitch@@@@YAPAUTCine_SequenceSwitch@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826dcea0
 template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x1077e6e0 ?Prop_ConstructDefaults@TCorePropertyHandler@@UAEXXZ
 // FUNCTION: SHH 0x1077e6f0 ?Prop_GetPropertyDataPtr@TCorePropertyHandler@@UAEPAXXZ
 // FUNCTION: SHH 0x1077e710 ?Prop_GetPropertyArray@TCorePropertyHandler@@UAEAAU?$TArray@PAUTProperty@@@@XZ
 // FUNCTION: SHH 0x1077e740 ?Prop_FindProperty@TCorePropertyHandler@@UAEPAUTProperty@@PBD@Z
 // FUNCTION: SHH 0x1077eab0 ?IsTypeOf@TCorePropertyHandler@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x1077eca0 ??_ETCine_FacialTriggerExt@@UAEPAXI@Z
-// FUNCTION: SHH 0x1077ece0 ??1TCine_FacialTriggerExt@@UAE@XZ
-// FUNCTION: SHH 0x1077f1c0 ??_GTCine_FOV@@UAEPAXI@Z
-// FUNCTION: SHH 0x1077f2b0 ?Alloc@?$TCineEventPool@UTCine_Position@@@@SAPAUTCine_Position@@XZ
-// FUNCTION: SHH 0x1077f780 ??_ETCine_Position@@UAEPAXI@Z
+// FUNCTION: SHH 0x1077eca0 ??_ETCine_FacialTriggerExt@@UAEPAXI@Z // STUB: SHH360 0x826dbf78
+// FUNCTION: SHH 0x1077ece0 ??1TCine_FacialTriggerExt@@UAE@XZ // STUB: SHH360 0x826dbe20
+// FUNCTION: SHH 0x1077f1c0 ??_GTCine_FOV@@UAEPAXI@Z // STUB: SHH360 0x826e1110
+// FUNCTION: SHH 0x1077f2b0 ?Alloc@?$TCineEventPool@UTCine_Position@@@@SAPAUTCine_Position@@XZ // STUB: SHH360 0x826e1a28
+// FUNCTION: SHH 0x1077f780 ??_ETCine_Position@@UAEPAXI@Z // STUB: SHH360 0x826dd450
 // FUNCTION: SHH 0x1077f7c0 ??0?$TPropertyDef@UTCine_Position@@UTCine_Interp@@@@QAE@XZ
-// FUNCTION: SHH 0x1077fda0 ??_ETCine_Interp@@UAEPAXI@Z
-// FUNCTION: SHH 0x1077ffa0 ??1TCine_Interp@@UAE@XZ
+// FUNCTION: SHH 0x1077fda0 ??_ETCine_Interp@@UAEPAXI@Z // STUB: SHH360 0x826dd200
+// FUNCTION: SHH 0x1077ffa0 ??1TCine_Interp@@UAE@XZ // STUB: SHH360 0x826d89b0
 // FUNCTION: SHH 0x10780020 ??1?$TPropertyDef@UTCine_EventRoot@@UTCine_Event@@@@UAE@XZ
-// FUNCTION: SHH 0x10780160 ??1TCine_Event@@UAE@XZ
+// FUNCTION: SHH 0x10780160 ??1TCine_Event@@UAE@XZ // STUB: SHH360 0x826d8990
 // FUNCTION: SHH 0x107801e0 ?ClearProperties@?$TPropertyDef@UTCine_EventRoot@@UTCine_Event@@@@UAEXXZ
 // FUNCTION: SHH 0x10780270 ?GetPropertyStack@?$TPropertyDef@UTCine_EventRoot@@UTCine_Event@@@@UAEAAU?$TArray@UTPropertyInstanceInfo@@@@XZ
 // FUNCTION: SHH 0x107802b0 ?GetPropertyArray@?$TPropertyDef@UTCine_EventRoot@@UTCine_Event@@@@UAEAAU?$TArray@PAUTProperty@@@@XZ
@@ -2371,9 +2371,9 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x107809b0 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_Position@@UTCine_Interp@@@@UAEPAXXZ
 // FUNCTION: SHH 0x107809d0 ?GetFirstProperty@?$TPropertyDef@UTCine_Position@@UTCine_Interp@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x10780a10 ?SetFirstProperty@?$TPropertyDef@UTCine_Position@@UTCine_Interp@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x10780a60 ?Alloc@?$TCineEventPool@UTCine_Rotation@@@@SAPAUTCine_Rotation@@XZ
-// FUNCTION: SHH 0x10780f80 ??_ETCine_Rotation@@UAEPAXI@Z
-// FUNCTION: SHH 0x107811c0 ??1TCine_Orientation@@UAE@XZ
+// FUNCTION: SHH 0x10780a60 ?Alloc@?$TCineEventPool@UTCine_Rotation@@@@SAPAUTCine_Rotation@@XZ // STUB: SHH360 0x826e1ad0
+// FUNCTION: SHH 0x10780f80 ??_ETCine_Rotation@@UAEPAXI@Z // STUB: SHH360 0x826dda80
+// FUNCTION: SHH 0x107811c0 ??1TCine_Orientation@@UAE@XZ // STUB: SHH360 0x826d89f0
 // FUNCTION: SHH 0x107811e0 ??1?$TPropertyDef@UTCine_Orientation@@UTCine_Interp@@@@UAE@XZ
 // FUNCTION: SHH 0x107812a0 ?ClearProperties@?$TPropertyDef@UTCine_Orientation@@UTCine_Interp@@@@UAEXXZ
 // FUNCTION: SHH 0x10781330 ?GetPropertyStack@?$TPropertyDef@UTCine_Orientation@@UTCine_Interp@@@@UAEAAU?$TArray@UTPropertyInstanceInfo@@@@XZ
@@ -2382,7 +2382,7 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x107813d0 ?GetFirstProperty@?$TPropertyDef@UTCine_Orientation@@UTCine_Interp@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x10781410 ?SetFirstProperty@?$TPropertyDef@UTCine_Orientation@@UTCine_Interp@@@@MAEXPAUTProperty@@@Z
 // FUNCTION: SHH 0x10781460 ??0?$TPropertyDef@UTCine_Rotation@@UTCine_Orientation@@@@QAE@XZ
-// FUNCTION: SHH 0x10781520 ??_ETCine_Orientation@@UAEPAXI@Z
+// FUNCTION: SHH 0x10781520 ??_ETCine_Orientation@@UAEPAXI@Z // STUB: SHH360 0x826dd860
 // FUNCTION: SHH 0x10781560 ??0?$TPropertyDef@UTCine_Orientation@@UTCine_Interp@@@@QAE@XZ
 // FUNCTION: SHH 0x10781640 ??0?$TPropertyDef@UTCine_Rotation@@UTCine_Orientation@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x10781710 ?ClearProperties@?$TPropertyDef@UTCine_Rotation@@UTCine_Orientation@@@@UAEXXZ
@@ -2391,8 +2391,8 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x10781820 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_Rotation@@UTCine_Orientation@@@@UAEPAXXZ
 // FUNCTION: SHH 0x10781840 ?GetFirstProperty@?$TPropertyDef@UTCine_Rotation@@UTCine_Orientation@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x10781880 ?SetFirstProperty@?$TPropertyDef@UTCine_Rotation@@UTCine_Orientation@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x107818d0 ?Alloc@?$TCineEventPool@UTCine_LocalRotation@@@@SAPAUTCine_LocalRotation@@XZ
-// FUNCTION: SHH 0x10781d20 ??_GTCine_LocalRotation@@UAEPAXI@Z
+// FUNCTION: SHH 0x107818d0 ?Alloc@?$TCineEventPool@UTCine_LocalRotation@@@@SAPAUTCine_LocalRotation@@XZ // STUB: SHH360 0x826e1b78
+// FUNCTION: SHH 0x10781d20 ??_GTCine_LocalRotation@@UAEPAXI@Z // STUB: SHH360 0x826ddd30
 // FUNCTION: SHH 0x10781de0 ??0?$TPropertyDef@UTCine_LocalRotation@@UTCine_Orientation@@@@QAE@XZ
 // FUNCTION: SHH 0x10781ea0 ??0?$TPropertyDef@UTCine_LocalRotation@@UTCine_Orientation@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x10781f70 ?ClearProperties@?$TPropertyDef@UTCine_LocalRotation@@UTCine_Orientation@@@@UAEXXZ
@@ -2401,8 +2401,8 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x10782080 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_LocalRotation@@UTCine_Orientation@@@@UAEPAXXZ
 // FUNCTION: SHH 0x107820a0 ?GetFirstProperty@?$TPropertyDef@UTCine_LocalRotation@@UTCine_Orientation@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x107820e0 ?SetFirstProperty@?$TPropertyDef@UTCine_LocalRotation@@UTCine_Orientation@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x10782130 ?Alloc@?$TCineEventPool@UTCine_LookAt@@@@SAPAUTCine_LookAt@@XZ
-// FUNCTION: SHH 0x10782560 ??_GTCine_LookAt@@UAEPAXI@Z
+// FUNCTION: SHH 0x10782130 ?Alloc@?$TCineEventPool@UTCine_LookAt@@@@SAPAUTCine_LookAt@@XZ // STUB: SHH360 0x826e1c18
+// FUNCTION: SHH 0x10782560 ??_GTCine_LookAt@@UAEPAXI@Z // STUB: SHH360 0x826de198
 // FUNCTION: SHH 0x10782620 ??0?$TPropertyDef@UTCine_LookAt@@UTCine_Orientation@@@@QAE@XZ
 // FUNCTION: SHH 0x107826e0 ??0?$TPropertyDef@UTCine_LookAt@@UTCine_Orientation@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x107827b0 ??1?$TPropertyDef@UTCine_LookAt@@UTCine_Orientation@@@@UAE@XZ
@@ -2412,8 +2412,8 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x10782960 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_LookAt@@UTCine_Orientation@@@@UAEPAXXZ
 // FUNCTION: SHH 0x10782980 ?GetFirstProperty@?$TPropertyDef@UTCine_LookAt@@UTCine_Orientation@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x107829c0 ?SetFirstProperty@?$TPropertyDef@UTCine_LookAt@@UTCine_Orientation@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x10782a10 ?Alloc@?$TCineEventPool@UTCine_Scale@@@@SAPAUTCine_Scale@@XZ
-// FUNCTION: SHH 0x10782e70 ??_GTCine_Scale@@UAEPAXI@Z
+// FUNCTION: SHH 0x10782a10 ?Alloc@?$TCineEventPool@UTCine_Scale@@@@SAPAUTCine_Scale@@XZ // STUB: SHH360 0x826e1cb8
+// FUNCTION: SHH 0x10782e70 ??_GTCine_Scale@@UAEPAXI@Z // STUB: SHH360 0x826de3e0
 // FUNCTION: SHH 0x10782eb0 ??0?$TPropertyDef@UTCine_Scale@@UTCine_Interp@@@@QAE@XZ
 // FUNCTION: SHH 0x10782f90 ??0?$TPropertyDef@UTCine_Scale@@UTCine_Interp@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x10783080 ??1?$TPropertyDef@UTCine_Scale@@UTCine_Interp@@@@UAE@XZ
@@ -2423,11 +2423,11 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x10783250 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_Scale@@UTCine_Interp@@@@UAEPAXXZ
 // FUNCTION: SHH 0x10783270 ?GetFirstProperty@?$TPropertyDef@UTCine_Scale@@UTCine_Interp@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x107832b0 ?SetFirstProperty@?$TPropertyDef@UTCine_Scale@@UTCine_Interp@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x10783300 ?Alloc@?$TCineEventPool@UTCine_Trigger@@@@SAPAUTCine_Trigger@@XZ
-// FUNCTION: SHH 0x10783760 ??_ETCine_Trigger@@UAEPAXI@Z
+// FUNCTION: SHH 0x10783300 ?Alloc@?$TCineEventPool@UTCine_Trigger@@@@SAPAUTCine_Trigger@@XZ // STUB: SHH360 0x826e6428
+// FUNCTION: SHH 0x10783760 ??_ETCine_Trigger@@UAEPAXI@Z // STUB: SHH360 0x826e6738
 // FUNCTION: SHH 0x107837e0 ??0?$TPropertyDef@UTCine_Trigger@@UTCine_Instant@@@@QAE@XZ
-// FUNCTION: SHH 0x10783940 ??_GTCine_Instant@@UAEPAXI@Z
-// FUNCTION: SHH 0x107839e0 ??1TCine_Instant@@UAE@XZ
+// FUNCTION: SHH 0x10783940 ??_GTCine_Instant@@UAEPAXI@Z // STUB: SHH360 0x826da660
+// FUNCTION: SHH 0x107839e0 ??1TCine_Instant@@UAE@XZ // STUB: SHH360 0x826d89d0
 // FUNCTION: SHH 0x10783a60 ??0?$TPropertyDef@UTCine_Instant@@UTCine_EventRoot@@@@QAE@XZ
 // FUNCTION: SHH 0x10783b20 ?ClearProperties@?$TPropertyDef@UTCine_Instant@@UTCine_EventRoot@@@@UAEXXZ
 // FUNCTION: SHH 0x10783bb0 ?GetPropertyStack@?$TPropertyDef@UTCine_Instant@@UTCine_EventRoot@@@@UAEAAU?$TArray@UTPropertyInstanceInfo@@@@XZ
@@ -2444,8 +2444,8 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x10784050 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_Trigger@@UTCine_Instant@@@@UAEPAXXZ
 // FUNCTION: SHH 0x10784070 ?GetFirstProperty@?$TPropertyDef@UTCine_Trigger@@UTCine_Instant@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x107840b0 ?SetFirstProperty@?$TPropertyDef@UTCine_Trigger@@UTCine_Instant@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x10784100 ?Alloc@?$TCineEventPool@UTCine_SequenceTrigger@@@@SAPAUTCine_SequenceTrigger@@XZ
-// FUNCTION: SHH 0x107845d0 ??_GTCine_SequenceTrigger@@UAEPAXI@Z
+// FUNCTION: SHH 0x10784100 ?Alloc@?$TCineEventPool@UTCine_SequenceTrigger@@@@SAPAUTCine_SequenceTrigger@@XZ // STUB: SHH360 0x826dc140
+// FUNCTION: SHH 0x107845d0 ??_GTCine_SequenceTrigger@@UAEPAXI@Z // STUB: SHH360 0x826de528
 // FUNCTION: SHH 0x10784650 ??0?$TPropertyDef@UTCine_SequenceTrigger@@UTCine_Instant@@@@QAE@XZ
 // FUNCTION: SHH 0x10784710 ??0?$TPropertyDef@UTCine_SequenceTrigger@@UTCine_Instant@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x107847e0 ??1?$TPropertyDef@UTCine_SequenceTrigger@@UTCine_Instant@@@@UAE@XZ
@@ -2455,11 +2455,11 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x107849b0 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_SequenceTrigger@@UTCine_Instant@@@@UAEPAXXZ
 // FUNCTION: SHH 0x107849d0 ?GetFirstProperty@?$TPropertyDef@UTCine_SequenceTrigger@@UTCine_Instant@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x10784a10 ?SetFirstProperty@?$TPropertyDef@UTCine_SequenceTrigger@@UTCine_Instant@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x10784a60 ?Alloc@?$TCineEventPool@UTCine_AnimationTrigger@@@@SAPAUTCine_AnimationTrigger@@XZ
-// FUNCTION: SHH 0x10785060 ??_ETCine_AnimationTrigger@@UAEPAXI@Z
+// FUNCTION: SHH 0x10784a60 ?Alloc@?$TCineEventPool@UTCine_AnimationTrigger@@@@SAPAUTCine_AnimationTrigger@@XZ // STUB: SHH360 0x826e6480
+// FUNCTION: SHH 0x10785060 ??_ETCine_AnimationTrigger@@UAEPAXI@Z // STUB: SHH360 0x826e6798
 // FUNCTION: SHH 0x10785100 ??0?$TPropertyDef@UTCine_AnimationTrigger@@UTCine_Phase@@@@QAE@XZ
-// FUNCTION: SHH 0x10785260 ??_GTCine_Phase@@UAEPAXI@Z
-// FUNCTION: SHH 0x10785300 ??1TCine_Phase@@UAE@XZ
+// FUNCTION: SHH 0x10785260 ??_GTCine_Phase@@UAEPAXI@Z // STUB: SHH360 0x826da408
+// FUNCTION: SHH 0x10785300 ??1TCine_Phase@@UAE@XZ // STUB: SHH360 0x826d89c0
 // FUNCTION: SHH 0x10785380 ??0?$TPropertyDef@UTCine_Phase@@UTCine_EventRoot@@@@QAE@XZ
 // FUNCTION: SHH 0x10785440 ?ClearProperties@?$TPropertyDef@UTCine_Phase@@UTCine_EventRoot@@@@UAEXXZ
 // FUNCTION: SHH 0x107854d0 ?GetPropertyStack@?$TPropertyDef@UTCine_Phase@@UTCine_EventRoot@@@@UAEAAU?$TArray@UTPropertyInstanceInfo@@@@XZ
@@ -2476,8 +2476,8 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x10785970 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_AnimationTrigger@@UTCine_Phase@@@@UAEPAXXZ
 // FUNCTION: SHH 0x10785990 ?GetFirstProperty@?$TPropertyDef@UTCine_AnimationTrigger@@UTCine_Phase@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x107859d0 ?SetFirstProperty@?$TPropertyDef@UTCine_AnimationTrigger@@UTCine_Phase@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x10785a20 ?Alloc@?$TCineEventPool@UTCine_FacialTrigger@@@@SAPAUTCine_FacialTrigger@@XZ
-// FUNCTION: SHH 0x10785e90 ??_GTCine_FacialTrigger@@UAEPAXI@Z
+// FUNCTION: SHH 0x10785a20 ?Alloc@?$TCineEventPool@UTCine_FacialTrigger@@@@SAPAUTCine_FacialTrigger@@XZ // STUB: SHH360 0x826dc198
+// FUNCTION: SHH 0x10785e90 ??_GTCine_FacialTrigger@@UAEPAXI@Z // STUB: SHH360 0x826daee0
 // FUNCTION: SHH 0x10785f10 ??0?$TPropertyDef@UTCine_FacialTrigger@@UTCine_Instant@@@@QAE@XZ
 // FUNCTION: SHH 0x10785fd0 ??0?$TPropertyDef@UTCine_FacialTrigger@@UTCine_Instant@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x107860a0 ??1?$TPropertyDef@UTCine_FacialTrigger@@UTCine_Instant@@@@UAE@XZ
@@ -2496,7 +2496,7 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x10786680 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_FacialTriggerExt@@UTCine_Instant@@@@UAEPAXXZ
 // FUNCTION: SHH 0x107866a0 ?GetFirstProperty@?$TPropertyDef@UTCine_FacialTriggerExt@@UTCine_Instant@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x107866e0 ?SetFirstProperty@?$TPropertyDef@UTCine_FacialTriggerExt@@UTCine_Instant@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x10786730 ?Alloc@?$TCineEventPool@UTCine_FacialTriggerExt@@@@SAPAUTCine_FacialTriggerExt@@XZ
+// FUNCTION: SHH 0x10786730 ?Alloc@?$TCineEventPool@UTCine_FacialTriggerExt@@@@SAPAUTCine_FacialTriggerExt@@XZ // STUB: SHH360 0x826dc1f0
 // FUNCTION: SHH 0x107867c0 ??0?$TPropertyDef@UTCine_FOV@@UTCine_Interp@@@@QAE@XZ
 // FUNCTION: SHH 0x107868a0 ??0?$TPropertyDef@UTCine_FOV@@UTCine_Interp@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x10786990 ??1?$TPropertyDef@UTCine_FOV@@UTCine_Interp@@@@UAE@XZ
@@ -2506,9 +2506,9 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x10786b60 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_FOV@@UTCine_Interp@@@@UAEPAXXZ
 // FUNCTION: SHH 0x10786b80 ?GetFirstProperty@?$TPropertyDef@UTCine_FOV@@UTCine_Interp@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x10786bc0 ?SetFirstProperty@?$TPropertyDef@UTCine_FOV@@UTCine_Interp@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x10786c10 ?Alloc@?$TCineEventPool@UTCine_FOV@@@@SAPAUTCine_FOV@@XZ
-// FUNCTION: SHH 0x10786ca0 ?Alloc@?$TCineEventPool@UTCine_TimeScale@@@@SAPAUTCine_TimeScale@@XZ
-// FUNCTION: SHH 0x107870e0 ??_GTCine_TimeScale@@UAEPAXI@Z
+// FUNCTION: SHH 0x10786c10 ?Alloc@?$TCineEventPool@UTCine_FOV@@@@SAPAUTCine_FOV@@XZ // STUB: SHH360 0x826e1d60
+// FUNCTION: SHH 0x10786ca0 ?Alloc@?$TCineEventPool@UTCine_TimeScale@@@@SAPAUTCine_TimeScale@@XZ // STUB: SHH360 0x826e1e00
+// FUNCTION: SHH 0x107870e0 ??_GTCine_TimeScale@@UAEPAXI@Z // STUB: SHH360 0x826de848
 // FUNCTION: SHH 0x10787120 ??0?$TPropertyDef@UTCine_TimeScale@@UTCine_Interp@@@@QAE@XZ
 // FUNCTION: SHH 0x10787200 ??0?$TPropertyDef@UTCine_TimeScale@@UTCine_Interp@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x107872f0 ??1?$TPropertyDef@UTCine_TimeScale@@UTCine_Interp@@@@UAE@XZ
@@ -2518,8 +2518,8 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x107874c0 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_TimeScale@@UTCine_Interp@@@@UAEPAXXZ
 // FUNCTION: SHH 0x107874e0 ?GetFirstProperty@?$TPropertyDef@UTCine_TimeScale@@UTCine_Interp@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x10787520 ?SetFirstProperty@?$TPropertyDef@UTCine_TimeScale@@UTCine_Interp@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x10787570 ?Alloc@?$TCineEventPool@UTCine_Alpha@@@@SAPAUTCine_Alpha@@XZ
-// FUNCTION: SHH 0x107879b0 ??_GTCine_Alpha@@UAEPAXI@Z
+// FUNCTION: SHH 0x10787570 ?Alloc@?$TCineEventPool@UTCine_Alpha@@@@SAPAUTCine_Alpha@@XZ // STUB: SHH360 0x826e1ea0
+// FUNCTION: SHH 0x107879b0 ??_GTCine_Alpha@@UAEPAXI@Z // STUB: SHH360 0x826dec40
 // FUNCTION: SHH 0x107879f0 ??0?$TPropertyDef@UTCine_Alpha@@UTCine_Interp@@@@QAE@XZ
 // FUNCTION: SHH 0x10787ad0 ??0?$TPropertyDef@UTCine_Alpha@@UTCine_Interp@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x10787bc0 ??1?$TPropertyDef@UTCine_Alpha@@UTCine_Interp@@@@UAE@XZ
@@ -2529,8 +2529,8 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x10787d90 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_Alpha@@UTCine_Interp@@@@UAEPAXXZ
 // FUNCTION: SHH 0x10787db0 ?GetFirstProperty@?$TPropertyDef@UTCine_Alpha@@UTCine_Interp@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x10787df0 ?SetFirstProperty@?$TPropertyDef@UTCine_Alpha@@UTCine_Interp@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x10787e40 ?Alloc@?$TCineEventPool@UTCine_Fade@@@@SAPAUTCine_Fade@@XZ
-// FUNCTION: SHH 0x10788380 ??_ETCine_Fade@@UAEPAXI@Z
+// FUNCTION: SHH 0x10787e40 ?Alloc@?$TCineEventPool@UTCine_Fade@@@@SAPAUTCine_Fade@@XZ // STUB: SHH360 0x826e1f40
+// FUNCTION: SHH 0x10788380 ??_ETCine_Fade@@UAEPAXI@Z // STUB: SHH360 0x826df080
 // FUNCTION: SHH 0x107883c0 ??0?$TPropertyDef@UTCine_Fade@@UTCine_Interp@@@@QAE@XZ
 // FUNCTION: SHH 0x107884a0 ??0?$TPropertyDef@UTCine_Fade@@UTCine_Interp@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x10788590 ??1?$TPropertyDef@UTCine_Fade@@UTCine_Interp@@@@UAE@XZ
@@ -2540,8 +2540,8 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x10788760 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_Fade@@UTCine_Interp@@@@UAEPAXXZ
 // FUNCTION: SHH 0x10788780 ?GetFirstProperty@?$TPropertyDef@UTCine_Fade@@UTCine_Interp@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x107887c0 ?SetFirstProperty@?$TPropertyDef@UTCine_Fade@@UTCine_Interp@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x10788810 ?Alloc@?$TCineEventPool@UTCine_CharInterpReset@@@@SAPAUTCine_CharInterpReset@@XZ
-// FUNCTION: SHH 0x10788ad0 ??_ETCine_CharInterpReset@@UAEPAXI@Z
+// FUNCTION: SHH 0x10788810 ?Alloc@?$TCineEventPool@UTCine_CharInterpReset@@@@SAPAUTCine_CharInterpReset@@XZ // STUB: SHH360 0x826dc248
+// FUNCTION: SHH 0x10788ad0 ??_ETCine_CharInterpReset@@UAEPAXI@Z // STUB: SHH360 0x826db280
 // FUNCTION: SHH 0x10788b10 ??0?$TPropertyDef@UTCine_CharInterpReset@@UTCine_Instant@@@@QAE@XZ
 // FUNCTION: SHH 0x10788bd0 ??1?$TPropertyDef@UTCine_CharInterpReset@@UTCine_Instant@@@@UAE@XZ
 // FUNCTION: SHH 0x10788c90 ?ClearProperties@?$TPropertyDef@UTCine_CharInterpReset@@UTCine_Instant@@@@UAEXXZ
@@ -2550,9 +2550,9 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x10788da0 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_CharInterpReset@@UTCine_Instant@@@@UAEPAXXZ
 // FUNCTION: SHH 0x10788dc0 ?GetFirstProperty@?$TPropertyDef@UTCine_CharInterpReset@@UTCine_Instant@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x10788e00 ?SetFirstProperty@?$TPropertyDef@UTCine_CharInterpReset@@UTCine_Instant@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x10788e50 ?Alloc@?$TCineEventPool@UTCine_Dialog@@@@SAPAUTCine_Dialog@@XZ
-// FUNCTION: SHH 0x10789330 ??_ETCine_Dialog@@UAEPAXI@Z
-// FUNCTION: SHH 0x10789370 ??1TCine_Dialog@@UAE@XZ
+// FUNCTION: SHH 0x10788e50 ?Alloc@?$TCineEventPool@UTCine_Dialog@@@@SAPAUTCine_Dialog@@XZ // STUB: SHH360 0x826dc2d0
+// FUNCTION: SHH 0x10789330 ??_ETCine_Dialog@@UAEPAXI@Z // STUB: SHH360 0x826db660
+// FUNCTION: SHH 0x10789370 ??1TCine_Dialog@@UAE@XZ // STUB: SHH360 0x826db3f0
 // FUNCTION: SHH 0x10789410 ??0?$TPropertyDef@UTCine_Dialog@@UTCine_Instant@@@@QAE@XZ
 // FUNCTION: SHH 0x107894d0 ??0?$TPropertyDef@UTCine_Dialog@@UTCine_Instant@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x107895a0 ??1?$TPropertyDef@UTCine_Dialog@@UTCine_Instant@@@@UAE@XZ
@@ -2562,8 +2562,8 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x10789770 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_Dialog@@UTCine_Instant@@@@UAEPAXXZ
 // FUNCTION: SHH 0x10789790 ?GetFirstProperty@?$TPropertyDef@UTCine_Dialog@@UTCine_Instant@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x107897d0 ?SetFirstProperty@?$TPropertyDef@UTCine_Dialog@@UTCine_Instant@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x10789820 ?Alloc@?$TCineEventPool@UTCine_Ghost@@@@SAPAUTCine_Ghost@@XZ
-// FUNCTION: SHH 0x10789b90 ??_GTCine_Ghost@@UAEPAXI@Z
+// FUNCTION: SHH 0x10789820 ?Alloc@?$TCineEventPool@UTCine_Ghost@@@@SAPAUTCine_Ghost@@XZ // STUB: SHH360 0x826dc328
+// FUNCTION: SHH 0x10789b90 ??_GTCine_Ghost@@UAEPAXI@Z // STUB: SHH360 0x826db9c0
 // FUNCTION: SHH 0x10789bd0 ??0?$TPropertyDef@UTCine_Ghost@@UTCine_Instant@@@@QAE@XZ
 // FUNCTION: SHH 0x10789c90 ??0?$TPropertyDef@UTCine_Ghost@@UTCine_Instant@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x10789d60 ??1?$TPropertyDef@UTCine_Ghost@@UTCine_Instant@@@@UAE@XZ
@@ -2573,8 +2573,8 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x10789f30 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_Ghost@@UTCine_Instant@@@@UAEPAXXZ
 // FUNCTION: SHH 0x10789f50 ?GetFirstProperty@?$TPropertyDef@UTCine_Ghost@@UTCine_Instant@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x10789f90 ?SetFirstProperty@?$TPropertyDef@UTCine_Ghost@@UTCine_Instant@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x10789fe0 ?Alloc@?$TCineEventPool@UTCine_SequenceSwitch@@@@SAPAUTCine_SequenceSwitch@@XZ
-// FUNCTION: SHH 0x1078a4d0 ??_ETCine_SequenceSwitch@@UAEPAXI@Z
+// FUNCTION: SHH 0x10789fe0 ?Alloc@?$TCineEventPool@UTCine_SequenceSwitch@@@@SAPAUTCine_SequenceSwitch@@XZ // STUB: SHH360 0x826e64d8
+// FUNCTION: SHH 0x1078a4d0 ??_ETCine_SequenceSwitch@@UAEPAXI@Z // STUB: SHH360 0x826e6800
 // FUNCTION: SHH 0x1078a570 ??0?$TPropertyDef@UTCine_SequenceSwitch@@UTCine_Instant@@@@QAE@XZ
 // FUNCTION: SHH 0x1078a630 ??0?$TPropertyDef@UTCine_SequenceSwitch@@UTCine_Instant@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x1078a700 ??1?$TPropertyDef@UTCine_SequenceSwitch@@UTCine_Instant@@@@UAE@XZ
@@ -2584,10 +2584,10 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x1078a8d0 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_SequenceSwitch@@UTCine_Instant@@@@UAEPAXXZ
 // FUNCTION: SHH 0x1078a8f0 ?GetFirstProperty@?$TPropertyDef@UTCine_SequenceSwitch@@UTCine_Instant@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x1078a930 ?SetFirstProperty@?$TPropertyDef@UTCine_SequenceSwitch@@UTCine_Instant@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x1078a980 ?Alloc@?$TCineEventPool@UTCine_DiffusePosition@@@@SAPAUTCine_DiffusePosition@@XZ
-// FUNCTION: SHH 0x1078adb0 ??_ETCine_DiffusePosition@@UAEPAXI@Z
-// FUNCTION: SHH 0x1078aff0 ??_ETCine_ScrollingTexturePosition@@UAEPAXI@Z
-// FUNCTION: SHH 0x1078b030 ??1TCine_ScrollingTexturePosition@@UAE@XZ
+// FUNCTION: SHH 0x1078a980 ?Alloc@?$TCineEventPool@UTCine_DiffusePosition@@@@SAPAUTCine_DiffusePosition@@XZ // STUB: SHH360 0x826e5048
+// FUNCTION: SHH 0x1078adb0 ??_ETCine_DiffusePosition@@UAEPAXI@Z // STUB: SHH360 0x826e2200
+// FUNCTION: SHH 0x1078aff0 ??_ETCine_ScrollingTexturePosition@@UAEPAXI@Z // STUB: SHH360 0x826df338
+// FUNCTION: SHH 0x1078b030 ??1TCine_ScrollingTexturePosition@@UAE@XZ // STUB: SHH360 0x826d8b00
 // FUNCTION: SHH 0x1078b050 ??0?$TPropertyDef@UTCine_ScrollingTexturePosition@@UTCine_Interp@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x1078b140 ??1?$TPropertyDef@UTCine_ScrollingTexturePosition@@UTCine_Interp@@@@UAE@XZ
 // FUNCTION: SHH 0x1078b200 ?ClearProperties@?$TPropertyDef@UTCine_ScrollingTexturePosition@@UTCine_Interp@@@@UAEXXZ
@@ -2603,8 +2603,8 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x1078b5b0 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_DiffusePosition@@UTCine_ScrollingTexturePosition@@@@UAEPAXXZ
 // FUNCTION: SHH 0x1078b5d0 ?GetFirstProperty@?$TPropertyDef@UTCine_DiffusePosition@@UTCine_ScrollingTexturePosition@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x1078b610 ?SetFirstProperty@?$TPropertyDef@UTCine_DiffusePosition@@UTCine_ScrollingTexturePosition@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x1078b660 ?Alloc@?$TCineEventPool@UTCine_SpecularPosition@@@@SAPAUTCine_SpecularPosition@@XZ
-// FUNCTION: SHH 0x1078b9f0 ??_ETCine_SpecularPosition@@UAEPAXI@Z
+// FUNCTION: SHH 0x1078b660 ?Alloc@?$TCineEventPool@UTCine_SpecularPosition@@@@SAPAUTCine_SpecularPosition@@XZ // STUB: SHH360 0x826e50e0
+// FUNCTION: SHH 0x1078b9f0 ??_ETCine_SpecularPosition@@UAEPAXI@Z // STUB: SHH360 0x826e2510
 // FUNCTION: SHH 0x1078bab0 ??0?$TPropertyDef@UTCine_SpecularPosition@@UTCine_ScrollingTexturePosition@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x1078bb90 ?ClearProperties@?$TPropertyDef@UTCine_SpecularPosition@@UTCine_ScrollingTexturePosition@@@@UAEXXZ
 // FUNCTION: SHH 0x1078bc20 ?GetPropertyStack@?$TPropertyDef@UTCine_SpecularPosition@@UTCine_ScrollingTexturePosition@@@@UAEAAU?$TArray@UTPropertyInstanceInfo@@@@XZ
@@ -2612,8 +2612,8 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x1078bca0 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_SpecularPosition@@UTCine_ScrollingTexturePosition@@@@UAEPAXXZ
 // FUNCTION: SHH 0x1078bcc0 ?GetFirstProperty@?$TPropertyDef@UTCine_SpecularPosition@@UTCine_ScrollingTexturePosition@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x1078bd00 ?SetFirstProperty@?$TPropertyDef@UTCine_SpecularPosition@@UTCine_ScrollingTexturePosition@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x1078bd50 ?Alloc@?$TCineEventPool@UTCine_NormalPosition@@@@SAPAUTCine_NormalPosition@@XZ
-// FUNCTION: SHH 0x1078c0e0 ??_GTCine_NormalPosition@@UAEPAXI@Z
+// FUNCTION: SHH 0x1078bd50 ?Alloc@?$TCineEventPool@UTCine_NormalPosition@@@@SAPAUTCine_NormalPosition@@XZ // STUB: SHH360 0x826e5178
+// FUNCTION: SHH 0x1078c0e0 ??_GTCine_NormalPosition@@UAEPAXI@Z // STUB: SHH360 0x826e2820
 // FUNCTION: SHH 0x1078c1a0 ??0?$TPropertyDef@UTCine_NormalPosition@@UTCine_ScrollingTexturePosition@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x1078c280 ?ClearProperties@?$TPropertyDef@UTCine_NormalPosition@@UTCine_ScrollingTexturePosition@@@@UAEXXZ
 // FUNCTION: SHH 0x1078c310 ?GetPropertyStack@?$TPropertyDef@UTCine_NormalPosition@@UTCine_ScrollingTexturePosition@@@@UAEAAU?$TArray@UTPropertyInstanceInfo@@@@XZ
@@ -2621,8 +2621,8 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x1078c390 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_NormalPosition@@UTCine_ScrollingTexturePosition@@@@UAEPAXXZ
 // FUNCTION: SHH 0x1078c3b0 ?GetFirstProperty@?$TPropertyDef@UTCine_NormalPosition@@UTCine_ScrollingTexturePosition@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x1078c3f0 ?SetFirstProperty@?$TPropertyDef@UTCine_NormalPosition@@UTCine_ScrollingTexturePosition@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x1078c440 ?Alloc@?$TCineEventPool@UTCine_AlphaPosition@@@@SAPAUTCine_AlphaPosition@@XZ
-// FUNCTION: SHH 0x1078c7d0 ??_ETCine_AlphaPosition@@UAEPAXI@Z
+// FUNCTION: SHH 0x1078c440 ?Alloc@?$TCineEventPool@UTCine_AlphaPosition@@@@SAPAUTCine_AlphaPosition@@XZ // STUB: SHH360 0x826e5210
+// FUNCTION: SHH 0x1078c7d0 ??_ETCine_AlphaPosition@@UAEPAXI@Z // STUB: SHH360 0x826e2b30
 // FUNCTION: SHH 0x1078c890 ??0?$TPropertyDef@UTCine_AlphaPosition@@UTCine_ScrollingTexturePosition@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x1078c970 ?ClearProperties@?$TPropertyDef@UTCine_AlphaPosition@@UTCine_ScrollingTexturePosition@@@@UAEXXZ
 // FUNCTION: SHH 0x1078ca00 ?GetPropertyStack@?$TPropertyDef@UTCine_AlphaPosition@@UTCine_ScrollingTexturePosition@@@@UAEAAU?$TArray@UTPropertyInstanceInfo@@@@XZ
@@ -2630,10 +2630,10 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x1078ca80 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_AlphaPosition@@UTCine_ScrollingTexturePosition@@@@UAEPAXXZ
 // FUNCTION: SHH 0x1078caa0 ?GetFirstProperty@?$TPropertyDef@UTCine_AlphaPosition@@UTCine_ScrollingTexturePosition@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x1078cae0 ?SetFirstProperty@?$TPropertyDef@UTCine_AlphaPosition@@UTCine_ScrollingTexturePosition@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x1078cb30 ?Alloc@?$TCineEventPool@UTCine_DiffuseRotation@@@@SAPAUTCine_DiffuseRotation@@XZ
-// FUNCTION: SHH 0x1078cf60 ??_ETCine_DiffuseRotation@@UAEPAXI@Z
-// FUNCTION: SHH 0x1078d170 ??_ETCine_ScrollingTextureRotation@@UAEPAXI@Z
-// FUNCTION: SHH 0x1078d1b0 ??1TCine_ScrollingTextureRotation@@UAE@XZ
+// FUNCTION: SHH 0x1078cb30 ?Alloc@?$TCineEventPool@UTCine_DiffuseRotation@@@@SAPAUTCine_DiffuseRotation@@XZ // STUB: SHH360 0x826e52a8
+// FUNCTION: SHH 0x1078cf60 ??_ETCine_DiffuseRotation@@UAEPAXI@Z // STUB: SHH360 0x826e2e38
+// FUNCTION: SHH 0x1078d170 ??_ETCine_ScrollingTextureRotation@@UAEPAXI@Z // STUB: SHH360 0x826df658
+// FUNCTION: SHH 0x1078d1b0 ??1TCine_ScrollingTextureRotation@@UAE@XZ // STUB: SHH360 0x826d8b10
 // FUNCTION: SHH 0x1078d1d0 ??0?$TPropertyDef@UTCine_ScrollingTextureRotation@@UTCine_Interp@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x1078d2c0 ??1?$TPropertyDef@UTCine_ScrollingTextureRotation@@UTCine_Interp@@@@UAE@XZ
 // FUNCTION: SHH 0x1078d380 ?ClearProperties@?$TPropertyDef@UTCine_ScrollingTextureRotation@@UTCine_Interp@@@@UAEXXZ
@@ -2649,8 +2649,8 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x1078d730 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_DiffuseRotation@@UTCine_ScrollingTextureRotation@@@@UAEPAXXZ
 // FUNCTION: SHH 0x1078d750 ?GetFirstProperty@?$TPropertyDef@UTCine_DiffuseRotation@@UTCine_ScrollingTextureRotation@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x1078d790 ?SetFirstProperty@?$TPropertyDef@UTCine_DiffuseRotation@@UTCine_ScrollingTextureRotation@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x1078d7e0 ?Alloc@?$TCineEventPool@UTCine_SpecularRotation@@@@SAPAUTCine_SpecularRotation@@XZ
-// FUNCTION: SHH 0x1078db70 ??_ETCine_SpecularRotation@@UAEPAXI@Z
+// FUNCTION: SHH 0x1078d7e0 ?Alloc@?$TCineEventPool@UTCine_SpecularRotation@@@@SAPAUTCine_SpecularRotation@@XZ // STUB: SHH360 0x826e5340
+// FUNCTION: SHH 0x1078db70 ??_ETCine_SpecularRotation@@UAEPAXI@Z // STUB: SHH360 0x826e3130
 // FUNCTION: SHH 0x1078dc10 ??0?$TPropertyDef@UTCine_SpecularRotation@@UTCine_ScrollingTextureRotation@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x1078dcf0 ?ClearProperties@?$TPropertyDef@UTCine_SpecularRotation@@UTCine_ScrollingTextureRotation@@@@UAEXXZ
 // FUNCTION: SHH 0x1078dd80 ?GetPropertyStack@?$TPropertyDef@UTCine_SpecularRotation@@UTCine_ScrollingTextureRotation@@@@UAEAAU?$TArray@UTPropertyInstanceInfo@@@@XZ
@@ -2658,8 +2658,8 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x1078de00 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_SpecularRotation@@UTCine_ScrollingTextureRotation@@@@UAEPAXXZ
 // FUNCTION: SHH 0x1078de20 ?GetFirstProperty@?$TPropertyDef@UTCine_SpecularRotation@@UTCine_ScrollingTextureRotation@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x1078de60 ?SetFirstProperty@?$TPropertyDef@UTCine_SpecularRotation@@UTCine_ScrollingTextureRotation@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x1078deb0 ?Alloc@?$TCineEventPool@UTCine_NormalRotation@@@@SAPAUTCine_NormalRotation@@XZ
-// FUNCTION: SHH 0x1078e240 ??_GTCine_NormalRotation@@UAEPAXI@Z
+// FUNCTION: SHH 0x1078deb0 ?Alloc@?$TCineEventPool@UTCine_NormalRotation@@@@SAPAUTCine_NormalRotation@@XZ // STUB: SHH360 0x826e53d8
+// FUNCTION: SHH 0x1078e240 ??_GTCine_NormalRotation@@UAEPAXI@Z // STUB: SHH360 0x826e3428
 // FUNCTION: SHH 0x1078e2e0 ??0?$TPropertyDef@UTCine_NormalRotation@@UTCine_ScrollingTextureRotation@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x1078e3c0 ?ClearProperties@?$TPropertyDef@UTCine_NormalRotation@@UTCine_ScrollingTextureRotation@@@@UAEXXZ
 // FUNCTION: SHH 0x1078e450 ?GetPropertyStack@?$TPropertyDef@UTCine_NormalRotation@@UTCine_ScrollingTextureRotation@@@@UAEAAU?$TArray@UTPropertyInstanceInfo@@@@XZ
@@ -2667,8 +2667,8 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x1078e4d0 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_NormalRotation@@UTCine_ScrollingTextureRotation@@@@UAEPAXXZ
 // FUNCTION: SHH 0x1078e4f0 ?GetFirstProperty@?$TPropertyDef@UTCine_NormalRotation@@UTCine_ScrollingTextureRotation@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x1078e530 ?SetFirstProperty@?$TPropertyDef@UTCine_NormalRotation@@UTCine_ScrollingTextureRotation@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x1078e580 ?Alloc@?$TCineEventPool@UTCine_AlphaRotation@@@@SAPAUTCine_AlphaRotation@@XZ
-// FUNCTION: SHH 0x1078e910 ??_ETCine_AlphaRotation@@UAEPAXI@Z
+// FUNCTION: SHH 0x1078e580 ?Alloc@?$TCineEventPool@UTCine_AlphaRotation@@@@SAPAUTCine_AlphaRotation@@XZ // STUB: SHH360 0x826e5470
+// FUNCTION: SHH 0x1078e910 ??_ETCine_AlphaRotation@@UAEPAXI@Z // STUB: SHH360 0x826e3720
 // FUNCTION: SHH 0x1078e9b0 ??0?$TPropertyDef@UTCine_AlphaRotation@@UTCine_ScrollingTextureRotation@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x1078ea90 ?ClearProperties@?$TPropertyDef@UTCine_AlphaRotation@@UTCine_ScrollingTextureRotation@@@@UAEXXZ
 // FUNCTION: SHH 0x1078eb20 ?GetPropertyStack@?$TPropertyDef@UTCine_AlphaRotation@@UTCine_ScrollingTextureRotation@@@@UAEAAU?$TArray@UTPropertyInstanceInfo@@@@XZ
@@ -2676,10 +2676,10 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x1078eba0 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_AlphaRotation@@UTCine_ScrollingTextureRotation@@@@UAEPAXXZ
 // FUNCTION: SHH 0x1078ebc0 ?GetFirstProperty@?$TPropertyDef@UTCine_AlphaRotation@@UTCine_ScrollingTextureRotation@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x1078ec00 ?SetFirstProperty@?$TPropertyDef@UTCine_AlphaRotation@@UTCine_ScrollingTextureRotation@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x1078ec50 ?Alloc@?$TCineEventPool@UTCine_DiffuseScale@@@@SAPAUTCine_DiffuseScale@@XZ
-// FUNCTION: SHH 0x1078f080 ??_GTCine_DiffuseScale@@UAEPAXI@Z
-// FUNCTION: SHH 0x1078f2c0 ??_GTCine_ScrollingTextureScale@@UAEPAXI@Z
-// FUNCTION: SHH 0x1078f300 ??1TCine_ScrollingTextureScale@@UAE@XZ
+// FUNCTION: SHH 0x1078ec50 ?Alloc@?$TCineEventPool@UTCine_DiffuseScale@@@@SAPAUTCine_DiffuseScale@@XZ // STUB: SHH360 0x826e5508
+// FUNCTION: SHH 0x1078f080 ??_GTCine_DiffuseScale@@UAEPAXI@Z // STUB: SHH360 0x826e3a28
+// FUNCTION: SHH 0x1078f2c0 ??_GTCine_ScrollingTextureScale@@UAEPAXI@Z // STUB: SHH360 0x826df968
+// FUNCTION: SHH 0x1078f300 ??1TCine_ScrollingTextureScale@@UAE@XZ // STUB: SHH360 0x826d8b20
 // FUNCTION: SHH 0x1078f320 ??0?$TPropertyDef@UTCine_ScrollingTextureScale@@UTCine_Interp@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x1078f410 ??1?$TPropertyDef@UTCine_ScrollingTextureScale@@UTCine_Interp@@@@UAE@XZ
 // FUNCTION: SHH 0x1078f4d0 ?ClearProperties@?$TPropertyDef@UTCine_ScrollingTextureScale@@UTCine_Interp@@@@UAEXXZ
@@ -2695,8 +2695,8 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x1078f880 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_DiffuseScale@@UTCine_ScrollingTextureScale@@@@UAEPAXXZ
 // FUNCTION: SHH 0x1078f8a0 ?GetFirstProperty@?$TPropertyDef@UTCine_DiffuseScale@@UTCine_ScrollingTextureScale@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x1078f8e0 ?SetFirstProperty@?$TPropertyDef@UTCine_DiffuseScale@@UTCine_ScrollingTextureScale@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x1078f930 ?Alloc@?$TCineEventPool@UTCine_SpecularScale@@@@SAPAUTCine_SpecularScale@@XZ
-// FUNCTION: SHH 0x1078fcc0 ??_GTCine_SpecularScale@@UAEPAXI@Z
+// FUNCTION: SHH 0x1078f930 ?Alloc@?$TCineEventPool@UTCine_SpecularScale@@@@SAPAUTCine_SpecularScale@@XZ // STUB: SHH360 0x826e55a8
+// FUNCTION: SHH 0x1078fcc0 ??_GTCine_SpecularScale@@UAEPAXI@Z // STUB: SHH360 0x826e3d40
 // FUNCTION: SHH 0x1078fd80 ??0?$TPropertyDef@UTCine_SpecularScale@@UTCine_ScrollingTextureScale@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x1078fe60 ?ClearProperties@?$TPropertyDef@UTCine_SpecularScale@@UTCine_ScrollingTextureScale@@@@UAEXXZ
 // FUNCTION: SHH 0x1078fef0 ?GetPropertyStack@?$TPropertyDef@UTCine_SpecularScale@@UTCine_ScrollingTextureScale@@@@UAEAAU?$TArray@UTPropertyInstanceInfo@@@@XZ
@@ -2704,8 +2704,8 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x1078ff70 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_SpecularScale@@UTCine_ScrollingTextureScale@@@@UAEPAXXZ
 // FUNCTION: SHH 0x1078ff90 ?GetFirstProperty@?$TPropertyDef@UTCine_SpecularScale@@UTCine_ScrollingTextureScale@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x1078ffd0 ?SetFirstProperty@?$TPropertyDef@UTCine_SpecularScale@@UTCine_ScrollingTextureScale@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x10790020 ?Alloc@?$TCineEventPool@UTCine_NormalScale@@@@SAPAUTCine_NormalScale@@XZ
-// FUNCTION: SHH 0x107903b0 ??_ETCine_NormalScale@@UAEPAXI@Z
+// FUNCTION: SHH 0x10790020 ?Alloc@?$TCineEventPool@UTCine_NormalScale@@@@SAPAUTCine_NormalScale@@XZ // STUB: SHH360 0x826e5648
+// FUNCTION: SHH 0x107903b0 ??_ETCine_NormalScale@@UAEPAXI@Z // STUB: SHH360 0x826e4058
 // FUNCTION: SHH 0x10790470 ??0?$TPropertyDef@UTCine_NormalScale@@UTCine_ScrollingTextureScale@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x10790550 ?ClearProperties@?$TPropertyDef@UTCine_NormalScale@@UTCine_ScrollingTextureScale@@@@UAEXXZ
 // FUNCTION: SHH 0x107905e0 ?GetPropertyStack@?$TPropertyDef@UTCine_NormalScale@@UTCine_ScrollingTextureScale@@@@UAEAAU?$TArray@UTPropertyInstanceInfo@@@@XZ
@@ -2713,8 +2713,8 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x10790660 ?Prop_GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_NormalScale@@UTCine_ScrollingTextureScale@@@@UAEPAXXZ
 // FUNCTION: SHH 0x10790680 ?GetFirstProperty@?$TPropertyDef@UTCine_NormalScale@@UTCine_ScrollingTextureScale@@@@MAEPAUTProperty@@XZ
 // FUNCTION: SHH 0x107906c0 ?SetFirstProperty@?$TPropertyDef@UTCine_NormalScale@@UTCine_ScrollingTextureScale@@@@MAEXPAUTProperty@@@Z
-// FUNCTION: SHH 0x10790710 ?Alloc@?$TCineEventPool@UTCine_AlphaScale@@@@SAPAUTCine_AlphaScale@@XZ
-// FUNCTION: SHH 0x10790aa0 ??_GTCine_AlphaScale@@UAEPAXI@Z
+// FUNCTION: SHH 0x10790710 ?Alloc@?$TCineEventPool@UTCine_AlphaScale@@@@SAPAUTCine_AlphaScale@@XZ // STUB: SHH360 0x826e56e8
+// FUNCTION: SHH 0x10790aa0 ??_GTCine_AlphaScale@@UAEPAXI@Z // STUB: SHH360 0x826e4370
 // FUNCTION: SHH 0x10790b60 ??0?$TPropertyDef@UTCine_AlphaScale@@UTCine_ScrollingTextureScale@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x10790c40 ?ClearProperties@?$TPropertyDef@UTCine_AlphaScale@@UTCine_ScrollingTextureScale@@@@UAEXXZ
 // FUNCTION: SHH 0x10790cd0 ?GetPropertyStack@?$TPropertyDef@UTCine_AlphaScale@@UTCine_ScrollingTextureScale@@@@UAEAAU?$TArray@UTPropertyInstanceInfo@@@@XZ
@@ -2724,7 +2724,7 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x10790db0 ?SetFirstProperty@?$TPropertyDef@UTCine_AlphaScale@@UTCine_ScrollingTextureScale@@@@MAEXPAUTProperty@@@Z
 // FUNCTION: SHH 0x10790e00 ??_E?$TPropertyDef@UTCine_EventRoot@@UTCine_Event@@@@UAEPAXI@Z
 // FUNCTION: SHH 0x10790e40 ??_G?$TPropertyDef@UTCine_Interp@@UTCine_EventRoot@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10790ee0 ??1TCine_EventRoot@@UAE@XZ
+// FUNCTION: SHH 0x10790ee0 ??1TCine_EventRoot@@UAE@XZ // STUB: SHH360 0x826d89a0
 // FUNCTION: SHH 0x10790f00 ??_G?$TPropertyDef@UTCine_Phase@@UTCine_EventRoot@@@@UAEPAXI@Z
 // FUNCTION: SHH 0x10790fa0 ??_E?$TPropertyDef@UTCine_Instant@@UTCine_EventRoot@@@@UAEPAXI@Z
 // FUNCTION: SHH 0x10791040 ??_G?$TPropertyDef@UTCine_Position@@UTCine_Interp@@@@UAEPAXI@Z
@@ -2761,12 +2761,12 @@ template TCine_SequenceSwitch* rtti_cast<TCine_SequenceSwitch>(TRTTI*);
 // FUNCTION: SHH 0x10791d80 ??_E?$TPropertyDef@UTCine_SpecularScale@@UTCine_ScrollingTextureScale@@@@UAEPAXI@Z
 // FUNCTION: SHH 0x10791e40 ??_G?$TPropertyDef@UTCine_NormalScale@@UTCine_ScrollingTextureScale@@@@UAEPAXI@Z
 // FUNCTION: SHH 0x10791f00 ??_G?$TPropertyDef@UTCine_AlphaScale@@UTCine_ScrollingTextureScale@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10791fc0 ??_ETCine_EventRoot@@UAEPAXI@Z
+// FUNCTION: SHH 0x10791fc0 ??_ETCine_EventRoot@@UAEPAXI@Z // STUB: SHH360 0x826da098
 // FUNCTION: SHH 0x10792000 ??0?$TPropertyDef@UTCine_EventRoot@@UTCine_Event@@@@QAE@XZ
 // FUNCTION: SHH 0x10792190 ?GetTypeInfo@TCorePropertyHandler@@UBE?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH 0x107921c0 ?GetParentTypeInfo@TCorePropertyHandler@@UBE?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH 0x107921f0 ?GetTypeName@TCorePropertyHandler@@UAEPBDXZ
-// FUNCTION: SHH 0x10792210 ??_ETCine_Event@@UAEPAXI@Z
+// FUNCTION: SHH 0x10792210 ??_ETCine_Event@@UAEPAXI@Z // STUB: SHH360 0x826d9ff0
 // FUNCTION: SHH 0x10792350 ??0?$TPropertyDef@UTCine_EventRoot@@UTCine_Event@@@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x10792540 ?DeinitPropertyDef@?$TPropertyDef@UTCine_EventRoot@@UTCine_Event@@@@SAXXZ
 // FUNCTION: SHH 0x107925b0 ?GetPropertyDataPtrDefault@?$TPropertyDef@UTCine_EventRoot@@UTCine_Event@@@@CAPAXW4EDataPtrDefault@1@@Z
@@ -3478,7 +3478,7 @@ void TCine_LookAt::Prop_Serialize() // FUNCTION: SHH 0x10778790
 	Prop_AddInstPtr("Look At Object", m_pLookAtObject, 0)->SetHelpText("Pick the object to look at until the next orientation event");
 }
 
-void TCine_ScrollingTexturePosition::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077cb30
+void TCine_ScrollingTexturePosition::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077cb30 // STUB: SHH360 0x826e7ff0
 {
 	if (aArchive.version < 0xb001e)
 		TCine_Event::Serialize(aArchive);
@@ -3488,12 +3488,12 @@ void TCine_ScrollingTexturePosition::Serialize(TArchive& aArchive) // FUNCTION: 
 	aArchive << m_Position;
 }
 
-TString TCine_ScrollingTexturePosition::GetValue() // FUNCTION: SHH 0x1077cba0
+TString TCine_ScrollingTexturePosition::GetValue() // FUNCTION: SHH 0x1077cba0 // STUB: SHH360 0x826d9628
 {
 	return TString("(%0.2f, %0.2f)", m_Position.x, m_Position.y);
 }
 
-void TCine_ScrollingTextureRotation::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077cc80
+void TCine_ScrollingTextureRotation::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077cc80 // STUB: SHH360 0x826e8078
 {
 	if (aArchive.version < 0xb001e)
 		TCine_Event::Serialize(aArchive);
@@ -3503,12 +3503,12 @@ void TCine_ScrollingTextureRotation::Serialize(TArchive& aArchive) // FUNCTION: 
 	aArchive << m_Angle;
 }
 
-TString TCine_ScrollingTextureRotation::GetValue() // FUNCTION: SHH 0x1077ccd0
+TString TCine_ScrollingTextureRotation::GetValue() // FUNCTION: SHH 0x1077ccd0 // STUB: SHH360 0x826d9680
 {
 	return TString("%0.2f", m_Angle);
 }
 
-void TCine_ScrollingTextureScale::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077cd70
+void TCine_ScrollingTextureScale::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077cd70 // STUB: SHH360 0x826e80e8
 {
 	if (aArchive.version < 0xb001e)
 		TCine_Event::Serialize(aArchive);
@@ -3518,7 +3518,7 @@ void TCine_ScrollingTextureScale::Serialize(TArchive& aArchive) // FUNCTION: SHH
 	aArchive << m_Scale;
 }
 
-TString TCine_ScrollingTextureScale::GetValue() // FUNCTION: SHH 0x1077cde0
+TString TCine_ScrollingTextureScale::GetValue() // FUNCTION: SHH 0x1077cde0 // STUB: SHH360 0x826d96c8
 {
 	return TString("(%0.2f, %0.2f)", m_Scale.x, m_Scale.y);
 }
@@ -3537,7 +3537,7 @@ void TCine_SequenceTrigger::Prop_Serialize() // FUNCTION: SHH 0x107798f0
 	Prop_AddBool("Relative", m_bRelative, 0);
 }
 
-bool TCine_Ghost::DoEvent(IObject* pObject, float fBeginTime, float fEndTime) // FUNCTION: SHH 0x1077c370
+bool TCine_Ghost::DoEvent(IObject* pObject, float fBeginTime, float fEndTime) // FUNCTION: SHH 0x1077c370 // STUB: SHH360 0x826d95b0
 {
 	if (IStandard->base.pIF->pStaticParams && pObject)
 	{
@@ -3553,7 +3553,7 @@ bool TCine_Ghost::DoEvent(IObject* pObject, float fBeginTime, float fEndTime) //
 	return false;
 }
 
-bool TCine_SequenceSwitch::DoEvent(IObject* pOwner, float fBeginTime, float fEndTime) // FUNCTION: SHH 0x1077c7e0
+bool TCine_SequenceSwitch::DoEvent(IObject* pOwner, float fBeginTime, float fEndTime) // FUNCTION: SHH 0x1077c7e0 // STUB: SHH360 0x826e18d8
 {
 	bool bResult = false;
 	if (IStandard->base.pIF->pStaticParams)
@@ -3613,7 +3613,7 @@ void TCine_Scale::Prop_Serialize() // FUNCTION: SHH 0x107789b0
 	Prop_AddFlt("Depth", m_vScale.z, 0, 0.0f, 100.0f);
 }
 
-TString TCine_SequenceSwitch::GetValue() // FUNCTION: SHH 0x1077c700
+TString TCine_SequenceSwitch::GetValue() // FUNCTION: SHH 0x1077c700 // STUB: SHH360 0x826e1830
 {
 	TString strEnabler;
 	if (m_pEnabler)
@@ -3623,14 +3623,14 @@ TString TCine_SequenceSwitch::GetValue() // FUNCTION: SHH 0x1077c700
 }
 
 
-bool TCine_SequenceSwitch::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x1077c890
+bool TCine_SequenceSwitch::IsEventDataEqual(TCine_Event* pEvent) // FUNCTION: SHH 0x1077c890 // STUB: SHH360 0x826e1980
 {
 	TCine_SequenceSwitch* pSwitch = rtti_cast<TCine_SequenceSwitch>(pEvent);
 	return pSwitch && StrCmp(*m_strSequence, *pSwitch->m_strSequence) == 0 && m_pEnabler == pSwitch->m_pEnabler && m_fProbability == pSwitch->m_fProbability;
 }
 
 
-void TCine_SequenceSwitch::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077c400
+void TCine_SequenceSwitch::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x1077c400 // STUB: SHH360 0x826e7e50
 {
 	TCine_Event::Serialize(aArchive);
 	aArchive << m_strSequence;
@@ -3693,11 +3693,11 @@ void TCine_SequenceSwitch::Prop_Serialize() // FUNCTION: SHH 0x1077c940
 	Prop_AddInstPtr("Enabler", m_pEnabler, 0);
 }
 
-void TCine_SequenceSwitch::UpdateSequenceArray(TCinematic* pCinematic) // FUNCTION: SHH 0x1077ca10
+void TCine_SequenceSwitch::UpdateSequenceArray(TCinematic* pCinematic) // FUNCTION: SHH 0x1077ca10 // STUB: SHH360 0x826e87f0
 {
 	struct TInline
 	{
-		static int StringCompare(const TString* pLeft, const TString* pRight) // FUNCTION: SHH 0x1077cb00
+		static int StringCompare(const TString* pLeft, const TString* pRight) // FUNCTION: SHH 0x1077cb00 // FUNCTION: SHH360 0x826d9618
 		{
 			return StrICmp(**pLeft, **pRight);
 		}
@@ -3718,5 +3718,5 @@ void TCine_SequenceSwitch::UpdateSequenceArray(TCinematic* pCinematic) // FUNCTI
 
 // FUNCTION: SHH 0x107922b0 ??_ETCorePropertyHandler@@UAEPAXI@Z
 // FUNCTION: SHH 0x10792480 ??0TCorePropertyHandler@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x1079d480 ?OnMapUnload@?$THash@PAUTCine_Event@@@@QAEXXZ
+// FUNCTION: SHH 0x1079d480 ?OnMapUnload@?$THash@PAUTCine_Event@@@@QAEXXZ // FUNCTION: SHH360 0x826dc598
 // FUNCTION: SHH 0x1079f0a0 ??_ETCorePropertyHandler@@W3AEPAXI@Z

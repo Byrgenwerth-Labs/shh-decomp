@@ -15,12 +15,12 @@ TArray<TString> TSectorPortalEntry::s_dLevelSectorPortalList; // GLOBAL: SHH 0x1
 #include "../../../Slayer/Engine/eGraphics/Scene/RndPortal.h"
 #include "../../../Slayer/StdGlobal/EGInterface.h"
 #include "../../../Slayer/StdGlobal/StdGlobalStream.h"
-TSectorPortalEntry::TSectorPortalEntry() : m_IsEnabled(true), m_SectorIndex(-1) // FUNCTION: SHH 0x102b3a80
+TSectorPortalEntry::TSectorPortalEntry() : m_IsEnabled(true), m_SectorIndex(-1) // FUNCTION: SHH 0x102b3a80 // FUNCTION: SHH360 0x823928a0
 {
 }
 
 
-void TSectorPortalEntry::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x102b3af0
+void TSectorPortalEntry::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x102b3af0 // FUNCTION: SHH360 0x82394c78
 {
 	if (s_dLevelSectorPortalList.Length() == 0)
 		s_dLevelSectorPortalList.Add(TString("<None>"));
@@ -35,28 +35,28 @@ void TSectorPortalEntry::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH
 
 
 
-void TSectorPortalEntry::ClearLevelSectorPortalList() // FUNCTION: SHH 0x102b3bc0 // Retail reserves additional stack space around the clear call.
+void TSectorPortalEntry::ClearLevelSectorPortalList() // FUNCTION: SHH 0x102b3bc0 // Retail reserves additional stack space around the clear call. // FUNCTION: SHH360 0x82393c90
 {
 	s_dLevelSectorPortalList.Clear();
 }
 
 
 
-void TSectorPortalEntry::AddLevelSectorPortal(const TString& sectorPortalIDString) // FUNCTION: SHH 0x102b3be0
+void TSectorPortalEntry::AddLevelSectorPortal(const TString& sectorPortalIDString) // FUNCTION: SHH 0x102b3be0 // FUNCTION: SHH360 0x82394d18
 {
 	s_dLevelSectorPortalList.Add(sectorPortalIDString);
 }
 
 
-INSTANCE_IMPLEMENT(IPortalTrigger, IEntity) // FUNCTION: SHH 0x102b3c00 // FUNCTION: SHH 0x102b3c10 // FUNCTION: SHH 0x102b3c20 // FUNCTION: SHH 0x102b3c30 // FUNCTION: SHH 0x102b3c40
+INSTANCE_IMPLEMENT(IPortalTrigger, IEntity) // FUNCTION: SHH 0x102b3c00 // FUNCTION: SHH 0x102b3c10 // FUNCTION: SHH 0x102b3c20 // FUNCTION: SHH 0x102b3c30 // FUNCTION: SHH 0x102b3c40 // FUNCTION: SHH360 0x82392900 // FUNCTION: SHH360 0x82392910 // FUNCTION: SHH360 0x82392920 // FUNCTION: SHH360 0x82392928 // STUB: SHH360 0x82392938
 
 
-IPortalTrigger::IPortalTrigger() // FUNCTION: SHH 0x102b3c80
+IPortalTrigger::IPortalTrigger() // FUNCTION: SHH 0x102b3c80 // FUNCTION: SHH360 0x82393ca0
 {
 }
 
 
-IPortalTrigger::~IPortalTrigger() // FUNCTION: SHH 0x102b3ce0
+IPortalTrigger::~IPortalTrigger() // FUNCTION: SHH 0x102b3ce0 // FUNCTION: SHH360 0x82393e30
 {
 }
 
@@ -67,7 +67,7 @@ const char* IPortalTrigger::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x102b3d
 }
 
 
-void IPortalTrigger::Prop_Serialize() // FUNCTION: SHH 0x102b3d50
+void IPortalTrigger::Prop_Serialize() // FUNCTION: SHH 0x102b3d50 // FUNCTION: SHH360 0x82395190
 {
 	Parent::Prop_Serialize();
 
@@ -78,7 +78,7 @@ void IPortalTrigger::Prop_Serialize() // FUNCTION: SHH 0x102b3d50
 
 
 
-void IPortalTrigger::InitInLevel() // FUNCTION: SHH 0x102b3dc0
+void IPortalTrigger::InitInLevel() // FUNCTION: SHH 0x102b3dc0 // FUNCTION: SHH360 0x82393e78
 {
 	Parent::InitInLevel();
 
@@ -88,7 +88,7 @@ void IPortalTrigger::InitInLevel() // FUNCTION: SHH 0x102b3dc0
 
 
 
-void IPortalTrigger::LinkSectors() // FUNCTION: SHH 0x102b3df0
+void IPortalTrigger::LinkSectors() // FUNCTION: SHH 0x102b3df0 // STUB: SHH360 0x82393548
 {
 	TResource<TRndWorld>& World = TRndWorld::GetWorld();
 	if (!World.IsPtrValid())
@@ -162,7 +162,7 @@ void IPortalTrigger::LinkSectors() // FUNCTION: SHH 0x102b3df0
 
 
 
-void IPortalTrigger::UpdatePortals() // FUNCTION: SHH 0x102b43b0
+void IPortalTrigger::UpdatePortals() // FUNCTION: SHH 0x102b43b0 // FUNCTION: SHH360 0x82393080
 {
 
 
@@ -197,7 +197,7 @@ void IPortalTrigger::UpdatePortals() // FUNCTION: SHH 0x102b43b0
 
 
 
-void IPortalTrigger::Trigger() // FUNCTION: SHH 0x102b44f0
+void IPortalTrigger::Trigger() // FUNCTION: SHH 0x102b44f0 // FUNCTION: SHH360 0x82393200
 {
 
 	for (unsigned int i = 0; i < m_dSectorPortalList.Length(); ++i)
@@ -210,7 +210,7 @@ void IPortalTrigger::Trigger() // FUNCTION: SHH 0x102b44f0
 }
 
 
-void IPortalTrigger::UnTrigger() // FUNCTION: SHH 0x102b4550
+void IPortalTrigger::UnTrigger() // FUNCTION: SHH 0x102b4550 // FUNCTION: SHH360 0x823932c0
 {
 
 	for (unsigned int i = 0; i < m_dSectorPortalList.Length(); ++i)
@@ -224,13 +224,13 @@ void IPortalTrigger::UnTrigger() // FUNCTION: SHH 0x102b4550
 
 
 
-void IPortalTrigger::StreamingCallbackLoad(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x102b45b0
+void IPortalTrigger::StreamingCallbackLoad(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x102b45b0 // FUNCTION: SHH360 0x82392978
 {
 }
 
 
 
-void IPortalTrigger::StreamingCallbackActivate(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x102b45c0
+void IPortalTrigger::StreamingCallbackActivate(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x102b45c0 // FUNCTION: SHH360 0x82393380
 {
 	IPortalTrigger* pPortalTrigger = static_cast<IPortalTrigger*>(pThisInstance);
 	ASSERT(pPortalTrigger);
@@ -240,13 +240,13 @@ void IPortalTrigger::StreamingCallbackActivate(TResource_Base* pMasterResource, 
 
 
 
-void IPortalTrigger::StreamingCallbackDeactivate(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x102b4610
+void IPortalTrigger::StreamingCallbackDeactivate(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x102b4610 // FUNCTION: SHH360 0x82392980
 {
 }
 
 
 
-void IPortalTrigger::StreamingCallbackUnload(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x102b4620
+void IPortalTrigger::StreamingCallbackUnload(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x102b4620 // FUNCTION: SHH360 0x82392988
 {
 }
 
@@ -268,95 +268,95 @@ struct TRTTI;
 
 struct TSectorPortalEntry;
 
-// FUNCTION: SHH 0x102b4a70 ??0?$TArray@UTSectorPortalEntry@@@@QAE@XZ
+// FUNCTION: SHH 0x102b4a70 ??0?$TArray@UTSectorPortalEntry@@@@QAE@XZ // FUNCTION: SHH360 0x82392b10
 template TArray<TSectorPortalEntry>::TArray();
-// FUNCTION: SHH 0x102b4af0 ??1?$TArray@UTSectorPortalEntry@@@@UAE@XZ
+// FUNCTION: SHH 0x102b4af0 ??1?$TArray@UTSectorPortalEntry@@@@UAE@XZ // FUNCTION: SHH360 0x82393928
 template TArray<TSectorPortalEntry>::~TArray();
-// FUNCTION: SHH 0x102b4bf0 ?OnHeapSwitch@?$TArray@UTSectorPortalEntry@@@@UAEXXZ
+// FUNCTION: SHH 0x102b4bf0 ?OnHeapSwitch@?$TArray@UTSectorPortalEntry@@@@UAEXXZ // FUNCTION: SHH360 0x82392b68
 template void TArray<TSectorPortalEntry>::OnHeapSwitch();
-// FUNCTION: SHH 0x102b4c30 ?OnHeapReset@?$TArray@UTSectorPortalEntry@@@@UAEXXZ
+// FUNCTION: SHH 0x102b4c30 ?OnHeapReset@?$TArray@UTSectorPortalEntry@@@@UAEXXZ // FUNCTION: SHH360 0x823939c8
 template void TArray<TSectorPortalEntry>::OnHeapReset();
-// FUNCTION: SHH 0x102b4d40 ?At@?$TArray@UTSectorPortalEntry@@@@QAEAAUTSectorPortalEntry@@H@Z
+// FUNCTION: SHH 0x102b4d40 ?At@?$TArray@UTSectorPortalEntry@@@@QAEAAUTSectorPortalEntry@@H@Z // FUNCTION: SHH360 0x82392bb0
 template TSectorPortalEntry& TArray<TSectorPortalEntry>::At(int);
-// FUNCTION: SHH 0x102b4e30 ??$Destroy@PAUTSectorPortalEntry@@@opt@@YAXPAUTSectorPortalEntry@@0@Z
+// FUNCTION: SHH 0x102b4e30 ??$Destroy@PAUTSectorPortalEntry@@@opt@@YAXPAUTSectorPortalEntry@@0@Z // FUNCTION: SHH360 0x823933d0
 template void opt::Destroy<TSectorPortalEntry*>(TSectorPortalEntry*, TSectorPortalEntry*);
-// FUNCTION: SHH 0x102b5e70 ?SetLength@?$TArray@UTSectorPortalEntry@@@@QAEXHABUTSectorPortalEntry@@@Z
+// FUNCTION: SHH 0x102b5e70 ?SetLength@?$TArray@UTSectorPortalEntry@@@@QAEXHABUTSectorPortalEntry@@@Z // FUNCTION: SHH360 0x82394af8
 template void TArray<TSectorPortalEntry>::SetLength(int, TSectorPortalEntry const&);
-// FUNCTION: SHH 0x102b5fb0 ?Add@?$TArray@UTSectorPortalEntry@@@@QAEHABUTSectorPortalEntry@@@Z
+// FUNCTION: SHH 0x102b5fb0 ?Add@?$TArray@UTSectorPortalEntry@@@@QAEHABUTSectorPortalEntry@@@Z // FUNCTION: SHH360 0x82394ba0
 template int TArray<TSectorPortalEntry>::Add(TSectorPortalEntry const&);
-// FUNCTION: SHH 0x102b6190 ?Remove@?$TArray@UTSectorPortalEntry@@@@QAE_NH@Z
+// FUNCTION: SHH 0x102b6190 ?Remove@?$TArray@UTSectorPortalEntry@@@@QAE_NH@Z // FUNCTION: SHH360 0x82393aa8
 template bool TArray<TSectorPortalEntry>::Remove(int);
-// FUNCTION: SHH 0x102b62f0 ?Erase@?$TArray@UTSectorPortalEntry@@@@QAEXPAUTSectorPortalEntry@@0@Z
+// FUNCTION: SHH 0x102b62f0 ?Erase@?$TArray@UTSectorPortalEntry@@@@QAEXPAUTSectorPortalEntry@@0@Z // FUNCTION: SHH360 0x82393400
 template void TArray<TSectorPortalEntry>::Erase(TSectorPortalEntry*, TSectorPortalEntry*);
-// FUNCTION: SHH 0x102b63e0 ?Expand@?$TArray@UTSectorPortalEntry@@@@AAEXH@Z
+// FUNCTION: SHH 0x102b63e0 ?Expand@?$TArray@UTSectorPortalEntry@@@@AAEXH@Z // STUB: SHH360 0x823944e8
 template void TArray<TSectorPortalEntry>::Expand(int);
-// FUNCTION: SHH 0x102b6480 ?MoveToNewBuffer@?$TArray@UTSectorPortalEntry@@@@AAEXXZ
+// FUNCTION: SHH 0x102b6480 ?MoveToNewBuffer@?$TArray@UTSectorPortalEntry@@@@AAEXXZ // FUNCTION: SHH360 0x82393b08
 template void TArray<TSectorPortalEntry>::MoveToNewBuffer();
-// FUNCTION: SHH 0x102b6500 ?SetAllocLength@?$TArray@UTSectorPortalEntry@@@@QAEXH@Z
+// FUNCTION: SHH 0x102b6500 ?SetAllocLength@?$TArray@UTSectorPortalEntry@@@@QAEXH@Z // FUNCTION: SHH360 0x82393b98
 template void TArray<TSectorPortalEntry>::SetAllocLength(int);
-// FUNCTION: SHH 0x102b6670 ?Allocate@?$TArray@UTSectorPortalEntry@@@@CAPAUTSectorPortalEntry@@H@Z
+// FUNCTION: SHH 0x102b6670 ?Allocate@?$TArray@UTSectorPortalEntry@@@@CAPAUTSectorPortalEntry@@H@Z // FUNCTION: SHH360 0x82392e48
 template TSectorPortalEntry* TArray<TSectorPortalEntry>::Allocate(int);
-// FUNCTION: SHH 0x102b4d00 ??_G?$TArray@UTSectorPortalEntry@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x102b4d00 ??_G?$TArray@UTSectorPortalEntry@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82393a58
 
-// FUNCTION: SHH 0x102b5240 ??1?$TProperty_GroupList@UTSectorPortalEntry@@@@UAE@XZ
+// FUNCTION: SHH 0x102b5240 ??1?$TProperty_GroupList@UTSectorPortalEntry@@@@UAE@XZ // FUNCTION: SHH360 0x823945f8
 template TProperty_GroupList<TSectorPortalEntry>::~TProperty_GroupList();
-// FUNCTION: SHH 0x102b52d0 ?GetTypeInfo@?$TProperty_GroupList@UTSectorPortalEntry@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x102b52d0 ?GetTypeInfo@?$TProperty_GroupList@UTSectorPortalEntry@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82394900
 template TTypeInfoPrim TProperty_GroupList<TSectorPortalEntry>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x102b5300 ?IsTypeOf@?$TProperty_GroupList@UTSectorPortalEntry@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x102b5300 ?IsTypeOf@?$TProperty_GroupList@UTSectorPortalEntry@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82394938
 template bool TProperty_GroupList<TSectorPortalEntry>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x102b5380 ?GetParentTypeInfo@?$TProperty_GroupList@UTSectorPortalEntry@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x102b5380 ?GetParentTypeInfo@?$TProperty_GroupList@UTSectorPortalEntry@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82394800
 template TTypeInfoPrim TProperty_GroupList<TSectorPortalEntry>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x102b53b0 ?GetTypeName@?$TProperty_GroupList@UTSectorPortalEntry@@@@UAEPBDXZ
+// FUNCTION: SHH 0x102b53b0 ?GetTypeName@?$TProperty_GroupList@UTSectorPortalEntry@@@@UAEPBDXZ // FUNCTION: SHH360 0x82394690
 template char const* TProperty_GroupList<TSectorPortalEntry>::GetTypeName();
-// FUNCTION: SHH 0x102b53d0 ?NewProperty@?$TProperty_GroupList@UTSectorPortalEntry@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x102b53d0 ?NewProperty@?$TProperty_GroupList@UTSectorPortalEntry@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x823949c8
 template TProperty* TProperty_GroupList<TSectorPortalEntry>::NewProperty()const ;
-// FUNCTION: SHH 0x102b54b0 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTSectorPortalEntry@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x102b54b0 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTSectorPortalEntry@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x823946a0
 template void* TProperty_GroupList<TSectorPortalEntry>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x102b54e0 ?GetValue@?$TProperty_GroupList@UTSectorPortalEntry@@@@UBEPAUTSectorPortalEntry@@QAXF@Z
+// FUNCTION: SHH 0x102b54e0 ?GetValue@?$TProperty_GroupList@UTSectorPortalEntry@@@@UBEPAUTSectorPortalEntry@@QAXF@Z // FUNCTION: SHH360 0x823946b0
 template TSectorPortalEntry* TProperty_GroupList<TSectorPortalEntry>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x102b5580 ?SetValue@?$TProperty_GroupList@UTSectorPortalEntry@@@@UAEXPAXABQAUTSectorPortalEntry@@F@Z
+// FUNCTION: SHH 0x102b5580 ?SetValue@?$TProperty_GroupList@UTSectorPortalEntry@@@@UAEXPAXABQAUTSectorPortalEntry@@F@Z // FUNCTION: SHH360 0x82394838
 template void TProperty_GroupList<TSectorPortalEntry>::SetValue(void*, TSectorPortalEntry* const&, short);
-// FUNCTION: SHH 0x102b5680 ?SerializeList@?$TProperty_GroupList@UTSectorPortalEntry@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x102b5680 ?SerializeList@?$TProperty_GroupList@UTSectorPortalEntry@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x82394f48
 template void TProperty_GroupList<TSectorPortalEntry>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x102b57c0 ?SerializeItem@?$TProperty_GroupList@UTSectorPortalEntry@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x102b57c0 ?SerializeItem@?$TProperty_GroupList@UTSectorPortalEntry@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82394748
 template void TProperty_GroupList<TSectorPortalEntry>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x102b5820 ?ConstrainItem@?$TProperty_GroupList@UTSectorPortalEntry@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x102b5820 ?ConstrainItem@?$TProperty_GroupList@UTSectorPortalEntry@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x823947b8
 template void TProperty_GroupList<TSectorPortalEntry>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x102b5860 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSectorPortalEntry@@@@UTSectorPortalEntry@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x102b5860 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSectorPortalEntry@@@@UTSectorPortalEntry@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82395068
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<TSectorPortalEntry>, TSectorPortalEntry, TProperty_GroupInterface, TSectorPortalEntry*>::NewProperty()const ;
-// FUNCTION: SHH 0x102b5910 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSectorPortalEntry@@@@UTSectorPortalEntry@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x102b5910 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSectorPortalEntry@@@@UTSectorPortalEntry@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z // FUNCTION: SHH360 0x823950e0
 template int TPropertyTemplateBase<TProperty_GroupList<TSectorPortalEntry>, TSectorPortalEntry, TProperty_GroupInterface, TSectorPortalEntry*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x102b59e0 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSectorPortalEntry@@@@UTSectorPortalEntry@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x102b59e0 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSectorPortalEntry@@@@UTSectorPortalEntry@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z // FUNCTION: SHH360 0x82394408
 template void TPropertyTemplateBase<TProperty_GroupList<TSectorPortalEntry>, TSectorPortalEntry, TProperty_GroupInterface, TSectorPortalEntry*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x102b5a20 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSectorPortalEntry@@@@UTSectorPortalEntry@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z
+// FUNCTION: SHH 0x102b5a20 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSectorPortalEntry@@@@UTSectorPortalEntry@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z // FUNCTION: SHH360 0x82394048
 template int TPropertyTemplateBase<TProperty_GroupList<TSectorPortalEntry>, TSectorPortalEntry, TProperty_GroupInterface, TSectorPortalEntry*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x102b5a60 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSectorPortalEntry@@@@UTSectorPortalEntry@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x102b5a60 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSectorPortalEntry@@@@UTSectorPortalEntry@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x82394078
 template void TPropertyTemplateBase<TProperty_GroupList<TSectorPortalEntry>, TSectorPortalEntry, TProperty_GroupInterface, TSectorPortalEntry*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x102b5ac0 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSectorPortalEntry@@@@UTSectorPortalEntry@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x102b5ac0 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSectorPortalEntry@@@@UTSectorPortalEntry@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x823940d8
 template void TPropertyTemplateBase<TProperty_GroupList<TSectorPortalEntry>, TSectorPortalEntry, TProperty_GroupInterface, TSectorPortalEntry*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x102b5b40 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSectorPortalEntry@@@@UTSectorPortalEntry@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x102b5b40 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSectorPortalEntry@@@@UTSectorPortalEntry@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82394110
 template void TPropertyTemplateBase<TProperty_GroupList<TSectorPortalEntry>, TSectorPortalEntry, TProperty_GroupInterface, TSectorPortalEntry*>::Constrain(void*, short);
-// FUNCTION: SHH 0x102b5bf0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSectorPortalEntry@@@@UTSectorPortalEntry@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTSectorPortalEntry@@@@QAX@Z
+// FUNCTION: SHH 0x102b5bf0 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSectorPortalEntry@@@@UTSectorPortalEntry@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTSectorPortalEntry@@@@QAX@Z // STUB: SHH360 0x823941b0
 template TArray<TSectorPortalEntry>& TPropertyTemplateBase<TProperty_GroupList<TSectorPortalEntry>, TSectorPortalEntry, TProperty_GroupInterface, TSectorPortalEntry*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x102b5c50 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSectorPortalEntry@@@@UTSectorPortalEntry@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTSectorPortalEntry@@QAXF@Z
+// FUNCTION: SHH 0x102b5c50 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSectorPortalEntry@@@@UTSectorPortalEntry@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTSectorPortalEntry@@QAXF@Z // STUB: SHH360 0x82394230
 template TSectorPortalEntry& TPropertyTemplateBase<TProperty_GroupList<TSectorPortalEntry>, TSectorPortalEntry, TProperty_GroupInterface, TSectorPortalEntry*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x102b5d10 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSectorPortalEntry@@@@UTSectorPortalEntry@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x102b5d10 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSectorPortalEntry@@@@UTSectorPortalEntry@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82394358
 template bool TPropertyTemplateBase<TProperty_GroupList<TSectorPortalEntry>, TSectorPortalEntry, TProperty_GroupInterface, TSectorPortalEntry*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x102b6200 ??$rtti_cast@U?$TProperty_GroupList@UTSectorPortalEntry@@@@@@YAPAU?$TProperty_GroupList@UTSectorPortalEntry@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x102b6200 ??$rtti_cast@U?$TProperty_GroupList@UTSectorPortalEntry@@@@@@YAPAU?$TProperty_GroupList@UTSectorPortalEntry@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x823942e8
 template TProperty_GroupList<TSectorPortalEntry>* rtti_cast<TProperty_GroupList<TSectorPortalEntry> >(TRTTI*);
 
-// FUNCTION: SHH 0x102b5d90 ??_G?$TProperty_GroupList@UTSectorPortalEntry@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x102b5d90 ??_G?$TProperty_GroupList@UTSectorPortalEntry@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82394a38
 
-// FUNCTION: SHH 0x102b5260 ??1TSectorPortalEntry@@QAE@XZ
-// FUNCTION: SHH 0x102b5dd0 ??4TSectorPortalEntry@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x102b5e30 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSectorPortalEntry@@@@UTSectorPortalEntry@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z
-// FUNCTION: SHH 0x102b6270 ??0TSectorPortalEntry@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x102b66c0 ??$UninitializedCopy@PAUTSectorPortalEntry@@PAU1@@opt@@YAXPAUTSectorPortalEntry@@00@Z
-// FUNCTION: SHH 0x102b6780 ??$MoveOpt@PAUTSectorPortalEntry@@PAU1@@detail@opt@@YAXPAUTSectorPortalEntry@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x102b6870 ?CreateInstance@?$TScriptDefTemplate@UIPortalTrigger@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x102b69f0 ?GetTypeInfo@?$TScriptDefTemplate@UIPortalTrigger@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x102b6a20 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPortalTrigger@@@@MAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x102b6bc0 ??_E?$TScriptDefTemplate@UIPortalTrigger@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x102b5260 ??1TSectorPortalEntry@@QAE@XZ // FUNCTION: SHH360 0x82392c38
+// FUNCTION: SHH 0x102b5dd0 ??4TSectorPortalEntry@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82392c70
+// FUNCTION: SHH 0x102b5e30 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTSectorPortalEntry@@@@UTSectorPortalEntry@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x82394468
+// FUNCTION: SHH 0x102b6270 ??0TSectorPortalEntry@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82392d58
+// FUNCTION: SHH 0x102b66c0 ??$UninitializedCopy@PAUTSectorPortalEntry@@PAU1@@opt@@YAXPAUTSectorPortalEntry@@00@Z // FUNCTION: SHH360 0x823934e8
+// FUNCTION: SHH 0x102b6780 ??$MoveOpt@PAUTSectorPortalEntry@@PAU1@@detail@opt@@YAXPAUTSectorPortalEntry@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82392fe0
+// FUNCTION: SHH 0x102b6870 ?CreateInstance@?$TScriptDefTemplate@UIPortalTrigger@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x823929e8
+// FUNCTION: SHH 0x102b69f0 ?GetTypeInfo@?$TScriptDefTemplate@UIPortalTrigger@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82392ec0
+// FUNCTION: SHH 0x102b6a20 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPortalTrigger@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82393eb8
+// FUNCTION: SHH 0x102b6bc0 ??_E?$TScriptDefTemplate@UIPortalTrigger@@@@UAEPAXI@Z // STUB: SHH360 0x82392ac0
 
-// FUNCTION: SHH 0x102b4a30 ??_EIPortalTrigger@@UAEPAXI@Z
-// FUNCTION: SHH 0x102b4ee0 ??$Prop_AddGrpList__@UTSectorPortalEntry@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTSectorPortalEntry@@@@FG0H@Z
+// FUNCTION: SHH 0x102b4a30 ??_EIPortalTrigger@@UAEPAXI@Z // FUNCTION: SHH360 0x82394590
+// FUNCTION: SHH 0x102b4ee0 ??$Prop_AddGrpList__@UTSectorPortalEntry@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTSectorPortalEntry@@@@FG0H@Z // STUB: SHH360 0x82394d28

@@ -17,8 +17,8 @@ struct TAIAStarNavMesh;
 
 struct TAIAStarNodeNavMesh : public TAIAStarNodeBase
 {
-	TAIAStarNodeNavMesh() : m_bActive(false), m_pPathNode(0), m_Flags(0) {} // FUNCTION: SHH 0x105da980
-	virtual ~TAIAStarNodeNavMesh() {} // FUNCTION: SHH 0x105daa50
+	TAIAStarNodeNavMesh() : m_bActive(false), m_pPathNode(0), m_Flags(0) {} // FUNCTION: SHH 0x105da980 // FUNCTION: SHH360 0x825b57e8
+	virtual ~TAIAStarNodeNavMesh() {} // FUNCTION: SHH 0x105daa50 // FUNCTION: SHH360 0x825b5838
 	void Set(TNM_PathNode* pPathNode);
 	void Reset();
 	float GetCost();

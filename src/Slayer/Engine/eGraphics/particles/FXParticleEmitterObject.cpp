@@ -123,7 +123,7 @@ TArray<TString> TFXParticleEmitterObject::m_strLiveUntilUntriggerTypes;
 
 
 // TFXParticleEmitterObject::TFXParticleEmitterObject
-TFXParticleEmitterObject::TFXParticleEmitterObject() // FUNCTION: SHH 0x10fec7d0
+TFXParticleEmitterObject::TFXParticleEmitterObject() // FUNCTION: SHH 0x10fec7d0 // FUNCTION: SHH360 0x8282c080
 {
 	m_Width.SetMinimum(0.0f);
 	m_Width.SetMaximum(30.0f);
@@ -136,12 +136,12 @@ TFXParticleEmitterObject::TFXParticleEmitterObject() // FUNCTION: SHH 0x10fec7d0
 	m_liveUntilUntrigger = 0;
 	m_Types = tecGeometry;
 }
-TFXParticleEmitterObject::~TFXParticleEmitterObject() // FUNCTION: SHH 0x10fec950
+TFXParticleEmitterObject::~TFXParticleEmitterObject() // FUNCTION: SHH 0x10fec950 // FUNCTION: SHH360 0x8282bad8
 {
 
 }
 // TFXParticleEmitterObject::Copy
-void TFXParticleEmitterObject::Copy(TFXParticleEmitter* pSrcEmitter) // FUNCTION: SHH 0x10fec970
+void TFXParticleEmitterObject::Copy(TFXParticleEmitter* pSrcEmitter) // FUNCTION: SHH 0x10fec970 // FUNCTION: SHH360 0x8282c838
 {
 	TFXParticleEmitter::Copy(pSrcEmitter);
 	if (pSrcEmitter->GetClassType() == tecGeometry)
@@ -155,7 +155,7 @@ void TFXParticleEmitterObject::Copy(TFXParticleEmitter* pSrcEmitter) // FUNCTION
 }
 
 
-void TFXParticleEmitterObject::GenerateBox() // FUNCTION: SHH 0x10feca00
+void TFXParticleEmitterObject::GenerateBox() // FUNCTION: SHH 0x10feca00 // STUB: SHH360 0x8282c230
 {
 	GetPoint() = TVector(0.0f, 0.0f, 0.0f);
 	TFXParticleEmitter::GetVector() = TRandom::RandNormal();
@@ -299,7 +299,7 @@ void TFXParticleEmitterObject::GenerateBox() // FUNCTION: SHH 0x10feca00
 
 
 // TFXParticleEmitterObject::GenerateSphere
-void TFXParticleEmitterObject::GenerateSphere() // FUNCTION: SHH 0x10fecf70
+void TFXParticleEmitterObject::GenerateSphere() // FUNCTION: SHH 0x10fecf70 // FUNCTION: SHH360 0x8282c520
 {
 	TVector aPoint = TRandom::RandNormal();
 	GetPoint() = aPoint;
@@ -352,7 +352,7 @@ void TFXParticleEmitterObject::GenerateSphere() // FUNCTION: SHH 0x10fecf70
 
 
 // TFXParticleEmitterObject::GeneratePlane
-void TFXParticleEmitterObject::GeneratePlane() // FUNCTION: SHH 0x10fed180
+void TFXParticleEmitterObject::GeneratePlane() // FUNCTION: SHH 0x10fed180 // FUNCTION: SHH360 0x8282bae8
 {
 	GetPoint().x = TRandom::RandInRange(-m_Dims.x, m_Dims.x);
 	GetPoint().y = 0.0f;
@@ -373,7 +373,7 @@ void TFXParticleEmitterObject::GeneratePlane() // FUNCTION: SHH 0x10fed180
 
 
 // TFXParticleEmitterObject::CylinderShellEmission
-void TFXParticleEmitterObject::CylinderShellEmission(TVector& vPoint, TVector& vDirection, float fRandom) // FUNCTION: SHH 0x10fed2b0
+void TFXParticleEmitterObject::CylinderShellEmission(TVector& vPoint, TVector& vDirection, float fRandom) // FUNCTION: SHH 0x10fed2b0 // STUB: SHH360 0x8282bbc0
 {
 	vPoint.y = m_Dims.y * (1.0f - fRandom) + (-m_Dims.y) * fRandom;
 	float fAngle = TRandom::Rand(FX_TWO_PI);
@@ -402,7 +402,7 @@ void TFXParticleEmitterObject::CylinderShellEmission(TVector& vPoint, TVector& v
 
 
 // TFXParticleEmitterObject::DiskEmission
-void TFXParticleEmitterObject::DiskEmission(TVector& vPoint, TVector& vDirection) // FUNCTION: SHH 0x10fed430
+void TFXParticleEmitterObject::DiskEmission(TVector& vPoint, TVector& vDirection) // FUNCTION: SHH 0x10fed430 // FUNCTION: SHH360 0x8282bcd0
 {
 	TVector2 vcPnt = TRandom::RandInUnitCircle();
 	GetPoint().x = vcPnt.x * m_Dims.x;
@@ -415,7 +415,7 @@ void TFXParticleEmitterObject::DiskEmission(TVector& vPoint, TVector& vDirection
 
 
 // TFXParticleEmitterObject::GenerateCylinder
-void TFXParticleEmitterObject::GenerateCylinder() // FUNCTION: SHH 0x10fed4d0
+void TFXParticleEmitterObject::GenerateCylinder() // FUNCTION: SHH 0x10fed4d0 // FUNCTION: SHH360 0x8282bd58
 {
 	float fTotal = 0.0f;
 	float fTop = 0.0f;
@@ -470,7 +470,7 @@ void TFXParticleEmitterObject::GenerateCylinder() // FUNCTION: SHH 0x10fed4d0
 
 
 // TFXParticleEmitterObject::GetVector
-bool TFXParticleEmitterObject::GetVector(TVector& aPosition, TVector& aVector) // FUNCTION: SHH 0x10fed6f0
+bool TFXParticleEmitterObject::GetVector(TVector& aPosition, TVector& aVector) // FUNCTION: SHH 0x10fed6f0 // FUNCTION: SHH360 0x8282c780
 {
 	bool bSuccess = true;
 	TVector rVector; // Unused local recorded in X360 PDB (r1+0x60); forces 16-byte stack alignment.
@@ -505,7 +505,7 @@ bool TFXParticleEmitterObject::GetVector(TVector& aPosition, TVector& aVector) /
 
 
 // TFXParticleEmitterObject::UpdateEmitter
-void TFXParticleEmitterObject::UpdateEmitter() // FUNCTION: SHH 0x10fed7d0
+void TFXParticleEmitterObject::UpdateEmitter() // FUNCTION: SHH 0x10fed7d0 // FUNCTION: SHH360 0x8282bef0
 {
 	if (m_nEmissionCap == 0 && m_liveUntilUntrigger)
 		m_nEmissionCap = 1;
@@ -520,7 +520,7 @@ void TFXParticleEmitterObject::UpdateEmitter() // FUNCTION: SHH 0x10fed7d0
 
 }
 // TFXParticleEmitterObject::Serialize
-void TFXParticleEmitterObject::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10fed930
+void TFXParticleEmitterObject::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10fed930 // FUNCTION: SHH360 0x8282bfe0
 {
 	if (m_nEmissionCap == 0 && m_liveUntilUntrigger)
 		m_liveUntilUntrigger = 0;
@@ -628,4 +628,4 @@ void TFXParticleEmitterObject::GetVelocityOptionsList(TOptionsList& aOptionsList
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10fee270 ??_GTFXParticleEmitterObject@@UAEPAXI@Z
+// FUNCTION: SHH 0x10fee270 ??_GTFXParticleEmitterObject@@UAEPAXI@Z // FUNCTION: SHH360 0x8282c1d0

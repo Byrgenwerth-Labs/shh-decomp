@@ -25,19 +25,19 @@
 
 
 
-TGrappleManager::TGrappleManager(ICharacter* self) // FUNCTION: SHH 0x106e5780
+TGrappleManager::TGrappleManager(ICharacter* self) // FUNCTION: SHH 0x106e5780 // FUNCTION: SHH360 0x82671828
 	: m_enabled(false), m_driver(false), m_timeUngrappled(0.0f), m_self(self), m_bFirstTick(true), m_bKeepAtSameHeights(true), m_bDontAllowAttakerMovement(false), m_bShouldHeadAnimateOnRelease(true), m_bSetMinimumY(false), m_minimumY(0.0f)
 {
 	m_physics = new TCommit_GrappleFollow(self);
 }
 
-TGrappleManager::~TGrappleManager() // FUNCTION: SHH 0x106e5880
+TGrappleManager::~TGrappleManager() // FUNCTION: SHH 0x106e5880 // FUNCTION: SHH360 0x82672638
 {
 	ReleaseAll();
 	delete m_physics;
 }
 
-void TGrappleManager::Reset() // FUNCTION: SHH 0x106e5900
+void TGrappleManager::Reset() // FUNCTION: SHH 0x106e5900 // FUNCTION: SHH360 0x82670cf8
 {
 
 
@@ -45,7 +45,7 @@ void TGrappleManager::Reset() // FUNCTION: SHH 0x106e5900
 	m_timeUngrappled = 0.0f; m_bFirstTick = true;
 }
 
-void TGrappleManager::Tick() // FUNCTION: SHH 0x106e5930 // Check the health-test local and restored partner lookup against retail.
+void TGrappleManager::Tick() // FUNCTION: SHH 0x106e5930 // Check the health-test local and restored partner lookup against retail. // STUB: SHH360 0x82672a88
 {
 	if (!IsGrappling())
 		return;
@@ -119,7 +119,7 @@ void TGrappleManager::Tick() // FUNCTION: SHH 0x106e5930 // Check the health-tes
 
 }
 
-void TGrappleManager::GrabTarget(bool bKeepAtSameHeights, bool bDontAllowAttakerMovement, bool bSetMinimumY, bool bSetMaximumXZ) // FUNCTION: SHH 0x106e5ba0
+void TGrappleManager::GrabTarget(bool bKeepAtSameHeights, bool bDontAllowAttakerMovement, bool bSetMinimumY, bool bSetMaximumXZ) // FUNCTION: SHH 0x106e5ba0 // FUNCTION: SHH360 0x82673160
 {
 	if (!m_self || !m_self->pScriptData || !m_self->pScriptData->m_pTargetFinder)
 		return;
@@ -127,7 +127,7 @@ void TGrappleManager::GrabTarget(bool bKeepAtSameHeights, bool bDontAllowAttaker
 	Grab(targetId, bKeepAtSameHeights, bDontAllowAttakerMovement, bSetMinimumY, bSetMaximumXZ);
 }
 
-void TGrappleManager::FlipAttackerAndDefender() // FUNCTION: SHH 0x106e5c20 // Check the assertion and script-category relocations with match.exe.
+void TGrappleManager::FlipAttackerAndDefender() // FUNCTION: SHH 0x106e5c20 // Check the assertion and script-category relocations with match.exe. // STUB: SHH360 0x826731d0
 {
 	ASSERT(m_partners.Length() == 1);
 	ASSERT(IsDriver());
@@ -177,7 +177,7 @@ void TGrappleManager::FlipAttackerAndDefender() // FUNCTION: SHH 0x106e5c20 // C
 	ASSERT(pGrappleFollow);
 }
 
-void TGrappleManager::Grab(int targetId, bool bKeepAtSameHeights, bool bDontAllowAttakerMovement, bool bSetMinimumY, bool bSetMaximumXZ) // FUNCTION: SHH 0x106e5f10
+void TGrappleManager::Grab(int targetId, bool bKeepAtSameHeights, bool bDontAllowAttakerMovement, bool bSetMinimumY, bool bSetMaximumXZ) // FUNCTION: SHH 0x106e5f10 // STUB: SHH360 0x82672d40
 {
 	if (!m_self || !m_self->pScriptData || !m_self->pScriptData->m_pTargetFinder)
 		return;
@@ -262,7 +262,7 @@ void TGrappleManager::Grab(int targetId, bool bKeepAtSameHeights, bool bDontAllo
 
 }
 
-void TGrappleManager::Grabbed(ICharacter* attacker, bool bDontAllowAttakerMovement, bool bSetMinimumY, bool bSetMaximumXZ) // FUNCTION: SHH 0x106e6650
+void TGrappleManager::Grabbed(ICharacter* attacker, bool bDontAllowAttakerMovement, bool bSetMinimumY, bool bSetMaximumXZ) // FUNCTION: SHH 0x106e6650 // FUNCTION: SHH360 0x82671b18
 {
 	int attackerId = attacker->GetID();
 	if (!m_partners.Contains(attackerId))
@@ -298,7 +298,7 @@ void TGrappleManager::Grabbed(ICharacter* attacker, bool bDontAllowAttakerMoveme
 
 }
 
-void TGrappleManager::Release() // FUNCTION: SHH 0x106e6800
+void TGrappleManager::Release() // FUNCTION: SHH 0x106e6800 // FUNCTION: SHH360 0x82672690
 {
 
 
@@ -321,7 +321,7 @@ void TGrappleManager::Release() // FUNCTION: SHH 0x106e6800
 	}
 }
 
-void TGrappleManager::Break() // FUNCTION: SHH 0x106e6960
+void TGrappleManager::Break() // FUNCTION: SHH 0x106e6960 // FUNCTION: SHH360 0x82672898
 {
 	if (IsDriver())
 	{
@@ -343,7 +343,7 @@ void TGrappleManager::Break() // FUNCTION: SHH 0x106e6960
 	}
 }
 
-void TGrappleManager::ReleaseAll() // FUNCTION: SHH 0x106e6a50
+void TGrappleManager::ReleaseAll() // FUNCTION: SHH 0x106e6a50 // STUB: SHH360 0x82671cb0
 {
 	if (!IsGrappling())
 		return;
@@ -371,7 +371,7 @@ void TGrappleManager::ReleaseAll() // FUNCTION: SHH 0x106e6a50
 
 }
 
-void TGrappleManager::ReleasePartner(int partnerId) // FUNCTION: SHH 0x106e6b90
+void TGrappleManager::ReleasePartner(int partnerId) // FUNCTION: SHH 0x106e6b90 // FUNCTION: SHH360 0x82671a40
 {
 	if (!IsGrappling())
 		return;
@@ -398,20 +398,20 @@ void TGrappleManager::ReleasePartner(int partnerId) // FUNCTION: SHH 0x106e6b90
 
 }
 
-void TGrappleManager::OnReaction(const TReactionExt& reaction) // FUNCTION: SHH 0x106e6c90
+void TGrappleManager::OnReaction(const TReactionExt& reaction) // FUNCTION: SHH 0x106e6c90 // FUNCTION: SHH360 0x82672a70
 {
 	if (IsGrappling())
 		Break();
 }
 
 
-void TGrappleManager::OnGrappleBroken() // FUNCTION: SHH 0x106e6cc0
+void TGrappleManager::OnGrappleBroken() // FUNCTION: SHH 0x106e6cc0 // FUNCTION: SHH360 0x82670d20
 {
 	m_self->ExecuteScript(TIDStringLiteral("GrappleLost"), 0.0f, 0);
 	m_self->ExecuteScript(TIDStringLiteral("CallReturnFromCommittedState"), 0.0f, 0);
 }
 
-ICharacter* TGrappleManager::GetPartner(int index) // FUNCTION: SHH 0x106e6d80
+ICharacter* TGrappleManager::GetPartner(int index) // FUNCTION: SHH 0x106e6d80 // FUNCTION: SHH360 0x82671350
 {
 	if (!IsGrappling()) { return 0; }
 
@@ -419,7 +419,7 @@ ICharacter* TGrappleManager::GetPartner(int index) // FUNCTION: SHH 0x106e6d80
 	return rtti_cast<ICharacter>(TGO::GetObject(m_partners[index], false));
 }
 
-ICharacter* TGrappleManager::GetDriver() // FUNCTION: SHH 0x106e6dd0
+ICharacter* TGrappleManager::GetDriver() // FUNCTION: SHH 0x106e6dd0 // STUB: SHH360 0x826713a8
 {
 	for (int i = 0; i < m_partners.Length(); ++i)
 	{
@@ -435,7 +435,7 @@ ICharacter* TGrappleManager::GetDriver() // FUNCTION: SHH 0x106e6dd0
 	return 0;
 }
 
-bool TGrappleManager::InGrappleSequence() const // FUNCTION: SHH 0x106e6ee0
+bool TGrappleManager::InGrappleSequence() const // FUNCTION: SHH 0x106e6ee0 // STUB: SHH360 0x82671180
 {
 	if (m_self->pState->IsCurCategory(0x0f, 0x10))
 		return true;
@@ -456,7 +456,7 @@ bool TGrappleManager::InGrappleSequence() const // FUNCTION: SHH 0x106e6ee0
 
 
 
-TCommit_GrappleFollow::TCommit_GrappleFollow(ICharacter* owner) : TCommitCharacterPhysics(owner), m_bKeepAtSameHeights(true), m_bDontAllowAttakerMovement(false), m_bSetMinimumY(false), m_minimumY(0.0f), m_bDisableForThisFrameOnly(false), m_driver(0), m_grappleBone(-1), m_bShouldHeadAnimateOnRelease(true) // FUNCTION: SHH 0x106e6fe0
+TCommit_GrappleFollow::TCommit_GrappleFollow(ICharacter* owner) : TCommitCharacterPhysics(owner), m_bKeepAtSameHeights(true), m_bDontAllowAttakerMovement(false), m_bSetMinimumY(false), m_minimumY(0.0f), m_bDisableForThisFrameOnly(false), m_driver(0), m_grappleBone(-1), m_bShouldHeadAnimateOnRelease(true) // FUNCTION: SHH 0x106e6fe0 // FUNCTION: SHH360 0x82670db0
 {
 	if (pCharacter->pScriptData)
 	{
@@ -467,13 +467,13 @@ TCommit_GrappleFollow::TCommit_GrappleFollow(ICharacter* owner) : TCommitCharact
 	}
 }
 
-TCommit_GrappleFollow::~TCommit_GrappleFollow() // FUNCTION: SHH 0x106e70b0
+TCommit_GrappleFollow::~TCommit_GrappleFollow() // FUNCTION: SHH 0x106e70b0 // FUNCTION: SHH360 0x82670e58
 {
 
 
 }
 
-bool TCommit_GrappleFollow::Tick(float elapsed) // FUNCTION: SHH 0x106e70e0
+bool TCommit_GrappleFollow::Tick(float elapsed) // FUNCTION: SHH 0x106e70e0 // FUNCTION: SHH360 0x826712a0
 {
 	pCharacter->SetVelocityZero();
 	return true;
@@ -524,7 +524,7 @@ bool TCommit_GrappleFollow::Tick(float elapsed) // FUNCTION: SHH 0x106e70e0
 
 
 
-void TCommit_GrappleFollow::FindGrappleBone() // FUNCTION: SHH 0x106e7140
+void TCommit_GrappleFollow::FindGrappleBone() // FUNCTION: SHH 0x106e7140 // STUB: SHH360 0x826718e8
 {
 	m_grappleBone = TAnimationAPI::Skel_GetBoneIndex(GetDriver()->m_pMesh->GetSkelInst(), TIDStringLiteral("Attachment_Grapple"));
 
@@ -539,7 +539,7 @@ void TCommit_GrappleFollow::FindGrappleBone() // FUNCTION: SHH 0x106e7140
 	ASSERTMSG(m_grappleBone != -1, TErrorString("Couldn't find Attachment_Grapple bone in skeleton of character %s", GetDriver()->GetName()));
 }
 
-float TCommit_GrappleFollow::CalcDefenderDeltaY(float origDelta) const // FUNCTION: SHH 0x106e7250
+float TCommit_GrappleFollow::CalcDefenderDeltaY(float origDelta) const // FUNCTION: SHH 0x106e7250 // FUNCTION: SHH360 0x82670e68
 {
 	if (m_bKeepAtSameHeights)
 	{
@@ -548,12 +548,12 @@ float TCommit_GrappleFollow::CalcDefenderDeltaY(float origDelta) const // FUNCTI
 	return origDelta;
 }
 
-void TCommit_GrappleFollow::SetDriver(ICharacter* driver) // FUNCTION: SHH 0x106e7270
+void TCommit_GrappleFollow::SetDriver(ICharacter* driver) // FUNCTION: SHH 0x106e7270 // FUNCTION: SHH360 0x82670e80
 {
 	m_driver = driver->GetID();
 }
 
-void TCommit_GrappleFollow::Event_PostPhysics(TEventParams_PostPhysics& params) // FUNCTION: SHH 0x106e72a0
+void TCommit_GrappleFollow::Event_PostPhysics(TEventParams_PostPhysics& params) // FUNCTION: SHH 0x106e72a0 // STUB: SHH360 0x82671da8
 {
 	if (m_bDisableForThisFrameOnly)
 	{
@@ -733,13 +733,13 @@ void TCommit_GrappleFollow::Event_PostPhysics(TEventParams_PostPhysics& params) 
 	}
 }
 
-ICharacter* TCommit_GrappleFollow::GetDriver() const // FUNCTION: SHH 0x106e8740
+ICharacter* TCommit_GrappleFollow::GetDriver() const // FUNCTION: SHH 0x106e8740 // FUNCTION: SHH360 0x82671520
 {
 	return rtti_cast<ICharacter>(TGO::GetObject(m_driver, false));
 }
 
 
-void TCommit_GrappleFollow::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x106e8770
+void TCommit_GrappleFollow::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x106e8770 // STUB: SHH360 0x82671598
 {
 	ICharacter* pDriver = GetDriver();
 	if (pDriver && pCharacter->pState->IsCurCategory(0x10))
@@ -784,11 +784,11 @@ void TCommit_GrappleFollow::Render_Debug(const TDebugDrawOptions& options) // FU
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x106e9ba0 ??_GTCommitCharacterPhysics@@UAEPAXI@Z
-// FUNCTION: SHH 0x106e9d60 ??_ETCommit_GrappleFollow@@MAEPAXI@Z
+// FUNCTION: SHH 0x106e9ba0 ??_GTCommitCharacterPhysics@@UAEPAXI@Z // FUNCTION: SHH360 0x82670c68
+// FUNCTION: SHH 0x106e9d60 ??_ETCommit_GrappleFollow@@MAEPAXI@Z // FUNCTION: SHH360 0x82671258
 
-// FUNCTION: SHH 0x106e9da0 ??$rtti_cast@UTCommit_GrappleFollow@@@@YAPAUTCommit_GrappleFollow@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x106e9da0 ??$rtti_cast@UTCommit_GrappleFollow@@@@YAPAUTCommit_GrappleFollow@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826712e0
 template TCommit_GrappleFollow* rtti_cast<TCommit_GrappleFollow>(TRTTI*);
 
-// FUNCTION: SHH 0x106e9e10 ?Idx@?$TArray@H@@QBEHABH@Z
+// FUNCTION: SHH 0x106e9e10 ?Idx@?$TArray@H@@QBEHABH@Z // FUNCTION: SHH360 0x82670ec0
 template int TArray<int>::Idx(const int&) const;

@@ -141,7 +141,7 @@ private:
 struct TRule_LayerRuleData
 {
 	TRule_LayerRuleData();
-	TRule_LayerRuleData(const char* pAnimName, const TCBoneGroup& bones, float speed, int startFrame, const TBitField<96>& requiredCategory, const TBitField<96>& preventCategory) // FUNCTION: SHH 0x105b2010 // Open. The PDB inline constructor is reconstructed. The unfinished LayerRule caller prevents VC8 from emitting its retail copy.
+	TRule_LayerRuleData(const char* pAnimName, const TCBoneGroup& bones, float speed, int startFrame, const TBitField<96>& requiredCategory, const TBitField<96>& preventCategory) // FUNCTION: SHH 0x105b2010 // Open. The PDB inline constructor is reconstructed. The unfinished LayerRule caller prevents VC8 from emitting its retail copy. // FUNCTION: SHH360 0x82595688
 	{
 		m_pAnimName = pAnimName;
 		m_bones = bones;
@@ -586,7 +586,7 @@ protected:
 	static TCharScriptData* pScriptDataList;
 };
 
-inline TCharScript_Navigation::TRule_WallSplat::TRule_WallSplat(scripting::TSequence* pSequence, int tween, int skip, bool bUpperBody, bool bLowerBody, float angle, float fov, const TBitField<96>& requiredCategory, const TBitField<96>& preventCategory, float minVelocity, unsigned int fallMode, bool bTempRule, const char* pScript) // FUNCTION: SHH 0x105c8fb0
+inline TCharScript_Navigation::TRule_WallSplat::TRule_WallSplat(scripting::TSequence* pSequence, int tween, int skip, bool bUpperBody, bool bLowerBody, float angle, float fov, const TBitField<96>& requiredCategory, const TBitField<96>& preventCategory, float minVelocity, unsigned int fallMode, bool bTempRule, const char* pScript) // FUNCTION: SHH 0x105c8fb0 // FUNCTION: SHH360 0x825aa720
 {
 	m_pSequence = pSequence;
 	m_tween = tween;

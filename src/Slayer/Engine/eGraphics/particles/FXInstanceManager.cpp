@@ -349,42 +349,42 @@ inline void TEffectsInstanceListData::FreeInstance(TFXInstance* pFree)
 	--m_nInstanceActive[type];
 }
 
-void TFXEffectsInstanceManager::Init() // FUNCTION: SHH 0x10ffacc0
+void TFXEffectsInstanceManager::Init() // FUNCTION: SHH 0x10ffacc0 // FUNCTION: SHH360 0x82835c48
 {
 	TEffectsInstanceData::Init();
 }
 
-void TFXEffectsInstanceManager::Deinit() // FUNCTION: SHH 0x10ffacd0
+void TFXEffectsInstanceManager::Deinit() // FUNCTION: SHH 0x10ffacd0 // FUNCTION: SHH360 0x82835c50
 {
 	TEffectsInstanceData::Deinit();
 }
 
-void TFXEffectsInstanceManager::Reset() // FUNCTION: SHH 0x10fface0
+void TFXEffectsInstanceManager::Reset() // FUNCTION: SHH 0x10fface0 // STUB: SHH360 0x828358c0
 {
 	TEffectsInstanceData::Get().Reset();
 }
 
-void TFXEffectsInstanceManager::InitParticleInstancePool(unsigned int nSize) // FUNCTION: SHH 0x10ffad20
+void TFXEffectsInstanceManager::InitParticleInstancePool(unsigned int nSize) // FUNCTION: SHH 0x10ffad20 // FUNCTION: SHH360 0x82835918
 {
 	TEffectsInstanceData::Get().SetParticleInstanceSize(nSize);
 }
 
-void TFXEffectsInstanceManager::InitMeshInstancePool(unsigned int nSize) // FUNCTION: SHH 0x10ffad60
+void TFXEffectsInstanceManager::InitMeshInstancePool(unsigned int nSize) // FUNCTION: SHH 0x10ffad60 // FUNCTION: SHH360 0x82835978
 {
 	TEffectsInstanceData::Get().SetMeshInstanceSize(nSize);
 }
 
-int TFXEffectsInstanceManager::GetInstancePeak(int aInstanceType) // FUNCTION: SHH 0x10ffada0
+int TFXEffectsInstanceManager::GetInstancePeak(int aInstanceType) // FUNCTION: SHH 0x10ffada0 // FUNCTION: SHH360 0x82834fa8
 {
 	return TEffectsInstanceData::FastGet().GetInstancePeak(static_cast<TFXType>(aInstanceType));
 }
 
-int TFXEffectsInstanceManager::GetInstanceActive(int aInstanceType) // FUNCTION: SHH 0x10ffadd0
+int TFXEffectsInstanceManager::GetInstanceActive(int aInstanceType) // FUNCTION: SHH 0x10ffadd0 // FUNCTION: SHH360 0x82834fc0
 {
 	return TEffectsInstanceData::FastGet().GetInstanceActive(static_cast<TFXType>(aInstanceType));
 }
 
-TFXInstance* TFXEffectsInstanceManager::AllocDynamicInstance(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10ffae00 // Recover the inline frame for persistent-data and allocation dispatch.
+TFXInstance* TFXEffectsInstanceManager::AllocDynamicInstance(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10ffae00 // Recover the inline frame for persistent-data and allocation dispatch. // FUNCTION: SHH360 0x828359d8
 {
 	return TEffectsInstanceData::FastGet().AllocInstance(pTemplate);
 }
@@ -394,25 +394,25 @@ void TFXEffectsInstanceManager::FreeDynamicInstance(TFXInstance* pInstance) // F
 	TEffectsInstanceData::FastGet().FreeInstance(pInstance);
 }
 
-// FUNCTION: SHH 0x10ffaea0 ?Reset@TEffectsInstanceListData@@QAEXXZ
-// FUNCTION: SHH 0x10ffaf20 ?AllocInstance@TEffectsInstanceListData@@QAEPAUTFXInstance@@AAU?$TResource@UTFXTemplate@@@@@Z
+// FUNCTION: SHH 0x10ffaea0 ?Reset@TEffectsInstanceListData@@QAEXXZ // STUB: SHH360 0x82834f70
+// FUNCTION: SHH 0x10ffaf20 ?AllocInstance@TEffectsInstanceListData@@QAEPAUTFXInstance@@AAU?$TResource@UTFXTemplate@@@@@Z // STUB: SHH360 0x828355d0
 // FUNCTION: SHH 0x10ffb240 ?FreeInstance@TEffectsInstanceListData@@QAEXPAUTFXInstance@@@Z
-// FUNCTION: SHH 0x10ffb400 ?Init@?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@QAEXH@Z
-// FUNCTION: SHH 0x10ffb4a0 ?Reset@?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@QAEXXZ
-// FUNCTION: SHH 0x10ffb850 ?Clear@?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@QAEXXZ
-// FUNCTION: SHH 0x10ffb8f0 ?Allocate@?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@QAEPAUTFXParticleInstance@@XZ
+// FUNCTION: SHH 0x10ffb400 ?Init@?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@QAEXH@Z // STUB: SHH360 0x82834fe0
+// FUNCTION: SHH 0x10ffb4a0 ?Reset@?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@QAEXXZ // STUB: SHH360 0x82834828
+// FUNCTION: SHH 0x10ffb850 ?Clear@?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@QAEXXZ // STUB: SHH360 0x82834958
+// FUNCTION: SHH 0x10ffb8f0 ?Allocate@?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@QAEPAUTFXParticleInstance@@XZ // STUB: SHH360 0x828350b8
 // FUNCTION: SHH 0x10ffba60 ?Free@?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@QAEXPAUTFXParticleInstance@@@Z
-// FUNCTION: SHH 0x10ffbc30 ?Init@?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@QAEXH@Z
-// FUNCTION: SHH 0x10ffbcd0 ?Reset@?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@QAEXXZ
-// FUNCTION: SHH 0x10ffc080 ?Clear@?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@QAEXXZ
-// FUNCTION: SHH 0x10ffc120 ?Allocate@?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@QAEPAUTFXMeshInstance@@XZ
+// FUNCTION: SHH 0x10ffbc30 ?Init@?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@QAEXH@Z // STUB: SHH360 0x82835288
+// FUNCTION: SHH 0x10ffbcd0 ?Reset@?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@QAEXXZ // STUB: SHH360 0x828349f8
+// FUNCTION: SHH 0x10ffc080 ?Clear@?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@QAEXXZ // STUB: SHH360 0x82834b28
+// FUNCTION: SHH 0x10ffc120 ?Allocate@?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@QAEPAUTFXMeshInstance@@XZ // STUB: SHH360 0x82835360
 // FUNCTION: SHH 0x10ffc290 ?Free@?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@QAEXPAUTFXMeshInstance@@@Z
-// FUNCTION: SHH 0x10ffc460 ?Init@?$TPersistentData@UTEffectsInstanceListData@@@@SA_NXZ
-// FUNCTION: SHH 0x10ffc540 ??0TEffectsInstanceListData@@QAE@XZ
-// FUNCTION: SHH 0x10ffc620 ??1?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@QAE@XZ
-// FUNCTION: SHH 0x10ffc640 ?Deinit@?$TPersistentData@UTEffectsInstanceListData@@@@SA_NXZ
-// FUNCTION: SHH 0x10ffc6d0 ??1TEffectsInstanceListData@@QAE@XZ
-// FUNCTION: SHH 0x10ffc750 ??1?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@QAE@XZ
+// FUNCTION: SHH 0x10ffc460 ?Init@?$TPersistentData@UTEffectsInstanceListData@@@@SA_NXZ // FUNCTION: SHH360 0x82835b30
+// FUNCTION: SHH 0x10ffc540 ??0TEffectsInstanceListData@@QAE@XZ // FUNCTION: SHH360 0x82835ac0
+// FUNCTION: SHH 0x10ffc620 ??1?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@QAE@XZ // FUNCTION: SHH360 0x82834fd8
+// FUNCTION: SHH 0x10ffc640 ?Deinit@?$TPersistentData@UTEffectsInstanceListData@@@@SA_NXZ // STUB: SHH360 0x82835bc8
+// FUNCTION: SHH 0x10ffc6d0 ??1TEffectsInstanceListData@@QAE@XZ // FUNCTION: SHH360 0x82835570
+// FUNCTION: SHH 0x10ffc750 ??1?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@QAE@XZ // FUNCTION: SHH360 0x82835280
 // FUNCTION: SHH 0x10ffc770 ?GetItem@?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@IAEPAUTDustinIsShit@1@G@Z
 // FUNCTION: SHH 0x10ffc7f0 ?GetIndex@?$TEffectInstanceFixedPool@UTFXParticleInstance@@@@IAEHPAUTDustinIsShit@1@@Z
 // FUNCTION: SHH 0x10ffc880 ?GetItem@?$TEffectInstanceFixedPool@UTFXMeshInstance@@@@IAEPAUTDustinIsShit@1@G@Z

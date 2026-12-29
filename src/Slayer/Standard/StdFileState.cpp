@@ -35,7 +35,7 @@ enum { MAX_STATES = 32 };
 
 
 
-TFileState::TFileState() // FUNCTION: SHH 0x100baab0
+TFileState::TFileState() // FUNCTION: SHH 0x100baab0 // FUNCTION: SHH360 0x82c13550
 {
 	Reset();
 }
@@ -44,7 +44,7 @@ TFileState::TFileState() // FUNCTION: SHH 0x100baab0
 
 
 
-void TFileState::Reset() // FUNCTION: SHH 0x100baad0
+void TFileState::Reset() // FUNCTION: SHH 0x100baad0 // FUNCTION: SHH360 0x82c13138
 {
 	m_filename[0] = 0;
 	m_AsyncOp = AsyncFileOperationUnknown;
@@ -91,7 +91,7 @@ void TFileState::Reset() // FUNCTION: SHH 0x100baad0
 
 
 
-void TFileState::Initialize(unsigned int referenceId, const char* pFilename, TAsyncFileData* pAsyncFileData) // FUNCTION: SHH 0x100bac80
+void TFileState::Initialize(unsigned int referenceId, const char* pFilename, TAsyncFileData* pAsyncFileData) // FUNCTION: SHH 0x100bac80 // FUNCTION: SHH360 0x82c131d0
 {
 
 
@@ -132,7 +132,7 @@ void TFileState::Initialize(unsigned int referenceId, const char* pFilename, TAs
 
 
 
-void TFileState::SetReadParams(unsigned int buffSize, unsigned char* pBuff1, unsigned char* pBuff2) // FUNCTION: SHH 0x100bae70
+void TFileState::SetReadParams(unsigned int buffSize, unsigned char* pBuff1, unsigned char* pBuff2) // FUNCTION: SHH 0x100bae70 // FUNCTION: SHH360 0x82c132b8
 {
 	m_nextBlockFileOffset = 0;
 	m_blockSize = buffSize;
@@ -153,7 +153,7 @@ void TFileState::SetReadParams(unsigned int buffSize, unsigned char* pBuff1, uns
 
 
 
-unsigned int TFileState::VirtualOffset() // FUNCTION: SHH 0x100baf10
+unsigned int TFileState::VirtualOffset() // FUNCTION: SHH 0x100baf10 // FUNCTION: SHH360 0x82c13300
 {
 	if (m_Access == ReadAccess)
 	{
@@ -169,7 +169,7 @@ unsigned int TFileState::VirtualOffset() // FUNCTION: SHH 0x100baf10
 
 
 
-unsigned char*& TFileState::FrontSerializeBuffer() // FUNCTION: SHH 0x100baf50
+unsigned char*& TFileState::FrontSerializeBuffer() // FUNCTION: SHH 0x100baf50 // FUNCTION: SHH360 0x82c13328
 {
 	return m_pCurrBuffer;
 }
@@ -178,7 +178,7 @@ unsigned char*& TFileState::FrontSerializeBuffer() // FUNCTION: SHH 0x100baf50
 
 
 
-unsigned char*& TFileState::BackSerializeBuffer() // FUNCTION: SHH 0x100baf70
+unsigned char*& TFileState::BackSerializeBuffer() // FUNCTION: SHH 0x100baf70 // FUNCTION: SHH360 0x82c13330
 {
 	return m_pBuffers[m_backBufferIdx];
 }
@@ -187,7 +187,7 @@ unsigned char*& TFileState::BackSerializeBuffer() // FUNCTION: SHH 0x100baf70
 
 
 
-void TFileState::SwapBuffers() // FUNCTION: SHH 0x100baf90
+void TFileState::SwapBuffers() // FUNCTION: SHH 0x100baf90 // FUNCTION: SHH360 0x82c13348
 {
 	m_pCurrBuffer = m_pBuffers[m_backBufferIdx];
 	m_backBufferIdx ^= 1;
@@ -197,7 +197,7 @@ void TFileState::SwapBuffers() // FUNCTION: SHH 0x100baf90
 
 
 
-int& TFileState::FrontSerializeBufferId() // FUNCTION: SHH 0x100bafd0
+int& TFileState::FrontSerializeBufferId() // FUNCTION: SHH 0x100bafd0 // FUNCTION: SHH360 0x82c13368
 {
 	return m_bufferId[!m_backBufferIdx];
 }
@@ -206,7 +206,7 @@ int& TFileState::FrontSerializeBufferId() // FUNCTION: SHH 0x100bafd0
 
 
 
-int& TFileState::BackSerializeBufferId() // FUNCTION: SHH 0x100bb000
+int& TFileState::BackSerializeBufferId() // FUNCTION: SHH 0x100bb000 // FUNCTION: SHH360 0x82c13388
 {
 	return m_bufferId[m_backBufferIdx];
 }
@@ -216,7 +216,7 @@ int& TFileState::BackSerializeBufferId() // FUNCTION: SHH 0x100bb000
 
 
 
-TFileStateTable::TFileStateTable() // FUNCTION: SHH 0x100bb020
+TFileStateTable::TFileStateTable() // FUNCTION: SHH 0x100bb020 // FUNCTION: SHH360 0x82c135e8
 {
 
 	TFileState* pState = m_entries;
@@ -230,7 +230,7 @@ TFileStateTable::TFileStateTable() // FUNCTION: SHH 0x100bb020
 
 
 
-TFileState& TFileStateTable::operator[](unsigned int idx) // FUNCTION: SHH 0x100bb0a0
+TFileState& TFileStateTable::operator[](unsigned int idx) // FUNCTION: SHH 0x100bb0a0 // FUNCTION: SHH360 0x82c133a0
 {
 	ASSERTMSG(idx<MAX_STATES, "Invalid index passed to TFileStateTable::operator[]!");
 	return m_entries[idx];
@@ -240,7 +240,7 @@ TFileState& TFileStateTable::operator[](unsigned int idx) // FUNCTION: SHH 0x100
 
 
 
-void TFileStateTable::Insert(unsigned int referenceId, const char* pFilename, TAsyncFileData* pAsyncFileData) // FUNCTION: SHH 0x100bb150
+void TFileStateTable::Insert(unsigned int referenceId, const char* pFilename, TAsyncFileData* pAsyncFileData) // FUNCTION: SHH 0x100bb150 // FUNCTION: SHH360 0x82c136b8
 {
 	ASSERTMSG(FindEntry(referenceId)==-1, "Entry passed to TFileStateTable::Insert() already exists in state table!");
 
@@ -255,7 +255,7 @@ void TFileStateTable::Insert(unsigned int referenceId, const char* pFilename, TA
 
 
 
-void TFileStateTable::Remove(unsigned int referenceId) // FUNCTION: SHH 0x100bb2d0
+void TFileStateTable::Remove(unsigned int referenceId) // FUNCTION: SHH 0x100bb2d0 // FUNCTION: SHH360 0x82c13800
 {
 	int idx = FindEntry(referenceId);
 	ASSERTMSG(idx!=-1, TString("Cound not find file state with referenceId %d!", referenceId));
@@ -267,7 +267,7 @@ void TFileStateTable::Remove(unsigned int referenceId) // FUNCTION: SHH 0x100bb2
 
 
 
-void TFileStateTable::CleanDanglingStates() // FUNCTION: SHH 0x100bb3d0
+void TFileStateTable::CleanDanglingStates() // FUNCTION: SHH 0x100bb3d0 // FUNCTION: SHH360 0x82c13418
 {
 	TFileState* pState = m_entries;
 	for (int i = 0; i < MAX_STATES; i++, pState++)
@@ -283,7 +283,7 @@ void TFileStateTable::CleanDanglingStates() // FUNCTION: SHH 0x100bb3d0
 
 
 
-bool TFileStateTable::IsBusy(unsigned int referenceId) // FUNCTION: SHH 0x100bb420
+bool TFileStateTable::IsBusy(unsigned int referenceId) // FUNCTION: SHH 0x100bb420 // FUNCTION: SHH360 0x82c139a0
 {
 	int idx = FindEntry(referenceId);
 	return idx != -1 && !m_entries[idx].m_ready;
@@ -293,7 +293,7 @@ bool TFileStateTable::IsBusy(unsigned int referenceId) // FUNCTION: SHH 0x100bb4
 
 
 
-int TFileStateTable::FindEntry(unsigned int referenceId) // FUNCTION: SHH 0x100bb470
+int TFileStateTable::FindEntry(unsigned int referenceId) // FUNCTION: SHH 0x100bb470 // FUNCTION: SHH360 0x82c134d8
 {
 	TFileState* pState = m_entries;
 	for (int i = 0; i < MAX_STATES; i++, pState++)

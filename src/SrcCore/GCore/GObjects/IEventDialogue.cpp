@@ -17,11 +17,11 @@ enum
 
 
 
-INSTANCE_IMPLEMENT(IEventDialogue, IEntity) // FUNCTION: SHH 0x104ba150 // FUNCTION: SHH 0x104ba160 // FUNCTION: SHH 0x104ba170 // FUNCTION: SHH 0x104ba180 // FUNCTION: SHH 0x104ba190
+INSTANCE_IMPLEMENT(IEventDialogue, IEntity) // FUNCTION: SHH 0x104ba150 // FUNCTION: SHH 0x104ba160 // FUNCTION: SHH 0x104ba170 // FUNCTION: SHH 0x104ba180 // FUNCTION: SHH 0x104ba190 // FUNCTION: SHH360 0x824f46c8 // FUNCTION: SHH360 0x824f46d8 // FUNCTION: SHH360 0x824f46e8 // FUNCTION: SHH360 0x824f46f0 // STUB: SHH360 0x824f4700
 
 
 
-IEventDialogue::IEventDialogue() // FUNCTION: SHH 0x104ba1d0
+IEventDialogue::IEventDialogue() // FUNCTION: SHH 0x104ba1d0 // FUNCTION: SHH360 0x824f4970
 {
 	m_pObject = static_cast<IObject*>(0);
 	m_bFreezeCinematic = false;
@@ -33,12 +33,12 @@ IEventDialogue::IEventDialogue() // FUNCTION: SHH 0x104ba1d0
 }
 
 
-IEventDialogue::~IEventDialogue() // FUNCTION: SHH 0x104ba310
+IEventDialogue::~IEventDialogue() // FUNCTION: SHH 0x104ba310 // FUNCTION: SHH360 0x824f4b30
 {
 }
 
 
-void IEventDialogue::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104ba3c0
+void IEventDialogue::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104ba3c0 // FUNCTION: SHH360 0x824f4b98
 {
 	if (m_playingThread && !TGO::Interface_DialogueEngine()->IsThreadPlaying(m_playingThread))
 	{
@@ -54,7 +54,7 @@ void IEventDialogue::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104ba3c
 }
 
 
-void IEventDialogue::Trigger() // FUNCTION: SHH 0x104ba4a0
+void IEventDialogue::Trigger() // FUNCTION: SHH 0x104ba4a0 // FUNCTION: SHH360 0x824f4c60
 {
 	if (!EnablerEnabled())
 		return;
@@ -102,7 +102,7 @@ void IEventDialogue::Trigger() // FUNCTION: SHH 0x104ba4a0
 }
 
 
-void IEventDialogue::UnTrigger() // FUNCTION: SHH 0x104ba790
+void IEventDialogue::UnTrigger() // FUNCTION: SHH 0x104ba790 // FUNCTION: SHH360 0x824f4730
 {
 	if (m_playingThread)
 
@@ -112,7 +112,7 @@ void IEventDialogue::UnTrigger() // FUNCTION: SHH 0x104ba790
 
 
 
-void IEventDialogue::Prop_Serialize() // FUNCTION: SHH 0x104ba7d0
+void IEventDialogue::Prop_Serialize() // FUNCTION: SHH 0x104ba7d0 // FUNCTION: SHH360 0x824f5008
 {
 	Parent::Prop_Serialize();
 
@@ -142,5 +142,5 @@ void IEventDialogue::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FU
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x104bb0d0 ??_GIEventDialogue@@UAEPAXI@Z
-// FUNCTION: SHH 0x104bb460 ??_G?$TScriptDefTemplate@UIEventDialogue@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x104bb0d0 ??_GIEventDialogue@@UAEPAXI@Z // FUNCTION: SHH360 0x824f4f80
+// FUNCTION: SHH 0x104bb460 ??_G?$TScriptDefTemplate@UIEventDialogue@@@@UAEPAXI@Z // STUB: SHH360 0x824f48b0

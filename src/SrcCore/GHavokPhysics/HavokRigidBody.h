@@ -18,7 +18,7 @@ namespace physics
 struct TConstraint;
 
 struct TRigidBody : public physics::TCollisionRep /* +0x0 */ {
-	RTTI_DECLARE_NO_ID(TRigidBody, physics::TCollisionRep) // FUNCTION: SHH 0x10f9db70 // FUNCTION: SHH 0x10f9dba0 // FUNCTION: SHH 0x10f9dc20 // FUNCTION: SHH 0x10f9dc50
+	RTTI_DECLARE_NO_ID(TRigidBody, physics::TCollisionRep) // FUNCTION: SHH 0x10f9db70 // FUNCTION: SHH 0x10f9dba0 // FUNCTION: SHH 0x10f9dc20 // FUNCTION: SHH 0x10f9dc50 // FUNCTION: SHH360 0x829c7470 // FUNCTION: SHH360 0x829c74a8 // FUNCTION: SHH360 0x829c7538 // FUNCTION: SHH360 0x829c7450
 	TRigidBody(IObject* owner, const physics::TRigidBodyProps& props, hkpRigidBody* rb); // havokrigidbody.cpp:208
 	TRigidBody(IObject* owner, const physics::TRigidBodyProps& props, const hkpShape* shape); // havokrigidbody.cpp:270
 	virtual ~TRigidBody(); // override, havokrigidbody.cpp:300
@@ -61,8 +61,8 @@ struct TRigidBody : public physics::TCollisionRep /* +0x0 */ {
 	void AddConstraint(physics::TConstraint* constraint) { m_constraints.Add(constraint); } // havokrigidbody.h:67
 	const TArray<physics::TConstraint *>& GetConstraints() { return m_constraints; }
 	const physics::TRigidBodyProps& GetProps() const { return m_props; } // havokrigidbody.h:70
-	virtual unsigned int GetPhysClass() const { return m_props.m_myClass; } // FUNCTION: SHH 0x10f9dc70
-	virtual void* GetUserData() const { return m_props.m_userData; } // FUNCTION: SHH 0x10f9dc90
+	virtual unsigned int GetPhysClass() const { return m_props.m_myClass; } // FUNCTION: SHH 0x10f9dc70 // FUNCTION: SHH360 0x829c7460
+	virtual void* GetUserData() const { return m_props.m_userData; } // FUNCTION: SHH 0x10f9dc90 // FUNCTION: SHH360 0x829c7468
 	hkpRigidBody* GetRigidBody() { return m_rigidBody; } // havokrigidbody.h:74
 	const hkpRigidBody* GetRigidBody() const { return m_rigidBody; } // havokrigidbody.h:75
 	unsigned int GetActualPhysClass() const; // havokrigidbody.cpp:756

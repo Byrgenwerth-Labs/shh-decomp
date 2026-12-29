@@ -7,7 +7,7 @@
 struct TXMLPropertyFormatter;
 struct TMovementControllerEntry : public TXMLCustomFieldContainer
 {
-	TMovementControllerEntry() : m_eController(MOVEMENTCONTROLLER_INVALID), m_eBehavior(CONTROLLERBEHAVIOR_INVALID), m_nBypassWeight(0) {} // FUNCTION: SHH 0x1069ec60
+	TMovementControllerEntry() : m_eController(MOVEMENTCONTROLLER_INVALID), m_eBehavior(CONTROLLERBEHAVIOR_INVALID), m_nBypassWeight(0) {} // FUNCTION: SHH 0x1069ec60 // FUNCTION: SHH360 0x82641810
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	EAIMovementController m_eController;
 	EAIMovementControllerBehavior m_eBehavior;

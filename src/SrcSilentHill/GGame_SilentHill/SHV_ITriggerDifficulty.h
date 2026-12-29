@@ -8,7 +8,7 @@ struct TScriptDef;
 struct IInstance;
 struct ITriggerDifficulty : public ITrigger
 {
-	INSTANCE_DECLARE(ITriggerDifficulty, ITrigger, true) // FUNCTION: SHH 0x10e38c60 // FUNCTION: SHH 0x10e38c90 // FUNCTION: SHH 0x10e38d30 // FUNCTION: SHH 0x10e38d60 // FUNCTION: SHH 0x10e38d80
+	INSTANCE_DECLARE(ITriggerDifficulty, ITrigger, true) // FUNCTION: SHH 0x10e38c60 // FUNCTION: SHH 0x10e38c90 // FUNCTION: SHH 0x10e38d30 // FUNCTION: SHH 0x10e38d60 // FUNCTION: SHH 0x10e38d80 // STUB: SHH360 0x82afad10 // STUB: SHH360 0x82afad48 // STUB: SHH360 0x82afadd8 // STUB: SHH360 0x82afa6e0 // STUB: SHH360 0x82afa6f0
 	ITriggerDifficulty() : m_difficulty(0) {}
 	virtual void Prop_Serialize(); // override, shv_itriggerdifficulty.cpp:12
 	virtual bool ShouldObjectRespondToTrigger(); // override, shv_itriggerdifficulty.cpp:21

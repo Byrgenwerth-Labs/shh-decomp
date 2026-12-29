@@ -24,7 +24,7 @@ struct TSectorPortalEntry {
 
 struct IPortalTrigger : public IEntity
 {
-	INSTANCE_DECLARE(IPortalTrigger, IEntity, true) // FUNCTION: SHH 0x102b4910 // FUNCTION: SHH 0x102b4940 // FUNCTION: SHH 0x102b49d0 // FUNCTION: SHH 0x102b4a00 // FUNCTION: SHH 0x102b4a20
+	INSTANCE_DECLARE(IPortalTrigger, IEntity, true) // FUNCTION: SHH 0x102b4910 // FUNCTION: SHH 0x102b4940 // FUNCTION: SHH 0x102b49d0 // FUNCTION: SHH 0x102b4a00 // FUNCTION: SHH 0x102b4a20 // FUNCTION: SHH360 0x82393d30 // FUNCTION: SHH360 0x82393d68 // FUNCTION: SHH360 0x82393df8 // FUNCTION: SHH360 0x82393d18 // FUNCTION: SHH360 0x82393d28
 protected:
 	TArray<TSectorPortalEntry> m_dSectorPortalList; /* +0x210 */
 	static void StreamingCallbackLoad(TResource_Base* pMasterResource, void* pThisInstance, void* pData);

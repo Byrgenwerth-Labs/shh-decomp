@@ -89,7 +89,7 @@ const char* g_CollisionFilterMapName[PHYSICS_CLASS_MAX + 1] =
 
 
 
-int GetCollisionFilterIndex(const char* pName) // FUNCTION: SHH 0x10eeadb0
+int GetCollisionFilterIndex(const char* pName) // FUNCTION: SHH 0x10eeadb0 // FUNCTION: SHH360 0x829f90c0
 {
 	for (int i = 0; g_CollisionFilterMapName[i]; i++)
 	{
@@ -107,7 +107,7 @@ int GetCollisionFilterIndex(const char* pName) // FUNCTION: SHH 0x10eeadb0
 
 
 
-const char* GetCollisionFilterMapName(int i) // FUNCTION: SHH 0x10eeae00
+const char* GetCollisionFilterMapName(int i) // FUNCTION: SHH 0x10eeae00 // FUNCTION: SHH360 0x829f9130
 {
 	ASSERT(( i >= 0 ) && ( i < PHYSICS_CLASS_MAX ));
 	return g_CollisionFilterMapName[i];
@@ -122,7 +122,7 @@ const char* GetCollisionFilterMapName(int i) // FUNCTION: SHH 0x10eeae00
 
 
 
-void GetCollisionFilterMapCollisionNames(int i, TString* pString) // FUNCTION: SHH 0x10eeae50
+void GetCollisionFilterMapCollisionNames(int i, TString* pString) // FUNCTION: SHH 0x10eeae50 // FUNCTION: SHH360 0x829f9190
 {
 	ASSERT(pString);
 	ASSERT(( i >= 0 ) && ( i < PHYSICS_CLASS_MAX ));

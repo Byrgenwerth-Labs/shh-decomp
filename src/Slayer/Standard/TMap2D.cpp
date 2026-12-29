@@ -7,7 +7,7 @@
 
 
 
-TMap2DBit::TMap2DBit() // FUNCTION: SHH 0x10c9b780
+TMap2DBit::TMap2DBit() // FUNCTION: SHH 0x10c9b780 // FUNCTION: SHH360 0x82c0adb8
 {
 	m_nWidth = 0;
 	m_nHeight = 0;
@@ -15,7 +15,7 @@ TMap2DBit::TMap2DBit() // FUNCTION: SHH 0x10c9b780
 	m_pData = 0;
 }
 
-TMap2DBit::TMap2DBit(int nWidth, int nHeight) // FUNCTION: SHH 0x10c9ba80
+TMap2DBit::TMap2DBit(int nWidth, int nHeight) // FUNCTION: SHH 0x10c9ba80 // FUNCTION: SHH360 0x82c0b0f8
 {
 	m_nCells = 0;
 	m_pData = 0;
@@ -23,7 +23,7 @@ TMap2DBit::TMap2DBit(int nWidth, int nHeight) // FUNCTION: SHH 0x10c9ba80
 	Init(nWidth, nHeight, false);
 }
 
-TMap2DBit::~TMap2DBit() // FUNCTION: SHH 0x10c9b7a0
+TMap2DBit::~TMap2DBit() // FUNCTION: SHH 0x10c9b7a0 // FUNCTION: SHH360 0x82c0add0
 {
 	if (m_pData)
 	{
@@ -31,7 +31,7 @@ TMap2DBit::~TMap2DBit() // FUNCTION: SHH 0x10c9b7a0
 	}
 }
 
-void TMap2DBit::Set(int nX, int nY, bool bSet) // FUNCTION: SHH 0x10c9b7c0
+void TMap2DBit::Set(int nX, int nY, bool bSet) // FUNCTION: SHH 0x10c9b7c0 // FUNCTION: SHH360 0x82c0ade8
 {
 	int nIndex = Index(nX, nY);
 	int nByte = nIndex / 8;
@@ -46,7 +46,7 @@ void TMap2DBit::Set(int nX, int nY, bool bSet) // FUNCTION: SHH 0x10c9b7c0
 		m_pData[nByte] &= ~nMask;
 	}
 }
-bool TMap2DBit::Get(int nX, int nY) // FUNCTION: SHH 0x10c9b860
+bool TMap2DBit::Get(int nX, int nY) // FUNCTION: SHH 0x10c9b860 // FUNCTION: SHH360 0x82c0aea8
 {
 	int nIndex = Index(nX, nY);
 	int nByte = nIndex / 8;
@@ -55,7 +55,7 @@ bool TMap2DBit::Get(int nX, int nY) // FUNCTION: SHH 0x10c9b860
 	bool bSet = (nMask & nValue) ? true : false;
 	return bSet;
 }
-bool TMap2DBit::Init(int nWidth, int nHeight, bool bClear) // FUNCTION: SHH 0x10c9b8f0
+bool TMap2DBit::Init(int nWidth, int nHeight, bool bClear) // FUNCTION: SHH 0x10c9b8f0 // STUB: SHH360 0x82c0af50
 {
 
 	ASSERT(nWidth >= 0);
@@ -94,7 +94,7 @@ inline void TMap2DBit::Free()
 	}
 }
 
-void TMap2DBit::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10c9ba10
+void TMap2DBit::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10c9ba10 // FUNCTION: SHH360 0x82c0b050
 {
 	aArchive << m_nWidth;
 	aArchive << m_nHeight;

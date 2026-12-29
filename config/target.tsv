@@ -1,21 +1,17 @@
-# The contract: the retail binary the gate rebuilds, and how the game's units were compiled.
+# The contract: the Xbox 360 prototype binary (2008-06-19, Slayer_r.exe, XDK 6534 cl 14.00.6502).
 # key	value
-module	SHH
-binary	g_SilentHill.sgl
-binary_sha256	00e115c4abd2f9b488bf12bb0bfff8ba8c324e12551056c62241c55b3889b4d0
-map	g_SilentHill.map
-map_sha256	e8605a2c7449843995ce7ed90e31ed9aa103ea8abfabde5899e5a84420461d9f
-image_base	0x10000000
-# VS2005 SP1 (14.00.50727.762, from the DLL's Microsoft.VC80.CRT manifest). The game code was built without
-# optimisation (c:\slayer\PC\_Release); /GF from the ??_C@ string pool; /MD from the MSVCR80 imports.
-# /GR- from the vtables: 5,803 of the 5,810 game vtables have no RTTI locator (only NetStream, NetSocket_PC_Xbox and
-# GameNetDebugClient were built /GR). /EHsc and /GS are provisional until the flag sweep on the first units.
-cflags	/nologo /c /Od /Ob1 /Oy /Oi /MD /GF /EHsc /GR- /GS- /arch:SSE2 /W0 /D WIN32 /D _WINDOWS /D NDEBUG
-# The original build root, from the assert strings (__FILE__ = "c:\slayer\PC\Slayer\Standard\StdFileName.cpp").
-# The compile driver builds src\ through a junction at this path (AGENTS.md, "Original build paths").
-orig_root	c:\slayer\PC
-# Original include directories (they reach __FILE__ in headers), spelled as the original project typed them.
-include_dirs	c:\slayer\pc\srccore\gcore\gobjects;c:\slayer\pc\slayer\standard
-# The Xbox 360 evidence build (June 2008 prototype): its PDB supplies names, types and source lines, never bytes.
+module	SHH360
+arch	ppc
+flags_directive	// flags-x360:
+binary	Slayer_r.exe
+binary_sha256	2c964a5eed93446b61317e50d588c0af83ce971c635e65a655fc7c344909801e
+map	Slayer_r.map
+map_sha256	b1db8d5ab8d0db8dfc883f9ace4b8fe4536d5edd693d8694acac5031ab25bbf7
+image_base	0x82000000
+# XDK 6534 flags (verified on NM_Face, StdFileName, IMapTrigger, StdMathMatrix: 128/140 exact with /O2 /Ob2 /EHs-c- /GS /fp:fast).
+cflags	/nologo /c /O2 /Ob2 /Oi /Gy /MT /GF /EHs-c- /GR- /GS /fp:fast /W0 /D _XBOX /D XBOX /D NDEBUG
+# Original build root from __FILE__ strings ("c:\slayer\main\Slayer\Standard\StdFileName.cpp").
+orig_root	c:\slayer\main
+include_dirs	c:\slayer\main\srccore\gcore\gobjects;c:\slayer\main\slayer\standard
 x360_pdb_sha256	8ab26b767c60be33140adebad9f41806677832fec14c7aa69e26b92b6ab4812a
 x360_map_sha256	b1db8d5ab8d0db8dfc883f9ace4b8fe4536d5edd693d8694acac5031ab25bbf7

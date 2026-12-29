@@ -26,17 +26,17 @@
 
 
 
-TAIActionCoverOut::TAIActionCoverOut() // FUNCTION: SHH 0x1067a780
+TAIActionCoverOut::TAIActionCoverOut() // FUNCTION: SHH 0x1067a780 // FUNCTION: SHH360 0x8262a980
 {
 
 }
 
-TAIActionCoverOut::~TAIActionCoverOut() // FUNCTION: SHH 0x1067a7a0
+TAIActionCoverOut::~TAIActionCoverOut() // FUNCTION: SHH 0x1067a7a0 // FUNCTION: SHH360 0x8262a9c0
 {
 
 }
 
-void TAIActionCoverOut::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x1067a7c0
+void TAIActionCoverOut::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x1067a7c0 // FUNCTION: SHH360 0x8262a9d0
 {
 	Parent::InitAction(pActionRecord);
 
@@ -50,7 +50,7 @@ void TAIActionCoverOut::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTIO
 }
 
 
-bool TAIActionCoverOut::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067a800
+bool TAIActionCoverOut::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067a800 // FUNCTION: SHH360 0x8262aa30
 {
 
 
@@ -112,7 +112,7 @@ bool TAIActionCoverOut::ValidateContextPreconditions(TAI* pAI, TAIWorldState& wo
 	return true;
 }
 
-bool TAIActionCoverOut::ValidateWSPreconditions(TAI* pAI, TAIWorldState& worldStateCur, TAIWorldState& worldStateGoal, EAIWorldStatePropKey* pFailedWSK) // FUNCTION: SHH 0x1067a870
+bool TAIActionCoverOut::ValidateWSPreconditions(TAI* pAI, TAIWorldState& worldStateCur, TAIWorldState& worldStateGoal, EAIWorldStatePropKey* pFailedWSK) // FUNCTION: SHH 0x1067a870 // FUNCTION: SHH360 0x8262aaa8
 {
 	if (!Parent::ValidateWSPreconditions(pAI, worldStateCur, worldStateGoal, pFailedWSK))
 		return false;
@@ -126,7 +126,7 @@ bool TAIActionCoverOut::ValidateWSPreconditions(TAI* pAI, TAIWorldState& worldSt
 
 }
 
-void TAIActionCoverOut::ActivateAction(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x1067a8b0
+void TAIActionCoverOut::ActivateAction(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x1067a8b0 // FUNCTION: SHH360 0x8262aad8
 {
 	Parent::ActivateAction(pAI, worldStateGoal);
 	pAI->SetState(STATE_Sequence);
@@ -147,13 +147,13 @@ void TAIActionCoverOut::ActivateAction(TAI* pAI, TAIWorldState& worldStateGoal) 
 
 }
 
-void TAIActionCoverOut::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x1067a8e0
+void TAIActionCoverOut::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x1067a8e0 // FUNCTION: SHH360 0x8262ab10
 {
 	Parent::DeactivateAction(pAI);
 }
 
 
-bool TAIActionCoverOut::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067a900
+bool TAIActionCoverOut::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067a900 // FUNCTION: SHH360 0x8262ab18
 {
 	TAIStateBase* pState = pAI->GetActiveState(STATE_Sequence);
 	if (pState && pState->GetStatus() == STATESTATUS_Complete)
@@ -166,7 +166,7 @@ bool TAIActionCoverOut::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067a900
 
 }
 
-bool TAIActionCoverOut::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067a940
+bool TAIActionCoverOut::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067a940 // FUNCTION: SHH360 0x8262ab60
 {
 	if (!Parent::ValidateAction(pAI))
 		return false;
@@ -176,7 +176,7 @@ bool TAIActionCoverOut::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067a940
 
 }
 
-void TAIActionCoverOut::ApplyContextEffect(TAI* pAI, TAIWorldState* pWorldStateCur, TAIWorldState* pWorldStateGoal) // FUNCTION: SHH 0x1067a970
+void TAIActionCoverOut::ApplyContextEffect(TAI* pAI, TAIWorldState* pWorldStateCur, TAIWorldState* pWorldStateGoal) // FUNCTION: SHH 0x1067a970 // FUNCTION: SHH360 0x8262ab90
 {
 	ApplyWSEffect(pAI, pWorldStateCur, pWorldStateGoal);
 
@@ -184,4 +184,4 @@ void TAIActionCoverOut::ApplyContextEffect(TAI* pAI, TAIWorldState* pWorldStateC
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1067aa20 ??_ETAIActionCoverOut@@UAEPAXI@Z
+// FUNCTION: SHH 0x1067aa20 ??_ETAIActionCoverOut@@UAEPAXI@Z // FUNCTION: SHH360 0x8262aba0

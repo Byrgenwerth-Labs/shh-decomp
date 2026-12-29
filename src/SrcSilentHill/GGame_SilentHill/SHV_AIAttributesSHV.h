@@ -21,19 +21,19 @@ struct TAIAttributesSHV : public TAIAttributes
 		float m_fUnawareHearingRadius;
 	}; // sizeof 0x10
 	TAIAttributesSHV(); // shv_aiattributesshv.cpp:27
-	virtual EAIStance Get_CharacterStance(EAICharClass eCharClass) { if (eCharClass <= CHARCLASS_INVALID) return STANCE_INVALID; return static_cast<EAIStance>(m_dCharStanceOverrides[eCharClass]); } // FUNCTION: SHH 0x10e06330
-	virtual void Set_CharacterStance(EAICharClass eCharClass, EAIStance eStance) { if (eCharClass <= CHARCLASS_INVALID) return; m_dCharStanceOverrides[eCharClass] = eStance; } // FUNCTION: SHH 0x10e06360
-	virtual bool ActionInSet(EAIActionType eAction) { return !m_dActionOverrides[eAction].bDisabled; } // FUNCTION: SHH 0x10e06390
-	virtual void AddAction(EAIActionType eAction) { m_dActionOverrides[eAction].bDisabled = false; } // FUNCTION: SHH 0x10e063c0
-	virtual void RemoveAction(EAIActionType eAction) { m_dActionOverrides[eAction].bDisabled = false; } // FUNCTION: SHH 0x10e063e0 // BUG: The original clears the disabled flag.
-	virtual bool GoalInSet(EAIGoalType eGoal) { return !m_dGoalOverrides[eGoal].bDisabled; } // FUNCTION: SHH 0x10e06400
-	virtual void AddGoal(EAIGoalType eGoal) { m_dGoalOverrides[eGoal].bDisabled = false; } // FUNCTION: SHH 0x10e06430
-	virtual void RemoveGoal(EAIGoalType eGoal) { m_dGoalOverrides[eGoal].bDisabled = true; } // FUNCTION: SHH 0x10e06460
-	virtual float Get_GoalRelevance(EAIGoalType eGoal) { return m_dGoalOverrides[eGoal].fRelevanceOverride; } // FUNCTION: SHH 0x10e06490
+	virtual EAIStance Get_CharacterStance(EAICharClass eCharClass) { if (eCharClass <= CHARCLASS_INVALID) return STANCE_INVALID; return static_cast<EAIStance>(m_dCharStanceOverrides[eCharClass]); } // FUNCTION: SHH 0x10e06330 // FUNCTION: SHH360 0x82b12270
+	virtual void Set_CharacterStance(EAICharClass eCharClass, EAIStance eStance) { if (eCharClass <= CHARCLASS_INVALID) return; m_dCharStanceOverrides[eCharClass] = eStance; } // FUNCTION: SHH 0x10e06360 // FUNCTION: SHH360 0x82b12290
+	virtual bool ActionInSet(EAIActionType eAction) { return !m_dActionOverrides[eAction].bDisabled; } // FUNCTION: SHH 0x10e06390 // FUNCTION: SHH360 0x82b122a8
+	virtual void AddAction(EAIActionType eAction) { m_dActionOverrides[eAction].bDisabled = false; } // FUNCTION: SHH 0x10e063c0 // FUNCTION: SHH360 0x82b122c0
+	virtual void RemoveAction(EAIActionType eAction) { m_dActionOverrides[eAction].bDisabled = false; } // FUNCTION: SHH 0x10e063e0 // BUG: The original clears the disabled flag. // FUNCTION: SHH360 0x82b122d0
+	virtual bool GoalInSet(EAIGoalType eGoal) { return !m_dGoalOverrides[eGoal].bDisabled; } // FUNCTION: SHH 0x10e06400 // FUNCTION: SHH360 0x82b122e0
+	virtual void AddGoal(EAIGoalType eGoal) { m_dGoalOverrides[eGoal].bDisabled = false; } // FUNCTION: SHH 0x10e06430 // FUNCTION: SHH360 0x82b122f8
+	virtual void RemoveGoal(EAIGoalType eGoal) { m_dGoalOverrides[eGoal].bDisabled = true; } // FUNCTION: SHH 0x10e06460 // FUNCTION: SHH360 0x82b12310
+	virtual float Get_GoalRelevance(EAIGoalType eGoal) { return m_dGoalOverrides[eGoal].fRelevanceOverride; } // FUNCTION: SHH 0x10e06490 // FUNCTION: SHH360 0x82b12328
 	virtual bool HasNoActivities(); // shv_aiattributesshv.cpp:42
-	virtual bool ActivityInSet(EAIActivityType eAct) { return !m_dActivityOverrides[eAct].bDisabled; } // FUNCTION: SHH 0x10e064c0
-	virtual void AddActivity(EAIActivityType eAct) { m_dActivityOverrides[eAct].bDisabled = false; } // FUNCTION: SHH 0x10e064f0
-	virtual void RemoveActivity(EAIActivityType eAct) { m_dActivityOverrides[eAct].bDisabled = false; } // FUNCTION: SHH 0x10e06520 // BUG: The original clears the disabled flag.
+	virtual bool ActivityInSet(EAIActivityType eAct) { return !m_dActivityOverrides[eAct].bDisabled; } // FUNCTION: SHH 0x10e064c0 // FUNCTION: SHH360 0x82b12338
+	virtual void AddActivity(EAIActivityType eAct) { m_dActivityOverrides[eAct].bDisabled = false; } // FUNCTION: SHH 0x10e064f0 // FUNCTION: SHH360 0x82b12358
+	virtual void RemoveActivity(EAIActivityType eAct) { m_dActivityOverrides[eAct].bDisabled = false; } // FUNCTION: SHH 0x10e06520 // BUG: The original clears the disabled flag. // FUNCTION: SHH360 0x82b12378
 	bool Get_FlyingCharacter() { return m_DataSHV.m_bFlyingCharacter; } // shv_aiattributesshv.h:95
 	void Set_FylingCharacter(bool);
 	float Get_MinSafeRangedDistance() { return m_DataSHV.m_fMinSafeRangedDist; } // shv_aiattributesshv.h:98

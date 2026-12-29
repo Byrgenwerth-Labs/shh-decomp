@@ -30,7 +30,7 @@ TRndStateValue TRndDriver::m_states[RND_STATE_NUMTYPES];
 bool TRndDriver::m_bRenderingScene;
 TRndMode TRndDriver::m_currentRenderMode;
 
-bool TRndDriver::Init() // FUNCTION: SHH 0x1114e3f0
+bool TRndDriver::Init() // FUNCTION: SHH 0x1114e3f0 // STUB: SHH360 0x8296d998
 {
 	InitPlatform();
 	for (unsigned int i = 0; i < RND_STATE_NUMTYPES; ++i)
@@ -52,7 +52,7 @@ bool TRndDriver::Init() // FUNCTION: SHH 0x1114e3f0
 }
 
 
-void TRndDriver::Reset() // FUNCTION: SHH 0x1114e470
+void TRndDriver::Reset() // FUNCTION: SHH 0x1114e470 // STUB: SHH360 0x8296da38
 {
 	ResetPlatform();
 	for (unsigned int i = 0; i < RND_STATE_NUMTYPES; ++i)
@@ -66,7 +66,7 @@ void TRndDriver::Reset() // FUNCTION: SHH 0x1114e470
 }
 
 
-void TRndDriver::ShutDown() // FUNCTION: SHH 0x1114e4e0
+void TRndDriver::ShutDown() // FUNCTION: SHH 0x1114e4e0 // STUB: SHH360 0x8296c9c0
 {
 }
 
@@ -77,7 +77,7 @@ void TRndDriver::ShutDown() // FUNCTION: SHH 0x1114e4e0
 
 
 
-void TRndDriver::RenderStates_SetToDefault() // FUNCTION: SHH 0x1114e4f0
+void TRndDriver::RenderStates_SetToDefault() // FUNCTION: SHH 0x1114e4f0 // STUB: SHH360 0x8296c9c8
 {
 	DepthFunc_Set(D3DCMP_LESSEQUAL);
 	DepthTest_Set(true, true);
@@ -115,7 +115,7 @@ void TRndDriver::RenderStates_SetToDefault() // FUNCTION: SHH 0x1114e4f0
 }
 
 
-void TRndDriver::RenderStates_PushAll() // FUNCTION: SHH 0x1114e7e0
+void TRndDriver::RenderStates_PushAll() // FUNCTION: SHH 0x1114e7e0 // STUB: SHH360 0x8296d170
 {
 	InternalPush(RND_STID_ZFUNC);
 	DepthTest_Push();
@@ -144,7 +144,7 @@ void TRndDriver::RenderStates_PushAll() // FUNCTION: SHH 0x1114e7e0
 }
 
 
-void TRndDriver::RenderStates_PopAll() // FUNCTION: SHH 0x1114e8d0 // MATCH-PENDING: R17, no source evidence for the unbraced write-mask tests in ColorWrite_Pop and DepthTest_Pop.
+void TRndDriver::RenderStates_PopAll() // FUNCTION: SHH 0x1114e8d0 // MATCH-PENDING: R17, no source evidence for the unbraced write-mask tests in ColorWrite_Pop and DepthTest_Pop. // STUB: SHH360 0x8296d2c0
 {
 	DepthFunc_Pop();
 	DepthTest_Pop();
@@ -167,7 +167,7 @@ void TRndDriver::RenderStates_PopAll() // FUNCTION: SHH 0x1114e8d0 // MATCH-PEND
 }
 
 
-TRndGammaRamp::TRndGammaRamp(float gamma) // FUNCTION: SHH 0x1114e930
+TRndGammaRamp::TRndGammaRamp(float gamma) // FUNCTION: SHH 0x1114e930 // STUB: SHH360 0x8296d848
 {
 	const float step = 1.0f / 128.0f;
 	for (int i = 0; i < 128; ++i)

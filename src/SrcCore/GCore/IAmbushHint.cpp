@@ -22,8 +22,8 @@
 
 
 
-INSTANCE_IMPLEMENT(IAmbushHint, ICoverHint) // FUNCTION: SHH 0x106bba10 // FUNCTION: SHH 0x106bba20 // FUNCTION: SHH 0x106bba30 // FUNCTION: SHH 0x106bba40 // FUNCTION: SHH 0x106bba50
-INSTANCE_IMPLEMENT(IAmbushBound, IInfoBound) // FUNCTION: SHH 0x106bba90 // FUNCTION: SHH 0x106bbaa0 // FUNCTION: SHH 0x106bbab0 // FUNCTION: SHH 0x106bbac0 // FUNCTION: SHH 0x106bbad0
+INSTANCE_IMPLEMENT(IAmbushHint, ICoverHint) // FUNCTION: SHH 0x106bba10 // FUNCTION: SHH 0x106bba20 // FUNCTION: SHH 0x106bba30 // FUNCTION: SHH 0x106bba40 // FUNCTION: SHH 0x106bba50 // FUNCTION: SHH360 0x82653e30 // FUNCTION: SHH360 0x82653e40 // FUNCTION: SHH360 0x82653e50 // FUNCTION: SHH360 0x82653e58 // STUB: SHH360 0x82653e68
+INSTANCE_IMPLEMENT(IAmbushBound, IInfoBound) // FUNCTION: SHH 0x106bba90 // FUNCTION: SHH 0x106bbaa0 // FUNCTION: SHH 0x106bbab0 // FUNCTION: SHH 0x106bbac0 // FUNCTION: SHH 0x106bbad0 // FUNCTION: SHH360 0x82653ea0 // FUNCTION: SHH360 0x82653eb0 // FUNCTION: SHH360 0x82653ec0 // FUNCTION: SHH360 0x82653ec8 // STUB: SHH360 0x82653ed8
 
 
 
@@ -31,12 +31,12 @@ INSTANCE_IMPLEMENT(IAmbushBound, IInfoBound) // FUNCTION: SHH 0x106bba90 // FUNC
 
 
 
-IAmbushBound::IAmbushBound() // FUNCTION: SHH 0x106bbb10
+IAmbushBound::IAmbushBound() // FUNCTION: SHH 0x106bbb10 // FUNCTION: SHH360 0x82654c60
 {
 	m_eAmbushEventOnBoundEntry = AMBUSHEVENT_Attack;
 }
 
-void IAmbushBound::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x106bbb80
+void IAmbushBound::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SHH 0x106bbb80 // FUNCTION: SHH360 0x82654b50
 {
 	Parent::Event_Touch(params);
 
@@ -49,13 +49,13 @@ void IAmbushBound::Event_Touch(const TEventParams_Touch& params) // FUNCTION: SH
 }
 
 
-void IAmbushBound::Prop_Serialize() // FUNCTION: SHH 0x106bbc20
+void IAmbushBound::Prop_Serialize() // FUNCTION: SHH 0x106bbc20 // FUNCTION: SHH360 0x82655000
 {
 	Parent::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddInstPtrList("Ambush Hints", m_dAmbushHints, 256, 0)->SetHelpText("The ambush hints to notify upon bound entry.");
 }
 
-void IAmbushBound::XML_Serialize(InstanceTemplates::TXMLPropertyTemplate& t) // FUNCTION: SHH 0x106bbc70
+void IAmbushBound::XML_Serialize(InstanceTemplates::TXMLPropertyTemplate& t) // FUNCTION: SHH 0x106bbc70 // FUNCTION: SHH360 0x82653f08
 {
 }
 
@@ -65,7 +65,7 @@ void IAmbushBound::XML_Serialize(InstanceTemplates::TXMLPropertyTemplate& t) // 
 
 
 
-void IAmbushBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x106bbc80
+void IAmbushBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x106bbc80 // STUB: SHH360 0x82653f10
 {
 	for (unsigned int i = 0; i < static_cast<unsigned int>(m_dAmbushHints.Length()); i++)
 	{
@@ -79,7 +79,7 @@ void IAmbushBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNC
 
 
 
-const char* IAmbushBound::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106bbe20
+const char* IAmbushBound::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106bbe20 // FUNCTION: SHH360 0x82653f18
 {
 	return "Cover";
 }
@@ -89,7 +89,7 @@ const char* IAmbushBound::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106bbe20
 
 
 
-IAmbushHint::IAmbushHint() // FUNCTION: SHH 0x106bbe30
+IAmbushHint::IAmbushHint() // FUNCTION: SHH 0x106bbe30 // FUNCTION: SHH360 0x82653f28
 {
 	m_bNotYetTriggered = true;
 	m_eHintType = HINTTYPE_AmbushPoint;
@@ -97,17 +97,17 @@ IAmbushHint::IAmbushHint() // FUNCTION: SHH 0x106bbe30
 	m_fOffset = 12.0f;
 	m_bObeyFacing = true;
 }
-IAmbushHint::~IAmbushHint() // FUNCTION: SHH 0x106bbe90
+IAmbushHint::~IAmbushHint() // FUNCTION: SHH 0x106bbe90 // FUNCTION: SHH360 0x82653fd8
 {
 }
 
 
-void IAmbushHint::Prop_Serialize() // FUNCTION: SHH 0x106bbeb0
+void IAmbushHint::Prop_Serialize() // FUNCTION: SHH 0x106bbeb0 // FUNCTION: SHH360 0x82653fe8
 {
 	Parent::Prop_Serialize();
 }
 
-void IAmbushHint::NotifyBoundEntered(IObject* pObject, EAIAmbushEventType eEvent) // FUNCTION: SHH 0x106bbed0
+void IAmbushHint::NotifyBoundEntered(IObject* pObject, EAIAmbushEventType eEvent) // FUNCTION: SHH 0x106bbed0 // FUNCTION: SHH360 0x82654900
 {
 	if (m_dCharactersUsingNode.Length() > 0)
 	{
@@ -151,7 +151,7 @@ void IAmbushHint::NotifyBoundEntered(IObject* pObject, EAIAmbushEventType eEvent
 
 
 
-bool IAmbushHint::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest, THintUsageResponse* pResponse, EAITacticsStrictnessLevel eStrictness) // FUNCTION: SHH 0x106bc140
+bool IAmbushHint::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest, THintUsageResponse* pResponse, EAITacticsStrictnessLevel eStrictness) // FUNCTION: SHH 0x106bc140 // FUNCTION: SHH360 0x82653ff0
 {
 	bool bIsValid = Parent::IsTacticallyValid(pAI, pRequest, pResponse, TACTICS_Standard);
 	if (!bIsValid)
@@ -162,7 +162,7 @@ bool IAmbushHint::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest,
 
 
 
-void IAmbushHint::HandleDeparture(TAI* pAI) // FUNCTION: SHH 0x106bc180
+void IAmbushHint::HandleDeparture(TAI* pAI) // FUNCTION: SHH 0x106bc180 // FUNCTION: SHH360 0x82654028
 {
 	Parent::HandleDeparture(pAI);
 
@@ -174,19 +174,19 @@ void IAmbushHint::HandleDeparture(TAI* pAI) // FUNCTION: SHH 0x106bc180
 }
 
 
-const char* IAmbushHint::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106bc230
+const char* IAmbushHint::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106bc230 // FUNCTION: SHH360 0x826540a0
 {
 	return "Cover";
 }
 
-// FUNCTION: SHH 0x106bc580 ??_GIAmbushBound@@UAEPAXI@Z
+// FUNCTION: SHH 0x106bc580 ??_GIAmbushBound@@UAEPAXI@Z // FUNCTION: SHH360 0x82654fa0
 // FUNCTION: SHH 0x106bc610 ??1IInfoBound@@UAE@XZ
-// FUNCTION: SHH 0x106bc630 ?GetAllowsStanding@ICoverHint@@UAE_NXZ
-// FUNCTION: SHH 0x106bc660 ?GetAllowAsFlank@ICoverHint@@UAE_NXZ
-// FUNCTION: SHH 0x106bc750 ?IsTypeOf@ICoverHint@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x106bc850 ??_GIAmbushHint@@UAEPAXI@Z
+// FUNCTION: SHH 0x106bc630 ?GetAllowsStanding@ICoverHint@@UAE_NXZ // FUNCTION: SHH360 0x82653fa0
+// FUNCTION: SHH 0x106bc660 ?GetAllowAsFlank@ICoverHint@@UAE_NXZ // FUNCTION: SHH360 0x82653fb8
+// FUNCTION: SHH 0x106bc750 ?IsTypeOf@ICoverHint@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826545b8
+// FUNCTION: SHH 0x106bc850 ??_GIAmbushHint@@UAEPAXI@Z // FUNCTION: SHH360 0x826547b8
 
-// FUNCTION: SHH 0x106bc890 ??0?$TArray@U?$IInstancePtr@UIAmbushHint@@@@@@QAE@XZ
+// FUNCTION: SHH 0x106bc890 ??0?$TArray@U?$IInstancePtr@UIAmbushHint@@@@@@QAE@XZ // FUNCTION: SHH360 0x82654498
 template TArray<IInstancePtr<IAmbushHint> >::TArray();
 // FUNCTION: SHH 0x106bc910 ??1?$TArray@U?$IInstancePtr@UIAmbushHint@@@@@@UAE@XZ
 template TArray<IInstancePtr<IAmbushHint> >::~TArray();
@@ -194,17 +194,17 @@ template TArray<IInstancePtr<IAmbushHint> >::~TArray();
 template void TArray<IInstancePtr<IAmbushHint> >::OnHeapSwitch();
 // FUNCTION: SHH 0x106bca80 ?OnHeapReset@?$TArray@U?$IInstancePtr@UIAmbushHint@@@@@@UAEXXZ
 template void TArray<IInstancePtr<IAmbushHint> >::OnHeapReset();
-// FUNCTION: SHH 0x106bcc80 ?At@?$TArray@U?$IInstancePtr@UIAmbushHint@@@@@@QAEAAU?$IInstancePtr@UIAmbushHint@@@@H@Z
+// FUNCTION: SHH 0x106bcc80 ?At@?$TArray@U?$IInstancePtr@UIAmbushHint@@@@@@QAEAAU?$IInstancePtr@UIAmbushHint@@@@H@Z // FUNCTION: SHH360 0x826544f0
 template IInstancePtr<IAmbushHint>& TArray<IInstancePtr<IAmbushHint> >::At(int);
 // FUNCTION: SHH 0x106bcc40 ??_E?$TArray@U?$IInstancePtr@UIAmbushHint@@@@@@UAEPAXI@Z
 
-// FUNCTION: SHH 0x106bcb80 ??$Prop_AddInstPtrList@UIAmbushHint@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UIAmbushHint@@@@@@FG@Z
-// FUNCTION: SHH 0x106bcd70 ??$rtti_cast@UIAmbushHint@@@@YAPAUIAmbushHint@@PAUTRTTI@@@Z
-// FUNCTION: SHH 0x106bcde0 ?CreateInstance@?$TScriptDefTemplate@UIAmbushHint@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x106bcf60 ?GetTypeInfo@?$TScriptDefTemplate@UIAmbushHint@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x106bcf90 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAmbushHint@@@@MAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x106bd130 ??_G?$TScriptDefTemplate@UIAmbushHint@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x106bd180 ?CreateInstance@?$TScriptDefTemplate@UIAmbushBound@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x106bd300 ?GetTypeInfo@?$TScriptDefTemplate@UIAmbushBound@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x106bd330 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAmbushBound@@@@MAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x106bd4d0 ??_E?$TScriptDefTemplate@UIAmbushBound@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x106bcb80 ??$Prop_AddInstPtrList@UIAmbushHint@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UIAmbushHint@@@@@@FG@Z // FUNCTION: SHH360 0x82654ef0
+// FUNCTION: SHH 0x106bcd70 ??$rtti_cast@UIAmbushHint@@@@YAPAUIAmbushHint@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82654890
+// FUNCTION: SHH 0x106bcde0 ?CreateInstance@?$TScriptDefTemplate@UIAmbushHint@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826540f8
+// FUNCTION: SHH 0x106bcf60 ?GetTypeInfo@?$TScriptDefTemplate@UIAmbushHint@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82654818
+// FUNCTION: SHH 0x106bcf90 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAmbushHint@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826541d0
+// FUNCTION: SHH 0x106bd130 ??_G?$TScriptDefTemplate@UIAmbushHint@@@@UAEPAXI@Z // STUB: SHH360 0x826543f8
+// FUNCTION: SHH 0x106bd180 ?CreateInstance@?$TScriptDefTemplate@UIAmbushBound@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82654320
+// FUNCTION: SHH 0x106bd300 ?GetTypeInfo@?$TScriptDefTemplate@UIAmbushBound@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82654850
+// FUNCTION: SHH 0x106bd330 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAmbushBound@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82654df8
+// FUNCTION: SHH 0x106bd4d0 ??_E?$TScriptDefTemplate@UIAmbushBound@@@@UAEPAXI@Z // STUB: SHH360 0x82654448

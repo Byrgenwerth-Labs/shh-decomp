@@ -21,7 +21,7 @@ namespace HavokAnimationAPI { struct THavokAnimData; }
 
 
 struct IVerminManager : public IEntity /* +0x0 */ {
-	INSTANCE_DECLARE(IVerminManager, IEntity, false) // FUNCTION: SHH 0x10ecc880 // FUNCTION: SHH 0x10ecc8b0 // FUNCTION: SHH 0x10ecc940 // FUNCTION: SHH 0x10ecc970 // FUNCTION: SHH 0x10ecc990
+	INSTANCE_DECLARE(IVerminManager, IEntity, false) // FUNCTION: SHH 0x10ecc880 // FUNCTION: SHH 0x10ecc8b0 // FUNCTION: SHH 0x10ecc940 // FUNCTION: SHH 0x10ecc970 // FUNCTION: SHH 0x10ecc990 // FUNCTION: SHH360 0x82b97238 // FUNCTION: SHH360 0x82b97270 // FUNCTION: SHH360 0x82b97300 // FUNCTION: SHH360 0x82b97220 // FUNCTION: SHH360 0x82b97230
 	struct TVermin {
 		struct TMesh {
 			TIDString m_idsName; /* +0x000 */
@@ -126,7 +126,7 @@ struct IBound;
 
 
 struct IVerminSystem : public IEntity /* +0x0 */ {
-	INSTANCE_DECLARE(IVerminSystem, IEntity, true) // FUNCTION: SHH 0x10ecca30 // FUNCTION: SHH 0x10ecca60 // FUNCTION: SHH 0x10eccaf0 // FUNCTION: SHH 0x10eccb20 // FUNCTION: SHH 0x10eccb40
+	INSTANCE_DECLARE(IVerminSystem, IEntity, true) // FUNCTION: SHH 0x10ecca30 // FUNCTION: SHH 0x10ecca60 // FUNCTION: SHH 0x10eccaf0 // FUNCTION: SHH 0x10eccb20 // FUNCTION: SHH 0x10eccb40 // FUNCTION: SHH360 0x82b951f0 // FUNCTION: SHH360 0x82b95228 // FUNCTION: SHH360 0x82b952b8 // FUNCTION: SHH360 0x82b951d8 // FUNCTION: SHH360 0x82b951e8
 	struct TVerminTemplate {
 		TArray<TIDString> unk000; /* +0x000 */
 		TArray<IInstancePtr<IPointSpline> > m_dpSplines; /* +0x020 */

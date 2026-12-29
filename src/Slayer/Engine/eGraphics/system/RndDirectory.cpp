@@ -20,7 +20,7 @@ static bool gUseXMLFile = true; static bool gActuallyScanDirectories = true;
 #include "../../../StdGlobal/StdGlobalParams.h"
 #include "StdSimple.h"
 #include "../../../StdAssetManagement/PackageUtilities.h"
-void TRndDirectory::Init() // FUNCTION: SHH 0x11149200
+void TRndDirectory::Init() // FUNCTION: SHH 0x11149200 // FUNCTION: SHH360 0x82967258
 {
 	ASSERTMSG(!m_pDirectoryHash && !m_pScannedDirectories, "The TRndDirectory subsystem was attempted to be initialized more than once");
 	m_numAddedDirectories = 0;
@@ -33,7 +33,7 @@ void TRndDirectory::Init() // FUNCTION: SHH 0x11149200
 
 
 
-void TRndDirectory::Shutdown() // FUNCTION: SHH 0x111493f0
+void TRndDirectory::Shutdown() // FUNCTION: SHH 0x111493f0 // FUNCTION: SHH360 0x82967370
 {
 	delete m_pDirectoryHash;
 	m_pDirectoryHash = 0;
@@ -53,13 +53,13 @@ void TRndDirectory::Shutdown() // FUNCTION: SHH 0x111493f0
 
 
 
-TRndDirectory::TRndDirectory() // FUNCTION: SHH 0x111494e0
+TRndDirectory::TRndDirectory() // FUNCTION: SHH 0x111494e0 // FUNCTION: SHH360 0x82966b40
 {
 }
 
 
 
-TRndDirectory::~TRndDirectory() // FUNCTION: SHH 0x11149500
+TRndDirectory::~TRndDirectory() // FUNCTION: SHH 0x11149500 // FUNCTION: SHH360 0x82966b50
 {
 }
 
@@ -68,7 +68,7 @@ TRndDirectory::~TRndDirectory() // FUNCTION: SHH 0x11149500
 
 
 
-void TRndDirectory::SetScanningMethod(bool useXMLFile, bool actuallyScanDirectories) // FUNCTION: SHH 0x11149520
+void TRndDirectory::SetScanningMethod(bool useXMLFile, bool actuallyScanDirectories) // FUNCTION: SHH 0x11149520 // STUB: SHH360 0x82966b60
 {
 	gUseXMLFile = useXMLFile;
 	gActuallyScanDirectories = actuallyScanDirectories;
@@ -76,7 +76,7 @@ void TRndDirectory::SetScanningMethod(bool useXMLFile, bool actuallyScanDirector
 
 
 
-bool AMostRecentThanB(SystemTimestamp& a, SystemTimestamp& b) // FUNCTION: SHH 0x11149540
+bool AMostRecentThanB(SystemTimestamp& a, SystemTimestamp& b) // FUNCTION: SHH 0x11149540 // FUNCTION: SHH360 0x82966b78
 {
 	if (a.Year < b.Year)
 	{
@@ -139,7 +139,7 @@ bool AMostRecentThanB(SystemTimestamp& a, SystemTimestamp& b) // FUNCTION: SHH 0
 
 
 
-void TRndDirectory::SetWorkingPath(const TString& workingPath) // FUNCTION: SHH 0x11149690
+void TRndDirectory::SetWorkingPath(const TString& workingPath) // FUNCTION: SHH 0x11149690 // STUB: SHH360 0x82969010
 {
 	char workingPathBuf[1024];
 	StrCpy(workingPathBuf, *workingPath);
@@ -227,7 +227,7 @@ void TRndDirectory::SetWorkingPath(const TString& workingPath) // FUNCTION: SHH 
 
 
 
-void TRndDirectory::InvalidateDirectories() // FUNCTION: SHH 0x11149fc0
+void TRndDirectory::InvalidateDirectories() // FUNCTION: SHH 0x11149fc0 // FUNCTION: SHH360 0x82967ec8
 {
 	m_numAddedDirectories = 0;
 	m_pScannedDirectories->Clear();
@@ -239,7 +239,7 @@ void TRndDirectory::InvalidateDirectories() // FUNCTION: SHH 0x11149fc0
 
 
 
-bool TRndDirectory::FindIfFileExistsAndRescan(const TString& originalDirectoryPath, TString& foundDirectoryPath, const TString& filename) // FUNCTION: SHH 0x1114a000
+bool TRndDirectory::FindIfFileExistsAndRescan(const TString& originalDirectoryPath, TString& foundDirectoryPath, const TString& filename) // FUNCTION: SHH 0x1114a000 // FUNCTION: SHH360 0x829685b0
 {
 	TString fullPath = foundDirectoryPath + filename;
 	if (!StdFile::Exists(*fullPath, false))
@@ -266,7 +266,7 @@ bool TRndDirectory::FindIfFileExistsAndRescan(const TString& originalDirectoryPa
 
 
 
-bool TRndDirectory::ScanDirectoryForFilename(const TString& directoryPath, const TString& filename) // FUNCTION: SHH 0x1114a100
+bool TRndDirectory::ScanDirectoryForFilename(const TString& directoryPath, const TString& filename) // FUNCTION: SHH 0x1114a100 // FUNCTION: SHH360 0x82968188
 {
 	TString modifiedPath;
 	modifiedPath = directoryPath;
@@ -322,7 +322,7 @@ bool TRndDirectory::ScanDirectoryForFilename(const TString& directoryPath, const
 
 
 
-bool TRndDirectory::GetPathOfFilename(TString& returnedPath, const TString& filenameWithoutPath) // FUNCTION: SHH 0x1114a580
+bool TRndDirectory::GetPathOfFilename(TString& returnedPath, const TString& filenameWithoutPath) // FUNCTION: SHH 0x1114a580 // STUB: SHH360 0x82968688
 {
 	if (m_pTree && gUseXMLFile)
 	{
@@ -493,21 +493,21 @@ bool TRndDirectory::GetPathOfFilename(TString& returnedPath, const TString& file
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1114b100 ??_ETRndDirectory@@UAEPAXI@Z
-// FUNCTION: SHH 0x1114baa0 ??_G?$THashString@UTString@@$0DOI@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1114bba0 ??_G?$THashString@W4TRndDirectoryStatus@@$0DOI@@@UAEPAXI@Z
+// FUNCTION: SHH 0x1114b100 ??_ETRndDirectory@@UAEPAXI@Z // FUNCTION: SHH360 0x82967438
+// FUNCTION: SHH 0x1114baa0 ??_G?$THashString@UTString@@$0DOI@@@UAEPAXI@Z // FUNCTION: SHH360 0x82967fa0
+// FUNCTION: SHH 0x1114bba0 ??_G?$THashString@W4TRndDirectoryStatus@@$0DOI@@@UAEPAXI@Z // FUNCTION: SHH360 0x82967d48
 
-// FUNCTION: SHH 0x1114b140 ?Find@?$THashString@UTString@@$0DOI@@@QBE_NAAUTString@@PBD@Z
-// FUNCTION: SHH 0x1114b4c0 ?Clear@?$THashString@UTString@@$0DOI@@@QAEXXZ
-// FUNCTION: SHH 0x1114b950 ?Clear@?$THashString@W4TRndDirectoryStatus@@$0DOI@@@QAEXXZ
-// FUNCTION: SHH 0x1114bae0 ??1?$THashString@UTString@@$0DOI@@@UAE@XZ
-// FUNCTION: SHH 0x1114bbe0 ??1?$THashString@W4TRndDirectoryStatus@@$0DOI@@@UAE@XZ
-// FUNCTION: SHH 0x1114bca0 ?HashKey@?$THashString@UTString@@$0DOI@@@QBEIPBD@Z
-// FUNCTION: SHH 0x1114bd70 ?HashKey@?$THashString@W4TRndDirectoryStatus@@$0DOI@@@QBEIPBD@Z
-// FUNCTION: SHH 0x1114be40 ??1?$THashAllocator@W4TRndDirectoryStatus@@@@QAE@XZ
-// FUNCTION: SHH 0x1114bf60 ?Free@?$THashAllocator@W4TRndDirectoryStatus@@@@IAE?AU?$THashNode@W4TRndDirectoryStatus@@@@PAU2@@Z
+// FUNCTION: SHH 0x1114b140 ?Find@?$THashString@UTString@@$0DOI@@@QBE_NAAUTString@@PBD@Z // FUNCTION: SHH360 0x82967480
+// FUNCTION: SHH 0x1114b4c0 ?Clear@?$THashString@UTString@@$0DOI@@@QAEXXZ // FUNCTION: SHH360 0x82967b68
+// FUNCTION: SHH 0x1114b950 ?Clear@?$THashString@W4TRndDirectoryStatus@@$0DOI@@@QAEXXZ // FUNCTION: SHH360 0x829678a8
+// FUNCTION: SHH 0x1114bae0 ??1?$THashString@UTString@@$0DOI@@@UAE@XZ // FUNCTION: SHH360 0x82967f18
+// FUNCTION: SHH 0x1114bbe0 ??1?$THashString@W4TRndDirectoryStatus@@$0DOI@@@UAE@XZ // FUNCTION: SHH360 0x82967c78
+// FUNCTION: SHH 0x1114bca0 ?HashKey@?$THashString@UTString@@$0DOI@@@QBEIPBD@Z // FUNCTION: SHH360 0x82966d48
+// FUNCTION: SHH 0x1114bd70 ?HashKey@?$THashString@W4TRndDirectoryStatus@@$0DOI@@@QBEIPBD@Z // FUNCTION: SHH360 0x82966e38
+// FUNCTION: SHH 0x1114be40 ??1?$THashAllocator@W4TRndDirectoryStatus@@@@QAE@XZ // FUNCTION: SHH360 0x82967038
+// FUNCTION: SHH 0x1114bf60 ?Free@?$THashAllocator@W4TRndDirectoryStatus@@@@IAE?AU?$THashNode@W4TRndDirectoryStatus@@@@PAU2@@Z // FUNCTION: SHH360 0x82967108
 
-// FUNCTION: SHH 0x1114b200 ?Replace@?$THashString@UTString@@$0DOI@@@QAEXPBDUTString@@@Z
-// FUNCTION: SHH 0x1114b640 ?Find@?$THashString@W4TRndDirectoryStatus@@$0DOI@@@QBE_NAAW4TRndDirectoryStatus@@PBD@Z
-// FUNCTION: SHH 0x1114b700 ?Replace@?$THashString@W4TRndDirectoryStatus@@$0DOI@@@QAEXPBDW4TRndDirectoryStatus@@@Z
-// FUNCTION: SHH 0x1114bea0 ?Allocate@?$THashAllocator@W4TRndDirectoryStatus@@@@QAEPAU?$THashNode@W4TRndDirectoryStatus@@@@XZ
+// FUNCTION: SHH 0x1114b200 ?Replace@?$THashString@UTString@@$0DOI@@@QAEXPBDUTString@@@Z // FUNCTION: SHH360 0x82967520
+// FUNCTION: SHH 0x1114b640 ?Find@?$THashString@W4TRndDirectoryStatus@@$0DOI@@@QBE_NAAW4TRndDirectoryStatus@@PBD@Z // FUNCTION: SHH360 0x829676b0
+// FUNCTION: SHH 0x1114b700 ?Replace@?$THashString@W4TRndDirectoryStatus@@$0DOI@@@QAEXPBDW4TRndDirectoryStatus@@@Z // FUNCTION: SHH360 0x82967748
+// FUNCTION: SHH 0x1114bea0 ?Allocate@?$THashAllocator@W4TRndDirectoryStatus@@@@QAEPAU?$THashNode@W4TRndDirectoryStatus@@@@XZ // FUNCTION: SHH360 0x82967090

@@ -249,7 +249,7 @@ struct TInGameSequenceEditor : public TInteractiveConsoleDebugDisplay
 	void ExecuteConsoleCommand(); // scriptsequenceeditor.cpp:1403
 	bool ShouldIgnoreEvent() const { return m_bIgnoreEvents; } // scriptsequenceeditor.h:614
 	bool CharacterSelected() const { return m_pSelectedCharacter != NULL; } // scriptsequenceeditor.h:616
-	bool InCameraInputLockedState() // FUNCTION: SHH 0x1086ced0
+	bool InCameraInputLockedState() // FUNCTION: SHH 0x1086ced0 // STUB: SHH360 0x82776b18
 	{
 		return m_eState == CHARACTERSELECTED_STATE || m_eState == SEQUENCESELECTED_STATE ||
 			m_eState == EDITALLSEUQENCESSTATE || m_eState == CREATING_LOAD_EVENT ||
@@ -459,7 +459,7 @@ struct TInGameCreateTickEventGroup : public TInGameSequenceEditorBaseGroup
 {
 	TInGameCreateTickEventGroup(TInGameSequenceEditor* pMasterDisplay); // scriptsequenceeditor.cpp:2421
 	virtual ~TInGameCreateTickEventGroup(); // override, scriptsequenceeditor.cpp:2427
-	RTTI_DECLARE_NO_ID(TInGameCreateTickEventGroup, TInGameSequenceEditorBaseGroup) // FUNCTION: SHH 0x1086c760 // FUNCTION: SHH 0x1086c790 // FUNCTION: SHH 0x1086c810 // FUNCTION: SHH 0x1086c840 // Verify the tick-event RTTI macro family and vtable.
+	RTTI_DECLARE_NO_ID(TInGameCreateTickEventGroup, TInGameSequenceEditorBaseGroup) // FUNCTION: SHH 0x1086c760 // FUNCTION: SHH 0x1086c790 // FUNCTION: SHH 0x1086c810 // FUNCTION: SHH 0x1086c840 // Verify the tick-event RTTI macro family and vtable. // STUB: SHH360 0x8277d310 // STUB: SHH360 0x8277d348 // STUB: SHH360 0x8277d3d8 // STUB: SHH360 0x8277d2c8
 	virtual bool Init(); // override, scriptsequenceeditor.cpp:2439
 	bool StartUp(); // scriptsequenceeditor.cpp:2462
 	bool EventCreationDone(); // scriptsequenceeditor.cpp:2467
@@ -482,7 +482,7 @@ struct TInGameCreateLoadEventGroup : public TInGameSequenceEditorBaseGroup
 {
 	TInGameCreateLoadEventGroup(TInGameSequenceEditor* pMasterDisplay); // scriptsequenceeditor.cpp:2620
 	virtual ~TInGameCreateLoadEventGroup(); // override, scriptsequenceeditor.cpp:2626
-	RTTI_DECLARE_NO_ID(TInGameCreateLoadEventGroup, TInGameSequenceEditorBaseGroup) // FUNCTION: SHH 0x1086c8a0 // FUNCTION: SHH 0x1086c8d0 // FUNCTION: SHH 0x1086c950 // FUNCTION: SHH 0x1086c980 // Verify the load-event RTTI macro family and vtable.
+	RTTI_DECLARE_NO_ID(TInGameCreateLoadEventGroup, TInGameSequenceEditorBaseGroup) // FUNCTION: SHH 0x1086c8a0 // FUNCTION: SHH 0x1086c8d0 // FUNCTION: SHH 0x1086c950 // FUNCTION: SHH 0x1086c980 // Verify the load-event RTTI macro family and vtable. // STUB: SHH360 0x8277d600 // STUB: SHH360 0x8277d638 // STUB: SHH360 0x8277d6c8 // STUB: SHH360 0x8277d5b8
 	virtual bool Init(); // override, scriptsequenceeditor.cpp:2638
 	bool StartUp(); // scriptsequenceeditor.cpp:2661
 	bool EventCreationDone(); // scriptsequenceeditor.cpp:2666

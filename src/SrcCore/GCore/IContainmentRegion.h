@@ -22,7 +22,7 @@ struct THintSortInfo {
 }; // sizeof 0x8
 
 struct IContainmentRegion : public IAIHintRegion /* +0x0 */ {
-	INSTANCE_DECLARE(IContainmentRegion, IAIHintRegion, true) // FUNCTION: SHH 0x106c04c0 // FUNCTION: SHH 0x106c04f0 // FUNCTION: SHH 0x106c0590 // FUNCTION: SHH 0x106c05c0 // FUNCTION: SHH 0x106c05e0
+	INSTANCE_DECLARE(IContainmentRegion, IAIHintRegion, true) // FUNCTION: SHH 0x106c04c0 // FUNCTION: SHH 0x106c04f0 // FUNCTION: SHH 0x106c0590 // FUNCTION: SHH 0x106c05c0 // FUNCTION: SHH 0x106c05e0 // FUNCTION: SHH360 0x82657058 // FUNCTION: SHH360 0x82657090 // FUNCTION: SHH360 0x82657120 // FUNCTION: SHH360 0x82657040 // FUNCTION: SHH360 0x82657050
 	IContainmentRegion(); // icontainmentregion.cpp:62
 	// [compiler-generated] IContainmentRegion(const IContainmentRegion&);
 	virtual ~IContainmentRegion(); // override, icontainmentregion.cpp:82

@@ -37,18 +37,18 @@ bool IHealthChange::m_sbDontTriggerHealthBar = false; // GLOBAL: SHH 0x11aa3210
 
 
 
-INSTANCE_IMPLEMENT(IHealthQuery, IEntity) // FUNCTION: SHH 0x10845040 // FUNCTION: SHH 0x10845050 // FUNCTION: SHH 0x10845060 // FUNCTION: SHH 0x10845070 // FUNCTION: SHH 0x10845080
+INSTANCE_IMPLEMENT(IHealthQuery, IEntity) // FUNCTION: SHH 0x10845040 // FUNCTION: SHH 0x10845050 // FUNCTION: SHH 0x10845060 // FUNCTION: SHH 0x10845070 // FUNCTION: SHH 0x10845080 // FUNCTION: SHH360 0x8276dd80 // FUNCTION: SHH360 0x8276dd90 // FUNCTION: SHH360 0x8276dda0 // FUNCTION: SHH360 0x8276dda8 // STUB: SHH360 0x8276ddb8
 
 
 
 
 
 
-IHealthQuery::IHealthQuery() : m_healthQueryType(0), m_testAgainstType(0), m_testAgainstNumber(50.0f), m_bUsePlayerAsTarget(false), m_bKeepTestingUntilTrue(false) // FUNCTION: SHH 0x108450c0
+IHealthQuery::IHealthQuery() : m_healthQueryType(0), m_testAgainstType(0), m_testAgainstNumber(50.0f), m_bUsePlayerAsTarget(false), m_bKeepTestingUntilTrue(false) // FUNCTION: SHH 0x108450c0 // FUNCTION: SHH360 0x8276f400
 {
 }
 
-bool IHealthQuery::Init() // FUNCTION: SHH 0x10845190
+bool IHealthQuery::Init() // FUNCTION: SHH 0x10845190 // FUNCTION: SHH360 0x8276e440
 {
 	if (!Parent::Init())
 		return false;
@@ -59,17 +59,17 @@ bool IHealthQuery::Init() // FUNCTION: SHH 0x10845190
 	return true;
 }
 
-void IHealthQuery::EnableTick() // FUNCTION: SHH 0x10845210
+void IHealthQuery::EnableTick() // FUNCTION: SHH 0x10845210 // FUNCTION: SHH360 0x8276dde8
 {
 	SetManagerFlags(managerFlags | MANAGERFLAG_UNK8);
 }
 
-void IHealthQuery::DisableTick() // FUNCTION: SHH 0x10845230
+void IHealthQuery::DisableTick() // FUNCTION: SHH 0x10845230 // FUNCTION: SHH360 0x8276ddf8
 {
 	SetManagerFlags(managerFlags & ~MANAGERFLAG_UNK8);
 }
 
-void IHealthQuery::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10845250
+void IHealthQuery::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10845250 // FUNCTION: SHH360 0x8276f2c8
 {
 	Parent::Tick(params);
 
@@ -92,7 +92,7 @@ void IHealthQuery::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10845250
 	}
 }
 
-void IHealthQuery::Trigger() // FUNCTION: SHH 0x108452e0
+void IHealthQuery::Trigger() // FUNCTION: SHH 0x108452e0 // FUNCTION: SHH360 0x8276f348
 {
 	Parent::Trigger();
 
@@ -110,7 +110,7 @@ void IHealthQuery::Trigger() // FUNCTION: SHH 0x108452e0
 	}
 }
 
-bool IHealthQuery::TestHealth() // FUNCTION: SHH 0x10845330
+bool IHealthQuery::TestHealth() // FUNCTION: SHH 0x10845330 // STUB: SHH360 0x8276eca0
 {
 	if (m_pTarget.GetPtr() == 0)
 	{
@@ -163,7 +163,7 @@ bool IHealthQuery::TestHealth() // FUNCTION: SHH 0x10845330
 	return false;
 }
 
-void IHealthQuery::TriggerOnTrue() // FUNCTION: SHH 0x108456f0
+void IHealthQuery::TriggerOnTrue() // FUNCTION: SHH 0x108456f0 // FUNCTION: SHH360 0x8276ef28
 {
 	for (int i = 0; i < m_dTriggerListOnTrue.Length(); i++)
 	{
@@ -171,7 +171,7 @@ void IHealthQuery::TriggerOnTrue() // FUNCTION: SHH 0x108456f0
 	}
 }
 
-void IHealthQuery::TriggerOnFalse() // FUNCTION: SHH 0x10845770
+void IHealthQuery::TriggerOnFalse() // FUNCTION: SHH 0x10845770 // FUNCTION: SHH360 0x8276eff8
 {
 	for (int i = 0; i < m_dTriggerListOnFalse.Length(); i++)
 	{
@@ -179,7 +179,7 @@ void IHealthQuery::TriggerOnFalse() // FUNCTION: SHH 0x10845770
 	}
 }
 
-void IHealthQuery::Prop_Serialize() // FUNCTION: SHH 0x108457f0
+void IHealthQuery::Prop_Serialize() // FUNCTION: SHH 0x108457f0 // FUNCTION: SHH360 0x8276fc20
 {
 	Parent::Prop_Serialize();
 
@@ -213,7 +213,7 @@ void IHealthQuery::Prop_Serialize() // FUNCTION: SHH 0x108457f0
 	pProp->SetHelpText("This list gets triggered if the test is FALSE.");
 }
 
-void IHealthQuery::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10845ab0
+void IHealthQuery::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10845ab0 // FUNCTION: SHH360 0x8276f728
 {
 	Parent::SlayEd_QueryDrawInfo(dList);
 
@@ -226,7 +226,7 @@ void IHealthQuery::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUN
 		dList.Add(new TInstRenderDataLink(this, m_dTriggerListOnFalse[i], TRGB(0.0f, 0.0f, 1.0f), true, 1.0f, false));
 }
 
-const char* IHealthQuery::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10845f40
+const char* IHealthQuery::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10845f40 // FUNCTION: SHH360 0x8276de08
 {
 	return "health_query";
 }
@@ -234,7 +234,7 @@ const char* IHealthQuery::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10845f40
 
 
 
-INSTANCE_IMPLEMENT(IHealthChange, IEntity) // FUNCTION: SHH 0x10845f50 // FUNCTION: SHH 0x10845f60 // FUNCTION: SHH 0x10845f70 // FUNCTION: SHH 0x10845f80 // FUNCTION: SHH 0x10845f90
+INSTANCE_IMPLEMENT(IHealthChange, IEntity) // FUNCTION: SHH 0x10845f50 // FUNCTION: SHH 0x10845f60 // FUNCTION: SHH 0x10845f70 // FUNCTION: SHH 0x10845f80 // FUNCTION: SHH 0x10845f90 // FUNCTION: SHH360 0x8276de20 // FUNCTION: SHH360 0x8276de30 // FUNCTION: SHH360 0x8276de40 // FUNCTION: SHH360 0x8276de48 // STUB: SHH360 0x8276de58
 
 
 
@@ -242,11 +242,11 @@ INSTANCE_IMPLEMENT(IHealthChange, IEntity) // FUNCTION: SHH 0x10845f50 // FUNCTI
 
 
 
-IHealthChange::IHealthChange() : m_changeType(0), m_changeNumber(50.0f), m_bUsePlayerAsTarget(false), m_bSilent(false) // FUNCTION: SHH 0x10845fd0
+IHealthChange::IHealthChange() : m_changeType(0), m_changeNumber(50.0f), m_bUsePlayerAsTarget(false), m_bSilent(false) // FUNCTION: SHH 0x10845fd0 // FUNCTION: SHH360 0x8276e4b0
 {
 }
 
-bool IHealthChange::Init() // FUNCTION: SHH 0x10846040
+bool IHealthChange::Init() // FUNCTION: SHH 0x10846040 // FUNCTION: SHH360 0x8276e628
 {
 	if (!Parent::Init())
 		return false;
@@ -257,13 +257,13 @@ bool IHealthChange::Init() // FUNCTION: SHH 0x10846040
 	return true;
 }
 
-void IHealthChange::Trigger() // FUNCTION: SHH 0x108460c0
+void IHealthChange::Trigger() // FUNCTION: SHH 0x108460c0 // FUNCTION: SHH360 0x8276f3c8
 {
 	Parent::Trigger();
 	ChangeTargetHealth();
 }
 
-void IHealthChange::ChangeTargetHealth() // FUNCTION: SHH 0x108460e0
+void IHealthChange::ChangeTargetHealth() // FUNCTION: SHH 0x108460e0 // STUB: SHH360 0x8276f118
 {
 	if (m_pTarget.GetPtr() == 0)
 	{
@@ -289,7 +289,7 @@ void IHealthChange::ChangeTargetHealth() // FUNCTION: SHH 0x108460e0
 		m_sbDontTriggerHealthBar = true;
 }
 
-void IHealthChange::Prop_Serialize() // FUNCTION: SHH 0x108462a0
+void IHealthChange::Prop_Serialize() // FUNCTION: SHH 0x108462a0 // FUNCTION: SHH360 0x8276fe18
 {
 	Parent::Prop_Serialize();
 
@@ -312,13 +312,13 @@ void IHealthChange::Prop_Serialize() // FUNCTION: SHH 0x108462a0
 	pProp->SetHelpText("If TRUE, the health bar won't activate.");
 }
 
-void IHealthChange::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10846410
+void IHealthChange::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10846410 // FUNCTION: SHH360 0x8276fa80
 {
 	Parent::SlayEd_QueryDrawInfo(dList);
 	dList.Add(new TInstRenderDataLink(this, m_pTarget, TRGB(1.0f, 0.0f, 0.0f), true, 1.0f, false));
 }
 
-const char* IHealthChange::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10846570
+const char* IHealthChange::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10846570 // FUNCTION: SHH360 0x8276de88
 {
 	return "health_query";
 }
@@ -326,15 +326,15 @@ const char* IHealthChange::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x1084657
 
 
 
-INSTANCE_IMPLEMENT(IToggleCharacterInvincible, IEntity) // FUNCTION: SHH 0x10846580 // FUNCTION: SHH 0x10846590 // FUNCTION: SHH 0x108465a0 // FUNCTION: SHH 0x108465b0 // FUNCTION: SHH 0x108465c0
+INSTANCE_IMPLEMENT(IToggleCharacterInvincible, IEntity) // FUNCTION: SHH 0x10846580 // FUNCTION: SHH 0x10846590 // FUNCTION: SHH 0x108465a0 // FUNCTION: SHH 0x108465b0 // FUNCTION: SHH 0x108465c0 // FUNCTION: SHH360 0x8276dea0 // FUNCTION: SHH360 0x8276deb0 // FUNCTION: SHH360 0x8276dec0 // FUNCTION: SHH360 0x8276dec8 // STUB: SHH360 0x8276ded8
 
 
 
-IToggleCharacterInvincible::IToggleCharacterInvincible() : m_bUsePlayerAsTarget(false), m_bSetInvincible(true) // FUNCTION: SHH 0x10846600
+IToggleCharacterInvincible::IToggleCharacterInvincible() : m_bUsePlayerAsTarget(false), m_bSetInvincible(true) // FUNCTION: SHH 0x10846600 // FUNCTION: SHH360 0x8276e698
 {
 }
 
-bool IToggleCharacterInvincible::Init() // FUNCTION: SHH 0x10846650
+bool IToggleCharacterInvincible::Init() // FUNCTION: SHH 0x10846650 // FUNCTION: SHH360 0x8276e808
 {
 	if (!Parent::Init())
 		return false;
@@ -345,13 +345,13 @@ bool IToggleCharacterInvincible::Init() // FUNCTION: SHH 0x10846650
 	return true;
 }
 
-void IToggleCharacterInvincible::Trigger() // FUNCTION: SHH 0x108466d0
+void IToggleCharacterInvincible::Trigger() // FUNCTION: SHH 0x108466d0 // FUNCTION: SHH360 0x8276f290
 {
 	Parent::Trigger();
 	ToggleTargetInvincible();
 }
 
-void IToggleCharacterInvincible::ToggleTargetInvincible() // FUNCTION: SHH 0x108466f0
+void IToggleCharacterInvincible::ToggleTargetInvincible() // FUNCTION: SHH 0x108466f0 // FUNCTION: SHH360 0x8276e878
 {
 	if (m_pTarget.GetPtr() == 0)
 	{
@@ -374,7 +374,7 @@ void IToggleCharacterInvincible::ToggleTargetInvincible() // FUNCTION: SHH 0x108
 		m_bSetInvincible = true;
 }
 
-void IToggleCharacterInvincible::Prop_Serialize() // FUNCTION: SHH 0x108468d0
+void IToggleCharacterInvincible::Prop_Serialize() // FUNCTION: SHH 0x108468d0 // FUNCTION: SHH360 0x8276ff60
 {
 	Parent::Prop_Serialize();
 
@@ -391,39 +391,39 @@ void IToggleCharacterInvincible::Prop_Serialize() // FUNCTION: SHH 0x108468d0
 	pProp->SetHelpText("Should the player be the target of this toggle.");
 }
 
-void IToggleCharacterInvincible::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x108469b0
+void IToggleCharacterInvincible::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x108469b0 // FUNCTION: SHH360 0x8276fb50
 {
 	Parent::SlayEd_QueryDrawInfo(dList);
 	dList.Add(new TInstRenderDataLink(this, m_pTarget, TRGB(1.0f, 0.0f, 0.0f), true, 1.0f, false));
 }
 
-const char* IToggleCharacterInvincible::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10846b10
+const char* IToggleCharacterInvincible::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10846b10 // FUNCTION: SHH360 0x8276df08
 {
 	return "invincible";
 }
 
 // Compiler-generated and template instances in this object:
-// FUNCTION: SHH 0x10847300 ??_GIHealthQuery@@UAEPAXI@Z
-// FUNCTION: SHH 0x108474c0 ??_EIHealthChange@@UAEPAXI@Z
-// FUNCTION: SHH 0x10847620 ??_EIToggleCharacterInvincible@@UAEPAXI@Z
-// FUNCTION: SHH 0x10847660 ?CreateInstance@?$TScriptDefTemplate@UIHealthQuery@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10847300 ??_GIHealthQuery@@UAEPAXI@Z // FUNCTION: SHH360 0x8276f6c0
+// FUNCTION: SHH 0x108474c0 ??_EIHealthChange@@UAEPAXI@Z // FUNCTION: SHH360 0x8276f0c8
+// FUNCTION: SHH 0x10847620 ??_EIToggleCharacterInvincible@@UAEPAXI@Z // FUNCTION: SHH360 0x8276f240
+// FUNCTION: SHH 0x10847660 ?CreateInstance@?$TScriptDefTemplate@UIHealthQuery@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8276df70
 template IInstance* TScriptDefTemplate<IHealthQuery>::CreateInstance();
-// FUNCTION: SHH 0x108477e0 ?GetTypeInfo@?$TScriptDefTemplate@UIHealthQuery@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x108477e0 ?GetTypeInfo@?$TScriptDefTemplate@UIHealthQuery@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8276e9e8
 template TTypeInfoPrim TScriptDefTemplate<IHealthQuery>::GetTypeInfo();
-// FUNCTION: SHH 0x10847810 ?CreateDefaultInstance@?$TScriptDefTemplate@UIHealthQuery@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10847810 ?CreateDefaultInstance@?$TScriptDefTemplate@UIHealthQuery@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8276f5c8
 template IInstance* TScriptDefTemplate<IHealthQuery>::CreateDefaultInstance();
-// FUNCTION: SHH 0x108479b0 ??_G?$TScriptDefTemplate@UIHealthQuery@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10847a00 ?CreateInstance@?$TScriptDefTemplate@UIHealthChange@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x108479b0 ??_G?$TScriptDefTemplate@UIHealthQuery@@@@UAEPAXI@Z // STUB: SHH360 0x8276e2a8
+// FUNCTION: SHH 0x10847a00 ?CreateInstance@?$TScriptDefTemplate@UIHealthChange@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8276e0a0
 template IInstance* TScriptDefTemplate<IHealthChange>::CreateInstance();
-// FUNCTION: SHH 0x10847b80 ?GetTypeInfo@?$TScriptDefTemplate@UIHealthChange@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10847b80 ?GetTypeInfo@?$TScriptDefTemplate@UIHealthChange@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8276ea20
 template TTypeInfoPrim TScriptDefTemplate<IHealthChange>::GetTypeInfo();
-// FUNCTION: SHH 0x10847bb0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIHealthChange@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10847bb0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIHealthChange@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8276ea58
 template IInstance* TScriptDefTemplate<IHealthChange>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10847d50 ??_E?$TScriptDefTemplate@UIHealthChange@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10847da0 ?CreateInstance@?$TScriptDefTemplate@UIToggleCharacterInvincible@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10847d50 ??_E?$TScriptDefTemplate@UIHealthChange@@@@UAEPAXI@Z // STUB: SHH360 0x8276e2f8
+// FUNCTION: SHH 0x10847da0 ?CreateInstance@?$TScriptDefTemplate@UIToggleCharacterInvincible@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8276e1d0
 template IInstance* TScriptDefTemplate<IToggleCharacterInvincible>::CreateInstance();
-// FUNCTION: SHH 0x10847f20 ?GetTypeInfo@?$TScriptDefTemplate@UIToggleCharacterInvincible@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10847f20 ?GetTypeInfo@?$TScriptDefTemplate@UIToggleCharacterInvincible@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8276eb50
 template TTypeInfoPrim TScriptDefTemplate<IToggleCharacterInvincible>::GetTypeInfo();
-// FUNCTION: SHH 0x10847f50 ?CreateDefaultInstance@?$TScriptDefTemplate@UIToggleCharacterInvincible@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10847f50 ?CreateDefaultInstance@?$TScriptDefTemplate@UIToggleCharacterInvincible@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8276eb88
 template IInstance* TScriptDefTemplate<IToggleCharacterInvincible>::CreateDefaultInstance();
-// FUNCTION: SHH 0x108480f0 ??_G?$TScriptDefTemplate@UIToggleCharacterInvincible@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x108480f0 ??_G?$TScriptDefTemplate@UIToggleCharacterInvincible@@@@UAEPAXI@Z // STUB: SHH360 0x8276e348

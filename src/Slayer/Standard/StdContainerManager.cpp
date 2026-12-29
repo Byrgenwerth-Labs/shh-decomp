@@ -14,17 +14,17 @@ TStdContainerManager* TStdContainerManager::s_pInstance;
 
 
 
-TStdContainerManaged::TStdContainerManaged() : m_eManagedFlags(MANAGED_None) // FUNCTION: SHH 0x100a5a20
+TStdContainerManaged::TStdContainerManaged() : m_eManagedFlags(MANAGED_None) // FUNCTION: SHH 0x100a5a20 // FUNCTION: SHH360 0x827cefc0
 {
 
 }
 
-TStdContainerManaged::~TStdContainerManaged() // FUNCTION: SHH 0x100a5a40
+TStdContainerManaged::~TStdContainerManaged() // FUNCTION: SHH 0x100a5a40 // FUNCTION: SHH360 0x827cefd8
 {
 
 }
 
-void TStdContainerManaged::Managed_Register() // FUNCTION: SHH 0x100a5a60
+void TStdContainerManaged::Managed_Register() // FUNCTION: SHH 0x100a5a60 // STUB: SHH360 0x827d0190
 {
 	if (!TStdContainerManager::GetInstance())
 		return;
@@ -46,7 +46,7 @@ void TStdContainerManaged::Managed_Register() // FUNCTION: SHH 0x100a5a60
 
 }
 
-void TStdContainerManaged::Managed_UnRegister() // FUNCTION: SHH 0x100a5ac0
+void TStdContainerManaged::Managed_UnRegister() // FUNCTION: SHH 0x100a5ac0 // STUB: SHH360 0x827d0220
 {
 	if (!TStdContainerManager::GetInstance())
 		return;
@@ -61,23 +61,23 @@ void TStdContainerManaged::Managed_UnRegister() // FUNCTION: SHH 0x100a5ac0
 
 }
 
-void TStdContainerManaged::Test() // FUNCTION: SHH 0x100a5b00
+void TStdContainerManaged::Test() // FUNCTION: SHH 0x100a5b00 // FUNCTION: SHH360 0x827cefe8
 {
 }
 
 
 
-TStdContainerManager::TStdContainerManager() // FUNCTION: SHH 0x100a5b10
+TStdContainerManager::TStdContainerManager() // FUNCTION: SHH 0x100a5b10 // FUNCTION: SHH360 0x827cf760
 {
 	m_pCritSec = new TCriticalSection;
 }
 
-TStdContainerManager::~TStdContainerManager() // FUNCTION: SHH 0x100a5be0
+TStdContainerManager::~TStdContainerManager() // FUNCTION: SHH 0x100a5be0 // FUNCTION: SHH360 0x827cf7e0
 {
 	delete m_pCritSec;
 }
 
-void TStdContainerManager::OnHeapSwitch() // FUNCTION: SHH 0x100a5ca0
+void TStdContainerManager::OnHeapSwitch() // FUNCTION: SHH 0x100a5ca0 // FUNCTION: SHH360 0x827cf968
 {
 
 	m_bListDirty = false;
@@ -132,7 +132,7 @@ void TStdContainerManager::OnHeapSwitch() // FUNCTION: SHH 0x100a5ca0
 
 }
 
-void TStdContainerManager::OnHeapReset() // FUNCTION: SHH 0x100a5ea0
+void TStdContainerManager::OnHeapReset() // FUNCTION: SHH 0x100a5ea0 // FUNCTION: SHH360 0x827cfb18
 {
 
 	m_bListDirty = false;
@@ -191,7 +191,7 @@ void TStdContainerManager::OnHeapReset() // FUNCTION: SHH 0x100a5ea0
 
 }
 
-void TStdContainerManager::OnHeapResetComplete() // FUNCTION: SHH 0x100a60e0
+void TStdContainerManager::OnHeapResetComplete() // FUNCTION: SHH 0x100a60e0 // FUNCTION: SHH360 0x827cfcd0
 {
 
 	m_bListDirty = false;
@@ -247,23 +247,23 @@ void TStdContainerManager::OnHeapResetComplete() // FUNCTION: SHH 0x100a60e0
 
 }
 
-void TStdContainerManager::DebugNotify(void* pData, unsigned int nSize) // FUNCTION: SHH 0x100a62e0
+void TStdContainerManager::DebugNotify(void* pData, unsigned int nSize) // FUNCTION: SHH 0x100a62e0 // FUNCTION: SHH360 0x827cf040
 {
 
 
 }
 
-void TStdContainerManager::DebugNotify(TStdContainerManaged* pContainer) // FUNCTION: SHH 0x100a62f0
+void TStdContainerManager::DebugNotify(TStdContainerManaged* pContainer) // FUNCTION: SHH 0x100a62f0 // FUNCTION: SHH360 0x827cf048
 {
 }
 
-void TStdContainerManager::Test() // FUNCTION: SHH 0x100a6300
+void TStdContainerManager::Test() // FUNCTION: SHH 0x100a6300 // FUNCTION: SHH360 0x827cf050
 {
 
 
 }
 
-void TStdContainerManager::Register(TStdContainerManaged* pContainer) // FUNCTION: SHH 0x100a6310
+void TStdContainerManager::Register(TStdContainerManaged* pContainer) // FUNCTION: SHH 0x100a6310 // STUB: SHH360 0x827d00f0
 {
 	AddItem(pContainer);
 
@@ -278,7 +278,7 @@ void TStdContainerManager::Register(TStdContainerManaged* pContainer) // FUNCTIO
 
 }
 
-void TStdContainerManager::UnRegister(TStdContainerManaged* pContainer) // FUNCTION: SHH 0x100a6330
+void TStdContainerManager::UnRegister(TStdContainerManaged* pContainer) // FUNCTION: SHH 0x100a6330 // STUB: SHH360 0x827d0140
 {
 	RemoveItem(pContainer);
 
@@ -293,7 +293,7 @@ void TStdContainerManager::UnRegister(TStdContainerManaged* pContainer) // FUNCT
 
 }
 
-void TStdContainerManager::AddItem(TStdContainerManaged* pContainer) // FUNCTION: SHH 0x100a6350
+void TStdContainerManager::AddItem(TStdContainerManaged* pContainer) // FUNCTION: SHH 0x100a6350 // STUB: SHH360 0x827cff00
 {
 	ASSERT(m_pCritSec);
 
@@ -326,7 +326,7 @@ void TStdContainerManager::AddItem(TStdContainerManaged* pContainer) // FUNCTION
 }
 
 
-void TStdContainerManager::RemoveItem(TStdContainerManaged* pContainer) // FUNCTION: SHH 0x100a64c0
+void TStdContainerManager::RemoveItem(TStdContainerManaged* pContainer) // FUNCTION: SHH 0x100a64c0 // STUB: SHH360 0x827d0048
 {
 	ASSERT(m_pCritSec);
 
@@ -347,16 +347,16 @@ void TStdContainerManager::RemoveItem(TStdContainerManaged* pContainer) // FUNCT
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x100a68d0 ??_ETStdContainerManaged@@MAEPAXI@Z
 
-// FUNCTION: SHH 0x100a6910 ??Eiterator@?$THashInternal@PAUTStdContainerManaged@@@@QAEAAU01@XZ
-// FUNCTION: SHH 0x100a69e0 ??0iterator@?$THashInternal@PAUTStdContainerManaged@@@@QAE@PAU1@@Z
-// FUNCTION: SHH 0x100a6a30 ??Eiterator@?$THashInternal@PAUTStdContainerManaged@@@@QAE?AU01@H@Z
-// FUNCTION: SHH 0x100a6aa0 ??1?$THashInternal@PAUTStdContainerManaged@@@@QAE@XZ
-// FUNCTION: SHH 0x100a6af0 ?SetDivisor@?$THashInternal@PAUTStdContainerManaged@@@@QAEXI@Z
-// FUNCTION: SHH 0x100a6d60 ?Insert@?$THashInternal@PAUTStdContainerManaged@@@@QAE_NIPAUTStdContainerManaged@@@Z
-// FUNCTION: SHH 0x100a6df0 ?Contains@?$THashInternal@PAUTStdContainerManaged@@@@QAE_NI@Z
-// FUNCTION: SHH 0x100a6e70 ?Remove@?$THashInternal@PAUTStdContainerManaged@@@@QAE_NI@Z
-// FUNCTION: SHH 0x100a6f50 ?PreAllocate@?$THashInternal@PAUTStdContainerManaged@@@@QAEXI@Z
-// FUNCTION: SHH 0x100a7030 ?OnMapUnload@?$THashInternal@PAUTStdContainerManaged@@@@QAEXXZ
-// FUNCTION: SHH 0x100a7110 ?FindItem@?$THashInternal@PAUTStdContainerManaged@@@@QAE?AUiterator@1@I@Z
-// FUNCTION: SHH 0x100a71d0 ?AllocNode@?$THashInternal@PAUTStdContainerManaged@@@@IAEPAXXZ
-// FUNCTION: SHH 0x100a7240 ?Clear@?$THashInternal@PAUTStdContainerManaged@@@@QAEXXZ
+// FUNCTION: SHH 0x100a6910 ??Eiterator@?$THashInternal@PAUTStdContainerManaged@@@@QAEAAU01@XZ // FUNCTION: SHH360 0x827cf060
+// FUNCTION: SHH 0x100a69e0 ??0iterator@?$THashInternal@PAUTStdContainerManaged@@@@QAE@PAU1@@Z // FUNCTION: SHH360 0x827cf6d8
+// FUNCTION: SHH 0x100a6a30 ??Eiterator@?$THashInternal@PAUTStdContainerManaged@@@@QAE?AU01@H@Z // FUNCTION: SHH360 0x827cf508
+// FUNCTION: SHH 0x100a6aa0 ??1?$THashInternal@PAUTStdContainerManaged@@@@QAE@XZ // FUNCTION: SHH360 0x827cf720
+// FUNCTION: SHH 0x100a6af0 ?SetDivisor@?$THashInternal@PAUTStdContainerManaged@@@@QAEXI@Z // FUNCTION: SHH360 0x827cf160
+// FUNCTION: SHH 0x100a6d60 ?Insert@?$THashInternal@PAUTStdContainerManaged@@@@QAE_NIPAUTStdContainerManaged@@@Z // FUNCTION: SHH360 0x827cf558
+// FUNCTION: SHH 0x100a6df0 ?Contains@?$THashInternal@PAUTStdContainerManaged@@@@QAE_NI@Z // FUNCTION: SHH360 0x827cfe80
+// FUNCTION: SHH 0x100a6e70 ?Remove@?$THashInternal@PAUTStdContainerManaged@@@@QAE_NI@Z // FUNCTION: SHH360 0x827cf5f8
+// FUNCTION: SHH 0x100a6f50 ?PreAllocate@?$THashInternal@PAUTStdContainerManaged@@@@QAEXI@Z // FUNCTION: SHH360 0x827cf2b8
+// FUNCTION: SHH 0x100a7030 ?OnMapUnload@?$THashInternal@PAUTStdContainerManaged@@@@QAEXXZ // FUNCTION: SHH360 0x827cf378
+// FUNCTION: SHH 0x100a7110 ?FindItem@?$THashInternal@PAUTStdContainerManaged@@@@QAE?AUiterator@1@I@Z // FUNCTION: SHH360 0x827cf8e0
+// FUNCTION: SHH 0x100a71d0 ?AllocNode@?$THashInternal@PAUTStdContainerManaged@@@@IAEPAXXZ // FUNCTION: SHH360 0x827cf428
+// FUNCTION: SHH 0x100a7240 ?Clear@?$THashInternal@PAUTStdContainerManaged@@@@QAEXXZ // FUNCTION: SHH360 0x827cf498

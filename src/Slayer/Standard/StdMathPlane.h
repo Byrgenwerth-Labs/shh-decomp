@@ -9,9 +9,9 @@ __declspec(align(16)) struct TPlane
 	float d;
 
 	TPlane() {} TPlane(const TVector& pA, const TVector& pB, const TVector& pC) { Compute(pA, pB, pC, 0.0f); }
-	TPlane(const TPlane& pSrc) { n = pSrc.n; d = pSrc.d; } // FUNCTION: SHH 0x10c8d230
+	TPlane(const TPlane& pSrc) { n = pSrc.n; d = pSrc.d; } // FUNCTION: SHH 0x10c8d230 // FUNCTION: SHH360 0x827c2988
 	TPlane(const TVector& pNormal, const TVector& pPoint) { n = pNormal; d = pNormal ^ pPoint; } const TVector* Get_Vector3() const { return reinterpret_cast<const TVector*>(this); } TVector* Get_Vector3() { return reinterpret_cast<TVector*>(this); }
-	TPlane(const TVector& pN, float pD) { Set(pN, pD); } // FUNCTION: SHH 0x10c91950
+	TPlane(const TVector& pN, float pD) { Set(pN, pD); } // FUNCTION: SHH 0x10c91950 // FUNCTION: SHH360 0x827c6d68
 	void Set(const TVector& pNormal, const TVector& pPoint);
 	void Set(const TVector& pN, float pD);
 	void Compute(const TVector& pA, const TVector& pB, const TVector& pC, float fOffset);
@@ -22,12 +22,12 @@ __declspec(align(16)) struct TPlane
 	void ProjectPoint(TVector& vPoint) const;
 	void PointOnPlane(TVector& pResult, const TVector& pPoint) const;
 	bool IntersectLineSegment(TVector* pIntersect, const TVector& pA, const TVector& pB);
-	void ProjectVector(TVector& Projected, const TVector& Vector) const // FUNCTION: SHH 0x103d8920
+	void ProjectVector(TVector& Projected, const TVector& Vector) const // FUNCTION: SHH 0x103d8920 // FUNCTION: SHH360 0x8242bef0
 	{
 		Projected = Vector - TVector(n * (Vector ^ TVector(n)));
 	}
 	void IntersectLine(TVector& pResult, const TVector& pDir, const TVector& pOrigin);
-	TPlane operator-() const // FUNCTION: SHH 0x110e2c70
+	TPlane operator-() const // FUNCTION: SHH 0x110e2c70 // FUNCTION: SHH360 0x8290caf8
 	{
 		return TPlane(TVector(TVectorP(-n.x, -n.y, -n.z)), -d);
 	}
@@ -39,13 +39,13 @@ inline void TPlane::Set(const TVector& pNormal, const TVector& pPoint)
 	d = pNormal ^ pPoint;
 }
 
-inline void TPlane::Set(const TVector& pN, float pD) // FUNCTION: SHH 0x10c8b260
+inline void TPlane::Set(const TVector& pN, float pD) // FUNCTION: SHH 0x10c8b260 // FUNCTION: SHH360 0x825278b0
 {
 	n = pN;
 	d = pD;
 }
 
-inline void TPlane::Compute(const TVector& v1, const TVector& v2, const TVector& v3, float epsilon) // FUNCTION: SHH 0x10509440
+inline void TPlane::Compute(const TVector& v1, const TVector& v2, const TVector& v3, float epsilon) // FUNCTION: SHH 0x10509440 // STUB: SHH360 0x82527c28
 {
 	TVector d1 = v2 - v1;
 	TVector d2 = v2 - v3;
@@ -71,30 +71,30 @@ inline void TPlane::Compute(const TVector& v1, const TVector& v2, const TVector&
 	}
 }
 
-inline float TPlane::operator*(const TVector& pVec) const // FUNCTION: SHH 0x10509390
+inline float TPlane::operator*(const TVector& pVec) const // FUNCTION: SHH 0x10509390 // STUB: SHH360 0x82527a38
 {
 	TVector normal(n);
 	float dot = normal ^ pVec;
 	return dot - d;
 }
-inline bool TPlane::IsPointInside(const TVector& v, float fEpsilon) const // FUNCTION: SHH 0x10c8b2c0
+inline bool TPlane::IsPointInside(const TVector& v, float fEpsilon) const // FUNCTION: SHH 0x10c8b2c0 // STUB: SHH360 0x827bc130
 {
 	TVector normal(n.x, n.y, n.z);
 	float dot = v.x * normal.x + v.y * normal.y + v.z * normal.z;
 	return dot < d + fEpsilon;
 }
 
-inline void TPlane::ProjectPoint(TVector& vPoint) const // FUNCTION: SHH 0x105092d0
+inline void TPlane::ProjectPoint(TVector& vPoint) const // FUNCTION: SHH 0x105092d0 // STUB: SHH360 0x82527a68
 {
 	vPoint -= TVector(n * (*this * vPoint));
 }
 
-inline void TPlane::PointOnPlane(TVector& pResult, const TVector& pPoint) const // FUNCTION: SHH 0x103324b0
+inline void TPlane::PointOnPlane(TVector& pResult, const TVector& pPoint) const // FUNCTION: SHH 0x103324b0 // FUNCTION: SHH360 0x823f6e18
 {
 	pResult = pPoint - n * DistanceToPlane(pPoint);
 }
 
-inline bool TPlane::IntersectLineSegment(TVector* pIntersect, const TVector& pA, const TVector& pB) // FUNCTION: SHH 0x10332590
+inline bool TPlane::IntersectLineSegment(TVector* pIntersect, const TVector& pA, const TVector& pB) // FUNCTION: SHH 0x10332590 // FUNCTION: SHH360 0x823f6e80
 {
 	TVector dir = pB - pA;
 	float num = -(n ^ TVectorP(pA)) + d;
@@ -119,7 +119,7 @@ inline void TPlane::IntersectLine(TVector& pResult, const TVector& pDir, const T
 struct TMatrix4;
 void Matrix4Transform(TVector* pDst, const TMatrix4* pMtx, const TVector* pSrc);
 
-inline void Matrix4Transform(TPlane* pDst, const TMatrix4* pMatrix, const TPlane* pSrc) // FUNCTION: SHH 0x10508950
+inline void Matrix4Transform(TPlane* pDst, const TMatrix4* pMatrix, const TPlane* pSrc) // FUNCTION: SHH 0x10508950 // FUNCTION: SHH360 0x82527d50
 {
 	TVectorP absNormal(pSrc->n);
 	if (absNormal.x < 0.0)
@@ -178,7 +178,7 @@ inline void Matrix4Transform(TPlane* pDst, const TMatrix4* pMatrix, const TPlane
 	pDst->Compute(w1, w2, w3, 0.0f);
 }
 
-inline TArchive& operator<<(TArchive& archive, TPlane& plane) // FUNCTION: SHH 0x110fd120
+inline TArchive& operator<<(TArchive& archive, TPlane& plane) // FUNCTION: SHH 0x110fd120 // FUNCTION: SHH360 0x8291e1c0
 {
 	archive.LabelBegin("TPlane");
 	archive << plane.n << plane.d;

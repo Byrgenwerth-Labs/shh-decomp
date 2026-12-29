@@ -7,7 +7,7 @@
 #include "../../../Slayer/Engine/eGraphics/Geometry/RndModel.hpp"
 #include "../../../Slayer/Engine/eGraphics/Scene/RndScene.h"
 
-INSTANCE_IMPLEMENT(IMorphObject, IAnimatedMesh) // FUNCTION: SHH 0x102affa0 // FUNCTION: SHH 0x102affb0 // FUNCTION: SHH 0x102affc0 // FUNCTION: SHH 0x102affd0 // FUNCTION: SHH 0x102affe0
+INSTANCE_IMPLEMENT(IMorphObject, IAnimatedMesh) // FUNCTION: SHH 0x102affa0 // FUNCTION: SHH 0x102affb0 // FUNCTION: SHH 0x102affc0 // FUNCTION: SHH 0x102affd0 // FUNCTION: SHH 0x102affe0 // FUNCTION: SHH360 0x8238f730 // FUNCTION: SHH360 0x8238f740 // FUNCTION: SHH360 0x8238f750 // FUNCTION: SHH360 0x8238f758 // STUB: SHH360 0x8238f768
 
 
 
@@ -19,7 +19,7 @@ INSTANCE_IMPLEMENT(IMorphObject, IAnimatedMesh) // FUNCTION: SHH 0x102affa0 // F
 
 
 
-IMorphObject::IMorphObject() : m_pMaterialBlendControl(0), m_pMorphedMesh(0), m_IsMaterialBlendAutomatic(true) // FUNCTION: SHH 0x102b0020
+IMorphObject::IMorphObject() : m_pMaterialBlendControl(0), m_pMorphedMesh(0), m_IsMaterialBlendAutomatic(true) // FUNCTION: SHH 0x102b0020 // FUNCTION: SHH360 0x8238f9f8
 {
 
 	m_MorphedMeshSpec.m_file.SetPath("");
@@ -29,7 +29,7 @@ IMorphObject::IMorphObject() : m_pMaterialBlendControl(0), m_pMorphedMesh(0), m_
 
 
 
-IMorphObject::~IMorphObject() // FUNCTION: SHH 0x102b00d0
+IMorphObject::~IMorphObject() // FUNCTION: SHH 0x102b00d0 // FUNCTION: SHH360 0x8238fc30
 {
 }
 
@@ -48,7 +48,7 @@ void IMorphObject::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNC
 
 
 
-void IMorphObject::Prop_Serialize() // FUNCTION: SHH 0x102b02a0
+void IMorphObject::Prop_Serialize() // FUNCTION: SHH 0x102b02a0 // FUNCTION: SHH360 0x823902a0
 {
 	Parent::Prop_Serialize();
 
@@ -63,7 +63,7 @@ void IMorphObject::Prop_Serialize() // FUNCTION: SHH 0x102b02a0
 
 
 
-bool IMorphObject::Init() // FUNCTION: SHH 0x102b0380
+bool IMorphObject::Init() // FUNCTION: SHH 0x102b0380 // FUNCTION: SHH360 0x8238fc78
 {
 	if (!Parent::Init())
 		return false;
@@ -83,7 +83,7 @@ bool IMorphObject::Init() // FUNCTION: SHH 0x102b0380
 
 
 
-void IMorphObject::Tick(const TGTickParams& params) // FUNCTION: SHH 0x102b0550
+void IMorphObject::Tick(const TGTickParams& params) // FUNCTION: SHH 0x102b0550 // FUNCTION: SHH360 0x8238f7a0
 {
 	Parent::Tick(params);
 }
@@ -93,7 +93,7 @@ void IMorphObject::Tick(const TGTickParams& params) // FUNCTION: SHH 0x102b0550
 
 
 
-void IMorphObject::Trigger() // FUNCTION: SHH 0x102b0570
+void IMorphObject::Trigger() // FUNCTION: SHH 0x102b0570 // FUNCTION: SHH360 0x8238ff60
 {
 	Parent::Trigger();
 
@@ -105,7 +105,7 @@ void IMorphObject::Trigger() // FUNCTION: SHH 0x102b0570
 
 
 
-void IMorphObject::UnTrigger() // FUNCTION: SHH 0x102b05e0
+void IMorphObject::UnTrigger() // FUNCTION: SHH 0x102b05e0 // FUNCTION: SHH360 0x8238ffd0
 {
 	Parent::UnTrigger();
 
@@ -117,7 +117,7 @@ void IMorphObject::UnTrigger() // FUNCTION: SHH 0x102b05e0
 
 
 
-void IMorphObject::Event_OnEnd() // FUNCTION: SHH 0x102b0650
+void IMorphObject::Event_OnEnd() // FUNCTION: SHH 0x102b0650 // STUB: SHH360 0x82390040
 {
 	if (!m_pMorphedMesh)
 		return;
@@ -133,6 +133,6 @@ void IMorphObject::Event_OnEnd() // FUNCTION: SHH 0x102b0650
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x102b0bf0 ??_GIMorphObject@@UAEPAXI@Z
-// FUNCTION: SHH 0x102b0c30 ??1TGMMeshSpec@@QAE@XZ
-// FUNCTION: SHH 0x102b10b0 ??_E?$TScriptDefTemplate@UIMorphObject@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x102b0bf0 ??_GIMorphObject@@UAEPAXI@Z // FUNCTION: SHH360 0x8238fef8
+// FUNCTION: SHH 0x102b0c30 ??1TGMMeshSpec@@QAE@XZ // FUNCTION: SHH360 0x8238f798
+// FUNCTION: SHH 0x102b10b0 ??_E?$TScriptDefTemplate@UIMorphObject@@@@UAEPAXI@Z // STUB: SHH360 0x8238f8d8

@@ -20,14 +20,14 @@ public:
 	static void* operator new(unsigned int size) { return TRndStackPool::Alloc(size, RND_MEM_ALIGN_16); }
 	static void operator delete(void* ptr) {}
 RND_PROTECTED:
-	virtual TRndVisualHint* Duplicate() // FUNCTION: SHH 0x102acba0
+	virtual TRndVisualHint* Duplicate() // FUNCTION: SHH 0x102acba0 // STUB: SHH360 0x8238b330
 	{
 		TRndVisualHint_Lerp* pHint = new TRndVisualHint_Lerp(this);
 		return pHint;
 	}
 };
 
-inline void TRndRenderable::VisualHint_Lerp(const float percentile, const TResource<TRndMaterial>& pMaterial) // FUNCTION: SHH 0x102acad0
+inline void TRndRenderable::VisualHint_Lerp(const float percentile, const TResource<TRndMaterial>& pMaterial) // FUNCTION: SHH 0x102acad0 // FUNCTION: SHH360 0x8238b3d0
 {
 	AddVisualHintToMaterial(pMaterial, new TRndVisualHint_Lerp(percentile));
 }

@@ -3,7 +3,7 @@
 #include "TInstRenderData.h"
 #include "StdDynArray.hpp"
 #include <limits.h>
-INSTANCE_IMPLEMENT(ITextureSwap, IEntity) // FUNCTION: SHH 0x10381fc0 // FUNCTION: SHH 0x10381fd0 // FUNCTION: SHH 0x10381fe0 // FUNCTION: SHH 0x10381ff0 // FUNCTION: SHH 0x10382000
+INSTANCE_IMPLEMENT(ITextureSwap, IEntity) // FUNCTION: SHH 0x10381fc0 // FUNCTION: SHH 0x10381fd0 // FUNCTION: SHH 0x10381fe0 // FUNCTION: SHH 0x10381ff0 // FUNCTION: SHH 0x10382000 // FUNCTION: SHH360 0x824249c8 // FUNCTION: SHH360 0x824249d8 // FUNCTION: SHH360 0x824249e8 // FUNCTION: SHH360 0x824249f0 // STUB: SHH360 0x82424a00
 // include: c:\slayer\pc\slayer\engine\egraphics
 #include "../../../Slayer/StdGlobal/EGInterface.h"
 #include "../../../Slayer/Engine/eGraphics/material/RndTexture.h"
@@ -12,16 +12,16 @@ INSTANCE_IMPLEMENT(ITextureSwap, IEntity) // FUNCTION: SHH 0x10381fc0 // FUNCTIO
 #include "../../../Slayer/Engine/eGraphics/Geometry/RndModel.hpp"
 #include "../../../Slayer/Engine/eGraphics/Geometry/RndMesh.h"
 static inline TResourceManager* IResource() { return StdGetInterface()->base.pIF->pRes; }
-ITextureSwap::ITextureSwap() : m_TextureName(""), m_TextureNdx(0), m_MaterialNdx(0), m_MeshNdx(0), m_TextureHandle(0) // FUNCTION: SHH 0x10382040
+ITextureSwap::ITextureSwap() : m_TextureName(""), m_TextureNdx(0), m_MaterialNdx(0), m_MeshNdx(0), m_TextureHandle(0) // FUNCTION: SHH 0x10382040 // FUNCTION: SHH360 0x82424c60
 {
 }
-ITextureSwap::~ITextureSwap() // FUNCTION: SHH 0x10382120
+ITextureSwap::~ITextureSwap() // FUNCTION: SHH 0x10382120 // FUNCTION: SHH360 0x82424df0
 {
 	if (m_TextureHandle.IsPtrValid())
 		IResource()->Unlock(m_TextureHandle.m_pResBase, false, false);
 }
 
-bool ITextureSwap::Init() // FUNCTION: SHH 0x10382200
+bool ITextureSwap::Init() // FUNCTION: SHH 0x10382200 // FUNCTION: SHH360 0x82424e90
 {
 	TFileName fileName(m_TextureName.GetBufPtr());
 	m_TextureHandle = TRndTexture::CreateFromAsset(fileName.GetFile(REMOVE_EXT));
@@ -33,12 +33,12 @@ bool ITextureSwap::Init() // FUNCTION: SHH 0x10382200
 	return true;
 }
 
-void ITextureSwap::PreCache() // FUNCTION: SHH 0x10382370
+void ITextureSwap::PreCache() // FUNCTION: SHH 0x10382370 // FUNCTION: SHH360 0x82424a30
 {
 	StdGetInterface()->base.pIF->pRes->PreCache(m_TextureName, RESOURCETYPE_TEXTURE, 0);
 }
 
-void ITextureSwap::Prop_Serialize() // FUNCTION: SHH 0x103823e0
+void ITextureSwap::Prop_Serialize() // FUNCTION: SHH 0x103823e0 // FUNCTION: SHH360 0x82425a28
 {
 	Parent::Prop_Serialize();
 
@@ -98,7 +98,7 @@ void ITextureSwap::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNC
 
 
 
-void ITextureSwap::Trigger() // FUNCTION: SHH 0x10382700
+void ITextureSwap::Trigger() // FUNCTION: SHH 0x10382700 // STUB: SHH360 0x82425158
 {
 	if (!m_TextureHandle.IsPtrValid() || m_pObject.GetPtr() == 0)
 		return;
@@ -173,5 +173,5 @@ void ITextureSwap::Trigger() // FUNCTION: SHH 0x10382700
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10383590 ??_GITextureSwap@@UAEPAXI@Z
-// FUNCTION: SHH 0x10383a50 ??_E?$TScriptDefTemplate@UITextureSwap@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10383590 ??_GITextureSwap@@UAEPAXI@Z // FUNCTION: SHH360 0x82425108
+// FUNCTION: SHH 0x10383a50 ??_E?$TScriptDefTemplate@UITextureSwap@@@@UAEPAXI@Z // STUB: SHH360 0x82424bc8

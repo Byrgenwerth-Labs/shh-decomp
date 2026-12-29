@@ -225,7 +225,7 @@ inline void TReactionRule::SetDamageTicks(int& setDamageTicks) const
 	else if (fDamage & DAMAGE_SPECIFIED)
 		setDamageTicks = 0;
 }
-inline TReactionRule& TReactionRule::operator=(const TReactionRule& in) // FUNCTION: SHH 0x1070efb0
+inline TReactionRule& TReactionRule::operator=(const TReactionRule& in) // FUNCTION: SHH 0x1070efb0 // FUNCTION: SHH360 0x82686920
 {
 	flagAttacker[0] = in.flagAttacker[0];
 	flagAttacker[1] = in.flagAttacker[1];
@@ -278,7 +278,7 @@ inline TReactionRule& TReactionRule::operator=(const TReactionRule& in) // FUNCT
 
 
 
-inline int TReactionRule::GetDamage(const TAttackInfo* pAttack) const // FUNCTION: SHH 0x1053b300
+inline int TReactionRule::GetDamage(const TAttackInfo* pAttack) const // FUNCTION: SHH 0x1053b300 // FUNCTION: SHH360 0x82538690
 {
 
 	if (fDamage & DAMAGE_SPECIFIED)
@@ -307,7 +307,7 @@ struct TCSVStringTable;
 
 struct TReactionGenericTable : public TGenericTable
 {
-	virtual ~TReactionGenericTable() {} // FUNCTION: SHH 0x1070ecb0
+	virtual ~TReactionGenericTable() {} // FUNCTION: SHH 0x1070ecb0 // FUNCTION: SHH360 0x826856f8
 	virtual bool Detect(const TAttackCollision&, TReaction&, unsigned int&, const TBitField<96>&,
 		const TBitField<96>*, TArray<TString>&, const TArray<TString>&,
 		const TAttackInfo*, const TGReactionConditionChecker&) = 0;
@@ -391,7 +391,7 @@ struct TReaction
 	TString strCharacterSkinDamageType;
 	TIDString woundDamageType;
 
-	TReaction() {} // FUNCTION: SHH 0x1053ac80
+	TReaction() {} // FUNCTION: SHH 0x1053ac80 // FUNCTION: SHH360 0x82536930
 	TReaction(const TReaction& source);
 	void Clear();
 	void SwapDefenderAttacker();
@@ -402,7 +402,7 @@ struct ICharacter;
 
 struct TReactionExt : public TReaction
 {
-	virtual int GetType() const { return 0; } // FUNCTION: SHH 0x1053b240
+	virtual int GetType() const { return 0; } // FUNCTION: SHH 0x1053b240 // FUNCTION: SHH360 0x82538678
 	IObject* pAttacker;
 	ICharacter* pDefender;
 };
@@ -422,7 +422,7 @@ struct TReactionExt : public TReaction
 
 
 
-inline const char* TReactionTable::Get_String(short index) const // FUNCTION: SHH 0x1070ee90
+inline const char* TReactionTable::Get_String(short index) const // FUNCTION: SHH 0x1070ee90 // FUNCTION: SHH360 0x82685708
 {
 	ASSERT(( m_pTableData + m_TableDataSize ) > ( m_pTableData + offset_string + index * sizeof( short ) ));
 	short offset = ((short*)(m_pTableData + offset_string))[index];
@@ -432,7 +432,7 @@ inline const char* TReactionTable::Get_String(short index) const // FUNCTION: SH
 }
 
 
-inline const char* TReactionTable::Get_SoundString(short index) // FUNCTION: SHH 0x1070ed70
+inline const char* TReactionTable::Get_SoundString(short index) // FUNCTION: SHH 0x1070ed70 // FUNCTION: SHH360 0x826857b8
 {
 	ASSERT(( m_pTableData + m_TableDataSize ) > ( m_pTableData + offset_sound + index * sizeof( short ) ));
 	short offset = ((short*)(m_pTableData + offset_sound))[index];

@@ -21,7 +21,7 @@
 
 
 
-StdAudio::StdAudioSample::StdAudioSample() // FUNCTION: SHH 0x10c5b060
+StdAudio::StdAudioSample::StdAudioSample() // FUNCTION: SHH 0x10c5b060 // STUB: SHH360 0x82bd6310
 {
 	m_nReadHead = 0;
 	m_Length = 0;
@@ -33,12 +33,12 @@ StdAudio::StdAudioSample::StdAudioSample() // FUNCTION: SHH 0x10c5b060
 
 
 
-StdAudio::StdAudioSample::~StdAudioSample() // FUNCTION: SHH 0x10c5b110
+StdAudio::StdAudioSample::~StdAudioSample() // FUNCTION: SHH 0x10c5b110 // STUB: SHH360 0x82bd6b08
 {
 	FreeBuffer();
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioSample::LoadAsStdFile() // FUNCTION: SHH 0x10c5b180
+StdAudio::SA_ERROR StdAudio::StdAudioSample::LoadAsStdFile() // FUNCTION: SHH 0x10c5b180 // STUB: SHH360 0x82bd63b0
 {
 	unsigned int nFileLength;
 
@@ -95,7 +95,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioSample::LoadAsStdFile() // FUNCTION: SHH 0x
 }
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioSample::LoadAsResource() // FUNCTION: SHH 0x10c5b560
+StdAudio::SA_ERROR StdAudio::StdAudioSample::LoadAsResource() // FUNCTION: SHH 0x10c5b560 // STUB: SHH360 0x82bd6b70
 {
 	if (m_pContext->GetFileAccessMethod() == SA_USING_RESOURCE_MANAGER)
 	{
@@ -147,7 +147,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioSample::LoadAsResource() // FUNCTION: SHH 0
 	}
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioSample::Prebuffer() // FUNCTION: SHH 0x10c5b9a0
+StdAudio::SA_ERROR StdAudio::StdAudioSample::Prebuffer() // FUNCTION: SHH 0x10c5b9a0 // STUB: SHH360 0x82bd6e20
 {
 	if (m_pContext->GetFileAccessMethod() == SA_USING_RESOURCE_MANAGER)
 	{
@@ -180,12 +180,12 @@ StdAudio::SA_ERROR StdAudio::StdAudioSample::Prebuffer() // FUNCTION: SHH 0x10c5
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioSample::Prebuffer(StdAudio::StdAudioString fileName) // FUNCTION: SHH 0x10c5b9e0
+StdAudio::SA_ERROR StdAudio::StdAudioSample::Prebuffer(StdAudio::StdAudioString fileName) // FUNCTION: SHH 0x10c5b9e0 // STUB: SHH360 0x82bd6038
 {
 	m_FileName = fileName;
 	return Prebuffer();
 }
-void StdAudio::StdAudioSample::FreeBuffer() // FUNCTION: SHH 0x10c5ba50
+void StdAudio::StdAudioSample::FreeBuffer() // FUNCTION: SHH 0x10c5ba50 // STUB: SHH360 0x82bd6598
 {
 	if (m_pBuffer)
 	{
@@ -207,7 +207,7 @@ void StdAudio::StdAudioSample::FreeBuffer() // FUNCTION: SHH 0x10c5ba50
 		m_pBuffer = 0;
 	}
 }
-unsigned int StdAudio::StdAudioSample::GetDataLength() // FUNCTION: SHH 0x10c5bb10
+unsigned int StdAudio::StdAudioSample::GetDataLength() // FUNCTION: SHH 0x10c5bb10 // STUB: SHH360 0x82bd6098
 {
 	if (m_Length)
 		return m_Length;
@@ -215,7 +215,7 @@ unsigned int StdAudio::StdAudioSample::GetDataLength() // FUNCTION: SHH 0x10c5bb
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioSample::Reset() // FUNCTION: SHH 0x10c5bb40
+StdAudio::SA_ERROR StdAudio::StdAudioSample::Reset() // FUNCTION: SHH 0x10c5bb40 // STUB: SHH360 0x82bd60b0
 {
 	m_nReadHead = 0;
 	return StdAudioProcess::Reset();
@@ -223,7 +223,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioSample::Reset() // FUNCTION: SHH 0x10c5bb40
 }
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioSample::ProcessEvent(StdAudio::StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c5bb60
+StdAudio::SA_ERROR StdAudio::StdAudioSample::ProcessEvent(StdAudio::StdAudioEvent* pCurrentEvent) // FUNCTION: SHH 0x10c5bb60 // FUNCTION: SHH360 0x82bd60c0
 {
 	switch (pCurrentEvent->m_EventType)
 	{
@@ -241,7 +241,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioSample::ProcessEvent(StdAudio::StdAudioEven
 }
 
 
-StdAudio::SA_ERROR StdAudio::StdAudioSample::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c5bb90
+StdAudio::SA_ERROR StdAudio::StdAudioSample::Heartbeat(const double& timeToWork) // FUNCTION: SHH 0x10c5bb90 // STUB: SHH360 0x82bd6e90
 {
 	char* pbOutput;
 	unsigned int nActualSamples;
@@ -319,7 +319,7 @@ StdAudio::SA_ERROR StdAudio::StdAudioSample::Heartbeat(const double& timeToWork)
 
 
 
-void StdAudio::StdAudioSample::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c5bd80
+void StdAudio::StdAudioSample::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c5bd80 // STUB: SHH360 0x82bd7108
 {
 	StdAudioProcess::XML_Serialize(f);
 
@@ -344,7 +344,7 @@ void StdAudio::StdAudioSample::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTI
 	}
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioSample::Attach() // FUNCTION: SHH 0x10c5bf10
+StdAudio::SA_ERROR StdAudio::StdAudioSample::Attach() // FUNCTION: SHH 0x10c5bf10 // STUB: SHH360 0x82bd6650
 {
 	if (m_FileName == "")
 		return SA_ERROR_CANNOT_ATTACH;
@@ -376,14 +376,14 @@ StdAudio::SA_ERROR StdAudio::StdAudioSample::Attach() // FUNCTION: SHH 0x10c5bf1
 
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioSample::Detach() // FUNCTION: SHH 0x10c5c020
+StdAudio::SA_ERROR StdAudio::StdAudioSample::Detach() // FUNCTION: SHH 0x10c5c020 // STUB: SHH360 0x82bd6768
 {
 	m_pbOutput = 0;
 	FreeBuffer();
 	return SA_ERROR_OK;
 }
 
-StdAudio::SA_ERROR StdAudio::StdAudioSample::CreatePlugs() // FUNCTION: SHH 0x10c5c040
+StdAudio::SA_ERROR StdAudio::StdAudioSample::CreatePlugs() // FUNCTION: SHH 0x10c5c040 // STUB: SHH360 0x82bd6798
 { // The allocator's temporary frame differs, and the map extent includes an adjacent XML helper.
 	StdAudioGroup* pgOutputs = 0;
 	StdAudioPlug* pplOutput = 0;
@@ -433,10 +433,10 @@ StdAudio::SA_ERROR StdAudio::StdAudioSample::CreatePlugs() // FUNCTION: SHH 0x10
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10c5c8a0 ??1StdAudioEmitter@StdAudio@@UAE@XZ
-// FUNCTION: SHH 0x10c5c9e0 ??_GStdAudioSource@StdAudio@@UAEPAXI@Z
-// FUNCTION: SHH 0x10c5ca40 ??_GStdAudioSample@StdAudio@@UAEPAXI@Z
+// FUNCTION: SHH 0x10c5c9e0 ??_GStdAudioSource@StdAudio@@UAEPAXI@Z // STUB: SHH360 0x82bd62a0
+// FUNCTION: SHH 0x10c5ca40 ??_GStdAudioSample@StdAudio@@UAEPAXI@Z // STUB: SHH360 0x82bd7080
 
-// FUNCTION: SHH 0x10c5ca80 ?AcquireInputBuffer@?$StdAudioPatchBase@D@StdAudio@@QAE?AW4SA_ERROR@2@IPAPADAAI@Z
+// FUNCTION: SHH 0x10c5ca80 ?AcquireInputBuffer@?$StdAudioPatchBase@D@StdAudio@@QAE?AW4SA_ERROR@2@IPAPADAAI@Z // STUB: SHH360 0x82bd68f8
 // Recover the byte patch's input-buffer template.
-// FUNCTION: SHH 0x10c5cd20 ?ReleaseInputBuffer@?$StdAudioPatchBase@D@StdAudio@@QAE?AW4SA_ERROR@2@XZ
+// FUNCTION: SHH 0x10c5cd20 ?ReleaseInputBuffer@?$StdAudioPatchBase@D@StdAudio@@QAE?AW4SA_ERROR@2@XZ // STUB: SHH360 0x82bd60c8
 // Recover the byte patch's release template.

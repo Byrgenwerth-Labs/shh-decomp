@@ -4,14 +4,14 @@
 #include "../../../Standard/StdMem_Track.h"
 
 
-TRndMemImage::TRndMemImage() // FUNCTION: SHH 0x1114fcb0
+TRndMemImage::TRndMemImage() // FUNCTION: SHH 0x1114fcb0 // FUNCTION: SHH360 0x8296dab8
 {
 	m_pHeader = 0;
 }
 
 
 
-TRndMemImage::~TRndMemImage() // FUNCTION: SHH 0x1114fce0
+TRndMemImage::~TRndMemImage() // FUNCTION: SHH 0x1114fce0 // FUNCTION: SHH360 0x8296dad0
 {
 	if (m_pHeader)
 	{
@@ -47,7 +47,7 @@ struct TRndMemImageLocalPointer
 };
 
 
-void TRndMemImage::Init() // FUNCTION: SHH 0x1114fdb0
+void TRndMemImage::Init() // FUNCTION: SHH 0x1114fdb0 // STUB: SHH360 0x8296e060
 {
 	s_pNumVTablePointers[RND_MEMIMAGECLASS_NONE] = 0;
 	s_ppVTablePointers[RND_MEMIMAGECLASS_NONE] = 0;
@@ -108,7 +108,7 @@ void TRndMemImage::Init() // FUNCTION: SHH 0x1114fdb0
 
 
 
-void TRndMemImage::Shutdown() // FUNCTION: SHH 0x11150170
+void TRndMemImage::Shutdown() // FUNCTION: SHH 0x11150170 // FUNCTION: SHH360 0x8296dba0
 {
 	for (unsigned int i = 0; i < sizeof(s_pNumVTablePointers) / sizeof(s_pNumVTablePointers[0]); ++i)
 	{
@@ -120,7 +120,7 @@ void TRndMemImage::Shutdown() // FUNCTION: SHH 0x11150170
 
 
 
-void TRndMemImage::LoadHeader(TArchive& archive) // FUNCTION: SHH 0x111501d0
+void TRndMemImage::LoadHeader(TArchive& archive) // FUNCTION: SHH 0x111501d0 // FUNCTION: SHH360 0x8296dbf0
 {
 	unsigned int size;
 	archive << size;
@@ -148,7 +148,7 @@ void TRndMemImage::LoadHeader(TArchive& archive) // FUNCTION: SHH 0x111501d0
 
 
 }
-unsigned int TRndMemImage::GetAllocationGroupSize(unsigned int allocationGroupID) // FUNCTION: SHH 0x11150350
+unsigned int TRndMemImage::GetAllocationGroupSize(unsigned int allocationGroupID) // FUNCTION: SHH 0x11150350 // FUNCTION: SHH360 0x8296dd68
 {
 	ASSERTMSG(allocationGroupID < m_pHeader->m_numAllocationGroups, "Invalid allocation group ID");
 	return m_pHeader->m_pAllocationGroups[allocationGroupID].m_size;
@@ -158,7 +158,7 @@ unsigned int TRndMemImage::GetAllocationGroupSize(unsigned int allocationGroupID
 
 
 
-void TRndMemImage::LoadAndInitAllocationGroup(TArchive& archive, unsigned int allocationGroupID, void* pData, unsigned int archivePos) // FUNCTION: SHH 0x11150410
+void TRndMemImage::LoadAndInitAllocationGroup(TArchive& archive, unsigned int allocationGroupID, void* pData, unsigned int archivePos) // FUNCTION: SHH 0x11150410 // STUB: SHH360 0x8296e278
 {
 	ASSERTMSG(allocationGroupID < m_pHeader->m_numAllocationGroups, "Invalid allocation group ID");
 
@@ -321,7 +321,7 @@ void TRndMemImage::LoadAndInitAllocationGroup(TArchive& archive, unsigned int al
 
 
 
-void TRndMemImage::PatchGlobalPointers(TArchive& archive) // FUNCTION: SHH 0x11150b10
+void TRndMemImage::PatchGlobalPointers(TArchive& archive) // FUNCTION: SHH 0x11150b10 // FUNCTION: SHH360 0x8296de00
 {
 	for (unsigned int i = 0; i < m_pHeader->m_numGlobalPointers; ++i)
 	{
@@ -344,7 +344,7 @@ void TRndMemImage::PatchGlobalPointers(TArchive& archive) // FUNCTION: SHH 0x111
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x11151230 ??_GTRndMemImage@@UAEPAXI@Z
+// FUNCTION: SHH 0x11151230 ??_GTRndMemImage@@UAEPAXI@Z // FUNCTION: SHH360 0x8296e010
 
 unsigned int TRndMemImage::s_pNumVTablePointers[8];
 unsigned int* TRndMemImage::s_ppVTablePointers[8];

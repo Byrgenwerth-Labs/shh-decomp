@@ -8,12 +8,12 @@
 #include "../../Slayer/Engine/eGraphics/Geometry/RndClothMeshInterface.h"
 #include "StdAssert.h"
 #include "../../Slayer/Engine/eGraphics/Geometry/RndModel.hpp"
-INSTANCE_IMPLEMENT(IClothMesh, IMesh) // FUNCTION: SHH 0x10ed9b50 // FUNCTION: SHH 0x10ed9b60 // FUNCTION: SHH 0x10ed9b70 // FUNCTION: SHH 0x10ed9b80 // FUNCTION: SHH 0x10ed9b90
+INSTANCE_IMPLEMENT(IClothMesh, IMesh) // FUNCTION: SHH 0x10ed9b50 // FUNCTION: SHH 0x10ed9b60 // FUNCTION: SHH 0x10ed9b70 // FUNCTION: SHH 0x10ed9b80 // FUNCTION: SHH 0x10ed9b90 // FUNCTION: SHH360 0x82b9e0a0 // FUNCTION: SHH360 0x82b9e0b0 // STUB: SHH360 0x82b9e0c0 // FUNCTION: SHH360 0x82b9e0c8 // STUB: SHH360 0x82b9e0d8
 
 
 
 
-IClothMesh::IClothMesh() // FUNCTION: SHH 0x10ed9bd0
+IClothMesh::IClothMesh() // FUNCTION: SHH 0x10ed9bd0 // STUB: SHH360 0x82b9fc48
 	: m_bReleaseVertsRandomly(false), m_bAttachVertsRamdomly(false),
 	  m_releaseTime(0.00001f), m_attachTime(0.0f), m_bTriggered(false), m_pLinkedObject(0),
 	  m_bEnableAtStartup(true), m_bEnableWhenTriggered(false), m_bDisableWhenUntriggered(false), m_bAttachVertsOnUntrigger(true), m_bReleaseVertsOnTrigger(true)
@@ -29,7 +29,7 @@ IClothMesh::IClothMesh() // FUNCTION: SHH 0x10ed9bd0
 	}
 }
 
-void IClothMesh::Trigger() // FUNCTION: SHH 0x10ed9d70
+void IClothMesh::Trigger() // FUNCTION: SHH 0x10ed9d70 // FUNCTION: SHH360 0x82b9ee80
 {
 	Parent::Trigger();
 	m_bTriggered = true;
@@ -40,7 +40,7 @@ void IClothMesh::Trigger() // FUNCTION: SHH 0x10ed9d70
 	}
 }
 
-void IClothMesh::UnTrigger() // FUNCTION: SHH 0x10ed9de0
+void IClothMesh::UnTrigger() // FUNCTION: SHH 0x10ed9de0 // FUNCTION: SHH360 0x82b9f1d8
 {
 	Parent::UnTrigger();
 	m_bTriggered = false;
@@ -51,7 +51,7 @@ void IClothMesh::UnTrigger() // FUNCTION: SHH 0x10ed9de0
 	}
 }
 
-void IClothMesh::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ed9e50
+void IClothMesh::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ed9e50 // FUNCTION: SHH360 0x82b9ef40
 {
 	Parent::Tick(params);
 	for (int i = 0, clothMeshCount = m_dClothMeshes.Length(); i < clothMeshCount; ++i)
@@ -59,7 +59,7 @@ void IClothMesh::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ed9e50
 		m_dClothMeshes[i].Tick(params.elapsed);
 	}
 }
-void IClothMesh::Prop_Serialize() // FUNCTION: SHH 0x10ed9ec0
+void IClothMesh::Prop_Serialize() // FUNCTION: SHH 0x10ed9ec0 // STUB: SHH360 0x82b9f690
 {
 	GetClassScriptDef()->Prop_AddBool("Release Random Vertices", m_bReleaseVertsRandomly, 0);
 	GetClassScriptDef()->Prop_AddBool("Attach Random Vertices", m_bAttachVertsRamdomly, 0);
@@ -86,7 +86,7 @@ void IClothMesh::Prop_Serialize() // FUNCTION: SHH 0x10ed9ec0
 		GetClassScriptDef()->Prop_AddStrList("Sub Mesh Names", m_dSubMeshNames, 256, 0);
 	Parent::Prop_Serialize();
 }
-bool IClothMesh::Init() // FUNCTION: SHH 0x10eda0e0
+bool IClothMesh::Init() // FUNCTION: SHH 0x10eda0e0 // FUNCTION: SHH360 0x82b9e898
 {
 	if (m_pLinkedObject.GetPtr())
 	{
@@ -166,7 +166,7 @@ void IClothMesh::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTI
 
 
 
-bool IClothMesh::IsClothMesh(TRndMeshStatic* pRndMesh) // FUNCTION: SHH 0x10eda140
+bool IClothMesh::IsClothMesh(TRndMeshStatic* pRndMesh) // FUNCTION: SHH 0x10eda140 // FUNCTION: SHH360 0x82b9e108
 {
 	return pRndMesh->GetClothMeshInterface() != 0;
 }
@@ -201,7 +201,7 @@ bool IClothMesh::IsClothMesh(TRndMeshStatic* pRndMesh) // FUNCTION: SHH 0x10eda1
 
 
 
-TRndMeshStatic* IClothMesh::FindRndClothMeshByName(const TRndModel* pRndModel, const TString& meshName) // FUNCTION: SHH 0x10eda300
+TRndMeshStatic* IClothMesh::FindRndClothMeshByName(const TRndModel* pRndModel, const TString& meshName) // FUNCTION: SHH 0x10eda300 // STUB: SHH360 0x82b9e680
 {
 	for (int i = 0, count = pRndModel->GetNumMeshes(); i < count; ++i)
 	{
@@ -214,13 +214,13 @@ TRndMeshStatic* IClothMesh::FindRndClothMeshByName(const TRndModel* pRndModel, c
 
 
 
-IClothMesh::~IClothMesh() // FUNCTION: SHH 0x10eda440
+IClothMesh::~IClothMesh() // FUNCTION: SHH 0x10eda440 // STUB: SHH360 0x82b9fe78
 {
 	delete m_pMesh;
 	m_pMesh = 0;
 }
 
-void IClothMesh::SetupMeshes() // FUNCTION: SHH 0x10eda520
+void IClothMesh::SetupMeshes() // FUNCTION: SHH 0x10eda520 // STUB: SHH360 0x82ba0438
 {
 	Parent::SetupMeshes();
 
@@ -277,19 +277,19 @@ void IClothMesh::SetupMeshes() // FUNCTION: SHH 0x10eda520
 		Warning(WARNING_LevelDesign, TString("Trying To Create an IClothMesh with a model that has no cloth meshes"));
 	}
 }
-void IClothMesh::DeleteMeshes() // FUNCTION: SHH 0x10edaa80
+void IClothMesh::DeleteMeshes() // FUNCTION: SHH 0x10edaa80 // FUNCTION: SHH360 0x82b9fef8
 {
 	m_dClothMeshes.Clear();
 }
 
 
 
-TClothMesh::TClothMesh() // FUNCTION: SHH 0x10edaaa0
+TClothMesh::TClothMesh() // FUNCTION: SHH 0x10edaaa0 // FUNCTION: SHH360 0x82b9f000
 	: m_pParent(0), m_pRndMesh(0), m_numberOfVerticesReleased(0), m_numberOfVerticesToAlterPerSecond(0.0f)
 {}
 
 
-TClothMesh::TClothMesh(const TClothMesh& other) // FUNCTION: SHH 0x10edaaf0
+TClothMesh::TClothMesh(const TClothMesh& other) // FUNCTION: SHH 0x10edaaf0 // FUNCTION: SHH360 0x82b9f068
 {
 	m_pParent = other.m_pParent;
 	m_pRndMesh = other.m_pRndMesh;
@@ -297,7 +297,7 @@ TClothMesh::TClothMesh(const TClothMesh& other) // FUNCTION: SHH 0x10edaaf0
 	m_numberOfVerticesToAlterPerSecond = other.m_numberOfVerticesToAlterPerSecond;
 }
 
-bool TClothMesh::Init(const TClothMeshInitInfo& initInfo) // FUNCTION: SHH 0x10edab40
+bool TClothMesh::Init(const TClothMeshInitInfo& initInfo) // FUNCTION: SHH 0x10edab40 // FUNCTION: SHH360 0x82b9f500
 {
 	m_pRndMesh = initInfo.m_pRndMesh;
 
@@ -313,7 +313,7 @@ bool TClothMesh::Init(const TClothMeshInitInfo& initInfo) // FUNCTION: SHH 0x10e
 
 
 
-void TClothMesh::Tick(float elapsed) // FUNCTION: SHH 0x10edac20
+void TClothMesh::Tick(float elapsed) // FUNCTION: SHH 0x10edac20 // FUNCTION: SHH360 0x82b9e938
 {
 	if ((!m_pParent->Triggered() && m_numberOfVerticesReleased == 0) ||
 		(m_pParent->Triggered() && m_numberOfVerticesReleased >= m_dbReleasedVertexList.Length()))
@@ -403,7 +403,7 @@ void TClothMesh::Tick(float elapsed) // FUNCTION: SHH 0x10edac20
 
 
 
-void TClothMesh::Trigger(bool bEnable) // FUNCTION: SHH 0x10edb020
+void TClothMesh::Trigger(bool bEnable) // FUNCTION: SHH 0x10edb020 // FUNCTION: SHH360 0x82b9ecc8
 {
 	if (bEnable)
 	{
@@ -424,7 +424,7 @@ void TClothMesh::Trigger(bool bEnable) // FUNCTION: SHH 0x10edb020
 		}
 	}
 }
-void TClothMesh::Untrigger(bool bDisable) // FUNCTION: SHH 0x10edb100
+void TClothMesh::Untrigger(bool bDisable) // FUNCTION: SHH 0x10edb100 // FUNCTION: SHH360 0x82b9f0e0
 {
 	if (!m_pParent->GetAttachVertsRandomly() && m_numberOfVerticesReleased && m_pParent->AttachVerts())
 	{
@@ -437,7 +437,7 @@ void TClothMesh::Untrigger(bool bDisable) // FUNCTION: SHH 0x10edb100
 }
 
 
-void TClothMesh::Reset() // FUNCTION: SHH 0x10edb160
+void TClothMesh::Reset() // FUNCTION: SHH 0x10edb160 // FUNCTION: SHH360 0x82b9ed98
 {
 	m_numberOfVerticesReleased = 0;
 
@@ -449,31 +449,31 @@ void TClothMesh::Reset() // FUNCTION: SHH 0x10edb160
 }
 
 
-unsigned int TClothMesh::GetNumberOfVertices() // FUNCTION: SHH 0x10edb1c0
+unsigned int TClothMesh::GetNumberOfVertices() // FUNCTION: SHH 0x10edb1c0 // FUNCTION: SHH360 0x82b9e138
 {
 	ASSERT(IClothMesh::IsClothMesh(m_pRndMesh));
 	return m_pRndMesh->GetClothMeshInterface()->GetNumberOfAttachmentBindings();
 
 }
-void TClothMesh::ReleaseVertex(unsigned int vertex) // FUNCTION: SHH 0x10edb230
+void TClothMesh::ReleaseVertex(unsigned int vertex) // FUNCTION: SHH 0x10edb230 // FUNCTION: SHH360 0x82b9e1a0
 {
 	ASSERT(IClothMesh::IsClothMesh(m_pRndMesh));
 	m_pRndMesh->GetClothMeshInterface()->SetEnableAttachmentBinding(vertex, false);
 
 }
-void TClothMesh::BindVertex(unsigned int vertex) // FUNCTION: SHH 0x10edb2a0
+void TClothMesh::BindVertex(unsigned int vertex) // FUNCTION: SHH 0x10edb2a0 // FUNCTION: SHH360 0x82b9e220
 {
 	ASSERT(IClothMesh::IsClothMesh(m_pRndMesh));
 	m_pRndMesh->GetClothMeshInterface()->SetEnableAttachmentBinding(vertex, true);
 
 }
-void TClothMesh::ResetVertices() // FUNCTION: SHH 0x10edb310
+void TClothMesh::ResetVertices() // FUNCTION: SHH 0x10edb310 // FUNCTION: SHH360 0x82b9e2a0
 {
 	ASSERT(IClothMesh::IsClothMesh(m_pRndMesh));
 	m_pRndMesh->GetClothMeshInterface()->Reset();
 
 }
-void TClothMesh::Enable(bool bEnable) // FUNCTION: SHH 0x10edb380
+void TClothMesh::Enable(bool bEnable) // FUNCTION: SHH 0x10edb380 // FUNCTION: SHH360 0x82b9e308
 {
 	m_pRndMesh->GetClothMeshInterface()->SetEnabled(bEnable);
 
@@ -482,11 +482,11 @@ void TClothMesh::Enable(bool bEnable) // FUNCTION: SHH 0x10edb380
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10edbb00 ??_EIClothMesh@@UAEPAXI@Z
-// FUNCTION: SHH 0x10edbb40 ??1TClothMesh@@QAE@XZ
+// FUNCTION: SHH 0x10edbb00 ??_EIClothMesh@@UAEPAXI@Z // FUNCTION: SHH360 0x82ba0100
+// FUNCTION: SHH 0x10edbb40 ??1TClothMesh@@QAE@XZ // FUNCTION: SHH360 0x82b9eff8
 
-// FUNCTION: SHH 0x10edc730 ??4TClothMesh@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x10edce10 ??_G?$TScriptDefTemplate@UIClothMesh@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10edc730 ??4TClothMesh@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82b9fbe0
+// FUNCTION: SHH 0x10edce10 ??_G?$TScriptDefTemplate@UIClothMesh@@@@UAEPAXI@Z // STUB: SHH360 0x82b9e480
 
 struct TClothMesh;
 
@@ -495,49 +495,49 @@ struct TClothMesh;
 
 template void TArray<bool>::Reset();
 template void TArray<bool>::Add<bool const*>(bool const*, bool const*);
-// FUNCTION: SHH 0x10edbb60 ??0?$TArray@UTClothMesh@@@@QAE@XZ
+// FUNCTION: SHH 0x10edbb60 ??0?$TArray@UTClothMesh@@@@QAE@XZ // FUNCTION: SHH360 0x82b9e4d0
 template TArray<TClothMesh>::TArray();
-// FUNCTION: SHH 0x10edbbe0 ??1?$TArray@UTClothMesh@@@@UAE@XZ
+// FUNCTION: SHH 0x10edbbe0 ??1?$TArray@UTClothMesh@@@@UAE@XZ // FUNCTION: SHH360 0x82b9f888
 template TArray<TClothMesh>::~TArray();
-// FUNCTION: SHH 0x10edbce0 ?Clear@?$TArray@UTClothMesh@@@@QAEXXZ
+// FUNCTION: SHH 0x10edbce0 ?Clear@?$TArray@UTClothMesh@@@@QAEXXZ // FUNCTION: SHH360 0x82b9f930
 template void TArray<TClothMesh>::Clear();
-// FUNCTION: SHH 0x10edbd70 ?Reset@?$TArray@UTClothMesh@@@@QAEXXZ
+// FUNCTION: SHH 0x10edbd70 ?Reset@?$TArray@UTClothMesh@@@@QAEXXZ // FUNCTION: SHH360 0x82b9f9c0
 template void TArray<TClothMesh>::Reset();
-// FUNCTION: SHH 0x10edbe30 ?OnHeapSwitch@?$TArray@UTClothMesh@@@@UAEXXZ
+// FUNCTION: SHH 0x10edbe30 ?OnHeapSwitch@?$TArray@UTClothMesh@@@@UAEXXZ // FUNCTION: SHH360 0x82b9e528
 template void TArray<TClothMesh>::OnHeapSwitch();
-// FUNCTION: SHH 0x10edbe70 ?OnHeapReset@?$TArray@UTClothMesh@@@@UAEXXZ
+// FUNCTION: SHH 0x10edbe70 ?OnHeapReset@?$TArray@UTClothMesh@@@@UAEXXZ // FUNCTION: SHH360 0x82b9fa58
 template void TArray<TClothMesh>::OnHeapReset();
-// FUNCTION: SHH 0x10edbf80 ?At@?$TArray@UTClothMesh@@@@QAEAAUTClothMesh@@H@Z
+// FUNCTION: SHH 0x10edbf80 ?At@?$TArray@UTClothMesh@@@@QAEAAUTClothMesh@@H@Z // FUNCTION: SHH360 0x82b9e578
 template TClothMesh& TArray<TClothMesh>::At(int);
-// FUNCTION: SHH 0x10edc070 ?Add@?$TArray@UTClothMesh@@@@QAEHABUTClothMesh@@@Z
+// FUNCTION: SHH 0x10edc070 ?Add@?$TArray@UTClothMesh@@@@QAEHABUTClothMesh@@@Z // FUNCTION: SHH360 0x82ba0318
 template int TArray<TClothMesh>::Add(TClothMesh const&);
-// FUNCTION: SHH 0x10edc230 ??$Destroy@PAUTClothMesh@@@opt@@YAXPAUTClothMesh@@0@Z
+// FUNCTION: SHH 0x10edc230 ??$Destroy@PAUTClothMesh@@@opt@@YAXPAUTClothMesh@@0@Z // FUNCTION: SHH360 0x82b9f600
 template void opt::Destroy<TClothMesh*>(TClothMesh*, TClothMesh*);
-// FUNCTION: SHH 0x10edc2a0 ?Expand@?$TArray@UTClothMesh@@@@AAEXH@Z
+// FUNCTION: SHH 0x10edc2a0 ?Expand@?$TArray@UTClothMesh@@@@AAEXH@Z // STUB: SHH360 0x82ba0270
 template void TArray<TClothMesh>::Expand(int);
-// FUNCTION: SHH 0x10edc340 ?MoveToNewBuffer@?$TArray@UTClothMesh@@@@AAEXXZ
+// FUNCTION: SHH 0x10edc340 ?MoveToNewBuffer@?$TArray@UTClothMesh@@@@AAEXXZ // FUNCTION: SHH360 0x82b9fb40
 template void TArray<TClothMesh>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10edc3c0 ?SetAllocLength@?$TArray@UTClothMesh@@@@QAEXH@Z
+// FUNCTION: SHH 0x10edc3c0 ?SetAllocLength@?$TArray@UTClothMesh@@@@QAEXH@Z // FUNCTION: SHH360 0x82ba0150
 template void TArray<TClothMesh>::SetAllocLength(int);
-// FUNCTION: SHH 0x10edc530 ?Allocate@?$TArray@UTClothMesh@@@@CAPAUTClothMesh@@H@Z
+// FUNCTION: SHH 0x10edc530 ?Allocate@?$TArray@UTClothMesh@@@@CAPAUTClothMesh@@H@Z // FUNCTION: SHH360 0x82b9e618
 template TClothMesh* TArray<TClothMesh>::Allocate(int);
-// FUNCTION: SHH 0x10edc640 ?Erase@?$TArray@UTClothMesh@@@@QAEXPAUTClothMesh@@0@Z
+// FUNCTION: SHH 0x10edc640 ?Erase@?$TArray@UTClothMesh@@@@QAEXPAUTClothMesh@@0@Z // FUNCTION: SHH360 0x82b9fff8
 template void TArray<TClothMesh>::Erase(TClothMesh*, TClothMesh*);
-// FUNCTION: SHH 0x10edbf40 ??_E?$TArray@UTClothMesh@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10edbf40 ??_E?$TArray@UTClothMesh@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b9faf0
 // FUNCTION: SHH 0x10edc9f0 ?Add@?$TArray@_N@@QAEXABU1@@Z
 template void TArray<bool>::Add(TArray<bool> const&);
 // FUNCTION: SHH 0x10edc870 ??4?$TArray@_N@@QAEAAU0@ABU0@@Z
 template TArray<bool>& TArray<bool>::operator=(TArray<bool> const&);
-// FUNCTION: SHH 0x10edb9d0 ?GetTypeInfo@IClothMesh@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10edba00 ?IsTypeOf@IClothMesh@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10edbaa0 ?GetParentTypeInfo@IClothMesh@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10edbad0 ?GetTypeName@IClothMesh@@UAEPBDXZ
-// FUNCTION: SHH 0x10edbaf0 ?IsEditorType@IClothMesh@@UBE_NXZ
-// FUNCTION: SHH 0x10edcac0 ?CreateInstance@?$TScriptDefTemplate@UIClothMesh@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10edcc40 ?GetTypeInfo@?$TScriptDefTemplate@UIClothMesh@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10edcc70 ?CreateDefaultInstance@?$TScriptDefTemplate@UIClothMesh@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10edb9d0 ?GetTypeInfo@IClothMesh@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b9fd78
+// FUNCTION: SHH 0x10edba00 ?IsTypeOf@IClothMesh@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82b9fdb0
+// FUNCTION: SHH 0x10edbaa0 ?GetParentTypeInfo@IClothMesh@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b9fe40
+// FUNCTION: SHH 0x10edbad0 ?GetTypeName@IClothMesh@@UAEPBDXZ // FUNCTION: SHH360 0x82b9fd60
+// FUNCTION: SHH 0x10edbaf0 ?IsEditorType@IClothMesh@@UBE_NXZ // FUNCTION: SHH360 0x82b9fd70
+// FUNCTION: SHH 0x10edcac0 ?CreateInstance@?$TScriptDefTemplate@UIClothMesh@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b9e3a8
+// FUNCTION: SHH 0x10edcc40 ?GetTypeInfo@?$TScriptDefTemplate@UIClothMesh@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b9e848
+// FUNCTION: SHH 0x10edcc70 ?CreateDefaultInstance@?$TScriptDefTemplate@UIClothMesh@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b9ff00
 
-// FUNCTION: SHH 0x10edc580 ??$UninitializedCopy@PAUTClothMesh@@PAU1@@opt@@YAXPAUTClothMesh@@00@Z
+// FUNCTION: SHH 0x10edc580 ??$UninitializedCopy@PAUTClothMesh@@PAU1@@opt@@YAXPAUTClothMesh@@00@Z // FUNCTION: SHH360 0x82b9f630
 template void opt::UninitializedCopy<TClothMesh*, TClothMesh*>(TClothMesh*, TClothMesh*, TClothMesh*);
-// FUNCTION: SHH 0x10edc7a0 ??$MoveOpt@PAUTClothMesh@@PAU1@@detail@opt@@YAXPAUTClothMesh@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x10edc7a0 ??$MoveOpt@PAUTClothMesh@@PAU1@@detail@opt@@YAXPAUTClothMesh@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82b9f410
 template void opt::detail::MoveOpt<TClothMesh*, TClothMesh*>(TClothMesh*, TClothMesh*, TClothMesh*, opt::detail::IsPODTag<false>);

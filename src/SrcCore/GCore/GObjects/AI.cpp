@@ -85,7 +85,7 @@
 
 
 
-TAI::TAI() // FUNCTION: SHH 0x105d0890
+TAI::TAI() // FUNCTION: SHH 0x105d0890 // STUB: SHH360 0x825b3020
 : m_bHandledDeath(false)
 , m_pAttributes(0)
 , m_pEvents(0)
@@ -122,7 +122,7 @@ TAI::TAI() // FUNCTION: SHH 0x105d0890
 {
 }
 
-TAI::~TAI() // FUNCTION: SHH 0x105d0b20
+TAI::~TAI() // FUNCTION: SHH 0x105d0b20 // FUNCTION: SHH360 0x825b3278
 {
 	DestroyObjects();
 	m_pCharacter = 0;
@@ -133,7 +133,7 @@ TAI::~TAI() // FUNCTION: SHH 0x105d0b20
 
 
 
-bool TAI::Initialize(ICharacter* pCharacter) // FUNCTION: SHH 0x105d0c60
+bool TAI::Initialize(ICharacter* pCharacter) // FUNCTION: SHH 0x105d0c60 // FUNCTION: SHH360 0x825b05d8
 {
 	ASSERTMSG(pCharacter, "No Character defined for AI.");
 	m_pCharacter = pCharacter;
@@ -232,7 +232,7 @@ bool TAI::Initialize(ICharacter* pCharacter) // FUNCTION: SHH 0x105d0c60
 
 
 
-void TAI::Tick(float deltaTime) // FUNCTION: SHH 0x105d1120
+void TAI::Tick(float deltaTime) // FUNCTION: SHH 0x105d1120 // STUB: SHH360 0x825b3308
 {
 	if (!m_pCharacter)
 		return;
@@ -264,7 +264,7 @@ void TAI::Tick(float deltaTime) // FUNCTION: SHH 0x105d1120
 	m_elapsed = 0.0f;
 }
 
-void TAI::Enable(bool bEnabled) // FUNCTION: SHH 0x105d1310
+void TAI::Enable(bool bEnabled) // FUNCTION: SHH 0x105d1310 // FUNCTION: SHH360 0x825b0988
 {
 	m_bDisabled = !bEnabled;
 	ClearControls();
@@ -275,7 +275,7 @@ void TAI::Enable(bool bEnabled) // FUNCTION: SHH 0x105d1310
 
 
 
-bool TAI::IsWalkable(const TVector& target, const TVector* pOptionalSource, bool bWalkTo, float clampMax) // FUNCTION: SHH 0x105d1340
+bool TAI::IsWalkable(const TVector& target, const TVector* pOptionalSource, bool bWalkTo, float clampMax) // FUNCTION: SHH 0x105d1340 // STUB: SHH360 0x825b09a0
 {
 	ASSERTMSG((target).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (target).x, (target).y, (target).z, __LINE__, __FILE__));
 	TAIDebugMgr::IncrementWalkableCounter(this);
@@ -314,7 +314,7 @@ bool TAI::IsWalkable(const TVector& target, const TVector* pOptionalSource, bool
 
 
 
-bool TAI::GetInfo(const scripting::TSequence* pSequence, TAttackInfo& info) // FUNCTION: SHH 0x105d16c0
+bool TAI::GetInfo(const scripting::TSequence* pSequence, TAttackInfo& info) // FUNCTION: SHH 0x105d16c0 // FUNCTION: SHH360 0x825afb20
 {
 	return m_pCharacter->GetInfo(pSequence, info);
 }
@@ -331,7 +331,7 @@ bool TAI::GetInfo(const scripting::TSequence* pSequence, TAttackInfo& info) // F
 
 
 
-bool TAI::Blocking() const // FUNCTION: SHH 0x105d16f0
+bool TAI::Blocking() const // FUNCTION: SHH 0x105d16f0 // FUNCTION: SHH360 0x825b0b78
 {
 	if (m_pCharacter->pState->IsCurCategory(_sqcat_block) && GetBrain()->Get_IsBlocking())
 	{
@@ -342,7 +342,7 @@ bool TAI::Blocking() const // FUNCTION: SHH 0x105d16f0
 }
 
 
-bool TAI::IsOverriddenSequence(const char* sequence, float* chance) // FUNCTION: SHH 0x105d1750
+bool TAI::IsOverriddenSequence(const char* sequence, float* chance) // FUNCTION: SHH 0x105d1750 // FUNCTION: SHH360 0x825b1690
 {
 	for (int i = 0; i < overrideSequences.Length(); ++i)
 	{
@@ -363,7 +363,7 @@ bool TAI::IsOverriddenSequence(const char* sequence, float* chance) // FUNCTION:
 
 
 
-bool TAI::Targets(const ICharacter* pTarget, bool bIgnoreState) const // FUNCTION: SHH 0x105d17e0
+bool TAI::Targets(const ICharacter* pTarget, bool bIgnoreState) const // FUNCTION: SHH 0x105d17e0 // FUNCTION: SHH360 0x825afb28
 {
 	if (!pTarget)
 	{
@@ -381,7 +381,7 @@ bool TAI::Targets(const ICharacter* pTarget, bool bIgnoreState) const // FUNCTIO
 
 
 
-bool TAI::ExecutingGoto(IObject* pGotoPt) const // FUNCTION: SHH 0x105d1830
+bool TAI::ExecutingGoto(IObject* pGotoPt) const // FUNCTION: SHH 0x105d1830 // FUNCTION: SHH360 0x825afba0
 {
 	return m_bExecutingGoto;
 }
@@ -390,7 +390,7 @@ bool TAI::ExecutingGoto(IObject* pGotoPt) const // FUNCTION: SHH 0x105d1830
 
 
 
-bool TAI::OfferCounter(ICharacter* pFromCharacter, const char* key, bool bActivate, int coolDownTicks, float chanceToCounterOverride) // FUNCTION: SHH 0x105d1850
+bool TAI::OfferCounter(ICharacter* pFromCharacter, const char* key, bool bActivate, int coolDownTicks, float chanceToCounterOverride) // FUNCTION: SHH 0x105d1850 // FUNCTION: SHH360 0x825b3440
 {
 	bool bAccepted = false;
 	if (!key && !bActivate)
@@ -458,7 +458,7 @@ bool TAI::OfferCounter(ICharacter* pFromCharacter, const char* key, bool bActiva
 
 
 
-void TAI::UpdateCounterStatus(float deltaTime) // FUNCTION: SHH 0x105d1ad0
+void TAI::UpdateCounterStatus(float deltaTime) // FUNCTION: SHH 0x105d1ad0 // FUNCTION: SHH360 0x825b2b98
 {
 	if (m_counterCharacterID)
 	{
@@ -488,7 +488,7 @@ void TAI::UpdateCounterStatus(float deltaTime) // FUNCTION: SHH 0x105d1ad0
 
 
 
-void TAI::ClearCounterStatus() // FUNCTION: SHH 0x105d1b60
+void TAI::ClearCounterStatus() // FUNCTION: SHH 0x105d1b60 // FUNCTION: SHH360 0x825b2360
 {
 	m_counterCharacterID = 0;
 	m_dCounterRuleIndex.Clear();
@@ -499,7 +499,7 @@ void TAI::ClearCounterStatus() // FUNCTION: SHH 0x105d1b60
 
 
 
-bool TAI::OfferDodge(ICharacter* pFromCharacter, const char* key, bool bActivate, int index) // FUNCTION: SHH 0x105d1ba0
+bool TAI::OfferDodge(ICharacter* pFromCharacter, const char* key, bool bActivate, int index) // FUNCTION: SHH 0x105d1ba0 // FUNCTION: SHH360 0x825b3b78
 {
 	ASSERT(pFromCharacter);
 	ASSERT(key);
@@ -558,7 +558,7 @@ bool TAI::OfferDodge(ICharacter* pFromCharacter, const char* key, bool bActivate
 
 
 
-void TAI::AttemptAIDodge(int index) // FUNCTION: SHH 0x105d1eb0
+void TAI::AttemptAIDodge(int index) // FUNCTION: SHH 0x105d1eb0 // FUNCTION: SHH360 0x825b2420
 {
 	ASSERTMSG(index > -1, "Somehow we're dodging off an invalid index. See Graeme.");
 	if (m_pCharacter->IsAIControlled() && !m_pCharacter->m_script->m_scriptData->pState->IsCurCategory(_sqcat_fullycommitted))
@@ -598,7 +598,7 @@ void TAI::AttemptAIDodge(int index) // FUNCTION: SHH 0x105d1eb0
 
 
 
-void TAI::GenerateDodgeList(TArray<TDodgeEntry*>& dEntries, const TIDString& key) // FUNCTION: SHH 0x105d21b0
+void TAI::GenerateDodgeList(TArray<TDodgeEntry*>& dEntries, const TIDString& key) // FUNCTION: SHH 0x105d21b0 // STUB: SHH360 0x825b3740
 {
 	for (int t = 0; t < m_pCharacter->m_script->m_dodgeTable.Length(); ++t)
 	{
@@ -634,7 +634,7 @@ void TAI::GenerateDodgeList(TArray<TDodgeEntry*>& dEntries, const TIDString& key
 
 
 
-bool TAI::ValidateDodgeEntry(TDodgeEntry* pEntry) // FUNCTION: SHH 0x105d2450
+bool TAI::ValidateDodgeEntry(TDodgeEntry* pEntry) // FUNCTION: SHH 0x105d2450 // STUB: SHH360 0x825b1788
 {
 	ASSERT(pEntry);
 	ICharacter* pEnemy = rtti_cast<ICharacter>(TGO::GetObject(m_dodgeCharacterID, false));
@@ -705,7 +705,7 @@ bool TAI::ValidateDodgeEntry(TDodgeEntry* pEntry) // FUNCTION: SHH 0x105d2450
 
 
 
-void TAI::TickDodgeScripts() // FUNCTION: SHH 0x105d2d50
+void TAI::TickDodgeScripts() // FUNCTION: SHH 0x105d2d50 // FUNCTION: SHH360 0x825b2670
 {
 	if (m_pEnemySrcSequence)
 	{
@@ -748,7 +748,7 @@ void TAI::TickDodgeScripts() // FUNCTION: SHH 0x105d2d50
 
 
 
-void TAI::AcceptCurrentDodge() // FUNCTION: SHH 0x105d2ef0
+void TAI::AcceptCurrentDodge() // FUNCTION: SHH 0x105d2ef0 // FUNCTION: SHH360 0x825b2838
 {
 	ASSERTMSG(m_dDefensePending > -1, "Somehow we're dodging off an invalid index. See Graeme.");
 	if (m_pCurrentDodge)
@@ -805,14 +805,14 @@ void TAI::AcceptCurrentDodge() // FUNCTION: SHH 0x105d2ef0
 
 
 
-bool TAI::IsButton(int button) const // FUNCTION: SHH 0x105d32a0
+bool TAI::IsButton(int button) const // FUNCTION: SHH 0x105d32a0 // STUB: SHH360 0x825afbc8
 {
 	ASSERTMSG(button >= 0 && button < COMMAND_COUNT, "Bad button");
 	return m_buttonState[button];
 }
 
 
-void TAI::PressButton(int button) // FUNCTION: SHH 0x105d3350
+void TAI::PressButton(int button) // FUNCTION: SHH 0x105d3350 // STUB: SHH360 0x825afc48
 {
 	if (m_bDisabled || TGO::AIDisabled())
 		return;
@@ -830,12 +830,12 @@ void TAI::PressButton(int button) // FUNCTION: SHH 0x105d3350
 	m_buttonState[button] = true;
 }
 
-void TAI::PressMovementSecondary(const TVector& v, float speed) // FUNCTION: SHH 0x105d3450
+void TAI::PressMovementSecondary(const TVector& v, float speed) // FUNCTION: SHH 0x105d3450 // FUNCTION: SHH360 0x825b1b98
 {
 	PressMovementSecondary(v.x, v.z, speed);
 }
 
-void TAI::PressMovementSecondary(float x, float z, float speed) // FUNCTION: SHH 0x105d3480
+void TAI::PressMovementSecondary(float x, float z, float speed) // FUNCTION: SHH 0x105d3480 // STUB: SHH360 0x825b0bb0
 {
 	TVector v;
 	v.x = x;
@@ -852,7 +852,7 @@ void TAI::PressMovementSecondary(float x, float z, float speed) // FUNCTION: SHH
 	m_controlSecZ = out.z;
 }
 
-void TAI::PressStickSecondary(float x, float z) // FUNCTION: SHH 0x105d35e0
+void TAI::PressStickSecondary(float x, float z) // FUNCTION: SHH 0x105d35e0 // FUNCTION: SHH360 0x825afce0
 {
 	x = MClamp(x, -1.0f, 1.0f);
 	z = MClamp(z, -1.0f, 1.0f);
@@ -864,7 +864,7 @@ void TAI::PressStickSecondary(float x, float z) // FUNCTION: SHH 0x105d35e0
 
 
 
-void TAI::PressMovement(const TVector& v, float speed) // FUNCTION: SHH 0x105d36e0
+void TAI::PressMovement(const TVector& v, float speed) // FUNCTION: SHH 0x105d36e0 // FUNCTION: SHH360 0x825b1ba8
 {
 	PressMovement(v.x, v.z, speed);
 }
@@ -873,7 +873,7 @@ void TAI::PressMovement(const TVector& v, float speed) // FUNCTION: SHH 0x105d36
 
 
 
-void TAI::PressMovement(float x, float z, float speed) // FUNCTION: SHH 0x105d3710
+void TAI::PressMovement(float x, float z, float speed) // FUNCTION: SHH 0x105d3710 // STUB: SHH360 0x825b0c40
 {
 	TVector v;
 	v.x = x;
@@ -929,7 +929,7 @@ void TAI::PressMovement(float x, float z, float speed) // FUNCTION: SHH 0x105d37
 
 
 
-void TAI::PressStick(float x, float z) // FUNCTION: SHH 0x105d39a0
+void TAI::PressStick(float x, float z) // FUNCTION: SHH 0x105d39a0 // FUNCTION: SHH360 0x825afd38
 {
 	x = MClamp(x, -1.0f, 1.0f);
 	z = MClamp(z, -1.0f, 1.0f);
@@ -953,7 +953,7 @@ void TAI::PressStick(float x, float z) // FUNCTION: SHH 0x105d39a0
 	m_controlZ = z;
 }
 
-void TAI::ClearControls() // FUNCTION: SHH 0x105d3b60
+void TAI::ClearControls() // FUNCTION: SHH 0x105d3b60 // STUB: SHH360 0x825afec8
 {
 	for (int i = 0; i < COMMAND_COUNT; ++i)
 		m_buttonState[i] = false;
@@ -985,7 +985,7 @@ void TAI::ClearControls() // FUNCTION: SHH 0x105d3b60
 
 
 
-void TAI::Event_Delete() // FUNCTION: SHH 0x105d3c80
+void TAI::Event_Delete() // FUNCTION: SHH 0x105d3c80 // FUNCTION: SHH360 0x825aff98
 {
 	TAITools::HandleDeadAI(this, false);
 	if (m_bRegistered)
@@ -995,11 +995,11 @@ void TAI::Event_Delete() // FUNCTION: SHH 0x105d3c80
 	}
 }
 
-void TAI::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x105d64d0
+void TAI::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x105d64d0 // FUNCTION: SHH360 0x825b3270
 {
 }
 
-void TAI::Event_Teleport() // FUNCTION: SHH 0x105d3cc0
+void TAI::Event_Teleport() // FUNCTION: SHH 0x105d3cc0 // FUNCTION: SHH360 0x825affe8
 {
 	if (GetPathKnowledgeMgr())
 		GetPathKnowledgeMgr()->ClearPathKnowledge();
@@ -1021,7 +1021,7 @@ void TAI::Event_Teleport() // FUNCTION: SHH 0x105d3cc0
 	}
 }
 
-void TAI::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0x105d3e20
+void TAI::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0x105d3e20 // STUB: SHH360 0x825b1bb8
 {
 	IObject* pAttacker = params.m_pAttacker;
 	if (!pAttacker)
@@ -1049,7 +1049,7 @@ void TAI::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0x1
 	m_fNextSenseUpdate = 0.0f;
 }
 
-void TAI::InformEnteringSequence(const scripting::TSequence* pSequence) // FUNCTION: SHH 0x105d3fc0
+void TAI::InformEnteringSequence(const scripting::TSequence* pSequence) // FUNCTION: SHH 0x105d3fc0 // FUNCTION: SHH360 0x825b0e78
 {
 	bool bWasCommitted = m_pLastSequence ? m_pLastSequence->IsDefaultSequenceCategory(_sqcat_fullycommitted) : 0;
 	bool bIsCommitted = pSequence ? pSequence->IsDefaultSequenceCategory(_sqcat_fullycommitted) : 0;
@@ -1062,7 +1062,7 @@ void TAI::InformEnteringSequence(const scripting::TSequence* pSequence) // FUNCT
 	}
 }
 
-void TAI::DebugGetInfo(TArray<TString>& dList) // FUNCTION: SHH 0x105d40a0
+void TAI::DebugGetInfo(TArray<TString>& dList) // FUNCTION: SHH 0x105d40a0 // STUB: SHH360 0x825b3d38
 {
 	if (m_bDisabled)
 		dList.Add("AI Disabled For This Character");
@@ -1199,7 +1199,7 @@ void TAI::DebugGetInfo(TArray<TString>& dList) // FUNCTION: SHH 0x105d40a0
 
 
 
-bool TAI::IsMoveSafe(const TVector& target, bool bCheckGround, float radiusOfCheck) const // FUNCTION: SHH 0x105d4a00
+bool TAI::IsMoveSafe(const TVector& target, bool bCheckGround, float radiusOfCheck) const // FUNCTION: SHH 0x105d4a00 // STUB: SHH360 0x825b0f28
 {
 	TVector start = m_pCharacter->Mtx_GetPosition();
 	TVector finish = target;
@@ -1226,7 +1226,7 @@ bool TAI::IsMoveSafe(const TVector& target, bool bCheckGround, float radiusOfChe
 	return true;
 }
 
-bool TAI::IsEnemyDown() const // FUNCTION: SHH 0x105d4870
+bool TAI::IsEnemyDown() const // FUNCTION: SHH 0x105d4870 // FUNCTION: SHH360 0x825b1d40
 {
 	ICharacter* pEnemy = Enemy();
 	if (!pEnemy)
@@ -1244,7 +1244,7 @@ bool TAI::IsEnemyDown() const // FUNCTION: SHH 0x105d4870
 	return IsEnemySequenceCat(_sqcat_knockdown, _sqcat_knockedfacedown);
 }
 
-bool TAI::IsEnemySequenceCat(const TBitField<96>& seq) const // FUNCTION: SHH 0x105d5070
+bool TAI::IsEnemySequenceCat(const TBitField<96>& seq) const // FUNCTION: SHH 0x105d5070 // FUNCTION: SHH360 0x825b12e8
 {
 	ICharacter* pEnemy = Enemy();
 	if (pEnemy && pEnemy->pState->IsCurCategory(seq))
@@ -1252,7 +1252,7 @@ bool TAI::IsEnemySequenceCat(const TBitField<96>& seq) const // FUNCTION: SHH 0x
 	return false;
 }
 
-bool TAI::IsEnemySequenceCat(unsigned int seq) const // FUNCTION: SHH 0x105d50f0
+bool TAI::IsEnemySequenceCat(unsigned int seq) const // FUNCTION: SHH 0x105d50f0 // FUNCTION: SHH360 0x825b1380
 {
 	ICharacter* pEnemy = Enemy();
 	if (pEnemy && pEnemy->pState->IsCurCategory(seq))
@@ -1260,7 +1260,7 @@ bool TAI::IsEnemySequenceCat(unsigned int seq) const // FUNCTION: SHH 0x105d50f0
 	return false;
 }
 
-bool TAI::IsEnemySequenceCat(unsigned int seq, unsigned int seq2) const // FUNCTION: SHH 0x105d5140
+bool TAI::IsEnemySequenceCat(unsigned int seq, unsigned int seq2) const // FUNCTION: SHH 0x105d5140 // FUNCTION: SHH360 0x825b13e0
 {
 	ICharacter* pEnemy = Enemy();
 	if (pEnemy && pEnemy->pState->IsCurCategory(seq, seq2))
@@ -1268,7 +1268,7 @@ bool TAI::IsEnemySequenceCat(unsigned int seq, unsigned int seq2) const // FUNCT
 	return false;
 }
 
-bool TAI::IsEnemySequenceCat(unsigned int seq, unsigned int seq2, unsigned int seq3) const // FUNCTION: SHH 0x105d51c0
+bool TAI::IsEnemySequenceCat(unsigned int seq, unsigned int seq2, unsigned int seq3) const // FUNCTION: SHH 0x105d51c0 // FUNCTION: SHH360 0x825b1450
 {
 	ICharacter* pEnemy = Enemy();
 	if (pEnemy && pEnemy->pState->IsCurCategory(seq, seq2, seq3))
@@ -1276,7 +1276,7 @@ bool TAI::IsEnemySequenceCat(unsigned int seq, unsigned int seq2, unsigned int s
 	return false;
 }
 
-bool TAI::IsEnemySequenceCat(unsigned int seq, unsigned int seq2, unsigned int seq3, unsigned int seq4) const // FUNCTION: SHH 0x105d5210
+bool TAI::IsEnemySequenceCat(unsigned int seq, unsigned int seq2, unsigned int seq3, unsigned int seq4) const // FUNCTION: SHH 0x105d5210 // FUNCTION: SHH360 0x825b14b0
 {
 	ICharacter* pEnemy = Enemy();
 	if (pEnemy && pEnemy->pState->IsCurCategory(seq, seq2, seq3, seq4))
@@ -1284,7 +1284,7 @@ bool TAI::IsEnemySequenceCat(unsigned int seq, unsigned int seq2, unsigned int s
 	return false;
 }
 
-unsigned int TAI::GetCollisionFlags(bool bIncludeObjects) const // FUNCTION: SHH 0x105d10c0
+unsigned int TAI::GetCollisionFlags(bool bIncludeObjects) const // FUNCTION: SHH 0x105d10c0 // FUNCTION: SHH360 0x825afac0
 {
 	unsigned int flags = 1 << PHYSICS_CLASS_SCENE;
 	if (m_pCharacter == TGO::GetPlayer())
@@ -1298,7 +1298,7 @@ unsigned int TAI::GetCollisionFlags(bool bIncludeObjects) const // FUNCTION: SHH
 	return flags;
 }
 
-void TAI::ClearDodgeStatus() // FUNCTION: SHH 0x105d1e60
+void TAI::ClearDodgeStatus() // FUNCTION: SHH 0x105d1e60 // FUNCTION: SHH360 0x825b23b8
 {
 	m_dodgeCharacterID = 0;
 	m_dDefensePending = -1;
@@ -1307,12 +1307,12 @@ void TAI::ClearDodgeStatus() // FUNCTION: SHH 0x105d1e60
 	m_dEntries.Clear();
 }
 
-void TAI::ModifyAccuracy(float& accuracy) // FUNCTION: SHH 0x105d3240
+void TAI::ModifyAccuracy(float& accuracy) // FUNCTION: SHH 0x105d3240 // FUNCTION: SHH360 0x825afba8
 {
 	accuracy *= m_pCharacter->GetAI()->GetAttributes()->Get_Accuracy();
 }
 
-void TAI::Event_UnGhost() // FUNCTION: SHH 0x105d3c30
+void TAI::Event_UnGhost() // FUNCTION: SHH 0x105d3c30 // STUB: SHH360 0x825aff58
 {
 	if (!m_bRegistered && !TAITools::CharacterIsDead(m_pCharacter))
 	{
@@ -1325,7 +1325,7 @@ void TAI::Event_UnGhost() // FUNCTION: SHH 0x105d3c30
 
 
 
-ICharacter* TAI::Enemy() const // FUNCTION: SHH 0x105d49a0
+ICharacter* TAI::Enemy() const // FUNCTION: SHH 0x105d49a0 // FUNCTION: SHH360 0x825b00a0
 {
 	return TAITools::FastCharacterCast(GetBrain()->Get_TargetObject());
 }
@@ -1334,28 +1334,28 @@ ICharacter* TAI::Enemy() const // FUNCTION: SHH 0x105d49a0
 struct TAIStateBase;
 struct TDodgeEntry;
 
-// FUNCTION: SHH 0x105d6590 ??0?$TArray@PAUTAIStateBase@@@@QAE@XZ
-ICharacter* TAI::LastEnemy() const // FUNCTION: SHH 0x105d49d0
+// FUNCTION: SHH 0x105d6590 ??0?$TArray@PAUTAIStateBase@@@@QAE@XZ // FUNCTION: SHH360 0x825b00c0
+ICharacter* TAI::LastEnemy() const // FUNCTION: SHH 0x105d49d0 // FUNCTION: SHH360 0x825b00b0
 {
 	return TAITools::FastCharacterCast(GetBrain()->Get_PreviousTargetObject());
 }
-// FUNCTION: SHH 0x105d6610 ??1?$TArray@PAUTAIStateBase@@@@UAE@XZ
-// FUNCTION: SHH 0x105d6700 ?OnHeapSwitch@?$TArray@PAUTAIStateBase@@@@UAEXXZ
-// FUNCTION: SHH 0x105d6740 ?OnHeapReset@?$TArray@PAUTAIStateBase@@@@UAEXXZ
-// FUNCTION: SHH 0x105d6d20 ??0?$TArray@PAUTDodgeEntry@@@@QAE@XZ
-// FUNCTION: SHH 0x105d6da0 ??1?$TArray@PAUTDodgeEntry@@@@UAE@XZ
-// FUNCTION: SHH 0x105d6e90 ?Clear@?$TArray@PAUTDodgeEntry@@@@QAEXXZ
-// FUNCTION: SHH 0x105d6f10 ?OnHeapSwitch@?$TArray@PAUTDodgeEntry@@@@UAEXXZ
-// FUNCTION: SHH 0x105d6f50 ?OnHeapReset@?$TArray@PAUTDodgeEntry@@@@UAEXXZ
-// FUNCTION: SHH 0x105d7010 ?Add@?$TArray@PAUTDodgeEntry@@@@QAEHABQAUTDodgeEntry@@@Z
-// FUNCTION: SHH 0x105d7170 ??_G?$TArray@PAUTAIStateBase@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x105d7230 ??_E?$TArray@PAUTDodgeEntry@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x105d73c0 ?At@?$TArray@PAUTDodgeEntry@@@@QAEAAPAUTDodgeEntry@@H@Z
-// FUNCTION: SHH 0x105d74b0 ?Expand@?$TArray@PAUTDodgeEntry@@@@AAEXH@Z
-// FUNCTION: SHH 0x105d7550 ?MoveToNewBuffer@?$TArray@PAUTDodgeEntry@@@@AAEXXZ
-// FUNCTION: SHH 0x105d7600 ?SetAllocLength@?$TArray@PAUTDodgeEntry@@@@QAEXH@Z
-// FUNCTION: SHH 0x105d77b0 ?Allocate@?$TArray@PAUTDodgeEntry@@@@CAPAPAUTDodgeEntry@@H@Z
-// FUNCTION: SHH 0x105d7800 ?Erase@?$TArray@PAUTDodgeEntry@@@@QAEXPAPAUTDodgeEntry@@0@Z
+// FUNCTION: SHH 0x105d6610 ??1?$TArray@PAUTAIStateBase@@@@UAE@XZ // FUNCTION: SHH360 0x825b1ec0
+// FUNCTION: SHH 0x105d6700 ?OnHeapSwitch@?$TArray@PAUTAIStateBase@@@@UAEXXZ // FUNCTION: SHH360 0x825b0118
+// FUNCTION: SHH 0x105d6740 ?OnHeapReset@?$TArray@PAUTAIStateBase@@@@UAEXXZ // FUNCTION: SHH360 0x825b1f38
+// FUNCTION: SHH 0x105d6d20 ??0?$TArray@PAUTDodgeEntry@@@@QAE@XZ // FUNCTION: SHH360 0x825b0230
+// FUNCTION: SHH 0x105d6da0 ??1?$TArray@PAUTDodgeEntry@@@@UAE@XZ // FUNCTION: SHH360 0x825b1fa0
+// FUNCTION: SHH 0x105d6e90 ?Clear@?$TArray@PAUTDodgeEntry@@@@QAEXXZ // FUNCTION: SHH360 0x825b2018
+// FUNCTION: SHH 0x105d6f10 ?OnHeapSwitch@?$TArray@PAUTDodgeEntry@@@@UAEXXZ // FUNCTION: SHH360 0x825b0288
+// FUNCTION: SHH 0x105d6f50 ?OnHeapReset@?$TArray@PAUTDodgeEntry@@@@UAEXXZ // FUNCTION: SHH360 0x825b2060
+// FUNCTION: SHH 0x105d7010 ?Add@?$TArray@PAUTDodgeEntry@@@@QAEHABQAUTDodgeEntry@@@Z // FUNCTION: SHH360 0x825b2ea0
+// FUNCTION: SHH 0x105d7170 ??_G?$TArray@PAUTAIStateBase@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825b20c8
+// FUNCTION: SHH 0x105d7230 ??_E?$TArray@PAUTDodgeEntry@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825b2118
+// FUNCTION: SHH 0x105d73c0 ?At@?$TArray@PAUTDodgeEntry@@@@QAEAAPAUTDodgeEntry@@H@Z // FUNCTION: SHH360 0x825b0390
+// FUNCTION: SHH 0x105d74b0 ?Expand@?$TArray@PAUTDodgeEntry@@@@AAEXH@Z // STUB: SHH360 0x825b2af0
+// FUNCTION: SHH 0x105d7550 ?MoveToNewBuffer@?$TArray@PAUTDodgeEntry@@@@AAEXXZ // FUNCTION: SHH360 0x825b2168
+// FUNCTION: SHH 0x105d7600 ?SetAllocLength@?$TArray@PAUTDodgeEntry@@@@QAEXH@Z // FUNCTION: SHH360 0x825b2248
+// FUNCTION: SHH 0x105d77b0 ?Allocate@?$TArray@PAUTDodgeEntry@@@@CAPAPAUTDodgeEntry@@H@Z // FUNCTION: SHH360 0x825b0428
+// FUNCTION: SHH 0x105d7800 ?Erase@?$TArray@PAUTDodgeEntry@@@@QAEXPAPAUTDodgeEntry@@0@Z // FUNCTION: SHH360 0x825b15c8
 
 template TArray<TAIStateBase*>::TArray();
 template TArray<TAIStateBase*>::~TArray();
@@ -1374,27 +1374,27 @@ template void TArray<TDodgeEntry*>::SetAllocLength(int);
 template TDodgeEntry** TArray<TDodgeEntry*>::Allocate(int);
 template void TArray<TDodgeEntry*>::Erase(TDodgeEntry**, TDodgeEntry**);
 
-// FUNCTION: SHH 0x105d6a90 ??0?$TArray@UTAICounterRule@@@@QAE@XZ
+// FUNCTION: SHH 0x105d6a90 ??0?$TArray@UTAICounterRule@@@@QAE@XZ // FUNCTION: SHH360 0x825b01b8
 template TArray<TAICounterRule>::TArray();
-// FUNCTION: SHH 0x105d6b10 ??1?$TArray@UTAICounterRule@@@@UAE@XZ
+// FUNCTION: SHH 0x105d6b10 ??1?$TArray@UTAICounterRule@@@@UAE@XZ // FUNCTION: SHH360 0x825b2d60
 template TArray<TAICounterRule>::~TArray();
-// FUNCTION: SHH 0x105d6c10 ?OnHeapSwitch@?$TArray@UTAICounterRule@@@@UAEXXZ
+// FUNCTION: SHH 0x105d6c10 ?OnHeapSwitch@?$TArray@UTAICounterRule@@@@UAEXXZ // FUNCTION: SHH360 0x825b0210
 template void TArray<TAICounterRule>::OnHeapSwitch();
-// FUNCTION: SHH 0x105d6c50 ?OnHeapReset@?$TArray@UTAICounterRule@@@@UAEXXZ
+// FUNCTION: SHH 0x105d6c50 ?OnHeapReset@?$TArray@UTAICounterRule@@@@UAEXXZ // FUNCTION: SHH360 0x825b2e08
 template void TArray<TAICounterRule>::OnHeapReset();
-// FUNCTION: SHH 0x105d71f0 ??_G?$TArray@UTAICounterRule@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x105d71f0 ??_G?$TArray@UTAICounterRule@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825b2fd0
 
-// FUNCTION: SHH 0x105d6800 ??0?$TArray@USequenceWithChance@TAI@@@@QAE@XZ
+// FUNCTION: SHH 0x105d6800 ??0?$TArray@USequenceWithChance@TAI@@@@QAE@XZ // FUNCTION: SHH360 0x825b0138
 template TArray<TAI::SequenceWithChance>::TArray();
-// FUNCTION: SHH 0x105d6880 ??1?$TArray@USequenceWithChance@TAI@@@@UAE@XZ
+// FUNCTION: SHH 0x105d6880 ??1?$TArray@USequenceWithChance@TAI@@@@UAE@XZ // FUNCTION: SHH360 0x825b2c30
 template TArray<TAI::SequenceWithChance>::~TArray();
-// FUNCTION: SHH 0x105d6980 ?OnHeapSwitch@?$TArray@USequenceWithChance@TAI@@@@UAEXXZ
+// FUNCTION: SHH 0x105d6980 ?OnHeapSwitch@?$TArray@USequenceWithChance@TAI@@@@UAEXXZ // FUNCTION: SHH360 0x825b0190
 template void TArray<TAI::SequenceWithChance>::OnHeapSwitch();
-// FUNCTION: SHH 0x105d69c0 ?OnHeapReset@?$TArray@USequenceWithChance@TAI@@@@UAEXXZ
+// FUNCTION: SHH 0x105d69c0 ?OnHeapReset@?$TArray@USequenceWithChance@TAI@@@@UAEXXZ // FUNCTION: SHH360 0x825b2cd0
 template void TArray<TAI::SequenceWithChance>::OnHeapReset();
-// FUNCTION: SHH 0x105d71b0 ??_G?$TArray@USequenceWithChance@TAI@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x105d7270 ?At@?$TArray@USequenceWithChance@TAI@@@@QAEAAUSequenceWithChance@TAI@@H@Z
+// FUNCTION: SHH 0x105d71b0 ??_G?$TArray@USequenceWithChance@TAI@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825b2f80
+// FUNCTION: SHH 0x105d7270 ?At@?$TArray@USequenceWithChance@TAI@@@@QAEAAUSequenceWithChance@TAI@@H@Z // FUNCTION: SHH360 0x825b02e8
 template TAI::SequenceWithChance& TArray<TAI::SequenceWithChance>::At(int);
-// FUNCTION: SHH 0x105d7360 ??$Destroy@PAUSequenceWithChance@TAI@@@opt@@YAXPAUSequenceWithChance@TAI@@0@Z
+// FUNCTION: SHH 0x105d7360 ??$Destroy@PAUSequenceWithChance@TAI@@@opt@@YAXPAUSequenceWithChance@TAI@@0@Z // FUNCTION: SHH360 0x825b2ac0
 template void opt::Destroy<TAI::SequenceWithChance*>(TAI::SequenceWithChance*, TAI::SequenceWithChance*);
-// FUNCTION: SHH 0x105d64e0 ?IsCurCategory@TCharState@@QBE_NIIII@Z
+// FUNCTION: SHH 0x105d64e0 ?IsCurCategory@TCharState@@QBE_NIIII@Z // STUB: SHH360 0x825b0510

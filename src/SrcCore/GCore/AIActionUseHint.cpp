@@ -28,17 +28,17 @@
 
 
 
-TAIActionUseHint::TAIActionUseHint() // FUNCTION: SHH 0x10683580
+TAIActionUseHint::TAIActionUseHint() // FUNCTION: SHH 0x10683580 // FUNCTION: SHH360 0x826304d0
 {
 
 }
 
-TAIActionUseHint::~TAIActionUseHint() // FUNCTION: SHH 0x106835a0
+TAIActionUseHint::~TAIActionUseHint() // FUNCTION: SHH 0x106835a0 // FUNCTION: SHH360 0x82630510
 {
 
 }
 
-void TAIActionUseHint::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x106835c0
+void TAIActionUseHint::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x106835c0 // FUNCTION: SHH360 0x82630520
 {
 	Parent::InitAction(pActionRecord);
 
@@ -52,7 +52,7 @@ void TAIActionUseHint::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION
 	m_worldStateEffects.SetWSProp(WSK_UsingNode, 0, WST_Variable, WSK_UsingNode);
 }
 
-void TAIActionUseHint::SetDynPlanWSPreconditions(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x10683620
+void TAIActionUseHint::SetDynPlanWSPreconditions(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x10683620 // FUNCTION: SHH360 0x82630948
 {
 	Parent::SetDynPlanWSPreconditions(pAI, worldStateGoal);
 
@@ -75,7 +75,7 @@ void TAIActionUseHint::SetDynPlanWSPreconditions(TAI* pAI, TAIWorldState& worldS
 
 }
 
-bool TAIActionUseHint::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x106836c0
+bool TAIActionUseHint::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x106836c0 // FUNCTION: SHH360 0x826305a0
 {
 
 
@@ -112,7 +112,7 @@ bool TAIActionUseHint::ValidateContextPreconditions(TAI* pAI, TAIWorldState& wor
 
 }
 
-bool TAIActionUseHint::ValidateWSPreconditions(TAI* pAI, TAIWorldState& worldStateCur, TAIWorldState& worldStateGoal, EAIWorldStatePropKey* pFailedWSK) // FUNCTION: SHH 0x10683760
+bool TAIActionUseHint::ValidateWSPreconditions(TAI* pAI, TAIWorldState& worldStateCur, TAIWorldState& worldStateGoal, EAIWorldStatePropKey* pFailedWSK) // FUNCTION: SHH 0x10683760 // FUNCTION: SHH360 0x82630638
 {
 	if (!Parent::ValidateWSPreconditions(pAI, worldStateCur, worldStateGoal, pFailedWSK))
 	{
@@ -157,7 +157,7 @@ bool TAIActionUseHint::ValidateWSPreconditions(TAI* pAI, TAIWorldState& worldSta
 	return true;
 }
 
-void TAIActionUseHint::ActivateAction(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x10683810
+void TAIActionUseHint::ActivateAction(TAI* pAI, TAIWorldState& worldStateGoal) // FUNCTION: SHH 0x10683810 // FUNCTION: SHH360 0x826306f0
 {
 
 
@@ -211,7 +211,7 @@ void TAIActionUseHint::ActivateAction(TAI* pAI, TAIWorldState& worldStateGoal) /
 
 }
 
-void TAIActionUseHint::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10683940
+void TAIActionUseHint::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10683940 // FUNCTION: SHH360 0x826307e0
 {
 	Parent::DeactivateAction(pAI);
 
@@ -219,7 +219,7 @@ void TAIActionUseHint::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10683940
 	pAI->GetBrain()->Set_FaceObject(0);
 }
 
-bool TAIActionUseHint::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10683990
+bool TAIActionUseHint::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10683990 // FUNCTION: SHH360 0x82630820
 {
 	if (StateComplete(pAI, STATE_UseHint))
 		return true;
@@ -231,7 +231,7 @@ bool TAIActionUseHint::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10683990
 
 }
 
-bool TAIActionUseHint::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x106839c0
+bool TAIActionUseHint::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x106839c0 // FUNCTION: SHH360 0x82630858
 {
 	if (!Parent::ValidateAction(pAI))
 	{
@@ -255,10 +255,10 @@ bool TAIActionUseHint::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x106839c0
 	return true;
 }
 
-void TAIActionUseHint::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x10683a40
+void TAIActionUseHint::DebugText(TArray<TString>& debugText, TAI* pAI) const // FUNCTION: SHH 0x10683a40 // FUNCTION: SHH360 0x826308e0
 {
 	Parent::DebugText(debugText, pAI);
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10683ba0 ??_ETAIActionUseHint@@UAEPAXI@Z
+// FUNCTION: SHH 0x10683ba0 ??_ETAIActionUseHint@@UAEPAXI@Z // FUNCTION: SHH360 0x826308e8

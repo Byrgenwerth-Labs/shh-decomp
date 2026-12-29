@@ -7,7 +7,7 @@ struct TArchive;
 struct TVector;
 struct IObject;
 struct IEnabler : public IEntity /* +0x0 */ {
-	INSTANCE_DECLARE(IEnabler, IEntity, true) // FUNCTION: SHH 0x104d92d0 // FUNCTION: SHH 0x104d9300 // FUNCTION: SHH 0x104d9390 // FUNCTION: SHH 0x104d93c0 // FUNCTION: SHH 0x104d93e0
+	INSTANCE_DECLARE(IEnabler, IEntity, true) // FUNCTION: SHH 0x104d92d0 // FUNCTION: SHH 0x104d9300 // FUNCTION: SHH 0x104d9390 // FUNCTION: SHH 0x104d93c0 // FUNCTION: SHH 0x104d93e0 // FUNCTION: SHH360 0x82508360 // FUNCTION: SHH360 0x82508398 // FUNCTION: SHH360 0x82508428 // FUNCTION: SHH360 0x82508348 // FUNCTION: SHH360 0x82508358
 	IEnabler(); // ienabler.cpp:11
 	virtual void Prop_Serialize(); // override, ienabler.cpp:22
 	virtual bool SerializePersistentData(TArchive& aArchive); // override, ienabler.cpp:30

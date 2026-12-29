@@ -19,7 +19,7 @@
 #include "../../../Slayer/Standard/StdTime.h"
 
 static inline TEInterface* IEngine() { return IStandard->base.pIF; }
-INSTANCE_IMPLEMENT(IAnimatedMesh, IMesh) // FUNCTION: SHH 0x1034b550 // FUNCTION: SHH 0x1034b560 // FUNCTION: SHH 0x1034b570 // FUNCTION: SHH 0x1034b580 // FUNCTION: SHH 0x1034b590
+INSTANCE_IMPLEMENT(IAnimatedMesh, IMesh) // FUNCTION: SHH 0x1034b550 // FUNCTION: SHH 0x1034b560 // FUNCTION: SHH 0x1034b570 // FUNCTION: SHH 0x1034b580 // FUNCTION: SHH 0x1034b590 // FUNCTION: SHH360 0x8240b4d0 // FUNCTION: SHH360 0x8240b4e0 // FUNCTION: SHH360 0x8240b4f0 // FUNCTION: SHH360 0x8240b4f8 // STUB: SHH360 0x8240b508
 
 TArray<TString> IAnimatedMesh::m_dSequenceList; // GLOBAL: SHH 0x11a950fc
 
@@ -35,7 +35,7 @@ TArray<TString> IAnimatedMesh::m_dSequenceList; // GLOBAL: SHH 0x11a950fc
 
 
 
-IAnimatedMesh::IAnimatedMesh() // FUNCTION: SHH 0x1034b5d0
+IAnimatedMesh::IAnimatedMesh() // FUNCTION: SHH 0x1034b5d0 // FUNCTION: SHH360 0x824101d0
 	: m_bTickSkelWhenOutOfFrustrum(true)
 	, m_bTickSkelWhenOutOfDistance(true)
 	, m_fAnimationLimitDistance(1e19f)
@@ -53,12 +53,12 @@ IAnimatedMesh::IAnimatedMesh() // FUNCTION: SHH 0x1034b5d0
 
 
 
-IAnimatedMesh::~IAnimatedMesh() // FUNCTION: SHH 0x1034b710
+IAnimatedMesh::~IAnimatedMesh() // FUNCTION: SHH 0x1034b710 // FUNCTION: SHH360 0x8240dac0
 {
 }
 
 
-void IAnimatedMesh::RefreshSequenceList() // FUNCTION: SHH 0x1034b7a0
+void IAnimatedMesh::RefreshSequenceList() // FUNCTION: SHH 0x1034b7a0 // FUNCTION: SHH360 0x82410f50
 {
 	m_dSequenceList.Clear();
 	m_dSequenceList.Add("None");
@@ -78,7 +78,7 @@ void IAnimatedMesh::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUN
 
 
 
-void IAnimatedMesh::Prop_Serialize() // FUNCTION: SHH 0x1034b880
+void IAnimatedMesh::Prop_Serialize() // FUNCTION: SHH 0x1034b880 // FUNCTION: SHH360 0x82411520
 {
 	IMesh::Prop_Serialize();
 	TScriptDef* pDef = GetScriptDef();
@@ -109,7 +109,7 @@ void IAnimatedMesh::Prop_Serialize() // FUNCTION: SHH 0x1034b880
 
 
 
-bool IAnimatedMesh::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x1034ba80
+bool IAnimatedMesh::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x1034ba80 // FUNCTION: SHH360 0x8240cf90
 {
 	IObject::SerializePersistentData(aArchive);
 
@@ -122,7 +122,7 @@ bool IAnimatedMesh::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH
 
 
 
-void IAnimatedMesh::PreCache() // FUNCTION: SHH 0x1034bac0
+void IAnimatedMesh::PreCache() // FUNCTION: SHH 0x1034bac0 // FUNCTION: SHH360 0x8240cfe0
 {
 	IMesh::PreCache();
 
@@ -133,7 +133,7 @@ void IAnimatedMesh::PreCache() // FUNCTION: SHH 0x1034bac0
 
 
 
-bool IAnimatedMesh::Init() // FUNCTION: SHH 0x1034baf0
+bool IAnimatedMesh::Init() // FUNCTION: SHH 0x1034baf0 // STUB: SHH360 0x8240f0f8
 {
 	Mem_PushCategory("AnimatedMesh", MEMORYGROUP_ENVIRONMENT_ART);
 
@@ -169,7 +169,7 @@ bool IAnimatedMesh::Init() // FUNCTION: SHH 0x1034baf0
 
 
 
-void IAnimatedMesh::InitInLevel() // FUNCTION: SHH 0x1034bbc0
+void IAnimatedMesh::InitInLevel() // FUNCTION: SHH 0x1034bbc0 // STUB: SHH360 0x8240b538
 {
 	IObject::InitInLevel();
 
@@ -182,7 +182,7 @@ void IAnimatedMesh::InitInLevel() // FUNCTION: SHH 0x1034bbc0
 
 
 
-float IAnimatedMesh::GetRadius() // FUNCTION: SHH 0x1034bc00
+float IAnimatedMesh::GetRadius() // FUNCTION: SHH 0x1034bc00 // STUB: SHH360 0x8240c070
 {
 	TBoundBox bound;
 	Phys_GetAABB(bound);
@@ -195,7 +195,7 @@ float IAnimatedMesh::GetRadius() // FUNCTION: SHH 0x1034bc00
 
 
 
-void IAnimatedMesh::PostLoadMesh() // FUNCTION: SHH 0x1034bc50
+void IAnimatedMesh::PostLoadMesh() // FUNCTION: SHH 0x1034bc50 // FUNCTION: SHH360 0x8240b570
 {
 	IMesh::PostLoadMesh();
 }
@@ -206,7 +206,7 @@ void IAnimatedMesh::PostLoadMesh() // FUNCTION: SHH 0x1034bc50
 
 
 
-void IAnimatedMesh::InitBounds() // FUNCTION: SHH 0x1034bc70
+void IAnimatedMesh::InitBounds() // FUNCTION: SHH 0x1034bc70 // FUNCTION: SHH360 0x8240b578
 {
 	if (m_pMesh->GetRagdollMgr() && m_pMesh->GetRagdollMgr()->HasRagdoll())
 	{
@@ -222,7 +222,7 @@ void IAnimatedMesh::InitBounds() // FUNCTION: SHH 0x1034bc70
 
 
 
-void IAnimatedMesh::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1034bd00
+void IAnimatedMesh::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1034bd00 // FUNCTION: SHH360 0x8240f1b0
 {
 	m_SequenceManager.Tick(params.elapsed);
 
@@ -260,7 +260,7 @@ void IAnimatedMesh::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1034bd00
 
 
 
-void IAnimatedMesh::Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigidBodies) // FUNCTION: SHH 0x1034bff0
+void IAnimatedMesh::Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigidBodies) // FUNCTION: SHH 0x1034bff0 // FUNCTION: SHH360 0x8240c6a0
 {
 	TGMAnimMesh* pAnimMesh = rtti_cast<TGMAnimMesh>(m_pMesh);
 	if (pAnimMesh)
@@ -272,7 +272,7 @@ void IAnimatedMesh::Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigidBodies)
 
 
 
-void IAnimatedMesh::Trigger() // FUNCTION: SHH 0x1034c040
+void IAnimatedMesh::Trigger() // FUNCTION: SHH 0x1034c040 // FUNCTION: SHH360 0x8240dba8
 {
 	m_SequenceManager.StartAnimation();
 }
@@ -282,7 +282,7 @@ void IAnimatedMesh::Trigger() // FUNCTION: SHH 0x1034c040
 
 
 
-void IAnimatedMesh::UnTrigger() // FUNCTION: SHH 0x1034c060
+void IAnimatedMesh::UnTrigger() // FUNCTION: SHH 0x1034c060 // FUNCTION: SHH360 0x8240c110
 {
 	m_SequenceManager.StopAnimation();
 }
@@ -292,7 +292,7 @@ void IAnimatedMesh::UnTrigger() // FUNCTION: SHH 0x1034c060
 
 
 
-void IAnimatedMesh::GetAsTarget(TGTargetProspect& aProspect, const IObject* pTriggerer, const TGTargeterTransform& aTransform) // FUNCTION: SHH 0x1034c080
+void IAnimatedMesh::GetAsTarget(TGTargetProspect& aProspect, const IObject* pTriggerer, const TGTargeterTransform& aTransform) // FUNCTION: SHH 0x1034c080 // FUNCTION: SHH360 0x8240b618
 {
 	IMesh::GetAsTarget(aProspect, pTriggerer, aTransform);
 }       
@@ -303,7 +303,7 @@ void IAnimatedMesh::GetAsTarget(TGTargetProspect& aProspect, const IObject* pTri
 
 
 
-TGameFacialAnimation* IAnimatedMesh::GetFA() // FUNCTION: SHH 0x1034c0b0
+TGameFacialAnimation* IAnimatedMesh::GetFA() // FUNCTION: SHH 0x1034c0b0 // FUNCTION: SHH360 0x8240c718
 {
 	if (m_pMesh)
 	{
@@ -321,7 +321,7 @@ TGameFacialAnimation* IAnimatedMesh::GetFA() // FUNCTION: SHH 0x1034c0b0
 
 
 
-bool IAnimatedMesh::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x1034c0f0
+bool IAnimatedMesh::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x1034c0f0 // STUB: SHH360 0x824102d0
 {
 	IMesh::GetDebugWatchInfo(dList, mode, worldOrigin);
 
@@ -355,7 +355,7 @@ bool IAnimatedMesh::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mo
 
 
 
-void IAnimatedMesh::ReceiveMessage(TTriggerMessage* pMessage) // FUNCTION: SHH 0x1034c340
+void IAnimatedMesh::ReceiveMessage(TTriggerMessage* pMessage) // FUNCTION: SHH 0x1034c340 // STUB: SHH360 0x8240dbf8
 {
 	static TIDString Message_StartAnimation = TIDStringLiteral("StartAnimation");
 	if (Message_StartAnimation == pMessage->m_tag)
@@ -377,14 +377,14 @@ void IAnimatedMesh::ReceiveMessage(TTriggerMessage* pMessage) // FUNCTION: SHH 0
 
 
 
-void IAnimatedMesh::QueryMessages(TArray<TString>& dMessageList) // FUNCTION: SHH 0x1034c530
+void IAnimatedMesh::QueryMessages(TArray<TString>& dMessageList) // FUNCTION: SHH 0x1034c530 // FUNCTION: SHH360 0x824104e0
 {
 	dMessageList.Add("StartAnimation");
 	dMessageList.Add("StopAnimation");
 }
 
 
-void IAnimatedMesh::PlaySequence(const TString& sequenceName) // FUNCTION: SHH 0x1034c5c0
+void IAnimatedMesh::PlaySequence(const TString& sequenceName) // FUNCTION: SHH 0x1034c5c0 // STUB: SHH360 0x8240dd78
 {
 	for (int i = 0, listLength = m_SequenceManager.m_dSequences.Length(); i < listLength; ++i)
 	{
@@ -399,7 +399,7 @@ void IAnimatedMesh::PlaySequence(const TString& sequenceName) // FUNCTION: SHH 0
 
 
 
-void IAnimatedMesh::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0x1034c690
+void IAnimatedMesh::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0x1034c690 // STUB: SHH360 0x8240f390
 {
 	IMesh::Event_TakeDamage(params);
 
@@ -438,26 +438,26 @@ void IAnimatedMesh::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTIO
 }
 
 
-void IAnimatedMesh::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x1034c890
+void IAnimatedMesh::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x1034c890 // FUNCTION: SHH360 0x8240b620
 {
 }
 
 
-void IAnimatedMesh::Event_CineStart(IStreamedCinematicManager* pStrmCinMgr) // FUNCTION: SHH 0x1034c8a0
+void IAnimatedMesh::Event_CineStart(IStreamedCinematicManager* pStrmCinMgr) // FUNCTION: SHH 0x1034c8a0 // FUNCTION: SHH360 0x8240deb8
 {
 	RemoveHighlight();
 	IMesh::Event_CineStart(pStrmCinMgr);
 }
 
 
-void IAnimatedMesh::Event_CineEnd() // FUNCTION: SHH 0x1034c8d0
+void IAnimatedMesh::Event_CineEnd() // FUNCTION: SHH 0x1034c8d0 // FUNCTION: SHH360 0x8240b628
 {
 	IMesh::Event_CineEnd();
 }
 
 
 
-void IAnimatedMesh::RemoveHighlight() // FUNCTION: SHH 0x1034c8f0
+void IAnimatedMesh::RemoveHighlight() // FUNCTION: SHH 0x1034c8f0 // STUB: SHH360 0x8240d018
 {
 	unsigned short meshIDX = 0xFFFF;
 
@@ -483,14 +483,14 @@ void IAnimatedMesh::RemoveHighlight() // FUNCTION: SHH 0x1034c8f0
 
 
 
-TMesh_Sequence::TMesh_Sequence() : m_Tween(3), m_Skip(0), m_LoopAmount(1), m_LoopCounter(0), m_AnimationIndex(-1), m_AnimationTime(0.0f), m_AnimationLength(0.0f), m_Speed(1.0f), m_pManager(NULL), m_pTriggerOnStart(NULL), m_pTriggerOnLoop(NULL), m_pTriggerOnStartOnce(NULL), m_pTriggerOnLoopOnce(NULL), m_RandomStartFrame(false) // FUNCTION: SHH 0x1034ca60
+TMesh_Sequence::TMesh_Sequence() : m_Tween(3), m_Skip(0), m_LoopAmount(1), m_LoopCounter(0), m_AnimationIndex(-1), m_AnimationTime(0.0f), m_AnimationLength(0.0f), m_Speed(1.0f), m_pManager(NULL), m_pTriggerOnStart(NULL), m_pTriggerOnLoop(NULL), m_pTriggerOnStartOnce(NULL), m_pTriggerOnLoopOnce(NULL), m_RandomStartFrame(false) // FUNCTION: SHH 0x1034ca60 // FUNCTION: SHH360 0x8240c130
 {
 }
 
 
 
 
-void TMesh_Sequence::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1034cb90
+void TMesh_Sequence::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1034cb90 // FUNCTION: SHH360 0x82410550
 {
 	TProperty* pProp = NULL;
 
@@ -528,7 +528,7 @@ void TMesh_Sequence::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1
 
 
 
-void TMesh_Sequence::SerializePersistentData(TArchive& archive) // FUNCTION: SHH 0x1034cdc0
+void TMesh_Sequence::SerializePersistentData(TArchive& archive) // FUNCTION: SHH 0x1034cdc0 // FUNCTION: SHH360 0x8240b630
 {
 	archive << m_AnimationTime;
 }
@@ -537,7 +537,7 @@ void TMesh_Sequence::SerializePersistentData(TArchive& archive) // FUNCTION: SHH
 
 
 
-void TMesh_Sequence::OnStart() // FUNCTION: SHH 0x1034cdf0
+void TMesh_Sequence::OnStart() // FUNCTION: SHH 0x1034cdf0 // FUNCTION: SHH360 0x8240c758
 {
 	if (m_pTriggerOnStart)
 		m_pManager->m_pOwner->SendTrigger(m_pTriggerOnStart, false);
@@ -552,7 +552,7 @@ void TMesh_Sequence::OnStart() // FUNCTION: SHH 0x1034cdf0
 
 
 
-void TMesh_Sequence::OnLoop() // FUNCTION: SHH 0x1034ced0
+void TMesh_Sequence::OnLoop() // FUNCTION: SHH 0x1034ced0 // FUNCTION: SHH360 0x8240c800
 {
 	if (m_pTriggerOnLoop)
 		m_pManager->m_pOwner->SendTrigger(m_pTriggerOnLoop, false);
@@ -567,7 +567,7 @@ void TMesh_Sequence::OnLoop() // FUNCTION: SHH 0x1034ced0
 
 
 
-void TMesh_Sequence::PreCache() // FUNCTION: SHH 0x1034cfb0
+void TMesh_Sequence::PreCache() // FUNCTION: SHH 0x1034cfb0 // FUNCTION: SHH360 0x8240b650
 {
 	IEngine()->Res()->PreCache(m_AnimationName, RESOURCETYPE_SKELETON_ANIM, 0);
 }
@@ -575,7 +575,7 @@ void TMesh_Sequence::PreCache() // FUNCTION: SHH 0x1034cfb0
 
 
 
-void TMesh_Sequence::Init(TMesh_SequenceManager* pManager) // FUNCTION: SHH 0x1034d020
+void TMesh_Sequence::Init(TMesh_SequenceManager* pManager) // FUNCTION: SHH 0x1034d020 // FUNCTION: SHH360 0x8240c8a8
 {
 	IEngine()->Res()->GetResource(m_AnimationHandle, m_AnimationName, RESOURCETYPE_SKELETON_ANIM);
 	IEngine()->Res()->Lock(m_AnimationHandle.m_pResBase, NULL);
@@ -603,7 +603,7 @@ void TMesh_Sequence::Init(TMesh_SequenceManager* pManager) // FUNCTION: SHH 0x10
 
 
 
-TMesh_SequenceManager::TMesh_SequenceManager() : m_pOwner(0), m_pMesh(0), m_CurrentSequenceIndex(0), m_IsAnimating(false), m_StartAnimating(true) // FUNCTION: SHH 0x1034d240
+TMesh_SequenceManager::TMesh_SequenceManager() : m_pOwner(0), m_pMesh(0), m_CurrentSequenceIndex(0), m_IsAnimating(false), m_StartAnimating(true) // FUNCTION: SHH 0x1034d240 // FUNCTION: SHH360 0x8240df00
 {
 }
 
@@ -611,7 +611,7 @@ TMesh_SequenceManager::TMesh_SequenceManager() : m_pOwner(0), m_pMesh(0), m_Curr
 
 
 
-void TMesh_SequenceManager::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1034d2c0
+void TMesh_SequenceManager::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1034d2c0 // FUNCTION: SHH360 0x824113d8
 {
 	TProperty* pProp = NULL;
 
@@ -628,7 +628,7 @@ void TMesh_SequenceManager::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: 
 
 
 
-void TMesh_SequenceManager::SerializePersistentData(TArchive& archive) // FUNCTION: SHH 0x1034d380
+void TMesh_SequenceManager::SerializePersistentData(TArchive& archive) // FUNCTION: SHH 0x1034d380 // FUNCTION: SHH360 0x8240c9f0
 {
 	archive << m_CurrentSequenceIndex;
 	archive << m_FirstSequenceName;
@@ -643,7 +643,7 @@ void TMesh_SequenceManager::SerializePersistentData(TArchive& archive) // FUNCTI
 
 
 
-void TMesh_SequenceManager::PreCache() // FUNCTION: SHH 0x1034d400
+void TMesh_SequenceManager::PreCache() // FUNCTION: SHH 0x1034d400 // FUNCTION: SHH360 0x8240cad8
 {
 	for (int i = 0, nSequences = m_dSequences.Length(); i < nSequences; ++i)
 	{
@@ -653,7 +653,7 @@ void TMesh_SequenceManager::PreCache() // FUNCTION: SHH 0x1034d400
 
 
 
-void TMesh_SequenceManager::Init(IAnimatedMesh* pOwner, TGMMesh* pMesh) // FUNCTION: SHH 0x1034d450
+void TMesh_SequenceManager::Init(IAnimatedMesh* pOwner, TGMMesh* pMesh) // FUNCTION: SHH 0x1034d450 // FUNCTION: SHH360 0x8240df70
 {
 	ASSERT(pOwner && pMesh);
 
@@ -683,7 +683,7 @@ void TMesh_SequenceManager::Init(IAnimatedMesh* pOwner, TGMMesh* pMesh) // FUNCT
 }
 
 
-void TMesh_SequenceManager::InitStartingPosition() // FUNCTION: SHH 0x1034d530
+void TMesh_SequenceManager::InitStartingPosition() // FUNCTION: SHH 0x1034d530 // STUB: SHH360 0x8240cbb0
 {
 	TMesh_Sequence& LastSequence = m_dSequences[m_CurrentSequenceIndex - 1];
 
@@ -704,7 +704,7 @@ void TMesh_SequenceManager::InitStartingPosition() // FUNCTION: SHH 0x1034d530
 
 
 
-void TMesh_SequenceManager::Tick(float elapsed) // FUNCTION: SHH 0x1034d620
+void TMesh_SequenceManager::Tick(float elapsed) // FUNCTION: SHH 0x1034d620 // STUB: SHH360 0x8240e118
 {
 	if (!m_IsAnimating)
 		return;
@@ -764,7 +764,7 @@ void TMesh_SequenceManager::Tick(float elapsed) // FUNCTION: SHH 0x1034d620
 
 
 
-void TMesh_SequenceManager::Trans(const TString& sequenceName, int tween, int skip, float tweenAnimSpeed, bool allowTransToSelf) // FUNCTION: SHH 0x1034d980
+void TMesh_SequenceManager::Trans(const TString& sequenceName, int tween, int skip, float tweenAnimSpeed, bool allowTransToSelf) // FUNCTION: SHH 0x1034d980 // FUNCTION: SHH360 0x8240d268
 {
 	int sequenceIndex = GetIndexOfSequence(sequenceName);
 
@@ -805,7 +805,7 @@ void TMesh_SequenceManager::Trans(const TString& sequenceName, int tween, int sk
 
 
 
-void TMesh_SequenceManager::StartAnimation() // FUNCTION: SHH 0x1034db00
+void TMesh_SequenceManager::StartAnimation() // FUNCTION: SHH 0x1034db00 // FUNCTION: SHH360 0x8240d3e8
 {
 	if (m_IsAnimating)
 		return;
@@ -820,14 +820,14 @@ void TMesh_SequenceManager::StartAnimation() // FUNCTION: SHH 0x1034db00
 
 
 
-void TMesh_SequenceManager::StopAnimation() // FUNCTION: SHH 0x1034db50
+void TMesh_SequenceManager::StopAnimation() // FUNCTION: SHH 0x1034db50 // FUNCTION: SHH360 0x8240b6a0
 {
 	m_IsAnimating = false;
 	m_pOwner->SetManagerFlags(m_pOwner->managerFlags & ~8);
 }
 
 
-void TMesh_SequenceManager::GetSequenceNames(TArray<TString>& dSequenceNameList) // FUNCTION: SHH 0x1034db80
+void TMesh_SequenceManager::GetSequenceNames(TArray<TString>& dSequenceNameList) // FUNCTION: SHH 0x1034db80 // FUNCTION: SHH360 0x82410740
 {
 	for (int i = 0, nSequences = m_dSequences.Length(); i < nSequences; ++i)
 	{
@@ -839,7 +839,7 @@ void TMesh_SequenceManager::GetSequenceNames(TArray<TString>& dSequenceNameList)
 
 
 
-int TMesh_SequenceManager::GetIndexOfSequence(const TString& sequenceName) // FUNCTION: SHH 0x1034dbd0
+int TMesh_SequenceManager::GetIndexOfSequence(const TString& sequenceName) // FUNCTION: SHH 0x1034dbd0 // STUB: SHH360 0x8240cc70
 {
 	for (int i = 0, nSequences = m_dSequences.Length(); i < nSequences; ++i)
 	{
@@ -858,12 +858,12 @@ int TMesh_SequenceManager::GetIndexOfSequence(const TString& sequenceName) // FU
 
 
 
-TMesh_HitReaction::TMesh_HitReaction() // FUNCTION: SHH 0x1034dc70
+TMesh_HitReaction::TMesh_HitReaction() // FUNCTION: SHH 0x1034dc70 // FUNCTION: SHH360 0x8240b6c0
 {
 	m_bRemoveWhenPlayed = false;
 }
 
-void TMesh_HitReaction::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1034dce0
+void TMesh_HitReaction::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1034dce0 // FUNCTION: SHH360 0x8240b708
 {
 	TProperty* pProp = NULL;
 
@@ -880,42 +880,42 @@ void TMesh_HitReaction::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 
 	pProp->SetHelpText("Should this reaction be removed from the list when played once.");
 }
 
-// FUNCTION: SHH 0x1034e7d0 ?GetTypeInfo@IAnimatedMesh@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1034e800 ?GetParentTypeInfo@IAnimatedMesh@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x1034e830 ?GetTypeName@IAnimatedMesh@@UAEPBDXZ
-// FUNCTION: SHH 0x1034e850 ?IsEditorType@IAnimatedMesh@@UBE_NXZ
-// FUNCTION: SHH 0x1034e860 ??_EIAnimatedMesh@@UAEPAXI@Z
-// FUNCTION: SHH 0x1034e8a0 ??1TMesh_SequenceManager@@QAE@XZ
+// FUNCTION: SHH 0x1034e7d0 ?GetTypeInfo@IAnimatedMesh@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8240db38
+// FUNCTION: SHH 0x1034e800 ?GetParentTypeInfo@IAnimatedMesh@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8240db70
+// FUNCTION: SHH 0x1034e830 ?GetTypeName@IAnimatedMesh@@UAEPBDXZ // FUNCTION: SHH360 0x8240db20
+// FUNCTION: SHH 0x1034e850 ?IsEditorType@IAnimatedMesh@@UBE_NXZ // FUNCTION: SHH360 0x8240db30
+// FUNCTION: SHH 0x1034e860 ??_EIAnimatedMesh@@UAEPAXI@Z // FUNCTION: SHH360 0x8240f090
+// FUNCTION: SHH 0x1034e8a0 ??1TMesh_SequenceManager@@QAE@XZ // FUNCTION: SHH360 0x8240da88
 
-// FUNCTION: SHH 0x1034e910 ??0?$TArray@UTMesh_Sequence@@@@QAE@XZ
-// FUNCTION: SHH 0x1034e990 ??1?$TArray@UTMesh_Sequence@@@@UAE@XZ
-// FUNCTION: SHH 0x1034eab0 ?OnHeapSwitch@?$TArray@UTMesh_Sequence@@@@UAEXXZ
-// FUNCTION: SHH 0x1034eaf0 ?OnHeapReset@?$TArray@UTMesh_Sequence@@@@UAEXXZ
-// FUNCTION: SHH 0x1034ebe0 ??0?$TArray@UTMesh_HitReaction@@@@QAE@XZ
-// FUNCTION: SHH 0x1034ec60 ??1?$TArray@UTMesh_HitReaction@@@@UAE@XZ
-// FUNCTION: SHH 0x1034ed80 ?OnHeapSwitch@?$TArray@UTMesh_HitReaction@@@@UAEXXZ
-// FUNCTION: SHH 0x1034edc0 ?OnHeapReset@?$TArray@UTMesh_HitReaction@@@@UAEXXZ
-// FUNCTION: SHH 0x1034eeb0 ?Remove@?$TArray@UTMesh_HitReaction@@@@QAE_NH@Z
-// FUNCTION: SHH 0x1034ef90 ??_E?$TArray@UTMesh_Sequence@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1034efd0 ??_E?$TArray@UTMesh_HitReaction@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1034f010 ?At@?$TArray@UTMesh_Sequence@@@@QAEAAUTMesh_Sequence@@H@Z
-// FUNCTION: SHH 0x1034f100 ?At@?$TArray@UTMesh_Sequence@@@@QBEABUTMesh_Sequence@@H@Z
-// FUNCTION: SHH 0x1034f1f0 ?At@?$TArray@UTMesh_HitReaction@@@@QAEAAUTMesh_HitReaction@@H@Z
-// FUNCTION: SHH 0x1034f2e0 ?Erase@?$TArray@UTMesh_HitReaction@@@@QAEXPAUTMesh_HitReaction@@0@Z
-// FUNCTION: SHH 0x103517e0 ?Remove@?$TArray@UTMesh_Sequence@@@@QAE_NH@Z
-// FUNCTION: SHH 0x10351850 ?SetLength@?$TArray@UTMesh_HitReaction@@@@QAEXHABUTMesh_HitReaction@@@Z
-// FUNCTION: SHH 0x10351990 ?Add@?$TArray@UTMesh_HitReaction@@@@QAEHABUTMesh_HitReaction@@@Z
-// FUNCTION: SHH 0x10351fd0 ?Erase@?$TArray@UTMesh_Sequence@@@@QAEXPAUTMesh_Sequence@@0@Z
-// FUNCTION: SHH 0x103520f0 ?Expand@?$TArray@UTMesh_Sequence@@@@AAEXH@Z
-// FUNCTION: SHH 0x10352210 ?Expand@?$TArray@UTMesh_HitReaction@@@@AAEXH@Z
-// FUNCTION: SHH 0x103522b0 ?MoveToNewBuffer@?$TArray@UTMesh_HitReaction@@@@AAEXXZ
-// FUNCTION: SHH 0x10352330 ?SetAllocLength@?$TArray@UTMesh_Sequence@@@@QAEXH@Z
-// FUNCTION: SHH 0x10352490 ?Allocate@?$TArray@UTMesh_Sequence@@@@CAPAUTMesh_Sequence@@H@Z
-// FUNCTION: SHH 0x103525a0 ?SetAllocLength@?$TArray@UTMesh_HitReaction@@@@QAEXH@Z
-// FUNCTION: SHH 0x10352700 ?Allocate@?$TArray@UTMesh_HitReaction@@@@CAPAUTMesh_HitReaction@@H@Z
-// FUNCTION: SHH 0x103529b0 ?CreateInstance@?$TScriptDefTemplate@UIAnimatedMesh@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10352b30 ?GetTypeInfo@?$TScriptDefTemplate@UIAnimatedMesh@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10352b60 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAnimatedMesh@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x1034e910 ??0?$TArray@UTMesh_Sequence@@@@QAE@XZ // FUNCTION: SHH360 0x8240b960
+// FUNCTION: SHH 0x1034e990 ??1?$TArray@UTMesh_Sequence@@@@UAE@XZ // FUNCTION: SHH360 0x8240d438
+// FUNCTION: SHH 0x1034eab0 ?OnHeapSwitch@?$TArray@UTMesh_Sequence@@@@UAEXXZ // FUNCTION: SHH360 0x8240b9b8
+// FUNCTION: SHH 0x1034eaf0 ?OnHeapReset@?$TArray@UTMesh_Sequence@@@@UAEXXZ // FUNCTION: SHH360 0x8240d4d8
+// FUNCTION: SHH 0x1034ebe0 ??0?$TArray@UTMesh_HitReaction@@@@QAE@XZ // FUNCTION: SHH360 0x8240b9e0
+// FUNCTION: SHH 0x1034ec60 ??1?$TArray@UTMesh_HitReaction@@@@UAE@XZ // FUNCTION: SHH360 0x8240d568
+// FUNCTION: SHH 0x1034ed80 ?OnHeapSwitch@?$TArray@UTMesh_HitReaction@@@@UAEXXZ // FUNCTION: SHH360 0x8240ba38
+// FUNCTION: SHH 0x1034edc0 ?OnHeapReset@?$TArray@UTMesh_HitReaction@@@@UAEXXZ // FUNCTION: SHH360 0x8240d608
+// FUNCTION: SHH 0x1034eeb0 ?Remove@?$TArray@UTMesh_HitReaction@@@@QAE_NH@Z // FUNCTION: SHH360 0x8240e370
+// FUNCTION: SHH 0x1034ef90 ??_E?$TArray@UTMesh_Sequence@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8240d698
+// FUNCTION: SHH 0x1034efd0 ??_E?$TArray@UTMesh_HitReaction@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8240d6e8
+// FUNCTION: SHH 0x1034f010 ?At@?$TArray@UTMesh_Sequence@@@@QAEAAUTMesh_Sequence@@H@Z // FUNCTION: SHH360 0x8240ba80
+// FUNCTION: SHH 0x1034f100 ?At@?$TArray@UTMesh_Sequence@@@@QBEABUTMesh_Sequence@@H@Z // FUNCTION: SHH360 0x8240bb08
+// FUNCTION: SHH 0x1034f1f0 ?At@?$TArray@UTMesh_HitReaction@@@@QAEAAUTMesh_HitReaction@@H@Z // FUNCTION: SHH360 0x8240bbb0
+// FUNCTION: SHH 0x1034f2e0 ?Erase@?$TArray@UTMesh_HitReaction@@@@QAEXPAUTMesh_HitReaction@@0@Z // FUNCTION: SHH360 0x8240d738
+// FUNCTION: SHH 0x103517e0 ?Remove@?$TArray@UTMesh_Sequence@@@@QAE_NH@Z // FUNCTION: SHH360 0x8240d820
+// FUNCTION: SHH 0x10351850 ?SetLength@?$TArray@UTMesh_HitReaction@@@@QAEXHABUTMesh_HitReaction@@@Z // FUNCTION: SHH360 0x8240ff58
+// FUNCTION: SHH 0x10351990 ?Add@?$TArray@UTMesh_HitReaction@@@@QAEHABUTMesh_HitReaction@@@Z // FUNCTION: SHH360 0x82410028
+// FUNCTION: SHH 0x10351fd0 ?Erase@?$TArray@UTMesh_Sequence@@@@QAEXPAUTMesh_Sequence@@0@Z // FUNCTION: SHH360 0x8240cda8
+// FUNCTION: SHH 0x103520f0 ?Expand@?$TArray@UTMesh_Sequence@@@@AAEXH@Z // STUB: SHH360 0x82410128
+// FUNCTION: SHH 0x10352210 ?Expand@?$TArray@UTMesh_HitReaction@@@@AAEXH@Z // STUB: SHH360 0x8240eed0
+// FUNCTION: SHH 0x103522b0 ?MoveToNewBuffer@?$TArray@UTMesh_HitReaction@@@@AAEXXZ // FUNCTION: SHH360 0x8240d880
+// FUNCTION: SHH 0x10352330 ?SetAllocLength@?$TArray@UTMesh_Sequence@@@@QAEXH@Z // FUNCTION: SHH360 0x8240ef78
+// FUNCTION: SHH 0x10352490 ?Allocate@?$TArray@UTMesh_Sequence@@@@CAPAUTMesh_Sequence@@H@Z // FUNCTION: SHH360 0x8240bf78
+// FUNCTION: SHH 0x103525a0 ?SetAllocLength@?$TArray@UTMesh_HitReaction@@@@QAEXH@Z // FUNCTION: SHH360 0x8240d960
+// FUNCTION: SHH 0x10352700 ?Allocate@?$TArray@UTMesh_HitReaction@@@@CAPAUTMesh_HitReaction@@H@Z // FUNCTION: SHH360 0x8240bfa0
+// FUNCTION: SHH 0x103529b0 ?CreateInstance@?$TScriptDefTemplate@UIAnimatedMesh@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8240b838
+// FUNCTION: SHH 0x10352b30 ?GetTypeInfo@?$TScriptDefTemplate@UIAnimatedMesh@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8240c1d0
+// FUNCTION: SHH 0x10352b60 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAnimatedMesh@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x824107f8
 
 template TArray<TMesh_Sequence>::TArray();
 template TArray<TMesh_Sequence>::~TArray();
@@ -945,127 +945,127 @@ template IInstance* TScriptDefTemplate<IAnimatedMesh>::CreateInstance();
 template TTypeInfoPrim TScriptDefTemplate<IAnimatedMesh>::GetTypeInfo();
 template IInstance* TScriptDefTemplate<IAnimatedMesh>::CreateDefaultInstance();
 
-// FUNCTION: SHH 0x1034fae0 ??1?$TProperty_GroupList@UTMesh_HitReaction@@@@UAE@XZ
+// FUNCTION: SHH 0x1034fae0 ??1?$TProperty_GroupList@UTMesh_HitReaction@@@@UAE@XZ // FUNCTION: SHH360 0x8240f588
 template TProperty_GroupList<TMesh_HitReaction>::~TProperty_GroupList();
-// FUNCTION: SHH 0x1034fb70 ??1?$TProperty_GroupList@UTMesh_Sequence@@@@UAE@XZ
+// FUNCTION: SHH 0x1034fb70 ??1?$TProperty_GroupList@UTMesh_Sequence@@@@UAE@XZ // FUNCTION: SHH360 0x8240f5e0
 template TProperty_GroupList<TMesh_Sequence>::~TProperty_GroupList();
-// FUNCTION: SHH 0x1034fc00 ?GetTypeInfo@?$TProperty_GroupList@UTMesh_HitReaction@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x1034fc00 ?GetTypeInfo@?$TProperty_GroupList@UTMesh_HitReaction@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8240f8e8
 template TTypeInfoPrim TProperty_GroupList<TMesh_HitReaction>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x1034fc30 ?IsTypeOf@?$TProperty_GroupList@UTMesh_HitReaction@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x1034fc30 ?IsTypeOf@?$TProperty_GroupList@UTMesh_HitReaction@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8240f920
 template bool TProperty_GroupList<TMesh_HitReaction>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x1034fcb0 ?GetParentTypeInfo@?$TProperty_GroupList@UTMesh_HitReaction@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x1034fcb0 ?GetParentTypeInfo@?$TProperty_GroupList@UTMesh_HitReaction@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8240f8b0
 template TTypeInfoPrim TProperty_GroupList<TMesh_HitReaction>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x1034fce0 ?GetTypeName@?$TProperty_GroupList@UTMesh_HitReaction@@@@UAEPBDXZ
+// FUNCTION: SHH 0x1034fce0 ?GetTypeName@?$TProperty_GroupList@UTMesh_HitReaction@@@@UAEPBDXZ // FUNCTION: SHH360 0x8240f678
 template char const* TProperty_GroupList<TMesh_HitReaction>::GetTypeName();
-// FUNCTION: SHH 0x1034fd00 ?NewProperty@?$TProperty_GroupList@UTMesh_HitReaction@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x1034fd00 ?NewProperty@?$TProperty_GroupList@UTMesh_HitReaction@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x8240f9b0
 template TProperty* TProperty_GroupList<TMesh_HitReaction>::NewProperty()const ;
-// FUNCTION: SHH 0x1034fde0 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTMesh_HitReaction@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x1034fde0 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTMesh_HitReaction@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x8240f688
 template void* TProperty_GroupList<TMesh_HitReaction>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x1034fe10 ?GetValue@?$TProperty_GroupList@UTMesh_HitReaction@@@@UBEPAUTMesh_HitReaction@@QAXF@Z
+// FUNCTION: SHH 0x1034fe10 ?GetValue@?$TProperty_GroupList@UTMesh_HitReaction@@@@UBEPAUTMesh_HitReaction@@QAXF@Z // FUNCTION: SHH360 0x8240f698
 template TMesh_HitReaction* TProperty_GroupList<TMesh_HitReaction>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x1034feb0 ?SetValue@?$TProperty_GroupList@UTMesh_HitReaction@@@@UAEXPAXABQAUTMesh_HitReaction@@F@Z
+// FUNCTION: SHH 0x1034feb0 ?SetValue@?$TProperty_GroupList@UTMesh_HitReaction@@@@UAEXPAXABQAUTMesh_HitReaction@@F@Z // FUNCTION: SHH360 0x8240f730
 template void TProperty_GroupList<TMesh_HitReaction>::SetValue(void*, TMesh_HitReaction* const&, short);
-// FUNCTION: SHH 0x1034ffc0 ?SerializeList@?$TProperty_GroupList@UTMesh_HitReaction@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x1034ffc0 ?SerializeList@?$TProperty_GroupList@UTMesh_HitReaction@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x82410b18
 template void TProperty_GroupList<TMesh_HitReaction>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x10350110 ?SerializeItem@?$TProperty_GroupList@UTMesh_HitReaction@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10350110 ?SerializeItem@?$TProperty_GroupList@UTMesh_HitReaction@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x8240f7f8
 template void TProperty_GroupList<TMesh_HitReaction>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10350170 ?ConstrainItem@?$TProperty_GroupList@UTMesh_HitReaction@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x10350170 ?ConstrainItem@?$TProperty_GroupList@UTMesh_HitReaction@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x8240f868
 template void TProperty_GroupList<TMesh_HitReaction>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x103501b0 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x103501b0 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82410c30
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<TMesh_HitReaction>, TMesh_HitReaction, TProperty_GroupInterface, TMesh_HitReaction*>::NewProperty()const ;
-// FUNCTION: SHH 0x10350260 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x10350260 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z // FUNCTION: SHH360 0x82410ca8
 template int TPropertyTemplateBase<TProperty_GroupList<TMesh_HitReaction>, TMesh_HitReaction, TProperty_GroupInterface, TMesh_HitReaction*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x10350340 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x10350340 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z // FUNCTION: SHH360 0x8240e880
 template void TPropertyTemplateBase<TProperty_GroupList<TMesh_HitReaction>, TMesh_HitReaction, TProperty_GroupInterface, TMesh_HitReaction*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x10350380 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z
+// FUNCTION: SHH 0x10350380 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z // FUNCTION: SHH360 0x8240e4c0
 template int TPropertyTemplateBase<TProperty_GroupList<TMesh_HitReaction>, TMesh_HitReaction, TProperty_GroupInterface, TMesh_HitReaction*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x103503c0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x103503c0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x8240e4f0
 template void TPropertyTemplateBase<TProperty_GroupList<TMesh_HitReaction>, TMesh_HitReaction, TProperty_GroupInterface, TMesh_HitReaction*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x10350420 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10350420 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x8240e550
 template void TPropertyTemplateBase<TProperty_GroupList<TMesh_HitReaction>, TMesh_HitReaction, TProperty_GroupInterface, TMesh_HitReaction*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x103504a0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x103504a0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x8240e588
 template void TPropertyTemplateBase<TProperty_GroupList<TMesh_HitReaction>, TMesh_HitReaction, TProperty_GroupInterface, TMesh_HitReaction*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10350550 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTMesh_HitReaction@@@@QAX@Z
+// FUNCTION: SHH 0x10350550 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTMesh_HitReaction@@@@QAX@Z // STUB: SHH360 0x8240e628
 template TArray<TMesh_HitReaction>& TPropertyTemplateBase<TProperty_GroupList<TMesh_HitReaction>, TMesh_HitReaction, TProperty_GroupInterface, TMesh_HitReaction*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x103505b0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTMesh_HitReaction@@QAXF@Z
+// FUNCTION: SHH 0x103505b0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTMesh_HitReaction@@QAXF@Z // STUB: SHH360 0x8240e6a8
 template TMesh_HitReaction& TPropertyTemplateBase<TProperty_GroupList<TMesh_HitReaction>, TMesh_HitReaction, TProperty_GroupInterface, TMesh_HitReaction*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x10350670 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x10350670 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x8240e7d0
 template bool TPropertyTemplateBase<TProperty_GroupList<TMesh_HitReaction>, TMesh_HitReaction, TProperty_GroupInterface, TMesh_HitReaction*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x103506f0 ?GetTypeInfo@?$TProperty_GroupList@UTMesh_Sequence@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x103506f0 ?GetTypeInfo@?$TProperty_GroupList@UTMesh_Sequence@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8240fc08
 template TTypeInfoPrim TProperty_GroupList<TMesh_Sequence>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x10350720 ?IsTypeOf@?$TProperty_GroupList@UTMesh_Sequence@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x10350720 ?IsTypeOf@?$TProperty_GroupList@UTMesh_Sequence@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8240fc40
 template bool TProperty_GroupList<TMesh_Sequence>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x103507a0 ?GetParentTypeInfo@?$TProperty_GroupList@UTMesh_Sequence@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x103507a0 ?GetParentTypeInfo@?$TProperty_GroupList@UTMesh_Sequence@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8240fbd0
 template TTypeInfoPrim TProperty_GroupList<TMesh_Sequence>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x103507d0 ?GetTypeName@?$TProperty_GroupList@UTMesh_Sequence@@@@UAEPBDXZ
+// FUNCTION: SHH 0x103507d0 ?GetTypeName@?$TProperty_GroupList@UTMesh_Sequence@@@@UAEPBDXZ // FUNCTION: SHH360 0x8240fa60
 template char const* TProperty_GroupList<TMesh_Sequence>::GetTypeName();
-// FUNCTION: SHH 0x103507f0 ?NewProperty@?$TProperty_GroupList@UTMesh_Sequence@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x103507f0 ?NewProperty@?$TProperty_GroupList@UTMesh_Sequence@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x8240fd68
 template TProperty* TProperty_GroupList<TMesh_Sequence>::NewProperty()const ;
-// FUNCTION: SHH 0x103508d0 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTMesh_Sequence@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x103508d0 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTMesh_Sequence@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x8240fa70
 template void* TProperty_GroupList<TMesh_Sequence>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x10350900 ?GetValue@?$TProperty_GroupList@UTMesh_Sequence@@@@UBEPAUTMesh_Sequence@@QAXF@Z
+// FUNCTION: SHH 0x10350900 ?GetValue@?$TProperty_GroupList@UTMesh_Sequence@@@@UBEPAUTMesh_Sequence@@QAXF@Z // FUNCTION: SHH360 0x8240fa80
 template TMesh_Sequence* TProperty_GroupList<TMesh_Sequence>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x103509a0 ?SetValue@?$TProperty_GroupList@UTMesh_Sequence@@@@UAEXPAXABQAUTMesh_Sequence@@F@Z
+// FUNCTION: SHH 0x103509a0 ?SetValue@?$TProperty_GroupList@UTMesh_Sequence@@@@UAEXPAXABQAUTMesh_Sequence@@F@Z // FUNCTION: SHH360 0x8240fcd0
 template void TProperty_GroupList<TMesh_Sequence>::SetValue(void*, TMesh_Sequence* const&, short);
-// FUNCTION: SHH 0x10350ab0 ?SerializeList@?$TProperty_GroupList@UTMesh_Sequence@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x10350ab0 ?SerializeList@?$TProperty_GroupList@UTMesh_Sequence@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x82411238
 template void TProperty_GroupList<TMesh_Sequence>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x10350c00 ?SerializeItem@?$TProperty_GroupList@UTMesh_Sequence@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10350c00 ?SerializeItem@?$TProperty_GroupList@UTMesh_Sequence@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x8240fb18
 template void TProperty_GroupList<TMesh_Sequence>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10350c60 ?ConstrainItem@?$TProperty_GroupList@UTMesh_Sequence@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x10350c60 ?ConstrainItem@?$TProperty_GroupList@UTMesh_Sequence@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x8240fb88
 template void TProperty_GroupList<TMesh_Sequence>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x10350ca0 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x10350ca0 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82410d50
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<TMesh_Sequence>, TMesh_Sequence, TProperty_GroupInterface, TMesh_Sequence*>::NewProperty()const ;
-// FUNCTION: SHH 0x10350d50 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x10350d50 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@UAEHQAX0@Z // FUNCTION: SHH360 0x82411340
 template int TPropertyTemplateBase<TProperty_GroupList<TMesh_Sequence>, TMesh_Sequence, TProperty_GroupInterface, TMesh_Sequence*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x10350e30 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x10350e30 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@UAEXQAXF@Z // FUNCTION: SHH360 0x8240ece0
 template void TPropertyTemplateBase<TProperty_GroupList<TMesh_Sequence>, TMesh_Sequence, TProperty_GroupInterface, TMesh_Sequence*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x10350e70 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z
+// FUNCTION: SHH 0x10350e70 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@UBEHQAX@Z // FUNCTION: SHH360 0x8240e920
 template int TPropertyTemplateBase<TProperty_GroupList<TMesh_Sequence>, TMesh_Sequence, TProperty_GroupInterface, TMesh_Sequence*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x10350eb0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x10350eb0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x8240e950
 template void TPropertyTemplateBase<TProperty_GroupList<TMesh_Sequence>, TMesh_Sequence, TProperty_GroupInterface, TMesh_Sequence*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x10350f10 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10350f10 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x8240e9b0
 template void TPropertyTemplateBase<TProperty_GroupList<TMesh_Sequence>, TMesh_Sequence, TProperty_GroupInterface, TMesh_Sequence*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10350f90 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x10350f90 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x8240e9e8
 template void TPropertyTemplateBase<TProperty_GroupList<TMesh_Sequence>, TMesh_Sequence, TProperty_GroupInterface, TMesh_Sequence*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10351040 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTMesh_Sequence@@@@QAX@Z
+// FUNCTION: SHH 0x10351040 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTMesh_Sequence@@@@QAX@Z // STUB: SHH360 0x8240ea88
 template TArray<TMesh_Sequence>& TPropertyTemplateBase<TProperty_GroupList<TMesh_Sequence>, TMesh_Sequence, TProperty_GroupInterface, TMesh_Sequence*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x103510a0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTMesh_Sequence@@QAXF@Z
+// FUNCTION: SHH 0x103510a0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTMesh_Sequence@@QAXF@Z // STUB: SHH360 0x8240eb08
 template TMesh_Sequence& TPropertyTemplateBase<TProperty_GroupList<TMesh_Sequence>, TMesh_Sequence, TProperty_GroupInterface, TMesh_Sequence*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x10351160 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x10351160 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x8240ec30
 template bool TPropertyTemplateBase<TProperty_GroupList<TMesh_Sequence>, TMesh_Sequence, TProperty_GroupInterface, TMesh_Sequence*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x10351b80 ??$rtti_cast@U?$TProperty_GroupList@UTMesh_HitReaction@@@@@@YAPAU?$TProperty_GroupList@UTMesh_HitReaction@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10351b80 ??$rtti_cast@U?$TProperty_GroupList@UTMesh_HitReaction@@@@@@YAPAU?$TProperty_GroupList@UTMesh_HitReaction@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8240e760
 template TProperty_GroupList<TMesh_HitReaction>* rtti_cast<TProperty_GroupList<TMesh_HitReaction> >(TRTTI*);
-// FUNCTION: SHH 0x10351bf0 ??$rtti_cast@U?$TProperty_GroupList@UTMesh_Sequence@@@@@@YAPAU?$TProperty_GroupList@UTMesh_Sequence@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10351bf0 ??$rtti_cast@U?$TProperty_GroupList@UTMesh_Sequence@@@@@@YAPAU?$TProperty_GroupList@UTMesh_Sequence@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8240ebc0
 template TProperty_GroupList<TMesh_Sequence>* rtti_cast<TProperty_GroupList<TMesh_Sequence> >(TRTTI*);
-// FUNCTION: SHH 0x10351220 ??_E?$TProperty_GroupList@UTMesh_Sequence@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10351220 ??_E?$TProperty_GroupList@UTMesh_Sequence@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8240fe58
 
-// FUNCTION: SHH 0x10351450 ?SetLength@?$TArray@UTMesh_Sequence@@@@QAEXHABUTMesh_Sequence@@@Z
+// FUNCTION: SHH 0x10351450 ?SetLength@?$TArray@UTMesh_Sequence@@@@QAEXHABUTMesh_Sequence@@@Z // FUNCTION: SHH360 0x82410dc8
 template void TArray<TMesh_Sequence>::SetLength(int, TMesh_Sequence const&);
-// FUNCTION: SHH 0x10351590 ?Add@?$TArray@UTMesh_Sequence@@@@QAEHABUTMesh_Sequence@@@Z
+// FUNCTION: SHH 0x10351590 ?Add@?$TArray@UTMesh_Sequence@@@@QAEHABUTMesh_Sequence@@@Z // FUNCTION: SHH360 0x82410e70
 template int TArray<TMesh_Sequence>::Add(TMesh_Sequence const&);
-// FUNCTION: SHH 0x10352190 ?MoveToNewBuffer@?$TArray@UTMesh_Sequence@@@@AAEXXZ
+// FUNCTION: SHH 0x10352190 ?MoveToNewBuffer@?$TArray@UTMesh_Sequence@@@@AAEXXZ // FUNCTION: SHH360 0x8240ee40
 template void TArray<TMesh_Sequence>::MoveToNewBuffer();
 
-// FUNCTION: SHH 0x1034f3f0 ??$Prop_AddGrpList__@UTMesh_HitReaction@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTMesh_HitReaction@@@@FG0H@Z
+// FUNCTION: SHH 0x1034f3f0 ??$Prop_AddGrpList__@UTMesh_HitReaction@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTMesh_HitReaction@@@@FG0H@Z // STUB: SHH360 0x824108f0
 template TProperty* TPropertySystem::Prop_AddGrpList__<TMesh_HitReaction, TScriptDef>(const char*, TArray<TMesh_HitReaction>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x1034f730 ??$Prop_AddGrpList__@UTMesh_Sequence@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTMesh_Sequence@@@@FG0H@Z
+// FUNCTION: SHH 0x1034f730 ??$Prop_AddGrpList__@UTMesh_Sequence@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTMesh_Sequence@@@@FG0H@Z // STUB: SHH360 0x82411028
 template TProperty* TPropertySystem::Prop_AddGrpList__<TMesh_Sequence, TScriptDef>(const char*, TArray<TMesh_Sequence>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x103511e0 ??_G?$TProperty_GroupList@UTMesh_HitReaction@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1034ef20 ??$rtti_cast@UTGMAnimMesh@@@@YAPAUTGMAnimMesh@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x103511e0 ??_G?$TProperty_GroupList@UTMesh_HitReaction@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8240fdd8
+// FUNCTION: SHH 0x1034ef20 ??$rtti_cast@UTGMAnimMesh@@@@YAPAUTGMAnimMesh@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8240c240
 template TGMAnimMesh* rtti_cast<TGMAnimMesh>(TRTTI*);
 
-// FUNCTION: SHH 0x1034fa80 ??4TMesh_HitReaction@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x1034fb00 ??1TMesh_HitReaction@@QAE@XZ
-// FUNCTION: SHH 0x1034fb90 ??1TMesh_Sequence@@QAE@XZ
-// FUNCTION: SHH 0x10351260 ??4TMesh_Sequence@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x10351c60 ??0TMesh_Sequence@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x10351e10 ??_GTMesh_Sequence@@QAEPAXI@Z
-// FUNCTION: SHH 0x10351ea0 ??0TMesh_HitReaction@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x10351f40 ??_GTMesh_HitReaction@@QAEPAXI@Z
-// FUNCTION: SHH 0x103524e0 ??$UninitializedCopy@PAUTMesh_Sequence@@PAU1@@opt@@YAXPAUTMesh_Sequence@@00@Z
-// FUNCTION: SHH 0x10352750 ??$UninitializedCopy@PAUTMesh_HitReaction@@PAU1@@opt@@YAXPAUTMesh_HitReaction@@00@Z
-// FUNCTION: SHH 0x10352810 ??$Move@PAUTMesh_Sequence@@PAU1@@opt@@YAXPAUTMesh_Sequence@@00@Z
-// FUNCTION: SHH 0x103528e0 ??$Move@PAUTMesh_HitReaction@@PAU1@@opt@@YAXPAUTMesh_HitReaction@@00@Z
-// FUNCTION: SHH 0x103513d0 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10351410 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10352d00 ??_E?$TScriptDefTemplate@UIAnimatedMesh@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x1034fa80 ??4TMesh_HitReaction@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8240bc38
+// FUNCTION: SHH 0x1034fb00 ??1TMesh_HitReaction@@QAE@XZ // FUNCTION: SHH360 0x8240bc98
+// FUNCTION: SHH 0x1034fb90 ??1TMesh_Sequence@@QAE@XZ // FUNCTION: SHH360 0x8240bcd8
+// FUNCTION: SHH 0x10351260 ??4TMesh_Sequence@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8240c308
+// FUNCTION: SHH 0x10351c60 ??0TMesh_Sequence@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8240c4a0
+// FUNCTION: SHH 0x10351e10 ??_GTMesh_Sequence@@QAEPAXI@Z // FUNCTION: SHH360 0x8240be28
+// FUNCTION: SHH 0x10351ea0 ??0TMesh_HitReaction@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8240be90
+// FUNCTION: SHH 0x10351f40 ??_GTMesh_HitReaction@@QAEPAXI@Z // FUNCTION: SHH360 0x8240bef0
+// FUNCTION: SHH 0x103524e0 ??$UninitializedCopy@PAUTMesh_Sequence@@PAU1@@opt@@YAXPAUTMesh_Sequence@@00@Z // FUNCTION: SHH360 0x8240d910
+// FUNCTION: SHH 0x10352750 ??$UninitializedCopy@PAUTMesh_HitReaction@@PAU1@@opt@@YAXPAUTMesh_HitReaction@@00@Z // FUNCTION: SHH360 0x8240ce78
+// FUNCTION: SHH 0x10352810 ??$Move@PAUTMesh_Sequence@@PAU1@@opt@@YAXPAUTMesh_Sequence@@00@Z // FUNCTION: SHH360 0x8240da58
+// FUNCTION: SHH 0x103528e0 ??$Move@PAUTMesh_HitReaction@@PAU1@@opt@@YAXPAUTMesh_HitReaction@@00@Z // FUNCTION: SHH360 0x8240cef8
+// FUNCTION: SHH 0x103513d0 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x8240ed40
+// FUNCTION: SHH 0x10351410 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x8240edc0
+// FUNCTION: SHH 0x10352d00 ??_E?$TScriptDefTemplate@UIAnimatedMesh@@@@UAEPAXI@Z // STUB: SHH360 0x8240b910

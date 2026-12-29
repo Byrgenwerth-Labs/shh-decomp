@@ -50,7 +50,7 @@ inline unsigned int GetStatisticsIndex()
 
 
 
-TStatisticsManager::TStatisticsManager() // FUNCTION: SHH 0x10099df0
+TStatisticsManager::TStatisticsManager() // FUNCTION: SHH 0x10099df0 // FUNCTION: SHH360 0x827cd970
 {
 	MemSet(m_dList, 0, sizeof(m_dList));
 	m_nPool = 0;
@@ -59,10 +59,10 @@ TStatisticsManager::TStatisticsManager() // FUNCTION: SHH 0x10099df0
 
 	s_mainThreadID = Threading_GetCurrentThreadId();
 }
-TStatisticsManager::~TStatisticsManager() // FUNCTION: SHH 0x10099ea0
+TStatisticsManager::~TStatisticsManager() // FUNCTION: SHH 0x10099ea0 // FUNCTION: SHH360 0x827cd478
 {
 }
-void TStatisticsManager::SetupCategory(EStatCategory category, const char* pDescription, bool resetManually) // FUNCTION: SHH 0x10099ed0
+void TStatisticsManager::SetupCategory(EStatCategory category, const char* pDescription, bool resetManually) // FUNCTION: SHH 0x10099ed0 // STUB: SHH360 0x827cd4c8
 {
 	ASSERT(StrLen(pDescription) < MAX_STAT_NAMELEN);
 
@@ -82,7 +82,7 @@ void TStatisticsManager::SetupCategory(EStatCategory category, const char* pDesc
 	}
 
 }
-void TStatisticsManager::ResetStandard() // FUNCTION: SHH 0x10099fd0
+void TStatisticsManager::ResetStandard() // FUNCTION: SHH 0x10099fd0 // STUB: SHH360 0x827cd588
 {
 	TStatisticsManager& statInstance = s_statistics[GetStatisticsIndex()];
 
@@ -97,7 +97,7 @@ void TStatisticsManager::ResetStandard() // FUNCTION: SHH 0x10099fd0
 
 
 }
-void TStatisticsManager::ResetCategory(EStatCategory category) // FUNCTION: SHH 0x1009a050
+void TStatisticsManager::ResetCategory(EStatCategory category) // FUNCTION: SHH 0x1009a050 // STUB: SHH360 0x827cd638
 {
 	TStatisticsManager& statInstance = s_statistics[GetStatisticsIndex()];
 
@@ -106,7 +106,7 @@ void TStatisticsManager::ResetCategory(EStatCategory category) // FUNCTION: SHH 
 		pNode->value = 0;
 
 }
-TStatisticsManager::TStatisticsNode* TStatisticsManager::Increment(TStatisticsManager::TStatisticsNode* pStatNode, const TIDString& str, EStatCategory category, int addValue) // FUNCTION: SHH 0x1009a0b0
+TStatisticsManager::TStatisticsNode* TStatisticsManager::Increment(TStatisticsManager::TStatisticsNode* pStatNode, const TIDString& str, EStatCategory category, int addValue) // FUNCTION: SHH 0x1009a0b0 // STUB: SHH360 0x827cd6d0
 {
 
 	if (pStatNode)
@@ -150,7 +150,7 @@ TStatisticsManager::TStatisticsNode* TStatisticsManager::Increment(TStatisticsMa
 	return pNode;
 }
 
-void TStatisticsManager::MergeRenderThreadStatistics() // FUNCTION: SHH 0x1009a250
+void TStatisticsManager::MergeRenderThreadStatistics() // FUNCTION: SHH 0x1009a250 // STUB: SHH360 0x827cd828
 {
 
 	for (int i = 0; i < ESTATCATEGORY_COUNT; ++i)
@@ -170,13 +170,13 @@ void TStatisticsManager::MergeRenderThreadStatistics() // FUNCTION: SHH 0x1009a2
 
 }
 
-const TStatisticsManager::TStatisticsNode* TStatisticsManager::Query(EStatCategory category) // FUNCTION: SHH 0x1009a2b0
+const TStatisticsManager::TStatisticsNode* TStatisticsManager::Query(EStatCategory category) // FUNCTION: SHH 0x1009a2b0 // STUB: SHH360 0x827cd888
 {
 	TStatisticsManager& statInstance = s_statistics[GetStatisticsIndex()];
 
 	return statInstance.m_dList[category];
 }
-TStatisticsManager* TStatisticsManager::Instance() // FUNCTION: SHH 0x1009a2f0
+TStatisticsManager* TStatisticsManager::Instance() // FUNCTION: SHH 0x1009a2f0 // STUB: SHH360 0x827cd908
 {
 	TStatisticsManager& statInstance = s_statistics[GetStatisticsIndex()];
 
@@ -187,5 +187,5 @@ TStatisticsManager* TStatisticsManager::Instance() // FUNCTION: SHH 0x1009a2f0
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1009a470 ??0TStatisticsNode@TStatisticsManager@@QAE@XZ
-// FUNCTION: SHH 0x1009a490 ??1TStatisticsNode@TStatisticsManager@@QAE@XZ
+// FUNCTION: SHH 0x1009a470 ??0TStatisticsNode@TStatisticsManager@@QAE@XZ // FUNCTION: SHH360 0x827cd438
+// FUNCTION: SHH 0x1009a490 ??1TStatisticsNode@TStatisticsManager@@QAE@XZ // FUNCTION: SHH360 0x827cd470

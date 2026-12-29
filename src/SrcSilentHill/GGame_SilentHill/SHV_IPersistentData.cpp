@@ -23,22 +23,22 @@
 #include "SHV_ControllerRemap.h"
 #include "../../SrcCore/GCore/GObjects/TInstRenderData.h"
 // include: c:\slayer\PC\Slayer\StdOS
-INSTANCE_IMPLEMENT(ISilentHillPersistentData, IEntity) // FUNCTION: SHH 0x10e2f110 // FUNCTION: SHH 0x10e2f120 // FUNCTION: SHH 0x10e2f130 // FUNCTION: SHH 0x10e2f140 // FUNCTION: SHH 0x10e2f150
+INSTANCE_IMPLEMENT(ISilentHillPersistentData, IEntity) // FUNCTION: SHH 0x10e2f110 // FUNCTION: SHH 0x10e2f120 // FUNCTION: SHH 0x10e2f130 // FUNCTION: SHH 0x10e2f140 // FUNCTION: SHH 0x10e2f150 // FUNCTION: SHH360 0x82b2c838 // FUNCTION: SHH360 0x82b2c848 // FUNCTION: SHH360 0x82b2c858 // FUNCTION: SHH360 0x82b2c860 // STUB: SHH360 0x82b2c870
 
 TSilentHillPersistentDataManager* TSilentHillPersistentDataManager::s_pInstance;
 unsigned char* TSilentHillPersistentDataManager::s_staticPersistentData;
 
-ISilentHillPersistentData::ISilentHillPersistentData() // FUNCTION: SHH 0x10e2f190
+ISilentHillPersistentData::ISilentHillPersistentData() // FUNCTION: SHH 0x10e2f190 // FUNCTION: SHH360 0x82b2e378
 {
 }
 
-void ISilentHillPersistentData::Prop_Serialize() // FUNCTION: SHH 0x10e2f1f0
+void ISilentHillPersistentData::Prop_Serialize() // FUNCTION: SHH 0x10e2f1f0 // FUNCTION: SHH360 0x82b2ea00
 {
 	IObject::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddInstPtrList<IObject>("Persistent Object List", m_dPersistentDataList, 0x200, 0)->SetHelpText("The list of objects which have data to persist");
 }
 
-void ISilentHillPersistentData::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10e2f240
+void ISilentHillPersistentData::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x10e2f240 // FUNCTION: SHH360 0x82b2e6d8
 {
 	IEntity::SlayEd_QueryDrawInfo(dList);
 
@@ -46,7 +46,7 @@ void ISilentHillPersistentData::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& 
 		dList.Add(new TInstRenderDataLink(this, m_dPersistentDataList.At(i), TRGB(0.0f, 1.0f, 0.0f), true, 1.0f, false));
 }
 
-void ISilentHillPersistentData::SerializePersistentDataList(TArchive& aArchive) // FUNCTION: SHH 0x10e2f3e0
+void ISilentHillPersistentData::SerializePersistentDataList(TArchive& aArchive) // FUNCTION: SHH 0x10e2f3e0 // FUNCTION: SHH360 0x82b2dab8
 {
 	for (int i = 0; i < m_dPersistentDataList.Length(); i++)
 	{
@@ -58,7 +58,7 @@ void ISilentHillPersistentData::SerializePersistentDataList(TArchive& aArchive) 
 	}
 }
 
-void TSilentHillPersistentDataManager::CreateInstance() // FUNCTION: SHH 0x10e2f460
+void TSilentHillPersistentDataManager::CreateInstance() // FUNCTION: SHH 0x10e2f460 // STUB: SHH360 0x82b2db88
 {
 	s_pInstance = new TSilentHillPersistentDataManager();
 	if (s_staticPersistentData == 0)
@@ -67,18 +67,18 @@ void TSilentHillPersistentDataManager::CreateInstance() // FUNCTION: SHH 0x10e2f
 	}
 }
 
-void TSilentHillPersistentDataManager::DestroyInstance() // FUNCTION: SHH 0x10e2f510
+void TSilentHillPersistentDataManager::DestroyInstance() // FUNCTION: SHH 0x10e2f510 // STUB: SHH360 0x82b2dbf0
 {
 	delete s_pInstance;
 	s_pInstance = 0;
 }
 
-TSilentHillPersistentDataManager* TSilentHillPersistentDataManager::GetInstance() // FUNCTION: SHH 0x10e2f570
+TSilentHillPersistentDataManager* TSilentHillPersistentDataManager::GetInstance() // FUNCTION: SHH 0x10e2f570 // FUNCTION: SHH360 0x82b2c8a0
 {
 	return s_pInstance;
 }
 
-TSilentHillPersistentDataManager::TSilentHillPersistentDataManager() // FUNCTION: SHH 0x10e2f580
+TSilentHillPersistentDataManager::TSilentHillPersistentDataManager() // FUNCTION: SHH 0x10e2f580 // STUB: SHH360 0x82b2d338
 {
 	m_bDataLoaded = false;
 	unk175 = false;
@@ -87,19 +87,19 @@ TSilentHillPersistentDataManager::TSilentHillPersistentDataManager() // FUNCTION
 	MemSet(m_persistentData, 0, m_dataSize);
 }
 
-TSilentHillPersistentDataManager::~TSilentHillPersistentDataManager() // FUNCTION: SHH 0x10e2f610
+TSilentHillPersistentDataManager::~TSilentHillPersistentDataManager() // FUNCTION: SHH 0x10e2f610 // STUB: SHH360 0x82b2c8b0
 {
 	delete[] m_persistentData;
 	m_persistentData = 0;
 }
 
-void TSilentHillPersistentDataManager::SaveCheckpoint() // FUNCTION: SHH 0x10e2f650
+void TSilentHillPersistentDataManager::SaveCheckpoint() // FUNCTION: SHH 0x10e2f650 // FUNCTION: SHH360 0x82b2ea50
 {
 	UpdatePlayerInventoryString();
 	GatherPersistentData();
 }
 
-void TSilentHillPersistentDataManager::ClearCheckpoint() // FUNCTION: SHH 0x10e2f670
+void TSilentHillPersistentDataManager::ClearCheckpoint() // FUNCTION: SHH 0x10e2f670 // STUB: SHH360 0x82b2c8b8
 {
 	TVariableSystem::GetInstance()->ReloadVariableDefinitions(0);
 	IStandard->base.pIF->pStaticParams->savedPickups = "";
@@ -109,13 +109,13 @@ void TSilentHillPersistentDataManager::ClearCheckpoint() // FUNCTION: SHH 0x10e2
 	TFlashlight::m_bOn = false;
 }
 
-void TSilentHillPersistentDataManager::CopySaveGameDataIntoPersistentData(const unsigned char* pData) // FUNCTION: SHH 0x10e2f6f0
+void TSilentHillPersistentDataManager::CopySaveGameDataIntoPersistentData(const unsigned char* pData) // FUNCTION: SHH 0x10e2f6f0 // STUB: SHH360 0x82b2c980
 {
 	MemCpy(m_persistentData, pData, 0xA5000);
 	m_bDataLoaded = true;
 }
 
-void TSilentHillPersistentDataManager::ReadInData() // FUNCTION: SHH 0x10e2f730
+void TSilentHillPersistentDataManager::ReadInData() // FUNCTION: SHH 0x10e2f730 // STUB: SHH360 0x82b2d3a8
 {
 	if (IStandard->base.pIF->pStaticParams->loadPersistentData)
 	{
@@ -128,7 +128,7 @@ void TSilentHillPersistentDataManager::ReadInData() // FUNCTION: SHH 0x10e2f730
 	}
 }
 
-void TSilentHillPersistentDataManager::WriteOutData() // FUNCTION: SHH 0x10e2f780
+void TSilentHillPersistentDataManager::WriteOutData() // FUNCTION: SHH 0x10e2f780 // STUB: SHH360 0x82b2d420
 {
 	IStandard->base.pIF->pStaticParams->loadPersistentData = true;
 	Temp_WriteDataFile();
@@ -157,7 +157,7 @@ enum { PERSISTENT_DATA_LEVEL_SIZE = 0x7800, PERSISTENT_DATA_SIZE = 0xA5000 };
 
 
 
-void TSilentHillPersistentDataManager::GatherPersistentData() // FUNCTION: SHH 0x10e2f7b0
+void TSilentHillPersistentDataManager::GatherPersistentData() // FUNCTION: SHH 0x10e2f7b0 // STUB: SHH360 0x82b2e868
 {
 
 
@@ -181,7 +181,7 @@ void TSilentHillPersistentDataManager::GatherPersistentData() // FUNCTION: SHH 0
 	StdFile::MemoryFileClose(fileHandle);
 }
 
-void TSilentHillPersistentDataManager::GatherSettings() // FUNCTION: SHH 0x10e2f950
+void TSilentHillPersistentDataManager::GatherSettings() // FUNCTION: SHH 0x10e2f950 // STUB: SHH360 0x82b2dc48
 {
 	const TStdFileHandle* fileHandle = StdFile::MemoryFileOpen(WriteAccess, 0, 0);
 
@@ -197,7 +197,7 @@ void TSilentHillPersistentDataManager::GatherSettings() // FUNCTION: SHH 0x10e2f
 	StdFile::MemoryFileClose(fileHandle);
 }
 
-void TSilentHillPersistentDataManager::DistributePersistentData() // FUNCTION: SHH 0x10e2faf0
+void TSilentHillPersistentDataManager::DistributePersistentData() // FUNCTION: SHH 0x10e2faf0 // FUNCTION: SHH360 0x82b2e970
 {
 	if (!m_bDataLoaded)
 	{
@@ -211,7 +211,7 @@ void TSilentHillPersistentDataManager::DistributePersistentData() // FUNCTION: S
 	StdFile::MemoryFileClose(fileHandle);
 }
 
-void TSilentHillPersistentDataManager::SerializeAllData(TArchive& archive) // FUNCTION: SHH 0x10e2fbb0
+void TSilentHillPersistentDataManager::SerializeAllData(TArchive& archive) // FUNCTION: SHH 0x10e2fbb0 // FUNCTION: SHH360 0x82b2e508
 {
 	SerializeSettings(archive);
 	SerializeRelevantParams(archive);
@@ -221,7 +221,7 @@ void TSilentHillPersistentDataManager::SerializeAllData(TArchive& archive) // FU
 	SerializeLevelData(archive);
 }
 
-void TSilentHillPersistentDataManager::SerializeSettings(TArchive& archive) // FUNCTION: SHH 0x10e2fc10
+void TSilentHillPersistentDataManager::SerializeSettings(TArchive& archive) // FUNCTION: SHH 0x10e2fc10 // STUB: SHH360 0x82b2d440
 {
 	archive << ISilentHillRadio::s_globalRadioVolume;
 	static_cast<ISilentHillControllerRemapManager*>(ISilentHillControllerRemapManager::GetSingleton())->SerializePersistentData(archive);
@@ -243,7 +243,7 @@ void TSilentHillPersistentDataManager::SerializeSettings(TArchive& archive) // F
 	}
 }
 
-void TSilentHillPersistentDataManager::SerializeRelevantParams(TArchive& archive) // FUNCTION: SHH 0x10e2fd50
+void TSilentHillPersistentDataManager::SerializeRelevantParams(TArchive& archive) // FUNCTION: SHH 0x10e2fd50 // STUB: SHH360 0x82b2c9c0
 {
 
 
@@ -338,7 +338,7 @@ void TSilentHillPersistentDataManager::SerializeRelevantParams(TArchive& archive
 enum { MAX_INVENTORY_STRING_LENGTH = 2048 };
 enum { MAX_VARIABLESYSTEM_STRING_LENGTH = 4096 };
 
-void TSilentHillPersistentDataManager::SerializePlayerInventory(TArchive& archive) // FUNCTION: SHH 0x10e30270
+void TSilentHillPersistentDataManager::SerializePlayerInventory(TArchive& archive) // FUNCTION: SHH 0x10e30270 // STUB: SHH360 0x82b2d690
 {
 	char inventoryString[MAX_INVENTORY_STRING_LENGTH];
 
@@ -361,7 +361,7 @@ void TSilentHillPersistentDataManager::SerializePlayerInventory(TArchive& archiv
 	}
 }
 
-void TSilentHillPersistentDataManager::SerializePersistentSingletons(TArchive& archive) // FUNCTION: SHH 0x10e30420
+void TSilentHillPersistentDataManager::SerializePersistentSingletons(TArchive& archive) // FUNCTION: SHH 0x10e30420 // FUNCTION: SHH360 0x82b2cc48
 {
 	static_cast<ISilentHillObjectiveManager*>(ISilentHillObjectiveManager::GetSingleton())->SerializePersistentData(archive);
 	static_cast<ISilentHillJournalManager*>(ISilentHillJournalManager::GetSingleton())->SerializePersistentData(archive);
@@ -369,7 +369,7 @@ void TSilentHillPersistentDataManager::SerializePersistentSingletons(TArchive& a
 	static_cast<_UI::ISilentHillUIManager*>(_UI::ISilentHillUIManager::GetSingleton())->GetSilentHillUIScript()->SerializePersistentData(archive);
 }
 
-void TSilentHillPersistentDataManager::SerializeVariableSystem(TArchive& archive) // FUNCTION: SHH 0x10e304b0
+void TSilentHillPersistentDataManager::SerializeVariableSystem(TArchive& archive) // FUNCTION: SHH 0x10e304b0 // STUB: SHH360 0x82b2ccd8
 {
 	TString variableString;
 	char szFixedVarSpace[MAX_VARIABLESYSTEM_STRING_LENGTH];
@@ -392,7 +392,7 @@ void TSilentHillPersistentDataManager::SerializeVariableSystem(TArchive& archive
 	}
 }
 
-void TSilentHillPersistentDataManager::SerializeLevelData(TArchive& archive) // FUNCTION: SHH 0x10e30660
+void TSilentHillPersistentDataManager::SerializeLevelData(TArchive& archive) // FUNCTION: SHH 0x10e30660 // STUB: SHH360 0x82b2dd50
 {
 	TString fullLevelName;
 	if (!TGO::Map_QueryName(fullLevelName) || fullLevelName.IsEmpty())
@@ -502,7 +502,7 @@ void TSilentHillPersistentDataManager::SerializeLevelData(TArchive& archive) // 
 	ASSERTMSG(archive.Pos() < levelArchivePosition + PERSISTENT_DATA_LEVEL_SIZE, "archive.Pos() %d levelArchivePosition %d");
 }
 
-void TSilentHillPersistentDataManager::UpdatePlayerInventoryString() // FUNCTION: SHH 0x10e30e50
+void TSilentHillPersistentDataManager::UpdatePlayerInventoryString() // FUNCTION: SHH 0x10e30e50 // STUB: SHH360 0x82b2e150
 {
 	TString fullLevelName;
 	TGO::Map_QueryName(fullLevelName);
@@ -556,7 +556,7 @@ void TSilentHillPersistentDataManager::UpdatePlayerInventoryString() // FUNCTION
 	}
 }
 
-void TSilentHillPersistentDataManager::Temp_ClearDataFile() // FUNCTION: SHH 0x10e311a0
+void TSilentHillPersistentDataManager::Temp_ClearDataFile() // FUNCTION: SHH 0x10e311a0 // STUB: SHH360 0x82b2ce28
 {
 	// The PC build keeps the persistent data in memory, so the file is never deleted.
 	if (true)
@@ -565,7 +565,7 @@ void TSilentHillPersistentDataManager::Temp_ClearDataFile() // FUNCTION: SHH 0x1
 	StdFile::Delete("persistentData.per");
 }
 
-bool TSilentHillPersistentDataManager::Temp_ReadDataFile() // FUNCTION: SHH 0x10e311d0
+bool TSilentHillPersistentDataManager::Temp_ReadDataFile() // FUNCTION: SHH 0x10e311d0 // STUB: SHH360 0x82b2cea8
 {
 	bool bLoaded = false;
 
@@ -590,7 +590,7 @@ bool TSilentHillPersistentDataManager::Temp_ReadDataFile() // FUNCTION: SHH 0x10
 	return bLoaded;
 }
 
-void TSilentHillPersistentDataManager::Temp_WriteDataFile() // FUNCTION: SHH 0x10e31320
+void TSilentHillPersistentDataManager::Temp_WriteDataFile() // FUNCTION: SHH 0x10e31320 // STUB: SHH360 0x82b2cfb8
 {
 	bool bSaved = false;
 
@@ -609,11 +609,11 @@ void TSilentHillPersistentDataManager::Temp_WriteDataFile() // FUNCTION: SHH 0x1
 	}
 }
 
-TLevelData::TLevelData() // FUNCTION: SHH 0x10e313b0
+TLevelData::TLevelData() // FUNCTION: SHH 0x10e313b0 // FUNCTION: SHH360 0x82b2d068
 {
 }
 
-TLevelData::TLevelData(const TString& levelName) // FUNCTION: SHH 0x10e313c0
+TLevelData::TLevelData(const TString& levelName) // FUNCTION: SHH 0x10e313c0 // FUNCTION: SHH360 0x82b2d7d0
 {
 	TString modifiedLevelName(levelName);
 
@@ -624,12 +624,12 @@ TLevelData::TLevelData(const TString& levelName) // FUNCTION: SHH 0x10e313c0
 	StrCpy(m_levelName, *modifiedLevelName);
 }
 
-bool TLevelData::IsLevel(const TString& levelName) // FUNCTION: SHH 0x10e31470
+bool TLevelData::IsLevel(const TString& levelName) // FUNCTION: SHH 0x10e31470 // STUB: SHH360 0x82b2d850
 {
 	return StrNICmp(m_levelName, *levelName, sizeof(m_levelName)) == 0;
 }
 
-void TLevelData::Serialize(TArchive& archive) // FUNCTION: SHH 0x10e314a0
+void TLevelData::Serialize(TArchive& archive) // FUNCTION: SHH 0x10e314a0 // STUB: SHH360 0x82b2d070
 {
 	unsigned int offset = archive.Pos();
 
@@ -640,12 +640,12 @@ void TLevelData::Serialize(TArchive& archive) // FUNCTION: SHH 0x10e314a0
 	}
 }
 
-TLevelList::TLevelList() // FUNCTION: SHH 0x10e31500
+TLevelList::TLevelList() // FUNCTION: SHH 0x10e31500 // FUNCTION: SHH360 0x82b2d0b8
 {
 	nextLevelData = 0;
 }
 
-int TLevelList::GetIndex(const TString& levelName) // FUNCTION: SHH 0x10e31550
+int TLevelList::GetIndex(const TString& levelName) // FUNCTION: SHH 0x10e31550 // STUB: SHH360 0x82b2d8e0
 {
 	for (int i = 0; i < MAX_SILENT_HILL_LEVELS; i++)
 	{
@@ -717,14 +717,14 @@ int TLevelList::GetIndex(const TString& levelName) // FUNCTION: SHH 0x10e31550
 
 
 
-void TLevelList::AddLevel(const TString& levelName) // FUNCTION: SHH 0x10e315a0
+void TLevelList::AddLevel(const TString& levelName) // FUNCTION: SHH 0x10e315a0 // STUB: SHH360 0x82b2d990
 {
 	dLevelData[nextLevelData] = TLevelData(levelName);
 	nextLevelData++;
 	ASSERT(nextLevelData < MAX_SILENT_HILL_LEVELS);
 }
 
-void TLevelList::Serialize(TArchive& archive) // FUNCTION: SHH 0x10e31630
+void TLevelList::Serialize(TArchive& archive) // FUNCTION: SHH 0x10e31630 // STUB: SHH360 0x82b2d0c8
 {
 	archive << nextLevelData;
 	for (int i = 0; i < MAX_SILENT_HILL_LEVELS; i++)
@@ -734,17 +734,17 @@ void TLevelList::Serialize(TArchive& archive) // FUNCTION: SHH 0x10e31630
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10e32100 ??_EISilentHillPersistentData@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e32550 ??_E?$TScriptDefTemplate@UISilentHillPersistentData@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e32100 ??_EISilentHillPersistentData@@UAEPAXI@Z // FUNCTION: SHH360 0x82b2e678
+// FUNCTION: SHH 0x10e32550 ??_E?$TScriptDefTemplate@UISilentHillPersistentData@@@@UAEPAXI@Z // STUB: SHH360 0x82b2d258
 
-// FUNCTION: SHH 0x10e32200 ?CreateInstance@?$TScriptDefTemplate@UISilentHillPersistentData@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10e32200 ?CreateInstance@?$TScriptDefTemplate@UISilentHillPersistentData@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b2d180
 template IInstance* TScriptDefTemplate<ISilentHillPersistentData>::CreateInstance();
-// FUNCTION: SHH 0x10e32380 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillPersistentData@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10e32380 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillPersistentData@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b2da10
 template TTypeInfoPrim TScriptDefTemplate<ISilentHillPersistentData>::GetTypeInfo();
-// FUNCTION: SHH 0x10e323b0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillPersistentData@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10e323b0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillPersistentData@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b2e580
 template IInstance* TScriptDefTemplate<ISilentHillPersistentData>::CreateDefaultInstance();
 
 #include "StdRTTI.h"
 
-// FUNCTION: SHH 0x10e32190 ??$rtti_cast@UISilentHillPersistentData@@@@YAPAUISilentHillPersistentData@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10e32190 ??$rtti_cast@UISilentHillPersistentData@@@@YAPAUISilentHillPersistentData@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82b2da48
 template ISilentHillPersistentData* rtti_cast<ISilentHillPersistentData>(TRTTI*);

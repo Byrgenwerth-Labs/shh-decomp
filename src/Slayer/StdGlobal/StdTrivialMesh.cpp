@@ -36,7 +36,7 @@
 
 
 
-TString TTrivialMesh::PathNameFromMeshFilename(const TFileName& file) // FUNCTION: SHH 0x10f42b80
+TString TTrivialMesh::PathNameFromMeshFilename(const TFileName& file) // FUNCTION: SHH 0x10f42b80 // FUNCTION: SHH360 0x82a37088
 {
 	char strPath[128];
 
@@ -57,7 +57,7 @@ TString TTrivialMesh::PathNameFromMeshFilename(const TFileName& file) // FUNCTIO
 
 
 
-void TTrivialMeshRenderList::SetRenderList(int nMatrix, TMatrix4* dMatrix, TVector2* dBiasUV, bool bAddMode) // FUNCTION: SHH 0x10f42c40
+void TTrivialMeshRenderList::SetRenderList(int nMatrix, TMatrix4* dMatrix, TVector2* dBiasUV, bool bAddMode) // FUNCTION: SHH 0x10f42c40 // FUNCTION: SHH360 0x82a37138
 {
 	m_nMatrix = nMatrix;
 	m_dMatrix = dMatrix;
@@ -70,7 +70,7 @@ void TTrivialMeshRenderList::SetRenderList(int nMatrix, TMatrix4* dMatrix, TVect
 
 
 
-void TTrivialMeshRenderList::SetLighting_SingleAmbient(TRGBA* ambient) // FUNCTION: SHH 0x10f42c80
+void TTrivialMeshRenderList::SetLighting_SingleAmbient(TRGBA* ambient) // FUNCTION: SHH 0x10f42c80 // FUNCTION: SHH360 0x82a37150
 {
 	m_dAmbient = ambient;
 	m_lightingMethod &= ~PerMatrixAmbient;
@@ -78,7 +78,7 @@ void TTrivialMeshRenderList::SetLighting_SingleAmbient(TRGBA* ambient) // FUNCTI
 
 
 
-void TTrivialMeshRenderList::SetLighting_PerMatrixAmbient(TRGBA* dAmbient) // FUNCTION: SHH 0x10f42cb0
+void TTrivialMeshRenderList::SetLighting_PerMatrixAmbient(TRGBA* dAmbient) // FUNCTION: SHH 0x10f42cb0 // FUNCTION: SHH360 0x82a37168
 {
 	m_dAmbient = dAmbient;
 	m_lightingMethod |= PerMatrixAmbient;
@@ -86,7 +86,7 @@ void TTrivialMeshRenderList::SetLighting_PerMatrixAmbient(TRGBA* dAmbient) // FU
 
 
 
-void TTrivialMeshRenderList::SetLighting_StaticLightingHandles(int* dStaticLightingHandles) // FUNCTION: SHH 0x10f42ce0
+void TTrivialMeshRenderList::SetLighting_StaticLightingHandles(int* dStaticLightingHandles) // FUNCTION: SHH 0x10f42ce0 // FUNCTION: SHH360 0x82a37180
 {
 	m_lightingMethod |= StaticLighting;
 	m_dStaticLightingHandles = dStaticLightingHandles;
@@ -101,7 +101,7 @@ void TTrivialMeshRenderList::SetLighting_StaticLightingHandles(int* dStaticLight
 
 
 
-void TTrivialMeshRenderList::BuildSubList(const TTrivialMeshRenderList& srcList, int offset, int numToRender) // FUNCTION: SHH 0x10f42d10
+void TTrivialMeshRenderList::BuildSubList(const TTrivialMeshRenderList& srcList, int offset, int numToRender) // FUNCTION: SHH 0x10f42d10 // FUNCTION: SHH360 0x82a37198
 {
 
 	ASSERTMSG(( (offset + (numToRender-1)) < srcList.m_nMatrix), "trivial mesh render list overflow");
@@ -131,7 +131,7 @@ void TTrivialMeshRenderList::BuildSubList(const TTrivialMeshRenderList& srcList,
 
 
 
-TTrivialMeshRenderManagedList::TTrivialMeshRenderManagedList(int numToAllocate, unsigned int lightingFlags, bool bAddMode, bool bUsesBias) // FUNCTION: SHH 0x10f42e50
+TTrivialMeshRenderManagedList::TTrivialMeshRenderManagedList(int numToAllocate, unsigned int lightingFlags, bool bAddMode, bool bUsesBias) // FUNCTION: SHH 0x10f42e50 // FUNCTION: SHH360 0x82a37518
 {
 	m_nMatrix = numToAllocate;
 	m_numAllocated = numToAllocate;
@@ -178,7 +178,7 @@ TTrivialMeshRenderManagedList::TTrivialMeshRenderManagedList(int numToAllocate, 
 
 
 
-TTrivialMeshRenderManagedList::~TTrivialMeshRenderManagedList() // FUNCTION: SHH 0x10f43500
+TTrivialMeshRenderManagedList::~TTrivialMeshRenderManagedList() // FUNCTION: SHH 0x10f43500 // FUNCTION: SHH360 0x82a37298
 {
 	if (m_dAmbient)
 	{
@@ -221,7 +221,7 @@ TTrivialMeshRenderManagedList::~TTrivialMeshRenderManagedList() // FUNCTION: SHH
 
 
 
-void TTrivialMeshRenderManagedList::SetLighting_SingleAmbient(TRGBA* ambient) // FUNCTION: SHH 0x10f43610
+void TTrivialMeshRenderManagedList::SetLighting_SingleAmbient(TRGBA* ambient) // FUNCTION: SHH 0x10f43610 // FUNCTION: SHH360 0x82a37360
 {
 	*m_dAmbient = *ambient;
 	m_lightingMethod &= ~PerMatrixAmbient;
@@ -229,7 +229,7 @@ void TTrivialMeshRenderManagedList::SetLighting_SingleAmbient(TRGBA* ambient) //
 
 
 
-void TTrivialMeshRenderManagedList::SetLighting_PerMatrixAmbient(TRGBA* dAmbient) // FUNCTION: SHH 0x10f43650
+void TTrivialMeshRenderManagedList::SetLighting_PerMatrixAmbient(TRGBA* dAmbient) // FUNCTION: SHH 0x10f43650 // FUNCTION: SHH360 0x82a37398
 {
 	ASSERTMSG(m_nMatrix <= m_numAllocated, "Overrun");
 	MemCpy(m_dAmbient, dAmbient, m_nMatrix * sizeof(TRGBA));
@@ -238,7 +238,7 @@ void TTrivialMeshRenderManagedList::SetLighting_PerMatrixAmbient(TRGBA* dAmbient
 
 
 
-void TTrivialMeshRenderManagedList::SetLighting_StaticLightingHandles(int* dStaticLightingHandles) // FUNCTION: SHH 0x10f43720
+void TTrivialMeshRenderManagedList::SetLighting_StaticLightingHandles(int* dStaticLightingHandles) // FUNCTION: SHH 0x10f43720 // FUNCTION: SHH360 0x82a37430
 {
 	ASSERTMSG(m_nMatrix <= m_numAllocated, "Overrun");
 	MemCpy(m_dStaticLightingHandles, dStaticLightingHandles, m_nMatrix * sizeof(int));
@@ -247,5 +247,5 @@ void TTrivialMeshRenderManagedList::SetLighting_StaticLightingHandles(int* dStat
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10f43be0 ??_ETTrivialMeshRenderList@@UAEPAXI@Z
-// FUNCTION: SHH 0x10f43c20 ??_GTTrivialMeshRenderManagedList@@UAEPAXI@Z
+// FUNCTION: SHH 0x10f43be0 ??_ETTrivialMeshRenderList@@UAEPAXI@Z // FUNCTION: SHH360 0x82a37040
+// FUNCTION: SHH 0x10f43c20 ??_GTTrivialMeshRenderManagedList@@UAEPAXI@Z // FUNCTION: SHH360 0x82a374c8

@@ -17,7 +17,7 @@
 
 
 
-const char* const GetAIWorldStatePropertyName(EAIWorldStatePropKey eKey) // FUNCTION: SHH 0x1061f5f0
+const char* const GetAIWorldStatePropertyName(EAIWorldStatePropKey eKey) // FUNCTION: SHH 0x1061f5f0 // FUNCTION: SHH360 0x825e5ae8
 {
 	if (eKey < WSK_INVALID || eKey >= TAITools::GetNumWorldStateProps())
 	{
@@ -50,7 +50,7 @@ const char* const GetAIWorldStatePropertyName(EAIWorldStatePropKey eKey) // FUNC
 
 
 
-TAIWorldStateProperty::TAIWorldStateProperty() // FUNCTION: SHH 0x1061f630
+TAIWorldStateProperty::TAIWorldStateProperty() // FUNCTION: SHH 0x1061f630 // FUNCTION: SHH360 0x825e5b78
 	: m_eWSKey(WSK_INVALID), m_eWSType(WST_INVALID), m_hSubject(0), m_nWSValue(-1)
 {
 }
@@ -63,7 +63,7 @@ TAIWorldStateProperty::TAIWorldStateProperty() // FUNCTION: SHH 0x1061f630
 
 
 
-TAIWorldStateProperty& TAIWorldStateProperty::operator=(const TAIWorldStateProperty& otherProp) // FUNCTION: SHH 0x1061f680
+TAIWorldStateProperty& TAIWorldStateProperty::operator=(const TAIWorldStateProperty& otherProp) // FUNCTION: SHH 0x1061f680 // FUNCTION: SHH360 0x825e5ba0
 {
 
 
@@ -81,7 +81,7 @@ TAIWorldStateProperty& TAIWorldStateProperty::operator=(const TAIWorldStatePrope
 
 
 
-void TAIWorldStateProperty::RenderDebug(TAI* pAI) const // FUNCTION: SHH 0x1061f6c0
+void TAIWorldStateProperty::RenderDebug(TAI* pAI) const // FUNCTION: SHH 0x1061f6c0 // FUNCTION: SHH360 0x825e5bc0
 {
 }
 
@@ -93,7 +93,7 @@ void TAIWorldStateProperty::RenderDebug(TAI* pAI) const // FUNCTION: SHH 0x1061f
 
 
 
-void TAIWorldStateProperty::DebugText(TString& text, TAI* pAI) const // FUNCTION: SHH 0x1061f6d0
+void TAIWorldStateProperty::DebugText(TString& text, TAI* pAI) const // FUNCTION: SHH 0x1061f6d0 // FUNCTION: SHH360 0x825e5bc8
 {
 }
 
@@ -110,13 +110,13 @@ void TAIWorldStateProperty::DebugText(TString& text, TAI* pAI) const // FUNCTION
 
 
 
-TAIWorldState::TAIWorldState() // FUNCTION: SHH 0x1061f6e0
+TAIWorldState::TAIWorldState() // FUNCTION: SHH 0x1061f6e0 // FUNCTION: SHH360 0x825e7380
 {
 	m_maskPropsSet.Clear();
 	m_WSProps.SetLength(TAITools::GetNumWorldStateProps(), TAIWorldStateProperty());
 }
 
-TAIWorldState::~TAIWorldState() // FUNCTION: SHH 0x1061f7a0
+TAIWorldState::~TAIWorldState() // FUNCTION: SHH 0x1061f7a0 // FUNCTION: SHH360 0x825e6f80
 {
 }
 
@@ -128,12 +128,12 @@ TAIWorldState::~TAIWorldState() // FUNCTION: SHH 0x1061f7a0
 
 
 
-void TAIWorldState::Save() // FUNCTION: SHH 0x1061f800
+void TAIWorldState::Save() // FUNCTION: SHH 0x1061f800 // FUNCTION: SHH360 0x825e5bd0
 {
 
 }
 
-void TAIWorldState::Load() // FUNCTION: SHH 0x1061f810
+void TAIWorldState::Load() // FUNCTION: SHH 0x1061f810 // FUNCTION: SHH360 0x825e5bd8
 {
 
 }
@@ -146,7 +146,7 @@ void TAIWorldState::Load() // FUNCTION: SHH 0x1061f810
 
 
 
-void TAIWorldState::AddWSProp(TAIWorldStateProperty& prop) // FUNCTION: SHH 0x1061f820
+void TAIWorldState::AddWSProp(TAIWorldStateProperty& prop) // FUNCTION: SHH 0x1061f820 // STUB: SHH360 0x825e61b8
 {
 	m_WSProps[prop.m_eWSKey] = prop;
 	m_maskPropsSet.Set(prop.m_eWSKey);
@@ -160,7 +160,7 @@ void TAIWorldState::AddWSProp(TAIWorldStateProperty& prop) // FUNCTION: SHH 0x10
 
 
 
-void TAIWorldState::SetWSProp(TAIWorldStateProperty* pProp) // FUNCTION: SHH 0x1061f870
+void TAIWorldState::SetWSProp(TAIWorldStateProperty* pProp) // FUNCTION: SHH 0x1061f870 // FUNCTION: SHH360 0x825e6240
 {
 	if (pProp)
 	{
@@ -169,7 +169,7 @@ void TAIWorldState::SetWSProp(TAIWorldStateProperty* pProp) // FUNCTION: SHH 0x1
 	}
 }
 
-void TAIWorldState::SetWSProp(EAIWorldStatePropKey eKey, TAIWorldStateProperty* pProp) // FUNCTION: SHH 0x1061f8d0
+void TAIWorldState::SetWSProp(EAIWorldStatePropKey eKey, TAIWorldStateProperty* pProp) // FUNCTION: SHH 0x1061f8d0 // STUB: SHH360 0x825e62b8
 {
 
 
@@ -187,7 +187,7 @@ void TAIWorldState::SetWSProp(EAIWorldStatePropKey eKey, TAIWorldStateProperty* 
 
 
 
-void TAIWorldState::SetWSProp(EAIWorldStatePropKey eKey, unsigned int hSubject, EAIWorldStatePropType eType, bool bValue) // FUNCTION: SHH 0x1061f930
+void TAIWorldState::SetWSProp(EAIWorldStatePropKey eKey, unsigned int hSubject, EAIWorldStatePropType eType, bool bValue) // FUNCTION: SHH 0x1061f930 // STUB: SHH360 0x825e6360
 {
 	m_WSProps[eKey].m_eWSKey = eKey;
 	m_WSProps[eKey].m_eWSType = eType;
@@ -205,7 +205,7 @@ void TAIWorldState::SetWSProp(EAIWorldStatePropKey eKey, unsigned int hSubject, 
 
 
 
-void TAIWorldState::SetWSProp(EAIWorldStatePropKey eKey, unsigned int hSubject, EAIWorldStatePropType eType, int nValue) // FUNCTION: SHH 0x1061f9b0
+void TAIWorldState::SetWSProp(EAIWorldStatePropKey eKey, unsigned int hSubject, EAIWorldStatePropType eType, int nValue) // FUNCTION: SHH 0x1061f9b0 // STUB: SHH360 0x825e6418
 {
 	m_WSProps[eKey].m_eWSKey = eKey;
 	m_WSProps[eKey].m_eWSType = eType;
@@ -228,7 +228,7 @@ void TAIWorldState::SetWSProp(EAIWorldStatePropKey eKey, unsigned int hSubject, 
 
 
 
-void TAIWorldState::SetWSProp(EAIWorldStatePropKey eKey, unsigned int hSubject, EAIWorldStatePropType eType, unsigned int hObject) // FUNCTION: SHH 0x1061fa50
+void TAIWorldState::SetWSProp(EAIWorldStatePropKey eKey, unsigned int hSubject, EAIWorldStatePropType eType, unsigned int hObject) // FUNCTION: SHH 0x1061fa50 // STUB: SHH360 0x825e6500
 {
 	m_WSProps[eKey].m_eWSKey = eKey;
 	m_WSProps[eKey].m_eWSType = eType;
@@ -246,7 +246,7 @@ void TAIWorldState::SetWSProp(EAIWorldStatePropKey eKey, unsigned int hSubject, 
 
 
 
-void TAIWorldState::ClearWSProp(EAIWorldStatePropKey ePropKey, unsigned int hSubject) // FUNCTION: SHH 0x1061fad0
+void TAIWorldState::ClearWSProp(EAIWorldStatePropKey ePropKey, unsigned int hSubject) // FUNCTION: SHH 0x1061fad0 // STUB: SHH360 0x825e5f98
 {
 	m_maskPropsSet.Set(ePropKey); // original quirk: calls Set instead of Unset
 }
@@ -259,7 +259,7 @@ void TAIWorldState::ClearWSProp(EAIWorldStatePropKey ePropKey, unsigned int hSub
 
 
 
-unsigned int TAIWorldState::GetNumWSProps() const // FUNCTION: SHH 0x1061faf0
+unsigned int TAIWorldState::GetNumWSProps() const // FUNCTION: SHH 0x1061faf0 // FUNCTION: SHH360 0x825e5be0
 {
 	return TAITools::GetNumWorldStateProps();
 }
@@ -273,7 +273,7 @@ unsigned int TAIWorldState::GetNumWSProps() const // FUNCTION: SHH 0x1061faf0
 
 
 
-bool TAIWorldState::HasWSProp(EAIWorldStatePropKey eKey, unsigned int __formal) // FUNCTION: SHH 0x1061fb00
+bool TAIWorldState::HasWSProp(EAIWorldStatePropKey eKey, unsigned int __formal) // FUNCTION: SHH 0x1061fb00 // STUB: SHH360 0x825e5ff8
 {
 	return m_maskPropsSet.IsSet(eKey);
 }
@@ -286,7 +286,7 @@ bool TAIWorldState::HasWSProp(EAIWorldStatePropKey eKey, unsigned int __formal) 
 
 
 
-TAIWorldStateProperty* TAIWorldState::GetWSProp(EAIWorldStatePropKey eKey, unsigned int __formal) // FUNCTION: SHH 0x1061fb20
+TAIWorldStateProperty* TAIWorldState::GetWSProp(EAIWorldStatePropKey eKey, unsigned int __formal) // FUNCTION: SHH 0x1061fb20 // STUB: SHH360 0x825e65b8
 {
 	if (m_maskPropsSet.IsSet(eKey))
 	{
@@ -305,7 +305,7 @@ TAIWorldStateProperty* TAIWorldState::GetWSProp(EAIWorldStatePropKey eKey, unsig
 
 
 
-TAIWorldStateProperty* TAIWorldState::DereferenceWSProp(EAIWorldStatePropKey eKey) // FUNCTION: SHH 0x1061fb60
+TAIWorldStateProperty* TAIWorldState::DereferenceWSProp(EAIWorldStatePropKey eKey) // FUNCTION: SHH 0x1061fb60 // STUB: SHH360 0x825e6638
 {
 
 	TAIWorldStateProperty* pEvaluatedProp = GetWSProp(eKey, 0);
@@ -336,7 +336,7 @@ TAIWorldStateProperty* TAIWorldState::DereferenceWSProp(EAIWorldStatePropKey eKe
 
 
 
-TAIWorldStateProperty* TAIWorldState::GetWSProp(unsigned int iProp) // FUNCTION: SHH 0x1061fc60
+TAIWorldStateProperty* TAIWorldState::GetWSProp(unsigned int iProp) // FUNCTION: SHH 0x1061fc60 // FUNCTION: SHH360 0x825e67a0
 {
 	if (iProp >= (unsigned int)TAITools::GetNumWorldStateProps())
 	{
@@ -362,7 +362,7 @@ TAIWorldStateProperty* TAIWorldState::GetWSProp(unsigned int iProp) // FUNCTION:
 
 
 
-void TAIWorldState::CopyWorldState(TAIWorldState& worldState) // FUNCTION: SHH 0x1061fcd0
+void TAIWorldState::CopyWorldState(TAIWorldState& worldState) // FUNCTION: SHH 0x1061fcd0 // STUB: SHH360 0x825e6828
 {
 	m_maskPropsSet.Clear();
 
@@ -385,7 +385,7 @@ void TAIWorldState::CopyWorldState(TAIWorldState& worldState) // FUNCTION: SHH 0
 
 
 
-unsigned int TAIWorldState::GetNumWorldStateDifferences(const TAIWorldState& worldStateB) // FUNCTION: SHH 0x1061fd70
+unsigned int TAIWorldState::GetNumWorldStateDifferences(const TAIWorldState& worldStateB) // FUNCTION: SHH 0x1061fd70 // STUB: SHH360 0x825e6928
 {
 	unsigned int nDifferences = 0;
 	bool bIsASet;
@@ -425,7 +425,7 @@ unsigned int TAIWorldState::GetNumWorldStateDifferences(const TAIWorldState& wor
 
 
 
-unsigned int TAIWorldState::GetNumUnsatisfiedWorldStateProps(const TAIWorldState& worldStateB) // FUNCTION: SHH 0x1061fe70
+unsigned int TAIWorldState::GetNumUnsatisfiedWorldStateProps(const TAIWorldState& worldStateB) // FUNCTION: SHH 0x1061fe70 // STUB: SHH360 0x825e6a80
 {
 	unsigned int nUnsatisfied = 0;
 	for (int iProp = 0; iProp < TAITools::GetNumWorldStateProps(); ++iProp)
@@ -461,7 +461,7 @@ unsigned int TAIWorldState::GetNumUnsatisfiedWorldStateProps(const TAIWorldState
 
 
 
-void TAIWorldState::RenderDebug() // FUNCTION: SHH 0x1061ff60
+void TAIWorldState::RenderDebug() // FUNCTION: SHH 0x1061ff60 // FUNCTION: SHH360 0x825e5be8
 {
 
 }
@@ -474,29 +474,29 @@ void TAIWorldState::RenderDebug() // FUNCTION: SHH 0x1061ff60
 
 
 
-void TAIWorldState::DebugText(TString& text) // FUNCTION: SHH 0x1061ff70
+void TAIWorldState::DebugText(TString& text) // FUNCTION: SHH 0x1061ff70 // FUNCTION: SHH360 0x825e5bf0
 {
 
 }
 
 
-// FUNCTION: SHH 0x106202e0 ??0?$TArray@UTAIWorldStateProperty@@@@QAE@XZ
-// FUNCTION: SHH 0x10620360 ??1?$TArray@UTAIWorldStateProperty@@@@UAE@XZ
-// FUNCTION: SHH 0x10620490 ?OnHeapSwitch@?$TArray@UTAIWorldStateProperty@@@@UAEXXZ
-// FUNCTION: SHH 0x106204d0 ?OnHeapReset@?$TArray@UTAIWorldStateProperty@@@@UAEXXZ
-// FUNCTION: SHH 0x106205d0 ?SetLength@?$TArray@UTAIWorldStateProperty@@@@QAEXHABUTAIWorldStateProperty@@@Z
-// FUNCTION: SHH 0x106206d0 ??_G?$TArray@UTAIWorldStateProperty@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x106207e0 ?At@?$TArray@UTAIWorldStateProperty@@@@QAEAAUTAIWorldStateProperty@@H@Z
-// FUNCTION: SHH 0x106208d0 ?At@?$TArray@UTAIWorldStateProperty@@@@QBEABUTAIWorldStateProperty@@H@Z
-// FUNCTION: SHH 0x106209c0 ?Erase@?$TArray@UTAIWorldStateProperty@@@@QAEXPAUTAIWorldStateProperty@@0@Z
-// FUNCTION: SHH 0x10620ae0 ?Expand@?$TArray@UTAIWorldStateProperty@@@@AAEXH@Z
-// FUNCTION: SHH 0x10620b80 ?SetAllocLength@?$TArray@UTAIWorldStateProperty@@@@QAEXH@Z
-// FUNCTION: SHH 0x10620ce0 ?Allocate@?$TArray@UTAIWorldStateProperty@@@@CAPAUTAIWorldStateProperty@@H@Z
+// FUNCTION: SHH 0x106202e0 ??0?$TArray@UTAIWorldStateProperty@@@@QAE@XZ // FUNCTION: SHH360 0x825e5cf8
+// FUNCTION: SHH 0x10620360 ??1?$TArray@UTAIWorldStateProperty@@@@UAE@XZ // FUNCTION: SHH360 0x825e6ba0
+// FUNCTION: SHH 0x10620490 ?OnHeapSwitch@?$TArray@UTAIWorldStateProperty@@@@UAEXXZ // FUNCTION: SHH360 0x825e5d50
+// FUNCTION: SHH 0x106204d0 ?OnHeapReset@?$TArray@UTAIWorldStateProperty@@@@UAEXXZ // FUNCTION: SHH360 0x825e6c48
+// FUNCTION: SHH 0x106205d0 ?SetLength@?$TArray@UTAIWorldStateProperty@@@@QAEXHABUTAIWorldStateProperty@@@Z // FUNCTION: SHH360 0x825e7260
+// FUNCTION: SHH 0x106206d0 ??_G?$TArray@UTAIWorldStateProperty@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825e6ce0
+// FUNCTION: SHH 0x106207e0 ?At@?$TArray@UTAIWorldStateProperty@@@@QAEAAUTAIWorldStateProperty@@H@Z // FUNCTION: SHH360 0x825e5da0
+// FUNCTION: SHH 0x106208d0 ?At@?$TArray@UTAIWorldStateProperty@@@@QBEABUTAIWorldStateProperty@@H@Z // FUNCTION: SHH360 0x825e5e30
+// FUNCTION: SHH 0x106209c0 ?Erase@?$TArray@UTAIWorldStateProperty@@@@QAEXPAUTAIWorldStateProperty@@0@Z // FUNCTION: SHH360 0x825e6d30
+// FUNCTION: SHH 0x10620ae0 ?Expand@?$TArray@UTAIWorldStateProperty@@@@AAEXH@Z // STUB: SHH360 0x825e71b8
+// FUNCTION: SHH 0x10620b80 ?SetAllocLength@?$TArray@UTAIWorldStateProperty@@@@QAEXH@Z // FUNCTION: SHH360 0x825e7098
+// FUNCTION: SHH 0x10620ce0 ?Allocate@?$TArray@UTAIWorldStateProperty@@@@CAPAUTAIWorldStateProperty@@H@Z // FUNCTION: SHH360 0x825e5f20
 
 // Compiler-generated and template instantiations in this object:
-// FUNCTION: SHH 0x106201e0 ??_ETAIWorldStateProperty@@UAEPAXI@Z
-// FUNCTION: SHH 0x10620220 ??_GTAIWorldState@@UAEPAXI@Z
-// FUNCTION: SHH 0x10620710 ??0TAIWorldStateProperty@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x10620d30 ??$UninitializedCopy@PAUTAIWorldStateProperty@@PAU1@@opt@@YAXPAUTAIWorldStateProperty@@00@Z
-// FUNCTION: SHH 0x10620db0 ??$Move@PAUTAIWorldStateProperty@@PAU1@@opt@@YAXPAUTAIWorldStateProperty@@00@Z
-// FUNCTION: SHH 0x10620260 ?Set@?$TBitField@$0IA@@@QAEXI@Z
+// FUNCTION: SHH 0x106201e0 ??_ETAIWorldStateProperty@@UAEPAXI@Z // FUNCTION: SHH360 0x825e5f50
+// FUNCTION: SHH 0x10620220 ??_GTAIWorldState@@UAEPAXI@Z // FUNCTION: SHH360 0x825e7028
+// FUNCTION: SHH 0x10620710 ??0TAIWorldStateProperty@@QAE@ABU0@@Z // FUNCTION: SHH360 0x825e60a8
+// FUNCTION: SHH 0x10620d30 ??$UninitializedCopy@PAUTAIWorldStateProperty@@PAU1@@opt@@YAXPAUTAIWorldStateProperty@@00@Z // FUNCTION: SHH360 0x825e6fc8
+// FUNCTION: SHH 0x10620db0 ??$Move@PAUTAIWorldStateProperty@@PAU1@@opt@@YAXPAUTAIWorldStateProperty@@00@Z // FUNCTION: SHH360 0x825e6ff8
+// FUNCTION: SHH 0x10620260 ?Set@?$TBitField@$0IA@@@QAEXI@Z // STUB: SHH360 0x825e5bf8

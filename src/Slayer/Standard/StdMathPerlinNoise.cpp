@@ -24,7 +24,7 @@ int TPerlinNoise::m_instanceCount;
 
 const char* noiseTypeList[] = { "Normal", "Turbulence", "Phase Turbulence", 0 };
 
-void TPerlinNoise::ForceCleanup() // FUNCTION: SHH 0x100830f0
+void TPerlinNoise::ForceCleanup() // FUNCTION: SHH 0x100830f0 // FUNCTION: SHH360 0x827bedf8
 {
 	delete[] p;
 	p = 0;
@@ -40,7 +40,7 @@ void TPerlinNoise::ForceCleanup() // FUNCTION: SHH 0x100830f0
 
 	m_instanceCount = 0;
 }
-TPerlinNoise::TPerlinNoise(int dims) // FUNCTION: SHH 0x10083180
+TPerlinNoise::TPerlinNoise(int dims) // FUNCTION: SHH 0x10083180 // FUNCTION: SHH360 0x827bff28
 {
 	ASSERT(dims>0 && dims<4);
 
@@ -51,7 +51,7 @@ TPerlinNoise::TPerlinNoise(int dims) // FUNCTION: SHH 0x10083180
 	Init();
 }
 
-TPerlinNoise::~TPerlinNoise() // FUNCTION: SHH 0x100831f0
+TPerlinNoise::~TPerlinNoise() // FUNCTION: SHH 0x100831f0 // FUNCTION: SHH360 0x827bee80
 {
 	--m_instanceCount;
 	if (m_instanceCount <= 0)
@@ -61,7 +61,7 @@ TPerlinNoise::~TPerlinNoise() // FUNCTION: SHH 0x100831f0
 
 
 
-float TPerlinNoise::Noise1(float loc) // FUNCTION: SHH 0x10083220
+float TPerlinNoise::Noise1(float loc) // FUNCTION: SHH 0x10083220 // FUNCTION: SHH360 0x827beea0
 {
 	int bx0, bx1;
 	float rx0, rx1;
@@ -76,7 +76,7 @@ float TPerlinNoise::Noise1(float loc) // FUNCTION: SHH 0x10083220
 	return Lerp(sx, u, v);
 }
 
-float TPerlinNoise::Noise2(const TVector2& noiseLoc) // FUNCTION: SHH 0x10083330
+float TPerlinNoise::Noise2(const TVector2& noiseLoc) // FUNCTION: SHH 0x10083330 // FUNCTION: SHH360 0x827bef48
 {
 	int bx0, bx1, by0, by1, i, j, b00, b10, b01, b11;
 	float rx0, rx1, ry0, ry1;
@@ -137,7 +137,7 @@ float TPerlinNoise::Noise2(const TVector2& noiseLoc) // FUNCTION: SHH 0x10083330
 
 }
 
-float TPerlinNoise::Noise3(const TVector& noiseLoc) // FUNCTION: SHH 0x10083760
+float TPerlinNoise::Noise3(const TVector& noiseLoc) // FUNCTION: SHH 0x10083760 // FUNCTION: SHH360 0x827bf0d8
 {
 	int bx0, bx1, by0, by1, bz0, bz1;
 	float rx0, rx1, ry0, ry1, rz0, rz1;
@@ -197,7 +197,7 @@ float TPerlinNoise::Noise3(const TVector& noiseLoc) // FUNCTION: SHH 0x10083760
 
 
 }
-void TPerlinNoise::Init() // FUNCTION: SHH 0x10083f10
+void TPerlinNoise::Init() // FUNCTION: SHH 0x10083f10 // FUNCTION: SHH360 0x827bf448
 {
 	int i;
 	if (!p)
@@ -343,7 +343,7 @@ void TPerlinNoise::Init() // FUNCTION: SHH 0x10083f10
 
 }
 
-float TPerlinNoise::PerlinNoise1D(float _loc) // FUNCTION: SHH 0x100843b0
+float TPerlinNoise::PerlinNoise1D(float _loc) // FUNCTION: SHH 0x100843b0 // FUNCTION: SHH360 0x827bf738
 {
 	float sum = 0.0f;
 	float loc;
@@ -434,7 +434,7 @@ float TPerlinNoise::PerlinNoise1D(float _loc) // FUNCTION: SHH 0x100843b0
 
 }
 
-float TPerlinNoise::PerlinNoise2D(const TVector2& noiseLoc) // FUNCTION: SHH 0x10084620
+float TPerlinNoise::PerlinNoise2D(const TVector2& noiseLoc) // FUNCTION: SHH 0x10084620 // FUNCTION: SHH360 0x827bfda8
 {
 	float sum = 0.0f;
 	float val;
@@ -531,7 +531,7 @@ float TPerlinNoise::PerlinNoise2D(const TVector2& noiseLoc) // FUNCTION: SHH 0x1
 
 }
 
-float TPerlinNoise::PerlinNoise3D(const TVector& noiseLoc) // FUNCTION: SHH 0x10084930
+float TPerlinNoise::PerlinNoise3D(const TVector& noiseLoc) // FUNCTION: SHH 0x10084930 // STUB: SHH360 0x827c0030
 {
 	float sum = 0.0f;
 	TVector sLoc;

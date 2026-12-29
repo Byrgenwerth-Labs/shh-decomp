@@ -14,6 +14,6 @@ struct TRndMaterial_Particle_Snow : public TRndMaterial_Particle_PointSprite
 
 
 
-inline unsigned int TRndMaterial_Particle_Snow::GetVersion() { return 1; } // FUNCTION: SHH 0x110c8010
+inline unsigned int TRndMaterial_Particle_Snow::GetVersion() { return 1; } // FUNCTION: SHH 0x110c8010 // FUNCTION: SHH360 0x828f19c8
 
 #endif

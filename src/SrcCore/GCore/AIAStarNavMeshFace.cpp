@@ -31,7 +31,7 @@
 
 
 
-void TAIAStarNodeNavMeshFace::Reset() // FUNCTION: SHH 0x105db910
+void TAIAStarNodeNavMeshFace::Reset() // FUNCTION: SHH 0x105db910 // FUNCTION: SHH360 0x825b7780
 {
 	TAIAStarNodeBase::Reset();
 
@@ -45,17 +45,17 @@ void TAIAStarNodeNavMeshFace::Reset() // FUNCTION: SHH 0x105db910
 
 
 
-TAIAStarGoalNavMeshFace::TAIAStarGoalNavMeshFace() // FUNCTION: SHH 0x105db940
+TAIAStarGoalNavMeshFace::TAIAStarGoalNavMeshFace() // FUNCTION: SHH 0x105db940 // FUNCTION: SHH360 0x825b77c0
 {
 	m_pMap = 0; m_destNodeID = (unsigned int)-1;
 }
 
 
-TAIAStarGoalNavMeshFace::~TAIAStarGoalNavMeshFace() // FUNCTION: SHH 0x105db980
+TAIAStarGoalNavMeshFace::~TAIAStarGoalNavMeshFace() // FUNCTION: SHH 0x105db980 // FUNCTION: SHH360 0x825b7810
 {
 }
 
-void TAIAStarGoalNavMeshFace::Reset() // FUNCTION: SHH 0x105db9a0
+void TAIAStarGoalNavMeshFace::Reset() // FUNCTION: SHH 0x105db9a0 // FUNCTION: SHH360 0x825b7820
 {
 	m_destNodeID = (unsigned int)-1;
 	m_pMap = 0;
@@ -63,14 +63,14 @@ void TAIAStarGoalNavMeshFace::Reset() // FUNCTION: SHH 0x105db9a0
 
 
 
-void TAIAStarGoalNavMeshFace::SetDestNode(unsigned int destNodeID) // FUNCTION: SHH 0x105db9c0
+void TAIAStarGoalNavMeshFace::SetDestNode(unsigned int destNodeID) // FUNCTION: SHH 0x105db9c0 // FUNCTION: SHH360 0x825b7838
 {
 	m_destNodeID = destNodeID;
 }
 
 
 
-float TAIAStarGoalNavMeshFace::GetHeuristicDistance(TAIAStarNodeNavMeshFace* pNode) // FUNCTION: SHH 0x105db9e0
+float TAIAStarGoalNavMeshFace::GetHeuristicDistance(TAIAStarNodeNavMeshFace* pNode) // FUNCTION: SHH 0x105db9e0 // FUNCTION: SHH360 0x825b81d8
 {
 
 
@@ -102,7 +102,7 @@ float TAIAStarGoalNavMeshFace::GetHeuristicDistance(TAIAStarNodeNavMeshFace* pNo
 
 
 
-float TAIAStarGoalNavMeshFace::GetActualCost(TAI* pAI, TAIAStarNodeNavMeshFace* pNode, TAIAStarNodeNavMeshFace* pNeighbor) // FUNCTION: SHH 0x105dbac0
+float TAIAStarGoalNavMeshFace::GetActualCost(TAI* pAI, TAIAStarNodeNavMeshFace* pNode, TAIAStarNodeNavMeshFace* pNeighbor) // FUNCTION: SHH 0x105dbac0 // FUNCTION: SHH360 0x825b82a8
 {
 
 
@@ -129,7 +129,7 @@ float TAIAStarGoalNavMeshFace::GetActualCost(TAI* pAI, TAIAStarNodeNavMeshFace* 
 
 
 
-bool TAIAStarGoalNavMeshFace::IsSearchFinished(TAIAStarNodeNavMeshFace* pNode) // FUNCTION: SHH 0x105dbb60
+bool TAIAStarGoalNavMeshFace::IsSearchFinished(TAIAStarNodeNavMeshFace* pNode) // FUNCTION: SHH 0x105dbb60 // FUNCTION: SHH360 0x825b7840
 {
 
 
@@ -162,25 +162,25 @@ bool TAIAStarGoalNavMeshFace::IsSearchFinished(TAIAStarNodeNavMeshFace* pNode) /
 
 
 
-TAIAStarMapNavMeshFace::TAIAStarMapNavMeshFace() // FUNCTION: SHH 0x105dbbc0
+TAIAStarMapNavMeshFace::TAIAStarMapNavMeshFace() // FUNCTION: SHH 0x105dbbc0 // FUNCTION: SHH360 0x825b8348
 	: m_pNeighborCallback(0), m_pCallbackData(0), m_pCallbackFn(0), m_ePathType(PATHTYPE_Standard), m_pObject(0)
 {
 }
 
 
-TAIAStarMapNavMeshFace::~TAIAStarMapNavMeshFace() // FUNCTION: SHH 0x105dbc20
+TAIAStarMapNavMeshFace::~TAIAStarMapNavMeshFace() // FUNCTION: SHH 0x105dbc20 // FUNCTION: SHH360 0x825b87c0
 {
 	Reset();
 }
 
 
-void TAIAStarMapNavMeshFace::Reset() // FUNCTION: SHH 0x105dbc80
+void TAIAStarMapNavMeshFace::Reset() // FUNCTION: SHH 0x105dbc80 // FUNCTION: SHH360 0x825b83b8
 {
 	m_dNodes.Reset();
 	m_pObject = 0;
 }
 
-void TAIAStarMapNavMeshFace::SetStartNode(unsigned int nodeID) // FUNCTION: SHH 0x105dbcb0
+void TAIAStarMapNavMeshFace::SetStartNode(unsigned int nodeID) // FUNCTION: SHH 0x105dbcb0 // FUNCTION: SHH360 0x825b83f0
 {
 	if (m_pNeighborCallback)
 	{
@@ -196,7 +196,7 @@ void TAIAStarMapNavMeshFace::SetStartNode(unsigned int nodeID) // FUNCTION: SHH 
 
 
 
-void TAIAStarMapNavMeshFace::UpdatePathData(bool bResetAll) // FUNCTION: SHH 0x105dbd10
+void TAIAStarMapNavMeshFace::UpdatePathData(bool bResetAll) // FUNCTION: SHH 0x105dbd10 // FUNCTION: SHH360 0x825b98b0
 {
 	TNavMesh* pNavMesh = TNavMesh::GetInstance();
 
@@ -228,7 +228,7 @@ void TAIAStarMapNavMeshFace::UpdatePathData(bool bResetAll) // FUNCTION: SHH 0x1
 
 
 
-int TAIAStarMapNavMeshFace::GetNumAStarNeighbors(TAI* pAI, TAIAStarNodeNavMeshFace* pNode) // FUNCTION: SHH 0x105dbe60
+int TAIAStarMapNavMeshFace::GetNumAStarNeighbors(TAI* pAI, TAIAStarNodeNavMeshFace* pNode) // FUNCTION: SHH 0x105dbe60 // FUNCTION: SHH360 0x825b7890
 {
 
 
@@ -240,7 +240,7 @@ int TAIAStarMapNavMeshFace::GetNumAStarNeighbors(TAI* pAI, TAIAStarNodeNavMeshFa
 
 
 
-unsigned int TAIAStarMapNavMeshFace::GetAStarNeighbor(TAI* pAI, TAIAStarNodeNavMeshFace* pNode, int iNeighbor, TAIAStarStorageNavMeshFace* pStorage) // FUNCTION: SHH 0x105dbe90
+unsigned int TAIAStarMapNavMeshFace::GetAStarNeighbor(TAI* pAI, TAIAStarNodeNavMeshFace* pNode, int iNeighbor, TAIAStarStorageNavMeshFace* pStorage) // FUNCTION: SHH 0x105dbe90 // FUNCTION: SHH360 0x825b78c0
 {
 	if (m_pNeighborCallback)
 	{
@@ -253,7 +253,7 @@ unsigned int TAIAStarMapNavMeshFace::GetAStarNeighbor(TAI* pAI, TAIAStarNodeNavM
 
 
 
-void TAIAStarMapNavMeshFace::SetAStarFlags(unsigned int nodeID, unsigned int dwFlags, unsigned int dwMask) // FUNCTION: SHH 0x105dbed0
+void TAIAStarMapNavMeshFace::SetAStarFlags(unsigned int nodeID, unsigned int dwFlags, unsigned int dwMask) // FUNCTION: SHH 0x105dbed0 // FUNCTION: SHH360 0x825b8470
 {
 
 
@@ -267,7 +267,7 @@ void TAIAStarMapNavMeshFace::SetAStarFlags(unsigned int nodeID, unsigned int dwF
 
 
 
-unsigned int TAIAStarMapNavMeshFace::GetAStarFlags(unsigned int nodeID) // FUNCTION: SHH 0x105dbf20
+unsigned int TAIAStarMapNavMeshFace::GetAStarFlags(unsigned int nodeID) // FUNCTION: SHH 0x105dbf20 // FUNCTION: SHH360 0x825b84c8
 {
 
 
@@ -285,7 +285,7 @@ unsigned int TAIAStarMapNavMeshFace::GetAStarFlags(unsigned int nodeID) // FUNCT
 
 
 
-void TAIAStarMapNavMeshFace::GetNodePosition(unsigned int nodeID, TVector& pos) const // FUNCTION: SHH 0x105dbf60
+void TAIAStarMapNavMeshFace::GetNodePosition(unsigned int nodeID, TVector& pos) const // FUNCTION: SHH 0x105dbf60 // FUNCTION: SHH360 0x825b7d78
 {
 
 
@@ -296,7 +296,7 @@ void TAIAStarMapNavMeshFace::GetNodePosition(unsigned int nodeID, TVector& pos) 
 
 
 
-TAIAStarNodeNavMeshFace* TAIAStarMapNavMeshFace::GetNodeByID(unsigned int nodeID) // FUNCTION: SHH 0x105dbfa0
+TAIAStarNodeNavMeshFace* TAIAStarMapNavMeshFace::GetNodeByID(unsigned int nodeID) // FUNCTION: SHH 0x105dbfa0 // FUNCTION: SHH360 0x825b7dd0
 {
 	return &m_dNodes[nodeID];
 }
@@ -304,7 +304,7 @@ TAIAStarNodeNavMeshFace* TAIAStarMapNavMeshFace::GetNodeByID(unsigned int nodeID
 
 
 
-unsigned int TAIAStarMapNavMeshFace::FaceLocaterToNodeID(const TNMFaceLocater& areaface) // FUNCTION: SHH 0x105dbfc0
+unsigned int TAIAStarMapNavMeshFace::FaceLocaterToNodeID(const TNMFaceLocater& areaface) // FUNCTION: SHH 0x105dbfc0 // FUNCTION: SHH360 0x825b7c28
 {
 
 
@@ -328,20 +328,20 @@ unsigned int TAIAStarMapNavMeshFace::FaceLocaterToNodeID(const TNMFaceLocater& a
 
 
 
-void TAIAStarMapNavMeshFace::FinalizeNeighbor(TAIAStarNodeNavMeshFace* pAStarNodeChild) // FUNCTION: SHH 0x105dc090
+void TAIAStarMapNavMeshFace::FinalizeNeighbor(TAIAStarNodeNavMeshFace* pAStarNodeChild) // FUNCTION: SHH 0x105dc090 // FUNCTION: SHH360 0x825b78e8
 {
 }
 
 
 
-void TAIAStarStorageNavMeshFace::InitAStarStoragePlanner(TAIAStarNavMeshFace* pAStarNM) // FUNCTION: SHH 0x105dc0a0
+void TAIAStarStorageNavMeshFace::InitAStarStoragePlanner(TAIAStarNavMeshFace* pAStarNM) // FUNCTION: SHH 0x105dc0a0 // FUNCTION: SHH360 0x825b78f0
 {
 	m_pAIAStarNM = pAStarNM;
 }
 
 
 
-void TAIAStarMapNavMeshFace::VisitedNode(TAIAStarNodeNavMeshFace* pAStarNode) // FUNCTION: SHH 0x105dc0c0
+void TAIAStarMapNavMeshFace::VisitedNode(TAIAStarNodeNavMeshFace* pAStarNode) // FUNCTION: SHH 0x105dc0c0 // FUNCTION: SHH360 0x825b78f8
 {
 	if (m_pCallbackFn)
 		m_pCallbackFn(pAStarNode, m_pCallbackData);
@@ -356,14 +356,14 @@ void TAIAStarMapNavMeshFace::VisitedNode(TAIAStarNodeNavMeshFace* pAStarNode) //
 
 
 
-void TAIAStarStorageNavMeshFace::ReserveCache(unsigned int nAddRecords) // FUNCTION: SHH 0x105dc0f0
+void TAIAStarStorageNavMeshFace::ReserveCache(unsigned int nAddRecords) // FUNCTION: SHH 0x105dc0f0 // FUNCTION: SHH360 0x825b9a68
 {
 	m_dNodeCache.SetLength(nAddRecords, TAIAStarNodeNavMeshFace());
 }
 
 
 
-TAIAStarNodeNavMeshFace* TAIAStarStorageNavMeshFace::CreateAStarNode(unsigned int AStarNodeID) // FUNCTION: SHH 0x105dc170
+TAIAStarNodeNavMeshFace* TAIAStarStorageNavMeshFace::CreateAStarNode(unsigned int AStarNodeID) // FUNCTION: SHH 0x105dc170 // FUNCTION: SHH360 0x825b7dd8
 {
 
 
@@ -385,7 +385,7 @@ TAIAStarNodeNavMeshFace* TAIAStarStorageNavMeshFace::CreateAStarNode(unsigned in
 
 
 
-void TAIAStarStorageNavMeshFace::DestroyAStarNode(TAIAStarNodeNavMeshFace* pAStarNode) // FUNCTION: SHH 0x105dc1b0
+void TAIAStarStorageNavMeshFace::DestroyAStarNode(TAIAStarNodeNavMeshFace* pAStarNode) // FUNCTION: SHH 0x105dc1b0 // FUNCTION: SHH360 0x825b7920
 {
 
 
@@ -400,7 +400,7 @@ void TAIAStarStorageNavMeshFace::DestroyAStarNode(TAIAStarNodeNavMeshFace* pASta
 
 
 
-void TAIAStarStorageNavMeshFace::ClearVisitedNodeFlags() // FUNCTION: SHH 0x105dc1d0
+void TAIAStarStorageNavMeshFace::ClearVisitedNodeFlags() // FUNCTION: SHH 0x105dc1d0 // FUNCTION: SHH360 0x825b7cd8
 {
 	TAIAStarNodeNavMeshFace* pNode = m_pClosedListHead;
 	while (pNode)
@@ -430,7 +430,7 @@ void TAIAStarStorageNavMeshFace::ClearVisitedNodeFlags() // FUNCTION: SHH 0x105d
 
 
 
-unsigned int TAIAStarMapNavMeshFaceStraightPath::GetAStarNeighbor(TAI* pAI, TAIAStarNodeNavMeshFace* pNode, int iNeighbor, TAIAStarStorageNavMeshFace* pStorage) // FUNCTION: SHH 0x105dc230
+unsigned int TAIAStarMapNavMeshFaceStraightPath::GetAStarNeighbor(TAI* pAI, TAIAStarNodeNavMeshFace* pNode, int iNeighbor, TAIAStarStorageNavMeshFace* pStorage) // FUNCTION: SHH 0x105dc230 // STUB: SHH360 0x825b8818
 {
 	TNavMesh* pNavMesh = TNavMesh::GetInstance();
 	TNMFace* pFace = pNavMesh->GetFace(pNode->m_FaceNode);
@@ -655,12 +655,12 @@ unsigned int TAIAStarMapNavMeshFaceStraightPath::GetAStarNeighbor(TAI* pAI, TAIA
 	return (unsigned int)-1;
 }
 
-void TAIAStarNavMeshFace::Reset() // FUNCTION: SHH 0x105ddab0
+void TAIAStarNavMeshFace::Reset() // FUNCTION: SHH 0x105ddab0 // FUNCTION: SHH360 0x825b7960
 {
 
 }
 
-void TAIAStarNavMeshFaceStraightPath::Reset() // FUNCTION: SHH 0x105ddac0
+void TAIAStarNavMeshFaceStraightPath::Reset() // FUNCTION: SHH 0x105ddac0 // FUNCTION: SHH360 0x825b7968
 {
 
 }
@@ -680,33 +680,33 @@ template void TArray<unsigned short>::OnHeapSwitch();
 template void TArray<unsigned short>::OnHeapReset();
 template unsigned short& TArray<unsigned short>::At(int);
 
-// FUNCTION: SHH 0x105de810 ??0?$TArray@UTAIAStarNodeNavMeshFace@@@@QAE@XZ
+// FUNCTION: SHH 0x105de810 ??0?$TArray@UTAIAStarNodeNavMeshFace@@@@QAE@XZ // FUNCTION: SHH360 0x825b7980
 template TArray<TAIAStarNodeNavMeshFace>::TArray();
-// FUNCTION: SHH 0x105de890 ??1?$TArray@UTAIAStarNodeNavMeshFace@@@@UAE@XZ
+// FUNCTION: SHH 0x105de890 ??1?$TArray@UTAIAStarNodeNavMeshFace@@@@UAE@XZ // FUNCTION: SHH360 0x825b7e48
 template TArray<TAIAStarNodeNavMeshFace>::~TArray();
-// FUNCTION: SHH 0x105de9c0 ?Reset@?$TArray@UTAIAStarNodeNavMeshFace@@@@QAEXXZ
+// FUNCTION: SHH 0x105de9c0 ?Reset@?$TArray@UTAIAStarNodeNavMeshFace@@@@QAEXXZ // FUNCTION: SHH360 0x825b7ee8
 template void TArray<TAIAStarNodeNavMeshFace>::Reset();
-// FUNCTION: SHH 0x105deab0 ?OnHeapSwitch@?$TArray@UTAIAStarNodeNavMeshFace@@@@UAEXXZ
+// FUNCTION: SHH 0x105deab0 ?OnHeapSwitch@?$TArray@UTAIAStarNodeNavMeshFace@@@@UAEXXZ // FUNCTION: SHH360 0x825b79d8
 template void TArray<TAIAStarNodeNavMeshFace>::OnHeapSwitch();
-// FUNCTION: SHH 0x105deaf0 ?OnHeapReset@?$TArray@UTAIAStarNodeNavMeshFace@@@@UAEXXZ
+// FUNCTION: SHH 0x105deaf0 ?OnHeapReset@?$TArray@UTAIAStarNodeNavMeshFace@@@@UAEXXZ // FUNCTION: SHH360 0x825b7f78
 template void TArray<TAIAStarNodeNavMeshFace>::OnHeapReset();
-// FUNCTION: SHH 0x105debf0 ?SetLength@?$TArray@UTAIAStarNodeNavMeshFace@@@@QAEXHABUTAIAStarNodeNavMeshFace@@@Z
+// FUNCTION: SHH 0x105debf0 ?SetLength@?$TArray@UTAIAStarNodeNavMeshFace@@@@QAEXHABUTAIAStarNodeNavMeshFace@@@Z // FUNCTION: SHH360 0x825b9570
 template void TArray<TAIAStarNodeNavMeshFace>::SetLength(int, TAIAStarNodeNavMeshFace const&);
-// FUNCTION: SHH 0x105deea0 ?At@?$TArray@UTAIAStarNodeNavMeshFace@@@@QAEAAUTAIAStarNodeNavMeshFace@@H@Z
+// FUNCTION: SHH 0x105deea0 ?At@?$TArray@UTAIAStarNodeNavMeshFace@@@@QAEAAUTAIAStarNodeNavMeshFace@@H@Z // FUNCTION: SHH360 0x825b7a30
 template TAIAStarNodeNavMeshFace& TArray<TAIAStarNodeNavMeshFace>::At(int);
-// FUNCTION: SHH 0x105def90 ?At@?$TArray@UTAIAStarNodeNavMeshFace@@@@QBEABUTAIAStarNodeNavMeshFace@@H@Z
+// FUNCTION: SHH 0x105def90 ?At@?$TArray@UTAIAStarNodeNavMeshFace@@@@QBEABUTAIAStarNodeNavMeshFace@@H@Z // FUNCTION: SHH360 0x825b7ab8
 template TAIAStarNodeNavMeshFace const& TArray<TAIAStarNodeNavMeshFace>::At(int) const;
-// FUNCTION: SHH 0x105df080 ?Erase@?$TArray@UTAIAStarNodeNavMeshFace@@@@QAEXPAUTAIAStarNodeNavMeshFace@@0@Z
+// FUNCTION: SHH 0x105df080 ?Erase@?$TArray@UTAIAStarNodeNavMeshFace@@@@QAEXPAUTAIAStarNodeNavMeshFace@@0@Z // FUNCTION: SHH360 0x825b8518
 template void TArray<TAIAStarNodeNavMeshFace>::Erase(TAIAStarNodeNavMeshFace*, TAIAStarNodeNavMeshFace*);
-// FUNCTION: SHH 0x105df1d0 ?Expand@?$TArray@UTAIAStarNodeNavMeshFace@@@@AAEXH@Z
+// FUNCTION: SHH 0x105df1d0 ?Expand@?$TArray@UTAIAStarNodeNavMeshFace@@@@AAEXH@Z // STUB: SHH360 0x825b94c8
 template void TArray<TAIAStarNodeNavMeshFace>::Expand(int);
-// FUNCTION: SHH 0x105df270 ?SetAllocLength@?$TArray@UTAIAStarNodeNavMeshFace@@@@QAEXH@Z
+// FUNCTION: SHH 0x105df270 ?SetAllocLength@?$TArray@UTAIAStarNodeNavMeshFace@@@@QAEXH@Z // FUNCTION: SHH360 0x825b93d0
 template void TArray<TAIAStarNodeNavMeshFace>::SetAllocLength(int);
-// FUNCTION: SHH 0x105df410 ?Allocate@?$TArray@UTAIAStarNodeNavMeshFace@@@@CAPAUTAIAStarNodeNavMeshFace@@H@Z
+// FUNCTION: SHH 0x105df410 ?Allocate@?$TArray@UTAIAStarNodeNavMeshFace@@@@CAPAUTAIAStarNodeNavMeshFace@@H@Z // FUNCTION: SHH360 0x825b7ba0
 template TAIAStarNodeNavMeshFace* TArray<TAIAStarNodeNavMeshFace>::Allocate(int);
-// FUNCTION: SHH 0x105ded70 ??_G?$TArray@UTAIAStarNodeNavMeshFace@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x105de340 ??_ETAIAStarGoalNavMeshFace@@UAEPAXI@Z
-// FUNCTION: SHH 0x105de380 ??_GTAIAStarMapNavMeshFace@@UAEPAXI@Z
-// FUNCTION: SHH 0x105de4d0 ??_ETAIAStarNodeNavMeshFace@@UAEPAXI@Z
-// FUNCTION: SHH 0x105df460 ??$Move@PAUTAIAStarNodeNavMeshFace@@PAU1@@opt@@YAXPAUTAIAStarNodeNavMeshFace@@00@Z
-// FUNCTION: SHH 0x105df4e0 ??$placement_new@UTAIAStarNodeNavMeshFace@@U1@@@YAPAUTAIAStarNodeNavMeshFace@@PAXABU0@@Z
+// FUNCTION: SHH 0x105ded70 ??_G?$TArray@UTAIAStarNodeNavMeshFace@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825b8008
+// FUNCTION: SHH 0x105de340 ??_ETAIAStarGoalNavMeshFace@@UAEPAXI@Z // FUNCTION: SHH360 0x825b7bc8
+// FUNCTION: SHH 0x105de380 ??_GTAIAStarMapNavMeshFace@@UAEPAXI@Z // FUNCTION: SHH360 0x825b9370
+// FUNCTION: SHH 0x105de4d0 ??_ETAIAStarNodeNavMeshFace@@UAEPAXI@Z // FUNCTION: SHH360 0x825b76f8
+// FUNCTION: SHH 0x105df460 ??$Move@PAUTAIAStarNodeNavMeshFace@@PAU1@@opt@@YAXPAUTAIAStarNodeNavMeshFace@@00@Z // FUNCTION: SHH360 0x825b9340
+// FUNCTION: SHH 0x105df4e0 ??$placement_new@UTAIAStarNodeNavMeshFace@@U1@@@YAPAUTAIAStarNodeNavMeshFace@@PAXABU0@@Z // FUNCTION: SHH360 0x825b8148

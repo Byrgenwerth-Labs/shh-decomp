@@ -11,7 +11,7 @@
 #include "../GCore/GObjects/IObject.h"
 #include "HavokCollisionSystem.h"
 #include "StdDynArray.hpp"
-using namespace physics; TRigidBody* physics::GetRigidBody(IObject* object) // FUNCTION: SHH 0x10f82cd0
+using namespace physics; TRigidBody* physics::GetRigidBody(IObject* object) // FUNCTION: SHH 0x10f82cd0 // FUNCTION: SHH360 0x829b5eb8
 {
 	if (object && object->m_physicsRep)
 	{
@@ -25,7 +25,7 @@ using namespace physics; TRigidBody* physics::GetRigidBody(IObject* object) // F
 
 
 
-TConstraint* physics::constraints::CreateBallAndSocket(TRigidBody* ra, TRigidBody* rb, const TMatrix4& transformA, const TMatrix4& transformB, const TVector& pivot) // FUNCTION: SHH 0x10f82d80
+TConstraint* physics::constraints::CreateBallAndSocket(TRigidBody* ra, TRigidBody* rb, const TMatrix4& transformA, const TMatrix4& transformB, const TVector& pivot) // FUNCTION: SHH 0x10f82d80 // STUB: SHH360 0x829b60b8
 {
 	ASSERTMSG(ra && rb, TString("Could not create constraint: Rigid bodies not found."));
 	if (ra && rb)
@@ -39,21 +39,21 @@ TConstraint* physics::constraints::CreateBallAndSocket(TRigidBody* ra, TRigidBod
 	}
 	return 0;
 }
-TConstraint* physics::constraints::CreateBallAndSocket(IObject* bodyA, IObject* bodyB, const TMatrix4& transformA, const TMatrix4& transformB, const TVector& pivot) // FUNCTION: SHH 0x10f82fc0
+TConstraint* physics::constraints::CreateBallAndSocket(IObject* bodyA, IObject* bodyB, const TMatrix4& transformA, const TMatrix4& transformB, const TVector& pivot) // FUNCTION: SHH 0x10f82fc0 // FUNCTION: SHH360 0x829b6278
 {
 	TRigidBody* ra = GetRigidBody(bodyA);
 	TRigidBody* rb = GetRigidBody(bodyB);
 	return CreateBallAndSocket(ra, rb, transformA, transformB, pivot);
 }
 
-TConstraint* physics::constraints::CreateHinge(IObject* bodyA, IObject* bodyB, const TMatrix4& transformA, const TMatrix4& transformB, const TVector& pivot, const TVector& axis, float breakThreshold) // FUNCTION: SHH 0x10f83010
+TConstraint* physics::constraints::CreateHinge(IObject* bodyA, IObject* bodyB, const TMatrix4& transformA, const TMatrix4& transformB, const TVector& pivot, const TVector& axis, float breakThreshold) // FUNCTION: SHH 0x10f83010 // FUNCTION: SHH360 0x829b6f00
 {
 	TRigidBody* ra = GetRigidBody(bodyA);
 	TRigidBody* rb = GetRigidBody(bodyB);
 	return CreateHinge(ra, rb, transformA, transformB, pivot, axis, breakThreshold);
 }
 
-TConstraint* physics::constraints::CreateHinge(TRigidBody* ra, TRigidBody* rb, const TMatrix4& transformA, const TMatrix4& transformB, const TVector& pivot, const TVector& axis, float breakThreshold) // FUNCTION: SHH 0x10f83060
+TConstraint* physics::constraints::CreateHinge(TRigidBody* ra, TRigidBody* rb, const TMatrix4& transformA, const TMatrix4& transformB, const TVector& pivot, const TVector& axis, float breakThreshold) // FUNCTION: SHH 0x10f83060 // STUB: SHH360 0x829b62c8
 {
 	ASSERTMSG(ra && rb, TString("Could not create hinge constraint: Rigid bodies not found."));
 	if (ra && rb)
@@ -82,7 +82,7 @@ TConstraint* physics::constraints::CreateHinge(TRigidBody* ra, TRigidBody* rb, c
 	return 0;
 }
 
-TConstraint* physics::constraints::CreateLimitedHinge(TRigidBody* ra, TRigidBody* rb, const TMatrix4& transformA, const TMatrix4& transformB, const TMatrix4& hingeTransform, float minAngularLimit, float maxAngularLimit, float torqueFriction, float breakThreshold) // FUNCTION: SHH 0x10f83420
+TConstraint* physics::constraints::CreateLimitedHinge(TRigidBody* ra, TRigidBody* rb, const TMatrix4& transformA, const TMatrix4& transformB, const TMatrix4& hingeTransform, float minAngularLimit, float maxAngularLimit, float torqueFriction, float breakThreshold) // FUNCTION: SHH 0x10f83420 // STUB: SHH360 0x829b65b0
 {
 	ASSERTMSG(ra && rb, TString("Could not create limited hinge constraint: Rigid bodies not found."));
 	if (ra && rb)
@@ -134,21 +134,21 @@ TConstraint* physics::constraints::CreateLimitedHinge(TRigidBody* ra, TRigidBody
 	return 0;
 }
 
-TConstraint* physics::constraints::CreateLimitedHinge(IObject* bodyA, IObject* bodyB, const TMatrix4& transformA, const TMatrix4& transformB, const TMatrix4& hingeTransform, float minAngularLimit, float maxAngularLimit, float torqueFriction, float breakThreshold) // FUNCTION: SHH 0x10f83970
+TConstraint* physics::constraints::CreateLimitedHinge(IObject* bodyA, IObject* bodyB, const TMatrix4& transformA, const TMatrix4& transformB, const TMatrix4& hingeTransform, float minAngularLimit, float maxAngularLimit, float torqueFriction, float breakThreshold) // FUNCTION: SHH 0x10f83970 // FUNCTION: SHH360 0x829b6978
 {
 	TRigidBody* ra = GetRigidBody(bodyA);
 	TRigidBody* rb = GetRigidBody(bodyB);
 	return CreateLimitedHinge(ra, rb, transformA, transformB, hingeTransform, minAngularLimit, maxAngularLimit, torqueFriction, breakThreshold);
 }
 
-TConstraint* physics::constraints::CreateStiffSpring(IObject* bodyA, IObject* bodyB, const TMatrix4& transformA, const TMatrix4& transformB, const TVector& pivotA, const TVector& pivotB) // FUNCTION: SHH 0x10f839d0
+TConstraint* physics::constraints::CreateStiffSpring(IObject* bodyA, IObject* bodyB, const TMatrix4& transformA, const TMatrix4& transformB, const TVector& pivotA, const TVector& pivotB) // FUNCTION: SHH 0x10f839d0 // FUNCTION: SHH360 0x829b6f68
 {
 	TRigidBody* ra = GetRigidBody(bodyA);
 	TRigidBody* rb = GetRigidBody(bodyB);
 	return CreateStiffSpring(ra, rb, transformA, transformB, pivotA, pivotB);
 }
 
-TConstraint* physics::constraints::CreateStiffSpring(TRigidBody* ra, TRigidBody* rb, const TMatrix4& transformA, const TMatrix4& transformB, const TVector& pivotA, const TVector& pivotB) // FUNCTION: SHH 0x10f83a20
+TConstraint* physics::constraints::CreateStiffSpring(TRigidBody* ra, TRigidBody* rb, const TMatrix4& transformA, const TMatrix4& transformB, const TVector& pivotA, const TVector& pivotB) // FUNCTION: SHH 0x10f83a20 // STUB: SHH360 0x829b69f8
 {
 	ASSERTMSG(ra && rb, TString("Could not create stiff spring constraint: Rigid bodies not found."));
 	if (ra && rb)
@@ -164,14 +164,14 @@ TConstraint* physics::constraints::CreateStiffSpring(TRigidBody* ra, TRigidBody*
 }
 
 
-TConstraint* physics::constraints::CreatePrismatic(IObject* bodyA, IObject* bodyB, const TMatrix4& transformA, const TMatrix4& transformB, const TVector& pivot, const TVector& axis, float minLinearLimit, float maxLinearLimit, float breakThreshold) // FUNCTION: SHH 0x10f83ce0
+TConstraint* physics::constraints::CreatePrismatic(IObject* bodyA, IObject* bodyB, const TMatrix4& transformA, const TMatrix4& transformB, const TVector& pivot, const TVector& axis, float minLinearLimit, float maxLinearLimit, float breakThreshold) // FUNCTION: SHH 0x10f83ce0 // FUNCTION: SHH360 0x829b6fc0
 {
 	TRigidBody* ra = GetRigidBody(bodyA);
 	TRigidBody* rb = GetRigidBody(bodyB);
 	return CreatePrismatic(ra, rb, transformA, transformB, pivot, axis, minLinearLimit, maxLinearLimit, breakThreshold);
 }
 
-TConstraint* physics::constraints::CreatePrismatic(TRigidBody* ra, TRigidBody* rb, const TMatrix4& transformA, const TMatrix4& transformB, const TVector& pivot, const TVector& axis, float minLinearLimit, float maxLinearLimit, float breakThreshold) // FUNCTION: SHH 0x10f83d40
+TConstraint* physics::constraints::CreatePrismatic(TRigidBody* ra, TRigidBody* rb, const TMatrix4& transformA, const TMatrix4& transformB, const TVector& pivot, const TVector& axis, float minLinearLimit, float maxLinearLimit, float breakThreshold) // FUNCTION: SHH 0x10f83d40 // STUB: SHH360 0x829b6bf8
 {
 	ASSERTMSG(ra && rb, TString("Could not create prismatic constraint: Rigid bodies not found."));
 	if (ra && rb)
@@ -315,7 +315,7 @@ TConstraint* physics::constraints::CreatePrismatic(TRigidBody* ra, TRigidBody* r
 
 
 
-TConstraint::TConstraint(TRigidBody* body1, TRigidBody* body2, hkpConstraintData* constraintData) // FUNCTION: SHH 0x10f85740
+TConstraint::TConstraint(TRigidBody* body1, TRigidBody* body2, hkpConstraintData* constraintData) // FUNCTION: SHH 0x10f85740 // STUB: SHH360 0x829b5c78
 	: m_enabled(false), m_body1(body1), m_body2(body2), m_data(constraintData)
 {
 	ASSERT(constraintData);
@@ -329,14 +329,14 @@ TConstraint::TConstraint(TRigidBody* body1, TRigidBody* body2, hkpConstraintData
 		Enable();
 }
 
-TConstraint::TConstraint(TRigidBody* body1, TRigidBody* body2, hkpConstraintData* constraintData, hkpConstraintInstance* constraintInstance) // FUNCTION: SHH 0x10f858b0
+TConstraint::TConstraint(TRigidBody* body1, TRigidBody* body2, hkpConstraintData* constraintData, hkpConstraintInstance* constraintInstance) // FUNCTION: SHH 0x10f858b0 // FUNCTION: SHH360 0x829b5830
 	: m_enabled(false), m_body1(body1), m_body2(body2), m_data(constraintData), m_instance(constraintInstance)
 {
 	m_instance->setPriority(hkpConstraintInstance::PRIORITY_TOI);
 }
 
 
-TConstraint::~TConstraint() // FUNCTION: SHH 0x10f85900
+TConstraint::~TConstraint() // FUNCTION: SHH 0x10f85900 // STUB: SHH360 0x829b5dc8
 {
 	Disable();
 	if (m_data)
@@ -345,7 +345,7 @@ TConstraint::~TConstraint() // FUNCTION: SHH 0x10f85900
 		m_instance->removeReference();
 }
 
-void TConstraint::RemoveReference(TRigidBody* body) // FUNCTION: SHH 0x10f85940
+void TConstraint::RemoveReference(TRigidBody* body) // FUNCTION: SHH 0x10f85940 // STUB: SHH360 0x829b6000
 {
 	if (m_body1 == body)
 		m_body1 = 0;
@@ -358,7 +358,7 @@ void TConstraint::RemoveReference(TRigidBody* body) // FUNCTION: SHH 0x10f85940
 
 
 
-void TConstraint::Enable() // FUNCTION: SHH 0x10f859e0
+void TConstraint::Enable() // FUNCTION: SHH 0x10f859e0 // STUB: SHH360 0x829b5888
 {
 	if (!m_enabled && m_body1 && m_body2 && m_body1->IsEnabled() && m_body2->IsEnabled())
 	{
@@ -372,7 +372,7 @@ void TConstraint::Enable() // FUNCTION: SHH 0x10f859e0
 
 
 
-void TConstraint::Disable() // FUNCTION: SHH 0x10f85ad0
+void TConstraint::Disable() // FUNCTION: SHH 0x10f85ad0 // STUB: SHH360 0x829b5948
 {
 	if (m_enabled)
 	{
@@ -382,7 +382,7 @@ void TConstraint::Disable() // FUNCTION: SHH 0x10f85ad0
 	}
 }
 
-// FUNCTION: SHH 0x10f86760 ?setSub4@hkVector4@@QAEXABV1@0@Z
+// FUNCTION: SHH 0x10f86760 ?setSub4@hkVector4@@QAEXABV1@0@Z // STUB: SHH360 0x829b5648
 
 
 
@@ -391,16 +391,16 @@ void TConstraint::Disable() // FUNCTION: SHH 0x10f85ad0
 
 
 // FUNCTION: SHH 0x10f86700 ??0hkVector4@@QAE@MMMM@Z
-// FUNCTION: SHH 0x10f86890 ??$InstantiateHavokClass@VhkpBallAndSocketConstraintData@@@factory@physics@@YAPAVhkpBallAndSocketConstraintData@@XZ
+// FUNCTION: SHH 0x10f86890 ??$InstantiateHavokClass@VhkpBallAndSocketConstraintData@@@factory@physics@@YAPAVhkpBallAndSocketConstraintData@@XZ // STUB: SHH360 0x829b59b0
 // FUNCTION: SHH 0x10f86940 ??3hkpConstraintData@@SAXPAX@Z
-// FUNCTION: SHH 0x10f86990 ??$InstantiateHavokClass@VhkpHingeConstraintData@@@factory@physics@@YAPAVhkpHingeConstraintData@@XZ
-// FUNCTION: SHH 0x10f86a40 ??$InstantiateHavokClass@VhkpBreakableConstraintData@@PAVhkpHingeConstraintData@@@factory@physics@@YAPAVhkpBreakableConstraintData@@AAPAVhkpHingeConstraintData@@@Z
-// FUNCTION: SHH 0x10f86af0 ??$InstantiateHavokClass@VhkpLimitedHingeConstraintData@@@factory@physics@@YAPAVhkpLimitedHingeConstraintData@@XZ
-// FUNCTION: SHH 0x10f86ba0 ??$InstantiateHavokClass@VhkpBreakableConstraintData@@PAVhkpLimitedHingeConstraintData@@@factory@physics@@YAPAVhkpBreakableConstraintData@@AAPAVhkpLimitedHingeConstraintData@@@Z
-// FUNCTION: SHH 0x10f86c50 ??$InstantiateHavokClass@VhkpStiffSpringConstraintData@@@factory@physics@@YAPAVhkpStiffSpringConstraintData@@XZ
-// FUNCTION: SHH 0x10f86d00 ??$InstantiateHavokClass@VhkpPrismaticConstraintData@@@factory@physics@@YAPAVhkpPrismaticConstraintData@@XZ
-// FUNCTION: SHH 0x10f86db0 ??$InstantiateHavokClass@VhkpBreakableConstraintData@@PAVhkpPrismaticConstraintData@@@factory@physics@@YAPAVhkpBreakableConstraintData@@AAPAVhkpPrismaticConstraintData@@@Z
-// FUNCTION: SHH 0x10f86e60 ??$InstantiateHavokClass@VhkpRagdollConstraintData@@@factory@physics@@YAPAVhkpRagdollConstraintData@@XZ
+// FUNCTION: SHH 0x10f86990 ??$InstantiateHavokClass@VhkpHingeConstraintData@@@factory@physics@@YAPAVhkpHingeConstraintData@@XZ // STUB: SHH360 0x829b59f0
+// FUNCTION: SHH 0x10f86a40 ??$InstantiateHavokClass@VhkpBreakableConstraintData@@PAVhkpHingeConstraintData@@@factory@physics@@YAPAVhkpBreakableConstraintData@@AAPAVhkpHingeConstraintData@@@Z // STUB: SHH360 0x829b5a30
+// FUNCTION: SHH 0x10f86af0 ??$InstantiateHavokClass@VhkpLimitedHingeConstraintData@@@factory@physics@@YAPAVhkpLimitedHingeConstraintData@@XZ // STUB: SHH360 0x829b5a80
+// FUNCTION: SHH 0x10f86ba0 ??$InstantiateHavokClass@VhkpBreakableConstraintData@@PAVhkpLimitedHingeConstraintData@@@factory@physics@@YAPAVhkpBreakableConstraintData@@AAPAVhkpLimitedHingeConstraintData@@@Z // STUB: SHH360 0x829b5ac0
+// FUNCTION: SHH 0x10f86c50 ??$InstantiateHavokClass@VhkpStiffSpringConstraintData@@@factory@physics@@YAPAVhkpStiffSpringConstraintData@@XZ // STUB: SHH360 0x829b5b10
+// FUNCTION: SHH 0x10f86d00 ??$InstantiateHavokClass@VhkpPrismaticConstraintData@@@factory@physics@@YAPAVhkpPrismaticConstraintData@@XZ // STUB: SHH360 0x829b5b50
+// FUNCTION: SHH 0x10f86db0 ??$InstantiateHavokClass@VhkpBreakableConstraintData@@PAVhkpPrismaticConstraintData@@@factory@physics@@YAPAVhkpBreakableConstraintData@@AAPAVhkpPrismaticConstraintData@@@Z // STUB: SHH360 0x829b5b90
+// FUNCTION: SHH 0x10f86e60 ??$InstantiateHavokClass@VhkpRagdollConstraintData@@@factory@physics@@YAPAVhkpRagdollConstraintData@@XZ // STUB: SHH360 0x829b5be0
 template hkpRagdollConstraintData* physics::factory::InstantiateHavokClass<hkpRagdollConstraintData>();
-// FUNCTION: SHH 0x10f86f10 ??$InstantiateHavokClass@VhkpConstraintInstance@@PAVhkpRigidBody@@PAV2@PAVhkpConstraintData@@@factory@physics@@YAPAVhkpConstraintInstance@@AAPAVhkpRigidBody@@0AAPAVhkpConstraintData@@@Z
+// FUNCTION: SHH 0x10f86f10 ??$InstantiateHavokClass@VhkpConstraintInstance@@PAVhkpRigidBody@@PAV2@PAVhkpConstraintData@@@factory@physics@@YAPAVhkpConstraintInstance@@AAPAVhkpRigidBody@@0AAPAVhkpConstraintData@@@Z // STUB: SHH360 0x829b5c20
 // FUNCTION: SHH 0x10f86fe0 ??3hkpConstraintInstance@@SAXPAX@Z

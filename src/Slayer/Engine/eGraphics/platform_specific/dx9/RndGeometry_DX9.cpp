@@ -94,7 +94,7 @@
 
 
 
-void TRndGeometry::ApplyBlendShapes() // FUNCTION: SHH 0x11164420 // MATCH-PENDING: R4, the vertex addresses are a runtime stride (vtxID * stride) into the scratch vertex buffer, not fixed struct offsets
+void TRndGeometry::ApplyBlendShapes() // FUNCTION: SHH 0x11164420 // MATCH-PENDING: R4, the vertex addresses are a runtime stride (vtxID * stride) into the scratch vertex buffer, not fixed struct offsets // STUB: SHH360 0x82980868
 {
 	TTimerManager::PushTimer(__FILE__, __LINE__, "BlendShapes");
 

@@ -5,10 +5,10 @@
 #include "StdColor.h"
 
 struct TFogFX : public TXMLSpecialFX /* +0x0 */ {
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10366d30
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10366d30 // FUNCTION: SHH360 0x827453a8
 	static const char* XML_GetName() { return "Fog"; }
 
-	TFogFX() // FUNCTION: SHH 0x10366c40
+	TFogFX() // FUNCTION: SHH 0x10366c40 // FUNCTION: SHH360 0x827452c0
 		: TXMLSpecialFX(XML_SFX_FOG),
 		  m_tint(1.0f, 1.0f, 1.0f),
 		  m_nearDistance(10.0f),
@@ -34,7 +34,7 @@ struct TFogFX : public TXMLSpecialFX /* +0x0 */ {
 
 #include "StdMem_Track.h"
 
-inline TXMLSpecialFX* TFogFX::CreateCopy() // FUNCTION: SHH 0x103671c0
+inline TXMLSpecialFX* TFogFX::CreateCopy() // FUNCTION: SHH 0x103671c0 // FUNCTION: SHH360 0x82749e50
 {
 	Mem_PushCategory("XML SFXManager Data", MEMORYGROUP_FX_UI);
 	TFogFX* pNewFx = new TFogFX;
@@ -45,7 +45,7 @@ inline TXMLSpecialFX* TFogFX::CreateCopy() // FUNCTION: SHH 0x103671c0
 
 #include "../../../Slayer/Engine/eGraphics/ViewportFX/RndVFXFog.h"
 
-inline void TFogFX::SetRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10366dd0
+inline void TFogFX::SetRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10366dd0 // FUNCTION: SHH360 0x827453c0
 {
 	TRndVFXFog* pfog = static_cast<TRndVFXFog*>(pFX);
 	pfog->SetTint(m_tint / 255.0f);
@@ -54,7 +54,7 @@ inline void TFogFX::SetRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10366dd0
 	pfog->SetActive(m_enable);
 }
 
-inline void TFogFX::Release(TRndVFX* pFX) // FUNCTION: SHH 0x10366f30
+inline void TFogFX::Release(TRndVFX* pFX) // FUNCTION: SHH 0x10366f30 // FUNCTION: SHH360 0x82745470
 {
 	TRndVFXFog* pThisFX = static_cast<TRndVFXFog*>(pFX);
 	pThisFX->Release();
@@ -69,19 +69,19 @@ inline void TFogFX::XML_SerializeCommon(T& f)
 	f.XML_Element("TintColor", m_tint);
 }
 
-inline void TFogFX::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10366d50
+inline void TFogFX::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10366d50 // FUNCTION: SHH360 0x8275a658
 {
 	TXMLSpecialFX::XML_Serialize(f);
 	XML_SerializeCommon(f);
 }
 
-inline void TFogFX::Dbg_Serialize(TDbgXmlPropertyReader& f) // FUNCTION: SHH 0x10366d80
+inline void TFogFX::Dbg_Serialize(TDbgXmlPropertyReader& f) // FUNCTION: SHH 0x10366d80 // FUNCTION: SHH360 0x82749e08
 {
 	TXMLSpecialFX::Dbg_Serialize(f);
 	XML_SerializeCommon(f);
 }
 
-inline void TFogFX::InitRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10366db0
+inline void TFogFX::InitRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10366db0 // FUNCTION: SHH360 0x827453b8
 {
 	// NOTE: The original binds the fog renderer without initializing it here.
 	TRndVFXFog* pThisFX = static_cast<TRndVFXFog*>(pFX);
@@ -90,7 +90,7 @@ inline void TFogFX::InitRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10366db0
 #include "ICameraControl.h"
 #include "../../../Slayer/Engine/eGraphics/Scene/RndCamera.hpp"
 
-inline void TFogFX::SetCameraAttributes(ICameraControlManager* pMCam) // FUNCTION: SHH 0x10366f60
+inline void TFogFX::SetCameraAttributes(ICameraControlManager* pMCam) // FUNCTION: SHH 0x10366f60 // STUB: SHH360 0x82745488
 {
 	if (pMCam)
 	{
@@ -103,7 +103,7 @@ inline void TFogFX::SetCameraAttributes(ICameraControlManager* pMCam) // FUNCTIO
 	}
 }
 
-inline bool TFogFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio) // FUNCTION: SHH 0x10367000
+inline bool TFogFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio) // FUNCTION: SHH 0x10367000 // FUNCTION: SHH360 0x82745508
 {
 	if (MixRatio > 1.0)
 	{
@@ -123,7 +123,7 @@ inline bool TFogFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pP
 	return true;
 }
 
-inline TXMLSpecialFX& TFogFX::operator=(const TXMLSpecialFX& otherEffect) // FUNCTION: SHH 0x10367290
+inline TXMLSpecialFX& TFogFX::operator=(const TXMLSpecialFX& otherEffect) // FUNCTION: SHH 0x10367290 // FUNCTION: SHH360 0x82745618
 {
 	AssertType(otherEffect.GetType());
 	TXMLSpecialFX::operator=(otherEffect);

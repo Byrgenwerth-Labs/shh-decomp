@@ -5,19 +5,19 @@
 #include "../../../Slayer/Engine/eGraphics/Components/rndWeatherFog.h"
 
 struct TWeatherFogFX : public TXMLSpecialFX /* +0x0 */ {
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x103674a0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x103674a0 // FUNCTION: SHH360 0x82745808
 	static const char* XML_GetName() { return "WeatherFog"; }
 
-	TWeatherFogFX() // FUNCTION: SHH 0x10368190
+	TWeatherFogFX() // FUNCTION: SHH 0x10368190 // FUNCTION: SHH360 0x82745790
 		: TXMLSpecialFX(XML_SFX_WEATHER_FOG)
 	{}
 
 	virtual void XML_Serialize(TXMLPropertyFormatter& f);
 	virtual void Dbg_Serialize(TDbgXmlPropertyReader& f);
 	virtual bool Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio);
-	virtual void SetRnDEffect(TRndVFX* pFX) {} // FUNCTION: SHH 0x10368080
-	virtual void InitRnDEffect(TRndVFX* pFX) {} // FUNCTION: SHH 0x10368090
-	virtual void Release(TRndVFX* pFX) { m_enable = false; } // FUNCTION: SHH 0x103680a0
+	virtual void SetRnDEffect(TRndVFX* pFX) {} // FUNCTION: SHH 0x10368080 // FUNCTION: SHH360 0x82745818
+	virtual void InitRnDEffect(TRndVFX* pFX) {} // FUNCTION: SHH 0x10368090 // FUNCTION: SHH360 0x82745820
+	virtual void Release(TRndVFX* pFX) { m_enable = false; } // FUNCTION: SHH 0x103680a0 // FUNCTION: SHH360 0x82745828
 	virtual TXMLSpecialFX* CreateCopy();
 	virtual TXMLSpecialFX& operator=(const TXMLSpecialFX& otherEffect);
 	template <class T> void Serialize(T& f);
@@ -26,7 +26,7 @@ struct TWeatherFogFX : public TXMLSpecialFX /* +0x0 */ {
 
 #include "StdMem_Track.h"
 
-inline TXMLSpecialFX* TWeatherFogFX::CreateCopy() // FUNCTION: SHH 0x103680c0
+inline TXMLSpecialFX* TWeatherFogFX::CreateCopy() // FUNCTION: SHH 0x103680c0 // FUNCTION: SHH360 0x8274a328
 {
 	Mem_PushCategory("XML SFXManager Data", MEMORYGROUP_FX_UI);
 	TWeatherFogFX* pNewFx = new TWeatherFogFX;
@@ -91,20 +91,20 @@ inline void TWeatherFogFX::Serialize(T& f)
 	f.XML_Attr("ColorR", m_Settings.m_Color.r);
 }
 
-inline void TWeatherFogFX::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x103674c0
+inline void TWeatherFogFX::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x103674c0 // FUNCTION: SHH360 0x82759ba0
 {
 	TXMLSpecialFX::XML_Serialize(f);
 	Serialize(f);
 }
 
-inline void TWeatherFogFX::Dbg_Serialize(TDbgXmlPropertyReader& f) // FUNCTION: SHH 0x103674f0
+inline void TWeatherFogFX::Dbg_Serialize(TDbgXmlPropertyReader& f) // FUNCTION: SHH 0x103674f0 // FUNCTION: SHH360 0x82749f28
 {
 	TXMLSpecialFX::Dbg_Serialize(f);
 	Serialize(f);
 }
 
 
-inline bool TWeatherFogFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio) // FUNCTION: SHH 0x10367520
+inline bool TWeatherFogFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio) // FUNCTION: SHH 0x10367520 // FUNCTION: SHH360 0x82749f70
 {
 	if (MixRatio > 1.0)
 	{
@@ -157,7 +157,7 @@ inline bool TWeatherFogFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecia
 
 
 
-inline TXMLSpecialFX& TWeatherFogFX::operator=(const TXMLSpecialFX& otherEffect) // FUNCTION: SHH 0x10368240
+inline TXMLSpecialFX& TWeatherFogFX::operator=(const TXMLSpecialFX& otherEffect) // FUNCTION: SHH 0x10368240 // FUNCTION: SHH360 0x82745838
 {
 	AssertType(otherEffect.GetType());
 	TXMLSpecialFX::operator=(otherEffect);

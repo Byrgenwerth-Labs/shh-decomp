@@ -45,22 +45,22 @@ private:
 struct TXML_SFX_WeatherTexture_DisplayObj : public DisplayObjectBase<TWeatherFXTextures>
 {
 	TXML_SFX_WeatherTexture_DisplayObj() {}
-	~TXML_SFX_WeatherTexture_DisplayObj() {} // FUNCTION: SHH 0x1081b400
+	~TXML_SFX_WeatherTexture_DisplayObj() {} // FUNCTION: SHH 0x1081b400 // FUNCTION: SHH360 0x827559b8
 	virtual void Init(const TXMLSpecialFX* pInitialState);
 	virtual void PushNewState(const TXMLSpecialFX* pNewState, int channel);
-	virtual bool IsCurrentTarget(const TXMLSpecialFX* pTestState) { return false; } // FUNCTION: SHH 0x1081b470
-	virtual bool Tick(float elapsedTime) { return true; } // FUNCTION: SHH 0x1081b490
+	virtual bool IsCurrentTarget(const TXMLSpecialFX* pTestState) { return false; } // FUNCTION: SHH 0x1081b470 // FUNCTION: SHH360 0x827559a0
+	virtual bool Tick(float elapsedTime) { return true; } // FUNCTION: SHH 0x1081b490 // FUNCTION: SHH360 0x827559a8
 private:
 	TWeatherFXTextures m_CurState;
-	virtual void UpdateEffect() {} // FUNCTION: SHH 0x1081b4b0
+	virtual void UpdateEffect() {} // FUNCTION: SHH 0x1081b4b0 // FUNCTION: SHH360 0x827559b0
 };
 
 struct TXML_SFX_WeatherFog_DisplayObj : public DisplayObjectBase<TWeatherFogFX>
 {
 	TXML_SFX_WeatherFog_DisplayObj() {}
-	~TXML_SFX_WeatherFog_DisplayObj() {} // FUNCTION: SHH 0x1081b560
+	~TXML_SFX_WeatherFog_DisplayObj() {} // FUNCTION: SHH 0x1081b560 // FUNCTION: SHH360 0x8274bbd8
 	virtual void Init(const TXMLSpecialFX* pInitialState);
-	virtual bool IsCurrentTarget(const TXMLSpecialFX* pTestTarget) { return false; } // FUNCTION: SHH 0x1081b590
+	virtual bool IsCurrentTarget(const TXMLSpecialFX* pTestTarget) { return false; } // FUNCTION: SHH 0x1081b590 // FUNCTION: SHH360 0x8274bbe8
 private:
 	virtual void UpdateEffect();
 	void CopyParametersToFogManager(const TWeatherFogFX& data);
@@ -69,10 +69,10 @@ private:
 struct TXML_SFX_WeatherParticleFog_DisplayObj : public DisplayObjectBase<TWeatherParticleFogFX>
 {
 	TXML_SFX_WeatherParticleFog_DisplayObj() : m_bAddedToCamera(false) {}
-	~TXML_SFX_WeatherParticleFog_DisplayObj() {} // FUNCTION: SHH 0x1081b6d0
+	~TXML_SFX_WeatherParticleFog_DisplayObj() {} // FUNCTION: SHH 0x1081b6d0 // FUNCTION: SHH360 0x82755a50
 	virtual void Init(const TXMLSpecialFX* pInitialState);
 	virtual void PushNewState(const TXMLSpecialFX* pNewState, int channel);
-	virtual bool IsCurrentTarget(const TXMLSpecialFX* pTestTarget) { return false; } // FUNCTION: SHH 0x1081b700
+	virtual bool IsCurrentTarget(const TXMLSpecialFX* pTestTarget) { return false; } // FUNCTION: SHH 0x1081b700 // FUNCTION: SHH360 0x82755a48
 private:
 	virtual void UpdateEffect();
 	void InitOnce();
@@ -83,10 +83,10 @@ private:
 struct TXML_SFX_WeatherRain_DisplayObj : public DisplayObjectBase<TWeatherRainFX>
 {
 	TXML_SFX_WeatherRain_DisplayObj() : m_bAddedToCamera(false) {}
-	~TXML_SFX_WeatherRain_DisplayObj() {} // FUNCTION: SHH 0x1081b7d0
+	~TXML_SFX_WeatherRain_DisplayObj() {} // FUNCTION: SHH 0x1081b7d0 // FUNCTION: SHH360 0x8274bf78
 	virtual void Init(const TXMLSpecialFX* pInitialState);
 	virtual void PushNewState(const TXMLSpecialFX* pNewState, int channel);
-	virtual bool IsCurrentTarget(const TXMLSpecialFX* pTestTarget) { return false; } // FUNCTION: SHH 0x1081b800
+	virtual bool IsCurrentTarget(const TXMLSpecialFX* pTestTarget) { return false; } // FUNCTION: SHH 0x1081b800 // FUNCTION: SHH360 0x8274bf88
 private:
 	void LoadResources();
 	virtual void UpdateEffect();
@@ -97,10 +97,10 @@ private:
 struct TXML_SFX_WeatherSnow_DisplayObj : public DisplayObjectBase<TWeatherSnowFX>
 {
 	TXML_SFX_WeatherSnow_DisplayObj() : m_bAddedToCamera(false) {}
-	~TXML_SFX_WeatherSnow_DisplayObj() {} // FUNCTION: SHH 0x1081b9c0
+	~TXML_SFX_WeatherSnow_DisplayObj() {} // FUNCTION: SHH 0x1081b9c0 // FUNCTION: SHH360 0x8274c0e0
 	virtual void Init(const TXMLSpecialFX* pInitialState);
 	virtual void PushNewState(const TXMLSpecialFX* pNewState, int channel);
-	virtual bool IsCurrentTarget(const TXMLSpecialFX* pTestTarget) { return false; } // FUNCTION: SHH 0x1081b9f0
+	virtual bool IsCurrentTarget(const TXMLSpecialFX* pTestTarget) { return false; } // FUNCTION: SHH 0x1081b9f0 // FUNCTION: SHH360 0x8274c0f0
 private:
 	virtual void UpdateEffect();
 	void InitOnce();
@@ -113,9 +113,9 @@ struct TXML_SFX_MotionBlur_DisplayObj : public DisplayObjectBase<TMotionBlurFX>
 	~TXML_SFX_MotionBlur_DisplayObj() {}
 	virtual void Init(const TXMLSpecialFX* pInitialState);
 	virtual bool Tick(float elapsed);
-	virtual bool IsCurrentTarget(const TXMLSpecialFX* pTestTarget) { return false; } // FUNCTION: SHH 0x1081bb20
+	virtual bool IsCurrentTarget(const TXMLSpecialFX* pTestTarget) { return false; } // FUNCTION: SHH 0x1081bb20 // FUNCTION: SHH360 0x8274c258
 private:
-	virtual void UpdateEffect() {} // FUNCTION: SHH 0x1081bb40
+	virtual void UpdateEffect() {} // FUNCTION: SHH 0x1081bb40 // FUNCTION: SHH360 0x8274c260
 };
 
 #include "XMLSpecialFXDisplayObject.hpp"

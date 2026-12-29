@@ -22,7 +22,7 @@
 #include "../../Slayer/StdGlobal/StdGlobalParams.h"
 
 
-INSTANCE_IMPLEMENT(IBossBreakable, IDynamicMesh) // FUNCTION: SHH 0x10e22ea0 // FUNCTION: SHH 0x10e22eb0 // FUNCTION: SHH 0x10e22ec0 // FUNCTION: SHH 0x10e22ed0 // FUNCTION: SHH 0x10e22ee0
+INSTANCE_IMPLEMENT(IBossBreakable, IDynamicMesh) // FUNCTION: SHH 0x10e22ea0 // FUNCTION: SHH 0x10e22eb0 // FUNCTION: SHH 0x10e22ec0 // FUNCTION: SHH 0x10e22ed0 // FUNCTION: SHH 0x10e22ee0 // FUNCTION: SHH360 0x82b22b30 // FUNCTION: SHH360 0x82b22b40 // FUNCTION: SHH360 0x82b22b50 // FUNCTION: SHH360 0x82b22b58 // STUB: SHH360 0x82b22b68
 
 
 
@@ -30,7 +30,7 @@ INSTANCE_IMPLEMENT(IBossBreakable, IDynamicMesh) // FUNCTION: SHH 0x10e22ea0 // 
 
 
 
-IBossBreakable::IBossBreakable() // FUNCTION: SHH 0x10e22f20
+IBossBreakable::IBossBreakable() // FUNCTION: SHH 0x10e22f20 // FUNCTION: SHH360 0x82b25f70
 	: m_offsetToCenter(0.0f, 0.0f, 0.0f), m_pDestroyedMesh(0), m_triggerWhenHit(0), m_useDestroyedMesh(true), m_dead(false), m_destroyedCollisionInit(false), m_damageThreshold(0.0f), m_childBreakableIndex(-1), m_pBoss(0)
 {
 	mesh.m_file.SetPath("");
@@ -39,13 +39,13 @@ IBossBreakable::IBossBreakable() // FUNCTION: SHH 0x10e22f20
 }
 
 
-IBossBreakable::~IBossBreakable() // FUNCTION: SHH 0x10e230a0
+IBossBreakable::~IBossBreakable() // FUNCTION: SHH 0x10e230a0 // STUB: SHH360 0x82b25248
 {
 
 }
 
 
-void IBossBreakable::Object_Remove() // FUNCTION: SHH 0x10e231b0
+void IBossBreakable::Object_Remove() // FUNCTION: SHH 0x10e231b0 // FUNCTION: SHH360 0x82b23298
 {
 	for (int i = 0; i < m_dChildMeshes.Length(); i++)
 	{
@@ -62,7 +62,7 @@ void IBossBreakable::Object_Remove() // FUNCTION: SHH 0x10e231b0
 }
 
 
-void IBossBreakable::PreCache() // FUNCTION: SHH 0x10e23280
+void IBossBreakable::PreCache() // FUNCTION: SHH 0x10e23280 // STUB: SHH360 0x82b233a0
 {
 	IDynamicMesh::PreCache();
 
@@ -109,7 +109,7 @@ void IBossBreakable::PreCache() // FUNCTION: SHH 0x10e23280
 
 
 
-bool IBossBreakable::Init() // FUNCTION: SHH 0x10e236f0
+bool IBossBreakable::Init() // FUNCTION: SHH 0x10e236f0 // FUNCTION: SHH360 0x82b253e0
 {
 	memory::TScopeMemTracker memTracker("IBossBreakable", MEMORYGROUP_LEVEL_DESIGN);
 
@@ -170,7 +170,7 @@ bool IBossBreakable::Init() // FUNCTION: SHH 0x10e236f0
 
 
 
-void IBossBreakable::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e23e90
+void IBossBreakable::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e23e90 // STUB: SHH360 0x82b23088
 {
 	TScopeTimer scopeTimer(__FILE__, __LINE__, "IBossBreakableTick");
 
@@ -190,7 +190,7 @@ void IBossBreakable::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10e23e9
 
 
 
-void IBossBreakable::Prop_Serialize() // FUNCTION: SHH 0x10e24000
+void IBossBreakable::Prop_Serialize() // FUNCTION: SHH 0x10e24000 // FUNCTION: SHH360 0x82b26630
 {
 	IDynamicMesh::Prop_Serialize();
 
@@ -207,7 +207,7 @@ void IBossBreakable::Prop_Serialize() // FUNCTION: SHH 0x10e24000
 
 
 
-void IBossBreakable::Trigger() // FUNCTION: SHH 0x10e24170
+void IBossBreakable::Trigger() // FUNCTION: SHH 0x10e24170 // STUB: SHH360 0x82b23878
 {
 	TGDamage damage = m_breakController.CreateBreakDamage(this, 0);
 	TEventParams_Die params;
@@ -229,7 +229,7 @@ void IBossBreakable::Trigger() // FUNCTION: SHH 0x10e24170
 
 
 
-void IBossBreakable::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x10e242a0
+void IBossBreakable::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x10e242a0 // FUNCTION: SHH360 0x82b23968
 {
 	if (m_dead)
 	{
@@ -270,7 +270,7 @@ void IBossBreakable::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x10e2
 	IStandard->base.pIF->pRes->EndStreamGroup();
 }
 
-void IBossBreakable::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0x10e243f0
+void IBossBreakable::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0x10e243f0 // STUB: SHH360 0x82b23aa0
 {
 	bool ignoreDamage = false;
 
@@ -378,7 +378,7 @@ void IBossBreakable::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTI
 
 
 
-void IBossBreakable::GetAsTarget(TGTargetProspect& prospect, const IObject* triggerer, const TGTargeterTransform& transform) const // FUNCTION: SHH 0x10e24d60
+void IBossBreakable::GetAsTarget(TGTargetProspect& prospect, const IObject* triggerer, const TGTargeterTransform& transform) const // FUNCTION: SHH 0x10e24d60 // FUNCTION: SHH360 0x82b22b98
 {
 	IMesh::GetAsTarget(prospect, triggerer, transform);
 	prospect.type = 8;
@@ -388,7 +388,7 @@ void IBossBreakable::GetAsTarget(TGTargetProspect& prospect, const IObject* trig
 
 
 
-void IBossBreakable::RegisterStreamingMesh() // FUNCTION: SHH 0x10e24d90
+void IBossBreakable::RegisterStreamingMesh() // FUNCTION: SHH 0x10e24d90 // FUNCTION: SHH360 0x82b24578
 {
 
 
@@ -416,7 +416,7 @@ void IBossBreakable::RegisterStreamingMesh() // FUNCTION: SHH 0x10e24d90
 	if (groupIndex != -1)
 		IStandard->base.pIF->pStreamMgr->RegisterStreamingCallback(StreamGroupLoadCallback, this);
 }
-void IBossBreakable::StreamGroupLoadCallback(int groupIndex, void* pData) // FUNCTION: SHH 0x10e24f30
+void IBossBreakable::StreamGroupLoadCallback(int groupIndex, void* pData) // FUNCTION: SHH 0x10e24f30 // FUNCTION: SHH360 0x82b23ff8
 {
 
 
@@ -453,7 +453,7 @@ void IBossBreakable::StreamGroupLoadCallback(int groupIndex, void* pData) // FUN
 }
 
 
-void IBossBreakable::StreamingCallbackLoad(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x10e250f0
+void IBossBreakable::StreamingCallbackLoad(TResource_Base* pMasterResource, void* pThisInstance, void* pData) // FUNCTION: SHH 0x10e250f0 // FUNCTION: SHH360 0x82b242a8
 {
 
 
@@ -487,11 +487,11 @@ void IBossBreakable::StreamingCallbackLoad(TResource_Base* pMasterResource, void
 
 
 
-// FUNCTION: SHH 0x10e25c00 ??0?$TArray@UTGMMeshSpec@@@@QAE@XZ
-// FUNCTION: SHH 0x10e25c80 ??1?$TArray@UTGMMeshSpec@@@@UAE@XZ
-// FUNCTION: SHH 0x10e25d80 ?OnHeapSwitch@?$TArray@UTGMMeshSpec@@@@UAEXXZ
-// FUNCTION: SHH 0x10e25dc0 ?OnHeapReset@?$TArray@UTGMMeshSpec@@@@UAEXXZ
-// FUNCTION: SHH 0x10e26120 ??_G?$TArray@UTGMMeshSpec@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e25c00 ??0?$TArray@UTGMMeshSpec@@@@QAE@XZ // FUNCTION: SHH360 0x82b22d50
+// FUNCTION: SHH 0x10e25c80 ??1?$TArray@UTGMMeshSpec@@@@UAE@XZ // FUNCTION: SHH360 0x82b246c0
+// FUNCTION: SHH 0x10e25d80 ?OnHeapSwitch@?$TArray@UTGMMeshSpec@@@@UAEXXZ // FUNCTION: SHH360 0x82b22da8
+// FUNCTION: SHH 0x10e25dc0 ?OnHeapReset@?$TArray@UTGMMeshSpec@@@@UAEXXZ // FUNCTION: SHH360 0x82b24760
+// FUNCTION: SHH 0x10e26120 ??_G?$TArray@UTGMMeshSpec@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b24930
 
 template TArray<TGMMeshSpec>::TArray();
 template TArray<TGMMeshSpec>::~TArray();
@@ -502,87 +502,87 @@ namespace ChunkSystem { struct TBreakController; }
 struct TArchive;
 struct TProperty;
 struct TRTTI;
-// FUNCTION: SHH 0x10e25e90 ??0?$TArray@UTBreakController@ChunkSystem@@@@QAE@XZ
+// FUNCTION: SHH 0x10e25e90 ??0?$TArray@UTBreakController@ChunkSystem@@@@QAE@XZ // FUNCTION: SHH360 0x82b22dc8
 template TArray<ChunkSystem::TBreakController>::TArray();
-// FUNCTION: SHH 0x10e25f10 ??1?$TArray@UTBreakController@ChunkSystem@@@@UAE@XZ
+// FUNCTION: SHH 0x10e25f10 ??1?$TArray@UTBreakController@ChunkSystem@@@@UAE@XZ // FUNCTION: SHH360 0x82b247f0
 template TArray<ChunkSystem::TBreakController>::~TArray();
-// FUNCTION: SHH 0x10e26010 ?OnHeapSwitch@?$TArray@UTBreakController@ChunkSystem@@@@UAEXXZ
+// FUNCTION: SHH 0x10e26010 ?OnHeapSwitch@?$TArray@UTBreakController@ChunkSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82b22e20
 template void TArray<ChunkSystem::TBreakController>::OnHeapSwitch();
-// FUNCTION: SHH 0x10e26050 ?OnHeapReset@?$TArray@UTBreakController@ChunkSystem@@@@UAEXXZ
+// FUNCTION: SHH 0x10e26050 ?OnHeapReset@?$TArray@UTBreakController@ChunkSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82b24898
 template void TArray<ChunkSystem::TBreakController>::OnHeapReset();
-// FUNCTION: SHH 0x10e261a0 ?At@?$TArray@UTBreakController@ChunkSystem@@@@QAEAAUTBreakController@ChunkSystem@@H@Z
+// FUNCTION: SHH 0x10e261a0 ?At@?$TArray@UTBreakController@ChunkSystem@@@@QAEAAUTBreakController@ChunkSystem@@H@Z // FUNCTION: SHH360 0x82b22e70
 template ChunkSystem::TBreakController& TArray<ChunkSystem::TBreakController>::At(int);
-// FUNCTION: SHH 0x10e26290 ??$Destroy@PAUTBreakController@ChunkSystem@@@opt@@YAXPAUTBreakController@ChunkSystem@@0@Z
+// FUNCTION: SHH 0x10e26290 ??$Destroy@PAUTBreakController@ChunkSystem@@@opt@@YAXPAUTBreakController@ChunkSystem@@0@Z // FUNCTION: SHH360 0x82b243b8
 template void opt::Destroy<ChunkSystem::TBreakController*>(ChunkSystem::TBreakController*, ChunkSystem::TBreakController*);
-// FUNCTION: SHH 0x10e26610 ??1?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UAE@XZ
+// FUNCTION: SHH 0x10e26610 ??1?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UAE@XZ // FUNCTION: SHH360 0x82b25898
 template TProperty_GroupList<ChunkSystem::TBreakController>::~TProperty_GroupList();
-// FUNCTION: SHH 0x10e26630 ?GetTypeInfo@?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10e26630 ?GetTypeInfo@?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b25b78
 template TTypeInfoPrim TProperty_GroupList<ChunkSystem::TBreakController>::GetTypeInfo()const ;
-// FUNCTION: SHH 0x10e26660 ?IsTypeOf@?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x10e26660 ?IsTypeOf@?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82b25bb0
 template bool TProperty_GroupList<ChunkSystem::TBreakController>::IsTypeOf(TTypeInfoPrim)const ;
-// FUNCTION: SHH 0x10e266e0 ?GetParentTypeInfo@?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x10e266e0 ?GetParentTypeInfo@?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b25b40
 template TTypeInfoPrim TProperty_GroupList<ChunkSystem::TBreakController>::GetParentTypeInfo()const ;
-// FUNCTION: SHH 0x10e26710 ?GetTypeName@?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UAEPBDXZ
+// FUNCTION: SHH 0x10e26710 ?GetTypeName@?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UAEPBDXZ // FUNCTION: SHH360 0x82b25930
 template char const* TProperty_GroupList<ChunkSystem::TBreakController>::GetTypeName();
-// FUNCTION: SHH 0x10e26730 ?NewProperty@?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x10e26730 ?NewProperty@?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82b25c40
 template TProperty* TProperty_GroupList<ChunkSystem::TBreakController>::NewProperty()const ;
-// FUNCTION: SHH 0x10e26810 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UBEPAXQAXF@Z
+// FUNCTION: SHH 0x10e26810 ?GetPropertyDataPtrForItem@?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UBEPAXQAXF@Z // FUNCTION: SHH360 0x82b25940
 template void* TProperty_GroupList<ChunkSystem::TBreakController>::GetPropertyDataPtrForItem(void* const, short)const ;
-// FUNCTION: SHH 0x10e26840 ?GetValue@?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UBEPAUTBreakController@ChunkSystem@@QAXF@Z
+// FUNCTION: SHH 0x10e26840 ?GetValue@?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UBEPAUTBreakController@ChunkSystem@@QAXF@Z // FUNCTION: SHH360 0x82b25950
 template ChunkSystem::TBreakController* TProperty_GroupList<ChunkSystem::TBreakController>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x10e268e0 ?SetValue@?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UAEXPAXABQAUTBreakController@ChunkSystem@@F@Z
+// FUNCTION: SHH 0x10e268e0 ?SetValue@?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UAEXPAXABQAUTBreakController@ChunkSystem@@F@Z // FUNCTION: SHH360 0x82b259e8
 template void TProperty_GroupList<ChunkSystem::TBreakController>::SetValue(void*, ChunkSystem::TBreakController* const&, short);
-// FUNCTION: SHH 0x10e269e0 ?SerializeList@?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@MAEXAAUTArchive@@PAX1@Z
+// FUNCTION: SHH 0x10e269e0 ?SerializeList@?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@MAEXAAUTArchive@@PAX1@Z // FUNCTION: SHH360 0x82b26438
 template void TProperty_GroupList<ChunkSystem::TBreakController>::SerializeList(TArchive&, void*, void*);
-// FUNCTION: SHH 0x10e26b10 ?SerializeItem@?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@MAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10e26b10 ?SerializeItem@?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@MAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82b25a88
 template void TProperty_GroupList<ChunkSystem::TBreakController>::SerializeItem(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10e26b70 ?ConstrainItem@?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@MAEXPAXF@Z
+// FUNCTION: SHH 0x10e26b70 ?ConstrainItem@?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@MAEXPAXF@Z // FUNCTION: SHH360 0x82b25af8
 template void TProperty_GroupList<ChunkSystem::TBreakController>::ConstrainItem(void*, short);
-// FUNCTION: SHH 0x10e26bb0 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@UBEPAUTProperty@@XZ
+// FUNCTION: SHH 0x10e26bb0 ?NewProperty@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@UBEPAUTProperty@@XZ // FUNCTION: SHH360 0x82b26530
 template TProperty* TPropertyTemplateBase<TProperty_GroupList<ChunkSystem::TBreakController>, ChunkSystem::TBreakController, TProperty_GroupInterface, ChunkSystem::TBreakController*>::NewProperty()const ;
-// FUNCTION: SHH 0x10e26c60 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@UAEHQAX0@Z
+// FUNCTION: SHH 0x10e26c60 ?AddItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@UAEHQAX0@Z // FUNCTION: SHH360 0x82b265a8
 template int TPropertyTemplateBase<TProperty_GroupList<ChunkSystem::TBreakController>, ChunkSystem::TBreakController, TProperty_GroupInterface, ChunkSystem::TBreakController*>::AddItem(void* const, void* const);
-// FUNCTION: SHH 0x10e26d20 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@UAEXQAXF@Z
+// FUNCTION: SHH 0x10e26d20 ?RemoveItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@UAEXQAXF@Z // FUNCTION: SHH360 0x82b250b8
 template void TPropertyTemplateBase<TProperty_GroupList<ChunkSystem::TBreakController>, ChunkSystem::TBreakController, TProperty_GroupInterface, ChunkSystem::TBreakController*>::RemoveItem(void* const, short);
-// FUNCTION: SHH 0x10e26d60 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@UBEHQAX@Z
+// FUNCTION: SHH 0x10e26d60 ?GetListLength@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@UBEHQAX@Z // FUNCTION: SHH360 0x82b24cf8
 template int TPropertyTemplateBase<TProperty_GroupList<ChunkSystem::TBreakController>, ChunkSystem::TBreakController, TProperty_GroupInterface, ChunkSystem::TBreakController*>::GetListLength(void* const)const ;
-// FUNCTION: SHH 0x10e26da0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@UAEXPAX0F@Z
+// FUNCTION: SHH 0x10e26da0 ?SetToDefault@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@UAEXPAX0F@Z // FUNCTION: SHH360 0x82b24d28
 template void TPropertyTemplateBase<TProperty_GroupList<ChunkSystem::TBreakController>, ChunkSystem::TBreakController, TProperty_GroupInterface, ChunkSystem::TBreakController*>::SetToDefault(void*, void*, short);
-// FUNCTION: SHH 0x10e26e00 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@UAEXAAUTArchive@@PAX1F@Z
+// FUNCTION: SHH 0x10e26e00 ?Serialize@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@UAEXAAUTArchive@@PAX1F@Z // FUNCTION: SHH360 0x82b24d88
 template void TPropertyTemplateBase<TProperty_GroupList<ChunkSystem::TBreakController>, ChunkSystem::TBreakController, TProperty_GroupInterface, ChunkSystem::TBreakController*>::Serialize(TArchive&, void*, void*, short);
-// FUNCTION: SHH 0x10e26e80 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@UAEXPAXF@Z
+// FUNCTION: SHH 0x10e26e80 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@UAEXPAXF@Z // FUNCTION: SHH360 0x82b24dc0
 template void TPropertyTemplateBase<TProperty_GroupList<ChunkSystem::TBreakController>, ChunkSystem::TBreakController, TProperty_GroupInterface, ChunkSystem::TBreakController*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10e26f30 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@MBEAAU?$TArray@UTBreakController@ChunkSystem@@@@QAX@Z
+// FUNCTION: SHH 0x10e26f30 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@MBEAAU?$TArray@UTBreakController@ChunkSystem@@@@QAX@Z // STUB: SHH360 0x82b24e60
 template TArray<ChunkSystem::TBreakController>& TPropertyTemplateBase<TProperty_GroupList<ChunkSystem::TBreakController>, ChunkSystem::TBreakController, TProperty_GroupInterface, ChunkSystem::TBreakController*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x10e26f90 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@MBEAAUTBreakController@ChunkSystem@@QAXF@Z
+// FUNCTION: SHH 0x10e26f90 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@MBEAAUTBreakController@ChunkSystem@@QAXF@Z // STUB: SHH360 0x82b24ee0
 template ChunkSystem::TBreakController& TPropertyTemplateBase<TProperty_GroupList<ChunkSystem::TBreakController>, ChunkSystem::TBreakController, TProperty_GroupInterface, ChunkSystem::TBreakController*>::GetData(void* const, short)const ;
-// FUNCTION: SHH 0x10e27050 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@MAE_NPAXPAUTProperty@@00F@Z
+// FUNCTION: SHH 0x10e27050 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x82b25008
 template bool TPropertyTemplateBase<TProperty_GroupList<ChunkSystem::TBreakController>, ChunkSystem::TBreakController, TProperty_GroupInterface, ChunkSystem::TBreakController*>::IsEqualItem(void*, TProperty*, void*, void*, short);
-// FUNCTION: SHH 0x10e27150 ?SetLength@?$TArray@UTBreakController@ChunkSystem@@@@QAEXHABUTBreakController@ChunkSystem@@@Z
+// FUNCTION: SHH 0x10e27150 ?SetLength@?$TArray@UTBreakController@ChunkSystem@@@@QAEXHABUTBreakController@ChunkSystem@@@Z // FUNCTION: SHH360 0x82b25d70
 template void TArray<ChunkSystem::TBreakController>::SetLength(int, ChunkSystem::TBreakController const&);
-// FUNCTION: SHH 0x10e27280 ?Add@?$TArray@UTBreakController@ChunkSystem@@@@QAEHABUTBreakController@ChunkSystem@@@Z
+// FUNCTION: SHH 0x10e27280 ?Add@?$TArray@UTBreakController@ChunkSystem@@@@QAEHABUTBreakController@ChunkSystem@@@Z // FUNCTION: SHH360 0x82b25e48
 template int TArray<ChunkSystem::TBreakController>::Add(ChunkSystem::TBreakController const&);
-// FUNCTION: SHH 0x10e27460 ?Remove@?$TArray@UTBreakController@ChunkSystem@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10e27460 ?Remove@?$TArray@UTBreakController@ChunkSystem@@@@QAE_NH@Z // FUNCTION: SHH360 0x82b249d0
 template bool TArray<ChunkSystem::TBreakController>::Remove(int);
-// FUNCTION: SHH 0x10e274d0 ??$rtti_cast@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@@@YAPAU?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10e274d0 ??$rtti_cast@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@@@YAPAU?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82b24f98
 template TProperty_GroupList<ChunkSystem::TBreakController>* rtti_cast<TProperty_GroupList<ChunkSystem::TBreakController> >(TRTTI*);
-// FUNCTION: SHH 0x10e27540 ?Erase@?$TArray@UTBreakController@ChunkSystem@@@@QAEXPAUTBreakController@ChunkSystem@@0@Z
+// FUNCTION: SHH 0x10e27540 ?Erase@?$TArray@UTBreakController@ChunkSystem@@@@QAEXPAUTBreakController@ChunkSystem@@0@Z // FUNCTION: SHH360 0x82b243e8
 template void TArray<ChunkSystem::TBreakController>::Erase(ChunkSystem::TBreakController*, ChunkSystem::TBreakController*);
-// FUNCTION: SHH 0x10e27640 ?Expand@?$TArray@UTBreakController@ChunkSystem@@@@AAEXH@Z
+// FUNCTION: SHH 0x10e27640 ?Expand@?$TArray@UTBreakController@ChunkSystem@@@@AAEXH@Z // STUB: SHH360 0x82b251a0
 template void TArray<ChunkSystem::TBreakController>::Expand(int);
-// FUNCTION: SHH 0x10e276e0 ?MoveToNewBuffer@?$TArray@UTBreakController@ChunkSystem@@@@AAEXXZ
+// FUNCTION: SHH 0x10e276e0 ?MoveToNewBuffer@?$TArray@UTBreakController@ChunkSystem@@@@AAEXXZ // FUNCTION: SHH360 0x82b24a38
 template void TArray<ChunkSystem::TBreakController>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10e277d0 ?SetAllocLength@?$TArray@UTBreakController@ChunkSystem@@@@QAEXH@Z
+// FUNCTION: SHH 0x10e277d0 ?SetAllocLength@?$TArray@UTBreakController@ChunkSystem@@@@QAEXH@Z // FUNCTION: SHH360 0x82b24af8
 template void TArray<ChunkSystem::TBreakController>::SetAllocLength(int);
-// FUNCTION: SHH 0x10e279b0 ?Allocate@?$TArray@UTBreakController@ChunkSystem@@@@CAPAUTBreakController@ChunkSystem@@H@Z
+// FUNCTION: SHH 0x10e279b0 ?Allocate@?$TArray@UTBreakController@ChunkSystem@@@@CAPAUTBreakController@ChunkSystem@@H@Z // FUNCTION: SHH360 0x82b22fe8
 template ChunkSystem::TBreakController* TArray<ChunkSystem::TBreakController>::Allocate(int);
-// FUNCTION: SHH 0x10e26160 ??_E?$TArray@UTBreakController@ChunkSystem@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e270d0 ??_G?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e25bc0 ??_GIBossBreakable@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e27ac0 ?CreateInstance@?$TScriptDefTemplate@UIBossBreakable@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10e27c40 ?GetTypeInfo@?$TScriptDefTemplate@UIBossBreakable@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e27c70 ?CreateDefaultInstance@?$TScriptDefTemplate@UIBossBreakable@@@@MAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10e27e10 ??_G?$TScriptDefTemplate@UIBossBreakable@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e262f0 ??$Prop_AddGrpList__@UTBreakController@ChunkSystem@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTBreakController@ChunkSystem@@@@FG0H@Z
-// FUNCTION: SHH 0x10e27110 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e27a00 ??$Move@PAUTBreakController@ChunkSystem@@PAU12@@opt@@YAXPAUTBreakController@ChunkSystem@@00@Z
+// FUNCTION: SHH 0x10e26160 ??_E?$TArray@UTBreakController@ChunkSystem@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b24980
+// FUNCTION: SHH 0x10e270d0 ??_G?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b25cb0
+// FUNCTION: SHH 0x10e25bc0 ??_GIBossBreakable@@UAEPAXI@Z // FUNCTION: SHH360 0x82b260f0
+// FUNCTION: SHH 0x10e27ac0 ?CreateInstance@?$TScriptDefTemplate@UIBossBreakable@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b22c28
+// FUNCTION: SHH 0x10e27c40 ?GetTypeInfo@?$TScriptDefTemplate@UIBossBreakable@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b23150
+// FUNCTION: SHH 0x10e27c70 ?CreateDefaultInstance@?$TScriptDefTemplate@UIBossBreakable@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b26140
+// FUNCTION: SHH 0x10e27e10 ??_G?$TScriptDefTemplate@UIBossBreakable@@@@UAEPAXI@Z // STUB: SHH360 0x82b22d00
+// FUNCTION: SHH 0x10e262f0 ??$Prop_AddGrpList__@UTBreakController@ChunkSystem@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTBreakController@ChunkSystem@@@@FG0H@Z // STUB: SHH360 0x82b26238
+// FUNCTION: SHH 0x10e27110 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b25120
+// FUNCTION: SHH 0x10e27a00 ??$Move@PAUTBreakController@ChunkSystem@@PAU12@@opt@@YAXPAUTBreakController@ChunkSystem@@00@Z // FUNCTION: SHH360 0x82b24548

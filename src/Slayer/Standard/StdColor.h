@@ -85,7 +85,7 @@ struct TRGB {
 	TRGB operator-(const TRGB& rgbColor) const; // stdcolor.h:177
 	TRGB operator*(float fMul) const; // stdcolor.h:183
 	TRGB operator*(const TRGB&) const;
-	TRGB operator/(float fDiv) const { return TRGB(r / fDiv, g / fDiv, b / fDiv); } // FUNCTION: SHH 0x10366e80
+	TRGB operator/(float fDiv) const { return TRGB(r / fDiv, g / fDiv, b / fDiv); } // FUNCTION: SHH 0x10366e80 // FUNCTION: SHH360 0x82745368
 	TRGB operator/(const TRGB&) const;
 	void SerializeShort(TArchive& aArchive); // stdcolor.cpp:21
 	void SerializeLong(TArchive& aArchive); // stdcolor.cpp:28
@@ -143,7 +143,7 @@ inline TRGB::TRGB(const TColor& tcColor)
 	Set(tcColor);
 }
 
-inline TRGB::TRGB(const TRGBA& source) // FUNCTION: SHH 0x10eba7e0
+inline TRGB::TRGB(const TRGBA& source) // FUNCTION: SHH 0x10eba7e0 // FUNCTION: SHH360 0x823d2160
 {
 	r = source.r;
 	g = source.g;
@@ -163,14 +163,14 @@ extern const TRGBA g_colorCyan;
 extern const TRGBA g_colorMagenta;
 
 
-inline void TRGB::Set(float _r, float _g, float _b) // FUNCTION: SHH 0x10c944e0
+inline void TRGB::Set(float _r, float _g, float _b) // FUNCTION: SHH 0x10c944e0 // FUNCTION: SHH360 0x82288650
 {
 	r = _r;
 	g = _g;
 	b = _b;
 }
 
-inline void TRGB::Set(unsigned short nColor) // FUNCTION: SHH 0x10c94510
+inline void TRGB::Set(unsigned short nColor) // FUNCTION: SHH 0x10c94510 // STUB: SHH360 0x827c9118
 {
 	r = (nColor >> 11) / 31.0f;
 	// NOTE: The original masks green with 0x2f.
@@ -178,14 +178,14 @@ inline void TRGB::Set(unsigned short nColor) // FUNCTION: SHH 0x10c94510
 	b = (nColor & 0x1f) / 31.0f;
 }
 
-inline void TRGB::Set(unsigned int nColor) // FUNCTION: SHH 0x10c94580
+inline void TRGB::Set(unsigned int nColor) // FUNCTION: SHH 0x10c94580 // STUB: SHH360 0x827c9198
 {
 	r = (nColor >> 16) / 255.0f;
 	g = ((nColor >> 8) & 0xff) / 255.0f;
 	b = (nColor & 0xff) / 255.0f;
 }
 
-inline void TRGB::Set(const TColor& tcColor) // FUNCTION: SHH 0x102887f0
+inline void TRGB::Set(const TColor& tcColor) // FUNCTION: SHH 0x102887f0 // STUB: SHH360 0x8236d0d8
 {
 	const float scale = 1.0f / 255.0f;
 	r = tcColor.r * scale;
@@ -203,12 +203,12 @@ inline TRGB TRGB::operator-(const TRGB& rgbColor) const
 	return TRGB(r - rgbColor.r, g - rgbColor.g, b - rgbColor.b);
 }
 
-inline TRGB TRGB::operator*(float fMul) const // FUNCTION: SHH 0x10297710
+inline TRGB TRGB::operator*(float fMul) const // FUNCTION: SHH 0x10297710 // FUNCTION: SHH360 0x8237b108
 {
 	return TRGB(r * fMul, g * fMul, b * fMul);
 }
 
-inline unsigned short TRGB::ConvertToShort() const // FUNCTION: SHH 0x10c945f0
+inline unsigned short TRGB::ConvertToShort() const // FUNCTION: SHH 0x10c945f0 // STUB: SHH360 0x827c9200
 {
 	unsigned short nRed = static_cast<unsigned short>(r * 31.0f);
 	unsigned short nGreen = static_cast<unsigned short>(g * 63.0f);
@@ -216,7 +216,7 @@ inline unsigned short TRGB::ConvertToShort() const // FUNCTION: SHH 0x10c945f0
 	return ((nRed * 64 + nGreen) * 32) + nBlue;
 }
 
-inline unsigned int TRGB::ConvertToLong() const // FUNCTION: SHH 0x10c94650
+inline unsigned int TRGB::ConvertToLong() const // FUNCTION: SHH 0x10c94650 // STUB: SHH360 0x827c9268
 {
 	return ((((0xff00 + static_cast<unsigned int>(r * 255.0f)) << 8)
 		+ static_cast<unsigned int>(g * 255.0f)) << 8)
@@ -265,7 +265,7 @@ inline TColor::TColor(const TRGB& pSrc)
 	Set(pSrc);
 }
 
-inline void TColor::Set(const TRGB& pSrc) // FUNCTION: SHH 0x100beb70
+inline void TColor::Set(const TRGB& pSrc) // FUNCTION: SHH 0x100beb70 // STUB: SHH360 0x822d9a48
 {
 	unsigned int conv;
 
@@ -281,7 +281,7 @@ inline void TColor::Set(const TRGB& pSrc) // FUNCTION: SHH 0x100beb70
 	a = 255;
 }
 
-inline void TColor::Set(const TRGBA& pSrc) // FUNCTION: SHH 0x100bec90
+inline void TColor::Set(const TRGBA& pSrc) // FUNCTION: SHH 0x100bec90 // STUB: SHH360 0x82297ab0
 {
 	unsigned int conv;
 
@@ -299,13 +299,13 @@ inline void TColor::Set(const TRGBA& pSrc) // FUNCTION: SHH 0x100bec90
 	else b = (unsigned char)conv;
 }
 
-inline TRGBA::TRGBA(const TColor& pSrc) // FUNCTION: SHH 0x100bee00
+inline TRGBA::TRGBA(const TColor& pSrc) // FUNCTION: SHH 0x100bee00 // STUB: SHH360 0x8239b1b0
 	: a(pSrc.a * (1.0f / 255.0f)), r(pSrc.r * (1.0f / 255.0f)),
 	  g(pSrc.g * (1.0f / 255.0f)), b(pSrc.b * (1.0f / 255.0f))
 {
 }
 
-inline void TRGBA::Set(const TColor& pSrc) // FUNCTION: SHH 0x100beec0
+inline void TRGBA::Set(const TColor& pSrc) // FUNCTION: SHH 0x100beec0 // STUB: SHH360 0x82c180a0
 {
 	a = pSrc.a * (1.0f / 255.0f);
 	r = pSrc.r * (1.0f / 255.0f);
@@ -313,7 +313,7 @@ inline void TRGBA::Set(const TColor& pSrc) // FUNCTION: SHH 0x100beec0
 	b = pSrc.b * (1.0f / 255.0f);
 }
 
-inline TArchive& operator<<(TArchive& aArchive, TColor& aColor) // FUNCTION: SHH 0x100bef80
+inline TArchive& operator<<(TArchive& aArchive, TColor& aColor) // FUNCTION: SHH 0x100bef80 // FUNCTION: SHH360 0x82c17ff0
 {
 	unsigned int tmp = aColor.GetUlong();
 
@@ -334,7 +334,7 @@ inline TRGBA::TRGBA(const TRGBA& pSrc)
 }
 
 
-inline void TRGB::Clamp() // FUNCTION: SHH 0x100f4c10
+inline void TRGB::Clamp() // FUNCTION: SHH 0x100f4c10 // FUNCTION: SHH360 0x82c33380
 {
 	if (r > 1.0)
 		r = 1.0f;
@@ -352,7 +352,7 @@ inline void TRGB::Clamp() // FUNCTION: SHH 0x100f4c10
 		b = 0.0f;
 }
 
-inline TRGB& TRGB::operator*=(float fMul) // FUNCTION: SHH 0x10e5bd30
+inline TRGB& TRGB::operator*=(float fMul) // FUNCTION: SHH 0x10e5bd30 // FUNCTION: SHH360 0x82b46418
 {
 	r *= fMul;
 	g *= fMul;
@@ -416,7 +416,7 @@ namespace opt
 	template <> struct IsPOD<TColor> : public detail::IsPODTrue {};
 	template <> struct IsPOD<TRGB> : public detail::IsPODTrue {};
 }
-inline TRGBA& TRGBA::operator+=(const TRGBA& rgbColor) // FUNCTION: SHH 0x1026c9a0
+inline TRGBA& TRGBA::operator+=(const TRGBA& rgbColor) // FUNCTION: SHH 0x1026c9a0 // FUNCTION: SHH360 0x82351ae0
 {
 	a += rgbColor.a;
 	r += rgbColor.r;
@@ -425,22 +425,22 @@ inline TRGBA& TRGBA::operator+=(const TRGBA& rgbColor) // FUNCTION: SHH 0x1026c9
 	return *this;
 }
 
-inline TRGBA TRGBA::operator-(const TRGBA& rgbColor) const // FUNCTION: SHH 0x1026ca50
+inline TRGBA TRGBA::operator-(const TRGBA& rgbColor) const // FUNCTION: SHH 0x1026ca50 // FUNCTION: SHH360 0x82351b28
 {
 	return TRGBA(a - rgbColor.a, r - rgbColor.r, g - rgbColor.g, b - rgbColor.b);
 }
 
-inline TRGBA TRGBA::operator+(const TRGBA& rgbColor) const // FUNCTION: SHH 0x1075af90
+inline TRGBA TRGBA::operator+(const TRGBA& rgbColor) const // FUNCTION: SHH 0x1075af90 // FUNCTION: SHH360 0x826c3ea0
 {
 	return TRGBA(a + rgbColor.a, r + rgbColor.r, g + rgbColor.g, b + rgbColor.b);
 }
 
-inline TRGBA TRGBA::operator*(float fMul) const // FUNCTION: SHH 0x1026cb40
+inline TRGBA TRGBA::operator*(float fMul) const // FUNCTION: SHH 0x1026cb40 // FUNCTION: SHH360 0x82351b70
 {
 	return TRGBA(a * fMul, r * fMul, g * fMul, b * fMul);
 }
 
-inline TRGBA TRGBA::operator/(float fDiv) const // FUNCTION: SHH 0x10ced820
+inline TRGBA TRGBA::operator/(float fDiv) const // FUNCTION: SHH 0x10ced820 // FUNCTION: SHH360 0x82a4cb88
 {
 	return TRGBA(a / fDiv, r / fDiv, g / fDiv, b / fDiv);
 }
@@ -454,7 +454,7 @@ struct TRGBAI
 	float i;
 };
 
-inline TArchive& operator<<(TArchive& aArchive, TRGBA& rgbaColor) // FUNCTION: SHH 0x1077f200
+inline TArchive& operator<<(TArchive& aArchive, TRGBA& rgbaColor) // FUNCTION: SHH 0x1077f200 // FUNCTION: SHH360 0x826d88d0
 {
 	aArchive.LabelBegin("TRGBA");
 	aArchive << rgbaColor.a << rgbaColor.r << rgbaColor.g << rgbaColor.b;

@@ -6,7 +6,7 @@
 
 
 
-void TBoundBox::GeneratePlanes(TPlane* pDst) const // FUNCTION: SHH 0x10c8b370
+void TBoundBox::GeneratePlanes(TPlane* pDst) const // FUNCTION: SHH 0x10c8b370 // FUNCTION: SHH360 0x827bc178
 {
 	pDst[0].Set(TVector(-1.0f, 0.0f, 0.0f), -m_vMin.x);
 	pDst[1].Set(TVector(1.0f, 0.0f, 0.0f), m_vMax.x);
@@ -16,7 +16,7 @@ void TBoundBox::GeneratePlanes(TPlane* pDst) const // FUNCTION: SHH 0x10c8b370
 	pDst[5].Set(TVector(0.0f, 0.0f, 1.0f), m_vMax.z);
 }
 
-float TBoundBox::ClosestDistanceToPoint(const TVector& vPoint) const // FUNCTION: SHH 0x10c8b510
+float TBoundBox::ClosestDistanceToPoint(const TVector& vPoint) const // FUNCTION: SHH 0x10c8b510 // STUB: SHH360 0x827bc2b0
 {
 	float fDistance = 1.0e38f;
 	TVector vClosest(vPoint);

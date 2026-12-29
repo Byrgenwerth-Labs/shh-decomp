@@ -5,38 +5,38 @@
 #include "AutoGenCharSeq.h"
 #include "../../SrcCore/GCore/GObjects/GO.h"
 
-// FUNCTION: SHH 0x108fe7d0 ?GetTypeInfo@?$TScriptStateImpl@Uchar_script_Curtis@@@scripting@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x108fe7d0 ?GetTypeInfo@?$TScriptStateImpl@Uchar_script_Curtis@@@scripting@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c8f060
 template TTypeInfoPrim scripting::TScriptStateImpl<char_script_Curtis>::GetTypeInfo() const;
-// FUNCTION: SHH 0x108fe800 ?IsTypeOf@?$TScriptStateImpl@Uchar_script_Curtis@@@scripting@@UBE_NUTTypeInfoPrim@@@Z
+// FUNCTION: SHH 0x108fe800 ?IsTypeOf@?$TScriptStateImpl@Uchar_script_Curtis@@@scripting@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82c8f098
 template bool scripting::TScriptStateImpl<char_script_Curtis>::IsTypeOf(TTypeInfoPrim) const;
-// FUNCTION: SHH 0x108fe880 ?GetParentTypeInfo@?$TScriptStateImpl@Uchar_script_Curtis@@@scripting@@UBE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x108fe880 ?GetParentTypeInfo@?$TScriptStateImpl@Uchar_script_Curtis@@@scripting@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82c8eaf0
 template TTypeInfoPrim scripting::TScriptStateImpl<char_script_Curtis>::GetParentTypeInfo() const;
-// FUNCTION: SHH 0x108fe8b0 ?GetTypeName@?$TScriptStateImpl@Uchar_script_Curtis@@@scripting@@UAEPBDXZ
+// FUNCTION: SHH 0x108fe8b0 ?GetTypeName@?$TScriptStateImpl@Uchar_script_Curtis@@@scripting@@UAEPBDXZ // FUNCTION: SHH360 0x82c8e690
 template const char* scripting::TScriptStateImpl<char_script_Curtis>::GetTypeName();
-// FUNCTION: SHH 0x108fe910 ??_G?$TScriptStateImpl@Uchar_script_Curtis@@@scripting@@UAEPAXI@Z
+// FUNCTION: SHH 0x108fe910 ??_G?$TScriptStateImpl@Uchar_script_Curtis@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82c8e6a0
 template scripting::TScriptStateImpl<char_script_Curtis>::TScriptStateImpl(char_script_Curtis*, const char*, unsigned int, int);
 
-// FUNCTION: SHH 0x108fe950 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Curtis@@@scripting@@UAEPAUTScriptCharacter@2@XZ
+// FUNCTION: SHH 0x108fe950 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Curtis@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82c8f378
 template scripting::TScriptCharacter* scripting::TScriptCharacterDefImpl<char_script_Curtis>::Construct();
-// FUNCTION: SHH 0x108fda60 ?Init@?$TScriptState_stalk@Uchar_script_Curtis@@@@UAEXXZ
+// FUNCTION: SHH 0x108fda60 ?Init@?$TScriptState_stalk@Uchar_script_Curtis@@@@UAEXXZ // FUNCTION: SHH360 0x82c8e798
 template void TScriptState_stalk<char_script_Curtis>::Init();
-// FUNCTION: SHH 0x108fe790 ?DuringCommitted@?$TScriptState_stalk@Uchar_script_Curtis@@@@UAEXM@Z
+// FUNCTION: SHH 0x108fe790 ?DuringCommitted@?$TScriptState_stalk@Uchar_script_Curtis@@@@UAEXM@Z // FUNCTION: SHH360 0x82c8eac8
 template void TScriptState_stalk<char_script_Curtis>::DuringCommitted(float);
-// FUNCTION: SHH 0x108fe8d0 ??_G?$TScriptState_stalk@Uchar_script_Curtis@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x108fe8d0 ??_G?$TScriptState_stalk@Uchar_script_Curtis@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82c8eb28
 template TScriptState_stalk<char_script_Curtis>::TScriptState_stalk(char_script_Curtis*);
-// FUNCTION: SHH 0x108fda80 ?Enter@?$TScriptState_stalk@Uchar_script_Curtis@@@@UAEXXZ
+// FUNCTION: SHH 0x108fda80 ?Enter@?$TScriptState_stalk@Uchar_script_Curtis@@@@UAEXXZ // STUB: SHH360 0x82c8e7a0
 template void TScriptState_stalk<char_script_Curtis>::Enter();
-// FUNCTION: SHH 0x108fdb90 ?Exit@?$TScriptState_stalk@Uchar_script_Curtis@@@@UAEXXZ
+// FUNCTION: SHH 0x108fdb90 ?Exit@?$TScriptState_stalk@Uchar_script_Curtis@@@@UAEXXZ // STUB: SHH360 0x82c8e880
 template void TScriptState_stalk<char_script_Curtis>::Exit();
-// FUNCTION: SHH 0x108fdc30 ?SetAnim@?$TScriptState_stalk@Uchar_script_Curtis@@@@UAEXXZ
+// FUNCTION: SHH 0x108fdc30 ?SetAnim@?$TScriptState_stalk@Uchar_script_Curtis@@@@UAEXXZ // STUB: SHH360 0x82c8ec40
 template void TScriptState_stalk<char_script_Curtis>::SetAnim();
-// FUNCTION: SHH 0x108fe190 ?ExecuteNavigation@?$TScriptState_stalk@Uchar_script_Curtis@@@@UAEXM@Z
+// FUNCTION: SHH 0x108fe190 ?ExecuteNavigation@?$TScriptState_stalk@Uchar_script_Curtis@@@@UAEXM@Z // STUB: SHH360 0x82c8f400
 template void TScriptState_stalk<char_script_Curtis>::ExecuteNavigation(float);
 
 static scripting::TScriptCharacterDefImpl<char_script_Curtis> tmp_cs_Curtis_("Curtis");
 bool char_script_Curtis::m_unDeadStripped;
 
-SCRIPT_CHARACTER_CLASS_INFO(char_script_Curtis) // FUNCTION: SHH 0x108fc4c0 // FUNCTION: SHH 0x108fc540
+SCRIPT_CHARACTER_CLASS_INFO(char_script_Curtis) // FUNCTION: SHH 0x108fc4c0 // FUNCTION: SHH 0x108fc540 // FUNCTION: SHH360 0x82c8e6f8 // FUNCTION: SHH360 0x82c8f618
 	m_classInfo->m_attackTable.Add("a_Human");
 	m_classInfo->m_reactionTable.Add("r_Human");
 	m_classInfo->m_reactionTable.Add("r_projectile");
@@ -60,16 +60,16 @@ SCRIPT_CHARACTER_CLASS_INFO(char_script_Curtis) // FUNCTION: SHH 0x108fc4c0 // F
 	FacialAnimation_Setup("curtisackers_meshanim_eyeballs", "curtisackers_meshanim_eyebrows", "curtisackers_meshanim_eyes", "curtisackers_meshanim_mouth", "Alex_MeshAnim_Head");
 }
 
-void char_script_Curtis::AddStates() // FUNCTION: SHH 0x108fc6e0
+void char_script_Curtis::AddStates() // FUNCTION: SHH 0x108fc6e0 // FUNCTION: SHH360 0x82c8eba8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Curtis); parent::AddStates();
 	TScriptState_stalk<char_script_Curtis>* new_state_stalk = new TScriptState_stalk<char_script_Curtis>(this); AddState(new_state_stalk);
 }
 
-void char_script_Curtis::PreCache() // FUNCTION: SHH 0x108fc790
+void char_script_Curtis::PreCache() // FUNCTION: SHH 0x108fc790 // FUNCTION: SHH360 0x82c8de30
 { parent::PreCache(); SCRIPT_CHARACTER_CONTEXT(char_script_Curtis); }
 
-void char_script_Curtis::InitScript() // FUNCTION: SHH 0x108fc7b0
+void char_script_Curtis::InitScript() // FUNCTION: SHH 0x108fc7b0 // STUB: SHH360 0x82c8f878
 {
 	parent::InitScript();
 	SCRIPT_CHARACTER_CONTEXT(char_script_Curtis);
@@ -91,23 +91,23 @@ void char_script_Curtis::InitScript() // FUNCTION: SHH 0x108fc7b0
 	c.baseGrowingBoundSet = c.GrowingBound_Create(c.CharacterBound_GetRadius() * 3.0, 0.0f, 6, 0.0f);
 }
 
-void char_script_Curtis::InitInLevel() // FUNCTION: SHH 0x108fc9b0
+void char_script_Curtis::InitInLevel() // FUNCTION: SHH 0x108fc9b0 // FUNCTION: SHH360 0x82c8de38
 { parent::InitInLevel(); SCRIPT_CHARACTER_CONTEXT(char_script_Curtis); }
 
-void char_script_Curtis::StartFX() // FUNCTION: SHH 0x108fc9d0
+void char_script_Curtis::StartFX() // FUNCTION: SHH 0x108fc9d0 // FUNCTION: SHH360 0x82c8de40
 { parent::StartFX(); SCRIPT_CHARACTER_CONTEXT(char_script_Curtis); }
 
-void char_script_Curtis::StopFX() // FUNCTION: SHH 0x108fc9f0
+void char_script_Curtis::StopFX() // FUNCTION: SHH 0x108fc9f0 // FUNCTION: SHH360 0x82c8de48
 { parent::StopFX(); SCRIPT_CHARACTER_CONTEXT(char_script_Curtis); }
 
-void char_script_Curtis::TickScript(float elapsed) // FUNCTION: SHH 0x108fca10
+void char_script_Curtis::TickScript(float elapsed) // FUNCTION: SHH 0x108fca10 // FUNCTION: SHH360 0x82c8de50
 { parent::TickScript(elapsed); SCRIPT_CHARACTER_CONTEXT(char_script_Curtis); }
 
-bool char_script_Curtis::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x108fca40
+bool char_script_Curtis::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x108fca40 // FUNCTION: SHH360 0x82c8de58
 { SCRIPT_CHARACTER_CONTEXT(char_script_Curtis); bool pass = true;
 	pass &= parent::IsMoveConditionMet(moveCondition, damage, hitLocation, stun); return pass; }
 
-void char_script_Curtis::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x108fca90
+void char_script_Curtis::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x108fca90 // STUB: SHH360 0x82c8de80
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Curtis);
 	parent::ExecuteCommonMoves(elapsed);
@@ -122,13 +122,13 @@ void char_script_Curtis::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10
 	}
 }
 
-bool char_script_Curtis::CheckActionPreconditions(EAIActionType action, TAIBrain& Brain) // FUNCTION: SHH 0x108fcd90
+bool char_script_Curtis::CheckActionPreconditions(EAIActionType action, TAIBrain& Brain) // FUNCTION: SHH 0x108fcd90 // FUNCTION: SHH360 0x82c8e058
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Curtis);
 	switch (action) { default: return parent::CheckActionPreconditions(action, Brain); }
 }
 
-void char_script_Curtis::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x108fcdc0
+void char_script_Curtis::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x108fcdc0 // FUNCTION: SHH360 0x82c8e060
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Curtis);
 	switch (action)
@@ -178,16 +178,16 @@ void char_script_Curtis::HandleAction(EAIActionType action, EAIScriptEvent event
 	}
 }
 
-bool char_script_Curtis::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x108fcfa0
+bool char_script_Curtis::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x108fcfa0 // FUNCTION: SHH360 0x82c8e248
 { SCRIPT_CHARACTER_CONTEXT(char_script_Curtis); return parent::Script_ExecuteScript(ScriptName, __pOptionalData); }
 
-void char_script_Curtis::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x108fcfd0
+void char_script_Curtis::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x108fcfd0 // FUNCTION: SHH360 0x82c8e250
 { SCRIPT_CHARACTER_CONTEXT(char_script_Curtis); if (!bHandled) parent::DetermineWoundDamageType(bHandled, attackerCharacterClass, weaponName, hitLocation, damageType, boneIndex, impactPos, impactNormal, powerLevel); }
 
-void char_script_Curtis::HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x108fd020
+void char_script_Curtis::HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x108fd020 // FUNCTION: SHH360 0x82c8e290
 { SCRIPT_CHARACTER_CONTEXT(char_script_Curtis); if (!bHandled) parent::HandleWoundDamageType(bHandled, attackerCharacterClass, weaponName, hitLocation, damageType, boneIndex, impactPos, impactNormal, powerLevel); }
 
-void char_script_Curtis::InitLocals() // FUNCTION: SHH 0x108febd0
+void char_script_Curtis::InitLocals() // FUNCTION: SHH 0x108febd0 // STUB: SHH360 0x82c8f2e0
 {
 	parent::InitLocals();
 	iPrevTauntType = 0;
@@ -196,7 +196,7 @@ void char_script_Curtis::InitLocals() // FUNCTION: SHH 0x108febd0
 	bHumanCharIsCurtis = true;
 }
 
-void char_script_Curtis::TickStateManager(float elapsed) // FUNCTION: SHH 0x108fd070
+void char_script_Curtis::TickStateManager(float elapsed) // FUNCTION: SHH 0x108fd070 // STUB: SHH360 0x82c8e2d0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Curtis);
 	c.UpdateVariables(elapsed);
@@ -206,7 +206,7 @@ void char_script_Curtis::TickStateManager(float elapsed) // FUNCTION: SHH 0x108f
 	c.ExecuteConditionalScripts(elapsed);
 }
 
-void char_script_Curtis::UpdateVariables(float elapsed) // FUNCTION: SHH 0x108fd0f0
+void char_script_Curtis::UpdateVariables(float elapsed) // FUNCTION: SHH 0x108fd0f0 // STUB: SHH360 0x82c8e360
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Curtis);
 	parent::UpdateVariables(elapsed);
@@ -220,7 +220,7 @@ void char_script_Curtis::UpdateVariables(float elapsed) // FUNCTION: SHH 0x108fd
 		c.tTauntCooldown--;
 }
 
-void char_script_Curtis::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x108fd190
+void char_script_Curtis::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 0x108fd190 // STUB: SHH360 0x82c8e400
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Curtis);
 	int iMeleeWeaponID = -1;
@@ -249,15 +249,15 @@ void char_script_Curtis::ExecuteFirstScriptTick(float elapsed) // FUNCTION: SHH 
 	parent::ExecuteFirstScriptTick(elapsed);
 }
 
-void char_script_Curtis::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x108fd5d0
+void char_script_Curtis::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x108fd5d0 // FUNCTION: SHH360 0x82c8e5e8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Curtis);
 	parent::ExecuteConditionalScripts(elapsed);
 	if (c.Health_GetPoints() > 0.0f) { /* No character-specific script in this branch. */ }
 }
 
-// FUNCTION: SHH 0x108fec40 ??_Gchar_script_Curtis@@UAEPAXI@Z
-// FUNCTION: SHH 0x108fddc0 ?ScoreControl@?$TScriptState_stalk@Uchar_script_Curtis@@@@UAE_NXZ
+// FUNCTION: SHH 0x108fec40 ??_Gchar_script_Curtis@@UAEPAXI@Z // STUB: SHH360 0x82c8f528
+// FUNCTION: SHH 0x108fddc0 ?ScoreControl@?$TScriptState_stalk@Uchar_script_Curtis@@@@UAE_NXZ // STUB: SHH360 0x82c8ed68
 template bool TScriptState_stalk<char_script_Curtis>::ScoreControl();
-// FUNCTION: SHH 0x108fe2b0 ?ExecuteMoves@?$TScriptState_stalk@Uchar_script_Curtis@@@@UAEXM@Z
+// FUNCTION: SHH 0x108fe2b0 ?ExecuteMoves@?$TScriptState_stalk@Uchar_script_Curtis@@@@UAEXM@Z // STUB: SHH360 0x82c8e930
 template void TScriptState_stalk<char_script_Curtis>::ExecuteMoves(float);

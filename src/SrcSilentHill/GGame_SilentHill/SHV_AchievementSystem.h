@@ -14,7 +14,7 @@ struct TSilentHillAchievementEntry
 {
 	TSilentHillAchievementEntry();
 	static const char* XML_GetName() { return "Entry"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10e1a8c0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10e1a8c0 // FUNCTION: SHH360 0x82b1ae60
 	void XML_Serialize(TXMLPropertyFormatter& f);
 	const char* GetName() { return *Name; }
 	const char* GetDesc();
@@ -30,7 +30,7 @@ struct TSilentHillAchievementEntry
 struct TSilentHillAchievementsDatabase
 {
 	TSilentHillAchievementsDatabase();
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10e1a8e0
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10e1a8e0 // FUNCTION: SHH360 0x82b1d768
 	static const char* XML_GetName() { return "Achievements"; }
 	void XML_Serialize(TXMLPropertyFormatter& f);
 	void SlayEd_GetNameList(TArray<char const *>& dEntryNameList);
@@ -41,7 +41,7 @@ private:
 
 struct ISilentHillAchievement : public IEntity
 {
-	INSTANCE_DECLARE(ISilentHillAchievement, IEntity, true) // FUNCTION: SHH 0x10e1a760 // FUNCTION: SHH 0x10e1a790 // FUNCTION: SHH 0x10e1a820 // FUNCTION: SHH 0x10e1a850 // FUNCTION: SHH 0x10e1a870
+	INSTANCE_DECLARE(ISilentHillAchievement, IEntity, true) // FUNCTION: SHH 0x10e1a760 // FUNCTION: SHH 0x10e1a790 // FUNCTION: SHH 0x10e1a820 // FUNCTION: SHH 0x10e1a850 // FUNCTION: SHH 0x10e1a870 // FUNCTION: SHH360 0x82b1bfe8 // FUNCTION: SHH360 0x82b1c020 // FUNCTION: SHH360 0x82b1c0b0 // FUNCTION: SHH360 0x82b1abe0 // FUNCTION: SHH360 0x82b1abf0
 	ISilentHillAchievement();
 	virtual ~ISilentHillAchievement();
 	virtual void PreCache();
@@ -64,7 +64,7 @@ private:
 
 struct ISilentHillCostumeUnlockTrigger : public IEntity
 {
-	INSTANCE_DECLARE(ISilentHillCostumeUnlockTrigger, IEntity, true) // FUNCTION: SHH 0x10e1a900 // FUNCTION: SHH 0x10e1a930 // FUNCTION: SHH 0x10e1a9c0 // FUNCTION: SHH 0x10e1a9f0 // FUNCTION: SHH 0x10e1aa10
+	INSTANCE_DECLARE(ISilentHillCostumeUnlockTrigger, IEntity, true) // FUNCTION: SHH 0x10e1a900 // FUNCTION: SHH 0x10e1a930 // FUNCTION: SHH 0x10e1a9c0 // FUNCTION: SHH 0x10e1a9f0 // FUNCTION: SHH 0x10e1aa10 // FUNCTION: SHH360 0x82b1c120 // FUNCTION: SHH360 0x82b1c158 // FUNCTION: SHH360 0x82b1c1e8 // FUNCTION: SHH360 0x82b1af88 // FUNCTION: SHH360 0x82b1af98
 	ISilentHillCostumeUnlockTrigger();
 	virtual void Prop_Serialize();
 	virtual void Trigger();
@@ -75,7 +75,7 @@ private:
 struct ISilentHillCreditsTrigger : public IEntity
 {
 	static ISilentHillCreditsTrigger* m_sCurrentCreditsTrigger;
-	INSTANCE_DECLARE(ISilentHillCreditsTrigger, IEntity, true) // FUNCTION: SHH 0x10e1aa60 // FUNCTION: SHH 0x10e1aa90 // FUNCTION: SHH 0x10e1ab20 // FUNCTION: SHH 0x10e1ab50 // FUNCTION: SHH 0x10e1ab70
+	INSTANCE_DECLARE(ISilentHillCreditsTrigger, IEntity, true) // FUNCTION: SHH 0x10e1aa60 // FUNCTION: SHH 0x10e1aa90 // FUNCTION: SHH 0x10e1ab20 // FUNCTION: SHH 0x10e1ab50 // FUNCTION: SHH 0x10e1ab70 // FUNCTION: SHH360 0x82b1c440 // FUNCTION: SHH360 0x82b1c478 // FUNCTION: SHH360 0x82b1c508 // FUNCTION: SHH360 0x82b1c428 // FUNCTION: SHH360 0x82b1c438
 	ISilentHillCreditsTrigger();
 	virtual bool Init();
 	virtual void Trigger();
@@ -89,7 +89,7 @@ private:
 struct ISilentHillTriggerSavePrompt : public IEntity
 {
 	static ISilentHillTriggerSavePrompt* m_sCurrentTriggerSavePrompt;
-	INSTANCE_DECLARE(ISilentHillTriggerSavePrompt, IEntity, true) // FUNCTION: SHH 0x10e1abc0 // FUNCTION: SHH 0x10e1abf0 // FUNCTION: SHH 0x10e1ac80 // FUNCTION: SHH 0x10e1acb0 // FUNCTION: SHH 0x10e1acd0
+	INSTANCE_DECLARE(ISilentHillTriggerSavePrompt, IEntity, true) // FUNCTION: SHH 0x10e1abc0 // FUNCTION: SHH 0x10e1abf0 // FUNCTION: SHH 0x10e1ac80 // FUNCTION: SHH 0x10e1acb0 // FUNCTION: SHH 0x10e1acd0 // FUNCTION: SHH360 0x82b1c5a0 // FUNCTION: SHH360 0x82b1c5d8 // FUNCTION: SHH360 0x82b1c668 // FUNCTION: SHH360 0x82b1c588 // FUNCTION: SHH360 0x82b1c598
 	ISilentHillTriggerSavePrompt();
 	virtual void Trigger();
 	virtual void Prop_Serialize();
@@ -100,7 +100,7 @@ private:
 
 struct ISilentHillSubtitleTrigger : public IEntity
 {
-	INSTANCE_DECLARE(ISilentHillSubtitleTrigger, IEntity, true) // FUNCTION: SHH 0x10e1ad20 // FUNCTION: SHH 0x10e1ad50 // FUNCTION: SHH 0x10e1ade0 // FUNCTION: SHH 0x10e1ae10 // FUNCTION: SHH 0x10e1ae30
+	INSTANCE_DECLARE(ISilentHillSubtitleTrigger, IEntity, true) // FUNCTION: SHH 0x10e1ad20 // FUNCTION: SHH 0x10e1ad50 // FUNCTION: SHH 0x10e1ade0 // FUNCTION: SHH 0x10e1ae10 // FUNCTION: SHH 0x10e1ae30 // FUNCTION: SHH360 0x82b1dfc8 // FUNCTION: SHH360 0x82b1e000 // FUNCTION: SHH360 0x82b1e090 // FUNCTION: SHH360 0x82b1dfb0 // FUNCTION: SHH360 0x82b1dfc0
 	ISilentHillSubtitleTrigger();
 	virtual bool Init();
 	virtual void Trigger();

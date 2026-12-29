@@ -36,7 +36,7 @@ TThreadInfo TThreadManager::s_threads[64];
 
 
 
-void TThreadManager::Init() // FUNCTION: SHH 0x10cbbbc0
+void TThreadManager::Init() // FUNCTION: SHH 0x10cbbbc0 // FUNCTION: SHH360 0x827e87d0
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_GLOBAL));
 
@@ -63,7 +63,7 @@ void TThreadManager::Init() // FUNCTION: SHH 0x10cbbbc0
 
 
 
-void TThreadManager::Shutdown() // FUNCTION: SHH 0x10cbbcd0
+void TThreadManager::Shutdown() // FUNCTION: SHH 0x10cbbcd0 // FUNCTION: SHH360 0x827e88a8
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_GLOBAL));
 	if (s_bInitialized)
@@ -94,7 +94,7 @@ void TThreadManager::Shutdown() // FUNCTION: SHH 0x10cbbcd0
 
 
 
-void TThreadManager::Reset() // FUNCTION: SHH 0x10cbbde0 // Open. The counter updates and array reset agree, but the retail wrapper has a stack frame.
+void TThreadManager::Reset() // FUNCTION: SHH 0x10cbbde0 // Open. The counter updates and array reset agree, but the retail wrapper has a stack frame. // FUNCTION: SHH360 0x827e86a8
 {
 	s_numActiveThreads = 0;
 	s_numThreadSlots = 0;
@@ -106,7 +106,7 @@ void TThreadManager::Reset() // FUNCTION: SHH 0x10cbbde0 // Open. The counter up
 
 
 
-void TThreadManager::RegisterNotifyCallback(void (*callback)(const TThreadInfo&, eThreadManagerNotifyType)) // FUNCTION: SHH 0x10cbbe10
+void TThreadManager::RegisterNotifyCallback(void (*callback)(const TThreadInfo&, eThreadManagerNotifyType)) // FUNCTION: SHH 0x10cbbe10 // FUNCTION: SHH360 0x827e8c00
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_GLOBAL));
 	ASSERT(callback != NULL);
@@ -124,7 +124,7 @@ void TThreadManager::RegisterNotifyCallback(void (*callback)(const TThreadInfo&,
 
 
 
-void TThreadManager::Remove(TThread* pThread) // FUNCTION: SHH 0x10cbbef0
+void TThreadManager::Remove(TThread* pThread) // FUNCTION: SHH 0x10cbbef0 // FUNCTION: SHH360 0x827e8218
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_GLOBAL));
 	int i;
@@ -166,7 +166,7 @@ void TThreadManager::Remove(TThread* pThread) // FUNCTION: SHH 0x10cbbef0
 
 
 
-int TThreadManager::Add(TThread* pThread) // FUNCTION: SHH 0x10cbc010
+int TThreadManager::Add(TThread* pThread) // FUNCTION: SHH 0x10cbc010 // FUNCTION: SHH360 0x827e8960
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_GLOBAL));
 
@@ -227,14 +227,14 @@ int TThreadManager::Add(TThread* pThread) // FUNCTION: SHH 0x10cbc010
 
 }
 
-int TThreadManager::GetNumActiveThreads() // FUNCTION: SHH 0x10cbc230
+int TThreadManager::GetNumActiveThreads() // FUNCTION: SHH 0x10cbc230 // FUNCTION: SHH360 0x827e7ea8
 {
 	return s_numActiveThreads;
 }
 
 
 
-const char* TThreadManager::GetThreadNameByIndex(int threadIndex) // FUNCTION: SHH 0x10cbc240
+const char* TThreadManager::GetThreadNameByIndex(int threadIndex) // FUNCTION: SHH 0x10cbc240 // FUNCTION: SHH360 0x827e7eb8
 {
 	ASSERTMSG(0 <= threadIndex && threadIndex < s_numThreadSlots, TErrorString("StdOS ThreadManager does not know about any thread with index %d. Perhaps somebody created a thread directly through the OS.", threadIndex));
 	if (threadIndex >= 0 && threadIndex < s_numThreadSlots && s_threads[threadIndex].m_pThread)
@@ -250,22 +250,22 @@ const char* TThreadManager::GetThreadNameByIndex(int threadIndex) // FUNCTION: S
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10cbcda0 ??_G?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@UAEPAXI@Z
+// FUNCTION: SHH 0x10cbcda0 ??_G?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@UAEPAXI@Z // FUNCTION: SHH360 0x827e84b0
 
 #include <StdDynArray.hpp>
 
-// FUNCTION: SHH 0x10cbc4f0 ?Reset@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@QAEXXZ
-// FUNCTION: SHH 0x10cbc5a0 ?Add@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@QAEHABQ6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@Z
-// FUNCTION: SHH 0x10cbc700 ?At@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@QAEAAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@ZH@Z
-// FUNCTION: SHH 0x10cbc7f0 ?Expand@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@AAEXH@Z
-// FUNCTION: SHH 0x10cbc890 ?MoveToNewBuffer@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@AAEXXZ
-// FUNCTION: SHH 0x10cbc940 ?SetAllocLength@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@QAEXH@Z
-// FUNCTION: SHH 0x10cbcaf0 ?Allocate@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@CAPAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@ZH@Z
-// FUNCTION: SHH 0x10cbcb40 ?Erase@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@QAEXPAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z2@Z
-// FUNCTION: SHH 0x10cbcc20 ??0?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@QAE@XZ
-// FUNCTION: SHH 0x10cbcca0 ?OnHeapSwitch@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@UAEXXZ
-// FUNCTION: SHH 0x10cbcce0 ?OnHeapReset@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@UAEXXZ
-// FUNCTION: SHH 0x10cbcde0 ??1?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@UAE@XZ
+// FUNCTION: SHH 0x10cbc4f0 ?Reset@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@QAEXXZ // FUNCTION: SHH360 0x827e83e0
+// FUNCTION: SHH 0x10cbc5a0 ?Add@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@QAEHABQ6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@Z // FUNCTION: SHH360 0x827e8b20
+// FUNCTION: SHH 0x10cbc700 ?At@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@QAEAAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@ZH@Z // FUNCTION: SHH360 0x827e8018
+// FUNCTION: SHH 0x10cbc7f0 ?Expand@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@AAEXH@Z // STUB: SHH360 0x827e8728
+// FUNCTION: SHH 0x10cbc890 ?MoveToNewBuffer@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@AAEXXZ // FUNCTION: SHH360 0x827e8500
+// FUNCTION: SHH 0x10cbc940 ?SetAllocLength@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@QAEXH@Z // FUNCTION: SHH360 0x827e8590
+// FUNCTION: SHH 0x10cbcaf0 ?Allocate@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@CAPAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@ZH@Z // FUNCTION: SHH360 0x827e80a0
+// FUNCTION: SHH 0x10cbcb40 ?Erase@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@QAEXPAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z2@Z // FUNCTION: SHH360 0x827e8150
+// FUNCTION: SHH 0x10cbcc20 ??0?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@QAE@XZ // FUNCTION: SHH360 0x827e7f68
+// FUNCTION: SHH 0x10cbcca0 ?OnHeapSwitch@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@UAEXXZ // FUNCTION: SHH360 0x827e7fc0
+// FUNCTION: SHH 0x10cbcce0 ?OnHeapReset@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@UAEXXZ // FUNCTION: SHH360 0x827e8448
+// FUNCTION: SHH 0x10cbcde0 ??1?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@UAE@XZ // FUNCTION: SHH360 0x827e8368
 
 template TThreadManagerNotifyCallback& TArray<TThreadManagerNotifyCallback>::At(int);
 template void TArray<TThreadManagerNotifyCallback>::Erase(TThreadManagerNotifyCallback*, TThreadManagerNotifyCallback*);

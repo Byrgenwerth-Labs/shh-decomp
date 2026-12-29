@@ -7,7 +7,9 @@ typedef struct {
     char *root;             // this checkout
     char *main_root;        // the main checkout (differs in a lane worktree)
     // config/target.tsv (versioned): the contract
-    char *module;           // annotation module tag, "SHH"
+    char *module;           // annotation module tag, "SHH" or "SHH360"
+    bool is_ppc;            // true for PowerPC-BE (Xbox 360), false for x86 (PC)
+    char *flags_directive;  // unit flag comment prefix ("// flags:" on PC, "// flags-x360:" on X360)
     char *binary, *binary_sha256, *map_name, *map_sha256;
     char *cflags;
     char *orig_root;        // the original build root (__FILE__), "c:\slayer\PC"; "" to compile from the checkout
@@ -17,12 +19,12 @@ typedef struct {
     char *x360_pdb_sha256, *x360_map_sha256; // the evidence build's files ("" when the contract names none)
     // config/local.tsv (machine paths). A key it does not set falls back to the environment (VS80COMNTOOLS for
     // vc8_dir, DXSDK_DIR for include_extra), then to a default relative to the main checkout.
-    char *retail_dir, *vc8_dir, *include_extra;
+    char *retail_dir, *vc8_dir, *xdk_dir, *include_extra;
     char *x360_dir;         // the Xbox 360 evidence build (Slayer_r.map, Slayer_r.pdb)
     char *game_dir;         // an installed copy of the PC game, for its data (the shader paks); "" when not set
     char *local_path;       // the config/local.tsv that was read, or NULL
     // Where each machine path came from: "local.tsv", the environment variable's name, or "default".
-    const char *retail_dir_from, *vc8_dir_from, *include_extra_from, *x360_dir_from, *game_dir_from;
+    const char *retail_dir_from, *vc8_dir_from, *xdk_dir_from, *include_extra_from, *x360_dir_from, *game_dir_from;
 } Project;
 
 void project_load(Project *p);

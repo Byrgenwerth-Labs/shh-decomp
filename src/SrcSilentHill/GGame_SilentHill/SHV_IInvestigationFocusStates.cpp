@@ -23,7 +23,7 @@ TIDString IInvestigationFocusState_Inspect::m_idsBackMsg = TIDStringLiteral("IDS
 
 
 
-void IInvestigationFocusState::Init() // FUNCTION: SHH 0x10e74420
+void IInvestigationFocusState::Init() // FUNCTION: SHH 0x10e74420 // STUB: SHH360 0x82b5dac0
 {
 	if (m_pObject && m_pFP)
 	{
@@ -58,14 +58,14 @@ void IInvestigationFocusState::SetObject(IObject* pObj) // FUNCTION: SHH 0x10e74
 	m_pObject = pObj;
 }
 
-void IInvestigationFocusState::SendActivateFPTriggers() // FUNCTION: SHH 0x10e74720
+void IInvestigationFocusState::SendActivateFPTriggers() // FUNCTION: SHH 0x10e74720 // STUB: SHH360 0x82b5d518
 {
 
 	for (int i = 0; i < m_dSuccessActivateFPList.Length(); ++i)
 		m_dSuccessActivateFPList.At(i)->Activate();
 }
 
-void IInvestigationFocusState::SendDeactivateFPTriggers() // FUNCTION: SHH 0x10e74780
+void IInvestigationFocusState::SendDeactivateFPTriggers() // FUNCTION: SHH 0x10e74780 // STUB: SHH360 0x82b5d5d0
 {
 
 	bool bDeactivateSelf = false;
@@ -80,7 +80,7 @@ void IInvestigationFocusState::SendDeactivateFPTriggers() // FUNCTION: SHH 0x10e
 		m_pFP->Deactivate();
 }
 
-void IInvestigationFocusState::SendSuccessTriggers() // FUNCTION: SHH 0x10e74880
+void IInvestigationFocusState::SendSuccessTriggers() // FUNCTION: SHH 0x10e74880 // STUB: SHH360 0x82b5d738
 {
 
 	for (int i = 0; i < m_dSuccessTriggerList.Length(); ++i)
@@ -90,7 +90,7 @@ void IInvestigationFocusState::SendSuccessTriggers() // FUNCTION: SHH 0x10e74880
 			m_pFP->SendTrigger(m_dSuccessTriggerList.At(i), false);
 }
 
-void IInvestigationFocusState::SendAllTriggers() // FUNCTION: SHH 0x10e74950
+void IInvestigationFocusState::SendAllTriggers() // FUNCTION: SHH 0x10e74950 // STUB: SHH360 0x82b5d098
 {
 	SendActivateFPTriggers();
 	SendDeactivateFPTriggers();
@@ -102,7 +102,7 @@ void IInvestigationFocusState::SendAllTriggers() // FUNCTION: SHH 0x10e74950
 
 
 
-void IInvestigationFocusState::HighlightAdditionalObjects(float elapsed, const TRGB& color) // FUNCTION: SHH 0x10e74990
+void IInvestigationFocusState::HighlightAdditionalObjects(float elapsed, const TRGB& color) // FUNCTION: SHH 0x10e74990 // STUB: SHH360 0x82b5e638
 {
 	if (m_dBlurJitters.Length() != m_dAdditionalHighlightObjects.Length())
 
@@ -135,7 +135,7 @@ void IInvestigationFocusState::HighlightAdditionalObjects(float elapsed, const T
 
 }
 
-void IInvestigationFocusState::Display_InvitationTID() // FUNCTION: SHH 0x10e74c00
+void IInvestigationFocusState::Display_InvitationTID() // FUNCTION: SHH 0x10e74c00 // FUNCTION: SHH360 0x82b5d0f8
 {
 }
 
@@ -146,7 +146,7 @@ void IInvestigationFocusState::Display_InvitationTID() // FUNCTION: SHH 0x10e74c
 
 
 
-void IInvestigationFocusState::Remove_InvitationTID() // FUNCTION: SHH 0x10e74c10
+void IInvestigationFocusState::Remove_InvitationTID() // FUNCTION: SHH 0x10e74c10 // FUNCTION: SHH360 0x82b5d100
 {
 }
 
@@ -157,7 +157,7 @@ void IInvestigationFocusState::Remove_InvitationTID() // FUNCTION: SHH 0x10e74c1
 
 
 
-void IInvestigationFocusState::Remove_AllMessageTIDs() // FUNCTION: SHH 0x10e74c20
+void IInvestigationFocusState::Remove_AllMessageTIDs() // FUNCTION: SHH 0x10e74c20 // FUNCTION: SHH360 0x82b5d108
 {
 }
 
@@ -196,7 +196,7 @@ void IInvestigationFocusState::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dL
 
 
 
-void IInvestigationFocusState::ProcessActionDelay(float elapsed) // FUNCTION: SHH 0x10e75490
+void IInvestigationFocusState::ProcessActionDelay(float elapsed) // FUNCTION: SHH 0x10e75490 // FUNCTION: SHH360 0x82b5d110
 {
 	if (m_fDelayTimer > 0.0 && !m_bDelayPaused)
 		m_fDelayTimer -= elapsed;
@@ -204,16 +204,16 @@ void IInvestigationFocusState::ProcessActionDelay(float elapsed) // FUNCTION: SH
 
 
 
-void IInvestigationFocusState::PuzzleControllerMessage(TPuzzleControllerMessage* pMessage) // FUNCTION: SHH 0x10e754e0
+void IInvestigationFocusState::PuzzleControllerMessage(TPuzzleControllerMessage* pMessage) // FUNCTION: SHH 0x10e754e0 // FUNCTION: SHH360 0x82b5d888
 {
 	TFocusPointGridLocationMessage* pLocation = rtti_cast<TFocusPointGridLocationMessage>(pMessage);
 	if (pLocation)
 		m_location = pLocation->m_location;
 }
 
-// FUNCTION: SHH 0x10e75e60 ??$rtti_cast@UTFocusPointGridLocationMessage@@@@YAPAUTFocusPointGridLocationMessage@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10e75e60 ??$rtti_cast@UTFocusPointGridLocationMessage@@@@YAPAUTFocusPointGridLocationMessage@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82b5d328
 
-void IInvestigationFocusState::ReplicateTriggerList(TArray<IInstancePtr<IObject> >& dSrcTriggerList) // FUNCTION: SHH 0x10e75530
+void IInvestigationFocusState::ReplicateTriggerList(TArray<IInstancePtr<IObject> >& dSrcTriggerList) // FUNCTION: SHH 0x10e75530 // STUB: SHH360 0x82b5e498
 {
 	m_dSuccessTriggerList.Clear();
 
@@ -223,7 +223,7 @@ void IInvestigationFocusState::ReplicateTriggerList(TArray<IInstancePtr<IObject>
 
 #include "SHV_TBlurJitter.h"
 
-bool IInvestigationFocusState::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e75590
+bool IInvestigationFocusState::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0x10e75590 // FUNCTION: SHH360 0x82b5d908
 {
 	if (!aArchive.IsReading())
 	{
@@ -247,22 +247,22 @@ bool IInvestigationFocusState::SerializePersistentData(TArchive& aArchive) // FU
 
 #include "StdDynArray.hpp"
 
-// FUNCTION: SHH 0x10e75c10 ?Add@?$TArray@UTBlurJitter@@@@QAEHABUTBlurJitter@@@Z
+// FUNCTION: SHH 0x10e75c10 ?Add@?$TArray@UTBlurJitter@@@@QAEHABUTBlurJitter@@@Z // FUNCTION: SHH360 0x82b5e568
 template int TArray<TBlurJitter>::Add(TBlurJitter const&);
-// FUNCTION: SHH 0x10e76050 ?At@?$TArray@UTBlurJitter@@@@QAEAAUTBlurJitter@@H@Z
+// FUNCTION: SHH 0x10e76050 ?At@?$TArray@UTBlurJitter@@@@QAEAAUTBlurJitter@@H@Z // FUNCTION: SHH360 0x82b5d150
 template TBlurJitter& TArray<TBlurJitter>::At(int);
-// FUNCTION: SHH 0x10e76150 ?Expand@?$TArray@UTBlurJitter@@@@AAEXH@Z
+// FUNCTION: SHH 0x10e76150 ?Expand@?$TArray@UTBlurJitter@@@@AAEXH@Z // STUB: SHH360 0x82b5e3f0
 template void TArray<TBlurJitter>::Expand(int);
-// FUNCTION: SHH 0x10e761f0 ?MoveToNewBuffer@?$TArray@UTBlurJitter@@@@AAEXXZ
+// FUNCTION: SHH 0x10e761f0 ?MoveToNewBuffer@?$TArray@UTBlurJitter@@@@AAEXXZ // FUNCTION: SHH360 0x82b5dc80
 template void TArray<TBlurJitter>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10e76270 ?SetAllocLength@?$TArray@UTBlurJitter@@@@QAEXH@Z
+// FUNCTION: SHH 0x10e76270 ?SetAllocLength@?$TArray@UTBlurJitter@@@@QAEXH@Z // FUNCTION: SHH360 0x82b5dd20
 template void TArray<TBlurJitter>::SetAllocLength(int);
-// FUNCTION: SHH 0x10e763e0 ?Allocate@?$TArray@UTBlurJitter@@@@CAPAUTBlurJitter@@H@Z
+// FUNCTION: SHH 0x10e763e0 ?Allocate@?$TArray@UTBlurJitter@@@@CAPAUTBlurJitter@@H@Z // FUNCTION: SHH360 0x82b5d1e0
 template TBlurJitter* TArray<TBlurJitter>::Allocate(int);
-// FUNCTION: SHH 0x10e76500 ?Erase@?$TArray@UTBlurJitter@@@@QAEXPAUTBlurJitter@@0@Z
+// FUNCTION: SHH 0x10e76500 ?Erase@?$TArray@UTBlurJitter@@@@QAEXPAUTBlurJitter@@0@Z // FUNCTION: SHH360 0x82b5d458
 template void TArray<TBlurJitter>::Erase(TBlurJitter*, TBlurJitter*);
 
-// FUNCTION: SHH 0x10e75ed0 ??0TBlurJitter@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x10e76430 ??$UninitializedCopy@PAUTBlurJitter@@PAU1@@opt@@YAXPAUTBlurJitter@@00@Z
-// FUNCTION: SHH 0x10e76610 ??$Move@PAUTBlurJitter@@PAU1@@opt@@YAXPAUTBlurJitter@@00@Z
-// FUNCTION: SHH 0x10e766e0 ??4TBlurJitter@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10e75ed0 ??0TBlurJitter@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82b5d398
+// FUNCTION: SHH 0x10e76430 ??$UninitializedCopy@PAUTBlurJitter@@PAU1@@opt@@YAXPAUTBlurJitter@@00@Z // FUNCTION: SHH360 0x82b5dbe0
+// FUNCTION: SHH 0x10e76610 ??$Move@PAUTBlurJitter@@PAU1@@opt@@YAXPAUTBlurJitter@@00@Z // FUNCTION: SHH360 0x82b5dc30
+// FUNCTION: SHH 0x10e766e0 ??4TBlurJitter@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82b5d210

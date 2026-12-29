@@ -73,7 +73,7 @@ static void AssertFXGroup(const char* groupName, const char* ownerTypeName, int 
 
 
 
-inline void TObjectVerificationNode::Validate() // FUNCTION: SHH 0x1072d690
+inline void TObjectVerificationNode::Validate() // FUNCTION: SHH 0x1072d690 // FUNCTION: SHH360 0x826a2898
 {
 	m_validated = false;
 	IObject* pObj = TGO::GetObject(m_objectID, false);
@@ -81,7 +81,7 @@ inline void TObjectVerificationNode::Validate() // FUNCTION: SHH 0x1072d690
 		m_validated = !pObj->WaitingForDeletion();
 }
 
-inline void TObjectVerificationList::OnMapUnload() // FUNCTION: SHH 0x1072da00
+inline void TObjectVerificationList::OnMapUnload() // FUNCTION: SHH 0x1072da00 // FUNCTION: SHH360 0x826a2960
 {
 	TObjectVerificationNode* pNode = m_pList;
 	TObjectVerificationNode* pPrev = 0;
@@ -145,7 +145,7 @@ inline TObjectVerificationList::~TObjectVerificationList()
 	m_pList = 0;
 }
 
-inline void TObjectVerificationList::LinkHandle(TFXHandle* pHandle) // FUNCTION: SHH 0x1072d820
+inline void TObjectVerificationList::LinkHandle(TFXHandle* pHandle) // FUNCTION: SHH 0x1072d820 // FUNCTION: SHH360 0x826a3258
 {
 	if (pHandle->m_ownerID)
 	{
@@ -164,7 +164,7 @@ inline void TObjectVerificationList::LinkHandle(TFXHandle* pHandle) // FUNCTION:
 	}
 }
 
-inline void TObjectVerificationList::Remove(TObjectVerificationNode* pNode) // FUNCTION: SHH 0x1072d980
+inline void TObjectVerificationList::Remove(TObjectVerificationNode* pNode) // FUNCTION: SHH 0x1072d980 // FUNCTION: SHH360 0x826a2ab8
 {
 	if (pNode->m_pPrev)
 		pNode->m_pPrev->m_pNext = pNode->m_pNext;
@@ -191,7 +191,7 @@ static int L_CmpStr(const TIDString* p1, const TIDString* p2) // FUNCTION: SHH 0
 
 
 
-TFXIDStringTable::TFXIDStringTable() // FUNCTION: SHH 0x1072ade0
+TFXIDStringTable::TFXIDStringTable() // FUNCTION: SHH 0x1072ade0 // FUNCTION: SHH360 0x826a4c70
 	: m_stringTableID(1)
 {
 	if (!IStandard->base.pIF->pStringTable)
@@ -215,14 +215,14 @@ TFXIDStringTable::TFXIDStringTable() // FUNCTION: SHH 0x1072ade0
 
 
 
-const char* TFXIDStringTable::GetGroupFilePath(const TIDString& fxID) const // FUNCTION: SHH 0x1072af50
+const char* TFXIDStringTable::GetGroupFilePath(const TIDString& fxID) const // FUNCTION: SHH 0x1072af50 // FUNCTION: SHH360 0x826a2b50
 {
 	return IStandard->base.pIF->pStringTable->GetName(fxID, m_stringTableID);
 }
 
 
 
-void TFXIDStringTable::Reset() // FUNCTION: SHH 0x1072af90
+void TFXIDStringTable::Reset() // FUNCTION: SHH 0x1072af90 // FUNCTION: SHH360 0x826a4178
 {
 	m_fxIDList.Reset();
 }
@@ -232,7 +232,7 @@ void TFXIDStringTable::Reset() // FUNCTION: SHH 0x1072af90
 
 
 
-TFXHandle::TFXHandle() // FUNCTION: SHH 0x1072afb0
+TFXHandle::TFXHandle() // FUNCTION: SHH 0x1072afb0 // FUNCTION: SHH360 0x826a2b78
 	: m_ownerTypeName(0)
 {
 	m_active = false;
@@ -245,11 +245,11 @@ TFXHandle::TFXHandle() // FUNCTION: SHH 0x1072afb0
 }
 
 
-TFXHandle::~TFXHandle() // FUNCTION: SHH 0x1072b010
+TFXHandle::~TFXHandle() // FUNCTION: SHH 0x1072b010 // FUNCTION: SHH360 0x826a33a8
 {
 	Release();
 }
-bool TFXHandle::Init(const TIDString& fxID, const char* groupFile, IObject* pOwner, bool persistent) // FUNCTION: SHH 0x1072b060
+bool TFXHandle::Init(const TIDString& fxID, const char* groupFile, IObject* pOwner, bool persistent) // FUNCTION: SHH 0x1072b060 // FUNCTION: SHH360 0x826a3a28
 {
 	m_active = false;
 	m_ghosted = false;
@@ -288,7 +288,7 @@ bool TFXHandle::Init(const TIDString& fxID, const char* groupFile, IObject* pOwn
 	return true;
 }
 
-bool TFXHandle::Init(IFXGroup* pGroup, IObject* pOwner, bool persistent) // FUNCTION: SHH 0x1072b260
+bool TFXHandle::Init(IFXGroup* pGroup, IObject* pOwner, bool persistent) // FUNCTION: SHH 0x1072b260 // STUB: SHH360 0x826a3ba8
 {
 	ASSERTMSG(pGroup, TString("Attempted to spawn an FX handle with a NULL FX group."));
 	m_active = false;
@@ -323,7 +323,7 @@ bool TFXHandle::Init(IFXGroup* pGroup, IObject* pOwner, bool persistent) // FUNC
 
 
 // TFXHandle::Tick
-void TFXHandle::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1072b4c0
+void TFXHandle::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1072b4c0 // FUNCTION: SHH360 0x826a3d60
 {
 	if (!m_persistent)
 	{
@@ -340,7 +340,7 @@ void TFXHandle::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1072b4c0
 
 
 // TFXHandle::ForceTick
-void TFXHandle::ForceTick() // FUNCTION: SHH 0x1072b520
+void TFXHandle::ForceTick() // FUNCTION: SHH 0x1072b520 // FUNCTION: SHH360 0x826a2bd8
 {
 	TGTickParams params;
 	params.elapsed = 1.0f / 60.0f;
@@ -348,7 +348,7 @@ void TFXHandle::ForceTick() // FUNCTION: SHH 0x1072b520
 }
 
 // TFXHandle::Release
-void TFXHandle::Release() // FUNCTION: SHH 0x1072b580
+void TFXHandle::Release() // FUNCTION: SHH 0x1072b580 // FUNCTION: SHH360 0x826a2c30
 {
 	if (m_pFXGroup && !TGO::GameShuttingDown() && !TGO::IsMapUnloading())
 		TGO::Object_Delete(m_pFXGroup);
@@ -361,7 +361,7 @@ void TFXHandle::Release() // FUNCTION: SHH 0x1072b580
 	m_id = 0;
 }
 
-void TFXHandle::Validate() // FUNCTION: SHH 0x1072b600
+void TFXHandle::Validate() // FUNCTION: SHH 0x1072b600 // FUNCTION: SHH360 0x826a3790
 {
 	AssertFXGroup(*m_lastFXGroupName, m_ownerTypeName, m_fxGroupID, m_state);
 }
@@ -372,7 +372,7 @@ void TFXHandle::Validate() // FUNCTION: SHH 0x1072b600
 
 
 
-void TFXHandle::SetGhosted(bool ghosted) // FUNCTION: SHH 0x1072b760
+void TFXHandle::SetGhosted(bool ghosted) // FUNCTION: SHH 0x1072b760 // FUNCTION: SHH360 0x826a37a8
 {
 	AssertFXGroup(*m_lastFXGroupName, m_ownerTypeName, m_fxGroupID, m_state);
 	if (ghosted != m_ghosted)
@@ -386,24 +386,24 @@ void TFXHandle::SetGhosted(bool ghosted) // FUNCTION: SHH 0x1072b760
 }
 
 
-void TFXHandle::ProcEvent(const TFXEvent& event) // FUNCTION: SHH 0x1072b7f0
+void TFXHandle::ProcEvent(const TFXEvent& event) // FUNCTION: SHH 0x1072b7f0 // STUB: SHH360 0x826a3828
 {
 	AssertFXGroup(*m_lastFXGroupName, m_ownerTypeName, m_fxGroupID, m_state);
 	if (m_pFXGroup)
 		m_pFXGroup->SendEvent(event);
 }
-void TFXHandle::SetPosition(const TVector& pos) { if (m_pFXGroup) m_pFXGroup->SetAbsPosition(pos); } // FUNCTION: SHH 0x1072b850
+void TFXHandle::SetPosition(const TVector& pos) { if (m_pFXGroup) m_pFXGroup->SetAbsPosition(pos); } // FUNCTION: SHH 0x1072b850 // FUNCTION: SHH360 0x826a2cb0
 
-void TFXHandle::SetPosition(const TMatrix4& pos) { if (m_pFXGroup) m_pFXGroup->SetAbsPosition(pos); } // FUNCTION: SHH 0x1072b880
+void TFXHandle::SetPosition(const TMatrix4& pos) { if (m_pFXGroup) m_pFXGroup->SetAbsPosition(pos); } // FUNCTION: SHH 0x1072b880 // FUNCTION: SHH360 0x826a2cc8
 
-void TFXHandle::UpdatePosition(const TVector& pos) { if (m_pFXGroup) m_pFXGroup->UpdatePosition(pos); } // FUNCTION: SHH 0x1072b8b0
+void TFXHandle::UpdatePosition(const TVector& pos) { if (m_pFXGroup) m_pFXGroup->UpdatePosition(pos); } // FUNCTION: SHH 0x1072b8b0 // FUNCTION: SHH360 0x826a2ce0
 
-void TFXHandle::UpdatePosition(const TMatrix4& pos) { if (m_pFXGroup) m_pFXGroup->UpdatePosition(pos); } // FUNCTION: SHH 0x1072b8e0
+void TFXHandle::UpdatePosition(const TMatrix4& pos) { if (m_pFXGroup) m_pFXGroup->UpdatePosition(pos); } // FUNCTION: SHH 0x1072b8e0 // FUNCTION: SHH360 0x826a2cf8
 
-void TFXHandle::SetProgrammableModulator(int programIdx, float val) { if (m_pFXGroup) m_pFXGroup->SetProgrammableModulator(programIdx, val); } // FUNCTION: SHH 0x1072b910
+void TFXHandle::SetProgrammableModulator(int programIdx, float val) { if (m_pFXGroup) m_pFXGroup->SetProgrammableModulator(programIdx, val); } // FUNCTION: SHH 0x1072b910 // FUNCTION: SHH360 0x826a2d10
 
 
-bool TFXHandle::IsEffectActive() const // FUNCTION: SHH 0x1072b940
+bool TFXHandle::IsEffectActive() const // FUNCTION: SHH 0x1072b940 // FUNCTION: SHH360 0x826a3898
 {
 	AssertFXGroup(*m_lastFXGroupName, m_ownerTypeName, m_fxGroupID, m_state);
 	if (!m_pFXGroup)
@@ -419,10 +419,10 @@ bool TFXHandle::IsEffectActive() const // FUNCTION: SHH 0x1072b940
 
 
 
-INSTANCE_IMPLEMENT(IFXHandleManager, IEntity) // FUNCTION: SHH 0x1072b990 // FUNCTION: SHH 0x1072b9a0 // FUNCTION: SHH 0x1072b9b0 // FUNCTION: SHH 0x1072b9c0 // FUNCTION: SHH 0x1072b9d0
+INSTANCE_IMPLEMENT(IFXHandleManager, IEntity) // FUNCTION: SHH 0x1072b990 // FUNCTION: SHH 0x1072b9a0 // FUNCTION: SHH 0x1072b9b0 // FUNCTION: SHH 0x1072b9c0 // FUNCTION: SHH 0x1072b9d0 // FUNCTION: SHH360 0x826a2d30 // FUNCTION: SHH360 0x826a2d40 // FUNCTION: SHH360 0x826a2d50 // FUNCTION: SHH360 0x826a2d58 // STUB: SHH360 0x826a2d68
 
 
-IFXHandleManager::IFXHandleManager() // FUNCTION: SHH 0x1072ba10
+IFXHandleManager::IFXHandleManager() // FUNCTION: SHH 0x1072ba10 // FUNCTION: SHH360 0x826a3dc0
 	: m_activeFXTable(101), m_pVerificationList(0)
 {
 	managerFlags |= MANAGERFLAG_SINGLETON | MANAGERFLAG_UNK8;
@@ -434,12 +434,12 @@ IFXHandleManager::IFXHandleManager() // FUNCTION: SHH 0x1072ba10
 
 
 
-IFXHandleManager::~IFXHandleManager() // FUNCTION: SHH 0x1072bb00
+IFXHandleManager::~IFXHandleManager() // FUNCTION: SHH 0x1072bb00 // FUNCTION: SHH360 0x826a4dc0
 {
 	delete m_pIDTable;
 }
 
-bool IFXHandleManager::Init() // FUNCTION: SHH 0x1072bc10
+bool IFXHandleManager::Init() // FUNCTION: SHH 0x1072bc10 // FUNCTION: SHH360 0x826a5068
 {
 	if (!IEntity::Init())
 		return false;
@@ -454,7 +454,7 @@ bool IFXHandleManager::Init() // FUNCTION: SHH 0x1072bc10
 	return true;
 }
 
-void IFXHandleManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1072bcb0
+void IFXHandleManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1072bcb0 // FUNCTION: SHH360 0x826a4188
 {
 	m_pVerificationList->Validate();
 
@@ -486,7 +486,7 @@ void IFXHandleManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1072b
 
 
 
-TFXHandle* IFXHandleManager::SpawnTransientEffect(const TIDString& fxID) // FUNCTION: SHH 0x1072bd70
+TFXHandle* IFXHandleManager::SpawnTransientEffect(const TIDString& fxID) // FUNCTION: SHH 0x1072bd70 // STUB: SHH360 0x826a5150
 {
 	if (fxID.IsEmpty())
 	{
@@ -495,14 +495,14 @@ TFXHandle* IFXHandleManager::SpawnTransientEffect(const TIDString& fxID) // FUNC
 
 	return static_cast<IFXHandleManager*>(GetSingleton())->SpawnTransientEffectImpl(fxID, GetStringTable()->GetGroupFilePath(fxID));
 }
-TFXHandle* IFXHandleManager::SpawnTransientEffectByFile(const char* groupFile) // FUNCTION: SHH 0x1072bdd0
+TFXHandle* IFXHandleManager::SpawnTransientEffectByFile(const char* groupFile) // FUNCTION: SHH 0x1072bdd0 // STUB: SHH360 0x826a4e58
 {
 	return static_cast<IFXHandleManager*>(GetSingleton())->SpawnTransientEffectImpl(TIDString(), groupFile);
 }
 
 
 
-TFXHandle* IFXHandleManager::SpawnHandle(const TIDString& fxID, IObject* pOwner) // FUNCTION: SHH 0x1072be40
+TFXHandle* IFXHandleManager::SpawnHandle(const TIDString& fxID, IObject* pOwner) // FUNCTION: SHH 0x1072be40 // STUB: SHH360 0x826a5228
 {
 	if (fxID.IsEmpty())
 	{
@@ -511,7 +511,7 @@ TFXHandle* IFXHandleManager::SpawnHandle(const TIDString& fxID, IObject* pOwner)
 
 	return static_cast<IFXHandleManager*>(GetSingleton())->SpawnHandleImpl(fxID, GetStringTable()->GetGroupFilePath(fxID), pOwner);
 }
-TFXHandle* IFXHandleManager::SpawnHandle(IFXGroup* pGroup, IObject* pOwner) // FUNCTION: SHH 0x1072bea0
+TFXHandle* IFXHandleManager::SpawnHandle(IFXGroup* pGroup, IObject* pOwner) // FUNCTION: SHH 0x1072bea0 // STUB: SHH360 0x826a4ee0
 {
 	if (!pGroup)
 	{
@@ -520,21 +520,21 @@ TFXHandle* IFXHandleManager::SpawnHandle(IFXGroup* pGroup, IObject* pOwner) // F
 
 	return static_cast<IFXHandleManager*>(GetSingleton())->SpawnHandleImpl(pGroup, pOwner);
 }
-TFXHandle* IFXHandleManager::SpawnHandleByFile(const char* groupFile, IObject* pOwner) // FUNCTION: SHH 0x1072bed0
+TFXHandle* IFXHandleManager::SpawnHandleByFile(const char* groupFile, IObject* pOwner) // FUNCTION: SHH 0x1072bed0 // STUB: SHH360 0x826a4f28
 {
 	return static_cast<IFXHandleManager*>(GetSingleton())->SpawnHandleImpl(TIDString(), groupFile, pOwner);
 }
 
 
 
-void IFXHandleManager::ReleaseHandle(TFXHandle*& pFX, bool forceRelease) // FUNCTION: SHH 0x1072bf40
+void IFXHandleManager::ReleaseHandle(TFXHandle*& pFX, bool forceRelease) // FUNCTION: SHH 0x1072bf40 // STUB: SHH360 0x826a4830
 {
 	static_cast<IFXHandleManager*>(GetSingleton())->ReleaseHandleImpl(pFX, forceRelease);
 }
 
 
 
-void IFXHandleManager::ReleaseOwnedHandles(int ownerId) // FUNCTION: SHH 0x1072bf60
+void IFXHandleManager::ReleaseOwnedHandles(int ownerId) // FUNCTION: SHH 0x1072bf60 // STUB: SHH360 0x826a4868
 {
 	static_cast<IFXHandleManager*>(GetSingleton())->ReleaseOwnedHandlesImpl(ownerId);
 }
@@ -545,7 +545,7 @@ void IFXHandleManager::ReleaseOwnedHandles(int ownerId) // FUNCTION: SHH 0x1072b
 
 
 
-TFXHandle* IFXHandleManager::GetHandle(unsigned int id) // FUNCTION: SHH 0x1072bf80
+TFXHandle* IFXHandleManager::GetHandle(unsigned int id) // FUNCTION: SHH 0x1072bf80 // STUB: SHH360 0x826a48a0
 {
 	TFXHandle* handle = static_cast<IFXHandleManager*>(GetSingleton())->m_activeFXTable.Find(id);
 	if (handle)
@@ -553,7 +553,7 @@ TFXHandle* IFXHandleManager::GetHandle(unsigned int id) // FUNCTION: SHH 0x1072b
 	return handle;
 }
 
-TFXHandle* IFXHandleManager::SpawnTransientEffectImpl(const TIDString& fxID, const char* groupName) // FUNCTION: SHH 0x1072c090
+TFXHandle* IFXHandleManager::SpawnTransientEffectImpl(const TIDString& fxID, const char* groupName) // FUNCTION: SHH 0x1072c090 // FUNCTION: SHH360 0x826a4968
 {
 	if (!groupName || !StrLen(groupName))
 		return 0;
@@ -575,7 +575,7 @@ TFXHandle* IFXHandleManager::SpawnTransientEffectImpl(const TIDString& fxID, con
 	return 0;
 }
 
-TFXHandle* IFXHandleManager::SpawnHandleImpl(const TIDString& fxID, const char* groupName, IObject* pOwner) // FUNCTION: SHH 0x1072c210
+TFXHandle* IFXHandleManager::SpawnHandleImpl(const TIDString& fxID, const char* groupName, IObject* pOwner) // FUNCTION: SHH 0x1072c210 // FUNCTION: SHH360 0x826a4a80
 {
 	if (!groupName || !StrLen(groupName))
 		return 0;
@@ -596,7 +596,7 @@ TFXHandle* IFXHandleManager::SpawnHandleImpl(const TIDString& fxID, const char* 
 	return 0;
 }
 
-TFXHandle* IFXHandleManager::SpawnHandleImpl(IFXGroup* pGroup, IObject* pOwner) // FUNCTION: SHH 0x1072c380
+TFXHandle* IFXHandleManager::SpawnHandleImpl(IFXGroup* pGroup, IObject* pOwner) // FUNCTION: SHH 0x1072c380 // FUNCTION: SHH360 0x826a4b90
 {
 	TFXHandle* pHandle = AllocateHandle();
 	if (pHandle)
@@ -614,7 +614,7 @@ TFXHandle* IFXHandleManager::SpawnHandleImpl(IFXGroup* pGroup, IObject* pOwner) 
 	return 0;
 }
 
-void IFXHandleManager::ReleaseHandleImpl(TFXHandle*& pFX, bool forceRelease) // FUNCTION: SHH 0x1072c4d0
+void IFXHandleManager::ReleaseHandleImpl(TFXHandle*& pFX, bool forceRelease) // FUNCTION: SHH 0x1072c4d0 // STUB: SHH360 0x826a4360
 {
 	if (!pFX)
 		return;
@@ -714,7 +714,7 @@ void IFXHandleManager::ReleaseHandleImpl(TFXHandle*& pFX, bool forceRelease) // 
 
 
 
-void IFXHandleManager::ReleaseOwnedHandlesImpl(int ownerId) // FUNCTION: SHH 0x1072c570
+void IFXHandleManager::ReleaseOwnedHandlesImpl(int ownerId) // FUNCTION: SHH 0x1072c570 // FUNCTION: SHH360 0x826a43f0
 {
 	if (!ownerId)
 		return;
@@ -730,7 +730,7 @@ void IFXHandleManager::ReleaseOwnedHandlesImpl(int ownerId) // FUNCTION: SHH 0x1
 	}
 }
 
-TFXHandle* IFXHandleManager::AllocateHandle() // FUNCTION: SHH 0x1072c5f0
+TFXHandle* IFXHandleManager::AllocateHandle() // FUNCTION: SHH 0x1072c5f0 // FUNCTION: SHH360 0x826a38f8
 {
 	TFXHandle* pHandle = m_fxHandlePool.Alloc();
 	if (!pHandle)
@@ -745,7 +745,7 @@ TFXHandle* IFXHandleManager::AllocateHandle() // FUNCTION: SHH 0x1072c5f0
 	return pHandle;
 }
 
-void IFXHandleManager::FreeHandle(TFXHandle* pHandle) // FUNCTION: SHH 0x1072c710
+void IFXHandleManager::FreeHandle(TFXHandle* pHandle) // FUNCTION: SHH 0x1072c710 // FUNCTION: SHH360 0x826a39b8
 {
 	if (pHandle->m_state == FX_STATE_ACTIVE)
 	{
@@ -755,7 +755,7 @@ void IFXHandleManager::FreeHandle(TFXHandle* pHandle) // FUNCTION: SHH 0x1072c71
 		m_fxHandlePool.Free(pHandle);
 	}
 }
-bool IFXHandleManager::PreCacheEffect(const TIDString& fxID) // FUNCTION: SHH 0x1072c7a0
+bool IFXHandleManager::PreCacheEffect(const TIDString& fxID) // FUNCTION: SHH 0x1072c7a0 // FUNCTION: SHH360 0x826a5300
 {
 	if (fxID.IsEmpty())
 		return false;
@@ -776,7 +776,7 @@ bool IFXHandleManager::PreCacheEffect(const TIDString& fxID) // FUNCTION: SHH 0x
 	return result;
 }
 
-bool IFXHandleManager::PreCacheEffectByFile(const char* groupFile) // FUNCTION: SHH 0x1072c910
+bool IFXHandleManager::PreCacheEffectByFile(const char* groupFile) // FUNCTION: SHH 0x1072c910 // FUNCTION: SHH360 0x826a2d98
 {
 	if (!groupFile || !StrLen(groupFile))
 		return false;
@@ -793,7 +793,7 @@ bool IFXHandleManager::PreCacheEffectByFile(const char* groupFile) // FUNCTION: 
 
 
 
-void IFXHandleManager::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEvent, unsigned int flags) // FUNCTION: SHH 0x1072ca30
+void IFXHandleManager::Singleton_OnMapEvent(const char* szMapName, IObject::EMapEvent eEvent, unsigned int flags) // FUNCTION: SHH 0x1072ca30 // FUNCTION: SHH360 0x826a4568
 {
 	if (eEvent != IObject::MAPEVENT_Unload)
 		return;
@@ -822,7 +822,7 @@ void IFXHandleManager::Singleton_OnMapEvent(const char* szMapName, IObject::EMap
 }
 
 // TFXHandlePool::Reset
-void TFXHandlePool::Reset() // FUNCTION: SHH 0x1072cc70
+void TFXHandlePool::Reset() // FUNCTION: SHH 0x1072cc70 // FUNCTION: SHH360 0x826a2e68
 {
 	for (unsigned int i = 0; i < MaxHandles; ++i)
 	{
@@ -846,7 +846,7 @@ void TFXHandlePool::Reset() // FUNCTION: SHH 0x1072cc70
 
 
 
-const TFXIDStringTable* IFXHandleManager::GetStringTable() // FUNCTION: SHH 0x1072c9a0
+const TFXIDStringTable* IFXHandleManager::GetStringTable() // FUNCTION: SHH 0x1072c9a0 // FUNCTION: SHH360 0x826a5128
 {
 	LoadStringTable();
 	return m_pIDTable;
@@ -854,7 +854,7 @@ const TFXIDStringTable* IFXHandleManager::GetStringTable() // FUNCTION: SHH 0x10
 
 
 
-void IFXHandleManager::LoadStringTable() // FUNCTION: SHH 0x1072c9b0
+void IFXHandleManager::LoadStringTable() // FUNCTION: SHH 0x1072c9b0 // FUNCTION: SHH360 0x826a4fa0
 {
 	if (!m_pIDTable)
 	{
@@ -870,29 +870,29 @@ void IFXHandleManager::LoadStringTable() // FUNCTION: SHH 0x1072c9b0
 struct TIDString;
 struct TFXHandle;
 
-// FUNCTION: SHH 0x1072dac0 ?Sort@?$TArray@UTIDString@@@@QAEXP6AHPBUTIDString@@0@Z@Z
-// FUNCTION: SHH 0x1072daf0 ?Remove@?$TArray@PAUTFXHandle@@@@QAE_NH@Z
-// FUNCTION: SHH 0x1072dd20 ?Sort@?$TArray@UTIDString@@@@QAEXHHP6AHPBUTIDString@@0@Z@Z
-// FUNCTION: SHH 0x1072de30 ?Idx@?$TArray@PAUTFXHandle@@@@QBEHABQAUTFXHandle@@@Z
+// FUNCTION: SHH 0x1072dac0 ?Sort@?$TArray@UTIDString@@@@QAEXP6AHPBUTIDString@@0@Z@Z // FUNCTION: SHH360 0x826a3418
+// FUNCTION: SHH 0x1072daf0 ?Remove@?$TArray@PAUTFXHandle@@@@QAE_NH@Z // FUNCTION: SHH360 0x826a4088
+// FUNCTION: SHH 0x1072dd20 ?Sort@?$TArray@UTIDString@@@@QAEXHHP6AHPBUTIDString@@0@Z@Z // FUNCTION: SHH360 0x826a30f0
+// FUNCTION: SHH 0x1072de30 ?Idx@?$TArray@PAUTFXHandle@@@@QBEHABQAUTFXHandle@@@Z // FUNCTION: SHH360 0x826a31a0
 
 template void TArray<TIDString>::Sort(int (__cdecl*)(TIDString const*, TIDString const*));
 template bool TArray<TFXHandle*>::Remove(int);
 template void TArray<TIDString>::Sort(int, int, int (__cdecl*)(TIDString const*, TIDString const*));
 template int TArray<TFXHandle*>::Idx(TFXHandle* const&)const ;
-// FUNCTION: SHH 0x1072dbf0 ?Remove@?$THash@PAUTFXHandle@@@@QAE_NI@Z
+// FUNCTION: SHH 0x1072dbf0 ?Remove@?$THash@PAUTFXHandle@@@@QAE_NI@Z // FUNCTION: SHH360 0x826a3428
 template bool THash<TFXHandle*>::Remove(unsigned int);
 
-// FUNCTION: SHH 0x1072d650 ??_GIFXHandleManager@@UAEPAXI@Z
-// FUNCTION: SHH 0x1072db60 ?Find@?$THash@PAUTFXHandle@@@@QAEPAUTFXHandle@@I@Z
+// FUNCTION: SHH 0x1072d650 ??_GIFXHandleManager@@UAEPAXI@Z // FUNCTION: SHH360 0x826a5018
+// FUNCTION: SHH 0x1072db60 ?Find@?$THash@PAUTFXHandle@@@@QAEPAUTFXHandle@@I@Z // FUNCTION: SHH360 0x826a4748
 template TFXHandle* THash<TFXHandle*>::Find(unsigned int);
 
-// FUNCTION: SHH 0x1072de90 ?CreateInstance@?$TScriptDefTemplate@UIFXHandleManager@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x1072de90 ?CreateInstance@?$TScriptDefTemplate@UIFXHandleManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826a2f98
 template IInstance* TScriptDefTemplate<IFXHandleManager>::CreateInstance();
-// FUNCTION: SHH 0x1072e010 ?GetTypeInfo@?$TScriptDefTemplate@UIFXHandleManager@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x1072e010 ?GetTypeInfo@?$TScriptDefTemplate@UIFXHandleManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826a33e0
 template TTypeInfoPrim TScriptDefTemplate<IFXHandleManager>::GetTypeInfo();
-// FUNCTION: SHH 0x1072e040 ?CreateDefaultInstance@?$TScriptDefTemplate@UIFXHandleManager@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x1072e040 ?CreateDefaultInstance@?$TScriptDefTemplate@UIFXHandleManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826a3f90
 template IInstance* TScriptDefTemplate<IFXHandleManager>::CreateDefaultInstance();
-// FUNCTION: SHH 0x1072e1e0 ??_E?$TScriptDefTemplate@UIFXHandleManager@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x1072e1e0 ??_E?$TScriptDefTemplate@UIFXHandleManager@@@@UAEPAXI@Z // STUB: SHH360 0x826a3070
 
-// FUNCTION: SHH 0x1072dcb0 ??$rtti_cast@UIFXGroup@@@@YAPAUIFXGroup@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x1072dcb0 ??$rtti_cast@UIFXGroup@@@@YAPAUIFXGroup@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826a34e8
 template IFXGroup* rtti_cast<IFXGroup>(TRTTI*);

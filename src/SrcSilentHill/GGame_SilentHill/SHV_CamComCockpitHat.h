@@ -8,8 +8,8 @@
 #include "../../SrcCore/GCore/IInstancePtr.hpp"
 template <class T> struct TArray;
 struct TCamComCockpitHat : public TCameraControlComponentBase /* +0x0 */, public TControllerItemInterface<TCamComCockpitHat> /* +0x8 */ {
-	RTTI_DECLARE(TCamComCockpitHat, TCameraControlComponentBase) // FUNCTION: SHH 0x10d05e50 // FUNCTION: SHH 0x10d05e80 // FUNCTION: SHH 0x10d05f00 // FUNCTION: SHH 0x10d05f30 // shv_camcomcockpithat.h:11
-    CAMERA_COMPONENT_XML_DECLARE("ComponentCockpitHat") // override, shv_camcomcockpithat.h:12 // FUNCTION: SHH 0x10d05f50
+	RTTI_DECLARE(TCamComCockpitHat, TCameraControlComponentBase) // FUNCTION: SHH 0x10d05e50 // FUNCTION: SHH 0x10d05e80 // FUNCTION: SHH 0x10d05f00 // FUNCTION: SHH 0x10d05f30 // shv_camcomcockpithat.h:11 // FUNCTION: SHH360 0x82a5ee58 // FUNCTION: SHH360 0x82a5ee90 // FUNCTION: SHH360 0x82a5ef20 // FUNCTION: SHH360 0x82a5eaa8
+    CAMERA_COMPONENT_XML_DECLARE("ComponentCockpitHat") // override, shv_camcomcockpithat.h:12 // FUNCTION: SHH 0x10d05f50 // FUNCTION: SHH360 0x82a5eab8
     TCamComCockpitHat(); // shv_camcomcockpithat.cpp:29
     virtual ~TCamComCockpitHat(); // override, shv_camcomcockpithat.cpp:33
     virtual void Prop_Serialize(TScriptDef* pScriptDef); // override, shv_camcomcockpithat.cpp:37
@@ -17,7 +17,7 @@ struct TCamComCockpitHat : public TCameraControlComponentBase /* +0x0 */, public
 
 
 
-    virtual int GetComponentId() const { return 0x1f; } // override, shv_camcomcockpithat.h:20 // FUNCTION: SHH 0x10d05f70
+    virtual int GetComponentId() const { return 0x1f; } // override, shv_camcomcockpithat.h:20 // FUNCTION: SHH 0x10d05f70 // FUNCTION: SHH360 0x82a5eac8
     virtual void Init(ICameraControl* pOwner); // override, shv_camcomcockpithat.cpp:72
     virtual void Trigger(); // override, shv_camcomcockpithat.cpp:77
     virtual void UnTrigger(); // override, shv_camcomcockpithat.cpp:82

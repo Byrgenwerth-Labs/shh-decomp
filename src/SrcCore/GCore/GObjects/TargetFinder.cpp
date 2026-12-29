@@ -22,7 +22,7 @@
 
 
 
-TTargetFinder::TTargetFinder(ICharacter* pCharacter) // FUNCTION: SHH 0x106e9e70
+TTargetFinder::TTargetFinder(ICharacter* pCharacter) // FUNCTION: SHH 0x106e9e70 // FUNCTION: SHH360 0x82673aa8
 {
 	m_defaultProspect.type = GTARGETTYPE_NONE;
 	m_defaultProspect.id = 0;
@@ -39,7 +39,7 @@ TTargetFinder::TTargetFinder(ICharacter* pCharacter) // FUNCTION: SHH 0x106e9e70
 
 
 
-void TTargetFinder::UpdateCharacters() // FUNCTION: SHH 0x106ea0b0
+void TTargetFinder::UpdateCharacters() // FUNCTION: SHH 0x106ea0b0 // STUB: SHH360 0x826749f8
 {
 	bool bChanged = false;
 	for (int i = m_dCharacters.Length() - 1; i >= 0; i--)
@@ -121,7 +121,7 @@ void TTargetFinder::UpdateCharacters() // FUNCTION: SHH 0x106ea0b0
 
 }
 
-int TTargetFinder::GetClosestTarget(const TVector& direction, float cosAngle, int excludeTarget) // FUNCTION: SHH 0x106ea600
+int TTargetFinder::GetClosestTarget(const TVector& direction, float cosAngle, int excludeTarget) // FUNCTION: SHH 0x106ea600 // STUB: SHH360 0x82673698
 {
 	float bestDot = -1.0f;
 	int bestTarget = 0;
@@ -156,7 +156,7 @@ int TTargetFinder::GetClosestTarget(const TVector& direction, float cosAngle, in
 
 }
 
-void TTargetFinder::FindProspects(unsigned int mode, unsigned int type) // FUNCTION: SHH 0x106ea780
+void TTargetFinder::FindProspects(unsigned int mode, unsigned int type) // FUNCTION: SHH 0x106ea780 // FUNCTION: SHH360 0x826749c0
 {
 	if (mode == 1)
 		m_Search = 0;
@@ -164,13 +164,13 @@ void TTargetFinder::FindProspects(unsigned int mode, unsigned int type) // FUNCT
 }
 
 
-void TTargetFinder::FindCharacters() // FUNCTION: SHH 0x106ea7c0
+void TTargetFinder::FindCharacters() // FUNCTION: SHH 0x106ea7c0 // FUNCTION: SHH360 0x826749e8
 {
 	FindProspects(0, m_dCharacters, GTARGETTYPE_CHARACTER);
 }
 
 
-bool TTargetFinder::AddCharacterProspect(IObject* pObject, TGTargeterTransform& transform, TArray<TGTargetProspect>& prospectList) // FUNCTION: SHH 0x106ea7e0
+bool TTargetFinder::AddCharacterProspect(IObject* pObject, TGTargeterTransform& transform, TArray<TGTargetProspect>& prospectList) // FUNCTION: SHH 0x106ea7e0 // FUNCTION: SHH360 0x826740c8
 {
 	if (pObject)
 	{
@@ -193,7 +193,7 @@ bool TTargetFinder::AddCharacterProspect(IObject* pObject, TGTargeterTransform& 
 }
 
 
-bool TTargetFinder::AddBreakableProspect(IObject* pObject, TGTargeterTransform& transform, TArray<TGTargetProspect>& prospectList) // FUNCTION: SHH 0x106ea8d0
+bool TTargetFinder::AddBreakableProspect(IObject* pObject, TGTargeterTransform& transform, TArray<TGTargetProspect>& prospectList) // FUNCTION: SHH 0x106ea8d0 // STUB: SHH360 0x826741a8
 {
 	if (pObject)
 	{
@@ -227,7 +227,7 @@ bool TTargetFinder::AddBreakableProspect(IObject* pObject, TGTargeterTransform& 
 
 }
 
-bool TTargetFinder::AddPickupProspect(IObject* pObject, TGTargetProspect& prospect, TArray<TGTargetProspect>& prospectList) // FUNCTION: SHH 0x106eaa20
+bool TTargetFinder::AddPickupProspect(IObject* pObject, TGTargetProspect& prospect, TArray<TGTargetProspect>& prospectList) // FUNCTION: SHH 0x106eaa20 // STUB: SHH360 0x826742e0
 {
 	IPickup* pPickup = rtti_cast<IPickup>(pObject);
 	if (pPickup && (!m_pMe->AI() || pPickup->CanAIPickup()))
@@ -286,7 +286,7 @@ bool TTargetFinder::AddPickupProspect(IObject* pObject, TGTargetProspect& prospe
 
 
 
-void TTargetFinder::FindProspects(unsigned int mode, TArray<TGTargetProspect>& dProspects, unsigned int type) // FUNCTION: SHH 0x106eaf30
+void TTargetFinder::FindProspects(unsigned int mode, TArray<TGTargetProspect>& dProspects, unsigned int type) // FUNCTION: SHH 0x106eaf30 // STUB: SHH360 0x82674648
 {
 	TTimerManager::PushTimer(__FILE__, __LINE__, "FindProspects");
 	dProspects.Clear();
@@ -382,12 +382,12 @@ void TTargetFinder::FindProspects(unsigned int mode, TArray<TGTargetProspect>& d
 	TTimerManager::PopTimer(__FILE__, __LINE__);
 }
 
-ICharacter* TTargetFinder::GetCharacterTarget() const // FUNCTION: SHH 0x106eb570
+ICharacter* TTargetFinder::GetCharacterTarget() const // FUNCTION: SHH 0x106eb570 // FUNCTION: SHH360 0x82673870
 {
 	return rtti_cast<ICharacter>(TGO::GetObject(m_idTarget, false));
 }
 
-int TTargetFinder::GetTarget() const // FUNCTION: SHH 0x106eb5a0
+int TTargetFinder::GetTarget() const // FUNCTION: SHH 0x106eb5a0 // FUNCTION: SHH360 0x82673460
 {
 	if (m_pMe->pScriptData->m_grappleManager->IsGrappling())
 		if (ICharacter* pPartner = m_pMe->pScriptData->m_grappleManager->GetPartner(0))
@@ -395,7 +395,7 @@ int TTargetFinder::GetTarget() const // FUNCTION: SHH 0x106eb5a0
 	return m_idTarget;
 }
 
-void TTargetFinder::Tick(float elapsed) // FUNCTION: SHH 0x106eb610
+void TTargetFinder::Tick(float elapsed) // FUNCTION: SHH 0x106eb610 // STUB: SHH360 0x826734d8
 {
 	if (m_pMe->AI() && m_pMe->GetAI()->GetBrain()->Get_TargetObject() != 0)
 	{
@@ -405,21 +405,21 @@ void TTargetFinder::Tick(float elapsed) // FUNCTION: SHH 0x106eb610
 
 }
 
-// FUNCTION: SHH 0x106ebca0 ??0?$TArray@UTGTargetProspect@@@@QAE@XZ
+// FUNCTION: SHH 0x106ebca0 ??0?$TArray@UTGTargetProspect@@@@QAE@XZ // FUNCTION: SHH360 0x82673538
 template TArray<TGTargetProspect>::TArray();
-// FUNCTION: SHH 0x106ebd20 ?Clear@?$TArray@UTGTargetProspect@@@@QAEXXZ
+// FUNCTION: SHH 0x106ebd20 ?Clear@?$TArray@UTGTargetProspect@@@@QAEXXZ // FUNCTION: SHH360 0x826738e8
 template void TArray<TGTargetProspect>::Clear();
-// FUNCTION: SHH 0x106ebdc0 ?Add@?$TArray@UTGTargetProspect@@@@QAEHABUTGTargetProspect@@@Z
+// FUNCTION: SHH 0x106ebdc0 ?Add@?$TArray@UTGTargetProspect@@@@QAEHABUTGTargetProspect@@@Z // FUNCTION: SHH360 0x82673fa8
 template int TArray<TGTargetProspect>::Add(TGTargetProspect const&);
-// FUNCTION: SHH 0x106ebf70 ?Remove@?$TArray@UTGTargetProspect@@@@QAE_NH@Z
+// FUNCTION: SHH 0x106ebf70 ?Remove@?$TArray@UTGTargetProspect@@@@QAE_NH@Z // FUNCTION: SHH360 0x82673c40
 template bool TArray<TGTargetProspect>::Remove(int);
-// FUNCTION: SHH 0x106ebfe0 ?Erase@?$TArray@UTGTargetProspect@@@@QAEXPAUTGTargetProspect@@0@Z
+// FUNCTION: SHH 0x106ebfe0 ?Erase@?$TArray@UTGTargetProspect@@@@QAEXPAUTGTargetProspect@@0@Z // FUNCTION: SHH360 0x82673930
 template void TArray<TGTargetProspect>::Erase(TGTargetProspect*, TGTargetProspect*);
-// FUNCTION: SHH 0x106ec100 ?Expand@?$TArray@UTGTargetProspect@@@@AAEXH@Z
+// FUNCTION: SHH 0x106ec100 ?Expand@?$TArray@UTGTargetProspect@@@@AAEXH@Z // STUB: SHH360 0x82673f00
 template void TArray<TGTargetProspect>::Expand(int);
-// FUNCTION: SHH 0x106ec1a0 ?MoveToNewBuffer@?$TArray@UTGTargetProspect@@@@AAEXXZ
+// FUNCTION: SHH 0x106ec1a0 ?MoveToNewBuffer@?$TArray@UTGTargetProspect@@@@AAEXXZ // FUNCTION: SHH360 0x82673ca8
 template void TArray<TGTargetProspect>::MoveToNewBuffer();
-// FUNCTION: SHH 0x106ec2a0 ?SetAllocLength@?$TArray@UTGTargetProspect@@@@QAEXH@Z
+// FUNCTION: SHH 0x106ec2a0 ?SetAllocLength@?$TArray@UTGTargetProspect@@@@QAEXH@Z // FUNCTION: SHH360 0x82673d68
 template void TArray<TGTargetProspect>::SetAllocLength(int);
-// FUNCTION: SHH 0x106ec510 ?Allocate@?$TArray@UTGTargetProspect@@@@CAPAUTGTargetProspect@@H@Z
+// FUNCTION: SHH 0x106ec510 ?Allocate@?$TArray@UTGTargetProspect@@@@CAPAUTGTargetProspect@@H@Z // FUNCTION: SHH360 0x826735a0
 template TGTargetProspect* TArray<TGTargetProspect>::Allocate(int);

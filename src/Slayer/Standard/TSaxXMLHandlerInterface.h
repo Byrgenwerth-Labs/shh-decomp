@@ -17,13 +17,13 @@ struct TSaxXMLHandlerInterface
 	};
 
 	TSaxXMLHandlerInterface() {}
-	virtual ~TSaxXMLHandlerInterface() {} // FUNCTION: SHH 0x10cb2860
+	virtual ~TSaxXMLHandlerInterface() {} // FUNCTION: SHH 0x10cb2860 // STUB: SHH360 0x829d4e78
 	virtual bool Event_StartDocument() = 0;
 	virtual bool Event_EndDocument() = 0;
 	virtual bool Event_StartElement(const TSaxNode&) = 0;
 	virtual bool Event_EndElement(const TString&) = 0;
 	virtual bool Event_StringLiteral(const TString&) = 0;
-	virtual void Event_Error(ErrorCodes errorCode, const TString& errorString) {} // FUNCTION: SHH 0x10cb2880
+	virtual void Event_Error(ErrorCodes errorCode, const TString& errorString) {} // FUNCTION: SHH 0x10cb2880 // STUB: SHH360 0x829d4e88
 };
 
 struct TTextReader;

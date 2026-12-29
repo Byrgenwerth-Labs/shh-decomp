@@ -21,7 +21,7 @@
 
 
 
-TFunctionProfilers::TFunctionProfilers(const TTimerManagerContext* pTimerMgr) // FUNCTION: SHH 0x10094eb0
+TFunctionProfilers::TFunctionProfilers(const TTimerManagerContext* pTimerMgr) // FUNCTION: SHH 0x10094eb0 // FUNCTION: SHH360 0x827c9760
 {
 
 
@@ -35,7 +35,7 @@ TFunctionProfilers::TFunctionProfilers(const TTimerManagerContext* pTimerMgr) //
 
 
 
-TFunctionProfilers::~TFunctionProfilers() // FUNCTION: SHH 0x10094ec0
+TFunctionProfilers::~TFunctionProfilers() // FUNCTION: SHH 0x10094ec0 // FUNCTION: SHH360 0x827c9768
 {
 
 
@@ -47,7 +47,7 @@ TFunctionProfilers::~TFunctionProfilers() // FUNCTION: SHH 0x10094ec0
 
 
 
-void TFunctionProfilers::AdvanceFrame() // FUNCTION: SHH 0x10094ed0
+void TFunctionProfilers::AdvanceFrame() // FUNCTION: SHH 0x10094ed0 // FUNCTION: SHH360 0x827c9770
 {
 
 
@@ -60,21 +60,21 @@ void TFunctionProfilers::AdvanceFrame() // FUNCTION: SHH 0x10094ed0
 
 
 
-TFunctionProfiler::TFunctionProfiler() : m_active(false), m_frozen(false), m_beginMs(0), m_totalTime(0.0f), m_curFrame(0), m_maxTimedFrames(0), m_nextEntry(0) // FUNCTION: SHH 0x10094ee0
+TFunctionProfiler::TFunctionProfiler() : m_active(false), m_frozen(false), m_beginMs(0), m_totalTime(0.0f), m_curFrame(0), m_maxTimedFrames(0), m_nextEntry(0) // FUNCTION: SHH 0x10094ee0 // FUNCTION: SHH360 0x827c9e48
 {
 	m_cpuClocksPerMillisecondRcp = 1.0f / TTimerManager::GetCPUClocksPerMillisecond();
 }
 
 
 
-TFunctionProfiler::~TFunctionProfiler() // FUNCTION: SHH 0x10095070
+TFunctionProfiler::~TFunctionProfiler() // FUNCTION: SHH 0x10095070 // FUNCTION: SHH360 0x827ca6d0
 {
 	Stop(true);
 }
 
 
 
-void TFunctionProfiler::Start(int maxFrames) // FUNCTION: SHH 0x100950c0
+void TFunctionProfiler::Start(int maxFrames) // FUNCTION: SHH 0x100950c0 // FUNCTION: SHH360 0x827c9778
 {
 
 
@@ -92,7 +92,7 @@ void TFunctionProfiler::Start(int maxFrames) // FUNCTION: SHH 0x100950c0
 
 
 
-void TFunctionProfiler::Stop(bool logOutput) // FUNCTION: SHH 0x100950d0
+void TFunctionProfiler::Stop(bool logOutput) // FUNCTION: SHH 0x100950d0 // FUNCTION: SHH360 0x827ca658
 {
 	if (!m_active)
 		return;
@@ -104,7 +104,7 @@ void TFunctionProfiler::Stop(bool logOutput) // FUNCTION: SHH 0x100950d0
 
 
 
-void TFunctionProfiler::AdvanceFrame() // FUNCTION: SHH 0x10095100
+void TFunctionProfiler::AdvanceFrame() // FUNCTION: SHH 0x10095100 // FUNCTION: SHH360 0x827ca680
 {
 	if (!m_active)
 		return;
@@ -117,7 +117,7 @@ void TFunctionProfiler::AdvanceFrame() // FUNCTION: SHH 0x10095100
 
 
 
-bool TFunctionProfiler::BeginTimer(int id) // FUNCTION: SHH 0x10095170
+bool TFunctionProfiler::BeginTimer(int id) // FUNCTION: SHH 0x10095170 // FUNCTION: SHH360 0x827c9780
 {
 	if (m_frozen)
 		return false;
@@ -146,7 +146,7 @@ bool TFunctionProfiler::BeginTimer(int id) // FUNCTION: SHH 0x10095170
 
 
 
-void TFunctionProfiler::EndTimer(int uid) // FUNCTION: SHH 0x100952b0
+void TFunctionProfiler::EndTimer(int uid) // FUNCTION: SHH 0x100952b0 // FUNCTION: SHH360 0x827c9870
 {
 	if (!m_active)
 		return;
@@ -176,7 +176,7 @@ void TFunctionProfiler::EndTimer(int uid) // FUNCTION: SHH 0x100952b0
 
 
 
-int TFunctionProfiler::Insert(const char* name) // FUNCTION: SHH 0x10095470
+int TFunctionProfiler::Insert(const char* name) // FUNCTION: SHH 0x10095470 // FUNCTION: SHH360 0x827c9c18
 {
 	int id = 0;
 	if (!m_entryIDHash.Find(id, name))
@@ -191,21 +191,21 @@ int TFunctionProfiler::Insert(const char* name) // FUNCTION: SHH 0x10095470
 
 
 
-bool TFunctionProfiler::BeginTimer(const char* name) // FUNCTION: SHH 0x10095500
+bool TFunctionProfiler::BeginTimer(const char* name) // FUNCTION: SHH 0x10095500 // FUNCTION: SHH360 0x827c9ca0
 {
 	return BeginTimer(Insert(name));
 }
 
 
 
-void TFunctionProfiler::EndTimer(const char* name) // FUNCTION: SHH 0x10095530
+void TFunctionProfiler::EndTimer(const char* name) // FUNCTION: SHH 0x10095530 // FUNCTION: SHH360 0x827c9cd8
 {
 	EndTimer(Insert(name));
 }
 
 
 
-int TFunctionProfiler::SortEntries_ByTotal(TFunctionProfiler::TEntry* const* p1, TFunctionProfiler::TEntry* const* p2) // FUNCTION: SHH 0x10095560
+int TFunctionProfiler::SortEntries_ByTotal(TFunctionProfiler::TEntry* const* p1, TFunctionProfiler::TEntry* const* p2) // FUNCTION: SHH 0x10095560 // FUNCTION: SHH360 0x827c9980
 {
 	if ((*p1)->m_count == 0)
 		return 1;
@@ -221,7 +221,7 @@ int TFunctionProfiler::SortEntries_ByTotal(TFunctionProfiler::TEntry* const* p1,
 	return 0;
 }
 
-int TFunctionProfiler::SortEntries_ByFrame(TFunctionProfiler::TEntry* const* p1, TFunctionProfiler::TEntry* const* p2) // FUNCTION: SHH 0x10095610
+int TFunctionProfiler::SortEntries_ByFrame(TFunctionProfiler::TEntry* const* p1, TFunctionProfiler::TEntry* const* p2) // FUNCTION: SHH 0x10095610 // FUNCTION: SHH360 0x827c9a08
 {
 	if ((*p1)->m_frameCount == 0)
 		return 1;
@@ -237,7 +237,7 @@ int TFunctionProfiler::SortEntries_ByFrame(TFunctionProfiler::TEntry* const* p1,
 	return 0;
 }
 
-void TFunctionProfiler::GetSortedList(TArray<TFunctionProfiler::TEntry *>& sortedList, bool frameSort) // FUNCTION: SHH 0x100956c0
+void TFunctionProfiler::GetSortedList(TArray<TFunctionProfiler::TEntry *>& sortedList, bool frameSort) // FUNCTION: SHH 0x100956c0 // FUNCTION: SHH360 0x827ca1a8
 {
 	sortedList.SetAllocLength(m_nextEntry);
 	for (int i = 0; i < m_nextEntry; ++i)
@@ -250,7 +250,7 @@ void TFunctionProfiler::GetSortedList(TArray<TFunctionProfiler::TEntry *>& sorte
 
 
 
-void TFunctionProfiler::Output() // FUNCTION: SHH 0x10095750
+void TFunctionProfiler::Output() // FUNCTION: SHH 0x10095750 // FUNCTION: SHH360 0x827ca2f8
 {
 	if (m_totalTime > 0.0f)
 	{
@@ -300,13 +300,13 @@ void TFunctionProfiler::Output() // FUNCTION: SHH 0x10095750
 // FUNCTION: SHH 0x10096500 ??1?$TArray@PAUTEntry@TFunctionProfiler@@@@UAE@XZ
 // FUNCTION: SHH 0x100965f0 ?OnHeapSwitch@?$TArray@PAUTEntry@TFunctionProfiler@@@@UAEXXZ
 // FUNCTION: SHH 0x10096630 ?OnHeapReset@?$TArray@PAUTEntry@TFunctionProfiler@@@@UAEXXZ
-// FUNCTION: SHH 0x100966f0 ?Add@?$TArray@PAUTEntry@TFunctionProfiler@@@@QAEHABQAUTEntry@TFunctionProfiler@@@Z
-// FUNCTION: SHH 0x10096850 ?SetAllocLength@?$TArray@PAUTEntry@TFunctionProfiler@@@@QAEXH@Z
-// FUNCTION: SHH 0x10096a00 ?Sort@?$TArray@PAUTEntry@TFunctionProfiler@@@@QAEXP6AHPBQAUTEntry@TFunctionProfiler@@0@Z@Z
+// FUNCTION: SHH 0x100966f0 ?Add@?$TArray@PAUTEntry@TFunctionProfiler@@@@QAEHABQAUTEntry@TFunctionProfiler@@@Z // FUNCTION: SHH360 0x827ca0c8
+// FUNCTION: SHH 0x10096850 ?SetAllocLength@?$TArray@PAUTEntry@TFunctionProfiler@@@@QAEXH@Z // FUNCTION: SHH360 0x827c9f08
+// FUNCTION: SHH 0x10096a00 ?Sort@?$TArray@PAUTEntry@TFunctionProfiler@@@@QAEXP6AHPBQAUTEntry@TFunctionProfiler@@0@Z@Z // FUNCTION: SHH360 0x827c9bc0
 // FUNCTION: SHH 0x10096a70 ?At@?$TArray@PAUTEntry@TFunctionProfiler@@@@QAEAAPAUTEntry@TFunctionProfiler@@H@Z
-// FUNCTION: SHH 0x10096b60 ?Erase@?$TArray@PAUTEntry@TFunctionProfiler@@@@QAEXPAPAUTEntry@TFunctionProfiler@@0@Z
-// FUNCTION: SHH 0x10096c40 ?Sort@?$TArray@PAUTEntry@TFunctionProfiler@@@@QAEXHHP6AHPBQAUTEntry@TFunctionProfiler@@0@Z@Z
+// FUNCTION: SHH 0x10096b60 ?Erase@?$TArray@PAUTEntry@TFunctionProfiler@@@@QAEXPAPAUTEntry@TFunctionProfiler@@0@Z // FUNCTION: SHH360 0x827c9d10
+// FUNCTION: SHH 0x10096c40 ?Sort@?$TArray@PAUTEntry@TFunctionProfiler@@@@QAEXHHP6AHPBQAUTEntry@TFunctionProfiler@@0@Z@Z // FUNCTION: SHH360 0x827c9aa0
 
-// FUNCTION: SHH 0x10096e10 ?Expand@?$TArray@PAUTEntry@TFunctionProfiler@@@@AAEXH@Z
-// FUNCTION: SHH 0x10096eb0 ?Allocate@?$TArray@PAUTEntry@TFunctionProfiler@@@@CAPAPAUTEntry@TFunctionProfiler@@H@Z
-// FUNCTION: SHH 0x10096f00 ?MoveToNewBuffer@?$TArray@PAUTEntry@TFunctionProfiler@@@@AAEXXZ
+// FUNCTION: SHH 0x10096e10 ?Expand@?$TArray@PAUTEntry@TFunctionProfiler@@@@AAEXH@Z // STUB: SHH360 0x827ca020
+// FUNCTION: SHH 0x10096eb0 ?Allocate@?$TArray@PAUTEntry@TFunctionProfiler@@@@CAPAPAUTEntry@TFunctionProfiler@@H@Z // FUNCTION: SHH360 0x827c9b50
+// FUNCTION: SHH 0x10096f00 ?MoveToNewBuffer@?$TArray@PAUTEntry@TFunctionProfiler@@@@AAEXXZ // FUNCTION: SHH360 0x827c9db8

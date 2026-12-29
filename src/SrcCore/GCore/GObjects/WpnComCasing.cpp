@@ -20,18 +20,18 @@
 
 
 
-TWeaponComponentCasing::TWeaponComponentCasing() : m_ejectInstantly(false), m_speedMin(1.0f), m_speedMax(10.0f), m_cylRadius(0.25f), m_cylHeight(1.0f), m_spinMin(0.0f), m_spinMax(2.0f), m_stopTime(25.0f), m_deathTime(60.0f), m_mass(6.5f), m_friction(0.6f), m_angularDamping(0.75f), m_linearDamping(0.75f), m_minVelForSfx(70.0f), m_restitution(0.4f) // FUNCTION: SHH 0x1045b520
+TWeaponComponentCasing::TWeaponComponentCasing() : m_ejectInstantly(false), m_speedMin(1.0f), m_speedMax(10.0f), m_cylRadius(0.25f), m_cylHeight(1.0f), m_spinMin(0.0f), m_spinMax(2.0f), m_stopTime(25.0f), m_deathTime(60.0f), m_mass(6.5f), m_friction(0.6f), m_angularDamping(0.75f), m_linearDamping(0.75f), m_minVelForSfx(70.0f), m_restitution(0.4f) // FUNCTION: SHH 0x1045b520 // FUNCTION: SHH360 0x824b6a68
 {
 }
 
-void TWeaponComponentCasing::PreCache(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1045b690
+void TWeaponComponentCasing::PreCache(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1045b690 // FUNCTION: SHH360 0x824b7378
 {
 	TString modelName;
 	f.XML_Attr("modelName", modelName);
 	IStandard->base.pIF->pRes->PreCache(modelName, RESOURCETYPE_MODEL, 0);
 }
 
-void TWeaponComponentCasing::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1045b720
+void TWeaponComponentCasing::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1045b720 // FUNCTION: SHH360 0x824b73f8
 {
 	f.XML_Attr("EjectInstantly", m_ejectInstantly);
 	f.XML_Attr("ModelName", m_modelName);
@@ -53,7 +53,7 @@ void TWeaponComponentCasing::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION
 	f.XML_Attr("Restitution", m_restitution);
 }
 
-bool TWeaponComponentCasing::Init(IWeapon* owner) // FUNCTION: SHH 0x1045b8a0
+bool TWeaponComponentCasing::Init(IWeapon* owner) // FUNCTION: SHH 0x1045b8a0 // FUNCTION: SHH360 0x824b71e0
 {
 	TWeaponComponentBase::Init(owner);
 	if (m_modelName.Length())
@@ -74,7 +74,7 @@ bool TWeaponComponentCasing::Init(IWeapon* owner) // FUNCTION: SHH 0x1045b8a0
 
 
 
-bool TWeaponComponentCasing::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x1045bb50
+bool TWeaponComponentCasing::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x1045bb50 // STUB: SHH360 0x824b6d88
 {
 	switch (actionToFulfill)
 	{
@@ -137,21 +137,21 @@ bool TWeaponComponentCasing::BeginAction(const int actionToFulfill, void* action
 
 
 
-bool TWeaponComponentCasing::EndAction(const int actionToFinish) // FUNCTION: SHH 0x1045c440
+bool TWeaponComponentCasing::EndAction(const int actionToFinish) // FUNCTION: SHH 0x1045c440 // FUNCTION: SHH360 0x824b6a50
 {
 	return false;
 }
 
-void TWeaponComponentCasing::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1045c450
+void TWeaponComponentCasing::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1045c450 // FUNCTION: SHH360 0x824b6a58
 {
 }
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1045cac0 ??_ETWeaponComponentCasing@@UAEPAXI@Z
-// FUNCTION: SHH 0x1045cb00 ??1TWeaponComponentCasing@@UAE@XZ
-// FUNCTION: SHH 0x1045c9a0 ?XML_GetInstName@TWeaponComponentCasing@@UBEPBDXZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x1045c9c0 ?GetTypeInfo@TWeaponComponentCasing@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x1045c9f0 ?IsTypeOf@TWeaponComponentCasing@@UBE_NUTTypeInfoPrim@@@Z // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x1045ca70 ?GetParentTypeInfo@TWeaponComponentCasing@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller.
-// FUNCTION: SHH 0x1045caa0 ?GetTypeName@TWeaponComponentCasing@@UAEPBDXZ // Needs the corresponding declaration, inline body or caller.
+// FUNCTION: SHH 0x1045cac0 ??_ETWeaponComponentCasing@@UAEPAXI@Z // FUNCTION: SHH360 0x824b6d18
+// FUNCTION: SHH 0x1045cb00 ??1TWeaponComponentCasing@@UAE@XZ // FUNCTION: SHH360 0x824b6b98
+// FUNCTION: SHH 0x1045c9a0 ?XML_GetInstName@TWeaponComponentCasing@@UBEPBDXZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824b6b68
+// FUNCTION: SHH 0x1045c9c0 ?GetTypeInfo@TWeaponComponentCasing@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824b6c18
+// FUNCTION: SHH 0x1045c9f0 ?IsTypeOf@TWeaponComponentCasing@@UBE_NUTTypeInfoPrim@@@Z // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824b6c50
+// FUNCTION: SHH 0x1045ca70 ?GetParentTypeInfo@TWeaponComponentCasing@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824b6ce0
+// FUNCTION: SHH 0x1045caa0 ?GetTypeName@TWeaponComponentCasing@@UAEPBDXZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824b6b88

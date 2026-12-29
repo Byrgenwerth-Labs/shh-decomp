@@ -9,13 +9,13 @@
 
 
 
-TWeaponComponentOmniLight::TWeaponComponentOmniLight() // FUNCTION: SHH 0x10465d80
+TWeaponComponentOmniLight::TWeaponComponentOmniLight() // FUNCTION: SHH 0x10465d80 // FUNCTION: SHH360 0x824bc660
 	: m_bOn(false), m_bFlicker(false), m_omniLight(0), m_color(1.0f, 1.0f, 1.0f),
 	  m_brightness(1.0f), m_range(90.0f), m_innerDegrees(100.0f), m_outerDegrees(180.0f)
 {}
 
 
-TWeaponComponentOmniLight::~TWeaponComponentOmniLight() // FUNCTION: SHH 0x10465e40
+TWeaponComponentOmniLight::~TWeaponComponentOmniLight() // FUNCTION: SHH 0x10465e40 // FUNCTION: SHH360 0x824bc6e8
 {
 	if (m_omniLight)
 	{
@@ -24,7 +24,7 @@ TWeaponComponentOmniLight::~TWeaponComponentOmniLight() // FUNCTION: SHH 0x10465
 	}
 }
 
-bool TWeaponComponentOmniLight::Init(IWeapon* owner) // FUNCTION: SHH 0x10465eb0
+bool TWeaponComponentOmniLight::Init(IWeapon* owner) // FUNCTION: SHH 0x10465eb0 // STUB: SHH360 0x824bc748
 {
 	TWeaponComponentBase::Init(owner);
 
@@ -38,11 +38,11 @@ bool TWeaponComponentOmniLight::Init(IWeapon* owner) // FUNCTION: SHH 0x10465eb0
 	return true;
 }
 
-void TWeaponComponentOmniLight::InitInLevel() // FUNCTION: SHH 0x104660e0
+void TWeaponComponentOmniLight::InitInLevel() // FUNCTION: SHH 0x104660e0 // FUNCTION: SHH360 0x824bc9e8
 {
 }
 
-void TWeaponComponentOmniLight::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104660f0
+void TWeaponComponentOmniLight::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104660f0 // STUB: SHH360 0x824bc9f0
 {
 
 
@@ -60,7 +60,7 @@ void TWeaponComponentOmniLight::Tick(const TGTickParams& params) // FUNCTION: SH
 		m_omniLight->AddToRenderList(TRndScene::GetDefaultWorldListID());
 }
 
-void TWeaponComponentOmniLight::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10466290
+void TWeaponComponentOmniLight::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10466290 // FUNCTION: SHH360 0x824bcc60
 {
 	f.XML_Attr("On", m_bOn);
 	f.XML_Attr("Flicker", m_bFlicker);

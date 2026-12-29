@@ -44,7 +44,7 @@ struct TRndDecalInterface
 
 
 
-		DecalDataSet() // FUNCTION: SHH 0x110e8960
+		DecalDataSet() // FUNCTION: SHH 0x110e8960 // FUNCTION: SHH360 0x82911dd0
 			: m_pLightmap(TResource<TRndTexture>::Null)
 			, m_pGeometry(0)
 		{
@@ -64,7 +64,7 @@ struct TRndDecalInterface
 
 
 
-		void Clear() // FUNCTION: SHH 0x110e8790
+		void Clear() // FUNCTION: SHH 0x110e8790 // FUNCTION: SHH360 0x82911b70
 		{
 			m_pLightmap = TResource<TRndTexture>::Null;
 			if (m_pGeometry)
@@ -101,7 +101,7 @@ struct TRndDecalInterface
 
 
 
-		TDecal() // FUNCTION: SHH 0x110e87f0
+		TDecal() // FUNCTION: SHH 0x110e87f0 // FUNCTION: SHH360 0x82911e18
 			: m_decalMatrix(true)
 			, m_surfaceNormalACosTolerance(0.0f)
 			, m_includeNegativeTolerance(false)
@@ -130,13 +130,13 @@ struct TRndDecalInterface
 		float m_lifetime;
 		bool m_allowMerge;
 		bool IsFree() { return m_bFree; }
-		void SetUsed() // FUNCTION: SHH 0x110e85b0
+		void SetUsed() // FUNCTION: SHH 0x110e85b0 // FUNCTION: SHH360 0x82911bd8
 		{
 			ASSERT(m_bFree == true);
 			m_bFree = false;
 		}
 
-		void Clear() // FUNCTION: SHH 0x110e86d0
+		void Clear() // FUNCTION: SHH 0x110e86d0 // FUNCTION: SHH360 0x82911c30
 		{
 			m_fadeTimeMS = 0.0f;
 			m_remainingLifetime = 0.0f;
@@ -154,13 +154,13 @@ struct TRndDecalInterface
 
 
 
-		void SetBusy() // FUNCTION: SHH 0x110e8610
+		void SetBusy() // FUNCTION: SHH 0x110e8610 // FUNCTION: SHH360 0x82911cd0
 		{
 			ASSERT(!m_bIsBusy);
 			m_bIsBusy = true;
 		}
 
-		void ClearBusy() // FUNCTION: SHH 0x110e8670
+		void ClearBusy() // FUNCTION: SHH 0x110e8670 // FUNCTION: SHH360 0x82911d28
 		{
 			ASSERT(m_bIsBusy);
 			m_bIsBusy = false;
@@ -188,14 +188,14 @@ struct TRndDecalInterface
 
 
 
-inline void TRndDecalInterface::TDecal::SetHasBeenProcessed() // FUNCTION: SHH 0x1110b5a0
+inline void TRndDecalInterface::TDecal::SetHasBeenProcessed() // FUNCTION: SHH 0x1110b5a0 // STUB: SHH360 0x82928fc8
 {
 	ASSERT(!m_Processed);
 	m_Processed = true;
 }
 
 
-inline TRndDecalInterface::DecalDataSet* TRndDecalInterface::TDecal::GetNewDecalDataSet() // FUNCTION: SHH 0x1110b600
+inline TRndDecalInterface::DecalDataSet* TRndDecalInterface::TDecal::GetNewDecalDataSet() // FUNCTION: SHH 0x1110b600 // STUB: SHH360 0x82928f20
 {
 	if (m_UsedDecalCount >= s_MaxDecalSets)
 	{

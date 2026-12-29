@@ -33,13 +33,13 @@
 
 
 
-TAISensorSuppressed::TAISensorSuppressed() // FUNCTION: SHH 0x10694270
+TAISensorSuppressed::TAISensorSuppressed() // FUNCTION: SHH 0x10694270 // FUNCTION: SHH360 0x8263bce0
 {
 	m_fStimulationThreshold = 0.0f;
 	m_fStimulationMax = FLT_MAX;
 }
 
-TAISensorSuppressed::~TAISensorSuppressed() // FUNCTION: SHH 0x106942b0
+TAISensorSuppressed::~TAISensorSuppressed() // FUNCTION: SHH 0x106942b0 // FUNCTION: SHH360 0x8263bd38
 {
 
 }
@@ -52,12 +52,12 @@ TAISensorSuppressed::~TAISensorSuppressed() // FUNCTION: SHH 0x106942b0
 
 
 
-void TAISensorSuppressed::Save() // FUNCTION: SHH 0x106942d0
+void TAISensorSuppressed::Save() // FUNCTION: SHH 0x106942d0 // FUNCTION: SHH360 0x8263bd48
 {
 
 }
 
-void TAISensorSuppressed::Load() // FUNCTION: SHH 0x106942e0
+void TAISensorSuppressed::Load() // FUNCTION: SHH 0x106942e0 // FUNCTION: SHH360 0x8263bd50
 {
 
 }
@@ -70,7 +70,7 @@ void TAISensorSuppressed::Load() // FUNCTION: SHH 0x106942e0
 
 
 
-float TAISensorSuppressed::GetSenseDistSq(float fStimRadius) // FUNCTION: SHH 0x106942f0
+float TAISensorSuppressed::GetSenseDistSq(float fStimRadius) // FUNCTION: SHH 0x106942f0 // FUNCTION: SHH360 0x8263bd58
 {
 	return FLT_MAX;
 }
@@ -84,7 +84,7 @@ float TAISensorSuppressed::GetSenseDistSq(float fStimRadius) // FUNCTION: SHH 0x
 
 
 
-bool TAISensorSuppressed::StimulateSensor(TAIStimulusRecord* pStimulusRecord) // FUNCTION: SHH 0x10694310
+bool TAISensorSuppressed::StimulateSensor(TAIStimulusRecord* pStimulusRecord) // FUNCTION: SHH 0x10694310 // STUB: SHH360 0x8263bd68
 {
 	if (Parent::StimulateSensor(pStimulusRecord))
 	{
@@ -129,7 +129,7 @@ bool TAISensorSuppressed::StimulateSensor(TAIStimulusRecord* pStimulusRecord) //
 
 
 
-bool TAISensorSuppressed::IsSuppressorMyTarget(unsigned int hSuppressor) // FUNCTION: SHH 0x10694510
+bool TAISensorSuppressed::IsSuppressorMyTarget(unsigned int hSuppressor) // FUNCTION: SHH 0x10694510 // FUNCTION: SHH360 0x8263bee8
 {
 	if (hSuppressor && hSuppressor == m_pAI->GetBrain()->Get_TargetObject())
 	{
@@ -139,7 +139,7 @@ bool TAISensorSuppressed::IsSuppressorMyTarget(unsigned int hSuppressor) // FUNC
 
 }
 
-bool TAISensorSuppressed::IsSuppressorMyAlly(unsigned int hSuppressor) // FUNCTION: SHH 0x10694550
+bool TAISensorSuppressed::IsSuppressorMyAlly(unsigned int hSuppressor) // FUNCTION: SHH 0x10694550 // FUNCTION: SHH360 0x8263bf10
 {
 	if (!TAITools::ShouldAttack(m_pAI, hSuppressor, true))
 	{
@@ -158,7 +158,7 @@ bool TAISensorSuppressed::IsSuppressorMyAlly(unsigned int hSuppressor) // FUNCTI
 
 
 
-TAIWMFact* TAISensorSuppressed::CreateWorkingMemoryFact(TAIStimulusRecord* pStimRecord) // FUNCTION: SHH 0x10694580
+TAIWMFact* TAISensorSuppressed::CreateWorkingMemoryFact(TAIStimulusRecord* pStimRecord) // FUNCTION: SHH 0x10694580 // STUB: SHH360 0x8263bf48
 {
 
 
@@ -256,7 +256,7 @@ TAIWMFact* TAISensorSuppressed::CreateWorkingMemoryFact(TAIStimulusRecord* pStim
 
 
 
-void TAISensorSuppressed::SetFactTargetObject(TAIWMFact* pFact, TAIStimulusRecord* pStimRecord) // FUNCTION: SHH 0x10694ae0
+void TAISensorSuppressed::SetFactTargetObject(TAIWMFact* pFact, TAIStimulusRecord* pStimRecord) // FUNCTION: SHH 0x10694ae0 // FUNCTION: SHH360 0x8263c260
 {
 	if (!pFact || !pStimRecord)
 	{
@@ -277,7 +277,7 @@ void TAISensorSuppressed::SetFactTargetObject(TAIWMFact* pFact, TAIStimulusRecor
 
 
 
-void TAISensorSuppressed::FindUnstimulatedWorkingMemoryFacts(TArray<TAIWMFact *>* pFactList) // FUNCTION: SHH 0x10694b10
+void TAISensorSuppressed::FindUnstimulatedWorkingMemoryFacts(TArray<TAIWMFact *>* pFactList) // FUNCTION: SHH 0x10694b10 // FUNCTION: SHH360 0x8263c490
 {
 	if (!pFactList)
 	{
@@ -307,7 +307,7 @@ void TAISensorSuppressed::FindUnstimulatedWorkingMemoryFacts(TArray<TAIWMFact *>
 
 
 
-bool TAISensorSuppressed::DoComplexCheck(TAIStimulusRecord* pRecord, float& fRateModifier) // FUNCTION: SHH 0x10694bc0
+bool TAISensorSuppressed::DoComplexCheck(TAIStimulusRecord* pRecord, float& fRateModifier) // FUNCTION: SHH 0x10694bc0 // FUNCTION: SHH360 0x8263c2e8
 {
 	TVector start = pRecord->m_vStimulusPos;
 	TVector end = pRecord->m_vStimulusPos2;
@@ -355,4 +355,4 @@ bool TAISensorSuppressed::DoComplexCheck(TAIStimulusRecord* pRecord, float& fRat
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x106951d0 ??_ETAISensorSuppressed@@UAEPAXI@Z
+// FUNCTION: SHH 0x106951d0 ??_ETAISensorSuppressed@@UAEPAXI@Z // FUNCTION: SHH360 0x8263c288

@@ -15,8 +15,8 @@ struct TAIAStarNodeBase : public TAIObjectBase
 	{
 		m_AStarNodeID = (unsigned int)-1;
 	}
-	virtual ~TAIAStarNodeBase() {} // FUNCTION: SHH 0x105d82d0
-	void Reset() // FUNCTION: SHH 0x105da880
+	virtual ~TAIAStarNodeBase() {} // FUNCTION: SHH 0x105d82d0 // FUNCTION: SHH360 0x825b42b0
+	void Reset() // FUNCTION: SHH 0x105da880 // FUNCTION: SHH360 0x825b57b0
 	{
 		m_Fitness = FLT_MAX;
 		m_Goal = 0.0f;
@@ -34,8 +34,8 @@ struct TAIAStarNodeBase : public TAIObjectBase
 	TAIAStarNodeBase* m_pNext; /* +0x014 */
 	TAIAStarNodeBase* m_pPrev; /* +0x018 */
 	TAIAStarNodeBase* m_pAStarParent; /* +0x01C */
-	virtual void RenderDebug() {} // FUNCTION: SHH 0x105d8300
-	virtual void DebugText(TString& text) {} // FUNCTION: SHH 0x105d8310
+	virtual void RenderDebug() {} // FUNCTION: SHH 0x105d8300 // FUNCTION: SHH360 0x825b42c0
+	virtual void DebugText(TString& text) {} // FUNCTION: SHH 0x105d8310 // FUNCTION: SHH360 0x825b42c8
 }; // sizeof 0x20
 
 template <class TNode, class TMap>

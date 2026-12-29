@@ -36,7 +36,7 @@ bool TParticleSynthSlayerInterface::s_shouldApplyNoSectoringHint;
 
 
 
-TParticleSynthSlayerInterface::TParticleSynthSlayerInterface() // FUNCTION: SHH 0x10fe5070
+TParticleSynthSlayerInterface::TParticleSynthSlayerInterface() // FUNCTION: SHH 0x10fe5070 // FUNCTION: SHH360 0x8282a640
 {
 	Mem_PushCategory("Particle synth", MEMORYGROUP_PROGRAMMING);
 
@@ -53,13 +53,13 @@ TParticleSynthSlayerInterface::TParticleSynthSlayerInterface() // FUNCTION: SHH 
 }
 
 
-TParticleSynthSlayerInterface::~TParticleSynthSlayerInterface() // FUNCTION: SHH 0x10fe5180
+TParticleSynthSlayerInterface::~TParticleSynthSlayerInterface() // FUNCTION: SHH 0x10fe5180 // FUNCTION: SHH360 0x8282a750
 {
 }
 
 
 
-void TParticleSynthSlayerInterface::SetMatrixSeries(TMatrix4* pMatrices, int nMatrices) // FUNCTION: SHH 0x10fe5210
+void TParticleSynthSlayerInterface::SetMatrixSeries(TMatrix4* pMatrices, int nMatrices) // FUNCTION: SHH 0x10fe5210 // FUNCTION: SHH360 0x82826960
 {
 	m_pMatrixSeries = pMatrices;
 	m_nMatrixSeries = nMatrices;
@@ -67,7 +67,7 @@ void TParticleSynthSlayerInterface::SetMatrixSeries(TMatrix4* pMatrices, int nMa
 
 
 
-TResource<TFXTemplate> TParticleSynthSlayerInterface::Template_Lock(const char* pszTemplateName, TFXType aTemplateType) // FUNCTION: SHH 0x10fe5230
+TResource<TFXTemplate> TParticleSynthSlayerInterface::Template_Lock(const char* pszTemplateName, TFXType aTemplateType) // FUNCTION: SHH 0x10fe5230 // STUB: SHH360 0x82827740
 {
 	TResource_Base* pResource = 0;
 
@@ -87,7 +87,7 @@ TResource<TFXTemplate> TParticleSynthSlayerInterface::Template_Lock(const char* 
 
 
 
-TResource<TFXGroupTemplate> TParticleSynthSlayerInterface::Group_Lock(const char* pszGroupName) // FUNCTION: SHH 0x10fe52a0
+TResource<TFXGroupTemplate> TParticleSynthSlayerInterface::Group_Lock(const char* pszGroupName) // FUNCTION: SHH 0x10fe52a0 // FUNCTION: SHH360 0x828277a8
 {
 
 	TResource<TFXGroupTemplate> hGroup(ReadThroughTemplateCache(pszGroupName, RESOURCETYPE_PARTICLE_GROUP, true));
@@ -95,7 +95,7 @@ TResource<TFXGroupTemplate> TParticleSynthSlayerInterface::Group_Lock(const char
 	return hGroup;
 }
 
-bool TParticleSynthSlayerInterface::Group_IsLocked(const char* pszGroupName) // FUNCTION: SHH 0x10fe52e0
+bool TParticleSynthSlayerInterface::Group_IsLocked(const char* pszGroupName) // FUNCTION: SHH 0x10fe52e0 // STUB: SHH360 0x8282a8b8
 {
 	char lookupName[256];
 
@@ -107,7 +107,7 @@ bool TParticleSynthSlayerInterface::Group_IsLocked(const char* pszGroupName) // 
 
 
 
-TResource_Base* TParticleSynthSlayerInterface::ReadThroughTemplateCache(const char* filename, unsigned int type, bool bUseDefault) // FUNCTION: SHH 0x10fe5360
+TResource_Base* TParticleSynthSlayerInterface::ReadThroughTemplateCache(const char* filename, unsigned int type, bool bUseDefault) // FUNCTION: SHH 0x10fe5360 // STUB: SHH360 0x82826970
 {
 	TResource_Base* pTemplate = 0;
 	Mem_PushCategory("Particles", MEMORYGROUP_FX_UI);
@@ -144,7 +144,7 @@ TResource_Base* TParticleSynthSlayerInterface::ReadThroughTemplateCache(const ch
 
 
 
-int TParticleSynthSlayerInterface::Render(const TParticle* pList, TParticleRenderAttributes& attributes, IInstance* piInstance, const TMatrix4& tmWorldToCamera, const TMatrix4& tmObject, unsigned short renderList, bool bWireframe, bool linear) // FUNCTION: SHH 0x10fe55a0
+int TParticleSynthSlayerInterface::Render(const TParticle* pList, TParticleRenderAttributes& attributes, IInstance* piInstance, const TMatrix4& tmWorldToCamera, const TMatrix4& tmObject, unsigned short renderList, bool bWireframe, bool linear) // FUNCTION: SHH 0x10fe55a0 // STUB: SHH360 0x82828b48
 {
 	if (TRndDisplayManager::DebugRenderModeEnabled(RND_DEBUGMODE_NOPARTICLES)) return 0;
 	if (!pList) return 0;
@@ -387,7 +387,7 @@ int TParticleSynthSlayerInterface::Render(const TParticle* pList, TParticleRende
 
 
 
-int TParticleSynthSlayerInterface::Render(const TParticlePage* pList, TParticleRenderAttributes& attributes, IInstance* piInstance, const TMatrix4& tmWorldToCamera, const TMatrix4& tmObject, unsigned short renderList, bool bWireframe) // FUNCTION: SHH 0x10fe6bd0
+int TParticleSynthSlayerInterface::Render(const TParticlePage* pList, TParticleRenderAttributes& attributes, IInstance* piInstance, const TMatrix4& tmWorldToCamera, const TMatrix4& tmObject, unsigned short renderList, bool bWireframe) // FUNCTION: SHH 0x10fe6bd0 // FUNCTION: SHH360 0x82826a70
 {
 	return 0;
 }
@@ -399,7 +399,7 @@ int TParticleSynthSlayerInterface::Render(const TParticlePage* pList, TParticleR
 
 
 
-int TParticleSynthSlayerInterface::Render(TVector& center, float radius, TParticleRenderAttributes& attributes, IInstance* piInstance, const TMatrix4& tmWorldToCamera, const TMatrix4& tmObject, unsigned short renderList) // FUNCTION: SHH 0x10fe6be0
+int TParticleSynthSlayerInterface::Render(TVector& center, float radius, TParticleRenderAttributes& attributes, IInstance* piInstance, const TMatrix4& tmWorldToCamera, const TMatrix4& tmObject, unsigned short renderList) // FUNCTION: SHH 0x10fe6be0 // STUB: SHH360 0x82829968
 {
 	if (TRndDisplayManager::DebugRenderModeEnabled(RND_DEBUGMODE_NOPARTICLES) || attributes.m_ParticleCount <= 0 || attributes.m_pParticleGeom <= 0)
 		return 0;
@@ -553,14 +553,14 @@ int TParticleSynthSlayerInterface::Render(TVector& center, float radius, TPartic
 }
 
 
-TResource<TRndTexture> TParticleSynthSlayerInterface::Texture_Precache(const char* pszTextureName, bool bUseDefault) // FUNCTION: SHH 0x10fe7630
+TResource<TRndTexture> TParticleSynthSlayerInterface::Texture_Precache(const char* pszTextureName, bool bUseDefault) // FUNCTION: SHH 0x10fe7630 // STUB: SHH360 0x828277f0
 {
 	return TResource<TRndTexture>(ReadThroughTemplateCache(pszTextureName, RESOURCETYPE_TEXTURE, bUseDefault));
 }
 
 
 
-void TParticleSynthSlayerInterface::Texture_Uncache(TResource<TRndTexture>& hTexture) // FUNCTION: SHH 0x10fe7660
+void TParticleSynthSlayerInterface::Texture_Uncache(TResource<TRndTexture>& hTexture) // FUNCTION: SHH 0x10fe7660 // FUNCTION: SHH360 0x8282a3f8
 {
 	if (IStandard->base.pIF->Res())
 		IStandard->base.pIF->Res()->Unlock(hTexture.m_pResBase, false, false);
@@ -572,7 +572,7 @@ void TParticleSynthSlayerInterface::Texture_Uncache(TResource<TRndTexture>& hTex
 
 
 
-int TParticleSynthSlayerInterface::Texture_FrameCount(TResource<TRndTexture>& hndTexture) // FUNCTION: SHH 0x10fe76b0 // The texture accessor call reserves a different stack frame.
+int TParticleSynthSlayerInterface::Texture_FrameCount(TResource<TRndTexture>& hndTexture) // FUNCTION: SHH 0x10fe76b0 // The texture accessor call reserves a different stack frame. // FUNCTION: SHH360 0x82827848
 {
 	if (hndTexture.IsPtrValid())
 	{
@@ -584,7 +584,7 @@ int TParticleSynthSlayerInterface::Texture_FrameCount(TResource<TRndTexture>& hn
 
 
 
-void TParticleSynthSlayerInterface::Texture_GetSize(TResource<TRndTexture>& hndTexture, int& nWidth, int& nHeight) // FUNCTION: SHH 0x10fe7710 // The width and height accessor calls reserve different stack slots.
+void TParticleSynthSlayerInterface::Texture_GetSize(TResource<TRndTexture>& hndTexture, int& nWidth, int& nHeight) // FUNCTION: SHH 0x10fe7710 // The width and height accessor calls reserve different stack slots. // FUNCTION: SHH360 0x828278b0
 {
 	if (hndTexture.IsPtrValid())
 	{
@@ -604,7 +604,7 @@ void TParticleSynthSlayerInterface::Texture_GetSize(TResource<TRndTexture>& hndT
 
 
 
-TResource<TRndModel> TParticleSynthSlayerInterface::AllocMeshModelInst(const TString& strFilename) // FUNCTION: SHH 0x10fe77a0
+TResource<TRndModel> TParticleSynthSlayerInterface::AllocMeshModelInst(const TString& strFilename) // FUNCTION: SHH 0x10fe77a0 // STUB: SHH360 0x8282a288
 {
 	TResource<TRndModel> pModel;
 	bool lowresMesh = false;
@@ -639,7 +639,7 @@ TResource<TRndModel> TParticleSynthSlayerInterface::AllocMeshModelInst(const TSt
 
 
 
-void TParticleSynthSlayerInterface::FreeMeshModelInst(TResource<TRndModel>& pRndModel) // FUNCTION: SHH 0x10fe78e0
+void TParticleSynthSlayerInterface::FreeMeshModelInst(TResource<TRndModel>& pRndModel) // FUNCTION: SHH 0x10fe78e0 // STUB: SHH360 0x8282a430
 {
 
 
@@ -651,7 +651,7 @@ void TParticleSynthSlayerInterface::FreeMeshModelInst(TResource<TRndModel>& pRnd
 
 	IStandard->base.pIF->Res()->Unlock(pTemplate, false, false);
 }
-bool TParticleSynthSlayerInterface::GetMeshVector(TResource<TRndModel>& pRndModel, const TMatrix4& tmObject, TVector& vPosition, TVector& vNormal) // FUNCTION: SHH 0x10fe7a10
+bool TParticleSynthSlayerInterface::GetMeshVector(TResource<TRndModel>& pRndModel, const TMatrix4& tmObject, TVector& vPosition, TVector& vNormal) // FUNCTION: SHH 0x10fe7a10 // FUNCTION: SHH360 0x82826a78
 {
 	return false;
 
@@ -674,7 +674,7 @@ bool TParticleSynthSlayerInterface::GetMeshVector(TResource<TRndModel>& pRndMode
 
 
 
-int TParticleSynthSlayerInterface::QueryMeshCount(TResource<TRndModel>& pRndModel) const // FUNCTION: SHH 0x10fe7a20 // The resource assertion and inline model accessor frame still differ.
+int TParticleSynthSlayerInterface::QueryMeshCount(TResource<TRndModel>& pRndModel) const // FUNCTION: SHH 0x10fe7a20 // The resource assertion and inline model accessor frame still differ. // STUB: SHH360 0x82827938
 {
 
 
@@ -687,7 +687,7 @@ int TParticleSynthSlayerInterface::QueryMeshCount(TResource<TRndModel>& pRndMode
 
 
 
-const char* TParticleSynthSlayerInterface::QueryMeshName(TResource<TRndModel>& pRndModel, int idx) const // FUNCTION: SHH 0x10fe7b30
+const char* TParticleSynthSlayerInterface::QueryMeshName(TResource<TRndModel>& pRndModel, int idx) const // FUNCTION: SHH 0x10fe7b30 // STUB: SHH360 0x82827a08
 {
 
 
@@ -700,7 +700,7 @@ const char* TParticleSynthSlayerInterface::QueryMeshName(TResource<TRndModel>& p
 
 
 
-int TParticleSynthSlayerInterface::QueryBlendShapeCount(TResource<TRndModel>& pRndModel) const // FUNCTION: SHH 0x10fe7c50
+int TParticleSynthSlayerInterface::QueryBlendShapeCount(TResource<TRndModel>& pRndModel) const // FUNCTION: SHH 0x10fe7c50 // STUB: SHH360 0x82827bc0
 {
 
 
@@ -717,7 +717,7 @@ int TParticleSynthSlayerInterface::QueryBlendShapeCount(TResource<TRndModel>& pR
 
 
 
-const char* TParticleSynthSlayerInterface::QueryBlendShapeName(TResource<TRndModel>& pRndModel, int idx) const // FUNCTION: SHH 0x10fe7d70
+const char* TParticleSynthSlayerInterface::QueryBlendShapeName(TResource<TRndModel>& pRndModel, int idx) const // FUNCTION: SHH 0x10fe7d70 // STUB: SHH360 0x82827ca0
 {
 
 
@@ -733,15 +733,15 @@ const char* TParticleSynthSlayerInterface::QueryBlendShapeName(TResource<TRndMod
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10fe8b50 ??_ETParticleSynthInterface@@UAEPAXI@Z
-// FUNCTION: SHH 0x10fe8c10 ??_GTParticleSynthSlayerInterface@@UAEPAXI@Z
-// FUNCTION: SHH 0x10fe99e0 ??_GTRndVisualHintQueue@@UAEPAXI@Z
-// FUNCTION: SHH 0x10fe9ae0 ??_GTRndRenderable@@UAEPAXI@Z
-// FUNCTION: SHH 0x10fe9d50 ??_GTRndStaticRenderable@@UAEPAXI@Z
-// FUNCTION: SHH 0x10fe9d90 ??1TRndStaticRenderable@@UAE@XZ
-// FUNCTION: SHH 0x10fe9db0 ??_GTRndDynamicRenderable@@UAEPAXI@Z
-// FUNCTION: SHH 0x10fe9df0 ??1TRndDynamicRenderable@@UAE@XZ
-// FUNCTION: SHH 0x10fe9e20 ??_GTRndInstancedImmGeometry@@UAEPAXI@Z
+// FUNCTION: SHH 0x10fe8b50 ??_ETParticleSynthInterface@@UAEPAXI@Z // FUNCTION: SHH360 0x828268f8
+// FUNCTION: SHH 0x10fe8c10 ??_GTParticleSynthSlayerInterface@@UAEPAXI@Z // FUNCTION: SHH360 0x8282a848
+// FUNCTION: SHH 0x10fe99e0 ??_GTRndVisualHintQueue@@UAEPAXI@Z // FUNCTION: SHH360 0x82826148
+// FUNCTION: SHH 0x10fe9ae0 ??_GTRndRenderable@@UAEPAXI@Z // FUNCTION: SHH360 0x828275d8
+// FUNCTION: SHH 0x10fe9d50 ??_GTRndStaticRenderable@@UAEPAXI@Z // FUNCTION: SHH360 0x82828760
+// FUNCTION: SHH 0x10fe9d90 ??1TRndStaticRenderable@@UAE@XZ // FUNCTION: SHH360 0x82827730
+// FUNCTION: SHH 0x10fe9db0 ??_GTRndDynamicRenderable@@UAEPAXI@Z // FUNCTION: SHH360 0x82828978
+// FUNCTION: SHH 0x10fe9df0 ??1TRndDynamicRenderable@@UAE@XZ // FUNCTION: SHH360 0x82827738
+// FUNCTION: SHH 0x10fe9e20 ??_GTRndInstancedImmGeometry@@UAEPAXI@Z // FUNCTION: SHH360 0x82828b08
 
 
 
@@ -777,6 +777,6 @@ const char* TParticleSynthSlayerInterface::QueryBlendShapeName(TResource<TRndMod
 
 
 
-// FUNCTION: SHH 0x10fe9e50 ?SetData@TRndImmStreamAPI@@QAEXPAX@Z
-// FUNCTION: SHH 0x10fe9ed0 ?Set@TParticleStream@@QAEXABUTParticle@@@Z
-// FUNCTION: SHH 0x10fea090 ?SetBits@TRndSMData@@AAEXI@Z
+// FUNCTION: SHH 0x10fe9e50 ?SetData@TRndImmStreamAPI@@QAEXPAX@Z // STUB: SHH360 0x82826658
+// FUNCTION: SHH 0x10fe9ed0 ?Set@TParticleStream@@QAEXABUTParticle@@@Z // STUB: SHH360 0x82826768
+// FUNCTION: SHH 0x10fea090 ?SetBits@TRndSMData@@AAEXI@Z // FUNCTION: SHH360 0x828262a0

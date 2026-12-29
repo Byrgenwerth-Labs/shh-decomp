@@ -12,15 +12,15 @@
 
 
 
-TCamComConstPosFocOffset::TCamComConstPosFocOffset() : m_smoothTimeGunOut(1.0f), m_smoothTimeGunAway(1.0f) // FUNCTION: SHH 0x10d228c0
+TCamComConstPosFocOffset::TCamComConstPosFocOffset() : m_smoothTimeGunOut(1.0f), m_smoothTimeGunAway(1.0f) // FUNCTION: SHH 0x10d228c0 // FUNCTION: SHH360 0x82a75070
 {
 }
 
-TCamComConstPosFocOffset::~TCamComConstPosFocOffset() // FUNCTION: SHH 0x10d22900
+TCamComConstPosFocOffset::~TCamComConstPosFocOffset() // FUNCTION: SHH 0x10d22900 // FUNCTION: SHH360 0x82a750f8
 {
 }
 
-void TCamComConstPosFocOffset::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d22920
+void TCamComConstPosFocOffset::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10d22920 // FUNCTION: SHH360 0x82a75708
 {
 	f.XML_Element("CamRelOffsetGun", m_camRelOffsetGun, 0, "id");
 	f.XML_Element("CamRelOffsetNoGun", m_camRelOffsetNoGun, 0, "id");
@@ -30,7 +30,7 @@ void TCamComConstPosFocOffset::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTI
 }
 
 
-bool TCamComConstPosFocOffset::IsGunOut() // FUNCTION: SHH 0x10d22990
+bool TCamComConstPosFocOffset::IsGunOut() // FUNCTION: SHH 0x10d22990 // STUB: SHH360 0x82a752a0
 {
 	bool bGunOut = false;
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
@@ -50,14 +50,14 @@ bool TCamComConstPosFocOffset::IsGunOut() // FUNCTION: SHH 0x10d22990
 
 	return bGunOut;
 }
-void TCamComConstPosFocOffset::Trigger() // FUNCTION: SHH 0x10d22a30
+void TCamComConstPosFocOffset::Trigger() // FUNCTION: SHH 0x10d22a30 // FUNCTION: SHH360 0x82a75380
 {
 	m_camRelOffsetVel.Zero();
 	m_curCamRelOffset = IsGunOut() ? m_camRelOffsetGun : m_camRelOffsetNoGun;
 
 }
 
-void TCamComConstPosFocOffset::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10d22ac0
+void TCamComConstPosFocOffset::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10d22ac0 // STUB: SHH360 0x82a753e8
 {
 	bool bGunOut = IsGunOut();
 	m_curCamRelOffset = Smooth(m_curCamRelOffset, bGunOut ? m_camRelOffsetGun : m_camRelOffsetNoGun, m_camRelOffsetVel, bGunOut ? m_smoothTimeGunOut : m_smoothTimeGunAway, modified.m_elapsed);
@@ -70,11 +70,11 @@ void TCamComConstPosFocOffset::ModifyCameraData(TCamData& modified, TControlInpu
 	Matrix3Transform(&vWorldOffset, &camMtx, &m_curCamRelOffset);
 	modified.m_pos += vWorldOffset;
 	modified.m_foc += vWorldOffset;
-}void TCamComConstPosFocOffset::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10d22cc0
+}void TCamComConstPosFocOffset::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10d22cc0 // FUNCTION: SHH360 0x82a75590
 {
 	dStrings.Add(TColorString(g_colorCyan, "    << CONSTPOSFOCOFFSET >>"));
 	dStrings.Add(TColorString(g_colorWhite, TString("      Camera-relative offset (gun): <%.3f %.3f %.3f>", m_camRelOffsetGun.x, m_camRelOffsetGun.y, m_camRelOffsetGun.z)));
 	dStrings.Add(TColorString(g_colorWhite, TString("      Camera-relative offset (no gun): <%.3f %.3f %.3f>", m_camRelOffsetNoGun.x, m_camRelOffsetNoGun.y, m_camRelOffsetNoGun.z)));
-}// FUNCTION: SHH 0x10d233a0 ??_GTCamComConstPosFocOffset@@UAEPAXI@Z // Body requires reconstruction. 
+}// FUNCTION: SHH 0x10d233a0 ??_GTCamComConstPosFocOffset@@UAEPAXI@Z // Body requires reconstruction.  // FUNCTION: SHH360 0x82a75240
 
 // FUNCTION: SHH 0x10d22f50 static ValidateName

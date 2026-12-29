@@ -9,7 +9,7 @@
 
 
 
-net_tools::TIPAddress net_tools::ip::GetHostByName(const char* hostName) // FUNCTION: SHH 0x111b8570
+net_tools::TIPAddress net_tools::ip::GetHostByName(const char* hostName) // FUNCTION: SHH 0x111b8570 // STUB: SHH360 0x829f5d20
 {
 	hostent* host = gethostbyname(hostName);
 	if (!host)
@@ -21,7 +21,7 @@ net_tools::TIPAddress net_tools::ip::GetHostByName(const char* hostName) // FUNC
 
 }
 
-TString net_tools::ip::GetHostByAddress(const net_tools::TIPAddress& addr) // FUNCTION: SHH 0x111b85c0
+TString net_tools::ip::GetHostByAddress(const net_tools::TIPAddress& addr) // FUNCTION: SHH 0x111b85c0 // STUB: SHH360 0x829f5d50
 {
 	TString strAddr = TIPAddress::GenerateIPString(addr);
 	hostent* host = gethostbyaddr(*strAddr, strAddr.Length(), AF_INET);

@@ -35,7 +35,7 @@ struct TRndPortal
 	TResource<TRndSector> GetAdjacentSector();
 };
 
-inline TIDString TRndPortal::Name() // FUNCTION: SHH 0x110fd990
+inline TIDString TRndPortal::Name() // FUNCTION: SHH 0x110fd990 // FUNCTION: SHH360 0x8291e370
 {
 	return TIDString(m_pName);
 }
@@ -51,7 +51,7 @@ inline TRndPortal::~TRndPortal()
 	m_pVolumeHull = 0;
 }
 
-inline TRndPortal::TRndPortal() // FUNCTION: SHH 0x110fdf70
+inline TRndPortal::TRndPortal() // FUNCTION: SHH 0x110fdf70 // STUB: SHH360 0x8291f8a0
 {
 	m_pName = 0;
 	m_pAdjacentSectorName[0] = 0;
@@ -67,7 +67,7 @@ inline TRndPortal::TRndPortal() // FUNCTION: SHH 0x110fdf70
 		m_bIsEnabled[i] = true;
 }
 
-inline void TRndPortal::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110fd430
+inline void TRndPortal::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110fd430 // STUB: SHH360 0x8291f968
 {
 	if (archive.version > 0xb0001)
 	{

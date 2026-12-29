@@ -49,7 +49,7 @@ static const char* s_szModeNames[] =
 
 
 
-INSTANCE_IMPLEMENT(IAttackOpportunity, IAIHint) // FUNCTION: SHH 0x106bd520 // FUNCTION: SHH 0x106bd530 // FUNCTION: SHH 0x106bd540 // FUNCTION: SHH 0x106bd550 // FUNCTION: SHH 0x106bd560
+INSTANCE_IMPLEMENT(IAttackOpportunity, IAIHint) // FUNCTION: SHH 0x106bd520 // FUNCTION: SHH 0x106bd530 // FUNCTION: SHH 0x106bd540 // FUNCTION: SHH 0x106bd550 // FUNCTION: SHH 0x106bd560 // FUNCTION: SHH360 0x82655060 // FUNCTION: SHH360 0x82655070 // FUNCTION: SHH360 0x82655080 // FUNCTION: SHH360 0x82655088 // STUB: SHH360 0x82655098
 
 
 
@@ -69,14 +69,14 @@ INSTANCE_IMPLEMENT(IAttackOpportunity, IAIHint) // FUNCTION: SHH 0x106bd520 // F
 
 
 
-IAttackOpportunity::IAttackOpportunity() : m_eMode(MODE_AttackObject), m_usageFlags(USAGE_NoFlags), m_fAttackerRangeToEnemy(FLT_MAX), m_fFOVToEnemy(360.0f), m_fFOVToAttacker(360.0f), m_pAttackObj(0), m_fAttackObjRangeToEnemy(240.0f), m_pAttackerInRegion(0), m_pEnemyInRegion(0), m_vVisibilityPos(0.0f, 0.0f, 0.0f) // FUNCTION: SHH 0x106bd5a0
+IAttackOpportunity::IAttackOpportunity() : m_eMode(MODE_AttackObject), m_usageFlags(USAGE_NoFlags), m_fAttackerRangeToEnemy(FLT_MAX), m_fFOVToEnemy(360.0f), m_fFOVToAttacker(360.0f), m_pAttackObj(0), m_fAttackObjRangeToEnemy(240.0f), m_pAttackerInRegion(0), m_pEnemyInRegion(0), m_vVisibilityPos(0.0f, 0.0f, 0.0f) // FUNCTION: SHH 0x106bd5a0 // FUNCTION: SHH360 0x826552a8
 {
 	m_eUrgency = MOVEURGENCY_Run;
 
 
 }
 
-IAttackOpportunity::~IAttackOpportunity() // FUNCTION: SHH 0x106bd6b0
+IAttackOpportunity::~IAttackOpportunity() // FUNCTION: SHH 0x106bd6b0 // FUNCTION: SHH360 0x82655460
 {
 
 }
@@ -89,7 +89,7 @@ IAttackOpportunity::~IAttackOpportunity() // FUNCTION: SHH 0x106bd6b0
 
 
 
-bool IAttackOpportunity::Init() // FUNCTION: SHH 0x106bd6d0
+bool IAttackOpportunity::Init() // FUNCTION: SHH 0x106bd6d0 // FUNCTION: SHH360 0x82655610
 {
 	if (!Parent::Init())
 	{
@@ -116,7 +116,7 @@ bool IAttackOpportunity::Init() // FUNCTION: SHH 0x106bd6d0
 
 
 
-void IAttackOpportunity::InitInLevel() // FUNCTION: SHH 0x106bd7e0
+void IAttackOpportunity::InitInLevel() // FUNCTION: SHH 0x106bd7e0 // STUB: SHH360 0x826556d8
 {
 	Parent::InitInLevel();
 
@@ -144,7 +144,7 @@ void IAttackOpportunity::InitInLevel() // FUNCTION: SHH 0x106bd7e0
 
 
 
-bool IAttackOpportunity::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest, THintUsageResponse* pResponse, EAITacticsStrictnessLevel eStrictness) // FUNCTION: SHH 0x106bd8c0
+bool IAttackOpportunity::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest, THintUsageResponse* pResponse, EAITacticsStrictnessLevel eStrictness) // FUNCTION: SHH 0x106bd8c0 // STUB: SHH360 0x826557e8
 {
 	unsigned int hTarget = 0;
 
@@ -277,7 +277,7 @@ bool IAttackOpportunity::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pR
 
 
 
-void IAttackOpportunity::Prop_Serialize() // FUNCTION: SHH 0x106bdde0
+void IAttackOpportunity::Prop_Serialize() // FUNCTION: SHH 0x106bdde0 // FUNCTION: SHH360 0x82655df8
 {
 	Parent::Prop_Serialize();
 
@@ -312,7 +312,7 @@ void IAttackOpportunity::Prop_Serialize() // FUNCTION: SHH 0x106bdde0
 
 }
 
-void IAttackOpportunity::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x106be1b0
+void IAttackOpportunity::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTION: SHH 0x106be1b0 // STUB: SHH360 0x82655b58
 {
 	Parent::SlayEd_QueryDrawInfo(dList);
 
@@ -339,11 +339,11 @@ const char* IAttackOpportunity::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x106beb80 ??_GIAttackOpportunity@@UAEPAXI@Z
-// FUNCTION: SHH 0x106befd0 ??_E?$TScriptDefTemplate@UIAttackOpportunity@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x106bec80 ?CreateInstance@?$TScriptDefTemplate@UIAttackOpportunity@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x106bee00 ?GetTypeInfo@?$TScriptDefTemplate@UIAttackOpportunity@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x106bee30 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAttackOpportunity@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x106beb80 ??_GIAttackOpportunity@@UAEPAXI@Z // FUNCTION: SHH360 0x826555b0
+// FUNCTION: SHH 0x106befd0 ??_E?$TScriptDefTemplate@UIAttackOpportunity@@@@UAEPAXI@Z // STUB: SHH360 0x82655208
+// FUNCTION: SHH 0x106bec80 ?CreateInstance@?$TScriptDefTemplate@UIAttackOpportunity@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82655130
+// FUNCTION: SHH 0x106bee00 ?GetTypeInfo@?$TScriptDefTemplate@UIAttackOpportunity@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82655470
+// FUNCTION: SHH 0x106bee30 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAttackOpportunity@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826554a8
 
-// FUNCTION: SHH 0x106bebc0 ??$Prop_AddInstPtr@UIAIHintRegion@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIAIHintRegion@@@@G@Z
+// FUNCTION: SHH 0x106bebc0 ??$Prop_AddInstPtr@UIAIHintRegion@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIAIHintRegion@@@@G@Z // FUNCTION: SHH360 0x82655d50
 template TProperty* TScriptDef::Prop_AddInstPtr<IAIHintRegion>(const char*, IInstancePtr<IAIHintRegion>&, unsigned short);

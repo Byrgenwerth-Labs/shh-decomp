@@ -17,7 +17,7 @@
 
 static const char* RESPONSE_TYPES[] = { "No Collision", "Stick", "Bounce", 0 };
 
-ChunkSystem::TSharedPhysicsProperties::TSharedPhysicsProperties() // FUNCTION: SHH 0x105050f0
+ChunkSystem::TSharedPhysicsProperties::TSharedPhysicsProperties() // FUNCTION: SHH 0x105050f0 // FUNCTION: SHH360 0x82525e50
 	: m_gravityScale(1.0f), m_frictionFactor(0.25f), m_class(PHYSICS_CLASS_PLAYER), m_responseType(RESP_Bounce)
 {}
 
@@ -29,7 +29,7 @@ ChunkSystem::TSharedPhysicsProperties::TSharedPhysicsProperties() // FUNCTION: S
 
 
 
-void ChunkSystem::TSharedPhysicsProperties::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10505140
+void ChunkSystem::TSharedPhysicsProperties::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10505140 // FUNCTION: SHH360 0x82525eb0
 {
 	pScriptDef->Prop_AddFlt("Gravity Scale", m_gravityScale, 0, 0.0f, 1.0f);
 	pScriptDef->Prop_AddFlt("Friction Factor", m_frictionFactor, 0, 0.0f, 1.0f)->SetHelpText("Bounciness: 0 = none, 1 = perfect");
@@ -37,7 +37,7 @@ void ChunkSystem::TSharedPhysicsProperties::Prop_Serialize(TScriptDef* pScriptDe
 	pScriptDef->Prop_AddDrp("Response Type", reinterpret_cast<unsigned int&>(m_responseType), 0, RESPONSE_TYPES, 3);
 }
 
-void ChunkSystem::TSharedPhysicsProperties::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x105051e0
+void ChunkSystem::TSharedPhysicsProperties::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x105051e0 // STUB: SHH360 0x82526ac8
 {
 	f.XML_Attr("GravityScale", m_gravityScale);
 	f.XML_Attr("FrictionFactor", m_frictionFactor);
@@ -57,35 +57,35 @@ void ChunkSystem::TSharedPhysicsProperties::XML_Serialize(TXMLPropertyFormatter&
 	}
 }
 
-ChunkSystem::TPhysicsProperties::TPhysicsProperties() // FUNCTION: SHH 0x105054a0
+ChunkSystem::TPhysicsProperties::TPhysicsProperties() // FUNCTION: SHH 0x105054a0 // FUNCTION: SHH360 0x82526248
 {
 	Reset();
 }
 
-void ChunkSystem::TPhysicsProperties::Reset() // FUNCTION: SHH 0x105054c0
+void ChunkSystem::TPhysicsProperties::Reset() // FUNCTION: SHH 0x105054c0 // FUNCTION: SHH360 0x82525f98
 {
 	m_mass = 10.0f;
 }
 
-void ChunkSystem::TPhysicsProperties::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x105054e0
+void ChunkSystem::TPhysicsProperties::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x105054e0 // FUNCTION: SHH360 0x82525fa8
 {
 	pScriptDef->Prop_AddFlt("Mass", m_mass, 0, 0.0f, 1.0e38f);
 }
 
-void ChunkSystem::TPhysicsProperties::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10505520
+void ChunkSystem::TPhysicsProperties::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10505520 // FUNCTION: SHH360 0x82526c70
 {
 	f.XML_Attr("Mass", m_mass);
 	if (f.XML_IsReading() && m_mass < 0.0)
 		m_mass = 0.0f;
 }
-void ChunkSystem::TChunkEffectProperties::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10505590
+void ChunkSystem::TChunkEffectProperties::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10505590 // FUNCTION: SHH360 0x82525fe0
 {
 	pScriptDef->Prop_AddDrpIDStr("FX ID", m_fxId, 0, IFXHandleManager::GetStringTable()->GetIDList())->SetHelpText("This refers to a group with the IDS_FX key in the fx_strings file.")->nSlayEdPropType = 3;
 	pScriptDef->Prop_AddFlt("Lifetime", m_lifetime, 0, 0.0f, 1.0e38f)->SetHelpText("Time the effect will last. 0 = until the chunk dies");
 }
 
 
-void ChunkSystem::TChunkEffectProperties::PreCache() // FUNCTION: SHH 0x10505620
+void ChunkSystem::TChunkEffectProperties::PreCache() // FUNCTION: SHH 0x10505620 // FUNCTION: SHH360 0x82526080
 {
 	if (!m_fxId.IsEmpty())
 	{
@@ -100,7 +100,7 @@ void ChunkSystem::TChunkEffectProperties::PreCache() // FUNCTION: SHH 0x10505620
 	}
 }
 
-void ChunkSystem::TChunkEffectProperties::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10505770
+void ChunkSystem::TChunkEffectProperties::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10505770 // FUNCTION: SHH360 0x82526cf8
 {
 	f.XML_Attr("FX", m_fxId);
 	f.XML_Attr("FXLifeTime", m_lifetime);
@@ -117,16 +117,16 @@ void ChunkSystem::TChunkEffectProperties::XML_Serialize(TXMLPropertyFormatter& f
 
 
 
-ChunkSystem::TChunkSetupProperties::TChunkSetupProperties() // FUNCTION: SHH 0x105057b0
+ChunkSystem::TChunkSetupProperties::TChunkSetupProperties() // FUNCTION: SHH 0x105057b0 // FUNCTION: SHH360 0x82526258
 	: m_angularVelocity(180.0f), m_angularVelocityDeviation(180.0f), m_speed(0.0f), m_speedDeviation(0.0f), m_lifespan(1.2f), m_lifespanDeviation(0.0f), m_fadeTime(1.2f), m_fadeDeviation(0.0f), m_velocitySource(0), m_chunkFlags(1), bLandBeforeFade(false), bRandomOrientation(false), bAddBlendMode(false), bOverrideColor(false), bAutoVelocity(false), bFrozen(false)
 {}
 
-bool ChunkSystem::TChunkSetupProperties::Init() // FUNCTION: SHH 0x10505940
+bool ChunkSystem::TChunkSetupProperties::Init() // FUNCTION: SHH 0x10505940 // FUNCTION: SHH360 0x82526178
 {
 	return true;
 }
 
-void ChunkSystem::TChunkSetupProperties::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10505950
+void ChunkSystem::TChunkSetupProperties::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10505950 // FUNCTION: SHH360 0x82526720
 {
 	pScriptDef->Prop_AddFlt("Lifespan", m_lifespan, 0, 0.0f, 1.0e38f);
 	pScriptDef->Prop_AddFlt("Lifespan Deviation", m_lifespanDeviation, 0, 0.0f, 1.0e38f);
@@ -150,7 +150,7 @@ void ChunkSystem::TChunkSetupProperties::Prop_Serialize(TScriptDef* pScriptDef) 
 
 }
 
-void ChunkSystem::TChunkSetupProperties::SetupChunk(ChunkSystem::TChunk* chunk, IObject* source) const // FUNCTION: SHH 0x10505cc0
+void ChunkSystem::TChunkSetupProperties::SetupChunk(ChunkSystem::TChunk* chunk, IObject* source) const // FUNCTION: SHH 0x10505cc0 // STUB: SHH360 0x82526328
 {
 	if (!(m_chunkFlags & 0x20))
 	{
@@ -199,13 +199,13 @@ void ChunkSystem::TChunkSetupProperties::SetupChunk(ChunkSystem::TChunk* chunk, 
 		chunk->m_collideChunkEffect = new TChunkEffect(m_collideEffectProps);
 }
 
-void ChunkSystem::TChunkSetupProperties::PreCache() // FUNCTION: SHH 0x10506580
+void ChunkSystem::TChunkSetupProperties::PreCache() // FUNCTION: SHH 0x10506580 // FUNCTION: SHH360 0x82526180
 {
 	m_effectProps.PreCache();
 	m_collideEffectProps.PreCache();
 }
 
-void ChunkSystem::TChunkSetupProperties::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x105065b0
+void ChunkSystem::TChunkSetupProperties::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x105065b0 // FUNCTION: SHH360 0x82527588
 {
 	f.XML_Attr("AngularVelocity", m_angularVelocity);
 	f.XML_Attr("AngularVelocityDeviation", m_angularVelocityDeviation);
@@ -251,6 +251,6 @@ void ChunkSystem::TChunkSetupProperties::XML_Serialize(TXMLPropertyFormatter& f)
 			m_chunkFlags |= 0x20;
 	}
 }
-// FUNCTION: SHH 0x10506f20 ??$XML_Element@UTChunkEffectProperties@ChunkSystem@@@TXMLPropertyFormatter@@QAEXPBDAAUTChunkEffectProperties@ChunkSystem@@00@Z
-// FUNCTION: SHH 0x10507060 ??$XML_Element@UTChunkEffectProperties@ChunkSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTChunkEffectProperties@ChunkSystem@@11@Z
+// FUNCTION: SHH 0x10506f20 ??$XML_Element@UTChunkEffectProperties@ChunkSystem@@@TXMLPropertyFormatter@@QAEXPBDAAUTChunkEffectProperties@ChunkSystem@@00@Z // STUB: SHH360 0x825274d8
+// FUNCTION: SHH 0x10507060 ??$XML_Element@UTChunkEffectProperties@ChunkSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTChunkEffectProperties@ChunkSystem@@11@Z // FUNCTION: SHH360 0x825272b0
 // FUNCTION: SHH 0x105067f0 static ValidateName

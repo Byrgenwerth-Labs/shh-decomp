@@ -10,7 +10,7 @@ enum
 	HIT_LOCATION_DIRECTION_MASK = 0x880F00,
 	HIT_LOCATION_BODY_MASK = 0x7777F000
 };
-bool THitLocations::MatchTableFlags(unsigned int hitFlags, unsigned int tableFlags) // FUNCTION: SHH 0x10703770
+bool THitLocations::MatchTableFlags(unsigned int hitFlags, unsigned int tableFlags) // FUNCTION: SHH 0x10703770 // FUNCTION: SHH360 0x82684460
 {
 
 
@@ -29,7 +29,7 @@ bool THitLocations::MatchTableFlags(unsigned int hitFlags, unsigned int tableFla
 	return true;
 }
 
-unsigned int THitLocations::NameToFlag(const char* pName) // FUNCTION: SHH 0x107037d0
+unsigned int THitLocations::NameToFlag(const char* pName) // FUNCTION: SHH 0x107037d0 // FUNCTION: SHH360 0x82685518
 {
 	if (!*pName)
 		return 0;
@@ -60,7 +60,7 @@ unsigned int THitLocations::NameToFlag(const char* pName) // FUNCTION: SHH 0x107
 
 
 
-const char* THitLocations::FlagToName(unsigned int location) // FUNCTION: SHH 0x10703980
+const char* THitLocations::FlagToName(unsigned int location) // FUNCTION: SHH 0x10703980 // FUNCTION: SHH360 0x826844c0
 {
 	for (int i = 0; m_hitLocationMember[i].pDesc; ++i)
 	{
@@ -77,7 +77,7 @@ const char* THitLocations::FlagToName(unsigned int location) // FUNCTION: SHH 0x
 }
 
 
-TString THitLocations::FlagToNames(unsigned int location) // FUNCTION: SHH 0x10703a10
+TString THitLocations::FlagToNames(unsigned int location) // FUNCTION: SHH 0x10703a10 // FUNCTION: SHH360 0x82684558
 {
 	TString names;
 	for (int i = 0; m_hitLocationMember[i].pDesc; ++i)
@@ -278,7 +278,7 @@ static const TIDString s_idLUpperArm = TIDStringLiteral("LUPPERARM");
 static const TIDString s_idLForearm = TIDStringLiteral("LFOREARM");
 static const TIDString s_idLHand = TIDStringLiteral("LHAND");
 static const TIDString s_idArm = TIDStringLiteral("ARM");
-unsigned int THitLocations::NameToFlag(const TIDString& name) // FUNCTION: SHH 0x10703b10
+unsigned int THitLocations::NameToFlag(const TIDString& name) // FUNCTION: SHH 0x10703b10 // STUB: SHH360 0x82684610
 {
 	if (name == s_idFront) return 0x100;
 	if (name == s_idBack) return 0x800;
@@ -358,17 +358,17 @@ unsigned int THitLocations::NameToFlag(const TIDString& name) // FUNCTION: SHH 0
 
 
 
-// FUNCTION: SHH 0x107041d0 ??0?$THashString@I$0EN@@@QAE@_NH@Z
-// FUNCTION: SHH 0x10704330 ?Find@?$THashString@I$0EN@@@QBE_NAAIPBD@Z
+// FUNCTION: SHH 0x107041d0 ??0?$THashString@I$0EN@@@QAE@_NH@Z // FUNCTION: SHH360 0x82685280
+// FUNCTION: SHH 0x10704330 ?Find@?$THashString@I$0EN@@@QBE_NAAIPBD@Z // FUNCTION: SHH360 0x82685090
 template bool THashString<unsigned int, 77>::Find(unsigned int&, const char*) const;
-// FUNCTION: SHH 0x107043f0 ?Insert@?$THashString@I$0EN@@@QAEXPBDI@Z
-// FUNCTION: SHH 0x107048d0 ?PreAllocate@?$THashAllocator@I@@QAEXH@Z
+// FUNCTION: SHH 0x107043f0 ?Insert@?$THashString@I$0EN@@@QAEXPBDI@Z // FUNCTION: SHH360 0x82685128
+// FUNCTION: SHH 0x107048d0 ?PreAllocate@?$THashAllocator@I@@QAEXH@Z // FUNCTION: SHH360 0x82684f50
 
 
-// FUNCTION: SHH 0x107045b0 ??_G?$THashString@I$0EN@@@UAEPAXI@Z
-// FUNCTION: SHH 0x107045f0 ??1?$THashString@I$0EN@@@UAE@XZ
-// FUNCTION: SHH 0x107046b0 ?HashKey@?$THashString@I$0EN@@@QBEIPBD@Z
-// FUNCTION: SHH 0x10704780 ?Clear@?$THashString@I$0EN@@@QAEXXZ
+// FUNCTION: SHH 0x107045b0 ??_G?$THashString@I$0EN@@@UAEPAXI@Z // FUNCTION: SHH360 0x826854c8
+// FUNCTION: SHH 0x107045f0 ??1?$THashString@I$0EN@@@UAE@XZ // FUNCTION: SHH360 0x82685448
+// FUNCTION: SHH 0x107046b0 ?HashKey@?$THashString@I$0EN@@@QBEIPBD@Z // FUNCTION: SHH360 0x82684e60
+// FUNCTION: SHH 0x10704780 ?Clear@?$THashString@I$0EN@@@QAEXXZ // FUNCTION: SHH360 0x82685340
 
 template THashString<unsigned int, 77>::~THashString();
 template unsigned int THashString<unsigned int, 77>::HashKey(char const*)const ;

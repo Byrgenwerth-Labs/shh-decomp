@@ -1901,7 +1901,7 @@ lzo_full_align_t;
 #if !defined(MINILZO_CFG_SKIP_LZO_PTR)
 
 LZO_PUBLIC(lzo_uintptr_t)
-__lzo_ptr_linear(const lzo_voidp ptr) // FUNCTION: SHH 0x10c9bac0
+__lzo_ptr_linear(const lzo_voidp ptr) // FUNCTION: SHH 0x10c9bac0 // FUNCTION: SHH360 0x82c0b138
 {
     lzo_uintptr_t p;
 
@@ -1915,7 +1915,7 @@ __lzo_ptr_linear(const lzo_voidp ptr) // FUNCTION: SHH 0x10c9bac0
 }
 
 LZO_PUBLIC(unsigned)
-__lzo_align_gap(const lzo_voidp ptr, lzo_uint size) // FUNCTION: SHH 0x10c9bae0
+__lzo_align_gap(const lzo_voidp ptr, lzo_uint size) // FUNCTION: SHH 0x10c9bae0 // FUNCTION: SHH360 0x82c0b140
 {
 #if defined(__LZO_UINTPTR_T_IS_POINTER)
     size_t n = (size_t) ptr;
@@ -1953,7 +1953,7 @@ const char __lzo_copyright[] =
 #endif
 
 LZO_PUBLIC(const lzo_bytep)
-lzo_copyright(void) // FUNCTION: SHH 0x10c9bb20
+lzo_copyright(void) // FUNCTION: SHH 0x10c9bb20 // FUNCTION: SHH360 0x82c0b160
 {
 #if (LZO_OS_DOS16 && LZO_CC_TURBOC)
     return (lzo_voidp) __lzo_copyright;
@@ -1963,19 +1963,19 @@ lzo_copyright(void) // FUNCTION: SHH 0x10c9bb20
 }
 
 LZO_PUBLIC(unsigned)
-lzo_version(void) // FUNCTION: SHH 0x10c9bb30
+lzo_version(void) // FUNCTION: SHH 0x10c9bb30 // FUNCTION: SHH360 0x82c0b170
 {
     return LZO_VERSION;
 }
 
 LZO_PUBLIC(const char *)
-lzo_version_string(void) // FUNCTION: SHH 0x10c9bb40
+lzo_version_string(void) // FUNCTION: SHH 0x10c9bb40 // FUNCTION: SHH360 0x82c0b198
 {
     return LZO_VERSION_STRING;
 }
 
 LZO_PUBLIC(const char *)
-lzo_version_date(void) // FUNCTION: SHH 0x10c9bb50
+lzo_version_date(void) // FUNCTION: SHH 0x10c9bb50 // FUNCTION: SHH360 0x82c0b1a8
 {
     return LZO_VERSION_DATE;
 }
@@ -2002,7 +2002,7 @@ _lzo_version_date(void) // FUNCTION: SHH 0x10c9bb70
 #define LZO_DO16(buf,i) LZO_DO8(buf,i); LZO_DO8(buf,i+8);
 
 LZO_PUBLIC(lzo_uint32)
-lzo_adler32(lzo_uint32 adler, const lzo_bytep buf, lzo_uint len) // FUNCTION: SHH 0x10c9bb80
+lzo_adler32(lzo_uint32 adler, const lzo_bytep buf, lzo_uint len) // FUNCTION: SHH 0x10c9bb80 // FUNCTION: SHH360 0x82c0b1b8
 {
     lzo_uint32 s1 = adler & 0xffff;
     lzo_uint32 s2 = (adler >> 16) & 0xffff;
@@ -2059,7 +2059,7 @@ lzo_adler32(lzo_uint32 adler, const lzo_bytep buf, lzo_uint len) // FUNCTION: SH
 #  define LZOLIB_PUBLIC(r,f)    r __LZOLIB_FUNCNAME(f)
 #endif
 // STUB, open: retail compares four bytes at a time and copies len to a local; the 2.02 body is a byte loop, and this build calls memcmp
-LZOLIB_PUBLIC(int, lzo_hmemcmp) (const lzo_hvoid_p s1, const lzo_hvoid_p s2, lzo_hsize_t len) // FUNCTION: SHH 0x10c9bdd0
+LZOLIB_PUBLIC(int, lzo_hmemcmp) (const lzo_hvoid_p s1, const lzo_hvoid_p s2, lzo_hsize_t len) // FUNCTION: SHH 0x10c9bdd0 // FUNCTION: SHH360 0x82c0b338
 {
 #if (LZO_HAVE_MM_HUGE_PTR) || !defined(HAVE_MEMCMP)
     const lzo_hbyte_p p1 = (const lzo_hbyte_p) s1;
@@ -2076,7 +2076,7 @@ LZOLIB_PUBLIC(int, lzo_hmemcmp) (const lzo_hvoid_p s1, const lzo_hvoid_p s2, lzo
     return memcmp(s1, s2, len);
 #endif
 }
-LZOLIB_PUBLIC(lzo_hvoid_p, lzo_hmemcpy) (lzo_hvoid_p dest, const lzo_hvoid_p src, lzo_hsize_t len) // FUNCTION: SHH 0x10c9bec0
+LZOLIB_PUBLIC(lzo_hvoid_p, lzo_hmemcpy) (lzo_hvoid_p dest, const lzo_hvoid_p src, lzo_hsize_t len) // FUNCTION: SHH 0x10c9bec0 // FUNCTION: SHH360 0x82c0b378
 {
 #if (LZO_HAVE_MM_HUGE_PTR) || !defined(HAVE_MEMCPY)
     lzo_hbyte_p p1 = (lzo_hbyte_p) dest;
@@ -2091,7 +2091,7 @@ LZOLIB_PUBLIC(lzo_hvoid_p, lzo_hmemcpy) (lzo_hvoid_p dest, const lzo_hvoid_p src
     return memcpy(dest, src, len);
 #endif
 }
-LZOLIB_PUBLIC(lzo_hvoid_p, lzo_hmemmove) (lzo_hvoid_p dest, const lzo_hvoid_p src, lzo_hsize_t len) // FUNCTION: SHH 0x10c9bee0
+LZOLIB_PUBLIC(lzo_hvoid_p, lzo_hmemmove) (lzo_hvoid_p dest, const lzo_hvoid_p src, lzo_hsize_t len) // FUNCTION: SHH 0x10c9bee0 // FUNCTION: SHH360 0x82c0b380
 {
 #if (LZO_HAVE_MM_HUGE_PTR) || !defined(HAVE_MEMMOVE)
     lzo_hbyte_p p1 = (lzo_hbyte_p) dest;
@@ -2117,7 +2117,7 @@ LZOLIB_PUBLIC(lzo_hvoid_p, lzo_hmemmove) (lzo_hvoid_p dest, const lzo_hvoid_p sr
     return memmove(dest, src, len);
 #endif
 }
-LZOLIB_PUBLIC(lzo_hvoid_p, lzo_hmemset) (lzo_hvoid_p s, int c, lzo_hsize_t len) // FUNCTION: SHH 0x10c9bf00
+LZOLIB_PUBLIC(lzo_hvoid_p, lzo_hmemset) (lzo_hvoid_p s, int c, lzo_hsize_t len) // FUNCTION: SHH 0x10c9bf00 // FUNCTION: SHH360 0x82c0b388
 {
 #if (LZO_HAVE_MM_HUGE_PTR) || !defined(HAVE_MEMSET)
     lzo_hbyte_p p = (lzo_hbyte_p) s;
@@ -2159,7 +2159,7 @@ LZOLIB_PUBLIC(lzo_hvoid_p, lzo_hmemset) (lzo_hvoid_p s, int c, lzo_hsize_t len) 
 #undef ACCCHK_ASSERT
 
 LZO_PUBLIC(int)
-_lzo_config_check(void) // FUNCTION: SHH 0x10c9bf20
+_lzo_config_check(void) // FUNCTION: SHH 0x10c9bf20 // FUNCTION: SHH360 0x82c0b390
 {
     lzo_bool r = 1;
     union { unsigned char c[2*sizeof(lzo_xint)]; lzo_xint l[2]; } u;
@@ -2190,7 +2190,7 @@ _lzo_config_check(void) // FUNCTION: SHH 0x10c9bf20
 int __lzo_init_done = 0;
 
 LZO_PUBLIC(int)
-__lzo_init_v2(unsigned v, int s1, int s2, int s3, int s4, int s5, // FUNCTION: SHH 0x10c9bfa0
+__lzo_init_v2(unsigned v, int s1, int s2, int s3, int s4, int s5, // FUNCTION: SHH 0x10c9bfa0 // FUNCTION: SHH360 0x82c0b398
                           int s6, int s7, int s8, int s9)
 {
     int r;
@@ -2772,7 +2772,7 @@ match_done:
 }
 
 LZO_PUBLIC(int)
-DO_COMPRESS      ( const lzo_bytep in , lzo_uint  in_len, // FUNCTION: SHH 0x10c9c070
+DO_COMPRESS      ( const lzo_bytep in , lzo_uint  in_len, // FUNCTION: SHH 0x10c9c070 // FUNCTION: SHH360 0x82c0b808
                          lzo_bytep out, lzo_uintp out_len,
                          lzo_voidp wrkmem )
 {
@@ -2932,7 +2932,7 @@ DO_COMPRESS      ( const lzo_bytep in , lzo_uint  in_len, // FUNCTION: SHH 0x10c
 
 #if defined(DO_DECOMPRESS)
 LZO_PUBLIC(int)
-DO_DECOMPRESS  ( const lzo_bytep in , lzo_uint  in_len, // FUNCTION: SHH 0x10c9c770
+DO_DECOMPRESS  ( const lzo_bytep in , lzo_uint  in_len, // FUNCTION: SHH 0x10c9c770 // FUNCTION: SHH360 0x82c0b968
                        lzo_bytep out, lzo_uintp out_len,
                        lzo_voidp wrkmem )
 #endif
@@ -3430,7 +3430,7 @@ lookbehind_overrun:
 
 #if defined(DO_DECOMPRESS)
 LZO_PUBLIC(int)
-DO_DECOMPRESS  ( const lzo_bytep in , lzo_uint  in_len, // FUNCTION: SHH 0x10c9cd50
+DO_DECOMPRESS  ( const lzo_bytep in , lzo_uint  in_len, // FUNCTION: SHH 0x10c9cd50 // FUNCTION: SHH360 0x82c0bc90
                        lzo_bytep out, lzo_uintp out_len,
                        lzo_voidp wrkmem )
 #endif

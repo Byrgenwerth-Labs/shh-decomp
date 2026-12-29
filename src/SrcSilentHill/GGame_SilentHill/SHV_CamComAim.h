@@ -27,8 +27,8 @@ struct TCamComAim : public TCameraControlComponentBase /* +0x0 */, public TContr
 
 
 
-	RTTI_DECLARE(TCamComAim, TCameraControlComponentBase) // FUNCTION: SHH 0x10cf3e10 // FUNCTION: SHH 0x10cf3e40 // FUNCTION: SHH 0x10cf3ec0 // FUNCTION: SHH 0x10cf3ef0 // shv_camcomaim.h:30
-    CAMERA_COMPONENT_XML_DECLARE("ComponentAim") // override, shv_camcomaim.h:31 // FUNCTION: SHH 0x10cf3f10
+	RTTI_DECLARE(TCamComAim, TCameraControlComponentBase) // FUNCTION: SHH 0x10cf3e10 // FUNCTION: SHH 0x10cf3e40 // FUNCTION: SHH 0x10cf3ec0 // FUNCTION: SHH 0x10cf3ef0 // shv_camcomaim.h:30 // FUNCTION: SHH360 0x82a549f0 // FUNCTION: SHH360 0x82a54a28 // FUNCTION: SHH360 0x82a54ab8 // FUNCTION: SHH360 0x82a54990
+    CAMERA_COMPONENT_XML_DECLARE("ComponentAim") // override, shv_camcomaim.h:31 // FUNCTION: SHH 0x10cf3f10 // FUNCTION: SHH360 0x82a549a0
     bool m_IsBlending; /* +0x008 */
     struct TSHVCamComAimWaypoint {
         TString m_name; /* +0x000 */
@@ -216,7 +216,7 @@ public:
 
 
 
-    virtual int GetComponentId() const { return 0x18; } // override, shv_camcomaim.h:219 // FUNCTION: SHH 0x10cf3f30
+    virtual int GetComponentId() const { return 0x18; } // override, shv_camcomaim.h:219 // FUNCTION: SHH 0x10cf3f30 // FUNCTION: SHH360 0x82a549b0
     virtual void BlendFinal(bool BlendingIn); // override, shv_camcomaim.cpp:787
     virtual void Trigger(); // override, shv_camcomaim.cpp:533
     virtual void UnTrigger(); // override, shv_camcomaim.cpp:547

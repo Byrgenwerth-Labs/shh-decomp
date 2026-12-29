@@ -29,7 +29,7 @@ float scripting::TStyle::y_5Anim;
 
 
 
-void scripting::TStyle::Reset(bool clearrefs) // FUNCTION: SHH 0x111ad720
+void scripting::TStyle::Reset(bool clearrefs) // FUNCTION: SHH 0x111ad720 // FUNCTION: SHH360 0x82805a88
 {
 	for (int i = 0; i < m_children.Length(); ++i)
 		m_children.At(i).Reset(true);
@@ -55,14 +55,14 @@ void scripting::TStyle::Reset(bool clearrefs) // FUNCTION: SHH 0x111ad720
 static char s_missingAnims[1024];
 static int s_numMissingAnims;
 
-void scripting::TStyle::AddMissingAnim(const char* missing) // FUNCTION: SHH 0x111ad7b0
+void scripting::TStyle::AddMissingAnim(const char* missing) // FUNCTION: SHH 0x111ad7b0 // FUNCTION: SHH360 0x82805170
 {
 	TArray<const char*> arrayOfOne;
 	arrayOfOne.Add(missing);
 	AddMissingAnims(arrayOfOne);
 }
 
-void scripting::TStyle::AddMissingAnims(TArray<char const *>& dMissing) // FUNCTION: SHH 0x111ad810
+void scripting::TStyle::AddMissingAnims(TArray<char const *>& dMissing) // FUNCTION: SHH 0x111ad810 // STUB: SHH360 0x82804bf8
 {
 	if (dMissing.Length() == 0)
 		return;
@@ -92,14 +92,14 @@ void scripting::TStyle::AddMissingAnims(TArray<char const *>& dMissing) // FUNCT
 	}
 }
 
-void scripting::TStyle::ClearMissingAnims() // FUNCTION: SHH 0x111ad9b0
+void scripting::TStyle::ClearMissingAnims() // FUNCTION: SHH 0x111ad9b0 // STUB: SHH360 0x82800428
 {
 	s_missingAnims[0] = 0;
 	s_numMissingAnims = 0;
 }
 
 
-void scripting::TStyle::ReportMissingAnims() // FUNCTION: SHH 0x111ad9d0
+void scripting::TStyle::ReportMissingAnims() // FUNCTION: SHH 0x111ad9d0 // STUB: SHH360 0x82800440
 {
 	if (s_numMissingAnims == 0)
 		return;
@@ -109,12 +109,12 @@ void scripting::TStyle::ReportMissingAnims() // FUNCTION: SHH 0x111ad9d0
 	Abort(message);
 }
 
-scripting::TStyle::~TStyle() // FUNCTION: SHH 0x111adac0
+scripting::TStyle::~TStyle() // FUNCTION: SHH 0x111adac0 // FUNCTION: SHH360 0x82804ea8
 {
 	FreeAnimations(false);
 }
 
-void scripting::TStyle::FreeAnimations(bool Force) // FUNCTION: SHH 0x111adb20
+void scripting::TStyle::FreeAnimations(bool Force) // FUNCTION: SHH 0x111adb20 // FUNCTION: SHH360 0x82803bb8
 {
 	for (unsigned int i = 0; i < m_animRef.Length(); ++i)
 	{
@@ -127,7 +127,7 @@ void scripting::TStyle::FreeAnimations(bool Force) // FUNCTION: SHH 0x111adb20
 }
 
 
-void scripting::TStyle::LoadAnimations(const char* names) // FUNCTION: SHH 0x111adba0
+void scripting::TStyle::LoadAnimations(const char* names) // FUNCTION: SHH 0x111adba0 // FUNCTION: SHH360 0x82805448
 {
 	TArray<TString> animNames;
 	TArray<const char*> packages;
@@ -171,7 +171,7 @@ void scripting::TStyle::LoadAnimations(const char* names) // FUNCTION: SHH 0x111
 
 }
 
-void scripting::TStyle::AddAnimRef(const TAnimRef& animref) // FUNCTION: SHH 0x111adec0
+void scripting::TStyle::AddAnimRef(const TAnimRef& animref) // FUNCTION: SHH 0x111adec0 // FUNCTION: SHH360 0x82805330
 {
 	m_animRef.Add(animref);
 }
@@ -181,7 +181,7 @@ void scripting::TStyle::AddAnimRef(const TAnimRef& animref) // FUNCTION: SHH 0x1
 
 
 
-void scripting::TStyle::SetSpeed(TAnimPlayState* playstate, float speed) // FUNCTION: SHH 0x111adee0
+void scripting::TStyle::SetSpeed(TAnimPlayState* playstate, float speed) // FUNCTION: SHH 0x111adee0 // STUB: SHH360 0x828010c8
 {
 	if (m_animIndex >= 0)
 	{
@@ -204,7 +204,7 @@ void scripting::TStyle::SetSpeed(TAnimPlayState* playstate, float speed) // FUNC
 
 }
 
-void scripting::TStyle::SetSyncToDriver(TAnimPlayState* playstate, bool sync) // FUNCTION: SHH 0x111adf90
+void scripting::TStyle::SetSyncToDriver(TAnimPlayState* playstate, bool sync) // FUNCTION: SHH 0x111adf90 // STUB: SHH360 0x82801228
 {
 	if (m_animIndex >= 0)
 	{
@@ -240,7 +240,7 @@ void scripting::TStyle::SetSyncToDriver(TAnimPlayState* playstate, bool sync) //
 
 
 
-float scripting::TStyle::GetLength() // FUNCTION: SHH 0x111ae0e0
+float scripting::TStyle::GetLength() // FUNCTION: SHH 0x111ae0e0 // FUNCTION: SHH360 0x82801430
 {
 	if (m_animIndex >= 0)
 		return TAnimationAPI::Anim_GetLength(m_animRef[0].hAnim);
@@ -252,7 +252,7 @@ float scripting::TStyle::GetLength() // FUNCTION: SHH 0x111ae0e0
 
 
 
-void scripting::TStyle::SetTime(TAnimPlayState* playstate, float time) // FUNCTION: SHH 0x111ae150
+void scripting::TStyle::SetTime(TAnimPlayState* playstate, float time) // FUNCTION: SHH 0x111ae150 // FUNCTION: SHH360 0x82801548
 {
 	if (m_animIndex >= 0)
 	{
@@ -268,7 +268,7 @@ void scripting::TStyle::SetTime(TAnimPlayState* playstate, float time) // FUNCTI
 }
 
 
-float scripting::TStyle::GetTime(TAnimPlayState* playstate) // FUNCTION: SHH 0x111ae280
+float scripting::TStyle::GetTime(TAnimPlayState* playstate) // FUNCTION: SHH 0x111ae280 // FUNCTION: SHH360 0x82801690
 {
 	if (m_animIndex >= 0)
 		return playstate->m_entries[m_animIndex].m_time;
@@ -281,7 +281,7 @@ float scripting::TStyle::GetTime(TAnimPlayState* playstate) // FUNCTION: SHH 0x1
 
 
 
-TResource<HavokAnimationAPI::THavokAnimData> scripting::TStyle::GetMainAnimHandle() // FUNCTION: SHH 0x111ae2d0
+TResource<HavokAnimationAPI::THavokAnimData> scripting::TStyle::GetMainAnimHandle() // FUNCTION: SHH 0x111ae2d0 // STUB: SHH360 0x82801730
 {
 	if (m_animRef.Length() >= 0) // NOTE: always true as written; the original tests >= 0.
 		return m_animRef[0].hAnim;
@@ -295,7 +295,7 @@ TResource<HavokAnimationAPI::THavokAnimData> scripting::TStyle::GetMainAnimHandl
 
 
 
-void scripting::TStyle::GenerateNames(const char* name, TArray<TString>& outnames) // FUNCTION: SHH 0x111ae350
+void scripting::TStyle::GenerateNames(const char* name, TArray<TString>& outnames) // FUNCTION: SHH 0x111ae350 // FUNCTION: SHH360 0x828004f8
 {
 	TString stringNames(name);
 
@@ -306,7 +306,7 @@ void scripting::TStyle::GenerateNames(const char* name, TArray<TString>& outname
 
 
 
-void scripting::TStyle::InitializeStyle() // FUNCTION: SHH 0x111ae3b0
+void scripting::TStyle::InitializeStyle() // FUNCTION: SHH 0x111ae3b0 // FUNCTION: SHH360 0x828085c8
 {
 
 	if (m_initialized)
@@ -379,7 +379,7 @@ void scripting::TStyle::InitializeStyle() // FUNCTION: SHH 0x111ae3b0
 }
 
 
-void scripting::TStyle::InitializeStyle1AnimAnd1Additive() // FUNCTION: SHH 0x111ae590
+void scripting::TStyle::InitializeStyle1AnimAnd1Additive() // FUNCTION: SHH 0x111ae590 // FUNCTION: SHH360 0x82805ed8
 {
 	ASSERT(m_animRef.Length() == 2);
 	m_children.Reserve(2);
@@ -397,7 +397,7 @@ void scripting::TStyle::InitializeStyle1AnimAnd1Additive() // FUNCTION: SHH 0x11
 }
 
 
-void scripting::TStyle::InitializeStyle2Anim() // FUNCTION: SHH 0x111ae840
+void scripting::TStyle::InitializeStyle2Anim() // FUNCTION: SHH 0x111ae840 // FUNCTION: SHH360 0x828060d0
 {
 	ASSERT(m_animRef.Length() == 2);
 	m_children.Reserve(2);
@@ -411,7 +411,7 @@ void scripting::TStyle::InitializeStyle2Anim() // FUNCTION: SHH 0x111ae840
 	}
 }
 
-void scripting::TStyle::InitializeStyle3Anim() // FUNCTION: SHH 0x111ae9f0
+void scripting::TStyle::InitializeStyle3Anim() // FUNCTION: SHH 0x111ae9f0 // FUNCTION: SHH360 0x828063b8
 {
 	ASSERT(m_animRef.Length() == 3);
 	m_children.Reserve(3);
@@ -426,7 +426,7 @@ void scripting::TStyle::InitializeStyle3Anim() // FUNCTION: SHH 0x111ae9f0
 }
 
 
-void scripting::TStyle::InitializeStyle4Anim() // FUNCTION: SHH 0x111aeba0
+void scripting::TStyle::InitializeStyle4Anim() // FUNCTION: SHH 0x111aeba0 // FUNCTION: SHH360 0x828066a0
 {
 	ASSERT(m_animRef.Length() == 4);
 	m_children.Reserve(4);
@@ -441,7 +441,7 @@ void scripting::TStyle::InitializeStyle4Anim() // FUNCTION: SHH 0x111aeba0
 }
 
 
-void scripting::TStyle::InitializeStyle4AnimAndCenter() // FUNCTION: SHH 0x111aed50
+void scripting::TStyle::InitializeStyle4AnimAndCenter() // FUNCTION: SHH 0x111aed50 // FUNCTION: SHH360 0x82806988
 {
 	ASSERT(m_animRef.Length() == 5);
 	m_children.Reserve(5);
@@ -456,7 +456,7 @@ void scripting::TStyle::InitializeStyle4AnimAndCenter() // FUNCTION: SHH 0x111ae
 }
 
 
-void scripting::TStyle::InitializeStyle4AnimAndCenterAdditive() // FUNCTION: SHH 0x111aef00
+void scripting::TStyle::InitializeStyle4AnimAndCenterAdditive() // FUNCTION: SHH 0x111aef00 // FUNCTION: SHH360 0x82806c70
 {
 	ASSERT(m_animRef.Length() == 5);
 	m_children.Reserve(5);
@@ -471,7 +471,7 @@ void scripting::TStyle::InitializeStyle4AnimAndCenterAdditive() // FUNCTION: SHH
 }
 
 
-void scripting::TStyle::InitializeStyle5Anim() // FUNCTION: SHH 0x111af0b0
+void scripting::TStyle::InitializeStyle5Anim() // FUNCTION: SHH 0x111af0b0 // FUNCTION: SHH360 0x82806f58
 {
 	ASSERT(m_animRef.Length() == 2);
 	m_children.Reserve(2);
@@ -491,14 +491,14 @@ void scripting::TStyle::InitializeStyle5Anim() // FUNCTION: SHH 0x111af0b0
 }
 
 
-void scripting::TStyle::InitializeStyleNAnim() // FUNCTION: SHH 0x111af3a0
+void scripting::TStyle::InitializeStyleNAnim() // FUNCTION: SHH 0x111af3a0 // FUNCTION: SHH360 0x82807170
 {
 	InitializeStyle5Anim();
 }
 
 
 
-void scripting::TStyle::InitializeStyle8Anim() // FUNCTION: SHH 0x111af3c0
+void scripting::TStyle::InitializeStyle8Anim() // FUNCTION: SHH 0x111af3c0 // FUNCTION: SHH360 0x82807178
 {
 	ASSERT(m_animRef.Length() == 8);
 	m_children.Reserve(2);
@@ -518,7 +518,7 @@ void scripting::TStyle::InitializeStyle8Anim() // FUNCTION: SHH 0x111af3c0
 
 
 
-void scripting::TStyle::InitializeStyle8AnimAndCenter() // FUNCTION: SHH 0x111af590
+void scripting::TStyle::InitializeStyle8AnimAndCenter() // FUNCTION: SHH 0x111af590 // FUNCTION: SHH360 0x82807470
 {
 	ASSERT(m_animRef.Length() == 10);
 	m_children.Reserve(2);
@@ -537,7 +537,7 @@ void scripting::TStyle::InitializeStyle8AnimAndCenter() // FUNCTION: SHH 0x111af
 
 
 
-void scripting::TStyle::InitializeStyle8AnimAndCenterAdditive() // FUNCTION: SHH 0x111af760
+void scripting::TStyle::InitializeStyle8AnimAndCenterAdditive() // FUNCTION: SHH 0x111af760 // FUNCTION: SHH360 0x82807768
 {
 	ASSERT(m_animRef.Length() == 10);
 	m_children.Reserve(2);
@@ -556,7 +556,7 @@ void scripting::TStyle::InitializeStyle8AnimAndCenterAdditive() // FUNCTION: SHH
 
 
 
-void scripting::TStyle::InitializeStyle15Anim() // FUNCTION: SHH 0x111af930
+void scripting::TStyle::InitializeStyle15Anim() // FUNCTION: SHH 0x111af930 // FUNCTION: SHH360 0x82807a60
 {
 	ASSERT(m_animRef.Length() == 6);
 	m_children.Reserve(3);
@@ -574,7 +574,7 @@ void scripting::TStyle::InitializeStyle15Anim() // FUNCTION: SHH 0x111af930
 
 
 
-void scripting::TStyle::InitializeStyle20Anim() // FUNCTION: SHH 0x111afb20
+void scripting::TStyle::InitializeStyle20Anim() // FUNCTION: SHH 0x111afb20 // FUNCTION: SHH360 0x82807e08
 {
 	ASSERT(m_animRef.Length() == 8);
 	m_children.Reserve(4);
@@ -592,7 +592,7 @@ void scripting::TStyle::InitializeStyle20Anim() // FUNCTION: SHH 0x111afb20
 
 
 
-void scripting::TStyle::InitializeStyle20AnimAndCenter() // FUNCTION: SHH 0x111afd10
+void scripting::TStyle::InitializeStyle20AnimAndCenter() // FUNCTION: SHH 0x111afd10 // FUNCTION: SHH360 0x828081b0
 {
 	ASSERT(m_animRef.Length() == 10);
 	m_children.Reserve(5);
@@ -610,7 +610,7 @@ void scripting::TStyle::InitializeStyle20AnimAndCenter() // FUNCTION: SHH 0x111a
 
 
 
-void scripting::TStyle::InitializeStyle40AnimAndCenter() // FUNCTION: SHH 0x111aff00
+void scripting::TStyle::InitializeStyle40AnimAndCenter() // FUNCTION: SHH 0x111aff00 // FUNCTION: SHH360 0x82808750
 {
 	ASSERT(m_animRef.Length() == 20);
 	m_children.Reserve(2);
@@ -628,7 +628,7 @@ void scripting::TStyle::InitializeStyle40AnimAndCenter() // FUNCTION: SHH 0x111a
 
 
 
-void scripting::TStyle::InitializeMesh(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b00d0
+void scripting::TStyle::InitializeMesh(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b00d0 // FUNCTION: SHH360 0x82803ca8
 {
 	ASSERT(playstate->m_numAnimations < MAX_SLOT_ANIM);
 	ASSERT(playstate->m_numAnimations >= 0);
@@ -704,7 +704,7 @@ void scripting::TStyle::InitializeMesh(TAnimPlayState* playstate, float tweenTic
 }
 
 
-void scripting::TStyle::InitializeMesh1Anim(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b05a0
+void scripting::TStyle::InitializeMesh1Anim(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b05a0 // FUNCTION: SHH360 0x82801848
 {
 	ASSERT(m_animRef.Length() == 1);
 
@@ -715,14 +715,14 @@ void scripting::TStyle::InitializeMesh1Anim(TAnimPlayState* playstate, float twe
 }
 
 
-void scripting::TStyle::InitializeMesh1Additive(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b06a0
+void scripting::TStyle::InitializeMesh1Additive(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b06a0 // FUNCTION: SHH360 0x82801970
 {
 	InitializeMesh1Anim(playstate, tweenTicks, skipTicks, startTime, endTime, looping);
 	playstate->m_entries[m_animIndex].m_additive = true;
 }
 
 
-void scripting::TStyle::InitializeMesh2Pose(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b06f0
+void scripting::TStyle::InitializeMesh2Pose(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b06f0 // FUNCTION: SHH360 0x828019c0
 {
 	InitializeMesh1Anim(playstate, tweenTicks, skipTicks, startTime, endTime, looping);
 	playstate->m_entries[m_animIndex].m_additive = true;
@@ -731,7 +731,7 @@ void scripting::TStyle::InitializeMesh2Pose(TAnimPlayState* playstate, float twe
 
 
 
-void scripting::TStyle::InitializeMesh1AnimAnd1Additive(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b0760
+void scripting::TStyle::InitializeMesh1AnimAnd1Additive(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b0760 // FUNCTION: SHH360 0x82804040
 {
 	ASSERT(m_animRef.Length() == 2);
 
@@ -745,7 +745,7 @@ void scripting::TStyle::InitializeMesh1AnimAnd1Additive(TAnimPlayState* playstat
 }
 
 
-void scripting::TStyle::InitializeMesh2Anim(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b0840
+void scripting::TStyle::InitializeMesh2Anim(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b0840 // FUNCTION: SHH360 0x82801a28
 {
 	ASSERT(m_animRef.Length() == 2);
 
@@ -768,7 +768,7 @@ void scripting::TStyle::InitializeMesh2Anim(TAnimPlayState* playstate, float twe
 
 }
 
-void scripting::TStyle::InitializeMesh3Anim(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b09c0
+void scripting::TStyle::InitializeMesh3Anim(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b09c0 // FUNCTION: SHH360 0x82801ca8
 {
 	ASSERT(m_animRef.Length() == 3);
 
@@ -782,7 +782,7 @@ void scripting::TStyle::InitializeMesh3Anim(TAnimPlayState* playstate, float twe
 }
 
 
-void scripting::TStyle::InitializeMesh4Anim(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b0ad0
+void scripting::TStyle::InitializeMesh4Anim(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b0ad0 // FUNCTION: SHH360 0x82801e78
 {
 	ASSERT(m_animRef.Length() == 4);
 
@@ -801,7 +801,7 @@ void scripting::TStyle::InitializeMesh4Anim(TAnimPlayState* playstate, float twe
 }
 
 
-void scripting::TStyle::InitializeMesh4AnimAndCenter(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b0c10
+void scripting::TStyle::InitializeMesh4AnimAndCenter(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b0c10 // FUNCTION: SHH360 0x828020a8
 {
 	ASSERT(m_animRef.Length() == 5);
 
@@ -823,7 +823,7 @@ void scripting::TStyle::InitializeMesh4AnimAndCenter(TAnimPlayState* playstate, 
 }
 
 
-void scripting::TStyle::InitializeMesh5Anim(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b0d50
+void scripting::TStyle::InitializeMesh5Anim(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b0d50 // FUNCTION: SHH360 0x828022d8
 {
 
 	ASSERT(m_animRef.Length() == 2);
@@ -839,7 +839,7 @@ void scripting::TStyle::InitializeMesh5Anim(TAnimPlayState* playstate, float twe
 }
 
 
-void scripting::TStyle::InitializeMeshNAnim(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b0e60
+void scripting::TStyle::InitializeMeshNAnim(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b0e60 // FUNCTION: SHH360 0x828024a0
 {
 
 	ASSERT(m_animRef.Length() == 2);
@@ -856,7 +856,7 @@ void scripting::TStyle::InitializeMeshNAnim(TAnimPlayState* playstate, float twe
 
 
 
-void scripting::TStyle::InitializeMesh8Anim(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b0f70
+void scripting::TStyle::InitializeMesh8Anim(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b0f70 // FUNCTION: SHH360 0x82802668
 {
 	ASSERT(m_animRef.Length() == 8);
 
@@ -874,7 +874,7 @@ void scripting::TStyle::InitializeMesh8Anim(TAnimPlayState* playstate, float twe
 
 
 
-void scripting::TStyle::InitializeMesh8AnimAndCenter(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b1040
+void scripting::TStyle::InitializeMesh8AnimAndCenter(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b1040 // FUNCTION: SHH360 0x828027c8
 {
 	ASSERT(m_animRef.Length() == 10);
 
@@ -892,7 +892,7 @@ void scripting::TStyle::InitializeMesh8AnimAndCenter(TAnimPlayState* playstate, 
 
 
 
-void scripting::TStyle::InitializeMesh15Anim(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b1110
+void scripting::TStyle::InitializeMesh15Anim(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b1110 // FUNCTION: SHH360 0x82802928
 {
 	ASSERT(m_animRef.Length() == 6);
 
@@ -911,7 +911,7 @@ void scripting::TStyle::InitializeMesh15Anim(TAnimPlayState* playstate, float tw
 
 
 
-void scripting::TStyle::InitializeMesh20Anim(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b1200
+void scripting::TStyle::InitializeMesh20Anim(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b1200 // FUNCTION: SHH360 0x82802ae0
 {
 	ASSERT(m_animRef.Length() == 8);
 
@@ -931,7 +931,7 @@ void scripting::TStyle::InitializeMesh20Anim(TAnimPlayState* playstate, float tw
 
 
 
-void scripting::TStyle::InitializeMesh20AnimAndCenter(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b1310
+void scripting::TStyle::InitializeMesh20AnimAndCenter(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b1310 // FUNCTION: SHH360 0x82802ce8
 {
 
 	ASSERT(m_animRef.Length() == 10);
@@ -956,7 +956,7 @@ void scripting::TStyle::InitializeMesh20AnimAndCenter(TAnimPlayState* playstate,
 
 
 
-void scripting::TStyle::InitializeMesh40AnimAndCenter(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b1420
+void scripting::TStyle::InitializeMesh40AnimAndCenter(TAnimPlayState* playstate, float tweenTicks, float skipTicks, float startTime, float endTime, bool looping) // FUNCTION: SHH 0x111b1420 // FUNCTION: SHH360 0x82804188
 {
 
 	ASSERT(m_animRef.Length() == 20);
@@ -981,7 +981,7 @@ void scripting::TStyle::InitializeMesh40AnimAndCenter(TAnimPlayState* playstate,
 }
 
 
-void scripting::TStyle::UpdateWeight(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b15a0
+void scripting::TStyle::UpdateWeight(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b15a0 // FUNCTION: SHH360 0x82804408
 {
 	switch (m_type)
 	{
@@ -1021,7 +1021,7 @@ void scripting::TStyle::UpdateWeight(TAnimPlayState* playstate, float styleweigh
 	}
 }
 
-void scripting::TStyle::UpdateWeight1Anim(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b16c0
+void scripting::TStyle::UpdateWeight1Anim(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b16c0 // FUNCTION: SHH360 0x82800550
 {
 	ASSERT(m_animIndex < MAX_SLOT_ANIM);
 	ASSERT(m_animIndex >= 0);
@@ -1029,18 +1029,18 @@ void scripting::TStyle::UpdateWeight1Anim(TAnimPlayState* playstate, float style
 	playstate->m_entries[m_animIndex].m_weight = styleweight;
 }
 
-void scripting::TStyle::SetParams2Anim(float x) // FUNCTION: SHH 0x111b1750
+void scripting::TStyle::SetParams2Anim(float x) // FUNCTION: SHH 0x111b1750 // FUNCTION: SHH360 0x828005d0
 {
 	x_2Anim = MClamp(x, 0.0, 1.0);
 }
 
 
-void scripting::TStyle::SetParams1AnimAnd1Additive(float x) // FUNCTION: SHH 0x111b17c0
+void scripting::TStyle::SetParams1AnimAnd1Additive(float x) // FUNCTION: SHH 0x111b17c0 // FUNCTION: SHH360 0x82800610
 {
 	SetParams2Anim(x);
 }
 
-void scripting::TStyle::UpdateWeight1AnimAnd1Additive(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b17e0
+void scripting::TStyle::UpdateWeight1AnimAnd1Additive(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b17e0 // FUNCTION: SHH360 0x82804498
 {
 	ASSERT(m_type == SEQ_STYLE_1ANIM_AND_1ADDITIVE);
 
@@ -1048,7 +1048,7 @@ void scripting::TStyle::UpdateWeight1AnimAnd1Additive(TAnimPlayState* playstate,
 	m_children.At(1).UpdateWeight(playstate, 1.0f);
 }
 
-void scripting::TStyle::UpdateWeight2Pose(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b1870
+void scripting::TStyle::UpdateWeight2Pose(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b1870 // STUB: SHH360 0x82802ef0
 {
 	ASSERT(m_type == SEQ_STYLE_2POSE);
 
@@ -1069,7 +1069,7 @@ void scripting::TStyle::UpdateWeight2Pose(TAnimPlayState* playstate, float style
 
 }
 
-void scripting::TStyle::UpdateWeight2Anim(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b1970
+void scripting::TStyle::UpdateWeight2Anim(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b1970 // STUB: SHH360 0x82802f90
 {
 	ASSERT(m_type == SEQ_STYLE_2ANIM || m_type == SEQ_STYLE_8ANIM || m_type == SEQ_STYLE_8ANIM_AND_CENTER || m_type == SEQ_STYLE_8ANIM_AND_CENTER_ADDITIVE || m_type == SEQ_STYLE_40ANIM_AND_CENTER);
 
@@ -1082,18 +1082,18 @@ void scripting::TStyle::UpdateWeight2Anim(TAnimPlayState* playstate, float style
 
 }
 
-void scripting::TStyle::SetParams3Anim(float x) // FUNCTION: SHH 0x111b1a60
+void scripting::TStyle::SetParams3Anim(float x) // FUNCTION: SHH 0x111b1a60 // FUNCTION: SHH360 0x82800650
 {
 	x_3Anim = MClamp(x, -1.0, 1.0);
 }
 
 
-void scripting::TStyle::SetParams2Pose(float x) // FUNCTION: SHH 0x111b1ad0
+void scripting::TStyle::SetParams2Pose(float x) // FUNCTION: SHH 0x111b1ad0 // FUNCTION: SHH360 0x82800690
 {
 	SetParams3Anim(x);
 }
 
-void scripting::TStyle::UpdateWeight3Anim(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b1af0
+void scripting::TStyle::UpdateWeight3Anim(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b1af0 // STUB: SHH360 0x828030e0
 {
 	ASSERT(m_type == SEQ_STYLE_3ANIM || m_type == SEQ_STYLE_15ANIM);
 
@@ -1122,7 +1122,7 @@ void scripting::TStyle::UpdateWeight3Anim(TAnimPlayState* playstate, float style
 	m_children.At(2).UpdateWeight(playstate, styleweight * weightRight);
 }
 
-void scripting::TStyle::SetParams4Anim(float angle) // FUNCTION: SHH 0x111b1c50
+void scripting::TStyle::SetParams4Anim(float angle) // FUNCTION: SHH 0x111b1c50 // FUNCTION: SHH360 0x828006d0
 {
 	ASSERT(-180.0f <= angle);
 	ASSERT(angle <= 180.0f);
@@ -1130,7 +1130,7 @@ void scripting::TStyle::SetParams4Anim(float angle) // FUNCTION: SHH 0x111b1c50
 }
 
 
-void scripting::TStyle::UpdateWeight4Anim(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b1ce0
+void scripting::TStyle::UpdateWeight4Anim(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b1ce0 // STUB: SHH360 0x82803288
 {
 	ASSERT(m_type == SEQ_STYLE_4ANIM || m_type == SEQ_STYLE_20ANIM);
 
@@ -1174,13 +1174,13 @@ void scripting::TStyle::UpdateWeight4Anim(TAnimPlayState* playstate, float style
 	m_children.At(3).UpdateWeight(playstate, styleweight * D);
 }
 
-void scripting::TStyle::SetParams4AnimAndCenter(float x, float y) // FUNCTION: SHH 0x111b1fb0
+void scripting::TStyle::SetParams4AnimAndCenter(float x, float y) // FUNCTION: SHH 0x111b1fb0 // FUNCTION: SHH360 0x82800758
 {
 	x_4AnimAndCenter = MClamp(x, -1.0, 1.0);
 	y_4AnimAndCenter = MClamp(y, -1.0, 1.0);
 }
 
-void scripting::TStyle::UpdateWeight4AnimAndCenter(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b2090
+void scripting::TStyle::UpdateWeight4AnimAndCenter(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b2090 // STUB: SHH360 0x82803540
 {
 	ASSERT(m_type == SEQ_STYLE_4ANIM_AND_CENTER || m_type == SEQ_STYLE_20ANIM_AND_CENTER || m_type == SEQ_STYLE_4ANIM_AND_CENTER_ADDITIVE);
 
@@ -1215,13 +1215,13 @@ void scripting::TStyle::UpdateWeight4AnimAndCenter(TAnimPlayState* playstate, fl
 }
 
 
-void scripting::TStyle::SetParams5Anim(float x, float y) // FUNCTION: SHH 0x111b22b0
+void scripting::TStyle::SetParams5Anim(float x, float y) // FUNCTION: SHH 0x111b22b0 // FUNCTION: SHH360 0x828007c0
 {
 	x_5Anim = MClamp(x, -1.0, 1.0);
 	y_5Anim = MClamp(y, -1.0, 1.0);
 }
 
-void scripting::TStyle::UpdateWeight5Anim(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b2390
+void scripting::TStyle::UpdateWeight5Anim(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b2390 // STUB: SHH360 0x828037c0
 {
 	ASSERT(m_type == SEQ_STYLE_5ANIM);
 
@@ -1294,17 +1294,17 @@ void scripting::TStyle::UpdateWeight5Anim(TAnimPlayState* playstate, float style
 	m_children.At(1).SetTime(playstate, t);
 }
 
-void scripting::TStyle::SetNumberOfPoseFrames(int top, int right, int bottom, int left) // FUNCTION: SHH 0x111b2700
+void scripting::TStyle::SetNumberOfPoseFrames(int top, int right, int bottom, int left) // FUNCTION: SHH 0x111b2700 // FUNCTION: SHH360 0x82800828
 {
 	PosesCounts[0] = top; PosesCounts[1] = right;
 	PosesCounts[2] = bottom; PosesCounts[3] = left;
 }
-void scripting::TStyle::SetParamsNAnim(float x, float y) // FUNCTION: SHH 0x111b2730
+void scripting::TStyle::SetParamsNAnim(float x, float y) // FUNCTION: SHH 0x111b2730 // FUNCTION: SHH360 0x82800840
 {
 	SetParams5Anim(x, y);
 }
 
-void scripting::TStyle::UpdateWeightNAnim(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b2750
+void scripting::TStyle::UpdateWeightNAnim(TAnimPlayState* playstate, float styleweight) // FUNCTION: SHH 0x111b2750 // STUB: SHH360 0x828045a0
 {
 	ASSERT(m_type == SEQ_STYLE_N_ANIM);
 
@@ -1433,40 +1433,40 @@ void scripting::TStyle::UpdateWeightNAnim(TAnimPlayState* playstate, float style
 	m_children.At(1).SetTime(playstate, t);
 }
 
-void scripting::TStyle::SetParams8Anim(float angle, float throttle) // FUNCTION: SHH 0x111b2c00
+void scripting::TStyle::SetParams8Anim(float angle, float throttle) // FUNCTION: SHH 0x111b2c00 // FUNCTION: SHH360 0x828008a8
 {
 	SetParams2Anim(throttle);
 	SetParams4Anim(angle);
 }
 
-void scripting::TStyle::SetParams8AnimAndCenter(float x, float y, float throttle) // FUNCTION: SHH 0x111b2c20
+void scripting::TStyle::SetParams8AnimAndCenter(float x, float y, float throttle) // FUNCTION: SHH 0x111b2c20 // FUNCTION: SHH360 0x828008e0
 {
 	SetParams2Anim(throttle);
 	SetParams4AnimAndCenter(x, y);
 }
 
-void scripting::TStyle::SetParams15Anim(float x, float aimX, float aimY) // FUNCTION: SHH 0x111b2c50
+void scripting::TStyle::SetParams15Anim(float x, float aimX, float aimY) // FUNCTION: SHH 0x111b2c50 // FUNCTION: SHH360 0x82800970
 {
 	SetParams3Anim(x);
 	SetParams5Anim(aimX, aimY);
 }
 
 
-void scripting::TStyle::SetParams20Anim(float angle, float x, float y) // FUNCTION: SHH 0x111b2c80
+void scripting::TStyle::SetParams20Anim(float angle, float x, float y) // FUNCTION: SHH 0x111b2c80 // FUNCTION: SHH360 0x82800a00
 {
 	SetParams4Anim(angle);
 	SetParams5Anim(x, y);
 }
 
 
-void scripting::TStyle::SetParams20AnimAndCenter(float movex, float movey, float aimx, float aimy) // FUNCTION: SHH 0x111b2cb0
+void scripting::TStyle::SetParams20AnimAndCenter(float movex, float movey, float aimx, float aimy) // FUNCTION: SHH 0x111b2cb0 // FUNCTION: SHH360 0x82800a98
 {
 	SetParams4AnimAndCenter(movex, movey);
 	SetParams5Anim(aimx, aimy);
 }
 
 
-void scripting::TStyle::SetParams40AnimAndCenter(float throttle, float movex, float movey, float aimx, float aimy) // FUNCTION: SHH 0x111b2ce0
+void scripting::TStyle::SetParams40AnimAndCenter(float throttle, float movex, float movey, float aimx, float aimy) // FUNCTION: SHH 0x111b2ce0 // FUNCTION: SHH360 0x82800b50
 {
 	SetParams2Anim(throttle);
 	SetParams4AnimAndCenter(movex, movey);
@@ -1476,57 +1476,57 @@ void scripting::TStyle::SetParams40AnimAndCenter(float throttle, float movex, fl
 
 
 
-// FUNCTION: SHH 0x111b4820 ??0TStyle@scripting@@QAE@ABU01@@Z
-// FUNCTION: SHH 0x111b5550 ??4TStyle@scripting@@QAEAAU01@ABU01@@Z
+// FUNCTION: SHH 0x111b4820 ??0TStyle@scripting@@QAE@ABU01@@Z // FUNCTION: SHH360 0x82808a48
+// FUNCTION: SHH 0x111b5550 ??4TStyle@scripting@@QAEAAU01@ABU01@@Z // FUNCTION: SHH360 0x82805be0
 
 // Explicit instantiations emitted by this unit.
-// FUNCTION: SHH 0x111b4320 ?Clear@?$TArray@UTAnimRef@TStyle@scripting@@@@QAEXXZ
+// FUNCTION: SHH 0x111b4320 ?Clear@?$TArray@UTAnimRef@TStyle@scripting@@@@QAEXXZ // FUNCTION: SHH360 0x82803a50
 template void TArray<scripting::TStyle::TAnimRef>::Clear();
-// FUNCTION: SHH 0x111b43c0 ?Add@?$TArray@UTAnimRef@TStyle@scripting@@@@QAEHABUTAnimRef@TStyle@scripting@@@Z
+// FUNCTION: SHH 0x111b43c0 ?Add@?$TArray@UTAnimRef@TStyle@scripting@@@@QAEHABUTAnimRef@TStyle@scripting@@@Z // FUNCTION: SHH360 0x828051e0
 template int TArray<scripting::TStyle::TAnimRef>::Add(scripting::TStyle::TAnimRef const&);
-// FUNCTION: SHH 0x111b4530 ?Reset@?$TArray@UTStyle@scripting@@@@QAEXXZ
+// FUNCTION: SHH 0x111b4530 ?Reset@?$TArray@UTStyle@scripting@@@@QAEXXZ // FUNCTION: SHH360 0x828058f8
 template void TArray<scripting::TStyle>::Reset();
-// FUNCTION: SHH 0x111b45f0 ?Add@?$TArray@UTStyle@scripting@@@@QAEHABUTStyle@scripting@@@Z
+// FUNCTION: SHH 0x111b45f0 ?Add@?$TArray@UTStyle@scripting@@@@QAEHABUTStyle@scripting@@@Z // FUNCTION: SHH360 0x82804ee8
 template int TArray<scripting::TStyle>::Add(scripting::TStyle const&);
-// FUNCTION: SHH 0x111b4900 ??0?$TArray@UTAnimRef@TStyle@scripting@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x111b4900 ??0?$TArray@UTAnimRef@TStyle@scripting@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82805988
 template TArray<scripting::TStyle::TAnimRef>::TArray(TArray<scripting::TStyle::TAnimRef> const&);
-// FUNCTION: SHH 0x111b49d0 ?Expand@?$TArray@UTAnimRef@TStyle@scripting@@@@AAEXH@Z
+// FUNCTION: SHH 0x111b49d0 ?Expand@?$TArray@UTAnimRef@TStyle@scripting@@@@AAEXH@Z // STUB: SHH360 0x82804fc8
 template void TArray<scripting::TStyle::TAnimRef>::Expand(int);
-// FUNCTION: SHH 0x111b4a70 ?MoveToNewBuffer@?$TArray@UTAnimRef@TStyle@scripting@@@@AAEXXZ
+// FUNCTION: SHH 0x111b4a70 ?MoveToNewBuffer@?$TArray@UTAnimRef@TStyle@scripting@@@@AAEXXZ // FUNCTION: SHH360 0x828049a8
 template void TArray<scripting::TStyle::TAnimRef>::MoveToNewBuffer();
-// FUNCTION: SHH 0x111b4b50 ??0?$TArray@UTStyle@scripting@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x111b4b50 ??0?$TArray@UTStyle@scripting@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82808558
 template TArray<scripting::TStyle>::TArray(TArray<scripting::TStyle> const&);
-// FUNCTION: SHH 0x111b4c20 ?At@?$TArray@UTStyle@scripting@@@@QAEAAUTStyle@scripting@@H@Z
+// FUNCTION: SHH 0x111b4c20 ?At@?$TArray@UTStyle@scripting@@@@QAEAAUTStyle@scripting@@H@Z // FUNCTION: SHH360 0x82800c60
 template scripting::TStyle& TArray<scripting::TStyle>::At(int);
-// FUNCTION: SHH 0x111b4d10 ?SetAllocLength@?$TArray@UTStyle@scripting@@@@QAEXH@Z
+// FUNCTION: SHH 0x111b4d10 ?SetAllocLength@?$TArray@UTStyle@scripting@@@@QAEXH@Z // FUNCTION: SHH360 0x82805d40
 template void TArray<scripting::TStyle>::SetAllocLength(int);
-// FUNCTION: SHH 0x111b4e80 ?Expand@?$TArray@UTStyle@scripting@@@@AAEXH@Z
+// FUNCTION: SHH 0x111b4e80 ?Expand@?$TArray@UTStyle@scripting@@@@AAEXH@Z // STUB: SHH360 0x82800ce8
 template void TArray<scripting::TStyle>::Expand(int);
-// FUNCTION: SHH 0x111b4f20 ?MoveToNewBuffer@?$TArray@UTStyle@scripting@@@@AAEXXZ
+// FUNCTION: SHH 0x111b4f20 ?MoveToNewBuffer@?$TArray@UTStyle@scripting@@@@AAEXXZ // FUNCTION: SHH360 0x82803a98
 template void TArray<scripting::TStyle>::MoveToNewBuffer();
-// FUNCTION: SHH 0x111b4fa0 ?Add@?$TArray@UTAnimRef@TStyle@scripting@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x111b4fa0 ?Add@?$TArray@UTAnimRef@TStyle@scripting@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82805338
 template void TArray<scripting::TStyle::TAnimRef>::Add(TArray<scripting::TStyle::TAnimRef> const&);
-// FUNCTION: SHH 0x111b5030 ?SetAllocLength@?$TArray@UTAnimRef@TStyle@scripting@@@@QAEXH@Z
+// FUNCTION: SHH 0x111b5030 ?SetAllocLength@?$TArray@UTAnimRef@TStyle@scripting@@@@QAEXH@Z // FUNCTION: SHH360 0x82804a60
 template void TArray<scripting::TStyle::TAnimRef>::SetAllocLength(int);
-// FUNCTION: SHH 0x111b5270 ?Allocate@?$TArray@UTAnimRef@TStyle@scripting@@@@CAPAUTAnimRef@TStyle@scripting@@H@Z
+// FUNCTION: SHH 0x111b5270 ?Allocate@?$TArray@UTAnimRef@TStyle@scripting@@@@CAPAUTAnimRef@TStyle@scripting@@H@Z // FUNCTION: SHH360 0x82800d90
 template scripting::TStyle::TAnimRef* TArray<scripting::TStyle::TAnimRef>::Allocate(int);
-// FUNCTION: SHH 0x111b52c0 ?Add@?$TArray@UTStyle@scripting@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x111b52c0 ?Add@?$TArray@UTStyle@scripting@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82805e70
 template void TArray<scripting::TStyle>::Add(TArray<scripting::TStyle> const&);
-// FUNCTION: SHH 0x111b5350 ?Erase@?$TArray@UTStyle@scripting@@@@QAEXPAUTStyle@scripting@@0@Z
+// FUNCTION: SHH 0x111b5350 ?Erase@?$TArray@UTStyle@scripting@@@@QAEXPAUTStyle@scripting@@0@Z // FUNCTION: SHH360 0x82805c70
 template void TArray<scripting::TStyle>::Erase(scripting::TStyle*, scripting::TStyle*);
-// FUNCTION: SHH 0x111b5440 ?Allocate@?$TArray@UTStyle@scripting@@@@CAPAUTStyle@scripting@@H@Z
+// FUNCTION: SHH 0x111b5440 ?Allocate@?$TArray@UTStyle@scripting@@@@CAPAUTStyle@scripting@@H@Z // FUNCTION: SHH360 0x82800dc0
 template scripting::TStyle* TArray<scripting::TStyle>::Allocate(int);
-// FUNCTION: SHH 0x111b5610 ??4?$TArray@UTAnimRef@TStyle@scripting@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x111b5610 ??4?$TArray@UTAnimRef@TStyle@scripting@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x828053a8
 template TArray<scripting::TStyle::TAnimRef>& TArray<scripting::TStyle::TAnimRef>::operator=(TArray<scripting::TStyle::TAnimRef> const&);
-// FUNCTION: SHH 0x111b56f0 ?Erase@?$TArray@UTAnimRef@TStyle@scripting@@@@QAEXPAUTAnimRef@TStyle@scripting@@0@Z
+// FUNCTION: SHH 0x111b56f0 ?Erase@?$TArray@UTAnimRef@TStyle@scripting@@@@QAEXPAUTAnimRef@TStyle@scripting@@0@Z // FUNCTION: SHH360 0x82800f18
 template void TArray<scripting::TStyle::TAnimRef>::Erase(scripting::TStyle::TAnimRef*, scripting::TStyle::TAnimRef*);
-// FUNCTION: SHH 0x111b5800 ??$Add@PBUTAnimRef@TStyle@scripting@@@?$TArray@UTAnimRef@TStyle@scripting@@@@QAEXPBUTAnimRef@TStyle@scripting@@0@Z
+// FUNCTION: SHH 0x111b5800 ??$Add@PBUTAnimRef@TStyle@scripting@@@?$TArray@UTAnimRef@TStyle@scripting@@@@QAEXPBUTAnimRef@TStyle@scripting@@0@Z // FUNCTION: SHH360 0x828052f0
 template void TArray<scripting::TStyle::TAnimRef>::Add<scripting::TStyle::TAnimRef const*>(scripting::TStyle::TAnimRef const*, scripting::TStyle::TAnimRef const*);
-// FUNCTION: SHH 0x111b5840 ??4?$TArray@UTStyle@scripting@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x111b5840 ??4?$TArray@UTStyle@scripting@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x828059f8
 template TArray<scripting::TStyle>& TArray<scripting::TStyle>::operator=(TArray<scripting::TStyle> const&);
-// FUNCTION: SHH 0x111b5920 ??$Add@PBUTStyle@scripting@@@?$TArray@UTStyle@scripting@@@@QAEXPBUTStyle@scripting@@0@Z
+// FUNCTION: SHH 0x111b5920 ??$Add@PBUTStyle@scripting@@@?$TArray@UTStyle@scripting@@@@QAEXPBUTStyle@scripting@@0@Z // FUNCTION: SHH360 0x82805070
 template void TArray<scripting::TStyle>::Add<scripting::TStyle const*>(scripting::TStyle const*, scripting::TStyle const*);
-// FUNCTION: SHH 0x111b5a20 ?Reset@?$TArray@UTAnimRef@TStyle@scripting@@@@QAEXXZ
+// FUNCTION: SHH 0x111b5a20 ?Reset@?$TArray@UTAnimRef@TStyle@scripting@@@@QAEXXZ // FUNCTION: SHH360 0x82801020
 template void TArray<scripting::TStyle::TAnimRef>::Reset();
-// FUNCTION: SHH 0x111b5490 ??$UninitializedCopy@PAUTStyle@scripting@@PAU12@@opt@@YAXPAUTStyle@scripting@@00@Z
-// FUNCTION: SHH 0x111b5960 ??$MoveOpt@PAUTStyle@scripting@@PAU12@@detail@opt@@YAXPAUTStyle@scripting@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x111b5490 ??$UninitializedCopy@PAUTStyle@scripting@@PAU12@@opt@@YAXPAUTStyle@scripting@@00@Z // FUNCTION: SHH360 0x82800ec8
+// FUNCTION: SHH 0x111b5960 ??$MoveOpt@PAUTStyle@scripting@@PAU12@@detail@opt@@YAXPAUTStyle@scripting@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x828050b0

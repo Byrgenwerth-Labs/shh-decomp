@@ -69,7 +69,7 @@ static TRndMemoryData s_memoryInstance[RND_STACK_BUFFERS];
 
 
 
-inline void TRndMemoryData::Init(unsigned int bankSize, unsigned int preAllocSize) // FUNCTION: SHH 0x11152d50
+inline void TRndMemoryData::Init(unsigned int bankSize, unsigned int preAllocSize) // FUNCTION: SHH 0x11152d50 // FUNCTION: SHH360 0x8296e840
 {
 	Mem_PushCategory("Stack Pool", MEMORYGROUP_RENDERER_SYSTEM);
 	m_bankSize = bankSize;
@@ -91,7 +91,7 @@ inline void TRndMemoryData::Init(unsigned int bankSize, unsigned int preAllocSiz
 
 
 
-inline void TRndMemoryData::Shutdown() // FUNCTION: SHH 0x11152e90
+inline void TRndMemoryData::Shutdown() // FUNCTION: SHH 0x11152e90 // FUNCTION: SHH360 0x8296e8e8
 {
 	for (unsigned int i = 0; i < RND_STACK_BANKS; ++i)
 	{
@@ -118,7 +118,7 @@ inline void TRndMemoryData::Shutdown() // FUNCTION: SHH 0x11152e90
 
 
 
-inline void TRndMemoryData::OnMapUnload() // FUNCTION: SHH 0x11152c60
+inline void TRndMemoryData::OnMapUnload() // FUNCTION: SHH 0x11152c60 // FUNCTION: SHH360 0x8296e960
 {
 	TRndStackBank* pBank = m_poolBanks;
 	for (unsigned int i = 0; i < RND_STACK_BANKS; ++i)
@@ -141,7 +141,7 @@ inline void TRndMemoryData::OnMapUnload() // FUNCTION: SHH 0x11152c60
 
 
 
-inline unsigned int TRndMemoryData::_Alloc(unsigned int size, eRndStackAlignment alignment, unsigned int pushHdrSize, unsigned int pushHdrMask) // FUNCTION: SHH 0x11152f50
+inline unsigned int TRndMemoryData::_Alloc(unsigned int size, eRndStackAlignment alignment, unsigned int pushHdrSize, unsigned int pushHdrMask) // FUNCTION: SHH 0x11152f50 // FUNCTION: SHH360 0x8296e9d8
 {
 	unsigned int curAddr = m_pCurrentBank->m_currDataAddress;
 	unsigned int alignedAddr = (curAddr + alignment) & ~alignment;
@@ -215,7 +215,7 @@ inline unsigned int TRndMemoryData::_Alloc(unsigned int size, eRndStackAlignment
 
 
 
-inline void* TRndMemoryData::Alloc(unsigned int size, eRndStackAlignment alignment) // FUNCTION: SHH 0x111532d0
+inline void* TRndMemoryData::Alloc(unsigned int size, eRndStackAlignment alignment) // FUNCTION: SHH 0x111532d0 // STUB: SHH360 0x8296eba8
 {
 	m_pushDepth = 0;
 	unsigned int address = _Alloc(size, alignment, 0, 0);
@@ -229,7 +229,7 @@ inline void* TRndMemoryData::Alloc(unsigned int size, eRndStackAlignment alignme
 
 
 
-inline void* TRndMemoryData::Push(unsigned int size, eRndStackAlignment alignment) // FUNCTION: SHH 0x11153340
+inline void* TRndMemoryData::Push(unsigned int size, eRndStackAlignment alignment) // FUNCTION: SHH 0x11153340 // STUB: SHH360 0x8296ed78
 {
 	enum { PushHeaderSize = 2 * sizeof(unsigned int), PushHeaderMask = PushHeaderSize - 1 };
 	++m_pushDepth;
@@ -245,7 +245,7 @@ inline void* TRndMemoryData::Push(unsigned int size, eRndStackAlignment alignmen
 
 
 
-inline void* TRndMemoryData::Pop() // FUNCTION: SHH 0x111533d0
+inline void* TRndMemoryData::Pop() // FUNCTION: SHH 0x111533d0 // FUNCTION: SHH360 0x8296ef68
 {
 	ASSERTMSG(m_pushDepth, "Nothing to pop!");
 
@@ -329,7 +329,7 @@ static inline unsigned int GetStackBufferIndex()
 
 
 
-void TRndMemory::OnMapUnload() // FUNCTION: SHH 0x11151270
+void TRndMemory::OnMapUnload() // FUNCTION: SHH 0x11151270 // STUB: SHH360 0x8296ff20
 {
 	for (int i = 0; i < RND_STACK_BUFFERS; ++i)
 		s_memoryInstance[i].OnMapUnload();
@@ -369,7 +369,7 @@ void TRndMemory::OnMapUnload() // FUNCTION: SHH 0x11151270
 
 
 
-void TRndStackPool::Init(unsigned int bankSize, unsigned int preAllocSize) // FUNCTION: SHH 0x111512e0
+void TRndStackPool::Init(unsigned int bankSize, unsigned int preAllocSize) // FUNCTION: SHH 0x111512e0 // STUB: SHH360 0x8296f178
 {
 	if (preAllocSize == 0)
 		preAllocSize = bankSize;
@@ -391,7 +391,7 @@ void TRndStackPool::Init(unsigned int bankSize, unsigned int preAllocSize) // FU
 
 
 
-void TRndStackPool::Shutdown() // FUNCTION: SHH 0x11151360
+void TRndStackPool::Shutdown() // FUNCTION: SHH 0x11151360 // STUB: SHH360 0x8296f1e8
 {
 	for (int i = 0; i < RND_STACK_BUFFERS; ++i)
 		s_memoryInstance[i].Shutdown();
@@ -400,7 +400,7 @@ void TRndStackPool::Shutdown() // FUNCTION: SHH 0x11151360
 
 
 
-void TRndStackPool::Clear() // FUNCTION: SHH 0x111513a0
+void TRndStackPool::Clear() // FUNCTION: SHH 0x111513a0 // STUB: SHH360 0x8296f238
 {
 	unsigned int index = GetStackBufferIndex();
 	if (index != RND_STACK_BACKGROUND_BUFFER)
@@ -416,19 +416,19 @@ void TRndStackPool::Clear() // FUNCTION: SHH 0x111513a0
 
 
 
-void* TRndStackPool::Alloc(const unsigned int size, const eRndStackAlignment alignment) // FUNCTION: SHH 0x11151420
+void* TRndStackPool::Alloc(const unsigned int size, const eRndStackAlignment alignment) // FUNCTION: SHH 0x11151420 // STUB: SHH360 0x8296f2a0
 {
 	return s_memoryInstance[GetStackBufferIndex()].Alloc(size, alignment);
 }
 
 
-void* TRndStackPool::Push(const unsigned int size, const eRndStackAlignment alignment) // FUNCTION: SHH 0x11151490
+void* TRndStackPool::Push(const unsigned int size, const eRndStackAlignment alignment) // FUNCTION: SHH 0x11151490 // STUB: SHH360 0x8296f480
 {
 	return s_memoryInstance[GetStackBufferIndex()].Push(size, alignment);
 }
 
 
-void* TRndStackPool::Pop() // FUNCTION: SHH 0x111514c0
+void* TRndStackPool::Pop() // FUNCTION: SHH 0x111514c0 // STUB: SHH360 0x8296f680
 {
 	return s_memoryInstance[GetStackBufferIndex()].Pop();
 }
@@ -436,7 +436,7 @@ void* TRndStackPool::Pop() // FUNCTION: SHH 0x111514c0
 
 
 
-void TRndHeapDebugStats::Clear() // FUNCTION: SHH 0x111514e0
+void TRndHeapDebugStats::Clear() // FUNCTION: SHH 0x111514e0 // FUNCTION: SHH360 0x8296f7f0
 {
 	m_memBudget = 0;
 	m_memRemaining = 0;
@@ -473,7 +473,7 @@ static TRndHeapDebug s_threadCategories[16];
 
 
 
-void TRndHeap::PushCategory(const char* categoryName) // FUNCTION: SHH 0x11151540
+void TRndHeap::PushCategory(const char* categoryName) // FUNCTION: SHH 0x11151540 // FUNCTION: SHH360 0x8296f840
 {
 	TRndHeapDebug& category = s_threadCategories[Threading_GetCurrentThreadIndex()];
 	ASSERTMSG(category.m_depth < 7, "Stack too deep!");
@@ -485,7 +485,7 @@ void TRndHeap::PushCategory(const char* categoryName) // FUNCTION: SHH 0x1115154
 
 
 
-void TRndHeap::PopCategory() // FUNCTION: SHH 0x11151610
+void TRndHeap::PopCategory() // FUNCTION: SHH 0x11151610 // FUNCTION: SHH360 0x8296f8e0
 {
 	TRndHeapDebug& category = s_threadCategories[Threading_GetCurrentThreadIndex()];
 	ASSERTMSG(category.m_depth > 0, "Pop without push!");
@@ -496,7 +496,7 @@ void TRndHeap::PopCategory() // FUNCTION: SHH 0x11151610
 
 
 
-void TRndHeap::DumpStats() // FUNCTION: SHH 0x111516d0
+void TRndHeap::DumpStats() // FUNCTION: SHH 0x111516d0 // STUB: SHH360 0x8296f990
 {
 	for (unsigned int i = 0; i < s_numHeaps; ++i)
 	{
@@ -517,7 +517,7 @@ void TRndHeap::DumpStats() // FUNCTION: SHH 0x111516d0
 
 
 
-TRndHeap::TRndHeap() // FUNCTION: SHH 0x11151830
+TRndHeap::TRndHeap() // FUNCTION: SHH 0x11151830 // STUB: SHH360 0x8296ff70
 {
 	ASSERTMSG(s_numHeaps < RND_MAX_HEAPS, "Out of heap banks! Please increase.");
 
@@ -539,7 +539,7 @@ TRndHeap::TRndHeap() // FUNCTION: SHH 0x11151830
 
 
 
-TRndHeap::~TRndHeap() // FUNCTION: SHH 0x111519c0
+TRndHeap::~TRndHeap() // FUNCTION: SHH 0x111519c0 // STUB: SHH360 0x829704f0
 {
 	{
 		TMutexSectionLocker lock(m_pThreadSafetyMutex);
@@ -550,7 +550,7 @@ TRndHeap::~TRndHeap() // FUNCTION: SHH 0x111519c0
 
 
 
-void TRndHeap::Init(void* pHeapMem, unsigned int heapSize, unsigned int hiZSize) // FUNCTION: SHH 0x11151a80
+void TRndHeap::Init(void* pHeapMem, unsigned int heapSize, unsigned int hiZSize) // FUNCTION: SHH 0x11151a80 // STUB: SHH360 0x82970558
 {
 	Mem_PushCategory("Rnd Heap", MEMORYGROUP_RENDERER_SYSTEM);
 	m_baseAddress = reinterpret_cast<unsigned int>(pHeapMem);
@@ -600,7 +600,7 @@ void TRndHeap::Init(void* pHeapMem, unsigned int heapSize, unsigned int hiZSize)
 
 
 
-void TRndHeap::OnMapUnload() // FUNCTION: SHH 0x11151c80
+void TRndHeap::OnMapUnload() // FUNCTION: SHH 0x11151c80 // FUNCTION: SHH360 0x8296faf8
 {
 }
 
@@ -683,7 +683,7 @@ void TRndHeap::OnMapUnload() // FUNCTION: SHH 0x11151c80
 
 
 
-void TRndHeap::Shutdown() // FUNCTION: SHH 0x11151c90
+void TRndHeap::Shutdown() // FUNCTION: SHH 0x11151c90 // STUB: SHH360 0x82970090
 {
 	while (m_pPoolBlocks)
 		FreePoolBlock(m_pPoolBlocks);
@@ -704,7 +704,7 @@ void TRndHeap::Shutdown() // FUNCTION: SHH 0x11151c90
 
 
 
-void TRndHeap::Reset() // FUNCTION: SHH 0x11151d10
+void TRndHeap::Reset() // FUNCTION: SHH 0x11151d10 // STUB: SHH360 0x829706a0
 {
 	TMutexSectionLocker lock(m_pThreadSafetyMutex);
 	Shutdown();
@@ -716,12 +716,12 @@ void TRndHeap::Reset() // FUNCTION: SHH 0x11151d10
 
 
 
-unsigned int TRndHeap::GetNumHeaps() // FUNCTION: SHH 0x11151da0
+unsigned int TRndHeap::GetNumHeaps() // FUNCTION: SHH 0x11151da0 // FUNCTION: SHH360 0x8296fb00
 {
 	return s_numHeaps;
 }
 
-void TRndHeap::GetHeapStats(unsigned int index, TRndHeapDebugStats& debugStats) // FUNCTION: SHH 0x11151db0
+void TRndHeap::GetHeapStats(unsigned int index, TRndHeapDebugStats& debugStats) // FUNCTION: SHH 0x11151db0 // STUB: SHH360 0x8296fb10
 {
 	ASSERTMSG(index < s_numHeaps, "Heap index out of range!");
 
@@ -747,7 +747,7 @@ void TRndHeap::GetHeapStats(unsigned int index, TRndHeapDebugStats& debugStats) 
 
 
 
-inline TRndPool* TRndHeap::InternalAlloc(unsigned int size, unsigned int hiZSize, eRndStackAlignment alignment, eRndAllocationPolicy allocPolicy, bool bAllocHiZ) // FUNCTION: SHH 0x111536b0
+inline TRndPool* TRndHeap::InternalAlloc(unsigned int size, unsigned int hiZSize, eRndStackAlignment alignment, eRndAllocationPolicy allocPolicy, bool bAllocHiZ) // FUNCTION: SHH 0x111536b0 // STUB: SHH360 0x82970700
 {
 	TRndPool* pPool = m_pDeadPoolBottom;
 	TRndPool* pBestPool = 0;
@@ -1216,7 +1216,7 @@ inline TRndPool* TRndHeap::InternalAlloc(unsigned int size, unsigned int hiZSize
 
 
 
-TRndPool* TRndHeap::Alloc(unsigned int size, eRndStackAlignment alignment, eRndAllocationPolicy allocPolicy) // FUNCTION: SHH 0x11151e70
+TRndPool* TRndHeap::Alloc(unsigned int size, eRndStackAlignment alignment, eRndAllocationPolicy allocPolicy) // FUNCTION: SHH 0x11151e70 // STUB: SHH360 0x82970bc0
 {
 	TMutexSectionLocker lock(m_pThreadSafetyMutex);
 	return InternalAlloc(size, 0, alignment, allocPolicy, false);
@@ -1224,7 +1224,7 @@ TRndPool* TRndHeap::Alloc(unsigned int size, eRndStackAlignment alignment, eRndA
 
 
 
-void TRndPool::Free() // FUNCTION: SHH 0x11151f10
+void TRndPool::Free() // FUNCTION: SHH 0x11151f10 // STUB: SHH360 0x8296fbc0
 {
 	if (m_numRefs)
 		--m_numRefs;
@@ -1437,7 +1437,7 @@ void TRndPool::Free() // FUNCTION: SHH 0x11151f10
 
 
 
-void TRndHeap::InitPreAllocated(unsigned int numHandles) // FUNCTION: SHH 0x11152280
+void TRndHeap::InitPreAllocated(unsigned int numHandles) // FUNCTION: SHH 0x11152280 // STUB: SHH360 0x82970110
 {
 	unsigned int numBlocks = numHandles / RND_POOLS_PER_BLOCK;
 	if (numBlocks == 0 && numHandles)
@@ -1467,7 +1467,7 @@ void TRndHeap::InitPreAllocated(unsigned int numHandles) // FUNCTION: SHH 0x1115
 
 
 
-void TRndHeap::ShutdownPreAllocated() // FUNCTION: SHH 0x111523d0
+void TRndHeap::ShutdownPreAllocated() // FUNCTION: SHH 0x111523d0 // STUB: SHH360 0x829702e0
 {
 	delete[] s_pPreAllocatedPoolBlocks;
 	s_pPreAllocatedPoolBlocks = 0;
@@ -1476,7 +1476,7 @@ void TRndHeap::ShutdownPreAllocated() // FUNCTION: SHH 0x111523d0
 
 
 
-TRndHeap::TPoolBlock* TRndHeap::AllocPoolBlock() // FUNCTION: SHH 0x11152420
+TRndHeap::TPoolBlock* TRndHeap::AllocPoolBlock() // FUNCTION: SHH 0x11152420 // STUB: SHH360 0x82970360
 {
 	if (!s_pFreePoolBlock)
 	{
@@ -1514,7 +1514,7 @@ TRndHeap::TPoolBlock* TRndHeap::AllocPoolBlock() // FUNCTION: SHH 0x11152420
 
 
 
-void TRndHeap::FreePoolBlock(TRndHeap::TPoolBlock* pBlock) // FUNCTION: SHH 0x111525e0
+void TRndHeap::FreePoolBlock(TRndHeap::TPoolBlock* pBlock) // FUNCTION: SHH 0x111525e0 // STUB: SHH360 0x8296fdf0
 {
 	TPoolBlock* pNext = pBlock->m_pNext;
 	if (pNext)
@@ -1533,7 +1533,7 @@ void TRndHeap::FreePoolBlock(TRndHeap::TPoolBlock* pBlock) // FUNCTION: SHH 0x11
 
 
 
-TRndHeap::TPoolBlock::TPoolBlock() // FUNCTION: SHH 0x11152640
+TRndHeap::TPoolBlock::TPoolBlock() // FUNCTION: SHH 0x11152640 // STUB: SHH360 0x8296fe28
 {
 	m_pPool = new TRndPool[RND_POOLS_PER_BLOCK];
 	m_pNext = 0;
@@ -1541,7 +1541,7 @@ TRndHeap::TPoolBlock::TPoolBlock() // FUNCTION: SHH 0x11152640
 }
 
 
-TRndHeap::TPoolBlock::~TPoolBlock() // FUNCTION: SHH 0x11152700
+TRndHeap::TPoolBlock::~TPoolBlock() // FUNCTION: SHH 0x11152700 // FUNCTION: SHH360 0x8296fee0
 {
 	if (this)
 	{
@@ -1570,5 +1570,5 @@ void TRndPool::Reset() // FUNCTION: SHH 0x11153ce0
 	m_pCategoryStats = 0;
 }
 
-// FUNCTION: SHH 0x11153680 ??1TMutexSectionLocker@@QAE@XZ
-// FUNCTION: SHH 0x11153c50 ??_ETPoolBlock@TRndHeap@@QAEPAXI@Z
+// FUNCTION: SHH 0x11153680 ??1TMutexSectionLocker@@QAE@XZ // STUB: SHH360 0x8296e7b0
+// FUNCTION: SHH 0x11153c50 ??_ETPoolBlock@TRndHeap@@QAEPAXI@Z // FUNCTION: SHH360 0x82970220

@@ -30,7 +30,7 @@
 
 
 
-void TAIActionObeyMoveOrder::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x1067d5b0
+void TAIActionObeyMoveOrder::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x1067d5b0 // FUNCTION: SHH360 0x8262cdb0
 {
 	Parent::InitAction(pActionRecord);
 
@@ -55,7 +55,7 @@ void TAIActionObeyMoveOrder::InitAction(TAIDB_ActionRecord* pActionRecord) // FU
 
 
 
-bool TAIActionObeyMoveOrder::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067d5e0
+bool TAIActionObeyMoveOrder::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x1067d5e0 // STUB: SHH360 0x8262cf60
 {
 
 
@@ -133,7 +133,7 @@ bool TAIActionObeyMoveOrder::ValidateContextPreconditions(TAI* pAI, TAIWorldStat
 
 
 
-void TAIActionObeyMoveOrder::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067dcc0
+void TAIActionObeyMoveOrder::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067dcc0 // STUB: SHH360 0x8262d238
 {
 	Parent::ActivateAction(pAI, worldState);
 
@@ -172,7 +172,7 @@ void TAIActionObeyMoveOrder::ActivateAction(TAI* pAI, TAIWorldState& worldState)
 
 
 
-void TAIActionObeyMoveOrder::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x1067de50
+void TAIActionObeyMoveOrder::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x1067de50 // FUNCTION: SHH360 0x8262cdf8
 {
 	Parent::DeactivateAction(pAI);
 
@@ -194,7 +194,7 @@ void TAIActionObeyMoveOrder::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x1067d
 
 
 
-bool TAIActionObeyMoveOrder::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067df20
+bool TAIActionObeyMoveOrder::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067df20 // FUNCTION: SHH360 0x8262ce80
 {
 	if (StateFailed(pAI, STATE_Goto))
 	{
@@ -221,7 +221,7 @@ bool TAIActionObeyMoveOrder::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x1067df2
 
 
 
-bool TAIActionObeyMoveOrder::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067df80
+bool TAIActionObeyMoveOrder::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x1067df80 // FUNCTION: SHH360 0x8262cf00
 {
 	if (StateComplete(pAI, STATE_Goto))
 		return true;

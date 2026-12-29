@@ -24,17 +24,17 @@
 
 
 
-TAIDialogMgr::TAIDialogMgr() // FUNCTION: SHH 0x105f67e0
+TAIDialogMgr::TAIDialogMgr() // FUNCTION: SHH 0x105f67e0 // FUNCTION: SHH360 0x825c8ce8
 {
 	m_iEmptySlot = 0;
 	m_pAI = 0;
 }
-TAIDialogMgr::~TAIDialogMgr() // FUNCTION: SHH 0x105f6840
+TAIDialogMgr::~TAIDialogMgr() // FUNCTION: SHH 0x105f6840 // FUNCTION: SHH360 0x825c8d08
 {
 
 }
 
-bool TAIDialogMgr::Initialize(TAI* pAI) // FUNCTION: SHH 0x105f6850
+bool TAIDialogMgr::Initialize(TAI* pAI) // FUNCTION: SHH 0x105f6850 // FUNCTION: SHH360 0x825c8d10
 {
 	m_pAI = pAI;
 
@@ -46,13 +46,13 @@ bool TAIDialogMgr::Initialize(TAI* pAI) // FUNCTION: SHH 0x105f6850
 
 }
 
-void TAIDialogMgr::QueueDialogRequest(const char* dialogName, float fDelay) // FUNCTION: SHH 0x105f6880
+void TAIDialogMgr::QueueDialogRequest(const char* dialogName, float fDelay) // FUNCTION: SHH 0x105f6880 // FUNCTION: SHH360 0x825c8dd0
 {
 	m_dDialogQueue[m_iEmptySlot].Set(dialogName, fDelay, TAIMgr::GetElapsedTime());
 	m_iEmptySlot = FindEmptySlot();
 }
 
-bool TAIDialogMgr::Update() // FUNCTION: SHH 0x105f6910
+bool TAIDialogMgr::Update() // FUNCTION: SHH 0x105f6910 // FUNCTION: SHH360 0x825c8d28
 {
 
 
@@ -120,7 +120,7 @@ bool TAIDialogMgr::Update() // FUNCTION: SHH 0x105f6910
 
 
 
-unsigned int TAIDialogMgr::FindEmptySlot() // FUNCTION: SHH 0x105f6950
+unsigned int TAIDialogMgr::FindEmptySlot() // FUNCTION: SHH 0x105f6950 // FUNCTION: SHH360 0x825c8d70
 {
 	unsigned int iOldest = -1;
 	float fOldestTime = FLT_MAX;

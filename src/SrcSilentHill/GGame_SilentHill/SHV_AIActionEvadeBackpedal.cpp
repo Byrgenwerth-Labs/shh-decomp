@@ -25,7 +25,7 @@
 
 
 
-void TAIActionEvadeBackpedal::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10e011c0
+void TAIActionEvadeBackpedal::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTION: SHH 0x10e011c0 // FUNCTION: SHH360 0x82b0efb8
 {
 	Parent::InitAction(pActionRecord);
 	m_worldStateEffects.SetWSProp(WSK_DisturbanceExists, 0, WST_Bool, 0);
@@ -42,7 +42,7 @@ void TAIActionEvadeBackpedal::InitAction(TAIDB_ActionRecord* pActionRecord) // F
 
 
 
-bool TAIActionEvadeBackpedal::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10e011f0
+bool TAIActionEvadeBackpedal::ValidateContextPreconditions(TAI* pAI, TAIWorldState& worldStateGoal, bool bIsPlanning) // FUNCTION: SHH 0x10e011f0 // FUNCTION: SHH360 0x82b0f2c0
 {
 	if (!Parent::ValidateContextPreconditions(pAI, worldStateGoal, bIsPlanning))
 		return false;
@@ -108,7 +108,7 @@ bool TAIActionEvadeBackpedal::ValidateContextPreconditions(TAI* pAI, TAIWorldSta
 
 
 
-void TAIActionEvadeBackpedal::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10e01360
+void TAIActionEvadeBackpedal::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10e01360 // FUNCTION: SHH360 0x82b0f3d0
 {
 	TAIStateBase* pState = pAI->GetActiveState(STATE_Goto);
 	if (!pState || pState->GetStatus() != STATESTATUS_Ready)
@@ -151,7 +151,7 @@ void TAIActionEvadeBackpedal::ActivateAction(TAI* pAI, TAIWorldState& worldState
 
 
 
-void TAIActionEvadeBackpedal::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10e01490
+void TAIActionEvadeBackpedal::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10e01490 // FUNCTION: SHH360 0x82b0f000
 {
 	Parent::DeactivateAction(pAI);
 
@@ -167,7 +167,7 @@ void TAIActionEvadeBackpedal::DeactivateAction(TAI* pAI) // FUNCTION: SHH 0x10e0
 
 
 
-bool TAIActionEvadeBackpedal::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10e014e0
+bool TAIActionEvadeBackpedal::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10e014e0 // FUNCTION: SHH360 0x82b0f110
 {
 	if (StateFailed(pAI, STATE_Goto))
 		return false;
@@ -195,7 +195,7 @@ bool TAIActionEvadeBackpedal::ValidateAction(TAI* pAI) // FUNCTION: SHH 0x10e014
 	return true;
 }
 
-bool TAIActionEvadeBackpedal::UpdateAction(TAI* pAI, float fElapsed) // FUNCTION: SHH 0x10e01540
+bool TAIActionEvadeBackpedal::UpdateAction(TAI* pAI, float fElapsed) // FUNCTION: SHH 0x10e01540 // FUNCTION: SHH360 0x82b0f4b0
 {
 	TVector vBackpedalPos;
 	GetBackpedalPosition(pAI, vBackpedalPos);
@@ -223,7 +223,7 @@ bool TAIActionEvadeBackpedal::UpdateAction(TAI* pAI, float fElapsed) // FUNCTION
 
 
 
-bool TAIActionEvadeBackpedal::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10e015e0
+bool TAIActionEvadeBackpedal::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10e015e0 // FUNCTION: SHH360 0x82b0f048
 {
 	return false;
 
@@ -239,7 +239,7 @@ bool TAIActionEvadeBackpedal::IsActionComplete(TAI* pAI) // FUNCTION: SHH 0x10e0
 
 
 
-void TAIActionEvadeBackpedal::GetBackpedalPosition(TAI* pAI, TVector& vBehindPos) // FUNCTION: SHH 0x10e015f0
+void TAIActionEvadeBackpedal::GetBackpedalPosition(TAI* pAI, TVector& vBehindPos) // FUNCTION: SHH 0x10e015f0 // FUNCTION: SHH360 0x82b0f188
 {
 	TVector vToTargetDir = (pAI->GetBrain()->Get_TargetPosition() - pAI->GetPosition()).Normal();
 	vBehindPos = pAI->GetPosition() + vToTargetDir * -72.0f;
@@ -255,7 +255,7 @@ void TAIActionEvadeBackpedal::GetBackpedalPosition(TAI* pAI, TVector& vBehindPos
 
 
 
-void TAIActionEvadeBackpedal::ApplyContextEffect(TAI* pAI, TAIWorldState* pWorldStateCur, TAIWorldState* pWorldStateGoal) // FUNCTION: SHH 0x10e01730
+void TAIActionEvadeBackpedal::ApplyContextEffect(TAI* pAI, TAIWorldState* pWorldStateCur, TAIWorldState* pWorldStateGoal) // FUNCTION: SHH 0x10e01730 // FUNCTION: SHH360 0x82b0f050
 {
 	ApplyWSEffect(pAI, pWorldStateCur, pWorldStateGoal);
 
@@ -271,7 +271,7 @@ void TAIActionEvadeBackpedal::ApplyContextEffect(TAI* pAI, TAIWorldState* pWorld
 
 
 
-TAIWMFact* TAIActionEvadeBackpedal::GetValidDangerFact(TAI* pAI) // FUNCTION: SHH 0x10e01760
+TAIWMFact* TAIActionEvadeBackpedal::GetValidDangerFact(TAI* pAI) // FUNCTION: SHH 0x10e01760 // FUNCTION: SHH360 0x82b0f060
 {
 	TAIWMFact factQuery;
 	factQuery.SetFactType(FACT_Danger, 1.0f);

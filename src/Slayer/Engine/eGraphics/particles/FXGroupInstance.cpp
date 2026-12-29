@@ -61,7 +61,7 @@ TArray<TString> TFXGroupInstance::m_strSubMessages;
 
 
 
-TFXGroupInstance::TFXGroupInstance() // FUNCTION: SHH 0x10fee4a0
+TFXGroupInstance::TFXGroupInstance() // FUNCTION: SHH 0x10fee4a0 // STUB: SHH360 0x82831af0
 	: m_bEnabled(false), m_boundWarningIssued(false), m_aState(PEM_NONE), m_bAxisRender(false), m_fAxisSize(100.0f), m_bDebugSphere(false), m_bHasLivingParticles(false), m_fGroupScale(1.0f), m_alwaysTickOffscreen(false), m_pMatrixSeries(0), m_numMatrices(0), m_bUseUIList(false), m_bRenderAlways(false), m_fGroupAlphaMultiplier(1.0f), m_fGroupAlphaAdd(0.0f), m_skipMatrixSeriesCallback(false)
 {
 	ClearInstanceState();
@@ -71,7 +71,7 @@ TFXGroupInstance::TFXGroupInstance() // FUNCTION: SHH 0x10fee4a0
 
 }
 
-TFXGroupInstance::~TFXGroupInstance() // FUNCTION: SHH 0x10fee6a0
+TFXGroupInstance::~TFXGroupInstance() // FUNCTION: SHH 0x10fee6a0 // FUNCTION: SHH360 0x82832880
 {
 	Clear();
 	m_pFxGroup->MarkForDeletion();
@@ -79,7 +79,7 @@ TFXGroupInstance::~TFXGroupInstance() // FUNCTION: SHH 0x10fee6a0
 
 }
 
-void TFXGroupInstance::Clear() // FUNCTION: SHH 0x10fee750
+void TFXGroupInstance::Clear() // FUNCTION: SHH 0x10fee750 // STUB: SHH360 0x82831c18
 {
 	for (int i = 0, iTotal = m_dInstanceArray.Length(); i < iTotal; ++i)
 
@@ -97,7 +97,7 @@ void TFXGroupInstance::Clear() // FUNCTION: SHH 0x10fee750
 		m_pFxGroup->Clear();
 }
 
-void TFXGroupInstance::Reset() // FUNCTION: SHH 0x10fee800
+void TFXGroupInstance::Reset() // FUNCTION: SHH 0x10fee800 // STUB: SHH360 0x8282ea28
 {
 	m_aState = PEM_NONE;
 
@@ -118,13 +118,13 @@ void TFXGroupInstance::Reset() // FUNCTION: SHH 0x10fee800
 	m_OldAge = 0.0f;
 }
 
-void TFXGroupInstance::PreCache() // FUNCTION: SHH 0x10fee900
+void TFXGroupInstance::PreCache() // FUNCTION: SHH 0x10fee900 // FUNCTION: SHH360 0x828328e8
 {
 	IStandard->base.pIF->Res()->PreCache(m_strGroupName, RESOURCETYPE_PARTICLE_GROUP, 0);
 	PreCache(*m_strGroupName, m_id);
 }
 
-bool TFXGroupInstance::Init(float fParticleCollisionDistanceScale, bool& bSleep) // FUNCTION: SHH 0x10fee990
+bool TFXGroupInstance::Init(float fParticleCollisionDistanceScale, bool& bSleep) // FUNCTION: SHH 0x10fee990 // STUB: SHH360 0x82833b18
 {
 	bool bSuccess = false;
 	TFXParticleCollisionSim::sm_fCollisionDistanceScale = fParticleCollisionDistanceScale;
@@ -173,7 +173,7 @@ bool TFXGroupInstance::Init(float fParticleCollisionDistanceScale, bool& bSleep)
 
 
 
-void TFXGroupInstance::KillParticles() // FUNCTION: SHH 0x10feecc0
+void TFXGroupInstance::KillParticles() // FUNCTION: SHH 0x10feecc0 // STUB: SHH360 0x8282eb70
 {
 	if (GetGroupTemplate().IsPtrValid() && m_bHasLivingParticles)
 	{
@@ -192,7 +192,7 @@ void TFXGroupInstance::KillParticles() // FUNCTION: SHH 0x10feecc0
 
 }
 
-void TFXGroupInstance::Tick(float fElapsed, bool bOnScreen, const TMatrix4& ptmParent, const TVector& vMovementDiff, const TVector& vMovementNorm, bool bPositionDirty) // FUNCTION: SHH 0x10feed80
+void TFXGroupInstance::Tick(float fElapsed, bool bOnScreen, const TMatrix4& ptmParent, const TVector& vMovementDiff, const TVector& vMovementNorm, bool bPositionDirty) // FUNCTION: SHH 0x10feed80 // FUNCTION: SHH360 0x82831db0
 {
 	if (IEngine()->pDynamicParams && !IEngine()->pDynamicParams->conRenderOptions.particleSynth)
 		return;
@@ -230,7 +230,7 @@ void TFXGroupInstance::Tick(float fElapsed, bool bOnScreen, const TMatrix4& ptmP
 
 
 
-void TFXGroupInstance::PreTick(float fElapsed, int nCount, const TMatrix4& ptmParent, const TVector& vMovementDiff, const TVector& vMovementNorm, bool bPositionDirty) // FUNCTION: SHH 0x10feee20
+void TFXGroupInstance::PreTick(float fElapsed, int nCount, const TMatrix4& ptmParent, const TVector& vMovementDiff, const TVector& vMovementNorm, bool bPositionDirty) // FUNCTION: SHH 0x10feee20 // FUNCTION: SHH360 0x82831e18
 {
 	for (int i = 0; i < nCount; ++i)
 		DoTick(fElapsed, ptmParent, vMovementDiff, vMovementNorm, bPositionDirty);
@@ -238,7 +238,7 @@ void TFXGroupInstance::PreTick(float fElapsed, int nCount, const TMatrix4& ptmPa
 
 }
 
-void TFXGroupInstance::Instance_Release() // FUNCTION: SHH 0x10feee70
+void TFXGroupInstance::Instance_Release() // FUNCTION: SHH 0x10feee70 // STUB: SHH360 0x8282ec28
 {
 	ClearInstanceState();
 	for (int i = 0, iTotal = m_dInstanceArray.Length(); i < iTotal; ++i)
@@ -254,7 +254,7 @@ void TFXGroupInstance::Instance_Release() // FUNCTION: SHH 0x10feee70
 		}
 	}
 }
-void TFXGroupInstance::Instance_Restore() // FUNCTION: SHH 0x10feef80
+void TFXGroupInstance::Instance_Restore() // FUNCTION: SHH 0x10feef80 // FUNCTION: SHH360 0x8282ee08
 {
 	TFXEventMapper* pEventMap;
 
@@ -275,13 +275,13 @@ void TFXGroupInstance::Instance_Restore() // FUNCTION: SHH 0x10feef80
 }
 
 
-void TFXGroupInstance::SetMatrixSeries(TMatrix4* pMatrixList, int numMatrices) // FUNCTION: SHH 0x10fef0b0
+void TFXGroupInstance::SetMatrixSeries(TMatrix4* pMatrixList, int numMatrices) // FUNCTION: SHH 0x10fef0b0 // FUNCTION: SHH360 0x8282cd08
 {
 	m_pMatrixSeries = pMatrixList;
 	m_numMatrices = numMatrices;
 }
 
-bool TFXGroupInstance::SetupMatrixSeries() // FUNCTION: SHH 0x10fef0e0
+bool TFXGroupInstance::SetupMatrixSeries() // FUNCTION: SHH 0x10fef0e0 // FUNCTION: SHH360 0x8282cd18
 {
 	if (m_numMatrices <= 0)
 		return true;
@@ -292,7 +292,7 @@ bool TFXGroupInstance::SetupMatrixSeries() // FUNCTION: SHH 0x10fef0e0
 }
 
 
-void TFXGroupInstance::RenderSetup(bool bDrawBoundSphere, const TMatrix4& tmCamera, const TMatrix4& tmObject, bool bRenderParticleAxis, float fParticleAxisSize) // FUNCTION: SHH 0x10fef140
+void TFXGroupInstance::RenderSetup(bool bDrawBoundSphere, const TMatrix4& tmCamera, const TMatrix4& tmObject, bool bRenderParticleAxis, float fParticleAxisSize) // FUNCTION: SHH 0x10fef140 // STUB: SHH360 0x8282ef68
 {
 	if (IEngine()->pDynamicParams && !IEngine()->pDynamicParams->conRenderOptions.particleSynth)
 		return;
@@ -476,17 +476,17 @@ void TFXGroupInstance::RenderSetup(bool bDrawBoundSphere, const TMatrix4& tmCame
 
 	}
 }
-void TFXGroupInstance::SetBoundSpherePosition(const TVector& vPos) // FUNCTION: SHH 0x10ff00d0
+void TFXGroupInstance::SetBoundSpherePosition(const TVector& vPos) // FUNCTION: SHH 0x10ff00d0 // FUNCTION: SHH360 0x8282cd68
 {
 	m_boundSphere.m_center = TVectorP(vPos);
 }
 
-void TFXGroupInstance::SetBoundSphereRadius(float fRad) // FUNCTION: SHH 0x10ff0120
+void TFXGroupInstance::SetBoundSphereRadius(float fRad) // FUNCTION: SHH 0x10ff0120 // FUNCTION: SHH360 0x8282cda0
 {
 	m_boundSphere.m_radius = fRad;
 }
 
-int TFXGroupInstance::DoTick(float fElapsed, const TMatrix4& ptmParent, const TVector& vMovementDiff, const TVector& vMovementNorm, bool bPositionDirty) // FUNCTION: SHH 0x10ff0140
+int TFXGroupInstance::DoTick(float fElapsed, const TMatrix4& ptmParent, const TVector& vMovementDiff, const TVector& vMovementNorm, bool bPositionDirty) // FUNCTION: SHH 0x10ff0140 // STUB: SHH360 0x8282f748
 {
 	if (fElapsed == 0.0f)
 		return 0;
@@ -533,7 +533,7 @@ int TFXGroupInstance::DoTick(float fElapsed, const TMatrix4& ptmParent, const TV
 
 
 
-void TFXGroupInstance::UnLock() // FUNCTION: SHH 0x10ff0330
+void TFXGroupInstance::UnLock() // FUNCTION: SHH 0x10ff0330 // STUB: SHH360 0x8282dc80
 {
 	if (IEngine()->pStaticParams && m_paGroup.IsPtrValid())
 	{
@@ -562,7 +562,7 @@ void TFXGroupInstance::UnLock() // FUNCTION: SHH 0x10ff0330
 		m_paGroup = 0;
 	}
 }
-bool TFXGroupInstance::PreCache(const char* pszFilename, const TIDString& pszKey) // FUNCTION: SHH 0x10ff04f0
+bool TFXGroupInstance::PreCache(const char* pszFilename, const TIDString& pszKey) // FUNCTION: SHH 0x10ff04f0 // STUB: SHH360 0x82831e80
 {
 	bool bSuccess = true;
 	if (IEngine()->pStaticParams && IEngine()->pStaticParams->logMemory)
@@ -616,7 +616,7 @@ bool TFXGroupInstance::PreCache(const char* pszFilename, const TIDString& pszKey
 
 
 
-void TFXGroupInstance::SendEvent_Finish() // FUNCTION: SHH 0x10ff08a0
+void TFXGroupInstance::SendEvent_Finish() // FUNCTION: SHH 0x10ff08a0 // STUB: SHH360 0x8282f9a8
 {
 	for (int i = 0, iTotal = m_dInstanceArray.Length(); i < iTotal; ++i)
 	{
@@ -627,7 +627,7 @@ void TFXGroupInstance::SendEvent_Finish() // FUNCTION: SHH 0x10ff08a0
 
 }
 
-void TFXGroupInstance::SendEvent_Reset() // FUNCTION: SHH 0x10ff0920
+void TFXGroupInstance::SendEvent_Reset() // FUNCTION: SHH 0x10ff0920 // STUB: SHH360 0x8282fad0
 {
 	for (int i = 0, n = m_dInstanceArray.Length(); i < n; ++i)
 	{
@@ -640,7 +640,7 @@ void TFXGroupInstance::SendEvent_Reset() // FUNCTION: SHH 0x10ff0920
 	m_Age = 0.0f;
 	m_OldAge = 0.0f;
 }
-void TFXGroupInstance::ActivateParticleInstance(int iInstance, TFXEventMapper* pEventMapper) // FUNCTION: SHH 0x10ff09e0
+void TFXGroupInstance::ActivateParticleInstance(int iInstance, TFXEventMapper* pEventMapper) // FUNCTION: SHH 0x10ff09e0 // STUB: SHH360 0x8282fbf8
 {
 	if (!m_dInstanceArray[iInstance])
 	{
@@ -656,7 +656,7 @@ void TFXGroupInstance::ActivateParticleInstance(int iInstance, TFXEventMapper* p
 	{
 		m_dInstanceArray[iInstance]->ChangeState(TFXInstance::FXACTIVATE, pEventMapper->m_Start.m_fTime);
 	}
-}void TFXGroupInstance::SendEvent(const TFXEvent& aEvent) // FUNCTION: SHH 0x10ff0b10
+}void TFXGroupInstance::SendEvent(const TFXEvent& aEvent) // FUNCTION: SHH 0x10ff0b10 // STUB: SHH360 0x8282fcb0
 {
 	bool bCreated = false;
 	m_aState = aEvent.m_msg;
@@ -772,7 +772,7 @@ void TFXGroupInstance::ActivateParticleInstance(int iInstance, TFXEventMapper* p
 
 
 
-bool TFXGroupInstance::IsFinished() // FUNCTION: SHH 0x10ff1120
+bool TFXGroupInstance::IsFinished() // FUNCTION: SHH 0x10ff1120 // STUB: SHH360 0x8282ff78
 {
 	bool bFinished = true;
 	if (!GetGroupTemplate().IsPtrValid())
@@ -797,7 +797,7 @@ bool TFXGroupInstance::IsFinished() // FUNCTION: SHH 0x10ff1120
 
 }
 
-bool TFXGroupInstance::IsActive(bool bFreeInactive) // FUNCTION: SHH 0x10ff11e0
+bool TFXGroupInstance::IsActive(bool bFreeInactive) // FUNCTION: SHH 0x10ff11e0 // STUB: SHH360 0x82830098
 {
 	if (!m_paGroup.IsPtrValid())
 		return false;
@@ -856,7 +856,7 @@ bool TFXGroupInstance::IsActive(bool bFreeInactive) // FUNCTION: SHH 0x10ff11e0
 
 
 
-bool TFXGroupInstance::SetGroupTemplate(TResource<TFXGroupTemplate>& pGroup) // FUNCTION: SHH 0x10ff14a0 // The group handle's inlined validity check has a different receiver frame.
+bool TFXGroupInstance::SetGroupTemplate(TResource<TFXGroupTemplate>& pGroup) // FUNCTION: SHH 0x10ff14a0 // The group handle's inlined validity check has a different receiver frame. // FUNCTION: SHH360 0x82833010
 {
 	m_paGroup = pGroup;
 	if (!GetGroupTemplate().IsPtrValid())
@@ -868,7 +868,7 @@ bool TFXGroupInstance::SetGroupTemplate(TResource<TFXGroupTemplate>& pGroup) // 
 
 }
 
-bool TFXGroupInstance::CacheTemplatesAndInstantiateInstances() // FUNCTION: SHH 0x10ff1510
+bool TFXGroupInstance::CacheTemplatesAndInstantiateInstances() // FUNCTION: SHH 0x10ff1510 // STUB: SHH360 0x82832b88
 {
 	if (!m_paGroup.IsPtrValid())
 		return false;
@@ -938,7 +938,7 @@ bool TFXGroupInstance::CacheTemplatesAndInstantiateInstances() // FUNCTION: SHH 
 
 
 
-void TFXGroupInstance::Attach_InternalMeshes() // FUNCTION: SHH 0x10ff18e0
+void TFXGroupInstance::Attach_InternalMeshes() // FUNCTION: SHH 0x10ff18e0 // STUB: SHH360 0x828320f0
 {
 	if (!m_paGroup.IsPtrValid())
 		return;
@@ -979,7 +979,7 @@ void TFXGroupInstance::Attach_InternalMeshes() // FUNCTION: SHH 0x10ff18e0
 
 
 
-bool TFXGroupInstance::RemoveInstance(int nIdx) // FUNCTION: SHH 0x10ff1c00
+bool TFXGroupInstance::RemoveInstance(int nIdx) // FUNCTION: SHH 0x10ff1c00 // STUB: SHH360 0x82832950
 {
 	bool bRemoved = false;
 
@@ -995,7 +995,7 @@ bool TFXGroupInstance::RemoveInstance(int nIdx) // FUNCTION: SHH 0x10ff1c00
 	return bRemoved;
 }
 
-void TFXGroupInstance::UpdateOffsets() // FUNCTION: SHH 0x10ff1c80
+void TFXGroupInstance::UpdateOffsets() // FUNCTION: SHH 0x10ff1c80 // FUNCTION: SHH360 0x82830308
 {
 	if (m_paGroup.IsPtrValid())
 	{
@@ -1029,7 +1029,7 @@ void TFXGroupInstance::UpdateOffsets() // FUNCTION: SHH 0x10ff1c80
 
 
 
-TFXInstance* TFXGroupInstance::GetInstance(int nIdx) // FUNCTION: SHH 0x10ff1e60
+TFXInstance* TFXGroupInstance::GetInstance(int nIdx) // FUNCTION: SHH 0x10ff1e60 // FUNCTION: SHH360 0x82830458
 {
 	if (nIdx >= 0 && nIdx < m_dInstanceArray.Length())
 		return m_dInstanceArray.At(nIdx);
@@ -1042,13 +1042,13 @@ TFXInstance* TFXGroupInstance::GetInstance(int nIdx) // FUNCTION: SHH 0x10ff1e60
 
 
 
-void TFXGroupInstance::SetProgrammableModulator(int nModIndex, float fValue) // FUNCTION: SHH 0x10ff1ea0
+void TFXGroupInstance::SetProgrammableModulator(int nModIndex, float fValue) // FUNCTION: SHH 0x10ff1ea0 // STUB: SHH360 0x8282cda8
 {
 	ASSERTMSG(nModIndex < MOD_PROGRAM_COUNT, TString("TFXGroupInstance::SetProgrammableModulator(nModIndex = %d) is out of bounds!  Valid range is 0..%d", nModIndex, MOD_PROGRAM_COUNT));
 	m_fProgramMod[nModIndex] = fValue;
 }
 
-void TFXGroupInstance::SetTemplateScale(TFXEventMapper* pEventMapper, float fValue) // FUNCTION: SHH 0x10ff1f90
+void TFXGroupInstance::SetTemplateScale(TFXEventMapper* pEventMapper, float fValue) // FUNCTION: SHH 0x10ff1f90 // FUNCTION: SHH360 0x828304a8
 {
 	if (m_paGroup.IsPtrValid())
 	{
@@ -1069,7 +1069,7 @@ void TFXGroupInstance::SetTemplateScale(TFXEventMapper* pEventMapper, float fVal
 
 
 
-void TFXGroupInstance::Scale(float fScale) // FUNCTION: SHH 0x10ff20d0
+void TFXGroupInstance::Scale(float fScale) // FUNCTION: SHH 0x10ff20d0 // FUNCTION: SHH360 0x82830588
 {
 	m_fGroupScale = fScale;
 	if (m_paGroup.IsPtrValid())
@@ -1085,7 +1085,7 @@ void TFXGroupInstance::Scale(float fScale) // FUNCTION: SHH 0x10ff20d0
 
 
 
-bool TFXGroupInstance::Update_DynamicInstance(TFXInstance* pInstance, TFXEventMapper* pEventMapper) // FUNCTION: SHH 0x10ff21c0
+bool TFXGroupInstance::Update_DynamicInstance(TFXInstance* pInstance, TFXEventMapper* pEventMapper) // FUNCTION: SHH 0x10ff21c0 // STUB: SHH360 0x8282ce50
 {
 	if (!pInstance)
 	{
@@ -1148,7 +1148,7 @@ bool TFXGroupInstance::Update_DynamicInstance(TFXInstance* pInstance, TFXEventMa
 
 
 
-void TFXGroupInstance::SetGeoDims(float fWidth, float fHeight, float fDepth) // FUNCTION: SHH 0x10ff23f0
+void TFXGroupInstance::SetGeoDims(float fWidth, float fHeight, float fDepth) // FUNCTION: SHH 0x10ff23f0 // STUB: SHH360 0x82830698
 {
 	for (int i = 0; i < m_dInstanceArray.Length(); ++i)
 	{
@@ -1174,7 +1174,7 @@ void TFXGroupInstance::SetGeoDims(float fWidth, float fHeight, float fDepth) // 
 
 static inline int MinInt(int a, int b) { return a <= b ? a : b; }
 
-const TString TFXGroupInstance::toString() // FUNCTION: SHH 0x10ff25d0
+const TString TFXGroupInstance::toString() // FUNCTION: SHH 0x10ff25d0 // FUNCTION: SHH360 0x82830978
 {
 	TString str;
 	if (m_paGroup.IsPtrValid())
@@ -1354,7 +1354,7 @@ const TString TFXGroupInstance::toString() // FUNCTION: SHH 0x10ff25d0
 
 
 
-void TParticleGroupAssetTrack::Begin_ID(const TIDString& pName, const char* pGroup) // FUNCTION: SHH 0x10ff3ee0
+void TParticleGroupAssetTrack::Begin_ID(const TIDString& pName, const char* pGroup) // FUNCTION: SHH 0x10ff3ee0 // STUB: SHH360 0x8282ddd0
 {
 	if (s_done)
 		return;
@@ -1375,7 +1375,7 @@ void TParticleGroupAssetTrack::Begin_ID(const TIDString& pName, const char* pGro
 	s_nTemplate = 0;
 	s_Processing = true;
 }
-void TParticleGroupAssetTrack::Begin_RawGroup(const char* pName) // FUNCTION: SHH 0x10ff4030
+void TParticleGroupAssetTrack::Begin_RawGroup(const char* pName) // FUNCTION: SHH 0x10ff4030 // STUB: SHH360 0x8282cfb8
 {
 	if (s_done)
 		return;
@@ -1384,7 +1384,7 @@ void TParticleGroupAssetTrack::Begin_RawGroup(const char* pName) // FUNCTION: SH
 	s_nTemplate = 0;
 	s_Processing = true;
 }
-void TParticleGroupAssetTrack::AddTemplate(const char* pName) // FUNCTION: SHH 0x10ff4130 // The hash insertion and temporary template name sequence still differ.
+void TParticleGroupAssetTrack::AddTemplate(const char* pName) // FUNCTION: SHH 0x10ff4130 // The hash insertion and temporary template name sequence still differ. // STUB: SHH360 0x82832e80
 {
 	if (s_done)
 		return;
@@ -1404,7 +1404,7 @@ void TParticleGroupAssetTrack::AddTemplate(const char* pName) // FUNCTION: SHH 0
 }
 
 
-void TParticleGroupAssetTrack::End() // FUNCTION: SHH 0x10ff42e0
+void TParticleGroupAssetTrack::End() // FUNCTION: SHH 0x10ff42e0 // STUB: SHH360 0x82830b68
 {
 	if (s_done)
 		return;
@@ -1454,7 +1454,7 @@ static int L_CompareEntry(TParticleGroupAssetTrack::TEntryGroup* const* p1, TPar
 }
 
 
-void TParticleGroupAssetTrack::OutputAll() // FUNCTION: SHH 0x10ff4730
+void TParticleGroupAssetTrack::OutputAll() // FUNCTION: SHH 0x10ff4730 // FUNCTION: SHH360 0x82833098
 {
 	s_done = true;
 	TArray<TEntryGroup*> dGroup;
@@ -1634,79 +1634,79 @@ void TFXGroupInstance::GetInstanceOptionsList(TOptionsList& options, unsigned sh
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10ff6f60
-// FUNCTION: SHH 0x10ff72e0 ??0TFXModAttribute@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x10ff8a90 ??_E?$TArray@PAUTRndParticleGeom@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10ff8ad0 ??_G?$TArray@PAUTFXInstance@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10ff8b10 ??_G?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10ff9850 ??_E?$THashString@F$0GF@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10ff9b80 ??_E?$THashString@PAUTEntryGroup@TParticleGroupAssetTrack@@$0GF@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10ff6f60 // FUNCTION: SHH360 0x82831aa0
+// FUNCTION: SHH 0x10ff72e0 ??0TFXModAttribute@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8282e9b8
+// FUNCTION: SHH 0x10ff8a90 ??_E?$TArray@PAUTRndParticleGeom@@@@UAEPAXI@Z // FUNCTION: SHH360 0x828312b8
+// FUNCTION: SHH 0x10ff8ad0 ??_G?$TArray@PAUTFXInstance@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82831308
+// FUNCTION: SHH 0x10ff8b10 ??_G?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82831358
+// FUNCTION: SHH 0x10ff9850 ??_E?$THashString@F$0GF@@@UAEPAXI@Z // FUNCTION: SHH360 0x82830f30
+// FUNCTION: SHH 0x10ff9b80 ??_E?$THashString@PAUTEntryGroup@TParticleGroupAssetTrack@@$0GF@@@UAEPAXI@Z // FUNCTION: SHH360 0x82830f80
 
-// FUNCTION: SHH 0x10ff73a0 ?Find@?$THashString@F$0GF@@@QBE_NAAFPBD@Z
-// FUNCTION: SHH 0x10ff7460 ?Insert@?$THashString@F$0GF@@@QAEXPBDF@Z
-// FUNCTION: SHH 0x10ff7620 ?Find@?$THashString@PAUTEntryGroup@TParticleGroupAssetTrack@@$0GF@@@QBE_NAAPAUTEntryGroup@TParticleGroupAssetTrack@@PBD@Z
-// FUNCTION: SHH 0x10ff76e0 ?Insert@?$THashString@PAUTEntryGroup@TParticleGroupAssetTrack@@$0GF@@@QAEXPBDPAUTEntryGroup@TParticleGroupAssetTrack@@@Z
-// FUNCTION: SHH 0x10ff78a0 ?HashKey@?$THashString@F$0GF@@@QBEIPBD@Z
-// FUNCTION: SHH 0x10ff7970 ?HashKey@?$THashString@PAUTEntryGroup@TParticleGroupAssetTrack@@$0GF@@@QBEIPBD@Z
-// FUNCTION: SHH 0x10ff7a40 ?Allocate@?$THashAllocator@F@@QAEPAU?$THashNode@F@@XZ
-// FUNCTION: SHH 0x10ff7b00 ?Allocate@?$THashAllocator@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAEPAU?$THashNode@PAUTEntryGroup@TParticleGroupAssetTrack@@@@XZ
-// FUNCTION: SHH 0x10ff7bc0 ??0?$TArray@PAUTRndParticleGeom@@@@QAE@XZ
-// FUNCTION: SHH 0x10ff7c40 ??1?$TArray@PAUTRndParticleGeom@@@@UAE@XZ
-// FUNCTION: SHH 0x10ff7d30 ?OnHeapSwitch@?$TArray@PAUTRndParticleGeom@@@@UAEXXZ
-// FUNCTION: SHH 0x10ff7d70 ?OnHeapReset@?$TArray@PAUTRndParticleGeom@@@@UAEXXZ
-// FUNCTION: SHH 0x10ff7e30 ?SetAllocLength@?$TArray@PAUTRndParticleGeom@@@@QAEXH@Z
-// FUNCTION: SHH 0x10ff7fe0 ??0?$TArray@PAUTFXInstance@@@@QAE@XZ
-// FUNCTION: SHH 0x10ff8060 ??1?$TArray@PAUTFXInstance@@@@UAE@XZ
-// FUNCTION: SHH 0x10ff8150 ?Clear@?$TArray@PAUTFXInstance@@@@QAEXXZ
-// FUNCTION: SHH 0x10ff81d0 ?OnHeapSwitch@?$TArray@PAUTFXInstance@@@@UAEXXZ
-// FUNCTION: SHH 0x10ff8210 ?OnHeapReset@?$TArray@PAUTFXInstance@@@@UAEXXZ
-// FUNCTION: SHH 0x10ff82d0 ?Add@?$TArray@PAUTFXInstance@@@@QAEHABQAUTFXInstance@@@Z
-// FUNCTION: SHH 0x10ff8430 ?Remove@?$TArray@PAUTFXInstance@@@@QAE_NH@Z
-// FUNCTION: SHH 0x10ff84a0 ??$rtti_cast@UTFXParticleInstance@@@@YAPAUTFXParticleInstance@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10ff73a0 ?Find@?$THashString@F$0GF@@@QBE_NAAFPBD@Z // FUNCTION: SHH360 0x8282dec0
+// FUNCTION: SHH 0x10ff7460 ?Insert@?$THashString@F$0GF@@@QAEXPBDF@Z // FUNCTION: SHH360 0x8282df58
+// FUNCTION: SHH 0x10ff7620 ?Find@?$THashString@PAUTEntryGroup@TParticleGroupAssetTrack@@$0GF@@@QBE_NAAPAUTEntryGroup@TParticleGroupAssetTrack@@PBD@Z // FUNCTION: SHH360 0x8282e060
+// FUNCTION: SHH 0x10ff76e0 ?Insert@?$THashString@PAUTEntryGroup@TParticleGroupAssetTrack@@$0GF@@@QAEXPBDPAUTEntryGroup@TParticleGroupAssetTrack@@@Z // FUNCTION: SHH360 0x8282e0f8
+// FUNCTION: SHH 0x10ff78a0 ?HashKey@?$THashString@F$0GF@@@QBEIPBD@Z // FUNCTION: SHH360 0x8282d208
+// FUNCTION: SHH 0x10ff7970 ?HashKey@?$THashString@PAUTEntryGroup@TParticleGroupAssetTrack@@$0GF@@@QBEIPBD@Z // FUNCTION: SHH360 0x8282d308
+// FUNCTION: SHH 0x10ff7a40 ?Allocate@?$THashAllocator@F@@QAEPAU?$THashNode@F@@XZ // FUNCTION: SHH360 0x8282d478
+// FUNCTION: SHH 0x10ff7b00 ?Allocate@?$THashAllocator@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAEPAU?$THashNode@PAUTEntryGroup@TParticleGroupAssetTrack@@@@XZ // FUNCTION: SHH360 0x8282d560
+// FUNCTION: SHH 0x10ff7bc0 ??0?$TArray@PAUTRndParticleGeom@@@@QAE@XZ // FUNCTION: SHH360 0x8282d658
+// FUNCTION: SHH 0x10ff7c40 ??1?$TArray@PAUTRndParticleGeom@@@@UAE@XZ // FUNCTION: SHH360 0x82830fd0
+// FUNCTION: SHH 0x10ff7d30 ?OnHeapSwitch@?$TArray@PAUTRndParticleGeom@@@@UAEXXZ // FUNCTION: SHH360 0x8282d6b0
+// FUNCTION: SHH 0x10ff7d70 ?OnHeapReset@?$TArray@PAUTRndParticleGeom@@@@UAEXXZ // FUNCTION: SHH360 0x82831048
+// FUNCTION: SHH 0x10ff7e30 ?SetAllocLength@?$TArray@PAUTRndParticleGeom@@@@QAEXH@Z // FUNCTION: SHH360 0x828322e0
+// FUNCTION: SHH 0x10ff7fe0 ??0?$TArray@PAUTFXInstance@@@@QAE@XZ // FUNCTION: SHH360 0x8282d6d8
+// FUNCTION: SHH 0x10ff8060 ??1?$TArray@PAUTFXInstance@@@@UAE@XZ // FUNCTION: SHH360 0x828310b0
+// FUNCTION: SHH 0x10ff8150 ?Clear@?$TArray@PAUTFXInstance@@@@QAEXXZ // FUNCTION: SHH360 0x82831128
+// FUNCTION: SHH 0x10ff81d0 ?OnHeapSwitch@?$TArray@PAUTFXInstance@@@@UAEXXZ // FUNCTION: SHH360 0x8282d730
+// FUNCTION: SHH 0x10ff8210 ?OnHeapReset@?$TArray@PAUTFXInstance@@@@UAEXXZ // FUNCTION: SHH360 0x82831170
+// FUNCTION: SHH 0x10ff82d0 ?Add@?$TArray@PAUTFXInstance@@@@QAEHABQAUTFXInstance@@@Z // FUNCTION: SHH360 0x828329c8
+// FUNCTION: SHH 0x10ff8430 ?Remove@?$TArray@PAUTFXInstance@@@@QAE_NH@Z // FUNCTION: SHH360 0x828323f8
+// FUNCTION: SHH 0x10ff84a0 ??$rtti_cast@UTFXParticleInstance@@@@YAPAUTFXParticleInstance@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8282e508
 template TFXParticleInstance* rtti_cast<TFXParticleInstance>(TRTTI*);
-// FUNCTION: SHH 0x10ff8510 ??1?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@UAE@XZ
+// FUNCTION: SHH 0x10ff8510 ??1?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@UAE@XZ // FUNCTION: SHH360 0x828311d8
 template TArray<TParticleGroupAssetTrack::TEntryGroup*>::~TArray();
-// FUNCTION: SHH 0x10ff8600 ?OnHeapSwitch@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@UAEXXZ
+// FUNCTION: SHH 0x10ff8600 ?OnHeapSwitch@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@UAEXXZ // FUNCTION: SHH360 0x8282d7c8
 template void TArray<TParticleGroupAssetTrack::TEntryGroup*>::OnHeapSwitch();
-// FUNCTION: SHH 0x10ff8640 ?OnHeapReset@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@UAEXXZ
+// FUNCTION: SHH 0x10ff8640 ?OnHeapReset@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@UAEXXZ // FUNCTION: SHH360 0x82831250
 template void TArray<TParticleGroupAssetTrack::TEntryGroup*>::OnHeapReset();
-// FUNCTION: SHH 0x10ff8700 ?Add@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAEHABQAUTEntryGroup@TParticleGroupAssetTrack@@@Z
+// FUNCTION: SHH 0x10ff8700 ?Add@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAEHABQAUTEntryGroup@TParticleGroupAssetTrack@@@Z // FUNCTION: SHH360 0x82832aa8
 template int TArray<TParticleGroupAssetTrack::TEntryGroup*>::Add(TParticleGroupAssetTrack::TEntryGroup* const&);
-// FUNCTION: SHH 0x10ff8860 ?Sort@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAEXP6AHPBQAUTEntryGroup@TParticleGroupAssetTrack@@0@Z@Z
+// FUNCTION: SHH 0x10ff8860 ?Sort@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAEXP6AHPBQAUTEntryGroup@TParticleGroupAssetTrack@@0@Z@Z // FUNCTION: SHH360 0x8282e580
 template void TArray<TParticleGroupAssetTrack::TEntryGroup*>::Sort(int (*)(TParticleGroupAssetTrack::TEntryGroup* const*, TParticleGroupAssetTrack::TEntryGroup* const*));
-// FUNCTION: SHH 0x10ff8890 ??$ClearAndDelete@U?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@@@YAXAAU?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@@Z
+// FUNCTION: SHH 0x10ff8890 ??$ClearAndDelete@U?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@@@YAXAAU?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@@Z // FUNCTION: SHH360 0x82832458
 template void ClearAndDelete<TArray<TParticleGroupAssetTrack::TEntryGroup*> >(TArray<TParticleGroupAssetTrack::TEntryGroup*>&);
-// FUNCTION: SHH 0x10ff89b0 ??$ClearAndDelete@U?$TArray@PAUTString@@@@@@YAXAAU?$TArray@PAUTString@@@@@Z
+// FUNCTION: SHH 0x10ff89b0 ??$ClearAndDelete@U?$TArray@PAUTString@@@@@@YAXAAU?$TArray@PAUTString@@@@@Z // FUNCTION: SHH360 0x828325a8
 template void ClearAndDelete<TArray<TString*> >(TArray<TString*>&);
-// FUNCTION: SHH 0x10ff8b50 ?Erase@?$TArray@PAUTRndParticleGeom@@@@QAEXPAPAUTRndParticleGeom@@0@Z
-// FUNCTION: SHH 0x10ff8c30 ?Allocate@?$TArray@PAUTRndParticleGeom@@@@CAPAPAUTRndParticleGeom@@H@Z
-// FUNCTION: SHH 0x10ff8c80 ?At@?$TArray@PAUTFXInstance@@@@QAEAAPAUTFXInstance@@H@Z
-// FUNCTION: SHH 0x10ff8d70 ?Erase@?$TArray@PAUTFXInstance@@@@QAEXPAPAUTFXInstance@@0@Z
-// FUNCTION: SHH 0x10ff8e50 ?Expand@?$TArray@PAUTFXInstance@@@@AAEXH@Z
-// FUNCTION: SHH 0x10ff8ef0 ?MoveToNewBuffer@?$TArray@PAUTFXInstance@@@@AAEXXZ
-// FUNCTION: SHH 0x10ff8fa0 ?Clear@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAEXXZ
+// FUNCTION: SHH 0x10ff8b50 ?Erase@?$TArray@PAUTRndParticleGeom@@@@QAEXPAPAUTRndParticleGeom@@0@Z // FUNCTION: SHH360 0x828313a8
+// FUNCTION: SHH 0x10ff8c30 ?Allocate@?$TArray@PAUTRndParticleGeom@@@@CAPAPAUTRndParticleGeom@@H@Z // FUNCTION: SHH360 0x8282d868
+// FUNCTION: SHH 0x10ff8c80 ?At@?$TArray@PAUTFXInstance@@@@QAEAAPAUTFXInstance@@H@Z // FUNCTION: SHH360 0x8282d8b0
+// FUNCTION: SHH 0x10ff8d70 ?Erase@?$TArray@PAUTFXInstance@@@@QAEXPAPAUTFXInstance@@0@Z // FUNCTION: SHH360 0x82831450
+// FUNCTION: SHH 0x10ff8e50 ?Expand@?$TArray@PAUTFXInstance@@@@AAEXH@Z // STUB: SHH360 0x828326f0
+// FUNCTION: SHH 0x10ff8ef0 ?MoveToNewBuffer@?$TArray@PAUTFXInstance@@@@AAEXXZ // FUNCTION: SHH360 0x828314f8
+// FUNCTION: SHH 0x10ff8fa0 ?Clear@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAEXXZ // FUNCTION: SHH360 0x82831588
 template void TArray<TParticleGroupAssetTrack::TEntryGroup*>::Clear();
-// FUNCTION: SHH 0x10ff9020 ?At@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAEAAPAUTEntryGroup@TParticleGroupAssetTrack@@H@Z
+// FUNCTION: SHH 0x10ff9020 ?At@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAEAAPAUTEntryGroup@TParticleGroupAssetTrack@@H@Z // FUNCTION: SHH360 0x8282d958
 template TParticleGroupAssetTrack::TEntryGroup*& TArray<TParticleGroupAssetTrack::TEntryGroup*>::At(int);
-// FUNCTION: SHH 0x10ff9110 ?Sort@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAEXHHP6AHPBQAUTEntryGroup@TParticleGroupAssetTrack@@0@Z@Z
+// FUNCTION: SHH 0x10ff9110 ?Sort@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAEXHHP6AHPBQAUTEntryGroup@TParticleGroupAssetTrack@@0@Z@Z // FUNCTION: SHH360 0x8282d9e0
 template void TArray<TParticleGroupAssetTrack::TEntryGroup*>::Sort(int, int, int (*)(TParticleGroupAssetTrack::TEntryGroup* const*, TParticleGroupAssetTrack::TEntryGroup* const*));
-// FUNCTION: SHH 0x10ff9220 ?Expand@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@AAEXH@Z
+// FUNCTION: SHH 0x10ff9220 ?Expand@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@AAEXH@Z // STUB: SHH360 0x82832798
 template void TArray<TParticleGroupAssetTrack::TEntryGroup*>::Expand(int);
-// FUNCTION: SHH 0x10ff92c0 ?MoveToNewBuffer@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@AAEXXZ
+// FUNCTION: SHH 0x10ff92c0 ?MoveToNewBuffer@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@AAEXXZ // FUNCTION: SHH360 0x828315d0
 template void TArray<TParticleGroupAssetTrack::TEntryGroup*>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10ff9370 ?SetAllocLength@?$TArray@PAUTFXInstance@@@@QAEXH@Z
-// FUNCTION: SHH 0x10ff9520 ?Allocate@?$TArray@PAUTFXInstance@@@@CAPAPAUTFXInstance@@H@Z
-// FUNCTION: SHH 0x10ff9570 ?SetAllocLength@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAEXH@Z
+// FUNCTION: SHH 0x10ff9370 ?SetAllocLength@?$TArray@PAUTFXInstance@@@@QAEXH@Z // FUNCTION: SHH360 0x82831660
+// FUNCTION: SHH 0x10ff9520 ?Allocate@?$TArray@PAUTFXInstance@@@@CAPAPAUTFXInstance@@H@Z // FUNCTION: SHH360 0x8282dae0
+// FUNCTION: SHH 0x10ff9570 ?SetAllocLength@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAEXH@Z // FUNCTION: SHH360 0x82831778
 template void TArray<TParticleGroupAssetTrack::TEntryGroup*>::SetAllocLength(int);
-// FUNCTION: SHH 0x10ff9720 ?Allocate@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@CAPAPAUTEntryGroup@TParticleGroupAssetTrack@@H@Z
+// FUNCTION: SHH 0x10ff9720 ?Allocate@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@CAPAPAUTEntryGroup@TParticleGroupAssetTrack@@H@Z // FUNCTION: SHH360 0x8282db10
 template TParticleGroupAssetTrack::TEntryGroup** TArray<TParticleGroupAssetTrack::TEntryGroup*>::Allocate(int);
-// FUNCTION: SHH 0x10ff9770 ?Erase@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAEXPAPAUTEntryGroup@TParticleGroupAssetTrack@@0@Z
+// FUNCTION: SHH 0x10ff9770 ?Erase@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAEXPAPAUTEntryGroup@TParticleGroupAssetTrack@@0@Z // FUNCTION: SHH360 0x8282e6c0
 template void TArray<TParticleGroupAssetTrack::TEntryGroup*>::Erase(TParticleGroupAssetTrack::TEntryGroup**, TParticleGroupAssetTrack::TEntryGroup**);
-// FUNCTION: SHH 0x10ff9890 ??1?$THashString@F$0GF@@@UAE@XZ
-// FUNCTION: SHH 0x10ff9950 ?Clear@?$THashString@F$0GF@@@QAEXXZ
-// FUNCTION: SHH 0x10ff9aa0 ??1?$THashAllocator@F@@QAE@XZ
-// FUNCTION: SHH 0x10ff9b00 ?Free@?$THashAllocator@F@@QAEPAU?$THashNode@F@@PAU2@@Z
-// FUNCTION: SHH 0x10ff9bc0 ??1?$THashString@PAUTEntryGroup@TParticleGroupAssetTrack@@$0GF@@@UAE@XZ
-// FUNCTION: SHH 0x10ff9c80 ?Clear@?$THashString@PAUTEntryGroup@TParticleGroupAssetTrack@@$0GF@@@QAEXXZ
-// FUNCTION: SHH 0x10ff9dd0 ??1?$THashAllocator@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAE@XZ
-// FUNCTION: SHH 0x10ff9e30 ?Free@?$THashAllocator@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAEPAU?$THashNode@PAUTEntryGroup@TParticleGroupAssetTrack@@@@PAU2@@Z
+// FUNCTION: SHH 0x10ff9890 ??1?$THashString@F$0GF@@@UAE@XZ // FUNCTION: SHH360 0x82830e30
+// FUNCTION: SHH 0x10ff9950 ?Clear@?$THashString@F$0GF@@@QAEXXZ // FUNCTION: SHH360 0x8282e2f0
+// FUNCTION: SHH 0x10ff9aa0 ??1?$THashAllocator@F@@QAE@XZ // FUNCTION: SHH360 0x8282d420
+// FUNCTION: SHH 0x10ff9b00 ?Free@?$THashAllocator@F@@QAEPAU?$THashNode@F@@PAU2@@Z // FUNCTION: SHH360 0x8282d5d8
+// FUNCTION: SHH 0x10ff9bc0 ??1?$THashString@PAUTEntryGroup@TParticleGroupAssetTrack@@$0GF@@@UAE@XZ // FUNCTION: SHH360 0x82830eb0
+// FUNCTION: SHH 0x10ff9c80 ?Clear@?$THashString@PAUTEntryGroup@TParticleGroupAssetTrack@@$0GF@@@QAEXXZ // FUNCTION: SHH360 0x8282e3f8
+// FUNCTION: SHH 0x10ff9dd0 ??1?$THashAllocator@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAE@XZ // FUNCTION: SHH360 0x8282d508
+// FUNCTION: SHH 0x10ff9e30 ?Free@?$THashAllocator@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAEPAU?$THashNode@PAUTEntryGroup@TParticleGroupAssetTrack@@@@PAU2@@Z // FUNCTION: SHH360 0x8282d618

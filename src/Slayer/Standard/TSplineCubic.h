@@ -8,7 +8,7 @@ struct TSplineCubic : public TSplineMaster
 	TSplineCubic();
 	virtual ~TSplineCubic();
 	virtual TVector Interpolate(float fPortion, int nStartKnot);
-	virtual int GetType() { return 2; } // FUNCTION: SHH 0x10cae7f0
+	virtual int GetType() { return 2; } // FUNCTION: SHH 0x10cae7f0 // FUNCTION: SHH360 0x82c3d6f0
 };
 
 #endif

@@ -9,7 +9,7 @@
 #include "../../SrcCore/GCore/AIBrain.h"
 #include "../GGame_SilentHill/SHV_AIEnumValues.h"
 #include "../../Slayer/Standard/StdMathTrig.h"
-static scripting::TScriptCharacterDefImpl<char_script_Nightmare> tmp_cs_Nightmare_("Nightmare"); bool char_script_Nightmare::m_unDeadStripped; SCRIPT_CHARACTER_CLASS_INFO(char_script_Nightmare) // FUNCTION: SHH 0x10bc3850 // FUNCTION: SHH 0x10bc38d0
+static scripting::TScriptCharacterDefImpl<char_script_Nightmare> tmp_cs_Nightmare_("Nightmare"); bool char_script_Nightmare::m_unDeadStripped; SCRIPT_CHARACTER_CLASS_INFO(char_script_Nightmare) // FUNCTION: SHH 0x10bc3850 // FUNCTION: SHH 0x10bc38d0 // FUNCTION: SHH360 0x82e878f8 // FUNCTION: SHH360 0x82e88e60
 
 	m_classInfo->m_attackTable.Add("a_Human");
 	m_classInfo->m_reactionTable.Add("r_Human");
@@ -21,7 +21,7 @@ static scripting::TScriptCharacterDefImpl<char_script_Nightmare> tmp_cs_Nightmar
 
 	m_classInfo->m_categories.Add("Nightmare");
 }
-void char_script_Nightmare::AddStates() // FUNCTION: SHH 0x10bc3960
+void char_script_Nightmare::AddStates() // FUNCTION: SHH 0x10bc3960 // FUNCTION: SHH360 0x82e88800
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nightmare);
 	parent::AddStates();
@@ -32,10 +32,10 @@ void char_script_Nightmare::AddStates() // FUNCTION: SHH 0x10bc3960
 	TScriptState_nightmare_death<char_script_Nightmare>* new_state_nightmare_death = new TScriptState_nightmare_death<char_script_Nightmare>(this); AddState(new_state_nightmare_death);
 
 }
-void char_script_Nightmare::PreCache() // FUNCTION: SHH 0x10bc3bd0
+void char_script_Nightmare::PreCache() // FUNCTION: SHH 0x10bc3bd0 // FUNCTION: SHH360 0x82e87460
 { parent::PreCache(); SCRIPT_CHARACTER_CONTEXT(char_script_Nightmare); }
 
-void char_script_Nightmare::InitScript() // FUNCTION: SHH 0x10bc3bf0
+void char_script_Nightmare::InitScript() // FUNCTION: SHH 0x10bc3bf0 // STUB: SHH360 0x82e88f08
 {
 	parent::InitScript();
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nightmare);
@@ -76,19 +76,19 @@ void char_script_Nightmare::InitScript() // FUNCTION: SHH 0x10bc3bf0
 	TScrWatch::Internal_AddWatch(c.iCurrentWatch, this, rLastNavX, "rLastNavX", m_watchList); c.iWatchSeparator = c.iCurrentWatch; c.bLastWatchWasSeparator = false;
 	TScrWatch::Internal_AddWatch(c.iCurrentWatch, this, rLastNavZ, "rLastNavZ", m_watchList); c.iWatchSeparator = c.iCurrentWatch; c.bLastWatchWasSeparator = false;
 }
-void char_script_Nightmare::InitInLevel() // FUNCTION: SHH 0x10bc4300
+void char_script_Nightmare::InitInLevel() // FUNCTION: SHH 0x10bc4300 // FUNCTION: SHH360 0x82e87468
 { parent::InitInLevel(); SCRIPT_CHARACTER_CONTEXT(char_script_Nightmare); }
 
-void char_script_Nightmare::StartFX() // FUNCTION: SHH 0x10bc4320
+void char_script_Nightmare::StartFX() // FUNCTION: SHH 0x10bc4320 // FUNCTION: SHH360 0x82e87470
 { parent::StartFX(); SCRIPT_CHARACTER_CONTEXT(char_script_Nightmare); }
 
-void char_script_Nightmare::StopFX() // FUNCTION: SHH 0x10bc4340
+void char_script_Nightmare::StopFX() // FUNCTION: SHH 0x10bc4340 // FUNCTION: SHH360 0x82e87478
 { parent::StopFX(); SCRIPT_CHARACTER_CONTEXT(char_script_Nightmare); }
 
-void char_script_Nightmare::TickScript(float elapsed) // FUNCTION: SHH 0x10bc4360
+void char_script_Nightmare::TickScript(float elapsed) // FUNCTION: SHH 0x10bc4360 // FUNCTION: SHH360 0x82e87480
 { parent::TickScript(elapsed); SCRIPT_CHARACTER_CONTEXT(char_script_Nightmare); }
 
-bool char_script_Nightmare::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x10bc4390
+bool char_script_Nightmare::IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) // FUNCTION: SHH 0x10bc4390 // FUNCTION: SHH360 0x82e87488
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nightmare);
 	bool pass = true;
@@ -97,7 +97,7 @@ bool char_script_Nightmare::IsMoveConditionMet(unsigned int moveCondition, float
 		pass &= Health_Critical();
 	return pass;
 }
-void char_script_Nightmare::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10bc4400
+void char_script_Nightmare::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0x10bc4400 // STUB: SHH360 0x82e874f0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nightmare);
 	int iTrash1;
@@ -106,12 +106,12 @@ void char_script_Nightmare::ExecuteCommonMoves(float elapsed) // FUNCTION: SHH 0
 	if (!c.SlotIsTweening(0))
 		c.ProcessUse(c.gbCommand_WasOn(0x22, 10, 0, 2) || c.giCommand_On(0x22, 0) > 0, iTrash1, iTrash2, rTrash, false, 500.0f, false);
 }
-bool char_script_Nightmare::CheckActionPreconditions(EAIActionType action, TAIBrain& Brain) // FUNCTION: SHH 0x10bc44a0
+bool char_script_Nightmare::CheckActionPreconditions(EAIActionType action, TAIBrain& Brain) // FUNCTION: SHH 0x10bc44a0 // FUNCTION: SHH360 0x82e875a8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nightmare);
 	switch (action) { default: return parent::CheckActionPreconditions(action, Brain); }
 }
-void char_script_Nightmare::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10bc44d0
+void char_script_Nightmare::HandleAction(EAIActionType action, EAIScriptEvent event, float timeInAction, float elapsedFrame, TAIBrain& Brain, bool interrupted) // FUNCTION: SHH 0x10bc44d0 // STUB: SHH360 0x82e87968
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nightmare);
 	float turnMag = 0.0f;
@@ -459,29 +459,29 @@ void char_script_Nightmare::HandleAction(EAIActionType action, EAIScriptEvent ev
 		break;
 	}
 }
-bool char_script_Nightmare::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10bc59b0
+bool char_script_Nightmare::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10bc59b0 // FUNCTION: SHH360 0x82e875b0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nightmare);
 	return parent::Script_ExecuteScript(ScriptName, __pOptionalData);
 }
-void char_script_Nightmare::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10bc59e0
+void char_script_Nightmare::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10bc59e0 // FUNCTION: SHH360 0x82e875b8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nightmare);
 	if (!bHandled)
 		parent::DetermineWoundDamageType(bHandled, attackerCharacterClass, weaponName, hitLocation, damageType, boneIndex, impactPos, impactNormal, powerLevel);
 }
-void char_script_Nightmare::HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10bc5a30
+void char_script_Nightmare::HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10bc5a30 // FUNCTION: SHH360 0x82e875f8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nightmare);
 	if (!bHandled)
 		parent::HandleWoundDamageType(bHandled, attackerCharacterClass, weaponName, hitLocation, damageType, boneIndex, impactPos, impactNormal, powerLevel);
 }
-void char_script_Nightmare::TickStateManager(float elapsed) // FUNCTION: SHH 0x10bc5a80
+void char_script_Nightmare::TickStateManager(float elapsed) // FUNCTION: SHH 0x10bc5a80 // FUNCTION: SHH360 0x82e87638
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nightmare);
 	parent::TickStateManager(elapsed);
 }
-void char_script_Nightmare::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10bc5ab0
+void char_script_Nightmare::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10bc5ab0 // STUB: SHH360 0x82e87640
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nightmare);
 	parent::UpdateVariables(elapsed);
@@ -522,7 +522,7 @@ void char_script_Nightmare::UpdateVariables(float elapsed) // FUNCTION: SHH 0x10
 		c.Stalk_TurnSpeed_Max = 700.0f;
 	}
 }
-void char_script_Nightmare::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x10bc5ce0
+void char_script_Nightmare::ExecuteConditionalScripts(float elapsed) // FUNCTION: SHH 0x10bc5ce0 // STUB: SHH360 0x82e889c0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Nightmare);
 	parent::ExecuteConditionalScripts(elapsed);
@@ -558,46 +558,46 @@ void char_script_Nightmare::ExecuteConditionalScripts(float elapsed) // FUNCTION
 }
 
 // Header-owned and compiler-generated in this object:
-// FUNCTION: SHH 0x10bc69e0 ?Init@?$TScriptState_nightmare_idle@Uchar_script_Nightmare@@@@UAEXXZ
-// FUNCTION: SHH 0x10bc6a00 ?Enter@?$TScriptState_nightmare_idle@Uchar_script_Nightmare@@@@UAEXXZ
-// FUNCTION: SHH 0x10bc6a40 ?Exit@?$TScriptState_nightmare_idle@Uchar_script_Nightmare@@@@UAEXXZ
-// FUNCTION: SHH 0x10bc6a60 ?SetAnim@?$TScriptState_nightmare_idle@Uchar_script_Nightmare@@@@UAEXXZ
-// FUNCTION: SHH 0x10bc6aa0 ?ScoreControl@?$TScriptState_nightmare_idle@Uchar_script_Nightmare@@@@UAE_NXZ
-// FUNCTION: SHH 0x10bc6ac0 ?ExecuteNavigation@?$TScriptState_nightmare_idle@Uchar_script_Nightmare@@@@UAEXM@Z
-// FUNCTION: SHH 0x10bc6af0 ?ExecuteMoves@?$TScriptState_nightmare_idle@Uchar_script_Nightmare@@@@UAEXM@Z
-// FUNCTION: SHH 0x10bc6b10 ?DuringCommitted@?$TScriptState_nightmare_idle@Uchar_script_Nightmare@@@@UAEXM@Z
-// FUNCTION: SHH 0x10bc6b30 ?GetTypeInfo@?$TScriptStateImpl@Uchar_script_Nightmare@@@scripting@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10bc6b60 ?IsTypeOf@?$TScriptStateImpl@Uchar_script_Nightmare@@@scripting@@UBE_NUTTypeInfoPrim@@@Z
-// FUNCTION: SHH 0x10bc6be0 ?GetParentTypeInfo@?$TScriptStateImpl@Uchar_script_Nightmare@@@scripting@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10bc6c10 ?GetTypeName@?$TScriptStateImpl@Uchar_script_Nightmare@@@scripting@@UAEPBDXZ
-// FUNCTION: SHH 0x10bc6c30 ?Init@?$TScriptState_nightmare_navigation@Uchar_script_Nightmare@@@@UAEXXZ
-// FUNCTION: SHH 0x10bc6c50 ?Enter@?$TScriptState_nightmare_navigation@Uchar_script_Nightmare@@@@UAEXXZ
-// FUNCTION: SHH 0x10bc6c80 ?Exit@?$TScriptState_nightmare_navigation@Uchar_script_Nightmare@@@@UAEXXZ
-// FUNCTION: SHH 0x10bc6cb0 ?SetAnim@?$TScriptState_nightmare_navigation@Uchar_script_Nightmare@@@@UAEXXZ
-// FUNCTION: SHH 0x10bc6d50 ?ScoreControl@?$TScriptState_nightmare_navigation@Uchar_script_Nightmare@@@@UAE_NXZ
-// FUNCTION: SHH 0x10bc6fc0 ?ExecuteNavigation@?$TScriptState_nightmare_navigation@Uchar_script_Nightmare@@@@UAEXM@Z
-// FUNCTION: SHH 0x10bc71b0 ?ExecuteMoves@?$TScriptState_nightmare_navigation@Uchar_script_Nightmare@@@@UAEXM@Z
-// FUNCTION: SHH 0x10bc71d0 ?DuringCommitted@?$TScriptState_nightmare_navigation@Uchar_script_Nightmare@@@@UAEXM@Z
-// FUNCTION: SHH 0x10bc71f0 ?Init@?$TScriptState_nightmare_stalk@Uchar_script_Nightmare@@@@UAEXXZ
-// FUNCTION: SHH 0x10bc7210 ?Enter@?$TScriptState_nightmare_stalk@Uchar_script_Nightmare@@@@UAEXXZ
-// FUNCTION: SHH 0x10bc7250 ?Exit@?$TScriptState_nightmare_stalk@Uchar_script_Nightmare@@@@UAEXXZ
-// FUNCTION: SHH 0x10bc7280 ?SetAnim@?$TScriptState_nightmare_stalk@Uchar_script_Nightmare@@@@UAEXXZ
-// FUNCTION: SHH 0x10bc72c0 ?ScoreControl@?$TScriptState_nightmare_stalk@Uchar_script_Nightmare@@@@UAE_NXZ
-// FUNCTION: SHH 0x10bc7440 ?ExecuteNavigation@?$TScriptState_nightmare_stalk@Uchar_script_Nightmare@@@@UAEXM@Z
-// FUNCTION: SHH 0x10bc7480 ?ExecuteMoves@?$TScriptState_nightmare_stalk@Uchar_script_Nightmare@@@@UAEXM@Z
-// FUNCTION: SHH 0x10bc74a0 ?DuringCommitted@?$TScriptState_nightmare_stalk@Uchar_script_Nightmare@@@@UAEXM@Z
-// FUNCTION: SHH 0x10bc74e0 ?Init@?$TScriptState_nightmare_death@Uchar_script_Nightmare@@@@UAEXXZ
-// FUNCTION: SHH 0x10bc7500 ?Enter@?$TScriptState_nightmare_death@Uchar_script_Nightmare@@@@UAEXXZ
-// FUNCTION: SHH 0x10bc7530 ?Exit@?$TScriptState_nightmare_death@Uchar_script_Nightmare@@@@UAEXXZ
-// FUNCTION: SHH 0x10bc7560 ?SetAnim@?$TScriptState_nightmare_death@Uchar_script_Nightmare@@@@UAEXXZ
-// FUNCTION: SHH 0x10bc7590 ?ScoreControl@?$TScriptState_nightmare_death@Uchar_script_Nightmare@@@@UAE_NXZ
-// FUNCTION: SHH 0x10bc7610 ?ExecuteNavigation@?$TScriptState_nightmare_death@Uchar_script_Nightmare@@@@UAEXM@Z
-// FUNCTION: SHH 0x10bc7630 ?ExecuteMoves@?$TScriptState_nightmare_death@Uchar_script_Nightmare@@@@UAEXM@Z
-// FUNCTION: SHH 0x10bc7660 ?DuringCommitted@?$TScriptState_nightmare_death@Uchar_script_Nightmare@@@@UAEXM@Z
-// FUNCTION: SHH 0x10bc7690 ??_E?$TScriptState_nightmare_idle@Uchar_script_Nightmare@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10bc76d0 ??_E?$TScriptState_nightmare_navigation@Uchar_script_Nightmare@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10bc7710 ??_E?$TScriptState_nightmare_stalk@Uchar_script_Nightmare@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10bc7750 ??_E?$TScriptState_nightmare_death@Uchar_script_Nightmare@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10bc7790 ??_E?$TScriptStateImpl@Uchar_script_Nightmare@@@scripting@@UAEPAXI@Z
-// FUNCTION: SHH 0x10bc77d0 ??$rtti_cast@Uchar_script_Alex@@@@YAPAUchar_script_Alex@@PAUTRTTI@@@Z
-// FUNCTION: SHH 0x10bc7840 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Nightmare@@@scripting@@UAEPAUTScriptCharacter@2@XZ
+// FUNCTION: SHH 0x10bc69e0 ?Init@?$TScriptState_nightmare_idle@Uchar_script_Nightmare@@@@UAEXXZ // FUNCTION: SHH360 0x82e88228
+// FUNCTION: SHH 0x10bc6a00 ?Enter@?$TScriptState_nightmare_idle@Uchar_script_Nightmare@@@@UAEXXZ // STUB: SHH360 0x82e88230
+// FUNCTION: SHH 0x10bc6a40 ?Exit@?$TScriptState_nightmare_idle@Uchar_script_Nightmare@@@@UAEXXZ // FUNCTION: SHH360 0x82e88240
+// FUNCTION: SHH 0x10bc6a60 ?SetAnim@?$TScriptState_nightmare_idle@Uchar_script_Nightmare@@@@UAEXXZ // STUB: SHH360 0x82e88248
+// FUNCTION: SHH 0x10bc6aa0 ?ScoreControl@?$TScriptState_nightmare_idle@Uchar_script_Nightmare@@@@UAE_NXZ // FUNCTION: SHH360 0x82e88260
+// FUNCTION: SHH 0x10bc6ac0 ?ExecuteNavigation@?$TScriptState_nightmare_idle@Uchar_script_Nightmare@@@@UAEXM@Z // FUNCTION: SHH360 0x82e88268
+// FUNCTION: SHH 0x10bc6af0 ?ExecuteMoves@?$TScriptState_nightmare_idle@Uchar_script_Nightmare@@@@UAEXM@Z // FUNCTION: SHH360 0x82e88270
+// FUNCTION: SHH 0x10bc6b10 ?DuringCommitted@?$TScriptState_nightmare_idle@Uchar_script_Nightmare@@@@UAEXM@Z // FUNCTION: SHH360 0x82e88278
+// FUNCTION: SHH 0x10bc6b30 ?GetTypeInfo@?$TScriptStateImpl@Uchar_script_Nightmare@@@scripting@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82e88b88
+// FUNCTION: SHH 0x10bc6b60 ?IsTypeOf@?$TScriptStateImpl@Uchar_script_Nightmare@@@scripting@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82e88bc0
+// FUNCTION: SHH 0x10bc6be0 ?GetParentTypeInfo@?$TScriptStateImpl@Uchar_script_Nightmare@@@scripting@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82e88290
+// FUNCTION: SHH 0x10bc6c10 ?GetTypeName@?$TScriptStateImpl@Uchar_script_Nightmare@@@scripting@@UAEPBDXZ // FUNCTION: SHH360 0x82e87890
+// FUNCTION: SHH 0x10bc6c30 ?Init@?$TScriptState_nightmare_navigation@Uchar_script_Nightmare@@@@UAEXXZ // FUNCTION: SHH360 0x82e882f8
+// FUNCTION: SHH 0x10bc6c50 ?Enter@?$TScriptState_nightmare_navigation@Uchar_script_Nightmare@@@@UAEXXZ // FUNCTION: SHH360 0x82e88300
+// FUNCTION: SHH 0x10bc6c80 ?Exit@?$TScriptState_nightmare_navigation@Uchar_script_Nightmare@@@@UAEXXZ // FUNCTION: SHH360 0x82e88338
+// FUNCTION: SHH 0x10bc6cb0 ?SetAnim@?$TScriptState_nightmare_navigation@Uchar_script_Nightmare@@@@UAEXXZ // STUB: SHH360 0x82e88340
+// FUNCTION: SHH 0x10bc6d50 ?ScoreControl@?$TScriptState_nightmare_navigation@Uchar_script_Nightmare@@@@UAE_NXZ // STUB: SHH360 0x82e88c50
+// FUNCTION: SHH 0x10bc6fc0 ?ExecuteNavigation@?$TScriptState_nightmare_navigation@Uchar_script_Nightmare@@@@UAEXM@Z // STUB: SHH360 0x82e88d68
+// FUNCTION: SHH 0x10bc71b0 ?ExecuteMoves@?$TScriptState_nightmare_navigation@Uchar_script_Nightmare@@@@UAEXM@Z // FUNCTION: SHH360 0x82e88378
+// FUNCTION: SHH 0x10bc71d0 ?DuringCommitted@?$TScriptState_nightmare_navigation@Uchar_script_Nightmare@@@@UAEXM@Z // FUNCTION: SHH360 0x82e88380
+// FUNCTION: SHH 0x10bc71f0 ?Init@?$TScriptState_nightmare_stalk@Uchar_script_Nightmare@@@@UAEXXZ // FUNCTION: SHH360 0x82e883c8
+// FUNCTION: SHH 0x10bc7210 ?Enter@?$TScriptState_nightmare_stalk@Uchar_script_Nightmare@@@@UAEXXZ // STUB: SHH360 0x82e883d0
+// FUNCTION: SHH 0x10bc7250 ?Exit@?$TScriptState_nightmare_stalk@Uchar_script_Nightmare@@@@UAEXXZ // FUNCTION: SHH360 0x82e883e0
+// FUNCTION: SHH 0x10bc7280 ?SetAnim@?$TScriptState_nightmare_stalk@Uchar_script_Nightmare@@@@UAEXXZ // STUB: SHH360 0x82e883e8
+// FUNCTION: SHH 0x10bc72c0 ?ScoreControl@?$TScriptState_nightmare_stalk@Uchar_script_Nightmare@@@@UAE_NXZ // STUB: SHH360 0x82e88400
+// FUNCTION: SHH 0x10bc7440 ?ExecuteNavigation@?$TScriptState_nightmare_stalk@Uchar_script_Nightmare@@@@UAEXM@Z // FUNCTION: SHH360 0x82e88508
+// FUNCTION: SHH 0x10bc7480 ?ExecuteMoves@?$TScriptState_nightmare_stalk@Uchar_script_Nightmare@@@@UAEXM@Z // FUNCTION: SHH360 0x82e88520
+// FUNCTION: SHH 0x10bc74a0 ?DuringCommitted@?$TScriptState_nightmare_stalk@Uchar_script_Nightmare@@@@UAEXM@Z // FUNCTION: SHH360 0x82e88528
+// FUNCTION: SHH 0x10bc74e0 ?Init@?$TScriptState_nightmare_death@Uchar_script_Nightmare@@@@UAEXXZ // FUNCTION: SHH360 0x82e88580
+// FUNCTION: SHH 0x10bc7500 ?Enter@?$TScriptState_nightmare_death@Uchar_script_Nightmare@@@@UAEXXZ // FUNCTION: SHH360 0x82e88588
+// FUNCTION: SHH 0x10bc7530 ?Exit@?$TScriptState_nightmare_death@Uchar_script_Nightmare@@@@UAEXXZ // FUNCTION: SHH360 0x82e88590
+// FUNCTION: SHH 0x10bc7560 ?SetAnim@?$TScriptState_nightmare_death@Uchar_script_Nightmare@@@@UAEXXZ // FUNCTION: SHH360 0x82e88598
+// FUNCTION: SHH 0x10bc7590 ?ScoreControl@?$TScriptState_nightmare_death@Uchar_script_Nightmare@@@@UAE_NXZ // STUB: SHH360 0x82e885a0
+// FUNCTION: SHH 0x10bc7610 ?ExecuteNavigation@?$TScriptState_nightmare_death@Uchar_script_Nightmare@@@@UAEXM@Z // FUNCTION: SHH360 0x82e88610
+// FUNCTION: SHH 0x10bc7630 ?ExecuteMoves@?$TScriptState_nightmare_death@Uchar_script_Nightmare@@@@UAEXM@Z // FUNCTION: SHH360 0x82e88618
+// FUNCTION: SHH 0x10bc7660 ?DuringCommitted@?$TScriptState_nightmare_death@Uchar_script_Nightmare@@@@UAEXM@Z // FUNCTION: SHH360 0x82e88620
+// FUNCTION: SHH 0x10bc7690 ??_E?$TScriptState_nightmare_idle@Uchar_script_Nightmare@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82e88638
+// FUNCTION: SHH 0x10bc76d0 ??_E?$TScriptState_nightmare_navigation@Uchar_script_Nightmare@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82e88680
+// FUNCTION: SHH 0x10bc7710 ??_E?$TScriptState_nightmare_stalk@Uchar_script_Nightmare@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82e886c8
+// FUNCTION: SHH 0x10bc7750 ??_E?$TScriptState_nightmare_death@Uchar_script_Nightmare@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82e88710
+// FUNCTION: SHH 0x10bc7790 ??_E?$TScriptStateImpl@Uchar_script_Nightmare@@@scripting@@UAEPAXI@Z // FUNCTION: SHH360 0x82e878a0
+// FUNCTION: SHH 0x10bc77d0 ??$rtti_cast@Uchar_script_Alex@@@@YAPAUchar_script_Alex@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82e88790
+// FUNCTION: SHH 0x10bc7840 ?Construct@?$TScriptCharacterDefImpl@Uchar_script_Nightmare@@@scripting@@UAEPAUTScriptCharacter@2@XZ // STUB: SHH360 0x82e877e8

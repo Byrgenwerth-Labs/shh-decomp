@@ -37,13 +37,13 @@
 
 
 
-TAISensorBaseStimulatable::TAISensorBaseStimulatable() // FUNCTION: SHH 0x1068cc60
+TAISensorBaseStimulatable::TAISensorBaseStimulatable() // FUNCTION: SHH 0x1068cc60 // FUNCTION: SHH360 0x82637570
 	: m_fLastSensorUpdate(0.0f), m_fStimulationThreshold(1.0f), m_fStimulationMax(1.0f)
 {
 
 }
 
-TAISensorBaseStimulatable::~TAISensorBaseStimulatable() // FUNCTION: SHH 0x1068cd00
+TAISensorBaseStimulatable::~TAISensorBaseStimulatable() // FUNCTION: SHH 0x1068cd00 // FUNCTION: SHH360 0x82637630
 {
 
 }
@@ -56,12 +56,12 @@ TAISensorBaseStimulatable::~TAISensorBaseStimulatable() // FUNCTION: SHH 0x1068c
 
 
 
-void TAISensorBaseStimulatable::Save() // FUNCTION: SHH 0x1068cd70
+void TAISensorBaseStimulatable::Save() // FUNCTION: SHH 0x1068cd70 // FUNCTION: SHH360 0x82636c38
 {
 
 }
 
-void TAISensorBaseStimulatable::Load() // FUNCTION: SHH 0x1068cd80
+void TAISensorBaseStimulatable::Load() // FUNCTION: SHH 0x1068cd80 // FUNCTION: SHH360 0x82636c40
 {
 
 }
@@ -76,7 +76,7 @@ void TAISensorBaseStimulatable::Load() // FUNCTION: SHH 0x1068cd80
 
 
 
-bool TAISensorBaseStimulatable::UpdateSensor() // FUNCTION: SHH 0x1068cd90
+bool TAISensorBaseStimulatable::UpdateSensor() // FUNCTION: SHH 0x1068cd90 // STUB: SHH360 0x82637790
 {
 
 
@@ -143,7 +143,7 @@ bool TAISensorBaseStimulatable::UpdateSensor() // FUNCTION: SHH 0x1068cd90
 
 
 
-bool TAISensorBaseStimulatable::StimulateSensor(TAIStimulusRecord* pStimulusRecord) // FUNCTION: SHH 0x1068cf00
+bool TAISensorBaseStimulatable::StimulateSensor(TAIStimulusRecord* pStimulusRecord) // FUNCTION: SHH 0x1068cf00 // STUB: SHH360 0x82637cc8
 {
 	if (!m_pAI)
 	{
@@ -285,7 +285,7 @@ bool TAISensorBaseStimulatable::StimulateSensor(TAIStimulusRecord* pStimulusReco
 
 
 
-bool TAISensorBaseStimulatable::ReactionDelayexists(TAIWMFact* pFact) // FUNCTION: SHH 0x1068d2c0
+bool TAISensorBaseStimulatable::ReactionDelayexists(TAIWMFact* pFact) // FUNCTION: SHH 0x1068d2c0 // FUNCTION: SHH360 0x82637168
 {
 
 
@@ -320,7 +320,7 @@ bool TAISensorBaseStimulatable::ReactionDelayexists(TAIWMFact* pFact) // FUNCTIO
 
 
 
-void TAISensorBaseStimulatable::DispatchStimulus(const TAIStimulusRecordCreateStruct& createStruct) // FUNCTION: SHH 0x1068d330
+void TAISensorBaseStimulatable::DispatchStimulus(const TAIStimulusRecordCreateStruct& createStruct) // FUNCTION: SHH 0x1068d330 // FUNCTION: SHH360 0x82638148
 {
 	m_dStimuli.Add(createStruct);
 }
@@ -334,7 +334,7 @@ void TAISensorBaseStimulatable::DispatchStimulus(const TAIStimulusRecordCreateSt
 
 
 
-void TAISensorBaseStimulatable::SetFactStimulus(TAIWMFact* pFact, TAIStimulusRecord* pStimRecord, float fConfidence) // FUNCTION: SHH 0x1068d350
+void TAISensorBaseStimulatable::SetFactStimulus(TAIWMFact* pFact, TAIStimulusRecord* pStimRecord, float fConfidence) // FUNCTION: SHH 0x1068d350 // FUNCTION: SHH360 0x82636c48
 {
 
 
@@ -355,7 +355,7 @@ void TAISensorBaseStimulatable::SetFactStimulus(TAIWMFact* pFact, TAIStimulusRec
 
 
 
-void TAISensorBaseStimulatable::SetFactStimulusPos(TAIWMFact* pFact, TAIStimulusRecord* pStimRecord, float fConfidence) // FUNCTION: SHH 0x1068d390
+void TAISensorBaseStimulatable::SetFactStimulusPos(TAIWMFact* pFact, TAIStimulusRecord* pStimRecord, float fConfidence) // FUNCTION: SHH 0x1068d390 // FUNCTION: SHH360 0x82636c70
 {
 
 
@@ -375,7 +375,7 @@ void TAISensorBaseStimulatable::SetFactStimulusPos(TAIWMFact* pFact, TAIStimulus
 
 
 
-void TAISensorBaseStimulatable::SetFactTargetObject(TAIWMFact* pFact, TAIStimulusRecord* pStimRecord) // FUNCTION: SHH 0x1068d3d0
+void TAISensorBaseStimulatable::SetFactTargetObject(TAIWMFact* pFact, TAIStimulusRecord* pStimRecord) // FUNCTION: SHH 0x1068d3d0 // FUNCTION: SHH360 0x82636c90
 {
 
 
@@ -395,7 +395,7 @@ void TAISensorBaseStimulatable::SetFactTargetObject(TAIWMFact* pFact, TAIStimulu
 
 
 
-void TAISensorBaseStimulatable::DestimulateSensor() // FUNCTION: SHH 0x1068d400
+void TAISensorBaseStimulatable::DestimulateSensor() // FUNCTION: SHH 0x1068d400 // STUB: SHH360 0x826378f8
 {
 
 
@@ -459,7 +459,7 @@ void TAISensorBaseStimulatable::DestimulateSensor() // FUNCTION: SHH 0x1068d400
 
 
 
-TAIDB_StimulusRecord* TAISensorBaseStimulatable::GetStimulusDBRecord(TAIStimulusRecord* pStimulusRecord) // FUNCTION: SHH 0x1068d620
+TAIDB_StimulusRecord* TAISensorBaseStimulatable::GetStimulusDBRecord(TAIStimulusRecord* pStimulusRecord) // FUNCTION: SHH 0x1068d620 // FUNCTION: SHH360 0x82636cb8
 {
 
 
@@ -483,7 +483,7 @@ TAIDB_StimulusRecord* TAISensorBaseStimulatable::GetStimulusDBRecord(TAIStimulus
 
 
 
-float TAISensorBaseStimulatable::IncreaseStimulation(float fCurrentStim, float fRateModifier, TAIStimulusRecord* pStimRecord, TAIDB_StimulusRecord* pStimulus) // FUNCTION: SHH 0x1068d640
+float TAISensorBaseStimulatable::IncreaseStimulation(float fCurrentStim, float fRateModifier, TAIStimulusRecord* pStimRecord, TAIDB_StimulusRecord* pStimulus) // FUNCTION: SHH 0x1068d640 // FUNCTION: SHH360 0x82636cd0
 {
 	if (!pStimulus)
 	{
@@ -537,7 +537,7 @@ float TAISensorBaseStimulatable::IncreaseStimulation(float fCurrentStim, float f
 
 
 
-float TAISensorBaseStimulatable::DecreaseStimulation(float fCurrentStim, TAIDB_StimulusRecord* pStimulus) // FUNCTION: SHH 0x1068d850
+float TAISensorBaseStimulatable::DecreaseStimulation(float fCurrentStim, TAIDB_StimulusRecord* pStimulus) // FUNCTION: SHH 0x1068d850 // FUNCTION: SHH360 0x82636e48
 {
 
 
@@ -583,34 +583,34 @@ float TAISensorBaseStimulatable::DecreaseStimulation(float fCurrentStim, TAIDB_S
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1068ddf0 ??_GTAISensorBaseStimulatable@@UAEPAXI@Z
-// FUNCTION: SHH 0x1068e410 ??0TAIStimulusRecordCreateStruct@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x1068eb80 ??4TAIStimulusRecordCreateStruct@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x1068ddf0 ??_GTAISensorBaseStimulatable@@UAEPAXI@Z // FUNCTION: SHH360 0x82637720
+// FUNCTION: SHH 0x1068e410 ??0TAIStimulusRecordCreateStruct@@QAE@ABU0@@Z // FUNCTION: SHH360 0x826371c8
+// FUNCTION: SHH 0x1068eb80 ??4TAIStimulusRecordCreateStruct@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82637098
 
-// FUNCTION: SHH 0x1068de30 ??0?$TArray@UTAIStimulusRecordCreateStruct@@@@QAE@XZ
+// FUNCTION: SHH 0x1068de30 ??0?$TArray@UTAIStimulusRecordCreateStruct@@@@QAE@XZ // FUNCTION: SHH360 0x82636fa8
 template TArray<TAIStimulusRecordCreateStruct>::TArray();
-// FUNCTION: SHH 0x1068deb0 ??1?$TArray@UTAIStimulusRecordCreateStruct@@@@UAE@XZ
+// FUNCTION: SHH 0x1068deb0 ??1?$TArray@UTAIStimulusRecordCreateStruct@@@@UAE@XZ // FUNCTION: SHH360 0x82637358
 template TArray<TAIStimulusRecordCreateStruct>::~TArray();
-// FUNCTION: SHH 0x1068dfc0 ?Clear@?$TArray@UTAIStimulusRecordCreateStruct@@@@QAEXXZ
+// FUNCTION: SHH 0x1068dfc0 ?Clear@?$TArray@UTAIStimulusRecordCreateStruct@@@@QAEXXZ // FUNCTION: SHH360 0x826373d0
 template void TArray<TAIStimulusRecordCreateStruct>::Clear();
-// FUNCTION: SHH 0x1068e060 ?OnHeapSwitch@?$TArray@UTAIStimulusRecordCreateStruct@@@@UAEXXZ
+// FUNCTION: SHH 0x1068e060 ?OnHeapSwitch@?$TArray@UTAIStimulusRecordCreateStruct@@@@UAEXXZ // FUNCTION: SHH360 0x82637000
 template void TArray<TAIStimulusRecordCreateStruct>::OnHeapSwitch();
-// FUNCTION: SHH 0x1068e0a0 ?OnHeapReset@?$TArray@UTAIStimulusRecordCreateStruct@@@@UAEXXZ
+// FUNCTION: SHH 0x1068e0a0 ?OnHeapReset@?$TArray@UTAIStimulusRecordCreateStruct@@@@UAEXXZ // FUNCTION: SHH360 0x82637418
 template void TArray<TAIStimulusRecordCreateStruct>::OnHeapReset();
-// FUNCTION: SHH 0x1068e180 ?Add@?$TArray@UTAIStimulusRecordCreateStruct@@@@QAEHABUTAIStimulusRecordCreateStruct@@@Z
+// FUNCTION: SHH 0x1068e180 ?Add@?$TArray@UTAIStimulusRecordCreateStruct@@@@QAEHABUTAIStimulusRecordCreateStruct@@@Z // FUNCTION: SHH360 0x82638078
 template int TArray<TAIStimulusRecordCreateStruct>::Add(TAIStimulusRecordCreateStruct const&);
-// FUNCTION: SHH 0x1068e5f0 ?Expand@?$TArray@UTAIStimulusRecordCreateStruct@@@@AAEXH@Z
+// FUNCTION: SHH 0x1068e5f0 ?Expand@?$TArray@UTAIStimulusRecordCreateStruct@@@@AAEXH@Z // STUB: SHH360 0x82637fd0
 template void TArray<TAIStimulusRecordCreateStruct>::Expand(int);
-// FUNCTION: SHH 0x1068e690 ?MoveToNewBuffer@?$TArray@UTAIStimulusRecordCreateStruct@@@@AAEXXZ
+// FUNCTION: SHH 0x1068e690 ?MoveToNewBuffer@?$TArray@UTAIStimulusRecordCreateStruct@@@@AAEXXZ // FUNCTION: SHH360 0x82637ad0
 template void TArray<TAIStimulusRecordCreateStruct>::MoveToNewBuffer();
-// FUNCTION: SHH 0x1068e710 ?SetAllocLength@?$TArray@UTAIStimulusRecordCreateStruct@@@@QAEXH@Z
+// FUNCTION: SHH 0x1068e710 ?SetAllocLength@?$TArray@UTAIStimulusRecordCreateStruct@@@@QAEXH@Z // FUNCTION: SHH360 0x82637b70
 template void TArray<TAIStimulusRecordCreateStruct>::SetAllocLength(int);
-// FUNCTION: SHH 0x1068e880 ?Allocate@?$TArray@UTAIStimulusRecordCreateStruct@@@@CAPAUTAIStimulusRecordCreateStruct@@H@Z
+// FUNCTION: SHH 0x1068e880 ?Allocate@?$TArray@UTAIStimulusRecordCreateStruct@@@@CAPAUTAIStimulusRecordCreateStruct@@H@Z // FUNCTION: SHH360 0x82637060
 template TAIStimulusRecordCreateStruct* TArray<TAIStimulusRecordCreateStruct>::Allocate(int);
-// FUNCTION: SHH 0x1068e8d0 ??$UninitializedCopy@PAUTAIStimulusRecordCreateStruct@@PAU1@@opt@@YAXPAUTAIStimulusRecordCreateStruct@@00@Z
+// FUNCTION: SHH 0x1068e8d0 ??$UninitializedCopy@PAUTAIStimulusRecordCreateStruct@@PAU1@@opt@@YAXPAUTAIStimulusRecordCreateStruct@@00@Z // FUNCTION: SHH360 0x82637680
 template void opt::UninitializedCopy<TAIStimulusRecordCreateStruct*, TAIStimulusRecordCreateStruct*>(TAIStimulusRecordCreateStruct*, TAIStimulusRecordCreateStruct*, TAIStimulusRecordCreateStruct*);
-// FUNCTION: SHH 0x1068e9a0 ?Erase@?$TArray@UTAIStimulusRecordCreateStruct@@@@QAEXPAUTAIStimulusRecordCreateStruct@@0@Z
+// FUNCTION: SHH 0x1068e9a0 ?Erase@?$TArray@UTAIStimulusRecordCreateStruct@@@@QAEXPAUTAIStimulusRecordCreateStruct@@0@Z // FUNCTION: SHH360 0x82637298
 template void TArray<TAIStimulusRecordCreateStruct>::Erase(TAIStimulusRecordCreateStruct*, TAIStimulusRecordCreateStruct*);
-// FUNCTION: SHH 0x1068eab0 ??$Move@PAUTAIStimulusRecordCreateStruct@@PAU1@@opt@@YAXPAUTAIStimulusRecordCreateStruct@@00@Z
+// FUNCTION: SHH 0x1068eab0 ??$Move@PAUTAIStimulusRecordCreateStruct@@PAU1@@opt@@YAXPAUTAIStimulusRecordCreateStruct@@00@Z // FUNCTION: SHH360 0x826376d0
 template void opt::Move<TAIStimulusRecordCreateStruct*, TAIStimulusRecordCreateStruct*>(TAIStimulusRecordCreateStruct*, TAIStimulusRecordCreateStruct*, TAIStimulusRecordCreateStruct*);
-// FUNCTION: SHH 0x1068e3d0 ??_G?$TArray@UTAIStimulusRecordCreateStruct@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x1068e3d0 ??_G?$TArray@UTAIStimulusRecordCreateStruct@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82637480

@@ -33,6 +33,6 @@ public:
 
 
 
-inline unsigned int TRndMaterial_Specular::GetVersion() { return 1; } // FUNCTION: SHH 0x110d6170
+inline unsigned int TRndMaterial_Specular::GetVersion() { return 1; } // FUNCTION: SHH 0x110d6170 // STUB: SHH360 0x82901570
 
 #endif

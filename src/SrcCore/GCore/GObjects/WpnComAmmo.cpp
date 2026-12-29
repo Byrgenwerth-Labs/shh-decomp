@@ -53,11 +53,11 @@ struct TWeaponFirePointQuestionInfo {
 
 
 
-TWeaponComponentAmmo::TWeaponComponentAmmo() : m_projectileTemplateID(-1), m_CurrentAmmoInClip(0), m_AmmoPerClip(0), m_UnloadedAmmo(0), m_MaxUnloadedAmmo(0), m_AmmoToReload(0), m_LoseAmmoLeftInClipOnReload(false), m_debugDrawAmmo(false), m_stimulusGenTime(0.0f), m_pMuzzleAttachment(0) // FUNCTION: SHH 0x104563a0
+TWeaponComponentAmmo::TWeaponComponentAmmo() : m_projectileTemplateID(-1), m_CurrentAmmoInClip(0), m_AmmoPerClip(0), m_UnloadedAmmo(0), m_MaxUnloadedAmmo(0), m_AmmoToReload(0), m_LoseAmmoLeftInClipOnReload(false), m_debugDrawAmmo(false), m_stimulusGenTime(0.0f), m_pMuzzleAttachment(0) // FUNCTION: SHH 0x104563a0 // FUNCTION: SHH360 0x824b3f80
 {
 }
 
-TWeaponComponentAmmo::~TWeaponComponentAmmo() // FUNCTION: SHH 0x10456470
+TWeaponComponentAmmo::~TWeaponComponentAmmo() // FUNCTION: SHH 0x10456470 // FUNCTION: SHH360 0x824b4008
 {
 }
 
@@ -71,7 +71,7 @@ TWeaponComponentAmmo::~TWeaponComponentAmmo() // FUNCTION: SHH 0x10456470
 
 
 
-void TWeaponComponentAmmo::GetFireFromPoint(TMatrix4& firePoint, TVector& projectilePath, TVector& projectileOffset) // FUNCTION: SHH 0x104564e0
+void TWeaponComponentAmmo::GetFireFromPoint(TMatrix4& firePoint, TVector& projectilePath, TVector& projectileOffset) // FUNCTION: SHH 0x104564e0 // STUB: SHH360 0x824b43b0
 {
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 	eShootFromMode mode = IWeapon::GetShootFromMode();
@@ -186,7 +186,7 @@ void TWeaponComponentAmmo::GetFireFromPoint(TMatrix4& firePoint, TVector& projec
 
 
 
-bool TWeaponComponentAmmo::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10456fd0
+bool TWeaponComponentAmmo::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10456fd0 // STUB: SHH360 0x824b4c80
 {
 	switch (actionToFulfill)
 	{
@@ -340,7 +340,7 @@ bool TWeaponComponentAmmo::BeginAction(const int actionToFulfill, void* actionDa
 }
 
 
-bool TWeaponComponentAmmo::EndAction(const int actionToFinish) // FUNCTION: SHH 0x10458110
+bool TWeaponComponentAmmo::EndAction(const int actionToFinish) // FUNCTION: SHH 0x10458110 // STUB: SHH360 0x824b4058
 {
 	switch (actionToFinish)
 	{
@@ -376,13 +376,13 @@ bool TWeaponComponentAmmo::EndAction(const int actionToFinish) // FUNCTION: SHH 
 }
 
 
-void TWeaponComponentAmmo::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x10458210
+void TWeaponComponentAmmo::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x10458210 // FUNCTION: SHH360 0x824b4140
 {
 
 }
 
 
-bool TWeaponComponentAmmo::HasActionAvailable(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10458220 // Verify generated code against retail.
+bool TWeaponComponentAmmo::HasActionAvailable(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10458220 // Verify generated code against retail. // FUNCTION: SHH360 0x824b4148
 {
 	if (actionToFulfill == WEAPON_ACTION_RELOAD)
 		return true;
@@ -391,7 +391,7 @@ bool TWeaponComponentAmmo::HasActionAvailable(const int actionToFulfill, void* a
 }
 
 
-bool TWeaponComponentAmmo::Init(IWeapon* owner) // FUNCTION: SHH 0x10458240
+bool TWeaponComponentAmmo::Init(IWeapon* owner) // FUNCTION: SHH 0x10458240 // FUNCTION: SHH360 0x824b4158
 {
 	TWeaponComponentBase::Init(owner);
 	m_CurrentAmmoInClip = m_AmmoPerClip;
@@ -404,11 +404,11 @@ bool TWeaponComponentAmmo::Init(IWeapon* owner) // FUNCTION: SHH 0x10458240
 
 }
 
-void TWeaponComponentAmmo::InitInLevel() // FUNCTION: SHH 0x104582a0
+void TWeaponComponentAmmo::InitInLevel() // FUNCTION: SHH 0x104582a0 // FUNCTION: SHH360 0x824b41b8
 {
 }
 
-bool TWeaponComponentAmmo::Question(eWeaponQuestions questionAsked, void* questionData) // FUNCTION: SHH 0x104582b0
+bool TWeaponComponentAmmo::Question(eWeaponQuestions questionAsked, void* questionData) // FUNCTION: SHH 0x104582b0 // STUB: SHH360 0x824b53f8
 {
 	switch (questionAsked)
 	{
@@ -490,18 +490,18 @@ bool TWeaponComponentAmmo::Question(eWeaponQuestions questionAsked, void* questi
 	return false;
 }
 
-bool TWeaponComponentAmmo::ReInitialize() // FUNCTION: SHH 0x10458600
+bool TWeaponComponentAmmo::ReInitialize() // FUNCTION: SHH 0x10458600 // FUNCTION: SHH360 0x824b41c0
 {
 	return true;
 }
 
-bool TWeaponComponentAmmo::SerializeSaveGame(TArchive& archive) // FUNCTION: SHH 0x10458610
+bool TWeaponComponentAmmo::SerializeSaveGame(TArchive& archive) // FUNCTION: SHH 0x10458610 // FUNCTION: SHH360 0x824b41c8
 {
 	return true;
 
 }
 
-void TWeaponComponentAmmo::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10458620
+void TWeaponComponentAmmo::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10458620 // STUB: SHH360 0x824b41d0
 {
 	if (m_debugDrawAmmo && IStandard->base.pIF->pDynamicParams->bDrawDebugWeapon && GetOwner()->GetOwnerID() == TGO::GetPlayer()->GetID())
 	{
@@ -513,17 +513,17 @@ void TWeaponComponentAmmo::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1
 
 
 
-void TWeaponComponentAmmo::WeaponStateEntering(const eWeaponStates) // FUNCTION: SHH 0x10458780
+void TWeaponComponentAmmo::WeaponStateEntering(const eWeaponStates) // FUNCTION: SHH 0x10458780 // FUNCTION: SHH360 0x824b42d8
 {
 }
 
 
-void TWeaponComponentAmmo::WeaponStateExiting() // FUNCTION: SHH 0x10458790
+void TWeaponComponentAmmo::WeaponStateExiting() // FUNCTION: SHH 0x10458790 // FUNCTION: SHH360 0x824b42e0
 {
 }
 
 
-void TWeaponComponentAmmo::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104587a0
+void TWeaponComponentAmmo::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x104587a0 // FUNCTION: SHH360 0x824b5678
 {
 	f.XML_Attr("ProjectileName", ProjectileName);
 	if (f.XML_IsReading())

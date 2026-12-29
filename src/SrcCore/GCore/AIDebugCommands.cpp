@@ -33,7 +33,7 @@ TAIDebugCommandMgr* TAIDebugCommandMgr::s_pInstance = 0;
 
 
 
-TAIDebugCommandMgr::TAIDebugCommandMgr() // FUNCTION: SHH 0x10670610
+TAIDebugCommandMgr::TAIDebugCommandMgr() // FUNCTION: SHH 0x10670610 // FUNCTION: SHH360 0x82623550
 {
 	for (unsigned int i = 0; i < sizeof(m_pPrims) / sizeof(m_pPrims[0]); ++i)
 		m_pPrims[i] = 0;
@@ -41,7 +41,7 @@ TAIDebugCommandMgr::TAIDebugCommandMgr() // FUNCTION: SHH 0x10670610
 
 }
 
-int TAIDebugCommandMgr::AddPrim_Sphere(const TVector& vPos, float fRadius, TRGBA& color, const TString& label, int hAttachedTo) // FUNCTION: SHH 0x10670650
+int TAIDebugCommandMgr::AddPrim_Sphere(const TVector& vPos, float fRadius, TRGBA& color, const TString& label, int hAttachedTo) // FUNCTION: SHH 0x10670650 // FUNCTION: SHH360 0x82623990
 {
 	int id = GetNextAvailableID();
 	int index = id - 1;
@@ -61,7 +61,7 @@ int TAIDebugCommandMgr::AddPrim_Sphere(const TVector& vPos, float fRadius, TRGBA
 
 }
 
-int TAIDebugCommandMgr::AddPrim_Line(const TVector& vStart, const TVector& vEnd, TRGBA& color, const TString& label, int hAttachedToStart) // FUNCTION: SHH 0x10670790
+int TAIDebugCommandMgr::AddPrim_Line(const TVector& vStart, const TVector& vEnd, TRGBA& color, const TString& label, int hAttachedToStart) // FUNCTION: SHH 0x10670790 // FUNCTION: SHH360 0x82623a90
 {
 	int id = GetNextAvailableID();
 	int iEmptyIndex = id - 1;
@@ -81,7 +81,7 @@ int TAIDebugCommandMgr::AddPrim_Line(const TVector& vStart, const TVector& vEnd,
 
 }
 
-void TAIDebugCommandMgr::RemovePrimitive(int id) // FUNCTION: SHH 0x106708b0
+void TAIDebugCommandMgr::RemovePrimitive(int id) // FUNCTION: SHH 0x106708b0 // FUNCTION: SHH360 0x826236f0
 {
 	// R36: The original accepts ID zero even though primitive IDs start at one.
 	if (id >= 0 && id <= (int)(sizeof(m_pPrims) / sizeof(m_pPrims[0])))
@@ -94,7 +94,7 @@ void TAIDebugCommandMgr::RemovePrimitive(int id) // FUNCTION: SHH 0x106708b0
 		}
 	}
 }
-void TAIDebugCommandMgr::ClearPrimitives() // FUNCTION: SHH 0x10670940
+void TAIDebugCommandMgr::ClearPrimitives() // FUNCTION: SHH 0x10670940 // FUNCTION: SHH360 0x826235c8
 {
 	for (unsigned int i = 0; i < sizeof(m_pPrims) / sizeof(m_pPrims[0]); ++i)
 	{
@@ -106,7 +106,7 @@ void TAIDebugCommandMgr::ClearPrimitives() // FUNCTION: SHH 0x10670940
 	}
 }
 
-int TAIDebugCommandMgr::GetNextAvailableID() // FUNCTION: SHH 0x106709d0
+int TAIDebugCommandMgr::GetNextAvailableID() // FUNCTION: SHH 0x106709d0 // FUNCTION: SHH360 0x82623618
 {
 	for (unsigned int i = 0; i < sizeof(m_pPrims) / sizeof(m_pPrims[0]); ++i)
 	{
@@ -117,7 +117,7 @@ int TAIDebugCommandMgr::GetNextAvailableID() // FUNCTION: SHH 0x106709d0
 
 }
 
-void TAIDebugCommandMgr::RenderPrimitives() // FUNCTION: SHH 0x10670a10
+void TAIDebugCommandMgr::RenderPrimitives() // FUNCTION: SHH 0x10670a10 // FUNCTION: SHH360 0x82623650
 {
 	for (unsigned int i = 0; i < sizeof(m_pPrims) / sizeof(m_pPrims[0]); ++i)
 	{
@@ -128,7 +128,7 @@ void TAIDebugCommandMgr::RenderPrimitives() // FUNCTION: SHH 0x10670a10
 
 }
 
-void TAIDebugCommandMgr::TAIDebugPrim_Sphere::RenderIMM() // FUNCTION: SHH 0x10670a60
+void TAIDebugCommandMgr::TAIDebugPrim_Sphere::RenderIMM() // FUNCTION: SHH 0x10670a60 // FUNCTION: SHH360 0x82623d78
 {
 	if (m_hAttachedTo)
 	{
@@ -141,7 +141,7 @@ void TAIDebugCommandMgr::TAIDebugPrim_Sphere::RenderIMM() // FUNCTION: SHH 0x106
 	RenderText(m_pos, *rndText);
 }
 
-void TAIDebugCommandMgr::TAIDebugPrim_Line::RenderIMM() // FUNCTION: SHH 0x10670b80
+void TAIDebugCommandMgr::TAIDebugPrim_Line::RenderIMM() // FUNCTION: SHH 0x10670b80 // FUNCTION: SHH360 0x82623e50
 {
 	if (m_hAttachedTo)
 	{
@@ -155,7 +155,7 @@ void TAIDebugCommandMgr::TAIDebugPrim_Line::RenderIMM() // FUNCTION: SHH 0x10670
 	RenderText(m_end, *rndText);
 }
 
-void TAIDebugCommandMgr::TAIDebugPrim::RenderText(const TVector& vPos, const char* szText) // FUNCTION: SHH 0x10670cb0
+void TAIDebugCommandMgr::TAIDebugPrim::RenderText(const TVector& vPos, const char* szText) // FUNCTION: SHH 0x10670cb0 // FUNCTION: SHH360 0x82623b98
 {
 	ICameraControlManager* pCamMgr = rtti_cast<ICameraControlManager>(TGO::GetCamera());
 	const char* pBuffer[1] = { szText };
@@ -187,12 +187,12 @@ TConsoleCommandAIDebug::TAIDebugCommandHandlerDef s_aCmdHandlers[4] =
 
 
 
-TConsoleCommandAIDebug::TConsoleCommandAIDebug() // FUNCTION: SHH 0x10670d30
+TConsoleCommandAIDebug::TConsoleCommandAIDebug() // FUNCTION: SHH 0x10670d30 // FUNCTION: SHH360 0x82623740
 {
 	m_strUsage.Set("For Help, type 'aidebugcmd help'");
 }
 
-void TConsoleCommandAIDebug::PrintUsage(const char* szMsg) // FUNCTION: SHH 0x10670da0
+void TConsoleCommandAIDebug::PrintUsage(const char* szMsg) // FUNCTION: SHH 0x10670da0 // FUNCTION: SHH360 0x82623f38
 {
 	static TArray<TString> dHelpMsgs;
 	dHelpMsgs.Clear();
@@ -218,7 +218,7 @@ void TConsoleCommandAIDebug::PrintUsage(const char* szMsg) // FUNCTION: SHH 0x10
 	}
 }
 
-bool TConsoleCommandAIDebug::UseDefaultArgValue(const TString& arg) // FUNCTION: SHH 0x10671230
+bool TConsoleCommandAIDebug::UseDefaultArgValue(const TString& arg) // FUNCTION: SHH 0x10671230 // FUNCTION: SHH360 0x826236b8
 {
 	if (StrICmp(*arg, "def") == 0)
 		return true;
@@ -237,7 +237,7 @@ bool TConsoleCommandAIDebug::UseDefaultArgValue(const TString& arg) // FUNCTION:
 
 
 
-bool TConsoleCommandAIDebug::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10671260
+bool TConsoleCommandAIDebug::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10671260 // FUNCTION: SHH360 0x82624260
 {
 	if (dArgs.Length() == 1)
 	{
@@ -267,7 +267,7 @@ bool TConsoleCommandAIDebug::Execute(const TArray<TString>& dArgs) // FUNCTION: 
 
 
 
-bool TConsoleCommandAIDebug::ExecuteCommand_AddPrim(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10671370
+bool TConsoleCommandAIDebug::ExecuteCommand_AddPrim(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10671370 // FUNCTION: SHH360 0x82624818
 {
 	if (dArgs.Length() < 4)
 	{
@@ -388,7 +388,7 @@ bool TConsoleCommandAIDebug::ExecuteCommand_AddPrim(const TArray<TString>& dArgs
 
 
 
-bool TConsoleCommandAIDebug::ExecuteCommand_ClearPrim(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10671ab0
+bool TConsoleCommandAIDebug::ExecuteCommand_ClearPrim(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10671ab0 // FUNCTION: SHH360 0x82623c30
 {
 	if (dArgs.Length() < 3)
 		return false;
@@ -415,7 +415,7 @@ bool TConsoleCommandAIDebug::ExecuteCommand_ClearPrim(const TArray<TString>& dAr
 
 
 
-bool TConsoleCommandAIDebug::ExecuteCommand_WarpCam(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10671b40
+bool TConsoleCommandAIDebug::ExecuteCommand_WarpCam(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10671b40 // FUNCTION: SHH360 0x82625000
 {
 	if (dArgs.Length() < 3)
 		return false;
@@ -447,7 +447,7 @@ bool TConsoleCommandAIDebug::ExecuteCommand_WarpCam(const TArray<TString>& dArgs
 
 
 
-bool TConsoleCommandAIDebug::ExecuteCommand_TriggerHint(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10671c20
+bool TConsoleCommandAIDebug::ExecuteCommand_TriggerHint(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10671c20 // FUNCTION: SHH360 0x82624370
 {
 	if (dArgs.Length() < 4)
 	{
@@ -476,7 +476,7 @@ bool TConsoleCommandAIDebug::ExecuteCommand_TriggerHint(const TArray<TString>& d
 
 }
 
-bool TConsoleCommandAIDebug::ParsePosition(const TString& arg, TVector& vPos, int& hAttachTo) // FUNCTION: SHH 0x10671d10
+bool TConsoleCommandAIDebug::ParsePosition(const TString& arg, TVector& vPos, int& hAttachTo) // FUNCTION: SHH 0x10671d10 // FUNCTION: SHH360 0x826244c8
 {
 
 	static TArray<TString> dTokens;

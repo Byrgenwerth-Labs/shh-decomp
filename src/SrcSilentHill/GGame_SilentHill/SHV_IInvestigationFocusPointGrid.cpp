@@ -10,24 +10,24 @@
 #include "../../SrcCore/GCore/GObjects/TInstRenderData.h"
 #include "../../Slayer/Engine/eGraphics/Helpers/Rnd3DPrim.h"
 #include "StdMathTrig.h"
-void TXML2DGridLocation::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e62500 // Open. The declined integer XML_Attr expansion leaves an extra stack slot and store in retail.
+void TXML2DGridLocation::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e62500 // Open. The declined integer XML_Attr expansion leaves an extra stack slot and store in retail. // FUNCTION: SHH360 0x82b54800
 {
 	f.XML_Attr("x", x); f.XML_Attr("y", y);
 }
-TXML2DGridLocation TXML2DGridLocation::operator-(const TXML2DGridLocation& arg2) // FUNCTION: SHH 0x10e62540
+TXML2DGridLocation TXML2DGridLocation::operator-(const TXML2DGridLocation& arg2) // FUNCTION: SHH 0x10e62540 // FUNCTION: SHH360 0x82b51618
 { return TXML2DGridLocation(x - arg2.x, y - arg2.y); }
-TXML2DGridLocation TXML2DGridLocation::operator+(const TXML2DGridLocation& arg2) // FUNCTION: SHH 0x10e62580
+TXML2DGridLocation TXML2DGridLocation::operator+(const TXML2DGridLocation& arg2) // FUNCTION: SHH 0x10e62580 // FUNCTION: SHH360 0x82b51640
 { return TXML2DGridLocation(x + arg2.x, y + arg2.y); }
 // GLOBAL: SHH 0x11deef28
 const TXML2DGridLocation TXML2DGridLocation::INVALID(-1, -1);
-TArchive& operator<<(TArchive& archive, TXML2DGridLocation& location) // FUNCTION: SHH 0x10e625c0
+TArchive& operator<<(TArchive& archive, TXML2DGridLocation& location) // FUNCTION: SHH 0x10e625c0 // FUNCTION: SHH360 0x82b51668
 { archive << location.x; archive << location.y; return archive; }
-void TXMLFocusPointref::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e625f0
+void TXMLFocusPointref::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e625f0 // FUNCTION: SHH360 0x82b55678
 {
 	f.XML_Attr("Name", m_name);
 	f.XML_Element("puzzles:Location", m_location, 0, "id");
 }
-bool TXMLFocusPointref::ValidateData(int maxX, int maxY) // FUNCTION: SHH 0x10e62640
+bool TXMLFocusPointref::ValidateData(int maxX, int maxY) // FUNCTION: SHH 0x10e62640 // FUNCTION: SHH360 0x82b516c8
 { return m_location.ValidateData(maxX, maxY); }
 void TXMLFocusPointref::SlayEdRender(TArray<TInstRenderData*>& renderData, const TMatrix4& worldMat, float scaleX, float scaleY) // FUNCTION: SHH 0x10e62690
 {
@@ -52,7 +52,7 @@ void TXMLFocusPointref::SlayEdRender(TArray<TInstRenderData*>& renderData, const
 
 
 
-void TXMLFocusPointref::DebugRender() // FUNCTION: SHH 0x10e62a70
+void TXMLFocusPointref::DebugRender() // FUNCTION: SHH 0x10e62a70 // FUNCTION: SHH360 0x82b51700
 {
 	ASSERT(m_pFP);
 	if (m_pFP->IsActive())
@@ -72,7 +72,7 @@ void TXMLFocusPointref::DebugRender() // FUNCTION: SHH 0x10e62a70
 
 
 
-bool TXMLFocusPointref::CreateFocusPoints(EFocusPointTypes eFocusPointType, IInvestigation* pInvestigationObject, const TMatrix4& worldMat) // FUNCTION: SHH 0x10e62b90
+bool TXMLFocusPointref::CreateFocusPoints(EFocusPointTypes eFocusPointType, IInvestigation* pInvestigationObject, const TMatrix4& worldMat) // FUNCTION: SHH 0x10e62b90 // STUB: SHH360 0x82b524c8
 {
 	m_pFP = rtti_cast<IInvestigationFocusPoint>(TGO::Object_SpawnBegin(IInvestigationFocusPoint::GetClassScriptDef()));
 	ASSERT(m_pFP);
@@ -97,7 +97,7 @@ bool TXMLFocusPointref::CreateFocusPoints(EFocusPointTypes eFocusPointType, IInv
 	return true;
 }
 
-void TXMLFocusPointref::SetInvitation(TIDString invitation) // FUNCTION: SHH 0x10e62d40
+void TXMLFocusPointref::SetInvitation(TIDString invitation) // FUNCTION: SHH 0x10e62d40 // STUB: SHH360 0x82b518c8
 {
 	if (!m_pFP)
 		return;
@@ -109,7 +109,7 @@ void TXMLFocusPointref::SetInvitation(TIDString invitation) // FUNCTION: SHH 0x1
 
 
 
-void TMXLFocusPointBlock::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e62dd0
+void TMXLFocusPointBlock::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e62dd0 // FUNCTION: SHH360 0x82b556e0
 {
 	f.XML_Attr("BaseName", m_baseName);
 	f.XML_Attr("XStep", m_xStep);
@@ -119,7 +119,7 @@ void TMXLFocusPointBlock::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: S
 	f.XML_ElementList("puzzles:ExcludedLocation", m_dExcludedLocations, INT_MAX);
 }
 
-bool TMXLFocusPointBlock::ValidateData(int maxX, int maxY) // FUNCTION: SHH 0x10e62e70
+bool TMXLFocusPointBlock::ValidateData(int maxX, int maxY) // FUNCTION: SHH 0x10e62e70 // FUNCTION: SHH360 0x82b52628
 {
 	// The original rejects an invalid upper-left corner only when the lower-right is valid.
 	if (!m_upperLeft.ValidateData(maxX, maxY) && m_lowerRight.ValidateData(maxX, maxY))
@@ -133,7 +133,7 @@ bool TMXLFocusPointBlock::ValidateData(int maxX, int maxY) // FUNCTION: SHH 0x10
 	return true;
 }
 
-void TMXLFocusPointBlock::CreateFocusPointRefs(TArray<TXMLFocusPointref>& focusPoints) // FUNCTION: SHH 0x10e62f90
+void TMXLFocusPointBlock::CreateFocusPointRefs(TArray<TXMLFocusPointref>& focusPoints) // FUNCTION: SHH 0x10e62f90 // STUB: SHH360 0x82b54460
 {
 	int dy = m_lowerRight.GetYCoord() - m_upperLeft.GetYCoord();
 	int yDir;
@@ -174,7 +174,7 @@ void TMXLFocusPointBlock::CreateFocusPointRefs(TArray<TXMLFocusPointref>& focusP
 
 
 
-bool TMXLFocusPointBlock::IsProtectedLocation(const TXML2DGridLocation& location) // FUNCTION: SHH 0x10e631a0
+bool TMXLFocusPointBlock::IsProtectedLocation(const TXML2DGridLocation& location) // FUNCTION: SHH 0x10e631a0 // FUNCTION: SHH360 0x82b52798
 {
 	for (int i = m_dExcludedLocations.Length() - 1; i >= 0; --i)
 	{
@@ -192,7 +192,7 @@ bool TMXLFocusPointBlock::IsProtectedLocation(const TXML2DGridLocation& location
 
 
 
-void TXMLFocusPointGrid::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e63220
+void TXMLFocusPointGrid::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10e63220 // FUNCTION: SHH360 0x82b56950
 {
 	f.XML_Attr("NumberOfXGridPoints", m_gridSizeX);
 	f.XML_Attr("NumberOfYGridPoints", m_gridSizeY);
@@ -200,7 +200,7 @@ void TXMLFocusPointGrid::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SH
 	f.XML_ElementList("puzzles:FocusPointBlock", m_dFocusPointBlocks, INT_MAX);
 }
 
-bool TXMLFocusPointGrid::ValidateXMLData() // FUNCTION: SHH 0x10e632a0
+bool TXMLFocusPointGrid::ValidateXMLData() // FUNCTION: SHH 0x10e632a0 // STUB: SHH360 0x82b52880
 {
 	for (int i = m_dFocusPointBlocks.Length() - 1; i >= 0; --i)
 	{
@@ -230,7 +230,7 @@ bool TXMLFocusPointGrid::ValidateXMLData() // FUNCTION: SHH 0x10e632a0
 
 
 
-void TXMLFocusPointGrid::CreateXMLAssets() // FUNCTION: SHH 0x10e634a0
+void TXMLFocusPointGrid::CreateXMLAssets() // FUNCTION: SHH 0x10e634a0 // FUNCTION: SHH360 0x82b545b8
 {
 	for (int i = m_dFocusPointBlocks.Length() - 1; i >= 0; --i)
 	{
@@ -255,7 +255,7 @@ void TXMLFocusPointGrid::SlayEdRender(TArray<TInstRenderData*>& renderData, cons
 
 
 
-void TXMLFocusPointGrid::DebugRender() // FUNCTION: SHH 0x10e636c0
+void TXMLFocusPointGrid::DebugRender() // FUNCTION: SHH 0x10e636c0 // STUB: SHH360 0x82b52be0
 {
 	for (int i = m_dFocusPoints.Length() - 1; i >= 0; --i)
 	{
@@ -267,7 +267,7 @@ void TXMLFocusPointGrid::DebugRender() // FUNCTION: SHH 0x10e636c0
 
 
 
-bool TXMLFocusPointGrid::CreateFocusPoints(EFocusPointTypes eFocusPointType, IInvestigation* pInvestigationObject) // FUNCTION: SHH 0x10e63710
+bool TXMLFocusPointGrid::CreateFocusPoints(EFocusPointTypes eFocusPointType, IInvestigation* pInvestigationObject) // FUNCTION: SHH 0x10e63710 // STUB: SHH360 0x82b52c88
 {
 	ASSERT(pInvestigationObject->GetPuzzleController());
 	TMatrix4 worldMat(pInvestigationObject->GetPuzzleController()->Mtx_GetWorld());
@@ -284,13 +284,13 @@ bool TXMLFocusPointGrid::CreateFocusPoints(EFocusPointTypes eFocusPointType, IIn
 }
 
 
-void TXMLFocusPointGrid::SetFocusPointParent(IObject* pParent) // FUNCTION: SHH 0x10e63980
+void TXMLFocusPointGrid::SetFocusPointParent(IObject* pParent) // FUNCTION: SHH 0x10e63980 // STUB: SHH360 0x82b52f88
 {
 	for (int i = m_dFocusPoints.Length() - 1; i >= 0; --i)
 		m_dFocusPoints.At(i).GetFocusPoint()->Hier_SetParent(pParent);
 }
 
-TXMLFocusPointref* TXMLFocusPointGrid::GetFocusPointRef(const TString& name) // FUNCTION: SHH 0x10e639e0
+TXMLFocusPointref* TXMLFocusPointGrid::GetFocusPointRef(const TString& name) // FUNCTION: SHH 0x10e639e0 // STUB: SHH360 0x82b53038
 {
 	for (int i = m_dFocusPoints.Length() - 1; i >= 0; --i)
 	{
@@ -302,7 +302,7 @@ TXMLFocusPointref* TXMLFocusPointGrid::GetFocusPointRef(const TString& name) // 
 
 
 
-TXMLFocusPointref* TXMLFocusPointGrid::GetFocusPointRef(const TXML2DGridLocation& location) // FUNCTION: SHH 0x10e63a80
+TXMLFocusPointref* TXMLFocusPointGrid::GetFocusPointRef(const TXML2DGridLocation& location) // FUNCTION: SHH 0x10e63a80 // STUB: SHH360 0x82b53160
 {
 	for (int i = m_dFocusPoints.Length() - 1; i >= 0; --i)
 	{
@@ -314,7 +314,7 @@ TXMLFocusPointref* TXMLFocusPointGrid::GetFocusPointRef(const TXML2DGridLocation
 
 
 
-TXMLFocusPointref* TXMLFocusPointGrid::GetFocusPointRef(IInvestigationFocusPoint* m_pFP) // FUNCTION: SHH 0x10e63b10
+TXMLFocusPointref* TXMLFocusPointGrid::GetFocusPointRef(IInvestigationFocusPoint* m_pFP) // FUNCTION: SHH 0x10e63b10 // STUB: SHH360 0x82b532a0
 {
 	for (int i = m_dFocusPoints.Length() - 1; i >= 0; --i)
 	{
@@ -327,13 +327,13 @@ TXMLFocusPointref* TXMLFocusPointGrid::GetFocusPointRef(IInvestigationFocusPoint
 
 
 
-void TXMLFocusPointGrid::Clear() // FUNCTION: SHH 0x10e63b80
+void TXMLFocusPointGrid::Clear() // FUNCTION: SHH 0x10e63b80 // FUNCTION: SHH360 0x82b54668
 {
 	m_dFocusPoints.Clear();
 	m_dFocusPointBlocks.Clear();
 }
 
-void TXMLFocusPointGrid::SetInvitation(TIDString invitation) // FUNCTION: SHH 0x10e63bb0
+void TXMLFocusPointGrid::SetInvitation(TIDString invitation) // FUNCTION: SHH 0x10e63bb0 // STUB: SHH360 0x82b533b8
 {
 	for (int i = m_dFocusPoints.Length() - 1; i >= 0; --i)
 	{
@@ -344,128 +344,128 @@ void TXMLFocusPointGrid::SetInvitation(TIDString invitation) // FUNCTION: SHH 0x
 // FUNCTION: SHH 0x10e63c50 static ValidateName
 
 
-// FUNCTION: SHH 0x10e64670 ?Clear@?$TArray@UTXMLFocusPointref@@@@QAEXXZ
+// FUNCTION: SHH 0x10e64670 ?Clear@?$TArray@UTXMLFocusPointref@@@@QAEXXZ // STUB: SHH360 0x82b53950
 template void TArray<TXMLFocusPointref>::Clear();
-// FUNCTION: SHH 0x10e64700 ?Add@?$TArray@UTXMLFocusPointref@@@@QAEHABUTXMLFocusPointref@@@Z
+// FUNCTION: SHH 0x10e64700 ?Add@?$TArray@UTXMLFocusPointref@@@@QAEHABUTXMLFocusPointref@@@Z // STUB: SHH360 0x82b54208
 template int TArray<TXMLFocusPointref>::Add(TXMLFocusPointref const&);
-// FUNCTION: SHH 0x10e648c0 ?Clear@?$TArray@UTMXLFocusPointBlock@@@@QAEXXZ
+// FUNCTION: SHH 0x10e648c0 ?Clear@?$TArray@UTMXLFocusPointBlock@@@@QAEXXZ // FUNCTION: SHH360 0x82b542f0
 template void TArray<TMXLFocusPointBlock>::Clear();
-// FUNCTION: SHH 0x10e65150 ?At@?$TArray@UTXML2DGridLocation@@@@QAEAAUTXML2DGridLocation@@H@Z
+// FUNCTION: SHH 0x10e65150 ?At@?$TArray@UTXML2DGridLocation@@@@QAEAAUTXML2DGridLocation@@H@Z // FUNCTION: SHH360 0x82b51a38
 template TXML2DGridLocation& TArray<TXML2DGridLocation>::At(int);
-// FUNCTION: SHH 0x10e65240 ?At@?$TArray@UTXMLFocusPointref@@@@QAEAAUTXMLFocusPointref@@H@Z
+// FUNCTION: SHH 0x10e65240 ?At@?$TArray@UTXMLFocusPointref@@@@QAEAAUTXMLFocusPointref@@H@Z // STUB: SHH360 0x82b51ae0
 template TXMLFocusPointref& TArray<TXMLFocusPointref>::At(int);
-// FUNCTION: SHH 0x10e65330 ?Expand@?$TArray@UTXMLFocusPointref@@@@AAEXH@Z
+// FUNCTION: SHH 0x10e65330 ?Expand@?$TArray@UTXMLFocusPointref@@@@AAEXH@Z // STUB: SHH360 0x82b53e88
 template void TArray<TXMLFocusPointref>::Expand(int);
-// FUNCTION: SHH 0x10e653d0 ?MoveToNewBuffer@?$TArray@UTXMLFocusPointref@@@@AAEXXZ
+// FUNCTION: SHH 0x10e653d0 ?MoveToNewBuffer@?$TArray@UTXMLFocusPointref@@@@AAEXXZ // STUB: SHH360 0x82b539d8
 template void TArray<TXMLFocusPointref>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10e65450 ??$Destroy@PAUTXMLFocusPointref@@@opt@@YAXPAUTXMLFocusPointref@@0@Z
+// FUNCTION: SHH 0x10e65450 ??$Destroy@PAUTXMLFocusPointref@@@opt@@YAXPAUTXMLFocusPointref@@0@Z // FUNCTION: SHH360 0x82b53628
 template void opt::Destroy<TXMLFocusPointref*>(TXMLFocusPointref*, TXMLFocusPointref*);
-// FUNCTION: SHH 0x10e654c0 ?At@?$TArray@UTMXLFocusPointBlock@@@@QAEAAUTMXLFocusPointBlock@@H@Z
+// FUNCTION: SHH 0x10e654c0 ?At@?$TArray@UTMXLFocusPointBlock@@@@QAEAAUTMXLFocusPointBlock@@H@Z // FUNCTION: SHH360 0x82b51b88
 template TMXLFocusPointBlock& TArray<TMXLFocusPointBlock>::At(int);
-// FUNCTION: SHH 0x10e655b0 ??$Destroy@PAUTMXLFocusPointBlock@@@opt@@YAXPAUTMXLFocusPointBlock@@0@Z
+// FUNCTION: SHH 0x10e655b0 ??$Destroy@PAUTMXLFocusPointBlock@@@opt@@YAXPAUTMXLFocusPointBlock@@0@Z // FUNCTION: SHH360 0x82b53f30
 template void opt::Destroy<TMXLFocusPointBlock*>(TMXLFocusPointBlock*, TMXLFocusPointBlock*);
-// FUNCTION: SHH 0x10e65660 ??1?$TArray@UTXML2DGridLocation@@@@UAE@XZ
+// FUNCTION: SHH 0x10e65660 ??1?$TArray@UTXML2DGridLocation@@@@UAE@XZ // FUNCTION: SHH360 0x82b534b0
 template TArray<TXML2DGridLocation>::~TArray();
-// FUNCTION: SHH 0x10e65770 ?OnHeapSwitch@?$TArray@UTXML2DGridLocation@@@@UAEXXZ
+// FUNCTION: SHH 0x10e65770 ?OnHeapSwitch@?$TArray@UTXML2DGridLocation@@@@UAEXXZ // FUNCTION: SHH360 0x82b51978
 template void TArray<TXML2DGridLocation>::OnHeapSwitch();
-// FUNCTION: SHH 0x10e657b0 ?OnHeapReset@?$TArray@UTXML2DGridLocation@@@@UAEXXZ
+// FUNCTION: SHH 0x10e657b0 ?OnHeapReset@?$TArray@UTXML2DGridLocation@@@@UAEXXZ // FUNCTION: SHH360 0x82b53570
 template void TArray<TXML2DGridLocation>::OnHeapReset();
-// FUNCTION: SHH 0x10e65b70 ??$XML_ElementList@UTXML2DGridLocation@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXML2DGridLocation@@@@H@Z
+// FUNCTION: SHH 0x10e65b70 ??$XML_ElementList@UTXML2DGridLocation@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXML2DGridLocation@@@@H@Z // FUNCTION: SHH360 0x82b54cf0
 template void TXMLPropertyTextStreamReader::XML_ElementList<TXML2DGridLocation>(TXMLPropertyFormatter&, char const*, TArray<TXML2DGridLocation>&, int);
-// FUNCTION: SHH 0x10e65cc0 ??$XML_ElementList@UTXML2DGridLocation@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXML2DGridLocation@@@@H@Z
+// FUNCTION: SHH 0x10e65cc0 ??$XML_ElementList@UTXML2DGridLocation@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXML2DGridLocation@@@@H@Z // FUNCTION: SHH360 0x82b54e58
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TXML2DGridLocation>(TXMLPropertyFormatter&, char const*, TArray<TXML2DGridLocation>&, int);
-// FUNCTION: SHH 0x10e65da0 ??$XML_ElementList@UTXML2DGridLocation@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXML2DGridLocation@@@@H@Z
+// FUNCTION: SHH 0x10e65da0 ??$XML_ElementList@UTXML2DGridLocation@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXML2DGridLocation@@@@H@Z // STUB: SHH360 0x82b54f90
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TXML2DGridLocation>(TXMLPropertyFormatter&, char const*, TArray<TXML2DGridLocation>&, int);
-// FUNCTION: SHH 0x10e65f70 ??$XML_ElementList@UTXMLFocusPointref@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLFocusPointref@@@@H@Z
+// FUNCTION: SHH 0x10e65f70 ??$XML_ElementList@UTXMLFocusPointref@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLFocusPointref@@@@H@Z // STUB: SHH360 0x82b55a58
 template void TXMLPropertyTextStreamReader::XML_ElementList<TXMLFocusPointref>(TXMLPropertyFormatter&, char const*, TArray<TXMLFocusPointref>&, int);
-// FUNCTION: SHH 0x10e66160 ??$XML_ElementList@UTXMLFocusPointref@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLFocusPointref@@@@H@Z
+// FUNCTION: SHH 0x10e66160 ??$XML_ElementList@UTXMLFocusPointref@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLFocusPointref@@@@H@Z // STUB: SHH360 0x82b55c08
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TXMLFocusPointref>(TXMLPropertyFormatter&, char const*, TArray<TXMLFocusPointref>&, int);
-// FUNCTION: SHH 0x10e662d0 ??$XML_ElementList@UTXMLFocusPointref@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLFocusPointref@@@@H@Z
+// FUNCTION: SHH 0x10e662d0 ??$XML_ElementList@UTXMLFocusPointref@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLFocusPointref@@@@H@Z // STUB: SHH360 0x82b55d80
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TXMLFocusPointref>(TXMLPropertyFormatter&, char const*, TArray<TXMLFocusPointref>&, int);
-// FUNCTION: SHH 0x10e664a0 ??$XML_ElementList@UTMXLFocusPointBlock@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMXLFocusPointBlock@@@@H@Z
+// FUNCTION: SHH 0x10e664a0 ??$XML_ElementList@UTMXLFocusPointBlock@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMXLFocusPointBlock@@@@H@Z // FUNCTION: SHH360 0x82b56710
 template void TXMLPropertyTextStreamReader::XML_ElementList<TMXLFocusPointBlock>(TXMLPropertyFormatter&, char const*, TArray<TMXLFocusPointBlock>&, int);
-// FUNCTION: SHH 0x10e66750 ??0?$TArray@UTXML2DGridLocation@@@@QAE@XZ
+// FUNCTION: SHH 0x10e66750 ??0?$TArray@UTXML2DGridLocation@@@@QAE@XZ // FUNCTION: SHH360 0x82b51920
 template TArray<TXML2DGridLocation>::TArray();
-// FUNCTION: SHH 0x10e667d0 ?Clear@?$TArray@UTXML2DGridLocation@@@@QAEXXZ
+// FUNCTION: SHH 0x10e667d0 ?Clear@?$TArray@UTXML2DGridLocation@@@@QAEXXZ // FUNCTION: SHH360 0x82b53528
 template void TArray<TXML2DGridLocation>::Clear();
-// FUNCTION: SHH 0x10e66870 ??$XML_ElementList@UTMXLFocusPointBlock@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMXLFocusPointBlock@@@@H@Z
+// FUNCTION: SHH 0x10e66870 ??$XML_ElementList@UTMXLFocusPointBlock@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMXLFocusPointBlock@@@@H@Z // FUNCTION: SHH360 0x82b565b0
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TMXLFocusPointBlock>(TXMLPropertyFormatter&, char const*, TArray<TMXLFocusPointBlock>&, int);
-// FUNCTION: SHH 0x10e669d0 ??$XML_ElementList@UTMXLFocusPointBlock@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMXLFocusPointBlock@@@@H@Z
+// FUNCTION: SHH 0x10e669d0 ??$XML_ElementList@UTMXLFocusPointBlock@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMXLFocusPointBlock@@@@H@Z // STUB: SHH360 0x82b560b8
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TMXLFocusPointBlock>(TXMLPropertyFormatter&, char const*, TArray<TMXLFocusPointBlock>&, int);
-// FUNCTION: SHH 0x10e66c10 ?SetLength@?$TArray@UTXML2DGridLocation@@@@QAEXHABUTXML2DGridLocation@@@Z
+// FUNCTION: SHH 0x10e66c10 ?SetLength@?$TArray@UTXML2DGridLocation@@@@QAEXHABUTXML2DGridLocation@@@Z // FUNCTION: SHH360 0x82b53f60
 template void TArray<TXML2DGridLocation>::SetLength(int, TXML2DGridLocation const&);
-// FUNCTION: SHH 0x10e66d30 ?SetLength@?$TArray@UTXMLFocusPointref@@@@QAEXHABUTXMLFocusPointref@@@Z
+// FUNCTION: SHH 0x10e66d30 ?SetLength@?$TArray@UTXMLFocusPointref@@@@QAEXHABUTXMLFocusPointref@@@Z // STUB: SHH360 0x82b54028
 template void TArray<TXMLFocusPointref>::SetLength(int, TXMLFocusPointref const&);
-// FUNCTION: SHH 0x10e66e70 ?SetAllocLength@?$TArray@UTXMLFocusPointref@@@@QAEXH@Z
+// FUNCTION: SHH 0x10e66e70 ?SetAllocLength@?$TArray@UTXMLFocusPointref@@@@QAEXH@Z // STUB: SHH360 0x82b53a68
 template void TArray<TXMLFocusPointref>::SetAllocLength(int);
-// FUNCTION: SHH 0x10e66fe0 ?Allocate@?$TArray@UTXMLFocusPointref@@@@CAPAUTXMLFocusPointref@@H@Z
+// FUNCTION: SHH 0x10e66fe0 ?Allocate@?$TArray@UTXMLFocusPointref@@@@CAPAUTXMLFocusPointref@@H@Z // STUB: SHH360 0x82b51c18
 template TXMLFocusPointref* TArray<TXMLFocusPointref>::Allocate(int);
-// FUNCTION: SHH 0x10e670f0 ?SetLength@?$TArray@UTMXLFocusPointBlock@@@@QAEXHABUTMXLFocusPointBlock@@@Z
+// FUNCTION: SHH 0x10e670f0 ?SetLength@?$TArray@UTMXLFocusPointBlock@@@@QAEXHABUTMXLFocusPointBlock@@@Z // FUNCTION: SHH360 0x82b56378
 template void TArray<TMXLFocusPointBlock>::SetLength(int, TMXLFocusPointBlock const&);
-// FUNCTION: SHH 0x10e67320 ??0?$TArray@UTXML2DGridLocation@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10e67320 ??0?$TArray@UTXML2DGridLocation@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82b546a0
 template TArray<TXML2DGridLocation>::TArray(TArray<TXML2DGridLocation> const&);
-// FUNCTION: SHH 0x10e673f0 ?Add@?$TArray@UTXML2DGridLocation@@@@QAEHABUTXML2DGridLocation@@@Z
+// FUNCTION: SHH 0x10e673f0 ?Add@?$TArray@UTXML2DGridLocation@@@@QAEHABUTXML2DGridLocation@@@Z // FUNCTION: SHH360 0x82b54108
 template int TArray<TXML2DGridLocation>::Add(TXML2DGridLocation const&);
-// FUNCTION: SHH 0x10e67580 ?Erase@?$TArray@UTXML2DGridLocation@@@@QAEXPAUTXML2DGridLocation@@0@Z
+// FUNCTION: SHH 0x10e67580 ?Erase@?$TArray@UTXML2DGridLocation@@@@QAEXPAUTXML2DGridLocation@@0@Z // FUNCTION: SHH360 0x82b52260
 template void TArray<TXML2DGridLocation>::Erase(TXML2DGridLocation*, TXML2DGridLocation*);
-// FUNCTION: SHH 0x10e67690 ?SetAllocLength@?$TArray@UTXML2DGridLocation@@@@QAEXH@Z
+// FUNCTION: SHH 0x10e67690 ?SetAllocLength@?$TArray@UTXML2DGridLocation@@@@QAEXH@Z // FUNCTION: SHH360 0x82b53bf8
 template void TArray<TXML2DGridLocation>::SetAllocLength(int);
-// FUNCTION: SHH 0x10e677f0 ?Expand@?$TArray@UTXML2DGridLocation@@@@AAEXH@Z
+// FUNCTION: SHH 0x10e677f0 ?Expand@?$TArray@UTXML2DGridLocation@@@@AAEXH@Z // STUB: SHH360 0x82b53d40
 template void TArray<TXML2DGridLocation>::Expand(int);
-// FUNCTION: SHH 0x10e67890 ?Erase@?$TArray@UTXMLFocusPointref@@@@QAEXPAUTXMLFocusPointref@@0@Z
+// FUNCTION: SHH 0x10e67890 ?Erase@?$TArray@UTXMLFocusPointref@@@@QAEXPAUTXMLFocusPointref@@0@Z // STUB: SHH360 0x82b53720
 template void TArray<TXMLFocusPointref>::Erase(TXMLFocusPointref*, TXMLFocusPointref*);
-// FUNCTION: SHH 0x10e67980 ?Add@?$TArray@UTMXLFocusPointBlock@@@@QAEHABUTMXLFocusPointBlock@@@Z
+// FUNCTION: SHH 0x10e67980 ?Add@?$TArray@UTMXLFocusPointBlock@@@@QAEHABUTMXLFocusPointBlock@@@Z // FUNCTION: SHH360 0x82b56438
 template int TArray<TMXLFocusPointBlock>::Add(TMXLFocusPointBlock const&);
-// FUNCTION: SHH 0x10e67bc0 ?Erase@?$TArray@UTMXLFocusPointBlock@@@@QAEXPAUTMXLFocusPointBlock@@0@Z
+// FUNCTION: SHH 0x10e67bc0 ?Erase@?$TArray@UTMXLFocusPointBlock@@@@QAEXPAUTMXLFocusPointBlock@@0@Z // FUNCTION: SHH360 0x82b552a0
 template void TArray<TMXLFocusPointBlock>::Erase(TMXLFocusPointBlock*, TMXLFocusPointBlock*);
-// FUNCTION: SHH 0x10e67cb0 ?SetAllocLength@?$TArray@UTMXLFocusPointBlock@@@@QAEXH@Z
+// FUNCTION: SHH 0x10e67cb0 ?SetAllocLength@?$TArray@UTMXLFocusPointBlock@@@@QAEXH@Z // FUNCTION: SHH360 0x82b55808
 template void TArray<TMXLFocusPointBlock>::SetAllocLength(int);
-// FUNCTION: SHH 0x10e67e20 ?Expand@?$TArray@UTMXLFocusPointBlock@@@@AAEXH@Z
+// FUNCTION: SHH 0x10e67e20 ?Expand@?$TArray@UTMXLFocusPointBlock@@@@AAEXH@Z // STUB: SHH360 0x82b55920
 template void TArray<TMXLFocusPointBlock>::Expand(int);
-// FUNCTION: SHH 0x10e67fe0 ??4?$TArray@UTXML2DGridLocation@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10e67fe0 ??4?$TArray@UTXML2DGridLocation@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82b54710
 template TArray<TXML2DGridLocation>& TArray<TXML2DGridLocation>::operator=(TArray<TXML2DGridLocation> const&);
-// FUNCTION: SHH 0x10e680c0 ?Add@?$TArray@UTXML2DGridLocation@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x10e680c0 ?Add@?$TArray@UTXML2DGridLocation@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82b543f8
 template void TArray<TXML2DGridLocation>::Add(TArray<TXML2DGridLocation> const&);
-// FUNCTION: SHH 0x10e68150 ?Allocate@?$TArray@UTXML2DGridLocation@@@@CAPAUTXML2DGridLocation@@H@Z
+// FUNCTION: SHH 0x10e68150 ?Allocate@?$TArray@UTXML2DGridLocation@@@@CAPAUTXML2DGridLocation@@H@Z // FUNCTION: SHH360 0x82b51d40
 template TXML2DGridLocation* TArray<TXML2DGridLocation>::Allocate(int);
-// FUNCTION: SHH 0x10e681a0 ?MoveToNewBuffer@?$TArray@UTXML2DGridLocation@@@@AAEXXZ
+// FUNCTION: SHH 0x10e681a0 ?MoveToNewBuffer@?$TArray@UTXML2DGridLocation@@@@AAEXXZ // FUNCTION: SHH360 0x82b53de8
 template void TArray<TXML2DGridLocation>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10e68430 ?Allocate@?$TArray@UTMXLFocusPointBlock@@@@CAPAUTMXLFocusPointBlock@@H@Z
+// FUNCTION: SHH 0x10e68430 ?Allocate@?$TArray@UTMXLFocusPointBlock@@@@CAPAUTMXLFocusPointBlock@@H@Z // FUNCTION: SHH360 0x82b51de0
 template TMXLFocusPointBlock* TArray<TMXLFocusPointBlock>::Allocate(int);
-// FUNCTION: SHH 0x10e68480 ?MoveToNewBuffer@?$TArray@UTMXLFocusPointBlock@@@@AAEXXZ
+// FUNCTION: SHH 0x10e68480 ?MoveToNewBuffer@?$TArray@UTMXLFocusPointBlock@@@@AAEXXZ // FUNCTION: SHH360 0x82b559c8
 template void TArray<TMXLFocusPointBlock>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10e685c0 ?Reset@?$TArray@UTXML2DGridLocation@@@@QAEXXZ
+// FUNCTION: SHH 0x10e685c0 ?Reset@?$TArray@UTXML2DGridLocation@@@@QAEXXZ // FUNCTION: SHH360 0x82b523f0
 template void TArray<TXML2DGridLocation>::Reset();
-// FUNCTION: SHH 0x10e68690 ??$Add@PBUTXML2DGridLocation@@@?$TArray@UTXML2DGridLocation@@@@QAEXPBUTXML2DGridLocation@@0@Z
+// FUNCTION: SHH 0x10e68690 ??$Add@PBUTXML2DGridLocation@@@?$TArray@UTXML2DGridLocation@@@@QAEXPBUTXML2DGridLocation@@0@Z // FUNCTION: SHH360 0x82b541c8
 template void TArray<TXML2DGridLocation>::Add<TXML2DGridLocation const*>(TXML2DGridLocation const*, TXML2DGridLocation const*);
-// FUNCTION: SHH 0x10e65890 ??_E?$TArray@UTXML2DGridLocation@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e65890 ??_E?$TArray@UTXML2DGridLocation@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b535d8
 
 
-// FUNCTION: SHH 0x10e64650 ??1TXMLFocusPointref@@QAE@XZ
-// FUNCTION: SHH 0x10e64950 ??$XML_Element@UTXML2DGridLocation@@@TXMLPropertyFormatter@@QAEXPBDAAUTXML2DGridLocation@@00@Z
-// FUNCTION: SHH 0x10e64b00 ??$XML_ElementList@UTXML2DGridLocation@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTXML2DGridLocation@@@@H@Z
-// FUNCTION: SHH 0x10e64ce0 ??$XML_ElementList@UTXMLFocusPointref@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTXMLFocusPointref@@@@H@Z
-// FUNCTION: SHH 0x10e64ee0 ??$XML_ElementList@UTMXLFocusPointBlock@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTMXLFocusPointBlock@@@@H@Z
-// FUNCTION: SHH 0x10e650e0 ??0TXMLFocusPointref@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x10e658d0 ??$XML_Element@UTXML2DGridLocation@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTXML2DGridLocation@@11@Z
-// FUNCTION: SHH 0x10e66670 ??0TMXLFocusPointBlock@@QAE@XZ
-// FUNCTION: SHH 0x10e66ba0 ??1TMXLFocusPointBlock@@QAE@XZ
-// FUNCTION: SHH 0x10e67030 ??$UninitializedCopy@PAUTXMLFocusPointref@@PAU1@@opt@@YAXPAUTXMLFocusPointref@@00@Z
-// FUNCTION: SHH 0x10e67230 ??0TMXLFocusPointBlock@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x10e67ec0 ??4TXMLFocusPointref@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x10e67f30 ??4TMXLFocusPointBlock@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x10e68220 ??$UninitializedCopy@PAUTXML2DGridLocation@@PAU1@@opt@@YAXPAUTXML2DGridLocation@@00@Z
-// FUNCTION: SHH 0x10e682c0 ??$Move@PAUTXML2DGridLocation@@PAU1@@opt@@YAXPAUTXML2DGridLocation@@00@Z
-// FUNCTION: SHH 0x10e68360 ??$MoveOpt@PAUTXMLFocusPointref@@PAU1@@detail@opt@@YAXPAUTXMLFocusPointref@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10e68500 ??$UninitializedCopy@PAUTMXLFocusPointBlock@@PAU1@@opt@@YAXPAUTMXLFocusPointBlock@@00@Z
-// FUNCTION: SHH 0x10e686d0 ??$MoveOpt@PAUTMXLFocusPointBlock@@PAU1@@detail@opt@@YAXPAUTMXLFocusPointBlock@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x10e64650 ??1TXMLFocusPointref@@QAE@XZ // FUNCTION: SHH360 0x82b51918
+// FUNCTION: SHH 0x10e64950 ??$XML_Element@UTXML2DGridLocation@@@TXMLPropertyFormatter@@QAEXPBDAAUTXML2DGridLocation@@00@Z // STUB: SHH360 0x82b554a8
+// FUNCTION: SHH 0x10e64b00 ??$XML_ElementList@UTXML2DGridLocation@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTXML2DGridLocation@@@@H@Z // STUB: SHH360 0x82b55558
+// FUNCTION: SHH 0x10e64ce0 ??$XML_ElementList@UTXMLFocusPointref@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTXMLFocusPointref@@@@H@Z // STUB: SHH360 0x82b56510
+// FUNCTION: SHH 0x10e64ee0 ??$XML_ElementList@UTMXLFocusPointBlock@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTMXLFocusPointBlock@@@@H@Z // STUB: SHH360 0x82b568b0
+// FUNCTION: SHH 0x10e650e0 ??0TXMLFocusPointref@@QAE@ABU0@@Z // STUB: SHH360 0x82b519b0
+// FUNCTION: SHH 0x10e658d0 ??$XML_Element@UTXML2DGridLocation@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTXML2DGridLocation@@11@Z // FUNCTION: SHH360 0x82b54ac8
+// FUNCTION: SHH 0x10e66670 ??0TMXLFocusPointBlock@@QAE@XZ // FUNCTION: SHH360 0x82b538b0
+// FUNCTION: SHH 0x10e66ba0 ??1TMXLFocusPointBlock@@QAE@XZ // FUNCTION: SHH360 0x82b53658
+// FUNCTION: SHH 0x10e67030 ??$UninitializedCopy@PAUTXMLFocusPointref@@PAU1@@opt@@YAXPAUTXMLFocusPointref@@00@Z // FUNCTION: SHH360 0x82b53690
+// FUNCTION: SHH 0x10e67230 ??0TMXLFocusPointBlock@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82b548c0
+// FUNCTION: SHH 0x10e67ec0 ??4TXMLFocusPointref@@QAEAAU0@ABU0@@Z // STUB: SHH360 0x82b51cc8
+// FUNCTION: SHH 0x10e67f30 ??4TMXLFocusPointBlock@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82b54960
+// FUNCTION: SHH 0x10e68220 ??$UninitializedCopy@PAUTXML2DGridLocation@@PAU1@@opt@@YAXPAUTXML2DGridLocation@@00@Z // FUNCTION: SHH360 0x82b53830
+// FUNCTION: SHH 0x10e682c0 ??$Move@PAUTXML2DGridLocation@@PAU1@@opt@@YAXPAUTXML2DGridLocation@@00@Z // FUNCTION: SHH360 0x82b53870
+// FUNCTION: SHH 0x10e68360 ??$MoveOpt@PAUTXMLFocusPointref@@PAU1@@detail@opt@@YAXPAUTXMLFocusPointref@@00U?$IsPODTag@$0A@@01@@Z // STUB: SHH360 0x82b52378
+// FUNCTION: SHH 0x10e68500 ??$UninitializedCopy@PAUTMXLFocusPointBlock@@PAU1@@opt@@YAXPAUTMXLFocusPointBlock@@00@Z // FUNCTION: SHH360 0x82b555f8
+// FUNCTION: SHH 0x10e686d0 ??$MoveOpt@PAUTMXLFocusPointBlock@@PAU1@@detail@opt@@YAXPAUTMXLFocusPointBlock@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82b553f8
 
 #include "SHV_IInvestigationFocus.h"
 #include "StdRTTI.h"
 
-// FUNCTION: SHH 0x10e64a90 ??$rtti_cast@UIInvestigationFocusPoint@@@@YAPAUIInvestigationFocusPoint@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10e64a90 ??$rtti_cast@UIInvestigationFocusPoint@@@@YAPAUIInvestigationFocusPoint@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82b52198
 template IInvestigationFocusPoint* rtti_cast<IInvestigationFocusPoint>(TRTTI*);
 
-// FUNCTION: SHH 0x10e645b0 ??1TFocusPointGridLocationMessage@@UAE@XZ
-// FUNCTION: SHH 0x10e645d0 ??_GTFocusPointGridLocationMessage@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e64610 ??_GTPuzzleControllerMessage@@UAEPAXI@Z
+// FUNCTION: SHH 0x10e645b0 ??1TFocusPointGridLocationMessage@@UAE@XZ // FUNCTION: SHH360 0x82b52128
+// FUNCTION: SHH 0x10e645d0 ??_GTFocusPointGridLocationMessage@@UAEPAXI@Z // FUNCTION: SHH360 0x82b52138
+// FUNCTION: SHH 0x10e64610 ??_GTPuzzleControllerMessage@@UAEPAXI@Z // FUNCTION: SHH360 0x82b51880

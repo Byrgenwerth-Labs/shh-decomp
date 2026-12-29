@@ -79,33 +79,33 @@ struct TControlPoint {
 	float FrontFirstOneEighthsDistance(); // shv_ipointspline.h:139
 	float FrontFirstTwoEighthsDistance() { return FirstEighthDistance() + SecondEighthDistance(); } // shv_ipointspline.h:140
 	float FrontFirstThreeEighthsDistance() { return FirstEighthDistance() + SecondEighthDistance() + ThirdEighthDistance(); } // shv_ipointspline.h:141
-	float FrontFirstFourEighthsDistance() { return FirstEighthDistance() + SecondEighthDistance() + ThirdEighthDistance() + FourthEighthDistance(); } // FUNCTION: SHH 0x10ebc350 // shv_ipointspline.h:142
-	float FrontFirstFiveEighthsDistance() { return FirstEighthDistance() + SecondEighthDistance() + ThirdEighthDistance() + FourthEighthDistance() + FifthEighthDistance(); } // FUNCTION: SHH 0x10ebc3c0 // shv_ipointspline.h:143
-	float FrontFirstSixEighthsDistance() { return FirstEighthDistance() + SecondEighthDistance() + ThirdEighthDistance() + FourthEighthDistance() + FifthEighthDistance() + SixthEighthDistance(); } // FUNCTION: SHH 0x10ebc440 // shv_ipointspline.h:144
-	float FrontFirstSevenEighthsDistance() { return FirstEighthDistance() + SecondEighthDistance() + ThirdEighthDistance() + FourthEighthDistance() + FifthEighthDistance() + SixthEighthDistance() + SeventhEighthDistance(); } // FUNCTION: SHH 0x10ebc4d0 // shv_ipointspline.h:145
-	float FrontFirstEightEighthsDistance() { return FirstEighthDistance() + SecondEighthDistance() + ThirdEighthDistance() + FourthEighthDistance() + FifthEighthDistance() + SixthEighthDistance() + SeventhEighthDistance() + EighthEighthDistance(); } // FUNCTION: SHH 0x10ebb1b0 // shv_ipointspline.h:146
+	float FrontFirstFourEighthsDistance() { return FirstEighthDistance() + SecondEighthDistance() + ThirdEighthDistance() + FourthEighthDistance(); } // FUNCTION: SHH 0x10ebc350 // shv_ipointspline.h:142 // FUNCTION: SHH360 0x82b7ffa8
+	float FrontFirstFiveEighthsDistance() { return FirstEighthDistance() + SecondEighthDistance() + ThirdEighthDistance() + FourthEighthDistance() + FifthEighthDistance(); } // FUNCTION: SHH 0x10ebc3c0 // shv_ipointspline.h:143 // FUNCTION: SHH360 0x82b7ffc8
+	float FrontFirstSixEighthsDistance() { return FirstEighthDistance() + SecondEighthDistance() + ThirdEighthDistance() + FourthEighthDistance() + FifthEighthDistance() + SixthEighthDistance(); } // FUNCTION: SHH 0x10ebc440 // shv_ipointspline.h:144 // FUNCTION: SHH360 0x82b7fff0
+	float FrontFirstSevenEighthsDistance() { return FirstEighthDistance() + SecondEighthDistance() + ThirdEighthDistance() + FourthEighthDistance() + FifthEighthDistance() + SixthEighthDistance() + SeventhEighthDistance(); } // FUNCTION: SHH 0x10ebc4d0 // shv_ipointspline.h:145 // FUNCTION: SHH360 0x82b80020
+	float FrontFirstEightEighthsDistance() { return FirstEighthDistance() + SecondEighthDistance() + ThirdEighthDistance() + FourthEighthDistance() + FifthEighthDistance() + SixthEighthDistance() + SeventhEighthDistance() + EighthEighthDistance(); } // FUNCTION: SHH 0x10ebb1b0 // shv_ipointspline.h:146 // FUNCTION: SHH360 0x82b80058
 	float FrontSecondOneEighthsDistance(); // shv_ipointspline.h:148
 	float FrontSecondTwoEighthsDistance() { return SecondEighthDistance() + ThirdEighthDistance(); } // shv_ipointspline.h:149
 	float FrontSecondThreeEighthsDistance() { return SecondEighthDistance() + ThirdEighthDistance() + FourthEighthDistance(); } // shv_ipointspline.h:150
-	float FrontSecondFourEighthsDistance() { return SecondEighthDistance() + ThirdEighthDistance() + FourthEighthDistance() + FifthEighthDistance(); } // FUNCTION: SHH 0x10ebc580 // shv_ipointspline.h:151
-	float FrontSecondFiveEighthsDistance() { return SecondEighthDistance() + ThirdEighthDistance() + FourthEighthDistance() + FifthEighthDistance() + SixthEighthDistance(); } // FUNCTION: SHH 0x10ebc5f0 // shv_ipointspline.h:152
-	float FrontSecondSixEighthsDistance() { return SecondEighthDistance() + ThirdEighthDistance() + FourthEighthDistance() + FifthEighthDistance() + SixthEighthDistance() + SeventhEighthDistance(); } // FUNCTION: SHH 0x10ebc670 // shv_ipointspline.h:153
-	float FrontSecondSevenEighthsDistance() { return SecondEighthDistance() + ThirdEighthDistance() + FourthEighthDistance() + FifthEighthDistance() + SixthEighthDistance() + SeventhEighthDistance() + EighthEighthDistance(); } // FUNCTION: SHH 0x10ebc700 // shv_ipointspline.h:154
+	float FrontSecondFourEighthsDistance() { return SecondEighthDistance() + ThirdEighthDistance() + FourthEighthDistance() + FifthEighthDistance(); } // FUNCTION: SHH 0x10ebc580 // shv_ipointspline.h:151 // FUNCTION: SHH360 0x82b800c8
+	float FrontSecondFiveEighthsDistance() { return SecondEighthDistance() + ThirdEighthDistance() + FourthEighthDistance() + FifthEighthDistance() + SixthEighthDistance(); } // FUNCTION: SHH 0x10ebc5f0 // shv_ipointspline.h:152 // FUNCTION: SHH360 0x82b800e8
+	float FrontSecondSixEighthsDistance() { return SecondEighthDistance() + ThirdEighthDistance() + FourthEighthDistance() + FifthEighthDistance() + SixthEighthDistance() + SeventhEighthDistance(); } // FUNCTION: SHH 0x10ebc670 // shv_ipointspline.h:153 // FUNCTION: SHH360 0x82b80110
+	float FrontSecondSevenEighthsDistance() { return SecondEighthDistance() + ThirdEighthDistance() + FourthEighthDistance() + FifthEighthDistance() + SixthEighthDistance() + SeventhEighthDistance() + EighthEighthDistance(); } // FUNCTION: SHH 0x10ebc700 // shv_ipointspline.h:154 // FUNCTION: SHH360 0x82b80140
 	float FrontThirdOneEighthsDistance(); // shv_ipointspline.h:156
 	float FrontThirdTwoEighthsDistance() { return ThirdEighthDistance() + FourthEighthDistance(); } // shv_ipointspline.h:157
 	float FrontThirdThreeEighthsDistance() { return ThirdEighthDistance() + FourthEighthDistance() + FifthEighthDistance(); } // shv_ipointspline.h:158
-	float FrontThirdFourEighthsDistance() { return ThirdEighthDistance() + FourthEighthDistance() + FifthEighthDistance() + SixthEighthDistance(); } // FUNCTION: SHH 0x10ebc7b0 // shv_ipointspline.h:159
-	float FrontThirdFiveEighthsDistance() { return ThirdEighthDistance() + FourthEighthDistance() + FifthEighthDistance() + SixthEighthDistance() + SeventhEighthDistance(); } // FUNCTION: SHH 0x10ebc820 // shv_ipointspline.h:160
-	float FrontThirdSixEighthsDistance() { return ThirdEighthDistance() + FourthEighthDistance() + FifthEighthDistance() + SixthEighthDistance() + SeventhEighthDistance() + EighthEighthDistance(); } // FUNCTION: SHH 0x10ebc8a0 // shv_ipointspline.h:161
+	float FrontThirdFourEighthsDistance() { return ThirdEighthDistance() + FourthEighthDistance() + FifthEighthDistance() + SixthEighthDistance(); } // FUNCTION: SHH 0x10ebc7b0 // shv_ipointspline.h:159 // FUNCTION: SHH360 0x82b801a8
+	float FrontThirdFiveEighthsDistance() { return ThirdEighthDistance() + FourthEighthDistance() + FifthEighthDistance() + SixthEighthDistance() + SeventhEighthDistance(); } // FUNCTION: SHH 0x10ebc820 // shv_ipointspline.h:160 // FUNCTION: SHH360 0x82b801c8
+	float FrontThirdSixEighthsDistance() { return ThirdEighthDistance() + FourthEighthDistance() + FifthEighthDistance() + SixthEighthDistance() + SeventhEighthDistance() + EighthEighthDistance(); } // FUNCTION: SHH 0x10ebc8a0 // shv_ipointspline.h:161 // FUNCTION: SHH360 0x82b801f0
 	float FrontFourthOneEighthsDistance(); // shv_ipointspline.h:163
 	float FrontFourthTwoEighthsDistance() { return FourthEighthDistance() + FifthEighthDistance(); } // shv_ipointspline.h:164
 	float FrontFourthThreeEighthsDistance() { return FourthEighthDistance() + FifthEighthDistance() + SixthEighthDistance(); } // shv_ipointspline.h:165
-	float FrontFourthFourEighthsDistance() { return FourthEighthDistance() + FifthEighthDistance() + SixthEighthDistance() + SeventhEighthDistance(); } // FUNCTION: SHH 0x10ebc930 // shv_ipointspline.h:166
-	float FrontFourthFiveEighthsDistance() { return FourthEighthDistance() + FifthEighthDistance() + SixthEighthDistance() + SeventhEighthDistance() + EighthEighthDistance(); } // FUNCTION: SHH 0x10ebc9a0 // shv_ipointspline.h:167
+	float FrontFourthFourEighthsDistance() { return FourthEighthDistance() + FifthEighthDistance() + SixthEighthDistance() + SeventhEighthDistance(); } // FUNCTION: SHH 0x10ebc930 // shv_ipointspline.h:166 // FUNCTION: SHH360 0x82b80250
+	float FrontFourthFiveEighthsDistance() { return FourthEighthDistance() + FifthEighthDistance() + SixthEighthDistance() + SeventhEighthDistance() + EighthEighthDistance(); } // FUNCTION: SHH 0x10ebc9a0 // shv_ipointspline.h:167 // FUNCTION: SHH360 0x82b80270
 	float FrontFifthOneEighthsDistance(); // shv_ipointspline.h:169
 	float FrontFifthTwoEighthsDistance() { return FifthEighthDistance() + SixthEighthDistance(); } // shv_ipointspline.h:170
 	float FrontFifthThreeEighthsDistance() { return FifthEighthDistance() + SixthEighthDistance() + SeventhEighthDistance(); } // shv_ipointspline.h:171
-	float FrontFifthFourEighthsDistance() { return FifthEighthDistance() + SixthEighthDistance() + SeventhEighthDistance() + EighthEighthDistance(); } // FUNCTION: SHH 0x10ebca20 // shv_ipointspline.h:172
+	float FrontFifthFourEighthsDistance() { return FifthEighthDistance() + SixthEighthDistance() + SeventhEighthDistance() + EighthEighthDistance(); } // FUNCTION: SHH 0x10ebca20 // shv_ipointspline.h:172 // FUNCTION: SHH360 0x82b802c8
 	float FrontSixthOneEighthsDistance(); // shv_ipointspline.h:174
 	float FrontSixthTwoEighthsDistance() { return SixthEighthDistance() + SeventhEighthDistance(); } // shv_ipointspline.h:175
 	float FrontSixthThreeEighthsDistance() { return SixthEighthDistance() + SeventhEighthDistance() + EighthEighthDistance(); } // shv_ipointspline.h:176
@@ -115,28 +115,28 @@ struct TControlPoint {
 	float BackFirstOneEighthsDistance(); // shv_ipointspline.h:183
 	float BackFirstTwoEighthsDistance() { return EighthEighthDistance() + SeventhEighthDistance(); } // shv_ipointspline.h:184
 	float BackFirstThreeEighthsDistance() { return EighthEighthDistance() + SeventhEighthDistance() + SixthEighthDistance(); } // shv_ipointspline.h:185
-	float BackFirstFourEighthsDistance() { return EighthEighthDistance() + SeventhEighthDistance() + SixthEighthDistance() + FifthEighthDistance(); } // FUNCTION: SHH 0x10ebca90 // shv_ipointspline.h:186
-	float BackFirstFiveEighthsDistance() { return EighthEighthDistance() + SeventhEighthDistance() + SixthEighthDistance() + FifthEighthDistance() + FourthEighthDistance(); } // FUNCTION: SHH 0x10ebcb00 // shv_ipointspline.h:187
-	float BackFirstSixEighthsDistance() { return EighthEighthDistance() + SeventhEighthDistance() + SixthEighthDistance() + FifthEighthDistance() + FourthEighthDistance() + ThirdEighthDistance(); } // FUNCTION: SHH 0x10ebcb80 // shv_ipointspline.h:188
-	float BackFirstSevenEighthsDistance() { return EighthEighthDistance() + SeventhEighthDistance() + SixthEighthDistance() + FifthEighthDistance() + FourthEighthDistance() + ThirdEighthDistance() + SecondEighthDistance(); } // FUNCTION: SHH 0x10ebcc10 // shv_ipointspline.h:189
+	float BackFirstFourEighthsDistance() { return EighthEighthDistance() + SeventhEighthDistance() + SixthEighthDistance() + FifthEighthDistance(); } // FUNCTION: SHH 0x10ebca90 // shv_ipointspline.h:186 // FUNCTION: SHH360 0x82b80368
+	float BackFirstFiveEighthsDistance() { return EighthEighthDistance() + SeventhEighthDistance() + SixthEighthDistance() + FifthEighthDistance() + FourthEighthDistance(); } // FUNCTION: SHH 0x10ebcb00 // shv_ipointspline.h:187 // FUNCTION: SHH360 0x82b80388
+	float BackFirstSixEighthsDistance() { return EighthEighthDistance() + SeventhEighthDistance() + SixthEighthDistance() + FifthEighthDistance() + FourthEighthDistance() + ThirdEighthDistance(); } // FUNCTION: SHH 0x10ebcb80 // shv_ipointspline.h:188 // FUNCTION: SHH360 0x82b803b0
+	float BackFirstSevenEighthsDistance() { return EighthEighthDistance() + SeventhEighthDistance() + SixthEighthDistance() + FifthEighthDistance() + FourthEighthDistance() + ThirdEighthDistance() + SecondEighthDistance(); } // FUNCTION: SHH 0x10ebcc10 // shv_ipointspline.h:189 // FUNCTION: SHH360 0x82b803e0
 	float BackFirstEightEighthsDistance(); // no body in the PDB (shv_ipointspline.h; body not recovered)
 	float BackSecondOneEighthsDistance(); // shv_ipointspline.h:192
 	float BackSecondTwoEighthsDistance() { return SeventhEighthDistance() + SixthEighthDistance(); } // shv_ipointspline.h:193
 	float BackSecondThreeEighthsDistance() { return SeventhEighthDistance() + SixthEighthDistance() + FifthEighthDistance(); } // shv_ipointspline.h:194
-	float BackSecondFourEighthsDistance() { return SeventhEighthDistance() + SixthEighthDistance() + FifthEighthDistance() + FourthEighthDistance(); } // FUNCTION: SHH 0x10ebccc0 // shv_ipointspline.h:195
-	float BackSecondFiveEighthsDistance() { return SeventhEighthDistance() + SixthEighthDistance() + FifthEighthDistance() + FourthEighthDistance() + ThirdEighthDistance(); } // FUNCTION: SHH 0x10ebcd30 // shv_ipointspline.h:196
-	float BackSecondSixEighthsDistance() { return SeventhEighthDistance() + SixthEighthDistance() + FifthEighthDistance() + FourthEighthDistance() + ThirdEighthDistance() + SecondEighthDistance(); } // FUNCTION: SHH 0x10ebcdb0 // shv_ipointspline.h:197
+	float BackSecondFourEighthsDistance() { return SeventhEighthDistance() + SixthEighthDistance() + FifthEighthDistance() + FourthEighthDistance(); } // FUNCTION: SHH 0x10ebccc0 // shv_ipointspline.h:195 // FUNCTION: SHH360 0x82b80448
+	float BackSecondFiveEighthsDistance() { return SeventhEighthDistance() + SixthEighthDistance() + FifthEighthDistance() + FourthEighthDistance() + ThirdEighthDistance(); } // FUNCTION: SHH 0x10ebcd30 // shv_ipointspline.h:196 // FUNCTION: SHH360 0x82b80468
+	float BackSecondSixEighthsDistance() { return SeventhEighthDistance() + SixthEighthDistance() + FifthEighthDistance() + FourthEighthDistance() + ThirdEighthDistance() + SecondEighthDistance(); } // FUNCTION: SHH 0x10ebcdb0 // shv_ipointspline.h:197 // FUNCTION: SHH360 0x82b80490
 	float BackSecondSevenEighthsDistance(); // no body in the PDB (shv_ipointspline.h; body not recovered)
 	float BackThirdOneEighthsDistance(); // shv_ipointspline.h:200
 	float BackThirdTwoEighthsDistance() { return SixthEighthDistance() + FifthEighthDistance(); } // shv_ipointspline.h:201
 	float BackThirdThreeEighthsDistance() { return SixthEighthDistance() + FifthEighthDistance() + FourthEighthDistance(); } // shv_ipointspline.h:202
-	float BackThirdFourEighthsDistance() { return SixthEighthDistance() + FifthEighthDistance() + FourthEighthDistance() + ThirdEighthDistance(); } // FUNCTION: SHH 0x10ebce40 // shv_ipointspline.h:203
-	float BackThirdFiveEighthsDistance() { return SixthEighthDistance() + FifthEighthDistance() + FourthEighthDistance() + ThirdEighthDistance() + SecondEighthDistance(); } // FUNCTION: SHH 0x10ebceb0 // shv_ipointspline.h:204
+	float BackThirdFourEighthsDistance() { return SixthEighthDistance() + FifthEighthDistance() + FourthEighthDistance() + ThirdEighthDistance(); } // FUNCTION: SHH 0x10ebce40 // shv_ipointspline.h:203 // FUNCTION: SHH360 0x82b804f0
+	float BackThirdFiveEighthsDistance() { return SixthEighthDistance() + FifthEighthDistance() + FourthEighthDistance() + ThirdEighthDistance() + SecondEighthDistance(); } // FUNCTION: SHH 0x10ebceb0 // shv_ipointspline.h:204 // FUNCTION: SHH360 0x82b80510
 	float BackThirdSixEighthsDistance(); // no body in the PDB (shv_ipointspline.h; body not recovered)
 	float BackFourthOneEighthsDistance(); // shv_ipointspline.h:207
 	float BackFourthTwoEighthsDistance() { return FifthEighthDistance() + FourthEighthDistance(); } // shv_ipointspline.h:208
 	float BackFourthThreeEighthsDistance() { return FifthEighthDistance() + FourthEighthDistance() + ThirdEighthDistance(); } // shv_ipointspline.h:209
-	float BackFourthFourEighthsDistance() { return FifthEighthDistance() + FourthEighthDistance() + ThirdEighthDistance() + SecondEighthDistance(); } // FUNCTION: SHH 0x10ebcf30 // shv_ipointspline.h:210
+	float BackFourthFourEighthsDistance() { return FifthEighthDistance() + FourthEighthDistance() + ThirdEighthDistance() + SecondEighthDistance(); } // FUNCTION: SHH 0x10ebcf30 // shv_ipointspline.h:210 // FUNCTION: SHH360 0x82b80568
 	float BackFourthFiveEighthsDistance(); // no body in the PDB (shv_ipointspline.h; body not recovered)
 	float BackFifthOneEighthsDistance(); // shv_ipointspline.h:213
 	float BackFifthTwoEighthsDistance() { return FourthEighthDistance() + ThirdEighthDistance(); } // shv_ipointspline.h:214
@@ -294,7 +294,7 @@ struct ISplineManager : public IObject /* +0x0 */ {
 
 float SplineCRArcLength(const float t1, const float t2, TControlPoint& ControlPoint0, TControlPoint& ControlPoint1, TControlPoint& ControlPoint2, TControlPoint& ControlPoint3, const float Increment);
 
-inline float SplineCRArcLength(const float t1, const float t2, const unsigned int segment, const TArray<TControlPoint*>& dpControlPoints, const float Increment) // FUNCTION: SHH 0x10ebbe80
+inline float SplineCRArcLength(const float t1, const float t2, const unsigned int segment, const TArray<TControlPoint*>& dpControlPoints, const float Increment) // FUNCTION: SHH 0x10ebbe80 // FUNCTION: SHH360 0x82b843c0
 {
 	TControlPoint& ControlPoint0 = *dpControlPoints[segment];
 	TControlPoint& ControlPoint1 = *dpControlPoints[segment + 1];
@@ -304,7 +304,7 @@ inline float SplineCRArcLength(const float t1, const float t2, const unsigned in
 	return SplineCRArcLength(t1, t2, ControlPoint0, ControlPoint1, ControlPoint2, ControlPoint3, Increment);
 }
 
-inline float SplineCRInterp(const float t, const float ControlPoint0, const float ControlPoint1, const float ControlPoint2, const float ControlPoint3) // FUNCTION: SHH 0x10ebaaa0
+inline float SplineCRInterp(const float t, const float ControlPoint0, const float ControlPoint1, const float ControlPoint2, const float ControlPoint3) // FUNCTION: SHH 0x10ebaaa0 // STUB: SHH360 0x82b805f8
 {
 	const float t2 = t * t;
 	const float t3 = t2 * t;
@@ -315,7 +315,7 @@ inline float SplineCRInterp(const float t, const float ControlPoint0, const floa
 		+ ((t3 - t2) * 0.5) * ControlPoint3;
 }
 
-inline TVector SplineCRInterp(const float t, const TVector& ControlPoint0, const TVector& ControlPoint1, const TVector& ControlPoint2, const TVector& ControlPoint3) // FUNCTION: SHH 0x10ebab80
+inline TVector SplineCRInterp(const float t, const TVector& ControlPoint0, const TVector& ControlPoint1, const TVector& ControlPoint2, const TVector& ControlPoint3) // FUNCTION: SHH 0x10ebab80 // STUB: SHH360 0x82b81428
 {
 	const float t2 = t * t;
 	const float t3 = t2 * t;
@@ -326,7 +326,7 @@ inline TVector SplineCRInterp(const float t, const TVector& ControlPoint0, const
 		+ ControlPoint3 * ((t3 - t2) * 0.5);
 }
 
-inline TVector SplineCRInterp(const float t, const unsigned int segment, const TArray<TControlPoint*>& dpControlPoints) // FUNCTION: SHH 0x10ebb3b0
+inline TVector SplineCRInterp(const float t, const unsigned int segment, const TArray<TControlPoint*>& dpControlPoints) // FUNCTION: SHH 0x10ebb3b0 // FUNCTION: SHH360 0x82b83c10
 {
 	if (dpControlPoints[segment + 1]->m_bLinear)
 		return dpControlPoints[segment + 1]->m_position
@@ -344,7 +344,7 @@ inline TVector SplineCRInterp(const float time, const TArray<TControlPoint*>& dp
 	return SplineCRInterp(t, segment, dpControlPoints);
 }
 
-inline TVector SplineCRFirstDerivative(const float t, const TVector& ControlPoint0, const TVector& ControlPoint1, const TVector& ControlPoint2, const TVector& ControlPoint3) // FUNCTION: SHH 0x10ebad40
+inline TVector SplineCRFirstDerivative(const float t, const TVector& ControlPoint0, const TVector& ControlPoint1, const TVector& ControlPoint2, const TVector& ControlPoint3) // FUNCTION: SHH 0x10ebad40 // STUB: SHH360 0x82b81538
 {
 	const float t2 = t * t;
 
@@ -354,7 +354,7 @@ inline TVector SplineCRFirstDerivative(const float t, const TVector& ControlPoin
 		+ ControlPoint3 * (t2 * 1.5 - t);
 }
 
-inline TVector SplineCRFirstDerivative(const float t, const unsigned int segment, const TArray<TControlPoint*>& dpControlPoints) // FUNCTION: SHH 0x10ebbb90
+inline TVector SplineCRFirstDerivative(const float t, const unsigned int segment, const TArray<TControlPoint*>& dpControlPoints) // FUNCTION: SHH 0x10ebbb90 // FUNCTION: SHH360 0x82b83dc0
 {
 	if (dpControlPoints[segment + 1]->m_bLinear)
 		return dpControlPoints[segment + 2]->m_position - dpControlPoints[segment + 1]->m_position;
@@ -371,7 +371,7 @@ inline TVector SplineCRFirstDerivative(const float time, const TArray<TControlPo
 	return SplineCRFirstDerivative(t, segment, dpControlPoints);
 }
 
-inline TMatrix3 SplineCRMatrix3(const float t, const TVector& ControlPoint0, const TVector& ControlPoint1, const TVector& ControlPoint2, const TVector& ControlPoint3, float& velocity, const TVector& Up) // FUNCTION: SHH 0x10ebb6d0
+inline TMatrix3 SplineCRMatrix3(const float t, const TVector& ControlPoint0, const TVector& ControlPoint1, const TVector& ControlPoint2, const TVector& ControlPoint3, float& velocity, const TVector& Up) // FUNCTION: SHH 0x10ebb6d0 // FUNCTION: SHH360 0x82b81748
 {
 	TMatrix3 m;
 	m.rz = SplineCRFirstDerivative(t, ControlPoint0, ControlPoint1, ControlPoint2, ControlPoint3);
@@ -382,13 +382,13 @@ inline TMatrix3 SplineCRMatrix3(const float t, const TVector& ControlPoint0, con
 	return m;
 }
 
-inline TMatrix3 SplineCRMatrix3(const float t, const TVector& ControlPoint0, const TVector& ControlPoint1, const TVector& ControlPoint2, const TVector& ControlPoint3, const TVector& Up0, const TVector& Up1, const TVector& Up2, const TVector& Up3, float& velocity) // FUNCTION: SHH 0x10ebaec0
+inline TMatrix3 SplineCRMatrix3(const float t, const TVector& ControlPoint0, const TVector& ControlPoint1, const TVector& ControlPoint2, const TVector& ControlPoint3, const TVector& Up0, const TVector& Up1, const TVector& Up2, const TVector& Up3, float& velocity) // FUNCTION: SHH 0x10ebaec0 // FUNCTION: SHH360 0x82b818c8
 {
 	TVector up = SplineCRInterp(t, Up0, Up1, Up2, Up3);
 	return SplineCRMatrix3(t, ControlPoint0, ControlPoint1, ControlPoint2, ControlPoint3, velocity, up);
 }
 
-inline TMatrix3 SplineCRMatrix3(const float t, const unsigned int segment, const TArray<TControlPoint*>& dpControlPoints, float& velocity) // FUNCTION: SHH 0x10ebb520
+inline TMatrix3 SplineCRMatrix3(const float t, const unsigned int segment, const TArray<TControlPoint*>& dpControlPoints, float& velocity) // FUNCTION: SHH 0x10ebb520 // FUNCTION: SHH360 0x82b84020
 {
 	return SplineCRMatrix3(t,
 		dpControlPoints[segment]->m_position, dpControlPoints[segment + 1]->m_position,
@@ -413,7 +413,7 @@ inline TMatrix4 SplineCRMatrix4(const float t, const TVector& ControlPoint0, con
 		SplineCRInterp(t, ControlPoint0, ControlPoint1, ControlPoint2, ControlPoint3));
 }
 
-inline TMatrix4 SplineCRMatrix4(const float t, const unsigned int segment, const TArray<TControlPoint*>& dpControlPoints, float& velocity) // FUNCTION: SHH 0x10ebb840
+inline TMatrix4 SplineCRMatrix4(const float t, const unsigned int segment, const TArray<TControlPoint*>& dpControlPoints, float& velocity) // FUNCTION: SHH 0x10ebb840 // FUNCTION: SHH360 0x82b84190
 {
 	return TMatrix4(
 		SplineCRMatrix3(t,
@@ -434,7 +434,7 @@ inline TMatrix4 SplineCRMatrix4(const float time, const TArray<TControlPoint*>& 
 	return SplineCRMatrix4(t, segment, dpControlPoints, velocity);
 }
 
-inline TVector SplineCRSecondDerivative(const float t, const TVector& ControlPoint0, const TVector& ControlPoint1, const TVector& ControlPoint2, const TVector& ControlPoint3) // FUNCTION: SHH 0x10ebbd50
+inline TVector SplineCRSecondDerivative(const float t, const TVector& ControlPoint0, const TVector& ControlPoint1, const TVector& ControlPoint2, const TVector& ControlPoint3) // FUNCTION: SHH 0x10ebbd50 // STUB: SHH360 0x82b81640
 {
 	return ControlPoint0 * (2.0 - t * 3.0)
 		+ ControlPoint1 * (t * 9.0 - 5.0)
@@ -442,7 +442,7 @@ inline TVector SplineCRSecondDerivative(const float t, const TVector& ControlPoi
 		+ ControlPoint3 * (t * 3.0 - 1.0);
 }
 
-inline TVector SplineCRSecondDerivative(const float t, const unsigned int segment, const TArray<TControlPoint*>& dpControlPoints) // FUNCTION: SHH 0x10ebbcb0
+inline TVector SplineCRSecondDerivative(const float t, const unsigned int segment, const TArray<TControlPoint*>& dpControlPoints) // FUNCTION: SHH 0x10ebbcb0 // FUNCTION: SHH360 0x82b83f30
 {
 	return SplineCRSecondDerivative(t, dpControlPoints[segment]->m_position, dpControlPoints[segment + 1]->m_position,
 		dpControlPoints[segment + 2]->m_position, dpControlPoints[segment + 3]->m_position);
@@ -456,7 +456,7 @@ inline TVector SplineCRSecondDerivative(const float time, const TArray<TControlP
 	return SplineCRSecondDerivative(t, segment, dpControlPoints);
 }
 
-inline void SplineCRDeviation(const float t, const unsigned int segment, const TArray<TControlPoint*>& dpControlPoints, float& DeviationUp, float& DeviationDown, float& DeviationRight, float& DeviationLeft) // FUNCTION: SHH 0x10ebbf30
+inline void SplineCRDeviation(const float t, const unsigned int segment, const TArray<TControlPoint*>& dpControlPoints, float& DeviationUp, float& DeviationDown, float& DeviationRight, float& DeviationLeft) // FUNCTION: SHH 0x10ebbf30 // STUB: SHH360 0x82b84468
 {
 	DeviationUp = SplineCRInterp(t, dpControlPoints[segment]->m_deviationUp, dpControlPoints[segment + 1]->m_deviationUp,
 		dpControlPoints[segment + 2]->m_deviationUp, dpControlPoints[segment + 3]->m_deviationUp);
@@ -476,7 +476,7 @@ inline void SplineCRDeviation(const float time, const TArray<TControlPoint*>& dp
 	SplineCRDeviation(t, segment, dpControlPoints, DeviationUp, DeviationDown, DeviationRight, DeviationLeft);
 }
 
-inline float SplineCRArcLength(const float t1, const float t2, const TVector& ControlPoint0, const TVector& ControlPoint1, const TVector& ControlPoint2, const TVector& ControlPoint3, const float Increment) // FUNCTION: SHH 0x10ebb270
+inline float SplineCRArcLength(const float t1, const float t2, const TVector& ControlPoint0, const TVector& ControlPoint1, const TVector& ControlPoint2, const TVector& ControlPoint3, const float Increment) // FUNCTION: SHH 0x10ebb270 // STUB: SHH360 0x82b81a30
 {
 	float length = 0.0f;
 	bool first = true;

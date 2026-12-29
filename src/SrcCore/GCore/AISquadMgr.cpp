@@ -36,7 +36,7 @@
 
 
 
-TAISquadMgr::TAISquadMgr() // FUNCTION: SHH 0x106e3a80
+TAISquadMgr::TAISquadMgr() // FUNCTION: SHH 0x106e3a80 // FUNCTION: SHH360 0x82670040
 {
 	m_nNumSquads = 0;
 	m_iNextSquadToUpdate = 0;
@@ -44,12 +44,12 @@ TAISquadMgr::TAISquadMgr() // FUNCTION: SHH 0x106e3a80
 	m_fNextSquadRegenTime = 0.0f;
 }
 
-TAISquadMgr::~TAISquadMgr() // FUNCTION: SHH 0x106e3b10
+TAISquadMgr::~TAISquadMgr() // FUNCTION: SHH 0x106e3b10 // FUNCTION: SHH360 0x82670240
 {
 	DeleteSquads();
 }
 
-void TAISquadMgr::DeleteSquads() // FUNCTION: SHH 0x106e3b80
+void TAISquadMgr::DeleteSquads() // FUNCTION: SHH 0x106e3b80 // FUNCTION: SHH360 0x826700d8
 {
 	for (TAISquad** unk1 = m_dSquads.Begin(); unk1 != m_dSquads.End(); unk1++)
 	{
@@ -67,12 +67,12 @@ void TAISquadMgr::DeleteSquads() // FUNCTION: SHH 0x106e3b80
 }
 
 
-void TAISquadMgr::Initialize() // FUNCTION: SHH 0x106e3c40
+void TAISquadMgr::Initialize() // FUNCTION: SHH 0x106e3c40 // FUNCTION: SHH360 0x82670190
 {
 	DeleteSquads();
 }
 
-void TAISquadMgr::Update() // FUNCTION: SHH 0x106e3c60
+void TAISquadMgr::Update() // FUNCTION: SHH 0x106e3c60 // STUB: SHH360 0x82670990
 {
 	unsigned int iSquad;
 	TAISquad* pSquad;
@@ -145,7 +145,7 @@ void TAISquadMgr::Update() // FUNCTION: SHH 0x106e3c60
 
 }
 
-TAISquad* TAISquadMgr::FindSquad(unsigned int squadID) // FUNCTION: SHH 0x106e3db0
+TAISquad* TAISquadMgr::FindSquad(unsigned int squadID) // FUNCTION: SHH 0x106e3db0 // FUNCTION: SHH360 0x8266fb50
 {
 	TAISquad* unk2;
 	unsigned int unk1;
@@ -182,7 +182,7 @@ TAISquad* TAISquadMgr::FindSquad(unsigned int squadID) // FUNCTION: SHH 0x106e3d
 
 
 
-void TAISquadMgr::GenerateSquads() // FUNCTION: SHH 0x106e3e10
+void TAISquadMgr::GenerateSquads() // FUNCTION: SHH 0x106e3e10 // STUB: SHH360 0x826703e0
 {
 	float fSquadBoundWidth = TAIDatabaseMgr::GetInstance()->GetConstantsRecord()->fSquadBoundWidth;
 	float fSquadBoundHeight = TAIDatabaseMgr::GetInstance()->GetConstantsRecord()->fSquadBoundHeight;
@@ -503,7 +503,7 @@ void TAISquadMgr::GenerateSquads() // FUNCTION: SHH 0x106e3e10
 
 
 
-unsigned int TAISquadMgr::GetSquadID(TAI* pAI) const // FUNCTION: SHH 0x106e47f0
+unsigned int TAISquadMgr::GetSquadID(TAI* pAI) const // FUNCTION: SHH 0x106e47f0 // FUNCTION: SHH360 0x8266fc18
 {
 	for (int i = 0; i < m_dSquads.Length(); i++)
 	{
@@ -520,32 +520,32 @@ unsigned int TAISquadMgr::GetSquadID(TAI* pAI) const // FUNCTION: SHH 0x106e47f0
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x106e4be0 ??_ETAISquadMgr@@UAEPAXI@Z
+// FUNCTION: SHH 0x106e4be0 ??_ETAISquadMgr@@UAEPAXI@Z // FUNCTION: SHH360 0x82670370
 
-// FUNCTION: SHH 0x106e4ce0 ??0?$TArray@PAUTAISquad@@@@QAE@XZ
+// FUNCTION: SHH 0x106e4ce0 ??0?$TArray@PAUTAISquad@@@@QAE@XZ // FUNCTION: SHH360 0x8266f7d0
 template TArray<TAISquad*>::TArray();
-// FUNCTION: SHH 0x106e4d60 ??1?$TArray@PAUTAISquad@@@@UAE@XZ
+// FUNCTION: SHH 0x106e4d60 ??1?$TArray@PAUTAISquad@@@@UAE@XZ // FUNCTION: SHH360 0x8266fd20
 template TArray<TAISquad*>::~TArray();
-// FUNCTION: SHH 0x106e4e50 ?Clear@?$TArray@PAUTAISquad@@@@QAEXXZ
+// FUNCTION: SHH 0x106e4e50 ?Clear@?$TArray@PAUTAISquad@@@@QAEXXZ // FUNCTION: SHH360 0x8266fd98
 template void TArray<TAISquad*>::Clear();
-// FUNCTION: SHH 0x106e4ed0 ?OnHeapSwitch@?$TArray@PAUTAISquad@@@@UAEXXZ
+// FUNCTION: SHH 0x106e4ed0 ?OnHeapSwitch@?$TArray@PAUTAISquad@@@@UAEXXZ // FUNCTION: SHH360 0x8266f828
 template void TArray<TAISquad*>::OnHeapSwitch();
-// FUNCTION: SHH 0x106e4f10 ?OnHeapReset@?$TArray@PAUTAISquad@@@@UAEXXZ
+// FUNCTION: SHH 0x106e4f10 ?OnHeapReset@?$TArray@PAUTAISquad@@@@UAEXXZ // FUNCTION: SHH360 0x8266fde0
 template void TArray<TAISquad*>::OnHeapReset();
-// FUNCTION: SHH 0x106e4fd0 ?Add@?$TArray@PAUTAISquad@@@@QAEHABQAUTAISquad@@@Z
+// FUNCTION: SHH 0x106e4fd0 ?Add@?$TArray@PAUTAISquad@@@@QAEHABQAUTAISquad@@@Z // FUNCTION: SHH360 0x82670290
 template int TArray<TAISquad*>::Add(TAISquad* const&);
-// FUNCTION: SHH 0x106e5130 ??_G?$TArray@PAUTAISquad@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x106e5170 ?At@?$TArray@PAUTAISquad@@@@QAEAAPAUTAISquad@@H@Z
+// FUNCTION: SHH 0x106e5130 ??_G?$TArray@PAUTAISquad@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8266fe48
+// FUNCTION: SHH 0x106e5170 ?At@?$TArray@PAUTAISquad@@@@QAEAAPAUTAISquad@@H@Z // FUNCTION: SHH360 0x8266f880
 template TAISquad*& TArray<TAISquad*>::At(int);
-// FUNCTION: SHH 0x106e5260 ?At@?$TArray@PAUTAISquad@@@@QBEABQAUTAISquad@@H@Z
+// FUNCTION: SHH 0x106e5260 ?At@?$TArray@PAUTAISquad@@@@QBEABQAUTAISquad@@H@Z // FUNCTION: SHH360 0x8266f908
 template TAISquad* const& TArray<TAISquad*>::At(int)const ;
-// FUNCTION: SHH 0x106e5350 ?Expand@?$TArray@PAUTAISquad@@@@AAEXH@Z
+// FUNCTION: SHH 0x106e5350 ?Expand@?$TArray@PAUTAISquad@@@@AAEXH@Z // STUB: SHH360 0x82670198
 template void TArray<TAISquad*>::Expand(int);
-// FUNCTION: SHH 0x106e53f0 ?MoveToNewBuffer@?$TArray@PAUTAISquad@@@@AAEXXZ
+// FUNCTION: SHH 0x106e53f0 ?MoveToNewBuffer@?$TArray@PAUTAISquad@@@@AAEXXZ // FUNCTION: SHH360 0x8266fe98
 template void TArray<TAISquad*>::MoveToNewBuffer();
-// FUNCTION: SHH 0x106e54a0 ?SetAllocLength@?$TArray@PAUTAISquad@@@@QAEXH@Z
+// FUNCTION: SHH 0x106e54a0 ?SetAllocLength@?$TArray@PAUTAISquad@@@@QAEXH@Z // FUNCTION: SHH360 0x8266ff28
 template void TArray<TAISquad*>::SetAllocLength(int);
-// FUNCTION: SHH 0x106e5650 ?Allocate@?$TArray@PAUTAISquad@@@@CAPAPAUTAISquad@@H@Z
+// FUNCTION: SHH 0x106e5650 ?Allocate@?$TArray@PAUTAISquad@@@@CAPAPAUTAISquad@@H@Z // FUNCTION: SHH360 0x8266f990
 template TAISquad** TArray<TAISquad*>::Allocate(int);
-// FUNCTION: SHH 0x106e56a0 ?Erase@?$TArray@PAUTAISquad@@@@QAEXPAPAUTAISquad@@0@Z
+// FUNCTION: SHH 0x106e56a0 ?Erase@?$TArray@PAUTAISquad@@@@QAEXPAPAUTAISquad@@0@Z // FUNCTION: SHH360 0x8266fa88
 template void TArray<TAISquad*>::Erase(TAISquad**, TAISquad**);

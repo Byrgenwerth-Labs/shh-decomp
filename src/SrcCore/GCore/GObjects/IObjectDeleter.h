@@ -14,7 +14,7 @@ struct IObjectDeleter : public IEntity
 
 
 
-	INSTANCE_DECLARE(IObjectDeleter, IEntity, true) // FUNCTION: SHH 0x104d47a0 // FUNCTION: SHH 0x104d47d0 // FUNCTION: SHH 0x104d4860 // FUNCTION: SHH 0x104d4890 // FUNCTION: SHH 0x104d48b0
+	INSTANCE_DECLARE(IObjectDeleter, IEntity, true) // FUNCTION: SHH 0x104d47a0 // FUNCTION: SHH 0x104d47d0 // FUNCTION: SHH 0x104d4860 // FUNCTION: SHH 0x104d4890 // FUNCTION: SHH 0x104d48b0 // FUNCTION: SHH360 0x825050a8 // FUNCTION: SHH360 0x825050e0 // FUNCTION: SHH360 0x82505170 // FUNCTION: SHH360 0x82505090 // FUNCTION: SHH360 0x825050a0
 	IObjectDeleter(); // iobjectdeleter.cpp:36
 	virtual ~IObjectDeleter(); // iobjectdeleter.cpp:49
 	virtual void Prop_Serialize(); // iobjectdeleter.cpp:54

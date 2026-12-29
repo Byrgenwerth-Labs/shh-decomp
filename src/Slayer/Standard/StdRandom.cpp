@@ -4,25 +4,25 @@
 #include "StdRandom.h"
 #include "StdMathVector.h"
 #include "StdMathTrig.h"
-void TRandom::Seed(unsigned int seed) // FUNCTION: SHH 0x10c967e0
+void TRandom::Seed(unsigned int seed) // FUNCTION: SHH 0x10c967e0 // FUNCTION: SHH360 0x82bfefc8
 {
 	srand(seed);
 }
-float TRandom::Rand(float max) // FUNCTION: SHH 0x10c96800
+float TRandom::Rand(float max) // FUNCTION: SHH 0x10c96800 // FUNCTION: SHH360 0x82bfefd0
 {
 	return (rand() & RAND_MAX) * max * (1.0f / RAND_MAX);
 }
-float TRandom::RandUnit() // FUNCTION: SHH 0x10c96830
+float TRandom::RandUnit() // FUNCTION: SHH 0x10c96830 // FUNCTION: SHH360 0x82bff020
 {
 	return (rand() & RAND_MAX) * (2.0f / RAND_MAX) - 1.0f;
 }
-int TRandom::RandInt(int max) // FUNCTION: SHH 0x10c96860
+int TRandom::RandInt(int max) // FUNCTION: SHH 0x10c96860 // FUNCTION: SHH360 0x82bff070
 {
 	if (max <= 0)
 		return 0;
 	return rand() % max;
 }
-float TRandom::RandInRange(float min, float max) // FUNCTION: SHH 0x10c96880
+float TRandom::RandInRange(float min, float max) // FUNCTION: SHH 0x10c96880 // FUNCTION: SHH360 0x82bff0e0
 {
 	if (min == max)
 		return min;
@@ -34,19 +34,19 @@ float TRandom::RandInRange(float min, float max) // FUNCTION: SHH 0x10c96880
 	}
 	return (rand() & RAND_MAX) * (1.0f / RAND_MAX) * (max - min) + min;
 }
-float TRandom::RandPlusMinus(float baseline, float percent) // FUNCTION: SHH 0x10c96900
+float TRandom::RandPlusMinus(float baseline, float percent) // FUNCTION: SHH 0x10c96900 // FUNCTION: SHH360 0x82bff160
 {
 	ASSERT(percent >=0 || percent <= 1.f);
 	// RULE-EXCEPTION: R36, retail uses || and accepts every finite percentage.
 	return ((float)((rand() & RAND_MAX) * (2.0f / RAND_MAX) - 1.0f)) * percent * baseline + baseline;
 }
 
-TVector TRandom::RandInRange(const TVector& min, const TVector& max) // FUNCTION: SHH 0x10c96990
+TVector TRandom::RandInRange(const TVector& min, const TVector& max) // FUNCTION: SHH 0x10c96990 // FUNCTION: SHH360 0x82bff388
 {
 	return TVector(RandInRange(min.x, max.x), RandInRange(min.y, max.y), RandInRange(min.z, max.z));
 }
 
-TVector2 TRandom::RandNormal2() // FUNCTION: SHH 0x10c96a20
+TVector2 TRandom::RandNormal2() // FUNCTION: SHH 0x10c96a20 // FUNCTION: SHH360 0x82bff208
 {
 	for (;;)
 	{
@@ -59,7 +59,7 @@ TVector2 TRandom::RandNormal2() // FUNCTION: SHH 0x10c96a20
 	}
 }
 
-TVector TRandom::RandNormal() // FUNCTION: SHH 0x10c96ae0
+TVector TRandom::RandNormal() // FUNCTION: SHH 0x10c96ae0 // FUNCTION: SHH360 0x82bff510
 {
 	for (;;)
 	{
@@ -72,7 +72,7 @@ TVector TRandom::RandNormal() // FUNCTION: SHH 0x10c96ae0
 	}
 }
 
-TVector2 TRandom::RandInUnitCircle() // FUNCTION: SHH 0x10c96bb0
+TVector2 TRandom::RandInUnitCircle() // FUNCTION: SHH 0x10c96bb0 // FUNCTION: SHH360 0x82bff2d8
 {
 	for (;;)
 	{
@@ -84,7 +84,7 @@ TVector2 TRandom::RandInUnitCircle() // FUNCTION: SHH 0x10c96bb0
 	}
 }
 
-TVector TRandom::RandInUnitSphere() // FUNCTION: SHH 0x10c96c60
+TVector TRandom::RandInUnitSphere() // FUNCTION: SHH 0x10c96c60 // FUNCTION: SHH360 0x82bff3f8
 {
 	static TVector vOut;
 	static float theta, z, r, _sinT, _cosT;

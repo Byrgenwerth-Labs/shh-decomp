@@ -33,7 +33,7 @@ namespace
 
 
 
-const char* const PackageSystem::GetPlatformString(const TTargetPlatform platform) // FUNCTION: SHH 0x10bed3f0
+const char* const PackageSystem::GetPlatformString(const TTargetPlatform platform) // FUNCTION: SHH 0x10bed3f0 // STUB: SHH360 0x82eb72f8
 {
 	switch (platform)
 	{

@@ -59,7 +59,7 @@ namespace
 
 
 
-void TRndVFXHeatHaze::LoadShaders() // FUNCTION: SHH 0x1115f6d0
+void TRndVFXHeatHaze::LoadShaders() // FUNCTION: SHH 0x1115f6d0 // STUB: SHH360 0x8297dbd0
 {
 	if (gs_shadersReferenceCounter == 0)
 	{
@@ -71,7 +71,7 @@ void TRndVFXHeatHaze::LoadShaders() // FUNCTION: SHH 0x1115f6d0
 }
 
 
-void TRndVFXHeatHaze::UnloadShaders() // FUNCTION: SHH 0x1115f720
+void TRndVFXHeatHaze::UnloadShaders() // FUNCTION: SHH 0x1115f720 // STUB: SHH360 0x8297dc50
 {
 	if (gs_pVFXHeatHaze_VSPassThru)
 	{
@@ -87,7 +87,7 @@ void TRndVFXHeatHaze::UnloadShaders() // FUNCTION: SHH 0x1115f720
 }
 
 
-void TRndVFXHeatHaze::AnimatePerlinParameters(float elapsedTime) // FUNCTION: SHH 0x1115f770
+void TRndVFXHeatHaze::AnimatePerlinParameters(float elapsedTime) // FUNCTION: SHH 0x1115f770 // STUB: SHH360 0x8297dcb0
 {
 	for (int i = 0; i < HEATHAZE_NUMBEROFPERLINOCTAVES; ++i)
 	{
@@ -107,7 +107,7 @@ void TRndVFXHeatHaze::AnimatePerlinParameters(float elapsedTime) // FUNCTION: SH
 
 
 
-TRndVFXHeatHaze::TRndVFXHeatHaze() // FUNCTION: SHH 0x1115f880
+TRndVFXHeatHaze::TRndVFXHeatHaze() // FUNCTION: SHH 0x1115f880 // STUB: SHH360 0x8297dd60
 {
 	m_distanceFalloffExponent = 1.6f;
 	m_pixelDistortionRange = 5.0f;
@@ -139,14 +139,14 @@ TRndVFXHeatHaze::TRndVFXHeatHaze() // FUNCTION: SHH 0x1115f880
 }
 
 
-TRndVFXHeatHaze::~TRndVFXHeatHaze() // FUNCTION: SHH 0x1115f9a0
+TRndVFXHeatHaze::~TRndVFXHeatHaze() // FUNCTION: SHH 0x1115f9a0 // STUB: SHH360 0x8297df98
 {
 	Release();
 }
 
 
 
-void TRndVFXHeatHaze::PreCacheResources() // FUNCTION: SHH 0x1115fa00
+void TRndVFXHeatHaze::PreCacheResources() // FUNCTION: SHH 0x1115fa00 // STUB: SHH360 0x8297dfd8
 {
 	IStandard->base.pIF->Res()->PreCache(gs_pPerlinTexture, "perlin2dnoise_octaves", RESOURCETYPE_TEXTURE, 0);
 
@@ -155,7 +155,7 @@ void TRndVFXHeatHaze::PreCacheResources() // FUNCTION: SHH 0x1115fa00
 
 
 
-void TRndVFXHeatHaze::Initialize() // FUNCTION: SHH 0x1115faa0
+void TRndVFXHeatHaze::Initialize() // FUNCTION: SHH 0x1115faa0 // STUB: SHH360 0x8297de48
 {
 	if (gs_referenceCounter == 0)
 	{
@@ -173,7 +173,7 @@ void TRndVFXHeatHaze::Initialize() // FUNCTION: SHH 0x1115faa0
 
 
 
-void TRndVFXHeatHaze::Release() // FUNCTION: SHH 0x1115faf0
+void TRndVFXHeatHaze::Release() // FUNCTION: SHH 0x1115faf0 // STUB: SHH360 0x8297df00
 {
 	if (--gs_referenceCounter == 0 && gs_pPerlinTexture.IsPtrValid())
 	{
@@ -197,7 +197,7 @@ void TRndVFXHeatHaze::Release() // FUNCTION: SHH 0x1115faf0
 
 
 
-void TRndVFXHeatHaze::PreRenderUpdateState() // FUNCTION: SHH 0x1115fb70
+void TRndVFXHeatHaze::PreRenderUpdateState() // FUNCTION: SHH 0x1115fb70 // STUB: SHH360 0x8297dea8
 {
 	AnimatePerlinParameters(TRndDeviceManager::GetTimeDeltaSecs());
 	TRndDisplayManager::RequestBlurredBackBufferBands();
@@ -210,7 +210,7 @@ void TRndVFXHeatHaze::PreRenderUpdateState() // FUNCTION: SHH 0x1115fb70
 
 
 
-void TRndVFXHeatHaze::Render() // FUNCTION: SHH 0x1115fba0
+void TRndVFXHeatHaze::Render() // FUNCTION: SHH 0x1115fba0 // STUB: SHH360 0x8297e060
 {
 	if (!TRndCameraState::GetCurrent() || !gs_pPerlinTexture.IsPtrValid())
 		return;
@@ -314,4 +314,4 @@ void TRndVFXHeatHaze::Render() // FUNCTION: SHH 0x1115fba0
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x11160340 ??_ETRndVFXHeatHaze@@UAEPAXI@Z
+// FUNCTION: SHH 0x11160340 ??_ETRndVFXHeatHaze@@UAEPAXI@Z // STUB: SHH360 0x8297f668

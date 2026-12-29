@@ -14,11 +14,11 @@
 
 
 
-TWeaponComponentSHVWear::TWeaponComponentSHVWear() : m_attachBone(""), m_pAttachment(0) // FUNCTION: SHH 0x10ee80b0
+TWeaponComponentSHVWear::TWeaponComponentSHVWear() : m_attachBone(""), m_pAttachment(0) // FUNCTION: SHH 0x10ee80b0 // FUNCTION: SHH360 0x82ba89c8
 {
 }
 
-bool TWeaponComponentSHVWear::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10ee8120
+bool TWeaponComponentSHVWear::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10ee8120 // STUB: SHH360 0x82ba8ef0
 {
 
 	if (actionToFulfill == WEAPON_ACTION_EQUIP)
@@ -56,7 +56,7 @@ bool TWeaponComponentSHVWear::BeginAction(const int actionToFulfill, void* actio
 	return true;
 }
 
-bool TWeaponComponentSHVWear::EndAction(const int actionToFinish) // FUNCTION: SHH 0x10ee83b0
+bool TWeaponComponentSHVWear::EndAction(const int actionToFinish) // FUNCTION: SHH 0x10ee83b0 // FUNCTION: SHH360 0x82ba8a88
 {
 
 	if (actionToFinish == WEAPON_ACTION_EQUIP)
@@ -79,7 +79,7 @@ bool TWeaponComponentSHVWear::EndAction(const int actionToFinish) // FUNCTION: S
 }
 
 
-bool TWeaponComponentSHVWear::HasActionAvailable(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10ee8410
+bool TWeaponComponentSHVWear::HasActionAvailable(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10ee8410 // FUNCTION: SHH360 0x82ba8ab8
 {
 	if (actionToFulfill == WEAPON_ACTION_EQUIP)
 		return true;
@@ -87,14 +87,14 @@ bool TWeaponComponentSHVWear::HasActionAvailable(const int actionToFulfill, void
 	return false;
 }
 
-bool TWeaponComponentSHVWear::Init(IWeapon* owner) // FUNCTION: SHH 0x10ee8430
+bool TWeaponComponentSHVWear::Init(IWeapon* owner) // FUNCTION: SHH 0x10ee8430 // FUNCTION: SHH360 0x82ba8ac8
 {
 	Parent::Init(owner);
 
 	return true;
 }
 
-void TWeaponComponentSHVWear::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ee8450
+void TWeaponComponentSHVWear::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ee8450 // FUNCTION: SHH360 0x82ba9048
 {
 	if (GetInUse())
 		UpdateHeldPosition();
@@ -102,7 +102,7 @@ void TWeaponComponentSHVWear::Tick(const TGTickParams& params) // FUNCTION: SHH 
 
 }
 
-TMatrix4 TWeaponComponentSHVWear::UpdateHeldPosition() // FUNCTION: SHH 0x10ee8490
+TMatrix4 TWeaponComponentSHVWear::UpdateHeldPosition() // FUNCTION: SHH 0x10ee8490 // STUB: SHH360 0x82ba8c88
 {
 	TMatrix4 tmReturn = GetOwner()->Mtx_GetWorld();
 	IObject* pOwner = GetOwner()->Owner();
@@ -137,10 +137,10 @@ TMatrix4 TWeaponComponentSHVWear::UpdateHeldPosition() // FUNCTION: SHH 0x10ee84
 }
 
 
-void TWeaponComponentSHVWear::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10ee8710
+void TWeaponComponentSHVWear::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10ee8710 // FUNCTION: SHH360 0x82ba9080
 {
 	f.XML_Attr("Bone", m_attachBone);
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10ee8b70 ??_ETWeaponComponentSHVWear@@UAEPAXI@Z
+// FUNCTION: SHH 0x10ee8b70 ??_ETWeaponComponentSHVWear@@UAEPAXI@Z // FUNCTION: SHH360 0x82ba8c28

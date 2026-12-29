@@ -24,12 +24,12 @@ int s_nSubClasses;
 char s_szSubClasses[SCRIPT_SUBCLASS_MAX][32];
 static TCSVStringTable* g_pStringTable;
 static TCSVStringTable* g_pSoundTable;
-inline TTableField::TTableField(const TString& _fieldName) // FUNCTION: SHH 0x106fb8d0
+inline TTableField::TTableField(const TString& _fieldName) // FUNCTION: SHH 0x106fb8d0 // FUNCTION: SHH360 0x8267da88
 {
 	fieldName = _fieldName;
 }
 
-// FUNCTION: SHH 0x106fe8d0
+// FUNCTION: SHH 0x106fe8d0 // FUNCTION: SHH360 0x8267e190
 inline TTableField::~TTableField()
 {
 	ClearAndDelete(dData);
@@ -84,7 +84,7 @@ static void RangeCheck(float value, float min, float max)
 
 
 
-// FUNCTION: SHH 0x106fb960
+// FUNCTION: SHH 0x106fb960 // FUNCTION: SHH360 0x82679490
 void TItemByte::Process(void* pAddress, const char* source)
 {
 	int value;
@@ -108,7 +108,7 @@ void TItemByte::Process(void* pAddress, const char* source)
 
 
 
-// FUNCTION: SHH 0x106fbaa0
+// FUNCTION: SHH 0x106fbaa0 // STUB: SHH360 0x82679568
 void TItemPowerRank::Process(void* pAddress, const char* source)
 {
 	TPowerLevelRank* pRank = (TPowerLevelRank*)pAddress;
@@ -143,7 +143,7 @@ void TItemPowerRank::Process(void* pAddress, const char* source)
 
 
 
-// FUNCTION: SHH 0x106fbc10
+// FUNCTION: SHH 0x106fbc10 // FUNCTION: SHH360 0x826796d8
 void TItemUnit::Process(void* pAddress, const char* source)
 {
 	float value;
@@ -194,7 +194,7 @@ void TItemUnit::Process(void* pAddress, const char* source)
 
 
 
-// FUNCTION: SHH 0x106fbd80
+// FUNCTION: SHH 0x106fbd80 // FUNCTION: SHH360 0x82679820
 // The optional default bypasses the range check.
 void TItemShort::Process(void* pAddress, const char* source)
 {
@@ -226,7 +226,7 @@ void TItemShort::Process(void* pAddress, const char* source)
 
 
 
-// FUNCTION: SHH 0x106fbec0 // MATCH-PENDING: R4, offset2 is a runtime field offset from the attack-table schema (field-description table), not a fixed struct offset
+// FUNCTION: SHH 0x106fbec0 // MATCH-PENDING: R4, offset2 is a runtime field offset from the attack-table schema (field-description table), not a fixed struct offset // FUNCTION: SHH360 0x82679928
 
 void TItemModifiedShort::Process(void* pAddress, const char* source)
 {
@@ -268,7 +268,7 @@ void TItemModifiedShort::Process(void* pAddress, const char* source)
 
 
 
-void TItemString::Process(void* pAddress, const char* source) // FUNCTION: SHH 0x106fc160
+void TItemString::Process(void* pAddress, const char* source) // FUNCTION: SHH 0x106fc160 // FUNCTION: SHH360 0x82679ac8
 {
 	if (*source == 0 && mustContainData)
 	{
@@ -287,7 +287,7 @@ void TItemString::Process(void* pAddress, const char* source) // FUNCTION: SHH 0
 
 
 
-// FUNCTION: SHH 0x106fc250
+// FUNCTION: SHH 0x106fc250 // STUB: SHH360 0x82679b80
 // blocked: TItemStandardFlags::Process 23.1% (390 vs 389 bytes)
 void TItemStandardFlags::Process(void* pAddress, const char* source)
 {
@@ -369,7 +369,7 @@ void TItemStandardFlags::Process(void* pAddress, const char* source)
 
 
 
-// FUNCTION: SHH 0x106fc480
+// FUNCTION: SHH 0x106fc480 // STUB: SHH360 0x82679d18
 // blocked: TItemRotationDir::Process 95.9% (537/537 bytes)
 void TItemRotationDir::Process(void* pAddress, const char* source)
 {
@@ -440,7 +440,7 @@ void TItemRotationDir::Process(void* pAddress, const char* source)
 
 
 
-// FUNCTION: SHH 0x106fc760
+// FUNCTION: SHH 0x106fc760 // STUB: SHH360 0x82679fa8
 // blocked: TItemReverseRotationDir::Process 95.9% (537/537 bytes)
 void TItemReverseRotationDir::Process(void* pAddress, const char* source)
 {
@@ -504,7 +504,7 @@ void TItemReverseRotationDir::Process(void* pAddress, const char* source)
 
 
 
-// FUNCTION: SHH 0x106fca40
+// FUNCTION: SHH 0x106fca40 // FUNCTION: SHH360 0x8267a238
 void TItemRotationAngle::Process(void* pAddress, const char* source)
 {
 	if (*source == 0)
@@ -523,7 +523,7 @@ void TItemRotationAngle::Process(void* pAddress, const char* source)
 
 
 
-// FUNCTION: SHH 0x106fcae0
+// FUNCTION: SHH 0x106fcae0 // FUNCTION: SHH360 0x8267a2c8
 void TItemAggression::Process(void* pAddress, const char* source)
 {
 	*(TIDString*)pAddress = TIDStringLiteral(source);
@@ -536,7 +536,7 @@ void TItemAggression::Process(void* pAddress, const char* source)
 
 
 
-// FUNCTION: SHH 0x106fcbb0
+// FUNCTION: SHH 0x106fcbb0 // STUB: SHH360 0x8267a340
 
 void TItemCharState::Process(void* pAddress, const char* source)
 {
@@ -562,7 +562,7 @@ void TItemCharState::Process(void* pAddress, const char* source)
 
 
 
-// FUNCTION: SHH 0x106fccc0
+// FUNCTION: SHH 0x106fccc0 // STUB: SHH360 0x8267bc78
 // blocked: TItemCharSeqCategory::Process 14.3% (462 vs 461 bytes), EH funclet referent
 void TItemCharSeqCategory::Process(void* pAddress, const char* source)
 {
@@ -608,7 +608,7 @@ void TItemCharSeqCategory::Process(void* pAddress, const char* source)
 
 
 
-// FUNCTION: SHH 0x106fcf40
+// FUNCTION: SHH 0x106fcf40 // FUNCTION: SHH360 0x8267a448
 
 void TItemCounterCategory::Process(void* pAddress, const char* source)
 {
@@ -671,7 +671,7 @@ void TItemCounterCategory::Process(void* pAddress, const char* source)
 
 
 
-// FUNCTION: SHH 0x106fd040
+// FUNCTION: SHH 0x106fd040 // FUNCTION: SHH360 0x8267a9f8
 
 void TItemMoveCondition::Process(void* pAddress, const char* source)
 {
@@ -695,7 +695,7 @@ void TItemMoveCondition::Process(void* pAddress, const char* source)
 
 
 
-// FUNCTION: SHH 0x106fd640
+// FUNCTION: SHH 0x106fd640 // FUNCTION: SHH360 0x8267aab0
 void TItemMoveRequirement::Process(void* pAddress, const char* source)
 {
 }
@@ -709,7 +709,7 @@ void TItemMoveRequirement::Process(void* pAddress, const char* source)
 
 
 
-// FUNCTION: SHH 0x106fd690
+// FUNCTION: SHH 0x106fd690 // FUNCTION: SHH360 0x8267aae8
 
 void TItemCharSubClass::Process(void* pAddress, const char* source)
 {
@@ -741,7 +741,7 @@ void TItemCharSubClass::Process(void* pAddress, const char* source)
 }
 
 
-// FUNCTION: SHH 0x106fd7f0
+// FUNCTION: SHH 0x106fd7f0 // FUNCTION: SHH360 0x8267abe8
 
 void TItemPickup::Process(void* pAddress, const char* source)
 {
@@ -775,7 +775,7 @@ void TItemPickup::Process(void* pAddress, const char* source)
 
 
 
-// FUNCTION: SHH 0x106fd9a0
+// FUNCTION: SHH 0x106fd9a0 // FUNCTION: SHH360 0x8267ad20
 
 void TItemStunDamage::Process(void* pAddress, const char* source)
 {
@@ -820,20 +820,20 @@ void TItemStunDamage::Process(void* pAddress, const char* source)
 
 
 
-// FUNCTION: SHH 0x106f2fa0
+// FUNCTION: SHH 0x106f2fa0 // FUNCTION: SHH360 0x8267db00
 TAttackTable::TAttackTable()
 {
 	m_bSpecialModified = false;
 	m_attackNameMap = 0;
 }
 
-// FUNCTION: SHH 0x106f3020
+// FUNCTION: SHH 0x106f3020 // FUNCTION: SHH360 0x8267db80
 
 TAttackTable::~TAttackTable()
 {
 }
 
-// FUNCTION: SHH 0x106f3080
+// FUNCTION: SHH 0x106f3080 // FUNCTION: SHH360 0x8267adc8
 
 void TAttackTable::SpecialModification(float radiusChange)
 {
@@ -857,12 +857,12 @@ void TAttackTable::SpecialModification(float radiusChange)
 	m_bSpecialModified = true;
 }
 
-// FUNCTION: SHH 0x106f3160
+// FUNCTION: SHH 0x106f3160 // FUNCTION: SHH360 0x8267aeb0
 void TAttackTable::InitAfterLoad()
 {
 }
 
-// FUNCTION: SHH 0x106f3170
+// FUNCTION: SHH 0x106f3170 // FUNCTION: SHH360 0x8267aeb8
 
 const TAttackEntry* TAttackTable::GetAttackEntry(int idxMove)
 {
@@ -874,7 +874,7 @@ const TAttackEntry* TAttackTable::GetAttackEntry(int idxMove)
 		return 0;
 }
 
-// FUNCTION: SHH 0x106f31b0
+// FUNCTION: SHH 0x106f31b0 // FUNCTION: SHH360 0x8267c038
 bool TAttackTable::Get(TAttackInfo& dst, int idxMove)
 {
 	if (idxMove < 0)
@@ -959,7 +959,7 @@ bool TAttackTable::Get(TAttackInfo& dst, int idxMove)
 }
 
 
-// FUNCTION: SHH 0x106f37d0
+// FUNCTION: SHH 0x106f37d0 // FUNCTION: SHH360 0x8267e988
 
 int TAttackTable::GetIndexOf(TIDString idString)
 {
@@ -982,7 +982,7 @@ int TAttackTable::GetIndexOf(TIDString idString)
 	return -1;
 }
 
-void TAttackTable::LinkSequencesToTable(const scripting::TScriptCharacter* pDst, unsigned char type) // FUNCTION: SHH 0x106f3980
+void TAttackTable::LinkSequencesToTable(const scripting::TScriptCharacter* pDst, unsigned char type) // FUNCTION: SHH 0x106f3980 // FUNCTION: SHH360 0x8267eaa8
 {
 	const TArray<scripting::TSequenceMapping>& sequences = pDst->GetMySequences();
 	for (int i = 0; i < sequences.Length(); i++)
@@ -1002,7 +1002,7 @@ void TAttackTable::LinkSequencesToTable(const scripting::TScriptCharacter* pDst,
 
 // Cache defined below.
 // TAttackTable* TAttackTable::Cache(const char* szTableName, const scripting::TScriptCharacter* pDst, unsigned char type)
-// FUNCTION: SHH 0x106f46a0
+// FUNCTION: SHH 0x106f46a0 // FUNCTION: SHH360 0x8267ebc8
 void TAttackTable::Uncache(TAttackTable* pTable, bool bDeleteIfNoRefs)
 {
 	if (pTable == 0)
@@ -1034,7 +1034,7 @@ void TAttackTable::Uncache(TAttackTable* pTable, bool bDeleteIfNoRefs)
 		delete[] (unsigned char*)pTable;
 	}
 }
-TAttackTable* TAttackTable::Cache(const char* szTableName, const scripting::TScriptCharacter* pDst, unsigned char type) // FUNCTION: SHH 0x106f3aa0
+TAttackTable* TAttackTable::Cache(const char* szTableName, const scripting::TScriptCharacter* pDst, unsigned char type) // FUNCTION: SHH 0x106f3aa0 // STUB: SHH360 0x82681268
 {
 	if (!szTableName)
 		return 0;
@@ -1207,7 +1207,7 @@ TAttackTable* TAttackTable::Cache(const char* szTableName, const scripting::TScr
 
 
 
-void TTableField::Process(TAttackEntry& entry, TArray<char const *>& dList) // FUNCTION: SHH 0x106f4840
+void TTableField::Process(TAttackEntry& entry, TArray<char const *>& dList) // FUNCTION: SHH 0x106f4840 // FUNCTION: SHH360 0x8267cb48
 {
 	int minRequired = dData.Length();
 	int maxRequired = dData.Length();
@@ -1255,7 +1255,7 @@ void TTableField::Process(TAttackEntry& entry, TArray<char const *>& dList) // F
 		}
 	}
 }
-// FUNCTION: SHH 0x106f4c80 // MATCH-PENDING: R4, the item offsets are runtime field offsets from the attack-table schema (field-description table), not fixed struct offsets
+// FUNCTION: SHH 0x106f4c80 // MATCH-PENDING: R4, the item offsets are runtime field offsets from the attack-table schema (field-description table), not fixed struct offsets // FUNCTION: SHH360 0x8267ced8
 
 void TTableFieldMomentum::Process(TAttackEntry& entry, TArray<char const *>& dList)
 {
@@ -1280,7 +1280,7 @@ void TTableFieldMomentum::Process(TAttackEntry& entry, TArray<char const *>& dLi
 	}
 }
 
-// FUNCTION: SHH 0x106f4d60
+// FUNCTION: SHH 0x106f4d60 // FUNCTION: SHH360 0x8267af28
 void TTableFieldDamage::Process(TAttackEntry& entry, TArray<char const *>& dList)
 {
 	TString error;
@@ -1291,12 +1291,12 @@ void TTableFieldDamage::Process(TAttackEntry& entry, TArray<char const *>& dList
 	}
 }
 
-// FUNCTION: SHH 0x106f4df0
+// FUNCTION: SHH 0x106f4df0 // FUNCTION: SHH360 0x8267afa0
 void TTableFieldBlank::Process(TAttackEntry& entry, TArray<char const *>& dList)
 {
 }
 
-// FUNCTION: SHH 0x106f4e00
+// FUNCTION: SHH 0x106f4e00 // FUNCTION: SHH360 0x8267d080
 void TTableFieldMultiString::Process(TAttackEntry& entry, TArray<char const *>& dList)
 {
 	TItemBase* pProcessor = dData.At(0);
@@ -1315,9 +1315,9 @@ void TTableFieldMultiString::Process(TAttackEntry& entry, TArray<char const *>& 
 	}
 }
 
-TString TAttackTable::GetTableName() // FUNCTION: SHH 0x106f4ea0
+TString TAttackTable::GetTableName() // FUNCTION: SHH 0x106f4ea0 // FUNCTION: SHH360 0x8267afa8
 { return pLockInfo->lockName; }
-TAttackTable* TAttackTable::LoadTable(const TString& fullPath) // FUNCTION: SHH 0x106f4ee0
+TAttackTable* TAttackTable::LoadTable(const TString& fullPath) // FUNCTION: SHH 0x106f4ee0 // STUB: SHH360 0x8267ecb0
 {
 	TCSVTable csv;
 	TCSVStringTable stringTable;
@@ -1574,7 +1574,7 @@ TAttackTable* TAttackTable::LoadTable(const TString& fullPath) // FUNCTION: SHH 
 }
 
 // blocked: TAttackInfo::Clear 92.8% (488/488 bytes)
-void TAttackInfo::Clear() // FUNCTION: SHH 0x106f97c0
+void TAttackInfo::Clear() // FUNCTION: SHH 0x106f97c0 // FUNCTION: SHH360 0x8267c3e8
 {
 	attack_OLDFORMAT = 0;
 	attackers[0] = 0;
@@ -1607,31 +1607,31 @@ void TAttackInfo::Clear() // FUNCTION: SHH 0x106f97c0
 // Compiler-generated in this object:
 
 // Harvested template instances (TArray and opt helpers)
-// FUNCTION: SHH 0x106fdb30 ??0?$TArray@PAUTItemBase@@@@QAE@XZ
-// FUNCTION: SHH 0x106fdbb0 ??1?$TArray@PAUTItemBase@@@@UAE@XZ
-// FUNCTION: SHH 0x106fdca0 ?OnHeapSwitch@?$TArray@PAUTItemBase@@@@UAEXXZ
-// FUNCTION: SHH 0x106fdce0 ?OnHeapReset@?$TArray@PAUTItemBase@@@@UAEXXZ
-// FUNCTION: SHH 0x106fdda0 ?Add@?$TArray@PAUTItemBase@@@@QAEHABQAUTItemBase@@@Z
-// FUNCTION: SHH 0x106fdfa0 ??1?$TArray@PAUTTableField@@@@UAE@XZ
-// FUNCTION: SHH 0x106fe090 ?OnHeapSwitch@?$TArray@PAUTTableField@@@@UAEXXZ
-// FUNCTION: SHH 0x106fe0d0 ?OnHeapReset@?$TArray@PAUTTableField@@@@UAEXXZ
-// FUNCTION: SHH 0x106fe190 ?Add@?$TArray@PAUTTableField@@@@QAEHABQAUTTableField@@@Z
-// FUNCTION: SHH 0x106fea20 ??_G?$TArray@PAUTItemBase@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x106fea60 ??_G?$TArray@PAUTTableField@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x106fee90 ?Clear@?$TArray@PAUTItemBase@@@@QAEXXZ
-// FUNCTION: SHH 0x106fef10 ?At@?$TArray@PAUTItemBase@@@@QAEAAPAUTItemBase@@H@Z
-// FUNCTION: SHH 0x106ff000 ?Expand@?$TArray@PAUTItemBase@@@@AAEXH@Z
-// FUNCTION: SHH 0x106ff0a0 ?MoveToNewBuffer@?$TArray@PAUTItemBase@@@@AAEXXZ
-// FUNCTION: SHH 0x106ff150 ?Clear@?$TArray@PAUTTableField@@@@QAEXXZ
-// FUNCTION: SHH 0x106ff1d0 ?At@?$TArray@PAUTTableField@@@@QAEAAPAUTTableField@@H@Z
-// FUNCTION: SHH 0x106ff2c0 ?Expand@?$TArray@PAUTTableField@@@@AAEXH@Z
-// FUNCTION: SHH 0x106ff360 ?MoveToNewBuffer@?$TArray@PAUTTableField@@@@AAEXXZ
-// FUNCTION: SHH 0x106ff690 ?SetAllocLength@?$TArray@PAUTItemBase@@@@QAEXH@Z
-// FUNCTION: SHH 0x106ff840 ?Allocate@?$TArray@PAUTItemBase@@@@CAPAPAUTItemBase@@H@Z
-// FUNCTION: SHH 0x106ff890 ?SetAllocLength@?$TArray@PAUTTableField@@@@QAEXH@Z
-// FUNCTION: SHH 0x106ffa40 ?Allocate@?$TArray@PAUTTableField@@@@CAPAPAUTTableField@@H@Z
-// FUNCTION: SHH 0x106ffd30 ?Erase@?$TArray@PAUTItemBase@@@@QAEXPAPAUTItemBase@@0@Z
-// FUNCTION: SHH 0x106ffe10 ?Erase@?$TArray@PAUTTableField@@@@QAEXPAPAUTTableField@@0@Z
+// FUNCTION: SHH 0x106fdb30 ??0?$TArray@PAUTItemBase@@@@QAE@XZ // FUNCTION: SHH360 0x8267b038
+// FUNCTION: SHH 0x106fdbb0 ??1?$TArray@PAUTItemBase@@@@UAE@XZ // FUNCTION: SHH360 0x8267d1c8
+// FUNCTION: SHH 0x106fdca0 ?OnHeapSwitch@?$TArray@PAUTItemBase@@@@UAEXXZ // FUNCTION: SHH360 0x8267b090
+// FUNCTION: SHH 0x106fdce0 ?OnHeapReset@?$TArray@PAUTItemBase@@@@UAEXXZ // FUNCTION: SHH360 0x8267d240
+// FUNCTION: SHH 0x106fdda0 ?Add@?$TArray@PAUTItemBase@@@@QAEHABQAUTItemBase@@@Z // FUNCTION: SHH360 0x8267e3c8
+// FUNCTION: SHH 0x106fdfa0 ??1?$TArray@PAUTTableField@@@@UAE@XZ // FUNCTION: SHH360 0x8267d3a8
+// FUNCTION: SHH 0x106fe090 ?OnHeapSwitch@?$TArray@PAUTTableField@@@@UAEXXZ // FUNCTION: SHH360 0x8267b110
+// FUNCTION: SHH 0x106fe0d0 ?OnHeapReset@?$TArray@PAUTTableField@@@@UAEXXZ // FUNCTION: SHH360 0x8267d420
+// FUNCTION: SHH 0x106fe190 ?Add@?$TArray@PAUTTableField@@@@QAEHABQAUTTableField@@@Z // FUNCTION: SHH360 0x8267e4a8
+// FUNCTION: SHH 0x106fea20 ??_G?$TArray@PAUTItemBase@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8267d488
+// FUNCTION: SHH 0x106fea60 ??_G?$TArray@PAUTTableField@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8267d4d8
+// FUNCTION: SHH 0x106fee90 ?Clear@?$TArray@PAUTItemBase@@@@QAEXXZ // FUNCTION: SHH360 0x8267d528
+// FUNCTION: SHH 0x106fef10 ?At@?$TArray@PAUTItemBase@@@@QAEAAPAUTItemBase@@H@Z // FUNCTION: SHH360 0x8267b3d8
+// FUNCTION: SHH 0x106ff000 ?Expand@?$TArray@PAUTItemBase@@@@AAEXH@Z // STUB: SHH360 0x8267de98
+// FUNCTION: SHH 0x106ff0a0 ?MoveToNewBuffer@?$TArray@PAUTItemBase@@@@AAEXXZ // FUNCTION: SHH360 0x8267d570
+// FUNCTION: SHH 0x106ff150 ?Clear@?$TArray@PAUTTableField@@@@QAEXXZ // FUNCTION: SHH360 0x8267d600
+// FUNCTION: SHH 0x106ff1d0 ?At@?$TArray@PAUTTableField@@@@QAEAAPAUTTableField@@H@Z // FUNCTION: SHH360 0x8267b480
+// FUNCTION: SHH 0x106ff2c0 ?Expand@?$TArray@PAUTTableField@@@@AAEXH@Z // STUB: SHH360 0x8267df40
+// FUNCTION: SHH 0x106ff360 ?MoveToNewBuffer@?$TArray@PAUTTableField@@@@AAEXXZ // FUNCTION: SHH360 0x8267d648
+// FUNCTION: SHH 0x106ff690 ?SetAllocLength@?$TArray@PAUTItemBase@@@@QAEXH@Z // FUNCTION: SHH360 0x8267d708
+// FUNCTION: SHH 0x106ff840 ?Allocate@?$TArray@PAUTItemBase@@@@CAPAPAUTItemBase@@H@Z // FUNCTION: SHH360 0x8267b5b0
+// FUNCTION: SHH 0x106ff890 ?SetAllocLength@?$TArray@PAUTTableField@@@@QAEXH@Z // FUNCTION: SHH360 0x8267d820
+// FUNCTION: SHH 0x106ffa40 ?Allocate@?$TArray@PAUTTableField@@@@CAPAPAUTTableField@@H@Z // FUNCTION: SHH360 0x8267b5e0
+// FUNCTION: SHH 0x106ffd30 ?Erase@?$TArray@PAUTItemBase@@@@QAEXPAPAUTItemBase@@0@Z // FUNCTION: SHH360 0x8267c640
+// FUNCTION: SHH 0x106ffe10 ?Erase@?$TArray@PAUTTableField@@@@QAEXPAPAUTTableField@@0@Z // FUNCTION: SHH360 0x8267c708
 template TArray<TItemBase*>::TArray();
 template TArray<TItemBase*>::~TArray();
 template void TArray<TItemBase*>::OnHeapSwitch();
@@ -1655,66 +1655,66 @@ template void TArray<TTableField*>::SetAllocLength(int);
 template TTableField** TArray<TTableField*>::Allocate(int);
 template void TArray<TItemBase*>::Erase(TItemBase**, TItemBase**);
 template void TArray<TTableField*>::Erase(TTableField**, TTableField**);
-// FUNCTION: SHH 0x106fe960 ??$ClearAndDelete@U?$TArray@PAUTItemBase@@@@@@YAXAAU?$TArray@PAUTItemBase@@@@@Z
+// FUNCTION: SHH 0x106fe960 ??$ClearAndDelete@U?$TArray@PAUTItemBase@@@@@@YAXAAU?$TArray@PAUTItemBase@@@@@Z // FUNCTION: SHH360 0x8267dbc8
 template void ClearAndDelete<TArray<TItemBase*> >(TArray<TItemBase*>&);
 
-// FUNCTION: SHH 0x106fe2f0 ??0?$TArray@UTAttackEntry@@@@QAE@XZ
+// FUNCTION: SHH 0x106fe2f0 ??0?$TArray@UTAttackEntry@@@@QAE@XZ // FUNCTION: SHH360 0x8267b138
 template TArray<TAttackEntry>::TArray();
-// FUNCTION: SHH 0x106fe370 ??1?$TArray@UTAttackEntry@@@@UAE@XZ
+// FUNCTION: SHH 0x106fe370 ??1?$TArray@UTAttackEntry@@@@UAE@XZ // FUNCTION: SHH360 0x8267dd18
 template TArray<TAttackEntry>::~TArray();
-// FUNCTION: SHH 0x106fe470 ?OnHeapSwitch@?$TArray@UTAttackEntry@@@@UAEXXZ
+// FUNCTION: SHH 0x106fe470 ?OnHeapSwitch@?$TArray@UTAttackEntry@@@@UAEXXZ // FUNCTION: SHH360 0x8267b190
 template void TArray<TAttackEntry>::OnHeapSwitch();
-// FUNCTION: SHH 0x106fe4b0 ?OnHeapReset@?$TArray@UTAttackEntry@@@@UAEXXZ
+// FUNCTION: SHH 0x106fe4b0 ?OnHeapReset@?$TArray@UTAttackEntry@@@@UAEXXZ // FUNCTION: SHH360 0x8267ddb8
 template void TArray<TAttackEntry>::OnHeapReset();
-// FUNCTION: SHH 0x106fe580 ?Add@?$TArray@UTAttackEntry@@@@QAEHABUTAttackEntry@@@Z
+// FUNCTION: SHH 0x106fe580 ?Add@?$TArray@UTAttackEntry@@@@QAEHABUTAttackEntry@@@Z // FUNCTION: SHH360 0x8267e738
 template int TArray<TAttackEntry>::Add(TAttackEntry const&);
 // blocked: ClearAndDelete<TArray<TTableField*>> 98.2% (168/168 bytes)
-// FUNCTION: SHH 0x106fe7f0 ??$ClearAndDelete@U?$TArray@PAUTTableField@@@@@@YAXAAU?$TArray@PAUTTableField@@@@@Z
+// FUNCTION: SHH 0x106fe7f0 ??$ClearAndDelete@U?$TArray@PAUTTableField@@@@@@YAXAAU?$TArray@PAUTTableField@@@@@Z // FUNCTION: SHH360 0x8267e820
 template void ClearAndDelete<TArray<TTableField*> >(TArray<TTableField*>&);
-// FUNCTION: SHH 0x106ff410 ?At@?$TArray@UTAttackEntry@@@@QAEAAUTAttackEntry@@H@Z
+// FUNCTION: SHH 0x106ff410 ?At@?$TArray@UTAttackEntry@@@@QAEAAUTAttackEntry@@H@Z // FUNCTION: SHH360 0x8267b528
 template TAttackEntry& TArray<TAttackEntry>::At(int);
-// FUNCTION: SHH 0x106ff510 ?Expand@?$TArray@UTAttackEntry@@@@AAEXH@Z
+// FUNCTION: SHH 0x106ff510 ?Expand@?$TArray@UTAttackEntry@@@@AAEXH@Z // STUB: SHH360 0x8267e5e8
 template void TArray<TAttackEntry>::Expand(int);
-// FUNCTION: SHH 0x106ff5b0 ?MoveToNewBuffer@?$TArray@UTAttackEntry@@@@AAEXXZ
+// FUNCTION: SHH 0x106ff5b0 ?MoveToNewBuffer@?$TArray@UTAttackEntry@@@@AAEXXZ // FUNCTION: SHH360 0x8267dfe8
 template void TArray<TAttackEntry>::MoveToNewBuffer();
-// FUNCTION: SHH 0x106ff630 ??$Destroy@PAUTAttackEntry@@@opt@@YAXPAUTAttackEntry@@0@Z
+// FUNCTION: SHH 0x106ff630 ??$Destroy@PAUTAttackEntry@@@opt@@YAXPAUTAttackEntry@@0@Z // FUNCTION: SHH360 0x8267d6d8
 template void opt::Destroy<TAttackEntry*>(TAttackEntry*, TAttackEntry*);
-// FUNCTION: SHH 0x106ffa90 ?SetAllocLength@?$TArray@UTAttackEntry@@@@QAEXH@Z
+// FUNCTION: SHH 0x106ffa90 ?SetAllocLength@?$TArray@UTAttackEntry@@@@QAEXH@Z // FUNCTION: SHH360 0x8267e078
 template void TArray<TAttackEntry>::SetAllocLength(int);
-// FUNCTION: SHH 0x106ffc10 ?Allocate@?$TArray@UTAttackEntry@@@@CAPAUTAttackEntry@@H@Z
+// FUNCTION: SHH 0x106ffc10 ?Allocate@?$TArray@UTAttackEntry@@@@CAPAUTAttackEntry@@H@Z // FUNCTION: SHH360 0x8267b610
 template TAttackEntry* TArray<TAttackEntry>::Allocate(int);
-// FUNCTION: SHH 0x106ffef0 ?Erase@?$TArray@UTAttackEntry@@@@QAEXPAUTAttackEntry@@0@Z
+// FUNCTION: SHH 0x106ffef0 ?Erase@?$TArray@UTAttackEntry@@@@QAEXPAUTAttackEntry@@0@Z // FUNCTION: SHH360 0x8267d988
 template void TArray<TAttackEntry>::Erase(TAttackEntry*, TAttackEntry*);
-// FUNCTION: SHH 0x106feaa0 ??_E?$TArray@UTAttackEntry@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x106feaa0 ??_E?$TArray@UTAttackEntry@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8267de48
 
-// FUNCTION: SHH 0x106fb430 ??1TGenericTable@@UAE@XZ
-// FUNCTION: SHH 0x106fb490 ??_GTAttackTable@@UAEPAXI@Z
-// FUNCTION: SHH 0x106fdaa0 ??1TAttackEntry@@QAE@XZ
-// FUNCTION: SHH 0x106fdf00 ?Get@?$TMap@UTIDString@@H@@QBE_NABUTIDString@@AAH@Z
-// FUNCTION: SHH 0x106feae0 ??0TAttackEntry@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x106ffc60 ??$UninitializedCopy@PAUTAttackEntry@@PAU1@@opt@@YAXPAUTAttackEntry@@00@Z
-// FUNCTION: SHH 0x106ffff0 ??4TAttackEntry@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x10700360 ??$MoveOpt@PAUTAttackEntry@@PAU1@@detail@opt@@YAXPAUTAttackEntry@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x106fb450 ??_GTGenericTable@@UAEPAXI@Z
-// FUNCTION: SHH 0x106fb4d0 ??0TAttackEntry@@QAE@XZ
-// FUNCTION: SHH 0x106fb5e0 ??0TAttackEntry@@QAE@PBX@Z
-// FUNCTION: SHH 0x106fb890 ??_GTItemBase@@UAEPAXI@Z
-// FUNCTION: SHH 0x106fba60 ??_ETItemByte@@UAEPAXI@Z
-// FUNCTION: SHH 0x106fbbd0 ??_GTItemPowerRank@@UAEPAXI@Z
-// FUNCTION: SHH 0x106fbd40 ??_ETItemUnit@@UAEPAXI@Z
-// FUNCTION: SHH 0x106fbe80 ??_GTItemShort@@UAEPAXI@Z
-// FUNCTION: SHH 0x106fc120 ??_ETItemModifiedShort@@UAEPAXI@Z
-// FUNCTION: SHH 0x106fc210 ??_ETItemString@@UAEPAXI@Z
-// FUNCTION: SHH 0x106fc440 ??_ETItemStandardFlags@@UAEPAXI@Z
-// FUNCTION: SHH 0x106fc720 ??_GTItemRotationDir@@UAEPAXI@Z
-// FUNCTION: SHH 0x106fca00 ??_GTItemReverseRotationDir@@UAEPAXI@Z
-// FUNCTION: SHH 0x106fcaa0 ??_ETItemRotationAngle@@UAEPAXI@Z
-// FUNCTION: SHH 0x106fcb70 ??_GTItemAggression@@UAEPAXI@Z
-// FUNCTION: SHH 0x106fcc80 ??_ETItemCharState@@UAEPAXI@Z
-// FUNCTION: SHH 0x106fcf00 ??_ETItemCharSeqCategory@@UAEPAXI@Z
-// FUNCTION: SHH 0x106fd000 ??_ETItemCounterCategory@@UAEPAXI@Z
-// FUNCTION: SHH 0x106fd600 ??_ETItemMoveCondition@@UAEPAXI@Z
-// FUNCTION: SHH 0x106fd650 ??_GTItemMoveRequirement@@UAEPAXI@Z
-// FUNCTION: SHH 0x106fd7b0 ??_ETItemCharSubClass@@UAEPAXI@Z
-// FUNCTION: SHH 0x106fd960 ??_GTItemPickup@@UAEPAXI@Z
-// FUNCTION: SHH 0x106fda60 ??_GTItemStunDamage@@UAEPAXI@Z
+// FUNCTION: SHH 0x106fb430 ??1TGenericTable@@UAE@XZ // FUNCTION: SHH360 0x826791e8
+// FUNCTION: SHH 0x106fb490 ??_GTAttackTable@@UAEPAXI@Z // FUNCTION: SHH360 0x8267e2a8
+// FUNCTION: SHH 0x106fdaa0 ??1TAttackEntry@@QAE@XZ // FUNCTION: SHH360 0x8267afe0
+// FUNCTION: SHH 0x106fdf00 ?Get@?$TMap@UTIDString@@H@@QBE_NABUTIDString@@AAH@Z // STUB: SHH360 0x8267d2a8
+// FUNCTION: SHH 0x106feae0 ??0TAttackEntry@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8267b1b8
+// FUNCTION: SHH 0x106ffc60 ??$UninitializedCopy@PAUTAttackEntry@@PAU1@@opt@@YAXPAUTAttackEntry@@00@Z // FUNCTION: SHH360 0x8267d938
+// FUNCTION: SHH 0x106ffff0 ??4TAttackEntry@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8267b6f8
+// FUNCTION: SHH 0x10700360 ??$MoveOpt@PAUTAttackEntry@@PAU1@@detail@opt@@YAXPAUTAttackEntry@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8267c820
+// FUNCTION: SHH 0x106fb450 ??_GTGenericTable@@UAEPAXI@Z // FUNCTION: SHH360 0x826791f8
+// FUNCTION: SHH 0x106fb4d0 ??0TAttackEntry@@QAE@XZ // FUNCTION: SHH360 0x8267c890
+// FUNCTION: SHH 0x106fb5e0 ??0TAttackEntry@@QAE@PBX@Z // FUNCTION: SHH360 0x8267c970
+// FUNCTION: SHH 0x106fb890 ??_GTItemBase@@UAEPAXI@Z // FUNCTION: SHH360 0x826792d0
+// FUNCTION: SHH 0x106fba60 ??_ETItemByte@@UAEPAXI@Z // FUNCTION: SHH360 0x8267b918
+// FUNCTION: SHH 0x106fbbd0 ??_GTItemPowerRank@@UAEPAXI@Z // FUNCTION: SHH360 0x8267b960
+// FUNCTION: SHH 0x106fbd40 ??_ETItemUnit@@UAEPAXI@Z // FUNCTION: SHH360 0x8267b9a8
+// FUNCTION: SHH 0x106fbe80 ??_GTItemShort@@UAEPAXI@Z // FUNCTION: SHH360 0x8267b9f0
+// FUNCTION: SHH 0x106fc120 ??_ETItemModifiedShort@@UAEPAXI@Z // FUNCTION: SHH360 0x8267ba38
+// FUNCTION: SHH 0x106fc210 ??_ETItemString@@UAEPAXI@Z // FUNCTION: SHH360 0x8267ba80
+// FUNCTION: SHH 0x106fc440 ??_ETItemStandardFlags@@UAEPAXI@Z // FUNCTION: SHH360 0x8267bac8
+// FUNCTION: SHH 0x106fc720 ??_GTItemRotationDir@@UAEPAXI@Z // FUNCTION: SHH360 0x8267bb10
+// FUNCTION: SHH 0x106fca00 ??_GTItemReverseRotationDir@@UAEPAXI@Z // FUNCTION: SHH360 0x8267bb58
+// FUNCTION: SHH 0x106fcaa0 ??_ETItemRotationAngle@@UAEPAXI@Z // FUNCTION: SHH360 0x8267bba0
+// FUNCTION: SHH 0x106fcb70 ??_GTItemAggression@@UAEPAXI@Z // FUNCTION: SHH360 0x8267bbe8
+// FUNCTION: SHH 0x106fcc80 ??_ETItemCharState@@UAEPAXI@Z // FUNCTION: SHH360 0x8267bc30
+// FUNCTION: SHH 0x106fcf00 ??_ETItemCharSeqCategory@@UAEPAXI@Z // FUNCTION: SHH360 0x8267be40
+// FUNCTION: SHH 0x106fd000 ??_ETItemCounterCategory@@UAEPAXI@Z // FUNCTION: SHH360 0x8267be88
+// FUNCTION: SHH 0x106fd600 ??_ETItemMoveCondition@@UAEPAXI@Z // FUNCTION: SHH360 0x8267bed0
+// FUNCTION: SHH 0x106fd650 ??_GTItemMoveRequirement@@UAEPAXI@Z // FUNCTION: SHH360 0x8267bf18
+// FUNCTION: SHH 0x106fd7b0 ??_ETItemCharSubClass@@UAEPAXI@Z // FUNCTION: SHH360 0x8267bf60
+// FUNCTION: SHH 0x106fd960 ??_GTItemPickup@@UAEPAXI@Z // FUNCTION: SHH360 0x8267bfa8
+// FUNCTION: SHH 0x106fda60 ??_GTItemStunDamage@@UAEPAXI@Z // FUNCTION: SHH360 0x8267bff0

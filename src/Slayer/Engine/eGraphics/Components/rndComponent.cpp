@@ -16,7 +16,7 @@ TRndComponent* TRndComponentManager::m_component;
 
 
 
-bool TRndComponentManager::Remove(TRndComponent* component) // FUNCTION: SHH 0x1117cc00
+bool TRndComponentManager::Remove(TRndComponent* component) // FUNCTION: SHH 0x1117cc00 // FUNCTION: SHH360 0x8299a748
 {
 	if (!component)
 		return false;
@@ -53,7 +53,7 @@ bool TRndComponentManager::Remove(TRndComponent* component) // FUNCTION: SHH 0x1
 
 }
 
-bool TRndComponentManager::Register(TRndComponent* component, int Priority) // FUNCTION: SHH 0x1117cca0
+bool TRndComponentManager::Register(TRndComponent* component, int Priority) // FUNCTION: SHH 0x1117cca0 // FUNCTION: SHH360 0x8299a7e0
 {
 	if (!component)
 		return false;
@@ -111,7 +111,7 @@ bool TRndComponentManager::Register(TRndComponent* component, int Priority) // F
 }
 
 
-bool TRndComponentManager::Init() // FUNCTION: SHH 0x1117cdb0
+bool TRndComponentManager::Init() // FUNCTION: SHH 0x1117cdb0 // FUNCTION: SHH360 0x8299a8c0
 {
 	m_component = 0;
 	return true;
@@ -119,7 +119,7 @@ bool TRndComponentManager::Init() // FUNCTION: SHH 0x1117cdb0
 }
 
 
-bool TRndComponentManager::Tick(const float elapseTime, TRndCamera* camera) // FUNCTION: SHH 0x1117cdd0
+bool TRndComponentManager::Tick(const float elapseTime, TRndCamera* camera) // FUNCTION: SHH 0x1117cdd0 // FUNCTION: SHH360 0x8299a8d8
 {
 	TRndComponent* p = m_component;
 	while (p)
@@ -132,7 +132,7 @@ bool TRndComponentManager::Tick(const float elapseTime, TRndCamera* camera) // F
 
 }
 
-bool TRndComponentManager::ShutDown() // FUNCTION: SHH 0x1117ce10
+bool TRndComponentManager::ShutDown() // FUNCTION: SHH 0x1117ce10 // FUNCTION: SHH360 0x8299a950
 {
 	TRndComponent* p = m_component;
 	while (p)
@@ -147,7 +147,7 @@ bool TRndComponentManager::ShutDown() // FUNCTION: SHH 0x1117ce10
 
 }
 
-void TRndComponentManager::OnMapUnload() // FUNCTION: SHH 0x1117ce50
+void TRndComponentManager::OnMapUnload() // FUNCTION: SHH 0x1117ce50 // FUNCTION: SHH360 0x8299a9b8
 {
 	TRndComponent* p = m_component;
 	while (p)
@@ -158,7 +158,7 @@ void TRndComponentManager::OnMapUnload() // FUNCTION: SHH 0x1117ce50
 
 }
 
-bool TRndComponentManager::Render(TRndCamera* camera) // FUNCTION: SHH 0x1117ce80
+bool TRndComponentManager::Render(TRndCamera* camera) // FUNCTION: SHH 0x1117ce80 // FUNCTION: SHH360 0x8299aa10
 {
 	TRndComponent* p = m_component;
 	while (p)

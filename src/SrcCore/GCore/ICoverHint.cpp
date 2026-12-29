@@ -33,7 +33,7 @@
 
 
 
-INSTANCE_IMPLEMENT(ICoverHint, IAIHint) // FUNCTION: SHH 0x106c15e0 // FUNCTION: SHH 0x106c15f0 // FUNCTION: SHH 0x106c1600 // FUNCTION: SHH 0x106c1610 // FUNCTION: SHH 0x106c1620 // Script registration and instance size await matching.
+INSTANCE_IMPLEMENT(ICoverHint, IAIHint) // FUNCTION: SHH 0x106c15e0 // FUNCTION: SHH 0x106c15f0 // FUNCTION: SHH 0x106c1600 // FUNCTION: SHH 0x106c1610 // FUNCTION: SHH 0x106c1620 // Script registration and instance size await matching. // FUNCTION: SHH360 0x82657b98 // FUNCTION: SHH360 0x82657ba8 // FUNCTION: SHH360 0x82657bb8 // FUNCTION: SHH360 0x82657bc0 // STUB: SHH360 0x82657bd0
 
 
 
@@ -55,7 +55,7 @@ INSTANCE_IMPLEMENT(ICoverHint, IAIHint) // FUNCTION: SHH 0x106c15e0 // FUNCTION:
 
 
 
-ICoverHint::ICoverHint() // FUNCTION: SHH 0x106c1660 // Default values and derived layout await byte verification.
+ICoverHint::ICoverHint() // FUNCTION: SHH 0x106c1660 // Default values and derived layout await byte verification. // FUNCTION: SHH360 0x82657c00
 	: m_fAfterUseAvoidForTime(0.0f), m_fSafetyRadius(144.0f), m_fFOV(120.0f),
 	  m_coverFlags(COVERFLAG_Over), m_bAllowStanding(false), m_fLastVisTestTime(0.0f),
 	  m_hLastVisTestCharacter(0), m_bLastVisTestResult(false), m_fWidth(45.0f), m_bAllowAsFlank(true)
@@ -69,16 +69,16 @@ ICoverHint::ICoverHint() // FUNCTION: SHH 0x106c1660 // Default values and deriv
 		m_coverFlags |= COVERFLAG_Standing;
 }
 
-ICoverHint::~ICoverHint() // FUNCTION: SHH 0x106c1770 // The derived vtable and base destructor call await matching.
+ICoverHint::~ICoverHint() // FUNCTION: SHH 0x106c1770 // The derived vtable and base destructor call await matching. // FUNCTION: SHH360 0x82657cc8
 {
 }
 
-bool ICoverHint::Init() // FUNCTION: SHH 0x106c1790 // The base Init call awaits matching.
+bool ICoverHint::Init() // FUNCTION: SHH 0x106c1790 // The base Init call awaits matching. // FUNCTION: SHH360 0x82657cd8
 {
 	return IAIHint::Init();
 }
 
-void ICoverHint::InitInLevel() // FUNCTION: SHH 0x106c17b0
+void ICoverHint::InitInLevel() // FUNCTION: SHH 0x106c17b0 // FUNCTION: SHH360 0x82658950
 {
 	Parent::InitInLevel();
 
@@ -100,7 +100,7 @@ void ICoverHint::InitInLevel() // FUNCTION: SHH 0x106c17b0
 }
 
 
-void ICoverHint::HandleArrival(TAI* pAI) // FUNCTION: SHH 0x106c18c0
+void ICoverHint::HandleArrival(TAI* pAI) // FUNCTION: SHH 0x106c18c0 // FUNCTION: SHH360 0x82657ce0
 {
 	Parent::HandleArrival(pAI);
 
@@ -109,7 +109,7 @@ void ICoverHint::HandleArrival(TAI* pAI) // FUNCTION: SHH 0x106c18c0
 	pAI->GetWorldState()->SetWSProp(WSK_CoverStatus, TAITools::GetAIObjectID(pAI), WST_EnumCoverStatus, WS_CS_Uncovered);
 }
 
-void ICoverHint::HandleDeparture(TAI* pAI) // FUNCTION: SHH 0x106c1900
+void ICoverHint::HandleDeparture(TAI* pAI) // FUNCTION: SHH 0x106c1900 // FUNCTION: SHH360 0x82657d30
 {
 	Parent::HandleDeparture(pAI);
 
@@ -119,7 +119,7 @@ void ICoverHint::HandleDeparture(TAI* pAI) // FUNCTION: SHH 0x106c1900
 	pAI->GetWorldState()->SetWSProp(WSK_UsingNode, TAITools::GetAIObjectID(pAI), WST_HObject, 0);
 }
 
-void ICoverHint::HandleUseComplete(TAI* pAI) // FUNCTION: SHH 0x106c1970
+void ICoverHint::HandleUseComplete(TAI* pAI) // FUNCTION: SHH 0x106c1970 // FUNCTION: SHH360 0x82657db0
 {
 	Parent::HandleUseComplete(pAI);
 
@@ -128,7 +128,7 @@ void ICoverHint::HandleUseComplete(TAI* pAI) // FUNCTION: SHH 0x106c1970
 	pAI->GetWorldState()->SetWSProp(WSK_UsingNode, TAITools::GetAIObjectID(pAI), WST_HObject, id);
 	pAI->GetWorldState()->SetWSProp(WSK_CoverStatus, TAITools::GetAIObjectID(pAI), WST_EnumCoverStatus, WS_CS_Covered);
 }
-void ICoverHint::Prop_Serialize() // FUNCTION: SHH 0x106c19e0
+void ICoverHint::Prop_Serialize() // FUNCTION: SHH 0x106c19e0 // FUNCTION: SHH360 0x82657e20
 {
 	Parent::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddFlt("SafetyRadius", m_fSafetyRadius, 0, 0.0f, FLT_MAX)->SetHelpText("If any threat is within this radius, AI won't consider it usable.")->nSlayEdPropType = 2;
@@ -170,7 +170,7 @@ void ICoverHint::Prop_Serialize() // FUNCTION: SHH 0x106c19e0
 
 
 
-void ICoverHint::XML_Serialize(InstanceTemplates::TXMLPropertyTemplate& t) // FUNCTION: SHH 0x106c1c20 // Retail's empty override awaits matching.
+void ICoverHint::XML_Serialize(InstanceTemplates::TXMLPropertyTemplate& t) // FUNCTION: SHH 0x106c1c20 // Retail's empty override awaits matching. // FUNCTION: SHH360 0x82658010
 {
 
 
@@ -194,7 +194,7 @@ void ICoverHint::XML_Serialize(InstanceTemplates::TXMLPropertyTemplate& t) // FU
 
 
 
-bool ICoverHint::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest, THintUsageResponse* pResponse, EAITacticsStrictnessLevel eStrictness) // FUNCTION: SHH 0x106c1c30
+bool ICoverHint::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest, THintUsageResponse* pResponse, EAITacticsStrictnessLevel eStrictness) // FUNCTION: SHH 0x106c1c30 // STUB: SHH360 0x82658a38
 {
 	if (!pAI)
 		return false;
@@ -607,7 +607,7 @@ bool ICoverHint::IsTacticallyValid(TAI* pAI, const THintUsageRequest* pRequest, 
 
 
 
-bool ICoverHint::GetUsageParams(TAI* pAI, const THintUsageRequest& request, THintUsageResponse& response) // FUNCTION: SHH 0x106c26f0
+bool ICoverHint::GetUsageParams(TAI* pAI, const THintUsageRequest& request, THintUsageResponse& response) // FUNCTION: SHH 0x106c26f0 // FUNCTION: SHH360 0x82659058
 {
 	if (m_bAllowStanding)
 		m_coverFlags &= ~COVERFLAG_Over;
@@ -634,7 +634,7 @@ bool ICoverHint::GetUsageParams(TAI* pAI, const THintUsageRequest& request, THin
 	return true;
 }
 
-void ICoverHint::CalculateCoverFlags() // FUNCTION: SHH 0x106c2820
+void ICoverHint::CalculateCoverFlags() // FUNCTION: SHH 0x106c2820 // STUB: SHH360 0x82658368
 {
 	m_coverFlags = COVERFLAG_INVALID;
 	TCollision col;
@@ -671,7 +671,7 @@ void ICoverHint::CalculateCoverFlags() // FUNCTION: SHH 0x106c2820
 		m_coverFlags |= COVERFLAG_Standing;
 }
 
-void ICoverHint::GetFavoredDirection(TAI* pAI, const THintUsageRequest* pRequest, const THintUsageResponse* pResponse, bool& bFavorLeft, bool& bFavorRight, bool& bFavorCenter) // FUNCTION: SHH 0x106c2c40
+void ICoverHint::GetFavoredDirection(TAI* pAI, const THintUsageRequest* pRequest, const THintUsageResponse* pResponse, bool& bFavorLeft, bool& bFavorRight, bool& bFavorCenter) // FUNCTION: SHH 0x106c2c40 // STUB: SHH360 0x82658680
 {
 	if (m_coverFlags & (COVERFLAG_Left | COVERFLAG_Right))
 	{
@@ -694,7 +694,7 @@ void ICoverHint::GetFavoredDirection(TAI* pAI, const THintUsageRequest* pRequest
 	}
 }
 
-void ICoverHint::RenderDebug() // FUNCTION: SHH 0x106c2e30
+void ICoverHint::RenderDebug() // FUNCTION: SHH 0x106c2e30 // STUB: SHH360 0x82659170
 {
 	if (!TGO::InViewFrustum(Mtx_GetPosition(), 0.0f))
 		return;
@@ -720,7 +720,7 @@ void ICoverHint::RenderDebug() // FUNCTION: SHH 0x106c2e30
 	TRnd3DPrim::Box(&world, box, TRGBA(0.4f, 0.5f, 0.5f, 1.0f), false, false, -1);
 }
 
-void ICoverHint::GetRenderBox(TBoundBox& box) // FUNCTION: SHH 0x106c3320 // The aligned vector temporaries await matching.
+void ICoverHint::GetRenderBox(TBoundBox& box) // FUNCTION: SHH 0x106c3320 // The aligned vector temporaries await matching. // STUB: SHH360 0x82658868
 {
 	float fHeight = (m_coverFlags & COVERFLAG_Standing) ? 80.0f : 32.0f;
 
@@ -760,7 +760,7 @@ void ICoverHint::GetRenderBox(TBoundBox& box) // FUNCTION: SHH 0x106c3320 // The
 
 
 
-void ICoverHint::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x106c3420
+void ICoverHint::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) // FUNCTION: SHH 0x106c3420 // STUB: SHH360 0x82658018
 {
 	dList.Add(new TInstRenderDataFOV(m_fFOV, 36.0f, 0.0f));
 	TBoundBox box;
@@ -781,13 +781,13 @@ const char* ICoverHint::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106c3730 /
 
 
 
-// FUNCTION: SHH 0x106c4030 ??_EICoverHint@@UAEPAXI@Z // The hint behavior, property bindings or generated body needs retail verification.
+// FUNCTION: SHH 0x106c4030 ??_EICoverHint@@UAEPAXI@Z // The hint behavior, property bindings or generated body needs retail verification. // FUNCTION: SHH360 0x82658308
 // FUNCTION: SHH 0x106c4070 ?GetTypeInfo@TInstRenderDataFOV@@UBE?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH 0x106c40a0 ?IsTypeOf@TInstRenderDataFOV@@UBE_NUTTypeInfoPrim@@@Z
 // FUNCTION: SHH 0x106c4120 ?GetParentTypeInfo@TInstRenderDataFOV@@UBE?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH 0x106c4150 ?GetTypeName@TInstRenderDataFOV@@UAEPBDXZ
 // FUNCTION: SHH 0x106c4170 ??_GTInstRenderDataFOV@@UAEPAXI@Z
-// FUNCTION: SHH 0x106c41b0 ?CreateInstance@?$TScriptDefTemplate@UICoverHint@@@@UAEPAUIInstance@@XZ // The hint behavior, property bindings or generated body needs retail verification.
-// FUNCTION: SHH 0x106c4330 ?GetTypeInfo@?$TScriptDefTemplate@UICoverHint@@@@UAE?AUTTypeInfoPrim@@XZ // The hint behavior, property bindings or generated body needs retail verification.
-// FUNCTION: SHH 0x106c4360 ?CreateDefaultInstance@?$TScriptDefTemplate@UICoverHint@@@@MAEPAUIInstance@@XZ // The hint behavior, property bindings or generated body needs retail verification.
-// FUNCTION: SHH 0x106c4500 ??_E?$TScriptDefTemplate@UICoverHint@@@@UAEPAXI@Z // The hint behavior, property bindings or generated body needs retail verification.
+// FUNCTION: SHH 0x106c41b0 ?CreateInstance@?$TScriptDefTemplate@UICoverHint@@@@UAEPAUIInstance@@XZ // The hint behavior, property bindings or generated body needs retail verification. // STUB: SHH360 0x82658078
+// FUNCTION: SHH 0x106c4330 ?GetTypeInfo@?$TScriptDefTemplate@UICoverHint@@@@UAE?AUTTypeInfoPrim@@XZ // The hint behavior, property bindings or generated body needs retail verification. // FUNCTION: SHH360 0x82658918
+// FUNCTION: SHH 0x106c4360 ?CreateDefaultInstance@?$TScriptDefTemplate@UICoverHint@@@@MAEPAUIInstance@@XZ // The hint behavior, property bindings or generated body needs retail verification. // STUB: SHH360 0x82658150
+// FUNCTION: SHH 0x106c4500 ??_E?$TScriptDefTemplate@UICoverHint@@@@UAEPAXI@Z // The hint behavior, property bindings or generated body needs retail verification. // STUB: SHH360 0x82658248

@@ -15,18 +15,18 @@
 
 
 
-INSTANCE_IMPLEMENT(ITriggerAISound, IEntity) // FUNCTION: SHH 0x10e37bc0 // FUNCTION: SHH 0x10e37bd0 // FUNCTION: SHH 0x10e37be0 // FUNCTION: SHH 0x10e37bf0 // FUNCTION: SHH 0x10e37c00
+INSTANCE_IMPLEMENT(ITriggerAISound, IEntity) // FUNCTION: SHH 0x10e37bc0 // FUNCTION: SHH 0x10e37bd0 // FUNCTION: SHH 0x10e37be0 // FUNCTION: SHH 0x10e37bf0 // FUNCTION: SHH 0x10e37c00 // FUNCTION: SHH360 0x82b32d78 // FUNCTION: SHH360 0x82b32d88 // FUNCTION: SHH360 0x82b32d98 // FUNCTION: SHH360 0x82b32da0 // STUB: SHH360 0x82b32db0
 
 TArray<const char*> ITriggerAISound::sm_dStimTypeNames; // GLOBAL: SHH 0x11dedd10
 
 
 
 
-ITriggerAISound::ITriggerAISound() : m_pNoiseMaker(0), m_fVolume(100.0f), m_iStimType(0) // FUNCTION: SHH 0x10e37c40
+ITriggerAISound::ITriggerAISound() : m_pNoiseMaker(0), m_fVolume(100.0f), m_iStimType(0) // FUNCTION: SHH 0x10e37c40 // FUNCTION: SHH360 0x82b32fb8
 {
 }
 
-void ITriggerAISound::InitInLevel() // FUNCTION: SHH 0x10e37ca0
+void ITriggerAISound::InitInLevel() // FUNCTION: SHH 0x10e37ca0 // FUNCTION: SHH360 0x82b332c8
 {
 	Parent::InitInLevel();
 
@@ -36,7 +36,7 @@ void ITriggerAISound::InitInLevel() // FUNCTION: SHH 0x10e37ca0
 	}
 }
 
-void ITriggerAISound::Trigger() // FUNCTION: SHH 0x10e37d20
+void ITriggerAISound::Trigger() // FUNCTION: SHH 0x10e37d20 // FUNCTION: SHH360 0x82b33330
 {
 	Parent::Trigger();
 
@@ -51,7 +51,7 @@ void ITriggerAISound::Trigger() // FUNCTION: SHH 0x10e37d20
 	}
 }
 
-EAIStimulusType ITriggerAISound::GetStimType() // FUNCTION: SHH 0x10e37db0
+EAIStimulusType ITriggerAISound::GetStimType() // FUNCTION: SHH 0x10e37db0 // FUNCTION: SHH360 0x82b32de0
 {
 	EAIStimulusType eType = STIMTYPE_INVALID;
 	if (m_iStimType > 0)
@@ -63,7 +63,7 @@ EAIStimulusType ITriggerAISound::GetStimType() // FUNCTION: SHH 0x10e37db0
 
 }
 
-void ITriggerAISound::Prop_Serialize() // FUNCTION: SHH 0x10e37df0
+void ITriggerAISound::Prop_Serialize() // FUNCTION: SHH 0x10e37df0 // FUNCTION: SHH360 0x82b33540
 {
 	Parent::Prop_Serialize();
 
@@ -96,7 +96,7 @@ void ITriggerAISound::SlayEd_Select(bool bSelected) // FUNCTION: SHH 0x10e38050
 }
 
 
-void ITriggerAISound::LoadStimulusTypes() // FUNCTION: SHH 0x10e38070
+void ITriggerAISound::LoadStimulusTypes() // FUNCTION: SHH 0x10e38070 // FUNCTION: SHH360 0x82b333c0
 {
 	if (sm_dStimTypeNames.Length() <= 1)
 	{
@@ -117,8 +117,8 @@ void ITriggerAISound::LoadStimulusTypes() // FUNCTION: SHH 0x10e38070
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10e383a0 ??_EITriggerAISound@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e38730 ??_G?$TScriptDefTemplate@UITriggerAISound@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e383e0 ?CreateInstance@?$TScriptDefTemplate@UITriggerAISound@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10e38560 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerAISound@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e38590 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerAISound@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10e383a0 ??_EITriggerAISound@@UAEPAXI@Z // FUNCTION: SHH360 0x82b33278
+// FUNCTION: SHH 0x10e38730 ??_G?$TScriptDefTemplate@UITriggerAISound@@@@UAEPAXI@Z // STUB: SHH360 0x82b32f30
+// FUNCTION: SHH 0x10e383e0 ?CreateInstance@?$TScriptDefTemplate@UITriggerAISound@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b32e58
+// FUNCTION: SHH 0x10e38560 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerAISound@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b33128
+// FUNCTION: SHH 0x10e38590 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerAISound@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b33160

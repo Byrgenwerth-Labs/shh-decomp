@@ -127,7 +127,7 @@ struct ILightEffect : public IEntity
 
 
 
-	INSTANCE_DECLARE(ILightEffect, IEntity, true) // FUNCTION: SHH 0x107c19d0 // FUNCTION: SHH 0x107c1a00 // FUNCTION: SHH 0x107c1a90 // FUNCTION: SHH 0x107c1ac0 // FUNCTION: SHH 0x107c1ae0
+	INSTANCE_DECLARE(ILightEffect, IEntity, true) // FUNCTION: SHH 0x107c19d0 // FUNCTION: SHH 0x107c1a00 // FUNCTION: SHH 0x107c1a90 // FUNCTION: SHH 0x107c1ac0 // FUNCTION: SHH 0x107c1ae0 // FUNCTION: SHH360 0x826fc4a8 // FUNCTION: SHH360 0x826fc4e0 // FUNCTION: SHH360 0x826fc570 // FUNCTION: SHH360 0x826fb6a0 // FUNCTION: SHH360 0x826fb6b0
 	virtual void Prop_Serialize(); // ilighteffectsmanager.cpp:1352
 	ILightEffect(); // ilighteffectsmanager.cpp:1359
 	bool m_bSerializeOutLightFX;
@@ -148,7 +148,7 @@ struct ILightEffectsManager : public IEntity
 
 
 
-	INSTANCE_DECLARE(ILightEffectsManager, IEntity, true) // FUNCTION: SHH 0x107c1570 // FUNCTION: SHH 0x107c15a0 // FUNCTION: SHH 0x107c1630 // FUNCTION: SHH 0x107c1660 // FUNCTION: SHH 0x107c1680
+	INSTANCE_DECLARE(ILightEffectsManager, IEntity, true) // FUNCTION: SHH 0x107c1570 // FUNCTION: SHH 0x107c15a0 // FUNCTION: SHH 0x107c1630 // FUNCTION: SHH 0x107c1660 // FUNCTION: SHH 0x107c1680 // FUNCTION: SHH360 0x827002b0 // FUNCTION: SHH360 0x827002e8 // FUNCTION: SHH360 0x82700378 // FUNCTION: SHH360 0x82700298 // FUNCTION: SHH360 0x827002a8
 	int m_nRenderTemplateIndex;
 	unsigned int m_nextInstanceID;
 	TArray<TLightEffectTemplate> m_dLightEffectTemplates;

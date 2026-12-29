@@ -20,7 +20,7 @@
 
 
 
-TRndMaterial_BRDF::TRndMaterial_BRDF() // FUNCTION: SHH 0x1107e390
+TRndMaterial_BRDF::TRndMaterial_BRDF() // FUNCTION: SHH 0x1107e390 // STUB: SHH360 0x828989a0
 {
 	m_type = RND_MATERIAL_BRDF;
 	m_subTypeID = 0;
@@ -34,14 +34,14 @@ TRndMaterial_BRDF::TRndMaterial_BRDF() // FUNCTION: SHH 0x1107e390
 
 
 
-TRndMaterial_BRDF::~TRndMaterial_BRDF() // FUNCTION: SHH 0x1107e4e0
+TRndMaterial_BRDF::~TRndMaterial_BRDF() // FUNCTION: SHH 0x1107e4e0 // STUB: SHH360 0x82898a40
 {
 }
 
 
 
 
-void TRndMaterial_BRDF::LoadShaders() // FUNCTION: SHH 0x1107e500
+void TRndMaterial_BRDF::LoadShaders() // FUNCTION: SHH 0x1107e500 // STUB: SHH360 0x82899420
 {
 	LoadMaterialShaders("M_BRDF");
 }
@@ -49,14 +49,14 @@ void TRndMaterial_BRDF::LoadShaders() // FUNCTION: SHH 0x1107e500
 
 
 
-void TRndMaterial_BRDF::UnloadShaders() // FUNCTION: SHH 0x1107f0b0
+void TRndMaterial_BRDF::UnloadShaders() // FUNCTION: SHH 0x1107f0b0 // STUB: SHH360 0x82898a50
 {
 	UnloadMaterialShaders();
 }
 
 
 
-void TRndMaterial_BRDF::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x1107f2b0
+void TRndMaterial_BRDF::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x1107f2b0 // STUB: SHH360 0x82898a58
 {
 
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
@@ -78,7 +78,7 @@ void TRndMaterial_BRDF::LoadFromArchive(TArchive& archive, bool ignoreTextures) 
 
 
 
-void TRndMaterial_BRDF::Enable() // FUNCTION: SHH 0x1107f410
+void TRndMaterial_BRDF::Enable() // FUNCTION: SHH 0x1107f410 // STUB: SHH360 0x82899a40
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 	float normalAndParallaxScale[2];
@@ -132,18 +132,18 @@ void TRndMaterial_BRDF::Enable() // FUNCTION: SHH 0x1107f410
 
 
 
-void TRndMaterial_BRDF::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1107f7a0
+void TRndMaterial_BRDF::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1107f7a0 // STUB: SHH360 0x82898b28
 {
 	AttachCommonToRenderable(pRenderable);
 }
 
 
 
-void TRndMaterial_BRDF::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1107f7c0
+void TRndMaterial_BRDF::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1107f7c0 // STUB: SHH360 0x82898b30
 {
 }
 
-inline void TRndMaterial_BRDF::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x11080a50
+inline void TRndMaterial_BRDF::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x11080a50 // STUB: SHH360 0x8289ad30
 {
 #include "RndVisualHintProcess.hpp"
 }
@@ -153,7 +153,7 @@ inline void TRndMaterial_BRDF::ProcessVisualHints(TRndRenderable* pRenderable, b
 
 
 
-void TRndMaterial_BRDF::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1107f7d0
+void TRndMaterial_BRDF::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1107f7d0 // STUB: SHH360 0x8289bf10
 {
 	const TRndRenderableType renderableType = pRenderable->GetRenderableType();
 	const TRndMode mode = TRndDriver::GetRenderMode();
@@ -188,7 +188,7 @@ void TRndMaterial_BRDF::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x1
 }
 
 
-// FUNCTION: SHH 0x1107ff40 ??_ETRndMaterial_BRDF@@UAEPAXI@Z
+// FUNCTION: SHH 0x1107ff40 ??_ETRndMaterial_BRDF@@UAEPAXI@Z // STUB: SHH360 0x828993c0
 
 
 

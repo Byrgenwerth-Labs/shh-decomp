@@ -68,7 +68,7 @@ struct TSequenceMapping
 	TSequenceMapping() : m_sequence(0), m_baseIndex(-1) {}
 	TSequenceMapping(const char* name, scripting::TSequence* seq, int baseIndex) : m_name(TIDStringLiteral(name)), m_sequence(seq), m_baseIndex(baseIndex) {}
 	bool IsValid() const { return m_sequence != 0; }
-	TIDString GetName() const { return m_name; } // FUNCTION: SHH 0x105b1fc0 // Verify the copy and return of the mapped name in the animation unit.
+	TIDString GetName() const { return m_name; } // FUNCTION: SHH 0x105b1fc0 // Verify the copy and return of the mapped name in the animation unit. // FUNCTION: SHH360 0x825903c0
 	scripting::TSequence* GetSequence() const { return m_sequence; }
 	void SetSequence(scripting::TSequence* seq) { m_sequence = seq; }
 	int GetBaseIndex() const { return m_baseIndex; }
@@ -160,29 +160,29 @@ namespace scripting
 struct TScriptCharacter : public TRTTI
 {
 	static TTypeInfoPrim GetRTTI() { return TTypeInfoPrim("TScriptCharacter", sizeof("TScriptCharacter"), 0); }
-	virtual TTypeInfoPrim GetTypeInfo() const { return GetRTTI(); } // FUNCTION: SHH 0x1119d5d0
+	virtual TTypeInfoPrim GetTypeInfo() const { return GetRTTI(); } // FUNCTION: SHH 0x1119d5d0 // STUB: SHH360 0x827f8a30
 	typedef TRTTI Parent;
-	virtual bool IsTypeOf(TTypeInfoPrim aTypeInfo) const { return GetRTTI() == aTypeInfo || TRTTI::IsTypeOf(aTypeInfo); } // FUNCTION: SHH 0x108d0670
-	virtual TTypeInfoPrim GetParentTypeInfo() const { return Parent::GetRTTI(); } // FUNCTION: SHH 0x1119d600
-	virtual const char* GetTypeName() { return "TScriptCharacter"; } // FUNCTION: SHH 0x1119d630
-	virtual void InitLevelSpecific() {} // FUNCTION: SHH 0x108d0090
+	virtual bool IsTypeOf(TTypeInfoPrim aTypeInfo) const { return GetRTTI() == aTypeInfo || TRTTI::IsTypeOf(aTypeInfo); } // FUNCTION: SHH 0x108d0670 // STUB: SHH360 0x827f8a68
+	virtual TTypeInfoPrim GetParentTypeInfo() const { return Parent::GetRTTI(); } // FUNCTION: SHH 0x1119d600 // FUNCTION: SHH360 0x827f8b00
+	virtual const char* GetTypeName() { return "TScriptCharacter"; } // FUNCTION: SHH 0x1119d630 // FUNCTION: SHH360 0x827f8918
+	virtual void InitLevelSpecific() {} // FUNCTION: SHH 0x108d0090 // FUNCTION: SHH360 0x827f8928
 	virtual void OnMapUnload();
 	virtual void InitInLevel();
 	virtual void Tick(float elapsed);
-	virtual void PreCache() {} // FUNCTION: SHH 0x1119d650
-	virtual void PreCacheLevelSpecific() {} // FUNCTION: SHH 0x108d00a0
-	virtual void StartFX() {} // FUNCTION: SHH 0x1119d660
-	virtual void StopFX() {} // FUNCTION: SHH 0x1119d670
-	virtual const char* GetScriptName() const { return "base"; } // FUNCTION: SHH 0x1119d680
+	virtual void PreCache() {} // FUNCTION: SHH 0x1119d650 // FUNCTION: SHH360 0x827f8930
+	virtual void PreCacheLevelSpecific() {} // FUNCTION: SHH 0x108d00a0 // FUNCTION: SHH360 0x827f8938
+	virtual void StartFX() {} // FUNCTION: SHH 0x1119d660 // FUNCTION: SHH360 0x827f8940
+	virtual void StopFX() {} // FUNCTION: SHH 0x1119d670 // FUNCTION: SHH360 0x827f8948
+	virtual const char* GetScriptName() const { return "base"; } // FUNCTION: SHH 0x1119d680 // FUNCTION: SHH360 0x827f8950
 	virtual void GetHierarchyNames(TArray<char const *>& names);
 	virtual void SetState(int nextState, bool setAnim);
 	virtual void SwitchState(int score, bool setAnim);
-	virtual bool Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) { return false; } // FUNCTION: SHH 0x1119d6d0
+	virtual bool Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) { return false; } // FUNCTION: SHH 0x1119d6d0 // FUNCTION: SHH360 0x827f8960
 	enum
 	{
 		MaxSequences = 33,
 	};
-	virtual bool IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) { return true; } // FUNCTION: SHH 0x1119d6f0
+	virtual bool IsMoveConditionMet(unsigned int moveCondition, float damage, unsigned int hitLocation, int stun) { return true; } // FUNCTION: SHH 0x1119d6f0 // FUNCTION: SHH360 0x827f8968
 	static bool s_transed[33];
 	scripting::TPendingTransForGrappleReactor m_pendingTransForGrappleReactor;
 	TCharScriptData* m_scriptData;
@@ -190,11 +190,11 @@ struct TScriptCharacter : public TRTTI
 	virtual ~TScriptCharacter();
 protected: scripting::TStickyCapsule* GetStickyCapDef(const TIDString& name);
 	friend struct ICharacter; friend TScriptCharacter* CreateScript(ICharacter* owner); virtual void Setup(ICharacter* owner);
-	virtual void InitCollision() {} void InitStates(); // FUNCTION: SHH 0x108d05b0
-	virtual void InitStickyCapsules() {} // FUNCTION: SHH 0x108cfc40
+	virtual void InitCollision() {} void InitStates(); // FUNCTION: SHH 0x108d05b0 // FUNCTION: SHH360 0x827f8970
+	virtual void InitStickyCapsules() {} // FUNCTION: SHH 0x108cfc40 // FUNCTION: SHH360 0x827f8978
 	virtual void TickScript(float elapsed);
 	virtual void AddState(scripting::TScriptState* state);
-	virtual void AddStates() {} // FUNCTION: SHH 0x1119d710
+	virtual void AddStates() {} // FUNCTION: SHH 0x1119d710 // FUNCTION: SHH360 0x827f8980
 	TScriptCharacter(scripting::TScriptCharacterDef* scriptDef);
 	scripting::TScriptCharacterInfo* m_classInfo;
 	int m_currentState;
@@ -205,8 +205,8 @@ protected: scripting::TStickyCapsule* GetStickyCapDef(const TIDString& name);
 	bool m_classInfoInitialized;
 	bool m_bEditorTick;
 public:
-	virtual void SetupClassInfo() {} // FUNCTION: SHH 0x1119d720
-	virtual void InitClassInfo() {} // FUNCTION: SHH 0x1119d730
+	virtual void SetupClassInfo() {} // FUNCTION: SHH 0x1119d720 // FUNCTION: SHH360 0x827f8988
+	virtual void InitClassInfo() {} // FUNCTION: SHH 0x1119d730 // FUNCTION: SHH360 0x827f8990
 	virtual void InitScript();
 	virtual void HandleAction(EAIActionType eAction, EAIScriptEvent eEvent, float fTimeInAction, float fElapsedFrame, TAIBrain& Brain, bool bInterrupted);
 	virtual bool CheckActionPreconditions(EAIActionType eAction, TAIBrain& Brain);
@@ -313,8 +313,8 @@ public: TSequence* GetPrimarySequence() const { return m_sequences[0]; }
 	void Setup3AnimBlend(float ratio); void Setup4AnimAndCenterBlend(float movex, float movey, float& lastx, float& lasty, float innerRadius, float elapsed, float smoothness);
 	void SetIMSReturnSeq(short retSeq);
 	short GetIMSReturnSeq();
-	int GetAnimTick(int slot) const { return static_cast<int>(GetSeqPtrAtSlot(slot)->GetRemappedAnimationFrame(m_frameManagers[slot].GetFrame())); } // FUNCTION: SHH 0x10197cb0
-	int GetTweenTick(int slot) const { if (m_frameManagers[slot].IsTweening() && m_frameManagers[slot].GetTweenAnimSpeed() == 0.0f) return TTickTime::TimeToTicks(m_frameManagers[slot].GetTween() - m_frameManagers[slot].GetTweenLength()); else return static_cast<int>(m_frameManagers[slot].GetFrame()); } // FUNCTION: SHH 0x105b1e90
+	int GetAnimTick(int slot) const { return static_cast<int>(GetSeqPtrAtSlot(slot)->GetRemappedAnimationFrame(m_frameManagers[slot].GetFrame())); } // FUNCTION: SHH 0x10197cb0 // STUB: SHH360 0x822a12b8
+	int GetTweenTick(int slot) const { if (m_frameManagers[slot].IsTweening() && m_frameManagers[slot].GetTweenAnimSpeed() == 0.0f) return TTickTime::TimeToTicks(m_frameManagers[slot].GetTween() - m_frameManagers[slot].GetTweenLength()); else return static_cast<int>(m_frameManagers[slot].GetFrame()); } // FUNCTION: SHH 0x105b1e90 // FUNCTION: SHH360 0x825903e0
 	int Sequence_GetTweenTick(int slot);
 	float Sequence_GetTime(int slot);
 	float Sequence_GetTotalElapsed(int slot);
@@ -324,11 +324,11 @@ public: TSequence* GetPrimarySequence() const { return m_sequences[0]; }
 	void Grapple_Grab(bool bKeepAtSameHeight, bool bDontAllowAttakerMovement, bool bSetMinimumY);
 	void Grapple_Release(); int Grapple_Target();
 	bool Inventory_EquipID(int PickupId, bool bInstantEquip, const char* meshName, bool secondary);
-	TSequence* CurSequence_Get(int slot); static void MarkTransed(int slot) { ASSERTMSG(slot >= 0 && slot < MaxSequences, TErrorString("Invalid sequence slot accessing s_transed talk to Neal or Bill")); s_transed[slot] = true; } static void ClearTransed() { for (int i = 0; i < MaxSequences; ++i) s_transed[i] = false; } // FUNCTION: SHH 0x1119dae0
+	TSequence* CurSequence_Get(int slot); static void MarkTransed(int slot) { ASSERTMSG(slot >= 0 && slot < MaxSequences, TErrorString("Invalid sequence slot accessing s_transed talk to Neal or Bill")); s_transed[slot] = true; } static void ClearTransed() { for (int i = 0; i < MaxSequences; ++i) s_transed[i] = false; } // FUNCTION: SHH 0x1119dae0 // FUNCTION: SHH360 0x827f00f8
 	TSequence* GetSeqPtr(short index) const { return index < 0 ? 0 : GetMySequence(index).GetSequence(); } TSequence* GetDefaultSeqPtr(short index) const { return index < 0 ? 0 : TSequenceTable::GetSequence(index); }
 	const scripting::TSequenceMapping& GetMySequence(short index) const { return m_mySequences.At(index); }
 	bool IsCurSequence(TSequence* seqPtr) { return CurSequence_Get(0) == seqPtr; }
-	bool IsCurSequence(short seqIndex) { return CurSequence_Get(0) == GetSeqPtr(seqIndex); } // FUNCTION: SHH 0x105ed340
+	bool IsCurSequence(short seqIndex) { return CurSequence_Get(0) == GetSeqPtr(seqIndex); } // FUNCTION: SHH 0x105ed340 // FUNCTION: SHH360 0x825bf2d0
 	void ResetTargetingBone(int targetID);
 	void CharacterBound_SetParams(float Radius, float Height, bool bCharIsUpsideDown);
 	void CharacterBound_SetParams(const TVector& ep1, const TVector& ep2, float Radius, bool bCharIsUpsideDown);
@@ -340,7 +340,7 @@ public: TSequence* GetPrimarySequence() const { return m_sequences[0]; }
 	float CombatBound_GetHeight();
 	float CombatBound_GetRadius();
 	void RenderBound_Reset();
-	void RenderBound_SetOffset(const TVector& vOffset); static bool HasTransed(int slot) { ASSERTMSG(slot >= 0 && slot < MaxSequences, TErrorString("Invalid sequence slot accessing s_transed talk to Neal or Bill")); return s_transed[slot]; } // FUNCTION: SHH 0x111a98f0
+	void RenderBound_SetOffset(const TVector& vOffset); static bool HasTransed(int slot) { ASSERTMSG(slot >= 0 && slot < MaxSequences, TErrorString("Invalid sequence slot accessing s_transed talk to Neal or Bill")); return s_transed[slot]; } // FUNCTION: SHH 0x111a98f0 // FUNCTION: SHH360 0x827fa630
 	void ClearImmunity(int options);
 	int AnimCam_Load(const char* filename);
 	bool AnimCam_PreCache(const char* filename);
@@ -507,7 +507,7 @@ public: TSequence* GetPrimarySequence() const { return m_sequences[0]; }
 	bool Target_CurSequence_Named(const char* name, int optionalID);
 	void Damage_Kill();
 	bool IsNextSequence(TSequence* seqPtr) { return NextSequence_Get() == seqPtr; }
-	bool IsNextSequence(short seqIndex) { return NextSequence_Get() == GetSeqPtr(seqIndex); } // FUNCTION: SHH 0x10a095d0
+	bool IsNextSequence(short seqIndex) { return NextSequence_Get() == GetSeqPtr(seqIndex); } // FUNCTION: SHH 0x10a095d0 // FUNCTION: SHH360 0x82d52d78
 	void ResetIntendedFacingDir();
 	bool Anim_Translate(bool enabled, bool yOnly, bool RotationOnly);
 	void IMS_MeshAnimation(const char* MeshAnimationName, bool bPlayBackward, int skip, int lowFrame, int highFrame, float speed, float tween, bool bSyncToCharacter, bool bLoopingIfNotSynced);

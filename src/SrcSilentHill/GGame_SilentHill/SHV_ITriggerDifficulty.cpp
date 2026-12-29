@@ -6,9 +6,9 @@
 
 
 
-INSTANCE_IMPLEMENT(ITriggerDifficulty, ITrigger) // FUNCTION: SHH 0x10e38780 // FUNCTION: SHH 0x10e38790 // FUNCTION: SHH 0x10e387a0 // FUNCTION: SHH 0x10e387b0 // FUNCTION: SHH 0x10e387c0
+INSTANCE_IMPLEMENT(ITriggerDifficulty, ITrigger) // FUNCTION: SHH 0x10e38780 // FUNCTION: SHH 0x10e38790 // FUNCTION: SHH 0x10e387a0 // FUNCTION: SHH 0x10e387b0 // FUNCTION: SHH 0x10e387c0 // FUNCTION: SHH360 0x82b33608 // FUNCTION: SHH360 0x82b33618 // FUNCTION: SHH360 0x82b33628 // FUNCTION: SHH360 0x82b33630 // STUB: SHH360 0x82b33640
 
-void ITriggerDifficulty::Prop_Serialize() // FUNCTION: SHH 0x10e38800
+void ITriggerDifficulty::Prop_Serialize() // FUNCTION: SHH 0x10e38800 // FUNCTION: SHH360 0x82b33670
 {
 	Parent::Prop_Serialize();
 	const char* difficultyNames[] = { "Normal", "Hard" };
@@ -17,7 +17,7 @@ void ITriggerDifficulty::Prop_Serialize() // FUNCTION: SHH 0x10e38800
 		->SetHelpText("Triggers are only sent if the difficulty is equal to this level.\n");
 }
 
-bool ITriggerDifficulty::ShouldObjectRespondToTrigger() // FUNCTION: SHH 0x10e38860
+bool ITriggerDifficulty::ShouldObjectRespondToTrigger() // FUNCTION: SHH 0x10e38860 // STUB: SHH360 0x82b336f0
 {
 	if (m_difficulty != static_cast<unsigned int>(IStandard->base.pIF->pDynamicParams->nDifficultyLevel))
 		return false;
@@ -35,7 +35,7 @@ const char* ITriggerDifficulty::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10e38d90 ??_GITriggerDifficulty@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e38dd0 ??_G?$TScriptDefTemplate@UITriggerDifficulty@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e388f0 ?CreateInstance@?$TScriptDefTemplate@UITriggerDifficulty@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10e38a70 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerDifficulty@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10e38aa0 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerDifficulty@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x10e38dd0 ??_G?$TScriptDefTemplate@UITriggerDifficulty@@@@UAEPAXI@Z // STUB: SHH360 0x82b33958
+// FUNCTION: SHH 0x10e388f0 ?CreateInstance@?$TScriptDefTemplate@UITriggerDifficulty@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b33778
+// FUNCTION: SHH 0x10e38a70 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerDifficulty@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b339a8
+// FUNCTION: SHH 0x10e38aa0 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerDifficulty@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b33850

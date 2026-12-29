@@ -35,7 +35,7 @@ static TRndStructPool<TRndCamID> s_IDPool; // GLOBAL: SHH 0x11e06bcc
 
 
 
-void TRndCamID::Init() // FUNCTION: SHH 0x110de3a0
+void TRndCamID::Init() // FUNCTION: SHH 0x110de3a0 // FUNCTION: SHH360 0x82910288
 {
 	s_id = 0;
 	s_IDPool.Init(128, RND_STRUCTPOOLFLAG_ALLOWARRAYBACKDOOR);
@@ -46,20 +46,20 @@ void TRndCamID::Init() // FUNCTION: SHH 0x110de3a0
 }
 
 
-void TRndCamID::Shutdown() // FUNCTION: SHH 0x110de3e0
+void TRndCamID::Shutdown() // FUNCTION: SHH 0x110de3e0 // FUNCTION: SHH360 0x829102d8
 {
 	s_IDPool.Shutdown();
 	s_clonedCameras.Shutdown();
 }
 
 
-TRndCameraBase* TRndCamID::GetCameraFromID(int id) // FUNCTION: SHH 0x110de400
+TRndCameraBase* TRndCamID::GetCameraFromID(int id) // FUNCTION: SHH 0x110de400 // FUNCTION: SHH360 0x8290cb48
 {
 	return s_IDPool[id].m_pCamera;
 }
 
 
-TRndCameraBase::TRndCameraBase() // FUNCTION: SHH 0x110de420
+TRndCameraBase::TRndCameraBase() // FUNCTION: SHH 0x110de420 // FUNCTION: SHH360 0x8290bb98
 {
 	m_matrix.Identity();
 	m_viewMatrix.Identity();
@@ -78,7 +78,7 @@ TRndCameraBase::TRndCameraBase() // FUNCTION: SHH 0x110de420
 }
 
 
-TRndCamera::TRndCamera(unsigned short camUsageFlags) // FUNCTION: SHH 0x110de590
+TRndCamera::TRndCamera(unsigned short camUsageFlags) // FUNCTION: SHH 0x110de590 // STUB: SHH360 0x8290f288
 {
 	SetCamUsage(camUsageFlags);
 
@@ -111,18 +111,18 @@ TRndCamera::TRndCamera(unsigned short camUsageFlags) // FUNCTION: SHH 0x110de590
 }
 
 
-TRndCameraBase::~TRndCameraBase() // FUNCTION: SHH 0x110de830
+TRndCameraBase::~TRndCameraBase() // FUNCTION: SHH 0x110de830 // STUB: SHH360 0x8290de80
 {
 	ReleaseID();
 }
 
 
-TRndCamera::~TRndCamera() // FUNCTION: SHH 0x110de890
+TRndCamera::~TRndCamera() // FUNCTION: SHH 0x110de890 // STUB: SHH360 0x8290dec0
 {
 }
 
 
-void TRndCamera::MarkForDeletion() // FUNCTION: SHH 0x110de8b0
+void TRndCamera::MarkForDeletion() // FUNCTION: SHH 0x110de8b0 // FUNCTION: SHH360 0x82910328
 {
 	ASSERTMSG(((m_usageFlags & RND_CAMUSAGE_PROJECTOR)==0) && ((m_usageFlags & RND_CAMUSAGE_POINTLIGHT)==0), "Cannot call this Delete for lights!");
 
@@ -131,7 +131,7 @@ void TRndCamera::MarkForDeletion() // FUNCTION: SHH 0x110de8b0
 
 
 
-void TRndCamera::DeleteDeferredCameras() // FUNCTION: SHH 0x110de980
+void TRndCamera::DeleteDeferredCameras() // FUNCTION: SHH 0x110de980 // STUB: SHH360 0x8290f490
 {
 	for (unsigned int i = 0; i < s_deferredCameraDeleteList.Length(); ++i)
 	{
@@ -169,7 +169,7 @@ void TRndCamera::DeleteDeferredCameras() // FUNCTION: SHH 0x110de980
 }
 
 
-void TRndCamera::SetCamUsage(unsigned short camUsageFlags) // FUNCTION: SHH 0x110deaa0
+void TRndCamera::SetCamUsage(unsigned short camUsageFlags) // FUNCTION: SHH 0x110deaa0 // FUNCTION: SHH360 0x8290bcf8
 {
 	if (camUsageFlags & RND_CAMERA_2D)
 	{
@@ -187,7 +187,7 @@ void TRndCamera::SetCamUsage(unsigned short camUsageFlags) // FUNCTION: SHH 0x11
 }
 
 
-void TRndCameraBase::_SetFOV(const float fov) // FUNCTION: SHH 0x110deb20
+void TRndCameraBase::_SetFOV(const float fov) // FUNCTION: SHH 0x110deb20 // FUNCTION: SHH360 0x8290bd58
 {
 	if (m_projection.m_fov != fov)
 	{
@@ -197,7 +197,7 @@ void TRndCameraBase::_SetFOV(const float fov) // FUNCTION: SHH 0x110deb20
 }
 
 
-void TRndCamera::SetViewport(const TRectangle& dimensions) // FUNCTION: SHH 0x110deb70
+void TRndCamera::SetViewport(const TRectangle& dimensions) // FUNCTION: SHH 0x110deb70 // STUB: SHH360 0x8290cb78
 {
 	m_viewport = dimensions;
 	if (!(m_dependencyFlags & 1))
@@ -210,7 +210,7 @@ void TRndCamera::SetViewport(const TRectangle& dimensions) // FUNCTION: SHH 0x11
 }
 
 
-void TRndCamera::SetTextureViewport(const TRectangle& dimensions) // FUNCTION: SHH 0x110debf0
+void TRndCamera::SetTextureViewport(const TRectangle& dimensions) // FUNCTION: SHH 0x110debf0 // FUNCTION: SHH360 0x8290bd78
 {
 	m_textureViewport = dimensions;
 	m_bIsDirty = true;
@@ -218,7 +218,7 @@ void TRndCamera::SetTextureViewport(const TRectangle& dimensions) // FUNCTION: S
 }
 
 
-void TRndCameraBase::_SetAspectRatio(const float aspectRatio) // FUNCTION: SHH 0x110dec30
+void TRndCameraBase::_SetAspectRatio(const float aspectRatio) // FUNCTION: SHH 0x110dec30 // FUNCTION: SHH360 0x8290bda8
 {
 	if (m_projection.m_aspect != aspectRatio)
 	{
@@ -230,7 +230,7 @@ void TRndCameraBase::_SetAspectRatio(const float aspectRatio) // FUNCTION: SHH 0
 }
 
 
-void TRndCameraBase::_SetNearClip(const float innear) // FUNCTION: SHH 0x110dec90
+void TRndCameraBase::_SetNearClip(const float innear) // FUNCTION: SHH 0x110dec90 // FUNCTION: SHH360 0x8290bdd0
 {
 	if (m_projection.m_near != innear)
 	{
@@ -242,7 +242,7 @@ void TRndCameraBase::_SetNearClip(const float innear) // FUNCTION: SHH 0x110dec9
 }
 
 
-void TRndCamera::SetDepthRange(const float minz, const float maxz) // FUNCTION: SHH 0x110ded10
+void TRndCamera::SetDepthRange(const float minz, const float maxz) // FUNCTION: SHH 0x110ded10 // STUB: SHH360 0x8290be18
 {
 	m_projection.m_minz = minz;
 	m_projection.m_maxz = maxz;
@@ -270,7 +270,7 @@ void TRndCamera::SetDepthRange(const float minz, const float maxz) // FUNCTION: 
 }
 
 
-void TRndCamera::SetClearFunction(const unsigned char flags, const TColor colour, const float depth, const unsigned int stencil) // FUNCTION: SHH 0x110ded80
+void TRndCamera::SetClearFunction(const unsigned char flags, const TColor colour, const float depth, const unsigned int stencil) // FUNCTION: SHH 0x110ded80 // FUNCTION: SHH360 0x8290be40
 {
 	m_clearFlags = flags;
 	m_clearColour = colour;
@@ -279,13 +279,13 @@ void TRndCamera::SetClearFunction(const unsigned char flags, const TColor colour
 }
 
 
-void TRndCamera::SetClearColor(const TColor colour) // FUNCTION: SHH 0x110dedd0
+void TRndCamera::SetClearColor(const TColor colour) // FUNCTION: SHH 0x110dedd0 // FUNCTION: SHH360 0x8290be78
 {
 	m_clearColour = colour;
 }
 
 
-void TRndCameraBase::_SetLookAtMatrix(const TVector& orig, const TVector& target) // FUNCTION: SHH 0x110dedf0
+void TRndCameraBase::_SetLookAtMatrix(const TVector& orig, const TVector& target) // FUNCTION: SHH 0x110dedf0 // STUB: SHH360 0x8290df00
 {
 	m_bIsDirty = true;
 	TMatrix4& viewMtx = m_matrix;
@@ -306,7 +306,7 @@ void TRndCameraBase::_SetLookAtMatrix(const TVector& orig, const TVector& target
 }
 
 
-void TRndCameraBase::_SetFarClip(const float infar) // FUNCTION: SHH 0x110df060
+void TRndCameraBase::_SetFarClip(const float infar) // FUNCTION: SHH 0x110df060 // FUNCTION: SHH360 0x8290bea0
 {
 	if (m_projection.m_far != infar)
 	{
@@ -317,7 +317,7 @@ void TRndCameraBase::_SetFarClip(const float infar) // FUNCTION: SHH 0x110df060
 }
 
 
-void TRndCameraBase::AllocID() // FUNCTION: SHH 0x110df0b0
+void TRndCameraBase::AllocID() // FUNCTION: SHH 0x110df0b0 // FUNCTION: SHH360 0x8290cc80
 {
 	m_pCamID = s_IDPool.Alloc();
 
@@ -337,7 +337,7 @@ void TRndCameraBase::AllocID() // FUNCTION: SHH 0x110df0b0
 }
 
 
-void TRndCameraBase::ReleaseID() // FUNCTION: SHH 0x110df210
+void TRndCameraBase::ReleaseID() // FUNCTION: SHH 0x110df210 // STUB: SHH360 0x8290cd68
 {
 	TRndCameraBase* pOwner = m_pOwner;
 	if (pOwner && pOwner->m_pCamID)
@@ -353,20 +353,20 @@ void TRndCameraBase::ReleaseID() // FUNCTION: SHH 0x110df210
 }
 
 
-void TRndCamera::EnableGPUClipPlane(unsigned char clipPlaneID, const TPlane& plane) // FUNCTION: SHH 0x110df290
+void TRndCamera::EnableGPUClipPlane(unsigned char clipPlaneID, const TPlane& plane) // FUNCTION: SHH 0x110df290 // FUNCTION: SHH360 0x8290bec0
 {
 	m_gpuClipPlaneMask |= (1U << clipPlaneID);
 	m_gpuClipPlanes[clipPlaneID] = plane;
 }
 
 
-void TRndCamera::DisableGPUClipPlane(unsigned char clipPlaneID) // FUNCTION: SHH 0x110df2f0
+void TRndCamera::DisableGPUClipPlane(unsigned char clipPlaneID) // FUNCTION: SHH 0x110df2f0 // FUNCTION: SHH360 0x8290bef8
 {
 	m_gpuClipPlaneMask &= ~(1U << clipPlaneID);
 }
 
 
-bool TRndCamera::GetGPUClipPlane(unsigned char clipPlaneID, TPlane& plane) // FUNCTION: SHH 0x110df320
+bool TRndCamera::GetGPUClipPlane(unsigned char clipPlaneID, TPlane& plane) // FUNCTION: SHH 0x110df320 // STUB: SHH360 0x8290bf18
 {
 	if (m_gpuClipPlaneMask & (1U << clipPlaneID))
 	{
@@ -378,7 +378,7 @@ bool TRndCamera::GetGPUClipPlane(unsigned char clipPlaneID, TPlane& plane) // FU
 		return false;
 	}
 }
-void TRndCamera::Update() // FUNCTION: SHH 0x110df380
+void TRndCamera::Update() // FUNCTION: SHH 0x110df380 // STUB: SHH360 0x8290f820
 {
 	ASSERTMSG(m_projection.m_near < m_projection.m_far, TErrorString("Invalid camera data! Near %f, Far %f\n", m_projection.m_near, m_projection.m_far));
 
@@ -496,7 +496,7 @@ void TRndCamera::Update() // FUNCTION: SHH 0x110df380
 
 
 
-void TRndCamera::BuildProjectionMatrix(float& xScale, float& yScale) // FUNCTION: SHH 0x110dfae0
+void TRndCamera::BuildProjectionMatrix(float& xScale, float& yScale) // FUNCTION: SHH 0x110dfae0 // STUB: SHH360 0x8290bf68
 {
 	float Q1 = 1.0f;
 	float Q2 = 0.0f;
@@ -557,7 +557,7 @@ void TRndCamera::BuildProjectionMatrix(float& xScale, float& yScale) // FUNCTION
 
 
 
-void TRndCameraBase::BuildClipPlanes(TPlane* pClipPlanes, const float xScale, const float yScale, const float nearScale, const float farScale) // FUNCTION: SHH 0x110dfd00
+void TRndCameraBase::BuildClipPlanes(TPlane* pClipPlanes, const float xScale, const float yScale, const float nearScale, const float farScale) // FUNCTION: SHH 0x110dfd00 // STUB: SHH360 0x8290e110
 {
 	TMatrix4 tmpMtxNoTrans(m_matrix);
 	tmpMtxNoTrans.rl.x = 0.0f;
@@ -656,7 +656,7 @@ void TRndCameraBase::BuildClipPlanes(TPlane* pClipPlanes, const float xScale, co
 }
 
 
-void TRndCamera::BuildClipPlanesAndFrustumBox(const float xScale, const float yScale) // FUNCTION: SHH 0x110e0910
+void TRndCamera::BuildClipPlanesAndFrustumBox(const float xScale, const float yScale) // FUNCTION: SHH 0x110e0910 // FUNCTION: SHH360 0x8290ea70
 {
 	BuildClipPlanes(m_clipPlanes, xScale, yScale, m_projection.m_near + 0.05f, m_projection.m_far);
 	BuildFrustumBox(m_projection.m_near + 0.05f, m_projection.m_far, m_frustumPoints);
@@ -672,7 +672,7 @@ void TRndCamera::BuildClipPlanesAndFrustumBox(const float xScale, const float yS
 
 
 
-void TRndCamera::BuildFrustumBox(const float nearPlane, const float farPlane, TVector* pBox) // FUNCTION: SHH 0x110e09b0
+void TRndCamera::BuildFrustumBox(const float nearPlane, const float farPlane, TVector* pBox) // FUNCTION: SHH 0x110e09b0 // STUB: SHH360 0x8290cf18
 {
 	if (m_bIsDirty)
 		Update();
@@ -722,7 +722,7 @@ void TRndCamera::BuildFrustumBox(const float nearPlane, const float farPlane, TV
 
 
 
-bool TRndCamera::ProjectWorld2Screen(TVector2& screenPoint, const TVector& worldPoint, const bool ignoreFrustrum) // FUNCTION: SHH 0x110e1080
+bool TRndCamera::ProjectWorld2Screen(TVector2& screenPoint, const TVector& worldPoint, const bool ignoreFrustrum) // FUNCTION: SHH 0x110e1080 // STUB: SHH360 0x8290d3f0
 {
 	if (m_bIsDirty)
 		Update();
@@ -764,7 +764,7 @@ bool TRndCamera::ProjectWorld2Screen(TVector2& screenPoint, const TVector& world
 
 
 
-void TRndCamera::ProjectScreen2World(TVector& worldPoint, const TVector2& screenPoint, const bool clipNearDepth, const float depth) // FUNCTION: SHH 0x110e1330
+void TRndCamera::ProjectScreen2World(TVector& worldPoint, const TVector2& screenPoint, const bool clipNearDepth, const float depth) // FUNCTION: SHH 0x110e1330 // STUB: SHH360 0x8290d5d0
 {
 	if (m_bIsDirty)
 		Update();
@@ -820,7 +820,7 @@ static bool CompareVFXLinks(TRndVFXLink* pLink0, TRndVFXLink* pLink1) // FUNCTIO
 }
 
 
-void TRndCameraVFX::AddVisualFX(TRndVFX* pFX) // FUNCTION: SHH 0x110e15d0
+void TRndCameraVFX::AddVisualFX(TRndVFX* pFX) // FUNCTION: SHH 0x110e15d0 // FUNCTION: SHH360 0x8290c118
 {
 	TRndVFXLink* pLink = m_pVFX;
 	while (pLink)
@@ -891,7 +891,7 @@ void TRndCameraVFX::AddVisualFX(TRndVFX* pFX) // FUNCTION: SHH 0x110e15d0
 
 
 
-TRndVFX* TRndCamera::GetVisualFX(TRndVFXType vfxType, const eFXPassType pass) // FUNCTION: SHH 0x110e1760
+TRndVFX* TRndCamera::GetVisualFX(TRndVFXType vfxType, const eFXPassType pass) // FUNCTION: SHH 0x110e1760 // FUNCTION: SHH360 0x8290c240
 {
 	TRndCameraVFX* pFXQueue = &m_vfx[pass];
 	TRndVFXLink* pLink = pFXQueue->m_pVFX;
@@ -909,7 +909,7 @@ TRndVFX* TRndCamera::GetVisualFX(TRndVFXType vfxType, const eFXPassType pass) //
 
 
 
-void TRndCamera::RemoveVisualFX(const TRndVFX* pFX) // FUNCTION: SHH 0x110e17c0
+void TRndCamera::RemoveVisualFX(const TRndVFX* pFX) // FUNCTION: SHH 0x110e17c0 // FUNCTION: SHH360 0x8290c280
 {
 	TRndCameraVFX* pPass = m_vfx;
 	int passCount = RND_CAMFXPASS_NUMPASSES;
@@ -945,7 +945,7 @@ void TRndCamera::RemoveVisualFX(const TRndVFX* pFX) // FUNCTION: SHH 0x110e17c0
 }
 
 
-void TRndCamera::ActivateVisualFX(const eFXPassType pass) // FUNCTION: SHH 0x110e1860
+void TRndCamera::ActivateVisualFX(const eFXPassType pass) // FUNCTION: SHH 0x110e1860 // STUB: SHH360 0x8290eac8
 {
 	if (!TRndDisplayManager::DebugRenderModeEnabled(RND_DEBUGMODE_NOFULLSCREENFX))
 	{
@@ -970,7 +970,7 @@ void TRndCamera::ActivateVisualFX(const eFXPassType pass) // FUNCTION: SHH 0x110
 
 
 
-void TRndCamera::AddToRenderList(unsigned int group) const // FUNCTION: SHH 0x110e18d0
+void TRndCamera::AddToRenderList(unsigned int group) const // FUNCTION: SHH 0x110e18d0 // STUB: SHH360 0x8290c300
 {
 	if (group != RND_INVALID_LISTID)
 	{
@@ -979,7 +979,7 @@ void TRndCamera::AddToRenderList(unsigned int group) const // FUNCTION: SHH 0x11
 }
 
 
-void TRndCamera::SyncFromRenderer() // FUNCTION: SHH 0x110e1900
+void TRndCamera::SyncFromRenderer() // FUNCTION: SHH 0x110e1900 // STUB: SHH360 0x8290c3d0
 {
 
 
@@ -1005,7 +1005,7 @@ void TRndCamera::SyncFromRenderer() // FUNCTION: SHH 0x110e1900
 
 
 
-template <class T> inline TRndVFX* DuplicateFX(T* pOriginal) // FUNCTION: SHH 0x110e3c50
+template <class T> inline TRndVFX* DuplicateFX(T* pOriginal) // FUNCTION: SHH 0x110e3c50 // FUNCTION: SHH360 0x8290ed48
 {
 	T* pDup = new (TRndStackPool::Alloc(sizeof(T), RND_MEM_ALIGN_16)) T;
 	pDup->UnRegister();
@@ -1019,7 +1019,7 @@ template <class T> inline TRndVFX* DuplicateFX(T* pOriginal) // FUNCTION: SHH 0x
 }
 
 
-void TRndCameraVFX::SynchronizeForMultithreading(TRndCameraVFX& original) // FUNCTION: SHH 0x110e1910
+void TRndCameraVFX::SynchronizeForMultithreading(TRndCameraVFX& original) // FUNCTION: SHH 0x110e1910 // FUNCTION: SHH360 0x8290fc70
 {
 	Reset();
 
@@ -1088,7 +1088,7 @@ void TRndCameraVFX::SynchronizeForMultithreading(TRndCameraVFX& original) // FUN
 }
 
 
-void TRndCamera::SyncToRenderer(TRndCameraBase* pOriginalBase) // FUNCTION: SHH 0x110e1a70
+void TRndCamera::SyncToRenderer(TRndCameraBase* pOriginalBase) // FUNCTION: SHH 0x110e1a70 // STUB: SHH360 0x8290fd70
 {
 
 
@@ -1139,7 +1139,7 @@ void TRndCamera::SyncToRenderer(TRndCameraBase* pOriginalBase) // FUNCTION: SHH 
 }
 
 
-TRndCamera* TRndCamera::CloneAndSynchronize() // FUNCTION: SHH 0x110e1a80
+TRndCamera* TRndCamera::CloneAndSynchronize() // FUNCTION: SHH 0x110e1a80 // STUB: SHH360 0x8290d7f0
 {
 	return this;
 
@@ -1165,37 +1165,37 @@ TRndCamera* TRndCamera::CloneAndSynchronize() // FUNCTION: SHH 0x110e1a80
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x110e2850 ??_GTRndCameraBase@@MAEPAXI@Z
-// FUNCTION: SHH 0x110e2ab0 ??_GTRndCamera@@UAEPAXI@Z
-// FUNCTION: SHH 0x110e4000 ??4TRndVFXHeatHaze@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x110e41e0 ??4TRndVFXCinemaFilters@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x110e4480 ??4TRndVFXDepthOfField@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x110e4520 ??4TRndVFXFog@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x110e4c90 ??_E?$TArray@PAUTRndCamera@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x110e2850 ??_GTRndCameraBase@@MAEPAXI@Z // STUB: SHH360 0x8290f220
+// FUNCTION: SHH 0x110e2ab0 ??_GTRndCamera@@UAEPAXI@Z // STUB: SHH360 0x8290f428
+// FUNCTION: SHH 0x110e4000 ??4TRndVFXHeatHaze@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8290d9b8
+// FUNCTION: SHH 0x110e41e0 ??4TRndVFXCinemaFilters@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8290db00
+// FUNCTION: SHH 0x110e4480 ??4TRndVFXDepthOfField@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8290dc48
+// FUNCTION: SHH 0x110e4520 ??4TRndVFXFog@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8290dc98
+// FUNCTION: SHH 0x110e4c90 ??_E?$TArray@PAUTRndCamera@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8290f028
 
 // Additional functions owned by this object.
 
 
-// FUNCTION: SHH 0x110e3030 ?Free@?$TRndStructPool@UTRndCamID@@@@QAEXPAUTRndCamID@@@Z
-// FUNCTION: SHH 0x110e31f0 ??A?$TRndStructPool@UTRndCamID@@@@QAEAAUTRndCamID@@H@Z
-// FUNCTION: SHH 0x110e3360 ?Init@?$TRndStructPool@UTRndCamID@@@@QAEXII@Z
-// FUNCTION: SHH 0x110e3500 ?Shutdown@?$TRndStructPool@UTRndCamID@@@@QAEXXZ
-// FUNCTION: SHH 0x110e35d0 ?Free@?$TRndStructPool@UTRndCamera@@@@QAEXPAUTRndCamera@@@Z
-// FUNCTION: SHH 0x110e37b0 ?Init@?$TRndStructPool@UTRndCamera@@@@QAEXII@Z
-// FUNCTION: SHH 0x110e3980 ?Shutdown@?$TRndStructPool@UTRndCamera@@@@QAEXXZ
-// FUNCTION: SHH 0x110e3a70 ?Clear@?$TArray@PAUTRndCamera@@@@QAEXXZ
-// FUNCTION: SHH 0x110e3af0 ?Add@?$TArray@PAUTRndCamera@@@@QAEHABQAUTRndCamera@@@Z
-// FUNCTION: SHH 0x110e45f0 ?At@?$TArray@PAUTRndCamera@@@@QAEAAPAUTRndCamera@@H@Z
-// FUNCTION: SHH 0x110e46e0 ?Expand@?$TArray@PAUTRndCamera@@@@AAEXH@Z
-// FUNCTION: SHH 0x110e4780 ?MoveToNewBuffer@?$TArray@PAUTRndCamera@@@@AAEXXZ
-// FUNCTION: SHH 0x110e4830 ?SetAllocLength@?$TArray@PAUTRndCamera@@@@QAEXH@Z
-// FUNCTION: SHH 0x110e49e0 ?Allocate@?$TArray@PAUTRndCamera@@@@CAPAPAUTRndCamera@@H@Z
-// FUNCTION: SHH 0x110e4a30 ?Erase@?$TArray@PAUTRndCamera@@@@QAEXPAPAUTRndCamera@@0@Z
-// FUNCTION: SHH 0x110e4b10 ??0?$TArray@PAUTRndCamera@@@@QAE@XZ
-// FUNCTION: SHH 0x110e4b90 ?OnHeapSwitch@?$TArray@PAUTRndCamera@@@@UAEXXZ
-// FUNCTION: SHH 0x110e4bd0 ?OnHeapReset@?$TArray@PAUTRndCamera@@@@UAEXXZ
-// FUNCTION: SHH 0x110e4cd0 ??1?$TArray@PAUTRndCamera@@@@UAE@XZ
-// FUNCTION: SHH 0x110e3d00 ??$DuplicateFX@UTRndVFXMotionBlur@@@@YAPAUTRndVFX@@PAUTRndVFXMotionBlur@@@Z
-// FUNCTION: SHH 0x110e3df0 ??$DuplicateFX@UTRndVFXCinemaFilters@@@@YAPAUTRndVFX@@PAUTRndVFXCinemaFilters@@@Z
-// FUNCTION: SHH 0x110e3ea0 ??$DuplicateFX@UTRndVFXDepthOfField@@@@YAPAUTRndVFX@@PAUTRndVFXDepthOfField@@@Z
-// FUNCTION: SHH 0x110e3f50 ??$DuplicateFX@UTRndVFXFog@@@@YAPAUTRndVFX@@PAUTRndVFXFog@@@Z
+// FUNCTION: SHH 0x110e3030 ?Free@?$TRndStructPool@UTRndCamID@@@@QAEXPAUTRndCamID@@@Z // STUB: SHH360 0x8290c488
+// FUNCTION: SHH 0x110e31f0 ??A?$TRndStructPool@UTRndCamID@@@@QAEAAUTRndCamID@@H@Z // STUB: SHH360 0x8290c560
+// FUNCTION: SHH 0x110e3360 ?Init@?$TRndStructPool@UTRndCamID@@@@QAEXII@Z // STUB: SHH360 0x8290d8c0
+// FUNCTION: SHH 0x110e3500 ?Shutdown@?$TRndStructPool@UTRndCamID@@@@QAEXXZ // FUNCTION: SHH360 0x8290eb60
+// FUNCTION: SHH 0x110e35d0 ?Free@?$TRndStructPool@UTRndCamera@@@@QAEXPAUTRndCamera@@@Z // STUB: SHH360 0x8290c698
+// FUNCTION: SHH 0x110e37b0 ?Init@?$TRndStructPool@UTRndCamera@@@@QAEXII@Z // STUB: SHH360 0x82910030
+// FUNCTION: SHH 0x110e3980 ?Shutdown@?$TRndStructPool@UTRndCamera@@@@QAEXXZ // STUB: SHH360 0x82910108
+// FUNCTION: SHH 0x110e3a70 ?Clear@?$TArray@PAUTRndCamera@@@@QAEXXZ // FUNCTION: SHH360 0x8290ec98
+// FUNCTION: SHH 0x110e3af0 ?Add@?$TArray@PAUTRndCamera@@@@QAEHABQAUTRndCamera@@@Z // FUNCTION: SHH360 0x829101a8
+// FUNCTION: SHH 0x110e45f0 ?At@?$TArray@PAUTRndCamera@@@@QAEAAPAUTRndCamera@@H@Z // FUNCTION: SHH360 0x8290c8b8
+// FUNCTION: SHH 0x110e46e0 ?Expand@?$TArray@PAUTRndCamera@@@@AAEXH@Z // STUB: SHH360 0x8290ff88
+// FUNCTION: SHH 0x110e4780 ?MoveToNewBuffer@?$TArray@PAUTRndCamera@@@@AAEXXZ // FUNCTION: SHH360 0x8290f078
+// FUNCTION: SHH 0x110e4830 ?SetAllocLength@?$TArray@PAUTRndCamera@@@@QAEXH@Z // FUNCTION: SHH360 0x8290f108
+// FUNCTION: SHH 0x110e49e0 ?Allocate@?$TArray@PAUTRndCamera@@@@CAPAPAUTRndCamera@@H@Z // FUNCTION: SHH360 0x8290c940
+// FUNCTION: SHH 0x110e4a30 ?Erase@?$TArray@PAUTRndCamera@@@@QAEXPAPAUTRndCamera@@0@Z // FUNCTION: SHH360 0x8290ddb8
+// FUNCTION: SHH 0x110e4b10 ??0?$TArray@PAUTRndCamera@@@@QAE@XZ // FUNCTION: SHH360 0x8290c7d8
+// FUNCTION: SHH 0x110e4b90 ?OnHeapSwitch@?$TArray@PAUTRndCamera@@@@UAEXXZ // FUNCTION: SHH360 0x8290c830
+// FUNCTION: SHH 0x110e4bd0 ?OnHeapReset@?$TArray@PAUTRndCamera@@@@UAEXXZ // FUNCTION: SHH360 0x8290ece0
+// FUNCTION: SHH 0x110e4cd0 ??1?$TArray@PAUTRndCamera@@@@UAE@XZ // FUNCTION: SHH360 0x8290ec20
+// FUNCTION: SHH 0x110e3d00 ??$DuplicateFX@UTRndVFXMotionBlur@@@@YAPAUTRndVFX@@PAUTRndVFXMotionBlur@@@Z // FUNCTION: SHH360 0x8290edb8
+// FUNCTION: SHH 0x110e3df0 ??$DuplicateFX@UTRndVFXCinemaFilters@@@@YAPAUTRndVFX@@PAUTRndVFXCinemaFilters@@@Z // FUNCTION: SHH360 0x8290ee40
+// FUNCTION: SHH 0x110e3ea0 ??$DuplicateFX@UTRndVFXDepthOfField@@@@YAPAUTRndVFX@@PAUTRndVFXDepthOfField@@@Z // FUNCTION: SHH360 0x8290eeb0
+// FUNCTION: SHH 0x110e3f50 ??$DuplicateFX@UTRndVFXFog@@@@YAPAUTRndVFX@@PAUTRndVFXFog@@@Z // FUNCTION: SHH360 0x8290ef58

@@ -15,7 +15,7 @@ enum
 // Adapted from ATL's atlenc.h UUEncode and UUDecode; the local names follow it.
 
 
-int TUUEncoder::UUEncodeGetRequiredLength(int nSrcLen) // FUNCTION: SHH 0x10108150
+int TUUEncoder::UUEncodeGetRequiredLength(int nSrcLen) // FUNCTION: SHH 0x10108150 // FUNCTION: SHH360 0x827e8d00
 {
 	int nDestLen = nSrcLen * 4 / 3;
 	nDestLen += nSrcLen / UU_BYTES_PER_LINE * UU_LINE_OVERHEAD;
@@ -26,13 +26,13 @@ int TUUEncoder::UUEncodeGetRequiredLength(int nSrcLen) // FUNCTION: SHH 0x101081
 }
 
 
-int TUUEncoder::UUDecodeGetRequiredLength(int nSrcLen) // FUNCTION: SHH 0x101081a0
+int TUUEncoder::UUDecodeGetRequiredLength(int nSrcLen) // FUNCTION: SHH 0x101081a0 // FUNCTION: SHH360 0x827e8d28
 {
 	return nSrcLen;
 }
 
 
-bool TUUEncoder::UUEncode(const unsigned char* pbSrcData, int nSrcLen, char* pszDest, int* pnDestLen) // FUNCTION: SHH 0x101081b0
+bool TUUEncoder::UUEncode(const unsigned char* pbSrcData, int nSrcLen, char* pszDest, int* pnDestLen) // FUNCTION: SHH 0x101081b0 // STUB: SHH360 0x827e8f50
 {
 	bool bSuccess = false;
 
@@ -118,7 +118,7 @@ bool TUUEncoder::UUEncode(const unsigned char* pbSrcData, int nSrcLen, char* psz
 
 
 
-bool TUUEncoder::UUDecode(unsigned char* pbSrcData, int nSrcLen, unsigned char* pbDest, int* pnDestLen) // FUNCTION: SHH 0x10108420
+bool TUUEncoder::UUDecode(unsigned char* pbSrcData, int nSrcLen, unsigned char* pbDest, int* pnDestLen) // FUNCTION: SHH 0x10108420 // STUB: SHH360 0x827e8d30
 {
 	bool bSuccess = false;
 	if (pbSrcData && pbDest && pnDestLen)

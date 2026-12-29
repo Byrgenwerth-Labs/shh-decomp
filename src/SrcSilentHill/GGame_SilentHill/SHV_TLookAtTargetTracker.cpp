@@ -16,7 +16,7 @@ namespace
 #include "StdAssert.h"
 
 
-bool TObjectTrackingInfo::IsVisible() // FUNCTION: SHH 0x10df16d0
+bool TObjectTrackingInfo::IsVisible() // FUNCTION: SHH 0x10df16d0 // FUNCTION: SHH360 0x82b05fb0
 {
 	if (m_pTarget.GetPtr() && !m_bTrackGhosted)
 		return !m_pTarget->Ghosted();
@@ -32,13 +32,13 @@ bool TObjectTrackingInfo::IsVisible() // FUNCTION: SHH 0x10df16d0
 
 
 
-TLookAtTargetTracker::TLookAtTargetTracker() // FUNCTION: SHH 0x10df1730
+TLookAtTargetTracker::TLookAtTargetTracker() // FUNCTION: SHH 0x10df1730 // FUNCTION: SHH360 0x82b06bb0
 	: TTargetConditionBase(UPDATE_WHEN_TESTED), m_currentTarget(0), m_fTimer(0.0f)
 {
 }
 
 
-void TLookAtTargetTracker::Reset() // FUNCTION: SHH 0x10df17e0
+void TLookAtTargetTracker::Reset() // FUNCTION: SHH 0x10df17e0 // FUNCTION: SHH360 0x82b06e00
 {
 	m_dTargetList.Clear();
 	m_fTimer = 0.0f;
@@ -51,14 +51,14 @@ void TLookAtTargetTracker::Reset() // FUNCTION: SHH 0x10df17e0
 }
 
 
-void TLookAtTargetTracker::UpdateCondition(ICharacter* pChar, float elapsed) // FUNCTION: SHH 0x10df1850
+void TLookAtTargetTracker::UpdateCondition(ICharacter* pChar, float elapsed) // FUNCTION: SHH 0x10df1850 // FUNCTION: SHH360 0x82b07820
 {
 	m_MasterTrackingInfo.m_pTarget = rtti_cast<IObject>(pChar);
 	TickHeadTracker(elapsed);
 }
 
 
-bool TLookAtTargetTracker::IsConditionGood() // FUNCTION: SHH 0x10df18c0
+bool TLookAtTargetTracker::IsConditionGood() // FUNCTION: SHH 0x10df18c0 // FUNCTION: SHH360 0x82b06020
 {
 	if (GetCurrentTarget())
 		return true;
@@ -67,12 +67,12 @@ bool TLookAtTargetTracker::IsConditionGood() // FUNCTION: SHH 0x10df18c0
 }
 
 
-IObject* TLookAtTargetTracker::GetTarget(ICharacter* pChar) // FUNCTION: SHH 0x10df18e0
+IObject* TLookAtTargetTracker::GetTarget(ICharacter* pChar) // FUNCTION: SHH 0x10df18e0 // FUNCTION: SHH360 0x82b06070
 {
 	return GetCurrentTarget();
 }
 
-void TLookAtTargetTracker::RenderDebug() // FUNCTION: SHH 0x10df1900
+void TLookAtTargetTracker::RenderDebug() // FUNCTION: SHH 0x10df1900 // STUB: SHH360 0x82b06670
 {
 	ICharacterSilentHill* pCharSHV = rtti_cast<ICharacterSilentHill>(m_MasterTrackingInfo.m_pTarget.GetPtr());
 
@@ -99,7 +99,7 @@ void TLookAtTargetTracker::RenderDebug() // FUNCTION: SHH 0x10df1900
 
 
 
-void TLookAtTargetTracker::AddTrackable(TObjectTrackingInfo& NewTarget) // FUNCTION: SHH 0x10df1b10
+void TLookAtTargetTracker::AddTrackable(TObjectTrackingInfo& NewTarget) // FUNCTION: SHH 0x10df1b10 // FUNCTION: SHH360 0x82b07a10
 {
 	if (!NewTarget.m_pTarget.GetPtr())
 		return;
@@ -127,7 +127,7 @@ void TLookAtTargetTracker::AddTrackable(TObjectTrackingInfo& NewTarget) // FUNCT
 	m_fTimer = 0.0f;
 }
 
-void TLookAtTargetTracker::RemoveTrackable(TObjectTrackingInfo& NewTarget) // FUNCTION: SHH 0x10df1b80
+void TLookAtTargetTracker::RemoveTrackable(TObjectTrackingInfo& NewTarget) // FUNCTION: SHH 0x10df1b80 // FUNCTION: SHH360 0x82b078d8
 {
 	if (!NewTarget.m_pTarget)
 		return;
@@ -154,7 +154,7 @@ void TLookAtTargetTracker::RemoveTrackable(TObjectTrackingInfo& NewTarget) // FU
 
 
 
-void TLookAtTargetTracker::TickHeadTracker(float elapsed) // FUNCTION: SHH 0x10df1bc0
+void TLookAtTargetTracker::TickHeadTracker(float elapsed) // FUNCTION: SHH 0x10df1bc0 // FUNCTION: SHH360 0x82b07120
 {
 	ICharacterSilentHill* pCharSHV = rtti_cast<ICharacterSilentHill>(m_MasterTrackingInfo.m_pTarget);
 
@@ -384,7 +384,7 @@ void TLookAtTargetTracker::TickHeadTracker(float elapsed) // FUNCTION: SHH 0x10d
 
 
 
-IObject* TLookAtTargetTracker::GetCurrentTarget() // FUNCTION: SHH 0x10df2440
+IObject* TLookAtTargetTracker::GetCurrentTarget() // FUNCTION: SHH 0x10df2440 // FUNCTION: SHH360 0x82b05c88
 {
 	if (m_dTargetList.Length() == 0 || !m_currentTarget)
 		return 0;
@@ -394,7 +394,7 @@ IObject* TLookAtTargetTracker::GetCurrentTarget() // FUNCTION: SHH 0x10df2440
 
 
 
-bool TLookAtTargetTracker::TargetInFOV(ICharacter* pChar, TObjectTrackingInfo* target) // FUNCTION: SHH 0x10df2490
+bool TLookAtTargetTracker::TargetInFOV(ICharacter* pChar, TObjectTrackingInfo* target) // FUNCTION: SHH 0x10df2490 // FUNCTION: SHH360 0x82b06098
 {
 	ASSERT(pChar);
 	ASSERT(target);
@@ -421,7 +421,7 @@ bool TLookAtTargetTracker::TargetInFOV(ICharacter* pChar, TObjectTrackingInfo* t
 	return false;
 }
 
-bool TLookAtTargetTracker::TargetInTrackingRange(ICharacter* pChar, TObjectTrackingInfo* target) // FUNCTION: SHH 0x10df27c0
+bool TLookAtTargetTracker::TargetInTrackingRange(ICharacter* pChar, TObjectTrackingInfo* target) // FUNCTION: SHH 0x10df27c0 // FUNCTION: SHH360 0x82b06290
 {
 
 	if (target->m_fTrackingDistSq == 0.0f)
@@ -440,7 +440,7 @@ bool TLookAtTargetTracker::TargetInTrackingRange(ICharacter* pChar, TObjectTrack
 	return false;
 }
 
-bool TLookAtTargetTracker::TargetInLineOfSight(ICharacter* pChar, TObjectTrackingInfo* target) // FUNCTION: SHH 0x10df28d0
+bool TLookAtTargetTracker::TargetInLineOfSight(ICharacter* pChar, TObjectTrackingInfo* target) // FUNCTION: SHH 0x10df28d0 // FUNCTION: SHH360 0x82b06e80
 {
 	TCollision CollisionInfo;
 	physics::tests::TWorldTraceOutput traceOut;
@@ -470,7 +470,7 @@ bool TLookAtTargetTracker::TargetInLineOfSight(ICharacter* pChar, TObjectTrackin
 
 
 
-bool TLookAtTargetTracker::IsBestTarget(TObjectTrackingInfo& NewTarget, TObjectTrackingInfo* CurrentBestTarget) // FUNCTION: SHH 0x10df2a90
+bool TLookAtTargetTracker::IsBestTarget(TObjectTrackingInfo& NewTarget, TObjectTrackingInfo* CurrentBestTarget) // FUNCTION: SHH 0x10df2a90 // FUNCTION: SHH360 0x82b05cb0
 {
 	if (!CurrentBestTarget)
 		return true;
@@ -545,7 +545,7 @@ bool TLookAtTargetTracker::IsBestTarget(TObjectTrackingInfo& NewTarget, TObjectT
 
 
 
-void TLookAtTargetTracker::AddTargetToList(TObjectTrackingInfo& NewTarget) // FUNCTION: SHH 0x10df2c00
+void TLookAtTargetTracker::AddTargetToList(TObjectTrackingInfo& NewTarget) // FUNCTION: SHH 0x10df2c00 // FUNCTION: SHH360 0x82b07928
 {
 
 
@@ -590,7 +590,7 @@ void TLookAtTargetTracker::AddTargetToList(TObjectTrackingInfo& NewTarget) // FU
 
 
 
-void TLookAtTargetTracker::RemoveAllMatchingTarget(TObjectTrackingInfo& TargetToRemove) // FUNCTION: SHH 0x10df2d10
+void TLookAtTargetTracker::RemoveAllMatchingTarget(TObjectTrackingInfo& TargetToRemove) // FUNCTION: SHH 0x10df2d10 // FUNCTION: SHH360 0x82b07638
 {
 	TObjectTrackingInfo* target = m_dTargetList.Begin();
 
@@ -620,27 +620,27 @@ void TLookAtTargetTracker::RemoveAllMatchingTarget(TObjectTrackingInfo& TargetTo
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10df3650 ??_ETLookAtTargetTracker@@UAEPAXI@Z
-// FUNCTION: SHH 0x10df3c70 ??0TObjectTrackingInfo@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x10df40f0 ??4TObjectTrackingInfo@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10df3650 ??_ETLookAtTargetTracker@@UAEPAXI@Z // FUNCTION: SHH360 0x82b070c0
+// FUNCTION: SHH 0x10df3c70 ??0TObjectTrackingInfo@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82b05d58
+// FUNCTION: SHH 0x10df40f0 ??4TObjectTrackingInfo@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82b05e08
 
-// FUNCTION: SHH 0x10df38d0 ?Insert@?$TArray@UTObjectTrackingInfo@@@@QAEPAUTObjectTrackingInfo@@PAU2@ABU2@@Z
-// FUNCTION: SHH 0x10df4020
+// FUNCTION: SHH 0x10df38d0 ?Insert@?$TArray@UTObjectTrackingInfo@@@@QAEPAUTObjectTrackingInfo@@PAU2@ABU2@@Z // FUNCTION: SHH360 0x82b07710
+// FUNCTION: SHH 0x10df4020 // FUNCTION: SHH360 0x82b067f0
 template void opt::MoveBackwards(TObjectTrackingInfo*, TObjectTrackingInfo*, TObjectTrackingInfo*);
-// FUNCTION: SHH 0x10df4400 // Pending the nontrivial record copy instantiation.
-// FUNCTION: SHH 0x10df44c0 // Pending the nontrivial record move instantiation.
+// FUNCTION: SHH 0x10df4400 // Pending the nontrivial record copy instantiation. // FUNCTION: SHH360 0x82b06820
+// FUNCTION: SHH 0x10df44c0 // Pending the nontrivial record move instantiation. // FUNCTION: SHH360 0x82b064d8
 
-// FUNCTION: SHH 0x10df3790 ??0?$TArray@UTObjectTrackingInfo@@@@QAE@XZ
+// FUNCTION: SHH 0x10df3790 ??0?$TArray@UTObjectTrackingInfo@@@@QAE@XZ // FUNCTION: SHH360 0x82b05ae8
 template TArray<TObjectTrackingInfo>::TArray();
-// FUNCTION: SHH 0x10df3810 ?Clear@?$TArray@UTObjectTrackingInfo@@@@QAEXXZ
+// FUNCTION: SHH 0x10df3810 ?Clear@?$TArray@UTObjectTrackingInfo@@@@QAEXXZ // FUNCTION: SHH360 0x82b06850
 template void TArray<TObjectTrackingInfo>::Clear();
-// FUNCTION: SHH 0x10df3de0 ?Erase@?$TArray@UTObjectTrackingInfo@@@@QAEXPAUTObjectTrackingInfo@@0@Z
+// FUNCTION: SHH 0x10df3de0 ?Erase@?$TArray@UTObjectTrackingInfo@@@@QAEXPAUTObjectTrackingInfo@@0@Z // FUNCTION: SHH360 0x82b06898
 template void TArray<TObjectTrackingInfo>::Erase(TObjectTrackingInfo*, TObjectTrackingInfo*);
-// FUNCTION: SHH 0x10df3f00 ?Expand@?$TArray@UTObjectTrackingInfo@@@@AAEXH@Z
+// FUNCTION: SHH 0x10df3f00 ?Expand@?$TArray@UTObjectTrackingInfo@@@@AAEXH@Z // STUB: SHH360 0x82b07018
 template void TArray<TObjectTrackingInfo>::Expand(int);
-// FUNCTION: SHH 0x10df3fa0 ?MoveToNewBuffer@?$TArray@UTObjectTrackingInfo@@@@AAEXXZ
+// FUNCTION: SHH 0x10df3fa0 ?MoveToNewBuffer@?$TArray@UTObjectTrackingInfo@@@@AAEXXZ // FUNCTION: SHH360 0x82b069f0
 template void TArray<TObjectTrackingInfo>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10df4250 ?SetAllocLength@?$TArray@UTObjectTrackingInfo@@@@QAEXH@Z
+// FUNCTION: SHH 0x10df4250 ?SetAllocLength@?$TArray@UTObjectTrackingInfo@@@@QAEXH@Z // FUNCTION: SHH360 0x82b06a90
 template void TArray<TObjectTrackingInfo>::SetAllocLength(int);
-// FUNCTION: SHH 0x10df43b0 ?Allocate@?$TArray@UTObjectTrackingInfo@@@@CAPAUTObjectTrackingInfo@@H@Z
+// FUNCTION: SHH 0x10df43b0 ?Allocate@?$TArray@UTObjectTrackingInfo@@@@CAPAUTObjectTrackingInfo@@H@Z // FUNCTION: SHH360 0x82b05b58
 template TObjectTrackingInfo* TArray<TObjectTrackingInfo>::Allocate(int);

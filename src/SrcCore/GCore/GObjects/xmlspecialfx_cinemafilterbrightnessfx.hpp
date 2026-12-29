@@ -4,10 +4,10 @@
 #include "XMLSpecialFXObjects.h"
 #include "StdMem_Track.h"
 struct TCinemaFilterBrightnessFX : public TXMLSpecialFX /* +0x0 */ {
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10363e50
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10363e50 // FUNCTION: SHH360 0x82743f48
 	static const char* XML_GetName() { return "CinemaFilterBrightness"; }
 
-	TCinemaFilterBrightnessFX() // FUNCTION: SHH 0x103641c0
+	TCinemaFilterBrightnessFX() // FUNCTION: SHH 0x103641c0 // FUNCTION: SHH360 0x82743e58
 		: TXMLSpecialFX(XML_SFX_CINEMAFILTERBRIGHTNESS),
 		  m_brightness(0.0f),
 		  m_contrast(0.0f)
@@ -41,19 +41,19 @@ inline void TCinemaFilterBrightnessFX::XML_SerializeCommon(T& f)
 		m_contrast = 10.0f;
 }
 
-inline void TCinemaFilterBrightnessFX::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10363e70
+inline void TCinemaFilterBrightnessFX::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10363e70 // FUNCTION: SHH360 0x82759a20
 {
 	TXMLSpecialFX::XML_Serialize(f);
 	XML_SerializeCommon(f);
 }
 
-inline void TCinemaFilterBrightnessFX::Dbg_Serialize(TDbgXmlPropertyReader& f) // FUNCTION: SHH 0x10363ea0
+inline void TCinemaFilterBrightnessFX::Dbg_Serialize(TDbgXmlPropertyReader& f) // FUNCTION: SHH 0x10363ea0 // FUNCTION: SHH360 0x827490d8
 {
 	TXMLSpecialFX::Dbg_Serialize(f);
 	XML_SerializeCommon(f);
 }
 
-inline bool TCinemaFilterBrightnessFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio) // FUNCTION: SHH 0x10363fc0
+inline bool TCinemaFilterBrightnessFX::Interpolate(TXMLSpecialFX* pTargetFXState, TXMLSpecialFX* pPrevEntry, float MixRatio) // FUNCTION: SHH 0x10363fc0 // FUNCTION: SHH360 0x82744040
 {
 	if (MixRatio > 1.0)
 	{
@@ -69,7 +69,7 @@ inline bool TCinemaFilterBrightnessFX::Interpolate(TXMLSpecialFX* pTargetFXState
 	return true;
 }
 
-inline TXMLSpecialFX* TCinemaFilterBrightnessFX::CreateCopy() // FUNCTION: SHH 0x103640f0
+inline TXMLSpecialFX* TCinemaFilterBrightnessFX::CreateCopy() // FUNCTION: SHH 0x103640f0 // FUNCTION: SHH360 0x82749120
 {
 	Mem_PushCategory("XML SFXManager Data", MEMORYGROUP_FX_UI);
 	TCinemaFilterBrightnessFX* pNewFx = new TCinemaFilterBrightnessFX;
@@ -78,7 +78,7 @@ inline TXMLSpecialFX* TCinemaFilterBrightnessFX::CreateCopy() // FUNCTION: SHH 0
 	return pNewFx;
 }
 
-inline TXMLSpecialFX& TCinemaFilterBrightnessFX::operator=(const TXMLSpecialFX& otherEffect) // FUNCTION: SHH 0x10364250
+inline TXMLSpecialFX& TCinemaFilterBrightnessFX::operator=(const TXMLSpecialFX& otherEffect) // FUNCTION: SHH 0x10364250 // FUNCTION: SHH360 0x827440e8
 {
 	AssertType(otherEffect.GetType());
 	TXMLSpecialFX::operator=(otherEffect);
@@ -90,7 +90,7 @@ inline TXMLSpecialFX& TCinemaFilterBrightnessFX::operator=(const TXMLSpecialFX& 
 
 #include "../../../Slayer/Engine/eGraphics/ViewportFX/RndVFXCinemaFilters.h"
 
-inline void TCinemaFilterBrightnessFX::InitRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10363ed0
+inline void TCinemaFilterBrightnessFX::InitRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10363ed0 // FUNCTION: SHH360 0x82743f58
 {
 	if (m_inited)
 		return;
@@ -100,13 +100,13 @@ inline void TCinemaFilterBrightnessFX::InitRnDEffect(TRndVFX* pFX) // FUNCTION: 
 	pCF->Init();
 }
 
-inline void TCinemaFilterBrightnessFX::Release(TRndVFX* pFX) // FUNCTION: SHH 0x10363f90
+inline void TCinemaFilterBrightnessFX::Release(TRndVFX* pFX) // FUNCTION: SHH 0x10363f90 // FUNCTION: SHH360 0x82744028
 {
 	TRndVFXCinemaFilters* pCF = static_cast<TRndVFXCinemaFilters*>(pFX);
 	pCF->Release();
 }
 
-inline void TCinemaFilterBrightnessFX::SetRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10363f10
+inline void TCinemaFilterBrightnessFX::SetRnDEffect(TRndVFX* pFX) // FUNCTION: SHH 0x10363f10 // FUNCTION: SHH360 0x82743f78
 {
 	TRndVFXCinemaFilters* pCF = static_cast<TRndVFXCinemaFilters*>(pFX);
 	pCF->SetActiveBrightness(m_enable);

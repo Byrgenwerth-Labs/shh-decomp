@@ -61,28 +61,28 @@ public:
 	static void SetInstanceAttributes(const TRndParticleInstanceAttributes* pAttributes);
 };
 
-inline void TParticleSynthSlayerInterface::RenderEmitterGeometry(int, unsigned int, const TVector&, const TMatrix4&, const TMatrix4&) // FUNCTION: SHH 0x10fe8b90
+inline void TParticleSynthSlayerInterface::RenderEmitterGeometry(int, unsigned int, const TVector&, const TMatrix4&, const TMatrix4&) // FUNCTION: SHH 0x10fe8b90 // FUNCTION: SHH360 0x8282a6e0
 {
 }
 
-inline void TParticleSynthSlayerInterface::Texture_Uncache(const char*) // FUNCTION: SHH 0x10fe8ba0
+inline void TParticleSynthSlayerInterface::Texture_Uncache(const char*) // FUNCTION: SHH 0x10fe8ba0 // FUNCTION: SHH360 0x8282a6e8
 {
 }
 
-inline void TParticleSynthSlayerInterface::Texture_Lock() // FUNCTION: SHH 0x10fe8bb0
+inline void TParticleSynthSlayerInterface::Texture_Lock() // FUNCTION: SHH 0x10fe8bb0 // FUNCTION: SHH360 0x8282a6f0
 {
 }
 
-inline void TParticleSynthSlayerInterface::Texture_Unlock() // FUNCTION: SHH 0x10fe8bc0
+inline void TParticleSynthSlayerInterface::Texture_Unlock() // FUNCTION: SHH 0x10fe8bc0 // FUNCTION: SHH360 0x8282a6f8
 {
 }
 
-inline void TParticleSynthSlayerInterface::GetLensFlareTextures(TArray<const char*>& dOutput) // FUNCTION: SHH 0x10fe8bd0
+inline void TParticleSynthSlayerInterface::GetLensFlareTextures(TArray<const char*>& dOutput) // FUNCTION: SHH 0x10fe8bd0 // FUNCTION: SHH360 0x8282a708
 {
 	dOutput.Clear();
 }
 
-inline TLensFlare* TParticleSynthSlayerInterface::LensFlare_Lock(const char*) // FUNCTION: SHH 0x10fe8bf0
+inline TLensFlare* TParticleSynthSlayerInterface::LensFlare_Lock(const char*) // FUNCTION: SHH 0x10fe8bf0 // FUNCTION: SHH360 0x8282a700
 {
 	return 0;
 }

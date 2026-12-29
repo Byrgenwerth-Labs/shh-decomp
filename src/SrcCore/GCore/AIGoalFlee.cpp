@@ -26,17 +26,17 @@
 
 
 
-TAIGoalFlee::TAIGoalFlee() : m_pFleeHint(0) // FUNCTION: SHH 0x10687140
+TAIGoalFlee::TAIGoalFlee() : m_pFleeHint(0) // FUNCTION: SHH 0x10687140 // FUNCTION: SHH360 0x82633100
 {
 
 }
 
-TAIGoalFlee::~TAIGoalFlee() // FUNCTION: SHH 0x10687170
+TAIGoalFlee::~TAIGoalFlee() // FUNCTION: SHH 0x10687170 // FUNCTION: SHH360 0x82633158
 {
 
 }
 
-void TAIGoalFlee::CalculateGoalRelevance() // FUNCTION: SHH 0x10687190
+void TAIGoalFlee::CalculateGoalRelevance() // FUNCTION: SHH 0x10687190 // FUNCTION: SHH360 0x82633340
 {
 
 
@@ -74,7 +74,7 @@ void TAIGoalFlee::CalculateGoalRelevance() // FUNCTION: SHH 0x10687190
 	ClearGoalRelevance();
 }
 
-void TAIGoalFlee::ActivateGoal() // FUNCTION: SHH 0x106872f0
+void TAIGoalFlee::ActivateGoal() // FUNCTION: SHH 0x106872f0 // FUNCTION: SHH360 0x82633168
 {
 	Parent::ActivateGoal();
 
@@ -85,18 +85,18 @@ void TAIGoalFlee::ActivateGoal() // FUNCTION: SHH 0x106872f0
 	}
 }
 
-void TAIGoalFlee::DeactivateGoal() // FUNCTION: SHH 0x10687350
+void TAIGoalFlee::DeactivateGoal() // FUNCTION: SHH 0x10687350 // FUNCTION: SHH360 0x826331c0
 {
 	Parent::DeactivateGoal();
 }
 
-void TAIGoalFlee::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x10687370
+void TAIGoalFlee::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x10687370 // FUNCTION: SHH360 0x826331c8
 {
 	TAI* pAI = m_pAI;
 	unsigned int subjectID = TAITools::GetAIObjectID(pAI);
 	worldState.SetWSProp(WSK_UsingNode, subjectID, WST_HObject, m_pFleeHint->id);
 }
-bool TAIGoalFlee::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x106873c0
+bool TAIGoalFlee::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x106873c0 // STUB: SHH360 0x82633220
 {
 	TAIWorldStateProperty* pProp = worldState.GetWSProp(WSK_UsingNode);
 	if (m_pFleeHint && pProp && pProp->m_nWSValue == m_pFleeHint->id)
@@ -110,7 +110,7 @@ bool TAIGoalFlee::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x10
 
 }
 
-IAIHint* TAIGoalFlee::FindValidFleeHint() // FUNCTION: SHH 0x10687410
+IAIHint* TAIGoalFlee::FindValidFleeHint() // FUNCTION: SHH 0x10687410 // FUNCTION: SHH360 0x82633280
 {
 	TAIWMFact* pHintFact = m_pAI->GetWorkingMemory()->FindFactHintMax(m_pAI, HINTTYPE_FleeToRegion, 0, TACTICS_Standard, 0);
 	if (pHintFact)
@@ -124,4 +124,4 @@ IAIHint* TAIGoalFlee::FindValidFleeHint() // FUNCTION: SHH 0x10687410
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10687550 ??_GTAIGoalFlee@@UAEPAXI@Z
+// FUNCTION: SHH 0x10687550 ??_GTAIGoalFlee@@UAEPAXI@Z // FUNCTION: SHH360 0x826332e0

@@ -58,14 +58,14 @@ struct char_script_Doctor : public char_script_Human
 
 
 	// These methods come from the generated script declaration.
-	SCRIPT_RTTI_DECLARE(char_script_Doctor, char_script_Human) // FUNCTION: SHH 0x1090d080 // FUNCTION: SHH 0x1090d0b0 // FUNCTION: SHH 0x1090d130 // FUNCTION: SHH 0x1090d160
+	SCRIPT_RTTI_DECLARE(char_script_Doctor, char_script_Human) // FUNCTION: SHH 0x1090d080 // FUNCTION: SHH 0x1090d0b0 // FUNCTION: SHH 0x1090d130 // FUNCTION: SHH 0x1090d160 // FUNCTION: SHH360 0x82c9b4f8 // FUNCTION: SHH360 0x82c9b530 // STUB: SHH360 0x82c9b5c0 // FUNCTION: SHH360 0x82c9b4d8
 	char_script_Doctor(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {}
-	virtual const char* GetScriptName() const { return "Doctor"; } // FUNCTION: SHH 0x1090d180
-	virtual void GetHierarchyNames(TArray<const char*>& names) // FUNCTION: SHH 0x1090d1a0
+	virtual const char* GetScriptName() const { return "Doctor"; } // FUNCTION: SHH 0x1090d180 // FUNCTION: SHH360 0x82c9b4e8
+	virtual void GetHierarchyNames(TArray<const char*>& names) // FUNCTION: SHH 0x1090d1a0 // FUNCTION: SHH360 0x82c9b720
 	{
 		names.Add("Doctor"); names.Add("Human"); names.Add("BaseCharacter"); names.Add("base");
 	}
-	virtual void InitLocals() { parent::InitLocals(); } // FUNCTION: SHH 0x1090d220
+	virtual void InitLocals() { parent::InitLocals(); } // FUNCTION: SHH 0x1090d220 // FUNCTION: SHH360 0x82c9b5f8
 
 	virtual void PreCache();
 	virtual void SetupClassInfo();

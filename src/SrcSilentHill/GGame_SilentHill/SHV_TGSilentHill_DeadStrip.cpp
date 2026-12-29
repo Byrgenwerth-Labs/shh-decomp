@@ -53,7 +53,7 @@
 
 
 
-void TGSilentHillInterface::UnDeadstrip(bool bAlwaysTrue) // FUNCTION: SHH 0x10de7160
+void TGSilentHillInterface::UnDeadstrip(bool bAlwaysTrue) // FUNCTION: SHH 0x10de7160 // STUB: SHH360 0x82afce78
 {
 
 

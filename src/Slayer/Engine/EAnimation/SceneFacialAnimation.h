@@ -68,7 +68,7 @@ public:
 
 	TFacialAnimation();
 	TFacialAnimationGroup& GetGroup(unsigned int group);
-	virtual bool DoesCurrentAnimationHaveFA() const { return m_DoesCurrentAnimationHaveFA; } // FUNCTION: SHH 0x10fd2e90
+	virtual bool DoesCurrentAnimationHaveFA() const { return m_DoesCurrentAnimationHaveFA; } // FUNCTION: SHH 0x10fd2e90 // FUNCTION: SHH360 0x822552e0
 	virtual void Set(unsigned int group, unsigned int frame, float interpTime, float duration, bool bIsViseme);
 	virtual void GetFrameDetails(unsigned int group, unsigned int* oldFrame, unsigned int* frame, float* oldInterp, float* interp);
 	virtual void SetAEToFAEInterp(unsigned int group, float interp, float time);

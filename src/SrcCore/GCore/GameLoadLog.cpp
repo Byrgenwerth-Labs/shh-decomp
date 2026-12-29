@@ -1,6 +1,6 @@
 #include "StdDynArray.hpp"
 #include "GameLoadLog.h"
-// FUNCTION: SHH 0x101ed5d0 ?Clear@?$TArray@I@@QAEXXZ
+// FUNCTION: SHH 0x101ed5d0 ?Clear@?$TArray@I@@QAEXXZ // FUNCTION: SHH360 0x822fb888
 
 template void TArray<unsigned int>::Clear();
 #include "StdColor.h"
@@ -47,14 +47,14 @@ TRGB TGameLoadLog::m_dColors[24];
 
 
 
-void TGameLoadLog::Clear() // FUNCTION: SHH 0x101ec4c0
+void TGameLoadLog::Clear() // FUNCTION: SHH 0x101ec4c0 // FUNCTION: SHH360 0x822fb998
 {
 	if (m_stringTable) m_stringTable->Reset();
 
 	m_nString = 0;
 }
 
-void TGameLoadLog::Custom(void (*callback)(float, float, void*), void* pData, bool treatAsTemporary, bool updateRender) // FUNCTION: SHH 0x101ec4f0
+void TGameLoadLog::Custom(void (*callback)(float, float, void*), void* pData, bool treatAsTemporary, bool updateRender) // FUNCTION: SHH 0x101ec4f0 // FUNCTION: SHH360 0x822fb9d8
 {
 	if (!m_enabled)
 		return;
@@ -87,7 +87,7 @@ void TGameLoadLog::Custom(void (*callback)(float, float, void*), void* pData, bo
 }
 
 
-void TGameLoadLog::Message(const char* string, bool treatAsTemporary, bool updateRender, TRGB color) // FUNCTION: SHH 0x101ec670
+void TGameLoadLog::Message(const char* string, bool treatAsTemporary, bool updateRender, TRGB color) // FUNCTION: SHH 0x101ec670 // FUNCTION: SHH360 0x822fbf88
 {
 	if (!m_enabled)
 		return;
@@ -125,12 +125,12 @@ void TGameLoadLog::Message(const char* string, bool treatAsTemporary, bool updat
 
 
 
-void TGameLoadLog::SetEnabled(bool enable) // FUNCTION: SHH 0x101ec860
+void TGameLoadLog::SetEnabled(bool enable) // FUNCTION: SHH 0x101ec860 // FUNCTION: SHH360 0x822fb468
 {
 	m_enabled = enable;
 }
 
-void TGameLoadLog::Render() // FUNCTION: SHH 0x101ec870
+void TGameLoadLog::Render() // FUNCTION: SHH 0x101ec870 // STUB: SHH360 0x822fb5d8
 {
 	if (!m_enabled)
 		return;
@@ -180,14 +180,14 @@ void TGameLoadLog::Render() // FUNCTION: SHH 0x101ec870
 }
 
 
-// FUNCTION: SHH 0x101ecd50 ?Reset@TStrTable@@QAEXXZ
-// FUNCTION: SHH 0x101ece40 ??0TStrTable@@QAE@HH@Z
-// FUNCTION: SHH 0x101ecf10 ?SetManagedFlags@TStrTable@@UAEXG@Z
-// FUNCTION: SHH 0x101ecf70 ?OnHeapSwitch@TStrTable@@UAEXXZ
-// FUNCTION: SHH 0x101ed000 ?OnHeapReset@TStrTable@@UAEXXZ
-// FUNCTION: SHH 0x101ed0b0 ??_GTStrTable@@UAEPAXI@Z
-// FUNCTION: SHH 0x101ed0f0 ??1TStrTable@@UAE@XZ
-// FUNCTION: SHH 0x101ed1b0 ?Insert@TStrTable@@QAEGPBD_N@Z
-// FUNCTION: SHH 0x101ed240 ?InsertRawString@TStrTable@@IAEGPBD_N@Z
-// FUNCTION: SHH 0x101ed3d0 ?Find@TStrTable@@QBE_NPBDAAG@Z
-// FUNCTION: SHH 0x101ed490 ?Resize@TStrTable@@IAEXXZ
+// FUNCTION: SHH 0x101ecd50 ?Reset@TStrTable@@QAEXXZ // FUNCTION: SHH360 0x822fb8d0
+// FUNCTION: SHH 0x101ece40 ??0TStrTable@@QAE@HH@Z // FUNCTION: SHH360 0x822fbb48
+// FUNCTION: SHH 0x101ecf10 ?SetManagedFlags@TStrTable@@UAEXG@Z // FUNCTION: SHH360 0x822fbbe0
+// FUNCTION: SHH 0x101ecf70 ?OnHeapSwitch@TStrTable@@UAEXXZ // FUNCTION: SHH360 0x822fbc48
+// FUNCTION: SHH 0x101ed000 ?OnHeapReset@TStrTable@@UAEXXZ // FUNCTION: SHH360 0x822fbcc0
+// FUNCTION: SHH 0x101ed0b0 ??_GTStrTable@@UAEPAXI@Z // FUNCTION: SHH360 0x822fbdb8
+// FUNCTION: SHH 0x101ed0f0 ??1TStrTable@@UAE@XZ // FUNCTION: SHH360 0x822fbd40
+// FUNCTION: SHH 0x101ed1b0 ?Insert@TStrTable@@QAEGPBD_N@Z // STUB: SHH360 0x822fbf08
+// FUNCTION: SHH 0x101ed240 ?InsertRawString@TStrTable@@IAEGPBD_N@Z // STUB: SHH360 0x822fbe08
+// FUNCTION: SHH 0x101ed3d0 ?Find@TStrTable@@QBE_NPBDAAG@Z // FUNCTION: SHH360 0x822fb4e0
+// FUNCTION: SHH 0x101ed490 ?Resize@TStrTable@@IAEXXZ // FUNCTION: SHH360 0x822fb398

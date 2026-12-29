@@ -90,7 +90,7 @@ struct TFXHandlePool
 		Reset();
 	}
 
-	~TFXHandlePool() {} // FUNCTION: SHH 0x1072d500
+	~TFXHandlePool() {} // FUNCTION: SHH 0x1072d500 // FUNCTION: SHH360 0x826a35c8
 	TFXHandle* Alloc()
 	{
 		if (m_numFree <= 0)
@@ -144,7 +144,7 @@ struct TObjectVerificationList
 
 
 
-inline void TFXHandlePool::Free(TFXHandle*& p) // FUNCTION: SHH 0x1072d6f0
+inline void TFXHandlePool::Free(TFXHandle*& p) // FUNCTION: SHH 0x1072d6f0 // FUNCTION: SHH360 0x826a2710
 {
 	ASSERT(p);
 	ASSERT(m_numFree < MaxHandles);
@@ -156,7 +156,7 @@ inline void TFXHandlePool::Free(TFXHandle*& p) // FUNCTION: SHH 0x1072d6f0
 
 struct IFXHandleManager : public IEntity
 {
-	INSTANCE_DECLARE(IFXHandleManager, IEntity, false) // FUNCTION: SHH 0x1072d530 // FUNCTION: SHH 0x1072d560 // FUNCTION: SHH 0x1072d5f0 // FUNCTION: SHH 0x1072d620 // FUNCTION: SHH 0x1072d640
+	INSTANCE_DECLARE(IFXHandleManager, IEntity, false) // FUNCTION: SHH 0x1072d530 // FUNCTION: SHH 0x1072d560 // FUNCTION: SHH 0x1072d5f0 // FUNCTION: SHH 0x1072d620 // FUNCTION: SHH 0x1072d640 // FUNCTION: SHH360 0x826a3e90 // FUNCTION: SHH360 0x826a3ec8 // FUNCTION: SHH360 0x826a3f58 // FUNCTION: SHH360 0x826a3e78 // FUNCTION: SHH360 0x826a3e88
 	IFXHandleManager();
 	virtual ~IFXHandleManager();
 	virtual bool Init();

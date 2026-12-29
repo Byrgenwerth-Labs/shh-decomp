@@ -14,11 +14,11 @@ struct IAlex;
 struct TMatrix4;
 struct char_script_Alex : public char_script_Human
 {
-	SCRIPT_RTTI_DECLARE(char_script_Alex, char_script_Human) // FUNCTION: SHH 0x108d4230 // FUNCTION: SHH 0x108d4260 // FUNCTION: SHH 0x108d42e0 // FUNCTION: SHH 0x108d4310
+	SCRIPT_RTTI_DECLARE(char_script_Alex, char_script_Human) // FUNCTION: SHH 0x108d4230 // FUNCTION: SHH 0x108d4260 // FUNCTION: SHH 0x108d42e0 // FUNCTION: SHH 0x108d4310 // FUNCTION: SHH360 0x82c6c4a0 // FUNCTION: SHH360 0x82c6c4d8 // STUB: SHH360 0x82c6c568 // FUNCTION: SHH360 0x82c6c448
 	typedef char_script_Human parent;
-	char_script_Alex(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x108cfb20
-	virtual const char* GetScriptName() const { return "Alex"; } // FUNCTION: SHH 0x108d4330
-	virtual void GetHierarchyNames(TArray<char const *>& names) // FUNCTION: SHH 0x108d4350
+	char_script_Alex(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {} // FUNCTION: SHH 0x108cfb20 // STUB: SHH360 0x82c6c3c8
+	virtual const char* GetScriptName() const { return "Alex"; } // FUNCTION: SHH 0x108d4330 // FUNCTION: SHH360 0x82c6c458
+	virtual void GetHierarchyNames(TArray<char const *>& names) // FUNCTION: SHH 0x108d4350 // FUNCTION: SHH360 0x82c6e4e0
 	{
 		
 names.Add("Alex"); names.Add("Human"); names.Add("BaseCharacter"); names.Add("base");
@@ -120,7 +120,7 @@ names.Add("Alex"); names.Add("Human"); names.Add("BaseCharacter"); names.Add("ba
 	GSound* sfxTortureChairDrilling;
 	GSound* sfxTortureChairStanding;
 	unsigned int fxLegBlood;
-	virtual void InitLocals() // FUNCTION: SHH 0x108d43d0
+	virtual void InitLocals() // FUNCTION: SHH 0x108d43d0 // STUB: SHH360 0x82c6c5a0
 	{
 		parent::InitLocals();
 		FV.Init(this);

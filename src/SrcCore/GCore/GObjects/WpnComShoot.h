@@ -26,8 +26,8 @@ private:
 
 struct TWeaponComponentShoot : public TWeaponComponentBase /* +0x0 */ {
 	static const char* XML_GetName() { return "Shoot"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10441f30
-	RTTI_DECLARE(TWeaponComponentShoot, TWeaponComponentBase) // FUNCTION: SHH 0x10441f50 // FUNCTION: SHH 0x10441f80 // FUNCTION: SHH 0x10442000 // FUNCTION: SHH 0x10442030
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10441f30 // FUNCTION: SHH360 0x824aa090
+	RTTI_DECLARE(TWeaponComponentShoot, TWeaponComponentBase) // FUNCTION: SHH 0x10441f50 // FUNCTION: SHH 0x10441f80 // FUNCTION: SHH 0x10442000 // FUNCTION: SHH 0x10442030 // FUNCTION: SHH360 0x824aa148 // FUNCTION: SHH360 0x824aa180 // FUNCTION: SHH360 0x824aa210 // FUNCTION: SHH360 0x824aa0b0
 private:
 	float m_FiringRate; /* +0x010 */
 	float m_ElapsedSinceLastFire; /* +0x014 */

@@ -11,7 +11,7 @@ struct TInstRenderData;
 
 struct IWeaponGlowControl : public IEntity
 {
-	INSTANCE_DECLARE(IWeaponGlowControl, IEntity, true) // FUNCTION: SHH 0x1044e200 // FUNCTION: SHH 0x1044e230 // FUNCTION: SHH 0x1044e2c0 // FUNCTION: SHH 0x1044e2f0 // FUNCTION: SHH 0x1044e310
+	INSTANCE_DECLARE(IWeaponGlowControl, IEntity, true) // FUNCTION: SHH 0x1044e200 // FUNCTION: SHH 0x1044e230 // FUNCTION: SHH 0x1044e2c0 // FUNCTION: SHH 0x1044e2f0 // FUNCTION: SHH 0x1044e310 // FUNCTION: SHH360 0x824ae020 // FUNCTION: SHH360 0x824ae058 // FUNCTION: SHH360 0x824ae0e8 // FUNCTION: SHH360 0x824ae008 // FUNCTION: SHH360 0x824ae018
 protected:
 	TArray<IInstancePtr<IWeapon> > m_dPickups;
 	TArray<bool> m_dSaveBlockingState;

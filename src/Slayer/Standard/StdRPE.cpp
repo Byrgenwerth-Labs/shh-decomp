@@ -29,7 +29,7 @@ static int L_CompareString(const TString* p1, const TString* p2) // FUNCTION: SH
 
 
 
-bool TResourcePack::Create(const TString& outputFile, TArray<TString>& dInputFile) // FUNCTION: SHH 0x10c9f690
+bool TResourcePack::Create(const TString& outputFile, TArray<TString>& dInputFile) // FUNCTION: SHH 0x10c9f690 // FUNCTION: SHH360 0x82c143f8
 {
 	TIndexHeader header;
 	const int BOUNDARY_ALIGNMENT = 2048;
@@ -102,7 +102,7 @@ bool TResourcePack::Create(const TString& outputFile, TArray<TString>& dInputFil
 
 
 
-bool TResourcePack::ReadIndex(const TString& file, TArray<TResourcePack::TIndexEntry>& dRes) // FUNCTION: SHH 0x10ca0fe0
+bool TResourcePack::ReadIndex(const TString& file, TArray<TResourcePack::TIndexEntry>& dRes) // FUNCTION: SHH 0x10ca0fe0 // STUB: SHH360 0x82c15ed8
 {
 	const TStdFileHandle* pFile = StdFile::Open(ReadAccess, *file, false);
 	if (StdFile::GetError(pFile))
@@ -122,7 +122,7 @@ bool TResourcePack::ReadIndex(const TString& file, TArray<TResourcePack::TIndexE
 }
 
 
-bool TResourcePack::ReadEntry(const TString& file, const TResourcePack::TIndexEntry& entry, void** pOutput, unsigned int& outputSize) // FUNCTION: SHH 0x10c9efb0
+bool TResourcePack::ReadEntry(const TString& file, const TResourcePack::TIndexEntry& entry, void** pOutput, unsigned int& outputSize) // FUNCTION: SHH 0x10c9efb0 // FUNCTION: SHH360 0x82c13e28
 {
 	return true;
 }
@@ -138,14 +138,14 @@ bool TResourcePack::ReadEntry(const TString& file, const TResourcePack::TIndexEn
 
 
 
-void TResourcePack::RPE_SetSerializeCallback(void*(*load)(TArchive&, int, const TFileName&, void*), void (*unload)(void*)) // FUNCTION: SHH 0x10c9efc0
+void TResourcePack::RPE_SetSerializeCallback(void*(*load)(TArchive&, int, const TFileName&, void*), void (*unload)(void*)) // FUNCTION: SHH 0x10c9efc0 // FUNCTION: SHH360 0x82c13e30
 {
 	s_loadCallback = load;
 	s_unloadCallback = unload;
 }
 
 
-bool TResourcePack::RPE_Exists(const TFileName& name) // FUNCTION: SHH 0x10c9efe0
+bool TResourcePack::RPE_Exists(const TFileName& name) // FUNCTION: SHH 0x10c9efe0 // FUNCTION: SHH360 0x82c13e48
 {
 	TFileName packName(name, LOWERCASE);
 	packName.SetExt(".RPE");
@@ -153,7 +153,7 @@ bool TResourcePack::RPE_Exists(const TFileName& name) // FUNCTION: SHH 0x10c9efe
 }
 
 
-void* TResourcePack::RPE_Mount(const TFileName& name, void* chainAfter) // FUNCTION: SHH 0x10ca0ce0
+void* TResourcePack::RPE_Mount(const TFileName& name, void* chainAfter) // FUNCTION: SHH 0x10ca0ce0 // FUNCTION: SHH360 0x82c15c68
 {
 	TFileName packName(name, LOWERCASE);
 	packName.SetExt(".RPE");
@@ -166,7 +166,7 @@ void* TResourcePack::RPE_Mount(const TFileName& name, void* chainAfter) // FUNCT
 }
 
 
-void TResourcePack::RPE_UnMount(void* handle) // FUNCTION: SHH 0x10ca0e00
+void TResourcePack::RPE_UnMount(void* handle) // FUNCTION: SHH 0x10ca0e00 // FUNCTION: SHH360 0x82c15d38
 {
 	if (handle)
 	{
@@ -186,7 +186,7 @@ void TResourcePack::RPE_UnMount(void* handle) // FUNCTION: SHH 0x10ca0e00
 }
 
 
-void* TResourcePack::RPE_Lock(void* handle, const TFileName& name) // FUNCTION: SHH 0x10ca0a10
+void* TResourcePack::RPE_Lock(void* handle, const TFileName& name) // FUNCTION: SHH 0x10ca0a10 // FUNCTION: SHH360 0x82c15978
 {
 	if (!handle)
 		return 0;
@@ -204,7 +204,7 @@ void* TResourcePack::RPE_Lock(void* handle, const TFileName& name) // FUNCTION: 
 }
 
 
-void TResourcePack::RPE_Unlock(void* pData) // FUNCTION: SHH 0x10ca02d0
+void TResourcePack::RPE_Unlock(void* pData) // FUNCTION: SHH 0x10ca02d0 // FUNCTION: SHH360 0x82c15278
 {
 	for (int i = 0; i < s_dRPEGroup.Length(); ++i)
 		if (s_dRPEGroup[i]->Unlock(pData))
@@ -220,7 +220,7 @@ void TResourcePack::RPE_Unlock(void* pData) // FUNCTION: SHH 0x10ca02d0
 
 
 
-void* TResourcePack::TRPEGroup::Lock(const char* pName) // FUNCTION: SHH 0x10ca03f0
+void* TResourcePack::TRPEGroup::Lock(const char* pName) // FUNCTION: SHH 0x10ca03f0 // FUNCTION: SHH360 0x82c153b0
 {
 	int i = IdxOf(pName);
 	if (i == -1)
@@ -251,7 +251,7 @@ void* TResourcePack::TRPEGroup::Lock(const char* pName) // FUNCTION: SHH 0x10ca0
 	return pData;
 }
 
-bool TResourcePack::TRPEGroup::Unlock(void* pData) // FUNCTION: SHH 0x10c9fb70
+bool TResourcePack::TRPEGroup::Unlock(void* pData) // FUNCTION: SHH 0x10c9fb70 // FUNCTION: SHH360 0x82c149a0
 {
 
 	for (int i = 0; i < m_dEntry.Length(); ++i)
@@ -272,7 +272,7 @@ bool TResourcePack::TRPEGroup::Unlock(void* pData) // FUNCTION: SHH 0x10c9fb70
 
 
 
-int TResourcePack::TRPEGroup::IdxOf(const char* pName) // FUNCTION: SHH 0x10c9fd00
+int TResourcePack::TRPEGroup::IdxOf(const char* pName) // FUNCTION: SHH 0x10c9fd00 // FUNCTION: SHH360 0x82c14b88
 {
 	if (m_dEntry.Length() == 0)
 		return -1;
@@ -313,11 +313,11 @@ int TResourcePack::TRPEGroup::IdxOf(const char* pName) // FUNCTION: SHH 0x10c9fd
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10c9ffe0 ??_E?$TArray@UTRPEGroupEntry@TRPEGroup@TResourcePack@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10ca0010 ??_G?$TArray@PAUTRPEGroup@TResourcePack@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10ca0260 ??0TRPEGroup@TResourcePack@@QAE@XZ
-// FUNCTION: SHH 0x10ca02c0 ??1TRPEGroup@TResourcePack@@QAE@XZ
-// FUNCTION: SHH 0x10ca09e0 ??_GTRPEGroup@TResourcePack@@QAEPAXI@Z
+// FUNCTION: SHH 0x10c9ffe0 ??_E?$TArray@UTRPEGroupEntry@TRPEGroup@TResourcePack@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82c14e88
+// FUNCTION: SHH 0x10ca0010 ??_G?$TArray@PAUTRPEGroup@TResourcePack@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82c14ed8
+// FUNCTION: SHH 0x10ca0260 ??0TRPEGroup@TResourcePack@@QAE@XZ // FUNCTION: SHH360 0x82c15200
+// FUNCTION: SHH 0x10ca02c0 ??1TRPEGroup@TResourcePack@@QAE@XZ // FUNCTION: SHH360 0x82c15270
+// FUNCTION: SHH 0x10ca09e0 ??_GTRPEGroup@TResourcePack@@QAEPAXI@Z // FUNCTION: SHH360 0x82c15920
 
 template struct TArray<TResourcePack::TRPEGroup*>;
 typedef TResourcePack::TRPEGroup::TRPEGroupEntry TRPEGroupEntry;
@@ -338,57 +338,57 @@ template void TArray<TIndexEntry>::SetLength(int, const TIndexEntry&);
 
 template void opt::Destroy(TRPEGroupEntry*, TRPEGroupEntry*);
 template void opt::Destroy(TIndexEntry*, TIndexEntry*);
-// FUNCTION: SHH 0x10c9f030 ??0?$TArray@UTRPEGroupEntry@TRPEGroup@TResourcePack@@@@QAE@XZ
-// FUNCTION: SHH 0x10c9f060 ?OnHeapSwitch@?$TArray@UTRPEGroupEntry@TRPEGroup@TResourcePack@@@@UAEXXZ
-// FUNCTION: SHH 0x10c9f080 ?Length@?$TArray@UTRPEGroupEntry@TRPEGroup@TResourcePack@@@@QBEHXZ
-// FUNCTION: SHH 0x10c9f090 ??0?$TArray@PAUTRPEGroup@TResourcePack@@@@QAE@XZ
-// FUNCTION: SHH 0x10c9f0c0 ?OnHeapSwitch@?$TArray@PAUTRPEGroup@TResourcePack@@@@UAEXXZ
-// FUNCTION: SHH 0x10c9f0e0 ?Length@?$TArray@PAUTRPEGroup@TResourcePack@@@@QBEHXZ
-// FUNCTION: SHH 0x10c9f0f0 ?Contains@?$TArray@PAUTRPEGroup@TResourcePack@@@@QBE_NABQAUTRPEGroup@TResourcePack@@@Z
-// FUNCTION: SHH 0x10c9f130 ?Length@?$TArray@UTIndexEntry@TResourcePack@@@@QBEHXZ
-// FUNCTION: SHH 0x10c9f140 ?Data@?$TArray@UTIndexEntry@TResourcePack@@@@QAEPAUTIndexEntry@TResourcePack@@XZ
-// FUNCTION: SHH 0x10c9f150 ?IsPtrType@?$type_utils@PAUTRPEGroup@TResourcePack@@@@SA_NXZ
-// FUNCTION: SHH 0x10c9f160 ?IsInGlobalHeap@?$type_utils@PAUTRPEGroup@TResourcePack@@@@SA_NPBUTRPEGroup@TResourcePack@@@Z
-// FUNCTION: SHH 0x10c9f170 ?Begin@?$TArray@UTRPEGroupEntry@TRPEGroup@TResourcePack@@@@QAEPAUTRPEGroupEntry@TRPEGroup@TResourcePack@@XZ
-// FUNCTION: SHH 0x10c9f180 ?End@?$TArray@UTRPEGroupEntry@TRPEGroup@TResourcePack@@@@QAEPAUTRPEGroupEntry@TRPEGroup@TResourcePack@@XZ
-// FUNCTION: SHH 0x10c9f1a0 ?At@?$TArray@UTRPEGroupEntry@TRPEGroup@TResourcePack@@@@QAEAAUTRPEGroupEntry@TRPEGroup@TResourcePack@@H@Z
-// FUNCTION: SHH 0x10c9f270 ?Begin@?$TArray@PAUTRPEGroup@TResourcePack@@@@QAEPAPAUTRPEGroup@TResourcePack@@XZ
-// FUNCTION: SHH 0x10c9f280 ?End@?$TArray@PAUTRPEGroup@TResourcePack@@@@QAEPAPAUTRPEGroup@TResourcePack@@XZ
-// FUNCTION: SHH 0x10c9f290 ?At@?$TArray@PAUTRPEGroup@TResourcePack@@@@QAEAAPAUTRPEGroup@TResourcePack@@H@Z
-// FUNCTION: SHH 0x10c9f350 ?Idx@?$TArray@PAUTRPEGroup@TResourcePack@@@@QBEHABQAUTRPEGroup@TResourcePack@@@Z
-// FUNCTION: SHH 0x10c9f390 ?Allocate@?$TArray@PAUTRPEGroup@TResourcePack@@@@CAPAPAUTRPEGroup@TResourcePack@@H@Z
-// FUNCTION: SHH 0x10c9f3c0 ?Begin@?$TArray@UTIndexEntry@TResourcePack@@@@QAEPAUTIndexEntry@TResourcePack@@XZ
-// FUNCTION: SHH 0x10c9f3d0 ?End@?$TArray@UTIndexEntry@TResourcePack@@@@QAEPAUTIndexEntry@TResourcePack@@XZ
-// FUNCTION: SHH 0x10c9f3e0 ??$DestroyOpt@PAUTRPEGroupEntry@TRPEGroup@TResourcePack@@@detail@opt@@YAXPAUTRPEGroupEntry@TRPEGroup@TResourcePack@@0U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10c9f3f0 ??$DestroyOpt@PAPAUTRPEGroup@TResourcePack@@@detail@opt@@YAXPAPAUTRPEGroup@TResourcePack@@0U?$IsPODTag@$00@01@@Z
-// FUNCTION: SHH 0x10c9f400 ??$UninitializedCopyOpt@PAPAUTRPEGroup@TResourcePack@@PAPAU12@@detail@opt@@YAXPAPAUTRPEGroup@TResourcePack@@00U?$IsPODTag@$00@01@@Z
-// FUNCTION: SHH 0x10c9f430 ??$MoveOpt@PAUTRPEGroup@TResourcePack@@@detail@opt@@YAXPAPAUTRPEGroup@TResourcePack@@00U?$IsPODTag@$00@01@@Z
-// FUNCTION: SHH 0x10c9f460 ??$DestroyOpt@PAUTIndexEntry@TResourcePack@@@detail@opt@@YAXPAUTIndexEntry@TResourcePack@@0U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10c9f470 ?Allocate@?$TArray@UTIndexEntry@TResourcePack@@@@CAPAUTIndexEntry@TResourcePack@@H@Z
-// FUNCTION: SHH 0x10c9f4a0 ??$placement_new@UTIndexEntry@TResourcePack@@U12@@@YAPAUTIndexEntry@TResourcePack@@PAXABU01@@Z
-// FUNCTION: SHH 0x10c9f500 ??A?$TArray@UTRPEGroupEntry@TRPEGroup@TResourcePack@@@@QAEAAUTRPEGroupEntry@TRPEGroup@TResourcePack@@H@Z
-// FUNCTION: SHH 0x10c9f510 ??A?$TArray@PAUTRPEGroup@TResourcePack@@@@QAEAAPAUTRPEGroup@TResourcePack@@H@Z
-// FUNCTION: SHH 0x10c9f520 ??$Destroy@PAUTRPEGroupEntry@TRPEGroup@TResourcePack@@@opt@@YAXPAUTRPEGroupEntry@TRPEGroup@TResourcePack@@0@Z
-// FUNCTION: SHH 0x10c9f530 ??$Destroy@PAPAUTRPEGroup@TResourcePack@@@opt@@YAXPAPAUTRPEGroup@TResourcePack@@0@Z
-// FUNCTION: SHH 0x10c9f540 ??$UninitializedCopy@PAPAUTRPEGroup@TResourcePack@@PAPAU12@@opt@@YAXPAPAUTRPEGroup@TResourcePack@@00@Z
-// FUNCTION: SHH 0x10c9f570 ??$Move@PAPAUTRPEGroup@TResourcePack@@PAPAU12@@opt@@YAXPAPAUTRPEGroup@TResourcePack@@00@Z
-// FUNCTION: SHH 0x10c9f5a0 ??$Destroy@PAUTIndexEntry@TResourcePack@@@opt@@YAXPAUTIndexEntry@TResourcePack@@0@Z
-// FUNCTION: SHH 0x10c9f5b0 ??$UninitializedCopyOpt@PAUTIndexEntry@TResourcePack@@PAU12@@detail@opt@@YAXPAUTIndexEntry@TResourcePack@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10c9f620 ??$MoveOpt@PAUTIndexEntry@TResourcePack@@PAU12@@detail@opt@@YAXPAUTIndexEntry@TResourcePack@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10c9fe00 ??1?$TArray@UTRPEGroupEntry@TRPEGroup@TResourcePack@@@@UAE@XZ
-// FUNCTION: SHH 0x10c9fea0 ?OnHeapReset@?$TArray@UTRPEGroupEntry@TRPEGroup@TResourcePack@@@@UAEXXZ
-// FUNCTION: SHH 0x10c9fef0 ??1?$TArray@PAUTRPEGroup@TResourcePack@@@@UAE@XZ
-// FUNCTION: SHH 0x10c9ff90 ?OnHeapReset@?$TArray@PAUTRPEGroup@TResourcePack@@@@UAEXXZ
-// FUNCTION: SHH 0x10ca0040 ?Erase@?$TArray@PAUTRPEGroup@TResourcePack@@@@QAEXPAPAUTRPEGroup@TResourcePack@@0@Z
-// FUNCTION: SHH 0x10ca00b0 ?Remove@?$TArray@PAUTRPEGroup@TResourcePack@@@@QAE_NH@Z
-// FUNCTION: SHH 0x10ca00e0 ?MoveToNewBuffer@?$TArray@PAUTRPEGroup@TResourcePack@@@@AAEXXZ
-// FUNCTION: SHH 0x10ca0140 ?Erase@?$TArray@UTIndexEntry@TResourcePack@@@@QAEXPAUTIndexEntry@TResourcePack@@0@Z
-// FUNCTION: SHH 0x10ca0200 ??$UninitializedCopy@PAUTIndexEntry@TResourcePack@@PAU12@@opt@@YAXPAUTIndexEntry@TResourcePack@@00@Z
-// FUNCTION: SHH 0x10ca0230 ??$Move@PAUTIndexEntry@TResourcePack@@PAU12@@opt@@YAXPAUTIndexEntry@TResourcePack@@00@Z
-// FUNCTION: SHH 0x10ca0730 ?RemoveItem@?$TArray@PAUTRPEGroup@TResourcePack@@@@QAE_NABQAUTRPEGroup@TResourcePack@@@Z
-// FUNCTION: SHH 0x10ca0790 ?SetAllocLength@?$TArray@PAUTRPEGroup@TResourcePack@@@@QAEXH@Z
-// FUNCTION: SHH 0x10ca0880 ?Expand@?$TArray@PAUTRPEGroup@TResourcePack@@@@AAEXH@Z
-// FUNCTION: SHH 0x10ca08f0 ?SetAllocLength@?$TArray@UTIndexEntry@TResourcePack@@@@QAEXH@Z
-// FUNCTION: SHH 0x10ca0b80 ?Add@?$TArray@PAUTRPEGroup@TResourcePack@@@@QAEHABQAUTRPEGroup@TResourcePack@@@Z
-// FUNCTION: SHH 0x10ca0c70 ?Expand@?$TArray@UTIndexEntry@TResourcePack@@@@AAEXH@Z
-// FUNCTION: SHH 0x10ca0f10 ?SetLength@?$TArray@UTIndexEntry@TResourcePack@@@@QAEXHABUTIndexEntry@TResourcePack@@@Z
+// FUNCTION: SHH 0x10c9f030 ??0?$TArray@UTRPEGroupEntry@TRPEGroup@TResourcePack@@@@QAE@XZ // FUNCTION: SHH360 0x82c13ec0
+// FUNCTION: SHH 0x10c9f060 ?OnHeapSwitch@?$TArray@UTRPEGroupEntry@TRPEGroup@TResourcePack@@@@UAEXXZ // FUNCTION: SHH360 0x82c13f18
+// FUNCTION: SHH 0x10c9f080 ?Length@?$TArray@UTRPEGroupEntry@TRPEGroup@TResourcePack@@@@QBEHXZ // FUNCTION: SHH360 0x82c13f38
+// FUNCTION: SHH 0x10c9f090 ??0?$TArray@PAUTRPEGroup@TResourcePack@@@@QAE@XZ // FUNCTION: SHH360 0x82c13f40
+// FUNCTION: SHH 0x10c9f0c0 ?OnHeapSwitch@?$TArray@PAUTRPEGroup@TResourcePack@@@@UAEXXZ // FUNCTION: SHH360 0x82c13f98
+// FUNCTION: SHH 0x10c9f0e0 ?Length@?$TArray@PAUTRPEGroup@TResourcePack@@@@QBEHXZ // FUNCTION: SHH360 0x82c13fb8
+// FUNCTION: SHH 0x10c9f0f0 ?Contains@?$TArray@PAUTRPEGroup@TResourcePack@@@@QBE_NABQAUTRPEGroup@TResourcePack@@@Z // FUNCTION: SHH360 0x82c13fc0
+// FUNCTION: SHH 0x10c9f130 ?Length@?$TArray@UTIndexEntry@TResourcePack@@@@QBEHXZ // FUNCTION: SHH360 0x82c14008
+// FUNCTION: SHH 0x10c9f140 ?Data@?$TArray@UTIndexEntry@TResourcePack@@@@QAEPAUTIndexEntry@TResourcePack@@XZ // FUNCTION: SHH360 0x82c14010
+// FUNCTION: SHH 0x10c9f150 ?IsPtrType@?$type_utils@PAUTRPEGroup@TResourcePack@@@@SA_NXZ // FUNCTION: SHH360 0x82c14018
+// FUNCTION: SHH 0x10c9f160 ?IsInGlobalHeap@?$type_utils@PAUTRPEGroup@TResourcePack@@@@SA_NPBUTRPEGroup@TResourcePack@@@Z // FUNCTION: SHH360 0x82c14020
+// FUNCTION: SHH 0x10c9f170 ?Begin@?$TArray@UTRPEGroupEntry@TRPEGroup@TResourcePack@@@@QAEPAUTRPEGroupEntry@TRPEGroup@TResourcePack@@XZ // FUNCTION: SHH360 0x82c14028
+// FUNCTION: SHH 0x10c9f180 ?End@?$TArray@UTRPEGroupEntry@TRPEGroup@TResourcePack@@@@QAEPAUTRPEGroupEntry@TRPEGroup@TResourcePack@@XZ // FUNCTION: SHH360 0x82c14030
+// FUNCTION: SHH 0x10c9f1a0 ?At@?$TArray@UTRPEGroupEntry@TRPEGroup@TResourcePack@@@@QAEAAUTRPEGroupEntry@TRPEGroup@TResourcePack@@H@Z // FUNCTION: SHH360 0x82c14048
+// FUNCTION: SHH 0x10c9f270 ?Begin@?$TArray@PAUTRPEGroup@TResourcePack@@@@QAEPAPAUTRPEGroup@TResourcePack@@XZ // FUNCTION: SHH360 0x82c140d0
+// FUNCTION: SHH 0x10c9f280 ?End@?$TArray@PAUTRPEGroup@TResourcePack@@@@QAEPAPAUTRPEGroup@TResourcePack@@XZ // FUNCTION: SHH360 0x82c140d8
+// FUNCTION: SHH 0x10c9f290 ?At@?$TArray@PAUTRPEGroup@TResourcePack@@@@QAEAAPAUTRPEGroup@TResourcePack@@H@Z // FUNCTION: SHH360 0x82c140f0
+// FUNCTION: SHH 0x10c9f350 ?Idx@?$TArray@PAUTRPEGroup@TResourcePack@@@@QBEHABQAUTRPEGroup@TResourcePack@@@Z // FUNCTION: SHH360 0x82c14178
+// FUNCTION: SHH 0x10c9f390 ?Allocate@?$TArray@PAUTRPEGroup@TResourcePack@@@@CAPAPAUTRPEGroup@TResourcePack@@H@Z // FUNCTION: SHH360 0x82c141c0
+// FUNCTION: SHH 0x10c9f3c0 ?Begin@?$TArray@UTIndexEntry@TResourcePack@@@@QAEPAUTIndexEntry@TResourcePack@@XZ // FUNCTION: SHH360 0x82c141e8
+// FUNCTION: SHH 0x10c9f3d0 ?End@?$TArray@UTIndexEntry@TResourcePack@@@@QAEPAUTIndexEntry@TResourcePack@@XZ // FUNCTION: SHH360 0x82c141f0
+// FUNCTION: SHH 0x10c9f3e0 ??$DestroyOpt@PAUTRPEGroupEntry@TRPEGroup@TResourcePack@@@detail@opt@@YAXPAUTRPEGroupEntry@TRPEGroup@TResourcePack@@0U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82c14208
+// FUNCTION: SHH 0x10c9f3f0 ??$DestroyOpt@PAPAUTRPEGroup@TResourcePack@@@detail@opt@@YAXPAPAUTRPEGroup@TResourcePack@@0U?$IsPODTag@$00@01@@Z // FUNCTION: SHH360 0x82c14210
+// FUNCTION: SHH 0x10c9f400 ??$UninitializedCopyOpt@PAPAUTRPEGroup@TResourcePack@@PAPAU12@@detail@opt@@YAXPAPAUTRPEGroup@TResourcePack@@00U?$IsPODTag@$00@01@@Z // FUNCTION: SHH360 0x82c14218
+// FUNCTION: SHH 0x10c9f430 ??$MoveOpt@PAUTRPEGroup@TResourcePack@@@detail@opt@@YAXPAPAUTRPEGroup@TResourcePack@@00U?$IsPODTag@$00@01@@Z // FUNCTION: SHH360 0x82c14240
+// FUNCTION: SHH 0x10c9f460 ??$DestroyOpt@PAUTIndexEntry@TResourcePack@@@detail@opt@@YAXPAUTIndexEntry@TResourcePack@@0U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82c14260
+// FUNCTION: SHH 0x10c9f470 ?Allocate@?$TArray@UTIndexEntry@TResourcePack@@@@CAPAUTIndexEntry@TResourcePack@@H@Z // FUNCTION: SHH360 0x82c14268
+// FUNCTION: SHH 0x10c9f4a0 ??$placement_new@UTIndexEntry@TResourcePack@@U12@@@YAPAUTIndexEntry@TResourcePack@@PAXABU01@@Z // FUNCTION: SHH360 0x82c14290
+// FUNCTION: SHH 0x10c9f500 ??A?$TArray@UTRPEGroupEntry@TRPEGroup@TResourcePack@@@@QAEAAUTRPEGroupEntry@TRPEGroup@TResourcePack@@H@Z // FUNCTION: SHH360 0x82c142e8
+// FUNCTION: SHH 0x10c9f510 ??A?$TArray@PAUTRPEGroup@TResourcePack@@@@QAEAAPAUTRPEGroup@TResourcePack@@H@Z // FUNCTION: SHH360 0x82c142f0
+// FUNCTION: SHH 0x10c9f520 ??$Destroy@PAUTRPEGroupEntry@TRPEGroup@TResourcePack@@@opt@@YAXPAUTRPEGroupEntry@TRPEGroup@TResourcePack@@0@Z // FUNCTION: SHH360 0x82c142f8
+// FUNCTION: SHH 0x10c9f530 ??$Destroy@PAPAUTRPEGroup@TResourcePack@@@opt@@YAXPAPAUTRPEGroup@TResourcePack@@0@Z // FUNCTION: SHH360 0x82c14300
+// FUNCTION: SHH 0x10c9f540 ??$UninitializedCopy@PAPAUTRPEGroup@TResourcePack@@PAPAU12@@opt@@YAXPAPAUTRPEGroup@TResourcePack@@00@Z // FUNCTION: SHH360 0x82c14308
+// FUNCTION: SHH 0x10c9f570 ??$Move@PAPAUTRPEGroup@TResourcePack@@PAPAU12@@opt@@YAXPAPAUTRPEGroup@TResourcePack@@00@Z // FUNCTION: SHH360 0x82c14330
+// FUNCTION: SHH 0x10c9f5a0 ??$Destroy@PAUTIndexEntry@TResourcePack@@@opt@@YAXPAUTIndexEntry@TResourcePack@@0@Z // FUNCTION: SHH360 0x82c14350
+// FUNCTION: SHH 0x10c9f5b0 ??$UninitializedCopyOpt@PAUTIndexEntry@TResourcePack@@PAU12@@detail@opt@@YAXPAUTIndexEntry@TResourcePack@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82c14358
+// FUNCTION: SHH 0x10c9f620 ??$MoveOpt@PAUTIndexEntry@TResourcePack@@PAU12@@detail@opt@@YAXPAUTIndexEntry@TResourcePack@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82c143a8
+// FUNCTION: SHH 0x10c9fe00 ??1?$TArray@UTRPEGroupEntry@TRPEGroup@TResourcePack@@@@UAE@XZ // FUNCTION: SHH360 0x82c14cc8
+// FUNCTION: SHH 0x10c9fea0 ?OnHeapReset@?$TArray@UTRPEGroupEntry@TRPEGroup@TResourcePack@@@@UAEXXZ // FUNCTION: SHH360 0x82c14d40
+// FUNCTION: SHH 0x10c9fef0 ??1?$TArray@PAUTRPEGroup@TResourcePack@@@@UAE@XZ // FUNCTION: SHH360 0x82c14da8
+// FUNCTION: SHH 0x10c9ff90 ?OnHeapReset@?$TArray@PAUTRPEGroup@TResourcePack@@@@UAEXXZ // FUNCTION: SHH360 0x82c14e20
+// FUNCTION: SHH 0x10ca0040 ?Erase@?$TArray@PAUTRPEGroup@TResourcePack@@@@QAEXPAPAUTRPEGroup@TResourcePack@@0@Z // FUNCTION: SHH360 0x82c14f28
+// FUNCTION: SHH 0x10ca00b0 ?Remove@?$TArray@PAUTRPEGroup@TResourcePack@@@@QAE_NH@Z // FUNCTION: SHH360 0x82c14fd0
+// FUNCTION: SHH 0x10ca00e0 ?MoveToNewBuffer@?$TArray@PAUTRPEGroup@TResourcePack@@@@AAEXXZ // FUNCTION: SHH360 0x82c15030
+// FUNCTION: SHH 0x10ca0140 ?Erase@?$TArray@UTIndexEntry@TResourcePack@@@@QAEXPAUTIndexEntry@TResourcePack@@0@Z // FUNCTION: SHH360 0x82c150c0
+// FUNCTION: SHH 0x10ca0200 ??$UninitializedCopy@PAUTIndexEntry@TResourcePack@@PAU12@@opt@@YAXPAUTIndexEntry@TResourcePack@@00@Z // FUNCTION: SHH360 0x82c15160
+// FUNCTION: SHH 0x10ca0230 ??$Move@PAUTIndexEntry@TResourcePack@@PAU12@@opt@@YAXPAUTIndexEntry@TResourcePack@@00@Z // FUNCTION: SHH360 0x82c151b0
+// FUNCTION: SHH 0x10ca0730 ?RemoveItem@?$TArray@PAUTRPEGroup@TResourcePack@@@@QAE_NABQAUTRPEGroup@TResourcePack@@@Z // FUNCTION: SHH360 0x82c155e0
+// FUNCTION: SHH 0x10ca0790 ?SetAllocLength@?$TArray@PAUTRPEGroup@TResourcePack@@@@QAEXH@Z // FUNCTION: SHH360 0x82c15670
+// FUNCTION: SHH 0x10ca0880 ?Expand@?$TArray@PAUTRPEGroup@TResourcePack@@@@AAEXH@Z // STUB: SHH360 0x82c15788
+// FUNCTION: SHH 0x10ca08f0 ?SetAllocLength@?$TArray@UTIndexEntry@TResourcePack@@@@QAEXH@Z // FUNCTION: SHH360 0x82c15830
+// FUNCTION: SHH 0x10ca0b80 ?Add@?$TArray@PAUTRPEGroup@TResourcePack@@@@QAEHABQAUTRPEGroup@TResourcePack@@@Z // FUNCTION: SHH360 0x82c15ae0
+// FUNCTION: SHH 0x10ca0c70 ?Expand@?$TArray@UTIndexEntry@TResourcePack@@@@AAEXH@Z // STUB: SHH360 0x82c15bc0
+// FUNCTION: SHH 0x10ca0f10 ?SetLength@?$TArray@UTIndexEntry@TResourcePack@@@@QAEXHABUTIndexEntry@TResourcePack@@@Z // FUNCTION: SHH360 0x82c15e28

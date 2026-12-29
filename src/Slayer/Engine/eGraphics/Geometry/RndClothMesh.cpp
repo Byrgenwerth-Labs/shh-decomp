@@ -56,20 +56,20 @@ bool TRndClothMeshInterface::m_bEnableRenderCollisionPrimitives;
 
 
 
-TRndClothMeshInterface::TRndClothMeshInterface() // FUNCTION: SHH 0x11030e50
+TRndClothMeshInterface::TRndClothMeshInterface() // FUNCTION: SHH 0x11030e50 // FUNCTION: SHH360 0x828521c0
 {
 }
 
 
 
-TRndClothMeshInterface::~TRndClothMeshInterface() // FUNCTION: SHH 0x11030e70
+TRndClothMeshInterface::~TRndClothMeshInterface() // FUNCTION: SHH 0x11030e70 // FUNCTION: SHH360 0x8285bf38
 {
 	RemoveClothMeshFromList(this);
 }
 
 
 
-void TRndClothMeshInterface::AddClothMeshToList(TRndClothMeshInterface* pClothMesh) // FUNCTION: SHH 0x11030e90
+void TRndClothMeshInterface::AddClothMeshToList(TRndClothMeshInterface* pClothMesh) // FUNCTION: SHH 0x11030e90 // FUNCTION: SHH360 0x828539a8
 {
 	if (static_cast<TRndClothMesh*>(pClothMesh)->m_bInstanced)
 		m_currentListOfInterfaces.PushBack(pClothMesh);
@@ -83,7 +83,7 @@ void TRndClothMeshInterface::AddClothMeshToList(TRndClothMeshInterface* pClothMe
 
 
 
-void TRndClothMeshInterface::RemoveClothMeshFromList(TRndClothMeshInterface* pClothMesh) // FUNCTION: SHH 0x11030ec0
+void TRndClothMeshInterface::RemoveClothMeshFromList(TRndClothMeshInterface* pClothMesh) // FUNCTION: SHH 0x11030ec0 // FUNCTION: SHH360 0x8285a9b8
 {
 	if (static_cast<TRndClothMesh*>(pClothMesh)->m_bInstanced)
 		m_currentListOfInterfaces.Remove(pClothMesh);
@@ -97,7 +97,7 @@ void TRndClothMeshInterface::RemoveClothMeshFromList(TRndClothMeshInterface* pCl
 
 
 
-void TRndClothMeshInterface::Init() // FUNCTION: SHH 0x11030ef0
+void TRndClothMeshInterface::Init() // FUNCTION: SHH 0x11030ef0 // STUB: SHH360 0x828539e8
 {
 	for (unsigned int i = 0; i < sizeof(m_bGlobalClothEnable) / sizeof(m_bGlobalClothEnable[0]); ++i)
 		m_bGlobalClothEnable[i] = true;
@@ -111,14 +111,14 @@ void TRndClothMeshInterface::Init() // FUNCTION: SHH 0x11030ef0
 
 
 
-void TRndClothMeshInterface::Shutdown() // FUNCTION: SHH 0x11030f30
+void TRndClothMeshInterface::Shutdown() // FUNCTION: SHH 0x11030f30 // FUNCTION: SHH360 0x8285cca8
 {
 	ClearAllLists();
 }
 
 
 
-void TRndClothMeshInterface::OnMapUnload() // FUNCTION: SHH 0x11030f40
+void TRndClothMeshInterface::OnMapUnload() // FUNCTION: SHH 0x11030f40 // STUB: SHH360 0x8285cce0
 {
 	for (unsigned int i = 0; i < sizeof(m_bGlobalClothEnable) / sizeof(m_bGlobalClothEnable[0]); ++i)
 		m_bGlobalClothEnable[i] = true;
@@ -133,7 +133,7 @@ void TRndClothMeshInterface::OnMapUnload() // FUNCTION: SHH 0x11030f40
 
 
 
-void TRndClothMeshInterface::ClearAllLists() // FUNCTION: SHH 0x11030f80
+void TRndClothMeshInterface::ClearAllLists() // FUNCTION: SHH 0x11030f80 // FUNCTION: SHH360 0x8285bf88
 {
 	m_currentListOfInterfaces.Clear();
 	m_sharedResourcesHash.Clear();
@@ -142,7 +142,7 @@ void TRndClothMeshInterface::ClearAllLists() // FUNCTION: SHH 0x11030f80
 
 
 
-void TRndClothMeshInterface::SynchronizeAllForMultithreading() // FUNCTION: SHH 0x11030fa0
+void TRndClothMeshInterface::SynchronizeAllForMultithreading() // FUNCTION: SHH 0x11030fa0 // STUB: SHH360 0x82857df8
 {
 	enum { GameBuffer = 0, SimulationBuffer = 0 };
 	// PC shares the enable flag between the game and simulation buffers.
@@ -156,7 +156,7 @@ void TRndClothMeshInterface::SynchronizeAllForMultithreading() // FUNCTION: SHH 
 }
 
 
-void* TRndClothMeshInterface::AcquireSharedResource(void* pResource, bool bDeleteOnRelease) // FUNCTION: SHH 0x11031010
+void* TRndClothMeshInterface::AcquireSharedResource(void* pResource, bool bDeleteOnRelease) // FUNCTION: SHH 0x11031010 // FUNCTION: SHH360 0x8285a9f8
 {
 	unsigned int hashKey = reinterpret_cast<unsigned int>(pResource) >> 4;
 	if (!m_sharedResourcesHash.Contains(hashKey))
@@ -175,7 +175,7 @@ void* TRndClothMeshInterface::AcquireSharedResource(void* pResource, bool bDelet
 
 
 
-void TRndClothMeshInterface::ReleaseSharedResource(void* pResource) // FUNCTION: SHH 0x110310b0
+void TRndClothMeshInterface::ReleaseSharedResource(void* pResource) // FUNCTION: SHH 0x110310b0 // FUNCTION: SHH360 0x8285bfc0
 {
 	unsigned int hashKey = reinterpret_cast<unsigned int>(pResource) >> 4;
 
@@ -204,14 +204,14 @@ void TRndClothMeshInterface::ReleaseSharedResource(void* pResource) // FUNCTION:
 
 
 
-void TRndClothMeshInterface::SetEnabledAllClothMeshes(bool enable) // FUNCTION: SHH 0x110311e0
+void TRndClothMeshInterface::SetEnabledAllClothMeshes(bool enable) // FUNCTION: SHH 0x110311e0 // FUNCTION: SHH360 0x828521d0
 {
 	m_bGlobalClothEnable[0] = enable;
 }
 
 
 
-bool TRndClothMeshInterface::GetEnabledAllClothMeshes() // FUNCTION: SHH 0x110311f0
+bool TRndClothMeshInterface::GetEnabledAllClothMeshes() // FUNCTION: SHH 0x110311f0 // STUB: SHH360 0x828521e0
 {
 	return m_bGlobalClothEnable[0];
 }
@@ -219,7 +219,7 @@ bool TRndClothMeshInterface::GetEnabledAllClothMeshes() // FUNCTION: SHH 0x11031
 
 
 
-void* TRndClothMesh::AllocMemoryAlignedForCloth(unsigned int sizeInBytesRequested) // FUNCTION: SHH 0x11031200
+void* TRndClothMesh::AllocMemoryAlignedForCloth(unsigned int sizeInBytesRequested) // FUNCTION: SHH 0x11031200 // FUNCTION: SHH360 0x828521f0
 {
 	TTrivialMemoryPool::Enable();
 
@@ -231,7 +231,7 @@ void* TRndClothMesh::AllocMemoryAlignedForCloth(unsigned int sizeInBytesRequeste
 
 
 
-void TRndClothMesh::FreeMemoryAlignedForCloth(void* pMemoryBlock) // FUNCTION: SHH 0x11031230
+void TRndClothMesh::FreeMemoryAlignedForCloth(void* pMemoryBlock) // FUNCTION: SHH 0x11031230 // FUNCTION: SHH360 0x82852240
 {
 	Mem_Free(pMemoryBlock);
 }
@@ -239,7 +239,7 @@ void TRndClothMesh::FreeMemoryAlignedForCloth(void* pMemoryBlock) // FUNCTION: S
 
 
 
-TRndClothMesh::TRndClothMesh() // FUNCTION: SHH 0x11031250
+TRndClothMesh::TRndClothMesh() // FUNCTION: SHH 0x11031250 // FUNCTION: SHH360 0x8285c0b8
 {
 	m_pParentMesh = 0;
 	m_pGeometry = 0;
@@ -324,7 +324,7 @@ TRndClothMesh::TRndClothMesh() // FUNCTION: SHH 0x11031250
 
 
 
-TRndClothMesh::~TRndClothMesh() // FUNCTION: SHH 0x110319f0
+TRndClothMesh::~TRndClothMesh() // FUNCTION: SHH 0x110319f0 // FUNCTION: SHH360 0x8285cd28
 {
 	ReleaseSharedResources();
 
@@ -424,7 +424,7 @@ TRndClothMesh::~TRndClothMesh() // FUNCTION: SHH 0x110319f0
 
 
 
-void TRndClothMesh::AcquireSharedResources(TRndClothMesh* pTemplateClothMesh, bool bIsMemoryImage) // FUNCTION: SHH 0x11031ca0
+void TRndClothMesh::AcquireSharedResources(TRndClothMesh* pTemplateClothMesh, bool bIsMemoryImage) // FUNCTION: SHH 0x11031ca0 // FUNCTION: SHH360 0x8285aa88
 {
 	bool bDeleteOnRelease = !bIsMemoryImage;
 	if (pTemplateClothMesh->m_numOfVertices > 0)
@@ -474,7 +474,7 @@ void TRndClothMesh::AcquireSharedResources(TRndClothMesh* pTemplateClothMesh, bo
 
 
 
-void TRndClothMesh::ReleaseSharedResources() // FUNCTION: SHH 0x11031df0
+void TRndClothMesh::ReleaseSharedResources() // FUNCTION: SHH 0x11031df0 // FUNCTION: SHH360 0x8285c3c0
 {
 	if (m_pBindPoseVertices)
 	{
@@ -521,7 +521,7 @@ void TRndClothMesh::ReleaseSharedResources() // FUNCTION: SHH 0x11031df0
 
 #define CLOTH_SIZE_ERROR "Cloth mesh structure sizes have changed. It's used in mem images and the size change will invalidate them."
 
-void TRndClothMesh::VerifyStructSizesCorrect() // FUNCTION: SHH 0x11031f30 // The retail assertions require a fresh cloth layout and byte check.
+void TRndClothMesh::VerifyStructSizesCorrect() // FUNCTION: SHH 0x11031f30 // The retail assertions require a fresh cloth layout and byte check. // FUNCTION: SHH360 0x82852248
 {
 
 	ASSERTMSG(sizeof( struct TRndClothMesh ) == 4016, CLOTH_SIZE_ERROR);
@@ -545,14 +545,14 @@ void TRndClothMesh::VerifyStructSizesCorrect() // FUNCTION: SHH 0x11031f30 // Th
 
 
 
-void TRndClothMesh::Reset() // FUNCTION: SHH 0x11032490
+void TRndClothMesh::Reset() // FUNCTION: SHH 0x11032490 // FUNCTION: SHH360 0x82852250
 {
 	m_interfaceFlags |= CLOTH_RESET_REQUEST;
 }
 
 
 
-void TRndClothMesh::SetEnabled(bool enable) // FUNCTION: SHH 0x110324b0
+void TRndClothMesh::SetEnabled(bool enable) // FUNCTION: SHH 0x110324b0 // FUNCTION: SHH360 0x82852260
 {
 	if (enable)
 	{
@@ -568,7 +568,7 @@ void TRndClothMesh::SetEnabled(bool enable) // FUNCTION: SHH 0x110324b0
 
 
 
-bool TRndClothMesh::GetEnabled() const // FUNCTION: SHH 0x11032510
+bool TRndClothMesh::GetEnabled() const // FUNCTION: SHH 0x11032510 // FUNCTION: SHH360 0x82852290
 {
 	return m_bIsActive;
 }
@@ -576,7 +576,7 @@ bool TRndClothMesh::GetEnabled() const // FUNCTION: SHH 0x11032510
 
 
 
-void TRndClothMesh::SetEnableAttachmentBinding(unsigned int bindingIndex, bool enable) // FUNCTION: SHH 0x11032530
+void TRndClothMesh::SetEnableAttachmentBinding(unsigned int bindingIndex, bool enable) // FUNCTION: SHH 0x11032530 // FUNCTION: SHH360 0x82852298
 {
 	ASSERT(bindingIndex < m_numOfAttachmentBindings);
 	m_interfaceFlags |= CLOTH_BINDING_REQUEST;
@@ -586,7 +586,7 @@ void TRndClothMesh::SetEnableAttachmentBinding(unsigned int bindingIndex, bool e
 
 
 
-void TRndClothMesh::SynchronizeForMultithreading() // FUNCTION: SHH 0x110325d0
+void TRndClothMesh::SynchronizeForMultithreading() // FUNCTION: SHH 0x110325d0 // FUNCTION: SHH360 0x82852310
 {
 	if (m_interfaceFlags & CLOTH_RESET_REQUEST)
 	{
@@ -644,7 +644,7 @@ void TRndClothMesh::SynchronizeForMultithreading() // FUNCTION: SHH 0x110325d0
 
 
 
-TRndClothMesh* TRndClothMesh::CreateFromTemplate(const TRndClothMesh* pTemplateClothMesh) // FUNCTION: SHH 0x110326f0
+TRndClothMesh* TRndClothMesh::CreateFromTemplate(const TRndClothMesh* pTemplateClothMesh) // FUNCTION: SHH 0x110326f0 // FUNCTION: SHH360 0x8285c498
 {
 	ASSERTMSG(!pTemplateClothMesh->m_bInstanced, "This should only be called by templates!");
 
@@ -767,7 +767,7 @@ static inline void CopySkinningWeightsAndIndices(const float* pSrcWeights, const
 
 
 
-void TRndClothMesh::ExtractAttachmentBindings(const TRndClothMeshData* pClothMeshData) // FUNCTION: SHH 0x11032ca0
+void TRndClothMesh::ExtractAttachmentBindings(const TRndClothMeshData* pClothMeshData) // FUNCTION: SHH 0x11032ca0 // FUNCTION: SHH360 0x82857e60
 {
 	ASSERT(m_pAttachmentBindings == NULL);
 	ASSERT(m_numOfAttachmentBindings == 0);
@@ -811,7 +811,7 @@ void TRndClothMesh::ExtractAttachmentBindings(const TRndClothMeshData* pClothMes
 
 
 
-void TRndClothMesh::ExtractRenderData(const TRndClothMeshData* pClothMeshData) // FUNCTION: SHH 0x110330a0
+void TRndClothMesh::ExtractRenderData(const TRndClothMeshData* pClothMeshData) // FUNCTION: SHH 0x110330a0 // FUNCTION: SHH360 0x82858268
 {
 	TTrivialMemoryPool::Enable();
 
@@ -867,7 +867,7 @@ void TRndClothMesh::ExtractRenderData(const TRndClothMeshData* pClothMeshData) /
 }
 
 
-void TRndClothMesh::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x11033480
+void TRndClothMesh::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x11033480 // FUNCTION: SHH360 0x8285cf88
 {
 
 	TRndClothMeshData clothMeshData;
@@ -1119,7 +1119,7 @@ void TRndClothMesh::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110334
 
 
 
-void TRndClothMesh::MemoryImagePostLoad() // FUNCTION: SHH 0x11035280
+void TRndClothMesh::MemoryImagePostLoad() // FUNCTION: SHH 0x11035280 // FUNCTION: SHH360 0x8285ab90
 {
 	SetEnabled(m_bIsActive);
 	AcquireSharedResources(this, true);
@@ -1142,7 +1142,7 @@ void TRndClothMesh::MemoryImagePostLoad() // FUNCTION: SHH 0x11035280
 
 
 
-void TRndClothMesh::MemoryImagePreUnload() // FUNCTION: SHH 0x110352b0
+void TRndClothMesh::MemoryImagePreUnload() // FUNCTION: SHH 0x110352b0 // FUNCTION: SHH360 0x8285c978
 {
 	RemoveClothMeshFromList(this);
 	ReleaseSharedResources();
@@ -1166,7 +1166,7 @@ void TRndClothMesh::MemoryImagePreUnload() // FUNCTION: SHH 0x110352b0
 
 
 
-void TRndClothMesh::UpdateGlobalForces(float deltaTime) // FUNCTION: SHH 0x110352d0
+void TRndClothMesh::UpdateGlobalForces(float deltaTime) // FUNCTION: SHH 0x110352d0 // FUNCTION: SHH360 0x82853b38
 {
 	if (m_bUseWind)
 	{
@@ -1195,7 +1195,7 @@ static inline unsigned int MaxClothIterations(unsigned int a, unsigned int b)
 	return a >= b ? a : b;
 }
 
-void TRndClothMesh::GetCurrentIterationsAndTimestep(unsigned int& newNumIterations, float& newTimeStep) // FUNCTION: SHH 0x11035540
+void TRndClothMesh::GetCurrentIterationsAndTimestep(unsigned int& newNumIterations, float& newTimeStep) // FUNCTION: SHH 0x11035540 // FUNCTION: SHH360 0x828587d8
 {
 	newNumIterations = m_numOfIterations;
 	newTimeStep = m_timeStep;
@@ -1237,7 +1237,7 @@ void TRndClothMesh::GetCurrentIterationsAndTimestep(unsigned int& newNumIteratio
 
 
 
-void TRndClothMesh::UpdateWithCurrentBindingPositions() // FUNCTION: SHH 0x11035730
+void TRndClothMesh::UpdateWithCurrentBindingPositions() // FUNCTION: SHH 0x11035730 // FUNCTION: SHH360 0x82853c88
 {
 	for (unsigned int i = 0; i < m_numOfSphereBindings; ++i)
 	{
@@ -1311,7 +1311,7 @@ void TRndClothMesh::UpdateWithCurrentBindingPositions() // FUNCTION: SHH 0x11035
 
 
 
-void TRndClothMesh::UpdatePreviousPositionsForBindings(TRndClothMeshSkinnedBinding* pBindings, unsigned int numBindings) // FUNCTION: SHH 0x11035ca0
+void TRndClothMesh::UpdatePreviousPositionsForBindings(TRndClothMeshSkinnedBinding* pBindings, unsigned int numBindings) // FUNCTION: SHH 0x11035ca0 // FUNCTION: SHH360 0x82852430
 {
 	for (unsigned int i = 0; i < numBindings; ++i)
 	{
@@ -1321,7 +1321,7 @@ void TRndClothMesh::UpdatePreviousPositionsForBindings(TRndClothMeshSkinnedBindi
 }
 
 static inline void InterpolateBindingsInlined(TRndClothMeshSkinnedBinding* __restrict pBindings, unsigned int numBindings, float lerpAmount);
-void TRndClothMesh::InterpolateBindings(TRndClothMeshSkinnedBinding* pBindings, unsigned int numBindings, float lerpAmount) // FUNCTION: SHH 0x11035d00
+void TRndClothMesh::InterpolateBindings(TRndClothMeshSkinnedBinding* pBindings, unsigned int numBindings, float lerpAmount) // FUNCTION: SHH 0x11035d00 // STUB: SHH360 0x82852470
 {
 	InterpolateBindingsInlined(pBindings, numBindings, lerpAmount);
 }
@@ -1439,7 +1439,7 @@ static inline void InterpolateBindingsInlined(TRndClothMeshSkinnedBinding* __res
 
 
 
-void TRndClothMesh::InterpolateAllBindings(float lerpAmount) // FUNCTION: SHH 0x11035d60
+void TRndClothMesh::InterpolateAllBindings(float lerpAmount) // FUNCTION: SHH 0x11035d60 // STUB: SHH360 0x82853fa0
 {
 	InterpolateBindingsInlined(m_pAttachmentBindings, m_numOfAttachmentBindings, lerpAmount);
 	InterpolateBindingsInlined(m_pSphereBindings, m_numOfSphereBindings, lerpAmount);
@@ -1454,7 +1454,7 @@ void TRndClothMesh::InterpolateAllBindings(float lerpAmount) // FUNCTION: SHH 0x
 
 
 
-void TRndClothMesh::AddExternalTaperedCapsule(const TRndClothMeshExternalTaperedCapsule& taperedCapsule) // FUNCTION: SHH 0x11035f70
+void TRndClothMesh::AddExternalTaperedCapsule(const TRndClothMeshExternalTaperedCapsule& taperedCapsule) // FUNCTION: SHH 0x11035f70 // FUNCTION: SHH360 0x828524e0
 {
 	if (m_numOfExternalTaperedCapsules < sizeof(m_externalTaperedCapsules) / sizeof(m_externalTaperedCapsules[0]))
 	{
@@ -1466,7 +1466,7 @@ void TRndClothMesh::AddExternalTaperedCapsule(const TRndClothMeshExternalTapered
 
 
 
-void TRndClothMesh::InterpolateExternalTaperedCapsuleConstraints(float lerpAmount) // FUNCTION: SHH 0x11035fd0
+void TRndClothMesh::InterpolateExternalTaperedCapsuleConstraints(float lerpAmount) // FUNCTION: SHH 0x11035fd0 // FUNCTION: SHH360 0x82852538
 {
 	for (unsigned int i = 0; i < m_numOfExternalTaperedCapsules; ++i)
 	{
@@ -1482,7 +1482,7 @@ void TRndClothMesh::InterpolateExternalTaperedCapsuleConstraints(float lerpAmoun
 
 
 
-void TRndClothMesh::UpdateInternalCollisionPrimitives(const TRndDynamicRenderable* pParentRenderable) // FUNCTION: SHH 0x11036060
+void TRndClothMesh::UpdateInternalCollisionPrimitives(const TRndDynamicRenderable* pParentRenderable) // FUNCTION: SHH 0x11036060 // STUB: SHH360 0x828545b8
 {	TTimerManager::PushTimer(__FILE__, __LINE__, "Cloth_UpdateInternalCollisionPrimitives");
 	const unsigned int numSkinningInfluences = 1;
 	if (pParentRenderable)
@@ -1605,7 +1605,7 @@ void TRndClothMesh::UpdateInternalCollisionPrimitives(const TRndDynamicRenderabl
 
 
 
-void TRndClothMesh::UpdateAttachmentPoints(const TRndDynamicRenderable* pParentRenderable, unsigned int boneGroupID) // FUNCTION: SHH 0x11036a80 // MATCH-PENDING: R17, grouped matrix products preserve 0x111253a0 only with an unconfirmed TVector(n) conversion in one TPlane::Compute branch.
+void TRndClothMesh::UpdateAttachmentPoints(const TRndDynamicRenderable* pParentRenderable, unsigned int boneGroupID) // FUNCTION: SHH 0x11036a80 // MATCH-PENDING: R17, grouped matrix products preserve 0x111253a0 only with an unconfirmed TVector(n) conversion in one TPlane::Compute branch. // STUB: SHH360 0x82854cb0
 {
 	TTimerManager::PushTimer(__FILE__, __LINE__, "Cloth_UpdateAttachmentPoints");
 
@@ -1648,7 +1648,7 @@ void TRndClothMesh::UpdateAttachmentPoints(const TRndDynamicRenderable* pParentR
 	TTimerManager::PopTimer(__FILE__, __LINE__);
 }
 
-bool TRndClothMesh::IsAnAttachmentPoint(unsigned int vertIndex) const // FUNCTION: SHH 0x11036c50
+bool TRndClothMesh::IsAnAttachmentPoint(unsigned int vertIndex) const // FUNCTION: SHH 0x11036c50 // FUNCTION: SHH360 0x828525b0
 {
 	for (unsigned int i = 0; i < m_numOfAttachmentBindings; ++i)
 	{
@@ -1666,7 +1666,7 @@ bool TRndClothMesh::IsAnAttachmentPoint(unsigned int vertIndex) const // FUNCTIO
 
 
 
-float TRndClothMesh::LerpFloat(float a, float b, float amount) // FUNCTION: SHH 0x11036cb0
+float TRndClothMesh::LerpFloat(float a, float b, float amount) // FUNCTION: SHH 0x11036cb0 // FUNCTION: SHH360 0x828525f8
 {
 	float invAmount = 1.0f - amount;
 	return a * invAmount + b * amount;
@@ -1676,7 +1676,7 @@ float TRndClothMesh::LerpFloat(float a, float b, float amount) // FUNCTION: SHH 
 
 
 
-bool TRndClothMesh::HasChangedSuddenly() // FUNCTION: SHH 0x11036cf0
+bool TRndClothMesh::HasChangedSuddenly() // FUNCTION: SHH 0x11036cf0 // FUNCTION: SHH360 0x82854e80
 {
 
 	float maxLength = -999999.0f;
@@ -1727,7 +1727,7 @@ bool TRndClothMesh::HasChangedSuddenly() // FUNCTION: SHH 0x11036cf0
 
 
 
-unsigned int TRndClothMesh::ComputeNumOfAdditionalIterationsRequiredForSuddenChanges() const // FUNCTION: SHH 0x110370a0
+unsigned int TRndClothMesh::ComputeNumOfAdditionalIterationsRequiredForSuddenChanges() const // FUNCTION: SHH 0x110370a0 // FUNCTION: SHH360 0x82855058
 {
 	unsigned int iterationsSpheres = 0, iterationsCapsules = 0, iterationsTaperedCapsules = 0, iterationsTriangleTaperedCapsules = 0;
 
@@ -1782,7 +1782,7 @@ unsigned int TRndClothMesh::ComputeNumOfAdditionalIterationsRequiredForSuddenCha
 
 
 
-void TRndClothMesh::PrepareClothForSuddenChange(unsigned int numFixupIterations) // FUNCTION: SHH 0x11037520
+void TRndClothMesh::PrepareClothForSuddenChange(unsigned int numFixupIterations) // FUNCTION: SHH 0x11037520 // STUB: SHH360 0x82855258
 {
 	for (unsigned int i = 0; i < m_numOfVertices; ++i)
 	{
@@ -1811,7 +1811,7 @@ void TRndClothMesh::PrepareClothForSuddenChange(unsigned int numFixupIterations)
 
 
 
-void TRndClothMesh::ClearCurrentPositionWeights() // FUNCTION: SHH 0x11037770
+void TRndClothMesh::ClearCurrentPositionWeights() // FUNCTION: SHH 0x11037770 // FUNCTION: SHH360 0x82852610
 {
 	for (unsigned int i = 0; i < m_numOfVertices; ++i)
 	{
@@ -1819,7 +1819,7 @@ void TRndClothMesh::ClearCurrentPositionWeights() // FUNCTION: SHH 0x11037770
 		position.SetW(1.0f);
 	}
 }
-void TRndClothMesh::ResetBindingsToBindPose(TRndClothMeshSkinnedBinding* pBindings, unsigned int numBindings) // FUNCTION: SHH 0x110377d0
+void TRndClothMesh::ResetBindingsToBindPose(TRndClothMeshSkinnedBinding* pBindings, unsigned int numBindings) // FUNCTION: SHH 0x110377d0 // FUNCTION: SHH360 0x82852650
 {
 	for (unsigned int i = 0; i < numBindings; ++i)
 	{
@@ -1832,7 +1832,7 @@ void TRndClothMesh::ResetBindingsToBindPose(TRndClothMeshSkinnedBinding* pBindin
 
 
 
-void TRndClothMesh::ResetAllBindingsToBindPose() // FUNCTION: SHH 0x11037870
+void TRndClothMesh::ResetAllBindingsToBindPose() // FUNCTION: SHH 0x11037870 // FUNCTION: SHH360 0x828526d0
 {
 	ResetBindingsToBindPose(m_pAttachmentBindings, m_numOfAttachmentBindings);
 	ResetBindingsToBindPose(m_pSphereBindings, m_numOfSphereBindings);
@@ -1858,7 +1858,7 @@ void TRndClothMesh::ResetAllBindingsToBindPose() // FUNCTION: SHH 0x11037870
 
 
 
-void TRndClothMesh::ResetClothMesh() // FUNCTION: SHH 0x11037910
+void TRndClothMesh::ResetClothMesh() // FUNCTION: SHH 0x11037910 // FUNCTION: SHH360 0x82852748
 {
 	for (unsigned int i = 0; i < m_numOfVertices; ++i)
 	{
@@ -1874,7 +1874,7 @@ void TRndClothMesh::ResetClothMesh() // FUNCTION: SHH 0x11037910
 
 
 
-void TRndClothMesh::TeleportClothMesh(const TMatrix4& worldTransform) // FUNCTION: SHH 0x110379b0
+void TRndClothMesh::TeleportClothMesh(const TMatrix4& worldTransform) // FUNCTION: SHH 0x110379b0 // FUNCTION: SHH360 0x828558a8
 {
 	for (unsigned int i = 0; i < m_numOfVertices; ++i)
 	{
@@ -1893,7 +1893,7 @@ void TRndClothMesh::TeleportClothMesh(const TMatrix4& worldTransform) // FUNCTIO
 
 
 
-void TRndClothMesh::ApplyAttachmentConstraints() // FUNCTION: SHH 0x11037d50
+void TRndClothMesh::ApplyAttachmentConstraints() // FUNCTION: SHH 0x11037d50 // FUNCTION: SHH360 0x828527b0
 {
 	for (unsigned int i = 0; i < m_numOfAttachmentBindings; ++i)
 	{
@@ -1909,7 +1909,7 @@ void TRndClothMesh::ApplyAttachmentConstraints() // FUNCTION: SHH 0x11037d50
 
 
 
-void TRndClothMesh::CopyCurrentPositionsToPrevious() // FUNCTION: SHH 0x11037de0
+void TRndClothMesh::CopyCurrentPositionsToPrevious() // FUNCTION: SHH 0x11037de0 // STUB: SHH360 0x82852818
 {
 	MemCpy(m_pOldPositions, m_pNewPositions, sizeof(TRndClothMeshVector) * m_numOfVertices);
 }
@@ -1921,7 +1921,7 @@ void TRndClothMesh::CopyCurrentPositionsToPrevious() // FUNCTION: SHH 0x11037de0
 
 
 
-void TRndClothMesh::RenderDebugCollisionPrimitives() // FUNCTION: SHH 0x11037e20
+void TRndClothMesh::RenderDebugCollisionPrimitives() // FUNCTION: SHH 0x11037e20 // FUNCTION: SHH360 0x82855a78
 {
 	if (!m_bEnableRenderCollisionPrimitives)
 		return;
@@ -1944,7 +1944,7 @@ void TRndClothMesh::RenderDebugCollisionPrimitives() // FUNCTION: SHH 0x11037e20
 
 
 
-void TRndClothMesh::UpdateMinMaxPositions() // FUNCTION: SHH 0x11038170
+void TRndClothMesh::UpdateMinMaxPositions() // FUNCTION: SHH 0x11038170 // FUNCTION: SHH360 0x82858918
 {
 	enum { extent = 5000000 };
 	m_vMinPosition = TRndClothMeshVector(extent, extent, extent, extent);
@@ -1970,7 +1970,7 @@ void TRndClothMesh::UpdateMinMaxPositions() // FUNCTION: SHH 0x11038170
 
 
 
-void TRndClothMesh::UpdateParentGeometryBoundingBoxes(TRndClothDeferredJob* pRootJob) // FUNCTION: SHH 0x11038310
+void TRndClothMesh::UpdateParentGeometryBoundingBoxes(TRndClothDeferredJob* pRootJob) // FUNCTION: SHH 0x11038310 // STUB: SHH360 0x82855c10
 {
 	TRndClothDeferredJob* pCurrentJob = pRootJob;
 	while (pCurrentJob)
@@ -2031,112 +2031,112 @@ template TRndClothMeshData_TaperedCapsule** TArray<TRndClothMeshData_TaperedCaps
 
 
 
-// FUNCTION: SHH 0x1103be50 ??_ETRndClothMeshData_Vertex@@QAEPAXI@Z
-// FUNCTION: SHH 0x1103bee0 ??1TRndClothMeshData_Vertex@@QAE@XZ
-// FUNCTION: SHH 0x1103bf00 ??_ETRndClothMeshInterface@@UAEPAXI@Z
-// FUNCTION: SHH 0x1103bf40 ?GetNumberOfAttachmentBindings@TRndClothMesh@@UBEIXZ
-// FUNCTION: SHH 0x1103bf60 ??_ETRndClothMesh@@UAEPAXI@Z
-// FUNCTION: SHH 0x1103bfa0 ??0TRndClothMeshExternalTaperedCapsule@@QAE@XZ
-// FUNCTION: SHH 0x1103c1d0 ?Min@TRndClothMeshVector@@SA?AU1@ABU1@0@Z
-// FUNCTION: SHH 0x1103c370 ?Max@TRndClothMeshVector@@SA?AU1@ABU1@0@Z
+// FUNCTION: SHH 0x1103be50 ??_ETRndClothMeshData_Vertex@@QAEPAXI@Z // FUNCTION: SHH360 0x8285b470
+// FUNCTION: SHH 0x1103bee0 ??1TRndClothMeshData_Vertex@@QAE@XZ // FUNCTION: SHH360 0x8285a9b0
+// FUNCTION: SHH 0x1103bf00 ??_ETRndClothMeshInterface@@UAEPAXI@Z // FUNCTION: SHH360 0x8285cc28
+// FUNCTION: SHH 0x1103bf40 ?GetNumberOfAttachmentBindings@TRndClothMesh@@UBEIXZ // FUNCTION: SHH360 0x8285c3b8
+// FUNCTION: SHH 0x1103bf60 ??_ETRndClothMesh@@UAEPAXI@Z // FUNCTION: SHH360 0x8285cf38
+// FUNCTION: SHH 0x1103bfa0 ??0TRndClothMeshExternalTaperedCapsule@@QAE@XZ // FUNCTION: SHH360 0x82853ac0
+// FUNCTION: SHH 0x1103c1d0 ?Min@TRndClothMeshVector@@SA?AU1@ABU1@0@Z // FUNCTION: SHH360 0x828573d8
+// FUNCTION: SHH 0x1103c370 ?Max@TRndClothMeshVector@@SA?AU1@ABU1@0@Z // FUNCTION: SHH360 0x82857448
 
 
-// FUNCTION: SHH 0x1103c630 ?Clear@?$TSList@PAUTRndClothMeshInterface@@@@QAEXXZ
-// FUNCTION: SHH 0x1103c6a0 ?Remove@?$TSList@PAUTRndClothMeshInterface@@@@QAE?AUiterator@1@ABQAUTRndClothMeshInterface@@@Z
-// FUNCTION: SHH 0x1103c720 ?PushBack@?$TSList@PAUTRndClothMeshInterface@@@@QAEXABQAUTRndClothMeshInterface@@@Z
-// FUNCTION: SHH 0x1103c7b0 ?SetDivisor@?$THashMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@QAEXI@Z
-// FUNCTION: SHH 0x1103c8f0 ?Find@?$THashMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@QBEPAU?$THashNodeMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@I@Z
-// FUNCTION: SHH 0x1103cb60 ?Clear@?$THashMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@QAEXXZ
-// FUNCTION: SHH 0x1103cc10 ??0?$TArray@PAUTRndClothMeshData_Vertex@@@@QAE@XZ
-// FUNCTION: SHH 0x1103cc90 ??1?$TArray@PAUTRndClothMeshData_Vertex@@@@UAE@XZ
-// FUNCTION: SHH 0x1103cd80 ?Clear@?$TArray@PAUTRndClothMeshData_Vertex@@@@QAEXXZ
-// FUNCTION: SHH 0x1103ce00 ?OnHeapSwitch@?$TArray@PAUTRndClothMeshData_Vertex@@@@UAEXXZ
-// FUNCTION: SHH 0x1103ce40 ?OnHeapReset@?$TArray@PAUTRndClothMeshData_Vertex@@@@UAEXXZ
-// FUNCTION: SHH 0x1103cf00 ?Add@?$TArray@PAUTRndClothMeshData_Vertex@@@@QAEHABQAUTRndClothMeshData_Vertex@@@Z
-// FUNCTION: SHH 0x1103d060 ??0?$TArray@PAUTRndClothMeshData_Triangle@@@@QAE@XZ
-// FUNCTION: SHH 0x1103d0e0 ??1?$TArray@PAUTRndClothMeshData_Triangle@@@@UAE@XZ
-// FUNCTION: SHH 0x1103d1d0 ?Clear@?$TArray@PAUTRndClothMeshData_Triangle@@@@QAEXXZ
-// FUNCTION: SHH 0x1103d250 ?OnHeapSwitch@?$TArray@PAUTRndClothMeshData_Triangle@@@@UAEXXZ
-// FUNCTION: SHH 0x1103d290 ?OnHeapReset@?$TArray@PAUTRndClothMeshData_Triangle@@@@UAEXXZ
-// FUNCTION: SHH 0x1103d350 ?Add@?$TArray@PAUTRndClothMeshData_Triangle@@@@QAEHABQAUTRndClothMeshData_Triangle@@@Z
-// FUNCTION: SHH 0x1103d4b0 ??0?$TArray@PAUTRndClothMeshData_Constraint@@@@QAE@XZ
-// FUNCTION: SHH 0x1103d530 ??1?$TArray@PAUTRndClothMeshData_Constraint@@@@UAE@XZ
-// FUNCTION: SHH 0x1103d620 ?Clear@?$TArray@PAUTRndClothMeshData_Constraint@@@@QAEXXZ
-// FUNCTION: SHH 0x1103d6a0 ?OnHeapSwitch@?$TArray@PAUTRndClothMeshData_Constraint@@@@UAEXXZ
-// FUNCTION: SHH 0x1103d6e0 ?OnHeapReset@?$TArray@PAUTRndClothMeshData_Constraint@@@@UAEXXZ
-// FUNCTION: SHH 0x1103d7a0 ?Add@?$TArray@PAUTRndClothMeshData_Constraint@@@@QAEHABQAUTRndClothMeshData_Constraint@@@Z
-// FUNCTION: SHH 0x1103d900 ??0?$TArray@PAUTRndClothMeshData_Sphere@@@@QAE@XZ
-// FUNCTION: SHH 0x1103d980 ??1?$TArray@PAUTRndClothMeshData_Sphere@@@@UAE@XZ
-// FUNCTION: SHH 0x1103da70 ?Clear@?$TArray@PAUTRndClothMeshData_Sphere@@@@QAEXXZ
-// FUNCTION: SHH 0x1103daf0 ?OnHeapSwitch@?$TArray@PAUTRndClothMeshData_Sphere@@@@UAEXXZ
-// FUNCTION: SHH 0x1103db30 ?OnHeapReset@?$TArray@PAUTRndClothMeshData_Sphere@@@@UAEXXZ
-// FUNCTION: SHH 0x1103dbf0 ?Add@?$TArray@PAUTRndClothMeshData_Sphere@@@@QAEHABQAUTRndClothMeshData_Sphere@@@Z
-// FUNCTION: SHH 0x1103dd50 ??0?$TArray@PAUTRndClothMeshData_Capsule@@@@QAE@XZ
-// FUNCTION: SHH 0x1103ddd0 ??1?$TArray@PAUTRndClothMeshData_Capsule@@@@UAE@XZ
-// FUNCTION: SHH 0x1103dec0 ?Clear@?$TArray@PAUTRndClothMeshData_Capsule@@@@QAEXXZ
-// FUNCTION: SHH 0x1103df40 ?OnHeapSwitch@?$TArray@PAUTRndClothMeshData_Capsule@@@@UAEXXZ
-// FUNCTION: SHH 0x1103df80 ?OnHeapReset@?$TArray@PAUTRndClothMeshData_Capsule@@@@UAEXXZ
-// FUNCTION: SHH 0x1103e040 ?Add@?$TArray@PAUTRndClothMeshData_Capsule@@@@QAEHABQAUTRndClothMeshData_Capsule@@@Z
-// FUNCTION: SHH 0x1103e1a0 ??0?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@QAE@XZ
-// FUNCTION: SHH 0x1103e220 ??1?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@UAE@XZ
-// FUNCTION: SHH 0x1103e310 ?Clear@?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@QAEXXZ
-// FUNCTION: SHH 0x1103e390 ?OnHeapSwitch@?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@UAEXXZ
-// FUNCTION: SHH 0x1103e3d0 ?OnHeapReset@?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@UAEXXZ
-// FUNCTION: SHH 0x1103e490 ?Add@?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@QAEHABQAUTRndClothMeshData_TaperedCapsule@@@Z
-// FUNCTION: SHH 0x1103e5f0 ??$array_pool_new@UTRndClothMeshData_Vertex@@@@YAPAUTRndClothMeshData_Vertex@@I@Z
-// FUNCTION: SHH 0x1103e700 ??$array_pool_new@UTRndClothMeshData_Triangle@@@@YAPAUTRndClothMeshData_Triangle@@I@Z
-// FUNCTION: SHH 0x1103e7f0 ??$array_pool_new@UTRndClothMeshData_Constraint@@@@YAPAUTRndClothMeshData_Constraint@@I@Z
-// FUNCTION: SHH 0x1103e8b0 ??$array_pool_new@UTRndClothMeshData_Sphere@@@@YAPAUTRndClothMeshData_Sphere@@I@Z
-// FUNCTION: SHH 0x1103e970 ??$array_pool_new@UTRndClothMeshData_Capsule@@@@YAPAUTRndClothMeshData_Capsule@@I@Z
-// FUNCTION: SHH 0x1103ea70 ??$array_pool_new@UTRndClothMeshData_TaperedCapsule@@@@YAPAUTRndClothMeshData_TaperedCapsule@@I@Z
-// FUNCTION: SHH 0x1103eb70 ??_G?$TArray@PAUTRndClothMeshData_Vertex@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1103ebb0 ??_G?$TArray@PAUTRndClothMeshData_Triangle@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1103ebf0 ??_E?$TArray@PAUTRndClothMeshData_Constraint@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1103ec30 ??_E?$TArray@PAUTRndClothMeshData_Sphere@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1103ec70 ??_E?$TArray@PAUTRndClothMeshData_Capsule@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1103ecb0 ??_E?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1103ecf0 ??0TRndClothMeshData_Vertex@@QAE@XZ
-// FUNCTION: SHH 0x1103ed10 ?Remove@?$TSList@PAUTRndClothMeshInterface@@@@QAE?AUiterator@1@U21@@Z
-// FUNCTION: SHH 0x1103ef20 ?FreeNode@?$THashMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@AAEXPAU?$THashNodeMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@@Z
-// FUNCTION: SHH 0x1103efc0 ?At@?$TArray@PAUTRndClothMeshData_Vertex@@@@QAEAAPAUTRndClothMeshData_Vertex@@H@Z
-// FUNCTION: SHH 0x1103f0b0 ?At@?$TArray@PAUTRndClothMeshData_Vertex@@@@QBEABQAUTRndClothMeshData_Vertex@@H@Z
-// FUNCTION: SHH 0x1103f1a0 ?SetAllocLength@?$TArray@PAUTRndClothMeshData_Vertex@@@@QAEXH@Z
-// FUNCTION: SHH 0x1103f350 ?Expand@?$TArray@PAUTRndClothMeshData_Vertex@@@@AAEXH@Z
-// FUNCTION: SHH 0x1103f3f0 ?MoveToNewBuffer@?$TArray@PAUTRndClothMeshData_Vertex@@@@AAEXXZ
-// FUNCTION: SHH 0x1103f4a0 ?At@?$TArray@PAUTRndClothMeshData_Triangle@@@@QAEAAPAUTRndClothMeshData_Triangle@@H@Z
-// FUNCTION: SHH 0x1103f590 ?At@?$TArray@PAUTRndClothMeshData_Triangle@@@@QBEABQAUTRndClothMeshData_Triangle@@H@Z
-// FUNCTION: SHH 0x1103f680 ?SetAllocLength@?$TArray@PAUTRndClothMeshData_Triangle@@@@QAEXH@Z
-// FUNCTION: SHH 0x1103f830 ?Expand@?$TArray@PAUTRndClothMeshData_Triangle@@@@AAEXH@Z
-// FUNCTION: SHH 0x1103f8d0 ?MoveToNewBuffer@?$TArray@PAUTRndClothMeshData_Triangle@@@@AAEXXZ
-// FUNCTION: SHH 0x1103f980 ?At@?$TArray@PAUTRndClothMeshData_Constraint@@@@QAEAAPAUTRndClothMeshData_Constraint@@H@Z
-// FUNCTION: SHH 0x1103fa70 ?SetAllocLength@?$TArray@PAUTRndClothMeshData_Constraint@@@@QAEXH@Z
-// FUNCTION: SHH 0x1103fc20 ?Expand@?$TArray@PAUTRndClothMeshData_Constraint@@@@AAEXH@Z
-// FUNCTION: SHH 0x1103fcc0 ?MoveToNewBuffer@?$TArray@PAUTRndClothMeshData_Constraint@@@@AAEXXZ
-// FUNCTION: SHH 0x1103fd70 ?At@?$TArray@PAUTRndClothMeshData_Sphere@@@@QAEAAPAUTRndClothMeshData_Sphere@@H@Z
-// FUNCTION: SHH 0x1103fe60 ?SetAllocLength@?$TArray@PAUTRndClothMeshData_Sphere@@@@QAEXH@Z
-// FUNCTION: SHH 0x11040010 ?Expand@?$TArray@PAUTRndClothMeshData_Sphere@@@@AAEXH@Z
-// FUNCTION: SHH 0x110400b0 ?MoveToNewBuffer@?$TArray@PAUTRndClothMeshData_Sphere@@@@AAEXXZ
-// FUNCTION: SHH 0x11040160 ?At@?$TArray@PAUTRndClothMeshData_Capsule@@@@QAEAAPAUTRndClothMeshData_Capsule@@H@Z
-// FUNCTION: SHH 0x11040250 ?SetAllocLength@?$TArray@PAUTRndClothMeshData_Capsule@@@@QAEXH@Z
-// FUNCTION: SHH 0x11040400 ?Expand@?$TArray@PAUTRndClothMeshData_Capsule@@@@AAEXH@Z
-// FUNCTION: SHH 0x110404a0 ?MoveToNewBuffer@?$TArray@PAUTRndClothMeshData_Capsule@@@@AAEXXZ
-// FUNCTION: SHH 0x11040550 ?At@?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@QAEAAPAUTRndClothMeshData_TaperedCapsule@@H@Z
-// FUNCTION: SHH 0x11040640 ?SetAllocLength@?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@QAEXH@Z
-// FUNCTION: SHH 0x110407f0 ?Expand@?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@AAEXH@Z
-// FUNCTION: SHH 0x11040890 ?MoveToNewBuffer@?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@AAEXXZ
-// FUNCTION: SHH 0x11040940 ?Erase@?$TArray@PAUTRndClothMeshData_Vertex@@@@QAEXPAPAUTRndClothMeshData_Vertex@@0@Z
-// FUNCTION: SHH 0x11040a20 ?Allocate@?$TArray@PAUTRndClothMeshData_Vertex@@@@CAPAPAUTRndClothMeshData_Vertex@@H@Z
-// FUNCTION: SHH 0x11040a70 ?Erase@?$TArray@PAUTRndClothMeshData_Triangle@@@@QAEXPAPAUTRndClothMeshData_Triangle@@0@Z
-// FUNCTION: SHH 0x11040b50 ?Allocate@?$TArray@PAUTRndClothMeshData_Triangle@@@@CAPAPAUTRndClothMeshData_Triangle@@H@Z
-// FUNCTION: SHH 0x11040ba0 ?Erase@?$TArray@PAUTRndClothMeshData_Constraint@@@@QAEXPAPAUTRndClothMeshData_Constraint@@0@Z
-// FUNCTION: SHH 0x11040c80 ?Allocate@?$TArray@PAUTRndClothMeshData_Constraint@@@@CAPAPAUTRndClothMeshData_Constraint@@H@Z
-// FUNCTION: SHH 0x11040cd0 ?Erase@?$TArray@PAUTRndClothMeshData_Sphere@@@@QAEXPAPAUTRndClothMeshData_Sphere@@0@Z
-// FUNCTION: SHH 0x11040db0 ?Allocate@?$TArray@PAUTRndClothMeshData_Sphere@@@@CAPAPAUTRndClothMeshData_Sphere@@H@Z
-// FUNCTION: SHH 0x11040e00 ?Erase@?$TArray@PAUTRndClothMeshData_Capsule@@@@QAEXPAPAUTRndClothMeshData_Capsule@@0@Z
-// FUNCTION: SHH 0x11040ee0 ?Allocate@?$TArray@PAUTRndClothMeshData_Capsule@@@@CAPAPAUTRndClothMeshData_Capsule@@H@Z
-// FUNCTION: SHH 0x11040f30 ?Erase@?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@QAEXPAPAUTRndClothMeshData_TaperedCapsule@@0@Z
-// FUNCTION: SHH 0x11041010 ?Allocate@?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@CAPAPAUTRndClothMeshData_TaperedCapsule@@H@Z
-// FUNCTION: SHH 0x110410c0 ??1?$THashMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@QAE@XZ
+// FUNCTION: SHH 0x1103c630 ?Clear@?$TSList@PAUTRndClothMeshInterface@@@@QAEXXZ // FUNCTION: SHH360 0x82852898
+// FUNCTION: SHH 0x1103c6a0 ?Remove@?$TSList@PAUTRndClothMeshInterface@@@@QAE?AUiterator@1@ABQAUTRndClothMeshInterface@@@Z // FUNCTION: SHH360 0x82858e90
+// FUNCTION: SHH 0x1103c720 ?PushBack@?$TSList@PAUTRndClothMeshInterface@@@@QAEXABQAUTRndClothMeshInterface@@@Z // FUNCTION: SHH360 0x82852900
+// FUNCTION: SHH 0x1103c7b0 ?SetDivisor@?$THashMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@QAEXI@Z // STUB: SHH360 0x82852998
+// FUNCTION: SHH 0x1103c8f0 ?Find@?$THashMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@QBEPAU?$THashNodeMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@I@Z // STUB: SHH360 0x82852a50
+// FUNCTION: SHH 0x1103cb60 ?Clear@?$THashMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@QAEXXZ // FUNCTION: SHH360 0x8285acd0
+// FUNCTION: SHH 0x1103cc10 ??0?$TArray@PAUTRndClothMeshData_Vertex@@@@QAE@XZ // FUNCTION: SHH360 0x82852b20
+// FUNCTION: SHH 0x1103cc90 ??1?$TArray@PAUTRndClothMeshData_Vertex@@@@UAE@XZ // FUNCTION: SHH360 0x82858fa0
+// FUNCTION: SHH 0x1103cd80 ?Clear@?$TArray@PAUTRndClothMeshData_Vertex@@@@QAEXXZ // FUNCTION: SHH360 0x82859018
+// FUNCTION: SHH 0x1103ce00 ?OnHeapSwitch@?$TArray@PAUTRndClothMeshData_Vertex@@@@UAEXXZ // FUNCTION: SHH360 0x82852b78
+// FUNCTION: SHH 0x1103ce40 ?OnHeapReset@?$TArray@PAUTRndClothMeshData_Vertex@@@@UAEXXZ // FUNCTION: SHH360 0x82859060
+// FUNCTION: SHH 0x1103cf00 ?Add@?$TArray@PAUTRndClothMeshData_Vertex@@@@QAEHABQAUTRndClothMeshData_Vertex@@@Z // FUNCTION: SHH360 0x8285ada0
+// FUNCTION: SHH 0x1103d060 ??0?$TArray@PAUTRndClothMeshData_Triangle@@@@QAE@XZ // FUNCTION: SHH360 0x82852ba0
+// FUNCTION: SHH 0x1103d0e0 ??1?$TArray@PAUTRndClothMeshData_Triangle@@@@UAE@XZ // FUNCTION: SHH360 0x828590c8
+// FUNCTION: SHH 0x1103d1d0 ?Clear@?$TArray@PAUTRndClothMeshData_Triangle@@@@QAEXXZ // FUNCTION: SHH360 0x82859140
+// FUNCTION: SHH 0x1103d250 ?OnHeapSwitch@?$TArray@PAUTRndClothMeshData_Triangle@@@@UAEXXZ // FUNCTION: SHH360 0x82852bf8
+// FUNCTION: SHH 0x1103d290 ?OnHeapReset@?$TArray@PAUTRndClothMeshData_Triangle@@@@UAEXXZ // FUNCTION: SHH360 0x82859188
+// FUNCTION: SHH 0x1103d350 ?Add@?$TArray@PAUTRndClothMeshData_Triangle@@@@QAEHABQAUTRndClothMeshData_Triangle@@@Z // FUNCTION: SHH360 0x8285ae98
+// FUNCTION: SHH 0x1103d4b0 ??0?$TArray@PAUTRndClothMeshData_Constraint@@@@QAE@XZ // FUNCTION: SHH360 0x82852c20
+// FUNCTION: SHH 0x1103d530 ??1?$TArray@PAUTRndClothMeshData_Constraint@@@@UAE@XZ // FUNCTION: SHH360 0x828591f0
+// FUNCTION: SHH 0x1103d620 ?Clear@?$TArray@PAUTRndClothMeshData_Constraint@@@@QAEXXZ // FUNCTION: SHH360 0x82859268
+// FUNCTION: SHH 0x1103d6a0 ?OnHeapSwitch@?$TArray@PAUTRndClothMeshData_Constraint@@@@UAEXXZ // FUNCTION: SHH360 0x82852c78
+// FUNCTION: SHH 0x1103d6e0 ?OnHeapReset@?$TArray@PAUTRndClothMeshData_Constraint@@@@UAEXXZ // FUNCTION: SHH360 0x828592b0
+// FUNCTION: SHH 0x1103d7a0 ?Add@?$TArray@PAUTRndClothMeshData_Constraint@@@@QAEHABQAUTRndClothMeshData_Constraint@@@Z // FUNCTION: SHH360 0x8285af90
+// FUNCTION: SHH 0x1103d900 ??0?$TArray@PAUTRndClothMeshData_Sphere@@@@QAE@XZ // FUNCTION: SHH360 0x82852ca0
+// FUNCTION: SHH 0x1103d980 ??1?$TArray@PAUTRndClothMeshData_Sphere@@@@UAE@XZ // FUNCTION: SHH360 0x82859318
+// FUNCTION: SHH 0x1103da70 ?Clear@?$TArray@PAUTRndClothMeshData_Sphere@@@@QAEXXZ // FUNCTION: SHH360 0x82859390
+// FUNCTION: SHH 0x1103daf0 ?OnHeapSwitch@?$TArray@PAUTRndClothMeshData_Sphere@@@@UAEXXZ // FUNCTION: SHH360 0x82852cf8
+// FUNCTION: SHH 0x1103db30 ?OnHeapReset@?$TArray@PAUTRndClothMeshData_Sphere@@@@UAEXXZ // FUNCTION: SHH360 0x828593d8
+// FUNCTION: SHH 0x1103dbf0 ?Add@?$TArray@PAUTRndClothMeshData_Sphere@@@@QAEHABQAUTRndClothMeshData_Sphere@@@Z // FUNCTION: SHH360 0x8285b088
+// FUNCTION: SHH 0x1103dd50 ??0?$TArray@PAUTRndClothMeshData_Capsule@@@@QAE@XZ // FUNCTION: SHH360 0x82852d20
+// FUNCTION: SHH 0x1103ddd0 ??1?$TArray@PAUTRndClothMeshData_Capsule@@@@UAE@XZ // FUNCTION: SHH360 0x82859440
+// FUNCTION: SHH 0x1103dec0 ?Clear@?$TArray@PAUTRndClothMeshData_Capsule@@@@QAEXXZ // FUNCTION: SHH360 0x828594b8
+// FUNCTION: SHH 0x1103df40 ?OnHeapSwitch@?$TArray@PAUTRndClothMeshData_Capsule@@@@UAEXXZ // FUNCTION: SHH360 0x82852d78
+// FUNCTION: SHH 0x1103df80 ?OnHeapReset@?$TArray@PAUTRndClothMeshData_Capsule@@@@UAEXXZ // FUNCTION: SHH360 0x82859500
+// FUNCTION: SHH 0x1103e040 ?Add@?$TArray@PAUTRndClothMeshData_Capsule@@@@QAEHABQAUTRndClothMeshData_Capsule@@@Z // FUNCTION: SHH360 0x8285b180
+// FUNCTION: SHH 0x1103e1a0 ??0?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@QAE@XZ // FUNCTION: SHH360 0x82852da0
+// FUNCTION: SHH 0x1103e220 ??1?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@UAE@XZ // FUNCTION: SHH360 0x82859568
+// FUNCTION: SHH 0x1103e310 ?Clear@?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@QAEXXZ // FUNCTION: SHH360 0x828595e0
+// FUNCTION: SHH 0x1103e390 ?OnHeapSwitch@?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@UAEXXZ // FUNCTION: SHH360 0x82852df8
+// FUNCTION: SHH 0x1103e3d0 ?OnHeapReset@?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@UAEXXZ // FUNCTION: SHH360 0x82859628
+// FUNCTION: SHH 0x1103e490 ?Add@?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@QAEHABQAUTRndClothMeshData_TaperedCapsule@@@Z // FUNCTION: SHH360 0x8285b278
+// FUNCTION: SHH 0x1103e5f0 ??$array_pool_new@UTRndClothMeshData_Vertex@@@@YAPAUTRndClothMeshData_Vertex@@I@Z // FUNCTION: SHH360 0x8285b358
+// FUNCTION: SHH 0x1103e700 ??$array_pool_new@UTRndClothMeshData_Triangle@@@@YAPAUTRndClothMeshData_Triangle@@I@Z // FUNCTION: SHH360 0x82852e20
+// FUNCTION: SHH 0x1103e7f0 ??$array_pool_new@UTRndClothMeshData_Constraint@@@@YAPAUTRndClothMeshData_Constraint@@I@Z // FUNCTION: SHH360 0x82852ec8
+// FUNCTION: SHH 0x1103e8b0 ??$array_pool_new@UTRndClothMeshData_Sphere@@@@YAPAUTRndClothMeshData_Sphere@@I@Z // FUNCTION: SHH360 0x82856b50
+// FUNCTION: SHH 0x1103e970 ??$array_pool_new@UTRndClothMeshData_Capsule@@@@YAPAUTRndClothMeshData_Capsule@@I@Z // FUNCTION: SHH360 0x82856bb8
+// FUNCTION: SHH 0x1103ea70 ??$array_pool_new@UTRndClothMeshData_TaperedCapsule@@@@YAPAUTRndClothMeshData_TaperedCapsule@@I@Z // FUNCTION: SHH360 0x82856c20
+// FUNCTION: SHH 0x1103eb70 ??_G?$TArray@PAUTRndClothMeshData_Vertex@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82859690
+// FUNCTION: SHH 0x1103ebb0 ??_G?$TArray@PAUTRndClothMeshData_Triangle@@@@UAEPAXI@Z // FUNCTION: SHH360 0x828596e0
+// FUNCTION: SHH 0x1103ebf0 ??_E?$TArray@PAUTRndClothMeshData_Constraint@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82859730
+// FUNCTION: SHH 0x1103ec30 ??_E?$TArray@PAUTRndClothMeshData_Sphere@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82859780
+// FUNCTION: SHH 0x1103ec70 ??_E?$TArray@PAUTRndClothMeshData_Capsule@@@@UAEPAXI@Z // FUNCTION: SHH360 0x828597d0
+// FUNCTION: SHH 0x1103ecb0 ??_E?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82859820
+// FUNCTION: SHH 0x1103ecf0 ??0TRndClothMeshData_Vertex@@QAE@XZ // FUNCTION: SHH360 0x82859870
+// FUNCTION: SHH 0x1103ed10 ?Remove@?$TSList@PAUTRndClothMeshInterface@@@@QAE?AUiterator@1@U21@@Z // FUNCTION: SHH360 0x82856c88
+// FUNCTION: SHH 0x1103ef20 ?FreeNode@?$THashMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@AAEXPAU?$THashNodeMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@@Z // FUNCTION: SHH360 0x828598d8
+// FUNCTION: SHH 0x1103efc0 ?At@?$TArray@PAUTRndClothMeshData_Vertex@@@@QAEAAPAUTRndClothMeshData_Vertex@@H@Z // FUNCTION: SHH360 0x82853048
+// FUNCTION: SHH 0x1103f0b0 ?At@?$TArray@PAUTRndClothMeshData_Vertex@@@@QBEABQAUTRndClothMeshData_Vertex@@H@Z // FUNCTION: SHH360 0x828530d0
+// FUNCTION: SHH 0x1103f1a0 ?SetAllocLength@?$TArray@PAUTRndClothMeshData_Vertex@@@@QAEXH@Z // FUNCTION: SHH360 0x82859918
+// FUNCTION: SHH 0x1103f350 ?Expand@?$TArray@PAUTRndClothMeshData_Vertex@@@@AAEXH@Z // STUB: SHH360 0x82859a30
+// FUNCTION: SHH 0x1103f3f0 ?MoveToNewBuffer@?$TArray@PAUTRndClothMeshData_Vertex@@@@AAEXXZ // FUNCTION: SHH360 0x82859ad8
+// FUNCTION: SHH 0x1103f4a0 ?At@?$TArray@PAUTRndClothMeshData_Triangle@@@@QAEAAPAUTRndClothMeshData_Triangle@@H@Z // FUNCTION: SHH360 0x82853178
+// FUNCTION: SHH 0x1103f590 ?At@?$TArray@PAUTRndClothMeshData_Triangle@@@@QBEABQAUTRndClothMeshData_Triangle@@H@Z // FUNCTION: SHH360 0x82853200
+// FUNCTION: SHH 0x1103f680 ?SetAllocLength@?$TArray@PAUTRndClothMeshData_Triangle@@@@QAEXH@Z // FUNCTION: SHH360 0x82859b68
+// FUNCTION: SHH 0x1103f830 ?Expand@?$TArray@PAUTRndClothMeshData_Triangle@@@@AAEXH@Z // STUB: SHH360 0x82859c80
+// FUNCTION: SHH 0x1103f8d0 ?MoveToNewBuffer@?$TArray@PAUTRndClothMeshData_Triangle@@@@AAEXXZ // FUNCTION: SHH360 0x82859d28
+// FUNCTION: SHH 0x1103f980 ?At@?$TArray@PAUTRndClothMeshData_Constraint@@@@QAEAAPAUTRndClothMeshData_Constraint@@H@Z // FUNCTION: SHH360 0x828532a8
+// FUNCTION: SHH 0x1103fa70 ?SetAllocLength@?$TArray@PAUTRndClothMeshData_Constraint@@@@QAEXH@Z // FUNCTION: SHH360 0x82859db8
+// FUNCTION: SHH 0x1103fc20 ?Expand@?$TArray@PAUTRndClothMeshData_Constraint@@@@AAEXH@Z // STUB: SHH360 0x82859ed0
+// FUNCTION: SHH 0x1103fcc0 ?MoveToNewBuffer@?$TArray@PAUTRndClothMeshData_Constraint@@@@AAEXXZ // FUNCTION: SHH360 0x82859f78
+// FUNCTION: SHH 0x1103fd70 ?At@?$TArray@PAUTRndClothMeshData_Sphere@@@@QAEAAPAUTRndClothMeshData_Sphere@@H@Z // FUNCTION: SHH360 0x82853350
+// FUNCTION: SHH 0x1103fe60 ?SetAllocLength@?$TArray@PAUTRndClothMeshData_Sphere@@@@QAEXH@Z // FUNCTION: SHH360 0x8285a008
+// FUNCTION: SHH 0x11040010 ?Expand@?$TArray@PAUTRndClothMeshData_Sphere@@@@AAEXH@Z // STUB: SHH360 0x8285a120
+// FUNCTION: SHH 0x110400b0 ?MoveToNewBuffer@?$TArray@PAUTRndClothMeshData_Sphere@@@@AAEXXZ // FUNCTION: SHH360 0x8285a1c8
+// FUNCTION: SHH 0x11040160 ?At@?$TArray@PAUTRndClothMeshData_Capsule@@@@QAEAAPAUTRndClothMeshData_Capsule@@H@Z // FUNCTION: SHH360 0x828533f8
+// FUNCTION: SHH 0x11040250 ?SetAllocLength@?$TArray@PAUTRndClothMeshData_Capsule@@@@QAEXH@Z // FUNCTION: SHH360 0x8285a258
+// FUNCTION: SHH 0x11040400 ?Expand@?$TArray@PAUTRndClothMeshData_Capsule@@@@AAEXH@Z // STUB: SHH360 0x8285a370
+// FUNCTION: SHH 0x110404a0 ?MoveToNewBuffer@?$TArray@PAUTRndClothMeshData_Capsule@@@@AAEXXZ // FUNCTION: SHH360 0x8285a418
+// FUNCTION: SHH 0x11040550 ?At@?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@QAEAAPAUTRndClothMeshData_TaperedCapsule@@H@Z // FUNCTION: SHH360 0x828534a0
+// FUNCTION: SHH 0x11040640 ?SetAllocLength@?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@QAEXH@Z // FUNCTION: SHH360 0x8285a4a8
+// FUNCTION: SHH 0x110407f0 ?Expand@?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@AAEXH@Z // STUB: SHH360 0x8285a5c0
+// FUNCTION: SHH 0x11040890 ?MoveToNewBuffer@?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@AAEXXZ // FUNCTION: SHH360 0x8285a668
+// FUNCTION: SHH 0x11040940 ?Erase@?$TArray@PAUTRndClothMeshData_Vertex@@@@QAEXPAPAUTRndClothMeshData_Vertex@@0@Z // FUNCTION: SHH360 0x82856e38
+// FUNCTION: SHH 0x11040a20 ?Allocate@?$TArray@PAUTRndClothMeshData_Vertex@@@@CAPAPAUTRndClothMeshData_Vertex@@H@Z // FUNCTION: SHH360 0x82853588
+// FUNCTION: SHH 0x11040a70 ?Erase@?$TArray@PAUTRndClothMeshData_Triangle@@@@QAEXPAPAUTRndClothMeshData_Triangle@@0@Z // FUNCTION: SHH360 0x82856f28
+// FUNCTION: SHH 0x11040b50 ?Allocate@?$TArray@PAUTRndClothMeshData_Triangle@@@@CAPAPAUTRndClothMeshData_Triangle@@H@Z // FUNCTION: SHH360 0x828535b8
+// FUNCTION: SHH 0x11040ba0 ?Erase@?$TArray@PAUTRndClothMeshData_Constraint@@@@QAEXPAPAUTRndClothMeshData_Constraint@@0@Z // FUNCTION: SHH360 0x82857018
+// FUNCTION: SHH 0x11040c80 ?Allocate@?$TArray@PAUTRndClothMeshData_Constraint@@@@CAPAPAUTRndClothMeshData_Constraint@@H@Z // FUNCTION: SHH360 0x828535e8
+// FUNCTION: SHH 0x11040cd0 ?Erase@?$TArray@PAUTRndClothMeshData_Sphere@@@@QAEXPAPAUTRndClothMeshData_Sphere@@0@Z // FUNCTION: SHH360 0x82857108
+// FUNCTION: SHH 0x11040db0 ?Allocate@?$TArray@PAUTRndClothMeshData_Sphere@@@@CAPAPAUTRndClothMeshData_Sphere@@H@Z // FUNCTION: SHH360 0x82853618
+// FUNCTION: SHH 0x11040e00 ?Erase@?$TArray@PAUTRndClothMeshData_Capsule@@@@QAEXPAPAUTRndClothMeshData_Capsule@@0@Z // FUNCTION: SHH360 0x828571f8
+// FUNCTION: SHH 0x11040ee0 ?Allocate@?$TArray@PAUTRndClothMeshData_Capsule@@@@CAPAPAUTRndClothMeshData_Capsule@@H@Z // FUNCTION: SHH360 0x82853648
+// FUNCTION: SHH 0x11040f30 ?Erase@?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@QAEXPAPAUTRndClothMeshData_TaperedCapsule@@0@Z // FUNCTION: SHH360 0x828572e8
+// FUNCTION: SHH 0x11041010 ?Allocate@?$TArray@PAUTRndClothMeshData_TaperedCapsule@@@@CAPAPAUTRndClothMeshData_TaperedCapsule@@H@Z // FUNCTION: SHH360 0x82853678
+// FUNCTION: SHH 0x110410c0 ??1?$THashMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@QAE@XZ // FUNCTION: SHH360 0x8285c9d0
 
 template TRndClothMeshData_Vertex* array_pool_new<TRndClothMeshData_Vertex>(unsigned int);
 template TRndClothMeshData_Triangle* array_pool_new<TRndClothMeshData_Triangle>(unsigned int);
@@ -2145,14 +2145,14 @@ template TRndClothMeshData_Sphere* array_pool_new<TRndClothMeshData_Sphere>(unsi
 template TRndClothMeshData_Capsule* array_pool_new<TRndClothMeshData_Capsule>(unsigned int);
 template TRndClothMeshData_TaperedCapsule* array_pool_new<TRndClothMeshData_TaperedCapsule>(unsigned int);
 
-// FUNCTION: SHH 0x1103c990 ?Remove@?$THashMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@QAEXI@Z
+// FUNCTION: SHH 0x1103c990 ?Remove@?$THashMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@QAEXI@Z // STUB: SHH360 0x8285abe0
 template void THashMulti<TRndClothMeshInterface::TRndClothSharedResource>::Remove(unsigned int);
-// FUNCTION: SHH 0x1103ca90 ?Insert@?$THashMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@QAEXIUTRndClothSharedResource@TRndClothMeshInterface@@@Z
+// FUNCTION: SHH 0x1103ca90 ?Insert@?$THashMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@QAEXIUTRndClothSharedResource@TRndClothMeshInterface@@@Z // STUB: SHH360 0x82858ef8
 template void THashMulti<TRndClothMeshInterface::TRndClothSharedResource>::Insert(unsigned int, TRndClothMeshInterface::TRndClothSharedResource);
-// FUNCTION: SHH 0x1103ee20 ?GetNewNode@?$THashMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@AAEPAU?$THashNodeMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@XZ
+// FUNCTION: SHH 0x1103ee20 ?GetNewNode@?$THashMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@AAEPAU?$THashNodeMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@XZ // FUNCTION: SHH360 0x82856d20
 template THashNodeMulti<TRndClothMeshInterface::TRndClothSharedResource>* THashMulti<TRndClothMeshInterface::TRndClothSharedResource>::GetNewNode();
-// FUNCTION: SHH 0x11041060 ??0?$THashMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@QAE@XZ
-void TRndClothMesh::HandleDeferredReset() // FUNCTION: SHH 0x11039050
+// FUNCTION: SHH 0x11041060 ??0?$THashMulti@UTRndClothSharedResource@TRndClothMeshInterface@@@@QAE@XZ // FUNCTION: SHH360 0x82852978
+void TRndClothMesh::HandleDeferredReset() // FUNCTION: SHH 0x11039050 // STUB: SHH360 0x82856a08
 {
 	if (m_bDeferReset)
 	{
@@ -2196,7 +2196,7 @@ template THashMulti<TRndClothMeshInterface::TRndClothSharedResource>::THashMulti
 
 
 
-void TRndClothMesh::UpdateAllSimulations(TRndClothDeferredJob* pJob) // FUNCTION: SHH 0x11039120
+void TRndClothMesh::UpdateAllSimulations(TRndClothDeferredJob* pJob) // FUNCTION: SHH 0x11039120 // STUB: SHH360 0x82858a70
 {
 	while (pJob != NULL)
 	{
@@ -2417,7 +2417,7 @@ struct TRndCapsuleContainer
 	TRndCapsuleContainer* m_pNext;
 };
 
-void TRndClothMesh::UpdateExternalCollisionLists(TRndClothDeferredJob* pRootJob, TRndCapsuleContainer* pCapsules) // FUNCTION: SHH 0x11038690
+void TRndClothMesh::UpdateExternalCollisionLists(TRndClothDeferredJob* pRootJob, TRndCapsuleContainer* pCapsules) // FUNCTION: SHH 0x11038690 // STUB: SHH360 0x828561e0
 {
 	TRndCapsuleContainer* pCurrentCapsule = pCapsules;
 	while (pCurrentCapsule)

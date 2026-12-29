@@ -40,11 +40,11 @@ struct TUISaveGameScript : public TUISilentHillScript
 {
 	TUISaveGameScript(TUISilentHillScriptInterface* pMasterScript);
 	virtual ~TUISaveGameScript();
-	virtual TIDString GetScriptName() { return TIDStringLiteral("SaveGameScript"); } // FUNCTION: SHH 0x10dcdef0
-	// FUNCTION: SHH 0x10dcdf30
-	// FUNCTION: SHH 0x10dcdf60
-	// FUNCTION: SHH 0x10dcdfe0
-	// FUNCTION: SHH 0x10dce010
+	virtual TIDString GetScriptName() { return TIDStringLiteral("SaveGameScript"); } // FUNCTION: SHH 0x10dcdef0 // FUNCTION: SHH360 0x82ae34c0
+	// FUNCTION: SHH 0x10dcdf30 // FUNCTION: SHH360 0x82ae4128
+	// FUNCTION: SHH 0x10dcdf60 // FUNCTION: SHH360 0x82ae4160
+	// FUNCTION: SHH 0x10dcdfe0 // FUNCTION: SHH360 0x82ae41f0
+	// FUNCTION: SHH 0x10dce010 // FUNCTION: SHH360 0x82ae3508
 	RTTI_DECLARE(TUISaveGameScript, TUISilentHillScript)
 	virtual void Init();
 	virtual bool Call(TIDString);
@@ -93,11 +93,11 @@ struct TUIStartScreenScript : public TUISilentHillScript
 
 	TUIStartScreenScript(TUISilentHillScriptInterface* pMasterScript);
 	virtual ~TUIStartScreenScript();
-	virtual TIDString GetScriptName() { return TIDStringLiteral("StartScreenScript"); } // FUNCTION: SHH 0x10dce070
-	// FUNCTION: SHH 0x10dce0b0
-	// FUNCTION: SHH 0x10dce0e0
-	// FUNCTION: SHH 0x10dce160
-	// FUNCTION: SHH 0x10dce190
+	virtual TIDString GetScriptName() { return TIDStringLiteral("StartScreenScript"); } // FUNCTION: SHH 0x10dce070 // FUNCTION: SHH360 0x82ae6108
+	// FUNCTION: SHH 0x10dce0b0 // FUNCTION: SHH360 0x82ae6198
+	// FUNCTION: SHH 0x10dce0e0 // FUNCTION: SHH360 0x82ae61d0
+	// FUNCTION: SHH 0x10dce160 // FUNCTION: SHH360 0x82ae6260
+	// FUNCTION: SHH 0x10dce190 // FUNCTION: SHH360 0x82ae6150
 	RTTI_DECLARE(TUIStartScreenScript, TUISilentHillScript)
 	virtual void Init();
 	virtual bool Call(TIDString);

@@ -14,7 +14,7 @@
 
 
 
-TXMLAttribute::TXMLAttribute(const char* qName, const char* value) // FUNCTION: SHH 0x100fa780
+TXMLAttribute::TXMLAttribute(const char* qName, const char* value) // FUNCTION: SHH 0x100fa780 // FUNCTION: SHH360 0x827dc378
 	: TXMLLeafData(qName), m_value(value)
 {
 }
@@ -22,7 +22,7 @@ TXMLAttribute::TXMLAttribute(const char* qName, const char* value) // FUNCTION: 
 
 
 
-TXMLAttribute::TXMLAttribute(const char* uri, const char* localName, const char* qName, const char* value) // FUNCTION: SHH 0x100fa7b0
+TXMLAttribute::TXMLAttribute(const char* uri, const char* localName, const char* qName, const char* value) // FUNCTION: SHH 0x100fa7b0 // FUNCTION: SHH360 0x827dc3b8
 	: TXMLLeafData(uri, localName, qName), m_value(value)
 {
 }
@@ -42,7 +42,7 @@ TXMLAttribute::TXMLAttribute(const char* uri, const char* localName, const char*
 
 
 
-const TXMLAttribute* TSaxNameAttribMap::GetAttribute(const char* qName) const // FUNCTION: SHH 0x100fa7e0
+const TXMLAttribute* TSaxNameAttribMap::GetAttribute(const char* qName) const // FUNCTION: SHH 0x100fa7e0 // FUNCTION: SHH360 0x827dc4b0
 {
 	if (!m_dataMap)
 		return 0;
@@ -55,7 +55,7 @@ const TXMLAttribute* TSaxNameAttribMap::GetAttribute(const char* qName) const //
 }
 
 
-const TXMLAttribute* TSaxNameAttribMap::GetAttribute(int attributeIdx) const // FUNCTION: SHH 0x100fa870
+const TXMLAttribute* TSaxNameAttribMap::GetAttribute(int attributeIdx) const // FUNCTION: SHH 0x100fa870 // FUNCTION: SHH360 0x827dc5a0
 {
 	if (!m_dataMap)
 		return 0;
@@ -64,4 +64,4 @@ const TXMLAttribute* TSaxNameAttribMap::GetAttribute(int attributeIdx) const // 
 	return 0;
 }
 
- // FUNCTION: SHH 0x100fa930 ?At@?$TArray@UTXMLAttribute@@@@QAEAAUTXMLAttribute@@H@Z
+ // FUNCTION: SHH 0x100fa930 ?At@?$TArray@UTXMLAttribute@@@@QAEAAUTXMLAttribute@@H@Z // FUNCTION: SHH360 0x827dc400

@@ -57,7 +57,7 @@ static const float s_octaveBlendWeightMagnitudes[] = { 0.1f, 0.1f, 0.1f, 0.1f };
 
 
 
-TRndWeatherFog::Settings::Settings() // FUNCTION: SHH 0x1117cf70
+TRndWeatherFog::Settings::Settings() // FUNCTION: SHH 0x1117cf70 // STUB: SHH360 0x8299aac8
 {
 	m_Color = TRndColorConvert(0.9f, 0.85f, 0.75f, 1.0f);
 	m_WorldSpaceScrollSpeed.Set(80.0f, 0.0f, 0.0f);
@@ -141,7 +141,7 @@ TRndWeatherFog::Settings::Settings() // FUNCTION: SHH 0x1117cf70
 
 
 
-TRndWeatherFog::TRndWeatherFog() : m_Enabled(false) // FUNCTION: SHH 0x1117d220
+TRndWeatherFog::TRndWeatherFog() : m_Enabled(false) // FUNCTION: SHH 0x1117d220 // STUB: SHH360 0x8299ac68
 {
 	m_VolumeTexture = 0;
 	m_WorldSpaceScroll.Zero();
@@ -160,7 +160,7 @@ TRndWeatherFog::TRndWeatherFog() : m_Enabled(false) // FUNCTION: SHH 0x1117d220
 
 
 
-TRndWeatherFog::~TRndWeatherFog() // FUNCTION: SHH 0x1117d340
+TRndWeatherFog::~TRndWeatherFog() // FUNCTION: SHH 0x1117d340 // FUNCTION: SHH360 0x8299acf8
 {
 	Release();
 }
@@ -204,7 +204,7 @@ TRndWeatherFog::~TRndWeatherFog() // FUNCTION: SHH 0x1117d340
 
 
 
-void TRndWeatherFog::Initialise() // FUNCTION: SHH 0x1117d360
+void TRndWeatherFog::Initialise() // FUNCTION: SHH 0x1117d360 // FUNCTION: SHH360 0x8299aa78
 {
 
 
@@ -229,7 +229,7 @@ void TRndWeatherFog::Initialise() // FUNCTION: SHH 0x1117d360
 }
 
 
-void TRndWeatherFog::LoadShaders() // FUNCTION: SHH 0x1117d370
+void TRndWeatherFog::LoadShaders() // FUNCTION: SHH 0x1117d370 // FUNCTION: SHH360 0x8299aa80
 {
 
 
@@ -248,45 +248,8 @@ void TRndWeatherFog::LoadShaders() // FUNCTION: SHH 0x1117d370
 }
 
 
-void TRndWeatherFog::UnloadShaders() // FUNCTION: SHH 0x1117d380
+void TRndWeatherFog::UnloadShaders() // FUNCTION: SHH 0x1117d380 // FUNCTION: SHH360 0x8299aa88
 {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-
-void TRndWeatherFog::PreCache() // FUNCTION: SHH 0x1117d390
-{
-
-
-
-
-
-
-
-
-
-}
-
-
-void TRndWeatherFog::Release() // FUNCTION: SHH 0x1117d3a0
-{
-
 
 
 
@@ -307,10 +270,8 @@ void TRndWeatherFog::Release() // FUNCTION: SHH 0x1117d3a0
 }
 
 
-
-bool TRndWeatherFog::Tick(const TMatrix4& cameraMatrix, float elapsedTime, const bool bPausedRender) // FUNCTION: SHH 0x1117d3b0
+void TRndWeatherFog::PreCache() // FUNCTION: SHH 0x1117d390 // FUNCTION: SHH360 0x8299aa90
 {
-	return true;
 
 
 
@@ -320,11 +281,11 @@ bool TRndWeatherFog::Tick(const TMatrix4& cameraMatrix, float elapsedTime, const
 
 
 
+}
 
 
-
-
-
+void TRndWeatherFog::Release() // FUNCTION: SHH 0x1117d3a0 // FUNCTION: SHH360 0x8299aa98
+{
 
 
 
@@ -347,125 +308,7 @@ bool TRndWeatherFog::Tick(const TMatrix4& cameraMatrix, float elapsedTime, const
 
 
 
-void TRndWeatherFog::SetupShaderConstants(TRndTexture* pRenderTarget) // FUNCTION: SHH 0x1117d3c0
-{
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-
-
-bool TRndWeatherFog::Render(TRndCamera* camera) // FUNCTION: SHH 0x1117d3d0
+bool TRndWeatherFog::Tick(const TMatrix4& cameraMatrix, float elapsedTime, const bool bPausedRender) // FUNCTION: SHH 0x1117d3b0 // FUNCTION: SHH360 0x8299aaa0
 {
 	return true;
 
@@ -495,11 +338,168 @@ bool TRndWeatherFog::Render(TRndCamera* camera) // FUNCTION: SHH 0x1117d3d0
 
 
 
+
+
+
+
+
 }
 
 
 
-void TRndWeatherFog::RenderFogToRenderTarget(TRndCamera* camera) // FUNCTION: SHH 0x1117d3e0
+void TRndWeatherFog::SetupShaderConstants(TRndTexture* pRenderTarget) // FUNCTION: SHH 0x1117d3c0 // FUNCTION: SHH360 0x8299aaa8
+{
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+
+
+bool TRndWeatherFog::Render(TRndCamera* camera) // FUNCTION: SHH 0x1117d3d0 // FUNCTION: SHH360 0x8299aab0
+{
+	return true;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+
+
+void TRndWeatherFog::RenderFogToRenderTarget(TRndCamera* camera) // FUNCTION: SHH 0x1117d3e0 // FUNCTION: SHH360 0x8299aab8
 {
 
 
@@ -545,7 +545,7 @@ void TRndWeatherFog::RenderFogToRenderTarget(TRndCamera* camera) // FUNCTION: SH
 
 
 
-void TRndWeatherFog::RenderFogToFrameBuffer(TRndCamera* camera, bool bFullResolutionFog) // FUNCTION: SHH 0x1117d3f0
+void TRndWeatherFog::RenderFogToFrameBuffer(TRndCamera* camera, bool bFullResolutionFog) // FUNCTION: SHH 0x1117d3f0 // FUNCTION: SHH360 0x8299aac0
 {
 
 

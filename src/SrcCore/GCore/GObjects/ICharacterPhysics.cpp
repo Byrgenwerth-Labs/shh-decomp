@@ -75,14 +75,14 @@
 
 
 
-void ResetScriptFlags(unsigned int& flags) // FUNCTION: SHH 0x10566990
+void ResetScriptFlags(unsigned int& flags) // FUNCTION: SHH 0x10566990 // FUNCTION: SHH360 0x82569b50
 {
 	flags &= ~0x2;
 	flags &= ~0x80;
 }
 
 
-void ICharacter::UpdateDistanceToGround() // FUNCTION: SHH 0x105669c0
+void ICharacter::UpdateDistanceToGround() // FUNCTION: SHH 0x105669c0 // STUB: SHH360 0x8256b290
 {
 	TVector Movement(0.0f, 0.0f, 0.0f);
 	Movement_Drop(Movement);
@@ -102,7 +102,7 @@ void ICharacter::UpdateDistanceToGround() // FUNCTION: SHH 0x105669c0
 
 
 
-bool ICharacter::Movement_Drop(TVector& Movement) // FUNCTION: SHH 0x10566a10
+bool ICharacter::Movement_Drop(TVector& Movement) // FUNCTION: SHH 0x10566a10 // STUB: SHH360 0x8256b2d8
 {
 	Movement.Set(0.0f, 0.0f, 0.0f);
 	const TMatrix4& world = Mtx_GetWorld();
@@ -249,7 +249,7 @@ bool ICharacter::Movement_Drop(TVector& Movement) // FUNCTION: SHH 0x10566a10
 }
 
 
-void ICharacter::Event_LoseParent(const TEventParams_LoseParent& params) // FUNCTION: SHH 0x10566fa0
+void ICharacter::Event_LoseParent(const TEventParams_LoseParent& params) // FUNCTION: SHH 0x10566fa0 // FUNCTION: SHH360 0x82569b68
 {
 	IObject::Event_LoseParent(params);
 	if (pScriptData)
@@ -261,18 +261,18 @@ void ICharacter::Event_LoseParent(const TEventParams_LoseParent& params) // FUNC
 
 }
 
-void ICharacter::SnapFriction() // FUNCTION: SHH 0x10567000
+void ICharacter::SnapFriction() // FUNCTION: SHH 0x10567000 // FUNCTION: SHH360 0x82569bc0
 {
 	m_bFrictionSnap = true;
 }
 
-void ICharacter::SetFriction(float friction) // FUNCTION: SHH 0x10567020
+void ICharacter::SetFriction(float friction) // FUNCTION: SHH 0x10567020 // FUNCTION: SHH360 0x82569bd0
 {
 	m_friction = friction;
 	m_bFrictionSnap = false;
 }
 
-bool ICharacter::VerticalIntersection(ICharacter* pCharacter, TVector& horizontalDelta) // FUNCTION: SHH 0x10567050
+bool ICharacter::VerticalIntersection(ICharacter* pCharacter, TVector& horizontalDelta) // FUNCTION: SHH 0x10567050 // STUB: SHH360 0x82569be0
 {
 
 
@@ -311,11 +311,11 @@ bool ICharacter::VerticalIntersection(ICharacter* pCharacter, TVector& horizonta
 
 
 
-void ICharacter::Event_ProxyObjectInteraction(const hkpCharacterObjectInteractionEvent& input, hkpCharacterObjectInteractionResult& output) // FUNCTION: SHH 0x10567090
+void ICharacter::Event_ProxyObjectInteraction(const hkpCharacterObjectInteractionEvent& input, hkpCharacterObjectInteractionResult& output) // FUNCTION: SHH 0x10567090 // FUNCTION: SHH360 0x82569c20
 {
 }
 
-void ICharacter::EnablePhysicsDebugMode(bool enable) // FUNCTION: SHH 0x105670a0
+void ICharacter::EnablePhysicsDebugMode(bool enable) // FUNCTION: SHH 0x105670a0 // FUNCTION: SHH360 0x8256d7b0
 {
 	if (m_debugInputMode == enable)
 		return;
@@ -334,7 +334,7 @@ void ICharacter::EnablePhysicsDebugMode(bool enable) // FUNCTION: SHH 0x105670a0
 
 }
 
-void ICharacter::Event_ProcessProxyConstraints(const hkArray<hkpRootCdPoint>& manifold, hkpSimplexSolverInput& input) // FUNCTION: SHH 0x10567130
+void ICharacter::Event_ProcessProxyConstraints(const hkArray<hkpRootCdPoint>& manifold, hkpSimplexSolverInput& input) // FUNCTION: SHH 0x10567130 // STUB: SHH360 0x8256d820
 {
 	m_physics.m_allowStepUp = false;
 	m_physics.m_blockedByWall = false;
@@ -391,7 +391,7 @@ void ICharacter::Event_ProcessProxyConstraints(const hkArray<hkpRootCdPoint>& ma
 
 }
 
-void ICharacter::Event_PreProxyPhysics(float elapsed, TVector& desiredVelocity, TVector& deltaVelocity) // FUNCTION: SHH 0x10567570
+void ICharacter::Event_PreProxyPhysics(float elapsed, TVector& desiredVelocity, TVector& deltaVelocity) // FUNCTION: SHH 0x10567570 // STUB: SHH360 0x8256dad8
 {
 	TVector Movement(0.0f, 0.0f, 0.0f);
 
@@ -425,12 +425,12 @@ void ICharacter::Event_PreProxyPhysics(float elapsed, TVector& desiredVelocity, 
 
 }
 
-void ICharacter::Event_PostProxyPhysics(float elapsed, TVector& pos) // FUNCTION: SHH 0x105676e0
+void ICharacter::Event_PostProxyPhysics(float elapsed, TVector& pos) // FUNCTION: SHH 0x105676e0 // FUNCTION: SHH360 0x82569c68
 {
 }
 
 
-void ICharacter::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x105676f0
+void ICharacter::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x105676f0 // STUB: SHH360 0x8256ee28
 {
 
 
@@ -749,7 +749,7 @@ void ICharacter::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& 
 
 }
 
-void ICharacter::Event_BumpObject(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x10569190
+void ICharacter::Event_BumpObject(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x10569190 // STUB: SHH360 0x8256dc68
 {
 	TGDamage damage;
 	damage.pObject = params.m_pTouched;
@@ -801,7 +801,7 @@ void ICharacter::Event_BumpObject(const TEventParams_Bump& params, TEventOutput_
 
 }
 
-void ICharacter::HandleBumpWorld(const TEventParams_Bump& params, TEventOutput_Bump& output, bool bHitWall) // FUNCTION: SHH 0x105694d0
+void ICharacter::HandleBumpWorld(const TEventParams_Bump& params, TEventOutput_Bump& output, bool bHitWall) // FUNCTION: SHH 0x105694d0 // STUB: SHH360 0x8256b690
 {
 	TVector wallNormal = params.m_normal;
 	wallNormal.y = 0.0f;
@@ -836,7 +836,7 @@ void ICharacter::HandleBumpWorld(const TEventParams_Bump& params, TEventOutput_B
 
 }
 
-TVector ICharacter::Phys_GetGroundPosition(const TVector& p) // FUNCTION: SHH 0x105697c0
+TVector ICharacter::Phys_GetGroundPosition(const TVector& p) // FUNCTION: SHH 0x105697c0 // FUNCTION: SHH360 0x8256b8a0
 {
 	return p;
 
@@ -859,13 +859,13 @@ TVector ICharacter::Phys_GetGroundPosition(const TVector& p) // FUNCTION: SHH 0x
 
 }
 
-bool ICharacter::Phys_GetAABB(TBoundBox& bound) const // FUNCTION: SHH 0x10569800
+bool ICharacter::Phys_GetAABB(TBoundBox& bound) const // FUNCTION: SHH 0x10569800 // FUNCTION: SHH360 0x82569c70
 {
 	return physics::helpers::GetCharacterAABB(bound, this);
 }
 
 
-void ICharacter::Event_WallSplat(const TEventParams_Bump& params, TEventOutput_Bump& output, float distanceToWall) // FUNCTION: SHH 0x10569820 // MATCH-PENDING: R17, six code-free statements (lines 907-912) at X360 _d lines 905-914 (no code there; owner ruling 2026-12-11)
+void ICharacter::Event_WallSplat(const TEventParams_Bump& params, TEventOutput_Bump& output, float distanceToWall) // FUNCTION: SHH 0x10569820 // MATCH-PENDING: R17, six code-free statements (lines 907-912) at X360 _d lines 905-914 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x8256b8c0
 {
 
 
@@ -978,7 +978,7 @@ void ICharacter::Event_WallSplat(const TEventParams_Bump& params, TEventOutput_B
 
 
 
-void ICharacter::Event_PostPhysics(TEventParams_PostPhysics& physics) // FUNCTION: SHH 0x10569e00
+void ICharacter::Event_PostPhysics(TEventParams_PostPhysics& physics) // FUNCTION: SHH 0x10569e00 // FUNCTION: SHH360 0x82569c80
 {
 	if (m_pPhysicsControl)
 		m_pPhysicsControl->Event_PostPhysics(physics);
@@ -993,7 +993,7 @@ void ICharacter::Event_PostPhysics(TEventParams_PostPhysics& physics) // FUNCTIO
 }
 
 
-int ICharacter::CreateBoundToAttachmentCharacterProxyBoundSphere(bool bCharacterBound, float radius, const TIDString& idsAttachmentName, const TVector& offset) // FUNCTION: SHH 0x10569e60
+int ICharacter::CreateBoundToAttachmentCharacterProxyBoundSphere(bool bCharacterBound, float radius, const TIDString& idsAttachmentName, const TVector& offset) // FUNCTION: SHH 0x10569e60 // FUNCTION: SHH360 0x8256bca8
 {
 	if (!m_worldCollisionRep)
 		return -1;
@@ -1015,7 +1015,7 @@ int ICharacter::CreateBoundToAttachmentCharacterProxyBoundSphere(bool bCharacter
 
 }
 
-int ICharacter::CreateBoundToBoneCharacterProxyBoundSphere(bool bCharacterBound, float radius, const TIDString& idsBoneName, const TVector& offset) // FUNCTION: SHH 0x1056a250
+int ICharacter::CreateBoundToBoneCharacterProxyBoundSphere(bool bCharacterBound, float radius, const TIDString& idsBoneName, const TVector& offset) // FUNCTION: SHH 0x1056a250 // FUNCTION: SHH360 0x8256be10
 {
 	if (!m_worldCollisionRep)
 		return -1;
@@ -1037,7 +1037,7 @@ int ICharacter::CreateBoundToBoneCharacterProxyBoundSphere(bool bCharacterBound,
 
 }
 
-int ICharacter::CreateBoundToOffsetCharacterProxyBoundSphere(bool bCharacterBound, float radius, const TVector& offset) // FUNCTION: SHH 0x1056a640
+int ICharacter::CreateBoundToOffsetCharacterProxyBoundSphere(bool bCharacterBound, float radius, const TVector& offset) // FUNCTION: SHH 0x1056a640 // FUNCTION: SHH360 0x8256bf78
 {
 	if (!m_worldCollisionRep)
 		return -1;
@@ -1059,7 +1059,7 @@ int ICharacter::CreateBoundToOffsetCharacterProxyBoundSphere(bool bCharacterBoun
 
 }
 
-int ICharacter::CreateBoundToAttachmentCharacterProxyBoundCylinder(bool bCharacterBound, float radius, const TVector& endPoint1, const TVector& endPoint2, const TIDString& idsAttachmentName, const TVector& offset) // FUNCTION: SHH 0x1056a840
+int ICharacter::CreateBoundToAttachmentCharacterProxyBoundCylinder(bool bCharacterBound, float radius, const TVector& endPoint1, const TVector& endPoint2, const TIDString& idsAttachmentName, const TVector& offset) // FUNCTION: SHH 0x1056a840 // FUNCTION: SHH360 0x8256c0a8
 {
 	if (!m_worldCollisionRep)
 		return -1;
@@ -1082,7 +1082,7 @@ int ICharacter::CreateBoundToAttachmentCharacterProxyBoundCylinder(bool bCharact
 
 }
 
-int ICharacter::CreateBoundToBoneCharacterProxyBoundCylinder(bool bCharacterBound, float radius, const TVector& endPoint1, const TVector& endPoint2, const TIDString& idsBoneName, const TVector& offset) // FUNCTION: SHH 0x1056aaf0
+int ICharacter::CreateBoundToBoneCharacterProxyBoundCylinder(bool bCharacterBound, float radius, const TVector& endPoint1, const TVector& endPoint2, const TIDString& idsBoneName, const TVector& offset) // FUNCTION: SHH 0x1056aaf0 // FUNCTION: SHH360 0x8256c218
 {
 	if (!m_worldCollisionRep)
 		return -1;
@@ -1105,7 +1105,7 @@ int ICharacter::CreateBoundToBoneCharacterProxyBoundCylinder(bool bCharacterBoun
 
 }
 
-int ICharacter::CreateBoundToOffsetCharacterProxyBoundCylinder(bool bCharacterBound, float radius, const TVector& endPoint1, const TVector& endPoint2, const TVector& offset) // FUNCTION: SHH 0x1056ada0
+int ICharacter::CreateBoundToOffsetCharacterProxyBoundCylinder(bool bCharacterBound, float radius, const TVector& endPoint1, const TVector& endPoint2, const TVector& offset) // FUNCTION: SHH 0x1056ada0 // FUNCTION: SHH360 0x8256c388
 {
 	if (!m_worldCollisionRep)
 		return -1;
@@ -1129,7 +1129,7 @@ int ICharacter::CreateBoundToOffsetCharacterProxyBoundCylinder(bool bCharacterBo
 
 }
 
-int ICharacter::CreateCharacterProxyBoundCylinderByAttachment(bool bCharacterBound, float radius, const TIDString& idsAttachment1Name, const TIDString& idsAttachment2Name, const TVector& offset) // FUNCTION: SHH 0x1056af90
+int ICharacter::CreateCharacterProxyBoundCylinderByAttachment(bool bCharacterBound, float radius, const TIDString& idsAttachment1Name, const TIDString& idsAttachment2Name, const TVector& offset) // FUNCTION: SHH 0x1056af90 // FUNCTION: SHH360 0x8256c4e8
 {
 	if (!m_worldCollisionRep)
 		return -1;
@@ -1153,7 +1153,7 @@ int ICharacter::CreateCharacterProxyBoundCylinderByAttachment(bool bCharacterBou
 
 }
 
-int ICharacter::CreateCharacterProxyBoundCylinderByBone(bool bCharacterBound, float radius, const TIDString& idsBone1Name, const TIDString& idsBone2Name, const TVector& offset) // FUNCTION: SHH 0x1056b240
+int ICharacter::CreateCharacterProxyBoundCylinderByBone(bool bCharacterBound, float radius, const TIDString& idsBone1Name, const TIDString& idsBone2Name, const TVector& offset) // FUNCTION: SHH 0x1056b240 // FUNCTION: SHH360 0x8256c660
 {
 	if (!m_worldCollisionRep)
 		return -1;
@@ -1177,7 +1177,7 @@ int ICharacter::CreateCharacterProxyBoundCylinderByBone(bool bCharacterBound, fl
 
 }
 
-int ICharacter::CreateBoundToAttachmentCharacterProxyBoundCapsule(bool bCharacterBound, float radius, const TVector& endPoint1, const TVector& endPoint2, const TIDString& idsAttachmentName, const TVector& offset) // FUNCTION: SHH 0x1056b4f0
+int ICharacter::CreateBoundToAttachmentCharacterProxyBoundCapsule(bool bCharacterBound, float radius, const TVector& endPoint1, const TVector& endPoint2, const TIDString& idsAttachmentName, const TVector& offset) // FUNCTION: SHH 0x1056b4f0 // FUNCTION: SHH360 0x8256c7d8
 {
 	if (!m_worldCollisionRep)
 		return -1;
@@ -1200,7 +1200,7 @@ int ICharacter::CreateBoundToAttachmentCharacterProxyBoundCapsule(bool bCharacte
 
 }
 
-int ICharacter::CreateBoundToBoneCharacterProxyBoundCapsule(bool bCharacterBound, float radius, const TVector& endPoint1, const TVector& endPoint2, const TIDString& idsBoneName, const TVector& offset) // FUNCTION: SHH 0x1056b7a0
+int ICharacter::CreateBoundToBoneCharacterProxyBoundCapsule(bool bCharacterBound, float radius, const TVector& endPoint1, const TVector& endPoint2, const TIDString& idsBoneName, const TVector& offset) // FUNCTION: SHH 0x1056b7a0 // FUNCTION: SHH360 0x8256c948
 {
 	if (!m_worldCollisionRep)
 		return -1;
@@ -1223,7 +1223,7 @@ int ICharacter::CreateBoundToBoneCharacterProxyBoundCapsule(bool bCharacterBound
 
 }
 
-int ICharacter::CreateBoundToOffsetCharacterProxyBoundCapsule(bool bCharacterBound, float radius, const TVector& endPoint1, const TVector& endPoint2, const TVector& offset) // FUNCTION: SHH 0x1056ba50
+int ICharacter::CreateBoundToOffsetCharacterProxyBoundCapsule(bool bCharacterBound, float radius, const TVector& endPoint1, const TVector& endPoint2, const TVector& offset) // FUNCTION: SHH 0x1056ba50 // FUNCTION: SHH360 0x8256cab8
 {
 	if (!m_worldCollisionRep)
 		return -1;
@@ -1247,7 +1247,7 @@ int ICharacter::CreateBoundToOffsetCharacterProxyBoundCapsule(bool bCharacterBou
 
 }
 
-int ICharacter::CreateCharacterProxyBoundCapsuleByAttachment(bool bCharacterBound, float radius, const TIDString& idsAttachment1Name, const TIDString& idsAttachment2Name, const TVector& offset) // FUNCTION: SHH 0x1056bc40
+int ICharacter::CreateCharacterProxyBoundCapsuleByAttachment(bool bCharacterBound, float radius, const TIDString& idsAttachment1Name, const TIDString& idsAttachment2Name, const TVector& offset) // FUNCTION: SHH 0x1056bc40 // FUNCTION: SHH360 0x8256cc18
 {
 	if (!m_worldCollisionRep)
 		return -1;
@@ -1271,7 +1271,7 @@ int ICharacter::CreateCharacterProxyBoundCapsuleByAttachment(bool bCharacterBoun
 
 }
 
-int ICharacter::CreateCharacterProxyBoundCapsuleByBone(bool bCharacterBound, float radius, const TIDString& idsBone1Name, const TIDString& idsBone2Name, const TVector& offset) // FUNCTION: SHH 0x1056bef0
+int ICharacter::CreateCharacterProxyBoundCapsuleByBone(bool bCharacterBound, float radius, const TIDString& idsBone1Name, const TIDString& idsBone2Name, const TVector& offset) // FUNCTION: SHH 0x1056bef0 // FUNCTION: SHH360 0x8256cd90
 {
 	if (!m_worldCollisionRep)
 		return -1;
@@ -1295,7 +1295,7 @@ int ICharacter::CreateCharacterProxyBoundCapsuleByBone(bool bCharacterBound, flo
 
 }
 
-void ICharacter::AddBoundToWorld(int boundHandle) // FUNCTION: SHH 0x1056c1a0
+void ICharacter::AddBoundToWorld(int boundHandle) // FUNCTION: SHH 0x1056c1a0 // FUNCTION: SHH360 0x8256fc60
 {
 	if (!m_worldCollisionRep)
 		return;
@@ -1306,7 +1306,7 @@ void ICharacter::AddBoundToWorld(int boundHandle) // FUNCTION: SHH 0x1056c1a0
 
 }
 
-void ICharacter::RemoveBoundFromWorld(int boundHandle) // FUNCTION: SHH 0x1056c1e0
+void ICharacter::RemoveBoundFromWorld(int boundHandle) // FUNCTION: SHH 0x1056c1e0 // FUNCTION: SHH360 0x8256fca0
 {
 	if (!BoundExists(boundHandle))
 		return;
@@ -1317,7 +1317,7 @@ void ICharacter::RemoveBoundFromWorld(int boundHandle) // FUNCTION: SHH 0x1056c1
 
 }
 
-void ICharacter::SetBoundIsUpdating(int boundHandle, bool bUpdating) // FUNCTION: SHH 0x1056c220
+void ICharacter::SetBoundIsUpdating(int boundHandle, bool bUpdating) // FUNCTION: SHH 0x1056c220 // FUNCTION: SHH360 0x8256dea8
 {
 	if (!BoundExists(boundHandle))
 		return;
@@ -1327,7 +1327,7 @@ void ICharacter::SetBoundIsUpdating(int boundHandle, bool bUpdating) // FUNCTION
 
 }
 
-void ICharacter::DestroyBound(int boundHandle) // FUNCTION: SHH 0x1056c270
+void ICharacter::DestroyBound(int boundHandle) // FUNCTION: SHH 0x1056c270 // FUNCTION: SHH360 0x8256df08
 {
 	if (!BoundExists(boundHandle))
 		return;
@@ -1337,7 +1337,7 @@ void ICharacter::DestroyBound(int boundHandle) // FUNCTION: SHH 0x1056c270
 
 }
 
-bool ICharacter::BoundUpdating(int boundHandle) const // FUNCTION: SHH 0x1056c2c0
+bool ICharacter::BoundUpdating(int boundHandle) const // FUNCTION: SHH 0x1056c2c0 // FUNCTION: SHH360 0x8256df78
 {
 	if (!m_worldCollisionRep)
 		return false;
@@ -1347,7 +1347,7 @@ bool ICharacter::BoundUpdating(int boundHandle) const // FUNCTION: SHH 0x1056c2c
 }
 
 
-bool ICharacter::BoundInWorld(int boundHandle) const // FUNCTION: SHH 0x1056c300
+bool ICharacter::BoundInWorld(int boundHandle) const // FUNCTION: SHH 0x1056c300 // FUNCTION: SHH360 0x8256df98
 {
 	if (!BoundExists(boundHandle))
 		return false;
@@ -1357,7 +1357,7 @@ bool ICharacter::BoundInWorld(int boundHandle) const // FUNCTION: SHH 0x1056c300
 
 }
 
-bool ICharacter::BoundExists(int boundHandle) const // FUNCTION: SHH 0x1056c350
+bool ICharacter::BoundExists(int boundHandle) const // FUNCTION: SHH 0x1056c350 // FUNCTION: SHH360 0x82569ce8
 {
 	if (!m_worldCollisionRep)
 		return false;
@@ -1367,7 +1367,7 @@ bool ICharacter::BoundExists(int boundHandle) const // FUNCTION: SHH 0x1056c350
 }
 
 
-EBoundType ICharacter::GetBoundType(int boundHandle) const // FUNCTION: SHH 0x1056c390
+EBoundType ICharacter::GetBoundType(int boundHandle) const // FUNCTION: SHH 0x1056c390 // FUNCTION: SHH360 0x8256e010
 {
 	if (!BoundExists(boundHandle))
 		return BOUND_TYPE_INVALID;
@@ -1377,7 +1377,7 @@ EBoundType ICharacter::GetBoundType(int boundHandle) const // FUNCTION: SHH 0x10
 
 }
 
-float ICharacter::GetBoundRadius(int boundHandle) const // FUNCTION: SHH 0x1056c3e0
+float ICharacter::GetBoundRadius(int boundHandle) const // FUNCTION: SHH 0x1056c3e0 // FUNCTION: SHH360 0x82569d08
 {
 	if (!BoundExists(boundHandle))
 		return 0.0f;
@@ -1387,7 +1387,7 @@ float ICharacter::GetBoundRadius(int boundHandle) const // FUNCTION: SHH 0x1056c
 
 }
 
-float ICharacter::GetBoundHeight(int boundHandle) const // FUNCTION: SHH 0x1056c420
+float ICharacter::GetBoundHeight(int boundHandle) const // FUNCTION: SHH 0x1056c420 // STUB: SHH360 0x8256e088
 {
 	if (!BoundExists(boundHandle))
 		return 0.0f;
@@ -1406,7 +1406,7 @@ float ICharacter::GetBoundHeight(int boundHandle) const // FUNCTION: SHH 0x1056c
 
 }
 
-TVector ICharacter::GetBoundEndPoint1(int boundHandle) const // FUNCTION: SHH 0x1056c4f0
+TVector ICharacter::GetBoundEndPoint1(int boundHandle) const // FUNCTION: SHH 0x1056c4f0 // FUNCTION: SHH360 0x8256cf08
 {
 	if (!BoundExists(boundHandle))
 		return TVector::ZERO;
@@ -1418,7 +1418,7 @@ TVector ICharacter::GetBoundEndPoint1(int boundHandle) const // FUNCTION: SHH 0x
 
 }
 
-TVector ICharacter::GetBoundEndPoint2(int boundHandle) const // FUNCTION: SHH 0x1056c590
+TVector ICharacter::GetBoundEndPoint2(int boundHandle) const // FUNCTION: SHH 0x1056c590 // FUNCTION: SHH360 0x8256cfb0
 {
 	if (!BoundExists(boundHandle))
 		return TVector::ZERO;
@@ -1430,7 +1430,7 @@ TVector ICharacter::GetBoundEndPoint2(int boundHandle) const // FUNCTION: SHH 0x
 
 }
 
-int ICharacter::GetNumberOfBoundsInWorld() const // FUNCTION: SHH 0x1056c630
+int ICharacter::GetNumberOfBoundsInWorld() const // FUNCTION: SHH 0x1056c630 // FUNCTION: SHH360 0x8256d058
 {
 	if (!m_worldCollisionRep)
 		return 0;
@@ -1440,7 +1440,7 @@ int ICharacter::GetNumberOfBoundsInWorld() const // FUNCTION: SHH 0x1056c630
 
 }
 
-bool ICharacter::CharacterHasCombatBounds() const // FUNCTION: SHH 0x1056c670
+bool ICharacter::CharacterHasCombatBounds() const // FUNCTION: SHH 0x1056c670 // FUNCTION: SHH360 0x82569d80
 {
 	if (m_worldCollisionRep)
 		return m_worldCollisionRep->GroupIDExists(1);
@@ -1449,7 +1449,7 @@ bool ICharacter::CharacterHasCombatBounds() const // FUNCTION: SHH 0x1056c670
 }
 
 
-void ICharacter::SetCombatBoundsEnabled(bool enable) // FUNCTION: SHH 0x1056c6b0
+void ICharacter::SetCombatBoundsEnabled(bool enable) // FUNCTION: SHH 0x1056c6b0 // FUNCTION: SHH360 0x82569da0
 {
 	if (enable)
 	{
@@ -1471,7 +1471,7 @@ void ICharacter::SetCombatBoundsEnabled(bool enable) // FUNCTION: SHH 0x1056c6b0
 
 
 
-void ICharacter::SetCharacterBoundsEnabled(bool enable) // FUNCTION: SHH 0x1056c760
+void ICharacter::SetCharacterBoundsEnabled(bool enable) // FUNCTION: SHH 0x1056c760 // FUNCTION: SHH360 0x82569df8
 {
 	if (enable)
 	{
@@ -1494,7 +1494,7 @@ void ICharacter::SetCharacterBoundsEnabled(bool enable) // FUNCTION: SHH 0x1056c
 
 }
 
-void ICharacter::SetDynamicBoundsEnabled(bool enable) // FUNCTION: SHH 0x1056c840
+void ICharacter::SetDynamicBoundsEnabled(bool enable) // FUNCTION: SHH 0x1056c840 // FUNCTION: SHH360 0x82569e98
 {
 	if (enable)
 		m_objectBoundsFilter = PHYSICS_CLASS_DYNAMICBOUND;
@@ -1511,7 +1511,7 @@ void ICharacter::SetDynamicBoundsEnabled(bool enable) // FUNCTION: SHH 0x1056c84
 
 
 
-void ICharacter::UpdateBoundOffset(int boundHandle, const TVector& offset) // FUNCTION: SHH 0x1056c8c0
+void ICharacter::UpdateBoundOffset(int boundHandle, const TVector& offset) // FUNCTION: SHH 0x1056c8c0 // FUNCTION: SHH360 0x8256e1c8
 {
 	if (m_worldCollisionRep)
 	{
@@ -1522,7 +1522,7 @@ void ICharacter::UpdateBoundOffset(int boundHandle, const TVector& offset) // FU
 }
 
 
-void ICharacter::OffsetCharacterProxy(const TVector& offset, float timeToOffset) // FUNCTION: SHH 0x1056c940
+void ICharacter::OffsetCharacterProxy(const TVector& offset, float timeToOffset) // FUNCTION: SHH 0x1056c940 // FUNCTION: SHH360 0x82569ed8
 {
 	if (m_worldCollisionRep)
 		m_worldCollisionRep->OffsetProxy(offset, timeToOffset);
@@ -1531,13 +1531,13 @@ void ICharacter::OffsetCharacterProxy(const TVector& offset, float timeToOffset)
 }
 
 
-void ICharacter::OverridePrimaryBoundRadius(float radius) // FUNCTION: SHH 0x1056c9b0
+void ICharacter::OverridePrimaryBoundRadius(float radius) // FUNCTION: SHH 0x1056c9b0 // FUNCTION: SHH360 0x82569f10
 {
 	m_bOverridePrimaryBoundRadius = true;
 	m_fPrimaryBoundRadius = radius;
 }
 
-void ICharacter::RemoveCharacterBoundFromWorld() // FUNCTION: SHH 0x1056c9e0
+void ICharacter::RemoveCharacterBoundFromWorld() // FUNCTION: SHH 0x1056c9e0 // FUNCTION: SHH360 0x8256fd18
 {
 	if (m_bUsingSecondaryCharacterHandle && BoundInWorld(m_characterBoundSecondaryHandle))
 		RemoveBoundFromWorld(m_characterBoundSecondaryHandle);
@@ -1549,7 +1549,7 @@ void ICharacter::RemoveCharacterBoundFromWorld() // FUNCTION: SHH 0x1056c9e0
 
 }
 
-void ICharacter::RemoveCombatBoundFromWorld() // FUNCTION: SHH 0x1056ca60
+void ICharacter::RemoveCombatBoundFromWorld() // FUNCTION: SHH 0x1056ca60 // FUNCTION: SHH360 0x8256fd90
 {
 	if (m_bUsingSecondaryCombatHandle && BoundInWorld(m_combatBoundSecondaryHandle))
 		RemoveBoundFromWorld(m_combatBoundSecondaryHandle);
@@ -1561,7 +1561,7 @@ void ICharacter::RemoveCombatBoundFromWorld() // FUNCTION: SHH 0x1056ca60
 
 }
 
-void ICharacter::AddCharacterBoundToWorld() // FUNCTION: SHH 0x1056cae0
+void ICharacter::AddCharacterBoundToWorld() // FUNCTION: SHH 0x1056cae0 // FUNCTION: SHH360 0x8256fe18
 {
 	if (m_bUsingSecondaryCharacterHandle && !BoundInWorld(m_characterBoundSecondaryHandle))
 		AddBoundToWorld(m_characterBoundSecondaryHandle);
@@ -1573,7 +1573,7 @@ void ICharacter::AddCharacterBoundToWorld() // FUNCTION: SHH 0x1056cae0
 
 }
 
-void ICharacter::AddCombatBoundToWorld() // FUNCTION: SHH 0x1056cb60
+void ICharacter::AddCombatBoundToWorld() // FUNCTION: SHH 0x1056cb60 // FUNCTION: SHH360 0x8256fea8
 {
 	if (m_bUsingSecondaryCombatHandle && !BoundInWorld(m_combatBoundSecondaryHandle))
 		AddBoundToWorld(m_combatBoundSecondaryHandle);
@@ -1584,7 +1584,7 @@ void ICharacter::AddCombatBoundToWorld() // FUNCTION: SHH 0x1056cb60
 
 
 }
-float ICharacter::GetCombatBoundRadius() const // FUNCTION: SHH 0x1056cbe0 // Verify the primary and secondary handle branches against retail.
+float ICharacter::GetCombatBoundRadius() const // FUNCTION: SHH 0x1056cbe0 // Verify the primary and secondary handle branches against retail. // FUNCTION: SHH360 0x8256e248
 {
 	if (!m_worldCollisionRep || (m_bUsingSecondaryCombatHandle && !BoundInWorld(m_combatBoundSecondaryHandle)) ||
 		(!m_bUsingSecondaryCombatHandle && !BoundInWorld(m_characterBoundHandle)) ||
@@ -1602,7 +1602,7 @@ float ICharacter::GetCombatBoundRadius() const // FUNCTION: SHH 0x1056cbe0 // Ve
 
 }
 
-float ICharacter::GetCombatBoundHeight() const // FUNCTION: SHH 0x1056ccd0
+float ICharacter::GetCombatBoundHeight() const // FUNCTION: SHH 0x1056ccd0 // FUNCTION: SHH360 0x8256e350
 {
 	if (!m_worldCollisionRep || (m_bUsingSecondaryCombatHandle && !BoundInWorld(m_combatBoundSecondaryHandle)) || (!m_bUsingSecondaryCombatHandle && !BoundInWorld(m_characterBoundHandle)) || m_combatBoundType == BOUND_TYPE_INVALID || m_combatBoundType == BOUND_TYPE_NONE)
 		return m_primaryBoundHeight;
@@ -1623,7 +1623,7 @@ float ICharacter::GetCombatBoundHeight() const // FUNCTION: SHH 0x1056ccd0
 
 }
 
-const TVector ICharacter::GetCombatBoundEndPoint1() const // FUNCTION: SHH 0x1056ce20 // Verify the return buffer copy and the zero-vector fallback.
+const TVector ICharacter::GetCombatBoundEndPoint1() const // FUNCTION: SHH 0x1056ce20 // Verify the return buffer copy and the zero-vector fallback. // FUNCTION: SHH360 0x8256e468
 {
 	if (!m_worldCollisionRep || (m_bUsingSecondaryCombatHandle && !BoundInWorld(m_combatBoundSecondaryHandle)) ||
 		(!m_bUsingSecondaryCombatHandle && !BoundInWorld(m_characterBoundHandle)) ||
@@ -1642,7 +1642,7 @@ const TVector ICharacter::GetCombatBoundEndPoint1() const // FUNCTION: SHH 0x105
 
 }
 
-const TVector ICharacter::GetCombatBoundEndPoint2() const // FUNCTION: SHH 0x1056cf60 // Verify the return buffer copy and the zero-vector fallback.
+const TVector ICharacter::GetCombatBoundEndPoint2() const // FUNCTION: SHH 0x1056cf60 // Verify the return buffer copy and the zero-vector fallback. // FUNCTION: SHH360 0x8256e558
 {
 	if (!m_worldCollisionRep || (m_bUsingSecondaryCombatHandle && !BoundInWorld(m_combatBoundSecondaryHandle)) ||
 		(!m_bUsingSecondaryCombatHandle && !BoundInWorld(m_characterBoundHandle)) ||
@@ -1662,7 +1662,7 @@ const TVector ICharacter::GetCombatBoundEndPoint2() const // FUNCTION: SHH 0x105
 
 }
 
-bool ICharacter::CombatBoundExists() // FUNCTION: SHH 0x1056d0a0
+bool ICharacter::CombatBoundExists() // FUNCTION: SHH 0x1056d0a0 // FUNCTION: SHH360 0x8256e648
 {
 	if (!m_worldCollisionRep || (m_bUsingSecondaryCombatHandle && !BoundInWorld(m_combatBoundSecondaryHandle)) || (!m_bUsingSecondaryCombatHandle && !BoundInWorld(m_characterBoundHandle)) || m_combatBoundType == BOUND_TYPE_INVALID || m_combatBoundType == BOUND_TYPE_NONE)
 		return false;
@@ -1672,17 +1672,17 @@ bool ICharacter::CombatBoundExists() // FUNCTION: SHH 0x1056d0a0
 
 }
 
-float ICharacter::GetPrimaryBoundRadius() const // FUNCTION: SHH 0x1056d140
+float ICharacter::GetPrimaryBoundRadius() const // FUNCTION: SHH 0x1056d140 // FUNCTION: SHH360 0x82569f20
 {
 	return m_fPrimaryBoundRadius;
 }
 
-float ICharacter::GetPrimaryBoundHeight() const // FUNCTION: SHH 0x1056d160
+float ICharacter::GetPrimaryBoundHeight() const // FUNCTION: SHH 0x1056d160 // FUNCTION: SHH360 0x82569f28
 {
 	return m_fPrimaryBoundHeight;
 }
 
-void ICharacter::UpdatePrimaryBoundDimensions() // FUNCTION: SHH 0x1056d180
+void ICharacter::UpdatePrimaryBoundDimensions() // FUNCTION: SHH 0x1056d180 // FUNCTION: SHH360 0x8256e700
 {
 	m_fPrimaryBoundRadius = 0.0f;
 	m_fPrimaryBoundHeight = 0.0f;
@@ -1743,7 +1743,7 @@ void ICharacter::UpdatePrimaryBoundDimensions() // FUNCTION: SHH 0x1056d180
 
 }
 
-const TVector ICharacter::GetPrimaryBoundEndPoint1() const // FUNCTION: SHH 0x1056d3f0
+const TVector ICharacter::GetPrimaryBoundEndPoint1() const // FUNCTION: SHH 0x1056d3f0 // FUNCTION: SHH360 0x8256e898
 {
 	if (m_bUsingSecondaryCharacterHandle && BoundInWorld(m_characterBoundSecondaryHandle))
 		return GetBoundEndPoint1(m_characterBoundSecondaryHandle);
@@ -1756,7 +1756,7 @@ const TVector ICharacter::GetPrimaryBoundEndPoint1() const // FUNCTION: SHH 0x10
 
 }
 
-const TVector ICharacter::GetPrimaryBoundEndPoint2() const // FUNCTION: SHH 0x1056d4b0
+const TVector ICharacter::GetPrimaryBoundEndPoint2() const // FUNCTION: SHH 0x1056d4b0 // FUNCTION: SHH360 0x8256e958
 {
 	if (m_bUsingSecondaryCharacterHandle && BoundInWorld(m_characterBoundSecondaryHandle))
 		return GetBoundEndPoint2(m_characterBoundSecondaryHandle);
@@ -1769,7 +1769,7 @@ const TVector ICharacter::GetPrimaryBoundEndPoint2() const // FUNCTION: SHH 0x10
 
 }
 
-void ICharacter::InitCharacterAndCombatBounds() // FUNCTION: SHH 0x1056d570
+void ICharacter::InitCharacterAndCombatBounds() // FUNCTION: SHH 0x1056d570 // FUNCTION: SHH360 0x8256ff38
 {
 	physics::InitPhysics(this);
 
@@ -1895,7 +1895,7 @@ void ICharacter::InitCharacterAndCombatBounds() // FUNCTION: SHH 0x1056d570
 
 
 
-void ICharacter::SetCombatBoundRadius(float radius) // FUNCTION: SHH 0x1056e010
+void ICharacter::SetCombatBoundRadius(float radius) // FUNCTION: SHH 0x1056e010 // STUB: SHH360 0x82570490
 {
 	if (!m_worldCollisionRep || (m_bUsingSecondaryCombatHandle && !BoundInWorld(m_combatBoundSecondaryHandle)) ||
 		(!m_bUsingSecondaryCombatHandle && !BoundInWorld(m_characterBoundHandle)) ||
@@ -1932,7 +1932,7 @@ void ICharacter::SetCombatBoundRadius(float radius) // FUNCTION: SHH 0x1056e010
 	m_bUsingSecondaryCombatHandle = true;
 }
 
-void ICharacter::SetCombatBound(const TVector& ep1, const TVector& ep2, float radius) // FUNCTION: SHH 0x1056e2f0
+void ICharacter::SetCombatBound(const TVector& ep1, const TVector& ep2, float radius) // FUNCTION: SHH 0x1056e2f0 // STUB: SHH360 0x82570698
 {
 	if (!m_worldCollisionRep || (m_bUsingSecondaryCombatHandle && !BoundInWorld(m_combatBoundSecondaryHandle)) ||
 		(!m_bUsingSecondaryCombatHandle && !BoundInWorld(m_characterBoundHandle)) ||
@@ -1964,7 +1964,7 @@ void ICharacter::SetCombatBound(const TVector& ep1, const TVector& ep2, float ra
 	m_bUsingSecondaryCombatHandle = true;
 }
 
-void ICharacter::SetCombatBound(float height, float radius, bool useOldRadius) // FUNCTION: SHH 0x1056e4d0
+void ICharacter::SetCombatBound(float height, float radius, bool useOldRadius) // FUNCTION: SHH 0x1056e4d0 // STUB: SHH360 0x825707f8
 {
 	if (!m_worldCollisionRep || (m_bUsingSecondaryCombatHandle && !BoundInWorld(m_combatBoundSecondaryHandle)) ||
 		(!m_bUsingSecondaryCombatHandle && !BoundInWorld(m_characterBoundHandle)) ||
@@ -2010,7 +2010,7 @@ void ICharacter::SetCombatBound(float height, float radius, bool useOldRadius) /
 	m_bUsingSecondaryCombatHandle = true;
 }
 
-void ICharacter::CombatBound_Scale(float scaleRadius, float scaleHeight) // FUNCTION: SHH 0x1056e7e0
+void ICharacter::CombatBound_Scale(float scaleRadius, float scaleHeight) // FUNCTION: SHH 0x1056e7e0 // STUB: SHH360 0x825709e8
 {
 	if (!m_worldCollisionRep || (m_bUsingSecondaryCombatHandle && !BoundInWorld(m_combatBoundSecondaryHandle)) ||
 		(!m_bUsingSecondaryCombatHandle && !BoundInWorld(m_characterBoundHandle)) ||
@@ -2054,7 +2054,7 @@ void ICharacter::CombatBound_Scale(float scaleRadius, float scaleHeight) // FUNC
 
 }
 
-void ICharacter::ResetCombatBound() // FUNCTION: SHH 0x1056eb80
+void ICharacter::ResetCombatBound() // FUNCTION: SHH 0x1056eb80 // FUNCTION: SHH360 0x82570c80
 {
 	if (!m_worldCollisionRep || (m_bUsingSecondaryCombatHandle && !BoundInWorld(m_combatBoundSecondaryHandle)) ||
 		(!m_bUsingSecondaryCombatHandle && !BoundInWorld(m_characterBoundHandle)) ||
@@ -2070,7 +2070,7 @@ void ICharacter::ResetCombatBound() // FUNCTION: SHH 0x1056eb80
 	}
 }
 
-void ICharacter::SetPrimaryBoundRadius(float radius) // FUNCTION: SHH 0x1056ec50
+void ICharacter::SetPrimaryBoundRadius(float radius) // FUNCTION: SHH 0x1056ec50 // STUB: SHH360 0x82570d58
 {
 	if (!m_worldCollisionRep ||
 		(m_bUsingSecondaryCharacterHandle && !BoundInWorld(m_combatBoundSecondaryHandle)) ||
@@ -2107,7 +2107,7 @@ void ICharacter::SetPrimaryBoundRadius(float radius) // FUNCTION: SHH 0x1056ec50
 	m_bUsingSecondaryCharacterHandle = true;
 }
 
-void ICharacter::SetPrimaryBound(const TVector& ep1, const TVector& ep2, float radius) // FUNCTION: SHH 0x1056ef10
+void ICharacter::SetPrimaryBound(const TVector& ep1, const TVector& ep2, float radius) // FUNCTION: SHH 0x1056ef10 // STUB: SHH360 0x82570f50
 {
 	if (!m_worldCollisionRep ||
 		(m_bUsingSecondaryCharacterHandle && !BoundInWorld(m_combatBoundSecondaryHandle)) ||
@@ -2138,7 +2138,7 @@ void ICharacter::SetPrimaryBound(const TVector& ep1, const TVector& ep2, float r
 	m_bUsingSecondaryCharacterHandle = true;
 }
 
-void ICharacter::SetPrimaryBound(float height, float radius, bool useOldRadius) // FUNCTION: SHH 0x1056f0d0
+void ICharacter::SetPrimaryBound(float height, float radius, bool useOldRadius) // FUNCTION: SHH 0x1056f0d0 // STUB: SHH360 0x825710a0
 {
 	if (!m_worldCollisionRep ||
 		(m_bUsingSecondaryCharacterHandle && !BoundInWorld(m_combatBoundSecondaryHandle)) ||
@@ -2184,7 +2184,7 @@ void ICharacter::SetPrimaryBound(float height, float radius, bool useOldRadius) 
 	m_bUsingSecondaryCharacterHandle = true;
 }
 
-void ICharacter::ResetPrimaryBound() // FUNCTION: SHH 0x1056f3d0
+void ICharacter::ResetPrimaryBound() // FUNCTION: SHH 0x1056f3d0 // FUNCTION: SHH360 0x82571280
 {
 	// The original tests the secondary combat bound before restoring the primary bound.
 	if (!m_worldCollisionRep ||
@@ -2200,7 +2200,7 @@ void ICharacter::ResetPrimaryBound() // FUNCTION: SHH 0x1056f3d0
 	}
 }
 
-void ICharacter::PrimaryBound_Scale(float scaleRadius, float scaleHeight) // FUNCTION: SHH 0x1056f490
+void ICharacter::PrimaryBound_Scale(float scaleRadius, float scaleHeight) // FUNCTION: SHH 0x1056f490 // STUB: SHH360 0x82571340
 {
 	if (!m_worldCollisionRep || (m_bUsingSecondaryCharacterHandle && !BoundInWorld(m_combatBoundSecondaryHandle)) ||
 		(!m_bUsingSecondaryCharacterHandle && !BoundInWorld(m_characterBoundHandle)))
@@ -2249,12 +2249,12 @@ void ICharacter::PrimaryBound_Scale(float scaleRadius, float scaleHeight) // FUN
 
 
 
-TVector ICharacter::GameAdjustQueuedMotion(const TVector& incoming, float elapsed) // FUNCTION: SHH 0x1056f810
+TVector ICharacter::GameAdjustQueuedMotion(const TVector& incoming, float elapsed) // FUNCTION: SHH 0x1056f810 // FUNCTION: SHH360 0x8256d070
 {
 	return incoming;
 }
 
-void ICharacter::ResetPhysics(const TGTickParams& params) // FUNCTION: SHH 0x1056f850
+void ICharacter::ResetPhysics(const TGTickParams& params) // FUNCTION: SHH 0x1056f850 // STUB: SHH360 0x8256d090
 {
 	if (m_linearDamping != 0.0)
 	{
@@ -2296,7 +2296,7 @@ void ICharacter::ResetPhysics(const TGTickParams& params) // FUNCTION: SHH 0x105
 }
 
 
-void ICharacter::TickPhysics(const TGTickParams& params) // FUNCTION: SHH 0x1056fca0
+void ICharacter::TickPhysics(const TGTickParams& params) // FUNCTION: SHH 0x1056fca0 // STUB: SHH360 0x825716d8
 {
 
 
@@ -2387,7 +2387,7 @@ void ICharacter::TickPhysics(const TGTickParams& params) // FUNCTION: SHH 0x1056
 
 }
 
-void ICharacter::Phys_RemoveController() // FUNCTION: SHH 0x10570540
+void ICharacter::Phys_RemoveController() // FUNCTION: SHH 0x10570540 // FUNCTION: SHH360 0x82569f30
 {
 	if (m_pPhysicsControl)
 	{
@@ -2409,7 +2409,7 @@ void ICharacter::Phys_RemoveController() // FUNCTION: SHH 0x10570540
 	m_physicsControlDone = false;
 }
 
-bool ICharacter::Phys_SetEnvironCollisions(bool enabled) // FUNCTION: SHH 0x10570630
+bool ICharacter::Phys_SetEnvironCollisions(bool enabled) // FUNCTION: SHH 0x10570630 // FUNCTION: SHH360 0x825715c0
 {
 	if (!m_worldCollisionRep)
 		return false;
@@ -2420,13 +2420,13 @@ bool ICharacter::Phys_SetEnvironCollisions(bool enabled) // FUNCTION: SHH 0x1057
 	m_worldCollisionRep->UpdateProps(props);
 	return true;
 }
-bool ICharacter::Phys_GetEnvironCollisions() // FUNCTION: SHH 0x105706b0
+bool ICharacter::Phys_GetEnvironCollisions() // FUNCTION: SHH 0x105706b0 // FUNCTION: SHH360 0x82569ff0
 {
 	return m_enabledEnvironCollisions;
 }
 
 
-bool ICharacter::Phys_SetCharacterCollisions(bool enabled) // FUNCTION: SHH 0x105706d0
+bool ICharacter::Phys_SetCharacterCollisions(bool enabled) // FUNCTION: SHH 0x105706d0 // FUNCTION: SHH360 0x8256ea68
 {
 	if (!m_worldCollisionRep)
 		return false;
@@ -2459,7 +2459,7 @@ bool ICharacter::Phys_SetCharacterCollisions(bool enabled) // FUNCTION: SHH 0x10
 
 }
 
-bool ICharacter::Phys_TurnOffAllCollisions() // FUNCTION: SHH 0x10570790
+bool ICharacter::Phys_TurnOffAllCollisions() // FUNCTION: SHH 0x10570790 // FUNCTION: SHH360 0x8256eb80
 {
 	if (!m_worldCollisionRep)
 		return false;
@@ -2480,7 +2480,7 @@ bool ICharacter::Phys_TurnOffAllCollisions() // FUNCTION: SHH 0x10570790
 
 }
 
-bool ICharacter::Phys_RestoreCollisions() // FUNCTION: SHH 0x10570810
+bool ICharacter::Phys_RestoreCollisions() // FUNCTION: SHH 0x10570810 // FUNCTION: SHH360 0x8256ec58
 {
 	if (!m_worldCollisionRep)
 		return false;
@@ -2502,12 +2502,12 @@ bool ICharacter::Phys_RestoreCollisions() // FUNCTION: SHH 0x10570810
 
 }
 
-bool ICharacter::Phys_GetCharacterCollisions() // FUNCTION: SHH 0x105708a0
+bool ICharacter::Phys_GetCharacterCollisions() // FUNCTION: SHH 0x105708a0 // FUNCTION: SHH360 0x82569ff8
 {
 	return m_enabledCharacterCollisions;
 }
 
-bool ICharacter::Phys_SetDeathCollision(bool enabled) // FUNCTION: SHH 0x105708c0
+bool ICharacter::Phys_SetDeathCollision(bool enabled) // FUNCTION: SHH 0x105708c0 // FUNCTION: SHH360 0x8256ed30
 {
 	if (enabled)
 	{
@@ -2535,7 +2535,7 @@ bool ICharacter::Phys_SetDeathCollision(bool enabled) // FUNCTION: SHH 0x105708c
 
 }
 
-void ICharacter::Phys_SetTranslationEnabled(bool bEnable) // FUNCTION: SHH 0x10570910
+void ICharacter::Phys_SetTranslationEnabled(bool bEnable) // FUNCTION: SHH 0x10570910 // FUNCTION: SHH360 0x8256a000
 {
 	if (m_worldCollisionRep)
 		m_worldCollisionRep->SetTranslationEnabled(bEnable);
@@ -2543,7 +2543,7 @@ void ICharacter::Phys_SetTranslationEnabled(bool bEnable) // FUNCTION: SHH 0x105
 
 }
 
-void ICharacter::SetRigidBodiesKeyframed(bool Keyframed) // FUNCTION: SHH 0x10570950
+void ICharacter::SetRigidBodiesKeyframed(bool Keyframed) // FUNCTION: SHH 0x10570950 // FUNCTION: SHH360 0x8256edb8
 {
 	if (m_physicsRep)
 	{
@@ -2561,15 +2561,15 @@ void ICharacter::SetRigidBodiesKeyframed(bool Keyframed) // FUNCTION: SHH 0x1057
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10573200 ??0TEventParams_Bump@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x10573310 ??4hkpSurfaceConstraintInfo@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x10573520 ??_GTBoundShapeSetupData@physics@@UAEPAXI@Z
-// FUNCTION: SHH 0x105736d0 ??_ETBoundSphereSetupData@physics@@UAEPAXI@Z
-// FUNCTION: SHH 0x10573a10 ??1TBoundSphereSetupData@physics@@UAE@XZ
-// FUNCTION: SHH 0x10573ba0 ??_ETBoundCapsuleCylinderSetupData@physics@@UAEPAXI@Z
-// FUNCTION: SHH 0x10573be0 ??1TBoundCapsuleCylinderSetupData@physics@@UAE@XZ
-// FUNCTION: SHH 0x10573d90 ??_ETBoundCylinderSetupData@physics@@UAEPAXI@Z
-// FUNCTION: SHH 0x105743f0 ??_GTBoundCapsuleSetupData@physics@@UAEPAXI@Z
-// FUNCTION: SHH 0x10575410 ??0TEntityProps@physics@@QAE@ABU01@@Z
-// FUNCTION: SHH 0x105754e0 ??$rtti_cast@UICollisionPrimitive@@@@YAPAUICollisionPrimitive@@PAUTRTTI@@@Z
-// FUNCTION: SHH 0x10575550 ?At@?$TArray@UTBoundTransform@physics@@@@QAEAAUTBoundTransform@physics@@H@Z
+// FUNCTION: SHH 0x10573200 ??0TEventParams_Bump@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8256b618
+// FUNCTION: SHH 0x10573310 ??4hkpSurfaceConstraintInfo@@QAEAAU0@ABU0@@Z // STUB: SHH360 0x82569c28
+// FUNCTION: SHH 0x10573520 ??_GTBoundShapeSetupData@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x82569520
+// FUNCTION: SHH 0x105736d0 ??_ETBoundSphereSetupData@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x8256a690
+// FUNCTION: SHH 0x10573a10 ??1TBoundSphereSetupData@physics@@UAE@XZ // FUNCTION: SHH360 0x82569a28
+// FUNCTION: SHH 0x10573ba0 ??_ETBoundCapsuleCylinderSetupData@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x8256aaf0
+// FUNCTION: SHH 0x10573be0 ??1TBoundCapsuleCylinderSetupData@physics@@UAE@XZ // FUNCTION: SHH360 0x82569a80
+// FUNCTION: SHH 0x10573d90 ??_ETBoundCylinderSetupData@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x8256b200
+// FUNCTION: SHH 0x105743f0 ??_GTBoundCapsuleSetupData@physics@@UAEPAXI@Z // FUNCTION: SHH360 0x8256ae78
+// FUNCTION: SHH 0x10575410 ??0TEntityProps@physics@@QAE@ABU01@@Z // FUNCTION: SHH360 0x8256d298
+// FUNCTION: SHH 0x105754e0 ??$rtti_cast@UICollisionPrimitive@@@@YAPAUICollisionPrimitive@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8256d2f0
+// FUNCTION: SHH 0x10575550 ?At@?$TArray@UTBoundTransform@physics@@@@QAEAAUTBoundTransform@physics@@H@Z // FUNCTION: SHH360 0x8256a040

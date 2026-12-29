@@ -11,7 +11,7 @@ struct TConsoleCommandAIDebug : public TConsoleCommand
 		const char* szCmd;
 		bool (*pfnHandler)(const TArray<TString>&);
 	};
-	virtual const char* GetDescription() const { return "AI-related debug features"; } // FUNCTION: SHH 0x10672970
+	virtual const char* GetDescription() const { return "AI-related debug features"; } // FUNCTION: SHH 0x10672970 // FUNCTION: SHH360 0x826237a8
 	TConsoleCommandAIDebug();
 	virtual bool Execute(const TArray<TString>& dArgs);
 	static void PrintUsage(const char* szMsg);
@@ -40,7 +40,7 @@ struct TAIDebugCommandMgr
 		TVector m_pos;
 		int m_hAttachedTo;
 
-		TAIDebugPrim() : m_ePrimType(INVALID), m_id(-1), m_hAttachedTo(0) // FUNCTION: SHH 0x10672790
+		TAIDebugPrim() : m_ePrimType(INVALID), m_id(-1), m_hAttachedTo(0) // FUNCTION: SHH 0x10672790 // STUB: SHH360 0x826237b8
 		{
 			m_color = TColor(TRGBA(1.0f, 1.0f, 1.0f, 1.0f));
 
@@ -61,7 +61,7 @@ struct TAIDebugCommandMgr
 	struct TAIDebugPrim_Line : public TAIDebugPrim
 	{
 		TVector m_end;
-		TAIDebugPrim_Line() // FUNCTION: SHH 0x106728f0
+		TAIDebugPrim_Line() // FUNCTION: SHH 0x106728f0 // FUNCTION: SHH360 0x82623938
 		{
 			m_ePrimType = Sphere; // R36: The retail line constructor stores the sphere type.
 			m_end.Set(0.0f, 0.0f, 0.0f);

@@ -19,23 +19,23 @@ static const char* s_validCreateFX[] = { "SFX_DepthOfField", "SFX_Fog", "SFX_Wea
 
 
 
-TDbgXmlPropertyReader::TDbgField::TDbgField(const char* fieldName) : m_name(fieldName) // FUNCTION: SHH 0x1080afa0
+TDbgXmlPropertyReader::TDbgField::TDbgField(const char* fieldName) : m_name(fieldName) // FUNCTION: SHH 0x1080afa0 // FUNCTION: SHH360 0x82738f50
 {
 
 }
 
-bool TDbgXmlPropertyReader::TDbgField::operator==(const TDbgXmlPropertyReader::TDbgField& other) // FUNCTION: SHH 0x1080afd0
+bool TDbgXmlPropertyReader::TDbgField::operator==(const TDbgXmlPropertyReader::TDbgField& other) // FUNCTION: SHH 0x1080afd0 // STUB: SHH360 0x8273a6f0
 {
 	return m_name == other.m_name;
 }
 
 
-bool TDbgXmlPropertyReader::TDbgField::VerifyData() // FUNCTION: SHH 0x1080b020
+bool TDbgXmlPropertyReader::TDbgField::VerifyData() // FUNCTION: SHH 0x1080b020 // FUNCTION: SHH360 0x82738f90
 {
 	return true;
 }
 
-TString TDbgXmlPropertyReader::TDbgField::GetName() // FUNCTION: SHH 0x1080b030
+TString TDbgXmlPropertyReader::TDbgField::GetName() // FUNCTION: SHH 0x1080b030 // FUNCTION: SHH360 0x82738f98
 {
 	return m_name;
 }
@@ -45,22 +45,22 @@ TString TDbgXmlPropertyReader::TDbgField::GetName() // FUNCTION: SHH 0x1080b030
 
 
 
-TDbgXmlPropertyReader::TDbgFieldBool::TDbgFieldBool(bool& data, const char* fieldName) : TDbgField(fieldName), m_data(data), m_oldValue(data) // FUNCTION: SHH 0x1080b070
+TDbgXmlPropertyReader::TDbgFieldBool::TDbgFieldBool(bool& data, const char* fieldName) : TDbgField(fieldName), m_data(data), m_oldValue(data) // FUNCTION: SHH 0x1080b070 // FUNCTION: SHH360 0x8273a708
 {
 
 }
-void TDbgXmlPropertyReader::TDbgFieldBool::SetDbgFieldValues(TSpecialFXFieldDbgDisplay* field) // FUNCTION: SHH 0x1080b0b0
+void TDbgXmlPropertyReader::TDbgFieldBool::SetDbgFieldValues(TSpecialFXFieldDbgDisplay* field) // FUNCTION: SHH 0x1080b0b0 // FUNCTION: SHH360 0x8273d760
 {
 	TI_C_D_D_FieldBool* newField = new TI_C_D_D_FieldBool(field->GetMasterDisplay(), m_name, m_data);
 	field->AddField(newField);
 }
 
-bool TDbgXmlPropertyReader::TDbgFieldBool::GetUpdated() // FUNCTION: SHH 0x1080b150
+bool TDbgXmlPropertyReader::TDbgFieldBool::GetUpdated() // FUNCTION: SHH 0x1080b150 // FUNCTION: SHH360 0x82738fd8
 {
 	return m_data != m_oldValue;
 }
 
-void TDbgXmlPropertyReader::TDbgFieldBool::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1080b180 // Verify the bool attribute formatter and name conversion.
+void TDbgXmlPropertyReader::TDbgFieldBool::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1080b180 // Verify the bool attribute formatter and name conversion. // FUNCTION: SHH360 0x8273f098
 { f.XML_Attr(*m_name, m_data);
 }
 
@@ -68,27 +68,27 @@ void TDbgXmlPropertyReader::TDbgFieldBool::XML_Serialize(TXMLPropertyFormatter& 
 
 
 
-TDbgXmlPropertyReader::TDbgFieldInt::TDbgFieldInt(int& data, const char* fieldName, int min, int max) : TDbgField(fieldName), m_data(data), m_oldValue(data), m_min(min), m_max(max) // FUNCTION: SHH 0x1080b1c0
+TDbgXmlPropertyReader::TDbgFieldInt::TDbgFieldInt(int& data, const char* fieldName, int min, int max) : TDbgField(fieldName), m_data(data), m_oldValue(data), m_min(min), m_max(max) // FUNCTION: SHH 0x1080b1c0 // FUNCTION: SHH360 0x82738ff8
 {
 
 }
-void TDbgXmlPropertyReader::TDbgFieldInt::SetDbgFieldValues(TSpecialFXFieldDbgDisplay* field) // FUNCTION: SHH 0x1080b210
+void TDbgXmlPropertyReader::TDbgFieldInt::SetDbgFieldValues(TSpecialFXFieldDbgDisplay* field) // FUNCTION: SHH 0x1080b210 // FUNCTION: SHH360 0x8273d7d8
 {
 	TI_C_D_D_FieldSlong* newField = new TI_C_D_D_FieldSlong(field->GetMasterDisplay(), m_name, m_data, 1);
 	field->AddField(newField);
 }
 
-bool TDbgXmlPropertyReader::TDbgFieldInt::VerifyData() // FUNCTION: SHH 0x1080b2c0
+bool TDbgXmlPropertyReader::TDbgFieldInt::VerifyData() // FUNCTION: SHH 0x1080b2c0 // FUNCTION: SHH360 0x82739058
 {
 	return (m_data <= m_max && m_data >= m_min);
 }
 
-bool TDbgXmlPropertyReader::TDbgFieldInt::GetUpdated() // FUNCTION: SHH 0x1080b300
+bool TDbgXmlPropertyReader::TDbgFieldInt::GetUpdated() // FUNCTION: SHH 0x1080b300 // FUNCTION: SHH360 0x82739088
 {
 	return m_data != m_oldValue;
 }
 
-void TDbgXmlPropertyReader::TDbgFieldInt::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1080b320
+void TDbgXmlPropertyReader::TDbgFieldInt::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1080b320 // FUNCTION: SHH360 0x8273f0b0
 { f.XML_Attr(*m_name, m_data);
 }
 
@@ -96,27 +96,27 @@ void TDbgXmlPropertyReader::TDbgFieldInt::XML_Serialize(TXMLPropertyFormatter& f
 
 
 
-TDbgXmlPropertyReader::TDbgFieldUInt::TDbgFieldUInt(unsigned int& data, const char* fieldName, unsigned int min, unsigned int max) : TDbgField(fieldName), m_data(data), m_oldValue(data), m_min(min), m_max(max) // FUNCTION: SHH 0x1080b360
+TDbgXmlPropertyReader::TDbgFieldUInt::TDbgFieldUInt(unsigned int& data, const char* fieldName, unsigned int min, unsigned int max) : TDbgField(fieldName), m_data(data), m_oldValue(data), m_min(min), m_max(max) // FUNCTION: SHH 0x1080b360 // FUNCTION: SHH360 0x827390a8
 {
 
 }
-void TDbgXmlPropertyReader::TDbgFieldUInt::SetDbgFieldValues(TSpecialFXFieldDbgDisplay* field) // FUNCTION: SHH 0x1080b3b0
+void TDbgXmlPropertyReader::TDbgFieldUInt::SetDbgFieldValues(TSpecialFXFieldDbgDisplay* field) // FUNCTION: SHH 0x1080b3b0 // FUNCTION: SHH360 0x8273d858
 {
 	TI_C_D_D_FieldUlong* newField = new TI_C_D_D_FieldUlong(field->GetMasterDisplay(), m_name, m_data, 1);
 	field->AddField(newField);
 }
 
-bool TDbgXmlPropertyReader::TDbgFieldUInt::VerifyData() // FUNCTION: SHH 0x1080b460
+bool TDbgXmlPropertyReader::TDbgFieldUInt::VerifyData() // FUNCTION: SHH 0x1080b460 // FUNCTION: SHH360 0x82739108
 {
 	return (m_data <= m_max && m_data >= m_min);
 }
 
-bool TDbgXmlPropertyReader::TDbgFieldUInt::GetUpdated() // FUNCTION: SHH 0x1080b4a0
+bool TDbgXmlPropertyReader::TDbgFieldUInt::GetUpdated() // FUNCTION: SHH 0x1080b4a0 // FUNCTION: SHH360 0x82739138
 {
 	return m_data != m_oldValue;
 }
 
-void TDbgXmlPropertyReader::TDbgFieldUInt::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1080b4c0
+void TDbgXmlPropertyReader::TDbgFieldUInt::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1080b4c0 // FUNCTION: SHH360 0x8273f0c8
 { f.XML_Attr(*m_name, m_data);
 }
 
@@ -124,28 +124,28 @@ void TDbgXmlPropertyReader::TDbgFieldUInt::XML_Serialize(TXMLPropertyFormatter& 
 
 
 
-TDbgXmlPropertyReader::TDbgFieldFlt::TDbgFieldFlt(float& data, const char* fieldName, float min, float max) : TDbgField(fieldName), m_data(data), m_oldValue(data), m_min(min), m_max(max) // FUNCTION: SHH 0x1080b500
+TDbgXmlPropertyReader::TDbgFieldFlt::TDbgFieldFlt(float& data, const char* fieldName, float min, float max) : TDbgField(fieldName), m_data(data), m_oldValue(data), m_min(min), m_max(max) // FUNCTION: SHH 0x1080b500 // FUNCTION: SHH360 0x82739158
 {
 
 }
 
-void TDbgXmlPropertyReader::TDbgFieldFlt::SetDbgFieldValues(TSpecialFXFieldDbgDisplay* field) // FUNCTION: SHH 0x1080b560
+void TDbgXmlPropertyReader::TDbgFieldFlt::SetDbgFieldValues(TSpecialFXFieldDbgDisplay* field) // FUNCTION: SHH 0x1080b560 // FUNCTION: SHH360 0x8273d8d8
 {
 	TI_C_D_D_FieldFloat* newField = new TI_C_D_D_FieldFloat(field->GetMasterDisplay(), m_name, m_data, 0.1f);
 	field->AddField(newField);
 }
 
-bool TDbgXmlPropertyReader::TDbgFieldFlt::GetUpdated() // FUNCTION: SHH 0x1080b610
+bool TDbgXmlPropertyReader::TDbgFieldFlt::GetUpdated() // FUNCTION: SHH 0x1080b610 // FUNCTION: SHH360 0x827391e0
 {
 	return m_data != m_oldValue;
 }
 
-bool TDbgXmlPropertyReader::TDbgFieldFlt::VerifyData() // FUNCTION: SHH 0x1080b650
+bool TDbgXmlPropertyReader::TDbgFieldFlt::VerifyData() // FUNCTION: SHH 0x1080b650 // FUNCTION: SHH360 0x82739208
 {
 	return true;
 }
 
-void TDbgXmlPropertyReader::TDbgFieldFlt::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1080b660 // Verify the float attribute formatter and name conversion.
+void TDbgXmlPropertyReader::TDbgFieldFlt::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1080b660 // Verify the float attribute formatter and name conversion. // FUNCTION: SHH360 0x8273f0e0
 { f.XML_Attr(*m_name, m_data);
 }
 
@@ -153,23 +153,23 @@ void TDbgXmlPropertyReader::TDbgFieldFlt::XML_Serialize(TXMLPropertyFormatter& f
 
 
 
-TDbgXmlPropertyReader::TDbgFieldStr::TDbgFieldStr(TString& data, const char* fieldName) : TDbgField(fieldName), m_data(data), m_oldValue(data) // FUNCTION: SHH 0x1080b6a0
+TDbgXmlPropertyReader::TDbgFieldStr::TDbgFieldStr(TString& data, const char* fieldName) : TDbgField(fieldName), m_data(data), m_oldValue(data) // FUNCTION: SHH 0x1080b6a0 // FUNCTION: SHH360 0x82739210
 {
 
 }
 
-void TDbgXmlPropertyReader::TDbgFieldStr::SetDbgFieldValues(TSpecialFXFieldDbgDisplay* field) // FUNCTION: SHH 0x1080b710
+void TDbgXmlPropertyReader::TDbgFieldStr::SetDbgFieldValues(TSpecialFXFieldDbgDisplay* field) // FUNCTION: SHH 0x1080b710 // FUNCTION: SHH360 0x8273d958
 {
 	TI_C_D_D_FieldTString* newField = new TI_C_D_D_FieldTString(field->GetMasterDisplay(), m_name, m_data);
 	field->AddField(newField);
 }
 
-bool TDbgXmlPropertyReader::TDbgFieldStr::GetUpdated() // FUNCTION: SHH 0x1080b7b0
+bool TDbgXmlPropertyReader::TDbgFieldStr::GetUpdated() // FUNCTION: SHH 0x1080b7b0 // STUB: SHH360 0x8273a770
 {
 	return m_data != m_oldValue;
 }
 
-void TDbgXmlPropertyReader::TDbgFieldStr::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1080b810 // Verify the string attribute formatter and name conversion.
+void TDbgXmlPropertyReader::TDbgFieldStr::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1080b810 // Verify the string attribute formatter and name conversion. // FUNCTION: SHH360 0x8273f0f8
 { f.XML_Attr(*m_name, m_data);
 }
 
@@ -177,12 +177,12 @@ void TDbgXmlPropertyReader::TDbgFieldStr::XML_Serialize(TXMLPropertyFormatter& f
 
 
 
-TDbgXmlPropertyReader::TDbgFieldClr::TDbgFieldClr(TRGB& data, const char* fieldName) : TDbgField(fieldName), m_data(data), m_oldValue(data) // FUNCTION: SHH 0x1080b850
+TDbgXmlPropertyReader::TDbgFieldClr::TDbgFieldClr(TRGB& data, const char* fieldName) : TDbgField(fieldName), m_data(data), m_oldValue(data) // FUNCTION: SHH 0x1080b850 // FUNCTION: SHH360 0x82739280
 {
 
 }
 
-void TDbgXmlPropertyReader::TDbgFieldClr::SetDbgFieldValues(TSpecialFXFieldDbgDisplay* field) // FUNCTION: SHH 0x1080b8b0
+void TDbgXmlPropertyReader::TDbgFieldClr::SetDbgFieldValues(TSpecialFXFieldDbgDisplay* field) // FUNCTION: SHH 0x1080b8b0 // FUNCTION: SHH360 0x8273d9d0
 {
 	TI_C_D_D_FieldFloat* red = new TI_C_D_D_FieldFloat(field->GetMasterDisplay(), m_name + TString(" Red"), m_data.r, 0.1f);
 	TI_C_D_D_FieldFloat* green = new TI_C_D_D_FieldFloat(field->GetMasterDisplay(), m_name + TString(" Green"), m_data.g, 0.1f);
@@ -192,12 +192,12 @@ void TDbgXmlPropertyReader::TDbgFieldClr::SetDbgFieldValues(TSpecialFXFieldDbgDi
 	field->AddField(blue);
 }
 
-bool TDbgXmlPropertyReader::TDbgFieldClr::GetUpdated() // FUNCTION: SHH 0x1080bc30
+bool TDbgXmlPropertyReader::TDbgFieldClr::GetUpdated() // FUNCTION: SHH 0x1080bc30 // FUNCTION: SHH360 0x827392f8
 {
 	return m_data != m_oldValue;
 }
 
-void TDbgXmlPropertyReader::TDbgFieldClr::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1080bcb0
+void TDbgXmlPropertyReader::TDbgFieldClr::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1080bcb0 // FUNCTION: SHH360 0x82740110
 { f.XML_Element(*m_name, m_data, 0, "id");
 }
 
@@ -206,16 +206,16 @@ void TDbgXmlPropertyReader::TDbgFieldClr::XML_Serialize(TXMLPropertyFormatter& f
 
 
 
-TDbgXmlPropertyReader::TDbgSpecialFX::TDbgSpecialFX(const char* FXname) : m_name(FXname), m_bActive(false), m_bOutput(false), m_bCreatedFX(false), m_outputCount(0) // FUNCTION: SHH 0x1080bcf0
+TDbgXmlPropertyReader::TDbgSpecialFX::TDbgSpecialFX(const char* FXname) : m_name(FXname), m_bActive(false), m_bOutput(false), m_bCreatedFX(false), m_outputCount(0) // FUNCTION: SHH 0x1080bcf0 // FUNCTION: SHH360 0x8273c320
 {
 
 }
 
-TDbgXmlPropertyReader::TDbgSpecialFX::~TDbgSpecialFX() // FUNCTION: SHH 0x1080bd70
+TDbgXmlPropertyReader::TDbgSpecialFX::~TDbgSpecialFX() // FUNCTION: SHH 0x1080bd70 // FUNCTION: SHH360 0x8273c3b0
 {
 
 }
-void TDbgXmlPropertyReader::TDbgSpecialFX::Clear() // FUNCTION: SHH 0x1080bdd0
+void TDbgXmlPropertyReader::TDbgSpecialFX::Clear() // FUNCTION: SHH 0x1080bdd0 // FUNCTION: SHH360 0x8273ca30
 {
 	for (int i = m_dFields.Length() - 1; i >= 0; i--)
 	{
@@ -224,7 +224,7 @@ void TDbgXmlPropertyReader::TDbgSpecialFX::Clear() // FUNCTION: SHH 0x1080bdd0
 	m_dFields.Clear();
 	m_dFields.Shrink();
 }
-void TDbgXmlPropertyReader::TDbgSpecialFX::AddBool(const char* fieldName, bool& data) // FUNCTION: SHH 0x1080be80
+void TDbgXmlPropertyReader::TDbgSpecialFX::AddBool(const char* fieldName, bool& data) // FUNCTION: SHH 0x1080be80 // FUNCTION: SHH360 0x8273cb18
 {
 	TDbgFieldBool* newField = new TDbgFieldBool(data, fieldName);
 	if (m_bCreatedFX)
@@ -233,7 +233,7 @@ void TDbgXmlPropertyReader::TDbgSpecialFX::AddBool(const char* fieldName, bool& 
 	}
 	m_dFields.Add(newField);
 }
-void TDbgXmlPropertyReader::TDbgSpecialFX::AddInt(const char* fieldName, int& data, int min, int max) // FUNCTION: SHH 0x1080bf30
+void TDbgXmlPropertyReader::TDbgSpecialFX::AddInt(const char* fieldName, int& data, int min, int max) // FUNCTION: SHH 0x1080bf30 // FUNCTION: SHH360 0x8273cb98
 {
 	TDbgFieldInt* newField = new TDbgFieldInt(data, fieldName, min, max);
 	if (m_bCreatedFX)
@@ -242,7 +242,7 @@ void TDbgXmlPropertyReader::TDbgSpecialFX::AddInt(const char* fieldName, int& da
 	}
 	m_dFields.Add(newField);
 }
-void TDbgXmlPropertyReader::TDbgSpecialFX::AddUInt(const char* fieldName, unsigned int& data, unsigned int min, unsigned int max) // FUNCTION: SHH 0x1080bff0
+void TDbgXmlPropertyReader::TDbgSpecialFX::AddUInt(const char* fieldName, unsigned int& data, unsigned int min, unsigned int max) // FUNCTION: SHH 0x1080bff0 // FUNCTION: SHH360 0x8273cc50
 {
 	TDbgFieldUInt* newField = new TDbgFieldUInt(data, fieldName, min, max);
 	if (m_bCreatedFX)
@@ -251,7 +251,7 @@ void TDbgXmlPropertyReader::TDbgSpecialFX::AddUInt(const char* fieldName, unsign
 	}
 	m_dFields.Add(newField);
 }
-void TDbgXmlPropertyReader::TDbgSpecialFX::AddFlt(const char* fieldName, float& data, float min, float max) // FUNCTION: SHH 0x1080c0b0
+void TDbgXmlPropertyReader::TDbgSpecialFX::AddFlt(const char* fieldName, float& data, float min, float max) // FUNCTION: SHH 0x1080c0b0 // FUNCTION: SHH360 0x8273cd08
 {
 	TDbgFieldFlt* newField = new TDbgFieldFlt(data, fieldName, min, max);
 	if (m_bCreatedFX)
@@ -260,12 +260,12 @@ void TDbgXmlPropertyReader::TDbgSpecialFX::AddFlt(const char* fieldName, float& 
 	}
 	m_dFields.Add(newField);
 }
-void TDbgXmlPropertyReader::TDbgSpecialFX::AddStr(const char* fieldName, TString& data) // FUNCTION: SHH 0x1080c170
+void TDbgXmlPropertyReader::TDbgSpecialFX::AddStr(const char* fieldName, TString& data) // FUNCTION: SHH 0x1080c170 // FUNCTION: SHH360 0x8273cdb0
 {
 	TDbgFieldStr* newField = new TDbgFieldStr(data, fieldName);
 	m_dFields.Add(newField);
 }
-void TDbgXmlPropertyReader::TDbgSpecialFX::AddClr(const char* fieldName, TRGB& data) // FUNCTION: SHH 0x1080c210
+void TDbgXmlPropertyReader::TDbgSpecialFX::AddClr(const char* fieldName, TRGB& data) // FUNCTION: SHH 0x1080c210 // FUNCTION: SHH360 0x8273ce18
 {
 	TDbgFieldClr* newField = new TDbgFieldClr(data, fieldName);
 	if (m_bCreatedFX)
@@ -276,7 +276,7 @@ void TDbgXmlPropertyReader::TDbgSpecialFX::AddClr(const char* fieldName, TRGB& d
 	}
 	m_dFields.Add(newField);
 }
-void TDbgXmlPropertyReader::TDbgSpecialFX::SetDbgFieldValues(TSpecialFXDbgDisplay* fx) // FUNCTION: SHH 0x1080c2f0
+void TDbgXmlPropertyReader::TDbgSpecialFX::SetDbgFieldValues(TSpecialFXDbgDisplay* fx) // FUNCTION: SHH 0x1080c2f0 // STUB: SHH360 0x8273ade8
 {
 
 	TString excludedField("Name");
@@ -288,22 +288,22 @@ void TDbgXmlPropertyReader::TDbgSpecialFX::SetDbgFieldValues(TSpecialFXDbgDispla
 	}
 }
 
-TString TDbgXmlPropertyReader::TDbgSpecialFX::GetName() // FUNCTION: SHH 0x1080c4c0
+TString TDbgXmlPropertyReader::TDbgSpecialFX::GetName() // FUNCTION: SHH 0x1080c4c0 // FUNCTION: SHH360 0x82739398
 {
 	return m_name;
 }
 
-void TDbgXmlPropertyReader::TDbgSpecialFX::SetActive(bool active) // FUNCTION: SHH 0x1080c500
+void TDbgXmlPropertyReader::TDbgSpecialFX::SetActive(bool active) // FUNCTION: SHH 0x1080c500 // FUNCTION: SHH360 0x827393d0
 {
 	m_bActive = active;
 }
 
-bool TDbgXmlPropertyReader::TDbgSpecialFX::IsActive() // FUNCTION: SHH 0x1080c520
+bool TDbgXmlPropertyReader::TDbgSpecialFX::IsActive() // FUNCTION: SHH 0x1080c520 // FUNCTION: SHH360 0x827393d8
 {
 	return m_bActive;
 }
 
-void TDbgXmlPropertyReader::TDbgSpecialFX::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1080c540
+void TDbgXmlPropertyReader::TDbgSpecialFX::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1080c540 // FUNCTION: SHH360 0x8273c3f8
 {
 	if (GetUpdated() || m_bOutput)
 	{
@@ -315,7 +315,7 @@ void TDbgXmlPropertyReader::TDbgSpecialFX::XML_Serialize(TXMLPropertyFormatter& 
 	}
 }
 
-bool TDbgXmlPropertyReader::TDbgSpecialFX::GetUpdated() // FUNCTION: SHH 0x1080c5c0
+bool TDbgXmlPropertyReader::TDbgSpecialFX::GetUpdated() // FUNCTION: SHH 0x1080c5c0 // FUNCTION: SHH360 0x8273afd8
 {
 	for (int i = m_dFields.Length() - 1; i >= 0; i--)
 	{
@@ -332,21 +332,21 @@ bool TDbgXmlPropertyReader::TDbgSpecialFX::GetUpdated() // FUNCTION: SHH 0x1080c
 
 
 
-TDbgXmlPropertyReader::TDbgSpecialFXGroup::TDbgSpecialFXGroup(const char* grpName) : m_name(grpName) // FUNCTION: SHH 0x1080c630
+TDbgXmlPropertyReader::TDbgSpecialFXGroup::TDbgSpecialFXGroup(const char* grpName) : m_name(grpName) // FUNCTION: SHH 0x1080c630 // FUNCTION: SHH360 0x8273f110
 {
 
 }
-TDbgXmlPropertyReader::TDbgSpecialFXGroup::~TDbgSpecialFXGroup() // FUNCTION: SHH 0x1080c690
+TDbgXmlPropertyReader::TDbgSpecialFXGroup::~TDbgSpecialFXGroup() // FUNCTION: SHH 0x1080c690 // FUNCTION: SHH360 0x8273f190
 {
 
 }
 
-void TDbgXmlPropertyReader::TDbgSpecialFXGroup::AddEffect(TDbgXmlPropertyReader::TDbgSpecialFX& newFX) // FUNCTION: SHH 0x1080c6f0
+void TDbgXmlPropertyReader::TDbgSpecialFXGroup::AddEffect(TDbgXmlPropertyReader::TDbgSpecialFX& newFX) // FUNCTION: SHH 0x1080c6f0 // FUNCTION: SHH360 0x827407b8
 { m_dEffects.Add(newFX);
 }
 
 
-void TDbgXmlPropertyReader::TDbgSpecialFXGroup::SetDbgFieldValues(TSpecialFXGroupDbgDisplay* grp) // FUNCTION: SHH 0x1080c710
+void TDbgXmlPropertyReader::TDbgSpecialFXGroup::SetDbgFieldValues(TSpecialFXGroupDbgDisplay* grp) // FUNCTION: SHH 0x1080c710 // STUB: SHH360 0x8273f1d8
 {
 	for (int i = m_dEffects.Length() - 1; i >= 0; i--)
 	{
@@ -360,12 +360,12 @@ void TDbgXmlPropertyReader::TDbgSpecialFXGroup::SetDbgFieldValues(TSpecialFXGrou
 	}
 }
 
-TString TDbgXmlPropertyReader::TDbgSpecialFXGroup::GetName() // FUNCTION: SHH 0x1080c890
+TString TDbgXmlPropertyReader::TDbgSpecialFXGroup::GetName() // FUNCTION: SHH 0x1080c890 // FUNCTION: SHH360 0x827393e0
 {
 	return m_name;
 }
 
-void TDbgXmlPropertyReader::TDbgSpecialFXGroup::Clear() // FUNCTION: SHH 0x1080c8d0
+void TDbgXmlPropertyReader::TDbgSpecialFXGroup::Clear() // FUNCTION: SHH 0x1080c8d0 // FUNCTION: SHH360 0x827407c0
 {
 	for (int i = m_dEffects.Length() - 1; i >= 0; i--)
 	{
@@ -375,7 +375,7 @@ void TDbgXmlPropertyReader::TDbgSpecialFXGroup::Clear() // FUNCTION: SHH 0x1080c
 	m_dEffects.Shrink();
 }
 
-void TDbgXmlPropertyReader::TDbgSpecialFXGroup::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1080c950
+void TDbgXmlPropertyReader::TDbgSpecialFXGroup::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1080c950 // FUNCTION: SHH360 0x8273b0a8
 {
 	for (int i = m_dEffects.Length() - 1; i >= 0; i--)
 	{
@@ -386,7 +386,7 @@ void TDbgXmlPropertyReader::TDbgSpecialFXGroup::XML_Serialize(TXMLPropertyFormat
 	}
 }
 
-bool TDbgXmlPropertyReader::TDbgSpecialFXGroup::GetUpdated() // FUNCTION: SHH 0x1080c9d0
+bool TDbgXmlPropertyReader::TDbgSpecialFXGroup::GetUpdated() // FUNCTION: SHH 0x1080c9d0 // FUNCTION: SHH360 0x8273b188
 {
 	for (int i = m_dEffects.Length() - 1; i >= 0; i--)
 	{
@@ -403,7 +403,7 @@ bool TDbgXmlPropertyReader::TDbgSpecialFXGroup::GetUpdated() // FUNCTION: SHH 0x
 
 
 
-TDbgXmlPropertyReader::TDbgSpecialFXGroupList::TDbgSpecialFXGroupList(const char* grpName) : m_name(grpName), m_pCurrentFX(0) // FUNCTION: SHH 0x1080ca30
+TDbgXmlPropertyReader::TDbgSpecialFXGroupList::TDbgSpecialFXGroupList(const char* grpName) : m_name(grpName), m_pCurrentFX(0) // FUNCTION: SHH 0x1080ca30 // FUNCTION: SHH360 0x82742430
 {
 	for (int i = 0; i < XML_SFX_COUNT; i++)
 	{
@@ -411,13 +411,13 @@ TDbgXmlPropertyReader::TDbgSpecialFXGroupList::TDbgSpecialFXGroupList(const char
 		m_dEffectsGroups.Add(newGrp);
 	}
 }
-TDbgXmlPropertyReader::TDbgSpecialFXGroupList::~TDbgSpecialFXGroupList() // FUNCTION: SHH 0x1080caf0
+TDbgXmlPropertyReader::TDbgSpecialFXGroupList::~TDbgSpecialFXGroupList() // FUNCTION: SHH 0x1080caf0 // FUNCTION: SHH360 0x827408d0
 {
 
 }
 
 
-void TDbgXmlPropertyReader::TDbgSpecialFXGroupList::SerializeGrpLst(TXMLEffectsGroup* grpLst, TDbgXmlPropertyReader& reader) // FUNCTION: SHH 0x1080cb50
+void TDbgXmlPropertyReader::TDbgSpecialFXGroupList::SerializeGrpLst(TXMLEffectsGroup* grpLst, TDbgXmlPropertyReader& reader) // FUNCTION: SHH 0x1080cb50 // STUB: SHH360 0x82740918
 {
 	for (int i = grpLst->m_effects.Length() - 1; i >= 0; i--)
 	{
@@ -433,7 +433,7 @@ void TDbgXmlPropertyReader::TDbgSpecialFXGroupList::SerializeGrpLst(TXMLEffectsG
 	}
 }
 
-void TDbgXmlPropertyReader::TDbgSpecialFXGroupList::SetDbgFieldValues(TSpecialFXGroupListDbgDisplay* grpList) // FUNCTION: SHH 0x1080cd00
+void TDbgXmlPropertyReader::TDbgSpecialFXGroupList::SetDbgFieldValues(TSpecialFXGroupListDbgDisplay* grpList) // FUNCTION: SHH 0x1080cd00 // FUNCTION: SHH360 0x8273f3b8
 {
 	for (int i = m_dEffectsGroups.Length() - 1; i >= 0; i--)
 	{
@@ -443,17 +443,17 @@ void TDbgXmlPropertyReader::TDbgSpecialFXGroupList::SetDbgFieldValues(TSpecialFX
 	}
 }
 
-TDbgXmlPropertyReader::TDbgSpecialFX* TDbgXmlPropertyReader::TDbgSpecialFXGroupList::GetCurrentFX() // FUNCTION: SHH 0x1080ce40
+TDbgXmlPropertyReader::TDbgSpecialFX* TDbgXmlPropertyReader::TDbgSpecialFXGroupList::GetCurrentFX() // FUNCTION: SHH 0x1080ce40 // FUNCTION: SHH360 0x82739418
 {
 	return m_pCurrentFX;
 }
 
-TString TDbgXmlPropertyReader::TDbgSpecialFXGroupList::GetName() // FUNCTION: SHH 0x1080ce60
+TString TDbgXmlPropertyReader::TDbgSpecialFXGroupList::GetName() // FUNCTION: SHH 0x1080ce60 // FUNCTION: SHH360 0x82739420
 {
 	return m_name;
 }
 
-void TDbgXmlPropertyReader::TDbgSpecialFXGroupList::Clear() // FUNCTION: SHH 0x1080cea0
+void TDbgXmlPropertyReader::TDbgSpecialFXGroupList::Clear() // FUNCTION: SHH 0x1080cea0 // FUNCTION: SHH360 0x82742518
 {
 	for (int i = m_dEffectsGroups.Length() - 1; i >= 0; i--)
 	{
@@ -463,7 +463,7 @@ void TDbgXmlPropertyReader::TDbgSpecialFXGroupList::Clear() // FUNCTION: SHH 0x1
 	m_dEffectsGroups.Shrink();
 }
 
-void TDbgXmlPropertyReader::TDbgSpecialFXGroupList::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1080cf20
+void TDbgXmlPropertyReader::TDbgSpecialFXGroupList::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1080cf20 // FUNCTION: SHH360 0x8273f540
 {
 	for (int i = m_dEffectsGroups.Length() - 1; i >= 0; i--)
 	{
@@ -476,7 +476,7 @@ void TDbgXmlPropertyReader::TDbgSpecialFXGroupList::XML_Serialize(TXMLPropertyFo
 	}
 }
 
-bool TDbgXmlPropertyReader::TDbgSpecialFXGroupList::GetUpdated() // FUNCTION: SHH 0x1080d010
+bool TDbgXmlPropertyReader::TDbgSpecialFXGroupList::GetUpdated() // FUNCTION: SHH 0x1080d010 // FUNCTION: SHH360 0x8273b250
 {
 	for (int i = m_dEffectsGroups.Length() - 1; i >= 0; i--)
 	{
@@ -491,58 +491,58 @@ bool TDbgXmlPropertyReader::TDbgSpecialFXGroupList::GetUpdated() // FUNCTION: SH
 
 
 
-TDbgXmlPropertyReader::TDbgSpecialFXGroupList* TDbgXmlPropertyReader::GetCurrentGroup() // FUNCTION: SHH 0x1080d070
+TDbgXmlPropertyReader::TDbgSpecialFXGroupList* TDbgXmlPropertyReader::GetCurrentGroup() // FUNCTION: SHH 0x1080d070 // FUNCTION: SHH360 0x82739458
 {
 	return m_pCurrentGrp;
 }
 
-TDbgXmlPropertyReader::TDbgXmlPropertyReader() : m_pCurrentGrp(0), m_pMasterDisplay(0), m_isCreating(false) // FUNCTION: SHH 0x1080d090
+TDbgXmlPropertyReader::TDbgXmlPropertyReader() : m_pCurrentGrp(0), m_pMasterDisplay(0), m_isCreating(false) // FUNCTION: SHH 0x1080d090 // FUNCTION: SHH360 0x82741fb0
 {
 
 }
 
-TDbgXmlPropertyReader::~TDbgXmlPropertyReader() // FUNCTION: SHH 0x1080d0d0
+TDbgXmlPropertyReader::~TDbgXmlPropertyReader() // FUNCTION: SHH 0x1080d0d0 // FUNCTION: SHH360 0x82743200
 {
 	Clear();
 }
 
-bool TDbgXmlPropertyReader::XML_Attr(const char* attrName, bool& field) // FUNCTION: SHH 0x1080d120
+bool TDbgXmlPropertyReader::XML_Attr(const char* attrName, bool& field) // FUNCTION: SHH 0x1080d120 // FUNCTION: SHH360 0x8273cea8
 {
 	GetCurrentGroup()->GetCurrentFX()->AddBool(attrName, field);
 	return true;
 }
 
-bool TDbgXmlPropertyReader::XML_Attr(const char* attrName, int& field, int min, int max) // FUNCTION: SHH 0x1080d150
+bool TDbgXmlPropertyReader::XML_Attr(const char* attrName, int& field, int min, int max) // FUNCTION: SHH 0x1080d150 // FUNCTION: SHH360 0x8273ced8
 {
 	GetCurrentGroup()->GetCurrentFX()->AddInt(attrName, field, min, max);
 	return true;
 }
 
-bool TDbgXmlPropertyReader::XML_Attr(const char* attrName, unsigned int& field, unsigned int min, unsigned int max) // FUNCTION: SHH 0x1080d190
+bool TDbgXmlPropertyReader::XML_Attr(const char* attrName, unsigned int& field, unsigned int min, unsigned int max) // FUNCTION: SHH 0x1080d190 // FUNCTION: SHH360 0x8273cf08
 {
 	GetCurrentGroup()->GetCurrentFX()->AddUInt(attrName, field, min, max);
 	return true;
 }
 
-bool TDbgXmlPropertyReader::XML_Attr(const char* attrName, float& field, float min, float max) // FUNCTION: SHH 0x1080d1d0
+bool TDbgXmlPropertyReader::XML_Attr(const char* attrName, float& field, float min, float max) // FUNCTION: SHH 0x1080d1d0 // FUNCTION: SHH360 0x8273cf38
 {
 	GetCurrentGroup()->GetCurrentFX()->AddFlt(attrName, field, min, max);
 	return true;
 }
 
-bool TDbgXmlPropertyReader::XML_Attr(const char* attrName, TString& field) // FUNCTION: SHH 0x1080d210
+bool TDbgXmlPropertyReader::XML_Attr(const char* attrName, TString& field) // FUNCTION: SHH 0x1080d210 // FUNCTION: SHH360 0x8273cf68
 {
 	GetCurrentGroup()->GetCurrentFX()->AddStr(attrName, field);
 	return true;
 }
 
-void TDbgXmlPropertyReader::XML_Element(const char* elementName, TRGB& field) // FUNCTION: SHH 0x1080d240
+void TDbgXmlPropertyReader::XML_Element(const char* elementName, TRGB& field) // FUNCTION: SHH 0x1080d240 // FUNCTION: SHH360 0x8273cfd8
 { GetCurrentGroup()->GetCurrentFX()->AddClr(elementName, field);
 }
 
 
 
-void TDbgXmlPropertyReader::SerializeFXGroup(TXMLEffectsGroupManager* groupManager) // FUNCTION: SHH 0x1080d270
+void TDbgXmlPropertyReader::SerializeFXGroup(TXMLEffectsGroupManager* groupManager) // FUNCTION: SHH 0x1080d270 // FUNCTION: SHH360 0x82742ef8
 {
 	for (int i = groupManager->m_effectsGroup.Length() - 1; i >= 0; i--)
 	{
@@ -554,13 +554,13 @@ void TDbgXmlPropertyReader::SerializeFXGroup(TXMLEffectsGroupManager* groupManag
 	}
 }
 
-void TDbgXmlPropertyReader::GetDbgInfo() // FUNCTION: SHH 0x1080d350
+void TDbgXmlPropertyReader::GetDbgInfo() // FUNCTION: SHH 0x1080d350 // FUNCTION: SHH360 0x82739460
 {
 	static_cast<TXMLSpecialFXManager*>(TXMLSpecialFXManager::GetSingleton())->SerializeConsoleDbgInfo(*this);
 }
 
 
-void TDbgXmlPropertyReader::SetDbgFieldValues(TSpecialFXMainGroupDbgDisplay* grpList) // FUNCTION: SHH 0x1080d370
+void TDbgXmlPropertyReader::SetDbgFieldValues(TSpecialFXMainGroupDbgDisplay* grpList) // FUNCTION: SHH 0x1080d370 // FUNCTION: SHH360 0x8273f660
 {
 	for (int i = m_dEffects.Length() - 1; i >= 0; i--)
 	{
@@ -570,7 +570,7 @@ void TDbgXmlPropertyReader::SetDbgFieldValues(TSpecialFXMainGroupDbgDisplay* grp
 	}
 }
 
-void TDbgXmlPropertyReader::Clear() // FUNCTION: SHH 0x1080d4b0
+void TDbgXmlPropertyReader::Clear() // FUNCTION: SHH 0x1080d4b0 // FUNCTION: SHH360 0x82743040
 {
 	for (int i = m_dEffects.Length() - 1; i >= 0; i--)
 	{
@@ -581,7 +581,7 @@ void TDbgXmlPropertyReader::Clear() // FUNCTION: SHH 0x1080d4b0
 }
 
 
-bool TDbgXmlPropertyReader::SetActiveFX(const TString& group, const TString& name, bool triggerable) // FUNCTION: SHH 0x1080d520
+bool TDbgXmlPropertyReader::SetActiveFX(const TString& group, const TString& name, bool triggerable) // FUNCTION: SHH 0x1080d520 // STUB: SHH360 0x8273b318
 {
 	TDbgSpecialFXGroup* grp = 0;
 	TDbgSpecialFXGroup* otherGrp = 0;
@@ -657,7 +657,7 @@ bool TDbgXmlPropertyReader::SetActiveFX(const TString& group, const TString& nam
 
 
 
-bool TDbgXmlPropertyReader::CreateFX(const TString& group, const TString& name, bool triggerable, TSpecialFXGroupDbgDisplay* consoleGrp) // FUNCTION: SHH 0x1080d8f0
+bool TDbgXmlPropertyReader::CreateFX(const TString& group, const TString& name, bool triggerable, TSpecialFXGroupDbgDisplay* consoleGrp) // FUNCTION: SHH 0x1080d8f0 // STUB: SHH360 0x82740c40
 {
 	int trig;
 	if (triggerable)
@@ -731,13 +731,13 @@ bool TDbgXmlPropertyReader::CreateFX(const TString& group, const TString& name, 
 
 
 
-void TDbgXmlPropertyReader::XML_Serialize() // FUNCTION: SHH 0x1080dd30
+void TDbgXmlPropertyReader::XML_Serialize() // FUNCTION: SHH 0x1080dd30 // STUB: SHH360 0x8273faa8
 {
 	TXMLDataLoader::XML_Serialize("Temp_Global_FXData", m_dEffects[1], TFileName("Temp_Global_FX_Data.xml", LOWERCASE));
 	TXMLDataLoader::XML_Serialize("Temp_Triggerable_FX_Data", m_dEffects[0], TFileName("Temp_Triggerable_FX_Data.xml", LOWERCASE));
 }
 
-void TDbgXmlPropertyReader::XML_SerializeByName(const TString& group, const TString& name, bool triggerable) // FUNCTION: SHH 0x1080de10
+void TDbgXmlPropertyReader::XML_SerializeByName(const TString& group, const TString& name, bool triggerable) // FUNCTION: SHH 0x1080de10 // STUB: SHH360 0x8273fc40
 {
 	TDbgSpecialFXGroup* grp; // Retail leaves grp uninitialized when no group name matches.
 	int idx;
@@ -801,7 +801,7 @@ void TDbgXmlPropertyReader::XML_SerializeByName(const TString& group, const TStr
 
 
 
-void TDbgXmlPropertyReader::Dbg_LockResources() // FUNCTION: SHH 0x1080e1f0 // Verify the resource locking sequence.
+void TDbgXmlPropertyReader::Dbg_LockResources() // FUNCTION: SHH 0x1080e1f0 // Verify the resource locking sequence. // FUNCTION: SHH360 0x82739498
 {
 	StdGetInterface()->base.pIF->pRes->BeginDebugLock();
 	static_cast<TXMLSpecialFXManager*>(TXMLSpecialFXManager::GetSingleton())->BeginSerialization();
@@ -809,7 +809,7 @@ void TDbgXmlPropertyReader::Dbg_LockResources() // FUNCTION: SHH 0x1080e1f0 // V
 	StdGetInterface()->base.pIF->pRes->EndDebugLock();
 }
 
-void TDbgXmlPropertyReader::SetMasterDisplay(TSpecialFXConsoleDisplay* pMasterDisplay) // FUNCTION: SHH 0x1080e240
+void TDbgXmlPropertyReader::SetMasterDisplay(TSpecialFXConsoleDisplay* pMasterDisplay) // FUNCTION: SHH 0x1080e240 // FUNCTION: SHH360 0x827394e8
 {
 	m_pMasterDisplay = pMasterDisplay;
 }
@@ -828,12 +828,12 @@ void TDbgXmlPropertyReader::SetMasterDisplay(TSpecialFXConsoleDisplay* pMasterDi
 
 
 
-TSpecialFXConsoleDisplay::TSpecialFXConsoleDisplay() : m_eUserInputState(INVALID), m_bXMLInfoObtained(false), m_userInputDisplay(0, TString("")), m_userInput(""), m_bCreateFX(false), m_clearEditorEffectsCommands(0), m_triggerCommands(0), m_ouputAllCommands(0), m_outputSelectedCommands(0), m_createFXCommands(0) // FUNCTION: SHH 0x1080e260
+TSpecialFXConsoleDisplay::TSpecialFXConsoleDisplay() : m_eUserInputState(INVALID), m_bXMLInfoObtained(false), m_userInputDisplay(0, TString("")), m_userInput(""), m_bCreateFX(false), m_clearEditorEffectsCommands(0), m_triggerCommands(0), m_ouputAllCommands(0), m_outputSelectedCommands(0), m_createFXCommands(0) // FUNCTION: SHH 0x1080e260 // FUNCTION: SHH360 0x82743238
 {
 	SetLockInput(true);
 }
 
-void TSpecialFXConsoleDisplay::CreateMainGroup(TI_C_D_D_ElementGroup* pMainGroup) // FUNCTION: SHH 0x1080e3a0
+void TSpecialFXConsoleDisplay::CreateMainGroup(TI_C_D_D_ElementGroup* pMainGroup) // FUNCTION: SHH 0x1080e3a0 // FUNCTION: SHH360 0x8273e220
 {
 	TSpecialFXMainGroupDbgDisplay* pMasterDisplay = new TSpecialFXMainGroupDbgDisplay(this, TString(""));
 	TInteractiveConsoleDebugDisplay::CreateMainGroup(pMasterDisplay);
@@ -859,7 +859,7 @@ void TSpecialFXConsoleDisplay::CreateMainGroup(TI_C_D_D_ElementGroup* pMainGroup
 	m_userInputDisplay.SetFocus(true);
 }
 
-void TSpecialFXConsoleDisplay::Show() // FUNCTION: SHH 0x1080e820
+void TSpecialFXConsoleDisplay::Show() // FUNCTION: SHH 0x1080e820 // FUNCTION: SHH360 0x8273f828
 {
 	TInteractiveConsoleDebugDisplay::Show();
 	if (!m_bXMLInfoObtained)
@@ -872,12 +872,12 @@ void TSpecialFXConsoleDisplay::Show() // FUNCTION: SHH 0x1080e820
 	}
 }
 
-void TSpecialFXConsoleDisplay::Hide() // FUNCTION: SHH 0x1080e8b0
+void TSpecialFXConsoleDisplay::Hide() // FUNCTION: SHH 0x1080e8b0 // FUNCTION: SHH360 0x827394f0
 { TInteractiveConsoleDebugDisplay::Hide();
 }
 
 
-void TSpecialFXConsoleDisplay::TriggerCurrentFX() // FUNCTION: SHH 0x1080e8d0
+void TSpecialFXConsoleDisplay::TriggerCurrentFX() // FUNCTION: SHH 0x1080e8d0 // STUB: SHH360 0x8273cfe8
 {
 	TSpecialFXGroupListDbgDisplay* grpList = rtti_cast<TSpecialFXGroupListDbgDisplay>(m_pMainGroup->GetFocusElement());
 	ASSERT(grpList);
@@ -918,7 +918,7 @@ void TSpecialFXConsoleDisplay::TriggerCurrentFX() // FUNCTION: SHH 0x1080e8d0
 
 
 
-void TSpecialFXConsoleDisplay::DrawDebugInfo(const TRectangle& rec, const TVector2& vec) // FUNCTION: SHH 0x1080eb70
+void TSpecialFXConsoleDisplay::DrawDebugInfo(const TRectangle& rec, const TVector2& vec) // FUNCTION: SHH 0x1080eb70 // STUB: SHH360 0x82741100
 {
 	switch (m_eUserInputState)
 	{
@@ -1075,7 +1075,7 @@ void TSpecialFXConsoleDisplay::DrawDebugInfo(const TRectangle& rec, const TVecto
 
 }
 
-void TSpecialFXConsoleDisplay::SetEditing(bool bEditing) // FUNCTION: SHH 0x1080f5b0
+void TSpecialFXConsoleDisplay::SetEditing(bool bEditing) // FUNCTION: SHH 0x1080f5b0 // FUNCTION: SHH360 0x827394f8
 {
 	ASSERT((bEditing && m_eUserInputState==INVALID) || (!bEditing && m_eUserInputState == VARIABLE_EDIT));
 	if (bEditing)
@@ -1088,12 +1088,12 @@ void TSpecialFXConsoleDisplay::SetEditing(bool bEditing) // FUNCTION: SHH 0x1080
 	}
 }
 
-bool TSpecialFXConsoleDisplay::Editing() const // FUNCTION: SHH 0x1080f640
+bool TSpecialFXConsoleDisplay::Editing() const // FUNCTION: SHH 0x1080f640 // FUNCTION: SHH360 0x82739580
 {
 	return m_eUserInputState == VARIABLE_EDIT;
 }
 
-void TSpecialFXDbgDisplay::Tick() // FUNCTION: SHH 0x1080f660
+void TSpecialFXDbgDisplay::Tick() // FUNCTION: SHH 0x1080f660 // FUNCTION: SHH360 0x8273b860
 {
 	TSpecialFXConsoleDisplay* pMaster = rtti_cast<TSpecialFXConsoleDisplay>(m_pMaster);
 	ASSERT(pMaster);
@@ -1157,7 +1157,7 @@ void TSpecialFXDbgDisplay::Tick() // FUNCTION: SHH 0x1080f660
 
 
 
-TSpecialFXDbgDisplay::TSpecialFXDbgDisplay(TInteractiveConsoleDebugDisplay* pMaster, const TString& title) : TI_C_D_D_ElementGroup(pMaster, title), m_bEditing(false), m_startEditCommands(pMaster), m_endEditCommands(pMaster), m_valueTickUpCommands(pMaster), m_valueTickDownCommands(pMaster) // FUNCTION: SHH 0x1080fa50
+TSpecialFXDbgDisplay::TSpecialFXDbgDisplay(TInteractiveConsoleDebugDisplay* pMaster, const TString& title) : TI_C_D_D_ElementGroup(pMaster, title), m_bEditing(false), m_startEditCommands(pMaster), m_endEditCommands(pMaster), m_valueTickUpCommands(pMaster), m_valueTickDownCommands(pMaster) // FUNCTION: SHH 0x1080fa50 // FUNCTION: SHH360 0x8273e4c8
 {
 	TI_C_D_D_ElementGroup::SetStandard(this, false);
 	m_startEditCommands.AddCommand(0x1c);
@@ -1167,14 +1167,14 @@ TSpecialFXDbgDisplay::TSpecialFXDbgDisplay(TInteractiveConsoleDebugDisplay* pMas
 	SetCollapsable(true);
 	m_oldIndent = m_indent;
 }
-void TSpecialFXDbgDisplay::AddElement(TI_C_D_D_Element* element) // FUNCTION: SHH 0x1080fc40
+void TSpecialFXDbgDisplay::AddElement(TI_C_D_D_Element* element) // FUNCTION: SHH 0x1080fc40 // FUNCTION: SHH360 0x8273dc20
 {
 	element->SetCanHaveFocus(false);
 	TI_C_D_D_ElementGroup::AddElement(element);
 }
 
 
-void TSpecialFXGroupDbgDisplay::Tick() // FUNCTION: SHH 0x1080fc70 // Verify group command handling and inherited tick order.
+void TSpecialFXGroupDbgDisplay::Tick() // FUNCTION: SHH 0x1080fc70 // Verify group command handling and inherited tick order. // FUNCTION: SHH360 0x8273bb50
 {
 	TSpecialFXConsoleDisplay* pMaster = rtti_cast<TSpecialFXConsoleDisplay>(m_pMaster);
 	ASSERT(pMaster);
@@ -1189,13 +1189,13 @@ void TSpecialFXGroupDbgDisplay::Tick() // FUNCTION: SHH 0x1080fc70 // Verify gro
 }
 
 
-TSpecialFXGroupDbgDisplay::TSpecialFXGroupDbgDisplay(TInteractiveConsoleDebugDisplay* pMaster, const TString& title) : TI_C_D_D_ElementGroup(pMaster, title) // FUNCTION: SHH 0x1080fd30
+TSpecialFXGroupDbgDisplay::TSpecialFXGroupDbgDisplay(TInteractiveConsoleDebugDisplay* pMaster, const TString& title) : TI_C_D_D_ElementGroup(pMaster, title) // FUNCTION: SHH 0x1080fd30 // FUNCTION: SHH360 0x82739598
 {
 	TI_C_D_D_ElementGroup::SetStandard(this, false);
 	SetCollapsable(true);
 }
 
-void TSpecialFXMainGroupDbgDisplay::SetColorForOtherGroup(bool triggerable, const TString& groupName, const TColor& color) // FUNCTION: SHH 0x1080fdb0
+void TSpecialFXMainGroupDbgDisplay::SetColorForOtherGroup(bool triggerable, const TString& groupName, const TColor& color) // FUNCTION: SHH 0x1080fdb0 // STUB: SHH360 0x8273c4d8
 {
 	if (m_dpElements[0]->GetText() == TString("Triggerable"))
 	{
@@ -1222,12 +1222,12 @@ void TSpecialFXMainGroupDbgDisplay::SetColorForOtherGroup(bool triggerable, cons
 }
 
 
-TSpecialFXMainGroupDbgDisplay::TSpecialFXMainGroupDbgDisplay(TInteractiveConsoleDebugDisplay* pMaster, const TString& title) : TI_C_D_D_ElementGroup(pMaster, title) // FUNCTION: SHH 0x1080ff40
+TSpecialFXMainGroupDbgDisplay::TSpecialFXMainGroupDbgDisplay(TInteractiveConsoleDebugDisplay* pMaster, const TString& title) : TI_C_D_D_ElementGroup(pMaster, title) // FUNCTION: SHH 0x1080ff40 // FUNCTION: SHH360 0x82739618
 {
 	TI_C_D_D_ElementGroup::SetStandard(this, false);
 }
 
-void TSpecialFXMainGroupDbgDisplay::Tick() // FUNCTION: SHH 0x1080ffb0 // Verify main-group input and tick order.
+void TSpecialFXMainGroupDbgDisplay::Tick() // FUNCTION: SHH 0x1080ffb0 // Verify main-group input and tick order. // FUNCTION: SHH360 0x8273bc28
 {
 	TSpecialFXConsoleDisplay* pMaster = rtti_cast<TSpecialFXConsoleDisplay>(m_pMaster);
 	ASSERT(pMaster);
@@ -1241,7 +1241,7 @@ void TSpecialFXMainGroupDbgDisplay::Tick() // FUNCTION: SHH 0x1080ffb0 // Verify
 	}
 }
 
-void TSpecialFXGroupListDbgDisplay::SetColorForXMLGroupByName(const TString& groupName, const TColor& color) // FUNCTION: SHH 0x10810070
+void TSpecialFXGroupListDbgDisplay::SetColorForXMLGroupByName(const TString& groupName, const TColor& color) // FUNCTION: SHH 0x10810070 // STUB: SHH360 0x8273bd00
 {
 	for (int i = m_dpElements.Length() - 1; i >= 0; i--)
 	{
@@ -1253,13 +1253,13 @@ void TSpecialFXGroupListDbgDisplay::SetColorForXMLGroupByName(const TString& gro
 }
 
 
-TSpecialFXGroupListDbgDisplay::TSpecialFXGroupListDbgDisplay(TInteractiveConsoleDebugDisplay* pMaster, const TString& title) : TI_C_D_D_ElementGroup(pMaster, title) // FUNCTION: SHH 0x10810140
+TSpecialFXGroupListDbgDisplay::TSpecialFXGroupListDbgDisplay(TInteractiveConsoleDebugDisplay* pMaster, const TString& title) : TI_C_D_D_ElementGroup(pMaster, title) // FUNCTION: SHH 0x10810140 // FUNCTION: SHH360 0x82739678
 {
 	TI_C_D_D_ElementGroup::SetStandard(this, false);
 	SetCollapsable(true);
 }
 
-void TSpecialFXGroupListDbgDisplay::Tick() // FUNCTION: SHH 0x108101c0 // Verify group-list input and inherited tick order.
+void TSpecialFXGroupListDbgDisplay::Tick() // FUNCTION: SHH 0x108101c0 // Verify group-list input and inherited tick order. // FUNCTION: SHH360 0x8273be68
 {
 	TSpecialFXConsoleDisplay* pMaster = rtti_cast<TSpecialFXConsoleDisplay>(m_pMaster);
 	ASSERT(pMaster);
@@ -1274,219 +1274,219 @@ void TSpecialFXGroupListDbgDisplay::Tick() // FUNCTION: SHH 0x108101c0 // Verify
 }
 
 
-TSpecialFXFieldDbgDisplay::TSpecialFXFieldDbgDisplay(TInteractiveConsoleDebugDisplay* pMaster) : TI_C_D_D_ElementEdit(pMaster) // FUNCTION: SHH 0x10810280
+TSpecialFXFieldDbgDisplay::TSpecialFXFieldDbgDisplay(TInteractiveConsoleDebugDisplay* pMaster) : TI_C_D_D_ElementEdit(pMaster) // FUNCTION: SHH 0x10810280 // FUNCTION: SHH360 0x827396f8
 {
 	TI_C_D_D_ElementEdit::SetStandard(this, false);
 	DrawTitle(false);
 }
 
-void TSpecialFXUserInputElement::SetStartEditing() // FUNCTION: SHH 0x108102f0
+void TSpecialFXUserInputElement::SetStartEditing() // FUNCTION: SHH 0x108102f0 // FUNCTION: SHH360 0x82739770
 {
 	m_bEditing = true;
 	m_bWasCanceled = false;
 }
 
-bool TSpecialFXUserInputElement::WasCanceled() // FUNCTION: SHH 0x10810310
+bool TSpecialFXUserInputElement::WasCanceled() // FUNCTION: SHH 0x10810310 // FUNCTION: SHH360 0x82739788
 {
 	return m_bWasCanceled;
 }
 
-void TSpecialFXUserInputElement::Tick() // FUNCTION: SHH 0x10810330
+void TSpecialFXUserInputElement::Tick() // FUNCTION: SHH 0x10810330 // FUNCTION: SHH360 0x82739790
 {
 	m_bWasCanceled = m_cancelEditCommands.On(false);
 	TI_C_D_D_ElementEdit::Tick();
 }
 
 
-TSpecialFXUserInputElement::TSpecialFXUserInputElement(TInteractiveConsoleDebugDisplay* pMaster) : TI_C_D_D_ElementEdit(pMaster), m_bWasCanceled(false) // FUNCTION: SHH 0x10810360
+TSpecialFXUserInputElement::TSpecialFXUserInputElement(TInteractiveConsoleDebugDisplay* pMaster) : TI_C_D_D_ElementEdit(pMaster), m_bWasCanceled(false) // FUNCTION: SHH 0x10810360 // FUNCTION: SHH360 0x827397d8
 {
 
 }
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10811a00 ??1TDbgField@TDbgXmlPropertyReader@@QAE@XZ
-// FUNCTION: SHH 0x10811b20 ??_ETSpecialFXConsoleDisplay@@UAEPAXI@Z
-// FUNCTION: SHH 0x10811b60 ??1TSpecialFXConsoleDisplay@@UAE@XZ
-// FUNCTION: SHH 0x10811d60 ??_ETSpecialFXDbgDisplay@@UAEPAXI@Z
-// FUNCTION: SHH 0x10811da0 ??1TSpecialFXDbgDisplay@@UAE@XZ
-// FUNCTION: SHH 0x10811f50 ??_GTSpecialFXGroupDbgDisplay@@UAEPAXI@Z
-// FUNCTION: SHH 0x10812090 ??_ETSpecialFXMainGroupDbgDisplay@@UAEPAXI@Z
-// FUNCTION: SHH 0x108121d0 ??_GTSpecialFXGroupListDbgDisplay@@UAEPAXI@Z
-// FUNCTION: SHH 0x10812310 ??_GTSpecialFXFieldDbgDisplay@@UAEPAXI@Z
-// FUNCTION: SHH 0x10812450 ??_GTSpecialFXUserInputElement@@UAEPAXI@Z
-// FUNCTION: SHH 0x10813d20 ??_G?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10813d60 ??_E?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10813da0 ??0TDbgSpecialFX@TDbgXmlPropertyReader@@QAE@ABU01@@Z
-// FUNCTION: SHH 0x10813e60 ??_G?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10813ea0 ??_E?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10813ee0 ??0TDbgSpecialFXGroupList@TDbgXmlPropertyReader@@QAE@ABU01@@Z
-// FUNCTION: SHH 0x10816850 ??4TDbgSpecialFX@TDbgXmlPropertyReader@@QAEAAU01@ABU01@@Z
+// FUNCTION: SHH 0x10811a00 ??1TDbgField@TDbgXmlPropertyReader@@QAE@XZ // FUNCTION: SHH360 0x82738fd0
+// FUNCTION: SHH 0x10811b20 ??_ETSpecialFXConsoleDisplay@@UAEPAXI@Z // FUNCTION: SHH360 0x827434c8
+// FUNCTION: SHH 0x10811b60 ??1TSpecialFXConsoleDisplay@@UAE@XZ // FUNCTION: SHH360 0x82743440
+// FUNCTION: SHH 0x10811d60 ??_ETSpecialFXDbgDisplay@@UAEPAXI@Z // FUNCTION: SHH360 0x8273e700
+// FUNCTION: SHH 0x10811da0 ??1TSpecialFXDbgDisplay@@UAE@XZ // FUNCTION: SHH360 0x8273e5b0
+// FUNCTION: SHH 0x10811f50 ??_GTSpecialFXGroupDbgDisplay@@UAEPAXI@Z // FUNCTION: SHH360 0x8273a798
+// FUNCTION: SHH 0x10812090 ??_ETSpecialFXMainGroupDbgDisplay@@UAEPAXI@Z // FUNCTION: SHH360 0x8273a7e8
+// FUNCTION: SHH 0x108121d0 ??_GTSpecialFXGroupListDbgDisplay@@UAEPAXI@Z // FUNCTION: SHH360 0x8273a838
+// FUNCTION: SHH 0x10812310 ??_GTSpecialFXFieldDbgDisplay@@UAEPAXI@Z // FUNCTION: SHH360 0x8273a888
+// FUNCTION: SHH 0x10812450 ??_GTSpecialFXUserInputElement@@UAEPAXI@Z // FUNCTION: SHH360 0x8273a8d8
+// FUNCTION: SHH 0x10813d20 ??_G?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8273c068
+// FUNCTION: SHH 0x10813d60 ??_E?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8273e9f8
+// FUNCTION: SHH 0x10813da0 ??0TDbgSpecialFX@TDbgXmlPropertyReader@@QAE@ABU01@@Z // FUNCTION: SHH360 0x8273ea48
+// FUNCTION: SHH 0x10813e60 ??_G?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82740728
+// FUNCTION: SHH 0x10813ea0 ??_E?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82741d78
+// FUNCTION: SHH 0x10813ee0 ??0TDbgSpecialFXGroupList@TDbgXmlPropertyReader@@QAE@ABU01@@Z // FUNCTION: SHH360 0x82742820
+// FUNCTION: SHH 0x10816850 ??4TDbgSpecialFX@TDbgXmlPropertyReader@@QAEAAU01@ABU01@@Z // FUNCTION: SHH360 0x8273e118
 
 // Harvested template instances:
-// FUNCTION: SHH 0x10812490 ??0?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@QAE@XZ
+// FUNCTION: SHH 0x10812490 ??0?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@QAE@XZ // FUNCTION: SHH360 0x82739838
 template TArray<TDbgXmlPropertyReader::TDbgField*>::TArray();
-// FUNCTION: SHH 0x10812510 ??1?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@UAE@XZ
+// FUNCTION: SHH 0x10812510 ??1?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@UAE@XZ // FUNCTION: SHH360 0x8273bf40
 template TArray<TDbgXmlPropertyReader::TDbgField*>::~TArray();
-// FUNCTION: SHH 0x10812600 ?Clear@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@QAEXXZ
+// FUNCTION: SHH 0x10812600 ?Clear@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@QAEXXZ // FUNCTION: SHH360 0x8273bfb8
 template void TArray<TDbgXmlPropertyReader::TDbgField*>::Clear();
-// FUNCTION: SHH 0x10812680 ?OnHeapSwitch@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@UAEXXZ
+// FUNCTION: SHH 0x10812680 ?OnHeapSwitch@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@UAEXXZ // FUNCTION: SHH360 0x82739890
 template void TArray<TDbgXmlPropertyReader::TDbgField*>::OnHeapSwitch();
-// FUNCTION: SHH 0x108126c0 ?OnHeapReset@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@UAEXXZ
+// FUNCTION: SHH 0x108126c0 ?OnHeapReset@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@UAEXXZ // FUNCTION: SHH360 0x8273c000
 template void TArray<TDbgXmlPropertyReader::TDbgField*>::OnHeapReset();
-// FUNCTION: SHH 0x10812780 ?Add@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@QAEHABQAUTDbgField@TDbgXmlPropertyReader@@@Z
+// FUNCTION: SHH 0x10812780 ?Add@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@QAEHABQAUTDbgField@TDbgXmlPropertyReader@@@Z // FUNCTION: SHH360 0x8273c6d8
 template int TArray<TDbgXmlPropertyReader::TDbgField*>::Add(TDbgXmlPropertyReader::TDbgField* const&);
-// FUNCTION: SHH 0x108128e0 ??0?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@QAE@XZ
+// FUNCTION: SHH 0x108128e0 ??0?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@QAE@XZ // FUNCTION: SHH360 0x827398b8
 template TArray<TDbgXmlPropertyReader::TDbgSpecialFX>::TArray();
-// FUNCTION: SHH 0x10812960 ??1?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@UAE@XZ
+// FUNCTION: SHH 0x10812960 ??1?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@UAE@XZ // FUNCTION: SHH360 0x8273e778
 template TArray<TDbgXmlPropertyReader::TDbgSpecialFX>::~TArray();
-// FUNCTION: SHH 0x10812a60 ?Clear@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@QAEXXZ
+// FUNCTION: SHH 0x10812a60 ?Clear@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@QAEXXZ // FUNCTION: SHH360 0x8273e820
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFX>::Clear();
-// FUNCTION: SHH 0x10812af0 ?OnHeapSwitch@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@UAEXXZ
+// FUNCTION: SHH 0x10812af0 ?OnHeapSwitch@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@UAEXXZ // FUNCTION: SHH360 0x82739910
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFX>::OnHeapSwitch();
-// FUNCTION: SHH 0x10812b30 ?OnHeapReset@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@UAEXXZ
+// FUNCTION: SHH 0x10812b30 ?OnHeapReset@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@UAEXXZ // FUNCTION: SHH360 0x8273e8b0
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFX>::OnHeapReset();
-// FUNCTION: SHH 0x10812c00 ?Add@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@QAEHABUTDbgSpecialFX@TDbgXmlPropertyReader@@@Z
+// FUNCTION: SHH 0x10812c00 ?Add@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@QAEHABUTDbgSpecialFX@TDbgXmlPropertyReader@@@Z // FUNCTION: SHH360 0x827404a8
 template int TArray<TDbgXmlPropertyReader::TDbgSpecialFX>::Add(TDbgXmlPropertyReader::TDbgSpecialFX const&);
-// FUNCTION: SHH 0x10812dc0 ??0?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@QAE@XZ
+// FUNCTION: SHH 0x10812dc0 ??0?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@QAE@XZ // FUNCTION: SHH360 0x82739938
 template TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroup>::TArray();
-// FUNCTION: SHH 0x10812e40 ??1?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@UAE@XZ
+// FUNCTION: SHH 0x10812e40 ??1?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@UAE@XZ // FUNCTION: SHH360 0x82740598
 template TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroup>::~TArray();
-// FUNCTION: SHH 0x10812f40 ?Clear@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@QAEXXZ
+// FUNCTION: SHH 0x10812f40 ?Clear@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@QAEXXZ // FUNCTION: SHH360 0x82740630
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroup>::Clear();
-// FUNCTION: SHH 0x10812fd0 ?OnHeapSwitch@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@UAEXXZ
+// FUNCTION: SHH 0x10812fd0 ?OnHeapSwitch@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@UAEXXZ // FUNCTION: SHH360 0x82739990
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroup>::OnHeapSwitch();
-// FUNCTION: SHH 0x10813010 ?OnHeapReset@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@UAEXXZ
+// FUNCTION: SHH 0x10813010 ?OnHeapReset@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@UAEXXZ // FUNCTION: SHH360 0x827406a0
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroup>::OnHeapReset();
-// FUNCTION: SHH 0x108130e0 ?Add@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@QAEHABUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@Z
+// FUNCTION: SHH 0x108130e0 ?Add@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@QAEHABUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@Z // FUNCTION: SHH360 0x82742300
 template int TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroup>::Add(TDbgXmlPropertyReader::TDbgSpecialFXGroup const&);
-// FUNCTION: SHH 0x10813330 ??0?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@QAE@XZ
+// FUNCTION: SHH 0x10813330 ??0?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@QAE@XZ // FUNCTION: SHH360 0x827399b8
 template TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroupList>::TArray();
-// FUNCTION: SHH 0x108133b0 ??1?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@UAE@XZ
+// FUNCTION: SHH 0x108133b0 ??1?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@UAE@XZ // FUNCTION: SHH360 0x82741c00
 template TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroupList>::~TArray();
-// FUNCTION: SHH 0x108134b0 ?Clear@?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@QAEXXZ
+// FUNCTION: SHH 0x108134b0 ?Clear@?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@QAEXXZ // FUNCTION: SHH360 0x82741c90
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroupList>::Clear();
-// FUNCTION: SHH 0x10813540 ?OnHeapSwitch@?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@UAEXXZ
+// FUNCTION: SHH 0x10813540 ?OnHeapSwitch@?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@UAEXXZ // FUNCTION: SHH360 0x82739a10
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroupList>::OnHeapSwitch();
-// FUNCTION: SHH 0x10813580 ?OnHeapReset@?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@UAEXXZ
+// FUNCTION: SHH 0x10813580 ?OnHeapReset@?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@UAEXXZ // FUNCTION: SHH360 0x82741cf8
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroupList>::OnHeapReset();
-// FUNCTION: SHH 0x10813650 ?Add@?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@QAEHABUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@Z
+// FUNCTION: SHH 0x10813650 ?Add@?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@QAEHABUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@Z // FUNCTION: SHH360 0x82742e18
 template int TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroupList>::Add(TDbgXmlPropertyReader::TDbgSpecialFXGroupList const&);
-// FUNCTION: SHH 0x10813a80 ??$rtti_cast@UTSpecialFXMainGroupDbgDisplay@@@@YAPAUTSpecialFXMainGroupDbgDisplay@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10813a80 ??$rtti_cast@UTSpecialFXMainGroupDbgDisplay@@@@YAPAUTSpecialFXMainGroupDbgDisplay@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8273a958
 template TSpecialFXMainGroupDbgDisplay* rtti_cast<TSpecialFXMainGroupDbgDisplay>(TRTTI*);
-// FUNCTION: SHH 0x10813af0 ??$rtti_cast@UTSpecialFXGroupListDbgDisplay@@@@YAPAUTSpecialFXGroupListDbgDisplay@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10813af0 ??$rtti_cast@UTSpecialFXGroupListDbgDisplay@@@@YAPAUTSpecialFXGroupListDbgDisplay@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8273a9c8
 template TSpecialFXGroupListDbgDisplay* rtti_cast<TSpecialFXGroupListDbgDisplay>(TRTTI*);
-// FUNCTION: SHH 0x10813b60 ??$rtti_cast@UTSpecialFXGroupDbgDisplay@@@@YAPAUTSpecialFXGroupDbgDisplay@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10813b60 ??$rtti_cast@UTSpecialFXGroupDbgDisplay@@@@YAPAUTSpecialFXGroupDbgDisplay@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8273aa38
 template TSpecialFXGroupDbgDisplay* rtti_cast<TSpecialFXGroupDbgDisplay>(TRTTI*);
-// FUNCTION: SHH 0x10813bd0 ??$rtti_cast@UTSpecialFXDbgDisplay@@@@YAPAUTSpecialFXDbgDisplay@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10813bd0 ??$rtti_cast@UTSpecialFXDbgDisplay@@@@YAPAUTSpecialFXDbgDisplay@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8273aaa8
 template TSpecialFXDbgDisplay* rtti_cast<TSpecialFXDbgDisplay>(TRTTI*);
-// FUNCTION: SHH 0x10813c40 ??$rtti_cast@UTSpecialFXUserInputElement@@@@YAPAUTSpecialFXUserInputElement@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10813c40 ??$rtti_cast@UTSpecialFXUserInputElement@@@@YAPAUTSpecialFXUserInputElement@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8273ab18
 template TSpecialFXUserInputElement* rtti_cast<TSpecialFXUserInputElement>(TRTTI*);
-// FUNCTION: SHH 0x10813cb0 ??$rtti_cast@UTSpecialFXConsoleDisplay@@@@YAPAUTSpecialFXConsoleDisplay@@PAUTRTTI@@@Z
+// FUNCTION: SHH 0x10813cb0 ??$rtti_cast@UTSpecialFXConsoleDisplay@@@@YAPAUTSpecialFXConsoleDisplay@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x8273ab88
 template TSpecialFXConsoleDisplay* rtti_cast<TSpecialFXConsoleDisplay>(TRTTI*);
-// FUNCTION: SHH 0x10813f80 ??0?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10813f80 ??0?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8273dc30
 template TArray<TDbgXmlPropertyReader::TDbgField*>::TArray(TArray<TDbgXmlPropertyReader::TDbgField*> const&);
-// FUNCTION: SHH 0x10814050 ?At@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@QAEAAPAUTDbgField@TDbgXmlPropertyReader@@H@Z
+// FUNCTION: SHH 0x10814050 ?At@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@QAEAAPAUTDbgField@TDbgXmlPropertyReader@@H@Z // FUNCTION: SHH360 0x82739aa8
 template TDbgXmlPropertyReader::TDbgField*& TArray<TDbgXmlPropertyReader::TDbgField*>::At(int);
-// FUNCTION: SHH 0x10814140 ?SetAllocLength@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@QAEXH@Z
+// FUNCTION: SHH 0x10814140 ?SetAllocLength@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@QAEXH@Z // FUNCTION: SHH360 0x8273c0b8
 template void TArray<TDbgXmlPropertyReader::TDbgField*>::SetAllocLength(int);
-// FUNCTION: SHH 0x108142f0 ?Expand@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@AAEXH@Z
+// FUNCTION: SHH 0x108142f0 ?Expand@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@AAEXH@Z // STUB: SHH360 0x8273c1d0
 template void TArray<TDbgXmlPropertyReader::TDbgField*>::Expand(int);
-// FUNCTION: SHH 0x10814390 ?MoveToNewBuffer@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@AAEXXZ
+// FUNCTION: SHH 0x10814390 ?MoveToNewBuffer@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@AAEXXZ // FUNCTION: SHH360 0x8273c278
 template void TArray<TDbgXmlPropertyReader::TDbgField*>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10814440 ??0?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10814440 ??0?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82741930
 template TArray<TDbgXmlPropertyReader::TDbgSpecialFX>::TArray(TArray<TDbgXmlPropertyReader::TDbgSpecialFX> const&);
-// FUNCTION: SHH 0x10814510 ?At@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@QAEAAUTDbgSpecialFX@TDbgXmlPropertyReader@@H@Z
+// FUNCTION: SHH 0x10814510 ?At@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@QAEAAUTDbgSpecialFX@TDbgXmlPropertyReader@@H@Z // FUNCTION: SHH360 0x82739b58
 template TDbgXmlPropertyReader::TDbgSpecialFX& TArray<TDbgXmlPropertyReader::TDbgSpecialFX>::At(int);
-// FUNCTION: SHH 0x10814600 ?SetAllocLength@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@QAEXH@Z
+// FUNCTION: SHH 0x10814600 ?SetAllocLength@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@QAEXH@Z // FUNCTION: SHH360 0x82740130
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFX>::SetAllocLength(int);
-// FUNCTION: SHH 0x10814770 ?Expand@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@AAEXH@Z
+// FUNCTION: SHH 0x10814770 ?Expand@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@AAEXH@Z // STUB: SHH360 0x82740270
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFX>::Expand(int);
-// FUNCTION: SHH 0x10814810 ?MoveToNewBuffer@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@AAEXXZ
+// FUNCTION: SHH 0x10814810 ?MoveToNewBuffer@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@AAEXXZ // FUNCTION: SHH360 0x82740318
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFX>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10814890 ??$Destroy@PAUTDbgSpecialFX@TDbgXmlPropertyReader@@@opt@@YAXPAUTDbgSpecialFX@TDbgXmlPropertyReader@@0@Z
+// FUNCTION: SHH 0x10814890 ??$Destroy@PAUTDbgSpecialFX@TDbgXmlPropertyReader@@@opt@@YAXPAUTDbgSpecialFX@TDbgXmlPropertyReader@@0@Z // FUNCTION: SHH360 0x8273dca0
 template void opt::Destroy<TDbgXmlPropertyReader::TDbgSpecialFX*>(TDbgXmlPropertyReader::TDbgSpecialFX*, TDbgXmlPropertyReader::TDbgSpecialFX*);
-// FUNCTION: SHH 0x108148f0 ??0?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x108148f0 ??0?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82742758
 template TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroup>::TArray(TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroup> const&);
-// FUNCTION: SHH 0x108149c0 ?At@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@QAEAAUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@H@Z
+// FUNCTION: SHH 0x108149c0 ?At@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@QAEAAUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@H@Z // FUNCTION: SHH360 0x82739c10
 template TDbgXmlPropertyReader::TDbgSpecialFXGroup& TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroup>::At(int);
-// FUNCTION: SHH 0x10814ab0 ?SetAllocLength@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@QAEXH@Z
+// FUNCTION: SHH 0x10814ab0 ?SetAllocLength@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@QAEXH@Z // FUNCTION: SHH360 0x82742078
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroup>::SetAllocLength(int);
-// FUNCTION: SHH 0x10814c50 ?Expand@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@AAEXH@Z
+// FUNCTION: SHH 0x10814c50 ?Expand@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@AAEXH@Z // STUB: SHH360 0x82742198
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroup>::Expand(int);
-// FUNCTION: SHH 0x10814cf0 ?MoveToNewBuffer@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@AAEXXZ
+// FUNCTION: SHH 0x10814cf0 ?MoveToNewBuffer@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@AAEXXZ // FUNCTION: SHH360 0x82742240
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroup>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10814db0 ??$Destroy@PAUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@opt@@YAXPAUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@0@Z
+// FUNCTION: SHH 0x10814db0 ??$Destroy@PAUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@opt@@YAXPAUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@0@Z // FUNCTION: SHH360 0x827403b8
 template void opt::Destroy<TDbgXmlPropertyReader::TDbgSpecialFXGroup*>(TDbgXmlPropertyReader::TDbgSpecialFXGroup*, TDbgXmlPropertyReader::TDbgSpecialFXGroup*);
-// FUNCTION: SHH 0x10814e10 ?At@?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@QAEAAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@H@Z
+// FUNCTION: SHH 0x10814e10 ?At@?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@QAEAAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@H@Z // FUNCTION: SHH360 0x82739cc0
 template TDbgXmlPropertyReader::TDbgSpecialFXGroupList& TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroupList>::At(int);
-// FUNCTION: SHH 0x10814f00 ?SetAllocLength@?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@QAEXH@Z
+// FUNCTION: SHH 0x10814f00 ?SetAllocLength@?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@QAEXH@Z // FUNCTION: SHH360 0x82742be0
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroupList>::SetAllocLength(int);
-// FUNCTION: SHH 0x10815070 ?Expand@?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@AAEXH@Z
+// FUNCTION: SHH 0x10815070 ?Expand@?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@AAEXH@Z // STUB: SHH360 0x82742cd8
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroupList>::Expand(int);
-// FUNCTION: SHH 0x10815110 ?MoveToNewBuffer@?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@AAEXXZ
+// FUNCTION: SHH 0x10815110 ?MoveToNewBuffer@?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@AAEXXZ // FUNCTION: SHH360 0x82742d80
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroupList>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10815190 ??$Destroy@PAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@opt@@YAXPAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@0@Z
+// FUNCTION: SHH 0x10815190 ??$Destroy@PAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@opt@@YAXPAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@0@Z // FUNCTION: SHH360 0x82741ab8
 template void opt::Destroy<TDbgXmlPropertyReader::TDbgSpecialFXGroupList*>(TDbgXmlPropertyReader::TDbgSpecialFXGroupList*, TDbgXmlPropertyReader::TDbgSpecialFXGroupList*);
-// FUNCTION: SHH 0x10815d70 ?Add@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x10815d70 ?Add@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x8273d218
 template void TArray<TDbgXmlPropertyReader::TDbgField*>::Add(TArray<TDbgXmlPropertyReader::TDbgField*> const&);
-// FUNCTION: SHH 0x10815e00 ?Erase@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@QAEXPAPAUTDbgField@TDbgXmlPropertyReader@@0@Z
+// FUNCTION: SHH 0x10815e00 ?Erase@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@QAEXPAPAUTDbgField@TDbgXmlPropertyReader@@0@Z // FUNCTION: SHH360 0x8273ac90
 template void TArray<TDbgXmlPropertyReader::TDbgField*>::Erase(TDbgXmlPropertyReader::TDbgField**, TDbgXmlPropertyReader::TDbgField**);
-// FUNCTION: SHH 0x10815ee0 ?Allocate@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@CAPAPAUTDbgField@TDbgXmlPropertyReader@@H@Z
+// FUNCTION: SHH 0x10815ee0 ?Allocate@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@CAPAPAUTDbgField@TDbgXmlPropertyReader@@H@Z // FUNCTION: SHH360 0x82739e58
 template TDbgXmlPropertyReader::TDbgField** TArray<TDbgXmlPropertyReader::TDbgField*>::Allocate(int);
-// FUNCTION: SHH 0x10815f30 ?Add@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x10815f30 ?Add@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x827417b8
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFX>::Add(TArray<TDbgXmlPropertyReader::TDbgSpecialFX> const&);
-// FUNCTION: SHH 0x10815fc0 ?Erase@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@QAEXPAUTDbgSpecialFX@TDbgXmlPropertyReader@@0@Z
+// FUNCTION: SHH 0x10815fc0 ?Erase@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@QAEXPAUTDbgSpecialFX@TDbgXmlPropertyReader@@0@Z // FUNCTION: SHH360 0x8273ef70
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFX>::Erase(TDbgXmlPropertyReader::TDbgSpecialFX*, TDbgXmlPropertyReader::TDbgSpecialFX*);
-// FUNCTION: SHH 0x108160b0 ?Allocate@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@CAPAUTDbgSpecialFX@TDbgXmlPropertyReader@@H@Z
+// FUNCTION: SHH 0x108160b0 ?Allocate@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@CAPAUTDbgSpecialFX@TDbgXmlPropertyReader@@H@Z // FUNCTION: SHH360 0x82739e88
 template TDbgXmlPropertyReader::TDbgSpecialFX* TArray<TDbgXmlPropertyReader::TDbgSpecialFX>::Allocate(int);
-// FUNCTION: SHH 0x108161c0 ?Add@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x108161c0 ?Add@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82742648
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroup>::Add(TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroup> const&);
-// FUNCTION: SHH 0x10816250 ?Erase@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@QAEXPAUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@0@Z
+// FUNCTION: SHH 0x10816250 ?Erase@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@QAEXPAUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@0@Z // FUNCTION: SHH360 0x82741b08
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroup>::Erase(TDbgXmlPropertyReader::TDbgSpecialFXGroup*, TDbgXmlPropertyReader::TDbgSpecialFXGroup*);
-// FUNCTION: SHH 0x10816350 ?Allocate@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@CAPAUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@H@Z
+// FUNCTION: SHH 0x10816350 ?Allocate@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@CAPAUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@H@Z // FUNCTION: SHH360 0x82739eb8
 template TDbgXmlPropertyReader::TDbgSpecialFXGroup* TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroup>::Allocate(int);
-// FUNCTION: SHH 0x10816430 ?Erase@?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@QAEXPAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@0@Z
+// FUNCTION: SHH 0x10816430 ?Erase@?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@QAEXPAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@0@Z // FUNCTION: SHH360 0x827428a0
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroupList>::Erase(TDbgXmlPropertyReader::TDbgSpecialFXGroupList*, TDbgXmlPropertyReader::TDbgSpecialFXGroupList*);
-// FUNCTION: SHH 0x10816540 ?Allocate@?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@CAPAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@H@Z
+// FUNCTION: SHH 0x10816540 ?Allocate@?$TArray@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@@CAPAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@H@Z // FUNCTION: SHH360 0x82739ee8
 template TDbgXmlPropertyReader::TDbgSpecialFXGroupList* TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroupList>::Allocate(int);
-// FUNCTION: SHH 0x108168d0 ??4?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x108168d0 ??4?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8273d320
 template TArray<TDbgXmlPropertyReader::TDbgField*>& TArray<TDbgXmlPropertyReader::TDbgField*>::operator=(TArray<TDbgXmlPropertyReader::TDbgField*> const&);
-// FUNCTION: SHH 0x108169b0 ??$Add@PBQAUTDbgField@TDbgXmlPropertyReader@@@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@QAEXPBQAUTDbgField@TDbgXmlPropertyReader@@0@Z
+// FUNCTION: SHH 0x108169b0 ??$Add@PBQAUTDbgField@TDbgXmlPropertyReader@@@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@QAEXPBQAUTDbgField@TDbgXmlPropertyReader@@0@Z // FUNCTION: SHH360 0x8273c820
 template void TArray<TDbgXmlPropertyReader::TDbgField*>::Add<TDbgXmlPropertyReader::TDbgField* const*>(TDbgXmlPropertyReader::TDbgField* const*, TDbgXmlPropertyReader::TDbgField* const*);
-// FUNCTION: SHH 0x108169f0 ??4?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x108169f0 ??4?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82741890
 template TArray<TDbgXmlPropertyReader::TDbgSpecialFX>& TArray<TDbgXmlPropertyReader::TDbgSpecialFX>::operator=(TArray<TDbgXmlPropertyReader::TDbgSpecialFX> const&);
-// FUNCTION: SHH 0x10816ad0 ??$Add@PBUTDbgSpecialFX@TDbgXmlPropertyReader@@@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@QAEXPBUTDbgSpecialFX@TDbgXmlPropertyReader@@0@Z
+// FUNCTION: SHH 0x10816ad0 ??$Add@PBUTDbgSpecialFX@TDbgXmlPropertyReader@@@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@QAEXPBUTDbgSpecialFX@TDbgXmlPropertyReader@@0@Z // FUNCTION: SHH360 0x82740778
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFX>::Add<TDbgXmlPropertyReader::TDbgSpecialFX const*>(TDbgXmlPropertyReader::TDbgSpecialFX const*, TDbgXmlPropertyReader::TDbgSpecialFX const*);
-// FUNCTION: SHH 0x10816bd0 ??4?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10816bd0 ??4?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x827426b8
 template TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroup>& TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroup>::operator=(TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroup> const&);
-// FUNCTION: SHH 0x10816cb0 ??$Add@PBUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@QAEXPBUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@0@Z
+// FUNCTION: SHH 0x10816cb0 ??$Add@PBUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@QAEXPBUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@0@Z // FUNCTION: SHH360 0x827423f0
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroup>::Add<TDbgXmlPropertyReader::TDbgSpecialFXGroup const*>(TDbgXmlPropertyReader::TDbgSpecialFXGroup const*, TDbgXmlPropertyReader::TDbgSpecialFXGroup const*);
-// FUNCTION: SHH 0x108173f0 ?Reset@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@QAEXXZ
+// FUNCTION: SHH 0x108173f0 ?Reset@?$TArray@PAUTDbgField@TDbgXmlPropertyReader@@@@QAEXXZ // FUNCTION: SHH360 0x8273ad80
 template void TArray<TDbgXmlPropertyReader::TDbgField*>::Reset();
-// FUNCTION: SHH 0x108174a0 ?Reset@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@QAEXXZ
+// FUNCTION: SHH 0x108174a0 ?Reset@?$TArray@UTDbgSpecialFX@TDbgXmlPropertyReader@@@@QAEXXZ // FUNCTION: SHH360 0x8273e188
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFX>::Reset();
-// FUNCTION: SHH 0x10817560 ?Reset@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@QAEXXZ
+// FUNCTION: SHH 0x10817560 ?Reset@?$TArray@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@@QAEXXZ // FUNCTION: SHH360 0x82740420
 template void TArray<TDbgXmlPropertyReader::TDbgSpecialFXGroup>::Reset();
-// FUNCTION: SHH 0x10816100 ??$UninitializedCopy@PAUTDbgSpecialFX@TDbgXmlPropertyReader@@PAU12@@opt@@YAXPAUTDbgSpecialFX@TDbgXmlPropertyReader@@00@Z
-// FUNCTION: SHH 0x108163a0 ??$Move@PAUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@PAU12@@opt@@YAXPAUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@00@Z
-// FUNCTION: SHH 0x10816590 ??$UninitializedCopy@PAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@PAU12@@opt@@YAXPAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@00@Z
-// FUNCTION: SHH 0x10816b10 ??$MoveOpt@PAUTDbgSpecialFX@TDbgXmlPropertyReader@@PAU12@@detail@opt@@YAXPAUTDbgSpecialFX@TDbgXmlPropertyReader@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10816cf0 ??$MoveOpt@PAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@PAU12@@detail@opt@@YAXPAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10817620 ??$placement_new@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@U12@@@YAPAUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@PAXABU01@@Z
-// FUNCTION: SHH 0x10813810 ??$XML_Element@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@TXMLPropertyFormatter@@QAEXPBDAAUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@00@Z
-// FUNCTION: SHH 0x108151f0 ??$XML_Element@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@11@Z
-// FUNCTION: SHH 0x10813960 ??$XML_Serialize@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@TXMLDataLoader@@SA_NPBDAAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@ABUTFileName@@PAX@Z
-// FUNCTION: SHH 0x108139f0 ??$XML_Serialize@UTDbgSpecialFX@TDbgXmlPropertyReader@@@TXMLDataLoader@@SA_NPBDAAUTDbgSpecialFX@TDbgXmlPropertyReader@@ABUTFileName@@PAX@Z
-// FUNCTION: SHH 0x10815490 ??$XML_SerializeBinary@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@TXMLDataLoader@@SA_NAAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@ABUTFileName@@@Z
-// FUNCTION: SHH 0x10815680 ??$XML_SerializeText@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@TXMLDataLoader@@SA_NPBDAAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@ABUTFileName@@PAX@Z
-// FUNCTION: SHH 0x10815900 ??$XML_SerializeBinary@UTDbgSpecialFX@TDbgXmlPropertyReader@@@TXMLDataLoader@@SA_NAAUTDbgSpecialFX@TDbgXmlPropertyReader@@ABUTFileName@@@Z
-// FUNCTION: SHH 0x10815af0 ??$XML_SerializeText@UTDbgSpecialFX@TDbgXmlPropertyReader@@@TXMLDataLoader@@SA_NPBDAAUTDbgSpecialFX@TDbgXmlPropertyReader@@ABUTFileName@@PAX@Z
-// FUNCTION: SHH 0x10816650 ??$XML_SerializeBinary@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@TXMLPropertyArchiveHandler@@QAE_NAAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@AAUTArchive@@@Z
-// FUNCTION: SHH 0x10816750 ??$XML_SerializeBinary@UTDbgSpecialFX@TDbgXmlPropertyReader@@@TXMLPropertyArchiveHandler@@QAE_NAAUTDbgSpecialFX@TDbgXmlPropertyReader@@AAUTArchive@@@Z
-// FUNCTION: SHH 0x10816db0 ??$Serialize@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@TXMLPropertyFormatter@@AAEXPBDAAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@AAUTArchive@@@Z
-// FUNCTION: SHH 0x10816ed0 ??$SerializeMain@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@TXMLPropertyArchiveHandler@@AAE_NPBDAAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@ABUTString@@ABUTFileName@@PAUTSaxParserInterface@@@Z
-// FUNCTION: SHH 0x108170d0 ??$Serialize@UTDbgSpecialFX@TDbgXmlPropertyReader@@@TXMLPropertyFormatter@@AAEXPBDAAUTDbgSpecialFX@TDbgXmlPropertyReader@@AAUTArchive@@@Z
-// FUNCTION: SHH 0x108171f0 ??$SerializeMain@UTDbgSpecialFX@TDbgXmlPropertyReader@@@TXMLPropertyArchiveHandler@@AAE_NPBDAAUTDbgSpecialFX@TDbgXmlPropertyReader@@ABUTString@@ABUTFileName@@PAUTSaxParserInterface@@@Z
-// FUNCTION: SHH 0x108176e0 ??$Serialize@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@AAUTArchive@@@Z
-// FUNCTION: SHH 0x10817840 ??$Serialize@UTDbgSpecialFX@TDbgXmlPropertyReader@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTDbgSpecialFX@TDbgXmlPropertyReader@@AAUTArchive@@@Z
+// FUNCTION: SHH 0x10816100 ??$UninitializedCopy@PAUTDbgSpecialFX@TDbgXmlPropertyReader@@PAU12@@opt@@YAXPAUTDbgSpecialFX@TDbgXmlPropertyReader@@00@Z // FUNCTION: SHH360 0x82740040
+// FUNCTION: SHH 0x108163a0 ??$Move@PAUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@PAU12@@opt@@YAXPAUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@00@Z // FUNCTION: SHH360 0x82742048
+// FUNCTION: SHH 0x10816590 ??$UninitializedCopy@PAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@PAU12@@opt@@YAXPAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@00@Z // FUNCTION: SHH360 0x82742b80
+// FUNCTION: SHH 0x10816b10 ??$MoveOpt@PAUTDbgSpecialFX@TDbgXmlPropertyReader@@PAU12@@detail@opt@@YAXPAUTDbgSpecialFX@TDbgXmlPropertyReader@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x8273f9e8
+// FUNCTION: SHH 0x10816cf0 ??$MoveOpt@PAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@PAU12@@detail@opt@@YAXPAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82742a78
+// FUNCTION: SHH 0x10817620 ??$placement_new@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@U12@@@YAPAUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@PAXABU01@@Z // FUNCTION: SHH360 0x82741be8
+// FUNCTION: SHH 0x10813810 ??$XML_Element@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@TXMLPropertyFormatter@@QAEXPBDAAUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@00@Z // STUB: SHH360 0x8273e948
+// FUNCTION: SHH 0x108151f0 ??$XML_Element@UTDbgSpecialFXGroup@TDbgXmlPropertyReader@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTDbgSpecialFXGroup@TDbgXmlPropertyReader@@11@Z // FUNCTION: SHH360 0x8273dcd0
+// FUNCTION: SHH 0x10813960 ??$XML_Serialize@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@TXMLDataLoader@@SA_NPBDAAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@ABUTFileName@@PAX@Z // STUB: SHH360 0x8273f8a0
+// FUNCTION: SHH 0x108139f0 ??$XML_Serialize@UTDbgSpecialFX@TDbgXmlPropertyReader@@@TXMLDataLoader@@SA_NPBDAAUTDbgSpecialFX@TDbgXmlPropertyReader@@ABUTFileName@@PAX@Z // STUB: SHH360 0x8273f8e8
+// FUNCTION: SHH 0x10815490 ??$XML_SerializeBinary@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@TXMLDataLoader@@SA_NAAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@ABUTFileName@@@Z // STUB: SHH360 0x8273eae0
+// FUNCTION: SHH 0x10815680 ??$XML_SerializeText@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@TXMLDataLoader@@SA_NPBDAAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@ABUTFileName@@PAX@Z // STUB: SHH360 0x8273ebd8
+// FUNCTION: SHH 0x10815900 ??$XML_SerializeBinary@UTDbgSpecialFX@TDbgXmlPropertyReader@@@TXMLDataLoader@@SA_NAAUTDbgSpecialFX@TDbgXmlPropertyReader@@ABUTFileName@@@Z // STUB: SHH360 0x8273ed28
+// FUNCTION: SHH 0x10815af0 ??$XML_SerializeText@UTDbgSpecialFX@TDbgXmlPropertyReader@@@TXMLDataLoader@@SA_NPBDAAUTDbgSpecialFX@TDbgXmlPropertyReader@@ABUTFileName@@PAX@Z // STUB: SHH360 0x8273ee20
+// FUNCTION: SHH 0x10816650 ??$XML_SerializeBinary@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@TXMLPropertyArchiveHandler@@QAE_NAAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8273de88
+// FUNCTION: SHH 0x10816750 ??$XML_SerializeBinary@UTDbgSpecialFX@TDbgXmlPropertyReader@@@TXMLPropertyArchiveHandler@@QAE_NAAUTDbgSpecialFX@TDbgXmlPropertyReader@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8273dfd0
+// FUNCTION: SHH 0x10816db0 ??$Serialize@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@TXMLPropertyFormatter@@AAEXPBDAAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@AAUTArchive@@@Z // STUB: SHH360 0x8273d3b0
+// FUNCTION: SHH 0x10816ed0 ??$SerializeMain@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@TXMLPropertyArchiveHandler@@AAE_NPBDAAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@ABUTString@@ABUTFileName@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x8273d460
+// FUNCTION: SHH 0x108170d0 ??$Serialize@UTDbgSpecialFX@TDbgXmlPropertyReader@@@TXMLPropertyFormatter@@AAEXPBDAAUTDbgSpecialFX@TDbgXmlPropertyReader@@AAUTArchive@@@Z // STUB: SHH360 0x8273d588
+// FUNCTION: SHH 0x108171f0 ??$SerializeMain@UTDbgSpecialFX@TDbgXmlPropertyReader@@@TXMLPropertyArchiveHandler@@AAE_NPBDAAUTDbgSpecialFX@TDbgXmlPropertyReader@@ABUTString@@ABUTFileName@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x8273d638
+// FUNCTION: SHH 0x108176e0 ??$Serialize@UTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTDbgSpecialFXGroupList@TDbgXmlPropertyReader@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8273c860
+// FUNCTION: SHH 0x10817840 ??$Serialize@UTDbgSpecialFX@TDbgXmlPropertyReader@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTDbgSpecialFX@TDbgXmlPropertyReader@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8273c948

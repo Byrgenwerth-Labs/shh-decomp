@@ -30,7 +30,7 @@ static TRndWeatherManager* s_pWeatherManager;
 
 
 
-void GAMEMODULES::GameInitMapSequence(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f6af70
+void GAMEMODULES::GameInitMapSequence(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f6af70 // STUB: SHH360 0x829f5438
 {
 	TTextReaderParams textParams("", "'\"", " \t", "#");
 	textParams.bReturnSeparators = textParams.bReturnDelimiters = false;
@@ -86,7 +86,7 @@ void GAMEMODULES::GameInitMapSequence(float& elapse, unsigned int& flags) // FUN
 
 
 
-void GAMEMODULES::GameInitString(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f6b390
+void GAMEMODULES::GameInitString(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f6b390 // STUB: SHH360 0x829f5118
 {
 	switch (g_SelectedLanguage)
 	{
@@ -105,7 +105,7 @@ void GAMEMODULES::GameInitString(float& elapse, unsigned int& flags) // FUNCTION
 }
 
 
-void GAMEMODULES::GameInitWeatherSystem(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f6b540
+void GAMEMODULES::GameInitWeatherSystem(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f6b540 // STUB: SHH360 0x829f5298
 {
 	if (!s_pWeatherManager)
 		s_pWeatherManager = new TRndWeatherManager;
@@ -115,7 +115,7 @@ void GAMEMODULES::GameInitWeatherSystem(float& elapse, unsigned int& flags) // F
 }
 
 
-void GAMEMODULES::GameUnInitWeatherSystem(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f6b5d0
+void GAMEMODULES::GameUnInitWeatherSystem(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f6b5d0 // STUB: SHH360 0x829f5360
 {
 	delete s_pWeatherManager;
 	s_pWeatherManager = 0;

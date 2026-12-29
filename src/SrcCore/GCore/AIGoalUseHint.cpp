@@ -49,30 +49,12 @@
 
 
 
-TAIGoalUseHint::TAIGoalUseHint() : m_pTaskHint(0), m_pCurrentHint(0), m_pPrimaryHint(0), m_bScripted(false) // FUNCTION: SHH 0x1068b030
+TAIGoalUseHint::TAIGoalUseHint() : m_pTaskHint(0), m_pCurrentHint(0), m_pPrimaryHint(0), m_bScripted(false) // FUNCTION: SHH 0x1068b030 // FUNCTION: SHH360 0x82635a80
 {
 
 }
 
-TAIGoalUseHint::~TAIGoalUseHint() // FUNCTION: SHH 0x1068b090
-{
-
-}
-
-
-
-
-
-
-
-
-
-void TAIGoalUseHint::Save() // FUNCTION: SHH 0x1068b0b0
-{
-
-}
-
-void TAIGoalUseHint::Load() // FUNCTION: SHH 0x1068b0c0
+TAIGoalUseHint::~TAIGoalUseHint() // FUNCTION: SHH 0x1068b090 // FUNCTION: SHH360 0x82635ad0
 {
 
 }
@@ -85,7 +67,25 @@ void TAIGoalUseHint::Load() // FUNCTION: SHH 0x1068b0c0
 
 
 
-void TAIGoalUseHint::CalculateGoalRelevance() // FUNCTION: SHH 0x1068b0d0
+void TAIGoalUseHint::Save() // FUNCTION: SHH 0x1068b0b0 // FUNCTION: SHH360 0x826359d0
+{
+
+}
+
+void TAIGoalUseHint::Load() // FUNCTION: SHH 0x1068b0c0 // FUNCTION: SHH360 0x826359d8
+{
+
+}
+
+
+
+
+
+
+
+
+
+void TAIGoalUseHint::CalculateGoalRelevance() // FUNCTION: SHH 0x1068b0d0 // STUB: SHH360 0x82635fb8
 {
 
 
@@ -188,7 +188,7 @@ void TAIGoalUseHint::CalculateGoalRelevance() // FUNCTION: SHH 0x1068b0d0
 
 }
 
-bool TAIGoalUseHint::IsHintValid(IAIHint* pHint) // FUNCTION: SHH 0x1068b6e0
+bool TAIGoalUseHint::IsHintValid(IAIHint* pHint) // FUNCTION: SHH 0x1068b6e0 // FUNCTION: SHH360 0x826359e0
 {
 	if (pHint)
 		return pHint->IsTacticallyValid(m_pAI, 0, 0, TACTICS_Standard);
@@ -204,7 +204,7 @@ bool TAIGoalUseHint::IsHintValid(IAIHint* pHint) // FUNCTION: SHH 0x1068b6e0
 
 
 
-bool TAIGoalUseHint::ReplanRequired() // FUNCTION: SHH 0x1068b720
+bool TAIGoalUseHint::ReplanRequired() // FUNCTION: SHH 0x1068b720 // FUNCTION: SHH360 0x82635c28
 {
 
 
@@ -234,7 +234,7 @@ bool TAIGoalUseHint::ReplanRequired() // FUNCTION: SHH 0x1068b720
 
 
 
-void TAIGoalUseHint::ActivateGoal() // FUNCTION: SHH 0x1068b7a0
+void TAIGoalUseHint::ActivateGoal() // FUNCTION: SHH 0x1068b7a0 // FUNCTION: SHH360 0x82635cd8
 {
 	Parent::ActivateGoal();
 
@@ -271,7 +271,7 @@ void TAIGoalUseHint::ActivateGoal() // FUNCTION: SHH 0x1068b7a0
 
 
 
-void TAIGoalUseHint::DeactivateGoal() // FUNCTION: SHH 0x1068b890
+void TAIGoalUseHint::DeactivateGoal() // FUNCTION: SHH 0x1068b890 // FUNCTION: SHH360 0x82636328
 {
 	Parent::DeactivateGoal();
 
@@ -304,7 +304,7 @@ void TAIGoalUseHint::DeactivateGoal() // FUNCTION: SHH 0x1068b890
 
 
 
-void TAIGoalUseHint::OnMapUnload() // FUNCTION: SHH 0x1068b9d0
+void TAIGoalUseHint::OnMapUnload() // FUNCTION: SHH 0x1068b9d0 // FUNCTION: SHH360 0x82635ae0
 {
 	Parent::OnMapUnload();
 
@@ -320,7 +320,7 @@ void TAIGoalUseHint::OnMapUnload() // FUNCTION: SHH 0x1068b9d0
 
 
 
-void TAIGoalUseHint::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x1068ba60
+void TAIGoalUseHint::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: SHH 0x1068ba60 // FUNCTION: SHH360 0x82635d88
 {
 	IAIHint* pNode = m_pTaskHint.GetPtr();
 	TAI* pAI = m_pAI;
@@ -333,7 +333,7 @@ void TAIGoalUseHint::SetWSSatisfaction(TAIWorldState& worldState) // FUNCTION: S
 
 
 
-bool TAIGoalUseHint::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x1068bab0
+bool TAIGoalUseHint::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0x1068bab0 // FUNCTION: SHH360 0x82635df0
 {
 
 
@@ -351,7 +351,7 @@ bool TAIGoalUseHint::IsWSSatisfied(TAIWorldState& worldState) // FUNCTION: SHH 0
 	return false;
 }
 
-void TAIGoalUseHint::UpdateTaskStatus() // FUNCTION: SHH 0x1068bb50
+void TAIGoalUseHint::UpdateTaskStatus() // FUNCTION: SHH 0x1068bb50 // FUNCTION: SHH360 0x826363f0
 {
 	if (IsWSSatisfied(*m_pAI->GetWorldState()))
 	{
@@ -361,7 +361,7 @@ void TAIGoalUseHint::UpdateTaskStatus() // FUNCTION: SHH 0x1068bb50
 	}
 }
 
-void TAIGoalUseHint::HandleBuildPlanFailure() // FUNCTION: SHH 0x1068bb90
+void TAIGoalUseHint::HandleBuildPlanFailure() // FUNCTION: SHH 0x1068bb90 // FUNCTION: SHH360 0x82636448
 {
 
 
@@ -376,7 +376,7 @@ void TAIGoalUseHint::HandleBuildPlanFailure() // FUNCTION: SHH 0x1068bb90
 	ClearTasks(true);
 }
 
-void TAIGoalUseHint::ClearTasks(bool bForceClear) // FUNCTION: SHH 0x1068bd00
+void TAIGoalUseHint::ClearTasks(bool bForceClear) // FUNCTION: SHH 0x1068bd00 // FUNCTION: SHH360 0x82635e88
 {
 
 
@@ -406,4 +406,4 @@ void TAIGoalUseHint::ClearTasks(bool bForceClear) // FUNCTION: SHH 0x1068bd00
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1068c260 ??_ETAIGoalUseHint@@UAEPAXI@Z
+// FUNCTION: SHH 0x1068c260 ??_ETAIGoalUseHint@@UAEPAXI@Z // FUNCTION: SHH360 0x82635bc8

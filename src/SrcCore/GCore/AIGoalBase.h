@@ -31,10 +31,10 @@ struct TAIGoalBase : public TAIObjectBase /* +0x0 */
 	virtual void ActivateGoal();
 	virtual void DeactivateGoal();
 	virtual bool UpdateGoal();
-	virtual void SetWSSatisfaction(TAIWorldState& __formal) {} // FUNCTION: SHH 0x10686330
-	virtual bool IsWSSatisfied(TAIWorldState& __formal) { return false; } // FUNCTION: SHH 0x10686340
+	virtual void SetWSSatisfaction(TAIWorldState& __formal) {} // FUNCTION: SHH 0x10686330 // FUNCTION: SHH360 0x82632160
+	virtual bool IsWSSatisfied(TAIWorldState& __formal) { return false; } // FUNCTION: SHH 0x10686340 // FUNCTION: SHH360 0x82632168
 	virtual void UpdateTaskStatus() {}
-	virtual bool ReplanRequired() { return false; } // FUNCTION: SHH 0x10686360
+	virtual bool ReplanRequired() { return false; } // FUNCTION: SHH 0x10686360 // FUNCTION: SHH360 0x82632170
 	virtual bool IsPlanValid();
 	bool BuildPlan();
 	void SetAIPlan(TAIPlan* pPlan);

@@ -20,7 +20,7 @@ public: virtual void getAabbImpl(const class hkTransform&, float, class hkAabb&)
 class hkpTriangleShape : public hkpConvexShape
 {
 public: virtual void getAabbImpl(const class hkTransform&, float, class hkAabb&) const; virtual hkBool castRayImpl(const struct hkpShapeRayCastInput&, struct hkpShapeRayCastOutput&) const;
-	hkpTriangleShape(const hkVector4& v0, const hkVector4& v1, const hkVector4& v2, float radius = hkConvexShapeDefaultRadius) // FUNCTION: SHH 0x10fa0200 ??0hkpTriangleShape@@QAE@ABVhkVector4@@00M@Z
+	hkpTriangleShape(const hkVector4& v0, const hkVector4& v1, const hkVector4& v2, float radius = hkConvexShapeDefaultRadius) // FUNCTION: SHH 0x10fa0200 ??0hkpTriangleShape@@QAE@ABVhkVector4@@00M@Z // STUB: SHH360 0x829c8bf0
 		: hkpConvexShape(HK_SHAPE_TRIANGLE, radius)
 	{
 		m_vertexA = v0;
@@ -31,7 +31,7 @@ public: virtual void getAabbImpl(const class hkTransform&, float, class hkAabb&)
 		m_extrusion.setZero4();
 		m_isExtruded = 0; // retail stores this after the extrusion
 	}
-	virtual int calcSizeForSpu(const CalcSizeForSpuInput&, int) const { return 0x60; } // FUNCTION: SHH 0x10fa0520 ?calcSizeForSpu@hkpTriangleShape@@UBEHABUCalcSizeForSpuInput@hkpShape@@H@Z
+	virtual int calcSizeForSpu(const CalcSizeForSpuInput&, int) const { return 0x60; } // FUNCTION: SHH 0x10fa0520 ?calcSizeForSpu@hkpTriangleShape@@UBEHABUCalcSizeForSpuInput@hkpShape@@H@Z // FUNCTION: SHH360 0x829c8c70
 
 	unsigned short m_weldingInfo; /* +0x014 */
 	unsigned char m_weldingType; /* +0x016 */

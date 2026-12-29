@@ -14,7 +14,7 @@
 // include: c:\slayer\pc\slayer\stdglobal
 
 
-void TShellCasing::Init(int ndxInCasingsArray, TResource<TRndModel>& pModelTemplate, const TMatrix4& startMtx, const TVector& startLinVel, const TVector& startAngVel, float cylRadius, float cylHeight, float stopTime, float deathTime, float mass, float friction, float angularDamping, float linearDamping, const TString& sfxName, float minVelForSfx, float restitution) // FUNCTION: SHH 0x1023af60
+void TShellCasing::Init(int ndxInCasingsArray, TResource<TRndModel>& pModelTemplate, const TMatrix4& startMtx, const TVector& startLinVel, const TVector& startAngVel, float cylRadius, float cylHeight, float stopTime, float deathTime, float mass, float friction, float angularDamping, float linearDamping, const TString& sfxName, float minVelForSfx, float restitution) // FUNCTION: SHH 0x1023af60 // STUB: SHH360 0x823358a0
 {
 
 	m_ndxInCasingsArray = ndxInCasingsArray;
@@ -60,7 +60,7 @@ void TShellCasing::Init(int ndxInCasingsArray, TResource<TRndModel>& pModelTempl
 	m_deathTime = deathTime;
 	m_stopTime = stopTime;
 }
-void TShellCasing::UnInit() // FUNCTION: SHH 0x1023b310
+void TShellCasing::UnInit() // FUNCTION: SHH 0x1023b310 // FUNCTION: SHH360 0x82335c18
 {
 
 	m_age = 0.0f;
@@ -78,7 +78,7 @@ void TShellCasing::UnInit() // FUNCTION: SHH 0x1023b310
 }
 
 
-void TShellCasing::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1023b3b0
+void TShellCasing::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1023b3b0 // FUNCTION: SHH360 0x82335cb0
 {
 	ASSERT(IsAlive());
 
@@ -106,7 +106,7 @@ void TShellCasing::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1023b3b0
 	}
 }
 
-void TShellCasing::OnBump(const TEventParams_Bump& params, int ndxInCasingsArray) // FUNCTION: SHH 0x1023b4b0
+void TShellCasing::OnBump(const TEventParams_Bump& params, int ndxInCasingsArray) // FUNCTION: SHH 0x1023b4b0 // FUNCTION: SHH360 0x82334d60
 {
 	if (params.m_incomingVelocity.LengthSquared() < m_minVelForSfxSq)
 		return;
@@ -120,23 +120,23 @@ void TShellCasing::OnBump(const TEventParams_Bump& params, int ndxInCasingsArray
 	}
 }
 
-INSTANCE_IMPLEMENT(IShellCasingManager, IEntity) // FUNCTION: SHH 0x1023b530 // FUNCTION: SHH 0x1023b540 // FUNCTION: SHH 0x1023b550 // FUNCTION: SHH 0x1023b560 // FUNCTION: SHH 0x1023b570
+INSTANCE_IMPLEMENT(IShellCasingManager, IEntity) // FUNCTION: SHH 0x1023b530 // FUNCTION: SHH 0x1023b540 // FUNCTION: SHH 0x1023b550 // FUNCTION: SHH 0x1023b560 // FUNCTION: SHH 0x1023b570 // FUNCTION: SHH360 0x82334e00 // FUNCTION: SHH360 0x82334e10 // FUNCTION: SHH360 0x82334e20 // FUNCTION: SHH360 0x82334e28 // STUB: SHH360 0x82334e38
 
 
-IShellCasingManager::IShellCasingManager() // FUNCTION: SHH 0x1023b5b0
+IShellCasingManager::IShellCasingManager() // FUNCTION: SHH 0x1023b5b0 // FUNCTION: SHH360 0x82335618
 {
 	m_nextFree = 0;
 	managerFlags |= MANAGERFLAG_SINGLETON | MANAGERFLAG_UNK40 | MANAGERFLAG_UNK8;
 	m_canDeleteIfStatic = false;
 	m_timerGroup = 12;
 }
-IShellCasingManager::~IShellCasingManager() // FUNCTION: SHH 0x1023b650
+IShellCasingManager::~IShellCasingManager() // FUNCTION: SHH 0x1023b650 // FUNCTION: SHH360 0x82334e68
 {
 }
 
 
 
-void IShellCasingManager::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0x1023b6c0
+void IShellCasingManager::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0x1023b6c0 // FUNCTION: SHH360 0x82334ea0
 {
 
 	params.m_bDestroyObject = false;
@@ -145,7 +145,7 @@ void IShellCasingManager::Event_TakeDamage(TEventParams_TakeDamage& params) // F
 
 
 
-bool IShellCasingManager::Init() // FUNCTION: SHH 0x1023b6e0
+bool IShellCasingManager::Init() // FUNCTION: SHH 0x1023b6e0 // FUNCTION: SHH360 0x82334eb0
 {
 	if (!IEntity::Init())
 		return false;
@@ -155,11 +155,11 @@ bool IShellCasingManager::Init() // FUNCTION: SHH 0x1023b6e0
 
 
 
-void IShellCasingManager::InitInLevel() // FUNCTION: SHH 0x1023b700
+void IShellCasingManager::InitInLevel() // FUNCTION: SHH 0x1023b700 // FUNCTION: SHH360 0x82334ee0
 {
 }
 
-void IShellCasingManager::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x1023b710
+void IShellCasingManager::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x1023b710 // FUNCTION: SHH360 0x82334ee8
 {
 
 	const physics::TCollisionRep* pRep = params.m_rep;
@@ -176,7 +176,7 @@ void IShellCasingManager::Event_Bump(const TEventParams_Bump& params, TEventOutp
 
 
 
-void IShellCasingManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1023b770
+void IShellCasingManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1023b770 // FUNCTION: SHH360 0x82335d78
 {
 	for (int i = 0; i < MAX_SHELL_CASINGS; ++i)
 	{
@@ -189,7 +189,7 @@ void IShellCasingManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10
 
 
 
-void IShellCasingManager::CleanupSingleton() // FUNCTION: SHH 0x1023b7d0
+void IShellCasingManager::CleanupSingleton() // FUNCTION: SHH 0x1023b7d0 // FUNCTION: SHH360 0x82335dc0
 {
 	for (int i = 0; i < MAX_SHELL_CASINGS; ++i)
 	{
@@ -203,14 +203,14 @@ void IShellCasingManager::CleanupSingleton() // FUNCTION: SHH 0x1023b7d0
 
 
 
-void IShellCasingManager::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x1023b830
+void IShellCasingManager::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x1023b830 // FUNCTION: SHH360 0x82334f58
 {
 
 
 }
 
 
-void IShellCasingManager::CreateShellCasing(TResource<TRndModel>& pModelTemplate, const TMatrix4& startMtx, const TVector& startLinVel, const TVector& startAngVel, float cylRadius, float cylHeight, float stopTime, float deathTime, float mass, float friction, float angularDamping, float linearDamping, const TString& sfxName, float minVelForSfx, float restitution) // FUNCTION: SHH 0x1023b840
+void IShellCasingManager::CreateShellCasing(TResource<TRndModel>& pModelTemplate, const TMatrix4& startMtx, const TVector& startLinVel, const TVector& startAngVel, float cylRadius, float cylHeight, float stopTime, float deathTime, float mass, float friction, float angularDamping, float linearDamping, const TString& sfxName, float minVelForSfx, float restitution) // FUNCTION: SHH 0x1023b840 // FUNCTION: SHH360 0x82335e18
 {
 
 	int theOne = m_nextFree;
@@ -238,17 +238,17 @@ void IShellCasingManager::CreateShellCasing(TResource<TRndModel>& pModelTemplate
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1023bd70 ??1TRigidBodyProps@physics@@QAE@XZ
-// FUNCTION: SHH 0x1023c300 ??_EIShellCasingManager@@UAEPAXI@Z
-// FUNCTION: SHH 0x1023c930 ??_E?$TScriptDefTemplate@UIShellCasingManager@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x1023bd70 ??1TRigidBodyProps@physics@@QAE@XZ // FUNCTION: SHH360 0x82334d58
+// FUNCTION: SHH 0x1023c300 ??_EIShellCasingManager@@UAEPAXI@Z // FUNCTION: SHH360 0x823356b8
+// FUNCTION: SHH 0x1023c930 ??_E?$TScriptDefTemplate@UIShellCasingManager@@@@UAEPAXI@Z // STUB: SHH360 0x82335080
 
 
-void TMatrix3::RetrieveScale(TVector* pDst) const { pDst->x = rx.Length(); pDst->y = ry.Length(); pDst->z = rz.Length(); } // FUNCTION: SHH 0x1023c100
-// FUNCTION: SHH 0x1023c340 ?Free@?$TResource@UTRndModel@@@@QAE_N_N@Z
+void TMatrix3::RetrieveScale(TVector* pDst) const { pDst->x = rx.Length(); pDst->y = ry.Length(); pDst->z = rz.Length(); } // FUNCTION: SHH 0x1023c100 // FUNCTION: SHH360 0x82334b88
+// FUNCTION: SHH 0x1023c340 ?Free@?$TResource@UTRndModel@@@@QAE_N_N@Z // STUB: SHH360 0x82335ac8
 template bool TResource<TRndModel>::Free(bool);
-// FUNCTION: SHH 0x1023c5e0 ?CreateInstance@?$TScriptDefTemplate@UIShellCasingManager@@@@UAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x1023c5e0 ?CreateInstance@?$TScriptDefTemplate@UIShellCasingManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82334fa8
 template IInstance* TScriptDefTemplate<IShellCasingManager>::CreateInstance();
-// FUNCTION: SHH 0x1023c760 ?GetTypeInfo@?$TScriptDefTemplate@UIShellCasingManager@@@@UAE?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH 0x1023c760 ?GetTypeInfo@?$TScriptDefTemplate@UIShellCasingManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82335718
 template TTypeInfoPrim TScriptDefTemplate<IShellCasingManager>::GetTypeInfo();
-// FUNCTION: SHH 0x1023c790 ?CreateDefaultInstance@?$TScriptDefTemplate@UIShellCasingManager@@@@MAEPAUIInstance@@XZ
+// FUNCTION: SHH 0x1023c790 ?CreateDefaultInstance@?$TScriptDefTemplate@UIShellCasingManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82335750
 template IInstance* TScriptDefTemplate<IShellCasingManager>::CreateDefaultInstance();

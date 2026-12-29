@@ -88,7 +88,7 @@ unsigned int TTrivialMemoryPool::s_iBytesForSingleSegmentAtScale1; // GLOBAL: SH
 
 
 
-bool TTrivialMemoryPool::SetActive(bool bActive) // FUNCTION: SHH 0x100ff850
+bool TTrivialMemoryPool::SetActive(bool bActive) // FUNCTION: SHH 0x100ff850 // FUNCTION: SHH360 0x82c4a328
 {
 
 	bool bWasActive = false;
@@ -115,7 +115,7 @@ bool TTrivialMemoryPool::SetActive(bool bActive) // FUNCTION: SHH 0x100ff850
 
 
 
-bool TTrivialMemoryPool::Enable() // FUNCTION: SHH 0x100ff9b0
+bool TTrivialMemoryPool::Enable() // FUNCTION: SHH 0x100ff9b0 // FUNCTION: SHH360 0x82c4a428
 {
 
 
@@ -125,7 +125,7 @@ bool TTrivialMemoryPool::Enable() // FUNCTION: SHH 0x100ff9b0
 
 
 
-bool TTrivialMemoryPool::IsEnabled() // FUNCTION: SHH 0x100ff9c0
+bool TTrivialMemoryPool::IsEnabled() // FUNCTION: SHH 0x100ff9c0 // FUNCTION: SHH360 0x82c4a430
 {
 	int threadId = Threading_GetCurrentThreadIndex();
 
@@ -135,7 +135,7 @@ bool TTrivialMemoryPool::IsEnabled() // FUNCTION: SHH 0x100ff9c0
 
 
 
-bool TTrivialMemoryPool::Disable() // FUNCTION: SHH 0x100ff9f0
+bool TTrivialMemoryPool::Disable() // FUNCTION: SHH 0x100ff9f0 // FUNCTION: SHH360 0x82c4a478
 {
 
 
@@ -147,7 +147,7 @@ bool TTrivialMemoryPool::Disable() // FUNCTION: SHH 0x100ff9f0
 
 
 
-void TTrivialMemoryPool::PushMemoryPool(TTrivialMemoryPool* pPool) // FUNCTION: SHH 0x100ffa00
+void TTrivialMemoryPool::PushMemoryPool(TTrivialMemoryPool* pPool) // FUNCTION: SHH 0x100ffa00 // FUNCTION: SHH360 0x82c4b230
 {
 
 
@@ -162,7 +162,7 @@ void TTrivialMemoryPool::PushMemoryPool(TTrivialMemoryPool* pPool) // FUNCTION: 
 
 
 
-void TTrivialMemoryPool::PopMemoryPool() // FUNCTION: SHH 0x100ffa20
+void TTrivialMemoryPool::PopMemoryPool() // FUNCTION: SHH 0x100ffa20 // FUNCTION: SHH360 0x82c4b2a0
 {
 	int threadId = Threading_GetCurrentThreadIndex();
 
@@ -171,7 +171,7 @@ void TTrivialMemoryPool::PopMemoryPool() // FUNCTION: SHH 0x100ffa20
 
 
 
-TTrivialMemoryPool* TTrivialMemoryPool::GetActiveMemoryPool() // FUNCTION: SHH 0x100ffa40
+TTrivialMemoryPool* TTrivialMemoryPool::GetActiveMemoryPool() // FUNCTION: SHH 0x100ffa40 // FUNCTION: SHH360 0x82c4a480
 {
 	int threadId = Threading_GetCurrentThreadIndex();
 
@@ -186,7 +186,7 @@ TTrivialMemoryPool* TTrivialMemoryPool::GetActiveMemoryPool() // FUNCTION: SHH 0
 
 }
 
-int TTrivialMemoryPool::Query_RemainingAllocatablePools() // FUNCTION: SHH 0x100ffa90
+int TTrivialMemoryPool::Query_RemainingAllocatablePools() // FUNCTION: SHH 0x100ffa90 // FUNCTION: SHH360 0x82c4a4f0
 {
 	return MAX_EXISTING_MEM_POOL - s_nBoundedMemory;
 }
@@ -194,7 +194,7 @@ int TTrivialMemoryPool::Query_RemainingAllocatablePools() // FUNCTION: SHH 0x100
 
 
 
-void TTrivialMemoryPool::MeasureMemory(TTrivialMemoryPool* pPool, int iSegment) // FUNCTION: SHH 0x100ffaa0
+void TTrivialMemoryPool::MeasureMemory(TTrivialMemoryPool* pPool, int iSegment) // FUNCTION: SHH 0x100ffaa0 // FUNCTION: SHH360 0x82c4b2c8
 {
 
 	static bool bInitialized = false;
@@ -220,7 +220,7 @@ static int S_Get3DigitFloat(float f) // FUNCTION: SHH 0x10100450 static S_Get3Di
 }
 
 
-void TTrivialMemoryPool::MeasureMemory_Output(const TFileName& filename) // FUNCTION: SHH 0x100ffb00
+void TTrivialMemoryPool::MeasureMemory_Output(const TFileName& filename) // FUNCTION: SHH 0x100ffb00 // STUB: SHH360 0x82c4c058
 {
 
 
@@ -284,7 +284,7 @@ void TTrivialMemoryPool::MeasureMemory_Output(const TFileName& filename) // FUNC
 
 
 
-void TTrivialMemoryPool::PopPoolThreadLink(unsigned int threadId) // FUNCTION: SHH 0x101004a0
+void TTrivialMemoryPool::PopPoolThreadLink(unsigned int threadId) // FUNCTION: SHH 0x101004a0 // FUNCTION: SHH360 0x82c4a560
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_GLOBAL));
 
@@ -315,7 +315,7 @@ void TTrivialMemoryPool::PopPoolThreadLink(unsigned int threadId) // FUNCTION: S
 
 
 
-void TTrivialMemoryPool::PushPoolThreadLink(TTrivialMemoryPool* pPool, unsigned int threadId) // FUNCTION: SHH 0x10100620
+void TTrivialMemoryPool::PushPoolThreadLink(TTrivialMemoryPool* pPool, unsigned int threadId) // FUNCTION: SHH 0x10100620 // FUNCTION: SHH360 0x82c4a610
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_GLOBAL));
 
@@ -332,7 +332,7 @@ void TTrivialMemoryPool::PushPoolThreadLink(TTrivialMemoryPool* pPool, unsigned 
 
 
 
-TTrivialMemoryPool::TTrivialMemoryPool(int uniqueIdentifierIndex, unsigned int absoluteLimit, unsigned int monitoredLimit, eTrivialMemoryPoolUse poolUsageType) // FUNCTION: SHH 0x10100690
+TTrivialMemoryPool::TTrivialMemoryPool(int uniqueIdentifierIndex, unsigned int absoluteLimit, unsigned int monitoredLimit, eTrivialMemoryPoolUse poolUsageType) // FUNCTION: SHH 0x10100690 // STUB: SHH360 0x82c4a678
 {
 	ASSERTMSG((absoluteLimit & 0xF) == 0, TErrorString("Limit must be 16-byte aligned (absolute=%d)", absoluteLimit));
 	ASSERTMSG((monitoredLimit & 0xF) == 0, TErrorString("Limit must be 16-byte aligned (monitored=%d)", monitoredLimit));
@@ -387,7 +387,7 @@ TTrivialMemoryPool::TTrivialMemoryPool(int uniqueIdentifierIndex, unsigned int a
 }
 
 
-TTrivialMemoryPool::TTrivialMemoryPool(int uniqueIdentifierIndex, void* pBaseAddress, void* pTopAddress, unsigned int monitoredLimit, eTrivialMemoryPoolUse poolUsageType) // FUNCTION: SHH 0x10100830
+TTrivialMemoryPool::TTrivialMemoryPool(int uniqueIdentifierIndex, void* pBaseAddress, void* pTopAddress, unsigned int monitoredLimit, eTrivialMemoryPoolUse poolUsageType) // FUNCTION: SHH 0x10100830 // FUNCTION: SHH360 0x82c4a7a0
 {
 	if (poolUsageType == PoolUse_LevelStreaming)
 		m_threadId = Threading_GetCurrentThreadIndex();
@@ -414,7 +414,7 @@ TTrivialMemoryPool::TTrivialMemoryPool(int uniqueIdentifierIndex, void* pBaseAdd
 }
 
 
-TTrivialMemoryPool::~TTrivialMemoryPool() // FUNCTION: SHH 0x101009d0
+TTrivialMemoryPool::~TTrivialMemoryPool() // FUNCTION: SHH 0x101009d0 // FUNCTION: SHH360 0x82c4bf00
 {
 	UnInit();
 }
@@ -424,7 +424,7 @@ TTrivialMemoryPool::~TTrivialMemoryPool() // FUNCTION: SHH 0x101009d0
 
 
 
-void TTrivialMemoryPool::Init() // FUNCTION: SHH 0x101009f0
+void TTrivialMemoryPool::Init() // FUNCTION: SHH 0x101009f0 // STUB: SHH360 0x82c4b338
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_GLOBAL));
 
@@ -447,7 +447,7 @@ void TTrivialMemoryPool::Init() // FUNCTION: SHH 0x101009f0
 }
 
 
-void TTrivialMemoryPool::UnInit() // FUNCTION: SHH 0x10100b50
+void TTrivialMemoryPool::UnInit() // FUNCTION: SHH 0x10100b50 // STUB: SHH360 0x82c4b428
 {
 	TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_GLOBAL));
 
@@ -478,7 +478,7 @@ void TTrivialMemoryPool::UnInit() // FUNCTION: SHH 0x10100b50
 
 
 
-void TTrivialMemoryPool::BeginAsset(const char* pName, bool lookForRepeats) // FUNCTION: SHH 0x10100ca0
+void TTrivialMemoryPool::BeginAsset(const char* pName, bool lookForRepeats) // FUNCTION: SHH 0x10100ca0 // FUNCTION: SHH360 0x82c4a8b0
 {
 	ASSERTMSG(m_initialized, TErrorString("Can't use memory pool (%d) without having initialized - trying to init asset %s", m_overview.m_uniqueIdentifier, pName));
 	ASSERTMSG(m_nAsset < MAX_STREAM_ASSET, "Too many streamed assets in this memory pool. Time to increase MAX_STREAM_ASSET.\n");
@@ -504,7 +504,7 @@ void TTrivialMemoryPool::BeginAsset(const char* pName, bool lookForRepeats) // F
 	}
 }
 
-void TTrivialMemoryPool::EndAsset() // FUNCTION: SHH 0x10100ec0
+void TTrivialMemoryPool::EndAsset() // FUNCTION: SHH 0x10100ec0 // FUNCTION: SHH360 0x82c4aa50
 {
 	ASSERT(m_pCurrentAsset);
 	m_pCurrentAsset = 0;
@@ -512,14 +512,14 @@ void TTrivialMemoryPool::EndAsset() // FUNCTION: SHH 0x10100ec0
 
 
 
-void TTrivialMemoryPool::BeginGroup(const char* pPoolName, const char* pGroupName) // FUNCTION: SHH 0x10100f10
+void TTrivialMemoryPool::BeginGroup(const char* pPoolName, const char* pGroupName) // FUNCTION: SHH 0x10100f10 // FUNCTION: SHH360 0x82c4aaa8
 {
 
 	m_overview.m_pPoolName = pPoolName;
 	m_overview.m_pGroupName = pGroupName;
 }
 
-void TTrivialMemoryPool::EndGroup() // FUNCTION: SHH 0x10100f30
+void TTrivialMemoryPool::EndGroup() // FUNCTION: SHH 0x10100f30 // FUNCTION: SHH360 0x82c4aab8
 {
 	m_overview.m_pPoolName = 0;
 	m_overview.m_pGroupName = 0;
@@ -529,7 +529,7 @@ void TTrivialMemoryPool::EndGroup() // FUNCTION: SHH 0x10100f30
 
 
 
-void TTrivialMemoryPool::VerifyListHealth() // FUNCTION: SHH 0x10100f50
+void TTrivialMemoryPool::VerifyListHealth() // FUNCTION: SHH 0x10100f50 // FUNCTION: SHH360 0x82c4aac8
 {
 
 
@@ -574,7 +574,7 @@ void TTrivialMemoryPool::VerifyListHealth() // FUNCTION: SHH 0x10100f50
 
 
 
-void TTrivialMemoryPool::MoveToAllocList(TTrivialMemoryPool::TAllocationNode* pNode) // FUNCTION: SHH 0x10100f60
+void TTrivialMemoryPool::MoveToAllocList(TTrivialMemoryPool::TAllocationNode* pNode) // FUNCTION: SHH 0x10100f60 // FUNCTION: SHH360 0x82c4aad0
 {
 
 
@@ -602,14 +602,14 @@ void TTrivialMemoryPool::MoveToAllocList(TTrivialMemoryPool::TAllocationNode* pN
 
 
 
-void TTrivialMemoryPool::MoveToFreeList(TTrivialMemoryPool::TAllocationNode* pNode) // FUNCTION: SHH 0x10101030
+void TTrivialMemoryPool::MoveToFreeList(TTrivialMemoryPool::TAllocationNode* pNode) // FUNCTION: SHH 0x10101030 // FUNCTION: SHH360 0x82c4ab48
 {
 	ASSERT(0);
 }
 
 
 
-TTrivialMemoryPool::TAllocationNode* TTrivialMemoryPool::FindFreeListPeg(TTrivialMemoryPool::TAllocationNode* pNode) // FUNCTION: SHH 0x10101070
+TTrivialMemoryPool::TAllocationNode* TTrivialMemoryPool::FindFreeListPeg(TTrivialMemoryPool::TAllocationNode* pNode) // FUNCTION: SHH 0x10101070 // FUNCTION: SHH360 0x82c4ab60
 {
 
 
@@ -630,7 +630,7 @@ TTrivialMemoryPool::TAllocationNode* TTrivialMemoryPool::FindFreeListPeg(TTrivia
 
 
 
-void TTrivialMemoryPool::ConsolidateFreeNode(TTrivialMemoryPool::TAllocationNode* pFreeNode) // FUNCTION: SHH 0x101010c0
+void TTrivialMemoryPool::ConsolidateFreeNode(TTrivialMemoryPool::TAllocationNode* pFreeNode) // FUNCTION: SHH 0x101010c0 // FUNCTION: SHH360 0x82c4aba0
 {
 	TAllocationNode* pPeg = FindFreeListPeg(pFreeNode);
 
@@ -733,7 +733,7 @@ void TTrivialMemoryPool::ConsolidateFreeNode(TTrivialMemoryPool::TAllocationNode
 
 
 
-void* TTrivialMemoryPool::AllocateFromPool(unsigned int size, int alignment) // FUNCTION: SHH 0x10101320
+void* TTrivialMemoryPool::AllocateFromPool(unsigned int size, int alignment) // FUNCTION: SHH 0x10101320 // FUNCTION: SHH360 0x82c4bf08
 {
 
 
@@ -747,7 +747,7 @@ void* TTrivialMemoryPool::AllocateFromPool(unsigned int size, int alignment) // 
 
 
 #define IN_RANGE(ptr, len) (reinterpret_cast<unsigned char*>(ptr) >= static_cast<unsigned char*>(m_overview.m_preAssignedAddress) && reinterpret_cast<unsigned char*>(ptr) + (len) < static_cast<unsigned char*>(m_overview.m_preAssignedAddress) + m_overview.m_absoluteLimit)
-void* TTrivialMemoryPool::AllocateFromPool_Tracked(unsigned int size, int alignment) // FUNCTION: SHH 0x10101360
+void* TTrivialMemoryPool::AllocateFromPool_Tracked(unsigned int size, int alignment) // FUNCTION: SHH 0x10101360 // FUNCTION: SHH360 0x82c4b520
 {
 	ASSERTMSG(m_initialized, TErrorString("Can't use memory pool %d without having initialized it (allocation, size=%d)", m_overview.m_uniqueIdentifier, size));
 	ASSERTMSG(alignment >= 4, "Alignment must be >= 4");
@@ -919,7 +919,7 @@ void* TTrivialMemoryPool::AllocateFromPool_Tracked(unsigned int size, int alignm
 
 
 
-void* TTrivialMemoryPool::AllocateFromPool_UnTracked(unsigned int size, int alignment) // FUNCTION: SHH 0x10101ad0
+void* TTrivialMemoryPool::AllocateFromPool_UnTracked(unsigned int size, int alignment) // FUNCTION: SHH 0x10101ad0 // FUNCTION: SHH360 0x82c4ba20
 {
 	ASSERTMSG(m_initialized, TErrorString("Can't use memory pool %d without having initialized it (allocation, size=%d)", m_overview.m_uniqueIdentifier, size));
 
@@ -1099,7 +1099,7 @@ void* TTrivialMemoryPool::AllocateFromPool_UnTracked(unsigned int size, int alig
 	return 0;
 }
 
-bool TTrivialMemoryPool::PoolAllowsFree() // FUNCTION: SHH 0x101021b0
+bool TTrivialMemoryPool::PoolAllowsFree() // FUNCTION: SHH 0x101021b0 // FUNCTION: SHH360 0x82c4ad90
 {
 	switch (m_overview.m_poolUseType)
 	{
@@ -1116,7 +1116,7 @@ bool TTrivialMemoryPool::PoolAllowsFree() // FUNCTION: SHH 0x101021b0
 
 
 
-bool TTrivialMemoryPool::FreeFromPool(void* pData) // FUNCTION: SHH 0x101021e0
+bool TTrivialMemoryPool::FreeFromPool(void* pData) // FUNCTION: SHH 0x101021e0 // FUNCTION: SHH360 0x82c4adc0
 {
 
 
@@ -1210,7 +1210,7 @@ bool TTrivialMemoryPool::FreeFromPool(void* pData) // FUNCTION: SHH 0x101021e0
 
 
 }
-void* TTrivialMemoryPool::Allocate(unsigned int size, int alignment) // FUNCTION: SHH 0x101023d0
+void* TTrivialMemoryPool::Allocate(unsigned int size, int alignment) // FUNCTION: SHH 0x101023d0 // FUNCTION: SHH360 0x82c4bf48
 {
 	int threadId = Threading_GetCurrentThreadIndex();
 	// NOTE: The original also reads the count for the indexed thread lookup.
@@ -1239,7 +1239,7 @@ void* TTrivialMemoryPool::Allocate(unsigned int size, int alignment) // FUNCTION
 
 
 
-bool TTrivialMemoryPool::Free(void* pData) // FUNCTION: SHH 0x101024c0
+bool TTrivialMemoryPool::Free(void* pData) // FUNCTION: SHH 0x101024c0 // FUNCTION: SHH360 0x82c4af38
 {
 
 	int threadId = Threading_GetCurrentThreadIndex();
@@ -1271,7 +1271,7 @@ bool TTrivialMemoryPool::Free(void* pData) // FUNCTION: SHH 0x101024c0
 
 
 
-void TTrivialMemoryPool::Reset() // FUNCTION: SHH 0x101025b0
+void TTrivialMemoryPool::Reset() // FUNCTION: SHH 0x101025b0 // STUB: SHH360 0x82c4aff0
 {
 	m_overview.Reset();
 	m_pAllocList = 0;
@@ -1293,37 +1293,37 @@ void TTrivialMemoryPool::Reset() // FUNCTION: SHH 0x101025b0
 
 
 
-unsigned int TTrivialMemoryPool::Query_BytesUsed() const // FUNCTION: SHH 0x10102600
+unsigned int TTrivialMemoryPool::Query_BytesUsed() const // FUNCTION: SHH 0x10102600 // FUNCTION: SHH360 0x82c4b070
 {
 	return m_overview.m_bytesUsed_IncludingAlignment;
 }
 
 
-unsigned int TTrivialMemoryPool::Query_BytesBudget() const // FUNCTION: SHH 0x10102620
+unsigned int TTrivialMemoryPool::Query_BytesBudget() const // FUNCTION: SHH 0x10102620 // FUNCTION: SHH360 0x82c4b078
 {
 	return m_overview.m_monitoredLimit;
 }
 
 
-unsigned int TTrivialMemoryPool::Query_AllocatedSize() const // FUNCTION: SHH 0x10102640
+unsigned int TTrivialMemoryPool::Query_AllocatedSize() const // FUNCTION: SHH 0x10102640 // FUNCTION: SHH360 0x82c4b080
 {
 	return m_overview.m_absoluteLimit;
 }
 
 
-unsigned int TTrivialMemoryPool::Query_Allocations() const // FUNCTION: SHH 0x10102660
+unsigned int TTrivialMemoryPool::Query_Allocations() const // FUNCTION: SHH 0x10102660 // FUNCTION: SHH360 0x82c4b088
 {
 	return m_overview.m_allocations;
 }
 
 
-unsigned int TTrivialMemoryPool::Query_Frees() const // FUNCTION: SHH 0x10102680
+unsigned int TTrivialMemoryPool::Query_Frees() const // FUNCTION: SHH 0x10102680 // FUNCTION: SHH360 0x82c4b090
 {
 	return m_overview.m_frees;
 }
 
 
-float TTrivialMemoryPool::Query_Efficiency() const // FUNCTION: SHH 0x101026a0
+float TTrivialMemoryPool::Query_Efficiency() const // FUNCTION: SHH 0x101026a0 // FUNCTION: SHH360 0x82c4b098
 {
 	if (!m_overview.m_bytesUsed_IncludingAlignment)
 		return 1.0f;
@@ -1332,21 +1332,21 @@ float TTrivialMemoryPool::Query_Efficiency() const // FUNCTION: SHH 0x101026a0
 }
 
 
-float TTrivialMemoryPool::Query_ToBudget() const // FUNCTION: SHH 0x101026f0
+float TTrivialMemoryPool::Query_ToBudget() const // FUNCTION: SHH 0x101026f0 // FUNCTION: SHH360 0x82c4b0e0
 {
 	return static_cast<float>(m_overview.m_bytesUsed_IncludingAlignment) / static_cast<float>(m_overview.m_monitoredLimit);
 }
 
 
 
-unsigned int TTrivialMemoryPool::Query_MinimumSize() const // FUNCTION: SHH 0x10102730
+unsigned int TTrivialMemoryPool::Query_MinimumSize() const // FUNCTION: SHH 0x10102730 // FUNCTION: SHH360 0x82c4b110
 {
 	return m_overview.m_measurePeakUsed;
 }
 
 
 
-bool TTrivialMemoryPool::Query_FailedToAllocate() // FUNCTION: SHH 0x10102750
+bool TTrivialMemoryPool::Query_FailedToAllocate() // FUNCTION: SHH 0x10102750 // FUNCTION: SHH360 0x82c4b118
 {
 
 
@@ -1356,7 +1356,7 @@ bool TTrivialMemoryPool::Query_FailedToAllocate() // FUNCTION: SHH 0x10102750
 
 
 
-void TTrivialMemoryPool::InitializeMemory(void* pData, int size, int sizeIncludingAlignment) // FUNCTION: SHH 0x101027a0
+void TTrivialMemoryPool::InitializeMemory(void* pData, int size, int sizeIncludingAlignment) // FUNCTION: SHH 0x101027a0 // FUNCTION: SHH360 0x82c4b168
 {
 	unsigned int endOffset = static_cast<char*>(pData) - static_cast<char*>(m_pRawBlock) + size;
 	if (endOffset > m_overview.m_monitoredLimit)

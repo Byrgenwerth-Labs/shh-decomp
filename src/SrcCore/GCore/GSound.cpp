@@ -29,12 +29,12 @@
 
 
 
-GSound::GSound() // FUNCTION: SHH 0x104b1130
+GSound::GSound() // FUNCTION: SHH 0x104b1130 // FUNCTION: SHH360 0x824ee308
 	: mObjectId(0), mHandle(0), mszCueAndSoundBankName(""), mszSoundBankName(""), mszCueName(""),
 	  mbSoundMoves(true), mbIs3D(true), mbPositionInitialised(false), m_pFadeCtrl(0)
 {
 }
-GSound::~GSound() // FUNCTION: SHH 0x104b11f0
+GSound::~GSound() // FUNCTION: SHH 0x104b11f0 // FUNCTION: SHH360 0x824ee388
 {
 	if (IAudioManager::GetSingleton()->IsRegistered(this))
 		IAudioManager::GetSingleton()->UnRegister(this);
@@ -43,7 +43,7 @@ GSound::~GSound() // FUNCTION: SHH 0x104b11f0
 }
 
 
-bool GSound::Init(const char* szSoundBankName, const char* szCueName) // FUNCTION: SHH 0x104b12a0
+bool GSound::Init(const char* szSoundBankName, const char* szCueName) // FUNCTION: SHH 0x104b12a0 // FUNCTION: SHH360 0x824ef680
 {
 	mszSoundBankName.Set(szSoundBankName);
 	mszCueName.Set(szCueName);
@@ -51,14 +51,14 @@ bool GSound::Init(const char* szSoundBankName, const char* szCueName) // FUNCTIO
 }
 
 
-bool GSound::Init(TScriptDef* pObjectScriptDef, const char* szCueName) // FUNCTION: SHH 0x104b12e0
+bool GSound::Init(TScriptDef* pObjectScriptDef, const char* szCueName) // FUNCTION: SHH 0x104b12e0 // FUNCTION: SHH360 0x824ef828
 {
 	TString cueName(szCueName);
 	return Init(pObjectScriptDef, cueName);
 }
 
 
-bool GSound::Init(TScriptDef* pObjectScriptDef, const TString& szCueName) // FUNCTION: SHH 0x104b1350
+bool GSound::Init(TScriptDef* pObjectScriptDef, const TString& szCueName) // FUNCTION: SHH 0x104b1350 // FUNCTION: SHH360 0x824ef6d0
 {
 	if (!pObjectScriptDef || szCueName.IsEmpty())
 		return false;
@@ -68,7 +68,7 @@ bool GSound::Init(TScriptDef* pObjectScriptDef, const TString& szCueName) // FUN
 }
 
 
-bool GSound::Init(const TString& szCueName) // FUNCTION: SHH 0x104b1400
+bool GSound::Init(const TString& szCueName) // FUNCTION: SHH 0x104b1400 // FUNCTION: SHH360 0x824ef780
 {
 	if (szCueName.IsEmpty())
 		return false;
@@ -78,7 +78,7 @@ bool GSound::Init(const TString& szCueName) // FUNCTION: SHH 0x104b1400
 }
 
 
-bool GSound::Init() // FUNCTION: SHH 0x104b14b0
+bool GSound::Init() // FUNCTION: SHH 0x104b14b0 // FUNCTION: SHH360 0x824ef318
 {
 	if (mszCueName.IsEmpty() && mszSoundBankName.IsEmpty())
 	{
@@ -138,14 +138,14 @@ bool GSound::Init() // FUNCTION: SHH 0x104b14b0
 
 
 
-void GSound::LinkToObject(int objectID) // FUNCTION: SHH 0x104b1a30
+void GSound::LinkToObject(int objectID) // FUNCTION: SHH 0x104b1a30 // FUNCTION: SHH360 0x824ef158
 {
 	mObjectId = objectID;
 	Set3D(true);
 }
 
 
-void GSound::Prop_Serialize(TScriptDef* pScriptDef, unsigned short flags) // FUNCTION: SHH 0x104b1a50
+void GSound::Prop_Serialize(TScriptDef* pScriptDef, unsigned short flags) // FUNCTION: SHH 0x104b1a50 // FUNCTION: SHH360 0x824ee410
 {
 	pScriptDef->Prop_AddSnd("Sound", "", "", mszCueAndSoundBankName, flags)->nSlayEdPropType |= 2;
 	pScriptDef->Prop_AddBool("3D ?", mbIs3D, 0)->SetHelpText("Whether the sound is 3D positioned and spatializes to the objects position, or whether it just plays 2D.")->nSlayEdPropType = 2;
@@ -159,7 +159,7 @@ void GSound::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& __formal) // FUNCTI
 }
 
 
-void GSound::Update(float fElapsed) // FUNCTION: SHH 0x104b1b40
+void GSound::Update(float fElapsed) // FUNCTION: SHH 0x104b1b40 // FUNCTION: SHH360 0x824ef1c8
 {
 
 	if (m_pFadeCtrl &&
@@ -197,7 +197,7 @@ void GSound::Update(float fElapsed) // FUNCTION: SHH 0x104b1b40
 }
 
 
-void GSound::GetDebugVolumeString(TString& str) // FUNCTION: SHH 0x104b1c50
+void GSound::GetDebugVolumeString(TString& str) // FUNCTION: SHH 0x104b1c50 // FUNCTION: SHH360 0x824ee9d0
 {
 	if (IsPlaying() || IsPaused())
 	{
@@ -217,7 +217,7 @@ void GSound::GetDebugVolumeString(TString& str) // FUNCTION: SHH 0x104b1c50
 }
 
 
-bool GSound::Play() // FUNCTION: SHH 0x104b1cf0
+bool GSound::Play() // FUNCTION: SHH 0x104b1cf0 // FUNCTION: SHH360 0x824eea60
 {
 	if (IsValid() &&
 
@@ -262,7 +262,7 @@ bool GSound::Play() // FUNCTION: SHH 0x104b1cf0
 
 
 
-bool GSound::Play(float fVolume) // FUNCTION: SHH 0x104b1ed0
+bool GSound::Play(float fVolume) // FUNCTION: SHH 0x104b1ed0 // FUNCTION: SHH360 0x824eebd0
 {
 	if (IsValid())
 	{
@@ -296,7 +296,7 @@ bool GSound::Play(float fVolume) // FUNCTION: SHH 0x104b1ed0
 }
 
 
-bool GSound::Restart(float fVolume) // FUNCTION: SHH 0x104b2010
+bool GSound::Restart(float fVolume) // FUNCTION: SHH 0x104b2010 // FUNCTION: SHH360 0x824eece8
 {
 	if (TSoundAPI::GetSingleton()->Restart(mHandle, mszCueName, fVolume))
 	{
@@ -334,7 +334,7 @@ bool GSound::Restart(float fVolume) // FUNCTION: SHH 0x104b2010
 	return false;
 }
 
-void GSound::Set3D(const bool bIs3D) // FUNCTION: SHH 0x104b21d0
+void GSound::Set3D(const bool bIs3D) // FUNCTION: SHH 0x104b21d0 // FUNCTION: SHH360 0x824eee40
 {
 	mbIs3D = bIs3D;
 	if (IsValid())
@@ -345,7 +345,7 @@ void GSound::Set3D(const bool bIs3D) // FUNCTION: SHH 0x104b21d0
 }
 
 
-void GSound::Set3DPosition(const TMatrix4& position) // FUNCTION: SHH 0x104b2210 // The warning expression emits a different set of temporaries.
+void GSound::Set3DPosition(const TMatrix4& position) // FUNCTION: SHH 0x104b2210 // The warning expression emits a different set of temporaries. // FUNCTION: SHH360 0x824ee4f8
 {
 	if (TSoundAPI::GetSingleton()->IsValidSoundHandle(mHandle))
 	{
@@ -362,25 +362,25 @@ void GSound::Set3DPosition(const TMatrix4& position) // FUNCTION: SHH 0x104b2210
 }
 
 
-void GSound::InvalidateHandle() // FUNCTION: SHH 0x104b2320
+void GSound::InvalidateHandle() // FUNCTION: SHH 0x104b2320 // FUNCTION: SHH360 0x824ee5b8
 {
 	mHandle = TSoundAPI::GetSingleton()->PrepareSound(mszSoundBankName, mszCueName, mbIs3D);
 }
 
 
-float GSound::GetElapsedTimeSincePlay() // FUNCTION: SHH 0x104b2360
+float GSound::GetElapsedTimeSincePlay() // FUNCTION: SHH 0x104b2360 // FUNCTION: SHH360 0x824ee5f8
 {
 	return TSoundAPI::GetSingleton()->GetPlayOffset(mHandle);
 }
 
 
-bool GSound::IsValid() const // FUNCTION: SHH 0x104b2380
+bool GSound::IsValid() const // FUNCTION: SHH 0x104b2380 // FUNCTION: SHH360 0x824ee630
 {
 	return TSoundAPI::GetSingleton()->IsValidSoundHandle(mHandle);
 }
 
 
-void GSound::Stop() // FUNCTION: SHH 0x104b23a0
+void GSound::Stop() // FUNCTION: SHH 0x104b23a0 // FUNCTION: SHH360 0x824eee90
 {
 	TSoundAPI::GetSingleton()->StopSound(mHandle, 0);
 	if (m_pFadeCtrl)
@@ -388,31 +388,31 @@ void GSound::Stop() // FUNCTION: SHH 0x104b23a0
 }
 
 
-bool GSound::IsPlaying() // FUNCTION: SHH 0x104b23e0
+bool GSound::IsPlaying() // FUNCTION: SHH 0x104b23e0 // FUNCTION: SHH360 0x824ee668
 {
 	return TSoundAPI::GetSingleton()->IsSoundPlaying(mHandle);
 }
 
 
-bool GSound::IsPreparing() // FUNCTION: SHH 0x104b2400
+bool GSound::IsPreparing() // FUNCTION: SHH 0x104b2400 // FUNCTION: SHH360 0x824ee6a0
 {
 	return TSoundAPI::GetSingleton()->IsSoundPreparing(mHandle);
 }
 
 
-bool GSound::IsPaused() // FUNCTION: SHH 0x104b2420
+bool GSound::IsPaused() // FUNCTION: SHH 0x104b2420 // FUNCTION: SHH360 0x824ee6d8
 {
 	return TSoundAPI::GetSingleton()->IsSoundPaused(mHandle);
 }
 
 
-bool GSound::IsStopped() // FUNCTION: SHH 0x104b2440
+bool GSound::IsStopped() // FUNCTION: SHH 0x104b2440 // FUNCTION: SHH360 0x824ee710
 {
 	return TSoundAPI::GetSingleton()->IsSoundStopped(mHandle);
 }
 
 
-void GSound::SetVolume(float fVolume) // FUNCTION: SHH 0x104b2460
+void GSound::SetVolume(float fVolume) // FUNCTION: SHH 0x104b2460 // FUNCTION: SHH360 0x824ee748
 {
 	if (IsValid())
 		TSoundAPI::GetSingleton()->SetSoundVolume(mHandle, fVolume);
@@ -421,21 +421,21 @@ void GSound::SetVolume(float fVolume) // FUNCTION: SHH 0x104b2460
 }
 
 
-void GSound::SetFadeControl(TSoundFadeCtrl* pFadeCtrl) // FUNCTION: SHH 0x104b24a0
+void GSound::SetFadeControl(TSoundFadeCtrl* pFadeCtrl) // FUNCTION: SHH 0x104b24a0 // FUNCTION: SHH360 0x824ee7b8
 {
 	m_pFadeCtrl = pFadeCtrl;
 }
 
 
 
-void GSound::SetCueAndSoundBankName(const char* szCueAndSoundBankName) // FUNCTION: SHH 0x104b24c0
+void GSound::SetCueAndSoundBankName(const char* szCueAndSoundBankName) // FUNCTION: SHH 0x104b24c0 // FUNCTION: SHH360 0x824ee7c0
 {
 	mszCueAndSoundBankName.Set(szCueAndSoundBankName);
 }
 
 
 
-TSoundFadeCtrl::TSoundFadeCtrl() // FUNCTION: SHH 0x104b24e0
+TSoundFadeCtrl::TSoundFadeCtrl() // FUNCTION: SHH 0x104b24e0 // FUNCTION: SHH360 0x824eef00
 {
 	m_Type = FT_EQUALPOWER;
 	m_fDuration = 0.0f;
@@ -445,7 +445,7 @@ TSoundFadeCtrl::TSoundFadeCtrl() // FUNCTION: SHH 0x104b24e0
 }
 
 
-void TSoundFadeCtrl::Reset() // FUNCTION: SHH 0x104b2530
+void TSoundFadeCtrl::Reset() // FUNCTION: SHH 0x104b2530 // FUNCTION: SHH360 0x824ee7c8
 {
 	m_State = FCS_READY;
 	m_fElapsed = 0.0f;
@@ -453,7 +453,7 @@ void TSoundFadeCtrl::Reset() // FUNCTION: SHH 0x104b2530
 }
 
 
-void TSoundFadeCtrl::BeginFade(float fDuration, TSoundFadeCtrl::FadeType Type, bool bFadeOut) // FUNCTION: SHH 0x104b2570
+void TSoundFadeCtrl::BeginFade(float fDuration, TSoundFadeCtrl::FadeType Type, bool bFadeOut) // FUNCTION: SHH 0x104b2570 // FUNCTION: SHH360 0x824eef38
 {
 	ASSERT(fDuration > 0.0f);
 	if (fDuration > 0.0f)
@@ -493,7 +493,7 @@ void TSoundFadeCtrl::BeginFade(float fDuration, TSoundFadeCtrl::FadeType Type, b
 }
 
 
-TSoundFadeCtrl::FadeCtrlState TSoundFadeCtrl::Update(float fTimeElapsed) // FUNCTION: SHH 0x104b26a0
+TSoundFadeCtrl::FadeCtrlState TSoundFadeCtrl::Update(float fTimeElapsed) // FUNCTION: SHH 0x104b26a0 // FUNCTION: SHH360 0x824ef050
 {
 	if (m_State == FCS_FADING_OUT || m_State == FCS_FADING_IN)
 	{
@@ -537,7 +537,7 @@ TSoundFadeCtrl::FadeCtrlState TSoundFadeCtrl::Update(float fTimeElapsed) // FUNC
 
 
 
-void TSoundFadeCtrl::CalcFadeInTimeOffset() // FUNCTION: SHH 0x104b27e0
+void TSoundFadeCtrl::CalcFadeInTimeOffset() // FUNCTION: SHH 0x104b27e0 // STUB: SHH360 0x824ee7f0
 {
 	float fFadeAmount;
 
@@ -558,7 +558,7 @@ void TSoundFadeCtrl::CalcFadeInTimeOffset() // FUNCTION: SHH 0x104b27e0
 
 
 
-void TSoundFadeCtrl::CalcFadeOutTimeOffset() // FUNCTION: SHH 0x104b2850
+void TSoundFadeCtrl::CalcFadeOutTimeOffset() // FUNCTION: SHH 0x104b2850 // STUB: SHH360 0x824ee870
 {
 	float fFadeAmount;
 
@@ -584,7 +584,7 @@ void TSoundFadeCtrl::CalcFadeOutTimeOffset() // FUNCTION: SHH 0x104b2850
 
 
 
-void TSoundFadeCtrl::CalcFadeInVolume(float fFadeAmount) // FUNCTION: SHH 0x104b28d0
+void TSoundFadeCtrl::CalcFadeInVolume(float fFadeAmount) // FUNCTION: SHH 0x104b28d0 // FUNCTION: SHH360 0x824ee908
 {
 	switch (m_Type)
 	{
@@ -602,7 +602,7 @@ void TSoundFadeCtrl::CalcFadeInVolume(float fFadeAmount) // FUNCTION: SHH 0x104b
 
 
 
-void TSoundFadeCtrl::CalcFadeOutVolume(float fFadeAmount) // FUNCTION: SHH 0x104b2920
+void TSoundFadeCtrl::CalcFadeOutVolume(float fFadeAmount) // FUNCTION: SHH 0x104b2920 // FUNCTION: SHH360 0x824ee970
 {
 	switch (m_Type)
 	{

@@ -39,7 +39,7 @@ struct TFootstepManager
 		{
 			struct TRule
 			{
-				TRule() : m_pFX(0) {} // FUNCTION: SHH 0x10598770 // The constructor and its callers need byte verification.
+				TRule() : m_pFX(0) {} // FUNCTION: SHH 0x10598770 // The constructor and its callers need byte verification. // FUNCTION: SHH360 0x82585240
 				void Init(TFootstepManager* pManager);
 				void XML_Serialize(TXMLPropertyFormatter& f);
 				TString m_soundCueName;
@@ -56,7 +56,7 @@ struct TFootstepManager
 				TIDString mName;
 			};
 			void Init(TFootstepManager* pManager);
-			bool ContainsMaterial(const TIDString& materialName) const // FUNCTION: SHH 0x10595b20
+			bool ContainsMaterial(const TIDString& materialName) const // FUNCTION: SHH 0x10595b20 // STUB: SHH360 0x82586640
 			{
 				for (int i = 0; i < m_materials.Length(); ++i)
 				{

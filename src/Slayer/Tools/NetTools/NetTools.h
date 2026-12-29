@@ -12,7 +12,7 @@ namespace ip
 {
 	TIPAddress GetHostByName(const char* hostName);
 	TString GetHostByAddress(const TIPAddress& addr);
-	inline TIPAddress None() { return TIPAddress::Parse("0.0.0.0"); } // FUNCTION: SHH 0x111b86d0
+	inline TIPAddress None() { return TIPAddress::Parse("0.0.0.0"); } // FUNCTION: SHH 0x111b86d0 // STUB: SHH360 0x829f5da0
 }
 }
 

@@ -4,7 +4,7 @@
 #include "RndClothMeshData.h"
 #include "../../../Standard/StdDynArray.hpp"
 
-TRndClothMeshData::TRndClothMeshData() // FUNCTION: SHH 0x1102f010
+TRndClothMeshData::TRndClothMeshData() // FUNCTION: SHH 0x1102f010 // FUNCTION: SHH360 0x8285a6f8
 	: AutoBiasCompute(true), SkipDisjointGeometryValidation(false), SkipAttatchmentDistanceComputation(false),
 	  BuildEdgeConstraintsForBoundVertPairs(false), StitchUpSeams(false), IsClothMeshActive(true),
 	  NumIterations(1), Gravity(-1.0f), Damping(0.9997999f), TimeStep(0.25f), Stiffness(0.45f),
@@ -24,7 +24,7 @@ TRndClothMeshData::TRndClothMeshData() // FUNCTION: SHH 0x1102f010
 	WindDirection = TVector(0.0f, 0.0f, 0.0f);
 }
 
-TRndClothMeshData::~TRndClothMeshData() // FUNCTION: SHH 0x1102f2e0
+TRndClothMeshData::~TRndClothMeshData() // FUNCTION: SHH 0x1102f2e0 // FUNCTION: SHH360 0x8285ceb8
 {
 	ClearDataArrays();
 }
@@ -64,7 +64,7 @@ TRndClothMeshData::~TRndClothMeshData() // FUNCTION: SHH 0x1102f2e0
 
 
 
-void TRndClothMeshData::ClearDataArrays() // FUNCTION: SHH 0x1102f400
+void TRndClothMeshData::ClearDataArrays() // FUNCTION: SHH 0x1102f400 // FUNCTION: SHH360 0x8285ca10
 {
 	Vertices.Clear();
 	Triangles.Clear();
@@ -254,7 +254,7 @@ static TArchive& operator<<(TArchive& archive, TRndClothMeshData_TaperedCapsule&
 
 
 
-void TRndClothMeshData::SaveToArchive(TArchive& archive) // FUNCTION: SHH 0x1102f720
+void TRndClothMeshData::SaveToArchive(TArchive& archive) // FUNCTION: SHH 0x1102f720 // FUNCTION: SHH360 0x828574b8
 {
 	unsigned int tag = RNDTCLOTHMESHDATA_MAKE_TAG('C', 'L', 'T', 'H');
 	archive << tag;
@@ -377,7 +377,7 @@ void TRndClothMeshData::SaveToArchive(TArchive& archive) // FUNCTION: SHH 0x1102
 
 
 
-void TRndClothMeshData::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110303c0
+void TRndClothMeshData::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110303c0 // FUNCTION: SHH360 0x8285b560
 {
 	unsigned int tag;
 	archive << tag;

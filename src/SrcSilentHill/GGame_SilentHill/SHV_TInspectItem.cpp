@@ -1,11 +1,11 @@
 #include "SHV_TInspectItem.h"
 
 
-TInspectItem::TInspectItem() : m_input(INPUT_NONE), m_bPerformingAction(false) // FUNCTION: SHH 0x10ee3e20
+TInspectItem::TInspectItem() : m_input(INPUT_NONE), m_bPerformingAction(false) // FUNCTION: SHH 0x10ee3e20 // STUB: SHH360 0x82ba5640
 {
 }
 
-void TInspectItem::Init(IInstancePtr<IObject> pItem, float depth, float xRotation, float yRotation, float zRotation, bool bInspectFromInventory) // FUNCTION: SHH 0x10ee3e50
+void TInspectItem::Init(IInstancePtr<IObject> pItem, float depth, float xRotation, float yRotation, float zRotation, bool bInspectFromInventory) // FUNCTION: SHH 0x10ee3e50 // STUB: SHH360 0x82ba5598
 {
 	m_InspectStateMachine.SetFocusPoint(0);
 	m_InspectStateMachine.SetObject(pItem);
@@ -17,7 +17,7 @@ void TInspectItem::Init(IInstancePtr<IObject> pItem, float depth, float xRotatio
 	m_InspectStateMachine.SetObjectRotation(xRotation, yRotation);
 }
 
-bool TInspectItem::Tick(float elapsed) // FUNCTION: SHH 0x10ee3f20
+bool TInspectItem::Tick(float elapsed) // FUNCTION: SHH 0x10ee3f20 // STUB: SHH360 0x82ba54d0
 {
 	if (m_bPerformingAction)
 	{
@@ -42,46 +42,46 @@ bool TInspectItem::Tick(float elapsed) // FUNCTION: SHH 0x10ee3f20
 	return m_bPerformingAction;
 }
 
-bool TInspectItem::IsPerformingAction() const // FUNCTION: SHH 0x10ee3fb0
+bool TInspectItem::IsPerformingAction() const // FUNCTION: SHH 0x10ee3fb0 // FUNCTION: SHH360 0x82ba5410
 {
 	return m_bPerformingAction;
 }
 
-void TInspectItem::StartInspect() // FUNCTION: SHH 0x10ee3fd0
+void TInspectItem::StartInspect() // FUNCTION: SHH 0x10ee3fd0 // FUNCTION: SHH360 0x82ba5418
 {
 	m_InspectStateMachine.StartState();
 	m_bPerformingAction = true;
 }
 
-void TInspectItem::PlayerInput_Action() // FUNCTION: SHH 0x10ee4000
+void TInspectItem::PlayerInput_Action() // FUNCTION: SHH 0x10ee4000 // FUNCTION: SHH360 0x82ba5460
 {
 	m_input = INPUT_ACTION;
 }
 
-void TInspectItem::PlayerInput_Back() // FUNCTION: SHH 0x10ee4020
+void TInspectItem::PlayerInput_Back() // FUNCTION: SHH 0x10ee4020 // FUNCTION: SHH360 0x82ba5470
 {
 	m_input = INPUT_BACK;
 }
 
-void TInspectItem::SystemInput_Interrupt() // FUNCTION: SHH 0x10ee4040
+void TInspectItem::SystemInput_Interrupt() // FUNCTION: SHH 0x10ee4040 // FUNCTION: SHH360 0x82ba5480
 {
 	m_input = INPUT_INTERRUPT;
 }
 
 
 
-bool TInspectItem::IsActionDone() // FUNCTION: SHH 0x10ee4060
+bool TInspectItem::IsActionDone() // FUNCTION: SHH 0x10ee4060 // FUNCTION: SHH360 0x82ba5490
 {
 	bool bDone = m_InspectStateMachine.IsDone();
 	return bDone;
 }
 
-void TInspectItem::CompleteAction() // FUNCTION: SHH 0x10ee4090
+void TInspectItem::CompleteAction() // FUNCTION: SHH 0x10ee4090 // FUNCTION: SHH360 0x82ba54a8
 {
 	m_bPerformingAction = false;
 }
 
-bool TInspectItem::CheckForExternalActions() // FUNCTION: SHH 0x10ee40b0
+bool TInspectItem::CheckForExternalActions() // FUNCTION: SHH 0x10ee40b0 // STUB: SHH360 0x82ba54b8
 {
 	return m_InspectStateMachine.CheckForExternalActions();
 }

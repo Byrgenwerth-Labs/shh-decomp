@@ -17,7 +17,7 @@
 
 
 
-TKeyframe::TKeyframe() // FUNCTION: SHH 0x103288f0
+TKeyframe::TKeyframe() // FUNCTION: SHH 0x103288f0 // FUNCTION: SHH360 0x823f57a8
 {
 	m_nInterpolationType = typeLinear;
 	m_bLoop = false;
@@ -34,13 +34,13 @@ TKeyframe::TKeyframe() // FUNCTION: SHH 0x103288f0
 
 
 
-void TKeyframe::InitKeyframeAnimation() // FUNCTION: SHH 0x10328a50
+void TKeyframe::InitKeyframeAnimation() // FUNCTION: SHH 0x10328a50 // FUNCTION: SHH360 0x823f3368
 {
 	SetKeyframeTime(0.0f);
 	m_nLastKeyIndex = -1;
 }
 
-void TKeyframe::SetInterpolationType(unsigned int nInterpolationType) // FUNCTION: SHH 0x10328a80 // Verify the key traversal and reset call.
+void TKeyframe::SetInterpolationType(unsigned int nInterpolationType) // FUNCTION: SHH 0x10328a80 // Verify the key traversal and reset call. // FUNCTION: SHH360 0x823f3ee8
 {
 	if (m_nInterpolationType != nInterpolationType)
 	{
@@ -55,7 +55,7 @@ void TKeyframe::SetInterpolationType(unsigned int nInterpolationType) // FUNCTIO
 
 
 
-void TKeyframe::SetLoop(bool bLoop) // FUNCTION: SHH 0x10328b00
+void TKeyframe::SetLoop(bool bLoop) // FUNCTION: SHH 0x10328b00 // FUNCTION: SHH360 0x823f33b0
 {
 	if (m_bLoop != bLoop)
 	{
@@ -64,7 +64,7 @@ void TKeyframe::SetLoop(bool bLoop) // FUNCTION: SHH 0x10328b00
 	}
 }
 
-void TKeyframe::ResetData() // FUNCTION: SHH 0x10328b40 // Verify spline reset and key traversal.
+void TKeyframe::ResetData() // FUNCTION: SHH 0x10328b40 // Verify spline reset and key traversal. // FUNCTION: SHH360 0x823f3f58
 {
 	m_aPosSpline.RemoveAll();
 	m_aPosSpline.Loop(m_bLoop);
@@ -78,7 +78,7 @@ void TKeyframe::ResetData() // FUNCTION: SHH 0x10328b40 // Verify spline reset a
 }
 
 
-void TKeyframe::InsertKey(const TKeyData& aKeyData) // FUNCTION: SHH 0x10328be0
+void TKeyframe::InsertKey(const TKeyData& aKeyData) // FUNCTION: SHH 0x10328be0 // FUNCTION: SHH360 0x823f6278
 {	int nLength = m_aKeyDataList.Length();
 
 	if (nLength && aKeyData.m_fTime <= m_aKeyDataList[nLength - 1].m_fTime)
@@ -113,7 +113,7 @@ void TKeyframe::InsertKey(const TKeyData& aKeyData) // FUNCTION: SHH 0x10328be0
 }
 
 
-void TKeyframe::AddToSpline(const TKeyData& aKeyData) // FUNCTION: SHH 0x10328d30
+void TKeyframe::AddToSpline(const TKeyData& aKeyData) // FUNCTION: SHH 0x10328d30 // STUB: SHH360 0x823f33d8
 {
 	TKBParameters aParameters;
 	aParameters.tension = aKeyData.GetTension();
@@ -124,7 +124,7 @@ void TKeyframe::AddToSpline(const TKeyData& aKeyData) // FUNCTION: SHH 0x10328d3
 
 
 
-void TKeyframe::RemoveKey(float fTime) // FUNCTION: SHH 0x10328e30 // Verify spline removal and the first equal-time key.
+void TKeyframe::RemoveKey(float fTime) // FUNCTION: SHH 0x10328e30 // Verify spline removal and the first equal-time key. // FUNCTION: SHH360 0x823f52d8
 {
 	m_aPosSpline.RemoveKeyframe(fTime);
 
@@ -138,7 +138,7 @@ void TKeyframe::RemoveKey(float fTime) // FUNCTION: SHH 0x10328e30 // Verify spl
 	}
 }
 
-bool TKeyframe::GetDeltas(int nIndex, TVector& vDeltaPosition, TVector& vDeltaAngle) // FUNCTION: SHH 0x10328ec0 // Verify the key reference locals and delta expression order.
+bool TKeyframe::GetDeltas(int nIndex, TVector& vDeltaPosition, TVector& vDeltaAngle) // FUNCTION: SHH 0x10328ec0 // Verify the key reference locals and delta expression order. // FUNCTION: SHH360 0x823f3fe8
 {	bool bResult = false;
 
 	if (nIndex >= 0 && nIndex + 1 < m_aKeyDataList.Length())
@@ -156,7 +156,7 @@ bool TKeyframe::GetDeltas(int nIndex, TVector& vDeltaPosition, TVector& vDeltaAn
 }
 
 
-void TKeyframe::GetKeyframeData(TKeyData& aKeyData, float fTime) // FUNCTION: SHH 0x10328fa0
+void TKeyframe::GetKeyframeData(TKeyData& aKeyData, float fTime) // FUNCTION: SHH 0x10328fa0 // FUNCTION: SHH360 0x823f40d0
 {	int nIndex = GetCurrentKeyIndex(fTime);
 
 	m_refKeyFrom = m_refKeyTo;
@@ -204,7 +204,7 @@ void TKeyframe::GetKeyframeData(TKeyData& aKeyData, float fTime) // FUNCTION: SH
 }
 
 
-void TKeyframe::GetKeyframeAnimation(TMatrix4& aMatrix, float fTimeDelta) // FUNCTION: SHH 0x10329190 // Verify the playback branches and loop-boundary rounding.
+void TKeyframe::GetKeyframeAnimation(TMatrix4& aMatrix, float fTimeDelta) // FUNCTION: SHH 0x10329190 // Verify the playback branches and loop-boundary rounding. // FUNCTION: SHH360 0x823f3900
 {	if (m_isPlaying && fTimeDelta != 0.0f && m_timeScale != 0.0f)
 	{
 		fTimeDelta *= m_timeScale;
@@ -252,7 +252,7 @@ void TKeyframe::GetKeyframeAnimation(TMatrix4& aMatrix, float fTimeDelta) // FUN
 }
 
 
-void TKeyframe::GetKeyframeAnimation(TMatrix4& aMatrix, TKeyData& aKeyData) // FUNCTION: SHH 0x10329440
+void TKeyframe::GetKeyframeAnimation(TMatrix4& aMatrix, TKeyData& aKeyData) // FUNCTION: SHH 0x10329440 // FUNCTION: SHH360 0x823f4e80
 {	ApplyTranslation(aMatrix, -m_vPivot);
 	ApplyRotation(aMatrix, aKeyData.m_vAngle);
 	ApplyTranslation(aMatrix, m_vPivot + aKeyData.m_vPosition);
@@ -260,7 +260,7 @@ void TKeyframe::GetKeyframeAnimation(TMatrix4& aMatrix, TKeyData& aKeyData) // F
 
 
 
-void TKeyframe::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10329510
+void TKeyframe::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10329510 // FUNCTION: SHH360 0x823f6370
 {
 	aArchive << m_fTotalTime;
 	aArchive << m_bLoop;
@@ -283,7 +283,7 @@ void TKeyframe::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x10329510
 
 
 
-void TKeyframe::ApplyTranslation(TMatrix4& aMatrix, const TVector& vPoint) // FUNCTION: SHH 0x103295d0 // Verify the matrix translation and multiplication helper.
+void TKeyframe::ApplyTranslation(TMatrix4& aMatrix, const TVector& vPoint) // FUNCTION: SHH 0x103295d0 // Verify the matrix translation and multiplication helper. // FUNCTION: SHH360 0x823f3a78
 {
 	TMatrix4 aMatrixTranslation(true);
 	aMatrixTranslation.rl.Set(vPoint);
@@ -291,14 +291,14 @@ void TKeyframe::ApplyTranslation(TMatrix4& aMatrix, const TVector& vPoint) // FU
 }
 
 
-void TKeyframe::ApplyRotation(TMatrix4& aMatrix, const TVector& vAngle) // FUNCTION: SHH 0x10329650 // Verify the three axis temporaries.
+void TKeyframe::ApplyRotation(TMatrix4& aMatrix, const TVector& vAngle) // FUNCTION: SHH 0x10329650 // Verify the three axis temporaries. // FUNCTION: SHH360 0x823f4298
 {	ApplyRotation(aMatrix, TVector(1.0f, 0.0f, 0.0f), vAngle.x);
 	ApplyRotation(aMatrix, TVector(0.0f, 1.0f, 0.0f), vAngle.y);
 	ApplyRotation(aMatrix, TVector(0.0f, 0.0f, 1.0f), vAngle.z);
 }
 
 
-void TKeyframe::ApplyRotation(TMatrix4& aMatrix, const TVector& vAxis, float fDegrees) // FUNCTION: SHH 0x10329740
+void TKeyframe::ApplyRotation(TMatrix4& aMatrix, const TVector& vAxis, float fDegrees) // FUNCTION: SHH 0x10329740 // STUB: SHH360 0x823f3b50
 {	float fRadians = fDegrees * 3.14159265358979323846f / 180.0f;
 	float fSin = MSin(fRadians);
 	float fCos = MCos(fRadians);
@@ -321,7 +321,7 @@ void TKeyframe::ApplyRotation(TMatrix4& aMatrix, const TVector& vAxis, float fDe
 }
 
 
-int TKeyframe::GetNextKeyIndex(float fTime) // FUNCTION: SHH 0x10329aa0 // Verify the end-of-list clamp and time comparison.
+int TKeyframe::GetNextKeyIndex(float fTime) // FUNCTION: SHH 0x10329aa0 // Verify the end-of-list clamp and time comparison. // FUNCTION: SHH360 0x823f4330
 {
 	int nIndex = -1;
 	if (m_aKeyDataList.Length())
@@ -338,7 +338,7 @@ int TKeyframe::GetNextKeyIndex(float fTime) // FUNCTION: SHH 0x10329aa0 // Verif
 
 
 
-int TKeyframe::GetCurrentKeyIndex(float fTime) // FUNCTION: SHH 0x10329b50
+int TKeyframe::GetCurrentKeyIndex(float fTime) // FUNCTION: SHH 0x10329b50 // FUNCTION: SHH360 0x823f43c8
 {
 	if (m_aKeyDataList.Length())
 	{
@@ -368,7 +368,7 @@ int TKeyframe::GetCurrentKeyIndex(float fTime) // FUNCTION: SHH 0x10329b50
 
 
 
-int TKeyframe::GetPrevKeyIndex(float fTime) // FUNCTION: SHH 0x10329c40
+int TKeyframe::GetPrevKeyIndex(float fTime) // FUNCTION: SHH 0x10329c40 // FUNCTION: SHH360 0x823f4480
 {
 	int nIndex = -1;
 	if (m_aKeyDataList.Length())
@@ -384,7 +384,7 @@ int TKeyframe::GetPrevKeyIndex(float fTime) // FUNCTION: SHH 0x10329c40
 }
 
 
-void TKeyframe::SetTotalTime(float fTime, bool bCrop) // FUNCTION: SHH 0x10329cc0
+void TKeyframe::SetTotalTime(float fTime, bool bCrop) // FUNCTION: SHH 0x10329cc0 // FUNCTION: SHH360 0x823f53e8
 {
 	if (bCrop)
 	{
@@ -409,7 +409,7 @@ void TKeyframe::SetTotalTime(float fTime, bool bCrop) // FUNCTION: SHH 0x10329cc
 	m_fTotalTime = fTime;
 }
 
-void TKeyframe::Normalize() // FUNCTION: SHH 0x10329e40
+void TKeyframe::Normalize() // FUNCTION: SHH 0x10329e40 // FUNCTION: SHH360 0x823f4510
 {
 	int nCount = m_aKeyDataList.Length();
 	if (nCount)
@@ -441,7 +441,7 @@ void TKeyframe::Normalize() // FUNCTION: SHH 0x10329e40
 
 
 
-bool TKeyframe::IsDonePlaying() // FUNCTION: SHH 0x1032a0b0 // Verify the playback directions and end-time tolerance.
+bool TKeyframe::IsDonePlaying() // FUNCTION: SHH 0x1032a0b0 // Verify the playback directions and end-time tolerance. // FUNCTION: SHH360 0x823f3478
 {
 	if (!m_isPlaying)
 		return true;
@@ -452,14 +452,14 @@ bool TKeyframe::IsDonePlaying() // FUNCTION: SHH 0x1032a0b0 // Verify the playba
 	return m_fTime == 0.0f ? 1 : 0;
 }
 
-void TKeyframe::ResetToBeginning() // FUNCTION: SHH 0x1032a160
+void TKeyframe::ResetToBeginning() // FUNCTION: SHH 0x1032a160 // FUNCTION: SHH360 0x823f3500
 {
 	m_fTime = 0.0f;
 	m_refKeyTo = 0;
 	m_refKeyFrom = 0;
 }
 
-void TKeyframe::AdjustKey(float fTime, float fTimeAdjust, bool bAdjustFollowingKeys) // FUNCTION: SHH 0x1032a1a0
+void TKeyframe::AdjustKey(float fTime, float fTimeAdjust, bool bAdjustFollowingKeys) // FUNCTION: SHH 0x1032a1a0 // FUNCTION: SHH360 0x823f4838
 {
 	if (bAdjustFollowingKeys)
 	{
@@ -483,54 +483,54 @@ void TKeyframe::AdjustKey(float fTime, float fTimeAdjust, bool bAdjustFollowingK
 	ResetData();
 }
 
-// FUNCTION: SHH 0x1032aac0 ??_GTSpline@@UAEPAXI@Z
-// FUNCTION: SHH 0x1032ac80 ??_GTKBPosSpline@@UAEPAXI@Z
-// FUNCTION: SHH 0x1032bab0 ??$?6UTKeyData@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTKeyData@@@@@Z
-// FUNCTION: SHH 0x1032c630 ??$WriteArrayHeader@UTKeyData@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTKeyData@@@@@Z
+// FUNCTION: SHH 0x1032aac0 ??_GTSpline@@UAEPAXI@Z // FUNCTION: SHH360 0x823f5608
+// FUNCTION: SHH 0x1032ac80 ??_GTKBPosSpline@@UAEPAXI@Z // FUNCTION: SHH360 0x823f5758
+// FUNCTION: SHH 0x1032bab0 ??$?6UTKeyData@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTKeyData@@@@@Z // FUNCTION: SHH360 0x823f6100
+// FUNCTION: SHH 0x1032c630 ??$WriteArrayHeader@UTKeyData@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTKeyData@@@@@Z // FUNCTION: SHH360 0x823f3ce8
 
-// FUNCTION: SHH 0x1032b120 ??0?$TArray@PAUT_Keyframe@@@@QAE@XZ
-// FUNCTION: SHH 0x1032b1a0 ??1?$TArray@PAUT_Keyframe@@@@UAE@XZ
-// FUNCTION: SHH 0x1032b290 ?OnHeapSwitch@?$TArray@PAUT_Keyframe@@@@UAEXXZ
-// FUNCTION: SHH 0x1032b2d0 ?OnHeapReset@?$TArray@PAUT_Keyframe@@@@UAEXXZ
-// FUNCTION: SHH 0x1032bcf0 ??_E?$TArray@PAUT_Keyframe@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x1032b120 ??0?$TArray@PAUT_Keyframe@@@@QAE@XZ // FUNCTION: SHH360 0x823f3520
+// FUNCTION: SHH 0x1032b1a0 ??1?$TArray@PAUT_Keyframe@@@@UAE@XZ // FUNCTION: SHH360 0x823f4988
+// FUNCTION: SHH 0x1032b290 ?OnHeapSwitch@?$TArray@PAUT_Keyframe@@@@UAEXXZ // FUNCTION: SHH360 0x823f3578
+// FUNCTION: SHH 0x1032b2d0 ?OnHeapReset@?$TArray@PAUT_Keyframe@@@@UAEXXZ // FUNCTION: SHH360 0x823f4a00
+// FUNCTION: SHH 0x1032bcf0 ??_E?$TArray@PAUT_Keyframe@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823f4b48
 
 template TArray<T_Keyframe*>::TArray();
 template TArray<T_Keyframe*>::~TArray();
 template void TArray<T_Keyframe*>::OnHeapSwitch();
 template void TArray<T_Keyframe*>::OnHeapReset();
 
-// FUNCTION: SHH 0x1032b390 ??0?$TArray@UTKeyData@@@@QAE@XZ
+// FUNCTION: SHH 0x1032b390 ??0?$TArray@UTKeyData@@@@QAE@XZ // FUNCTION: SHH360 0x823f3598
 template TArray<TKeyData>::TArray();
-// FUNCTION: SHH 0x1032b410 ??1?$TArray@UTKeyData@@@@UAE@XZ
+// FUNCTION: SHH 0x1032b410 ??1?$TArray@UTKeyData@@@@UAE@XZ // FUNCTION: SHH360 0x823f4a68
 template TArray<TKeyData>::~TArray();
-// FUNCTION: SHH 0x1032b520 ?OnHeapSwitch@?$TArray@UTKeyData@@@@UAEXXZ
+// FUNCTION: SHH 0x1032b520 ?OnHeapSwitch@?$TArray@UTKeyData@@@@UAEXXZ // FUNCTION: SHH360 0x823f35f0
 template void TArray<TKeyData>::OnHeapSwitch();
-// FUNCTION: SHH 0x1032b560 ?OnHeapReset@?$TArray@UTKeyData@@@@UAEXXZ
+// FUNCTION: SHH 0x1032b560 ?OnHeapReset@?$TArray@UTKeyData@@@@UAEXXZ // FUNCTION: SHH360 0x823f4ae0
 template void TArray<TKeyData>::OnHeapReset();
-// FUNCTION: SHH 0x1032b640 ?Add@?$TArray@UTKeyData@@@@QAEHABUTKeyData@@@Z // Verify the shared template with this element type.
+// FUNCTION: SHH 0x1032b640 ?Add@?$TArray@UTKeyData@@@@QAEHABUTKeyData@@@Z // Verify the shared template with this element type. // FUNCTION: SHH360 0x823f5af0
 template int TArray<TKeyData>::Add(TKeyData const&);
-// FUNCTION: SHH 0x1032b940 ?InsertAtIndex@?$TArray@UTKeyData@@@@QAEXHABUTKeyData@@@Z
+// FUNCTION: SHH 0x1032b940 ?InsertAtIndex@?$TArray@UTKeyData@@@@QAEXHABUTKeyData@@@Z // FUNCTION: SHH360 0x823f6060
 template void TArray<TKeyData>::InsertAtIndex(int, TKeyData const&);
-// FUNCTION: SHH 0x1032ba40 ?Remove@?$TArray@UTKeyData@@@@QAE_NH@Z
+// FUNCTION: SHH 0x1032ba40 ?Remove@?$TArray@UTKeyData@@@@QAE_NH@Z // FUNCTION: SHH360 0x823f5070
 template bool TArray<TKeyData>::Remove(int);
-// FUNCTION: SHH 0x1032bd30 ??_E?$TArray@UTKeyData@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1032bd70 ?SetLength@?$TArray@UTKeyData@@@@QAEXHABUTKeyData@@@Z // Verify the shared template with this element type.
+// FUNCTION: SHH 0x1032bd30 ??_E?$TArray@UTKeyData@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823f4b98
+// FUNCTION: SHH 0x1032bd70 ?SetLength@?$TArray@UTKeyData@@@@QAEXHABUTKeyData@@@Z // Verify the shared template with this element type. // FUNCTION: SHH360 0x823f5c58
 template void TArray<TKeyData>::SetLength(int, TKeyData const&);
-// FUNCTION: SHH 0x1032bf00 ?At@?$TArray@UTKeyData@@@@QAEAAUTKeyData@@H@Z
+// FUNCTION: SHH 0x1032bf00 ?At@?$TArray@UTKeyData@@@@QAEAAUTKeyData@@H@Z // FUNCTION: SHH360 0x823f3678
 template TKeyData& TArray<TKeyData>::At(int);
-// FUNCTION: SHH 0x1032bff0 ?Insert@?$TArray@UTKeyData@@@@QAEPAUTKeyData@@PAU2@ABU2@@Z
+// FUNCTION: SHH 0x1032bff0 ?Insert@?$TArray@UTKeyData@@@@QAEPAUTKeyData@@PAU2@ABU2@@Z // FUNCTION: SHH360 0x823f5ee0
 template TKeyData* TArray<TKeyData>::Insert(TKeyData*, const TKeyData&);
-// FUNCTION: SHH 0x1032c3c0 ?Erase@?$TArray@UTKeyData@@@@QAEXPAUTKeyData@@0@Z
+// FUNCTION: SHH 0x1032c3c0 ?Erase@?$TArray@UTKeyData@@@@QAEXPAUTKeyData@@0@Z // FUNCTION: SHH360 0x823f4c30
 template void TArray<TKeyData>::Erase(TKeyData*, TKeyData*);
-// FUNCTION: SHH 0x1032c4d0 ?Expand@?$TArray@UTKeyData@@@@AAEXH@Z
+// FUNCTION: SHH 0x1032c4d0 ?Expand@?$TArray@UTKeyData@@@@AAEXH@Z // STUB: SHH360 0x823f54f8
 template void TArray<TKeyData>::Expand(int);
-// FUNCTION: SHH 0x1032c570 ?MoveToNewBuffer@?$TArray@UTKeyData@@@@AAEXXZ // Verify the shared template with this element type.
+// FUNCTION: SHH 0x1032c570 ?MoveToNewBuffer@?$TArray@UTKeyData@@@@AAEXXZ // Verify the shared template with this element type. // FUNCTION: SHH360 0x823f50d8
 template void TArray<TKeyData>::MoveToNewBuffer();
-// FUNCTION: SHH 0x1032c6f0 ?SetAllocLength@?$TArray@UTKeyData@@@@QAEXH@Z // Verify the shared template with this element type.
+// FUNCTION: SHH 0x1032c6f0 ?SetAllocLength@?$TArray@UTKeyData@@@@QAEXH@Z // Verify the shared template with this element type. // FUNCTION: SHH360 0x823f5178
 template void TArray<TKeyData>::SetAllocLength(int);
-// FUNCTION: SHH 0x1032c8d0 ?Allocate@?$TArray@UTKeyData@@@@CAPAUTKeyData@@H@Z
+// FUNCTION: SHH 0x1032c8d0 ?Allocate@?$TArray@UTKeyData@@@@CAPAUTKeyData@@H@Z // FUNCTION: SHH360 0x823f37a0
 template TKeyData* TArray<TKeyData>::Allocate(int);
-// FUNCTION: SHH 0x1032c920 ??$MoveBackwards@PAUTKeyData@@PAU1@@opt@@YAXPAUTKeyData@@00@Z
+// FUNCTION: SHH 0x1032c920 ??$MoveBackwards@PAUTKeyData@@PAU1@@opt@@YAXPAUTKeyData@@00@Z // FUNCTION: SHH360 0x823f4d08
 template void opt::MoveBackwards<TKeyData*, TKeyData*>(TKeyData*, TKeyData*, TKeyData*);
-// FUNCTION: SHH 0x1032c980 ??$placement_new@UTKeyData@@U1@@@YAPAUTKeyData@@PAXABU0@@Z // Verify how the record's copy constructor expands.
+// FUNCTION: SHH 0x1032c980 ??$placement_new@UTKeyData@@U1@@@YAPAUTKeyData@@PAXABU0@@Z // Verify how the record's copy constructor expands. // FUNCTION: SHH360 0x823f37d8
 template TKeyData* placement_new<TKeyData, TKeyData>(void*, const TKeyData&);

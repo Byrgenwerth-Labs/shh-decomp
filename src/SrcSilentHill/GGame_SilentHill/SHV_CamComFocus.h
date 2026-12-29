@@ -14,8 +14,8 @@ struct TCamComFocus : public TCameraControlComponentBase /* +0x0 */, public TCon
 
 
 
-	RTTI_DECLARE(TCamComFocus, TCameraControlComponentBase) // FUNCTION: SHH 0x10d24bf0 // FUNCTION: SHH 0x10d24c20 // FUNCTION: SHH 0x10d24ca0 // FUNCTION: SHH 0x10d24cd0 // shv_camcomfocus.h:17
-    CAMERA_COMPONENT_XML_DECLARE("ComponentFocus") // override, shv_camcomfocus.h:18 // FUNCTION: SHH 0x10d24cf0
+	RTTI_DECLARE(TCamComFocus, TCameraControlComponentBase) // FUNCTION: SHH 0x10d24bf0 // FUNCTION: SHH 0x10d24c20 // FUNCTION: SHH 0x10d24ca0 // FUNCTION: SHH 0x10d24cd0 // shv_camcomfocus.h:17 // FUNCTION: SHH360 0x82a75e28 // FUNCTION: SHH360 0x82a75e60 // FUNCTION: SHH360 0x82a75ef0 // FUNCTION: SHH360 0x82a75dc8
+    CAMERA_COMPONENT_XML_DECLARE("ComponentFocus") // override, shv_camcomfocus.h:18 // FUNCTION: SHH 0x10d24cf0 // FUNCTION: SHH360 0x82a75dd8
     TCamComFocus(); // shv_camcomfocus.cpp:20
     virtual ~TCamComFocus(); // override, shv_camcomfocus.cpp:36
     virtual void Prop_Serialize(TScriptDef* pScriptDef); // override, shv_camcomfocus.cpp:44
@@ -23,7 +23,7 @@ struct TCamComFocus : public TCameraControlComponentBase /* +0x0 */, public TCon
 
 
 
-    virtual int GetComponentId() const { return 0x12; } // override, shv_camcomfocus.h:26 // FUNCTION: SHH 0x10d24d10
+    virtual int GetComponentId() const { return 0x12; } // override, shv_camcomfocus.h:26 // FUNCTION: SHH 0x10d24d10 // FUNCTION: SHH360 0x82a75de8
     virtual void Init(ICameraControl* pOwner); // override, shv_camcomfocus.cpp:84
     virtual void Trigger(); // override, shv_camcomfocus.cpp:97
     virtual void Reset(TCamData& camData, float resetTime); // override, shv_camcomfocus.cpp:107

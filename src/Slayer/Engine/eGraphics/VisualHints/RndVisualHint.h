@@ -53,8 +53,8 @@ public:
 struct TRndVisualHintQueue : public TRndVisualHint
 {
 	const TRndVisualHint* m_pParent;
-	TRndVisualHintQueue() { m_pNext = 0; m_pParent = 0; } // FUNCTION: SHH 0x10fe9920
-	virtual ~TRndVisualHintQueue() { m_pNext = 0; m_pParent = 0; m_type = RND_VISUALHINT_NUMTYPES; } // FUNCTION: SHH 0x10fe9990
+	TRndVisualHintQueue() { m_pNext = 0; m_pParent = 0; } // FUNCTION: SHH 0x10fe9920 // FUNCTION: SHH360 0x82826068
+	virtual ~TRndVisualHintQueue() { m_pNext = 0; m_pParent = 0; m_type = RND_VISUALHINT_NUMTYPES; } // FUNCTION: SHH 0x10fe9990 // FUNCTION: SHH360 0x82826090
 	void Clean();
 	TRndVisualHint* GetHead() const;
 	void Remove(eRndVisualHintType hintType);
@@ -77,7 +77,7 @@ private:
 
 
 
-inline void TRndVisualHintQueue::Clean() // FUNCTION: SHH 0x10fe8e40
+inline void TRndVisualHintQueue::Clean() // FUNCTION: SHH 0x10fe8e40 // FUNCTION: SHH360 0x828260b8
 {
 	ASSERTMSG(m_type == RND_VISUALHINT_NONE, "Deleted!");
 	m_pNext = const_cast<TRndVisualHint*>(m_pParent);
@@ -88,7 +88,7 @@ inline void TRndVisualHintQueue::Clean() // FUNCTION: SHH 0x10fe8e40
 
 
 
-inline void TRndVisualHintQueue::Add(TRndVisualHint* pHint) // FUNCTION: SHH 0x1115b0c0
+inline void TRndVisualHintQueue::Add(TRndVisualHint* pHint) // FUNCTION: SHH 0x1115b0c0 // FUNCTION: SHH360 0x829737b8
 {
 	ASSERT(pHint);
 	ASSERTMSG(m_type == RND_VISUALHINT_NONE, "Deleted!");
@@ -133,7 +133,7 @@ inline void TRndVisualHintManager::Remove(eRndVisualHintType hintType)
 }
 
 // The temporary queue's parent is the persistent queue.
-inline TRndVisualHintManager::TRndVisualHintManager() // FUNCTION: SHH 0x10fe9880
+inline TRndVisualHintManager::TRndVisualHintManager() // FUNCTION: SHH 0x10fe9880 // STUB: SHH360 0x82826ea0
 {
 	m_threadIndex = -1;
 	m_hintQueue[RND_VISUALHINTLIFE_TEMPORARY].m_pParent = &m_hintQueue[RND_VISUALHINTLIFE_PERSISTENT];
@@ -141,7 +141,7 @@ inline TRndVisualHintManager::TRndVisualHintManager() // FUNCTION: SHH 0x10fe988
 	m_hintQueue[RND_VISUALHINTLIFE_TEMPORARY].Clean();
 }
 
-inline TRndVisualHintManager::~TRndVisualHintManager() // FUNCTION: SHH 0x10fe9a50
+inline TRndVisualHintManager::~TRndVisualHintManager() // FUNCTION: SHH 0x10fe9a50 // STUB: SHH360 0x82826fb8
 {
 	Remove(RND_VISUALHINT_NUMTYPES);
 	m_threadIndex = -1;

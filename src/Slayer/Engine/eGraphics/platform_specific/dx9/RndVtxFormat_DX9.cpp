@@ -81,14 +81,14 @@ static BYTE s_attributeUsage[RND_VTXATTRIBUTEUSAGE_NUMTYPES] =
 
 
 
-void TRndVtxFormat::InitPlatformSpecific() // FUNCTION: SHH 0x11167820
+void TRndVtxFormat::InitPlatformSpecific() // FUNCTION: SHH 0x11167820 // STUB: SHH360 0x82980e78
 {
 	m_platformSpecificHandle = 0;
 }
 
 
 
-void TRndVtxFormat::ShutdownPlatformSpecific() // FUNCTION: SHH 0x11167840
+void TRndVtxFormat::ShutdownPlatformSpecific() // FUNCTION: SHH 0x11167840 // STUB: SHH360 0x82980e88
 {
 	if (m_platformSpecificHandle)
 	{
@@ -99,7 +99,7 @@ void TRndVtxFormat::ShutdownPlatformSpecific() // FUNCTION: SHH 0x11167840
 
 
 
-void TRndVtxFormat::ConvertToPlatformSpecific() // FUNCTION: SHH 0x11167880
+void TRndVtxFormat::ConvertToPlatformSpecific() // FUNCTION: SHH 0x11167880 // STUB: SHH360 0x82980ec8
 {
 	unsigned short numD3DVtxElements = 1;
 	for (unsigned short i = 0; i < m_numVtxAttributes; ++i)
@@ -287,7 +287,7 @@ void TRndVtxFormat::ConvertToPlatformSpecific() // FUNCTION: SHH 0x11167880
 
 
 
-void TRndVtxFormat::DeletePlatformSpecific() // FUNCTION: SHH 0x11167bc0
+void TRndVtxFormat::DeletePlatformSpecific() // FUNCTION: SHH 0x11167bc0 // STUB: SHH360 0x82981150
 {
 	if (m_platformSpecificHandle)
 		reinterpret_cast<IDirect3DVertexDeclaration9*>(m_platformSpecificHandle)->Release();
@@ -306,7 +306,7 @@ static inline void SwapVertexDwordEndian(unsigned char* p)
 	p[2] = byte;
 }
 
-unsigned int TRndVtxFormat::SwapVertexStreamEndian(void* streamVx) // FUNCTION: SHH 0x11167bf0
+unsigned int TRndVtxFormat::SwapVertexStreamEndian(void* streamVx) // FUNCTION: SHH 0x11167bf0 // STUB: SHH360 0x82981168
 {
 	unsigned char* pData = static_cast<unsigned char*>(streamVx);
 	for (unsigned short i = 0; i < m_numVtxAttributes; ++i)

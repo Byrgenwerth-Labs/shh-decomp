@@ -28,7 +28,7 @@
 
 
 
-TAITriggerBase::~TAITriggerBase() // FUNCTION: SHH 0x106291f0
+TAITriggerBase::~TAITriggerBase() // FUNCTION: SHH 0x106291f0 // FUNCTION: SHH360 0x825ee850
 {
 	delete m_pData;
 	m_pData = 0;
@@ -37,7 +37,7 @@ TAITriggerBase::~TAITriggerBase() // FUNCTION: SHH 0x106291f0
 
 }
 
-void TAITriggerBase::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10629290
+void TAITriggerBase::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10629290 // FUNCTION: SHH360 0x825ee8b0
 {
 	pScriptDef->Prop_Controller_Begin_("Trigger Type", *GetController(), 0, __FILE__, __LINE__);
 	pScriptDef->Prop_Controller_AddNull("None");
@@ -49,7 +49,7 @@ void TAITriggerBase::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1
 	pScriptDef->Prop_AddBool("Trigger Only Once", m_bTriggerOnce, 0)->SetHelpText("If True, trigger can only fire once.");
 }
 
-void TAITriggerBase::UpdateProperties() // FUNCTION: SHH 0x10629330
+void TAITriggerBase::UpdateProperties() // FUNCTION: SHH 0x10629330 // FUNCTION: SHH360 0x825ee980
 {
 
 
@@ -57,7 +57,7 @@ void TAITriggerBase::UpdateProperties() // FUNCTION: SHH 0x10629330
 		GetData()->UpdateProperties();
 }
 
-bool TAITriggerBase::Execute(TAI* pAI) // FUNCTION: SHH 0x10629370
+bool TAITriggerBase::Execute(TAI* pAI) // FUNCTION: SHH 0x10629370 // FUNCTION: SHH360 0x825ee638
 {
 	if (m_bTriggered && m_bTriggerOnce)
 	{
@@ -69,13 +69,13 @@ bool TAITriggerBase::Execute(TAI* pAI) // FUNCTION: SHH 0x10629370
 
 	return true;
 }
-void TAITrigger_Standard::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x106293a0
+void TAITrigger_Standard::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x106293a0 // FUNCTION: SHH360 0x825ef108
 {
 	pScriptDef->Prop_AddInstPtrList<IObject>("Trigger objects", m_dTriggerObjects, 0x100, 0)->SetHelpText("Objects to Trigger.");
 	pScriptDef->Prop_AddInstPtrList<IObject>("UnTrigger objects", m_dUnTriggerObjects, 0x100, 0)->SetHelpText("Objects to UnTrigger.");
 }
 
-bool TAITrigger_Standard::Execute(TAI* pAI) // FUNCTION: SHH 0x10629410
+bool TAITrigger_Standard::Execute(TAI* pAI) // FUNCTION: SHH 0x10629410 // FUNCTION: SHH360 0x825ee9a0
 {
 	if (!TAITriggerBase::Execute(pAI))
 		return false;
@@ -95,13 +95,13 @@ bool TAITrigger_Standard::Execute(TAI* pAI) // FUNCTION: SHH 0x10629410
 	return true;
 }
 
-void TAITrigger_Ghosting::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10629540
+void TAITrigger_Ghosting::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10629540 // FUNCTION: SHH360 0x825ef178
 {
 	pScriptDef->Prop_AddInstPtrList<IObject>("Ghost objects", m_dGhostObjects, 0x100, 0)->SetHelpText("Objects to Ghost.");
 	pScriptDef->Prop_AddInstPtrList<IObject>("UnGhost objects", m_dUnGhostObjects, 0x100, 0)->SetHelpText("Objects to UnGhost.");
 }
 
-bool TAITrigger_Ghosting::Execute(TAI* pAI) // FUNCTION: SHH 0x106295b0
+bool TAITrigger_Ghosting::Execute(TAI* pAI) // FUNCTION: SHH 0x106295b0 // FUNCTION: SHH360 0x825eebc8
 {
 	if (!TAITriggerBase::Execute(pAI))
 		return false;
@@ -121,12 +121,12 @@ bool TAITrigger_Ghosting::Execute(TAI* pAI) // FUNCTION: SHH 0x106295b0
 	return true;
 }
 
-void TAITrigger_UpdateVariable::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x106296e0
+void TAITrigger_UpdateVariable::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x106296e0 // FUNCTION: SHH360 0x825ee670
 {
 	m_varUpdate.Prop_Serialize(pScriptDef);
 }
 
-bool TAITrigger_UpdateVariable::Execute(TAI* pAI) // FUNCTION: SHH 0x10629700
+bool TAITrigger_UpdateVariable::Execute(TAI* pAI) // FUNCTION: SHH 0x10629700 // FUNCTION: SHH360 0x825ee678
 {
 	if (!TAITriggerBase::Execute(pAI))
 		return false;
@@ -136,22 +136,22 @@ bool TAITrigger_UpdateVariable::Execute(TAI* pAI) // FUNCTION: SHH 0x10629700
 	return true;
 }
 
-void TAITrigger_UpdateVariable::UpdateProperties() // FUNCTION: SHH 0x10629740
+void TAITrigger_UpdateVariable::UpdateProperties() // FUNCTION: SHH 0x10629740 // FUNCTION: SHH360 0x825ee6f0
 {
 	m_varUpdate.UpdateProps();
 }
 
-void TAITrigger_Command::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10629760
+void TAITrigger_Command::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10629760 // FUNCTION: SHH360 0x825ee6f8
 {
 
 }
 
-void TAITrigger_Command::UpdateProperties() // FUNCTION: SHH 0x10629770
+void TAITrigger_Command::UpdateProperties() // FUNCTION: SHH 0x10629770 // FUNCTION: SHH360 0x825ee700
 {
 
 }
 
-bool TAITrigger_Command::Execute(TAI* pAI) // FUNCTION: SHH 0x10629780
+bool TAITrigger_Command::Execute(TAI* pAI) // FUNCTION: SHH 0x10629780 // FUNCTION: SHH360 0x825ee708
 {
 	if (!TAITriggerBase::Execute(pAI))
 		return false;
@@ -160,12 +160,12 @@ bool TAITrigger_Command::Execute(TAI* pAI) // FUNCTION: SHH 0x10629780
 
 }
 
-void TAITrigger_Confidence::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x106297b0
+void TAITrigger_Confidence::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x106297b0 // FUNCTION: SHH360 0x825ee758
 {
 	m_effect.Prop_Serialize(pScriptDef);
 }
 
-bool TAITrigger_Confidence::Execute(TAI* pAI) // FUNCTION: SHH 0x106297d0
+bool TAITrigger_Confidence::Execute(TAI* pAI) // FUNCTION: SHH 0x106297d0 // FUNCTION: SHH360 0x825ee760
 {
 	if (!TAITriggerBase::Execute(pAI))
 		return false;
@@ -175,7 +175,7 @@ bool TAITrigger_Confidence::Execute(TAI* pAI) // FUNCTION: SHH 0x106297d0
 	return true;
 }
 
-void TAITrigger_HintList::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10629810
+void TAITrigger_HintList::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10629810 // FUNCTION: SHH360 0x825ef1e8
 {
 	const char* szModes[5] = { "Farthest From Enemy", "Farthest from NPC", "Closest To Enemy", "Closest To NPC", "Random" };
 
@@ -184,7 +184,7 @@ void TAITrigger_HintList::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SH
 	pScriptDef->Prop_AddBool("Forget Enemy", m_bClearKnowledgeOfEnemy, 0)->SetHelpText("If TRUE, the NPC will clear knowledge of the enemy.");
 }
 
-bool TAITrigger_HintList::Execute(TAI* pAI) // FUNCTION: SHH 0x106298c0
+bool TAITrigger_HintList::Execute(TAI* pAI) // FUNCTION: SHH 0x106298c0 // FUNCTION: SHH360 0x825eede0
 {
 	if (!TAITriggerBase::Execute(pAI))
 		return false;
@@ -271,12 +271,12 @@ bool TAITrigger_HintList::Execute(TAI* pAI) // FUNCTION: SHH 0x106298c0
 	return true;
 }
 
-void TAITrigger_Script::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1062a250
+void TAITrigger_Script::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x1062a250 // FUNCTION: SHH360 0x825ee7d0
 {
 	pScriptDef->Prop_AddStr("Function Name", m_functionName, 0)->SetHelpText("The script function to be called when event is fired.");
 }
 
-bool TAITrigger_Script::Execute(TAI* pAI) // FUNCTION: SHH 0x1062a290
+bool TAITrigger_Script::Execute(TAI* pAI) // FUNCTION: SHH 0x1062a290 // FUNCTION: SHH360 0x825ee7f8
 {
 	if (!TAITriggerBase::Execute(pAI))
 		return false;

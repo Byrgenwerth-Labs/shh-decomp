@@ -17,16 +17,16 @@ struct TAnimFrameManager
 	bool IsTweening() const { return m_tweenLength > 0.0; }
 	float GetTween() const { return m_tween; }
 	float GetTweenLength() const { return m_tweenLength; }
-	float GetTweenWeight() const { if (IsTweening()) return m_tween / m_tweenLength; else return 1.0f; } // FUNCTION: SHH 0x1119d820
+	float GetTweenWeight() const { if (IsTweening()) return m_tween / m_tweenLength; else return 1.0f; } // FUNCTION: SHH 0x1119d820 // FUNCTION: SHH360 0x827efe90
 	int GetTweenDoneFrame() const;
 	float GetTweenAnimSpeed() const { return m_tweenAnimSpeed; }
 	bool IsTweeningOut() const { return m_tweenOutLength > 0.0; }
 	float GetTweenOut() const;
 	float GetDefaultTweenOutLength() const { return m_defaultTweenOutLength; }
 	float GetTweenOutLength() const;
-	float GetTweenOutWeight() const { if (IsTweeningOut()) return 1.0f - (m_tweenOut / m_tweenOutLength); else return 1.0f; } // FUNCTION: SHH 0x1119d890
+	float GetTweenOutWeight() const { if (IsTweeningOut()) return 1.0f - (m_tweenOut / m_tweenOutLength); else return 1.0f; } // FUNCTION: SHH 0x1119d890 // FUNCTION: SHH360 0x827efed0
 	void SetTweenOutLength(float length) { m_tweenOutLength = length; } // scripting.h:167
-	float IsDoneTweeningOut() const { return IsTweeningOut() && m_tweenOut > m_tweenOutLength; } // FUNCTION: SHH 0x1119d900
+	float IsDoneTweeningOut() const { return IsTweeningOut() && m_tweenOut > m_tweenOutLength; } // FUNCTION: SHH 0x1119d900 // FUNCTION: SHH360 0x827eff18
 	float GetTime() const { return m_currentTime; }
 	float GetFrame() const { return m_currentFrame; }
 	void UpdatePrevFrame();
@@ -35,7 +35,7 @@ struct TAnimFrameManager
 	float GetDuration() const { return m_duration; }
 	int GetLastFrame() const { return m_endFrame; }
 	bool IsLooping() const { return m_bLooping; }
-	float GetEffectiveSpeed() const { return (IsTweening() || IsTweeningOut()) ? 1.0f : m_speed; } // FUNCTION: SHH 0x1119d980
+	float GetEffectiveSpeed() const { return (IsTweening() || IsTweeningOut()) ? 1.0f : m_speed; } // FUNCTION: SHH 0x1119d980 // FUNCTION: SHH360 0x827eff70
 	float GetSpeed() const { return m_speed; }
 	void SetSpeed(float speed) { m_speed = speed; }
 	void UpdateTime(float time);
@@ -102,6 +102,9 @@ struct TScriptCharacterInfo
 } // namespace scripting
 
 // Script RTTI uses the generated class name as a string key.
+#ifdef _XBOX
+#define SCRIPT_RTTI_DECLARE(Class, ParentClass) RTTI_DECLARE(Class, ParentClass)
+#else
 #define SCRIPT_RTTI_DECLARE(Class, ParentClass) \
 	static TTypeInfoPrim GetRTTI() { return TTypeInfoPrim(#Class, sizeof(#Class), 0); } \
 	virtual TTypeInfoPrim GetTypeInfo() const { return GetRTTI(); } \
@@ -111,6 +114,7 @@ struct TScriptCharacterInfo
 	static const char* GetRTTIName() { return #Class; } \
 	virtual const char* GetTypeName() { return GetRTTIName(); } \
 	static const Class* CheckRTTI();
+#endif
 
 namespace scripting { struct TScriptCharacter; }
 template <class T> struct TArray;
@@ -310,7 +314,7 @@ struct TFrameRangeCondition
 	bool m_linker;
 };
 
-inline void TFrameRangeCondition::SetupBounds() // FUNCTION: SHH 0x111a99d0
+inline void TFrameRangeCondition::SetupBounds() // FUNCTION: SHH 0x111a99d0 // FUNCTION: SHH360 0x827fa458
 {
 	m_animStart = TTickTime::TicksToTime(m_animStartFrame);
 	m_animEnd = TTickTime::TicksToTime(m_animEndFrame);
@@ -397,9 +401,9 @@ struct TSequence
 {
 	// vfptr, 5-slot vtable
 	TSequence(short& seqIndex, const TTypeInfoPrim& ownerType);
-	virtual void Init() {} // FUNCTION: SHH 0x111a98d0
+	virtual void Init() {} // FUNCTION: SHH 0x111a98d0 // FUNCTION: SHH360 0x827fe620
 	void Cleanup(bool Force);
-	virtual void InitEvents() {} // FUNCTION: SHH 0x111a98e0
+	virtual void InitEvents() {} // FUNCTION: SHH 0x111a98e0 // FUNCTION: SHH360 0x827fe628
 	virtual void InitFrameList();
 	void InitDefaultEvents();
 	virtual void Tick(scripting::TScriptCharacter* c, int sequenceSlot, scripting::TAnimFrameManager& frameManager, float& elapsed);
@@ -407,7 +411,7 @@ struct TSequence
 	void Trans(scripting::TAnimFrameManager& frameManager, int tweenTicks, int skipTicks, int defaultTweenOutLength, float tweenAnimSpeed);
 	void OnEvent(scripting::TScriptCharacter* c, scripting::TAnimEventCondition::Type e);
 	const char* GetName() const { return m_name; }
-	const TIDString GetIdsName() const { return TIDString(m_name); } // FUNCTION: SHH 0x103d8fc0
+	const TIDString GetIdsName() const { return TIDString(m_name); } // FUNCTION: SHH 0x103d8fc0 // FUNCTION: SHH360 0x82425da8
 	const char* GetAnimName() const { return m_animName; }
 	const TBitField<96>& GetDefaultSequenceCategory() const { return m_defaultCategory; }
 	TResource<HavokAnimationAPI::THavokAnimData> GetAnim() const { return m_animRef; }
@@ -536,19 +540,19 @@ namespace scripting
 {
 struct TScriptState : public TRTTI
 {
-	SCRIPT_RTTI_DECLARE(TScriptState, TRTTI) // FUNCTION: SHH 0x108cbdf0 // FUNCTION: SHH 0x108cbe20 // FUNCTION: SHH 0x108cbec0 // FUNCTION: SHH 0x108cbef0
+	SCRIPT_RTTI_DECLARE(TScriptState, TRTTI) // FUNCTION: SHH 0x108cbdf0 // FUNCTION: SHH 0x108cbe20 // FUNCTION: SHH 0x108cbec0 // FUNCTION: SHH 0x108cbef0 // FUNCTION: SHH360 0x82c669d8 // FUNCTION: SHH360 0x82c66a10 // FUNCTION: SHH360 0x82c66aa8 // FUNCTION: SHH360 0x82c65760
 	TScriptState(const char* name, unsigned int stateId, int score)
 		: m_name(name), m_score(score), m_StateId(stateId)
 	{
 	}
-	virtual void Init() {} // FUNCTION: SHH 0x108cbf60
-	virtual void Enter() {} // FUNCTION: SHH 0x108cbf70
-	virtual void Exit() {} // FUNCTION: SHH 0x108cbf80
-	virtual void SetAnim() {} // FUNCTION: SHH 0x108cbf90
-	virtual bool ScoreControl() { return false; } // FUNCTION: SHH 0x108cbfa0
-	virtual void ExecuteNavigation(float elapsed) {} // FUNCTION: SHH 0x108cbfb0
-	virtual void ExecuteMoves(float elapsed) {} // FUNCTION: SHH 0x108cbfc0
-	virtual void DuringCommitted(float elapsed) {} // FUNCTION: SHH 0x108cbfd0
+	virtual void Init() {} // FUNCTION: SHH 0x108cbf60 // FUNCTION: SHH360 0x82c65770
+	virtual void Enter() {} // FUNCTION: SHH 0x108cbf70 // FUNCTION: SHH360 0x82c65778
+	virtual void Exit() {} // FUNCTION: SHH 0x108cbf80 // FUNCTION: SHH360 0x82c65780
+	virtual void SetAnim() {} // FUNCTION: SHH 0x108cbf90 // FUNCTION: SHH360 0x82c65788
+	virtual bool ScoreControl() { return false; } // FUNCTION: SHH 0x108cbfa0 // FUNCTION: SHH360 0x82c65790
+	virtual void ExecuteNavigation(float elapsed) {} // FUNCTION: SHH 0x108cbfb0 // FUNCTION: SHH360 0x82c65798
+	virtual void ExecuteMoves(float elapsed) {} // FUNCTION: SHH 0x108cbfc0 // FUNCTION: SHH360 0x82c657a0
+	virtual void DuringCommitted(float elapsed) {} // FUNCTION: SHH 0x108cbfd0 // FUNCTION: SHH360 0x82c657a8
 	const char* GetName() const { return m_name; }
 	int GetScore() const { return m_score; }
 	unsigned int GetStateId() const { return m_StateId; }

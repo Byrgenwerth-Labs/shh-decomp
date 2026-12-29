@@ -154,21 +154,21 @@ float TRndParser::m_lastFloat;
 
 
 
-bool IsLetter(char c) // FUNCTION: SHH 0x11153d70
+bool IsLetter(char c) // FUNCTION: SHH 0x11153d70 // FUNCTION: SHH360 0x82970c38
 {
 	return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
 }
 
 
 
-bool IsNumber(char c) // FUNCTION: SHH 0x11153db0
+bool IsNumber(char c) // FUNCTION: SHH 0x11153db0 // FUNCTION: SHH360 0x82970c78
 {
 	return c >= '0' && c <= '9';
 }
 
 
 
-void TRndParser::Init() // FUNCTION: SHH 0x11153de0
+void TRndParser::Init() // FUNCTION: SHH 0x11153de0 // FUNCTION: SHH360 0x82970ca0
 {
 	m_pCurrentBuffer = 0;
 	m_currentLine = 1;
@@ -183,27 +183,27 @@ void TRndParser::Init() // FUNCTION: SHH 0x11153de0
 
 
 
-void TRndParser::Shutdown() // FUNCTION: SHH 0x11153e30
+void TRndParser::Shutdown() // FUNCTION: SHH 0x11153e30 // FUNCTION: SHH360 0x82970ce8
 {
 }
 
 
 
-void TRndParser::SetCurrentBuffer(const char* buffer) // FUNCTION: SHH 0x11153e40
+void TRndParser::SetCurrentBuffer(const char* buffer) // FUNCTION: SHH 0x11153e40 // FUNCTION: SHH360 0x82970cf0
 {
 	m_pCurrentBuffer = buffer;
 }
 
 
 
-const char* TRndParser::GetCurrentBuffer() // FUNCTION: SHH 0x11153e50
+const char* TRndParser::GetCurrentBuffer() // FUNCTION: SHH 0x11153e50 // FUNCTION: SHH360 0x82970d00
 {
 	return m_pCurrentBuffer;
 }
 
 
 
-TRndParserTokenType TRndParser::FindTokenFromString(const char* string) // FUNCTION: SHH 0x11153e60
+TRndParserTokenType TRndParser::FindTokenFromString(const char* string) // FUNCTION: SHH 0x11153e60 // STUB: SHH360 0x82970d10
 {
 	for (unsigned int i = 0; i < TOKEN_NUMTYPES; ++i)
 	{
@@ -227,7 +227,7 @@ TRndParserTokenType TRndParser::FindTokenFromString(const char* string) // FUNCT
 
 
 
-TRndParserTokenType TRndParser::NextToken(const char* buffer) // FUNCTION: SHH 0x11153f60
+TRndParserTokenType TRndParser::NextToken(const char* buffer) // FUNCTION: SHH 0x11153f60 // STUB: SHH360 0x82970db8
 {
 	SetCurrentBuffer(buffer);
 	while (!IsLetter(buffer[m_currentChar]) && !IsNumber(buffer[m_currentChar])

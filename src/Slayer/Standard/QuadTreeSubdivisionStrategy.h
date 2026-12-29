@@ -14,7 +14,7 @@ struct QuadTreeSubdivisionStrategy
 		const TArray<TQuadTreeDataInterface*>& containedObjects) const = 0;
 };
 
-inline QuadTreeSubdivisionStrategy::~QuadTreeSubdivisionStrategy() // FUNCTION: SHH 0x10c9b2a0
+inline QuadTreeSubdivisionStrategy::~QuadTreeSubdivisionStrategy() // FUNCTION: SHH 0x10c9b2a0 // FUNCTION: SHH360 0x82c05a60
 {
 }
 

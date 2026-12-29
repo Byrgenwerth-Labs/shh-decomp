@@ -8,7 +8,7 @@ struct TScriptDef;
 struct IInstance;
 struct TGTickParams;
 struct IMapTrigger : public IEntity /* +0x0 */ {
-	INSTANCE_DECLARE(IMapTrigger, IEntity, true) // FUNCTION: SHH 0x104da620 // FUNCTION: SHH 0x104da650 // FUNCTION: SHH 0x104da6e0 // FUNCTION: SHH 0x104da710 // FUNCTION: SHH 0x104da730
+	INSTANCE_DECLARE(IMapTrigger, IEntity, true) // FUNCTION: SHH 0x104da620 // FUNCTION: SHH 0x104da650 // FUNCTION: SHH 0x104da6e0 // FUNCTION: SHH 0x104da710 // FUNCTION: SHH 0x104da730 // FUNCTION: SHH360 0x825090e0 // FUNCTION: SHH360 0x82509118 // FUNCTION: SHH360 0x825091a8 // FUNCTION: SHH360 0x82508948 // FUNCTION: SHH360 0x82508958
 	static bool MapWasCompleted(); // imaptrigger.cpp:69
 	static bool MapWasFailed(); // imaptrigger.cpp:73
 	static bool SaveInventory(); // imaptrigger.cpp:77
@@ -16,7 +16,11 @@ struct IMapTrigger : public IEntity /* +0x0 */ {
 	IMapTrigger(); // imaptrigger.cpp:37
 	virtual ~IMapTrigger(); // override, imaptrigger.cpp:65
 	virtual void Prop_Serialize(); // override, imaptrigger.cpp:93
+#ifdef _XBOX
+	void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // imaptrigger.cpp:106
+#else
 	virtual void SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList); // imaptrigger.cpp:106
+#endif
 	virtual bool Init(); // override, imaptrigger.cpp:82
 	virtual void Tick(const TGTickParams& params); // override, imaptrigger.cpp:188
 	virtual void TickFade(float fPercent); // vtbl slot 130, imaptrigger.cpp:169

@@ -9,7 +9,7 @@
 
 
 
-void AlexFlashlightVariables::Init(char_script_Alex* pChar) // FUNCTION: SHH 0x10bc02f0
+void AlexFlashlightVariables::Init(char_script_Alex* pChar) // FUNCTION: SHH 0x10bc02f0 // STUB: SHH360 0x82e853f8
 {
 	pMe = pChar;
 	TargetState = 0;
@@ -41,7 +41,7 @@ void AlexFlashlightVariables::Init(char_script_Alex* pChar) // FUNCTION: SHH 0x1
 
 
 
-void AlexFlashlightVariables::SetInitialStatus() // FUNCTION: SHH 0x10bc0480
+void AlexFlashlightVariables::SetInitialStatus() // FUNCTION: SHH 0x10bc0480 // FUNCTION: SHH360 0x82e85288
 {
 	HasBeenSetUp = true;
 	IsOn = pMe->Flashlight_IsOn();
@@ -62,7 +62,7 @@ void AlexFlashlightVariables::SetInitialStatus() // FUNCTION: SHH 0x10bc0480
 
 
 
-void AlexFlashlightVariables::UpdateStatus(bool bFlashlightToggle) // FUNCTION: SHH 0x10bc04b0
+void AlexFlashlightVariables::UpdateStatus(bool bFlashlightToggle) // FUNCTION: SHH 0x10bc04b0 // STUB: SHH360 0x82e852d8
 {
 	pMe->Flashlight_EnableDebug(char_script_BaseCharacter::bFlashDisplayed);
 	if (pMe->IsInInfoBound(30, 0, 0, 0))
@@ -107,7 +107,7 @@ void AlexFlashlightVariables::UpdateStatus(bool bFlashlightToggle) // FUNCTION: 
 
 
 
-bool AlexFlashlightVariables::IsInSuspendedState() // FUNCTION: SHH 0x10bc0570
+bool AlexFlashlightVariables::IsInSuspendedState() // FUNCTION: SHH 0x10bc0570 // FUNCTION: SHH360 0x82e85398
 {
 	return IsSuspended;
 
@@ -118,7 +118,7 @@ bool AlexFlashlightVariables::IsInSuspendedState() // FUNCTION: SHH 0x10bc0570
 
 
 
-bool AlexFlashlightVariables::UpdateTarget(int iTargetState, TVector& vDefaultTargetLoc) // FUNCTION: SHH 0x10bc0590
+bool AlexFlashlightVariables::UpdateTarget(int iTargetState, TVector& vDefaultTargetLoc) // FUNCTION: SHH 0x10bc0590 // FUNCTION: SHH360 0x82e854f8
 {
 	bool bModeChange = false;
 
@@ -292,7 +292,7 @@ bool AlexFlashlightVariables::UpdateTarget(int iTargetState, TVector& vDefaultTa
 
 
 
-bool AlexFlashlightVariables::SmoothToTarget(TVector& vIntendedTargetLoc) // FUNCTION: SHH 0x10bc0970
+bool AlexFlashlightVariables::SmoothToTarget(TVector& vIntendedTargetLoc) // FUNCTION: SHH 0x10bc0970 // FUNCTION: SHH360 0x82e857d0
 {
 	TargetLoc = vIntendedTargetLoc;
 
@@ -361,7 +361,7 @@ bool AlexFlashlightVariables::SmoothToTarget(TVector& vIntendedTargetLoc) // FUN
 
 
 
-void AlexFlashlightVariables::SetFlashlightFOV(float rFOV) // FUNCTION: SHH 0x10bc0e10
+void AlexFlashlightVariables::SetFlashlightFOV(float rFOV) // FUNCTION: SHH 0x10bc0e10 // FUNCTION: SHH360 0x82e853a0
 { pMe->Flashlight_SetFOV(rFOV); }
 
 
@@ -372,7 +372,7 @@ void AlexFlashlightVariables::SetFlashlightFOV(float rFOV) // FUNCTION: SHH 0x10
 
 
 
-void AlexFlashlightVariables::SetGrappleFLTarget(bool bOnTargBone) // FUNCTION: SHH 0x10bc0e30
+void AlexFlashlightVariables::SetGrappleFLTarget(bool bOnTargBone) // FUNCTION: SHH 0x10bc0e30 // FUNCTION: SHH360 0x82e853a8
 {
 	if (pMe->IsInGrapple())
 	{

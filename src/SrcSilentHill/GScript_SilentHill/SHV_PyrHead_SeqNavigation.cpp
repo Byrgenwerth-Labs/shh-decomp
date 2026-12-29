@@ -11,64 +11,64 @@
 
 
 short sq_idx_PH_Idle;
-SCRIPT_SEQUENCE(seq_PH_Idle, char_script_PyramidHead, "PH_Idle", sq_idx_PH_Idle) // FUNCTION: SHH 0x10a63460
+SCRIPT_SEQUENCE(seq_PH_Idle, char_script_PyramidHead, "PH_Idle", sq_idx_PH_Idle) // FUNCTION: SHH 0x10a63460 // FUNCTION: SHH360 0x82d94770
 
-SCRIPT_SEQUENCE_INIT(seq_PH_Idle) // FUNCTION: SHH 0x10a634b0
+SCRIPT_SEQUENCE_INIT(seq_PH_Idle) // FUNCTION: SHH 0x10a634b0 // STUB: SHH360 0x82d937a0
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 
 	m_animName = "pyh_idle";
 
-SCRIPT_SEQUENCE_EVENTS(seq_PH_Idle) // FUNCTION: SHH 0x10a634e0
-	SCRIPT_SEQUENCE_EVENT(seq_PH_Idle, char_script_PyramidHead, TDummyCondition condition, ) // FUNCTION: SHH 0x10a63580
+SCRIPT_SEQUENCE_EVENTS(seq_PH_Idle) // FUNCTION: SHH 0x10a634e0 // FUNCTION: SHH360 0x82d937c8
+	SCRIPT_SEQUENCE_EVENT(seq_PH_Idle, char_script_PyramidHead, TDummyCondition condition, ) // FUNCTION: SHH 0x10a63580 // FUNCTION: SHH360 0x82d932f8
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_PH_Idle, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::Enter), ) // FUNCTION: SHH 0x10a635a0
-	SCRIPT_SEQUENCE_EVENT(seq_PH_Idle, char_script_PyramidHead, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a635c0
-SCRIPT_SEQUENCE_TICK(seq_PH_Idle, char_script_PyramidHead) // FUNCTION: SHH 0x10a635e0
+	SCRIPT_SEQUENCE_EVENT(seq_PH_Idle, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::Enter), ) // FUNCTION: SHH 0x10a635a0 // FUNCTION: SHH360 0x82d93300
+	SCRIPT_SEQUENCE_EVENT(seq_PH_Idle, char_script_PyramidHead, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a635c0 // FUNCTION: SHH360 0x82d93308
+SCRIPT_SEQUENCE_TICK(seq_PH_Idle, char_script_PyramidHead) // FUNCTION: SHH 0x10a635e0 // FUNCTION: SHH360 0x82d93310
 
 SCRIPT_SEQUENCE_INSTANCE(seq_PH_Idle)
 
 
 
 short sq_idx_PH_2Hand_Idle;
-SCRIPT_SEQUENCE(seq_PH_2Hand_Idle, char_script_PyramidHead, "PH_2Hand_Idle", sq_idx_PH_2Hand_Idle) // FUNCTION: SHH 0x10a63610
+SCRIPT_SEQUENCE(seq_PH_2Hand_Idle, char_script_PyramidHead, "PH_2Hand_Idle", sq_idx_PH_2Hand_Idle) // FUNCTION: SHH 0x10a63610 // FUNCTION: SHH360 0x82d941b0
 
-SCRIPT_SEQUENCE_INIT(seq_PH_2Hand_Idle) // FUNCTION: SHH 0x10a63660
+SCRIPT_SEQUENCE_INIT(seq_PH_2Hand_Idle) // FUNCTION: SHH 0x10a63660 // STUB: SHH360 0x82d93888
 	m_defaultCategory.Set(_sqcat_idle);
 	m_defaultCategory.Set(_sqcat_looped);
 
 	m_animName = "pyh_2hndsword_idle";
 
-SCRIPT_SEQUENCE_EVENTS(seq_PH_2Hand_Idle) // FUNCTION: SHH 0x10a63690
-	SCRIPT_SEQUENCE_EVENT(seq_PH_2Hand_Idle, char_script_PyramidHead, TDummyCondition condition, ) // FUNCTION: SHH 0x10a63730
+SCRIPT_SEQUENCE_EVENTS(seq_PH_2Hand_Idle) // FUNCTION: SHH 0x10a63690 // FUNCTION: SHH360 0x82d938b0
+	SCRIPT_SEQUENCE_EVENT(seq_PH_2Hand_Idle, char_script_PyramidHead, TDummyCondition condition, ) // FUNCTION: SHH 0x10a63730 // FUNCTION: SHH360 0x82d93318
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_PH_2Hand_Idle, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::Enter), ) // FUNCTION: SHH 0x10a63750
-	SCRIPT_SEQUENCE_EVENT(seq_PH_2Hand_Idle, char_script_PyramidHead, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a63770
-SCRIPT_SEQUENCE_TICK(seq_PH_2Hand_Idle, char_script_PyramidHead) // FUNCTION: SHH 0x10a63790
+	SCRIPT_SEQUENCE_EVENT(seq_PH_2Hand_Idle, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::Enter), ) // FUNCTION: SHH 0x10a63750 // FUNCTION: SHH360 0x82d93320
+	SCRIPT_SEQUENCE_EVENT(seq_PH_2Hand_Idle, char_script_PyramidHead, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a63770 // FUNCTION: SHH360 0x82d93328
+SCRIPT_SEQUENCE_TICK(seq_PH_2Hand_Idle, char_script_PyramidHead) // FUNCTION: SHH 0x10a63790 // FUNCTION: SHH360 0x82d93330
 
 SCRIPT_SEQUENCE_INSTANCE(seq_PH_2Hand_Idle)
 
 
 
 short sq_idx_PH_RunF;
-SCRIPT_SEQUENCE(seq_PH_RunF, char_script_PyramidHead, "PH_RunF", sq_idx_PH_RunF) // FUNCTION: SHH 0x10a637c0
+SCRIPT_SEQUENCE(seq_PH_RunF, char_script_PyramidHead, "PH_RunF", sq_idx_PH_RunF) // FUNCTION: SHH 0x10a637c0 // FUNCTION: SHH360 0x82d94268
 
-SCRIPT_SEQUENCE_INIT(seq_PH_RunF) // FUNCTION: SHH 0x10a63810
+SCRIPT_SEQUENCE_INIT(seq_PH_RunF) // FUNCTION: SHH 0x10a63810 // STUB: SHH360 0x82d93970
 	m_defaultCategory.Set(_sqcat_run);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
 	m_animName = "pyh_runf";
 
-SCRIPT_SEQUENCE_EVENTS(seq_PH_RunF) // FUNCTION: SHH 0x10a63850
-	SCRIPT_SEQUENCE_EVENT(seq_PH_RunF, char_script_PyramidHead, TDummyCondition condition, ) // FUNCTION: SHH 0x10a638f0
+SCRIPT_SEQUENCE_EVENTS(seq_PH_RunF) // FUNCTION: SHH 0x10a63850 // FUNCTION: SHH360 0x82d939a8
+	SCRIPT_SEQUENCE_EVENT(seq_PH_RunF, char_script_PyramidHead, TDummyCondition condition, ) // FUNCTION: SHH 0x10a638f0 // FUNCTION: SHH360 0x82d93338
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_PH_RunF, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::Enter), ) // FUNCTION: SHH 0x10a63910
-	SCRIPT_SEQUENCE_EVENT(seq_PH_RunF, char_script_PyramidHead, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a63930
-SCRIPT_SEQUENCE_TICK(seq_PH_RunF, char_script_PyramidHead) // FUNCTION: SHH 0x10a63950
+	SCRIPT_SEQUENCE_EVENT(seq_PH_RunF, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::Enter), ) // FUNCTION: SHH 0x10a63910 // FUNCTION: SHH360 0x82d93340
+	SCRIPT_SEQUENCE_EVENT(seq_PH_RunF, char_script_PyramidHead, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a63930 // FUNCTION: SHH360 0x82d93348
+SCRIPT_SEQUENCE_TICK(seq_PH_RunF, char_script_PyramidHead) // FUNCTION: SHH 0x10a63950 // FUNCTION: SHH360 0x82d93350
 	c.Phys_Nudge(0.0f, 0.0f, 1.5f);
 
 SCRIPT_SEQUENCE_INSTANCE(seq_PH_RunF)
@@ -76,101 +76,101 @@ SCRIPT_SEQUENCE_INSTANCE(seq_PH_RunF)
 
 
 short sq_idx_PH_JogF;
-SCRIPT_SEQUENCE(seq_PH_JogF, char_script_PyramidHead, "PH_JogF", sq_idx_PH_JogF) // FUNCTION: SHH 0x10a639a0
+SCRIPT_SEQUENCE(seq_PH_JogF, char_script_PyramidHead, "PH_JogF", sq_idx_PH_JogF) // FUNCTION: SHH 0x10a639a0 // FUNCTION: SHH360 0x82d94320
 
-SCRIPT_SEQUENCE_INIT(seq_PH_JogF) // FUNCTION: SHH 0x10a639f0
+SCRIPT_SEQUENCE_INIT(seq_PH_JogF) // FUNCTION: SHH 0x10a639f0 // STUB: SHH360 0x82d93a68
 	m_defaultCategory.Set(_sqcat_run);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
 	m_animName = "pyh_runf";
 
-SCRIPT_SEQUENCE_EVENTS(seq_PH_JogF) // FUNCTION: SHH 0x10a63a30
-	SCRIPT_SEQUENCE_EVENT(seq_PH_JogF, char_script_PyramidHead, TDummyCondition condition, ) // FUNCTION: SHH 0x10a63ad0
+SCRIPT_SEQUENCE_EVENTS(seq_PH_JogF) // FUNCTION: SHH 0x10a63a30 // FUNCTION: SHH360 0x82d93aa0
+	SCRIPT_SEQUENCE_EVENT(seq_PH_JogF, char_script_PyramidHead, TDummyCondition condition, ) // FUNCTION: SHH 0x10a63ad0 // FUNCTION: SHH360 0x82d93398
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_PH_JogF, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::Enter), ) // FUNCTION: SHH 0x10a63af0
-	SCRIPT_SEQUENCE_EVENT(seq_PH_JogF, char_script_PyramidHead, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a63b10
-SCRIPT_SEQUENCE_TICK(seq_PH_JogF, char_script_PyramidHead) // FUNCTION: SHH 0x10a63b30
+	SCRIPT_SEQUENCE_EVENT(seq_PH_JogF, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::Enter), ) // FUNCTION: SHH 0x10a63af0 // FUNCTION: SHH360 0x82d933a0
+	SCRIPT_SEQUENCE_EVENT(seq_PH_JogF, char_script_PyramidHead, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a63b10 // FUNCTION: SHH360 0x82d933a8
+SCRIPT_SEQUENCE_TICK(seq_PH_JogF, char_script_PyramidHead) // FUNCTION: SHH 0x10a63b30 // FUNCTION: SHH360 0x82d933b0
 	c.Phys_Nudge(0.0f, 0.0f, 0.75f);
 
 SCRIPT_SEQUENCE_INSTANCE(seq_PH_JogF)
 
 
 short sq_idx_PH_2Hand_RunF;
-SCRIPT_SEQUENCE(seq_PH_2Hand_RunF, char_script_PyramidHead, "PH_2Hand_RunF", sq_idx_PH_2Hand_RunF) // FUNCTION: SHH 0x10a63b80
+SCRIPT_SEQUENCE(seq_PH_2Hand_RunF, char_script_PyramidHead, "PH_2Hand_RunF", sq_idx_PH_2Hand_RunF) // FUNCTION: SHH 0x10a63b80 // FUNCTION: SHH360 0x82d943d8
 
-SCRIPT_SEQUENCE_INIT(seq_PH_2Hand_RunF) // FUNCTION: SHH 0x10a63bd0
+SCRIPT_SEQUENCE_INIT(seq_PH_2Hand_RunF) // FUNCTION: SHH 0x10a63bd0 // STUB: SHH360 0x82d93b60
 	m_defaultCategory.Set(_sqcat_run);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
 	m_animName = "pyh_2hndsword_runf";
 
-SCRIPT_SEQUENCE_EVENTS(seq_PH_2Hand_RunF) // FUNCTION: SHH 0x10a63c10
-	SCRIPT_SEQUENCE_EVENT(seq_PH_2Hand_RunF, char_script_PyramidHead, TDummyCondition condition, ) // FUNCTION: SHH 0x10a63cb0
+SCRIPT_SEQUENCE_EVENTS(seq_PH_2Hand_RunF) // FUNCTION: SHH 0x10a63c10 // FUNCTION: SHH360 0x82d93b98
+	SCRIPT_SEQUENCE_EVENT(seq_PH_2Hand_RunF, char_script_PyramidHead, TDummyCondition condition, ) // FUNCTION: SHH 0x10a63cb0 // FUNCTION: SHH360 0x82d933f8
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_PH_2Hand_RunF, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::Enter), ) // FUNCTION: SHH 0x10a63cd0
-	SCRIPT_SEQUENCE_EVENT(seq_PH_2Hand_RunF, char_script_PyramidHead, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a63cf0
-SCRIPT_SEQUENCE_TICK(seq_PH_2Hand_RunF, char_script_PyramidHead) // FUNCTION: SHH 0x10a63d10
+	SCRIPT_SEQUENCE_EVENT(seq_PH_2Hand_RunF, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::Enter), ) // FUNCTION: SHH 0x10a63cd0 // FUNCTION: SHH360 0x82d93400
+	SCRIPT_SEQUENCE_EVENT(seq_PH_2Hand_RunF, char_script_PyramidHead, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a63cf0 // FUNCTION: SHH360 0x82d93408
+SCRIPT_SEQUENCE_TICK(seq_PH_2Hand_RunF, char_script_PyramidHead) // FUNCTION: SHH 0x10a63d10 // FUNCTION: SHH360 0x82d93410
 
 SCRIPT_SEQUENCE_INSTANCE(seq_PH_2Hand_RunF)
 
 
 
 short sq_idx_PH_WalkF;
-SCRIPT_SEQUENCE(seq_PH_WalkF, char_script_PyramidHead, "PH_WalkF", sq_idx_PH_WalkF) // FUNCTION: SHH 0x10a63d40
+SCRIPT_SEQUENCE(seq_PH_WalkF, char_script_PyramidHead, "PH_WalkF", sq_idx_PH_WalkF) // FUNCTION: SHH 0x10a63d40 // FUNCTION: SHH360 0x82d94490
 
-SCRIPT_SEQUENCE_INIT(seq_PH_WalkF) // FUNCTION: SHH 0x10a63d90
+SCRIPT_SEQUENCE_INIT(seq_PH_WalkF) // FUNCTION: SHH 0x10a63d90 // STUB: SHH360 0x82d93c58
 	m_defaultCategory.Set(_sqcat_walk);
 	m_defaultCategory.Set(_sqcat_looped);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
 	m_animName = "pyh_walkf";
 
-SCRIPT_SEQUENCE_EVENTS(seq_PH_WalkF) // FUNCTION: SHH 0x10a63dd0
-	SCRIPT_SEQUENCE_EVENT(seq_PH_WalkF, char_script_PyramidHead, TDummyCondition condition, ) // FUNCTION: SHH 0x10a63e70
+SCRIPT_SEQUENCE_EVENTS(seq_PH_WalkF) // FUNCTION: SHH 0x10a63dd0 // FUNCTION: SHH360 0x82d93c90
+	SCRIPT_SEQUENCE_EVENT(seq_PH_WalkF, char_script_PyramidHead, TDummyCondition condition, ) // FUNCTION: SHH 0x10a63e70 // FUNCTION: SHH360 0x82d93418
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_PH_WalkF, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::Enter), ) // FUNCTION: SHH 0x10a63e90
-	SCRIPT_SEQUENCE_EVENT(seq_PH_WalkF, char_script_PyramidHead, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a63eb0
-SCRIPT_SEQUENCE_TICK(seq_PH_WalkF, char_script_PyramidHead) // FUNCTION: SHH 0x10a63ed0
+	SCRIPT_SEQUENCE_EVENT(seq_PH_WalkF, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::Enter), ) // FUNCTION: SHH 0x10a63e90 // FUNCTION: SHH360 0x82d93420
+	SCRIPT_SEQUENCE_EVENT(seq_PH_WalkF, char_script_PyramidHead, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a63eb0 // FUNCTION: SHH360 0x82d93428
+SCRIPT_SEQUENCE_TICK(seq_PH_WalkF, char_script_PyramidHead) // FUNCTION: SHH 0x10a63ed0 // FUNCTION: SHH360 0x82d93430
 
 SCRIPT_SEQUENCE_INSTANCE(seq_PH_WalkF)
 
 
 
 short sq_idx_PH_TurnR;
-SCRIPT_SEQUENCE(seq_PH_TurnR, char_script_PyramidHead, "PH_TurnR", sq_idx_PH_TurnR) // FUNCTION: SHH 0x10a63f00
+SCRIPT_SEQUENCE(seq_PH_TurnR, char_script_PyramidHead, "PH_TurnR", sq_idx_PH_TurnR) // FUNCTION: SHH 0x10a63f00 // FUNCTION: SHH360 0x82d94548
 
-SCRIPT_SEQUENCE_INIT(seq_PH_TurnR) // FUNCTION: SHH 0x10a63f50
+SCRIPT_SEQUENCE_INIT(seq_PH_TurnR) // FUNCTION: SHH 0x10a63f50 // STUB: SHH360 0x82d93d50
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
 	m_animName = "pyh_turnr90";
 
-SCRIPT_SEQUENCE_EVENTS(seq_PH_TurnR) // FUNCTION: SHH 0x10a63f80
-	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnR, char_script_PyramidHead, TDummyCondition condition, ) // FUNCTION: SHH 0x10a64100
+SCRIPT_SEQUENCE_EVENTS(seq_PH_TurnR) // FUNCTION: SHH 0x10a63f80 // FUNCTION: SHH360 0x82d93d78
+	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnR, char_script_PyramidHead, TDummyCondition condition, ) // FUNCTION: SHH 0x10a64100 // FUNCTION: SHH360 0x82d93438
 	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnR, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::Enter),
 		c.bDisableAllRotation = true;
 		c.Anim_Translate(true, false, true);
-		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x10a64120
+		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x10a64120 // STUB: SHH360 0x82d93440
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnR, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::Exit),
 		c.bDisableAllRotation = false;
 		c.Anim_Translate(true, false, true);
-		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x10a64160
+		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x10a64160 // STUB: SHH360 0x82d93498
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnR, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_PH_Idle, 0, 20, false);) // FUNCTION: SHH 0x10a641a0
+	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnR, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_PH_Idle, 0, 20, false);) // FUNCTION: SHH 0x10a641a0 // FUNCTION: SHH360 0x82d934f0
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnR, char_script_PyramidHead, TFrameRangeCondition condition(0, 240, -1), ) // FUNCTION: SHH 0x10a641d0
-	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnR, char_script_PyramidHead, TFrameRangeCondition condition(241, 241, 0), ) // FUNCTION: SHH 0x10a641f0
-	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnR, char_script_PyramidHead, TFrameRangeCondition condition(242, -1, -1), ) // FUNCTION: SHH 0x10a64210
-SCRIPT_SEQUENCE_TICK(seq_PH_TurnR, char_script_PyramidHead) // FUNCTION: SHH 0x10a64230
+	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnR, char_script_PyramidHead, TFrameRangeCondition condition(0, 240, -1), ) // FUNCTION: SHH 0x10a641d0 // FUNCTION: SHH360 0x82d93510
+	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnR, char_script_PyramidHead, TFrameRangeCondition condition(241, 241, 0), ) // FUNCTION: SHH 0x10a641f0 // FUNCTION: SHH360 0x82d93518
+	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnR, char_script_PyramidHead, TFrameRangeCondition condition(242, -1, -1), ) // FUNCTION: SHH 0x10a64210 // FUNCTION: SHH360 0x82d93520
+SCRIPT_SEQUENCE_TICK(seq_PH_TurnR, char_script_PyramidHead) // FUNCTION: SHH 0x10a64230 // FUNCTION: SHH360 0x82d93528
 	if (c.Sequence_GetTick(0) >= 200 && MAbs(c.Target_Angle(0)) > 15.0)
 	{
 		c.Anim_Translate(false, false, true);
@@ -180,35 +180,35 @@ SCRIPT_SEQUENCE_INSTANCE(seq_PH_TurnR)
 
 
 short sq_idx_PH_TurnL;
-SCRIPT_SEQUENCE(seq_PH_TurnL, char_script_PyramidHead, "PH_TurnL", sq_idx_PH_TurnL) // FUNCTION: SHH 0x10a642f0
+SCRIPT_SEQUENCE(seq_PH_TurnL, char_script_PyramidHead, "PH_TurnL", sq_idx_PH_TurnL) // FUNCTION: SHH 0x10a642f0 // FUNCTION: SHH360 0x82d94600
 
-SCRIPT_SEQUENCE_INIT(seq_PH_TurnL) // FUNCTION: SHH 0x10a64340
+SCRIPT_SEQUENCE_INIT(seq_PH_TurnL) // FUNCTION: SHH 0x10a64340 // STUB: SHH360 0x82d93ee8
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 	m_defaultCategory.Set(_sqcat_smoothinterp);
 
 	m_animName = "pyh_turnl90";
 
-SCRIPT_SEQUENCE_EVENTS(seq_PH_TurnL) // FUNCTION: SHH 0x10a64370
-	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnL, char_script_PyramidHead, TDummyCondition condition, ) // FUNCTION: SHH 0x10a644f0
+SCRIPT_SEQUENCE_EVENTS(seq_PH_TurnL) // FUNCTION: SHH 0x10a64370 // FUNCTION: SHH360 0x82d93f10
+	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnL, char_script_PyramidHead, TDummyCondition condition, ) // FUNCTION: SHH 0x10a644f0 // FUNCTION: SHH360 0x82d935d0
 	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnL, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::Enter),
 		c.bDisableAllRotation = true;
 		c.Anim_Translate(true, false, true);
-		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x10a64510
+		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x10a64510 // STUB: SHH360 0x82d935d8
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnL, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::Exit),
 		c.bDisableAllRotation = false;
 		c.Anim_Translate(true, false, true);
-		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x10a64550
+		c.Anim_Translate(true, false, false);) // FUNCTION: SHH 0x10a64550 // STUB: SHH360 0x82d93630
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnL, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_PH_Idle, 0, 20, false);) // FUNCTION: SHH 0x10a64590
+	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnL, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_PH_Idle, 0, 20, false);) // FUNCTION: SHH 0x10a64590 // FUNCTION: SHH360 0x82d93688
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnL, char_script_PyramidHead, TFrameRangeCondition condition(0, 240, -1), ) // FUNCTION: SHH 0x10a645c0
-	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnL, char_script_PyramidHead, TFrameRangeCondition condition(241, 241, 0), ) // FUNCTION: SHH 0x10a645e0
-	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnL, char_script_PyramidHead, TFrameRangeCondition condition(242, -1, -1), ) // FUNCTION: SHH 0x10a64600
-SCRIPT_SEQUENCE_TICK(seq_PH_TurnL, char_script_PyramidHead) // FUNCTION: SHH 0x10a64620
+	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnL, char_script_PyramidHead, TFrameRangeCondition condition(0, 240, -1), ) // FUNCTION: SHH 0x10a645c0 // FUNCTION: SHH360 0x82d936a8
+	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnL, char_script_PyramidHead, TFrameRangeCondition condition(241, 241, 0), ) // FUNCTION: SHH 0x10a645e0 // FUNCTION: SHH360 0x82d936b0
+	SCRIPT_SEQUENCE_EVENT(seq_PH_TurnL, char_script_PyramidHead, TFrameRangeCondition condition(242, -1, -1), ) // FUNCTION: SHH 0x10a64600 // FUNCTION: SHH360 0x82d936b8
+SCRIPT_SEQUENCE_TICK(seq_PH_TurnL, char_script_PyramidHead) // FUNCTION: SHH 0x10a64620 // FUNCTION: SHH360 0x82d936c0
 	if (c.Sequence_GetTick(0) >= 200 && MAbs(c.Target_Angle(0)) > 15.0)
 	{
 		c.Anim_Translate(false, false, true);
@@ -224,19 +224,19 @@ SCRIPT_SEQUENCE_INSTANCE(seq_PH_TurnL)
 
 
 short sq_idx_PH_Smash_Trans_Idle;
-SCRIPT_SEQUENCE(seq_PH_Smash_Trans_Idle, char_script_PyramidHead, "PH_Smash_Trans_Idle", sq_idx_PH_Smash_Trans_Idle) // FUNCTION: SHH 0x10a646e0
+SCRIPT_SEQUENCE(seq_PH_Smash_Trans_Idle, char_script_PyramidHead, "PH_Smash_Trans_Idle", sq_idx_PH_Smash_Trans_Idle) // FUNCTION: SHH 0x10a646e0 // FUNCTION: SHH360 0x82d946b8
 
-SCRIPT_SEQUENCE_INIT(seq_PH_Smash_Trans_Idle) // FUNCTION: SHH 0x10a64730
+SCRIPT_SEQUENCE_INIT(seq_PH_Smash_Trans_Idle) // FUNCTION: SHH 0x10a64730 // STUB: SHH360 0x82d94080
 	m_defaultCategory.Set(_sqcat_fullycommitted);
 
 	m_animName = "pyh_trans_fronttoback";
 
-SCRIPT_SEQUENCE_EVENTS(seq_PH_Smash_Trans_Idle) // FUNCTION: SHH 0x10a64760
-	SCRIPT_SEQUENCE_EVENT(seq_PH_Smash_Trans_Idle, char_script_PyramidHead, TDummyCondition condition, ) // FUNCTION: SHH 0x10a64800
-	SCRIPT_SEQUENCE_EVENT(seq_PH_Smash_Trans_Idle, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_PH_Idle, 0, 0, false);) // FUNCTION: SHH 0x10a64820
+SCRIPT_SEQUENCE_EVENTS(seq_PH_Smash_Trans_Idle) // FUNCTION: SHH 0x10a64760 // FUNCTION: SHH360 0x82d940a0
+	SCRIPT_SEQUENCE_EVENT(seq_PH_Smash_Trans_Idle, char_script_PyramidHead, TDummyCondition condition, ) // FUNCTION: SHH 0x10a64800 // FUNCTION: SHH360 0x82d93768
+	SCRIPT_SEQUENCE_EVENT(seq_PH_Smash_Trans_Idle, char_script_PyramidHead, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), c.Blend(sq_idx_PH_Idle, 0, 0, false);) // FUNCTION: SHH 0x10a64820 // FUNCTION: SHH360 0x82d93770
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_PH_Smash_Trans_Idle, char_script_PyramidHead, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a64850
-SCRIPT_SEQUENCE_TICK(seq_PH_Smash_Trans_Idle, char_script_PyramidHead) // FUNCTION: SHH 0x10a64870
+	SCRIPT_SEQUENCE_EVENT(seq_PH_Smash_Trans_Idle, char_script_PyramidHead, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10a64850 // FUNCTION: SHH360 0x82d93790
+SCRIPT_SEQUENCE_TICK(seq_PH_Smash_Trans_Idle, char_script_PyramidHead) // FUNCTION: SHH 0x10a64870 // FUNCTION: SHH360 0x82d93798
 
 SCRIPT_SEQUENCE_INSTANCE(seq_PH_Smash_Trans_Idle)

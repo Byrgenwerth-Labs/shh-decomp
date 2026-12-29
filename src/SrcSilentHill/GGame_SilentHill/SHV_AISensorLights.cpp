@@ -39,12 +39,12 @@
 
 
 
-TAISensorLights::TAISensorLights() // FUNCTION: SHH 0x10dfa700
+TAISensorLights::TAISensorLights() // FUNCTION: SHH 0x10dfa700 // FUNCTION: SHH360 0x82b0b7c8
 {
 	m_fLastUpdateTime = 0.0f;
 	m_fTimeFlashlightOff = 0.0f; m_fFlashlightKnowledgeDecayTime = 0.0f; m_fAllLightsInterval = 0.0f;
 }
-TAISensorLights::~TAISensorLights() // FUNCTION: SHH 0x10dfa760
+TAISensorLights::~TAISensorLights() // FUNCTION: SHH 0x10dfa760 // FUNCTION: SHH360 0x82b0b820
 {
 
 }
@@ -58,7 +58,7 @@ TAISensorLights::~TAISensorLights() // FUNCTION: SHH 0x10dfa760
 
 
 
-void TAISensorLights::InitSensor(EAISensorType eSensorType, TAI* pAI) // FUNCTION: SHH 0x10dfa780
+void TAISensorLights::InitSensor(EAISensorType eSensorType, TAI* pAI) // FUNCTION: SHH 0x10dfa780 // FUNCTION: SHH360 0x82b0bb20
 {
 	Parent::InitSensor(eSensorType, pAI);
 
@@ -86,7 +86,7 @@ void TAISensorLights::InitSensor(EAISensorType eSensorType, TAI* pAI) // FUNCTIO
 
 
 
-bool TAISensorLights::UpdateSensor() // FUNCTION: SHH 0x10dfa930
+bool TAISensorLights::UpdateSensor() // FUNCTION: SHH 0x10dfa930 // STUB: SHH360 0x82b0bc90
 {
 
 
@@ -215,7 +215,7 @@ bool TAISensorLights::UpdateSensor() // FUNCTION: SHH 0x10dfa930
 
 
 
-void TAISensorLights::FilterLights(TArray<IObject *>& dList) // FUNCTION: SHH 0x10dfaf70
+void TAISensorLights::FilterLights(TArray<IObject *>& dList) // FUNCTION: SHH 0x10dfaf70 // FUNCTION: SHH360 0x82b0bbd0
 {
 	TVector vMyEyePos = TGO::GetEyeLocation(m_pAI->GetCharacter());
 
@@ -253,7 +253,7 @@ void TAISensorLights::FilterLights(TArray<IObject *>& dList) // FUNCTION: SHH 0x
 
 
 
-void TAISensorLights::CreateLightMemoryFacts(const TArray<IObject *>& dList) // FUNCTION: SHH 0x10dfb090
+void TAISensorLights::CreateLightMemoryFacts(const TArray<IObject *>& dList) // FUNCTION: SHH 0x10dfb090 // STUB: SHH360 0x82b0b890
 {
 	IDynamicLight* pLight = 0;
 	float fMaxDistSq = 0.0f;
@@ -312,4 +312,4 @@ void TAISensorLights::CreateLightMemoryFacts(const TArray<IObject *>& dList) // 
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10dfb770 ??_ETAISensorLights@@UAEPAXI@Z
+// FUNCTION: SHH 0x10dfb770 ??_ETAISensorLights@@UAEPAXI@Z // FUNCTION: SHH360 0x82b0b830

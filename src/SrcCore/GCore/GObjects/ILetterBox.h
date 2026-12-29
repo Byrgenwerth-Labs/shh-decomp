@@ -18,7 +18,7 @@ struct ILetterBox : public IEntity
 
 
 
-	INSTANCE_DECLARE(ILetterBox, IEntity, false) // FUNCTION: SHH 0x104b0c30 // FUNCTION: SHH 0x104b0c60 // FUNCTION: SHH 0x104b0cf0 // FUNCTION: SHH 0x104b0d20 // FUNCTION: SHH 0x104b0d40
+	INSTANCE_DECLARE(ILetterBox, IEntity, false) // FUNCTION: SHH 0x104b0c30 // FUNCTION: SHH 0x104b0c60 // FUNCTION: SHH 0x104b0cf0 // FUNCTION: SHH 0x104b0d20 // FUNCTION: SHH 0x104b0d40 // FUNCTION: SHH360 0x824edf60 // FUNCTION: SHH360 0x824edf98 // FUNCTION: SHH360 0x824ee028 // FUNCTION: SHH360 0x824edab0 // FUNCTION: SHH360 0x824edac0
 	ILetterBox(); // iletterbox.cpp:12
 	virtual void Tick(const TGTickParams& params); // iletterbox.cpp:122
 	LETTERBOX_STATE GetState() const;

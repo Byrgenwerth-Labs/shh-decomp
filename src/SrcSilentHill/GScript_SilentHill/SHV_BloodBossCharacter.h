@@ -12,11 +12,11 @@ struct TVector;
 struct GSound;
 struct char_script_BloodBoss : public char_script_Nightmare
 {
-	SCRIPT_RTTI_DECLARE(char_script_BloodBoss, char_script_Nightmare) // FUNCTION: SHH 0x10943100 // FUNCTION: SHH 0x10943130 // FUNCTION: SHH 0x109431b0 // FUNCTION: SHH 0x109431e0
+	SCRIPT_RTTI_DECLARE(char_script_BloodBoss, char_script_Nightmare) // FUNCTION: SHH 0x10943100 // FUNCTION: SHH 0x10943130 // FUNCTION: SHH 0x109431b0 // FUNCTION: SHH 0x109431e0 // FUNCTION: SHH360 0x82cc0200 // FUNCTION: SHH360 0x82cc0238 // FUNCTION: SHH360 0x82cc02c8 // FUNCTION: SHH360 0x82cbfe18
 	typedef char_script_Nightmare parent;
 	char_script_BloodBoss(scripting::TScriptCharacterDef* scriptDef) : parent(scriptDef) {}
-	virtual const char* GetScriptName() const { return "BloodBoss"; } // FUNCTION: SHH 0x10943200
-	virtual void GetHierarchyNames(TArray<char const *>& names) // FUNCTION: SHH 0x10943220
+	virtual const char* GetScriptName() const { return "BloodBoss"; } // FUNCTION: SHH 0x10943200 // FUNCTION: SHH360 0x82cbfe28
+	virtual void GetHierarchyNames(TArray<char const *>& names) // FUNCTION: SHH 0x10943220 // FUNCTION: SHH360 0x82cc2d00
 	{
 		
 names.Add("BloodBoss"); names.Add("Nightmare"); names.Add("BaseCharacter"); names.Add("base");
@@ -105,7 +105,7 @@ names.Add("BloodBoss"); names.Add("Nightmare"); names.Add("BaseCharacter"); name
 	int GA_BB_StruggleSuc_CAM;
 	bool bFirstTickHappened;
 	bool bCamResetAlready;
-	virtual void InitLocals() // FUNCTION: SHH 0x109432a0
+	virtual void InitLocals() // FUNCTION: SHH 0x109432a0 // STUB: SHH360 0x82cc0300
 	{
 		parent::InitLocals();
 		bIsBiped = true;

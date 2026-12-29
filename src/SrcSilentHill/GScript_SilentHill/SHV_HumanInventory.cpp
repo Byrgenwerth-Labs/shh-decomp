@@ -10,7 +10,7 @@
 
 
 
-void HumanInventoryVariables::SetLoadout(int iMeleeID, int iRangedID, int iTemporaryID, int iStartingSlot, bool bEquipNow) // FUNCTION: SHH 0x10bc1130
+void HumanInventoryVariables::SetLoadout(int iMeleeID, int iRangedID, int iTemporaryID, int iStartingSlot, bool bEquipNow) // FUNCTION: SHH 0x10bc1130 // STUB: SHH360 0x82e868d8
 {
 	if (IsEquipped)
 		return;
@@ -55,7 +55,7 @@ void HumanInventoryVariables::SetLoadout(int iMeleeID, int iRangedID, int iTempo
 
 
 
-void HumanInventoryVariables::SetMelee(int iMeleeID, bool bEquipNow) // FUNCTION: SHH 0x10bc12e0
+void HumanInventoryVariables::SetMelee(int iMeleeID, bool bEquipNow) // FUNCTION: SHH 0x10bc12e0 // STUB: SHH360 0x82e86a48
 {
 	bEquipNow &= (iMeleeID != -1);
 	if (bEquipNow) Selected_Slot = 1;
@@ -78,7 +78,7 @@ void HumanInventoryVariables::SetMelee(int iMeleeID, bool bEquipNow) // FUNCTION
 
 
 
-void HumanInventoryVariables::SetRanged(int iRangedID, bool bEquipNow) // FUNCTION: SHH 0x10bc1390
+void HumanInventoryVariables::SetRanged(int iRangedID, bool bEquipNow) // FUNCTION: SHH 0x10bc1390 // STUB: SHH360 0x82e86af8
 {
 	bEquipNow &= (iRangedID != -1);
 	if (bEquipNow) Selected_Slot = 2;
@@ -101,7 +101,7 @@ void HumanInventoryVariables::SetRanged(int iRangedID, bool bEquipNow) // FUNCTI
 
 
 
-void HumanInventoryVariables::SetTemporary(int iTemporaryID, bool bEquipNow) // FUNCTION: SHH 0x10bc1440
+void HumanInventoryVariables::SetTemporary(int iTemporaryID, bool bEquipNow) // FUNCTION: SHH 0x10bc1440 // STUB: SHH360 0x82e86ba8
 {
 	bEquipNow &= (iTemporaryID != -1);
 	if (bEquipNow && Selected_Slot != 3)
@@ -127,7 +127,7 @@ void HumanInventoryVariables::SetTemporary(int iTemporaryID, bool bEquipNow) // 
 
 
 
-void HumanInventoryVariables::SetEquipped(bool bIsEquipped) // FUNCTION: SHH 0x10bc14e0
+void HumanInventoryVariables::SetEquipped(bool bIsEquipped) // FUNCTION: SHH 0x10bc14e0 // FUNCTION: SHH360 0x82e85a68
 {
 	IsEquipped = bIsEquipped;
 }
@@ -136,7 +136,7 @@ void HumanInventoryVariables::SetEquipped(bool bIsEquipped) // FUNCTION: SHH 0x1
 
 
 
-bool HumanInventoryVariables::CanSelectSlot(int iSlot) // FUNCTION: SHH 0x10bc1500
+bool HumanInventoryVariables::CanSelectSlot(int iSlot) // FUNCTION: SHH 0x10bc1500 // STUB: SHH360 0x82e85a70
 {
 	const bool bInvalidSlot = iSlot <= 0 || iSlot >= 4;
 	const bool bSlotIsEquipped = IsEquipped && iSlot == Selected_Slot;
@@ -154,7 +154,7 @@ bool HumanInventoryVariables::CanSelectSlot(int iSlot) // FUNCTION: SHH 0x10bc15
 
 
 
-void HumanInventoryVariables::SelectSlot(int iSlot) // FUNCTION: SHH 0x10bc1600
+void HumanInventoryVariables::SelectSlot(int iSlot) // FUNCTION: SHH 0x10bc1600 // STUB: SHH360 0x82e86c58
 {
 	if (iSlot == 3)
 		Selected_LastSlot = Selected_Slot;
@@ -171,7 +171,7 @@ void HumanInventoryVariables::SelectSlot(int iSlot) // FUNCTION: SHH 0x10bc1600
 
 
 
-void HumanInventoryVariables::UpdateSelected() // FUNCTION: SHH 0x10bc1650
+void HumanInventoryVariables::UpdateSelected() // FUNCTION: SHH 0x10bc1650 // STUB: SHH360 0x82e85ba0
 {
 	switch (Selected_Slot)
 	{
@@ -204,7 +204,7 @@ void HumanInventoryVariables::UpdateSelected() // FUNCTION: SHH 0x10bc1650
 
 
 
-void HumanInventoryVariables::UpdateAvailabilties() // FUNCTION: SHH 0x10bc16f0
+void HumanInventoryVariables::UpdateAvailabilties() // FUNCTION: SHH 0x10bc16f0 // STUB: SHH360 0x82e86cf8
 {
 	Inventory_MeleeTotal = 1;
 	SetAvailability(BareHands_ID, BareHands_Owned, Inventory_MeleeTotal);
@@ -230,7 +230,7 @@ void HumanInventoryVariables::UpdateAvailabilties() // FUNCTION: SHH 0x10bc16f0
 
 
 
-void HumanInventoryVariables::SetAvailability(int iPickupID, bool& bPickupOwned, int& iWeaponTypeMax) // FUNCTION: SHH 0x10bc18f0
+void HumanInventoryVariables::SetAvailability(int iPickupID, bool& bPickupOwned, int& iWeaponTypeMax) // FUNCTION: SHH 0x10bc18f0 // FUNCTION: SHH360 0x82e86c80
 {
 	if (iPickupID != -1)
 	{
@@ -253,7 +253,7 @@ void HumanInventoryVariables::SetAvailability(int iPickupID, bool& bPickupOwned,
 
 
 
-const char* HumanInventoryVariables::GetNameFromID(int iPickupID) // FUNCTION: SHH 0x10bc1950
+const char* HumanInventoryVariables::GetNameFromID(int iPickupID) // FUNCTION: SHH 0x10bc1950 // FUNCTION: SHH360 0x82e85c18
 {
 	const char* unk1 = 0;
 	if (iPickupID == BareHands_ID) unk1 = "barehands";
@@ -293,7 +293,7 @@ const char* HumanInventoryVariables::GetNameFromID(int iPickupID) // FUNCTION: S
 
 
 
-const char* HumanInventoryVariables::GetDebugTextFromID(int iPickupID) // FUNCTION: SHH 0x10bc1ab0
+const char* HumanInventoryVariables::GetDebugTextFromID(int iPickupID) // FUNCTION: SHH 0x10bc1ab0 // FUNCTION: SHH360 0x82e85d70
 {
 	const char* unk1 = "NO WEAPON";
 	if (iPickupID == BareHands_ID) unk1 = "BARE HANDS";
@@ -331,7 +331,7 @@ const char* HumanInventoryVariables::GetDebugTextFromID(int iPickupID) // FUNCTI
 
 
 
-int HumanInventoryVariables::GetInventoryFromID(int iPickupID) // FUNCTION: SHH 0x10bc1bf0
+int HumanInventoryVariables::GetInventoryFromID(int iPickupID) // FUNCTION: SHH 0x10bc1bf0 // FUNCTION: SHH360 0x82e85eb8
 {
 	int unk1 = 1;
 	if (iPickupID == BareHands_ID) unk1 = 1;
@@ -369,7 +369,7 @@ int HumanInventoryVariables::GetInventoryFromID(int iPickupID) // FUNCTION: SHH 
 
 
 
-bool HumanInventoryVariables::GetAvailabilityFromID(int iPickupID) // FUNCTION: SHH 0x10bc1d30
+bool HumanInventoryVariables::GetAvailabilityFromID(int iPickupID) // FUNCTION: SHH 0x10bc1d30 // FUNCTION: SHH360 0x82e85fc0
 {
 	if (iPickupID == BareHands_ID) return BareHands_Owned;
 	else if (iPickupID == LargeKnife_ID) return LargeKnife_Owned;
@@ -405,7 +405,7 @@ bool HumanInventoryVariables::GetAvailabilityFromID(int iPickupID) // FUNCTION: 
 
 
 
-int HumanInventoryVariables::GetIDFromInventory(int iInventory) // FUNCTION: SHH 0x10bc1ec0
+int HumanInventoryVariables::GetIDFromInventory(int iInventory) // FUNCTION: SHH 0x10bc1ec0 // FUNCTION: SHH360 0x82e860d0
 {
 	int unk1 = -1;
 	if (iInventory == 1) unk1 = BareHands_ID;
@@ -444,7 +444,7 @@ int HumanInventoryVariables::GetIDFromInventory(int iInventory) // FUNCTION: SHH
 
 
 
-void HumanInventoryVariables::UpdateIDsToInventory() // FUNCTION: SHH 0x10bc1fe0
+void HumanInventoryVariables::UpdateIDsToInventory() // FUNCTION: SHH 0x10bc1fe0 // STUB: SHH360 0x82e861d8
 {
 	Melee_PickupID = Inventory_MeleeID;
 	Ranged_PickupID = Inventory_RangedID;
@@ -453,7 +453,7 @@ void HumanInventoryVariables::UpdateIDsToInventory() // FUNCTION: SHH 0x10bc1fe0
 
 
 
-void HumanInventoryVariables::UpdateSelectedToInventory() // FUNCTION: SHH 0x10bc2010
+void HumanInventoryVariables::UpdateSelectedToInventory() // FUNCTION: SHH 0x10bc2010 // STUB: SHH360 0x82e861f0
 {
 	UpdateIDsToInventory();
 	if ((Selected_Slot == 1 && Selected_PickupID != Melee_PickupID)
@@ -466,7 +466,7 @@ void HumanInventoryVariables::UpdateSelectedToInventory() // FUNCTION: SHH 0x10b
 
 
 
-void HumanInventoryVariables::UpdateRanged() // FUNCTION: SHH 0x10bc2070
+void HumanInventoryVariables::UpdateRanged() // FUNCTION: SHH 0x10bc2070 // STUB: SHH360 0x82e86238
 {
 	switch (Inventory_Ranged)
 	{
@@ -484,7 +484,7 @@ void HumanInventoryVariables::UpdateRanged() // FUNCTION: SHH 0x10bc2070
 
 
 
-void HumanInventoryVariables::GUI_SetRanged() // FUNCTION: SHH 0x10bc21a0
+void HumanInventoryVariables::GUI_SetRanged() // FUNCTION: SHH 0x10bc21a0 // STUB: SHH360 0x82e86300
 {
 	ForceRanged = true;
 	Inventory_Ranged = GetInventoryFromID(GUI_Equip_PickupID);
@@ -495,7 +495,7 @@ void HumanInventoryVariables::GUI_SetRanged() // FUNCTION: SHH 0x10bc21a0
 
 
 
-void HumanInventoryVariables::QuickSwap_RangedNext() // FUNCTION: SHH 0x10bc21e0
+void HumanInventoryVariables::QuickSwap_RangedNext() // FUNCTION: SHH 0x10bc21e0 // STUB: SHH360 0x82e86340
 {
 	ForceRanged = true;
 	if (RangedIsEquipped())
@@ -520,7 +520,7 @@ void HumanInventoryVariables::QuickSwap_RangedNext() // FUNCTION: SHH 0x10bc21e0
 
 
 
-void HumanInventoryVariables::QuickSwap_RangedPrevious() // FUNCTION: SHH 0x10bc22b0
+void HumanInventoryVariables::QuickSwap_RangedPrevious() // FUNCTION: SHH 0x10bc22b0 // STUB: SHH360 0x82e863f8
 {
 	ForceRanged = true;
 	if (RangedIsEquipped())
@@ -546,7 +546,7 @@ void HumanInventoryVariables::QuickSwap_RangedPrevious() // FUNCTION: SHH 0x10bc
 
 
 
-void HumanInventoryVariables::UpdateMelee() // FUNCTION: SHH 0x10bc2380
+void HumanInventoryVariables::UpdateMelee() // FUNCTION: SHH 0x10bc2380 // STUB: SHH360 0x82e864b0
 {
 	switch (Inventory_Melee)
 	{
@@ -568,7 +568,7 @@ void HumanInventoryVariables::UpdateMelee() // FUNCTION: SHH 0x10bc2380
 
 
 
-void HumanInventoryVariables::GUI_SetMelee() // FUNCTION: SHH 0x10bc2520
+void HumanInventoryVariables::GUI_SetMelee() // FUNCTION: SHH 0x10bc2520 // STUB: SHH360 0x82e865c8
 {
 	ForceMelee = true;
 	Inventory_Melee = GetInventoryFromID(GUI_Equip_PickupID);
@@ -579,7 +579,7 @@ void HumanInventoryVariables::GUI_SetMelee() // FUNCTION: SHH 0x10bc2520
 
 
 
-void HumanInventoryVariables::QuickSwap_MeleeNext() // FUNCTION: SHH 0x10bc2560
+void HumanInventoryVariables::QuickSwap_MeleeNext() // FUNCTION: SHH 0x10bc2560 // STUB: SHH360 0x82e86608
 {
 	ForceMelee = true;
 	if (MeleeIsEquipped())
@@ -604,7 +604,7 @@ void HumanInventoryVariables::QuickSwap_MeleeNext() // FUNCTION: SHH 0x10bc2560
 
 
 
-void HumanInventoryVariables::QuickSwap_MeleePrevious() // FUNCTION: SHH 0x10bc2630
+void HumanInventoryVariables::QuickSwap_MeleePrevious() // FUNCTION: SHH 0x10bc2630 // STUB: SHH360 0x82e866c0
 {
 	ForceMelee = true;
 	if (MeleeIsEquipped())
@@ -630,7 +630,7 @@ void HumanInventoryVariables::QuickSwap_MeleePrevious() // FUNCTION: SHH 0x10bc2
 
 
 
-bool HumanInventoryVariables::Pickup_EquipOnPickup(int iPickupID) // FUNCTION: SHH 0x10bc2700
+bool HumanInventoryVariables::Pickup_EquipOnPickup(int iPickupID) // FUNCTION: SHH 0x10bc2700 // FUNCTION: SHH360 0x82e86778
 {
 	return pMe->Weapon_GetEquipType(iPickupID) > 0;
 }
@@ -638,7 +638,7 @@ bool HumanInventoryVariables::Pickup_EquipOnPickup(int iPickupID) // FUNCTION: S
 
 
 
-bool HumanInventoryVariables::Pickup_IsEquippable(int iPickupID) // FUNCTION: SHH 0x10bc2730
+bool HumanInventoryVariables::Pickup_IsEquippable(int iPickupID) // FUNCTION: SHH 0x10bc2730 // FUNCTION: SHH360 0x82e867b0
 {
 	return pMe->Weapon_GetEquipType(iPickupID) > 0;
 }
@@ -646,7 +646,7 @@ bool HumanInventoryVariables::Pickup_IsEquippable(int iPickupID) // FUNCTION: SH
 
 
 
-bool HumanInventoryVariables::Pickup_IsEquipAndPack(int iPickupID) // FUNCTION: SHH 0x10bc2760
+bool HumanInventoryVariables::Pickup_IsEquipAndPack(int iPickupID) // FUNCTION: SHH 0x10bc2760 // FUNCTION: SHH360 0x82e867e8
 {
 	return pMe->Weapon_GetEquipType(iPickupID) == 7;
 }
@@ -656,7 +656,7 @@ bool HumanInventoryVariables::Pickup_IsEquipAndPack(int iPickupID) // FUNCTION: 
 
 
 
-bool HumanInventoryVariables::Pickup_IsRanged(int iPickupID) // FUNCTION: SHH 0x10bc2790
+bool HumanInventoryVariables::Pickup_IsRanged(int iPickupID) // FUNCTION: SHH 0x10bc2790 // FUNCTION: SHH360 0x82e86818
 {
 	int iEquipType = pMe->Weapon_GetEquipType(iPickupID);
 	return iEquipType == 3 || iEquipType == 4;
@@ -666,7 +666,7 @@ bool HumanInventoryVariables::Pickup_IsRanged(int iPickupID) // FUNCTION: SHH 0x
 
 
 
-bool HumanInventoryVariables::Pickup_IsMelee(int iPickupID) // FUNCTION: SHH 0x10bc27d0
+bool HumanInventoryVariables::Pickup_IsMelee(int iPickupID) // FUNCTION: SHH 0x10bc27d0 // FUNCTION: SHH360 0x82e86858
 {
 	int iEquipType = pMe->Weapon_GetEquipType(iPickupID);
 	return iEquipType == 1 || iEquipType == 2;
@@ -676,7 +676,7 @@ bool HumanInventoryVariables::Pickup_IsMelee(int iPickupID) // FUNCTION: SHH 0x1
 
 
 
-bool HumanInventoryVariables::Pickup_IsTemp(int iPickupID) // FUNCTION: SHH 0x10bc2810
+bool HumanInventoryVariables::Pickup_IsTemp(int iPickupID) // FUNCTION: SHH 0x10bc2810 // FUNCTION: SHH360 0x82e86898
 {
 	int iEquipType = pMe->Weapon_GetEquipType(iPickupID);
 	return iEquipType == 5 || iEquipType == 6;

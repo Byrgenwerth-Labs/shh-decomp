@@ -86,7 +86,7 @@ static void Object_SetVisible(IObject* obj, bool visible) // FUNCTION: SHH 0x107
 
 
 
-void IStreamedCinematicManager::ClearDeletableMeshes() // FUNCTION: SHH 0x10768620 // Verify the mesh-list storage, deletion slot, and clear call.
+void IStreamedCinematicManager::ClearDeletableMeshes() // FUNCTION: SHH 0x10768620 // Verify the mesh-list storage, deletion slot, and clear call. // FUNCTION: SHH360 0x826d2ae8
 {
 	for (int i = 0; i < s_dpMeshesToDelete.Length(); ++i)
 	{
@@ -109,18 +109,18 @@ void IStreamedCinematicManager::ClearDeletableMeshes() // FUNCTION: SHH 0x107686
 
 
 
-TStreamedCinematicObject::TStreamedCinematicObject() // FUNCTION: SHH 0x107686a0
+TStreamedCinematicObject::TStreamedCinematicObject() // FUNCTION: SHH 0x107686a0 // FUNCTION: SHH360 0x826d4800
 	: m_pCharacter(0), m_pObject(0), m_mesh(0), m_pAnimMesh(0), m_idxAnim(-1),
 	  m_startGhosted(false), m_startAnimGhosted(false), m_endGhosted(false), m_renderDisabled(false),
 	  m_loadedFromFile(false), m_setPositionAtStartup(false), m_savedScale(1.0f), m_headerIndex(-1), m_hAnim(0) {}
-TStreamedCinematicObject::~TStreamedCinematicObject() // FUNCTION: SHH 0x10768780
+TStreamedCinematicObject::~TStreamedCinematicObject() // FUNCTION: SHH 0x10768780 // FUNCTION: SHH360 0x826d48d0
 {}
 
 
 
 
 
-void TCinMeshRenderLink::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x107687e0 // Needs the original XML formatter expansion and property call sequence.
+void TCinMeshRenderLink::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION: SHH 0x107687e0 // Needs the original XML formatter expansion and property call sequence. // FUNCTION: SHH360 0x826d5a18
 {
 	formatter.XML_Attr("Name", m_subMeshName);
 }
@@ -129,7 +129,7 @@ void TCinMeshRenderLink::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNC
 
 
 
-INSTANCE_IMPLEMENT(IStreamedCinematicManager, IEntity) // FUNCTION: SHH 0x10768810 // FUNCTION: SHH 0x10768820 // FUNCTION: SHH 0x10768830 // FUNCTION: SHH 0x10768840 // FUNCTION: SHH 0x10768850
+INSTANCE_IMPLEMENT(IStreamedCinematicManager, IEntity) // FUNCTION: SHH 0x10768810 // FUNCTION: SHH 0x10768820 // FUNCTION: SHH 0x10768830 // FUNCTION: SHH 0x10768840 // FUNCTION: SHH 0x10768850 // FUNCTION: SHH360 0x826cf648 // FUNCTION: SHH360 0x826cf658 // STUB: SHH360 0x826cf668 // FUNCTION: SHH360 0x826cf670 // STUB: SHH360 0x826cf680
 
 
 
@@ -167,7 +167,7 @@ INSTANCE_IMPLEMENT(IStreamedCinematicManager, IEntity) // FUNCTION: SHH 0x107688
 
 
 
-IStreamedCinematicManager::IStreamedCinematicManager() // FUNCTION: SHH 0x10768890
+IStreamedCinematicManager::IStreamedCinematicManager() // FUNCTION: SHH 0x10768890 // STUB: SHH360 0x826d5d38
 	: m_bMuteMusicBus(true), m_bMuteAmbianceBus(true), m_bMuteExplosionsBus(true),
 	  m_bMuteImpactsBus(true), m_bMuteAllOtherBusses(true), m_streamLevelDataWhilePlaying(false),
 	  m_skipStream(false), m_isCinematicLoaded(false), unk230(false),
@@ -187,7 +187,7 @@ IStreamedCinematicManager::IStreamedCinematicManager() // FUNCTION: SHH 0x107688
 	m_cameraTransformIsSet = false;
 	m_timerGroup = 18;
 }
-IStreamedCinematicManager::~IStreamedCinematicManager() // FUNCTION: SHH 0x10768bc0
+IStreamedCinematicManager::~IStreamedCinematicManager() // FUNCTION: SHH 0x10768bc0 // STUB: SHH360 0x826d7488
 {
 	StopStreamedCinematic(true, false, true);
 	ClearStreamedCinematic();
@@ -212,7 +212,7 @@ IStreamedCinematicManager::~IStreamedCinematicManager() // FUNCTION: SHH 0x10768
 
 
 
-void IStreamedCinematicManager::Prop_Serialize() // FUNCTION: SHH 0x10768d40
+void IStreamedCinematicManager::Prop_Serialize() // FUNCTION: SHH 0x10768d40 // STUB: SHH360 0x826cf700
 {
 	IObject::Prop_Serialize();
 	GetClassScriptDef()->Prop_AddStr("Cinematic Stream Name", m_strCinematicStream, 0)
@@ -241,7 +241,7 @@ void IStreamedCinematicManager::Prop_Serialize() // FUNCTION: SHH 0x10768d40
 
 
 
-void IStreamedCinematicManager::PreCache() // FUNCTION: SHH 0x10768f10
+void IStreamedCinematicManager::PreCache() // FUNCTION: SHH 0x10768f10 // STUB: SHH360 0x826d51f0
 {
 	Mem_PushCategory("PreCacheCinematic", MEMORYGROUP_CINEMATIC);
 	TTimerManager::PushTimer(__FILE__, __LINE__, "PreCacheCinematic");
@@ -278,13 +278,13 @@ void IStreamedCinematicManager::PreCache() // FUNCTION: SHH 0x10768f10
 	Mem_PopCategory("PreCacheCinematic");
 }
 
-int IStreamedCinematicManager::GetAnimSize() // FUNCTION: SHH 0x107691c0 // The reconstructed body still differs from retail in the compiler comparison.
+int IStreamedCinematicManager::GetAnimSize() // FUNCTION: SHH 0x107691c0 // The reconstructed body still differs from retail in the compiler comparison. // STUB: SHH360 0x826d0e70
 {
 	return m_assetData->GetAnimSize();
 }
 
 
-void IStreamedCinematicManager::PreCacheStreamedCinematic() // FUNCTION: SHH 0x107691f0
+void IStreamedCinematicManager::PreCacheStreamedCinematic() // FUNCTION: SHH 0x107691f0 // STUB: SHH360 0x826d1958
 {
 	if (!m_strCinematicStream.IsEmpty())
 	{
@@ -300,7 +300,7 @@ void IStreamedCinematicManager::PreCacheStreamedCinematic() // FUNCTION: SHH 0x1
 	}
 }
 
-bool IStreamedCinematicManager::Init() // FUNCTION: SHH 0x10769300
+bool IStreamedCinematicManager::Init() // FUNCTION: SHH 0x10769300 // STUB: SHH360 0x826d2bd0
 {
 	if (!IObject::Init())
 		return false;
@@ -347,7 +347,7 @@ bool IStreamedCinematicManager::Init() // FUNCTION: SHH 0x10769300
 }
 
 
-void IStreamedCinematicManager::InitInLevel() // FUNCTION: SHH 0x107695d0
+void IStreamedCinematicManager::InitInLevel() // FUNCTION: SHH 0x107695d0 // STUB: SHH360 0x826d8800
 {
 	InitCinematic();
 	if (m_cinematicOrder == 0)
@@ -357,7 +357,7 @@ void IStreamedCinematicManager::InitInLevel() // FUNCTION: SHH 0x107695d0
 	}
 }
 
-void IStreamedCinematicManager::CleanData() // FUNCTION: SHH 0x10769600
+void IStreamedCinematicManager::CleanData() // FUNCTION: SHH 0x10769600 // STUB: SHH360 0x826d0e98
 {
 	if (m_assetData.IsPtrValid())
 	{
@@ -369,7 +369,7 @@ void IStreamedCinematicManager::CleanData() // FUNCTION: SHH 0x10769600
 	}
 }
 
-bool IStreamedCinematicManager::LoadAnims() // FUNCTION: SHH 0x10769690
+bool IStreamedCinematicManager::LoadAnims() // FUNCTION: SHH 0x10769690 // STUB: SHH360 0x826d0f20
 {
 	if (m_assetData.IsPtrValid())
 	{
@@ -389,7 +389,7 @@ bool IStreamedCinematicManager::LoadAnims() // FUNCTION: SHH 0x10769690
 }
 
 
-void IStreamedCinematicManager::FreeAnims() // FUNCTION: SHH 0x10769750
+void IStreamedCinematicManager::FreeAnims() // FUNCTION: SHH 0x10769750 // STUB: SHH360 0x826d0fe0
 {
 	if (m_assetData.IsPtrValid())
 	{
@@ -403,7 +403,7 @@ void IStreamedCinematicManager::FreeAnims() // FUNCTION: SHH 0x10769750
 	}
 }
 
-void IStreamedCinematicManager::SetDependencyFlags(TResource_Base* resource, unsigned int flags) // FUNCTION: SHH 0x10769800
+void IStreamedCinematicManager::SetDependencyFlags(TResource_Base* resource, unsigned int flags) // FUNCTION: SHH 0x10769800 // FUNCTION: SHH360 0x826d4d58
 {
 	if (!resource)
 		return;
@@ -427,7 +427,7 @@ void IStreamedCinematicManager::SetDependencyFlags(TResource_Base* resource, uns
 	}
 }
 
-bool IStreamedCinematicManager::InitFinal() // FUNCTION: SHH 0x10769930
+bool IStreamedCinematicManager::InitFinal() // FUNCTION: SHH 0x10769930 // FUNCTION: SHH360 0x826d4910
 {
 	LoadAnims();
 	InitializeObjects();
@@ -439,7 +439,7 @@ bool IStreamedCinematicManager::InitFinal() // FUNCTION: SHH 0x10769930
 
 
 
-void IStreamedCinematicManager::InitCinematic() // FUNCTION: SHH 0x10769950
+void IStreamedCinematicManager::InitCinematic() // FUNCTION: SHH 0x10769950 // STUB: SHH360 0x826d8768
 {
 	Mem_PushCategory("StreamedCinematic", MEMORYGROUP_CINEMATIC);
 	if (m_strCinematicStream.Length())
@@ -461,7 +461,7 @@ void IStreamedCinematicManager::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& 
 	IEntity::SlayEd_QueryDrawInfo(dList);
 }
 
-TStreamedCinematicObject* IStreamedCinematicManager::FindObject(const TIDString& meshName) const // FUNCTION: SHH 0x10769a80
+TStreamedCinematicObject* IStreamedCinematicManager::FindObject(const TIDString& meshName) const // FUNCTION: SHH 0x10769a80 // STUB: SHH360 0x826d19d8
 {
 	for (int i = 0; i < m_dObject.Length(); ++i)
 	{
@@ -472,7 +472,7 @@ TStreamedCinematicObject* IStreamedCinematicManager::FindObject(const TIDString&
 	return 0;
 }
 
-void IStreamedCinematicManager::HideObject(const TIDString& meshName, bool hide) // FUNCTION: SHH 0x10769af0 // Verify the PC ghost and unghost virtual slots.
+void IStreamedCinematicManager::HideObject(const TIDString& meshName, bool hide) // FUNCTION: SHH 0x10769af0 // Verify the PC ghost and unghost virtual slots. // FUNCTION: SHH360 0x826d1ac8
 {
 	TStreamedCinematicObject* pObject = FindObject(meshName);
 	if (pObject && pObject->m_pObject)
@@ -494,7 +494,7 @@ void IStreamedCinematicManager::HideObject(const TIDString& meshName, bool hide)
 
 
 
-void IStreamedCinematicManager::InitializeObjects() // FUNCTION: SHH 0x10769b60
+void IStreamedCinematicManager::InitializeObjects() // FUNCTION: SHH 0x10769b60 // STUB: SHH360 0x826d2d98
 {
 	for (int i = 0, n = m_dObject.Length(); i < n; ++i)
 	{
@@ -557,7 +557,7 @@ void IStreamedCinematicManager::InitializeObjects() // FUNCTION: SHH 0x10769b60
 
 
 
-bool IStreamedCinematicManager::ReserveMeshInstance(const TIDString& meshName, bool setPositionAtStartup, const TString& instanceName) // FUNCTION: SHH 0x1076a030
+bool IStreamedCinematicManager::ReserveMeshInstance(const TIDString& meshName, bool setPositionAtStartup, const TString& instanceName) // FUNCTION: SHH 0x1076a030 // STUB: SHH360 0x826d7718
 {
 	if (FindObject(meshName))
 		return false;
@@ -594,7 +594,7 @@ bool IStreamedCinematicManager::ReserveMeshInstance(const TIDString& meshName, b
 }
 
 
-bool IStreamedCinematicManager::SetMeshInstanceToFinalPosition(const TIDString& meshName, const TString& instanceName) // FUNCTION: SHH 0x1076a360
+bool IStreamedCinematicManager::SetMeshInstanceToFinalPosition(const TIDString& meshName, const TString& instanceName) // FUNCTION: SHH 0x1076a360 // STUB: SHH360 0x826d31a0
 {
 	TMatrix4 matrix;
 	for (int i = 0; i < m_assetData->ObjectCount(); ++i)
@@ -653,7 +653,7 @@ bool IStreamedCinematicManager::SetMeshInstanceToFinalPosition(const TIDString& 
 
 
 
-bool IStreamedCinematicManager::AssignMeshInstance(const TIDString& meshName, IObject* pInstance, bool endGhosted) // FUNCTION: SHH 0x1076a9b0
+bool IStreamedCinematicManager::AssignMeshInstance(const TIDString& meshName, IObject* pInstance, bool endGhosted) // FUNCTION: SHH 0x1076a9b0 // FUNCTION: SHH360 0x826d1b30
 {
 	TStreamedCinematicObject* pObj = FindObject(meshName);
 	if (pObj)
@@ -690,7 +690,7 @@ bool IStreamedCinematicManager::AssignMeshInstance(const TIDString& meshName, IO
 
 bool IStreamedCinematicManager::LoadMesh(const TIDString& meshName, const char* targetName, const char* subMesh,
 	const char* textureSuffix, bool isMesh, const TArray<TCinMeshRenderLink>& renderLinks,
-	bool startGhosted, bool startAnimGhosted, bool endGhosted, bool disableStreaming, TString strDialogueID) // FUNCTION: SHH 0x1076aba0
+	bool startGhosted, bool startAnimGhosted, bool endGhosted, bool disableStreaming, TString strDialogueID) // FUNCTION: SHH 0x1076aba0 // STUB: SHH360 0x826d79c8
 {
 	bool success = false;
 	for (int i = 0; i < m_assetData->ObjectCount(); ++i)
@@ -804,7 +804,7 @@ bool IStreamedCinematicManager::LoadMesh(const TIDString& meshName, const char* 
 	return success;
 }
 
-void L_SetOffset(IFXGroup* pGroup, const TVector& position, const TVector& rotation) // FUNCTION: SHH 0x1076b840
+void L_SetOffset(IFXGroup* pGroup, const TVector& position, const TVector& rotation) // FUNCTION: SHH 0x1076b840 // FUNCTION: SHH360 0x826cf890
 {
 	TRotation rotX(g_vX, rotation.x);
 	TRotation rotY(g_vY, rotation.y);
@@ -820,7 +820,7 @@ void L_SetOffset(IFXGroup* pGroup, const TVector& position, const TVector& rotat
 
 
 
-void IStreamedCinematicManager::LoadFX(const TIDString& meshName, TFXHandle* pFX, const char* refID, const TVector& offset, const TVector& rotationDegrees, const TIDString& attachmentName) // FUNCTION: SHH 0x1076bc60
+void IStreamedCinematicManager::LoadFX(const TIDString& meshName, TFXHandle* pFX, const char* refID, const TVector& offset, const TVector& rotationDegrees, const TIDString& attachmentName) // FUNCTION: SHH 0x1076bc60 // FUNCTION: SHH360 0x826d5340
 {
 	if (!pFX)
 		return;
@@ -870,7 +870,7 @@ void IStreamedCinematicManager::LoadFX(const TIDString& meshName, TFXHandle* pFX
 }
 
 
-void IStreamedCinematicManager::TriggerFX(const TIDString& meshName, const char* refID, EParticleEventMsg msg) // FUNCTION: SHH 0x1076c0b0
+void IStreamedCinematicManager::TriggerFX(const TIDString& meshName, const char* refID, EParticleEventMsg msg) // FUNCTION: SHH 0x1076c0b0 // FUNCTION: SHH360 0x826d1c68
 {
 	TStreamedCinematicObject* pObject = FindObject(meshName);
 	if (pObject)
@@ -886,12 +886,12 @@ void IStreamedCinematicManager::TriggerFX(const TIDString& meshName, const char*
 	}
 }
 
-bool IStreamedCinematicManager::ContainsCameraData() // FUNCTION: SHH 0x1076c170 // Verify expansion of the cinematic's camera predicate.
+bool IStreamedCinematicManager::ContainsCameraData() // FUNCTION: SHH 0x1076c170 // Verify expansion of the cinematic's camera predicate. // STUB: SHH360 0x826d1080
 {
 	return m_assetData.IsPtrValid() && m_assetData->ContainsCameraData();
 }
 
-IStreamedCinematicManager* IStreamedCinematicManager::IsStreamingCinePlaying() // FUNCTION: SHH 0x1076c1f0
+IStreamedCinematicManager* IStreamedCinematicManager::IsStreamingCinePlaying() // FUNCTION: SHH 0x1076c1f0 // STUB: SHH360 0x826d1d58
 {
 	for (int i = 0; i < s_dCurrentlyPlaying.Length(); ++i)
 		if (s_dCurrentlyPlaying[i]->ContainsCameraData())
@@ -899,7 +899,7 @@ IStreamedCinematicManager* IStreamedCinematicManager::IsStreamingCinePlaying() /
 	return 0;
 }
 
-bool IStreamedCinematicManager::IsSubtitleActive() // FUNCTION: SHH 0x1076c260
+bool IStreamedCinematicManager::IsSubtitleActive() // FUNCTION: SHH 0x1076c260 // FUNCTION: SHH360 0x826cfa80
 {
 	return false;
 }
@@ -940,7 +940,7 @@ bool IStreamedCinematicManager::IsSubtitleActive() // FUNCTION: SHH 0x1076c260
 
 
 
-void IStreamedCinematicManager::CinObjects_SetShot(int shotIndex) // FUNCTION: SHH 0x1076c270
+void IStreamedCinematicManager::CinObjects_SetShot(int shotIndex) // FUNCTION: SHH 0x1076c270 // STUB: SHH360 0x826d3618
 {
 	ElapseCamera(shotIndex, 0.0f);
 	for (int i = 0; i < m_dObject.Length(); ++i)
@@ -1012,7 +1012,7 @@ void IStreamedCinematicManager::CinObjects_SetShot(int shotIndex) // FUNCTION: S
 
 
 
-TResource<HavokAnimationAPI::THavokAnimData> IStreamedCinematicManager::QueryObjectTargetMatrix(int iObjectIndex, int iShotIndex, float time, bool isSkinned, TMatrix4& matrix) // FUNCTION: SHH 0x1076c950
+TResource<HavokAnimationAPI::THavokAnimData> IStreamedCinematicManager::QueryObjectTargetMatrix(int iObjectIndex, int iShotIndex, float time, bool isSkinned, TMatrix4& matrix) // FUNCTION: SHH 0x1076c950 // STUB: SHH360 0x826d1e70
 {
 	TMatrix4 transform_start(true);
 	m_assetData->GetObjectShotStartingPos(iObjectIndex, iShotIndex, transform_start);
@@ -1025,7 +1025,7 @@ TResource<HavokAnimationAPI::THavokAnimData> IStreamedCinematicManager::QueryObj
 }
 
 
-void IStreamedCinematicManager::ElapseCamera(int iShotIndex, float fElapsed) // FUNCTION: SHH 0x1076cc50
+void IStreamedCinematicManager::ElapseCamera(int iShotIndex, float fElapsed) // FUNCTION: SHH 0x1076cc50 // STUB: SHH360 0x826d2078
 {
 	if (m_assetData->ContainsCameraData())
 	{
@@ -1113,7 +1113,7 @@ void IStreamedCinematicManager::ElapseCamera(int iShotIndex, float fElapsed) // 
 
 
 
-void IStreamedCinematicManager::CinObjects_Elapse(float& startFrameShotElapsed, float thisFrameElapsed, float thisTickOnly) // FUNCTION: SHH 0x1076d350
+void IStreamedCinematicManager::CinObjects_Elapse(float& startFrameShotElapsed, float thisFrameElapsed, float thisTickOnly) // FUNCTION: SHH 0x1076d350 // STUB: SHH360 0x826d39d8
 {
 	float newElapsed = startFrameShotElapsed + thisFrameElapsed;
 	ElapseCamera(m_iShotIndex, newElapsed);
@@ -1256,7 +1256,7 @@ void IStreamedCinematicManager::CinObjects_Elapse(float& startFrameShotElapsed, 
 
 
 
-void IStreamedCinematicManager::Tick(const TGTickParams& __params) // FUNCTION: SHH 0x1076d820
+void IStreamedCinematicManager::Tick(const TGTickParams& __params) // FUNCTION: SHH 0x1076d820 // STUB: SHH360 0x826d3d18
 {
 	if (unk230)
 	{
@@ -1374,7 +1374,7 @@ exitTick:
 
 
 
-void IStreamedCinematicManager::Pre_ElapseDirector() // FUNCTION: SHH 0x1076e510
+void IStreamedCinematicManager::Pre_ElapseDirector() // FUNCTION: SHH 0x1076e510 // STUB: SHH360 0x826d2370
 {
 	if (!IsPlaying())
 		return;
@@ -1390,12 +1390,12 @@ void IStreamedCinematicManager::Pre_ElapseDirector() // FUNCTION: SHH 0x1076e510
 }
 
 
-void IStreamedCinematicManager::ClearStreamedCinematic() // FUNCTION: SHH 0x1076e5b0
+void IStreamedCinematicManager::ClearStreamedCinematic() // FUNCTION: SHH 0x1076e5b0 // STUB: SHH360 0x826d4948
 {
 	if (s_dCurrentlyPlaying.Contains(this))
 		s_dCurrentlyPlaying.Remove(s_dCurrentlyPlaying.Idx(this));
 }
-void IStreamedCinematicManager::InitStreamedCinematic() // FUNCTION: SHH 0x1076e600
+void IStreamedCinematicManager::InitStreamedCinematic() // FUNCTION: SHH 0x1076e600 // STUB: SHH360 0x826d8300
 {
 	m_cine_ticks = static_cast<int>(m_assetData->Duration());
 	if (m_pEventManager)
@@ -1509,7 +1509,7 @@ void IStreamedCinematicManager::InitStreamedCinematic() // FUNCTION: SHH 0x1076e
 
 
 
-void IStreamedCinematicManager::LoadEventManager(const TString& resource) // FUNCTION: SHH 0x1076eb30
+void IStreamedCinematicManager::LoadEventManager(const TString& resource) // FUNCTION: SHH 0x1076eb30 // STUB: SHH360 0x826d10b8
 {
 	if (!m_pEventManager)
 	{
@@ -1518,7 +1518,7 @@ void IStreamedCinematicManager::LoadEventManager(const TString& resource) // FUN
 		ASSERTMSG(m_pEventManager, TErrorString("Failed to load queried CinEvent XML file '%s'", *resource));
 	}
 }
-void IStreamedCinematicManager::PreCacheEventManager(const TString& resource) // FUNCTION: SHH 0x1076ec20
+void IStreamedCinematicManager::PreCacheEventManager(const TString& resource) // FUNCTION: SHH 0x1076ec20 // STUB: SHH360 0x826d1160
 {
 	m_pEventManager = TCinEventManager::Create(resource, this);
 
@@ -1586,7 +1586,7 @@ void IStreamedCinematicManager::PreCacheEventManager(const TString& resource) //
 
 
 
-bool IStreamedCinematicManager::PlayStreamedCinematic() // FUNCTION: SHH 0x1076ed00
+bool IStreamedCinematicManager::PlayStreamedCinematic() // FUNCTION: SHH 0x1076ed00 // STUB: SHH360 0x826d65a8
 {
 	if (!m_strCinematicStream.IsEmpty() && ContainsCameraData())
 	{
@@ -1700,7 +1700,7 @@ bool IStreamedCinematicManager::PlayStreamedCinematic() // FUNCTION: SHH 0x1076e
 
 
 
-void IStreamedCinematicManager::SetCameraTransformOffset(const TMatrix4& offset) // FUNCTION: SHH 0x1076f790
+void IStreamedCinematicManager::SetCameraTransformOffset(const TMatrix4& offset) // FUNCTION: SHH 0x1076f790 // STUB: SHH360 0x826cfa90
 {
 	m_cameraTransform = offset;
 	m_cameraTransformIsSet = true;
@@ -1708,7 +1708,7 @@ void IStreamedCinematicManager::SetCameraTransformOffset(const TMatrix4& offset)
 
 
 
-void IStreamedCinematicManager::StopStreamedCinematic(bool skipAll, bool allowLoop, bool bDeleting) // FUNCTION: SHH 0x1076f7c0
+void IStreamedCinematicManager::StopStreamedCinematic(bool skipAll, bool allowLoop, bool bDeleting) // FUNCTION: SHH 0x1076f7c0 // STUB: SHH360 0x826d6d88
 {
 	if (HasCinematic() && m_isPlaying)
 	{
@@ -1826,7 +1826,7 @@ void IStreamedCinematicManager::StopStreamedCinematic(bool skipAll, bool allowLo
 
 
 
-void IStreamedCinematicManager::Event_CineEnd() // FUNCTION: SHH 0x1076fd10
+void IStreamedCinematicManager::Event_CineEnd() // FUNCTION: SHH 0x1076fd10 // STUB: SHH360 0x826d11f8
 {
 	if ((m_assetData.IsPtrValid() && m_assetData->ContainsCameraData()) || m_resetCameraOnEnd)
 	{
@@ -1843,14 +1843,14 @@ void IStreamedCinematicManager::Event_CineEnd() // FUNCTION: SHH 0x1076fd10
 
 
 
-bool IStreamedCinematicManager::IsCinematicLoaded() const // FUNCTION: SHH 0x1076fe10
+bool IStreamedCinematicManager::IsCinematicLoaded() const // FUNCTION: SHH 0x1076fe10 // STUB: SHH360 0x826cfac0
 {
 	return m_isCinematicLoaded;
 }
 
 
 
-void IStreamedCinematicManager::GetPlayInfo(TStreamCinematicStatus& status) // FUNCTION: SHH 0x1076fe30
+void IStreamedCinematicManager::GetPlayInfo(TStreamCinematicStatus& status) // FUNCTION: SHH 0x1076fe30 // STUB: SHH360 0x826d5608
 {
 	status.dynamicLoading = false;
 	status.dynamicLoad = m_cinematicOrder > 0;
@@ -1881,7 +1881,7 @@ void IStreamedCinematicManager::GetPlayInfo(TStreamCinematicStatus& status) // F
 	}
 }
 
-int IStreamedCinematicManager::GetStreamedCinematicLength() // FUNCTION: SHH 0x107701b0
+int IStreamedCinematicManager::GetStreamedCinematicLength() // FUNCTION: SHH 0x107701b0 // STUB: SHH360 0x826cfac8
 {
 	int length = 0;
 	length += m_cine_ticks;
@@ -1890,7 +1890,7 @@ int IStreamedCinematicManager::GetStreamedCinematicLength() // FUNCTION: SHH 0x1
 
 
 
-void IStreamedCinematicManager::UpdateStreamCheck(float fElapsed) // FUNCTION: SHH 0x107701e0
+void IStreamedCinematicManager::UpdateStreamCheck(float fElapsed) // FUNCTION: SHH 0x107701e0 // STUB: SHH360 0x826d12f8
 {
 	if (m_fileSeek)
 	{
@@ -1935,14 +1935,14 @@ int IStreamedCinematicManager::GetCineSize() // FUNCTION: SHH 0x10770320 // The 
 		m_cineSize = m_assetData->GetAnimSize();
 	return m_cineSize;
 }
-void IStreamedCinematicManager::OnStreamsBegin() // FUNCTION: SHH 0x10770360
+void IStreamedCinematicManager::OnStreamsBegin() // FUNCTION: SHH 0x10770360 // STUB: SHH360 0x826cfad0
 {
 	static_cast<ICinematicsManager*>(ICinematicsManager::GetSingleton())->Pause(false);
 	m_bWaitingForStreams = false;
 }
 
 
-void IStreamedCinematicManager::OnStreamsStop() // FUNCTION: SHH 0x107703a0
+void IStreamedCinematicManager::OnStreamsStop() // FUNCTION: SHH 0x107703a0 // STUB: SHH360 0x826d13a8
 {
 	m_cineMusic.Stop();
 	TSoundAPI::GetSingleton()->StopDuck();
@@ -1956,7 +1956,7 @@ void IStreamedCinematicManager::OnStreamsStop() // FUNCTION: SHH 0x107703a0
 
 
 
-TCineMusic::TCineMusic() // FUNCTION: SHH 0x107703d0
+TCineMusic::TCineMusic() // FUNCTION: SHH 0x107703d0 // FUNCTION: SHH360 0x826cfb18
 {
 	m_MusicStarted = false;
 	m_fTimeWaitedForMusic = 0.0f;
@@ -1968,13 +1968,13 @@ TCineMusic::TCineMusic() // FUNCTION: SHH 0x107703d0
 
 
 
-TCineMusic::~TCineMusic() // FUNCTION: SHH 0x10770410
+TCineMusic::~TCineMusic() // FUNCTION: SHH 0x10770410 // FUNCTION: SHH360 0x826cfb68
 {}
 
 
 
 
-void TCineMusic::Init(IStreamedCinematicManager* manager, const char* name, bool bAutoPlay) // FUNCTION: SHH 0x10770430
+void TCineMusic::Init(IStreamedCinematicManager* manager, const char* name, bool bAutoPlay) // FUNCTION: SHH 0x10770430 // FUNCTION: SHH360 0x826cfb70
 {
 	m_manager = manager;
 	m_name = name;
@@ -1996,7 +1996,7 @@ void TCineMusic::Init(IStreamedCinematicManager* manager, const char* name, bool
 
 
 
-void TCineMusic::Reset() // FUNCTION: SHH 0x107704d0
+void TCineMusic::Reset() // FUNCTION: SHH 0x107704d0 // FUNCTION: SHH360 0x826cfbf0
 {
 	m_fTimeWaitedForMusic = 0.0f;
 }
@@ -2004,7 +2004,7 @@ void TCineMusic::Reset() // FUNCTION: SHH 0x107704d0
 
 
 
-void TCineMusic::Play() // FUNCTION: SHH 0x107704f0 // Verify the sound and audio-manager call boundaries.
+void TCineMusic::Play() // FUNCTION: SHH 0x107704f0 // Verify the sound and audio-manager call boundaries. // FUNCTION: SHH360 0x826cfc00
 {
 	if (m_bAutoPlay && mSound.IsValid())
 	{
@@ -2017,7 +2017,7 @@ void TCineMusic::Play() // FUNCTION: SHH 0x107704f0 // Verify the sound and audi
 
 
 
-bool TCineMusic::ReadyToStart(float elapsed) // FUNCTION: SHH 0x10770540 // Verify the sound validity and playback referents.
+bool TCineMusic::ReadyToStart(float elapsed) // FUNCTION: SHH 0x10770540 // Verify the sound validity and playback referents. // FUNCTION: SHH360 0x826cfc70
 {
 	if (mSound.IsValid())
 	{
@@ -2030,7 +2030,7 @@ bool TCineMusic::ReadyToStart(float elapsed) // FUNCTION: SHH 0x10770540 // Veri
 
 
 
-void TCineMusic::Stop() // FUNCTION: SHH 0x10770590 // Verify the stream-skip flag and playback stop sequence.
+void TCineMusic::Stop() // FUNCTION: SHH 0x10770590 // Verify the stream-skip flag and playback stop sequence. // STUB: SHH360 0x826cfce0
 {
 	IAudioManager::GetSingleton()->SetTriggeringItem(IAudioManager::PLAYER);
 	if (mSound.IsValid())
@@ -2046,7 +2046,7 @@ void TCineMusic::Stop() // FUNCTION: SHH 0x10770590 // Verify the stream-skip fl
 
 
 }
-void TCineMusic::StoreVolume() // FUNCTION: SHH 0x107705e0
+void TCineMusic::StoreVolume() // FUNCTION: SHH 0x107705e0 // FUNCTION: SHH360 0x826cfd58
 {
 	m_fSavedVolumeMusic = IStandard->base.pIF->pDynamicParams->soundVolumeMusic;
 	TSoundAPI::GetSingleton()->SetMasterVolume(0.0f);
@@ -2056,7 +2056,7 @@ void TCineMusic::StoreVolume() // FUNCTION: SHH 0x107705e0
 
 
 
-void TCineMusic::RestoreVolume() // FUNCTION: SHH 0x10770680 // Verify the dynamic music-volume member and master-volume call.
+void TCineMusic::RestoreVolume() // FUNCTION: SHH 0x10770680 // Verify the dynamic music-volume member and master-volume call. // FUNCTION: SHH360 0x826cfde8
 {
 
 	TSoundAPI::GetSingleton()->SetMasterVolume(1.0f);
@@ -2064,159 +2064,159 @@ void TCineMusic::RestoreVolume() // FUNCTION: SHH 0x10770680 // Verify the dynam
 }
 
 
-// FUNCTION: SHH 0x10772bc0 ??1TFXRecord@@QAE@XZ
-// FUNCTION: SHH 0x10774290 ??0TStreamedCinematicObject@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x107755b0 ??4TStreamedCinematicObject@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10772bc0 ??1TFXRecord@@QAE@XZ // FUNCTION: SHH360 0x826cfa78
+// FUNCTION: SHH 0x10774290 ??0TStreamedCinematicObject@@QAE@ABU0@@Z // FUNCTION: SHH360 0x826d60d8
+// FUNCTION: SHH 0x107755b0 ??4TStreamedCinematicObject@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x826d6208
 
-// FUNCTION: SHH 0x107737d0 ?Clear@?$TArray@PAUTGMMesh@@@@QAEXXZ
+// FUNCTION: SHH 0x107737d0 ?Clear@?$TArray@PAUTGMMesh@@@@QAEXXZ // FUNCTION: SHH360 0x826d24f0
 template void TArray<TGMMesh*>::Clear();
-// FUNCTION: SHH 0x10773f80 ??0?$TArray@UTFileDependency@@@@QAE@XZ
+// FUNCTION: SHH 0x10773f80 ??0?$TArray@UTFileDependency@@@@QAE@XZ // FUNCTION: SHH360 0x826d04b8
 template TArray<TFileDependency>::TArray();
-// FUNCTION: SHH 0x10774000 ??1?$TArray@UTFileDependency@@@@UAE@XZ
+// FUNCTION: SHH 0x10774000 ??1?$TArray@UTFileDependency@@@@UAE@XZ // FUNCTION: SHH360 0x826d49c8
 template TArray<TFileDependency>::~TArray();
-// FUNCTION: SHH 0x10774100 ?OnHeapSwitch@?$TArray@UTFileDependency@@@@UAEXXZ
+// FUNCTION: SHH 0x10774100 ?OnHeapSwitch@?$TArray@UTFileDependency@@@@UAEXXZ // FUNCTION: SHH360 0x826d0510
 template void TArray<TFileDependency>::OnHeapSwitch();
-// FUNCTION: SHH 0x10774140 ?OnHeapReset@?$TArray@UTFileDependency@@@@UAEXXZ
+// FUNCTION: SHH 0x10774140 ?OnHeapReset@?$TArray@UTFileDependency@@@@UAEXXZ // FUNCTION: SHH360 0x826d4a68
 template void TArray<TFileDependency>::OnHeapReset();
-// FUNCTION: SHH 0x10774ba0 ?At@?$TArray@PAUTGMMesh@@@@QAEAAPAUTGMMesh@@H@Z
+// FUNCTION: SHH 0x10774ba0 ?At@?$TArray@PAUTGMMesh@@@@QAEAAPAUTGMMesh@@H@Z // FUNCTION: SHH360 0x826d07c0
 template TGMMesh*& TArray<TGMMesh*>::At(int);
 // FUNCTION: SHH 0x10775370 ?At@?$TArray@UTFileDependency@@@@QAEAAUTFileDependency@@H@Z
 template TFileDependency& TArray<TFileDependency>::At(int);
 // FUNCTION: SHH 0x10775460 ??$Destroy@PAUTFileDependency@@@opt@@YAXPAUTFileDependency@@0@Z
 template void opt::Destroy<TFileDependency*>(TFileDependency*, TFileDependency*);
-// FUNCTION: SHH 0x107767e0 ??0?$TArray@PAUTGMMesh@@@@QAE@XZ
+// FUNCTION: SHH 0x107767e0 ??0?$TArray@PAUTGMMesh@@@@QAE@XZ // FUNCTION: SHH360 0x826d0320
 template TArray<TGMMesh*>::TArray();
-// FUNCTION: SHH 0x10776860 ?OnHeapSwitch@?$TArray@PAUTGMMesh@@@@UAEXXZ
+// FUNCTION: SHH 0x10776860 ?OnHeapSwitch@?$TArray@PAUTGMMesh@@@@UAEXXZ // FUNCTION: SHH360 0x826d0378
 template void TArray<TGMMesh*>::OnHeapSwitch();
-// FUNCTION: SHH 0x107768a0 ?OnHeapReset@?$TArray@PAUTGMMesh@@@@UAEXXZ
+// FUNCTION: SHH 0x107768a0 ?OnHeapReset@?$TArray@PAUTGMMesh@@@@UAEXXZ // FUNCTION: SHH360 0x826d2538
 template void TArray<TGMMesh*>::OnHeapReset();
-// FUNCTION: SHH 0x107769a0 ??1?$TArray@PAUTGMMesh@@@@UAE@XZ
+// FUNCTION: SHH 0x107769a0 ??1?$TArray@PAUTGMMesh@@@@UAE@XZ // FUNCTION: SHH360 0x826d2478
 template TArray<TGMMesh*>::~TArray();
-// FUNCTION: SHH 0x10774490 ??_E?$TArray@UTFileDependency@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10776960 ??_E?$TArray@PAUTGMMesh@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10774490 ??_E?$TArray@UTFileDependency@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826d4af8
+// FUNCTION: SHH 0x10776960 ??_E?$TArray@PAUTGMMesh@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826d26f8
 
-// FUNCTION: SHH 0x107731f0 ??0?$TArray@UTStreamedCinematicObject@@@@QAE@XZ
+// FUNCTION: SHH 0x107731f0 ??0?$TArray@UTStreamedCinematicObject@@@@QAE@XZ // FUNCTION: SHH360 0x826d02a0
 template TArray<TStreamedCinematicObject>::TArray();
-// FUNCTION: SHH 0x10773270 ??1?$TArray@UTStreamedCinematicObject@@@@UAE@XZ
+// FUNCTION: SHH 0x10773270 ??1?$TArray@UTStreamedCinematicObject@@@@UAE@XZ // FUNCTION: SHH360 0x826d5a30
 template TArray<TStreamedCinematicObject>::~TArray();
-// FUNCTION: SHH 0x10773370 ?Clear@?$TArray@UTStreamedCinematicObject@@@@QAEXXZ
+// FUNCTION: SHH 0x10773370 ?Clear@?$TArray@UTStreamedCinematicObject@@@@QAEXXZ // FUNCTION: SHH360 0x826d5ad0
 template void TArray<TStreamedCinematicObject>::Clear();
-// FUNCTION: SHH 0x10773400 ?OnHeapSwitch@?$TArray@UTStreamedCinematicObject@@@@UAEXXZ
+// FUNCTION: SHH 0x10773400 ?OnHeapSwitch@?$TArray@UTStreamedCinematicObject@@@@UAEXXZ // FUNCTION: SHH360 0x826d02f8
 template void TArray<TStreamedCinematicObject>::OnHeapSwitch();
-// FUNCTION: SHH 0x10773440 ?OnHeapReset@?$TArray@UTStreamedCinematicObject@@@@UAEXXZ
+// FUNCTION: SHH 0x10773440 ?OnHeapReset@?$TArray@UTStreamedCinematicObject@@@@UAEXXZ // FUNCTION: SHH360 0x826d5b58
 template void TArray<TStreamedCinematicObject>::OnHeapReset();
-// FUNCTION: SHH 0x10773510 ?Add@?$TArray@UTStreamedCinematicObject@@@@QAEHABUTStreamedCinematicObject@@@Z
+// FUNCTION: SHH 0x10773510 ?Add@?$TArray@UTStreamedCinematicObject@@@@QAEHABUTStreamedCinematicObject@@@Z // FUNCTION: SHH360 0x826d7638
 template int TArray<TStreamedCinematicObject>::Add(TStreamedCinematicObject const&);
-// FUNCTION: SHH 0x10773760 ?Remove@?$TArray@UTStreamedCinematicObject@@@@QAE_NH@Z
+// FUNCTION: SHH 0x10773760 ?Remove@?$TArray@UTStreamedCinematicObject@@@@QAE_NH@Z // FUNCTION: SHH360 0x826d64c8
 template bool TArray<TStreamedCinematicObject>::Remove(int);
-// FUNCTION: SHH 0x10773850 ??0?$TArray@UTFXRecord@@@@QAE@XZ
+// FUNCTION: SHH 0x10773850 ??0?$TArray@UTFXRecord@@@@QAE@XZ // FUNCTION: SHH360 0x826d0398
 template TArray<TFXRecord>::TArray();
-// FUNCTION: SHH 0x107738d0 ??1?$TArray@UTFXRecord@@@@UAE@XZ
+// FUNCTION: SHH 0x107738d0 ??1?$TArray@UTFXRecord@@@@UAE@XZ // FUNCTION: SHH360 0x826d4308
 template TArray<TFXRecord>::~TArray();
-// FUNCTION: SHH 0x107739d0 ?OnHeapSwitch@?$TArray@UTFXRecord@@@@UAEXXZ
+// FUNCTION: SHH 0x107739d0 ?OnHeapSwitch@?$TArray@UTFXRecord@@@@UAEXXZ // FUNCTION: SHH360 0x826d03f0
 template void TArray<TFXRecord>::OnHeapSwitch();
-// FUNCTION: SHH 0x10773a10 ?OnHeapReset@?$TArray@UTFXRecord@@@@UAEXXZ
+// FUNCTION: SHH 0x10773a10 ?OnHeapReset@?$TArray@UTFXRecord@@@@UAEXXZ // FUNCTION: SHH360 0x826d43a8
 template void TArray<TFXRecord>::OnHeapReset();
-// FUNCTION: SHH 0x10773ae0 ?Add@?$TArray@UTFXRecord@@@@QAEHABUTFXRecord@@@Z
+// FUNCTION: SHH 0x10773ae0 ?Add@?$TArray@UTFXRecord@@@@QAEHABUTFXRecord@@@Z // FUNCTION: SHH360 0x826d4fb8
 template int TArray<TFXRecord>::Add(TFXRecord const&);
-// FUNCTION: SHH 0x10773cd0 ??0?$TArray@UTTextureHintRecord@@@@QAE@XZ
+// FUNCTION: SHH 0x10773cd0 ??0?$TArray@UTTextureHintRecord@@@@QAE@XZ // FUNCTION: SHH360 0x826d0418
 template TArray<TTextureHintRecord>::TArray();
-// FUNCTION: SHH 0x10773d50 ??1?$TArray@UTTextureHintRecord@@@@UAE@XZ
+// FUNCTION: SHH 0x10773d50 ??1?$TArray@UTTextureHintRecord@@@@UAE@XZ // FUNCTION: SHH360 0x826d25a0
 template TArray<TTextureHintRecord>::~TArray();
-// FUNCTION: SHH 0x10773e60 ?OnHeapSwitch@?$TArray@UTTextureHintRecord@@@@UAEXXZ
+// FUNCTION: SHH 0x10773e60 ?OnHeapSwitch@?$TArray@UTTextureHintRecord@@@@UAEXXZ // FUNCTION: SHH360 0x826d0470
 template void TArray<TTextureHintRecord>::OnHeapSwitch();
-// FUNCTION: SHH 0x10773ea0 ?OnHeapReset@?$TArray@UTTextureHintRecord@@@@UAEXXZ
+// FUNCTION: SHH 0x10773ea0 ?OnHeapReset@?$TArray@UTTextureHintRecord@@@@UAEXXZ // FUNCTION: SHH360 0x826d2618
 template void TArray<TTextureHintRecord>::OnHeapReset();
-// FUNCTION: SHH 0x10774750 ?At@?$TArray@UTStreamedCinematicObject@@@@QAEAAUTStreamedCinematicObject@@H@Z
+// FUNCTION: SHH 0x10774750 ?At@?$TArray@UTStreamedCinematicObject@@@@QAEAAUTStreamedCinematicObject@@H@Z // FUNCTION: SHH360 0x826d06b0
 template TStreamedCinematicObject& TArray<TStreamedCinematicObject>::At(int);
-// FUNCTION: SHH 0x10774840 ?At@?$TArray@UTStreamedCinematicObject@@@@QBEABUTStreamedCinematicObject@@H@Z
+// FUNCTION: SHH 0x10774840 ?At@?$TArray@UTStreamedCinematicObject@@@@QBEABUTStreamedCinematicObject@@H@Z // FUNCTION: SHH360 0x826d0738
 template TStreamedCinematicObject const& TArray<TStreamedCinematicObject>::At(int)const ;
-// FUNCTION: SHH 0x10774930 ?Erase@?$TArray@UTStreamedCinematicObject@@@@QAEXPAUTStreamedCinematicObject@@0@Z
+// FUNCTION: SHH 0x10774930 ?Erase@?$TArray@UTStreamedCinematicObject@@@@QAEXPAUTStreamedCinematicObject@@0@Z // FUNCTION: SHH360 0x826d62f0
 template void TArray<TStreamedCinematicObject>::Erase(TStreamedCinematicObject*, TStreamedCinematicObject*);
-// FUNCTION: SHH 0x10774a20 ?Expand@?$TArray@UTStreamedCinematicObject@@@@AAEXH@Z
+// FUNCTION: SHH 0x10774a20 ?Expand@?$TArray@UTStreamedCinematicObject@@@@AAEXH@Z // STUB: SHH360 0x826d7540
 template void TArray<TStreamedCinematicObject>::Expand(int);
-// FUNCTION: SHH 0x10774ac0 ?MoveToNewBuffer@?$TArray@UTStreamedCinematicObject@@@@AAEXXZ
+// FUNCTION: SHH 0x10774ac0 ?MoveToNewBuffer@?$TArray@UTStreamedCinematicObject@@@@AAEXXZ // FUNCTION: SHH360 0x826d72e0
 template void TArray<TStreamedCinematicObject>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10774b40 ??$Destroy@PAUTStreamedCinematicObject@@@opt@@YAXPAUTStreamedCinematicObject@@0@Z
+// FUNCTION: SHH 0x10774b40 ??$Destroy@PAUTStreamedCinematicObject@@@opt@@YAXPAUTStreamedCinematicObject@@0@Z // FUNCTION: SHH360 0x826d5870
 template void opt::Destroy<TStreamedCinematicObject*>(TStreamedCinematicObject*, TStreamedCinematicObject*);
-// FUNCTION: SHH 0x10774c90 ??0?$TArray@UTFXRecord@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10774c90 ??0?$TArray@UTFXRecord@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x826d5c38
 template TArray<TFXRecord>::TArray(TArray<TFXRecord> const&);
-// FUNCTION: SHH 0x10774d60 ?At@?$TArray@UTFXRecord@@@@QAEAAUTFXRecord@@H@Z
+// FUNCTION: SHH 0x10774d60 ?At@?$TArray@UTFXRecord@@@@QAEAAUTFXRecord@@H@Z // FUNCTION: SHH360 0x826d0868
 template TFXRecord& TArray<TFXRecord>::At(int);
-// FUNCTION: SHH 0x10774e50 ?Expand@?$TArray@UTFXRecord@@@@AAEXH@Z
+// FUNCTION: SHH 0x10774e50 ?Expand@?$TArray@UTFXRecord@@@@AAEXH@Z // STUB: SHH360 0x826d4bf0
 template void TArray<TFXRecord>::Expand(int);
-// FUNCTION: SHH 0x10774ef0 ?MoveToNewBuffer@?$TArray@UTFXRecord@@@@AAEXXZ
+// FUNCTION: SHH 0x10774ef0 ?MoveToNewBuffer@?$TArray@UTFXRecord@@@@AAEXXZ // FUNCTION: SHH360 0x826d4568
 template void TArray<TFXRecord>::MoveToNewBuffer();
-// FUNCTION: SHH 0x10774f70 ??$Destroy@PAUTFXRecord@@@opt@@YAXPAUTFXRecord@@0@Z
+// FUNCTION: SHH 0x10774f70 ??$Destroy@PAUTFXRecord@@@opt@@YAXPAUTFXRecord@@0@Z // FUNCTION: SHH360 0x826d27c8
 template void opt::Destroy<TFXRecord*>(TFXRecord*, TFXRecord*);
-// FUNCTION: SHH 0x10774fd0 ??0?$TArray@UTTextureHintRecord@@@@QAE@ABU0@@Z
+// FUNCTION: SHH 0x10774fd0 ??0?$TArray@UTTextureHintRecord@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x826d58a0
 template TArray<TTextureHintRecord>::TArray(TArray<TTextureHintRecord> const&);
-// FUNCTION: SHH 0x107750a0 ?At@?$TArray@UTTextureHintRecord@@@@QAEAAUTTextureHintRecord@@H@Z
+// FUNCTION: SHH 0x107750a0 ?At@?$TArray@UTTextureHintRecord@@@@QAEAAUTTextureHintRecord@@H@Z // FUNCTION: SHH360 0x826d08f0
 template TTextureHintRecord& TArray<TTextureHintRecord>::At(int);
-// FUNCTION: SHH 0x10775190 ?At@?$TArray@UTShot@TAnimatedCinematicData@@@@QBEABUTShot@TAnimatedCinematicData@@H@Z
-// FUNCTION: SHH 0x10775280 ?At@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@QBEABQAUTCinematicObject@TAnimatedCinematicData@@H@Z
-// FUNCTION: SHH 0x107754c0 ?At@?$TArray@UTCinMeshRenderLink@@@@QBEABUTCinMeshRenderLink@@H@Z
+// FUNCTION: SHH 0x10775190 ?At@?$TArray@UTShot@TAnimatedCinematicData@@@@QBEABUTShot@TAnimatedCinematicData@@H@Z // FUNCTION: SHH360 0x826d0980
+// FUNCTION: SHH 0x10775280 ?At@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@QBEABQAUTCinematicObject@TAnimatedCinematicData@@H@Z // FUNCTION: SHH360 0x826d0a08
+// FUNCTION: SHH 0x107754c0 ?At@?$TArray@UTCinMeshRenderLink@@@@QBEABUTCinMeshRenderLink@@H@Z // FUNCTION: SHH360 0x826d0b08
 template TCinMeshRenderLink const& TArray<TCinMeshRenderLink>::At(int)const ;
-// FUNCTION: SHH 0x10775980 ?SetAllocLength@?$TArray@UTStreamedCinematicObject@@@@QAEXH@Z
+// FUNCTION: SHH 0x10775980 ?SetAllocLength@?$TArray@UTStreamedCinematicObject@@@@QAEXH@Z // FUNCTION: SHH360 0x826d7370
 template void TArray<TStreamedCinematicObject>::SetAllocLength(int);
-// FUNCTION: SHH 0x10775af0 ?Allocate@?$TArray@UTStreamedCinematicObject@@@@CAPAUTStreamedCinematicObject@@H@Z
+// FUNCTION: SHH 0x10775af0 ?Allocate@?$TArray@UTStreamedCinematicObject@@@@CAPAUTStreamedCinematicObject@@H@Z // FUNCTION: SHH360 0x826d0bb8
 template TStreamedCinematicObject* TArray<TStreamedCinematicObject>::Allocate(int);
-// FUNCTION: SHH 0x10775c00 ??4?$TArray@UTFXRecord@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10775c00 ??4?$TArray@UTFXRecord@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x826d5ca8
 template TArray<TFXRecord>& TArray<TFXRecord>::operator=(TArray<TFXRecord> const&);
-// FUNCTION: SHH 0x10775ce0 ?Add@?$TArray@UTFXRecord@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x10775ce0 ?Add@?$TArray@UTFXRecord@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x826d5910
 template void TArray<TFXRecord>::Add(TArray<TFXRecord> const&);
-// FUNCTION: SHH 0x10775d70 ?SetAllocLength@?$TArray@UTFXRecord@@@@QAEXH@Z
+// FUNCTION: SHH 0x10775d70 ?SetAllocLength@?$TArray@UTFXRecord@@@@QAEXH@Z // FUNCTION: SHH360 0x826d46f0
 template void TArray<TFXRecord>::SetAllocLength(int);
-// FUNCTION: SHH 0x10775ee0 ?Allocate@?$TArray@UTFXRecord@@@@CAPAUTFXRecord@@H@Z
+// FUNCTION: SHH 0x10775ee0 ?Allocate@?$TArray@UTFXRecord@@@@CAPAUTFXRecord@@H@Z // FUNCTION: SHH360 0x826d0be0
 template TFXRecord* TArray<TFXRecord>::Allocate(int);
-// FUNCTION: SHH 0x10776000 ??4?$TArray@UTTextureHintRecord@@@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x10776000 ??4?$TArray@UTTextureHintRecord@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x826d5978
 template TArray<TTextureHintRecord>& TArray<TTextureHintRecord>::operator=(TArray<TTextureHintRecord> const&);
-// FUNCTION: SHH 0x107760e0 ?Add@?$TArray@UTTextureHintRecord@@@@QAEXABU1@@Z
+// FUNCTION: SHH 0x107760e0 ?Add@?$TArray@UTTextureHintRecord@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x826d5140
 template void TArray<TTextureHintRecord>::Add(TArray<TTextureHintRecord> const&);
-// FUNCTION: SHH 0x10776260 ?Reset@?$TArray@UTFXRecord@@@@QAEXXZ
+// FUNCTION: SHH 0x10776260 ?Reset@?$TArray@UTFXRecord@@@@QAEXXZ // FUNCTION: SHH360 0x826d2958
 template void TArray<TFXRecord>::Reset();
-// FUNCTION: SHH 0x10776320 ?Erase@?$TArray@UTFXRecord@@@@QAEXPAUTFXRecord@@0@Z
+// FUNCTION: SHH 0x10776320 ?Erase@?$TArray@UTFXRecord@@@@QAEXPAUTFXRecord@@0@Z // FUNCTION: SHH360 0x826d29e8
 template void TArray<TFXRecord>::Erase(TFXRecord*, TFXRecord*);
-// FUNCTION: SHH 0x10776410 ??$Add@PBUTFXRecord@@@?$TArray@UTFXRecord@@@@QAEXPBUTFXRecord@@0@Z
+// FUNCTION: SHH 0x10776410 ??$Add@PBUTFXRecord@@@?$TArray@UTFXRecord@@@@QAEXPBUTFXRecord@@0@Z // FUNCTION: SHH360 0x826d51b0
 template void TArray<TFXRecord>::Add<TFXRecord const*>(TFXRecord const*, TFXRecord const*);
-// FUNCTION: SHH 0x10776450 ?Reset@?$TArray@UTTextureHintRecord@@@@QAEXXZ
+// FUNCTION: SHH 0x10776450 ?Reset@?$TArray@UTTextureHintRecord@@@@QAEXXZ // FUNCTION: SHH360 0x826d16e8
 template void TArray<TTextureHintRecord>::Reset();
-// FUNCTION: SHH 0x10776520 ??$Add@PBUTTextureHintRecord@@@?$TArray@UTTextureHintRecord@@@@QAEXPBUTTextureHintRecord@@0@Z
+// FUNCTION: SHH 0x10776520 ??$Add@PBUTTextureHintRecord@@@?$TArray@UTTextureHintRecord@@@@QAEXPBUTTextureHintRecord@@0@Z // FUNCTION: SHH360 0x826d4d18
 template void TArray<TTextureHintRecord>::Add<TTextureHintRecord const*>(TTextureHintRecord const*, TTextureHintRecord const*);
-// FUNCTION: SHH 0x10774250 ??_G?$TArray@UTStreamedCinematicObject@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10774410 ??_G?$TArray@UTFXRecord@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10774450 ??_E?$TArray@UTTextureHintRecord@@@@UAEPAXI@Z
+// FUNCTION: SHH 0x10774250 ??_G?$TArray@UTStreamedCinematicObject@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826d5be8
+// FUNCTION: SHH 0x10774410 ??_G?$TArray@UTFXRecord@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826d4488
+// FUNCTION: SHH 0x10774450 ??_E?$TArray@UTTextureHintRecord@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826d2748
 
-// FUNCTION: SHH 0x10772ab0 ?GetTypeInfo@IStreamedCinematicManager@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10772ae0 ?GetParentTypeInfo@IStreamedCinematicManager@@UBE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10772b10 ?GetTypeName@IStreamedCinematicManager@@UAEPBDXZ
-// FUNCTION: SHH 0x10772b30 ?IsEditorType@IStreamedCinematicManager@@UBE_NXZ
-// FUNCTION: SHH 0x10776a90 ?CreateInstance@?$TScriptDefTemplate@UIStreamedCinematicManager@@@@UAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10776c10 ?GetTypeInfo@?$TScriptDefTemplate@UIStreamedCinematicManager@@@@UAE?AUTTypeInfoPrim@@XZ
-// FUNCTION: SHH 0x10776c40 ?CreateDefaultInstance@?$TScriptDefTemplate@UIStreamedCinematicManager@@@@MAEPAUIInstance@@XZ
-// FUNCTION: SHH 0x10776de0 ??_E?$TScriptDefTemplate@UIStreamedCinematicManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10772be0 ??1TUnfoundObject@IStreamedCinematicManager@@QAE@XZ // Needs the original member call site to emit the protected record instantiation.
-// FUNCTION: SHH 0x10772d60 ??0?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@QAE@XZ
-// FUNCTION: SHH 0x10772de0 ??1?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@UAE@XZ
-// FUNCTION: SHH 0x10772ee0 ?OnHeapSwitch@?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@UAEXXZ
-// FUNCTION: SHH 0x10772f20 ?OnHeapReset@?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@UAEXXZ
-// FUNCTION: SHH 0x10772ff0 ?Add@?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@QAEHABUTUnfoundObject@IStreamedCinematicManager@@@Z // Needs the original member call site to emit the protected record instantiation.
+// FUNCTION: SHH 0x10772ab0 ?GetTypeInfo@IStreamedCinematicManager@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826d5f70
+// FUNCTION: SHH 0x10772ae0 ?GetParentTypeInfo@IStreamedCinematicManager@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826d5fa8
+// FUNCTION: SHH 0x10772b10 ?GetTypeName@IStreamedCinematicManager@@UAEPBDXZ // FUNCTION: SHH360 0x826d5f58
+// FUNCTION: SHH 0x10772b30 ?IsEditorType@IStreamedCinematicManager@@UBE_NXZ // FUNCTION: SHH360 0x826d5f68
+// FUNCTION: SHH 0x10776a90 ?CreateInstance@?$TScriptDefTemplate@UIStreamedCinematicManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826d00a8
+// FUNCTION: SHH 0x10776c10 ?GetTypeInfo@?$TScriptDefTemplate@UIStreamedCinematicManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826d1458
+// FUNCTION: SHH 0x10776c40 ?CreateDefaultInstance@?$TScriptDefTemplate@UIStreamedCinematicManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826d5fe0
+// FUNCTION: SHH 0x10776de0 ??_E?$TScriptDefTemplate@UIStreamedCinematicManager@@@@UAEPAXI@Z // STUB: SHH360 0x826d0180
+// FUNCTION: SHH 0x10772be0 ??1TUnfoundObject@IStreamedCinematicManager@@QAE@XZ // Needs the original member call site to emit the protected record instantiation. // FUNCTION: SHH360 0x826cfa88
+// FUNCTION: SHH 0x10772d60 ??0?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@QAE@XZ // FUNCTION: SHH360 0x826d0220
+// FUNCTION: SHH 0x10772de0 ??1?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@UAE@XZ // FUNCTION: SHH360 0x826d41d8
+// FUNCTION: SHH 0x10772ee0 ?OnHeapSwitch@?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@UAEXXZ // FUNCTION: SHH360 0x826d0278
+// FUNCTION: SHH 0x10772f20 ?OnHeapReset@?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@UAEXXZ // FUNCTION: SHH360 0x826d4278
+// FUNCTION: SHH 0x10772ff0 ?Add@?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@QAEHABUTUnfoundObject@IStreamedCinematicManager@@@Z // Needs the original member call site to emit the protected record instantiation. // FUNCTION: SHH360 0x826d4ec8
 template int TArray<IStreamedCinematicManager::TUnfoundObject>::Add(const IStreamedCinematicManager::TUnfoundObject&);
-// FUNCTION: SHH 0x10774210 ??_E?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x107744d0 ?At@?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@QAEAAUTUnfoundObject@IStreamedCinematicManager@@H@Z
-// FUNCTION: SHH 0x107745c0 ?Expand@?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@AAEXH@Z // Needs the original member call site to emit the protected record instantiation.
+// FUNCTION: SHH 0x10774210 ??_E?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826d4438
+// FUNCTION: SHH 0x107744d0 ?At@?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@QAEAAUTUnfoundObject@IStreamedCinematicManager@@H@Z // FUNCTION: SHH360 0x826d0608
+// FUNCTION: SHH 0x107745c0 ?Expand@?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@AAEXH@Z // Needs the original member call site to emit the protected record instantiation. // STUB: SHH360 0x826d4b48
 template void TArray<IStreamedCinematicManager::TUnfoundObject>::Expand(int);
-// FUNCTION: SHH 0x10774660 ?MoveToNewBuffer@?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@AAEXXZ // Needs the original member call site to emit the protected record instantiation.
+// FUNCTION: SHH 0x10774660 ?MoveToNewBuffer@?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@AAEXXZ // Needs the original member call site to emit the protected record instantiation. // FUNCTION: SHH360 0x826d44d8
 template void TArray<IStreamedCinematicManager::TUnfoundObject>::MoveToNewBuffer();
-// FUNCTION: SHH 0x107746e0 ??$Destroy@PAUTUnfoundObject@IStreamedCinematicManager@@@opt@@YAXPAUTUnfoundObject@IStreamedCinematicManager@@0@Z
-// FUNCTION: SHH 0x107756e0 ?SetAllocLength@?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@QAEXH@Z // Needs the original member call site to emit the protected record instantiation.
+// FUNCTION: SHH 0x107746e0 ??$Destroy@PAUTUnfoundObject@IStreamedCinematicManager@@@opt@@YAXPAUTUnfoundObject@IStreamedCinematicManager@@0@Z // FUNCTION: SHH360 0x826d2798
+// FUNCTION: SHH 0x107756e0 ?SetAllocLength@?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@QAEXH@Z // Needs the original member call site to emit the protected record instantiation. // FUNCTION: SHH360 0x826d45f8
 template void TArray<IStreamedCinematicManager::TUnfoundObject>::SetAllocLength(int);
-// FUNCTION: SHH 0x10775850 ?Allocate@?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@CAPAUTUnfoundObject@IStreamedCinematicManager@@H@Z // VC8 requires the original member call site to emit this protected record allocator.
-// FUNCTION: SHH 0x107758a0 ??$UninitializedCopy@PAUTUnfoundObject@IStreamedCinematicManager@@PAU12@@opt@@YAXPAUTUnfoundObject@IStreamedCinematicManager@@00@Z // Needs the original member call site to emit the protected record instantiation.
+// FUNCTION: SHH 0x10775850 ?Allocate@?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@CAPAUTUnfoundObject@IStreamedCinematicManager@@H@Z // VC8 requires the original member call site to emit this protected record allocator. // FUNCTION: SHH360 0x826d0b90
+// FUNCTION: SHH 0x107758a0 ??$UninitializedCopy@PAUTUnfoundObject@IStreamedCinematicManager@@PAU12@@opt@@YAXPAUTUnfoundObject@IStreamedCinematicManager@@00@Z // Needs the original member call site to emit the protected record instantiation. // FUNCTION: SHH360 0x826d27f8
 template void opt::UninitializedCopy<IStreamedCinematicManager::TUnfoundObject*, IStreamedCinematicManager::TUnfoundObject*>(IStreamedCinematicManager::TUnfoundObject*, IStreamedCinematicManager::TUnfoundObject*, IStreamedCinematicManager::TUnfoundObject*);
-// FUNCTION: SHH 0x10776170 ?Erase@?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@QAEXPAUTUnfoundObject@IStreamedCinematicManager@@0@Z // Needs the original member call site to emit the protected record instantiation.
+// FUNCTION: SHH 0x10776170 ?Erase@?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@QAEXPAUTUnfoundObject@IStreamedCinematicManager@@0@Z // Needs the original member call site to emit the protected record instantiation. // FUNCTION: SHH360 0x826d2858
 template void TArray<IStreamedCinematicManager::TUnfoundObject>::Erase(IStreamedCinematicManager::TUnfoundObject*, IStreamedCinematicManager::TUnfoundObject*);
-// FUNCTION: SHH 0x10776560 ??$MoveOpt@PAUTUnfoundObject@IStreamedCinematicManager@@PAU12@@detail@opt@@YAXPAUTUnfoundObject@IStreamedCinematicManager@@00U?$IsPODTag@$0A@@01@@Z // Verify the record copy and destructor calls in the relocation loop.
+// FUNCTION: SHH 0x10776560 ??$MoveOpt@PAUTUnfoundObject@IStreamedCinematicManager@@PAU12@@detail@opt@@YAXPAUTUnfoundObject@IStreamedCinematicManager@@00U?$IsPODTag@$0A@@01@@Z // Verify the record copy and destructor calls in the relocation loop. // FUNCTION: SHH360 0x826d1750
 template void opt::detail::MoveOpt<IStreamedCinematicManager::TUnfoundObject*, IStreamedCinematicManager::TUnfoundObject*>(IStreamedCinematicManager::TUnfoundObject*, IStreamedCinematicManager::TUnfoundObject*, IStreamedCinematicManager::TUnfoundObject*, opt::detail::IsPODTag<false>);
 
 
@@ -2243,14 +2243,14 @@ template void opt::detail::MoveOpt<IStreamedCinematicManager::TUnfoundObject*, I
 
 
 
-// FUNCTION: SHH 0x10772b40 ??_GIStreamedCinematicManager@@UAEPAXI@Z
-// FUNCTION: SHH 0x10772c00 ??C?$TResource@UTAnimatedCinematicData@@@@QAEPAUTAnimatedCinematicData@@XZ
-// FUNCTION: SHH 0x10775b40 ??$UninitializedCopy@PAUTStreamedCinematicObject@@PAU1@@opt@@YAXPAUTStreamedCinematicObject@@00@Z
-// FUNCTION: SHH 0x10775f30 ??$UninitializedCopy@PAUTFXRecord@@PAU1@@opt@@YAXPAUTFXRecord@@00@Z
-// FUNCTION: SHH 0x10776640 ??$MoveOpt@PAUTStreamedCinematicObject@@PAU1@@detail@opt@@YAXPAUTStreamedCinematicObject@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10776700 ??$MoveOpt@PAUTFXRecord@@PAU1@@detail@opt@@YAXPAUTFXRecord@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x10772b40 ??_GIStreamedCinematicManager@@UAEPAXI@Z // FUNCTION: SHH360 0x826d75e8
+// FUNCTION: SHH 0x10772c00 ??C?$TResource@UTAnimatedCinematicData@@@@QAEPAUTAnimatedCinematicData@@XZ // STUB: SHH360 0x826cff88
+// FUNCTION: SHH 0x10775b40 ??$UninitializedCopy@PAUTStreamedCinematicObject@@PAU1@@opt@@YAXPAUTStreamedCinematicObject@@00@Z // FUNCTION: SHH360 0x826d6528
+// FUNCTION: SHH 0x10775f30 ??$UninitializedCopy@PAUTFXRecord@@PAU1@@opt@@YAXPAUTFXRecord@@00@Z // FUNCTION: SHH360 0x826d2828
+// FUNCTION: SHH 0x10776640 ??$MoveOpt@PAUTStreamedCinematicObject@@PAU1@@detail@opt@@YAXPAUTStreamedCinematicObject@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x826d6410
+// FUNCTION: SHH 0x10776700 ??$MoveOpt@PAUTFXRecord@@PAU1@@detail@opt@@YAXPAUTFXRecord@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x826d17b8
 
-void TCineMusic::AdjustElapsed(float time, float& elapsed, float& m_audioTimeElapsedLastFrame) // FUNCTION: SHH 0x107706c0
+void TCineMusic::AdjustElapsed(float time, float& elapsed, float& m_audioTimeElapsedLastFrame) // FUNCTION: SHH 0x107706c0 // FUNCTION: SHH360 0x826cfe48
 {
 	if (!mSound.IsValid())
 		return;

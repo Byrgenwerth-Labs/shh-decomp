@@ -47,7 +47,7 @@ const char* s_activityStatusNames[] = {
 
 
 
-TAIActivity::TAIActivity() // FUNCTION: SHH 0x106dce20
+TAIActivity::TAIActivity() // FUNCTION: SHH 0x106dce20 // FUNCTION: SHH360 0x8266a730
 	: m_eActivityType(ACTIVITYTYPE_INVALID), m_pActivityRecord(0), m_eStatus(ACTIVITYSTATUS_INVALID),
 	  m_pSquad(0), m_fNextUpdateTime(0.0f), m_fTimeActivated(0.0f), m_fExpirationTime(0.0f)
 {
@@ -56,13 +56,13 @@ TAIActivity::TAIActivity() // FUNCTION: SHH 0x106dce20
 
 
 
-TAIActivity::~TAIActivity() // FUNCTION: SHH 0x106dcef0
+TAIActivity::~TAIActivity() // FUNCTION: SHH 0x106dcef0 // FUNCTION: SHH360 0x8266a7c0
 {
 	TAIDatabaseMgr::GetInstance()->UnRegisterNotifyOnRefresh(this);
 	m_dPotentialParticipants.Clear();
 }
 
-void TAIActivity::IgnoreMember(TAI* pAI) // FUNCTION: SHH 0x106dcf70
+void TAIActivity::IgnoreMember(TAI* pAI) // FUNCTION: SHH 0x106dcf70 // FUNCTION: SHH360 0x8266a890
 {
 	int iAt = -1;
 	if (m_dPotentialParticipants.FindItem(pAI, iAt))
@@ -85,7 +85,7 @@ void TAIActivity::IgnoreMember(TAI* pAI) // FUNCTION: SHH 0x106dcf70
 
 
 
-bool TAIActivity::Initialize(TAIDB_ActivityRecord* pRecord) // FUNCTION: SHH 0x106dcfb0
+bool TAIActivity::Initialize(TAIDB_ActivityRecord* pRecord) // FUNCTION: SHH 0x106dcfb0 // FUNCTION: SHH360 0x8266a2a8
 {
 	m_pActivityRecord = pRecord;
 	if (m_pActivityRecord)
@@ -107,7 +107,7 @@ bool TAIActivity::Initialize(TAIDB_ActivityRecord* pRecord) // FUNCTION: SHH 0x1
 
 
 
-bool TAIActivity::InitializeSquad() // FUNCTION: SHH 0x106dcfe0
+bool TAIActivity::InitializeSquad() // FUNCTION: SHH 0x106dcfe0 // FUNCTION: SHH360 0x8266a9b0
 {
 	const TArray<TAI*>& dMembers = m_pSquad->GetSquadMembers();
 	m_dPotentialParticipants.Clear();
@@ -153,7 +153,7 @@ bool TAIActivity::InitializeSquad() // FUNCTION: SHH 0x106dcfe0
 
 
 
-bool TAIActivity::IsRelevant() // FUNCTION: SHH 0x106dd070
+bool TAIActivity::IsRelevant() // FUNCTION: SHH 0x106dd070 // FUNCTION: SHH360 0x8266a548
 {
 	if (!m_pSquad)
 		return false;
@@ -184,7 +184,7 @@ bool TAIActivity::IsRelevant() // FUNCTION: SHH 0x106dd070
 
 
 
-bool TAIActivity::Activate() // FUNCTION: SHH 0x106dd0e0
+bool TAIActivity::Activate() // FUNCTION: SHH 0x106dd0e0 // FUNCTION: SHH360 0x8266a5f0
 {
 	if (m_pActivityRecord->fTimeout > 0.0)
 	{
@@ -206,7 +206,7 @@ bool TAIActivity::Activate() // FUNCTION: SHH 0x106dd0e0
 
 
 
-void TAIActivity::Deactivate() // FUNCTION: SHH 0x106dd1f0
+void TAIActivity::Deactivate() // FUNCTION: SHH 0x106dd1f0 // FUNCTION: SHH360 0x8266a2c0
 {
 	m_fNextUpdateTime = TAITools::GetElapsedTime() + m_pActivityRecord->fUpdateRate;
 }
@@ -233,7 +233,7 @@ void TAIActivity::Deactivate() // FUNCTION: SHH 0x106dd1f0
 
 
 
-bool TAIActivity::Update() // FUNCTION: SHH 0x106dd210
+bool TAIActivity::Update() // FUNCTION: SHH 0x106dd210 // STUB: SHH360 0x8266a300
 {
 	ClearDeadMembers();
 
@@ -260,7 +260,7 @@ bool TAIActivity::Update() // FUNCTION: SHH 0x106dd210
 
 
 
-void TAIActivity::ClearDeadMembers() // FUNCTION: SHH 0x106dd270
+void TAIActivity::ClearDeadMembers() // FUNCTION: SHH 0x106dd270 // FUNCTION: SHH360 0x8266a910
 {
 	for (TArray<TAI*>::iterator it = m_dPotentialParticipants.Begin(); it != m_dPotentialParticipants.End(); ++it)
 	{
@@ -291,7 +291,7 @@ void TAIActivity::ClearDeadMembers() // FUNCTION: SHH 0x106dd270
 
 
 
-bool TAIActivity::FindActivityParticipants() // FUNCTION: SHH 0x106dd310
+bool TAIActivity::FindActivityParticipants() // FUNCTION: SHH 0x106dd310 // FUNCTION: SHH360 0x8266a390
 {
 	return false;
 }
@@ -304,7 +304,7 @@ bool TAIActivity::FindActivityParticipants() // FUNCTION: SHH 0x106dd310
 
 
 
-TAIActivity* TAIActivity::AllocateActivity(EAIActivityType eActivityType) // FUNCTION: SHH 0x106dd320
+TAIActivity* TAIActivity::AllocateActivity(EAIActivityType eActivityType) // FUNCTION: SHH 0x106dd320 // STUB: SHH360 0x8266a398
 {
 	TAIActivity* pActivity = TGCoreInterface::GetGCoreInterface()->AI_AllocateActivity(eActivityType);
 	if (!pActivity)
@@ -324,7 +324,7 @@ TAIActivity* TAIActivity::AllocateActivity(EAIActivityType eActivityType) // FUN
 
 
 
-bool TAIActivity::IsActivityInActivitySet(EAIActivityType eActivity, TAI* pAI) // FUNCTION: SHH 0x106dd3f0
+bool TAIActivity::IsActivityInActivitySet(EAIActivityType eActivity, TAI* pAI) // FUNCTION: SHH 0x106dd3f0 // FUNCTION: SHH360 0x8266a430
 {
 	if (eActivity <= ACTIVITYTYPE_INVALID || eActivity >= TAITools::GetNumActivities())
 		return false;
@@ -349,13 +349,13 @@ bool TAIActivity::IsActivityInActivitySet(EAIActivityType eActivity, TAI* pAI) /
 
 
 
-void TAIActivity::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x106dd440
+void TAIActivity::NotifyDatabaseRefreshed() // FUNCTION: SHH 0x106dd440 // FUNCTION: SHH360 0x8266a4a8
 {
 	m_pActivityRecord = TAIDatabaseMgr::GetInstance()->GetActivityRecord(m_eActivityType);
 }
 
-// FUNCTION: SHH 0x106dd600 ??_GTAIActivity@@UAEPAXI@Z
+// FUNCTION: SHH 0x106dd600 ??_GTAIActivity@@UAEPAXI@Z // FUNCTION: SHH360 0x8266a840
 
-// FUNCTION: SHH 0x106dd640 ?FindItem@?$TArray@PAUTAI@@@@QBE_NABQAUTAI@@AAH@Z
+// FUNCTION: SHH 0x106dd640 ?FindItem@?$TArray@PAUTAI@@@@QBE_NABQAUTAI@@AAH@Z // FUNCTION: SHH360 0x8266a4f0
 
 template bool TArray<TAI*>::FindItem(TAI* const&, int&)const ;

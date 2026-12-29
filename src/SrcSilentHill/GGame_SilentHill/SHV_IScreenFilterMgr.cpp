@@ -21,11 +21,11 @@ enum { SCREEN_FILTER_TIMER_GROUP = 21 };
 
 
 
-INSTANCE_IMPLEMENT(IScreenFilterMgr, IObject) // FUNCTION: SHH 0x10edf3f0 // FUNCTION: SHH 0x10edf400 // FUNCTION: SHH 0x10edf410 // FUNCTION: SHH 0x10edf420 // FUNCTION: SHH 0x10edf430
+INSTANCE_IMPLEMENT(IScreenFilterMgr, IObject) // FUNCTION: SHH 0x10edf3f0 // FUNCTION: SHH 0x10edf400 // FUNCTION: SHH 0x10edf410 // FUNCTION: SHH 0x10edf420 // FUNCTION: SHH 0x10edf430 // FUNCTION: SHH360 0x82ba1de0 // FUNCTION: SHH360 0x82ba1df0 // FUNCTION: SHH360 0x82ba1e00 // FUNCTION: SHH360 0x82ba1e08 // STUB: SHH360 0x82ba1e18
 
 
 
-IScreenFilterMgr::IScreenFilterMgr() // FUNCTION: SHH 0x10edf470
+IScreenFilterMgr::IScreenFilterMgr() // FUNCTION: SHH 0x10edf470 // FUNCTION: SHH360 0x82ba1e48
 {
 	managerFlags |= MANAGERFLAG_SINGLETON;
 	managerFlags |= MANAGERFLAG_UNK8;
@@ -35,13 +35,13 @@ IScreenFilterMgr::IScreenFilterMgr() // FUNCTION: SHH 0x10edf470
 
 
 
-IScreenFilterMgr::~IScreenFilterMgr() // FUNCTION: SHH 0x10edf500
+IScreenFilterMgr::~IScreenFilterMgr() // FUNCTION: SHH 0x10edf500 // FUNCTION: SHH360 0x82ba1ed0
 {
 }
 
 
 
-bool IScreenFilterMgr::Init() // FUNCTION: SHH 0x10edf520
+bool IScreenFilterMgr::Init() // FUNCTION: SHH 0x10edf520 // FUNCTION: SHH360 0x82ba1ee0
 {
 	bool bSuccess = true;
 
@@ -54,7 +54,7 @@ bool IScreenFilterMgr::Init() // FUNCTION: SHH 0x10edf520
 
 
 
-void IScreenFilterMgr::SetScreenFilter(const TRGBA& color, float time_overall_including_in_out, float time_fadein, float time_fadeout) // FUNCTION: SHH 0x10edf570
+void IScreenFilterMgr::SetScreenFilter(const TRGBA& color, float time_overall_including_in_out, float time_fadein, float time_fadeout) // FUNCTION: SHH 0x10edf570 // FUNCTION: SHH360 0x82ba1f28
 {
 	ASSERT(time_fadein >= 0);
 	ASSERT(time_fadeout >= 0);
@@ -80,14 +80,14 @@ void IScreenFilterMgr::SetScreenFilter(const TRGBA& color, float time_overall_in
 }
 
 
-void IScreenFilterMgr::StopScreenFilter() // FUNCTION: SHH 0x10edf710
+void IScreenFilterMgr::StopScreenFilter() // FUNCTION: SHH 0x10edf710 // FUNCTION: SHH360 0x82ba2060
 {
 	m_timeRemaining = 0.0f;
 }
 
 
 
-void IScreenFilterMgr::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10edf730
+void IScreenFilterMgr::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10edf730 // FUNCTION: SHH360 0x82ba2070
 {
 	Parent::Tick(params);
 	m_timeRemaining -= params.elapsed;
@@ -95,7 +95,7 @@ void IScreenFilterMgr::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10edf
 }
 
 
-void IScreenFilterMgr::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x10edf770
+void IScreenFilterMgr::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x10edf770 // FUNCTION: SHH360 0x82ba24e0
 {
 	if (!m_bActive)
 	{
@@ -132,8 +132,8 @@ void IScreenFilterMgr::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10edfd20 ??_GIScreenFilterMgr@@UAEPAXI@Z
-// FUNCTION: SHH 0x10ee00b0 ??_G?$TScriptDefTemplate@UIScreenFilterMgr@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10edfd60
-// FUNCTION: SHH 0x10edfee0
-// FUNCTION: SHH 0x10edff10
+// FUNCTION: SHH 0x10edfd20 ??_GIScreenFilterMgr@@UAEPAXI@Z // FUNCTION: SHH360 0x82ba2480
+// FUNCTION: SHH 0x10ee00b0 ??_G?$TScriptDefTemplate@UIScreenFilterMgr@@@@UAEPAXI@Z // STUB: SHH360 0x82ba22f8
+// FUNCTION: SHH 0x10edfd60 // STUB: SHH360 0x82ba2100
+// FUNCTION: SHH 0x10edfee0 // FUNCTION: SHH360 0x82ba2710
+// FUNCTION: SHH 0x10edff10 // STUB: SHH360 0x82ba21d8

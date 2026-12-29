@@ -17,7 +17,7 @@
 
 
 
-TRndMaterial_Mirror::TRndMaterial_Mirror() // FUNCTION: SHH 0x110b6c30
+TRndMaterial_Mirror::TRndMaterial_Mirror() // FUNCTION: SHH 0x110b6c30 // STUB: SHH360 0x828de3c0
 {
 	m_type = RND_MATERIAL_MIRROR;
 	m_subTypeID = 0;
@@ -35,14 +35,14 @@ TRndMaterial_Mirror::TRndMaterial_Mirror() // FUNCTION: SHH 0x110b6c30
 
 
 
-TRndMaterial_Mirror::~TRndMaterial_Mirror() // FUNCTION: SHH 0x110b6d90
+TRndMaterial_Mirror::~TRndMaterial_Mirror() // FUNCTION: SHH 0x110b6d90 // STUB: SHH360 0x828de470
 {
 
 }
 
 
 
-void TRndMaterial_Mirror::LoadShaders() // FUNCTION: SHH 0x110b6db0
+void TRndMaterial_Mirror::LoadShaders() // FUNCTION: SHH 0x110b6db0 // STUB: SHH360 0x828dec00
 {
 	LoadMaterialShaders("M_MIRROR");
 }
@@ -50,14 +50,14 @@ void TRndMaterial_Mirror::LoadShaders() // FUNCTION: SHH 0x110b6db0
 
 
 
-void TRndMaterial_Mirror::UnloadShaders() // FUNCTION: SHH 0x110b7960
+void TRndMaterial_Mirror::UnloadShaders() // FUNCTION: SHH 0x110b7960 // STUB: SHH360 0x828de480
 {
 	UnloadMaterialShaders();
 }
 
 
 
-void TRndMaterial_Mirror::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110b7b60
+void TRndMaterial_Mirror::LoadFromArchive(TArchive& archive, bool ignoreTextures) // FUNCTION: SHH 0x110b7b60 // STUB: SHH360 0x828de488
 {
 
 	TRndMaterial::LoadFromArchive(archive, ignoreTextures);
@@ -78,7 +78,7 @@ void TRndMaterial_Mirror::LoadFromArchive(TArchive& archive, bool ignoreTextures
 	delete[] static_cast<char*>(pParameterBlock);
 }
 
-void TRndMaterial_Mirror::Enable() // FUNCTION: SHH 0x110b7ce0
+void TRndMaterial_Mirror::Enable() // FUNCTION: SHH 0x110b7ce0 // STUB: SHH360 0x828dec10
 {
 	const TRndMode mode = TRndDriver::GetRenderMode();
 
@@ -145,7 +145,7 @@ void TRndMaterial_Mirror::Enable() // FUNCTION: SHH 0x110b7ce0
 
 
 
-void TRndMaterial_Mirror::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b8110
+void TRndMaterial_Mirror::AttachToRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b8110 // STUB: SHH360 0x828de558
 {
 	AttachCommonToRenderable(pRenderable);
 }
@@ -153,21 +153,21 @@ void TRndMaterial_Mirror::AttachToRenderable(TRndRenderable* pRenderable) // FUN
 
 
 
-void TRndMaterial_Mirror::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b8130
+void TRndMaterial_Mirror::DetachFromRenderable(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b8130 // STUB: SHH360 0x828de560
 {
 
 }
 
 
 
-inline void TRndMaterial_Mirror::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110b89a0
+inline void TRndMaterial_Mirror::ProcessVisualHints(TRndRenderable* pRenderable, bool& bUseSunlight, unsigned int& numProjectors, unsigned int& numPerPixels, bool& bUseLightmaps, bool& bLightAsStatic) // FUNCTION: SHH 0x110b89a0 // STUB: SHH360 0x828df9b0
 {
 #include "RndVisualHintProcess.hpp"
 }
 
 
 
-void TRndMaterial_Mirror::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b8140
+void TRndMaterial_Mirror::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0x110b8140 // STUB: SHH360 0x828e0b90
 {
 	const TRndRenderableType renderableType = pRenderable->GetRenderableType();
 	const TRndMode mode = TRndDriver::GetRenderMode();
@@ -225,7 +225,7 @@ void TRndMaterial_Mirror::Render(TRndRenderable* pRenderable) // FUNCTION: SHH 0
 
 
 
-// FUNCTION: SHH 0x110b8960 ??_ETRndMaterial_Mirror@@UAEPAXI@Z
+// FUNCTION: SHH 0x110b8960 ??_ETRndMaterial_Mirror@@UAEPAXI@Z // STUB: SHH360 0x828deba0
 
 // FUNCTION: SHH 0x110b6dd0 static LoadMaterialShaders
 // FUNCTION: SHH 0x110b7970 static UnloadMaterialShaders

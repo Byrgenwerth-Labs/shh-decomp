@@ -32,31 +32,12 @@
 
 
 
-TAISensorTargetInContainmentRegion::TAISensorTargetInContainmentRegion() // FUNCTION: SHH 0x10695210
+TAISensorTargetInContainmentRegion::TAISensorTargetInContainmentRegion() // FUNCTION: SHH 0x10695210 // FUNCTION: SHH360 0x8263c550
 {
 
 }
 
-TAISensorTargetInContainmentRegion::~TAISensorTargetInContainmentRegion() // FUNCTION: SHH 0x10695230
-{
-
-}
-
-
-
-
-
-
-
-
-
-
-void TAISensorTargetInContainmentRegion::Load() // FUNCTION: SHH 0x10695250
-{
-
-}
-
-void TAISensorTargetInContainmentRegion::Save() // FUNCTION: SHH 0x10695260
+TAISensorTargetInContainmentRegion::~TAISensorTargetInContainmentRegion() // FUNCTION: SHH 0x10695230 // FUNCTION: SHH360 0x8263c590
 {
 
 }
@@ -70,7 +51,26 @@ void TAISensorTargetInContainmentRegion::Save() // FUNCTION: SHH 0x10695260
 
 
 
-bool TAISensorTargetInContainmentRegion::UpdateSensor() // FUNCTION: SHH 0x10695270
+void TAISensorTargetInContainmentRegion::Load() // FUNCTION: SHH 0x10695250 // FUNCTION: SHH360 0x8263c5a0
+{
+
+}
+
+void TAISensorTargetInContainmentRegion::Save() // FUNCTION: SHH 0x10695260 // FUNCTION: SHH360 0x8263c5a8
+{
+
+}
+
+
+
+
+
+
+
+
+
+
+bool TAISensorTargetInContainmentRegion::UpdateSensor() // FUNCTION: SHH 0x10695270 // FUNCTION: SHH360 0x8263c908
 {
 
 
@@ -97,7 +97,7 @@ bool TAISensorTargetInContainmentRegion::UpdateSensor() // FUNCTION: SHH 0x10695
 
 
 
-bool TAISensorTargetInContainmentRegion::UpdateTarget() // FUNCTION: SHH 0x106952d0
+bool TAISensorTargetInContainmentRegion::UpdateTarget() // FUNCTION: SHH 0x106952d0 // STUB: SHH360 0x8263c7b8
 {
 	IContainmentRegion* pRegion = m_pAI->GetBrain()->Get_ContainmentRegion();
 	if (!m_pAI->GetBrain()->Get_TargetObject() || !m_pAI->GetBrain()->Get_ContainmentRegion())
@@ -157,7 +157,7 @@ bool TAISensorTargetInContainmentRegion::UpdateTarget() // FUNCTION: SHH 0x10695
 
 
 
-bool TAISensorTargetInContainmentRegion::UpdateContainment() // FUNCTION: SHH 0x10695590
+bool TAISensorTargetInContainmentRegion::UpdateContainment() // FUNCTION: SHH 0x10695590 // STUB: SHH360 0x8263c5b0
 {
 
 
@@ -221,4 +221,4 @@ bool TAISensorTargetInContainmentRegion::UpdateContainment() // FUNCTION: SHH 0x
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10695a20 ??_ETAISensorTargetInContainmentRegion@@UAEPAXI@Z
+// FUNCTION: SHH 0x10695a20 ??_ETAISensorTargetInContainmentRegion@@UAEPAXI@Z // FUNCTION: SHH360 0x8263c758

@@ -16,8 +16,8 @@ struct TVector;
 
 struct TWeaponComponentAmmo : public TWeaponComponentBase {
 	static const char* XML_GetName() { return "Ammo"; }
-	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10441260
-	RTTI_DECLARE(TWeaponComponentAmmo, TWeaponComponentBase) // FUNCTION: SHH 0x10441280 // FUNCTION: SHH 0x104412b0 // FUNCTION: SHH 0x10441330 // FUNCTION: SHH 0x10441360
+	virtual const char* XML_GetInstName() const { return XML_GetName(); } // FUNCTION: SHH 0x10441260 // FUNCTION: SHH360 0x824a1cb8
+	RTTI_DECLARE(TWeaponComponentAmmo, TWeaponComponentBase) // FUNCTION: SHH 0x10441280 // FUNCTION: SHH 0x104412b0 // FUNCTION: SHH 0x10441330 // FUNCTION: SHH 0x10441360 // FUNCTION: SHH360 0x824a1d70 // FUNCTION: SHH360 0x824a1da8 // FUNCTION: SHH360 0x824a1e38 // FUNCTION: SHH360 0x824a1cd8
 private:
 	int m_projectileTemplateID; /* +0x010 */
 	int m_CurrentAmmoInClip; /* +0x014 */

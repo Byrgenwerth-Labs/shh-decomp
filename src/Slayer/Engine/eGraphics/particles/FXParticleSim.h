@@ -16,7 +16,7 @@ extern TFXSimType g_SimTypeNames[];
 
 struct TFXParticleSim : public TRTTI
 {
-	RTTI_DECLARE_NO_ID(TFXParticleSim, TRTTI) // FUNCTION: SHH 0x110271b0 // FUNCTION: SHH 0x110271e0 // FUNCTION: SHH 0x11027210 // FUNCTION: SHH 0x11026840
+	RTTI_DECLARE_NO_ID(TFXParticleSim, TRTTI) // FUNCTION: SHH 0x110271b0 // FUNCTION: SHH 0x110271e0 // FUNCTION: SHH 0x11027210 // FUNCTION: SHH 0x11026840 // FUNCTION: SHH360 0x8284db00 // FUNCTION: SHH360 0x8284db38 // FUNCTION: SHH360 0x8284d5c0 // FUNCTION: SHH360 0x8284d310
 protected:
 	TFXParticleSim* m_pNext;
 	float m_fAge;
@@ -30,7 +30,7 @@ public:
 	virtual void Tick(float fElapsed);
 	virtual bool Simulate(TParticle*) = 0;
 	virtual int GetClassID() = 0;
-	virtual const char* GetClassName() { return g_SimTypeNames[GetClassID()].m_pszName; } // FUNCTION: SHH 0x11026760
+	virtual const char* GetClassName() { return g_SimTypeNames[GetClassID()].m_pszName; } // FUNCTION: SHH 0x11026760 // FUNCTION: SHH360 0x8284d148
 	void SetNext(TFXParticleSim* pNext);
 	TFXParticleSim* Next();
 	static int EnumerateSimulationTypes();

@@ -12,26 +12,26 @@
 // GLOBAL: SHH 0x11aa5050
 TNavMesh* TNavMesh::s_navmesh;
 
-TNMArea* TNavMesh::GetArea(unsigned char areaidx) // FUNCTION: SHH 0x108a65d0
+TNMArea* TNavMesh::GetArea(unsigned char areaidx) // FUNCTION: SHH 0x108a65d0 // FUNCTION: SHH360 0x827a7b48
 {
 	return areaidx < m_AreaList.Length() && areaidx != static_cast<unsigned char>(-1) ? &m_AreaList.At(areaidx) : 0;
 }
 
-TNMArea* TNavMesh::GetArea(const TNMFaceLocater& areaface) // FUNCTION: SHH 0x108a6620
+TNMArea* TNavMesh::GetArea(const TNMFaceLocater& areaface) // FUNCTION: SHH 0x108a6620 // FUNCTION: SHH360 0x827a7b70
 {
 	return GetArea(areaface.GetAreaIndex());
 }
 
 
 
-TNMArea* TNavMesh::GetArea(const TNMEdgeLocater& areaedge) // FUNCTION: SHH 0x108a6650
+TNMArea* TNavMesh::GetArea(const TNMEdgeLocater& areaedge) // FUNCTION: SHH 0x108a6650 // FUNCTION: SHH360 0x827a7b98
 {
 	return GetArea(areaedge.GetAreaIndex());
 }
 
 
 
-TNMFace* TNavMesh::GetFace(const TNMFaceLocater& areaface) // FUNCTION: SHH 0x108a6680
+TNMFace* TNavMesh::GetFace(const TNMFaceLocater& areaface) // FUNCTION: SHH 0x108a6680 // FUNCTION: SHH360 0x827a7bc0
 {
 	if (!areaface.IsValid())
 		return 0;
@@ -42,7 +42,7 @@ TNMFace* TNavMesh::GetFace(const TNMFaceLocater& areaface) // FUNCTION: SHH 0x10
 }
 
 
-TNMFaceAtr* TNavMesh::GetFaceAttribute(const TNMFaceLocater& areaface) // FUNCTION: SHH 0x108a6720
+TNMFaceAtr* TNavMesh::GetFaceAttribute(const TNMFaceLocater& areaface) // FUNCTION: SHH 0x108a6720 // FUNCTION: SHH360 0x827a7c68
 {
 	if (!areaface.IsValid())
 		return 0;
@@ -51,7 +51,7 @@ TNMFaceAtr* TNavMesh::GetFaceAttribute(const TNMFaceLocater& areaface) // FUNCTI
 }
 
 
-void TNavMesh::GetFaceVerts(const TNMFaceLocater& areaface, TArray<TVector>& dVerts) // FUNCTION: SHH 0x108a6790
+void TNavMesh::GetFaceVerts(const TNMFaceLocater& areaface, TArray<TVector>& dVerts) // FUNCTION: SHH 0x108a6790 // STUB: SHH360 0x827abf68
 {
 	if (!areaface.IsValid())
 		return;
@@ -69,7 +69,7 @@ void TNavMesh::GetFaceVerts(const TNMFaceLocater& areaface, TArray<TVector>& dVe
 }
 
 
-void TNavMesh::GetUniqueFaceVerts(const TNMFaceLocater& areaface, TArray<TVector>& dVerts) // FUNCTION: SHH 0x108a69d0
+void TNavMesh::GetUniqueFaceVerts(const TNMFaceLocater& areaface, TArray<TVector>& dVerts) // FUNCTION: SHH 0x108a69d0 // FUNCTION: SHH360 0x827ac150
 {
 	unsigned int vertidxs[TNMFace::EDGE_COUNT];
 	GetUniqueFaceVerts(areaface, vertidxs);
@@ -83,7 +83,7 @@ void TNavMesh::GetUniqueFaceVerts(const TNMFaceLocater& areaface, TArray<TVector
 
 
 
-void TNavMesh::GetUniqueFaceVerts(const TNMFaceLocater& areaface, unsigned int* pVerts) // FUNCTION: SHH 0x108a6a70
+void TNavMesh::GetUniqueFaceVerts(const TNMFaceLocater& areaface, unsigned int* pVerts) // FUNCTION: SHH 0x108a6a70 // FUNCTION: SHH360 0x827a7d08
 {
 	if (!areaface.IsValid())
 		return;
@@ -94,7 +94,7 @@ void TNavMesh::GetUniqueFaceVerts(const TNMFaceLocater& areaface, unsigned int* 
 
 
 
-bool TNavMesh::IsFaceBlocked(const TNMFaceLocater& areaface) // FUNCTION: SHH 0x108a6af0
+bool TNavMesh::IsFaceBlocked(const TNMFaceLocater& areaface) // FUNCTION: SHH 0x108a6af0 // FUNCTION: SHH360 0x827a7da8
 {
 	if (!areaface.IsValid())
 		return true;
@@ -106,7 +106,7 @@ bool TNavMesh::IsFaceBlocked(const TNMFaceLocater& areaface) // FUNCTION: SHH 0x
 
 
 
-bool TNavMesh::IsBlocker(const TNMFaceLocater& areaface, unsigned int objid) // FUNCTION: SHH 0x108a6b60
+bool TNavMesh::IsBlocker(const TNMFaceLocater& areaface, unsigned int objid) // FUNCTION: SHH 0x108a6b60 // FUNCTION: SHH360 0x827a7e30
 {
 	if (!areaface.IsValid())
 		return true;
@@ -118,7 +118,7 @@ bool TNavMesh::IsBlocker(const TNMFaceLocater& areaface, unsigned int objid) // 
 
 
 
-IObject* TNavMesh::GetBlocker(const TNMFaceLocater& areaface, unsigned char i) // FUNCTION: SHH 0x108a6be0
+IObject* TNavMesh::GetBlocker(const TNMFaceLocater& areaface, unsigned char i) // FUNCTION: SHH 0x108a6be0 // FUNCTION: SHH360 0x827a7ed0
 {
 	if (!areaface.IsValid())
 		return 0;
@@ -130,7 +130,7 @@ IObject* TNavMesh::GetBlocker(const TNMFaceLocater& areaface, unsigned char i) /
 
 
 
-void TNavMesh::BlockFace(const TNMFaceLocater& areaface, unsigned int objid) // FUNCTION: SHH 0x108a6c60
+void TNavMesh::BlockFace(const TNMFaceLocater& areaface, unsigned int objid) // FUNCTION: SHH 0x108a6c60 // FUNCTION: SHH360 0x827a7f60
 {
 	if (!areaface.IsValid())
 		return;
@@ -141,7 +141,7 @@ void TNavMesh::BlockFace(const TNMFaceLocater& areaface, unsigned int objid) // 
 
 
 
-void TNavMesh::UnBlockFace(const TNMFaceLocater& areaface, unsigned int objid) // FUNCTION: SHH 0x108a6cd0
+void TNavMesh::UnBlockFace(const TNMFaceLocater& areaface, unsigned int objid) // FUNCTION: SHH 0x108a6cd0 // FUNCTION: SHH360 0x827a7fd0
 {
 	if (!areaface.IsValid())
 		return;
@@ -153,7 +153,7 @@ void TNavMesh::UnBlockFace(const TNMFaceLocater& areaface, unsigned int objid) /
 
 
 
-void TNavMesh::GetFaceBoundBox(const TNMFaceLocater& areaface, TBoundBox& boundbox) // FUNCTION: SHH 0x108a6d40
+void TNavMesh::GetFaceBoundBox(const TNMFaceLocater& areaface, TBoundBox& boundbox) // FUNCTION: SHH 0x108a6d40 // FUNCTION: SHH360 0x827a8040
 {
 	if (!areaface.IsValid())
 		return;
@@ -162,7 +162,7 @@ void TNavMesh::GetFaceBoundBox(const TNMFaceLocater& areaface, TBoundBox& boundb
 }
 
 
-void TNavMesh::GetFaceCenter(const TNMFaceLocater& areaface, TVector& center) // FUNCTION: SHH 0x108a6db0
+void TNavMesh::GetFaceCenter(const TNMFaceLocater& areaface, TVector& center) // FUNCTION: SHH 0x108a6db0 // FUNCTION: SHH360 0x827a80d8
 {
 	if (!areaface.IsValid())
 		return;
@@ -171,7 +171,7 @@ void TNavMesh::GetFaceCenter(const TNMFaceLocater& areaface, TVector& center) //
 }
 
 
-unsigned char TNavMesh::GetNumConnectedFaces(const TNMFaceLocater& areaface) // FUNCTION: SHH 0x108a6e20
+unsigned char TNavMesh::GetNumConnectedFaces(const TNMFaceLocater& areaface) // FUNCTION: SHH 0x108a6e20 // FUNCTION: SHH360 0x827a8170
 {
 	unsigned char numConnectedFaces;
 	TNMFace* pFace = GetFace(areaface);
@@ -196,7 +196,7 @@ unsigned char TNavMesh::GetNumConnectedFaces(const TNMFaceLocater& areaface) // 
 
 
 
-void TNavMesh::GetConnectedFaces(const TNMFaceLocater& areaface, TArray<TNMFaceLocater>& dFaceList) // FUNCTION: SHH 0x108a6fc0
+void TNavMesh::GetConnectedFaces(const TNMFaceLocater& areaface, TArray<TNMFaceLocater>& dFaceList) // FUNCTION: SHH 0x108a6fc0 // FUNCTION: SHH360 0x827acd98
 {
 	TNMFace* pFace = GetFace(areaface);
 	TNMArea* pArea = GetArea(areaface);
@@ -219,7 +219,7 @@ void TNavMesh::GetConnectedFaces(const TNMFaceLocater& areaface, TArray<TNMFaceL
 
 
 
-void TNavMesh::GetConnectedFace(const TNMFaceLocater& areaface, unsigned char iFaceEdge, TNMFaceLocater& face) // FUNCTION: SHH 0x108a7160
+void TNavMesh::GetConnectedFace(const TNMFaceLocater& areaface, unsigned char iFaceEdge, TNMFaceLocater& face) // FUNCTION: SHH 0x108a7160 // FUNCTION: SHH360 0x827a8308
 {
 	TNMFace* pFace = GetFace(areaface);
 	TNMArea* pArea = GetArea(areaface);
@@ -242,7 +242,7 @@ void TNavMesh::GetConnectedFace(const TNMFaceLocater& areaface, unsigned char iF
 
 
 
-bool TNavMesh::PointInFace(const TNMFaceLocater& areaface, const TVector& point, float& dist) // FUNCTION: SHH 0x108a72e0
+bool TNavMesh::PointInFace(const TNMFaceLocater& areaface, const TVector& point, float& dist) // FUNCTION: SHH 0x108a72e0 // FUNCTION: SHH360 0x827a8480
 {
 	if (!areaface.IsValid())
 		return false;
@@ -251,7 +251,7 @@ bool TNavMesh::PointInFace(const TNMFaceLocater& areaface, const TVector& point,
 }
 
 
-TNMEdge* TNavMesh::GetEdge(const TNMEdgeLocater& areaedge) // FUNCTION: SHH 0x108a7360
+TNMEdge* TNavMesh::GetEdge(const TNMEdgeLocater& areaedge) // FUNCTION: SHH 0x108a7360 // FUNCTION: SHH360 0x827a8510
 {
 	if (!areaedge.IsValid())
 		return 0;
@@ -262,7 +262,7 @@ TNMEdge* TNavMesh::GetEdge(const TNMEdgeLocater& areaedge) // FUNCTION: SHH 0x10
 }
 
 
-TNMEdgeAtr* TNavMesh::GetEdgeAttribute(const TNMEdgeLocater& areaedge) // FUNCTION: SHH 0x108a7400
+TNMEdgeAtr* TNavMesh::GetEdgeAttribute(const TNMEdgeLocater& areaedge) // FUNCTION: SHH 0x108a7400 // FUNCTION: SHH360 0x827a85b8
 {
 	if (!areaedge.IsValid())
 		return 0;
@@ -273,7 +273,7 @@ TNMEdgeAtr* TNavMesh::GetEdgeAttribute(const TNMEdgeLocater& areaedge) // FUNCTI
 }
 
 
-bool TNavMesh::IsEdgeBlocked(const TNMEdgeLocater& areaedge) // FUNCTION: SHH 0x108a7480
+bool TNavMesh::IsEdgeBlocked(const TNMEdgeLocater& areaedge) // FUNCTION: SHH 0x108a7480 // FUNCTION: SHH360 0x827a59f0
 {
 	return false;
 }
@@ -282,7 +282,7 @@ bool TNavMesh::IsEdgeBlocked(const TNMEdgeLocater& areaedge) // FUNCTION: SHH 0x
 
 
 
-void* TNavMesh::Resource_Load(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x108a7490
+void* TNavMesh::Resource_Load(TArchive& archive, int archiveLength, const TFileName& filename, void* pExtendedData) // FUNCTION: SHH 0x108a7490 // FUNCTION: SHH360 0x827b1e78
 {
 	Mem_PushCategory("NavMesh", MEMORYGROUP_LEVEL_DESIGN);
 	if (!s_navmesh)
@@ -306,14 +306,14 @@ void* TNavMesh::Resource_Load(TArchive& archive, int archiveLength, const TFileN
 
 
 
-void TNavMesh::Resource_Init(void* pData) // FUNCTION: SHH 0x108a7560
+void TNavMesh::Resource_Init(void* pData) // FUNCTION: SHH 0x108a7560 // FUNCTION: SHH360 0x827a59f8
 {
 	TNavMesh* pNavMesh = GetInstance(); // NOTE: Resource initialization only reads the singleton in retail.
 }
 
 
 
-void TNavMesh::Resource_Unload(void* pData) // FUNCTION: SHH 0x108a7570
+void TNavMesh::Resource_Unload(void* pData) // FUNCTION: SHH 0x108a7570 // FUNCTION: SHH360 0x827b0c38
 {
 	TNavMesh* pNavMesh = static_cast<TNavMesh*>(pData);
 	if (pNavMesh)
@@ -327,7 +327,7 @@ void TNavMesh::Resource_Unload(void* pData) // FUNCTION: SHH 0x108a7570
 
 
 
-TNavMesh* TNavMesh::New() // FUNCTION: SHH 0x108a75e0
+TNavMesh* TNavMesh::New() // FUNCTION: SHH 0x108a75e0 // FUNCTION: SHH360 0x827b0690
 {
 	s_navmesh = new TNavMesh;
 	return s_navmesh;
@@ -335,7 +335,7 @@ TNavMesh* TNavMesh::New() // FUNCTION: SHH 0x108a75e0
 
 
 
-void TNavMesh::Delete() // FUNCTION: SHH 0x108a7660
+void TNavMesh::Delete() // FUNCTION: SHH 0x108a7660 // FUNCTION: SHH360 0x827b0aa0
 {
 	if (s_navmesh)
 		delete s_navmesh;
@@ -347,7 +347,7 @@ namespace
 	const float edgeTolerance = 0.010000001f;
 	const unsigned int NAVM_FLAG_NAMES_VERSION = 0x000b0007;
 }
-bool TNavMesh::EdgesMatch(TVector& Va1, TVector& Va2, TVector& Vb1, TVector& Vb2) // FUNCTION: SHH 0x108a76c0
+bool TNavMesh::EdgesMatch(TVector& Va1, TVector& Va2, TVector& Vb1, TVector& Vb2) // FUNCTION: SHH 0x108a76c0 // STUB: SHH360 0x827a5a00
 {
 	if ((Va1.Compare(Vb1, edgeTolerance) && Va2.Compare(Vb2, edgeTolerance))
 		|| (Va1.Compare(Vb2, edgeTolerance) && Va2.Compare(Vb1, edgeTolerance)))
@@ -361,7 +361,7 @@ bool TNavMesh::EdgesMatch(TVector& Va1, TVector& Va2, TVector& Vb1, TVector& Vb2
 
 
 
-void TNavMesh::LinkNavAreas() // FUNCTION: SHH 0x108a7750
+void TNavMesh::LinkNavAreas() // FUNCTION: SHH 0x108a7750 // FUNCTION: SHH360 0x827a8658
 {
 	for (unsigned char AreaA = 0; AreaA < m_AreaList.Length(); ++AreaA)
 	{
@@ -408,7 +408,7 @@ void TNavMesh::LinkNavAreas() // FUNCTION: SHH 0x108a7750
 
 
 
-void TNavMesh::CondenseAttributes() // FUNCTION: SHH 0x108a7c10
+void TNavMesh::CondenseAttributes() // FUNCTION: SHH 0x108a7c10 // FUNCTION: SHH360 0x827b06e0
 {
 	CondenseFaceAttributes();
 	CondenseEdgeAttributes();
@@ -417,7 +417,7 @@ void TNavMesh::CondenseAttributes() // FUNCTION: SHH 0x108a7c10
 
 
 
-void TNavMesh::CondenseFaceAttributes() // FUNCTION: SHH 0x108a7c30
+void TNavMesh::CondenseFaceAttributes() // FUNCTION: SHH 0x108a7c30 // STUB: SHH360 0x827af298
 {
 	for (unsigned char areaidx = 0; areaidx < m_AreaList.Length(); ++areaidx)
 	{
@@ -459,7 +459,7 @@ void TNavMesh::CondenseFaceAttributes() // FUNCTION: SHH 0x108a7c30
 
 
 
-void TNavMesh::CondenseEdgeAttributes() // FUNCTION: SHH 0x108a8050
+void TNavMesh::CondenseEdgeAttributes() // FUNCTION: SHH 0x108a8050 // STUB: SHH360 0x827af9c0
 {
 	for (unsigned char areaidx = 0; areaidx < m_AreaList.Length(); ++areaidx)
 	{
@@ -500,7 +500,7 @@ void TNavMesh::CondenseEdgeAttributes() // FUNCTION: SHH 0x108a8050
 
 
 
-void TNavMesh::CacheBounds() // FUNCTION: SHH 0x108a83e0
+void TNavMesh::CacheBounds() // FUNCTION: SHH 0x108a83e0 // FUNCTION: SHH360 0x827a9420
 {
 	for (unsigned char i = 0; i < m_AreaList.Length(); ++i)
 		m_AreaList.At(i).CacheFaceBounds();
@@ -508,7 +508,7 @@ void TNavMesh::CacheBounds() // FUNCTION: SHH 0x108a83e0
 
 
 
-void TNavMesh::LoadFromFile(const char* name) // FUNCTION: SHH 0x108a8430
+void TNavMesh::LoadFromFile(const char* name) // FUNCTION: SHH 0x108a8430 // FUNCTION: SHH360 0x827b1f18
 {
 	TString strPath(name);
 	{
@@ -526,7 +526,7 @@ void TNavMesh::LoadFromFile(const char* name) // FUNCTION: SHH 0x108a8430
 
 
 
-void TNavMesh::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x108a8540
+void TNavMesh::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x108a8540 // FUNCTION: SHH360 0x827b1dd8
 {
 	archive.BeginEIFFMode();
 	archive.ChunkBegin("NAVM", -1, 0xff, false);
@@ -540,7 +540,7 @@ void TNavMesh::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x108a8540
 
 
 
-void TNavMesh::LoadFromArchiveLatestVersion(TArchive& archive) // FUNCTION: SHH 0x108a85a0
+void TNavMesh::LoadFromArchiveLatestVersion(TArchive& archive) // FUNCTION: SHH 0x108a85a0 // FUNCTION: SHH360 0x827b1c68
 {
 	TArray<TNMArea> dAreaList;
 	archive << dAreaList;
@@ -571,7 +571,7 @@ void TNavMesh::LoadFromArchiveLatestVersion(TArchive& archive) // FUNCTION: SHH 
 
 
 
-void TNavMesh::GetFaceEdgesAndConnectedFaces(const TNMFaceLocater& areaface, TLineSegment* pEdges, unsigned short* pEdgeIdxs, TNMFaceLocater* pFacesIdxs) // FUNCTION: SHH 0x108a86e0
+void TNavMesh::GetFaceEdgesAndConnectedFaces(const TNMFaceLocater& areaface, TLineSegment* pEdges, unsigned short* pEdgeIdxs, TNMFaceLocater* pFacesIdxs) // FUNCTION: SHH 0x108a86e0 // FUNCTION: SHH360 0x827a94d8
 {
 	ASSERT(pEdges);
 	ASSERT(pEdgeIdxs);
@@ -607,7 +607,7 @@ void TNavMesh::GetFaceEdgesAndConnectedFaces(const TNMFaceLocater& areaface, TLi
 
 
 
-void TNavMesh::FindNearestFace(const TVector& location, TNMFaceLocater& nearestface, float& fnearestdist) // FUNCTION: SHH 0x108a88a0
+void TNavMesh::FindNearestFace(const TVector& location, TNMFaceLocater& nearestface, float& fnearestdist) // FUNCTION: SHH 0x108a88a0 // STUB: SHH360 0x827ac1f0
 {
 	fnearestdist = FLT_MAX;
 	if (!nearestface.IsValid())
@@ -659,7 +659,7 @@ void TNavMesh::FindNearestFace(const TVector& location, TNMFaceLocater& nearestf
 
 
 
-void TNavMesh::GetNearestFace(const TVector& location, TNMFaceLocater& nearestface, float& fnearestdist, const TVector& vUpVector, bool bStrict) // FUNCTION: SHH 0x108a8c70
+void TNavMesh::GetNearestFace(const TVector& location, TNMFaceLocater& nearestface, float& fnearestdist, const TVector& vUpVector, bool bStrict) // FUNCTION: SHH 0x108a8c70 // FUNCTION: SHH360 0x827ab4f0
 {
 	fnearestdist = FLT_MAX;
 	nearestface.SetAreaIndex(static_cast<unsigned char>(-1));
@@ -685,7 +685,7 @@ void TNavMesh::GetNearestFace(const TVector& location, TNMFaceLocater& nearestfa
 
 
 
-void TNavMesh::GetNearestEdge(const TVector& location, TNMEdgeLocater& nearestedge, float& fnearestdist) // FUNCTION: SHH 0x108a8e10
+void TNavMesh::GetNearestEdge(const TVector& location, TNMEdgeLocater& nearestedge, float& fnearestdist) // FUNCTION: SHH 0x108a8e10 // FUNCTION: SHH360 0x827a9668
 {
 	fnearestdist = FLT_MAX;
 	nearestedge.Set(static_cast<unsigned char>(-1), TNMEdge::INVALID_INDEX);
@@ -707,7 +707,7 @@ void TNavMesh::GetNearestEdge(const TVector& location, TNMEdgeLocater& nearested
 
 
 
-bool TNavMesh::FindAreaAndSector(TVector& pos, unsigned char& areaidx, unsigned short& sector) // FUNCTION: SHH 0x108a8f30 // RULE-EXCEPTION: R17, retail assigns the shadowing local sector to itself (the original's bug, kept as the bytes show it)
+bool TNavMesh::FindAreaAndSector(TVector& pos, unsigned char& areaidx, unsigned short& sector) // FUNCTION: SHH 0x108a8f30 // RULE-EXCEPTION: R17, retail assigns the shadowing local sector to itself (the original's bug, kept as the bytes show it) // FUNCTION: SHH360 0x827a9730
 {
 	areaidx = static_cast<unsigned char>(-1);
 	sector = TNMEdge::INVALID_INDEX;
@@ -727,7 +727,7 @@ bool TNavMesh::FindAreaAndSector(TVector& pos, unsigned char& areaidx, unsigned 
 
 
 
-unsigned int TNavMesh::GetTotalFaces() // FUNCTION: SHH 0x108a8fc0
+unsigned int TNavMesh::GetTotalFaces() // FUNCTION: SHH 0x108a8fc0 // FUNCTION: SHH360 0x827a9830
 {
 	unsigned int total = 0;
 	for (unsigned char i = 0; i < m_AreaList.Length(); ++i)
@@ -738,7 +738,7 @@ unsigned int TNavMesh::GetTotalFaces() // FUNCTION: SHH 0x108a8fc0
 
 
 
-unsigned int TNavMesh::GetTotalEdges() // FUNCTION: SHH 0x108a9020
+unsigned int TNavMesh::GetTotalEdges() // FUNCTION: SHH 0x108a9020 // FUNCTION: SHH360 0x827a98a0
 {
 	unsigned int total = 0;
 	for (unsigned char i = 0; i < m_AreaList.Length(); ++i)
@@ -812,117 +812,117 @@ void TNavMesh::SaveToArchiveLatestVersion(TArchive& archive) // FUNCTION: SHH 0x
 }
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x108aa1c0 ??0TNavMesh@@QAE@XZ
-// FUNCTION: SHH 0x108aa270 ??1TNMBlockerObjectMgr@@QAE@XZ
-// FUNCTION: SHH 0x108aa290 ??1TNavFlags@@QAE@XZ
-// FUNCTION: SHH 0x108aa2b0 ??1TNavMesh@@QAE@XZ
-// FUNCTION: SHH 0x108aa350 ??0TNMArea@@QAE@XZ
-// FUNCTION: SHH 0x108aa4e0 ??1TNMArea@@QAE@XZ
-// FUNCTION: SHH 0x108acbd0 ??_E?$TArray@UTNMFaceSector@@@@UAEPAXI@Z // The deleting destructor differs in its cleanup sequence.
-// FUNCTION: SHH 0x108acc10 ??_G?$TArray@UTNMEdge@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x108acc50 ??_E?$TArray@UTNMFace@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x108acc90 ??_G?$TArray@UTNMFaceAtr@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x108accd0 ??_G?$TArray@UTNMEdgeAtr@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x108acd10 ??_G?$TArray@U?$TArray@G@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x108acd50 ??_E?$TArray@UTNMArea@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x108acd90 ??0TNMArea@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x108aeaa0 ??4TNMArea@@QAEAAU0@ABU0@@Z
+// FUNCTION: SHH 0x108aa1c0 ??0TNavMesh@@QAE@XZ // FUNCTION: SHH360 0x827b0570
+// FUNCTION: SHH 0x108aa270 ??1TNMBlockerObjectMgr@@QAE@XZ // FUNCTION: SHH360 0x827aaaa0
+// FUNCTION: SHH 0x108aa290 ??1TNavFlags@@QAE@XZ // FUNCTION: SHH360 0x827ab4e8
+// FUNCTION: SHH 0x108aa2b0 ??1TNavMesh@@QAE@XZ // FUNCTION: SHH360 0x827b0648
+// FUNCTION: SHH 0x108aa350 ??0TNMArea@@QAE@XZ // FUNCTION: SHH360 0x827ad6d0
+// FUNCTION: SHH 0x108aa4e0 ??1TNMArea@@QAE@XZ // FUNCTION: SHH360 0x827ad660
+// FUNCTION: SHH 0x108acbd0 ??_E?$TArray@UTNMFaceSector@@@@UAEPAXI@Z // The deleting destructor differs in its cleanup sequence. // FUNCTION: SHH360 0x827ad610
+// FUNCTION: SHH 0x108acc10 ??_G?$TArray@UTNMEdge@@@@UAEPAXI@Z // FUNCTION: SHH360 0x827a9d78
+// FUNCTION: SHH 0x108acc50 ??_E?$TArray@UTNMFace@@@@UAEPAXI@Z // FUNCTION: SHH360 0x827aada0
+// FUNCTION: SHH 0x108acc90 ??_G?$TArray@UTNMFaceAtr@@@@UAEPAXI@Z // FUNCTION: SHH360 0x827a9dc8
+// FUNCTION: SHH 0x108accd0 ??_G?$TArray@UTNMEdgeAtr@@@@UAEPAXI@Z // FUNCTION: SHH360 0x827aadf0
+// FUNCTION: SHH 0x108acd10 ??_G?$TArray@U?$TArray@G@@@@UAEPAXI@Z // FUNCTION: SHH360 0x827a9e18
+// FUNCTION: SHH 0x108acd50 ??_E?$TArray@UTNMArea@@@@UAEPAXI@Z // FUNCTION: SHH360 0x827b0290
+// FUNCTION: SHH 0x108acd90 ??0TNMArea@@QAE@ABU0@@Z // FUNCTION: SHH360 0x827b1088
+// FUNCTION: SHH 0x108aeaa0 ??4TNMArea@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x827b0fb0
 
-// FUNCTION: SHH 0x108aa110 ?GetFaceAttribute@TNMArea@@QAEPAUTNMFaceAtr@@G@Z
-// FUNCTION: SHH 0x108aa610 ??0?$TBitField@$0EA@@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x108aa660 ??0?$TArray@UTBoundBox@@@@QAE@XZ
-// FUNCTION: SHH 0x108aa6e0 ??0?$TArray@UTNMFaceSector@@@@QAE@XZ
-// FUNCTION: SHH 0x108aa760 ??1?$TArray@UTNMFaceSector@@@@UAE@XZ // The generated destructor differs in cleanup or unwind code.
-// FUNCTION: SHH 0x108aa860 ?OnHeapSwitch@?$TArray@UTNMFaceSector@@@@UAEXXZ
-// FUNCTION: SHH 0x108aa8a0 ?OnHeapReset@?$TArray@UTNMFaceSector@@@@UAEXXZ // The shared heap reset differs in destruction and restoration code.
-// FUNCTION: SHH 0x108aa970 ??0?$TArray@UTNMEdge@@@@QAE@XZ
-// FUNCTION: SHH 0x108aa9f0 ??1?$TArray@UTNMEdge@@@@UAE@XZ
-// FUNCTION: SHH 0x108aab00 ?OnHeapSwitch@?$TArray@UTNMEdge@@@@UAEXXZ
-// FUNCTION: SHH 0x108aab40 ?OnHeapReset@?$TArray@UTNMEdge@@@@UAEXXZ
-// FUNCTION: SHH 0x108aac20 ??0?$TArray@UTNMFace@@@@QAE@XZ
-// FUNCTION: SHH 0x108aaca0 ??1?$TArray@UTNMFace@@@@UAE@XZ
-// FUNCTION: SHH 0x108aada0 ?OnHeapSwitch@?$TArray@UTNMFace@@@@UAEXXZ
-// FUNCTION: SHH 0x108aade0 ?OnHeapReset@?$TArray@UTNMFace@@@@UAEXXZ
-// FUNCTION: SHH 0x108aaeb0 ??0?$TArray@UTNMFaceAtr@@@@QAE@XZ
-// FUNCTION: SHH 0x108aaf30 ??1?$TArray@UTNMFaceAtr@@@@UAE@XZ
-// FUNCTION: SHH 0x108ab040 ??4?$TArray@UTNMFaceAtr@@@@QAEAAU0@ABU0@@Z // The assignment differs in its array copy and temporary expansion.
-// FUNCTION: SHH 0x108ab120 ?Clear@?$TArray@UTNMFaceAtr@@@@QAEXXZ
-// FUNCTION: SHH 0x108ab1c0 ?OnHeapSwitch@?$TArray@UTNMFaceAtr@@@@UAEXXZ
-// FUNCTION: SHH 0x108ab200 ?OnHeapReset@?$TArray@UTNMFaceAtr@@@@UAEXXZ
-// FUNCTION: SHH 0x108ab2e0 ??0?$TArray@UTNMEdgeAtr@@@@QAE@XZ
-// FUNCTION: SHH 0x108ab360 ??1?$TArray@UTNMEdgeAtr@@@@UAE@XZ
-// FUNCTION: SHH 0x108ab460 ??4?$TArray@UTNMEdgeAtr@@@@QAEAAU0@ABU0@@Z // The assignment differs in its array copy and temporary expansion.
-// FUNCTION: SHH 0x108ab540 ?Clear@?$TArray@UTNMEdgeAtr@@@@QAEXXZ
-// FUNCTION: SHH 0x108ab5d0 ?OnHeapSwitch@?$TArray@UTNMEdgeAtr@@@@UAEXXZ
-// FUNCTION: SHH 0x108ab610 ?OnHeapReset@?$TArray@UTNMEdgeAtr@@@@UAEXXZ
-// FUNCTION: SHH 0x108ab6e0 ??0?$TArray@U?$TArray@G@@@@QAE@XZ
-// FUNCTION: SHH 0x108ab760 ??1?$TArray@U?$TArray@G@@@@UAE@XZ
-// FUNCTION: SHH 0x108ab890 ?OnHeapSwitch@?$TArray@U?$TArray@G@@@@UAEXXZ
-// FUNCTION: SHH 0x108ab8d0 ?OnHeapReset@?$TArray@U?$TArray@G@@@@UAEXXZ
-// FUNCTION: SHH 0x108ab9d0 ??0?$TArray@UTNMArea@@@@QAE@XZ
-// FUNCTION: SHH 0x108aba50 ??1?$TArray@UTNMArea@@@@UAE@XZ
-// FUNCTION: SHH 0x108abb50 ?OnHeapSwitch@?$TArray@UTNMArea@@@@UAEXXZ
-// FUNCTION: SHH 0x108abb90 ?OnHeapReset@?$TArray@UTNMArea@@@@UAEXXZ
-// FUNCTION: SHH 0x108abc60 ?Add@?$TArray@UTNMArea@@@@QAEHABUTNMArea@@@Z
-// FUNCTION: SHH 0x108abed0 ??$?6UTNMArea@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTNMArea@@@@@Z
-// FUNCTION: SHH 0x108ac090 ?Binary_Serialize@TNMArea@@QAEXAAUTArchive@@@Z
-// FUNCTION: SHH 0x108ac160 ??$?6UTNMEdge@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTNMEdge@@@@@Z
-// FUNCTION: SHH 0x108ac290 ??0TNMEdge@@QAE@XZ
-// FUNCTION: SHH 0x108ac310 ?Binary_Serialize@TNMEdge@@QAEXAAUTArchive@@@Z
-// FUNCTION: SHH 0x108ac3e0 ??$?6UTNMFace@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTNMFace@@@@@Z
-// FUNCTION: SHH 0x108ac590 ?Binary_Serialize@TNMFace@@QAEXAAUTArchive@@@Z
-// FUNCTION: SHH 0x108ac670 ??$?6UTNMFaceAtr@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTNMFaceAtr@@@@@Z
-// FUNCTION: SHH 0x108ac7b0 ??0TNMFaceAtr@@QAE@XZ
-// FUNCTION: SHH 0x108ac8b0 ?Binary_Serialize@TNMFaceAtr@@QAEXAAUTArchive@@@Z
-// FUNCTION: SHH 0x108ac9a0 ??$?6UTNMEdgeAtr@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTNMEdgeAtr@@@@@Z
-// FUNCTION: SHH 0x108acb40 ?Binary_Serialize@TNMEdgeAtr@@QAEXAAUTArchive@@@Z
-// FUNCTION: SHH 0x108acf70 ??0?$TArray@UTBoundBox@@@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x108ad040 ??0?$TArray@UTNMFaceSector@@@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x108ad110 ??0?$TArray@UTNMEdge@@@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x108ad1e0 ?SetLength@?$TArray@UTNMEdge@@@@QAEXHABUTNMEdge@@@Z
-// FUNCTION: SHH 0x108ad310 ??0?$TArray@UTNMFace@@@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x108ad3e0 ?SetLength@?$TArray@UTNMFace@@@@QAEXHABUTNMFace@@@Z
-// FUNCTION: SHH 0x108ad520 ??0?$TArray@UTNMFaceAtr@@@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x108ad5f0 ?Reset@?$TArray@UTNMFaceAtr@@@@QAEXXZ
-// FUNCTION: SHH 0x108ad6c0 ?SetLength@?$TArray@UTNMFaceAtr@@@@QAEXHABUTNMFaceAtr@@@Z
-// FUNCTION: SHH 0x108ad800 ?Add@?$TArray@UTNMFaceAtr@@@@QAEXABU1@@Z // The shared insertion differs in its copy and expansion path.
-// FUNCTION: SHH 0x108ad890 ??0?$TArray@UTNMEdgeAtr@@@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x108ad960 ?Reset@?$TArray@UTNMEdgeAtr@@@@QAEXXZ
-// FUNCTION: SHH 0x108ada20 ?SetLength@?$TArray@UTNMEdgeAtr@@@@QAEXHABUTNMEdgeAtr@@@Z
-// FUNCTION: SHH 0x108adb60 ?Add@?$TArray@UTNMEdgeAtr@@@@QAEXABU1@@Z // The shared insertion differs in its copy and expansion path.
-// FUNCTION: SHH 0x108adbf0 ??0?$TArray@U?$TArray@G@@@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x108adcc0 ??$WriteArrayHeader@UTNMEdge@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTNMEdge@@@@@Z
-// FUNCTION: SHH 0x108add80 ??$WriteArrayHeader@UTNMFace@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTNMFace@@@@@Z
-// FUNCTION: SHH 0x108ade40 ??$WriteArrayHeader@UTNMFaceAtr@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTNMFaceAtr@@@@@Z
-// FUNCTION: SHH 0x108adf00 ??$WriteArrayHeader@UTNMEdgeAtr@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTNMEdgeAtr@@@@@Z
-// FUNCTION: SHH 0x108adfc0 ?SetLength@?$TArray@UTNMArea@@@@QAEXHABUTNMArea@@@Z
-// FUNCTION: SHH 0x108ae110 ?Expand@?$TArray@UTNMArea@@@@AAEXH@Z
-// FUNCTION: SHH 0x108ae1b0 ?MoveToNewBuffer@?$TArray@UTNMArea@@@@AAEXXZ
-// FUNCTION: SHH 0x108ae230 ??$Destroy@PAUTNMArea@@@opt@@YAXPAUTNMArea@@0@Z
-// FUNCTION: SHH 0x108ae2b0 ??$WriteArrayHeader@UTNMArea@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTNMArea@@@@@Z
-// FUNCTION: SHH 0x108ae370 ?Add@?$TArray@UTBoundBox@@@@QAEXABU1@@Z // The shared insertion differs in its copy and expansion path.
-// FUNCTION: SHH 0x108ae400 ?Add@?$TArray@UTNMFaceSector@@@@QAEXABU1@@Z // The shared insertion differs in its copy and expansion path.
-// FUNCTION: SHH 0x108ae490 ?Add@?$TArray@UTNMEdge@@@@QAEXABU1@@Z // The shared insertion differs in its copy and expansion path.
-// FUNCTION: SHH 0x108ae520 ?Add@?$TArray@UTNMFace@@@@QAEXABU1@@Z // The shared insertion differs in its copy and expansion path.
-// FUNCTION: SHH 0x108ae5b0 ??$Add@PBUTNMFaceAtr@@@?$TArray@UTNMFaceAtr@@@@QAEXPBUTNMFaceAtr@@0@Z
-// FUNCTION: SHH 0x108ae5f0 ??$Add@PBUTNMEdgeAtr@@@?$TArray@UTNMEdgeAtr@@@@QAEXPBUTNMEdgeAtr@@0@Z
-// FUNCTION: SHH 0x108ae630 ?Add@?$TArray@U?$TArray@G@@@@QAEXABU1@@Z // The shared insertion differs in its copy and expansion path.
-// FUNCTION: SHH 0x108ae6c0 ?Erase@?$TArray@UTNMArea@@@@QAEXPAUTNMArea@@0@Z
-// FUNCTION: SHH 0x108ae7c0 ?SetAllocLength@?$TArray@UTNMArea@@@@QAEXH@Z
-// FUNCTION: SHH 0x108ae980 ?Allocate@?$TArray@UTNMArea@@@@CAPAUTNMArea@@H@Z
-// FUNCTION: SHH 0x108ae9d0 ??$UninitializedCopy@PAUTNMArea@@PAU1@@opt@@YAXPAUTNMArea@@00@Z
-// FUNCTION: SHH 0x108aec00 ??4?$TArray@UTBoundBox@@@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x108aece0 ??$Add@PBUTBoundBox@@@?$TArray@UTBoundBox@@@@QAEXPBUTBoundBox@@0@Z
-// FUNCTION: SHH 0x108aed20 ??4?$TArray@UTNMFaceSector@@@@QAEAAU0@ABU0@@Z // The assignment differs in its array copy and temporary expansion.
-// FUNCTION: SHH 0x108aee00 ??$Add@PBUTNMFaceSector@@@?$TArray@UTNMFaceSector@@@@QAEXPBUTNMFaceSector@@0@Z
-// FUNCTION: SHH 0x108aee40 ??4?$TArray@UTNMEdge@@@@QAEAAU0@ABU0@@Z // The assignment differs in its array copy and temporary expansion.
-// FUNCTION: SHH 0x108aef20 ??$Add@PBUTNMEdge@@@?$TArray@UTNMEdge@@@@QAEXPBUTNMEdge@@0@Z
-// FUNCTION: SHH 0x108aef60 ??4?$TArray@UTNMFace@@@@QAEAAU0@ABU0@@Z // The assignment differs in its array copy and temporary expansion.
-// FUNCTION: SHH 0x108af040 ??$Add@PBUTNMFace@@@?$TArray@UTNMFace@@@@QAEXPBUTNMFace@@0@Z
-// FUNCTION: SHH 0x108af080 ??4?$TArray@U?$TArray@G@@@@QAEAAU0@ABU0@@Z // The assignment differs in its array copy and temporary expansion.
-// FUNCTION: SHH 0x108af160 ??$Add@PBU?$TArray@G@@@?$TArray@U?$TArray@G@@@@QAEXPBU?$TArray@G@@0@Z
-// FUNCTION: SHH 0x108af1a0 ?Reset@?$TArray@UTNMFaceSector@@@@QAEXXZ // The shared reset differs in its destroy and free sequence.
-// FUNCTION: SHH 0x108af260 ?Reset@?$TArray@UTNMEdge@@@@QAEXXZ
-// FUNCTION: SHH 0x108af330 ?Reset@?$TArray@UTNMFace@@@@QAEXXZ
-// FUNCTION: SHH 0x108af3f0 ?Reset@?$TArray@U?$TArray@G@@@@QAEXXZ
-// FUNCTION: SHH 0x108af4e0 ??$MoveOpt@PAUTNMArea@@PAU1@@detail@opt@@YAXPAUTNMArea@@00U?$IsPODTag@$0A@@01@@Z
+// FUNCTION: SHH 0x108aa110 ?GetFaceAttribute@TNMArea@@QAEPAUTNMFaceAtr@@G@Z // FUNCTION: SHH360 0x827a7ae0
+// FUNCTION: SHH 0x108aa610 ??0?$TBitField@$0EA@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x827a5ca8
+// FUNCTION: SHH 0x108aa660 ??0?$TArray@UTBoundBox@@@@QAE@XZ // FUNCTION: SHH360 0x827a5ec8
+// FUNCTION: SHH 0x108aa6e0 ??0?$TArray@UTNMFaceSector@@@@QAE@XZ // FUNCTION: SHH360 0x827a5f48
+// FUNCTION: SHH 0x108aa760 ??1?$TArray@UTNMFaceSector@@@@UAE@XZ // The generated destructor differs in cleanup or unwind code. // FUNCTION: SHH360 0x827acf30
+// FUNCTION: SHH 0x108aa860 ?OnHeapSwitch@?$TArray@UTNMFaceSector@@@@UAEXXZ // FUNCTION: SHH360 0x827a5fa0
+// FUNCTION: SHH 0x108aa8a0 ?OnHeapReset@?$TArray@UTNMFaceSector@@@@UAEXXZ // The shared heap reset differs in destruction and restoration code. // FUNCTION: SHH360 0x827acfd0
+// FUNCTION: SHH 0x108aa970 ??0?$TArray@UTNMEdge@@@@QAE@XZ // FUNCTION: SHH360 0x827a5fc8
+// FUNCTION: SHH 0x108aa9f0 ??1?$TArray@UTNMEdge@@@@UAE@XZ // FUNCTION: SHH360 0x827a99f0
+// FUNCTION: SHH 0x108aab00 ?OnHeapSwitch@?$TArray@UTNMEdge@@@@UAEXXZ // FUNCTION: SHH360 0x827a6020
+// FUNCTION: SHH 0x108aab40 ?OnHeapReset@?$TArray@UTNMEdge@@@@UAEXXZ // FUNCTION: SHH360 0x827a9a68
+// FUNCTION: SHH 0x108aac20 ??0?$TArray@UTNMFace@@@@QAE@XZ // FUNCTION: SHH360 0x827a6068
+// FUNCTION: SHH 0x108aaca0 ??1?$TArray@UTNMFace@@@@UAE@XZ // FUNCTION: SHH360 0x827aaaa8
+// FUNCTION: SHH 0x108aada0 ?OnHeapSwitch@?$TArray@UTNMFace@@@@UAEXXZ // FUNCTION: SHH360 0x827a60c0
+// FUNCTION: SHH 0x108aade0 ?OnHeapReset@?$TArray@UTNMFace@@@@UAEXXZ // FUNCTION: SHH360 0x827aab50
+// FUNCTION: SHH 0x108aaeb0 ??0?$TArray@UTNMFaceAtr@@@@QAE@XZ // FUNCTION: SHH360 0x827a5d20
+// FUNCTION: SHH 0x108aaf30 ??1?$TArray@UTNMFaceAtr@@@@UAE@XZ // FUNCTION: SHH360 0x827a9ad0
+// FUNCTION: SHH 0x108ab040 ??4?$TArray@UTNMFaceAtr@@@@QAEAAU0@ABU0@@Z // The assignment differs in its array copy and temporary expansion. // FUNCTION: SHH360 0x827aed08
+// FUNCTION: SHH 0x108ab120 ?Clear@?$TArray@UTNMFaceAtr@@@@QAEXXZ // FUNCTION: SHH360 0x827a9b48
+// FUNCTION: SHH 0x108ab1c0 ?OnHeapSwitch@?$TArray@UTNMFaceAtr@@@@UAEXXZ // FUNCTION: SHH360 0x827a5d78
+// FUNCTION: SHH 0x108ab200 ?OnHeapReset@?$TArray@UTNMFaceAtr@@@@UAEXXZ // FUNCTION: SHH360 0x827a9b90
+// FUNCTION: SHH 0x108ab2e0 ??0?$TArray@UTNMEdgeAtr@@@@QAE@XZ // FUNCTION: SHH360 0x827a5da0
+// FUNCTION: SHH 0x108ab360 ??1?$TArray@UTNMEdgeAtr@@@@UAE@XZ // FUNCTION: SHH360 0x827aabe8
+// FUNCTION: SHH 0x108ab460 ??4?$TArray@UTNMEdgeAtr@@@@QAEAAU0@ABU0@@Z // The assignment differs in its array copy and temporary expansion. // FUNCTION: SHH360 0x827aeda8
+// FUNCTION: SHH 0x108ab540 ?Clear@?$TArray@UTNMEdgeAtr@@@@QAEXXZ // FUNCTION: SHH360 0x827aac88
+// FUNCTION: SHH 0x108ab5d0 ?OnHeapSwitch@?$TArray@UTNMEdgeAtr@@@@UAEXXZ // FUNCTION: SHH360 0x827a5df8
+// FUNCTION: SHH 0x108ab610 ?OnHeapReset@?$TArray@UTNMEdgeAtr@@@@UAEXXZ // FUNCTION: SHH360 0x827aad10
+// FUNCTION: SHH 0x108ab6e0 ??0?$TArray@U?$TArray@G@@@@QAE@XZ // FUNCTION: SHH360 0x827a6228
+// FUNCTION: SHH 0x108ab760 ??1?$TArray@U?$TArray@G@@@@UAE@XZ // FUNCTION: SHH360 0x827a9bf8
+// FUNCTION: SHH 0x108ab890 ?OnHeapSwitch@?$TArray@U?$TArray@G@@@@UAEXXZ // FUNCTION: SHH360 0x827a6280
+// FUNCTION: SHH 0x108ab8d0 ?OnHeapReset@?$TArray@U?$TArray@G@@@@UAEXXZ // FUNCTION: SHH360 0x827a9c98
+// FUNCTION: SHH 0x108ab9d0 ??0?$TArray@UTNMArea@@@@QAE@XZ // FUNCTION: SHH360 0x827a5e20
+// FUNCTION: SHH 0x108aba50 ??1?$TArray@UTNMArea@@@@UAE@XZ // FUNCTION: SHH360 0x827b0150
+// FUNCTION: SHH 0x108abb50 ?OnHeapSwitch@?$TArray@UTNMArea@@@@UAEXXZ // FUNCTION: SHH360 0x827a5e78
+// FUNCTION: SHH 0x108abb90 ?OnHeapReset@?$TArray@UTNMArea@@@@UAEXXZ // FUNCTION: SHH360 0x827b01f8
+// FUNCTION: SHH 0x108abc60 ?Add@?$TArray@UTNMArea@@@@QAEHABUTNMArea@@@Z // FUNCTION: SHH360 0x827b1970
+// FUNCTION: SHH 0x108abed0 ??$?6UTNMArea@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTNMArea@@@@@Z // FUNCTION: SHH360 0x827b1b10
+// FUNCTION: SHH 0x108ac090 ?Binary_Serialize@TNMArea@@QAEXAAUTArchive@@@Z // FUNCTION: SHH360 0x827aec30
+// FUNCTION: SHH 0x108ac160 ??$?6UTNMEdge@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTNMEdge@@@@@Z // FUNCTION: SHH360 0x827ad340
+// FUNCTION: SHH 0x108ac290 ??0TNMEdge@@QAE@XZ // FUNCTION: SHH360 0x827a5758
+// FUNCTION: SHH 0x108ac310 ?Binary_Serialize@TNMEdge@@QAEXAAUTArchive@@@Z // FUNCTION: SHH360 0x827a5790
+// FUNCTION: SHH 0x108ac3e0 ??$?6UTNMFace@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTNMFace@@@@@Z // STUB: SHH360 0x827adf50
+// FUNCTION: SHH 0x108ac590 ?Binary_Serialize@TNMFace@@QAEXAAUTArchive@@@Z // FUNCTION: SHH360 0x827a58b8
+// FUNCTION: SHH 0x108ac670 ??$?6UTNMFaceAtr@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTNMFaceAtr@@@@@Z // FUNCTION: SHH360 0x827ae0a8
+// FUNCTION: SHH 0x108ac7b0 ??0TNMFaceAtr@@QAE@XZ // FUNCTION: SHH360 0x827a7930
+// FUNCTION: SHH 0x108ac8b0 ?Binary_Serialize@TNMFaceAtr@@QAEXAAUTArchive@@@Z // STUB: SHH360 0x827a79b0
+// FUNCTION: SHH 0x108ac9a0 ??$?6UTNMEdgeAtr@@@@YAAAUTArchive@@AAU0@AAU?$TArray@UTNMEdgeAtr@@@@@Z // STUB: SHH360 0x827ae1f8
+// FUNCTION: SHH 0x108acb40 ?Binary_Serialize@TNMEdgeAtr@@QAEXAAUTArchive@@@Z // STUB: SHH360 0x827a7880
+// FUNCTION: SHH 0x108acf70 ??0?$TArray@UTBoundBox@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x827ad8c8
+// FUNCTION: SHH 0x108ad040 ??0?$TArray@UTNMFaceSector@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x827b0f40
+// FUNCTION: SHH 0x108ad110 ??0?$TArray@UTNMEdge@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x827ae4e8
+// FUNCTION: SHH 0x108ad1e0 ?SetLength@?$TArray@UTNMEdge@@@@QAEXHABUTNMEdge@@@Z // FUNCTION: SHH360 0x827ac758
+// FUNCTION: SHH 0x108ad310 ??0?$TArray@UTNMFace@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x827aee38
+// FUNCTION: SHH 0x108ad3e0 ?SetLength@?$TArray@UTNMFace@@@@QAEXHABUTNMFace@@@Z // FUNCTION: SHH360 0x827ad938
+// FUNCTION: SHH 0x108ad520 ??0?$TArray@UTNMFaceAtr@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x827aeea8
+// FUNCTION: SHH 0x108ad5f0 ?Reset@?$TArray@UTNMFaceAtr@@@@QAEXXZ // FUNCTION: SHH360 0x827a9e98
+// FUNCTION: SHH 0x108ad6c0 ?SetLength@?$TArray@UTNMFaceAtr@@@@QAEXHABUTNMFaceAtr@@@Z // FUNCTION: SHH360 0x827ad9f8
+// FUNCTION: SHH 0x108ad800 ?Add@?$TArray@UTNMFaceAtr@@@@QAEXABU1@@Z // The shared insertion differs in its copy and expansion path. // FUNCTION: SHH360 0x827ae558
+// FUNCTION: SHH 0x108ad890 ??0?$TArray@UTNMEdgeAtr@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x827aef18
+// FUNCTION: SHH 0x108ad960 ?Reset@?$TArray@UTNMEdgeAtr@@@@QAEXXZ // FUNCTION: SHH360 0x827aae40
+// FUNCTION: SHH 0x108ada20 ?SetLength@?$TArray@UTNMEdgeAtr@@@@QAEXHABUTNMEdgeAtr@@@Z // FUNCTION: SHH360 0x827adb10
+// FUNCTION: SHH 0x108adb60 ?Add@?$TArray@UTNMEdgeAtr@@@@QAEXABU1@@Z // The shared insertion differs in its copy and expansion path. // FUNCTION: SHH360 0x827ae5c8
+// FUNCTION: SHH 0x108adbf0 ??0?$TArray@U?$TArray@G@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x827b0dd8
+// FUNCTION: SHH 0x108adcc0 ??$WriteArrayHeader@UTNMEdge@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTNMEdge@@@@@Z // FUNCTION: SHH360 0x827a6bf8
+// FUNCTION: SHH 0x108add80 ??$WriteArrayHeader@UTNMFace@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTNMFace@@@@@Z // FUNCTION: SHH360 0x827a6cc0
+// FUNCTION: SHH 0x108ade40 ??$WriteArrayHeader@UTNMFaceAtr@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTNMFaceAtr@@@@@Z // FUNCTION: SHH360 0x827a6d88
+// FUNCTION: SHH 0x108adf00 ??$WriteArrayHeader@UTNMEdgeAtr@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTNMEdgeAtr@@@@@Z // FUNCTION: SHH360 0x827a6e50
+// FUNCTION: SHH 0x108adfc0 ?SetLength@?$TArray@UTNMArea@@@@QAEXHABUTNMArea@@@Z // FUNCTION: SHH360 0x827b1a50
+// FUNCTION: SHH 0x108ae110 ?Expand@?$TArray@UTNMArea@@@@AAEXH@Z // STUB: SHH360 0x827b18c8
+// FUNCTION: SHH 0x108ae1b0 ?MoveToNewBuffer@?$TArray@UTNMArea@@@@AAEXXZ // FUNCTION: SHH360 0x827b16e8
+// FUNCTION: SHH 0x108ae230 ??$Destroy@PAUTNMArea@@@opt@@YAXPAUTNMArea@@0@Z // FUNCTION: SHH360 0x827aef88
+// FUNCTION: SHH 0x108ae2b0 ??$WriteArrayHeader@UTNMArea@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTNMArea@@@@@Z // FUNCTION: SHH360 0x827a6fe0
+// FUNCTION: SHH 0x108ae370 ?Add@?$TArray@UTBoundBox@@@@QAEXABU1@@Z // The shared insertion differs in its copy and expansion path. // FUNCTION: SHH360 0x827ac980
+// FUNCTION: SHH 0x108ae400 ?Add@?$TArray@UTNMFaceSector@@@@QAEXABU1@@Z // The shared insertion differs in its copy and expansion path. // FUNCTION: SHH360 0x827b0e48
+// FUNCTION: SHH 0x108ae490 ?Add@?$TArray@UTNMEdge@@@@QAEXABU1@@Z // The shared insertion differs in its copy and expansion path. // FUNCTION: SHH360 0x827adbd8
+// FUNCTION: SHH 0x108ae520 ?Add@?$TArray@UTNMFace@@@@QAEXABU1@@Z // The shared insertion differs in its copy and expansion path. // FUNCTION: SHH360 0x827ae630
+// FUNCTION: SHH 0x108ae5b0 ??$Add@PBUTNMFaceAtr@@@?$TArray@UTNMFaceAtr@@@@QAEXPBUTNMFaceAtr@@0@Z // FUNCTION: SHH360 0x827adc48
+// FUNCTION: SHH 0x108ae5f0 ??$Add@PBUTNMEdgeAtr@@@?$TArray@UTNMEdgeAtr@@@@QAEXPBUTNMEdgeAtr@@0@Z // FUNCTION: SHH360 0x827adc88
+// FUNCTION: SHH 0x108ae630 ?Add@?$TArray@U?$TArray@G@@@@QAEXABU1@@Z // The shared insertion differs in its copy and expansion path. // FUNCTION: SHH360 0x827b0ca0
+// FUNCTION: SHH 0x108ae6c0 ?Erase@?$TArray@UTNMArea@@@@QAEXPAUTNMArea@@0@Z // FUNCTION: SHH360 0x827b1310
+// FUNCTION: SHH 0x108ae7c0 ?SetAllocLength@?$TArray@UTNMArea@@@@QAEXH@Z // FUNCTION: SHH360 0x827b1788
+// FUNCTION: SHH 0x108ae980 ?Allocate@?$TArray@UTNMArea@@@@CAPAUTNMArea@@H@Z // FUNCTION: SHH360 0x827a63f8
+// FUNCTION: SHH 0x108ae9d0 ??$UninitializedCopy@PAUTNMArea@@PAU1@@opt@@YAXPAUTNMArea@@00@Z // FUNCTION: SHH360 0x827b1668
+// FUNCTION: SHH 0x108aec00 ??4?$TArray@UTBoundBox@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x827acac8
+// FUNCTION: SHH 0x108aece0 ??$Add@PBUTBoundBox@@@?$TArray@UTBoundBox@@@@QAEXPBUTBoundBox@@0@Z // FUNCTION: SHH360 0x827abc90
+// FUNCTION: SHH 0x108aed20 ??4?$TArray@UTNMFaceSector@@@@QAEAAU0@ABU0@@Z // The assignment differs in its array copy and temporary expansion. // FUNCTION: SHH360 0x827b0eb0
+// FUNCTION: SHH 0x108aee00 ??$Add@PBUTNMFaceSector@@@?$TArray@UTNMFaceSector@@@@QAEXPBUTNMFaceSector@@0@Z // FUNCTION: SHH360 0x827b0d08
+// FUNCTION: SHH 0x108aee40 ??4?$TArray@UTNMEdge@@@@QAEAAU0@ABU0@@Z // The assignment differs in its array copy and temporary expansion. // FUNCTION: SHH360 0x827add18
+// FUNCTION: SHH 0x108aef20 ??$Add@PBUTNMEdge@@@?$TArray@UTNMEdge@@@@QAEXPBUTNMEdge@@0@Z // FUNCTION: SHH360 0x827acb68
+// FUNCTION: SHH 0x108aef60 ??4?$TArray@UTNMFace@@@@QAEAAU0@ABU0@@Z // The assignment differs in its array copy and temporary expansion. // FUNCTION: SHH360 0x827ae888
+// FUNCTION: SHH 0x108af040 ??$Add@PBUTNMFace@@@?$TArray@UTNMFace@@@@QAEXPBUTNMFace@@0@Z // FUNCTION: SHH360 0x827addb8
+// FUNCTION: SHH 0x108af080 ??4?$TArray@U?$TArray@G@@@@QAEAAU0@ABU0@@Z // The assignment differs in its array copy and temporary expansion. // FUNCTION: SHH360 0x827b0d48
+// FUNCTION: SHH 0x108af160 ??$Add@PBU?$TArray@G@@@?$TArray@U?$TArray@G@@@@QAEXPBU?$TArray@G@@0@Z // FUNCTION: SHH360 0x827b0b28
+// FUNCTION: SHH 0x108af1a0 ?Reset@?$TArray@UTNMFaceSector@@@@QAEXXZ // The shared reset differs in its destroy and free sequence. // FUNCTION: SHH360 0x827acbc0
+// FUNCTION: SHH 0x108af260 ?Reset@?$TArray@UTNMEdge@@@@QAEXXZ // FUNCTION: SHH360 0x827a74c8
+// FUNCTION: SHH 0x108af330 ?Reset@?$TArray@UTNMFace@@@@QAEXXZ // FUNCTION: SHH360 0x827aa468
+// FUNCTION: SHH 0x108af3f0 ?Reset@?$TArray@U?$TArray@G@@@@QAEXXZ // FUNCTION: SHH360 0x827a7620
+// FUNCTION: SHH 0x108af4e0 ??$MoveOpt@PAUTNMArea@@PAU1@@detail@opt@@YAXPAUTNMArea@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x827b1460

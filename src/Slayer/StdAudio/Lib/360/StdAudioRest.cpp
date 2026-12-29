@@ -17,7 +17,7 @@
 
 
 
-void StdAudio::StdAudioRest::Rest() // FUNCTION: SHH 0x10c7e070
+void StdAudio::StdAudioRest::Rest() // FUNCTION: SHH 0x10c7e070 // STUB: SHH360 0x82beda68
 {
 	Sleep(0);
 

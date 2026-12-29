@@ -60,7 +60,7 @@ int GetTotalNumberOfPages();
 int GetTotalNumberOfParticles();
 struct TFXParticleInstance : public TFXInstance
 {
-	RTTI_DECLARE_NO_ID(TFXParticleInstance, TFXInstance) // FUNCTION: SHH 0x110092a0 // FUNCTION: SHH 0x110092d0 // FUNCTION: SHH 0x11009350 // FUNCTION: SHH 0x11009380
+	RTTI_DECLARE_NO_ID(TFXParticleInstance, TFXInstance) // FUNCTION: SHH 0x110092a0 // FUNCTION: SHH 0x110092d0 // FUNCTION: SHH 0x11009350 // FUNCTION: SHH 0x11009380 // FUNCTION: SHH360 0x82838ac0 // FUNCTION: SHH360 0x82838af8 // FUNCTION: SHH360 0x82838b88 // FUNCTION: SHH360 0x82838a80
 	TColor m_colorMod;
 protected:
 	TParticlePage* m_pPageList;
@@ -104,7 +104,7 @@ public:
 	TFXParticleInstance(TResource<TFXTemplate>& pTemplate);
 	virtual ~TFXParticleInstance();
 	static void OnMapUnload();
-	virtual TFXType GetType() const { return FXPARTICLE; } // FUNCTION: SHH 0x110093a0
+	virtual TFXType GetType() const { return FXPARTICLE; } // FUNCTION: SHH 0x110093a0 // FUNCTION: SHH360 0x82838a90
 	virtual bool Init(TResource<TFXTemplate>& pTemplate);
 	virtual void UpdateEmitter(TResource<TFXParticleTemplate>);
 	virtual bool SetTemplate(TResource<TFXTemplate>& pTemplate);
@@ -115,7 +115,7 @@ public:
 	virtual bool IsActive() const;
 	virtual void FreeDependents();
 	virtual int Tick(float fElapsedTime, const TMatrix4& tmParent, const TVector& vMovementDiff, const TVector& vMovementNorm, bool bPositionDirty);
-	virtual int Render(const TMatrix4& tmCamera, const TMatrix4& tmObject, float fFade) // FUNCTION: SHH 0x110093c0
+	virtual int Render(const TMatrix4& tmCamera, const TMatrix4& tmObject, float fFade) // FUNCTION: SHH 0x110093c0 // STUB: SHH360 0x82838a98
 	{
 		return Render(tmCamera, tmObject, fFade, 0);
 	}
@@ -145,8 +145,8 @@ public:
 	void SetCommonParams(TFXParticleCommonParams);
 	void SetScale(float);
 	virtual void GetOptionsList(TOptionsList& aOptionsList);
-	virtual float GetAge() { return m_Age; } // FUNCTION: SHH 0x11009400
-	virtual float GetNormalizedAge() { return m_NormalizedAge; } // FUNCTION: SHH 0x11009420
+	virtual float GetAge() { return m_Age; } // FUNCTION: SHH 0x11009400 // FUNCTION: SHH360 0x82838ab0
+	virtual float GetNormalizedAge() { return m_NormalizedAge; } // FUNCTION: SHH 0x11009420 // FUNCTION: SHH360 0x82838ab8
 };
 
 #endif

@@ -27,7 +27,7 @@ struct TRndTexture_PlatformSpecific
 };
 
 
-inline void TRndTexture_PlatformSpecific::Clear() // FUNCTION: SHH 0x1106a100
+inline void TRndTexture_PlatformSpecific::Clear() // FUNCTION: SHH 0x1106a100 // STUB: SHH360 0x8287f1c0
 {
 	m_pDX9Handle = 0;
 	m_pDX9ColorSurfaceHandle = 0;

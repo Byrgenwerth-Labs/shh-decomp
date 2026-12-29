@@ -10,28 +10,28 @@
 
 
 
-CXMLTree::CXMLTree() : m_pParent(0), m_nChildID(0), m_nLevel(0), m_bConvertToSpaces(true) // FUNCTION: SHH 0x10cb7140
+CXMLTree::CXMLTree() : m_pParent(0), m_nChildID(0), m_nLevel(0), m_bConvertToSpaces(true) // FUNCTION: SHH 0x10cb7140 // FUNCTION: SHH360 0x827e3b78
 {
 	m_data.tag = "CollectiveSlayEd"; m_data.value = "";
 }
 
-CXMLTree::~CXMLTree() // FUNCTION: SHH 0x10cb75e0
+CXMLTree::~CXMLTree() // FUNCTION: SHH 0x10cb75e0 // STUB: SHH360 0x827e4170
 {
 	RemoveChildren();
 }
 
-CXMLTree::CXMLTree(const CXMLTree& xmltree) // FUNCTION: SHH 0x10cb85b0
+CXMLTree::CXMLTree(const CXMLTree& xmltree) // FUNCTION: SHH 0x10cb85b0 // FUNCTION: SHH360 0x827e5248
 {
 	CopyTree(xmltree);
 }
 
-CXMLTree& CXMLTree::operator=(const CXMLTree& aXMLTree) // FUNCTION: SHH 0x10cb53c0
+CXMLTree& CXMLTree::operator=(const CXMLTree& aXMLTree) // FUNCTION: SHH 0x10cb53c0 // FUNCTION: SHH360 0x827e1df0
 {
 	CopyTree(aXMLTree);
 	return *this;
 }
 
-void CXMLTree::CopyTree(const CXMLTree& aXMLTree) // FUNCTION: SHH 0x10cb84f0
+void CXMLTree::CopyTree(const CXMLTree& aXMLTree) // FUNCTION: SHH 0x10cb84f0 // STUB: SHH360 0x827e50c8
 {
 	m_data.tag = aXMLTree.m_data.tag;
 	m_data.value = aXMLTree.m_data.value;
@@ -50,18 +50,18 @@ void CXMLTree::CopyTree(const CXMLTree& aXMLTree) // FUNCTION: SHH 0x10cb84f0
 	m_Schemas = aXMLTree.m_Schemas;
 
 }
-bool CXMLTree::IsConvertToSpacesEnabled() // FUNCTION: SHH 0x10cb53e0
+bool CXMLTree::IsConvertToSpacesEnabled() // FUNCTION: SHH 0x10cb53e0 // FUNCTION: SHH360 0x827e1e20
 {
 	return m_pParent ? m_pParent->IsConvertToSpacesEnabled() : m_bConvertToSpaces;
 }
 
-void CXMLTree::EnableConvertToSpaces(bool bEnable) // FUNCTION: SHH 0x10cb5400
+void CXMLTree::EnableConvertToSpaces(bool bEnable) // FUNCTION: SHH 0x10cb5400 // FUNCTION: SHH360 0x827e1e40
 {
 	ASSERT(!m_pParent);
 	m_bConvertToSpaces = bEnable;
 }
 
-void CXMLTree::ToSpaces(char* pszString) // FUNCTION: SHH 0x10cb5460
+void CXMLTree::ToSpaces(char* pszString) // FUNCTION: SHH 0x10cb5460 // FUNCTION: SHH360 0x827e1ea0
 {
 	ASSERT(pszString);
 
@@ -77,7 +77,7 @@ void CXMLTree::ToSpaces(char* pszString) // FUNCTION: SHH 0x10cb5460
 	}
 }
 
-void CXMLTree::ToUnderscores(char* pszString) // FUNCTION: SHH 0x10cb54e0
+void CXMLTree::ToUnderscores(char* pszString) // FUNCTION: SHH 0x10cb54e0 // FUNCTION: SHH360 0x827e1f50
 {
 	ASSERT(pszString);
 	if (*pszString)
@@ -90,7 +90,7 @@ void CXMLTree::ToUnderscores(char* pszString) // FUNCTION: SHH 0x10cb54e0
 		} while (*p);
 	}
 }
-void CXMLTree::SetKey(const char* pszKey) // FUNCTION: SHH 0x10cb5540
+void CXMLTree::SetKey(const char* pszKey) // FUNCTION: SHH 0x10cb5540 // FUNCTION: SHH360 0x827e1fd0
 {
 	if (pszKey && *pszKey)
 	{
@@ -108,7 +108,7 @@ void CXMLTree::SetKey(const char* pszKey) // FUNCTION: SHH 0x10cb5540
 	}
 }
 
-TString CXMLTree::GetKey() // FUNCTION: SHH 0x10cb5da0
+TString CXMLTree::GetKey() // FUNCTION: SHH 0x10cb5da0 // FUNCTION: SHH360 0x827e2830
 {
 	TString sKey;
 	char* pszString = new char[m_data.tag.Length() + 1];
@@ -124,7 +124,7 @@ TString CXMLTree::GetKey() // FUNCTION: SHH 0x10cb5da0
 
 
 
-bool CXMLTree::IsKey(const char* pszCompareKey) // FUNCTION: SHH 0x10cb5e90
+bool CXMLTree::IsKey(const char* pszCompareKey) // FUNCTION: SHH 0x10cb5e90 // FUNCTION: SHH360 0x827e28b8
 {
 	bool bReturn = false;
 	TString strKey(m_data.tag);
@@ -138,7 +138,7 @@ bool CXMLTree::IsKey(const char* pszCompareKey) // FUNCTION: SHH 0x10cb5e90
 
 
 
-void CXMLTree::RemoveChildren() // FUNCTION: SHH 0x10cb7250
+void CXMLTree::RemoveChildren() // FUNCTION: SHH 0x10cb7250 // STUB: SHH360 0x827e3c50
 {
 	if (m_node.Length() > 0)
 		m_node.Clear();
@@ -146,7 +146,7 @@ void CXMLTree::RemoveChildren() // FUNCTION: SHH 0x10cb7250
 
 
 
-bool CXMLTree::RemoveChild(int nChild) // FUNCTION: SHH 0x10cb7690
+bool CXMLTree::RemoveChild(int nChild) // FUNCTION: SHH 0x10cb7690 // FUNCTION: SHH360 0x827e41f0
 {
 	if (nChild >= 0 && m_node.Length())
 	{
@@ -156,12 +156,12 @@ bool CXMLTree::RemoveChild(int nChild) // FUNCTION: SHH 0x10cb7690
 	}
 	return false;
 }
-CXMLTree* CXMLTree::FindChildKey(const char* pszKey) // FUNCTION: SHH 0x10cb7270
+CXMLTree* CXMLTree::FindChildKey(const char* pszKey) // FUNCTION: SHH 0x10cb7270 // FUNCTION: SHH360 0x827e3c80
 {
 	return GetChild(HasChildKey(pszKey));
 }
 
-CXMLTree* CXMLTree::FindDescendentKey(const char* pszKey, bool bDepthFirst) // FUNCTION: SHH 0x10cb72b0
+CXMLTree* CXMLTree::FindDescendentKey(const char* pszKey, bool bDepthFirst) // FUNCTION: SHH 0x10cb72b0 // STUB: SHH360 0x827e3ce8
 {
 	CXMLTree* pNode = 0;
 
@@ -199,12 +199,12 @@ CXMLTree* CXMLTree::FindDescendentKey(const char* pszKey, bool bDepthFirst) // F
 	return pNode;
 }
 
-CXMLTree* CXMLTree::FindKey(const char* pszKey, bool bDepthFirst) // FUNCTION: SHH 0x10cb73a0
+CXMLTree* CXMLTree::FindKey(const char* pszKey, bool bDepthFirst) // FUNCTION: SHH 0x10cb73a0 // FUNCTION: SHH360 0x827e3ea0
 {
 	return IsKey(pszKey) ? this : FindDescendentKey(pszKey, bDepthFirst);
 }
 
-CXMLTree* CXMLTree::FindKeyPath(const char* pszKeyPath) // FUNCTION: SHH 0x10cb76d0
+CXMLTree* CXMLTree::FindKeyPath(const char* pszKeyPath) // FUNCTION: SHH 0x10cb76d0 // FUNCTION: SHH360 0x827e4240
 {
 	CXMLTree* pParent = this;
 	CXMLTree* pNode = 0;
@@ -231,7 +231,7 @@ CXMLTree* CXMLTree::FindKeyPath(const char* pszKeyPath) // FUNCTION: SHH 0x10cb7
 
 
 
-CXMLTree* CXMLTree::Add(const char* pszKey) // FUNCTION: SHH 0x10cb8430
+CXMLTree* CXMLTree::Add(const char* pszKey) // FUNCTION: SHH 0x10cb8430 // STUB: SHH360 0x827e4f88
 {
 	CXMLTree* pNode = FindChildKey(pszKey);
 	if (!pNode)
@@ -243,7 +243,7 @@ CXMLTree* CXMLTree::Add(const char* pszKey) // FUNCTION: SHH 0x10cb8430
 
 
 
-CXMLTree* CXMLTree::Push(const char* pszKey, const char* pszValue) // FUNCTION: SHH 0x10cb7c70
+CXMLTree* CXMLTree::Push(const char* pszKey, const char* pszValue) // FUNCTION: SHH 0x10cb7c70 // STUB: SHH360 0x827e47d8
 {
 	CXMLTree node;
 	node.m_pParent = this;
@@ -270,7 +270,7 @@ CXMLTree* CXMLTree::Push(const char* pszKey, const char* pszValue) // FUNCTION: 
 
 
 
-CXMLTree* CXMLTree::Pop() // FUNCTION: SHH 0x10cb7800
+CXMLTree* CXMLTree::Pop() // FUNCTION: SHH 0x10cb7800 // FUNCTION: SHH360 0x827e4390
 {
 	CXMLTree* pParent = m_pParent;
 	int nChild = m_nChildID;
@@ -284,17 +284,17 @@ CXMLTree* CXMLTree::Pop() // FUNCTION: SHH 0x10cb7800
 
 
 
-int CXMLTree::ChildCount() // FUNCTION: SHH 0x10cb5f40
+int CXMLTree::ChildCount() // FUNCTION: SHH 0x10cb5f40 // FUNCTION: SHH360 0x827e2930
 {
 	return m_node.Length();
 }
 
-CXMLTree* CXMLTree::GetChild(int nIndex) // FUNCTION: SHH 0x10cb61c0
+CXMLTree* CXMLTree::GetChild(int nIndex) // FUNCTION: SHH 0x10cb61c0 // FUNCTION: SHH360 0x827e2bb8
 {
 	return nIndex >= 0 && nIndex < m_node.Length() ? &m_node.At(nIndex) : 0;
 }
 
-bool CXMLTree::IsParentKey(const char* pszParentKey) // FUNCTION: SHH 0x10cb5f50
+bool CXMLTree::IsParentKey(const char* pszParentKey) // FUNCTION: SHH 0x10cb5f50 // FUNCTION: SHH360 0x827e2938
 {
 	bool bReturn = false;
 
@@ -310,7 +310,7 @@ bool CXMLTree::IsParentKey(const char* pszParentKey) // FUNCTION: SHH 0x10cb5f50
 
 
 
-int CXMLTree::HasChildKey(const char* pszChildKey) // FUNCTION: SHH 0x10cb61f0
+int CXMLTree::HasChildKey(const char* pszChildKey) // FUNCTION: SHH 0x10cb61f0 // FUNCTION: SHH360 0x827e2be0
 {
 	int result = -1;
 	int nCount = m_node.Length();
@@ -326,12 +326,12 @@ int CXMLTree::HasChildKey(const char* pszChildKey) // FUNCTION: SHH 0x10cb61f0
 	return result;
 }
 
-void CXMLTree::BindToSchema(const char* pszURI, const char* pszXSDFile, const char* pszNamespaceQualifier) // FUNCTION: SHH 0x10cb7d50
+void CXMLTree::BindToSchema(const char* pszURI, const char* pszXSDFile, const char* pszNamespaceQualifier) // FUNCTION: SHH 0x10cb7d50 // FUNCTION: SHH360 0x827e4870
 {
 	m_Schemas.Add(MXMLSchemaSpecifier(pszURI, pszXSDFile, pszNamespaceQualifier));
 }
 
-TString CXMLTree::CreateSchemasString() // FUNCTION: SHH 0x10cb6250
+TString CXMLTree::CreateSchemasString() // FUNCTION: SHH 0x10cb6250 // FUNCTION: SHH360 0x827e2d00
 {
 	TString strThis;
 
@@ -356,7 +356,7 @@ TString CXMLTree::CreateSchemasString() // FUNCTION: SHH 0x10cb6250
 
 
 
-bool CXMLTree::SaveNode(const TStdFileHandle*& fileHandle, int nLevel) // FUNCTION: SHH 0x10cb6510
+bool CXMLTree::SaveNode(const TStdFileHandle*& fileHandle, int nLevel) // FUNCTION: SHH 0x10cb6510 // STUB: SHH360 0x827e2eb0
 {
 
 	bool bReturn = false;
@@ -447,18 +447,18 @@ bool CXMLTree::SaveNode(const TStdFileHandle*& fileHandle, int nLevel) // FUNCTI
 
 
 
-MXML::MXML() : m_pNode(0), m_pFile(0), m_nFilePos(0), m_nTextLength(0), m_nFileSize(0) // FUNCTION: SHH 0x10cb7840
+MXML::MXML() : m_pNode(0), m_pFile(0), m_nFilePos(0), m_nTextLength(0), m_nFileSize(0) // FUNCTION: SHH 0x10cb7840 // FUNCTION: SHH360 0x827e43f8
 {
 }
 
-MXML::~MXML() // FUNCTION: SHH 0x10cb7870
+MXML::~MXML() // FUNCTION: SHH 0x10cb7870 // STUB: SHH360 0x827e4440
 {
 	if (m_pFile)
 		delete[] m_pFile;
 	m_pFile = 0;
 }
 
-unsigned int MXML::SeekChar(char aCharacter, unsigned int startPos) // FUNCTION: SHH 0x10cb55d0
+unsigned int MXML::SeekChar(char aCharacter, unsigned int startPos) // FUNCTION: SHH 0x10cb55d0 // STUB: SHH360 0x827e2068
 {
 	bool bFound = false;
 	unsigned int nPos;
@@ -474,7 +474,7 @@ unsigned int MXML::SeekChar(char aCharacter, unsigned int startPos) // FUNCTION:
 	return nPos;
 }
 
-int MXML::SeekAlphaChar(unsigned int startPos) // FUNCTION: SHH 0x10cb5600
+int MXML::SeekAlphaChar(unsigned int startPos) // FUNCTION: SHH 0x10cb5600 // STUB: SHH360 0x827e20c8
 {
 	for (unsigned int nPos = startPos; nPos < m_nFileSize; ++nPos)
 	{
@@ -495,7 +495,7 @@ int MXML::SeekAlphaChar(unsigned int startPos) // FUNCTION: SHH 0x10cb5600
 
 
 
-ETokenType MXML::ReadToken() // FUNCTION: SHH 0x10cb5650
+ETokenType MXML::ReadToken() // FUNCTION: SHH 0x10cb5650 // STUB: SHH360 0x827e2148
 {
 
 	ETokenType token = TokenError;
@@ -550,7 +550,7 @@ ETokenType MXML::ReadToken() // FUNCTION: SHH 0x10cb5650
 
 
 
-int MXML::ReadValue(unsigned int startPos) // FUNCTION: SHH 0x10cb5710
+int MXML::ReadValue(unsigned int startPos) // FUNCTION: SHH 0x10cb5710 // STUB: SHH360 0x827e2248
 {
 	int endPos = static_cast<int>(SeekChar('<', startPos));
 	int valuePos = SeekAlphaChar(startPos);
@@ -567,7 +567,7 @@ int MXML::ReadValue(unsigned int startPos) // FUNCTION: SHH 0x10cb5710
 	return -1;
 }
 
-bool MXML::ReadNodes() // FUNCTION: SHH 0x10cb7dd0
+bool MXML::ReadNodes() // FUNCTION: SHH 0x10cb7dd0 // STUB: SHH360 0x827e48f8
 {
 
 	int nLevel = 0;
@@ -651,7 +651,7 @@ bool MXML::ReadNodes() // FUNCTION: SHH 0x10cb7dd0
 	m_pNode = &m_XMLTree;
 	return bReturn;
 }
-bool MXML::Load(const char* pszFilename) // FUNCTION: SHH 0x10cb8280
+bool MXML::Load(const char* pszFilename) // FUNCTION: SHH 0x10cb8280 // STUB: SHH360 0x827e4de0
 {
 
 	bool bReturn = false;
@@ -696,7 +696,7 @@ bool MXML::Load(const char* pszFilename) // FUNCTION: SHH 0x10cb8280
 
 
 
-bool MXML::Save(const char* pszFilename, const char* pszFileComment) // FUNCTION: SHH 0x10cb6870
+bool MXML::Save(const char* pszFilename, const char* pszFileComment) // FUNCTION: SHH 0x10cb6870 // FUNCTION: SHH360 0x827e31d8
 {
 	bool bReturn = false;
 
@@ -740,7 +740,7 @@ bool MXML::Save(const char* pszFilename, const char* pszFileComment) // FUNCTION
 
 
 
-void MXML::MakeString() // FUNCTION: SHH 0x10cb5780
+void MXML::MakeString() // FUNCTION: SHH 0x10cb5780 // FUNCTION: SHH360 0x827e22b8
 {
 	if (m_pFile)
 	{
@@ -756,77 +756,77 @@ void MXML::MakeString() // FUNCTION: SHH 0x10cb5780
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10cb52c0 ??_GMXMLSchemaSpecifier@@UAEPAXI@Z
-// FUNCTION: SHH 0x10cb5300 ??0TXMLData@@QAE@XZ
-// FUNCTION: SHH 0x10cb5360 ??1TXMLData@@QAE@XZ
-// FUNCTION: SHH 0x10cb5880 ??0MXMLSchemaSpecifier@@QAE@ABV0@@Z
-// FUNCTION: SHH 0x10cb5b00 ??4MXMLSchemaSpecifier@@QAEAAV0@ABV0@@Z
-// FUNCTION: SHH 0x10cb6d10 ??_G?$TArray@VCXMLTree@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10cb6d40 ??_G?$TArray@VMXMLSchemaSpecifier@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x10cb7a80 ??_ECXMLTree@@UAEPAXI@Z
+// FUNCTION: SHH 0x10cb52c0 ??_GMXMLSchemaSpecifier@@UAEPAXI@Z // FUNCTION: SHH360 0x827e1cc8
+// FUNCTION: SHH 0x10cb5300 ??0TXMLData@@QAE@XZ // FUNCTION: SHH360 0x827e1d80
+// FUNCTION: SHH 0x10cb5360 ??1TXMLData@@QAE@XZ // FUNCTION: SHH360 0x827e1db8
+// FUNCTION: SHH 0x10cb5880 ??0MXMLSchemaSpecifier@@QAE@ABV0@@Z // FUNCTION: SHH360 0x827e2410
+// FUNCTION: SHH 0x10cb5b00 ??4MXMLSchemaSpecifier@@QAEAAV0@ABV0@@Z // FUNCTION: SHH360 0x827e25e0
+// FUNCTION: SHH 0x10cb6d10 ??_G?$TArray@VCXMLTree@@@@UAEPAXI@Z // FUNCTION: SHH360 0x827e3690
+// FUNCTION: SHH 0x10cb6d40 ??_G?$TArray@VMXMLSchemaSpecifier@@@@UAEPAXI@Z // FUNCTION: SHH360 0x827e36e0
+// FUNCTION: SHH 0x10cb7a80 ??_ECXMLTree@@UAEPAXI@Z // STUB: SHH360 0x827e4618
 
 // Header-owned functions emitted by this object.
-// FUNCTION: SHH 0x10cb57c0 ??0?$TArray@VCXMLTree@@@@QAE@XZ
-// FUNCTION: SHH 0x10cb57f0 ?OnHeapSwitch@?$TArray@VCXMLTree@@@@UAEXXZ
-// FUNCTION: SHH 0x10cb5810 ?Length@?$TArray@VCXMLTree@@@@QBEHXZ
-// FUNCTION: SHH 0x10cb5820 ??0?$TArray@VMXMLSchemaSpecifier@@@@QAE@XZ
-// FUNCTION: SHH 0x10cb5850 ?OnHeapSwitch@?$TArray@VMXMLSchemaSpecifier@@@@UAEXXZ
-// FUNCTION: SHH 0x10cb5870 ?Begin@?$TArray@VMXMLSchemaSpecifier@@@@QAEPAVMXMLSchemaSpecifier@@XZ
-// FUNCTION: SHH 0x10cb5910 ?IsPtrType@?$type_utils@VMXMLSchemaSpecifier@@@@SA_NXZ
-// FUNCTION: SHH 0x10cb5920 ?IsInGlobalHeap@?$type_utils@VMXMLSchemaSpecifier@@@@SA_NABVMXMLSchemaSpecifier@@@Z
-// FUNCTION: SHH 0x10cb5930 ?Begin@?$TArray@VCXMLTree@@@@QAEPAVCXMLTree@@XZ
-// FUNCTION: SHH 0x10cb5940 ?End@?$TArray@VCXMLTree@@@@QAEPAVCXMLTree@@XZ
-// FUNCTION: SHH 0x10cb5950 ?At@?$TArray@VCXMLTree@@@@QAEAAVCXMLTree@@H@Z
-// FUNCTION: SHH 0x10cb5a10 ?At@?$TArray@VCXMLTree@@@@QBEABVCXMLTree@@H@Z
-// FUNCTION: SHH 0x10cb5ad0 ?Length@?$TArray@VMXMLSchemaSpecifier@@@@QBEHXZ
-// FUNCTION: SHH 0x10cb5ae0 ?Begin@?$TArray@VMXMLSchemaSpecifier@@@@QBEPBVMXMLSchemaSpecifier@@XZ
-// FUNCTION: SHH 0x10cb5af0 ?End@?$TArray@VMXMLSchemaSpecifier@@@@QBEPBVMXMLSchemaSpecifier@@XZ
-// FUNCTION: SHH 0x10cb5b40 ?IsPtrType@?$type_utils@VCXMLTree@@@@SA_NXZ
-// FUNCTION: SHH 0x10cb5b50 ?IsInGlobalHeap@?$type_utils@VCXMLTree@@@@SA_NABVCXMLTree@@@Z
-// FUNCTION: SHH 0x10cb5b60 ??$DestroyOpt@PAVCXMLTree@@@detail@opt@@YAXPAVCXMLTree@@0U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10cb5b90 ?Allocate@?$TArray@VMXMLSchemaSpecifier@@@@CAPAVMXMLSchemaSpecifier@@H@Z
-// FUNCTION: SHH 0x10cb5bc0 ??$DestroyOpt@PAVMXMLSchemaSpecifier@@@detail@opt@@YAXPAVMXMLSchemaSpecifier@@0U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10cb5bf0 ?Allocate@?$TArray@VCXMLTree@@@@CAPAVCXMLTree@@H@Z
-// FUNCTION: SHH 0x10cb5c20 ??$UninitializedCopyOpt@PAVCXMLTree@@PAV1@@detail@opt@@YAXPAVCXMLTree@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10cb5cb0 ??$placement_new@VMXMLSchemaSpecifier@@V1@@@YAPAVMXMLSchemaSpecifier@@PAXABV0@@Z
-// FUNCTION: SHH 0x10cb5d00 ??$MoveOpt@PAVCXMLTree@@PAV1@@detail@opt@@YAXPAVCXMLTree@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10cb5f80 ?IsEmpty@?$TArray@VCXMLTree@@@@QBE_NXZ
-// FUNCTION: SHH 0x10cb5f90 ??A?$TArray@VCXMLTree@@@@QAEAAVCXMLTree@@H@Z
-// FUNCTION: SHH 0x10cb5fa0 ??A?$TArray@VCXMLTree@@@@QBEABVCXMLTree@@H@Z
-// FUNCTION: SHH 0x10cb5fb0 ?End@?$TArray@VMXMLSchemaSpecifier@@@@QAEPAVMXMLSchemaSpecifier@@XZ
-// FUNCTION: SHH 0x10cb5fc0 ?Back@?$TArray@VCXMLTree@@@@QAEAAVCXMLTree@@XZ
-// FUNCTION: SHH 0x10cb5fd0 ??$Destroy@PAVCXMLTree@@@opt@@YAXPAVCXMLTree@@0@Z
-// FUNCTION: SHH 0x10cb6000 ??$Destroy@PAVMXMLSchemaSpecifier@@@opt@@YAXPAVMXMLSchemaSpecifier@@0@Z
-// FUNCTION: SHH 0x10cb6030 ??$UninitializedCopy@PAVCXMLTree@@PAV1@@opt@@YAXPAVCXMLTree@@00@Z
-// FUNCTION: SHH 0x10cb6060 ??$UninitializedCopyOpt@PAVMXMLSchemaSpecifier@@PAV1@@detail@opt@@YAXPAVMXMLSchemaSpecifier@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10cb60f0 ??$Move@PAVCXMLTree@@PAV1@@opt@@YAXPAVCXMLTree@@00@Z
-// FUNCTION: SHH 0x10cb6120 ??$MoveOpt@PAVMXMLSchemaSpecifier@@PAV1@@detail@opt@@YAXPAVMXMLSchemaSpecifier@@00U?$IsPODTag@$0A@@01@@Z
-// FUNCTION: SHH 0x10cb6a40 ??1?$TArray@VCXMLTree@@@@UAE@XZ
-// FUNCTION: SHH 0x10cb6b10 ?Clear@?$TArray@VCXMLTree@@@@QAEXXZ
-// FUNCTION: SHH 0x10cb6b80 ?OnHeapReset@?$TArray@VCXMLTree@@@@UAEXXZ
-// FUNCTION: SHH 0x10cb6be0 ??1?$TArray@VMXMLSchemaSpecifier@@@@UAE@XZ
-// FUNCTION: SHH 0x10cb6cb0 ?OnHeapReset@?$TArray@VMXMLSchemaSpecifier@@@@UAEXXZ
-// FUNCTION: SHH 0x10cb6d70 ?Erase@?$TArray@VCXMLTree@@@@QAEXPAVCXMLTree@@0@Z
-// FUNCTION: SHH 0x10cb6e30 ?Reset@?$TArray@VMXMLSchemaSpecifier@@@@QAEXXZ
-// FUNCTION: SHH 0x10cb6eb0 ?Erase@?$TArray@VMXMLSchemaSpecifier@@@@QAEXPAVMXMLSchemaSpecifier@@0@Z
-// FUNCTION: SHH 0x10cb6f80 ?MoveToNewBuffer@?$TArray@VCXMLTree@@@@AAEXXZ
-// FUNCTION: SHH 0x10cb6ff0 ??$UninitializedCopy@PAVMXMLSchemaSpecifier@@PAV1@@opt@@YAXPAVMXMLSchemaSpecifier@@00@Z
-// FUNCTION: SHH 0x10cb7020 ?SetAllocLength@?$TArray@VCXMLTree@@@@QAEXH@Z
-// FUNCTION: SHH 0x10cb7110 ??$Move@PAVMXMLSchemaSpecifier@@PAV1@@opt@@YAXPAVMXMLSchemaSpecifier@@00@Z
-// FUNCTION: SHH 0x10cb73e0 ?Remove@?$TArray@VCXMLTree@@@@QAE_NH@Z
-// FUNCTION: SHH 0x10cb7410 ?MoveToNewBuffer@?$TArray@VMXMLSchemaSpecifier@@@@AAEXXZ
-// FUNCTION: SHH 0x10cb7480 ?Expand@?$TArray@VCXMLTree@@@@AAEXH@Z
-// FUNCTION: SHH 0x10cb74f0 ?SetAllocLength@?$TArray@VMXMLSchemaSpecifier@@@@QAEXH@Z
-// FUNCTION: SHH 0x10cb78a0 ?Add@?$TArray@VCXMLTree@@@@QAEHABVCXMLTree@@@Z
-// FUNCTION: SHH 0x10cb79f0 ?Expand@?$TArray@VMXMLSchemaSpecifier@@@@AAEXH@Z
-// FUNCTION: SHH 0x10cb7a60 ?Reserve@?$TArray@VMXMLSchemaSpecifier@@@@QAEXH@Z
-// FUNCTION: SHH 0x10cb7ab0 ?AddAndGet@?$TArray@VCXMLTree@@@@QAEAAVCXMLTree@@ABV2@@Z
-// FUNCTION: SHH 0x10cb7ae0 ?Push@?$TArray@VCXMLTree@@@@QAEXABVCXMLTree@@@Z
-// FUNCTION: SHH 0x10cb7af0 ?Add@?$TArray@VMXMLSchemaSpecifier@@@@QAEHABVMXMLSchemaSpecifier@@@Z
-// FUNCTION: SHH 0x10cb7c40 ??$Add@PBVMXMLSchemaSpecifier@@@?$TArray@VMXMLSchemaSpecifier@@@@QAEXPBVMXMLSchemaSpecifier@@0@Z
-// FUNCTION: SHH 0x10cb83d0 ?Add@?$TArray@VMXMLSchemaSpecifier@@@@QAEXABU1@@Z
-// FUNCTION: SHH 0x10cb8470 ??4?$TArray@VMXMLSchemaSpecifier@@@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x10cb86a0 ??$placement_new@VCXMLTree@@V1@@@YAPAVCXMLTree@@PAXABV0@@Z
+// FUNCTION: SHH 0x10cb57c0 ??0?$TArray@VCXMLTree@@@@QAE@XZ // FUNCTION: SHH360 0x827e2310
+// FUNCTION: SHH 0x10cb57f0 ?OnHeapSwitch@?$TArray@VCXMLTree@@@@UAEXXZ // FUNCTION: SHH360 0x827e2368
+// FUNCTION: SHH 0x10cb5810 ?Length@?$TArray@VCXMLTree@@@@QBEHXZ // FUNCTION: SHH360 0x827e2388
+// FUNCTION: SHH 0x10cb5820 ??0?$TArray@VMXMLSchemaSpecifier@@@@QAE@XZ // FUNCTION: SHH360 0x827e2390
+// FUNCTION: SHH 0x10cb5850 ?OnHeapSwitch@?$TArray@VMXMLSchemaSpecifier@@@@UAEXXZ // FUNCTION: SHH360 0x827e23e8
+// FUNCTION: SHH 0x10cb5870 ?Begin@?$TArray@VMXMLSchemaSpecifier@@@@QAEPAVMXMLSchemaSpecifier@@XZ // FUNCTION: SHH360 0x827e2408
+// FUNCTION: SHH 0x10cb5910 ?IsPtrType@?$type_utils@VMXMLSchemaSpecifier@@@@SA_NXZ // FUNCTION: SHH360 0x827e2478
+// FUNCTION: SHH 0x10cb5920 ?IsInGlobalHeap@?$type_utils@VMXMLSchemaSpecifier@@@@SA_NABVMXMLSchemaSpecifier@@@Z // FUNCTION: SHH360 0x827e2480
+// FUNCTION: SHH 0x10cb5930 ?Begin@?$TArray@VCXMLTree@@@@QAEPAVCXMLTree@@XZ // FUNCTION: SHH360 0x827e2488
+// FUNCTION: SHH 0x10cb5940 ?End@?$TArray@VCXMLTree@@@@QAEPAVCXMLTree@@XZ // FUNCTION: SHH360 0x827e2490
+// FUNCTION: SHH 0x10cb5950 ?At@?$TArray@VCXMLTree@@@@QAEAAVCXMLTree@@H@Z // FUNCTION: SHH360 0x827e24a8
+// FUNCTION: SHH 0x10cb5a10 ?At@?$TArray@VCXMLTree@@@@QBEABVCXMLTree@@H@Z // FUNCTION: SHH360 0x827e2530
+// FUNCTION: SHH 0x10cb5ad0 ?Length@?$TArray@VMXMLSchemaSpecifier@@@@QBEHXZ // FUNCTION: SHH360 0x827e25b8
+// FUNCTION: SHH 0x10cb5ae0 ?Begin@?$TArray@VMXMLSchemaSpecifier@@@@QBEPBVMXMLSchemaSpecifier@@XZ // FUNCTION: SHH360 0x827e25c0
+// FUNCTION: SHH 0x10cb5af0 ?End@?$TArray@VMXMLSchemaSpecifier@@@@QBEPBVMXMLSchemaSpecifier@@XZ // FUNCTION: SHH360 0x827e25c8
+// FUNCTION: SHH 0x10cb5b40 ?IsPtrType@?$type_utils@VCXMLTree@@@@SA_NXZ // FUNCTION: SHH360 0x827e2640
+// FUNCTION: SHH 0x10cb5b50 ?IsInGlobalHeap@?$type_utils@VCXMLTree@@@@SA_NABVCXMLTree@@@Z // FUNCTION: SHH360 0x827e2648
+// FUNCTION: SHH 0x10cb5b60 ??$DestroyOpt@PAVCXMLTree@@@detail@opt@@YAXPAVCXMLTree@@0U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x827e2650
+// FUNCTION: SHH 0x10cb5b90 ?Allocate@?$TArray@VMXMLSchemaSpecifier@@@@CAPAVMXMLSchemaSpecifier@@H@Z // FUNCTION: SHH360 0x827e26b0
+// FUNCTION: SHH 0x10cb5bc0 ??$DestroyOpt@PAVMXMLSchemaSpecifier@@@detail@opt@@YAXPAVMXMLSchemaSpecifier@@0U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x827e26d8
+// FUNCTION: SHH 0x10cb5bf0 ?Allocate@?$TArray@VCXMLTree@@@@CAPAVCXMLTree@@H@Z // FUNCTION: SHH360 0x827e2738
+// FUNCTION: SHH 0x10cb5c20 ??$UninitializedCopyOpt@PAVCXMLTree@@PAV1@@detail@opt@@YAXPAVCXMLTree@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x827e2760
+// FUNCTION: SHH 0x10cb5cb0 ??$placement_new@VMXMLSchemaSpecifier@@V1@@@YAPAVMXMLSchemaSpecifier@@PAXABV0@@Z // FUNCTION: SHH360 0x827e27b0
+// FUNCTION: SHH 0x10cb5d00 ??$MoveOpt@PAVCXMLTree@@PAV1@@detail@opt@@YAXPAVCXMLTree@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x827e27c8
+// FUNCTION: SHH 0x10cb5f80 ?IsEmpty@?$TArray@VCXMLTree@@@@QBE_NXZ // FUNCTION: SHH360 0x827e2988
+// FUNCTION: SHH 0x10cb5f90 ??A?$TArray@VCXMLTree@@@@QAEAAVCXMLTree@@H@Z // FUNCTION: SHH360 0x827e29a8
+// FUNCTION: SHH 0x10cb5fa0 ??A?$TArray@VCXMLTree@@@@QBEABVCXMLTree@@H@Z // FUNCTION: SHH360 0x827e29b0
+// FUNCTION: SHH 0x10cb5fb0 ?End@?$TArray@VMXMLSchemaSpecifier@@@@QAEPAVMXMLSchemaSpecifier@@XZ // FUNCTION: SHH360 0x827e29b8
+// FUNCTION: SHH 0x10cb5fc0 ?Back@?$TArray@VCXMLTree@@@@QAEAAVCXMLTree@@XZ // FUNCTION: SHH360 0x827e29d0
+// FUNCTION: SHH 0x10cb5fd0 ??$Destroy@PAVCXMLTree@@@opt@@YAXPAVCXMLTree@@0@Z // FUNCTION: SHH360 0x827e29e0
+// FUNCTION: SHH 0x10cb6000 ??$Destroy@PAVMXMLSchemaSpecifier@@@opt@@YAXPAVMXMLSchemaSpecifier@@0@Z // FUNCTION: SHH360 0x827e2a10
+// FUNCTION: SHH 0x10cb6030 ??$UninitializedCopy@PAVCXMLTree@@PAV1@@opt@@YAXPAVCXMLTree@@00@Z // FUNCTION: SHH360 0x827e2a40
+// FUNCTION: SHH 0x10cb6060 ??$UninitializedCopyOpt@PAVMXMLSchemaSpecifier@@PAV1@@detail@opt@@YAXPAVMXMLSchemaSpecifier@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x827e2a90
+// FUNCTION: SHH 0x10cb60f0 ??$Move@PAVCXMLTree@@PAV1@@opt@@YAXPAVCXMLTree@@00@Z // FUNCTION: SHH360 0x827e2b00
+// FUNCTION: SHH 0x10cb6120 ??$MoveOpt@PAVMXMLSchemaSpecifier@@PAV1@@detail@opt@@YAXPAVMXMLSchemaSpecifier@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x827e2b30
+// FUNCTION: SHH 0x10cb6a40 ??1?$TArray@VCXMLTree@@@@UAE@XZ // FUNCTION: SHH360 0x827e33a8
+// FUNCTION: SHH 0x10cb6b10 ?Clear@?$TArray@VCXMLTree@@@@QAEXXZ // FUNCTION: SHH360 0x827e3448
+// FUNCTION: SHH 0x10cb6b80 ?OnHeapReset@?$TArray@VCXMLTree@@@@UAEXXZ // FUNCTION: SHH360 0x827e34d0
+// FUNCTION: SHH 0x10cb6be0 ??1?$TArray@VMXMLSchemaSpecifier@@@@UAE@XZ // FUNCTION: SHH360 0x827e3560
+// FUNCTION: SHH 0x10cb6cb0 ?OnHeapReset@?$TArray@VMXMLSchemaSpecifier@@@@UAEXXZ // FUNCTION: SHH360 0x827e3600
+// FUNCTION: SHH 0x10cb6d70 ?Erase@?$TArray@VCXMLTree@@@@QAEXPAVCXMLTree@@0@Z // FUNCTION: SHH360 0x827e3730
+// FUNCTION: SHH 0x10cb6e30 ?Reset@?$TArray@VMXMLSchemaSpecifier@@@@QAEXXZ // FUNCTION: SHH360 0x827e3800
+// FUNCTION: SHH 0x10cb6eb0 ?Erase@?$TArray@VMXMLSchemaSpecifier@@@@QAEXPAVMXMLSchemaSpecifier@@0@Z // FUNCTION: SHH360 0x827e3890
+// FUNCTION: SHH 0x10cb6f80 ?MoveToNewBuffer@?$TArray@VCXMLTree@@@@AAEXXZ // FUNCTION: SHH360 0x827e3970
+// FUNCTION: SHH 0x10cb6ff0 ??$UninitializedCopy@PAVMXMLSchemaSpecifier@@PAV1@@opt@@YAXPAVMXMLSchemaSpecifier@@00@Z // FUNCTION: SHH360 0x827e3a00
+// FUNCTION: SHH 0x10cb7020 ?SetAllocLength@?$TArray@VCXMLTree@@@@QAEXH@Z // FUNCTION: SHH360 0x827e3a30
+// FUNCTION: SHH 0x10cb7110 ??$Move@PAVMXMLSchemaSpecifier@@PAV1@@opt@@YAXPAVMXMLSchemaSpecifier@@00@Z // FUNCTION: SHH360 0x827e3b48
+// FUNCTION: SHH 0x10cb73e0 ?Remove@?$TArray@VCXMLTree@@@@QAE_NH@Z // FUNCTION: SHH360 0x827e3ee0
+// FUNCTION: SHH 0x10cb7410 ?MoveToNewBuffer@?$TArray@VMXMLSchemaSpecifier@@@@AAEXXZ // FUNCTION: SHH360 0x827e3f40
+// FUNCTION: SHH 0x10cb7480 ?Expand@?$TArray@VCXMLTree@@@@AAEXH@Z // STUB: SHH360 0x827e3fd0
+// FUNCTION: SHH 0x10cb74f0 ?SetAllocLength@?$TArray@VMXMLSchemaSpecifier@@@@QAEXH@Z // FUNCTION: SHH360 0x827e4078
+// FUNCTION: SHH 0x10cb78a0 ?Add@?$TArray@VCXMLTree@@@@QAEHABVCXMLTree@@@Z // FUNCTION: SHH360 0x827e4488
+// FUNCTION: SHH 0x10cb79f0 ?Expand@?$TArray@VMXMLSchemaSpecifier@@@@AAEXH@Z // STUB: SHH360 0x827e4558
+// FUNCTION: SHH 0x10cb7a60 ?Reserve@?$TArray@VMXMLSchemaSpecifier@@@@QAEXH@Z // FUNCTION: SHH360 0x827e4600
+// FUNCTION: SHH 0x10cb7ab0 ?AddAndGet@?$TArray@VCXMLTree@@@@QAEAAVCXMLTree@@ABV2@@Z // FUNCTION: SHH360 0x827e4668
+// FUNCTION: SHH 0x10cb7ae0 ?Push@?$TArray@VCXMLTree@@@@QAEXABVCXMLTree@@@Z // FUNCTION: SHH360 0x827e46a8
+// FUNCTION: SHH 0x10cb7af0 ?Add@?$TArray@VMXMLSchemaSpecifier@@@@QAEHABVMXMLSchemaSpecifier@@@Z // FUNCTION: SHH360 0x827e46b0
+// FUNCTION: SHH 0x10cb7c40 ??$Add@PBVMXMLSchemaSpecifier@@@?$TArray@VMXMLSchemaSpecifier@@@@QAEXPBVMXMLSchemaSpecifier@@0@Z // FUNCTION: SHH360 0x827e4798
+// FUNCTION: SHH 0x10cb83d0 ?Add@?$TArray@VMXMLSchemaSpecifier@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x827e4f20
+// FUNCTION: SHH 0x10cb8470 ??4?$TArray@VMXMLSchemaSpecifier@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x827e5038
+// FUNCTION: SHH 0x10cb86a0 ??$placement_new@VCXMLTree@@V1@@@YAPAVCXMLTree@@PAXABV0@@Z // FUNCTION: SHH360 0x827e52f8
 
 template CXMLTree& TArray<CXMLTree>::operator[](int _idx);
 template const CXMLTree& TArray<CXMLTree>::operator[](int _idx) const;
