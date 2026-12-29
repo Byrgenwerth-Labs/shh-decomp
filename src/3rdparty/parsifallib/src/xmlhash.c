@@ -65,7 +65,7 @@ static unsigned char rand8[] = {
 ** sufficient for most purposes.
 */
 
-static unsigned hash(char *str, size_t n) 
+static unsigned hash(char *str, size_t n) // FUNCTION: SHH360 0x82c50f00 static hash
 {
     if (n < 256) {
         unsigned char h = 0;
@@ -271,7 +271,7 @@ void XMLAPI *XMLHTable_Remove(LPXMLHTABLE table, char *key) // FUNCTION: SHH 0x1
 ** each individual node. 
 */
 
-static int free_node(char *key, void *data, void *table)
+static int free_node(char *key, void *data, void *table) // FUNCTION: SHH360 0x82c51348 static free_node
 {
      XMLHTable_Remove((LPXMLHTABLE)table,key);
 	 return 0;

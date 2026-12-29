@@ -473,11 +473,11 @@ inline unsigned int round_up2(unsigned int value, unsigned int mult) // FUNCTION
 	return (value + mult - 1) & ~(mult - 1);
 }
 
+inline void* round_up2(const void* ptr, unsigned int mult) // FUNCTION: SHH360 0x82c43910
+{
+	return reinterpret_cast<void*>(round_up2(reinterpret_cast<unsigned int>(ptr), mult));
 
-
-
-
-
+}
 
 inline unsigned int round_down2(unsigned int value, unsigned int mult) // FUNCTION: SHH360 0x827ddc08
 {
@@ -550,10 +550,10 @@ inline bool is_aligned(unsigned int address, unsigned int align) // FUNCTION: SH
 
 
 
-
-
-
-
+inline bool is_valid_align(unsigned int align) // FUNCTION: SHH360 0x82c43940
+{
+	return align && !(align & (align - 1));
+}
 
 inline unsigned int sorted_mask_index(unsigned int bucket_index) // FUNCTION: SHH360 0x827dde38
 {

@@ -1,3 +1,7 @@
+// include: c:\slayer\PC
+#ifdef _XBOX
+#include "Slayer/Standard/TXMLPropertyFormatter.h" // FUNCTION: SHH360 0x82baf150 static ValidateName
+#endif
 #include <StdDynArray.hpp>
 #include <TXMLPropertyFormatter.hpp>
 #include <StdMathVector.h>
@@ -22,14 +26,10 @@
 #include "../../../Standard/StdSimple.h"
 namespace StdAudio { int s_nLowHungerChokePoint = 86; int s_nHighHungerChokePoint = 105; int s_nPriorityRange = -127; // GLOBAL: SHH 0x118f3558
 int s_nHungerScaleRange = s_nHighHungerChokePoint - s_nLowHungerChokePoint; // GLOBAL: SHH 0x11b7bf68
-
 float s_fCriticalSlope = static_cast<float>(-s_nPriorityRange) / static_cast<float>(s_nHungerScaleRange); // GLOBAL: SHH 0x11b7bf6c
 float s_fYIntercept = 127.0 - s_fCriticalSlope * static_cast<float>(s_nHighHungerChokePoint); } // GLOBAL: SHH 0x11b7bf74
 using namespace StdAudio;
 // include: c:\slayer\pc\slayer\stdaudio
-
-
-
 
 
 
@@ -667,7 +667,7 @@ void StdAudioKnobInt::XML_Serialize(TXMLPropertyFormatter& f)
 const char* StdAudioPatchFloat::XML_GetInstName() const { return "StdAudioPatchFloat"; }
 const char* StdAudioPatchInt16::XML_GetInstName() const { return "StdAudioPatchInt16"; }
 const char* StdAudioPatchByte::XML_GetInstName() const { return "StdAudioPatchByte"; }
-
+#ifndef _XBOX
 StdAudioOscillator::StdAudioOscillator()
 {
 	m_kFrequency = 0;
@@ -675,6 +675,7 @@ StdAudioOscillator::StdAudioOscillator()
 	m_fStep = 0.03f;
 	m_fMax = 0.9f;
 }
+#endif
 const char* StdAudioOscillator::XML_GetInstName() const { return "StdAudioOscillator"; }
 const char* StdAudioNoise::XML_GetInstName() const { return "StdAudioNoise"; }
 void StdAudioNoise::XML_Serialize(TXMLPropertyFormatter& f) { StdAudioEmitter::XML_Serialize(f); }
@@ -684,7 +685,6 @@ const char* StdAudioDecoderXMA::XML_GetInstName() const { return "StdAudioDecode
 const char* StdAudioListener::XML_GetInstName() const { return "StdAudioListener"; }
 SA_ERROR StdAudioListener::Set(TMatrix4*) { return SA_ERROR_OK; }
 const char* StdAudioPositionerStripped::XML_GetInstName() const { return "StdAudioPositionerStripped"; }
-
 TVector StdAudioPositioner::GetPosition() const
 {
 	return *m_pPosition;

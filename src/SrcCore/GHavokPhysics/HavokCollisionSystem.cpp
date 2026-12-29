@@ -175,7 +175,7 @@ void physics::TObjectInterface::SetPostAngularDelta(const TRotation& angularDelt
 
 
 
-static physics::TRigidBody* FindRigidBodyByName(const char* name, const TArray<physics::TRigidBody*>& rbs) // FUNCTION: SHH 0x10f79f60 static FindRigidBodyByName
+static physics::TRigidBody* FindRigidBodyByName(const char* name, const TArray<physics::TRigidBody*>& rbs) // FUNCTION: SHH 0x10f79f60 static FindRigidBodyByName // FUNCTION: SHH360 0x829afb00 static FindRigidBodyByName // Xbox symbol physics::FindRigidBody.
 {
 	for (int i = 0; i < rbs.Length(); ++i)
 	{

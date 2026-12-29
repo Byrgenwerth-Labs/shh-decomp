@@ -1,3 +1,7 @@
+// include: c:\slayer\PC
+#ifdef _XBOX
+#include "Slayer/Standard/TXMLPropertyFormatter.h" // FUNCTION: SHH360 0x82bd7318 static ValidateName
+#endif
 #include "../../StdAudioGroup.h"
 #include "../../StdAudioMath.h"
 #include "StdAudioProperty.h"
@@ -6,10 +10,6 @@
 #include "../../StdAudioEvent.h"
 #include "../../StdAudioFilter.h"
 static const char* sg_SelTypeNames[] = { "Random", "RandomNoRepeat", "Sequential", 0 };
-
-
-
-
 
 
 

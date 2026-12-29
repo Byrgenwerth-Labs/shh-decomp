@@ -1,3 +1,7 @@
+// include: c:\slayer\PC
+#ifdef _XBOX
+#include "Slayer/Standard/TXMLPropertyFormatter.h" // FUNCTION: SHH360 0x82bd8440 static ValidateName
+#endif
 #include "../../StdAudioEffect.h"
 #include "../../StdAudioEvent.h"
 #include "../../StdAudioPatch.h"
@@ -11,10 +15,6 @@ const float defaultFrequency = 0.85f;
 const float defaultQ = 0.5f;
 const char* s_FilterTypeNames[] = { "LowPass", "BandPass", "HighPass", "Notch", 0 };
 }
-
-
-
-
 
 
 

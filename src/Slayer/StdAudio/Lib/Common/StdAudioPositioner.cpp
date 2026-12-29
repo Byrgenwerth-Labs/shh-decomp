@@ -1,3 +1,7 @@
+// include: c:\slayer\PC
+#ifdef _XBOX
+#include "Slayer/Standard/TXMLPropertyFormatter.h" // FUNCTION: SHH360 0x82bcf028 static ValidateName
+#endif
 #include "../../../Standard/StdMathMatrix.h"
 #include "StdAudioSpeaker.h"
 #include "../../StdAudioPositioner.h"
@@ -28,10 +32,6 @@ const char* SA_STRINGS_SCALE[8] =
 	SA_STRING_SCALE0, SA_STRING_SCALE1, SA_STRING_SCALE2, SA_STRING_SCALE3, SA_STRING_SCALE4, SA_STRING_SCALE5, SA_STRING_SCALE6, SA_STRING_SCALE7
 };
 }
-
-
-
-
 
 
 

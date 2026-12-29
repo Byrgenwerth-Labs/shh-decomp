@@ -3265,7 +3265,7 @@ template void* TXMLDataLoader::Res_DeserializeText<TInGameSequenceEditorXMLUserO
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TInGameSequenceEditorXMLUserOptions>(char const*, TInGameSequenceEditorXMLUserOptions&, TArchive&, int, TSaxParserInterface*);
 // FUNCTION: SHH 0x1086bad0 ??HTVector2@@QBE?AU0@ABU0@@Z
 // FUNCTION: SHH 0x1086d5e0 ??$XML_Deserialize@UTInGameSequenceEditorXMLUserOptions@@@TXMLDataLoader@@SA_NPBDAAUTInGameSequenceEditorXMLUserOptions@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82787738
-// FUNCTION: SHH 0x1086f390 ??$XML_DeserializeDelegate@UTInGameSequenceEditorXMLUserOptions@@@TXMLDataLoader@@SA_NPBDAAUTInGameSequenceEditorXMLUserOptions@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82778df0
+// FUNCTION: SHH 0x1086f390 ??$XML_DeserializeDelegate@UTInGameSequenceEditorXMLUserOptions@@@TXMLDataLoader@@SA_NPBDAAUTInGameSequenceEditorXMLUserOptions@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x82778df0
 // FUNCTION: SHH 0x1086f8d0 ??$XML_SerializeBinaryOnlyIfNeeded@UTInGameSequenceEditorXMLUserOptions@@@TXMLDataLoader@@SAXAAUTInGameSequenceEditorXMLUserOptions@@ABUTFileName@@I@Z // STUB: SHH360 0x827849d8
 
 // Inline and compiler-generated functions emitted in this object.

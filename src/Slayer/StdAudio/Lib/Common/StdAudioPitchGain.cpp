@@ -1,4 +1,7 @@
-
+// include: c:\slayer\PC
+#ifdef _XBOX
+#include "Slayer/Standard/TXMLPropertyFormatter.h" // FUNCTION: SHH360 0x82bcae98 static ValidateName
+#endif
 #include "../../StdAudioEffect.h"
 #include "../../StdAudioEvent.h"
 #include "../../StdAudioPatch.h"
@@ -15,9 +18,6 @@ const float s_DefaultVolume = 0.0f;
 const float s_DefaultVolumeMin = 0.0f;
 const float s_DefaultVolumeMax = 0.0f;
 }
-
-
-
 
 StdAudio::StdAudioPitchGain::StdAudioPitchGain() // FUNCTION: SHH 0x10c49e00 // FUNCTION: SHH360 0x82bcc1c0
 {

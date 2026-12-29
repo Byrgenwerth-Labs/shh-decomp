@@ -367,7 +367,7 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TBoneNameSerialize
 template void TXMLPropertyFormatter::Deserialize<TBoneNameSerializer::TBoneGroupList>(char const*, TBoneNameSerializer::TBoneGroupList&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x10c00970 ??$XML_Deserialize@UTBoneGroupList@TBoneNameSerializer@@@TXMLDataLoader@@SA_NPBDAAUTBoneGroupList@TBoneNameSerializer@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82e9ca78
 template bool TXMLDataLoader::XML_Deserialize<TBoneNameSerializer::TBoneGroupList>(const char*, TBoneNameSerializer::TBoneGroupList&, const TFileName&, bool);
-// FUNCTION: SHH 0x10c02f70 ??$XML_DeserializeDelegate@UTBoneGroupList@TBoneNameSerializer@@@TXMLDataLoader@@SA_NPBDAAUTBoneGroupList@TBoneNameSerializer@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82e97f20
+// FUNCTION: SHH 0x10c02f70 ??$XML_DeserializeDelegate@UTBoneGroupList@TBoneNameSerializer@@@TXMLDataLoader@@SA_NPBDAAUTBoneGroupList@TBoneNameSerializer@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x82e97f20
 template bool TXMLDataLoader::XML_DeserializeDelegate<TBoneNameSerializer::TBoneGroupList>(const char*, TBoneNameSerializer::TBoneGroupList&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
 // FUNCTION: SHH 0x10c03510 ??$XML_SerializeBinaryOnlyIfNeeded@UTBoneGroupList@TBoneNameSerializer@@@TXMLDataLoader@@SAXAAUTBoneGroupList@TBoneNameSerializer@@ABUTFileName@@I@Z // STUB: SHH360 0x82e9c680
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TBoneNameSerializer::TBoneGroupList>(TBoneNameSerializer::TBoneGroupList&, const TFileName&, unsigned int);

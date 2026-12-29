@@ -11,7 +11,17 @@ namespace StdAudio
 {
 struct StdAudioOscillator : public StdAudioEmitter
 {
+#ifdef _XBOX
+	StdAudioOscillator()
+	{
+		m_kFrequency = 0;
+		m_fCurrent = 0;
+		m_fStep = 0.03f;
+		m_fMax = 0.9f;
+	}
+#else
 	StdAudioOscillator();
+#endif
 	virtual ~StdAudioOscillator() {}
 	virtual const char* XML_GetInstName() const;
 	static const char* XML_GetName() { return "StdAudioOscillator"; } // FUNCTION: SHH360 0x82bad2e8

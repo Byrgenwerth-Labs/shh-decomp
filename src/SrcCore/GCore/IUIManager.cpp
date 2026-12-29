@@ -1721,7 +1721,7 @@ void _UI::IUIManager::Singleton_OnMapEvent(const char* szMapName, IObject::EMapE
 
 #include "../../Slayer/Engine/eGraphics/Helpers/Rnd2DPrim.h"
 #include "../../Slayer/Engine/eGraphics/Geometry/RndIMM.h"
-void _UI::IUIManager::RenderTexture(_UI::TUISimpleRenderParameters& params) // FUNCTION: SHH 0x107d2350 // STUB: SHH360 0x8270c2b0
+void _UI::IUIManager::RenderTexture(_UI::TUISimpleRenderParameters& params) // FUNCTION: SHH 0x107d2350 // FUNCTION: SHH360 0x8270c2b0
 {
 	if (params.TextureOverride)
 	{
@@ -1763,7 +1763,7 @@ void _UI::IUIManager::RenderTexture(_UI::TUISimpleRenderParameters& params) // F
 	}
 }
 
-void _UI::IUIManager::RenderTexture(_UI::TUIAdvancedRenderParameters& params) // FUNCTION: SHH 0x107d25c0 // STUB: SHH360 0x8270cdc0
+void _UI::IUIManager::RenderTexture(_UI::TUIAdvancedRenderParameters& params) // FUNCTION: SHH 0x107d25c0 // FUNCTION: SHH360 0x8270cdc0
 {
 	if (!params.Texture)
 		return;
@@ -2711,9 +2711,9 @@ template void TXMLPropertyFormatter::Deserialize<_UI::TUIScreen>(char const*, _U
 template void TXMLPropertyFormatter::Deserialize<_UI::TUIScreenList>(char const*, _UI::TUIScreenList&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x107d7d30 ??$XML_Deserialize@UTUIScreen@_UI@@@TXMLDataLoader@@SA_NPBDAAUTUIScreen@_UI@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82714f38
 // FUNCTION: SHH 0x107d8af0 ??$XML_Deserialize@UTUIScreenList@_UI@@@TXMLDataLoader@@SA_NPBDAAUTUIScreenList@_UI@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x82716748
-// FUNCTION: SHH 0x107dbe80 ??$XML_DeserializeDelegate@UTUIScreen@_UI@@@TXMLDataLoader@@SA_NPBDAAUTUIScreen@_UI@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x8270adf0
+// FUNCTION: SHH 0x107dbe80 ??$XML_DeserializeDelegate@UTUIScreen@_UI@@@TXMLDataLoader@@SA_NPBDAAUTUIScreen@_UI@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x8270adf0
 // FUNCTION: SHH 0x107dc3b0 ??$XML_SerializeBinaryOnlyIfNeeded@UTUIScreen@_UI@@@TXMLDataLoader@@SAXAAUTUIScreen@_UI@@ABUTFileName@@I@Z // STUB: SHH360 0x82714a98
-// FUNCTION: SHH 0x107dc8c0 ??$XML_DeserializeDelegate@UTUIScreenList@_UI@@@TXMLDataLoader@@SA_NPBDAAUTUIScreenList@_UI@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x8270af50
+// FUNCTION: SHH 0x107dc8c0 ??$XML_DeserializeDelegate@UTUIScreenList@_UI@@@TXMLDataLoader@@SA_NPBDAAUTUIScreenList@_UI@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x8270af50
 // FUNCTION: SHH 0x107dcdf0 ??$XML_SerializeBinaryOnlyIfNeeded@UTUIScreenList@_UI@@@TXMLDataLoader@@SAXAAUTUIScreenList@_UI@@ABUTFileName@@I@Z // STUB: SHH360 0x82716350
 // FUNCTION: SHH 0x107dd160 ??4TUIScreen@_UI@@QAEAAU01@ABU01@@Z
 // FUNCTION: SHH 0x107dd200 ??4TUIScreenList@_UI@@QAEAAU01@ABU01@@Z
@@ -2835,3 +2835,4 @@ template void TXMLPropertyFormatter::Deserialize<_UI::TUIScreenList>(char const*
 // FUNCTION: SHH360 0x82715710 ??$Serialize@UTUIScreenList@_UI@@@TXMLPropertyBinaryStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTUIScreenList@_UI@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x827157f0 ??$Serialize@UTUIScreenList@_UI@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTUIScreenList@_UI@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x827157f8 ??$Deserialize@UTUIScreenList@_UI@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTUIScreenList@_UI@@PBUTXMLPropNodeLink@@@Z
+// FUNCTION: SHH360 0x82706df0 static ValidateName

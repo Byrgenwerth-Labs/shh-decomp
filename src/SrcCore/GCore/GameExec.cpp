@@ -6335,7 +6335,7 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSpecialFXXMLPreCa
 // FUNCTION: SHH 0x101e4ca0 ??$XML_Deserialize@UTSpecialFXXMLPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTSpecialFXXMLPreCacher@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x822fa950
 // FUNCTION: SHH 0x101e67c0 ??$XML_DeserializeFromResource@UTMeshAttachmentInfo@@@TXMLDataLoader@@SA_NPBDAAUTMeshAttachmentInfo@@AAUTArchive@@HABUTFileName@@I_N@Z // FUNCTION: SHH360 0x822f29c0
 // FUNCTION: SHH 0x101e7020 ??$XML_DeserializeFromResource@UTMeshCapsuleInfo@@@TXMLDataLoader@@SA_NPBDAAUTMeshCapsuleInfo@@AAUTArchive@@HABUTFileName@@I_N@Z // FUNCTION: SHH360 0x822f2e90
-// FUNCTION: SHH 0x101e7a30 ??$XML_DeserializeDelegate@UTSpecialFXXMLPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTSpecialFXXMLPreCacher@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x822de378
+// FUNCTION: SHH 0x101e7a30 ??$XML_DeserializeDelegate@UTSpecialFXXMLPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTSpecialFXXMLPreCacher@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x822de378
 // FUNCTION: SHH 0x101e7f50 ??$XML_SerializeBinaryOnlyIfNeeded@UTSpecialFXXMLPreCacher@@@TXMLDataLoader@@SAXAAUTSpecialFXXMLPreCacher@@ABUTFileName@@I@Z // STUB: SHH360 0x822fa558
 // FUNCTION: SHH 0x101e89d0 ??$XML_SerializeBinaryOnlyIfNeeded@UTMeshAttachmentInfo@@@TXMLDataLoader@@SAXAAUTMeshAttachmentInfo@@ABUTFileName@@I@Z // STUB: SHH360 0x822f0638
 // FUNCTION: SHH 0x101e90c0 ??$XML_SerializeBinaryOnlyIfNeeded@UTMeshCapsuleInfo@@@TXMLDataLoader@@SAXAAUTMeshCapsuleInfo@@ABUTFileName@@I@Z // STUB: SHH360 0x822f09d0

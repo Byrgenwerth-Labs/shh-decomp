@@ -43,11 +43,11 @@ struct TXMLBoneGroup
 	void GetHierarchicalBoneNames(TArray<TString>& names) const;
 	void GetExcludedHierarchicalBoneNames(TArray<TString>& names) const;
 	void GetBoneGroupRefNames(TArray<TString>& names) const;
-	const TArray<TXMLIDSRef>& GetBones() const { return m_bones; }
-	const TArray<TXMLIDSRef>& GetExcludedBones() const { return m_excludedBones; }
-	const TArray<TXMLIDSRef>& GetHierarchicalBones() const { return m_hierarchicalBones; }
-	const TArray<TXMLIDSRef>& GetExcludedHierarchicalBones() const { return m_excludedHierarchicalBones; }
-	const TArray<TXMLIDSRef>& GetBoneGroupRefs() const { return m_boneGroupRefs; }
+	const TArray<TXMLIDSRef>& GetBoneNames() const { return m_bones; } // FUNCTION: SHH360 0x82220db0
+	const TArray<TXMLIDSRef>& GetExcludedBoneNames() const { return m_excludedBones; } // FUNCTION: SHH360 0x82220db8
+	const TArray<TXMLIDSRef>& GetHierarchicalBoneNames() const { return m_hierarchicalBones; } // FUNCTION: SHH360 0x82220dc0
+	const TArray<TXMLIDSRef>& GetExcludedHierarchicalBoneNames() const { return m_excludedHierarchicalBones; } // FUNCTION: SHH360 0x82220dc8
+	const TArray<TXMLIDSRef>& GetBoneGroupRefNames() const { return m_boneGroupRefs; } // FUNCTION: SHH360 0x82220dd0
 	const TIDString& GetName() const { return m_name; }
 
 	TArray<TXMLIDSRef> m_bones;
@@ -90,9 +90,9 @@ struct TBoneInstance
 	TIDString m_name;
 	int m_index;
 
-	const TIDString& GetName() const { return m_name; }
-	int GetIndex() const { return m_index; }
-	void SetIndex(int index) { m_index = index; }
+	const TIDString& GetBoneName() const { return m_name; } // FUNCTION: SHH360 0x82221008
+	const int GetBoneIndex() const { return m_index; } // FUNCTION: SHH360 0x82221010
+	void SetBoneIndex(int index) { m_index = index; } // FUNCTION: SHH360 0x82221018
 
 	bool operator==(const TBoneInstance& other) const { return m_name == other.m_name && m_index == other.m_index; }
 	bool operator!=(const TBoneInstance& other) const { return !(*this == other); }
@@ -106,7 +106,7 @@ struct THierarchicalBoneInstance
 	bool operator==(const THierarchicalBoneInstance& other) const;
 	bool operator!=(const THierarchicalBoneInstance& other) const;
 	virtual bool Init(HavokAnimationAPI::THavokSkeletonData* skeleton);
-	const TBoneInstance& GetRoot() const { return m_root; }
+	const TBoneInstance& GetRootBone() const { return m_root; } // FUNCTION: SHH360 0x822210c8
 	const TArray<TBoneInstance>& GetChildBones() const;
 
 	TBoneInstance m_root;
@@ -138,7 +138,7 @@ public:
 	void GetBoneIndices(TArray<int>& indices) const;
 	const int GetBoneHandle(const TIDString& name) const;
 	const TIDString& GetName() const;
-	const HavokAnimationAPI::THavokSkeletonData* GetSkeleton() const { return m_pSkeleton; }
+	HavokAnimationAPI::THavokSkeletonData* GetSkeletonPtr() const { return m_pSkeleton; } // FUNCTION: SHH360 0x82221188
 	const int GetBoneGroupSkeletonDataHandle() const { return m_iSkeletonData; }
 	void GetBonesFromSkeleton();
 	void RemoveReferences();

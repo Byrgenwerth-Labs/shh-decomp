@@ -38,7 +38,7 @@ static inline TResourceManager* IRes() { return IStandard->base.pIF->pRes; }
 #include "ICameraControl.h"
 #include "GObjects/ICharacterProfile.h"
 static const TStdFileHandle** s_ppReportFileHandle = NULL;
-static void ReportMemoryCallback(const char* pText, bool, bool) // FUNCTION: SHH 0x101ed910 static ReportMemoryCallback
+static void ReportMemoryCallback(const char* pText, bool, bool) // FUNCTION: SHH 0x101ed910 static ReportMemoryCallback // FUNCTION: SHH360 0x822fc2b0 static ReportMemoryCallback // Xbox symbol L_ReportFileOut.
 {
 	if (s_ppReportFileHandle)
 		StdFile::Serialize(*s_ppReportFileHandle, StrLen(pText), (void*)pText);
@@ -2198,9 +2198,9 @@ template bool TXMLDataLoader::XML_Deserialize<TSurfacePropsPreCacher>(const char
 template bool TXMLDataLoader::XML_Deserialize<TProjectilePreCacher>(const char*, TProjectilePreCacher&, const TFileName&, bool);
 // FUNCTION: SHH 0x101f9190 ??$XML_Deserialize@UTGameDecalsXMLPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTGameDecalsXMLPreCacher@@ABUTFileName@@_N@Z // FUNCTION: SHH360 0x8230af80
 template bool TXMLDataLoader::XML_Deserialize<TGameDecalsXMLPreCacher>(const char*, TGameDecalsXMLPreCacher&, const TFileName&, bool);
-// FUNCTION: SHH 0x101fb030 ??$XML_DeserializeDelegate@UTSurfacePropsPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTSurfacePropsPreCacher@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x822fd558
-// FUNCTION: SHH 0x101fba70 ??$XML_DeserializeDelegate@UTProjectilePreCacher@@@TXMLDataLoader@@SA_NPBDAAUTProjectilePreCacher@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x822fd6b8
-// FUNCTION: SHH 0x101fc4b0 ??$XML_DeserializeDelegate@UTGameDecalsXMLPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTGameDecalsXMLPreCacher@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x822fd818
+// FUNCTION: SHH 0x101fb030 ??$XML_DeserializeDelegate@UTSurfacePropsPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTSurfacePropsPreCacher@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x822fd558
+// FUNCTION: SHH 0x101fba70 ??$XML_DeserializeDelegate@UTProjectilePreCacher@@@TXMLDataLoader@@SA_NPBDAAUTProjectilePreCacher@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x822fd6b8
+// FUNCTION: SHH 0x101fc4b0 ??$XML_DeserializeDelegate@UTGameDecalsXMLPreCacher@@@TXMLDataLoader@@SA_NPBDAAUTGameDecalsXMLPreCacher@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // FUNCTION: SHH360 0x822fd818
 
 
 

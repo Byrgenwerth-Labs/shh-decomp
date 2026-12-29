@@ -1,3 +1,7 @@
+// include: c:\slayer\PC
+#ifdef _XBOX
+#include "Slayer/Standard/TXMLPropertyFormatter.h" // FUNCTION: SHH360 0x82bc07a8 static ValidateName
+#endif
 #include "../../StdAudioEffect.h"
 #include "../../StdAudioPlug.h"
 #include "../../StdAudioPatch.h"
@@ -5,10 +9,6 @@
 #include "StdAudioDebug.h"
 #include <limits.h>
 #include <TXMLPropertyFormatter.hpp>
-
-
-
-
 
 
 

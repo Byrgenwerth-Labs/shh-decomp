@@ -154,20 +154,19 @@ static int Err(LPXMLPARSER parser, XMLERRCODE code, ...) // FUNCTION: SHH 0x10cc
     contains LF/CR, we cannot go to previous line cos PREADERDATA->col
     for prev line isn't known.
 ===========================================================================*/
-static int ErrP(LPXMLPARSER parser, XMLERRCODE code, int posOffset) // FUNCTION: SHH 0x10cc3050 static ErrP
+static int ErrP(LPXMLPARSER parser, XMLERRCODE code, int posOffset) // FUNCTION: SHH 0x10cc3050 static ErrP // FUNCTION: SHH360 0x829d6098 static ErrP
 {
 	DPOS(posOffset);
 	if(PREADERDATA->col < 0) PREADERDATA->col = 0;
 	return Err(parser, code);
 }
-
 /*===========================================================================
   FUNCTION
     SetReaderFatal
   DESC
     for EINPUT macro
 ===========================================================================*/
-static void SetReaderFatal(LPXMLPARSER parser, int code) // FUNCTION: SHH 0x10cc2b10 static SetReaderFatal
+static void SetReaderFatal(LPXMLPARSER parser, int code) // FUNCTION: SHH 0x10cc2b10 static SetReaderFatal // FUNCTION: SHH360 0x829d6108 static SetReaderFatal
 {
 	switch(code) {
 		case BIS_ERR_MEMALLOC:
@@ -195,7 +194,7 @@ static void SetReaderFatal(LPXMLPARSER parser, int code) // FUNCTION: SHH 0x10cc
     Success: 1
     Failure: 0 (Error is set)
 ===========================================================================*/
-static int ParseCharRef(LPXMLPARSER parser, XMLCH *ref) // FUNCTION: SHH 0x10cc3770 static ParseCharRef
+static int ParseCharRef(LPXMLPARSER parser, XMLCH *ref) // FUNCTION: SHH 0x10cc3770 static ParseCharRef // FUNCTION: SHH360 0x829d7a68 static ParseCharRef
 {
 	int chSize, base, n, i = 0;
 	UINT32 code = 0;
@@ -289,7 +288,7 @@ return 0;
     Expands character references and the predefined entities; any other
     entity reference is copied to sbuf as it is.
 ===========================================================================*/
-static int ParseEntityRef(LPXMLPARSER parser, LPXMLSTRINGBUF sbuf, // FUNCTION: SHH 0x10cc3390 static ParseEntityRef
+static int ParseEntityRef(LPXMLPARSER parser, LPXMLSTRINGBUF sbuf, // FUNCTION: SHH 0x10cc3390 static ParseEntityRef // FUNCTION: SHH360 0x829d7d68 static ParseEntityRef
 						  LPXMLRUNTIMEATT pAtt, int Context)
 {
 	int chSize, namepos, i;
@@ -364,7 +363,7 @@ static int ParseEntityRef(LPXMLPARSER parser, LPXMLSTRINGBUF sbuf, // FUNCTION: 
     0 failure
     1 success
 ===========================================================================*/
-static int ParseContent(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc4790 static ParseContent
+static int ParseContent(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc4790 static ParseContent // FUNCTION: SHH360 0x829d8028 static ParseContent
 {
 	int chSize, iLT, iLF, isWS=1;
 	XMLCH *c;
@@ -450,7 +449,7 @@ static int ParseContent(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc4790 static P
     0 failure
     1 success
 ===========================================================================*/
-static int ParseEndTag(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc4af0 static ParseEndTag
+static int ParseEndTag(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc4af0 static ParseEndTag // FUNCTION: SHH360 0x829d8320 static ParseEndTag
 {
 	int namepos, namelen, endChars = 1;
 	LPXMLRUNTIMETAG pTag;
@@ -521,7 +520,7 @@ static int ParseEndTag(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc4af0 static Pa
     Success: String
     Failure: NULL string (Error is set)
 ===========================================================================*/
-static XMLCH *ParseString(LPXMLPARSER parser, LPXMLSTRINGBUF sbuf, // FUNCTION: SHH 0x10cc30c0 static ParseString
+static XMLCH *ParseString(LPXMLPARSER parser, LPXMLSTRINGBUF sbuf, // FUNCTION: SHH 0x10cc30c0 static ParseString // FUNCTION: SHH360 0x829d8570 static ParseString
 						  LPXMLRUNTIMEATT pAtt, int Normalize, int entHandling)
 {
 	int chSize;
@@ -604,7 +603,7 @@ static XMLCH *ParseString(LPXMLPARSER parser, LPXMLSTRINGBUF sbuf, // FUNCTION: 
     ReadCh is used as follows: if ReadCh returns NULL parser->errorCode
     is tested, if it's not set, set context specific error e.g. missing >
 ===========================================================================*/
-static XMLCH *ReadCh(LPXMLPARSER parser, int *chSize) // FUNCTION: SHH 0x10cc3b00 static ReadCh
+static XMLCH *ReadCh(LPXMLPARSER parser, int *chSize) // FUNCTION: SHH 0x10cc3b00 static ReadCh // FUNCTION: SHH360 0x829d6198 static ReadCh
 {
 	XMLCH *c;
 	int ret;
@@ -663,7 +662,7 @@ static XMLCH *ReadCh(LPXMLPARSER parser, int *chSize) // FUNCTION: SHH 0x10cc3b0
     Success: count of whitespace chars skipped
     Failure: -1
 ===========================================================================*/
-static int SkipWS(LPXMLPARSER parser, XMLCH *expectedErr) // FUNCTION: SHH 0x10cc3df0 static SkipWS
+static int SkipWS(LPXMLPARSER parser, XMLCH *expectedErr) // FUNCTION: SHH 0x10cc3df0 static SkipWS // FUNCTION: SHH360 0x829d6428 static SkipWS
 {
 	int l=0, chSize;
 	XMLCH *c;
@@ -692,7 +691,7 @@ static int SkipWS(LPXMLPARSER parser, XMLCH *expectedErr) // FUNCTION: SHH 0x10c
     Success: 1
     Failure: 0 (error is set)
 ===========================================================================*/
-static int RequireCh(LPXMLPARSER parser, XMLCH ch, int allowWS) // FUNCTION: SHH 0x10cc3ec0 static RequireCh
+static int RequireCh(LPXMLPARSER parser, XMLCH ch, int allowWS) // FUNCTION: SHH 0x10cc3ec0 static RequireCh // FUNCTION: SHH360 0x829d6518 static RequireCh
 {
 	XMLCH *c;
 	int chSize;
@@ -736,7 +735,7 @@ static int RequireCh(LPXMLPARSER parser, XMLCH ch, int allowWS) // FUNCTION: SHH
     Success: start position of name in reader buffer
     Failure: -1 (Error is set)
 ===========================================================================*/
-static int ParseNameTok(LPXMLPARSER parser, int *len, // FUNCTION: SHH 0x10cc3fb0 static ParseNameTok
+static int ParseNameTok(LPXMLPARSER parser, int *len, // FUNCTION: SHH 0x10cc3fb0 static ParseNameTok // FUNCTION: SHH360 0x829d6688 static ParseNameTok
 						   int *prefixLen, XMLCH *endChars, int *cEndChars)
 {
 	int chSize, spos = PREADER->pos;
@@ -823,7 +822,7 @@ static int ParseNameTok(LPXMLPARSER parser, int *len, // FUNCTION: SHH 0x10cc3fb
     Success: 1
     Failure: 0 (error is set)
 ===========================================================================*/
-static int Require(LPXMLPARSER parser, XMLCH *tok, XMLCH *endChars, int *cEndChars) // FUNCTION: SHH 0x10cc4350 static Require
+static int Require(LPXMLPARSER parser, XMLCH *tok, XMLCH *endChars, int *cEndChars) // FUNCTION: SHH 0x10cc4350 static Require // FUNCTION: SHH360 0x829d6a60 static Require
 {
 	int chSize, bytesRead = 0;
 	XMLCH *c, *token = tok;
@@ -863,7 +862,7 @@ ExitErr:
     0 failure
     1 success
 ===========================================================================*/
-static int ParseStartTag(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc4da0 static ParseStartTag
+static int ParseStartTag(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc4da0 static ParseStartTag // FUNCTION: SHH360 0x829d96c0 static ParseStartTag
 {
 	int namepos, namelen, prefixlen, isEmpty;
 	int endChars = 2;
@@ -897,7 +896,6 @@ static int ParseStartTag(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc4da0 static 
 	pTag->qname = XMLStringbuf_Append(&pTag->nameBuf, PREADER->buf+namepos, namelen+1);
 	if (!(pTag->qname)) return Err(parser, ERR_XMLP_MEMORY_ALLOC);
 	pTag->qname[namelen] = '\0';
-
 	if (!parser->DocumentElement) {
 		if (RT->doctypeName) {
 			if (strcmp(pTag->qname, RT->doctypeName))
@@ -909,8 +907,11 @@ static int ParseStartTag(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc4da0 static 
 	}
  	else if (RT->tagstack->length == 1)
 		return Err(parser, ERR_XMLP_MULTIPLE_TOP);
-
+#ifdef _XBOX
+	if (PFLAG(XMLFLAG_NAMESPACES) == XMLFLAG_NAMESPACES) {
+#else
 	if (PFLAG(XMLFLAG_NAMESPACES)) {
+#endif
 		/* if ws was found for this element, ParseAttributes is called: */
 		if (!endChars) {
 			if (!ParseAttributes(parser, pTag, &isEmpty)) return 0;
@@ -932,7 +933,6 @@ static int ParseStartTag(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc4da0 static 
 		}
 		pTag->uri = EmptyStr;
 	}
-
 	if (HANDLER(startElement)) {
 		if (HANDLER(startElement)(parser->UserData, pTag->uri,
 			pTag->localName, pTag->qname, RT->atts) == XML_ABORT)
@@ -972,7 +972,7 @@ static int ParseStartTag(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc4da0 static 
     0 failure
     1 success
 ===========================================================================*/
-static int ParseTagNS(LPXMLPARSER parser, LPXMLRUNTIMETAG pTag, int namelen, int pos) // FUNCTION: SHH 0x10cc52c0 static ParseTagNS
+static int ParseTagNS(LPXMLPARSER parser, LPXMLRUNTIMETAG pTag, int namelen, int pos) // FUNCTION: SHH 0x10cc52c0 static ParseTagNS // FUNCTION: SHH360 0x829d6bf8 static ParseTagNS
 {
 	pTag->qname = XMLStringbuf_Append(&pTag->nameBuf, pTag->qname, namelen+1);
 	if (!pTag->qname) return Err(parser, ERR_XMLP_MEMORY_ALLOC);
@@ -1009,7 +1009,7 @@ static int ParseTagNS(LPXMLPARSER parser, LPXMLRUNTIMETAG pTag, int namelen, int
   TODO
     split into smaller routines? separate ns decl handling?
 ===========================================================================*/
-static int ParseAttributes(LPXMLPARSER parser, LPXMLRUNTIMETAG pTag, int *isEmpty) // FUNCTION: SHH 0x10cc53d0 static ParseAttributes
+static int ParseAttributes(LPXMLPARSER parser, LPXMLRUNTIMETAG pTag, int *isEmpty) // FUNCTION: SHH 0x10cc53d0 static ParseAttributes // FUNCTION: SHH360 0x829d8820 static ParseAttributes
 {
 	int attCount, i, nsDefdecl, namepos, namelen, prefixlen, endChars;
 	int attType;
@@ -1232,7 +1232,7 @@ static int ParseAttributes(LPXMLPARSER parser, LPXMLRUNTIMETAG pTag, int *isEmpt
 ===========================================================================*/
 /* NOTE: RT->charsBuf will be emptied in _parse in error condition
   thus we can return 0 at any time in ParseComment, ParseCData etc. */
-static int ParseComment(LPXMLPARSER parser, int skip) // FUNCTION: SHH 0x10cc6050 static ParseComment
+static int ParseComment(LPXMLPARSER parser, int skip) // FUNCTION: SHH 0x10cc6050 static ParseComment // FUNCTION: SHH360 0x829d6d00 static ParseComment
 {
 	int chSize, startPos;
 	XMLCH *c;
@@ -1277,7 +1277,7 @@ static int ParseComment(LPXMLPARSER parser, int skip) // FUNCTION: SHH 0x10cc605
     0 failure
     1 success
 ===========================================================================*/
-static int ParseCData(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc6210 static ParseCData
+static int ParseCData(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc6210 static ParseCData // FUNCTION: SHH360 0x829d6ea8 static ParseCData
 {
 	int chSize, startPos;
 	XMLCH *c;
@@ -1330,7 +1330,7 @@ static int ParseCData(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc6210 static Par
     0 failure
     1 success
 ===========================================================================*/
-static int ParsePI(LPXMLPARSER parser, int skip) // FUNCTION: SHH 0x10cc6450 static ParsePI
+static int ParsePI(LPXMLPARSER parser, int skip) // FUNCTION: SHH 0x10cc6450 static ParsePI // FUNCTION: SHH360 0x829d70b0 static ParsePI
 {
 	int namepos, namelen, l, endChars = 1;
 	int bReport = (!skip && HANDLER(processingInstruction));
@@ -1400,7 +1400,7 @@ static int ParsePI(LPXMLPARSER parser, int skip) // FUNCTION: SHH 0x10cc6450 sta
     0 failure
     1 success
 ===========================================================================*/
-static int SetEncoding(LPXMLPARSER parser, XMLCH *encodingName) // FUNCTION: SHH 0x10cc27c0 static SetEncoding
+static int SetEncoding(LPXMLPARSER parser, XMLCH *encodingName) // FUNCTION: SHH 0x10cc27c0 static SetEncoding // FUNCTION: SHH360 0x829d7388 static SetEncoding
 {
 	LPFNENCODE fnEncode;
 
@@ -1429,7 +1429,7 @@ static int SetEncoding(LPXMLPARSER parser, XMLCH *encodingName) // FUNCTION: SHH
     0 failure
     1 success
 ===========================================================================*/
-static int ParseXmlDecl(LPXMLPARSER parser, int skip) // FUNCTION: SHH 0x10cc2b80 static ParseXmlDecl
+static int ParseXmlDecl(LPXMLPARSER parser, int skip) // FUNCTION: SHH 0x10cc2b80 static ParseXmlDecl // FUNCTION: SHH360 0x829d90c0 static ParseXmlDecl
 {
 	int l, iver, ienc, ista, count=0;
 	XMLCH *enc, *sta, *ver, c;
@@ -1521,7 +1521,7 @@ static int ParseXmlDecl(LPXMLPARSER parser, int skip) // FUNCTION: SHH 0x10cc2b8
     0 failure
     1 success
 ===========================================================================*/
-static int DetectEncoding(LPXMLPARSER parser, int skip, LPFNENCODE defaultEncoding) // FUNCTION: SHH 0x10cc2860 static DetectEncoding
+static int DetectEncoding(LPXMLPARSER parser, int skip, LPFNENCODE defaultEncoding) // FUNCTION: SHH 0x10cc2860 static DetectEncoding // FUNCTION: SHH360 0x829d94c0 static DetectEncoding
 {
 	int ret = PEEKINPUT((const BYTE*)NULL, 4);
 
@@ -1561,7 +1561,7 @@ static int DetectEncoding(LPXMLPARSER parser, int skip, LPFNENCODE defaultEncodi
 	return 1;
 }
 
-static XMLCH *memdup(XMLCH *buf, int len) // FUNCTION: SHH 0x10cc6750 static memdup
+static XMLCH *memdup(XMLCH *buf, int len) // FUNCTION: SHH 0x10cc6750 static memdup // FUNCTION: SHH360 0x829d7448 static memdup
 {
 	XMLCH *d = (XMLCH*)StdMalloc(len*sizeof(XMLCH));
 	if (d) memcpy(d, buf, len);
@@ -1576,7 +1576,7 @@ static XMLCH *memdup(XMLCH *buf, int len) // FUNCTION: SHH 0x10cc6750 static mem
   TODO
     endPrefixMapping handler must be implemented here...
 =================================c==========================================*/
-static int DestroyUriTableProc(char *key, void *data, void *userdata) // FUNCTION: SHH 0x10cc44d0 static DestroyUriTableProc
+static int DestroyUriTableProc(char *key, void *data, void *userdata) // FUNCTION: SHH 0x10cc44d0 static DestroyUriTableProc // FUNCTION: SHH360 0x829d7488 static DestroyUriTableProc
 {
 	char *d = (char*)data;
 	XMLHTable_Remove((LPXMLHTABLE)userdata, key);
@@ -1599,7 +1599,7 @@ static int DestroyUriTableProc(char *key, void *data, void *userdata) // FUNCTIO
     this uri is declared in this element or copied from previous scope.
     see CopyUriTableProc. Have to be careful with this hack...
 ===========================================================================*/
-static XMLCH* prepUri(XMLCH *uri, int declHere) // FUNCTION: SHH 0x10cc6790 static prepUri
+static XMLCH* prepUri(XMLCH *uri, int declHere) // FUNCTION: SHH 0x10cc6790 static prepUri // FUNCTION: SHH360 0x829d74d8 static prepUri
 {
 	int len = strlen(uri);
 	XMLCH *dup = (XMLCH*)StdMalloc((len + 2) * sizeof(XMLCH));
@@ -1615,7 +1615,7 @@ static XMLCH* prepUri(XMLCH *uri, int declHere) // FUNCTION: SHH 0x10cc6790 stat
   DESC
     enumeration callback for copying nsScope hashtable.
 ===========================================================================*/
-static int CopyUriTableProc(char *key, void *data, void *userdata) // FUNCTION: SHH 0x10cc6820 static CopyUriTableProc
+static int CopyUriTableProc(char *key, void *data, void *userdata) // FUNCTION: SHH 0x10cc6820 static CopyUriTableProc // FUNCTION: SHH360 0x829d7550 static CopyUriTableProc
 {
 	XMLCH *dup = prepUri((XMLCH*)data, 0);
 	if (!dup) return 1;
@@ -1901,7 +1901,7 @@ int XMLAPI XMLParser_Parse(LPXMLPARSER parser, LPFNINPUTSRC inputSrc, // FUNCTIO
   PARAMS
     parser          this
 ===========================================================================*/
-static void ParseInput(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc4510 static ParseInput
+static void ParseInput(LPXMLPARSER parser) // FUNCTION: SHH 0x10cc4510 static ParseInput // FUNCTION: SHH360 0x829d9ad8 static ParseInput
 {
 	int ret;
 

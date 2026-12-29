@@ -1,4 +1,7 @@
-
+// include: c:\slayer\PC
+#ifdef _XBOX
+#include "Slayer/Standard/TXMLPropertyFormatter.h" // FUNCTION: SHH360 0x82bcc818 static ValidateName
+#endif
 #include "../../StdAudioEffect.h"
 #include "../../StdAudioPatch.h"
 #include "StdAudioProperty.h"
@@ -11,9 +14,6 @@ const float DefaultPitch = 0.0f;
 const float DefaultPitchMin = 0.0f;
 const float DefaultPitchMax = 0.0f;
 }
-
-
-
 
 
 

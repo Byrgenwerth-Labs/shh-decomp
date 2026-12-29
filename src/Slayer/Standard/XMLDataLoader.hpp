@@ -263,7 +263,7 @@ bool TXMLDataLoader::XML_DeserializeFromResource(const char* rootName, T& data, 
 	return false;
 }
 
-
+#ifndef _XBOX
 template <class T>
 bool TXMLDataLoader::XML_DeserializeDelegate(const char* rootName, T& data, const TFileName& filePath, unsigned int resourceType, void* (*callback)(TArchive&, int, const TFileName&, void*))
 {
@@ -314,7 +314,7 @@ bool TXMLDataLoader::XML_DeserializeDelegate(const char* rootName, T& data, cons
 	IStandard->base.pIF->pRes->Unlock(pResource, false, false);
 	return m_lastSerializationStatus;
 }
-
+#endif
 
 
 
@@ -466,5 +466,31 @@ void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded(T& data, const TFileName& f
 		}
 	}
 }
+
+#ifdef _XBOX
+template <class T>
+bool TXMLDataLoader::XML_DeserializeDelegate(const char* rootName, T& data, const TFileName& filePath, unsigned int resourceType, void* (*callback)(TArchive&, int, const TFileName&, void*))
+{
+	bool canBeLoadedImmediately;
+	TResourceManager::AssetSerializeFunc s = 0;
+	TResourceManager::AssetFreeFunc u = 0;
+	TResourceManager::AssetFreeFunc i = 0;
+
+	TResource_Base* pResource = IStandard->base.pIF->pRes->GetResource(filePath, resourceType);
+	IStandard->base.pIF->pRes->Unlock(pResource, true, false);
+
+	TResourceManager::QueryRegisterAssetType(resourceType, canBeLoadedImmediately, s, i, u);
+	TResourceManager::RegisterAssetType(resourceType, canBeLoadedImmediately, callback, 0, 0, 0, 0, 0);
+	m_rootName = rootName;
+	m_serializedData = &data;
+	IStandard->base.pIF->pRes->Lock(pResource, 0);
+	m_lastSerializationStatus = pResource->m_pData != 0;
+	m_serializedData = 0;
+	m_rootName = 0;
+	IStandard->base.pIF->pRes->Unlock(pResource, false, false);
+	TResourceManager::RegisterAssetType(resourceType, canBeLoadedImmediately, s, i, u, 0, 0, 0);
+	return m_lastSerializationStatus;
+}
+#endif
 
 #endif

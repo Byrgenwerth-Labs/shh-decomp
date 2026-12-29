@@ -425,18 +425,18 @@ bool THierarchicalBoneInstance::operator!=(const THierarchicalBoneInstance& othe
 
 bool THierarchicalBoneInstance::Init(HavokAnimationAPI::THavokSkeletonData* skeleton) // FUNCTION: SHH 0x10fa7840 // FUNCTION: SHH360 0x82223418
 {
-	ASSERTMSG(skeleton, TString("THavokSkeletonData pointer is NULL in heirarchical bone instance %s this is not allowed", m_root.GetName().ToCharPtr()));
+	ASSERTMSG(skeleton, TString("THavokSkeletonData pointer is NULL in heirarchical bone instance %s this is not allowed", m_root.GetBoneName().ToCharPtr()));
 	m_bBonesFound = true;
-	if (skeleton->GetBoneIndex(m_root.GetName()) < 0)
+	if (skeleton->GetBoneIndex(m_root.GetBoneName()) < 0)
 	{
 		return false;
 	}
-	m_root.SetIndex(skeleton->GetBoneIndex(m_root.GetName()));
+	m_root.SetBoneIndex(skeleton->GetBoneIndex(m_root.GetBoneName()));
 	for (int i = skeleton->GetNumBones() - 1; i >= 0; --i)
 	{
 		for (int parent = skeleton->GetBoneParentIndex(i); parent >= 0 && parent < skeleton->GetNumBones(); parent = skeleton->GetBoneParentIndex(parent))
 		{
-			if (parent == m_root.GetIndex())
+			if (parent == m_root.GetBoneIndex())
 			{
 				m_bones.Add(TBoneInstance(TIDString(skeleton->GetBoneName(i)), i));
 				break;
@@ -598,7 +598,7 @@ void TBoneGroupInstance::CreateTCBoneAnimTarget() // FUNCTION: SHH 0x10fa8470 //
 	m_pAnimTarget->m_bones = new int[m_pAnimTarget->m_nBones];
 	for (int i = m_dBones.Length() - 1; i >= 0; --i)
 	{
-		m_pAnimTarget->m_bones[i] = m_dBones.At(i).GetIndex();
+		m_pAnimTarget->m_bones[i] = m_dBones.At(i).GetBoneIndex();
 	}
 }
 
@@ -611,9 +611,9 @@ int TBoneGroupInstance::GetBoneIndex(const TIDString& name) const // FUNCTION: S
 	ASSERTMSG(m_bBonesFound, TString("Trying to initialize bone group without calling GetBonesFromSkeleton this is not allowed"));
 	for (int i = m_dBones.Length() - 1; i >= 0; --i)
 	{
-		if (name == m_dBones.At(i).GetName())
+		if (name == m_dBones.At(i).GetBoneName())
 		{
-			return m_dBones.At(i).GetIndex();
+			return m_dBones.At(i).GetBoneIndex();
 		}
 	}
 	return -1;
@@ -627,7 +627,7 @@ void TBoneGroupInstance::GetBoneIndices(TArray<int>& indices) const // FUNCTION:
 	ASSERTMSG(m_bBonesFound, TString("Trying to initialize bone group %s without calling GetBonesFromSkeleton this is not allowed"));
 	for (int i = m_dBones.Length() - 1; i >= 0; --i)
 	{
-		indices.Add(m_dBones.At(i).GetIndex());
+		indices.Add(m_dBones.At(i).GetBoneIndex());
 	}
 }
 
@@ -638,7 +638,7 @@ const int TBoneGroupInstance::GetBoneHandle(const TIDString& name) const // FUNC
 	ASSERTMSG(m_bBonesFound, TString("Trying to initialize bone group without calling GetBonesFromSkeleton this is not allowed"));
 	for (int i = m_dBones.Length() - 1; i >= 0; --i)
 	{
-		if (name == m_dBones.At(i).GetName())
+		if (name == m_dBones.At(i).GetBoneName())
 		{
 			return i;
 		}
@@ -673,51 +673,51 @@ void TBoneGroupInstance::GetBonesFromSkeleton(int group) // FUNCTION: SHH 0x10fa
 	exclusions.Clear();
 	if (isOwnGroup)
 	{
-		for (int i = TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetExcludedBones().Length() - 1; i >= 0; --i)
+		for (int i = TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetExcludedBoneNames().Length() - 1; i >= 0; --i)
 		{
-			m_dExcludedBones.Add(TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetExcludedBones()[i].GetName());
+			m_dExcludedBones.Add(TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetExcludedBoneNames()[i].GetName());
 		}
 	}
 	else
 	{
-		for (int i = TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetExcludedBones().Length() - 1; i >= 0; --i)
+		for (int i = TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetExcludedBoneNames().Length() - 1; i >= 0; --i)
 		{
-			exclusions.Add(TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetExcludedBones()[i].GetName());
+			exclusions.Add(TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetExcludedBoneNames()[i].GetName());
 		}
 	}
 	TArray<THierarchicalBoneInstance> hierarchicalBones;
-	for (int i = TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetExcludedHierarchicalBones().Length() - 1; i >= 0; --i)
+	for (int i = TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetExcludedHierarchicalBoneNames().Length() - 1; i >= 0; --i)
 	{
-		THierarchicalBoneInstance bone(TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetExcludedHierarchicalBones()[i].GetName());
+		THierarchicalBoneInstance bone(TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetExcludedHierarchicalBoneNames()[i].GetName());
 		if (bone.Init(m_pSkeleton))
 		{
 			if (isOwnGroup)
 			{
-				m_dExcludedBones.Add(bone.GetRoot().GetName());
+				m_dExcludedBones.Add(bone.GetRootBone().GetBoneName());
 				for (int j = bone.GetChildBones().Length() - 1; j >= 0; --j)
 				{
-					m_dExcludedBones.Add(bone.GetChildBones()[j].GetName());
+					m_dExcludedBones.Add(bone.GetChildBones()[j].GetBoneName());
 				}
 			}
 			else
 			{
-				exclusions.Add(bone.GetRoot().GetName());
+				exclusions.Add(bone.GetRootBone().GetBoneName());
 				for (int j = bone.GetChildBones().Length() - 1; j >= 0; --j)
 				{
-					exclusions.Add(bone.GetChildBones()[j].GetName());
+					exclusions.Add(bone.GetChildBones()[j].GetBoneName());
 				}
 			}
 		}
 		else
 		{
-			Warning(WARNING_Scripting, TString("Invalid excluded hierarchical bone name %s in bone group %s", TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetExcludedHierarchicalBones()[i].GetName().ToCharPtr(), TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetName().ToCharPtr()));
+			Warning(WARNING_Scripting, TString("Invalid excluded hierarchical bone name %s in bone group %s", TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetExcludedHierarchicalBoneNames()[i].GetName().ToCharPtr(), TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetName().ToCharPtr()));
 		}
 	}
-	for (int i = TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetHierarchicalBones().Length() - 1; i >= 0; --i)
+	for (int i = TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetHierarchicalBoneNames().Length() - 1; i >= 0; --i)
 	{
-		if (!IsExcluded(TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetHierarchicalBones()[i].GetName(), exclusions))
+		if (!IsExcluded(TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetHierarchicalBoneNames()[i].GetName(), exclusions))
 		{
-			THierarchicalBoneInstance bone(TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetHierarchicalBones()[i].GetName());
+			THierarchicalBoneInstance bone(TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetHierarchicalBoneNames()[i].GetName());
 			if (bone.Init(m_pSkeleton))
 			{
 				hierarchicalBones.Add(bone);
@@ -725,33 +725,33 @@ void TBoneGroupInstance::GetBonesFromSkeleton(int group) // FUNCTION: SHH 0x10fa
 			else
 			{
 				// Original bug: reads exclusions hierarchical bone array instead of hierarchical bones.
-				Warning(WARNING_Scripting, TString("Invalid bone name %s in bone group %s", TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetExcludedHierarchicalBones()[i].GetName().ToCharPtr(), TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetName().ToCharPtr()));
+				Warning(WARNING_Scripting, TString("Invalid bone name %s in bone group %s", TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetExcludedHierarchicalBoneNames()[i].GetName().ToCharPtr(), TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetName().ToCharPtr()));
 			}
 		}
 	}
 	for (int i = hierarchicalBones.Length() - 1; i >= 0; --i)
 	{
-		m_dBones.Add(hierarchicalBones[i].GetRoot());
+		m_dBones.Add(hierarchicalBones[i].GetRootBone());
 		for (int j = hierarchicalBones[i].GetChildBones().Length() - 1; j >= 0; --j)
 		{
-			if (!IsExcluded(hierarchicalBones[i].GetChildBones()[j].GetName(), exclusions))
+			if (!IsExcluded(hierarchicalBones[i].GetChildBones()[j].GetBoneName(), exclusions))
 			{
 				m_dBones.Add(hierarchicalBones[i].GetChildBones()[j]);
 			}
 		}
 	}
-	for (int i = TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetBones().Length() - 1; i >= 0; --i)
+	for (int i = TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetBoneNames().Length() - 1; i >= 0; --i)
 	{
-		if (m_pSkeleton->GetBoneIndex(TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetBones()[i].GetName()) > 0)
+		if (m_pSkeleton->GetBoneIndex(TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetBoneNames()[i].GetName()) > 0)
 		{
-			if (!IsExcluded(TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetBones()[i].GetName(), exclusions))
+			if (!IsExcluded(TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetBoneNames()[i].GetName(), exclusions))
 			{
-				m_dBones.Add(TBoneInstance(TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetBones()[i], m_pSkeleton->GetBoneIndex(TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetBones()[i].GetName())));
+				m_dBones.Add(TBoneInstance(TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetBoneNames()[i], m_pSkeleton->GetBoneIndex(TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetBoneNames()[i].GetName())));
 			}
 		}
 		else
 		{
-			Warning(WARNING_Scripting, TString("Unknown Bone %s in bone group %s", TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetBones()[i].GetName().ToCharPtr(), TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetName().ToCharPtr()));
+			Warning(WARNING_Scripting, TString("Unknown Bone %s in bone group %s", TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetBoneNames()[i].GetName().ToCharPtr(), TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(group).GetName().ToCharPtr()));
 		}
 	}
 }
@@ -794,9 +794,9 @@ bool TBoneGroupInstance::Init() // FUNCTION: SHH 0x10fa9b40 // STUB: SHH360 0x82
 {
 	ASSERTMSG(m_bBonesFound, TString("Trying to initialize a bone group without calling GetBonesFromSkeleton this is not allowed"));
 	m_dUnfinishedGroups.Clear();
-	for (int i = TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(m_iBoneGroup).GetBoneGroupRefs().Length() - 1; i >= 0; --i)
+	for (int i = TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(m_iBoneGroup).GetBoneGroupRefNames().Length() - 1; i >= 0; --i)
 	{
-		int handle = TBoneGroupManager::Instance()->GetBoneGroupInstanceHandle(TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(m_iBoneGroup).GetBoneGroupRefs()[i].GetName(), m_pSkeleton);
+		int handle = TBoneGroupManager::Instance()->GetBoneGroupInstanceHandle(TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(m_iBoneGroup).GetBoneGroupRefNames()[i].GetName(), m_pSkeleton);
 		if (handle != -1 && !TBoneGroupManager::Instance()->GetBoneGroupInstance(handle)->InitComplete())
 		{
 			m_dUnfinishedGroups.Add(TBoneGroupManager::Instance()->GetBoneGroupInstance(handle));
@@ -805,7 +805,7 @@ bool TBoneGroupInstance::Init() // FUNCTION: SHH 0x10fa9b40 // STUB: SHH360 0x82
 		{
 			for (int j = TBoneGroupManager::Instance()->GetBoneGroupInstance(handle)->GetBoneInstances().Length() - 1; j >= 0; --j)
 			{
-				if (!IsExcluded(TBoneGroupManager::Instance()->GetBoneGroupInstance(handle)->GetBoneInstances()[j].GetName()))
+				if (!IsExcluded(TBoneGroupManager::Instance()->GetBoneGroupInstance(handle)->GetBoneInstances()[j].GetBoneName()))
 				{
 					m_dBones.Add(TBoneGroupManager::Instance()->GetBoneGroupInstance(handle)->GetBoneInstances()[j]);
 				}
@@ -837,7 +837,7 @@ bool TBoneGroupInstance::FinishInit() // FUNCTION: SHH 0x10fa9ee0 // STUB: SHH36
 		{
 			for (int j = m_dUnfinishedGroups[i]->GetBoneInstances().Length() - 1; j >= 0; --j)
 			{
-				if (!IsExcluded(m_dUnfinishedGroups[i]->GetBoneInstances()[j].GetName()))
+				if (!IsExcluded(m_dUnfinishedGroups[i]->GetBoneInstances()[j].GetBoneName()))
 				{
 					m_dBones.Add(m_dUnfinishedGroups[i]->GetBoneInstances()[j]);
 				}
@@ -897,10 +897,10 @@ void TBoneGroupInstance::ResolveReference(const TBoneGroupInstance* boneGroup) /
 		int currentGroup = queue.Pop();
 		GetBonesFromSkeleton(currentGroup);
 
-		for (int i = TBoneGroupManager::Instance()->TBoneGroupManager::GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(currentGroup).GetBoneGroupRefs().Length() - 1; i >= 0; --i)
+		for (int i = TBoneGroupManager::Instance()->TBoneGroupManager::GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(currentGroup).GetBoneGroupRefNames().Length() - 1; i >= 0; --i)
 		{
 			int hnd = TBoneGroupManager::Instance()->TBoneGroupManager::GetBoneGroupInstanceHandle(
-				TBoneGroupManager::Instance()->TBoneGroupManager::GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(currentGroup).GetBoneGroupRefs()[i].GetName(),
+				TBoneGroupManager::Instance()->TBoneGroupManager::GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(currentGroup).GetBoneGroupRefNames()[i].GetName(),
 				m_pSkeleton);
 
 			ASSERTMSG(hnd!=INVALID_BONE_GROUP_INSTANCE, TString("Invalid bone group instance handle in ResolveReference this should never happen the problem is most likely in CreateBoneGroupInstance"));
@@ -910,7 +910,7 @@ void TBoneGroupInstance::ResolveReference(const TBoneGroupInstance* boneGroup) /
 				// Original bug: initializes j but tests, decrements and indexes with outer i.
 				for (int j = TBoneGroupManager::Instance()->TBoneGroupManager::GetBoneGroupInstance(hnd)->GetBoneInstances().Length() - 1; i >= 0; --i)
 				{
-					if (!IsExcluded(TBoneGroupManager::Instance()->TBoneGroupManager::GetBoneGroupInstance(hnd)->GetBoneInstances()[i].GetName()))
+					if (!IsExcluded(TBoneGroupManager::Instance()->TBoneGroupManager::GetBoneGroupInstance(hnd)->GetBoneInstances()[i].GetBoneName()))
 					{
 						m_dBones.Add(TBoneGroupManager::Instance()->TBoneGroupManager::GetBoneGroupInstance(hnd)->GetBoneInstances()[i]);
 					}
@@ -919,7 +919,7 @@ void TBoneGroupInstance::ResolveReference(const TBoneGroupInstance* boneGroup) /
 			else
 			{
 				int hnd2 = TBoneGroupManager::Instance()->TBoneGroupManager::GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroupHandle(
-					TBoneGroupManager::Instance()->TBoneGroupManager::GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(currentGroup).GetBoneGroupRefs()[i].GetName());
+					TBoneGroupManager::Instance()->TBoneGroupManager::GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(currentGroup).GetBoneGroupRefNames()[i].GetName());
 
 				if (hnd2 != -1)
 				{
@@ -935,7 +935,7 @@ void TBoneGroupInstance::ResolveReference(const TBoneGroupInstance* boneGroup) /
 				}
 				else
 				{
-					Warning(WARNING_Scripting, TString("Undefined bone group %s used in bone group %s", TBoneGroupManager::Instance()->TBoneGroupManager::GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(currentGroup).GetBoneGroupRefs()[i].GetName(), TBoneGroupManager::Instance()->TBoneGroupManager::GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(currentGroup).GetName()));
+					Warning(WARNING_Scripting, TString("Undefined bone group %s used in bone group %s", TBoneGroupManager::Instance()->TBoneGroupManager::GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(currentGroup).GetBoneGroupRefNames()[i].GetName(), TBoneGroupManager::Instance()->TBoneGroupManager::GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(currentGroup).GetName()));
 				}
 			}
 		}
@@ -1018,8 +1018,8 @@ void TBoneGroupManager::AddSkeleton(const TString& name) // FUNCTION: SHH 0x10fa
 
 
 TBoneGroupManager* TBoneGroupManager::ms_pInstance;
-
-TBoneGroupManager* TBoneGroupManager::Instance() // FUNCTION: SHH 0x10fab150 // FUNCTION: SHH360 0x8222a838
+#ifndef _XBOX
+TBoneGroupManager* TBoneGroupManager::Instance() // FUNCTION: SHH 0x10fab150
 {
 	if (!ms_pInstance)
 	{
@@ -1027,7 +1027,7 @@ TBoneGroupManager* TBoneGroupManager::Instance() // FUNCTION: SHH 0x10fab150 // 
 	}
 	return ms_pInstance;
 }
-
+#endif
 TBoneGroupInstance* TBoneGroupManager::GetBoneGroupInstance(const TIDString& name, TArray<int>& indices) // FUNCTION: SHH 0x10fab1e0 // STUB: SHH360 0x8222a8a0
 {
 	for (int i = indices.Length() - 1; i >= 0; --i)
@@ -1094,7 +1094,7 @@ const int TBoneGroupManager::GetBoneGroupInstanceHandle(const TIDString& name, c
 {
 	for (int i = m_dBoneGroupInstances.Length() - 1; i >= 0; --i)
 	{
-		if (m_dBoneGroupInstances[i]->GetSkeleton() == skeleton && m_dBoneGroupInstances[i]->GetName() == name)
+		if (m_dBoneGroupInstances[i]->GetSkeletonPtr() == skeleton && m_dBoneGroupInstances[i]->GetName() == name)
 		{
 			return i;
 		}
@@ -1107,7 +1107,7 @@ void TBoneGroupManager::GetAttachedBoneGroupInstances(HavokAnimationAPI::THavokS
 	indices.Clear();
 	for (int i = m_dBoneGroupInstances.Length() - 1; i >= 0; --i)
 	{
-		if (m_dBoneGroupInstances[i]->GetSkeleton() == skeleton)
+		if (m_dBoneGroupInstances[i]->GetSkeletonPtr() == skeleton)
 			indices.Add(i);
 	}
 }
@@ -1178,8 +1178,8 @@ void TBoneGroupManager::GetBoneGroupDebugInfo(TArray<TSkeletonBoneGroupsDebugInf
 		for (int j = m_dBoneGroupInstances[i]->GetBoneInstances().Length() - 1; j >= 0; --j)
 		{
 			TBoneDebugInfo bone;
-			bone.m_name = m_dBoneGroupInstances[i]->GetBoneInstances()[j].GetName().ToString();
-			bone.m_index = m_dBoneGroupInstances[i]->GetBoneInstances()[j].GetIndex();
+			bone.m_name = m_dBoneGroupInstances[i]->GetBoneInstances()[j].GetBoneName().ToString();
+			bone.m_index = m_dBoneGroupInstances[i]->GetBoneInstances()[j].GetBoneIndex();
 			boneGroup.m_dBones.Add(bone);
 		}
 		int index = -1;
@@ -1241,18 +1241,18 @@ const int TBoneGroupManager::CreateBoneGroupInstance(int group, HavokAnimationAP
 			created.Add(instance);
 		}
 		m_dBoneGroupInstances.Add(instance);
-		for (int i = GetBoneGroupSkeletonData(skeletonData).GetBoneGroup(current).GetBoneGroupRefs().Length() - 1; i >= 0; --i)
+		for (int i = GetBoneGroupSkeletonData(skeletonData).GetBoneGroup(current).GetBoneGroupRefNames().Length() - 1; i >= 0; --i)
 		{
-			if (GetBoneGroupInstanceHandle(GetBoneGroupSkeletonData(skeletonData).GetBoneGroup(current).GetBoneGroupRefs()[i].GetName(), skeleton) == -1)
+			if (GetBoneGroupInstanceHandle(GetBoneGroupSkeletonData(skeletonData).GetBoneGroup(current).GetBoneGroupRefNames()[i].GetName(), skeleton) == -1)
 			{
-				int refGroup = GetBoneGroupSkeletonData(skeletonData).GetBoneGroupHandle(GetBoneGroupSkeletonData(skeletonData).GetBoneGroup(current).GetBoneGroupRefs()[i].GetName());
+				int refGroup = GetBoneGroupSkeletonData(skeletonData).GetBoneGroupHandle(GetBoneGroupSkeletonData(skeletonData).GetBoneGroup(current).GetBoneGroupRefNames()[i].GetName());
 				if (refGroup != -1)
 				{
 					queue.Add(refGroup);
 				}
 				else
 				{
-					Warning(WARNING_Scripting, TString("Using undefined bone group %s to create bone group instance %s ", GetBoneGroupSkeletonData(skeletonData).GetBoneGroup(current).GetBoneGroupRefs()[i].GetName().ToCharPtr(), GetBoneGroupSkeletonData(skeletonData).GetBoneGroup(group).GetName().ToCharPtr()));
+					Warning(WARNING_Scripting, TString("Using undefined bone group %s to create bone group instance %s ", GetBoneGroupSkeletonData(skeletonData).GetBoneGroup(current).GetBoneGroupRefNames()[i].GetName().ToCharPtr(), GetBoneGroupSkeletonData(skeletonData).GetBoneGroup(group).GetName().ToCharPtr()));
 				}
 			}
 		}

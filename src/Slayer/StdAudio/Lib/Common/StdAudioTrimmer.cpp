@@ -1,3 +1,7 @@
+// include: c:\slayer\PC
+#ifdef _XBOX
+#include "Slayer/Standard/TXMLPropertyFormatter.h" // FUNCTION: SHH360 0x82bdb4b0 static ValidateName
+#endif
 #include "../../StdAudioFilter.h"
 #include "../../StdAudioPatch.h"
 #include "StdAudioProperty.h"
@@ -7,10 +11,6 @@ namespace
 const float defaultTrimmerValue = 0.0f;
 const float defaultTrimmerVelocity = 0.025f;
 }
-
-
-
-
 
 
 

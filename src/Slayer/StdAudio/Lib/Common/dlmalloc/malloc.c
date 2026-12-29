@@ -510,7 +510,7 @@ static void* audio_mmap(size_t size) // FUNCTION: SHH 0x10c77100 static audio_mm
 }
 
 // Inferred name for the studio's backing-store release operation.
-static int audio_munmap(void* base, size_t size) // FUNCTION: SHH 0x10c77690 static audio_munmap
+static int audio_munmap(void* base, size_t size) // FUNCTION: SHH 0x10c77690 static audio_munmap // FUNCTION: SHH360 0x82be9eb0 static audio_munmap // Xbox symbol StdAudioSlayerMunmap.
 {
 	StdFree(base);
 	return 0;
@@ -2430,7 +2430,7 @@ static int audio_munmap(void* base, size_t size) // FUNCTION: SHH 0x10c77690 sta
 
 
 
-static malloc_segment* segment_holding(malloc_state* m, char* addr) // FUNCTION: SHH 0x10c783f0 static segment_holding
+static malloc_segment* segment_holding(malloc_state* m, char* addr) // FUNCTION: SHH 0x10c783f0 static segment_holding // FUNCTION: SHH360 0x82be9ee0 static segment_holding
 {
 	malloc_segment* sp = &m->seg;
 	for (;;)
@@ -2784,7 +2784,7 @@ static int has_segment_link(malloc_state* m, malloc_segment* ss) // FUNCTION: SH
 
 
 
-static int init_mparams() // FUNCTION: SHH 0x10c771e0 static init_mparams
+static int init_mparams() // FUNCTION: SHH 0x10c771e0 static init_mparams // FUNCTION: SHH360 0x82be9f50 static init_mparams
 {
 	if (mparams.page_size == 0)
 	{
@@ -2874,7 +2874,7 @@ static int init_mparams() // FUNCTION: SHH 0x10c771e0 static init_mparams
 
 
 
-static int change_mparam(int param_number, int value) // FUNCTION: SHH 0x10c7c2a0 static change_mparam
+static int change_mparam(int param_number, int value) // FUNCTION: SHH 0x10c7c2a0 static change_mparam // FUNCTION: SHH360 0x82be9fe8 static change_mparam
 {
 	size_t val = (size_t)value;
 	init_mparams();
@@ -3266,7 +3266,7 @@ static int change_mparam(int param_number, int value) // FUNCTION: SHH 0x10c7c2a
 
 
 
-static void internal_malloc_stats(malloc_state* m) // FUNCTION: SHH 0x10c7c060 static internal_malloc_stats
+static void internal_malloc_stats(malloc_state* m) // FUNCTION: SHH 0x10c7c060 static internal_malloc_stats // FUNCTION: SHH360 0x82bea090 static internal_malloc_stats
 {
 	if (!PREACTION(m))
 	{
@@ -3596,12 +3596,12 @@ static void internal_malloc_stats(malloc_state* m) // FUNCTION: SHH 0x10c7c060 s
 
 
 // The audio build routes direct mappings through the same backing pool.
-static void* audio_direct_mmap(size_t size) // FUNCTION: SHH 0x10c78570 static audio_direct_mmap
+static void* audio_direct_mmap(size_t size) // FUNCTION: SHH 0x10c78570 static audio_direct_mmap // FUNCTION: SHH360 0x82be9ea8 static audio_direct_mmap // Xbox symbol StdAudioSlayerDirectMMap.
 {
 	return audio_mmap(size);
 }
 
-static void* mmap_alloc(malloc_state* m, size_t nb) // FUNCTION: SHH 0x10c78440 static mmap_alloc
+static void* mmap_alloc(malloc_state* m, size_t nb) // FUNCTION: SHH 0x10c78440 static mmap_alloc // FUNCTION: SHH360 0x82bea1a8 static mmap_alloc
 {
 	size_t mmsize = granularity_align(nb + (6 * SIZE_T_SIZE) + CHUNK_ALIGN_MASK);
 	if (mmsize > nb)
@@ -3718,7 +3718,7 @@ static void init_top(malloc_state* m, malloc_chunk* p, unsigned int psize) // FU
 
 
 
-static void init_bins(malloc_state* m) // FUNCTION: SHH 0x10c774b0 static init_bins
+static void init_bins(malloc_state* m) // FUNCTION: SHH 0x10c774b0 static init_bins // FUNCTION: SHH360 0x82bea328 static init_bins
 {
 	unsigned int i;
 	for (i = 0; i < NSMALLBINS; ++i)
@@ -4289,7 +4289,7 @@ static void init_bins(malloc_state* m) // FUNCTION: SHH 0x10c774b0 static init_b
 
 
 
-static void* prepend_alloc(malloc_state* m, char* newbase, char* oldbase, // FUNCTION: SHH 0x10c78590 static prepend_alloc
+static void* prepend_alloc(malloc_state* m, char* newbase, char* oldbase, // FUNCTION: SHH 0x10c78590 static prepend_alloc // FUNCTION: SHH360 0x82bea350 static prepend_alloc
 	size_t nb)
 {
 	mchunkptr p = align_as_chunk(newbase);
@@ -4329,7 +4329,7 @@ static void* prepend_alloc(malloc_state* m, char* newbase, char* oldbase, // FUN
 	return chunk2mem(p);
 }
 
-static void add_segment(malloc_state* m, char* tbase, size_t tsize, unsigned int mmapped) // FUNCTION: SHH 0x10c78cc0 static add_segment
+static void add_segment(malloc_state* m, char* tbase, size_t tsize, unsigned int mmapped) // FUNCTION: SHH 0x10c78cc0 static add_segment // FUNCTION: SHH360 0x82bea878 static add_segment
 {
 
 	char* old_top = (char*)m->top;
@@ -4576,7 +4576,7 @@ static void* sys_alloc(malloc_state* m, size_t nb) // FUNCTION: SHH 0x10c77ca0 s
 	return 0;
 }
 
-static size_t release_unused_segments(malloc_state* m) // FUNCTION: SHH 0x10c7ae40 static release_unused_segments
+static size_t release_unused_segments(malloc_state* m) // FUNCTION: SHH 0x10c7ae40 static release_unused_segments // FUNCTION: SHH360 0x82beaec0 static release_unused_segments
 {
 	size_t released = 0;
 	malloc_segment* pred = &m->seg;
@@ -4621,7 +4621,7 @@ static size_t release_unused_segments(malloc_state* m) // FUNCTION: SHH 0x10c7ae
 	return released;
 }
 
-static int sys_trim(malloc_state* m, size_t pad) // FUNCTION: SHH 0x10c7ac00 static sys_trim
+static int sys_trim(malloc_state* m, size_t pad) // FUNCTION: SHH 0x10c7ac00 static sys_trim // FUNCTION: SHH360 0x82beb118 static sys_trim
 {
 	size_t released = 0;
 	if (pad < MAX_REQUEST && is_initialized(m))
@@ -4675,7 +4675,7 @@ static int sys_trim(malloc_state* m, size_t pad) // FUNCTION: SHH 0x10c7ac00 sta
 	return released != 0;
 }
 
-static void* tmalloc_large(malloc_state* m, size_t nb) // FUNCTION: SHH 0x10c791c0 static tmalloc_large
+static void* tmalloc_large(malloc_state* m, size_t nb) // FUNCTION: SHH 0x10c791c0 static tmalloc_large // FUNCTION: SHH360 0x82beb280 static tmalloc_large
 {
 	malloc_tree_chunk* v = 0;
 	size_t rsize = -nb;
@@ -4761,7 +4761,7 @@ static void* tmalloc_large(malloc_state* m, size_t nb) // FUNCTION: SHH 0x10c791
 	return 0;
 }
 
-static void* tmalloc_small(malloc_state* m, size_t nb) // FUNCTION: SHH 0x10c79b40 static tmalloc_small
+static void* tmalloc_small(malloc_state* m, size_t nb) // FUNCTION: SHH 0x10c79b40 static tmalloc_small // FUNCTION: SHH360 0x82beb8b0 static tmalloc_small
 {
 	malloc_tree_chunk* t, *v;
 	size_t rsize;
@@ -5022,7 +5022,7 @@ static void* internal_memalign(malloc_state* m, size_t alignment, size_t bytes) 
 
 
 
-static void** ialloc(malloc_state* m, size_t n_elements, size_t* sizes, int opts, void** chunks) // FUNCTION: SHH 0x10c7bcd0 static ialloc
+static void** ialloc(malloc_state* m, size_t n_elements, size_t* sizes, int opts, void** chunks) // FUNCTION: SHH 0x10c7bcd0 static ialloc // FUNCTION: SHH360 0x82bed0e8 static ialloc
 {
 	size_t element_size;
 	size_t contents_size;
@@ -5598,7 +5598,7 @@ static void** ialloc(malloc_state* m, size_t n_elements, size_t* sizes, int opts
 
 
 
-static malloc_state* init_user_mstate(char* tbase, unsigned int tsize) // FUNCTION: SHH 0x10c772b0 static init_user_mstate
+static malloc_state* init_user_mstate(char* tbase, unsigned int tsize) // FUNCTION: SHH 0x10c772b0 static init_user_mstate // FUNCTION: SHH360 0x82bebbe8 static init_user_mstate
 {
 	malloc_chunk* mn;
 	size_t msize = pad_request(sizeof(malloc_state));

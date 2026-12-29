@@ -127,7 +127,7 @@ static void PushSpawnStack(IObject* pObject) // FUNCTION: SHH 0x10212d50 static 
 	ASSERTMSG(s_nSpawnStack < MAX_SPAWN_RECURSE, "You appear to have an infinite spawn recursion!");
 	s_SpawnStack[s_nSpawnStack++] = pObject;
 }
-static void PopSpawnStack() // FUNCTION: SHH 0x10212e10 static PopSpawnStack
+static void PopSpawnStack() // FUNCTION: SHH 0x10212e10 static PopSpawnStack // FUNCTION: SHH360 0x82315780 static PopSpawnStack // Xbox symbol L_PopSpawn.
 {
 	ASSERT(s_nSpawnStack);
 	s_nSpawnStack--;
@@ -855,7 +855,7 @@ IObject* TGO::Object_Spawn(TTypeInfoPrim id, IObject* pOwner, const TMatrix4& ma
 
 
 
-static IObject* Object_Spawn_Internal(TScriptDef* pDef, IObject* pOwner, const TMatrix4& matrix) // FUNCTION: SHH 0x10212c80 static Object_Spawn_Internal
+static IObject* Object_Spawn_Internal(TScriptDef* pDef, IObject* pOwner, const TMatrix4& matrix) // FUNCTION: SHH 0x10212c80 static Object_Spawn_Internal // FUNCTION: SHH360 0x823162c8 static Object_Spawn_Internal // Xbox symbol L_ObjectSpawn.
 {
 	IObject* pObject = (IObject*)TInstanceManager::CreateInstance(pDef);
 	if (!pObject)

@@ -9276,7 +9276,7 @@ void TExampleConsoleDisplay::CreateElements() // FUNCTION: SHH 0x10184890 // FUN
 
 
 
-void TConsoleDebugDisplayGamma::DrawDebugInfo(const TRectangle& rect, const TVector2& textExtent) // FUNCTION: SHH 0x10185820 // STUB: SHH360 0x822cdef0
+void TConsoleDebugDisplayGamma::DrawDebugInfo(const TRectangle& rect, const TVector2& textExtent) // FUNCTION: SHH 0x10185820 // FUNCTION: SHH360 0x822cdef0
 {
 	TVector2 offset(0.0f, 0.0f);
 	static TString buf;

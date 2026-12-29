@@ -176,7 +176,7 @@ void TXboxAchievementsManager::Init(unsigned long dwUserIndex) // FUNCTION: SHH3
 
 }
 
-void TXboxAchievementsManager::Tick() // STUB: SHH360 0x82c5a4c0 // The pending and incomplete status comparisons are not combined.
+void TXboxAchievementsManager::Tick() // FUNCTION: SHH360 0x82c5a4c0
 {
 
 
@@ -185,45 +185,45 @@ void TXboxAchievementsManager::Tick() // STUB: SHH360 0x82c5a4c0 // The pending 
 		WriteAchievements();
 	}
 
-	DWORD dwResult;
-	DWORD dwReturnCount;
+
+
 
 	if (m_pWriteOverlappedIOStruct)
 	{
 		if (XHasOverlappedIoCompleted(m_pWriteOverlappedIOStruct))
 		{
+			DWORD dwResult;
+			DWORD dwStatus = XGetOverlappedResult(m_pWriteOverlappedIOStruct, &dwResult, TRUE);
 
-			dwResult = XGetOverlappedResult(m_pWriteOverlappedIOStruct, &dwReturnCount, TRUE);
-
-			if (dwResult == ERROR_SUCCESS)
+			switch (dwStatus)
 			{
-				StopWriting();
-			}
-			else
-			{
-				switch (dwResult)
+			case ERROR_IO_PENDING:
+			case ERROR_IO_INCOMPLETE:
 				{
-				case ERROR_IO_INCOMPLETE:
-				case ERROR_IO_PENDING:
-					break;
-
-				default:
-					{
-						XGetOverlappedExtendedError(m_pWriteOverlappedIOStruct);
-						StopWriting();
-					}
-					break;
+					// RULE-EXCEPTION: R17, the debug build stores 1 in a at +0xB4.
+					// The write remains pending.
+					int a = 1;
 				}
+				break;
+			case ERROR_SUCCESS:
+				StopWriting();
+				break;
+
+			default:
+				{
+					DWORD dwExStatus = XGetOverlappedExtendedError(m_pWriteOverlappedIOStruct);
+					StopWriting();
+				}
+				break;
 			}
 		}
 	}
-
 	if (m_pEnumOverlappedIOStruct)
 	{
 
+		DWORD dwReturnCount;
 
-		dwResult = XGetOverlappedResult(m_pEnumOverlappedIOStruct, &dwReturnCount, FALSE);
-		if (dwResult == ERROR_SUCCESS)
+		if (XGetOverlappedResult(m_pEnumOverlappedIOStruct, &dwReturnCount, FALSE) == ERROR_SUCCESS)
 		{
 			m_dwAchievementCount = dwReturnCount;
 
@@ -531,7 +531,7 @@ void TXboxUserManager::Init() // FUNCTION: SHH360 0x82c56cf8
 
 
 
-void TXboxUserManager::Tick() // STUB: SHH360 0x82c5a588 // The compiler removes the two ignored Live notifications.
+void TXboxUserManager::Tick() // FUNCTION: SHH360 0x82c5a588
 {
 	DWORD dwNotificationID;
 	ULONG_PTR ulParam;
@@ -566,52 +566,52 @@ void TXboxUserManager::Tick() // STUB: SHH360 0x82c5a588 // The compiler removes
 
 			break;
 
-
-
-
 		case XN_SYS_UI:
-			if (ulParam)
 			{
-				m_bShowingUserSelection = true;
-				m_pInterface->OnGuideActivated();
-			}
-			else
-			{
-				m_bShowingUserSelection = false;
-				m_pInterface->OnGuideDeactivated();
-			}
+				BOOL fShow = (BOOL)ulParam;
 
-			break;
-
-		case XN_LIVE_CONNECTIONCHANGED:
+				if (fShow)
+				{
+					m_bShowingUserSelection = true;
+					m_pInterface->OnGuideActivated();
+				}
+				else
+				{
+					m_bShowingUserSelection = false;
+					m_pInterface->OnGuideDeactivated();
+				}
+			}
 			break;
 
 		case XN_LIVE_LINK_STATE_CHANGED:
+			{
+				BOOL bLiveState = (BOOL)ulParam;
+				int a = 1; // RULE-EXCEPTION: R17, the debug build stores 1 in a at +0x1AC.
+			}
 			break;
-
-
-
-
-
-
 
 		case XN_XMP_STATECHANGED:
-			if (ulParam)
 			{
-				m_pInterface->OnCustomMusicStarted();
-			}
-			else
-			{
-				m_pInterface->OnCustomMusicStopped();
+				BOOL fCustomMusicActive = (BOOL)ulParam;
+
+				if (fCustomMusicActive)
+				{
+					m_pInterface->OnCustomMusicStarted();
+				}
+				else
+				{
+					m_pInterface->OnCustomMusicStopped();
+				}
 			}
 			break;
-
-		default:
+		case XN_LIVE_CONNECTIONCHANGED:
+			{
+				HRESULT hrLiveConnection = (HRESULT)ulParam;
+				int a = XONLINE_S_LOGON_CONNECTION_ESTABLISHED; // RULE-EXCEPTION: R17, the debug build records this status at +0x21C.
+			}
 			break;
 		}
 	}
-
-
 
 	m_achievements.Tick();
 }
@@ -878,11 +878,11 @@ int TXboxSettingsManager::GetThumbstickControl(int userIndex) // FUNCTION: SHH36
 
 TXboxSessionStorageProcess::TXboxSessionStorageProcess(TXboxSessionStorageManager* pManager) : m_eReturnCode(SRC_Ready), m_lastError(0) // FUNCTION: SHH360 0x82c571d0
 {
+
+	++nextProcessId;
+
+	m_processId = nextProcessId;
 	m_pManager = pManager;
-	m_processId = ++nextProcessId;
-
-
-
 }
 
 void TXboxSessionStorageProcess::OnProcessStart() // FUNCTION: SHH360 0x82c57208
@@ -1420,7 +1420,7 @@ void TXboxGetContentListProcess::PostProcessCleanup() // FUNCTION: SHH360 0x82c5
 
 
 
-TXboxGetContentProcess::TXboxGetContentProcess(TXboxSessionStorageManager* pManager) : TXboxSessionStorageProcess(pManager), m_pContentData(0), m_listSize(0) // STUB: SHH360 0x82c57fe0 // The inlined content list constructor schedules the manager store differently.
+TXboxGetContentProcess::TXboxGetContentProcess(TXboxSessionStorageManager* pManager) : TXboxSessionStorageProcess(pManager), m_pContentData(0), m_listSize(0) // FUNCTION: SHH360 0x82c57fe0
 {
 	m_pContentListProcess = new TXboxGetContentListProcess(pManager);
 }
@@ -1482,7 +1482,7 @@ void TXboxGetContentProcess::Tick() // FUNCTION: SHH360 0x82c581a8
 
 
 
-TXboxGetPreviewsProcess::TXboxGetPreviewsProcess(TXboxSessionStorageManager* pManager) : TXboxSessionStorageProcess(pManager), m_listSize(0) // STUB: SHH360 0x82c5b628 // The inlined content list constructor schedules the manager store differently.
+TXboxGetPreviewsProcess::TXboxGetPreviewsProcess(TXboxSessionStorageManager* pManager) : TXboxSessionStorageProcess(pManager), m_listSize(0) // FUNCTION: SHH360 0x82c5b628
 {
 	m_pContentListProcess = new TXboxGetContentListProcess(pManager);
 }

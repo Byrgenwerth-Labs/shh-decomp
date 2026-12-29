@@ -1,3 +1,7 @@
+// include: c:\slayer\PC
+#ifdef _XBOX
+#include "Slayer/Standard/TXMLPropertyFormatter.h" // FUNCTION: SHH360 0x82bda7a0 static ValidateName
+#endif
 #include "../../StdAudioCue.h"
 #include "../../StdAudioEvent.h"
 #include "../../StdAudioContext.h"
@@ -11,10 +15,6 @@ namespace
 // Inferred name for the time returned when no child is playing.
 const double s_UnknownTime = -1.0;
 }
-
-
-
-
 
 
 

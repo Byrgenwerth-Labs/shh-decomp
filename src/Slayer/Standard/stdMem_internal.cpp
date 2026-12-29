@@ -160,57 +160,57 @@ unsigned int index_small(unsigned int size) // FUNCTION: SHH360 0x827ddf20
 
 
 
-unsigned int index_large(unsigned int size) // STUB: SHH360 0x827ddf28 // The compiler combines the leading-bit shifts in a different order.
+unsigned int index_large(unsigned int size) // FUNCTION: SHH360 0x827ddf28
 {
 
-
 	if (size >= 0xe00000)
+	{
 		return 95;
-
-	// Normalize the leading bit, then select one of four subdivisions.
-	unsigned int x = size >> 8;
-	unsigned int shift = ((x - 256) >> 16) & 8;
-	x <<= shift;
-	unsigned int n = shift;
-	shift = ((x - 4096) >> 16) & 4;
-	x <<= shift;
-	n += shift;
-	shift = ((x - 16384) >> 16) & 2;
-	x <<= shift;
-	n += shift;
-	x >>= 14;
-	unsigned int index = 13 - n + (x & ~(x >> 1));
-	return ((index + 8) << 2) + ((size >> (index + 6)) & 3);
+	}
+	else
+	{
+		unsigned int bit_pos;
+		unsigned int bucket_index;
+		unsigned int n;
+		unsigned int x = size >> 8;
 
 
 
 
+		// Normalize the leading bit, then select one of four subdivisions.
+		n = ((x - 256) >> 16) & 8;
+		x <<= n;
+		bit_pos = ((x - 4096) >> 16) & 4;
+		n += bit_pos;
+		x <<= bit_pos;
+		bit_pos = ((x - 16384) >> 16) & 2;
+		n += bit_pos;
+		x = (x << bit_pos) >> 14;
+		bit_pos = 13 - n + (x & ~(x >> 1));
 
+		bucket_index = (bit_pos << 2) + 32 + ((size >> (bit_pos + 6)) & 3);
 
-
-
-
-
-
+		return bucket_index;
+	}
 }
 
 
 
-void cache_link_head(THeap* heap, TBlock* block, unsigned int block_size) // STUB: SHH360 0x827ddfa0 // The tagged heap pointer uses a different register.
+void cache_link_head(THeap* heap, TBlock* block, unsigned int block_size) // FUNCTION: SHH360 0x827ddfa0
 {
-
-
-
-	unsigned int index = index_vsmall(block_size);
 	inuse_block_set_type(block, BLOCK_CACHED);
+
 	block->m_pInuseHeap = inuse_heap(heap, 0);
-	block->m_inuse.m_pNextVSmall = heap->m_pVSmallCache[index];
-	heap->m_pVSmallCache[index] = block;
+	unsigned int bucket_index = index_vsmall(block_size);
+	TBlock** vsmall_bucket = &heap->m_pVSmallCache[bucket_index];
+	block->m_inuse.m_pNextVSmall = *vsmall_bucket;
+
+
+
+
+
+	*vsmall_bucket = block;
 	++heap->m_cacheCount;
-
-
-
-
 }
 
 
@@ -305,32 +305,32 @@ void bucket_link_temp(THeap* heap, TBlock* block, unsigned int block_size) // FU
 
 
 
-	TFree* bucket = &heap->m_tempBucket;
-	TFree* next = bucket->m_pHead;
-	TFree* prev = bucket;
-	if (bucket != next)
+	TFree* prev = &heap->m_tempBucket;
+	TFree* next = prev->m_pHead;
+	if (prev != next)
 	{
-		if (block_size < bucket->m_pTailBlock->m_size)
-			next = bucket;
+		if (block_size < prev->m_pTailBlock->m_size)
+		{
+			next = prev;
+		}
 		else
+		{
+
 			while (block_size < reinterpret_cast<TBlock*>(next)->m_size)
+			{
 				next = next->m_pNext;
+			}
+		}
 		prev = next->m_pPrev;
 	}
 	block->m_free.m_pNext = next;
 	block->m_free.m_pPrev = prev;
 	prev->m_pNextBlock = block;
 	next->m_pPrevBlock = block;
+
+
+
 	++heap->m_tempCount;
-
-
-
-
-
-
-
-
-
 }
 
 
@@ -338,41 +338,41 @@ void bucket_link_sorted(THeap* heap, TBlock* block, TFree* next, TFree* prev, un
 {
 
 
-
-
-
-
-
 	block->m_free.m_pNext = next;
 	block->m_free.m_pPrev = prev;
 	prev->m_pNextBlock = block;
 	next->m_pPrevBlock = block;
-	++heap->m_bucketCount;
 
-	heap->m_sortedMask[sorted_mask_index(bucket_index)] |= sorted_mask_bit(bucket_index);
+
+
+	++heap->m_bucketCount;
+	unsigned int mask_index = sorted_mask_index(bucket_index);
+	unsigned int mask_bit = sorted_mask_bit(bucket_index);
+
+	heap->m_sortedMask[mask_index] |= mask_bit;
 }
 
 
 void bucket_unlink(THeap* heap, const TBlock* block) // FUNCTION: SHH360 0x827de170
 {
 
+	TBlock* next_block = block->m_free.m_pNextBlock;
+	TBlock* prev_block = block->m_free.m_pPrevBlock;
 
-	TFree* prev = block->m_free.m_pPrev;
-	TFree* next = block->m_free.m_pNext;
+	next_block->m_free.m_pPrevBlock = prev_block;
+	prev_block->m_free.m_pNextBlock = next_block;
 
-	next->m_pPrev = prev;
-	prev->m_pNext = next;
 
 	if (block > heap->m_blocks.m_pHigh)
+	{
+
 		--heap->m_tempCount;
+	}
 	else
+	{
+
 		--heap->m_bucketCount;
-
-
-
-
-
-
+	}
 }
 
 
@@ -583,19 +583,19 @@ TBlock* block_split_free_into_free_inuse(THeap* heap, TBlock* block, unsigned in
 
 
 
+	TBlock* free_block = block;
+	unsigned int free_block_size = free_block->m_size - inuse_block_size;
+	TBlock* inuse_block = block_next(free_block, free_block_size);
+	free_block->m_size = free_block_size;
+	bucket_link_temp(heap, free_block, free_block_size);
+	inuse_block->m_inuse.m_prevSize = inuse_prev_size(free_block_size, BLOCK_NORMAL);
+	inuse_block->m_size = inuse_block_size;
+	inuse_block->m_pInuseHeap = inuse_heap(heap, 0);
+	TBlock* next_block = block_next(inuse_block, inuse_block_size);
 
-	unsigned int free_size = block->m_size - inuse_block_size;
-	TBlock* inuse = block_next(block, free_size);
-	block->m_size = free_size;
-	bucket_link_temp(heap, block, free_size);
+	update_inuse_prev_size(next_block, inuse_block_size);
 
-	inuse->m_inuse.m_prevSize = inuse_prev_size(free_size, BLOCK_NORMAL);
-	inuse->m_size = inuse_block_size;
-	inuse->m_pInuseHeap = inuse_heap(heap, 0);
-	update_inuse_prev_size(block_next(inuse, inuse_block_size), inuse_block_size);
-
-	return inuse;
-
+	return inuse_block;
 }
 
 
@@ -664,263 +664,263 @@ TBlock* block_split_inuse_into_free_inuse(THeap* heap, TBlock* block, unsigned i
 }
 
 
-void block_sort(THeap* heap, TBlock* block, unsigned int block_size) // STUB: SHH360 0x827de548 // The bucket cursor and predecessor use different registers.
+void block_sort(THeap* heap, TBlock* block, unsigned int block_size) // FUNCTION: SHH360 0x827de548
 {
-
-	unsigned int index;
+	unsigned int bucket_index;
 	TFree* next;
 	TFree* prev;
 	if (block_size < 256)
 	{
-		index = index_small(block_size);
-		prev = &heap->m_sortedBucket[index];
+		bucket_index = index_small(block_size);
+		prev = &heap->m_sortedBucket[bucket_index];
 		next = prev->m_pHead;
 	}
 	else
 	{
-		index = index_large(block_size);
-		TFree* bucket = &heap->m_sortedBucket[index];
-		next = bucket->m_pHead;
-		prev = bucket;
-		if (bucket != next)
+		bucket_index = index_large(block_size);
+		prev = &heap->m_sortedBucket[bucket_index];
+		next = prev->m_pHead;
+		if (prev != next)
 		{
-			if (block_size < bucket->m_pTailBlock->m_size)
-				next = bucket;
+			if (block_size < prev->m_pTailBlock->m_size)
+			{
+				next = prev;
+			}
 			else
+			{
+
 				while (block_size < reinterpret_cast<TBlock*>(next)->m_size)
+				{
 					next = next->m_pNext;
+				}
+			}
 			prev = next->m_pPrev;
 		}
 	}
-
-	bucket_link_sorted(heap, block, next, prev, index);
-
-
-
-
+	bucket_link_sorted(heap, block, next, prev, bucket_index);
 }
 
 
-TBlock* block_search_temp(THeap* heap, unsigned int cooked_size) // STUB: SHH360 0x827de620 // The temporary block search has different branch and register ordering.
+TBlock* block_search_temp(THeap* heap, unsigned int cooked_size) // FUNCTION: SHH360 0x827de620
 {
-	TFree* bucket = &heap->m_tempBucket;
-	for (TBlock* block = bucket->m_pTailBlock; &block->m_free != bucket; block = block->m_free.m_pPrevBlock)
+	TFree* temp_bucket = &heap->m_tempBucket;
+	for (TBlock* temp_block = temp_bucket->m_pTailBlock; &temp_block->m_free != temp_bucket; temp_block = temp_block->m_free.m_pPrevBlock)
 	{
-		unsigned int size = block->m_size;
-		if (size >= cooked_size)
+		unsigned int temp_block_size = temp_block->m_size;
+		if (temp_block_size >= cooked_size)
 		{
-			bucket_unlink(heap, block);
-			unsigned int remainder = size - cooked_size;
-			if (remainder < sizeof(TBlock))
-				block_convert_free_into_inuse(heap, block, size, remainder ? BLOCK_EFRAG : 0);
-			else
-				block = block_split_free_into_free_inuse(heap, block, cooked_size);
+			unsigned int free_block_size = temp_block_size - cooked_size;
+			bucket_unlink(heap, temp_block);
+			if (free_block_size < sizeof(TBlock))
+			{
 
-			return block;
+				unsigned int efrag_status = (free_block_size != 0) * BLOCK_EFRAG;
+				block_convert_free_into_inuse(heap, temp_block, temp_block_size, efrag_status);
+			}
+			else
+			{
+
+				temp_block = block_split_free_into_free_inuse(heap, temp_block, cooked_size);
+			}
+			return temp_block;
 		}
 	}
-
 	return 0;
-
-
-
-
-
 }
 
 
-TBlock* block_find(THeap* heap, unsigned int raw_size) // STUB: SHH360 0x827dedc8 // The cache retry and bucket search still emit four extra instructions.
+TBlock* block_find(THeap* heap, unsigned int raw_size) // FUNCTION: SHH360 0x827dedc8
 {
+
 	unsigned int cooked_size = raw_to_cooked(raw_size);
-	TBlock* block;
-	unsigned int index;
-	bool small;
+	bool is_small_request;
 	if (heap->m_bucketCount + heap->m_cacheCount)
 	{
-		small = cooked_size < 256;
-		if (small)
+		unsigned int bucket_index;
+		is_small_request = cooked_size < 256;
+		if (is_small_request)
 		{
 			if (cooked_size <= heap->m_vsmallThreshold && heap->m_cacheCount)
 			{
-				block = cache_get_head(heap, cooked_size);
-				if (block)
-					return block;
+
+				TBlock* vsmall_block = cache_get_head(heap, cooked_size);
+				if (vsmall_block)
+				{
+
+					return vsmall_block;
+				}
 			}
 
-search_small:
-			index = index_small(cooked_size);
-			block = bucket_get_tail(heap, &heap->m_sortedBucket[index]);
-			if (block)
+retry_small_request:
+			bucket_index = index_small(cooked_size);
+			TFree* small_bucket = &heap->m_sortedBucket[bucket_index];
+			TBlock* small_block = bucket_get_tail(heap, small_bucket);
+			if (small_block)
 			{
-				block_convert_free_into_inuse(heap, block, cooked_size, 0);
-				return block;
+				block_convert_free_into_inuse(heap, small_block, cooked_size, 0);
+
+				return small_block;
 			}
+
 		}
 		else
 		{
 			if (heap->m_cacheCount)
+			{
 				cache_empty(heap);
-			index = index_large(cooked_size);
+			}
+			bucket_index = index_large(cooked_size);
 		}
 
-		TFree* unsorted = &heap->m_unsortedBucket;
-		while ((block = bucket_get_tail(heap, unsorted)) != 0)
+
+		TBlock* unsorted_block;
+		while ((unsorted_block = bucket_get_tail(heap, &heap->m_unsortedBucket)) != 0)
 		{
-			unsigned int size = block->m_size;
-
-			if (small && block == heap->m_blocks.m_pFrag && block->m_free.m_pPrev == unsorted &&
-				size > cooked_size + sizeof(TBlock))
+			unsigned int unsorted_block_size = unsorted_block->m_size;
+			if (is_small_request && unsorted_block == heap->m_blocks.m_pFrag &&
+				unsorted_block->m_free.m_pPrev == &heap->m_unsortedBucket &&
+				unsorted_block_size > cooked_size + sizeof(TBlock))
 			{
-				heap->m_blocks.m_pFrag = block_split_free_into_inuse_free(heap, block, cooked_size);
-				bucket_unsorted_set(heap, heap->m_blocks.m_pFrag);
-				return block;
+				// Split the last remainder while it is alone in the unsorted bucket.
+
+				TBlock* free_block = block_split_free_into_inuse_free(heap, unsorted_block, cooked_size);
+				heap->m_blocks.m_pFrag = free_block;
+				bucket_unsorted_set(heap, free_block);
+				return unsorted_block;
 			}
 
-			if (size == cooked_size)
+			if (unsorted_block_size == cooked_size)
 			{
-				block_convert_free_into_inuse(heap, block, size, 0);
-				return block;
-			}
 
-			block_sort(heap, block, size);
+				block_convert_free_into_inuse(heap, unsorted_block, unsorted_block_size, 0);
+				return unsorted_block;
+			}
+			else
+			{
+
+				block_sort(heap, unsorted_block, unsorted_block_size);
+			}
 		}
 
-		if (!small)
+		if (!is_small_request)
 		{
-			TFree* bucket = &heap->m_sortedBucket[index];
-			for (block = bucket->m_pTailBlock; &block->m_free != bucket; block = block->m_free.m_pPrevBlock)
+
+
+
+			TFree* large_bucket = &heap->m_sortedBucket[bucket_index];
+			for (TBlock* large_block = large_bucket->m_pTailBlock; &large_block->m_free != large_bucket; large_block = large_block->m_free.m_pPrevBlock)
 			{
-				unsigned int size = block->m_size;
-				if (size >= cooked_size)
+				unsigned int large_block_size = large_block->m_size;
+				if (large_block_size >= cooked_size)
 				{
-					bucket_unlink(heap, block);
-					unsigned int extra = size - cooked_size;
-					if (extra < sizeof(TBlock))
-						block_convert_free_into_inuse(heap, block, size, extra ? BLOCK_EFRAG : 0);
+					unsigned int free_block_size = large_block_size - cooked_size;
+					bucket_unlink(heap, large_block);
+					if (free_block_size < sizeof(TBlock))
+					{
+
+						unsigned int efrag_status = (free_block_size != 0) * BLOCK_EFRAG;
+						block_convert_free_into_inuse(heap, large_block, large_block_size, efrag_status);
+					}
 					else
 					{
-						TBlock* remaining = block_split_free_into_inuse_free(heap, block, cooked_size);
-						bucket_unsorted_set(heap, remaining);
+
+						TBlock* free_block = block_split_free_into_inuse_free(heap, large_block, cooked_size);
+						bucket_unsorted_set(heap, free_block);
 					}
-					return block;
+					return large_block;
 				}
 			}
 		}
 
-		if (index != 95)
+		if (bucket_index != 95)
 		{
-			++index;
-			unsigned int mask_index = sorted_mask_index(index);
-			TFree* buckets = &heap->m_sortedBucket[round_down2(index, 32)];
-			unsigned int mask = heap->m_sortedMask[mask_index] & ~(sorted_mask_bit(index) - 1);
+			// Search the nonempty buckets above the requested size.
 
+			++bucket_index;
+			unsigned int mask_index = sorted_mask_index(bucket_index);
+			unsigned int* mask_ptr = &heap->m_sortedMask[mask_index];
+
+			unsigned int mask = *mask_ptr & ~(sorted_mask_bit(bucket_index) - 1);
+			TFree* bucket_base = &heap->m_sortedBucket[round_down2(bucket_index, 32)];
 			for (;;)
 			{
 				while (!mask)
 				{
-					if (++mask_index == 3)
+					++mask_index;
+					if (mask_index == 3)
+					{
 						break;
-					buckets += 32;
-					mask = heap->m_sortedMask[mask_index];
+					}
+					++mask_ptr;
+					mask = *mask_ptr;
+					bucket_base += 32;
 				}
 				if (!mask)
-					break;
-
-				unsigned int bit = ntz(mask);
-				block = bucket_get_tail(heap, &buckets[bit]);
-				if (block)
 				{
-					unsigned int size = block->m_size;
-					unsigned int extra = size - cooked_size;
-					if (extra < sizeof(TBlock))
-						block_convert_free_into_inuse(heap, block, size, extra ? BLOCK_EFRAG : 0);
+
+					break;
+				}
+				else
+				{
+					unsigned int base_offset = ntz(mask);
+					TBlock* block = bucket_get_tail(heap, &bucket_base[base_offset]);
+					if (block)
+					{
+						unsigned int block_size = block->m_size;
+						unsigned int free_block_size = block_size - cooked_size;
+						if (free_block_size < sizeof(TBlock))
+						{
+
+							unsigned int efrag_status = (free_block_size != 0) * BLOCK_EFRAG;
+							block_convert_free_into_inuse(heap, block, block_size, efrag_status);
+						}
+						else
+						{
+
+							TBlock* free_block = block_split_free_into_inuse_free(heap, block, cooked_size);
+							bucket_unsorted_set(heap, free_block);
+							if (is_small_request)
+							{
+								heap->m_blocks.m_pFrag = free_block;
+							}
+						}
+						return block;
+					}
 					else
 					{
-						TBlock* remaining = block_split_free_into_inuse_free(heap, block, cooked_size);
-						bucket_unsorted_set(heap, remaining);
-						if (small)
-							heap->m_blocks.m_pFrag = remaining;
-					}
-					return block;
-				}
 
-				heap->m_sortedMask[mask_index] &= ~sorted_mask_bit(bit);
-				mask &= ~sorted_mask_bit(bit);
+						unsigned int clear_mask = ~(1U << base_offset);
+						*mask_ptr &= clear_mask;
+						mask &= clear_mask;
+					}
+				}
 			}
 		}
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-	block = heap->m_blocks.m_pLast;
-	if (block->m_size >= cooked_size + sizeof(TBlock))
+	TBlock* last_block = heap->m_blocks.m_pLast;
+	if (last_block->m_size >= cooked_size + sizeof(TBlock))
 	{
-		block_split_last_into_inuse_last(heap, block, cooked_size);
-		return block;
+
+		block_split_last_into_inuse_last(heap, last_block, cooked_size);
+		return last_block;
 	}
-
-	if (heap->m_cacheCount)
+	else if (heap->m_cacheCount)
 	{
+
 		cache_empty(heap);
-		small = true;
-		goto search_small;
+		is_small_request = true;
+		goto retry_small_request;
 	}
-
-	if (heap->m_tempCount)
+	else if (heap->m_tempCount)
 	{
+
 		return block_search_temp(heap, cooked_size);
 	}
+	else
+	{
 
-
-
-	return 0;
-
-
+		return 0;
+	}
 }
 
 
@@ -978,54 +978,54 @@ TBlock* block_find(THeap* heap, unsigned int raw_size, unsigned int offset, unsi
 }
 
 
-TBlock* block_find_temp(THeap* heap, unsigned int raw_size) // STUB: SHH360 0x827df4a8 // Temporary allocation emits two extra instructions.
+TBlock* block_find_temp(THeap* heap, unsigned int raw_size) // FUNCTION: SHH360 0x827df4a8
 {
 	unsigned int cooked_size = raw_to_cooked(raw_size);
-	TBlock* block = 0;
-
 	if (heap->m_tempCount)
-		block = block_search_temp(heap, cooked_size);
-
-	if (!block)
 	{
-		TBlock* high = heap->m_blocks.m_pHigh;
-		unsigned int size = high->m_size;
-		if (high == heap->m_blocks.m_pLast)
+		TBlock* temp_block = block_search_temp(heap, cooked_size);
+		if (temp_block)
 		{
-			if (size >= cooked_size + sizeof(TBlock))
-				block = block_split_last_into_high_inuse_last(heap, high, cooked_size);
+			inuse_block_set_temp(temp_block);
+			return temp_block;
 		}
-		else if (size >= cooked_size)
-		{
-			bucket_unlink(heap, high);
-			unsigned int extra = size - cooked_size;
-			if (extra < sizeof(TBlock))
-			{
-				block_convert_free_into_inuse(heap, high, size, extra ? BLOCK_EFRAG : 0);
-				block = high;
-			}
-			else
-				block = block_split_high_into_high_inuse(heap, high, cooked_size);
-		}
+	}
+	TBlock* high_block = heap->m_blocks.m_pHigh;
 
-		if (!block)
-			block = block_find(heap, raw_size);
+	unsigned int high_block_size = high_block->m_size;
+	if (high_block == heap->m_blocks.m_pLast)
+	{
+
+		if (high_block_size >= cooked_size + sizeof(TBlock))
+		{
+			TBlock* block = block_split_last_into_high_inuse_last(heap, high_block, cooked_size);
+			inuse_block_set_temp(block);
+			return block;
+		}
+	}
+	else if (high_block_size >= cooked_size)
+	{
+		unsigned int free_block_size = high_block_size - cooked_size;
+		bucket_unlink(heap, high_block);
+		if (free_block_size < sizeof(TBlock))
+		{
+			unsigned int efrag_status = (free_block_size != 0) * BLOCK_EFRAG;
+			block_convert_free_into_inuse(heap, high_block, high_block_size, efrag_status);
+		}
+		else
+		{
+			high_block = block_split_high_into_high_inuse(heap, high_block, cooked_size);
+		}
+		inuse_block_set_temp(high_block);
+		return high_block;
 	}
 
+	TBlock* block = block_find(heap, raw_size);
 	if (block)
+	{
 		inuse_block_set_temp(block);
-
+	}
 	return block;
-
-
-
-
-
-
-
-
-
-
 }
 
 
@@ -1168,83 +1168,83 @@ TBlock* block_resize(THeap* heap, TBlock* block, unsigned int cooked_size) // FU
 }
 
 
-void block_consolidate_free(THeap* heap, TBlock* block) // STUB: SHH360 0x827de788 // Adjacent free block consolidation emits two extra instructions.
+void block_consolidate_free(THeap* heap, TBlock* block) // FUNCTION: SHH360 0x827de788
 {
-	unsigned int size = block->m_size;
-	unsigned int prev_size = inuse_block_get_prev_size(block);
-	TBlock* next = block_next(block, size);
+	unsigned int block_size = block->m_size;
+	TBlock* next_block = block_next(block, block_size);
+	unsigned int prev_block_size = inuse_block_get_prev_size(block);
+
 
 	if (block != heap->m_blocks.m_pFirst)
 	{
-		TBlock* prev = block_prev(block, prev_size);
-		if (block_is_free(prev))
+		TBlock* prev_block = block_prev(block, prev_block_size);
+		if (block_is_free(prev_block))
 		{
-			size += prev_size;
-			if (heap->m_pIter == block)
-				heap->m_pIter = prev;
 
-			prev_size = free_block_get_prev_size(prev);
-			bucket_unlink(heap, prev);
-			block = prev;
+
+
+			block_size += prev_block_size;
+			if (block == heap->m_pIter)
+			{
+				heap->m_pIter = prev_block;
+			}
+			prev_block_size = free_block_get_prev_size(prev_block);
+			bucket_unlink(heap, prev_block);
+			block = prev_block;
 		}
-		else if (inuse_block_is_efrag(prev))
+		else if (inuse_block_is_efrag(prev_block))
 		{
-			prev->m_size -= MIN_ALIGN;
-			prev_size -= MIN_ALIGN;
-			size += MIN_ALIGN;
-			prev->m_pInuseHeap = inuse_heap(heap, 0);
-			block = block_next(prev, prev_size);
+			// Return the extra alignment fragment to the free block.
+
+
+
+			unsigned int efrag_size = MIN_ALIGN;
+
+			prev_block->m_size -= efrag_size;
+
+			prev_block->m_pInuseHeap = inuse_heap(heap, 0);
+
+
+
+			prev_block_size -= efrag_size;
+			block_size += efrag_size;
+			block = block_next(prev_block, prev_block_size);
 		}
 	}
-
-	if (next == heap->m_blocks.m_pLast)
+	unsigned int next_block_size = next_block->m_size;
+	if (next_block == heap->m_blocks.m_pLast)
 	{
-		block_set_last(heap, block, size + next->m_size, prev_size);
+
+
+		block_set_last(heap, block, block_size + next_block_size, prev_block_size);
+
 		return;
 	}
-
-	if (block_is_free(next))
+	if (block_is_free(next_block))
 	{
-		size += next->m_size;
-		bucket_unlink(heap, next);
-		if (next == heap->m_blocks.m_pHigh)
+
+
+		block_size += next_block_size;
+		bucket_unlink(heap, next_block);
+		if (next_block == heap->m_blocks.m_pHigh)
+		{
 			heap->m_blocks.m_pHigh = block;
-		next = block_next(block, size);
+		}
+
+		next_block = block_next(block, block_size);
 	}
-
-	block_set_free(block, size, next, prev_size);
-
+	block_set_free(block, block_size, next_block, prev_block_size);
 	if (block > heap->m_blocks.m_pHigh)
-		bucket_link_temp(heap, block, size);
+	{
+		bucket_link_temp(heap, block, block_size);
+	}
 	else
+	{
 		bucket_link_unsorted_head(heap, block);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	}
 
 
 }
-
-
-
-
 
 
 void* block_alloc(THeap* heap, TBlock* block, unsigned int raw_size, unsigned int externalDebugSize) // FUNCTION: SHH360 0x827de940
@@ -1416,95 +1416,95 @@ void remove_chunk(TPool* pool, TChunk* chunk) // FUNCTION: SHH360 0x827deb60
 
 
 
-bool add_chunk(TPool** ppool, unsigned int block_id, unsigned int num_item) // STUB: SHH360 0x827df998 // The first chunk allocation paths use different register assignments.
+bool add_chunk(TPool** ppool, unsigned int block_id, unsigned int num_item) // FUNCTION: SHH360 0x827df998
 {
 	TPool* pool = *ppool;
-	bool first = block_id == 0;
-	if (!num_item && !first)
-		return false;
-
-	unsigned int chunk_size = round_up2(pool->m_itemSize * (num_item - 1) + pool->m_itemLogSize + sizeof(TItem), 4);
-	unsigned int pool_offset = 0;
-	unsigned int size, align, offset;
-	if (first)
+	bool is_prealloc = block_id == 0;
+	if (num_item || is_prealloc)
 	{
-		if (!num_item)
+
+		unsigned int item_size = (num_item - 1) * pool->m_itemSize + (pool->m_itemLogSize + sizeof(TItem));
+		unsigned int chunk_offset = round_up2(item_size, 4);
+		unsigned int pool_offset = 0;
+		unsigned int mem_align_offset, mem_align, mem_size;
+		if (is_prealloc)
 		{
-			size = sizeof(TPool);
-			align = 4;
-			offset = 0;
+			if (!num_item)
+			{
+
+				mem_align_offset = 0;
+				mem_align = 4;
+				mem_size = sizeof(TPool);
+			}
+			else
+			{
+
+				pool_offset = round_up2(chunk_offset + sizeof(TChunk), 4);
+				mem_align_offset = sizeof(TItem);
+				mem_align = pool->m_itemAlign;
+				mem_size = pool_offset + sizeof(TPool);
+			}
 		}
 		else
 		{
-			pool_offset = round_up2(chunk_size + sizeof(TChunk), 4);
-			size = pool_offset + sizeof(TPool);
-			align = pool->m_itemAlign;
-			offset = sizeof(TItem);
+
+			mem_align_offset = sizeof(TItem);
+			mem_align = pool->m_itemAlign;
+			mem_size = chunk_offset + sizeof(TChunk);
+		}
+		TBlock* block = block_find(pool->m_pHeap, mem_size, mem_align_offset, mem_align);
+		if (block)
+		{
+			// The initial allocation holds the pool after the first chunk.
+
+
+
+
+			block_set_pool(block, block_id);
+			void* ptr = block_to_ptr(block);
+			if (is_prealloc)
+			{
+
+				TPool* tmp_pool = pool;
+				pool = reinterpret_cast<TPool*>(static_cast<unsigned char*>(ptr) + pool_offset);
+				*pool = *tmp_pool;
+				*ppool = pool;
+			}
+			if (num_item)
+			{
+
+				TChunk* chunk = reinterpret_cast<TChunk*>(static_cast<unsigned char*>(ptr) + chunk_offset);
+				chunk->m_pPool = pool;
+				chunk->m_pBase = ptr;
+				chunk->m_numItem = num_item;
+
+				chunk->m_pNext = 0;
+				chunk->m_pPrev = pool->m_pChunkTail;
+				if (pool->m_pChunkTail)
+				{
+					pool->m_pChunkTail->m_pNext = chunk;
+				}
+				else
+				{
+					pool->m_pChunkHead = chunk;
+				}
+				pool->m_pChunkTail = chunk;
+				TChunk* prev_tail = chunk->m_pPrev;
+				while (prev_tail)
+				{
+					if (prev_tail->m_pItemTail)
+					{
+						break;
+					}
+					prev_tail = prev_tail->m_pPrev;
+				}
+
+				add_item(pool, chunk, prev_tail);
+			}
+			return true;
 		}
 	}
-	else
-	{
-		size = chunk_size + sizeof(TChunk);
-		align = pool->m_itemAlign;
-		offset = sizeof(TItem);
-	}
-
-	TBlock* block = block_find(pool->m_pHeap, size, offset, align);
-	if (!block)
-		return false;
-
-	block_set_pool(block, block_id);
-	unsigned char* base = static_cast<unsigned char*>(block_to_ptr(block));
-	if (first)
-	{
-		TPool* source = pool;
-		pool = reinterpret_cast<TPool*>(base + pool_offset);
-		*pool = *source;
-		*ppool = pool;
-	}
-
-	if (num_item)
-	{
-		TChunk* chunk = reinterpret_cast<TChunk*>(base + chunk_size);
-		chunk->m_pPool = pool;
-		chunk->m_pBase = base;
-		chunk->m_numItem = num_item;
-		chunk->m_pNext = 0;
-		chunk->m_pPrev = pool->m_pChunkTail;
-		if (pool->m_pChunkTail)
-			pool->m_pChunkTail->m_pNext = chunk;
-		else
-			pool->m_pChunkHead = chunk;
-		pool->m_pChunkTail = chunk;
-
-		TChunk* prev = chunk->m_pPrev;
-		while (prev && !prev->m_pItemTail)
-			prev = prev->m_pPrev;
-		add_item(pool, chunk, prev);
-	}
-
-	return true;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	return false;
 }
 
 

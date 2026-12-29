@@ -10,6 +10,15 @@ enum EStdMemState
 
 extern EStdMemState gStdMemState;
 
+#ifdef _XBOX
+void Mem_SetBaseMemory(unsigned int size);
+void Mem_SetHeapBounds(unsigned int low, unsigned int high);
+void Mem_PushIgnoreOutOfMemory();
+void Mem_PopIgnoreOutOfMemory();
+extern bool g_bAllocatingLevelHeap;
+extern void* g_SpecialD3DAllocation;
+#endif
+
 namespace StdMem
 {
 	bool MemSystemInit(unsigned int systemSize, bool autoExpand, unsigned int miniAlign);

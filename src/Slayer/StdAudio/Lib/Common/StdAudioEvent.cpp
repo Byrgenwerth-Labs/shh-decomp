@@ -1,3 +1,7 @@
+// include: c:\slayer\PC
+#ifdef _XBOX
+#include "Slayer/Standard/TXMLPropertyFormatter.h" // FUNCTION: SHH360 0x82bbf570 static ValidateName
+#endif
 #include "../../StdAudioEvent.h"
 #include "../../../Standard/TXMLPropertyFormatter.hpp"
 #include "../../StdAudioFilter.h"
@@ -12,10 +16,6 @@ const char* g_EventTypeMap[] = {
 	"SA_EVENT_DESERIALIZE", "SA_EVENT_ERROR", 0
 };
 }
-
-
-
-
 
 
 

@@ -1,3 +1,7 @@
+// include: c:\slayer\PC
+#ifdef _XBOX
+#include "Slayer/Standard/TXMLPropertyFormatter.h" // FUNCTION: SHH360 0x82bc9a50 static ValidateName
+#endif
 #include "../../StdAudioKnob.h"
 #include <TXMLPropertyFormatter.hpp>
 void StdAudio::StdAudioKnob::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x10c48130 // The existing XML_Attr dispatch expands differently from the retail stream helpers. // FUNCTION: SHH360 0x82bc9dc8
@@ -9,10 +13,6 @@ void StdAudio::StdAudioKnob::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION
 	f.XML_Attr("Step", m_Step);
 }
 #include "../../StdAudioFilter.h"
-
-
-
-
 
 
 

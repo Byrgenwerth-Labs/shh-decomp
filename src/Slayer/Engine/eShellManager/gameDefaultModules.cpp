@@ -105,7 +105,7 @@ void GAMEMODULES::GameUnInitNetwork(float& elapse, unsigned int& flags) // FUNCT
 
 
 
-void GAMEMODULES::GameInitLoadingScreen(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f66e30 // STUB: SHH360 0x829f2b30
+void GAMEMODULES::GameInitLoadingScreen(float& elapse, unsigned int& flags) // FUNCTION: SHH 0x10f66e30 // FUNCTION: SHH360 0x829f2b30
 {
 	TRndVisualHintManager::BeginFrame();
 	TGO::CreateFontManager();
@@ -137,7 +137,6 @@ void GAMEMODULES::GameInitLoadingScreen(float& elapse, unsigned int& flags) // F
 	{
 		TString str("%s%s", *IStandard->base.pIF->pStaticParams->strLoadingParams, pSuffix[i]);
 		IStandard->base.pIF->pRes->PreCache(pTexture[i], str, RESOURCETYPE_TEXTURE);
-
 		if (!IStandard->base.pIF->pRes->Lock(pTexture[i]))
 		{
 			Warning(WARNING_Programming, TString("Couldn't load loadingscreen texture '%s'", *str));
@@ -145,7 +144,6 @@ void GAMEMODULES::GameInitLoadingScreen(float& elapse, unsigned int& flags) // F
 			return;
 		}
 	}
-
 	int totalWidth = 0;
 	int totalHeight = 0;
 	for (int i = 0; i < 3; ++i)
@@ -153,12 +151,15 @@ void GAMEMODULES::GameInitLoadingScreen(float& elapse, unsigned int& flags) // F
 	totalHeight = pTexture[0]->CreationHeight() + pTexture[3]->CreationHeight();
 	if (totalHeight == 768)
 		totalHeight = 720;
-
+#ifdef _XBOX
+	int screenW = IStandard->base.pIF->pStaticParams->vidRes;
+	int screenH = IStandard->base.pIF->pStaticParams->vidRes * 9 / 16;
+#else
 	int screenW = IStandard->base.pIF->pDynamicParams->ScreenResWidth;
 	int screenH = IStandard->base.pIF->pDynamicParams->ScreenResWidth * 9 / 16;
+#endif
 	int xStart = (screenW - totalWidth) / 2;
 	int yStart = (screenH - totalHeight) / 2;
-
 	TColor color(255, 255, 255, 255);
 	for (int i = 0; i < 6; ++i)
 	{
@@ -172,7 +173,6 @@ void GAMEMODULES::GameInitLoadingScreen(float& elapse, unsigned int& flags) // F
 			x += pTexture[j]->CreationWidth();
 		if (i >= 3)
 			y += pTexture[i - 3]->CreationHeight();
-
 		pVtx->SetColor(color);
 		pVtx->SetPosition(x, y, 0.0f);
 		pVtx->SetUV(0.0f, 0.0f);
