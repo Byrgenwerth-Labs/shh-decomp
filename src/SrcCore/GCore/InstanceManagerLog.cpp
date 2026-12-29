@@ -45,18 +45,23 @@ bool TInstanceManagerLog::ScriptDefCallback(TScriptDef* pDef, int depth, void* p
 	return true;
 }
 
-void TInstanceManagerLog::Execute() // FUNCTION: SHH 0x10320d30 // STUB: SHH360 0x823e9ff8
+void TInstanceManagerLog::Execute() // FUNCTION: SHH 0x10320d30 // FUNCTION: SHH360 0x823e9ff8
 {
 	if (!IStandard->base.pIF->pStaticParams->logClassUsage)
 		return;
 
 	int mapCount = 1;
+#ifdef _XBOX
+	static const char classUsageLog[] = "T:\\Classusage.log";
+#else
+	static const char classUsageLog[] = "ClassUsage.log";
+#endif
 	TArray<TTrackScriptDef> dLoaded;
 
-	if (IStandard->base.pIF->pStaticParams->preserveBackBuffer && StdFile::Exists("ClassUsage.log", false))
+	if (IStandard->base.pIF->pStaticParams->preserveBackBuffer && StdFile::Exists(classUsageLog, false))
 	{
 		TTextReaderParams params("", "'\"", " \t", "#");
-		TTextReader reader(TFileName("ClassUsage.log", LOWERCASE), params);
+		TTextReader reader(TFileName(classUsageLog, LOWERCASE), params);
 		mapCount += TString(reader.GetString(0)).ToInt();
 
 		unsigned int scan = 0;
@@ -100,7 +105,7 @@ void TInstanceManagerLog::Execute() // FUNCTION: SHH 0x10320d30 // STUB: SHH360 
 		}
 	}
 
-	const TStdFileHandle* fileHandle = StdFile::Open(CreateAccess, "ClassUsage.log", false);
+	const TStdFileHandle* fileHandle = StdFile::Open(CreateAccess, classUsageLog, false);
 	if (StdFile::GetError(fileHandle))
 		return;
 

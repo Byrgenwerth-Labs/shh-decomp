@@ -3766,7 +3766,7 @@ void TI_C_D_D_FieldUnit::ValueTickDown() // FUNCTION: SHH 0x10228580 // FUNCTION
 	m_field = MClamp(m_field, 0.0f, 1.0f);
 }
 
-void TI_C_D_D_ElementEdit::DeleteField(const TString& fieldName) // FUNCTION: SHH 0x1022a740 // STUB: SHH360 0x8232ed40
+void TI_C_D_D_ElementEdit::DeleteField(const TString& fieldName) // FUNCTION: SHH 0x1022a740 // FUNCTION: SHH360 0x8232ed40
 {
 	for (int i = m_dUserFields.Length() - 1; i >= 0; --i)
 	{
@@ -4192,7 +4192,7 @@ void TBoneGroupConsoleDisplay::Show() // FUNCTION: SHH 0x1022f920 // FUNCTION: S
 // FUNCTION: SHH 0x10235c30 ??_GTI_C_D_D_ElementToggleEnum@@UAEPAXI@Z // FUNCTION: SHH360 0x8232e9f8
 // FUNCTION: SHH 0x10235c70 ??1TI_C_D_D_ElementToggleEnum@@UAE@XZ // FUNCTION: SHH360 0x8232e950
 // FUNCTION: SHH 0x10235e30 ?GetTypeInfo@TInteractiveConsoleDebugDisplay@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82331d78
-// FUNCTION: SHH 0x10235e60 ?GetParentTypeInfo@TInteractiveConsoleDebugDisplay@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x82331db0
+// FUNCTION: SHH 0x10235e60 ?GetParentTypeInfo@TInteractiveConsoleDebugDisplay@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82331db0
 // FUNCTION: SHH 0x10235e90 ?GetTypeName@TInteractiveConsoleDebugDisplay@@UAEPBDXZ // FUNCTION: SHH360 0x82331d68
 // FUNCTION: SHH 0x10235eb0 ??_GTInteractiveConsoleDebugDisplay@@UAEPAXI@Z // FUNCTION: SHH360 0x82331de8
 // FUNCTION: SHH 0x10235ef0 ??1TI_C_D_D_LineEntry@TInteractiveConsoleDebugDisplay@@QAE@XZ // FUNCTION: SHH360 0x82324238

@@ -308,7 +308,7 @@ inline int GetIndex(const TVector& v, TArray<float>& verts) // FUNCTION: SHH 0x1
 
 
 
-void TMeshBoundInfo::TMesh::BuildMeshBound(TMesh& output, const TArray<TVector>& input, TArray<TSurfaceOptions>& surfaceIn) // FUNCTION: SHH 0x10efdbc0 // STUB: SHH360 0x82a104c0
+void TMeshBoundInfo::TMesh::BuildMeshBound(TMesh& output, const TArray<TVector>& input, TArray<TSurfaceOptions>& surfaceIn) // FUNCTION: SHH 0x10efdbc0 // FUNCTION: SHH360 0x82a104c0
 {
 	TArray<float>& outputVerts = output.m_vertices;
 	TArray<unsigned short>& outputIndices = output.m_indices;
@@ -669,3 +669,4 @@ template bool TArray<unsigned short>::Remove(int index);
 // FUNCTION: SHH360 0x82a10f28 ??$placement_new@UTMesh@TMeshBoundInfo@@U12@@@YAPAUTMesh@TMeshBoundInfo@@PAXABU01@@Z
 // FUNCTION: SHH360 0x82a11028 ??$UninitializedCopyOpt@PAUTMesh@TMeshBoundInfo@@PAU12@@detail@opt@@YAXPAUTMesh@TMeshBoundInfo@@00U?$IsPODTag@$0A@@01@@Z
 // FUNCTION: SHH360 0x82a111e0 ??$Move@PAUTMesh@TMeshBoundInfo@@PAU12@@opt@@YAXPAUTMesh@TMeshBoundInfo@@00@Z
+// FUNCTION: SHH360 0x82a06548 ?IsCollisionMesh@TSurfaceOptions@@QAA_NXZ

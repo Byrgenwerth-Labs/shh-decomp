@@ -203,7 +203,7 @@ void TKBPosSpline::Interpolate(float fTime, TVector& interpolation, bool bIgnore
 
 
 
-void TKBPosSpline::FirstDerivative(float fTime, TVector& interpolation, bool bIgnoreLoop) const // FUNCTION: SHH 0x1008c680 // STUB: SHH360 0x82bfa398
+void TKBPosSpline::FirstDerivative(float fTime, TVector& interpolation, bool bIgnoreLoop) const // FUNCTION: SHH 0x1008c680 // FUNCTION: SHH360 0x82bfa398
 {
 	if (userFrames.Length() == 1)
 	{
@@ -274,7 +274,7 @@ void TKBPosSpline::FirstDerivative(float fTime, TVector& interpolation, bool bIg
 
 
 
-void TKBPosSpline::SecondDerivative(float fTime, TVector& interpolation, bool bIgnoreLoop) const // FUNCTION: SHH 0x1008ca70 // STUB: SHH360 0x82bfa640
+void TKBPosSpline::SecondDerivative(float fTime, TVector& interpolation, bool bIgnoreLoop) const // FUNCTION: SHH 0x1008ca70 // FUNCTION: SHH360 0x82bfa640
 {
 	if (userFrames.Length() == 1)
 	{
@@ -337,15 +337,15 @@ void TKBPosSpline::SecondDerivative(float fTime, TVector& interpolation, bool bI
 }
 
 
+// Spline coefficients use single precision on Xbox and double intermediates on PC.
+#ifdef _XBOX
+typedef float TSplineReal;
+#else
+typedef double TSplineReal;
+#endif
 
 
-
-
-
-
-
-
-void TKBPosSpline::InterpolateByArcLength(float t, TVector& interpolation) // FUNCTION: SHH 0x1008e920 // STUB: SHH360 0x82bfb518
+void TKBPosSpline::InterpolateByArcLength(float t, TVector& interpolation) // FUNCTION: SHH 0x1008e920 // FUNCTION: SHH360 0x82bfb518
 {
 	if (posSplineInfo->numSegments == 0)
 		return;
@@ -353,9 +353,9 @@ void TKBPosSpline::InterpolateByArcLength(float t, TVector& interpolation) // FU
 	if (IsLooped())
 	{
 		while (t < 0.0f)
-			t += 1.0;
+			t += TSplineReal(1.0);
 		while (t > 1.0f)
-			t -= 1.0;
+			t -= TSplineReal(1.0);
 	}
 
 	TPosSegment* segment = 0;
@@ -518,7 +518,7 @@ float TKBPosSpline::GetTimeFromClosestPosition(const TVector& pos) // FUNCTION: 
 
 
 
-float TKBPosSpline::GetTimeFromClosestPosition(const TVector& inputLocation, int SearchPasses) // FUNCTION: SHH 0x1008d920 // STUB: SHH360 0x82bfae20
+float TKBPosSpline::GetTimeFromClosestPosition(const TVector& inputLocation, int SearchPasses) // FUNCTION: SHH 0x1008d920 // FUNCTION: SHH360 0x82bfae20
 {
 	if (SearchPasses <= 0)
 		SearchPasses = 1;
@@ -597,7 +597,7 @@ float TKBPosSpline::GetTimeFromClosestPosition(const TVector& inputLocation, int
 
 		intervalExtent_i = (distanceSq_i < distanceSq_j) ? intervalExtent_i : intervalExtent_mid;
 		intervalExtent_j = (distanceSq_i < distanceSq_j) ? intervalExtent_mid : intervalExtent_j;
-		intervalExtent_mid = (intervalExtent_i + intervalExtent_j) * 0.5;
+		intervalExtent_mid = (intervalExtent_i + intervalExtent_j) * TSplineReal(0.5);
 	}
 
 	return interpolationSegment->segmentInfo.min + intervalExtent_mid * interpolationSegment->segmentInfo.range;
@@ -606,7 +606,7 @@ float TKBPosSpline::GetTimeFromClosestPosition(const TVector& inputLocation, int
 
 
 
-void TKBPosSpline::Initialize() // FUNCTION: SHH 0x1008f4e0 // STUB: SHH360 0x82bfbe38
+void TKBPosSpline::Initialize() // FUNCTION: SHH 0x1008f4e0 // FUNCTION: SHH360 0x82bfbe38
 {
 	if (userFrames.Length() < 2)
 	{
@@ -718,33 +718,33 @@ void TKBPosSpline::Initialize() // FUNCTION: SHH 0x1008f4e0 // STUB: SHH360 0x82
 
 
 
-		float oppNegTension1 = 1.0 - keys[1]->parameters.tension;
-		float oppNegContinuity1 = 1.0 - keys[1]->parameters.continuity;
-		float oppPosContinuity1 = 1.0 + keys[1]->parameters.continuity;
-		float oppNegBias1 = 1.0 - keys[1]->parameters.bias;
-		float oppPosBias1 = 1.0 + keys[1]->parameters.bias;
+		float oppNegTension1 = TSplineReal(1.0) - keys[1]->parameters.tension;
+		float oppNegContinuity1 = TSplineReal(1.0) - keys[1]->parameters.continuity;
+		float oppPosContinuity1 = TSplineReal(1.0) + keys[1]->parameters.continuity;
+		float oppNegBias1 = TSplineReal(1.0) - keys[1]->parameters.bias;
+		float oppPosBias1 = TSplineReal(1.0) + keys[1]->parameters.bias;
 
 		ASSERT(keys[2]->time > keys[0]->time);
-		float adjoin1 = (2.0 * (keys[2]->time - keys[1]->time)) / (keys[2]->time - keys[0]->time);
+		float adjoin1 = (TSplineReal(2.0) * (keys[2]->time - keys[1]->time)) / (keys[2]->time - keys[0]->time);
 
-		float outMultiplier1 = 0.5 * adjoin1 * oppNegTension1 * oppPosContinuity1 * oppPosBias1;
-		float outMultiplier2 = 0.5 * adjoin1 * oppNegTension1 * oppNegContinuity1 * oppNegBias1;
+		float outMultiplier1 = TSplineReal(0.5) * adjoin1 * oppNegTension1 * oppPosContinuity1 * oppPosBias1;
+		float outMultiplier2 = TSplineReal(0.5) * adjoin1 * oppNegTension1 * oppNegContinuity1 * oppNegBias1;
 
 		TVector outTangent = dPosition1 * outMultiplier1 + dPosition2 * outMultiplier2;
 
 
 
-		float oppNegTension2 = 1.0 - keys[2]->parameters.tension;
-		float oppNegContinuity2 = 1.0 - keys[2]->parameters.continuity;
-		float oppPosContinuity2 = 1.0 + keys[2]->parameters.continuity;
-		float oppNegBias2 = 1.0 - keys[2]->parameters.bias;
-		float oppPosBias2 = 1.0 + keys[2]->parameters.bias;
+		float oppNegTension2 = TSplineReal(1.0) - keys[2]->parameters.tension;
+		float oppNegContinuity2 = TSplineReal(1.0) - keys[2]->parameters.continuity;
+		float oppPosContinuity2 = TSplineReal(1.0) + keys[2]->parameters.continuity;
+		float oppNegBias2 = TSplineReal(1.0) - keys[2]->parameters.bias;
+		float oppPosBias2 = TSplineReal(1.0) + keys[2]->parameters.bias;
 
 		ASSERT(keys[3]->time > keys[1]->time);
-		float adjoin2 = (2.0 * (keys[2]->time - keys[1]->time)) / (keys[3]->time - keys[1]->time);
+		float adjoin2 = (TSplineReal(2.0) * (keys[2]->time - keys[1]->time)) / (keys[3]->time - keys[1]->time);
 
-		float inMultiplier1 = 0.5 * adjoin2 * oppNegTension2 * oppNegContinuity2 * oppPosBias2;
-		float inMultiplier2 = 0.5 * adjoin2 * oppNegTension2 * oppPosContinuity2 * oppNegBias2;
+		float inMultiplier1 = TSplineReal(0.5) * adjoin2 * oppNegTension2 * oppNegContinuity2 * oppPosBias2;
+		float inMultiplier2 = TSplineReal(0.5) * adjoin2 * oppNegTension2 * oppPosContinuity2 * oppNegBias2;
 
 		TVector inTangent = dPosition2 * inMultiplier1 + dPosition3 * inMultiplier2;
 
@@ -807,21 +807,33 @@ void TKBPosSpline::Interpolation(float u, TPosSegment* segment, TVector& interpo
 	interpolation.z = ((segment->cvs[3].z * u + segment->cvs[2].z) * u + segment->cvs[1].z) * u + segment->cvs[0].z;
 }
 
-void TKBPosSpline::FirstDerivative(float u, TPosSegment* segment, TVector& firstDerivative) const // FUNCTION: SHH 0x1008b360 // STUB: SHH360 0x82bf9190
+void TKBPosSpline::FirstDerivative(float u, TPosSegment* segment, TVector& firstDerivative) const // FUNCTION: SHH 0x1008b360 // FUNCTION: SHH360 0x82bf9190
 {
 	// Retail multiplies the whole quadratic term by 2u.
+#ifdef _XBOX
+	firstDerivative.x = (segment->cvs[3].x * u * 3.0f + segment->cvs[2].x) * u * 2.0f + segment->cvs[1].x;
+	firstDerivative.y = (segment->cvs[3].y * u * 3.0f + segment->cvs[2].y) * u * 2.0f + segment->cvs[1].y;
+	firstDerivative.z = (segment->cvs[3].z * u * 3.0f + segment->cvs[2].z) * u * 2.0f + segment->cvs[1].z;
+#else
 	firstDerivative.x = (segment->cvs[3].x * (3.0 * u) + segment->cvs[2].x) * (2.0 * u) + segment->cvs[1].x;
 	firstDerivative.y = (segment->cvs[3].y * (3.0 * u) + segment->cvs[2].y) * (2.0 * u) + segment->cvs[1].y;
 	firstDerivative.z = (segment->cvs[3].z * (3.0 * u) + segment->cvs[2].z) * (2.0 * u) + segment->cvs[1].z;
+#endif
 }
-void TKBPosSpline::SecondDerivative(float u, TPosSegment* segment, TVector& secondDerivative) const // FUNCTION: SHH 0x1008b450 // STUB: SHH360 0x82bf9208
+void TKBPosSpline::SecondDerivative(float u, TPosSegment* segment, TVector& secondDerivative) const // FUNCTION: SHH 0x1008b450 // FUNCTION: SHH360 0x82bf9208
 {
+#ifdef _XBOX
+	secondDerivative.x = segment->cvs[3].x * u * 6.0f + segment->cvs[2].x * 2.0f;
+	secondDerivative.y = segment->cvs[3].y * u * 6.0f + segment->cvs[2].y * 2.0f;
+	secondDerivative.z = segment->cvs[3].z * u * 6.0f + segment->cvs[2].z * 2.0f;
+#else
 	secondDerivative.x = segment->cvs[3].x * (6.0 * u) + segment->cvs[2].x * 2.0;
 	secondDerivative.y = segment->cvs[3].y * (6.0 * u) + segment->cvs[2].y * 2.0;
 	secondDerivative.z = segment->cvs[3].z * (6.0 * u) + segment->cvs[2].z * 2.0;
+#endif
 }
 
-float TKBPosSpline::Length(float u, TPosSegment* segment) // FUNCTION: SHH 0x1008e1a0 // STUB: SHH360 0x82bfb1b8
+float TKBPosSpline::Length(float u, TPosSegment* segment) // FUNCTION: SHH 0x1008e1a0 // FUNCTION: SHH360 0x82bfb1b8
 {
 	static float weights[5] =
 	{
@@ -850,22 +862,14 @@ float TKBPosSpline::Length(float u, TPosSegment* segment) // FUNCTION: SHH 0x100
 }
 
 
-
-
-
-
-
-
-
-
-float TKBPosSpline::Velocity(float u, TPosSegment* segment) // FUNCTION: SHH 0x1008be40 // STUB: SHH360 0x82bf9dd8
+float TKBPosSpline::Velocity(float u, TPosSegment* segment) // FUNCTION: SHH 0x1008be40 // STUB: SHH360 0x82bf9dd8 // The inlined length accumulates z before y on Xbox.
 {
 	TVector firstDerivative;
 	FirstDerivative(u, segment, firstDerivative);
 	return sqrtf(firstDerivative.LengthSquared());
 }
 
-float TKBPosSpline::Acceleration(float u, TPosSegment* segment) // FUNCTION: SHH 0x1008bf80 // STUB: SHH360 0x82bf9e50
+float TKBPosSpline::Acceleration(float u, TPosSegment* segment) // FUNCTION: SHH 0x1008bf80 // STUB: SHH360 0x82bf9e50 // The inlined length accumulates z before y on Xbox.
 {
 	TVector secondDerivative;
 	SecondDerivative(u, segment, secondDerivative);
@@ -958,10 +962,6 @@ void TKBRotSpline::RemoveKeyframe(float time) // FUNCTION: SHH 0x1008ef10 // FUN
 
 
 
-
-
-
-
 void TKBRotSpline::Interpolate(float t, TQuat& interpolation) // FUNCTION: SHH 0x1008e3c0 // FUNCTION: SHH360 0x82bfb2e0
 {
 	if (userFrames.Length() == 1)
@@ -1039,7 +1039,7 @@ static inline TQuat QuatDifference(const TQuat& a, const TQuat& b)
 {
 	return TQuat(a.x - b.x, a.y - b.y, a.z - b.z, a.w - b.w);
 }
-void TKBRotSpline::Initialize() // FUNCTION: SHH 0x100909a0 // STUB: SHH360 0x82bfcdf8
+void TKBRotSpline::Initialize() // FUNCTION: SHH 0x100909a0 // FUNCTION: SHH360 0x82bfcdf8
 {
 	if (userFrames.Length() < 2)
 	{
@@ -1168,33 +1168,33 @@ void TKBRotSpline::Initialize() // FUNCTION: SHH 0x100909a0 // STUB: SHH360 0x82
 
 
 
-		float oppNegTension1 = 1.0 - keys[1]->parameters.tension;
-		float oppNegContinuity1 = 1.0 - keys[1]->parameters.continuity;
-		float oppPosContinuity1 = 1.0 + keys[1]->parameters.continuity;
-		float oppNegBias1 = 1.0 - keys[1]->parameters.bias;
-		float oppPosBias1 = 1.0 + keys[1]->parameters.bias;
+		float oppNegTension1 = TSplineReal(1.0) - keys[1]->parameters.tension;
+		float oppNegContinuity1 = TSplineReal(1.0) - keys[1]->parameters.continuity;
+		float oppPosContinuity1 = TSplineReal(1.0) + keys[1]->parameters.continuity;
+		float oppNegBias1 = TSplineReal(1.0) - keys[1]->parameters.bias;
+		float oppPosBias1 = TSplineReal(1.0) + keys[1]->parameters.bias;
 
 		ASSERT(keys[2]->time > keys[0]->time);
-		float adjoin1 = (2.0 * (keys[2]->time - keys[1]->time)) / (keys[2]->time - keys[0]->time);
+		float adjoin1 = (TSplineReal(2.0) * (keys[2]->time - keys[1]->time)) / (keys[2]->time - keys[0]->time);
 
-		float outMultiplier1 = 0.5 * adjoin1 * oppNegTension1 * oppPosContinuity1 * oppPosBias1;
-		float outMultiplier2 = 0.5 * adjoin1 * oppNegTension1 * oppNegContinuity1 * oppNegBias1;
+		float outMultiplier1 = TSplineReal(0.5) * adjoin1 * oppNegTension1 * oppPosContinuity1 * oppPosBias1;
+		float outMultiplier2 = TSplineReal(0.5) * adjoin1 * oppNegTension1 * oppNegContinuity1 * oppNegBias1;
 
 		TQuat outTangent = log1 * outMultiplier1 + log2 * outMultiplier2;
 
 
 
-		float oppNegTension2 = 1.0 - keys[2]->parameters.tension;
-		float oppNegContinuity2 = 1.0 - keys[2]->parameters.continuity;
-		float oppPosContinuity2 = 1.0 + keys[2]->parameters.continuity;
-		float oppNegBias2 = 1.0 - keys[2]->parameters.bias;
-		float oppPosBias2 = 1.0 + keys[2]->parameters.bias;
+		float oppNegTension2 = TSplineReal(1.0) - keys[2]->parameters.tension;
+		float oppNegContinuity2 = TSplineReal(1.0) - keys[2]->parameters.continuity;
+		float oppPosContinuity2 = TSplineReal(1.0) + keys[2]->parameters.continuity;
+		float oppNegBias2 = TSplineReal(1.0) - keys[2]->parameters.bias;
+		float oppPosBias2 = TSplineReal(1.0) + keys[2]->parameters.bias;
 
 		ASSERT(keys[3]->time > keys[1]->time);
-		float adjoin2 = (2.0 * (keys[2]->time - keys[1]->time)) / (keys[3]->time - keys[1]->time);
+		float adjoin2 = (TSplineReal(2.0) * (keys[2]->time - keys[1]->time)) / (keys[3]->time - keys[1]->time);
 
-		float inMultiplier1 = 0.5 * adjoin2 * oppNegTension2 * oppNegContinuity2 * oppPosBias2;
-		float inMultiplier2 = 0.5 * adjoin2 * oppNegTension2 * oppPosContinuity2 * oppNegBias2;
+		float inMultiplier1 = TSplineReal(0.5) * adjoin2 * oppNegTension2 * oppNegContinuity2 * oppPosBias2;
+		float inMultiplier2 = TSplineReal(0.5) * adjoin2 * oppNegTension2 * oppPosContinuity2 * oppNegBias2;
 
 		TQuat inTangent = log2 * inMultiplier1 + log3 * inMultiplier2;
 
@@ -1226,9 +1226,9 @@ void TKBRotSpline::Terminate() // FUNCTION: SHH 0x1008b580 // FUNCTION: SHH360 0
 	rotSplineInfo = 0;
 }
 
-void TKBRotSpline::Interpolation(float u, TRotSegment* segment, TQuat& interpolation) // FUNCTION: SHH 0x1008b5b0 // STUB: SHH360 0x82bf9390
+void TKBRotSpline::Interpolation(float u, TRotSegment* segment, TQuat& interpolation) // FUNCTION: SHH 0x1008b5b0 // FUNCTION: SHH360 0x82bf9390
 {
-	float blend = 4.0 * (1.0 - u) * u;
+	float blend = TSplineReal(4.0) * (TSplineReal(1.0) - u) * u;
 	interpolation = MQuatSlerp(MQuatSlerp(segment->cvs[0], segment->cvs[3], u, true),
 		MQuatSquad(segment->cvs[0], segment->cvs[1], segment->cvs[2], segment->cvs[3], u), blend, false);
 }

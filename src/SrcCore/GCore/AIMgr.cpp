@@ -18,7 +18,7 @@ struct TAI;
 // FUNCTION: SHH 0x10607280 ?Erase@?$TArray@PAUTAI@@@@QAEXPAPAUTAI@@0@Z // FUNCTION: SHH360 0x825d5148
 // FUNCTION: SHH 0x10607360 ?SetAllocLength@?$TArray@PAUTAI@@@@QAEXH@Z // FUNCTION: SHH360 0x825d5720
 // FUNCTION: SHH 0x10607510 ?Allocate@?$TArray@PAUTAI@@@@CAPAPAUTAI@@H@Z // FUNCTION: SHH360 0x825d4ae0
-
+#include "GCoreTimers.h"
 template TArray<TAI*>::TArray();
 template void TArray<TAI*>::Reset();
 template void TArray<TAI*>::OnHeapSwitch();
@@ -381,7 +381,7 @@ void TAIMgr::UpdateDebugLevel() // FUNCTION: SHH 0x10605d80 // FUNCTION: SHH360 
 
 
 
-void TAIMgr::Tick(float fElapsed) // FUNCTION: SHH 0x10605ec0 // STUB: SHH360 0x825d5e00
+void TAIMgr::Tick(float fElapsed) // FUNCTION: SHH 0x10605ec0 // FUNCTION: SHH360 0x825d5e00
 {
 
 
@@ -396,7 +396,7 @@ void TAIMgr::Tick(float fElapsed) // FUNCTION: SHH 0x10605ec0 // STUB: SHH360 0x
 	Mem_PushCategory("AI", MEMORYGROUP_PROGRAMMING);
 
 	TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_AI);
-	TTimerManager::PushTimer(__FILE__, __LINE__, "AI_MgrTick");
+	GCORE_PUSH_TIMER("AI_MgrTick");
 
 	s_pTimeMgr->Tick(fElapsed);
 
@@ -404,33 +404,33 @@ void TAIMgr::Tick(float fElapsed) // FUNCTION: SHH 0x10605ec0 // STUB: SHH360 0x
 
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "AI_CharStimulus");
+	GCORE_PUSH_TIMER("AI_CharStimulus");
 	UpdateAICharacterStimuli();
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "AI_StimMgr");
+	GCORE_PUSH_TIMER("AI_StimMgr");
 	s_pStimulusMgr->Update();
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "AI_Sensors");
+	GCORE_PUSH_TIMER("AI_Sensors");
 	UpdateAISensors();
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "AI_Squads");
+	GCORE_PUSH_TIMER("AI_Squads");
 	s_pSquadMgr->Update();
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 
 
 
 	CollectGarbage();
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 
 	TTimerManager::PopGroup(TIMERCAT_AI);
 

@@ -113,9 +113,9 @@ template void TPropertyTemplateBase<TProperty_GroupList<TMovieMesh>, TMovieMesh,
 template void TPropertyTemplateBase<TProperty_GroupList<TMovieMesh>, TMovieMesh, TProperty_GroupInterface, TMovieMesh*>::Serialize(TArchive&, void*, void*, short);
 // FUNCTION: SHH 0x103795b0 ?Constrain@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMovieMesh@@@@UTMovieMesh@@UTProperty_GroupInterface@@PAU2@@@UAEXPAXF@Z // FUNCTION: SHH360 0x8241baf0
 template void TPropertyTemplateBase<TProperty_GroupList<TMovieMesh>, TMovieMesh, TProperty_GroupInterface, TMovieMesh*>::Constrain(void*, short);
-// FUNCTION: SHH 0x10379660 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMovieMesh@@@@UTMovieMesh@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTMovieMesh@@@@QAX@Z // STUB: SHH360 0x8241bb90
+// FUNCTION: SHH 0x10379660 ?GetList@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMovieMesh@@@@UTMovieMesh@@UTProperty_GroupInterface@@PAU2@@@MBEAAU?$TArray@UTMovieMesh@@@@QAX@Z // FUNCTION: SHH360 0x8241bb90
 template TArray<TMovieMesh>& TPropertyTemplateBase<TProperty_GroupList<TMovieMesh>, TMovieMesh, TProperty_GroupInterface, TMovieMesh*>::GetList(void* const)const ;
-// FUNCTION: SHH 0x103796c0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMovieMesh@@@@UTMovieMesh@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTMovieMesh@@QAXF@Z // STUB: SHH360 0x8241bc10
+// FUNCTION: SHH 0x103796c0 ?GetData@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMovieMesh@@@@UTMovieMesh@@UTProperty_GroupInterface@@PAU2@@@MBEAAUTMovieMesh@@QAXF@Z // FUNCTION: SHH360 0x8241bc10
 template TMovieMesh& TPropertyTemplateBase<TProperty_GroupList<TMovieMesh>, TMovieMesh, TProperty_GroupInterface, TMovieMesh*>::GetData(void* const, short)const ;
 // FUNCTION: SHH 0x10379780 ?IsEqualItem@?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMovieMesh@@@@UTMovieMesh@@UTProperty_GroupInterface@@PAU2@@@MAE_NPAXPAUTProperty@@00F@Z // FUNCTION: SHH360 0x8241bd38
 template bool TPropertyTemplateBase<TProperty_GroupList<TMovieMesh>, TMovieMesh, TProperty_GroupInterface, TMovieMesh*>::IsEqualItem(void*, TProperty*, void*, void*, short);

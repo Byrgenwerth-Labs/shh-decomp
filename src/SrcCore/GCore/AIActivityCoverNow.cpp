@@ -8,7 +8,7 @@
 #include "AIWeaponTools.h"
 #include "AIMgr.h"
 #include "IAIHint.h"
-#include "StdTimer.h"
+#include "GCoreTimers.h"
 #include "GObjects/ICharacter.h"
 
 
@@ -83,7 +83,7 @@ bool TAIActivityCoverNow::InitializeSquad() // FUNCTION: SHH 0x106dedc0 // FUNCT
 
 
 
-bool TAIActivityCoverNow::FindActivityParticipants() // FUNCTION: SHH 0x106dee00 // STUB: SHH360 0x8266c9f0
+bool TAIActivityCoverNow::FindActivityParticipants() // FUNCTION: SHH 0x106dee00 // FUNCTION: SHH360 0x8266c9f0
 {
 	m_dCoveringAI.Clear();
 	bool bRecentlySaw = m_pSquad->SquadRecentlySawTarget(TARGET_Character, 0);
@@ -177,7 +177,7 @@ bool TAIActivityCoverNow::FindActivityParticipants() // FUNCTION: SHH 0x106dee00
 
 
 
-		TTimerManager::PushTimer(__FILE__, __LINE__, "_FindValidFact");
+		GCORE_PUSH_TIMER("_FindValidFact");
 
 
 		if (EnRouteToCover(pAI) || FindValidCoverFact(pAI, m_hKillTarget))
@@ -185,7 +185,7 @@ bool TAIActivityCoverNow::FindActivityParticipants() // FUNCTION: SHH 0x106dee00
 			m_dCoveringAI.Add(pAI);
 		}
 
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		GCORE_POP_TIMER();
 
 
 		m_hKillTarget = hTarget;

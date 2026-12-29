@@ -209,7 +209,7 @@ TXMLBoneGroupSkeletonData& TXMLBoneGroupSkeletonData::operator=(const TXMLBoneGr
 	return *this;
 }
 
-bool TXMLBoneGroupSkeletonData::operator==(const TXMLBoneGroupSkeletonData& other) // FUNCTION: SHH 0x10fa6df0 // STUB: SHH360 0x82222900
+bool TXMLBoneGroupSkeletonData::operator==(const TXMLBoneGroupSkeletonData& other) // FUNCTION: SHH 0x10fa6df0 // FUNCTION: SHH360 0x82222900
 {
 	if (m_name != other.m_name || m_dBoneGroups.Length() != other.m_dBoneGroups.Length() || m_dFileNames.Length() != other.m_dFileNames.Length())
 	{
@@ -2076,3 +2076,6 @@ template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TBoneGroupManager:
 // FUNCTION: SHH360 0x8223af00 ??$Deserialize@UTBoneGroupXmlList@TBoneGroupManager@@@TXMLPropertyTextStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTBoneGroupXmlList@TBoneGroupManager@@PBUTXMLPropNodeLink@@@Z
 // FUNCTION: SHH360 0x8223af18 ??$Deserialize@UTBoneGroupXmlList@TBoneGroupManager@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTBoneGroupXmlList@TBoneGroupManager@@PBUTXMLPropNodeLink@@@Z
 // FUNCTION: SHH360 0x8223af30 ??$placement_new@UTXMLStrRef@@U1@@@YAPAUTXMLStrRef@@PAXABU0@@Z
+// FUNCTION: SHH360 0x82220050 ??8TString@@QBA_NABU0@@Z
+// FUNCTION: SHH360 0x82220068 ??9TString@@QBA_NABU0@@Z
+// FUNCTION: SHH360 0x8222e978 ?Contains@?$TArray@UTString@@@@QBA_NABUTString@@@Z

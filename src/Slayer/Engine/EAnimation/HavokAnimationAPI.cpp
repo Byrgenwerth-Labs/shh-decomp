@@ -1436,7 +1436,7 @@ const char* HavokAnimationAPI::THavokAnimData::GetAnimCameraName(int index) cons
 	return 0;
 }
 
-int HavokAnimationAPI::THavokAnimData::GetAnimCameraDataIndex(const char* name) const // FUNCTION: SHH 0x10fc1c10 // STUB: SHH360 0x82244de8
+int HavokAnimationAPI::THavokAnimData::GetAnimCameraDataIndex(const char* name) const // FUNCTION: SHH 0x10fc1c10 // FUNCTION: SHH360 0x82244de8
 {
 	int result = -1;
 	int numCameras = m_dCameraInfoList.Length();

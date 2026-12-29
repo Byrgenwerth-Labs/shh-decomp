@@ -60,16 +60,16 @@ struct TPakFileEntry
 	char fileName[64]; unsigned int flags; float origSize; unsigned int filePos;
 	unsigned int fileSize; short streamGroup; unsigned short type; unsigned int unCompressedSize;
 };
-static const char* s_resourceFlagNames[15] = {
+static const char* s_resourceFlagNames[] = {
 	"resourceflag_precached", "resourceflag_platform_pc", "resourceflag_platform_x360",
 	"resourceflag_platform_ps3", "resourceflag_compressed", "resourceflag_streaming",
+#ifndef _XBOX
 	"resourceflag_scriptbound", "resourceflag_has_instances", "resourceflag_globalpak",
 	"resourceflag_missing", "resourceflag_ignore", "resourceflag_dead",
 	"resourceflag_nofailmessage", "resourceflag_noautoload", "resourceflag_xboxcompressed"
+#endif
 };
 TResourceManager* s_pResMgr;
-
-
 
 
 
@@ -309,7 +309,7 @@ bool Report_LoadTextureHeader(const TResource_Base& res, TSYTImageHeader& header
 
 
 
-void TResourceManager::PreCacheGlobalResources() // FUNCTION: SHH 0x10f122b0 // STUB: SHH360 0x82a24770
+void TResourceManager::PreCacheGlobalResources() // FUNCTION: SHH 0x10f122b0 // FUNCTION: SHH360 0x82a24770
 {
 	if (IsPackMode())
 		return;
@@ -358,7 +358,7 @@ void TResourceManager::PreCacheGlobalResources() // FUNCTION: SHH 0x10f122b0 // 
 			{
 				const char* str = pReader->GetLineString(iLine, iString);
 				bool found = false;
-				for (unsigned int iFlag = 0; iFlag < 15; ++iFlag)
+				for (unsigned int iFlag = 0; iFlag < sizeof(s_resourceFlagNames) / sizeof(s_resourceFlagNames[0]); ++iFlag)
 				{
 					if (!StrCmp(s_resourceFlagNames[iFlag], str))
 					{
@@ -2398,12 +2398,16 @@ void TResourceManager::SortResourcesForPakFile(TArray<TResource_Base*>& sortedRe
 	}
 }
 
-void TResourceManager::ConsolidateStreamingResources() // FUNCTION: SHH 0x10f16f10 // STUB: SHH360 0x82a1e130
+void TResourceManager::ConsolidateStreamingResources() // FUNCTION: SHH 0x10f16f10 // FUNCTION: SHH360 0x82a1e130
 {
 	if (IStandard->base.pIF->pStaticParams && !IStandard->base.pIF->pStaticParams->setPackMode && IStandard->base.pIF->pStaticParams->enableStreaming)
 	{
 		BeginStreamGroup(GlobalStreamingGroup);
+#ifdef _XBOX
+		int i = m_numResources;
+#else
 		unsigned int i = m_numResources;
+#endif
 		while (i--)
 		{
 			TResource_Base& res = m_resources[i];
@@ -2451,10 +2455,6 @@ void TResourceManager::LoadGlobalResources() // FUNCTION: SHH 0x10f171a0 // FUNC
 	if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStaticParams->logXML)
 		LogMemoryStats();
 }
-
-
-
-
 
 
 
@@ -5448,7 +5448,7 @@ void TResourceManager::OnMapUnload(const TString& prevMapName, const TString& ne
 
 
 
-void TResourceManager::LogStreamGroups(TString LevelName) // FUNCTION: SHH 0x10f22650 // STUB: SHH360 0x82a19fb0
+void TResourceManager::LogStreamGroups(TString LevelName) // FUNCTION: SHH 0x10f22650 // FUNCTION: SHH360 0x82a19fb0
 {
 	if (IStandard->base.pIF->pStaticParams && IStandard->base.pIF->pStreamMgr && IStandard->base.pIF->pStaticParams->enableStreaming && IStandard->base.pIF->pStreamMgr->GetNumStreamGroups())
 	{
@@ -5467,7 +5467,11 @@ void TResourceManager::LogStreamGroups(TString LevelName) // FUNCTION: SHH 0x10f
 			float fBucketSize = IStandard->base.pIF->pStreamMgr->GetStreamBucketSizeFromIndex(i);
 			if (fBucketSize > 0.0)
 			{
+#ifdef _XBOX
+				text.Set("\n\nBucket \"%s\"(%.2f MB)\n", IStandard->base.pIF->pStreamMgr->GetStreamBucketNameFromIndex(i), fBucketSize * 1.0f / (1024.0f * 1024.0f));
+#else
 				text.Set("\n\nBucket \"%s\"(%.2f MB)\n", IStandard->base.pIF->pStreamMgr->GetStreamBucketNameFromIndex(i), fBucketSize * 1.0 / (1024.0 * 1024.0));
+#endif
 				StdFile::Serialize(outFile, text.Length(), (void*)text.GetBufPtr());
 
 				int numGroups = IStandard->base.pIF->pStreamMgr->GetNumStreamGroups();
@@ -5479,7 +5483,11 @@ void TResourceManager::LogStreamGroups(TString LevelName) // FUNCTION: SHH 0x10f
 						int bucketIdx = IStandard->base.pIF->pStreamMgr->GetStreamBucketIndexFromGroupIndex(j);
 						if (bucketIdx == i)
 						{
+#ifdef _XBOX
+							text.Set(",Group %d: \"%s\" (%.2f MB)\n", j, IStandard->base.pIF->pStreamMgr->GetStreamGroupNameFromIndex(j), IStandard->base.pIF->pStreamMgr->GetStreamGroupEstimatedSizeFromIndex(j) * 1.0f / (1024.0f * 1024.0f));
+#else
 							text.Set(",Group %d: \"%s\" (%.2f MB)\n", j, IStandard->base.pIF->pStreamMgr->GetStreamGroupNameFromIndex(j), IStandard->base.pIF->pStreamMgr->GetStreamGroupEstimatedSizeFromIndex(j) * 1.0 / (1024.0 * 1024.0));
+#endif
 							StdFile::Serialize(outFile, text.Length(), (void*)text.GetBufPtr());
 						}
 					}
@@ -5490,7 +5498,11 @@ void TResourceManager::LogStreamGroups(TString LevelName) // FUNCTION: SHH 0x10f
 					int bucketIdx = IStandard->base.pIF->pStreamMgr->GetStreamBucketIndexFromGroupIndex(j);
 					if (bucketIdx == i)
 					{
+#ifdef _XBOX
+						text.Set("\n\n,Group %d: \"%s\" (%.2f MB)\n\n", j, IStandard->base.pIF->pStreamMgr->GetStreamGroupNameFromIndex(j), IStandard->base.pIF->pStreamMgr->GetStreamGroupEstimatedSizeFromIndex(j) * 1.0f / (1024.0f * 1024.0f));
+#else
 						text.Set("\n\n,Group %d: \"%s\" (%.2f MB)\n\n", j, IStandard->base.pIF->pStreamMgr->GetStreamGroupNameFromIndex(j), IStandard->base.pIF->pStreamMgr->GetStreamGroupEstimatedSizeFromIndex(j) * 1.0 / (1024.0 * 1024.0));
+#endif
 						StdFile::Serialize(outFile, text.Length(), (void*)text.GetBufPtr());
 
 						int index, count;
@@ -5503,7 +5515,11 @@ void TResourceManager::LogStreamGroups(TString LevelName) // FUNCTION: SHH 0x10f
 							TString filename(pRes->m_filename.ToCharPtr());
 							filename.Append(IStandard->base.pIF->pRes->QueryResourceTypeExtension(pRes->m_type));
 							filename.ToLower();
+#ifdef _XBOX
+							TString text(",,%d,\"%s\",\"%s\",%d\n", pRes->m_type, resFilename.GetFullPath(APPEND_SEPARATOR), filename.GetBufPtr(), (int)(pRes->m_origSize / 1024.0f));
+#else
 							TString text(",,%d,\"%s\",\"%s\",%d\n", pRes->m_type, resFilename.GetFullPath(APPEND_SEPARATOR), filename.GetBufPtr(), (int)(pRes->m_origSize / 1024.0));
+#endif
 							StdFile::Serialize(outFile, text.Length(), (void*)text.GetBufPtr());
 						}
 					}
@@ -5513,22 +5529,6 @@ void TResourceManager::LogStreamGroups(TString LevelName) // FUNCTION: SHH 0x10f
 		StdFile::Close(outFile);
 	}
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

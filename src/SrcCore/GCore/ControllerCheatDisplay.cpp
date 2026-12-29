@@ -699,7 +699,7 @@ TCheatDisplayEntry::TCheatDisplayEntry() // FUNCTION: SHH 0x101197a0 // FUNCTION
 // FUNCTION: SHH 0x1011bc10 ?GetTypeInfo@TControllerCheatDisplay@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82261a68
 // FUNCTION: SHH 0x1011bc40 ?IsTypeOf@TControllerCheatDisplay@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x82261aa0
 // FUNCTION: SHH 0x1011bcc0 ?IsTypeOf@TInteractiveConsoleDebugDisplay@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822619a0
-// FUNCTION: SHH 0x1011bd40 ?IsTypeOf@TConsoleDebugDisplay@@UBE_NUTTypeInfoPrim@@@Z // STUB: SHH360 0x822618d0
+// FUNCTION: SHH 0x1011bd40 ?IsTypeOf@TConsoleDebugDisplay@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822618d0
 // FUNCTION: SHH 0x1011bde0 ?GetParentTypeInfo@TControllerCheatDisplay@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82261b30
 // FUNCTION: SHH 0x1011be10 ?GetTypeName@TControllerCheatDisplay@@UAEPBDXZ // FUNCTION: SHH360 0x82261888
 // FUNCTION: SHH 0x1011be30 ??_ETControllerCheatDisplay@@EAEPAXI@Z // FUNCTION: SHH360 0x82262ea8
@@ -820,7 +820,7 @@ template ICameraControlManager* rtti_cast<ICameraControlManager>(TRTTI*);
 // FUNCTION: SHH360 0x82261738 ??$Move@PAUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@PAU12@@opt@@YAXPAUTCheatDisplayEntryWithFlag@TControllerCheatDisplay@@00@Z
 // FUNCTION: SHH360 0x82261858 ?GetRTTIName@TInteractiveConsoleDebugDisplay@@SAPBDXZ
 // FUNCTION: SHH360 0x82261878 ?GetRTTIName@TControllerCheatDisplay@@SAPBDXZ
-// STUB: SHH360 0x82261898 ?GetRTTI@TConsoleDebugDisplay@@SA?AUTTypeInfoPrim@@XZ
+// FUNCTION: SHH360 0x82261898 ?GetRTTI@TConsoleDebugDisplay@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82261968 ?GetRTTI@TInteractiveConsoleDebugDisplay@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82261a30 ?GetRTTI@TControllerCheatDisplay@@SA?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH360 0x82263d90 ?GetRTTIName@TI_C_D_D_Base@@SAPBDXZ
@@ -874,3 +874,4 @@ template ICameraControlManager* rtti_cast<ICameraControlManager>(TRTTI*);
 // FUNCTION: SHH360 0x82263678 ?Add@?$TArray@W4INPUT_STREAM@@@@QAAHABW4INPUT_STREAM@@@Z
 // FUNCTION: SHH360 0x82263c90 ?AddUnique@?$TArray@W4COMMAND@@@@QAAHABW4COMMAND@@@Z
 // FUNCTION: SHH360 0x82263ce8 ?AddCommand@TI_C_D_D_CommandList@@QAAXABW4COMMAND@@@Z
+// FUNCTION: SHH360 0x82261830 ?GetRTTIName@TConsoleDebugDisplay@@SAPBDXZ

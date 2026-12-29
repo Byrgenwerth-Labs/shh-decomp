@@ -12,7 +12,7 @@
 #include "AIMgr.h"
 #include "AIAttributes.h"
 #include "GObjects/GO.h"
-#include "StdTimer.h"
+#include "GCoreTimers.h"
 #include "StdSimple.h"
 
 
@@ -343,7 +343,7 @@ TAIGoalBase* TAIGoalMgr::FindGoalByType(EAIGoalType eGoalType) // FUNCTION: SHH 
 
 
 
-void TAIGoalMgr::UpdateGoalRelevances(bool bReplan) // FUNCTION: SHH 0x105fecf0 // STUB: SHH360 0x825cffd8
+void TAIGoalMgr::UpdateGoalRelevances(bool bReplan) // FUNCTION: SHH 0x105fecf0 // FUNCTION: SHH360 0x825cffd8
 {
 	bool bGoalChanged = false;
 	bool bRequiresHigherInterruptPriority = false;
@@ -365,11 +365,11 @@ void TAIGoalMgr::UpdateGoalRelevances(bool bReplan) // FUNCTION: SHH 0x105fecf0 
 
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "AI_GoalRelevance");
+	GCORE_PUSH_TIMER("AI_GoalRelevance");
 
 	TAIGoalBase* pMaxGoal = FindMostRelevantGoal(true);
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 
 
 

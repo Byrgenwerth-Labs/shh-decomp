@@ -12,6 +12,8 @@
 #include "StdMem_Track.h"
 #ifdef _XBOX
 #include "StdTimer.h"
+#include <xtl.h>
+#include <xbdm.h>
 #endif
 struct TCharacterProfile;
 struct TProfRecord {
@@ -1088,9 +1090,33 @@ private:
 struct TConsoleDebugGPUPerfTracking : public TConsoleDebugDisplay
 {
 	RTTI_DECLARE(TConsoleDebugGPUPerfTracking, TConsoleDebugDisplay)
+#ifdef _XBOX
+	DM_COUNTDATA m_dmCounterData;
+	DM_COUNTINFO m_dmCounterInfo;
+	PDM_WALK_COUNTERS m_pdmWalkCounters;
+	HANDLE m_hCounter;
+	HRESULT m_hrQuery;
+	HRESULT m_hErrorWalk;
+	HRESULT m_hErrorOpen;
+#endif
 	virtual void Show();
 	virtual void Hide();
 	virtual void DrawDebugInfo(const TRectangle& rcArea, const TVector2& vTextExtent);
 };
+
+#ifdef _XBOX
+struct TConsoleDebugDisplayCreateFile : public TConsoleDebugDisplay
+{
+	static const unsigned long Sensitivity;
+	virtual void DrawDebugInfo(const TRectangle& rcArea, const TVector2& vTextExtent);
+private:
+	void InitDrawing(const TVector2& vTextExtent);
+	void AddOutput(const char* format, ...);
+	TVector2 m_CursorPosition;
+	TRGBA m_TextColor;
+	DBGALIGN m_Alignment;
+	TVector2 m_TextExtent;
+};
+#endif
 
 #endif

@@ -117,7 +117,7 @@
 
 
 #ifdef _XBOX
-void TGCoreInterface::UnDeadstrip(bool bAlwaysTrue) // STUB: SHH360 0x823eff80 // IDynamicMesh attachment array starts four bytes later than on Xbox.
+void TGCoreInterface::UnDeadstrip(bool bAlwaysTrue) // FUNCTION: SHH360 0x823eff80
 {
 	if (!bAlwaysTrue) { IObject i_IObject; }
 	if (!bAlwaysTrue) { IInstance i_IInstance; }

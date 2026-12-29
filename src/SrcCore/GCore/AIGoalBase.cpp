@@ -8,7 +8,7 @@
 #include "AIMgr.h"
 #include "AIBrain.h"
 #include "AITools.h"
-#include "StdTimer.h"
+#include "GCoreTimers.h"
 #include "GO.h"
 // include: c:\slayer\PC
 
@@ -188,14 +188,14 @@ float TAIGoalBase::GetInterruptPriority() const // FUNCTION: SHH 0x10685d10 // F
 
 
 
-bool TAIGoalBase::BuildPlan() // FUNCTION: SHH 0x10685d30 // STUB: SHH360 0x82632330
+bool TAIGoalBase::BuildPlan() // FUNCTION: SHH 0x10685d30 // FUNCTION: SHH360 0x82632330
 {
 
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "AI_Planner");
+	GCORE_PUSH_TIMER("AI_Planner");
 	bool bPlan = TAIMgr::GetPlanner()->BuildPlan(m_pAI, this);
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 
 
 

@@ -413,4 +413,12 @@ void Mem_LogSequenceGroup(int seqNumber);
 void Mem_LogRefinementGroup(int seqNumber);
 namespace physics { void CreateMemorySnapshot(); }
 
+#ifdef _XBOX
+struct TConsoleCommandDisk : public TConsoleCommand
+{
+	virtual const char* GetDescription() const { return "Xbox specific disk access commands"; }
+	virtual bool Execute(const TArray<TString>& dArguments);
+};
+#endif
+
 #endif

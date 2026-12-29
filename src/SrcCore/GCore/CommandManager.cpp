@@ -3615,7 +3615,7 @@ template void TArray<TCommandConfigRecord>::OnHeapReset();
 template int TArray<TCommandConfigRecord>::Add(TCommandConfigRecord const&);
 // FUNCTION: SHH 0x10115b40 ??_G?$TArray@UTCommandBinding@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8225bde0
 // FUNCTION: SHH 0x10115bc0 ??_G?$TArray@UTCommandConfigRecord@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8225be80
-// FUNCTION: SHH 0x10115ef0 ?At@?$TArray@UTInputData@@@@QAEAAUTInputData@@H@Z // Verify the PC input-record stride and assertion. // STUB: SHH360 0x82258a90
+// FUNCTION: SHH 0x10115ef0 ?At@?$TArray@UTInputData@@@@QAEAAUTInputData@@H@Z // Verify the PC input-record stride and assertion. // FUNCTION: SHH360 0x82258a90
 template TInputData& TArray<TInputData>::At(int);
 // FUNCTION: SHH 0x101160d0 ?At@?$TArray@UTCommandBinding@@@@QAEAAUTCommandBinding@@H@Z // STUB: SHH360 0x82258ba0
 template TCommandBinding& TArray<TCommandBinding>::At(int);
@@ -3744,8 +3744,8 @@ template void TArray<TCommandConfigRecord>::Erase(TCommandConfigRecord*, TComman
 // FUNCTION: SHH360 0x82256398 ?Mtx_GetPosition@IObject@@QBAABUTVector@@XZ
 // STUB: SHH360 0x822563a0 ?MapChar@TInputData@@SAME@Z
 // FUNCTION: SHH360 0x82256618 ?IsKeyDown@TInputData@@QBA_NE@Z
-// STUB: SHH360 0x82256648 ?SetDeadZone@TInputDevice@@QAAXM@Z
-// STUB: SHH360 0x82256650 ?SetSaturationZone@TInputDevice@@QAAXM@Z
+// FUNCTION: SHH360 0x82256648 ?SetDeadZone@TInputDevice@@QAAXM@Z
+// FUNCTION: SHH360 0x82256650 ?SetSaturationZone@TInputDevice@@QAAXM@Z
 // STUB: SHH360 0x82256658 ?SetMotorScale@TIF_Input@@QAAXM@Z
 // STUB: SHH360 0x82256700 ?GetForce@TRumble@@QAAMXZ
 // FUNCTION: SHH360 0x82256898 ?GetRTTIName@ICharacter@@SAPBDXZ

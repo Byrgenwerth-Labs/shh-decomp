@@ -26,7 +26,7 @@
 #include "AIDialogMgr.h"
 #include "AIPathKnowledgeMgr.h"
 #include "AIDatabase.h"
-#include "StdTimer.h"
+#include "GCoreTimers.h"
 #include "AITriggers.h"
 #include "AIConditions.h"
 #include "AIEvents.h"
@@ -344,7 +344,7 @@ void TAI::UpdateNavMeshPoly() // FUNCTION: SHH 0x10600b20 // FUNCTION: SHH360 0x
 
 
 
-void TAI::TickGoap(float fElapsed) // FUNCTION: SHH 0x10600bd0 // STUB: SHH360 0x825d26e8
+void TAI::TickGoap(float fElapsed) // FUNCTION: SHH 0x10600bd0 // FUNCTION: SHH360 0x825d26e8
 {
 
 
@@ -375,7 +375,7 @@ void TAI::TickGoap(float fElapsed) // FUNCTION: SHH 0x10600bd0 // STUB: SHH360 0
 	}
 
 	TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_AI);
-	TTimerManager::PushTimer(__FILE__, __LINE__, "AI_Tick");
+	GCORE_PUSH_TIMER("AI_Tick");
 
 
 
@@ -391,7 +391,7 @@ void TAI::TickGoap(float fElapsed) // FUNCTION: SHH 0x10600bd0 // STUB: SHH360 0
 
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "AI_Nav");
+	GCORE_PUSH_TIMER("AI_Nav");
 
 
 
@@ -402,7 +402,7 @@ void TAI::TickGoap(float fElapsed) // FUNCTION: SHH 0x10600bd0 // STUB: SHH360 0
 
 	m_pNavigationMgr->UpdateNavigation();
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 
 
 
@@ -426,9 +426,9 @@ void TAI::TickGoap(float fElapsed) // FUNCTION: SHH 0x10600bd0 // STUB: SHH360 0
 
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "AI_GoalRel");
+	GCORE_PUSH_TIMER("AI_GoalRel");
 	m_pGoalMgr->SelectRelevantGoal();
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 
 
 
@@ -457,12 +457,12 @@ void TAI::TickGoap(float fElapsed) // FUNCTION: SHH 0x10600bd0 // STUB: SHH360 0
 
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "AI_TickTarget1");
+	GCORE_PUSH_TIMER("AI_TickTarget1");
 	m_pTarget->UpdateTarget();
-	TTimerManager::PopTimer(__FILE__, __LINE__);
-	TTimerManager::PushTimer(__FILE__, __LINE__, "AI_TickTarget2");
+	GCORE_POP_TIMER();
+	GCORE_PUSH_TIMER("AI_TickTarget2");
 	m_pTarget->UpdateVisibility(false);
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 
 	m_pDialogMgr->Update();
 	m_pWeaponMgr->Update();
@@ -473,13 +473,13 @@ void TAI::TickGoap(float fElapsed) // FUNCTION: SHH 0x10600bd0 // STUB: SHH360 0
 
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "AI_ActionHandlers");
+	GCORE_PUSH_TIMER("AI_ActionHandlers");
 
 
 
 	m_pGoalMgr->UpdateGoal();
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 
 
 
@@ -496,7 +496,7 @@ void TAI::TickGoap(float fElapsed) // FUNCTION: SHH 0x10600bd0 // STUB: SHH360 0
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 	TTimerManager::PopGroup(TIMERCAT_AI);
 }
 

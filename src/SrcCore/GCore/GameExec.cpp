@@ -3847,7 +3847,7 @@ void TGame::ForcePlanForNearestCharacterToCamera() // FUNCTION: SHH 0x101cba70 /
 }
 
 
-void TGame::KillNearestCharacterToCamera(bool bDeleteChar) // FUNCTION: SHH 0x101cbae0 // STUB: SHH360 0x822efa70
+void TGame::KillNearestCharacterToCamera(bool bDeleteChar) // FUNCTION: SHH 0x101cbae0 // FUNCTION: SHH360 0x822efa70
 {
 	ICharacter* pCharacter = GetNearestCharacterToCamera(false, !IStandard->base.pIF->pDynamicParams->bKillAlliesWhenUsingShiftK, !bDeleteChar);
 	if (pCharacter && !pCharacter->Ghosted())
@@ -3867,17 +3867,17 @@ void TGame::KillNearestCharacterToCamera(bool bDeleteChar) // FUNCTION: SHH 0x10
 		else
 		{
 			TGDamage damage;
+#ifdef _XBOX
+			damage.damage = pCharacter->m_health.current * 2.0f;
+#else
 			damage.damage = static_cast<float>(pCharacter->m_health.current * 2.0);
+#endif
 			damage.pObject = pCharacter;
 			damage.pObjectAttacker = pCharacter;
 			TGO::Object_Damage(pCharacter, damage);
 		}
 	}
 }
-
-
-
-
 
 
 void TGame::KillAllButNearestCharacterToPlayer() // FUNCTION: SHH 0x101cbd40 // FUNCTION: SHH360 0x822e7b00
@@ -5322,7 +5322,7 @@ void TGame::AttemptToFreePhysicsMemory() // FUNCTION: SHH 0x101d0c60 // FUNCTION
 
 }
 
-bool TGame::InitDebug() // FUNCTION: SHH 0x101d0d40 // STUB: SHH360 0x822e9840
+bool TGame::InitDebug() // FUNCTION: SHH 0x101d0d40 // FUNCTION: SHH360 0x822e9840
 {
 
 	TTimerManager::SetTimer("ConfigFiles");
@@ -5361,6 +5361,9 @@ bool TGame::InitDebug() // FUNCTION: SHH 0x101d0d40 // STUB: SHH360 0x822e9840
 	IStandard->base.pIF->lpConsole->Commands().AddCommand("addbind", new TConsoleCommandAddBind());
 	IStandard->base.pIF->lpConsole->Commands().AddCommand("setconfig", new TConsoleCommandSetConfig());
 	IStandard->base.pIF->lpConsole->Commands().AddCommand("quit", new TConsoleCommandQuit());
+#ifdef _XBOX
+	IStandard->base.pIF->lpConsole->Commands().AddCommand("disk", new TConsoleCommandDisk());
+#endif
 
 	IStandard->base.pIF->lpConsole->Commands().AddCommand("e", new TConsoleCommandEvent());
 
@@ -5583,6 +5586,9 @@ bool TGame::InitDebug() // FUNCTION: SHH 0x101d0d40 // STUB: SHH360 0x822e9840
 	IStandard->base.pIF->lpConsole->MoveDebugDisplay(hDbgWnd, 0, 0);
 
 	hDbgWnd = IStandard->base.pIF->lpConsole->AddDebugDisplay("Memory", new TConsoleDebugDisplayMemory(), DBGWFLAG_SIZE_FITCONTENT, DIK_F5, false, false);
+#ifdef _XBOX
+	hDbgWnd = IStandard->base.pIF->lpConsole->AddDebugDisplay("FileDelays", new TConsoleDebugDisplayCreateFile(), DBGWFLAG_SIZE_FITCONTENT, DIK_F, true, true);
+#endif
 	IStandard->base.pIF->lpConsole->MoveDebugDisplay(hDbgWnd, 0, 0);
 
 	hDbgWnd = IStandard->base.pIF->lpConsole->AddDebugDisplay("FX Adjustment", new TSpecialFXConsoleDisplay(), DBGWFLAG_SIZE_FITCONTENT, DIK_A, false, true);
@@ -5591,23 +5597,17 @@ bool TGame::InitDebug() // FUNCTION: SHH 0x101d0d40 // STUB: SHH360 0x822e9840
 
 	hDbgWnd = IStandard->base.pIF->lpConsole->AddDebugDisplay("Cheats", TControllerCheatDisplay::Instance(), DBGWFLAG_SIZE_FITCONTENT, 0, false, false);
 
+#ifdef _XBOX
+	IStandard->base.pIF->lpConsole->ExecFile("binds_xbox360", false);
+	IStandard->base.pIF->lpConsole->ExecFile("bindcfgs_xbox", false);
+#else
 	IStandard->base.pIF->lpConsole->ExecFile("binds_pc_mjs", false);
 	IStandard->base.pIF->lpConsole->ExecFile("bindcfgs_pc", false);
+#endif
 	IStandard->base.pIF->lpConsole->ScriptStartup();
 	Mem_PopCategory("Console");
 	return true;
 }
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -6096,123 +6096,123 @@ template ICinematicLoader* rtti_cast<ICinematicLoader>(TRTTI*);
 // FUNCTION: SHH 0x101df0f0 ?GetDescription@TConsoleCommandAddAmmoToWeapon@@UBEPBDXZ // FUNCTION: SHH360 0x822dce28
 // FUNCTION: SHH 0x101df110 ?GetTypeInfo@TConsoleDebugDisplayActiveCharacters@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822dedf8
 // FUNCTION: SHH 0x101df140 ?IsTypeOf@TConsoleDebugDisplayActiveCharacters@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822dee30
-// FUNCTION: SHH 0x101df1c0 ?GetParentTypeInfo@TConsoleDebugDisplayActiveCharacters@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822deec0
+// FUNCTION: SHH 0x101df1c0 ?GetParentTypeInfo@TConsoleDebugDisplayActiveCharacters@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822deec0
 // FUNCTION: SHH 0x101df1f0 ?GetTypeName@TConsoleDebugDisplayActiveCharacters@@UAEPBDXZ // FUNCTION: SHH360 0x822dd130
 // FUNCTION: SHH 0x101df210 ?GetTypeInfo@TConsoleLayeredAnimationDebugInfo@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822def30
 // FUNCTION: SHH 0x101df240 ?IsTypeOf@TConsoleLayeredAnimationDebugInfo@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822def68
-// FUNCTION: SHH 0x101df2c0 ?GetParentTypeInfo@TConsoleLayeredAnimationDebugInfo@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822deff8
+// FUNCTION: SHH 0x101df2c0 ?GetParentTypeInfo@TConsoleLayeredAnimationDebugInfo@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822deff8
 // FUNCTION: SHH 0x101df2f0 ?GetTypeName@TConsoleLayeredAnimationDebugInfo@@UAEPBDXZ // FUNCTION: SHH360 0x822dd0e8
 // FUNCTION: SHH 0x101df410 ?GetTypeInfo@TConsoleDebugDisplayAIInfo@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822df1a0
 // FUNCTION: SHH 0x101df440 ?IsTypeOf@TConsoleDebugDisplayAIInfo@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822df1d8
-// FUNCTION: SHH 0x101df4c0 ?GetParentTypeInfo@TConsoleDebugDisplayAIInfo@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822df268
+// FUNCTION: SHH 0x101df4c0 ?GetParentTypeInfo@TConsoleDebugDisplayAIInfo@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822df268
 // FUNCTION: SHH 0x101df4f0 ?GetTypeName@TConsoleDebugDisplayAIInfo@@UAEPBDXZ // FUNCTION: SHH360 0x822dd030
 // FUNCTION: SHH 0x101df510 ?GetTypeInfo@TConsoleDebugDisplayGOAP@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822df2d8
 // FUNCTION: SHH 0x101df540 ?IsTypeOf@TConsoleDebugDisplayGOAP@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822df310
-// FUNCTION: SHH 0x101df5c0 ?GetParentTypeInfo@TConsoleDebugDisplayGOAP@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822df3a0
+// FUNCTION: SHH 0x101df5c0 ?GetParentTypeInfo@TConsoleDebugDisplayGOAP@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822df3a0
 // FUNCTION: SHH 0x101df5f0 ?GetTypeName@TConsoleDebugDisplayGOAP@@UAEPBDXZ // FUNCTION: SHH360 0x822da2b0
 // FUNCTION: SHH 0x101df610 ??_GTConsoleDebugDisplayGOAP@@UAEPAXI@Z // FUNCTION: SHH360 0x822df3d8
 // FUNCTION: SHH 0x101df660 ?GetTypeInfo@TConsoleDebugDisplayStandard@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822df458
 // FUNCTION: SHH 0x101df690 ?IsTypeOf@TConsoleDebugDisplayStandard@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822df490
-// FUNCTION: SHH 0x101df710 ?GetParentTypeInfo@TConsoleDebugDisplayStandard@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822df520
+// FUNCTION: SHH 0x101df710 ?GetParentTypeInfo@TConsoleDebugDisplayStandard@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822df520
 // FUNCTION: SHH 0x101df740 ?GetTypeName@TConsoleDebugDisplayStandard@@UAEPBDXZ // FUNCTION: SHH360 0x822dcf30
 // FUNCTION: SHH 0x101df760 ?GetTypeInfo@TConsoleDebugDisplaySleep@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822df590
 // FUNCTION: SHH 0x101df790 ?IsTypeOf@TConsoleDebugDisplaySleep@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822df5c8
-// FUNCTION: SHH 0x101df810 ?GetParentTypeInfo@TConsoleDebugDisplaySleep@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822df658
+// FUNCTION: SHH 0x101df810 ?GetParentTypeInfo@TConsoleDebugDisplaySleep@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822df658
 // FUNCTION: SHH 0x101df840 ?GetTypeName@TConsoleDebugDisplaySleep@@UAEPBDXZ // FUNCTION: SHH360 0x822dcf78
 // FUNCTION: SHH 0x101df860 ?GetTypeInfo@TConsoleDebugDisplayReaction@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822df6c8
 // FUNCTION: SHH 0x101df890 ?IsTypeOf@TConsoleDebugDisplayReaction@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822df700
-// FUNCTION: SHH 0x101df910 ?GetParentTypeInfo@TConsoleDebugDisplayReaction@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822df790
+// FUNCTION: SHH 0x101df910 ?GetParentTypeInfo@TConsoleDebugDisplayReaction@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822df790
 // FUNCTION: SHH 0x101df940 ?GetTypeName@TConsoleDebugDisplayReaction@@UAEPBDXZ // FUNCTION: SHH360 0x822dd2e0
 // FUNCTION: SHH 0x101df960 ?GetTypeInfo@TConsoleDebugInput@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822df800
 // FUNCTION: SHH 0x101df990 ?IsTypeOf@TConsoleDebugInput@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822df838
-// FUNCTION: SHH 0x101dfa10 ?GetParentTypeInfo@TConsoleDebugInput@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822df8c8
+// FUNCTION: SHH 0x101dfa10 ?GetParentTypeInfo@TConsoleDebugInput@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822df8c8
 // FUNCTION: SHH 0x101dfa40 ?GetTypeName@TConsoleDebugInput@@UAEPBDXZ // FUNCTION: SHH360 0x822dd328
 // FUNCTION: SHH 0x101dfa60 ?GetTypeInfo@TConsoleDebugDisplayMusic@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822df938
 // FUNCTION: SHH 0x101dfa90 ?IsTypeOf@TConsoleDebugDisplayMusic@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822df970
-// FUNCTION: SHH 0x101dfb10 ?GetParentTypeInfo@TConsoleDebugDisplayMusic@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822dfa00
+// FUNCTION: SHH 0x101dfb10 ?GetParentTypeInfo@TConsoleDebugDisplayMusic@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822dfa00
 // FUNCTION: SHH 0x101dfb40 ?GetTypeName@TConsoleDebugDisplayMusic@@UAEPBDXZ // FUNCTION: SHH360 0x822dd370
 // FUNCTION: SHH 0x101dfb60 ?GetTypeInfo@TConsoleDebugDisplayCinematics@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822dfa70
 // FUNCTION: SHH 0x101dfb90 ?IsTypeOf@TConsoleDebugDisplayCinematics@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822dfaa8
-// FUNCTION: SHH 0x101dfc10 ?GetParentTypeInfo@TConsoleDebugDisplayCinematics@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822dfb38
+// FUNCTION: SHH 0x101dfc10 ?GetParentTypeInfo@TConsoleDebugDisplayCinematics@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822dfb38
 // FUNCTION: SHH 0x101dfc40 ?GetTypeName@TConsoleDebugDisplayCinematics@@UAEPBDXZ // FUNCTION: SHH360 0x822dd3e0
 // FUNCTION: SHH 0x101dfc60 ?GetTypeInfo@TConsoleDebugDisplayCamera@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822dfba8
 // FUNCTION: SHH 0x101dfc90 ?IsTypeOf@TConsoleDebugDisplayCamera@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822dfbe0
-// FUNCTION: SHH 0x101dfd10 ?GetParentTypeInfo@TConsoleDebugDisplayCamera@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822dfc70
+// FUNCTION: SHH 0x101dfd10 ?GetParentTypeInfo@TConsoleDebugDisplayCamera@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822dfc70
 // FUNCTION: SHH 0x101dfd40 ?GetTypeName@TConsoleDebugDisplayCamera@@UAEPBDXZ // FUNCTION: SHH360 0x822dd428
 // FUNCTION: SHH 0x101dfd60 ?GetTypeInfo@TConsoleDebugDisplayCameraControl@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822dfce0
 // FUNCTION: SHH 0x101dfd90 ?IsTypeOf@TConsoleDebugDisplayCameraControl@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822dfd18
-// FUNCTION: SHH 0x101dfe10 ?GetParentTypeInfo@TConsoleDebugDisplayCameraControl@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822dfda8
+// FUNCTION: SHH 0x101dfe10 ?GetParentTypeInfo@TConsoleDebugDisplayCameraControl@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822dfda8
 // FUNCTION: SHH 0x101dfe40 ?GetTypeName@TConsoleDebugDisplayCameraControl@@UAEPBDXZ // FUNCTION: SHH360 0x822dd470
 // FUNCTION: SHH 0x101dfe60 ?GetTypeInfo@TConsoleDebugDisplayCharacterManager@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822dfe18
 // FUNCTION: SHH 0x101dfe90 ?IsTypeOf@TConsoleDebugDisplayCharacterManager@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822dfe50
-// FUNCTION: SHH 0x101dff10 ?GetParentTypeInfo@TConsoleDebugDisplayCharacterManager@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822dfee0
+// FUNCTION: SHH 0x101dff10 ?GetParentTypeInfo@TConsoleDebugDisplayCharacterManager@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822dfee0
 // FUNCTION: SHH 0x101dff40 ?GetTypeName@TConsoleDebugDisplayCharacterManager@@UAEPBDXZ // FUNCTION: SHH360 0x822dd4b8
 // FUNCTION: SHH 0x101dff60 ?GetTypeInfo@TConsoleDebugDisplayChunks@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822dff50
 // FUNCTION: SHH 0x101dff90 ?IsTypeOf@TConsoleDebugDisplayChunks@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822dff88
-// FUNCTION: SHH 0x101e0010 ?GetParentTypeInfo@TConsoleDebugDisplayChunks@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822e0018
+// FUNCTION: SHH 0x101e0010 ?GetParentTypeInfo@TConsoleDebugDisplayChunks@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e0018
 // FUNCTION: SHH 0x101e0040 ?GetTypeName@TConsoleDebugDisplayChunks@@UAEPBDXZ // FUNCTION: SHH360 0x822dd548
 // FUNCTION: SHH 0x101e0060 ?GetTypeInfo@TConsoleDebugDisplayDialogue@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e0088
 // FUNCTION: SHH 0x101e0090 ?IsTypeOf@TConsoleDebugDisplayDialogue@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822e00c0
-// FUNCTION: SHH 0x101e0110 ?GetParentTypeInfo@TConsoleDebugDisplayDialogue@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822e0150
+// FUNCTION: SHH 0x101e0110 ?GetParentTypeInfo@TConsoleDebugDisplayDialogue@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e0150
 // FUNCTION: SHH 0x101e0140 ?GetTypeName@TConsoleDebugDisplayDialogue@@UAEPBDXZ // FUNCTION: SHH360 0x822dd590
 // FUNCTION: SHH 0x101e0160 ?GetTypeInfo@TConsoleDebugDisplayHeadTracking@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e01c0
 // FUNCTION: SHH 0x101e0190 ?IsTypeOf@TConsoleDebugDisplayHeadTracking@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822e01f8
-// FUNCTION: SHH 0x101e0210 ?GetParentTypeInfo@TConsoleDebugDisplayHeadTracking@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822e0288
+// FUNCTION: SHH 0x101e0210 ?GetParentTypeInfo@TConsoleDebugDisplayHeadTracking@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e0288
 // FUNCTION: SHH 0x101e0240 ?GetTypeName@TConsoleDebugDisplayHeadTracking@@UAEPBDXZ // FUNCTION: SHH360 0x822dd5d8
 // FUNCTION: SHH 0x101e0260 ?GetTypeInfo@TConsoleDebugDisplayFacialAnimation@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e02f8
 // FUNCTION: SHH 0x101e0290 ?IsTypeOf@TConsoleDebugDisplayFacialAnimation@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822e0330
-// FUNCTION: SHH 0x101e0310 ?GetParentTypeInfo@TConsoleDebugDisplayFacialAnimation@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822e03c0
+// FUNCTION: SHH 0x101e0310 ?GetParentTypeInfo@TConsoleDebugDisplayFacialAnimation@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e03c0
 // FUNCTION: SHH 0x101e0340 ?GetTypeName@TConsoleDebugDisplayFacialAnimation@@UAEPBDXZ // FUNCTION: SHH360 0x822dd0a0
 // FUNCTION: SHH 0x101e0360 ?GetTypeInfo@TConsoleDebugDisplayCinematicEvents@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e0430
 // FUNCTION: SHH 0x101e0390 ?IsTypeOf@TConsoleDebugDisplayCinematicEvents@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822e0468
-// FUNCTION: SHH 0x101e0410 ?GetParentTypeInfo@TConsoleDebugDisplayCinematicEvents@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822e04f8
+// FUNCTION: SHH 0x101e0410 ?GetParentTypeInfo@TConsoleDebugDisplayCinematicEvents@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e04f8
 // FUNCTION: SHH 0x101e0440 ?GetTypeName@TConsoleDebugDisplayCinematicEvents@@UAEPBDXZ // FUNCTION: SHH360 0x822dd250
 // FUNCTION: SHH 0x101e0460 ?GetTypeInfo@TConsoleDebugDisplayDamage@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e0568
 // FUNCTION: SHH 0x101e0490 ?IsTypeOf@TConsoleDebugDisplayDamage@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822e05a0
-// FUNCTION: SHH 0x101e0510 ?GetParentTypeInfo@TConsoleDebugDisplayDamage@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822e0630
+// FUNCTION: SHH 0x101e0510 ?GetParentTypeInfo@TConsoleDebugDisplayDamage@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e0630
 // FUNCTION: SHH 0x101e0540 ?GetTypeName@TConsoleDebugDisplayDamage@@UAEPBDXZ // FUNCTION: SHH360 0x822dd500
 // FUNCTION: SHH 0x101e0560 ??_ETConsoleDebugDisplayDamage@@UAEPAXI@Z // FUNCTION: SHH360 0x822e5578
 // FUNCTION: SHH 0x101e0600 ?GetTypeInfo@TConsoleDebugDisplayScriptTime@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e06a0
 // FUNCTION: SHH 0x101e0630 ?IsTypeOf@TConsoleDebugDisplayScriptTime@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822e06d8
-// FUNCTION: SHH 0x101e06b0 ?GetParentTypeInfo@TConsoleDebugDisplayScriptTime@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822e0768
+// FUNCTION: SHH 0x101e06b0 ?GetParentTypeInfo@TConsoleDebugDisplayScriptTime@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e0768
 // FUNCTION: SHH 0x101e06e0 ?GetTypeName@TConsoleDebugDisplayScriptTime@@UAEPBDXZ // FUNCTION: SHH360 0x822dd1c0
 // FUNCTION: SHH 0x101e0700 ??0TConsoleDebugDisplayRenderTime@@QAE@XZ // FUNCTION: SHH360 0x822e55c8
 // FUNCTION: SHH 0x101e07d0 ?GetTypeInfo@TConsoleDebugDisplayRenderTime@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e5650
 // FUNCTION: SHH 0x101e0800 ?IsTypeOf@TConsoleDebugDisplayRenderTime@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822e5688
-// FUNCTION: SHH 0x101e0880 ?GetParentTypeInfo@TConsoleDebugDisplayRenderTime@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822e5718
+// FUNCTION: SHH 0x101e0880 ?GetParentTypeInfo@TConsoleDebugDisplayRenderTime@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e5718
 // FUNCTION: SHH 0x101e08b0 ?GetTypeName@TConsoleDebugDisplayRenderTime@@UAEPBDXZ // FUNCTION: SHH360 0x822e5640
 // FUNCTION: SHH 0x101e08d0 ??_ETConsoleDebugDisplayRenderTime@@UAEPAXI@Z // FUNCTION: SHH360 0x822e8f38
 // FUNCTION: SHH 0x101e0960 ??0TConsoleDebugDisplayTickTime@@QAE@XZ // FUNCTION: SHH360 0x822e5790
 // FUNCTION: SHH 0x101e0a30 ?GetTypeInfo@TConsoleDebugDisplayTickTime@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e5818
 // FUNCTION: SHH 0x101e0a60 ?IsTypeOf@TConsoleDebugDisplayTickTime@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822e5850
-// FUNCTION: SHH 0x101e0ae0 ?GetParentTypeInfo@TConsoleDebugDisplayTickTime@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822e58e0
+// FUNCTION: SHH 0x101e0ae0 ?GetParentTypeInfo@TConsoleDebugDisplayTickTime@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e58e0
 // FUNCTION: SHH 0x101e0b10 ?GetTypeName@TConsoleDebugDisplayTickTime@@UAEPBDXZ // FUNCTION: SHH360 0x822e5808
 // FUNCTION: SHH 0x101e0b30 ??_ETConsoleDebugDisplayTickTime@@UAEPAXI@Z // FUNCTION: SHH360 0x822e8f98
 // FUNCTION: SHH 0x101e0bc0 ?GetTypeInfo@TConsoleDebugDisplayCharPhysics@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e07d8
 // FUNCTION: SHH 0x101e0bf0 ?IsTypeOf@TConsoleDebugDisplayCharPhysics@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822e0810
-// FUNCTION: SHH 0x101e0c70 ?GetParentTypeInfo@TConsoleDebugDisplayCharPhysics@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822e08a0
+// FUNCTION: SHH 0x101e0c70 ?GetParentTypeInfo@TConsoleDebugDisplayCharPhysics@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e08a0
 // FUNCTION: SHH 0x101e0ca0 ?GetTypeName@TConsoleDebugDisplayCharPhysics@@UAEPBDXZ // FUNCTION: SHH360 0x822dd208
 // FUNCTION: SHH 0x101e0cc0 ?GetTypeInfo@TConsoleDebugDisplayDialogLoad@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e0910
 // FUNCTION: SHH 0x101e0cf0 ?IsTypeOf@TConsoleDebugDisplayDialogLoad@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822e0948
-// FUNCTION: SHH 0x101e0d70 ?GetParentTypeInfo@TConsoleDebugDisplayDialogLoad@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822e09d8
+// FUNCTION: SHH 0x101e0d70 ?GetParentTypeInfo@TConsoleDebugDisplayDialogLoad@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e09d8
 // FUNCTION: SHH 0x101e0da0 ?GetTypeName@TConsoleDebugDisplayDialogLoad@@UAEPBDXZ // FUNCTION: SHH360 0x822dd298
 // FUNCTION: SHH 0x101e0dc0 ?GetTypeInfo@TConsoleDebugSKUMemory@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e0a48
 // FUNCTION: SHH 0x101e0df0 ?IsTypeOf@TConsoleDebugSKUMemory@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822e0a80
-// FUNCTION: SHH 0x101e0e70 ?GetParentTypeInfo@TConsoleDebugSKUMemory@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822e0b10
+// FUNCTION: SHH 0x101e0e70 ?GetParentTypeInfo@TConsoleDebugSKUMemory@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e0b10
 // FUNCTION: SHH 0x101e0ea0 ?GetTypeName@TConsoleDebugSKUMemory@@UAEPBDXZ // FUNCTION: SHH360 0x822dd648
 // FUNCTION: SHH 0x101e0ec0 ?GetTypeInfo@TConsoleDebugGPUPerfTracking@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e0b80
 // FUNCTION: SHH 0x101e0ef0 ?IsTypeOf@TConsoleDebugGPUPerfTracking@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822e0bb8
-// FUNCTION: SHH 0x101e0f70 ?GetParentTypeInfo@TConsoleDebugGPUPerfTracking@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822e0c48
+// FUNCTION: SHH 0x101e0f70 ?GetParentTypeInfo@TConsoleDebugGPUPerfTracking@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e0c48
 // FUNCTION: SHH 0x101e0fa0 ?GetTypeName@TConsoleDebugGPUPerfTracking@@UAEPBDXZ // FUNCTION: SHH360 0x822dd690
 // FUNCTION: SHH 0x101e0fc0 ??_GTConsoleDebugDisplayStreaming@@UAEPAXI@Z // FUNCTION: SHH360 0x822e0c80
 // FUNCTION: SHH 0x101e1010 ?GetTypeInfo@TConsoleDebugDisplayGamma@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e0d00
 // FUNCTION: SHH 0x101e1040 ?IsTypeOf@TConsoleDebugDisplayGamma@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822e0d38
-// FUNCTION: SHH 0x101e10c0 ?GetParentTypeInfo@TConsoleDebugDisplayGamma@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822e0dc8
+// FUNCTION: SHH 0x101e10c0 ?GetParentTypeInfo@TConsoleDebugDisplayGamma@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e0dc8
 // FUNCTION: SHH 0x101e10f0 ?GetTypeName@TConsoleDebugDisplayGamma@@UAEPBDXZ // FUNCTION: SHH360 0x822dd178
 // FUNCTION: SHH 0x101e1210 ??0TConsoleDebugDisplaySpawner@@QAE@XZ // FUNCTION: SHH360 0x822e8528
 // FUNCTION: SHH 0x101e12d0 ?GetTypeInfo@TConsoleDebugDisplaySpawner@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e85f0
 // FUNCTION: SHH 0x101e1300 ?IsTypeOf@TConsoleDebugDisplaySpawner@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822e8628
-// FUNCTION: SHH 0x101e1380 ?GetParentTypeInfo@TConsoleDebugDisplaySpawner@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822e86b8
+// FUNCTION: SHH 0x101e1380 ?GetParentTypeInfo@TConsoleDebugDisplaySpawner@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e86b8
 // FUNCTION: SHH 0x101e13b0 ?GetTypeName@TConsoleDebugDisplaySpawner@@UAEPBDXZ // FUNCTION: SHH360 0x822e85a8
 // FUNCTION: SHH 0x101e13d0 ??0TConsoleDebugDisplayTrace@@QAE@XZ // FUNCTION: SHH360 0x822e86f0
 // FUNCTION: SHH 0x101e1490 ??_ETConsoleDebugDisplayStandard@@UAEPAXI@Z // FUNCTION: SHH360 0x822e1e98
@@ -6255,7 +6255,7 @@ template ICinematicLoader* rtti_cast<ICinematicLoader>(TRTTI*);
 // FUNCTION: SHH 0x101dee50 ?GetDescription@TConsoleCommnadPlaycin@@UBEPBDXZ // FUNCTION: SHH360 0x822dc708
 // FUNCTION: SHH 0x101df310 ?GetTypeInfo@TConsoleSimpleDebugDisplayDebugInfo@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822df068
 // FUNCTION: SHH 0x101df340 ?IsTypeOf@TConsoleSimpleDebugDisplayDebugInfo@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822df0a0
-// FUNCTION: SHH 0x101df3c0 ?GetParentTypeInfo@TConsoleSimpleDebugDisplayDebugInfo@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822df130
+// FUNCTION: SHH 0x101df3c0 ?GetParentTypeInfo@TConsoleSimpleDebugDisplayDebugInfo@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822df130
 // FUNCTION: SHH 0x101df3f0 ?GetTypeName@TConsoleSimpleDebugDisplayDebugInfo@@UAEPBDXZ // FUNCTION: SHH360 0x822dcfe8
 // FUNCTION: SHH 0x101e1580 ??_ETConsoleSimpleDebugDisplayDebugInfo@@UAEPAXI@Z // FUNCTION: SHH360 0x822e1f70
 // FUNCTION: SHH 0x101e1110 ?GetTypeInfo@TBoneGroupConsoleDisplay@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822e0e38
@@ -6716,3 +6716,8 @@ template bool TResource<TRndModel>::IsResourceValid() const;
 // FUNCTION: SHH360 0x822f4bd8 ??$Serialize@UTSpecialFXXMLPreCacher@@@TXMLPropertyBinaryStreamWriter@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSpecialFXXMLPreCacher@@AAUTArchive@@@Z
 // FUNCTION: SHH360 0x822f4be0 ??$Deserialize@UTSpecialFXXMLPreCacher@@@TXMLPropertyTextStreamReader@@QAAXAAUTXMLPropertyFormatter@@PBDAAUTSpecialFXXMLPreCacher@@PBUTXMLPropNodeLink@@@Z
 // FUNCTION: SHH360 0x822d98f8 tanf
+// FUNCTION: SHH360 0x822db998 ??0TConsoleCommandDisk@@QAA@XZ
+// FUNCTION: SHH360 0x822db9e8 ?GetDescription@TConsoleCommandDisk@@UBAPBDXZ
+// FUNCTION: SHH360 0x822dd6a0 ??0TConsoleDebugDisplayCreateFile@@QAA@XZ
+// FUNCTION: SHH360 0x822dd8e8 ??1TConsoleDebugDisplayCreateFile@@UAA@XZ
+// FUNCTION: SHH360 0x822e2678 ??_GTConsoleDebugDisplayCreateFile@@UAAPAXI@Z

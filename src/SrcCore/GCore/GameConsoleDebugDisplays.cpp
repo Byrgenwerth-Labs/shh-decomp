@@ -72,9 +72,9 @@ static void GetTextColor(TColor& color, bool bActive, bool bSelected);
 #undef GetObject
 #include "../../Slayer/Engine/eGraphics/Helpers/RndFont.h"
 #include "StdThreadMgr.h"
-
-
-
+#ifdef _XBOX
+#include <stdarg.h>
+#endif
 
 #undef GetClassName
 #include "GObjects/ICharacterProfile.h"
@@ -3037,7 +3037,7 @@ void TConsoleDebugDisplayStandard::DrawDebugInfo(const TRectangle& rcArea, const
 // GLOBAL: SHH 0x118e3448
 bool TConsoleDebugDisplaySleep::s_bShowAwake = true;
 
-void TConsoleDebugDisplaySleep::DrawDebugInfo(const TRectangle& rcArea, const TVector2& vTextExtent) // FUNCTION: SHH 0x10169eb0 // STUB: SHH360 0x822b75a8
+void TConsoleDebugDisplaySleep::DrawDebugInfo(const TRectangle& rcArea, const TVector2& vTextExtent) // FUNCTION: SHH 0x10169eb0 // FUNCTION: SHH360 0x822b75a8
 {
 	TSleepStats sleepStats;
 	TVector2 vOffset(0.0f, 0.0f);
@@ -3599,7 +3599,7 @@ void TConsoleDebugDisplayTimer::DrawDebugInfo(const TRectangle& rcArea, const TV
 
 
 
-void TConsoleDebugDisplayTimer::Tick(float elapsed) // FUNCTION: SHH 0x1016c8e0 // STUB: SHH360 0x822a7cf0
+void TConsoleDebugDisplayTimer::Tick(float elapsed) // FUNCTION: SHH 0x1016c8e0 // FUNCTION: SHH360 0x822a7cf0
 {
 	TCriticalSectionLocker __aStdCriticalSectionLocker__(TCriticalSection::StdCriticalSection(STD_CRITSEC_STDTIMER_THREAD_START));
 
@@ -7666,7 +7666,7 @@ void TConsoleDebugDisplayStreaming::PostRender() // FUNCTION: SHH 0x1017ed80 // 
 		meter.color.a = 0.0f;
 	}
 }
-void TConsoleDebugDisplayStreaming::DisplayWarning(const TString& str) // FUNCTION: SHH 0x1017ee10 // STUB: SHH360 0x822a4208
+void TConsoleDebugDisplayStreaming::DisplayWarning(const TString& str) // FUNCTION: SHH 0x1017ee10 // FUNCTION: SHH360 0x822a4208
 {
 	s_forceRender = true;
 
@@ -8193,14 +8193,35 @@ void TConsoleDebugDisplayAnimatedCamera::Tick(float elapsed) // FUNCTION: SHH 0x
 
 
 
+#ifdef _XBOX
 
+void TConsoleDebugDisplayCreateFile::InitDrawing(const TVector2& vTextExtent) // FUNCTION: SHH360 0x8229b8c8
+{
+	m_CursorPosition.Set(0.0f, 0.0f);
+	m_TextColor.Set(1.0f, 1.0f, 1.0f, 1.0f);
+	m_Alignment = DBGALIGN_LEFT;
+	m_TextExtent = vTextExtent;
+}
 
+void TConsoleDebugDisplayCreateFile::AddOutput(const char* format, ...) // FUNCTION: SHH360 0x822a4378
+{
+	char buffer[2048];
+	va_list marker;
 
+	va_start(marker, format);
 
+	vsprintf(buffer, format, marker);
 
+	IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, buffer, m_CursorPosition, m_TextColor, m_Alignment);
+	m_CursorPosition.y += m_TextExtent.y;
 
+	va_end(marker);
+}
 
 
+void TConsoleDebugDisplayCreateFile::DrawDebugInfo(const TRectangle&, const TVector2& vTextExtent) // FUNCTION: SHH360 0x8229b910
+{
+	InitDrawing(vTextExtent);
 
 
 
@@ -8257,29 +8278,8 @@ void TConsoleDebugDisplayAnimatedCamera::Tick(float elapsed) // FUNCTION: SHH 0x
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+}
+#endif
 
 
 void* TInteractiveConsoleDisplay::ms_hDbgWnd;
@@ -9489,7 +9489,7 @@ void TConsoleDebugDisplaySound::Show() // FUNCTION: SHH 0x10186570 // FUNCTION: 
 
 
 
-void TConsoleDebugDisplaySound::DrawDebugInfo(const TRectangle& rcArea, const TVector2& vTextExtent) // FUNCTION: SHH 0x101865d0 // STUB: SHH360 0x822cef40
+void TConsoleDebugDisplaySound::DrawDebugInfo(const TRectangle& rcArea, const TVector2& vTextExtent) // FUNCTION: SHH 0x101865d0 // FUNCTION: SHH360 0x822cef40
 {
 	Init();
 
@@ -9546,7 +9546,11 @@ void TConsoleDebugDisplaySound::DrawDebugInfo(const TRectangle& rcArea, const TV
 			IStandard->base.pIF->lpConsole->DrawDebugString(m_hDbgWnd, *TString("   %d <more>", pGroup->m_nExtraLines), vOffset, TColor(255, 170, 221, 170), DBGALIGN_LEFT);
 			vOffset.y += vTextExtent.y;
 		}
+#ifdef _XBOX
+		vColumnOffset.x = vExtent.x + 20.0f;
+#else
 		vColumnOffset.x = vExtent.x + 20.0;
+#endif
 	}
 
 
@@ -9564,19 +9568,15 @@ void TConsoleDebugDisplaySound::InitMainMenu() // FUNCTION: SHH 0x10186c10 // FU
 	m_pMainGroup->OnIncrement();
 }
 
-
 void TConsoleDebugDisplaySound::ShutdownMainMenu() // FUNCTION: SHH 0x10186e10 // FUNCTION: SHH360 0x8229be60
 {
 	delete m_pMainGroup;
 	m_pMainGroup = 0;
 }
-
-
 void TConsoleDebugDisplaySound::InitGeneralMenu() // FUNCTION: SHH 0x10186e60 // FUNCTION: SHH360 0x822cc430
 {
 	m_pGeneralGroup = new TSoundDebugScrollableGroupElement();
 	m_pGeneralGroup->AddElement(new TSoundDebugSettingsElement("Settings:"));
-
 	m_pGeneralGroup->AddElement(new TSoundDebugTextElement("---------------"));
 	m_pGeneralGroup->AddElement(new TSoundDebugConfigurationsElement("Configurations:"));
 
@@ -10300,7 +10300,7 @@ TConsoleDebugDisplaySound::TSoundDebugVUMeterElement::TSoundDebugVUMeterElement(
 
 
 
-void TConsoleDebugDisplaySound::TSoundDebugVUMeterElement::DrawVU(float x, float y, const TRGBA& backgroundColor, const TRGBA& lineColor, float volume, const TString& label) // FUNCTION: SHH 0x101890b0 // STUB: SHH360 0x822c1208
+void TConsoleDebugDisplaySound::TSoundDebugVUMeterElement::DrawVU(float x, float y, const TRGBA& backgroundColor, const TRGBA& lineColor, float volume, const TString& label) // FUNCTION: SHH 0x101890b0 // FUNCTION: SHH360 0x822c1208
 {
 	TArray<TVector2> points;
 	points.SetLength(6, TVector2());
@@ -10320,7 +10320,11 @@ void TConsoleDebugDisplaySound::TSoundDebugVUMeterElement::DrawVU(float x, float
 	TRnd2DPrim::LineList(points, CONTEXTPRIM_LINELOOP, TColor(lineColor), 0.0f, 1.0f, false, -1, RND2DCOORD_ABSOLUTE);
 	MSinCos(volume * (3.14159265f * 0.5f) + (3.14159265f * 1.25f), &dSin, &dCos);
 	TRnd2DPrim::Line(TVector2(x, y), TVector2(x + dCos * 45.0f, y + dSin * 45.0f), 2.0f, TColor(lineColor), 0.0f, false, -1, RND2DCOORD_ABSOLUTE);
+#ifdef _XBOX
+	TRndFont::DebugText(x, y + 10.0f, *label, g_colorWhite, 0.5f);
+#else
 	TRndFont::DebugText(x, y + 10.0, *label, g_colorWhite, 0.5f);
+#endif
 }
 
 
@@ -10340,11 +10344,7 @@ void TConsoleDebugDisplaySound::TSoundDebugVUMeterElement::DrawFullCircle(const 
 }
 
 
-
-
-
-
-void TConsoleDebugDisplaySound::TSoundDebugVUMeterElement::DrawLevels() // FUNCTION: SHH 0x101897c0 // STUB: SHH360 0x8229c5c8
+void TConsoleDebugDisplaySound::TSoundDebugVUMeterElement::DrawLevels() // FUNCTION: SHH 0x101897c0 // FUNCTION: SHH360 0x8229c5c8
 {
 	TVector2 leftPos(590.0f, 160.0f);
 	TVector2 rightPos(1140.0f, 160.0f);
@@ -10353,13 +10353,17 @@ void TConsoleDebugDisplaySound::TSoundDebugVUMeterElement::DrawLevels() // FUNCT
 	TVector2 leftSPos(590.0f, 560.0f);
 	TVector2 rightSPos(1140.0f, 560.0f);
 	TVector2 peakOffset(30.0f, -5.0f);
-
+#ifdef _XBOX
+	const float decibelOffset = 96.0f, decibelRange = 102.0f;
+#else
+	static const double decibelOffset = 96.0, decibelRange = 102.0;
+#endif
 
 	float fRMSDecibels = log10(m_PeakMeterData.fRMSPeakLevels[0]) * 10.0;
 	if (fRMSDecibels < -96.0)
 		fRMSDecibels = -96.0f;
-	fRMSDecibels += 96.0;
-	fRMSDecibels /= 102.0;
+	fRMSDecibels += decibelOffset;
+	fRMSDecibels /= decibelRange;
 	DrawVU(leftPos.x, leftPos.y, g_colorWhite, g_colorRed, fRMSDecibels, "L");
 	DrawFullCircle(leftPos + peakOffset, 6.0f, 6.0f, 4, g_colorBlack);
 	if (m_PeakMeterData.fClippingRatio[0] > 0.0)
@@ -10367,12 +10371,11 @@ void TConsoleDebugDisplaySound::TSoundDebugVUMeterElement::DrawLevels() // FUNCT
 	else
 		DrawFullCircle(leftPos + peakOffset, 5.0f, 5.0f, 4, TRGBA(1.0f, 0.5f, 0.0f, 0.0f));
 
-
 	fRMSDecibels = log10(m_PeakMeterData.fRMSPeakLevels[1]) * 10.0;
 	if (fRMSDecibels < -96.0)
 		fRMSDecibels = -96.0f;
-	fRMSDecibels += 96.0;
-	fRMSDecibels /= 102.0;
+	fRMSDecibels += decibelOffset;
+	fRMSDecibels /= decibelRange;
 	DrawVU(rightPos.x, rightPos.y, g_colorWhite, g_colorRed, fRMSDecibels, "R");
 	DrawFullCircle(rightPos + peakOffset, 6.0f, 6.0f, 4, g_colorBlack);
 	if (m_PeakMeterData.fClippingRatio[1] > 0.0)
@@ -10380,12 +10383,11 @@ void TConsoleDebugDisplaySound::TSoundDebugVUMeterElement::DrawLevels() // FUNCT
 	else
 		DrawFullCircle(rightPos + peakOffset, 5.0f, 5.0f, 4, TRGBA(1.0f, 0.5f, 0.0f, 0.0f));
 
-
 	fRMSDecibels = log10(m_PeakMeterData.fRMSPeakLevels[2]) * 10.0;
 	if (fRMSDecibels < -96.0)
 		fRMSDecibels = -96.0f;
-	fRMSDecibels += 96.0;
-	fRMSDecibels /= 102.0;
+	fRMSDecibels += decibelOffset;
+	fRMSDecibels /= decibelRange;
 	DrawVU(centerPos.x, centerPos.y, g_colorWhite, g_colorRed, fRMSDecibels, "C");
 	DrawFullCircle(centerPos + peakOffset, 6.0f, 6.0f, 4, g_colorBlack);
 	if (m_PeakMeterData.fClippingRatio[2] > 0.0)
@@ -10393,12 +10395,11 @@ void TConsoleDebugDisplaySound::TSoundDebugVUMeterElement::DrawLevels() // FUNCT
 	else
 		DrawFullCircle(centerPos + peakOffset, 5.0f, 5.0f, 4, TRGBA(1.0f, 0.5f, 0.0f, 0.0f));
 
-
 	fRMSDecibels = log10(m_PeakMeterData.fRMSPeakLevels[3]) * 10.0;
 	if (fRMSDecibels < -96.0)
 		fRMSDecibels = -96.0f;
-	fRMSDecibels += 96.0;
-	fRMSDecibels /= 102.0;
+	fRMSDecibels += decibelOffset;
+	fRMSDecibels /= decibelRange;
 	DrawVU(lfePos.x, lfePos.y, g_colorWhite, g_colorRed, fRMSDecibels, "LFE");
 	DrawFullCircle(lfePos + peakOffset, 6.0f, 6.0f, 4, g_colorBlack);
 	if (m_PeakMeterData.fClippingRatio[3] > 0.0)
@@ -10406,12 +10407,11 @@ void TConsoleDebugDisplaySound::TSoundDebugVUMeterElement::DrawLevels() // FUNCT
 	else
 		DrawFullCircle(lfePos + peakOffset, 5.0f, 5.0f, 4, TRGBA(1.0f, 0.5f, 0.0f, 0.0f));
 
-
 	fRMSDecibels = log10(m_PeakMeterData.fRMSPeakLevels[4]) * 10.0;
 	if (fRMSDecibels < -96.0)
 		fRMSDecibels = -96.0f;
-	fRMSDecibels += 96.0;
-	fRMSDecibels /= 102.0;
+	fRMSDecibels += decibelOffset;
+	fRMSDecibels /= decibelRange;
 	DrawVU(leftSPos.x, leftSPos.y, g_colorWhite, g_colorRed, fRMSDecibels, "Ls");
 	DrawFullCircle(leftSPos + peakOffset, 6.0f, 6.0f, 4, g_colorBlack);
 	if (m_PeakMeterData.fClippingRatio[4] > 0.0)
@@ -10423,8 +10423,8 @@ void TConsoleDebugDisplaySound::TSoundDebugVUMeterElement::DrawLevels() // FUNCT
 	fRMSDecibels = log10(m_PeakMeterData.fRMSPeakLevels[5]) * 10.0;
 	if (fRMSDecibels < -96.0)
 		fRMSDecibels = -96.0f;
-	fRMSDecibels += 96.0;
-	fRMSDecibels /= 102.0;
+	fRMSDecibels += decibelOffset;
+	fRMSDecibels /= decibelRange;
 	DrawVU(rightSPos.x, rightSPos.y, g_colorWhite, g_colorRed, fRMSDecibels, "Rs");
 	DrawFullCircle(rightSPos + peakOffset, 6.0f, 6.0f, 4, g_colorBlack);
 	if (m_PeakMeterData.fClippingRatio[5] > 0.0)
@@ -11470,72 +11470,72 @@ void TConsoleDebugDisplaySound::TSoundDebugActiveSoundsElement::GetList(TArray<T
 // FUNCTION: SHH 0x101973f0 ??_GTConsoleDebugDisplay@@UAEPAXI@Z // FUNCTION: SHH360 0x82298a78
 // FUNCTION: SHH 0x10197440 ?GetTypeInfo@TConsoleDebugDisplayCollision@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822a1568
 // FUNCTION: SHH 0x10197470 ?IsTypeOf@TConsoleDebugDisplayCollision@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822a15a0
-// FUNCTION: SHH 0x101974f0 ?GetParentTypeInfo@TConsoleDebugDisplayCollision@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822a1630
+// FUNCTION: SHH 0x101974f0 ?GetParentTypeInfo@TConsoleDebugDisplayCollision@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822a1630
 // FUNCTION: SHH 0x10197520 ?GetTypeName@TConsoleDebugDisplayCollision@@UAEPBDXZ // FUNCTION: SHH360 0x82299048
 // FUNCTION: SHH 0x10197540 ??_GTConsoleDebugDisplayCollision@@UAEPAXI@Z // FUNCTION: SHH360 0x822a2030
 // FUNCTION: SHH 0x10197670 ?GetTypeInfo@TConsoleDebugDisplayActiveFX@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822a16a0
 // FUNCTION: SHH 0x101976a0 ?IsTypeOf@TConsoleDebugDisplayActiveFX@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822a16d8
-// FUNCTION: SHH 0x10197720 ?GetParentTypeInfo@TConsoleDebugDisplayActiveFX@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822a1768
+// FUNCTION: SHH 0x10197720 ?GetParentTypeInfo@TConsoleDebugDisplayActiveFX@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822a1768
 // FUNCTION: SHH 0x10197750 ?GetTypeName@TConsoleDebugDisplayActiveFX@@UAEPBDXZ // FUNCTION: SHH360 0x822992c0
 // FUNCTION: SHH 0x10197770 ??_ETConsoleDebugDisplayActiveFX@@UAEPAXI@Z // FUNCTION: SHH360 0x822a22e8
 // FUNCTION: SHH 0x10197970 ?GetTypeInfo@TConsoleDebugDisplayUserInterface@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822a17d8
 // FUNCTION: SHH 0x101979a0 ?IsTypeOf@TConsoleDebugDisplayUserInterface@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822a1810
-// FUNCTION: SHH 0x10197a20 ?GetParentTypeInfo@TConsoleDebugDisplayUserInterface@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822a18a0
+// FUNCTION: SHH 0x10197a20 ?GetParentTypeInfo@TConsoleDebugDisplayUserInterface@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822a18a0
 // FUNCTION: SHH 0x10197a50 ?GetTypeName@TConsoleDebugDisplayUserInterface@@UAEPBDXZ // FUNCTION: SHH360 0x82299360
 // FUNCTION: SHH 0x10197a70 ??_GTConsoleDebugDisplayUserInterface@@UAEPAXI@Z // FUNCTION: SHH360 0x822a2330
 // FUNCTION: SHH 0x10197b60 ?GetTypeInfo@TConsoleDebugDisplayInventory@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822a1910
 // FUNCTION: SHH 0x10197b90 ?IsTypeOf@TConsoleDebugDisplayInventory@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822a1948
-// FUNCTION: SHH 0x10197c10 ?GetParentTypeInfo@TConsoleDebugDisplayInventory@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822a19d8
+// FUNCTION: SHH 0x10197c10 ?GetParentTypeInfo@TConsoleDebugDisplayInventory@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822a19d8
 // FUNCTION: SHH 0x10197c40 ?GetTypeName@TConsoleDebugDisplayInventory@@UAEPBDXZ // FUNCTION: SHH360 0x82299b50
 // FUNCTION: SHH 0x10197c60 ??_GTConsoleDebugDisplayInventory@@UAEPAXI@Z // FUNCTION: SHH360 0x822a2378
 // FUNCTION: SHH 0x10197e40 ?GetTypeInfo@TConsoleDebugDisplayTimer@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822b0758
 // FUNCTION: SHH 0x10197e70 ?IsTypeOf@TConsoleDebugDisplayTimer@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822b0790
-// FUNCTION: SHH 0x10197ef0 ?GetParentTypeInfo@TConsoleDebugDisplayTimer@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822b0820
+// FUNCTION: SHH 0x10197ef0 ?GetParentTypeInfo@TConsoleDebugDisplayTimer@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822b0820
 // FUNCTION: SHH 0x10197f20 ?GetTypeName@TConsoleDebugDisplayTimer@@UAEPBDXZ // FUNCTION: SHH360 0x822b0710
 // FUNCTION: SHH 0x10197f40 ??_GTConsoleDebugDisplayTimer@@UAEPAXI@Z // FUNCTION: SHH360 0x822b7c28
 // FUNCTION: SHH 0x10197f80 ??1TConsoleDebugDisplayTimer@@UAE@XZ // FUNCTION: SHH360 0x822b0858
 
 // FUNCTION: SHH 0x10198130 ?GetTypeInfo@TConsoleDebugDisplayBoneUpdateInfo@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822b0b28
 // FUNCTION: SHH 0x10198160 ?IsTypeOf@TConsoleDebugDisplayBoneUpdateInfo@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822b0b60
-// FUNCTION: SHH 0x101981e0 ?GetParentTypeInfo@TConsoleDebugDisplayBoneUpdateInfo@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822b0bf0
+// FUNCTION: SHH 0x101981e0 ?GetParentTypeInfo@TConsoleDebugDisplayBoneUpdateInfo@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822b0bf0
 // FUNCTION: SHH 0x10198210 ?GetTypeName@TConsoleDebugDisplayBoneUpdateInfo@@UAEPBDXZ // FUNCTION: SHH360 0x822b0ae0
 // FUNCTION: SHH 0x10198230 ??_GTConsoleDebugDisplayBoneUpdateInfo@@UAEPAXI@Z // FUNCTION: SHH360 0x822b7c98
 // FUNCTION: SHH 0x101982d0 ?GetTypeInfo@TConsoleDebugDisplayNetwork@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822a1a48
 // FUNCTION: SHH 0x10198300 ?IsTypeOf@TConsoleDebugDisplayNetwork@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822a1a80
-// FUNCTION: SHH 0x10198380 ?GetParentTypeInfo@TConsoleDebugDisplayNetwork@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822a1b10
+// FUNCTION: SHH 0x10198380 ?GetParentTypeInfo@TConsoleDebugDisplayNetwork@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822a1b10
 // FUNCTION: SHH 0x101983b0 ?GetTypeName@TConsoleDebugDisplayNetwork@@UAEPBDXZ // FUNCTION: SHH360 0x8229a128
 // FUNCTION: SHH 0x101983d0 ??_GTConsoleDebugDisplayNetwork@@UAEPAXI@Z // FUNCTION: SHH360 0x822a2fa8
 // FUNCTION: SHH 0x10198420 ??1TNetworkInfo@@QAE@XZ // FUNCTION: SHH360 0x8229a150
 // FUNCTION: SHH 0x10198440 ?GetTypeInfo@TConsoleDebugDisplayTrigger@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822a1b80
 // FUNCTION: SHH 0x10198470 ?IsTypeOf@TConsoleDebugDisplayTrigger@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822a1bb8
-// FUNCTION: SHH 0x101984f0 ?GetParentTypeInfo@TConsoleDebugDisplayTrigger@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822a1c48
+// FUNCTION: SHH 0x101984f0 ?GetParentTypeInfo@TConsoleDebugDisplayTrigger@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822a1c48
 // FUNCTION: SHH 0x10198520 ?GetTypeName@TConsoleDebugDisplayTrigger@@UAEPBDXZ // FUNCTION: SHH360 0x8229ad70
 // FUNCTION: SHH 0x10198540 ??_GTConsoleDebugDisplayTrigger@@UAEPAXI@Z // FUNCTION: SHH360 0x822b4758
 // FUNCTION: SHH 0x101985e0 ??4TTriggerInfo@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8229ad80
 // FUNCTION: SHH 0x101986b0 ?GetTypeInfo@TConsoleDebugDisplayFuncTime@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822b0e70
 // FUNCTION: SHH 0x101986e0 ?IsTypeOf@TConsoleDebugDisplayFuncTime@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822b0ea8
-// FUNCTION: SHH 0x10198760 ?GetParentTypeInfo@TConsoleDebugDisplayFuncTime@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822b0f38
+// FUNCTION: SHH 0x10198760 ?GetParentTypeInfo@TConsoleDebugDisplayFuncTime@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822b0f38
 // FUNCTION: SHH 0x10198790 ?GetTypeName@TConsoleDebugDisplayFuncTime@@UAEPBDXZ // FUNCTION: SHH360 0x822b0e28
 // FUNCTION: SHH 0x101987b0 ??_GTConsoleDebugDisplayFuncTime@@UAEPAXI@Z // FUNCTION: SHH360 0x822bb400
 // FUNCTION: SHH 0x10198840 ?GetTypeInfo@TConsoleDebugDisplayScriptFuncTime@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822b16d8
 // FUNCTION: SHH 0x10198870 ?IsTypeOf@TConsoleDebugDisplayScriptFuncTime@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822b1710
-// FUNCTION: SHH 0x101988f0 ?GetParentTypeInfo@TConsoleDebugDisplayScriptFuncTime@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822b17a0
+// FUNCTION: SHH 0x101988f0 ?GetParentTypeInfo@TConsoleDebugDisplayScriptFuncTime@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822b17a0
 // FUNCTION: SHH 0x10198920 ?GetTypeName@TConsoleDebugDisplayScriptFuncTime@@UAEPBDXZ // FUNCTION: SHH360 0x822b1690
 // FUNCTION: SHH 0x10198940 ??_GTConsoleDebugDisplayScriptFuncTime@@UAEPAXI@Z // FUNCTION: SHH360 0x822bb460
 // FUNCTION: SHH 0x101989d0 ?GetTypeInfo@TConsoleDebugDisplayGenericFuncTime@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822b18d0
 // FUNCTION: SHH 0x10198a00 ?IsTypeOf@TConsoleDebugDisplayGenericFuncTime@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822b1908
-// FUNCTION: SHH 0x10198a80 ?GetParentTypeInfo@TConsoleDebugDisplayGenericFuncTime@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822b1998
+// FUNCTION: SHH 0x10198a80 ?GetParentTypeInfo@TConsoleDebugDisplayGenericFuncTime@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822b1998
 // FUNCTION: SHH 0x10198ab0 ?GetTypeName@TConsoleDebugDisplayGenericFuncTime@@UAEPBDXZ // FUNCTION: SHH360 0x822b1888
 // FUNCTION: SHH 0x10198ad0 ??_ETConsoleDebugDisplayGenericFuncTime@@UAEPAXI@Z // FUNCTION: SHH360 0x822bb4c0
 // FUNCTION: SHH 0x10198b60 ??1TStreamCinematicStatus@@QAE@XZ // FUNCTION: SHH360 0x822bb588
 // FUNCTION: SHH 0x10198b80 ?GetTypeInfo@TConsoleDebugDisplayMemory@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822a1d28
 // FUNCTION: SHH 0x10198bb0 ?IsTypeOf@TConsoleDebugDisplayMemory@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822a1d60
-// FUNCTION: SHH 0x10198c30 ?GetParentTypeInfo@TConsoleDebugDisplayMemory@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822a1df0
+// FUNCTION: SHH 0x10198c30 ?GetParentTypeInfo@TConsoleDebugDisplayMemory@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822a1df0
 // FUNCTION: SHH 0x10198c60 ?GetTypeName@TConsoleDebugDisplayMemory@@UAEPBDXZ // FUNCTION: SHH360 0x8229b220
 // FUNCTION: SHH 0x10198c80 ??_GTConsoleDebugDisplayMemory@@UAEPAXI@Z // FUNCTION: SHH360 0x8229b250
 // FUNCTION: SHH 0x10198ce0 ?GetTypeInfo@TConsoleDebugDisplayStatistics@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822a1e60
 // FUNCTION: SHH 0x10198d10 ?IsTypeOf@TConsoleDebugDisplayStatistics@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822a1e98
-// FUNCTION: SHH 0x10198d90 ?GetParentTypeInfo@TConsoleDebugDisplayStatistics@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822a1f28
+// FUNCTION: SHH 0x10198d90 ?GetParentTypeInfo@TConsoleDebugDisplayStatistics@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822a1f28
 // FUNCTION: SHH 0x10198dc0 ?GetTypeName@TConsoleDebugDisplayStatistics@@UAEPBDXZ // FUNCTION: SHH360 0x8229b470
 // FUNCTION: SHH 0x10198de0 ??_ETConsoleDebugDisplayStatistics@@UAEPAXI@Z // FUNCTION: SHH360 0x8229b4a0
 // FUNCTION: SHH 0x10198e80 ??_ETConsoleDebugDisplayAnimatedCamera@@UAEPAXI@Z // FUNCTION: SHH360 0x822a4330
@@ -11563,7 +11563,7 @@ void TConsoleDebugDisplaySound::TSoundDebugActiveSoundsElement::GetList(TArray<T
 // FUNCTION: SHH 0x10199940 ??0TRndGammaRamp@@QAE@XZ // FUNCTION: SHH360 0x82297dd0
 // FUNCTION: SHH 0x1019a370 ?GetTypeInfo@TConsoleDebugDisplaySound@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822b1d68
 // FUNCTION: SHH 0x1019a3a0 ?IsTypeOf@TConsoleDebugDisplaySound@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x822b1da0
-// FUNCTION: SHH 0x1019a420 ?GetParentTypeInfo@TConsoleDebugDisplaySound@@UBE?AUTTypeInfoPrim@@XZ // STUB: SHH360 0x822b1e30
+// FUNCTION: SHH 0x1019a420 ?GetParentTypeInfo@TConsoleDebugDisplaySound@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x822b1e30
 // FUNCTION: SHH 0x1019a450 ?GetTypeName@TConsoleDebugDisplaySound@@UAEPBDXZ // FUNCTION: SHH360 0x822b1d20
 // FUNCTION: SHH 0x1019a470 ??_ETConsoleDebugDisplaySound@@UAEPAXI@Z // FUNCTION: SHH360 0x822bbdb8
 // FUNCTION: SHH 0x1019a520 ??_ETSoundDebugTextElement@TConsoleDebugDisplaySound@@UAEPAXI@Z // FUNCTION: SHH360 0x82298f28

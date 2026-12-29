@@ -12,7 +12,7 @@ using namespace physics;
 
 
 
-int physics::boneNameStringCompare(const char* _strA, const char* _strB) // FUNCTION: SHH 0x10f91330 // STUB: SHH360 0x829be278
+int physics::boneNameStringCompare(const char* _strA, const char* _strB) // FUNCTION: SHH 0x10f91330 // FUNCTION: SHH360 0x829be278
 {
 	TString strA(_strA);
 	TString strB(_strB);

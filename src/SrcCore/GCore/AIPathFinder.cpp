@@ -13,7 +13,7 @@
 #include "AIDebug.h"
 #include "AIAttributes.h"
 #include "AIFaceValidators.h"
-#include "StdTimer.h"
+#include "GCoreTimers.h"
 #include "GObjects/GO.h"
 #include "GObjects/ICharacter.h"
 
@@ -531,7 +531,7 @@ bool TAIPathFinder::FindPath(TAI* pAI, const TVector& vDest, const TNMFaceLocate
 
 
 
-bool TAIPathFinder::FindPath(TAI* pAI, const TNMFaceLocater& endFace, int nStartID, int nEndID, TAIPath& path, EAIPathType ePathTypeOverride) // FUNCTION: SHH 0x106a96b0 // STUB: SHH360 0x8264aa28
+bool TAIPathFinder::FindPath(TAI* pAI, const TNMFaceLocater& endFace, int nStartID, int nEndID, TAIPath& path, EAIPathType ePathTypeOverride) // FUNCTION: SHH 0x106a96b0 // FUNCTION: SHH360 0x8264aa28
 {
 	if (!TNavMesh::GetInstance())
 		return false;
@@ -583,9 +583,9 @@ bool TAIPathFinder::FindPath(TAI* pAI, const TNMFaceLocater& endFace, int nStart
 
 		PrepareForAStar(endFace, nStartNodeID, nEndNodeID, ePathType);
 
-		TTimerManager::PushTimer(__FILE__, __LINE__, "AI_Pathfinder");
+		GCORE_PUSH_TIMER("AI_Pathfinder");
 		m_AStar.RunAStar(pAI);
-		TTimerManager::PopTimer(__FILE__, __LINE__);
+		GCORE_POP_TIMER();
 
 		pAStarHead = m_AStar.GetAStarNodeCur();
 	}
@@ -716,9 +716,9 @@ bool TAIPathFinder::StraightPathExists(TAI* pAI, const TVector& vEndPos, const T
 
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "AI_StraightPathfinder");
+	GCORE_PUSH_TIMER("AI_StraightPathfinder");
 	m_AStarStraightPath.RunAStar(pAI);
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 
 	TAIAStarNodeNavMeshFace* pAStarNode = m_AStarStraightPath.GetAStarNodeCur();
 	if (!pAStarNode)

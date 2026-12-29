@@ -234,7 +234,7 @@ void TDialogueEngine::GatherSequences(TSequenceUsageTracker* pSequences) // FUNC
 
 
 
-void TDialogueCameraFuncAdaptor_Default::UpdateAdaptor() // FUNCTION: SHH 0x10121a50 // STUB: SHH360 0x822816e8
+void TDialogueCameraFuncAdaptor_Default::UpdateAdaptor() // FUNCTION: SHH 0x10121a50 // FUNCTION: SHH360 0x822816e8
 {
 	if (DoUpdateCamera())
 	{
@@ -678,10 +678,12 @@ void TDialogueEngine::StopThread(int index) // FUNCTION: SHH 0x10123a90 // FUNCT
 }
 
 
-TDialogueEngine::TDialogueEngine() // FUNCTION: SHH 0x10123ad0 // STUB: SHH360 0x82280bb8
+TDialogueEngine::TDialogueEngine() // FUNCTION: SHH 0x10123ad0 // FUNCTION: SHH360 0x82280bb8
 : m_forceTickTime(-1.0f), m_forceQueue(false), m_bEnabled(false), bInitialized(false), m_bIsPrecached(false)
 {
+#ifndef _XBOX
 	m_skipTime = 0.0f;
+#endif
 	m_hndDialogGeneric = 0;
 	m_hndDialogMap = 0;
 	LastCameraDirection = 0;
@@ -698,8 +700,6 @@ TDialogueEngine::TDialogueEngine() // FUNCTION: SHH 0x10123ad0 // STUB: SHH360 0
 	m_bDialogueTreeActive = false;
 	Reset();
 }
-
-
 TDialogueEngine::~TDialogueEngine() // FUNCTION: SHH 0x10124130 // FUNCTION: SHH360 0x8227b5c0
 {
 	for (int i = 0; i < Playing.Length(); ++i)
@@ -930,18 +930,23 @@ void TDialogueEngine::StopLine(int Index, bool bForceStopSound) // FUNCTION: SHH
 
 
 
-void TDialogueEngine::SetThreadFlags(int _Thread, int _Flags) // FUNCTION: SHH 0x10124db0 // STUB: SHH360 0x8227ba30
+void TDialogueEngine::SetThreadFlags(int _Thread, int _Flags) // FUNCTION: SHH 0x10124db0 // FUNCTION: SHH360 0x8227ba30
 {
+#ifdef _XBOX
+	static const int threadFlagsMask = 0xff000000;
+#else
+	static const unsigned int threadFlagsMask = 0xff000000;
+#endif
 	int Thread = _Thread & 0x00ffffff;
-	int flags = _Flags & 0xff000000;
+	int flags = _Flags & threadFlagsMask;
 	int Index = FindPlayingThread(Thread);
 	if (Index >= 0)
 	{
-		if ((Playing[Index].Thread & 0xff000000) != flags)
+		if ((Playing[Index].Thread & threadFlagsMask) != flags)
 		{
 			CheckThreadFlags(flags, 1);
 			CheckThreadFlags(Playing[Index].Thread, -1);
-			Playing[Index].Thread = (Playing[Index].Thread & 0xff000000) | Thread | flags;
+			Playing[Index].Thread = (Playing[Index].Thread & threadFlagsMask) | Thread | flags;
 		}
 	}
 	else
@@ -953,9 +958,9 @@ void TDialogueEngine::SetThreadFlags(int _Thread, int _Flags) // FUNCTION: SHH 0
 		}
 		if (Index != Queued.Length())
 		{
-			if ((Queued[Index].Thread & 0xff000000) != flags)
+			if ((Queued[Index].Thread & threadFlagsMask) != flags)
 			{
-				Queued[Index].Thread = (Queued[Index].Thread & 0xff000000) | Thread | flags;
+				Queued[Index].Thread = (Queued[Index].Thread & threadFlagsMask) | Thread | flags;
 			}
 		}
 		else
@@ -985,14 +990,9 @@ void TDialogueEngine::SetCameraAdaptor(TDialogueCameraFuncAdaptor* newAdaptor) /
 		if (m_cameraAdaptor)
 
 			delete m_cameraAdaptor;
-
 		m_cameraAdaptor = newAdaptor;
 	}
 }
-
-
-
-
 void TDialogueEngine::CheckThreadFlags(int flags, int incdec) // FUNCTION: SHH 0x10125010 // FUNCTION: SHH360 0x8226eab0
 {
 	if ((flags & 0x01000000) && incdec)
@@ -1371,7 +1371,7 @@ int TDialogueEngine::CreateLineSpec(TString& LineSpec, IObject* Actor, const TSt
 
 
 
-int TDialogueEngine::FindBestDialogLine(int& Index, IObject* Actor, const TString& LineSpec, const TString& Tag, short ExcludeFlags, bool* pbTimersBlocked, bool* pbCannotFindListener) // FUNCTION: SHH 0x10126750 // STUB: SHH360 0x82281cb8
+int TDialogueEngine::FindBestDialogLine(int& Index, IObject* Actor, const TString& LineSpec, const TString& Tag, short ExcludeFlags, bool* pbTimersBlocked, bool* pbCannotFindListener) // FUNCTION: SHH 0x10126750 // FUNCTION: SHH360 0x82281cb8
 {
 	TArray<TDialogueLine*> Matches;
 	Index = FindMatchingLines(LineSpec, Matches, ExcludeFlags);
@@ -1491,7 +1491,11 @@ int TDialogueEngine::FindBestDialogLine(int& Index, IObject* Actor, const TStrin
 						Score += CONDITION_BONUS;
 				}
 			}
+#ifdef _XBOX
+			if (t.m_minTimeSame > 0.0 && pLine->LastTimePlayed > 0.0 && time - pLine->LastTimePlayed < t.m_minTimeSame)
+#else
 			if (t.m_minTimeSame > 0.0 && pLine->LastTimePlayed > 0.0 && static_cast<double>(time) - pLine->LastTimePlayed < t.m_minTimeSame)
+#endif
 			{
 				if (pbTimersBlocked)
 					*pbTimersBlocked = true;
@@ -1588,11 +1592,7 @@ int TDialogueEngine::IsObjectTalking(IObject* pObject) // FUNCTION: SHH 0x101273
 	}
 	return -1;
 }
-
-
-
-
-int TDialogueEngine::PlayDialogLine(IObject* Actor, const TString& LineSpec, const TString& Tag, short ExcludeFlags, int ExistingSlot) // FUNCTION: SHH 0x101273b0 // STUB: SHH360 0x82282318
+int TDialogueEngine::PlayDialogLine(IObject* Actor, const TString& LineSpec, const TString& Tag, short ExcludeFlags, int ExistingSlot) // FUNCTION: SHH 0x101273b0 // FUNCTION: SHH360 0x82282318
 {
 	if (!m_bEnabled)
 		return 0;
@@ -1724,7 +1724,7 @@ IObject* TDialogueEngine::GetActorFromTag(const TString& tag) // FUNCTION: SHH 0
 	}
 	return pObj;
 }
-IObject* TDialogueEngine::GetSpeakerActor(const TString& SpeakerTag, const TString& Tag) // FUNCTION: SHH 0x10127990 // STUB: SHH360 0x82279298
+IObject* TDialogueEngine::GetSpeakerActor(const TString& SpeakerTag, const TString& Tag) // FUNCTION: SHH 0x10127990 // FUNCTION: SHH360 0x82279298
 {
 	IObject* bestObj = 0;
 	float dist = 0.0f;
@@ -1770,7 +1770,7 @@ IObject* TDialogueEngine::GetSpeakerActor(const TString& SpeakerTag, const TStri
 
 
 
-IObject* TDialogueEngine::GetListenerActor(IObject* Talker, const TString& ListenerTag) // FUNCTION: SHH 0x10127d90 // STUB: SHH360 0x82279588
+IObject* TDialogueEngine::GetListenerActor(IObject* Talker, const TString& ListenerTag) // FUNCTION: SHH 0x10127d90 // FUNCTION: SHH360 0x82279588
 {
 	IObject* bestObj = 0;
 	bool bMatched = false;
@@ -2632,7 +2632,7 @@ bool TDialogueEngine::WillPlayingLineBlock(const IObject* pObject, const TDialog
 
 
 
-int TDialogueEngine::GetTypeIndex(const TString& type, int lineNumber) // FUNCTION: SHH 0x1012b810 // STUB: SHH360 0x8226f2c0
+int TDialogueEngine::GetTypeIndex(const TString& type, int lineNumber) // FUNCTION: SHH 0x1012b810 // FUNCTION: SHH360 0x8226f2c0
 {
 
 	for (int i = 0; i < Types.Length(); ++i)
@@ -2753,7 +2753,7 @@ void TDialogueEngine::ClearTypeTimer(ICharacter* pCharacter, const TString& type
 }
 
 
-bool TDialogueEngine::InitializeSpeakerTag(ICharacter* pCharacter) // FUNCTION: SHH 0x1012be10 // STUB: SHH360 0x8226f588
+bool TDialogueEngine::InitializeSpeakerTag(ICharacter* pCharacter) // FUNCTION: SHH 0x1012be10 // FUNCTION: SHH360 0x8226f588
 {
 	for (int i = 0; i < Speakers.Length(); ++i)
 	{

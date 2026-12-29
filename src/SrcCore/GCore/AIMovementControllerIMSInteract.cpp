@@ -95,7 +95,7 @@ unsigned int TAIMovementControllerIMSInteract::Evaluate(bool bControllersBypasse
 
 
 
-bool TAIMovementControllerIMSInteract::TestForIMSInteract() // FUNCTION: SHH 0x1069f890 // STUB: SHH360 0x826424c8
+bool TAIMovementControllerIMSInteract::TestForIMSInteract() // FUNCTION: SHH 0x1069f890 // FUNCTION: SHH360 0x826424c8
 {
 	if (m_pAI->GetCharacter()->m_pInteractiveMesh)
 	{
@@ -116,7 +116,11 @@ bool TAIMovementControllerIMSInteract::TestForIMSInteract() // FUNCTION: SHH 0x1
 	if (!m_pAI->m_pCharacter->m_pInteractiveMesh && vLastPos.IsNonZero())
 	{
 		float fDiffSq = (vCurrentPos - vLastPos).LengthSquared();
+#ifdef _XBOX
+		if (fDiffSq < 0.1f)
+#else
 		if (fDiffSq < 2.0)
+#endif
 		{
 			numFramesStalled++;
 		}
@@ -129,15 +133,11 @@ bool TAIMovementControllerIMSInteract::TestForIMSInteract() // FUNCTION: SHH 0x1
 			fIMSInteractAngle = 180.0f;
 		}
 	}
-
 	vLastPos = vCurrentPos;
-
 	TInteractiveMeshInfo info;
 	TInteractiveMeshManager::GetSingleton()->GetCharacterIMSInfo(m_pAI->m_pCharacter, info);
-
 	TArray<TInteractiveMeshEntry>& dReady = info.m_dReady;
 	TArray<TInteractiveMeshEntry>& dUsable = info.m_dUsable;
-
 	if (!dReady.Length() && !dUsable.Length())
 	{
 		return false;

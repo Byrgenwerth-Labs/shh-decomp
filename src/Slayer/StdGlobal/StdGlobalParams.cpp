@@ -107,9 +107,10 @@ void TConRenderOptions::Defaults() // FUNCTION: SHH 0x10f0bd50 // FUNCTION: SHH3
 	particleBoundSphere = false;
 }
 
-void TDynamicParams::InitConsole() // FUNCTION: SHH 0x10f0be70 // STUB: SHH360 0x82a13378
+void TDynamicParams::InitConsole() // FUNCTION: SHH 0x10f0be70 // FUNCTION: SHH360 0x82a13378
 {
 	Mem_PushCategory("Console", MEMORYGROUP_PROGRAMMING);
+#ifndef _XBOX
 	IStandard->base.pIF->lpConsole->Variables().AddVariable("warn_animation", &IStandard->base.pIF->pStaticParams->warnCategories[0], "Show animation warnings", 0, true);
 	IStandard->base.pIF->lpConsole->Variables().AddVariable("warn_audio", &IStandard->base.pIF->pStaticParams->warnCategories[1], "Show audio warnings", 0, true);
 	IStandard->base.pIF->lpConsole->Variables().AddVariable("warn_cinematics", &IStandard->base.pIF->pStaticParams->warnCategories[2], "Show cinematics warnings", 0, true);
@@ -121,6 +122,7 @@ void TDynamicParams::InitConsole() // FUNCTION: SHH 0x10f0be70 // STUB: SHH360 0
 	IStandard->base.pIF->lpConsole->Variables().AddVariable("warn_leveldesign", &IStandard->base.pIF->pStaticParams->warnCategories[8], "Show level design warnings", 0, true);
 	IStandard->base.pIF->lpConsole->Variables().AddVariable("warn_miscart", &IStandard->base.pIF->pStaticParams->warnCategories[9], "Show misc art warnings", 0, true);
 	IStandard->base.pIF->lpConsole->Variables().AddVariable("warn_programming", &IStandard->base.pIF->pStaticParams->warnCategories[10], "Show programming warnings", 0, true);
+#endif
 	IStandard->base.pIF->lpConsole->Variables().AddVariable("gravity", &gravity, "Gravity constant", 0, false);
 	IStandard->base.pIF->lpConsole->Variables().AddVariable("vsync", &vsync, "VSync amount", 0, false);
 	IStandard->base.pIF->lpConsole->Variables().AddVariable("facialAnimMaxWeight", &facialAnimMaxWeight, "Weight all phoneme playback by this amount (between 0 and 1 please).", 0, false, -1.0e38f, 1.0e38f);
@@ -264,18 +266,16 @@ void TDynamicParams::InitConsole() // FUNCTION: SHH 0x10f0be70 // STUB: SHH360 0
 	IStandard->base.pIF->lpConsole->Variables().AddVariable("interactivemesh", &interactiveMesh, "Debug render for IInteractiveMesh", 0, true);
 	IStandard->base.pIF->lpConsole->Variables().AddVariable("woundmanager", &woundmanager, "Debug render for woundmanager", 0, true);
 	IStandard->base.pIF->lpConsole->Variables().AddVariable("headTracking", &headTracking, "If 0, no characters will perform any head tracking.", 0, true);
+#ifndef _XBOX
 	IStandard->base.pIF->lpConsole->Variables().AddVariable("ScreenResWidth", &ScreenResWidth, "Screen resolution width", 0, true, INT_MIN + 2, INT_MAX);
 	IStandard->base.pIF->lpConsole->Variables().AddVariable("ScreenResHeight", &ScreenResHeight, "Screen resolution height", 0, true, INT_MIN + 2, INT_MAX);
 	IStandard->base.pIF->lpConsole->Variables().AddVariable("ScreenRefresh", &ScreenRefresh, "Screen refresh rate", 0, true, INT_MIN + 2, INT_MAX);
 	IStandard->base.pIF->lpConsole->Variables().AddVariable("FullScreen", &FullScreen, "Fullscreen", 0, true);
 	IStandard->base.pIF->lpConsole->Variables().AddVariable("LowQualityShaders", &LowQualityShaders, "Use low quality shaders.", 0, true);
 	IStandard->base.pIF->lpConsole->Variables().AddVariable("AutoDownResTextures", &AutoDownResTextures, "Automatically downres textures larger than this size.", 0, true, INT_MIN + 2, INT_MAX);
+#endif
 	Mem_PopCategory("Console");
 }
-
-
-
-
 
 
 
@@ -333,7 +333,7 @@ void TDebugDrawOptions::Defaults() // FUNCTION: SHH 0x10f0f330 // FUNCTION: SHH3
 }
 
 
-void TDynamicParams::Defaults() // FUNCTION: SHH 0x10f0f3f0 // STUB: SHH360 0x82a15dd8
+void TDynamicParams::Defaults() // FUNCTION: SHH 0x10f0f3f0 // FUNCTION: SHH360 0x82a15dd8
 {
 	fpsLimit = 30;
 	maxFPSLimit = 30;
@@ -456,7 +456,11 @@ void TDynamicParams::Defaults() // FUNCTION: SHH 0x10f0f3f0 // STUB: SHH360 0x82
 	drawScreenReferences = false;
 	aiProfileLevel = 1000;
 	debugTest = false;
+#ifdef _XBOX
+	rMouseSpeed = 0.5f;
+#else
 	rMouseSpeed = 1.0f;
+#endif
 	bTriggerTest = false;
 	bCharacterSkinDamageDebug = false;
 	showAwakeCharacters = false;
@@ -520,16 +524,14 @@ void TDynamicParams::Defaults() // FUNCTION: SHH 0x10f0f3f0 // STUB: SHH360 0x82
 	woundmanager = false;
 	headTracking = true;
 	bTriggerVisibleDebugRender = false;
+#ifndef _XBOX
 	ScreenResWidth = 800;
 	ScreenResHeight = 600;
 	ScreenRefresh = 60;
 	FullScreen = true;
 	LowQualityShaders = true;
 	AutoDownResTextures = 512;
-
-
-
-
+#endif
 
 
 

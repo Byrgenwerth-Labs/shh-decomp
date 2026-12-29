@@ -10,7 +10,7 @@
 #include "GObjects/ICharacter.h"
 #include "AIPathKnowledgeMgr.h"
 #include "AIFaceValidators.h"
-
+#include "GCoreTimers.h"
 
 
 
@@ -452,7 +452,7 @@ void TAINavigationMgr_NavMesh::CheckNodeArrival() // FUNCTION: SHH 0x106a1570 //
 
 
 
-void TAINavigationMgr_NavMesh::StringPullPath() // FUNCTION: SHH 0x106a1680 // STUB: SHH360 0x82643c10
+void TAINavigationMgr_NavMesh::StringPullPath() // FUNCTION: SHH 0x106a1680 // FUNCTION: SHH360 0x82643c10
 {
 	if (m_currentPath.dPathNodes.Length() == 0)
 		return;
@@ -469,7 +469,7 @@ void TAINavigationMgr_NavMesh::StringPullPath() // FUNCTION: SHH 0x106a1680 // S
 
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "_StringPullPath");
+	GCORE_PUSH_TIMER("_StringPullPath");
 
 
 
@@ -567,15 +567,15 @@ void TAINavigationMgr_NavMesh::StringPullPath() // FUNCTION: SHH 0x106a1680 // S
 
 				float fEdgeLengthSq = vEdgeDir.LengthSquared();
 				vEdgeDir.Normalize();
+#ifdef _XBOX
+				if (fEdgeLengthSq > fGapDistance * fGapDistance * 4.0f)
+#else
 				if (fGapDistance * fGapDistance * 4.0 < fEdgeLengthSq)
+#endif
 				{
 
 
 					const TVector& vCenter = vNodePos;
-
-
-
-
 
 
 
@@ -638,7 +638,7 @@ void TAINavigationMgr_NavMesh::StringPullPath() // FUNCTION: SHH 0x106a1680 // S
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 }
 
 

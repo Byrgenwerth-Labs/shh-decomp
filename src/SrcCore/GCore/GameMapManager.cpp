@@ -474,7 +474,7 @@ void TPerformanceTracker::Frame(float elapsed) // FUNCTION: SHH 0x101ee7f0 // ST
 	}
 }
 
-void TPerformanceTracker::LogOutput() // FUNCTION: SHH 0x101ef2c0 // STUB: SHH360 0x822ff0d0 // Xbox timer context needs 17 groups.
+void TPerformanceTracker::LogOutput() // FUNCTION: SHH 0x101ef2c0 // FUNCTION: SHH360 0x822ff0d0 // Xbox timer context needs 17 groups.
 {
 	if (!enabled)
 		return;
@@ -1193,7 +1193,7 @@ void TGameMapManager::ManageMap_Free() // FUNCTION: SHH 0x101f1c50 // FUNCTION: 
 	delete m_pLevelProperties;
 	m_pLevelProperties = NULL;
 }
-bool TGameMapManager::Queue_MapChange(const TString& _name, bool persistItems, bool persistHealth, const TString& message, bool ignoreSequencer) // FUNCTION: SHH 0x101f1d30 // STUB: SHH360 0x822ffa68
+bool TGameMapManager::Queue_MapChange(const TString& _name, bool persistItems, bool persistHealth, const TString& message, bool ignoreSequencer) // FUNCTION: SHH 0x101f1d30 // FUNCTION: SHH360 0x822ffa68
 {
 	m_loadMessage = message;
 

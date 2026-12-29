@@ -384,7 +384,7 @@ int GetSlongValueFromDOFArg(const TString& DOF_args, int& i) // FUNCTION: SHH 0x
 
 
 
-void TEventDirection::Activate(TString& tag, TDialogueEngine& engine) const // FUNCTION: SHH 0x1011f420 // STUB: SHH360 0x822662f0
+void TEventDirection::Activate(TString& tag, TDialogueEngine& engine) const // FUNCTION: SHH 0x1011f420 // FUNCTION: SHH360 0x822662f0
 {
 	if (m_value == -1)
 	{

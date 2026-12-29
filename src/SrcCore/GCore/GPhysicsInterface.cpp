@@ -296,7 +296,7 @@ void physics::sim::StartRagdoll(IObject* object, float elapsed) // FUNCTION: SHH
 
 
 
-bool physics::sim::GetCharacterProxyVelocity(IObject* pObject, TVector& vVelocity) // FUNCTION: SHH 0x102239b0 // STUB: SHH360 0x82321310
+bool physics::sim::GetCharacterProxyVelocity(IObject* pObject, TVector& vVelocity) // FUNCTION: SHH 0x102239b0 // FUNCTION: SHH360 0x82321310
 {
 	if (pObject->m_physicsRep && pObject->m_physicsRep->GetCharacterProxy())
 	{
@@ -311,7 +311,7 @@ bool physics::sim::GetCharacterProxyVelocity(IObject* pObject, TVector& vVelocit
 }
 
 
-bool physics::helpers::GetObjectAABB(TBoundBox& bound, const IObject* pObj) // FUNCTION: SHH 0x10223a40 // STUB: SHH360 0x82321690
+bool physics::helpers::GetObjectAABB(TBoundBox& bound, const IObject* pObj) // FUNCTION: SHH 0x10223a40 // FUNCTION: SHH360 0x82321690
 {
 	ASSERT(pObj);
 	ASSERT(pObj->m_physicsRep);
@@ -395,9 +395,9 @@ template physics::TRigidBody* const& TArray<physics::TRigidBody*>::At(int)const 
 
 
 
-// FUNCTION: SHH 0x10224710 ??0hkTransform@@QAE@ABV0@@Z // STUB: SHH360 0x82320800
+// FUNCTION: SHH 0x10224710 ??0hkTransform@@QAE@ABV0@@Z // FUNCTION: SHH360 0x82320800
 
-// FUNCTION: SHH 0x10224260 ?ToSlayerVector@physics@@YA?AUTVector@@ABVhkVector4@@@Z // STUB: SHH360 0x823210d0
+// FUNCTION: SHH 0x10224260 ?ToSlayerVector@physics@@YA?AUTVector@@ABVhkVector4@@@Z // FUNCTION: SHH360 0x823210d0
 
 
 
@@ -419,7 +419,7 @@ template physics::TRigidBody* const& TArray<physics::TRigidBody*>::At(int)const 
 
 
 
-// FUNCTION: SHH 0x10224510 ?setIdentity@hkMatrix3@@QAEXXZ // STUB: SHH360 0x823207c8
+// FUNCTION: SHH 0x10224510 ?setIdentity@hkMatrix3@@QAEXXZ // FUNCTION: SHH360 0x823207c8
 
 
 
@@ -428,7 +428,7 @@ template physics::TRigidBody* const& TArray<physics::TRigidBody*>::At(int)const 
 
 
 
-// FUNCTION: SHH 0x102245a0 // STUB: SHH360 0x823207a0
+// FUNCTION: SHH 0x102245a0 // FUNCTION: SHH360 0x823207a0
 
 // Inline and compiler-generated functions emitted in this object.
 // FUNCTION: SHH360 0x82320758 ?GetOwner@TCollisionRep@physics@@QAAPAUIObject@@XZ
@@ -436,7 +436,7 @@ template physics::TRigidBody* const& TArray<physics::TRigidBody*>::At(int)const 
 // FUNCTION: SHH360 0x82320768 ?getColumn@hkMatrix3@@QAAAAVhkVector4@@H@Z
 // FUNCTION: SHH360 0x82320778 ?getColumn@hkMatrix3@@QBAABVhkVector4@@H@Z
 // FUNCTION: SHH360 0x82320788 ??RhkMatrix3@@QAAAAMHH@Z
-// STUB: SHH360 0x82320830 ?setIdentity@hkTransform@@QAAXXZ
+// FUNCTION: SHH360 0x82320830 ?setIdentity@hkTransform@@QAAXXZ
 // FUNCTION: SHH360 0x82320878 ??0hkAabb@@QAA@XZ
 // FUNCTION: SHH360 0x82320880 ?getGravity@hkpWorld@@QBAABVhkVector4@@XZ
 // FUNCTION: SHH360 0x82320888 ?getAabb@hkpShape@@QBAXABVhkTransform@@MAAVhkAabb@@@Z

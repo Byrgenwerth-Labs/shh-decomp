@@ -23,7 +23,7 @@ struct TWatchText;
 #include "../../Slayer/Tools/HavokTools/HavokSystem.h"
 #undef GetObject
 #include "GObjects/InstanceManager.h"
-
+#include "GCoreTimers.h"
 struct TSectorStatus
 {
 	TSectorStatus* pNextInList;
@@ -803,7 +803,7 @@ void TManager_Object::QueueAddObject(IObject* pObject, bool ShouldInitialize) //
 
 
 
-void TManager_Object::SortPrioritizedObjects() // FUNCTION: SHH 0x102411d0 // STUB: SHH360 0x823420b8
+void TManager_Object::SortPrioritizedObjects() // FUNCTION: SHH 0x102411d0 // FUNCTION: SHH360 0x823420b8
 {
 
 
@@ -812,7 +812,7 @@ void TManager_Object::SortPrioritizedObjects() // FUNCTION: SHH 0x102411d0 // ST
 
 
 	TCrashDataContext saveContext = IStandard->base.pIF->PushCrashDataContext(TCrashDataContext(CRASH_USER, m_dDirtySector.Length(), "SortPrioritizedObjects"));
-	TTimerManager::PushTimer(__FILE__, __LINE__, "AssignToSectors");
+	GCORE_PUSH_TIMER("AssignToSectors");
 
 
 
@@ -930,7 +930,7 @@ void TManager_Object::SortPrioritizedObjects() // FUNCTION: SHH 0x102411d0 // ST
 		m_dDirtySector.SetAllocLength(200);
 
 	IStandard->base.pIF->PopCrashDataContext(saveContext);
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 }
 
 bool TManager_Object::ReAdd_Persistent(IObject* pObject) // FUNCTION: SHH 0x10241dd0 // FUNCTION: SHH360 0x82342750
@@ -1241,9 +1241,9 @@ void TManager_Object::SetSectorOfCamera(int index) // FUNCTION: SHH 0x10242930 /
 		m_lastCameraSector = index;
 	}
 }
-void TManager_Object::Sleep_InformRenderSectors(TArray<TSectorStatus *>& dList) { // FUNCTION: SHH 0x10242a40 // STUB: SHH360 0x8233d378
+void TManager_Object::Sleep_InformRenderSectors(TArray<TSectorStatus *>& dList) { // FUNCTION: SHH 0x10242a40 // FUNCTION: SHH360 0x8233d378
 	TTimerManager::PushGroup(__FILE__, __LINE__, TIMERCAT_SYSTEM);
-	TTimerManager::PushTimer(__FILE__, __LINE__, "SleepManagement");
+	GCORE_PUSH_TIMER("SleepManagement");
 	Sleep_SectorWake(m_pListBySector[-1]);
 	for (int i = 0; i < dList.Length(); i++)
 	{
@@ -1290,10 +1290,10 @@ void TManager_Object::Sleep_InformRenderSectors(TArray<TSectorStatus *>& dList) 
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 	TTimerManager::PopGroup(TIMERCAT_SYSTEM);
 }
-void TManager_Object::Sleep_QueryStats(TSleepStats& stats, bool bGetAwake) // FUNCTION: SHH 0x10242b30 // STUB: SHH360 0x823415c8
+void TManager_Object::Sleep_QueryStats(TSleepStats& stats, bool bGetAwake) // FUNCTION: SHH 0x10242b30 // FUNCTION: SHH360 0x823415c8
 {
 	if (!m_pListBySector)
 		return;
@@ -2119,7 +2119,7 @@ void TManager_Object::TickApply(float elapsed) { // FUNCTION: SHH 0x10245f40 // 
 
 
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "CommandManager");
+	GCORE_PUSH_TIMER("CommandManager");
 	bool bTickCmd = !IStandard->base.pIF->lpConsole->GetActive() && (!m_pGameStatus->input_holdingAlt | m_pGameStatus->input_holdingControl);
 	if (bTickCmd)
 	{
@@ -2129,7 +2129,7 @@ void TManager_Object::TickApply(float elapsed) { // FUNCTION: SHH 0x10245f40 // 
 
 
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 	TGTickParams params;
 	params.elapsed = elapsed;
 	params.fixedTick = false;
@@ -2322,9 +2322,9 @@ void TManager_Object::CallAllTick(TObjectLinkedList* dListPrioritized, float ela
 			IStandard->base.pIF->pRes->EndStreamGroup();
 
 
-			TTimerManager::PushTimer(__FILE__, __LINE__, "RenderSetup");
+			GCORE_PUSH_TIMER("RenderSetup");
 			pObject->RenderSetup(tickParams);
-			TTimerManager::PopTimer(__FILE__, __LINE__);
+			GCORE_POP_TIMER();
 			TTimerManager::PopGroup(m_cachedTimerGroup[pObject->m_timerGroup]);
 			pObject->GetScriptDef()->m_tickProfile.Accum((float)(TTimerManager::ConvertClocksToMs(TTimerManager::GetClocks() - clocks) * 1000.0), pObject->id);
 			pObject = pObject->m_lPrioritized_Tick.pNext;
@@ -2614,7 +2614,7 @@ void TManager_Object::UpdateInstanceManagerFlags(IObject* instance, bool bForceU
 
 
 
-TDebugRender* TManager_Object::GetCachedTexture(const TString& name) // FUNCTION: SHH 0x10247250 // STUB: SHH360 0x82338f80
+TDebugRender* TManager_Object::GetCachedTexture(const TString& name) // FUNCTION: SHH 0x10247250 // FUNCTION: SHH360 0x82338f80
 {
 	for (TDebugRender* pDebug = m_pDebugRender; pDebug; pDebug = pDebug->pNext)
 	{

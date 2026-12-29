@@ -5,7 +5,7 @@
 #include "AIAStarNavMesh.h"
 #include "AIAStarNavMeshFace.h"
 #include "StdMap.h"
-#include "StdTimer.h"
+#include "GCoreTimers.h"
 #include "../../Slayer/Tools/HavokTools/GNavMesh/tnavmesh.h"
 #include "../../Slayer/Tools/HavokTools/GNavMesh/nm_pathnode.h"
 #include <float.h>
@@ -270,7 +270,7 @@ void TAINavMeshFaceFloodFiller::MapSetNeighborCallback(TAIAStarGetNeighborCallba
 
 
 
-TAIAStarNodeNavMeshFace* TAINavMeshFaceFloodFiller::FloodFill(const TVector& vStartPos, float fRadius) // FUNCTION: SHH 0x106a5510 // STUB: SHH360 0x82647c48
+TAIAStarNodeNavMeshFace* TAINavMeshFaceFloodFiller::FloodFill(const TVector& vStartPos, float fRadius) // FUNCTION: SHH 0x106a5510 // FUNCTION: SHH360 0x82647c48
 {
 	Create();
 
@@ -280,13 +280,13 @@ TAIAStarNodeNavMeshFace* TAINavMeshFaceFloodFiller::FloodFill(const TVector& vSt
 		return 0;
 	}
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "AI_NavMeshFloodFill_Prepare2");
+	GCORE_PUSH_TIMER("AI_NavMeshFloodFill_Prepare2");
 	PrepareForAStar(startNode, fRadius);
 	if (s_pAStarMap->GetStartNode() != (unsigned int)-1)
 	{
 		s_pAStar->RunAStar(0);
 	}
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 
 	return s_pAStarStorage->GetClosedListHead();
 }
@@ -300,7 +300,7 @@ TAIAStarNodeNavMeshFace* TAINavMeshFaceFloodFiller::FloodFill(const TVector& vSt
 
 
 
-TAIAStarNodeNavMeshFace* TAINavMeshFaceFloodFiller::FloodFill(const TNMFaceLocater& areaface, float fRadius) // FUNCTION: SHH 0x106a55b0 // STUB: SHH360 0x82647d08
+TAIAStarNodeNavMeshFace* TAINavMeshFaceFloodFiller::FloodFill(const TNMFaceLocater& areaface, float fRadius) // FUNCTION: SHH 0x106a55b0 // FUNCTION: SHH360 0x82647d08
 {
 	int startNode = s_pAStarMap->FaceLocaterToNodeID(areaface);
 	if (startNode == -1)
@@ -308,14 +308,14 @@ TAIAStarNodeNavMeshFace* TAINavMeshFaceFloodFiller::FloodFill(const TNMFaceLocat
 		return 0;
 	}
 
-	TTimerManager::PushTimer(__FILE__, __LINE__, "AI_NavMeshFloodFill_Prepare3");
+	GCORE_PUSH_TIMER("AI_NavMeshFloodFill_Prepare3");
 	PrepareForAStar(startNode, fRadius);
 	if (s_pAStarMap->GetStartNode() != (unsigned int)-1)
 	{
 		s_pAStar->RunAStar(0);
 	}
 
-	TTimerManager::PopTimer(__FILE__, __LINE__);
+	GCORE_POP_TIMER();
 
 	return s_pAStarStorage->GetClosedListHead();
 }

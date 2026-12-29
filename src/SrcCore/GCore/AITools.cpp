@@ -2283,7 +2283,7 @@ bool TAITools::CanMoveTo(TAI* pAI, const TVector& vLocation, float fBloat) // FU
 	return true;
 }
 
-// FUNCTION: SHH 0x10618cd0 ??0hkMatrix3@@QAE@ABV0@@Z // STUB: SHH360 0x825dd160
+// FUNCTION: SHH 0x10618cd0 ??0hkMatrix3@@QAE@ABV0@@Z // FUNCTION: SHH360 0x825dd160
 
 // Inline and compiler-generated functions emitted in this object.
 // FUNCTION: SHH360 0x825dd0f0 ?Get_ScriptedTargetObject@TAIBrain@@QBAIXZ
@@ -2298,10 +2298,10 @@ bool TAITools::CanMoveTo(TAI* pAI, const TVector& vLocation, float fBloat) // FU
 // FUNCTION: SHH360 0x825dd148 ?GetNumSensors@TAIDatabaseMgr@@QAAHXZ
 // FUNCTION: SHH360 0x825dd150 ?GetNumGoals@TAIDatabaseMgr@@QAAHXZ
 // FUNCTION: SHH360 0x825dd158 ?GetNumCharClasses@TAIDatabaseMgr@@QAAHXZ
-// STUB: SHH360 0x825dd1d8 ?setTranslation@hkTransform@@QAAXABVhkVector4@@@Z
-// STUB: SHH360 0x825dd1e8 ??4hkRotation@@QAAAAV0@ABV0@@Z
-// STUB: SHH360 0x825dd210 ??0hkRotation@@QAA@ABV0@@Z
+// FUNCTION: SHH360 0x825dd1d8 ?setTranslation@hkTransform@@QAAXABVhkVector4@@@Z
+// FUNCTION: SHH360 0x825dd1e8 ??4hkRotation@@QAAAAV0@ABV0@@Z
+// FUNCTION: SHH360 0x825dd210 ??0hkRotation@@QAA@ABV0@@Z
 // FUNCTION: SHH360 0x825dd318 ?IsCurrentAllowCombat@ICutscene@@SA_NXZ
-// STUB: SHH360 0x825decd8 ?setRotation@hkTransform@@QAAXABVhkRotation@@@Z
+// FUNCTION: SHH360 0x825decd8 ?setRotation@hkTransform@@QAAXABVhkRotation@@@Z
 // FUNCTION: SHH360 0x825e00c8 ?GetHint@TAIStateUseHint@@QAAPAUIAIHint@@XZ
 // FUNCTION: SHH360 0x825e0ef0 ?Erase@?$TArray@U?$IInstancePtr@UIAIHint@@@@@@QAAXPAU?$IInstancePtr@UIAIHint@@@@@Z

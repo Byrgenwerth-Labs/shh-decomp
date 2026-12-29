@@ -1342,18 +1342,18 @@ bool _UI::IUIManager::Init() // FUNCTION: SHH 0x107cf350 // FUNCTION: SHH360 0x8
 	return true;
 }
 
-void _UI::IUIManager::InitInLevel() // FUNCTION: SHH 0x107cf3c0 // STUB: SHH360 0x82711830
+void _UI::IUIManager::InitInLevel() // FUNCTION: SHH 0x107cf3c0 // FUNCTION: SHH360 0x82711830
 {
 	IObject::InitInLevel();
 
 	m_pScreenList->InitInLevel();
 
 	HandleEvent(UIEvent_InitInLevel);
-
+#ifndef _XBOX
 	DisableCursor();
 	static_cast<IMouseCursor*>(IMouseCursor::GetSingleton())->ResetPosition();
+#endif
 }
-
 void _UI::IUIManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x107cf410 // FUNCTION: SHH360 0x8270fe60
 {
 	IEntity::Tick(params);
@@ -1618,7 +1618,7 @@ _UI::TUIElement* _UI::IUIManager::ConstructCustomElements(TXMLPropertyFormatter&
 	return 0;
 }
 
-_UI::TUIController* _UI::IUIManager::ConstructCustomControllers(TXMLPropertyFormatter& f, const char* name, _UI::TUIController* pParent, _UI::TUIScreen* pScreen, bool bSerialize) // FUNCTION: SHH 0x107cff60 // STUB: SHH360 0x82708c50
+_UI::TUIController* _UI::IUIManager::ConstructCustomControllers(TXMLPropertyFormatter& f, const char* name, _UI::TUIController* pParent, _UI::TUIScreen* pScreen, bool bSerialize) // FUNCTION: SHH 0x107cff60 // FUNCTION: SHH360 0x82708c50
 {
 	if (StrICmp(name, "Controller") == 0) { TUIController* p = new TUIController(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
 	if (StrICmp(name, "ScriptTrigger") == 0) { TUIControllerScriptTrigger* p = new TUIControllerScriptTrigger(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
@@ -1662,8 +1662,10 @@ _UI::TUIController* _UI::IUIManager::ConstructCustomControllers(TXMLPropertyForm
 	if (StrICmp(name, "StartingLineChanger") == 0) { TUIControllerStartingLineChanger* p = new TUIControllerStartingLineChanger(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
 	if (StrICmp(name, "TextFontSwitcher") == 0) { TUIControllerTextFontSwitcher* p = new TUIControllerTextFontSwitcher(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
 	if (StrICmp(name, "StreamGroup") == 0) { TUIControllerStreamGroup* p = new TUIControllerStreamGroup(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
+#ifndef _XBOX
 	if (StrICmp(name, "CursorController") == 0) { TUICursorController* p = new TUICursorController(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
 	if (StrICmp(name, "CursorHoverController") == 0) { TUICursorHoverController* p = new TUICursorHoverController(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
+#endif
 
 	return 0;
 }
@@ -1675,7 +1677,7 @@ _UI::TUIScreen* _UI::IUIManager::ConstructCustomScreens(TXMLPropertyFormatter& f
 	return 0;
 }
 
-_UI::TUIScreenItem* _UI::IUIManager::ConstructCustomScreenItems(TXMLPropertyFormatter& f, const char* name, _UI::TUIScreenItem* pParent, _UI::TUIScreen* pScreen, bool bSerialize) // FUNCTION: SHH 0x107d1d70 // STUB: SHH360 0x82709928
+_UI::TUIScreenItem* _UI::IUIManager::ConstructCustomScreenItems(TXMLPropertyFormatter& f, const char* name, _UI::TUIScreenItem* pParent, _UI::TUIScreen* pScreen, bool bSerialize) // FUNCTION: SHH 0x107d1d70 // FUNCTION: SHH360 0x82709928
 {
 	if (StrICmp(name, "ScreenItem") == 0) { TUIScreenItem* p = new TUIScreenItem(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
 	if (StrICmp(name, "Text") == 0) { TUITextScreenItem* p = new TUITextScreenItem(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
@@ -1685,7 +1687,9 @@ _UI::TUIScreenItem* _UI::IUIManager::ConstructCustomScreenItems(TXMLPropertyForm
 	if (StrICmp(name, "Mesh") == 0) { TUIMeshScreenItem* p = new TUIMeshScreenItem(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
 	if (StrICmp(name, "Light") == 0) { TUILightScreenItem* p = new TUILightScreenItem(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
 	if (StrICmp(name, "WordWrappedText") == 0) { TUIWordWrappedTextScreenItem* p = new TUIWordWrappedTextScreenItem(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
+#ifndef _XBOX
 	if (StrICmp(name, "MouseCursor") == 0) { TUIMouseCursorScreenItem* p = new TUIMouseCursorScreenItem(pParent, pScreen); if (bSerialize) p->XML_Serialize(f); return p; }
+#endif
 
 	return 0;
 }
