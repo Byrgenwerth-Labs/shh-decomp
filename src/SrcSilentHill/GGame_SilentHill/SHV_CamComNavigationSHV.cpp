@@ -539,7 +539,7 @@ void TCamComNavigationSHV::ResetVariables() // FUNCTION: SHH 0x10d2c9e0 // STUB:
 
 
 #include "../../Slayer/Engine/eGraphics/Helpers/Rnd3DPrim.h"
-void TCamComNavigationSHV::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10d2d4f0 // STUB: SHH360 0x82a7d608
+void TCamComNavigationSHV::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10d2d4f0 // FUNCTION: SHH360 0x82a7d608
 {
 	IObject* pPlayer = TGO::GetPlayer();
 	if (!pPlayer)

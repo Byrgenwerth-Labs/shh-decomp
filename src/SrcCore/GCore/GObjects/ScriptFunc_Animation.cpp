@@ -1932,7 +1932,7 @@ float scripting::TScriptCharacter::Target_GetDist(int target) // FUNCTION: SHH 0
 #endif
 	return 0.0f;
 }
-bool scripting::TScriptCharacter::Target_IsInFOV(float fov, int target) // FUNCTION: SHH 0x105a7df0 // STUB: SHH360 0x82593a30
+bool scripting::TScriptCharacter::Target_IsInFOV(float fov, int target) // FUNCTION: SHH 0x105a7df0 // FUNCTION: SHH360 0x82593a30
 {
 
 	IObject* pTarg = TGO::GetObject(target, false);
@@ -2299,7 +2299,7 @@ TVector scripting::TScriptCharacter::Target_Dir(int optionalTarget) // FUNCTION:
 	return delta.Normal();
 }
 
-TVector scripting::TScriptCharacter::Target_DirLocal(int optionalTarget) // FUNCTION: SHH 0x105a8f40 // STUB: SHH360 0x82594458
+TVector scripting::TScriptCharacter::Target_DirLocal(int optionalTarget) // FUNCTION: SHH 0x105a8f40 // FUNCTION: SHH360 0x82594458
 {
 
 
@@ -2360,7 +2360,7 @@ bool scripting::TScriptCharacter::Target_Behind(float angleRange, int optionalTa
 	return false;
 }
 
-float scripting::TScriptCharacter::Target_Angle(int optionalTarget) // FUNCTION: SHH 0x105a92e0 // STUB: SHH360 0x82596f60
+float scripting::TScriptCharacter::Target_Angle(int optionalTarget) // FUNCTION: SHH 0x105a92e0 // FUNCTION: SHH360 0x82596f60
 {
 	int targetID = optionalTarget ? optionalTarget : m_scriptData->m_pTargetFinder->GetTarget();
 	IObject* pTarget = TGO::GetObject(targetID, false);
@@ -2409,7 +2409,7 @@ float scripting::TScriptCharacter::Target_Angle(int optionalTarget) // FUNCTION:
 
 
 
-int scripting::TScriptCharacter::AI_GetBuddyTransID(float direction, float angle, float distance) // FUNCTION: SHH 0x105a9650 // STUB: SHH360 0x82594768
+int scripting::TScriptCharacter::AI_GetBuddyTransID(float direction, float angle, float distance) // FUNCTION: SHH 0x105a9650 // FUNCTION: SHH360 0x82594768
 {
 
 

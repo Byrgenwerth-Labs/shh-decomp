@@ -179,7 +179,7 @@ TMatrix4 ITriggerInteract::GetDesiredCharacterMatrix(ICharacter* pCharacter, flo
 	m.ry.Set(0.0f, 1.0f, 0.0f); m.rx = m.ry % m.rz; m.rx.Normalize(); m.rz = m.rx % m.ry; return m;
 }
 
-void ITriggerInteract::SlideCharacter(float elapsed) // FUNCTION: SHH 0x104f3be0 // STUB: SHH360 0x82519a48
+void ITriggerInteract::SlideCharacter(float elapsed) // FUNCTION: SHH 0x104f3be0 // FUNCTION: SHH360 0x82519a48
 {
 	ASSERTMSG(m_pSlideCharacter, "Don't disable the \"use direction\"property for ITriggerInteract");
 

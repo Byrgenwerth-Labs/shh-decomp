@@ -118,7 +118,7 @@ enum { CAMERA_COMPONENT_GRAPPLE = 0x20, CAMERA_COMPONENT_ALIGNED_MELEE = 0x15 };
 
 
 
-inline float TSortProspectsStalkStateSHV::Score(TGTargetProspect& pTarg) // FUNCTION: SHH 0x10de4110 // STUB: SHH360 0x82af2e50
+inline float TSortProspectsStalkStateSHV::Score(TGTargetProspect& pTarg) // FUNCTION: SHH 0x10de4110 // FUNCTION: SHH360 0x82af2e50
 {
 	IObject* PotentialTarget = TGO::GetObject(pTarg.id, false);
 	IObject* CurrentTarget = TGO::GetObject(static_cast<char_script_BaseCharacter*>(pMe->pState->pLocals)->stalkTarget, false);

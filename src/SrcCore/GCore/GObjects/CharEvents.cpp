@@ -680,7 +680,7 @@ TCharEvent_ChangeVelocity::TCharEvent_ChangeVelocity() : m_add(true), m_localSpa
 
 
 
-void TCharEvent_ChangeVelocity::Event_Trigger(TCharEventManager* pParent) // FUNCTION: SHH 0x10724e70 // STUB: SHH360 0x8269e810
+void TCharEvent_ChangeVelocity::Event_Trigger(TCharEventManager* pParent) // FUNCTION: SHH 0x10724e70 // FUNCTION: SHH360 0x8269e810
 {
 	ICharacter* pCharacter = pParent->GetCharacter();
 	if (pCharacter->BlockVelocityChanges())

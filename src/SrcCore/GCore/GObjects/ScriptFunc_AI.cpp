@@ -108,7 +108,7 @@ int scripting::TScriptCharacter::AI_ExecuteInterpretedScript(const char* szScrip
 
 
 
-bool scripting::TScriptCharacter::AI_AllowAttackMovement() // FUNCTION: SHH 0x1059c3c0 // STUB: SHH360 0x8258d980
+bool scripting::TScriptCharacter::AI_AllowAttackMovement() // FUNCTION: SHH 0x1059c3c0 // FUNCTION: SHH360 0x8258d980
 {
 	TAI* pAI = m_owner->GetAI();
 
@@ -653,7 +653,7 @@ void scripting::TScriptCharacter::AI_NotifyDisengageHint() // FUNCTION: SHH 0x10
 	}
 }
 
-bool scripting::TScriptCharacter::AI_GetFacingDirWorld(TVector& dir, float* pfTurnAngleDeg) // FUNCTION: SHH 0x1059d620 // STUB: SHH360 0x8258de18
+bool scripting::TScriptCharacter::AI_GetFacingDirWorld(TVector& dir, float* pfTurnAngleDeg) // FUNCTION: SHH 0x1059d620 // FUNCTION: SHH360 0x8258de18
 {
 	ICharacter* pChar = m_scriptData->pCharacter;
 	if (pChar)
@@ -752,7 +752,7 @@ TAIEvents& scripting::TScriptCharacter::AI_GetEvents() // FUNCTION: SHH 0x1059dc
 	return *pChar->GetAI()->GetEvents();
 }
 
-void scripting::TScriptCharacter::AI_DirWorldToCharRel(TVector& dir) // FUNCTION: SHH 0x1059dd80 // STUB: SHH360 0x8258df98
+void scripting::TScriptCharacter::AI_DirWorldToCharRel(TVector& dir) // FUNCTION: SHH 0x1059dd80 // FUNCTION: SHH360 0x8258df98
 {
 	TMatrix4 mWorld = m_owner->Mtx_GetWorld();
 	TMatrix3 mWorldRot(mWorld.rx, mWorld.ry, mWorld.rz);
@@ -762,7 +762,7 @@ void scripting::TScriptCharacter::AI_DirWorldToCharRel(TVector& dir) // FUNCTION
 	dir = mWorldRotInv * dir;
 }
 
-void scripting::TScriptCharacter::AI_DirCharRelToWorld(TVector& dir) // FUNCTION: SHH 0x1059dea0 // STUB: SHH360 0x8258e0f0
+void scripting::TScriptCharacter::AI_DirCharRelToWorld(TVector& dir) // FUNCTION: SHH 0x1059dea0 // FUNCTION: SHH360 0x8258e0f0
 {
 	const TMatrix4& mWorld = m_owner->Mtx_GetWorld();
 	TMatrix3 mWorldRot(*mWorld.Get_Matrix3());
@@ -930,7 +930,7 @@ bool scripting::TScriptCharacter::AI_GetPositionOfObjectByID(int id, TVector& po
 	return false;
 }
 
-void scripting::TScriptCharacter::AI_GetFacingToObjectByID(int id, TVector& facing) // FUNCTION: SHH 0x1059e710 // STUB: SHH360 0x8258e5a8
+void scripting::TScriptCharacter::AI_GetFacingToObjectByID(int id, TVector& facing) // FUNCTION: SHH 0x1059e710 // FUNCTION: SHH360 0x8258e5a8
 {
 	if (!m_owner->AI())
 		return;
@@ -980,7 +980,7 @@ void scripting::TScriptCharacter::AI_GetAngleToTarget(float& angleDegs) // FUNCT
 }
 
 
-float scripting::TScriptCharacter::AI_GetAngleToFacing(const TVector& facing) // FUNCTION: SHH 0x1059e9f0 // STUB: SHH360 0x8258e718
+float scripting::TScriptCharacter::AI_GetAngleToFacing(const TVector& facing) // FUNCTION: SHH 0x1059e9f0 // FUNCTION: SHH360 0x8258e718
 {
 	ASSERT(m_owner);
 	float angleDegs = 0.0f; // NOTE: original sets this and never reads it
@@ -1362,7 +1362,7 @@ bool scripting::TScriptCharacter::AI_CanIBeATarget() // FUNCTION: SHH 0x1059fb50
 }
 
 
-bool scripting::TScriptCharacter::AI_FriendlyInWayOfTarget(int targetID, float fAngleThreshold) // FUNCTION: SHH 0x1059fb70 // STUB: SHH360 0x8258f718
+bool scripting::TScriptCharacter::AI_FriendlyInWayOfTarget(int targetID, float fAngleThreshold) // FUNCTION: SHH 0x1059fb70 // FUNCTION: SHH360 0x8258f718
 {
 	if (!m_owner->GetAI()->GetBrain()->Get_TargetObject())
 		return false;

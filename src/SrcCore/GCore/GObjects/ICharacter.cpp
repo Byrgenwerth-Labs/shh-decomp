@@ -3464,7 +3464,7 @@ void ICharacter::OfferCounterToGroup(const char* key, bool activate, float Radiu
 }
 
 
-void ICharacter::OfferDodgeToTarget(const char* key, bool activate, int index) // FUNCTION: SHH 0x105207b0 // STUB: SHH360 0x8253cb38
+void ICharacter::OfferDodgeToTarget(const char* key, bool activate, int index) // FUNCTION: SHH 0x105207b0 // FUNCTION: SHH360 0x8253cb38
 {
 	ICharacter* pTarget = rtti_cast<ICharacter>(TGO::GetObject(pScriptData->m_pTargetFinder->GetTarget(), false));
 	if (pTarget)

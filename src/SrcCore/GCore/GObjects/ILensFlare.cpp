@@ -965,7 +965,7 @@ void TLensFlare::Render(const TMatrix4& tmCamera) // FUNCTION: SHH 0x10731650 //
 	}
 }
 
-void TLensFlare::Render(const TMatrix4& tmCamera, const TRGBA& washOutColor) // FUNCTION: SHH 0x107317a0 // STUB: SHH360 0x826a7968
+void TLensFlare::Render(const TMatrix4& tmCamera, const TRGBA& washOutColor) // FUNCTION: SHH 0x107317a0 // FUNCTION: SHH360 0x826a7968
 {
 	if (m_aState != EOff)
 	{

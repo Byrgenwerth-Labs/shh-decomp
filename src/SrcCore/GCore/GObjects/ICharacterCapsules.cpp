@@ -432,7 +432,7 @@ void ICharacterCapsules::Render_Debug(const TDebugDrawOptions& options) // FUNCT
 
 
 
-void ICharacterCapsules::Event_HitDefensiveCapsule(TRegisterCapsule* attacker, const TEventParams_Bump& params) // FUNCTION: SHH 0x10560d80 // STUB: SHH360 0x82567790
+void ICharacterCapsules::Event_HitDefensiveCapsule(TRegisterCapsule* attacker, const TEventParams_Bump& params) // FUNCTION: SHH 0x10560d80 // FUNCTION: SHH360 0x82567790
 {
 	ICharacterCapsules* other = rtti_cast<ICharacterCapsules>(params.m_pTouched);
 

@@ -129,7 +129,7 @@ void TCamComAnim::PreCache(ICameraControl* pOwner) // FUNCTION: SHH 0x10cfc0c0 /
 }
 
 
-void TCamComAnim::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10cfc220 // STUB: SHH360 0x82a5a340
+void TCamComAnim::ModifyCameraData(TCamData& modified, TControlInput& input, bool firstTime) // FUNCTION: SHH 0x10cfc220 // FUNCTION: SHH360 0x82a5a340
 {
 	if (m_CurrentAnimation >= m_dAnimations.Length())
 		return;

@@ -731,27 +731,27 @@ void TCharScriptData::Activation_Pop() // FUNCTION: SHH 0x1058b1b0 // FUNCTION: 
 }
 
 
-void TCharScriptData::ConvertCharToGlob(const TVector& charSpace, TVector& globSpace) // FUNCTION: SHH 0x1058b1c0 // STUB: SHH360 0x8257c5a8
+void TCharScriptData::ConvertCharToGlob(const TVector& charSpace, TVector& globSpace) // FUNCTION: SHH 0x1058b1c0 // FUNCTION: SHH360 0x8257c5a8
 {
 	Matrix3Transform(&globSpace, &charMatrix, &charSpace);
 }
 
-void TCharScriptData::ConvertGlobToChar(const TVector& globSpace, TVector& charSpace) // FUNCTION: SHH 0x1058b1f0 // STUB: SHH360 0x8257c660
+void TCharScriptData::ConvertGlobToChar(const TVector& globSpace, TVector& charSpace) // FUNCTION: SHH 0x1058b1f0 // FUNCTION: SHH360 0x8257c660
 {
 	Matrix3Transform(&charSpace, &inverse_charMatrix, &globSpace);
 }
 
-void TCharScriptData::ConvertCtrlToGlob(const TVector& ctrlSpace, TVector& globSpace) // FUNCTION: SHH 0x1058b220 // STUB: SHH360 0x8257c718
+void TCharScriptData::ConvertCtrlToGlob(const TVector& ctrlSpace, TVector& globSpace) // FUNCTION: SHH 0x1058b220 // FUNCTION: SHH360 0x8257c718
 {
 	Matrix3Transform(&globSpace, &omniMatrix, &ctrlSpace);
 }
 
-void TCharScriptData::ConvertGlobToCtrl(const TVector& globSpace, TVector& ctrlSpace) // FUNCTION: SHH 0x1058b250 // STUB: SHH360 0x8257c7d0
+void TCharScriptData::ConvertGlobToCtrl(const TVector& globSpace, TVector& ctrlSpace) // FUNCTION: SHH 0x1058b250 // FUNCTION: SHH360 0x8257c7d0
 {
 	Matrix3Transform(&ctrlSpace, &inverse_omniMatrix, &globSpace);
 }
 
-void TCharScriptData::ConvertCharToCtrl(const TVector& charSpace, TVector& ctrlSpace) // FUNCTION: SHH 0x1058b280 // STUB: SHH360 0x8257c888
+void TCharScriptData::ConvertCharToCtrl(const TVector& charSpace, TVector& ctrlSpace) // FUNCTION: SHH 0x1058b280 // FUNCTION: SHH360 0x8257c888
 {
 	TVector globSpace;
 	ConvertCharToGlob(charSpace, globSpace);

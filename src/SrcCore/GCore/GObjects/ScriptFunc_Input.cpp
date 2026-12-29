@@ -31,7 +31,7 @@
 
 
 
-void scripting::TScriptCharacter::L_CtrlToChar(const TVector& vCtrl, TVector& vChar) // FUNCTION: SHH 0x105bc7d0 // STUB: SHH360 0x825a3328
+void scripting::TScriptCharacter::L_CtrlToChar(const TVector& vCtrl, TVector& vChar) // FUNCTION: SHH 0x105bc7d0 // FUNCTION: SHH360 0x825a3328
 {
 	TVector vNormCtrl(vCtrl);
 	vNormCtrl.Normalize();
@@ -45,7 +45,7 @@ void scripting::TScriptCharacter::L_CtrlToChar(const TVector& vCtrl, TVector& vC
 
 
 
-void scripting::TScriptCharacter::L_CharToCtrl(const TVector& vChar, TVector& vCtrl) // FUNCTION: SHH 0x105bc860 // STUB: SHH360 0x825a34b0
+void scripting::TScriptCharacter::L_CharToCtrl(const TVector& vChar, TVector& vCtrl) // FUNCTION: SHH 0x105bc860 // FUNCTION: SHH360 0x825a34b0
 {
 	TVector vNormChar(vChar);
 	vNormChar.Normalize();
@@ -59,7 +59,7 @@ void scripting::TScriptCharacter::L_CharToCtrl(const TVector& vChar, TVector& vC
 
 
 
-float scripting::TScriptCharacter::IntendedFacingDirAngle() // FUNCTION: SHH 0x105bc8f0 // STUB: SHH360 0x825a3638
+float scripting::TScriptCharacter::IntendedFacingDirAngle() // FUNCTION: SHH 0x105bc8f0 // FUNCTION: SHH360 0x825a3638
 {
 
 
@@ -107,7 +107,7 @@ void scripting::TScriptCharacter::RotateFacing(float rDegrees) // FUNCTION: SHH 
 	m_owner->m_intendedFacingDir = m_scriptData->nav.vScriptDir = m_owner->Mtx_GetWorld().rz;
 }
 
-float scripting::TScriptCharacter::WorldFacingAngle() // FUNCTION: SHH 0x105bcc60 // STUB: SHH360 0x825a3720
+float scripting::TScriptCharacter::WorldFacingAngle() // FUNCTION: SHH 0x105bcc60 // FUNCTION: SHH360 0x825a3720
 {
 
 
@@ -118,7 +118,7 @@ float scripting::TScriptCharacter::WorldFacingAngle() // FUNCTION: SHH 0x105bcc6
 	return a;
 }
 
-float scripting::TScriptCharacter::VectorWorldFacingAngle(const TVector& v) // FUNCTION: SHH 0x105bcd40 // STUB: SHH360 0x825a2298
+float scripting::TScriptCharacter::VectorWorldFacingAngle(const TVector& v) // FUNCTION: SHH 0x105bcd40 // FUNCTION: SHH360 0x825a2298
 {
 
 
@@ -148,7 +148,7 @@ const TVector& scripting::TScriptCharacter::grCharFacingDir(int* pOptionalID) //
 	}
 	return pOwner->Mtx_GetWorld().rz;
 }
-const TVector& scripting::TScriptCharacter::grCtrlFacingDir_CharRel(float X, float Z) // FUNCTION: SHH 0x105bcf40 // STUB: SHH360 0x825a3778
+const TVector& scripting::TScriptCharacter::grCtrlFacingDir_CharRel(float X, float Z) // FUNCTION: SHH 0x105bcf40 // FUNCTION: SHH360 0x825a3778
 {
 	static TVector ctrl;
 
@@ -160,7 +160,7 @@ const TVector& scripting::TScriptCharacter::grCtrlFacingDir_CharRel(float X, flo
 	return ctrl;
 }
 
-const TVector& scripting::TScriptCharacter::grCtrlFacingDir_CamRel(float X, float Z) // FUNCTION: SHH 0x105bd060 // STUB: SHH360 0x825a3878
+const TVector& scripting::TScriptCharacter::grCtrlFacingDir_CamRel(float X, float Z) // FUNCTION: SHH 0x105bd060 // FUNCTION: SHH360 0x825a3878
 {
 	static TVector ctrl;
 
@@ -172,7 +172,7 @@ const TVector& scripting::TScriptCharacter::grCtrlFacingDir_CamRel(float X, floa
 	return ctrl;
 }
 
-const TVector& scripting::TScriptCharacter::grCtrlFacingDir(float X, float Z) // FUNCTION: SHH 0x105bd180 // STUB: SHH360 0x825a3978
+const TVector& scripting::TScriptCharacter::grCtrlFacingDir(float X, float Z) // FUNCTION: SHH 0x105bd180 // FUNCTION: SHH360 0x825a3978
 {
 	static TVector ctrl;
 
@@ -184,7 +184,7 @@ const TVector& scripting::TScriptCharacter::grCtrlFacingDir(float X, float Z) //
 	return ctrl;
 }
 
-const TVector& scripting::TScriptCharacter::grCtrlFacingDir2(float X, float Y, float Z) // FUNCTION: SHH 0x105bd2a0 // STUB: SHH360 0x825a3a78
+const TVector& scripting::TScriptCharacter::grCtrlFacingDir2(float X, float Y, float Z) // FUNCTION: SHH 0x105bd2a0 // FUNCTION: SHH360 0x825a3a78
 {
 	static TVector ctrl;
 

@@ -74,7 +74,7 @@ bool TWeaponComponentCasing::Init(IWeapon* owner) // FUNCTION: SHH 0x1045b8a0 //
 
 
 
-bool TWeaponComponentCasing::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x1045bb50 // STUB: SHH360 0x824b6d88
+bool TWeaponComponentCasing::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x1045bb50 // FUNCTION: SHH360 0x824b6d88
 {
 	switch (actionToFulfill)
 	{

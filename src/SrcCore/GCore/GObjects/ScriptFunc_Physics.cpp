@@ -92,7 +92,7 @@ void scripting::TScriptCharacter::GetOffsetLocalPos(TVector& vDestination, const
 
 	Matrix4Transform(&vDestination, &matRotatedOrigin, &vOffsetPos);
 }
-void scripting::TScriptCharacter::ConvertStickInputToCamRel(float& rNavX, float& rNavZ) // FUNCTION: SHH 0x105ca050 // STUB: SHH360 0x825ae1a0
+void scripting::TScriptCharacter::ConvertStickInputToCamRel(float& rNavX, float& rNavZ) // FUNCTION: SHH 0x105ca050 // FUNCTION: SHH360 0x825ae1a0
 {
 	TVector vCharVec = grCharFacingDir(NULL);
 
@@ -251,7 +251,7 @@ const TVector& scripting::TScriptCharacter::Phys_GetVelocity() // FUNCTION: SHH 
 	return m_owner->GetVelocity();
 }
 
-void scripting::TScriptCharacter::Phys_SetVeloc(float x, float y, float z) // FUNCTION: SHH 0x105ca6d0 // STUB: SHH360 0x825abbc8
+void scripting::TScriptCharacter::Phys_SetVeloc(float x, float y, float z) // FUNCTION: SHH 0x105ca6d0 // FUNCTION: SHH360 0x825abbc8
 {
 	if (ScriptFunc_GetStreamMode())
 		return;
@@ -270,7 +270,7 @@ void scripting::TScriptCharacter::Phys_SetVeloc(float x, float y, float z) // FU
 	ASSERTMSG((m_owner->GetVelocity()).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", m_owner->GetVelocity().x, m_owner->GetVelocity().y, m_owner->GetVelocity().z, __LINE__, __FILE__));
 }
 
-void scripting::TScriptCharacter::Phys_AddVeloc(float x, float y, float z) // FUNCTION: SHH 0x105ca880 // STUB: SHH360 0x825abd38
+void scripting::TScriptCharacter::Phys_AddVeloc(float x, float y, float z) // FUNCTION: SHH 0x105ca880 // FUNCTION: SHH360 0x825abd38
 {
 	if (ScriptFunc_GetStreamMode())
 		return;
@@ -289,7 +289,7 @@ void scripting::TScriptCharacter::Phys_AddVeloc(float x, float y, float z) // FU
 	ASSERTMSG((m_owner->GetVelocity()).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", m_owner->GetVelocity().x, m_owner->GetVelocity().y, m_owner->GetVelocity().z, __LINE__, __FILE__));
 }
 
-void scripting::TScriptCharacter::Phys_ScaleVeloc(float x, float y, float z) // FUNCTION: SHH 0x105caa30 // STUB: SHH360 0x825abea8
+void scripting::TScriptCharacter::Phys_ScaleVeloc(float x, float y, float z) // FUNCTION: SHH 0x105caa30 // FUNCTION: SHH360 0x825abea8
 {
 	if (ScriptFunc_GetStreamMode())
 		return;

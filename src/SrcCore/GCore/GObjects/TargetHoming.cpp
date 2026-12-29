@@ -117,7 +117,7 @@ void TTargetHomer::LockOnTarget(const THoming& homing) // FUNCTION: SHH 0x106ec8
 
 }
 
-void TTargetHomer::Initialize(float rotationOffset) // FUNCTION: SHH 0x106ecbc0 // STUB: SHH360 0x826751f0
+void TTargetHomer::Initialize(float rotationOffset) // FUNCTION: SHH 0x106ecbc0 // FUNCTION: SHH360 0x826751f0
 {
 	IObject* pObj = TGO::GetObject(m_idTarget, false);
 	if (pObj)

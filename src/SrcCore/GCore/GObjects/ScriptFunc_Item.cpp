@@ -617,7 +617,7 @@ scripting::TSequence* scripting::TScriptCharacter::Interact_GetSequence() // FUN
 
 
 
-bool scripting::TScriptCharacter::ProcessUse(bool usePressed, int& pickupID, int& pickupEntityID, float& verticalDist, bool bJustCheckIfAvailable, float rAllowedHorizontalDist, bool bMustBeInFront) // FUNCTION: SHH 0x105c2af0 // STUB: SHH360 0x825a76a0
+bool scripting::TScriptCharacter::ProcessUse(bool usePressed, int& pickupID, int& pickupEntityID, float& verticalDist, bool bJustCheckIfAvailable, float rAllowedHorizontalDist, bool bMustBeInFront) // FUNCTION: SHH 0x105c2af0 // FUNCTION: SHH360 0x825a76a0
 {
 	if (!usePressed || m_owner->Health_Get() <= 0.0f)
 		return false;

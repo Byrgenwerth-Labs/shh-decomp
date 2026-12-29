@@ -206,7 +206,7 @@ bool ICollisionPrimitive::SerializePersistentData(TArchive& aArchive) // FUNCTIO
 
 	return aArchive.errorMessage == 0;
 }
-bool ICollisionPrimitive::Init() // FUNCTION: SHH 0x10280780 // STUB: SHH360 0x8236b150
+bool ICollisionPrimitive::Init() // FUNCTION: SHH 0x10280780 // FUNCTION: SHH360 0x8236b150
 {
 	if (!IObject::Init())
 		return false;

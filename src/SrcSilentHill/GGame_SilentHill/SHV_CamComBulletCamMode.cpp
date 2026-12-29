@@ -73,7 +73,7 @@ void TCamComBulletCamMode::UnTrigger() // FUNCTION: SHH 0x10d011e0 // FUNCTION: 
 {
 	s_bIsActive = false;
 }
-void TCamComBulletCamMode::GotoState(BulletCamModeState newState) // FUNCTION: SHH 0x10d01200 // STUB: SHH360 0x82a5d0e0
+void TCamComBulletCamMode::GotoState(BulletCamModeState newState) // FUNCTION: SHH 0x10d01200 // FUNCTION: SHH360 0x82a5d0e0
 {
 	m_state = newState;
 	switch (m_state)

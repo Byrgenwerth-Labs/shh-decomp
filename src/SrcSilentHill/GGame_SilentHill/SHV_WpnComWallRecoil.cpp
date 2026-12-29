@@ -46,7 +46,7 @@ bool TWeaponComponentWallRecoil::IgnoreRecoilOnObject(IObject* pHitObject) // FU
 	return false;
 }
 
-void TWeaponComponentWallRecoil::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x10ee8d40 // STUB: SHH360 0x82ba96e8
+void TWeaponComponentWallRecoil::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x10ee8d40 // FUNCTION: SHH360 0x82ba96e8
 {
 	if (GetOwner()->m_currentState != WEAPONSTATE_USE)
 		return;

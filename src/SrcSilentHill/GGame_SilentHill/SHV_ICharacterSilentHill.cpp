@@ -176,7 +176,7 @@ TVector ICharacterSilentHill::GetAimAtPosition() // FUNCTION: SHH 0x10cd2e40 // 
 
 
 
-bool ICharacterSilentHill::CalcIndirectTargetPos(IObject* relative, short bone1, short bone2) // FUNCTION: SHH 0x10cd2f00 // STUB: SHH360 0x82a3dc70
+bool ICharacterSilentHill::CalcIndirectTargetPos(IObject* relative, short bone1, short bone2) // FUNCTION: SHH 0x10cd2f00 // FUNCTION: SHH360 0x82a3dc70
 {
 	TMatrix4 m1;
 	TMatrix4 m2;

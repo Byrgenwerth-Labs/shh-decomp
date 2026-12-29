@@ -60,7 +60,7 @@ static inline TEInterface* IEngine() { return IStandard->base.pIF; }
 IWoundManager::TWoundXML::TBase::TBase() : m_bInited(false), m_bDontUpdateRelative(false), m_startVelocity(0.0f), m_acceleration(0.0f), m_overrideDistanceFromCapsuleCenter(-1.0f), m_overrideDirection(0.0f, 0.0f, 0.0f), m_offset(true), m_bConstantOverrideDirection(false), m_relativeTo(TIDStringLiteral("Character")) // FUNCTION: SHH 0x102be4b0 // FUNCTION: SHH360 0x8239f528
 {}
 
-void IWoundManager::TWoundXML::TBase::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x102be5e0 // STUB: SHH360 0x823bae10
+void IWoundManager::TWoundXML::TBase::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x102be5e0 // FUNCTION: SHH360 0x823bae10
 {
 	f.XML_Attr("Name", m_idsName);
 	f.XML_Attr("RelativeTo", m_relativeTo);
@@ -1494,7 +1494,7 @@ void IWoundManager::TInstance::PreTick() // FUNCTION: SHH 0x102c7370 // FUNCTION
 }
 
 
-void IWoundManager::TInstance::Tick(float elapsed) // FUNCTION: SHH 0x102c7380 // STUB: SHH360 0x823a4798
+void IWoundManager::TInstance::Tick(float elapsed) // FUNCTION: SHH 0x102c7380 // FUNCTION: SHH360 0x823a4798
 {
 	ICharacter* pChar = rtti_cast<ICharacter>(TGO::GetObject(m_charID, false));
 	if (!pChar || !pChar->m_pMesh->GetSkelInst())
@@ -1607,7 +1607,7 @@ bool IWoundManager::TChunkInstance::Init(ICharacter* pChar, TIDString idsChunkNa
 	return true;
 }
 
-void IWoundManager::TChunkInstance::Tick(float elapsed) // FUNCTION: SHH 0x102c82c0 // STUB: SHH360 0x823aedc0
+void IWoundManager::TChunkInstance::Tick(float elapsed) // FUNCTION: SHH 0x102c82c0 // FUNCTION: SHH360 0x823aedc0
 {
 	TInstance::Tick(elapsed);
 
@@ -2029,7 +2029,7 @@ bool IWoundManager::TSpawnGroupInstance::Init(ICharacter* pChar, TIDString idsSp
 }
 
 
-void IWoundManager::TSpawnGroupInstance::Tick(float elapsed) // FUNCTION: SHH 0x102c9d40 // STUB: SHH360 0x823a5120
+void IWoundManager::TSpawnGroupInstance::Tick(float elapsed) // FUNCTION: SHH 0x102c9d40 // FUNCTION: SHH360 0x823a5120
 {
 	TInstance::Tick(elapsed);
 	if (m_delayTimer > 0.0f)

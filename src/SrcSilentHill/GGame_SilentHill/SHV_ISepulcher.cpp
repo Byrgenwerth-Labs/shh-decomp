@@ -318,7 +318,7 @@ void IMeatsack::InitInLevel() // FUNCTION: SHH 0x10cd7f40 // FUNCTION: SHH360 0x
 
 
 
-bool IMeatsack::Reaction_Call(const TEventParams_Bump* params, TAttackCollision& data, scripting::TSequence** ppSequence) // FUNCTION: SHH 0x10cd80d0 // STUB: SHH360 0x82a40490
+bool IMeatsack::Reaction_Call(const TEventParams_Bump* params, TAttackCollision& data, scripting::TSequence** ppSequence) // FUNCTION: SHH 0x10cd80d0 // FUNCTION: SHH360 0x82a40490
 {
 	ASSERTMSG(TGO::GetObject(m_sepulcherID) != NULL, "Out of Sepulchers!");
 	bool success = false;

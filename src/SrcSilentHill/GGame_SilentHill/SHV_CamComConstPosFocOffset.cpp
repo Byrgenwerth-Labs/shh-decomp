@@ -57,7 +57,7 @@ void TCamComConstPosFocOffset::Trigger() // FUNCTION: SHH 0x10d22a30 // FUNCTION
 
 }
 
-void TCamComConstPosFocOffset::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10d22ac0 // STUB: SHH360 0x82a753e8
+void TCamComConstPosFocOffset::ModifyCameraData(TCamData& modified, TControlInput& input, bool bFirstTime) // FUNCTION: SHH 0x10d22ac0 // FUNCTION: SHH360 0x82a753e8
 {
 	bool bGunOut = IsGunOut();
 	m_curCamRelOffset = Smooth(m_curCamRelOffset, bGunOut ? m_camRelOffsetGun : m_camRelOffsetNoGun, m_camRelOffsetVel, bGunOut ? m_smoothTimeGunOut : m_smoothTimeGunAway, modified.m_elapsed);

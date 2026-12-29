@@ -221,7 +221,7 @@ void IScreenShake::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104abe20 
 	DoTick(params.elapsed);
 }
 
-void IScreenShake::DoTick(float fElapsed) // FUNCTION: SHH 0x104abe40 // STUB: SHH360 0x824ebd28
+void IScreenShake::DoTick(float fElapsed) // FUNCTION: SHH 0x104abe40 // FUNCTION: SHH360 0x824ebd28
 {
 
 	if (IStreamedCinematicManager::IsStreamingCinePlaying())

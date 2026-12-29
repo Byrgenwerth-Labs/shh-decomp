@@ -38,7 +38,7 @@
 
 
 
-bool TAISensorApproachingCharacter::UpdateSensor() // FUNCTION: SHH 0x10df8f50 // STUB: SHH360 0x82b0ab28
+bool TAISensorApproachingCharacter::UpdateSensor() // FUNCTION: SHH 0x10df8f50 // FUNCTION: SHH360 0x82b0ab28
 {
 
 

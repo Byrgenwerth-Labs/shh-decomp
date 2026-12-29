@@ -35,7 +35,7 @@ static const char* s_errorMessages[] = { "Couldn't find effect name" };
 
 
 
-void TScriptFX::GetReactionMatrix(TMatrix4& wmOut, const TScriptFX::TCollisionInfo& info) // FUNCTION: SHH 0x105d00c0 // STUB: SHH360 0x825af5d8
+void TScriptFX::GetReactionMatrix(TMatrix4& wmOut, const TScriptFX::TCollisionInfo& info) // FUNCTION: SHH 0x105d00c0 // FUNCTION: SHH360 0x825af5d8
 {
 	if (info.collisionNormal.IsNonZero())
 	{

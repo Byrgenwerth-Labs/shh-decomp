@@ -1826,7 +1826,7 @@ ICharacter* IPickup::GetAttackOwningCharacter() const // FUNCTION: SHH 0x10430a7
 
 
 
-void IPickup::CauseReaction(ICharacter* pCharacter, int capsuleIndex) // FUNCTION: SHH 0x10430aa0 // STUB: SHH360 0x8249d970
+void IPickup::CauseReaction(ICharacter* pCharacter, int capsuleIndex) // FUNCTION: SHH 0x10430aa0 // FUNCTION: SHH360 0x8249d970
 {
 	if (!m_pPickupAttackerSequence)
 		return;

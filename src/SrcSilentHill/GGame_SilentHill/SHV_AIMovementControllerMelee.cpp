@@ -334,7 +334,7 @@ bool TAIMovementControllerMelee::InValidAction(TAI* pAI) // FUNCTION: SHH 0x10e0
 
 
 
-void TAIMovementControllerMelee::UpdateFormationMatrix(unsigned int hRelativeTo, bool bInterp) // FUNCTION: SHH 0x10e0da30 // STUB: SHH360 0x82b17410
+void TAIMovementControllerMelee::UpdateFormationMatrix(unsigned int hRelativeTo, bool bInterp) // FUNCTION: SHH 0x10e0da30 // FUNCTION: SHH360 0x82b17410
 {
 	ICharacter* pLeader = TAITools::FastCharacterCast(m_hFormationLeader);
 	if (!pLeader)

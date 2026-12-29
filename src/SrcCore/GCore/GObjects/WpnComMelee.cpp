@@ -481,7 +481,7 @@ bool TWeaponComponentMelee::SerializeSaveGame(TArchive& archive) // FUNCTION: SH
 {
 	return true;
 }
-void TWeaponComponentMelee::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10461ee0 // STUB: SHH360 0x824bb258
+void TWeaponComponentMelee::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10461ee0 // FUNCTION: SHH360 0x824bb258
 {
 
 	if (m_bOnMoreTick || (GetInUse() && GetOwner()->m_currentState == WEAPONSTATE_USE))

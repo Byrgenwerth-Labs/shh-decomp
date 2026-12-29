@@ -2347,7 +2347,7 @@ TVector TCinematic::GetLocalRotation(float fTime) // FUNCTION: SHH 0x107aa5f0 //
 
 static const TVector s_unitScale(1.0f, 1.0f, 1.0f);
 
-TVector TCinematic::GetScale(float fTime) // FUNCTION: SHH 0x107aa6f0 // STUB: SHH360 0x826ee140
+TVector TCinematic::GetScale(float fTime) // FUNCTION: SHH 0x107aa6f0 // FUNCTION: SHH360 0x826ee140
 {
 	if (m_noScalePresent)
 		return s_unitScale;
@@ -2471,7 +2471,7 @@ TMatrix4 TCinematic::Mtx_GetLocal(float fTime) // FUNCTION: SHH 0x107aab00 // FU
 // FUNCTION: SHH 0x107ae610 ?IsValidType@TCineFadeList@@UAE_NH@Z // FUNCTION: SHH360 0x826f1500
 // FUNCTION: SHH 0x107ae630 ?GetName@TCineFadeList@@UAEPBDXZ // FUNCTION: SHH360 0x826f1510
 // FUNCTION: SHH 0x107ae650 ??_GTCineFadeList@@UAEPAXI@Z // FUNCTION: SHH360 0x826f1ec8
-TMatrix4 TCinematic::Mtx_GetKeyframeRelative(float fTime) // FUNCTION: SHH 0x107aaba0 // STUB: SHH360 0x826ee3f0
+TMatrix4 TCinematic::Mtx_GetKeyframeRelative(float fTime) // FUNCTION: SHH 0x107aaba0 // FUNCTION: SHH360 0x826ee3f0
 {
 	TMatrix4 tmReturn(true);
 	tmReturn.rl = -(m_vPivot + m_pCineEventData->m_tmInitial.rl);

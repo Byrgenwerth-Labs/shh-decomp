@@ -2734,7 +2734,7 @@ bool ICameraControl::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int m
 
 
 
-void ICameraControl::GetCameraData(TControlInput& input) // FUNCTION: SHH 0x10499730 // STUB: SHH360 0x824deec8
+void ICameraControl::GetCameraData(TControlInput& input) // FUNCTION: SHH 0x10499730 // FUNCTION: SHH360 0x824deec8
 { ASSERT(m_camData.m_foc.ValidNumbers() && m_camData.m_pos.ValidNumbers());
 
 	static bool s_bDebugLog = false;

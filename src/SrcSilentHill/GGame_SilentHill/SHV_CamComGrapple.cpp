@@ -103,7 +103,7 @@ void TCamComGrapple::AddBehavior(float tweenTime, TINTERPTYPE interpolation, int
 	AddBehavior(tweenTime, interpolation, priority, slotFlags, data1, data2);
 }
 
-void TCamComGrapple::AddBehavior(float tweenTime, TINTERPTYPE interpolation, int priority, unsigned int slotFlags, const TBehaviorData& data1, const TBehaviorData& data2) // FUNCTION: SHH 0x10d25160 // STUB: SHH360 0x82a79078
+void TCamComGrapple::AddBehavior(float tweenTime, TINTERPTYPE interpolation, int priority, unsigned int slotFlags, const TBehaviorData& data1, const TBehaviorData& data2) // FUNCTION: SHH 0x10d25160 // FUNCTION: SHH360 0x82a79078
 {
 	if (m_executed)
 	{

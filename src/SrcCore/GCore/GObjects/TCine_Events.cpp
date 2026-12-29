@@ -412,7 +412,7 @@ void TCine_Event::AdjustTick(float& fTime, bool bMul) // FUNCTION: SHH 0x1077759
 
 
 
-bool TCine_Event::IsValidTime(TCine_Event* pEvent) // FUNCTION: SHH 0x10777680 // STUB: SHH360 0x826d8ba0
+bool TCine_Event::IsValidTime(TCine_Event* pEvent) // FUNCTION: SHH 0x10777680 // FUNCTION: SHH360 0x826d8ba0
 {
 	return MValidFloat(pEvent->m_fTime) && MathAbs(pEvent->m_fTime) <= 60000.0;
 }

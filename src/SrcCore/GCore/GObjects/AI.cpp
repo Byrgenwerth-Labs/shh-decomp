@@ -275,7 +275,7 @@ void TAI::Enable(bool bEnabled) // FUNCTION: SHH 0x105d1310 // FUNCTION: SHH360 
 
 
 
-bool TAI::IsWalkable(const TVector& target, const TVector* pOptionalSource, bool bWalkTo, float clampMax) // FUNCTION: SHH 0x105d1340 // STUB: SHH360 0x825b09a0
+bool TAI::IsWalkable(const TVector& target, const TVector* pOptionalSource, bool bWalkTo, float clampMax) // FUNCTION: SHH 0x105d1340 // FUNCTION: SHH360 0x825b09a0
 {
 	ASSERTMSG((target).ValidNumbers(), TErrorString("Invalid Vector: %.2f, %.2f, %.2f - Line %i - %s", (target).x, (target).y, (target).z, __LINE__, __FILE__));
 	TAIDebugMgr::IncrementWalkableCounter(this);

@@ -572,7 +572,7 @@ void TCamComAim::Reset(TCamData& camData, float resetTime) // FUNCTION: SHH 0x10
 
 
 
-void TCamComAim::ResetVariables() // FUNCTION: SHH 0x10cefbf0 // STUB: SHH360 0x82a556a0
+void TCamComAim::ResetVariables() // FUNCTION: SHH 0x10cefbf0 // FUNCTION: SHH360 0x82a556a0
 {
 	ASSERT(m_dPaths.Length() > 0);
 	IObject* pObject = TGO::GetPlayer();
@@ -706,7 +706,7 @@ void TCamComAim::ResetVariables() // FUNCTION: SHH 0x10cefbf0 // STUB: SHH360 0x
 
 
 
-void TCamComAim::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10cf07d0 // STUB: SHH360 0x82a53ee0
+void TCamComAim::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10cf07d0 // FUNCTION: SHH360 0x82a53ee0
 {
 	IObject* pPlayer = TGO::GetPlayer();
 	if (!pPlayer)

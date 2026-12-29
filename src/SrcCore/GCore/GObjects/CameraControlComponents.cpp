@@ -437,7 +437,7 @@ void TCamComPositioning::ModifyCameraData(TCamData& modified, TControlInput& inp
 }
 
 
-void TCamComPositioning::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10473320 // STUB: SHH360 0x824cf550
+void TCamComPositioning::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10473320 // FUNCTION: SHH360 0x824cf550
 {
 
 	TString TempString("    << POSITIONING - '%s' >>", g_pPresetDesc[m_type]);
@@ -1037,7 +1037,7 @@ void TCamComControlPivot::ModifyCameraData(TCamData& modified, TControlInput& in
 
 
 
-void TCamComControlPivot::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10475f80 // STUB: SHH360 0x824cfd38
+void TCamComControlPivot::GetDebugStrings(TArray<TColorString>& dStrings) // FUNCTION: SHH 0x10475f80 // FUNCTION: SHH360 0x824cfd38
 {
 	dStrings.Add(TColorString(g_colorCyan, "    << CONTROL PIVOT >>"));
 	dStrings.Add(TColorString(g_colorWhite, TString("      Yaw: %.3f Pitch: %.3f", m_yaw, m_pitch)));
@@ -1768,7 +1768,7 @@ void TObjectPoint::InitObjects() // FUNCTION: SHH 0x10479110 // FUNCTION: SHH360
 	}
 }
 
-bool TObjectPoint::Update() // FUNCTION: SHH 0x104791c0 // STUB: SHH360 0x824ca348
+bool TObjectPoint::Update() // FUNCTION: SHH 0x104791c0 // FUNCTION: SHH360 0x824ca348
 {
 	if (!m_bInitializedObjects)
 	{
@@ -2047,7 +2047,7 @@ bool THelperBound::ContainsPoint(const TVector& v) const // FUNCTION: SHH 0x1047
 }
 
 
-void THelperBound::ConstrainPoint(TVector& pos, TVector* foc) // FUNCTION: SHH 0x1047a3a0 // STUB: SHH360 0x824c8540
+void THelperBound::ConstrainPoint(TVector& pos, TVector* foc) // FUNCTION: SHH 0x1047a3a0 // FUNCTION: SHH360 0x824c8540
 {	const TMatrix4& mat = m_pOwner->Mtx_GetWorld();
 	TVector newPos;
 	switch (m_type)
