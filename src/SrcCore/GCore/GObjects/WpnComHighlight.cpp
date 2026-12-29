@@ -64,7 +64,7 @@ void TWeaponComponentHighlight::XML_Serialize(TXMLPropertyFormatter& f) // FUNCT
 }
 
 
-void TWeaponComponentHighlight::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1045ef80 // STUB: SHH360 0x824b9588
+void TWeaponComponentHighlight::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1045ef80 // FUNCTION: SHH360 0x824b9588
 {
 	if (m_bFirstTick || (m_bUseTinting && !m_bOn))
 	{

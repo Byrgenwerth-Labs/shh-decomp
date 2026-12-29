@@ -30,7 +30,7 @@
 
 
 
-bool TAIWeaponTools::HasRangedWeapon(TAI* pAI, bool bHasAmmo) // FUNCTION: SHH 0x10619160 // STUB: SHH360 0x825e18d8
+bool TAIWeaponTools::HasRangedWeapon(TAI* pAI, bool bHasAmmo) // FUNCTION: SHH 0x10619160 // FUNCTION: SHH360 0x825e18d8
 {
 
 
@@ -67,7 +67,7 @@ bool TAIWeaponTools::HasRangedWeapon(TAI* pAI, bool bHasAmmo) // FUNCTION: SHH 0
 
 
 
-bool TAIWeaponTools::HasRangedWeaponDrawn(TAI* pAI, bool bHasAmmo) // FUNCTION: SHH 0x10619260 // STUB: SHH360 0x825e1470
+bool TAIWeaponTools::HasRangedWeaponDrawn(TAI* pAI, bool bHasAmmo) // FUNCTION: SHH 0x10619260 // FUNCTION: SHH360 0x825e1470
 {
 
 
@@ -100,7 +100,7 @@ bool TAIWeaponTools::HasRangedWeaponDrawn(TAI* pAI, bool bHasAmmo) // FUNCTION: 
 
 
 
-bool TAIWeaponTools::HasMeleeWeapon(TAI* pAI) // FUNCTION: SHH 0x10619320 // STUB: SHH360 0x825e19e8
+bool TAIWeaponTools::HasMeleeWeapon(TAI* pAI) // FUNCTION: SHH 0x10619320 // FUNCTION: SHH360 0x825e19e8
 {
 
 
@@ -133,7 +133,7 @@ bool TAIWeaponTools::HasMeleeWeapon(TAI* pAI) // FUNCTION: SHH 0x10619320 // STU
 
 
 
-bool TAIWeaponTools::HasMeleeWeaponDrawn(TAI* pAI) // FUNCTION: SHH 0x106193e0 // STUB: SHH360 0x825e1560
+bool TAIWeaponTools::HasMeleeWeaponDrawn(TAI* pAI) // FUNCTION: SHH 0x106193e0 // FUNCTION: SHH360 0x825e1560
 {
 
 
@@ -179,7 +179,7 @@ bool TAIWeaponTools::HasAnyWeaponDrawn(TAI* pAI) // FUNCTION: SHH 0x106194c0 // 
 
 
 
-bool TAIWeaponTools::GetWeaponAmmo(TAI* pAI, int& nAmmo, int& nMaxAmmo, int& nAmmoPerShot) // FUNCTION: SHH 0x10619510 // STUB: SHH360 0x825e1b18
+bool TAIWeaponTools::GetWeaponAmmo(TAI* pAI, int& nAmmo, int& nMaxAmmo, int& nAmmoPerShot) // FUNCTION: SHH 0x10619510 // FUNCTION: SHH360 0x825e1b18
 {
 	if (!pAI)
 		return false;
@@ -305,7 +305,7 @@ bool TAIWeaponTools::CurrentWeaponHasAmmo(TAI* pAI) // FUNCTION: SHH 0x10619770 
 
 
 
-bool TAIWeaponTools::AnyWeaponHasAmmo(TAI* pAI) // FUNCTION: SHH 0x106197a0 // STUB: SHH360 0x825e1d48
+bool TAIWeaponTools::AnyWeaponHasAmmo(TAI* pAI) // FUNCTION: SHH 0x106197a0 // FUNCTION: SHH360 0x825e1d48
 {
 	ICharacter* pChar = pAI->m_pCharacter;
 	const TArray<IPickup*>& dItems = pChar->Inventory()->Items();
@@ -328,7 +328,7 @@ bool TAIWeaponTools::AnyWeaponHasAmmo(TAI* pAI) // FUNCTION: SHH 0x106197a0 // S
 
 
 
-bool TAIWeaponTools::HasWeaponOfSameType(TAI* pAI, unsigned int hWeapon) // FUNCTION: SHH 0x10619860 // STUB: SHH360 0x825e1670
+bool TAIWeaponTools::HasWeaponOfSameType(TAI* pAI, unsigned int hWeapon) // FUNCTION: SHH 0x10619860 // FUNCTION: SHH360 0x825e1670
 {
 	IWeapon* pWeapon = static_cast<IWeapon*>(TGO::GetObject(hWeapon, false));
 	if (pWeapon)
@@ -350,7 +350,7 @@ bool TAIWeaponTools::HasWeaponOfSameType(TAI* pAI, unsigned int hWeapon) // FUNC
 
 
 
-float TAIWeaponTools::GetWeaponRank(TAI* pAI, unsigned int hWeapon) // FUNCTION: SHH 0x10619910 // STUB: SHH360 0x825e1708
+float TAIWeaponTools::GetWeaponRank(TAI* pAI, unsigned int hWeapon) // FUNCTION: SHH 0x10619910 // FUNCTION: SHH360 0x825e1708
 {
 	float fRank = 0.0f;
 	IWeapon* pWeapon = static_cast<IWeapon*>(TGO::GetObject(hWeapon, false));
@@ -366,7 +366,7 @@ float TAIWeaponTools::GetWeaponRank(TAI* pAI, unsigned int hWeapon) // FUNCTION:
 	return fRank;
 }
 
-float TAIWeaponTools::GetCurrentWeaponRank(TAI* pAI) // FUNCTION: SHH 0x10619990 // STUB: SHH360 0x825e17b0
+float TAIWeaponTools::GetCurrentWeaponRank(TAI* pAI) // FUNCTION: SHH 0x10619990 // FUNCTION: SHH360 0x825e17b0
 {
 
 

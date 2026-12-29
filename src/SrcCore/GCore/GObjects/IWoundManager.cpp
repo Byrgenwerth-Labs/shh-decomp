@@ -4467,7 +4467,7 @@ void IWoundManager::TWounds::Reset() // FUNCTION: SHH 0x102d8520 // FUNCTION: SH
 }
 
 
-bool IWoundManager::TWounds::AddWoundCharacterWounds(ICharacter* pICharacter, TArray<IWoundManager::TWoundXML::TCharacter*>& dpTCharacter) // FUNCTION: SHH 0x102d8590 // STUB: SHH360 0x823c10e8
+bool IWoundManager::TWounds::AddWoundCharacterWounds(ICharacter* pICharacter, TArray<IWoundManager::TWoundXML::TCharacter*>& dpTCharacter) // FUNCTION: SHH 0x102d8590 // FUNCTION: SHH360 0x823c10e8
 {
 	if (!pICharacter || dpTCharacter.Length() == 0)
 		return false;
@@ -5571,7 +5571,7 @@ template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<IWoundManager::TWo
 // FUNCTION: SHH360 0x8239bf78 ??1?$TScriptDefTemplate@UIWoundManager@@@@UAA@XZ
 // FUNCTION: SHH360 0x8239c270 ?GetPtr@?$TResource@UTRndMaterial@@@@QAAPAUTRndMaterial@@XZ
 // FUNCTION: SHH360 0x8239c2b0 ??0?$TScriptDefTemplate@UIWoundManager@@@@QAA@PBD0IH@Z
-// STUB: SHH360 0x8239c430 ??I?$TRndMergeableFlags@I@@QBAII@Z
+// FUNCTION: SHH360 0x8239c430 ??I?$TRndMergeableFlags@I@@QBAII@Z
 // FUNCTION: SHH360 0x8239c498 ?OnHeapSwitch@?$TArray@_N@@UAAXXZ
 // FUNCTION: SHH360 0x8239c4b8 ?Length@?$TArray@_N@@QBAHXZ
 // FUNCTION: SHH360 0x8239c538 ?Length@?$TArray@PAUTChunk@ChunkSystem@@@@QBAHXZ
@@ -5764,7 +5764,7 @@ template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<IWoundManager::TWo
 // FUNCTION: SHH360 0x8239f460 ??0Instruction@TRndTextureProcedure_ProjectedDamage@@QAA@U?$TResource@UTRndTexture@@@@UTRectangle@@W4TRndFinalBlendType@@@Z
 // FUNCTION: SHH360 0x8239f4a0 ??0Instruction@TRndTextureProcedure_ProjectedDamage@@QAA@U?$TResource@UTRndTexture@@@@ABUTMatrix4x4@@MMW4TRndFinalBlendType@@@Z
 // FUNCTION: SHH360 0x8239f4f0 ??0Instruction@TRndTextureProcedure_ProjectedDamage@@QAA@ABUTColor@@@Z
-// STUB: SHH360 0x823a2d88 ??I?$TRndThreadSafeMergeableFlags@I@@QBAII@Z
+// FUNCTION: SHH360 0x823a2d88 ??I?$TRndThreadSafeMergeableFlags@I@@QBAII@Z
 // FUNCTION: SHH360 0x823a2e08 ??A?$TArray@_N@@QAAAA_NH@Z
 // FUNCTION: SHH360 0x823a2ea0 ??A?$TArray@PAUTChunk@ChunkSystem@@@@QAAAAPAUTChunk@ChunkSystem@@H@Z
 // FUNCTION: SHH360 0x823a2ea8 ??A?$TArray@U?$TResource@UTRndMaterial@@@@@@QAAAAU?$TResource@UTRndMaterial@@@@H@Z
@@ -5832,7 +5832,7 @@ template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<IWoundManager::TWo
 // FUNCTION: SHH360 0x823a4348 ??1TKillGroupInstance@IWoundManager@@UAA@XZ
 // FUNCTION: SHH360 0x823a4360 ??1TSoundInstance@IWoundManager@@UAA@XZ
 // FUNCTION: SHH360 0x823a4378 ??1TCharacterDecalInstance@IWoundManager@@UAA@XZ
-// STUB: SHH360 0x823a4570 ?IsGhosted@TRndRenderable@@QBA_NXZ
+// FUNCTION: SHH360 0x823a4570 ?IsGhosted@TRndRenderable@@QBA_NXZ
 // FUNCTION: SHH360 0x823a83c0 ??1?$TArray@_N@@UAA@XZ
 // FUNCTION: SHH360 0x823a8438 ?OnHeapReset@?$TArray@_N@@UAAXXZ
 // FUNCTION: SHH360 0x823a96e0 ?Clear@?$TArray@PAUTDamage@TWoundXML@IWoundManager@@@@QAAXXZ

@@ -13,7 +13,7 @@
 
 
 
-INSTANCE_IMPLEMENT(IAudioBound, IEntity) // FUNCTION: SHH 0x104b5190 // FUNCTION: SHH 0x104b51a0 // FUNCTION: SHH 0x104b51b0 // FUNCTION: SHH 0x104b51c0 // FUNCTION: SHH 0x104b51d0 // FUNCTION: SHH360 0x824f0e88 // FUNCTION: SHH360 0x824f0e98 // FUNCTION: SHH360 0x824f0ea8 // FUNCTION: SHH360 0x824f0eb0 // STUB: SHH360 0x824f0ec0
+INSTANCE_IMPLEMENT(IAudioBound, IEntity) // FUNCTION: SHH 0x104b5190 // FUNCTION: SHH 0x104b51a0 // FUNCTION: SHH 0x104b51b0 // FUNCTION: SHH 0x104b51c0 // FUNCTION: SHH 0x104b51d0 // FUNCTION: SHH360 0x824f0e88 // FUNCTION: SHH360 0x824f0e98 // FUNCTION: SHH360 0x824f0ea8 // FUNCTION: SHH360 0x824f0eb0 // FUNCTION: SHH360 0x824f0ec0
 
 
 bool IAudioBound::Init() // FUNCTION: SHH 0x104b5210 // FUNCTION: SHH360 0x824f0ef0
@@ -75,7 +75,7 @@ void IAudioBound::DisplayDebugInfo() // FUNCTION: SHH 0x104b5450 // FUNCTION: SH
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x104b5750 ??_EIAudioBound@@UAEPAXI@Z
-// FUNCTION: SHH 0x104b5af0 ??_E?$TScriptDefTemplate@UIAudioBound@@@@UAEPAXI@Z // STUB: SHH360 0x824f12d8
+// FUNCTION: SHH 0x104b5af0 ??_E?$TScriptDefTemplate@UIAudioBound@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824f12d8
 // FUNCTION: SHH 0x104b5620 ?GetTypeInfo@IAudioBound@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller.
 // FUNCTION: SHH 0x104b5650 ?IsTypeOf@IAudioBound@@UBE_NUTTypeInfoPrim@@@Z // Needs the corresponding declaration, inline body or caller.
 // FUNCTION: SHH 0x104b56e0 ?GetParentTypeInfo@IAudioBound@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller.

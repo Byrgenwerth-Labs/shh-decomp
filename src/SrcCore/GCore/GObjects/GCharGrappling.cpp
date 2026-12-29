@@ -45,7 +45,7 @@ void TGrappleManager::Reset() // FUNCTION: SHH 0x106e5900 // FUNCTION: SHH360 0x
 	m_timeUngrappled = 0.0f; m_bFirstTick = true;
 }
 
-void TGrappleManager::Tick() // FUNCTION: SHH 0x106e5930 // Check the health-test local and restored partner lookup against retail. // STUB: SHH360 0x82672a88
+void TGrappleManager::Tick() // FUNCTION: SHH 0x106e5930 // Check the health-test local and restored partner lookup against retail. // FUNCTION: SHH360 0x82672a88
 {
 	if (!IsGrappling())
 		return;
@@ -343,7 +343,7 @@ void TGrappleManager::Break() // FUNCTION: SHH 0x106e6960 // FUNCTION: SHH360 0x
 	}
 }
 
-void TGrappleManager::ReleaseAll() // FUNCTION: SHH 0x106e6a50 // STUB: SHH360 0x82671cb0
+void TGrappleManager::ReleaseAll() // FUNCTION: SHH 0x106e6a50 // FUNCTION: SHH360 0x82671cb0
 {
 	if (!IsGrappling())
 		return;

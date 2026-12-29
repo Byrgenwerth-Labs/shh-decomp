@@ -387,8 +387,8 @@ template void opt::Destroy(TIndexEntry*, TIndexEntry*);
 // FUNCTION: SHH 0x10ca0230 ??$Move@PAUTIndexEntry@TResourcePack@@PAU12@@opt@@YAXPAUTIndexEntry@TResourcePack@@00@Z // FUNCTION: SHH360 0x82c151b0
 // FUNCTION: SHH 0x10ca0730 ?RemoveItem@?$TArray@PAUTRPEGroup@TResourcePack@@@@QAE_NABQAUTRPEGroup@TResourcePack@@@Z // FUNCTION: SHH360 0x82c155e0
 // FUNCTION: SHH 0x10ca0790 ?SetAllocLength@?$TArray@PAUTRPEGroup@TResourcePack@@@@QAEXH@Z // FUNCTION: SHH360 0x82c15670
-// FUNCTION: SHH 0x10ca0880 ?Expand@?$TArray@PAUTRPEGroup@TResourcePack@@@@AAEXH@Z // STUB: SHH360 0x82c15788
+// FUNCTION: SHH 0x10ca0880 ?Expand@?$TArray@PAUTRPEGroup@TResourcePack@@@@AAEXH@Z // FUNCTION: SHH360 0x82c15788
 // FUNCTION: SHH 0x10ca08f0 ?SetAllocLength@?$TArray@UTIndexEntry@TResourcePack@@@@QAEXH@Z // FUNCTION: SHH360 0x82c15830
 // FUNCTION: SHH 0x10ca0b80 ?Add@?$TArray@PAUTRPEGroup@TResourcePack@@@@QAEHABQAUTRPEGroup@TResourcePack@@@Z // FUNCTION: SHH360 0x82c15ae0
-// FUNCTION: SHH 0x10ca0c70 ?Expand@?$TArray@UTIndexEntry@TResourcePack@@@@AAEXH@Z // STUB: SHH360 0x82c15bc0
+// FUNCTION: SHH 0x10ca0c70 ?Expand@?$TArray@UTIndexEntry@TResourcePack@@@@AAEXH@Z // FUNCTION: SHH360 0x82c15bc0
 // FUNCTION: SHH 0x10ca0f10 ?SetLength@?$TArray@UTIndexEntry@TResourcePack@@@@QAEXHABUTIndexEntry@TResourcePack@@@Z // FUNCTION: SHH360 0x82c15e28

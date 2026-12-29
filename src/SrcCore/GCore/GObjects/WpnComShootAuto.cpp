@@ -104,7 +104,7 @@ bool TWeaponComponentShootAuto::BeginAction(const int actionToFulfill, void* act
 
 
 
-bool TWeaponComponentShootAuto::EndAction(const int actionFinished) // FUNCTION: SHH 0x1046a3b0 // STUB: SHH360 0x824bf710
+bool TWeaponComponentShootAuto::EndAction(const int actionFinished) // FUNCTION: SHH 0x1046a3b0 // FUNCTION: SHH360 0x824bf710
 {
 	switch (actionFinished)
 	{

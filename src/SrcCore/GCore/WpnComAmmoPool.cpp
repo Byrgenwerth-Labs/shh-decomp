@@ -41,7 +41,7 @@ TWeaponComponentAmmoPool::~TWeaponComponentAmmoPool() // FUNCTION: SHH 0x1045962
 
 
 
-bool TWeaponComponentAmmoPool::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10459640 // STUB: SHH360 0x824b5950
+bool TWeaponComponentAmmoPool::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10459640 // FUNCTION: SHH360 0x824b5950
 {
 	switch (actionToFulfill)
 	{
@@ -251,7 +251,7 @@ bool TWeaponComponentAmmoPool::EndAction(const int actionToFinish) // FUNCTION: 
 
 
 
-void TWeaponComponentAmmoPool::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x1045a000 // STUB: SHH360 0x824b61e8
+void TWeaponComponentAmmoPool::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x1045a000 // FUNCTION: SHH360 0x824b61e8
 {
 	if (!params.m_pTouched || GetOwner()->GetOwnerID() != 0)
 		return;
@@ -332,7 +332,7 @@ void TWeaponComponentAmmoPool::InitInLevel() // FUNCTION: SHH 0x1045a2c0 // FUNC
 {
 }
 
-bool TWeaponComponentAmmoPool::Question(eWeaponQuestions questionAsked, void* questionData) // FUNCTION: SHH 0x1045a2d0 // STUB: SHH360 0x824b5e70
+bool TWeaponComponentAmmoPool::Question(eWeaponQuestions questionAsked, void* questionData) // FUNCTION: SHH 0x1045a2d0 // FUNCTION: SHH360 0x824b5e70
 {
 	switch (questionAsked)
 	{

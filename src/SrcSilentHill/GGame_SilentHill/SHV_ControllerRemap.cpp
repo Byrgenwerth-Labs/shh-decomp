@@ -88,7 +88,7 @@ void TSilentHillControllerBinding::ClearBinding() // FUNCTION: SHH 0x10e1fc40 //
 	m_currentBinding = m_defaultBinding;
 }
 
-INSTANCE_IMPLEMENT(ISilentHillControllerRemapManager, IEntity) // FUNCTION: SHH 0x10e1fd20 // FUNCTION: SHH 0x10e1fd30 // FUNCTION: SHH 0x10e1fd40 // FUNCTION: SHH 0x10e1fd50 // FUNCTION: SHH 0x10e1fd60 // FUNCTION: SHH360 0x82b203e0 // FUNCTION: SHH360 0x82b203f0 // FUNCTION: SHH360 0x82b20400 // FUNCTION: SHH360 0x82b20408 // STUB: SHH360 0x82b20418
+INSTANCE_IMPLEMENT(ISilentHillControllerRemapManager, IEntity) // FUNCTION: SHH 0x10e1fd20 // FUNCTION: SHH 0x10e1fd30 // FUNCTION: SHH 0x10e1fd40 // FUNCTION: SHH 0x10e1fd50 // FUNCTION: SHH 0x10e1fd60 // FUNCTION: SHH360 0x82b203e0 // FUNCTION: SHH360 0x82b203f0 // FUNCTION: SHH360 0x82b20400 // FUNCTION: SHH360 0x82b20408 // FUNCTION: SHH360 0x82b20418
 
 ISilentHillControllerRemapManager::ISilentHillControllerRemapManager() // FUNCTION: SHH 0x10e1fda0 // FUNCTION: SHH360 0x82b21850
 {
@@ -586,7 +586,7 @@ unsigned char ISilentHillControllerRemapManager::GetDefaultBinding(unsigned char
 // FUNCTION: SHH 0x10e22b00 // STUB: SHH360 0x82b209e8
 // FUNCTION: SHH 0x10e22c80 // FUNCTION: SHH360 0x82b20d10
 // FUNCTION: SHH 0x10e22cb0 // STUB: SHH360 0x82b22360
-// FUNCTION: SHH 0x10e22e50 ??_G?$TScriptDefTemplate@UISilentHillControllerRemapManager@@@@UAEPAXI@Z // STUB: SHH360 0x82b20ac0
+// FUNCTION: SHH 0x10e22e50 ??_G?$TScriptDefTemplate@UISilentHillControllerRemapManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b20ac0
 
 void TSilentHillControllerBinding::Create(unsigned char command, unsigned char stream, unsigned char device,
 	unsigned char deviceID, unsigned char object, unsigned char binding) // FUNCTION: SHH 0x10e1fa80
@@ -638,7 +638,7 @@ template TSilentHillControllerBinding& TArray<TSilentHillControllerBinding>::At(
 template TSilentHillControllerBinding const& TArray<TSilentHillControllerBinding>::At(int)const ;
 // FUNCTION: SHH 0x10e225b0 ?Erase@?$TArray@UTSilentHillControllerBinding@@@@QAEXPAUTSilentHillControllerBinding@@0@Z // STUB: SHH360 0x82b20d58
 template void TArray<TSilentHillControllerBinding>::Erase(TSilentHillControllerBinding*, TSilentHillControllerBinding*);
-// FUNCTION: SHH 0x10e226d0 ?Expand@?$TArray@UTSilentHillControllerBinding@@@@AAEXH@Z // STUB: SHH360 0x82b226a0
+// FUNCTION: SHH 0x10e226d0 ?Expand@?$TArray@UTSilentHillControllerBinding@@@@AAEXH@Z // FUNCTION: SHH360 0x82b226a0
 template void TArray<TSilentHillControllerBinding>::Expand(int);
 // FUNCTION: SHH 0x10e22770 ?MoveToNewBuffer@?$TArray@UTSilentHillControllerBinding@@@@AAEXXZ // STUB: SHH360 0x82b22458
 template void TArray<TSilentHillControllerBinding>::MoveToNewBuffer();

@@ -40,7 +40,7 @@ bool TFXStripTracer::Init(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x
 
 
 
-void TFXStripTracer::UpdateStrip(float elapsed) // FUNCTION: SHH 0x107c91f0 // STUB: SHH360 0x82705128
+void TFXStripTracer::UpdateStrip(float elapsed) // FUNCTION: SHH 0x107c91f0 // FUNCTION: SHH360 0x82705128
 {
 	bool anyAlive = false;
 	for (TCircularArray<TFXStripSegment>::iterator it = m_segList.Begin(); it != m_segList.End(); ++it)

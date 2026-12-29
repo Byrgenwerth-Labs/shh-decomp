@@ -13,7 +13,7 @@
 
 
 
-INSTANCE_IMPLEMENT(IAudioSpace, IEntity) // FUNCTION: SHH 0x104b9730 // FUNCTION: SHH 0x104b9740 // FUNCTION: SHH 0x104b9750 // FUNCTION: SHH 0x104b9760 // FUNCTION: SHH 0x104b9770 // FUNCTION: SHH360 0x824f40f0 // FUNCTION: SHH360 0x824f4100 // STUB: SHH360 0x824f4110 // FUNCTION: SHH360 0x824f4118 // STUB: SHH360 0x824f4128
+INSTANCE_IMPLEMENT(IAudioSpace, IEntity) // FUNCTION: SHH 0x104b9730 // FUNCTION: SHH 0x104b9740 // FUNCTION: SHH 0x104b9750 // FUNCTION: SHH 0x104b9760 // FUNCTION: SHH 0x104b9770 // FUNCTION: SHH360 0x824f40f0 // FUNCTION: SHH360 0x824f4100 // STUB: SHH360 0x824f4110 // FUNCTION: SHH360 0x824f4118 // FUNCTION: SHH360 0x824f4128
 
 
 
@@ -66,7 +66,7 @@ void IAudioSpace::Trigger() // FUNCTION: SHH 0x104b9ad0 // FUNCTION: SHH360 0x82
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x104b9d10 ??_EIAudioSpace@@UAEPAXI@Z // STUB: SHH360 0x824f4628
-// FUNCTION: SHH 0x104ba100 ??_E?$TScriptDefTemplate@UIAudioSpace@@@@UAEPAXI@Z // STUB: SHH360 0x824f44a0
+// FUNCTION: SHH 0x104ba100 ??_E?$TScriptDefTemplate@UIAudioSpace@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824f44a0
 // FUNCTION: SHH 0x104b9bf0 ?GetTypeInfo@IAudioSpace@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824f4528
 // FUNCTION: SHH 0x104b9c20 ?IsTypeOf@IAudioSpace@@UBE_NUTTypeInfoPrim@@@Z // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824f4560
 // FUNCTION: SHH 0x104b9cb0 ?GetParentTypeInfo@IAudioSpace@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824f45f0

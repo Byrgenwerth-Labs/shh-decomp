@@ -19,7 +19,7 @@
 #include "../../../Slayer/Standard/StdTime.h"
 
 static inline TEInterface* IEngine() { return IStandard->base.pIF; }
-INSTANCE_IMPLEMENT(IAnimatedMesh, IMesh) // FUNCTION: SHH 0x1034b550 // FUNCTION: SHH 0x1034b560 // FUNCTION: SHH 0x1034b570 // FUNCTION: SHH 0x1034b580 // FUNCTION: SHH 0x1034b590 // FUNCTION: SHH360 0x8240b4d0 // FUNCTION: SHH360 0x8240b4e0 // FUNCTION: SHH360 0x8240b4f0 // FUNCTION: SHH360 0x8240b4f8 // STUB: SHH360 0x8240b508
+INSTANCE_IMPLEMENT(IAnimatedMesh, IMesh) // FUNCTION: SHH 0x1034b550 // FUNCTION: SHH 0x1034b560 // FUNCTION: SHH 0x1034b570 // FUNCTION: SHH 0x1034b580 // FUNCTION: SHH 0x1034b590 // FUNCTION: SHH360 0x8240b4d0 // FUNCTION: SHH360 0x8240b4e0 // FUNCTION: SHH360 0x8240b4f0 // FUNCTION: SHH360 0x8240b4f8 // FUNCTION: SHH360 0x8240b508
 
 TArray<TString> IAnimatedMesh::m_dSequenceList; // GLOBAL: SHH 0x11a950fc
 
@@ -321,7 +321,7 @@ TGameFacialAnimation* IAnimatedMesh::GetFA() // FUNCTION: SHH 0x1034c0b0 // FUNC
 
 
 
-bool IAnimatedMesh::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x1034c0f0 // STUB: SHH360 0x824102d0
+bool IAnimatedMesh::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x1034c0f0 // FUNCTION: SHH360 0x824102d0
 {
 	IMesh::GetDebugWatchInfo(dList, mode, worldOrigin);
 
@@ -355,7 +355,7 @@ bool IAnimatedMesh::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mo
 
 
 
-void IAnimatedMesh::ReceiveMessage(TTriggerMessage* pMessage) // FUNCTION: SHH 0x1034c340 // STUB: SHH360 0x8240dbf8
+void IAnimatedMesh::ReceiveMessage(TTriggerMessage* pMessage) // FUNCTION: SHH 0x1034c340 // FUNCTION: SHH360 0x8240dbf8
 {
 	static TIDString Message_StartAnimation = TIDStringLiteral("StartAnimation");
 	if (Message_StartAnimation == pMessage->m_tag)
@@ -399,7 +399,7 @@ void IAnimatedMesh::PlaySequence(const TString& sequenceName) // FUNCTION: SHH 0
 
 
 
-void IAnimatedMesh::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0x1034c690 // STUB: SHH360 0x8240f390
+void IAnimatedMesh::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0x1034c690 // FUNCTION: SHH360 0x8240f390
 {
 	IMesh::Event_TakeDamage(params);
 
@@ -906,8 +906,8 @@ void TMesh_HitReaction::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 
 // FUNCTION: SHH 0x10351850 ?SetLength@?$TArray@UTMesh_HitReaction@@@@QAEXHABUTMesh_HitReaction@@@Z // FUNCTION: SHH360 0x8240ff58
 // FUNCTION: SHH 0x10351990 ?Add@?$TArray@UTMesh_HitReaction@@@@QAEHABUTMesh_HitReaction@@@Z // FUNCTION: SHH360 0x82410028
 // FUNCTION: SHH 0x10351fd0 ?Erase@?$TArray@UTMesh_Sequence@@@@QAEXPAUTMesh_Sequence@@0@Z // FUNCTION: SHH360 0x8240cda8
-// FUNCTION: SHH 0x103520f0 ?Expand@?$TArray@UTMesh_Sequence@@@@AAEXH@Z // STUB: SHH360 0x82410128
-// FUNCTION: SHH 0x10352210 ?Expand@?$TArray@UTMesh_HitReaction@@@@AAEXH@Z // STUB: SHH360 0x8240eed0
+// FUNCTION: SHH 0x103520f0 ?Expand@?$TArray@UTMesh_Sequence@@@@AAEXH@Z // FUNCTION: SHH360 0x82410128
+// FUNCTION: SHH 0x10352210 ?Expand@?$TArray@UTMesh_HitReaction@@@@AAEXH@Z // FUNCTION: SHH360 0x8240eed0
 // FUNCTION: SHH 0x103522b0 ?MoveToNewBuffer@?$TArray@UTMesh_HitReaction@@@@AAEXXZ // FUNCTION: SHH360 0x8240d880
 // FUNCTION: SHH 0x10352330 ?SetAllocLength@?$TArray@UTMesh_Sequence@@@@QAEXH@Z // FUNCTION: SHH360 0x8240ef78
 // FUNCTION: SHH 0x10352490 ?Allocate@?$TArray@UTMesh_Sequence@@@@CAPAUTMesh_Sequence@@H@Z // FUNCTION: SHH360 0x8240bf78
@@ -1068,4 +1068,4 @@ template TGMAnimMesh* rtti_cast<TGMAnimMesh>(TRTTI*);
 // FUNCTION: SHH 0x103528e0 ??$Move@PAUTMesh_HitReaction@@PAU1@@opt@@YAXPAUTMesh_HitReaction@@00@Z // FUNCTION: SHH360 0x8240cef8
 // FUNCTION: SHH 0x103513d0 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_HitReaction@@@@UTMesh_HitReaction@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x8240ed40
 // FUNCTION: SHH 0x10351410 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTMesh_Sequence@@@@UTMesh_Sequence@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x8240edc0
-// FUNCTION: SHH 0x10352d00 ??_E?$TScriptDefTemplate@UIAnimatedMesh@@@@UAEPAXI@Z // STUB: SHH360 0x8240b910
+// FUNCTION: SHH 0x10352d00 ??_E?$TScriptDefTemplate@UIAnimatedMesh@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8240b910

@@ -4,7 +4,7 @@
 #include "ICameraControl.h"
 #include "../../Slayer/Engine/eGraphics/Scene/RndCamera.hpp"
 
-INSTANCE_IMPLEMENT(IChangeClipPlane, IEntity) // FUNCTION: SHH 0x10e27e60 // FUNCTION: SHH 0x10e27e70 // FUNCTION: SHH 0x10e27e80 // FUNCTION: SHH 0x10e27e90 // FUNCTION: SHH 0x10e27ea0 // FUNCTION: SHH360 0x82b26760 // FUNCTION: SHH360 0x82b26770 // FUNCTION: SHH360 0x82b26780 // FUNCTION: SHH360 0x82b26788 // STUB: SHH360 0x82b26798
+INSTANCE_IMPLEMENT(IChangeClipPlane, IEntity) // FUNCTION: SHH 0x10e27e60 // FUNCTION: SHH 0x10e27e70 // FUNCTION: SHH 0x10e27e80 // FUNCTION: SHH 0x10e27e90 // FUNCTION: SHH 0x10e27ea0 // FUNCTION: SHH360 0x82b26760 // FUNCTION: SHH360 0x82b26770 // FUNCTION: SHH360 0x82b26780 // FUNCTION: SHH360 0x82b26788 // FUNCTION: SHH360 0x82b26798
 
 
 
@@ -71,7 +71,7 @@ void IChangeClipPlane::Prop_Serialize() // FUNCTION: SHH 0x10e280e0 // FUNCTION:
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10e28370 ??_GIChangeClipPlane@@UAEPAXI@Z // FUNCTION: SHH360 0x82b26df8
-// FUNCTION: SHH 0x10e28700 ??_G?$TScriptDefTemplate@UIChangeClipPlane@@@@UAEPAXI@Z // STUB: SHH360 0x82b26c70
+// FUNCTION: SHH 0x10e28700 ??_G?$TScriptDefTemplate@UIChangeClipPlane@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b26c70
 // FUNCTION: SHH 0x10e283b0 ?CreateInstance@?$TScriptDefTemplate@UIChangeClipPlane@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b26a78
 // FUNCTION: SHH 0x10e28530 ?GetTypeInfo@?$TScriptDefTemplate@UIChangeClipPlane@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b26e48
 // FUNCTION: SHH 0x10e28560 ?CreateDefaultInstance@?$TScriptDefTemplate@UIChangeClipPlane@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b26b50

@@ -701,7 +701,7 @@ void TNetworkManager::OnAvertiseSystem(int* packet) // FUNCTION: SHH 0x102523c0 
 // FUNCTION: SHH 0x10252a60 ?At@?$TArray@PAUTNetworkedSystem@@@@QAEAAPAUTNetworkedSystem@@H@Z // FUNCTION: SHH360 0x82346330
 // FUNCTION: SHH 0x10252b50 ?At@?$TArray@PAUTNetworkedSystem@@@@QBEABQAUTNetworkedSystem@@H@Z // FUNCTION: SHH360 0x823463b8
 // FUNCTION: SHH 0x10252c40 ?Erase@?$TArray@PAUTNetworkedSystem@@@@QAEXPAPAUTNetworkedSystem@@0@Z // FUNCTION: SHH360 0x82346a78
-// FUNCTION: SHH 0x10252d20 ?Expand@?$TArray@PAUTNetworkedSystem@@@@AAEXH@Z // STUB: SHH360 0x82346dc0
+// FUNCTION: SHH 0x10252d20 ?Expand@?$TArray@PAUTNetworkedSystem@@@@AAEXH@Z // FUNCTION: SHH360 0x82346dc0
 // FUNCTION: SHH 0x10252dc0 ?MoveToNewBuffer@?$TArray@PAUTNetworkedSystem@@@@AAEXXZ // FUNCTION: SHH360 0x82346b20
 // FUNCTION: SHH 0x10252e70 ?SetAllocLength@?$TArray@PAUTNetworkedSystem@@@@QAEXH@Z // FUNCTION: SHH360 0x82346bb0
 // FUNCTION: SHH 0x10253020 ?Allocate@?$TArray@PAUTNetworkedSystem@@@@CAPAPAUTNetworkedSystem@@H@Z // FUNCTION: SHH360 0x82346440

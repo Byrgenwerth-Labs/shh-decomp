@@ -13,7 +13,7 @@ enum TRndPrimitiveTypeCrossPlatform { RND_PTCP_TRIANGLELIST = 0, RND_PTCP_TRIANG
 #include "../../../Standard/StdStatistics.h"
 #include "../system/RndDriver.h"
 
-TRndVtxStream::TRndVtxStream() // FUNCTION: SHH 0x11041110 // STUB: SHH360 0x8285f0d0
+TRndVtxStream::TRndVtxStream() // FUNCTION: SHH 0x11041110 // FUNCTION: SHH360 0x8285f0d0
 {
 	m_vtxSize = 0;
 	m_vertexBufferOffset = 0;
@@ -27,7 +27,7 @@ TRndVtxStream::TRndVtxStream() // FUNCTION: SHH 0x11041110 // STUB: SHH360 0x828
 
 
 
-TRndVtxStream::~TRndVtxStream() // FUNCTION: SHH 0x11041170 // STUB: SHH360 0x8285f0f8
+TRndVtxStream::~TRndVtxStream() // FUNCTION: SHH 0x11041170 // FUNCTION: SHH360 0x8285f0f8
 {
 	if (m_pVertexBuffer)
 	{
@@ -58,7 +58,7 @@ TRndVtxStream::~TRndVtxStream() // FUNCTION: SHH 0x11041170 // STUB: SHH360 0x82
 
 
 
-TRndGeometry::TRndGeometry() // FUNCTION: SHH 0x110411f0 // STUB: SHH360 0x8285f750
+TRndGeometry::TRndGeometry() // FUNCTION: SHH 0x110411f0 // FUNCTION: SHH360 0x8285f750
 {
 	SetRenderableType(RND_RENDERABLE_GEOMETRY);
 	m_flags = 0;
@@ -86,7 +86,7 @@ TRndGeometry::TRndGeometry() // FUNCTION: SHH 0x110411f0 // STUB: SHH360 0x8285f
 
 
 
-void TRndGeometry::PreDeleteVtxStreamCleanup() // FUNCTION: SHH 0x11041330 // STUB: SHH360 0x8285f848
+void TRndGeometry::PreDeleteVtxStreamCleanup() // FUNCTION: SHH 0x11041330 // FUNCTION: SHH360 0x8285f848
 {
 	if ((m_stateFlags & 0x200) || (m_flags & 1))
 	{
@@ -127,7 +127,7 @@ void TRndGeometry::PreDeleteVtxStreamCleanup() // FUNCTION: SHH 0x11041330 // ST
 
 
 
-TRndGeometry::~TRndGeometry() // FUNCTION: SHH 0x11041440 // STUB: SHH360 0x8285f968
+TRndGeometry::~TRndGeometry() // FUNCTION: SHH 0x11041440 // FUNCTION: SHH360 0x8285f968
 {
 	PreDeleteVtxStreamCleanup();
 	if (m_pVtxStreams)
@@ -1059,7 +1059,7 @@ void TRndGeometry::Render() // FUNCTION: SHH 0x110431a0 // STUB: SHH360 0x828613
 		STAT_INC_GEOM("ZPrepass Rendering - Total Num Vertices", m_numVtx);
 	}
 }
-TRndGeometryRef::TRndGeometryRef() // FUNCTION: SHH 0x11043d20 // STUB: SHH360 0x82861ca8
+TRndGeometryRef::TRndGeometryRef() // FUNCTION: SHH 0x11043d20 // FUNCTION: SHH360 0x82861ca8
 {
 	m_type = RND_RENDERABLE_GEOMETRY;
 
@@ -1081,17 +1081,17 @@ void TRndGeometryRef::PrepareRender() // FUNCTION: SHH 0x11043d60 // STUB: SHH36
 }
 
 
-void TRndGeometryRef::Render() // FUNCTION: SHH 0x11043df0 // STUB: SHH360 0x8285f330
+void TRndGeometryRef::Render() // FUNCTION: SHH 0x11043df0 // FUNCTION: SHH360 0x8285f330
 {
 	m_pTemplate->Render();
 }
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x11044a80 ??_GTRndGeometry@@UAEPAXI@Z // STUB: SHH360 0x82861e00
-// FUNCTION: SHH 0x11044ac0 ??_ETRndVtxStream@@QAEPAXI@Z // STUB: SHH360 0x8285f168
-// FUNCTION: SHH 0x11044b50 ??_GTRndGeometryRef@@UAEPAXI@Z // STUB: SHH360 0x82861d08
-// FUNCTION: SHH 0x11044ba0 ??$array_pool_new@UTRndBlendShape@@@@YAPAUTRndBlendShape@@I@Z // STUB: SHH360 0x8285f348
-// FUNCTION: SHH 0x11044c00 ??$array_pool_new@UTRndBlendVector@@@@YAPAUTRndBlendVector@@I@Z // STUB: SHH360 0x8285f540
-// FUNCTION: SHH 0x11044cc0 ??$array_pool_new@UTTRndMiniBBox@@@@YAPAUTTRndMiniBBox@@I@Z // STUB: SHH360 0x8285f5a8
-// FUNCTION: SHH 0x11044d80 ??$array_pool_new@UTRndVtxStream@@@@YAPAUTRndVtxStream@@I@Z // STUB: SHH360 0x8285f3b8
+// FUNCTION: SHH 0x11044a80 ??_GTRndGeometry@@UAEPAXI@Z // FUNCTION: SHH360 0x82861e00
+// FUNCTION: SHH 0x11044ac0 ??_ETRndVtxStream@@QAEPAXI@Z // FUNCTION: SHH360 0x8285f168
+// FUNCTION: SHH 0x11044b50 ??_GTRndGeometryRef@@UAEPAXI@Z // FUNCTION: SHH360 0x82861d08
+// FUNCTION: SHH 0x11044ba0 ??$array_pool_new@UTRndBlendShape@@@@YAPAUTRndBlendShape@@I@Z // FUNCTION: SHH360 0x8285f348
+// FUNCTION: SHH 0x11044c00 ??$array_pool_new@UTRndBlendVector@@@@YAPAUTRndBlendVector@@I@Z // FUNCTION: SHH360 0x8285f540
+// FUNCTION: SHH 0x11044cc0 ??$array_pool_new@UTTRndMiniBBox@@@@YAPAUTTRndMiniBBox@@I@Z // FUNCTION: SHH360 0x8285f5a8
+// FUNCTION: SHH 0x11044d80 ??$array_pool_new@UTRndVtxStream@@@@YAPAUTRndVtxStream@@I@Z // FUNCTION: SHH360 0x8285f3b8

@@ -628,7 +628,7 @@ void TCamComNavigationSHV::ReceiveMessage(int MessageId, TScriptMessage* pScript
 
 
 
-void TCamComNavigationSHV::SwitchCameraSettings(const TIDString& SettingsName) // FUNCTION: SHH 0x10d2e7b0 // STUB: SHH360 0x82a7c318
+void TCamComNavigationSHV::SwitchCameraSettings(const TIDString& SettingsName) // FUNCTION: SHH 0x10d2e7b0 // FUNCTION: SHH360 0x82a7c318
 {
 	for (int i = 0, Count = m_dCameraModes.Length(); i < Count; ++i)
 	{
@@ -722,14 +722,14 @@ template int TArray<TCamComNavigationSHV::TCameraMode>::Add(TCamComNavigationSHV
 template void TArray<TCamComNavigationSHV::TCameraMode>::Erase(TCamComNavigationSHV::TCameraMode*, TCamComNavigationSHV::TCameraMode*);
 // FUNCTION: SHH 0x10d30fe0 ?SetAllocLength@?$TArray@UTCameraMode@TCamComNavigationSHV@@@@QAEXH@Z // Record move/copy helper stack layout differs from retail. // FUNCTION: SHH360 0x82a7cd90
 template void TArray<TCamComNavigationSHV::TCameraMode>::SetAllocLength(int);
-// FUNCTION: SHH 0x10d31150 ?Expand@?$TArray@UTCameraMode@TCamComNavigationSHV@@@@AAEXH@Z // STUB: SHH360 0x82a7ceb0
+// FUNCTION: SHH 0x10d31150 ?Expand@?$TArray@UTCameraMode@TCamComNavigationSHV@@@@AAEXH@Z // FUNCTION: SHH360 0x82a7ceb0
 template void TArray<TCamComNavigationSHV::TCameraMode>::Expand(int);
 // FUNCTION: SHH 0x10d312c0 ?Allocate@?$TArray@UTCameraMode@TCamComNavigationSHV@@@@CAPAUTCameraMode@TCamComNavigationSHV@@H@Z // FUNCTION: SHH360 0x82a7ad38
 template TCamComNavigationSHV::TCameraMode* TArray<TCamComNavigationSHV::TCameraMode>::Allocate(int);
 // FUNCTION: SHH 0x10d31310 ?MoveToNewBuffer@?$TArray@UTCameraMode@TCamComNavigationSHV@@@@AAEXXZ // FUNCTION: SHH360 0x82a7cf58
 template void TArray<TCamComNavigationSHV::TCameraMode>::MoveToNewBuffer();
 
-// FUNCTION: SHH 0x10d30140 ??$XML_ElementList@UTCameraMode@TCamComNavigationSHV@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCameraMode@TCamComNavigationSHV@@@@H@Z // Formatter dispatch reserves 160 fewer frame bytes than retail. // STUB: SHH360 0x82a7e328
+// FUNCTION: SHH 0x10d30140 ??$XML_ElementList@UTCameraMode@TCamComNavigationSHV@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCameraMode@TCamComNavigationSHV@@@@H@Z // Formatter dispatch reserves 160 fewer frame bytes than retail. // FUNCTION: SHH360 0x82a7e328
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_ElementList<TCamComNavigationSHV::TCameraMode>(char const*, TArray<TCamComNavigationSHV::TCameraMode>&, int);
 // FUNCTION: SHH 0x10d30340 ??$rtti_cast@UTCamComConstrainFOV@@@@YAPAUTCamComConstrainFOV@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82a7b350
@@ -739,7 +739,7 @@ template TCamComConstrainFOV* rtti_cast<TCamComConstrainFOV>(TRTTI*);
 template void TXMLPropertyTextStreamReader::XML_ElementList<TCamComNavigationSHV::TCameraMode>(TXMLPropertyFormatter&, char const*, TArray<TCamComNavigationSHV::TCameraMode>&, int);
 // FUNCTION: SHH 0x10d30720 ??$XML_ElementList@UTCameraMode@TCamComNavigationSHV@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCameraMode@TCamComNavigationSHV@@@@H@Z // Formatter dispatch reserves 160 fewer frame bytes than retail. // FUNCTION: SHH360 0x82a7dfb0
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TCamComNavigationSHV::TCameraMode>(TXMLPropertyFormatter&, char const*, TArray<TCamComNavigationSHV::TCameraMode>&, int);
-// FUNCTION: SHH 0x10d30870 ??$XML_ElementList@UTCameraMode@TCamComNavigationSHV@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCameraMode@TCamComNavigationSHV@@@@H@Z // Formatter dispatch reserves 160 fewer frame bytes than retail. // STUB: SHH360 0x82a7e0d0
+// FUNCTION: SHH 0x10d30870 ??$XML_ElementList@UTCameraMode@TCamComNavigationSHV@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCameraMode@TCamComNavigationSHV@@@@H@Z // Formatter dispatch reserves 160 fewer frame bytes than retail. // FUNCTION: SHH360 0x82a7e0d0
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TCamComNavigationSHV::TCameraMode>(TXMLPropertyFormatter&, char const*, TArray<TCamComNavigationSHV::TCameraMode>&, int);
 // FUNCTION: SHH 0x10d31390 ??$UninitializedCopy@PAUTCameraMode@TCamComNavigationSHV@@PAU12@@opt@@YAXPAUTCameraMode@TCamComNavigationSHV@@00@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a7c990
 // FUNCTION: SHH 0x10d31450 ??$MoveOpt@PAUTCameraMode@TCamComNavigationSHV@@PAU12@@detail@opt@@YAXPAUTCameraMode@TCamComNavigationSHV@@00U?$IsPODTag@$0A@@01@@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a7c678

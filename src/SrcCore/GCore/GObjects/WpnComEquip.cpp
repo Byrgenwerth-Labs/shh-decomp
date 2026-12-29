@@ -39,7 +39,7 @@ TWeaponComponentEquip::~TWeaponComponentEquip() // FUNCTION: SHH 0x1045cbe0 // F
 
 
 
-bool TWeaponComponentEquip::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x1045cc00 // STUB: SHH360 0x824b7e20
+bool TWeaponComponentEquip::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x1045cc00 // FUNCTION: SHH360 0x824b7e20
 {
 	if (actionToFulfill == WEAPON_ACTION_EQUIP)
 	{
@@ -168,7 +168,7 @@ bool TWeaponComponentEquip::BeginAction(const int actionToFulfill, void* actionD
 }
 
 
-bool TWeaponComponentEquip::EndAction(const int actionToFinish) // FUNCTION: SHH 0x1045d920 // STUB: SHH360 0x824b77d8
+bool TWeaponComponentEquip::EndAction(const int actionToFinish) // FUNCTION: SHH 0x1045d920 // FUNCTION: SHH360 0x824b77d8
 {
 	if (actionToFinish == WEAPON_ACTION_EQUIP)
 	{
@@ -263,7 +263,7 @@ void TWeaponComponentEquip::Tick(const TGTickParams& params) // FUNCTION: SHH 0x
 
 }
 
-TMatrix4 TWeaponComponentEquip::UpdateHeldPosition() // FUNCTION: SHH 0x1045dc00 // STUB: SHH360 0x824b7958
+TMatrix4 TWeaponComponentEquip::UpdateHeldPosition() // FUNCTION: SHH 0x1045dc00 // FUNCTION: SHH360 0x824b7958
 {
 	m_bHeldPositionUpdated = true;
 	TMatrix4 tmReturn(GetOwner()->Mtx_GetWorld());

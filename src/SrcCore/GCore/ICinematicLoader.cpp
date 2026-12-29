@@ -23,7 +23,7 @@ int CompareCinematics(const IStreamedCinematicManager** ppCine1, const IStreamed
 	return -1;
 }
 
-INSTANCE_IMPLEMENT(ICinematicLoader, IObject) // FUNCTION: SHH 0x10756ac0 // FUNCTION: SHH 0x10756ad0 // FUNCTION: SHH 0x10756ae0 // FUNCTION: SHH 0x10756af0 // FUNCTION: SHH 0x10756b00 // FUNCTION: SHH360 0x826c2698 // FUNCTION: SHH360 0x826c26a8 // FUNCTION: SHH360 0x826c26b8 // FUNCTION: SHH360 0x826c26c0 // STUB: SHH360 0x826c26d0
+INSTANCE_IMPLEMENT(ICinematicLoader, IObject) // FUNCTION: SHH 0x10756ac0 // FUNCTION: SHH 0x10756ad0 // FUNCTION: SHH 0x10756ae0 // FUNCTION: SHH 0x10756af0 // FUNCTION: SHH 0x10756b00 // FUNCTION: SHH360 0x826c2698 // FUNCTION: SHH360 0x826c26a8 // FUNCTION: SHH360 0x826c26b8 // FUNCTION: SHH360 0x826c26c0 // FUNCTION: SHH360 0x826c26d0
 #include "GO.h"
 #include "../../Slayer/StdGlobal/EGInterface.h"
 #include "../../Slayer/StdGlobal/StdGlobalStream.h"
@@ -32,7 +32,7 @@ INSTANCE_IMPLEMENT(ICinematicLoader, IObject) // FUNCTION: SHH 0x10756ac0 // FUN
 
 
 
-ICinematicLoader* GetCinematicLoader() // FUNCTION: SHH 0x10756b40 // STUB: SHH360 0x826c2700
+ICinematicLoader* GetCinematicLoader() // FUNCTION: SHH 0x10756b40 // FUNCTION: SHH360 0x826c2700
 {
 	return static_cast<ICinematicLoader*>(ICinematicLoader::GetSingleton());
 }
@@ -322,14 +322,14 @@ void ICinematicLoader::CalculatePoolSize() // FUNCTION: SHH 0x10757870 // FUNCTI
 // FUNCTION: SHH 0x10758570 ?CreateInstance@?$TScriptDefTemplate@UICinematicLoader@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826c2a90
 // FUNCTION: SHH 0x107586f0 ?GetTypeInfo@?$TScriptDefTemplate@UICinematicLoader@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826c2d18
 // FUNCTION: SHH 0x10758720 ?CreateDefaultInstance@?$TScriptDefTemplate@UICinematicLoader@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826c3670
-// FUNCTION: SHH 0x107588c0 ??_G?$TScriptDefTemplate@UICinematicLoader@@@@UAEPAXI@Z // STUB: SHH360 0x826c2b68
+// FUNCTION: SHH 0x107588c0 ??_G?$TScriptDefTemplate@UICinematicLoader@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826c2b68
 
 // FUNCTION: SHH 0x10757e50 ?Clear@?$TArray@PAUIStreamedCinematicManager@@@@QAEXXZ // FUNCTION: SHH360 0x826c3008
 // FUNCTION: SHH 0x10757ed0 ?Reset@?$TArray@PAUIStreamedCinematicManager@@@@QAEXXZ // FUNCTION: SHH360 0x826c3050
 // FUNCTION: SHH 0x10757f80 ?Add@?$TArray@PAUIStreamedCinematicManager@@@@QAEHABQAUIStreamedCinematicManager@@@Z // FUNCTION: SHH360 0x826c3860
 // FUNCTION: SHH 0x107580e0 ?Sort@?$TArray@PAUIStreamedCinematicManager@@@@QAEXP6AHPBQAUIStreamedCinematicManager@@0@Z@Z // FUNCTION: SHH360 0x826c2d50
 // FUNCTION: SHH 0x10758110 ?Sort@?$TArray@PAUIStreamedCinematicManager@@@@QAEXHHP6AHPBQAUIStreamedCinematicManager@@0@Z@Z // FUNCTION: SHH360 0x826c2bc8
-// FUNCTION: SHH 0x10758220 ?Expand@?$TArray@PAUIStreamedCinematicManager@@@@AAEXH@Z // STUB: SHH360 0x826c3768
+// FUNCTION: SHH 0x10758220 ?Expand@?$TArray@PAUIStreamedCinematicManager@@@@AAEXH@Z // FUNCTION: SHH360 0x826c3768
 // FUNCTION: SHH 0x107582c0 ?MoveToNewBuffer@?$TArray@PAUIStreamedCinematicManager@@@@AAEXXZ // FUNCTION: SHH360 0x826c30b8
 // FUNCTION: SHH 0x10758370 ?SetAllocLength@?$TArray@PAUIStreamedCinematicManager@@@@QAEXH@Z // FUNCTION: SHH360 0x826c3148
 // FUNCTION: SHH 0x10758520 ?Allocate@?$TArray@PAUIStreamedCinematicManager@@@@CAPAPAUIStreamedCinematicManager@@H@Z // FUNCTION: SHH360 0x826c2c78

@@ -302,7 +302,7 @@ void TCharState::SetPreviewModeAnim(short anim) // FUNCTION: SHH 0x10585e60 // F
 }
 
 
-void TCharState::SearchTransOptions() // FUNCTION: SHH 0x10585e90 // STUB: SHH360 0x8257aa90
+void TCharState::SearchTransOptions() // FUNCTION: SHH 0x10585e90 // FUNCTION: SHH360 0x8257aa90
 {
 	TArray<TAITrans>& dTrans = (m_bBuddyMode && m_pScriptData->pCharacter->IsAIControlled()) ? m_dBufferedBuddyAI : m_dBufferedAI;
 	for (int i = 0; i < dTrans.Length(); ++i)
@@ -550,8 +550,8 @@ bool TCharState::IsCategory(const scripting::TSequence* pSeqToExamine, unsigned 
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x105871f0 ??0TCApplyBoneAnim@@QAE@XZ // FUNCTION: SHH360 0x82579ad8
-// FUNCTION: SHH 0x10587660 ?Get@?$TMap@UTIDString@@UTCatOverrideEntry@TCharState@@@@QBE_NABUTIDString@@AAUTCatOverrideEntry@TCharState@@@Z // STUB: SHH360 0x8257ae50
-// FUNCTION: SHH 0x10587700 ?Set@?$TMap@UTIDString@@UTCatOverrideEntry@TCharState@@@@QAEXABUTIDString@@ABUTCatOverrideEntry@TCharState@@@Z // STUB: SHH360 0x8257be38
+// FUNCTION: SHH 0x10587660 ?Get@?$TMap@UTIDString@@UTCatOverrideEntry@TCharState@@@@QBE_NABUTIDString@@AAUTCatOverrideEntry@TCharState@@@Z // FUNCTION: SHH360 0x8257ae50
+// FUNCTION: SHH 0x10587700 ?Set@?$TMap@UTIDString@@UTCatOverrideEntry@TCharState@@@@QAEXABUTIDString@@ABUTCatOverrideEntry@TCharState@@@Z // FUNCTION: SHH360 0x8257be38
 // FUNCTION: SHH 0x10587170 ??1?$TMap@UTIDString@@UTCatOverrideEntry@TCharState@@@@QAE@XZ // FUNCTION: SHH360 0x8257b838
 // FUNCTION: SHH 0x105871d0 ??1TCApplyBoneAnim@@QAE@XZ // FUNCTION: SHH360 0x82579ba8
 // FUNCTION: SHH 0x10587270 ??0TCatOverrideEntry@TCharState@@QAE@XZ // FUNCTION: SHH360 0x8257ad28
@@ -561,7 +561,7 @@ bool TCharState::IsCategory(const scripting::TSequence* pSeqToExamine, unsigned 
 // FUNCTION: SHH 0x10588060 ??0TCatOverrideEntry@TCharState@@QAE@ABU01@@Z // FUNCTION: SHH360 0x8257a2c8
 
 
-// FUNCTION: SHH 0x10587330 ?FindItem@?$TArray@UTIDString@@@@QBE_NABUTIDString@@AAH@Z // STUB: SHH360 0x8257a048
+// FUNCTION: SHH 0x10587330 ?FindItem@?$TArray@UTIDString@@@@QBE_NABUTIDString@@AAH@Z // FUNCTION: SHH360 0x8257a048
 // FUNCTION: SHH 0x10587b10 ?Clear@?$TArray@F@@QAEXXZ // FUNCTION: SHH360 0x8257b060
 // FUNCTION: SHH 0x10587b90 ??$ClearAndDelete@U?$TArray@PAUTProfiler@@@@@@YAXAAU?$TArray@PAUTProfiler@@@@@Z // FUNCTION: SHH360 0x8257b540
 
@@ -594,7 +594,7 @@ template void TArray<TCharState::TCatOverrideEntry>::OnHeapSwitch();
 template void TArray<TCharState::TCatOverrideEntry>::OnHeapReset();
 // FUNCTION: SHH 0x10587d50 ?Add@?$TArray@UTCatOverrideEntry@TCharState@@@@QAEHABUTCatOverrideEntry@TCharState@@@Z // FUNCTION: SHH360 0x8257bcc0
 template int TArray<TCharState::TCatOverrideEntry>::Add(TCharState::TCatOverrideEntry const&);
-// FUNCTION: SHH 0x105882e0 ?Expand@?$TArray@UTCatOverrideEntry@TCharState@@@@AAEXH@Z // STUB: SHH360 0x8257b8e8
+// FUNCTION: SHH 0x105882e0 ?Expand@?$TArray@UTCatOverrideEntry@TCharState@@@@AAEXH@Z // FUNCTION: SHH360 0x8257b8e8
 template void TArray<TCharState::TCatOverrideEntry>::Expand(int);
 // FUNCTION: SHH 0x10588380 ?MoveToNewBuffer@?$TArray@UTCatOverrideEntry@TCharState@@@@AAEXXZ // FUNCTION: SHH360 0x8257b678
 template void TArray<TCharState::TCatOverrideEntry>::MoveToNewBuffer();

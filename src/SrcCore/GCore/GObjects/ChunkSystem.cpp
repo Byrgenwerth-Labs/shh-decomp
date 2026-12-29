@@ -131,7 +131,7 @@ int TChunkMeshCache::Cache(const TGMMesh* pMesh, const TGMMeshSpec& meshSpec, in
 	return handle;
 }
 
-bool TChunkMeshCache::Find(int& outHandle, const TGMMeshSpec& meshSpec, int iSegment) const // FUNCTION: SHH 0x10509c30 // STUB: SHH360 0x825293c8
+bool TChunkMeshCache::Find(int& outHandle, const TGMMeshSpec& meshSpec, int iSegment) const // FUNCTION: SHH 0x10509c30 // FUNCTION: SHH360 0x825293c8
 {
 	for (int i = 0, end = Length(); i < end; ++i)
 	{
@@ -145,7 +145,7 @@ bool TChunkMeshCache::Find(int& outHandle, const TGMMeshSpec& meshSpec, int iSeg
 	return false;
 }
 
-INSTANCE_IMPLEMENT(IChunkSystemManager, IEntity) // FUNCTION: SHH 0x10509cb0 // FUNCTION: SHH 0x10509cc0 // FUNCTION: SHH 0x10509cd0 // FUNCTION: SHH 0x10509ce0 // FUNCTION: SHH 0x10509cf0 // The original-unit byte and referent check is pending. // FUNCTION: SHH360 0x82528998 // FUNCTION: SHH360 0x825289a8 // FUNCTION: SHH360 0x825289b8 // FUNCTION: SHH360 0x825289c8 // STUB: SHH360 0x825289d8
+INSTANCE_IMPLEMENT(IChunkSystemManager, IEntity) // FUNCTION: SHH 0x10509cb0 // FUNCTION: SHH 0x10509cc0 // FUNCTION: SHH 0x10509cd0 // FUNCTION: SHH 0x10509ce0 // FUNCTION: SHH 0x10509cf0 // The original-unit byte and referent check is pending. // FUNCTION: SHH360 0x82528998 // FUNCTION: SHH360 0x825289a8 // FUNCTION: SHH360 0x825289b8 // FUNCTION: SHH360 0x825289c8 // FUNCTION: SHH360 0x825289d8
 
 IChunkSystemManager::IChunkSystemManager() // FUNCTION: SHH 0x10509d30 // Verify the PC manager flags, timer group, and constructor unwind. // FUNCTION: SHH360 0x82529e78
 {
@@ -458,7 +458,7 @@ namespace ChunkSystem { struct TChunk; }
 // FUNCTION: SHH 0x1050b940 ?Add@?$TArray@PAUTCachedChunkMesh@ChunkSystem@@@@QAEHABQAUTCachedChunkMesh@ChunkSystem@@@Z // FUNCTION: SHH360 0x8252a650
 // FUNCTION: SHH 0x1050baa0 ?Remove@?$TArray@PAUTChunk@ChunkSystem@@@@QAE_NH@Z // FUNCTION: SHH360 0x82529d70
 // FUNCTION: SHH 0x1050bf10 ?At@?$TArray@PAUTCachedChunkMesh@ChunkSystem@@@@QAEAAPAUTCachedChunkMesh@ChunkSystem@@H@Z // FUNCTION: SHH360 0x82528dd0
-// FUNCTION: SHH 0x1050c000 ?Expand@?$TArray@PAUTCachedChunkMesh@ChunkSystem@@@@AAEXH@Z // STUB: SHH360 0x82529dd0
+// FUNCTION: SHH 0x1050c000 ?Expand@?$TArray@PAUTCachedChunkMesh@ChunkSystem@@@@AAEXH@Z // FUNCTION: SHH360 0x82529dd0
 // FUNCTION: SHH 0x1050c0a0 ?MoveToNewBuffer@?$TArray@PAUTCachedChunkMesh@ChunkSystem@@@@AAEXXZ // FUNCTION: SHH360 0x82529998
 // FUNCTION: SHH 0x1050c930 ?SetAllocLength@?$TArray@PAUTCachedChunkMesh@ChunkSystem@@@@QAEXH@Z // FUNCTION: SHH360 0x82529a28
 // FUNCTION: SHH 0x1050cae0 ?Allocate@?$TArray@PAUTCachedChunkMesh@ChunkSystem@@@@CAPAPAUTCachedChunkMesh@ChunkSystem@@H@Z // FUNCTION: SHH360 0x82528e58
@@ -484,11 +484,11 @@ template IInstance* TScriptDefTemplate<ChunkSystem::IChunkSystemManager>::Create
 template TTypeInfoPrim TScriptDefTemplate<ChunkSystem::IChunkSystemManager>::GetTypeInfo();
 // FUNCTION: SHH 0x1050cdc0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIChunkSystemManager@ChunkSystem@@@@MAEPAUIInstance@@XZ // The original-unit byte and referent check is pending. // STUB: SHH360 0x8252a558
 template IInstance* TScriptDefTemplate<ChunkSystem::IChunkSystemManager>::CreateDefaultInstance();
-// FUNCTION: SHH 0x1050cf60 ??_E?$TScriptDefTemplate@UIChunkSystemManager@ChunkSystem@@@@UAEPAXI@Z // The original-unit byte and referent check is pending. // STUB: SHH360 0x82528cd0
+// FUNCTION: SHH 0x1050cf60 ??_E?$TScriptDefTemplate@UIChunkSystemManager@ChunkSystem@@@@UAEPAXI@Z // The original-unit byte and referent check is pending. // FUNCTION: SHH360 0x82528cd0
 
-// FUNCTION: SHH 0x1050bb10 ??$XML_Element@UTChunkMeshTemplate@ChunkSystem@@@TXMLPropertyFormatter@@QAEXPBDAAUTChunkMeshTemplate@ChunkSystem@@00@Z // STUB: SHH360 0x8252b160
-// FUNCTION: SHH 0x1050bc50 ??$XML_Element@UTPhysicsProperties@ChunkSystem@@@TXMLPropertyFormatter@@QAEXPBDAAUTPhysicsProperties@ChunkSystem@@00@Z // STUB: SHH360 0x8252b240
-// FUNCTION: SHH 0x1050bd90 ??$XML_Element@UTSharedPhysicsProperties@ChunkSystem@@@TXMLPropertyFormatter@@QAEXPBDAAUTSharedPhysicsProperties@ChunkSystem@@00@Z // STUB: SHH360 0x8252b320
+// FUNCTION: SHH 0x1050bb10 ??$XML_Element@UTChunkMeshTemplate@ChunkSystem@@@TXMLPropertyFormatter@@QAEXPBDAAUTChunkMeshTemplate@ChunkSystem@@00@Z // FUNCTION: SHH360 0x8252b160
+// FUNCTION: SHH 0x1050bc50 ??$XML_Element@UTPhysicsProperties@ChunkSystem@@@TXMLPropertyFormatter@@QAEXPBDAAUTPhysicsProperties@ChunkSystem@@00@Z // FUNCTION: SHH360 0x8252b240
+// FUNCTION: SHH 0x1050bd90 ??$XML_Element@UTSharedPhysicsProperties@ChunkSystem@@@TXMLPropertyFormatter@@QAEXPBDAAUTSharedPhysicsProperties@ChunkSystem@@00@Z // FUNCTION: SHH360 0x8252b320
 // FUNCTION: SHH 0x1050c150 ??$XML_Element@UTChunkMeshTemplate@ChunkSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTChunkMeshTemplate@ChunkSystem@@11@Z // FUNCTION: SHH360 0x8252a980
 // FUNCTION: SHH 0x1050c3f0 ??$XML_Element@UTPhysicsProperties@ChunkSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTPhysicsProperties@ChunkSystem@@11@Z // FUNCTION: SHH360 0x8252ab30
 // FUNCTION: SHH 0x1050c690 ??$XML_Element@UTSharedPhysicsProperties@ChunkSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTSharedPhysicsProperties@ChunkSystem@@11@Z // FUNCTION: SHH360 0x8252ace0

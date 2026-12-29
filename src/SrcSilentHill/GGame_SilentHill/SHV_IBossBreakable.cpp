@@ -22,7 +22,7 @@
 #include "../../Slayer/StdGlobal/StdGlobalParams.h"
 
 
-INSTANCE_IMPLEMENT(IBossBreakable, IDynamicMesh) // FUNCTION: SHH 0x10e22ea0 // FUNCTION: SHH 0x10e22eb0 // FUNCTION: SHH 0x10e22ec0 // FUNCTION: SHH 0x10e22ed0 // FUNCTION: SHH 0x10e22ee0 // FUNCTION: SHH360 0x82b22b30 // FUNCTION: SHH360 0x82b22b40 // FUNCTION: SHH360 0x82b22b50 // FUNCTION: SHH360 0x82b22b58 // STUB: SHH360 0x82b22b68
+INSTANCE_IMPLEMENT(IBossBreakable, IDynamicMesh) // FUNCTION: SHH 0x10e22ea0 // FUNCTION: SHH 0x10e22eb0 // FUNCTION: SHH 0x10e22ec0 // FUNCTION: SHH 0x10e22ed0 // FUNCTION: SHH 0x10e22ee0 // FUNCTION: SHH360 0x82b22b30 // FUNCTION: SHH360 0x82b22b40 // FUNCTION: SHH360 0x82b22b50 // FUNCTION: SHH360 0x82b22b58 // FUNCTION: SHH360 0x82b22b68
 
 
 
@@ -568,7 +568,7 @@ template bool TArray<ChunkSystem::TBreakController>::Remove(int);
 template TProperty_GroupList<ChunkSystem::TBreakController>* rtti_cast<TProperty_GroupList<ChunkSystem::TBreakController> >(TRTTI*);
 // FUNCTION: SHH 0x10e27540 ?Erase@?$TArray@UTBreakController@ChunkSystem@@@@QAEXPAUTBreakController@ChunkSystem@@0@Z // FUNCTION: SHH360 0x82b243e8
 template void TArray<ChunkSystem::TBreakController>::Erase(ChunkSystem::TBreakController*, ChunkSystem::TBreakController*);
-// FUNCTION: SHH 0x10e27640 ?Expand@?$TArray@UTBreakController@ChunkSystem@@@@AAEXH@Z // STUB: SHH360 0x82b251a0
+// FUNCTION: SHH 0x10e27640 ?Expand@?$TArray@UTBreakController@ChunkSystem@@@@AAEXH@Z // FUNCTION: SHH360 0x82b251a0
 template void TArray<ChunkSystem::TBreakController>::Expand(int);
 // FUNCTION: SHH 0x10e276e0 ?MoveToNewBuffer@?$TArray@UTBreakController@ChunkSystem@@@@AAEXXZ // FUNCTION: SHH360 0x82b24a38
 template void TArray<ChunkSystem::TBreakController>::MoveToNewBuffer();
@@ -582,7 +582,7 @@ template ChunkSystem::TBreakController* TArray<ChunkSystem::TBreakController>::A
 // FUNCTION: SHH 0x10e27ac0 ?CreateInstance@?$TScriptDefTemplate@UIBossBreakable@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b22c28
 // FUNCTION: SHH 0x10e27c40 ?GetTypeInfo@?$TScriptDefTemplate@UIBossBreakable@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b23150
 // FUNCTION: SHH 0x10e27c70 ?CreateDefaultInstance@?$TScriptDefTemplate@UIBossBreakable@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b26140
-// FUNCTION: SHH 0x10e27e10 ??_G?$TScriptDefTemplate@UIBossBreakable@@@@UAEPAXI@Z // STUB: SHH360 0x82b22d00
+// FUNCTION: SHH 0x10e27e10 ??_G?$TScriptDefTemplate@UIBossBreakable@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b22d00
 // FUNCTION: SHH 0x10e262f0 ??$Prop_AddGrpList__@UTBreakController@ChunkSystem@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTBreakController@ChunkSystem@@@@FG0H@Z // STUB: SHH360 0x82b26238
 // FUNCTION: SHH 0x10e27110 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakController@ChunkSystem@@@@UTBreakController@ChunkSystem@@UTProperty_GroupInterface@@PAU23@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b25120
 // FUNCTION: SHH 0x10e27a00 ??$Move@PAUTBreakController@ChunkSystem@@PAU12@@opt@@YAXPAUTBreakController@ChunkSystem@@00@Z // FUNCTION: SHH360 0x82b24548

@@ -60,7 +60,7 @@ void scripting::TScriptCharacter::Health_InitialSetup(float health) // FUNCTION:
 }
 
 
-void scripting::TScriptCharacter::Health_InitialSetup(float health, float max) // FUNCTION: SHH 0x105bc010 // STUB: SHH360 0x825a1a20
+void scripting::TScriptCharacter::Health_InitialSetup(float health, float max) // FUNCTION: SHH 0x105bc010 // FUNCTION: SHH360 0x825a1a20
 {
 	m_owner->Health_InitialSetup(health, max);
 }
@@ -85,7 +85,7 @@ void scripting::TScriptCharacter::Health_SetAmount(float amount) // FUNCTION: SH
 	m_owner->Health_SetAmount(amount);
 }
 
-void scripting::TScriptCharacter::Health_RestorePoints(float amount) // FUNCTION: SHH 0x105bc0f0 // STUB: SHH360 0x825a1aa0
+void scripting::TScriptCharacter::Health_RestorePoints(float amount) // FUNCTION: SHH 0x105bc0f0 // FUNCTION: SHH360 0x825a1aa0
 {
 	m_owner->Health_Change(amount, false, 0);
 }
@@ -126,7 +126,7 @@ float scripting::TScriptCharacter::TargetHealth_GetPoints(int optionalID) // FUN
 	}
 }
 
-void scripting::TScriptCharacter::Damage(float amount, int optionalType) // FUNCTION: SHH 0x105bc2c0 // STUB: SHH360 0x825a1b38
+void scripting::TScriptCharacter::Damage(float amount, int optionalType) // FUNCTION: SHH 0x105bc2c0 // FUNCTION: SHH360 0x825a1b38
 {
 	TScriptData_Damage dmg;
 	dmg.m_attackerID = 0;
@@ -143,7 +143,7 @@ void scripting::TScriptCharacter::Damage(float amount, int optionalType) // FUNC
 	m_scriptData->pState->ExecuteScript(TIDStringLiteral("DamageReceived"), &dmg);
 }
 
-void scripting::TScriptCharacter::Damage_Target(float amount, int optionalType, int optionalID) // FUNCTION: SHH 0x105bc3f0 // STUB: SHH360 0x825a1fc8
+void scripting::TScriptCharacter::Damage_Target(float amount, int optionalType, int optionalID) // FUNCTION: SHH 0x105bc3f0 // FUNCTION: SHH360 0x825a1fc8
 {
 	if (ScriptFunc_GetStreamMode())
 		return;

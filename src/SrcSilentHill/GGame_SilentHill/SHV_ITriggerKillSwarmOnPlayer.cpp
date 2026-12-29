@@ -9,7 +9,7 @@
 
 
 
-INSTANCE_IMPLEMENT(ITriggerKillSwarmOnPlayer, IEntity) // FUNCTION: SHH 0x10e38e20 // FUNCTION: SHH 0x10e38e30 // FUNCTION: SHH 0x10e38e40 // FUNCTION: SHH 0x10e38e50 // FUNCTION: SHH 0x10e38e60 // FUNCTION: SHH360 0x82b339e8 // FUNCTION: SHH360 0x82b339f8 // FUNCTION: SHH360 0x82b33a08 // FUNCTION: SHH360 0x82b33a10 // STUB: SHH360 0x82b33a20
+INSTANCE_IMPLEMENT(ITriggerKillSwarmOnPlayer, IEntity) // FUNCTION: SHH 0x10e38e20 // FUNCTION: SHH 0x10e38e30 // FUNCTION: SHH 0x10e38e40 // FUNCTION: SHH 0x10e38e50 // FUNCTION: SHH 0x10e38e60 // FUNCTION: SHH360 0x82b339e8 // FUNCTION: SHH360 0x82b339f8 // FUNCTION: SHH360 0x82b33a08 // FUNCTION: SHH360 0x82b33a10 // FUNCTION: SHH360 0x82b33a20
 
 void ITriggerKillSwarmOnPlayer::Trigger() // FUNCTION: SHH 0x10e38ea0 // FUNCTION: SHH360 0x82b33d08
 {
@@ -39,7 +39,7 @@ const char* ITriggerKillSwarmOnPlayer::SlayEd_QueryDrawSpriteID() // FUNCTION: S
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10e394c0 ??_EITriggerKillSwarmOnPlayer@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e39500 ??_E?$TScriptDefTemplate@UITriggerKillSwarmOnPlayer@@@@UAEPAXI@Z // STUB: SHH360 0x82b33c80
+// FUNCTION: SHH 0x10e39500 ??_E?$TScriptDefTemplate@UITriggerKillSwarmOnPlayer@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b33c80
 // FUNCTION: SHH 0x10e39040 ?CreateInstance@?$TScriptDefTemplate@UITriggerKillSwarmOnPlayer@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b33aa8
 // FUNCTION: SHH 0x10e391c0 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerKillSwarmOnPlayer@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b33cd0
 // FUNCTION: SHH 0x10e391f0 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerKillSwarmOnPlayer@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b33b80

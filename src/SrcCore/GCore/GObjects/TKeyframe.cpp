@@ -522,7 +522,7 @@ template TKeyData& TArray<TKeyData>::At(int);
 template TKeyData* TArray<TKeyData>::Insert(TKeyData*, const TKeyData&);
 // FUNCTION: SHH 0x1032c3c0 ?Erase@?$TArray@UTKeyData@@@@QAEXPAUTKeyData@@0@Z // FUNCTION: SHH360 0x823f4c30
 template void TArray<TKeyData>::Erase(TKeyData*, TKeyData*);
-// FUNCTION: SHH 0x1032c4d0 ?Expand@?$TArray@UTKeyData@@@@AAEXH@Z // STUB: SHH360 0x823f54f8
+// FUNCTION: SHH 0x1032c4d0 ?Expand@?$TArray@UTKeyData@@@@AAEXH@Z // FUNCTION: SHH360 0x823f54f8
 template void TArray<TKeyData>::Expand(int);
 // FUNCTION: SHH 0x1032c570 ?MoveToNewBuffer@?$TArray@UTKeyData@@@@AAEXXZ // Verify the shared template with this element type. // FUNCTION: SHH360 0x823f50d8
 template void TArray<TKeyData>::MoveToNewBuffer();

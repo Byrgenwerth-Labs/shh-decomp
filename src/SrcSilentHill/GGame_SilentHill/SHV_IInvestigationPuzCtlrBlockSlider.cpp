@@ -11,7 +11,7 @@
 #include "../../SrcCore/GCore/GObjects/GO.h"
 #include <limits.h>
 #include "StdSimple.h"
-INSTANCE_IMPLEMENT(IInvestigationPuzzle_BlockSlider, IInvestigationPuzzleController) // FUNCTION: SHH 0x10e767d0 // FUNCTION: SHH 0x10e767e0 // FUNCTION: SHH 0x10e767f0 // FUNCTION: SHH 0x10e76800 // FUNCTION: SHH 0x10e76810 // FUNCTION: SHH360 0x82b5eb38 // FUNCTION: SHH360 0x82b5eb48 // STUB: SHH360 0x82b5eb58 // FUNCTION: SHH360 0x82b5eb60 // STUB: SHH360 0x82b5eb70
+INSTANCE_IMPLEMENT(IInvestigationPuzzle_BlockSlider, IInvestigationPuzzleController) // FUNCTION: SHH 0x10e767d0 // FUNCTION: SHH 0x10e767e0 // FUNCTION: SHH 0x10e767f0 // FUNCTION: SHH 0x10e76800 // FUNCTION: SHH 0x10e76810 // FUNCTION: SHH360 0x82b5eb38 // FUNCTION: SHH360 0x82b5eb48 // STUB: SHH360 0x82b5eb58 // FUNCTION: SHH360 0x82b5eb60 // FUNCTION: SHH360 0x82b5eb70
 #include "SHV_ISilentHillGuiManager.h"
 #include "SHV_IInvestigationFocus.h"
 #include "SHV_IInvestigation.h"
@@ -1395,10 +1395,10 @@ void IInvestigationPuzzle_BlockSlider::ProcessPieceMovement(float elapsed) // FU
 // FUNCTION: SHH 0x10e7d0c0 ??1TXMLBlockSliderPuzzleControllerData@@UAE@XZ // FUNCTION: SHH360 0x82b64170
 
 // FUNCTION: SHH 0x10e7d1c0 ??1TXMLFocusPointGrid@@QAE@XZ // FUNCTION: SHH360 0x82b62140
-// FUNCTION: SHH 0x10e7e490 ??$XML_Element@UTRGBA@@@TXMLPropertyFormatter@@QAEXPBDAAUTRGBA@@00@Z // STUB: SHH360 0x82b638b0
+// FUNCTION: SHH 0x10e7e490 ??$XML_Element@UTRGBA@@@TXMLPropertyFormatter@@QAEXPBDAAUTRGBA@@00@Z // FUNCTION: SHH360 0x82b638b0
 // FUNCTION: SHH 0x10e7f500 ??$XML_Element@UTRGBA@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTRGBA@@11@Z // FUNCTION: SHH360 0x82b63568
 // FUNCTION: SHH 0x10e804e0 ??4TXMLFocusPointGrid@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82b647a8
-// FUNCTION: SHH 0x10e7e150 ??$XML_Element@UTXMLFocusPointGrid@@@TXMLPropertyFormatter@@QAEXPBDAAUTXMLFocusPointGrid@@00@Z // STUB: SHH360 0x82b61dd0
+// FUNCTION: SHH 0x10e7e150 ??$XML_Element@UTXMLFocusPointGrid@@@TXMLPropertyFormatter@@QAEXPBDAAUTXMLFocusPointGrid@@00@Z // FUNCTION: SHH360 0x82b61dd0
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_Element<TXMLFocusPointGrid>(char const*, TXMLFocusPointGrid&, char const*, char const*);
 // FUNCTION: SHH 0x10e7ead0 ??$XML_Element@UTXMLFocusPointGrid@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTXMLFocusPointGrid@@11@Z // FUNCTION: SHH360 0x82b60d48
@@ -1445,7 +1445,7 @@ template void opt::Destroy<TXMLBlockSliderPiece*>(TXMLBlockSliderPiece*, TXMLBlo
 template void TXMLPropertyTextStreamReader::XML_ElementList<TXMLBlockSliderPiece>(TXMLPropertyFormatter&, char const*, TArray<TXMLBlockSliderPiece>&, int);
 // FUNCTION: SHH 0x10e7f1a0 ??$XML_ElementList@UTXMLBlockSliderPiece@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLBlockSliderPiece@@@@H@Z // FUNCTION: SHH360 0x82b65100
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TXMLBlockSliderPiece>(TXMLPropertyFormatter&, char const*, TArray<TXMLBlockSliderPiece>&, int);
-// FUNCTION: SHH 0x10e7f330 ??$XML_ElementList@UTXMLBlockSliderPiece@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLBlockSliderPiece@@@@H@Z // STUB: SHH360 0x82b63dd8
+// FUNCTION: SHH 0x10e7f330 ??$XML_ElementList@UTXMLBlockSliderPiece@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLBlockSliderPiece@@@@H@Z // FUNCTION: SHH360 0x82b63dd8
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TXMLBlockSliderPiece>(TXMLPropertyFormatter&, char const*, TArray<TXMLBlockSliderPiece>&, int);
 // FUNCTION: SHH 0x10e7f7a0 ?SetLength@?$TArray@UTXMLBlockSliderPiece@@@@QAEXHABUTXMLBlockSliderPiece@@@Z // FUNCTION: SHH360 0x82b64f58
 template void TArray<TXMLBlockSliderPiece>::SetLength(int, TXMLBlockSliderPiece const&);
@@ -1455,7 +1455,7 @@ template int TArray<TXMLBlockSliderPiece>::Add(TXMLBlockSliderPiece const&);
 template void TArray<TXMLBlockSliderPiece>::Erase(TXMLBlockSliderPiece*, TXMLBlockSliderPiece*);
 // FUNCTION: SHH 0x10e7ff50 ?SetAllocLength@?$TArray@UTXMLBlockSliderPiece@@@@QAEXH@Z // FUNCTION: SHH360 0x82b64d08
 template void TArray<TXMLBlockSliderPiece>::SetAllocLength(int);
-// FUNCTION: SHH 0x10e800d0 ?Expand@?$TArray@UTXMLBlockSliderPiece@@@@AAEXH@Z // STUB: SHH360 0x82b64e20
+// FUNCTION: SHH 0x10e800d0 ?Expand@?$TArray@UTXMLBlockSliderPiece@@@@AAEXH@Z // FUNCTION: SHH360 0x82b64e20
 template void TArray<TXMLBlockSliderPiece>::Expand(int);
 // FUNCTION: SHH 0x10e80170 ??0?$TArray@UTXMLFocusPointref@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82b61f00
 template TArray<TXMLFocusPointref>::TArray(TArray<TXMLFocusPointref> const&);
@@ -1498,7 +1498,7 @@ template void TArray<TMXLFocusPointBlock>::Add<TMXLFocusPointBlock const*>(TMXLF
 // FUNCTION: SHH 0x10e80cd0 ?CreateInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_BlockSlider@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b5f1d0
 // FUNCTION: SHH 0x10e80e50 ?GetTypeInfo@?$TScriptDefTemplate@UIInvestigationPuzzle_BlockSlider@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b5fa98
 // FUNCTION: SHH 0x10e80e80 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_BlockSlider@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b643e8
-// FUNCTION: SHH 0x10e81020 ??_G?$TScriptDefTemplate@UIInvestigationPuzzle_BlockSlider@@@@UAEPAXI@Z // STUB: SHH360 0x82b5f2a8
+// FUNCTION: SHH 0x10e81020 ??_G?$TScriptDefTemplate@UIInvestigationPuzzle_BlockSlider@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b5f2a8
 // FUNCTION: SHH 0x10e7cc40 ??_GIInvestigationPuzzleController@@UAEPAXI@Z // Base-class deleting destructor emitted by the inline constructor.
 // FUNCTION: SHH 0x10e7d750 ??0?$TArray@UTMeshMovementData@IInvestigationPuzzleController@@@@QAE@XZ
 template TArray<IInvestigationPuzzleController::TMeshMovementData>::TArray();
@@ -1522,7 +1522,7 @@ template void TArray<IInvestigationPuzzleController::TMeshFadeData>::OnHeapReset
 // FUNCTION: SHH 0x10e7e710 ??_G?$TArray@UTMeshFadeData@IInvestigationPuzzleController@@@@UAEPAXI@Z
 
 
-// FUNCTION: SHH 0x10e7e290 ??$XML_ElementList@UTXMLBlockSliderPiece@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTXMLBlockSliderPiece@@@@H@Z // Stream and array helper reservations leave the formatter frame 672 bytes short. // STUB: SHH360 0x82b653f8
+// FUNCTION: SHH 0x10e7e290 ??$XML_ElementList@UTXMLBlockSliderPiece@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTXMLBlockSliderPiece@@@@H@Z // Stream and array helper reservations leave the formatter frame 672 bytes short. // FUNCTION: SHH360 0x82b653f8
 // FUNCTION: SHH 0x10e80650 ??$UninitializedCopy@PAUTXMLBlockSliderPiece@@PAU1@@opt@@YAXPAUTXMLBlockSliderPiece@@00@Z // FUNCTION: SHH360 0x82b64c88
 // FUNCTION: SHH 0x10e80a00 ??$MoveOpt@PAUTXMLBlockSliderPiece@@PAU1@@detail@opt@@YAXPAUTXMLBlockSliderPiece@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82b64be0
 // FUNCTION: SHH 0x10e7c6f0 ?GetTypeInfo@TBlockSliderMessageDoneMoving@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b5f868

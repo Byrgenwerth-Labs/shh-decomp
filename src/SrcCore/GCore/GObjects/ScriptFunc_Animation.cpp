@@ -280,7 +280,7 @@ bool scripting::TScriptCharacter::L_Target_IsInRange(const TVector& targetPos, f
 	return false;
 }
 
-short scripting::TScriptCharacter::L_GetClosestHomingBone(ICharacter* pChar, ICharacter* pEnemy, float& closestDistHoriz, float& closestDeltaY) // FUNCTION: SHH 0x105a2ce0 // STUB: SHH360 0x82595878
+short scripting::TScriptCharacter::L_GetClosestHomingBone(ICharacter* pChar, ICharacter* pEnemy, float& closestDistHoriz, float& closestDeltaY) // FUNCTION: SHH 0x105a2ce0 // FUNCTION: SHH360 0x82595878
 {
 	short bone = -1;
 
@@ -1166,7 +1166,7 @@ void scripting::TScriptCharacter::CurSequence_SetCategories(const TBitField<96>&
 
 }
 
-bool scripting::TScriptCharacter::CurSequence_MatchOverrideClass(short index) // FUNCTION: SHH 0x105a5df0 // STUB: SHH360 0x825963d0
+bool scripting::TScriptCharacter::CurSequence_MatchOverrideClass(short index) // FUNCTION: SHH 0x105a5df0 // FUNCTION: SHH360 0x825963d0
 {
 
 
@@ -1177,7 +1177,7 @@ bool scripting::TScriptCharacter::CurSequence_MatchOverrideClass(short index) //
 	return seqMap.GetName() == TIDStringLiteral(curSeq->GetName());
 }
 
-bool scripting::TScriptCharacter::NextSequence_MatchOverrideClass(short index) // FUNCTION: SHH 0x105a5f30 // STUB: SHH360 0x825964a0
+bool scripting::TScriptCharacter::NextSequence_MatchOverrideClass(short index) // FUNCTION: SHH 0x105a5f30 // FUNCTION: SHH360 0x825964a0
 {
 
 
@@ -2028,7 +2028,7 @@ bool scripting::TScriptCharacter::AntiHoming(float level) // FUNCTION: SHH 0x105
 
 
 
-void scripting::TScriptCharacter::TeleportRelativeToTarget(int id, const TVector& vRelative) // FUNCTION: SHH 0x105a8270 // STUB: SHH360 0x82593bf0
+void scripting::TScriptCharacter::TeleportRelativeToTarget(int id, const TVector& vRelative) // FUNCTION: SHH 0x105a8270 // FUNCTION: SHH360 0x82593bf0
 {
 	IObject* pTarget = TGO::GetObject(id, false);
 	if (pTarget)
@@ -2165,7 +2165,7 @@ bool scripting::TScriptCharacter::InPlayerFOV(float angleRange, int facing, bool
 }
 
 
-float scripting::TScriptCharacter::Target_Distance(int TargetId, float dx, float dy, float dz) // FUNCTION: SHH 0x105a87e0 // STUB: SHH360 0x82593e48
+float scripting::TScriptCharacter::Target_Distance(int TargetId, float dx, float dy, float dz) // FUNCTION: SHH 0x105a87e0 // FUNCTION: SHH360 0x82593e48
 {
 
 
@@ -2219,7 +2219,7 @@ float scripting::TScriptCharacter::Target_Distance(int TargetId, float dx, float
 
 
 
-float scripting::TScriptCharacter::Target_DistanceSquared(int TargetId, float dx, float dy, float dz) // FUNCTION: SHH 0x105a8a70 // STUB: SHH360 0x82593f98
+float scripting::TScriptCharacter::Target_DistanceSquared(int TargetId, float dx, float dy, float dz) // FUNCTION: SHH 0x105a8a70 // FUNCTION: SHH360 0x82593f98
 {
 
 
@@ -3506,7 +3506,7 @@ void scripting::TScriptCharacter::RegisterBoneGroup(int slot, const char* boneGr
 
 
 
-void scripting::TScriptCharacter::StopLayeredSequence(int slot, int tweenOutTicks) // FUNCTION: SHH 0x105ad800 // STUB: SHH360 0x82591b58
+void scripting::TScriptCharacter::StopLayeredSequence(int slot, int tweenOutTicks) // FUNCTION: SHH 0x105ad800 // FUNCTION: SHH360 0x82591b58
 {
 
 
@@ -3781,7 +3781,7 @@ bool scripting::TScriptCharacter::AnimCam_IsAnyPlaying() // FUNCTION: SHH 0x105a
 
 
 // FUNCTION: SHH 0x105b2620 ?Add@?$TArray@UTBoneGroup@TScriptCharacterInfo@scripting@@@@QAEHABUTBoneGroup@TScriptCharacterInfo@scripting@@@Z // FUNCTION: SHH360 0x8259abe8
-// FUNCTION: SHH 0x105b2d10 ?Expand@?$TArray@UTBoneGroup@TScriptCharacterInfo@scripting@@@@AAEXH@Z // STUB: SHH360 0x8259a778
+// FUNCTION: SHH 0x105b2d10 ?Expand@?$TArray@UTBoneGroup@TScriptCharacterInfo@scripting@@@@AAEXH@Z // FUNCTION: SHH360 0x8259a778
 // FUNCTION: SHH 0x105b2db0 ?MoveToNewBuffer@?$TArray@UTBoneGroup@TScriptCharacterInfo@scripting@@@@AAEXXZ // FUNCTION: SHH360 0x825989d0
 // FUNCTION: SHH 0x105b2e90 ?At@?$TArray@UTSequenceMapping@scripting@@@@QAEAAUTSequenceMapping@scripting@@H@Z // FUNCTION: SHH360 0x82592808
 // FUNCTION: SHH 0x105b3800 ?SetAllocLength@?$TArray@UTBoneGroup@TScriptCharacterInfo@scripting@@@@QAEXH@Z // FUNCTION: SHH360 0x82598bf8
@@ -3804,11 +3804,11 @@ template int TArray<TRule_LayerRuleData>::Add(TRule_LayerRuleData const&);
 template int TArray<TRule_LayerRule>::Add(TRule_LayerRule const&);
 // FUNCTION: SHH 0x105b29c0 ??0?$TArray@UTRule_LayerRuleData@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8259b620
 template TArray<TRule_LayerRuleData>::TArray(TArray<TRule_LayerRuleData> const&);
-// FUNCTION: SHH 0x105b2a90 ?Expand@?$TArray@UTRule_LayerRuleData@@@@AAEXH@Z // STUB: SHH360 0x8259a6d0
+// FUNCTION: SHH 0x105b2a90 ?Expand@?$TArray@UTRule_LayerRuleData@@@@AAEXH@Z // FUNCTION: SHH360 0x8259a6d0
 template void TArray<TRule_LayerRuleData>::Expand(int);
 // FUNCTION: SHH 0x105b2b30 ?MoveToNewBuffer@?$TArray@UTRule_LayerRuleData@@@@AAEXXZ // FUNCTION: SHH360 0x82598898
 template void TArray<TRule_LayerRuleData>::MoveToNewBuffer();
-// FUNCTION: SHH 0x105b2bb0 ?Expand@?$TArray@UTRule_LayerRule@@@@AAEXH@Z // STUB: SHH360 0x8259ce18
+// FUNCTION: SHH 0x105b2bb0 ?Expand@?$TArray@UTRule_LayerRule@@@@AAEXH@Z // FUNCTION: SHH360 0x8259ce18
 template void TArray<TRule_LayerRule>::Expand(int);
 // FUNCTION: SHH 0x105b2c50 ?MoveToNewBuffer@?$TArray@UTRule_LayerRule@@@@AAEXXZ // FUNCTION: SHH360 0x8259cb70
 template void TArray<TRule_LayerRule>::MoveToNewBuffer();
@@ -3835,7 +3835,7 @@ template void TArray<TRule_LayerRuleData>::Reset();
 
 // FUNCTION: SHH 0x105b2780 ?Add@?$TArray@UTAITrans@@@@QAEHABUTAITrans@@@Z // FUNCTION: SHH360 0x8259aca8
 template int TArray<TAITrans>::Add(TAITrans const&);
-// FUNCTION: SHH 0x105b2f80 ?Expand@?$TArray@UTAITrans@@@@AAEXH@Z // STUB: SHH360 0x8259a820
+// FUNCTION: SHH 0x105b2f80 ?Expand@?$TArray@UTAITrans@@@@AAEXH@Z // FUNCTION: SHH360 0x8259a820
 template void TArray<TAITrans>::Expand(int);
 // FUNCTION: SHH 0x105b3020 ?MoveToNewBuffer@?$TArray@UTAITrans@@@@AAEXXZ // FUNCTION: SHH360 0x82598a70
 template void TArray<TAITrans>::MoveToNewBuffer();
@@ -3879,7 +3879,7 @@ template void TTargetFinder::SortProspects<TSortProspectsDefault>(TArray<TGTarge
 
 // FUNCTION: SHH 0x105b5cc0 ??$_Rotate@PAUTGTargetProspect@@HU1@@std@@YAXPAUTGTargetProspect@@00PAH0@Z // The VC8 STL instance still needs byte verification. // FUNCTION: SHH360 0x82592dc0
 
-float scripting::TScriptCharacter::Target_GetVertDistanceToTarget(int targetId) // FUNCTION: SHH 0x105a89b0 // STUB: SHH360 0x825917c0
+float scripting::TScriptCharacter::Target_GetVertDistanceToTarget(int targetId) // FUNCTION: SHH 0x105a89b0 // FUNCTION: SHH360 0x825917c0
 {
 	IObject* pTarget = NULL;
 	if (targetId == -1)
@@ -3902,7 +3902,7 @@ void scripting::TScriptCharacter::PlayLayeredSequence(short seqIndex, int boneGr
 	ExecuteTransition(seq, tweenTicks, startTick, boneGroup, tweenOutTicks, tweenAnimSpeed, false, allowTransToSelf);
 }
 
-void scripting::TScriptCharacter::Teleport(const TVector& vPosWorld) // FUNCTION: SHH 0x105a8200 // STUB: SHH360 0x82593b38
+void scripting::TScriptCharacter::Teleport(const TVector& vPosWorld) // FUNCTION: SHH 0x105a8200 // FUNCTION: SHH360 0x82593b38
 {
 	TMatrix4 mCurrent = m_owner->Mtx_GetWorld();
 	mCurrent.rl = vPosWorld;

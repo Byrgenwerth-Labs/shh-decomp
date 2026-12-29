@@ -774,7 +774,7 @@ template TArray<EAIActionType>::TArray(TArray<EAIActionType> const&);
 template EAIActionType& TArray<EAIActionType>::At(int);
 // FUNCTION: SHH 0x105e1c30 ?Sort@?$TArray@W4EAIActionType@@@@QAEXHHP6AHPBW4EAIActionType@@0@Z@Z // FUNCTION: SHH360 0x825ba028
 template void TArray<EAIActionType>::Sort(int, int, int (__cdecl*)(EAIActionType const*, EAIActionType const*));
-// FUNCTION: SHH 0x105e1d40 ?Expand@?$TArray@W4EAIActionType@@@@AAEXH@Z // STUB: SHH360 0x825bb3d0
+// FUNCTION: SHH 0x105e1d40 ?Expand@?$TArray@W4EAIActionType@@@@AAEXH@Z // FUNCTION: SHH360 0x825bb3d0
 template void TArray<EAIActionType>::Expand(int);
 // FUNCTION: SHH 0x105e1de0 ?MoveToNewBuffer@?$TArray@W4EAIActionType@@@@AAEXXZ // FUNCTION: SHH360 0x825bb190
 template void TArray<EAIActionType>::MoveToNewBuffer();
@@ -782,7 +782,7 @@ template void TArray<EAIActionType>::MoveToNewBuffer();
 template TArray<EAIActionType>& TArray<TArray<EAIActionType> >::At(int);
 // FUNCTION: SHH 0x105e20a0 ?Erase@?$TArray@U?$TArray@W4EAIActionType@@@@@@QAEXPAU?$TArray@W4EAIActionType@@@@0@Z // FUNCTION: SHH360 0x825bbc08
 template void TArray<TArray<EAIActionType> >::Erase(TArray<EAIActionType>*, TArray<EAIActionType>*);
-// FUNCTION: SHH 0x105e21c0 ?Expand@?$TArray@U?$TArray@W4EAIActionType@@@@@@AAEXH@Z // STUB: SHH360 0x825bbfb0
+// FUNCTION: SHH 0x105e21c0 ?Expand@?$TArray@U?$TArray@W4EAIActionType@@@@@@AAEXH@Z // FUNCTION: SHH360 0x825bbfb0
 template void TArray<TArray<EAIActionType> >::Expand(int);
 // FUNCTION: SHH 0x105e2260 ??4?$TArray@W4EAIActionType@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x825bbb60
 template TArray<EAIActionType>& TArray<EAIActionType>::operator=(TArray<EAIActionType> const&);

@@ -12,7 +12,7 @@
 #include "../../../Slayer/Engine/eGraphics/Geometry/RndModel.hpp"
 #include "StdMathInclude.h"
 
-INSTANCE_IMPLEMENT(ILightControl, IEntity) // FUNCTION: SHH 0x1029ef20 // FUNCTION: SHH 0x1029ef30 // FUNCTION: SHH 0x1029ef40 // FUNCTION: SHH 0x1029ef50 // FUNCTION: SHH 0x1029ef60 // FUNCTION: SHH360 0x823823a8 // FUNCTION: SHH360 0x823823b8 // FUNCTION: SHH360 0x823823c8 // FUNCTION: SHH360 0x823823d0 // STUB: SHH360 0x823823e0
+INSTANCE_IMPLEMENT(ILightControl, IEntity) // FUNCTION: SHH 0x1029ef20 // FUNCTION: SHH 0x1029ef30 // FUNCTION: SHH 0x1029ef40 // FUNCTION: SHH 0x1029ef50 // FUNCTION: SHH 0x1029ef60 // FUNCTION: SHH360 0x823823a8 // FUNCTION: SHH360 0x823823b8 // FUNCTION: SHH360 0x823823c8 // FUNCTION: SHH360 0x823823d0 // FUNCTION: SHH360 0x823823e0
 
 
 
@@ -406,7 +406,7 @@ TRndMeshStatic* ILightControl::GetMesh(const TString& MeshName) // FUNCTION: SHH
 
 
 
-TRndLight* ILightControl::GetLight(const TIDString& LightName, TRndSector* pSector) // FUNCTION: SHH 0x102a0930 // STUB: SHH360 0x82382460
+TRndLight* ILightControl::GetLight(const TIDString& LightName, TRndSector* pSector) // FUNCTION: SHH 0x102a0930 // FUNCTION: SHH360 0x82382460
 {
 	TRndLight* pRndLight = 0;
 
@@ -594,7 +594,7 @@ void ILightControl::Tick(const TGTickParams& params) // FUNCTION: SHH 0x102a0df0
 
 
 
-void ILightControl::Trigger() // FUNCTION: SHH 0x102a1450 // STUB: SHH360 0x82387f58
+void ILightControl::Trigger() // FUNCTION: SHH 0x102a1450 // FUNCTION: SHH360 0x82387f58
 {
 	IObject::Trigger();
 	LinkResources();
@@ -621,7 +621,7 @@ void ILightControl::Trigger() // FUNCTION: SHH 0x102a1450 // STUB: SHH360 0x8238
 	}
 }
 
-void ILightControl::UnTrigger() // FUNCTION: SHH 0x102a15c0 // STUB: SHH360 0x82384960
+void ILightControl::UnTrigger() // FUNCTION: SHH 0x102a15c0 // FUNCTION: SHH360 0x82384960
 {
 	IObject::UnTrigger();
 	SetManagerFlags(managerFlags | MANAGERFLAG_UNK8);
@@ -742,7 +742,7 @@ void ILightControl::TControlledLightExclusion::Prop_Serialize(TScriptDef* pScrip
 
 
 
-INSTANCE_IMPLEMENT(ISectorControl, IEntity) // FUNCTION: SHH 0x102a1a80 // FUNCTION: SHH 0x102a1a90 // FUNCTION: SHH 0x102a1aa0 // FUNCTION: SHH 0x102a1ab0 // FUNCTION: SHH 0x102a1ac0 // FUNCTION: SHH360 0x82382568 // FUNCTION: SHH360 0x82382578 // FUNCTION: SHH360 0x82382588 // FUNCTION: SHH360 0x82382590 // STUB: SHH360 0x823825a0
+INSTANCE_IMPLEMENT(ISectorControl, IEntity) // FUNCTION: SHH 0x102a1a80 // FUNCTION: SHH 0x102a1a90 // FUNCTION: SHH 0x102a1aa0 // FUNCTION: SHH 0x102a1ab0 // FUNCTION: SHH 0x102a1ac0 // FUNCTION: SHH360 0x82382568 // FUNCTION: SHH360 0x82382578 // FUNCTION: SHH360 0x82382588 // FUNCTION: SHH360 0x82382590 // FUNCTION: SHH360 0x823825a0
 ISectorControl::ISectorControl() // FUNCTION: SHH 0x102a1b00 // FUNCTION: SHH360 0x82385d38
 {
 }
@@ -844,7 +844,7 @@ void ISectorControl::TSector::Prop_Serialize(TScriptDef* scriptDef) // FUNCTION:
 // FUNCTION: SHH 0x102a4100 ??_E?$TArray@PAUTRndLight@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82384da0
 // FUNCTION: SHH 0x102a4520 ?At@?$TArray@PAUTRndLight@@@@QAEAAPAUTRndLight@@H@Z // FUNCTION: SHH360 0x82382da8
 // FUNCTION: SHH 0x102a4610 ?Erase@?$TArray@PAUTRndLight@@@@QAEXPAPAUTRndLight@@0@Z // FUNCTION: SHH360 0x82384e50
-// FUNCTION: SHH 0x102a46f0 ?Expand@?$TArray@PAUTRndLight@@@@AAEXH@Z // STUB: SHH360 0x82385838
+// FUNCTION: SHH 0x102a46f0 ?Expand@?$TArray@PAUTRndLight@@@@AAEXH@Z // FUNCTION: SHH360 0x82385838
 // FUNCTION: SHH 0x102a4790 ?MoveToNewBuffer@?$TArray@PAUTRndLight@@@@AAEXXZ // FUNCTION: SHH360 0x82384ef8
 // FUNCTION: SHH 0x102a8530 ?SetAllocLength@?$TArray@PAUTRndLight@@@@QAEXH@Z // FUNCTION: SHH360 0x82384f88
 // FUNCTION: SHH 0x102a86e0 ?Allocate@?$TArray@PAUTRndLight@@@@CAPAPAUTRndLight@@H@Z // FUNCTION: SHH360 0x82383078
@@ -1061,19 +1061,19 @@ template TProperty_GroupList<ILightControl::TControlledLightExclusion>* rtti_cas
 template TProperty_GroupList<ISectorControl::TSector>* rtti_cast<TProperty_GroupList<ISectorControl::TSector> >(TRTTI*);
 // FUNCTION: SHH 0x102a8bc0 ?Erase@?$TArray@UTControlledLight@ILightControl@@@@QAEXPAUTControlledLight@ILightControl@@0@Z // FUNCTION: SHH360 0x823850a0
 template void TArray<ILightControl::TControlledLight>::Erase(ILightControl::TControlledLight*, ILightControl::TControlledLight*);
-// FUNCTION: SHH 0x102a8cb0 ?Expand@?$TArray@UTControlledLight@ILightControl@@@@AAEXH@Z // STUB: SHH360 0x823891e0
+// FUNCTION: SHH 0x102a8cb0 ?Expand@?$TArray@UTControlledLight@ILightControl@@@@AAEXH@Z // FUNCTION: SHH360 0x823891e0
 template void TArray<ILightControl::TControlledLight>::Expand(int);
 // FUNCTION: SHH 0x102a8d50 ?MoveToNewBuffer@?$TArray@UTControlledLight@ILightControl@@@@AAEXXZ // FUNCTION: SHH360 0x82387288
 template void TArray<ILightControl::TControlledLight>::MoveToNewBuffer();
 // FUNCTION: SHH 0x102a8dd0 ?Erase@?$TArray@UTControlledLightExclusion@ILightControl@@@@QAEXPAUTControlledLightExclusion@ILightControl@@0@Z // FUNCTION: SHH360 0x8238a5a8
 template void TArray<ILightControl::TControlledLightExclusion>::Erase(ILightControl::TControlledLightExclusion*, ILightControl::TControlledLightExclusion*);
-// FUNCTION: SHH 0x102a8ef0 ?Expand@?$TArray@UTControlledLightExclusion@ILightControl@@@@AAEXH@Z // STUB: SHH360 0x8238ab58
+// FUNCTION: SHH 0x102a8ef0 ?Expand@?$TArray@UTControlledLightExclusion@ILightControl@@@@AAEXH@Z // FUNCTION: SHH360 0x8238ab58
 template void TArray<ILightControl::TControlledLightExclusion>::Expand(int);
 // FUNCTION: SHH 0x102a8f90 ?MoveToNewBuffer@?$TArray@UTControlledLightExclusion@ILightControl@@@@AAEXXZ // FUNCTION: SHH360 0x8238a9b0
 template void TArray<ILightControl::TControlledLightExclusion>::MoveToNewBuffer();
 // FUNCTION: SHH 0x102a9010 ?Erase@?$TArray@UTSector@ISectorControl@@@@QAEXPAUTSector@ISectorControl@@0@Z // FUNCTION: SHH360 0x82385170
 template void TArray<ISectorControl::TSector>::Erase(ISectorControl::TSector*, ISectorControl::TSector*);
-// FUNCTION: SHH 0x102a9110 ?Expand@?$TArray@UTSector@ISectorControl@@@@AAEXH@Z // STUB: SHH360 0x82387318
+// FUNCTION: SHH 0x102a9110 ?Expand@?$TArray@UTSector@ISectorControl@@@@AAEXH@Z // FUNCTION: SHH360 0x82387318
 template void TArray<ISectorControl::TSector>::Expand(int);
 // FUNCTION: SHH 0x102a91b0 ?MoveToNewBuffer@?$TArray@UTSector@ISectorControl@@@@AAEXXZ // FUNCTION: SHH360 0x82385a48
 template void TArray<ISectorControl::TSector>::MoveToNewBuffer();
@@ -1135,5 +1135,5 @@ template TProperty* TPropertySystem::Prop_AddGrpList__<ILightControl::TControlle
 // FUNCTION: SHH 0x102a9aa0 ??$Move@PAUTSector@ISectorControl@@PAU12@@opt@@YAXPAUTSector@ISectorControl@@00@Z // FUNCTION: SHH360 0x823852e0
 // FUNCTION: SHH 0x102a9b30 ??$MoveOpt@PAUTControlledLight@ILightControl@@PAU12@@detail@opt@@YAXPAUTControlledLight@ILightControl@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82385310
 // FUNCTION: SHH 0x102a9c20 ??$placement_new@UTSector@ISectorControl@@U12@@@YAPAUTSector@ISectorControl@@PAXABU01@@Z // FUNCTION: SHH360 0x823832b0
-// FUNCTION: SHH 0x102aa040 ??_G?$TScriptDefTemplate@UILightControl@@@@UAEPAXI@Z // STUB: SHH360 0x823828b0
-// FUNCTION: SHH 0x102aa3e0 ??_E?$TScriptDefTemplate@UISectorControl@@@@UAEPAXI@Z // STUB: SHH360 0x82382900
+// FUNCTION: SHH 0x102aa040 ??_G?$TScriptDefTemplate@UILightControl@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823828b0
+// FUNCTION: SHH 0x102aa3e0 ??_E?$TScriptDefTemplate@UISectorControl@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82382900

@@ -529,7 +529,7 @@ void TArray<T>::Erase(T* first, T* last) // FUNCTION: SHH 0x10097670 // FUNCTION
 
 
 template <class T>
-void TArray<T>::Expand(int newCount) // FUNCTION: SHH 0x100978a0 // STUB: SHH360 0x827cb128
+void TArray<T>::Expand(int newCount) // FUNCTION: SHH 0x100978a0 // FUNCTION: SHH360 0x827cb128
 {
 	Managed_Register();
 	if (newCount == -1)

@@ -314,7 +314,7 @@ void char_script_Smog::Action_UpdateFaceTarget(TAIBrain& Brain) // FUNCTION: SHH
 
 
 
-bool char_script_Smog::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x109d9d00 // STUB: SHH360 0x82d30e38
+bool char_script_Smog::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x109d9d00 // FUNCTION: SHH360 0x82d30e38
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Smog);
 	if (ScriptName == TIDStringLiteral("IsSmog"))

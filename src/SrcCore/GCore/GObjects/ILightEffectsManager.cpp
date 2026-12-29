@@ -107,7 +107,7 @@ void TLightEffectInstance::Enable(const bool& enable) // FUNCTION: SHH 0x107bab8
 	else
 		m_state = LIGHT_EFFECT_OFF;
 }
-void TLightEffectInstance::Ghost() // FUNCTION: SHH 0x107babd0 // STUB: SHH360 0x826fb270
+void TLightEffectInstance::Ghost() // FUNCTION: SHH 0x107babd0 // FUNCTION: SHH360 0x826fb270
 {
 	m_bGhosted = true;
 	if (m_pProjectorLight)
@@ -164,7 +164,7 @@ bool TLightEffectInstance::Init() // FUNCTION: SHH 0x107bac30 // STUB: SHH360 0x
 
 
 
-void TLightEffectInstance::Event_Delete() // FUNCTION: SHH 0x107bafc0 // STUB: SHH360 0x826fb2e8
+void TLightEffectInstance::Event_Delete() // FUNCTION: SHH 0x107bafc0 // FUNCTION: SHH360 0x826fb2e8
 {
 	if (m_pProjectorLight)
 	{
@@ -712,7 +712,7 @@ TLightEffectTemplate* TLightEffectInfo::GetManagerTemplate() // FUNCTION: SHH 0x
 
 
 
-INSTANCE_IMPLEMENT(ILightEffectsManager, IEntity) // FUNCTION: SHH 0x107bcce0 // FUNCTION: SHH 0x107bccf0 // FUNCTION: SHH 0x107bcd00 // FUNCTION: SHH 0x107bcd10 // FUNCTION: SHH 0x107bcd20 // FUNCTION: SHH360 0x826fb508 // FUNCTION: SHH360 0x826fb518 // FUNCTION: SHH360 0x826fb528 // FUNCTION: SHH360 0x826fb530 // STUB: SHH360 0x826fb540
+INSTANCE_IMPLEMENT(ILightEffectsManager, IEntity) // FUNCTION: SHH 0x107bcce0 // FUNCTION: SHH 0x107bccf0 // FUNCTION: SHH 0x107bcd00 // FUNCTION: SHH 0x107bcd10 // FUNCTION: SHH 0x107bcd20 // FUNCTION: SHH360 0x826fb508 // FUNCTION: SHH360 0x826fb518 // FUNCTION: SHH360 0x826fb528 // FUNCTION: SHH360 0x826fb530 // FUNCTION: SHH360 0x826fb540
 
 
 
@@ -1337,7 +1337,7 @@ bool ILightEffectsManager::AddInstance(IObject* pObject, const TString& Template
 	return inst.ChangeTemplate(TemplateName);
 }
 
-void ILightEffectsManager::Ghost() // FUNCTION: SHH 0x107bf660 // STUB: SHH360 0x826fef90
+void ILightEffectsManager::Ghost() // FUNCTION: SHH 0x107bf660 // FUNCTION: SHH360 0x826fef90
 {
 	IObject::Ghost();
 
@@ -1428,7 +1428,7 @@ bool ILightEffectsManager::SlayEd_BorrowData(IObject* pObject) // FUNCTION: SHH 
 
 
 
-INSTANCE_IMPLEMENT(ILightEffect, IEntity) // FUNCTION: SHH 0x107bfcb0 // FUNCTION: SHH 0x107bfcc0 // FUNCTION: SHH 0x107bfcd0 // FUNCTION: SHH 0x107bfce0 // FUNCTION: SHH 0x107bfcf0 // FUNCTION: SHH360 0x826fb590 // FUNCTION: SHH360 0x826fb5a0 // FUNCTION: SHH360 0x826fb5b0 // FUNCTION: SHH360 0x826fb5b8 // STUB: SHH360 0x826fb5c8
+INSTANCE_IMPLEMENT(ILightEffect, IEntity) // FUNCTION: SHH 0x107bfcb0 // FUNCTION: SHH 0x107bfcc0 // FUNCTION: SHH 0x107bfcd0 // FUNCTION: SHH 0x107bfce0 // FUNCTION: SHH 0x107bfcf0 // FUNCTION: SHH360 0x826fb590 // FUNCTION: SHH360 0x826fb5a0 // FUNCTION: SHH360 0x826fb5b0 // FUNCTION: SHH360 0x826fb5b8 // FUNCTION: SHH360 0x826fb5c8
 
 void ILightEffect::Prop_Serialize() // FUNCTION: SHH 0x107bfd30 // FUNCTION: SHH360 0x826fb5f8
 {
@@ -1491,7 +1491,7 @@ template int TArray<TLightEffectInstance>::Add(TLightEffectInstance const&);
 template void TArray<TLightEffectInstance>::Erase(TLightEffectInstance*, TLightEffectInstance*);
 // FUNCTION: SHH 0x107c71e0 ?Remove@?$TArray@UTLightEffectInstance@@@@QAE_NH@Z // FUNCTION: SHH360 0x826ff438
 template bool TArray<TLightEffectInstance>::Remove(int);
-// FUNCTION: SHH 0x107c7250 ?Expand@?$TArray@UTLightEffectInstance@@@@AAEXH@Z // STUB: SHH360 0x82702c58
+// FUNCTION: SHH 0x107c7250 ?Expand@?$TArray@UTLightEffectInstance@@@@AAEXH@Z // FUNCTION: SHH360 0x82702c58
 template void TArray<TLightEffectInstance>::Expand(int);
 // FUNCTION: SHH 0x107c7f20 ?Allocate@?$TArray@UTLightEffectInstance@@@@CAPAUTLightEffectInstance@@H@Z // FUNCTION: SHH360 0x826fc388
 template TLightEffectInstance* TArray<TLightEffectInstance>::Allocate(int);
@@ -1679,7 +1679,7 @@ template void TArray<TLightEffectInstance>::MoveToNewBuffer();
 template void TArray<TLensFlareStripped>::SetLength(int, TLensFlareStripped const&);
 // FUNCTION: SHH 0x107c7510 ?Remove@?$TArray@UTLensFlareStripped@@@@QAE_NH@Z // FUNCTION: SHH360 0x826ffdf0
 template bool TArray<TLensFlareStripped>::Remove(int);
-// FUNCTION: SHH 0x107c7580 ?Expand@?$TArray@UTLensFlareStripped@@@@AAEXH@Z // STUB: SHH360 0x82701720
+// FUNCTION: SHH 0x107c7580 ?Expand@?$TArray@UTLensFlareStripped@@@@AAEXH@Z // FUNCTION: SHH360 0x82701720
 template void TArray<TLensFlareStripped>::Expand(int);
 // FUNCTION: SHH 0x107c7620 ?MoveToNewBuffer@?$TArray@UTLensFlareStripped@@@@AAEXXZ // FUNCTION: SHH360 0x826ffe50
 template void TArray<TLensFlareStripped>::MoveToNewBuffer();
@@ -1689,7 +1689,7 @@ template TProperty_GroupList<TLightEffectTemplate>* rtti_cast<TProperty_GroupLis
 template TProperty_GroupList<TLensFlareStripped>* rtti_cast<TProperty_GroupList<TLensFlareStripped> >(TRTTI*);
 // FUNCTION: SHH 0x107c7b90 ?Erase@?$TArray@UTLightEffectTemplate@@@@QAEXPAUTLightEffectTemplate@@0@Z // FUNCTION: SHH360 0x826fff50
 template void TArray<TLightEffectTemplate>::Erase(TLightEffectTemplate*, TLightEffectTemplate*);
-// FUNCTION: SHH 0x107c7c90 ?Expand@?$TArray@UTLightEffectTemplate@@@@AAEXH@Z // STUB: SHH360 0x82704008
+// FUNCTION: SHH 0x107c7c90 ?Expand@?$TArray@UTLightEffectTemplate@@@@AAEXH@Z // FUNCTION: SHH360 0x82704008
 template void TArray<TLightEffectTemplate>::Expand(int);
 // FUNCTION: SHH 0x107c7d30 ?MoveToNewBuffer@?$TArray@UTLightEffectTemplate@@@@AAEXXZ // FUNCTION: SHH360 0x827039d0
 template void TArray<TLightEffectTemplate>::MoveToNewBuffer();
@@ -1757,5 +1757,5 @@ template TProperty* TPropertySystem::Prop_AddGrpList__<TLensFlareStripped, TScri
 // FUNCTION: SHH 0x107c86e0 ??$Move@PAUTLightEffectInstance@@PAU1@@opt@@YAXPAUTLightEffectInstance@@00@Z // The existing sequence template allocates a different move frame. // FUNCTION: SHH360 0x82700168
 // FUNCTION: SHH 0x107c87c0 ??$MoveOpt@PAUTLensFlareStripped@@PAU1@@detail@opt@@YAXPAUTLensFlareStripped@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x826fd058
 // FUNCTION: SHH 0x107c88e0 ??$MoveOpt@PAUTLightEffectTemplate@@PAU1@@detail@opt@@YAXPAUTLightEffectTemplate@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x827019d8
-// FUNCTION: SHH 0x107c8d00 ??_E?$TScriptDefTemplate@UILightEffectsManager@@@@UAEPAXI@Z // STUB: SHH360 0x826fbb20
-// FUNCTION: SHH 0x107c90a0 ??_G?$TScriptDefTemplate@UILightEffect@@@@UAEPAXI@Z // STUB: SHH360 0x826fbb70
+// FUNCTION: SHH 0x107c8d00 ??_E?$TScriptDefTemplate@UILightEffectsManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826fbb20
+// FUNCTION: SHH 0x107c90a0 ??_G?$TScriptDefTemplate@UILightEffect@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826fbb70

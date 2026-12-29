@@ -51,7 +51,7 @@
 
 
 
-INSTANCE_IMPLEMENT(ICameraControlManagerSilentHill, ICameraControlManager) // FUNCTION: SHH 0x10d34fe0 // FUNCTION: SHH 0x10d34ff0 // FUNCTION: SHH 0x10d35000 // FUNCTION: SHH 0x10d35010 // FUNCTION: SHH 0x10d35020 // FUNCTION: SHH360 0x82a80f20 // FUNCTION: SHH360 0x82a80f30 // FUNCTION: SHH360 0x82a80f40 // FUNCTION: SHH360 0x82a80f48 // STUB: SHH360 0x82a80f58
+INSTANCE_IMPLEMENT(ICameraControlManagerSilentHill, ICameraControlManager) // FUNCTION: SHH 0x10d34fe0 // FUNCTION: SHH 0x10d34ff0 // FUNCTION: SHH 0x10d35000 // FUNCTION: SHH 0x10d35010 // FUNCTION: SHH 0x10d35020 // FUNCTION: SHH360 0x82a80f20 // FUNCTION: SHH360 0x82a80f30 // FUNCTION: SHH360 0x82a80f40 // FUNCTION: SHH360 0x82a80f48 // FUNCTION: SHH360 0x82a80f58
 
 
 
@@ -552,7 +552,7 @@ template IInstance* TScriptDefTemplate<ICameraControlManagerSilentHill>::CreateI
 template TTypeInfoPrim TScriptDefTemplate<ICameraControlManagerSilentHill>::GetTypeInfo();
 // FUNCTION: SHH 0x10d3f270 ?CreateDefaultInstance@?$TScriptDefTemplate@UICameraControlManagerSilentHill@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82a821f8
 template IInstance* TScriptDefTemplate<ICameraControlManagerSilentHill>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10d3f410 ??_E?$TScriptDefTemplate@UICameraControlManagerSilentHill@@@@UAEPAXI@Z // STUB: SHH360 0x82a82310
+// FUNCTION: SHH 0x10d3f410 ??_E?$TScriptDefTemplate@UICameraControlManagerSilentHill@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82a82310
 // FUNCTION: SHH 0x10d3dcc0 ??$Prop_Controller_Add__@UTCamComFocus@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTCamComFocus@@P6APAXXZP6AXPAX@Z0H@Z // FUNCTION: SHH360 0x82a834b8
 // FUNCTION: SHH 0x10d3ddc0 ??$Prop_Controller_Add__@UTCamComBulletCamMode@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTCamComBulletCamMode@@P6APAXXZP6AXPAX@Z0H@Z // FUNCTION: SHH360 0x82a83580
 // FUNCTION: SHH 0x10d3dec0 ??$Prop_Controller_Add__@UTCamComConstantBlur@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTCamComConstantBlur@@P6APAXXZP6AXPAX@Z0H@Z // FUNCTION: SHH360 0x82a83648

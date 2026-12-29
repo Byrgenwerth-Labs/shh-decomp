@@ -135,7 +135,7 @@ public:
 	TRndModel();
 	virtual ~TRndModel();
 	virtual void Render();
-	virtual void PrepareRender() {} // FUNCTION: SHH 0x110594e0 // STUB: SHH360 0x82872728
+	virtual void PrepareRender() {} // FUNCTION: SHH 0x110594e0 // FUNCTION: SHH360 0x82872728
 	virtual void MapUnloadCleanup();
 	virtual void SynchronizeForMultiThreading();
 	virtual void AddVisualHintToMaterial(const TResource<TRndMaterial>& pMaterial, TRndVisualHint* pHint);
@@ -148,8 +148,8 @@ public:
 	static void* operator new(unsigned int, const char*, int); static void* operator new(unsigned int s); static void* operator new(unsigned int s, void* addr);
 	virtual void ClearTemporaryFlags();
 	virtual void ClearSceneManagementFlags();
-	virtual const TRndSMData* GetLightReceiverExclusionFlags() { return &m_lightReceiverExclusionFlags; } // FUNCTION: SHH 0x110594a0 // STUB: SHH360 0x82872718
-	virtual const TRndSMData* GetShadowCasterExclusionFlags() { return &m_shadowCasterExclusionFlags; } // FUNCTION: SHH 0x110594c0 // STUB: SHH360 0x82872720
+	virtual const TRndSMData* GetLightReceiverExclusionFlags() { return &m_lightReceiverExclusionFlags; } // FUNCTION: SHH 0x110594a0 // FUNCTION: SHH360 0x82872718
+	virtual const TRndSMData* GetShadowCasterExclusionFlags() { return &m_shadowCasterExclusionFlags; } // FUNCTION: SHH 0x110594c0 // FUNCTION: SHH360 0x82872720
 	virtual void CalculateLODAndBlendScale(const TMatrix4& camMtx, float verticalScale);
 	virtual void VisualHint_Light(const TRndLight* pLight, TRndProjectorLightShaderConstants* pProjectorConstants);
 	virtual void SetAsCharacter();

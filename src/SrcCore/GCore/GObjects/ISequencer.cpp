@@ -20,7 +20,7 @@ static void DrawSequencerLink(ISequencer_x* pFrom, IObject* pTo, TArray<TInstRen
 
 
 
-INSTANCE_IMPLEMENT(ISequencer_x, IEntity) // FUNCTION: SHH 0x104dab90 // FUNCTION: SHH 0x104daba0 // FUNCTION: SHH 0x104dabb0 // FUNCTION: SHH 0x104dabc0 // FUNCTION: SHH 0x104dabd0 // FUNCTION: SHH360 0x82509710 // FUNCTION: SHH360 0x82509720 // FUNCTION: SHH360 0x82509730 // FUNCTION: SHH360 0x82509738 // STUB: SHH360 0x82509748
+INSTANCE_IMPLEMENT(ISequencer_x, IEntity) // FUNCTION: SHH 0x104dab90 // FUNCTION: SHH 0x104daba0 // FUNCTION: SHH 0x104dabb0 // FUNCTION: SHH 0x104dabc0 // FUNCTION: SHH 0x104dabd0 // FUNCTION: SHH360 0x82509710 // FUNCTION: SHH360 0x82509720 // FUNCTION: SHH360 0x82509730 // FUNCTION: SHH360 0x82509738 // FUNCTION: SHH360 0x82509748
 
 ISequencer_x::ISequencer_x() // FUNCTION: SHH 0x104dac10 // FUNCTION: SHH360 0x8250b070
 {
@@ -283,7 +283,7 @@ template bool TArray<ISequencer_x::TSeqReference>::Remove(int);
 template TProperty_GroupList<ISequencer_x::TSeqReference>* rtti_cast<TProperty_GroupList<ISequencer_x::TSeqReference> >(TRTTI*);
 // FUNCTION: SHH 0x104dd9c0 ?Erase@?$TArray@UTSeqReference@ISequencer_x@@@@QAEXPAUTSeqReference@ISequencer_x@@0@Z // FUNCTION: SHH360 0x8250af48
 template void TArray<ISequencer_x::TSeqReference>::Erase(ISequencer_x::TSeqReference*, ISequencer_x::TSeqReference*);
-// FUNCTION: SHH 0x104ddab0 ?Expand@?$TArray@UTSeqReference@ISequencer_x@@@@AAEXH@Z // STUB: SHH360 0x8250be90
+// FUNCTION: SHH 0x104ddab0 ?Expand@?$TArray@UTSeqReference@ISequencer_x@@@@AAEXH@Z // FUNCTION: SHH360 0x8250be90
 template void TArray<ISequencer_x::TSeqReference>::Expand(int);
 // FUNCTION: SHH 0x104ddb50 ?MoveToNewBuffer@?$TArray@UTSeqReference@ISequencer_x@@@@AAEXXZ // FUNCTION: SHH360 0x8250bcb0
 template void TArray<ISequencer_x::TSeqReference>::MoveToNewBuffer();
@@ -299,4 +299,4 @@ template IInstance* TScriptDefTemplate<ISequencer_x>::CreateInstance();
 template TTypeInfoPrim TScriptDefTemplate<ISequencer_x>::GetTypeInfo();
 // FUNCTION: SHH 0x104de0f0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISequencer_x@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8250b8b8
 template IInstance* TScriptDefTemplate<ISequencer_x>::CreateDefaultInstance();
-// FUNCTION: SHH 0x104de290 ??_E?$TScriptDefTemplate@UISequencer_x@@@@UAEPAXI@Z // STUB: SHH360 0x825098c8
+// FUNCTION: SHH 0x104de290 ??_E?$TScriptDefTemplate@UISequencer_x@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825098c8

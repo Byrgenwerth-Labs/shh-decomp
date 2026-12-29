@@ -4,7 +4,7 @@
 #include "ICharacter.h"
 #include "AI.h"
 #include "../../SrcCore/GCore/AIMgr.h"
-INSTANCE_IMPLEMENT(IToggleAIEnabled, IEntity) // FUNCTION: SHH 0x10e34920 // FUNCTION: SHH 0x10e34930 // FUNCTION: SHH 0x10e34940 // FUNCTION: SHH 0x10e34950 // FUNCTION: SHH 0x10e34960 // FUNCTION: SHH360 0x82b304b0 // FUNCTION: SHH360 0x82b304c0 // FUNCTION: SHH360 0x82b304d0 // FUNCTION: SHH360 0x82b304d8 // STUB: SHH360 0x82b304e8
+INSTANCE_IMPLEMENT(IToggleAIEnabled, IEntity) // FUNCTION: SHH 0x10e34920 // FUNCTION: SHH 0x10e34930 // FUNCTION: SHH 0x10e34940 // FUNCTION: SHH 0x10e34950 // FUNCTION: SHH 0x10e34960 // FUNCTION: SHH360 0x82b304b0 // FUNCTION: SHH360 0x82b304c0 // FUNCTION: SHH360 0x82b304d0 // FUNCTION: SHH360 0x82b304d8 // FUNCTION: SHH360 0x82b304e8
 #include "TInstRenderData.h"
 #include "StdMem_Helper.h"
 
@@ -117,7 +117,7 @@ return "toggleai";
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10e351b0 ??_EIToggleAIEnabled@@UAEPAXI@Z // FUNCTION: SHH360 0x82b30c38
-// FUNCTION: SHH 0x10e35590 ??_E?$TScriptDefTemplate@UIToggleAIEnabled@@@@UAEPAXI@Z // STUB: SHH360 0x82b306b8
+// FUNCTION: SHH 0x10e35590 ??_E?$TScriptDefTemplate@UIToggleAIEnabled@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b306b8
 // FUNCTION: SHH 0x10e35240 ?CreateInstance@?$TScriptDefTemplate@UIToggleAIEnabled@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b305e0
 // FUNCTION: SHH 0x10e353c0 ?GetTypeInfo@?$TScriptDefTemplate@UIToggleAIEnabled@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b30760
 // FUNCTION: SHH 0x10e353f0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIToggleAIEnabled@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b30b40

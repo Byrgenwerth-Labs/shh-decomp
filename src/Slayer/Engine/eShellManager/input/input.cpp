@@ -432,7 +432,7 @@ void TIF_Input::SetDeviceChangeCallback(void (*pCallback)(INPUT_DEVICE, unsigned
 // FUNCTION: SHH 0x10f45a70 ?OnHeapReset@?$TArray@PAUTInputDevice@@@@UAEXXZ // FUNCTION: SHH360 0x829dbd20
 // FUNCTION: SHH 0x10f45b30 ??$ClearAndDelete@U?$TArray@PAUTInputDevice@@@@@@YAXAAU?$TArray@PAUTInputDevice@@@@@Z // FUNCTION: SHH360 0x829dc1e0
 // FUNCTION: SHH 0x10f45f90 ?Erase@?$TArray@UTInputData@@@@QAEXPAUTInputData@@0@Z // STUB: SHH360 0x829dbe78
-// FUNCTION: SHH 0x10f460a0 ?Expand@?$TArray@UTInputData@@@@AAEXH@Z // STUB: SHH360 0x829dc688
+// FUNCTION: SHH 0x10f460a0 ?Expand@?$TArray@UTInputData@@@@AAEXH@Z // FUNCTION: SHH360 0x829dc688
 // FUNCTION: SHH 0x10f46140 ?Clear@?$TArray@PAUTInputDevice@@@@QAEXXZ // FUNCTION: SHH360 0x829dbf40
 // FUNCTION: SHH 0x10f461c0 ?SetAllocLength@?$TArray@UTInputData@@@@QAEXH@Z // STUB: SHH360 0x829dc330
 // FUNCTION: SHH 0x10f46510 ?Allocate@?$TArray@UTInputData@@@@CAPAUTInputData@@H@Z // STUB: SHH360 0x829dac48

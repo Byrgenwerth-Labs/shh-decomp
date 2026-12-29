@@ -1219,9 +1219,9 @@ bool TAssetTree::FoundDuplicates() const
 // FUNCTION: SHH 0x10bd7890 ?OnHeapSwitch@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82ea3da0
 // FUNCTION: SHH 0x10bd78d0 ?OnHeapReset@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82ea69c0
 // FUNCTION: SHH 0x10bd79a0 ?Add@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@QAEHABUTFileDirPair@TAssetTree@PackageSystem@@@Z // FUNCTION: SHH360 0x82ea8120
-// FUNCTION: SHH 0x10bd7b60 ??$XML_ElementList@UTSubdirectory@TAssetTree@PackageSystem@@@TXMLPropertyFormatter@@QAEXPBDPAUTSubdirectory@TAssetTree@PackageSystem@@AAHH@Z // STUB: SHH360 0x82eab498
-// FUNCTION: SHH 0x10bd7d70 ??$XML_ElementList@UTAssetGroup@TAssetTree@PackageSystem@@@TXMLPropertyFormatter@@QAEXPBDPAUTAssetGroup@TAssetTree@PackageSystem@@AAHH@Z // STUB: SHH360 0x82eabec8
-// FUNCTION: SHH 0x10bd7f80 ??$XML_ElementList@UTFileDirPair@TAssetTree@PackageSystem@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@H@Z // STUB: SHH360 0x82eab558
+// FUNCTION: SHH 0x10bd7b60 ??$XML_ElementList@UTSubdirectory@TAssetTree@PackageSystem@@@TXMLPropertyFormatter@@QAEXPBDPAUTSubdirectory@TAssetTree@PackageSystem@@AAHH@Z // FUNCTION: SHH360 0x82eab498
+// FUNCTION: SHH 0x10bd7d70 ??$XML_ElementList@UTAssetGroup@TAssetTree@PackageSystem@@@TXMLPropertyFormatter@@QAEXPBDPAUTAssetGroup@TAssetTree@PackageSystem@@AAHH@Z // FUNCTION: SHH360 0x82eabec8
+// FUNCTION: SHH 0x10bd7f80 ??$XML_ElementList@UTFileDirPair@TAssetTree@PackageSystem@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@H@Z // FUNCTION: SHH360 0x82eab558
 // FUNCTION: SHH 0x10bd8180 ??0?$TArray@UTAssetType@TAssetConfiguration@PackageSystem@@@@QAE@XZ // FUNCTION: SHH360 0x82ea3df0
 // FUNCTION: SHH 0x10bd8200 ??1?$TArray@UTAssetType@TAssetConfiguration@PackageSystem@@@@UAE@XZ // FUNCTION: SHH360 0x82ea7710
 // FUNCTION: SHH 0x10bd8300 ?OnHeapSwitch@?$TArray@UTAssetType@TAssetConfiguration@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82ea3e48
@@ -1255,19 +1255,19 @@ bool TAssetTree::FoundDuplicates() const
 // FUNCTION: SHH 0x10bd9370 ??$Destroy@PAUTSubDirPair@TDirectoryTree@PackageSystem@@@opt@@YAXPAUTSubDirPair@TDirectoryTree@PackageSystem@@0@Z // FUNCTION: SHH360 0x82ea6b30
 // FUNCTION: SHH 0x10bd93d0 ?GetNewNode@?$THashMulti@PBD@@AAEPAU?$THashNodeMulti@PBD@@XZ
 // FUNCTION: SHH 0x10bd9480 ?At@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@QAEAAUTFileDirPair@TAssetTree@PackageSystem@@H@Z // FUNCTION: SHH360 0x82ea40c0
-// FUNCTION: SHH 0x10bd9570 ?Expand@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@AAEXH@Z // STUB: SHH360 0x82ea7b68
+// FUNCTION: SHH 0x10bd9570 ?Expand@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@AAEXH@Z // FUNCTION: SHH360 0x82ea7b68
 // FUNCTION: SHH 0x10bd9610 ?MoveToNewBuffer@?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@AAEXXZ // FUNCTION: SHH360 0x82ea6b60
 // FUNCTION: SHH 0x10bd9690 ??$Destroy@PAUTFileDirPair@TAssetTree@PackageSystem@@@opt@@YAXPAUTFileDirPair@TAssetTree@PackageSystem@@0@Z // FUNCTION: SHH360 0x82ea5f70
 // FUNCTION: SHH 0x10bd9700 ??$XML_ElementList@UTSubdirectory@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDPAUTSubdirectory@TAssetTree@PackageSystem@@AAHH@Z // XML reader dispatch and element construction differ. // FUNCTION: SHH360 0x82eaa128
-// FUNCTION: SHH 0x10bd97c0 ??$XML_ElementList@UTSubdirectory@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDPAUTSubdirectory@TAssetTree@PackageSystem@@AAHH@Z // XML writer child construction and stream state differ. // STUB: SHH360 0x82eaa250
+// FUNCTION: SHH 0x10bd97c0 ??$XML_ElementList@UTSubdirectory@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDPAUTSubdirectory@TAssetTree@PackageSystem@@AAHH@Z // XML writer child construction and stream state differ. // FUNCTION: SHH360 0x82eaa250
 // FUNCTION: SHH 0x10bd9980 ??$XML_ElementList@UTAssetGroup@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDPAUTAssetGroup@TAssetTree@PackageSystem@@AAHH@Z // XML reader dispatch and element construction differ. // STUB: SHH360 0x82eabbb8
 // FUNCTION: SHH 0x10bd9a40 ??$XML_ElementList@UTAssetGroup@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDPAUTAssetGroup@TAssetTree@PackageSystem@@AAHH@Z // XML writer child construction and stream state differ. // STUB: SHH360 0x82eabcd8
 // FUNCTION: SHH 0x10bd9c00 ??$XML_ElementList@UTFileDirPair@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@H@Z // XML reader dispatch and element construction differ. // FUNCTION: SHH360 0x82eaa440
 // FUNCTION: SHH 0x10bd9da0 ??$XML_ElementList@UTFileDirPair@TAssetTree@PackageSystem@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@H@Z // XML reader dispatch and element construction differ. // FUNCTION: SHH360 0x82eaa5d8
-// FUNCTION: SHH 0x10bd9ec0 ??$XML_ElementList@UTFileDirPair@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@H@Z // XML writer child construction and stream state differ. // STUB: SHH360 0x82eaa740
+// FUNCTION: SHH 0x10bd9ec0 ??$XML_ElementList@UTFileDirPair@TAssetTree@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTFileDirPair@TAssetTree@PackageSystem@@@@H@Z // XML writer child construction and stream state differ. // FUNCTION: SHH360 0x82eaa740
 // FUNCTION: SHH 0x10bda090 ?Clear@?$TArray@PAUTDuplicateTracker@PackageSystem@@@@QAEXXZ // FUNCTION: SHH360 0x82ea5fa0
 // FUNCTION: SHH 0x10bda110 ?At@?$TArray@PAUTDuplicateTracker@PackageSystem@@@@QAEAAPAUTDuplicateTracker@PackageSystem@@H@Z // FUNCTION: SHH360 0x82ea4170
-// FUNCTION: SHH 0x10bda200 ?Expand@?$TArray@PAUTDuplicateTracker@PackageSystem@@@@AAEXH@Z // STUB: SHH360 0x82ea6c00
+// FUNCTION: SHH 0x10bda200 ?Expand@?$TArray@PAUTDuplicateTracker@PackageSystem@@@@AAEXH@Z // FUNCTION: SHH360 0x82ea6c00
 // FUNCTION: SHH 0x10bda2a0 ?MoveToNewBuffer@?$TArray@PAUTDuplicateTracker@PackageSystem@@@@AAEXXZ // FUNCTION: SHH360 0x82ea5fe8
 // FUNCTION: SHH 0x10bda350 ?Add@?$TArray@UTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@@@QAEXABU1@@Z // Array growth or copy still differs in inlined element and heap handling.
 // FUNCTION: SHH 0x10bda3e0 ?SetAllocLength@?$TArray@UTSubEntry@TAssetSubtree@TAssetTree@PackageSystem@@@@QAEXH@Z

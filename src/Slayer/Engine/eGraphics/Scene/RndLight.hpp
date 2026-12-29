@@ -107,7 +107,7 @@ inline bool TRndLight::AddToRenderList(unsigned int groupBitVector) // FUNCTION:
 
 
 
-inline void TRndPixelLight::SetAttenuationType(TRndLightAttenuationType attenuationType, float power) // FUNCTION: SHH 0x10466680 // STUB: SHH360 0x824bc478
+inline void TRndPixelLight::SetAttenuationType(TRndLightAttenuationType attenuationType, float power) // FUNCTION: SHH 0x10466680 // FUNCTION: SHH360 0x824bc478
 {
 	ASSERTMSG((m_usageFlags & RND_CAMUSAGE_LIMITED_ACCESS)==0, "Can not edit a sector light!");
 	m_attenuationType = attenuationType;

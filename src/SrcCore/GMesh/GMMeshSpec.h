@@ -45,7 +45,7 @@ struct TGMMeshSpec {
 }; // sizeof 0x58
 
 // gmmeshspec.h:46
-inline bool TGMMeshSpec::operator==(const TGMMeshSpec& rhs) const // FUNCTION: SHH 0x1050b310 // STUB: SHH360 0x825286c0
+inline bool TGMMeshSpec::operator==(const TGMMeshSpec& rhs) const // FUNCTION: SHH 0x1050b310 // FUNCTION: SHH360 0x825286c0
 {
 	return m_file.Compare(rhs.m_file, COMPARE_ALL) && m_baseMeshName == rhs.m_baseMeshName;
 }

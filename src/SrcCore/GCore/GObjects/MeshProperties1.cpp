@@ -346,15 +346,15 @@ void mesh::TPropertyList::PostSerialize() // FUNCTION: SHH 0x103083e0 // FUNCTIO
 // FUNCTION: SHH 0x103090a0 ??1TPropertiesBaseContainer@mesh@@UAE@XZ // FUNCTION: SHH360 0x823d0ff8
 // FUNCTION: SHH 0x10308550 static ValidateName
 
-// FUNCTION: SHH 0x10308a20 ??$XML_ElementInstanceList@UTPropertiesBaseContainer@mesh@@UTPropertyController@2@@TXMLPropertyFormatter@@QAEXABUTPropertyController@mesh@@AAU?$TArray@PAUTPropertiesBaseContainer@mesh@@@@H@Z // STUB: SHH360 0x823d1ff8
+// FUNCTION: SHH 0x10308a20 ??$XML_ElementInstanceList@UTPropertiesBaseContainer@mesh@@UTPropertyController@2@@TXMLPropertyFormatter@@QAEXABUTPropertyController@mesh@@AAU?$TArray@PAUTPropertiesBaseContainer@mesh@@@@H@Z // FUNCTION: SHH360 0x823d1ff8
 // FUNCTION: SHH 0x10308c70 ??$XML_ElementInstanceList@UTPropertiesBaseContainer@mesh@@UTPropertyController@2@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTPropertyController@mesh@@AAU?$TArray@PAUTPropertiesBaseContainer@mesh@@@@H@Z // FUNCTION: SHH360 0x823d1e90
 // FUNCTION: SHH 0x10309130 ??$XML_ElementInstanceList@UTPropertiesBaseContainer@mesh@@UTPropertyController@2@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTPropertyController@mesh@@AAU?$TArray@PAUTPropertiesBaseContainer@mesh@@@@H@Z // FUNCTION: SHH360 0x823d1f40
-// FUNCTION: SHH 0x10309250 ??$XML_ElementInstanceList@UTPropertiesBaseContainer@mesh@@UTPropertyController@2@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTPropertyController@mesh@@AAU?$TArray@PAUTPropertiesBaseContainer@mesh@@@@H@Z // STUB: SHH360 0x823d1af8
+// FUNCTION: SHH 0x10309250 ??$XML_ElementInstanceList@UTPropertiesBaseContainer@mesh@@UTPropertyController@2@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTPropertyController@mesh@@AAU?$TArray@PAUTPropertiesBaseContainer@mesh@@@@H@Z // FUNCTION: SHH360 0x823d1af8
 // FUNCTION: SHH 0x10309450 ??$XML_ElementInstanceList@UTPropertiesBaseContainer@mesh@@UTPropertyController@2@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTPropertyController@mesh@@AAU?$TArray@PAUTPropertiesBaseContainer@mesh@@@@H@Z // FUNCTION: SHH360 0x823d1440
 
 // FUNCTION: SHH 0x10308b80 ?At@?$TArray@PAUTPropertiesBaseContainer@mesh@@@@QAEAAPAUTPropertiesBaseContainer@mesh@@H@Z // FUNCTION: SHH360 0x823d0e30
 // FUNCTION: SHH 0x10309580 ?Add@?$TArray@PAUTPropertiesBaseContainer@mesh@@@@QAEHABQAUTPropertiesBaseContainer@mesh@@@Z // FUNCTION: SHH360 0x823d1db0
-// FUNCTION: SHH 0x103096e0 ?Expand@?$TArray@PAUTPropertiesBaseContainer@mesh@@@@AAEXH@Z // STUB: SHH360 0x823d1d08
+// FUNCTION: SHH 0x103096e0 ?Expand@?$TArray@PAUTPropertiesBaseContainer@mesh@@@@AAEXH@Z // FUNCTION: SHH360 0x823d1d08
 // FUNCTION: SHH 0x10309780 ?MoveToNewBuffer@?$TArray@PAUTPropertiesBaseContainer@mesh@@@@AAEXXZ // FUNCTION: SHH360 0x823d1950
 // FUNCTION: SHH 0x10309830 ?SetAllocLength@?$TArray@PAUTPropertiesBaseContainer@mesh@@@@QAEXH@Z // FUNCTION: SHH360 0x823d19e0
 // FUNCTION: SHH 0x103099e0 ?Allocate@?$TArray@PAUTPropertiesBaseContainer@mesh@@@@CAPAPAUTPropertiesBaseContainer@mesh@@H@Z // FUNCTION: SHH360 0x823d0ed0

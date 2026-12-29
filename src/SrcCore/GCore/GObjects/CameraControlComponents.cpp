@@ -27,7 +27,7 @@ template IInstancePtr<ICameraControl>::~IInstancePtr();
 template TProperty* TPropertySystem::Prop_AddGrpList__<TPrimaryFocus, TScriptDef>(const char*, TArray<TPrimaryFocus>&, short, unsigned short, const char*, int);
 // FUNCTION: SHH 0x10483c40 ??$Prop_AddGrpList__@UTCameraControlBlenderData@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTCameraControlBlenderData@@@@FG0H@Z // STUB: SHH360 0x824d07e8
 template TProperty* TPropertySystem::Prop_AddGrpList__<TCameraControlBlenderData, TScriptDef>(const char*, TArray<TCameraControlBlenderData>&, short, unsigned short, const char*, int);
-// FUNCTION: SHH 0x10482520 ??$XML_Element@UTObjectPoint@@@TXMLPropertyFormatter@@QAEXPBDAAUTObjectPoint@@00@Z // STUB: SHH360 0x824d26a8
+// FUNCTION: SHH 0x10482520 ??$XML_Element@UTObjectPoint@@@TXMLPropertyFormatter@@QAEXPBDAAUTObjectPoint@@00@Z // FUNCTION: SHH360 0x824d26a8
 // FUNCTION: SHH 0x10484870 ??$XML_Element@UTObjectPoint@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTObjectPoint@@11@Z // FUNCTION: SHH360 0x824d24e8
 // FUNCTION: SHH 0x10486a80 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTCameraControlBlenderData@@@@UTCameraControlBlenderData@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x824cd288
 // GLOBAL: SHH 0x118e4b08
@@ -2766,9 +2766,9 @@ template TProperty* TScriptDef::Prop_AddInstPtr<ICameraControlHelper>(const char
 template TProperty* TScriptDef::Prop_AddInstPtr<ICameraControl>(const char*, IInstancePtr<ICameraControl>&, unsigned short);
 
 // Template instances and compiler-generated functions emitted by the recovered code.
-// FUNCTION: SHH 0x10481eb0 ??$XML_ElementList@UTPrimaryFocus@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTPrimaryFocus@@@@H@Z // The emitted function needs a retail comparison. // STUB: SHH360 0x824d37a0
-// FUNCTION: SHH 0x104821e0 ??$XML_ElementList@UTCameraControlBlenderData@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCameraControlBlenderData@@@@H@Z // STUB: SHH360 0x824d2d38
-// FUNCTION: SHH 0x104823e0 ??$XML_Element@UTPrimaryFocus@@@TXMLPropertyFormatter@@QAEXPBDAAUTPrimaryFocus@@00@Z // STUB: SHH360 0x824d3840
+// FUNCTION: SHH 0x10481eb0 ??$XML_ElementList@UTPrimaryFocus@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTPrimaryFocus@@@@H@Z // The emitted function needs a retail comparison. // FUNCTION: SHH360 0x824d37a0
+// FUNCTION: SHH 0x104821e0 ??$XML_ElementList@UTCameraControlBlenderData@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCameraControlBlenderData@@@@H@Z // FUNCTION: SHH360 0x824d2d38
+// FUNCTION: SHH 0x104823e0 ??$XML_Element@UTPrimaryFocus@@@TXMLPropertyFormatter@@QAEXPBDAAUTPrimaryFocus@@00@Z // FUNCTION: SHH360 0x824d3840
 // FUNCTION: SHH 0x10483130 ??$UninitializedCopy@PAUTCameraControlBlenderData@@PAU1@@opt@@YAXPAUTCameraControlBlenderData@@00@Z // FUNCTION: SHH360 0x824cc148
 // FUNCTION: SHH 0x104845d0 ??$XML_Element@UTPrimaryFocus@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTPrimaryFocus@@11@Z // FUNCTION: SHH360 0x824d35e8
 // FUNCTION: SHH 0x10485050 ??4TCameraControlBlenderData@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x824c9198
@@ -2839,7 +2839,7 @@ template void TArray<TPrimaryFocus>::Erase(TPrimaryFocus*, TPrimaryFocus*);
 template void TXMLPropertyTextStreamReader::XML_ElementList<TPrimaryFocus>(TXMLPropertyFormatter&, char const*, TArray<TPrimaryFocus>&, int);
 // FUNCTION: SHH 0x104838e0 ??$XML_ElementList@UTPrimaryFocus@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTPrimaryFocus@@@@H@Z // FUNCTION: SHH360 0x824d3050
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TPrimaryFocus>(TXMLPropertyFormatter&, char const*, TArray<TPrimaryFocus>&, int);
-// FUNCTION: SHH 0x10483a70 ??$XML_ElementList@UTPrimaryFocus@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTPrimaryFocus@@@@H@Z // STUB: SHH360 0x824d3218
+// FUNCTION: SHH 0x10483a70 ??$XML_ElementList@UTPrimaryFocus@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTPrimaryFocus@@@@H@Z // FUNCTION: SHH360 0x824d3218
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TPrimaryFocus>(TXMLPropertyFormatter&, char const*, TArray<TPrimaryFocus>&, int);
 // FUNCTION: SHH 0x10485120 ??1?$TProperty_GroupList@UTPrimaryFocus@@@@UAE@XZ // FUNCTION: SHH360 0x824ce480
 template TProperty_GroupList<TPrimaryFocus>::~TProperty_GroupList();
@@ -2857,10 +2857,10 @@ template TProperty* TProperty_GroupList<TPrimaryFocus>::NewProperty()const ;
 template void* TProperty_GroupList<TPrimaryFocus>::GetPropertyDataPtrForItem(void* const, short)const ;
 // FUNCTION: SHH 0x104854f0 ?GetValue@?$TProperty_GroupList@UTPrimaryFocus@@@@UBEPAUTPrimaryFocus@@QAXF@Z // FUNCTION: SHH360 0x824ce590
 template TPrimaryFocus* TProperty_GroupList<TPrimaryFocus>::GetValue(void* const, short)const ;
-// FUNCTION: SHH 0x10482860 ??$XML_Element@UTInterpTime@@@TXMLPropertyFormatter@@QAEXPBDAAUTInterpTime@@00@Z // STUB: SHH360 0x824d0708
+// FUNCTION: SHH 0x10482860 ??$XML_Element@UTInterpTime@@@TXMLPropertyFormatter@@QAEXPBDAAUTInterpTime@@00@Z // FUNCTION: SHH360 0x824d0708
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_Element<TInterpTime>(char const*, TInterpTime&, char const*, char const*);
-// FUNCTION: SHH 0x104829a0 ??$XML_Element@UTFullscreenEffectData@@@TXMLPropertyFormatter@@QAEXPBDAAUTFullscreenEffectData@@00@Z // STUB: SHH360 0x824d21f0
+// FUNCTION: SHH 0x104829a0 ??$XML_Element@UTFullscreenEffectData@@@TXMLPropertyFormatter@@QAEXPBDAAUTFullscreenEffectData@@00@Z // FUNCTION: SHH360 0x824d21f0
 template void TXMLPropertyFormatter::XML_Element<TFullscreenEffectData>(char const*, TFullscreenEffectData&, char const*, char const*);
 // FUNCTION: SHH 0x10484b10 ??$XML_Element@UTInterpTime@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTInterpTime@@11@Z // FUNCTION: SHH360 0x824ce2d0
 template void TXMLPropertyTextStreamWriter::XML_Element<TInterpTime>(TXMLPropertyFormatter&, char const*, TInterpTime&, char const*, char const*);
@@ -2942,7 +2942,7 @@ template int TArray<TPrimaryFocus>::Add(TPrimaryFocus const&);
 template TProperty_GroupList<TPrimaryFocus>* rtti_cast<TProperty_GroupList<TPrimaryFocus> >(TRTTI*);
 // FUNCTION: SHH 0x10487730 ?SetAllocLength@?$TArray@UTPrimaryFocus@@@@QAEXH@Z // The TPrimaryFocus allocator path differs. // FUNCTION: SHH360 0x824d0d58
 template void TArray<TPrimaryFocus>::SetAllocLength(int);
-// FUNCTION: SHH 0x10487890 ?Expand@?$TArray@UTPrimaryFocus@@@@AAEXH@Z // STUB: SHH360 0x824d0e50
+// FUNCTION: SHH 0x10487890 ?Expand@?$TArray@UTPrimaryFocus@@@@AAEXH@Z // FUNCTION: SHH360 0x824d0e50
 template void TArray<TPrimaryFocus>::Expand(int);
 // FUNCTION: SHH 0x10487930 ?MoveToNewBuffer@?$TArray@UTPrimaryFocus@@@@AAEXXZ // FUNCTION: SHH360 0x824d0ef8
 template void TArray<TPrimaryFocus>::MoveToNewBuffer();
@@ -2975,7 +2975,7 @@ template void opt::Destroy<TCameraControlBlenderData*>(TCameraControlBlenderData
 template void TXMLPropertyTextStreamReader::XML_ElementList<TCameraControlBlenderData>(TXMLPropertyFormatter&, char const*, TArray<TCameraControlBlenderData>&, int);
 // FUNCTION: SHH 0x104842b0 ??$XML_ElementList@UTCameraControlBlenderData@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCameraControlBlenderData@@@@H@Z // FUNCTION: SHH360 0x824d2938
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TCameraControlBlenderData>(TXMLPropertyFormatter&, char const*, TArray<TCameraControlBlenderData>&, int);
-// FUNCTION: SHH 0x10484400 ??$XML_ElementList@UTCameraControlBlenderData@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCameraControlBlenderData@@@@H@Z // STUB: SHH360 0x824d2a60
+// FUNCTION: SHH 0x10484400 ??$XML_ElementList@UTCameraControlBlenderData@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCameraControlBlenderData@@@@H@Z // FUNCTION: SHH360 0x824d2a60
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TCameraControlBlenderData>(TXMLPropertyFormatter&, char const*, TArray<TCameraControlBlenderData>&, int);
 // FUNCTION: SHH 0x10485140 ??1?$TProperty_GroupList@UTCameraControlBlenderData@@@@UAE@XZ // FUNCTION: SHH360 0x824ce4d8
 template TProperty_GroupList<TCameraControlBlenderData>::~TProperty_GroupList();
@@ -3029,7 +3029,7 @@ template int TArray<TCameraControlBlenderData>::Add(TCameraControlBlenderData co
 template bool TArray<TCameraControlBlenderData>::Remove(int);
 // FUNCTION: SHH 0x10487390 ??$rtti_cast@U?$TProperty_GroupList@UTCameraControlBlenderData@@@@@@YAPAU?$TProperty_GroupList@UTCameraControlBlenderData@@@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x824cd080
 template TProperty_GroupList<TCameraControlBlenderData>* rtti_cast<TProperty_GroupList<TCameraControlBlenderData> >(TRTTI*);
-// FUNCTION: SHH 0x104879b0 ?Expand@?$TArray@UTCameraControlBlenderData@@@@AAEXH@Z // STUB: SHH360 0x824cd320
+// FUNCTION: SHH 0x104879b0 ?Expand@?$TArray@UTCameraControlBlenderData@@@@AAEXH@Z // FUNCTION: SHH360 0x824cd320
 template void TArray<TCameraControlBlenderData>::Expand(int);
 // FUNCTION: SHH 0x10487a50 ?MoveToNewBuffer@?$TArray@UTCameraControlBlenderData@@@@AAEXXZ // FUNCTION: SHH360 0x824cc2a8
 template void TArray<TCameraControlBlenderData>::MoveToNewBuffer();

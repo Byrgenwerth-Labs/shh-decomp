@@ -731,7 +731,7 @@ void TProperty_DropIDList::InitProperty(const TProperty* pProperty) // FUNCTION:
 	SetConstraints(pSource->dChoose);
 }
 
-bool TProperty_DropIDList::Equals(const TProperty* pProperty, bool bCompareDesc) const // FUNCTION: SHH 0x100edce0 // STUB: SHH360 0x82c38148
+bool TProperty_DropIDList::Equals(const TProperty* pProperty, bool bCompareDesc) const // FUNCTION: SHH 0x100edce0 // FUNCTION: SHH360 0x82c38148
 {
 	bool bEqual = false;
 	if (TProperty::Equals(pProperty, bCompareDesc))
@@ -805,7 +805,7 @@ void TProperty_DropIDList::SerializeList(TArchive& aArchive, TArray<int>& aDataA
 		SerializeItem(aArchive, aDataArray[i]);
 
 }
-void TProperty_DropIDList::SerializeItem(TArchive& aArchive, int& nData) // FUNCTION: SHH 0x100ee110 // STUB: SHH360 0x82c38358
+void TProperty_DropIDList::SerializeItem(TArchive& aArchive, int& nData) // FUNCTION: SHH 0x100ee110 // FUNCTION: SHH360 0x82c38358
 {
 	if (aArchive.IsReading())
 	{
@@ -870,7 +870,7 @@ void TProperty_StringDropIDList::InitProperty(const TProperty* pProperty) // FUN
 	SetConstraints(pSource->dChoose);
 }
 
-bool TProperty_StringDropIDList::Equals(const TProperty* pProperty, bool bCompareDesc) const // FUNCTION: SHH 0x100ee6b0 // STUB: SHH360 0x82c38668
+bool TProperty_StringDropIDList::Equals(const TProperty* pProperty, bool bCompareDesc) const // FUNCTION: SHH 0x100ee6b0 // FUNCTION: SHH360 0x82c38668
 {
 	bool bEqual = false;
 	if (TProperty::Equals(pProperty, bCompareDesc))
@@ -2154,7 +2154,7 @@ void TProperty_EngineResource::RemapResource(TString& strData) // FUNCTION: SHH 
 // FUNCTION: SHH 0x100f5330 ??_E?$TPropertyTemplateBase@UTProperty_LongIDString@@UTIDString@@UTProperty@@U2@@@UAEPAXI@Z // FUNCTION: SHH360 0x82c361d0
 // FUNCTION: SHH 0x100f5370 ??4?$TArray@PBD@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82c3c3d8
 // FUNCTION: SHH 0x100f5450 ?Idx@?$TArray@PBD@@QBEHABQBD@Z // FUNCTION: SHH360 0x82c36220
-// FUNCTION: SHH 0x100f54b0 ?Idx@?$TArray@UTIDString@@@@QBEHABUTIDString@@@Z // STUB: SHH360 0x82c36268
+// FUNCTION: SHH 0x100f54b0 ?Idx@?$TArray@UTIDString@@@@QBEHABUTIDString@@@Z // FUNCTION: SHH360 0x82c36268
 // FUNCTION: SHH 0x100f5520 ?Add@?$TArray@PAUTProperty_Group@@@@QAEHABQAUTProperty_Group@@@Z // FUNCTION: SHH360 0x82c3b918
 // FUNCTION: SHH 0x100f5680 ?Add@?$TArray@UTControllerHandler@@@@QAEHABUTControllerHandler@@@Z // FUNCTION: SHH360 0x82c3c020
 // FUNCTION: SHH 0x100f5810 ?Clear@?$TArray@U?$TControllerInterface@HX@@@@QAEXXZ // FUNCTION: SHH360 0x82c3b130
@@ -2164,11 +2164,11 @@ void TProperty_EngineResource::RemapResource(TString& strData) // FUNCTION: SHH 
 // FUNCTION: SHH 0x100f5b20 ?At@?$TArray@H@@QBEABHH@Z
 // FUNCTION: SHH 0x100f5c10 ?At@?$TArray@PAUTProperty_FlagBit@@@@QBEABQAUTProperty_FlagBit@@H@Z // FUNCTION: SHH360 0x82c36318
 // FUNCTION: SHH 0x100f5d00 ?At@?$TArray@PAUTProperty_Group@@@@QBEABQAUTProperty_Group@@H@Z // FUNCTION: SHH360 0x82c363a0
-// FUNCTION: SHH 0x100f5df0 ?Expand@?$TArray@PAUTProperty_Group@@@@AAEXH@Z // STUB: SHH360 0x82c3b178
+// FUNCTION: SHH 0x100f5df0 ?Expand@?$TArray@PAUTProperty_Group@@@@AAEXH@Z // FUNCTION: SHH360 0x82c3b178
 // FUNCTION: SHH 0x100f5e90 ?MoveToNewBuffer@?$TArray@PAUTProperty_Group@@@@AAEXXZ // FUNCTION: SHH360 0x82c3acc8
 // FUNCTION: SHH 0x100f5f40 ?At@?$TArray@UTControllerHandler@@@@QAEAAUTControllerHandler@@H@Z // FUNCTION: SHH360 0x82c36428
 // FUNCTION: SHH 0x100f6030 ?At@?$TArray@UTControllerHandler@@@@QBEABUTControllerHandler@@H@Z
-// FUNCTION: SHH 0x100f6120 ?Expand@?$TArray@UTControllerHandler@@@@AAEXH@Z // STUB: SHH360 0x82c3b9f8
+// FUNCTION: SHH 0x100f6120 ?Expand@?$TArray@UTControllerHandler@@@@AAEXH@Z // FUNCTION: SHH360 0x82c3b9f8
 // FUNCTION: SHH 0x100f61c0 ?MoveToNewBuffer@?$TArray@UTControllerHandler@@@@AAEXXZ // FUNCTION: SHH360 0x82c3b220
 // FUNCTION: SHH 0x100f6240 ??$Add@PBQBD@?$TArray@PBD@@QAEXPBQBD0@Z // FUNCTION: SHH360 0x82c3baa0
 // FUNCTION: SHH 0x100f6280 ?SetAllocLength@?$TArray@PAUTProperty_Group@@@@QAEXH@Z // FUNCTION: SHH360 0x82c3ad58

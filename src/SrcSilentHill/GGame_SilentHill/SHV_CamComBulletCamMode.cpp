@@ -362,7 +362,7 @@ template void TArray<TCamComBulletCamMode::TDeathCamPos*>::OnHeapReset();
 template TCamComBulletCamMode::TDeathCamPos*& TArray<TCamComBulletCamMode::TDeathCamPos*>::At(int);
 // FUNCTION: SHH 0x10d03780 ?Add@?$TArray@PAUTDeathCamPos@TCamComBulletCamMode@@@@QAEHABQAUTDeathCamPos@TCamComBulletCamMode@@@Z // FUNCTION: SHH360 0x82a5e008
 template int TArray<TCamComBulletCamMode::TDeathCamPos*>::Add(TCamComBulletCamMode::TDeathCamPos* const&);
-// FUNCTION: SHH 0x10d038e0 ?Expand@?$TArray@PAUTDeathCamPos@TCamComBulletCamMode@@@@AAEXH@Z // STUB: SHH360 0x82a5df00
+// FUNCTION: SHH 0x10d038e0 ?Expand@?$TArray@PAUTDeathCamPos@TCamComBulletCamMode@@@@AAEXH@Z // FUNCTION: SHH360 0x82a5df00
 template void TArray<TCamComBulletCamMode::TDeathCamPos*>::Expand(int);
 // FUNCTION: SHH 0x10d03980 ?MoveToNewBuffer@?$TArray@PAUTDeathCamPos@TCamComBulletCamMode@@@@AAEXXZ // FUNCTION: SHH360 0x82a5db00
 template void TArray<TCamComBulletCamMode::TDeathCamPos*>::MoveToNewBuffer();
@@ -376,11 +376,11 @@ template void TArray<TCamComBulletCamMode::TDeathCamPos*>::Erase(TCamComBulletCa
 // FUNCTION: SHH 0x10d027f0 ??0TCameraInterpPFF@@QAE@XZ // FUNCTION: SHH360 0x82a5ce68
 // FUNCTION: SHH 0x10d02a00 ??1TCameraInterpPFF@@QAE@XZ // FUNCTION: SHH360 0x82a5cb70
 
-// FUNCTION: SHH 0x10d02e90 ??$XML_ElementInstanceList@UTDeathCamPos@TCamComBulletCamMode@@UTDeathCamPositionController@@@TXMLPropertyFormatter@@QAEXABUTDeathCamPositionController@@AAU?$TArray@PAUTDeathCamPos@TCamComBulletCamMode@@@@H@Z // STUB: SHH360 0x82a5e7c8
+// FUNCTION: SHH 0x10d02e90 ??$XML_ElementInstanceList@UTDeathCamPos@TCamComBulletCamMode@@UTDeathCamPositionController@@@TXMLPropertyFormatter@@QAEXABUTDeathCamPositionController@@AAU?$TArray@PAUTDeathCamPos@TCamComBulletCamMode@@@@H@Z // FUNCTION: SHH360 0x82a5e7c8
 // FUNCTION: SHH 0x10d02ff0 ??$rtti_cast@UIAlex@@@@YAPAUIAlex@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82a5cf78
 // FUNCTION: SHH 0x10d03190 ??$XML_ElementInstanceList@UTDeathCamPos@TCamComBulletCamMode@@UTDeathCamPositionController@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTDeathCamPositionController@@AAU?$TArray@PAUTDeathCamPos@TCamComBulletCamMode@@@@H@Z // FUNCTION: SHH360 0x82a5e300
 // FUNCTION: SHH 0x10d03350 ??$XML_ElementInstanceList@UTDeathCamPos@TCamComBulletCamMode@@UTDeathCamPositionController@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTDeathCamPositionController@@AAU?$TArray@PAUTDeathCamPos@TCamComBulletCamMode@@@@H@Z // FUNCTION: SHH360 0x82a5e3b0
-// FUNCTION: SHH 0x10d03470 ??$XML_ElementInstanceList@UTDeathCamPos@TCamComBulletCamMode@@UTDeathCamPositionController@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTDeathCamPositionController@@AAU?$TArray@PAUTDeathCamPos@TCamComBulletCamMode@@@@H@Z // STUB: SHH360 0x82a5e468
+// FUNCTION: SHH 0x10d03470 ??$XML_ElementInstanceList@UTDeathCamPos@TCamComBulletCamMode@@UTDeathCamPositionController@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTDeathCamPositionController@@AAU?$TArray@PAUTDeathCamPos@TCamComBulletCamMode@@@@H@Z // FUNCTION: SHH360 0x82a5e468
 // FUNCTION: SHH 0x10d03660 ??$XML_ElementInstanceList@UTDeathCamPos@TCamComBulletCamMode@@UTDeathCamPositionController@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTDeathCamPositionController@@AAU?$TArray@PAUTDeathCamPos@TCamComBulletCamMode@@@@H@Z // FUNCTION: SHH360 0x82a5e668
 
 // FUNCTION: SHH 0x10d021e0 static ValidateName

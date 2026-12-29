@@ -1,7 +1,7 @@
 #include "SHV_IInvestigationPuzCtlrObjPlace.h"
 #include "../../SrcCore/GCore/GObjects/InstanceManager.h"
 #include "StdDynArray.hpp"
-INSTANCE_IMPLEMENT(IInvestigationPuzzle_ObjPlacement, IInvestigationPuzzleController) // FUNCTION: SHH 0x10e8b900 // FUNCTION: SHH 0x10e8b910 // FUNCTION: SHH 0x10e8b920 // FUNCTION: SHH 0x10e8b930 // FUNCTION: SHH 0x10e8b940 // FUNCTION: SHH360 0x82b6b5e0 // FUNCTION: SHH360 0x82b6b5f0 // FUNCTION: SHH360 0x82b6b600 // FUNCTION: SHH360 0x82b6b608 // STUB: SHH360 0x82b6b618
+INSTANCE_IMPLEMENT(IInvestigationPuzzle_ObjPlacement, IInvestigationPuzzleController) // FUNCTION: SHH 0x10e8b900 // FUNCTION: SHH 0x10e8b910 // FUNCTION: SHH 0x10e8b920 // FUNCTION: SHH 0x10e8b930 // FUNCTION: SHH 0x10e8b940 // FUNCTION: SHH360 0x82b6b5e0 // FUNCTION: SHH360 0x82b6b5f0 // FUNCTION: SHH360 0x82b6b600 // FUNCTION: SHH360 0x82b6b608 // FUNCTION: SHH360 0x82b6b618
 
 void IInvestigationPuzzle_ObjPlacement::Prop_Serialize() // FUNCTION: SHH 0x10e8b980 // FUNCTION: SHH360 0x82b6b648
 {
@@ -12,4 +12,4 @@ void IInvestigationPuzzle_ObjPlacement::Prop_Serialize() // FUNCTION: SHH 0x10e8
 // FUNCTION: SHH 0x10e8bb40 ?GetTypeInfo@?$TScriptDefTemplate@UIInvestigationPuzzle_ObjPlacement@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b6b7c0
 // FUNCTION: SHH 0x10e8bb70 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_ObjPlacement@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b6b7f8
 // FUNCTION: SHH 0x10e8be80 ??_EIInvestigationPuzzle_ObjPlacement@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e8bec0 ??_G?$TScriptDefTemplate@UIInvestigationPuzzle_ObjPlacement@@@@UAEPAXI@Z // STUB: SHH360 0x82b6b770
+// FUNCTION: SHH 0x10e8bec0 ??_G?$TScriptDefTemplate@UIInvestigationPuzzle_ObjPlacement@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b6b770

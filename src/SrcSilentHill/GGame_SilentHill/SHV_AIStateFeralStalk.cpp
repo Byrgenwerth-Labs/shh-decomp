@@ -359,7 +359,7 @@ void TAIStateFeralStalk::StalkEnemy() // FUNCTION: SHH 0x10df7ac0 // STUB: SHH36
 
 
 
-bool TAIStateFeralStalk::IsStalkDirectionValid(const TVector& origin, const TVector& dir, float height, float length) // FUNCTION: SHH 0x10df8160 // STUB: SHH360 0x82b0a428
+bool TAIStateFeralStalk::IsStalkDirectionValid(const TVector& origin, const TVector& dir, float height, float length) // FUNCTION: SHH 0x10df8160 // FUNCTION: SHH360 0x82b0a428
 {
 	if (!Parent::IsStalkDirectionValid(origin, dir, height, length))
 	{
@@ -458,6 +458,6 @@ void TAIStateFeralStalk::DebugText(TArray<TString>& debugText, TAI* pAI) const /
 
 
 // FUNCTION: SHH 0x10df8ca0 ??_GTAIStateFeralStalk@@UAEPAXI@Z // FUNCTION: SHH360 0x82b09eb0
-// FUNCTION: SHH 0x10df8ce0 ?GetCustomField@TXMLCustomFieldContainer@@QAEPBUTXMLCustomField@@ABUTIDString@@@Z // STUB: SHH360 0x82b0a748
+// FUNCTION: SHH 0x10df8ce0 ?GetCustomField@TXMLCustomFieldContainer@@QAEPBUTXMLCustomField@@ABUTIDString@@@Z // FUNCTION: SHH360 0x82b0a748
 // FUNCTION: SHH 0x10df8da0 ?GetAsRef@?$TMap@IUTXMLCustomField@@@@QAEAAUTXMLCustomField@@ABI@Z // FUNCTION: SHH360 0x82b0a5e8
 // FUNCTION: SHH 0x115d65a0 ??__Fs_default@?1??GetAsRef@?$TMap@IUTXMLCustomField@@@@QAEAAUTXMLCustomField@@ABI@Z@YAXXZ // FUNCTION: SHH360 0x832e06d0

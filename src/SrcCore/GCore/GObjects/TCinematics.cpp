@@ -626,7 +626,7 @@ bool TCinematics::SerializePersistentData(TArchive& aArchive) // FUNCTION: SHH 0
 // FUNCTION: SHH 0x107b40a0 ?SetLength@?$TArray@PAUTCinematic@@@@QAEXHABQAUTCinematic@@@Z // FUNCTION: SHH360 0x826f6278
 // FUNCTION: SHH 0x107b41a0 ?At@?$TArray@PAUTCinematic@@@@QBEABQAUTCinematic@@H@Z // FUNCTION: SHH360 0x826f46e8
 // FUNCTION: SHH 0x107b4290 ?Erase@?$TArray@PAUTCinematic@@@@QAEXPAPAUTCinematic@@0@Z // FUNCTION: SHH360 0x826f5a48
-// FUNCTION: SHH 0x107b4370 ?Expand@?$TArray@PAUTCinematic@@@@AAEXH@Z // STUB: SHH360 0x826f5ff8
+// FUNCTION: SHH 0x107b4370 ?Expand@?$TArray@PAUTCinematic@@@@AAEXH@Z // FUNCTION: SHH360 0x826f5ff8
 // FUNCTION: SHH 0x107b4410 ?MoveToNewBuffer@?$TArray@PAUTCinematic@@@@AAEXXZ // FUNCTION: SHH360 0x826f5af0
 // FUNCTION: SHH 0x107b4580 ?SetAllocLength@?$TArray@PAUTCinematic@@@@QAEXH@Z // FUNCTION: SHH360 0x826f5b80
 // FUNCTION: SHH 0x107b4730 ?Allocate@?$TArray@PAUTCinematic@@@@CAPAPAUTCinematic@@H@Z // FUNCTION: SHH360 0x826f4778

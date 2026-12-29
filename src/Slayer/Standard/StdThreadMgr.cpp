@@ -257,7 +257,7 @@ const char* TThreadManager::GetThreadNameByIndex(int threadIndex) // FUNCTION: S
 // FUNCTION: SHH 0x10cbc4f0 ?Reset@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@QAEXXZ // FUNCTION: SHH360 0x827e83e0
 // FUNCTION: SHH 0x10cbc5a0 ?Add@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@QAEHABQ6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@Z // FUNCTION: SHH360 0x827e8b20
 // FUNCTION: SHH 0x10cbc700 ?At@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@QAEAAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@ZH@Z // FUNCTION: SHH360 0x827e8018
-// FUNCTION: SHH 0x10cbc7f0 ?Expand@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@AAEXH@Z // STUB: SHH360 0x827e8728
+// FUNCTION: SHH 0x10cbc7f0 ?Expand@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@AAEXH@Z // FUNCTION: SHH360 0x827e8728
 // FUNCTION: SHH 0x10cbc890 ?MoveToNewBuffer@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@AAEXXZ // FUNCTION: SHH360 0x827e8500
 // FUNCTION: SHH 0x10cbc940 ?SetAllocLength@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@QAEXH@Z // FUNCTION: SHH360 0x827e8590
 // FUNCTION: SHH 0x10cbcaf0 ?Allocate@?$TArray@P6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@Z@@CAPAP6AXABUTThreadInfo@@W4eThreadManagerNotifyType@@@ZH@Z // FUNCTION: SHH360 0x827e80a0

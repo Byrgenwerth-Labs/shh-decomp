@@ -490,7 +490,7 @@ void TRndPlaybackInterface::RenderIntoBackBuffer() // FUNCTION: SHH 0x1117b6f0 /
 // FUNCTION: SHH 0x1117c4f0 ?FreeNode@?$THash@PAUTRndPlaybackInterface@@@@IAEXPAUTHashNode@1@@Z // FUNCTION: SHH360 0x82998618
 // FUNCTION: SHH 0x1117c580 ?At@?$TArray@PAUTRndPlaybackInterface@@@@QAEAAPAUTRndPlaybackInterface@@H@Z // FUNCTION: SHH360 0x829986c0
 // FUNCTION: SHH 0x1117c670 ?Add@?$TArray@PAUTRndPlaybackInterface@@@@QAEHABQAUTRndPlaybackInterface@@@Z // FUNCTION: SHH360 0x8299a378
-// FUNCTION: SHH 0x1117c7d0 ?Expand@?$TArray@PAUTRndPlaybackInterface@@@@AAEXH@Z // STUB: SHH360 0x8299a048
+// FUNCTION: SHH 0x1117c7d0 ?Expand@?$TArray@PAUTRndPlaybackInterface@@@@AAEXH@Z // FUNCTION: SHH360 0x8299a048
 // FUNCTION: SHH 0x1117c870 ?MoveToNewBuffer@?$TArray@PAUTRndPlaybackInterface@@@@AAEXXZ // FUNCTION: SHH360 0x82999c88
 // FUNCTION: SHH 0x1117c920 ?SetAllocLength@?$TArray@PAUTRndPlaybackInterface@@@@QAEXH@Z // FUNCTION: SHH360 0x82999d18
 // FUNCTION: SHH 0x1117cad0 ?Allocate@?$TArray@PAUTRndPlaybackInterface@@@@CAPAPAUTRndPlaybackInterface@@H@Z // FUNCTION: SHH360 0x82998770

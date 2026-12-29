@@ -168,7 +168,7 @@ public: TRndRenderableType GetRenderableType() const { return m_type; }
 	void VisualHint_RemoveLights() { RemoveVisualHintFromMaterial(TResource<TRndMaterial>::Null, (eRndVisualHintType)1); RemoveVisualHintFromMaterial(TResource<TRndMaterial>::Null, (eRndVisualHintType)13); }
 	void VisualHint_RemoveTexture(const TResource<TRndMaterial>&);
 	virtual bool IsCurrentlyVisibleToCamera() const;
-	void SetReplacementReflectionPlaneName(const TIDString& replacementPlaneName) { m_replacementReflectionPlaneName = replacementPlaneName; if (m_replacementReflectionPlaneName.IsEmpty()) m_pReflectionPlane = 0; } // FUNCTION: SHH 0x10e40c60 // STUB: SHH360 0x82b35848
+	void SetReplacementReflectionPlaneName(const TIDString& replacementPlaneName) { m_replacementReflectionPlaneName = replacementPlaneName; if (m_replacementReflectionPlaneName.IsEmpty()) m_pReflectionPlane = 0; } // FUNCTION: SHH 0x10e40c60 // FUNCTION: SHH360 0x82b35848
 	virtual bool RemoveFromAllRenderLists();
 	virtual void MarkForDeletion();
 };
@@ -243,7 +243,7 @@ inline TRndRenderable::TRndRenderable() // FUNCTION: SHH 0x10fe9610 // STUB: SHH
 	}
 }
 
-inline void TRndRenderable::VisualHintSanityCheck() // FUNCTION: SHH 0x10fe9c50 // STUB: SHH360 0x82826398
+inline void TRndRenderable::VisualHintSanityCheck() // FUNCTION: SHH 0x10fe9c50 // FUNCTION: SHH360 0x82826398
 {
 	for (int iThread = 0; iThread < TRndVisualHintManager::RND_VISUALHINT_THREAD_BUFFER_COUNT; iThread++)
 	{
@@ -300,13 +300,13 @@ public:
 	void SetBoundBox(const TBoundBox& bound) { const unsigned int threadIdx = 0; m_boundBox[threadIdx] = bound; m_stateFlags[threadIdx] += 0x400000; AddStateFlag(0x80, threadIdx); }
 };
 
-inline void TRndStaticRenderable::ClearSceneManagementFlags() // FUNCTION: SHH 0x10fe9110 // STUB: SHH360 0x82828738
+inline void TRndStaticRenderable::ClearSceneManagementFlags() // FUNCTION: SHH 0x10fe9110 // FUNCTION: SHH360 0x82828738
 {
 	m_smFlags.SetBits(0);
 }
 
 // State flag 0x80 is set for every static renderable; its name is not recorded.
-inline TRndStaticRenderable::TRndStaticRenderable() // FUNCTION: SHH 0x10fe93b0 // STUB: SHH360 0x828285f0
+inline TRndStaticRenderable::TRndStaticRenderable() // FUNCTION: SHH 0x10fe93b0 // FUNCTION: SHH360 0x828285f0
 {
 	m_smFlags = 0;
 	m_lodBitField = 0xffffffff;
@@ -367,7 +367,7 @@ public:
 
 // State flags 0x8, 0x10 and 0x1000000 are set for every dynamic renderable; their names are not recorded.
 
-inline TRndDynamicRenderable::TRndDynamicRenderable() // FUNCTION: SHH 0x10fe9180 // STUB: SHH360 0x828287b0
+inline TRndDynamicRenderable::TRndDynamicRenderable() // FUNCTION: SHH 0x10fe9180 // FUNCTION: SHH360 0x828287b0
 {
 	m_pBoneData = 0;
 	m_pBlendShapeData = 0;
@@ -427,7 +427,7 @@ inline bool TRndRenderable::IsZPrePassable()
 // (lines 218-586). Retail emits them with the vtables in rndParticleSynthImplement.obj.
 inline void TRndRenderable::Render() {} // FUNCTION: SHH 0x10fe9380 // FUNCTION: SHH360 0x828271e8
 
-inline void TRndRenderable::MapUnloadCleanup() // FUNCTION: SHH 0x10fe8d50 // STUB: SHH360 0x828271f0
+inline void TRndRenderable::MapUnloadCleanup() // FUNCTION: SHH 0x10fe8d50 // FUNCTION: SHH360 0x828271f0
 {
 	for (int iThread = 0; iThread < TRndVisualHintManager::RND_VISUALHINT_THREAD_BUFFER_COUNT; iThread++)
 		m_visualHints[iThread].OnMapUnload();
@@ -435,7 +435,7 @@ inline void TRndRenderable::MapUnloadCleanup() // FUNCTION: SHH 0x10fe8d50 // ST
 
 inline void TRndRenderable::PrepareRender() {} // FUNCTION: SHH 0x10fe9390 // FUNCTION: SHH360 0x82827240
 
-inline void TRndRenderable::AddVisualHintToMaterial(const TResource<TRndMaterial>& pMaterial, TRndVisualHint* pHint) // FUNCTION: SHH 0x10fe8da0 // STUB: SHH360 0x828281d8
+inline void TRndRenderable::AddVisualHintToMaterial(const TResource<TRndMaterial>& pMaterial, TRndVisualHint* pHint) // FUNCTION: SHH 0x10fe8da0 // FUNCTION: SHH360 0x828281d8
 {
 	enum { HAS_VISUAL_HINTS = 0x200000 };
 	m_visualHints[RndThreadIndex()].Add(pHint);
@@ -464,14 +464,14 @@ inline void TRndRenderable::SynchronizeForMultiThreading() // FUNCTION: SHH 0x10
 	m_visualHints[1].SynchronizeForMultiThreading(m_visualHints[0]);
 #endif
 }
-inline void TRndRenderable::SetReflectionPlane(TRndReflectionPlane* plane) { m_pReflectionPlane = plane; } // FUNCTION: SHH 0x10fe8f20 // STUB: SHH360 0x82827358
-inline void TRndRenderable::AddAndRemoveStateFlag(unsigned int addFlag, unsigned int removeFlag, const unsigned int threadIndex) // FUNCTION: SHH 0x10fe8f40 // STUB: SHH360 0x828274f8
+inline void TRndRenderable::SetReflectionPlane(TRndReflectionPlane* plane) { m_pReflectionPlane = plane; } // FUNCTION: SHH 0x10fe8f20 // FUNCTION: SHH360 0x82827358
+inline void TRndRenderable::AddAndRemoveStateFlag(unsigned int addFlag, unsigned int removeFlag, const unsigned int threadIndex) // FUNCTION: SHH 0x10fe8f40 // FUNCTION: SHH360 0x828274f8
 {
 	m_stateFlags[threadIndex] -= removeFlag;
 	m_stateFlags[threadIndex] += addFlag;
 }
-inline void TRndRenderable::AddStateFlag(unsigned int flag, const unsigned int threadIndex) { m_stateFlags[threadIndex] += flag; } // FUNCTION: SHH 0x10fe8fa0 // STUB: SHH360 0x82827560
-inline void TRndRenderable::RemoveStateFlag(unsigned int flag, const unsigned int threadIndex) { m_stateFlags[threadIndex] -= flag; } // FUNCTION: SHH 0x10fe8fe0 // STUB: SHH360 0x82827598
+inline void TRndRenderable::AddStateFlag(unsigned int flag, const unsigned int threadIndex) { m_stateFlags[threadIndex] += flag; } // FUNCTION: SHH 0x10fe8fa0 // FUNCTION: SHH360 0x82827560
+inline void TRndRenderable::RemoveStateFlag(unsigned int flag, const unsigned int threadIndex) { m_stateFlags[threadIndex] -= flag; } // FUNCTION: SHH 0x10fe8fe0 // FUNCTION: SHH360 0x82827598
 // Flag names come from the X360 helper names; the flag values from the PC constructors that call them.
 inline void TRndRenderable::ClearCalcRadianceAndLightingFlag() { RemoveStateFlag(0x10, 0); }
 inline void TRndRenderable::SetDisableRadianceGridFlag() { AddStateFlag(0x20, 0); }
@@ -858,7 +858,7 @@ inline void TRndDynamicRenderable::SetWorldTransform(const TMatrix4& worldTransf
 
 inline TMatrix4* TRndDynamicRenderable::GetBoneMatrices() const { ASSERT(m_pBoneData); return m_pBoneData->m_pBoneMatrices[RndThreadIndex()]; }
 #include "../VisualHints/RndVisualHint_RainSplash.h"
-inline void TRndRenderable::VisualHintPersist_WeatherData(const TVector& gridCenter, const TVector2& offset) // FUNCTION: SHH 0x11184c00 // STUB: SHH360 0x829a1378
+inline void TRndRenderable::VisualHintPersist_WeatherData(const TVector& gridCenter, const TVector2& offset) // FUNCTION: SHH 0x11184c00 // FUNCTION: SHH360 0x829a1378
 {
 	m_visualHints[RndThreadIndex()].Add(new TRndVisualHintP_WeatherData(gridCenter, offset));
 }

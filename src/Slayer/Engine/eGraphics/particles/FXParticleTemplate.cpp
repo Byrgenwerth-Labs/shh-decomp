@@ -35,7 +35,7 @@ int TFXParticleBasic::s_nFixedParticleCount;
 
 
 
-TFXParticleCreationParams::TFXParticleCreationParams() // FUNCTION: SHH 0x11013f00 // STUB: SHH360 0x82844a70
+TFXParticleCreationParams::TFXParticleCreationParams() // FUNCTION: SHH 0x11013f00 // FUNCTION: SHH360 0x82844a70
 {
 	enum { MODULATE_RANGE = 2 };
 	m_ColorTable[0].Set(255, 255, 255, 255);
@@ -50,7 +50,7 @@ TFXParticleCreationParams::~TFXParticleCreationParams() // FUNCTION: SHH 0x11014
 {
 }
 
-void TFXParticleCreationParams::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x110140b0 // STUB: SHH360 0x82843380
+void TFXParticleCreationParams::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x110140b0 // FUNCTION: SHH360 0x82843380
 {
 	m_ParticleLifespan.Serialize(aArchive);
 	m_Velocity.Serialize(aArchive);
@@ -116,7 +116,7 @@ void TFXParticleCreationParams::Serialize(TArchive& aArchive) // FUNCTION: SHH 0
 
 
 
-TFXParticleLivingParams::TFXParticleLivingParams() // FUNCTION: SHH 0x110142f0 // STUB: SHH360 0x82844c48
+TFXParticleLivingParams::TFXParticleLivingParams() // FUNCTION: SHH 0x110142f0 // FUNCTION: SHH360 0x82844c48
 {
 	m_bUseEndColor = false;
 	m_EndColor.r = 0;
@@ -144,7 +144,7 @@ TFXParticleLivingParams::~TFXParticleLivingParams() // FUNCTION: SHH 0x11014600 
 {
 }
 
-void TFXParticleLivingParams::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11014610 // STUB: SHH360 0x82843598
+void TFXParticleLivingParams::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x11014610 // FUNCTION: SHH360 0x82843598
 {
 	m_Alpha.Serialize(aArchive);
 	m_Size.Serialize(aArchive);
@@ -389,7 +389,7 @@ void TFXParticleTemplate::Setup() // FUNCTION: SHH 0x11015120 // FUNCTION: SHH36
 	TResourceManager::RegisterAssetType(RESOURCETYPE_PARTICLE_TEMPLATE, false, ResourceSerialize, 0, ResourceFree, 0, Resource_GetDependencies, 0);
 }
 
-bool TFXParticleTemplate::PreCache() // FUNCTION: SHH 0x11015150 // STUB: SHH360 0x82845388
+bool TFXParticleTemplate::PreCache() // FUNCTION: SHH 0x11015150 // FUNCTION: SHH360 0x82845388
 {
 	m_TextureName.Path_GetName();
 	IStandard->base.pIF->Res()->PreCache(m_TextureName, RESOURCETYPE_TEXTURE, 0);

@@ -623,11 +623,11 @@ template void TArray<const TOctTreeNode*>::SetAllocLength(int);
 // FUNCTION: SHH 0x100a1af0 ?At@?$TArray@PAUTOctTreeDataInterface@@@@QAEAAPAUTOctTreeDataInterface@@H@Z // FUNCTION: SHH360 0x82c06790
 // FUNCTION: SHH 0x100a1be0 ?At@?$TArray@PAUTOctTreeDataInterface@@@@QBEABQAUTOctTreeDataInterface@@H@Z // FUNCTION: SHH360 0x82c06818
 // FUNCTION: SHH 0x100a1cd0 ?Erase@?$TArray@PAUTOctTreeDataInterface@@@@QAEXPAPAUTOctTreeDataInterface@@0@Z // FUNCTION: SHH360 0x82c07548
-// FUNCTION: SHH 0x100a1db0 ?Expand@?$TArray@PAUTOctTreeDataInterface@@@@AAEXH@Z // STUB: SHH360 0x82c07958
+// FUNCTION: SHH 0x100a1db0 ?Expand@?$TArray@PAUTOctTreeDataInterface@@@@AAEXH@Z // FUNCTION: SHH360 0x82c07958
 // FUNCTION: SHH 0x100a1e50 ?Allocate@?$TArray@PAUTOctTreeDataInterface@@@@CAPAPAUTOctTreeDataInterface@@H@Z // FUNCTION: SHH360 0x82c068a0
 // FUNCTION: SHH 0x100a1ea0 ?MoveToNewBuffer@?$TArray@PAUTOctTreeDataInterface@@@@AAEXXZ // FUNCTION: SHH360 0x82c075f0
 // FUNCTION: SHH 0x100a1f50 ??$Add@PBQAUTOctTreeDataInterface@@@?$TArray@PAUTOctTreeDataInterface@@@@QAEXPBQAUTOctTreeDataInterface@@0@Z // FUNCTION: SHH360 0x82c07c68
-// FUNCTION: SHH 0x100a1f90 ?Expand@?$TArray@PBUTOctTreeNode@@@@AAEXH@Z // STUB: SHH360 0x82c07a00
+// FUNCTION: SHH 0x100a1f90 ?Expand@?$TArray@PBUTOctTreeNode@@@@AAEXH@Z // FUNCTION: SHH360 0x82c07a00
 // FUNCTION: SHH 0x100a2030 ?MoveToNewBuffer@?$TArray@PBUTOctTreeNode@@@@AAEXXZ // FUNCTION: SHH360 0x82c07680
 // FUNCTION: SHH 0x100a20e0 ?SetAllocLength@?$TArray@PBUTOctTreeNode@@@@QAEXH@Z // FUNCTION: SHH360 0x82c07710
 // FUNCTION: SHH 0x100a2290 ?Allocate@?$TArray@PBUTOctTreeNode@@@@CAPAPBUTOctTreeNode@@H@Z // FUNCTION: SHH360 0x82c06938

@@ -66,7 +66,7 @@ void TBoneNameSerializer::TBoneGroup::XML_Serialize(TXMLPropertyFormatter& forma
 	formatter.XML_ElementList("BoneGroupRef", m_boneGroupRefs, 0x7fffffff);
 }
 
-int L_FindBoneGroup(const TIDString& name, const TArray<TBoneNameSerializer::TBoneGroup>& groups) // FUNCTION: SHH 0x10bfefc0 // STUB: SHH360 0x82e987f8
+int L_FindBoneGroup(const TIDString& name, const TArray<TBoneNameSerializer::TBoneGroup>& groups) // FUNCTION: SHH 0x10bfefc0 // FUNCTION: SHH360 0x82e987f8
 {
 	for (int i = 0; i < groups.Length(); i++)
 		if (name == groups[i].m_name)
@@ -205,7 +205,7 @@ template void TArray<TBoneNameSerializer::TBoneGroup const*>::Clear();
 template int TArray<TBoneNameSerializer::TBoneGroup const*>::Add(TBoneNameSerializer::TBoneGroup const* const&);
 // FUNCTION: SHH 0x10c01950 ?At@?$TArray@PBUTBoneGroup@TBoneNameSerializer@@@@QBEABQBUTBoneGroup@TBoneNameSerializer@@H@Z // FUNCTION: SHH360 0x82e97d60
 template TBoneNameSerializer::TBoneGroup const* const& TArray<TBoneNameSerializer::TBoneGroup const*>::At(int)const ;
-// FUNCTION: SHH 0x10c01a40 ?Expand@?$TArray@PBUTBoneGroup@TBoneNameSerializer@@@@AAEXH@Z // STUB: SHH360 0x82e99650
+// FUNCTION: SHH 0x10c01a40 ?Expand@?$TArray@PBUTBoneGroup@TBoneNameSerializer@@@@AAEXH@Z // FUNCTION: SHH360 0x82e99650
 template void TArray<TBoneNameSerializer::TBoneGroup const*>::Expand(int);
 // FUNCTION: SHH 0x10c01ae0 ?MoveToNewBuffer@?$TArray@PBUTBoneGroup@TBoneNameSerializer@@@@AAEXXZ // FUNCTION: SHH360 0x82e99108
 template void TArray<TBoneNameSerializer::TBoneGroup const*>::MoveToNewBuffer();
@@ -258,7 +258,7 @@ template void opt::Destroy<TBoneNameSerializer::TBoneGroup*>(TBoneNameSerializer
 template void TXMLPropertyTextStreamReader::XML_ElementList<TBoneNameSerializer::TBoneRef>(TXMLPropertyFormatter&, char const*, TArray<TBoneNameSerializer::TBoneRef>&, int);
 // FUNCTION: SHH 0x10c01f60 ??$XML_ElementList@UTBoneRef@TBoneNameSerializer@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTBoneRef@TBoneNameSerializer@@@@H@Z // FUNCTION: SHH360 0x82e9aba8
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TBoneNameSerializer::TBoneRef>(TXMLPropertyFormatter&, char const*, TArray<TBoneNameSerializer::TBoneRef>&, int);
-// FUNCTION: SHH 0x10c02080 ??$XML_ElementList@UTBoneRef@TBoneNameSerializer@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTBoneRef@TBoneNameSerializer@@@@H@Z // STUB: SHH360 0x82e9acd0
+// FUNCTION: SHH 0x10c02080 ??$XML_ElementList@UTBoneRef@TBoneNameSerializer@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTBoneRef@TBoneNameSerializer@@@@H@Z // FUNCTION: SHH360 0x82e9acd0
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TBoneNameSerializer::TBoneRef>(TXMLPropertyFormatter&, char const*, TArray<TBoneNameSerializer::TBoneRef>&, int);
 // FUNCTION: SHH 0x10c02250 ??$XML_ElementList@UTBoneGroup@TBoneNameSerializer@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTBoneGroup@TBoneNameSerializer@@@@H@Z // FUNCTION: SHH360 0x82e9bc08
 template void TXMLPropertyTextStreamReader::XML_ElementList<TBoneNameSerializer::TBoneGroup>(TXMLPropertyFormatter&, char const*, TArray<TBoneNameSerializer::TBoneGroup>&, int);
@@ -274,7 +274,7 @@ template void TArray<TBoneNameSerializer::TBoneRef>::OnHeapReset();
 template void opt::Destroy<TBoneNameSerializer::TBoneRef*>(TBoneNameSerializer::TBoneRef*, TBoneNameSerializer::TBoneRef*);
 // FUNCTION: SHH 0x10c02aa0 ??$XML_ElementList@UTBoneGroup@TBoneNameSerializer@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTBoneGroup@TBoneNameSerializer@@@@H@Z // FUNCTION: SHH360 0x82e9ba30
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TBoneNameSerializer::TBoneGroup>(TXMLPropertyFormatter&, char const*, TArray<TBoneNameSerializer::TBoneGroup>&, int);
-// FUNCTION: SHH 0x10c02c00 ??$XML_ElementList@UTBoneGroup@TBoneNameSerializer@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTBoneGroup@TBoneNameSerializer@@@@H@Z // STUB: SHH360 0x82e9b560
+// FUNCTION: SHH 0x10c02c00 ??$XML_ElementList@UTBoneGroup@TBoneNameSerializer@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTBoneGroup@TBoneNameSerializer@@@@H@Z // FUNCTION: SHH360 0x82e9b560
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TBoneNameSerializer::TBoneGroup>(TXMLPropertyFormatter&, char const*, TArray<TBoneNameSerializer::TBoneGroup>&, int);
 // FUNCTION: SHH 0x10c03930 ?SetLength@?$TArray@UTBoneRef@TBoneNameSerializer@@@@QAEXHABUTBoneRef@TBoneNameSerializer@@@Z // FUNCTION: SHH360 0x82e99c00
 template void TArray<TBoneNameSerializer::TBoneRef>::SetLength(int, TBoneNameSerializer::TBoneRef const&);
@@ -290,7 +290,7 @@ template int TArray<TBoneNameSerializer::TBoneRef>::Add(TBoneNameSerializer::TBo
 template void TArray<TBoneNameSerializer::TBoneRef>::Erase(TBoneNameSerializer::TBoneRef*, TBoneNameSerializer::TBoneRef*);
 // FUNCTION: SHH 0x10c04750 ?SetAllocLength@?$TArray@UTBoneRef@TBoneNameSerializer@@@@QAEXH@Z // FUNCTION: SHH360 0x82e997b0
 template void TArray<TBoneNameSerializer::TBoneRef>::SetAllocLength(int);
-// FUNCTION: SHH 0x10c04920 ?Expand@?$TArray@UTBoneRef@TBoneNameSerializer@@@@AAEXH@Z // STUB: SHH360 0x82e99908
+// FUNCTION: SHH 0x10c04920 ?Expand@?$TArray@UTBoneRef@TBoneNameSerializer@@@@AAEXH@Z // FUNCTION: SHH360 0x82e99908
 template void TArray<TBoneNameSerializer::TBoneRef>::Expand(int);
 // FUNCTION: SHH 0x10c04b70 ?Reset@?$TArray@UTBoneGroup@TBoneNameSerializer@@@@QAEXXZ
 template void TArray<TBoneNameSerializer::TBoneGroup>::Reset();
@@ -302,7 +302,7 @@ template int TArray<TBoneNameSerializer::TBoneGroup>::Add(TBoneNameSerializer::T
 template void TArray<TBoneNameSerializer::TBoneGroup>::Erase(TBoneNameSerializer::TBoneGroup*, TBoneNameSerializer::TBoneGroup*);
 // FUNCTION: SHH 0x10c05000 ?SetAllocLength@?$TArray@UTBoneGroup@TBoneNameSerializer@@@@QAEXH@Z // FUNCTION: SHH360 0x82e9b310
 template void TArray<TBoneNameSerializer::TBoneGroup>::SetAllocLength(int);
-// FUNCTION: SHH 0x10c05170 ?Expand@?$TArray@UTBoneGroup@TBoneNameSerializer@@@@AAEXH@Z // STUB: SHH360 0x82e9b428
+// FUNCTION: SHH 0x10c05170 ?Expand@?$TArray@UTBoneGroup@TBoneNameSerializer@@@@AAEXH@Z // FUNCTION: SHH360 0x82e9b428
 template void TArray<TBoneNameSerializer::TBoneGroup>::Expand(int);
 // FUNCTION: SHH 0x10c05490 ??4?$TArray@UTBoneRef@TBoneNameSerializer@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82e9a6b8
 template TArray<TBoneNameSerializer::TBoneRef>& TArray<TBoneNameSerializer::TBoneRef>::operator=(TArray<TBoneNameSerializer::TBoneRef> const&);
@@ -344,26 +344,26 @@ template TArray<TGMBoneGroupFactory::TBoneGroupsEntry>::~TArray();
 
 // FUNCTION: SHH 0x10c05b20 ??$Serialize@UTBoneGroupList@TBoneNameSerializer@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTBoneGroupList@TBoneNameSerializer@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82e9bf48
 template void TXMLPropertyTextStreamWriter::Serialize<TBoneNameSerializer::TBoneGroupList>(TXMLPropertyFormatter&, char const*, TBoneNameSerializer::TBoneGroupList&, TArchive&);
-// FUNCTION: SHH 0x10c00570 ??$XML_ElementList@UTBoneRef@TBoneNameSerializer@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTBoneRef@TBoneNameSerializer@@@@H@Z // STUB: SHH360 0x82e9b150
+// FUNCTION: SHH 0x10c00570 ??$XML_ElementList@UTBoneRef@TBoneNameSerializer@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTBoneRef@TBoneNameSerializer@@@@H@Z // FUNCTION: SHH360 0x82e9b150
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_ElementList<TBoneNameSerializer::TBoneRef>(char const*, TArray<TBoneNameSerializer::TBoneRef>&, int);
-// FUNCTION: SHH 0x10c00770 ??$XML_ElementList@UTBoneGroup@TBoneNameSerializer@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTBoneGroup@TBoneNameSerializer@@@@H@Z // STUB: SHH360 0x82e9be20
+// FUNCTION: SHH 0x10c00770 ??$XML_ElementList@UTBoneGroup@TBoneNameSerializer@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTBoneGroup@TBoneNameSerializer@@@@H@Z // FUNCTION: SHH360 0x82e9be20
 template void TXMLPropertyFormatter::XML_ElementList<TBoneNameSerializer::TBoneGroup>(char const*, TArray<TBoneNameSerializer::TBoneGroup>&, int);
 // FUNCTION: SHH 0x10c02dd0 ??$Res_DeserializeBinary@UTBoneGroupList@TBoneNameSerializer@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82e9c580
 template void* TXMLDataLoader::Res_DeserializeBinary<TBoneNameSerializer::TBoneGroupList>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10c03350 ??$Res_DeserializeText@UTBoneGroupList@TBoneNameSerializer@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82e9c958
 template void* TXMLDataLoader::Res_DeserializeText<TBoneNameSerializer::TBoneGroupList>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10c03e90 ??$XML_DeserializeBinary@UTBoneGroupList@TBoneNameSerializer@@@TXMLPropertyArchiveHandler@@QAE_NAAUTBoneGroupList@TBoneNameSerializer@@AAUTArchive@@@Z // STUB: SHH360 0x82e9c258
+// FUNCTION: SHH 0x10c03e90 ??$XML_DeserializeBinary@UTBoneGroupList@TBoneNameSerializer@@@TXMLPropertyArchiveHandler@@QAE_NAAUTBoneGroupList@TBoneNameSerializer@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82e9c258
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TBoneNameSerializer::TBoneGroupList>(TBoneNameSerializer::TBoneGroupList&, TArchive&);
 // FUNCTION: SHH 0x10c040e0 ??$XML_DeserializeText@UTBoneGroupList@TBoneNameSerializer@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTBoneGroupList@TBoneNameSerializer@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x82e9c890
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TBoneNameSerializer::TBoneGroupList>(char const*, TBoneNameSerializer::TBoneGroupList&, TArchive&, int, TSaxParserInterface*);
 // FUNCTION: SHH 0x10c04210 ??$XML_SerializeBinary@UTBoneGroupList@TBoneNameSerializer@@@TXMLPropertyArchiveHandler@@QAE_NAAUTBoneGroupList@TBoneNameSerializer@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82e9c3e0
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TBoneNameSerializer::TBoneGroupList>(TBoneNameSerializer::TBoneGroupList&, TArchive&);
-// FUNCTION: SHH 0x10c05210 ??$Serialize@UTBoneGroupList@TBoneNameSerializer@@@TXMLPropertyFormatter@@AAEXPBDAAUTBoneGroupList@TBoneNameSerializer@@AAUTArchive@@@Z // STUB: SHH360 0x82e9c090
+// FUNCTION: SHH 0x10c05210 ??$Serialize@UTBoneGroupList@TBoneNameSerializer@@@TXMLPropertyFormatter@@AAEXPBDAAUTBoneGroupList@TBoneNameSerializer@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82e9c090
 template void TXMLPropertyFormatter::Serialize<TBoneNameSerializer::TBoneGroupList>(char const*, TBoneNameSerializer::TBoneGroupList&, TArchive&);
-// FUNCTION: SHH 0x10c05320 ??$XML_DeserializeText@UTBoneGroupList@TBoneNameSerializer@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTBoneGroupList@TBoneNameSerializer@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x82e9c4c0
+// FUNCTION: SHH 0x10c05320 ??$XML_DeserializeText@UTBoneGroupList@TBoneNameSerializer@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTBoneGroupList@TBoneNameSerializer@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x82e9c4c0
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TBoneNameSerializer::TBoneGroupList>(char const*, TBoneNameSerializer::TBoneGroupList&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x10c05c80 ??$Deserialize@UTBoneGroupList@TBoneNameSerializer@@@TXMLPropertyFormatter@@AAEXPBDAAUTBoneGroupList@TBoneNameSerializer@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x82e9c128
+// FUNCTION: SHH 0x10c05c80 ??$Deserialize@UTBoneGroupList@TBoneNameSerializer@@@TXMLPropertyFormatter@@AAEXPBDAAUTBoneGroupList@TBoneNameSerializer@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82e9c128
 template void TXMLPropertyFormatter::Deserialize<TBoneNameSerializer::TBoneGroupList>(char const*, TBoneNameSerializer::TBoneGroupList&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x10c00970 ??$XML_Deserialize@UTBoneGroupList@TBoneNameSerializer@@@TXMLDataLoader@@SA_NPBDAAUTBoneGroupList@TBoneNameSerializer@@ABUTFileName@@_N@Z // STUB: SHH360 0x82e9ca78
 template bool TXMLDataLoader::XML_Deserialize<TBoneNameSerializer::TBoneGroupList>(const char*, TBoneNameSerializer::TBoneGroupList&, const TFileName&, bool);

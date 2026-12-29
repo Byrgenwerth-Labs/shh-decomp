@@ -38,7 +38,7 @@ bool _UI::TUIReticuleScript::ShouldReticuleBeActive() const // FUNCTION: SHH 0x1
 	return StrICmp(TGO::GetCameraManager()->GetPrimaryCamera()->GetName(), "Precision") == 0;
 }
 
-bool _UI::TUIReticuleScript::ShouldOuterCircleBeActive() const // FUNCTION: SHH 0x10dc0390 // STUB: SHH360 0x82ae2a08
+bool _UI::TUIReticuleScript::ShouldOuterCircleBeActive() const // FUNCTION: SHH 0x10dc0390 // FUNCTION: SHH360 0x82ae2a08
 {
 	ICharacterSilentHill* pPlayer = rtti_cast<ICharacterSilentHill>(TGO::GetPlayer());
 

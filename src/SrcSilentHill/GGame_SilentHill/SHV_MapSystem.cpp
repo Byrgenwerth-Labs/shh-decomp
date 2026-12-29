@@ -157,7 +157,7 @@ void TMapNotationMesh::Render(float alphaValue) // FUNCTION: SHH 0x10d75f80 // T
 
 
 
-INSTANCE_IMPLEMENT(IMapCorner, IEntity) // FUNCTION: SHH 0x10d75fe0 // FUNCTION: SHH 0x10d75ff0 // FUNCTION: SHH 0x10d76000 // FUNCTION: SHH 0x10d76010 // FUNCTION: SHH 0x10d76020 // FUNCTION: SHH360 0x82ab2708 // FUNCTION: SHH360 0x82ab2718 // FUNCTION: SHH360 0x82ab2728 // FUNCTION: SHH360 0x82ab2730 // STUB: SHH360 0x82ab2740
+INSTANCE_IMPLEMENT(IMapCorner, IEntity) // FUNCTION: SHH 0x10d75fe0 // FUNCTION: SHH 0x10d75ff0 // FUNCTION: SHH 0x10d76000 // FUNCTION: SHH 0x10d76010 // FUNCTION: SHH 0x10d76020 // FUNCTION: SHH360 0x82ab2708 // FUNCTION: SHH360 0x82ab2718 // FUNCTION: SHH360 0x82ab2728 // FUNCTION: SHH360 0x82ab2730 // FUNCTION: SHH360 0x82ab2740
 
 IMapCorner::IMapCorner() // FUNCTION: SHH 0x10d76060 // FUNCTION: SHH360 0x82ab2770
 {
@@ -167,7 +167,7 @@ IMapCorner::IMapCorner() // FUNCTION: SHH 0x10d76060 // FUNCTION: SHH360 0x82ab2
 
 
 
-INSTANCE_IMPLEMENT(IMapPositionOffset, IEntity) // FUNCTION: SHH 0x10d76080 // FUNCTION: SHH 0x10d76090 // FUNCTION: SHH 0x10d760a0 // FUNCTION: SHH 0x10d760b0 // FUNCTION: SHH 0x10d760c0 // FUNCTION: SHH360 0x82ab27d8 // FUNCTION: SHH360 0x82ab27e8 // FUNCTION: SHH360 0x82ab27f8 // FUNCTION: SHH360 0x82ab2800 // STUB: SHH360 0x82ab2810
+INSTANCE_IMPLEMENT(IMapPositionOffset, IEntity) // FUNCTION: SHH 0x10d76080 // FUNCTION: SHH 0x10d76090 // FUNCTION: SHH 0x10d760a0 // FUNCTION: SHH 0x10d760b0 // FUNCTION: SHH 0x10d760c0 // FUNCTION: SHH360 0x82ab27d8 // FUNCTION: SHH360 0x82ab27e8 // FUNCTION: SHH360 0x82ab27f8 // FUNCTION: SHH360 0x82ab2800 // FUNCTION: SHH360 0x82ab2810
 
 IMapPositionOffset::IMapPositionOffset() // FUNCTION: SHH 0x10d76100 // FUNCTION: SHH360 0x82ab2840
 {
@@ -194,7 +194,7 @@ void IMapPositionOffset::UnTrigger() // FUNCTION: SHH 0x10d76210 // FUNCTION: SH
 
 
 
-INSTANCE_IMPLEMENT(IMapNotation, IEntity) // FUNCTION: SHH 0x10d76230 // FUNCTION: SHH 0x10d76240 // FUNCTION: SHH 0x10d76250 // FUNCTION: SHH 0x10d76260 // FUNCTION: SHH 0x10d76270 // FUNCTION: SHH360 0x82ab2970 // FUNCTION: SHH360 0x82ab2980 // FUNCTION: SHH360 0x82ab2990 // FUNCTION: SHH360 0x82ab2998 // STUB: SHH360 0x82ab29a8
+INSTANCE_IMPLEMENT(IMapNotation, IEntity) // FUNCTION: SHH 0x10d76230 // FUNCTION: SHH 0x10d76240 // FUNCTION: SHH 0x10d76250 // FUNCTION: SHH 0x10d76260 // FUNCTION: SHH 0x10d76270 // FUNCTION: SHH360 0x82ab2970 // FUNCTION: SHH360 0x82ab2980 // FUNCTION: SHH360 0x82ab2990 // FUNCTION: SHH360 0x82ab2998 // FUNCTION: SHH360 0x82ab29a8
 
 
 
@@ -355,7 +355,7 @@ void IMapNotation::UnGhost() // FUNCTION: SHH 0x10d769c0
 }
 
 
-INSTANCE_IMPLEMENT(ICurrentMap, IEntity) // FUNCTION: SHH 0x10d769e0 // FUNCTION: SHH 0x10d769f0 // FUNCTION: SHH 0x10d76a00 // FUNCTION: SHH 0x10d76a10 // FUNCTION: SHH 0x10d76a20 // FUNCTION: SHH360 0x82ab2d08 // FUNCTION: SHH360 0x82ab2d18 // FUNCTION: SHH360 0x82ab2d28 // FUNCTION: SHH360 0x82ab2d30 // STUB: SHH360 0x82ab2d40
+INSTANCE_IMPLEMENT(ICurrentMap, IEntity) // FUNCTION: SHH 0x10d769e0 // FUNCTION: SHH 0x10d769f0 // FUNCTION: SHH 0x10d76a00 // FUNCTION: SHH 0x10d76a10 // FUNCTION: SHH 0x10d76a20 // FUNCTION: SHH360 0x82ab2d08 // FUNCTION: SHH360 0x82ab2d18 // FUNCTION: SHH360 0x82ab2d28 // FUNCTION: SHH360 0x82ab2d30 // FUNCTION: SHH360 0x82ab2d40
 
 
 
@@ -650,7 +650,7 @@ const char* ICurrentMap::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10d77d10 
 
 
 
-INSTANCE_IMPLEMENT(ISilentHillMapEntryTrigger, IEntity) // FUNCTION: SHH 0x10d77d20 // FUNCTION: SHH 0x10d77d30 // FUNCTION: SHH 0x10d77d40 // FUNCTION: SHH 0x10d77d50 // FUNCTION: SHH 0x10d77d60 // FUNCTION: SHH360 0x82ab2ee0 // FUNCTION: SHH360 0x82ab2ef0 // FUNCTION: SHH360 0x82ab2f00 // FUNCTION: SHH360 0x82ab2f08 // STUB: SHH360 0x82ab2f18
+INSTANCE_IMPLEMENT(ISilentHillMapEntryTrigger, IEntity) // FUNCTION: SHH 0x10d77d20 // FUNCTION: SHH 0x10d77d30 // FUNCTION: SHH 0x10d77d40 // FUNCTION: SHH 0x10d77d50 // FUNCTION: SHH 0x10d77d60 // FUNCTION: SHH360 0x82ab2ee0 // FUNCTION: SHH360 0x82ab2ef0 // FUNCTION: SHH360 0x82ab2f00 // FUNCTION: SHH360 0x82ab2f08 // FUNCTION: SHH360 0x82ab2f18
 
 
 ISilentHillMapEntryTrigger::ISilentHillMapEntryTrigger() : m_eMapState(MapState_Locked) // FUNCTION: SHH 0x10d77da0 // FUNCTION: SHH360 0x82ab2f48
@@ -759,7 +759,7 @@ TSilentHillMapDatabase::~TSilentHillMapDatabase() // FUNCTION: SHH 0x10d78100 //
 	}
 }
 
-void TSilentHillMapDatabase::SetMapState(TIDString entryName, EMapState eState) // FUNCTION: SHH 0x10d78190 // STUB: SHH360 0x82ab6340
+void TSilentHillMapDatabase::SetMapState(TIDString entryName, EMapState eState) // FUNCTION: SHH 0x10d78190 // FUNCTION: SHH360 0x82ab6340
 {
 	for (int i = 0; i < m_dEntries.Length(); i++)
 	{
@@ -770,7 +770,7 @@ void TSilentHillMapDatabase::SetMapState(TIDString entryName, EMapState eState) 
 	}
 }
 
-EMapState TSilentHillMapDatabase::GetMapState(TIDString entryName) const // FUNCTION: SHH 0x10d782d0 // STUB: SHH360 0x82ab64b0
+EMapState TSilentHillMapDatabase::GetMapState(TIDString entryName) const // FUNCTION: SHH 0x10d782d0 // FUNCTION: SHH360 0x82ab64b0
 {
 	for (int i = 0; i < m_dEntries.Length(); i++)
 	{
@@ -844,7 +844,7 @@ void TSilentHillMapDatabase::Reset() // FUNCTION: SHH 0x10d78620 // FUNCTION: SH
 
 
 
-INSTANCE_IMPLEMENT(ISilentHillMapManager, IEntity) // FUNCTION: SHH 0x10d78670 // FUNCTION: SHH 0x10d78680 // FUNCTION: SHH 0x10d78690 // FUNCTION: SHH 0x10d786a0 // FUNCTION: SHH 0x10d786b0 // FUNCTION: SHH360 0x82ab30a0 // FUNCTION: SHH360 0x82ab30b0 // FUNCTION: SHH360 0x82ab30c0 // FUNCTION: SHH360 0x82ab30c8 // STUB: SHH360 0x82ab30d8
+INSTANCE_IMPLEMENT(ISilentHillMapManager, IEntity) // FUNCTION: SHH 0x10d78670 // FUNCTION: SHH 0x10d78680 // FUNCTION: SHH 0x10d78690 // FUNCTION: SHH 0x10d786a0 // FUNCTION: SHH 0x10d786b0 // FUNCTION: SHH360 0x82ab30a0 // FUNCTION: SHH360 0x82ab30b0 // FUNCTION: SHH360 0x82ab30c0 // FUNCTION: SHH360 0x82ab30c8 // FUNCTION: SHH360 0x82ab30d8
 
 
 
@@ -943,7 +943,7 @@ void ISilentHillMapManager::LoadXMLFile() // FUNCTION: SHH 0x10d78930 // FUNCTIO
 
 
 
-INSTANCE_IMPLEMENT(ISilentHillTriggerMapScreen, IEntity) // FUNCTION: SHH 0x10d78b60 // FUNCTION: SHH 0x10d78b70 // FUNCTION: SHH 0x10d78b80 // FUNCTION: SHH 0x10d78b90 // FUNCTION: SHH 0x10d78ba0 // FUNCTION: SHH360 0x82ab3188 // FUNCTION: SHH360 0x82ab3198 // FUNCTION: SHH360 0x82ab31a8 // FUNCTION: SHH360 0x82ab31b0 // STUB: SHH360 0x82ab31c0
+INSTANCE_IMPLEMENT(ISilentHillTriggerMapScreen, IEntity) // FUNCTION: SHH 0x10d78b60 // FUNCTION: SHH 0x10d78b70 // FUNCTION: SHH 0x10d78b80 // FUNCTION: SHH 0x10d78b90 // FUNCTION: SHH 0x10d78ba0 // FUNCTION: SHH360 0x82ab3188 // FUNCTION: SHH360 0x82ab3198 // FUNCTION: SHH360 0x82ab31a8 // FUNCTION: SHH360 0x82ab31b0 // FUNCTION: SHH360 0x82ab31c0
 
 
 ISilentHillTriggerMapScreen::ISilentHillTriggerMapScreen() // FUNCTION: SHH 0x10d78be0 // FUNCTION: SHH360 0x82ab31f0
@@ -975,13 +975,13 @@ template TProperty* TScriptDef::Prop_AddInstPtr<IMapCorner>(const char*, IInstan
 
 // FUNCTION: SHH 0x10d7bc00 ??_G?$TArray@UTSilentHillMap@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ab6c68
 // FUNCTION: SHH 0x10d7d210 ??4TSilentHillMap@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82ab4700
-// FUNCTION: SHH 0x10d7e5c0 ??_G?$TScriptDefTemplate@UIMapCorner@@@@UAEPAXI@Z // STUB: SHH360 0x82ab4098
-// FUNCTION: SHH 0x10d7e960 ??_G?$TScriptDefTemplate@UIMapPositionOffset@@@@UAEPAXI@Z // STUB: SHH360 0x82ab40e8
-// FUNCTION: SHH 0x10d7ed00 ??_G?$TScriptDefTemplate@UIMapNotation@@@@UAEPAXI@Z // STUB: SHH360 0x82ab4138
-// FUNCTION: SHH 0x10d7f0a0 ??_G?$TScriptDefTemplate@UICurrentMap@@@@UAEPAXI@Z // STUB: SHH360 0x82ab4188
-// FUNCTION: SHH 0x10d7f440 ??_G?$TScriptDefTemplate@UISilentHillMapEntryTrigger@@@@UAEPAXI@Z // STUB: SHH360 0x82ab41d8
-// FUNCTION: SHH 0x10d7f7e0 ??_G?$TScriptDefTemplate@UISilentHillMapManager@@@@UAEPAXI@Z // STUB: SHH360 0x82ab4228
-// FUNCTION: SHH 0x10d7fb80 ??_G?$TScriptDefTemplate@UISilentHillTriggerMapScreen@@@@UAEPAXI@Z // STUB: SHH360 0x82ab4278
+// FUNCTION: SHH 0x10d7e5c0 ??_G?$TScriptDefTemplate@UIMapCorner@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ab4098
+// FUNCTION: SHH 0x10d7e960 ??_G?$TScriptDefTemplate@UIMapPositionOffset@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ab40e8
+// FUNCTION: SHH 0x10d7ed00 ??_G?$TScriptDefTemplate@UIMapNotation@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ab4138
+// FUNCTION: SHH 0x10d7f0a0 ??_G?$TScriptDefTemplate@UICurrentMap@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ab4188
+// FUNCTION: SHH 0x10d7f440 ??_G?$TScriptDefTemplate@UISilentHillMapEntryTrigger@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ab41d8
+// FUNCTION: SHH 0x10d7f7e0 ??_G?$TScriptDefTemplate@UISilentHillMapManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ab4228
+// FUNCTION: SHH 0x10d7fb80 ??_G?$TScriptDefTemplate@UISilentHillTriggerMapScreen@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ab4278
 
 // FUNCTION: SHH 0x10d7a810 ??0?$TArray@UTSilentHillMap@@@@QAE@XZ // FUNCTION: SHH360 0x82ab4368
 template TArray<TSilentHillMap>::TArray();
@@ -1011,11 +1011,11 @@ template void opt::Destroy<TSilentHillMap*>(TSilentHillMap*, TSilentHillMap*);
 template void TXMLPropertyTextStreamReader::XML_ElementList<TSilentHillMap>(TXMLPropertyFormatter&, char const*, TArray<TSilentHillMap>&, int);
 // FUNCTION: SHH 0x10d7c4c0 ??$XML_ElementList@UTSilentHillMap@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSilentHillMap@@@@H@Z // FUNCTION: SHH360 0x82ab8288
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TSilentHillMap>(TXMLPropertyFormatter&, char const*, TArray<TSilentHillMap>&, int);
-// FUNCTION: SHH 0x10d7c5e0 ??$XML_ElementList@UTSilentHillMap@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSilentHillMap@@@@H@Z // STUB: SHH360 0x82ab8408
+// FUNCTION: SHH 0x10d7c5e0 ??$XML_ElementList@UTSilentHillMap@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSilentHillMap@@@@H@Z // FUNCTION: SHH360 0x82ab8408
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TSilentHillMap>(TXMLPropertyFormatter&, char const*, TArray<TSilentHillMap>&, int);
 // FUNCTION: SHH 0x10d7d280 ?SetLength@?$TArray@UTSilentHillMap@@@@QAEXHABUTSilentHillMap@@@Z // FUNCTION: SHH360 0x82ab7bc8
 template void TArray<TSilentHillMap>::SetLength(int, TSilentHillMap const&);
-// FUNCTION: SHH 0x10d7d3f0 ?Expand@?$TArray@UTSilentHillMap@@@@AAEXH@Z // STUB: SHH360 0x82ab7450
+// FUNCTION: SHH 0x10d7d3f0 ?Expand@?$TArray@UTSilentHillMap@@@@AAEXH@Z // FUNCTION: SHH360 0x82ab7450
 template void TArray<TSilentHillMap>::Expand(int);
 // FUNCTION: SHH 0x10d7d490 ?MoveToNewBuffer@?$TArray@UTSilentHillMap@@@@AAEXXZ // FUNCTION: SHH360 0x82ab6e48
 template void TArray<TSilentHillMap>::MoveToNewBuffer();
@@ -1071,7 +1071,7 @@ template IInstance* TScriptDefTemplate<ISilentHillTriggerMapScreen>::CreateDefau
 // FUNCTION: SHH 0x10d7de90 ??$Serialize@UTSilentHillMapDatabase@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTSilentHillMapDatabase@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82ab8830
 template void TXMLPropertyTextStreamWriter::Serialize<TSilentHillMapDatabase>(TXMLPropertyFormatter&, char const*, TSilentHillMapDatabase&, TArchive&);
 
-// FUNCTION: SHH 0x10d7ac40 ??$XML_ElementList@UTSilentHillMap@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTSilentHillMap@@@@H@Z // STUB: SHH360 0x82ab8750
+// FUNCTION: SHH 0x10d7ac40 ??$XML_ElementList@UTSilentHillMap@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTSilentHillMap@@@@H@Z // FUNCTION: SHH360 0x82ab8750
 // FUNCTION: SHH 0x10d7de00 ??$Move@PAUTSilentHillMap@@PAU1@@opt@@YAXPAUTSilentHillMap@@00@Z // FUNCTION: SHH360 0x82ab6998
 // FUNCTION: SHH 0x10d7e1d0 ??$placement_new@UTSilentHillMap@@U1@@@YAPAUTSilentHillMap@@PAXABU0@@Z // FUNCTION: SHH360 0x82ab4828
 // FUNCTION: SHH 0x10d7c7b0 ??$Res_DeserializeBinary@UTSilentHillMapDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82ab8eb8
@@ -1079,17 +1079,17 @@ template void TXMLPropertyTextStreamWriter::Serialize<TSilentHillMapDatabase>(TX
 template void* TXMLDataLoader::Res_DeserializeBinary<TSilentHillMapDatabase>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10d7cce0 ??$Res_DeserializeText@UTSilentHillMapDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82ab9290
 template void* TXMLDataLoader::Res_DeserializeText<TSilentHillMapDatabase>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10d7d590 ??$XML_DeserializeBinary@UTSilentHillMapDatabase@@@TXMLPropertyArchiveHandler@@QAE_NAAUTSilentHillMapDatabase@@AAUTArchive@@@Z // STUB: SHH360 0x82ab8b90
+// FUNCTION: SHH 0x10d7d590 ??$XML_DeserializeBinary@UTSilentHillMapDatabase@@@TXMLPropertyArchiveHandler@@QAE_NAAUTSilentHillMapDatabase@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82ab8b90
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TSilentHillMapDatabase>(TSilentHillMapDatabase&, TArchive&);
 // FUNCTION: SHH 0x10d7d7e0 ??$XML_DeserializeText@UTSilentHillMapDatabase@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTSilentHillMapDatabase@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x82ab91c8
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSilentHillMapDatabase>(char const*, TSilentHillMapDatabase&, TArchive&, int, TSaxParserInterface*);
 // FUNCTION: SHH 0x10d7d910 ??$XML_SerializeBinary@UTSilentHillMapDatabase@@@TXMLPropertyArchiveHandler@@QAE_NAAUTSilentHillMapDatabase@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82ab8d18
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TSilentHillMapDatabase>(TSilentHillMapDatabase&, TArchive&);
-// FUNCTION: SHH 0x10d7dc00 ??$Serialize@UTSilentHillMapDatabase@@@TXMLPropertyFormatter@@AAEXPBDAAUTSilentHillMapDatabase@@AAUTArchive@@@Z // STUB: SHH360 0x82ab89b0
+// FUNCTION: SHH 0x10d7dc00 ??$Serialize@UTSilentHillMapDatabase@@@TXMLPropertyFormatter@@AAEXPBDAAUTSilentHillMapDatabase@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82ab89b0
 template void TXMLPropertyFormatter::Serialize<TSilentHillMapDatabase>(char const*, TSilentHillMapDatabase&, TArchive&);
-// FUNCTION: SHH 0x10d7dd10 ??$XML_DeserializeText@UTSilentHillMapDatabase@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTSilentHillMapDatabase@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x82ab8df8
+// FUNCTION: SHH 0x10d7dd10 ??$XML_DeserializeText@UTSilentHillMapDatabase@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTSilentHillMapDatabase@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x82ab8df8
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSilentHillMapDatabase>(char const*, TSilentHillMapDatabase&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x10d7dff0 ??$Deserialize@UTSilentHillMapDatabase@@@TXMLPropertyFormatter@@AAEXPBDAAUTSilentHillMapDatabase@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x82ab8a60
+// FUNCTION: SHH 0x10d7dff0 ??$Deserialize@UTSilentHillMapDatabase@@@TXMLPropertyFormatter@@AAEXPBDAAUTSilentHillMapDatabase@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82ab8a60
 template void TXMLPropertyFormatter::Deserialize<TSilentHillMapDatabase>(char const*, TSilentHillMapDatabase&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x10d7ae40 ??$XML_Deserialize@UTSilentHillMapDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillMapDatabase@@ABUTFileName@@_N@Z // STUB: SHH360 0x82ab93b0
 // FUNCTION: SHH 0x10d7c950 ??$XML_DeserializeDelegate@UTSilentHillMapDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillMapDatabase@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82ab4550

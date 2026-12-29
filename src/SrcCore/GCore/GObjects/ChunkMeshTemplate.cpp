@@ -210,7 +210,7 @@ void ChunkSystem::TChunkMeshTemplate::XML_Serialize(TXMLPropertyFormatter& f) //
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10503c90 ??1TRndMeshEntry@@QAE@XZ // FUNCTION: SHH360 0x82523e88
 // FUNCTION: SHH 0x105044a0 ??_E?$TArray@UTRndMeshEntry@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82524b78
-// FUNCTION: SHH 0x10503b70 ?GetMeshEntries@TRndModel@@QBEXAAU?$TArray@UTRndMeshEntry@@@@@Z // STUB: SHH360 0x82525318
+// FUNCTION: SHH 0x10503b70 ?GetMeshEntries@TRndModel@@QBEXAAU?$TArray@UTRndMeshEntry@@@@@Z // FUNCTION: SHH360 0x82525318
 // FUNCTION: SHH 0x10503cb0 ??0?$TArray@UTRndMeshEntry@@@@QAE@XZ // FUNCTION: SHH360 0x82524198
 template TArray<TRndMeshEntry>::TArray();
 // FUNCTION: SHH 0x10503d30 ??1?$TArray@UTRndMeshEntry@@@@UAE@XZ // FUNCTION: SHH360 0x82524a48
@@ -221,12 +221,12 @@ template void TArray<TRndMeshEntry>::OnHeapSwitch();
 template void TArray<TRndMeshEntry>::OnHeapReset();
 // FUNCTION: SHH 0x10503f40 ?Add@?$TArray@UTRndMeshEntry@@@@QAEHABUTRndMeshEntry@@@Z // FUNCTION: SHH360 0x82525050
 template int TArray<TRndMeshEntry>::Add(const TRndMeshEntry&);
-// FUNCTION: SHH 0x10504100 ??$XML_Element@UTGMMeshSpec@@@TXMLPropertyFormatter@@QAEXPBDAAUTGMMeshSpec@@00@Z // STUB: SHH360 0x82525ad0
+// FUNCTION: SHH 0x10504100 ??$XML_Element@UTGMMeshSpec@@@TXMLPropertyFormatter@@QAEXPBDAAUTGMMeshSpec@@00@Z // FUNCTION: SHH360 0x82525ad0
 
-// FUNCTION: SHH 0x10504360 ??$XML_Element@UTChunkSetupProperties@ChunkSystem@@@TXMLPropertyFormatter@@QAEXPBDAAUTChunkSetupProperties@ChunkSystem@@00@Z // STUB: SHH360 0x82525708
+// FUNCTION: SHH 0x10504360 ??$XML_Element@UTChunkSetupProperties@ChunkSystem@@@TXMLPropertyFormatter@@QAEXPBDAAUTChunkSetupProperties@ChunkSystem@@00@Z // FUNCTION: SHH360 0x82525708
 // FUNCTION: SHH 0x105044e0 ?At@?$TArray@UTRndMeshEntry@@@@QAEAAUTRndMeshEntry@@H@Z // FUNCTION: SHH360 0x82524248
 template TRndMeshEntry& TArray<TRndMeshEntry>::At(int);
-// FUNCTION: SHH 0x105045d0 ?Expand@?$TArray@UTRndMeshEntry@@@@AAEXH@Z // STUB: SHH360 0x82524fa8
+// FUNCTION: SHH 0x105045d0 ?Expand@?$TArray@UTRndMeshEntry@@@@AAEXH@Z // FUNCTION: SHH360 0x82524fa8
 template void TArray<TRndMeshEntry>::Expand(int);
 // FUNCTION: SHH 0x10504670 ?MoveToNewBuffer@?$TArray@UTRndMeshEntry@@@@AAEXXZ // FUNCTION: SHH360 0x82524bc8
 template void TArray<TRndMeshEntry>::MoveToNewBuffer();

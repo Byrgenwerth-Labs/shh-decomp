@@ -120,7 +120,7 @@ void TRndDynamicTextureManager::DeallocatePools() // FUNCTION: SHH 0x1106b180 //
 
 
 
-TRndDynamicTexture* TRndDynamicTextureManager::LoadExternalTexture(const char* pFilename) // FUNCTION: SHH 0x1106b220 // STUB: SHH360 0x82882800
+TRndDynamicTexture* TRndDynamicTextureManager::LoadExternalTexture(const char* pFilename) // FUNCTION: SHH 0x1106b220 // FUNCTION: SHH360 0x82882800
 {
 
 	ASSERT(pFilename != NULL);

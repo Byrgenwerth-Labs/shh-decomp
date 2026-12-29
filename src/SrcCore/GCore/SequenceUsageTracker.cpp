@@ -132,7 +132,7 @@ void TSequenceUsageTracker::GetAllScripts(TArray<const char*>& dScripts) const /
 // FUNCTION: SHH 0x102503d0 ?HashKey@?$THashString@I$0DF@@@QBEIPBD@Z // FUNCTION: SHH360 0x82343d90
 // FUNCTION: SHH 0x102504a0 ?Clear@?$THashString@I$0DF@@@QAEXXZ // FUNCTION: SHH360 0x823446a0
 // FUNCTION: SHH 0x10250e50 ?Add@?$TArray@PAU?$THashString@I$0DF@@@@@QAEHABQAU?$THashString@I$0DF@@@@Z // FUNCTION: SHH360 0x82345848
-// FUNCTION: SHH 0x102512b0 ?Expand@?$TArray@PAU?$THashString@I$0DF@@@@@AAEXH@Z // STUB: SHH360 0x82345408
+// FUNCTION: SHH 0x102512b0 ?Expand@?$TArray@PAU?$THashString@I$0DF@@@@@AAEXH@Z // FUNCTION: SHH360 0x82345408
 // FUNCTION: SHH 0x10251350 ?MoveToNewBuffer@?$TArray@PAU?$THashString@I$0DF@@@@@AAEXXZ // FUNCTION: SHH360 0x82344f70
 // FUNCTION: SHH 0x10251600 ?SetAllocLength@?$TArray@PAU?$THashString@I$0DF@@@@@QAEXH@Z // FUNCTION: SHH360 0x82345118
 // FUNCTION: SHH 0x102517b0 ?Allocate@?$TArray@PAU?$THashString@I$0DF@@@@@CAPAPAU?$THashString@I$0DF@@@H@Z // FUNCTION: SHH360 0x82344238
@@ -174,7 +174,7 @@ template int TArray<TSequenceUsageTracker::TSequenceUsageForMesh*>::Add(TSequenc
 template void TArray<TSequenceUsageTracker::TSequenceUsageForMesh*>::Clear();
 // FUNCTION: SHH 0x10251070 ?At@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@QAEAAPAUTSequenceUsageForMesh@TSequenceUsageTracker@@H@Z // FUNCTION: SHH360 0x82344170
 template TSequenceUsageTracker::TSequenceUsageForMesh*& TArray<TSequenceUsageTracker::TSequenceUsageForMesh*>::At(int);
-// FUNCTION: SHH 0x10251160 ?Expand@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@AAEXH@Z // STUB: SHH360 0x82345360
+// FUNCTION: SHH 0x10251160 ?Expand@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@AAEXH@Z // FUNCTION: SHH360 0x82345360
 template void TArray<TSequenceUsageTracker::TSequenceUsageForMesh*>::Expand(int);
 // FUNCTION: SHH 0x10251200 ?MoveToNewBuffer@?$TArray@PAUTSequenceUsageForMesh@TSequenceUsageTracker@@@@AAEXXZ // FUNCTION: SHH360 0x82344ee0
 template void TArray<TSequenceUsageTracker::TSequenceUsageForMesh*>::MoveToNewBuffer();

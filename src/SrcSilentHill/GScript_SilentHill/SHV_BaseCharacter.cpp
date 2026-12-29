@@ -1465,7 +1465,7 @@ void char_script_BaseCharacter::DetermineWoundDamageType(bool& bHandled, EAIChar
 
 
 }
-void char_script_BaseCharacter::HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10ac95b0 // STUB: SHH360 0x82dd1348
+void char_script_BaseCharacter::HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10ac95b0 // FUNCTION: SHH360 0x82dd1348
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
 	if (damageType != TIDStringLiteral("Undetermined"))
@@ -4427,7 +4427,7 @@ bool char_script_BaseCharacter::IsCharacterSawCurtis() // FUNCTION: SHH 0x10ad45
 
 
 
-bool char_script_BaseCharacter::IsCharacterSawOrder() // FUNCTION: SHH 0x10ad4550 // STUB: SHH360 0x82dd4038
+bool char_script_BaseCharacter::IsCharacterSawOrder() // FUNCTION: SHH 0x10ad4550 // FUNCTION: SHH360 0x82dd4038
 {
 
 
@@ -4444,7 +4444,7 @@ bool char_script_BaseCharacter::IsCharacterSawOrder() // FUNCTION: SHH 0x10ad455
 
 
 
-bool char_script_BaseCharacter::IsCharacterPistolWheeler() // FUNCTION: SHH 0x10ad4680 // STUB: SHH360 0x82dd4100
+bool char_script_BaseCharacter::IsCharacterPistolWheeler() // FUNCTION: SHH 0x10ad4680 // FUNCTION: SHH360 0x82dd4100
 {
 
 
@@ -4461,7 +4461,7 @@ bool char_script_BaseCharacter::IsCharacterPistolWheeler() // FUNCTION: SHH 0x10
 
 
 
-bool char_script_BaseCharacter::IsCharacterShotgunWheeler() // FUNCTION: SHH 0x10ad47b0 // STUB: SHH360 0x82dd41c8
+bool char_script_BaseCharacter::IsCharacterShotgunWheeler() // FUNCTION: SHH 0x10ad47b0 // FUNCTION: SHH360 0x82dd41c8
 {
 
 

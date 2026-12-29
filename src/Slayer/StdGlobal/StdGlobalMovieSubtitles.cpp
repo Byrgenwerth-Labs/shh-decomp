@@ -127,7 +127,7 @@ TMovieSubtitleManager* TMovieSubtitleManager::Create() // FUNCTION: SHH 0x10f092
 // FUNCTION: SHH 0x10f0ab10 ?Add@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QAEXABU1@@Z // The current caller and inline paths do not emit this template instance out of line. // FUNCTION: SHH360 0x82a12ca8
 // FUNCTION: SHH 0x10f0aba0 ?Insert@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QAEPAUTLineEntry@TMovieSubtitleManager@@PAU23@ABU23@@Z // FUNCTION: SHH360 0x82a12a98
 // FUNCTION: SHH 0x10f0ae50 ?Erase@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QAEXPAUTLineEntry@TMovieSubtitleManager@@0@Z // FUNCTION: SHH360 0x82a124e8
-// FUNCTION: SHH 0x10f0af40 ?Expand@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@AAEXH@Z // STUB: SHH360 0x82a128c0
+// FUNCTION: SHH 0x10f0af40 ?Expand@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@AAEXH@Z // FUNCTION: SHH360 0x82a128c0
 // FUNCTION: SHH 0x10f0afe0 ?MoveToNewBuffer@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@AAEXXZ // FUNCTION: SHH360 0x82a125d8
 // FUNCTION: SHH 0x10f0b130 ?SetAllocLength@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@QAEXH@Z // FUNCTION: SHH360 0x82a12688
 // FUNCTION: SHH 0x10f0b300 ?Allocate@?$TArray@UTLineEntry@TMovieSubtitleManager@@@@CAPAUTLineEntry@TMovieSubtitleManager@@H@Z // FUNCTION: SHH360 0x82a11b78

@@ -325,7 +325,7 @@ const int TXMLBoneGroupSkeletonData::GetBoneGroupHandle(const TString& name) con
 	return GetBoneGroupHandle(TIDString(name));
 }
 
-const int TXMLBoneGroupSkeletonData::GetBoneGroupHandle(const TIDString& name) const // FUNCTION: SHH 0x10fa7360 // STUB: SHH360 0x82222db8
+const int TXMLBoneGroupSkeletonData::GetBoneGroupHandle(const TIDString& name) const // FUNCTION: SHH 0x10fa7360 // FUNCTION: SHH360 0x82222db8
 {
 	for (int i = m_dBoneGroups.Length() - 1; i >= 0; --i)
 	{
@@ -605,7 +605,7 @@ void TBoneGroupInstance::CreateTCBoneAnimTarget() // FUNCTION: SHH 0x10fa8470 //
 
 
 
-int TBoneGroupInstance::GetBoneIndex(const TIDString& name) const // FUNCTION: SHH 0x10fa86e0 // STUB: SHH360 0x82224238
+int TBoneGroupInstance::GetBoneIndex(const TIDString& name) const // FUNCTION: SHH 0x10fa86e0 // FUNCTION: SHH360 0x82224238
 {
 	ASSERTMSG(m_dUnfinishedGroups.Length()==0, TString("Illegal call to GetBoneIndex initialization is not complete"));
 	ASSERTMSG(m_bBonesFound, TString("Trying to initialize bone group without calling GetBonesFromSkeleton this is not allowed"));
@@ -632,7 +632,7 @@ void TBoneGroupInstance::GetBoneIndices(TArray<int>& indices) const // FUNCTION:
 }
 
 
-const int TBoneGroupInstance::GetBoneHandle(const TIDString& name) const // FUNCTION: SHH 0x10fa8b20 // STUB: SHH360 0x822245f8
+const int TBoneGroupInstance::GetBoneHandle(const TIDString& name) const // FUNCTION: SHH 0x10fa8b20 // FUNCTION: SHH360 0x822245f8
 {
 	ASSERTMSG(m_dUnfinishedGroups.Length()==0, TString("Illegal call to GetBoneHandle initialization is not complete"));
 	ASSERTMSG(m_bBonesFound, TString("Trying to initialize bone group without calling GetBonesFromSkeleton this is not allowed"));
@@ -1078,7 +1078,7 @@ void TBoneGroupManager::AddBoneGroupSkeletonData(const TXMLBoneGroupSkeletonData
 	m_dBoneGroupSkeletonData.Add(skeletonData);
 }
 
-const int TBoneGroupManager::GetBoneGroupSkeletonDataHandle(const TIDString& name) const // FUNCTION: SHH 0x10fab540 // STUB: SHH360 0x8222b120
+const int TBoneGroupManager::GetBoneGroupSkeletonDataHandle(const TIDString& name) const // FUNCTION: SHH 0x10fab540 // FUNCTION: SHH360 0x8222b120
 {
 	for (int i = m_dBoneGroupSkeletonData.Length() - 1; i >= 0; --i)
 	{
@@ -1368,7 +1368,7 @@ inline const TIDString& TBoneGroupInstance::GetName() const // FUNCTION: SHH 0x1
 	return TBoneGroupManager::Instance()->GetBoneGroupSkeletonData(m_iSkeletonData).GetBoneGroup(m_iBoneGroup).GetName();
 }
 
-bool TBoneGroupInstance::IsExcluded(const TIDString& name, const TArray<TIDString>& exclusions) const // FUNCTION: SHH 0x10faef80 // STUB: SHH360 0x82221318
+bool TBoneGroupInstance::IsExcluded(const TIDString& name, const TArray<TIDString>& exclusions) const // FUNCTION: SHH 0x10faef80 // FUNCTION: SHH360 0x82221318
 {
 	for (int i = exclusions.Length() - 1; i >= 0; --i)
 	{
@@ -1378,7 +1378,7 @@ bool TBoneGroupInstance::IsExcluded(const TIDString& name, const TArray<TIDStrin
 	return IsExcluded(name);
 }
 
-inline bool TBoneGroupInstance::IsExcluded(const TIDString& name) const // FUNCTION: SHH 0x10faf010 // STUB: SHH360 0x82221220
+inline bool TBoneGroupInstance::IsExcluded(const TIDString& name) const // FUNCTION: SHH 0x10faf010 // FUNCTION: SHH360 0x82221220
 {
 	for (int i = m_dExcludedBones.Length() - 1; i >= 0; --i)
 	{
@@ -1457,7 +1457,7 @@ template void TArray<TXMLBoneGroup>::OnHeapSwitch();
 template void TArray<TXMLBoneGroup>::OnHeapReset();
 // FUNCTION: SHH 0x10fb02b0 ?Add@?$TArray@UTXMLBoneGroup@@@@QAEHABUTXMLBoneGroup@@@Z // STUB: SHH360 0x8222fcc8
 template int TArray<TXMLBoneGroup>::Add(TXMLBoneGroup const&);
-// FUNCTION: SHH 0x10fb0520 ?Contains@?$TArray@UTXMLBoneGroup@@@@QBE_NABUTXMLBoneGroup@@@Z // STUB: SHH360 0x8222fe10
+// FUNCTION: SHH 0x10fb0520 ?Contains@?$TArray@UTXMLBoneGroup@@@@QBE_NABUTXMLBoneGroup@@@Z // FUNCTION: SHH360 0x8222fe10
 template bool TArray<TXMLBoneGroup>::Contains(TXMLBoneGroup const&)const ;
 // FUNCTION: SHH 0x10fb05b0 ??0?$TArray@UTBoneInstance@@@@QAE@XZ // FUNCTION: SHH360 0x8222fe88
 template TArray<TBoneInstance>::TArray();
@@ -1527,7 +1527,7 @@ template void TArray<TBoneGroupDebugInfo>::Expand(int);
 template void TArray<TBoneGroupDebugInfo>::MoveToNewBuffer();
 // FUNCTION: SHH 0x10fb3a80 ?At@?$TArray@UTXMLIDSRef@@@@QBEABUTXMLIDSRef@@H@Z // FUNCTION: SHH360 0x82233080
 template TXMLIDSRef const& TArray<TXMLIDSRef>::At(int)const ;
-// FUNCTION: SHH 0x10fb3b70 ?Expand@?$TArray@UTXMLIDSRef@@@@AAEXH@Z // STUB: SHH360 0x82233110
+// FUNCTION: SHH 0x10fb3b70 ?Expand@?$TArray@UTXMLIDSRef@@@@AAEXH@Z // FUNCTION: SHH360 0x82233110
 template void TArray<TXMLIDSRef>::Expand(int);
 // FUNCTION: SHH 0x10fb3c10 ?MoveToNewBuffer@?$TArray@UTXMLIDSRef@@@@AAEXXZ // FUNCTION: SHH360 0x822331b8
 template void TArray<TXMLIDSRef>::MoveToNewBuffer();
@@ -1537,7 +1537,7 @@ template void opt::Destroy<TXMLIDSRef*>(TXMLIDSRef*, TXMLIDSRef*);
 template TXMLBoneGroup& TArray<TXMLBoneGroup>::At(int);
 // FUNCTION: SHH 0x10fb3df0 ?At@?$TArray@UTXMLBoneGroup@@@@QBEABUTXMLBoneGroup@@H@Z // FUNCTION: SHH360 0x82233330
 template TXMLBoneGroup const& TArray<TXMLBoneGroup>::At(int)const ;
-// FUNCTION: SHH 0x10fb3ef0 ?Expand@?$TArray@UTXMLBoneGroup@@@@AAEXH@Z // STUB: SHH360 0x822333b8
+// FUNCTION: SHH 0x10fb3ef0 ?Expand@?$TArray@UTXMLBoneGroup@@@@AAEXH@Z // FUNCTION: SHH360 0x822333b8
 template void TArray<TXMLBoneGroup>::Expand(int);
 // FUNCTION: SHH 0x10fb3f90 ?MoveToNewBuffer@?$TArray@UTXMLBoneGroup@@@@AAEXXZ // FUNCTION: SHH360 0x82233460
 template void TArray<TXMLBoneGroup>::MoveToNewBuffer();
@@ -1673,7 +1673,7 @@ template int TArray<TXMLStrRef>::Add(TXMLStrRef const&);
 template void TArray<TXMLStrRef>::Erase(TXMLStrRef*, TXMLStrRef*);
 // FUNCTION: SHH 0x10fb97e0 ?SetAllocLength@?$TArray@UTXMLStrRef@@@@QAEXH@Z // FUNCTION: SHH360 0x822392c0
 template void TArray<TXMLStrRef>::SetAllocLength(int);
-// FUNCTION: SHH 0x10fb9950 ?Expand@?$TArray@UTXMLStrRef@@@@AAEXH@Z // STUB: SHH360 0x822393b8
+// FUNCTION: SHH 0x10fb9950 ?Expand@?$TArray@UTXMLStrRef@@@@AAEXH@Z // FUNCTION: SHH360 0x822393b8
 template void TArray<TXMLStrRef>::Expand(int);
 // FUNCTION: SHH 0x10fb99f0 ?Erase@?$TArray@UTXMLBoneGroupSkeletonData@@@@QAEXPAUTXMLBoneGroupSkeletonData@@0@Z // FUNCTION: SHH360 0x82239460
 template void TArray<TXMLBoneGroupSkeletonData>::Erase(TXMLBoneGroupSkeletonData*, TXMLBoneGroupSkeletonData*);
@@ -1746,9 +1746,9 @@ template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TBoneGroupManager:
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TBoneGroupManager::TBoneGroupXmlList>(TBoneGroupManager::TBoneGroupXmlList&, TArchive&);
 // FUNCTION: SHH 0x10fb9cd0 ??$Serialize@UTBoneGroupXmlList@TBoneGroupManager@@@TXMLPropertyFormatter@@AAEXPBDAAUTBoneGroupXmlList@TBoneGroupManager@@AAUTArchive@@@Z // STUB: SHH360 0x82239700
 template void TXMLPropertyFormatter::Serialize<TBoneGroupManager::TBoneGroupXmlList>(char const*, TBoneGroupManager::TBoneGroupXmlList&, TArchive&);
-// FUNCTION: SHH 0x10fb9de0 ??$XML_DeserializeText@UTBoneGroupXmlList@TBoneGroupManager@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTBoneGroupXmlList@TBoneGroupManager@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x822397a0
+// FUNCTION: SHH 0x10fb9de0 ??$XML_DeserializeText@UTBoneGroupXmlList@TBoneGroupManager@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTBoneGroupXmlList@TBoneGroupManager@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x822397a0
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TBoneGroupManager::TBoneGroupXmlList>(char const*, TBoneGroupManager::TBoneGroupXmlList&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x10fbaa40 ??$Deserialize@UTBoneGroupXmlList@TBoneGroupManager@@@TXMLPropertyFormatter@@AAEXPBDAAUTBoneGroupXmlList@TBoneGroupManager@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x8223a998
+// FUNCTION: SHH 0x10fbaa40 ??$Deserialize@UTBoneGroupXmlList@TBoneGroupManager@@@TXMLPropertyFormatter@@AAEXPBDAAUTBoneGroupXmlList@TBoneGroupManager@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x8223a998
 template void TXMLPropertyFormatter::Deserialize<TBoneGroupManager::TBoneGroupXmlList>(char const*, TBoneGroupManager::TBoneGroupXmlList&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x10fb2350 ??$XML_Deserialize@UTBoneGroupXmlList@TBoneGroupManager@@@TXMLDataLoader@@SA_NPBDAAUTBoneGroupXmlList@TBoneGroupManager@@ABUTFileName@@_N@Z // STUB: SHH360 0x822310d8
 template bool TXMLDataLoader::XML_Deserialize<TBoneGroupManager::TBoneGroupXmlList>(const char*, TBoneGroupManager::TBoneGroupXmlList&, const TFileName&, bool);

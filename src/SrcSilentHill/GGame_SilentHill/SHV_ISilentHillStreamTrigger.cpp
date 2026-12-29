@@ -13,7 +13,7 @@
 #include "../../SrcCore/GCore/GObjects/TInstRenderData.h"
 #undef GetObject
 
-INSTANCE_IMPLEMENT(ISilentHillStreamTrigger, ITrigger) // FUNCTION: SHH 0x10ee0100 // FUNCTION: SHH 0x10ee0110 // FUNCTION: SHH 0x10ee0120 // FUNCTION: SHH 0x10ee0130 // FUNCTION: SHH 0x10ee0140 // FUNCTION: SHH360 0x82ba2750 // FUNCTION: SHH360 0x82ba2760 // FUNCTION: SHH360 0x82ba2770 // FUNCTION: SHH360 0x82ba2778 // STUB: SHH360 0x82ba2788
+INSTANCE_IMPLEMENT(ISilentHillStreamTrigger, ITrigger) // FUNCTION: SHH 0x10ee0100 // FUNCTION: SHH 0x10ee0110 // FUNCTION: SHH 0x10ee0120 // FUNCTION: SHH 0x10ee0130 // FUNCTION: SHH 0x10ee0140 // FUNCTION: SHH360 0x82ba2750 // FUNCTION: SHH360 0x82ba2760 // FUNCTION: SHH360 0x82ba2770 // FUNCTION: SHH360 0x82ba2778 // FUNCTION: SHH360 0x82ba2788
 
 
 
@@ -301,7 +301,7 @@ const char* ISilentHillStreamTrigger::SlayEd_QueryDrawSpriteID() // FUNCTION: SH
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10ee1980 ??_GISilentHillStreamTrigger@@UAEPAXI@Z // FUNCTION: SHH360 0x82ba3ac8
 // FUNCTION: SHH 0x10ee19c0 ??1ISilentHillStreamTrigger@@UAE@XZ
-// FUNCTION: SHH 0x10ee1fa0 ??_G?$TScriptDefTemplate@UISilentHillStreamTrigger@@@@UAEPAXI@Z // STUB: SHH360 0x82ba2998
+// FUNCTION: SHH 0x10ee1fa0 ??_G?$TScriptDefTemplate@UISilentHillStreamTrigger@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ba2998
 
 // FUNCTION: SHH 0x10ee1aa0 ??$Prop_AddInstPtrList@UIStreamGroup@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$TArray@U?$IInstancePtr@UIStreamGroup@@@@@@FG@Z // FUNCTION: SHH360 0x82ba40c0
 template TProperty* TScriptDef::Prop_AddInstPtrList<IStreamGroup>(const char*, TArray<IInstancePtr<IStreamGroup> >&, short, unsigned short);

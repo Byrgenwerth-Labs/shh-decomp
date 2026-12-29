@@ -545,7 +545,7 @@ bool TConsoleCommandBugload::Execute(const TArray<TString>& dArgs) // FUNCTION: 
 	return true;
 }
 
-bool TConsoleCommandEvent::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014abc0 // STUB: SHH360 0x82290690
+bool TConsoleCommandEvent::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014abc0 // FUNCTION: SHH360 0x82290690
 {
 	if (dArgs.Length() < 3)
 	{
@@ -795,7 +795,7 @@ bool TConsoleCommandDelete::Execute(const TArray<TString>& dArgs) // FUNCTION: S
 
 
 
-bool TConsoleCommandSpawn::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014bc90 // STUB: SHH360 0x822958e8
+bool TConsoleCommandSpawn::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014bc90 // FUNCTION: SHH360 0x822958e8
 {
 	if (dArgs.Length() < 2)
 	{
@@ -1096,7 +1096,7 @@ bool TConsoleCommandNextmap::Execute(const TArray<TString>&) // FUNCTION: SHH 0x
 	}
 	return true;
 }
-bool TConsoleCommandSay::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014d4c0 // STUB: SHH360 0x8228c248
+bool TConsoleCommandSay::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x1014d4c0 // FUNCTION: SHH360 0x8228c248
 {
 	if (dArgs.Length() != 2 || EqualsI(*dArgs[1], "-h"))
 	{
@@ -2370,7 +2370,7 @@ bool TConsoleCommandSetCameraFrame::Execute(const TArray<TString>& dParams) // F
 	return true;
 }
 
-bool TConsoleCommandWound::Execute(const TArray<TString>& dParams) // FUNCTION: SHH 0x10153980 // STUB: SHH360 0x82291e08
+bool TConsoleCommandWound::Execute(const TArray<TString>& dParams) // FUNCTION: SHH 0x10153980 // FUNCTION: SHH360 0x82291e08
 {
 	if (dParams.Length() < 2)
 	{
@@ -2571,7 +2571,7 @@ bool TConsoleCommandStartSequenceEditor::Execute(const TArray<TString>& dArgs) /
 	return true;
 }
 
-bool TConsoleCommandAddAmmoToWeapon::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10155030 // STUB: SHH360 0x8228f8a0
+bool TConsoleCommandAddAmmoToWeapon::Execute(const TArray<TString>& dArgs) // FUNCTION: SHH 0x10155030 // FUNCTION: SHH360 0x8228f8a0
 {
 	TString realWeaponName;
 	realWeaponName.Empty();

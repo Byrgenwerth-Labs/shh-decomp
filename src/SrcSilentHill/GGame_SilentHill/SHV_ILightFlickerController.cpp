@@ -20,7 +20,7 @@ static const char* s_szPhaseTypeNames[] =
 	"Ramp Up",
 	"Ramp Down"
 };
-INSTANCE_IMPLEMENT(ILightFlickerController, IEntity) // FUNCTION: SHH 0x10e29240 // FUNCTION: SHH 0x10e29250 // FUNCTION: SHH 0x10e29260 // FUNCTION: SHH 0x10e29270 // FUNCTION: SHH 0x10e29280 // FUNCTION: SHH360 0x82b27870 // FUNCTION: SHH360 0x82b27880 // FUNCTION: SHH360 0x82b27890 // FUNCTION: SHH360 0x82b27898 // STUB: SHH360 0x82b278a8
+INSTANCE_IMPLEMENT(ILightFlickerController, IEntity) // FUNCTION: SHH 0x10e29240 // FUNCTION: SHH 0x10e29250 // FUNCTION: SHH 0x10e29260 // FUNCTION: SHH 0x10e29270 // FUNCTION: SHH 0x10e29280 // FUNCTION: SHH360 0x82b27870 // FUNCTION: SHH360 0x82b27880 // FUNCTION: SHH360 0x82b27890 // FUNCTION: SHH360 0x82b27898 // FUNCTION: SHH360 0x82b278a8
 
 ILightFlickerController::ILightFlickerController() // FUNCTION: SHH 0x10e292c0 // FUNCTION: SHH360 0x82b2ad30
 {
@@ -569,13 +569,13 @@ template void TArray<ILightFlickerController::TFlickerPhase>::Reset();
 template void TArray<ILightFlickerController::TFlickerPhase>::Add(TArray<ILightFlickerController::TFlickerPhase> const&);
 // FUNCTION: SHH 0x10e2e220 ?Erase@?$TArray@UTFlickerPhase@ILightFlickerController@@@@QAEXPAUTFlickerPhase@ILightFlickerController@@0@Z // FUNCTION: SHH360 0x82b28290
 template void TArray<ILightFlickerController::TFlickerPhase>::Erase(ILightFlickerController::TFlickerPhase*, ILightFlickerController::TFlickerPhase*);
-// FUNCTION: SHH 0x10e2e340 ?Expand@?$TArray@UTFlickerPhase@ILightFlickerController@@@@AAEXH@Z // STUB: SHH360 0x82b29a70
+// FUNCTION: SHH 0x10e2e340 ?Expand@?$TArray@UTFlickerPhase@ILightFlickerController@@@@AAEXH@Z // FUNCTION: SHH360 0x82b29a70
 template void TArray<ILightFlickerController::TFlickerPhase>::Expand(int);
 // FUNCTION: SHH 0x10e2e3e0 ?MoveToNewBuffer@?$TArray@UTFlickerPhase@ILightFlickerController@@@@AAEXXZ // FUNCTION: SHH360 0x82b28c28
 template void TArray<ILightFlickerController::TFlickerPhase>::MoveToNewBuffer();
 // FUNCTION: SHH 0x10e2e4e0 ?Erase@?$TArray@UTFlickeringLight@ILightFlickerController@@@@QAEXPAUTFlickeringLight@ILightFlickerController@@0@Z // FUNCTION: SHH360 0x82b2bc68
 template void TArray<ILightFlickerController::TFlickeringLight>::Erase(ILightFlickerController::TFlickeringLight*, ILightFlickerController::TFlickeringLight*);
-// FUNCTION: SHH 0x10e2e5e0 ?Expand@?$TArray@UTFlickeringLight@ILightFlickerController@@@@AAEXH@Z // STUB: SHH360 0x82b2c1e0
+// FUNCTION: SHH 0x10e2e5e0 ?Expand@?$TArray@UTFlickeringLight@ILightFlickerController@@@@AAEXH@Z // FUNCTION: SHH360 0x82b2c1e0
 template void TArray<ILightFlickerController::TFlickeringLight>::Expand(int);
 // FUNCTION: SHH 0x10e2e680 ?MoveToNewBuffer@?$TArray@UTFlickeringLight@ILightFlickerController@@@@AAEXXZ // FUNCTION: SHH360 0x82b2c038
 template void TArray<ILightFlickerController::TFlickeringLight>::MoveToNewBuffer();
@@ -605,4 +605,4 @@ template IInstance* TScriptDefTemplate<ILightFlickerController>::CreateDefaultIn
 // FUNCTION: SHH 0x10e2de70 ??0TFlickeringLight@ILightFlickerController@@QAE@ABU01@@Z // FUNCTION: SHH360 0x82b2bb98
 // FUNCTION: SHH 0x10e2ebd0 ??$UninitializedCopy@PAUTFlickeringLight@ILightFlickerController@@PAU12@@opt@@YAXPAUTFlickeringLight@ILightFlickerController@@00@Z // FUNCTION: SHH360 0x82b2bfb8
 // FUNCTION: SHH 0x10e2eca0 ??$MoveOpt@PAUTFlickeringLight@ILightFlickerController@@PAU12@@detail@opt@@YAXPAUTFlickeringLight@ILightFlickerController@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82b2be98
-// FUNCTION: SHH 0x10e2f0c0 ??_G?$TScriptDefTemplate@UILightFlickerController@@@@UAEPAXI@Z // STUB: SHH360 0x82b27c28
+// FUNCTION: SHH 0x10e2f0c0 ??_G?$TScriptDefTemplate@UILightFlickerController@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b27c28

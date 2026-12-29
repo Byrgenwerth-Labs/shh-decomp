@@ -47,7 +47,7 @@ TWeaponComponentPickup::~TWeaponComponentPickup() // FUNCTION: SHH 0x10466e40 //
 
 
 
-bool TWeaponComponentPickup::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10466e60 // STUB: SHH360 0x824bd1b0
+bool TWeaponComponentPickup::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10466e60 // FUNCTION: SHH360 0x824bd1b0
 {
 	if (actionToFulfill == WEAPON_ACTION_PICKUP)
 	{
@@ -90,7 +90,7 @@ bool TWeaponComponentPickup::BeginAction(const int actionToFulfill, void* action
 }
 
 
-bool TWeaponComponentPickup::EndAction(const int actionToFinish) // FUNCTION: SHH 0x10466ec0 // STUB: SHH360 0x824bd220
+bool TWeaponComponentPickup::EndAction(const int actionToFinish) // FUNCTION: SHH 0x10466ec0 // FUNCTION: SHH360 0x824bd220
 {
 	if (GetInUse())
 	{

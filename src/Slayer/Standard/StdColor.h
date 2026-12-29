@@ -192,7 +192,7 @@ inline void TRGB::Set(unsigned int nColor) // FUNCTION: SHH 0x10c94580 // STUB: 
 	b = (nColor & 0xff) / 255.0f;
 }
 
-inline void TRGB::Set(const TColor& tcColor) // FUNCTION: SHH 0x102887f0 // STUB: SHH360 0x8236d0d8
+inline void TRGB::Set(const TColor& tcColor) // FUNCTION: SHH 0x102887f0 // FUNCTION: SHH360 0x8236d0d8
 {
 	const float scale = 1.0f / 255.0f;
 	r = tcColor.r * scale;
@@ -312,7 +312,7 @@ inline TRGBA::TRGBA(const TColor& pSrc) // FUNCTION: SHH 0x100bee00 // FUNCTION:
 {
 }
 
-inline void TRGBA::Set(const TColor& pSrc) // FUNCTION: SHH 0x100beec0 // STUB: SHH360 0x82c180a0
+inline void TRGBA::Set(const TColor& pSrc) // FUNCTION: SHH 0x100beec0 // FUNCTION: SHH360 0x82c180a0
 {
 	a = pSrc.a * (1.0f / 255.0f);
 	r = pSrc.r * (1.0f / 255.0f);

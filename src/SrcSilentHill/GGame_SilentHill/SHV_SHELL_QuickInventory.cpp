@@ -146,7 +146,7 @@ void _UI::TInventoryHealthItem::Setup(const TString& pickupName, const TIDString
 	m_screenItemName = screenItemName;
 }
 
-void _UI::TInventoryHealthItem::SetItem(IWeapon* pWeapon, TWeaponComponentSHVInfo* pWeaponInfo, int count) // FUNCTION: SHH 0x10db9ed0 // STUB: SHH360 0x82adf748
+void _UI::TInventoryHealthItem::SetItem(IWeapon* pWeapon, TWeaponComponentSHVInfo* pWeaponInfo, int count) // FUNCTION: SHH 0x10db9ed0 // FUNCTION: SHH360 0x82adf748
 {
 	m_pWeapon = pWeapon;
 	m_pWeaponInfo = pWeaponInfo;
@@ -173,7 +173,7 @@ void _UI::TInventoryHealthItem::Reset() // FUNCTION: SHH 0x10dba080 // FUNCTION:
 	m_pWeaponInfo = 0;
 }
 
-void _UI::TInventoryHealthItem::Clear() // FUNCTION: SHH 0x10dba0d0 // STUB: SHH360 0x82adf8b8
+void _UI::TInventoryHealthItem::Clear() // FUNCTION: SHH 0x10dba0d0 // FUNCTION: SHH360 0x82adf8b8
 {
 	TUIScreenItem* pScreenItem = rtti_cast<TUIScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("HUD"))->GetScreenItem(m_screenItemName));
 
@@ -1035,7 +1035,7 @@ void _UI::TUIInventoryWheelScript::ClearHealthItems() // FUNCTION: SHH 0x10dbe69
 		m_dHealthList[i].Clear();
 }
 
-void _UI::TUIInventoryWheelScript::PopulateHealthItems() // FUNCTION: SHH 0x10dbe6d0 // STUB: SHH360 0x82ae1c98
+void _UI::TUIInventoryWheelScript::PopulateHealthItems() // FUNCTION: SHH 0x10dbe6d0 // FUNCTION: SHH360 0x82ae1c98
 {
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 	if (!pPlayer)

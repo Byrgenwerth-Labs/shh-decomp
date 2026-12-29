@@ -1343,7 +1343,7 @@ TVector physics::TCharacterProxy::GetSlayerPosition() const // FUNCTION: SHH 0x1
 // FUNCTION: SHH 0x10f783b0 ?Allocate@?$TArray@UTBoundTransform@physics@@@@CAPAUTBoundTransform@physics@@H@Z // FUNCTION: SHH360 0x829a9078
 // FUNCTION: SHH 0x10f78400 ??$Destroy@PAUTBoundTransform@physics@@@opt@@YAXPAUTBoundTransform@physics@@0@Z // FUNCTION: SHH360 0x829ad258
 // FUNCTION: SHH 0x10f78460 ??$UninitializedCopy@PAUTBoundTransform@physics@@PAU12@@opt@@YAXPAUTBoundTransform@physics@@00@Z // FUNCTION: SHH360 0x829aba40
-// FUNCTION: SHH 0x10f78590 ?Expand@?$TArray@UTBoundTransform@physics@@@@AAEXH@Z // STUB: SHH360 0x829ad9f8
+// FUNCTION: SHH 0x10f78590 ?Expand@?$TArray@UTBoundTransform@physics@@@@AAEXH@Z // FUNCTION: SHH360 0x829ad9f8
 // FUNCTION: SHH 0x10f78630 ?MoveToNewBuffer@?$TArray@UTBoundTransform@physics@@@@AAEXXZ // FUNCTION: SHH360 0x829aba80
 // FUNCTION: SHH 0x10f786b0 ??$MoveOpt@PAUTBoundTransform@physics@@PAU12@@detail@opt@@YAXPAUTBoundTransform@physics@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x829ac850
 // FUNCTION: SHH 0x10f78770 ??_ETCharacterProxyListener@physics@@W7AEPAXI@Z

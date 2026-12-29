@@ -52,7 +52,7 @@ void TQuickInventoryBoundData::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTIO
 
 // GLOBAL: SHH 0x11de9dd0
 ISilentHillQuickInventoryBound* ISilentHillQuickInventoryBound::s_pActiveBound;
-INSTANCE_IMPLEMENT(ISilentHillQuickInventoryBound, IBound) // FUNCTION: SHH 0x10d57880 // FUNCTION: SHH 0x10d57890 // FUNCTION: SHH 0x10d578a0 // FUNCTION: SHH 0x10d578b0 // FUNCTION: SHH 0x10d578c0 // FUNCTION: SHH360 0x82a9a800 // FUNCTION: SHH360 0x82a9a810 // FUNCTION: SHH360 0x82a9a820 // FUNCTION: SHH360 0x82a9a828 // STUB: SHH360 0x82a9a838
+INSTANCE_IMPLEMENT(ISilentHillQuickInventoryBound, IBound) // FUNCTION: SHH 0x10d57880 // FUNCTION: SHH 0x10d57890 // FUNCTION: SHH 0x10d578a0 // FUNCTION: SHH 0x10d578b0 // FUNCTION: SHH 0x10d578c0 // FUNCTION: SHH360 0x82a9a800 // FUNCTION: SHH360 0x82a9a810 // FUNCTION: SHH360 0x82a9a820 // FUNCTION: SHH360 0x82a9a828 // FUNCTION: SHH360 0x82a9a838
 
 
 
@@ -208,7 +208,7 @@ template void opt::Destroy<TQuickInventoryBoundData*>(TQuickInventoryBoundData*,
 template bool TArray<TQuickInventoryBoundData>::Remove(int);
 // FUNCTION: SHH 0x10d59c40 ?Erase@?$TArray@UTQuickInventoryBoundData@@@@QAEXPAUTQuickInventoryBoundData@@0@Z // FUNCTION: SHH360 0x82a9b278
 template void TArray<TQuickInventoryBoundData>::Erase(TQuickInventoryBoundData*, TQuickInventoryBoundData*);
-// FUNCTION: SHH 0x10d59d30 ?Expand@?$TArray@UTQuickInventoryBoundData@@@@AAEXH@Z // STUB: SHH360 0x82a9c5b8
+// FUNCTION: SHH 0x10d59d30 ?Expand@?$TArray@UTQuickInventoryBoundData@@@@AAEXH@Z // FUNCTION: SHH360 0x82a9c5b8
 template void TArray<TQuickInventoryBoundData>::Expand(int);
 // FUNCTION: SHH 0x10d59dd0 ?MoveToNewBuffer@?$TArray@UTQuickInventoryBoundData@@@@AAEXXZ // FUNCTION: SHH360 0x82a9ba60
 template void TArray<TQuickInventoryBoundData>::MoveToNewBuffer();
@@ -273,7 +273,7 @@ template int TArray<TQuickInventoryBoundData>::Add(TQuickInventoryBoundData cons
 
 // FUNCTION: SHH 0x10d58460 ??_EISilentHillQuickInventoryBound@@UAEPAXI@Z // FUNCTION: SHH360 0x82a9c6d0
 // FUNCTION: SHH 0x10d584c0 ??1ISilentHillQuickInventoryBound@@UAE@XZ // FUNCTION: SHH360 0x82a9be78
-// FUNCTION: SHH 0x10d5a530 ??_G?$TScriptDefTemplate@UISilentHillQuickInventoryBound@@@@UAEPAXI@Z // STUB: SHH360 0x82a9aa98
+// FUNCTION: SHH 0x10d5a530 ??_G?$TScriptDefTemplate@UISilentHillQuickInventoryBound@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82a9aa98
 // FUNCTION: SHH 0x10d5a1e0 ?CreateInstance@?$TScriptDefTemplate@UISilentHillQuickInventoryBound@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82a9a9c0
 template IInstance* TScriptDefTemplate<ISilentHillQuickInventoryBound>::CreateInstance();
 // FUNCTION: SHH 0x10d5a360 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillQuickInventoryBound@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82a9ad50

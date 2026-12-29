@@ -33,7 +33,7 @@ static const char* s_pTextureVariationName[4] = { "[Default]", "_var01", "_var02
 static const char* s_pTextureSuffix = NULL;
 static const TIDString s_idsDefaultVariation = TIDStringLiteral("Default");
 mesh::TPropertyList IMesh::m_meshProperties;
-INSTANCE_IMPLEMENT(IMesh, IEntity) // FUNCTION: SHH 0x104185c0 // FUNCTION: SHH 0x104185d0 // FUNCTION: SHH 0x104185e0 // FUNCTION: SHH 0x104185f0 // FUNCTION: SHH 0x10418600 // FUNCTION: SHH360 0x824885a8 // FUNCTION: SHH360 0x824885b8 // FUNCTION: SHH360 0x824885c8 // FUNCTION: SHH360 0x824885d0 // STUB: SHH360 0x824885e0
+INSTANCE_IMPLEMENT(IMesh, IEntity) // FUNCTION: SHH 0x104185c0 // FUNCTION: SHH 0x104185d0 // FUNCTION: SHH 0x104185e0 // FUNCTION: SHH 0x104185f0 // FUNCTION: SHH 0x10418600 // FUNCTION: SHH360 0x824885a8 // FUNCTION: SHH360 0x824885b8 // FUNCTION: SHH360 0x824885c8 // FUNCTION: SHH360 0x824885d0 // FUNCTION: SHH360 0x824885e0
 
 void IMesh::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0x10419070 // FUNCTION: SHH360 0x82488610
 {
@@ -49,7 +49,7 @@ void IMesh::SerializeProperties(TArchive& aArchive) // FUNCTION: SHH 0x10419070 
 	IObject::SerializeProperties(aArchive);
 }
 
-bool IMesh::Init() // FUNCTION: SHH 0x10419120 // STUB: SHH360 0x824945a8
+bool IMesh::Init() // FUNCTION: SHH 0x10419120 // FUNCTION: SHH360 0x824945a8
 {
 	if (!IObject::Init())
 		return false;
@@ -203,7 +203,7 @@ void IMesh::Object_Remove() // FUNCTION: SHH 0x1041a3e0 // STUB: SHH360 0x8248db
 	}
 }
 
-void IMesh::InitProperties() // FUNCTION: SHH 0x1041a4b0 // STUB: SHH360 0x82488828
+void IMesh::InitProperties() // FUNCTION: SHH 0x1041a4b0 // FUNCTION: SHH360 0x82488828
 {
 	if (!m_overrideMeshProperties)
 	{
@@ -489,7 +489,7 @@ void IMesh::Event_ChunkDamage(ChunkSystem::TChunk* chunk, TEventParams_TakeDamag
 		m_breakController.TakeDamage(*params.m_pDamage);
 }
 
-void IMesh::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x1041dea0 // STUB: SHH360 0x8248c298
+void IMesh::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x1041dea0 // FUNCTION: SHH360 0x8248c298
 {
 	if (m_bAllowBreak && params.m_pDamage)
 	{
@@ -528,7 +528,7 @@ void IMesh::Event_Die(TEventParams_Die& params) // FUNCTION: SHH 0x1041dea0 // S
 	IObject::Event_Die(params);
 }
 
-void IMesh::HandleExplosion() // FUNCTION: SHH 0x1041e140 // STUB: SHH360 0x82488e80
+void IMesh::HandleExplosion() // FUNCTION: SHH 0x1041e140 // FUNCTION: SHH360 0x82488e80
 {
 	if (m_eExplosion != -1)
 	{
@@ -829,13 +829,13 @@ void IMesh::StreamingCallbackUnload(TResource_Base* pMasterResource, void* pThis
 }
 
 // FUNCTION: SHH 0x10422240 ??_GIMesh@@UAEPAXI@Z // FUNCTION: SHH360 0x8248e020
-// FUNCTION: SHH 0x10429390 ??_G?$TScriptDefTemplate@UIMesh@@@@UAEPAXI@Z // STUB: SHH360 0x82489280
+// FUNCTION: SHH 0x10429390 ??_G?$TScriptDefTemplate@UIMesh@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82489280
 
 struct TGMMesh;
 
 // FUNCTION: SHH 0x10422ee0 ?Add@?$TArray@PAUTGMMesh@@@@QAEHABQAUTGMMesh@@@Z // FUNCTION: SHH360 0x8248d830
 template int TArray<TGMMesh*>::Add(TGMMesh* const&);
-// FUNCTION: SHH 0x10424990 ?Expand@?$TArray@PAUTGMMesh@@@@AAEXH@Z // STUB: SHH360 0x8248d1c0
+// FUNCTION: SHH 0x10424990 ?Expand@?$TArray@PAUTGMMesh@@@@AAEXH@Z // FUNCTION: SHH360 0x8248d1c0
 template void TArray<TGMMesh*>::Expand(int);
 // FUNCTION: SHH 0x10424a30 ?MoveToNewBuffer@?$TArray@PAUTGMMesh@@@@AAEXXZ // FUNCTION: SHH360 0x8248c760
 template void TArray<TGMMesh*>::MoveToNewBuffer();
@@ -878,7 +878,7 @@ template bool TArray<IMesh::TSubMeshLink>::Remove(int);
 template IMesh::TSubMeshLink& TArray<IMesh::TSubMeshLink>::At(int);
 // FUNCTION: SHH 0x10424710 ?Erase@?$TArray@UTSubMeshLink@IMesh@@@@QAEXPAUTSubMeshLink@IMesh@@0@Z // FUNCTION: SHH360 0x8248c6b0
 template void TArray<IMesh::TSubMeshLink>::Erase(IMesh::TSubMeshLink*, IMesh::TSubMeshLink*);
-// FUNCTION: SHH 0x10424810 ?Expand@?$TArray@UTSubMeshLink@IMesh@@@@AAEXH@Z // STUB: SHH360 0x8248d910
+// FUNCTION: SHH 0x10424810 ?Expand@?$TArray@UTSubMeshLink@IMesh@@@@AAEXH@Z // FUNCTION: SHH360 0x8248d910
 template void TArray<IMesh::TSubMeshLink>::Expand(int);
 // FUNCTION: SHH 0x104248b0 ?MoveToNewBuffer@?$TArray@UTSubMeshLink@IMesh@@@@AAEXXZ // FUNCTION: SHH360 0x8248d120
 template void TArray<IMesh::TSubMeshLink>::MoveToNewBuffer();
@@ -889,7 +889,7 @@ template IMesh::TSubMeshLink* TArray<IMesh::TSubMeshLink>::Allocate(int);
 
 // FUNCTION: SHH 0x104240a0 ??_E?$TArray@UTSubMeshLink@IMesh@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8248c660
 
-INSTANCE_IMPLEMENT(IMeshVariationManager, IObject) // FUNCTION: SHH 0x1041efb0 // FUNCTION: SHH 0x1041efc0 // FUNCTION: SHH 0x1041efd0 // FUNCTION: SHH 0x1041efe0 // FUNCTION: SHH 0x1041eff0 // FUNCTION: SHH360 0x82488ef8 // FUNCTION: SHH360 0x82488f08 // FUNCTION: SHH360 0x82488f18 // FUNCTION: SHH360 0x82488f20 // STUB: SHH360 0x82488f30
+INSTANCE_IMPLEMENT(IMeshVariationManager, IObject) // FUNCTION: SHH 0x1041efb0 // FUNCTION: SHH 0x1041efc0 // FUNCTION: SHH 0x1041efd0 // FUNCTION: SHH 0x1041efe0 // FUNCTION: SHH 0x1041eff0 // FUNCTION: SHH360 0x82488ef8 // FUNCTION: SHH360 0x82488f08 // FUNCTION: SHH360 0x82488f18 // FUNCTION: SHH360 0x82488f20 // FUNCTION: SHH360 0x82488f30
 
 IMeshVariationManager::IMeshVariationManager() // FUNCTION: SHH 0x1041f030 // FUNCTION: SHH360 0x82490360
 {
@@ -940,7 +940,7 @@ void IMeshVariationManager::SlayEd_SetVariation(IMesh* pIMesh, TInstRenderDataMe
 {
 }
 
-void IMeshVariationManager::GetVariationNamesForMesh(IMesh* pIMesh, TArray<TIDString>& dVariationNames) // FUNCTION: SHH 0x1041ff50 // STUB: SHH360 0x82494418
+void IMeshVariationManager::GetVariationNamesForMesh(IMesh* pIMesh, TArray<TIDString>& dVariationNames) // FUNCTION: SHH 0x1041ff50 // FUNCTION: SHH360 0x82494418
 {
 	if (!m_bInited && !InitXML())
 		return;
@@ -1007,7 +1007,7 @@ IMesh::IMesh() // FUNCTION: SHH 0x10418640 // STUB: SHH360 0x8248de10
 	m_dVariationNames.Add(TIDStringLiteral("Default"));
 }
 
-bool IMesh::LoadMesh() // FUNCTION: SHH 0x1041a6e0 // STUB: SHH360 0x82488858
+bool IMesh::LoadMesh() // FUNCTION: SHH 0x1041a6e0 // FUNCTION: SHH360 0x82488858
 {
 	if (m_pMesh && Mem_DataIsInGlobalHeap(m_pMesh))
 		return true;
@@ -1248,7 +1248,7 @@ void IMesh::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x10
 	}
 }
 
-void IMesh::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1041d5e0 // STUB: SHH360 0x8248cd50
+void IMesh::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1041d5e0 // FUNCTION: SHH360 0x8248cd50
 {
 	IObject::Tick(params);
 
@@ -1574,15 +1574,15 @@ template TArray<IMeshVariationManager::TXML::TMesh>& TArray<IMeshVariationManage
 // FUNCTION: SHH 0x10426290 ??$XML_ElementList@UTMesh@TXML@IMeshVariationManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMesh@TXML@IMeshVariationManager@@@@H@Z // FUNCTION: SHH360 0x82491fa8
 template void TXMLPropertyTextStreamReader::XML_ElementList<IMeshVariationManager::TXML::TMesh>(TXMLPropertyFormatter&, char const*, TArray<IMeshVariationManager::TXML::TMesh>&, int);
 // FUNCTION: SHH 0x10426690 ?XML_Serialize@TVariation@TMesh@TXML@IMeshVariationManager@@QAEXAAUTXMLPropertyFormatter@@@Z // The declined XML attribute and child-list calls reserve eight more stack bytes than retail. // FUNCTION: SHH360 0x8248f658
-// FUNCTION: SHH 0x10426720 ??$XML_ElementList@UTVariation@TMesh@TXML@IMeshVariationManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTVariation@TMesh@TXML@IMeshVariationManager@@@@H@Z // STUB: SHH360 0x82490d58
+// FUNCTION: SHH 0x10426720 ??$XML_ElementList@UTVariation@TMesh@TXML@IMeshVariationManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTVariation@TMesh@TXML@IMeshVariationManager@@@@H@Z // FUNCTION: SHH360 0x82490d58
 template void TXMLPropertyTextStreamReader::XML_ElementList<IMeshVariationManager::TXML::TMesh::TVariation>(TXMLPropertyFormatter&, char const*, TArray<IMeshVariationManager::TXML::TMesh::TVariation>&, int);
-// FUNCTION: SHH 0x104268f0 ??$XML_ElementList@UTVariation@TMesh@TXML@IMeshVariationManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTVariation@TMesh@TXML@IMeshVariationManager@@@@H@Z // STUB: SHH360 0x82490980
+// FUNCTION: SHH 0x104268f0 ??$XML_ElementList@UTVariation@TMesh@TXML@IMeshVariationManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTVariation@TMesh@TXML@IMeshVariationManager@@@@H@Z // FUNCTION: SHH360 0x82490980
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<IMeshVariationManager::TXML::TMesh::TVariation>(TXMLPropertyFormatter&, char const*, TArray<IMeshVariationManager::TXML::TMesh::TVariation>&, int);
-// FUNCTION: SHH 0x10426a50 ??$XML_ElementList@UTVariation@TMesh@TXML@IMeshVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTVariation@TMesh@TXML@IMeshVariationManager@@@@H@Z // STUB: SHH360 0x8248f770
+// FUNCTION: SHH 0x10426a50 ??$XML_ElementList@UTVariation@TMesh@TXML@IMeshVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTVariation@TMesh@TXML@IMeshVariationManager@@@@H@Z // FUNCTION: SHH360 0x8248f770
 template void TXMLPropertyTextStreamWriter::XML_ElementList<IMeshVariationManager::TXML::TMesh::TVariation>(TXMLPropertyFormatter&, char const*, TArray<IMeshVariationManager::TXML::TMesh::TVariation>&, int);
 // FUNCTION: SHH 0x10426c40 ??$XML_ElementList@UTMesh@TXML@IMeshVariationManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMesh@TXML@IMeshVariationManager@@@@H@Z // FUNCTION: SHH360 0x82491df0
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<IMeshVariationManager::TXML::TMesh>(TXMLPropertyFormatter&, char const*, TArray<IMeshVariationManager::TXML::TMesh>&, int);
-// FUNCTION: SHH 0x10426dd0 ??$XML_ElementList@UTMesh@TXML@IMeshVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMesh@TXML@IMeshVariationManager@@@@H@Z // STUB: SHH360 0x824916a8
+// FUNCTION: SHH 0x10426dd0 ??$XML_ElementList@UTMesh@TXML@IMeshVariationManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMesh@TXML@IMeshVariationManager@@@@H@Z // FUNCTION: SHH360 0x824916a8
 template void TXMLPropertyTextStreamWriter::XML_ElementList<IMeshVariationManager::TXML::TMesh>(TXMLPropertyFormatter&, char const*, TArray<IMeshVariationManager::TXML::TMesh>&, int);
 // FUNCTION: SHH 0x10426ff0 ??$XML_ElementList@UTMesh@TXML@IMeshVariationManager@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMesh@TXML@IMeshVariationManager@@@@H@Z // FUNCTION: SHH360 0x824918c0
 template void TXMLPropertyBinaryStreamWriter::XML_ElementList<IMeshVariationManager::TXML::TMesh>(TXMLPropertyFormatter&, char const*, TArray<IMeshVariationManager::TXML::TMesh>&, int);
@@ -1603,7 +1603,7 @@ template int TArray<IMeshVariationManager::TXML::TMesh::TVariation>::Add(IMeshVa
 template void TArray<IMeshVariationManager::TXML::TMesh::TVariation>::Erase(IMeshVariationManager::TXML::TMesh::TVariation*, IMeshVariationManager::TXML::TMesh::TVariation*);
 // FUNCTION: SHH 0x104279c0 ?SetAllocLength@?$TArray@UTVariation@TMesh@TXML@IMeshVariationManager@@@@QAEXH@Z // FUNCTION: SHH360 0x82490548
 template void TArray<IMeshVariationManager::TXML::TMesh::TVariation>::SetAllocLength(int);
-// FUNCTION: SHH 0x10427b30 ?Expand@?$TArray@UTVariation@TMesh@TXML@IMeshVariationManager@@@@AAEXH@Z // STUB: SHH360 0x82490660
+// FUNCTION: SHH 0x10427b30 ?Expand@?$TArray@UTVariation@TMesh@TXML@IMeshVariationManager@@@@AAEXH@Z // FUNCTION: SHH360 0x82490660
 template void TArray<IMeshVariationManager::TXML::TMesh::TVariation>::Expand(int);
 // FUNCTION: SHH 0x10427bd0 ?Reset@?$TArray@UTMesh@TXML@IMeshVariationManager@@@@QAEXXZ
 template void TArray<IMeshVariationManager::TXML::TMesh>::Reset();
@@ -1615,7 +1615,7 @@ template int TArray<IMeshVariationManager::TXML::TMesh>::Add(IMeshVariationManag
 template void TArray<IMeshVariationManager::TXML::TMesh>::Erase(IMeshVariationManager::TXML::TMesh*, IMeshVariationManager::TXML::TMesh*);
 // FUNCTION: SHH 0x10428080 ?SetAllocLength@?$TArray@UTMesh@TXML@IMeshVariationManager@@@@QAEXH@Z // FUNCTION: SHH360 0x82491a28
 template void TArray<IMeshVariationManager::TXML::TMesh>::SetAllocLength(int);
-// FUNCTION: SHH 0x104281f0 ?Expand@?$TArray@UTMesh@TXML@IMeshVariationManager@@@@AAEXH@Z // STUB: SHH360 0x82491b20
+// FUNCTION: SHH 0x104281f0 ?Expand@?$TArray@UTMesh@TXML@IMeshVariationManager@@@@AAEXH@Z // FUNCTION: SHH360 0x82491b20
 template void TArray<IMeshVariationManager::TXML::TMesh>::Expand(int);
 // FUNCTION: SHH 0x104285e0 ??4TVariation@TMesh@TXML@IMeshVariationManager@@QAEAAU0123@ABU0123@@Z // FUNCTION: SHH360 0x8248fd78
 // FUNCTION: SHH 0x10428650 ??4?$TArray@UTVariation@TMesh@TXML@IMeshVariationManager@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82491128
@@ -1661,19 +1661,19 @@ template void* TXMLDataLoader::Res_DeserializeBinary<IMeshVariationManager::TXML
 template void* TXMLDataLoader::Res_DeserializeText<IMeshVariationManager::TXML>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10425530 ??$XML_SerializeBinary@UTXML@IMeshVariationManager@@@TXMLPropertyArchiveHandler@@QAE_NAAUTXML@IMeshVariationManager@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82492590
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<IMeshVariationManager::TXML>(IMeshVariationManager::TXML&, TArchive&);
-// FUNCTION: SHH 0x10425c30 ??$XML_DeserializeBinary@UTXML@IMeshVariationManager@@@TXMLPropertyArchiveHandler@@QAE_NAAUTXML@IMeshVariationManager@@AAUTArchive@@@Z // STUB: SHH360 0x82492670
+// FUNCTION: SHH 0x10425c30 ??$XML_DeserializeBinary@UTXML@IMeshVariationManager@@@TXMLPropertyArchiveHandler@@QAE_NAAUTXML@IMeshVariationManager@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82492670
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<IMeshVariationManager::TXML>(IMeshVariationManager::TXML&, TArchive&);
 // FUNCTION: SHH 0x10425e90 ??$XML_DeserializeText@UTXML@IMeshVariationManager@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTXML@IMeshVariationManager@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x82492cc0
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<IMeshVariationManager::TXML>(char const*, IMeshVariationManager::TXML&, TArchive&, int, TSaxParserInterface*);
-// FUNCTION: SHH 0x10425fc0 ??$Serialize@UTXML@IMeshVariationManager@@@TXMLPropertyFormatter@@AAEXPBDAAUTXML@IMeshVariationManager@@AAUTArchive@@@Z // STUB: SHH360 0x824923b8
+// FUNCTION: SHH 0x10425fc0 ??$Serialize@UTXML@IMeshVariationManager@@@TXMLPropertyFormatter@@AAEXPBDAAUTXML@IMeshVariationManager@@AAUTArchive@@@Z // FUNCTION: SHH360 0x824923b8
 template void TXMLPropertyFormatter::Serialize<IMeshVariationManager::TXML>(char const*, IMeshVariationManager::TXML&, TArchive&);
-// FUNCTION: SHH 0x10426120 ??$XML_ElementList@UTMesh@TXML@IMeshVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTMesh@TXML@IMeshVariationManager@@@@H@Z // STUB: SHH360 0x82492158
+// FUNCTION: SHH 0x10426120 ??$XML_ElementList@UTMesh@TXML@IMeshVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTMesh@TXML@IMeshVariationManager@@@@H@Z // FUNCTION: SHH360 0x82492158
 template void TXMLPropertyFormatter::XML_ElementList<IMeshVariationManager::TXML::TMesh>(char const*, TArray<IMeshVariationManager::TXML::TMesh>&, int);
-// FUNCTION: SHH 0x10426490 ??$XML_ElementList@UTVariation@TMesh@TXML@IMeshVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTVariation@TMesh@TXML@IMeshVariationManager@@@@H@Z // STUB: SHH360 0x824911b8
+// FUNCTION: SHH 0x10426490 ??$XML_ElementList@UTVariation@TMesh@TXML@IMeshVariationManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTVariation@TMesh@TXML@IMeshVariationManager@@@@H@Z // FUNCTION: SHH360 0x824911b8
 template void TXMLPropertyFormatter::XML_ElementList<IMeshVariationManager::TXML::TMesh::TVariation>(char const*, TArray<IMeshVariationManager::TXML::TMesh::TVariation>&, int);
-// FUNCTION: SHH 0x10428370 ??$XML_DeserializeText@UTXML@IMeshVariationManager@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTXML@IMeshVariationManager@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x824927f8
+// FUNCTION: SHH 0x10428370 ??$XML_DeserializeText@UTXML@IMeshVariationManager@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTXML@IMeshVariationManager@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x824927f8
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<IMeshVariationManager::TXML>(char const*, IMeshVariationManager::TXML&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x10428b80 ??$Deserialize@UTXML@IMeshVariationManager@@@TXMLPropertyFormatter@@AAEXPBDAAUTXML@IMeshVariationManager@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x82492460
+// FUNCTION: SHH 0x10428b80 ??$Deserialize@UTXML@IMeshVariationManager@@@TXMLPropertyFormatter@@AAEXPBDAAUTXML@IMeshVariationManager@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82492460
 template void TXMLPropertyFormatter::Deserialize<IMeshVariationManager::TXML>(char const*, IMeshVariationManager::TXML&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x104230b0 ??$XML_Deserialize@UTXML@IMeshVariationManager@@@TXMLDataLoader@@SA_NPBDAAUTXML@IMeshVariationManager@@ABUTFileName@@_N@Z // STUB: SHH360 0x82492ea8
 template bool TXMLDataLoader::XML_Deserialize<IMeshVariationManager::TXML>(const char*, IMeshVariationManager::TXML&, const TFileName&, bool);
@@ -1681,7 +1681,7 @@ template bool TXMLDataLoader::XML_Deserialize<IMeshVariationManager::TXML>(const
 template bool TXMLDataLoader::XML_DeserializeDelegate<IMeshVariationManager::TXML>(const char*, IMeshVariationManager::TXML&, const TFileName&, unsigned int, void* (*)(TArchive&, int, const TFileName&, void*));
 // FUNCTION: SHH 0x104251c0 ??$XML_SerializeBinaryOnlyIfNeeded@UTXML@IMeshVariationManager@@@TXMLDataLoader@@SAXAAUTXML@IMeshVariationManager@@ABUTFileName@@I@Z // STUB: SHH360 0x82492ab0
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<IMeshVariationManager::TXML>(IMeshVariationManager::TXML&, const TFileName&, unsigned int);
-// FUNCTION: SHH 0x104299e0 ??_G?$TScriptDefTemplate@UIMeshVariationManager@@@@UAEPAXI@Z // STUB: SHH360 0x824892d0
+// FUNCTION: SHH 0x104299e0 ??_G?$TScriptDefTemplate@UIMeshVariationManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824892d0
 // FUNCTION: SHH 0x10422190 ??1TRigidBodyData@physics@@QAE@XZ
 // FUNCTION: SHH 0x10422280 ??4TRigidBodyData@physics@@QAEAAU01@ABU01@@Z // FUNCTION: SHH360 0x824886a8
 // FUNCTION: SHH 0x10422550 ??1TProjectileInfo@@QAE@XZ // FUNCTION: SHH360 0x82488ee8
@@ -1704,7 +1704,7 @@ bool IMesh::SlayEd_DeInitPhysics() // FUNCTION: SHH 0x1041cda0
 	return false;
 }
 
-int IMesh::FindMeshPropertiesIndex() // FUNCTION: SHH 0x1041ca00 // STUB: SHH360 0x8248bf28
+int IMesh::FindMeshPropertiesIndex() // FUNCTION: SHH 0x1041ca00 // FUNCTION: SHH360 0x8248bf28
 {
 	TString meshName(mesh.m_file.GetFilePath(KEEP_EXT));
 	for (int i = m_meshProperties.m_propList.Length() - 1; i >= 0; --i)
@@ -1751,7 +1751,7 @@ void IMesh::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0
 	}
 }
 
-void IMesh::Event_CineStart(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1041dc50 // STUB: SHH360 0x8248a5a8
+void IMesh::Event_CineStart(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1041dc50 // FUNCTION: SHH360 0x8248a5a8
 {
 	IObject::Event_CineStart(pCine);
 	if (m_UseHiResShadows && m_pMesh && m_pMesh->m_pModel.IsPtrValid())
@@ -1760,7 +1760,7 @@ void IMesh::Event_CineStart(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0
 	}
 }
 
-void IMesh::Event_CineEnd() // FUNCTION: SHH 0x1041dcf0 // STUB: SHH360 0x8248a630
+void IMesh::Event_CineEnd() // FUNCTION: SHH 0x1041dcf0 // FUNCTION: SHH360 0x8248a630
 {
 	IObject::Event_CineEnd();
 	if (m_UseHiResShadows && m_pMesh && m_pMesh->m_pModel.IsPtrValid())
@@ -1777,7 +1777,7 @@ void IMesh::Event_ActivatedByPhysics() // FUNCTION: SHH 0x1041dd90 // FUNCTION: 
 	}
 }
 
-bool IMesh::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x1041b9c0 // STUB: SHH360 0x8248e790
+bool IMesh::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x1041b9c0 // FUNCTION: SHH360 0x8248e790
 {
 	bool status = IObject::GetDebugWatchInfo(dList, mode, worldOrigin);
 

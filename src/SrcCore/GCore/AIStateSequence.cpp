@@ -438,7 +438,7 @@ template void TArray<TAIStateSequence::TStateSequenceTask>::OnHeapReset();
 template int TArray<TAIStateSequence::TStateSequenceTask>::Add(TAIStateSequence::TStateSequenceTask const&);
 // FUNCTION: SHH 0x106d7e90 ?At@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@QAEAAUTStateSequenceTask@TAIStateSequence@@H@Z // FUNCTION: SHH360 0x82666970
 template TAIStateSequence::TStateSequenceTask& TArray<TAIStateSequence::TStateSequenceTask>::At(int);
-// FUNCTION: SHH 0x106d7f80 ?Expand@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@AAEXH@Z // STUB: SHH360 0x826674c8
+// FUNCTION: SHH 0x106d7f80 ?Expand@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@AAEXH@Z // FUNCTION: SHH360 0x826674c8
 template void TArray<TAIStateSequence::TStateSequenceTask>::Expand(int);
 // FUNCTION: SHH 0x106d8020 ?MoveToNewBuffer@?$TArray@UTStateSequenceTask@TAIStateSequence@@@@AAEXXZ // FUNCTION: SHH360 0x82667230
 template void TArray<TAIStateSequence::TStateSequenceTask>::MoveToNewBuffer();

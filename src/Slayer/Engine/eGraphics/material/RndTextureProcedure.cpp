@@ -164,6 +164,6 @@ void TRndTextureProcedure::XML_Serialize(TXMLPropertyFormatter& formatter) // FU
 // FUNCTION: SHH 0x1106e290 ?Add@?$TArray@UInputMapping@TRndTextureProcedure@@@@QAEHABUInputMapping@TRndTextureProcedure@@@Z // FUNCTION: SHH360 0x828839d8
 // FUNCTION: SHH 0x1106e3f0 ?SetAllocLength@?$TArray@UInputMapping@TRndTextureProcedure@@@@QAEXH@Z // FUNCTION: SHH360 0x828836c0
 // FUNCTION: SHH 0x1106e620 ?Erase@?$TArray@UInputMapping@TRndTextureProcedure@@@@QAEXPAUInputMapping@TRndTextureProcedure@@0@Z // FUNCTION: SHH360 0x828832e0
-// FUNCTION: SHH 0x1106e720 ?Expand@?$TArray@UInputMapping@TRndTextureProcedure@@@@AAEXH@Z // STUB: SHH360 0x82883808
+// FUNCTION: SHH 0x1106e720 ?Expand@?$TArray@UInputMapping@TRndTextureProcedure@@@@AAEXH@Z // FUNCTION: SHH360 0x82883808
 // FUNCTION: SHH 0x1106e7c0 ?Allocate@?$TArray@UInputMapping@TRndTextureProcedure@@@@CAPAUInputMapping@TRndTextureProcedure@@H@Z // FUNCTION: SHH360 0x82883270
 // FUNCTION: SHH 0x1106e810 ?MoveToNewBuffer@?$TArray@UInputMapping@TRndTextureProcedure@@@@AAEXXZ // FUNCTION: SHH360 0x828838b0

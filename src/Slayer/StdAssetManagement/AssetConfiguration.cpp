@@ -143,9 +143,9 @@ bool PackageSystem::TAssetConfiguration::EnumerateEntries(const TTargetPlatform 
 // FUNCTION: SHH 0x10bcd970 ?OnHeapReset@?$TArray@UTEntry@TAssetConfiguration@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82ea25d0
 // FUNCTION: SHH 0x10bcda60 ?Add@?$TArray@UTEntry@TAssetConfiguration@PackageSystem@@@@QAEHABUTEntry@TAssetConfiguration@PackageSystem@@@Z // FUNCTION: SHH360 0x82ea2bd8
 // FUNCTION: SHH 0x10bcdc20 ?Add@?$TArray@UTAssetType@TAssetConfiguration@PackageSystem@@@@QAEHABUTAssetType@TAssetConfiguration@PackageSystem@@@Z // FUNCTION: SHH360 0x82ea2990
-// FUNCTION: SHH 0x10bcdf80 ?Expand@?$TArray@UTEntry@TAssetConfiguration@PackageSystem@@@@AAEXH@Z // STUB: SHH360 0x82ea2a88
+// FUNCTION: SHH 0x10bcdf80 ?Expand@?$TArray@UTEntry@TAssetConfiguration@PackageSystem@@@@AAEXH@Z // FUNCTION: SHH360 0x82ea2a88
 // FUNCTION: SHH 0x10bce020 ?MoveToNewBuffer@?$TArray@UTEntry@TAssetConfiguration@PackageSystem@@@@AAEXXZ // FUNCTION: SHH360 0x82ea26b0
-// FUNCTION: SHH 0x10bce0a0 ?Expand@?$TArray@UTAssetType@TAssetConfiguration@PackageSystem@@@@AAEXH@Z // STUB: SHH360 0x82ea2740
+// FUNCTION: SHH 0x10bce0a0 ?Expand@?$TArray@UTAssetType@TAssetConfiguration@PackageSystem@@@@AAEXH@Z // FUNCTION: SHH360 0x82ea2740
 // FUNCTION: SHH 0x10bce140 ?MoveToNewBuffer@?$TArray@UTAssetType@TAssetConfiguration@PackageSystem@@@@AAEXXZ // FUNCTION: SHH360 0x82ea2228
 // FUNCTION: SHH 0x10bce200 ?SetAllocLength@?$TArray@UTEntry@TAssetConfiguration@PackageSystem@@@@QAEXH@Z // FUNCTION: SHH360 0x82ea27e8
 // FUNCTION: SHH 0x10bce360 ?Allocate@?$TArray@UTEntry@TAssetConfiguration@PackageSystem@@@@CAPAUTEntry@TAssetConfiguration@PackageSystem@@H@Z // FUNCTION: SHH360 0x82ea1a78

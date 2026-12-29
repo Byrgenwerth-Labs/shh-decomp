@@ -62,9 +62,9 @@ void TNodeGraphManager::PopNodeGraph() // FUNCTION: SHH 0x10cba350 // FUNCTION: 
 // FUNCTION: SHH 0x10cbacc0 ?Add@?$TArray@PAUTNodeGraphTypeTreeItem@@@@QAEHABQAUTNodeGraphTypeTreeItem@@@Z // FUNCTION: SHH360 0x82c4e688
 // FUNCTION: SHH 0x10cbae20 ?Erase@?$TArray@PAUTNodeGraphTypeTreeItem@@@@QAEXPAPAUTNodeGraphTypeTreeItem@@0@Z // FUNCTION: SHH360 0x82c4dfc8
 // FUNCTION: SHH 0x10cbaf00 ??0?$TArray@UTNodeGraphTypeTreeItem@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82c4ee60
-// FUNCTION: SHH 0x10cbafd0 ?Expand@?$TArray@UTNodeGraphTypeTreeItem@@@@AAEXH@Z // STUB: SHH360 0x82c4dae0
+// FUNCTION: SHH 0x10cbafd0 ?Expand@?$TArray@UTNodeGraphTypeTreeItem@@@@AAEXH@Z // FUNCTION: SHH360 0x82c4dae0
 // FUNCTION: SHH 0x10cbb070 ?MoveToNewBuffer@?$TArray@UTNodeGraphTypeTreeItem@@@@AAEXXZ // FUNCTION: SHH360 0x82c4e070
-// FUNCTION: SHH 0x10cbb130 ?Expand@?$TArray@PAUTNodeGraphTypeTreeItem@@@@AAEXH@Z // STUB: SHH360 0x82c4e498
+// FUNCTION: SHH 0x10cbb130 ?Expand@?$TArray@PAUTNodeGraphTypeTreeItem@@@@AAEXH@Z // FUNCTION: SHH360 0x82c4e498
 // FUNCTION: SHH 0x10cbb1d0 ?MoveToNewBuffer@?$TArray@PAUTNodeGraphTypeTreeItem@@@@AAEXXZ // FUNCTION: SHH360 0x82c4e108
 // FUNCTION: SHH 0x10cbb280 ?Add@?$TArray@UTNodeGraphTypeTreeItem@@@@QAEXABU1@@Z // The current caller and inline paths do not emit this template instance out of line. // FUNCTION: SHH360 0x82c4edf0
 // FUNCTION: SHH 0x10cbb310 ?SetAllocLength@?$TArray@UTNodeGraphTypeTreeItem@@@@QAEXH@Z // FUNCTION: SHH360 0x82c4ec88

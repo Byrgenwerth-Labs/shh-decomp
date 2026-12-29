@@ -323,7 +323,7 @@ void TRndRainSplash::RemoveRainSplashBiasModel(TRndModel* pModel) // FUNCTION: S
 }
 
 
-bool TRndRainSplash::GetModelBiasedSpawnPoint(float& dx, float& dz) // FUNCTION: SHH 0x11185d60 // STUB: SHH360 0x829a43b8
+bool TRndRainSplash::GetModelBiasedSpawnPoint(float& dx, float& dz) // FUNCTION: SHH 0x11185d60 // FUNCTION: SHH360 0x829a43b8
 {
 	if (!m_rainSplashBiasModels.Length())
 		return false;

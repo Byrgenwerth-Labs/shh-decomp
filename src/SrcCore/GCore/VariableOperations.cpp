@@ -21,8 +21,8 @@ static const char* s_variableTestOpNames[] =
 
 
 
-INSTANCE_IMPLEMENT(IVariableTest, IEntity) // FUNCTION: SHH 0x10253e30 // FUNCTION: SHH 0x10253e40 // FUNCTION: SHH 0x10253e50 // FUNCTION: SHH 0x10253e60 // FUNCTION: SHH 0x10253e70 // FUNCTION: SHH360 0x82347c90 // FUNCTION: SHH360 0x82347ca0 // FUNCTION: SHH360 0x82347cb0 // FUNCTION: SHH360 0x82347cb8 // STUB: SHH360 0x82347cc8
-INSTANCE_IMPLEMENT(IVariableUpdate, IEntity) // FUNCTION: SHH 0x10253eb0 // FUNCTION: SHH 0x10253ec0 // FUNCTION: SHH 0x10253ed0 // FUNCTION: SHH 0x10253ee0 // FUNCTION: SHH 0x10253ef0 // FUNCTION: SHH360 0x82347d00 // FUNCTION: SHH360 0x82347d10 // FUNCTION: SHH360 0x82347d20 // FUNCTION: SHH360 0x82347d28 // STUB: SHH360 0x82347d38
+INSTANCE_IMPLEMENT(IVariableTest, IEntity) // FUNCTION: SHH 0x10253e30 // FUNCTION: SHH 0x10253e40 // FUNCTION: SHH 0x10253e50 // FUNCTION: SHH 0x10253e60 // FUNCTION: SHH 0x10253e70 // FUNCTION: SHH360 0x82347c90 // FUNCTION: SHH360 0x82347ca0 // FUNCTION: SHH360 0x82347cb0 // FUNCTION: SHH360 0x82347cb8 // FUNCTION: SHH360 0x82347cc8
+INSTANCE_IMPLEMENT(IVariableUpdate, IEntity) // FUNCTION: SHH 0x10253eb0 // FUNCTION: SHH 0x10253ec0 // FUNCTION: SHH 0x10253ed0 // FUNCTION: SHH 0x10253ee0 // FUNCTION: SHH 0x10253ef0 // FUNCTION: SHH360 0x82347d00 // FUNCTION: SHH360 0x82347d10 // FUNCTION: SHH360 0x82347d20 // FUNCTION: SHH360 0x82347d28 // FUNCTION: SHH360 0x82347d38
 
 
 
@@ -579,8 +579,8 @@ template IInstancePtr<ICharacter>::~IInstancePtr();
 template const TVariableDefinition& TArray<TVariableDefinition>::At(int) const;
 // FUNCTION: SHH 0x10256720 ??$Prop_Controller_Add__@UTUpdateVariableController@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTUpdateVariableController@@P6APAXXZP6AXPAX@Z0H@Z // Verify controller registration and sharing. // FUNCTION: SHH360 0x82349df8
 // FUNCTION: SHH 0x10256820 ??$Prop_Controller_Add__@UTTestVariableController@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAUTTestVariableController@@P6APAXXZP6AXPAX@Z0H@Z // Verify controller registration and sharing. // FUNCTION: SHH360 0x82349eb8
-// FUNCTION: SHH 0x10256dc0 ??_E?$TScriptDefTemplate@UIVariableTest@@@@UAEPAXI@Z // Verify template deleting-destructor emission. // STUB: SHH360 0x82348088
-// FUNCTION: SHH 0x10257330 ??_E?$TScriptDefTemplate@UIVariableUpdate@@@@UAEPAXI@Z // Verify template deleting-destructor emission. // STUB: SHH360 0x823480d8
+// FUNCTION: SHH 0x10256dc0 ??_E?$TScriptDefTemplate@UIVariableTest@@@@UAEPAXI@Z // Verify template deleting-destructor emission. // FUNCTION: SHH360 0x82348088
+// FUNCTION: SHH 0x10257330 ??_E?$TScriptDefTemplate@UIVariableUpdate@@@@UAEPAXI@Z // Verify template deleting-destructor emission. // FUNCTION: SHH360 0x823480d8
 // FUNCTION: SHH 0x10256e10 ??_EIVariableTest@@UAEPAXI@Z // FUNCTION: SHH360 0x82349418
 // FUNCTION: SHH 0x10257380 ??_EIVariableUpdate@@UAEPAXI@Z // FUNCTION: SHH360 0x82349948
 

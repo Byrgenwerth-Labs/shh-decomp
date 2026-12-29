@@ -6,7 +6,7 @@
 #include "StdDynArray.hpp"
 
 
-INSTANCE_IMPLEMENT(IEnabler, IEntity) // FUNCTION: SHH 0x104d8890 // FUNCTION: SHH 0x104d88a0 // FUNCTION: SHH 0x104d88b0 // FUNCTION: SHH 0x104d88c0 // FUNCTION: SHH 0x104d88d0 // FUNCTION: SHH360 0x82507ec0 // FUNCTION: SHH360 0x82507ed0 // FUNCTION: SHH360 0x82507ee0 // FUNCTION: SHH360 0x82507ee8 // STUB: SHH360 0x82507ef8
+INSTANCE_IMPLEMENT(IEnabler, IEntity) // FUNCTION: SHH 0x104d8890 // FUNCTION: SHH 0x104d88a0 // FUNCTION: SHH 0x104d88b0 // FUNCTION: SHH 0x104d88c0 // FUNCTION: SHH 0x104d88d0 // FUNCTION: SHH360 0x82507ec0 // FUNCTION: SHH360 0x82507ed0 // FUNCTION: SHH360 0x82507ee0 // FUNCTION: SHH360 0x82507ee8 // FUNCTION: SHH360 0x82507ef8
 IEnabler::IEnabler() : m_triggerObject(0), m_startEnabled(false), m_triggerToggles(false) // FUNCTION: SHH 0x104d8910 // FUNCTION: SHH360 0x825082b8
 {
 	managerFlags |= MANAGERFLAG_UNK80;
@@ -66,7 +66,7 @@ void IEnabler::UnTrigger() // FUNCTION: SHH 0x104d8d20 // FUNCTION: SHH360 0x825
 }
 
 
-bool IEnabler::GetDebugWatchInfo(TArray<TWatchText>& list, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x104d8d40 // STUB: SHH360 0x82508768
+bool IEnabler::GetDebugWatchInfo(TArray<TWatchText>& list, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x104d8d40 // FUNCTION: SHH360 0x82508768
 {
 
 	bool bRetVal = Parent::GetDebugWatchInfo(list, mode, worldOrigin);
@@ -94,4 +94,4 @@ void IEnabler::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCTIO
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x104d93f0 ??_GIEnabler@@UAEPAXI@Z // FUNCTION: SHH360 0x82508558
-// FUNCTION: SHH 0x104d97d0 ??_E?$TScriptDefTemplate@UIEnabler@@@@UAEPAXI@Z // STUB: SHH360 0x825080c8
+// FUNCTION: SHH 0x104d97d0 ??_E?$TScriptDefTemplate@UIEnabler@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825080c8

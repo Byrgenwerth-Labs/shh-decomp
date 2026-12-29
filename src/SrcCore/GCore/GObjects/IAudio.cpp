@@ -35,7 +35,7 @@ const char* g_FadeTypeNameList[] =
 
 
 
-INSTANCE_IMPLEMENT(IAudio, IEntity) // FUNCTION: SHH 0x104b2fa0 // FUNCTION: SHH 0x104b2fb0 // FUNCTION: SHH 0x104b2fc0 // FUNCTION: SHH 0x104b2fd0 // FUNCTION: SHH 0x104b2fe0 // FUNCTION: SHH360 0x824ef8b0 // FUNCTION: SHH360 0x824ef8c0 // FUNCTION: SHH360 0x824ef8d0 // FUNCTION: SHH360 0x824ef8d8 // STUB: SHH360 0x824ef8e8
+INSTANCE_IMPLEMENT(IAudio, IEntity) // FUNCTION: SHH 0x104b2fa0 // FUNCTION: SHH 0x104b2fb0 // FUNCTION: SHH 0x104b2fc0 // FUNCTION: SHH 0x104b2fd0 // FUNCTION: SHH 0x104b2fe0 // FUNCTION: SHH360 0x824ef8b0 // FUNCTION: SHH360 0x824ef8c0 // FUNCTION: SHH360 0x824ef8d0 // FUNCTION: SHH360 0x824ef8d8 // FUNCTION: SHH360 0x824ef8e8
 
 
 
@@ -322,7 +322,7 @@ void IAudio::SetVolume(float fVolume) // FUNCTION: SHH 0x104b3d20 // STUB: SHH36
 // FUNCTION: SHH 0x104b4df0 ?CreateInstance@?$TScriptDefTemplate@UIAudio@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x824efb98
 // FUNCTION: SHH 0x104b4f70 ?GetTypeInfo@?$TScriptDefTemplate@UIAudio@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x824eff08
 // FUNCTION: SHH 0x104b4fa0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAudio@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x824f0918
-// FUNCTION: SHH 0x104b5140 ??_E?$TScriptDefTemplate@UIAudio@@@@UAEPAXI@Z // STUB: SHH360 0x824efc70
+// FUNCTION: SHH 0x104b5140 ??_E?$TScriptDefTemplate@UIAudio@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824efc70
 
 struct IAudioBound;
 
@@ -341,7 +341,7 @@ template IInstancePtr<IAudioBound>::~IInstancePtr();
 template IAudioBound* rtti_cast<IAudioBound>(TRTTI*);
 // FUNCTION: SHH 0x104b47a0 ?At@?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@QAEAAU?$IInstancePtr@UIAudioBound@@@@H@Z // FUNCTION: SHH360 0x824efdd0
 template IInstancePtr<IAudioBound>& TArray<IInstancePtr<IAudioBound> >::At(int);
-// FUNCTION: SHH 0x104b4890 ?Expand@?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@AAEXH@Z // STUB: SHH360 0x824f0a10
+// FUNCTION: SHH 0x104b4890 ?Expand@?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@AAEXH@Z // FUNCTION: SHH360 0x824f0a10
 template void TArray<IInstancePtr<IAudioBound> >::Expand(int);
 // FUNCTION: SHH 0x104b4be0 ?Allocate@?$TArray@U?$IInstancePtr@UIAudioBound@@@@@@CAPAU?$IInstancePtr@UIAudioBound@@@@H@Z // FUNCTION: SHH360 0x824efe70
 template IInstancePtr<IAudioBound>* TArray<IInstancePtr<IAudioBound> >::Allocate(int);

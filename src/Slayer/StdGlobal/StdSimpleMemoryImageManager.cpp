@@ -193,7 +193,7 @@ void* TMemoryImageAsset_Base::LoadStandard(const TFileName& filename) // FUNCTIO
 // FUNCTION: SHH 0x10f423d0 ?OnHeapReset@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@UAEXXZ // FUNCTION: SHH360 0x82a36700
 // FUNCTION: SHH 0x10f424f0 ?Add@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@QAEHABUTStackEntry@TSimpleMemoryImageManager@@@Z // FUNCTION: SHH360 0x82a36e60
 // FUNCTION: SHH 0x10f42660 ?Erase@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@QAEXPAUTStackEntry@TSimpleMemoryImageManager@@0@Z // FUNCTION: SHH360 0x82a367b8
-// FUNCTION: SHH 0x10f42770 ?Expand@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@AAEXH@Z // STUB: SHH360 0x82a36ce0
+// FUNCTION: SHH 0x10f42770 ?Expand@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@AAEXH@Z // FUNCTION: SHH360 0x82a36ce0
 // FUNCTION: SHH 0x10f42810 ?MoveToNewBuffer@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@AAEXXZ // FUNCTION: SHH360 0x82a36a50
 // FUNCTION: SHH 0x10f428f0 ?SetAllocLength@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@QAEXH@Z // FUNCTION: SHH360 0x82a36b08
 // FUNCTION: SHH 0x10f42b30 ?Allocate@?$TArray@UTStackEntry@TSimpleMemoryImageManager@@@@CAPAUTStackEntry@TSimpleMemoryImageManager@@H@Z // FUNCTION: SHH360 0x82a36480

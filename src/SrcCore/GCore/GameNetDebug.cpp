@@ -1076,7 +1076,7 @@ bool TGameNetDebugServer::AssetRequiresPreparation(const TString& assetName) // 
 
 
 
-void TGameNetDebugServer::PrepareForAssetReload(const TString& assetName) // FUNCTION: SHH 0x10208610 // STUB: SHH360 0x8230ecb0
+void TGameNetDebugServer::PrepareForAssetReload(const TString& assetName) // FUNCTION: SHH 0x10208610 // FUNCTION: SHH360 0x8230ecb0
 {
 	TResource_Base* pRes = GetAssetResource(assetName);
 	if (!pRes)

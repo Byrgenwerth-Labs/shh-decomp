@@ -4250,7 +4250,7 @@ inline bool TRndAtlasOverlay::Alloc(const unsigned int width, const unsigned int
 // FUNCTION: SHH 0x111386b0 ?Add@?$TArray@UTRndAtlasCache@@@@QAEHABUTRndAtlasCache@@@Z // FUNCTION: SHH360 0x82953cc0
 // FUNCTION: SHH 0x11138850 ?At@?$TArray@UTRndAtlasCache@@@@QAEAAUTRndAtlasCache@@H@Z // FUNCTION: SHH360 0x8294af78
 // FUNCTION: SHH 0x11138940 ?SetAllocLength@?$TArray@UTRndAtlasCache@@@@QAEXH@Z // FUNCTION: SHH360 0x829538c8
-// FUNCTION: SHH 0x11138b70 ?Expand@?$TArray@UTRndAtlasCache@@@@AAEXH@Z // STUB: SHH360 0x82953a10
+// FUNCTION: SHH 0x11138b70 ?Expand@?$TArray@UTRndAtlasCache@@@@AAEXH@Z // FUNCTION: SHH360 0x82953a10
 // FUNCTION: SHH 0x11138c10 ?MoveToNewBuffer@?$TArray@UTRndAtlasCache@@@@AAEXXZ // FUNCTION: SHH360 0x82953ab8
 // FUNCTION: SHH 0x11138cf0 ?Erase@?$TArray@UTRndAtlasCache@@@@QAEXPAUTRndAtlasCache@@0@Z // FUNCTION: SHH360 0x8294ee68
 // FUNCTION: SHH 0x11138df0 ?Allocate@?$TArray@UTRndAtlasCache@@@@CAPAUTRndAtlasCache@@H@Z // FUNCTION: SHH360 0x8294b000

@@ -37,7 +37,7 @@ void ChunkSystem::TSharedPhysicsProperties::Prop_Serialize(TScriptDef* pScriptDe
 	pScriptDef->Prop_AddDrp("Response Type", reinterpret_cast<unsigned int&>(m_responseType), 0, RESPONSE_TYPES, 3);
 }
 
-void ChunkSystem::TSharedPhysicsProperties::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x105051e0 // STUB: SHH360 0x82526ac8
+void ChunkSystem::TSharedPhysicsProperties::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x105051e0 // FUNCTION: SHH360 0x82526ac8
 {
 	f.XML_Attr("GravityScale", m_gravityScale);
 	f.XML_Attr("FrictionFactor", m_frictionFactor);
@@ -251,6 +251,6 @@ void ChunkSystem::TChunkSetupProperties::XML_Serialize(TXMLPropertyFormatter& f)
 			m_chunkFlags |= 0x20;
 	}
 }
-// FUNCTION: SHH 0x10506f20 ??$XML_Element@UTChunkEffectProperties@ChunkSystem@@@TXMLPropertyFormatter@@QAEXPBDAAUTChunkEffectProperties@ChunkSystem@@00@Z // STUB: SHH360 0x825274d8
+// FUNCTION: SHH 0x10506f20 ??$XML_Element@UTChunkEffectProperties@ChunkSystem@@@TXMLPropertyFormatter@@QAEXPBDAAUTChunkEffectProperties@ChunkSystem@@00@Z // FUNCTION: SHH360 0x825274d8
 // FUNCTION: SHH 0x10507060 ??$XML_Element@UTChunkEffectProperties@ChunkSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTChunkEffectProperties@ChunkSystem@@11@Z // FUNCTION: SHH360 0x825272b0
 // FUNCTION: SHH 0x105067f0 static ValidateName

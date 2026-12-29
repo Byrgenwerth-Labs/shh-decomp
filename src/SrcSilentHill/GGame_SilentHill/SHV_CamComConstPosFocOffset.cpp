@@ -30,7 +30,7 @@ void TCamComConstPosFocOffset::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTI
 }
 
 
-bool TCamComConstPosFocOffset::IsGunOut() // FUNCTION: SHH 0x10d22990 // STUB: SHH360 0x82a752a0
+bool TCamComConstPosFocOffset::IsGunOut() // FUNCTION: SHH 0x10d22990 // FUNCTION: SHH360 0x82a752a0
 {
 	bool bGunOut = false;
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());

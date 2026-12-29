@@ -57,7 +57,7 @@ float autoValue2 = 0.0f;
 
 
 
-INSTANCE_IMPLEMENT(TCommandManager, IObject) // FUNCTION: SHH 0x10108970 // FUNCTION: SHH 0x10108980 // FUNCTION: SHH 0x10108990 // FUNCTION: SHH 0x101089a0 // FUNCTION: SHH 0x101089b0 // FUNCTION: SHH360 0x822568b0 // FUNCTION: SHH360 0x822568c0 // FUNCTION: SHH360 0x822568d0 // FUNCTION: SHH360 0x822568d8 // STUB: SHH360 0x822568e8
+INSTANCE_IMPLEMENT(TCommandManager, IObject) // FUNCTION: SHH 0x10108970 // FUNCTION: SHH 0x10108980 // FUNCTION: SHH 0x10108990 // FUNCTION: SHH 0x101089a0 // FUNCTION: SHH 0x101089b0 // FUNCTION: SHH360 0x822568b0 // FUNCTION: SHH360 0x822568c0 // FUNCTION: SHH360 0x822568d0 // FUNCTION: SHH360 0x822568d8 // FUNCTION: SHH360 0x822568e8
 
 
 
@@ -76,7 +76,7 @@ TCommandManager::TCommandManager() // FUNCTION: SHH 0x101089f0 // STUB: SHH360 0
 		m_TicksElapsed[i] = 1.0f;
 }
 
-TCommandManager::~TCommandManager() // FUNCTION: SHH 0x10108b40 // Verify input-stream destruction before member teardown. // STUB: SHH360 0x8225dcd0
+TCommandManager::~TCommandManager() // FUNCTION: SHH 0x10108b40 // Verify input-stream destruction before member teardown. // FUNCTION: SHH360 0x8225dcd0
 {
 	for (int i = 0; i < INPUT_STREAM_COUNT; ++i)
 	{
@@ -451,7 +451,7 @@ void TCommandManager::ClearLockedInputStream() // FUNCTION: SHH 0x10109fe0
 	}
 }
 
-void TCommandManager::Reset() // FUNCTION: SHH 0x1010a060 // Verify the stream reset loop. // STUB: SHH360 0x82256918
+void TCommandManager::Reset() // FUNCTION: SHH 0x1010a060 // Verify the stream reset loop. // FUNCTION: SHH360 0x82256918
 {
 	for (int i = 0; i < INPUT_STREAM_COUNT; ++i)
 	{
@@ -3400,7 +3400,7 @@ void TCommandManager::SetDeadZone(float DeadZone) // FUNCTION: SHH 0x10110830 //
 		}
 	}
 }
-void TCommandManager::SetSaturationZone(void* pFloat) // FUNCTION: SHH 0x10110910 // STUB: SHH360 0x8225b7a0
+void TCommandManager::SetSaturationZone(void* pFloat) // FUNCTION: SHH 0x10110910 // FUNCTION: SHH360 0x8225b7a0
 {
 	if (!pFloat)
 	{
@@ -3411,7 +3411,7 @@ void TCommandManager::SetSaturationZone(void* pFloat) // FUNCTION: SHH 0x1011091
 }
 
 
-void TCommandManager::SetDeadZone(void* pFloat) // FUNCTION: SHH 0x10110940 // STUB: SHH360 0x8225b7e0
+void TCommandManager::SetDeadZone(void* pFloat) // FUNCTION: SHH 0x10110940 // FUNCTION: SHH360 0x8225b7e0
 {
 	if (!pFloat)
 	{
@@ -3424,7 +3424,7 @@ void TCommandManager::SetDeadZone(void* pFloat) // FUNCTION: SHH 0x10110940 // S
 
 
 
-INSTANCE_IMPLEMENT(IToggleCharacterInputDisable, IEntity) // FUNCTION: SHH 0x10110970 // FUNCTION: SHH 0x10110980 // FUNCTION: SHH 0x10110990 // FUNCTION: SHH 0x101109a0 // FUNCTION: SHH 0x101109b0 // FUNCTION: SHH360 0x822582f8 // FUNCTION: SHH360 0x82258308 // FUNCTION: SHH360 0x82258318 // FUNCTION: SHH360 0x82258320 // STUB: SHH360 0x82258330
+INSTANCE_IMPLEMENT(IToggleCharacterInputDisable, IEntity) // FUNCTION: SHH 0x10110970 // FUNCTION: SHH 0x10110980 // FUNCTION: SHH 0x10110990 // FUNCTION: SHH 0x101109a0 // FUNCTION: SHH 0x101109b0 // FUNCTION: SHH360 0x822582f8 // FUNCTION: SHH360 0x82258308 // FUNCTION: SHH360 0x82258318 // FUNCTION: SHH360 0x82258320 // FUNCTION: SHH360 0x82258330
 
 
 // IToggleCharacterInputDisable::IToggleCharacterInputDisable
@@ -3537,7 +3537,7 @@ struct TInputDevice;
 // FUNCTION: SHH 0x10115b00 ??_E?$TArray@UTTypeInfoPrim@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8225bd90
 // FUNCTION: SHH 0x10115b80 ??_G?$TArray@PAUTRumble@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8225be30
 // FUNCTION: SHH 0x10115c00 ??0?$TArray@UTTypeInfoPrim@@@@QAE@XZ // FUNCTION: SHH360 0x82258a10
-// FUNCTION: SHH 0x10115c80 ?Expand@?$TArray@UTTypeInfoPrim@@@@AAEXH@Z // STUB: SHH360 0x8225dad8
+// FUNCTION: SHH 0x10115c80 ?Expand@?$TArray@UTTypeInfoPrim@@@@AAEXH@Z // FUNCTION: SHH360 0x8225dad8
 // FUNCTION: SHH 0x10115d20 ?MoveToNewBuffer@?$TArray@UTTypeInfoPrim@@@@AAEXXZ // FUNCTION: SHH360 0x8225d110
 // FUNCTION: SHH 0x10115da0 ?Expand@?$TArray@PAUTInstRenderData@@@@AAEXH@Z
 // FUNCTION: SHH 0x10115e40 ?MoveToNewBuffer@?$TArray@PAUTInstRenderData@@@@AAEXXZ
@@ -3546,7 +3546,7 @@ struct TInputDevice;
 // FUNCTION: SHH 0x101163c0 ?At@?$TArray@PAUTRumble@@@@QAEAAPAUTRumble@@H@Z // FUNCTION: SHH360 0x82258c50
 // FUNCTION: SHH 0x101164b0 ?Erase@?$TArray@PAUTRumble@@@@QAEXPAPAUTRumble@@0@Z // FUNCTION: SHH360 0x8225bf18
 // FUNCTION: SHH 0x10116590 ?Sort@?$TArray@PAUTRumble@@@@QAEXHHP6AHPBQAUTRumble@@0@Z@Z // FUNCTION: SHH360 0x82258cd8
-// FUNCTION: SHH 0x101166a0 ?Expand@?$TArray@PAUTRumble@@@@AAEXH@Z // STUB: SHH360 0x8225d230
+// FUNCTION: SHH 0x101166a0 ?Expand@?$TArray@PAUTRumble@@@@AAEXH@Z // FUNCTION: SHH360 0x8225d230
 // FUNCTION: SHH 0x10116740 ?MoveToNewBuffer@?$TArray@PAUTRumble@@@@AAEXXZ // FUNCTION: SHH360 0x8225bfc0
 // FUNCTION: SHH 0x10116a70 ?SetAllocLength@?$TArray@UTTypeInfoPrim@@@@QAEXH@Z // FUNCTION: SHH360 0x8225d388
 // FUNCTION: SHH 0x10116bd0 ?Allocate@?$TArray@UTTypeInfoPrim@@@@CAPAUTTypeInfoPrim@@H@Z // FUNCTION: SHH360 0x82258e38
@@ -3619,13 +3619,13 @@ template int TArray<TCommandConfigRecord>::Add(TCommandConfigRecord const&);
 template TInputData& TArray<TInputData>::At(int);
 // FUNCTION: SHH 0x101160d0 ?At@?$TArray@UTCommandBinding@@@@QAEAAUTCommandBinding@@H@Z // STUB: SHH360 0x82258ba0
 template TCommandBinding& TArray<TCommandBinding>::At(int);
-// FUNCTION: SHH 0x101161c0 ?Expand@?$TArray@UTCommandBinding@@@@AAEXH@Z // STUB: SHH360 0x8225db80
+// FUNCTION: SHH 0x101161c0 ?Expand@?$TArray@UTCommandBinding@@@@AAEXH@Z // FUNCTION: SHH360 0x8225db80
 template void TArray<TCommandBinding>::Expand(int);
 // FUNCTION: SHH 0x10116260 ?MoveToNewBuffer@?$TArray@UTCommandBinding@@@@AAEXXZ // STUB: SHH360 0x8225d1a0
 template void TArray<TCommandBinding>::MoveToNewBuffer();
 // FUNCTION: SHH 0x101167f0 ?At@?$TArray@UTCommandConfigRecord@@@@QBEABUTCommandConfigRecord@@H@Z // STUB: SHH360 0x82258da8
 template TCommandConfigRecord const& TArray<TCommandConfigRecord>::At(int)const ;
-// FUNCTION: SHH 0x101168e0 ?Expand@?$TArray@UTCommandConfigRecord@@@@AAEXH@Z // STUB: SHH360 0x8225dc28
+// FUNCTION: SHH 0x101168e0 ?Expand@?$TArray@UTCommandConfigRecord@@@@AAEXH@Z // FUNCTION: SHH360 0x8225dc28
 template void TArray<TCommandConfigRecord>::Expand(int);
 // FUNCTION: SHH 0x10116980 ?MoveToNewBuffer@?$TArray@UTCommandConfigRecord@@@@AAEXXZ // STUB: SHH360 0x8225d2d8
 template void TArray<TCommandConfigRecord>::MoveToNewBuffer();
@@ -3655,7 +3655,7 @@ template void TArray<TCommandConfigRecord>::Erase(TCommandConfigRecord*, TComman
 // FUNCTION: SHH 0x10117fe0 ?CreateInstance@?$TScriptDefTemplate@UIToggleCharacterInputDisable@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82258628
 // FUNCTION: SHH 0x10118160 ?GetTypeInfo@?$TScriptDefTemplate@UIToggleCharacterInputDisable@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8225a390
 // FUNCTION: SHH 0x10118190 ?CreateDefaultInstance@?$TScriptDefTemplate@UIToggleCharacterInputDisable@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8225a3c8
-// FUNCTION: SHH 0x10118330 ??_G?$TScriptDefTemplate@UIToggleCharacterInputDisable@@@@UAEPAXI@Z // STUB: SHH360 0x82258750
+// FUNCTION: SHH 0x10118330 ??_G?$TScriptDefTemplate@UIToggleCharacterInputDisable@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82258750
 
 // FUNCTION: SHH 0x10113580 ?GetTypeInfo@TCommandManager@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8225c598
 // FUNCTION: SHH 0x101135b0 ?IsTypeOf@TCommandManager@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x8225c5d0
@@ -3666,7 +3666,7 @@ template void TArray<TCommandConfigRecord>::Erase(TCommandConfigRecord*, TComman
 // FUNCTION: SHH 0x10117c40 ?CreateInstance@?$TScriptDefTemplate@UTCommandManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x822584f8
 // FUNCTION: SHH 0x10117dc0 ?GetTypeInfo@?$TScriptDefTemplate@UTCommandManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8225a358
 // FUNCTION: SHH 0x10117df0 ?CreateDefaultInstance@?$TScriptDefTemplate@UTCommandManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8225ce70
-// FUNCTION: SHH 0x10117f90 ??_E?$TScriptDefTemplate@UTCommandManager@@@@UAEPAXI@Z // STUB: SHH360 0x82258700
+// FUNCTION: SHH 0x10117f90 ??_E?$TScriptDefTemplate@UTCommandManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82258700
 
 // Inherited inline virtuals and helpers owned by CommandManager.obj:
 

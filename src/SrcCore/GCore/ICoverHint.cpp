@@ -33,7 +33,7 @@
 
 
 
-INSTANCE_IMPLEMENT(ICoverHint, IAIHint) // FUNCTION: SHH 0x106c15e0 // FUNCTION: SHH 0x106c15f0 // FUNCTION: SHH 0x106c1600 // FUNCTION: SHH 0x106c1610 // FUNCTION: SHH 0x106c1620 // Script registration and instance size await matching. // FUNCTION: SHH360 0x82657b98 // FUNCTION: SHH360 0x82657ba8 // FUNCTION: SHH360 0x82657bb8 // FUNCTION: SHH360 0x82657bc0 // STUB: SHH360 0x82657bd0
+INSTANCE_IMPLEMENT(ICoverHint, IAIHint) // FUNCTION: SHH 0x106c15e0 // FUNCTION: SHH 0x106c15f0 // FUNCTION: SHH 0x106c1600 // FUNCTION: SHH 0x106c1610 // FUNCTION: SHH 0x106c1620 // Script registration and instance size await matching. // FUNCTION: SHH360 0x82657b98 // FUNCTION: SHH360 0x82657ba8 // FUNCTION: SHH360 0x82657bb8 // FUNCTION: SHH360 0x82657bc0 // FUNCTION: SHH360 0x82657bd0
 
 
 
@@ -790,4 +790,4 @@ const char* ICoverHint::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x106c3730 /
 // FUNCTION: SHH 0x106c41b0 ?CreateInstance@?$TScriptDefTemplate@UICoverHint@@@@UAEPAUIInstance@@XZ // The hint behavior, property bindings or generated body needs retail verification. // STUB: SHH360 0x82658078
 // FUNCTION: SHH 0x106c4330 ?GetTypeInfo@?$TScriptDefTemplate@UICoverHint@@@@UAE?AUTTypeInfoPrim@@XZ // The hint behavior, property bindings or generated body needs retail verification. // FUNCTION: SHH360 0x82658918
 // FUNCTION: SHH 0x106c4360 ?CreateDefaultInstance@?$TScriptDefTemplate@UICoverHint@@@@MAEPAUIInstance@@XZ // The hint behavior, property bindings or generated body needs retail verification. // STUB: SHH360 0x82658150
-// FUNCTION: SHH 0x106c4500 ??_E?$TScriptDefTemplate@UICoverHint@@@@UAEPAXI@Z // The hint behavior, property bindings or generated body needs retail verification. // STUB: SHH360 0x82658248
+// FUNCTION: SHH 0x106c4500 ??_E?$TScriptDefTemplate@UICoverHint@@@@UAEPAXI@Z // The hint behavior, property bindings or generated body needs retail verification. // FUNCTION: SHH360 0x82658248

@@ -599,7 +599,7 @@ template void TArray<TAIStimulusRecordCreateStruct>::OnHeapSwitch();
 template void TArray<TAIStimulusRecordCreateStruct>::OnHeapReset();
 // FUNCTION: SHH 0x1068e180 ?Add@?$TArray@UTAIStimulusRecordCreateStruct@@@@QAEHABUTAIStimulusRecordCreateStruct@@@Z // FUNCTION: SHH360 0x82638078
 template int TArray<TAIStimulusRecordCreateStruct>::Add(TAIStimulusRecordCreateStruct const&);
-// FUNCTION: SHH 0x1068e5f0 ?Expand@?$TArray@UTAIStimulusRecordCreateStruct@@@@AAEXH@Z // STUB: SHH360 0x82637fd0
+// FUNCTION: SHH 0x1068e5f0 ?Expand@?$TArray@UTAIStimulusRecordCreateStruct@@@@AAEXH@Z // FUNCTION: SHH360 0x82637fd0
 template void TArray<TAIStimulusRecordCreateStruct>::Expand(int);
 // FUNCTION: SHH 0x1068e690 ?MoveToNewBuffer@?$TArray@UTAIStimulusRecordCreateStruct@@@@AAEXXZ // FUNCTION: SHH360 0x82637ad0
 template void TArray<TAIStimulusRecordCreateStruct>::MoveToNewBuffer();

@@ -55,8 +55,8 @@ struct IInteractiveMesh;
 #undef GetObject
 #include "GO.h"
 #include "../../../Slayer/StdAudio/Compat/TSoundAPI.h"
-INSTANCE_IMPLEMENT(IInteractiveMesh, IMesh) // FUNCTION: SHH 0x10383aa0 // FUNCTION: SHH 0x10383ab0 // FUNCTION: SHH 0x10383ac0 // FUNCTION: SHH 0x10383ad0 // FUNCTION: SHH 0x10383ae0 // FUNCTION: SHH360 0x82425e68 // FUNCTION: SHH360 0x82425e78 // STUB: SHH360 0x82425e88 // FUNCTION: SHH360 0x82425e90 // STUB: SHH360 0x82425ea0
-INSTANCE_IMPLEMENT(IInteractiveMeshTrigger, IEntity) // FUNCTION: SHH 0x10383b20 // FUNCTION: SHH 0x10383b30 // FUNCTION: SHH 0x10383b40 // FUNCTION: SHH 0x10383b50 // FUNCTION: SHH 0x10383b60 // FUNCTION: SHH360 0x82425ed8 // FUNCTION: SHH360 0x82425ee8 // STUB: SHH360 0x82425ef8 // FUNCTION: SHH360 0x82425f00 // STUB: SHH360 0x82425f10
+INSTANCE_IMPLEMENT(IInteractiveMesh, IMesh) // FUNCTION: SHH 0x10383aa0 // FUNCTION: SHH 0x10383ab0 // FUNCTION: SHH 0x10383ac0 // FUNCTION: SHH 0x10383ad0 // FUNCTION: SHH 0x10383ae0 // FUNCTION: SHH360 0x82425e68 // FUNCTION: SHH360 0x82425e78 // STUB: SHH360 0x82425e88 // FUNCTION: SHH360 0x82425e90 // FUNCTION: SHH360 0x82425ea0
+INSTANCE_IMPLEMENT(IInteractiveMeshTrigger, IEntity) // FUNCTION: SHH 0x10383b20 // FUNCTION: SHH 0x10383b30 // FUNCTION: SHH 0x10383b40 // FUNCTION: SHH 0x10383b50 // FUNCTION: SHH 0x10383b60 // FUNCTION: SHH360 0x82425ed8 // FUNCTION: SHH360 0x82425ee8 // STUB: SHH360 0x82425ef8 // FUNCTION: SHH360 0x82425f00 // FUNCTION: SHH360 0x82425f10
 #include "../../../Slayer/StdGlobal/StdGlobalParticleEvents.h"
 #include "TWeaponManager.h"
 #include "../../../Slayer/StdGlobal/StdGlobalParams.h"
@@ -3237,7 +3237,7 @@ void TInteractiveMeshManager::Tick(float elapsed) // FUNCTION: SHH 0x103947a0 //
 
 
 
-void TInteractiveMeshManager::TriggerText(const TIDString& textTag, int* pIndex, float delay, float time) // FUNCTION: SHH 0x10394890 // STUB: SHH360 0x82426ee8
+void TInteractiveMeshManager::TriggerText(const TIDString& textTag, int* pIndex, float delay, float time) // FUNCTION: SHH 0x10394890 // FUNCTION: SHH360 0x82426ee8
 {
 	if (!m_pGuiManager)
 		return;
@@ -3509,7 +3509,7 @@ void TInteractiveMeshManager::GetCharacterIMSInfo(ICharacter* pCharacter, TInter
 
 
 
-TInteractiveMeshGroup* TInteractiveMeshManager::GetMeshGroup(const TIDString& meshName) // FUNCTION: SHH 0x103958c0 // STUB: SHH360 0x8242f0d8
+TInteractiveMeshGroup* TInteractiveMeshManager::GetMeshGroup(const TIDString& meshName) // FUNCTION: SHH 0x103958c0 // FUNCTION: SHH360 0x8242f0d8
 {
 
 	for (unsigned int i = 0, numi = m_XML.m_dMeshGroup.Length(); i < numi; ++i)
@@ -3533,7 +3533,7 @@ TInteractiveMeshGroup* TInteractiveMeshManager::GetMeshGroup(const TIDString& me
 	}
 	return 0;
 }
-TInteractiveMeshProfile* TInteractiveMeshManager::GetMeshProfile(const TIDString& meshName) // FUNCTION: SHH 0x103959c0 // STUB: SHH360 0x8242f2c0
+TInteractiveMeshProfile* TInteractiveMeshManager::GetMeshProfile(const TIDString& meshName) // FUNCTION: SHH 0x103959c0 // FUNCTION: SHH360 0x8242f2c0
 {
 
 	for (unsigned int i = 0, numi = m_XML.m_dMeshGroup.Length(); i < numi; ++i)
@@ -3557,7 +3557,7 @@ TInteractiveMeshProfile* TInteractiveMeshManager::GetMeshProfile(const TIDString
 	}
 	return 0;
 }
-TInteractiveMeshType* TInteractiveMeshManager::GetMeshType(TInteractiveMeshProfile* pProfile, TInteractiveMeshGroup* pGroup, const TIDString& typeName) // FUNCTION: SHH 0x10395ac0 // STUB: SHH360 0x8242f4a8
+TInteractiveMeshType* TInteractiveMeshManager::GetMeshType(TInteractiveMeshProfile* pProfile, TInteractiveMeshGroup* pGroup, const TIDString& typeName) // FUNCTION: SHH 0x10395ac0 // FUNCTION: SHH360 0x8242f4a8
 {
 	if (!pGroup)
 		return 0;
@@ -3578,7 +3578,7 @@ TInteractiveMeshType* TInteractiveMeshManager::GetMeshType(const TIDString& mesh
 	return GetMeshType(GetMeshProfile(meshName), GetMeshGroup(meshName), typeName);
 }
 
-TInteractiveMeshState* TInteractiveMeshManager::GetMeshState(TInteractiveMeshProfile* pProfile, TInteractiveMeshType* pType, const TIDString& stateName) // FUNCTION: SHH 0x10395ba0 // STUB: SHH360 0x8242f610
+TInteractiveMeshState* TInteractiveMeshManager::GetMeshState(TInteractiveMeshProfile* pProfile, TInteractiveMeshType* pType, const TIDString& stateName) // FUNCTION: SHH 0x10395ba0 // FUNCTION: SHH360 0x8242f610
 {
 	if (!pType)
 		return 0;
@@ -3599,7 +3599,7 @@ TInteractiveMeshState* TInteractiveMeshManager::GetMeshState(const TIDString& me
 	return GetMeshState(GetMeshProfile(meshName), GetMeshType(meshName, typeName), stateName);
 }
 
-TInteractiveAttachment* TInteractiveMeshManager::GetMeshAttachment(TInteractiveMeshProfile* pProfile, TInteractiveMeshState* pState, const TIDString& attachmentName) // FUNCTION: SHH 0x10395c80 // STUB: SHH360 0x8242f7a0
+TInteractiveAttachment* TInteractiveMeshManager::GetMeshAttachment(TInteractiveMeshProfile* pProfile, TInteractiveMeshState* pState, const TIDString& attachmentName) // FUNCTION: SHH 0x10395c80 // FUNCTION: SHH360 0x8242f7a0
 {
 	if (!pState)
 		return 0;
@@ -3626,7 +3626,7 @@ TInteractiveAttachment* TInteractiveMeshManager::GetMeshAttachment(const TIDStri
 	return GetMeshAttachment(GetMeshProfile(meshName), GetMeshState(meshName, typeName, stateName), attachmentName);
 }
 
-TInteractiveMeshMount* TInteractiveMeshManager::GetMeshMount(TInteractiveMeshProfile* pProfile, TInteractiveMeshGroup* pGroup, const TIDString& mountName) // FUNCTION: SHH 0x10395da0 // STUB: SHH360 0x8242f9d0
+TInteractiveMeshMount* TInteractiveMeshManager::GetMeshMount(TInteractiveMeshProfile* pProfile, TInteractiveMeshGroup* pGroup, const TIDString& mountName) // FUNCTION: SHH 0x10395da0 // FUNCTION: SHH360 0x8242f9d0
 {
 	if (!pGroup)
 		return 0;
@@ -4142,7 +4142,7 @@ bool TInteractiveMeshBound::Init(TInteractiveAttachment* pInteractiveAttachment,
 
 
 
-bool TInteractiveMeshBound::LoadHavokObjects() // FUNCTION: SHH 0x10398910 // STUB: SHH360 0x8242fb48
+bool TInteractiveMeshBound::LoadHavokObjects() // FUNCTION: SHH 0x10398910 // FUNCTION: SHH360 0x8242fb48
 {
 	if (m_pPhantom || m_pRigid)
 		return true;
@@ -4374,7 +4374,7 @@ void TInteractiveItem::SlayEd_QueryDrawInfo(IInteractiveMesh* pThis, TArray<TIns
 }
 
 
-void TInteractiveItem::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1039a2d0 // STUB: SHH360 0x82442ac8
+void TInteractiveItem::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x1039a2d0 // FUNCTION: SHH360 0x82442ac8
 {
 
 
@@ -5291,7 +5291,7 @@ void IInteractiveMesh::InitInLevel() // FUNCTION: SHH 0x1039d7c0 // STUB: SHH360
 
 
 
-TMeshAttachmentInfo::TAttachment* GetAtt(TMeshAttachmentInfo* info, TIDString& name) // FUNCTION: SHH 0x103a1d60 // STUB: SHH360 0x824305b0
+TMeshAttachmentInfo::TAttachment* GetAtt(TMeshAttachmentInfo* info, TIDString& name) // FUNCTION: SHH 0x103a1d60 // FUNCTION: SHH360 0x824305b0
 {
 	if (!info)
 		return 0;
@@ -12404,7 +12404,7 @@ void IInteractiveMeshTrigger::ScriptBind() // FUNCTION: SHH 0x103c6a60 // STUB: 
 
 
 
-// FUNCTION: SHH 0x103d9560 ?Contains@?$TArray@UTIDString@@@@QBE_NABUTIDString@@@Z // STUB: SHH360 0x824279f0
+// FUNCTION: SHH 0x103d9560 ?Contains@?$TArray@UTIDString@@@@QBE_NABUTIDString@@@Z // FUNCTION: SHH360 0x824279f0
 // FUNCTION: SHH 0x103d9cd0 ??0?$TArray@U?$IInstancePtr@UIPickup@@@@@@QAE@XZ // FUNCTION: SHH360 0x82427ba0
 // FUNCTION: SHH 0x103d9d50 ??1?$TArray@U?$IInstancePtr@UIPickup@@@@@@UAE@XZ // FUNCTION: SHH360 0x824373f8
 // FUNCTION: SHH 0x103d9e80 ?Clear@?$TArray@U?$IInstancePtr@UIPickup@@@@@@QAEXXZ // FUNCTION: SHH360 0x82437470
@@ -12430,7 +12430,7 @@ void IInteractiveMeshTrigger::ScriptBind() // FUNCTION: SHH 0x103c6a60 // STUB: 
 // FUNCTION: SHH 0x103e6fd0 ?Erase@?$TArray@U?$IInstancePtr@UIPickup@@@@@@QAEXPAU?$IInstancePtr@UIPickup@@@@0@Z // FUNCTION: SHH360 0x82437760
 // FUNCTION: SHH 0x103e9530 ?At@?$TArray@PAUTInteractiveRequirements@@@@QAEAAPAUTInteractiveRequirements@@H@Z // FUNCTION: SHH360 0x82429d30
 // FUNCTION: SHH 0x103e9620 ?Erase@?$TArray@PAUTInteractiveRequirements@@@@QAEXPAPAUTInteractiveRequirements@@0@Z // FUNCTION: SHH360 0x82433600
-// FUNCTION: SHH 0x103e9700 ?Expand@?$TArray@PAUTInteractiveRequirements@@@@AAEXH@Z // STUB: SHH360 0x82435550
+// FUNCTION: SHH 0x103e9700 ?Expand@?$TArray@PAUTInteractiveRequirements@@@@AAEXH@Z // FUNCTION: SHH360 0x82435550
 // FUNCTION: SHH 0x103e97a0 ?MoveToNewBuffer@?$TArray@PAUTInteractiveRequirements@@@@AAEXXZ // FUNCTION: SHH360 0x824336a8
 // FUNCTION: SHH 0x103fe430 ?SetAllocLength@?$TArray@PAUTInteractiveRequirements@@@@QAEXH@Z // FUNCTION: SHH360 0x82433850
 // FUNCTION: SHH 0x103fe5e0 ?Allocate@?$TArray@PAUTInteractiveRequirements@@@@CAPAPAUTInteractiveRequirements@@H@Z // FUNCTION: SHH360 0x8242aad8
@@ -12442,10 +12442,10 @@ void IInteractiveMeshTrigger::ScriptBind() // FUNCTION: SHH 0x103c6a60 // STUB: 
 // FUNCTION: SHH 0x10404de0 ??0?$TArray@U?$IInstancePtr@UIPickup@@@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8244a4c8
 // FUNCTION: SHH 0x10404eb0 ?Reset@?$TArray@U?$IInstancePtr@UIPickup@@@@@@QAEXXZ // FUNCTION: SHH360 0x82435c10
 // FUNCTION: SHH 0x104051d0 ??1?$IInstancePtr@UIPickup@@@@QAE@XZ // FUNCTION: SHH360 0x8242b188
-// FUNCTION: SHH 0x1040fb90 ?Expand@?$TArray@UTAttachment@TMeshAttachmentInfo@@@@AAEXH@Z // STUB: SHH360 0x8243ab98
+// FUNCTION: SHH 0x1040fb90 ?Expand@?$TArray@UTAttachment@TMeshAttachmentInfo@@@@AAEXH@Z // FUNCTION: SHH360 0x8243ab98
 // FUNCTION: SHH 0x1040fc30 ?MoveToNewBuffer@?$TArray@UTAttachment@TMeshAttachmentInfo@@@@AAEXXZ // FUNCTION: SHH360 0x8243ac40
 // FUNCTION: SHH 0x1040fcb0 ??$Add@PBUTAttachment@TMeshAttachmentInfo@@@?$TArray@UTAttachment@TMeshAttachmentInfo@@@@QAEXPBUTAttachment@TMeshAttachmentInfo@@0@Z // FUNCTION: SHH360 0x8243ecd0
-// FUNCTION: SHH 0x1040ffd0 ?Expand@?$TArray@U?$IInstancePtr@UIPickup@@@@@@AAEXH@Z // STUB: SHH360 0x8243e9d0
+// FUNCTION: SHH 0x1040ffd0 ?Expand@?$TArray@U?$IInstancePtr@UIPickup@@@@@@AAEXH@Z // FUNCTION: SHH360 0x8243e9d0
 // FUNCTION: SHH 0x10410150 ??$Add@PBU?$IInstancePtr@UIPickup@@@@@?$TArray@U?$IInstancePtr@UIPickup@@@@@@QAEXPBU?$IInstancePtr@UIPickup@@@@0@Z // FUNCTION: SHH360 0x82441548
 // FUNCTION: SHH 0x104153a0 ?Allocate@?$TArray@UTAttachment@TMeshAttachmentInfo@@@@CAPAUTAttachment@TMeshAttachmentInfo@@H@Z // FUNCTION: SHH360 0x8242bec8
 // FUNCTION: SHH 0x104159f0 ?Allocate@?$TArray@U?$IInstancePtr@UIPickup@@@@@@CAPAU?$IInstancePtr@UIPickup@@@@H@Z // FUNCTION: SHH360 0x8242bae8
@@ -12788,7 +12788,7 @@ template void opt::Destroy<TInteractiveMeshGroup*>(TInteractiveMeshGroup*, TInte
 template TInteractivePlayState& TArray<TInteractivePlayState>::At(int);
 // FUNCTION: SHH 0x103e8fc0 ?Add@?$TArray@UTInteractivePlayState@@@@QAEXABU1@@Z // FUNCTION: SHH360 0x82440440
 template void TArray<TInteractivePlayState>::Add(TArray<TInteractivePlayState> const&);
-// FUNCTION: SHH 0x103e9050 ?Expand@?$TArray@UTInteractivePlayState@@@@AAEXH@Z // STUB: SHH360 0x82437808
+// FUNCTION: SHH 0x103e9050 ?Expand@?$TArray@UTInteractivePlayState@@@@AAEXH@Z // FUNCTION: SHH360 0x82437808
 template void TArray<TInteractivePlayState>::Expand(int);
 // FUNCTION: SHH 0x103e90f0 ?MoveToNewBuffer@?$TArray@UTInteractivePlayState@@@@AAEXXZ // FUNCTION: SHH360 0x824354a0
 template void TArray<TInteractivePlayState>::MoveToNewBuffer();
@@ -12804,7 +12804,7 @@ template int TArray<TInteractiveStateBounds>::Add(TInteractiveStateBounds const&
 template void opt::Destroy<TInteractiveStateBounds*>(TInteractiveStateBounds*, TInteractiveStateBounds*);
 // FUNCTION: SHH 0x103ea340 ?At@?$TArray@UTInternalLinkedMesh@@@@QAEAAUTInternalLinkedMesh@@H@Z // FUNCTION: SHH360 0x8242a130
 template TInternalLinkedMesh& TArray<TInternalLinkedMesh>::At(int);
-// FUNCTION: SHH 0x103ea440 ?Expand@?$TArray@UTInternalLinkedMesh@@@@AAEXH@Z // STUB: SHH360 0x82460f18
+// FUNCTION: SHH 0x103ea440 ?Expand@?$TArray@UTInternalLinkedMesh@@@@AAEXH@Z // FUNCTION: SHH360 0x82460f18
 template void TArray<TInternalLinkedMesh>::Expand(int);
 // FUNCTION: SHH 0x103ea4e0 ?MoveToNewBuffer@?$TArray@UTInternalLinkedMesh@@@@AAEXXZ // FUNCTION: SHH360 0x824604d0
 template void TArray<TInternalLinkedMesh>::MoveToNewBuffer();
@@ -12822,109 +12822,109 @@ template int TArray<TScriptBind>::Add(TScriptBind const&);
 template void TXMLPropertyTextStreamReader::XML_ElementList<TInteractiveSound>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveSound>&, int);
 // FUNCTION: SHH 0x103eaff0 ??$XML_ElementList@UTInteractiveSound@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveSound@@@@H@Z // FUNCTION: SHH360 0x824538e8
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TInteractiveSound>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveSound>&, int);
-// FUNCTION: SHH 0x103eb150 ??$XML_ElementList@UTInteractiveSound@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveSound@@@@H@Z // STUB: SHH360 0x82447d18
+// FUNCTION: SHH 0x103eb150 ??$XML_ElementList@UTInteractiveSound@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveSound@@@@H@Z // FUNCTION: SHH360 0x82447d18
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TInteractiveSound>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveSound>&, int);
 // FUNCTION: SHH 0x103eb320 ??$XML_ElementList@UTInteractiveFX@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveFX@@@@H@Z // FUNCTION: SHH360 0x82458d60
 template void TXMLPropertyTextStreamReader::XML_ElementList<TInteractiveFX>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveFX>&, int);
 // FUNCTION: SHH 0x103eb500 ??$XML_ElementList@UTInteractiveFX@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveFX@@@@H@Z // FUNCTION: SHH360 0x82453a10
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TInteractiveFX>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveFX>&, int);
-// FUNCTION: SHH 0x103eb660 ??$XML_ElementList@UTInteractiveFX@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveFX@@@@H@Z // STUB: SHH360 0x82447fd8
+// FUNCTION: SHH 0x103eb660 ??$XML_ElementList@UTInteractiveFX@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveFX@@@@H@Z // FUNCTION: SHH360 0x82447fd8
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TInteractiveFX>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveFX>&, int);
 // FUNCTION: SHH 0x103eb830 ??$XML_ElementList@UTInteractiveChunk@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveChunk@@@@H@Z // FUNCTION: SHH360 0x8245b520
 template void TXMLPropertyTextStreamReader::XML_ElementList<TInteractiveChunk>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveChunk>&, int);
 // FUNCTION: SHH 0x103eba80 ??$XML_ElementList@UTInteractiveChunk@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveChunk@@@@H@Z // FUNCTION: SHH360 0x82458f20
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TInteractiveChunk>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveChunk>&, int);
-// FUNCTION: SHH 0x103ebc10 ??$XML_ElementList@UTInteractiveChunk@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveChunk@@@@H@Z // STUB: SHH360 0x82448230
+// FUNCTION: SHH 0x103ebc10 ??$XML_ElementList@UTInteractiveChunk@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveChunk@@@@H@Z // FUNCTION: SHH360 0x82448230
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TInteractiveChunk>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveChunk>&, int);
-// FUNCTION: SHH 0x103ebde0 ??$XML_ElementList@UTInteractiveMeshModify@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshModify@@@@H@Z // STUB: SHH360 0x8245b6f8
+// FUNCTION: SHH 0x103ebde0 ??$XML_ElementList@UTInteractiveMeshModify@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshModify@@@@H@Z // FUNCTION: SHH360 0x8245b6f8
 template void TXMLPropertyTextStreamReader::XML_ElementList<TInteractiveMeshModify>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveMeshModify>&, int);
-// FUNCTION: SHH 0x103ebfd0 ??$XML_ElementList@UTInteractiveMeshModify@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshModify@@@@H@Z // STUB: SHH360 0x8245ba60
+// FUNCTION: SHH 0x103ebfd0 ??$XML_ElementList@UTInteractiveMeshModify@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshModify@@@@H@Z // FUNCTION: SHH360 0x8245ba60
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TInteractiveMeshModify>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveMeshModify>&, int);
-// FUNCTION: SHH 0x103ec130 ??$XML_ElementList@UTInteractiveMeshModify@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshModify@@@@H@Z // STUB: SHH360 0x82448488
+// FUNCTION: SHH 0x103ec130 ??$XML_ElementList@UTInteractiveMeshModify@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshModify@@@@H@Z // FUNCTION: SHH360 0x82448488
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TInteractiveMeshModify>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveMeshModify>&, int);
 // FUNCTION: SHH 0x103ec300 ??$XML_ElementList@UTInteractiveLinkedMesh@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveLinkedMesh@@@@H@Z // FUNCTION: SHH360 0x82461650
 template void TXMLPropertyTextStreamReader::XML_ElementList<TInteractiveLinkedMesh>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveLinkedMesh>&, int);
 // FUNCTION: SHH 0x103ec4d0 ??$XML_ElementList@UTInteractiveLinkedMesh@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveLinkedMesh@@@@H@Z // FUNCTION: SHH360 0x82460fc0
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TInteractiveLinkedMesh>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveLinkedMesh>&, int);
-// FUNCTION: SHH 0x103ec630 ??$XML_ElementList@UTInteractiveLinkedMesh@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveLinkedMesh@@@@H@Z // STUB: SHH360 0x8245eff8
+// FUNCTION: SHH 0x103ec630 ??$XML_ElementList@UTInteractiveLinkedMesh@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveLinkedMesh@@@@H@Z // FUNCTION: SHH360 0x8245eff8
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TInteractiveLinkedMesh>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveLinkedMesh>&, int);
 // FUNCTION: SHH 0x103ecd40 ??$XML_ElementList@UTInteractiveScriptOverride@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveScriptOverride@@@@H@Z // FUNCTION: SHH360 0x82465ec0
 template void TXMLPropertyTextStreamReader::XML_ElementList<TInteractiveScriptOverride>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveScriptOverride>&, int);
 // FUNCTION: SHH 0x103ecf10 ??$XML_ElementList@UTInteractiveScriptOverride@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveScriptOverride@@@@H@Z // FUNCTION: SHH360 0x82465880
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TInteractiveScriptOverride>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveScriptOverride>&, int);
-// FUNCTION: SHH 0x103ed070 ??$XML_ElementList@UTInteractiveScriptOverride@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveScriptOverride@@@@H@Z // STUB: SHH360 0x82465998
+// FUNCTION: SHH 0x103ed070 ??$XML_ElementList@UTInteractiveScriptOverride@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveScriptOverride@@@@H@Z // FUNCTION: SHH360 0x82465998
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TInteractiveScriptOverride>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveScriptOverride>&, int);
-// FUNCTION: SHH 0x103ed510 ??$XML_ElementList@UTInteractiveSnapLinkedMesh@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveSnapLinkedMesh@@@@H@Z // STUB: SHH360 0x82459078
+// FUNCTION: SHH 0x103ed510 ??$XML_ElementList@UTInteractiveSnapLinkedMesh@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveSnapLinkedMesh@@@@H@Z // FUNCTION: SHH360 0x82459078
 template void TXMLPropertyTextStreamReader::XML_ElementList<TInteractiveSnapLinkedMesh>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveSnapLinkedMesh>&, int);
-// FUNCTION: SHH 0x103ed6d0 ??$XML_ElementList@UTInteractiveSnapLinkedMesh@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveSnapLinkedMesh@@@@H@Z // STUB: SHH360 0x82453b40
+// FUNCTION: SHH 0x103ed6d0 ??$XML_ElementList@UTInteractiveSnapLinkedMesh@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveSnapLinkedMesh@@@@H@Z // FUNCTION: SHH360 0x82453b40
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TInteractiveSnapLinkedMesh>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveSnapLinkedMesh>&, int);
-// FUNCTION: SHH 0x103ed800 ??$XML_ElementList@UTInteractiveSnapLinkedMesh@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveSnapLinkedMesh@@@@H@Z // STUB: SHH360 0x824489c0
+// FUNCTION: SHH 0x103ed800 ??$XML_ElementList@UTInteractiveSnapLinkedMesh@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveSnapLinkedMesh@@@@H@Z // FUNCTION: SHH360 0x824489c0
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TInteractiveSnapLinkedMesh>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveSnapLinkedMesh>&, int);
 // FUNCTION: SHH 0x103ed9d0 ??$XML_ElementList@UTInteractiveAttachment@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveAttachment@@@@H@Z // FUNCTION: SHH360 0x82467d68
 template void TXMLPropertyTextStreamReader::XML_ElementList<TInteractiveAttachment>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveAttachment>&, int);
 // FUNCTION: SHH 0x103edc20 ??$XML_ElementList@UTInteractiveAttachment@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveAttachment@@@@H@Z // FUNCTION: SHH360 0x82467ba8
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TInteractiveAttachment>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveAttachment>&, int);
-// FUNCTION: SHH 0x103eddb0 ??$XML_ElementList@UTInteractiveAttachment@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveAttachment@@@@H@Z // STUB: SHH360 0x82467448
+// FUNCTION: SHH 0x103eddb0 ??$XML_ElementList@UTInteractiveAttachment@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveAttachment@@@@H@Z // FUNCTION: SHH360 0x82467448
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TInteractiveAttachment>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveAttachment>&, int);
 // FUNCTION: SHH 0x103edf80 ??$XML_ElementList@UTInteractiveChangeState@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveChangeState@@@@H@Z // FUNCTION: SHH360 0x82466008
 template void TXMLPropertyTextStreamReader::XML_ElementList<TInteractiveChangeState>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveChangeState>&, int);
 // FUNCTION: SHH 0x103ee150 ??$XML_ElementList@UTInteractiveChangeState@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveChangeState@@@@H@Z // FUNCTION: SHH360 0x82465c58
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TInteractiveChangeState>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveChangeState>&, int);
-// FUNCTION: SHH 0x103ee2b0 ??$XML_ElementList@UTInteractiveChangeState@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveChangeState@@@@H@Z // STUB: SHH360 0x82463fc8
+// FUNCTION: SHH 0x103ee2b0 ??$XML_ElementList@UTInteractiveChangeState@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveChangeState@@@@H@Z // FUNCTION: SHH360 0x82463fc8
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TInteractiveChangeState>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveChangeState>&, int);
 // FUNCTION: SHH 0x103ee480 ??$XML_ElementList@UTInteractiveMeshState@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshState@@@@H@Z // FUNCTION: SHH360 0x82469310
 template void TXMLPropertyTextStreamReader::XML_ElementList<TInteractiveMeshState>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveMeshState>&, int);
 // FUNCTION: SHH 0x103ee650 ??$XML_ElementList@UTInteractiveMeshState@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshState@@@@H@Z // FUNCTION: SHH360 0x82469150
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TInteractiveMeshState>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveMeshState>&, int);
-// FUNCTION: SHH 0x103ee7b0 ??$XML_ElementList@UTInteractiveMeshState@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshState@@@@H@Z // STUB: SHH360 0x824689f0
+// FUNCTION: SHH 0x103ee7b0 ??$XML_ElementList@UTInteractiveMeshState@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshState@@@@H@Z // FUNCTION: SHH360 0x824689f0
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TInteractiveMeshState>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveMeshState>&, int);
 // FUNCTION: SHH 0x103ee980 ??$XML_ElementList@UTInteractiveMeshAnimation@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshAnimation@@@@H@Z // FUNCTION: SHH360 0x824592f0
 template void TXMLPropertyTextStreamReader::XML_ElementList<TInteractiveMeshAnimation>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveMeshAnimation>&, int);
 // FUNCTION: SHH 0x103eeb70 ??$XML_ElementList@UTInteractiveMeshAnimation@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshAnimation@@@@H@Z // FUNCTION: SHH360 0x82453d78
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TInteractiveMeshAnimation>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveMeshAnimation>&, int);
-// FUNCTION: SHH 0x103eecd0 ??$XML_ElementList@UTInteractiveMeshAnimation@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshAnimation@@@@H@Z // STUB: SHH360 0x82448d40
+// FUNCTION: SHH 0x103eecd0 ??$XML_ElementList@UTInteractiveMeshAnimation@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshAnimation@@@@H@Z // FUNCTION: SHH360 0x82448d40
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TInteractiveMeshAnimation>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveMeshAnimation>&, int);
-// FUNCTION: SHH 0x103eeea0 ??$XML_ElementList@UTInteractiveScriptBind@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveScriptBind@@@@H@Z // STUB: SHH360 0x82459498
+// FUNCTION: SHH 0x103eeea0 ??$XML_ElementList@UTInteractiveScriptBind@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveScriptBind@@@@H@Z // FUNCTION: SHH360 0x82459498
 template void TXMLPropertyTextStreamReader::XML_ElementList<TInteractiveScriptBind>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveScriptBind>&, int);
-// FUNCTION: SHH 0x103ef060 ??$XML_ElementList@UTInteractiveScriptBind@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveScriptBind@@@@H@Z // STUB: SHH360 0x82453ea0
+// FUNCTION: SHH 0x103ef060 ??$XML_ElementList@UTInteractiveScriptBind@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveScriptBind@@@@H@Z // FUNCTION: SHH360 0x82453ea0
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TInteractiveScriptBind>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveScriptBind>&, int);
-// FUNCTION: SHH 0x103ef1c0 ??$XML_ElementList@UTInteractiveScriptBind@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveScriptBind@@@@H@Z // STUB: SHH360 0x82449000
+// FUNCTION: SHH 0x103ef1c0 ??$XML_ElementList@UTInteractiveScriptBind@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveScriptBind@@@@H@Z // FUNCTION: SHH360 0x82449000
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TInteractiveScriptBind>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveScriptBind>&, int);
 // FUNCTION: SHH 0x103ef390 ??$XML_ElementList@UTInteractiveMeshProfile@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshProfile@@@@H@Z // FUNCTION: SHH360 0x824617c8
 template void TXMLPropertyTextStreamReader::XML_ElementList<TInteractiveMeshProfile>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveMeshProfile>&, int);
 // FUNCTION: SHH 0x103ef560 ??$XML_ElementList@UTInteractiveMeshProfile@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshProfile@@@@H@Z // FUNCTION: SHH360 0x824619e8
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TInteractiveMeshProfile>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveMeshProfile>&, int);
-// FUNCTION: SHH 0x103ef6c0 ??$XML_ElementList@UTInteractiveMeshProfile@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshProfile@@@@H@Z // STUB: SHH360 0x82461b00
+// FUNCTION: SHH 0x103ef6c0 ??$XML_ElementList@UTInteractiveMeshProfile@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshProfile@@@@H@Z // FUNCTION: SHH360 0x82461b00
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TInteractiveMeshProfile>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveMeshProfile>&, int);
-// FUNCTION: SHH 0x103ef890 ??$XML_ElementList@UTInteractiveMeshMount@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshMount@@@@H@Z // STUB: SHH360 0x82459798
+// FUNCTION: SHH 0x103ef890 ??$XML_ElementList@UTInteractiveMeshMount@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshMount@@@@H@Z // FUNCTION: SHH360 0x82459798
 template void TXMLPropertyTextStreamReader::XML_ElementList<TInteractiveMeshMount>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveMeshMount>&, int);
-// FUNCTION: SHH 0x103efb10 ??$XML_ElementList@UTInteractiveMeshMount@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshMount@@@@H@Z // STUB: SHH360 0x82454118
+// FUNCTION: SHH 0x103efb10 ??$XML_ElementList@UTInteractiveMeshMount@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshMount@@@@H@Z // FUNCTION: SHH360 0x82454118
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TInteractiveMeshMount>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveMeshMount>&, int);
-// FUNCTION: SHH 0x103efcd0 ??$XML_ElementList@UTInteractiveMeshMount@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshMount@@@@H@Z // STUB: SHH360 0x82454350
+// FUNCTION: SHH 0x103efcd0 ??$XML_ElementList@UTInteractiveMeshMount@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshMount@@@@H@Z // FUNCTION: SHH360 0x82454350
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TInteractiveMeshMount>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveMeshMount>&, int);
 // FUNCTION: SHH 0x103efea0 ??$XML_ElementList@UTInteractiveMeshType@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshType@@@@H@Z // FUNCTION: SHH360 0x8246a678
 template void TXMLPropertyTextStreamReader::XML_ElementList<TInteractiveMeshType>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveMeshType>&, int);
 // FUNCTION: SHH 0x103f00f0 ??$XML_ElementList@UTInteractiveMeshType@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshType@@@@H@Z // FUNCTION: SHH360 0x8246a4b8
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TInteractiveMeshType>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveMeshType>&, int);
-// FUNCTION: SHH 0x103f0280 ??$XML_ElementList@UTInteractiveMeshType@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshType@@@@H@Z // STUB: SHH360 0x82469d58
+// FUNCTION: SHH 0x103f0280 ??$XML_ElementList@UTInteractiveMeshType@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshType@@@@H@Z // FUNCTION: SHH360 0x82469d58
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TInteractiveMeshType>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveMeshType>&, int);
 // FUNCTION: SHH 0x103f0450 ??$XML_ElementList@UTInteractiveMeshGroup@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshGroup@@@@H@Z // FUNCTION: SHH360 0x8246b9a0
 template void TXMLPropertyTextStreamReader::XML_ElementList<TInteractiveMeshGroup>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveMeshGroup>&, int);
 // FUNCTION: SHH 0x103f0620 ??$XML_ElementList@UTInteractiveMeshGroup@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshGroup@@@@H@Z // FUNCTION: SHH360 0x8246b848
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TInteractiveMeshGroup>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveMeshGroup>&, int);
-// FUNCTION: SHH 0x103f0780 ??$XML_ElementList@UTInteractiveMeshGroup@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshGroup@@@@H@Z // STUB: SHH360 0x8246b128
+// FUNCTION: SHH 0x103f0780 ??$XML_ElementList@UTInteractiveMeshGroup@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveMeshGroup@@@@H@Z // FUNCTION: SHH360 0x8246b128
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TInteractiveMeshGroup>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveMeshGroup>&, int);
 // FUNCTION: SHH 0x103f1f80 ??$XML_ElementList@UTInteractiveRequiredItem@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveRequiredItem@@@@H@Z // FUNCTION: SHH360 0x8245cf40
 template void TXMLPropertyTextStreamReader::XML_ElementList<TInteractiveRequiredItem>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveRequiredItem>&, int);
 // FUNCTION: SHH 0x103f2150 ??$XML_ElementList@UTInteractiveRequiredItem@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveRequiredItem@@@@H@Z // FUNCTION: SHH360 0x8245d158
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TInteractiveRequiredItem>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveRequiredItem>&, int);
-// FUNCTION: SHH 0x103f22b0 ??$XML_ElementList@UTInteractiveRequiredItem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveRequiredItem@@@@H@Z // STUB: SHH360 0x82449658
+// FUNCTION: SHH 0x103f22b0 ??$XML_ElementList@UTInteractiveRequiredItem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveRequiredItem@@@@H@Z // FUNCTION: SHH360 0x82449658
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TInteractiveRequiredItem>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveRequiredItem>&, int);
 // FUNCTION: SHH 0x103f2480 ??$XML_ElementList@UTInteractiveItem@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveItem@@@@H@Z // FUNCTION: SHH360 0x8245bfb0
 template void TXMLPropertyTextStreamReader::XML_ElementList<TInteractiveItem>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveItem>&, int);
 // FUNCTION: SHH 0x103f2650 ??$XML_ElementList@UTInteractiveItem@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveItem@@@@H@Z // FUNCTION: SHH360 0x8245c1a8
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TInteractiveItem>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveItem>&, int);
-// FUNCTION: SHH 0x103f27b0 ??$XML_ElementList@UTInteractiveItem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveItem@@@@H@Z // STUB: SHH360 0x82449918
+// FUNCTION: SHH 0x103f27b0 ??$XML_ElementList@UTInteractiveItem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTInteractiveItem@@@@H@Z // FUNCTION: SHH360 0x82449918
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TInteractiveItem>(TXMLPropertyFormatter&, char const*, TArray<TInteractiveItem>&, int);
 // FUNCTION: SHH 0x103f5720 ??1?$TProperty_GroupList@UTInteractiveRequiredItem@@@@UAE@XZ // FUNCTION: SHH360 0x8243bbd8
 template TProperty_GroupList<TInteractiveRequiredItem>::~TProperty_GroupList();
@@ -13228,7 +13228,7 @@ template void TArray<TInteractiveSound>::SetLength(int, TInteractiveSound const&
 template void TArray<TInteractiveFX>::SetLength(int, TInteractiveFX const&);
 // FUNCTION: SHH 0x103fcc50 ?SetLength@?$TArray@UTInteractiveMeshModify@@@@QAEXHABUTInteractiveMeshModify@@@Z // FUNCTION: SHH360 0x8245a0e8
 template void TArray<TInteractiveMeshModify>::SetLength(int, TInteractiveMeshModify const&);
-// FUNCTION: SHH 0x103fcd90 ?Expand@?$TArray@UTInteractiveMeshModify@@@@AAEXH@Z // STUB: SHH360 0x824548f0
+// FUNCTION: SHH 0x103fcd90 ?Expand@?$TArray@UTInteractiveMeshModify@@@@AAEXH@Z // FUNCTION: SHH360 0x824548f0
 template void TArray<TInteractiveMeshModify>::Expand(int);
 // FUNCTION: SHH 0x103fce30 ?MoveToNewBuffer@?$TArray@UTInteractiveMeshModify@@@@AAEXXZ // FUNCTION: SHH360 0x8244fef8
 template void TArray<TInteractiveMeshModify>::MoveToNewBuffer();
@@ -13264,11 +13264,11 @@ template TInteractivePlayState* TArray<TInteractivePlayState>::Allocate(int);
 template void TArray<TInteractivePlayState>::Add<TInteractivePlayState const*>(TInteractivePlayState const*, TInteractivePlayState const*);
 // FUNCTION: SHH 0x103fe240 ??0?$TArray@UTInteractiveMeshBound@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8245d510
 template TArray<TInteractiveMeshBound>::TArray(TArray<TInteractiveMeshBound> const&);
-// FUNCTION: SHH 0x103fe310 ?Expand@?$TArray@UTInteractiveMeshBound@@@@AAEXH@Z // STUB: SHH360 0x82454a98
+// FUNCTION: SHH 0x103fe310 ?Expand@?$TArray@UTInteractiveMeshBound@@@@AAEXH@Z // FUNCTION: SHH360 0x82454a98
 template void TArray<TInteractiveMeshBound>::Expand(int);
 // FUNCTION: SHH 0x103fe3b0 ?MoveToNewBuffer@?$TArray@UTInteractiveMeshBound@@@@AAEXXZ // FUNCTION: SHH360 0x824503a0
 template void TArray<TInteractiveMeshBound>::MoveToNewBuffer();
-// FUNCTION: SHH 0x103fe630 ?Expand@?$TArray@UTInteractiveStateBounds@@@@AAEXH@Z // STUB: SHH360 0x82461198
+// FUNCTION: SHH 0x103fe630 ?Expand@?$TArray@UTInteractiveStateBounds@@@@AAEXH@Z // FUNCTION: SHH360 0x82461198
 template void TArray<TInteractiveStateBounds>::Expand(int);
 // FUNCTION: SHH 0x103fe6d0 ?MoveToNewBuffer@?$TArray@UTInteractiveStateBounds@@@@AAEXXZ // FUNCTION: SHH360 0x82460730
 template void TArray<TInteractiveStateBounds>::MoveToNewBuffer();
@@ -13276,19 +13276,19 @@ template void TArray<TInteractiveStateBounds>::MoveToNewBuffer();
 template void TArray<TInternalLinkedMesh>::SetAllocLength(int);
 // FUNCTION: SHH 0x103ffa40 ?Allocate@?$TArray@UTInternalLinkedMesh@@@@CAPAUTInternalLinkedMesh@@H@Z // FUNCTION: SHH360 0x8242ad28
 template TInternalLinkedMesh* TArray<TInternalLinkedMesh>::Allocate(int);
-// FUNCTION: SHH 0x103ffb60 ?Expand@?$TArray@U?$TArray@UTInteractivePlayState@@@@@@AAEXH@Z // STUB: SHH360 0x82450430
+// FUNCTION: SHH 0x103ffb60 ?Expand@?$TArray@U?$TArray@UTInteractivePlayState@@@@@@AAEXH@Z // FUNCTION: SHH360 0x82450430
 template void TArray<TArray<TInteractivePlayState> >::Expand(int);
 // FUNCTION: SHH 0x103ffc00 ?MoveToNewBuffer@?$TArray@U?$TArray@UTInteractivePlayState@@@@@@AAEXXZ // FUNCTION: SHH360 0x8244d688
 template void TArray<TArray<TInteractivePlayState> >::MoveToNewBuffer();
 // FUNCTION: SHH 0x10400070 ?At@?$TArray@UTInteractiveMeshEntry@@@@QAEAAUTInteractiveMeshEntry@@H@Z // FUNCTION: SHH360 0x8242ae40
 template TInteractiveMeshEntry& TArray<TInteractiveMeshEntry>::At(int);
-// FUNCTION: SHH 0x10400160 ?Expand@?$TArray@UTInteractiveMeshEntry@@@@AAEXH@Z // STUB: SHH360 0x82439f50
+// FUNCTION: SHH 0x10400160 ?Expand@?$TArray@UTInteractiveMeshEntry@@@@AAEXH@Z // FUNCTION: SHH360 0x82439f50
 template void TArray<TInteractiveMeshEntry>::Expand(int);
 // FUNCTION: SHH 0x10400200 ?MoveToNewBuffer@?$TArray@UTInteractiveMeshEntry@@@@AAEXXZ // FUNCTION: SHH360 0x82435a60
 template void TArray<TInteractiveMeshEntry>::MoveToNewBuffer();
 // FUNCTION: SHH 0x104002f0 ?At@?$TArray@UTScriptBind@@@@QAEAAUTScriptBind@@H@Z // FUNCTION: SHH360 0x8242aed0
 template TScriptBind& TArray<TScriptBind>::At(int);
-// FUNCTION: SHH 0x104003e0 ?Expand@?$TArray@UTScriptBind@@@@AAEXH@Z // STUB: SHH360 0x82439ff8
+// FUNCTION: SHH 0x104003e0 ?Expand@?$TArray@UTScriptBind@@@@AAEXH@Z // FUNCTION: SHH360 0x82439ff8
 template void TArray<TScriptBind>::Expand(int);
 // FUNCTION: SHH 0x10400480 ?MoveToNewBuffer@?$TArray@UTScriptBind@@@@AAEXXZ // FUNCTION: SHH360 0x82435b10
 template void TArray<TScriptBind>::MoveToNewBuffer();
@@ -13316,7 +13316,7 @@ template void TArray<TInteractiveRequiredItem>::Reset();
 template void TArray<TInteractiveRequiredItem>::Add(TArray<TInteractiveRequiredItem> const&);
 // FUNCTION: SHH 0x10405410 ?SetAllocLength@?$TArray@UTInteractiveRequiredItem@@@@QAEXH@Z // FUNCTION: SHH360 0x8245a320
 template void TArray<TInteractiveRequiredItem>::SetAllocLength(int);
-// FUNCTION: SHH 0x10405590 ?Expand@?$TArray@UTInteractiveRequiredItem@@@@AAEXH@Z // STUB: SHH360 0x8245a418
+// FUNCTION: SHH 0x10405590 ?Expand@?$TArray@UTInteractiveRequiredItem@@@@AAEXH@Z // FUNCTION: SHH360 0x8245a418
 template void TArray<TInteractiveRequiredItem>::Expand(int);
 // FUNCTION: SHH 0x10405630 ?MoveToNewBuffer@?$TArray@UTInteractiveRequiredItem@@@@AAEXXZ // FUNCTION: SHH360 0x8245a4c0
 template void TArray<TInteractiveRequiredItem>::MoveToNewBuffer();
@@ -13330,7 +13330,7 @@ template void TArray<TInteractiveItem>::Add(TArray<TInteractiveItem> const&);
 template void TArray<TInteractiveItem>::Erase(TInteractiveItem*, TInteractiveItem*);
 // FUNCTION: SHH 0x104059c0 ?SetAllocLength@?$TArray@UTInteractiveItem@@@@QAEXH@Z // FUNCTION: SHH360 0x82454cb8
 template void TArray<TInteractiveItem>::SetAllocLength(int);
-// FUNCTION: SHH 0x10405b30 ?Expand@?$TArray@UTInteractiveItem@@@@AAEXH@Z // STUB: SHH360 0x82454dd0
+// FUNCTION: SHH 0x10405b30 ?Expand@?$TArray@UTInteractiveItem@@@@AAEXH@Z // FUNCTION: SHH360 0x82454dd0
 template void TArray<TInteractiveItem>::Expand(int);
 // FUNCTION: SHH 0x10405bd0 ?MoveToNewBuffer@?$TArray@UTInteractiveItem@@@@AAEXXZ // FUNCTION: SHH360 0x82454e78
 template void TArray<TInteractiveItem>::MoveToNewBuffer();
@@ -13342,7 +13342,7 @@ template int TArray<TInteractiveSound>::Add(TInteractiveSound const&);
 template void TArray<TInteractiveSound>::Erase(TInteractiveSound*, TInteractiveSound*);
 // FUNCTION: SHH 0x10406080 ?SetAllocLength@?$TArray@UTInteractiveSound@@@@QAEXH@Z // FUNCTION: SHH360 0x8244d830
 template void TArray<TInteractiveSound>::SetAllocLength(int);
-// FUNCTION: SHH 0x104061e0 ?Expand@?$TArray@UTInteractiveSound@@@@AAEXH@Z // STUB: SHH360 0x8244d948
+// FUNCTION: SHH 0x104061e0 ?Expand@?$TArray@UTInteractiveSound@@@@AAEXH@Z // FUNCTION: SHH360 0x8244d948
 template void TArray<TInteractiveSound>::Expand(int);
 // FUNCTION: SHH 0x10406280 ??0?$TArray@UTInteractiveFX@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8245a5c0
 template TArray<TInteractiveFX>::TArray(TArray<TInteractiveFX> const&);
@@ -13352,7 +13352,7 @@ template int TArray<TInteractiveFX>::Add(TInteractiveFX const&);
 template void TArray<TInteractiveFX>::Erase(TInteractiveFX*, TInteractiveFX*);
 // FUNCTION: SHH 0x104066c0 ?SetAllocLength@?$TArray@UTInteractiveFX@@@@QAEXH@Z // FUNCTION: SHH360 0x8244d9f0
 template void TArray<TInteractiveFX>::SetAllocLength(int);
-// FUNCTION: SHH 0x10406820 ?Expand@?$TArray@UTInteractiveFX@@@@AAEXH@Z // STUB: SHH360 0x8244db30
+// FUNCTION: SHH 0x10406820 ?Expand@?$TArray@UTInteractiveFX@@@@AAEXH@Z // FUNCTION: SHH360 0x8244db30
 template void TArray<TInteractiveFX>::Expand(int);
 // FUNCTION: SHH 0x104068c0 ??0?$TArray@UTInteractiveChunk@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8245c760
 template TArray<TInteractiveChunk>::TArray(TArray<TInteractiveChunk> const&);
@@ -13360,7 +13360,7 @@ template TArray<TInteractiveChunk>::TArray(TArray<TInteractiveChunk> const&);
 template int TArray<TInteractiveChunk>::Add(TInteractiveChunk const&);
 // FUNCTION: SHH 0x10406cf0 ?SetAllocLength@?$TArray@UTInteractiveChunk@@@@QAEXH@Z // FUNCTION: SHH360 0x824506b0
 template void TArray<TInteractiveChunk>::SetAllocLength(int);
-// FUNCTION: SHH 0x10406eb0 ?Expand@?$TArray@UTInteractiveChunk@@@@AAEXH@Z // STUB: SHH360 0x824507f0
+// FUNCTION: SHH 0x10406eb0 ?Expand@?$TArray@UTInteractiveChunk@@@@AAEXH@Z // FUNCTION: SHH360 0x824507f0
 template void TArray<TInteractiveChunk>::Expand(int);
 // FUNCTION: SHH 0x10406f50 ?SetAllocLength@?$TArray@UTInteractiveMeshModify@@@@QAEXH@Z // FUNCTION: SHH360 0x82450898
 template void TArray<TInteractiveMeshModify>::SetAllocLength(int);
@@ -13374,7 +13374,7 @@ template int TArray<TInteractiveLinkedMesh>::Add(TInteractiveLinkedMesh const&);
 template void TArray<TInteractiveLinkedMesh>::Erase(TInteractiveLinkedMesh*, TInteractiveLinkedMesh*);
 // FUNCTION: SHH 0x10407650 ?SetAllocLength@?$TArray@UTInteractiveLinkedMesh@@@@QAEXH@Z // FUNCTION: SHH360 0x8245fd80
 template void TArray<TInteractiveLinkedMesh>::SetAllocLength(int);
-// FUNCTION: SHH 0x10407810 ?Expand@?$TArray@UTInteractiveLinkedMesh@@@@AAEXH@Z // STUB: SHH360 0x8245fe98
+// FUNCTION: SHH 0x10407810 ?Expand@?$TArray@UTInteractiveLinkedMesh@@@@AAEXH@Z // FUNCTION: SHH360 0x8245fe98
 template void TArray<TInteractiveLinkedMesh>::Expand(int);
 // FUNCTION: SHH 0x104078b0 ??0?$TArray@UTInteractiveScriptOverride@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x824661b0
 template TArray<TInteractiveScriptOverride>::TArray(TArray<TInteractiveScriptOverride> const&);
@@ -13384,7 +13384,7 @@ template int TArray<TInteractiveScriptOverride>::Add(TInteractiveScriptOverride 
 template void TArray<TInteractiveScriptOverride>::Erase(TInteractiveScriptOverride*, TInteractiveScriptOverride*);
 // FUNCTION: SHH 0x10407cf0 ?SetAllocLength@?$TArray@UTInteractiveScriptOverride@@@@QAEXH@Z // FUNCTION: SHH360 0x82464a08
 template void TArray<TInteractiveScriptOverride>::SetAllocLength(int);
-// FUNCTION: SHH 0x10407e70 ?Expand@?$TArray@UTInteractiveScriptOverride@@@@AAEXH@Z // STUB: SHH360 0x82464b20
+// FUNCTION: SHH 0x10407e70 ?Expand@?$TArray@UTInteractiveScriptOverride@@@@AAEXH@Z // FUNCTION: SHH360 0x82464b20
 template void TArray<TInteractiveScriptOverride>::Expand(int);
 // FUNCTION: SHH 0x10407f10 ??0?$TArray@UTInteractiveSnapLinkedMesh@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8245a630
 template TArray<TInteractiveSnapLinkedMesh>::TArray(TArray<TInteractiveSnapLinkedMesh> const&);
@@ -13394,7 +13394,7 @@ template int TArray<TInteractiveSnapLinkedMesh>::Add(TInteractiveSnapLinkedMesh 
 template void TArray<TInteractiveSnapLinkedMesh>::Erase(TInteractiveSnapLinkedMesh*, TInteractiveSnapLinkedMesh*);
 // FUNCTION: SHH 0x10408370 ?SetAllocLength@?$TArray@UTInteractiveSnapLinkedMesh@@@@QAEXH@Z // FUNCTION: SHH360 0x8244dc28
 template void TArray<TInteractiveSnapLinkedMesh>::SetAllocLength(int);
-// FUNCTION: SHH 0x104084e0 ?Expand@?$TArray@UTInteractiveSnapLinkedMesh@@@@AAEXH@Z // STUB: SHH360 0x8244dd68
+// FUNCTION: SHH 0x104084e0 ?Expand@?$TArray@UTInteractiveSnapLinkedMesh@@@@AAEXH@Z // FUNCTION: SHH360 0x8244dd68
 template void TArray<TInteractiveSnapLinkedMesh>::Expand(int);
 // FUNCTION: SHH 0x10408580 ??0?$TArray@UTInteractiveAttachment@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82467eb0
 template TArray<TInteractiveAttachment>::TArray(TArray<TInteractiveAttachment> const&);
@@ -13404,7 +13404,7 @@ template int TArray<TInteractiveAttachment>::Add(TInteractiveAttachment const&);
 template void TArray<TInteractiveAttachment>::Erase(TInteractiveAttachment*, TInteractiveAttachment*);
 // FUNCTION: SHH 0x10408990 ?SetAllocLength@?$TArray@UTInteractiveAttachment@@@@QAEXH@Z // FUNCTION: SHH360 0x82467788
 template void TArray<TInteractiveAttachment>::SetAllocLength(int);
-// FUNCTION: SHH 0x10408b00 ?Expand@?$TArray@UTInteractiveAttachment@@@@AAEXH@Z // STUB: SHH360 0x824678a0
+// FUNCTION: SHH 0x10408b00 ?Expand@?$TArray@UTInteractiveAttachment@@@@AAEXH@Z // FUNCTION: SHH360 0x824678a0
 template void TArray<TInteractiveAttachment>::Expand(int);
 // FUNCTION: SHH 0x10408ba0 ??0?$TArray@UTInteractiveChangeState@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82466220
 template TArray<TInteractiveChangeState>::TArray(TArray<TInteractiveChangeState> const&);
@@ -13414,7 +13414,7 @@ template int TArray<TInteractiveChangeState>::Add(TInteractiveChangeState const&
 template void TArray<TInteractiveChangeState>::Erase(TInteractiveChangeState*, TInteractiveChangeState*);
 // FUNCTION: SHH 0x10408fe0 ?SetAllocLength@?$TArray@UTInteractiveChangeState@@@@QAEXH@Z // FUNCTION: SHH360 0x82464bc8
 template void TArray<TInteractiveChangeState>::SetAllocLength(int);
-// FUNCTION: SHH 0x10409160 ?Expand@?$TArray@UTInteractiveChangeState@@@@AAEXH@Z // STUB: SHH360 0x82464ce0
+// FUNCTION: SHH 0x10409160 ?Expand@?$TArray@UTInteractiveChangeState@@@@AAEXH@Z // FUNCTION: SHH360 0x82464ce0
 template void TArray<TInteractiveChangeState>::Expand(int);
 // FUNCTION: SHH 0x10409200 ??0?$TArray@UTInteractiveMeshState@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82469458
 template TArray<TInteractiveMeshState>::TArray(TArray<TInteractiveMeshState> const&);
@@ -13424,7 +13424,7 @@ template int TArray<TInteractiveMeshState>::Add(TInteractiveMeshState const&);
 template void TArray<TInteractiveMeshState>::Erase(TInteractiveMeshState*, TInteractiveMeshState*);
 // FUNCTION: SHH 0x10409640 ?SetAllocLength@?$TArray@UTInteractiveMeshState@@@@QAEXH@Z // FUNCTION: SHH360 0x82468d30
 template void TArray<TInteractiveMeshState>::SetAllocLength(int);
-// FUNCTION: SHH 0x104097c0 ?Expand@?$TArray@UTInteractiveMeshState@@@@AAEXH@Z // STUB: SHH360 0x82468e48
+// FUNCTION: SHH 0x104097c0 ?Expand@?$TArray@UTInteractiveMeshState@@@@AAEXH@Z // FUNCTION: SHH360 0x82468e48
 template void TArray<TInteractiveMeshState>::Expand(int);
 // FUNCTION: SHH 0x10409860 ??0?$TArray@UTInteractiveMeshAnimation@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8245a6a0
 template TArray<TInteractiveMeshAnimation>::TArray(TArray<TInteractiveMeshAnimation> const&);
@@ -13434,7 +13434,7 @@ template int TArray<TInteractiveMeshAnimation>::Add(TInteractiveMeshAnimation co
 template void TArray<TInteractiveMeshAnimation>::Erase(TInteractiveMeshAnimation*, TInteractiveMeshAnimation*);
 // FUNCTION: SHH 0x10409cb0 ?SetAllocLength@?$TArray@UTInteractiveMeshAnimation@@@@QAEXH@Z // FUNCTION: SHH360 0x8244de10
 template void TArray<TInteractiveMeshAnimation>::SetAllocLength(int);
-// FUNCTION: SHH 0x10409e10 ?Expand@?$TArray@UTInteractiveMeshAnimation@@@@AAEXH@Z // STUB: SHH360 0x8244df28
+// FUNCTION: SHH 0x10409e10 ?Expand@?$TArray@UTInteractiveMeshAnimation@@@@AAEXH@Z // FUNCTION: SHH360 0x8244df28
 template void TArray<TInteractiveMeshAnimation>::Expand(int);
 // FUNCTION: SHH 0x10409eb0 ??0?$TArray@UTInteractiveScriptBind@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8245a710
 template TArray<TInteractiveScriptBind>::TArray(TArray<TInteractiveScriptBind> const&);
@@ -13444,7 +13444,7 @@ template int TArray<TInteractiveScriptBind>::Add(TInteractiveScriptBind const&);
 template void TArray<TInteractiveScriptBind>::Erase(TInteractiveScriptBind*, TInteractiveScriptBind*);
 // FUNCTION: SHH 0x1040a2b0 ?SetAllocLength@?$TArray@UTInteractiveScriptBind@@@@QAEXH@Z // FUNCTION: SHH360 0x8244dfd0
 template void TArray<TInteractiveScriptBind>::SetAllocLength(int);
-// FUNCTION: SHH 0x1040a460 ?Expand@?$TArray@UTInteractiveScriptBind@@@@AAEXH@Z // STUB: SHH360 0x8244e0e8
+// FUNCTION: SHH 0x1040a460 ?Expand@?$TArray@UTInteractiveScriptBind@@@@AAEXH@Z // FUNCTION: SHH360 0x8244e0e8
 template void TArray<TInteractiveScriptBind>::Expand(int);
 // FUNCTION: SHH 0x1040a500 ??0?$TArray@UTInteractiveMeshProfile@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8245d838
 template TArray<TInteractiveMeshProfile>::TArray(TArray<TInteractiveMeshProfile> const&);
@@ -13454,7 +13454,7 @@ template int TArray<TInteractiveMeshProfile>::Add(TInteractiveMeshProfile const&
 template void TArray<TInteractiveMeshProfile>::Erase(TInteractiveMeshProfile*, TInteractiveMeshProfile*);
 // FUNCTION: SHH 0x1040a940 ?SetAllocLength@?$TArray@UTInteractiveMeshProfile@@@@QAEXH@Z // FUNCTION: SHH360 0x82455000
 template void TArray<TInteractiveMeshProfile>::SetAllocLength(int);
-// FUNCTION: SHH 0x1040ab00 ?Expand@?$TArray@UTInteractiveMeshProfile@@@@AAEXH@Z // STUB: SHH360 0x82455118
+// FUNCTION: SHH 0x1040ab00 ?Expand@?$TArray@UTInteractiveMeshProfile@@@@AAEXH@Z // FUNCTION: SHH360 0x82455118
 template void TArray<TInteractiveMeshProfile>::Expand(int);
 // FUNCTION: SHH 0x1040aba0 ??0?$TArray@UTInteractiveMeshMount@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8245a850
 template TArray<TInteractiveMeshMount>::TArray(TArray<TInteractiveMeshMount> const&);
@@ -13464,7 +13464,7 @@ template int TArray<TInteractiveMeshMount>::Add(TInteractiveMeshMount const&);
 template void TArray<TInteractiveMeshMount>::Erase(TInteractiveMeshMount*, TInteractiveMeshMount*);
 // FUNCTION: SHH 0x1040b010 ?SetAllocLength@?$TArray@UTInteractiveMeshMount@@@@QAEXH@Z // FUNCTION: SHH360 0x8244e260
 template void TArray<TInteractiveMeshMount>::SetAllocLength(int);
-// FUNCTION: SHH 0x1040b170 ?Expand@?$TArray@UTInteractiveMeshMount@@@@AAEXH@Z // STUB: SHH360 0x8244e378
+// FUNCTION: SHH 0x1040b170 ?Expand@?$TArray@UTInteractiveMeshMount@@@@AAEXH@Z // FUNCTION: SHH360 0x8244e378
 template void TArray<TInteractiveMeshMount>::Expand(int);
 // FUNCTION: SHH 0x1040b210 ??0?$TArray@UTInteractiveMeshType@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8246a7c0
 template TArray<TInteractiveMeshType>::TArray(TArray<TInteractiveMeshType> const&);
@@ -13474,7 +13474,7 @@ template int TArray<TInteractiveMeshType>::Add(TInteractiveMeshType const&);
 template void TArray<TInteractiveMeshType>::Erase(TInteractiveMeshType*, TInteractiveMeshType*);
 // FUNCTION: SHH 0x1040b640 ?SetAllocLength@?$TArray@UTInteractiveMeshType@@@@QAEXH@Z // FUNCTION: SHH360 0x8246a098
 template void TArray<TInteractiveMeshType>::SetAllocLength(int);
-// FUNCTION: SHH 0x1040b800 ?Expand@?$TArray@UTInteractiveMeshType@@@@AAEXH@Z // STUB: SHH360 0x8246a1b0
+// FUNCTION: SHH 0x1040b800 ?Expand@?$TArray@UTInteractiveMeshType@@@@AAEXH@Z // FUNCTION: SHH360 0x8246a1b0
 template void TArray<TInteractiveMeshType>::Expand(int);
 // FUNCTION: SHH 0x1040b8a0 ?Reset@?$TArray@UTInteractiveMeshGroup@@@@QAEXXZ
 template void TArray<TInteractiveMeshGroup>::Reset();
@@ -13486,7 +13486,7 @@ template int TArray<TInteractiveMeshGroup>::Add(TInteractiveMeshGroup const&);
 template void TArray<TInteractiveMeshGroup>::Erase(TInteractiveMeshGroup*, TInteractiveMeshGroup*);
 // FUNCTION: SHH 0x1040bd70 ?SetAllocLength@?$TArray@UTInteractiveMeshGroup@@@@QAEXH@Z // FUNCTION: SHH360 0x8246b468
 template void TArray<TInteractiveMeshGroup>::SetAllocLength(int);
-// FUNCTION: SHH 0x1040bf30 ?Expand@?$TArray@UTInteractiveMeshGroup@@@@AAEXH@Z // STUB: SHH360 0x8246b580
+// FUNCTION: SHH 0x1040bf30 ?Expand@?$TArray@UTInteractiveMeshGroup@@@@AAEXH@Z // FUNCTION: SHH360 0x8246b580
 template void TArray<TInteractiveMeshGroup>::Expand(int);
 // FUNCTION: SHH 0x1040bfd0 ?Erase@?$TArray@UTInteractivePlayState@@@@QAEXPAUTInteractivePlayState@@0@Z // FUNCTION: SHH360 0x8242d9f0
 template void TArray<TInteractivePlayState>::Erase(TInteractivePlayState*, TInteractivePlayState*);
@@ -13500,13 +13500,13 @@ template TInteractiveMeshBound* TArray<TInteractiveMeshBound>::Allocate(int);
 template void TArray<TInteractiveStateBounds>::SetAllocLength(int);
 // FUNCTION: SHH 0x1040c580 ?Allocate@?$TArray@UTInteractiveStateBounds@@@@CAPAUTInteractiveStateBounds@@H@Z // FUNCTION: SHH360 0x8242b368
 template TInteractiveStateBounds* TArray<TInteractiveStateBounds>::Allocate(int);
-// FUNCTION: SHH 0x1040c7c0 ?Expand@?$TArray@UTInteractiveRequirements@@@@AAEXH@Z // STUB: SHH360 0x82461e30
+// FUNCTION: SHH 0x1040c7c0 ?Expand@?$TArray@UTInteractiveRequirements@@@@AAEXH@Z // FUNCTION: SHH360 0x82461e30
 template void TArray<TInteractiveRequirements>::Expand(int);
-// FUNCTION: SHH 0x1040c9e0 ?Expand@?$TArray@UTInteractiveAttachmentOverrideBound@@@@AAEXH@Z // STUB: SHH360 0x8243e800
+// FUNCTION: SHH 0x1040c9e0 ?Expand@?$TArray@UTInteractiveAttachmentOverrideBound@@@@AAEXH@Z // FUNCTION: SHH360 0x8243e800
 template void TArray<TInteractiveAttachmentOverrideBound>::Expand(int);
-// FUNCTION: SHH 0x1040cc00 ?Expand@?$TArray@UTInteractiveAttachmentOverrideFeedback@@@@AAEXH@Z // STUB: SHH360 0x82450e48
+// FUNCTION: SHH 0x1040cc00 ?Expand@?$TArray@UTInteractiveAttachmentOverrideFeedback@@@@AAEXH@Z // FUNCTION: SHH360 0x82450e48
 template void TArray<TInteractiveAttachmentOverrideFeedback>::Expand(int);
-// FUNCTION: SHH 0x1040cd20 ?Expand@?$TArray@UTLinkedMeshMapEntry@@@@AAEXH@Z // STUB: SHH360 0x8243e8a8
+// FUNCTION: SHH 0x1040cd20 ?Expand@?$TArray@UTLinkedMeshMapEntry@@@@AAEXH@Z // FUNCTION: SHH360 0x8243e8a8
 template void TArray<TLinkedMeshMapEntry>::Expand(int);
 // FUNCTION: SHH 0x1040ce80 ?Erase@?$TArray@UTInternalLinkedMesh@@@@QAEXPAUTInternalLinkedMesh@@0@Z // FUNCTION: SHH360 0x8245e410
 template void TArray<TInternalLinkedMesh>::Erase(TInternalLinkedMesh*, TInternalLinkedMesh*);
@@ -13516,7 +13516,7 @@ template void TArray<TArray<TInteractivePlayState> >::SetAllocLength(int);
 template TArray<TInteractivePlayState>* TArray<TArray<TInteractivePlayState> >::Allocate(int);
 // FUNCTION: SHH 0x1040d130 ??$UninitializedCopy@PAU?$TArray@UTInteractivePlayState@@@@PAU1@@opt@@YAXPAU?$TArray@UTInteractivePlayState@@@@00@Z // FUNCTION: SHH360 0x8244c628
 template void opt::UninitializedCopy<TArray<TInteractivePlayState>*, TArray<TInteractivePlayState>*>(TArray<TInteractivePlayState>*, TArray<TInteractivePlayState>*, TArray<TInteractivePlayState>*);
-// FUNCTION: SHH 0x1040d2e0 ?Expand@?$TArray@UTInteractiveTriggerList@@@@AAEXH@Z // STUB: SHH360 0x8243a640
+// FUNCTION: SHH 0x1040d2e0 ?Expand@?$TArray@UTInteractiveTriggerList@@@@AAEXH@Z // FUNCTION: SHH360 0x8243a640
 template void TArray<TInteractiveTriggerList>::Expand(int);
 // FUNCTION: SHH 0x1040d400 ?SetAllocLength@?$TArray@UTInteractiveMeshEntry@@@@QAEXH@Z // FUNCTION: SHH360 0x82435d18
 template void TArray<TInteractiveMeshEntry>::SetAllocLength(int);
@@ -14000,9 +14000,9 @@ template IInstance* TScriptDefTemplate<IInteractiveMeshTrigger>::CreateDefaultIn
 
 // FUNCTION: SHH 0x103d93b0 ?IsEditorType@IInteractiveMeshTrigger@@UBE_NXZ // FUNCTION: SHH360 0x8242ccf0
 
-// FUNCTION: SHH 0x104181d0 ??_G?$TScriptDefTemplate@UIInteractiveMesh@@@@UAEPAXI@Z // STUB: SHH360 0x82427950
+// FUNCTION: SHH 0x104181d0 ??_G?$TScriptDefTemplate@UIInteractiveMesh@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82427950
 
-// FUNCTION: SHH 0x10418570 ??_G?$TScriptDefTemplate@UIInteractiveMeshTrigger@@@@UAEPAXI@Z // STUB: SHH360 0x824279a0
+// FUNCTION: SHH 0x10418570 ??_G?$TScriptDefTemplate@UIInteractiveMeshTrigger@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824279a0
 
 // FUNCTION: SHH 0x103d9870 ??0?$TArray@W4EAICharClass@@@@QAE@XZ // FUNCTION: SHH360 0x82427ad8
 template TArray<EAICharClass>::TArray();
@@ -14024,7 +14024,7 @@ template bool TArray<EAICharClass>::Contains(const EAICharClass&) const;
 
 // FUNCTION: SHH 0x103e5900 ??_G?$TArray@W4EAICharClass@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82433420
 
-// FUNCTION: SHH 0x103e6d70 ?Expand@?$TArray@W4EAICharClass@@@@AAEXH@Z // STUB: SHH360 0x824376b8
+// FUNCTION: SHH 0x103e6d70 ?Expand@?$TArray@W4EAICharClass@@@@AAEXH@Z // FUNCTION: SHH360 0x824376b8
 template void TArray<EAICharClass>::Expand(int);
 
 // FUNCTION: SHH 0x103e6e10 ?MoveToNewBuffer@?$TArray@W4EAICharClass@@@@AAEXXZ // FUNCTION: SHH360 0x82435400
@@ -14150,7 +14150,7 @@ template void TArray<EAICharClass>::Add<const EAICharClass*>(const EAICharClass*
 // FUNCTION: SHH 0x103d8ab0 ??1TScriptBind@@QAE@XZ
 // FUNCTION: SHH 0x103d8f60 ??1TAttachment@TMeshAttachmentInfo@@QAE@XZ
 // FUNCTION: SHH 0x103dd3d0 ?Remove@?$TSList@H@@QAE?AUiterator@1@U21@@Z // FUNCTION: SHH360 0x8242d098
-// FUNCTION: SHH 0x103e2690 ??$XML_ElementList@UTInteractiveMeshGroup@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveMeshGroup@@@@H@Z // STUB: SHH360 0x8246bbd0
+// FUNCTION: SHH 0x103e2690 ??$XML_ElementList@UTInteractiveMeshGroup@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveMeshGroup@@@@H@Z // FUNCTION: SHH360 0x8246bbd0
 // FUNCTION: SHH 0x103f4600 ??0TScriptBind@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8242a6a0
 // FUNCTION: SHH 0x103fb5a0 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveRequiredItem@@@@UTInteractiveRequiredItem@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x82439b60
 // FUNCTION: SHH 0x103fb5e0 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTInteractiveItem@@@@UTInteractiveItem@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x82439be0
@@ -14273,53 +14273,53 @@ void TInteractionFailedSequence::Cleanup() // FUNCTION: SHH 0x10388390
 	for (unsigned int i = 0, nLength = m_dLinkedMesh.Length(); i < nLength; ++i)
 		m_dLinkedMesh.At(i).Cleanup();
 }
-// FUNCTION: SHH 0x103dfc80 ??$XML_ElementList@UTInteractiveSound@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveSound@@@@H@Z // STUB: SHH360 0x8245b0f0
+// FUNCTION: SHH 0x103dfc80 ??$XML_ElementList@UTInteractiveSound@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveSound@@@@H@Z // FUNCTION: SHH360 0x8245b0f0
 template void TXMLPropertyFormatter::XML_ElementList<TInteractiveSound>(char const*, TArray<TInteractiveSound>&, int);
-// FUNCTION: SHH 0x103dfe80 ??$XML_ElementList@UTInteractiveFX@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveFX@@@@H@Z // STUB: SHH360 0x8245b190
+// FUNCTION: SHH 0x103dfe80 ??$XML_ElementList@UTInteractiveFX@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveFX@@@@H@Z // FUNCTION: SHH360 0x8245b190
 template void TXMLPropertyFormatter::XML_ElementList<TInteractiveFX>(char const*, TArray<TInteractiveFX>&, int);
-// FUNCTION: SHH 0x103e0080 ??$XML_ElementList@UTInteractiveChunk@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveChunk@@@@H@Z // STUB: SHH360 0x8245cb10
+// FUNCTION: SHH 0x103e0080 ??$XML_ElementList@UTInteractiveChunk@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveChunk@@@@H@Z // FUNCTION: SHH360 0x8245cb10
 template void TXMLPropertyFormatter::XML_ElementList<TInteractiveChunk>(char const*, TArray<TInteractiveChunk>&, int);
-// FUNCTION: SHH 0x103e0280 ??$XML_ElementList@UTInteractiveMeshModify@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveMeshModify@@@@H@Z // STUB: SHH360 0x8245cbb0
+// FUNCTION: SHH 0x103e0280 ??$XML_ElementList@UTInteractiveMeshModify@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveMeshModify@@@@H@Z // FUNCTION: SHH360 0x8245cbb0
 template void TXMLPropertyFormatter::XML_ElementList<TInteractiveMeshModify>(char const*, TArray<TInteractiveMeshModify>&, int);
-// FUNCTION: SHH 0x103e0480 ??$XML_ElementList@UTInteractiveLinkedMesh@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveLinkedMesh@@@@H@Z // STUB: SHH360 0x82462168
+// FUNCTION: SHH 0x103e0480 ??$XML_ElementList@UTInteractiveLinkedMesh@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveLinkedMesh@@@@H@Z // FUNCTION: SHH360 0x82462168
 template void TXMLPropertyFormatter::XML_ElementList<TInteractiveLinkedMesh>(char const*, TArray<TInteractiveLinkedMesh>&, int);
-// FUNCTION: SHH 0x103e0900 ??$XML_ElementList@UTInteractiveScriptOverride@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveScriptOverride@@@@H@Z // STUB: SHH360 0x824663b0
+// FUNCTION: SHH 0x103e0900 ??$XML_ElementList@UTInteractiveScriptOverride@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveScriptOverride@@@@H@Z // FUNCTION: SHH360 0x824663b0
 template void TXMLPropertyFormatter::XML_ElementList<TInteractiveScriptOverride>(char const*, TArray<TInteractiveScriptOverride>&, int);
-// FUNCTION: SHH 0x103e1480 ??$XML_ElementList@UTInteractiveSnapLinkedMesh@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveSnapLinkedMesh@@@@H@Z // STUB: SHH360 0x8245b230
+// FUNCTION: SHH 0x103e1480 ??$XML_ElementList@UTInteractiveSnapLinkedMesh@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveSnapLinkedMesh@@@@H@Z // FUNCTION: SHH360 0x8245b230
 template void TXMLPropertyFormatter::XML_ElementList<TInteractiveSnapLinkedMesh>(char const*, TArray<TInteractiveSnapLinkedMesh>&, int);
-// FUNCTION: SHH 0x103e1680 ??$XML_ElementList@UTInteractiveAttachment@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveAttachment@@@@H@Z // STUB: SHH360 0x82467fb0
+// FUNCTION: SHH 0x103e1680 ??$XML_ElementList@UTInteractiveAttachment@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveAttachment@@@@H@Z // FUNCTION: SHH360 0x82467fb0
 template void TXMLPropertyFormatter::XML_ElementList<TInteractiveAttachment>(char const*, TArray<TInteractiveAttachment>&, int);
-// FUNCTION: SHH 0x103e1890 ??$XML_ElementList@UTInteractiveChangeState@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveChangeState@@@@H@Z // STUB: SHH360 0x82466450
+// FUNCTION: SHH 0x103e1890 ??$XML_ElementList@UTInteractiveChangeState@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveChangeState@@@@H@Z // FUNCTION: SHH360 0x82466450
 template void TXMLPropertyFormatter::XML_ElementList<TInteractiveChangeState>(char const*, TArray<TInteractiveChangeState>&, int);
-// FUNCTION: SHH 0x103e1a90 ??$XML_ElementList@UTInteractiveMeshState@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveMeshState@@@@H@Z // STUB: SHH360 0x82469558
+// FUNCTION: SHH 0x103e1a90 ??$XML_ElementList@UTInteractiveMeshState@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveMeshState@@@@H@Z // FUNCTION: SHH360 0x82469558
 template void TXMLPropertyFormatter::XML_ElementList<TInteractiveMeshState>(char const*, TArray<TInteractiveMeshState>&, int);
-// FUNCTION: SHH 0x103e1c90 ??$XML_ElementList@UTInteractiveMeshAnimation@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveMeshAnimation@@@@H@Z // STUB: SHH360 0x8245b2d0
+// FUNCTION: SHH 0x103e1c90 ??$XML_ElementList@UTInteractiveMeshAnimation@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveMeshAnimation@@@@H@Z // FUNCTION: SHH360 0x8245b2d0
 template void TXMLPropertyFormatter::XML_ElementList<TInteractiveMeshAnimation>(char const*, TArray<TInteractiveMeshAnimation>&, int);
-// FUNCTION: SHH 0x103e1e90 ??$XML_ElementList@UTInteractiveScriptBind@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveScriptBind@@@@H@Z // STUB: SHH360 0x8245b370
+// FUNCTION: SHH 0x103e1e90 ??$XML_ElementList@UTInteractiveScriptBind@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveScriptBind@@@@H@Z // FUNCTION: SHH360 0x8245b370
 template void TXMLPropertyFormatter::XML_ElementList<TInteractiveScriptBind>(char const*, TArray<TInteractiveScriptBind>&, int);
-// FUNCTION: SHH 0x103e2090 ??$XML_ElementList@UTInteractiveMeshProfile@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveMeshProfile@@@@H@Z // STUB: SHH360 0x82462208
+// FUNCTION: SHH 0x103e2090 ??$XML_ElementList@UTInteractiveMeshProfile@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveMeshProfile@@@@H@Z // FUNCTION: SHH360 0x82462208
 template void TXMLPropertyFormatter::XML_ElementList<TInteractiveMeshProfile>(char const*, TArray<TInteractiveMeshProfile>&, int);
-// FUNCTION: SHH 0x103e2290 ??$XML_ElementList@UTInteractiveMeshMount@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveMeshMount@@@@H@Z // STUB: SHH360 0x8245b410
+// FUNCTION: SHH 0x103e2290 ??$XML_ElementList@UTInteractiveMeshMount@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveMeshMount@@@@H@Z // FUNCTION: SHH360 0x8245b410
 template void TXMLPropertyFormatter::XML_ElementList<TInteractiveMeshMount>(char const*, TArray<TInteractiveMeshMount>&, int);
-// FUNCTION: SHH 0x103e2490 ??$XML_ElementList@UTInteractiveMeshType@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveMeshType@@@@H@Z // STUB: SHH360 0x8246a8c0
+// FUNCTION: SHH 0x103e2490 ??$XML_ElementList@UTInteractiveMeshType@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveMeshType@@@@H@Z // FUNCTION: SHH360 0x8246a8c0
 template void TXMLPropertyFormatter::XML_ElementList<TInteractiveMeshType>(char const*, TArray<TInteractiveMeshType>&, int);
-// FUNCTION: SHH 0x103e4320 ??$XML_ElementList@UTInteractiveRequiredItem@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveRequiredItem@@@@H@Z // STUB: SHH360 0x8245dfd0
+// FUNCTION: SHH 0x103e4320 ??$XML_ElementList@UTInteractiveRequiredItem@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveRequiredItem@@@@H@Z // FUNCTION: SHH360 0x8245dfd0
 template void TXMLPropertyFormatter::XML_ElementList<TInteractiveRequiredItem>(char const*, TArray<TInteractiveRequiredItem>&, int);
-// FUNCTION: SHH 0x103e4520 ??$XML_ElementList@UTInteractiveItem@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveItem@@@@H@Z // STUB: SHH360 0x8245cc58
+// FUNCTION: SHH 0x103e4520 ??$XML_ElementList@UTInteractiveItem@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTInteractiveItem@@@@H@Z // FUNCTION: SHH360 0x8245cc58
 template void TXMLPropertyFormatter::XML_ElementList<TInteractiveItem>(char const*, TArray<TInteractiveItem>&, int);
-// FUNCTION: SHH 0x103e0680 ??$XML_Element@UTInteractionFailedSequence@@@TXMLPropertyFormatter@@QAEXPBDAAUTInteractionFailedSequence@@00@Z // STUB: SHH360 0x824648d8
+// FUNCTION: SHH 0x103e0680 ??$XML_Element@UTInteractionFailedSequence@@@TXMLPropertyFormatter@@QAEXPBDAAUTInteractionFailedSequence@@00@Z // FUNCTION: SHH360 0x824648d8
 template void TXMLPropertyFormatter::XML_Element<TInteractionFailedSequence>(char const*, TInteractionFailedSequence&, char const*, char const*);
-// FUNCTION: SHH 0x103e07c0 ??$XML_Element@UTInteractiveRequirements@@@TXMLPropertyFormatter@@QAEXPBDAAUTInteractiveRequirements@@00@Z // STUB: SHH360 0x824603a0
+// FUNCTION: SHH 0x103e07c0 ??$XML_Element@UTInteractiveRequirements@@@TXMLPropertyFormatter@@QAEXPBDAAUTInteractiveRequirements@@00@Z // FUNCTION: SHH360 0x824603a0
 template void TXMLPropertyFormatter::XML_Element<TInteractiveRequirements>(char const*, TInteractiveRequirements&, char const*, char const*);
-// FUNCTION: SHH 0x103e0b00 ??$XML_Element@UTBounds@@@TXMLPropertyFormatter@@QAEXPBDAAUTBounds@@00@Z // STUB: SHH360 0x824536d8
+// FUNCTION: SHH 0x103e0b00 ??$XML_Element@UTBounds@@@TXMLPropertyFormatter@@QAEXPBDAAUTBounds@@00@Z // FUNCTION: SHH360 0x824536d8
 template void TXMLPropertyFormatter::XML_Element<TBounds>(char const*, TBounds&, char const*, char const*);
-// FUNCTION: SHH 0x103e0fd0 ??$XML_Element@UTCylinderBound@@@TXMLPropertyFormatter@@QAEXPBDAAUTCylinderBound@@00@Z // STUB: SHH360 0x8244b758
+// FUNCTION: SHH 0x103e0fd0 ??$XML_Element@UTCylinderBound@@@TXMLPropertyFormatter@@QAEXPBDAAUTCylinderBound@@00@Z // FUNCTION: SHH360 0x8244b758
 template void TXMLPropertyFormatter::XML_Element<TCylinderBound>(char const*, TCylinderBound&, char const*, char const*);
-// FUNCTION: SHH 0x103e1180 ??$XML_Element@UTSphereBound@@@TXMLPropertyFormatter@@QAEXPBDAAUTSphereBound@@00@Z // STUB: SHH360 0x8244b808
+// FUNCTION: SHH 0x103e1180 ??$XML_Element@UTSphereBound@@@TXMLPropertyFormatter@@QAEXPBDAAUTSphereBound@@00@Z // FUNCTION: SHH360 0x8244b808
 template void TXMLPropertyFormatter::XML_Element<TSphereBound>(char const*, TSphereBound&, char const*, char const*);
-// FUNCTION: SHH 0x103e12e0 ??$XML_Element@UTBoxBound@@@TXMLPropertyFormatter@@QAEXPBDAAUTBoxBound@@00@Z // STUB: SHH360 0x8244b8a0
+// FUNCTION: SHH 0x103e12e0 ??$XML_Element@UTBoxBound@@@TXMLPropertyFormatter@@QAEXPBDAAUTBoxBound@@00@Z // FUNCTION: SHH360 0x8244b8a0
 template void TXMLPropertyFormatter::XML_Element<TBoxBound>(char const*, TBoxBound&, char const*, char const*);
-// FUNCTION: SHH 0x103e41e0 ??$XML_Element@UTInteractiveRequiredItem@@@TXMLPropertyFormatter@@QAEXPBDAAUTInteractiveRequiredItem@@00@Z // STUB: SHH360 0x8244b9b0
+// FUNCTION: SHH 0x103e41e0 ??$XML_Element@UTInteractiveRequiredItem@@@TXMLPropertyFormatter@@QAEXPBDAAUTInteractiveRequiredItem@@00@Z // FUNCTION: SHH360 0x8244b9b0
 template void TXMLPropertyFormatter::XML_Element<TInteractiveRequiredItem>(char const*, TInteractiveRequiredItem&, char const*, char const*);
 // FUNCTION: SHH 0x103e62e0 ??$XML_Element@UTCylinderBound@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTCylinderBound@@11@Z // FUNCTION: SHH360 0x82447590
 template void TXMLPropertyTextStreamWriter::XML_Element<TCylinderBound>(TXMLPropertyFormatter&, char const*, TCylinderBound&, char const*, char const*);
@@ -14423,27 +14423,27 @@ template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TInteractiveMeshSc
 template void* TXMLDataLoader::Res_DeserializeBinary<TMeshAttachmentInfo>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x103f2ea0 ??$Res_DeserializeText@UTMeshAttachmentInfo@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x8243bab8
 template void* TXMLDataLoader::Res_DeserializeText<TMeshAttachmentInfo>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10400500 ??$XML_DeserializeBinary@UTInteractiveMeshXML@@@TXMLPropertyArchiveHandler@@QAE_NAAUTInteractiveMeshXML@@AAUTArchive@@@Z // STUB: SHH360 0x8246c0e8
+// FUNCTION: SHH 0x10400500 ??$XML_DeserializeBinary@UTInteractiveMeshXML@@@TXMLPropertyArchiveHandler@@QAE_NAAUTInteractiveMeshXML@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8246c0e8
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TInteractiveMeshXML>(TInteractiveMeshXML&, TArchive&);
 // FUNCTION: SHH 0x10400750 ??$XML_DeserializeText@UTInteractiveMeshXML@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTInteractiveMeshXML@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x8246c738
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TInteractiveMeshXML>(char const*, TInteractiveMeshXML&, TArchive&, int, TSaxParserInterface*);
-// FUNCTION: SHH 0x10400880 ??$Serialize@UTInteractiveMeshXML@@@TXMLPropertyFormatter@@AAEXPBDAAUTInteractiveMeshXML@@AAUTArchive@@@Z // STUB: SHH360 0x8246be30
+// FUNCTION: SHH 0x10400880 ??$Serialize@UTInteractiveMeshXML@@@TXMLPropertyFormatter@@AAEXPBDAAUTInteractiveMeshXML@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8246be30
 template void TXMLPropertyFormatter::Serialize<TInteractiveMeshXML>(char const*, TInteractiveMeshXML&, TArchive&);
 // FUNCTION: SHH 0x10400990 ??$SerializeMain@UTInteractiveMeshBindSystem@@@TXMLPropertyArchiveHandler@@AAE_NPBDAAUTInteractiveMeshBindSystem@@ABUTString@@ABUTFileName@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x8244c0e0
 template bool TXMLPropertyArchiveHandler::SerializeMain<TInteractiveMeshBindSystem>(char const*, TInteractiveMeshBindSystem&, TString const&, TFileName const&, TSaxParserInterface*);
-// FUNCTION: SHH 0x10400b90 ??$Serialize@UTInteractiveMeshBindSystem@@@TXMLPropertyFormatter@@AAEXPBDAAUTInteractiveMeshBindSystem@@AAUTArchive@@@Z // STUB: SHH360 0x8244a0a8
+// FUNCTION: SHH 0x10400b90 ??$Serialize@UTInteractiveMeshBindSystem@@@TXMLPropertyFormatter@@AAEXPBDAAUTInteractiveMeshBindSystem@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8244a0a8
 template void TXMLPropertyFormatter::Serialize<TInteractiveMeshBindSystem>(char const*, TInteractiveMeshBindSystem&, TArchive&);
-// FUNCTION: SHH 0x10400cd0 ??$XML_Element@UTScriptBindList@@@TXMLPropertyFormatter@@QAEXPBDAAUTScriptBindList@@00@Z // STUB: SHH360 0x82440068
+// FUNCTION: SHH 0x10400cd0 ??$XML_Element@UTScriptBindList@@@TXMLPropertyFormatter@@QAEXPBDAAUTScriptBindList@@00@Z // FUNCTION: SHH360 0x82440068
 template void TXMLPropertyFormatter::XML_Element<TScriptBindList>(char const*, TScriptBindList&, char const*, char const*);
 // FUNCTION: SHH 0x10400e10 ??$XML_Element@UTScriptBindList@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTScriptBindList@@11@Z // FUNCTION: SHH360 0x8243b828
 template void TXMLPropertyTextStreamWriter::XML_Element<TScriptBindList>(TXMLPropertyFormatter&, char const*, TScriptBindList&, char const*, char const*);
 // FUNCTION: SHH 0x104010b0 ??$SerializeMain@UTInteractiveMeshScriptBindsXML@@@TXMLPropertyArchiveHandler@@AAE_NPBDAAUTInteractiveMeshScriptBindsXML@@ABUTString@@ABUTFileName@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x8243e5f8
 template bool TXMLPropertyArchiveHandler::SerializeMain<TInteractiveMeshScriptBindsXML>(char const*, TInteractiveMeshScriptBindsXML&, TString const&, TFileName const&, TSaxParserInterface*);
-// FUNCTION: SHH 0x104012b0 ??$Serialize@UTInteractiveMeshScriptBindsXML@@@TXMLPropertyFormatter@@AAEXPBDAAUTInteractiveMeshScriptBindsXML@@AAUTArchive@@@Z // STUB: SHH360 0x8243a0a0
+// FUNCTION: SHH 0x104012b0 ??$Serialize@UTInteractiveMeshScriptBindsXML@@@TXMLPropertyFormatter@@AAEXPBDAAUTInteractiveMeshScriptBindsXML@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8243a0a0
 template void TXMLPropertyFormatter::Serialize<TInteractiveMeshScriptBindsXML>(char const*, TInteractiveMeshScriptBindsXML&, TArchive&);
-// FUNCTION: SHH 0x1040d910 ??$XML_DeserializeText@UTInteractiveMeshXML@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTInteractiveMeshXML@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x8246c270
+// FUNCTION: SHH 0x1040d910 ??$XML_DeserializeText@UTInteractiveMeshXML@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTInteractiveMeshXML@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x8246c270
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TInteractiveMeshXML>(char const*, TInteractiveMeshXML&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x10414d50 ??$Deserialize@UTInteractiveMeshXML@@@TXMLPropertyFormatter@@AAEXPBDAAUTInteractiveMeshXML@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x8246bed8
+// FUNCTION: SHH 0x10414d50 ??$Deserialize@UTInteractiveMeshXML@@@TXMLPropertyFormatter@@AAEXPBDAAUTInteractiveMeshXML@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x8246bed8
 template void TXMLPropertyFormatter::Deserialize<TInteractiveMeshXML>(char const*, TInteractiveMeshXML&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x103e2890 ??$XML_Deserialize@UTInteractiveMeshXML@@@TXMLDataLoader@@SA_NPBDAAUTInteractiveMeshXML@@ABUTFileName@@_N@Z // STUB: SHH360 0x8246c920
 template bool TXMLDataLoader::XML_Deserialize<TInteractiveMeshXML>(const char*, TInteractiveMeshXML&, const TFileName&, bool);

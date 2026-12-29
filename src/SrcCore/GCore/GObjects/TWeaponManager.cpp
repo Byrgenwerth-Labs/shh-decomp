@@ -351,7 +351,7 @@ int TWeaponManager::GetWeaponID(const char* weaponName) // FUNCTION: SHH 0x1044f
 	return -1;
 }
 
-int TWeaponManager::GetWeaponID(const TIDString& weaponName) // FUNCTION: SHH 0x10450050 // STUB: SHH360 0x824af408
+int TWeaponManager::GetWeaponID(const TIDString& weaponName) // FUNCTION: SHH 0x10450050 // FUNCTION: SHH360 0x824af408
 {
 
 	if (weaponName.IsEmpty())
@@ -630,7 +630,7 @@ template void TArray<TPickupLoadRules::TLevelPickups>::OnHeapReset();
 template TWeaponInfo& TArray<TWeaponInfo>::At(int);
 // FUNCTION: SHH 0x10453200 ?Erase@?$TArray@UTWeaponInfo@@@@QAEXPAUTWeaponInfo@@0@Z // FUNCTION: SHH360 0x824af8d8
 template void TArray<TWeaponInfo>::Erase(TWeaponInfo*, TWeaponInfo*);
-// FUNCTION: SHH 0x10453310 ?Expand@?$TArray@UTWeaponInfo@@@@AAEXH@Z // STUB: SHH360 0x824b00e0
+// FUNCTION: SHH 0x10453310 ?Expand@?$TArray@UTWeaponInfo@@@@AAEXH@Z // FUNCTION: SHH360 0x824b00e0
 template void TArray<TWeaponInfo>::Expand(int);
 // FUNCTION: SHH 0x104533b0 ?MoveToNewBuffer@?$TArray@UTWeaponInfo@@@@AAEXXZ // FUNCTION: SHH360 0x824af9d0
 template void TArray<TWeaponInfo>::MoveToNewBuffer();
@@ -656,18 +656,18 @@ template int TArray<TPickupLoadRules::TLevelPickups>::Add(TPickupLoadRules::TLev
 template void TArray<TPickupLoadRules::TLevelPickups>::Erase(TPickupLoadRules::TLevelPickups*, TPickupLoadRules::TLevelPickups*);
 // FUNCTION: SHH 0x10454ef0 ?SetAllocLength@?$TArray@UTLevelPickups@TPickupLoadRules@@@@QAEXH@Z // FUNCTION: SHH360 0x824b1560
 template void TArray<TPickupLoadRules::TLevelPickups>::SetAllocLength(int);
-// FUNCTION: SHH 0x10455060 ?Expand@?$TArray@UTLevelPickups@TPickupLoadRules@@@@AAEXH@Z // STUB: SHH360 0x824b1680
+// FUNCTION: SHH 0x10455060 ?Expand@?$TArray@UTLevelPickups@TPickupLoadRules@@@@AAEXH@Z // FUNCTION: SHH360 0x824b1680
 template void TArray<TPickupLoadRules::TLevelPickups>::Expand(int);
-// FUNCTION: SHH 0x104553d0 ??$XML_ElementList@UTLevelPickups@TPickupLoadRules@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTLevelPickups@TPickupLoadRules@@@@H@Z // STUB: SHH360 0x824b1c28
+// FUNCTION: SHH 0x104553d0 ??$XML_ElementList@UTLevelPickups@TPickupLoadRules@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTLevelPickups@TPickupLoadRules@@@@H@Z // FUNCTION: SHH360 0x824b1c28
 // blocked: TXMLPropertyTextStreamReader::XML_ElementList<TPickupLoadRules::TLevelPickups> at 13.7% (352 vs 395 bytes)
 template void TXMLPropertyTextStreamReader::XML_ElementList<TPickupLoadRules::TLevelPickups>(TXMLPropertyFormatter&, char const*, TArray<TPickupLoadRules::TLevelPickups>&, int);
-// FUNCTION: SHH 0x104555c0 ??$XML_ElementList@UTLevelPickups@TPickupLoadRules@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTLevelPickups@TPickupLoadRules@@@@H@Z // STUB: SHH360 0x824b19d0
+// FUNCTION: SHH 0x104555c0 ??$XML_ElementList@UTLevelPickups@TPickupLoadRules@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTLevelPickups@TPickupLoadRules@@@@H@Z // FUNCTION: SHH360 0x824b19d0
 // blocked: TXMLPropertyBinaryStreamReader::XML_ElementList<TPickupLoadRules::TLevelPickups> at 9.3% (259 vs 311 bytes)
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TPickupLoadRules::TLevelPickups>(TXMLPropertyFormatter&, char const*, TArray<TPickupLoadRules::TLevelPickups>&, int);
-// FUNCTION: SHH 0x10455750 ??$XML_ElementList@UTLevelPickups@TPickupLoadRules@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTLevelPickups@TPickupLoadRules@@@@H@Z // STUB: SHH360 0x824b0f10
+// FUNCTION: SHH 0x10455750 ??$XML_ElementList@UTLevelPickups@TPickupLoadRules@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTLevelPickups@TPickupLoadRules@@@@H@Z // FUNCTION: SHH360 0x824b0f10
 // blocked: TXMLPropertyTextStreamWriter::XML_ElementList<TPickupLoadRules::TLevelPickups> at 8.7% (362 vs 423 bytes)
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TPickupLoadRules::TLevelPickups>(TXMLPropertyFormatter&, char const*, TArray<TPickupLoadRules::TLevelPickups>&, int);
-// FUNCTION: SHH 0x10455960 ??$XML_ElementList@UTLevelPickups@TPickupLoadRules@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTLevelPickups@TPickupLoadRules@@@@H@Z // STUB: SHH360 0x824b10b8
+// FUNCTION: SHH 0x10455960 ??$XML_ElementList@UTLevelPickups@TPickupLoadRules@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTLevelPickups@TPickupLoadRules@@@@H@Z // FUNCTION: SHH360 0x824b10b8
 // blocked: TXMLPropertyBinaryStreamWriter::XML_ElementList<TPickupLoadRules::TLevelPickups> at 4.4% (106 vs 159 bytes)
 template void TXMLPropertyBinaryStreamWriter::XML_ElementList<TPickupLoadRules::TLevelPickups>(TXMLPropertyFormatter&, char const*, TArray<TPickupLoadRules::TLevelPickups>&, int);
 // FUNCTION: SHH 0x10455a30 ?SetLength@?$TArray@UTLevelPickups@TPickupLoadRules@@@@QAEXHABUTLevelPickups@TPickupLoadRules@@@Z // FUNCTION: SHH360 0x824b17c8
@@ -691,7 +691,7 @@ template void TXMLPropertyTextStreamWriter::Serialize<TPickupLoadRules>(TXMLProp
 // FUNCTION: SHH 0x10455e50 ??$UninitializedCopy@PAUTLevelPickups@TPickupLoadRules@@PAU12@@opt@@YAXPAUTLevelPickups@TPickupLoadRules@@00@Z // FUNCTION: SHH360 0x824b1500
 // FUNCTION: SHH 0x10456290 ??$MoveOpt@PAUTLevelPickups@TPickupLoadRules@@PAU12@@detail@opt@@YAXPAUTLevelPickups@TPickupLoadRules@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x824b1418
 
-// FUNCTION: SHH 0x10455260 ??$XML_ElementList@UTLevelPickups@TPickupLoadRules@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTLevelPickups@TPickupLoadRules@@@@H@Z // STUB: SHH360 0x824b1e70
+// FUNCTION: SHH 0x10455260 ??$XML_ElementList@UTLevelPickups@TPickupLoadRules@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTLevelPickups@TPickupLoadRules@@@@H@Z // FUNCTION: SHH360 0x824b1e70
 template void TXMLPropertyFormatter::XML_ElementList<TPickupLoadRules::TLevelPickups>(const char*, TArray<TPickupLoadRules::TLevelPickups>&, int);
 
 struct TWeaponInfo;
@@ -702,17 +702,17 @@ template TWeaponInfo* TArray<TWeaponInfo>::Insert(TWeaponInfo*, TWeaponInfo cons
 template void* TXMLDataLoader::Res_DeserializeBinary<TPickupLoadRules>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10453be0 ??$Res_DeserializeText@UTPickupLoadRules@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x824b2980
 template void* TXMLDataLoader::Res_DeserializeText<TPickupLoadRules>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x104543e0 ??$XML_DeserializeBinary@UTPickupLoadRules@@@TXMLPropertyArchiveHandler@@QAE_NAAUTPickupLoadRules@@AAUTArchive@@@Z // STUB: SHH360 0x824b2280
+// FUNCTION: SHH 0x104543e0 ??$XML_DeserializeBinary@UTPickupLoadRules@@@TXMLPropertyArchiveHandler@@QAE_NAAUTPickupLoadRules@@AAUTArchive@@@Z // FUNCTION: SHH360 0x824b2280
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TPickupLoadRules>(TPickupLoadRules&, TArchive&);
 // FUNCTION: SHH 0x10454640 ??$XML_DeserializeText@UTPickupLoadRules@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTPickupLoadRules@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x824b28b8
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TPickupLoadRules>(char const*, TPickupLoadRules&, TArchive&, int, TSaxParserInterface*);
 // FUNCTION: SHH 0x10454770 ??$XML_SerializeBinary@UTPickupLoadRules@@@TXMLPropertyArchiveHandler@@QAE_NAAUTPickupLoadRules@@AAUTArchive@@@Z // FUNCTION: SHH360 0x824b2408
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TPickupLoadRules>(TPickupLoadRules&, TArchive&);
-// FUNCTION: SHH 0x10455100 ??$Serialize@UTPickupLoadRules@@@TXMLPropertyFormatter@@AAEXPBDAAUTPickupLoadRules@@AAUTArchive@@@Z // STUB: SHH360 0x824b20b0
+// FUNCTION: SHH 0x10455100 ??$Serialize@UTPickupLoadRules@@@TXMLPropertyFormatter@@AAEXPBDAAUTPickupLoadRules@@AAUTArchive@@@Z // FUNCTION: SHH360 0x824b20b0
 template void TXMLPropertyFormatter::Serialize<TPickupLoadRules>(char const*, TPickupLoadRules&, TArchive&);
-// FUNCTION: SHH 0x10455ba0 ??$XML_DeserializeText@UTPickupLoadRules@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTPickupLoadRules@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x824b24e8
+// FUNCTION: SHH 0x10455ba0 ??$XML_DeserializeText@UTPickupLoadRules@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTPickupLoadRules@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x824b24e8
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TPickupLoadRules>(char const*, TPickupLoadRules&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x104560b0 ??$Deserialize@UTPickupLoadRules@@@TXMLPropertyFormatter@@AAEXPBDAAUTPickupLoadRules@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x824b2150
+// FUNCTION: SHH 0x104560b0 ??$Deserialize@UTPickupLoadRules@@@TXMLPropertyFormatter@@AAEXPBDAAUTPickupLoadRules@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x824b2150
 template void TXMLPropertyFormatter::Deserialize<TPickupLoadRules>(char const*, TPickupLoadRules&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x10451500 ??1TPickupLoadRules@@QAE@XZ // FUNCTION: SHH360 0x824b0908
 // FUNCTION: SHH 0x10451fa0 ??$XML_Deserialize@UTPickupLoadRules@@@TXMLDataLoader@@SA_NPBDAAUTPickupLoadRules@@ABUTFileName@@_N@Z // STUB: SHH360 0x824b2aa0

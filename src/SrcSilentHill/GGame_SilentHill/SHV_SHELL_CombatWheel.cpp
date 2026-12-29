@@ -208,7 +208,7 @@ IInstancePtr<IWeapon> _UI::TCombatWheelNode::GetUpgradedWeapon() const // FUNCTI
 	return rtti_cast<IWeapon>(m_pWeapon->m_pUpgrade);
 }
 
-TWeaponComponentSHVInfo* _UI::TCombatWheelNode::GetUpgradedWeaponInfo() const // FUNCTION: SHH 0x10d860e0 // STUB: SHH360 0x82ac1288
+TWeaponComponentSHVInfo* _UI::TCombatWheelNode::GetUpgradedWeaponInfo() const // FUNCTION: SHH 0x10d860e0 // FUNCTION: SHH360 0x82ac1288
 {
 	IInstancePtr<IWeapon> pUpgradedWeapon = GetUpgradedWeapon();
 
@@ -1266,7 +1266,7 @@ void _UI::TUICombatWheelScript::ClearNodeList() // FUNCTION: SHH 0x10d8a580 // F
 	}
 }
 
-void _UI::TUICombatWheelScript::PopulateNodeList() // FUNCTION: SHH 0x10d8a5c0 // STUB: SHH360 0x82ac1e30
+void _UI::TUICombatWheelScript::PopulateNodeList() // FUNCTION: SHH 0x10d8a5c0 // FUNCTION: SHH360 0x82ac1e30
 {
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 

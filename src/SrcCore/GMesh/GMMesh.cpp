@@ -422,7 +422,7 @@ void TGMMesh::InitPhysics() // FUNCTION: SHH 0x10c07840 // FUNCTION: SHH360 0x82
 {
 }
 
-void TGMMesh::InitProperties() // FUNCTION: SHH 0x10c07850 // STUB: SHH360 0x82ea0798
+void TGMMesh::InitProperties() // FUNCTION: SHH 0x10c07850 // FUNCTION: SHH360 0x82ea0798
 {
 	InitPhysics();
 
@@ -454,7 +454,7 @@ void TGMMesh::InitProperties() // FUNCTION: SHH 0x10c07850 // STUB: SHH360 0x82e
 		}
 	}
 }
-TVector TGMMesh::GetMeshOrigin() // FUNCTION: SHH 0x10c07c40 // STUB: SHH360 0x82e9e238
+TVector TGMMesh::GetMeshOrigin() // FUNCTION: SHH 0x10c07c40 // FUNCTION: SHH360 0x82e9e238
 {
 	return m_pModel->GetWorldTransform().GetTranslation();
 }
@@ -569,12 +569,12 @@ void TGMMesh::GetLocalBounds(unsigned short mesh, TBoundBox& bbLocal) // FUNCTIO
 		m_pModel->GetLocalBoundBox(mesh, bbLocal);
 }
 
-const TIDString& TGMMesh::GetNameID() const // FUNCTION: SHH 0x10c08580 // The retail TResource dereference still needs recovery. // STUB: SHH360 0x82e9ef60
+const TIDString& TGMMesh::GetNameID() const // FUNCTION: SHH 0x10c08580 // The retail TResource dereference still needs recovery. // FUNCTION: SHH360 0x82e9ef60
 {
 	return m_pModel->GetNameID();
 }
 
-const char* TGMMesh::GetName() const // FUNCTION: SHH 0x10c085b0 // The retail TResource dereference still needs recovery. // STUB: SHH360 0x82e9ef88
+const char* TGMMesh::GetName() const // FUNCTION: SHH 0x10c085b0 // The retail TResource dereference still needs recovery. // FUNCTION: SHH360 0x82e9ef88
 {
 	return m_pModel->GetName();
 }
@@ -921,7 +921,7 @@ struct TGMAttachment;
 // FUNCTION: SHH 0x10c0bd90 ??_E?$TArray@U?$TResource@UTMeshCapsuleInfo@@@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82e9f9f0
 // FUNCTION: SHH 0x10c0be10 ?At@?$TArray@UTCapsule@TMeshCapsuleInfo@@@@QAEAAUTCapsule@TMeshCapsuleInfo@@H@Z
 // FUNCTION: SHH 0x10c0bff0 ?At@?$TArray@U?$TResource@UTMeshCapsuleInfo@@@@@@QAEAAU?$TResource@UTMeshCapsuleInfo@@@@H@Z // FUNCTION: SHH360 0x82e9dfb0
-// FUNCTION: SHH 0x10c0c0e0 ?Expand@?$TArray@U?$TResource@UTMeshCapsuleInfo@@@@@@AAEXH@Z // STUB: SHH360 0x82ea06a0
+// FUNCTION: SHH 0x10c0c0e0 ?Expand@?$TArray@U?$TResource@UTMeshCapsuleInfo@@@@@@AAEXH@Z // FUNCTION: SHH360 0x82ea06a0
 // FUNCTION: SHH 0x10c0c180 ?MoveToNewBuffer@?$TArray@U?$TResource@UTMeshCapsuleInfo@@@@@@AAEXXZ // FUNCTION: SHH360 0x82ea0138
 // FUNCTION: SHH 0x10c0c250 ?SetAllocLength@?$TArray@U?$TResource@UTMeshCapsuleInfo@@@@@@QAEXH@Z // FUNCTION: SHH360 0x82ea01d0
 // FUNCTION: SHH 0x10c0c470 ?Allocate@?$TArray@U?$TResource@UTMeshCapsuleInfo@@@@@@CAPAU?$TResource@UTMeshCapsuleInfo@@@@H@Z // FUNCTION: SHH360 0x82e9e0b0

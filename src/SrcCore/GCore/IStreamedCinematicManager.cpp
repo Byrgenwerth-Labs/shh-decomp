@@ -129,7 +129,7 @@ void TCinMeshRenderLink::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNC
 
 
 
-INSTANCE_IMPLEMENT(IStreamedCinematicManager, IEntity) // FUNCTION: SHH 0x10768810 // FUNCTION: SHH 0x10768820 // FUNCTION: SHH 0x10768830 // FUNCTION: SHH 0x10768840 // FUNCTION: SHH 0x10768850 // FUNCTION: SHH360 0x826cf648 // FUNCTION: SHH360 0x826cf658 // STUB: SHH360 0x826cf668 // FUNCTION: SHH360 0x826cf670 // STUB: SHH360 0x826cf680
+INSTANCE_IMPLEMENT(IStreamedCinematicManager, IEntity) // FUNCTION: SHH 0x10768810 // FUNCTION: SHH 0x10768820 // FUNCTION: SHH 0x10768830 // FUNCTION: SHH 0x10768840 // FUNCTION: SHH 0x10768850 // FUNCTION: SHH360 0x826cf648 // FUNCTION: SHH360 0x826cf658 // STUB: SHH360 0x826cf668 // FUNCTION: SHH360 0x826cf670 // FUNCTION: SHH360 0x826cf680
 
 
 
@@ -2133,7 +2133,7 @@ template TStreamedCinematicObject& TArray<TStreamedCinematicObject>::At(int);
 template TStreamedCinematicObject const& TArray<TStreamedCinematicObject>::At(int)const ;
 // FUNCTION: SHH 0x10774930 ?Erase@?$TArray@UTStreamedCinematicObject@@@@QAEXPAUTStreamedCinematicObject@@0@Z // FUNCTION: SHH360 0x826d62f0
 template void TArray<TStreamedCinematicObject>::Erase(TStreamedCinematicObject*, TStreamedCinematicObject*);
-// FUNCTION: SHH 0x10774a20 ?Expand@?$TArray@UTStreamedCinematicObject@@@@AAEXH@Z // STUB: SHH360 0x826d7540
+// FUNCTION: SHH 0x10774a20 ?Expand@?$TArray@UTStreamedCinematicObject@@@@AAEXH@Z // FUNCTION: SHH360 0x826d7540
 template void TArray<TStreamedCinematicObject>::Expand(int);
 // FUNCTION: SHH 0x10774ac0 ?MoveToNewBuffer@?$TArray@UTStreamedCinematicObject@@@@AAEXXZ // FUNCTION: SHH360 0x826d72e0
 template void TArray<TStreamedCinematicObject>::MoveToNewBuffer();
@@ -2143,7 +2143,7 @@ template void opt::Destroy<TStreamedCinematicObject*>(TStreamedCinematicObject*,
 template TArray<TFXRecord>::TArray(TArray<TFXRecord> const&);
 // FUNCTION: SHH 0x10774d60 ?At@?$TArray@UTFXRecord@@@@QAEAAUTFXRecord@@H@Z // FUNCTION: SHH360 0x826d0868
 template TFXRecord& TArray<TFXRecord>::At(int);
-// FUNCTION: SHH 0x10774e50 ?Expand@?$TArray@UTFXRecord@@@@AAEXH@Z // STUB: SHH360 0x826d4bf0
+// FUNCTION: SHH 0x10774e50 ?Expand@?$TArray@UTFXRecord@@@@AAEXH@Z // FUNCTION: SHH360 0x826d4bf0
 template void TArray<TFXRecord>::Expand(int);
 // FUNCTION: SHH 0x10774ef0 ?MoveToNewBuffer@?$TArray@UTFXRecord@@@@AAEXXZ // FUNCTION: SHH360 0x826d4568
 template void TArray<TFXRecord>::MoveToNewBuffer();
@@ -2194,7 +2194,7 @@ template void TArray<TTextureHintRecord>::Add<TTextureHintRecord const*>(TTextur
 // FUNCTION: SHH 0x10776a90 ?CreateInstance@?$TScriptDefTemplate@UIStreamedCinematicManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826d00a8
 // FUNCTION: SHH 0x10776c10 ?GetTypeInfo@?$TScriptDefTemplate@UIStreamedCinematicManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826d1458
 // FUNCTION: SHH 0x10776c40 ?CreateDefaultInstance@?$TScriptDefTemplate@UIStreamedCinematicManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826d5fe0
-// FUNCTION: SHH 0x10776de0 ??_E?$TScriptDefTemplate@UIStreamedCinematicManager@@@@UAEPAXI@Z // STUB: SHH360 0x826d0180
+// FUNCTION: SHH 0x10776de0 ??_E?$TScriptDefTemplate@UIStreamedCinematicManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826d0180
 // FUNCTION: SHH 0x10772be0 ??1TUnfoundObject@IStreamedCinematicManager@@QAE@XZ // Needs the original member call site to emit the protected record instantiation. // FUNCTION: SHH360 0x826cfa88
 // FUNCTION: SHH 0x10772d60 ??0?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@QAE@XZ // FUNCTION: SHH360 0x826d0220
 // FUNCTION: SHH 0x10772de0 ??1?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@UAE@XZ // FUNCTION: SHH360 0x826d41d8
@@ -2204,7 +2204,7 @@ template void TArray<TTextureHintRecord>::Add<TTextureHintRecord const*>(TTextur
 template int TArray<IStreamedCinematicManager::TUnfoundObject>::Add(const IStreamedCinematicManager::TUnfoundObject&);
 // FUNCTION: SHH 0x10774210 ??_E?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826d4438
 // FUNCTION: SHH 0x107744d0 ?At@?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@QAEAAUTUnfoundObject@IStreamedCinematicManager@@H@Z // FUNCTION: SHH360 0x826d0608
-// FUNCTION: SHH 0x107745c0 ?Expand@?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@AAEXH@Z // Needs the original member call site to emit the protected record instantiation. // STUB: SHH360 0x826d4b48
+// FUNCTION: SHH 0x107745c0 ?Expand@?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@AAEXH@Z // Needs the original member call site to emit the protected record instantiation. // FUNCTION: SHH360 0x826d4b48
 template void TArray<IStreamedCinematicManager::TUnfoundObject>::Expand(int);
 // FUNCTION: SHH 0x10774660 ?MoveToNewBuffer@?$TArray@UTUnfoundObject@IStreamedCinematicManager@@@@AAEXXZ // Needs the original member call site to emit the protected record instantiation. // FUNCTION: SHH360 0x826d44d8
 template void TArray<IStreamedCinematicManager::TUnfoundObject>::MoveToNewBuffer();

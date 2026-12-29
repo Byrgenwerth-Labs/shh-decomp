@@ -32,7 +32,7 @@
 
 
 
-bool TInstanceManagerLog::ScriptDefCallback(TScriptDef* pDef, int depth, void* pAppData) // FUNCTION: SHH 0x10320cf0 // STUB: SHH360 0x823e9fa8
+bool TInstanceManagerLog::ScriptDefCallback(TScriptDef* pDef, int depth, void* pAppData) // FUNCTION: SHH 0x10320cf0 // FUNCTION: SHH360 0x823e9fa8
 {
 	TArray<TTrackScriptDef>* pDefinitions = static_cast<TArray<TTrackScriptDef>*>(pAppData);
 
@@ -254,7 +254,7 @@ template void TArray<TTrackScriptDef>::OnHeapReset();
 template int TArray<TTrackScriptDef>::Add(TTrackScriptDef const&);
 // FUNCTION: SHH 0x10321ad0 ?At@?$TArray@UTTrackScriptDef@@@@QAEAAUTTrackScriptDef@@H@Z // FUNCTION: SHH360 0x823e97d8
 template TTrackScriptDef& TArray<TTrackScriptDef>::At(int);
-// FUNCTION: SHH 0x10321bc0 ?Expand@?$TArray@UTTrackScriptDef@@@@AAEXH@Z // STUB: SHH360 0x823e9e20
+// FUNCTION: SHH 0x10321bc0 ?Expand@?$TArray@UTTrackScriptDef@@@@AAEXH@Z // FUNCTION: SHH360 0x823e9e20
 template void TArray<TTrackScriptDef>::Expand(int);
 // FUNCTION: SHH 0x10321c60 ?MoveToNewBuffer@?$TArray@UTTrackScriptDef@@@@AAEXXZ // FUNCTION: SHH360 0x823e9be8
 template void TArray<TTrackScriptDef>::MoveToNewBuffer();

@@ -172,7 +172,7 @@ void TDecalTemplate::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x
 	f.XML_ElementInstanceList(TDecalSurfaceParamsController(this), m_SurfaceParams, INT_MAX);
 }
 
-const TDecalSurfaceParams* TDecalTemplate::GetDecalSurfaceParamsBasedOnMaterial(unsigned int surfaceMaterialId) // FUNCTION: SHH 0x101acc90 // STUB: SHH360 0x822d0b68
+const TDecalSurfaceParams* TDecalTemplate::GetDecalSurfaceParamsBasedOnMaterial(unsigned int surfaceMaterialId) // FUNCTION: SHH 0x101acc90 // FUNCTION: SHH360 0x822d0b68
 {
 	const TBaseProperty* pProperty = TSurfaceEdgePropertyManager::GetInstance()->GetBaseProperty(surfaceMaterialId);
 
@@ -592,7 +592,7 @@ void TDecal::CreateDecalGeom(const TDecalSurfaceParams* pParams, int sequenceNum
 
 
 
-INSTANCE_IMPLEMENT(IGameDecalManager, IEntity) // FUNCTION: SHH 0x101af060 // FUNCTION: SHH 0x101af070 // FUNCTION: SHH 0x101af080 // FUNCTION: SHH 0x101af090 // FUNCTION: SHH 0x101af0a0 // FUNCTION: SHH360 0x822cfa60 // FUNCTION: SHH360 0x822cfa70 // FUNCTION: SHH360 0x822cfa80 // FUNCTION: SHH360 0x822cfa88 // STUB: SHH360 0x822cfa98
+INSTANCE_IMPLEMENT(IGameDecalManager, IEntity) // FUNCTION: SHH 0x101af060 // FUNCTION: SHH 0x101af070 // FUNCTION: SHH 0x101af080 // FUNCTION: SHH 0x101af090 // FUNCTION: SHH 0x101af0a0 // FUNCTION: SHH360 0x822cfa60 // FUNCTION: SHH360 0x822cfa70 // FUNCTION: SHH360 0x822cfa80 // FUNCTION: SHH360 0x822cfa88 // FUNCTION: SHH360 0x822cfa98
 
 IGameDecalManager::IGameDecalManager() // FUNCTION: SHH 0x101af0e0 // FUNCTION: SHH360 0x822d47a8
 {
@@ -882,7 +882,7 @@ void IGameDecalManager::CleanupSingleton() // FUNCTION: SHH 0x101affb0 // FUNCTI
 // FUNCTION: SHH 0x101bb180 ??1TLightEffectInfo@@QAE@XZ
 // FUNCTION: SHH 0x101bbfa0 ??0TLightEffectInfo@@QAE@ABU0@@Z
 // FUNCTION: SHH 0x101bc0e0 ??4TLightEffectInfo@@QAEAAU0@ABU0@@Z
-// FUNCTION: SHH 0x101bd740 ??_E?$TScriptDefTemplate@UIGameDecalManager@@@@UAEPAXI@Z // STUB: SHH360 0x822cfd18
+// FUNCTION: SHH 0x101bd740 ??_E?$TScriptDefTemplate@UIGameDecalManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x822cfd18
 
 struct TXMLPropAttrLink;
 struct TOverlapData;
@@ -918,7 +918,7 @@ template void TArray<TDecalTemplate*>::OnHeapSwitch();
 template void TArray<TDecalTemplate*>::OnHeapReset();
 // FUNCTION: SHH 0x101b4800 ?At@?$TArray@U?$TResource@UTRndMaterial@@@@@@QBEABU?$TResource@UTRndMaterial@@@@H@Z // FUNCTION: SHH360 0x822d0088
 template TResource<TRndMaterial> const& TArray<TResource<TRndMaterial> >::At(int)const ;
-// FUNCTION: SHH 0x101b48f0 ?Expand@?$TArray@U?$TResource@UTRndMaterial@@@@@@AAEXH@Z // STUB: SHH360 0x822d5ef8
+// FUNCTION: SHH 0x101b48f0 ?Expand@?$TArray@U?$TResource@UTRndMaterial@@@@@@AAEXH@Z // FUNCTION: SHH360 0x822d5ef8
 template void TArray<TResource<TRndMaterial> >::Expand(int);
 // FUNCTION: SHH 0x101b4990 ?MoveToNewBuffer@?$TArray@U?$TResource@UTRndMaterial@@@@@@AAEXXZ // FUNCTION: SHH360 0x822d4c00
 template void TArray<TResource<TRndMaterial> >::MoveToNewBuffer();
@@ -982,7 +982,7 @@ template void TArray<TLightEffectInfo>::Erase(TLightEffectInfo*, TLightEffectInf
 template void TArray<TXMLPropAttrLink*>::Erase(TXMLPropAttrLink**, TXMLPropAttrLink**);
 // FUNCTION: SHH 0x101bb3f0 ?Erase@?$TArray@U?$TResource@UTRndMaterial@@@@@@QAEXPAU?$TResource@UTRndMaterial@@@@0@Z // FUNCTION: SHH360 0x822d1358
 template void TArray<TResource<TRndMaterial> >::Erase(TResource<TRndMaterial>*, TResource<TRndMaterial>*);
-// FUNCTION: SHH 0x101bb4f0 ?Expand@?$TArray@PAUTDecalSurfaceParams@@@@AAEXH@Z // STUB: SHH360 0x822d53e8
+// FUNCTION: SHH 0x101bb4f0 ?Expand@?$TArray@PAUTDecalSurfaceParams@@@@AAEXH@Z // FUNCTION: SHH360 0x822d53e8
 template void TArray<TDecalSurfaceParams*>::Expand(int);
 // FUNCTION: SHH 0x101bb590 ?MoveToNewBuffer@?$TArray@PAUTDecalSurfaceParams@@@@AAEXXZ // FUNCTION: SHH360 0x822d4110
 template void TArray<TDecalSurfaceParams*>::MoveToNewBuffer();
@@ -990,7 +990,7 @@ template void TArray<TDecalSurfaceParams*>::MoveToNewBuffer();
 template void TArray<TDecalTemplate*>::Reset();
 // FUNCTION: SHH 0x101bb780 ?Erase@?$TArray@PAUTDecalTemplate@@@@QAEXPAPAUTDecalTemplate@@0@Z // FUNCTION: SHH360 0x822d15d0
 template void TArray<TDecalTemplate*>::Erase(TDecalTemplate**, TDecalTemplate**);
-// FUNCTION: SHH 0x101bb860 ?Expand@?$TArray@PAUTDecalTemplate@@@@AAEXH@Z // STUB: SHH360 0x822d5490
+// FUNCTION: SHH 0x101bb860 ?Expand@?$TArray@PAUTDecalTemplate@@@@AAEXH@Z // FUNCTION: SHH360 0x822d5490
 template void TArray<TDecalTemplate*>::Expand(int);
 // FUNCTION: SHH 0x101bb900 ?MoveToNewBuffer@?$TArray@PAUTDecalTemplate@@@@AAEXXZ // FUNCTION: SHH360 0x822d41a0
 template void TArray<TDecalTemplate*>::MoveToNewBuffer();
@@ -1070,7 +1070,7 @@ template TDecal& TArray<TDecal>::At(int);
 template void TArray<TDecal>::Erase(TDecal*, TDecal*);
 // FUNCTION: SHH 0x101b4ed0 ?SetAllocLength@?$TArray@UTDecal@@@@QAEXH@Z // FUNCTION: SHH360 0x822d8d60
 template void TArray<TDecal>::SetAllocLength(int);
-// FUNCTION: SHH 0x101b5030 ?Expand@?$TArray@UTDecal@@@@AAEXH@Z // STUB: SHH360 0x822d8e78
+// FUNCTION: SHH 0x101b5030 ?Expand@?$TArray@UTDecal@@@@AAEXH@Z // FUNCTION: SHH360 0x822d8e78
 template void TArray<TDecal>::Expand(int);
 // FUNCTION: SHH 0x101b9700 ?Allocate@?$TArray@UTDecal@@@@CAPAUTDecal@@H@Z // FUNCTION: SHH360 0x822d05b8
 template TDecal* TArray<TDecal>::Allocate(int);
@@ -1104,14 +1104,14 @@ template IInstance* TScriptDefTemplate<IGameDecalManager>::CreateDefaultInstance
 // Emitted template and inline instances in GameDecalManager.obj:
 // FUNCTION: SHH 0x101b11c0 ?Normalize@TMatrix4@@QAEXXZ // FUNCTION: SHH360 0x822d1748
 // FUNCTION: SHH 0x101b1920 ??1TScopeTimer@@QAE@XZ // STUB: SHH360 0x822cf498
-// FUNCTION: SHH 0x101b2ae0 ??$XML_Attr@_N@TXMLPropertyFormatter@@QAE_NPBDAA_N@Z // STUB: SHH360 0x822d7190
-// FUNCTION: SHH 0x101b2cc0 ??$XML_ChildValue@M@TXMLPropertyFormatter@@QAEXPBDAAM@Z // STUB: SHH360 0x822d5be8
-// FUNCTION: SHH 0x101b2f00 ??$XML_ChildValue@_N@TXMLPropertyFormatter@@QAEXPBDAA_N@Z // STUB: SHH360 0x822d5cf0
-// FUNCTION: SHH 0x101b3080 ??$XML_ChildValue@UTIDString@@@TXMLPropertyFormatter@@QAEXPBDAAUTIDString@@@Z // STUB: SHH360 0x822d5df8
-// FUNCTION: SHH 0x101b31c0 ??$XML_ChildValueList@UTString@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTString@@@@@Z // STUB: SHH360 0x822d7288
-// FUNCTION: SHH 0x101b3310 ??$XML_ElementInstanceList@UTDecalSurfaceParams@@UTDecalSurfaceParamsController@@@TXMLPropertyFormatter@@QAEXABUTDecalSurfaceParamsController@@AAU?$TArray@PAUTDecalSurfaceParams@@@@H@Z // STUB: SHH360 0x822d8b38
+// FUNCTION: SHH 0x101b2ae0 ??$XML_Attr@_N@TXMLPropertyFormatter@@QAE_NPBDAA_N@Z // FUNCTION: SHH360 0x822d7190
+// FUNCTION: SHH 0x101b2cc0 ??$XML_ChildValue@M@TXMLPropertyFormatter@@QAEXPBDAAM@Z // FUNCTION: SHH360 0x822d5be8
+// FUNCTION: SHH 0x101b2f00 ??$XML_ChildValue@_N@TXMLPropertyFormatter@@QAEXPBDAA_N@Z // FUNCTION: SHH360 0x822d5cf0
+// FUNCTION: SHH 0x101b3080 ??$XML_ChildValue@UTIDString@@@TXMLPropertyFormatter@@QAEXPBDAAUTIDString@@@Z // FUNCTION: SHH360 0x822d5df8
+// FUNCTION: SHH 0x101b31c0 ??$XML_ChildValueList@UTString@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTString@@@@@Z // FUNCTION: SHH360 0x822d7288
+// FUNCTION: SHH 0x101b3310 ??$XML_ElementInstanceList@UTDecalSurfaceParams@@UTDecalSurfaceParamsController@@@TXMLPropertyFormatter@@QAEXABUTDecalSurfaceParamsController@@AAU?$TArray@PAUTDecalSurfaceParams@@@@H@Z // FUNCTION: SHH360 0x822d8b38
 // FUNCTION: SHH 0x101b3470 ??$XML_Deserialize@UIGameDecalManager@@@TXMLDataLoader@@SA_NPBDAAUIGameDecalManager@@ABUTFileName@@_N@Z // STUB: SHH360 0x822d79c0
-// FUNCTION: SHH 0x101b42f0 ??$XML_ElementInstanceList@UTDecalTemplate@@UTDecalController@@@TXMLPropertyFormatter@@QAEXABUTDecalController@@AAU?$TArray@PAUTDecalTemplate@@@@H@Z // STUB: SHH360 0x822d94f0
+// FUNCTION: SHH 0x101b42f0 ??$XML_ElementInstanceList@UTDecalTemplate@@UTDecalController@@@TXMLPropertyFormatter@@QAEXABUTDecalController@@AAU?$TArray@PAUTDecalTemplate@@@@H@Z // FUNCTION: SHH360 0x822d94f0
 // FUNCTION: SHH 0x101b50d0 ??$XML_ChildValue@M@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAM@Z // FUNCTION: SHH360 0x822d4c98
 template void TXMLPropertyTextStreamWriter::XML_ChildValue(TXMLPropertyFormatter&, const char*, float&);
 // FUNCTION: SHH 0x101b5620 ??$XML_ChildValue@_N@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAA_N@Z // FUNCTION: SHH360 0x822d4da0
@@ -1122,11 +1122,11 @@ template void TXMLPropertyTextStreamReader::XML_ChildValue(TXMLPropertyFormatter
 template void TXMLPropertyTextStreamWriter::XML_ChildValue(TXMLPropertyFormatter&, const char*, TIDString&);
 // FUNCTION: SHH 0x101b5a00 ??$XML_ChildValueList@UTString@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTString@@@@@Z // FUNCTION: SHH360 0x822d6780
 // FUNCTION: SHH 0x101b5c50 ??$XML_ChildValueList@UTString@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTString@@@@@Z // FUNCTION: SHH360 0x822d6950
-// FUNCTION: SHH 0x101b5d50 ??$XML_ChildValueList@UTString@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTString@@@@@Z // STUB: SHH360 0x822d4fb0
+// FUNCTION: SHH 0x101b5d50 ??$XML_ChildValueList@UTString@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTString@@@@@Z // FUNCTION: SHH360 0x822d4fb0
 // FUNCTION: SHH 0x101b5f20 ??$XML_ChildValueList@UTString@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTString@@@@@Z // FUNCTION: SHH360 0x822d3eb0
 // FUNCTION: SHH 0x101b5fb0 ??$XML_ElementInstanceList@UTDecalSurfaceParams@@UTDecalSurfaceParamsController@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTDecalSurfaceParamsController@@AAU?$TArray@PAUTDecalSurfaceParams@@@@H@Z // FUNCTION: SHH360 0x822d8260
 // FUNCTION: SHH 0x101b61b0 ??$XML_ElementInstanceList@UTDecalSurfaceParams@@UTDecalSurfaceParamsController@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTDecalSurfaceParamsController@@AAU?$TArray@PAUTDecalSurfaceParams@@@@H@Z // FUNCTION: SHH360 0x822d8310
-// FUNCTION: SHH 0x101b62d0 ??$XML_ElementInstanceList@UTDecalSurfaceParams@@UTDecalSurfaceParamsController@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTDecalSurfaceParamsController@@AAU?$TArray@PAUTDecalSurfaceParams@@@@H@Z // STUB: SHH360 0x822d83c8
+// FUNCTION: SHH 0x101b62d0 ??$XML_ElementInstanceList@UTDecalSurfaceParams@@UTDecalSurfaceParamsController@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTDecalSurfaceParamsController@@AAU?$TArray@PAUTDecalSurfaceParams@@@@H@Z // FUNCTION: SHH360 0x822d83c8
 // FUNCTION: SHH 0x101b64b0 ??$XML_ElementInstanceList@UTDecalSurfaceParams@@UTDecalSurfaceParamsController@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTDecalSurfaceParamsController@@AAU?$TArray@PAUTDecalSurfaceParams@@@@H@Z // FUNCTION: SHH360 0x822d85c0
 // FUNCTION: SHH 0x101b65c0 ??$Res_DeserializeBinary@UIGameDecalManager@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x822d7400
 #include "XMLDataLoader.hpp"
@@ -1137,7 +1137,7 @@ template void* TXMLDataLoader::Res_DeserializeText<IGameDecalManager>(TArchive&,
 // FUNCTION: SHH 0x101b6c90 ??$XML_SerializeBinaryOnlyIfNeeded@UIGameDecalManager@@@TXMLDataLoader@@SAXAAUIGameDecalManager@@ABUTFileName@@I@Z // STUB: SHH360 0x822d7500
 // FUNCTION: SHH 0x101b7000 ??$XML_ElementInstanceList@UTDecalTemplate@@UTDecalController@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTDecalController@@AAU?$TArray@PAUTDecalTemplate@@@@H@Z // FUNCTION: SHH360 0x822d8f20
 // FUNCTION: SHH 0x101b71c0 ??$XML_ElementInstanceList@UTDecalTemplate@@UTDecalController@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTDecalController@@AAU?$TArray@PAUTDecalTemplate@@@@H@Z // FUNCTION: SHH360 0x822d8fd0
-// FUNCTION: SHH 0x101b72e0 ??$XML_ElementInstanceList@UTDecalTemplate@@UTDecalController@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTDecalController@@AAU?$TArray@PAUTDecalTemplate@@@@H@Z // STUB: SHH360 0x822d9088
+// FUNCTION: SHH 0x101b72e0 ??$XML_ElementInstanceList@UTDecalTemplate@@UTDecalController@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTDecalController@@AAU?$TArray@PAUTDecalTemplate@@@@H@Z // FUNCTION: SHH360 0x822d9088
 // FUNCTION: SHH 0x101b74c0 ??$XML_ElementInstanceList@UTDecalTemplate@@UTDecalController@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTDecalController@@AAU?$TArray@PAUTDecalTemplate@@@@H@Z // FUNCTION: SHH360 0x822d92b0
 // FUNCTION: SHH 0x101b87b0 ??$SerializeValue@M@TXMLPropNodeLink@@QAEXABM@Z // FUNCTION: SHH360 0x822d0e60
 template void TXMLPropNodeLink::SerializeValue(const float&);
@@ -1154,19 +1154,19 @@ template void TXMLPropNodeLink::SerializeValue(const bool&);
 template void TXMLPropNodeLink::SerializeValue(const TIDString&);
 // FUNCTION: SHH 0x101b9e60 ??$SerializeValue@UTString@@@TXMLPropNodeLink@@QAEXABUTString@@@Z // FUNCTION: SHH360 0x822d1180
 template void TXMLPropNodeLink::SerializeValue(const TString&);
-// FUNCTION: SHH 0x101b9f70 ??$XML_DeserializeBinary@UIGameDecalManager@@@TXMLPropertyArchiveHandler@@QAE_NAAUIGameDecalManager@@AAUTArchive@@@Z // STUB: SHH360 0x822d6c00
+// FUNCTION: SHH 0x101b9f70 ??$XML_DeserializeBinary@UIGameDecalManager@@@TXMLPropertyArchiveHandler@@QAE_NAAUIGameDecalManager@@AAUTArchive@@@Z // FUNCTION: SHH360 0x822d6c00
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<IGameDecalManager>(IGameDecalManager&, TArchive&);
 // FUNCTION: SHH 0x101ba1c0 ??$XML_DeserializeText@UIGameDecalManager@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUIGameDecalManager@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x822d6350
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<IGameDecalManager>(char const*, IGameDecalManager&, TArchive&, int, TSaxParserInterface*);
 // FUNCTION: SHH 0x101ba2f0 ??$XML_SerializeBinary@UIGameDecalManager@@@TXMLPropertyArchiveHandler@@QAE_NAAUIGameDecalManager@@AAUTArchive@@@Z // FUNCTION: SHH360 0x822d6d88
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<IGameDecalManager>(IGameDecalManager&, TArchive&);
-// FUNCTION: SHH 0x101bbd80 ??$Serialize@UIGameDecalManager@@@TXMLPropertyFormatter@@AAEXPBDAAUIGameDecalManager@@AAUTArchive@@@Z // STUB: SHH360 0x822d6418
+// FUNCTION: SHH 0x101bbd80 ??$Serialize@UIGameDecalManager@@@TXMLPropertyFormatter@@AAEXPBDAAUIGameDecalManager@@AAUTArchive@@@Z // FUNCTION: SHH360 0x822d6418
 template void TXMLPropertyFormatter::Serialize<IGameDecalManager>(char const*, IGameDecalManager&, TArchive&);
-// FUNCTION: SHH 0x101bbeb0 ??$XML_DeserializeText@UIGameDecalManager@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUIGameDecalManager@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x822d5538
+// FUNCTION: SHH 0x101bbeb0 ??$XML_DeserializeText@UIGameDecalManager@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUIGameDecalManager@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x822d5538
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<IGameDecalManager>(char const*, IGameDecalManager&, TTextReader&, TSaxParserInterface*);
 // FUNCTION: SHH 0x101bca00 ??$Serialize@UIGameDecalManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUIGameDecalManager@@AAUTArchive@@@Z // FUNCTION: SHH360 0x822d55f8
 template void TXMLPropertyTextStreamWriter::Serialize<IGameDecalManager>(TXMLPropertyFormatter&, char const*, IGameDecalManager&, TArchive&);
-// FUNCTION: SHH 0x101bcb60 ??$Deserialize@UIGameDecalManager@@@TXMLPropertyFormatter@@AAEXPBDAAUIGameDecalManager@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x822d45a8
+// FUNCTION: SHH 0x101bcb60 ??$Deserialize@UIGameDecalManager@@@TXMLPropertyFormatter@@AAEXPBDAAUIGameDecalManager@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x822d45a8
 template void TXMLPropertyFormatter::Deserialize<IGameDecalManager>(char const*, IGameDecalManager&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x101b0000 static ValidateName
 // FUNCTION: SHH 0x101bd180 ??$UninitializedCopy@PAUTLightEffectInfo@@PAU1@@opt@@YAXPAUTLightEffectInfo@@00@Z

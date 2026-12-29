@@ -29,7 +29,7 @@
 
 
 
-void TAIMovementControllerFormationScript::DefineFormation() // FUNCTION: SHH 0x10e0c3d0 // STUB: SHH360 0x82b16ea0
+void TAIMovementControllerFormationScript::DefineFormation() // FUNCTION: SHH 0x10e0c3d0 // FUNCTION: SHH360 0x82b16ea0
 {
 
 
@@ -84,7 +84,7 @@ void TAIMovementControllerFormationScript::DefineFormation() // FUNCTION: SHH 0x
 
 // FUNCTION: SHH 0x10e0c900 // FUNCTION: SHH360 0x82b16d60
 template int TArray<TAIMovementControllerFormationBase::TFormationSector>::Add(const TAIMovementControllerFormationBase::TFormationSector&);
-// FUNCTION: SHH 0x10e0cb10 // STUB: SHH360 0x82b16cb8
+// FUNCTION: SHH 0x10e0cb10 // FUNCTION: SHH360 0x82b16cb8
 template void TArray<TAIMovementControllerFormationBase::TFormationSector>::Expand(int);
 // FUNCTION: SHH 0x10e0cbb0 // FUNCTION: SHH360 0x82b16b30
 template void TArray<TAIMovementControllerFormationBase::TFormationSector>::MoveToNewBuffer();

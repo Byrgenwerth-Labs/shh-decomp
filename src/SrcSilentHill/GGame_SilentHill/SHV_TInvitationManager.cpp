@@ -90,7 +90,7 @@ void TInvitationManager::DisplayTopItem() // FUNCTION: SHH 0x10ea6f00 // STUB: S
 	}
 }
 
-bool TInvitationManager::PushingTheSameTIDTwice(TIDString newmsg) // FUNCTION: SHH 0x10ea7050 // STUB: SHH360 0x82b7f440
+bool TInvitationManager::PushingTheSameTIDTwice(TIDString newmsg) // FUNCTION: SHH 0x10ea7050 // FUNCTION: SHH360 0x82b7f440
 {
 	if (m_msgStack.Length())
 	{
@@ -152,7 +152,7 @@ template void TArray<TInvitation>::SetLength(int, TInvitation const&);
 template TInvitation const& TArray<TInvitation>::At(int) const;
 // FUNCTION: SHH 0x10ea7de0 ?Erase@?$TArray@UTInvitation@@@@QAEXPAUTInvitation@@0@Z // FUNCTION: SHH360 0x82b7ed90
 template void TArray<TInvitation>::Erase(TInvitation*, TInvitation*);
-// FUNCTION: SHH 0x10ea7ee0 ?Expand@?$TArray@UTInvitation@@@@AAEXH@Z // STUB: SHH360 0x82b7f578
+// FUNCTION: SHH 0x10ea7ee0 ?Expand@?$TArray@UTInvitation@@@@AAEXH@Z // FUNCTION: SHH360 0x82b7f578
 template void TArray<TInvitation>::Expand(int);
 // FUNCTION: SHH 0x10ea7f80 ?MoveToNewBuffer@?$TArray@UTInvitation@@@@AAEXXZ // FUNCTION: SHH360 0x82b7f180
 template void TArray<TInvitation>::MoveToNewBuffer();

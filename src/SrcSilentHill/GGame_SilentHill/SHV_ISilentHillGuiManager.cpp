@@ -68,7 +68,7 @@ enum { RESOURCEFLAG_FONT_UNK2000 = 0x2000 };
 
 
 
-namespace _UI { INSTANCE_IMPLEMENT(ISilentHillUIManager, IUIManager) } // FUNCTION: SHH 0x10d53660 // FUNCTION: SHH 0x10d53670 // FUNCTION: SHH 0x10d53680 // FUNCTION: SHH 0x10d53690 // FUNCTION: SHH 0x10d536a0 // FUNCTION: SHH360 0x82a97788 // FUNCTION: SHH360 0x82a97798 // FUNCTION: SHH360 0x82a977a8 // FUNCTION: SHH360 0x82a977b0 // STUB: SHH360 0x82a977c0
+namespace _UI { INSTANCE_IMPLEMENT(ISilentHillUIManager, IUIManager) } // FUNCTION: SHH 0x10d53660 // FUNCTION: SHH 0x10d53670 // FUNCTION: SHH 0x10d53680 // FUNCTION: SHH 0x10d53690 // FUNCTION: SHH 0x10d536a0 // FUNCTION: SHH360 0x82a97788 // FUNCTION: SHH360 0x82a97798 // FUNCTION: SHH360 0x82a977a8 // FUNCTION: SHH360 0x82a977b0 // FUNCTION: SHH360 0x82a977c0
 
 _UI::ISilentHillUIManager::ISilentHillUIManager() // FUNCTION: SHH 0x10d536e0 // FUNCTION: SHH360 0x82a99270
 {
@@ -399,7 +399,7 @@ void _UI::ISilentHillUIManager::SetInspectionMeshOffset(TVector& offset) // FUNC
 }
 
 
-bool _UI::ISilentHillUIManager::IsHudScreenActive() const // FUNCTION: SHH 0x10d54af0 // STUB: SHH360 0x82a97df0
+bool _UI::ISilentHillUIManager::IsHudScreenActive() const // FUNCTION: SHH 0x10d54af0 // FUNCTION: SHH360 0x82a97df0
 {
 	TUIScreen* pScreen = GetScreenList()->GetCurrentScreen();
 
@@ -417,7 +417,7 @@ bool _UI::ISilentHillUIManager::IsHudScreenActive() const // FUNCTION: SHH 0x10d
 
 
 
-namespace _UI { INSTANCE_IMPLEMENT(ISilentHillShellManager, IUIManager) } // FUNCTION: SHH 0x10d54c10 // FUNCTION: SHH 0x10d54c20 // FUNCTION: SHH 0x10d54c30 // FUNCTION: SHH 0x10d54c40 // FUNCTION: SHH 0x10d54c50 // FUNCTION: SHH360 0x82a97ec0 // FUNCTION: SHH360 0x82a97ed0 // FUNCTION: SHH360 0x82a97ee0 // FUNCTION: SHH360 0x82a97ee8 // STUB: SHH360 0x82a97ef8
+namespace _UI { INSTANCE_IMPLEMENT(ISilentHillShellManager, IUIManager) } // FUNCTION: SHH 0x10d54c10 // FUNCTION: SHH 0x10d54c20 // FUNCTION: SHH 0x10d54c30 // FUNCTION: SHH 0x10d54c40 // FUNCTION: SHH 0x10d54c50 // FUNCTION: SHH360 0x82a97ec0 // FUNCTION: SHH360 0x82a97ed0 // FUNCTION: SHH360 0x82a97ee0 // FUNCTION: SHH360 0x82a97ee8 // FUNCTION: SHH360 0x82a97ef8
 
 _UI::ISilentHillShellManager::ISilentHillShellManager() // FUNCTION: SHH 0x10d54c90 // FUNCTION: SHH360 0x82a99448
 {
@@ -643,7 +643,7 @@ _UI::TUISilentHillScriptInterface* _UI::ISilentHillShellManager::GetSilentHillUI
 
 
 
-namespace _UI { INSTANCE_IMPLEMENT(ISilentHillLoadingScreenManager, ILoadingScreenManager) } // FUNCTION: SHH 0x10d55700 // FUNCTION: SHH 0x10d55710 // FUNCTION: SHH 0x10d55720 // FUNCTION: SHH 0x10d55730 // FUNCTION: SHH 0x10d55740 // FUNCTION: SHH360 0x82a985d0 // FUNCTION: SHH360 0x82a985e0 // FUNCTION: SHH360 0x82a985f0 // FUNCTION: SHH360 0x82a985f8 // STUB: SHH360 0x82a98608
+namespace _UI { INSTANCE_IMPLEMENT(ISilentHillLoadingScreenManager, ILoadingScreenManager) } // FUNCTION: SHH 0x10d55700 // FUNCTION: SHH 0x10d55710 // FUNCTION: SHH 0x10d55720 // FUNCTION: SHH 0x10d55730 // FUNCTION: SHH 0x10d55740 // FUNCTION: SHH360 0x82a985d0 // FUNCTION: SHH360 0x82a985e0 // FUNCTION: SHH360 0x82a985f0 // FUNCTION: SHH360 0x82a985f8 // FUNCTION: SHH360 0x82a98608
 
 _UI::ISilentHillLoadingScreenManager::ISilentHillLoadingScreenManager() // FUNCTION: SHH 0x10d55780 // FUNCTION: SHH360 0x82a99640
 {
@@ -755,8 +755,8 @@ _UI::TUISilentHillLoadingScreenScriptInterface* _UI::ISilentHillLoadingScreenMan
 
 // FUNCTION: SHH 0x10d56850 ??_EISilentHillUIManager@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82a992f8
 // FUNCTION: SHH 0x10d569d0 ??_GISilentHillShellManager@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82a994d0
-// FUNCTION: SHH 0x10d56fb0 ??_G?$TScriptDefTemplate@UISilentHillUIManager@_UI@@@@UAEPAXI@Z // STUB: SHH360 0x82a98d68
-// FUNCTION: SHH 0x10d57350 ??_E?$TScriptDefTemplate@UISilentHillShellManager@_UI@@@@UAEPAXI@Z // STUB: SHH360 0x82a98db8
+// FUNCTION: SHH 0x10d56fb0 ??_G?$TScriptDefTemplate@UISilentHillUIManager@_UI@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82a98d68
+// FUNCTION: SHH 0x10d57350 ??_E?$TScriptDefTemplate@UISilentHillShellManager@_UI@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82a98db8
 
 // Explicit instantiations emitted by this unit.
 // FUNCTION: SHH 0x10d56c60 ?CreateInstance@?$TScriptDefTemplate@UISilentHillUIManager@_UI@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82a98a50
@@ -778,7 +778,7 @@ template _UI::TUISilentHillScriptInterface* rtti_cast<_UI::TUISilentHillScriptIn
 template _UI::TUISilentHillLoadingScreenScriptInterface* rtti_cast<_UI::TUISilentHillLoadingScreenScriptInterface>(TRTTI*);
 
 // FUNCTION: SHH 0x10d56b40 ??_GISilentHillLoadingScreenManager@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82a996b8
-// FUNCTION: SHH 0x10d576f0 ??_E?$TScriptDefTemplate@UISilentHillLoadingScreenManager@_UI@@@@UAEPAXI@Z // STUB: SHH360 0x82a98e08
+// FUNCTION: SHH 0x10d576f0 ??_E?$TScriptDefTemplate@UISilentHillLoadingScreenManager@_UI@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82a98e08
 // FUNCTION: SHH 0x10d573a0 ?CreateInstance@?$TScriptDefTemplate@UISilentHillLoadingScreenManager@_UI@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82a98c90
 template IInstance* TScriptDefTemplate<_UI::ISilentHillLoadingScreenManager>::CreateInstance();
 // FUNCTION: SHH 0x10d57520 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillLoadingScreenManager@_UI@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82a99978

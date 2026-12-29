@@ -86,7 +86,7 @@ void TRainParticleSystem::Reset() // FUNCTION: SHH 0x11182a80 // FUNCTION: SHH36
 	pParticle->m_vNext = 0;
 }
 
-TRainParticleSystem::TRainParticleSystem(const unsigned short availableParticles) // FUNCTION: SHH 0x11182b20 // STUB: SHH360 0x829a2688
+TRainParticleSystem::TRainParticleSystem(const unsigned short availableParticles) // FUNCTION: SHH 0x11182b20 // FUNCTION: SHH360 0x829a2688
 {
 	m_numParticlesAllocated = availableParticles;
 	const int partSize = availableParticles * sizeof(TVelocitySpriteParticle);

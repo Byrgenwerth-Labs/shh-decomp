@@ -598,7 +598,7 @@ void TAI::AttemptAIDodge(int index) // FUNCTION: SHH 0x105d1eb0 // FUNCTION: SHH
 
 
 
-void TAI::GenerateDodgeList(TArray<TDodgeEntry*>& dEntries, const TIDString& key) // FUNCTION: SHH 0x105d21b0 // STUB: SHH360 0x825b3740
+void TAI::GenerateDodgeList(TArray<TDodgeEntry*>& dEntries, const TIDString& key) // FUNCTION: SHH 0x105d21b0 // FUNCTION: SHH360 0x825b3740
 {
 	for (int t = 0; t < m_pCharacter->m_script->m_dodgeTable.Length(); ++t)
 	{
@@ -805,14 +805,14 @@ void TAI::AcceptCurrentDodge() // FUNCTION: SHH 0x105d2ef0 // FUNCTION: SHH360 0
 
 
 
-bool TAI::IsButton(int button) const // FUNCTION: SHH 0x105d32a0 // STUB: SHH360 0x825afbc8
+bool TAI::IsButton(int button) const // FUNCTION: SHH 0x105d32a0 // FUNCTION: SHH360 0x825afbc8
 {
 	ASSERTMSG(button >= 0 && button < COMMAND_COUNT, "Bad button");
 	return m_buttonState[button];
 }
 
 
-void TAI::PressButton(int button) // FUNCTION: SHH 0x105d3350 // STUB: SHH360 0x825afc48
+void TAI::PressButton(int button) // FUNCTION: SHH 0x105d3350 // FUNCTION: SHH360 0x825afc48
 {
 	if (m_bDisabled || TGO::AIDisabled())
 		return;
@@ -953,7 +953,7 @@ void TAI::PressStick(float x, float z) // FUNCTION: SHH 0x105d39a0 // FUNCTION: 
 	m_controlZ = z;
 }
 
-void TAI::ClearControls() // FUNCTION: SHH 0x105d3b60 // STUB: SHH360 0x825afec8
+void TAI::ClearControls() // FUNCTION: SHH 0x105d3b60 // FUNCTION: SHH360 0x825afec8
 {
 	for (int i = 0; i < COMMAND_COUNT; ++i)
 		m_buttonState[i] = false;
@@ -1021,7 +1021,7 @@ void TAI::Event_Teleport() // FUNCTION: SHH 0x105d3cc0 // FUNCTION: SHH360 0x825
 	}
 }
 
-void TAI::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0x105d3e20 // STUB: SHH360 0x825b1bb8
+void TAI::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0x105d3e20 // FUNCTION: SHH360 0x825b1bb8
 {
 	IObject* pAttacker = params.m_pAttacker;
 	if (!pAttacker)
@@ -1062,7 +1062,7 @@ void TAI::InformEnteringSequence(const scripting::TSequence* pSequence) // FUNCT
 	}
 }
 
-void TAI::DebugGetInfo(TArray<TString>& dList) // FUNCTION: SHH 0x105d40a0 // STUB: SHH360 0x825b3d38
+void TAI::DebugGetInfo(TArray<TString>& dList) // FUNCTION: SHH 0x105d40a0 // FUNCTION: SHH360 0x825b3d38
 {
 	if (m_bDisabled)
 		dList.Add("AI Disabled For This Character");
@@ -1351,7 +1351,7 @@ ICharacter* TAI::LastEnemy() const // FUNCTION: SHH 0x105d49d0 // FUNCTION: SHH3
 // FUNCTION: SHH 0x105d7170 ??_G?$TArray@PAUTAIStateBase@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825b20c8
 // FUNCTION: SHH 0x105d7230 ??_E?$TArray@PAUTDodgeEntry@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825b2118
 // FUNCTION: SHH 0x105d73c0 ?At@?$TArray@PAUTDodgeEntry@@@@QAEAAPAUTDodgeEntry@@H@Z // FUNCTION: SHH360 0x825b0390
-// FUNCTION: SHH 0x105d74b0 ?Expand@?$TArray@PAUTDodgeEntry@@@@AAEXH@Z // STUB: SHH360 0x825b2af0
+// FUNCTION: SHH 0x105d74b0 ?Expand@?$TArray@PAUTDodgeEntry@@@@AAEXH@Z // FUNCTION: SHH360 0x825b2af0
 // FUNCTION: SHH 0x105d7550 ?MoveToNewBuffer@?$TArray@PAUTDodgeEntry@@@@AAEXXZ // FUNCTION: SHH360 0x825b2168
 // FUNCTION: SHH 0x105d7600 ?SetAllocLength@?$TArray@PAUTDodgeEntry@@@@QAEXH@Z // FUNCTION: SHH360 0x825b2248
 // FUNCTION: SHH 0x105d77b0 ?Allocate@?$TArray@PAUTDodgeEntry@@@@CAPAPAUTDodgeEntry@@H@Z // FUNCTION: SHH360 0x825b0428

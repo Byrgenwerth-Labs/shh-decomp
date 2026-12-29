@@ -330,7 +330,7 @@ template TArray<TXMLCustomField>::TArray(TArray<TXMLCustomField> const&);
 template TArray<TXMLCustomField>& TArray<TXMLCustomField>::operator=(TArray<TXMLCustomField> const&);
 // FUNCTION: SHH 0x105f3050 ?Add@?$TArray@UTXMLCustomField@@@@QAEHABUTXMLCustomField@@@Z // FUNCTION: SHH360 0x825c5b40
 template int TArray<TXMLCustomField>::Add(TXMLCustomField const&);
-// FUNCTION: SHH 0x105f3390 ?Expand@?$TArray@UTXMLCustomField@@@@AAEXH@Z // STUB: SHH360 0x825c57d0
+// FUNCTION: SHH 0x105f3390 ?Expand@?$TArray@UTXMLCustomField@@@@AAEXH@Z // FUNCTION: SHH360 0x825c57d0
 template void TArray<TXMLCustomField>::Expand(int);
 // FUNCTION: SHH 0x105f3430 ?MoveToNewBuffer@?$TArray@UTXMLCustomField@@@@AAEXXZ // FUNCTION: SHH360 0x825c5000
 template void TArray<TXMLCustomField>::MoveToNewBuffer();
@@ -369,7 +369,7 @@ template int TArray<TEventConfidenceEffect>::Add(TEventConfidenceEffect const&);
 template void TArray<TEventConfidenceEffect>::Erase(TEventConfidenceEffect*, TEventConfidenceEffect*);
 // FUNCTION: SHH 0x105f1770 ??$Destroy@PAUTEventConfidenceEffect@@@opt@@YAXPAUTEventConfidenceEffect@@0@Z // FUNCTION: SHH360 0x825c43a8
 template void opt::Destroy<TEventConfidenceEffect*>(TEventConfidenceEffect*, TEventConfidenceEffect*);
-// FUNCTION: SHH 0x105f2d40 ?Expand@?$TArray@UTEventConfidenceEffect@@@@AAEXH@Z // STUB: SHH360 0x825c5710
+// FUNCTION: SHH 0x105f2d40 ?Expand@?$TArray@UTEventConfidenceEffect@@@@AAEXH@Z // FUNCTION: SHH360 0x825c5710
 template void TArray<TEventConfidenceEffect>::Expand(int);
 // FUNCTION: SHH 0x105f2de0 ?MoveToNewBuffer@?$TArray@UTEventConfidenceEffect@@@@AAEXXZ // FUNCTION: SHH360 0x825c4f70
 template void TArray<TEventConfidenceEffect>::MoveToNewBuffer();
@@ -403,7 +403,7 @@ template int TArray<TMovementControllerEntry>::Add(TMovementControllerEntry cons
 template void TArray<TMovementControllerEntry>::Erase(TMovementControllerEntry*, TMovementControllerEntry*);
 // FUNCTION: SHH 0x105f1ce0 ??$Destroy@PAUTMovementControllerEntry@@@opt@@YAXPAUTMovementControllerEntry@@0@Z // FUNCTION: SHH360 0x825c6408
 template void opt::Destroy<TMovementControllerEntry*>(TMovementControllerEntry*, TMovementControllerEntry*);
-// FUNCTION: SHH 0x105f34f0 ?Expand@?$TArray@UTMovementControllerEntry@@@@AAEXH@Z // STUB: SHH360 0x825c7298
+// FUNCTION: SHH 0x105f34f0 ?Expand@?$TArray@UTMovementControllerEntry@@@@AAEXH@Z // FUNCTION: SHH360 0x825c7298
 template void TArray<TMovementControllerEntry>::Expand(int);
 // FUNCTION: SHH 0x105f3590 ?MoveToNewBuffer@?$TArray@UTMovementControllerEntry@@@@AAEXXZ // FUNCTION: SHH360 0x825c70d8
 template void TArray<TMovementControllerEntry>::MoveToNewBuffer();
@@ -433,7 +433,7 @@ template void TArray<EAIStance>::Reset();
 template void TArray<EAIStance>::Add(TArray<EAIStance> const&);
 // FUNCTION: SHH 0x105f1ea0 ?Erase@?$TArray@W4EAIStance@@@@QAEXPAW4EAIStance@@0@Z // FUNCTION: SHH360 0x825c4470
 template void TArray<EAIStance>::Erase(EAIStance*, EAIStance*);
-// FUNCTION: SHH 0x105f1fa0 ?Expand@?$TArray@W4EAIStance@@@@AAEXH@Z // STUB: SHH360 0x825c55a8
+// FUNCTION: SHH 0x105f1fa0 ?Expand@?$TArray@W4EAIStance@@@@AAEXH@Z // FUNCTION: SHH360 0x825c55a8
 template void TArray<EAIStance>::Expand(int);
 // FUNCTION: SHH 0x105f2040 ?MoveToNewBuffer@?$TArray@W4EAIStance@@@@AAEXXZ // FUNCTION: SHH360 0x825c4e40
 template void TArray<EAIStance>::MoveToNewBuffer();
@@ -463,7 +463,7 @@ template void TArray<EAISensorType>::Reset();
 template void TArray<EAISensorType>::Add(TArray<EAISensorType> const&);
 // FUNCTION: SHH 0x105f2270 ?Erase@?$TArray@W4EAISensorType@@@@QAEXPAW4EAISensorType@@0@Z // FUNCTION: SHH360 0x825c4580
 template void TArray<EAISensorType>::Erase(EAISensorType*, EAISensorType*);
-// FUNCTION: SHH 0x105f2370 ?Expand@?$TArray@W4EAISensorType@@@@AAEXH@Z // STUB: SHH360 0x825c5650
+// FUNCTION: SHH 0x105f2370 ?Expand@?$TArray@W4EAISensorType@@@@AAEXH@Z // FUNCTION: SHH360 0x825c5650
 template void TArray<EAISensorType>::Expand(int);
 // FUNCTION: SHH 0x105f2410 ?MoveToNewBuffer@?$TArray@W4EAISensorType@@@@AAEXXZ // FUNCTION: SHH360 0x825c4ed8
 template void TArray<EAISensorType>::MoveToNewBuffer();

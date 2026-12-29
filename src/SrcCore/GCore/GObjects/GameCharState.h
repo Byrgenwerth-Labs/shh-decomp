@@ -77,7 +77,7 @@ struct TCharState
 	void GetSequenceTime(float& time) const;
 	void GetSequenceLength(float& time) const;
 	bool IsInSequence(const TString&) const;
-	bool IsInSequence(const TIDString name) const { return pCurrentSequence->GetIdsName() == name; } // FUNCTION: SHH 0x1053ab30 // STUB: SHH360 0x8252fce0
+	bool IsInSequence(const TIDString name) const { return pCurrentSequence->GetIdsName() == name; } // FUNCTION: SHH 0x1053ab30 // FUNCTION: SHH360 0x8252fce0
 	void ExecuteScript(const TIDString& ScriptName, void* pData);
 	const TBitField<96>& CurCategoryWithOverrides() const { return m_curSeqCategoryWithOverrides; }
 	bool IsCurCategory(const TBitField<96>& seq) const { return m_curSeqCategoryWithOverrides.IsSet(seq); }

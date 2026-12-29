@@ -181,7 +181,7 @@ void TCharacterInventorySilentHill::PackAll(bool bDropUnPackable) // FUNCTION: S
 }
 
 
-bool TCharacterInventorySilentHill::IsHeldItem_NeedRemove(IPickup* aboutToEquip) const // FUNCTION: SHH 0x10dd6c50 // STUB: SHH360 0x82aedcf8
+bool TCharacterInventorySilentHill::IsHeldItem_NeedRemove(IPickup* aboutToEquip) const // FUNCTION: SHH 0x10dd6c50 // FUNCTION: SHH360 0x82aedcf8
 {
 	bool doRemoveHeldItem = true;
 

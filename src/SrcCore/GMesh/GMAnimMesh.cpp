@@ -585,7 +585,7 @@ void TGMAnimMesh::HandleStreamingUnload() // FUNCTION: SHH 0x10bef470 // FUNCTIO
 #include "GMMeshSpec.h"
 #include "../../Slayer/Engine/eGraphics/Geometry/rndModel.h"
 inline void Error(const TErrorString& msg) { TCriticalSectionLocker lock(TCriticalSection::StdCriticalSection(STD_CRITSEC_GLOBAL)); IStandard->base.pError(msg.GetBuffer()); }
-bool TGMAnimMesh::LoadSkeletonModel(const TGMMeshSpec& spec) // FUNCTION: SHH 0x10bef490 // STUB: SHH360 0x82e90c08
+bool TGMAnimMesh::LoadSkeletonModel(const TGMMeshSpec& spec) // FUNCTION: SHH 0x10bef490 // FUNCTION: SHH360 0x82e90c08
 {
 	if (!m_pModel.IsPtrValid())
 	{
@@ -629,7 +629,7 @@ void TGMAnimMesh::AllocateSlots(int slot) // FUNCTION: SHH 0x10bef7d0 // FUNCTIO
 }
 #include "../../Slayer/Engine/eGraphics/Geometry/rndModel.h"
 
-void TGMAnimMesh::RegisterBoneGroup(int slot, const char* boneGroupName) // FUNCTION: SHH 0x10bef880 // STUB: SHH360 0x82e91c00
+void TGMAnimMesh::RegisterBoneGroup(int slot, const char* boneGroupName) // FUNCTION: SHH 0x10bef880 // FUNCTION: SHH360 0x82e91c00
 {
 	AllocateSlots(slot);
 	TAnimationAPI::AttachBoneGroup(boneGroupName, GetSkelInst(), TString(m_pModel->GetName()));
@@ -992,7 +992,7 @@ void TGMAnimMesh::Update_Base(const TMatrix4& modelToWorld, float elapsed, float
 #include "../GCore/GObjects/IObject.h"
 #include "../GCore/GObjects/ICameraControl.h"
 
-void TGMAnimMesh::Render_Debug() // FUNCTION: SHH 0x10bf1a90 // STUB: SHH360 0x82e8ef38
+void TGMAnimMesh::Render_Debug() // FUNCTION: SHH 0x10bf1a90 // FUNCTION: SHH360 0x82e8ef38
 {
 
 
@@ -2013,7 +2013,7 @@ template void TArray<TAnimSlot>::OnHeapReset();
 template void TArray<TAnimSlot>::SetLength(int, TAnimSlot const&);
 // FUNCTION: SHH 0x10bfab10 ??1?$TArray@UTAnimationRep@TAnimationAPI@@@@UAE@XZ
 template TArray<TAnimationAPI::TAnimationRep>::~TArray();
-// FUNCTION: SHH 0x10bfac90 ?Expand@?$TArray@UTAccumulatedMatrixData@TGMMesh@@@@AAEXH@Z // STUB: SHH360 0x82e914b8
+// FUNCTION: SHH 0x10bfac90 ?Expand@?$TArray@UTAccumulatedMatrixData@TGMMesh@@@@AAEXH@Z // FUNCTION: SHH360 0x82e914b8
 template void TArray<TGMMesh::TAccumulatedMatrixData>::Expand(int);
 // FUNCTION: SHH 0x10bfad30 ?MoveToNewBuffer@?$TArray@UTAccumulatedMatrixData@TGMMesh@@@@AAEXXZ // FUNCTION: SHH360 0x82e90df0
 template void TArray<TGMMesh::TAccumulatedMatrixData>::MoveToNewBuffer();
@@ -2029,7 +2029,7 @@ template void opt::Destroy<TAnimationAPI::TAnimationRep*>(TAnimationAPI::TAnimat
 template TCBoneAnimTarget const& TArray<TCBoneAnimTarget>::At(int)const ;
 // FUNCTION: SHH 0x10bfb180 ?Erase@?$TArray@UTAnimSlot@@@@QAEXPAUTAnimSlot@@0@Z // FUNCTION: SHH360 0x82e8fe58
 template void TArray<TAnimSlot>::Erase(TAnimSlot*, TAnimSlot*);
-// FUNCTION: SHH 0x10bfb290 ?Expand@?$TArray@UTAnimSlot@@@@AAEXH@Z // STUB: SHH360 0x82e90e90
+// FUNCTION: SHH 0x10bfb290 ?Expand@?$TArray@UTAnimSlot@@@@AAEXH@Z // FUNCTION: SHH360 0x82e90e90
 template void TArray<TAnimSlot>::Expand(int);
 // FUNCTION: SHH 0x10bfb330 ??4TAnimSlot@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82e8e0b0
 // FUNCTION: SHH 0x10bfb4a0 ?SetAllocLength@?$TArray@UTAccumulatedMatrixData@TGMMesh@@@@QAEXH@Z // FUNCTION: SHH360 0x82e90f38
@@ -2111,7 +2111,7 @@ void TGMAnimMesh::UpdateSkeletonMatrixArray(const TMatrix4& World) // FUNCTION: 
 { if (m_pSkeletonState && m_pSkeletonState->GetInstanceData() && m_pModel.IsPtrValid() && m_pModel.IsResourceValid() && m_pModel->GetBoneMatrices() && m_pModel->GetBoneData()) TAnimationAPI::Skel_UpdateMatrixArray(m_pSkeletonState->GetInstanceData(), World, m_pModel->GetBoneMatrices());
 }
 
-void TGMAnimMesh::RemapSkeleton() // FUNCTION: SHH 0x10bf6c10 // STUB: SHH360 0x82e8e9d8
+void TGMAnimMesh::RemapSkeleton() // FUNCTION: SHH 0x10bf6c10 // FUNCTION: SHH360 0x82e8e9d8
 {
 	if (m_pModel.IsPtrValid() && m_pModel->GetBoneData())
 	{

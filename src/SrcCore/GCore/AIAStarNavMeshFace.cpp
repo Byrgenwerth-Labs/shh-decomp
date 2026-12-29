@@ -698,7 +698,7 @@ template TAIAStarNodeNavMeshFace& TArray<TAIAStarNodeNavMeshFace>::At(int);
 template TAIAStarNodeNavMeshFace const& TArray<TAIAStarNodeNavMeshFace>::At(int) const;
 // FUNCTION: SHH 0x105df080 ?Erase@?$TArray@UTAIAStarNodeNavMeshFace@@@@QAEXPAUTAIAStarNodeNavMeshFace@@0@Z // FUNCTION: SHH360 0x825b8518
 template void TArray<TAIAStarNodeNavMeshFace>::Erase(TAIAStarNodeNavMeshFace*, TAIAStarNodeNavMeshFace*);
-// FUNCTION: SHH 0x105df1d0 ?Expand@?$TArray@UTAIAStarNodeNavMeshFace@@@@AAEXH@Z // STUB: SHH360 0x825b94c8
+// FUNCTION: SHH 0x105df1d0 ?Expand@?$TArray@UTAIAStarNodeNavMeshFace@@@@AAEXH@Z // FUNCTION: SHH360 0x825b94c8
 template void TArray<TAIAStarNodeNavMeshFace>::Expand(int);
 // FUNCTION: SHH 0x105df270 ?SetAllocLength@?$TArray@UTAIAStarNodeNavMeshFace@@@@QAEXH@Z // FUNCTION: SHH360 0x825b93d0
 template void TArray<TAIAStarNodeNavMeshFace>::SetAllocLength(int);

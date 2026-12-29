@@ -251,7 +251,7 @@ bool IInvestigationFocusState::SerializePersistentData(TArchive& aArchive) // FU
 template int TArray<TBlurJitter>::Add(TBlurJitter const&);
 // FUNCTION: SHH 0x10e76050 ?At@?$TArray@UTBlurJitter@@@@QAEAAUTBlurJitter@@H@Z // FUNCTION: SHH360 0x82b5d150
 template TBlurJitter& TArray<TBlurJitter>::At(int);
-// FUNCTION: SHH 0x10e76150 ?Expand@?$TArray@UTBlurJitter@@@@AAEXH@Z // STUB: SHH360 0x82b5e3f0
+// FUNCTION: SHH 0x10e76150 ?Expand@?$TArray@UTBlurJitter@@@@AAEXH@Z // FUNCTION: SHH360 0x82b5e3f0
 template void TArray<TBlurJitter>::Expand(int);
 // FUNCTION: SHH 0x10e761f0 ?MoveToNewBuffer@?$TArray@UTBlurJitter@@@@AAEXXZ // FUNCTION: SHH360 0x82b5dc80
 template void TArray<TBlurJitter>::MoveToNewBuffer();

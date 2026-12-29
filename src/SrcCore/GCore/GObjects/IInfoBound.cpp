@@ -15,7 +15,7 @@
 
 
 
-INSTANCE_IMPLEMENT(IInfoBound, ITriggerBound) // FUNCTION: SHH 0x1035b2c0 // FUNCTION: SHH 0x1035b2d0 // FUNCTION: SHH 0x1035b2e0 // FUNCTION: SHH 0x1035b2f0 // FUNCTION: SHH 0x1035b300 // FUNCTION: SHH360 0x82417040 // FUNCTION: SHH360 0x82417050 // FUNCTION: SHH360 0x82417060 // FUNCTION: SHH360 0x82417068 // STUB: SHH360 0x82417078
+INSTANCE_IMPLEMENT(IInfoBound, ITriggerBound) // FUNCTION: SHH 0x1035b2c0 // FUNCTION: SHH 0x1035b2d0 // FUNCTION: SHH 0x1035b2e0 // FUNCTION: SHH 0x1035b2f0 // FUNCTION: SHH 0x1035b300 // FUNCTION: SHH360 0x82417040 // FUNCTION: SHH360 0x82417050 // FUNCTION: SHH360 0x82417060 // FUNCTION: SHH360 0x82417068 // FUNCTION: SHH360 0x82417078
 
 // GLOBAL: SHH 0x118e4058
 const char* g_dInfoBoundDesc[] =
@@ -162,7 +162,7 @@ void IInfoBound::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUNCT
 
 
 
-bool IInfoBound::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x1035b890 // STUB: SHH360 0x82417b88
+bool IInfoBound::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x1035b890 // FUNCTION: SHH360 0x82417b88
 {
 	Parent::GetDebugWatchInfo(dList, mode, worldOrigin);
 
@@ -182,4 +182,4 @@ bool IInfoBound::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode,
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1035bde0 ??_EIInfoBound@@UAEPAXI@Z // FUNCTION: SHH360 0x824176d8
-// FUNCTION: SHH 0x1035c260 ??_E?$TScriptDefTemplate@UIInfoBound@@@@UAEPAXI@Z // STUB: SHH360 0x824173f8
+// FUNCTION: SHH 0x1035c260 ??_E?$TScriptDefTemplate@UIInfoBound@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824173f8

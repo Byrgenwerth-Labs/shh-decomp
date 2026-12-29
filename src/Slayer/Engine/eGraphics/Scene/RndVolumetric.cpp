@@ -44,7 +44,7 @@ TRndVolumetric::TRndVolumetric() : m_shineDirection(0.0f, 0.0f, 1.0f) // FUNCTIO
 
 
 
-TRndVolumetric::~TRndVolumetric() // FUNCTION: SHH 0x110fecc0 // STUB: SHH360 0x82923a50
+TRndVolumetric::~TRndVolumetric() // FUNCTION: SHH 0x110fecc0 // FUNCTION: SHH360 0x82923a50
 {
 	m_pIMMGeometry->MarkForDeletion();
 	m_pIMMGeometry = 0;
@@ -52,7 +52,7 @@ TRndVolumetric::~TRndVolumetric() // FUNCTION: SHH 0x110fecc0 // STUB: SHH360 0x
 
 
 
-void TRndVolumetric::OnMapUnload() // FUNCTION: SHH 0x110fed60 // STUB: SHH360 0x82923990
+void TRndVolumetric::OnMapUnload() // FUNCTION: SHH 0x110fed60 // FUNCTION: SHH360 0x82923990
 {
 	if (s_pVtxFormat)
 	{
@@ -240,14 +240,14 @@ void TRndVolumetric::PrepareRender() // FUNCTION: SHH 0x110ff290 // STUB: SHH360
 
 
 
-void TRndVolumetric::Construct() // FUNCTION: SHH 0x110ff300 // STUB: SHH360 0x82924338
+void TRndVolumetric::Construct() // FUNCTION: SHH 0x110ff300 // FUNCTION: SHH360 0x82924338
 {
 	ConstructIMMGeometry();
 }
 
 
 
-void TRndVolumetric::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110ff320 // STUB: SHH360 0x82924340
+void TRndVolumetric::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110ff320 // FUNCTION: SHH360 0x82924340
 {
 	TRndConvexHull::LoadFromArchive(archive);
 	m_memoryOwned |= 0x2;
@@ -305,4 +305,4 @@ void TRndVolumetric::LoadFromArchive(TArchive& archive) // FUNCTION: SHH 0x110ff
 
 
 
-// FUNCTION: SHH 0x110ff710 // STUB: SHH360 0x82924678
+// FUNCTION: SHH 0x110ff710 // FUNCTION: SHH360 0x82924678

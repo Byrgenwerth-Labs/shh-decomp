@@ -123,7 +123,7 @@ struct TXMLCustomField
 struct TXMLCustomFieldContainer
 {
 	TArray<TXMLCustomField> dFields;
-	void XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x106521e0 // STUB: SHH360 0x8260b3f8
+	void XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x106521e0 // FUNCTION: SHH360 0x8260b3f8
 	{
 		f.XML_ElementList("CustomField", dFields, INT_MAX);
 		if (f.XML_IsReading())

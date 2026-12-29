@@ -619,7 +619,7 @@ bool physics::tests::CylinderTrace(TWorldTraceOutput& output, const TVector& fro
 template void TArray<physics::tests::TWorldTraceOutput>::Clear();
 // FUNCTION: SHH 0x10f823b0 ?Add@?$TArray@UTWorldTraceOutput@tests@physics@@@@QAEHABUTWorldTraceOutput@tests@physics@@@Z // FUNCTION: SHH360 0x829b4dc0
 template int TArray<physics::tests::TWorldTraceOutput>::Add(physics::tests::TWorldTraceOutput const&);
-// FUNCTION: SHH 0x10f82780 ?Expand@?$TArray@UTWorldTraceOutput@tests@physics@@@@AAEXH@Z // STUB: SHH360 0x829b4d18
+// FUNCTION: SHH 0x10f82780 ?Expand@?$TArray@UTWorldTraceOutput@tests@physics@@@@AAEXH@Z // FUNCTION: SHH360 0x829b4d18
 template void TArray<physics::tests::TWorldTraceOutput>::Expand(int);
 // FUNCTION: SHH 0x10f82820 ?MoveToNewBuffer@?$TArray@UTWorldTraceOutput@tests@physics@@@@AAEXXZ // FUNCTION: SHH360 0x829b4b58
 template void TArray<physics::tests::TWorldTraceOutput>::MoveToNewBuffer();

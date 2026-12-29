@@ -382,7 +382,7 @@ bool char_script_Needler::Script_ExecuteScript(const TIDString& ScriptName, void
 
 
 }
-void char_script_Needler::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x109f6aa0 // STUB: SHH360 0x82d45e30
+void char_script_Needler::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x109f6aa0 // FUNCTION: SHH360 0x82d45e30
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Needler);
 	if (damageType == TIDStringLiteral("Undetermined"))

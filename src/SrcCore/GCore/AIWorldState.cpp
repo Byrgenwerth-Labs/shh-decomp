@@ -489,7 +489,7 @@ void TAIWorldState::DebugText(TString& text) // FUNCTION: SHH 0x1061ff70 // FUNC
 // FUNCTION: SHH 0x106207e0 ?At@?$TArray@UTAIWorldStateProperty@@@@QAEAAUTAIWorldStateProperty@@H@Z // FUNCTION: SHH360 0x825e5da0
 // FUNCTION: SHH 0x106208d0 ?At@?$TArray@UTAIWorldStateProperty@@@@QBEABUTAIWorldStateProperty@@H@Z // FUNCTION: SHH360 0x825e5e30
 // FUNCTION: SHH 0x106209c0 ?Erase@?$TArray@UTAIWorldStateProperty@@@@QAEXPAUTAIWorldStateProperty@@0@Z // FUNCTION: SHH360 0x825e6d30
-// FUNCTION: SHH 0x10620ae0 ?Expand@?$TArray@UTAIWorldStateProperty@@@@AAEXH@Z // STUB: SHH360 0x825e71b8
+// FUNCTION: SHH 0x10620ae0 ?Expand@?$TArray@UTAIWorldStateProperty@@@@AAEXH@Z // FUNCTION: SHH360 0x825e71b8
 // FUNCTION: SHH 0x10620b80 ?SetAllocLength@?$TArray@UTAIWorldStateProperty@@@@QAEXH@Z // FUNCTION: SHH360 0x825e7098
 // FUNCTION: SHH 0x10620ce0 ?Allocate@?$TArray@UTAIWorldStateProperty@@@@CAPAUTAIWorldStateProperty@@H@Z // FUNCTION: SHH360 0x825e5f20
 

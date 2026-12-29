@@ -210,7 +210,7 @@ bool scripting::TScriptCharacter::Phys_IsActive() // FUNCTION: SHH 0x105c8de0 //
 // FUNCTION: SHH 0x105c94b0 ??$rtti_cast@UITriggerActivate@@@@YAPAUITriggerActivate@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x825aa5b0
 // FUNCTION: SHH 0x105c9520 ??0TRule_WallSplat@TCharScript_Navigation@@QAE@ABU01@@Z // FUNCTION: SHH360 0x825aa3c0
 // FUNCTION: SHH 0x105c9670 ?Insert@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@QAEPAUTRule_WallSplat@TCharScript_Navigation@@PAU23@ABU23@@Z // FUNCTION: SHH360 0x825aadf8
-// FUNCTION: SHH 0x105c99c0 ?Expand@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@AAEXH@Z // STUB: SHH360 0x825aac10
+// FUNCTION: SHH 0x105c99c0 ?Expand@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@AAEXH@Z // FUNCTION: SHH360 0x825aac10
 // FUNCTION: SHH 0x105c9a60 ?MoveToNewBuffer@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@AAEXXZ // FUNCTION: SHH360 0x825aaa60
 // FUNCTION: SHH 0x105c9ae0 ?SetAllocLength@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@QAEXH@Z // FUNCTION: SHH360 0x825aaaf0
 // FUNCTION: SHH 0x105c9c50 ?Allocate@?$TArray@UTRule_WallSplat@TCharScript_Navigation@@@@CAPAUTRule_WallSplat@TCharScript_Navigation@@H@Z // FUNCTION: SHH360 0x825aa498

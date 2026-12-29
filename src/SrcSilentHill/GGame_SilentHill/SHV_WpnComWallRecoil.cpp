@@ -102,7 +102,7 @@ template TArray<TWeaponRecoilData>::~TArray();
 template void TArray<TWeaponRecoilData>::OnHeapSwitch();
 // FUNCTION: SHH 0x10ee99f0 ?OnHeapReset@?$TArray@UTWeaponRecoilData@@@@UAEXXZ // FUNCTION: SHH360 0x82ba9c88
 template void TArray<TWeaponRecoilData>::OnHeapReset();
-// FUNCTION: SHH 0x10ee9ac0 ??$XML_ElementList@UTWeaponRecoilData@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTWeaponRecoilData@@@@H@Z // STUB: SHH360 0x82baaad8
+// FUNCTION: SHH 0x10ee9ac0 ??$XML_ElementList@UTWeaponRecoilData@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTWeaponRecoilData@@@@H@Z // FUNCTION: SHH360 0x82baaad8
 template void TXMLPropertyFormatter::XML_ElementList<TWeaponRecoilData>(const char*, TArray<TWeaponRecoilData>&, int);
 // FUNCTION: SHH 0x10ee9d00 ?At@?$TArray@UTWeaponRecoilData@@@@QAEAAUTWeaponRecoilData@@H@Z // FUNCTION: SHH360 0x82ba9248
 template TWeaponRecoilData& TArray<TWeaponRecoilData>::At(int);
@@ -116,7 +116,7 @@ template int TArray<TWeaponRecoilData>::Add(TWeaponRecoilData const&);
 template void TArray<TWeaponRecoilData>::Erase(TWeaponRecoilData*, TWeaponRecoilData*);
 // FUNCTION: SHH 0x10eea8c0 ?SetAllocLength@?$TArray@UTWeaponRecoilData@@@@QAEXH@Z // FUNCTION: SHH360 0x82ba9d68
 template void TArray<TWeaponRecoilData>::SetAllocLength(int);
-// FUNCTION: SHH 0x10eeaa30 ?Expand@?$TArray@UTWeaponRecoilData@@@@AAEXH@Z // STUB: SHH360 0x82ba9e60
+// FUNCTION: SHH 0x10eeaa30 ?Expand@?$TArray@UTWeaponRecoilData@@@@AAEXH@Z // FUNCTION: SHH360 0x82ba9e60
 template void TArray<TWeaponRecoilData>::Expand(int);
 // FUNCTION: SHH 0x10eeaad0 ?Allocate@?$TArray@UTWeaponRecoilData@@@@CAPAUTWeaponRecoilData@@H@Z // FUNCTION: SHH360 0x82ba9460
 template TWeaponRecoilData* TArray<TWeaponRecoilData>::Allocate(int);
@@ -127,7 +127,7 @@ template void TArray<TWeaponRecoilData>::MoveToNewBuffer();
 template void TXMLPropertyTextStreamReader::XML_ElementList<TWeaponRecoilData>(TXMLPropertyFormatter&, char const*, TArray<TWeaponRecoilData>&, int);
 // FUNCTION: SHH 0x10eea060 ??$XML_ElementList@UTWeaponRecoilData@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTWeaponRecoilData@@@@H@Z // FUNCTION: SHH360 0x82baa678
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TWeaponRecoilData>(TXMLPropertyFormatter&, char const*, TArray<TWeaponRecoilData>&, int);
-// FUNCTION: SHH 0x10eea1b0 ??$XML_ElementList@UTWeaponRecoilData@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTWeaponRecoilData@@@@H@Z // STUB: SHH360 0x82baa7c8
+// FUNCTION: SHH 0x10eea1b0 ??$XML_ElementList@UTWeaponRecoilData@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTWeaponRecoilData@@@@H@Z // FUNCTION: SHH360 0x82baa7c8
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TWeaponRecoilData>(TXMLPropertyFormatter&, char const*, TArray<TWeaponRecoilData>&, int);
 
 // Compiler-generated in this object:

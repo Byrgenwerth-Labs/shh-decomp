@@ -471,13 +471,13 @@ class hkpPhysicsSystem;
 // FUNCTION: SHH 0x10f7bee0 ?Add@?$TArray@PAUTCollisionRep@physics@@@@QAEHABQAUTCollisionRep@physics@@@Z // FUNCTION: SHH360 0x829b0f80
 // FUNCTION: SHH 0x10f7c0c0 ?At@?$TArray@PAUTPhantom@physics@@@@QAEAAPAUTPhantom@physics@@H@Z // FUNCTION: SHH360 0x829aed50
 // FUNCTION: SHH 0x10f7c1b0 ?Erase@?$TArray@PAUTPhantom@physics@@@@QAEXPAPAUTPhantom@physics@@0@Z // FUNCTION: SHH360 0x829aff68
-// FUNCTION: SHH 0x10f7c290 ?Expand@?$TArray@PAUTPhantom@physics@@@@AAEXH@Z // STUB: SHH360 0x829b0930
+// FUNCTION: SHH 0x10f7c290 ?Expand@?$TArray@PAUTPhantom@physics@@@@AAEXH@Z // FUNCTION: SHH360 0x829b0930
 // FUNCTION: SHH 0x10f7c330 ?MoveToNewBuffer@?$TArray@PAUTPhantom@physics@@@@AAEXXZ // FUNCTION: SHH360 0x829b0010
 // FUNCTION: SHH 0x10f7c3e0 ?At@?$TArray@PAUTConstraint@physics@@@@QAEAAPAUTConstraint@physics@@H@Z // FUNCTION: SHH360 0x829aedf8
-// FUNCTION: SHH 0x10f7c4d0 ?Expand@?$TArray@PAUTConstraint@physics@@@@AAEXH@Z // STUB: SHH360 0x829b09d8
+// FUNCTION: SHH 0x10f7c4d0 ?Expand@?$TArray@PAUTConstraint@physics@@@@AAEXH@Z // FUNCTION: SHH360 0x829b09d8
 // FUNCTION: SHH 0x10f7c570 ?MoveToNewBuffer@?$TArray@PAUTConstraint@physics@@@@AAEXXZ // FUNCTION: SHH360 0x829b00a0
 // FUNCTION: SHH 0x10f7c620 ?At@?$TArray@PAVhkpPhysicsSystem@@@@QBEABQAVhkpPhysicsSystem@@H@Z // FUNCTION: SHH360 0x829aee80
-// FUNCTION: SHH 0x10f7c710 ?Expand@?$TArray@PAUTCollisionRep@physics@@@@AAEXH@Z // STUB: SHH360 0x829b0a80
+// FUNCTION: SHH 0x10f7c710 ?Expand@?$TArray@PAUTCollisionRep@physics@@@@AAEXH@Z // FUNCTION: SHH360 0x829b0a80
 // FUNCTION: SHH 0x10f7c7b0 ?MoveToNewBuffer@?$TArray@PAUTCollisionRep@physics@@@@AAEXXZ // FUNCTION: SHH360 0x829b0130
 // FUNCTION: SHH 0x10f7c860 ?SetAllocLength@?$TArray@PAUTPhantom@physics@@@@QAEXH@Z // FUNCTION: SHH360 0x829b01c0
 // FUNCTION: SHH 0x10f7ca10 ?Allocate@?$TArray@PAUTPhantom@physics@@@@CAPAPAUTPhantom@physics@@H@Z // FUNCTION: SHH360 0x829aef08

@@ -88,7 +88,7 @@ void TAIActionRushEnemy::InitAction(TAIDB_ActionRecord* pActionRecord) // FUNCTI
 
 
 
-void TAIActionRushEnemy::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067e6a0 // STUB: SHH360 0x8262d730
+void TAIActionRushEnemy::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x1067e6a0 // FUNCTION: SHH360 0x8262d730
 {
 	pAI->UpdateStalkTarget(pAI->GetBrain()->Get_TargetObject());
 

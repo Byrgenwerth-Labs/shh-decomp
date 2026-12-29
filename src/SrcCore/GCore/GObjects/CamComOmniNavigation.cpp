@@ -487,7 +487,7 @@ void TCamComOmniNavigation::AdjustMatrix(const TMatrix4& newMatrix, bool bForceU
 
 
 
-void TCamComOmniNavigation::UpdatePlayerMat() // FUNCTION: SHH 0x10829590 // STUB: SHH360 0x8275db68
+void TCamComOmniNavigation::UpdatePlayerMat() // FUNCTION: SHH 0x10829590 // FUNCTION: SHH360 0x8275db68
 {
 	ICharacter* pCharacter = GetCharTarget();
 	if (pCharacter)

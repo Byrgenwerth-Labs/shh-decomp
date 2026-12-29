@@ -44,7 +44,7 @@ void _UI::TUICreditsScript::PreCache() // FUNCTION: SHH 0x10d8cd10 // FUNCTION: 
 {
 	IStandard->base.pIF->pRes->PreCache("SHVcredits", RESOURCETYPE_STANDARDTEXT, 0);
 }
-void _UI::TUICreditsScript::OnMapUnload() // FUNCTION: SHH 0x10d8cd80 // STUB: SHH360 0x82ac2fe0
+void _UI::TUICreditsScript::OnMapUnload() // FUNCTION: SHH 0x10d8cd80 // FUNCTION: SHH360 0x82ac2fe0
 {
 	if (TManager_SilentHill::GameMode() == GAMEMODE_Game)
 	{

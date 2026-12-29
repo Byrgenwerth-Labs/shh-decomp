@@ -82,7 +82,7 @@ void ResetScriptFlags(unsigned int& flags) // FUNCTION: SHH 0x10566990 // FUNCTI
 }
 
 
-void ICharacter::UpdateDistanceToGround() // FUNCTION: SHH 0x105669c0 // STUB: SHH360 0x8256b290
+void ICharacter::UpdateDistanceToGround() // FUNCTION: SHH 0x105669c0 // FUNCTION: SHH360 0x8256b290
 {
 	TVector Movement(0.0f, 0.0f, 0.0f);
 	Movement_Drop(Movement);

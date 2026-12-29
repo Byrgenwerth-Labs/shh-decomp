@@ -1242,7 +1242,7 @@ void TAIMovement::DebugText(TArray<TString>& text, TAI* pAI) const // FUNCTION: 
 // FUNCTION: SHH 0x1069b230 ?OnHeapReset@?$TArray@PAUTAIMovementControllerBase@@@@UAEXXZ // FUNCTION: SHH360 0x8263e820
 // FUNCTION: SHH 0x1069b2f0 ?Add@?$TArray@PAUTAIMovementControllerBase@@@@QAEHABQAUTAIMovementControllerBase@@@Z // FUNCTION: SHH360 0x8263fd38
 // FUNCTION: SHH 0x1069b450 ??_G?$TArray@PAUTAIMovementControllerBase@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8263e888
-// FUNCTION: SHH 0x1069b490 ?Expand@?$TArray@PAUTAIMovementControllerBase@@@@AAEXH@Z // STUB: SHH360 0x8263f070
+// FUNCTION: SHH 0x1069b490 ?Expand@?$TArray@PAUTAIMovementControllerBase@@@@AAEXH@Z // FUNCTION: SHH360 0x8263f070
 // FUNCTION: SHH 0x1069b530 ?MoveToNewBuffer@?$TArray@PAUTAIMovementControllerBase@@@@AAEXXZ // FUNCTION: SHH360 0x8263e8d8
 // FUNCTION: SHH 0x1069b5e0 ?SetAllocLength@?$TArray@PAUTAIMovementControllerBase@@@@QAEXH@Z // FUNCTION: SHH360 0x8263e968
 // FUNCTION: SHH 0x1069b790 ?Allocate@?$TArray@PAUTAIMovementControllerBase@@@@CAPAPAUTAIMovementControllerBase@@H@Z // FUNCTION: SHH360 0x8263d5e0

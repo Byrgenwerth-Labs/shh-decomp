@@ -592,7 +592,7 @@ template void TArray<TString>::Push(const TString&);
 // FUNCTION: SHH 0x100bcde0 ??$Move@PAUTTextLine@TTextReader@@PAU12@@opt@@YAXPAUTTextLine@TTextReader@@00@Z // FUNCTION: SHH360 0x82c16bb0
 // FUNCTION: SHH 0x100bce20 ?MoveToNewBuffer@?$TArray@UTTextLine@TTextReader@@@@AAEXXZ // FUNCTION: SHH360 0x82c16bf0
 // FUNCTION: SHH 0x100bce90 ?SetAllocLength@?$TArray@UTTextLine@TTextReader@@@@QAEXH@Z // FUNCTION: SHH360 0x82c16c90
-// FUNCTION: SHH 0x100bcfd0 ?Expand@?$TArray@UTTextLine@TTextReader@@@@AAEXH@Z // STUB: SHH360 0x82c16e48
+// FUNCTION: SHH 0x100bcfd0 ?Expand@?$TArray@UTTextLine@TTextReader@@@@AAEXH@Z // FUNCTION: SHH360 0x82c16e48
 // FUNCTION: SHH 0x100bd170 ?Add@?$TArray@UTTextLine@TTextReader@@@@QAEHABUTTextLine@TTextReader@@@Z // FUNCTION: SHH360 0x82c17028
 // FUNCTION: SHH 0x100bd3f0 ?Push@?$TArray@UTString@@@@QAEXABUTString@@@Z
 // FUNCTION: SHH 0x100bd400 ?Push@?$TArray@UTTextLine@TTextReader@@@@QAEXABUTTextLine@TTextReader@@@Z // FUNCTION: SHH360 0x82c172a8

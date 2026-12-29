@@ -44,7 +44,7 @@ bool scripting::TScriptCharacter::FullAmmoCheatOn() // FUNCTION: SHH 0x105c14f0 
 
 
 
-void scripting::TScriptCharacter::Weapon_ReloadAmmo(bool bUnlimited) // FUNCTION: SHH 0x105c1530 // STUB: SHH360 0x825a5068
+void scripting::TScriptCharacter::Weapon_ReloadAmmo(bool bUnlimited) // FUNCTION: SHH 0x105c1530 // FUNCTION: SHH360 0x825a5068
 {
 
 
@@ -52,7 +52,7 @@ void scripting::TScriptCharacter::Weapon_ReloadAmmo(bool bUnlimited) // FUNCTION
 		m_owner->Inventory()->HeldItem()->Weapon_ReloadAmmo(bUnlimited);
 }
 
-bool scripting::TScriptCharacter::Weapon_IsAbleToReload() // FUNCTION: SHH 0x105c15b0 // STUB: SHH360 0x825a50e8
+bool scripting::TScriptCharacter::Weapon_IsAbleToReload() // FUNCTION: SHH 0x105c15b0 // FUNCTION: SHH360 0x825a50e8
 {
 
 
@@ -61,7 +61,7 @@ bool scripting::TScriptCharacter::Weapon_IsAbleToReload() // FUNCTION: SHH 0x105
 	return false;
 }
 
-bool scripting::TScriptCharacter::Weapon_HasMeleeComponent() // FUNCTION: SHH 0x105c1630 // STUB: SHH360 0x825a5f70
+bool scripting::TScriptCharacter::Weapon_HasMeleeComponent() // FUNCTION: SHH 0x105c1630 // FUNCTION: SHH360 0x825a5f70
 {
 
 
@@ -75,7 +75,7 @@ bool scripting::TScriptCharacter::Weapon_HasMeleeComponent() // FUNCTION: SHH 0x
 	return false;
 }
 
-bool scripting::TScriptCharacter::Weapon_HasAmmo() // FUNCTION: SHH 0x105c16c0 // STUB: SHH360 0x825a5170
+bool scripting::TScriptCharacter::Weapon_HasAmmo() // FUNCTION: SHH 0x105c16c0 // FUNCTION: SHH360 0x825a5170
 {
 
 
@@ -84,7 +84,7 @@ bool scripting::TScriptCharacter::Weapon_HasAmmo() // FUNCTION: SHH 0x105c16c0 /
 	return false;
 }
 
-bool scripting::TScriptCharacter::Weapon_FireReady() // FUNCTION: SHH 0x105c1740 // STUB: SHH360 0x825a51f8
+bool scripting::TScriptCharacter::Weapon_FireReady() // FUNCTION: SHH 0x105c1740 // FUNCTION: SHH360 0x825a51f8
 {
 
 
@@ -93,7 +93,7 @@ bool scripting::TScriptCharacter::Weapon_FireReady() // FUNCTION: SHH 0x105c1740
 	return false;
 }
 
-bool scripting::TScriptCharacter::Weapon_IsNewWeapon() // FUNCTION: SHH 0x105c17c0 // STUB: SHH360 0x825a6020
+bool scripting::TScriptCharacter::Weapon_IsNewWeapon() // FUNCTION: SHH 0x105c17c0 // FUNCTION: SHH360 0x825a6020
 {
 
 
@@ -102,7 +102,7 @@ bool scripting::TScriptCharacter::Weapon_IsNewWeapon() // FUNCTION: SHH 0x105c17
 	return false;
 }
 
-int scripting::TScriptCharacter::Inventory_GetPickupID(int target) // FUNCTION: SHH 0x105c1830 // STUB: SHH360 0x825a60a8
+int scripting::TScriptCharacter::Inventory_GetPickupID(int target) // FUNCTION: SHH 0x105c1830 // FUNCTION: SHH360 0x825a60a8
 {
 	IPickup* pPickup = 0;
 	if (target)
@@ -122,7 +122,7 @@ int scripting::TScriptCharacter::Inventory_GetPickupID(int target) // FUNCTION: 
 		return -1;
 }
 
-bool scripting::TScriptCharacter::Inventory_IsHeldWeaponUpgraded(int target) // FUNCTION: SHH 0x105c18f0 // STUB: SHH360 0x825a6158
+bool scripting::TScriptCharacter::Inventory_IsHeldWeaponUpgraded(int target) // FUNCTION: SHH 0x105c18f0 // FUNCTION: SHH360 0x825a6158
 {
 	IPickup* pPickup = 0;
 
@@ -145,7 +145,7 @@ bool scripting::TScriptCharacter::Inventory_IsHeldWeaponUpgraded(int target) // 
 	return false;
 }
 
-int scripting::TScriptCharacter::Inventory_GetObjectIDOfPickup(int target) // FUNCTION: SHH 0x105c19b0 // STUB: SHH360 0x825a6208
+int scripting::TScriptCharacter::Inventory_GetObjectIDOfPickup(int target) // FUNCTION: SHH 0x105c19b0 // FUNCTION: SHH360 0x825a6208
 {
 	IPickup* pPickup = 0;
 	if (target)
@@ -174,7 +174,7 @@ int scripting::TScriptCharacter::Inventory_GetObjectIDOfPickup(int target) // FU
 		return 0;
 }
 
-void scripting::TScriptCharacter::Inventory_FadeUp(float time) // FUNCTION: SHH 0x105c1ab0 // STUB: SHH360 0x825a5288
+void scripting::TScriptCharacter::Inventory_FadeUp(float time) // FUNCTION: SHH 0x105c1ab0 // FUNCTION: SHH360 0x825a5288
 {
 	IPickup* pHeldItem = m_owner->Inventory()->HeldItem();
 
@@ -186,7 +186,7 @@ void scripting::TScriptCharacter::Inventory_FadeUp(float time) // FUNCTION: SHH 
 		pHeldItem->FadeUp(time, 0);
 }
 
-void scripting::TScriptCharacter::Inventory_FadeDown(float time) // FUNCTION: SHH 0x105c1b00 // STUB: SHH360 0x825a52e8
+void scripting::TScriptCharacter::Inventory_FadeDown(float time) // FUNCTION: SHH 0x105c1b00 // FUNCTION: SHH360 0x825a52e8
 {
 	IPickup* pHeldItem = m_owner->Inventory()->HeldItem();
 
@@ -198,7 +198,7 @@ void scripting::TScriptCharacter::Inventory_FadeDown(float time) // FUNCTION: SH
 		pHeldItem->FadeDown(time);
 }
 
-bool scripting::TScriptCharacter::Inventory_GrabPickup(int intendedPickupID, bool PlayDialog, bool UseSecondary) // FUNCTION: SHH 0x105c1b50 // STUB: SHH360 0x825a74b8
+bool scripting::TScriptCharacter::Inventory_GrabPickup(int intendedPickupID, bool PlayDialog, bool UseSecondary) // FUNCTION: SHH 0x105c1b50 // FUNCTION: SHH360 0x825a74b8
 {
 	if (m_scriptData->lCommandLockCount)
 		return false;
@@ -242,7 +242,7 @@ bool scripting::TScriptCharacter::Inventory_GrabPickup(int intendedPickupID, boo
 
 
 
-void scripting::TScriptCharacter::Inventory_CapsuleScale(float scaleRadius, float scaleLength) // FUNCTION: SHH 0x105c1d30 // STUB: SHH360 0x825a62d8
+void scripting::TScriptCharacter::Inventory_CapsuleScale(float scaleRadius, float scaleLength) // FUNCTION: SHH 0x105c1d30 // FUNCTION: SHH360 0x825a62d8
 {
 
 
@@ -267,7 +267,7 @@ void scripting::TScriptCharacter::Inventory_CapsuleScale(float scaleRadius, floa
 	}
 }
 
-void scripting::TScriptCharacter::Inventory_EnableOffensive(bool enabled, bool bAllowSelfDamage) // FUNCTION: SHH 0x105c1e10 // STUB: SHH360 0x825a63b0
+void scripting::TScriptCharacter::Inventory_EnableOffensive(bool enabled, bool bAllowSelfDamage) // FUNCTION: SHH 0x105c1e10 // FUNCTION: SHH360 0x825a63b0
 {
 
 
@@ -293,7 +293,7 @@ void scripting::TScriptCharacter::Inventory_EnableOffensive(bool enabled, bool b
 
 }
 
-bool scripting::TScriptCharacter::Inventory_UseItem() // FUNCTION: SHH 0x105c1ef0 // STUB: SHH360 0x825a5348
+bool scripting::TScriptCharacter::Inventory_UseItem() // FUNCTION: SHH 0x105c1ef0 // FUNCTION: SHH360 0x825a5348
 {
 
 
@@ -303,7 +303,7 @@ bool scripting::TScriptCharacter::Inventory_UseItem() // FUNCTION: SHH 0x105c1ef
 	return false;
 }
 
-bool scripting::TScriptCharacter::Inventory_UsePackedItem(int iPickupID) // FUNCTION: SHH 0x105c1f40 // STUB: SHH360 0x825a53a8
+bool scripting::TScriptCharacter::Inventory_UsePackedItem(int iPickupID) // FUNCTION: SHH 0x105c1f40 // FUNCTION: SHH360 0x825a53a8
 {
 
 
@@ -313,7 +313,7 @@ bool scripting::TScriptCharacter::Inventory_UsePackedItem(int iPickupID) // FUNC
 	return false;
 }
 
-bool scripting::TScriptCharacter::Inventory_Visible() // FUNCTION: SHH 0x105c1f90 // STUB: SHH360 0x825a5420
+bool scripting::TScriptCharacter::Inventory_Visible() // FUNCTION: SHH 0x105c1f90 // FUNCTION: SHH360 0x825a5420
 {
 	if (!m_owner->Inventory()->HeldItem())
 		return false;
@@ -327,7 +327,7 @@ bool scripting::TScriptCharacter::Inventory_Visible() // FUNCTION: SHH 0x105c1f9
 	return true;
 }
 
-bool scripting::TScriptCharacter::Inventory_EquipID(const int PickupId, bool bInstantEquip, const char* meshName, bool secondary) // FUNCTION: SHH 0x105c2060 // STUB: SHH360 0x825a54f0
+bool scripting::TScriptCharacter::Inventory_EquipID(const int PickupId, bool bInstantEquip, const char* meshName, bool secondary) // FUNCTION: SHH 0x105c2060 // FUNCTION: SHH360 0x825a54f0
 {
 
 	if (PickupId < 0)
@@ -359,7 +359,7 @@ bool scripting::TScriptCharacter::Inventory_ContainsID(const int PickupId) // FU
 }
 
 
-void scripting::TScriptCharacter::Inventory_Pack(int pickupID, bool dropIfCannotPack) // FUNCTION: SHH 0x105c21f0 // STUB: SHH360 0x825a5680
+void scripting::TScriptCharacter::Inventory_Pack(int pickupID, bool dropIfCannotPack) // FUNCTION: SHH 0x105c21f0 // FUNCTION: SHH360 0x825a5680
 {
 
 
@@ -378,7 +378,7 @@ void scripting::TScriptCharacter::Inventory_Pack(int pickupID, bool dropIfCannot
 }
 
 
-void scripting::TScriptCharacter::Inventory_PackObject(int objectID) // FUNCTION: SHH 0x105c2330 // STUB: SHH360 0x825a6478
+void scripting::TScriptCharacter::Inventory_PackObject(int objectID) // FUNCTION: SHH 0x105c2330 // FUNCTION: SHH360 0x825a6478
 {
 	IPickup* pPickup = rtti_cast<IPickup>(TGO::GetObject(objectID, false));
 	if (pPickup)
@@ -390,7 +390,7 @@ void scripting::TScriptCharacter::Inventory_PackObject(int objectID) // FUNCTION
 	}
 }
 
-void scripting::TScriptCharacter::Inventory_Drop(bool dropAll, int pickupID, bool overrideCanDrop) // FUNCTION: SHH 0x105c23c0 // STUB: SHH360 0x825a57a0
+void scripting::TScriptCharacter::Inventory_Drop(bool dropAll, int pickupID, bool overrideCanDrop) // FUNCTION: SHH 0x105c23c0 // FUNCTION: SHH360 0x825a57a0
 {
 
 
@@ -423,7 +423,7 @@ void scripting::TScriptCharacter::Inventory_Drop(bool dropAll, int pickupID, boo
 	}
 }
 
-void scripting::TScriptCharacter::Inventory_PlayAnimation(const char* anim, int pickupID, float fTweenTime, int skipTicks, bool loop, float speed) // FUNCTION: SHH 0x105c24d0 // STUB: SHH360 0x825a58b8
+void scripting::TScriptCharacter::Inventory_PlayAnimation(const char* anim, int pickupID, float fTweenTime, int skipTicks, bool loop, float speed) // FUNCTION: SHH 0x105c24d0 // FUNCTION: SHH360 0x825a58b8
 {
 	IPickup* pHeldItem = m_owner->Inventory()->HeldItem();
 	if (!pHeldItem)
@@ -531,7 +531,7 @@ ITriggerActivate* scripting::TScriptCharacter::Interact_GetTriggerActivate() // 
 	return 0;
 }
 
-scripting::TSequence* scripting::TScriptCharacter::Interact_GetSequence() // FUNCTION: SHH 0x105c2860 // STUB: SHH360 0x825a66a8
+scripting::TSequence* scripting::TScriptCharacter::Interact_GetSequence() // FUNCTION: SHH 0x105c2860 // FUNCTION: SHH360 0x825a66a8
 {
 	TTargetFinder* pTarg = m_scriptData->m_pTargetFinder;
 	const TGTargetProspect* pProsp = pTarg->GetProspect(1, pTarg->m_Search);
@@ -713,7 +713,7 @@ bool scripting::TScriptCharacter::ProcessUse(bool usePressed, int& pickupID, int
 
 
 
-bool scripting::TScriptCharacter::Weapon_IsAnythingHeld(int target) // FUNCTION: SHH 0x105c2e70 // STUB: SHH360 0x825a6898
+bool scripting::TScriptCharacter::Weapon_IsAnythingHeld(int target) // FUNCTION: SHH 0x105c2e70 // FUNCTION: SHH360 0x825a6898
 {
 	bool bIsAnythingHeld = false;
 
@@ -738,7 +738,7 @@ int scripting::TScriptCharacter::Weapon_GetID(const char* name) // FUNCTION: SHH
 	}
 	return -1;
 }
-TIDString scripting::TScriptCharacter::Weapon_GetName(int idx) // FUNCTION: SHH 0x105c2f70 // STUB: SHH360 0x825a5a28
+TIDString scripting::TScriptCharacter::Weapon_GetName(int idx) // FUNCTION: SHH 0x105c2f70 // FUNCTION: SHH360 0x825a5a28
 {
 	TIDString name;
 
@@ -753,7 +753,7 @@ TIDString scripting::TScriptCharacter::Weapon_GetName(int idx) // FUNCTION: SHH 
 	return name;
 }
 
-TIDString scripting::TScriptCharacter::Weapon_TargetGetName(int target, int idx) // FUNCTION: SHH 0x105c30c0 // STUB: SHH360 0x825a6940
+TIDString scripting::TScriptCharacter::Weapon_TargetGetName(int target, int idx) // FUNCTION: SHH 0x105c30c0 // FUNCTION: SHH360 0x825a6940
 {
 	TIDString name;
 
@@ -782,7 +782,7 @@ int scripting::TScriptCharacter::Weapon_GetEquipType(int weaponIdx) // FUNCTION:
 	}
 	return 0;
 }
-bool scripting::TScriptCharacter::Weapon_HasRangedComponent() // FUNCTION: SHH 0x105c3290 // STUB: SHH360 0x825a5b40
+bool scripting::TScriptCharacter::Weapon_HasRangedComponent() // FUNCTION: SHH 0x105c3290 // FUNCTION: SHH360 0x825a5b40
 {
 	if (m_owner->Inventory()->HeldItem())
 		return m_owner->Inventory()->HeldItem()->Weapon_HasRangedComponent();
@@ -790,7 +790,7 @@ bool scripting::TScriptCharacter::Weapon_HasRangedComponent() // FUNCTION: SHH 0
 	return false;
 }
 
-bool scripting::TScriptCharacter::Item_AttachToOwner(const char* itemName) // FUNCTION: SHH 0x105c3310 // STUB: SHH360 0x825a5bc8
+bool scripting::TScriptCharacter::Item_AttachToOwner(const char* itemName) // FUNCTION: SHH 0x105c3310 // FUNCTION: SHH360 0x825a5bc8
 {
 	IPickup* pItem = m_owner->Inventory()->FindByName(itemName);
 
@@ -804,7 +804,7 @@ bool scripting::TScriptCharacter::Item_AttachToOwner(const char* itemName) // FU
 	return false;
 }
 
-bool scripting::TScriptCharacter::Weapon_Upgrade(const char* source, const char* upgrade) // FUNCTION: SHH 0x105c33b0 // STUB: SHH360 0x825a6a38
+bool scripting::TScriptCharacter::Weapon_Upgrade(const char* source, const char* upgrade) // FUNCTION: SHH 0x105c33b0 // FUNCTION: SHH360 0x825a6a38
 {
 	IWeapon* pWeapon = rtti_cast<IWeapon>(m_owner->Inventory()->FindByName(source));
 	IPickup* pUpgrade = m_owner->Inventory()->FindByName(upgrade);
@@ -856,7 +856,7 @@ bool scripting::TScriptCharacter::Weapon_UpgradeClipSize(const char* weaponName,
 	}
 	return false;
 }
-bool scripting::TScriptCharacter::Weapon_AddAmmo(int amount, const char* weaponName) // FUNCTION: SHH 0x105c3640 // STUB: SHH360 0x825a6b80
+bool scripting::TScriptCharacter::Weapon_AddAmmo(int amount, const char* weaponName) // FUNCTION: SHH 0x105c3640 // FUNCTION: SHH360 0x825a6b80
 {
 	TString realWeaponName(weaponName);
 
@@ -874,7 +874,7 @@ bool scripting::TScriptCharacter::Weapon_AddAmmo(int amount, const char* weaponN
 	return false;
 }
 
-bool scripting::TScriptCharacter::Weapon_GetMaxAmmo(const char* weaponName, int& clipSize, int& maxAmmoUnloaded) // FUNCTION: SHH 0x105c3790 // STUB: SHH360 0x825a6cd8
+bool scripting::TScriptCharacter::Weapon_GetMaxAmmo(const char* weaponName, int& clipSize, int& maxAmmoUnloaded) // FUNCTION: SHH 0x105c3790 // FUNCTION: SHH360 0x825a6cd8
 {
 	TString realWeaponName(weaponName);
 
@@ -889,7 +889,7 @@ bool scripting::TScriptCharacter::Weapon_GetMaxAmmo(const char* weaponName, int&
 	return false;
 }
 
-bool scripting::TScriptCharacter::Weapon_GetCurrentAmmo(const char* weaponName, int& ammoInClip, int& ammoLeft) // FUNCTION: SHH 0x105c3850 // STUB: SHH360 0x825a6da0
+bool scripting::TScriptCharacter::Weapon_GetCurrentAmmo(const char* weaponName, int& ammoInClip, int& ammoLeft) // FUNCTION: SHH 0x105c3850 // FUNCTION: SHH360 0x825a6da0
 {
 	TString realWeaponName(weaponName);
 
@@ -904,7 +904,7 @@ bool scripting::TScriptCharacter::Weapon_GetCurrentAmmo(const char* weaponName, 
 	return false;
 }
 
-bool scripting::TScriptCharacter::Weapon_CanInHandAutoFire() // FUNCTION: SHH 0x105c3910 // STUB: SHH360 0x825a5c60
+bool scripting::TScriptCharacter::Weapon_CanInHandAutoFire() // FUNCTION: SHH 0x105c3910 // FUNCTION: SHH360 0x825a5c60
 {
 
 
@@ -970,7 +970,7 @@ bool scripting::TScriptCharacter::Weapon_CanInHandAutoFire() // FUNCTION: SHH 0x
 
 
 
-void scripting::TScriptCharacter::Inventory_Delete(const char* name) // FUNCTION: SHH 0x105c3990 // STUB: SHH360 0x825a5ce8
+void scripting::TScriptCharacter::Inventory_Delete(const char* name) // FUNCTION: SHH 0x105c3990 // FUNCTION: SHH360 0x825a5ce8
 {
 	IPickup* pPickup = m_owner->Inventory()->FindByName(name);
 
@@ -982,7 +982,7 @@ void scripting::TScriptCharacter::Inventory_Delete(const char* name) // FUNCTION
 	}
 }
 
-void scripting::TScriptCharacter::Inventory_Add(const char* name, bool bHold, int count, bool bDrop) // FUNCTION: SHH 0x105c3a40 // STUB: SHH360 0x825a5d88
+void scripting::TScriptCharacter::Inventory_Add(const char* name, bool bHold, int count, bool bDrop) // FUNCTION: SHH 0x105c3a40 // FUNCTION: SHH360 0x825a5d88
 {
 	TString instanceName("I%s", name);
 
@@ -1000,7 +1000,7 @@ void scripting::TScriptCharacter::Inventory_PreCacheWeapon(const char* weaponNam
 }
 
 
-bool scripting::TScriptCharacter::Condition(int type) // FUNCTION: SHH 0x105c3b90 // STUB: SHH360 0x825a5eb8
+bool scripting::TScriptCharacter::Condition(int type) // FUNCTION: SHH 0x105c3b90 // FUNCTION: SHH360 0x825a5eb8
 {
 
 	IPickup* pPickup = m_owner->Inventory()->HeldItem();
@@ -1089,14 +1089,14 @@ bool scripting::TScriptCharacter::Fire(int group, int mode, int style) // FUNCTI
 
 
 
-bool scripting::TScriptCharacter::Weapon_HasRangedComponent(int weaponID) // FUNCTION: SHH 0x105c4150 // STUB: SHH360 0x825a7228
+bool scripting::TScriptCharacter::Weapon_HasRangedComponent(int weaponID) // FUNCTION: SHH 0x105c4150 // FUNCTION: SHH360 0x825a7228
 {
 	IPickup* pWeapon = rtti_cast<IPickup>(TGO::GetObject(weaponID, false));
 	ASSERT(pWeapon);
 	return pWeapon->Weapon_HasRangedComponent();
 }
 
-bool scripting::TScriptCharacter::Weapon_HasMeleeComponent(int weaponID) // FUNCTION: SHH 0x105c41c0 // STUB: SHH360 0x825a72c8
+bool scripting::TScriptCharacter::Weapon_HasMeleeComponent(int weaponID) // FUNCTION: SHH 0x105c41c0 // FUNCTION: SHH360 0x825a72c8
 {
 	IWeapon* pWeapon = rtti_cast<IWeapon>(TGO::GetObject(weaponID, false));
 	ASSERT(pWeapon);

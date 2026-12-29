@@ -371,7 +371,7 @@ _UI::TUIElement::~TUIElement() // FUNCTION: SHH 0x107cc550 // FUNCTION: SHH360 0
 }
 
 
-_UI::TUIElement* _UI::TUIElement::Find(const TIDString& name) // FUNCTION: SHH 0x107cc5b0 // STUB: SHH360 0x82707c68
+_UI::TUIElement* _UI::TUIElement::Find(const TIDString& name) // FUNCTION: SHH 0x107cc5b0 // FUNCTION: SHH360 0x82707c68
 {
 	if (name == GetName())
 		return this;
@@ -394,7 +394,7 @@ void _UI::TUIElement::GetOptions(TOptionsList& aOptionsList) // FUNCTION: SHH 0x
 
 
 
-_UI::TUITextColor::TUITextColor() // FUNCTION: SHH 0x107cc6d0 // STUB: SHH360 0x82707d48
+_UI::TUITextColor::TUITextColor() // FUNCTION: SHH 0x107cc6d0 // FUNCTION: SHH360 0x82707d48
 {
 	m_color = TColor::White();
 }
@@ -403,7 +403,7 @@ _UI::TUITextColor::~TUITextColor() // FUNCTION: SHH 0x107cc710 // FUNCTION: SHH3
 {
 }
 
-void _UI::TUITextColor::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x107cc730 // The formatter calls agree but their inline expansion reserves different stack slots. // STUB: SHH360 0x82714cc0
+void _UI::TUITextColor::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x107cc730 // The formatter calls agree but their inline expansion reserves different stack slots. // FUNCTION: SHH360 0x82714cc0
 {
 	TUIElement::XML_Serialize(f);
 	f.XML_Attr("Red", m_color.r);
@@ -481,7 +481,7 @@ void _UI::TUIScreen::PreCache() // FUNCTION: SHH 0x107ccb50 // FUNCTION: SHH360 
 	}
 }
 
-void _UI::TUIScreen::FreeLevelData() // FUNCTION: SHH 0x107ccc00 // STUB: SHH360 0x82712e80
+void _UI::TUIScreen::FreeLevelData() // FUNCTION: SHH 0x107ccc00 // FUNCTION: SHH360 0x82712e80
 {
 	for (int i = m_dControllers.Length() - 1; i >= 0; i--)
 	{
@@ -619,7 +619,7 @@ void _UI::TUIScreen::ChangeInputFocus(TIDString newFocusName, bool bForceRefresh
 	ChangeInputFocus(rtti_cast<TUIControllerInputListener>(GetController(newFocusName)), bForceRefresh);
 }
 
-void _UI::TUIScreen::ChangeInputFocus(_UI::TUIControllerInputListener* pNewFocus, bool bForceRefresh) // FUNCTION: SHH 0x107cd3b0 // STUB: SHH360 0x8270f248
+void _UI::TUIScreen::ChangeInputFocus(_UI::TUIControllerInputListener* pNewFocus, bool bForceRefresh) // FUNCTION: SHH 0x107cd3b0 // FUNCTION: SHH360 0x8270f248
 {
 	if (pNewFocus && pNewFocus->GetName() == GetCurrentInputFocus())
 	{
@@ -950,7 +950,7 @@ void _UI::TUIScreenList::ChangeCurrentScreen(_UI::TUIScreen* pScreen) // FUNCTIO
 	m_pManager->HandleEvent(UIEvent_ChangeScreen);
 }
 
-_UI::TUIScreen* _UI::TUIScreenList::GetScreen(const TIDString& name) const // FUNCTION: SHH 0x107ce3a0 // STUB: SHH360 0x8270f8f0
+_UI::TUIScreen* _UI::TUIScreenList::GetScreen(const TIDString& name) const // FUNCTION: SHH 0x107ce3a0 // FUNCTION: SHH360 0x8270f8f0
 {
 
 
@@ -963,7 +963,7 @@ _UI::TUIScreen* _UI::TUIScreenList::GetScreen(const TIDString& name) const // FU
 	return 0;
 }
 
-_UI::TUITextColor* _UI::TUIScreenList::GetTextColor(const TIDString& name) const // FUNCTION: SHH 0x107ce4a0 // STUB: SHH360 0x8270fa58
+_UI::TUITextColor* _UI::TUIScreenList::GetTextColor(const TIDString& name) const // FUNCTION: SHH 0x107ce4a0 // FUNCTION: SHH360 0x8270fa58
 {
 
 
@@ -1187,7 +1187,7 @@ bool _UI::TUICamera::ProjectWorldToScreen(TVector2& outPoint, const TVector& inP
 namespace _UI
 {
 
-INSTANCE_IMPLEMENT(IUIManager, IEntity) // FUNCTION: SHH 0x107ceb40 // FUNCTION: SHH 0x107ceb50 // FUNCTION: SHH 0x107ceb60 // FUNCTION: SHH 0x107ceb70 // FUNCTION: SHH 0x107ceb80 // FUNCTION: SHH360 0x82708130 // FUNCTION: SHH360 0x82708140 // FUNCTION: SHH360 0x82708150 // FUNCTION: SHH360 0x82708158 // STUB: SHH360 0x82708168
+INSTANCE_IMPLEMENT(IUIManager, IEntity) // FUNCTION: SHH 0x107ceb40 // FUNCTION: SHH 0x107ceb50 // FUNCTION: SHH 0x107ceb60 // FUNCTION: SHH 0x107ceb70 // FUNCTION: SHH 0x107ceb80 // FUNCTION: SHH360 0x82708130 // FUNCTION: SHH360 0x82708140 // FUNCTION: SHH360 0x82708150 // FUNCTION: SHH360 0x82708158 // FUNCTION: SHH360 0x82708168
 IUIManager* IUIManager::m_spInstance = 0;
 }
 
@@ -2109,7 +2109,7 @@ unsigned long LoadingScreenThread(void* pParam) // FUNCTION: SHH 0x107d2aa0 // S
 	return 1;
 }
 
-INSTANCE_IMPLEMENT(ILoadingScreenManager, IUIManager) // FUNCTION: SHH 0x107d2c50 // FUNCTION: SHH 0x107d2c60 // FUNCTION: SHH 0x107d2c70 // FUNCTION: SHH 0x107d2c80 // FUNCTION: SHH 0x107d2c90 // FUNCTION: SHH360 0x82709e60 // FUNCTION: SHH360 0x82709e70 // FUNCTION: SHH360 0x82709e80 // FUNCTION: SHH360 0x82709e88 // STUB: SHH360 0x82709e98
+INSTANCE_IMPLEMENT(ILoadingScreenManager, IUIManager) // FUNCTION: SHH 0x107d2c50 // FUNCTION: SHH 0x107d2c60 // FUNCTION: SHH 0x107d2c70 // FUNCTION: SHH 0x107d2c80 // FUNCTION: SHH 0x107d2c90 // FUNCTION: SHH360 0x82709e60 // FUNCTION: SHH360 0x82709e70 // FUNCTION: SHH360 0x82709e80 // FUNCTION: SHH360 0x82709e88 // FUNCTION: SHH360 0x82709e98
 }
 volatile bool _UI::ILoadingScreenManager::m_bGameIsLoading = false; // volatile: X360 PDB
 volatile bool _UI::ILoadingScreenManager::m_bShutdownThread = false; // volatile: X360 PDB
@@ -2486,10 +2486,10 @@ template void ClearAndDelete<TArray<_UI::TUIFont*> >(TArray<_UI::TUIFont*>&);
 // FUNCTION: SHH 0x107d5c60 ??_ETUIScreen@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82713c00
 // FUNCTION: SHH 0x107d5d10 ??_GTUIScreenList@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82713c50
 // FUNCTION: SHH 0x107d5f60 ??_GIUIManager@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x8270c1f8
-// FUNCTION: SHH 0x107e0d80 ??_G?$TScriptDefTemplate@UIUIManager@_UI@@@@UAEPAXI@Z // STUB: SHH360 0x8270a5e0
+// FUNCTION: SHH 0x107e0d80 ??_G?$TScriptDefTemplate@UIUIManager@_UI@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8270a5e0
 
 // FUNCTION: SHH 0x107d6230 ??_EILoadingScreenManager@_UI@@UAEPAXI@Z // FUNCTION: SHH360 0x82710040
-// FUNCTION: SHH 0x107e1120 ??_G?$TScriptDefTemplate@UILoadingScreenManager@_UI@@@@UAEPAXI@Z // STUB: SHH360 0x8270a630
+// FUNCTION: SHH 0x107e1120 ??_G?$TScriptDefTemplate@UILoadingScreenManager@_UI@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8270a630
 // FUNCTION: SHH 0x107e0dd0 ?CreateInstance@?$TScriptDefTemplate@UILoadingScreenManager@_UI@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8270a3f0
 template IInstance* TScriptDefTemplate<_UI::ILoadingScreenManager>::CreateInstance();
 // FUNCTION: SHH 0x107e0f50 ?GetTypeInfo@?$TScriptDefTemplate@UILoadingScreenManager@_UI@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8270d998
@@ -2556,7 +2556,7 @@ template void ClearAndDelete<TArray<_UI::TUIScreen*> >(TArray<_UI::TUIScreen*>&)
 // FUNCTION: SHH 0x107da0f0 ?At@?$TArray@PAUTUIScreen@_UI@@@@QAEAAPAUTUIScreen@_UI@@H@Z // FUNCTION: SHH360 0x8270ab90
 // FUNCTION: SHH 0x107da1e0 ?At@?$TArray@PAUTUIScreen@_UI@@@@QBEABQAUTUIScreen@_UI@@H@Z // FUNCTION: SHH360 0x8270ac18
 // FUNCTION: SHH 0x107da2d0 ?Erase@?$TArray@PAUTUIScreen@_UI@@@@QAEXPAPAUTUIScreen@_UI@@0@Z // FUNCTION: SHH360 0x82710988
-// FUNCTION: SHH 0x107da3b0 ?Expand@?$TArray@PAUTUIScreen@_UI@@@@AAEXH@Z // STUB: SHH360 0x827120d0
+// FUNCTION: SHH 0x107da3b0 ?Expand@?$TArray@PAUTUIScreen@_UI@@@@AAEXH@Z // FUNCTION: SHH360 0x827120d0
 // FUNCTION: SHH 0x107da450 ?MoveToNewBuffer@?$TArray@PAUTUIScreen@_UI@@@@AAEXXZ // FUNCTION: SHH360 0x82710a30
 // FUNCTION: SHH 0x107da500 ?Clear@?$TArray@PAUTUITextColor@_UI@@@@QAEXXZ // FUNCTION: SHH360 0x82710ac0
 // FUNCTION: SHH 0x107da580 ?At@?$TArray@PAUTUITextColor@_UI@@@@QBEABQAUTUITextColor@_UI@@H@Z // FUNCTION: SHH360 0x8270acc0
@@ -2582,12 +2582,12 @@ template TArray<_UI::TUIFont*>& TArray<_UI::TUIFont*>::operator=(TArray<_UI::TUI
 // FUNCTION: SHH 0x107de920 ?Reset@?$TArray@PAUTUIController@_UI@@@@QAEXXZ
 // FUNCTION: SHH 0x107de9d0 ?Add@?$TArray@PAUTUIController@_UI@@@@QAEXABU1@@Z
 template void TArray<_UI::TUIController*>::Add(TArray<_UI::TUIController*> const&);
-// FUNCTION: SHH 0x107dea60 ?Expand@?$TArray@PAUTUIController@_UI@@@@AAEXH@Z // STUB: SHH360 0x827129b8
+// FUNCTION: SHH 0x107dea60 ?Expand@?$TArray@PAUTUIController@_UI@@@@AAEXH@Z // FUNCTION: SHH360 0x827129b8
 // FUNCTION: SHH 0x107deb00 ?MoveToNewBuffer@?$TArray@PAUTUIController@_UI@@@@AAEXXZ // FUNCTION: SHH360 0x82710c68
 // FUNCTION: SHH 0x107debb0 ?Reset@?$TArray@PAUTUIScreenItem@_UI@@@@QAEXXZ
 // FUNCTION: SHH 0x107dec60 ?Add@?$TArray@PAUTUIScreenItem@_UI@@@@QAEXABU1@@Z
 template void TArray<_UI::TUIScreenItem*>::Add(TArray<_UI::TUIScreenItem*> const&);
-// FUNCTION: SHH 0x107decf0 ?Expand@?$TArray@PAUTUIScreenItem@_UI@@@@AAEXH@Z // STUB: SHH360 0x82712a60
+// FUNCTION: SHH 0x107decf0 ?Expand@?$TArray@PAUTUIScreenItem@_UI@@@@AAEXH@Z // FUNCTION: SHH360 0x82712a60
 // FUNCTION: SHH 0x107ded90 ?MoveToNewBuffer@?$TArray@PAUTUIScreenItem@_UI@@@@AAEXXZ // FUNCTION: SHH360 0x82710cf8
 // FUNCTION: SHH 0x107dee40 ?Reset@?$TArray@PAUTUIScreen@_UI@@@@QAEXXZ
 // FUNCTION: SHH 0x107deef0 ?Add@?$TArray@PAUTUIScreen@_UI@@@@QAEXABU1@@Z
@@ -2596,13 +2596,13 @@ template void TArray<_UI::TUIScreen*>::Add(TArray<_UI::TUIScreen*> const&);
 // FUNCTION: SHH 0x107df030 ?Add@?$TArray@PAUTUITextColor@_UI@@@@QAEXABU1@@Z
 template void TArray<_UI::TUITextColor*>::Add(TArray<_UI::TUITextColor*> const&);
 // FUNCTION: SHH 0x107df0c0 ?Erase@?$TArray@PAUTUITextColor@_UI@@@@QAEXPAPAUTUITextColor@_UI@@0@Z // FUNCTION: SHH360 0x8270e3c8
-// FUNCTION: SHH 0x107df1a0 ?Expand@?$TArray@PAUTUITextColor@_UI@@@@AAEXH@Z // STUB: SHH360 0x82712b08
+// FUNCTION: SHH 0x107df1a0 ?Expand@?$TArray@PAUTUITextColor@_UI@@@@AAEXH@Z // FUNCTION: SHH360 0x82712b08
 // FUNCTION: SHH 0x107df240 ?MoveToNewBuffer@?$TArray@PAUTUITextColor@_UI@@@@AAEXXZ // FUNCTION: SHH360 0x82710d88
 // FUNCTION: SHH 0x107df2f0 ?Reset@?$TArray@PAUTUIFont@_UI@@@@QAEXXZ
 // FUNCTION: SHH 0x107df3a0 ?Add@?$TArray@PAUTUIFont@_UI@@@@QAEXABU1@@Z
 template void TArray<_UI::TUIFont*>::Add(TArray<_UI::TUIFont*> const&);
 // FUNCTION: SHH 0x107df430 ?Erase@?$TArray@PAUTUIFont@_UI@@@@QAEXPAPAUTUIFont@_UI@@0@Z // FUNCTION: SHH360 0x8270e490
-// FUNCTION: SHH 0x107df510 ?Expand@?$TArray@PAUTUIFont@_UI@@@@AAEXH@Z // STUB: SHH360 0x82712bb0
+// FUNCTION: SHH 0x107df510 ?Expand@?$TArray@PAUTUIFont@_UI@@@@AAEXH@Z // FUNCTION: SHH360 0x82712bb0
 // FUNCTION: SHH 0x107df5b0 ?MoveToNewBuffer@?$TArray@PAUTUIFont@_UI@@@@AAEXXZ // FUNCTION: SHH360 0x82710e18
 // FUNCTION: SHH 0x107dfa70 ?SetAllocLength@?$TArray@PAUTUIController@_UI@@@@QAEXH@Z // FUNCTION: SHH360 0x82710ea8
 // FUNCTION: SHH 0x107dfc20 ?Allocate@?$TArray@PAUTUIController@_UI@@@@CAPAPAUTUIController@_UI@@H@Z // FUNCTION: SHH360 0x8270b1f0
@@ -2630,28 +2630,28 @@ template void TArray<_UI::TUIFont*>::Add(TArray<_UI::TUIFont*> const&);
 // FUNCTION: SHH 0x107db350 ??$XML_ElementInstanceList@UTUITextColor@_UI@@UTUITextColorSerializer@2@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTUITextColorSerializer@_UI@@AAU?$TArray@PAUTUITextColor@_UI@@@@H@Z // STUB: SHH360 0x82714080
 // FUNCTION: SHH 0x107db7a0 ??$XML_ElementInstanceList@UTUIFont@_UI@@UTUIFontSerializer@2@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTUIFontSerializer@_UI@@AAU?$TArray@PAUTUIFont@_UI@@@@H@Z // FUNCTION: SHH360 0x827141b0
 // FUNCTION: SHH 0x107db890 ??$XML_ElementInstanceList@UTUIFont@_UI@@UTUIFontSerializer@2@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTUIFontSerializer@_UI@@AAU?$TArray@PAUTUIFont@_UI@@@@H@Z // STUB: SHH360 0x82714260
-// FUNCTION: SHH 0x107d7420 ??$XML_ElementInstanceList@UTUIScreenItem@_UI@@UTUIScreenItemSerializer@2@@TXMLPropertyFormatter@@QAEXABUTUIScreenItemSerializer@_UI@@AAU?$TArray@PAUTUIScreenItem@_UI@@@@H@Z // STUB: SHH360 0x82714718
+// FUNCTION: SHH 0x107d7420 ??$XML_ElementInstanceList@UTUIScreenItem@_UI@@UTUIScreenItemSerializer@2@@TXMLPropertyFormatter@@QAEXABUTUIScreenItemSerializer@_UI@@AAU?$TArray@PAUTUIScreenItem@_UI@@@@H@Z // FUNCTION: SHH360 0x82714718
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_ElementInstanceList<_UI::TUIScreenItem, _UI::TUIScreenItemSerializer>(_UI::TUIScreenItemSerializer const&, TArray<_UI::TUIScreenItem*>&, int);
-// FUNCTION: SHH 0x107d7580 ??$XML_ElementInstanceList@UTUIController@_UI@@UTUIControllerSerializer@2@@TXMLPropertyFormatter@@QAEXABUTUIControllerSerializer@_UI@@AAU?$TArray@PAUTUIController@_UI@@@@H@Z // STUB: SHH360 0x827147b8
+// FUNCTION: SHH 0x107d7580 ??$XML_ElementInstanceList@UTUIController@_UI@@UTUIControllerSerializer@2@@TXMLPropertyFormatter@@QAEXABUTUIControllerSerializer@_UI@@AAU?$TArray@PAUTUIController@_UI@@@@H@Z // FUNCTION: SHH360 0x827147b8
 template void TXMLPropertyFormatter::XML_ElementInstanceList<_UI::TUIController, _UI::TUIControllerSerializer>(_UI::TUIControllerSerializer const&, TArray<_UI::TUIController*>&, int);
-// FUNCTION: SHH 0x107d7a70 ??$XML_ElementInstanceList@UTUITextColor@_UI@@UTUITextColorSerializer@2@@TXMLPropertyFormatter@@QAEXABUTUITextColorSerializer@_UI@@AAU?$TArray@PAUTUITextColor@_UI@@@@H@Z // STUB: SHH360 0x82714858
+// FUNCTION: SHH 0x107d7a70 ??$XML_ElementInstanceList@UTUITextColor@_UI@@UTUITextColorSerializer@2@@TXMLPropertyFormatter@@QAEXABUTUITextColorSerializer@_UI@@AAU?$TArray@PAUTUITextColor@_UI@@@@H@Z // FUNCTION: SHH360 0x82714858
 template void TXMLPropertyFormatter::XML_ElementInstanceList<_UI::TUITextColor, _UI::TUITextColorSerializer>(_UI::TUITextColorSerializer const&, TArray<_UI::TUITextColor*>&, int);
-// FUNCTION: SHH 0x107d7bd0 ??$XML_ElementInstanceList@UTUIFont@_UI@@UTUIFontSerializer@2@@TXMLPropertyFormatter@@QAEXABUTUIFontSerializer@_UI@@AAU?$TArray@PAUTUIFont@_UI@@@@H@Z // STUB: SHH360 0x827148f8
+// FUNCTION: SHH 0x107d7bd0 ??$XML_ElementInstanceList@UTUIFont@_UI@@UTUIFontSerializer@2@@TXMLPropertyFormatter@@QAEXABUTUIFontSerializer@_UI@@AAU?$TArray@PAUTUIFont@_UI@@@@H@Z // FUNCTION: SHH360 0x827148f8
 template void TXMLPropertyFormatter::XML_ElementInstanceList<_UI::TUIFont, _UI::TUIFontSerializer>(_UI::TUIFontSerializer const&, TArray<_UI::TUIFont*>&, int);
-// FUNCTION: SHH 0x107da9f0 ??$XML_ElementInstanceList@UTUIScreenItem@_UI@@UTUIScreenItemSerializer@2@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTUIScreenItemSerializer@_UI@@AAU?$TArray@PAUTUIScreenItem@_UI@@@@H@Z // STUB: SHH360 0x82712178
+// FUNCTION: SHH 0x107da9f0 ??$XML_ElementInstanceList@UTUIScreenItem@_UI@@UTUIScreenItemSerializer@2@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTUIScreenItemSerializer@_UI@@AAU?$TArray@PAUTUIScreenItem@_UI@@@@H@Z // FUNCTION: SHH360 0x82712178
 template void TXMLPropertyTextStreamWriter::XML_ElementInstanceList<_UI::TUIScreenItem, _UI::TUIScreenItemSerializer>(TXMLPropertyFormatter&, _UI::TUIScreenItemSerializer const&, TArray<_UI::TUIScreenItem*>&, int);
 // FUNCTION: SHH 0x107dabf0 ??$XML_ElementInstanceList@UTUIScreenItem@_UI@@UTUIScreenItemSerializer@2@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTUIScreenItemSerializer@_UI@@AAU?$TArray@PAUTUIScreenItem@_UI@@@@H@Z // FUNCTION: SHH360 0x8270dce0
 template void TXMLPropertyBinaryStreamWriter::XML_ElementInstanceList<_UI::TUIScreenItem, _UI::TUIScreenItemSerializer>(TXMLPropertyFormatter&, _UI::TUIScreenItemSerializer const&, TArray<_UI::TUIScreenItem*>&, int);
-// FUNCTION: SHH 0x107daf30 ??$XML_ElementInstanceList@UTUIController@_UI@@UTUIControllerSerializer@2@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTUIControllerSerializer@_UI@@AAU?$TArray@PAUTUIController@_UI@@@@H@Z // STUB: SHH360 0x82712388
+// FUNCTION: SHH 0x107daf30 ??$XML_ElementInstanceList@UTUIController@_UI@@UTUIControllerSerializer@2@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTUIControllerSerializer@_UI@@AAU?$TArray@PAUTUIController@_UI@@@@H@Z // FUNCTION: SHH360 0x82712388
 template void TXMLPropertyTextStreamWriter::XML_ElementInstanceList<_UI::TUIController, _UI::TUIControllerSerializer>(TXMLPropertyFormatter&, _UI::TUIControllerSerializer const&, TArray<_UI::TUIController*>&, int);
 // FUNCTION: SHH 0x107db130 ??$XML_ElementInstanceList@UTUIController@_UI@@UTUIControllerSerializer@2@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTUIControllerSerializer@_UI@@AAU?$TArray@PAUTUIController@_UI@@@@H@Z // FUNCTION: SHH360 0x8270de50
 template void TXMLPropertyBinaryStreamWriter::XML_ElementInstanceList<_UI::TUIController, _UI::TUIControllerSerializer>(TXMLPropertyFormatter&, _UI::TUIControllerSerializer const&, TArray<_UI::TUIController*>&, int);
-// FUNCTION: SHH 0x107db470 ??$XML_ElementInstanceList@UTUITextColor@_UI@@UTUITextColorSerializer@2@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTUITextColorSerializer@_UI@@AAU?$TArray@PAUTUITextColor@_UI@@@@H@Z // STUB: SHH360 0x82712598
+// FUNCTION: SHH 0x107db470 ??$XML_ElementInstanceList@UTUITextColor@_UI@@UTUITextColorSerializer@2@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTUITextColorSerializer@_UI@@AAU?$TArray@PAUTUITextColor@_UI@@@@H@Z // FUNCTION: SHH360 0x82712598
 template void TXMLPropertyTextStreamWriter::XML_ElementInstanceList<_UI::TUITextColor, _UI::TUITextColorSerializer>(TXMLPropertyFormatter&, _UI::TUITextColorSerializer const&, TArray<_UI::TUITextColor*>&, int);
 // FUNCTION: SHH 0x107db670 ??$XML_ElementInstanceList@UTUITextColor@_UI@@UTUITextColorSerializer@2@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTUITextColorSerializer@_UI@@AAU?$TArray@PAUTUITextColor@_UI@@@@H@Z // FUNCTION: SHH360 0x8270dfc0
 template void TXMLPropertyBinaryStreamWriter::XML_ElementInstanceList<_UI::TUITextColor, _UI::TUITextColorSerializer>(TXMLPropertyFormatter&, _UI::TUITextColorSerializer const&, TArray<_UI::TUITextColor*>&, int);
-// FUNCTION: SHH 0x107db9b0 ??$XML_ElementInstanceList@UTUIFont@_UI@@UTUIFontSerializer@2@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTUIFontSerializer@_UI@@AAU?$TArray@PAUTUIFont@_UI@@@@H@Z // STUB: SHH360 0x827127a8
+// FUNCTION: SHH 0x107db9b0 ??$XML_ElementInstanceList@UTUIFont@_UI@@UTUIFontSerializer@2@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTUIFontSerializer@_UI@@AAU?$TArray@PAUTUIFont@_UI@@@@H@Z // FUNCTION: SHH360 0x827127a8
 template void TXMLPropertyTextStreamWriter::XML_ElementInstanceList<_UI::TUIFont, _UI::TUIFontSerializer>(TXMLPropertyFormatter&, _UI::TUIFontSerializer const&, TArray<_UI::TUIFont*>&, int);
 // FUNCTION: SHH 0x107dbbb0 ??$XML_ElementInstanceList@UTUIFont@_UI@@UTUIFontSerializer@2@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTUIFontSerializer@_UI@@AAU?$TArray@PAUTUIFont@_UI@@@@H@Z // FUNCTION: SHH360 0x8270e130
 template void TXMLPropertyBinaryStreamWriter::XML_ElementInstanceList<_UI::TUIFont, _UI::TUIFontSerializer>(TXMLPropertyFormatter&, _UI::TUIFontSerializer const&, TArray<_UI::TUIFont*>&, int);
@@ -2663,29 +2663,29 @@ template void* TXMLDataLoader::Res_DeserializeText<_UI::TUIScreen>(TArchive&, in
 template void* TXMLDataLoader::Res_DeserializeBinary<_UI::TUIScreenList>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x107dcc30 ??$Res_DeserializeText@UTUIScreenList@_UI@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82716628
 template void* TXMLDataLoader::Res_DeserializeText<_UI::TUIScreenList>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x107de020 ??$XML_DeserializeBinary@UTUIScreen@_UI@@@TXMLPropertyArchiveHandler@@QAE_NAAUTUIScreen@_UI@@AAUTArchive@@@Z // STUB: SHH360 0x827144b0
+// FUNCTION: SHH 0x107de020 ??$XML_DeserializeBinary@UTUIScreen@_UI@@@TXMLPropertyArchiveHandler@@QAE_NAAUTUIScreen@_UI@@AAUTArchive@@@Z // FUNCTION: SHH360 0x827144b0
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<_UI::TUIScreen>(_UI::TUIScreen&, TArchive&);
 // FUNCTION: SHH 0x107de270 ??$XML_DeserializeText@UTUIScreen@_UI@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTUIScreen@_UI@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x82713a88
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<_UI::TUIScreen>(char const*, _UI::TUIScreen&, TArchive&, int, TSaxParserInterface*);
 // FUNCTION: SHH 0x107de3a0 ??$XML_SerializeBinary@UTUIScreen@_UI@@@TXMLPropertyArchiveHandler@@QAE_NAAUTUIScreen@_UI@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82714638
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<_UI::TUIScreen>(_UI::TUIScreen&, TArchive&);
-// FUNCTION: SHH 0x107de4a0 ??$XML_DeserializeBinary@UTUIScreenList@_UI@@@TXMLPropertyArchiveHandler@@QAE_NAAUTUIScreenList@_UI@@AAUTArchive@@@Z // STUB: SHH360 0x82715f28
+// FUNCTION: SHH 0x107de4a0 ??$XML_DeserializeBinary@UTUIScreenList@_UI@@@TXMLPropertyArchiveHandler@@QAE_NAAUTUIScreenList@_UI@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82715f28
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<_UI::TUIScreenList>(_UI::TUIScreenList&, TArchive&);
 // FUNCTION: SHH 0x107de6f0 ??$XML_DeserializeText@UTUIScreenList@_UI@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTUIScreenList@_UI@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x82716560
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<_UI::TUIScreenList>(char const*, _UI::TUIScreenList&, TArchive&, int, TSaxParserInterface*);
 // FUNCTION: SHH 0x107de820 ??$XML_SerializeBinary@UTUIScreenList@_UI@@@TXMLPropertyArchiveHandler@@QAE_NAAUTUIScreenList@_UI@@AAUTArchive@@@Z // FUNCTION: SHH360 0x827160b0
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<_UI::TUIScreenList>(_UI::TUIScreenList&, TArchive&);
-// FUNCTION: SHH 0x107df660 ??$Serialize@UTUIScreen@_UI@@@TXMLPropertyFormatter@@AAEXPBDAAUTUIScreen@_UI@@AAUTArchive@@@Z // STUB: SHH360 0x82713b50
+// FUNCTION: SHH 0x107df660 ??$Serialize@UTUIScreen@_UI@@@TXMLPropertyFormatter@@AAEXPBDAAUTUIScreen@_UI@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82713b50
 template void TXMLPropertyFormatter::Serialize<_UI::TUIScreen>(char const*, _UI::TUIScreen&, TArchive&);
-// FUNCTION: SHH 0x107df780 ??$XML_DeserializeText@UTUIScreen@_UI@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTUIScreen@_UI@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x82712c58
+// FUNCTION: SHH 0x107df780 ??$XML_DeserializeText@UTUIScreen@_UI@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTUIScreen@_UI@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x82712c58
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<_UI::TUIScreen>(char const*, _UI::TUIScreen&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x107df870 ??$Serialize@UTUIScreenList@_UI@@@TXMLPropertyFormatter@@AAEXPBDAAUTUIScreenList@_UI@@AAUTArchive@@@Z // STUB: SHH360 0x82715d60
+// FUNCTION: SHH 0x107df870 ??$Serialize@UTUIScreenList@_UI@@@TXMLPropertyFormatter@@AAEXPBDAAUTUIScreenList@_UI@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82715d60
 template void TXMLPropertyFormatter::Serialize<_UI::TUIScreenList>(char const*, _UI::TUIScreenList&, TArchive&);
-// FUNCTION: SHH 0x107df980 ??$XML_DeserializeText@UTUIScreenList@_UI@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTUIScreenList@_UI@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x82716190
+// FUNCTION: SHH 0x107df980 ??$XML_DeserializeText@UTUIScreenList@_UI@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTUIScreenList@_UI@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x82716190
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<_UI::TUIScreenList>(char const*, _UI::TUIScreenList&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x107e0510 ??$Deserialize@UTUIScreen@_UI@@@TXMLPropertyFormatter@@AAEXPBDAAUTUIScreen@_UI@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x82711308
+// FUNCTION: SHH 0x107e0510 ??$Deserialize@UTUIScreen@_UI@@@TXMLPropertyFormatter@@AAEXPBDAAUTUIScreen@_UI@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82711308
 template void TXMLPropertyFormatter::Deserialize<_UI::TUIScreen>(char const*, _UI::TUIScreen&, TXMLPropNodeLink const*);
-// FUNCTION: SHH 0x107e0850 ??$Deserialize@UTUIScreenList@_UI@@@TXMLPropertyFormatter@@AAEXPBDAAUTUIScreenList@_UI@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x82715df8
+// FUNCTION: SHH 0x107e0850 ??$Deserialize@UTUIScreenList@_UI@@@TXMLPropertyFormatter@@AAEXPBDAAUTUIScreenList@_UI@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82715df8
 template void TXMLPropertyFormatter::Deserialize<_UI::TUIScreenList>(char const*, _UI::TUIScreenList&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x107d7d30 ??$XML_Deserialize@UTUIScreen@_UI@@@TXMLDataLoader@@SA_NPBDAAUTUIScreen@_UI@@ABUTFileName@@_N@Z // STUB: SHH360 0x82714f38
 // FUNCTION: SHH 0x107d8af0 ??$XML_Deserialize@UTUIScreenList@_UI@@@TXMLDataLoader@@SA_NPBDAAUTUIScreenList@_UI@@ABUTFileName@@_N@Z // STUB: SHH360 0x82716748

@@ -40,7 +40,7 @@ struct TAIDebugCommandMgr
 		TVector m_pos;
 		int m_hAttachedTo;
 
-		TAIDebugPrim() : m_ePrimType(INVALID), m_id(-1), m_hAttachedTo(0) // FUNCTION: SHH 0x10672790 // STUB: SHH360 0x826237b8
+		TAIDebugPrim() : m_ePrimType(INVALID), m_id(-1), m_hAttachedTo(0) // FUNCTION: SHH 0x10672790 // FUNCTION: SHH360 0x826237b8
 		{
 			m_color = TColor(TRGBA(1.0f, 1.0f, 1.0f, 1.0f));
 

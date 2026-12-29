@@ -419,7 +419,7 @@ bool TFXHandle::IsEffectActive() const // FUNCTION: SHH 0x1072b940 // FUNCTION: 
 
 
 
-INSTANCE_IMPLEMENT(IFXHandleManager, IEntity) // FUNCTION: SHH 0x1072b990 // FUNCTION: SHH 0x1072b9a0 // FUNCTION: SHH 0x1072b9b0 // FUNCTION: SHH 0x1072b9c0 // FUNCTION: SHH 0x1072b9d0 // FUNCTION: SHH360 0x826a2d30 // FUNCTION: SHH360 0x826a2d40 // FUNCTION: SHH360 0x826a2d50 // FUNCTION: SHH360 0x826a2d58 // STUB: SHH360 0x826a2d68
+INSTANCE_IMPLEMENT(IFXHandleManager, IEntity) // FUNCTION: SHH 0x1072b990 // FUNCTION: SHH 0x1072b9a0 // FUNCTION: SHH 0x1072b9b0 // FUNCTION: SHH 0x1072b9c0 // FUNCTION: SHH 0x1072b9d0 // FUNCTION: SHH360 0x826a2d30 // FUNCTION: SHH360 0x826a2d40 // FUNCTION: SHH360 0x826a2d50 // FUNCTION: SHH360 0x826a2d58 // FUNCTION: SHH360 0x826a2d68
 
 
 IFXHandleManager::IFXHandleManager() // FUNCTION: SHH 0x1072ba10 // FUNCTION: SHH360 0x826a3dc0
@@ -486,7 +486,7 @@ void IFXHandleManager::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1072b
 
 
 
-TFXHandle* IFXHandleManager::SpawnTransientEffect(const TIDString& fxID) // FUNCTION: SHH 0x1072bd70 // STUB: SHH360 0x826a5150
+TFXHandle* IFXHandleManager::SpawnTransientEffect(const TIDString& fxID) // FUNCTION: SHH 0x1072bd70 // FUNCTION: SHH360 0x826a5150
 {
 	if (fxID.IsEmpty())
 	{
@@ -495,14 +495,14 @@ TFXHandle* IFXHandleManager::SpawnTransientEffect(const TIDString& fxID) // FUNC
 
 	return static_cast<IFXHandleManager*>(GetSingleton())->SpawnTransientEffectImpl(fxID, GetStringTable()->GetGroupFilePath(fxID));
 }
-TFXHandle* IFXHandleManager::SpawnTransientEffectByFile(const char* groupFile) // FUNCTION: SHH 0x1072bdd0 // STUB: SHH360 0x826a4e58
+TFXHandle* IFXHandleManager::SpawnTransientEffectByFile(const char* groupFile) // FUNCTION: SHH 0x1072bdd0 // FUNCTION: SHH360 0x826a4e58
 {
 	return static_cast<IFXHandleManager*>(GetSingleton())->SpawnTransientEffectImpl(TIDString(), groupFile);
 }
 
 
 
-TFXHandle* IFXHandleManager::SpawnHandle(const TIDString& fxID, IObject* pOwner) // FUNCTION: SHH 0x1072be40 // STUB: SHH360 0x826a5228
+TFXHandle* IFXHandleManager::SpawnHandle(const TIDString& fxID, IObject* pOwner) // FUNCTION: SHH 0x1072be40 // FUNCTION: SHH360 0x826a5228
 {
 	if (fxID.IsEmpty())
 	{
@@ -511,7 +511,7 @@ TFXHandle* IFXHandleManager::SpawnHandle(const TIDString& fxID, IObject* pOwner)
 
 	return static_cast<IFXHandleManager*>(GetSingleton())->SpawnHandleImpl(fxID, GetStringTable()->GetGroupFilePath(fxID), pOwner);
 }
-TFXHandle* IFXHandleManager::SpawnHandle(IFXGroup* pGroup, IObject* pOwner) // FUNCTION: SHH 0x1072bea0 // STUB: SHH360 0x826a4ee0
+TFXHandle* IFXHandleManager::SpawnHandle(IFXGroup* pGroup, IObject* pOwner) // FUNCTION: SHH 0x1072bea0 // FUNCTION: SHH360 0x826a4ee0
 {
 	if (!pGroup)
 	{
@@ -520,21 +520,21 @@ TFXHandle* IFXHandleManager::SpawnHandle(IFXGroup* pGroup, IObject* pOwner) // F
 
 	return static_cast<IFXHandleManager*>(GetSingleton())->SpawnHandleImpl(pGroup, pOwner);
 }
-TFXHandle* IFXHandleManager::SpawnHandleByFile(const char* groupFile, IObject* pOwner) // FUNCTION: SHH 0x1072bed0 // STUB: SHH360 0x826a4f28
+TFXHandle* IFXHandleManager::SpawnHandleByFile(const char* groupFile, IObject* pOwner) // FUNCTION: SHH 0x1072bed0 // FUNCTION: SHH360 0x826a4f28
 {
 	return static_cast<IFXHandleManager*>(GetSingleton())->SpawnHandleImpl(TIDString(), groupFile, pOwner);
 }
 
 
 
-void IFXHandleManager::ReleaseHandle(TFXHandle*& pFX, bool forceRelease) // FUNCTION: SHH 0x1072bf40 // STUB: SHH360 0x826a4830
+void IFXHandleManager::ReleaseHandle(TFXHandle*& pFX, bool forceRelease) // FUNCTION: SHH 0x1072bf40 // FUNCTION: SHH360 0x826a4830
 {
 	static_cast<IFXHandleManager*>(GetSingleton())->ReleaseHandleImpl(pFX, forceRelease);
 }
 
 
 
-void IFXHandleManager::ReleaseOwnedHandles(int ownerId) // FUNCTION: SHH 0x1072bf60 // STUB: SHH360 0x826a4868
+void IFXHandleManager::ReleaseOwnedHandles(int ownerId) // FUNCTION: SHH 0x1072bf60 // FUNCTION: SHH360 0x826a4868
 {
 	static_cast<IFXHandleManager*>(GetSingleton())->ReleaseOwnedHandlesImpl(ownerId);
 }
@@ -545,7 +545,7 @@ void IFXHandleManager::ReleaseOwnedHandles(int ownerId) // FUNCTION: SHH 0x1072b
 
 
 
-TFXHandle* IFXHandleManager::GetHandle(unsigned int id) // FUNCTION: SHH 0x1072bf80 // STUB: SHH360 0x826a48a0
+TFXHandle* IFXHandleManager::GetHandle(unsigned int id) // FUNCTION: SHH 0x1072bf80 // FUNCTION: SHH360 0x826a48a0
 {
 	TFXHandle* handle = static_cast<IFXHandleManager*>(GetSingleton())->m_activeFXTable.Find(id);
 	if (handle)
@@ -892,7 +892,7 @@ template IInstance* TScriptDefTemplate<IFXHandleManager>::CreateInstance();
 template TTypeInfoPrim TScriptDefTemplate<IFXHandleManager>::GetTypeInfo();
 // FUNCTION: SHH 0x1072e040 ?CreateDefaultInstance@?$TScriptDefTemplate@UIFXHandleManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826a3f90
 template IInstance* TScriptDefTemplate<IFXHandleManager>::CreateDefaultInstance();
-// FUNCTION: SHH 0x1072e1e0 ??_E?$TScriptDefTemplate@UIFXHandleManager@@@@UAEPAXI@Z // STUB: SHH360 0x826a3070
+// FUNCTION: SHH 0x1072e1e0 ??_E?$TScriptDefTemplate@UIFXHandleManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826a3070
 
 // FUNCTION: SHH 0x1072dcb0 ??$rtti_cast@UIFXGroup@@@@YAPAUIFXGroup@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826a34e8
 template IFXGroup* rtti_cast<IFXGroup>(TRTTI*);

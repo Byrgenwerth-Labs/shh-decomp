@@ -205,7 +205,7 @@ void TCamComInvestigation::GetMeshPointers(IObject* pPlayer) // FUNCTION: SHH 0x
 
 
 
-void TCamComInvestigation::HideMeshes() // FUNCTION: SHH 0x10d29f40 // STUB: SHH360 0x82a7a338
+void TCamComInvestigation::HideMeshes() // FUNCTION: SHH 0x10d29f40 // FUNCTION: SHH360 0x82a7a338
 {
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 	pPlayer->Set_FadeOpacity(0.0f, 0);
@@ -217,7 +217,7 @@ void TCamComInvestigation::HideMeshes() // FUNCTION: SHH 0x10d29f40 // STUB: SHH
 
 
 
-void TCamComInvestigation::RestoreMeshes() // FUNCTION: SHH 0x10d29fe0 // STUB: SHH360 0x82a7a428
+void TCamComInvestigation::RestoreMeshes() // FUNCTION: SHH 0x10d29fe0 // FUNCTION: SHH360 0x82a7a428
 {
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 	pPlayer->Set_FadeOpacity(1.0f, 0);

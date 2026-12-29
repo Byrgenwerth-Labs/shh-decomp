@@ -14,7 +14,7 @@ static const char* s_effectNames[XML_SFX_COUNT] = {
 	"SFX_WeatherFog", "SFX_WeatherParticleFog", "SFX_CinemaFilterTint", "SFX_CinemaFilterBrightness", "SFX_CinemaFilterToneMap",
 	"SFX_CinemaFilterBloom", "SFX_CinemaFilterGrain", "SFX_CinemaFilterDepthOfField", "SFX_MotionBlur", "SFX_HeatHaze"
 };
-INSTANCE_IMPLEMENT(TXMLSpecialFXManager, IObject) // FUNCTION: SHH 0x10818060 // FUNCTION: SHH 0x10818070 // FUNCTION: SHH 0x10818080 // FUNCTION: SHH 0x10818090 // FUNCTION: SHH 0x108180a0 // FUNCTION: SHH360 0x82746c88 // FUNCTION: SHH360 0x82746c98 // FUNCTION: SHH360 0x82746ca8 // FUNCTION: SHH360 0x82746cb0 // STUB: SHH360 0x82746cc0
+INSTANCE_IMPLEMENT(TXMLSpecialFXManager, IObject) // FUNCTION: SHH 0x10818060 // FUNCTION: SHH 0x10818070 // FUNCTION: SHH 0x10818080 // FUNCTION: SHH 0x10818090 // FUNCTION: SHH 0x108180a0 // FUNCTION: SHH360 0x82746c88 // FUNCTION: SHH360 0x82746c98 // FUNCTION: SHH360 0x82746ca8 // FUNCTION: SHH360 0x82746cb0 // FUNCTION: SHH360 0x82746cc0
 // include: c:\slayer\pc\slayer\engine\egraphics\scene
 XMLSpecialFXType GetEffectEnumeration(const char* pEffectTypeName) // FUNCTION: SHH 0x108180e0 // FUNCTION: SHH360 0x82746cf0
 {
@@ -619,7 +619,7 @@ template IInstance* TScriptDefTemplate<TXMLSpecialFXManager>::CreateInstance();
 template TTypeInfoPrim TScriptDefTemplate<TXMLSpecialFXManager>::GetTypeInfo();
 // FUNCTION: SHH 0x108269a0 ?CreateDefaultInstance@?$TScriptDefTemplate@UTXMLSpecialFXManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x827583d0
 template IInstance* TScriptDefTemplate<TXMLSpecialFXManager>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10826b40 // STUB: SHH360 0x827473e8
+// FUNCTION: SHH 0x10826b40 // FUNCTION: SHH360 0x827473e8
 // FUNCTION: SHH 0x10819fb0 static ValidateName
 // FUNCTION: SHH 0x1081ab40 ??1TDepthOfFieldFX@@UAE@XZ // FUNCTION: SHH360 0x82745298
 // FUNCTION: SHH 0x1081ac80 ??_GTXMLSpecialFXManager@@UAEPAXI@Z // STUB: SHH360 0x82759db0

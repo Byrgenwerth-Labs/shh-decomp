@@ -225,7 +225,7 @@ template void TArray<TAIAStarMap2D::TNode*>::Add(TArray<TAIAStarMap2D::TNode*> c
 template int TArray<TAIAStarMap2D::TNode*>::Add(TAIAStarMap2D::TNode* const&);
 // FUNCTION: SHH 0x105d8c60 ?At@?$TArray@PAUTNode@TAIAStarMap2D@@@@QBEABQAUTNode@TAIAStarMap2D@@H@Z // FUNCTION: SHH360 0x825b44d8
 template TAIAStarMap2D::TNode* const& TArray<TAIAStarMap2D::TNode*>::At(int) const;
-// FUNCTION: SHH 0x105d8d50 ?Expand@?$TArray@PAUTNode@TAIAStarMap2D@@@@AAEXH@Z // STUB: SHH360 0x825b4db0
+// FUNCTION: SHH 0x105d8d50 ?Expand@?$TArray@PAUTNode@TAIAStarMap2D@@@@AAEXH@Z // FUNCTION: SHH360 0x825b4db0
 template void TArray<TAIAStarMap2D::TNode*>::Expand(int);
 // FUNCTION: SHH 0x105d8df0 ?MoveToNewBuffer@?$TArray@PAUTNode@TAIAStarMap2D@@@@AAEXXZ // FUNCTION: SHH360 0x825b4928
 template void TArray<TAIAStarMap2D::TNode*>::MoveToNewBuffer();

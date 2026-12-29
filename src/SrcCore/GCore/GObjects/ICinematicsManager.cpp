@@ -18,7 +18,7 @@
 #include "TCine_EventsDef.h"
 #include "IProjectileManager.h"
 #include "ICutscene.h"
-INSTANCE_IMPLEMENT(ICinematicsManager, IEntity) // FUNCTION: SHH 0x10758910 // FUNCTION: SHH 0x10758920 // FUNCTION: SHH 0x10758930 // FUNCTION: SHH 0x10758940 // FUNCTION: SHH 0x10758950 // FUNCTION: SHH360 0x826c3f30 // FUNCTION: SHH360 0x826c3f40 // FUNCTION: SHH360 0x826c3f50 // FUNCTION: SHH360 0x826c3f58 // STUB: SHH360 0x826c3f68
+INSTANCE_IMPLEMENT(ICinematicsManager, IEntity) // FUNCTION: SHH 0x10758910 // FUNCTION: SHH 0x10758920 // FUNCTION: SHH 0x10758930 // FUNCTION: SHH 0x10758940 // FUNCTION: SHH 0x10758950 // FUNCTION: SHH360 0x826c3f30 // FUNCTION: SHH360 0x826c3f40 // FUNCTION: SHH360 0x826c3f50 // FUNCTION: SHH360 0x826c3f58 // FUNCTION: SHH360 0x826c3f68
 
 ICinematicsManager::ICinematicsManager() // FUNCTION: SHH 0x10758990 // FUNCTION: SHH360 0x826c5f78
 {
@@ -336,7 +336,7 @@ void ICinematicsManager::Event_CutsceneStart(ICutscene* pCutscene) // FUNCTION: 
 	m_fCurrentCutsceneElapsed = 0.0f;
 }
 
-void ICinematicsManager::Event_CutsceneStop(ICutscene* pCutscene) // FUNCTION: SHH 0x10759980 // STUB: SHH360 0x826c6290
+void ICinematicsManager::Event_CutsceneStop(ICutscene* pCutscene) // FUNCTION: SHH 0x10759980 // FUNCTION: SHH360 0x826c6290
 {
 	TCineEventInfo aEventInfo;
 	aEventInfo.nType = TCineEventInfo::CE_Cutscene;
@@ -512,7 +512,7 @@ void TFullScreenFade::SetUpFade(float fadeTime, const TRGBA& fadeToColor) // FUN
 }
 
 
-void TFullScreenFade::Reset() // FUNCTION: SHH 0x1075a3c0 // STUB: SHH360 0x826c54a0
+void TFullScreenFade::Reset() // FUNCTION: SHH 0x1075a3c0 // FUNCTION: SHH360 0x826c54a0
 {
 	m_time = 0.0f;
 	m_fadeTime = 0.0f;
@@ -520,7 +520,7 @@ void TFullScreenFade::Reset() // FUNCTION: SHH 0x1075a3c0 // STUB: SHH360 0x826c
 	m_fadeToColor = TRGBA::Black();
 }
 
-// FUNCTION: SHH 0x1075abb0 ??0TFullScreenFade@@QAE@XZ // STUB: SHH360 0x826c5110
+// FUNCTION: SHH 0x1075abb0 ??0TFullScreenFade@@QAE@XZ // FUNCTION: SHH360 0x826c5110
 // FUNCTION: SHH 0x1075acb0 ?GetTypeInfo@ICinematicsManager@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826c60f8
 // FUNCTION: SHH 0x1075ace0 ?IsTypeOf@ICinematicsManager@@UBE_NUTTypeInfoPrim@@@Z // FUNCTION: SHH360 0x826c6130
 // FUNCTION: SHH 0x1075ad70 ?GetParentTypeInfo@ICinematicsManager@@UBE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826c61c0
@@ -536,12 +536,12 @@ void TFullScreenFade::Reset() // FUNCTION: SHH 0x1075a3c0 // STUB: SHH360 0x826c
 // FUNCTION: SHH 0x1075cc40 ?CreateInstance@?$TScriptDefTemplate@UICinematicsManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826c4378
 // FUNCTION: SHH 0x1075cdc0 ?GetTypeInfo@?$TScriptDefTemplate@UICinematicsManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826c4c78
 // FUNCTION: SHH 0x1075cdf0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICinematicsManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826c67e0
-// FUNCTION: SHH 0x1075cf90 ??_G?$TScriptDefTemplate@UICinematicsManager@@@@UAEPAXI@Z // STUB: SHH360 0x826c4450
+// FUNCTION: SHH 0x1075cf90 ??_G?$TScriptDefTemplate@UICinematicsManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826c4450
 
 // FUNCTION: SHH 0x1075b080 ?Clear@?$TArray@PAUICutscene@@@@QAEXXZ // FUNCTION: SHH360 0x826c5658
 // FUNCTION: SHH 0x1075b190 ?Add@?$TArray@PAUICutscene@@@@QAEHABQAUICutscene@@@Z // FUNCTION: SHH360 0x826c68d8
 // FUNCTION: SHH 0x1075b2f0 ?Contains@?$TArray@PAUIStreamedCinematicManager@@@@QBE_NABQAUIStreamedCinematicManager@@@Z // FUNCTION: SHH360 0x826c44a0
-// FUNCTION: SHH 0x1075bc80 ?Expand@?$TArray@PAUICutscene@@@@AAEXH@Z // STUB: SHH360 0x826c5c18
+// FUNCTION: SHH 0x1075bc80 ?Expand@?$TArray@PAUICutscene@@@@AAEXH@Z // FUNCTION: SHH360 0x826c5c18
 // FUNCTION: SHH 0x1075bd20 ?MoveToNewBuffer@?$TArray@PAUICutscene@@@@AAEXXZ // FUNCTION: SHH360 0x826c56a0
 // FUNCTION: SHH 0x1075bdd0 ??$Add@PBQAUICutscene@@@?$TArray@PAUICutscene@@@@QAEXPBQAUICutscene@@0@Z // FUNCTION: SHH360 0x826c6aa0
 // FUNCTION: SHH 0x1075be10 ?Idx@?$TArray@PAUIStreamedCinematicManager@@@@QBEHABQAUIStreamedCinematicManager@@@Z // FUNCTION: SHH360 0x826c46a8
@@ -580,7 +580,7 @@ template bool TArray<TCineEventInfo>::Remove(int);
 template TCineEventInfo& TArray<TCineEventInfo>::At(int);
 // FUNCTION: SHH 0x1075c320 ?Erase@?$TArray@UTCineEventInfo@@@@QAEXPAUTCineEventInfo@@0@Z // FUNCTION: SHH360 0x826c5cc0
 template void TArray<TCineEventInfo>::Erase(TCineEventInfo*, TCineEventInfo*);
-// FUNCTION: SHH 0x1075c430 ?Expand@?$TArray@UTCineEventInfo@@@@AAEXH@Z // STUB: SHH360 0x826c6ae0
+// FUNCTION: SHH 0x1075c430 ?Expand@?$TArray@UTCineEventInfo@@@@AAEXH@Z // FUNCTION: SHH360 0x826c6ae0
 template void TArray<TCineEventInfo>::Expand(int);
 // FUNCTION: SHH 0x1075c4d0 ?MoveToNewBuffer@?$TArray@UTCineEventInfo@@@@AAEXXZ // FUNCTION: SHH360 0x826c5db8
 template void TArray<TCineEventInfo>::MoveToNewBuffer();

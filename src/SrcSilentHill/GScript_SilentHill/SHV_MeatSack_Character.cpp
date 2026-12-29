@@ -126,7 +126,7 @@ void char_script_Meatsack::HandleAction(EAIActionType action, EAIScriptEvent eve
 	}
 }
 
-bool char_script_Meatsack::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10abdb20 // STUB: SHH360 0x82dced78
+bool char_script_Meatsack::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10abdb20 // FUNCTION: SHH360 0x82dced78
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Meatsack);
 	if (ScriptName == TIDStringLiteral("SackAlert!"))
@@ -139,7 +139,7 @@ bool char_script_Meatsack::Script_ExecuteScript(const TIDString& ScriptName, voi
 		return parent::Script_ExecuteScript(ScriptName, __pOptionalData);
 }
 
-void char_script_Meatsack::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10abdc20 // STUB: SHH360 0x82dcee38
+void char_script_Meatsack::DetermineWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10abdc20 // FUNCTION: SHH360 0x82dcee38
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Meatsack);
 	if (damageType == TIDStringLiteral("Undetermined"))

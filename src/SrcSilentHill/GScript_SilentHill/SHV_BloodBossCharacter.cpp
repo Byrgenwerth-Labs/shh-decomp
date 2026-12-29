@@ -420,7 +420,7 @@ void char_script_BloodBoss::HandleAction(EAIActionType action, EAIScriptEvent ev
 		break;
 	}
 }
-bool char_script_BloodBoss::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x1093cb40 // MATCH-PENDING: R17, two code-free statements (line 427, DoBBWallCharge branch) at X360 _d lines 526-531 (no code there; owner ruling 2026-12-11) // STUB: SHH360 0x82cbd8f0
+bool char_script_BloodBoss::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x1093cb40 // MATCH-PENDING: R17, two code-free statements (line 427, DoBBWallCharge branch) at X360 _d lines 526-531 (no code there; owner ruling 2026-12-11) // FUNCTION: SHH360 0x82cbd8f0
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BloodBoss);
 	if (ScriptName == TIDStringLiteral("DoBBWallCharge"))
@@ -835,7 +835,7 @@ void char_script_BloodBoss::DetermineWoundDamageType(bool& bHandled, EAICharClas
 		parent::DetermineWoundDamageType(bHandled, attackerCharacterClass, weaponName, hitLocation, damageType, boneIndex, impactPos, impactNormal, powerLevel);
 }
 
-void char_script_BloodBoss::HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x1093fb80 // STUB: SHH360 0x82cbfab8
+void char_script_BloodBoss::HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x1093fb80 // FUNCTION: SHH360 0x82cbfab8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BloodBoss);
 	if (damageType != TIDStringLiteral("Undetermined"))

@@ -2202,7 +2202,7 @@ template scripting::TScriptStateImpl<char_script_Alex>::TScriptStateImpl(char_sc
 template scripting::TScriptCharacter* scripting::TScriptCharacterDefImpl<char_script_Alex>::Construct();
 // FUNCTION: SHH 0x108cf340 ?Add@?$TArray@UTScrWatch@@@@QAEHABUTScrWatch@@@Z // FUNCTION: SHH360 0x82c6e7d8
 // FUNCTION: SHH 0x108cf4c0 ??$rtti_cast@Uchar_script_Sepulcher@@@@YAPAUchar_script_Sepulcher@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x82c685a8
-// FUNCTION: SHH 0x108cf530 ?Expand@?$TArray@UTScrWatch@@@@AAEXH@Z // STUB: SHH360 0x82c6e370
+// FUNCTION: SHH 0x108cf530 ?Expand@?$TArray@UTScrWatch@@@@AAEXH@Z // FUNCTION: SHH360 0x82c6e370
 // FUNCTION: SHH 0x108cf5d0 ?MoveToNewBuffer@?$TArray@UTScrWatch@@@@AAEXXZ // FUNCTION: SHH360 0x82c6de08
 // FUNCTION: SHH 0x108cf6c0 ?SetAllocLength@?$TArray@UTScrWatch@@@@QAEXH@Z // FUNCTION: SHH360 0x82c6deb8
 // FUNCTION: SHH 0x108cf910 ?Allocate@?$TArray@UTScrWatch@@@@CAPAUTScrWatch@@H@Z // FUNCTION: SHH360 0x82c66940

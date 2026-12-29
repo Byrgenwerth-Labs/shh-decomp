@@ -8,7 +8,7 @@
 #include "../TGCoreInterface.h"
 #include "TInstRenderData.h"
 
-INSTANCE_IMPLEMENT(ICinematicsPlayer, IEntity) // FUNCTION: SHH 0x1075cfe0 // FUNCTION: SHH 0x1075cff0 // FUNCTION: SHH 0x1075d000 // FUNCTION: SHH 0x1075d010 // FUNCTION: SHH 0x1075d020 // FUNCTION: SHH360 0x826c7648 // FUNCTION: SHH360 0x826c7658 // FUNCTION: SHH360 0x826c7668 // FUNCTION: SHH360 0x826c7670 // STUB: SHH360 0x826c7680
+INSTANCE_IMPLEMENT(ICinematicsPlayer, IEntity) // FUNCTION: SHH 0x1075cfe0 // FUNCTION: SHH 0x1075cff0 // FUNCTION: SHH 0x1075d000 // FUNCTION: SHH 0x1075d010 // FUNCTION: SHH 0x1075d020 // FUNCTION: SHH360 0x826c7648 // FUNCTION: SHH360 0x826c7658 // FUNCTION: SHH360 0x826c7668 // FUNCTION: SHH360 0x826c7670 // FUNCTION: SHH360 0x826c7680
 
 ICinematicsPlayer::ICinematicsPlayer() // FUNCTION: SHH 0x1075d060 // FUNCTION: SHH360 0x826c7e20
 {
@@ -173,7 +173,7 @@ void ICinematicsPlayer::SlayEd_QueryDrawInfo(TArray<TInstRenderData*>& dList) //
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1075db60 ??_EICinematicsPlayer@@UAEPAXI@Z // FUNCTION: SHH360 0x826c7e80
-// FUNCTION: SHH 0x1075df50 ??_E?$TScriptDefTemplate@UICinematicsPlayer@@@@UAEPAXI@Z // STUB: SHH360 0x826c7af8
+// FUNCTION: SHH 0x1075df50 ??_E?$TScriptDefTemplate@UICinematicsPlayer@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826c7af8
 // FUNCTION: SHH 0x1075dc00 ?CreateInstance@?$TScriptDefTemplate@UICinematicsPlayer@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826c7a20
 // FUNCTION: SHH 0x1075dd80 ?GetTypeInfo@?$TScriptDefTemplate@UICinematicsPlayer@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826c7b48
 // FUNCTION: SHH 0x1075ddb0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICinematicsPlayer@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826c7ed0

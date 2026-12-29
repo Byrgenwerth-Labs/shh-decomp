@@ -499,36 +499,36 @@ void TPackage::OptimizeStrings() // FUNCTION: SHH 0x10be6380 // STUB: SHH360 0x8
 // FUNCTION: SHH 0x10be83c0 ?OnHeapSwitch@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82eaff58
 // FUNCTION: SHH 0x10be8400 ?OnHeapReset@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@UAEXXZ // FUNCTION: SHH360 0x82eb3a20
 // FUNCTION: SHH 0x10be84d0 ?Add@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@QAEHABUTAssetRefSerializer@TPackage@PackageSystem@@@Z // FUNCTION: SHH360 0x82eb51c8
-// FUNCTION: SHH 0x10be86f0 ??$XML_ElementList@UTAssetRefSerializer@TPackage@PackageSystem@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@H@Z // STUB: SHH360 0x82eb5638
+// FUNCTION: SHH 0x10be86f0 ??$XML_ElementList@UTAssetRefSerializer@TPackage@PackageSystem@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@H@Z // FUNCTION: SHH360 0x82eb5638
 // FUNCTION: SHH 0x10be8860 ?Add@?$TArray@UTAssetReference@TPackage@PackageSystem@@@@QAEHABUTAssetReference@TPackage@PackageSystem@@@Z // FUNCTION: SHH360 0x82eb3220
 // FUNCTION: SHH 0x10be8a90 ?Reset@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAEXXZ // FUNCTION: SHH360 0x82eb1260
 // FUNCTION: SHH 0x10be8b60 ?Add@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAEXABU1@@Z // The shared array emits different element construction and insertion code. // FUNCTION: SHH360 0x82eb3b08
 // FUNCTION: SHH 0x10be8bf0 ?Erase@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAEXPAUTAssetReference_Internal@TPackage@PackageSystem@@0@Z // FUNCTION: SHH360 0x82eb12c8
-// FUNCTION: SHH 0x10be8d00 ?Expand@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@AAEXH@Z // STUB: SHH360 0x82eb2ba0
+// FUNCTION: SHH 0x10be8d00 ?Expand@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@AAEXH@Z // FUNCTION: SHH360 0x82eb2ba0
 // FUNCTION: SHH 0x10be8da0 ?MoveToNewBuffer@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@AAEXXZ // FUNCTION: SHH360 0x82eb1a48
 // FUNCTION: SHH 0x10be8e20 ?At@?$TArray@PAUTPackage@PackageSystem@@@@QAEAAPAUTPackage@PackageSystem@@H@Z // FUNCTION: SHH360 0x82eaffe8
 // FUNCTION: SHH 0x10be8f10 ?At@?$TArray@PAUTPackage@PackageSystem@@@@QBEABQAUTPackage@PackageSystem@@H@Z // FUNCTION: SHH360 0x82eb0070
 // FUNCTION: SHH 0x10be9000 ?Erase@?$TArray@PAUTPackage@PackageSystem@@@@QAEXPAPAUTPackage@PackageSystem@@0@Z // FUNCTION: SHH360 0x82eb1378
-// FUNCTION: SHH 0x10be90e0 ?Expand@?$TArray@PAUTPackage@PackageSystem@@@@AAEXH@Z // STUB: SHH360 0x82eb1af0
+// FUNCTION: SHH 0x10be90e0 ?Expand@?$TArray@PAUTPackage@PackageSystem@@@@AAEXH@Z // FUNCTION: SHH360 0x82eb1af0
 // FUNCTION: SHH 0x10be9180 ?MoveToNewBuffer@?$TArray@PAUTPackage@PackageSystem@@@@AAEXXZ // FUNCTION: SHH360 0x82eb1420
 // FUNCTION: SHH 0x10be9230 ??$XML_SerializeBinary@UTPackage@PackageSystem@@@TXMLPropertyArchiveHandler@@QAE_NAAUTPackage@PackageSystem@@ABUTFileName@@@Z // STUB: SHH360 0x82eb63c0
 // FUNCTION: SHH 0x10be93d0 ??$XML_DeserializeBinary@UTPackage@PackageSystem@@@TXMLPropertyArchiveHandler@@QAE_NAAUTPackage@PackageSystem@@ABUTFileName@@@Z // STUB: SHH360 0x82eb64c0
-// FUNCTION: SHH 0x10be9680 ??$XML_DeserializeText@UTPackage@PackageSystem@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTPackage@PackageSystem@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x82eb6648
+// FUNCTION: SHH 0x10be9680 ??$XML_DeserializeText@UTPackage@PackageSystem@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTPackage@PackageSystem@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x82eb6648
 // FUNCTION: SHH 0x10be9770 ?At@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@QAEAAUTAssetRefSerializer@TPackage@PackageSystem@@H@Z // FUNCTION: SHH360 0x82eb0120
-// FUNCTION: SHH 0x10be9860 ?Expand@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@AAEXH@Z // STUB: SHH360 0x82eb4dc0
+// FUNCTION: SHH 0x10be9860 ?Expand@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@AAEXH@Z // FUNCTION: SHH360 0x82eb4dc0
 // FUNCTION: SHH 0x10be9900 ?MoveToNewBuffer@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@AAEXXZ // FUNCTION: SHH360 0x82eb4be0
 // FUNCTION: SHH 0x10be9980 ??$Destroy@PAUTAssetRefSerializer@TPackage@PackageSystem@@@opt@@YAXPAUTAssetRefSerializer@TPackage@PackageSystem@@0@Z // FUNCTION: SHH360 0x82eb3300
 // FUNCTION: SHH 0x10be99f0 ??$XML_ElementList@UTAssetRefSerializer@TPackage@PackageSystem@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@H@Z // FUNCTION: SHH360 0x82eb5458
-// FUNCTION: SHH 0x10be9bc0 ??$XML_ElementList@UTAssetReference_Internal@TPackage@PackageSystem@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@H@Z // STUB: SHH360 0x82eb4ac0
+// FUNCTION: SHH 0x10be9bc0 ??$XML_ElementList@UTAssetReference_Internal@TPackage@PackageSystem@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@H@Z // FUNCTION: SHH360 0x82eb4ac0
 // FUNCTION: SHH 0x10be9d20 ??$XML_ElementList@UTAssetReference_Internal@TPackage@PackageSystem@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@H@Z // The text list reader differs in iteration and element setup. // FUNCTION: SHH360 0x82eb3fa8
 // FUNCTION: SHH 0x10be9e90 ??$XML_ElementList@UTAssetReference_Internal@TPackage@PackageSystem@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@H@Z // The binary list reader differs in element construction and read setup. // FUNCTION: SHH360 0x82eb4110
-// FUNCTION: SHH 0x10be9f80 ??$XML_ElementList@UTAssetReference_Internal@TPackage@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@H@Z // STUB: SHH360 0x82eb4248
+// FUNCTION: SHH 0x10be9f80 ??$XML_ElementList@UTAssetReference_Internal@TPackage@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@H@Z // FUNCTION: SHH360 0x82eb4248
 // FUNCTION: SHH 0x10bea170 ??$XML_ElementList@UTAssetReference_Internal@TPackage@PackageSystem@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@H@Z // The binary list writer differs in iteration and argument setup. // FUNCTION: SHH360 0x82eb4458
 // FUNCTION: SHH 0x10bea220 ??$XML_ElementList@UTAssetRefSerializer@TPackage@PackageSystem@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@H@Z // FUNCTION: SHH360 0x82eb52a8
-// FUNCTION: SHH 0x10bea390 ??$XML_ElementList@UTAssetRefSerializer@TPackage@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@H@Z // STUB: SHH360 0x82eb4e68
+// FUNCTION: SHH 0x10bea390 ??$XML_ElementList@UTAssetRefSerializer@TPackage@PackageSystem@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@H@Z // FUNCTION: SHH360 0x82eb4e68
 // FUNCTION: SHH 0x10bea590 ??$XML_ElementList@UTAssetRefSerializer@TPackage@PackageSystem@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@H@Z // FUNCTION: SHH360 0x82eb5000
 // FUNCTION: SHH 0x10bea650 ?Erase@?$TArray@UTAssetReference@TPackage@PackageSystem@@@@QAEXPAUTAssetReference@TPackage@PackageSystem@@0@Z // FUNCTION: SHH360 0x82eb14b0
-// FUNCTION: SHH 0x10bea760 ?Expand@?$TArray@UTAssetReference@TPackage@PackageSystem@@@@AAEXH@Z // STUB: SHH360 0x82eb2c48
+// FUNCTION: SHH 0x10bea760 ?Expand@?$TArray@UTAssetReference@TPackage@PackageSystem@@@@AAEXH@Z // FUNCTION: SHH360 0x82eb2c48
 // FUNCTION: SHH 0x10bea800 ?MoveToNewBuffer@?$TArray@UTAssetReference@TPackage@PackageSystem@@@@AAEXXZ // FUNCTION: SHH360 0x82eb1b98
 // FUNCTION: SHH 0x10bea8e0 ?SetLength@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAEXHABUTAssetReference_Internal@TPackage@PackageSystem@@@Z // FUNCTION: SHH360 0x82eb2cf0
 // FUNCTION: SHH 0x10beaa10 ?SetAllocLength@?$TArray@UTAssetReference_Internal@TPackage@PackageSystem@@@@QAEXH@Z // FUNCTION: SHH360 0x82eb1c50
@@ -538,8 +538,8 @@ void TPackage::OptimizeStrings() // FUNCTION: SHH 0x10be6380 // STUB: SHH360 0x8
 // FUNCTION: SHH 0x10beaca0 ?SetAllocLength@?$TArray@PAUTPackage@PackageSystem@@@@QAEXH@Z // FUNCTION: SHH360 0x82eb15c8
 // FUNCTION: SHH 0x10beae50 ?Allocate@?$TArray@PAUTPackage@PackageSystem@@@@CAPAPAUTPackage@PackageSystem@@H@Z // FUNCTION: SHH360 0x82eb0200
 // FUNCTION: SHH 0x10beaea0 ??$SerializeMain@UTPackage@PackageSystem@@@TXMLPropertyArchiveHandler@@AAE_NPBDAAUTPackage@PackageSystem@@ABUTString@@ABUTFileName@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x82eb6708
-// FUNCTION: SHH 0x10beb0a0 ??$Serialize@UTPackage@PackageSystem@@@TXMLPropertyFormatter@@AAEXPBDAAUTPackage@PackageSystem@@AAUTArchive@@@Z // STUB: SHH360 0x82eb61f8
-// FUNCTION: SHH 0x10beb1b0 ??$Deserialize@UTPackage@PackageSystem@@@TXMLPropertyFormatter@@AAEXPBDAAUTPackage@PackageSystem@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x82eb6290
+// FUNCTION: SHH 0x10beb0a0 ??$Serialize@UTPackage@PackageSystem@@@TXMLPropertyFormatter@@AAEXPBDAAUTPackage@PackageSystem@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82eb61f8
+// FUNCTION: SHH 0x10beb1b0 ??$Deserialize@UTPackage@PackageSystem@@@TXMLPropertyFormatter@@AAEXPBDAAUTPackage@PackageSystem@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82eb6290
 // FUNCTION: SHH 0x10beb390 ?SetLength@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@QAEXHABUTAssetRefSerializer@TPackage@PackageSystem@@@Z // FUNCTION: SHH360 0x82eb50f0
 // FUNCTION: SHH 0x10beb500 ?SetAllocLength@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@QAEXH@Z // FUNCTION: SHH360 0x82eb4c80
 // FUNCTION: SHH 0x10beb670 ?Allocate@?$TArray@UTAssetRefSerializer@TPackage@PackageSystem@@@@CAPAUTAssetRefSerializer@TPackage@PackageSystem@@H@Z // FUNCTION: SHH360 0x82eb0230

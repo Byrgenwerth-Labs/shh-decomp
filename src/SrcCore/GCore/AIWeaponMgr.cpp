@@ -96,7 +96,7 @@ void TAIWeaponMgr::Update() // FUNCTION: SHH 0x10618f80 // FUNCTION: SHH360 0x82
 
 
 
-void TAIWeaponMgr::UpdateArmAndLoadStatus(TAI* pAI) // FUNCTION: SHH 0x10618fb0 // STUB: SHH360 0x825e1318
+void TAIWeaponMgr::UpdateArmAndLoadStatus(TAI* pAI) // FUNCTION: SHH 0x10618fb0 // FUNCTION: SHH360 0x825e1318
 {
 
 

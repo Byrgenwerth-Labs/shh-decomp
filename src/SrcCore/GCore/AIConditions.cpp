@@ -190,7 +190,7 @@ template TProperty_GroupList<TAIConditionControllerBase::TAIConditionArg>* rtti_
 template TAIConditionControllerBase::TAIConditionArg& TArray<TAIConditionControllerBase::TAIConditionArg>::At(int);
 // FUNCTION: SHH 0x10628640 ?Erase@?$TArray@UTAIConditionArg@TAIConditionControllerBase@@@@QAEXPAUTAIConditionArg@TAIConditionControllerBase@@0@Z // FUNCTION: SHH360 0x825ec6b8
 template void TArray<TAIConditionControllerBase::TAIConditionArg>::Erase(TAIConditionControllerBase::TAIConditionArg*, TAIConditionControllerBase::TAIConditionArg*);
-// FUNCTION: SHH 0x10628720 ?Expand@?$TArray@UTAIConditionArg@TAIConditionControllerBase@@@@AAEXH@Z // STUB: SHH360 0x825ed5e0
+// FUNCTION: SHH 0x10628720 ?Expand@?$TArray@UTAIConditionArg@TAIConditionControllerBase@@@@AAEXH@Z // FUNCTION: SHH360 0x825ed5e0
 template void TArray<TAIConditionControllerBase::TAIConditionArg>::Expand(int);
 // FUNCTION: SHH 0x106287c0 ?MoveToNewBuffer@?$TArray@UTAIConditionArg@TAIConditionControllerBase@@@@AAEXXZ // FUNCTION: SHH360 0x825ecef8
 template void TArray<TAIConditionControllerBase::TAIConditionArg>::MoveToNewBuffer();

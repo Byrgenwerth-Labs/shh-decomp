@@ -464,7 +464,7 @@ int scripting::TScriptCharacter::DefineCollisionCapsule(const char* name, unsign
 }
 
 
-const scripting::TCollisionDef* scripting::TScriptCharacter::FindCollisionDef(const TIDString& name) const // FUNCTION: SHH 0x1119a880 // STUB: SHH360 0x827f23b8
+const scripting::TCollisionDef* scripting::TScriptCharacter::FindCollisionDef(const TIDString& name) const // FUNCTION: SHH 0x1119a880 // FUNCTION: SHH360 0x827f23b8
 {
 	for (int i = 0; i < m_collision.Length(); ++i)
 		if (m_collision[i].m_name == name)
@@ -502,7 +502,7 @@ int scripting::TScriptCharacter::DefineStickyCapsule(const char* name, float rad
 }
 
 
-const scripting::TStickyCapsule* scripting::TScriptCharacter::FindStickyCapDef(const TIDString& name) const // FUNCTION: SHH 0x1119ab10 // STUB: SHH360 0x827f2508
+const scripting::TStickyCapsule* scripting::TScriptCharacter::FindStickyCapDef(const TIDString& name) const // FUNCTION: SHH 0x1119ab10 // FUNCTION: SHH360 0x827f2508
 {
 	for (int i = 0; i < m_stickyCaps.Length(); ++i)
 		if (m_stickyCaps[i].m_name == name)
@@ -510,7 +510,7 @@ const scripting::TStickyCapsule* scripting::TScriptCharacter::FindStickyCapDef(c
 	return 0;
 }
 
-scripting::TStickyCapsule* scripting::TScriptCharacter::GetStickyCapDef(const TIDString& name) // FUNCTION: SHH 0x1119ab90 // STUB: SHH360 0x827f2610
+scripting::TStickyCapsule* scripting::TScriptCharacter::GetStickyCapDef(const TIDString& name) // FUNCTION: SHH 0x1119ab90 // FUNCTION: SHH360 0x827f2610
 {
 	for (int i = 0; i < m_stickyCaps.Length(); ++i)
 		if (m_stickyCaps[i].m_name == name)
@@ -1093,29 +1093,29 @@ template int TArray<scripting::TSequence*>::Add(scripting::TSequence* const&);
 template TArray<scripting::TStickyCapHierDef>::TArray(TArray<scripting::TStickyCapHierDef> const&);
 // FUNCTION: SHH 0x111a0fd0 ?At@?$TArray@UTStickyCapHierDef@scripting@@@@QBEABUTStickyCapHierDef@scripting@@H@Z // FUNCTION: SHH360 0x827f0cd8
 template scripting::TStickyCapHierDef const& TArray<scripting::TStickyCapHierDef>::At(int)const ;
-// FUNCTION: SHH 0x111a10c0 ?Expand@?$TArray@UTStickyCapHierDef@scripting@@@@AAEXH@Z // STUB: SHH360 0x827f6e98
+// FUNCTION: SHH 0x111a10c0 ?Expand@?$TArray@UTStickyCapHierDef@scripting@@@@AAEXH@Z // FUNCTION: SHH360 0x827f6e98
 template void TArray<scripting::TStickyCapHierDef>::Expand(int);
 // FUNCTION: SHH 0x111a1160 ?MoveToNewBuffer@?$TArray@UTStickyCapHierDef@scripting@@@@AAEXXZ // FUNCTION: SHH360 0x827f5330
 template void TArray<scripting::TStickyCapHierDef>::MoveToNewBuffer();
 // FUNCTION: SHH 0x111a1240 ?Erase@?$TArray@UTSequenceMapping@scripting@@@@QAEXPAUTSequenceMapping@scripting@@0@Z // FUNCTION: SHH360 0x827f53d0
 template void TArray<scripting::TSequenceMapping>::Erase(scripting::TSequenceMapping*, scripting::TSequenceMapping*);
-// FUNCTION: SHH 0x111a1340 ?Expand@?$TArray@UTSequenceMapping@scripting@@@@AAEXH@Z // STUB: SHH360 0x827f6f40
+// FUNCTION: SHH 0x111a1340 ?Expand@?$TArray@UTSequenceMapping@scripting@@@@AAEXH@Z // FUNCTION: SHH360 0x827f6f40
 template void TArray<scripting::TSequenceMapping>::Expand(int);
 // FUNCTION: SHH 0x111a13e0 ??$Destroy@PAUTSequenceMapping@scripting@@@opt@@YAXPAUTSequenceMapping@scripting@@0@Z // FUNCTION: SHH360 0x827f39d0
 template void opt::Destroy<scripting::TSequenceMapping*>(scripting::TSequenceMapping*, scripting::TSequenceMapping*);
 // FUNCTION: SHH 0x111a1440 ?Erase@?$TArray@PAUTStyle@scripting@@@@QAEXPAPAUTStyle@scripting@@0@Z // FUNCTION: SHH360 0x827f3a00
 template void TArray<scripting::TStyle*>::Erase(scripting::TStyle**, scripting::TStyle**);
-// FUNCTION: SHH 0x111a1520 ?Expand@?$TArray@PAUTStyle@scripting@@@@AAEXH@Z // STUB: SHH360 0x827f54c8
+// FUNCTION: SHH 0x111a1520 ?Expand@?$TArray@PAUTStyle@scripting@@@@AAEXH@Z // FUNCTION: SHH360 0x827f54c8
 template void TArray<scripting::TStyle*>::Expand(int);
 // FUNCTION: SHH 0x111a15c0 ?Clear@?$TArray@PAUTScriptState@scripting@@@@QAEXXZ // FUNCTION: SHH360 0x827f3aa8
 template void TArray<scripting::TScriptState*>::Clear();
 // FUNCTION: SHH 0x111a1640 ?At@?$TArray@PAUTScriptState@scripting@@@@QAEAAPAUTScriptState@scripting@@H@Z // FUNCTION: SHH360 0x827f0db0
 template scripting::TScriptState*& TArray<scripting::TScriptState*>::At(int);
-// FUNCTION: SHH 0x111a1730 ?Expand@?$TArray@PAUTScriptState@scripting@@@@AAEXH@Z // STUB: SHH360 0x827f5570
+// FUNCTION: SHH 0x111a1730 ?Expand@?$TArray@PAUTScriptState@scripting@@@@AAEXH@Z // FUNCTION: SHH360 0x827f5570
 template void TArray<scripting::TScriptState*>::Expand(int);
 // FUNCTION: SHH 0x111a17d0 ?MoveToNewBuffer@?$TArray@PAUTScriptState@scripting@@@@AAEXXZ // FUNCTION: SHH360 0x827f3af0
 template void TArray<scripting::TScriptState*>::MoveToNewBuffer();
-// FUNCTION: SHH 0x111a1880 ?Expand@?$TArray@UTCollisionDef@scripting@@@@AAEXH@Z // STUB: SHH360 0x827f6fe8
+// FUNCTION: SHH 0x111a1880 ?Expand@?$TArray@UTCollisionDef@scripting@@@@AAEXH@Z // FUNCTION: SHH360 0x827f6fe8
 template void TArray<scripting::TCollisionDef>::Expand(int);
 // FUNCTION: SHH 0x111a1920 ?MoveToNewBuffer@?$TArray@UTCollisionDef@scripting@@@@AAEXXZ // FUNCTION: SHH360 0x827f5618
 template void TArray<scripting::TCollisionDef>::MoveToNewBuffer();
@@ -1125,7 +1125,7 @@ template void opt::Destroy<scripting::TCollisionDef*>(scripting::TCollisionDef*,
 template scripting::TStickyCapsule& TArray<scripting::TStickyCapsule>::At(int);
 // FUNCTION: SHH 0x111a1b60 ?At@?$TArray@UTStickyCapsule@scripting@@@@QBEABUTStickyCapsule@scripting@@H@Z // FUNCTION: SHH360 0x827f0f10
 template scripting::TStickyCapsule const& TArray<scripting::TStickyCapsule>::At(int)const ;
-// FUNCTION: SHH 0x111a1c50 ?Expand@?$TArray@UTStickyCapsule@scripting@@@@AAEXH@Z // STUB: SHH360 0x827fa0e8
+// FUNCTION: SHH 0x111a1c50 ?Expand@?$TArray@UTStickyCapsule@scripting@@@@AAEXH@Z // FUNCTION: SHH360 0x827fa0e8
 template void TArray<scripting::TStickyCapsule>::Expand(int);
 // FUNCTION: SHH 0x111a1cf0 ?MoveToNewBuffer@?$TArray@UTStickyCapsule@scripting@@@@AAEXXZ // FUNCTION: SHH360 0x827f9e58
 template void TArray<scripting::TStickyCapsule>::MoveToNewBuffer();
@@ -1137,7 +1137,7 @@ template void TArray<TAttackTable*>::SetLength(int, TAttackTable* const&);
 template void TArray<GSound*>::Clear();
 // FUNCTION: SHH 0x111a2210 ?At@?$TArray@PAUTSequence@scripting@@@@QAEAAPAUTSequence@scripting@@H@Z // FUNCTION: SHH360 0x827f1070
 template scripting::TSequence*& TArray<scripting::TSequence*>::At(int);
-// FUNCTION: SHH 0x111a2300 ?Expand@?$TArray@PAUTSequence@scripting@@@@AAEXH@Z // STUB: SHH360 0x827f5810
+// FUNCTION: SHH 0x111a2300 ?Expand@?$TArray@PAUTSequence@scripting@@@@AAEXH@Z // FUNCTION: SHH360 0x827f5810
 template void TArray<scripting::TSequence*>::Expand(int);
 // FUNCTION: SHH 0x111a23a0 ?MoveToNewBuffer@?$TArray@PAUTSequence@scripting@@@@AAEXXZ // FUNCTION: SHH360 0x827f3c88
 template void TArray<scripting::TSequence*>::MoveToNewBuffer();
@@ -1215,7 +1215,7 @@ template void TArray<scripting::TScriptCharacter::TSecondaryAnim>::OnHeapSwitch(
 template void TArray<scripting::TScriptCharacter::TSecondaryAnim>::OnHeapReset();
 // FUNCTION: SHH 0x111a02e0 ?Add@?$TArray@UTSecondaryAnim@TScriptCharacter@scripting@@@@QAEHABUTSecondaryAnim@TScriptCharacter@scripting@@@Z // FUNCTION: SHH360 0x827f76f0
 template int TArray<scripting::TScriptCharacter::TSecondaryAnim>::Add(scripting::TScriptCharacter::TSecondaryAnim const&);
-// FUNCTION: SHH 0x111a1f10 ?Expand@?$TArray@UTSecondaryAnim@TScriptCharacter@scripting@@@@AAEXH@Z // STUB: SHH360 0x827f7090
+// FUNCTION: SHH 0x111a1f10 ?Expand@?$TArray@UTSecondaryAnim@TScriptCharacter@scripting@@@@AAEXH@Z // FUNCTION: SHH360 0x827f7090
 template void TArray<scripting::TScriptCharacter::TSecondaryAnim>::Expand(int);
 // FUNCTION: SHH 0x111a1fb0 ?MoveToNewBuffer@?$TArray@UTSecondaryAnim@TScriptCharacter@scripting@@@@AAEXXZ // FUNCTION: SHH360 0x827f56c8
 template void TArray<scripting::TScriptCharacter::TSecondaryAnim>::MoveToNewBuffer();
@@ -1288,7 +1288,7 @@ scripting::TSequence* scripting::TScriptCharacter::FindSequence(const char* seqN
 	return FindSequence(TIDStringLiteral(seqName));
 }
 
-scripting::TSequence* scripting::TScriptCharacter::FindSequence(const TIDString& seqName) const // FUNCTION: SHH 0x1119c2c0 // STUB: SHH360 0x827f2ae0
+scripting::TSequence* scripting::TScriptCharacter::FindSequence(const TIDString& seqName) const // FUNCTION: SHH 0x1119c2c0 // FUNCTION: SHH360 0x827f2ae0
 {
 	for (int i = 0; i < m_mySequences.Length(); ++i)
 	{

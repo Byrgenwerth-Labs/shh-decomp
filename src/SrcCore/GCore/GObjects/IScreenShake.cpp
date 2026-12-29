@@ -44,7 +44,7 @@ enum { MANAGERFLAG_UNK2000 = 0x2000, MANAGERFLAG_UNK80000 = 0x80000 };
 
 bool IScreenShake::m_globalEnable = true;
 
-INSTANCE_IMPLEMENT(IScreenShake, IEntity) // FUNCTION: SHH 0x104ab1f0 // FUNCTION: SHH 0x104ab200 // FUNCTION: SHH 0x104ab210 // FUNCTION: SHH 0x104ab220 // FUNCTION: SHH 0x104ab230 // FUNCTION: SHH360 0x824eac40 // FUNCTION: SHH360 0x824eac50 // FUNCTION: SHH360 0x824eac60 // FUNCTION: SHH360 0x824eac68 // STUB: SHH360 0x824eac78
+INSTANCE_IMPLEMENT(IScreenShake, IEntity) // FUNCTION: SHH 0x104ab1f0 // FUNCTION: SHH 0x104ab200 // FUNCTION: SHH 0x104ab210 // FUNCTION: SHH 0x104ab220 // FUNCTION: SHH 0x104ab230 // FUNCTION: SHH360 0x824eac40 // FUNCTION: SHH360 0x824eac50 // FUNCTION: SHH360 0x824eac60 // FUNCTION: SHH360 0x824eac68 // FUNCTION: SHH360 0x824eac78
 
 void IScreenShake::SetGlobalEnable(bool status) // FUNCTION: SHH 0x104ab270 // FUNCTION: SHH360 0x824eaca8
 {
@@ -379,7 +379,7 @@ void IScreenShake::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FUN
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x104acee0 ??_GIScreenShake@@UAEPAXI@Z // FUNCTION: SHH360 0x824eb6a0
-// FUNCTION: SHH 0x104ad320 ??_G?$TScriptDefTemplate@UIScreenShake@@@@UAEPAXI@Z // STUB: SHH360 0x824eb1f8
+// FUNCTION: SHH 0x104ad320 ??_G?$TScriptDefTemplate@UIScreenShake@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824eb1f8
 // FUNCTION: SHH 0x104acdc0 ?GetTypeInfo@IScreenShake@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824eb2b8
 // FUNCTION: SHH 0x104acdf0 ?IsTypeOf@IScreenShake@@UBE_NUTTypeInfoPrim@@@Z // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824eb2f0
 // FUNCTION: SHH 0x104ace80 ?GetParentTypeInfo@IScreenShake@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824eb380

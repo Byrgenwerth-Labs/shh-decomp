@@ -636,7 +636,7 @@ template TArray<TObjectTrackingInfo>::TArray();
 template void TArray<TObjectTrackingInfo>::Clear();
 // FUNCTION: SHH 0x10df3de0 ?Erase@?$TArray@UTObjectTrackingInfo@@@@QAEXPAUTObjectTrackingInfo@@0@Z // FUNCTION: SHH360 0x82b06898
 template void TArray<TObjectTrackingInfo>::Erase(TObjectTrackingInfo*, TObjectTrackingInfo*);
-// FUNCTION: SHH 0x10df3f00 ?Expand@?$TArray@UTObjectTrackingInfo@@@@AAEXH@Z // STUB: SHH360 0x82b07018
+// FUNCTION: SHH 0x10df3f00 ?Expand@?$TArray@UTObjectTrackingInfo@@@@AAEXH@Z // FUNCTION: SHH360 0x82b07018
 template void TArray<TObjectTrackingInfo>::Expand(int);
 // FUNCTION: SHH 0x10df3fa0 ?MoveToNewBuffer@?$TArray@UTObjectTrackingInfo@@@@AAEXXZ // FUNCTION: SHH360 0x82b069f0
 template void TArray<TObjectTrackingInfo>::MoveToNewBuffer();

@@ -1994,7 +1994,7 @@ void char_script_Human::Melee_OfferGroundAttacks() // FUNCTION: SHH 0x10ae85f0 /
 	}
 }
 
-void char_script_Human::HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10ae4d90 // STUB: SHH360 0x82ddeab8
+void char_script_Human::HandleWoundDamageType(bool& bHandled, EAICharClass& attackerCharacterClass, TIDString& weaponName, unsigned int& hitLocation, TIDString& damageType, short boneIndex, const TVector& impactPos, const TVector& impactNormal, int& powerLevel) // FUNCTION: SHH 0x10ae4d90 // FUNCTION: SHH360 0x82ddeab8
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Human);
 	if (damageType != TIDStringLiteral("Undetermined"))

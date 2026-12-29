@@ -239,7 +239,7 @@ bool TAIMovementControllerMelee::IsValidParticipant(TAI* pAI, const TVector& vLe
 
 
 
-void TAIMovementControllerMelee::DefineFormation() // FUNCTION: SHH 0x10e0d4a0 // STUB: SHH360 0x82b17908
+void TAIMovementControllerMelee::DefineFormation() // FUNCTION: SHH 0x10e0d4a0 // FUNCTION: SHH360 0x82b17908
 {
 	TMovementControllerEntry& xmlData = m_xmlData;
 

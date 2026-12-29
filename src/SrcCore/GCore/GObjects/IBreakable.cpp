@@ -58,7 +58,7 @@ bool TBreakableInclusionItem::Compare(IInstancePtr<IObject> pObject) // FUNCTION
 
 
 
-INSTANCE_IMPLEMENT(IBreakable, IDynamicMesh) // FUNCTION: SHH 0x10352f00 // FUNCTION: SHH 0x10352f10 // FUNCTION: SHH 0x10352f20 // FUNCTION: SHH 0x10352f30 // FUNCTION: SHH 0x10352f40 // FUNCTION: SHH360 0x82411670 // FUNCTION: SHH360 0x82411680 // FUNCTION: SHH360 0x82411690 // FUNCTION: SHH360 0x82411698 // STUB: SHH360 0x824116a8
+INSTANCE_IMPLEMENT(IBreakable, IDynamicMesh) // FUNCTION: SHH 0x10352f00 // FUNCTION: SHH 0x10352f10 // FUNCTION: SHH 0x10352f20 // FUNCTION: SHH 0x10352f30 // FUNCTION: SHH 0x10352f40 // FUNCTION: SHH360 0x82411670 // FUNCTION: SHH360 0x82411680 // FUNCTION: SHH360 0x82411690 // FUNCTION: SHH360 0x82411698 // FUNCTION: SHH360 0x824116a8
 
 
 
@@ -359,7 +359,7 @@ bool IBreakable::IsObjectInInclusionList(IInstancePtr<IObject> pObject) // FUNCT
 
 
 
-void IBreakable::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0x103546a0 // STUB: SHH360 0x82412d18
+void IBreakable::Event_TakeDamage(TEventParams_TakeDamage& params) // FUNCTION: SHH 0x103546a0 // FUNCTION: SHH360 0x82412d18
 {
 	m_breakController.TakeDamage(*params.m_pDamage);
 	bool ignore = false;
@@ -534,7 +534,7 @@ void IBreakable::StreamingCallbackUnload(TResource_Base* pMasterResource, void* 
 // FUNCTION: SHH 0x103562b0 ??1TBreakableInclusionItem@@QAE@XZ // FUNCTION: SHH360 0x82411df0
 
 // FUNCTION: SHH 0x10356e50 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTBreakableInclusionItem@@@@UTBreakableInclusionItem@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x82413da0
-// FUNCTION: SHH 0x10357c00 ??_E?$TScriptDefTemplate@UIBreakable@@@@UAEPAXI@Z // STUB: SHH360 0x82411be8
+// FUNCTION: SHH 0x10357c00 ??_E?$TScriptDefTemplate@UIBreakable@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82411be8
 
 struct TArchive;
 struct TProperty;
@@ -558,7 +558,7 @@ template void opt::Destroy<TBreakableInclusionItem*>(TBreakableInclusionItem*, T
 template bool TArray<TBreakableInclusionItem>::Remove(int);
 // FUNCTION: SHH 0x10357300 ?Erase@?$TArray@UTBreakableInclusionItem@@@@QAEXPAUTBreakableInclusionItem@@0@Z // FUNCTION: SHH360 0x82412978
 template void TArray<TBreakableInclusionItem>::Erase(TBreakableInclusionItem*, TBreakableInclusionItem*);
-// FUNCTION: SHH 0x103573f0 ?Expand@?$TArray@UTBreakableInclusionItem@@@@AAEXH@Z // STUB: SHH360 0x82413e20
+// FUNCTION: SHH 0x103573f0 ?Expand@?$TArray@UTBreakableInclusionItem@@@@AAEXH@Z // FUNCTION: SHH360 0x82413e20
 template void TArray<TBreakableInclusionItem>::Expand(int);
 // FUNCTION: SHH 0x10357490 ?MoveToNewBuffer@?$TArray@UTBreakableInclusionItem@@@@AAEXXZ // FUNCTION: SHH360 0x824132a8
 template void TArray<TBreakableInclusionItem>::MoveToNewBuffer();

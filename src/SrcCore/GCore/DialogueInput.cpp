@@ -678,7 +678,7 @@ bool TDialogueEngine::VCM(ICharacter* p) // FUNCTION: SHH 0x10146d90 // STUB: SH
 
 
 
-bool TDialogueEngine::AMB(ICharacter* p) // FUNCTION: SHH 0x10146e60 // STUB: SHH360 0x82286018
+bool TDialogueEngine::AMB(ICharacter* p) // FUNCTION: SHH 0x10146e60 // FUNCTION: SHH360 0x82286018
 {
 	if (TGO::Rand(100.0f) <= 5.0 && !TGO::Cine_IsCutsceneRunning())
 	{
@@ -699,7 +699,7 @@ bool TDialogueEngine::REP(ICharacter* p) // FUNCTION: SHH 0x10146eb0 // FUNCTION
 
 
 
-bool TDialogueEngine::ANE(ICharacter* p) // FUNCTION: SHH 0x10146ec0 // STUB: SHH360 0x822860a0
+bool TDialogueEngine::ANE(ICharacter* p) // FUNCTION: SHH 0x10146ec0 // FUNCTION: SHH360 0x822860a0
 {
 	return p->GetEnemy(true) && p->DLG.OldEnemy != p->GetEnemy(true) && !p->GetEnemy(true)->m_health.isDead && !p->GetEnemy(true)->IsDeathInitiated();
 }
@@ -736,7 +736,7 @@ bool TDialogueEngine::BAT(ICharacter* p) // FUNCTION: SHH 0x10146f80 // STUB: SH
 	return p->GetEnemy(false) && p->pState->IsCurCategory(BATTLE_CATEGORY) && !p->DLG.m_lastCategory.IsSet(BATTLE_CATEGORY);
 }
 
-bool TDialogueEngine::LSE(ICharacter* p) // FUNCTION: SHH 0x10146ff0 // STUB: SHH360 0x82286170
+bool TDialogueEngine::LSE(ICharacter* p) // FUNCTION: SHH 0x10146ff0 // FUNCTION: SHH360 0x82286170
 {
 	return !p->GetEnemy(true) && p->DLG.OldEnemy == gPlayer && !gPlayer->m_health.isDead && !gPlayer->IsDeathInitiated() && p->GetAI()->GetBrain()->Get_Awareness() == AWARE_Alert;
 }
@@ -793,7 +793,7 @@ bool TDialogueEngine::GPI(ICharacter* p) // FUNCTION: SHH 0x101470a0 // FUNCTION
 
 
 
-bool TDialogueEngine::KIL(ICharacter* p) // FUNCTION: SHH 0x101470b0 // STUB: SHH360 0x82286218
+bool TDialogueEngine::KIL(ICharacter* p) // FUNCTION: SHH 0x101470b0 // FUNCTION: SHH360 0x82286218
 {
 	if (p->DLG.OldCommand != "KIL" && (gPlayer->m_health.isDead || gPlayer->IsDeathInitiated()) && p == gPlayer->GetEnemy(false))
 	{
@@ -890,7 +890,7 @@ template void TArray<TTalker>::Clear();
 template void TArray<TTalker>::InsertAtIndex(int, TTalker const&);
 // FUNCTION: SHH 0x101480d0 ?At@?$TArray@UTTalker@@@@QAEAAUTTalker@@H@Z // FUNCTION: SHH360 0x82286370
 template TTalker& TArray<TTalker>::At(int);
-// FUNCTION: SHH 0x10148610 ?Expand@?$TArray@UTTalker@@@@AAEXH@Z // STUB: SHH360 0x82287990
+// FUNCTION: SHH 0x10148610 ?Expand@?$TArray@UTTalker@@@@AAEXH@Z // FUNCTION: SHH360 0x82287990
 template void TArray<TTalker>::Expand(int);
 // FUNCTION: SHH 0x101486b0 ?MoveToNewBuffer@?$TArray@UTTalker@@@@AAEXXZ // FUNCTION: SHH360 0x82287808
 template void TArray<TTalker>::MoveToNewBuffer();

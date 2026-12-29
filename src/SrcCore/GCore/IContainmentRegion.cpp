@@ -10,7 +10,7 @@
 #include "GObjects/TInstRenderData.h"
 
 // macro expansion (lines 28-28): IContainmentRegion::GetClassScriptDef, IContainmentRegion::GetScriptDef, IContainmentRegion::GetScriptSize, IContainmentRegion::GetScriptName, IContainmentRegion::GetSingleton
-INSTANCE_IMPLEMENT(IContainmentRegion, IAIHintRegion) // FUNCTION: SHH 0x106bf020 // FUNCTION: SHH 0x106bf030 // FUNCTION: SHH 0x106bf040 // FUNCTION: SHH 0x106bf050 // FUNCTION: SHH 0x106bf060 // FUNCTION: SHH360 0x826560b0 // FUNCTION: SHH360 0x826560c0 // FUNCTION: SHH360 0x826560d0 // FUNCTION: SHH360 0x826560d8 // STUB: SHH360 0x826560e8
+INSTANCE_IMPLEMENT(IContainmentRegion, IAIHintRegion) // FUNCTION: SHH 0x106bf020 // FUNCTION: SHH 0x106bf030 // FUNCTION: SHH 0x106bf040 // FUNCTION: SHH 0x106bf050 // FUNCTION: SHH 0x106bf060 // FUNCTION: SHH360 0x826560b0 // FUNCTION: SHH360 0x826560c0 // FUNCTION: SHH360 0x826560d0 // FUNCTION: SHH360 0x826560d8 // FUNCTION: SHH360 0x826560e8
 
 int ShuffleHints(const THintSortInfo* pHint1, const THintSortInfo* pHint2) // FUNCTION: SHH 0x106bf0a0 // FUNCTION: SHH360 0x82656118
 {
@@ -260,7 +260,7 @@ const char* IContainmentRegion::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10
 // FUNCTION: SHH 0x106c1240 ?CreateInstance@?$TScriptDefTemplate@UIContainmentRegion@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826562a0
 // FUNCTION: SHH 0x106c13c0 ?GetTypeInfo@?$TScriptDefTemplate@UIContainmentRegion@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82656660
 // FUNCTION: SHH 0x106c13f0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIContainmentRegion@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82657478
-// FUNCTION: SHH 0x106c1590 ??_G?$TScriptDefTemplate@UIContainmentRegion@@@@UAEPAXI@Z // STUB: SHH360 0x82656378
+// FUNCTION: SHH 0x106c1590 ??_G?$TScriptDefTemplate@UIContainmentRegion@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82656378
 
 // FUNCTION: SHH 0x106c06c0 ??0?$TArray@UTHintSortInfo@@@@QAE@XZ // FUNCTION: SHH360 0x82656420
 // FUNCTION: SHH 0x106c0740 ??1?$TArray@UTHintSortInfo@@@@UAE@XZ // FUNCTION: SHH360 0x82656b50
@@ -271,7 +271,7 @@ const char* IContainmentRegion::SlayEd_QueryDrawSpriteID() // FUNCTION: SHH 0x10
 // FUNCTION: SHH 0x106c0b00 ??_G?$TArray@UTHintSortInfo@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82656c30
 // FUNCTION: SHH 0x106c0b40 ?At@?$TArray@UTHintSortInfo@@@@QAEAAUTHintSortInfo@@H@Z // FUNCTION: SHH360 0x826564d0
 // FUNCTION: SHH 0x106c0c30 ?Sort@?$TArray@UTHintSortInfo@@@@QAEXHHP6AHPBUTHintSortInfo@@0@Z@Z // FUNCTION: SHH360 0x82656558
-// FUNCTION: SHH 0x106c0d40 ?Expand@?$TArray@UTHintSortInfo@@@@AAEXH@Z // STUB: SHH360 0x82657570
+// FUNCTION: SHH 0x106c0d40 ?Expand@?$TArray@UTHintSortInfo@@@@AAEXH@Z // FUNCTION: SHH360 0x82657570
 // FUNCTION: SHH 0x106c0de0 ?MoveToNewBuffer@?$TArray@UTHintSortInfo@@@@AAEXXZ // FUNCTION: SHH360 0x82656d68
 // FUNCTION: SHH 0x106c0ec0 ?SetAllocLength@?$TArray@UTHintSortInfo@@@@QAEXH@Z // FUNCTION: SHH360 0x82656e08
 // FUNCTION: SHH 0x106c10f0 ?Allocate@?$TArray@UTHintSortInfo@@@@CAPAUTHintSortInfo@@H@Z // FUNCTION: SHH360 0x82656608

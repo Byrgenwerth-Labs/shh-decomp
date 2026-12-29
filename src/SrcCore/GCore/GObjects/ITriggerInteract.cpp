@@ -28,7 +28,7 @@ const float c_fSlideDelay = 0.1f;
 
 
 
-INSTANCE_IMPLEMENT(ITriggerInteract, ITriggerActivate) // FUNCTION: SHH 0x104f3390 // FUNCTION: SHH 0x104f33a0 // FUNCTION: SHH 0x104f33b0 // FUNCTION: SHH 0x104f33c0 // FUNCTION: SHH 0x104f33d0 // FUNCTION: SHH360 0x82518c20 // FUNCTION: SHH360 0x82518c30 // FUNCTION: SHH360 0x82518c40 // FUNCTION: SHH360 0x82518c48 // STUB: SHH360 0x82518c58
+INSTANCE_IMPLEMENT(ITriggerInteract, ITriggerActivate) // FUNCTION: SHH 0x104f3390 // FUNCTION: SHH 0x104f33a0 // FUNCTION: SHH 0x104f33b0 // FUNCTION: SHH 0x104f33c0 // FUNCTION: SHH 0x104f33d0 // FUNCTION: SHH360 0x82518c20 // FUNCTION: SHH360 0x82518c30 // FUNCTION: SHH360 0x82518c40 // FUNCTION: SHH360 0x82518c48 // FUNCTION: SHH360 0x82518c58
 
 
 ITriggerInteract::ITriggerInteract() // FUNCTION: SHH 0x104f3410 // FUNCTION: SHH360 0x82518c88
@@ -111,7 +111,7 @@ void ITriggerInteract::Prop_Serialize() // FUNCTION: SHH 0x104f3790 // FUNCTION:
 	GetClassScriptDef()->Prop_AddBool("Has collision", m_bHasCollision, 0);
 }
 
-void ITriggerInteract::Start(ICharacter* pCharacter) // FUNCTION: SHH 0x104f3860 // STUB: SHH360 0x82519948
+void ITriggerInteract::Start(ICharacter* pCharacter) // FUNCTION: SHH 0x104f3860 // FUNCTION: SHH360 0x82519948
 {
 	ITriggerActivate::Start(pCharacter);
 
@@ -334,7 +334,7 @@ bool ITriggerInteract::SerializeSaveGame(TArchive& aArchive) // FUNCTION: SHH 0x
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x104f51e0 ??_EITriggerInteract@@UAEPAXI@Z // FUNCTION: SHH360 0x82519510
-// FUNCTION: SHH 0x104f5630 ??_G?$TScriptDefTemplate@VITriggerInteract@@@@UAEPAXI@Z // STUB: SHH360 0x82519388
+// FUNCTION: SHH 0x104f5630 ??_G?$TScriptDefTemplate@VITriggerInteract@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82519388
 // FUNCTION: SHH 0x104f5080 ?GetTypeInfo@ITriggerInteract@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x82519410
 // FUNCTION: SHH 0x104f50b0 ?IsTypeOf@ITriggerInteract@@UBE_NUTTypeInfoPrim@@@Z // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x82519448
 // FUNCTION: SHH 0x104f5150 ?GetParentTypeInfo@ITriggerInteract@@UBE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x825194d8

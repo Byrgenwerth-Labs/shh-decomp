@@ -1494,10 +1494,10 @@ void TGameFacialAnimation::HeadTrackingTempDisable(float seconds) // FUNCTION: S
 // FUNCTION: SHH 0x10877e40 static ValidateName
 
 // FUNCTION: SHH 0x10879d90 ??0?$TArray@UTEmotionSystem_Expression@@@@QAE@XZ // FUNCTION: SHH360 0x8278b020
-// FUNCTION: SHH 0x1087a100 ?Get@?$TMap@UTIDString@@G@@QBE_NABUTIDString@@AAG@Z // STUB: SHH360 0x8278d580
+// FUNCTION: SHH 0x1087a100 ?Get@?$TMap@UTIDString@@G@@QBE_NABUTIDString@@AAG@Z // FUNCTION: SHH360 0x8278d580
 // FUNCTION: SHH 0x10879ff0 ?OnHeapSwitch@?$TArray@UTEmotionSystem_Expression@@@@UAEXXZ // FUNCTION: SHH360 0x8278b078
 // FUNCTION: SHH 0x1087b400 ?At@?$TArray@UTEmotionSystem_FacialMood@@@@QAEAAUTEmotionSystem_FacialMood@@H@Z // FUNCTION: SHH360 0x8278b2d8
-// FUNCTION: SHH 0x1087bfc0 ?Expand@?$TArray@UTEmotionSystem_Expression@@@@AAEXH@Z // STUB: SHH360 0x8278e3d8
+// FUNCTION: SHH 0x1087bfc0 ?Expand@?$TArray@UTEmotionSystem_Expression@@@@AAEXH@Z // FUNCTION: SHH360 0x8278e3d8
 // FUNCTION: SHH 0x1087c060 ?MoveToNewBuffer@?$TArray@UTEmotionSystem_Expression@@@@AAEXXZ // FUNCTION: SHH360 0x8278dc10
 // FUNCTION: SHH 0x1087c140 ??$Add@PBUTEmotionSystem_Expression@@@?$TArray@UTEmotionSystem_Expression@@@@QAEXPBUTEmotionSystem_Expression@@0@Z // FUNCTION: SHH360 0x8278ee58
 // FUNCTION: SHH 0x1087c9f0 ?Allocate@?$TArray@UTEmotionSystem_Expression@@@@CAPAUTEmotionSystem_Expression@@H@Z // FUNCTION: SHH360 0x8278b600
@@ -1511,11 +1511,11 @@ void TGameFacialAnimation::HeadTrackingTempDisable(float seconds) // FUNCTION: S
 // FUNCTION: SHH 0x1087d210 ??0?$TArray@UTEmotionSystem_Pose@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8278f190
 // FUNCTION: SHH 0x1087d2e0 ?Erase@?$TArray@UTEmotionSystem_FacialSequence@@@@QAEXPAUTEmotionSystem_FacialSequence@@0@Z // FUNCTION: SHH360 0x82790858
 // FUNCTION: SHH 0x1087d3f0 ?SetAllocLength@?$TArray@UTEmotionSystem_FacialSequence@@@@QAEXH@Z // FUNCTION: SHH360 0x82791488
-// FUNCTION: SHH 0x1087d560 ?Expand@?$TArray@UTEmotionSystem_FacialSequence@@@@AAEXH@Z // STUB: SHH360 0x827915c8
+// FUNCTION: SHH 0x1087d560 ?Expand@?$TArray@UTEmotionSystem_FacialSequence@@@@AAEXH@Z // FUNCTION: SHH360 0x827915c8
 // FUNCTION: SHH 0x1087d7c0 ?Add@?$TArray@UTEmotionSystem_FacialMood@@@@QAEHABUTEmotionSystem_FacialMood@@@Z // FUNCTION: SHH360 0x827921b8
 // FUNCTION: SHH 0x1087db20 ??0?$TArray@UTEmotionSystem_Expression@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8278f120
 // FUNCTION: SHH 0x1087dcf0 ?SetAllocLength@?$TArray@UTEmotionSystem_FacialMood@@@@QAEXH@Z // FUNCTION: SHH360 0x82791670
-// FUNCTION: SHH 0x1087de70 ?Expand@?$TArray@UTEmotionSystem_FacialMood@@@@AAEXH@Z // STUB: SHH360 0x82791788
+// FUNCTION: SHH 0x1087de70 ?Expand@?$TArray@UTEmotionSystem_FacialMood@@@@AAEXH@Z // FUNCTION: SHH360 0x82791788
 // FUNCTION: SHH 0x1087e660 ??0?$TArray@UTEmotionSystem_Pose@@@@QAE@XZ // FUNCTION: SHH360 0x8278b098
 // FUNCTION: SHH 0x1087eda0 ?At@?$TArray@UTEmotionSystem_FacialSequence@@@@QAEAAUTEmotionSystem_FacialSequence@@H@Z // FUNCTION: SHH360 0x8278b228
 // FUNCTION: SHH 0x108800f0 ?SetLength@?$TArray@UTEmotionSystem_Expression@@@@QAEXHABUTEmotionSystem_Expression@@@Z // FUNCTION: SHH360 0x8278ed68
@@ -1527,7 +1527,7 @@ void TGameFacialAnimation::HeadTrackingTempDisable(float seconds) // FUNCTION: S
 // FUNCTION: SHH 0x108807c0 ?Add@?$TArray@UTEmotionSystem_Pose@@@@QAEHABUTEmotionSystem_Pose@@@Z // FUNCTION: SHH360 0x8278e5c0
 // FUNCTION: SHH 0x10880930 ?Erase@?$TArray@UTEmotionSystem_Pose@@@@QAEXPAUTEmotionSystem_Pose@@0@Z // FUNCTION: SHH360 0x8278cb18
 // FUNCTION: SHH 0x10880a40 ?SetAllocLength@?$TArray@UTEmotionSystem_Pose@@@@QAEXH@Z // FUNCTION: SHH360 0x8278de20
-// FUNCTION: SHH 0x10880c80 ?Expand@?$TArray@UTEmotionSystem_Pose@@@@AAEXH@Z // STUB: SHH360 0x8278dfb8
+// FUNCTION: SHH 0x10880c80 ?Expand@?$TArray@UTEmotionSystem_Pose@@@@AAEXH@Z // FUNCTION: SHH360 0x8278dfb8
 // FUNCTION: SHH 0x10881030 ?Allocate@?$TArray@UTEmotionSystem_Pose@@@@CAPAUTEmotionSystem_Pose@@H@Z // FUNCTION: SHH360 0x8278b708
 // FUNCTION: SHH 0x10881080 ?MoveToNewBuffer@?$TArray@UTEmotionSystem_Pose@@@@AAEXXZ // FUNCTION: SHH360 0x8278e060
 // FUNCTION: SHH 0x10881160 ??$Add@PBG@?$TArray@G@@QAEXPBG0@Z
@@ -1659,11 +1659,11 @@ template void TXMLPropertyTextStreamReader::XML_ElementList<TEmotionSystem_Facia
 template void TXMLPropertyTextStreamReader::XML_ElementList<TEmotionSystem_Pose>(TXMLPropertyFormatter&, char const*, TArray<TEmotionSystem_Pose>&, int);
 // FUNCTION: SHH 0x1087eae0 ??$XML_ElementList@UTEmotionSystem_Pose@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTEmotionSystem_Pose@@@@H@Z // Open. The binary pose reader still differs around the temporary pose and length handling. // FUNCTION: SHH360 0x827904d8
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TEmotionSystem_Pose>(TXMLPropertyFormatter&, char const*, TArray<TEmotionSystem_Pose>&, int);
-// FUNCTION: SHH 0x1087ebd0 ??$XML_ElementList@UTEmotionSystem_Pose@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTEmotionSystem_Pose@@@@H@Z // STUB: SHH360 0x82790600
+// FUNCTION: SHH 0x1087ebd0 ??$XML_ElementList@UTEmotionSystem_Pose@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTEmotionSystem_Pose@@@@H@Z // FUNCTION: SHH360 0x82790600
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TEmotionSystem_Pose>(TXMLPropertyFormatter&, char const*, TArray<TEmotionSystem_Pose>&, int);
 // FUNCTION: SHH 0x1087ee90 ??$XML_ElementList@UTEmotionSystem_FacialSequence@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTEmotionSystem_FacialSequence@@@@H@Z // FUNCTION: SHH360 0x827922a0
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TEmotionSystem_FacialSequence>(TXMLPropertyFormatter&, char const*, TArray<TEmotionSystem_FacialSequence>&, int);
-// FUNCTION: SHH 0x1087f010 ??$XML_ElementList@UTEmotionSystem_FacialSequence@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTEmotionSystem_FacialSequence@@@@H@Z // STUB: SHH360 0x82791960
+// FUNCTION: SHH 0x1087f010 ??$XML_ElementList@UTEmotionSystem_FacialSequence@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTEmotionSystem_FacialSequence@@@@H@Z // FUNCTION: SHH360 0x82791960
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TEmotionSystem_FacialSequence>(TXMLPropertyFormatter&, char const*, TArray<TEmotionSystem_FacialSequence>&, int);
 // FUNCTION: SHH 0x1087f230 ??$XML_ElementList@UTEmotionSystem_FacialSequence@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTEmotionSystem_FacialSequence@@@@H@Z // FUNCTION: SHH360 0x82791b10
 template void TXMLPropertyBinaryStreamWriter::XML_ElementList<TEmotionSystem_FacialSequence>(TXMLPropertyFormatter&, char const*, TArray<TEmotionSystem_FacialSequence>&, int);
@@ -1673,11 +1673,11 @@ template void TXMLPropertyTextStreamReader::XML_ElementList<TEmotionSystem_Facia
 template void TXMLPropertyTextStreamReader::XML_ElementList<TEmotionSystem_Expression>(TXMLPropertyFormatter&, char const*, TArray<TEmotionSystem_Expression>&, int);
 // FUNCTION: SHH 0x1087f960 ??$XML_ElementList@UTEmotionSystem_Expression@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTEmotionSystem_Expression@@@@H@Z // Open. The binary expression reader still differs in loop setup and inline lifetime handling. // FUNCTION: SHH360 0x8278ff78
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TEmotionSystem_Expression>(TXMLPropertyFormatter&, char const*, TArray<TEmotionSystem_Expression>&, int);
-// FUNCTION: SHH 0x1087faa0 ??$XML_ElementList@UTEmotionSystem_Expression@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTEmotionSystem_Expression@@@@H@Z // STUB: SHH360 0x827900b8
+// FUNCTION: SHH 0x1087faa0 ??$XML_ElementList@UTEmotionSystem_Expression@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTEmotionSystem_Expression@@@@H@Z // FUNCTION: SHH360 0x827900b8
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TEmotionSystem_Expression>(TXMLPropertyFormatter&, char const*, TArray<TEmotionSystem_Expression>&, int);
 // FUNCTION: SHH 0x1087fc70 ??$XML_ElementList@UTEmotionSystem_FacialMood@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTEmotionSystem_FacialMood@@@@H@Z // FUNCTION: SHH360 0x827923f8
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TEmotionSystem_FacialMood>(TXMLPropertyFormatter&, char const*, TArray<TEmotionSystem_FacialMood>&, int);
-// FUNCTION: SHH 0x1087fdf0 ??$XML_ElementList@UTEmotionSystem_FacialMood@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTEmotionSystem_FacialMood@@@@H@Z // STUB: SHH360 0x82791c18
+// FUNCTION: SHH 0x1087fdf0 ??$XML_ElementList@UTEmotionSystem_FacialMood@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTEmotionSystem_FacialMood@@@@H@Z // FUNCTION: SHH360 0x82791c18
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TEmotionSystem_FacialMood>(TXMLPropertyFormatter&, char const*, TArray<TEmotionSystem_FacialMood>&, int);
 // FUNCTION: SHH 0x10880010 ??$XML_ElementList@UTEmotionSystem_FacialMood@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTEmotionSystem_FacialMood@@@@H@Z // FUNCTION: SHH360 0x82791e30
 template void TXMLPropertyBinaryStreamWriter::XML_ElementList<TEmotionSystem_FacialMood>(TXMLPropertyFormatter&, char const*, TArray<TEmotionSystem_FacialMood>&, int);
@@ -1718,27 +1718,27 @@ void TGameFacialAnimation::GetExpressionList(TArray<const char*>& names) // FUNC
 }
 
 // FUNCTION: SHH 0x10879390 ??0TRGBA@@QAE@ABU0@@Z
-// FUNCTION: SHH 0x1087e0d0 ??$XML_ElementList@UTEmotionSystem_FacialSequence@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTEmotionSystem_FacialSequence@@@@H@Z // STUB: SHH360 0x82792960
-// FUNCTION: SHH 0x1087e240 ??$XML_ElementList@UTEmotionSystem_FacialMood@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTEmotionSystem_FacialMood@@@@H@Z // STUB: SHH360 0x82792a00
-// FUNCTION: SHH 0x1087e6e0 ??$XML_ElementList@UTEmotionSystem_Pose@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTEmotionSystem_Pose@@@@H@Z // STUB: SHH360 0x82791148
-// FUNCTION: SHH 0x1087f4f0 ??$XML_ElementList@UTEmotionSystem_Expression@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTEmotionSystem_Expression@@@@H@Z // STUB: SHH360 0x827910a8
+// FUNCTION: SHH 0x1087e0d0 ??$XML_ElementList@UTEmotionSystem_FacialSequence@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTEmotionSystem_FacialSequence@@@@H@Z // FUNCTION: SHH360 0x82792960
+// FUNCTION: SHH 0x1087e240 ??$XML_ElementList@UTEmotionSystem_FacialMood@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTEmotionSystem_FacialMood@@@@H@Z // FUNCTION: SHH360 0x82792a00
+// FUNCTION: SHH 0x1087e6e0 ??$XML_ElementList@UTEmotionSystem_Pose@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTEmotionSystem_Pose@@@@H@Z // FUNCTION: SHH360 0x82791148
+// FUNCTION: SHH 0x1087f4f0 ??$XML_ElementList@UTEmotionSystem_Expression@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTEmotionSystem_Expression@@@@H@Z // FUNCTION: SHH360 0x827910a8
 // FUNCTION: SHH 0x108828f0 ??1TEmotionSystem@@QAE@XZ // FUNCTION: SHH360 0x8278f8a8
 // FUNCTION: SHH 0x1087b500 ??$Res_DeserializeBinary@UTEmotionSystem@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82793260
 #include "XMLDataLoader.hpp"
 template void* TXMLDataLoader::Res_DeserializeBinary<TEmotionSystem>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x1087ba10 ??$Res_DeserializeText@UTEmotionSystem@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82793638
 template void* TXMLDataLoader::Res_DeserializeText<TEmotionSystem>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x1087c340 ??$XML_DeserializeBinary@UTEmotionSystem@@@TXMLPropertyArchiveHandler@@QAE_NAAUTEmotionSystem@@AAUTArchive@@@Z // STUB: SHH360 0x82792f38
+// FUNCTION: SHH 0x1087c340 ??$XML_DeserializeBinary@UTEmotionSystem@@@TXMLPropertyArchiveHandler@@QAE_NAAUTEmotionSystem@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82792f38
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TEmotionSystem>(TEmotionSystem&, TArchive&);
 // FUNCTION: SHH 0x1087c590 ??$XML_DeserializeText@UTEmotionSystem@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTEmotionSystem@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x82793570
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TEmotionSystem>(char const*, TEmotionSystem&, TArchive&, int, TSaxParserInterface*);
 // FUNCTION: SHH 0x1087c6c0 ??$XML_SerializeBinary@UTEmotionSystem@@@TXMLPropertyArchiveHandler@@QAE_NAAUTEmotionSystem@@AAUTArchive@@@Z // FUNCTION: SHH360 0x827930c0
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TEmotionSystem>(TEmotionSystem&, TArchive&);
-// FUNCTION: SHH 0x1087df10 ??$Serialize@UTEmotionSystem@@@TXMLPropertyFormatter@@AAEXPBDAAUTEmotionSystem@@AAUTArchive@@@Z // STUB: SHH360 0x82792d60
+// FUNCTION: SHH 0x1087df10 ??$Serialize@UTEmotionSystem@@@TXMLPropertyFormatter@@AAEXPBDAAUTEmotionSystem@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82792d60
 template void TXMLPropertyFormatter::Serialize<TEmotionSystem>(char const*, TEmotionSystem&, TArchive&);
-// FUNCTION: SHH 0x10880d20 ??$XML_DeserializeText@UTEmotionSystem@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTEmotionSystem@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x827931a0
+// FUNCTION: SHH 0x10880d20 ??$XML_DeserializeText@UTEmotionSystem@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTEmotionSystem@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x827931a0
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TEmotionSystem>(char const*, TEmotionSystem&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x10881740 ??$Deserialize@UTEmotionSystem@@@TXMLPropertyFormatter@@AAEXPBDAAUTEmotionSystem@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x82792e08
+// FUNCTION: SHH 0x10881740 ??$Deserialize@UTEmotionSystem@@@TXMLPropertyFormatter@@AAEXPBDAAUTEmotionSystem@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82792e08
 template void TXMLPropertyFormatter::Deserialize<TEmotionSystem>(char const*, TEmotionSystem&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x10881ed0 ??$Deserialize@UTEmotionSystem@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTEmotionSystem@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82792cf8
 template void TXMLPropertyTextStreamReader::Deserialize<TEmotionSystem>(TXMLPropertyFormatter&, char const*, TEmotionSystem&, TXMLPropNodeLink const*);

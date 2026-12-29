@@ -2006,10 +2006,10 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100d83d0 ?Remove@?$TArray@UTVector@@@@QAE_NH@Z // Container instantiation or its optimized code shape is pending. // FUNCTION: SHH360 0x82c245e8
 // FUNCTION: SHH 0x100d8400 ?Expand@?$TArray@PBD@@AAEXH@Z // Container instantiation or its optimized code shape is pending.
 // FUNCTION: SHH 0x100d8470 ?Expand@?$TArray@H@@AAEXH@Z // Container instantiation or its optimized code shape is pending.
-// FUNCTION: SHH 0x100d84e0 ?Expand@?$TArray@PAUTProperty_FlagBit@@@@AAEXH@Z // Container instantiation or its optimized code shape is pending. // STUB: SHH360 0x82c24648
+// FUNCTION: SHH 0x100d84e0 ?Expand@?$TArray@PAUTProperty_FlagBit@@@@AAEXH@Z // Container instantiation or its optimized code shape is pending. // FUNCTION: SHH360 0x82c24648
 // FUNCTION: SHH 0x100d8550 ?Expand@?$TArray@F@@AAEXH@Z // Container instantiation or its optimized code shape is pending.
 // FUNCTION: SHH 0x100d85c0 ?Expand@?$TArray@M@@AAEXH@Z // Container instantiation or its optimized code shape is pending.
-// FUNCTION: SHH 0x100d8630 ?Expand@?$TArray@UTRGB@@@@AAEXH@Z // Container instantiation or its optimized code shape is pending. // STUB: SHH360 0x82c246f0
+// FUNCTION: SHH 0x100d8630 ?Expand@?$TArray@UTRGB@@@@AAEXH@Z // Container instantiation or its optimized code shape is pending. // FUNCTION: SHH360 0x82c246f0
 // FUNCTION: SHH 0x100d86a0 ?Erase@?$TArray@UTColorModel@@@@QAEXPAUTColorModel@@0@Z // Container instantiation or its optimized code shape is pending. // FUNCTION: SHH360 0x82c24798
 // FUNCTION: SHH 0x100d87b0 ?Expand@?$TArray@UTMatrix4@@@@AAEXH@Z // Container instantiation or its optimized code shape is pending.
 // FUNCTION: SHH 0x100d8820 ?Erase@?$TArray@U?$TControllerInterface@HX@@@@QAEXPAU?$TControllerInterface@HX@@0@Z // Container instantiation or its optimized code shape is pending. // FUNCTION: SHH360 0x82c24890
@@ -2161,7 +2161,7 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100dba30 ?MoveToNewBuffer@?$TArray@UTColorModel@@@@AAEXXZ // Container instantiation or its optimized code shape is pending. // FUNCTION: SHH360 0x82c274f8
 // FUNCTION: SHH 0x100dbab0 ?SetLength@?$TArray@UTMatrix4@@@@QAEXHABUTMatrix4@@@Z
 // FUNCTION: SHH 0x100dbd60 ?SetLength@?$TArray@UTVector@@@@QAEXHABUTVector@@@Z // Container instantiation or its optimized code shape is pending.
-// FUNCTION: SHH 0x100dbec0 ?Expand@?$TArray@U?$TControllerInterface@HX@@@@AAEXH@Z // Container instantiation or its optimized code shape is pending. // STUB: SHH360 0x82c27588
+// FUNCTION: SHH 0x100dbec0 ?Expand@?$TArray@U?$TControllerInterface@HX@@@@AAEXH@Z // Container instantiation or its optimized code shape is pending. // FUNCTION: SHH360 0x82c27588
 // FUNCTION: SHH 0x100dbf30 ?Expand@?$TArray@UTPropertyInstanceInfo@@@@AAEXH@Z // Container instantiation or its optimized code shape is pending.
 // FUNCTION: SHH 0x100dbfa0 ?SetAllocLength@?$TArray@UTColorModel@@@@QAEXH@Z // Container instantiation or its optimized code shape is pending. // FUNCTION: SHH360 0x82c27630
 // FUNCTION: SHH 0x100dc0c0 ??0TProperty_Bool@@QAE@XZ // FUNCTION: SHH360 0x82c27728
@@ -2489,7 +2489,7 @@ struct TProperty_Group;
 // FUNCTION: SHH 0x100e7c20 ?Add@?$TArray@UTPropertyInstanceInfo@@@@QAEHABUTPropertyInstanceInfo@@@Z // Container instantiation or its optimized code shape is pending.
 // FUNCTION: SHH 0x100e7d10 ?SetLength@?$TArray@UTIDString@@@@QAEXHABUTIDString@@@Z // Container instantiation or its optimized code shape is pending.
 // FUNCTION: SHH 0x100e7db0 ?SetLength@?$TArray@UTString@@@@QAEXHABUTString@@@Z // Container instantiation or its optimized code shape is pending.
-// FUNCTION: SHH 0x100e7ea0 ?Expand@?$TArray@UTColorModel@@@@AAEXH@Z // Container instantiation or its optimized code shape is pending. // STUB: SHH360 0x82c310a0
+// FUNCTION: SHH 0x100e7ea0 ?Expand@?$TArray@UTColorModel@@@@AAEXH@Z // Container instantiation or its optimized code shape is pending. // FUNCTION: SHH360 0x82c310a0
 // FUNCTION: SHH 0x100e7f10 ??0TProperty_EngineResource@@QAE@XZ // Property template or concrete property definition is pending.
 // FUNCTION: SHH 0x100e7f40 ?GetRTTI@TProperty_EngineResource@@SA?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending.
 // FUNCTION: SHH 0x100e7f60 ?GetTypeInfo@TProperty_EngineResource@@UBE?AUTTypeInfoPrim@@XZ // Property template or concrete property definition is pending.

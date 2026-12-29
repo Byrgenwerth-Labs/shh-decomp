@@ -18,7 +18,7 @@ static const char* s_szFlagOps[3] =
 #include "../../Slayer/Tools/HavokTools/GNavMesh/tnavmesh.h"
 #include "../../Slayer/Tools/HavokTools/GNavMesh/nm_area.h"
 #include "../../Slayer/Tools/HavokTools/GNavMesh/nm_face.h"
-INSTANCE_IMPLEMENT(INavMeshSwitch, IAIHintRegion) // FUNCTION: SHH 0x106c5580 // FUNCTION: SHH 0x106c5590 // FUNCTION: SHH 0x106c55a0 // FUNCTION: SHH 0x106c55b0 // FUNCTION: SHH 0x106c55c0 // FUNCTION: SHH360 0x8265a2d0 // FUNCTION: SHH360 0x8265a2e0 // FUNCTION: SHH360 0x8265a2f0 // FUNCTION: SHH360 0x8265a2f8 // STUB: SHH360 0x8265a308
+INSTANCE_IMPLEMENT(INavMeshSwitch, IAIHintRegion) // FUNCTION: SHH 0x106c5580 // FUNCTION: SHH 0x106c5590 // FUNCTION: SHH 0x106c55a0 // FUNCTION: SHH 0x106c55b0 // FUNCTION: SHH 0x106c55c0 // FUNCTION: SHH360 0x8265a2d0 // FUNCTION: SHH360 0x8265a2e0 // FUNCTION: SHH360 0x8265a2f0 // FUNCTION: SHH360 0x8265a2f8 // FUNCTION: SHH360 0x8265a308
 
 static TIDString idsNone = TIDStringLiteral("[None]");
 static TIDString idsEnabled = TIDStringLiteral("[Enabled]");
@@ -479,7 +479,7 @@ template TProperty_GroupList<INavMeshSwitch::TNavMeshSwitchEvent>* rtti_cast<TPr
 // FUNCTION: SHH 0x106c82d0 ??0TNavMeshSwitchEvent@INavMeshSwitch@@QAE@ABU01@@Z // FUNCTION: SHH360 0x8265ba00
 // FUNCTION: SHH 0x106c83a0 ?Erase@?$TArray@UTNavMeshSwitchEvent@INavMeshSwitch@@@@QAEXPAUTNavMeshSwitchEvent@INavMeshSwitch@@0@Z // FUNCTION: SHH360 0x8265bab0
 template void TArray<INavMeshSwitch::TNavMeshSwitchEvent>::Erase(INavMeshSwitch::TNavMeshSwitchEvent*, INavMeshSwitch::TNavMeshSwitchEvent*);
-// FUNCTION: SHH 0x106c8480 ?Expand@?$TArray@UTNavMeshSwitchEvent@INavMeshSwitch@@@@AAEXH@Z // STUB: SHH360 0x8265c2f8
+// FUNCTION: SHH 0x106c8480 ?Expand@?$TArray@UTNavMeshSwitchEvent@INavMeshSwitch@@@@AAEXH@Z // FUNCTION: SHH360 0x8265c2f8
 template void TArray<INavMeshSwitch::TNavMeshSwitchEvent>::Expand(int);
 // FUNCTION: SHH 0x106c8520 ?MoveToNewBuffer@?$TArray@UTNavMeshSwitchEvent@INavMeshSwitch@@@@AAEXXZ // FUNCTION: SHH360 0x8265c150
 template void TArray<INavMeshSwitch::TNavMeshSwitchEvent>::MoveToNewBuffer();
@@ -495,5 +495,5 @@ template IInstance* TScriptDefTemplate<INavMeshSwitch>::CreateInstance();
 template TTypeInfoPrim TScriptDefTemplate<INavMeshSwitch>::GetTypeInfo();
 // FUNCTION: SHH 0x106c8ac0 ?CreateDefaultInstance@?$TScriptDefTemplate@UINavMeshSwitch@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8265b898
 template IInstance* TScriptDefTemplate<INavMeshSwitch>::CreateDefaultInstance();
-// FUNCTION: SHH 0x106c8c60 ??_G?$TScriptDefTemplate@UINavMeshSwitch@@@@UAEPAXI@Z // STUB: SHH360 0x8265a4e8
+// FUNCTION: SHH 0x106c8c60 ??_G?$TScriptDefTemplate@UINavMeshSwitch@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8265a4e8
 // FUNCTION: SHH 0x106c69c0 ?Unset@?@@@@QAEXI@Z // STUB: SHH360 0x8265a358

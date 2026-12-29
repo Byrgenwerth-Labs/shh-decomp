@@ -1114,7 +1114,7 @@ void TLensFlare::Setup() // FUNCTION: SHH 0x10731d90 // FUNCTION: SHH360 0x826a6
 
 
 
-INSTANCE_IMPLEMENT(ILensFlare, IEntity) // FUNCTION: SHH 0x10731da0 // FUNCTION: SHH 0x10731db0 // FUNCTION: SHH 0x10731dc0 // FUNCTION: SHH 0x10731dd0 // FUNCTION: SHH 0x10731de0 // FUNCTION: SHH360 0x826a6788 // FUNCTION: SHH360 0x826a6798 // FUNCTION: SHH360 0x826a67a8 // FUNCTION: SHH360 0x826a67b0 // STUB: SHH360 0x826a67c0
+INSTANCE_IMPLEMENT(ILensFlare, IEntity) // FUNCTION: SHH 0x10731da0 // FUNCTION: SHH 0x10731db0 // FUNCTION: SHH 0x10731dc0 // FUNCTION: SHH 0x10731dd0 // FUNCTION: SHH 0x10731de0 // FUNCTION: SHH360 0x826a6788 // FUNCTION: SHH360 0x826a6798 // FUNCTION: SHH360 0x826a67a8 // FUNCTION: SHH360 0x826a67b0 // FUNCTION: SHH360 0x826a67c0
 
 
 ILensFlare::ILensFlare() // FUNCTION: SHH 0x10731e20 // FUNCTION: SHH360 0x826aa4d8
@@ -1400,7 +1400,7 @@ template int TArray<TLens_ReflectElement>::Add(TLens_ReflectElement const&);
 template TLens_GlowElement& TArray<TLens_GlowElement>::At(int);
 // FUNCTION: SHH 0x10735130 ?At@?$TArray@UTLens_GlowElement@@@@QBEABUTLens_GlowElement@@H@Z // FUNCTION: SHH360 0x826a6ff8
 template TLens_GlowElement const& TArray<TLens_GlowElement>::At(int)const ;
-// FUNCTION: SHH 0x10735220 ?Expand@?$TArray@UTLens_GlowElement@@@@AAEXH@Z // STUB: SHH360 0x826aa7a0
+// FUNCTION: SHH 0x10735220 ?Expand@?$TArray@UTLens_GlowElement@@@@AAEXH@Z // FUNCTION: SHH360 0x826aa7a0
 template void TArray<TLens_GlowElement>::Expand(int);
 // FUNCTION: SHH 0x107352c0 ?MoveToNewBuffer@?$TArray@UTLens_GlowElement@@@@AAEXXZ // FUNCTION: SHH360 0x826a9d28
 template void TArray<TLens_GlowElement>::MoveToNewBuffer();
@@ -1408,7 +1408,7 @@ template void TArray<TLens_GlowElement>::MoveToNewBuffer();
 template TLens_ReflectElement& TArray<TLens_ReflectElement>::At(int);
 // FUNCTION: SHH 0x10735430 ?At@?$TArray@UTLens_ReflectElement@@@@QBEABUTLens_ReflectElement@@H@Z // FUNCTION: SHH360 0x826a7140
 template TLens_ReflectElement const& TArray<TLens_ReflectElement>::At(int)const ;
-// FUNCTION: SHH 0x10735520 ?Expand@?$TArray@UTLens_ReflectElement@@@@AAEXH@Z // STUB: SHH360 0x826aa848
+// FUNCTION: SHH 0x10735520 ?Expand@?$TArray@UTLens_ReflectElement@@@@AAEXH@Z // FUNCTION: SHH360 0x826aa848
 template void TArray<TLens_ReflectElement>::Expand(int);
 // FUNCTION: SHH 0x107355c0 ?MoveToNewBuffer@?$TArray@UTLens_ReflectElement@@@@AAEXXZ // FUNCTION: SHH360 0x826a9dc8
 template void TArray<TLens_ReflectElement>::MoveToNewBuffer();
@@ -1556,4 +1556,4 @@ template TProperty* TPropertySystem::Prop_AddGrpList__<TLens_ReflectElement, TPr
 // FUNCTION: SHH 0x10737a60 ??$UninitializedCopy@PAUTLens_ReflectElement@@PAU1@@opt@@YAXPAUTLens_ReflectElement@@00@Z // FUNCTION: SHH360 0x826a9788
 // FUNCTION: SHH 0x10737d20 ??$Move@PAUTLens_GlowElement@@PAU1@@opt@@YAXPAUTLens_GlowElement@@00@Z // FUNCTION: SHH360 0x826a97b8
 // FUNCTION: SHH 0x10737ef0 ??$Move@PAUTLens_ReflectElement@@PAU1@@opt@@YAXPAUTLens_ReflectElement@@00@Z // FUNCTION: SHH360 0x826a97e8
-// FUNCTION: SHH 0x10738320 ??_G?$TScriptDefTemplate@UILensFlare@@@@UAEPAXI@Z // STUB: SHH360 0x826a6d18
+// FUNCTION: SHH 0x10738320 ??_G?$TScriptDefTemplate@UILensFlare@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826a6d18

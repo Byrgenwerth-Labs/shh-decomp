@@ -25,7 +25,7 @@ enum
 };
 
 
-INSTANCE_IMPLEMENT(ITriggerSequence, IEntity) // FUNCTION: SHH 0x104f62b0 // FUNCTION: SHH 0x104f62c0 // FUNCTION: SHH 0x104f62d0 // FUNCTION: SHH 0x104f62e0 // FUNCTION: SHH 0x104f62f0 // FUNCTION: SHH360 0x8251a900 // FUNCTION: SHH360 0x8251a910 // FUNCTION: SHH360 0x8251a920 // FUNCTION: SHH360 0x8251a928 // STUB: SHH360 0x8251a938
+INSTANCE_IMPLEMENT(ITriggerSequence, IEntity) // FUNCTION: SHH 0x104f62b0 // FUNCTION: SHH 0x104f62c0 // FUNCTION: SHH 0x104f62d0 // FUNCTION: SHH 0x104f62e0 // FUNCTION: SHH 0x104f62f0 // FUNCTION: SHH360 0x8251a900 // FUNCTION: SHH360 0x8251a910 // FUNCTION: SHH360 0x8251a920 // FUNCTION: SHH360 0x8251a928 // FUNCTION: SHH360 0x8251a938
 
 
 ITriggerSequence::ITriggerSequence() // FUNCTION: SHH 0x104f6330 // FUNCTION: SHH360 0x8251c738
@@ -840,7 +840,7 @@ template TProperty_GroupList<TAnimationEvent>* rtti_cast<TProperty_GroupList<TAn
 // FUNCTION: SHH 0x104fbe50 ??0TSequenceController@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8251af68
 // FUNCTION: SHH 0x104fbf00 ?Erase@?$TArray@UTAnimationEvent@@@@QAEXPAUTAnimationEvent@@0@Z // FUNCTION: SHH360 0x8251bc98
 template void TArray<TAnimationEvent>::Erase(TAnimationEvent*, TAnimationEvent*);
-// FUNCTION: SHH 0x104fc020 ?Expand@?$TArray@UTAnimationEvent@@@@AAEXH@Z // STUB: SHH360 0x8251df20
+// FUNCTION: SHH 0x104fc020 ?Expand@?$TArray@UTAnimationEvent@@@@AAEXH@Z // FUNCTION: SHH360 0x8251df20
 template void TArray<TAnimationEvent>::Expand(int);
 // FUNCTION: SHH 0x104fc0c0 ?MoveToNewBuffer@?$TArray@UTAnimationEvent@@@@AAEXXZ // FUNCTION: SHH360 0x8251c558
 template void TArray<TAnimationEvent>::MoveToNewBuffer();
@@ -858,4 +858,4 @@ template IInstance* TScriptDefTemplate<ITriggerSequence>::CreateInstance();
 template TTypeInfoPrim TScriptDefTemplate<ITriggerSequence>::GetTypeInfo();
 // FUNCTION: SHH 0x104fc630 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerSequence@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8251d830
 template IInstance* TScriptDefTemplate<ITriggerSequence>::CreateDefaultInstance();
-// FUNCTION: SHH 0x104fc7d0 ??_E?$TScriptDefTemplate@UITriggerSequence@@@@UAEPAXI@Z // STUB: SHH360 0x8251ab90
+// FUNCTION: SHH 0x104fc7d0 ??_E?$TScriptDefTemplate@UITriggerSequence@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8251ab90

@@ -48,7 +48,7 @@ void TSectorPortalEntry::AddLevelSectorPortal(const TString& sectorPortalIDStrin
 }
 
 
-INSTANCE_IMPLEMENT(IPortalTrigger, IEntity) // FUNCTION: SHH 0x102b3c00 // FUNCTION: SHH 0x102b3c10 // FUNCTION: SHH 0x102b3c20 // FUNCTION: SHH 0x102b3c30 // FUNCTION: SHH 0x102b3c40 // FUNCTION: SHH360 0x82392900 // FUNCTION: SHH360 0x82392910 // FUNCTION: SHH360 0x82392920 // FUNCTION: SHH360 0x82392928 // STUB: SHH360 0x82392938
+INSTANCE_IMPLEMENT(IPortalTrigger, IEntity) // FUNCTION: SHH 0x102b3c00 // FUNCTION: SHH 0x102b3c10 // FUNCTION: SHH 0x102b3c20 // FUNCTION: SHH 0x102b3c30 // FUNCTION: SHH 0x102b3c40 // FUNCTION: SHH360 0x82392900 // FUNCTION: SHH360 0x82392910 // FUNCTION: SHH360 0x82392920 // FUNCTION: SHH360 0x82392928 // FUNCTION: SHH360 0x82392938
 
 
 IPortalTrigger::IPortalTrigger() // FUNCTION: SHH 0x102b3c80 // FUNCTION: SHH360 0x82393ca0
@@ -88,7 +88,7 @@ void IPortalTrigger::InitInLevel() // FUNCTION: SHH 0x102b3dc0 // FUNCTION: SHH3
 
 
 
-void IPortalTrigger::LinkSectors() // FUNCTION: SHH 0x102b3df0 // STUB: SHH360 0x82393548
+void IPortalTrigger::LinkSectors() // FUNCTION: SHH 0x102b3df0 // FUNCTION: SHH360 0x82393548
 {
 	TResource<TRndWorld>& World = TRndWorld::GetWorld();
 	if (!World.IsPtrValid())
@@ -288,7 +288,7 @@ template int TArray<TSectorPortalEntry>::Add(TSectorPortalEntry const&);
 template bool TArray<TSectorPortalEntry>::Remove(int);
 // FUNCTION: SHH 0x102b62f0 ?Erase@?$TArray@UTSectorPortalEntry@@@@QAEXPAUTSectorPortalEntry@@0@Z // FUNCTION: SHH360 0x82393400
 template void TArray<TSectorPortalEntry>::Erase(TSectorPortalEntry*, TSectorPortalEntry*);
-// FUNCTION: SHH 0x102b63e0 ?Expand@?$TArray@UTSectorPortalEntry@@@@AAEXH@Z // STUB: SHH360 0x823944e8
+// FUNCTION: SHH 0x102b63e0 ?Expand@?$TArray@UTSectorPortalEntry@@@@AAEXH@Z // FUNCTION: SHH360 0x823944e8
 template void TArray<TSectorPortalEntry>::Expand(int);
 // FUNCTION: SHH 0x102b6480 ?MoveToNewBuffer@?$TArray@UTSectorPortalEntry@@@@AAEXXZ // FUNCTION: SHH360 0x82393b08
 template void TArray<TSectorPortalEntry>::MoveToNewBuffer();
@@ -356,7 +356,7 @@ template TProperty_GroupList<TSectorPortalEntry>* rtti_cast<TProperty_GroupList<
 // FUNCTION: SHH 0x102b6870 ?CreateInstance@?$TScriptDefTemplate@UIPortalTrigger@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x823929e8
 // FUNCTION: SHH 0x102b69f0 ?GetTypeInfo@?$TScriptDefTemplate@UIPortalTrigger@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82392ec0
 // FUNCTION: SHH 0x102b6a20 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPortalTrigger@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82393eb8
-// FUNCTION: SHH 0x102b6bc0 ??_E?$TScriptDefTemplate@UIPortalTrigger@@@@UAEPAXI@Z // STUB: SHH360 0x82392ac0
+// FUNCTION: SHH 0x102b6bc0 ??_E?$TScriptDefTemplate@UIPortalTrigger@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82392ac0
 
 // FUNCTION: SHH 0x102b4a30 ??_EIPortalTrigger@@UAEPAXI@Z // FUNCTION: SHH360 0x82394590
 // FUNCTION: SHH 0x102b4ee0 ??$Prop_AddGrpList__@UTSectorPortalEntry@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTSectorPortalEntry@@@@FG0H@Z // STUB: SHH360 0x82394d28

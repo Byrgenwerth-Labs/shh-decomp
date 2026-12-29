@@ -74,7 +74,7 @@ void _UI::TUIObjectiveScript::SetupLocalObjectiveList() // FUNCTION: SHH 0x10d91
 	}
 }
 
-void _UI::TUIObjectiveScript::UpdateCurrentPage() // FUNCTION: SHH 0x10d91500 // STUB: SHH360 0x82ac83f8
+void _UI::TUIObjectiveScript::UpdateCurrentPage() // FUNCTION: SHH 0x10d91500 // FUNCTION: SHH360 0x82ac83f8
 {
 	TArray<TUITextScreenItem *> dObjectiveScreenItemList;
 	GetObjectiveScreenItemList(dObjectiveScreenItemList);
@@ -176,7 +176,7 @@ _UI::TUIJournalScript::~TUIJournalScript() // FUNCTION: SHH 0x10d91cc0 // FUNCTI
 }
 
 
-bool _UI::TUIJournalScript::Call(TIDString scriptMessage) // FUNCTION: SHH 0x10d91d40 // STUB: SHH360 0x82ac9140
+bool _UI::TUIJournalScript::Call(TIDString scriptMessage) // FUNCTION: SHH 0x10d91d40 // FUNCTION: SHH360 0x82ac9140
 {
 	if (scriptMessage == TIDStringLiteral("Clues"))
 	{
@@ -255,7 +255,7 @@ void _UI::TUIJournalScript::PopulateLocalJournalEntryList(EJournalEntryType eJou
 	}
 }
 
-void _UI::TUIJournalScript::UpdateJournalEntryScreenItems() // FUNCTION: SHH 0x10d925b0 // STUB: SHH360 0x82ac8c38
+void _UI::TUIJournalScript::UpdateJournalEntryScreenItems() // FUNCTION: SHH 0x10d925b0 // FUNCTION: SHH360 0x82ac8c38
 {
 	TArray<TUIWordWrappedTextScreenItem *> dJournalTextList;
 	GetJournalTextList(dJournalTextList);
@@ -398,7 +398,7 @@ void _UI::TUIJournalScript::UpdateArrows() // FUNCTION: SHH 0x10d92be0 // FUNCTI
 	}
 }
 
-void _UI::TUIJournalScript::UpdateEmptyText(EJournalEntryType eJournalEntryType) // FUNCTION: SHH 0x10d92d90 // STUB: SHH360 0x82ac6400
+void _UI::TUIJournalScript::UpdateEmptyText(EJournalEntryType eJournalEntryType) // FUNCTION: SHH 0x10d92d90 // FUNCTION: SHH360 0x82ac6400
 {
 	TUITextScreenItem* pScreenItem = rtti_cast<TUITextScreenItem>(GetScriptInterface()->GetManager()->GetScreenList()->GetScreen(TIDStringLiteral("JournalScreen"))->GetScreenItem("Journal_Empty_Text"));
 
@@ -551,10 +551,10 @@ _UI::TUIController* _UI::TUIJournalScript::GetJournalDecrementController() const
 // FUNCTION: SHH 0x10d94de0 ?OnHeapReset@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@UAEXXZ // FUNCTION: SHH360 0x82ac6af8
 // FUNCTION: SHH 0x10d94ea0 ?Add@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@QAEHABQAUTUIWordWrappedTextScreenItem@_UI@@@Z // FUNCTION: SHH360 0x82ac7b58
 // FUNCTION: SHH 0x10d95330 ?At@?$TArray@PAUTUITextScreenItem@_UI@@@@QAEAAPAUTUITextScreenItem@_UI@@H@Z // FUNCTION: SHH360 0x82ac5a68
-// FUNCTION: SHH 0x10d95420 ?Expand@?$TArray@PAUTUITextScreenItem@_UI@@@@AAEXH@Z // STUB: SHH360 0x82ac7300
+// FUNCTION: SHH 0x10d95420 ?Expand@?$TArray@PAUTUITextScreenItem@_UI@@@@AAEXH@Z // FUNCTION: SHH360 0x82ac7300
 // FUNCTION: SHH 0x10d954c0 ?MoveToNewBuffer@?$TArray@PAUTUITextScreenItem@_UI@@@@AAEXXZ // FUNCTION: SHH360 0x82ac6c50
 // FUNCTION: SHH 0x10d95570 ?At@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@QAEAAPAUTUIWordWrappedTextScreenItem@_UI@@H@Z // FUNCTION: SHH360 0x82ac5b10
-// FUNCTION: SHH 0x10d95660 ?Expand@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@AAEXH@Z // STUB: SHH360 0x82ac73a8
+// FUNCTION: SHH 0x10d95660 ?Expand@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@AAEXH@Z // FUNCTION: SHH360 0x82ac73a8
 // FUNCTION: SHH 0x10d95700 ?MoveToNewBuffer@?$TArray@PAUTUIWordWrappedTextScreenItem@_UI@@@@AAEXXZ // FUNCTION: SHH360 0x82ac6ce0
 // FUNCTION: SHH 0x10d95a30 ?SetAllocLength@?$TArray@PAUTUITextScreenItem@_UI@@@@QAEXH@Z // FUNCTION: SHH360 0x82ac6db0
 // FUNCTION: SHH 0x10d95be0 ?Allocate@?$TArray@PAUTUITextScreenItem@_UI@@@@CAPAPAUTUITextScreenItem@_UI@@H@Z // FUNCTION: SHH360 0x82ac5bc8
@@ -608,7 +608,7 @@ template void TArray<_UI::TJournalPage>::OnHeapReset();
 template int TArray<_UI::TJournalPage>::Add(_UI::TJournalPage const&);
 // FUNCTION: SHH 0x10d950c0 ?At@?$TArray@UTJournalPage@_UI@@@@QAEAAUTJournalPage@_UI@@H@Z // FUNCTION: SHH360 0x82ac59c0
 template _UI::TJournalPage& TArray<_UI::TJournalPage>::At(int);
-// FUNCTION: SHH 0x10d951b0 ?Expand@?$TArray@UTJournalPage@_UI@@@@AAEXH@Z // STUB: SHH360 0x82ac7c38
+// FUNCTION: SHH 0x10d951b0 ?Expand@?$TArray@UTJournalPage@_UI@@@@AAEXH@Z // FUNCTION: SHH360 0x82ac7c38
 template void TArray<_UI::TJournalPage>::Expand(int);
 // FUNCTION: SHH 0x10d95250 ?MoveToNewBuffer@?$TArray@UTJournalPage@_UI@@@@AAEXXZ // FUNCTION: SHH360 0x82ac7260
 template void TArray<_UI::TJournalPage>::MoveToNewBuffer();

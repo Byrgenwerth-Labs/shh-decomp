@@ -1490,7 +1490,7 @@ template void TArray<scripting::TStyle>::Reset();
 template int TArray<scripting::TStyle>::Add(scripting::TStyle const&);
 // FUNCTION: SHH 0x111b4900 ??0?$TArray@UTAnimRef@TStyle@scripting@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82805988
 template TArray<scripting::TStyle::TAnimRef>::TArray(TArray<scripting::TStyle::TAnimRef> const&);
-// FUNCTION: SHH 0x111b49d0 ?Expand@?$TArray@UTAnimRef@TStyle@scripting@@@@AAEXH@Z // STUB: SHH360 0x82804fc8
+// FUNCTION: SHH 0x111b49d0 ?Expand@?$TArray@UTAnimRef@TStyle@scripting@@@@AAEXH@Z // FUNCTION: SHH360 0x82804fc8
 template void TArray<scripting::TStyle::TAnimRef>::Expand(int);
 // FUNCTION: SHH 0x111b4a70 ?MoveToNewBuffer@?$TArray@UTAnimRef@TStyle@scripting@@@@AAEXXZ // FUNCTION: SHH360 0x828049a8
 template void TArray<scripting::TStyle::TAnimRef>::MoveToNewBuffer();
@@ -1500,7 +1500,7 @@ template TArray<scripting::TStyle>::TArray(TArray<scripting::TStyle> const&);
 template scripting::TStyle& TArray<scripting::TStyle>::At(int);
 // FUNCTION: SHH 0x111b4d10 ?SetAllocLength@?$TArray@UTStyle@scripting@@@@QAEXH@Z // FUNCTION: SHH360 0x82805d40
 template void TArray<scripting::TStyle>::SetAllocLength(int);
-// FUNCTION: SHH 0x111b4e80 ?Expand@?$TArray@UTStyle@scripting@@@@AAEXH@Z // STUB: SHH360 0x82800ce8
+// FUNCTION: SHH 0x111b4e80 ?Expand@?$TArray@UTStyle@scripting@@@@AAEXH@Z // FUNCTION: SHH360 0x82800ce8
 template void TArray<scripting::TStyle>::Expand(int);
 // FUNCTION: SHH 0x111b4f20 ?MoveToNewBuffer@?$TArray@UTStyle@scripting@@@@AAEXXZ // FUNCTION: SHH360 0x82803a98
 template void TArray<scripting::TStyle>::MoveToNewBuffer();

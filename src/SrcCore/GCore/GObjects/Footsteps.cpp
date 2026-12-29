@@ -334,7 +334,7 @@ void TFootstepManager::PlayEffect(TFXHandle* pHandle, const TIDString& boneName)
 
 
 
-TFXHandle* TFootstepManager::CacheFX(TFootstepManager::TFootstepRules::TRuleSet::TRule* pRule, const TIDString& id) // FUNCTION: SHH 0x10594b90 // STUB: SHH360 0x82588408
+TFXHandle* TFootstepManager::CacheFX(TFootstepManager::TFootstepRules::TRuleSet::TRule* pRule, const TIDString& id) // FUNCTION: SHH 0x10594b90 // FUNCTION: SHH360 0x82588408
 {
 	unsigned int key = static_cast<unsigned int>(id.ToUlong());
 	{
@@ -587,19 +587,19 @@ template void opt::Destroy<TFootstepManager::TFootstepRules::TRuleSet::TMaterial
 template void TXMLPropertyTextStreamReader::XML_ElementList<TFootstepManager::TFootstepRules::TRuleSet>(TXMLPropertyFormatter&, char const*, TArray<TFootstepManager::TFootstepRules::TRuleSet>&, int);
 // FUNCTION: SHH 0x105982a0 ??$XML_ElementList@UTRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // FUNCTION: SHH360 0x8258a800
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TFootstepManager::TFootstepRules::TRuleSet>(TXMLPropertyFormatter&, char const*, TArray<TFootstepManager::TFootstepRules::TRuleSet>&, int);
-// FUNCTION: SHH 0x10598410 ??$XML_ElementList@UTRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // STUB: SHH360 0x8258a3a8
+// FUNCTION: SHH 0x10598410 ??$XML_ElementList@UTRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // FUNCTION: SHH360 0x8258a3a8
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TFootstepManager::TFootstepRules::TRuleSet>(TXMLPropertyFormatter&, char const*, TArray<TFootstepManager::TFootstepRules::TRuleSet>&, int);
 // FUNCTION: SHH 0x105985e0 ??$XML_ElementList@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // FUNCTION: SHH360 0x825891e8
 template void TXMLPropertyTextStreamReader::XML_ElementList<TFootstepManager::TFootstepRules::TRuleSet::TRule>(TXMLPropertyFormatter&, char const*, TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>&, int);
 // FUNCTION: SHH 0x10598820 ??$XML_ElementList@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // FUNCTION: SHH360 0x82589378
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TFootstepManager::TFootstepRules::TRuleSet::TRule>(TXMLPropertyFormatter&, char const*, TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>&, int);
-// FUNCTION: SHH 0x10598940 ??$XML_ElementList@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // STUB: SHH360 0x825894d0
+// FUNCTION: SHH 0x10598940 ??$XML_ElementList@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // FUNCTION: SHH360 0x825894d0
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TFootstepManager::TFootstepRules::TRuleSet::TRule>(TXMLPropertyFormatter&, char const*, TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>&, int);
 // FUNCTION: SHH 0x10598b10 ??$XML_ElementList@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // FUNCTION: SHH360 0x82589790
 template void TXMLPropertyTextStreamReader::XML_ElementList<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>(TXMLPropertyFormatter&, char const*, TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>&, int);
 // FUNCTION: SHH 0x10598ca0 ??$XML_ElementList@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // FUNCTION: SHH360 0x825898f0
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>(TXMLPropertyFormatter&, char const*, TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>&, int);
-// FUNCTION: SHH 0x10598dc0 ??$XML_ElementList@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // STUB: SHH360 0x82589a18
+// FUNCTION: SHH 0x10598dc0 ??$XML_ElementList@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // FUNCTION: SHH360 0x82589a18
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>(TXMLPropertyFormatter&, char const*, TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>&, int);
 // FUNCTION: SHH 0x10599830 ??0?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAE@XZ // FUNCTION: SHH360 0x82585bd8
 template TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>::TArray();
@@ -617,7 +617,7 @@ template TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>::TArray(TArra
 template int TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>::Add(TFootstepManager::TFootstepRules::TRuleSet::TRule const&);
 // FUNCTION: SHH 0x1059a360 ?SetAllocLength@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXH@Z // FUNCTION: SHH360 0x825879b8
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>::SetAllocLength(int);
-// FUNCTION: SHH 0x1059a4d0 ?Expand@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@AAEXH@Z // STUB: SHH360 0x82587ab0
+// FUNCTION: SHH 0x1059a4d0 ?Expand@?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@AAEXH@Z // FUNCTION: SHH360 0x82587ab0
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>::Expand(int);
 // FUNCTION: SHH 0x1059a570 ??0?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x825888b8
 template TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>::TArray(TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial> const&);
@@ -629,7 +629,7 @@ template int TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>::Add(
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>::Erase(TFootstepManager::TFootstepRules::TRuleSet::TMaterial*, TFootstepManager::TFootstepRules::TRuleSet::TMaterial*);
 // FUNCTION: SHH 0x1059a9d0 ?SetAllocLength@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEXH@Z // FUNCTION: SHH360 0x82587b58
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>::SetAllocLength(int);
-// FUNCTION: SHH 0x1059aba0 ?Expand@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@AAEXH@Z // STUB: SHH360 0x82587cb0
+// FUNCTION: SHH 0x1059aba0 ?Expand@?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@AAEXH@Z // FUNCTION: SHH360 0x82587cb0
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>::Expand(int);
 // FUNCTION: SHH 0x1059ac40 ?Add@?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@QAEHABUTRuleSet@TFootstepRules@TFootstepManager@@@Z // FUNCTION: SHH360 0x8258a728
 template int TArray<TFootstepManager::TFootstepRules::TRuleSet>::Add(TFootstepManager::TFootstepRules::TRuleSet const&);
@@ -637,7 +637,7 @@ template int TArray<TFootstepManager::TFootstepRules::TRuleSet>::Add(TFootstepMa
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet>::Erase(TFootstepManager::TFootstepRules::TRuleSet*, TFootstepManager::TFootstepRules::TRuleSet*);
 // FUNCTION: SHH 0x1059afe0 ?SetAllocLength@?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@QAEXH@Z // FUNCTION: SHH360 0x8258a158
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet>::SetAllocLength(int);
-// FUNCTION: SHH 0x1059b190 ?Expand@?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@AAEXH@Z // STUB: SHH360 0x8258a270
+// FUNCTION: SHH 0x1059b190 ?Expand@?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@AAEXH@Z // FUNCTION: SHH360 0x8258a270
 template void TArray<TFootstepManager::TFootstepRules::TRuleSet>::Expand(int);
 // FUNCTION: SHH 0x1059b570 ??4?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82588928
 template TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>& TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule>::operator=(TArray<TFootstepManager::TFootstepRules::TRuleSet::TRule> const&);
@@ -680,7 +680,7 @@ template void TArray<TFootstepManager::TFootstepRules::TRuleSet::TMaterial>::Add
 // FUNCTION: SHH 0x10599ff0 ??0TRule@TRuleSet@TFootstepRules@TFootstepManager@@QAE@ABU0123@@Z // FUNCTION: SHH360 0x82585cc8
 
 // FUNCTION: SHH 0x10596180 ?Find@?$THash@PAUTFXHandle@@@@QAE_NAAPAUTFXHandle@@I@Z // FUNCTION: SHH360 0x82587f00
-// FUNCTION: SHH 0x10596330 ??$XML_ElementList@UTRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // STUB: SHH360 0x8258ab08
+// FUNCTION: SHH 0x10596330 ??$XML_ElementList@UTRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // FUNCTION: SHH360 0x8258ab08
 // FUNCTION: SHH 0x10597f00 ?FindItem@?$THash@PAUTFXHandle@@@@QBE?AUiterator@1@I@Z // FUNCTION: SHH360 0x82587820
 // FUNCTION: SHH 0x10597fc0 ?AllocNode@?$THash@PAUTFXHandle@@@@IAEPAUTHashNode@1@XZ // FUNCTION: SHH360 0x825859f0
 // FUNCTION: SHH 0x1059b7b0 ??$UninitializedCopy@PAUTRule@TRuleSet@TFootstepRules@TFootstepManager@@PAU1234@@opt@@YAXPAUTRule@TRuleSet@TFootstepRules@TFootstepManager@@00@Z // FUNCTION: SHH360 0x82586d50
@@ -694,21 +694,21 @@ template TFootstepManager::TFootstepRules* TResource<TFootstepManager::TFootstep
 // FUNCTION: SHH 0x1059b230 ??$Serialize@UTFootstepRules@TFootstepManager@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTFootstepRules@TFootstepManager@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8258acf8
 template void TXMLPropertyTextStreamWriter::Serialize<TFootstepManager::TFootstepRules>(TXMLPropertyFormatter&, char const*, TFootstepManager::TFootstepRules&, TArchive&);
 
-// FUNCTION: SHH 0x10596530 ??$XML_ElementList@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // STUB: SHH360 0x82589e18
-// FUNCTION: SHH 0x10596730 ??$XML_ElementList@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // STUB: SHH360 0x82589eb8
+// FUNCTION: SHH 0x10596530 ??$XML_ElementList@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTRule@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // FUNCTION: SHH360 0x82589e18
+// FUNCTION: SHH 0x10596730 ??$XML_ElementList@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTMaterial@TRuleSet@TFootstepRules@TFootstepManager@@@@H@Z // FUNCTION: SHH360 0x82589eb8
 // FUNCTION: SHH 0x10596930 ??$XML_DeserializeFromResource@UTFootstepRules@TFootstepManager@@@TXMLDataLoader@@SA_NPBDAAUTFootstepRules@TFootstepManager@@AAUTArchive@@HABUTFileName@@I_N@Z // STUB: SHH360 0x8258b608
-// FUNCTION: SHH 0x10598f90 ??$XML_DeserializeBinary@UTFootstepRules@TFootstepManager@@@TXMLPropertyArchiveHandler@@QAE_NAAUTFootstepRules@TFootstepManager@@AAUTArchive@@@Z // STUB: SHH360 0x8258b0e8
+// FUNCTION: SHH 0x10598f90 ??$XML_DeserializeBinary@UTFootstepRules@TFootstepManager@@@TXMLPropertyArchiveHandler@@QAE_NAAUTFootstepRules@TFootstepManager@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8258b0e8
 #include "XMLDataLoader.hpp"
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TFootstepManager::TFootstepRules>(TFootstepManager::TFootstepRules&, TArchive&);
 // FUNCTION: SHH 0x105991e0 ??$XML_DeserializeText@UTFootstepRules@TFootstepManager@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTFootstepRules@TFootstepManager@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x8258b540
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TFootstepManager::TFootstepRules>(char const*, TFootstepManager::TFootstepRules&, TArchive&, int, TSaxParserInterface*);
-// FUNCTION: SHH 0x10599cf0 ??$Serialize@UTFootstepRules@TFootstepManager@@@TXMLPropertyFormatter@@AAEXPBDAAUTFootstepRules@TFootstepManager@@AAUTArchive@@@Z // STUB: SHH360 0x8258ae40
+// FUNCTION: SHH 0x10599cf0 ??$Serialize@UTFootstepRules@TFootstepManager@@@TXMLPropertyFormatter@@AAEXPBDAAUTFootstepRules@TFootstepManager@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8258ae40
 template void TXMLPropertyFormatter::Serialize<TFootstepManager::TFootstepRules>(char const*, TFootstepManager::TFootstepRules&, TArchive&);
-// FUNCTION: SHH 0x10599e00 ??$XML_DeserializeText@UTFootstepRules@TFootstepManager@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTFootstepRules@TFootstepManager@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x8258b480
+// FUNCTION: SHH 0x10599e00 ??$XML_DeserializeText@UTFootstepRules@TFootstepManager@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTFootstepRules@TFootstepManager@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x8258b480
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TFootstepManager::TFootstepRules>(char const*, TFootstepManager::TFootstepRules&, TTextReader&, TSaxParserInterface*);
 // FUNCTION: SHH 0x10599ef0 ??$XML_SerializeBinary@UTFootstepRules@TFootstepManager@@@TXMLPropertyArchiveHandler@@QAE_NAAUTFootstepRules@TFootstepManager@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8258aed8
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TFootstepManager::TFootstepRules>(TFootstepManager::TFootstepRules&, TArchive&);
-// FUNCTION: SHH 0x1059b390 ??$Deserialize@UTFootstepRules@TFootstepManager@@@TXMLPropertyFormatter@@AAEXPBDAAUTFootstepRules@TFootstepManager@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x8258afb8
+// FUNCTION: SHH 0x1059b390 ??$Deserialize@UTFootstepRules@TFootstepManager@@@TXMLPropertyFormatter@@AAEXPBDAAUTFootstepRules@TFootstepManager@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x8258afb8
 template void TXMLPropertyFormatter::Deserialize<TFootstepManager::TFootstepRules>(char const*, TFootstepManager::TFootstepRules&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x10599310 ??$XML_SerializeBinaryOnlyIfNeeded@UTFootstepRules@TFootstepManager@@@TXMLDataLoader@@SAXAAUTFootstepRules@TFootstepManager@@ABUTFileName@@I@Z // STUB: SHH360 0x8258b270
 template void TXMLDataLoader::XML_SerializeBinaryOnlyIfNeeded<TFootstepManager::TFootstepRules>(TFootstepManager::TFootstepRules&, const TFileName&, unsigned int);

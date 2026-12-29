@@ -1115,7 +1115,7 @@ void TAIAttackMgr::Update() // FUNCTION: SHH 0x105e9010 // STUB: SHH360 0x825c2b
 
 
 
-bool TAIAttackMgr::PrepareWeapon(const TString& weaponName) // FUNCTION: SHH 0x105e9490 // STUB: SHH360 0x825be260
+bool TAIAttackMgr::PrepareWeapon(const TString& weaponName) // FUNCTION: SHH 0x105e9490 // FUNCTION: SHH360 0x825be260
 {
 
 
@@ -2054,7 +2054,7 @@ struct TAIBranch;
 // FUNCTION: SHH 0x105ed960 ??_G?$TArray@PBUTAITrans@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825bff58
 // FUNCTION: SHH 0x105ed9a0 ?At@?$TArray@PBUTAITrans@@@@QAEAAPBUTAITrans@@H@Z // FUNCTION: SHH360 0x825be750
 // FUNCTION: SHH 0x105eda90 ?Erase@?$TArray@PBUTAITrans@@@@QAEXPAPBUTAITrans@@0@Z // FUNCTION: SHH360 0x825bffa8
-// FUNCTION: SHH 0x105edb70 ?Expand@?$TArray@PBUTAITrans@@@@AAEXH@Z // STUB: SHH360 0x825c11b0
+// FUNCTION: SHH 0x105edb70 ?Expand@?$TArray@PBUTAITrans@@@@AAEXH@Z // FUNCTION: SHH360 0x825c11b0
 // FUNCTION: SHH 0x105edc10 ?At@?$TArray@PAUTAIBranch@@@@QAEAAPAUTAIBranch@@H@Z // FUNCTION: SHH360 0x825be7d8
 // FUNCTION: SHH 0x105edd00 ?At@?$TArray@M@@QBEABMH@Z
 // FUNCTION: SHH 0x105eddf0 ?SetAllocLength@?$TArray@PBUTAITrans@@@@QAEXH@Z // FUNCTION: SHH360 0x825c0050

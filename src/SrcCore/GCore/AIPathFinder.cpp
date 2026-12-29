@@ -854,7 +854,7 @@ template void TArray<TAIPathNode>::Add<TAIPathNode const*>(TAIPathNode const*, T
 template int TArray<TAIPathNode>::Add(TAIPathNode const&);
 // FUNCTION: SHH 0x106ac860 ?SetAllocLength@?$TArray@UTAIPathNode@@@@QAEXH@Z // FUNCTION: SHH360 0x8264a2c8
 template void TArray<TAIPathNode>::SetAllocLength(int);
-// FUNCTION: SHH 0x106aca40 ?Expand@?$TArray@UTAIPathNode@@@@AAEXH@Z // STUB: SHH360 0x8264a3c0
+// FUNCTION: SHH 0x106aca40 ?Expand@?$TArray@UTAIPathNode@@@@AAEXH@Z // FUNCTION: SHH360 0x8264a3c0
 template void TArray<TAIPathNode>::Expand(int);
 // FUNCTION: SHH 0x106acae0 ?MoveToNewBuffer@?$TArray@UTAIPathNode@@@@AAEXXZ // FUNCTION: SHH360 0x8264a468
 template void TArray<TAIPathNode>::MoveToNewBuffer();

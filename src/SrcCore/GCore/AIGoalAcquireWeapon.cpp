@@ -313,7 +313,7 @@ void TAIGoalAcquireWeapon::ReleaseWeapon(unsigned int hWeapon) // FUNCTION: SHH 
 	pWeapon->m_ClaimedID = 0;
 }
 
-bool TAIGoalAcquireWeapon::IsWeaponOwned(unsigned int hWeapon) // FUNCTION: SHH 0x10684770 // STUB: SHH360 0x82630f08
+bool TAIGoalAcquireWeapon::IsWeaponOwned(unsigned int hWeapon) // FUNCTION: SHH 0x10684770 // FUNCTION: SHH360 0x82630f08
 {
 	IWeapon* pWeapon = static_cast<IWeapon*>(TGO::GetObject(hWeapon, false));
 	if (!pWeapon)

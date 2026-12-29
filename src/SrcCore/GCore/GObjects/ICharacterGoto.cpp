@@ -20,7 +20,7 @@ static const char* s_dSkipActionDesc[] =
 #include "TInstRenderData.h"
 #include "StdDynArray.hpp"
 #include "StdTime.h"
-INSTANCE_IMPLEMENT(ICharacterGoto, IAIHint) // FUNCTION: SHH 0x107541b0 // FUNCTION: SHH 0x107541c0 // FUNCTION: SHH 0x107541d0 // FUNCTION: SHH 0x107541e0 // FUNCTION: SHH 0x107541f0 // Script registration and instance size await matching. // FUNCTION: SHH360 0x826c0898 // FUNCTION: SHH360 0x826c08a8 // FUNCTION: SHH360 0x826c08b8 // FUNCTION: SHH360 0x826c08c0 // STUB: SHH360 0x826c08d0
+INSTANCE_IMPLEMENT(ICharacterGoto, IAIHint) // FUNCTION: SHH 0x107541b0 // FUNCTION: SHH 0x107541c0 // FUNCTION: SHH 0x107541d0 // FUNCTION: SHH 0x107541e0 // FUNCTION: SHH 0x107541f0 // Script registration and instance size await matching. // FUNCTION: SHH360 0x826c0898 // FUNCTION: SHH360 0x826c08a8 // FUNCTION: SHH360 0x826c08b8 // FUNCTION: SHH360 0x826c08c0 // FUNCTION: SHH360 0x826c08d0
 
 
 
@@ -526,7 +526,7 @@ void ICharacterGoto::OnSkip(ICharacter* pCharacter) // FUNCTION: SHH 0x107558c0 
 	}
 }
 
-bool ICharacterGoto::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x10755980 // STUB: SHH360 0x826c2510
+bool ICharacterGoto::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x10755980 // FUNCTION: SHH360 0x826c2510
 {
 	IObject::GetDebugWatchInfo(dList, mode, worldOrigin);
 	for (int i = 0; i < m_dMovingCharacters.Length(); ++i)
@@ -570,4 +570,4 @@ template TProperty* TScriptDef::Prop_AddInstPtr<ICharacterGoto>(const char*, IIn
 // FUNCTION: SHH 0x107566e0 ?CreateInstance@?$TScriptDefTemplate@UICharacterGoto@@@@UAEPAUIInstance@@XZ // The character-goto behavior, property bindings or generated body needs retail verification. // STUB: SHH360 0x826c0c10
 // FUNCTION: SHH 0x10756860 ?GetTypeInfo@?$TScriptDefTemplate@UICharacterGoto@@@@UAE?AUTTypeInfoPrim@@XZ // The character-goto behavior, property bindings or generated body needs retail verification. // FUNCTION: SHH360 0x826c0eb0
 // FUNCTION: SHH 0x10756890 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharacterGoto@@@@MAEPAUIInstance@@XZ // The character-goto behavior, property bindings or generated body needs retail verification. // STUB: SHH360 0x826c16b8
-// FUNCTION: SHH 0x10756a30 ??_G?$TScriptDefTemplate@UICharacterGoto@@@@UAEPAXI@Z // The character-goto behavior, property bindings or generated body needs retail verification. // STUB: SHH360 0x826c0ce8
+// FUNCTION: SHH 0x10756a30 ??_G?$TScriptDefTemplate@UICharacterGoto@@@@UAEPAXI@Z // The character-goto behavior, property bindings or generated body needs retail verification. // FUNCTION: SHH360 0x826c0ce8

@@ -17,7 +17,7 @@ struct TRTTI;
 #include "../../SrcCore/GCore/AIGoalMgr.h"
 // GLOBAL: SHH 0x11dedb60
 TArray<const char*> ITriggerAIGoalEnabled::TGoalSwitch::s_dGoalNames;
-INSTANCE_IMPLEMENT(ITriggerAIGoalEnabled, IEntity) // FUNCTION: SHH 0x10e355e0 // FUNCTION: SHH 0x10e355f0 // FUNCTION: SHH 0x10e35600 // FUNCTION: SHH 0x10e35610 // FUNCTION: SHH 0x10e35620 // FUNCTION: SHH360 0x82b30d90 // FUNCTION: SHH360 0x82b30da0 // FUNCTION: SHH360 0x82b30db0 // FUNCTION: SHH360 0x82b30db8 // STUB: SHH360 0x82b30dc8
+INSTANCE_IMPLEMENT(ITriggerAIGoalEnabled, IEntity) // FUNCTION: SHH 0x10e355e0 // FUNCTION: SHH 0x10e355f0 // FUNCTION: SHH 0x10e35600 // FUNCTION: SHH 0x10e35610 // FUNCTION: SHH 0x10e35620 // FUNCTION: SHH360 0x82b30d90 // FUNCTION: SHH360 0x82b30da0 // FUNCTION: SHH360 0x82b30db0 // FUNCTION: SHH360 0x82b30db8 // FUNCTION: SHH360 0x82b30dc8
 
 
 
@@ -124,7 +124,7 @@ void ITriggerAIGoalEnabled::CheckGoalNamesLoaded() // FUNCTION: SHH 0x10e35b90 /
 // FUNCTION: SHH 0x10e365b0 ??1?$TProperty_GroupList@UTGoalSwitch@ITriggerAIGoalEnabled@@@@UAE@XZ // FUNCTION: SHH360 0x82b322f8
 // FUNCTION: SHH 0x10e36f50 ??_E?$TProperty_GroupList@UTGoalSwitch@ITriggerAIGoalEnabled@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b326d8
 // FUNCTION: SHH 0x10e36f90 ??_G?$TPropertyTemplateBase@U?$TProperty_GroupList@UTGoalSwitch@ITriggerAIGoalEnabled@@@@UTGoalSwitch@ITriggerAIGoalEnabled@@UTProperty_GroupInterface@@PAU23@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b320e8
-// FUNCTION: SHH 0x10e37b70 ??_E?$TScriptDefTemplate@UITriggerAIGoalEnabled@@@@UAEPAXI@Z // STUB: SHH360 0x82b30fb8
+// FUNCTION: SHH 0x10e37b70 ??_E?$TScriptDefTemplate@UITriggerAIGoalEnabled@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b30fb8
 
 // FUNCTION: SHH 0x10e35ef0 ??0?$TArray@UTGoalSwitch@ITriggerAIGoalEnabled@@@@QAE@XZ // FUNCTION: SHH360 0x82b31008
 template TArray<ITriggerAIGoalEnabled::TGoalSwitch>::TArray();
@@ -188,7 +188,7 @@ template bool TArray<ITriggerAIGoalEnabled::TGoalSwitch>::Remove(int);
 template TProperty_GroupList<ITriggerAIGoalEnabled::TGoalSwitch>* rtti_cast<TProperty_GroupList<ITriggerAIGoalEnabled::TGoalSwitch> >(TRTTI*);
 // FUNCTION: SHH 0x10e37320 ?Erase@?$TArray@UTGoalSwitch@ITriggerAIGoalEnabled@@@@QAEXPAUTGoalSwitch@ITriggerAIGoalEnabled@@0@Z // FUNCTION: SHH360 0x82b312a0
 template void TArray<ITriggerAIGoalEnabled::TGoalSwitch>::Erase(ITriggerAIGoalEnabled::TGoalSwitch*, ITriggerAIGoalEnabled::TGoalSwitch*);
-// FUNCTION: SHH 0x10e37420 ?Expand@?$TArray@UTGoalSwitch@ITriggerAIGoalEnabled@@@@AAEXH@Z // STUB: SHH360 0x82b32168
+// FUNCTION: SHH 0x10e37420 ?Expand@?$TArray@UTGoalSwitch@ITriggerAIGoalEnabled@@@@AAEXH@Z // FUNCTION: SHH360 0x82b32168
 template void TArray<ITriggerAIGoalEnabled::TGoalSwitch>::Expand(int);
 // FUNCTION: SHH 0x10e374c0 ?MoveToNewBuffer@?$TArray@UTGoalSwitch@ITriggerAIGoalEnabled@@@@AAEXXZ // FUNCTION: SHH360 0x82b31758
 template void TArray<ITriggerAIGoalEnabled::TGoalSwitch>::MoveToNewBuffer();

@@ -8,7 +8,7 @@
 #include "GO.h"
 // include: c:\slayer\PC
 #include "../../GMesh/GMMesh.h"
-INSTANCE_IMPLEMENT(IUVScrollControl, IEntity) // FUNCTION: SHH 0x102b8830 // FUNCTION: SHH 0x102b8840 // FUNCTION: SHH 0x102b8850 // FUNCTION: SHH 0x102b8860 // FUNCTION: SHH 0x102b8870 // FUNCTION: SHH360 0x823964d0 // FUNCTION: SHH360 0x823964e0 // FUNCTION: SHH360 0x823964f0 // FUNCTION: SHH360 0x823964f8 // STUB: SHH360 0x82396508
+INSTANCE_IMPLEMENT(IUVScrollControl, IEntity) // FUNCTION: SHH 0x102b8830 // FUNCTION: SHH 0x102b8840 // FUNCTION: SHH 0x102b8850 // FUNCTION: SHH 0x102b8860 // FUNCTION: SHH 0x102b8870 // FUNCTION: SHH360 0x823964d0 // FUNCTION: SHH360 0x823964e0 // FUNCTION: SHH360 0x823964f0 // FUNCTION: SHH360 0x823964f8 // FUNCTION: SHH360 0x82396508
 #include "TCinematic.h"
 #include "TCinematics.h"
 // flags: /D RND_EXTERNAL
@@ -553,7 +553,7 @@ void TUVScrollMesh::Prop_Serialize(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10
 // FUNCTION: SHH 0x102bb980 ??_G?$TArray@PAUTRndMeshStatic@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82397c80
 // FUNCTION: SHH 0x102bba00 ?At@?$TArray@PAUTRndMeshStatic@@@@QAEAAPAUTRndMeshStatic@@H@Z // FUNCTION: SHH360 0x82396880
 // FUNCTION: SHH 0x102bbaf0 ?Erase@?$TArray@PAUTRndMeshStatic@@@@QAEXPAPAUTRndMeshStatic@@0@Z // FUNCTION: SHH360 0x82397cd0
-// FUNCTION: SHH 0x102bbbd0 ?Expand@?$TArray@PAUTRndMeshStatic@@@@AAEXH@Z // STUB: SHH360 0x823980e0
+// FUNCTION: SHH 0x102bbbd0 ?Expand@?$TArray@PAUTRndMeshStatic@@@@AAEXH@Z // FUNCTION: SHH360 0x823980e0
 // FUNCTION: SHH 0x102bbdc0 ?At@?$TArray@PAUTCinematic@@@@QAEAAPAUTCinematic@@H@Z // FUNCTION: SHH360 0x823969b0
 // FUNCTION: SHH 0x102bcfc0 ?SetAllocLength@?$TArray@PAUTRndMeshStatic@@@@QAEXH@Z // FUNCTION: SHH360 0x82397d78
 // FUNCTION: SHH 0x102bd710 ??0?$TArray@PAUTRndMeshStatic@@@@QAE@ABU0@@Z // FUNCTION: SHH360 0x823997e0
@@ -599,7 +599,7 @@ template int TArray<TUVScrollMesh>::Add(TUVScrollMesh const&);
 template bool TArray<TUVScrollMesh>::Remove(int);
 // FUNCTION: SHH 0x102bdad0 ?Erase@?$TArray@UTUVScrollMesh@@@@QAEXPAUTUVScrollMesh@@0@Z // FUNCTION: SHH360 0x8239a5c0
 template void TArray<TUVScrollMesh>::Erase(TUVScrollMesh*, TUVScrollMesh*);
-// FUNCTION: SHH 0x102bdbc0 ?Expand@?$TArray@UTUVScrollMesh@@@@AAEXH@Z // STUB: SHH360 0x8239ab48
+// FUNCTION: SHH 0x102bdbc0 ?Expand@?$TArray@UTUVScrollMesh@@@@AAEXH@Z // FUNCTION: SHH360 0x8239ab48
 template void TArray<TUVScrollMesh>::Expand(int);
 // FUNCTION: SHH 0x102bdc60 ?MoveToNewBuffer@?$TArray@UTUVScrollMesh@@@@AAEXXZ // FUNCTION: SHH360 0x8239a9a0
 template void TArray<TUVScrollMesh>::MoveToNewBuffer();
@@ -669,7 +669,7 @@ template TCine_Interp* rtti_cast<TCine_Interp>(TRTTI*);
 // FUNCTION: SHH 0x102be110 ?CreateInstance@?$TScriptDefTemplate@UIUVScrollControl@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82396620
 // FUNCTION: SHH 0x102be290 ?GetTypeInfo@?$TScriptDefTemplate@UIUVScrollControl@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82397580
 // FUNCTION: SHH 0x102be2c0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIUVScrollControl@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8239a2c0
-// FUNCTION: SHH 0x102be460 ??_G?$TScriptDefTemplate@UIUVScrollControl@@@@UAEPAXI@Z // STUB: SHH360 0x823966f8
+// FUNCTION: SHH 0x102be460 ??_G?$TScriptDefTemplate@UIUVScrollControl@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823966f8
 
 // FUNCTION: SHH 0x102bc1f0 ??1TUVScrollMesh@@QAE@XZ // Verify the generated record destructor. // FUNCTION: SHH360 0x82398188
 // FUNCTION: SHH 0x102bcdf0 ??4TUVScrollMesh@@QAEAAU0@ABU0@@Z // Verify the generated record assignment. // FUNCTION: SHH360 0x8239a420

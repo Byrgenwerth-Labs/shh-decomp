@@ -42,7 +42,7 @@ static const char* s_pCommandNames[] =
 	0
 };
 
-INSTANCE_IMPLEMENT(ITriggerActivate, ITriggerBound) // FUNCTION: SHH 0x104ee110 // FUNCTION: SHH 0x104ee120 // FUNCTION: SHH 0x104ee130 // FUNCTION: SHH 0x104ee140 // FUNCTION: SHH 0x104ee150 // FUNCTION: SHH360 0x825156a0 // FUNCTION: SHH360 0x825156b0 // FUNCTION: SHH360 0x825156c0 // FUNCTION: SHH360 0x825156c8 // STUB: SHH360 0x825156d8
+INSTANCE_IMPLEMENT(ITriggerActivate, ITriggerBound) // FUNCTION: SHH 0x104ee110 // FUNCTION: SHH 0x104ee120 // FUNCTION: SHH 0x104ee130 // FUNCTION: SHH 0x104ee140 // FUNCTION: SHH 0x104ee150 // FUNCTION: SHH360 0x825156a0 // FUNCTION: SHH360 0x825156b0 // FUNCTION: SHH360 0x825156c0 // FUNCTION: SHH360 0x825156c8 // FUNCTION: SHH360 0x825156d8
 
 ITriggerActivate::ITriggerActivate() // FUNCTION: SHH 0x104ee190 // FUNCTION: SHH360 0x82517e30
 	: m_bTriggeredFromScript(false)
@@ -241,7 +241,7 @@ void ITriggerActivate::Ghost() // FUNCTION: SHH 0x104efbc0 // FUNCTION: SHH360 0
 
 
 
-void ITriggerActivate::Trigger() // FUNCTION: SHH 0x104ef2b0 // STUB: SHH360 0x825166b0
+void ITriggerActivate::Trigger() // FUNCTION: SHH 0x104ef2b0 // FUNCTION: SHH360 0x825166b0
 {
 	if (!ShouldObjectRespondToTrigger())
 	{
@@ -372,7 +372,7 @@ bool ITriggerActivate::ValidTouch(IObject* pRequiredMatch) // FUNCTION: SHH 0x10
 	return false;
 }
 
-bool ITriggerActivate::ItemReady(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0c50 // STUB: SHH360 0x82515980
+bool ITriggerActivate::ItemReady(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0c50 // FUNCTION: SHH360 0x82515980
 {
 	IPickup* pItemToEquip = ItemToEquip(pCharacter);
 	if (pItemToEquip && pCharacter->Inventory()->HeldItem() == pItemToEquip)
@@ -390,7 +390,7 @@ bool ITriggerActivate::FadeHeldItem(ICharacter* pCharacter) // FUNCTION: SHH 0x1
 	return false;
 }
 
-IPickup* ITriggerActivate::RequireTakeOut(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0cb0 // STUB: SHH360 0x825159f8
+IPickup* ITriggerActivate::RequireTakeOut(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0cb0 // FUNCTION: SHH360 0x825159f8
 {
 	if (!m_bEquipItem)
 		return 0;
@@ -545,7 +545,7 @@ void ITriggerActivate::Execute(ICharacter* pCharacter) // FUNCTION: SHH 0x104f19
 	}
 }
 
-IPickup* ITriggerActivate::ItemToEquip(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0070 // STUB: SHH360 0x82516c68
+IPickup* ITriggerActivate::ItemToEquip(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0070 // FUNCTION: SHH360 0x82516c68
 {
 	const TArray<IPickup*>& items = pCharacter->Inventory()->Items();
 	if (m_dSpecificObjects.Length() != 0)
@@ -571,7 +571,7 @@ IPickup* ITriggerActivate::ItemToEquip(ICharacter* pCharacter) // FUNCTION: SHH 
 	return 0;
 }
 
-bool ITriggerActivate::EquipItem(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0210 // STUB: SHH360 0x82515868
+bool ITriggerActivate::EquipItem(ICharacter* pCharacter) // FUNCTION: SHH 0x104f0210 // FUNCTION: SHH360 0x82515868
 {
 	IPickup* pItemToEquip = ItemToEquip(pCharacter);
 	if (pItemToEquip && pItemToEquip->CanEquip() && !pCharacter->Inventory()->IsHeld(pItemToEquip))
@@ -582,7 +582,7 @@ bool ITriggerActivate::EquipItem(ICharacter* pCharacter) // FUNCTION: SHH 0x104f
 	return false;
 }
 
-bool ITriggerActivate::SatisfyInventoryRequirements(ICharacter* pCharacter) // FUNCTION: SHH 0x104efc00 // STUB: SHH360 0x82516850
+bool ITriggerActivate::SatisfyInventoryRequirements(ICharacter* pCharacter) // FUNCTION: SHH 0x104efc00 // FUNCTION: SHH360 0x82516850
 {
 	m_pLastUsedItem = (IPickup*)0;
 	if (m_requiredItemList.Length() == 0 && m_dSpecificObjects.Length() == 0 && m_tiRequiredHeldItem == TTypeInfoPrim())
@@ -695,7 +695,7 @@ void ITriggerActivate::SlideCharacter(float deltaTime) // FUNCTION: SHH 0x104f03
 // FUNCTION: SHH 0x104f2ff0 ?CreateInstance@?$TScriptDefTemplate@UITriggerActivate@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82515e28
 // FUNCTION: SHH 0x104f3170 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerActivate@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x825165a8
 // FUNCTION: SHH 0x104f31a0 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerActivate@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x825182a8
-// FUNCTION: SHH 0x104f3340 ??_G?$TScriptDefTemplate@UITriggerActivate@@@@UAEPAXI@Z // STUB: SHH360 0x82515f00
+// FUNCTION: SHH 0x104f3340 ??_G?$TScriptDefTemplate@UITriggerActivate@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82515f00
 
 // FUNCTION: SHH 0x104f2fe0 ??1?$TControllerInterface@IUTSequenceControllerItem@@@@QAE@XZ
 template TControllerInterface<unsigned int, TSequenceControllerItem>::~TControllerInterface();

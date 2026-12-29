@@ -108,7 +108,7 @@ TSilentHillRichPresenceDatabase ISilentHillRichPresence::m_Database;
 TArray<const char*> ISilentHillRichPresence::m_dRichPresenceList;
 TArray<const char*> ISilentHillRichPresence::m_dLocationList;
 
-INSTANCE_IMPLEMENT(ISilentHillRichPresence, IEntity) // FUNCTION: SHH 0x10e44270 // FUNCTION: SHH 0x10e44280 // FUNCTION: SHH 0x10e44290 // FUNCTION: SHH 0x10e442a0 // FUNCTION: SHH 0x10e442b0 // FUNCTION: SHH360 0x82b3bbb0 // FUNCTION: SHH360 0x82b3bbc0 // FUNCTION: SHH360 0x82b3bbd0 // FUNCTION: SHH360 0x82b3bbd8 // STUB: SHH360 0x82b3bbe8
+INSTANCE_IMPLEMENT(ISilentHillRichPresence, IEntity) // FUNCTION: SHH 0x10e44270 // FUNCTION: SHH 0x10e44280 // FUNCTION: SHH 0x10e44290 // FUNCTION: SHH 0x10e442a0 // FUNCTION: SHH 0x10e442b0 // FUNCTION: SHH360 0x82b3bbb0 // FUNCTION: SHH360 0x82b3bbc0 // FUNCTION: SHH360 0x82b3bbd0 // FUNCTION: SHH360 0x82b3bbd8 // FUNCTION: SHH360 0x82b3bbe8
 
 ISilentHillRichPresence::ISilentHillRichPresence() // FUNCTION: SHH 0x10e442f0 // FUNCTION: SHH360 0x82b3bc18
 {
@@ -485,7 +485,7 @@ template int TArray<TSilentHillRP_LocationEntry>::Add(TSilentHillRP_LocationEntr
 template void TArray<TSilentHillRP_LocationEntry>::Erase(TSilentHillRP_LocationEntry*, TSilentHillRP_LocationEntry*);
 // FUNCTION: SHH 0x10e49580 ?SetAllocLength@?$TArray@UTSilentHillRP_LocationEntry@@@@QAEXH@Z // FUNCTION: SHH360 0x82b3d9a8
 template void TArray<TSilentHillRP_LocationEntry>::SetAllocLength(int);
-// FUNCTION: SHH 0x10e496f0 ?Expand@?$TArray@UTSilentHillRP_LocationEntry@@@@AAEXH@Z // STUB: SHH360 0x82b3dac8
+// FUNCTION: SHH 0x10e496f0 ?Expand@?$TArray@UTSilentHillRP_LocationEntry@@@@AAEXH@Z // FUNCTION: SHH360 0x82b3dac8
 template void TArray<TSilentHillRP_LocationEntry>::Expand(int);
 // FUNCTION: SHH 0x10e49790 ?Reset@?$TArray@UTSilentHillRP_Mode@@@@QAEXXZ
 template void TArray<TSilentHillRP_Mode>::Reset();
@@ -495,7 +495,7 @@ template int TArray<TSilentHillRP_Mode>::Add(TSilentHillRP_Mode const&);
 template void TArray<TSilentHillRP_Mode>::Erase(TSilentHillRP_Mode*, TSilentHillRP_Mode*);
 // FUNCTION: SHH 0x10e49c00 ?SetAllocLength@?$TArray@UTSilentHillRP_Mode@@@@QAEXH@Z // FUNCTION: SHH360 0x82b3db70
 template void TArray<TSilentHillRP_Mode>::SetAllocLength(int);
-// FUNCTION: SHH 0x10e49d70 ?Expand@?$TArray@UTSilentHillRP_Mode@@@@AAEXH@Z // STUB: SHH360 0x82b3dc90
+// FUNCTION: SHH 0x10e49d70 ?Expand@?$TArray@UTSilentHillRP_Mode@@@@AAEXH@Z // FUNCTION: SHH360 0x82b3dc90
 template void TArray<TSilentHillRP_Mode>::Expand(int);
 // FUNCTION: SHH 0x10e4a010 ?Allocate@?$TArray@UTSilentHillRP_LocationEntry@@@@CAPAUTSilentHillRP_LocationEntry@@H@Z // FUNCTION: SHH360 0x82b3c880
 template TSilentHillRP_LocationEntry* TArray<TSilentHillRP_LocationEntry>::Allocate(int);
@@ -523,13 +523,13 @@ template TArray<TSilentHillRP_Mode>& TArray<TSilentHillRP_Mode>::operator=(TArra
 template void TXMLPropertyTextStreamReader::XML_ElementList<TSilentHillRP_Mode>(TXMLPropertyFormatter&, char const*, TArray<TSilentHillRP_Mode>&, int);
 // FUNCTION: SHH 0x10e48040 ??$XML_ElementList@UTSilentHillRP_Mode@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSilentHillRP_Mode@@@@H@Z // FUNCTION: SHH360 0x82b3e948
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TSilentHillRP_Mode>(TXMLPropertyFormatter&, char const*, TArray<TSilentHillRP_Mode>&, int);
-// FUNCTION: SHH 0x10e48160 ??$XML_ElementList@UTSilentHillRP_Mode@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSilentHillRP_Mode@@@@H@Z // STUB: SHH360 0x82b3eaa8
+// FUNCTION: SHH 0x10e48160 ??$XML_ElementList@UTSilentHillRP_Mode@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSilentHillRP_Mode@@@@H@Z // FUNCTION: SHH360 0x82b3eaa8
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TSilentHillRP_Mode>(TXMLPropertyFormatter&, char const*, TArray<TSilentHillRP_Mode>&, int);
 // FUNCTION: SHH 0x10e48330 ??$XML_ElementList@UTSilentHillRP_LocationEntry@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSilentHillRP_LocationEntry@@@@H@Z // FUNCTION: SHH360 0x82b3ed50
 template void TXMLPropertyTextStreamReader::XML_ElementList<TSilentHillRP_LocationEntry>(TXMLPropertyFormatter&, char const*, TArray<TSilentHillRP_LocationEntry>&, int);
 // FUNCTION: SHH 0x10e484c0 ??$XML_ElementList@UTSilentHillRP_LocationEntry@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSilentHillRP_LocationEntry@@@@H@Z // FUNCTION: SHH360 0x82b3eee8
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TSilentHillRP_LocationEntry>(TXMLPropertyFormatter&, char const*, TArray<TSilentHillRP_LocationEntry>&, int);
-// FUNCTION: SHH 0x10e485e0 ??$XML_ElementList@UTSilentHillRP_LocationEntry@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSilentHillRP_LocationEntry@@@@H@Z // STUB: SHH360 0x82b3f048
+// FUNCTION: SHH 0x10e485e0 ??$XML_ElementList@UTSilentHillRP_LocationEntry@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSilentHillRP_LocationEntry@@@@H@Z // FUNCTION: SHH360 0x82b3f048
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TSilentHillRP_LocationEntry>(TXMLPropertyFormatter&, char const*, TArray<TSilentHillRP_LocationEntry>&, int);
 
 
@@ -868,7 +868,7 @@ template void TXMLPropertyTextStreamWriter::XML_ElementList<TSilentHillRP_Locati
 // FUNCTION: SHH 0x10e4a930 ?CreateInstance@?$TScriptDefTemplate@UISilentHillRichPresence@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b3c020
 // FUNCTION: SHH 0x10e4aab0 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillRichPresence@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b3cb78
 // FUNCTION: SHH 0x10e4aae0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillRichPresence@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b3c0f8
-// FUNCTION: SHH 0x10e4ac80 ??_G?$TScriptDefTemplate@UISilentHillRichPresence@@@@UAEPAXI@Z // STUB: SHH360 0x82b3c210
+// FUNCTION: SHH 0x10e4ac80 ??_G?$TScriptDefTemplate@UISilentHillRichPresence@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b3c210
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10e487b0 ??1TSilentHillRP_Mode@@QAE@XZ // FUNCTION: SHH360 0x82b3c630
@@ -879,26 +879,26 @@ template void TXMLPropertyTextStreamWriter::XML_ElementList<TSilentHillRP_Locati
 // FUNCTION: SHH 0x10e4a320 ??$UninitializedCopy@PAUTSilentHillRP_Mode@@PAU1@@opt@@YAXPAUTSilentHillRP_Mode@@00@Z // FUNCTION: SHH360 0x82b3d4a0
 // FUNCTION: SHH 0x10e4a750 ??$MoveOpt@PAUTSilentHillRP_LocationEntry@@PAU1@@detail@opt@@YAXPAUTSilentHillRP_LocationEntry@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82b3ccc0
 // FUNCTION: SHH 0x10e4a840 ??$MoveOpt@PAUTSilentHillRP_Mode@@PAU1@@detail@opt@@YAXPAUTSilentHillRP_Mode@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82b3cd90
-// FUNCTION: SHH 0x10e46d00 ??$XML_ElementList@UTSilentHillRP_Mode@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTSilentHillRP_Mode@@@@H@Z // STUB: SHH360 0x82b3f2f0
+// FUNCTION: SHH 0x10e46d00 ??$XML_ElementList@UTSilentHillRP_Mode@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTSilentHillRP_Mode@@@@H@Z // FUNCTION: SHH360 0x82b3f2f0
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_ElementList<TSilentHillRP_Mode>(char const*, TArray<TSilentHillRP_Mode>&, int);
-// FUNCTION: SHH 0x10e46f00 ??$XML_ElementList@UTSilentHillRP_LocationEntry@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTSilentHillRP_LocationEntry@@@@H@Z // STUB: SHH360 0x82b3f390
+// FUNCTION: SHH 0x10e46f00 ??$XML_ElementList@UTSilentHillRP_LocationEntry@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTSilentHillRP_LocationEntry@@@@H@Z // FUNCTION: SHH360 0x82b3f390
 template void TXMLPropertyFormatter::XML_ElementList<TSilentHillRP_LocationEntry>(char const*, TArray<TSilentHillRP_LocationEntry>&, int);
 // FUNCTION: SHH 0x10e47440 ??$Res_DeserializeBinary@UTSilentHillRichPresenceDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82b3fbf0
 template void* TXMLDataLoader::Res_DeserializeBinary<TSilentHillRichPresenceDatabase>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10e47980 ??$Res_DeserializeText@UTSilentHillRichPresenceDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82b3ffc8
 template void* TXMLDataLoader::Res_DeserializeText<TSilentHillRichPresenceDatabase>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10e48c90 ??$XML_DeserializeBinary@UTSilentHillRichPresenceDatabase@@@TXMLPropertyArchiveHandler@@QAE_NAAUTSilentHillRichPresenceDatabase@@AAUTArchive@@@Z // STUB: SHH360 0x82b3f8c8
+// FUNCTION: SHH 0x10e48c90 ??$XML_DeserializeBinary@UTSilentHillRichPresenceDatabase@@@TXMLPropertyArchiveHandler@@QAE_NAAUTSilentHillRichPresenceDatabase@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82b3f8c8
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TSilentHillRichPresenceDatabase>(TSilentHillRichPresenceDatabase&, TArchive&);
 // FUNCTION: SHH 0x10e48ee0 ??$XML_DeserializeText@UTSilentHillRichPresenceDatabase@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTSilentHillRichPresenceDatabase@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x82b3ff00
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSilentHillRichPresenceDatabase>(char const*, TSilentHillRichPresenceDatabase&, TArchive&, int, TSaxParserInterface*);
 // FUNCTION: SHH 0x10e49010 ??$XML_SerializeBinary@UTSilentHillRichPresenceDatabase@@@TXMLPropertyArchiveHandler@@QAE_NAAUTSilentHillRichPresenceDatabase@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82b3fa50
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TSilentHillRichPresenceDatabase>(TSilentHillRichPresenceDatabase&, TArchive&);
-// FUNCTION: SHH 0x10e49e10 ??$Serialize@UTSilentHillRichPresenceDatabase@@@TXMLPropertyFormatter@@AAEXPBDAAUTSilentHillRichPresenceDatabase@@AAUTArchive@@@Z // STUB: SHH360 0x82b3f6f0
+// FUNCTION: SHH 0x10e49e10 ??$Serialize@UTSilentHillRichPresenceDatabase@@@TXMLPropertyFormatter@@AAEXPBDAAUTSilentHillRichPresenceDatabase@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82b3f6f0
 template void TXMLPropertyFormatter::Serialize<TSilentHillRichPresenceDatabase>(char const*, TSilentHillRichPresenceDatabase&, TArchive&);
-// FUNCTION: SHH 0x10e49f20 ??$XML_DeserializeText@UTSilentHillRichPresenceDatabase@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTSilentHillRichPresenceDatabase@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x82b3fb30
+// FUNCTION: SHH 0x10e49f20 ??$XML_DeserializeText@UTSilentHillRichPresenceDatabase@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTSilentHillRichPresenceDatabase@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x82b3fb30
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSilentHillRichPresenceDatabase>(char const*, TSilentHillRichPresenceDatabase&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x10e4a570 ??$Deserialize@UTSilentHillRichPresenceDatabase@@@TXMLPropertyFormatter@@AAEXPBDAAUTSilentHillRichPresenceDatabase@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x82b3f798
+// FUNCTION: SHH 0x10e4a570 ??$Deserialize@UTSilentHillRichPresenceDatabase@@@TXMLPropertyFormatter@@AAEXPBDAAUTSilentHillRichPresenceDatabase@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82b3f798
 template void TXMLPropertyFormatter::Deserialize<TSilentHillRichPresenceDatabase>(char const*, TSilentHillRichPresenceDatabase&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x10e45f40 ??$XML_Deserialize@UTSilentHillRichPresenceDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillRichPresenceDatabase@@ABUTFileName@@_N@Z // STUB: SHH360 0x82b400e8
 // FUNCTION: SHH 0x10e475e0 ??$XML_DeserializeDelegate@UTSilentHillRichPresenceDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillRichPresenceDatabase@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82b3c4d0

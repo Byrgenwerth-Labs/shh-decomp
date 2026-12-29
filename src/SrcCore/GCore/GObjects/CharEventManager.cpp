@@ -592,15 +592,15 @@ void TCharEventManager::ReCreateSoundHashTable() // FUNCTION: SHH 0x10716ad0 // 
 // FUNCTION: SHH 0x1071bf30 ??_E?$TArray@PAUTCharEventNode@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82695538
 // FUNCTION: SHH 0x1071c030 ??_G?$TArray@PAPAUTFXHandle@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826956c8
 // FUNCTION: SHH 0x1071ce30 ?At@?$TArray@PAUTCharEventNode@@@@QAEAAPAUTCharEventNode@@H@Z // FUNCTION: SHH360 0x82691650
-// FUNCTION: SHH 0x1071cf20 ?Expand@?$TArray@PAUTCharEventNode@@@@AAEXH@Z // STUB: SHH360 0x82697408
+// FUNCTION: SHH 0x1071cf20 ?Expand@?$TArray@PAUTCharEventNode@@@@AAEXH@Z // FUNCTION: SHH360 0x82697408
 // FUNCTION: SHH 0x1071cfc0 ?MoveToNewBuffer@?$TArray@PAUTCharEventNode@@@@AAEXXZ // FUNCTION: SHH360 0x82695858
 // FUNCTION: SHH 0x1071d070 ?At@?$TArray@PAUTCharEventTree@@@@QAEAAPAUTCharEventTree@@H@Z // FUNCTION: SHH360 0x826916f8
 // FUNCTION: SHH 0x1071d160 ?Erase@?$TArray@PAUTCharEventTree@@@@QAEXPAPAUTCharEventTree@@0@Z // FUNCTION: SHH360 0x826958e8
-// FUNCTION: SHH 0x1071d240 ?Expand@?$TArray@PAUTCharEventTree@@@@AAEXH@Z // STUB: SHH360 0x826974b0
+// FUNCTION: SHH 0x1071d240 ?Expand@?$TArray@PAUTCharEventTree@@@@AAEXH@Z // FUNCTION: SHH360 0x826974b0
 // FUNCTION: SHH 0x1071d2e0 ?MoveToNewBuffer@?$TArray@PAUTCharEventTree@@@@AAEXXZ // FUNCTION: SHH360 0x82695990
 // FUNCTION: SHH 0x1071f8e0 ?At@?$TArray@PAPAUTFXHandle@@@@QAEAAPAPAUTFXHandle@@H@Z // FUNCTION: SHH360 0x82691a40
 // FUNCTION: SHH 0x1071f9d0 ?SetAllocLength@?$TArray@PAPAUTFXHandle@@@@QAEXH@Z // FUNCTION: SHH360 0x82695c20
-// FUNCTION: SHH 0x1071fb80 ?Expand@?$TArray@PAPAUTFXHandle@@@@AAEXH@Z // STUB: SHH360 0x82695d38
+// FUNCTION: SHH 0x1071fb80 ?Expand@?$TArray@PAPAUTFXHandle@@@@AAEXH@Z // FUNCTION: SHH360 0x82695d38
 // FUNCTION: SHH 0x1071fc20 ?MoveToNewBuffer@?$TArray@PAPAUTFXHandle@@@@AAEXXZ // FUNCTION: SHH360 0x82695de0
 // FUNCTION: SHH 0x107208e0 ?SetAllocLength@?$TArray@PAUTCharEventNode@@@@QAEXH@Z // FUNCTION: SHH360 0x826960f0
 // FUNCTION: SHH 0x10720a90 ?Allocate@?$TArray@PAUTCharEventNode@@@@CAPAPAUTCharEventNode@@H@Z // FUNCTION: SHH360 0x82691eb8
@@ -753,7 +753,7 @@ template int TArray<TCharEventManager::THashTemplate<TCharEvent_Sequence*>::TPai
 template TCharEventManager::THashTemplate<GSound*>::TPair& TArray<TCharEventManager::THashTemplate<GSound*>::TPair>::At(int);
 // FUNCTION: SHH 0x1071d6b0 ?Erase@?$TArray@UTPair@?$THashTemplate@PAUGSound@@@TCharEventManager@@@@QAEXPAUTPair@?$THashTemplate@PAUGSound@@@TCharEventManager@@0@Z // FUNCTION: SHH360 0x82695a88
 template void TArray<TCharEventManager::THashTemplate<GSound*>::TPair>::Erase(TCharEventManager::THashTemplate<GSound*>::TPair*, TCharEventManager::THashTemplate<GSound*>::TPair*);
-// FUNCTION: SHH 0x1071d7b0 ?Expand@?$TArray@UTPair@?$THashTemplate@PAUGSound@@@TCharEventManager@@@@AAEXH@Z // STUB: SHH360 0x82697558
+// FUNCTION: SHH 0x1071d7b0 ?Expand@?$TArray@UTPair@?$THashTemplate@PAUGSound@@@TCharEventManager@@@@AAEXH@Z // FUNCTION: SHH360 0x82697558
 template void TArray<TCharEventManager::THashTemplate<GSound*>::TPair>::Expand(int);
 // FUNCTION: SHH 0x1071d850 ?Allocate@?$TArray@UTPair@?$THashTemplate@PAUGSound@@@TCharEventManager@@@@CAPAUTPair@?$THashTemplate@PAUGSound@@@TCharEventManager@@H@Z // FUNCTION: SHH360 0x82691870
 template TCharEventManager::THashTemplate<GSound*>::TPair* TArray<TCharEventManager::THashTemplate<GSound*>::TPair>::Allocate(int);
@@ -767,7 +767,7 @@ template int TArray<TCharEventManager::THashTemplate<TFXHandle*>::TPair>::Add(TC
 template TArray<TCharEventManager::THashTemplate<GSound*>::TPair>*& TArray<TArray<TCharEventManager::THashTemplate<GSound*>::TPair>*>::At(int);
 // FUNCTION: SHH 0x1071ff20 ?SetAllocLength@?$TArray@PAU?$TArray@UTPair@?$THashTemplate@PAUGSound@@@TCharEventManager@@@@@@QAEXH@Z // FUNCTION: SHH360 0x82695e70
 template void TArray<TArray<TCharEventManager::THashTemplate<GSound*>::TPair>*>::SetAllocLength(int);
-// FUNCTION: SHH 0x107200d0 ?Expand@?$TArray@PAU?$TArray@UTPair@?$THashTemplate@PAUGSound@@@TCharEventManager@@@@@@AAEXH@Z // STUB: SHH360 0x82695f88
+// FUNCTION: SHH 0x107200d0 ?Expand@?$TArray@PAU?$TArray@UTPair@?$THashTemplate@PAUGSound@@@TCharEventManager@@@@@@AAEXH@Z // FUNCTION: SHH360 0x82695f88
 template void TArray<TArray<TCharEventManager::THashTemplate<GSound*>::TPair>*>::Expand(int);
 // FUNCTION: SHH 0x10720170 ?MoveToNewBuffer@?$TArray@PAU?$TArray@UTPair@?$THashTemplate@PAUGSound@@@TCharEventManager@@@@@@AAEXXZ // FUNCTION: SHH360 0x82696030
 template void TArray<TArray<TCharEventManager::THashTemplate<GSound*>::TPair>*>::MoveToNewBuffer();
@@ -775,7 +775,7 @@ template void TArray<TArray<TCharEventManager::THashTemplate<GSound*>::TPair>*>:
 template void THash<TArray<TCharEventManager::THashTemplate<GSound*>::TPair>*>::SetDivisor(unsigned int);
 // FUNCTION: SHH 0x10720540 ?FreeNode@?$THash@PAU?$TArray@UTPair@?$THashTemplate@PAUGSound@@@TCharEventManager@@@@@@IAEXPAUTHashNode@1@@Z // FUNCTION: SHH360 0x82691df8
 template void THash<TArray<TCharEventManager::THashTemplate<GSound*>::TPair>*>::FreeNode(THash<TArray<TCharEventManager::THashTemplate<GSound*>::TPair>*>::THashNode*);
-// FUNCTION: SHH 0x107205d0 ?Expand@?$TArray@UTLoadedSoundInfo@@@@AAEXH@Z // STUB: SHH360 0x82698848
+// FUNCTION: SHH 0x107205d0 ?Expand@?$TArray@UTLoadedSoundInfo@@@@AAEXH@Z // FUNCTION: SHH360 0x82698848
 template void TArray<TLoadedSoundInfo>::Expand(int);
 // FUNCTION: SHH 0x10720670 ?MoveToNewBuffer@?$TArray@UTLoadedSoundInfo@@@@AAEXXZ // FUNCTION: SHH360 0x82697938
 template void TArray<TLoadedSoundInfo>::MoveToNewBuffer();
@@ -783,13 +783,13 @@ template void TArray<TLoadedSoundInfo>::MoveToNewBuffer();
 template void opt::Destroy<TLoadedSoundInfo*>(TLoadedSoundInfo*, TLoadedSoundInfo*);
 // FUNCTION: SHH 0x10720ce0 ?At@?$TArray@UTPair@?$THashTemplate@PAUTCharEvent_Sequence@@@TCharEventManager@@@@QAEAAUTPair@?$THashTemplate@PAUTCharEvent_Sequence@@@TCharEventManager@@H@Z // FUNCTION: SHH360 0x82691f18
 template TCharEventManager::THashTemplate<TCharEvent_Sequence*>::TPair& TArray<TCharEventManager::THashTemplate<TCharEvent_Sequence*>::TPair>::At(int);
-// FUNCTION: SHH 0x10720dd0 ?Expand@?$TArray@UTPair@?$THashTemplate@PAUTCharEvent_Sequence@@@TCharEventManager@@@@AAEXH@Z // STUB: SHH360 0x826988f0
+// FUNCTION: SHH 0x10720dd0 ?Expand@?$TArray@UTPair@?$THashTemplate@PAUTCharEvent_Sequence@@@TCharEventManager@@@@AAEXH@Z // FUNCTION: SHH360 0x826988f0
 template void TArray<TCharEventManager::THashTemplate<TCharEvent_Sequence*>::TPair>::Expand(int);
 // FUNCTION: SHH 0x10720e70 ?MoveToNewBuffer@?$TArray@UTPair@?$THashTemplate@PAUTCharEvent_Sequence@@@TCharEventManager@@@@AAEXXZ // FUNCTION: SHH360 0x826979c8
 template void TArray<TCharEventManager::THashTemplate<TCharEvent_Sequence*>::TPair>::MoveToNewBuffer();
 // FUNCTION: SHH 0x10720f50 ?At@?$TArray@UTPair@?$THashTemplate@PAUTFXHandle@@@TCharEventManager@@@@QAEAAUTPair@?$THashTemplate@PAUTFXHandle@@@TCharEventManager@@H@Z // FUNCTION: SHH360 0x82691fb0
 template TCharEventManager::THashTemplate<TFXHandle*>::TPair& TArray<TCharEventManager::THashTemplate<TFXHandle*>::TPair>::At(int);
-// FUNCTION: SHH 0x10721040 ?Expand@?$TArray@UTPair@?$THashTemplate@PAUTFXHandle@@@TCharEventManager@@@@AAEXH@Z // STUB: SHH360 0x82698998
+// FUNCTION: SHH 0x10721040 ?Expand@?$TArray@UTPair@?$THashTemplate@PAUTFXHandle@@@TCharEventManager@@@@AAEXH@Z // FUNCTION: SHH360 0x82698998
 template void TArray<TCharEventManager::THashTemplate<TFXHandle*>::TPair>::Expand(int);
 // FUNCTION: SHH 0x107210e0 ?MoveToNewBuffer@?$TArray@UTPair@?$THashTemplate@PAUTFXHandle@@@TCharEventManager@@@@AAEXXZ // FUNCTION: SHH360 0x82697a68
 template void TArray<TCharEventManager::THashTemplate<TFXHandle*>::TPair>::MoveToNewBuffer();
@@ -885,10 +885,10 @@ template void TXMLPropertyTextStreamWriter::Serialize<TCharEventTree>(TXMLProper
 // FUNCTION: SHH 0x10717250 ??_ETCharEventTree@@UAEPAXI@Z // FUNCTION: SHH360 0x82697e90
 
 // FUNCTION: SHH 0x10717300 ??1TLoadedSoundInfo@@QAE@XZ // FUNCTION: SHH360 0x82690880
-// FUNCTION: SHH 0x1071a040 ??$XML_ElementInstanceList@UTCharEventNode@@UTCharEventController@@@TXMLPropertyFormatter@@QAEXABUTCharEventController@@AAU?$TArray@PAUTCharEventNode@@@@H@Z // STUB: SHH360 0x82699400
+// FUNCTION: SHH 0x1071a040 ??$XML_ElementInstanceList@UTCharEventNode@@UTCharEventController@@@TXMLPropertyFormatter@@QAEXABUTCharEventController@@AAU?$TArray@PAUTCharEventNode@@@@H@Z // FUNCTION: SHH360 0x82699400
 // FUNCTION: SHH 0x1071dbb0 ??$XML_ElementInstanceList@UTCharEventNode@@UTCharEventController@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTCharEventController@@AAU?$TArray@PAUTCharEventNode@@@@H@Z // FUNCTION: SHH360 0x826986e0
 // FUNCTION: SHH 0x1071e5e0 ??$XML_ElementInstanceList@UTCharEventNode@@UTCharEventController@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTCharEventController@@AAU?$TArray@PAUTCharEventNode@@@@H@Z // FUNCTION: SHH360 0x82698790
-// FUNCTION: SHH 0x1071e700 ??$XML_ElementInstanceList@UTCharEventNode@@UTCharEventController@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTCharEventController@@AAU?$TArray@PAUTCharEventNode@@@@H@Z // STUB: SHH360 0x826976a0
+// FUNCTION: SHH 0x1071e700 ??$XML_ElementInstanceList@UTCharEventNode@@UTCharEventController@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTCharEventController@@AAU?$TArray@PAUTCharEventNode@@@@H@Z // FUNCTION: SHH360 0x826976a0
 // FUNCTION: SHH 0x1071e900 ??$XML_ElementInstanceList@UTCharEventNode@@UTCharEventController@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTCharEventController@@AAU?$TArray@PAUTCharEventNode@@@@H@Z // FUNCTION: SHH360 0x82693dc0
 // FUNCTION: SHH 0x107204c0 ?AllocNode@?$THash@PAU?$TArray@UTPair@?$THashTemplate@PAUGSound@@@TCharEventManager@@@@@@IAEPAUTHashNode@1@XZ // FUNCTION: SHH360 0x82691db0
 // FUNCTION: SHH 0x10721b00 ??$UninitializedCopy@PAUTLoadedSoundInfo@@PAU1@@opt@@YAXPAUTLoadedSoundInfo@@00@Z // FUNCTION: SHH360 0x82696320
@@ -917,17 +917,17 @@ template void* TXMLDataLoader::Res_DeserializeBinary<TCharEventTree>(TArchive&, 
 template void* TXMLDataLoader::Res_DeserializeText<TCharEventTree>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x107211c0 ??$XML_SerializeBinary@UTCharEventTree@@@TXMLPropertyArchiveHandler@@QAE_NAAUTCharEventTree@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8269a2e0
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TCharEventTree>(TCharEventTree&, TArchive&);
-// FUNCTION: SHH 0x107212c0 ??$XML_DeserializeBinary@UTCharEventTree@@@TXMLPropertyArchiveHandler@@QAE_NAAUTCharEventTree@@AAUTArchive@@@Z // STUB: SHH360 0x8269a428
+// FUNCTION: SHH 0x107212c0 ??$XML_DeserializeBinary@UTCharEventTree@@@TXMLPropertyArchiveHandler@@QAE_NAAUTCharEventTree@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8269a428
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TCharEventTree>(TCharEventTree&, TArchive&);
 // FUNCTION: SHH 0x10721510 ??$XML_DeserializeText@UTCharEventTree@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTCharEventTree@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x8269abc8
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TCharEventTree>(char const*, TCharEventTree&, TArchive&, int, TSaxParserInterface*);
-// FUNCTION: SHH 0x10722300 ??$Serialize@UTCharEventTree@@@TXMLPropertyFormatter@@AAEXPBDAAUTCharEventTree@@AAUTArchive@@@Z // STUB: SHH360 0x82699f70
+// FUNCTION: SHH 0x10722300 ??$Serialize@UTCharEventTree@@@TXMLPropertyFormatter@@AAEXPBDAAUTCharEventTree@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82699f70
 template void TXMLPropertyFormatter::Serialize<TCharEventTree>(char const*, TCharEventTree&, TArchive&);
 // FUNCTION: SHH 0x10722410 ??$SerializeMain@UTCharEventTree@@@TXMLPropertyArchiveHandler@@AAE_NPBDAAUTCharEventTree@@ABUTString@@ABUTFileName@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x8269a088
 template bool TXMLPropertyArchiveHandler::SerializeMain<TCharEventTree>(char const*, TCharEventTree&, TString const&, TFileName const&, TSaxParserInterface*);
-// FUNCTION: SHH 0x10722610 ??$XML_DeserializeText@UTCharEventTree@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTCharEventTree@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x8269a5b0
+// FUNCTION: SHH 0x10722610 ??$XML_DeserializeText@UTCharEventTree@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTCharEventTree@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x8269a5b0
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TCharEventTree>(char const*, TCharEventTree&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x10722ba0 ??$Deserialize@UTCharEventTree@@@TXMLPropertyFormatter@@AAEXPBDAAUTCharEventTree@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x8269a1b0
+// FUNCTION: SHH 0x10722ba0 ??$Deserialize@UTCharEventTree@@@TXMLPropertyFormatter@@AAEXPBDAAUTCharEventTree@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x8269a1b0
 template void TXMLPropertyFormatter::Deserialize<TCharEventTree>(char const*, TCharEventTree&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x1071a1a0 ??$XML_Serialize@UTCharEventTree@@@TXMLDataLoader@@SA_NPBDAAUTCharEventTree@@ABUTFileName@@PAX@Z // STUB: SHH360 0x8269ac90
 template bool TXMLDataLoader::XML_Serialize<TCharEventTree>(const char*, TCharEventTree&, const TFileName&, void*);

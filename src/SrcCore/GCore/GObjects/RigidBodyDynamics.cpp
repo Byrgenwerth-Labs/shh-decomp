@@ -5,7 +5,7 @@
 #include "../../GHavokPhysics/HavokShapes.h"
 #include "../../GHavokPhysics/HavokCollisionSystem.h"
 #include "../../GHavokPhysics/HavokPhantom.h"
-INSTANCE_IMPLEMENT(IPhysicsEnabler, IEntity) // FUNCTION: SHH 0x10309b10 // FUNCTION: SHH 0x10309b20 // FUNCTION: SHH 0x10309b30 // FUNCTION: SHH 0x10309b40 // FUNCTION: SHH 0x10309b50 // FUNCTION: SHH360 0x823d2280 // FUNCTION: SHH360 0x823d2290 // FUNCTION: SHH360 0x823d22a0 // FUNCTION: SHH360 0x823d22a8 // STUB: SHH360 0x823d22b8
+INSTANCE_IMPLEMENT(IPhysicsEnabler, IEntity) // FUNCTION: SHH 0x10309b10 // FUNCTION: SHH 0x10309b20 // FUNCTION: SHH 0x10309b30 // FUNCTION: SHH 0x10309b40 // FUNCTION: SHH 0x10309b50 // FUNCTION: SHH360 0x823d2280 // FUNCTION: SHH360 0x823d2290 // FUNCTION: SHH360 0x823d22a0 // FUNCTION: SHH360 0x823d22a8 // FUNCTION: SHH360 0x823d22b8
 IPhysicsEnabler::IPhysicsEnabler() : m_initiallyEnabled(true) // FUNCTION: SHH 0x10309b90 // FUNCTION: SHH360 0x823d4180
 {
 }
@@ -45,7 +45,7 @@ void IPhysicsEnabler::UnTrigger() // FUNCTION: SHH 0x1030a050 // FUNCTION: SHH36
 		m_objects.At(i)->GetPhysics()->EnableAllCollision(false);
 }
 
-INSTANCE_IMPLEMENT(IRigidBodyRadialImpulse, IEntity) // FUNCTION: SHH 0x1030a0d0 // FUNCTION: SHH 0x1030a0e0 // FUNCTION: SHH 0x1030a0f0 // FUNCTION: SHH 0x1030a100 // FUNCTION: SHH 0x1030a110 // FUNCTION: SHH360 0x823d22f0 // FUNCTION: SHH360 0x823d2300 // FUNCTION: SHH360 0x823d2310 // FUNCTION: SHH360 0x823d2318 // STUB: SHH360 0x823d2328
+INSTANCE_IMPLEMENT(IRigidBodyRadialImpulse, IEntity) // FUNCTION: SHH 0x1030a0d0 // FUNCTION: SHH 0x1030a0e0 // FUNCTION: SHH 0x1030a0f0 // FUNCTION: SHH 0x1030a100 // FUNCTION: SHH 0x1030a110 // FUNCTION: SHH360 0x823d22f0 // FUNCTION: SHH360 0x823d2300 // FUNCTION: SHH360 0x823d2310 // FUNCTION: SHH360 0x823d2318 // FUNCTION: SHH360 0x823d2328
 IRigidBodyRadialImpulse::IRigidBodyRadialImpulse() : m_strength(4000.0f), m_radius(256.0f), m_attenuate(true), m_impulseAtImpact(true), m_triggered(false) // FUNCTION: SHH 0x1030a150 // FUNCTION: SHH360 0x823d2358
 {
 	managerFlags |= MANAGERFLAG_UNK8;
@@ -126,7 +126,7 @@ void IRigidBodyRadialImpulse::Tick(const TGTickParams& params) // FUNCTION: SHH 
 	}
 }
 
-INSTANCE_IMPLEMENT(IRigidBodyLineImpulse, IEntity) // FUNCTION: SHH 0x1030ab10 // FUNCTION: SHH 0x1030ab20 // FUNCTION: SHH 0x1030ab30 // FUNCTION: SHH 0x1030ab40 // FUNCTION: SHH 0x1030ab50 // FUNCTION: SHH360 0x823d2738 // FUNCTION: SHH360 0x823d2748 // FUNCTION: SHH360 0x823d2758 // FUNCTION: SHH360 0x823d2760 // STUB: SHH360 0x823d2770
+INSTANCE_IMPLEMENT(IRigidBodyLineImpulse, IEntity) // FUNCTION: SHH 0x1030ab10 // FUNCTION: SHH 0x1030ab20 // FUNCTION: SHH 0x1030ab30 // FUNCTION: SHH 0x1030ab40 // FUNCTION: SHH 0x1030ab50 // FUNCTION: SHH360 0x823d2738 // FUNCTION: SHH360 0x823d2748 // FUNCTION: SHH360 0x823d2758 // FUNCTION: SHH360 0x823d2760 // FUNCTION: SHH360 0x823d2770
 IRigidBodyLineImpulse::IRigidBodyLineImpulse() : m_strength(4000.0f), m_range(256.0f), m_impulseAtImpact(true), m_stopAtFirstHit(false), m_CollisionFlags(0x28c018) // FUNCTION: SHH 0x1030ab90 // FUNCTION: SHH360 0x823d27a0
 {
 
@@ -178,7 +178,7 @@ void IRigidBodyLineImpulse::Trigger() // FUNCTION: SHH 0x1030b100 // FUNCTION: S
 	}
 }
 
-INSTANCE_IMPLEMENT(IRigidBodyObjectImpulse, IEntity) // FUNCTION: SHH 0x1030b280 // FUNCTION: SHH 0x1030b290 // FUNCTION: SHH 0x1030b2a0 // FUNCTION: SHH 0x1030b2b0 // FUNCTION: SHH 0x1030b2c0 // FUNCTION: SHH360 0x823d2b08 // FUNCTION: SHH360 0x823d2b18 // FUNCTION: SHH360 0x823d2b28 // FUNCTION: SHH360 0x823d2b30 // STUB: SHH360 0x823d2b40
+INSTANCE_IMPLEMENT(IRigidBodyObjectImpulse, IEntity) // FUNCTION: SHH 0x1030b280 // FUNCTION: SHH 0x1030b290 // FUNCTION: SHH 0x1030b2a0 // FUNCTION: SHH 0x1030b2b0 // FUNCTION: SHH 0x1030b2c0 // FUNCTION: SHH360 0x823d2b08 // FUNCTION: SHH360 0x823d2b18 // FUNCTION: SHH360 0x823d2b28 // FUNCTION: SHH360 0x823d2b30 // FUNCTION: SHH360 0x823d2b40
 
 IRigidBodyObjectImpulse::IRigidBodyObjectImpulse() : m_strength(0.0f) // FUNCTION: SHH 0x1030b300 // FUNCTION: SHH360 0x823d4350
 {
@@ -225,16 +225,16 @@ void IRigidBodyObjectImpulse::Trigger() // FUNCTION: SHH 0x1030b680 // FUNCTION:
 // FUNCTION: SHH 0x1030c5e0 ?CreateInstance@?$TScriptDefTemplate@UIPhysicsEnabler@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x823d2bc8
 // FUNCTION: SHH 0x1030c760 ?GetTypeInfo@?$TScriptDefTemplate@UIPhysicsEnabler@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x823d3cb8
 // FUNCTION: SHH 0x1030c790 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPhysicsEnabler@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x823d4528
-// FUNCTION: SHH 0x1030c930 ??_G?$TScriptDefTemplate@UIPhysicsEnabler@@@@UAEPAXI@Z // STUB: SHH360 0x823d3200
+// FUNCTION: SHH 0x1030c930 ??_G?$TScriptDefTemplate@UIPhysicsEnabler@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823d3200
 // FUNCTION: SHH 0x1030c980 ?CreateInstance@?$TScriptDefTemplate@UIRigidBodyRadialImpulse@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x823d2ce8
 // FUNCTION: SHH 0x1030cb00 ?GetTypeInfo@?$TScriptDefTemplate@UIRigidBodyRadialImpulse@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x823d3cf0
 // FUNCTION: SHH 0x1030cb30 ?CreateDefaultInstance@?$TScriptDefTemplate@UIRigidBodyRadialImpulse@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x823d2dc0
-// FUNCTION: SHH 0x1030ccd0 ??_G?$TScriptDefTemplate@UIRigidBodyRadialImpulse@@@@UAEPAXI@Z // STUB: SHH360 0x823d3250
+// FUNCTION: SHH 0x1030ccd0 ??_G?$TScriptDefTemplate@UIRigidBodyRadialImpulse@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823d3250
 // FUNCTION: SHH 0x1030cd20 ?CreateInstance@?$TScriptDefTemplate@UIRigidBodyLineImpulse@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x823d2f00
 // FUNCTION: SHH 0x1030cea0 ?GetTypeInfo@?$TScriptDefTemplate@UIRigidBodyLineImpulse@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x823d3d28
 // FUNCTION: SHH 0x1030ced0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIRigidBodyLineImpulse@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x823d2fd8
-// FUNCTION: SHH 0x1030d070 ??_E?$TScriptDefTemplate@UIRigidBodyLineImpulse@@@@UAEPAXI@Z // STUB: SHH360 0x823d32a0
+// FUNCTION: SHH 0x1030d070 ??_E?$TScriptDefTemplate@UIRigidBodyLineImpulse@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823d32a0
 // FUNCTION: SHH 0x1030d0c0 ?CreateInstance@?$TScriptDefTemplate@UIRigidBodyObjectImpulse@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x823d3128
 // FUNCTION: SHH 0x1030d240 ?GetTypeInfo@?$TScriptDefTemplate@UIRigidBodyObjectImpulse@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x823d3d60
 // FUNCTION: SHH 0x1030d270 ?CreateDefaultInstance@?$TScriptDefTemplate@UIRigidBodyObjectImpulse@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x823d4620
-// FUNCTION: SHH 0x1030d410 ??_E?$TScriptDefTemplate@UIRigidBodyObjectImpulse@@@@UAEPAXI@Z // STUB: SHH360 0x823d32f0
+// FUNCTION: SHH 0x1030d410 ??_E?$TScriptDefTemplate@UIRigidBodyObjectImpulse@@@@UAEPAXI@Z // FUNCTION: SHH360 0x823d32f0

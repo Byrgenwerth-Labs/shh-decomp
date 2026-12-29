@@ -156,7 +156,7 @@ template bool TMap<unsigned int, EAIPathResult>::Get(const unsigned int&, EAIPat
 // FUNCTION: SHH 0x106ad4f0 ?Add@?$TArray@W4EAIPathResult@@@@QAEHABW4EAIPathResult@@@Z // FUNCTION: SHH360 0x8264bc78
 // FUNCTION: SHH 0x106ad640 ?At@?$TArray@W4EAIPathResult@@@@QAEAAW4EAIPathResult@@H@Z // FUNCTION: SHH360 0x8264b248
 // FUNCTION: SHH 0x106ad730 ?At@?$TArray@W4EAIPathResult@@@@QBEABW4EAIPathResult@@H@Z // FUNCTION: SHH360 0x8264b2d0
-// FUNCTION: SHH 0x106ad820 ?Expand@?$TArray@W4EAIPathResult@@@@AAEXH@Z // STUB: SHH360 0x8264bbd0
+// FUNCTION: SHH 0x106ad820 ?Expand@?$TArray@W4EAIPathResult@@@@AAEXH@Z // FUNCTION: SHH360 0x8264bbd0
 // FUNCTION: SHH 0x106ad8c0 ?MoveToNewBuffer@?$TArray@W4EAIPathResult@@@@AAEXXZ // FUNCTION: SHH360 0x8264b948
 // FUNCTION: SHH 0x106ad990 ?SetAllocLength@?$TArray@W4EAIPathResult@@@@QAEXH@Z // FUNCTION: SHH360 0x8264b9e0
 // FUNCTION: SHH 0x106adbb0 ?Allocate@?$TArray@W4EAIPathResult@@@@CAPAW4EAIPathResult@@H@Z // FUNCTION: SHH360 0x8264b360

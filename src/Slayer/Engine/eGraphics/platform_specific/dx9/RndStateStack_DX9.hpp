@@ -237,7 +237,7 @@ inline void TRndDriver::BlendFunc_Pop() // FUNCTION: SHH 0x1114f350 // STUB: SHH
 	}
 }
 
-inline void TRndDriver::BlendColor_Set(const TRndColor& color) // FUNCTION: SHH 0x1114ed80 // STUB: SHH360 0x8296c518
+inline void TRndDriver::BlendColor_Set(const TRndColor& color) // FUNCTION: SHH 0x1114ed80 // FUNCTION: SHH360 0x8296c518
 {
 	TColor packedColor(static_cast<unsigned char>(color.a), static_cast<unsigned char>(color.r),
 		static_cast<unsigned char>(color.g), static_cast<unsigned char>(color.b));

@@ -42,13 +42,13 @@ struct TStrippedIPointSpline;
 // FUNCTION: SHH 0x10ebeab0 ?At@?$TArray@PAUTControlPoint@@@@QAEAAPAUTControlPoint@@H@Z // FUNCTION: SHH360 0x82b80ec0
 // FUNCTION: SHH 0x10ebeba0 ?At@?$TArray@PAUTControlPoint@@@@QBEABQAUTControlPoint@@H@Z // FUNCTION: SHH360 0x82b80f48
 // FUNCTION: SHH 0x10ebed20 ?Erase@?$TArray@PAUTControlPoint@@@@QAEXPAPAUTControlPoint@@0@Z // FUNCTION: SHH360 0x82b87b48
-// FUNCTION: SHH 0x10ebee00 ?Expand@?$TArray@PAUTControlPoint@@@@AAEXH@Z // STUB: SHH360 0x82b88ac0
+// FUNCTION: SHH 0x10ebee00 ?Expand@?$TArray@PAUTControlPoint@@@@AAEXH@Z // FUNCTION: SHH360 0x82b88ac0
 // FUNCTION: SHH 0x10ebeea0 ?MoveToNewBuffer@?$TArray@PAUTControlPoint@@@@AAEXXZ // FUNCTION: SHH360 0x82b87bf0
 // FUNCTION: SHH 0x10ebf160 ?At@?$TArray@PAUTSplineCR@@@@QAEAAPAUTSplineCR@@H@Z // FUNCTION: SHH360 0x82b810a8
 // FUNCTION: SHH 0x10ebf250 ?Erase@?$TArray@PAUTSplineCR@@@@QAEXPAPAUTSplineCR@@0@Z // FUNCTION: SHH360 0x82b87c80
-// FUNCTION: SHH 0x10ebf330 ?Expand@?$TArray@PAUTSplineCR@@@@AAEXH@Z // STUB: SHH360 0x82b88b68
+// FUNCTION: SHH 0x10ebf330 ?Expand@?$TArray@PAUTSplineCR@@@@AAEXH@Z // FUNCTION: SHH360 0x82b88b68
 // FUNCTION: SHH 0x10ebf3d0 ?MoveToNewBuffer@?$TArray@PAUTSplineCR@@@@AAEXXZ // FUNCTION: SHH360 0x82b87d28
-// FUNCTION: SHH 0x10ebf7d0 ?Expand@?$TArray@PAUTStrippedIPointSpline@@@@AAEXH@Z // STUB: SHH360 0x82b88c10
+// FUNCTION: SHH 0x10ebf7d0 ?Expand@?$TArray@PAUTStrippedIPointSpline@@@@AAEXH@Z // FUNCTION: SHH360 0x82b88c10
 // FUNCTION: SHH 0x10ebf870 ?MoveToNewBuffer@?$TArray@PAUTStrippedIPointSpline@@@@AAEXXZ // FUNCTION: SHH360 0x82b87db8
 // FUNCTION: SHH 0x10ec0370 ?SetAllocLength@?$TArray@PAUTControlPoint@@@@QAEXH@Z // FUNCTION: SHH360 0x82b87e48
 // FUNCTION: SHH 0x10ec0520 ?Allocate@?$TArray@PAUTControlPoint@@@@CAPAPAUTControlPoint@@H@Z // FUNCTION: SHH360 0x82b81158
@@ -332,7 +332,7 @@ int IPointSpline::SlayEd_Tick(float elapsed) // FUNCTION: SHH 0x10eab8e0
 
 ISplineManager* ISplineManager::s_pSplineManager = 0;
 
-INSTANCE_IMPLEMENT(ISplineManager, IObject) // FUNCTION: SHH 0x10eab9e0 // FUNCTION: SHH 0x10eab9f0 // FUNCTION: SHH 0x10eaba00 // FUNCTION: SHH 0x10eaba10 // FUNCTION: SHH 0x10eaba20 // FUNCTION: SHH360 0x82b80670 // FUNCTION: SHH360 0x82b80680 // FUNCTION: SHH360 0x82b80690 // FUNCTION: SHH360 0x82b80698 // STUB: SHH360 0x82b806a8
+INSTANCE_IMPLEMENT(ISplineManager, IObject) // FUNCTION: SHH 0x10eab9e0 // FUNCTION: SHH 0x10eab9f0 // FUNCTION: SHH 0x10eaba00 // FUNCTION: SHH 0x10eaba10 // FUNCTION: SHH 0x10eaba20 // FUNCTION: SHH360 0x82b80670 // FUNCTION: SHH360 0x82b80680 // FUNCTION: SHH360 0x82b80690 // FUNCTION: SHH360 0x82b80698 // FUNCTION: SHH360 0x82b806a8
 
 ISplineManager::ISplineManager() // FUNCTION: SHH 0x10eaba60 // FUNCTION: SHH360 0x82b88358
 {
@@ -2013,7 +2013,7 @@ template int TArray<TStrippedIPointSpline>::Add(TStrippedIPointSpline const&);
 template void ClearAndDelete<TArray<TControlPoint*> >(TArray<TControlPoint*>&);
 // FUNCTION: SHH 0x10ebef50 ?At@?$TArray@UTStrippedIPointSpline@@@@QAEAAUTStrippedIPointSpline@@H@Z // FUNCTION: SHH360 0x82b80ff8
 template TStrippedIPointSpline& TArray<TStrippedIPointSpline>::At(int);
-// FUNCTION: SHH 0x10ebf040 ?Expand@?$TArray@UTStrippedIPointSpline@@@@AAEXH@Z // STUB: SHH360 0x82b8d268
+// FUNCTION: SHH 0x10ebf040 ?Expand@?$TArray@UTStrippedIPointSpline@@@@AAEXH@Z // FUNCTION: SHH360 0x82b8d268
 template void TArray<TStrippedIPointSpline>::Expand(int);
 // FUNCTION: SHH 0x10ebf0e0 ?MoveToNewBuffer@?$TArray@UTStrippedIPointSpline@@@@AAEXXZ // FUNCTION: SHH360 0x82b89a28
 template void TArray<TStrippedIPointSpline>::MoveToNewBuffer();
@@ -2101,7 +2101,7 @@ bool TSplineCR::PrependControlPoint(TVector& Position, const TVector& Up, bool b
 	return true;
 }
 // FUNCTION: SHH 0x10ec1640 ?CreateDefaultInstance@?$TScriptDefTemplate@UISplineManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b88908
-// FUNCTION: SHH 0x10ec17e0 ??_G?$TScriptDefTemplate@UISplineManager@@@@UAEPAXI@Z // STUB: SHH360 0x82b80b90
+// FUNCTION: SHH 0x10ec17e0 ??_G?$TScriptDefTemplate@UISplineManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b80b90
 
 // FUNCTION: SHH 0x10eba660 ?GetTypeInfo@IPointSpline@@UBE?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH 0x10eba690 ?IsTypeOf@IPointSpline@@UBE_NUTTypeInfoPrim@@@Z

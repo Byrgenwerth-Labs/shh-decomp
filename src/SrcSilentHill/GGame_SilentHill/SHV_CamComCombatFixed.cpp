@@ -71,7 +71,7 @@ void TCamComCombatFixed::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SH
 
 
 
-void TCamComCombatFixed::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10d06730 // STUB: SHH360 0x82a60630
+void TCamComCombatFixed::Init(ICameraControl* pOwner) // FUNCTION: SHH 0x10d06730 // FUNCTION: SHH360 0x82a60630
 {
 	TCameraControlComponentBase::Init(pOwner);
 
@@ -220,7 +220,7 @@ void TCamComCombatFixed::ResetVariables() // FUNCTION: SHH 0x10d06d40 // STUB: S
 
 
 
-void TCamComCombatFixed::GetOffsets(TVector& Position, TVector& Focus) // FUNCTION: SHH 0x10d070c0 // STUB: SHH360 0x82a60810
+void TCamComCombatFixed::GetOffsets(TVector& Position, TVector& Focus) // FUNCTION: SHH 0x10d070c0 // FUNCTION: SHH360 0x82a60810
 {	Position.Set(75.0f, 55.0f, -60.0f);
 	Focus.Set(0.0f, 25.0f, 50.0f);
 
@@ -489,7 +489,7 @@ template int TArray<TCamComCombatFixed::TCombatTargetSequenceCategory>::Add(TCam
 template void TArray<TCamComCombatFixed::TCombatTargetSequenceCategory>::Erase(TCamComCombatFixed::TCombatTargetSequenceCategory*, TCamComCombatFixed::TCombatTargetSequenceCategory*);
 // FUNCTION: SHH 0x10d0be00 ?SetAllocLength@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@QAEXH@Z // FUNCTION: SHH360 0x82a619c0
 template void TArray<TCamComCombatFixed::TCombatTargetSequenceCategory>::SetAllocLength(int);
-// FUNCTION: SHH 0x10d0bfb0 ?Expand@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@AAEXH@Z // STUB: SHH360 0x82a61ab8
+// FUNCTION: SHH 0x10d0bfb0 ?Expand@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@AAEXH@Z // FUNCTION: SHH360 0x82a61ab8
 template void TArray<TCamComCombatFixed::TCombatTargetSequenceCategory>::Expand(int);
 // FUNCTION: SHH 0x10d0c950 ?Allocate@?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@CAPAUTCombatTargetSequenceCategory@TCamComCombatFixed@@H@Z // FUNCTION: SHH360 0x82a602a0
 template TCamComCombatFixed::TCombatTargetSequenceCategory* TArray<TCamComCombatFixed::TCombatTargetSequenceCategory>::Allocate(int);
@@ -515,7 +515,7 @@ template int TArray<TCamComCombatFixed::TCombatTargetOffset>::Add(TCamComCombatF
 template void TArray<TCamComCombatFixed::TCombatTargetOffset>::Erase(TCamComCombatFixed::TCombatTargetOffset*, TCamComCombatFixed::TCombatTargetOffset*);
 // FUNCTION: SHH 0x10d0b920 ?SetAllocLength@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@QAEXH@Z // Record move/copy helper stack layout differs from retail. // FUNCTION: SHH360 0x82a61de0
 template void TArray<TCamComCombatFixed::TCombatTargetOffset>::SetAllocLength(int);
-// FUNCTION: SHH 0x10d0ba90 ?Expand@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@AAEXH@Z // STUB: SHH360 0x82a61ed8
+// FUNCTION: SHH 0x10d0ba90 ?Expand@?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@AAEXH@Z // FUNCTION: SHH360 0x82a61ed8
 template void TArray<TCamComCombatFixed::TCombatTargetOffset>::Expand(int);
 // FUNCTION: SHH 0x10d0c650 ??4?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82a63188
 template TArray<TCamComCombatFixed::TCombatTargetOffset>& TArray<TCamComCombatFixed::TCombatTargetOffset>::operator=(TArray<TCamComCombatFixed::TCombatTargetOffset> const&);
@@ -545,16 +545,16 @@ template int TArray<TCamComCombatFixed::TCombatTarget>::Add(TCamComCombatFixed::
 template void TArray<TCamComCombatFixed::TCombatTarget>::Erase(TCamComCombatFixed::TCombatTarget*, TCamComCombatFixed::TCombatTarget*);
 // FUNCTION: SHH 0x10d0c3b0 ?SetAllocLength@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@QAEXH@Z // FUNCTION: SHH360 0x82a644c8
 template void TArray<TCamComCombatFixed::TCombatTarget>::SetAllocLength(int);
-// FUNCTION: SHH 0x10d0c520 ?Expand@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@AAEXH@Z // STUB: SHH360 0x82a645c0
+// FUNCTION: SHH 0x10d0c520 ?Expand@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@AAEXH@Z // FUNCTION: SHH360 0x82a645c0
 template void TArray<TCamComCombatFixed::TCombatTarget>::Expand(int);
 // FUNCTION: SHH 0x10d0cae0 ?Allocate@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@CAPAUTCombatTarget@TCamComCombatFixed@@H@Z // FUNCTION: SHH360 0x82a602c8
 template TCamComCombatFixed::TCombatTarget* TArray<TCamComCombatFixed::TCombatTarget>::Allocate(int);
 // FUNCTION: SHH 0x10d0cb30 ?MoveToNewBuffer@?$TArray@UTCombatTarget@TCamComCombatFixed@@@@AAEXXZ // FUNCTION: SHH360 0x82a64668
 template void TArray<TCamComCombatFixed::TCombatTarget>::MoveToNewBuffer();
 
-// FUNCTION: SHH 0x10d093c0 ??$XML_ElementList@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@H@Z // STUB: SHH360 0x82a63930
-// FUNCTION: SHH 0x10d095c0 ??$XML_ElementList@UTCombatTarget@TCamComCombatFixed@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCombatTarget@TCamComCombatFixed@@@@H@Z // STUB: SHH360 0x82a64fe8
-// FUNCTION: SHH 0x10d097c0 ??$XML_ElementList@UTCombatTargetOffset@TCamComCombatFixed@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@H@Z // Not emitted by the reconstructed callers. // STUB: SHH360 0x82a64428
+// FUNCTION: SHH 0x10d093c0 ??$XML_ElementList@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@H@Z // FUNCTION: SHH360 0x82a63930
+// FUNCTION: SHH 0x10d095c0 ??$XML_ElementList@UTCombatTarget@TCamComCombatFixed@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCombatTarget@TCamComCombatFixed@@@@H@Z // FUNCTION: SHH360 0x82a64fe8
+// FUNCTION: SHH 0x10d097c0 ??$XML_ElementList@UTCombatTargetOffset@TCamComCombatFixed@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@H@Z // Not emitted by the reconstructed callers. // FUNCTION: SHH360 0x82a64428
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_ElementList<TCamComCombatFixed::TCombatTargetOffset>(char const*, TArray<TCamComCombatFixed::TCombatTargetOffset>&, int);
 // FUNCTION: SHH 0x10d09c70 ??$Destroy@PAUTCombatTargetOffset@TCamComCombatFixed@@@opt@@YAXPAUTCombatTargetOffset@TCamComCombatFixed@@0@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a60b68
@@ -562,15 +562,15 @@ template void TXMLPropertyFormatter::XML_ElementList<TCamComCombatFixed::TCombat
 // FUNCTION: SHH 0x10d09f60 ??$Destroy@PAUTCombatTarget@TCamComCombatFixed@@@opt@@YAXPAUTCombatTarget@TCamComCombatFixed@@0@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a620e8
 // FUNCTION: SHH 0x10d0a010 ??$XML_ElementList@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@H@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a63288
 // FUNCTION: SHH 0x10d0a1b0 ??$XML_ElementList@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@H@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a633f0
-// FUNCTION: SHH 0x10d0a2e0 ??$XML_ElementList@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@H@Z // Awaiting the owning inline or template body. // STUB: SHH360 0x82a63528
+// FUNCTION: SHH 0x10d0a2e0 ??$XML_ElementList@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTargetSequenceCategory@TCamComCombatFixed@@@@H@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a63528
 // FUNCTION: SHH 0x10d0a4b0 ??$XML_ElementList@UTCombatTarget@TCamComCombatFixed@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTarget@TCamComCombatFixed@@@@H@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a64e38
 // FUNCTION: SHH 0x10d0a670 ??$XML_ElementList@UTCombatTarget@TCamComCombatFixed@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTarget@TCamComCombatFixed@@@@H@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a64960
-// FUNCTION: SHH 0x10d0a7a0 ??$XML_ElementList@UTCombatTarget@TCamComCombatFixed@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTarget@TCamComCombatFixed@@@@H@Z // Awaiting the owning inline or template body. // STUB: SHH360 0x82a64ad8
+// FUNCTION: SHH 0x10d0a7a0 ??$XML_ElementList@UTCombatTarget@TCamComCombatFixed@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTarget@TCamComCombatFixed@@@@H@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a64ad8
 // FUNCTION: SHH 0x10d0a970 ??$XML_ElementList@UTCombatTargetOffset@TCamComCombatFixed@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@H@Z // Not emitted by the reconstructed callers. // FUNCTION: SHH360 0x82a63ce8
 template void TXMLPropertyTextStreamReader::XML_ElementList<TCamComCombatFixed::TCombatTargetOffset>(TXMLPropertyFormatter&, char const*, TArray<TCamComCombatFixed::TCombatTargetOffset>&, int);
 // FUNCTION: SHH 0x10d0ab40 ??$XML_ElementList@UTCombatTargetOffset@TCamComCombatFixed@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@H@Z // Not emitted by the reconstructed callers. // FUNCTION: SHH360 0x82a63eb8
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TCamComCombatFixed::TCombatTargetOffset>(TXMLPropertyFormatter&, char const*, TArray<TCamComCombatFixed::TCombatTargetOffset>&, int);
-// FUNCTION: SHH 0x10d0ac90 ??$XML_ElementList@UTCombatTargetOffset@TCamComCombatFixed@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@H@Z // Not emitted by the reconstructed callers. // STUB: SHH360 0x82a64048
+// FUNCTION: SHH 0x10d0ac90 ??$XML_ElementList@UTCombatTargetOffset@TCamComCombatFixed@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCombatTargetOffset@TCamComCombatFixed@@@@H@Z // Not emitted by the reconstructed callers. // FUNCTION: SHH360 0x82a64048
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TCamComCombatFixed::TCombatTargetOffset>(TXMLPropertyFormatter&, char const*, TArray<TCamComCombatFixed::TCombatTargetOffset>&, int);
 // FUNCTION: SHH 0x10d0c890 ??$UninitializedCopy@PAUTCombatTargetOffset@TCamComCombatFixed@@PAU12@@opt@@YAXPAUTCombatTargetOffset@TCamComCombatFixed@@00@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a61b60
 // FUNCTION: SHH 0x10d0ca20 ??$UninitializedCopy@PAUTCombatTargetSequenceCategory@TCamComCombatFixed@@PAU12@@opt@@YAXPAUTCombatTargetSequenceCategory@TCamComCombatFixed@@00@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a60dc8

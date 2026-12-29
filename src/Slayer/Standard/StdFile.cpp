@@ -1249,9 +1249,9 @@ void TArchiveWriteFile::BeginEIFFMode() // FUNCTION: SHH 0x100ab180 // FUNCTION:
 // FUNCTION: SHH 0x100ab4f0 ?SetAllocLength@?$TArray@_K@@QAEXH@Z
 // FUNCTION: SHH 0x100ab5e0 ?SetAllocLength@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@QAEXH@Z // FUNCTION: SHH360 0x827d32f8
 // FUNCTION: SHH 0x100ac130 ?Push@?$TArray@I@@QAEXABI@Z // FUNCTION: SHH360 0x827d3c78
-// FUNCTION: SHH 0x100ac140 ?Expand@?$TArray@UTEIFFChunkHeader@@@@AAEXH@Z // STUB: SHH360 0x827d3c80
+// FUNCTION: SHH 0x100ac140 ?Expand@?$TArray@UTEIFFChunkHeader@@@@AAEXH@Z // FUNCTION: SHH360 0x827d3c80
 // FUNCTION: SHH 0x100ac1b0 ?Expand@?$TArray@_K@@AAEXH@Z
-// FUNCTION: SHH 0x100ac220 ?Expand@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@AAEXH@Z // STUB: SHH360 0x827d3d28
+// FUNCTION: SHH 0x100ac220 ?Expand@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@AAEXH@Z // FUNCTION: SHH360 0x827d3d28
 // FUNCTION: SHH 0x100ac4f0 ?Add@?$TArray@UTEIFFChunkHeader@@@@QAEHABUTEIFFChunkHeader@@@Z // FUNCTION: SHH360 0x827d4018
 // FUNCTION: SHH 0x100ac5f0 ?Add@?$TArray@_K@@QAEHAB_K@Z
 // FUNCTION: SHH 0x100ac6e0 ?Add@?$TArray@UTChunkStackEntry@TArchiveWriteFile@@@@QAEHABUTChunkStackEntry@TArchiveWriteFile@@@Z // FUNCTION: SHH360 0x827d4140

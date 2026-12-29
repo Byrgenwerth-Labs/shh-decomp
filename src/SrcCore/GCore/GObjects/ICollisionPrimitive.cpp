@@ -13,7 +13,7 @@
 #include "../../GHavokPhysics/HavokShapes.h"
 
 
-INSTANCE_IMPLEMENT(ICollisionPrimitive, IEntity) // FUNCTION: SHH 0x10280110 // FUNCTION: SHH 0x10280120 // FUNCTION: SHH 0x10280130 // FUNCTION: SHH 0x10280140 // FUNCTION: SHH 0x10280150 // FUNCTION: SHH360 0x8236a398 // FUNCTION: SHH360 0x8236a3a8 // FUNCTION: SHH360 0x8236a3b8 // FUNCTION: SHH360 0x8236a3c0 // STUB: SHH360 0x8236a3d0
+INSTANCE_IMPLEMENT(ICollisionPrimitive, IEntity) // FUNCTION: SHH 0x10280110 // FUNCTION: SHH 0x10280120 // FUNCTION: SHH 0x10280130 // FUNCTION: SHH 0x10280140 // FUNCTION: SHH 0x10280150 // FUNCTION: SHH360 0x8236a398 // FUNCTION: SHH360 0x8236a3a8 // FUNCTION: SHH360 0x8236a3b8 // FUNCTION: SHH360 0x8236a3c0 // FUNCTION: SHH360 0x8236a3d0
 
 
 
@@ -351,7 +351,7 @@ void ICollisionPrimitive::Event_TakeDamage(TEventParams_TakeDamage& params) // F
 
 
 
-bool ICollisionPrimitive::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x102816c0 // STUB: SHH360 0x8236cc68
+bool ICollisionPrimitive::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x102816c0 // FUNCTION: SHH360 0x8236cc68
 {
 	IObject::GetDebugWatchInfo(dList, mode, worldOrigin);
 
@@ -418,7 +418,7 @@ bool ICollisionPrimitive::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned 
 struct TWatchText;
 
 // FUNCTION: SHH 0x10283d40 ??1TWatchText@@QAE@XZ
-// FUNCTION: SHH 0x10284030 ?Expand@?$TArray@UTWatchText@@@@AAEXH@Z // STUB: SHH360 0x8236c7f0
+// FUNCTION: SHH 0x10284030 ?Expand@?$TArray@UTWatchText@@@@AAEXH@Z // FUNCTION: SHH360 0x8236c7f0
 // FUNCTION: SHH 0x102842c0 ?Allocate@?$TArray@UTWatchText@@@@CAPAUTWatchText@@H@Z // FUNCTION: SHH360 0x8236a910
 // FUNCTION: SHH 0x10284310 ??$UninitializedCopy@PAUTWatchText@@PAU1@@opt@@YAXPAUTWatchText@@00@Z // FUNCTION: SHH360 0x8236bd98
 // FUNCTION: SHH 0x102843f0 ?Erase@?$TArray@UTWatchText@@@@QAEXPAUTWatchText@@0@Z // FUNCTION: SHH360 0x8236bdc8
@@ -438,7 +438,7 @@ template void TArray<TWatchText>::SetAllocLength(int);
 // FUNCTION: SHH 0x102845d0 ?CreateInstance@?$TScriptDefTemplate@UICollisionPrimitive@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8236a4f8
 // FUNCTION: SHH 0x10284750 ?GetTypeInfo@?$TScriptDefTemplate@UICollisionPrimitive@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8236add0
 // FUNCTION: SHH 0x10284780 ?CreateDefaultInstance@?$TScriptDefTemplate@UICollisionPrimitive@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8236ae08
-// FUNCTION: SHH 0x10284920 ??_G?$TScriptDefTemplate@UICollisionPrimitive@@@@UAEPAXI@Z // STUB: SHH360 0x8236a5d0
+// FUNCTION: SHH 0x10284920 ??_G?$TScriptDefTemplate@UICollisionPrimitive@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8236a5d0
 
 // FUNCTION: SHH 0x10283d60 ??0TInstHandleData@@QAE@XZ
 // FUNCTION: SHH 0x10283dc0 ??_GTCollisionPrimitiveShapeHandler@@UAEPAXI@Z // FUNCTION: SHH360 0x8236c6c0

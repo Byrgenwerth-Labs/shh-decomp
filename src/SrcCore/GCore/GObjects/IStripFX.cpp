@@ -15,7 +15,7 @@
 
 
 
-INSTANCE_IMPLEMENT(IStripFX, IEntity) // FUNCTION: SHH 0x1073b240 // FUNCTION: SHH 0x1073b250 // FUNCTION: SHH 0x1073b260 // FUNCTION: SHH 0x1073b270 // FUNCTION: SHH 0x1073b280 // FUNCTION: SHH360 0x826af1a8 // FUNCTION: SHH360 0x826af1b8 // FUNCTION: SHH360 0x826af1c8 // FUNCTION: SHH360 0x826af1d0 // STUB: SHH360 0x826af1e0
+INSTANCE_IMPLEMENT(IStripFX, IEntity) // FUNCTION: SHH 0x1073b240 // FUNCTION: SHH 0x1073b250 // FUNCTION: SHH 0x1073b260 // FUNCTION: SHH 0x1073b270 // FUNCTION: SHH 0x1073b280 // FUNCTION: SHH360 0x826af1a8 // FUNCTION: SHH360 0x826af1b8 // FUNCTION: SHH360 0x826af1c8 // FUNCTION: SHH360 0x826af1d0 // FUNCTION: SHH360 0x826af1e0
 
 
 IStripFX::IStripFX() // FUNCTION: SHH 0x1073b2c0 // FUNCTION: SHH360 0x826af650
@@ -66,7 +66,7 @@ void IStripFX::DumpData() // FUNCTION: SHH 0x1073b420 // FUNCTION: SHH360 0x826a
 
 
 
-bool IStripFX::Init() // FUNCTION: SHH 0x1073b4c0 // STUB: SHH360 0x826af740
+bool IStripFX::Init() // FUNCTION: SHH 0x1073b4c0 // FUNCTION: SHH360 0x826af740
 {
 	if (!Parent::Init())
 		return false;
@@ -79,7 +79,7 @@ bool IStripFX::Init() // FUNCTION: SHH 0x1073b4c0 // STUB: SHH360 0x826af740
 
 
 
-void IStripFX::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1073b6a0 // STUB: SHH360 0x826af290
+void IStripFX::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1073b6a0 // FUNCTION: SHH360 0x826af290
 {
 	Parent::Tick(params);
 
@@ -88,7 +88,7 @@ void IStripFX::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1073b6a0 // S
 
 
 
-void IStripFX::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x1073b6f0 // STUB: SHH360 0x826af2d8
+void IStripFX::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x1073b6f0 // FUNCTION: SHH360 0x826af2d8
 {
 	if (m_pInstance)
 		m_pInstance->Render(m4Identity, m4Identity, 0.0f);
@@ -97,7 +97,7 @@ void IStripFX::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x1073b6
 
 
 
-void IStripFX::Trigger() // FUNCTION: SHH 0x1073b740 // STUB: SHH360 0x826af310
+void IStripFX::Trigger() // FUNCTION: SHH 0x1073b740 // FUNCTION: SHH360 0x826af310
 {
 	m_pInstance->Trigger();
 }
@@ -105,7 +105,7 @@ void IStripFX::Trigger() // FUNCTION: SHH 0x1073b740 // STUB: SHH360 0x826af310
 
 
 
-void IStripFX::UnTrigger() // FUNCTION: SHH 0x1073b770 // STUB: SHH360 0x826af328
+void IStripFX::UnTrigger() // FUNCTION: SHH 0x1073b770 // FUNCTION: SHH360 0x826af328
 {
 	m_pInstance->UnTrigger();
 }
@@ -146,7 +146,7 @@ bool IStripFX::PreCache(const char* texturePath, int frames) // FUNCTION: SHH 0x
 
 
 
-IStripFX* IStripFX::SpawnBegin(TResource<TFXStripTemplate>& pTemplate) // FUNCTION: SHH 0x1073b7b0 // STUB: SHH360 0x826af858
+IStripFX* IStripFX::SpawnBegin(TResource<TFXStripTemplate>& pTemplate) // FUNCTION: SHH 0x1073b7b0 // FUNCTION: SHH360 0x826af858
 {
 	IStripFX* pStrip = static_cast<IStripFX*>(TGO::Object_SpawnBegin(GetClassScriptDef()));
 	pStrip->m_pTemplate = pTemplate;
@@ -156,7 +156,7 @@ IStripFX* IStripFX::SpawnBegin(TResource<TFXStripTemplate>& pTemplate) // FUNCTI
 
 
 
-IStripFX* IStripFX::Spawn(TResource<TFXStripTemplate>& pTemplate) // FUNCTION: SHH 0x1073b810 // STUB: SHH360 0x826af8c8
+IStripFX* IStripFX::Spawn(TResource<TFXStripTemplate>& pTemplate) // FUNCTION: SHH 0x1073b810 // FUNCTION: SHH360 0x826af8c8
 {
 	IStripFX* pStrip = static_cast<IStripFX*>(TGO::Object_SpawnBegin(GetClassScriptDef()));
 	pStrip->m_pTemplate = pTemplate;
@@ -178,7 +178,7 @@ IStripFX* IStripFX::SpawnCustom(TResource<TFXStripTemplate>& pTemplate, TFXStrip
 	return 0;
 }
 
-void IStripFX::MoveToNewPositions(const TVector& startPos, const TVector& endPos) // FUNCTION: SHH 0x1073b8f0 // STUB: SHH360 0x826afb00
+void IStripFX::MoveToNewPositions(const TVector& startPos, const TVector& endPos) // FUNCTION: SHH 0x1073b8f0 // FUNCTION: SHH360 0x826afb00
 {
 	TFXStripTracer* pTracer = rtti_cast<TFXStripTracer>(m_pInstance);
 	ASSERT(pTracer); if (!pTracer) return;
@@ -193,7 +193,7 @@ void IStripFX::MoveToNewPositions(const TVector& startPos, const TVector& endPos
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1073bce0 ??_EIStripFX@@UAEPAXI@Z // FUNCTION: SHH360 0x826afe60
-// FUNCTION: SHH 0x1073c4e0 ??_G?$TScriptDefTemplate@UIStripFX@@@@UAEPAXI@Z // STUB: SHH360 0x826af5c8
+// FUNCTION: SHH 0x1073c4e0 ??_G?$TScriptDefTemplate@UIStripFX@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826af5c8
 // FUNCTION: SHH 0x1073c190 ?CreateInstance@?$TScriptDefTemplate@UIStripFX@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826af4f0
 // FUNCTION: SHH 0x1073c310 ?GetTypeInfo@?$TScriptDefTemplate@UIStripFX@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826af960
 // FUNCTION: SHH 0x1073c340 ?CreateDefaultInstance@?$TScriptDefTemplate@UIStripFX@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826af998

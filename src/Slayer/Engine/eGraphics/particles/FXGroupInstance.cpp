@@ -97,7 +97,7 @@ void TFXGroupInstance::Clear() // FUNCTION: SHH 0x10fee750 // STUB: SHH360 0x828
 		m_pFxGroup->Clear();
 }
 
-void TFXGroupInstance::Reset() // FUNCTION: SHH 0x10fee800 // STUB: SHH360 0x8282ea28
+void TFXGroupInstance::Reset() // FUNCTION: SHH 0x10fee800 // FUNCTION: SHH360 0x8282ea28
 {
 	m_aState = PEM_NONE;
 
@@ -173,7 +173,7 @@ bool TFXGroupInstance::Init(float fParticleCollisionDistanceScale, bool& bSleep)
 
 
 
-void TFXGroupInstance::KillParticles() // FUNCTION: SHH 0x10feecc0 // STUB: SHH360 0x8282eb70
+void TFXGroupInstance::KillParticles() // FUNCTION: SHH 0x10feecc0 // FUNCTION: SHH360 0x8282eb70
 {
 	if (GetGroupTemplate().IsPtrValid() && m_bHasLivingParticles)
 	{
@@ -486,7 +486,7 @@ void TFXGroupInstance::SetBoundSphereRadius(float fRad) // FUNCTION: SHH 0x10ff0
 	m_boundSphere.m_radius = fRad;
 }
 
-int TFXGroupInstance::DoTick(float fElapsed, const TMatrix4& ptmParent, const TVector& vMovementDiff, const TVector& vMovementNorm, bool bPositionDirty) // FUNCTION: SHH 0x10ff0140 // STUB: SHH360 0x8282f748
+int TFXGroupInstance::DoTick(float fElapsed, const TMatrix4& ptmParent, const TVector& vMovementDiff, const TVector& vMovementNorm, bool bPositionDirty) // FUNCTION: SHH 0x10ff0140 // FUNCTION: SHH360 0x8282f748
 {
 	if (fElapsed == 0.0f)
 		return 0;
@@ -616,7 +616,7 @@ bool TFXGroupInstance::PreCache(const char* pszFilename, const TIDString& pszKey
 
 
 
-void TFXGroupInstance::SendEvent_Finish() // FUNCTION: SHH 0x10ff08a0 // STUB: SHH360 0x8282f9a8
+void TFXGroupInstance::SendEvent_Finish() // FUNCTION: SHH 0x10ff08a0 // FUNCTION: SHH360 0x8282f9a8
 {
 	for (int i = 0, iTotal = m_dInstanceArray.Length(); i < iTotal; ++i)
 	{
@@ -627,7 +627,7 @@ void TFXGroupInstance::SendEvent_Finish() // FUNCTION: SHH 0x10ff08a0 // STUB: S
 
 }
 
-void TFXGroupInstance::SendEvent_Reset() // FUNCTION: SHH 0x10ff0920 // STUB: SHH360 0x8282fad0
+void TFXGroupInstance::SendEvent_Reset() // FUNCTION: SHH 0x10ff0920 // FUNCTION: SHH360 0x8282fad0
 {
 	for (int i = 0, n = m_dInstanceArray.Length(); i < n; ++i)
 	{
@@ -640,7 +640,7 @@ void TFXGroupInstance::SendEvent_Reset() // FUNCTION: SHH 0x10ff0920 // STUB: SH
 	m_Age = 0.0f;
 	m_OldAge = 0.0f;
 }
-void TFXGroupInstance::ActivateParticleInstance(int iInstance, TFXEventMapper* pEventMapper) // FUNCTION: SHH 0x10ff09e0 // STUB: SHH360 0x8282fbf8
+void TFXGroupInstance::ActivateParticleInstance(int iInstance, TFXEventMapper* pEventMapper) // FUNCTION: SHH 0x10ff09e0 // FUNCTION: SHH360 0x8282fbf8
 {
 	if (!m_dInstanceArray[iInstance])
 	{
@@ -772,7 +772,7 @@ void TFXGroupInstance::ActivateParticleInstance(int iInstance, TFXEventMapper* p
 
 
 
-bool TFXGroupInstance::IsFinished() // FUNCTION: SHH 0x10ff1120 // STUB: SHH360 0x8282ff78
+bool TFXGroupInstance::IsFinished() // FUNCTION: SHH 0x10ff1120 // FUNCTION: SHH360 0x8282ff78
 {
 	bool bFinished = true;
 	if (!GetGroupTemplate().IsPtrValid())
@@ -938,7 +938,7 @@ bool TFXGroupInstance::CacheTemplatesAndInstantiateInstances() // FUNCTION: SHH 
 
 
 
-void TFXGroupInstance::Attach_InternalMeshes() // FUNCTION: SHH 0x10ff18e0 // STUB: SHH360 0x828320f0
+void TFXGroupInstance::Attach_InternalMeshes() // FUNCTION: SHH 0x10ff18e0 // FUNCTION: SHH360 0x828320f0
 {
 	if (!m_paGroup.IsPtrValid())
 		return;
@@ -1085,7 +1085,7 @@ void TFXGroupInstance::Scale(float fScale) // FUNCTION: SHH 0x10ff20d0 // FUNCTI
 
 
 
-bool TFXGroupInstance::Update_DynamicInstance(TFXInstance* pInstance, TFXEventMapper* pEventMapper) // FUNCTION: SHH 0x10ff21c0 // STUB: SHH360 0x8282ce50
+bool TFXGroupInstance::Update_DynamicInstance(TFXInstance* pInstance, TFXEventMapper* pEventMapper) // FUNCTION: SHH 0x10ff21c0 // FUNCTION: SHH360 0x8282ce50
 {
 	if (!pInstance)
 	{
@@ -1148,7 +1148,7 @@ bool TFXGroupInstance::Update_DynamicInstance(TFXInstance* pInstance, TFXEventMa
 
 
 
-void TFXGroupInstance::SetGeoDims(float fWidth, float fHeight, float fDepth) // FUNCTION: SHH 0x10ff23f0 // STUB: SHH360 0x82830698
+void TFXGroupInstance::SetGeoDims(float fWidth, float fHeight, float fDepth) // FUNCTION: SHH 0x10ff23f0 // FUNCTION: SHH360 0x82830698
 {
 	for (int i = 0; i < m_dInstanceArray.Length(); ++i)
 	{
@@ -1682,7 +1682,7 @@ template void ClearAndDelete<TArray<TString*> >(TArray<TString*>&);
 // FUNCTION: SHH 0x10ff8c30 ?Allocate@?$TArray@PAUTRndParticleGeom@@@@CAPAPAUTRndParticleGeom@@H@Z // FUNCTION: SHH360 0x8282d868
 // FUNCTION: SHH 0x10ff8c80 ?At@?$TArray@PAUTFXInstance@@@@QAEAAPAUTFXInstance@@H@Z // FUNCTION: SHH360 0x8282d8b0
 // FUNCTION: SHH 0x10ff8d70 ?Erase@?$TArray@PAUTFXInstance@@@@QAEXPAPAUTFXInstance@@0@Z // FUNCTION: SHH360 0x82831450
-// FUNCTION: SHH 0x10ff8e50 ?Expand@?$TArray@PAUTFXInstance@@@@AAEXH@Z // STUB: SHH360 0x828326f0
+// FUNCTION: SHH 0x10ff8e50 ?Expand@?$TArray@PAUTFXInstance@@@@AAEXH@Z // FUNCTION: SHH360 0x828326f0
 // FUNCTION: SHH 0x10ff8ef0 ?MoveToNewBuffer@?$TArray@PAUTFXInstance@@@@AAEXXZ // FUNCTION: SHH360 0x828314f8
 // FUNCTION: SHH 0x10ff8fa0 ?Clear@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAEXXZ // FUNCTION: SHH360 0x82831588
 template void TArray<TParticleGroupAssetTrack::TEntryGroup*>::Clear();
@@ -1690,7 +1690,7 @@ template void TArray<TParticleGroupAssetTrack::TEntryGroup*>::Clear();
 template TParticleGroupAssetTrack::TEntryGroup*& TArray<TParticleGroupAssetTrack::TEntryGroup*>::At(int);
 // FUNCTION: SHH 0x10ff9110 ?Sort@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@QAEXHHP6AHPBQAUTEntryGroup@TParticleGroupAssetTrack@@0@Z@Z // FUNCTION: SHH360 0x8282d9e0
 template void TArray<TParticleGroupAssetTrack::TEntryGroup*>::Sort(int, int, int (*)(TParticleGroupAssetTrack::TEntryGroup* const*, TParticleGroupAssetTrack::TEntryGroup* const*));
-// FUNCTION: SHH 0x10ff9220 ?Expand@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@AAEXH@Z // STUB: SHH360 0x82832798
+// FUNCTION: SHH 0x10ff9220 ?Expand@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@AAEXH@Z // FUNCTION: SHH360 0x82832798
 template void TArray<TParticleGroupAssetTrack::TEntryGroup*>::Expand(int);
 // FUNCTION: SHH 0x10ff92c0 ?MoveToNewBuffer@?$TArray@PAUTEntryGroup@TParticleGroupAssetTrack@@@@AAEXXZ // FUNCTION: SHH360 0x828315d0
 template void TArray<TParticleGroupAssetTrack::TEntryGroup*>::MoveToNewBuffer();

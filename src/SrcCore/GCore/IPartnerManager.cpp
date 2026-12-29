@@ -19,7 +19,7 @@ TArray<IPartnerManager*> IPartnerManager::s_dPartnerManagers; // GLOBAL: SHH 0x1
 #include "AIWorkingMemory.h"
 #include "AIBrain.h"
 #include "GObjects/TInstRenderData.h"
-INSTANCE_IMPLEMENT(IPartnerManager, IEntity) // FUNCTION: SHH 0x106cafd0 // FUNCTION: SHH 0x106cafe0 // FUNCTION: SHH 0x106caff0 // FUNCTION: SHH 0x106cb000 // FUNCTION: SHH 0x106cb010 // FUNCTION: SHH360 0x8265e120 // FUNCTION: SHH360 0x8265e130 // FUNCTION: SHH360 0x8265e140 // FUNCTION: SHH360 0x8265e148 // STUB: SHH360 0x8265e158
+INSTANCE_IMPLEMENT(IPartnerManager, IEntity) // FUNCTION: SHH 0x106cafd0 // FUNCTION: SHH 0x106cafe0 // FUNCTION: SHH 0x106caff0 // FUNCTION: SHH 0x106cb000 // FUNCTION: SHH 0x106cb010 // FUNCTION: SHH360 0x8265e120 // FUNCTION: SHH360 0x8265e130 // FUNCTION: SHH360 0x8265e140 // FUNCTION: SHH360 0x8265e148 // FUNCTION: SHH360 0x8265e158
 
 
 
@@ -566,7 +566,7 @@ struct TPartnerCheckpointInfo;
 // FUNCTION: SHH 0x106ce0a0 ?Remove@?$TArray@PAUIPartnerManager@@@@QAE_NH@Z // FUNCTION: SHH360 0x8265ffe0
 // FUNCTION: SHH 0x106ce110 ?FindItem@?$TArray@PAUIPartnerManager@@@@QBE_NABQAUIPartnerManager@@AAH@Z // FUNCTION: SHH360 0x8265e460
 // FUNCTION: SHH 0x106ce3d0 ?Erase@?$TArray@PAUIPartnerManager@@@@QAEXPAPAUIPartnerManager@@0@Z // FUNCTION: SHH360 0x8265eff0
-// FUNCTION: SHH 0x106ce4b0 ?Expand@?$TArray@PAUIPartnerManager@@@@AAEXH@Z // STUB: SHH360 0x82660048
+// FUNCTION: SHH 0x106ce4b0 ?Expand@?$TArray@PAUIPartnerManager@@@@AAEXH@Z // FUNCTION: SHH360 0x82660048
 // FUNCTION: SHH 0x106ce550 ?MoveToNewBuffer@?$TArray@PAUIPartnerManager@@@@AAEXXZ // FUNCTION: SHH360 0x8265f098
 // FUNCTION: SHH 0x106cf860 ?SetAllocLength@?$TArray@PAUIPartnerManager@@@@QAEXH@Z // FUNCTION: SHH360 0x8265f130
 // FUNCTION: SHH 0x106cfa10 ?Allocate@?$TArray@PAUIPartnerManager@@@@CAPAPAUIPartnerManager@@H@Z // FUNCTION: SHH360 0x8265e6b0
@@ -606,7 +606,7 @@ template void opt::Destroy<TPartnerCheckpointInfo*>(TPartnerCheckpointInfo*, TPa
 template bool TArray<TPartnerCheckpointInfo>::Remove(int);
 // FUNCTION: SHH 0x106cfad0 ?Erase@?$TArray@UTPartnerCheckpointInfo@@@@QAEXPAUTPartnerCheckpointInfo@@0@Z // FUNCTION: SHH360 0x826600f0
 template void TArray<TPartnerCheckpointInfo>::Erase(TPartnerCheckpointInfo*, TPartnerCheckpointInfo*);
-// FUNCTION: SHH 0x106cfbb0 ?Expand@?$TArray@UTPartnerCheckpointInfo@@@@AAEXH@Z // STUB: SHH360 0x82661978
+// FUNCTION: SHH 0x106cfbb0 ?Expand@?$TArray@UTPartnerCheckpointInfo@@@@AAEXH@Z // FUNCTION: SHH360 0x82661978
 template void TArray<TPartnerCheckpointInfo>::Expand(int);
 // FUNCTION: SHH 0x106cff00 ?Allocate@?$TArray@UTPartnerCheckpointInfo@@@@CAPAUTPartnerCheckpointInfo@@H@Z // FUNCTION: SHH360 0x8265e728
 template TPartnerCheckpointInfo* TArray<TPartnerCheckpointInfo>::Allocate(int);
@@ -672,7 +672,7 @@ template void TArray<TPartnerCheckpointInfo>::SetAllocLength(int);
 // FUNCTION: SHH 0x106d0000 ?CreateInstance@?$TScriptDefTemplate@UIPartnerManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8265e230
 // FUNCTION: SHH 0x106d0180 ?GetTypeInfo@?$TScriptDefTemplate@UIPartnerManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8265e7c0
 // FUNCTION: SHH 0x106d01b0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPartnerManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826612d8
-// FUNCTION: SHH 0x106d0350 ??_E?$TScriptDefTemplate@UIPartnerManager@@@@UAEPAXI@Z // STUB: SHH360 0x8265e308
+// FUNCTION: SHH 0x106d0350 ??_E?$TScriptDefTemplate@UIPartnerManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8265e308
 
 // FUNCTION: SHH 0x106cda10 ??_EIPartnerManager@@UAEPAXI@Z // FUNCTION: SHH360 0x82661a38
 // FUNCTION: SHH 0x106cf4f0 ??_E?$TPropertyTemplateBase@U?$TProperty_GroupList@UTPartnerCheckpointInfo@@@@UTPartnerCheckpointInfo@@UTProperty_GroupInterface@@PAU2@@@UAEPAXI@Z // FUNCTION: SHH360 0x82660920

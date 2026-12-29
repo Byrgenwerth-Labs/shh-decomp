@@ -395,7 +395,7 @@ int TTargetFinder::GetTarget() const // FUNCTION: SHH 0x106eb5a0 // FUNCTION: SH
 	return m_idTarget;
 }
 
-void TTargetFinder::Tick(float elapsed) // FUNCTION: SHH 0x106eb610 // STUB: SHH360 0x826734d8
+void TTargetFinder::Tick(float elapsed) // FUNCTION: SHH 0x106eb610 // FUNCTION: SHH360 0x826734d8
 {
 	if (m_pMe->AI() && m_pMe->GetAI()->GetBrain()->Get_TargetObject() != 0)
 	{
@@ -415,7 +415,7 @@ template int TArray<TGTargetProspect>::Add(TGTargetProspect const&);
 template bool TArray<TGTargetProspect>::Remove(int);
 // FUNCTION: SHH 0x106ebfe0 ?Erase@?$TArray@UTGTargetProspect@@@@QAEXPAUTGTargetProspect@@0@Z // FUNCTION: SHH360 0x82673930
 template void TArray<TGTargetProspect>::Erase(TGTargetProspect*, TGTargetProspect*);
-// FUNCTION: SHH 0x106ec100 ?Expand@?$TArray@UTGTargetProspect@@@@AAEXH@Z // STUB: SHH360 0x82673f00
+// FUNCTION: SHH 0x106ec100 ?Expand@?$TArray@UTGTargetProspect@@@@AAEXH@Z // FUNCTION: SHH360 0x82673f00
 template void TArray<TGTargetProspect>::Expand(int);
 // FUNCTION: SHH 0x106ec1a0 ?MoveToNewBuffer@?$TArray@UTGTargetProspect@@@@AAEXXZ // FUNCTION: SHH360 0x82673ca8
 template void TArray<TGTargetProspect>::MoveToNewBuffer();

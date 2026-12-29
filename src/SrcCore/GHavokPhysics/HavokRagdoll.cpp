@@ -493,7 +493,7 @@ void physics::TRagdoll::InitSkel() // FUNCTION: SHH 0x10f99200 // FUNCTION: SHH3
 
 }
 
-int physics::TRagdoll::GetRagdollBoneByName(const TIDString& name) // FUNCTION: SHH 0x10f99260 // STUB: SHH360 0x829c2ef8
+int physics::TRagdoll::GetRagdollBoneByName(const TIDString& name) // FUNCTION: SHH 0x10f99260 // FUNCTION: SHH360 0x829c2ef8
 {
 	for (unsigned int i = 0; i < (unsigned int)m_RagdollInstance->m_skeleton->m_numBones; ++i)
 	{
@@ -563,7 +563,7 @@ bool physics::TRagdoll::FreezeTranslationOfRagdollBone(const TIDString& boneName
 
 }
 
-hkpRigidBody* physics::TRagdoll::GetRidigBodyByBoneName(const TIDString& boneName) // FUNCTION: SHH 0x10f996b0 // STUB: SHH360 0x829c3380
+hkpRigidBody* physics::TRagdoll::GetRidigBodyByBoneName(const TIDString& boneName) // FUNCTION: SHH 0x10f996b0 // FUNCTION: SHH360 0x829c3380
 {
 	for (int i = 0; i < m_RagdollInstance->m_skeleton->m_numBones; ++i)
 	{

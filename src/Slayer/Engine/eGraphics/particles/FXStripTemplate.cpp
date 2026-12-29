@@ -373,9 +373,9 @@ void TFXStripTemplate::ResourceFree(void* pData) // FUNCTION: SHH 0x1101d680 // 
 // FUNCTION: SHH 0x1101e030 ?Add@?$TArray@UTStripFXSineWave@@@@QAEXABU1@@Z // The range Add helper's inline stack frame differs. // FUNCTION: SHH360 0x82847f50
 // FUNCTION: SHH 0x1101e0c0 ?Add@?$TArray@UTStripFXSineWave@@@@QAEHABUTStripFXSineWave@@@Z // FUNCTION: SHH360 0x82847b78
 // FUNCTION: SHH 0x1101e270 ?Erase@?$TArray@UTStripFXSineWave@@@@QAEXPAUTStripFXSineWave@@0@Z // FUNCTION: SHH360 0x82846c98
-// FUNCTION: SHH 0x1101e390 ?Expand@?$TArray@U?$TResource@UTRndTexture@@@@@@AAEXH@Z // STUB: SHH360 0x82847958
+// FUNCTION: SHH 0x1101e390 ?Expand@?$TArray@U?$TResource@UTRndTexture@@@@@@AAEXH@Z // FUNCTION: SHH360 0x82847958
 // FUNCTION: SHH 0x1101e430 ?MoveToNewBuffer@?$TArray@U?$TResource@UTRndTexture@@@@@@AAEXXZ // FUNCTION: SHH360 0x828472c8
-// FUNCTION: SHH 0x1101e500 ?Expand@?$TArray@UTStripFXSineWave@@@@AAEXH@Z // STUB: SHH360 0x82847a18
+// FUNCTION: SHH 0x1101e500 ?Expand@?$TArray@UTStripFXSineWave@@@@AAEXH@Z // FUNCTION: SHH360 0x82847a18
 // FUNCTION: SHH 0x1101e5a0 ?MoveToNewBuffer@?$TArray@UTStripFXSineWave@@@@AAEXXZ // FUNCTION: SHH360 0x82847360
 // FUNCTION: SHH 0x1101e6a0 ??$Add@PBUTStripFXSineWave@@@?$TArray@UTStripFXSineWave@@@@QAEXPBUTStripFXSineWave@@0@Z // FUNCTION: SHH360 0x82847c98
 // FUNCTION: SHH 0x1101e6e0 ?SetAllocLength@?$TArray@U?$TResource@UTRndTexture@@@@@@QAEXH@Z // FUNCTION: SHH360 0x82847420

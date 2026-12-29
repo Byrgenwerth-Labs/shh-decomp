@@ -474,7 +474,7 @@ template void TArray<TCamComGrapple::TBehavior*>::Sort(int (__cdecl*)(TCamComGra
 
 // FUNCTION: SHH 0x10d284a0 ?Sort@?$TArray@PAUTBehavior@TCamComGrapple@@@@QAEXHHP6AHPBQAUTBehavior@TCamComGrapple@@0@Z@Z // FUNCTION: SHH360 0x82a76808
 template void TArray<TCamComGrapple::TBehavior*>::Sort(int, int, int (__cdecl*)(TCamComGrapple::TBehavior* const*, TCamComGrapple::TBehavior* const*));
-// FUNCTION: SHH 0x10d285b0 ?Expand@?$TArray@PAUTBehavior@TCamComGrapple@@@@AAEXH@Z // STUB: SHH360 0x82a78560
+// FUNCTION: SHH 0x10d285b0 ?Expand@?$TArray@PAUTBehavior@TCamComGrapple@@@@AAEXH@Z // FUNCTION: SHH360 0x82a78560
 template void TArray<TCamComGrapple::TBehavior*>::Expand(int);
 // FUNCTION: SHH 0x10d28650 ?MoveToNewBuffer@?$TArray@PAUTBehavior@TCamComGrapple@@@@AAEXXZ // FUNCTION: SHH360 0x82a77d00
 template void TArray<TCamComGrapple::TBehavior*>::MoveToNewBuffer();
@@ -499,7 +499,7 @@ template void TArray<TCamComGrapple::TBehavior>::OnHeapReset();
 template int TArray<TCamComGrapple::TBehavior>::Add(TCamComGrapple::TBehavior const&);
 // FUNCTION: SHH 0x10d281a0 ?At@?$TArray@UTBehavior@TCamComGrapple@@@@QAEAAUTBehavior@TCamComGrapple@@H@Z // FUNCTION: SHH360 0x82a766d8
 
-// FUNCTION: SHH 0x10d28290 ?Expand@?$TArray@UTBehavior@TCamComGrapple@@@@AAEXH@Z // STUB: SHH360 0x82a78f10
+// FUNCTION: SHH 0x10d28290 ?Expand@?$TArray@UTBehavior@TCamComGrapple@@@@AAEXH@Z // FUNCTION: SHH360 0x82a78f10
 template void TArray<TCamComGrapple::TBehavior>::Expand(int);
 // FUNCTION: SHH 0x10d28330 ?MoveToNewBuffer@?$TArray@UTBehavior@TCamComGrapple@@@@AAEXXZ // FUNCTION: SHH360 0x82a78798
 template void TArray<TCamComGrapple::TBehavior>::MoveToNewBuffer();

@@ -100,7 +100,7 @@ void TVariableDefinition::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: S
 
 
 
-bool TVariableDefinition::IsValid() const // FUNCTION: SHH 0x102532d0 // STUB: SHH360 0x82347238
+bool TVariableDefinition::IsValid() const // FUNCTION: SHH 0x102532d0 // FUNCTION: SHH360 0x82347238
 {
 	if (m_name.ToUlong() == 0)
 		return false;
@@ -140,9 +140,9 @@ const char* TVariableDefinition::VarTypeEnumToName(EVariableType eType) // FUNCT
 
 	return "";
 }
-// FUNCTION: SHH 0x10253600 ??$XML_Attr@M@TXMLPropertyFormatter@@QAE_NPBDAAM@Z // STUB: SHH360 0x823478d0
+// FUNCTION: SHH 0x10253600 ??$XML_Attr@M@TXMLPropertyFormatter@@QAE_NPBDAAM@Z // FUNCTION: SHH360 0x823478d0
 template bool TXMLPropertyFormatter::XML_Attr<float>(char const*, float&);
-// FUNCTION: SHH 0x10253780 ??$XML_Attr@H@TXMLPropertyFormatter@@QAE_NPBDAAH@Z // STUB: SHH360 0x823479c8
+// FUNCTION: SHH 0x10253780 ??$XML_Attr@H@TXMLPropertyFormatter@@QAE_NPBDAAH@Z // FUNCTION: SHH360 0x823479c8
 template bool TXMLPropertyFormatter::XML_Attr<int>(char const*, int&);
 // FUNCTION: SHH 0x10253900 ??$XML_Attr@M@TXMLPropertyTextStreamReader@@QAE_NAAUTXMLPropertyFormatter@@PBDAAM@Z // FUNCTION: SHH360 0x823474c8
 template bool TXMLPropertyTextStreamReader::XML_Attr<float>(TXMLPropertyFormatter&, char const*, float&);

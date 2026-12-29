@@ -38,7 +38,7 @@ static const char* pProfilerDesc[PROFILER_MAX + 1] =
 
 
 
-INSTANCE_IMPLEMENT(IActiveCharacterProfileManager, IEntity) // FUNCTION: SHH 0x10575640 // FUNCTION: SHH 0x10575650 // FUNCTION: SHH 0x10575660 // FUNCTION: SHH 0x10575670 // FUNCTION: SHH 0x10575680 // FUNCTION: SHH360 0x82571c20 // FUNCTION: SHH360 0x82571c30 // FUNCTION: SHH360 0x82571c40 // FUNCTION: SHH360 0x82571c48 // STUB: SHH360 0x82571c58
+INSTANCE_IMPLEMENT(IActiveCharacterProfileManager, IEntity) // FUNCTION: SHH 0x10575640 // FUNCTION: SHH 0x10575650 // FUNCTION: SHH 0x10575660 // FUNCTION: SHH 0x10575670 // FUNCTION: SHH 0x10575680 // FUNCTION: SHH360 0x82571c20 // FUNCTION: SHH360 0x82571c30 // FUNCTION: SHH360 0x82571c40 // FUNCTION: SHH360 0x82571c48 // FUNCTION: SHH360 0x82571c58
 
 IActiveCharacterProfileManager::IActiveCharacterProfileManager() // FUNCTION: SHH 0x105756c0 // FUNCTION: SHH360 0x825727e0
 {
@@ -108,12 +108,12 @@ TCharacterProfile::TCharacterProfile(ICharacter* pCharacter) // FUNCTION: SHH 0x
 
 
 
-void TCharacterProfile::Init() // FUNCTION: SHH 0x10575ab0 // STUB: SHH360 0x82572f70
+void TCharacterProfile::Init() // FUNCTION: SHH 0x10575ab0 // FUNCTION: SHH360 0x82572f70
 {
 	static_cast<IActiveCharacterProfileManager*>(IActiveCharacterProfileManager::GetSingleton())->Add(this);
 }
 
-TCharacterProfile::~TCharacterProfile() // FUNCTION: SHH 0x10575ad0 // STUB: SHH360 0x82572ce0
+TCharacterProfile::~TCharacterProfile() // FUNCTION: SHH 0x10575ad0 // FUNCTION: SHH360 0x82572ce0
 {
 	if (IActiveCharacterProfileManager::GetSingleton())
 		static_cast<IActiveCharacterProfileManager*>(IActiveCharacterProfileManager::GetSingleton())->Remove(this);
@@ -172,7 +172,7 @@ void TCharacterProfile::End(EActiveCharacterProfiler type) { // FUNCTION: SHH 0x
 // FUNCTION: SHH 0x105765e0 ??_E?$TArray@PAUTCharacterProfile@@@@UAEPAXI@Z
 // FUNCTION: SHH 0x10576620 ?At@?$TArray@PAUTCharacterProfile@@@@QAEAAPAUTCharacterProfile@@H@Z // FUNCTION: SHH360 0x825721a8
 // FUNCTION: SHH 0x10576710 ?Erase@?$TArray@PAUTCharacterProfile@@@@QAEXPAPAUTCharacterProfile@@0@Z // FUNCTION: SHH360 0x82572590
-// FUNCTION: SHH 0x105767f0 ?Expand@?$TArray@PAUTCharacterProfile@@@@AAEXH@Z // STUB: SHH360 0x82572ae8
+// FUNCTION: SHH 0x105767f0 ?Expand@?$TArray@PAUTCharacterProfile@@@@AAEXH@Z // FUNCTION: SHH360 0x82572ae8
 // FUNCTION: SHH 0x10576890 ?MoveToNewBuffer@?$TArray@PAUTCharacterProfile@@@@AAEXXZ // FUNCTION: SHH360 0x82572638
 // FUNCTION: SHH 0x10576940 ?SetAllocLength@?$TArray@PAUTCharacterProfile@@@@QAEXH@Z // FUNCTION: SHH360 0x825726c8
 // FUNCTION: SHH 0x10576af0 ?Allocate@?$TArray@PAUTCharacterProfile@@@@CAPAPAUTCharacterProfile@@H@Z // FUNCTION: SHH360 0x82572230
@@ -197,4 +197,4 @@ template IInstance* TScriptDefTemplate<IActiveCharacterProfileManager>::CreateIn
 template TTypeInfoPrim TScriptDefTemplate<IActiveCharacterProfileManager>::GetTypeInfo();
 // FUNCTION: SHH 0x10576cf0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIActiveCharacterProfileManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82572990
 template IInstance* TScriptDefTemplate<IActiveCharacterProfileManager>::CreateDefaultInstance();
-// FUNCTION: SHH 0x10576e90 ??_G?$TScriptDefTemplate@UIActiveCharacterProfileManager@@@@UAEPAXI@Z // STUB: SHH360 0x825720f0
+// FUNCTION: SHH 0x10576e90 ??_G?$TScriptDefTemplate@UIActiveCharacterProfileManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825720f0

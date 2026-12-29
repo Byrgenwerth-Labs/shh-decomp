@@ -65,7 +65,7 @@ template int TArray<TMovieMesh>::Add(TMovieMesh const&);
 template bool TArray<TMovieMesh>::Remove(int);
 // FUNCTION: SHH 0x10379e50 ?Erase@?$TArray@UTMovieMesh@@@@QAEXPAUTMovieMesh@@0@Z // FUNCTION: SHH360 0x8241e890
 template void TArray<TMovieMesh>::Erase(TMovieMesh*, TMovieMesh*);
-// FUNCTION: SHH 0x10379f40 ?Expand@?$TArray@UTMovieMesh@@@@AAEXH@Z // STUB: SHH360 0x8241ee48
+// FUNCTION: SHH 0x10379f40 ?Expand@?$TArray@UTMovieMesh@@@@AAEXH@Z // FUNCTION: SHH360 0x8241ee48
 template void TArray<TMovieMesh>::Expand(int);
 // FUNCTION: SHH 0x10379fe0 ?MoveToNewBuffer@?$TArray@UTMovieMesh@@@@AAEXXZ // FUNCTION: SHH360 0x8241eca0
 template void TArray<TMovieMesh>::MoveToNewBuffer();
@@ -124,7 +124,7 @@ template TProperty_GroupList<TMovieMesh>* rtti_cast<TProperty_GroupList<TMovieMe
 // FUNCTION: SHH 0x10379800 ??_E?$TProperty_GroupList@UTMovieMesh@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8241cf68
 // FUNCTION: SHH 0x10378600 ??_E?$TArray@UTLineEntry@TMovieSubtitleManager@@@@UAEPAXI@Z
 
-INSTANCE_IMPLEMENT(IMovieTrigger, ITrigger) // FUNCTION: SHH 0x10373910 // FUNCTION: SHH 0x10373920 // FUNCTION: SHH 0x10373930 // FUNCTION: SHH 0x10373940 // FUNCTION: SHH 0x10373950 // FUNCTION: SHH360 0x8241a460 // FUNCTION: SHH360 0x8241a470 // FUNCTION: SHH360 0x8241a480 // FUNCTION: SHH360 0x8241a488 // STUB: SHH360 0x8241a498
+INSTANCE_IMPLEMENT(IMovieTrigger, ITrigger) // FUNCTION: SHH 0x10373910 // FUNCTION: SHH 0x10373920 // FUNCTION: SHH 0x10373930 // FUNCTION: SHH 0x10373940 // FUNCTION: SHH 0x10373950 // FUNCTION: SHH360 0x8241a460 // FUNCTION: SHH360 0x8241a470 // FUNCTION: SHH360 0x8241a480 // FUNCTION: SHH360 0x8241a488 // FUNCTION: SHH360 0x8241a498
 
 TMovieMesh::TMovieMesh() // FUNCTION: SHH 0x10373990 // FUNCTION: SHH360 0x8241d028
 {
@@ -216,7 +216,7 @@ bool TMovieMesh::Setup() // FUNCTION: SHH 0x10373d80 // STUB: SHH360 0x8241be68
 	return true;
 }
 
-IMovieTrigger::IMovieTrigger() // FUNCTION: SHH 0x10374340 // STUB: SHH360 0x8241e238
+IMovieTrigger::IMovieTrigger() // FUNCTION: SHH 0x10374340 // FUNCTION: SHH360 0x8241e238
 	: m_pMovieInterface(0)
 	, m_pTriggerWhenFinished(0)
 	, m_firstFrame(1)
@@ -795,7 +795,7 @@ void TMovieMesh::SlayEd_QueryDrawInfo() // FUNCTION: SHH 0x10373a60 // STUB: SHH
 		m_dMeshNameList.Add("None");
 }
 
-void IMovieTrigger::ReceiveMessage(TTriggerMessage* pMessage) // FUNCTION: SHH 0x10374a00 // STUB: SHH360 0x8241d4f8
+void IMovieTrigger::ReceiveMessage(TTriggerMessage* pMessage) // FUNCTION: SHH 0x10374a00 // FUNCTION: SHH360 0x8241d4f8
 {
 	if (pMessage->m_tag == TIDStringLiteral("PlayMovie"))
 	{
@@ -922,7 +922,7 @@ void IMovieTrigger::SlayEd_QueryDrawInfo(TArray<TInstRenderData *>& dList) // FU
 // FUNCTION: SHH 0x1037a3a0 ?CreateInstance@?$TScriptDefTemplate@UIMovieTrigger@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8241a730
 // FUNCTION: SHH 0x1037a520 ?GetTypeInfo@?$TScriptDefTemplate@UIMovieTrigger@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8241b2f0
 // FUNCTION: SHH 0x1037a550 ?CreateDefaultInstance@?$TScriptDefTemplate@UIMovieTrigger@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8241e5c0
-// FUNCTION: SHH 0x1037a6f0 ??_E?$TScriptDefTemplate@UIMovieTrigger@@@@UAEPAXI@Z // STUB: SHH360 0x8241a808
+// FUNCTION: SHH 0x1037a6f0 ??_E?$TScriptDefTemplate@UIMovieTrigger@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8241a808
 // FUNCTION: SHH 0x10378930 ??$Prop_AddGrpList__@UTMovieMesh@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTMovieMesh@@@@FG0H@Z // STUB: SHH360 0x8241f080
 // FUNCTION: SHH 0x10378c70 ??1TMovieMesh@@QAE@XZ
 // FUNCTION: SHH 0x10379840 ??4TMovieMesh@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8241e728

@@ -47,7 +47,7 @@ struct TRndMemImageLocalPointer
 };
 
 
-void TRndMemImage::Init() // FUNCTION: SHH 0x1114fdb0 // STUB: SHH360 0x8296e060
+void TRndMemImage::Init() // FUNCTION: SHH 0x1114fdb0 // FUNCTION: SHH360 0x8296e060
 {
 	s_pNumVTablePointers[RND_MEMIMAGECLASS_NONE] = 0;
 	s_ppVTablePointers[RND_MEMIMAGECLASS_NONE] = 0;
@@ -158,7 +158,7 @@ unsigned int TRndMemImage::GetAllocationGroupSize(unsigned int allocationGroupID
 
 
 
-void TRndMemImage::LoadAndInitAllocationGroup(TArchive& archive, unsigned int allocationGroupID, void* pData, unsigned int archivePos) // FUNCTION: SHH 0x11150410 // STUB: SHH360 0x8296e278
+void TRndMemImage::LoadAndInitAllocationGroup(TArchive& archive, unsigned int allocationGroupID, void* pData, unsigned int archivePos) // FUNCTION: SHH 0x11150410 // FUNCTION: SHH360 0x8296e278
 {
 	ASSERTMSG(allocationGroupID < m_pHeader->m_numAllocationGroups, "Invalid allocation group ID");
 

@@ -299,7 +299,7 @@ void scripting::TScriptCharacter::AI_MultSquadConfidence(float change) // FUNCTI
 	}
 }
 
-void scripting::TScriptCharacter::AI_OfferDialog(char* szType) // FUNCTION: SHH 0x1059ca70 // STUB: SHH360 0x8258c1e8
+void scripting::TScriptCharacter::AI_OfferDialog(char* szType) // FUNCTION: SHH 0x1059ca70 // FUNCTION: SHH360 0x8258c1e8
 {
 	m_owner->PlayDialogLine(szType, 0, false, false, 0);
 }
@@ -688,7 +688,7 @@ bool scripting::TScriptCharacter::AI_GetFacingDirWorld(TVector& dir, float* pfTu
 
 
 
-bool scripting::TScriptCharacter::AI_GetMovementDirection(TVector& dir) // FUNCTION: SHH 0x1059d7e0 // STUB: SHH360 0x8258c8e8
+bool scripting::TScriptCharacter::AI_GetMovementDirection(TVector& dir) // FUNCTION: SHH 0x1059d7e0 // FUNCTION: SHH360 0x8258c8e8
 {
 	ICharacter* pChar = m_owner;
 
@@ -853,7 +853,7 @@ void scripting::TScriptCharacter::AI_PressRightStickLocal(const TVector& dir, fl
 	m_owner->GetAI()->PressStickSecondary(v.x, v.z);
 }
 
-const TIDString& scripting::TScriptCharacter::AI_GetInterestPointType() // FUNCTION: SHH 0x1059e3d0 // STUB: SHH360 0x8258e360
+const TIDString& scripting::TScriptCharacter::AI_GetInterestPointType() // FUNCTION: SHH 0x1059e3d0 // FUNCTION: SHH360 0x8258e360
 {
 
 
@@ -891,7 +891,7 @@ int scripting::TScriptCharacter::AI_GetTargetCharClass() // FUNCTION: SHH 0x1059
 }
 
 
-void scripting::TScriptCharacter::AI_GetFacingToTarget(TVector& facing) // FUNCTION: SHH 0x1059e540 // STUB: SHH360 0x8258e410
+void scripting::TScriptCharacter::AI_GetFacingToTarget(TVector& facing) // FUNCTION: SHH 0x1059e540 // FUNCTION: SHH360 0x8258e410
 {
 	TAI* pAI = m_owner->AI();
 	if (pAI)
@@ -904,7 +904,7 @@ void scripting::TScriptCharacter::AI_GetFacingToTarget(TVector& facing) // FUNCT
 	}
 }
 
-void scripting::TScriptCharacter::AI_GetFacingToAimPosition(TVector& facing) // FUNCTION: SHH 0x1059e5f0 // STUB: SHH360 0x8258e4e0
+void scripting::TScriptCharacter::AI_GetFacingToAimPosition(TVector& facing) // FUNCTION: SHH 0x1059e5f0 // FUNCTION: SHH360 0x8258e4e0
 {
 	TAI* pAI = m_owner->AI();
 
@@ -950,7 +950,7 @@ void scripting::TScriptCharacter::AI_GetFacingToObjectByID(int id, TVector& faci
 
 
 
-void scripting::TScriptCharacter::AI_GetPositionOfTarget(TVector& position) // FUNCTION: SHH 0x1059e8e0 // STUB: SHH360 0x8258cdf8
+void scripting::TScriptCharacter::AI_GetPositionOfTarget(TVector& position) // FUNCTION: SHH 0x1059e8e0 // FUNCTION: SHH360 0x8258cdf8
 {
 	TAI* pAI = m_owner->AI();
 	if (pAI)
@@ -966,7 +966,7 @@ void scripting::TScriptCharacter::AI_GetPositionOfTarget(TVector& position) // F
 	}
 }
 
-void scripting::TScriptCharacter::AI_GetAngleToTarget(float& angleDegs) // FUNCTION: SHH 0x1059e980 // STUB: SHH360 0x8258f388
+void scripting::TScriptCharacter::AI_GetAngleToTarget(float& angleDegs) // FUNCTION: SHH 0x1059e980 // FUNCTION: SHH360 0x8258f388
 {
 	TAI* pAI = m_owner->AI();
 	if (pAI)
@@ -1006,7 +1006,7 @@ bool scripting::TScriptCharacter::AI_SafeToShoot() // FUNCTION: SHH 0x1059eb70 /
 	return TAIActionAttack::SafeToAttack(m_owner->GetAI(), 0);
 }
 
-void scripting::TScriptCharacter::AI_DisallowFightOwnership(float fSeconds) // FUNCTION: SHH 0x1059eba0 // STUB: SHH360 0x8258cf40
+void scripting::TScriptCharacter::AI_DisallowFightOwnership(float fSeconds) // FUNCTION: SHH 0x1059eba0 // FUNCTION: SHH360 0x8258cf40
 {
 	TAI* pAI = m_owner->AI();
 	if (pAI)
@@ -1109,7 +1109,7 @@ bool scripting::TScriptCharacter::AI_IsSuppressed(float fSuppressionTimeOverride
 	return false;
 }
 
-bool scripting::TScriptCharacter::AI_IsPausedAtHint() // FUNCTION: SHH 0x1059f180 // STUB: SHH360 0x8258d060
+bool scripting::TScriptCharacter::AI_IsPausedAtHint() // FUNCTION: SHH 0x1059f180 // FUNCTION: SHH360 0x8258d060
 {
 	ICharacter* pChar = m_owner;
 	if (pChar->AI())
@@ -1412,13 +1412,13 @@ template int TArray<TAICounterRule>::Add(TAICounterRule const&);
 template int TArray<TAIBranch*>::Add(TAIBranch* const&);
 // FUNCTION: SHH 0x105a1230 ?At@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QBEABU?$IInstancePtr@UICharacter@@@@H@Z // FUNCTION: SHH360 0x8258d4e8
 template IInstancePtr<ICharacter> const& TArray<IInstancePtr<ICharacter> >::At(int)const ;
-// FUNCTION: SHH 0x105a1320 ?Expand@?$TArray@UTAICounterRule@@@@AAEXH@Z // STUB: SHH360 0x8258ff28
+// FUNCTION: SHH 0x105a1320 ?Expand@?$TArray@UTAICounterRule@@@@AAEXH@Z // FUNCTION: SHH360 0x8258ff28
 template void TArray<TAICounterRule>::Expand(int);
 // FUNCTION: SHH 0x105a13c0 ?MoveToNewBuffer@?$TArray@UTAICounterRule@@@@AAEXXZ // FUNCTION: SHH360 0x8258fbe0
 template void TArray<TAICounterRule>::MoveToNewBuffer();
 // FUNCTION: SHH 0x105a1440 ?At@?$TArray@UTSequenceMapping@scripting@@@@QBEABUTSequenceMapping@scripting@@H@Z // FUNCTION: SHH360 0x8258d578
 template scripting::TSequenceMapping const& TArray<scripting::TSequenceMapping>::At(int)const ;
-// FUNCTION: SHH 0x105a1530 ?Expand@?$TArray@PAUTAIBranch@@@@AAEXH@Z // STUB: SHH360 0x8258fc80
+// FUNCTION: SHH 0x105a1530 ?Expand@?$TArray@PAUTAIBranch@@@@AAEXH@Z // FUNCTION: SHH360 0x8258fc80
 template void TArray<TAIBranch*>::Expand(int);
 // FUNCTION: SHH 0x105a15d0 ?MoveToNewBuffer@?$TArray@PAUTAIBranch@@@@AAEXXZ // FUNCTION: SHH360 0x8258f8e0
 template void TArray<TAIBranch*>::MoveToNewBuffer();

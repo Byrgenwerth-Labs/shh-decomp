@@ -152,7 +152,7 @@ bool scripting::TScriptCharacter::Mesh_RenderLink(const TIDString& name) // FUNC
 	return true;
 }
 
-bool scripting::TScriptCharacter::Mesh_RenderUnlink(const TIDString& name) // FUNCTION: SHH 0x105c5340 // STUB: SHH360 0x825a8c90
+bool scripting::TScriptCharacter::Mesh_RenderUnlink(const TIDString& name) // FUNCTION: SHH 0x105c5340 // FUNCTION: SHH360 0x825a8c90
 {
 	static TIDString id_shadow = TIDStringLiteral("shadow");
 	ASSERTMSG(name!=id_shadow, TErrorString("Should not 'renderlink' on the shadow mesh, as this is not conventionally renderable!"));
@@ -384,7 +384,7 @@ void scripting::TScriptCharacter::IMS_LinkedMeshAnimation(const char* MountName,
 	}
 }
 
-void scripting::TScriptCharacter::IMS_ClearIMS() // FUNCTION: SHH 0x105c6250 ?IMS_ClearIMS@TScriptCharacter@scripting@@QAEXXZ // STUB: SHH360 0x825a8008
+void scripting::TScriptCharacter::IMS_ClearIMS() // FUNCTION: SHH 0x105c6250 ?IMS_ClearIMS@TScriptCharacter@scripting@@QAEXXZ // FUNCTION: SHH360 0x825a8008
 {
 	IInteractiveMesh* unk1 = m_owner->GetInteractiveMesh();
 	if (unk1)
@@ -762,7 +762,7 @@ template void TArray<IDynamicMesh*>::OnHeapReset();
 // FUNCTION: SHH 0x105c8020 ??_G?$TArray@PAUIDynamicMesh@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825a9678
 // FUNCTION: SHH 0x105c8060 ?At@?$TArray@UIMSChoice@scripting@@@@QAEAAUIMSChoice@scripting@@H@Z // FUNCTION: SHH360 0x825a8840
 template scripting::IMSChoice& TArray<scripting::IMSChoice>::At(int);
-// FUNCTION: SHH 0x105c8150 ?Expand@?$TArray@UIMSChoice@scripting@@@@AAEXH@Z // STUB: SHH360 0x825a9ae0
+// FUNCTION: SHH 0x105c8150 ?Expand@?$TArray@UIMSChoice@scripting@@@@AAEXH@Z // FUNCTION: SHH360 0x825a9ae0
 template void TArray<scripting::IMSChoice>::Expand(int);
 // FUNCTION: SHH 0x105c81f0 ?MoveToNewBuffer@?$TArray@UIMSChoice@scripting@@@@AAEXXZ // FUNCTION: SHH360 0x825a9970
 template void TArray<scripting::IMSChoice>::MoveToNewBuffer();

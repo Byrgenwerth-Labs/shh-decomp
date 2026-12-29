@@ -11,7 +11,7 @@ namespace
 }
 #include "RndClothMesh.h"
 #include <new>
-TRndMeshStatic::TRndMeshStatic() // FUNCTION: SHH 0x110495a0 // STUB: SHH360 0x82868d08
+TRndMeshStatic::TRndMeshStatic() // FUNCTION: SHH 0x110495a0 // FUNCTION: SHH360 0x82868d08
 {
 	SetRenderableType(RND_RENDERABLE_MESH);
 
@@ -20,13 +20,13 @@ TRndMeshStatic::TRndMeshStatic() // FUNCTION: SHH 0x110495a0 // STUB: SHH360 0x8
 #include "RndModel.h"
 
 
-TRndMeshStatic::~TRndMeshStatic() // FUNCTION: SHH 0x11049630 // STUB: SHH360 0x82868dc0
+TRndMeshStatic::~TRndMeshStatic() // FUNCTION: SHH 0x11049630 // FUNCTION: SHH360 0x82868dc0
 {
 }
 
 
 
-bool TRndMeshStatic::IsCurrentlyVisibleToCamera() const // FUNCTION: SHH 0x110496c0 // STUB: SHH360 0x828668e0
+bool TRndMeshStatic::IsCurrentlyVisibleToCamera() const // FUNCTION: SHH 0x110496c0 // FUNCTION: SHH360 0x828668e0
 {
 	if (m_flags & MESH_SEPARATE_VISIBILITY)
 	{
@@ -155,14 +155,14 @@ TRndMeshRef::TRndMeshRef(const TRndMeshStatic* pMesh) // FUNCTION: SHH 0x11049ec
 
 
 
-TRndMeshRef::~TRndMeshRef() // FUNCTION: SHH 0x1104a180 // STUB: SHH360 0x828676e8
+TRndMeshRef::~TRndMeshRef() // FUNCTION: SHH 0x1104a180 // FUNCTION: SHH360 0x828676e8
 {
 	delete[] m_pGeometries;
 }
 
 
 
-bool TRndMeshRef::IsCurrentlyVisibleToCamera() const // FUNCTION: SHH 0x1104a230 // STUB: SHH360 0x82866980
+bool TRndMeshRef::IsCurrentlyVisibleToCamera() const // FUNCTION: SHH 0x1104a230 // FUNCTION: SHH360 0x82866980
 {
 	TRndSMData mask(0);
 	mask.SetBit(PC_CURRENT_CAMERA);
@@ -227,7 +227,7 @@ TResource<TRndMaterial>& TRndMesh::GetMaterial(unsigned short idx) const // FUNC
 
 
 
-void TRndMesh::SetMaterial(unsigned short idx, TResource<TRndMaterial>& pMaterial) // FUNCTION: SHH 0x1104a660 // STUB: SHH360 0x82867850
+void TRndMesh::SetMaterial(unsigned short idx, TResource<TRndMaterial>& pMaterial) // FUNCTION: SHH 0x1104a660 // FUNCTION: SHH360 0x82867850
 {
 	ASSERTMSG(idx < m_numGeometries, TString("Invalid material index %d. The number of materials for this mesh is %d!!Trying to get out-of-range material", idx, m_numGeometries));
 	ASSERTMSG(m_pMaterials, TString("Materials is NULL for this mesh!! This mesh might not be loaded correctly!"));
@@ -244,7 +244,7 @@ void TRndMesh::SetMaterial(unsigned short idx, TResource<TRndMaterial>& pMateria
 
 
 
-TRndGeometry* TRndMesh::GetGeometry(unsigned short idx) // FUNCTION: SHH 0x1104a970 // STUB: SHH360 0x82866b18
+TRndGeometry* TRndMesh::GetGeometry(unsigned short idx) // FUNCTION: SHH 0x1104a970 // FUNCTION: SHH360 0x82866b18
 {
 	ASSERTMSG(idx < m_numGeometries, TString("Invalid geometry index %d. The number of geometries for this mesh is %d!!Trying to get out-of-range geometry", idx, m_numGeometries));
 	ASSERTMSG(m_pGeometries, TString("Geometry is NULL for this mesh!! This mesh might not be loaded correctly!"));
@@ -253,7 +253,7 @@ TRndGeometry* TRndMesh::GetGeometry(unsigned short idx) // FUNCTION: SHH 0x1104a
 
 
 
-const TRndGeometry* TRndMesh::GetGeometry(unsigned short idx) const // FUNCTION: SHH 0x1104ab20 // STUB: SHH360 0x82866c28
+const TRndGeometry* TRndMesh::GetGeometry(unsigned short idx) const // FUNCTION: SHH 0x1104ab20 // FUNCTION: SHH360 0x82866c28
 {
 	ASSERTMSG(idx < m_numGeometries, TString("Invalid geometry index %d. The number of geometries for this mesh is %d!!Trying to get out-of-range geometry", idx, m_numGeometries));
 	ASSERTMSG(m_pGeometries, TString("Geometry is NULL for this mesh!! This mesh might not be loaded correctly!"));
@@ -270,7 +270,7 @@ TRndClothMeshInterface* TRndMesh::GetClothMeshInterface() // FUNCTION: SHH 0x110
 
 
 
-void TRndMeshStatic::Render() // FUNCTION: SHH 0x1104acf0 // The material dereference helper gives the render loop a different frame. // STUB: SHH360 0x82867a68
+void TRndMeshStatic::Render() // FUNCTION: SHH 0x1104acf0 // The material dereference helper gives the render loop a different frame. // FUNCTION: SHH360 0x82867a68
 {
 	for (unsigned int i = 0; i < m_numGeometries; ++i)
 	{
@@ -281,7 +281,7 @@ void TRndMeshStatic::Render() // FUNCTION: SHH 0x1104acf0 // The material derefe
 
 
 
-void TRndMeshDynamic::Render() // FUNCTION: SHH 0x1104ad70 // The material dereference helper gives the render loop a different frame. // STUB: SHH360 0x82867af0
+void TRndMeshDynamic::Render() // FUNCTION: SHH 0x1104ad70 // The material dereference helper gives the render loop a different frame. // FUNCTION: SHH360 0x82867af0
 {
 	for (unsigned int i = 0; i < m_numGeometries; ++i)
 	{
@@ -292,7 +292,7 @@ void TRndMeshDynamic::Render() // FUNCTION: SHH 0x1104ad70 // The material deref
 
 
 
-void TRndMeshRef::Render() // FUNCTION: SHH 0x1104adf0 // STUB: SHH360 0x82867b78
+void TRndMeshRef::Render() // FUNCTION: SHH 0x1104adf0 // FUNCTION: SHH360 0x82867b78
 {
 	for (unsigned int i = 0; i < m_pTemplate->m_numGeometries; ++i)
 	{
@@ -786,7 +786,7 @@ void TRndMesh::DisableMaterialCustomization() // FUNCTION: SHH 0x1104c380 // FUN
 
 
 
-inline void TRndMesh::_CreateFromTemplate(const TRndMeshStatic* pTemplate) // FUNCTION: SHH 0x1104fad0 // STUB: SHH360 0x8286b978
+inline void TRndMesh::_CreateFromTemplate(const TRndMeshStatic* pTemplate) // FUNCTION: SHH 0x1104fad0 // FUNCTION: SHH360 0x8286b978
 {
 	m_flags = pTemplate->m_flags;
 	m_pName = const_cast<char*>(pTemplate->GetName());
@@ -1124,7 +1124,7 @@ void TRndMeshStatic::RemoveVisualHintFromMaterial(const TResource<TRndMaterial>&
 
 
 
-void TRndMeshStatic::SetReflectionPlane(TRndReflectionPlane* plane) // FUNCTION: SHH 0x1104d7a0 // STUB: SHH360 0x82867220
+void TRndMeshStatic::SetReflectionPlane(TRndReflectionPlane* plane) // FUNCTION: SHH 0x1104d7a0 // FUNCTION: SHH360 0x82867220
 {
 	m_pReflectionPlane = plane;
 	for (int i = 0; i < m_numGeometries; ++i)
@@ -1171,7 +1171,7 @@ void TRndMeshStatic::SynchronizeForMultiThreading() // FUNCTION: SHH 0x1104d810 
 
 
 
-void TRndMeshStatic::AddStateFlag(unsigned int flag, const unsigned int threadIndex) // FUNCTION: SHH 0x1104d820 // STUB: SHH360 0x82867fe0
+void TRndMeshStatic::AddStateFlag(unsigned int flag, const unsigned int threadIndex) // FUNCTION: SHH 0x1104d820 // FUNCTION: SHH360 0x82867fe0
 {
 	m_stateFlags[threadIndex] += flag;
 	for (unsigned int i = 0; i < m_numGeometries; ++i)
@@ -1183,7 +1183,7 @@ void TRndMeshStatic::AddStateFlag(unsigned int flag, const unsigned int threadIn
 
 
 
-void TRndMeshStatic::RemoveStateFlag(unsigned int flag, const unsigned int threadIndex) // FUNCTION: SHH 0x1104d8a0 // STUB: SHH360 0x82868080
+void TRndMeshStatic::RemoveStateFlag(unsigned int flag, const unsigned int threadIndex) // FUNCTION: SHH 0x1104d8a0 // FUNCTION: SHH360 0x82868080
 {
 	m_stateFlags[threadIndex] -= flag;
 	for (unsigned int i = 0; i < m_numGeometries; ++i)
@@ -1195,7 +1195,7 @@ void TRndMeshStatic::RemoveStateFlag(unsigned int flag, const unsigned int threa
 
 
 
-void TRndMeshStatic::AddAndRemoveStateFlag(unsigned int addFlag, unsigned int removeFlag, const unsigned int threadIndex) // FUNCTION: SHH 0x1104d920 // STUB: SHH360 0x82868120
+void TRndMeshStatic::AddAndRemoveStateFlag(unsigned int addFlag, unsigned int removeFlag, const unsigned int threadIndex) // FUNCTION: SHH 0x1104d920 // FUNCTION: SHH360 0x82868120
 {
 	m_stateFlags[threadIndex] -= removeFlag;
 	m_stateFlags[threadIndex] += addFlag;
@@ -1317,7 +1317,7 @@ void TRndMeshDynamic::RemoveVisualHintFromMaterial(const TResource<TRndMaterial>
 
 
 
-void TRndMeshDynamic::AddStateFlag(unsigned int flag, const unsigned int threadIndex) // FUNCTION: SHH 0x1104dd10 // STUB: SHH360 0x828684d0
+void TRndMeshDynamic::AddStateFlag(unsigned int flag, const unsigned int threadIndex) // FUNCTION: SHH 0x1104dd10 // FUNCTION: SHH360 0x828684d0
 {
 	m_stateFlags[threadIndex] += flag;
 	for (unsigned int i = 0; i < m_numGeometries; ++i)
@@ -1329,7 +1329,7 @@ void TRndMeshDynamic::AddStateFlag(unsigned int flag, const unsigned int threadI
 
 
 
-void TRndMeshDynamic::RemoveStateFlag(unsigned int flag, const unsigned int threadIndex) // FUNCTION: SHH 0x1104dd90 // STUB: SHH360 0x82868570
+void TRndMeshDynamic::RemoveStateFlag(unsigned int flag, const unsigned int threadIndex) // FUNCTION: SHH 0x1104dd90 // FUNCTION: SHH360 0x82868570
 {
 	m_stateFlags[threadIndex] -= flag;
 	for (unsigned int i = 0; i < m_numGeometries; ++i)
@@ -1341,7 +1341,7 @@ void TRndMeshDynamic::RemoveStateFlag(unsigned int flag, const unsigned int thre
 
 
 
-void TRndMeshDynamic::AddAndRemoveStateFlag(unsigned int addFlag, unsigned int removeFlag, const unsigned int threadIndex) // FUNCTION: SHH 0x1104de10 // STUB: SHH360 0x82868610
+void TRndMeshDynamic::AddAndRemoveStateFlag(unsigned int addFlag, unsigned int removeFlag, const unsigned int threadIndex) // FUNCTION: SHH 0x1104de10 // FUNCTION: SHH360 0x82868610
 {
 	m_stateFlags[threadIndex] -= removeFlag;
 	m_stateFlags[threadIndex] += addFlag;
@@ -1354,7 +1354,7 @@ void TRndMeshDynamic::AddAndRemoveStateFlag(unsigned int addFlag, unsigned int r
 
 
 
-void TRndMeshDynamic::SetReflectionPlane(TRndReflectionPlane* plane) // FUNCTION: SHH 0x1104deb0 // STUB: SHH360 0x82867430
+void TRndMeshDynamic::SetReflectionPlane(TRndReflectionPlane* plane) // FUNCTION: SHH 0x1104deb0 // FUNCTION: SHH360 0x82867430
 {
 	m_pReflectionPlane = plane;
 	for (int i = 0; i < m_numGeometries; ++i)
@@ -1527,14 +1527,14 @@ void TRndMeshRef::SynchronizeForMultiThreading() // FUNCTION: SHH 0x1104e1d0 // 
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1104f5c0 ??_GTRndMeshStatic@@UAEPAXI@Z // STUB: SHH360 0x8286ad50
+// FUNCTION: SHH 0x1104f5c0 ??_GTRndMeshStatic@@UAEPAXI@Z // FUNCTION: SHH360 0x8286ad50
 // FUNCTION: SHH 0x1104f6d0 // FUNCTION: SHH360 0x82868ee0
 // FUNCTION: SHH 0x1104f840 ??_ETRndMeshRef@@UAEPAXI@Z // FUNCTION: SHH360 0x82868f58
 // FUNCTION: SHH 0x1104f880 ??_GTRndMesh@@UAEPAXI@Z // FUNCTION: SHH360 0x82868fa8
-// FUNCTION: SHH 0x1104f970 ??_ETRndGeometry@@UAEPAXI@Z // STUB: SHH360 0x82866ec0
-// FUNCTION: SHH 0x1104fa30 ??_ETRndGeometryRef@@UAEPAXI@Z // STUB: SHH360 0x82867c48
-// FUNCTION: SHH 0x1104ff30 ??4TRndGeometry@@QAEAAU0@ABU0@@Z // STUB: SHH360 0x8286b848
-// FUNCTION: SHH 0x11050150 ??4TRndRenderable@@QAEAAU0@ABU0@@Z // STUB: SHH360 0x8286b6e8
+// FUNCTION: SHH 0x1104f970 ??_ETRndGeometry@@UAEPAXI@Z // FUNCTION: SHH360 0x82866ec0
+// FUNCTION: SHH 0x1104fa30 ??_ETRndGeometryRef@@UAEPAXI@Z // FUNCTION: SHH360 0x82867c48
+// FUNCTION: SHH 0x1104ff30 ??4TRndGeometry@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8286b848
+// FUNCTION: SHH 0x11050150 ??4TRndRenderable@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8286b6e8
 // FUNCTION: SHH 0x11050280 ??4TRndVisualHintManager@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8286a1c0
 // FUNCTION: SHH 0x110505a0 ??_ETRndMeshStatic@@WDE@AEPAXI@Z
 // FUNCTION: SHH 0x110505b0 ??_ETRndMeshDynamic@@WEA@AEPAXI@Z
@@ -1545,7 +1545,7 @@ void TRndMeshRef::SynchronizeForMultiThreading() // FUNCTION: SHH 0x1104e1d0 // 
 // FUNCTION: SHH 0x1104f8c0 ?SetParent@TRndRenderable@@QAEXPBUTRndStaticRenderable@@@Z // STUB: SHH360 0x82866740
 // FUNCTION: SHH 0x1104fa00 ??1TRndGeometryRef@@UAE@XZ
 // FUNCTION: SHH 0x11050320 ??$pool_new@UTRndClothMesh@@@@YAPAUTRndClothMesh@@XZ // FUNCTION: SHH360 0x828675d8
-// FUNCTION: SHH 0x110503d0 ??$array_pool_new@UTRndGeometry@@@@YAPAUTRndGeometry@@I@Z // STUB: SHH360 0x82867638
+// FUNCTION: SHH 0x110503d0 ??$array_pool_new@UTRndGeometry@@@@YAPAUTRndGeometry@@I@Z // FUNCTION: SHH360 0x82867638
 // FUNCTION: SHH 0x110504e0 ??$array_pool_new@U?$TResource@UTRndMaterial@@@@@@YAPAU?$TResource@UTRndMaterial@@@@I@Z // FUNCTION: SHH360 0x82868ac8
 
 #include "StdTrivialMemoryPool.h"

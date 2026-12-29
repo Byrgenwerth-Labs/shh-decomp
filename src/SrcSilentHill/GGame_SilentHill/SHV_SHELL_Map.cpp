@@ -434,7 +434,7 @@ void _UI::TUIMapScript::ToggleZoomIn() // FUNCTION: SHH 0x10d9b220 // STUB: SHH3
 		if (m_bZoomedIn) IUIManager::Instance()->DisableCursor(); else IUIManager::Instance()->EnableCursor();
 }
 
-ICurrentMap* _UI::TUIMapScript::FindMapInLevel(const TIDString& mapName) // FUNCTION: SHH 0x10d9b2a0 // STUB: SHH360 0x82acc6e8
+ICurrentMap* _UI::TUIMapScript::FindMapInLevel(const TIDString& mapName) // FUNCTION: SHH 0x10d9b2a0 // FUNCTION: SHH360 0x82acc6e8
 {
 	TArray<IObject *> dObjectList;
 	TGO::List_GetNearObject(dObjectList, TProximity(), ICurrentMap::GetClassScriptDef(), true, (unsigned int)-1, false);
@@ -707,7 +707,7 @@ float _UI::TUIMapScript::GetTimeCountdown() const // FUNCTION: SHH 0x10d9c7e0 //
 // FUNCTION: SHH 0x10d9d9b0 ?Add@?$TArray@PAUIMapNotation@@@@QAEHABQAUIMapNotation@@@Z // FUNCTION: SHH360 0x82accca0
 // FUNCTION: SHH 0x10d9dbf0 ??_E?$TArray@PAUIMapNotation@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82acc490
 // FUNCTION: SHH 0x10d9dc30 ?At@?$TArray@PAUIMapNotation@@@@QAEAAPAUIMapNotation@@H@Z // FUNCTION: SHH360 0x82acb1c8
-// FUNCTION: SHH 0x10d9dd20 ?Expand@?$TArray@PAUIMapNotation@@@@AAEXH@Z // STUB: SHH360 0x82acc970
+// FUNCTION: SHH 0x10d9dd20 ?Expand@?$TArray@PAUIMapNotation@@@@AAEXH@Z // FUNCTION: SHH360 0x82acc970
 // FUNCTION: SHH 0x10d9ddc0 ?MoveToNewBuffer@?$TArray@PAUIMapNotation@@@@AAEXXZ // FUNCTION: SHH360 0x82acc4e0
 // FUNCTION: SHH 0x10d9dee0 ?SetAllocLength@?$TArray@PAUIMapNotation@@@@QAEXH@Z // FUNCTION: SHH360 0x82acc570
 // FUNCTION: SHH 0x10d9e090 ?Allocate@?$TArray@PAUIMapNotation@@@@CAPAPAUIMapNotation@@H@Z // FUNCTION: SHH360 0x82acb250

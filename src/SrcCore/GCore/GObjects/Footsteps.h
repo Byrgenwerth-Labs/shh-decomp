@@ -56,7 +56,7 @@ struct TFootstepManager
 				TIDString mName;
 			};
 			void Init(TFootstepManager* pManager);
-			bool ContainsMaterial(const TIDString& materialName) const // FUNCTION: SHH 0x10595b20 // STUB: SHH360 0x82586640
+			bool ContainsMaterial(const TIDString& materialName) const // FUNCTION: SHH 0x10595b20 // FUNCTION: SHH360 0x82586640
 			{
 				for (int i = 0; i < m_materials.Length(); ++i)
 				{

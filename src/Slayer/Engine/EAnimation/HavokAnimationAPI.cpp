@@ -916,7 +916,7 @@ void TAnimationAPI::Skel_UpdateBoneGroup(void* hAnim, void* hBoneGroup, int bone
 }
 
 
-void TAnimationAPI::Skel_MapBones(void* instance, TResource<TRndModel>& meshModel, bool bOverrideShortcutExit) // FUNCTION: SHH 0x10fbd070 // STUB: SHH360 0x8223fa08
+void TAnimationAPI::Skel_MapBones(void* instance, TResource<TRndModel>& meshModel, bool bOverrideShortcutExit) // FUNCTION: SHH 0x10fbd070 // FUNCTION: SHH360 0x8223fa08
 {
 	ASSERTMSG(meshModel->IsSkinned(), TString("You are attepting to map bones on model %s, but this model isn't skinned!", meshModel->GetName()));
 
@@ -2488,7 +2488,7 @@ void HavokAnimationAPI::THavokSkeletonData::MapHavokBones(int nRenderableNames, 
 		m_mapped = true;
 }
 
-void HavokAnimationAPI::THavokSkeletonData::MapPSDDriverBones(const TRndBoneData* boneData, TResource<TRndModel>& meshModel) // FUNCTION: SHH 0x10fc2e00 // STUB: SHH360 0x82246670
+void HavokAnimationAPI::THavokSkeletonData::MapPSDDriverBones(const TRndBoneData* boneData, TResource<TRndModel>& meshModel) // FUNCTION: SHH 0x10fc2e00 // FUNCTION: SHH360 0x82246670
 {
 	ASSERT(boneData != NULL && meshModel != NULL && meshModel->GetPSDData() != NULL);
 

@@ -4,7 +4,7 @@
 #include "GO.h"
 #include <slayer/standard/StdDynArray.hpp>
 #include "../VariableDefinition.h"
-INSTANCE_IMPLEMENT(IVariableQuery, IEntity) // FUNCTION: SHH 0x1084ceb0 // FUNCTION: SHH 0x1084cec0 // FUNCTION: SHH 0x1084ced0 // FUNCTION: SHH 0x1084cee0 // FUNCTION: SHH 0x1084cef0 // FUNCTION: SHH360 0x82772488 // FUNCTION: SHH360 0x82772498 // FUNCTION: SHH360 0x827724a8 // FUNCTION: SHH360 0x827724b0 // STUB: SHH360 0x827724c0
+INSTANCE_IMPLEMENT(IVariableQuery, IEntity) // FUNCTION: SHH 0x1084ceb0 // FUNCTION: SHH 0x1084cec0 // FUNCTION: SHH 0x1084ced0 // FUNCTION: SHH 0x1084cee0 // FUNCTION: SHH 0x1084cef0 // FUNCTION: SHH360 0x82772488 // FUNCTION: SHH360 0x82772498 // FUNCTION: SHH360 0x827724a8 // FUNCTION: SHH360 0x827724b0 // FUNCTION: SHH360 0x827724c0
 // include: c:\slayer\PC\Slayer\standard
 // include: c:\slayer\pc
 TArray<TString> IVariableQuery::s_dVariable1Array;
@@ -1353,7 +1353,7 @@ template TProperty_GroupList<IVariableQuery::TVariableQuery>* rtti_cast<TPropert
 // FUNCTION: SHH 0x10853690 ?Erase@?$TArray@UTVariableQuery@IVariableQuery@@@@QAEXPAUTVariableQuery@IVariableQuery@@0@Z // FUNCTION: SHH360 0x827759f0
 template void TArray<IVariableQuery::TVariableQuery>::Erase(IVariableQuery::TVariableQuery*, IVariableQuery::TVariableQuery*);
 
-// FUNCTION: SHH 0x10853790 ?Expand@?$TArray@UTVariableQuery@IVariableQuery@@@@AAEXH@Z // STUB: SHH360 0x82776028
+// FUNCTION: SHH 0x10853790 ?Expand@?$TArray@UTVariableQuery@IVariableQuery@@@@AAEXH@Z // FUNCTION: SHH360 0x82776028
 template void TArray<IVariableQuery::TVariableQuery>::Expand(int);
 
 // FUNCTION: SHH 0x10853830 ?MoveToNewBuffer@?$TArray@UTVariableQuery@IVariableQuery@@@@AAEXXZ // FUNCTION: SHH360 0x82775e80
@@ -1378,5 +1378,5 @@ template TTypeInfoPrim TScriptDefTemplate<IVariableQuery>::GetTypeInfo();
 // FUNCTION: SHH 0x10853dd0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIVariableQuery@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82775668
 template IInstance* TScriptDefTemplate<IVariableQuery>::CreateDefaultInstance();
 
-// FUNCTION: SHH 0x10853f70 ??_G?$TScriptDefTemplate@UIVariableQuery@@@@UAEPAXI@Z // STUB: SHH360 0x82773648
+// FUNCTION: SHH 0x10853f70 ??_G?$TScriptDefTemplate@UIVariableQuery@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82773648
 

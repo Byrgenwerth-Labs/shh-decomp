@@ -220,7 +220,7 @@ TIDString TRndMaterial::EnumToString(TRndMaterialType materialTypeEnum) // FUNCT
 
 
 
-TRndMaterialType TRndMaterial::StringToEnum(char* materialTypeString) // FUNCTION: SHH 0x1105d960 // STUB: SHH360 0x828780b0
+TRndMaterialType TRndMaterial::StringToEnum(char* materialTypeString) // FUNCTION: SHH 0x1105d960 // FUNCTION: SHH360 0x828780b0
 {
 	TIDString matName(materialTypeString);
 

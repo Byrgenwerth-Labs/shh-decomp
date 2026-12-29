@@ -2688,8 +2688,8 @@ void TRoundBehaviorCollision::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTIO
 	f.XML_Attr("CauseReactOnReacting", m_causeReactionOnReactingCharacters);
 }
 
-INSTANCE_IMPLEMENT(IBulletTracerStripFX, IStripFX) // FUNCTION: SHH 0x104cae20 // FUNCTION: SHH 0x104cae30 // FUNCTION: SHH 0x104cae40 // FUNCTION: SHH 0x104cae50 // FUNCTION: SHH 0x104cae60 // FUNCTION: SHH360 0x824fb038 // FUNCTION: SHH360 0x824fb048 // FUNCTION: SHH360 0x824fb058 // FUNCTION: SHH360 0x824fb060 // STUB: SHH360 0x824fb070
-bool IBulletTracerStripFX::Init() // FUNCTION: SHH 0x104caea0 // STUB: SHH360 0x824fc030
+INSTANCE_IMPLEMENT(IBulletTracerStripFX, IStripFX) // FUNCTION: SHH 0x104cae20 // FUNCTION: SHH 0x104cae30 // FUNCTION: SHH 0x104cae40 // FUNCTION: SHH 0x104cae50 // FUNCTION: SHH 0x104cae60 // FUNCTION: SHH360 0x824fb038 // FUNCTION: SHH360 0x824fb048 // FUNCTION: SHH360 0x824fb058 // FUNCTION: SHH360 0x824fb060 // FUNCTION: SHH360 0x824fb070
+bool IBulletTracerStripFX::Init() // FUNCTION: SHH 0x104caea0 // FUNCTION: SHH360 0x824fc030
 {
 	m_pTemplate = (TResource<TFXStripTemplate>&)m_props;
 	m_pInstance = m_props->CreateInstance(m_pTemplate);
@@ -2698,7 +2698,7 @@ bool IBulletTracerStripFX::Init() // FUNCTION: SHH 0x104caea0 // STUB: SHH360 0x
 		return false;
 	return true;
 }
-void IBulletTracerStripFX::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104caf10 // STUB: SHH360 0x824fb0a0
+void IBulletTracerStripFX::Tick(const TGTickParams& params) // FUNCTION: SHH 0x104caf10 // FUNCTION: SHH360 0x824fb0a0
 {
 	IStripFX::Tick(params);
 	if (!m_pInstance->IsActive())
@@ -2730,7 +2730,7 @@ void IBulletTracerStripFX::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1
 // FUNCTION: SHH 0x104cfda0 ?At@?$TArray@UTCapsule@TMeshBoundInfo@@@@QBEABUTCapsule@TMeshBoundInfo@@H@Z // FUNCTION: SHH360 0x824fb6b8
 // FUNCTION: SHH 0x104cfe90 ?At@?$TArray@UTMesh@TMeshBoundInfo@@@@QBEABUTMesh@TMeshBoundInfo@@H@Z // FUNCTION: SHH360 0x824fb748
 // FUNCTION: SHH 0x104cff90 ?At@?$TArray@UTHull@TMeshBoundInfo@@@@QBEABUTHull@TMeshBoundInfo@@H@Z // FUNCTION: SHH360 0x824fb7d8
-// FUNCTION: SHH 0x104d0410 ?Expand@?$TArray@PBUTBound@TMeshBoundInfo@@@@AAEXH@Z // STUB: SHH360 0x824fda98
+// FUNCTION: SHH 0x104d0410 ?Expand@?$TArray@PBUTBound@TMeshBoundInfo@@@@AAEXH@Z // FUNCTION: SHH360 0x824fda98
 // FUNCTION: SHH 0x104d04b0 ?MoveToNewBuffer@?$TArray@PBUTBound@TMeshBoundInfo@@@@AAEXXZ // FUNCTION: SHH360 0x824fd048
 // FUNCTION: SHH 0x104d0560 ?At@?$TArray@PAUTCollisionRep@physics@@@@QAEAAPAUTCollisionRep@physics@@H@Z // FUNCTION: SHH360 0x824fb980
 // FUNCTION: SHH 0x104d1e00 ?SetAllocLength@?$TArray@PBUTBound@TMeshBoundInfo@@@@QAEXH@Z // FUNCTION: SHH360 0x824fd0d8
@@ -2778,7 +2778,7 @@ template void TXMLPropertyTextStreamReader::XML_ElementList<TRoundRangeInformati
 // FUNCTION: SHH 0x104d07c0 ??$XML_ElementList@UTRoundRangeInformation@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRoundRangeInformation@@@@H@Z // FUNCTION: SHH360 0x82501710
 // blocked: TXMLPropertyBinaryStreamReader::XML_ElementList<TRoundRangeInformation> at 40.2% (160 vs 194 bytes)
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TRoundRangeInformation>(TXMLPropertyFormatter&, char const*, TArray<TRoundRangeInformation>&, int);
-// FUNCTION: SHH 0x104d08c0 ??$XML_ElementList@UTRoundRangeInformation@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRoundRangeInformation@@@@H@Z // STUB: SHH360 0x82501878
+// FUNCTION: SHH 0x104d08c0 ??$XML_ElementList@UTRoundRangeInformation@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTRoundRangeInformation@@@@H@Z // FUNCTION: SHH360 0x82501878
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TRoundRangeInformation>(TXMLPropertyFormatter&, char const*, TArray<TRoundRangeInformation>&, int);
 // FUNCTION: SHH 0x104d1cf0 ?SetLength@?$TArray@UTRoundRangeInformation@@@@QAEXHABUTRoundRangeInformation@@@Z // FUNCTION: SHH360 0x824fe4a8
 template void TArray<TRoundRangeInformation>::SetLength(int, TRoundRangeInformation const&);
@@ -2790,7 +2790,7 @@ template int TArray<TRoundRangeInformation>::Add(TRoundRangeInformation const&);
 template void TArray<TRoundRangeInformation>::Erase(TRoundRangeInformation*, TRoundRangeInformation*);
 // FUNCTION: SHH 0x104d2370 ?SetAllocLength@?$TArray@UTRoundRangeInformation@@@@QAEXH@Z // FUNCTION: SHH360 0x824fdb40
 template void TArray<TRoundRangeInformation>::SetAllocLength(int);
-// FUNCTION: SHH 0x104d25b0 ?Expand@?$TArray@UTRoundRangeInformation@@@@AAEXH@Z // STUB: SHH360 0x824fdcc0
+// FUNCTION: SHH 0x104d25b0 ?Expand@?$TArray@UTRoundRangeInformation@@@@AAEXH@Z // FUNCTION: SHH360 0x824fdcc0
 template void TArray<TRoundRangeInformation>::Expand(int);
 // FUNCTION: SHH 0x104d2730 ?Allocate@?$TArray@UTRoundRangeInformation@@@@CAPAUTRoundRangeInformation@@H@Z // FUNCTION: SHH360 0x824fbb40
 template TRoundRangeInformation* TArray<TRoundRangeInformation>::Allocate(int);
@@ -2819,7 +2819,7 @@ template TTypeInfoPrim TScriptDefTemplate<IBulletTracerStripFX>::GetTypeInfo();
 // FUNCTION: SHH 0x104d2a10 ?CreateDefaultInstance@?$TScriptDefTemplate@UIBulletTracerStripFX@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x824fc0e0
 
 template IInstance* TScriptDefTemplate<IBulletTracerStripFX>::CreateDefaultInstance();
-// FUNCTION: SHH 0x104d2db0 ??_G?$TScriptDefTemplate@UIBulletTracerStripFX@@@@UAEPAXI@Z // STUB: SHH360 0x824fb310
+// FUNCTION: SHH 0x104d2db0 ??_G?$TScriptDefTemplate@UIBulletTracerStripFX@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824fb310
 
 #include "TFXStripTracer.h"
 
@@ -2859,24 +2859,24 @@ template TFXStripTracerTemplate* TResource<TFXStripTracerTemplate>::operator->()
 // FUNCTION: SHH 0x104d2cb0 ?IsTypeOf@IStripFX@@UBE_NUTTypeInfoPrim@@@Z
 // FUNCTION: SHH 0x104cd3e0 ??_GTProjectile@@UAEPAXI@Z // FUNCTION: SHH360 0x824fa748
 // FUNCTION: SHH 0x104cd420 ??_GTWeaponProjectile@@UAEPAXI@Z // STUB: SHH360 0x824fbcf0
-// FUNCTION: SHH 0x104ce790 ??$XML_Element@UTRoundTemplate@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundTemplate@@00@Z // STUB: SHH360 0x82504220
+// FUNCTION: SHH 0x104ce790 ??$XML_Element@UTRoundTemplate@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundTemplate@@00@Z // FUNCTION: SHH360 0x82504220
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_Element<TRoundTemplate>(char const*, TRoundTemplate&, char const*, char const*);
-// FUNCTION: SHH 0x104ceed0 ??$XML_ElementList@UTRoundRangeInformation@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTRoundRangeInformation@@@@H@Z // STUB: SHH360 0x825029e0
+// FUNCTION: SHH 0x104ceed0 ??$XML_ElementList@UTRoundRangeInformation@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTRoundRangeInformation@@@@H@Z // FUNCTION: SHH360 0x825029e0
 template void TXMLPropertyFormatter::XML_ElementList<TRoundRangeInformation>(char const*, TArray<TRoundRangeInformation>&, int);
-// FUNCTION: SHH 0x104cf0d0 ??$XML_Element@UTRoundBehaviorMotion@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundBehaviorMotion@@00@Z // STUB: SHH360 0x82502a80
+// FUNCTION: SHH 0x104cf0d0 ??$XML_Element@UTRoundBehaviorMotion@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundBehaviorMotion@@00@Z // FUNCTION: SHH360 0x82502a80
 template void TXMLPropertyFormatter::XML_Element<TRoundBehaviorMotion>(char const*, TRoundBehaviorMotion&, char const*, char const*);
-// FUNCTION: SHH 0x104cf210 ??$XML_Element@UTRoundBehaviorHoming@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundBehaviorHoming@@00@Z // STUB: SHH360 0x82502b60
+// FUNCTION: SHH 0x104cf210 ??$XML_Element@UTRoundBehaviorHoming@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundBehaviorHoming@@00@Z // FUNCTION: SHH360 0x82502b60
 template void TXMLPropertyFormatter::XML_Element<TRoundBehaviorHoming>(char const*, TRoundBehaviorHoming&, char const*, char const*);
-// FUNCTION: SHH 0x104cf350 ??$XML_Element@UTRoundBehaviorExplosive@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundBehaviorExplosive@@00@Z // STUB: SHH360 0x825033f8
+// FUNCTION: SHH 0x104cf350 ??$XML_Element@UTRoundBehaviorExplosive@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundBehaviorExplosive@@00@Z // FUNCTION: SHH360 0x825033f8
 template void TXMLPropertyFormatter::XML_Element<TRoundBehaviorExplosive>(char const*, TRoundBehaviorExplosive&, char const*, char const*);
-// FUNCTION: SHH 0x104cf490 ??$XML_Element@UTRoundBehaviorCollision@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundBehaviorCollision@@00@Z // STUB: SHH360 0x82502c70
+// FUNCTION: SHH 0x104cf490 ??$XML_Element@UTRoundBehaviorCollision@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundBehaviorCollision@@00@Z // FUNCTION: SHH360 0x82502c70
 template void TXMLPropertyFormatter::XML_Element<TRoundBehaviorCollision>(char const*, TRoundBehaviorCollision&, char const*, char const*);
-// FUNCTION: SHH 0x104cf5d0 ??$XML_Element@UTRoundBehaviorGrow@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundBehaviorGrow@@00@Z // STUB: SHH360 0x82502d50
+// FUNCTION: SHH 0x104cf5d0 ??$XML_Element@UTRoundBehaviorGrow@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundBehaviorGrow@@00@Z // FUNCTION: SHH360 0x82502d50
 template void TXMLPropertyFormatter::XML_Element<TRoundBehaviorGrow>(char const*, TRoundBehaviorGrow&, char const*, char const*);
-// FUNCTION: SHH 0x104cf710 ??$XML_Element@UTRoundBehaviorLight@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundBehaviorLight@@00@Z // STUB: SHH360 0x82502e60
+// FUNCTION: SHH 0x104cf710 ??$XML_Element@UTRoundBehaviorLight@@@TXMLPropertyFormatter@@QAEXPBDAAUTRoundBehaviorLight@@00@Z // FUNCTION: SHH360 0x82502e60
 template void TXMLPropertyFormatter::XML_Element<TRoundBehaviorLight>(char const*, TRoundBehaviorLight&, char const*, char const*);
-// FUNCTION: SHH 0x104cf850 ??$XML_Element@UTAreaInformation@@@TXMLPropertyFormatter@@QAEXPBDAAUTAreaInformation@@00@Z // STUB: SHH360 0x82502f40
+// FUNCTION: SHH 0x104cf850 ??$XML_Element@UTAreaInformation@@@TXMLPropertyFormatter@@QAEXPBDAAUTAreaInformation@@00@Z // FUNCTION: SHH360 0x82502f40
 template void TXMLPropertyFormatter::XML_Element<TAreaInformation>(char const*, TAreaInformation&, char const*, char const*);
 // FUNCTION: SHH 0x104d0170 ??$XML_Element@UTRoundTemplate@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTRoundTemplate@@11@Z // FUNCTION: SHH360 0x82504068
 template void TXMLPropertyTextStreamWriter::XML_Element<TRoundTemplate>(TXMLPropertyFormatter&, char const*, TRoundTemplate&, char const*, char const*);

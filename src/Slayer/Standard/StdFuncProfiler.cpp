@@ -307,6 +307,6 @@ void TFunctionProfiler::Output() // FUNCTION: SHH 0x10095750 // FUNCTION: SHH360
 // FUNCTION: SHH 0x10096b60 ?Erase@?$TArray@PAUTEntry@TFunctionProfiler@@@@QAEXPAPAUTEntry@TFunctionProfiler@@0@Z // FUNCTION: SHH360 0x827c9d10
 // FUNCTION: SHH 0x10096c40 ?Sort@?$TArray@PAUTEntry@TFunctionProfiler@@@@QAEXHHP6AHPBQAUTEntry@TFunctionProfiler@@0@Z@Z // FUNCTION: SHH360 0x827c9aa0
 
-// FUNCTION: SHH 0x10096e10 ?Expand@?$TArray@PAUTEntry@TFunctionProfiler@@@@AAEXH@Z // STUB: SHH360 0x827ca020
+// FUNCTION: SHH 0x10096e10 ?Expand@?$TArray@PAUTEntry@TFunctionProfiler@@@@AAEXH@Z // FUNCTION: SHH360 0x827ca020
 // FUNCTION: SHH 0x10096eb0 ?Allocate@?$TArray@PAUTEntry@TFunctionProfiler@@@@CAPAPAUTEntry@TFunctionProfiler@@H@Z // FUNCTION: SHH360 0x827c9b50
 // FUNCTION: SHH 0x10096f00 ?MoveToNewBuffer@?$TArray@PAUTEntry@TFunctionProfiler@@@@AAEXXZ // FUNCTION: SHH360 0x827c9db8

@@ -29,7 +29,7 @@ static inline TEInterface* Interface_GetGameInterface() { return IStandard->base
 
 
 
-INSTANCE_IMPLEMENT(IRumbleRecorder, IEntity) // FUNCTION: SHH 0x1037a740 // FUNCTION: SHH 0x1037a750 // FUNCTION: SHH 0x1037a760 // FUNCTION: SHH 0x1037a770 // FUNCTION: SHH 0x1037a780 // FUNCTION: SHH360 0x8241f800 // FUNCTION: SHH360 0x8241f810 // FUNCTION: SHH360 0x8241f820 // FUNCTION: SHH360 0x8241f828 // STUB: SHH360 0x8241f838
+INSTANCE_IMPLEMENT(IRumbleRecorder, IEntity) // FUNCTION: SHH 0x1037a740 // FUNCTION: SHH 0x1037a750 // FUNCTION: SHH 0x1037a760 // FUNCTION: SHH 0x1037a770 // FUNCTION: SHH 0x1037a780 // FUNCTION: SHH360 0x8241f800 // FUNCTION: SHH360 0x8241f810 // FUNCTION: SHH360 0x8241f820 // FUNCTION: SHH360 0x8241f828 // FUNCTION: SHH360 0x8241f838
 
 IRumbleRecorder::IRumbleRecorder() // FUNCTION: SHH 0x1037a7c0 // STUB: SHH360 0x82421128
 {
@@ -425,7 +425,7 @@ void TRecordedRumble::Clear() // FUNCTION: SHH 0x1037c5b0 // FUNCTION: SHH360 0x
 // FUNCTION: SHH 0x1037d0a0 ??4TRecordedRumble@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82421300
 // FUNCTION: SHH 0x1037d910 ??0TRecordedRumble@@QAE@ABU0@@Z // FUNCTION: SHH360 0x82421460
 // FUNCTION: SHH 0x1037e030 ??_GTRecordedRumble@@QAEPAXI@Z
-// FUNCTION: SHH 0x1037e610 ??_E?$TScriptDefTemplate@UIRumbleRecorder@@@@UAEPAXI@Z // STUB: SHH360 0x8241fd40
+// FUNCTION: SHH 0x1037e610 ??_E?$TScriptDefTemplate@UIRumbleRecorder@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8241fd40
 
 // FUNCTION: SHH 0x1037d340 ?Remove@?$TArray@E@@QAE_NH@Z // FUNCTION: SHH360 0x82420cf0
 // FUNCTION: SHH 0x1037d9c0 ??0?$TArray@E@@QAE@ABU0@@Z // FUNCTION: SHH360 0x824210b8
@@ -446,7 +446,7 @@ template void TArray<TRecordedRumble>::OnHeapReset();
 template int TArray<TRecordedRumble>::Add(TRecordedRumble const&);
 // FUNCTION: SHH 0x1037db20 ?At@?$TArray@UTRecordedRumble@@@@QAEAAUTRecordedRumble@@H@Z // FUNCTION: SHH360 0x8241fe38
 template TRecordedRumble& TArray<TRecordedRumble>::At(int);
-// FUNCTION: SHH 0x1037dc10 ?Expand@?$TArray@UTRecordedRumble@@@@AAEXH@Z // STUB: SHH360 0x82421bc0
+// FUNCTION: SHH 0x1037dc10 ?Expand@?$TArray@UTRecordedRumble@@@@AAEXH@Z // FUNCTION: SHH360 0x82421bc0
 template void TArray<TRecordedRumble>::Expand(int);
 // FUNCTION: SHH 0x1037dcb0 ?MoveToNewBuffer@?$TArray@UTRecordedRumble@@@@AAEXXZ // FUNCTION: SHH360 0x82421a18
 template void TArray<TRecordedRumble>::MoveToNewBuffer();

@@ -15,7 +15,7 @@
 #include "GPhysicsInterface.h"
 #include "../../SrcCore/GHavokPhysics/HavokShapes.h"
 // include: c:\slayer\PC\SrcCore\GCore\GObjects
-INSTANCE_IMPLEMENT(IBound, IEntity) // FUNCTION: SHH 0x10e0e340 // FUNCTION: SHH 0x10e0e350 // FUNCTION: SHH 0x10e0e360 // FUNCTION: SHH 0x10e0e370 // FUNCTION: SHH 0x10e0e380 // FUNCTION: SHH360 0x82b17bc0 // FUNCTION: SHH360 0x82b17bd0 // FUNCTION: SHH360 0x82b17be0 // FUNCTION: SHH360 0x82b17be8 // STUB: SHH360 0x82b17bf8
+INSTANCE_IMPLEMENT(IBound, IEntity) // FUNCTION: SHH 0x10e0e340 // FUNCTION: SHH 0x10e0e350 // FUNCTION: SHH 0x10e0e360 // FUNCTION: SHH 0x10e0e370 // FUNCTION: SHH 0x10e0e380 // FUNCTION: SHH360 0x82b17bc0 // FUNCTION: SHH360 0x82b17bd0 // FUNCTION: SHH360 0x82b17be0 // FUNCTION: SHH360 0x82b17be8 // FUNCTION: SHH360 0x82b17bf8
 
 INSTANCE_IMPLEMENT(ISpecialTriggerBound, IEntity) // FUNCTION: SHH 0x10e0e3c0 // FUNCTION: SHH 0x10e0e3d0 // FUNCTION: SHH 0x10e0e3e0 // FUNCTION: SHH 0x10e0e3f0 // FUNCTION: SHH 0x10e0e400
 
@@ -809,7 +809,7 @@ bool TInstRenderDataBoundHandlerSpecial::OnHandleUpdate(TInstHandleData* pInstHa
 // FUNCTION: SHH 0x10e16000 ?CreateInstance@?$TScriptDefTemplate@UIBound@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b17d28
 // FUNCTION: SHH 0x10e16180 ?GetTypeInfo@?$TScriptDefTemplate@UIBound@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b19398
 // FUNCTION: SHH 0x10e161b0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIBound@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b17e00
-// FUNCTION: SHH 0x10e16350 ??_E?$TScriptDefTemplate@UIBound@@@@UAEPAXI@Z // STUB: SHH360 0x82b17ef8
+// FUNCTION: SHH 0x10e16350 ??_E?$TScriptDefTemplate@UIBound@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b17ef8
 // FUNCTION: SHH 0x10e163a0 ?CreateInstance@?$TScriptDefTemplate@UISpecialTriggerBound@@@@UAEPAUIInstance@@XZ
 // FUNCTION: SHH 0x10e16520 ?GetTypeInfo@?$TScriptDefTemplate@UISpecialTriggerBound@@@@UAE?AUTTypeInfoPrim@@XZ
 // FUNCTION: SHH 0x10e16550 ?CreateDefaultInstance@?$TScriptDefTemplate@UISpecialTriggerBound@@@@MAEPAUIInstance@@XZ

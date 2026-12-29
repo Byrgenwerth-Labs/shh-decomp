@@ -30,7 +30,7 @@
 // FUNCTION: SHH 0x107b94a0 ?SetLength@?$TArray@PAUTMatrix4@@@@QAEXHABQAUTMatrix4@@@Z // FUNCTION: SHH360 0x826fa548
 // FUNCTION: SHH 0x107b95a0 ??_G?$TArray@PAUTMatrix4@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826f9cf8
 // FUNCTION: SHH 0x107b95e0 ?Erase@?$TArray@PAUTMatrix4@@@@QAEXPAPAUTMatrix4@@0@Z // FUNCTION: SHH360 0x826f9d48
-// FUNCTION: SHH 0x107b96c0 ?Expand@?$TArray@PAUTMatrix4@@@@AAEXH@Z // STUB: SHH360 0x826fa378
+// FUNCTION: SHH 0x107b96c0 ?Expand@?$TArray@PAUTMatrix4@@@@AAEXH@Z // FUNCTION: SHH360 0x826fa378
 // FUNCTION: SHH 0x107b9760 ?SetAllocLength@?$TArray@PAUTMatrix4@@@@QAEXH@Z // FUNCTION: SHH360 0x826f9df0
 // FUNCTION: SHH 0x107b9910 ?Allocate@?$TArray@PAUTMatrix4@@@@CAPAPAUTMatrix4@@H@Z // FUNCTION: SHH360 0x826f8110
 #include <StdGlobalParams.h>
@@ -51,7 +51,7 @@ struct TInstRenderDataMeshEffect : public TInstRenderDataMesh
 	TFXMeshInstance* pFXMesh;
 	TInstRenderDataMeshEffect(const char* path, const char* name, TFXMeshInstance* mesh);
 };
-INSTANCE_IMPLEMENT(IFXGroup, IGroupEntity) // FUNCTION: SHH 0x107b4780 // FUNCTION: SHH 0x107b4790 // FUNCTION: SHH 0x107b47a0 // FUNCTION: SHH 0x107b47b0 // FUNCTION: SHH 0x107b47c0 // FUNCTION: SHH360 0x826f77e0 // FUNCTION: SHH360 0x826f77f0 // FUNCTION: SHH360 0x826f7800 // FUNCTION: SHH360 0x826f7808 // STUB: SHH360 0x826f7818
+INSTANCE_IMPLEMENT(IFXGroup, IGroupEntity) // FUNCTION: SHH 0x107b4780 // FUNCTION: SHH 0x107b4790 // FUNCTION: SHH 0x107b47a0 // FUNCTION: SHH 0x107b47b0 // FUNCTION: SHH 0x107b47c0 // FUNCTION: SHH360 0x826f77e0 // FUNCTION: SHH360 0x826f77f0 // FUNCTION: SHH360 0x826f7800 // FUNCTION: SHH360 0x826f7808 // FUNCTION: SHH360 0x826f7818
 #include "../../../Slayer/Engine/EAnimation/SceneBoneAnimAPI.h"
 IFXGroup::IFXGroup() // FUNCTION: SHH 0x107b4800 // FUNCTION: SHH360 0x826f9f08
 	: m_nBoneIndex(-1),
@@ -165,7 +165,7 @@ void IFXGroup::SetSleeper(bool bCanSleep) // FUNCTION: SHH 0x107b4d40 // FUNCTIO
 	m_sleepData.neverSleep = !bCanSleep;
 }
 
-void IFXGroup::RenderIndices(TFXParticleBasic* pList) // FUNCTION: SHH 0x107b4d70 // STUB: SHH360 0x826f8418
+void IFXGroup::RenderIndices(TFXParticleBasic* pList) // FUNCTION: SHH 0x107b4d70 // FUNCTION: SHH360 0x826f8418
 {
 	TFXParticleBasic* pParticle = pList;
 	TString strIndex;
@@ -215,7 +215,7 @@ void IFXGroup::Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigidBodies) // F
 	}
 }
 
-bool IFXGroup::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x107b50b0 // STUB: SHH360 0x826fa5f0
+bool IFXGroup::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x107b50b0 // FUNCTION: SHH360 0x826fa5f0
 {
 	IObject::GetDebugWatchInfo(dList, mode, worldOrigin);
 
@@ -614,7 +614,7 @@ void IFXGroup::Scale(float fScale) // FUNCTION: SHH 0x107b6b30 // FUNCTION: SHH3
 	m_GroupInstance.Scale(fScale);
 }
 
-void IFXGroup::Attach_MeshToInstances(TGMMesh* pMeshInstance) // FUNCTION: SHH 0x107b6b60 // STUB: SHH360 0x826f8cb8
+void IFXGroup::Attach_MeshToInstances(TGMMesh* pMeshInstance) // FUNCTION: SHH 0x107b6b60 // FUNCTION: SHH360 0x826f8cb8
 {
 	for (int i = 0, iMax = m_GroupInstance.GetInstanceCount(); i < iMax; ++i)
 	{
@@ -841,7 +841,7 @@ void IFXGroup::Attach_Attachment(int nObjectID, const TIDString& strAttachmentNa
 	}
 }
 
-bool IFXGroup::Attach_Chunks(int nObjectID, const TArray<int>& dChunkArray) // FUNCTION: SHH 0x107b70a0 // STUB: SHH360 0x826fa690
+bool IFXGroup::Attach_Chunks(int nObjectID, const TArray<int>& dChunkArray) // FUNCTION: SHH 0x107b70a0 // FUNCTION: SHH360 0x826fa690
 {
 	if (m_nObjectID == GetID())
 	{
@@ -872,7 +872,7 @@ bool IFXGroup::Attach_Chunks(int nObjectID, const TArray<int>& dChunkArray) // F
 	return true;
 }
 
-bool IFXGroup::Attach_StripBindings(int nObjectID, const char* pszStripName, const char* pszBindingName, const TGObjectBind& aBinding) // FUNCTION: SHH 0x107b7290 // STUB: SHH360 0x826f9658
+bool IFXGroup::Attach_StripBindings(int nObjectID, const char* pszStripName, const char* pszBindingName, const TGObjectBind& aBinding) // FUNCTION: SHH 0x107b7290 // FUNCTION: SHH360 0x826f9658
 {
 	bool bReturn = false;
 	if (m_GroupInstance.GetGroupTemplate().IsPtrValid())
@@ -1005,7 +1005,7 @@ TInstRenderDataMeshEffect::TInstRenderDataMeshEffect(const char* path, const cha
 // FUNCTION: SHH 0x107b9960 ?CreateInstance@?$TScriptDefTemplate@UIFXGroup@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826f7f28
 // FUNCTION: SHH 0x107b9ae0 ?GetTypeInfo@?$TScriptDefTemplate@UIFXGroup@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826f9058
 // FUNCTION: SHH 0x107b9b10 ?CreateDefaultInstance@?$TScriptDefTemplate@UIFXGroup@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826fa280
-// FUNCTION: SHH 0x107b9cb0 ??_E?$TScriptDefTemplate@UIFXGroup@@@@UAEPAXI@Z // STUB: SHH360 0x826f8000
+// FUNCTION: SHH 0x107b9cb0 ??_E?$TScriptDefTemplate@UIFXGroup@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826f8000
 
 template TFXTemplate* TResource<TFXTemplate>::operator->();
 template TFXMeshTemplate* TResource<TFXMeshTemplate>::operator->();

@@ -33,7 +33,7 @@ TAIConditionMgr* TAIConditionMgr::s_pConditionMgr = 0;
 
 
 
-void TAIConditionMgr::InitializeConditions() // FUNCTION: SHH 0x10620e40 // STUB: SHH360 0x825eb680
+void TAIConditionMgr::InitializeConditions() // FUNCTION: SHH 0x10620e40 // FUNCTION: SHH360 0x825eb680
 {
 
 
@@ -51,7 +51,7 @@ void TAIConditionMgr::InitializeConditions() // FUNCTION: SHH 0x10620e40 // STUB
 
 }
 
-void TAIConditionMgr::SerializeConditionControllers(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10620ee0 // STUB: SHH360 0x825ebf90
+void TAIConditionMgr::SerializeConditionControllers(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10620ee0 // FUNCTION: SHH360 0x825ebf90
 {
 
 
@@ -142,7 +142,7 @@ TAIConditionMgr::~TAIConditionMgr() // FUNCTION: SHH 0x10621490 // FUNCTION: SHH
 
 
 
-void TAIConditionMgr::RegisterCondition(TAIConditionBase* pCondition) // FUNCTION: SHH 0x106215f0 // STUB: SHH360 0x825eb0b0
+void TAIConditionMgr::RegisterCondition(TAIConditionBase* pCondition) // FUNCTION: SHH 0x106215f0 // FUNCTION: SHH360 0x825eb0b0
 {
 	ASSERT(pCondition);
 
@@ -273,7 +273,7 @@ bool TAIConditionMgr::EvaluateCondition_Float(TAI* pAI, const TAIConditionProps*
 
 
 
-TAIConditionBase* TAIConditionMgr::FindCondition(const TIDString& conditionName) // FUNCTION: SHH 0x10621d00 // STUB: SHH360 0x825e9710
+TAIConditionBase* TAIConditionMgr::FindCondition(const TIDString& conditionName) // FUNCTION: SHH 0x10621d00 // FUNCTION: SHH360 0x825e9710
 {
 	TAIConditionBase* pCondition = 0;
 	m_dRegisteredConditions.Get((unsigned int)conditionName.ToUlong(), pCondition);
@@ -298,7 +298,7 @@ TAIConditionBase* TAIConditionMgr::FindCondition(unsigned int conditionID) // FU
 // FUNCTION: SHH 0x10625970 ?At@?$TArray@PAUTAIConditionBase@@@@QAEAAPAUTAIConditionBase@@H@Z // FUNCTION: SHH360 0x825e7aa8
 // FUNCTION: SHH 0x10625a60 ?At@?$TArray@PAUTAIConditionBase@@@@QBEABQAUTAIConditionBase@@H@Z // FUNCTION: SHH360 0x825e7b30
 // FUNCTION: SHH 0x10625b50 ?Erase@?$TArray@PAUTAIConditionBase@@@@QAEXPAPAUTAIConditionBase@@0@Z // FUNCTION: SHH360 0x825e8590
-// FUNCTION: SHH 0x10625c30 ?Expand@?$TArray@PAUTAIConditionBase@@@@AAEXH@Z // STUB: SHH360 0x825e9990
+// FUNCTION: SHH 0x10625c30 ?Expand@?$TArray@PAUTAIConditionBase@@@@AAEXH@Z // FUNCTION: SHH360 0x825e9990
 // FUNCTION: SHH 0x10625cd0 ?MoveToNewBuffer@?$TArray@PAUTAIConditionBase@@@@AAEXXZ // FUNCTION: SHH360 0x825e9530
 // FUNCTION: SHH 0x10626a80 ?SetAllocLength@?$TArray@PAUTAIConditionBase@@@@QAEXH@Z // FUNCTION: SHH360 0x825e95c0
 // FUNCTION: SHH 0x10626c30 ?Allocate@?$TArray@PAUTAIConditionBase@@@@CAPAPAUTAIConditionBase@@H@Z // FUNCTION: SHH360 0x825e7bc8

@@ -46,7 +46,7 @@ static const char* TIP_COMMANDS[] =
 
 
 
-INSTANCE_IMPLEMENT(ITip, IEntity) // FUNCTION: SHH 0x10d6afb0 // FUNCTION: SHH 0x10d6afc0 // FUNCTION: SHH 0x10d6afd0 // FUNCTION: SHH 0x10d6afe0 // FUNCTION: SHH 0x10d6aff0 // FUNCTION: SHH360 0x82aa9da8 // FUNCTION: SHH360 0x82aa9db8 // FUNCTION: SHH360 0x82aa9dc8 // FUNCTION: SHH360 0x82aa9dd0 // STUB: SHH360 0x82aa9de0
+INSTANCE_IMPLEMENT(ITip, IEntity) // FUNCTION: SHH 0x10d6afb0 // FUNCTION: SHH 0x10d6afc0 // FUNCTION: SHH 0x10d6afd0 // FUNCTION: SHH 0x10d6afe0 // FUNCTION: SHH 0x10d6aff0 // FUNCTION: SHH360 0x82aa9da8 // FUNCTION: SHH360 0x82aa9db8 // FUNCTION: SHH360 0x82aa9dc8 // FUNCTION: SHH360 0x82aa9dd0 // FUNCTION: SHH360 0x82aa9de0
 
 
 
@@ -185,7 +185,7 @@ void _UI::TUITipScreenItem::PreCache() // FUNCTION: SHH 0x10d6b890 // FUNCTION: 
 	TUIScreenItem::PreCache();
 }
 
-void _UI::TUITipScreenItem::Reset() // FUNCTION: SHH 0x10d6b8f0 // STUB: SHH360 0x82aaa1c8
+void _UI::TUITipScreenItem::Reset() // FUNCTION: SHH 0x10d6b8f0 // FUNCTION: SHH360 0x82aaa1c8
 {
 	SetText(GetTextTag());
 }
@@ -421,7 +421,7 @@ template void ClearAndDelete<TArray<_UI::TTipIcon*> >(TArray<_UI::TTipIcon*>&);
 // FUNCTION: SHH 0x10d6f180 ?CreateInstance@?$TScriptDefTemplate@UITip@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82aaa420
 // FUNCTION: SHH 0x10d6f300 ?GetTypeInfo@?$TScriptDefTemplate@UITip@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82aaae80
 // FUNCTION: SHH 0x10d6f330 ?CreateDefaultInstance@?$TScriptDefTemplate@UITip@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82aaa4f8
-// FUNCTION: SHH 0x10d6f4d0 ??_E?$TScriptDefTemplate@UITip@@@@UAEPAXI@Z // STUB: SHH360 0x82aaa5f0
+// FUNCTION: SHH 0x10d6f4d0 ??_E?$TScriptDefTemplate@UITip@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82aaa5f0
 
 // FUNCTION: SHH 0x10d6d4c0 ??0?$TArray@PAUTTipIcon@_UI@@@@QAE@XZ // FUNCTION: SHH360 0x82aaa640
 // FUNCTION: SHH 0x10d6d540 ??1?$TArray@PAUTTipIcon@_UI@@@@UAE@XZ // FUNCTION: SHH360 0x82aaba68
@@ -439,12 +439,12 @@ template void ClearAndDelete<TArray<_UI::TTipIcon*> >(TArray<_UI::TTipIcon*>&);
 // FUNCTION: SHH 0x10d6e130 ?Clear@?$TArray@PAUTImbeddedTipIcon@_UI@@@@QAEXXZ // FUNCTION: SHH360 0x82aabd10
 // FUNCTION: SHH 0x10d6e1b0 ?At@?$TArray@PAUTImbeddedTipIcon@_UI@@@@QAEAAPAUTImbeddedTipIcon@_UI@@H@Z // FUNCTION: SHH360 0x82aaa8a0
 // FUNCTION: SHH 0x10d6e2a0 ?Erase@?$TArray@PAUTImbeddedTipIcon@_UI@@@@QAEXPAPAUTImbeddedTipIcon@_UI@@0@Z // FUNCTION: SHH360 0x82aabd58
-// FUNCTION: SHH 0x10d6e380 ?Expand@?$TArray@PAUTImbeddedTipIcon@_UI@@@@AAEXH@Z // STUB: SHH360 0x82aac688
+// FUNCTION: SHH 0x10d6e380 ?Expand@?$TArray@PAUTImbeddedTipIcon@_UI@@@@AAEXH@Z // FUNCTION: SHH360 0x82aac688
 // FUNCTION: SHH 0x10d6e420 ?MoveToNewBuffer@?$TArray@PAUTImbeddedTipIcon@_UI@@@@AAEXXZ // FUNCTION: SHH360 0x82aabe00
 // FUNCTION: SHH 0x10d6e9f0 ?Add@?$TArray@PAUTTipIcon@_UI@@@@QAEHABQAUTTipIcon@_UI@@@Z // FUNCTION: SHH360 0x82aaca68
 // FUNCTION: SHH 0x10d6eb50 ?SetAllocLength@?$TArray@PAUTImbeddedTipIcon@_UI@@@@QAEXH@Z // FUNCTION: SHH360 0x82aabe90
 // FUNCTION: SHH 0x10d6ed00 ?Allocate@?$TArray@PAUTImbeddedTipIcon@_UI@@@@CAPAPAUTImbeddedTipIcon@_UI@@H@Z // FUNCTION: SHH360 0x82aaa930
-// FUNCTION: SHH 0x10d6ed50 ?Expand@?$TArray@PAUTTipIcon@_UI@@@@AAEXH@Z // STUB: SHH360 0x82aac730
+// FUNCTION: SHH 0x10d6ed50 ?Expand@?$TArray@PAUTTipIcon@_UI@@@@AAEXH@Z // FUNCTION: SHH360 0x82aac730
 // FUNCTION: SHH 0x10d6edf0 ?MoveToNewBuffer@?$TArray@PAUTTipIcon@_UI@@@@AAEXXZ // FUNCTION: SHH360 0x82aabfa8
 // FUNCTION: SHH 0x10d6eea0 ?SetAllocLength@?$TArray@PAUTTipIcon@_UI@@@@QAEXH@Z // FUNCTION: SHH360 0x82aac038
 // FUNCTION: SHH 0x10d6f050 ?Allocate@?$TArray@PAUTTipIcon@_UI@@@@CAPAPAUTTipIcon@_UI@@H@Z // FUNCTION: SHH360 0x82aaa998
@@ -477,14 +477,14 @@ template _UI::TTipIcon** TArray<_UI::TTipIcon*>::Allocate(int);
 template void TArray<_UI::TTipIcon*>::Erase(_UI::TTipIcon**, _UI::TTipIcon**);
 // FUNCTION: SHH 0x10d6de50 ??_G?$TArray@PAUTTipIcon@_UI@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82aabc28
 // FUNCTION: SHH 0x10d6de90 ??_E?$TArray@PAUTImbeddedTipIcon@_UI@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82aabc78
-// FUNCTION: SHH 0x10d6dcf0 ??$XML_ElementInstanceList@UTTipIcon@_UI@@UTTipIconSerializer@2@@TXMLPropertyFormatter@@QAEXABUTTipIconSerializer@_UI@@AAU?$TArray@PAUTTipIcon@_UI@@@@H@Z // STUB: SHH360 0x82aad560
+// FUNCTION: SHH 0x10d6dcf0 ??$XML_ElementInstanceList@UTTipIcon@_UI@@UTTipIconSerializer@2@@TXMLPropertyFormatter@@QAEXABUTTipIconSerializer@_UI@@AAU?$TArray@PAUTTipIcon@_UI@@@@H@Z // FUNCTION: SHH360 0x82aad560
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_ElementInstanceList<_UI::TTipIcon, _UI::TTipIconSerializer>(_UI::TTipIconSerializer const&, TArray<_UI::TTipIcon*>&, int);
 // FUNCTION: SHH 0x10d6e4d0 ??$XML_ElementInstanceList@UTTipIcon@_UI@@UTTipIconSerializer@2@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTTipIconSerializer@_UI@@AAU?$TArray@PAUTTipIcon@_UI@@@@H@Z // FUNCTION: SHH360 0x82aad3f8
 template void TXMLPropertyTextStreamReader::XML_ElementInstanceList<_UI::TTipIcon, _UI::TTipIconSerializer>(TXMLPropertyFormatter&, _UI::TTipIconSerializer const&, TArray<_UI::TTipIcon*>&, int);
 // FUNCTION: SHH 0x10d6e5c0 ??$XML_ElementInstanceList@UTTipIcon@_UI@@UTTipIconSerializer@2@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTTipIconSerializer@_UI@@AAU?$TArray@PAUTTipIcon@_UI@@@@H@Z // FUNCTION: SHH360 0x82aad4a8
 template void TXMLPropertyBinaryStreamReader::XML_ElementInstanceList<_UI::TTipIcon, _UI::TTipIconSerializer>(TXMLPropertyFormatter&, _UI::TTipIconSerializer const&, TArray<_UI::TTipIcon*>&, int);
-// FUNCTION: SHH 0x10d6e6e0 ??$XML_ElementInstanceList@UTTipIcon@_UI@@UTTipIconSerializer@2@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTTipIconSerializer@_UI@@AAU?$TArray@PAUTTipIcon@_UI@@@@H@Z // STUB: SHH360 0x82aacf38
+// FUNCTION: SHH 0x10d6e6e0 ??$XML_ElementInstanceList@UTTipIcon@_UI@@UTTipIconSerializer@2@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTTipIconSerializer@_UI@@AAU?$TArray@PAUTTipIcon@_UI@@@@H@Z // FUNCTION: SHH360 0x82aacf38
 template void TXMLPropertyTextStreamWriter::XML_ElementInstanceList<_UI::TTipIcon, _UI::TTipIconSerializer>(TXMLPropertyFormatter&, _UI::TTipIconSerializer const&, TArray<_UI::TTipIcon*>&, int);
 // FUNCTION: SHH 0x10d6e8d0 ??$XML_ElementInstanceList@UTTipIcon@_UI@@UTTipIconSerializer@2@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTTipIconSerializer@_UI@@AAU?$TArray@PAUTTipIcon@_UI@@@@H@Z // FUNCTION: SHH360 0x82aad1a0
 template void TXMLPropertyBinaryStreamWriter::XML_ElementInstanceList<_UI::TTipIcon, _UI::TTipIconSerializer>(TXMLPropertyFormatter&, _UI::TTipIconSerializer const&, TArray<_UI::TTipIcon*>&, int);

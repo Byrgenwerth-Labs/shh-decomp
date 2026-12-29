@@ -3,7 +3,7 @@
 #include "TInstRenderData.h"
 #include "StdDynArray.hpp"
 #include <limits.h>
-INSTANCE_IMPLEMENT(ITextureSwap, IEntity) // FUNCTION: SHH 0x10381fc0 // FUNCTION: SHH 0x10381fd0 // FUNCTION: SHH 0x10381fe0 // FUNCTION: SHH 0x10381ff0 // FUNCTION: SHH 0x10382000 // FUNCTION: SHH360 0x824249c8 // FUNCTION: SHH360 0x824249d8 // FUNCTION: SHH360 0x824249e8 // FUNCTION: SHH360 0x824249f0 // STUB: SHH360 0x82424a00
+INSTANCE_IMPLEMENT(ITextureSwap, IEntity) // FUNCTION: SHH 0x10381fc0 // FUNCTION: SHH 0x10381fd0 // FUNCTION: SHH 0x10381fe0 // FUNCTION: SHH 0x10381ff0 // FUNCTION: SHH 0x10382000 // FUNCTION: SHH360 0x824249c8 // FUNCTION: SHH360 0x824249d8 // FUNCTION: SHH360 0x824249e8 // FUNCTION: SHH360 0x824249f0 // FUNCTION: SHH360 0x82424a00
 // include: c:\slayer\pc\slayer\engine\egraphics
 #include "../../../Slayer/StdGlobal/EGInterface.h"
 #include "../../../Slayer/Engine/eGraphics/material/RndTexture.h"
@@ -174,4 +174,4 @@ void ITextureSwap::Trigger() // FUNCTION: SHH 0x10382700 // STUB: SHH360 0x82425
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10383590 ??_GITextureSwap@@UAEPAXI@Z // FUNCTION: SHH360 0x82425108
-// FUNCTION: SHH 0x10383a50 ??_E?$TScriptDefTemplate@UITextureSwap@@@@UAEPAXI@Z // STUB: SHH360 0x82424bc8
+// FUNCTION: SHH 0x10383a50 ??_E?$TScriptDefTemplate@UITextureSwap@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82424bc8

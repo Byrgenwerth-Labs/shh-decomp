@@ -1566,7 +1566,7 @@ void TAITools::HandleAIInCombat(TAI* pAI) // FUNCTION: SHH 0x10614d40 // FUNCTIO
 	}
 }
 
-void TAITools::HandleDeadAI(TAI* pAI, bool bCharacterDeleted) // FUNCTION: SHH 0x10614d90 // STUB: SHH360 0x825de798
+void TAITools::HandleDeadAI(TAI* pAI, bool bCharacterDeleted) // FUNCTION: SHH 0x10614d90 // FUNCTION: SHH360 0x825de798
 {
 	if (!pAI)
 		return;
@@ -1891,7 +1891,7 @@ ICharacter* TAITools::GetClosestSquadMember(TAI* pAI, const TVector& direction, 
 	return 0;
 }
 
-void TAITools::OfferDialog(TAI* pAI, char* dialogType) // FUNCTION: SHH 0x10616380 // STUB: SHH360 0x825deab0
+void TAITools::OfferDialog(TAI* pAI, char* dialogType) // FUNCTION: SHH 0x10616380 // FUNCTION: SHH360 0x825deab0
 {
 	TDialogueEngine* pDE = TGO::Interface_DialogueEngine();
 	if (pDE && pAI->m_pCharacter->Stun_GetCurrent() > 0.0f)
@@ -1991,7 +1991,7 @@ bool TAITools::CanMoveToTarget(TAI* pAI) // FUNCTION: SHH 0x106166a0 // FUNCTION
 
 }
 
-bool TAITools::AllowCover(TAI* pAI) // FUNCTION: SHH 0x10616710 // STUB: SHH360 0x825dfca0
+bool TAITools::AllowCover(TAI* pAI) // FUNCTION: SHH 0x10616710 // FUNCTION: SHH360 0x825dfca0
 {
 	static const TIDString s_idAggressive = TIDStringLiteral("Aggressive");
 	if (pAI->GetBrain()->Get_AggressionLevelName() == s_idAggressive && (pAI->GetBrain()->Get_Confidence()) > 180.0)

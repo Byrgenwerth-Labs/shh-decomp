@@ -13,7 +13,7 @@ static const float MAX_RAMP = 10.0f;
 
 
 
-INSTANCE_IMPLEMENT(IAudioSetVolume, IEntity) // FUNCTION: SHH 0x104b8610 // FUNCTION: SHH 0x104b8620 // FUNCTION: SHH 0x104b8630 // FUNCTION: SHH 0x104b8640 // FUNCTION: SHH 0x104b8650 // FUNCTION: SHH360 0x824f36f0 // FUNCTION: SHH360 0x824f3700 // FUNCTION: SHH360 0x824f3710 // FUNCTION: SHH360 0x824f3718 // STUB: SHH360 0x824f3728
+INSTANCE_IMPLEMENT(IAudioSetVolume, IEntity) // FUNCTION: SHH 0x104b8610 // FUNCTION: SHH 0x104b8620 // FUNCTION: SHH 0x104b8630 // FUNCTION: SHH 0x104b8640 // FUNCTION: SHH 0x104b8650 // FUNCTION: SHH360 0x824f36f0 // FUNCTION: SHH360 0x824f3700 // FUNCTION: SHH360 0x824f3710 // FUNCTION: SHH360 0x824f3718 // FUNCTION: SHH360 0x824f3728
 
 
 
@@ -117,7 +117,7 @@ void IAudioSetVolume::UnTrigger() // FUNCTION: SHH 0x104b8e40 // FUNCTION: SHH36
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x104b9650 ??_EIAudioSetVolume@@UAEPAXI@Z // The scalar deleting destructor differs in its emitted extent and the base-destructor call sequence.
-// FUNCTION: SHH 0x104b96e0 ??_G?$TScriptDefTemplate@UIAudioSetVolume@@@@UAEPAXI@Z // STUB: SHH360 0x824f3968
+// FUNCTION: SHH 0x104b96e0 ??_G?$TScriptDefTemplate@UIAudioSetVolume@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824f3968
 // FUNCTION: SHH 0x104b9100 ?CreateInstance@?$TScriptDefTemplate@UIAudioSetVolume@@@@UAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // STUB: SHH360 0x824f3890
 // FUNCTION: SHH 0x104b9280 ?GetTypeInfo@?$TScriptDefTemplate@UIAudioSetVolume@@@@UAE?AUTTypeInfoPrim@@XZ // Needs the corresponding declaration, inline body or caller. // FUNCTION: SHH360 0x824f39b8
 // FUNCTION: SHH 0x104b92b0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIAudioSetVolume@@@@MAEPAUIInstance@@XZ // Needs the corresponding declaration, inline body or caller. // STUB: SHH360 0x824f3c68

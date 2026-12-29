@@ -185,7 +185,7 @@ template TPoseInformation& TArray<TPoseInformation>::At(int);
 template void TArray<TPoseInformation>::Erase(TPoseInformation*, TPoseInformation*);
 // FUNCTION: SHH 0x10714cf0 ?SetAllocLength@?$TArray@UTPoseInformation@@@@QAEXH@Z // Needs the pose sampling and interpolation, or the original array helper emission. // FUNCTION: SHH360 0x8268ffc8
 template void TArray<TPoseInformation>::SetAllocLength(int);
-// FUNCTION: SHH 0x10714ea0 ?Expand@?$TArray@UTPoseInformation@@@@AAEXH@Z // STUB: SHH360 0x826900c0
+// FUNCTION: SHH 0x10714ea0 ?Expand@?$TArray@UTPoseInformation@@@@AAEXH@Z // FUNCTION: SHH360 0x826900c0
 template void TArray<TPoseInformation>::Expand(int);
 // FUNCTION: SHH 0x10714f40 ?Allocate@?$TArray@UTPoseInformation@@@@CAPAUTPoseInformation@@H@Z // FUNCTION: SHH360 0x8268f738
 template TPoseInformation* TArray<TPoseInformation>::Allocate(int);

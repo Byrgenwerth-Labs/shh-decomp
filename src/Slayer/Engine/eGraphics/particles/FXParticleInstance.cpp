@@ -354,7 +354,7 @@ void TFXParticleInstance::FreeParticles() // FUNCTION: SHH 0x10ffead0 // FUNCTIO
 
 }
 static inline void SplitTablePosition(float position, int count, int& index, float& portion) { float scaled = position * (count - 1); index = static_cast<int>(scaled); portion = scaled - index; } // Inferred helper: its name and home are unknown, the retail and X360 builds both expand it.
-TRGB TFXParticleInstance::CalcColor(float fColorPosition) // FUNCTION: SHH 0x110098a0 // STUB: SHH360 0x82838c70
+TRGB TFXParticleInstance::CalcColor(float fColorPosition) // FUNCTION: SHH 0x110098a0 // FUNCTION: SHH360 0x82838c70
 {
 	TRGB cReturn;
 	int tColorIndex;

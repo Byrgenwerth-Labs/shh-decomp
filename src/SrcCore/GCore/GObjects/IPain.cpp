@@ -19,7 +19,7 @@ static const char* s_pDamageModeDesc[] =
 };
 
 // macro expansion (lines 28-28): IPain::GetClassScriptDef, IPain::GetScriptDef, IPain::GetScriptSize, IPain::GetScriptName, IPain::GetSingleton
-INSTANCE_IMPLEMENT(IPain, IEntity) // FUNCTION: SHH 0x104d4ca0 // FUNCTION: SHH 0x104d4cb0 // FUNCTION: SHH 0x104d4cc0 // FUNCTION: SHH 0x104d4cd0 // FUNCTION: SHH 0x104d4ce0 // FUNCTION: SHH360 0x82505678 // FUNCTION: SHH360 0x82505688 // FUNCTION: SHH360 0x82505698 // FUNCTION: SHH360 0x825056a0 // STUB: SHH360 0x825056b0
+INSTANCE_IMPLEMENT(IPain, IEntity) // FUNCTION: SHH 0x104d4ca0 // FUNCTION: SHH 0x104d4cb0 // FUNCTION: SHH 0x104d4cc0 // FUNCTION: SHH 0x104d4cd0 // FUNCTION: SHH 0x104d4ce0 // FUNCTION: SHH360 0x82505678 // FUNCTION: SHH360 0x82505688 // FUNCTION: SHH360 0x82505698 // FUNCTION: SHH360 0x825056a0 // FUNCTION: SHH360 0x825056b0
 
 IPain::IPain() // FUNCTION: SHH 0x104d4d20 // FUNCTION: SHH360 0x82506578
 	: m_AffectsTargetOnTrigger(false)
@@ -380,7 +380,7 @@ float IPain::Multisample(IObject* pObject, int handle) // FUNCTION: SHH 0x104d67
 // FUNCTION: SHH 0x104d7bc0 ?CreateInstance@?$TScriptDefTemplate@UIPain@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82505868
 // FUNCTION: SHH 0x104d7d40 ?GetTypeInfo@?$TScriptDefTemplate@UIPain@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82505bf8
 // FUNCTION: SHH 0x104d7d70 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPain@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82506f28
-// FUNCTION: SHH 0x104d7f10 ??_G?$TScriptDefTemplate@UIPain@@@@UAEPAXI@Z // STUB: SHH360 0x82505940
+// FUNCTION: SHH 0x104d7f10 ??_G?$TScriptDefTemplate@UIPain@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82505940
 
 // FUNCTION: SHH 0x104d6ff0 ??0?$TArray@UTTrackObject@IPain@@@@QAE@XZ // FUNCTION: SHH360 0x82505990
 // FUNCTION: SHH 0x104d7070 ??1?$TArray@UTTrackObject@IPain@@@@UAE@XZ // FUNCTION: SHH360 0x82506068
@@ -391,7 +391,7 @@ float IPain::Multisample(IObject* pObject, int handle) // FUNCTION: SHH 0x104d67
 // FUNCTION: SHH 0x104d7550 ??_E?$TArray@UTTrackObject@IPain@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82506148
 // FUNCTION: SHH 0x104d7590 ?At@?$TArray@UTTrackObject@IPain@@@@QAEAAUTTrackObject@IPain@@H@Z // FUNCTION: SHH360 0x82505a40
 // FUNCTION: SHH 0x104d7680 ?Erase@?$TArray@UTTrackObject@IPain@@@@QAEXPAUTTrackObject@IPain@@0@Z // FUNCTION: SHH360 0x82506198
-// FUNCTION: SHH 0x104d7790 ?Expand@?$TArray@UTTrackObject@IPain@@@@AAEXH@Z // STUB: SHH360 0x82507020
+// FUNCTION: SHH 0x104d7790 ?Expand@?$TArray@UTTrackObject@IPain@@@@AAEXH@Z // FUNCTION: SHH360 0x82507020
 // FUNCTION: SHH 0x104d7830 ?MoveToNewBuffer@?$TArray@UTTrackObject@IPain@@@@AAEXXZ // FUNCTION: SHH360 0x82506360
 // FUNCTION: SHH 0x104d7920 ?SetAllocLength@?$TArray@UTTrackObject@IPain@@@@QAEXH@Z // FUNCTION: SHH360 0x82506410
 // FUNCTION: SHH 0x104d7b70 ?Allocate@?$TArray@UTTrackObject@IPain@@@@CAPAUTTrackObject@IPain@@H@Z // FUNCTION: SHH360 0x82505b58

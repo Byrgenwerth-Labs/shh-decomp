@@ -11,7 +11,7 @@
 #include "ILevelProperties.h"
 #include "IWoundManager.h"
 #include "../GameLoadLog.h"
-INSTANCE_IMPLEMENT(IPoint, IEntity) // FUNCTION: SHH 0x1046b880 // FUNCTION: SHH 0x1046b890 // FUNCTION: SHH 0x1046b8a0 // FUNCTION: SHH 0x1046b8b0 // FUNCTION: SHH 0x1046b8c0 // FUNCTION: SHH360 0x824c01e0 // FUNCTION: SHH360 0x824c01f0 // FUNCTION: SHH360 0x824c0200 // FUNCTION: SHH360 0x824c0208 // STUB: SHH360 0x824c0218
+INSTANCE_IMPLEMENT(IPoint, IEntity) // FUNCTION: SHH 0x1046b880 // FUNCTION: SHH 0x1046b890 // FUNCTION: SHH 0x1046b8a0 // FUNCTION: SHH 0x1046b8b0 // FUNCTION: SHH 0x1046b8c0 // FUNCTION: SHH360 0x824c01e0 // FUNCTION: SHH360 0x824c01f0 // FUNCTION: SHH360 0x824c0200 // FUNCTION: SHH360 0x824c0208 // FUNCTION: SHH360 0x824c0218
 
 IPoint::IPoint() // FUNCTION: SHH 0x1046b900 // FUNCTION: SHH360 0x824c0248
 {
@@ -40,7 +40,7 @@ void IPoint::Prop_Serialize() // FUNCTION: SHH 0x1046ba60 // FUNCTION: SHH360 0x
 	IObject::Prop_Serialize();
 }
 
-INSTANCE_IMPLEMENT(IPointWarp, IPoint) // FUNCTION: SHH 0x1046bab0 // FUNCTION: SHH 0x1046bac0 // FUNCTION: SHH 0x1046bad0 // FUNCTION: SHH 0x1046bae0 // FUNCTION: SHH 0x1046baf0 // FUNCTION: SHH360 0x824c0340 // FUNCTION: SHH360 0x824c0350 // FUNCTION: SHH360 0x824c0360 // FUNCTION: SHH360 0x824c0368 // STUB: SHH360 0x824c0378
+INSTANCE_IMPLEMENT(IPointWarp, IPoint) // FUNCTION: SHH 0x1046bab0 // FUNCTION: SHH 0x1046bac0 // FUNCTION: SHH 0x1046bad0 // FUNCTION: SHH 0x1046bae0 // FUNCTION: SHH 0x1046baf0 // FUNCTION: SHH360 0x824c0340 // FUNCTION: SHH360 0x824c0350 // FUNCTION: SHH360 0x824c0360 // FUNCTION: SHH360 0x824c0368 // FUNCTION: SHH360 0x824c0378
 
 int IPointWarp::iMarker = 0;
 
@@ -193,7 +193,7 @@ IPointWarp* IPointWarp::Get(int idx) // FUNCTION: SHH 0x1046c5b0 // FUNCTION: SH
 	return 0;
 }
 
-void IPointWarp::WarpTo(IPointWarp* pTarget) // FUNCTION: SHH 0x1046c6a0 // The trigger-loop locals occupy different stack slots. // STUB: SHH360 0x824c0e58
+void IPointWarp::WarpTo(IPointWarp* pTarget) // FUNCTION: SHH 0x1046c6a0 // The trigger-loop locals occupy different stack slots. // FUNCTION: SHH360 0x824c0e58
 {
 	if (!pTarget)
 	{
@@ -213,7 +213,7 @@ void IPointWarp::WarpTo(IPointWarp* pTarget) // FUNCTION: SHH 0x1046c6a0 // The 
 	}
 }
 
-INSTANCE_IMPLEMENT(IPointSpawnPlayer, IPoint) // FUNCTION: SHH 0x1046c760 // FUNCTION: SHH 0x1046c770 // FUNCTION: SHH 0x1046c780 // FUNCTION: SHH 0x1046c790 // FUNCTION: SHH 0x1046c7a0 // FUNCTION: SHH360 0x824c03c8 // FUNCTION: SHH360 0x824c03d8 // FUNCTION: SHH360 0x824c03e8 // FUNCTION: SHH360 0x824c03f0 // STUB: SHH360 0x824c0400
+INSTANCE_IMPLEMENT(IPointSpawnPlayer, IPoint) // FUNCTION: SHH 0x1046c760 // FUNCTION: SHH 0x1046c770 // FUNCTION: SHH 0x1046c780 // FUNCTION: SHH 0x1046c790 // FUNCTION: SHH 0x1046c7a0 // FUNCTION: SHH360 0x824c03c8 // FUNCTION: SHH360 0x824c03d8 // FUNCTION: SHH360 0x824c03e8 // FUNCTION: SHH360 0x824c03f0 // FUNCTION: SHH360 0x824c0400
 
 IPointSpawnPlayer::IPointSpawnPlayer() // FUNCTION: SHH 0x1046c7e0 // FUNCTION: SHH360 0x824c1d00
 	: m_bSnapToGround(true)
@@ -237,7 +237,7 @@ bool IPointSpawnPlayer::Init() // FUNCTION: SHH 0x1046c940 // FUNCTION: SHH360 0
 	return true;
 }
 
-void IPointSpawnPlayer::InitInLevel() // FUNCTION: SHH 0x1046c9b0 // STUB: SHH360 0x824c0f18
+void IPointSpawnPlayer::InitInLevel() // FUNCTION: SHH 0x1046c9b0 // FUNCTION: SHH360 0x824c0f18
 {
 	if (m_pPlayer)
 	{
@@ -439,9 +439,9 @@ void IPointSpawnPlayer::Prop_Serialize() // FUNCTION: SHH 0x1046d800 // FUNCTION
 // FUNCTION: SHH 0x1046e490 ?GetTypeName@IPointSpawnPlayer@@UAEPBDXZ // FUNCTION: SHH360 0x824c1d98
 // FUNCTION: SHH 0x1046e4b0 ?IsEditorType@IPointSpawnPlayer@@UBE_NXZ // FUNCTION: SHH360 0x824c1da8
 // FUNCTION: SHH 0x1046e4c0 ??_EIPointSpawnPlayer@@UAEPAXI@Z // FUNCTION: SHH360 0x824c22f0
-// FUNCTION: SHH 0x1046f840 ??_E?$TScriptDefTemplate@UIPoint@@@@UAEPAXI@Z // STUB: SHH360 0x824c08f8
-// FUNCTION: SHH 0x1046fbe0 ??_E?$TScriptDefTemplate@UIPointWarp@@@@UAEPAXI@Z // STUB: SHH360 0x824c0948
-// FUNCTION: SHH 0x1046ff80 ??_E?$TScriptDefTemplate@UIPointSpawnPlayer@@@@UAEPAXI@Z // STUB: SHH360 0x824c0998
+// FUNCTION: SHH 0x1046f840 ??_E?$TScriptDefTemplate@UIPoint@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824c08f8
+// FUNCTION: SHH 0x1046fbe0 ??_E?$TScriptDefTemplate@UIPointWarp@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824c0948
+// FUNCTION: SHH 0x1046ff80 ??_E?$TScriptDefTemplate@UIPointSpawnPlayer@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824c0998
 
 // FUNCTION: SHH 0x1046e570 ?Clear@?$TArray@UTLightEffectInfo@@@@QAEXXZ // FUNCTION: SHH360 0x824c20a0
 // FUNCTION: SHH 0x1046e9a0 ??1?$TArray@PAUIPointWarp@@@@UAE@XZ // FUNCTION: SHH360 0x824c1508
@@ -474,7 +474,7 @@ template void TArray<IPointWarp::TWarpData>::InsertAtIndex(int, IPointWarp::TWar
 template bool TArray<IPointWarp::TWarpData>::Remove(int);
 // FUNCTION: SHH 0x1046eee0 ?Erase@?$TArray@UTWarpData@IPointWarp@@@@QAEXPAUTWarpData@IPointWarp@@0@Z // FUNCTION: SHH360 0x824c1638
 template void TArray<IPointWarp::TWarpData>::Erase(IPointWarp::TWarpData*, IPointWarp::TWarpData*);
-// FUNCTION: SHH 0x1046eff0 ?Expand@?$TArray@UTWarpData@IPointWarp@@@@AAEXH@Z // STUB: SHH360 0x824c21c8
+// FUNCTION: SHH 0x1046eff0 ?Expand@?$TArray@UTWarpData@IPointWarp@@@@AAEXH@Z // FUNCTION: SHH360 0x824c21c8
 template void TArray<IPointWarp::TWarpData>::Expand(int);
 // FUNCTION: SHH 0x1046f090 ?MoveToNewBuffer@?$TArray@UTWarpData@IPointWarp@@@@AAEXXZ // FUNCTION: SHH360 0x824c18e0
 template void TArray<IPointWarp::TWarpData>::MoveToNewBuffer();

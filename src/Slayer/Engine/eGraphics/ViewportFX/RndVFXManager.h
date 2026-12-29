@@ -49,7 +49,7 @@ public:
 	static void LoadShaders();
 	static void UnloadShaders();
 	virtual void Render() = 0;
-	virtual void Release() {} // FUNCTION: SHH 0x11160950 // STUB: SHH360 0x82743600
+	virtual void Release() {} // FUNCTION: SHH 0x11160950 // FUNCTION: SHH360 0x82743600
 	virtual void SetActive(const bool bEnabled) { m_bIsEnabled = bEnabled; } // FUNCTION: SHH 0x1081b290 // FUNCTION: SHH360 0x82743608
 	TRndVFXType GetType() { return m_type; }
 };

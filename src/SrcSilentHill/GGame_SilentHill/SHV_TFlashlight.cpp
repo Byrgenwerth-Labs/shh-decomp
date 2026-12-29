@@ -961,7 +961,7 @@ void TFlashlight::ClearSourceLightEffect() // FUNCTION: SHH 0x10e4d5a0
 // FUNCTION: SHH 0x10e50e70 ?OnHeapReset@?$TArray@PAUTLightEffectInfo@@@@UAEXXZ // FUNCTION: SHH360 0x82b43da8
 // FUNCTION: SHH 0x10e50f30 ?Add@?$TArray@PAUTLightEffectInfo@@@@QAEHABQAUTLightEffectInfo@@@Z // FUNCTION: SHH360 0x82b44f10
 
-// FUNCTION: SHH 0x10e51350 ?Expand@?$TArray@PAUTLightEffectInfo@@@@AAEXH@Z // STUB: SHH360 0x82b44df0
+// FUNCTION: SHH 0x10e51350 ?Expand@?$TArray@PAUTLightEffectInfo@@@@AAEXH@Z // FUNCTION: SHH360 0x82b44df0
 // FUNCTION: SHH 0x10e513f0 ?MoveToNewBuffer@?$TArray@PAUTLightEffectInfo@@@@AAEXXZ // FUNCTION: SHH360 0x82b43e60
 // FUNCTION: SHH 0x10e519e0 ?SetAllocLength@?$TArray@PAUTLightEffectInfo@@@@QAEXH@Z // FUNCTION: SHH360 0x82b43ef0
 // FUNCTION: SHH 0x10e51b90 ?Allocate@?$TArray@PAUTLightEffectInfo@@@@CAPAPAUTLightEffectInfo@@H@Z // FUNCTION: SHH360 0x82b41e10
@@ -978,10 +978,10 @@ template void TArray<TLightEffectInfo*>::MoveToNewBuffer();
 template void TArray<TLightEffectInfo*>::SetAllocLength(int);
 template TLightEffectInfo** TArray<TLightEffectInfo*>::Allocate(int);
 template void TArray<TLightEffectInfo*>::Erase(TLightEffectInfo**, TLightEffectInfo**);
-// FUNCTION: SHH 0x10e51090 ??$XML_Element@UTFlashlightProperties@@@TXMLPropertyFormatter@@QAEXPBDAAUTFlashlightProperties@@00@Z // STUB: SHH360 0x82b461f0
+// FUNCTION: SHH 0x10e51090 ??$XML_Element@UTFlashlightProperties@@@TXMLPropertyFormatter@@QAEXPBDAAUTFlashlightProperties@@00@Z // FUNCTION: SHH360 0x82b461f0
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_Element<TFlashlightProperties>(char const*, TFlashlightProperties&, char const*, char const*);
-// FUNCTION: SHH 0x10e511d0 ??$XML_Element@UTFlashlightOmniProperties@@@TXMLPropertyFormatter@@QAEXPBDAAUTFlashlightOmniProperties@@00@Z // STUB: SHH360 0x82b462d0
+// FUNCTION: SHH 0x10e511d0 ??$XML_Element@UTFlashlightOmniProperties@@@TXMLPropertyFormatter@@QAEXPBDAAUTFlashlightOmniProperties@@00@Z // FUNCTION: SHH360 0x82b462d0
 template void TXMLPropertyFormatter::XML_Element<TFlashlightOmniProperties>(char const*, TFlashlightOmniProperties&, char const*, char const*);
 // FUNCTION: SHH 0x10e514a0 ??$XML_Element@UTFlashlightProperties@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTFlashlightProperties@@11@Z // FUNCTION: SHH360 0x82b45e20
 template void TXMLPropertyTextStreamWriter::XML_Element<TFlashlightProperties>(TXMLPropertyFormatter&, char const*, TFlashlightProperties&, char const*, char const*);

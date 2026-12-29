@@ -1,7 +1,7 @@
 #include "SHV_IInvestigationPuzCtlrDigitLock.h"
 #include "../../SrcCore/GCore/GObjects/InstanceManager.h"
 #include "StdDynArray.hpp"
-INSTANCE_IMPLEMENT(IInvestigationPuzzle_DigitLock, IInvestigationPuzzleController) // FUNCTION: SHH 0x10e81070 // FUNCTION: SHH 0x10e81080 // FUNCTION: SHH 0x10e81090 // FUNCTION: SHH 0x10e810a0 // FUNCTION: SHH 0x10e810b0 // FUNCTION: SHH360 0x82b65558 // FUNCTION: SHH360 0x82b65568 // FUNCTION: SHH360 0x82b65578 // FUNCTION: SHH360 0x82b65580 // STUB: SHH360 0x82b65590
+INSTANCE_IMPLEMENT(IInvestigationPuzzle_DigitLock, IInvestigationPuzzleController) // FUNCTION: SHH 0x10e81070 // FUNCTION: SHH 0x10e81080 // FUNCTION: SHH 0x10e81090 // FUNCTION: SHH 0x10e810a0 // FUNCTION: SHH 0x10e810b0 // FUNCTION: SHH360 0x82b65558 // FUNCTION: SHH360 0x82b65568 // FUNCTION: SHH360 0x82b65578 // FUNCTION: SHH360 0x82b65580 // FUNCTION: SHH360 0x82b65590
 
 
 
@@ -181,7 +181,7 @@ void IInvestigationPuzzle_DigitLock::RequestSolutionTest() // FUNCTION: SHH 0x10
 // FUNCTION: SHH 0x10e82710 ?GetTypeInfo@?$TScriptDefTemplate@UIInvestigationPuzzle_DigitLock@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b65930
 // FUNCTION: SHH 0x10e82740 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInvestigationPuzzle_DigitLock@@@@MAEPAUIInstance@@XZ // Open. The declined default object constructor reserves a different frame in retail. // STUB: SHH360 0x82b661b8
 // FUNCTION: SHH 0x10e82ad0 ??_GIInvestigationPuzzle_DigitLock@@UAEPAXI@Z
-// FUNCTION: SHH 0x10e82b70 ??_E?$TScriptDefTemplate@UIInvestigationPuzzle_DigitLock@@@@UAEPAXI@Z // STUB: SHH360 0x82b65780
+// FUNCTION: SHH 0x10e82b70 ??_E?$TScriptDefTemplate@UIInvestigationPuzzle_DigitLock@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b65780
 
 // FUNCTION: SHH 0x10e81bf0 ?Add@?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@QAEHABU?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@Z // FUNCTION: SHH360 0x82b66360
 template int TArray<IInstancePtr<IInvestigationPuzzle_DigitLock> >::Add(IInstancePtr<IInvestigationPuzzle_DigitLock> const&);
@@ -196,7 +196,7 @@ template void TArray<IInstancePtr<IInvestigationPuzzle_DigitLock> >::Clear();
 template IInstancePtr<IInvestigationPuzzle_DigitLock>::~IInstancePtr();
 // FUNCTION: SHH 0x10e81f40 ?At@?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@QAEAAU?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@H@Z // FUNCTION: SHH360 0x82b65838
 template IInstancePtr<IInvestigationPuzzle_DigitLock>& TArray<IInstancePtr<IInvestigationPuzzle_DigitLock> >::At(int);
-// FUNCTION: SHH 0x10e82030 ?Expand@?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@AAEXH@Z // STUB: SHH360 0x82b662b0
+// FUNCTION: SHH 0x10e82030 ?Expand@?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@AAEXH@Z // FUNCTION: SHH360 0x82b662b0
 template void TArray<IInstancePtr<IInvestigationPuzzle_DigitLock> >::Expand(int);
 // FUNCTION: SHH 0x10e82380 ?Allocate@?$TArray@U?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@@@CAPAU?$IInstancePtr@UIInvestigationPuzzle_DigitLock@@@@H@Z // FUNCTION: SHH360 0x82b658d8
 template IInstancePtr<IInvestigationPuzzle_DigitLock>* TArray<IInstancePtr<IInvestigationPuzzle_DigitLock> >::Allocate(int);

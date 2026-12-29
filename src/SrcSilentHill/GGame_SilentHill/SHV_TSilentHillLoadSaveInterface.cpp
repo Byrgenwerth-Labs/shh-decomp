@@ -751,7 +751,7 @@ const char* TSilentHillLoadSaveInterface::Xbox_GetThumbnailFileName() const // F
 
 } // namespace Sessions
 
-INSTANCE_IMPLEMENT(ISilentHillLoadSaveManager, IEntity) // FUNCTION: SHH 0x10ee5920 // FUNCTION: SHH 0x10ee5930 // FUNCTION: SHH 0x10ee5940 // FUNCTION: SHH 0x10ee5950 // FUNCTION: SHH 0x10ee5960 // FUNCTION: SHH360 0x82ba6698 // FUNCTION: SHH360 0x82ba66a8 // FUNCTION: SHH360 0x82ba66b8 // FUNCTION: SHH360 0x82ba66c0 // STUB: SHH360 0x82ba66d0
+INSTANCE_IMPLEMENT(ISilentHillLoadSaveManager, IEntity) // FUNCTION: SHH 0x10ee5920 // FUNCTION: SHH 0x10ee5930 // FUNCTION: SHH 0x10ee5940 // FUNCTION: SHH 0x10ee5950 // FUNCTION: SHH 0x10ee5960 // FUNCTION: SHH360 0x82ba6698 // FUNCTION: SHH360 0x82ba66a8 // FUNCTION: SHH360 0x82ba66b8 // FUNCTION: SHH360 0x82ba66c0 // FUNCTION: SHH360 0x82ba66d0
 
 ISilentHillLoadSaveManager::ISilentHillLoadSaveManager() // FUNCTION: SHH 0x10ee59a0 // FUNCTION: SHH360 0x82ba7398
 {
@@ -798,7 +798,7 @@ void ISilentHillLoadSaveManager::Object_Remove() // FUNCTION: SHH 0x10ee5ad0 // 
 // FUNCTION: SHH 0x10ee6730 ?CreateInstance@?$TScriptDefTemplate@UISilentHillLoadSaveManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82ba67c8
 // FUNCTION: SHH 0x10ee68b0 ?GetTypeInfo@?$TScriptDefTemplate@UISilentHillLoadSaveManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82ba71e8
 // FUNCTION: SHH 0x10ee68e0 ?CreateDefaultInstance@?$TScriptDefTemplate@UISilentHillLoadSaveManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82ba7610
-// FUNCTION: SHH 0x10ee6a80 ??_G?$TScriptDefTemplate@UISilentHillLoadSaveManager@@@@UAEPAXI@Z // STUB: SHH360 0x82ba68a0
+// FUNCTION: SHH 0x10ee6a80 ??_G?$TScriptDefTemplate@UISilentHillLoadSaveManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82ba68a0
 
 // GLOBAL: SHH 0x118ff370
 const char* UNLOCKABLE_COSTUMES[] =

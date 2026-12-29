@@ -188,14 +188,14 @@ struct TRndDecalInterface
 
 
 
-inline void TRndDecalInterface::TDecal::SetHasBeenProcessed() // FUNCTION: SHH 0x1110b5a0 // STUB: SHH360 0x82928fc8
+inline void TRndDecalInterface::TDecal::SetHasBeenProcessed() // FUNCTION: SHH 0x1110b5a0 // FUNCTION: SHH360 0x82928fc8
 {
 	ASSERT(!m_Processed);
 	m_Processed = true;
 }
 
 
-inline TRndDecalInterface::DecalDataSet* TRndDecalInterface::TDecal::GetNewDecalDataSet() // FUNCTION: SHH 0x1110b600 // STUB: SHH360 0x82928f20
+inline TRndDecalInterface::DecalDataSet* TRndDecalInterface::TDecal::GetNewDecalDataSet() // FUNCTION: SHH 0x1110b600 // FUNCTION: SHH360 0x82928f20
 {
 	if (m_UsedDecalCount >= s_MaxDecalSets)
 	{

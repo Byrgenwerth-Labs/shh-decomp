@@ -610,16 +610,16 @@ template void TArray<TResource<HavokAnimationAPI::THavokAnimData> >::InsertAtInd
 // FUNCTION: SHH 0x10ef0840 ?At@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAEAAUTInitialTransform@TAnimatedCinematicData@@H@Z // FUNCTION: SHH360 0x829f9848
 // FUNCTION: SHH 0x10ef0930 ?Insert@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAEPAUTInitialTransform@TAnimatedCinematicData@@PAU23@ABU23@@Z // The shared pointer-position TArray::Insert overload still needs its definition. // FUNCTION: SHH360 0x829fc630
 // FUNCTION: SHH 0x10ef0cc0 ?Erase@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAEXPAUTInitialTransform@TAnimatedCinematicData@@0@Z // FUNCTION: SHH360 0x829fa7e8
-// FUNCTION: SHH 0x10ef0dc0 ?Expand@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@AAEXH@Z // STUB: SHH360 0x829fbe50
+// FUNCTION: SHH 0x10ef0dc0 ?Expand@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@AAEXH@Z // FUNCTION: SHH360 0x829fbe50
 // FUNCTION: SHH 0x10ef0e60 ?MoveToNewBuffer@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@AAEXXZ // FUNCTION: SHH360 0x829fb868
 // FUNCTION: SHH 0x10ef0ee0 ??$Add@PBUTInitialTransform@TAnimatedCinematicData@@@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAEXPBUTInitialTransform@TAnimatedCinematicData@@0@Z // FUNCTION: SHH360 0x829fc760
 // FUNCTION: SHH 0x10ef0f20 ?At@?$TArray@UTShot@TAnimatedCinematicData@@@@QAEAAUTShot@TAnimatedCinematicData@@H@Z // FUNCTION: SHH360 0x829f9910
-// FUNCTION: SHH 0x10ef1010 ?Expand@?$TArray@UTShot@TAnimatedCinematicData@@@@AAEXH@Z // STUB: SHH360 0x829fb910
+// FUNCTION: SHH 0x10ef1010 ?Expand@?$TArray@UTShot@TAnimatedCinematicData@@@@AAEXH@Z // FUNCTION: SHH360 0x829fb910
 // FUNCTION: SHH 0x10ef10b0 ?MoveToNewBuffer@?$TArray@UTShot@TAnimatedCinematicData@@@@AAEXXZ // FUNCTION: SHH360 0x829faf20
 // FUNCTION: SHH 0x10ef1190 ??$Add@PBUTShot@TAnimatedCinematicData@@@?$TArray@UTShot@TAnimatedCinematicData@@@@QAEXPBUTShot@TAnimatedCinematicData@@0@Z // FUNCTION: SHH360 0x829fbef8
 // FUNCTION: SHH 0x10ef11d0 ?Clear@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@QAEXXZ // FUNCTION: SHH360 0x829fa8b0
 // FUNCTION: SHH 0x10ef1250 ?At@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@QAEAAPAUTCinematicObject@TAnimatedCinematicData@@H@Z // FUNCTION: SHH360 0x829f99b8
-// FUNCTION: SHH 0x10ef1340 ?Expand@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@AAEXH@Z // STUB: SHH360 0x829fafc0
+// FUNCTION: SHH 0x10ef1340 ?Expand@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@AAEXH@Z // FUNCTION: SHH360 0x829fafc0
 // FUNCTION: SHH 0x10ef13e0 ?MoveToNewBuffer@?$TArray@PAUTCinematicObject@TAnimatedCinematicData@@@@AAEXXZ // FUNCTION: SHH360 0x829fa8f8
 // FUNCTION: SHH 0x10ef1490 ?SetAllocLength@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@QAEXH@Z // Buffer relocation and exception cleanup differ in the shared array implementation. // FUNCTION: SHH360 0x829fb9b8
 // FUNCTION: SHH 0x10ef15f0 ?Allocate@?$TArray@UTInitialTransform@TAnimatedCinematicData@@@@CAPAUTInitialTransform@TAnimatedCinematicData@@H@Z // FUNCTION: SHH360 0x829f9a50

@@ -2399,15 +2399,15 @@ int TReactionTable::Constrain(int value, int min, int max, const char* desc) // 
 // FUNCTION: SHH 0x10711eb0 ??_E?$TArray@PAUTSubtable@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826877e0
 // FUNCTION: SHH 0x107129d0 ?Clear@?$TArray@PAUTSubtable_Move@@@@QAEXXZ // FUNCTION: SHH360 0x82687a38
 // FUNCTION: SHH 0x10712a50 ?At@?$TArray@PAUTSubtable_Move@@@@QAEAAPAUTSubtable_Move@@H@Z // FUNCTION: SHH360 0x82686520
-// FUNCTION: SHH 0x10712b40 ?Expand@?$TArray@PAUTSubtable_Move@@@@AAEXH@Z // STUB: SHH360 0x82688700
+// FUNCTION: SHH 0x10712b40 ?Expand@?$TArray@PAUTSubtable_Move@@@@AAEXH@Z // FUNCTION: SHH360 0x82688700
 // FUNCTION: SHH 0x10712be0 ?MoveToNewBuffer@?$TArray@PAUTSubtable_Move@@@@AAEXXZ // FUNCTION: SHH360 0x82687a80
 // FUNCTION: SHH 0x10712c90 ?Clear@?$TArray@PAUTSubtable_Rule@@@@QAEXXZ // FUNCTION: SHH360 0x82687b10
 // FUNCTION: SHH 0x10712d10 ?At@?$TArray@PAUTSubtable_Rule@@@@QAEAAPAUTSubtable_Rule@@H@Z // FUNCTION: SHH360 0x826865c8
-// FUNCTION: SHH 0x10712e00 ?Expand@?$TArray@PAUTSubtable_Rule@@@@AAEXH@Z // STUB: SHH360 0x826887a8
+// FUNCTION: SHH 0x10712e00 ?Expand@?$TArray@PAUTSubtable_Rule@@@@AAEXH@Z // FUNCTION: SHH360 0x826887a8
 // FUNCTION: SHH 0x10712ea0 ?MoveToNewBuffer@?$TArray@PAUTSubtable_Rule@@@@AAEXXZ // FUNCTION: SHH360 0x82687b58
 // FUNCTION: SHH 0x10712f50 ?Clear@?$TArray@PAUTSubtable@@@@QAEXXZ // FUNCTION: SHH360 0x82687be8
 // FUNCTION: SHH 0x10712fd0 ?At@?$TArray@PAUTSubtable@@@@QAEAAPAUTSubtable@@H@Z // FUNCTION: SHH360 0x82686670
-// FUNCTION: SHH 0x107130c0 ?Expand@?$TArray@PAUTSubtable@@@@AAEXH@Z // STUB: SHH360 0x82688850
+// FUNCTION: SHH 0x107130c0 ?Expand@?$TArray@PAUTSubtable@@@@AAEXH@Z // FUNCTION: SHH360 0x82688850
 // FUNCTION: SHH 0x10713160 ?MoveToNewBuffer@?$TArray@PAUTSubtable@@@@AAEXXZ // FUNCTION: SHH360 0x82687c30
 // FUNCTION: SHH 0x107137c0 ?SetAllocLength@?$TArray@PAUTSubtable_Move@@@@QAEXH@Z // FUNCTION: SHH360 0x82687d10
 // FUNCTION: SHH 0x10713970 ?Allocate@?$TArray@PAUTSubtable_Move@@@@CAPAPAUTSubtable_Move@@H@Z // FUNCTION: SHH360 0x82686760
@@ -2499,7 +2499,7 @@ template TReactionRule& TArray<TReactionRule>::At(int);
 template void TArray<TReactionRule>::Add(TArray<TReactionRule> const&);
 // FUNCTION: SHH 0x10712280 ?Erase@?$TArray@UTReactionRule@@@@QAEXPAUTReactionRule@@0@Z // FUNCTION: SHH360 0x82687898
 template void TArray<TReactionRule>::Erase(TReactionRule*, TReactionRule*);
-// FUNCTION: SHH 0x10712390 ?Expand@?$TArray@UTReactionRule@@@@AAEXH@Z // STUB: SHH360 0x8268b030
+// FUNCTION: SHH 0x10712390 ?Expand@?$TArray@UTReactionRule@@@@AAEXH@Z // FUNCTION: SHH360 0x8268b030
 template void TArray<TReactionRule>::Expand(int);
 // FUNCTION: SHH 0x10712430 ?MoveToNewBuffer@?$TArray@UTReactionRule@@@@AAEXXZ // FUNCTION: SHH360 0x82688ec0
 template void TArray<TReactionRule>::MoveToNewBuffer();
@@ -2511,7 +2511,7 @@ template TReactionSubtable& TArray<TReactionSubtable>::At(int);
 template void TArray<TReactionSubtable>::Add(TArray<TReactionSubtable> const&);
 // FUNCTION: SHH 0x10712730 ?Erase@?$TArray@UTReactionSubtable@@@@QAEXPAUTReactionSubtable@@0@Z // FUNCTION: SHH360 0x82687998
 template void TArray<TReactionSubtable>::Erase(TReactionSubtable*, TReactionSubtable*);
-// FUNCTION: SHH 0x10712850 ?Expand@?$TArray@UTReactionSubtable@@@@AAEXH@Z // STUB: SHH360 0x82688f50
+// FUNCTION: SHH 0x10712850 ?Expand@?$TArray@UTReactionSubtable@@@@AAEXH@Z // FUNCTION: SHH360 0x82688f50
 template void TArray<TReactionSubtable>::Expand(int);
 // FUNCTION: SHH 0x107128f0 ?MoveToNewBuffer@?$TArray@UTReactionSubtable@@@@AAEXXZ // FUNCTION: SHH360 0x82688680
 template void TArray<TReactionSubtable>::MoveToNewBuffer();

@@ -529,7 +529,7 @@ void StringsManager::Shutdown() // FUNCTION: SHH 0x10c99030 // FUNCTION: SHH360 
 // FUNCTION: SHH 0x10c99fe0 ?Find@?$TStrHashTable@$0BLFJ@@?A0x13561710@StringsManager@@QBEPBQAUTStrHashNode@3@PBDAAI_N2@Z
 // FUNCTION: SHH 0x10c9a1d0 ?At@?$TArray@UTStrEntry@StringsManager@@@@QAEAAUTStrEntry@StringsManager@@H@Z // FUNCTION: SHH360 0x82c03a68
 // FUNCTION: SHH 0x10c9a2c0 ?Sort@?$TArray@UTStrEntry@StringsManager@@@@QAEXHHP6AHPBUTStrEntry@StringsManager@@0@Z@Z // FUNCTION: SHH360 0x82c03af8
-// FUNCTION: SHH 0x10c9a3d0 ?Expand@?$TArray@UTStrEntry@StringsManager@@@@AAEXH@Z // STUB: SHH360 0x82c04aa0
+// FUNCTION: SHH 0x10c9a3d0 ?Expand@?$TArray@UTStrEntry@StringsManager@@@@AAEXH@Z // FUNCTION: SHH360 0x82c04aa0
 // FUNCTION: SHH 0x10c9a470 ?MoveToNewBuffer@?$TArray@UTStrEntry@StringsManager@@@@AAEXXZ // FUNCTION: SHH360 0x82c04868
 // FUNCTION: SHH 0x10c9a550 ?ComputeHash@?$TStrHashTable@$0BLFJ@@?A0x13561710@StringsManager@@ABEIPBDAAI@Z
 // FUNCTION: SHH 0x10c9a5e0 ?SetAllocLength@?$TArray@UTStrEntry@StringsManager@@@@QAEXH@Z // FUNCTION: SHH360 0x82c04920

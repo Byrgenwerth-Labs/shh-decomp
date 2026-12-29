@@ -858,7 +858,7 @@ bool _UI::TUISaveGameScript::CopySlotToCurrentData(int slotIndex) // FUNCTION: S
 
 
 
-void _UI::TUISaveGameScript::PopulateSaveGameList() // FUNCTION: SHH 0x10dc8bc0 // STUB: SHH360 0x82ae6db8
+void _UI::TUISaveGameScript::PopulateSaveGameList() // FUNCTION: SHH 0x10dc8bc0 // FUNCTION: SHH360 0x82ae6db8
 {
 	TIDString textTag;
 	TArray<TString> dSlotLevelNameList;
@@ -1341,7 +1341,7 @@ void _UI::TUIStartScreenScript::Init() // FUNCTION: SHH 0x10dcad10 // FUNCTION: 
 		m_cheatCodeChecker[i].Init(i, dCheatCode);
 }
 
-bool _UI::TUIStartScreenScript::Call(TIDString scriptMessage) // FUNCTION: SHH 0x10dcae50 // STUB: SHH360 0x82ae3e40
+bool _UI::TUIStartScreenScript::Call(TIDString scriptMessage) // FUNCTION: SHH 0x10dcae50 // FUNCTION: SHH360 0x82ae3e40
 {
 	if (scriptMessage == TIDStringLiteral("ResetSplashScreen"))
 	{
@@ -1502,7 +1502,7 @@ namespace _UI { struct TUINonLocalizedTextScreenItem; }
 // FUNCTION: SHH 0x10dce380 ?OnHeapReset@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@UAEXXZ // FUNCTION: SHH360 0x82ae5388
 // FUNCTION: SHH 0x10dce440 ?Add@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@QAEHABQAUTUINonLocalizedTextScreenItem@_UI@@@Z // FUNCTION: SHH360 0x82ae68c8
 // FUNCTION: SHH 0x10dce5e0 ?At@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@QAEAAPAUTUINonLocalizedTextScreenItem@_UI@@H@Z // FUNCTION: SHH360 0x82ae3ff0
-// FUNCTION: SHH 0x10dce6d0 ?Expand@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@AAEXH@Z // STUB: SHH360 0x82ae6298
+// FUNCTION: SHH 0x10dce6d0 ?Expand@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@AAEXH@Z // FUNCTION: SHH360 0x82ae6298
 // FUNCTION: SHH 0x10dce770 ?MoveToNewBuffer@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@AAEXXZ // FUNCTION: SHH360 0x82ae5440
 // FUNCTION: SHH 0x10dce820 ?SetAllocLength@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@QAEXH@Z // FUNCTION: SHH360 0x82ae54d0
 // FUNCTION: SHH 0x10dce9d0 ?Allocate@?$TArray@PAUTUINonLocalizedTextScreenItem@_UI@@@@CAPAPAUTUINonLocalizedTextScreenItem@_UI@@H@Z // FUNCTION: SHH360 0x82ae4078

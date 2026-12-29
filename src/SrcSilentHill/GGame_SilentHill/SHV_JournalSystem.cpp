@@ -42,7 +42,7 @@ TSilentHillJournalDatabase* ISilentHillJournalManager::m_pDatabase; // GLOBAL: S
 
 
 
-INSTANCE_IMPLEMENT(ISilentHillJournalTrigger, IEntity) // FUNCTION: SHH 0x10d6f520 // FUNCTION: SHH 0x10d6f530 // FUNCTION: SHH 0x10d6f540 // FUNCTION: SHH 0x10d6f550 // FUNCTION: SHH 0x10d6f560 // FUNCTION: SHH360 0x82aad788 // FUNCTION: SHH360 0x82aad798 // FUNCTION: SHH360 0x82aad7a8 // FUNCTION: SHH360 0x82aad7b0 // STUB: SHH360 0x82aad7c0
+INSTANCE_IMPLEMENT(ISilentHillJournalTrigger, IEntity) // FUNCTION: SHH 0x10d6f520 // FUNCTION: SHH 0x10d6f530 // FUNCTION: SHH 0x10d6f540 // FUNCTION: SHH 0x10d6f550 // FUNCTION: SHH 0x10d6f560 // FUNCTION: SHH360 0x82aad788 // FUNCTION: SHH360 0x82aad798 // FUNCTION: SHH360 0x82aad7a8 // FUNCTION: SHH360 0x82aad7b0 // FUNCTION: SHH360 0x82aad7c0
 
 
 ISilentHillJournalTrigger::ISilentHillJournalTrigger() : m_eJournalEntryState(JournalEntryState_Locked), m_bShowUIElement(true) // FUNCTION: SHH 0x10d6f5a0 // FUNCTION: SHH360 0x82aad7f0
@@ -109,7 +109,7 @@ TSilentHillJournalDatabase::TSilentHillJournalDatabase() // FUNCTION: SHH 0x10d6
 
 }
 
-void TSilentHillJournalDatabase::SetJournalEntryState(TIDString entryName, EJournalEntryState eState) // FUNCTION: SHH 0x10d6f8e0 // STUB: SHH360 0x82aaf5a8
+void TSilentHillJournalDatabase::SetJournalEntryState(TIDString entryName, EJournalEntryState eState) // FUNCTION: SHH 0x10d6f8e0 // FUNCTION: SHH360 0x82aaf5a8
 {
 	for (int i = 0; i < m_dEntries.Length(); i++)
 	{
@@ -122,7 +122,7 @@ void TSilentHillJournalDatabase::SetJournalEntryState(TIDString entryName, EJour
 	}
 }
 
-EJournalEntryState TSilentHillJournalDatabase::GetJournalEntryState(TIDString entryName) const // FUNCTION: SHH 0x10d6fa30 // STUB: SHH360 0x82aaf088
+EJournalEntryState TSilentHillJournalDatabase::GetJournalEntryState(TIDString entryName) const // FUNCTION: SHH 0x10d6fa30 // FUNCTION: SHH360 0x82aaf088
 {
 	for (int i = 0; i < m_dEntries.Length(); i++)
 	{
@@ -192,7 +192,7 @@ void TSilentHillJournalDatabase::Reset() // FUNCTION: SHH 0x10d6fd90 // FUNCTION
 
 
 
-INSTANCE_IMPLEMENT(ISilentHillJournalManager, IEntity) // FUNCTION: SHH 0x10d6fde0 // FUNCTION: SHH 0x10d6fdf0 // FUNCTION: SHH 0x10d6fe00 // FUNCTION: SHH 0x10d6fe10 // FUNCTION: SHH 0x10d6fe20 // FUNCTION: SHH360 0x82aad978 // FUNCTION: SHH360 0x82aad988 // FUNCTION: SHH360 0x82aad998 // FUNCTION: SHH360 0x82aad9a0 // STUB: SHH360 0x82aad9b0
+INSTANCE_IMPLEMENT(ISilentHillJournalManager, IEntity) // FUNCTION: SHH 0x10d6fde0 // FUNCTION: SHH 0x10d6fdf0 // FUNCTION: SHH 0x10d6fe00 // FUNCTION: SHH 0x10d6fe10 // FUNCTION: SHH 0x10d6fe20 // FUNCTION: SHH360 0x82aad978 // FUNCTION: SHH360 0x82aad988 // FUNCTION: SHH360 0x82aad998 // FUNCTION: SHH360 0x82aad9a0 // FUNCTION: SHH360 0x82aad9b0
 
 
 
@@ -283,7 +283,7 @@ void ISilentHillJournalManager::LoadXMLFile() // FUNCTION: SHH 0x10d700c0 // FUN
 
 
 
-INSTANCE_IMPLEMENT(ISilentHillTriggerJournalScreen, IEntity) // FUNCTION: SHH 0x10d70310 // FUNCTION: SHH 0x10d70320 // FUNCTION: SHH 0x10d70330 // FUNCTION: SHH 0x10d70340 // FUNCTION: SHH 0x10d70350 // FUNCTION: SHH360 0x82aadb40 // FUNCTION: SHH360 0x82aadb50 // FUNCTION: SHH360 0x82aadb60 // FUNCTION: SHH360 0x82aadb68 // STUB: SHH360 0x82aadb78
+INSTANCE_IMPLEMENT(ISilentHillTriggerJournalScreen, IEntity) // FUNCTION: SHH 0x10d70310 // FUNCTION: SHH 0x10d70320 // FUNCTION: SHH 0x10d70330 // FUNCTION: SHH 0x10d70340 // FUNCTION: SHH 0x10d70350 // FUNCTION: SHH360 0x82aadb40 // FUNCTION: SHH360 0x82aadb50 // FUNCTION: SHH360 0x82aadb60 // FUNCTION: SHH360 0x82aadb68 // FUNCTION: SHH360 0x82aadb78
 
 ISilentHillTriggerJournalScreen::ISilentHillTriggerJournalScreen() // FUNCTION: SHH 0x10d70390 // FUNCTION: SHH360 0x82aadba8
 {
@@ -326,9 +326,9 @@ void TriggerJournalAchievements(TSilentHillJournalEntry* pEntry, EJournalEntrySt
 // FUNCTION: SHH 0x10d721f0 ??_G?$TArray@UTSilentHillJournalEntry@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82aaf830
 // FUNCTION: SHH 0x10d738b0 ??1TSilentHillJournalEntry@@QAE@XZ // FUNCTION: SHH360 0x82aae778
 // FUNCTION: SHH 0x10d73920 ??4TSilentHillJournalEntry@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82aae7b0
-// FUNCTION: SHH 0x10d74d50 ??_G?$TScriptDefTemplate@UISilentHillJournalTrigger@@@@UAEPAXI@Z // STUB: SHH360 0x82aae2d8
-// FUNCTION: SHH 0x10d750f0 ??_G?$TScriptDefTemplate@UISilentHillJournalManager@@@@UAEPAXI@Z // STUB: SHH360 0x82aae328
-// FUNCTION: SHH 0x10d75490 ??_G?$TScriptDefTemplate@UISilentHillTriggerJournalScreen@@@@UAEPAXI@Z // STUB: SHH360 0x82aae378
+// FUNCTION: SHH 0x10d74d50 ??_G?$TScriptDefTemplate@UISilentHillJournalTrigger@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82aae2d8
+// FUNCTION: SHH 0x10d750f0 ??_G?$TScriptDefTemplate@UISilentHillJournalManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82aae328
+// FUNCTION: SHH 0x10d75490 ??_G?$TScriptDefTemplate@UISilentHillTriggerJournalScreen@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82aae378
 
 // FUNCTION: SHH 0x10d70ec0 ??0?$TArray@UTSilentHillJournalEntry@@@@QAE@XZ // FUNCTION: SHH360 0x82aae3c8
 template TArray<TSilentHillJournalEntry>::TArray();
@@ -358,11 +358,11 @@ template void opt::Destroy<TSilentHillJournalEntry*>(TSilentHillJournalEntry*, T
 template void TXMLPropertyTextStreamReader::XML_ElementList<TSilentHillJournalEntry>(TXMLPropertyFormatter&, char const*, TArray<TSilentHillJournalEntry>&, int);
 // FUNCTION: SHH 0x10d72b50 ??$XML_ElementList@UTSilentHillJournalEntry@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSilentHillJournalEntry@@@@H@Z // FUNCTION: SHH360 0x82ab05e8
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TSilentHillJournalEntry>(TXMLPropertyFormatter&, char const*, TArray<TSilentHillJournalEntry>&, int);
-// FUNCTION: SHH 0x10d72c80 ??$XML_ElementList@UTSilentHillJournalEntry@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSilentHillJournalEntry@@@@H@Z // STUB: SHH360 0x82ab0778
+// FUNCTION: SHH 0x10d72c80 ??$XML_ElementList@UTSilentHillJournalEntry@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSilentHillJournalEntry@@@@H@Z // FUNCTION: SHH360 0x82ab0778
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TSilentHillJournalEntry>(TXMLPropertyFormatter&, char const*, TArray<TSilentHillJournalEntry>&, int);
 // FUNCTION: SHH 0x10d73980 ?SetLength@?$TArray@UTSilentHillJournalEntry@@@@QAEXHABUTSilentHillJournalEntry@@@Z // FUNCTION: SHH360 0x82aaffb0
 template void TArray<TSilentHillJournalEntry>::SetLength(int, TSilentHillJournalEntry const&);
-// FUNCTION: SHH 0x10d73af0 ?Expand@?$TArray@UTSilentHillJournalEntry@@@@AAEXH@Z // STUB: SHH360 0x82aafcf0
+// FUNCTION: SHH 0x10d73af0 ?Expand@?$TArray@UTSilentHillJournalEntry@@@@AAEXH@Z // FUNCTION: SHH360 0x82aafcf0
 template void TArray<TSilentHillJournalEntry>::Expand(int);
 // FUNCTION: SHH 0x10d73b90 ?MoveToNewBuffer@?$TArray@UTSilentHillJournalEntry@@@@AAEXXZ // FUNCTION: SHH360 0x82aafa18
 template void TArray<TSilentHillJournalEntry>::MoveToNewBuffer();
@@ -395,24 +395,24 @@ template IInstance* TScriptDefTemplate<ISilentHillTriggerJournalScreen>::CreateD
 template void TXMLPropertyTextStreamWriter::Serialize<TSilentHillJournalDatabase>(TXMLPropertyFormatter&, char const*, TSilentHillJournalDatabase&, TArchive&);
 // FUNCTION: SHH 0x10d74290 ??$UninitializedCopy@PAUTSilentHillJournalEntry@@PAU1@@opt@@YAXPAUTSilentHillJournalEntry@@00@Z // FUNCTION: SHH360 0x82aaf548
 // FUNCTION: SHH 0x10d748c0 ??$MoveOpt@PAUTSilentHillJournalEntry@@PAU1@@detail@opt@@YAXPAUTSilentHillJournalEntry@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82aaefd0
-// FUNCTION: SHH 0x10d71230 ??$XML_ElementList@UTSilentHillJournalEntry@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTSilentHillJournalEntry@@@@H@Z // STUB: SHH360 0x82ab0a70
+// FUNCTION: SHH 0x10d71230 ??$XML_ElementList@UTSilentHillJournalEntry@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTSilentHillJournalEntry@@@@H@Z // FUNCTION: SHH360 0x82ab0a70
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_ElementList<TSilentHillJournalEntry>(char const*, TArray<TSilentHillJournalEntry>&, int);
 // FUNCTION: SHH 0x10d72e50 ??$Res_DeserializeBinary@UTSilentHillJournalDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82ab11d8
 template void* TXMLDataLoader::Res_DeserializeBinary<TSilentHillJournalDatabase>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10d73380 ??$Res_DeserializeText@UTSilentHillJournalDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82ab15b0
 template void* TXMLDataLoader::Res_DeserializeText<TSilentHillJournalDatabase>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10d73c50 ??$XML_DeserializeBinary@UTSilentHillJournalDatabase@@@TXMLPropertyArchiveHandler@@QAE_NAAUTSilentHillJournalDatabase@@AAUTArchive@@@Z // STUB: SHH360 0x82ab0eb0
+// FUNCTION: SHH 0x10d73c50 ??$XML_DeserializeBinary@UTSilentHillJournalDatabase@@@TXMLPropertyArchiveHandler@@QAE_NAAUTSilentHillJournalDatabase@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82ab0eb0
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TSilentHillJournalDatabase>(TSilentHillJournalDatabase&, TArchive&);
 // FUNCTION: SHH 0x10d73ea0 ??$XML_DeserializeText@UTSilentHillJournalDatabase@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTSilentHillJournalDatabase@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x82ab14e8
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSilentHillJournalDatabase>(char const*, TSilentHillJournalDatabase&, TArchive&, int, TSaxParserInterface*);
 // FUNCTION: SHH 0x10d73fd0 ??$XML_SerializeBinary@UTSilentHillJournalDatabase@@@TXMLPropertyArchiveHandler@@QAE_NAAUTSilentHillJournalDatabase@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82ab1038
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TSilentHillJournalDatabase>(TSilentHillJournalDatabase&, TArchive&);
-// FUNCTION: SHH 0x10d74380 ??$Serialize@UTSilentHillJournalDatabase@@@TXMLPropertyFormatter@@AAEXPBDAAUTSilentHillJournalDatabase@@AAUTArchive@@@Z // STUB: SHH360 0x82ab0cd0
+// FUNCTION: SHH 0x10d74380 ??$Serialize@UTSilentHillJournalDatabase@@@TXMLPropertyFormatter@@AAEXPBDAAUTSilentHillJournalDatabase@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82ab0cd0
 template void TXMLPropertyFormatter::Serialize<TSilentHillJournalDatabase>(char const*, TSilentHillJournalDatabase&, TArchive&);
-// FUNCTION: SHH 0x10d74490 ??$XML_DeserializeText@UTSilentHillJournalDatabase@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTSilentHillJournalDatabase@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x82ab1118
+// FUNCTION: SHH 0x10d74490 ??$XML_DeserializeText@UTSilentHillJournalDatabase@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTSilentHillJournalDatabase@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x82ab1118
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSilentHillJournalDatabase>(char const*, TSilentHillJournalDatabase&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x10d746e0 ??$Deserialize@UTSilentHillJournalDatabase@@@TXMLPropertyFormatter@@AAEXPBDAAUTSilentHillJournalDatabase@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x82ab0d80
+// FUNCTION: SHH 0x10d746e0 ??$Deserialize@UTSilentHillJournalDatabase@@@TXMLPropertyFormatter@@AAEXPBDAAUTSilentHillJournalDatabase@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82ab0d80
 template void TXMLPropertyFormatter::Deserialize<TSilentHillJournalDatabase>(char const*, TSilentHillJournalDatabase&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x10d71430 ??$XML_Deserialize@UTSilentHillJournalDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillJournalDatabase@@ABUTFileName@@_N@Z // STUB: SHH360 0x82ab16d0
 // FUNCTION: SHH 0x10d72ff0 ??$XML_DeserializeDelegate@UTSilentHillJournalDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillJournalDatabase@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82aae5b8

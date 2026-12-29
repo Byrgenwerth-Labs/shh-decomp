@@ -42,7 +42,7 @@ TWeaponComponentShootBurst::~TWeaponComponentShootBurst() // FUNCTION: SHH 0x104
 
 
 
-bool TWeaponComponentShootBurst::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x1046acc0 // STUB: SHH360 0x824bfbb8
+bool TWeaponComponentShootBurst::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x1046acc0 // FUNCTION: SHH360 0x824bfbb8
 {
 	int fireGroup;
 	switch (actionToFulfill)
@@ -110,7 +110,7 @@ bool TWeaponComponentShootBurst::BeginAction(const int actionToFulfill, void* ac
 
 
 
-bool TWeaponComponentShootBurst::EndAction(const int actionFinished) // FUNCTION: SHH 0x1046af10 // STUB: SHH360 0x824bfd50
+bool TWeaponComponentShootBurst::EndAction(const int actionFinished) // FUNCTION: SHH 0x1046af10 // FUNCTION: SHH360 0x824bfd50
 {
 	switch (actionFinished)
 	{
@@ -168,7 +168,7 @@ void TWeaponComponentShootBurst::InitInLevel() // FUNCTION: SHH 0x1046b010 // FU
 	TWeaponComponentShoot::InitInLevel();
 }
 
-bool TWeaponComponentShootBurst::Question(eWeaponQuestions questionAsked, void* questionData) // FUNCTION: SHH 0x1046b030 // STUB: SHH360 0x824bfe30
+bool TWeaponComponentShootBurst::Question(eWeaponQuestions questionAsked, void* questionData) // FUNCTION: SHH 0x1046b030 // FUNCTION: SHH360 0x824bfe30
 {
 	switch (questionAsked)
 	{
@@ -239,7 +239,7 @@ bool TWeaponComponentShootBurst::SerializeSaveGame(TArchive& archive) // FUNCTIO
 
 }
 
-void TWeaponComponentShootBurst::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1046b190 // STUB: SHH360 0x824bff58
+void TWeaponComponentShootBurst::Tick(const TGTickParams& params) // FUNCTION: SHH 0x1046b190 // FUNCTION: SHH360 0x824bff58
 {
 	TWeaponComponentShoot::Tick(params);
 	m_ElapsedSinceLastBurst += params.elapsed;

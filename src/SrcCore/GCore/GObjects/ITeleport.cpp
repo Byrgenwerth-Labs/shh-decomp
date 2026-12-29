@@ -20,7 +20,7 @@
 
 
 
-INSTANCE_IMPLEMENT(ITeleportTarget, IEntity) // FUNCTION: SHH 0x10380ba0 // FUNCTION: SHH 0x10380bb0 // FUNCTION: SHH 0x10380bc0 // FUNCTION: SHH 0x10380bd0 // FUNCTION: SHH 0x10380be0 // FUNCTION: SHH360 0x82423c98 // FUNCTION: SHH360 0x82423ca8 // FUNCTION: SHH360 0x82423cb8 // FUNCTION: SHH360 0x82423cc0 // STUB: SHH360 0x82423cd0
+INSTANCE_IMPLEMENT(ITeleportTarget, IEntity) // FUNCTION: SHH 0x10380ba0 // FUNCTION: SHH 0x10380bb0 // FUNCTION: SHH 0x10380bc0 // FUNCTION: SHH 0x10380bd0 // FUNCTION: SHH 0x10380be0 // FUNCTION: SHH360 0x82423c98 // FUNCTION: SHH360 0x82423ca8 // FUNCTION: SHH360 0x82423cb8 // FUNCTION: SHH360 0x82423cc0 // FUNCTION: SHH360 0x82423cd0
 
 
 ITeleportTarget::ITeleportTarget() // FUNCTION: SHH 0x10380c20 // FUNCTION: SHH360 0x82423ec0
@@ -67,7 +67,7 @@ void ITeleportTarget::Trigger() // FUNCTION: SHH 0x10380f80 // FUNCTION: SHH360 
 	TeleportCharacter(pCharacter, m_bResetSequence);
 }
 
-void ITeleportTarget::TeleportCharacter(ICharacter* pCharacter, bool bResetSequence) // FUNCTION: SHH 0x10381000 // STUB: SHH360 0x82424050
+void ITeleportTarget::TeleportCharacter(ICharacter* pCharacter, bool bResetSequence) // FUNCTION: SHH 0x10381000 // FUNCTION: SHH360 0x82424050
 {
 	TMatrix4 m(Mtx_GetWorld());
 	bool bOnGround = false;
@@ -125,4 +125,4 @@ ICharacter* ITeleportTarget::GetCharacter() const // FUNCTION: SHH 0x103816a0 //
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10381be0 ??_GITeleportTarget@@UAEPAXI@Z // FUNCTION: SHH360 0x82424330
-// FUNCTION: SHH 0x10381f70 ??_G?$TScriptDefTemplate@UITeleportTarget@@@@UAEPAXI@Z // STUB: SHH360 0x82423e38
+// FUNCTION: SHH 0x10381f70 ??_G?$TScriptDefTemplate@UITeleportTarget@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82423e38

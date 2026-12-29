@@ -677,7 +677,7 @@ inline void TFXModulatorManagerPersistent::Clear() // FUNCTION: SHH 0x11024a60 /
 template int TArray<TModulatorTableArchive>::Add(const TModulatorTableArchive&);
 // FUNCTION: SHH 0x110256a0 ??$WriteArrayHeader@UTModulatorTableArchive@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTModulatorTableArchive@@@@@Z // FUNCTION: SHH360 0x8284ae20
 // FUNCTION: SHH 0x11025760 ?Erase@?$TArray@UTModulatorTableArchive@@@@QAEXPAUTModulatorTableArchive@@0@Z // FUNCTION: SHH360 0x8284aee8
-// FUNCTION: SHH 0x11025860 ?Expand@?$TArray@UTModulatorTableArchive@@@@AAEXH@Z // STUB: SHH360 0x8284c348
+// FUNCTION: SHH 0x11025860 ?Expand@?$TArray@UTModulatorTableArchive@@@@AAEXH@Z // FUNCTION: SHH360 0x8284c348
 // FUNCTION: SHH 0x11025900 ?MoveToNewBuffer@?$TArray@UTModulatorTableArchive@@@@AAEXXZ // FUNCTION: SHH360 0x8284bc40
 template void TArray<TModulatorTableArchive>::MoveToNewBuffer();
 // FUNCTION: SHH 0x11025a10 ?SetAllocLength@?$TArray@UTModulatorTableArchive@@@@QAEXH@Z // FUNCTION: SHH360 0x8284bcd0

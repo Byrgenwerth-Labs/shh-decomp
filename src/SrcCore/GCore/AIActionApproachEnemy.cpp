@@ -81,7 +81,7 @@ void TAIActionApproachEnemy::InitAction(TAIDB_ActionRecord* pActionRecord) // FU
 
 
 
-void TAIActionApproachEnemy::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10676140 // STUB: SHH360 0x826275b0
+void TAIActionApproachEnemy::ActivateAction(TAI* pAI, TAIWorldState& worldState) // FUNCTION: SHH 0x10676140 // FUNCTION: SHH360 0x826275b0
 {
 	pAI->UpdateStalkTarget(pAI->GetBrain()->Get_TargetObject());
 

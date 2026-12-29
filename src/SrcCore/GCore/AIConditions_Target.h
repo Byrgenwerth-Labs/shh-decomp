@@ -15,7 +15,7 @@ struct TAICondition_Tgt_IsCharacter : public TAIConditionBase /* +0x0 */ {
 }; // sizeof 0x14
 
 struct TAIConditionController_Tgt_IsCharacter : public TAIConditionController_Bool /* +0x0 */, public TControllerItemInterface<TAIConditionController_Tgt_IsCharacter> /* +0x34 */ {
-	TAIConditionController_Tgt_IsCharacter() { m_conditionHash = (int)TIDString("Tgt_IsCharacter").ToUlong(); m_szConditionDesc = "Returns True if the current target is a character."; } // FUNCTION: SHH 0x10623410 // STUB: SHH360 0x825eadc0
+	TAIConditionController_Tgt_IsCharacter() { m_conditionHash = (int)TIDString("Tgt_IsCharacter").ToUlong(); m_szConditionDesc = "Returns True if the current target is a character."; } // FUNCTION: SHH 0x10623410 // FUNCTION: SHH360 0x825eadc0
 }; // sizeof 0x34
 
 struct TAICondition_Tgt_Distance : public TAIConditionBase /* +0x0 */ {
@@ -27,7 +27,7 @@ struct TAICondition_Tgt_Distance : public TAIConditionBase /* +0x0 */ {
 }; // sizeof 0x14
 
 struct TAIConditionController_Tgt_Distance : public TAIConditionController_Float /* +0x0 */, public TControllerItemInterface<TAIConditionController_Tgt_Distance> /* +0x38 */ {
-	TAIConditionController_Tgt_Distance() { m_conditionHash = (int)TIDString("Tgt_Distance").ToUlong(); m_szConditionDesc = "Returns the distance to the target in inches."; } // FUNCTION: SHH 0x106234e0 // STUB: SHH360 0x825ea488
+	TAIConditionController_Tgt_Distance() { m_conditionHash = (int)TIDString("Tgt_Distance").ToUlong(); m_szConditionDesc = "Returns the distance to the target in inches."; } // FUNCTION: SHH 0x106234e0 // FUNCTION: SHH360 0x825ea488
 }; // sizeof 0x38
 
 struct TAICondition_Tgt_IsVisible : public TAIConditionBase /* +0x0 */ {
@@ -39,7 +39,7 @@ struct TAICondition_Tgt_IsVisible : public TAIConditionBase /* +0x0 */ {
 }; // sizeof 0x14
 
 struct TAIConditionController_Tgt_IsVisible : public TAIConditionController_Bool /* +0x0 */, public TControllerItemInterface<TAIConditionController_Tgt_IsVisible> /* +0x34 */ {
-	TAIConditionController_Tgt_IsVisible() { m_conditionHash = (int)TIDString("Tgt_IsVisible").ToUlong(); m_szConditionDesc = "Returns True if the target is currently visible."; } // FUNCTION: SHH 0x106235b0 // STUB: SHH360 0x825eae30
+	TAIConditionController_Tgt_IsVisible() { m_conditionHash = (int)TIDString("Tgt_IsVisible").ToUlong(); m_szConditionDesc = "Returns True if the target is currently visible."; } // FUNCTION: SHH 0x106235b0 // FUNCTION: SHH360 0x825eae30
 }; // sizeof 0x34
 
 #endif

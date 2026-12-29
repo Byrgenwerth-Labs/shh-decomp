@@ -1531,10 +1531,10 @@ void OnMapUnload() // FUNCTION: SHH 0x111a8a60 // FUNCTION: SHH360 0x827fd368
 // FUNCTION: SHH 0x111a9ee0 ??0?$TArray@UTLinkedSequence@scripting@@@@QAE@XZ // FUNCTION: SHH360 0x827fb470
 // FUNCTION: SHH 0x111aa140 ?At@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@QAEAAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@H@Z // FUNCTION: SHH360 0x827fb510
 // FUNCTION: SHH 0x111aa230 ?At@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@QBEABU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@H@Z // FUNCTION: SHH360 0x827fb598
-// FUNCTION: SHH 0x111aa320 ?Expand@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@AAEXH@Z // STUB: SHH360 0x827fea20
+// FUNCTION: SHH 0x111aa320 ?Expand@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@AAEXH@Z // FUNCTION: SHH360 0x827fea20
 // FUNCTION: SHH 0x111aa3c0 ?MoveToNewBuffer@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@AAEXXZ // FUNCTION: SHH360 0x827fdc10
 // FUNCTION: SHH 0x111aa4a0 ?At@?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@QAEAAU?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@H@Z // FUNCTION: SHH360 0x827fb640
-// FUNCTION: SHH 0x111aa590 ?Expand@?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@AAEXH@Z // STUB: SHH360 0x827feac8
+// FUNCTION: SHH 0x111aa590 ?Expand@?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@AAEXH@Z // FUNCTION: SHH360 0x827feac8
 // FUNCTION: SHH 0x111aa630 ?MoveToNewBuffer@?$TArray@U?$TSequenceEvent@UTAnimEventCondition@scripting@@@scripting@@@@AAEXXZ // FUNCTION: SHH360 0x827fdc90
 // FUNCTION: SHH 0x111aa710 ?SetAllocLength@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@QAEXH@Z // FUNCTION: SHH360 0x827fdd30
 // FUNCTION: SHH 0x111aa940 ?Allocate@?$TArray@U?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@@@CAPAU?$TSequenceEvent@UTFrameRangeCondition@scripting@@@scripting@@H@Z // FUNCTION: SHH360 0x827fb6e8

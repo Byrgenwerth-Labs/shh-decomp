@@ -945,21 +945,21 @@ template int TArray<TCharCoords>::Add(const TCharCoords&);
 // FUNCTION: SHH 0x10fe1ab0 ?Duplicate@TRndVisualHintT_Texture@@UAEPAUTRndVisualHint@@XZ // FUNCTION: SHH360 0x8281b8e0
 // FUNCTION: SHH 0x10fe2200 ?At@?$TArray@UTNormalizedCharCoords@TRndFont@@@@QBEABUTNormalizedCharCoords@TRndFont@@H@Z // FUNCTION: SHH360 0x8281b080
 // FUNCTION: SHH 0x10fe22f0 ?SetAllocLength@?$TArray@UTNormalizedCharCoords@TRndFont@@@@QAEXH@Z // FUNCTION: SHH360 0x8281dbd0
-// FUNCTION: SHH 0x10fe2540 ?Expand@?$TArray@UTNormalizedCharCoords@TRndFont@@@@AAEXH@Z // STUB: SHH360 0x8281dd38
+// FUNCTION: SHH 0x10fe2540 ?Expand@?$TArray@UTNormalizedCharCoords@TRndFont@@@@AAEXH@Z // FUNCTION: SHH360 0x8281dd38
 // FUNCTION: SHH 0x10fe25e0 ?MoveToNewBuffer@?$TArray@UTNormalizedCharCoords@TRndFont@@@@AAEXXZ // FUNCTION: SHH360 0x8281dde0
 // FUNCTION: SHH 0x10fe26d0 ?Erase@?$TArray@PAUTRndFont@@@@QAEXPAPAUTRndFont@@0@Z // FUNCTION: SHH360 0x8281d1f8
-// FUNCTION: SHH 0x10fe27b0 ?Expand@?$TArray@PAUTRndFont@@@@AAEXH@Z // STUB: SHH360 0x8281de90
+// FUNCTION: SHH 0x10fe27b0 ?Expand@?$TArray@PAUTRndFont@@@@AAEXH@Z // FUNCTION: SHH360 0x8281de90
 // FUNCTION: SHH 0x10fe2850 ?Allocate@?$TArray@PAUTRndFont@@@@CAPAPAUTRndFont@@H@Z // FUNCTION: SHH360 0x8281b198
 // FUNCTION: SHH 0x10fe28a0 ?MoveToNewBuffer@?$TArray@PAUTRndFont@@@@AAEXXZ // FUNCTION: SHH360 0x8281d2a0
 // FUNCTION: SHH 0x10fe2dd0 ?At@?$TArray@PAUTUnicodeMap@TRndFont@@@@QAEAAPAUTUnicodeMap@TRndFont@@H@Z // FUNCTION: SHH360 0x8281b248
 // FUNCTION: SHH 0x10fe2ec0 ?Erase@?$TArray@PAUTUnicodeMap@TRndFont@@@@QAEXPAPAUTUnicodeMap@TRndFont@@0@Z // FUNCTION: SHH360 0x8281d340
-// FUNCTION: SHH 0x10fe2fa0 ?Expand@?$TArray@PAUTUnicodeMap@TRndFont@@@@AAEXH@Z // STUB: SHH360 0x8281e1d0
+// FUNCTION: SHH 0x10fe2fa0 ?Expand@?$TArray@PAUTUnicodeMap@TRndFont@@@@AAEXH@Z // FUNCTION: SHH360 0x8281e1d0
 // FUNCTION: SHH 0x10fe3040 ?MoveToNewBuffer@?$TArray@PAUTUnicodeMap@TRndFont@@@@AAEXXZ // FUNCTION: SHH360 0x8281d3e8
 // FUNCTION: SHH 0x10fe30f0 ?At@?$TArray@UTCharCoords@@@@QAEAAUTCharCoords@@H@Z // FUNCTION: SHH360 0x8281b330
 template TCharCoords& TArray<TCharCoords>::At(int);
 // FUNCTION: SHH 0x10fe31e0 ?SetAllocLength@?$TArray@UTCharCoords@@@@QAEXH@Z // FUNCTION: SHH360 0x8281e278
 template void TArray<TCharCoords>::SetAllocLength(int);
-// FUNCTION: SHH 0x10fe3410 ?Expand@?$TArray@UTCharCoords@@@@AAEXH@Z // STUB: SHH360 0x8281e3e0
+// FUNCTION: SHH 0x10fe3410 ?Expand@?$TArray@UTCharCoords@@@@AAEXH@Z // FUNCTION: SHH360 0x8281e3e0
 template void TArray<TCharCoords>::Expand(int);
 // FUNCTION: SHH 0x10fe34b0 ?MoveToNewBuffer@?$TArray@UTCharCoords@@@@AAEXXZ // FUNCTION: SHH360 0x8281e488
 template void TArray<TCharCoords>::MoveToNewBuffer();

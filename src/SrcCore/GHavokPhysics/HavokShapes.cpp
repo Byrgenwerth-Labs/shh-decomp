@@ -253,7 +253,7 @@ void physics::TShapeCreatorImpl::AddShape(const physics::TShape& shape, const TM
 // FUNCTION: SHH 0x10fa07c0 ??$rtti_cast@UTShapeCreatorImpl@physics@@@@YAPAUTShapeCreatorImpl@physics@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x829c9890
 // FUNCTION: SHH 0x10fa0a00 ??_G?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@UAEPAXI@Z // FUNCTION: SHH360 0x829c9f38
 // FUNCTION: SHH 0x10fa0ab0 ?At@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@QAEAAUTEntry@TShapeCreatorImpl@physics@@H@Z // FUNCTION: SHH360 0x829c8948
-// FUNCTION: SHH 0x10fa0ba0 ?Expand@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@AAEXH@Z // STUB: SHH360 0x829cac68
+// FUNCTION: SHH 0x10fa0ba0 ?Expand@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@AAEXH@Z // FUNCTION: SHH360 0x829cac68
 // FUNCTION: SHH 0x10fa0c40 ?MoveToNewBuffer@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@AAEXXZ // FUNCTION: SHH360 0x829caaa8
 // FUNCTION: SHH 0x10fa0cc0 ?SetAllocLength@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@QAEXH@Z // FUNCTION: SHH360 0x829cab48
 // FUNCTION: SHH 0x10fa0e70 ?Allocate@?$TArray@UTEntry@TShapeCreatorImpl@physics@@@@CAPAUTEntry@TShapeCreatorImpl@physics@@H@Z // FUNCTION: SHH360 0x829c89e8

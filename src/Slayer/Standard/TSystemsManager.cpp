@@ -206,6 +206,6 @@ TSystemsManagerData& TSystemsManager::GetSystemsManagerData(ESystemManagerType e
 // FUNCTION: SHH 0x10107ba0 ?SetLength@?$TArray@PAUTSystemsManagerItemBase@@@@QAEXHABQAUTSystemsManagerItemBase@@@Z // FUNCTION: SHH360 0x82c4fa48
 // FUNCTION: SHH 0x10107ce0 ?At@?$TArray@PAUTSystemsManagerItemBase@@@@QAEAAPAUTSystemsManagerItemBase@@H@Z // FUNCTION: SHH360 0x82c4f1c8
 // FUNCTION: SHH 0x10107dd0 ?Erase@?$TArray@PAUTSystemsManagerItemBase@@@@QAEXPAPAUTSystemsManagerItemBase@@0@Z // FUNCTION: SHH360 0x82c4f6f0
-// FUNCTION: SHH 0x10107eb0 ?Expand@?$TArray@PAUTSystemsManagerItemBase@@@@AAEXH@Z // STUB: SHH360 0x82c4f948
+// FUNCTION: SHH 0x10107eb0 ?Expand@?$TArray@PAUTSystemsManagerItemBase@@@@AAEXH@Z // FUNCTION: SHH360 0x82c4f948
 // FUNCTION: SHH 0x10107f50 ?SetAllocLength@?$TArray@PAUTSystemsManagerItemBase@@@@QAEXH@Z // FUNCTION: SHH360 0x82c4f798
 // FUNCTION: SHH 0x10108100 ?Allocate@?$TArray@PAUTSystemsManagerItemBase@@@@CAPAPAUTSystemsManagerItemBase@@H@Z // FUNCTION: SHH360 0x82c4f258

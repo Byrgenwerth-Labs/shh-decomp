@@ -215,7 +215,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_ValveTurn_Rotate) // FUNCTION: SHH 0x10b13e30 // FUNC
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_ValveTurn_Rotate, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if ((c.IMS_TypeName() == TIDStringLiteral("OneRotate"))) { c.IMS_SwitchState("OutNew", "attachmentPoint1", false); c.Inventory_FadeUp(-1.0f); c.BlendFromCommittedState(-1, -1); } else { c.IMS_SwitchState("HandSwitch1", "attachmentPoint1", false); }) // FUNCTION: SHH 0x10b13fb0 // STUB: SHH360 0x82e01ed0
+	SCRIPT_SEQUENCE_EVENT(seq_ValveTurn_Rotate, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if ((c.IMS_TypeName() == TIDStringLiteral("OneRotate"))) { c.IMS_SwitchState("OutNew", "attachmentPoint1", false); c.Inventory_FadeUp(-1.0f); c.BlendFromCommittedState(-1, -1); } else { c.IMS_SwitchState("HandSwitch1", "attachmentPoint1", false); }) // FUNCTION: SHH 0x10b13fb0 // FUNCTION: SHH360 0x82e01ed0
 
 
 
@@ -226,7 +226,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_ValveTurn_Rotate) // FUNCTION: SHH 0x10b13e30 // FUNC
 
 
 	SCRIPT_SEQUENCE_EVENT(seq_ValveTurn_Rotate, char_script_Human, TFrameRangeCondition condition(0, 130, -1), ) // FUNCTION: SHH 0x10b14100 // FUNCTION: SHH360 0x82e01fb8
-SCRIPT_SEQUENCE_TICK(seq_ValveTurn_Rotate, char_script_Human) // FUNCTION: SHH 0x10b14120 // STUB: SHH360 0x82e01fc0
+SCRIPT_SEQUENCE_TICK(seq_ValveTurn_Rotate, char_script_Human) // FUNCTION: SHH 0x10b14120 // FUNCTION: SHH360 0x82e01fc0
 	if (c.IMS_TypeName() != TIDStringLiteral("OneRotate"))
 	{
 		if (c.gbCommand_WasOn(6, 0, 0, 2))
@@ -337,7 +337,7 @@ SCRIPT_SEQUENCE_INIT(seq_ValveTurn_Rotate3) // FUNCTION: SHH 0x10b14910 // STUB:
 
 SCRIPT_SEQUENCE_EVENTS(seq_ValveTurn_Rotate3) // FUNCTION: SHH 0x10b14940 // FUNCTION: SHH360 0x82e0be30
 	SCRIPT_SEQUENCE_EVENT(seq_ValveTurn_Rotate3, char_script_Human, TDummyCondition condition, ) // FUNCTION: SHH 0x10b14a80 // FUNCTION: SHH360 0x82e022c0
-	SCRIPT_SEQUENCE_EVENT(seq_ValveTurn_Rotate3, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if ((c.IMS_TypeName() != TIDStringLiteral("CrankRotate"))) { c.IMS_SwitchState("OutNew", "attachmentPoint1", false); c.Blend(sq_idx_ValveTurn_Out, 0, 10, false); } else { c.IMS_SwitchState("HoldOpen", "attachmentPoint1", false); }) // FUNCTION: SHH 0x10b14aa0 // STUB: SHH360 0x82e022c8
+	SCRIPT_SEQUENCE_EVENT(seq_ValveTurn_Rotate3, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if ((c.IMS_TypeName() != TIDStringLiteral("CrankRotate"))) { c.IMS_SwitchState("OutNew", "attachmentPoint1", false); c.Blend(sq_idx_ValveTurn_Out, 0, 10, false); } else { c.IMS_SwitchState("HoldOpen", "attachmentPoint1", false); }) // FUNCTION: SHH 0x10b14aa0 // FUNCTION: SHH360 0x82e022c8
 
 
 
@@ -499,7 +499,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_ValveTurnMash_In) // FUNCTION: SHH 0x10b15770 // FUNC
 	SCRIPT_SEQUENCE_EVENT(seq_ValveTurnMash_In, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Enter),
 		c.Inventory_FadeDown(-1.0f);
 		c.IMS_SetInterruptionMode(0);) // FUNCTION: SHH 0x10b15850 // FUNCTION: SHH360 0x82e028b8
-	SCRIPT_SEQUENCE_EVENT(seq_ValveTurnMash_In, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.GetCharacterClass(0) == 3 || c.IMS_TypeName() == TIDStringLiteral("OneRotate") || c.IMS_TypeName() == TIDStringLiteral("NightmareDoor")) { c.IMS_SwitchState("Turn", "attachmentPoint1", false); } else { c.IMS_SwitchState("Idle", "attachmentPoint1", false); }) // FUNCTION: SHH 0x10b15890 // STUB: SHH360 0x82e02900
+	SCRIPT_SEQUENCE_EVENT(seq_ValveTurnMash_In, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if (c.GetCharacterClass(0) == 3 || c.IMS_TypeName() == TIDStringLiteral("OneRotate") || c.IMS_TypeName() == TIDStringLiteral("NightmareDoor")) { c.IMS_SwitchState("Turn", "attachmentPoint1", false); } else { c.IMS_SwitchState("Idle", "attachmentPoint1", false); }) // FUNCTION: SHH 0x10b15890 // FUNCTION: SHH360 0x82e02900
 
 
 
@@ -607,7 +607,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_ValveTurnMash_Rotate) // FUNCTION: SHH 0x10b15f00 // 
 	SCRIPT_SEQUENCE_EVENT(seq_ValveTurnMash_Rotate, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.DisplayButtonPressPrompt(false, -1);) // FUNCTION: SHH 0x10b16270 // FUNCTION: SHH360 0x82e02de8
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_ValveTurnMash_Rotate, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if ((c.IMS_TypeName() == TIDStringLiteral("OneRotate"))) { c.DisplayButtonPressPrompt(false, -1); c.IMS_SwitchState("Out", "attachmentPoint1", false); c.BlendFromCommittedState(-1, -1); } else { c.IMS_SwitchState("Turn2", "attachmentPoint1", false); }) // FUNCTION: SHH 0x10b162a0 // STUB: SHH360 0x82e02df8
+	SCRIPT_SEQUENCE_EVENT(seq_ValveTurnMash_Rotate, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if ((c.IMS_TypeName() == TIDStringLiteral("OneRotate"))) { c.DisplayButtonPressPrompt(false, -1); c.IMS_SwitchState("Out", "attachmentPoint1", false); c.BlendFromCommittedState(-1, -1); } else { c.IMS_SwitchState("Turn2", "attachmentPoint1", false); }) // FUNCTION: SHH 0x10b162a0 // FUNCTION: SHH360 0x82e02df8
 
 
 
@@ -676,7 +676,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_ValveTurnMash_Rotate3) // FUNCTION: SHH 0x10b16950 //
 	SCRIPT_SEQUENCE_EVENT(seq_ValveTurnMash_Rotate3, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.DisplayButtonPressPrompt(false, -1);) // FUNCTION: SHH 0x10b16cc0 // FUNCTION: SHH360 0x82e03310
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_ValveTurnMash_Rotate3, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if ((c.IMS_TypeName() != TIDStringLiteral("CrankRotate"))) { c.DisplayButtonPressPrompt(false, -1); c.IMS_SwitchState("Out", "attachmentPoint1", false); c.Blend(sq_idx_ValveTurnMash_Out, 0, 10, false); } else { c.IMS_SwitchState("HoldOpen", "attachmentPoint1", false); }) // FUNCTION: SHH 0x10b16cf0 // STUB: SHH360 0x82e03320
+	SCRIPT_SEQUENCE_EVENT(seq_ValveTurnMash_Rotate3, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if ((c.IMS_TypeName() != TIDStringLiteral("CrankRotate"))) { c.DisplayButtonPressPrompt(false, -1); c.IMS_SwitchState("Out", "attachmentPoint1", false); c.Blend(sq_idx_ValveTurnMash_Out, 0, 10, false); } else { c.IMS_SwitchState("HoldOpen", "attachmentPoint1", false); }) // FUNCTION: SHH 0x10b16cf0 // FUNCTION: SHH360 0x82e03320
 
 
 
@@ -1308,7 +1308,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_FleshWall_In) // FUNCTION: SHH 0x10b1a830 // FUNCTION
 
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_FleshWall_In, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if ((c.IMS_TypeName() != TIDStringLiteral("FleshWall"))) { c.IMS_SwitchState("Cut", "attachmentPoint1", false); } else { c.IMS_SwitchState("Idle", "attachmentPoint1", false); c.Hud_TriggerStrugglePrompt(5); }) // FUNCTION: SHH 0x10b1aa00 // STUB: SHH360 0x82e04af0
+	SCRIPT_SEQUENCE_EVENT(seq_FleshWall_In, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if ((c.IMS_TypeName() != TIDStringLiteral("FleshWall"))) { c.IMS_SwitchState("Cut", "attachmentPoint1", false); } else { c.IMS_SwitchState("Idle", "attachmentPoint1", false); c.Hud_TriggerStrugglePrompt(5); }) // FUNCTION: SHH 0x10b1aa00 // FUNCTION: SHH360 0x82e04af0
 
 
 
@@ -2019,7 +2019,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_Sentinel_Struggle_In) // FUNCTION: SHH 0x10b1f250 // 
 	SCRIPT_SEQUENCE_EVENT(seq_Sentinel_Struggle_In, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.Inventory_FadeUp(-1.0f);) // FUNCTION: SHH 0x10b1f610 // FUNCTION: SHH360 0x82e066e8
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_Sentinel_Struggle_In, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if ((c.IMS_TypeName() == TIDStringLiteral("SentinelSolved"))) { c.IMS_SwitchState("Solved", "sentinelAttachmentPoint", false); } else { c.IMS_SwitchState("Struggle", "sentinelAttachmentPoint", false); }) // FUNCTION: SHH 0x10b1f640 // STUB: SHH360 0x82e066f8
+	SCRIPT_SEQUENCE_EVENT(seq_Sentinel_Struggle_In, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if ((c.IMS_TypeName() == TIDStringLiteral("SentinelSolved"))) { c.IMS_SwitchState("Solved", "sentinelAttachmentPoint", false); } else { c.IMS_SwitchState("Struggle", "sentinelAttachmentPoint", false); }) // FUNCTION: SHH 0x10b1f640 // FUNCTION: SHH360 0x82e066f8
 
 
 
@@ -3779,7 +3779,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_GapJump_TwelveFeet) // FUNCTION: SHH 0x10b28b40 // FU
 	SCRIPT_SEQUENCE_EVENT(seq_GapJump_TwelveFeet, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::Exit), c.ClearImmunity(0);) // FUNCTION: SHH 0x10b28e70 // FUNCTION: SHH360 0x82e09cf0
 
 
-	SCRIPT_SEQUENCE_EVENT(seq_GapJump_TwelveFeet, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if ((c.IMS_AttachmentName() == TIDStringLiteral("attachmentPoint1"))) { c.IMS_SwitchState("Hang_1", "attachmentPoint1", false); } else { c.IMS_SwitchState("Hang_2", "attachmentPoint2", false); }) // FUNCTION: SHH 0x10b28e90 // STUB: SHH360 0x82e09d00
+	SCRIPT_SEQUENCE_EVENT(seq_GapJump_TwelveFeet, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), if ((c.IMS_AttachmentName() == TIDStringLiteral("attachmentPoint1"))) { c.IMS_SwitchState("Hang_1", "attachmentPoint1", false); } else { c.IMS_SwitchState("Hang_2", "attachmentPoint2", false); }) // FUNCTION: SHH 0x10b28e90 // FUNCTION: SHH360 0x82e09d00
 
 
 
@@ -3824,7 +3824,7 @@ SCRIPT_SEQUENCE_EVENTS(seq_GapJump_TwelveFeet_Hang) // FUNCTION: SHH 0x10b29220 
 
 	SCRIPT_SEQUENCE_EVENT(seq_GapJump_TwelveFeet_Hang, char_script_Human, TAnimEventCondition condition(TAnimEventCondition::AnimEnd), ) // FUNCTION: SHH 0x10b293a0 // FUNCTION: SHH360 0x82e09f88
 	SCRIPT_SEQUENCE_EVENT(seq_GapJump_TwelveFeet_Hang, char_script_Human, TFrameRangeCondition condition(0, -1, -1), ) // FUNCTION: SHH 0x10b293c0 // FUNCTION: SHH360 0x82e09f90
-SCRIPT_SEQUENCE_TICK(seq_GapJump_TwelveFeet_Hang, char_script_Human) // FUNCTION: SHH 0x10b293e0 // STUB: SHH360 0x82e09f98
+SCRIPT_SEQUENCE_TICK(seq_GapJump_TwelveFeet_Hang, char_script_Human) // FUNCTION: SHH 0x10b293e0 // FUNCTION: SHH360 0x82e09f98
 	if (c.gbCommand_WasOn(c.iButtonPressID, 0, 0, 2)) { c.iButtonPressCounter = c.iButtonPressCounter + 1; } if (!c.gbCommand_WasOn(c.iButtonPressID, 12, 0, 2) && c.iButtonPressCounter > 0) { c.iButtonPressCounter = c.iButtonPressCounter - 1; } if (c.iButtonPressCounter >= 9) { if ((c.IMS_AttachmentName() == TIDStringLiteral("attachmentPoint1"))) { c.IMS_SwitchState("Climb_1", "attachmentPoint1", false); } else { c.IMS_SwitchState("Climb_2", "attachmentPoint2", false); } }
 
 

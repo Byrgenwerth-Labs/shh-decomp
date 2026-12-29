@@ -28,7 +28,7 @@
 
 
 
-int scripting::TScriptCharacter::PlayDialogLine(const char* pType, const char* pTag, bool bForce, bool bPlayDuringCine, const char* pConditionOverride) // FUNCTION: SHH 0x105cfac0 // STUB: SHH360 0x825af140
+int scripting::TScriptCharacter::PlayDialogLine(const char* pType, const char* pTag, bool bForce, bool bPlayDuringCine, const char* pConditionOverride) // FUNCTION: SHH 0x105cfac0 // FUNCTION: SHH360 0x825af140
 {
 	return m_owner->PlayDialogLine(pType, pTag, bForce, bPlayDuringCine, pConditionOverride);
 }
@@ -38,7 +38,7 @@ void scripting::TScriptCharacter::StopDialogLine(int Thread, bool bImmediatelySt
 	TGO::Interface_DialogueEngine()->StopDialogLine(Thread, bImmediatelyStopAudio);
 }
 
-bool scripting::TScriptCharacter::IsPlayingDieDialog() // FUNCTION: SHH 0x105cfb30 // STUB: SHH360 0x825af1a0
+bool scripting::TScriptCharacter::IsPlayingDieDialog() // FUNCTION: SHH 0x105cfb30 // FUNCTION: SHH360 0x825af1a0
 {
 	return m_owner->IsPlayingDieDialog();
 }

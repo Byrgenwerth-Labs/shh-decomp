@@ -18,7 +18,7 @@ TWeaponComponentSHVWear::TWeaponComponentSHVWear() : m_attachBone(""), m_pAttach
 {
 }
 
-bool TWeaponComponentSHVWear::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10ee8120 // STUB: SHH360 0x82ba8ef0
+bool TWeaponComponentSHVWear::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10ee8120 // FUNCTION: SHH360 0x82ba8ef0
 {
 
 	if (actionToFulfill == WEAPON_ACTION_EQUIP)
@@ -102,7 +102,7 @@ void TWeaponComponentSHVWear::Tick(const TGTickParams& params) // FUNCTION: SHH 
 
 }
 
-TMatrix4 TWeaponComponentSHVWear::UpdateHeldPosition() // FUNCTION: SHH 0x10ee8490 // STUB: SHH360 0x82ba8c88
+TMatrix4 TWeaponComponentSHVWear::UpdateHeldPosition() // FUNCTION: SHH 0x10ee8490 // FUNCTION: SHH360 0x82ba8c88
 {
 	TMatrix4 tmReturn = GetOwner()->Mtx_GetWorld();
 	IObject* pOwner = GetOwner()->Owner();

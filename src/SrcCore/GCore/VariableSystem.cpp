@@ -141,7 +141,7 @@ bool TVariableSystem::LoadVariableDefinitions(const char* pFilename) // FUNCTION
 
 
 
-void TVariableSystem::CreateVariableMapFromXMLData(TXMLVariableList& xmlVarList) // FUNCTION: SHH 0x102579b0 // STUB: SHH360 0x8234f5c8
+void TVariableSystem::CreateVariableMapFromXMLData(TXMLVariableList& xmlVarList) // FUNCTION: SHH 0x102579b0 // FUNCTION: SHH360 0x8234f5c8
 {
 	m_dVariableDefinitions.Clear();
 
@@ -209,7 +209,7 @@ void TVariableSystem::RestoreVariableMapFromXMLData(TXMLVariableList& xmlVarList
 
 
 
-void TVariableSystem::UpdateGlobalVariable(const TVariableDefinition& varDef) // FUNCTION: SHH 0x10257c00 // STUB: SHH360 0x8234f6d0
+void TVariableSystem::UpdateGlobalVariable(const TVariableDefinition& varDef) // FUNCTION: SHH 0x10257c00 // FUNCTION: SHH360 0x8234f6d0
 {
 	ASSERTMSG(varDef.IsValid(), "Invalid variable definition.");
 
@@ -256,7 +256,7 @@ void TVariableSystem::UpdateGlobalVariable(const TVariableDefinition& varDef) //
 
 
 
-bool TVariableSystem::GetVariableDefinition(const TIDString& idString, TVariableDefinition& varDef) // FUNCTION: SHH 0x10257fb0 // STUB: SHH360 0x8234ba90
+bool TVariableSystem::GetVariableDefinition(const TIDString& idString, TVariableDefinition& varDef) // FUNCTION: SHH 0x10257fb0 // FUNCTION: SHH360 0x8234ba90
 {
 	if (m_dVariableDefinitions.Get(idString.ToUlong(), varDef))
 		return true;
@@ -299,7 +299,7 @@ bool TVariableSystem::GetVariableDefinition(unsigned __int64 idString, TVariable
 
 
 
-bool TVariableSystem::GetCharacterVariable(unsigned int hCharacter, const TIDString& idString, TVariableDefinition& varDef) // FUNCTION: SHH 0x10258040 // STUB: SHH360 0x82350930
+bool TVariableSystem::GetCharacterVariable(unsigned int hCharacter, const TIDString& idString, TVariableDefinition& varDef) // FUNCTION: SHH 0x10258040 // FUNCTION: SHH360 0x82350930
 {
 
 	TMap<unsigned __int64, TVariableDefinition>* pCharacterVars = 0;
@@ -343,7 +343,7 @@ void TVariableSystem::CreateCharacterVariableMap(unsigned int hCharacter) // FUN
 	m_dCharacterVariables.Set(hCharacter, pCharacterVars);
 }
 
-void TVariableSystem::SetCharacterVariable(unsigned int hCharacter, const TVariableDefinition& varDef) // FUNCTION: SHH 0x10258430 // STUB: SHH360 0x8234f900
+void TVariableSystem::SetCharacterVariable(unsigned int hCharacter, const TVariableDefinition& varDef) // FUNCTION: SHH 0x10258430 // FUNCTION: SHH360 0x8234f900
 {
 	ASSERTMSG(varDef.IsValid(), "Invalid variable definition.");
 	TMap<unsigned __int64, TVariableDefinition>* pCharacterVars = 0;
@@ -355,7 +355,7 @@ void TVariableSystem::SetCharacterVariable(unsigned int hCharacter, const TVaria
 
 
 
-void TVariableSystem::UpdateCharacterVariable(unsigned int hCharacter, const TVariableDefinition& varDef) // FUNCTION: SHH 0x102585b0 // STUB: SHH360 0x82350ae0
+void TVariableSystem::UpdateCharacterVariable(unsigned int hCharacter, const TVariableDefinition& varDef) // FUNCTION: SHH 0x102585b0 // FUNCTION: SHH360 0x82350ae0
 {
 	TVariableDefinition globalVarDef;
 	if (!m_dVariableDefinitions.Get(varDef.m_name.ToUlong(), globalVarDef))
@@ -465,7 +465,7 @@ bool TVariableSystem::SaveVariableDefinitions(const char* pFilename) // FUNCTION
 
 
 
-void TVariableSystem::RegisterVariableCallback(const TIDString& idString, void (*pfnCallback)(const TIDString&, int, const TVariableDefinition&, const TVariableDefinition&)) // FUNCTION: SHH 0x10258b90 // STUB: SHH360 0x8234fa18
+void TVariableSystem::RegisterVariableCallback(const TIDString& idString, void (*pfnCallback)(const TIDString&, int, const TVariableDefinition&, const TVariableDefinition&)) // FUNCTION: SHH 0x10258b90 // FUNCTION: SHH360 0x8234fa18
 {
 	m_dCallbacks.Set(idString.ToUlong(), pfnCallback);
 }
@@ -479,7 +479,7 @@ void TVariableSystem::RegisterVariableCallback(const TIDString& idString, void (
 
 
 
-void TVariableSystem::RegisterVariableScript(const TIDString& idString, const TIDString& scriptName) // FUNCTION: SHH 0x10258be0 // STUB: SHH360 0x8234fa60
+void TVariableSystem::RegisterVariableScript(const TIDString& idString, const TIDString& scriptName) // FUNCTION: SHH 0x10258be0 // FUNCTION: SHH360 0x8234fa60
 {
 	m_dScripts.Set(idString.ToUlong(), scriptName);
 }
@@ -1032,7 +1032,7 @@ template void TMap<unsigned __int64, TVariableDefinition>::Set(const unsigned __
 // FUNCTION: SHH 0x1025b520 ?OnHeapReset@?$TArray@P6AXABUTIDString@@HABUTVariableDefinition@@1@Z@@UAEXXZ // FUNCTION: SHH360 0x8234bc78
 // FUNCTION: SHH 0x1025d0d0 ??_G?$TArray@P6AXABUTIDString@@HABUTVariableDefinition@@1@Z@@UAEPAXI@Z // FUNCTION: SHH360 0x8234c040
 // FUNCTION: SHH 0x1025d150 ?Clear@?$TArray@_K@@QAEXXZ // FUNCTION: SHH360 0x8234c0e0
-// FUNCTION: SHH 0x1025f1f0 ?Expand@?$TArray@P6AXABUTIDString@@HABUTVariableDefinition@@1@Z@@AAEXH@Z // STUB: SHH360 0x8234cde0
+// FUNCTION: SHH 0x1025f1f0 ?Expand@?$TArray@P6AXABUTIDString@@HABUTVariableDefinition@@1@Z@@AAEXH@Z // FUNCTION: SHH360 0x8234cde0
 // FUNCTION: SHH 0x1025f290 ?MoveToNewBuffer@?$TArray@P6AXABUTIDString@@HABUTVariableDefinition@@1@Z@@AAEXXZ // FUNCTION: SHH360 0x8234c1f0
 // FUNCTION: SHH 0x1025fed0 ?SetAllocLength@?$TArray@P6AXABUTIDString@@HABUTVariableDefinition@@1@Z@@QAEXH@Z // FUNCTION: SHH360 0x8234c438
 template TArray<void (__cdecl*)(TIDString const&, int, TVariableDefinition const&, TVariableDefinition const&)>::TArray();
@@ -1066,7 +1066,7 @@ template void TArray<TMap<unsigned __int64, TVariableDefinition>*>::OnHeapReset(
 template void TArray<TVariableDefinition>::Clear();
 // FUNCTION: SHH 0x1025d2a0 ?At@?$TArray@UTVariableDefinition@@@@QAEAAUTVariableDefinition@@H@Z // FUNCTION: SHH360 0x8234ac68
 template TVariableDefinition& TArray<TVariableDefinition>::At(int);
-// FUNCTION: SHH 0x1025d390 ?Expand@?$TArray@UTVariableDefinition@@@@AAEXH@Z // STUB: SHH360 0x8234d7f8
+// FUNCTION: SHH 0x1025d390 ?Expand@?$TArray@UTVariableDefinition@@@@AAEXH@Z // FUNCTION: SHH360 0x8234d7f8
 template void TArray<TVariableDefinition>::Expand(int);
 // FUNCTION: SHH 0x1025d430 ?MoveToNewBuffer@?$TArray@UTVariableDefinition@@@@AAEXXZ // FUNCTION: SHH360 0x8234cba0
 template void TArray<TVariableDefinition>::MoveToNewBuffer();
@@ -1078,7 +1078,7 @@ template int TArray<TMap<unsigned __int64, TVariableDefinition>*>::Add(TMap<unsi
 template void TXMLPropertyTextStreamReader::XML_ElementList<TVariableDefinition>(TXMLPropertyFormatter&, char const*, TArray<TVariableDefinition>&, int);
 // FUNCTION: SHH 0x1025d9a0 ??$XML_ElementList@UTVariableDefinition@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTVariableDefinition@@@@H@Z // FUNCTION: SHH360 0x8234e2e8
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TVariableDefinition>(TXMLPropertyFormatter&, char const*, TArray<TVariableDefinition>&, int);
-// FUNCTION: SHH 0x1025dae0 ??$XML_ElementList@UTVariableDefinition@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTVariableDefinition@@@@H@Z // STUB: SHH360 0x8234d4c8
+// FUNCTION: SHH 0x1025dae0 ??$XML_ElementList@UTVariableDefinition@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTVariableDefinition@@@@H@Z // FUNCTION: SHH360 0x8234d4c8
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TVariableDefinition>(TXMLPropertyFormatter&, char const*, TArray<TVariableDefinition>&, int);
 // FUNCTION: SHH 0x1025eb80 ??4?$TArray@UTVariableDefinition@@@@QAEAAU0@ABU0@@Z
 template TArray<TVariableDefinition>& TArray<TVariableDefinition>::operator=(TArray<TVariableDefinition> const&);
@@ -1092,7 +1092,7 @@ template TVariableDefinition* TArray<TVariableDefinition>::Allocate(int);
 template TMap<unsigned __int64, TVariableDefinition>*& TArray<TMap<unsigned __int64, TVariableDefinition>*>::At(int);
 // FUNCTION: SHH 0x1025f430 ?At@?$TArray@PAU?$TMap@_KUTVariableDefinition@@@@@@QBEABQAU?$TMap@_KUTVariableDefinition@@@@H@Z // FUNCTION: SHH360 0x8234b0f8
 template TMap<unsigned __int64, TVariableDefinition>* const& TArray<TMap<unsigned __int64, TVariableDefinition>*>::At(int)const ;
-// FUNCTION: SHH 0x1025f520 ?Expand@?$TArray@PAU?$TMap@_KUTVariableDefinition@@@@@@AAEXH@Z // STUB: SHH360 0x8234ce88
+// FUNCTION: SHH 0x1025f520 ?Expand@?$TArray@PAU?$TMap@_KUTVariableDefinition@@@@@@AAEXH@Z // FUNCTION: SHH360 0x8234ce88
 template void TArray<TMap<unsigned __int64, TVariableDefinition>*>::Expand(int);
 // FUNCTION: SHH 0x1025f5c0 ?MoveToNewBuffer@?$TArray@PAU?$TMap@_KUTVariableDefinition@@@@@@AAEXXZ // FUNCTION: SHH360 0x8234c280
 template void TArray<TMap<unsigned __int64, TVariableDefinition>*>::MoveToNewBuffer();
@@ -1126,7 +1126,7 @@ template bool TMap<unsigned int, TMap<unsigned __int64, TVariableDefinition>*>::
 // FUNCTION: SHH 0x1025bc00 // FUNCTION: SHH360 0x8234e0f8
 template void TMap<unsigned int, TMap<unsigned __int64, TVariableDefinition>*>::Set(const unsigned int&, TMap<unsigned __int64, TVariableDefinition>* const&);
 
-// FUNCTION: SHH 0x1025bcb0 ??$XML_ElementList@UTVariableDefinition@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTVariableDefinition@@@@H@Z // STUB: SHH360 0x8234fea8
+// FUNCTION: SHH 0x1025bcb0 ??$XML_ElementList@UTVariableDefinition@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTVariableDefinition@@@@H@Z // FUNCTION: SHH360 0x8234fea8
 // FUNCTION: SHH 0x1025d4b0 ?Add@?$TArray@P6AXABUTIDString@@HABUTVariableDefinition@@1@Z@@QAEHABQ6AXABUTIDString@@HABUTVariableDefinition@@1@Z@Z // FUNCTION: SHH360 0x8234d8a0
 // FUNCTION: SHH 0x1025ef50 ??$UninitializedCopy@PAUTVariableDefinition@@PAU1@@opt@@YAXPAUTVariableDefinition@@00@Z // FUNCTION: SHH360 0x8234c1a0
 // FUNCTION: SHH 0x1025f010 ?At@?$TArray@P6AXABUTIDString@@HABUTVariableDefinition@@1@Z@@QAEAAP6AXABUTIDString@@HABUTVariableDefinition@@1@ZH@Z // FUNCTION: SHH360 0x8234af50
@@ -1147,19 +1147,19 @@ template void* TXMLDataLoader::Res_DeserializeText<TXMLVariableList>(TArchive&, 
 template bool TXMLDataLoader::XML_SerializeBinary<TXMLVariableList>(TXMLVariableList&, TFileName const&);
 // FUNCTION: SHH 0x1025e900 ??$XML_SerializeText@UTXMLVariableList@@@TXMLDataLoader@@SA_NPBDAAUTXMLVariableList@@ABUTFileName@@PAX@Z // STUB: SHH360 0x8234f478
 template bool TXMLDataLoader::XML_SerializeText<TXMLVariableList>(char const*, TXMLVariableList&, TFileName const&, void*);
-// FUNCTION: SHH 0x1025f670 ??$XML_DeserializeBinary@UTXMLVariableList@@@TXMLPropertyArchiveHandler@@QAE_NAAUTXMLVariableList@@AAUTArchive@@@Z // STUB: SHH360 0x8234e570
+// FUNCTION: SHH 0x1025f670 ??$XML_DeserializeBinary@UTXMLVariableList@@@TXMLPropertyArchiveHandler@@QAE_NAAUTXMLVariableList@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8234e570
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TXMLVariableList>(TXMLVariableList&, TArchive&);
 // FUNCTION: SHH 0x1025f8c0 ??$XML_DeserializeText@UTXMLVariableList@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTXMLVariableList@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x8234dbc8
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TXMLVariableList>(char const*, TXMLVariableList&, TArchive&, int, TSaxParserInterface*);
 // FUNCTION: SHH 0x1025f9f0 ??$XML_SerializeBinary@UTXMLVariableList@@@TXMLPropertyArchiveHandler@@QAE_NAAUTXMLVariableList@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8234e6f8
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TXMLVariableList>(TXMLVariableList&, TArchive&);
-// FUNCTION: SHH 0x102602d0 ??$Serialize@UTXMLVariableList@@@TXMLPropertyFormatter@@AAEXPBDAAUTXMLVariableList@@AAUTArchive@@@Z // STUB: SHH360 0x8234dc90
+// FUNCTION: SHH 0x102602d0 ??$Serialize@UTXMLVariableList@@@TXMLPropertyFormatter@@AAEXPBDAAUTXMLVariableList@@AAUTArchive@@@Z // FUNCTION: SHH360 0x8234dc90
 template void TXMLPropertyFormatter::Serialize<TXMLVariableList>(char const*, TXMLVariableList&, TArchive&);
-// FUNCTION: SHH 0x102603f0 ??$XML_DeserializeText@UTXMLVariableList@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTXMLVariableList@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x8234d068
+// FUNCTION: SHH 0x102603f0 ??$XML_DeserializeText@UTXMLVariableList@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTXMLVariableList@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x8234d068
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TXMLVariableList>(char const*, TXMLVariableList&, TTextReader&, TSaxParserInterface*);
 // FUNCTION: SHH 0x102604e0 ??$SerializeMain@UTXMLVariableList@@@TXMLPropertyArchiveHandler@@AAE_NPBDAAUTXMLVariableList@@ABUTString@@ABUTFileName@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x8234dd40
 template bool TXMLPropertyArchiveHandler::SerializeMain<TXMLVariableList>(char const*, TXMLVariableList&, TString const&, TFileName const&, TSaxParserInterface*);
-// FUNCTION: SHH 0x10260a40 ??$Deserialize@UTXMLVariableList@@@TXMLPropertyFormatter@@AAEXPBDAAUTXMLVariableList@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x8234c698
+// FUNCTION: SHH 0x10260a40 ??$Deserialize@UTXMLVariableList@@@TXMLPropertyFormatter@@AAEXPBDAAUTXMLVariableList@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x8234c698
 template void TXMLPropertyFormatter::Deserialize<TXMLVariableList>(char const*, TXMLVariableList&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x1025beb0 ??$XML_Deserialize@UTXMLVariableList@@@TXMLDataLoader@@SA_NPBDAAUTXMLVariableList@@ABUTFileName@@_N@Z // STUB: SHH360 0x8234ff48
 // FUNCTION: SHH 0x1025cc70 ??$XML_Serialize@UTXMLVariableList@@@TXMLDataLoader@@SA_NPBDAAUTXMLVariableList@@ABUTFileName@@PAX@Z // STUB: SHH360 0x82350720

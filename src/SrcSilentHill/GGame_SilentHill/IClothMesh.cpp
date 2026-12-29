@@ -8,7 +8,7 @@
 #include "../../Slayer/Engine/eGraphics/Geometry/RndClothMeshInterface.h"
 #include "StdAssert.h"
 #include "../../Slayer/Engine/eGraphics/Geometry/RndModel.hpp"
-INSTANCE_IMPLEMENT(IClothMesh, IMesh) // FUNCTION: SHH 0x10ed9b50 // FUNCTION: SHH 0x10ed9b60 // FUNCTION: SHH 0x10ed9b70 // FUNCTION: SHH 0x10ed9b80 // FUNCTION: SHH 0x10ed9b90 // FUNCTION: SHH360 0x82b9e0a0 // FUNCTION: SHH360 0x82b9e0b0 // STUB: SHH360 0x82b9e0c0 // FUNCTION: SHH360 0x82b9e0c8 // STUB: SHH360 0x82b9e0d8
+INSTANCE_IMPLEMENT(IClothMesh, IMesh) // FUNCTION: SHH 0x10ed9b50 // FUNCTION: SHH 0x10ed9b60 // FUNCTION: SHH 0x10ed9b70 // FUNCTION: SHH 0x10ed9b80 // FUNCTION: SHH 0x10ed9b90 // FUNCTION: SHH360 0x82b9e0a0 // FUNCTION: SHH360 0x82b9e0b0 // STUB: SHH360 0x82b9e0c0 // FUNCTION: SHH360 0x82b9e0c8 // FUNCTION: SHH360 0x82b9e0d8
 
 
 
@@ -486,7 +486,7 @@ void TClothMesh::Enable(bool bEnable) // FUNCTION: SHH 0x10edb380 // FUNCTION: S
 // FUNCTION: SHH 0x10edbb40 ??1TClothMesh@@QAE@XZ // FUNCTION: SHH360 0x82b9eff8
 
 // FUNCTION: SHH 0x10edc730 ??4TClothMesh@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82b9fbe0
-// FUNCTION: SHH 0x10edce10 ??_G?$TScriptDefTemplate@UIClothMesh@@@@UAEPAXI@Z // STUB: SHH360 0x82b9e480
+// FUNCTION: SHH 0x10edce10 ??_G?$TScriptDefTemplate@UIClothMesh@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b9e480
 
 struct TClothMesh;
 
@@ -513,7 +513,7 @@ template TClothMesh& TArray<TClothMesh>::At(int);
 template int TArray<TClothMesh>::Add(TClothMesh const&);
 // FUNCTION: SHH 0x10edc230 ??$Destroy@PAUTClothMesh@@@opt@@YAXPAUTClothMesh@@0@Z // FUNCTION: SHH360 0x82b9f600
 template void opt::Destroy<TClothMesh*>(TClothMesh*, TClothMesh*);
-// FUNCTION: SHH 0x10edc2a0 ?Expand@?$TArray@UTClothMesh@@@@AAEXH@Z // STUB: SHH360 0x82ba0270
+// FUNCTION: SHH 0x10edc2a0 ?Expand@?$TArray@UTClothMesh@@@@AAEXH@Z // FUNCTION: SHH360 0x82ba0270
 template void TArray<TClothMesh>::Expand(int);
 // FUNCTION: SHH 0x10edc340 ?MoveToNewBuffer@?$TArray@UTClothMesh@@@@AAEXXZ // FUNCTION: SHH360 0x82b9fb40
 template void TArray<TClothMesh>::MoveToNewBuffer();

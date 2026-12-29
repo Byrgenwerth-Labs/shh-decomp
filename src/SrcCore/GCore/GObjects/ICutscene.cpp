@@ -50,7 +50,7 @@ bool ICutscene::s_bAllowCombat; // GLOBAL: SHH 0x11aa175d
 
 
 
-INSTANCE_IMPLEMENT(ICutscene, IEntity) // FUNCTION: SHH 0x1075dfa0 // FUNCTION: SHH 0x1075dfb0 // FUNCTION: SHH 0x1075dfc0 // FUNCTION: SHH 0x1075dfd0 // FUNCTION: SHH 0x1075dfe0 // FUNCTION: SHH360 0x826c7fd8 // FUNCTION: SHH360 0x826c7fe8 // FUNCTION: SHH360 0x826c7ff8 // FUNCTION: SHH360 0x826c8000 // STUB: SHH360 0x826c8010
+INSTANCE_IMPLEMENT(ICutscene, IEntity) // FUNCTION: SHH 0x1075dfa0 // FUNCTION: SHH 0x1075dfb0 // FUNCTION: SHH 0x1075dfc0 // FUNCTION: SHH 0x1075dfd0 // FUNCTION: SHH 0x1075dfe0 // FUNCTION: SHH360 0x826c7fd8 // FUNCTION: SHH360 0x826c7fe8 // FUNCTION: SHH360 0x826c7ff8 // FUNCTION: SHH360 0x826c8000 // FUNCTION: SHH360 0x826c8010
 
 
 
@@ -539,7 +539,7 @@ void ICutscene::DoStop(bool bStopUnderlyingCinematic) // FUNCTION: SHH 0x1075fcd
 	IEngine()->Input()->UnBlockAllDevices();
 }
 
-void ICutscene::UpdateHeldItem(bool bFadeDown) // FUNCTION: SHH 0x1075ff00 // STUB: SHH360 0x826c82d8
+void ICutscene::UpdateHeldItem(bool bFadeDown) // FUNCTION: SHH 0x1075ff00 // FUNCTION: SHH360 0x826c82d8
 {
 	ICharacter* pPlayer = static_cast<ICharacter*>(TGO::GetPlayer());
 	if (!pPlayer)
@@ -790,7 +790,7 @@ template IMapTrigger* rtti_cast<IMapTrigger>(TRTTI*);
 // FUNCTION: SHH 0x107617f0 ?CreateInstance@?$TScriptDefTemplate@UICutscene@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826c87e8
 // FUNCTION: SHH 0x10761970 ?GetTypeInfo@?$TScriptDefTemplate@UICutscene@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826c8ab8
 // FUNCTION: SHH 0x107619a0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICutscene@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826c9a70
-// FUNCTION: SHH 0x10761b40 ??_G?$TScriptDefTemplate@UICutscene@@@@UAEPAXI@Z // STUB: SHH360 0x826c88c0
+// FUNCTION: SHH 0x10761b40 ??_G?$TScriptDefTemplate@UICutscene@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826c88c0
 
 // FUNCTION: SHH 0x107616c0 ??$Prop_AddInstPtr@UIMapTrigger@@@TScriptDef@@QAEPAUTProperty@@PBDAAU?$IInstancePtr@UIMapTrigger@@@@G@Z // FUNCTION: SHH360 0x826c9d78
 template TProperty* TScriptDef::Prop_AddInstPtr<IMapTrigger>(const char*, IInstancePtr<IMapTrigger>&, unsigned short);

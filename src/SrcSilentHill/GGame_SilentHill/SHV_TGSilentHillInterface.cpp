@@ -1529,7 +1529,7 @@ template void opt::Destroy<TAIDB_AttributeSetRecordSHV*>(TAIDB_AttributeSetRecor
 template void TXMLPropertyTextStreamReader::XML_ElementList<TAIDB_AttributeSetRecordSHV>(TXMLPropertyFormatter&, char const*, TArray<TAIDB_AttributeSetRecordSHV>&, int);
 // FUNCTION: SHH 0x10defdd0 ??$XML_ElementList@UTAIDB_AttributeSetRecordSHV@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAIDB_AttributeSetRecordSHV@@@@H@Z // FUNCTION: SHH360 0x82b04c50
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TAIDB_AttributeSetRecordSHV>(TXMLPropertyFormatter&, char const*, TArray<TAIDB_AttributeSetRecordSHV>&, int);
-// FUNCTION: SHH 0x10deff30 ??$XML_ElementList@UTAIDB_AttributeSetRecordSHV@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAIDB_AttributeSetRecordSHV@@@@H@Z // STUB: SHH360 0x82b03eb8
+// FUNCTION: SHH 0x10deff30 ??$XML_ElementList@UTAIDB_AttributeSetRecordSHV@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAIDB_AttributeSetRecordSHV@@@@H@Z // FUNCTION: SHH360 0x82b03eb8
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TAIDB_AttributeSetRecordSHV>(TXMLPropertyFormatter&, char const*, TArray<TAIDB_AttributeSetRecordSHV>&, int);
 // FUNCTION: SHH 0x10df0100 ??$XML_ElementList@UTAIDB_AttributeSetRecordSHV@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTAIDB_AttributeSetRecordSHV@@@@H@Z // FUNCTION: SHH360 0x82b03dc8
 template void TXMLPropertyBinaryStreamWriter::XML_ElementList<TAIDB_AttributeSetRecordSHV>(TXMLPropertyFormatter&, char const*, TArray<TAIDB_AttributeSetRecordSHV>&, int);
@@ -1541,7 +1541,7 @@ template int TArray<TAIDB_AttributeSetRecordSHV>::Add(TAIDB_AttributeSetRecordSH
 template void TArray<TAIDB_AttributeSetRecordSHV>::Erase(TAIDB_AttributeSetRecordSHV*, TAIDB_AttributeSetRecordSHV*);
 // FUNCTION: SHH 0x10df07d0 ?SetAllocLength@?$TArray@UTAIDB_AttributeSetRecordSHV@@@@QAEXH@Z // FUNCTION: SHH360 0x82b04890
 template void TArray<TAIDB_AttributeSetRecordSHV>::SetAllocLength(int);
-// FUNCTION: SHH 0x10df0950 ?Expand@?$TArray@UTAIDB_AttributeSetRecordSHV@@@@AAEXH@Z // STUB: SHH360 0x82b04988
+// FUNCTION: SHH 0x10df0950 ?Expand@?$TArray@UTAIDB_AttributeSetRecordSHV@@@@AAEXH@Z // FUNCTION: SHH360 0x82b04988
 template void TArray<TAIDB_AttributeSetRecordSHV>::Expand(int);
 // FUNCTION: SHH 0x10df09f0 ?Allocate@?$TArray@UTAIDB_AttributeSetRecordSHV@@@@CAPAUTAIDB_AttributeSetRecordSHV@@H@Z // FUNCTION: SHH360 0x82b03d90
 template TAIDB_AttributeSetRecordSHV* TArray<TAIDB_AttributeSetRecordSHV>::Allocate(int);
@@ -1870,7 +1870,7 @@ void TGSilentHillInterface::PlayOutroMovie() // FUNCTION: SHH 0x10deb420 // FUNC
 // FUNCTION: SHH 0x10dee8e0 ??_GTAIMovementControllerFormationScript@@UAEPAXI@Z // FUNCTION: SHH360 0x82b01808
 // FUNCTION: SHH 0x10def040 ??$?6UILevelProperties@@@@YAAAUTArchive@@AAU0@AAPAUILevelProperties@@@Z // STUB: SHH360 0x82aff660
 // FUNCTION: SHH 0x10def2f0 ??$?6PAUIInstance@@@@YAAAUTArchive@@AAU0@AAU?$TArray@PAUIInstance@@@@@Z // FUNCTION: SHH360 0x82b03240
-// FUNCTION: SHH 0x10def410 ??$XML_ElementList@UTAIDB_AttributeSetRecordSHV@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTAIDB_AttributeSetRecordSHV@@@@H@Z // STUB: SHH360 0x82b04ff8
+// FUNCTION: SHH 0x10def410 ??$XML_ElementList@UTAIDB_AttributeSetRecordSHV@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTAIDB_AttributeSetRecordSHV@@@@H@Z // FUNCTION: SHH360 0x82b04ff8
 // FUNCTION: SHH 0x10def700 ?Insert@?$TArray@PAUIInstance@@@@QAEPAPAUIInstance@@PAPAU2@ABQAU2@@Z // FUNCTION: SHH360 0x82b02d40
 // FUNCTION: SHH 0x10defb40 ??$WriteArrayHeader@PAUIInstance@@@detail@@YAXAAUTArchive@@ABU?$TArray@PAUIInstance@@@@@Z // FUNCTION: SHH360 0x82b02148
 // FUNCTION: SHH 0x10df0190 ??1TAIDB_AttributeSetRecordSHV@@QAE@XZ // Needs the retail record serializer or its remaining special-member expansion. // FUNCTION: SHH360 0x82b03448

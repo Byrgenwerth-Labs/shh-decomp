@@ -20,7 +20,7 @@
 
 
 
-INSTANCE_IMPLEMENT(IPartnerCheckpoint, IContainmentRegion) // FUNCTION: SHH 0x106c8cb0 // FUNCTION: SHH 0x106c8cc0 // FUNCTION: SHH 0x106c8cd0 // FUNCTION: SHH 0x106c8ce0 // FUNCTION: SHH 0x106c8cf0 // FUNCTION: SHH360 0x8265c970 // FUNCTION: SHH360 0x8265c980 // FUNCTION: SHH360 0x8265c990 // FUNCTION: SHH360 0x8265c998 // STUB: SHH360 0x8265c9a8
+INSTANCE_IMPLEMENT(IPartnerCheckpoint, IContainmentRegion) // FUNCTION: SHH 0x106c8cb0 // FUNCTION: SHH 0x106c8cc0 // FUNCTION: SHH 0x106c8cd0 // FUNCTION: SHH 0x106c8ce0 // FUNCTION: SHH 0x106c8cf0 // FUNCTION: SHH360 0x8265c970 // FUNCTION: SHH360 0x8265c980 // FUNCTION: SHH360 0x8265c990 // FUNCTION: SHH360 0x8265c998 // FUNCTION: SHH360 0x8265c9a8
 
 
 
@@ -139,4 +139,4 @@ IAIHint* IPartnerCheckpoint::SelectDelegateHint(TAI* pAI, const TVector* pAttrac
 // FUNCTION: SHH 0x106cac30 ?CreateInstance@?$TScriptDefTemplate@UIPartnerCheckpoint@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x8265cbe0
 // FUNCTION: SHH 0x106cadb0 ?GetTypeInfo@?$TScriptDefTemplate@UIPartnerCheckpoint@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x8265d0f8
 // FUNCTION: SHH 0x106cade0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIPartnerCheckpoint@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8265ccb8
-// FUNCTION: SHH 0x106caf80 ??_E?$TScriptDefTemplate@UIPartnerCheckpoint@@@@UAEPAXI@Z // STUB: SHH360 0x8265cdd8
+// FUNCTION: SHH 0x106caf80 ??_E?$TScriptDefTemplate@UIPartnerCheckpoint@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8265cdd8

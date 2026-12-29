@@ -100,12 +100,12 @@ void TMovementControllerEntry::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTI
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1069ed50 ??_GTAIMovementControllerBase@@UAEPAXI@Z // FUNCTION: SHH360 0x82641980
-// FUNCTION: SHH 0x1069ed90 ??$XML_ElementList@UTMovementControllerEntry@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTMovementControllerEntry@@@@H@Z // STUB: SHH360 0x82641fc0
+// FUNCTION: SHH 0x1069ed90 ??$XML_ElementList@UTMovementControllerEntry@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTMovementControllerEntry@@@@H@Z // FUNCTION: SHH360 0x82641fc0
 // FUNCTION: SHH 0x1069ef00 ??$XML_ElementList@UTMovementControllerEntry@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMovementControllerEntry@@@@H@Z // FUNCTION: SHH360 0x82641c20
 template void TXMLPropertyTextStreamReader::XML_ElementList<TMovementControllerEntry>(TXMLPropertyFormatter&, char const*, TArray<TMovementControllerEntry>&, int);
 // FUNCTION: SHH 0x1069f0d0 ??$XML_ElementList@UTMovementControllerEntry@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMovementControllerEntry@@@@H@Z // FUNCTION: SHH360 0x82641e80
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TMovementControllerEntry>(TXMLPropertyFormatter&, char const*, TArray<TMovementControllerEntry>&, int);
-// FUNCTION: SHH 0x1069f230 ??$XML_ElementList@UTMovementControllerEntry@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMovementControllerEntry@@@@H@Z // STUB: SHH360 0x82641620
+// FUNCTION: SHH 0x1069f230 ??$XML_ElementList@UTMovementControllerEntry@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMovementControllerEntry@@@@H@Z // FUNCTION: SHH360 0x82641620
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TMovementControllerEntry>(TXMLPropertyFormatter&, char const*, TArray<TMovementControllerEntry>&, int);
 // FUNCTION: SHH 0x1069f400 ??$XML_ElementList@UTMovementControllerEntry@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTMovementControllerEntry@@@@H@Z // FUNCTION: SHH360 0x82641538
 template void TXMLPropertyBinaryStreamWriter::XML_ElementList<TMovementControllerEntry>(TXMLPropertyFormatter&, char const*, TArray<TMovementControllerEntry>&, int);

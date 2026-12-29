@@ -8,7 +8,7 @@
 
 
 
-TColorProperty::TColorProperty() // FUNCTION: SHH 0x10322280 // STUB: SHH360 0x823ea938
+TColorProperty::TColorProperty() // FUNCTION: SHH 0x10322280 // FUNCTION: SHH360 0x823ea938
 {
 	r = 255; g = 255; b = 255; a = 255;
 }
@@ -17,7 +17,7 @@ TColorProperty::~TColorProperty() // FUNCTION: SHH 0x103222c0 // FUNCTION: SHH36
 {
 
 }
-void TColorProperty::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x103222e0 // STUB: SHH360 0x823ea8a0
+void TColorProperty::Serialize(TArchive& aArchive) // FUNCTION: SHH 0x103222e0 // FUNCTION: SHH360 0x823ea8a0
 {
 	aArchive << b;
 	aArchive << g;

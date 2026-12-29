@@ -31,7 +31,7 @@ TSilentHillObjectiveDatabase* ISilentHillObjectiveManager::m_pDatabase; // GLOBA
 
 
 
-INSTANCE_IMPLEMENT(ISilentHillObjectiveTrigger, IEntity) // FUNCTION: SHH 0x10d7fbd0 // FUNCTION: SHH 0x10d7fbe0 // FUNCTION: SHH 0x10d7fbf0 // FUNCTION: SHH 0x10d7fc00 // FUNCTION: SHH 0x10d7fc10 // FUNCTION: SHH360 0x82aba158 // FUNCTION: SHH360 0x82aba168 // FUNCTION: SHH360 0x82aba178 // FUNCTION: SHH360 0x82aba180 // STUB: SHH360 0x82aba190
+INSTANCE_IMPLEMENT(ISilentHillObjectiveTrigger, IEntity) // FUNCTION: SHH 0x10d7fbd0 // FUNCTION: SHH 0x10d7fbe0 // FUNCTION: SHH 0x10d7fbf0 // FUNCTION: SHH 0x10d7fc00 // FUNCTION: SHH 0x10d7fc10 // FUNCTION: SHH360 0x82aba158 // FUNCTION: SHH360 0x82aba168 // FUNCTION: SHH360 0x82aba178 // FUNCTION: SHH360 0x82aba180 // FUNCTION: SHH360 0x82aba190
 
 
 ISilentHillObjectiveTrigger::ISilentHillObjectiveTrigger() : m_eObjectiveState(ObjectiveState_Off), m_bShowUIElement(true) // FUNCTION: SHH 0x10d7fc50 // FUNCTION: SHH360 0x82aba1c0
@@ -103,7 +103,7 @@ TSilentHillObjectiveDatabase::TSilentHillObjectiveDatabase() // FUNCTION: SHH 0x
 
 }
 
-void TSilentHillObjectiveDatabase::SetObjectiveState(TIDString entryName, EObjectiveState eState) // FUNCTION: SHH 0x10d80010 // STUB: SHH360 0x82abb518
+void TSilentHillObjectiveDatabase::SetObjectiveState(TIDString entryName, EObjectiveState eState) // FUNCTION: SHH 0x10d80010 // FUNCTION: SHH360 0x82abb518
 {
 	for (int i = 0; i < m_dObjectiveList.Length(); i++)
 	{
@@ -114,7 +114,7 @@ void TSilentHillObjectiveDatabase::SetObjectiveState(TIDString entryName, EObjec
 	}
 }
 
-EObjectiveState TSilentHillObjectiveDatabase::GetObjectiveState(TIDString entryName) const // FUNCTION: SHH 0x10d80150 // STUB: SHH360 0x82abb688
+EObjectiveState TSilentHillObjectiveDatabase::GetObjectiveState(TIDString entryName) const // FUNCTION: SHH 0x10d80150 // FUNCTION: SHH360 0x82abb688
 {
 	for (int i = 0; i < m_dObjectiveList.Length(); i++)
 	{
@@ -166,7 +166,7 @@ void TSilentHillObjectiveDatabase::Reset() // FUNCTION: SHH 0x10d80400 // FUNCTI
 
 
 
-INSTANCE_IMPLEMENT(ISilentHillObjectiveManager, IEntity) // FUNCTION: SHH 0x10d80450 // FUNCTION: SHH 0x10d80460 // FUNCTION: SHH 0x10d80470 // FUNCTION: SHH 0x10d80480 // FUNCTION: SHH 0x10d80490 // FUNCTION: SHH360 0x82aba3a8 // FUNCTION: SHH360 0x82aba3b8 // FUNCTION: SHH360 0x82aba3c8 // FUNCTION: SHH360 0x82aba3d0 // STUB: SHH360 0x82aba3e0
+INSTANCE_IMPLEMENT(ISilentHillObjectiveManager, IEntity) // FUNCTION: SHH 0x10d80450 // FUNCTION: SHH 0x10d80460 // FUNCTION: SHH 0x10d80470 // FUNCTION: SHH 0x10d80480 // FUNCTION: SHH 0x10d80490 // FUNCTION: SHH360 0x82aba3a8 // FUNCTION: SHH360 0x82aba3b8 // FUNCTION: SHH360 0x82aba3c8 // FUNCTION: SHH360 0x82aba3d0 // FUNCTION: SHH360 0x82aba3e0
 
 
 
@@ -255,8 +255,8 @@ void ISilentHillObjectiveManager::LoadXMLFile() // FUNCTION: SHH 0x10d80710 // F
 // FUNCTION: SHH 0x10d81180 ??_GISilentHillObjectiveManager@@UAEPAXI@Z // FUNCTION: SHH360 0x82abb2c0
 // FUNCTION: SHH 0x10d824f0 ??_G?$TArray@UTSilentHillObjective@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82abbbd8
 // FUNCTION: SHH 0x10d83ba0 ??1TSilentHillObjective@@QAE@XZ // FUNCTION: SHH360 0x82abadf0
-// FUNCTION: SHH 0x10d84fb0 ??_G?$TScriptDefTemplate@UISilentHillObjectiveTrigger@@@@UAEPAXI@Z // STUB: SHH360 0x82aba9c8
-// FUNCTION: SHH 0x10d85350 ??_G?$TScriptDefTemplate@UISilentHillObjectiveManager@@@@UAEPAXI@Z // STUB: SHH360 0x82abaa18
+// FUNCTION: SHH 0x10d84fb0 ??_G?$TScriptDefTemplate@UISilentHillObjectiveTrigger@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82aba9c8
+// FUNCTION: SHH 0x10d85350 ??_G?$TScriptDefTemplate@UISilentHillObjectiveManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82abaa18
 
 // FUNCTION: SHH 0x10d811c0 ??0?$TArray@UTSilentHillObjective@@@@QAE@XZ // FUNCTION: SHH360 0x82abaa68
 template TArray<TSilentHillObjective>::TArray();
@@ -286,11 +286,11 @@ template void opt::Destroy<TSilentHillObjective*>(TSilentHillObjective*, TSilent
 template void TXMLPropertyTextStreamReader::XML_ElementList<TSilentHillObjective>(TXMLPropertyFormatter&, char const*, TArray<TSilentHillObjective>&, int);
 // FUNCTION: SHH 0x10d82e40 ??$XML_ElementList@UTSilentHillObjective@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSilentHillObjective@@@@H@Z // FUNCTION: SHH360 0x82abc880
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TSilentHillObjective>(TXMLPropertyFormatter&, char const*, TArray<TSilentHillObjective>&, int);
-// FUNCTION: SHH 0x10d82f70 ??$XML_ElementList@UTSilentHillObjective@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSilentHillObjective@@@@H@Z // STUB: SHH360 0x82abc9e0
+// FUNCTION: SHH 0x10d82f70 ??$XML_ElementList@UTSilentHillObjective@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTSilentHillObjective@@@@H@Z // FUNCTION: SHH360 0x82abc9e0
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TSilentHillObjective>(TXMLPropertyFormatter&, char const*, TArray<TSilentHillObjective>&, int);
 // FUNCTION: SHH 0x10d83c10 ?SetLength@?$TArray@UTSilentHillObjective@@@@QAEXHABUTSilentHillObjective@@@Z // FUNCTION: SHH360 0x82abc278
 template void TArray<TSilentHillObjective>::SetLength(int, TSilentHillObjective const&);
-// FUNCTION: SHH 0x10d83d70 ?Expand@?$TArray@UTSilentHillObjective@@@@AAEXH@Z // STUB: SHH360 0x82abbfd8
+// FUNCTION: SHH 0x10d83d70 ?Expand@?$TArray@UTSilentHillObjective@@@@AAEXH@Z // FUNCTION: SHH360 0x82abbfd8
 template void TArray<TSilentHillObjective>::Expand(int);
 // FUNCTION: SHH 0x10d83e10 ?MoveToNewBuffer@?$TArray@UTSilentHillObjective@@@@AAEXXZ // FUNCTION: SHH360 0x82abbd98
 template void TArray<TSilentHillObjective>::MoveToNewBuffer();
@@ -319,24 +319,24 @@ template void TXMLPropertyTextStreamWriter::Serialize<TSilentHillObjectiveDataba
 // Template instances and helpers emitted by this object:
 // FUNCTION: SHH 0x10d84510 ??$UninitializedCopy@PAUTSilentHillObjective@@PAU1@@opt@@YAXPAUTSilentHillObjective@@00@Z // FUNCTION: SHH360 0x82abb9e8
 // FUNCTION: SHH 0x10d84b30 ??$MoveOpt@PAUTSilentHillObjective@@PAU1@@detail@opt@@YAXPAUTSilentHillObjective@@00U?$IsPODTag@$0A@@01@@Z // FUNCTION: SHH360 0x82abb468
-// FUNCTION: SHH 0x10d81530 ??$XML_ElementList@UTSilentHillObjective@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTSilentHillObjective@@@@H@Z // STUB: SHH360 0x82abccf0
+// FUNCTION: SHH 0x10d81530 ??$XML_ElementList@UTSilentHillObjective@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTSilentHillObjective@@@@H@Z // FUNCTION: SHH360 0x82abccf0
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_ElementList<TSilentHillObjective>(char const*, TArray<TSilentHillObjective>&, int);
 // FUNCTION: SHH 0x10d83140 ??$Res_DeserializeBinary@UTSilentHillObjectiveDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82abd458
 template void* TXMLDataLoader::Res_DeserializeBinary<TSilentHillObjectiveDatabase>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10d83670 ??$Res_DeserializeText@UTSilentHillObjectiveDatabase@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82abd830
 template void* TXMLDataLoader::Res_DeserializeText<TSilentHillObjectiveDatabase>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x10d83ed0 ??$XML_DeserializeBinary@UTSilentHillObjectiveDatabase@@@TXMLPropertyArchiveHandler@@QAE_NAAUTSilentHillObjectiveDatabase@@AAUTArchive@@@Z // STUB: SHH360 0x82abd130
+// FUNCTION: SHH 0x10d83ed0 ??$XML_DeserializeBinary@UTSilentHillObjectiveDatabase@@@TXMLPropertyArchiveHandler@@QAE_NAAUTSilentHillObjectiveDatabase@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82abd130
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TSilentHillObjectiveDatabase>(TSilentHillObjectiveDatabase&, TArchive&);
 // FUNCTION: SHH 0x10d84120 ??$XML_DeserializeText@UTSilentHillObjectiveDatabase@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTSilentHillObjectiveDatabase@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x82abd768
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSilentHillObjectiveDatabase>(char const*, TSilentHillObjectiveDatabase&, TArchive&, int, TSaxParserInterface*);
 // FUNCTION: SHH 0x10d84250 ??$XML_SerializeBinary@UTSilentHillObjectiveDatabase@@@TXMLPropertyArchiveHandler@@QAE_NAAUTSilentHillObjectiveDatabase@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82abd2b8
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TSilentHillObjectiveDatabase>(TSilentHillObjectiveDatabase&, TArchive&);
-// FUNCTION: SHH 0x10d845f0 ??$Serialize@UTSilentHillObjectiveDatabase@@@TXMLPropertyFormatter@@AAEXPBDAAUTSilentHillObjectiveDatabase@@AAUTArchive@@@Z // STUB: SHH360 0x82abcf50
+// FUNCTION: SHH 0x10d845f0 ??$Serialize@UTSilentHillObjectiveDatabase@@@TXMLPropertyFormatter@@AAEXPBDAAUTSilentHillObjectiveDatabase@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82abcf50
 template void TXMLPropertyFormatter::Serialize<TSilentHillObjectiveDatabase>(char const*, TSilentHillObjectiveDatabase&, TArchive&);
-// FUNCTION: SHH 0x10d84700 ??$XML_DeserializeText@UTSilentHillObjectiveDatabase@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTSilentHillObjectiveDatabase@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x82abd398
+// FUNCTION: SHH 0x10d84700 ??$XML_DeserializeText@UTSilentHillObjectiveDatabase@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTSilentHillObjectiveDatabase@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x82abd398
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TSilentHillObjectiveDatabase>(char const*, TSilentHillObjectiveDatabase&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x10d84950 ??$Deserialize@UTSilentHillObjectiveDatabase@@@TXMLPropertyFormatter@@AAEXPBDAAUTSilentHillObjectiveDatabase@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x82abd000
+// FUNCTION: SHH 0x10d84950 ??$Deserialize@UTSilentHillObjectiveDatabase@@@TXMLPropertyFormatter@@AAEXPBDAAUTSilentHillObjectiveDatabase@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x82abd000
 template void TXMLPropertyFormatter::Deserialize<TSilentHillObjectiveDatabase>(char const*, TSilentHillObjectiveDatabase&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x10d81730 ??$XML_Deserialize@UTSilentHillObjectiveDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillObjectiveDatabase@@ABUTFileName@@_N@Z // STUB: SHH360 0x82abd950
 // FUNCTION: SHH 0x10d832e0 ??$XML_DeserializeDelegate@UTSilentHillObjectiveDatabase@@@TXMLDataLoader@@SA_NPBDAAUTSilentHillObjectiveDatabase@@ABUTFileName@@IP6APAXAAUTArchive@@H2PAX@Z@Z // STUB: SHH360 0x82abac38

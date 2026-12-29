@@ -71,7 +71,7 @@ TWeaponComponentAmmo::~TWeaponComponentAmmo() // FUNCTION: SHH 0x10456470 // FUN
 
 
 
-void TWeaponComponentAmmo::GetFireFromPoint(TMatrix4& firePoint, TVector& projectilePath, TVector& projectileOffset) // FUNCTION: SHH 0x104564e0 // STUB: SHH360 0x824b43b0
+void TWeaponComponentAmmo::GetFireFromPoint(TMatrix4& firePoint, TVector& projectilePath, TVector& projectileOffset) // FUNCTION: SHH 0x104564e0 // FUNCTION: SHH360 0x824b43b0
 {
 	ICharacter* pPlayer = rtti_cast<ICharacter>(TGO::GetPlayer());
 	eShootFromMode mode = IWeapon::GetShootFromMode();
@@ -340,7 +340,7 @@ bool TWeaponComponentAmmo::BeginAction(const int actionToFulfill, void* actionDa
 }
 
 
-bool TWeaponComponentAmmo::EndAction(const int actionToFinish) // FUNCTION: SHH 0x10458110 // STUB: SHH360 0x824b4058
+bool TWeaponComponentAmmo::EndAction(const int actionToFinish) // FUNCTION: SHH 0x10458110 // FUNCTION: SHH360 0x824b4058
 {
 	switch (actionToFinish)
 	{
@@ -501,7 +501,7 @@ bool TWeaponComponentAmmo::SerializeSaveGame(TArchive& archive) // FUNCTION: SHH
 
 }
 
-void TWeaponComponentAmmo::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10458620 // STUB: SHH360 0x824b41d0
+void TWeaponComponentAmmo::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10458620 // FUNCTION: SHH360 0x824b41d0
 {
 	if (m_debugDrawAmmo && IStandard->base.pIF->pDynamicParams->bDrawDebugWeapon && GetOwner()->GetOwnerID() == TGO::GetPlayer()->GetID())
 	{

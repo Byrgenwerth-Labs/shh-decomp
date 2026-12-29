@@ -1620,11 +1620,11 @@ void TAttackInfo::Clear() // FUNCTION: SHH 0x106f97c0 // FUNCTION: SHH360 0x8267
 // FUNCTION: SHH 0x106fea60 ??_G?$TArray@PAUTTableField@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8267d4d8
 // FUNCTION: SHH 0x106fee90 ?Clear@?$TArray@PAUTItemBase@@@@QAEXXZ // FUNCTION: SHH360 0x8267d528
 // FUNCTION: SHH 0x106fef10 ?At@?$TArray@PAUTItemBase@@@@QAEAAPAUTItemBase@@H@Z // FUNCTION: SHH360 0x8267b3d8
-// FUNCTION: SHH 0x106ff000 ?Expand@?$TArray@PAUTItemBase@@@@AAEXH@Z // STUB: SHH360 0x8267de98
+// FUNCTION: SHH 0x106ff000 ?Expand@?$TArray@PAUTItemBase@@@@AAEXH@Z // FUNCTION: SHH360 0x8267de98
 // FUNCTION: SHH 0x106ff0a0 ?MoveToNewBuffer@?$TArray@PAUTItemBase@@@@AAEXXZ // FUNCTION: SHH360 0x8267d570
 // FUNCTION: SHH 0x106ff150 ?Clear@?$TArray@PAUTTableField@@@@QAEXXZ // FUNCTION: SHH360 0x8267d600
 // FUNCTION: SHH 0x106ff1d0 ?At@?$TArray@PAUTTableField@@@@QAEAAPAUTTableField@@H@Z // FUNCTION: SHH360 0x8267b480
-// FUNCTION: SHH 0x106ff2c0 ?Expand@?$TArray@PAUTTableField@@@@AAEXH@Z // STUB: SHH360 0x8267df40
+// FUNCTION: SHH 0x106ff2c0 ?Expand@?$TArray@PAUTTableField@@@@AAEXH@Z // FUNCTION: SHH360 0x8267df40
 // FUNCTION: SHH 0x106ff360 ?MoveToNewBuffer@?$TArray@PAUTTableField@@@@AAEXXZ // FUNCTION: SHH360 0x8267d648
 // FUNCTION: SHH 0x106ff690 ?SetAllocLength@?$TArray@PAUTItemBase@@@@QAEXH@Z // FUNCTION: SHH360 0x8267d708
 // FUNCTION: SHH 0x106ff840 ?Allocate@?$TArray@PAUTItemBase@@@@CAPAPAUTItemBase@@H@Z // FUNCTION: SHH360 0x8267b5b0
@@ -1673,7 +1673,7 @@ template int TArray<TAttackEntry>::Add(TAttackEntry const&);
 template void ClearAndDelete<TArray<TTableField*> >(TArray<TTableField*>&);
 // FUNCTION: SHH 0x106ff410 ?At@?$TArray@UTAttackEntry@@@@QAEAAUTAttackEntry@@H@Z // FUNCTION: SHH360 0x8267b528
 template TAttackEntry& TArray<TAttackEntry>::At(int);
-// FUNCTION: SHH 0x106ff510 ?Expand@?$TArray@UTAttackEntry@@@@AAEXH@Z // STUB: SHH360 0x8267e5e8
+// FUNCTION: SHH 0x106ff510 ?Expand@?$TArray@UTAttackEntry@@@@AAEXH@Z // FUNCTION: SHH360 0x8267e5e8
 template void TArray<TAttackEntry>::Expand(int);
 // FUNCTION: SHH 0x106ff5b0 ?MoveToNewBuffer@?$TArray@UTAttackEntry@@@@AAEXXZ // FUNCTION: SHH360 0x8267dfe8
 template void TArray<TAttackEntry>::MoveToNewBuffer();
@@ -1690,7 +1690,7 @@ template void TArray<TAttackEntry>::Erase(TAttackEntry*, TAttackEntry*);
 // FUNCTION: SHH 0x106fb430 ??1TGenericTable@@UAE@XZ // FUNCTION: SHH360 0x826791e8
 // FUNCTION: SHH 0x106fb490 ??_GTAttackTable@@UAEPAXI@Z // FUNCTION: SHH360 0x8267e2a8
 // FUNCTION: SHH 0x106fdaa0 ??1TAttackEntry@@QAE@XZ // FUNCTION: SHH360 0x8267afe0
-// FUNCTION: SHH 0x106fdf00 ?Get@?$TMap@UTIDString@@H@@QBE_NABUTIDString@@AAH@Z // STUB: SHH360 0x8267d2a8
+// FUNCTION: SHH 0x106fdf00 ?Get@?$TMap@UTIDString@@H@@QBE_NABUTIDString@@AAH@Z // FUNCTION: SHH360 0x8267d2a8
 // FUNCTION: SHH 0x106feae0 ??0TAttackEntry@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8267b1b8
 // FUNCTION: SHH 0x106ffc60 ??$UninitializedCopy@PAUTAttackEntry@@PAU1@@opt@@YAXPAUTAttackEntry@@00@Z // FUNCTION: SHH360 0x8267d938
 // FUNCTION: SHH 0x106ffff0 ??4TAttackEntry@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8267b6f8

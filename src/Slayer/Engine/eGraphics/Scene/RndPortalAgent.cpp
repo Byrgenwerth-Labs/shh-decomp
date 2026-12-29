@@ -103,7 +103,7 @@ inline void TRndSectorList::operator+=(unsigned int secId)
 		m_mask[1] |= secId;
 	}
 }
-inline bool TRndConvexHull::ComputePlane(const int index, const TVector& v1, const TVector& v2, const TVector& v3) // FUNCTION: SHH 0x1111f270 // STUB: SHH360 0x829378c8
+inline bool TRndConvexHull::ComputePlane(const int index, const TVector& v1, const TVector& v2, const TVector& v3) // FUNCTION: SHH 0x1111f270 // FUNCTION: SHH360 0x829378c8
 {
 	TPlane& plane = m_pPlanes[index];
 
@@ -119,7 +119,7 @@ union TRndIntFloat
 	float m_fVal;
 	unsigned int m_iVal;
 	void operator=(const float fVal) { m_fVal = fVal; } // rndinternal.h:82
-	TRndIntFloat() {} // FUNCTION: SHH 0x1111f3c0 // STUB: SHH360 0x829343f0
+	TRndIntFloat() {} // FUNCTION: SHH 0x1111f3c0 // FUNCTION: SHH360 0x829343f0
 	TRndIntFloat(const float fVal) : m_fVal(fVal) {}
 };
 void TRndPortalAgent::InitStatics() // FUNCTION: SHH 0x1110dc40 // STUB: SHH360 0x82937c80
@@ -181,7 +181,7 @@ void TRndPortalAgent::DestroyStatics() // FUNCTION: SHH 0x1110de50 // STUB: SHH3
 
 
 
-void TRndPortalHull::Init() // FUNCTION: SHH 0x1110df40 // STUB: SHH360 0x82934500
+void TRndPortalHull::Init() // FUNCTION: SHH 0x1110df40 // FUNCTION: SHH360 0x82934500
 {
 	s_pPlaneStackBase = new TPlane[NUM_PORTAL_PLANES];
 	s_pPositionStackBase = new TVector[NUM_PORTAL_POSITIONS];
@@ -190,14 +190,14 @@ void TRndPortalHull::Init() // FUNCTION: SHH 0x1110df40 // STUB: SHH360 0x829345
 }
 
 
-void TRndPortalHull::Destroy() // FUNCTION: SHH 0x1110e020 // STUB: SHH360 0x82934580
+void TRndPortalHull::Destroy() // FUNCTION: SHH 0x1110e020 // FUNCTION: SHH360 0x82934580
 {
 	delete[] s_pPlaneStackBase;
 	delete[] s_pPositionStackBase;
 }
 
 
-inline void TRndPortalHull::KnockOutImpostoredSectors(TRndSector* pSector, unsigned int sectorVisibilityFlags) // FUNCTION: SHH 0x1111f0a0 // STUB: SHH360 0x82934f40
+inline void TRndPortalHull::KnockOutImpostoredSectors(TRndSector* pSector, unsigned int sectorVisibilityFlags) // FUNCTION: SHH 0x1111f0a0 // FUNCTION: SHH360 0x82934f40
 {
 
 	pSector->m_smFlags |= sectorVisibilityFlags;
@@ -296,7 +296,7 @@ void TRndPortal::SetActive(const bool isActive) // FUNCTION: SHH 0x1110e060 // S
 
 
 
-TRndPortalAgent::TRndPortalAgent() // FUNCTION: SHH 0x1110e0a0 // STUB: SHH360 0x82937e70
+TRndPortalAgent::TRndPortalAgent() // FUNCTION: SHH 0x1110e0a0 // FUNCTION: SHH360 0x82937e70
 {
 	InitLists(1, RND_PORTALLIST_MAX, 1);
 	m_hullStackDepth = 0;
@@ -345,7 +345,7 @@ TRndPortalAgent::TRndPortalAgent() // FUNCTION: SHH 0x1110e0a0 // STUB: SHH360 0
 }
 
 
-TRndPortalAgent::~TRndPortalAgent() // FUNCTION: SHH 0x1110e3e0 // STUB: SHH360 0x8293ba10
+TRndPortalAgent::~TRndPortalAgent() // FUNCTION: SHH 0x1110e3e0 // FUNCTION: SHH360 0x8293ba10
 {
 	delete[] m_pHullStack;
 	delete[] m_pAntiHullStack;
@@ -355,7 +355,7 @@ TRndPortalAgent::~TRndPortalAgent() // FUNCTION: SHH 0x1110e3e0 // STUB: SHH360 
 }
 
 
-inline void TRndPortalAgent::CleanHullStack(bool bClearStack) // FUNCTION: SHH 0x1111eb80 // STUB: SHH360 0x829346f0
+inline void TRndPortalAgent::CleanHullStack(bool bClearStack) // FUNCTION: SHH 0x1111eb80 // FUNCTION: SHH360 0x829346f0
 {
 
 	for (unsigned int i = 0; i < s_sectorCnt; ++i)
@@ -1378,7 +1378,7 @@ void TRndPortalAgent::ProcessSkyBox() // FUNCTION: SHH 0x11111370 // STUB: SHH36
 }
 
 
-void TRndPortalAgent::ResetLightAssociations() // FUNCTION: SHH 0x11111750 // STUB: SHH360 0x82938b78
+void TRndPortalAgent::ResetLightAssociations() // FUNCTION: SHH 0x11111750 // FUNCTION: SHH360 0x82938b78
 {
 	for (unsigned int i = 0; i < s_sectorCnt; ++i)
 	{
@@ -1474,7 +1474,7 @@ void TRndPortalAgent::CleanLightCache(TRndLight* pLight) // FUNCTION: SHH 0x1111
 }
 
 
-void TRndPortalAgent::InvalidateSunlightVisibility() // FUNCTION: SHH 0x11111a00 // STUB: SHH360 0x82934830
+void TRndPortalAgent::InvalidateSunlightVisibility() // FUNCTION: SHH 0x11111a00 // FUNCTION: SHH360 0x82934830
 {
 	s_bCacheSunlightSectors = true;
 }
@@ -1533,7 +1533,7 @@ void TRndPortalAgent::PushHullStack(TRndSector** ppSector, const unsigned int nu
 }
 
 
-void TRndPortalAgent::PopHullStack() // FUNCTION: SHH 0x11111c70 // STUB: SHH360 0x82934840
+void TRndPortalAgent::PopHullStack() // FUNCTION: SHH 0x11111c70 // FUNCTION: SHH360 0x82934840
 {
 	if (m_hullStackDepth)
 	{
@@ -1545,7 +1545,7 @@ void TRndPortalAgent::PopHullStack() // FUNCTION: SHH 0x11111c70 // STUB: SHH360
 }
 
 
-TRndPortalHull* TRndPortalAgent::GetHullBase(int& hullCount) // FUNCTION: SHH 0x11111ce0 // STUB: SHH360 0x82934880
+TRndPortalHull* TRndPortalAgent::GetHullBase(int& hullCount) // FUNCTION: SHH 0x11111ce0 // FUNCTION: SHH360 0x82934880
 {
 	int start = m_hullIndexStack[m_hullStackDepth - 1].m_hullIndex + 1;
 	hullCount = m_hullIndex + 1 - start;
@@ -1555,7 +1555,7 @@ TRndPortalHull* TRndPortalAgent::GetHullBase(int& hullCount) // FUNCTION: SHH 0x
 }
 
 
-TRndPortalHull* TRndPortalAgent::GetAntiHullBase(int& hullCount) // FUNCTION: SHH 0x11111d30 // STUB: SHH360 0x829348b8
+TRndPortalHull* TRndPortalAgent::GetAntiHullBase(int& hullCount) // FUNCTION: SHH 0x11111d30 // FUNCTION: SHH360 0x829348b8
 {
 	int start = m_hullIndexStack[m_hullStackDepth - 1].m_antiHullIndex + 1;
 	hullCount = m_antiHullIndex + 1 - start;
@@ -1867,7 +1867,7 @@ TRndPortalHull* TRndPortalAgent::ConstructAntiPortalHull(const TVector& eye, con
 }
 
 
-int ClipPortal(TRndPortalHull& hullElement, unsigned int numPlanes, TRndPortalClone* pInPortal, TRndPortalClone**& ppOutPortals, int& outPortalCount) // FUNCTION: SHH 0x1111f300 // STUB: SHH360 0x829348f0
+int ClipPortal(TRndPortalHull& hullElement, unsigned int numPlanes, TRndPortalClone* pInPortal, TRndPortalClone**& ppOutPortals, int& outPortalCount) // FUNCTION: SHH 0x1111f300 // FUNCTION: SHH360 0x829348f0
 {
 	unsigned char clipCoherency = RND_PLANECACHE_UNKNOWN_PLANE;
 	if (hullElement.m_hull.TestPoints(pInPortal->m_pVertices, pInPortal->m_numVertices, clipCoherency) != VISIBILITY_FULL)
@@ -2234,7 +2234,7 @@ void TRndPortalAgent::FilterPortalsWithAntiPortals(TRndPortalHull& ourEyeHull, c
 }
 
 
-void TRndPortalAgent::GatherAntiPortalsAndPortalHulls(TRndCameraBase* pCamera, const float yProj, const bool bCameraIsSun, const unsigned int sectorVisibilityFlags, const unsigned int ignorePortals) // FUNCTION: SHH 0x11114130 // STUB: SHH360 0x8293d770
+void TRndPortalAgent::GatherAntiPortalsAndPortalHulls(TRndCameraBase* pCamera, const float yProj, const bool bCameraIsSun, const unsigned int sectorVisibilityFlags, const unsigned int ignorePortals) // FUNCTION: SHH 0x11114130 // FUNCTION: SHH360 0x8293d770
 {
 
 	TRndPortalCachedEyeData eyeData;
@@ -3022,7 +3022,7 @@ void TRndPortalAgent::FilterLightList(TRndSceneLink* pLink, TRndConvexHull& came
 }
 
 
-void TRndPortalAgent::FilterLights() // FUNCTION: SHH 0x11118b60 // STUB: SHH360 0x82936858
+void TRndPortalAgent::FilterLights() // FUNCTION: SHH 0x11118b60 // FUNCTION: SHH360 0x82936858
 {
 	int count;
 	TRndPortalHull* pHull = GetHullBase(count);
@@ -3810,7 +3810,7 @@ unsigned int TRndPortalAgent::GetObjectSectors(TRndStaticRenderable* pRenderable
 
 	return numSectors;
 }
-void TRndPortalAgent::SetExclusionCameras(signed char* pCamID, unsigned int numCameras) // FUNCTION: SHH 0x1111acd0 // STUB: SHH360 0x82934988
+void TRndPortalAgent::SetExclusionCameras(signed char* pCamID, unsigned int numCameras) // FUNCTION: SHH 0x1111acd0 // FUNCTION: SHH360 0x82934988
 {
 	TRndSMData mask(0);
 	if (pCamID)
@@ -3831,7 +3831,7 @@ void TRndPortalAgent::SetExclusionCameras(signed char* pCamID, unsigned int numC
 }
 
 
-void TRndPortalAgent::SetCameraOverride(TRndSector** ppCameraSectors, int numSectors, TRndConvexHull* pConvexHull) // FUNCTION: SHH 0x1111ad90 // STUB: SHH360 0x82934a20
+void TRndPortalAgent::SetCameraOverride(TRndSector** ppCameraSectors, int numSectors, TRndConvexHull* pConvexHull) // FUNCTION: SHH 0x1111ad90 // FUNCTION: SHH360 0x82934a20
 {
 	m_ppCameraSectorsOverride = ppCameraSectors;
 	m_cameraSectorsOverrideCount = ppCameraSectors ? numSectors : 0;
@@ -3839,7 +3839,7 @@ void TRndPortalAgent::SetCameraOverride(TRndSector** ppCameraSectors, int numSec
 }
 
 
-void TRndPortalAgent::ClearVisibilityFlags() // FUNCTION: SHH 0x1111add0 // STUB: SHH360 0x82934a40
+void TRndPortalAgent::ClearVisibilityFlags() // FUNCTION: SHH 0x1111add0 // FUNCTION: SHH360 0x82934a40
 {
 
 
@@ -3998,27 +3998,27 @@ void TRndPortalAgent::Execute() // FUNCTION: SHH 0x1111af30 // STUB: SHH360 0x82
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x1111eab0 ??_ETRndPortalAgent@@UAEPAXI@Z // STUB: SHH360 0x8293ce08
-// FUNCTION: SHH 0x1111eaf0 ??_ETRndPortalHull@@QAEPAXI@Z // STUB: SHH360 0x829345f8
+// FUNCTION: SHH 0x1111eab0 ??_ETRndPortalAgent@@UAEPAXI@Z // FUNCTION: SHH360 0x8293ce08
+// FUNCTION: SHH 0x1111eaf0 ??_ETRndPortalHull@@QAEPAXI@Z // FUNCTION: SHH360 0x829345f8
 
 // Additional functions owned by this object.
-// FUNCTION: SHH 0x1111ed90 ?AddLink@TRndLinkManager@@QAEXPAUTRndLink@@@Z // inline body on RndScene.h:59; retail asserts on rndscene.h line 88 (lowercase __FILE__), which our header layout does not reach // STUB: SHH360 0x82934280
+// FUNCTION: SHH 0x1111ed90 ?AddLink@TRndLinkManager@@QAEXPAUTRndLink@@@Z // inline body on RndScene.h:59; retail asserts on rndscene.h line 88 (lowercase __FILE__), which our header layout does not reach // FUNCTION: SHH360 0x82934280
 
 
 // FUNCTION: SHH 0x1111f3e0 ?Invert@TPlane@@QAEXXZ
 
-// FUNCTION: SHH 0x1111f870 ?New@?$TRndStructPool@UTRndSceneLink@@@@QAEPAUTRndSceneLink@@XZ // STUB: SHH360 0x82937488
+// FUNCTION: SHH 0x1111f870 ?New@?$TRndStructPool@UTRndSceneLink@@@@QAEPAUTRndSceneLink@@XZ // FUNCTION: SHH360 0x82937488
 // FUNCTION: SHH 0x1111f940 ?Free@?$TRndStructPool@UTRndSceneLink@@@@QAEXPAUTRndSceneLink@@@Z // STUB: SHH360 0x82934bf0
 // FUNCTION: SHH 0x1111fb10 ?Init@?$TRndStructPool@UTRndSceneLink@@@@QAEXII@Z // STUB: SHH360 0x82937500
-// FUNCTION: SHH 0x1111fc90 ?Shutdown@?$TRndStructPool@UTRndSceneLink@@@@QAEXXZ // STUB: SHH360 0x8293b778
-// FUNCTION: SHH 0x1111fd60 ?New@?$TRndStructPool@UTRndSceneLinkPair@@@@QAEPAUTRndSceneLinkPair@@XZ // STUB: SHH360 0x829375d8
+// FUNCTION: SHH 0x1111fc90 ?Shutdown@?$TRndStructPool@UTRndSceneLink@@@@QAEXXZ // FUNCTION: SHH360 0x8293b778
+// FUNCTION: SHH 0x1111fd60 ?New@?$TRndStructPool@UTRndSceneLinkPair@@@@QAEPAUTRndSceneLinkPair@@XZ // FUNCTION: SHH360 0x829375d8
 // FUNCTION: SHH 0x1111fe50 ?Free@?$TRndStructPool@UTRndSceneLinkPair@@@@QAEXPAUTRndSceneLinkPair@@@Z // STUB: SHH360 0x82934ce0
 // FUNCTION: SHH 0x11120020 ?Init@?$TRndStructPool@UTRndSceneLinkPair@@@@QAEXII@Z // STUB: SHH360 0x82937670
-// FUNCTION: SHH 0x111201c0 ?Shutdown@?$TRndStructPool@UTRndSceneLinkPair@@@@QAEXXZ // STUB: SHH360 0x8293b7f8
-// FUNCTION: SHH 0x11120290 ?New@?$TRndStructPool@UTRndSceneLinkManager@@@@QAEPAUTRndSceneLinkManager@@XZ // STUB: SHH360 0x82937748
+// FUNCTION: SHH 0x111201c0 ?Shutdown@?$TRndStructPool@UTRndSceneLinkPair@@@@QAEXXZ // FUNCTION: SHH360 0x8293b7f8
+// FUNCTION: SHH 0x11120290 ?New@?$TRndStructPool@UTRndSceneLinkManager@@@@QAEPAUTRndSceneLinkManager@@XZ // FUNCTION: SHH360 0x82937748
 // FUNCTION: SHH 0x11120370 ?Free@?$TRndStructPool@UTRndSceneLinkManager@@@@QAEXPAUTRndSceneLinkManager@@@Z // STUB: SHH360 0x82934dd0
 // FUNCTION: SHH 0x11120530 ?Init@?$TRndStructPool@UTRndSceneLinkManager@@@@QAEXII@Z // STUB: SHH360 0x829377e0
-// FUNCTION: SHH 0x111206c0 ?Shutdown@?$TRndStructPool@UTRndSceneLinkManager@@@@QAEXXZ // STUB: SHH360 0x8293b878
+// FUNCTION: SHH 0x111206c0 ?Shutdown@?$TRndStructPool@UTRndSceneLinkManager@@@@QAEXXZ // FUNCTION: SHH360 0x8293b878
 
 template TRndSceneLink* TRndStructPool<TRndSceneLink>::New();
 template void TRndStructPool<TRndSceneLink>::Free(TRndSceneLink*);

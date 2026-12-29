@@ -388,7 +388,7 @@ void char_script_Order::HandleWoundDamageType(bool& bHandled, EAICharClass& atta
 
 
 
-bool char_script_Order::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x108f9e00 // STUB: SHH360 0x82c8bc88
+bool char_script_Order::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x108f9e00 // FUNCTION: SHH360 0x82c8bc88
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Order);
 	if (ScriptName == TIDStringLiteral("OrderFear"))

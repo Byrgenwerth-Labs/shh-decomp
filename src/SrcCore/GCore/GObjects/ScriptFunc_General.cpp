@@ -287,7 +287,7 @@ bool scripting::TScriptCharacter::Player_Controlled() // FUNCTION: SHH 0x105b84c
 	return m_owner->inputId >= 0 && !m_owner->IsAIControlled();
 }
 
-int scripting::TScriptCharacter::GetStalkTarget(bool indexNext) // FUNCTION: SHH 0x105b8510 // STUB: SHH360 0x825a14a8
+int scripting::TScriptCharacter::GetStalkTarget(bool indexNext) // FUNCTION: SHH 0x105b8510 // FUNCTION: SHH360 0x825a14a8
 {
 	static TArray<int> s_dPreviousSelections;
 
@@ -409,7 +409,7 @@ bool scripting::TScriptCharacter::IsFirstTickPass(float* pTotalTimeElapsed) // F
 
 
 
-void scripting::TScriptCharacter::SendTriggerEvent(int index, bool untrigger) // FUNCTION: SHH 0x105b8990 // STUB: SHH360 0x8259e790
+void scripting::TScriptCharacter::SendTriggerEvent(int index, bool untrigger) // FUNCTION: SHH 0x105b8990 // FUNCTION: SHH360 0x8259e790
 {
 	m_owner->SendTriggerEvent(index, untrigger);
 }
@@ -667,7 +667,7 @@ float scripting::TScriptCharacter::TimeSinceLostEnemy() // FUNCTION: SHH 0x105b9
 	TAI* unk2 = m_owner->GetAI(); TAIBrain* unk1 = unk2->GetBrain();
 	return TAITools::GetElapsedTime() - unk1->Get_TargetLastVisibleTime();
 }
-void scripting::TScriptCharacter::SendMessageToCharacter(TScriptMessage* pMessage) // FUNCTION: SHH 0x105b9600 // STUB: SHH360 0x8259ed68
+void scripting::TScriptCharacter::SendMessageToCharacter(TScriptMessage* pMessage) // FUNCTION: SHH 0x105b9600 // FUNCTION: SHH360 0x8259ed68
 {
 
 

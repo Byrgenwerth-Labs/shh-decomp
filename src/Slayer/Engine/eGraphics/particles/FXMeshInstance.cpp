@@ -20,7 +20,7 @@ TFXMeshInstance::TFXMeshInstance() // FUNCTION: SHH 0x10ffc9b0 // FUNCTION: SHH3
 {
 }
 // TFXMeshInstance::~TFXMeshInstance
-TFXMeshInstance::~TFXMeshInstance() // FUNCTION: SHH 0x10ffca00 // STUB: SHH360 0x82836cf8
+TFXMeshInstance::~TFXMeshInstance() // FUNCTION: SHH 0x10ffca00 // FUNCTION: SHH360 0x82836cf8
 {
 #ifdef _XBOX
 	Cleanup();
@@ -34,7 +34,7 @@ TFXMeshInstance::~TFXMeshInstance() // FUNCTION: SHH 0x10ffca00 // STUB: SHH360 
 #endif
 }
 // TFXMeshInstance::Init
-bool TFXMeshInstance::Init(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10ffcaf0 // STUB: SHH360 0x82835de8
+bool TFXMeshInstance::Init(TResource<TFXTemplate>& pTemplate) // FUNCTION: SHH 0x10ffcaf0 // FUNCTION: SHH360 0x82835de8
 {
 	m_fAge = 0.0f;
 	m_aColor.Set(1.0f, 1.0f, 1.0f, 1.0f);
@@ -69,7 +69,7 @@ void TFXMeshInstance::SetRenderOptions(unsigned int flgOptions) // FUNCTION: SHH
 {
 }
 // TFXMeshInstance::Finish
-void TFXMeshInstance::Finish(float fTimeToFinish) // FUNCTION: SHH 0x10ffcd10 // STUB: SHH360 0x82836d88
+void TFXMeshInstance::Finish(float fTimeToFinish) // FUNCTION: SHH 0x10ffcd10 // FUNCTION: SHH360 0x82836d88
 {
 #ifdef _XBOX
 	if (m_pModel.IsPtrValid())
@@ -92,7 +92,7 @@ bool TFXMeshInstance::IsActive() const // FUNCTION: SHH 0x10ffcd70 // FUNCTION: 
 {
 	return GetState() == FXACTIVE || m_aNextState == FXACTIVATE;
 }
-int TFXMeshInstance::Tick(float fTimeElapsed, const TMatrix4& ptmParent) // FUNCTION: SHH 0x10ffcdb0 // STUB: SHH360 0x82836790
+int TFXMeshInstance::Tick(float fTimeElapsed, const TMatrix4& ptmParent) // FUNCTION: SHH 0x10ffcdb0 // FUNCTION: SHH360 0x82836790
 {
 	TFXInstance::Tick(fTimeElapsed, ptmParent);
 
@@ -298,9 +298,9 @@ void TFXMeshInstance::FreeData() // FUNCTION: SHH 0x10ffca60
 #endif
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x10ffe1a0 ??_GTFXMeshInstance@@UAEPAXI@Z // STUB: SHH360 0x82836dd8
+// FUNCTION: SHH 0x10ffe1a0 ??_GTFXMeshInstance@@UAEPAXI@Z // FUNCTION: SHH360 0x82836dd8
 
 // FUNCTION: SHH 0x10ffe1e0 ?Duplicate@TRndVisualHint_UVMod@@UAEPAUTRndVisualHint@@XZ // FUNCTION: SHH360 0x82836150
 // FUNCTION: SHH 0x10ffe280 ??1TRndVisualHint@@UAE@XZ // The visual-hint destructor and its emitting caller are unresolved.
 // FUNCTION: SHH 0x10ffe2a0 ?Init@TRndVisualHint_Tint@@QAEXMABUTRGBA@@0_N@Z // FUNCTION: SHH360 0x82835c58
-// FUNCTION: SHH 0x10ffe410 ?SetOpacityStateFlag@TRndRenderable@@QAEXMI@Z // STUB: SHH360 0x828361b0
+// FUNCTION: SHH 0x10ffe410 ?SetOpacityStateFlag@TRndRenderable@@QAEXMI@Z // FUNCTION: SHH360 0x828361b0

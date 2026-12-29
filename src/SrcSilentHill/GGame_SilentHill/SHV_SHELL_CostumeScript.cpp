@@ -44,7 +44,7 @@ void _UI::TUICostumeScript::Init() // FUNCTION: SHH 0x10ee28b0 // FUNCTION: SHH3
 
 }
 
-bool _UI::TUICostumeScript::Call(TIDString scriptMessage) // FUNCTION: SHH 0x10ee28c0 // STUB: SHH360 0x82ba4ac0
+bool _UI::TUICostumeScript::Call(TIDString scriptMessage) // FUNCTION: SHH 0x10ee28c0 // FUNCTION: SHH360 0x82ba4ac0
 {
 	if (scriptMessage == TIDStringLiteral("AreCostumesAvailable"))
 	{

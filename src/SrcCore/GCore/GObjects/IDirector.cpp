@@ -466,7 +466,7 @@ void TDirectorItemListImpl::AccumulateRef(TArray<unsigned char *>& aRefArray, in
 
 
 
-INSTANCE_IMPLEMENT(IDirector, IStreamedCinematicManager) // FUNCTION: SHH 0x10762de0 // FUNCTION: SHH 0x10762df0 // FUNCTION: SHH 0x10762e00 // FUNCTION: SHH 0x10762e10 // FUNCTION: SHH 0x10762e20 // FUNCTION: SHH360 0x826ca300 // FUNCTION: SHH360 0x826ca310 // STUB: SHH360 0x826ca320 // FUNCTION: SHH360 0x826ca328 // STUB: SHH360 0x826ca338
+INSTANCE_IMPLEMENT(IDirector, IStreamedCinematicManager) // FUNCTION: SHH 0x10762de0 // FUNCTION: SHH 0x10762df0 // FUNCTION: SHH 0x10762e00 // FUNCTION: SHH 0x10762e10 // FUNCTION: SHH 0x10762e20 // FUNCTION: SHH360 0x826ca300 // FUNCTION: SHH360 0x826ca310 // STUB: SHH360 0x826ca320 // FUNCTION: SHH360 0x826ca328 // FUNCTION: SHH360 0x826ca338
 
 
 
@@ -1144,7 +1144,7 @@ void IDirector::StopStreamedCinematic(bool skipAll, bool allowLoop, bool bDeleti
 // FUNCTION: SHH 0x107676e0 ?SetLength@?$TArray@PAUTDirectorItem@@@@QAEXHABQAUTDirectorItem@@@Z // FUNCTION: SHH360 0x826cd0d0
 // FUNCTION: SHH 0x107677e0 ?At@?$TArray@PAUTDirectorItem@@@@QAEAAPAUTDirectorItem@@H@Z // FUNCTION: SHH360 0x826ca920
 // FUNCTION: SHH 0x10767c20 ?Erase@?$TArray@PAUTDirectorItem@@@@QAEXPAPAUTDirectorItem@@0@Z // FUNCTION: SHH360 0x826cc610
-// FUNCTION: SHH 0x10767d00 ?Expand@?$TArray@PAUTDirectorItem@@@@AAEXH@Z // STUB: SHH360 0x826ccba0
+// FUNCTION: SHH 0x10767d00 ?Expand@?$TArray@PAUTDirectorItem@@@@AAEXH@Z // FUNCTION: SHH360 0x826ccba0
 // FUNCTION: SHH 0x10767da0 ?MoveToNewBuffer@?$TArray@PAUTDirectorItem@@@@AAEXXZ // FUNCTION: SHH360 0x826cc6b8
 // FUNCTION: SHH 0x10767f10 ?SetAllocLength@?$TArray@PAUTDirectorItem@@@@QAEXH@Z // FUNCTION: SHH360 0x826cc788
 // FUNCTION: SHH 0x107680c0 ?Allocate@?$TArray@PAUTDirectorItem@@@@CAPAPAUTDirectorItem@@H@Z // FUNCTION: SHH360 0x826ca9b0
@@ -1227,4 +1227,4 @@ template TProperty* TPropertySystem::Prop_AddData<TDirectorItemListImpl>(const c
 // FUNCTION: SHH 0x10766aa0 ??$?6PAUTDirectorItem@@@@YAAAUTArchive@@AAU0@AAU?$TArray@PAUTDirectorItem@@@@@Z // FUNCTION: SHH360 0x826ce648
 // FUNCTION: SHH 0x10767960 ?Insert@?$TArray@PAUTDirectorItem@@@@QAEPAPAUTDirectorItem@@PAPAU2@ABQAU2@@Z // FUNCTION: SHH360 0x826cd178
 // FUNCTION: SHH 0x10767e50 ??$WriteArrayHeader@PAUTDirectorItem@@@detail@@YAXAAUTArchive@@ABU?$TArray@PAUTDirectorItem@@@@@Z // FUNCTION: SHH360 0x826cb0f8
-// FUNCTION: SHH 0x107685d0 ??_E?$TScriptDefTemplate@UIDirector@@@@UAEPAXI@Z // STUB: SHH360 0x826ca790
+// FUNCTION: SHH 0x107685d0 ??_E?$TScriptDefTemplate@UIDirector@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826ca790

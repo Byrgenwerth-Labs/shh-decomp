@@ -77,7 +77,7 @@ void TCharacterBoneInfoSilentHill::XML_Serialize(TXMLPropertyFormatter& f) // FU
 
 
 
-INSTANCE_IMPLEMENT(ICharacterSilentHill, ICharacter) // FUNCTION: SHH 0x10cd25d0 // FUNCTION: SHH 0x10cd25e0 // FUNCTION: SHH 0x10cd25f0 // FUNCTION: SHH 0x10cd2600 // FUNCTION: SHH 0x10cd2610 // FUNCTION: SHH360 0x82a3c808 // FUNCTION: SHH360 0x82a3c818 // STUB: SHH360 0x82a3c828 // FUNCTION: SHH360 0x82a3c830 // STUB: SHH360 0x82a3c840
+INSTANCE_IMPLEMENT(ICharacterSilentHill, ICharacter) // FUNCTION: SHH 0x10cd25d0 // FUNCTION: SHH 0x10cd25e0 // FUNCTION: SHH 0x10cd25f0 // FUNCTION: SHH 0x10cd2600 // FUNCTION: SHH 0x10cd2610 // FUNCTION: SHH360 0x82a3c808 // FUNCTION: SHH360 0x82a3c818 // STUB: SHH360 0x82a3c828 // FUNCTION: SHH360 0x82a3c830 // FUNCTION: SHH360 0x82a3c840
 
 
 
@@ -208,7 +208,7 @@ void ICharacterSilentHill::InformEnteringSequence(const scripting::TSequence* pS
 
 
 
-void ICharacterSilentHill::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x10cd30b0 // STUB: SHH360 0x82a3e788
+void ICharacterSilentHill::Render_Debug(const TDebugDrawOptions& options) // FUNCTION: SHH 0x10cd30b0 // FUNCTION: SHH360 0x82a3e788
 {
 	ICharacter::Render_Debug(options);
 	if (IStandard->base.pIF->pDynamicParams->dhAimDebug)
@@ -437,7 +437,7 @@ void ICharacterSilentHill::CalcWeaponTargetHomeIn(TVector& output, float minSpee
 
 
 
-void ICharacterSilentHill::UpdateAccuracy() // FUNCTION: SHH 0x10cd3840 // STUB: SHH360 0x82a3ea68
+void ICharacterSilentHill::UpdateAccuracy() // FUNCTION: SHH 0x10cd3840 // FUNCTION: SHH360 0x82a3ea68
 {
 	if (TGO::GetPlayer() == this)
 	{
@@ -507,7 +507,7 @@ TCharacterInventory* ICharacterSilentHill::SpawnInventory() // FUNCTION: SHH 0x1
 
 
 
-IPickup* ICharacterSilentHill::LoadInventoryItem(int EntityId, unsigned int state, bool bDrop, bool isWeapon) // FUNCTION: SHH 0x10cd3a90 // STUB: SHH360 0x82a3cbb8
+IPickup* ICharacterSilentHill::LoadInventoryItem(int EntityId, unsigned int state, bool bDrop, bool isWeapon) // FUNCTION: SHH 0x10cd3a90 // FUNCTION: SHH360 0x82a3cbb8
 {
 	IPickup* pItem = 0;
 	if (!isWeapon)
@@ -558,7 +558,7 @@ IPickup* ICharacterSilentHill::LoadInventoryItem(int EntityId, unsigned int stat
 
 
 
-bool ICharacterSilentHill::LinkWeaponUpgrade(int sourceID, int upgradeID) // FUNCTION: SHH 0x10cd3cc0 // STUB: SHH360 0x82a3cde8
+bool ICharacterSilentHill::LinkWeaponUpgrade(int sourceID, int upgradeID) // FUNCTION: SHH 0x10cd3cc0 // FUNCTION: SHH360 0x82a3cde8
 {
 	return Inventory()->AddUpgrade(sourceID, upgradeID);
 }
@@ -700,7 +700,7 @@ void ICharacterSilentHill::Health_InitialSetup(float health, float Max) // FUNCT
 
 
 
-void ICharacterSilentHill::Event_CineStart(IStreamedCinematicManager* cine) // FUNCTION: SHH 0x10cd4250 // STUB: SHH360 0x82a3cef8
+void ICharacterSilentHill::Event_CineStart(IStreamedCinematicManager* cine) // FUNCTION: SHH 0x10cd4250 // FUNCTION: SHH360 0x82a3cef8
 {
 	ICharacter::Event_CineStart(cine);
 	if (Inventory() && Inventory()->HeldItem())
@@ -711,7 +711,7 @@ void ICharacterSilentHill::Event_CineStart(IStreamedCinematicManager* cine) // F
 
 
 
-void ICharacterSilentHill::Event_CineEnd() // FUNCTION: SHH 0x10cd42e0 // STUB: SHH360 0x82a3cfa0
+void ICharacterSilentHill::Event_CineEnd() // FUNCTION: SHH 0x10cd42e0 // FUNCTION: SHH360 0x82a3cfa0
 {
 	ICharacter::Event_CineEnd();
 
@@ -1302,4 +1302,4 @@ template IInstancePtr<IDialogueTree>::~IInstancePtr();
 // FUNCTION: SHH 0x10cd7010 ?CreateInstance@?$TScriptDefTemplate@UICharacterSilentHill@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82a3d9e8
 // FUNCTION: SHH 0x10cd7190 ?GetTypeInfo@?$TScriptDefTemplate@UICharacterSilentHill@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82a3e5d0
 // FUNCTION: SHH 0x10cd71c0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharacterSilentHill@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82a3f6a8
-// FUNCTION: SHH 0x10cd7360 ??_G?$TScriptDefTemplate@UICharacterSilentHill@@@@UAEPAXI@Z // STUB: SHH360 0x82a3dac0
+// FUNCTION: SHH 0x10cd7360 ??_G?$TScriptDefTemplate@UICharacterSilentHill@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82a3dac0

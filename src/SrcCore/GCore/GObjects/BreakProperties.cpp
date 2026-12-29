@@ -376,7 +376,7 @@ template void TArray<ChunkSystem::TChunkMeshTemplate>::OnHeapSwitch();
 template void TArray<ChunkSystem::TChunkMeshTemplate>::OnHeapReset();
 // FUNCTION: SHH 0x104ff240 ?At@?$TArray@UTChunkMeshTemplate@ChunkSystem@@@@QAEAAUTChunkMeshTemplate@ChunkSystem@@H@Z // FUNCTION: SHH360 0x8251f0a0
 template ChunkSystem::TChunkMeshTemplate& TArray<ChunkSystem::TChunkMeshTemplate>::At(int);
-// FUNCTION: SHH 0x104ff340 ?Expand@?$TArray@UTChunkMeshTemplate@ChunkSystem@@@@AAEXH@Z // STUB: SHH360 0x82522210
+// FUNCTION: SHH 0x104ff340 ?Expand@?$TArray@UTChunkMeshTemplate@ChunkSystem@@@@AAEXH@Z // FUNCTION: SHH360 0x82522210
 template void TArray<ChunkSystem::TChunkMeshTemplate>::Expand(int);
 // FUNCTION: SHH 0x104ff460 ??$Destroy@PAUTChunkMeshTemplate@ChunkSystem@@@opt@@YAXPAUTChunkMeshTemplate@ChunkSystem@@0@Z // FUNCTION: SHH360 0x82520b50
 template void opt::Destroy<ChunkSystem::TChunkMeshTemplate*>(ChunkSystem::TChunkMeshTemplate*, ChunkSystem::TChunkMeshTemplate*);

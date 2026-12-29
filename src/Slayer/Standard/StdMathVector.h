@@ -93,7 +93,7 @@ inline TVector& TVector::operator-=(const TVector& pSrc)
 	return *this;
 }
 
-inline TVector& TVector::operator-=(float pSub) // FUNCTION: SHH 0x1110b6e0 // STUB: SHH360 0x82928df8
+inline TVector& TVector::operator-=(float pSub) // FUNCTION: SHH 0x1110b6e0 // FUNCTION: SHH360 0x82928df8
 {
 	x -= pSub;
 	y -= pSub;

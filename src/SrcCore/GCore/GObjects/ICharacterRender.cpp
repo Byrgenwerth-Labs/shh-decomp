@@ -110,7 +110,7 @@ TVector ICharacter::Render_GetOffset() // FUNCTION: SHH 0x10577140 // FUNCTION: 
 	TVector unk1 = m_renderOffsetPosition + m_idleOffsetPositionCurrent + m_PhysicsOffset;
 	return unk1;
 }
-TVector ICharacter::Render_GetPosition() // FUNCTION: SHH 0x10577200 // STUB: SHH360 0x82573248
+TVector ICharacter::Render_GetPosition() // FUNCTION: SHH 0x10577200 // FUNCTION: SHH360 0x82573248
 {
 	return Mtx_GetPosition() + Render_GetOffset();
 }
@@ -809,7 +809,7 @@ void ICharacter::Mtx_SnapInterpolation() // FUNCTION: SHH 0x1057c550 // FUNCTION
 
 
 
-void ICharacter::MarkUnloadedStreamingModel() // FUNCTION: SHH 0x1057c5a0 // STUB: SHH360 0x825736e0
+void ICharacter::MarkUnloadedStreamingModel() // FUNCTION: SHH 0x1057c5a0 // FUNCTION: SHH360 0x825736e0
 {
 	TMatrix4 CylMat;
 	// Original quirk (R36): CharTop and CharBottom are computed and never used.
@@ -844,7 +844,7 @@ void ICharacter::MarkUnloadedStreamingModel() // FUNCTION: SHH 0x1057c5a0 // STU
 
 
 
-void ICharacter::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x1057c8b0 // STUB: SHH360 0x82573e98
+void ICharacter::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x1057c8b0 // FUNCTION: SHH360 0x82573e98
 {
 	if (!m_pMesh->m_pModel.IsPtrValid())
 		return;
@@ -918,7 +918,7 @@ void ICharacter::RenderSetup(const TGTickParams& params) // FUNCTION: SHH 0x1057
 
 // FUNCTION: SHH 0x1057e970 ?Erase@?$TArray@UTFadeSequence@ICharacter@@@@QAEXPAUTFadeSequence@ICharacter@@0@Z // Needs a retail caller with access to the protected TFadeSequence type. // FUNCTION: SHH360 0x82573910
 
-// FUNCTION: SHH 0x1057ea90 ?Expand@?$TArray@UTFadeSequence@ICharacter@@@@AAEXH@Z // Needs a retail caller with access to the protected TFadeSequence type. // STUB: SHH360 0x82574270
+// FUNCTION: SHH 0x1057ea90 ?Expand@?$TArray@UTFadeSequence@ICharacter@@@@AAEXH@Z // Needs a retail caller with access to the protected TFadeSequence type. // FUNCTION: SHH360 0x82574270
 
 // FUNCTION: SHH 0x1057eb30 ?MoveToNewBuffer@?$TArray@UTFadeSequence@ICharacter@@@@AAEXXZ // Needs a retail caller with access to the protected TFadeSequence type. // FUNCTION: SHH360 0x82573af0
 

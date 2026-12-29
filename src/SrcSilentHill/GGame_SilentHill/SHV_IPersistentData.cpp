@@ -23,7 +23,7 @@
 #include "SHV_ControllerRemap.h"
 #include "../../SrcCore/GCore/GObjects/TInstRenderData.h"
 // include: c:\slayer\PC\Slayer\StdOS
-INSTANCE_IMPLEMENT(ISilentHillPersistentData, IEntity) // FUNCTION: SHH 0x10e2f110 // FUNCTION: SHH 0x10e2f120 // FUNCTION: SHH 0x10e2f130 // FUNCTION: SHH 0x10e2f140 // FUNCTION: SHH 0x10e2f150 // FUNCTION: SHH360 0x82b2c838 // FUNCTION: SHH360 0x82b2c848 // FUNCTION: SHH360 0x82b2c858 // FUNCTION: SHH360 0x82b2c860 // STUB: SHH360 0x82b2c870
+INSTANCE_IMPLEMENT(ISilentHillPersistentData, IEntity) // FUNCTION: SHH 0x10e2f110 // FUNCTION: SHH 0x10e2f120 // FUNCTION: SHH 0x10e2f130 // FUNCTION: SHH 0x10e2f140 // FUNCTION: SHH 0x10e2f150 // FUNCTION: SHH360 0x82b2c838 // FUNCTION: SHH360 0x82b2c848 // FUNCTION: SHH360 0x82b2c858 // FUNCTION: SHH360 0x82b2c860 // FUNCTION: SHH360 0x82b2c870
 
 TSilentHillPersistentDataManager* TSilentHillPersistentDataManager::s_pInstance;
 unsigned char* TSilentHillPersistentDataManager::s_staticPersistentData;
@@ -735,7 +735,7 @@ void TLevelList::Serialize(TArchive& archive) // FUNCTION: SHH 0x10e31630 // STU
 
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x10e32100 ??_EISilentHillPersistentData@@UAEPAXI@Z // FUNCTION: SHH360 0x82b2e678
-// FUNCTION: SHH 0x10e32550 ??_E?$TScriptDefTemplate@UISilentHillPersistentData@@@@UAEPAXI@Z // STUB: SHH360 0x82b2d258
+// FUNCTION: SHH 0x10e32550 ??_E?$TScriptDefTemplate@UISilentHillPersistentData@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b2d258
 
 // FUNCTION: SHH 0x10e32200 ?CreateInstance@?$TScriptDefTemplate@UISilentHillPersistentData@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b2d180
 template IInstance* TScriptDefTemplate<ISilentHillPersistentData>::CreateInstance();

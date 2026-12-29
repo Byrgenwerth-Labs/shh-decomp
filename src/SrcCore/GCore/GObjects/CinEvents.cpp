@@ -337,7 +337,7 @@ void TCinEvent_ControlWeapon::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTIO
 
 
 
-void TCinEvent_ControlWeapon::Event_StartPlaying(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074aef0 // STUB: SHH360 0x826bc098
+void TCinEvent_ControlWeapon::Event_StartPlaying(IStreamedCinematicManager* pCine) // FUNCTION: SHH 0x1074aef0 // FUNCTION: SHH360 0x826bc098
 {
 	IObject* pObj = TGO::GetObjectByName(TIDString(m_ownerName));
 	if (!pObj)
@@ -1274,7 +1274,7 @@ void TCinEvent_PlayFootStep::TFootstepFrame::XML_Serialize(TXMLPropertyFormatter
 
 // FUNCTION: SHH 0x10751640 ?Add@?$TArray@UTTextureHintRecord@@@@QAEHABUTTextureHintRecord@@@Z // FUNCTION: SHH360 0x826be5d8
 template int TArray<TTextureHintRecord>::Add(TTextureHintRecord const&);
-// FUNCTION: SHH 0x10751e10 ?Expand@?$TArray@UTTextureHintRecord@@@@AAEXH@Z // STUB: SHH360 0x826be038
+// FUNCTION: SHH 0x10751e10 ?Expand@?$TArray@UTTextureHintRecord@@@@AAEXH@Z // FUNCTION: SHH360 0x826be038
 template void TArray<TTextureHintRecord>::Expand(int);
 // FUNCTION: SHH 0x10751eb0 ?MoveToNewBuffer@?$TArray@UTTextureHintRecord@@@@AAEXXZ // FUNCTION: SHH360 0x826bd6d0
 template void TArray<TTextureHintRecord>::MoveToNewBuffer();
@@ -1284,13 +1284,13 @@ template TCinEvent_PlayFootStep::TFootstepFrame& TArray<TCinEvent_PlayFootStep::
 template void TXMLPropertyTextStreamReader::XML_ElementList<TCinMeshRenderLink>(TXMLPropertyFormatter&, char const*, TArray<TCinMeshRenderLink>&, int);
 // FUNCTION: SHH 0x10752350 ??$XML_ElementList@UTCinMeshRenderLink@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCinMeshRenderLink@@@@H@Z // FUNCTION: SHH360 0x826be768
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TCinMeshRenderLink>(TXMLPropertyFormatter&, char const*, TArray<TCinMeshRenderLink>&, int);
-// FUNCTION: SHH 0x10752470 ??$XML_ElementList@UTCinMeshRenderLink@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCinMeshRenderLink@@@@H@Z // STUB: SHH360 0x826bd808
+// FUNCTION: SHH 0x10752470 ??$XML_ElementList@UTCinMeshRenderLink@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCinMeshRenderLink@@@@H@Z // FUNCTION: SHH360 0x826bd808
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TCinMeshRenderLink>(TXMLPropertyFormatter&, char const*, TArray<TCinMeshRenderLink>&, int);
 // FUNCTION: SHH 0x10752640 ??$XML_ElementList@UTFootstepFrame@TCinEvent_PlayFootStep@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@H@Z // FUNCTION: SHH360 0x826c01a0
 template void TXMLPropertyTextStreamReader::XML_ElementList<TCinEvent_PlayFootStep::TFootstepFrame>(TXMLPropertyFormatter&, char const*, TArray<TCinEvent_PlayFootStep::TFootstepFrame>&, int);
 // FUNCTION: SHH 0x10752780 ??$XML_ElementList@UTFootstepFrame@TCinEvent_PlayFootStep@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@H@Z // FUNCTION: SHH360 0x826c02f0
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TCinEvent_PlayFootStep::TFootstepFrame>(TXMLPropertyFormatter&, char const*, TArray<TCinEvent_PlayFootStep::TFootstepFrame>&, int);
-// FUNCTION: SHH 0x10752850 ??$XML_ElementList@UTFootstepFrame@TCinEvent_PlayFootStep@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@H@Z // STUB: SHH360 0x826c0408
+// FUNCTION: SHH 0x10752850 ??$XML_ElementList@UTFootstepFrame@TCinEvent_PlayFootStep@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@H@Z // FUNCTION: SHH360 0x826c0408
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TCinEvent_PlayFootStep::TFootstepFrame>(TXMLPropertyFormatter&, char const*, TArray<TCinEvent_PlayFootStep::TFootstepFrame>&, int);
 // FUNCTION: SHH 0x10752be0 ?SetAllocLength@?$TArray@UTTextureHintRecord@@@@QAEXH@Z // FUNCTION: SHH360 0x826bd9f0
 template void TArray<TTextureHintRecord>::SetAllocLength(int);
@@ -1310,7 +1310,7 @@ template int TArray<TCinMeshRenderLink>::Add(TCinMeshRenderLink const&);
 template void TArray<TCinMeshRenderLink>::Erase(TCinMeshRenderLink*, TCinMeshRenderLink*);
 // FUNCTION: SHH 0x10753710 ?SetAllocLength@?$TArray@UTCinMeshRenderLink@@@@QAEXH@Z // FUNCTION: SHH360 0x826bdb70
 template void TArray<TCinMeshRenderLink>::SetAllocLength(int);
-// FUNCTION: SHH 0x10753880 ?Expand@?$TArray@UTCinMeshRenderLink@@@@AAEXH@Z // STUB: SHH360 0x826bdc88
+// FUNCTION: SHH 0x10753880 ?Expand@?$TArray@UTCinMeshRenderLink@@@@AAEXH@Z // FUNCTION: SHH360 0x826bdc88
 template void TArray<TCinMeshRenderLink>::Expand(int);
 // FUNCTION: SHH 0x10753920 ?Add@?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@QAEHABUTFootstepFrame@TCinEvent_PlayFootStep@@@Z // FUNCTION: SHH360 0x826be520
 template int TArray<TCinEvent_PlayFootStep::TFootstepFrame>::Add(TCinEvent_PlayFootStep::TFootstepFrame const&);
@@ -1318,7 +1318,7 @@ template int TArray<TCinEvent_PlayFootStep::TFootstepFrame>::Add(TCinEvent_PlayF
 template void TArray<TCinEvent_PlayFootStep::TFootstepFrame>::Erase(TCinEvent_PlayFootStep::TFootstepFrame*, TCinEvent_PlayFootStep::TFootstepFrame*);
 // FUNCTION: SHH 0x10753b70 ?SetAllocLength@?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@QAEXH@Z // FUNCTION: SHH360 0x826bdd30
 template void TArray<TCinEvent_PlayFootStep::TFootstepFrame>::SetAllocLength(int);
-// FUNCTION: SHH 0x10753d90 ?Expand@?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@AAEXH@Z // STUB: SHH360 0x826bde68
+// FUNCTION: SHH 0x10753d90 ?Expand@?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@AAEXH@Z // FUNCTION: SHH360 0x826bde68
 template void TArray<TCinEvent_PlayFootStep::TFootstepFrame>::Expand(int);
 // FUNCTION: SHH 0x10753e30 ?Allocate@?$TArray@UTCinMeshRenderLink@@@@CAPAUTCinMeshRenderLink@@H@Z // FUNCTION: SHH360 0x826b9bc8
 template TCinMeshRenderLink* TArray<TCinMeshRenderLink>::Allocate(int);
@@ -1343,12 +1343,12 @@ template void TArray<TCinEvent_PlayFootStep::TFootstepFrame>::MoveToNewBuffer();
 // FUNCTION: SHH 0x107510c0 ??_GTCinEvent_EnableCulling@@UAEPAXI@Z // FUNCTION: SHH360 0x826bb708
 // FUNCTION: SHH 0x10751260 ??_GTCinEvent_TriggerFacialSequence@@UAEPAXI@Z // FUNCTION: SHH360 0x826bb950
 // FUNCTION: SHH 0x10751420 ??_GTCinEvent_SetFacialMood@@UAEPAXI@Z // FUNCTION: SHH360 0x826bb9b8
-// FUNCTION: SHH 0x107514c0 ??$XML_Attr@E@TXMLPropertyFormatter@@QAE_NPBDAAE@Z // STUB: SHH360 0x826bf138
-// FUNCTION: SHH 0x107517b0 ??$XML_Attr@G@TXMLPropertyFormatter@@QAE_NPBDAAG@Z // STUB: SHH360 0x826bf230
-// FUNCTION: SHH 0x10751930 ??$XML_ElementList@UTCinMeshRenderLink@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCinMeshRenderLink@@@@H@Z // STUB: SHH360 0x826bffc8
+// FUNCTION: SHH 0x107514c0 ??$XML_Attr@E@TXMLPropertyFormatter@@QAE_NPBDAAE@Z // FUNCTION: SHH360 0x826bf138
+// FUNCTION: SHH 0x107517b0 ??$XML_Attr@G@TXMLPropertyFormatter@@QAE_NPBDAAG@Z // FUNCTION: SHH360 0x826bf230
+// FUNCTION: SHH 0x10751930 ??$XML_ElementList@UTCinMeshRenderLink@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCinMeshRenderLink@@@@H@Z // FUNCTION: SHH360 0x826bffc8
 // FUNCTION: SHH 0x10751b10 ??$rtti_cast@UICinematicsPlayer@@@@YAPAUICinematicsPlayer@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x826bbb18
 template ICinematicsPlayer* rtti_cast<ICinematicsPlayer>(TRTTI*);
-// FUNCTION: SHH 0x10751b80 ??$XML_ElementList@UTFootstepFrame@TCinEvent_PlayFootStep@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@H@Z // STUB: SHH360 0x826c06e8
+// FUNCTION: SHH 0x10751b80 ??$XML_ElementList@UTFootstepFrame@TCinEvent_PlayFootStep@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@H@Z // FUNCTION: SHH360 0x826c06e8
 // FUNCTION: SHH 0x10751d60 ??$XML_Attr@E@TXMLPropertyTextStreamReader@@QAE_NAAUTXMLPropertyFormatter@@PBDAAE@Z // FUNCTION: SHH360 0x826bd650
 // FUNCTION: SHH 0x10752080 ??$XML_Attr@G@TXMLPropertyTextStreamReader@@QAE_NAAUTXMLPropertyFormatter@@PBDAAG@Z // FUNCTION: SHH360 0x826bd788
 // FUNCTION: SHH 0x10752130 ??$GetIntValue@G@@YAXAAGABUTString@@@Z // FUNCTION: SHH360 0x826bba20

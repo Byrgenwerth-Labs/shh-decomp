@@ -105,11 +105,11 @@ struct TRndGeometryRef : public TRndRenderable
 	virtual void PrepareRender();
 	virtual void Render();
 };
-inline TRndGeometryBoundData::TRndGeometryBoundData() // FUNCTION: SHH 0x11044950 // STUB: SHH360 0x8285f4e8
+inline TRndGeometryBoundData::TRndGeometryBoundData() // FUNCTION: SHH 0x11044950 // FUNCTION: SHH360 0x8285f4e8
 	: m_numMiniBBoxes(0), m_pMiniBBoxes(0)
 {
 }
-inline const TRndBlendShapeMapper* TRndGeometry::GetBlendShapeMapper() const // FUNCTION: SHH 0x11044a60 // STUB: SHH360 0x8285f840
+inline const TRndBlendShapeMapper* TRndGeometry::GetBlendShapeMapper() const // FUNCTION: SHH 0x11044a60 // FUNCTION: SHH360 0x8285f840
 {
 	return &m_blendShapeData;
 }

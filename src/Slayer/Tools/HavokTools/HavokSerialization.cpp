@@ -1011,14 +1011,14 @@ template void TArray<float>::Add(const TArray<float>&);
 // FUNCTION: SHH 0x108b49d0 ?At@?$TArray@UTFaceInformation@TMeshBoundInfo@@@@QBEABUTFaceInformation@TMeshBoundInfo@@H@Z // Verify the const accessor and its assertion path. // FUNCTION: SHH360 0x827b2c10
 // FUNCTION: SHH 0x108b4ac0 ?SetAllocLength@?$TArray@PAVhkpPhysicsSystem@@@@QAEXH@Z // FUNCTION: SHH360 0x827b3b30
 template void TArray<hkpPhysicsSystem*>::SetAllocLength(int);
-// FUNCTION: SHH 0x108b4c70 ?Expand@?$TArray@PAVhkpPhysicsSystem@@@@AAEXH@Z // STUB: SHH360 0x827b3c48
+// FUNCTION: SHH 0x108b4c70 ?Expand@?$TArray@PAVhkpPhysicsSystem@@@@AAEXH@Z // FUNCTION: SHH360 0x827b3c48
 template void TArray<hkpPhysicsSystem*>::Expand(int);
 // FUNCTION: SHH 0x108b4d10 ?MoveToNewBuffer@?$TArray@PAVhkpPhysicsSystem@@@@AAEXXZ // FUNCTION: SHH360 0x827b3cf0
 template void TArray<hkpPhysicsSystem*>::MoveToNewBuffer();
 // FUNCTION: SHH 0x108b4dc0 ?At@?$TArray@UTFace@TFaceContainer@physics@@@@QAEAAUTFace@TFaceContainer@physics@@H@Z // FUNCTION: SHH360 0x827b2cc0
 // FUNCTION: SHH 0x108b4eb0 ?Erase@?$TArray@UTFace@TFaceContainer@physics@@@@QAEXPAUTFace@TFaceContainer@physics@@0@Z // FUNCTION: SHH360 0x827b4a20
 template void TArray<physics::TFaceContainer::TFace>::Erase(physics::TFaceContainer::TFace*, physics::TFaceContainer::TFace*);
-// FUNCTION: SHH 0x108b4f90 ?Expand@?$TArray@UTFace@TFaceContainer@physics@@@@AAEXH@Z // STUB: SHH360 0x827b4db8
+// FUNCTION: SHH 0x108b4f90 ?Expand@?$TArray@UTFace@TFaceContainer@physics@@@@AAEXH@Z // FUNCTION: SHH360 0x827b4db8
 template void TArray<physics::TFaceContainer::TFace>::Expand(int);
 // FUNCTION: SHH 0x108b5030 ??$Destroy@PAUTFace@TFaceContainer@physics@@@opt@@YAXPAUTFace@TFaceContainer@physics@@0@Z // FUNCTION: SHH360 0x827b4758
 template void opt::Destroy<physics::TFaceContainer::TFace*>(physics::TFaceContainer::TFace*, physics::TFaceContainer::TFace*);

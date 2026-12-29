@@ -311,7 +311,7 @@ void char_script_AxeHead::HandleAction(EAIActionType action, EAIScriptEvent even
 
 
 }
-bool char_script_AxeHead::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10990e40 // STUB: SHH360 0x82cfcb20
+bool char_script_AxeHead::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10990e40 // FUNCTION: SHH360 0x82cfcb20
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_AxeHead);
 	if (ScriptName == TIDStringLiteral("IsAxehead"))

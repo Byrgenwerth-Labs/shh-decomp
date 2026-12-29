@@ -107,7 +107,7 @@ void TWeaponComponentSHVInfo::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTIO
 	f.XML_Attr("QuickInventoryItem", m_bQuickInventoryItem);
 }
 
-void TWeaponComponentSHVInfo::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ee70c0 // STUB: SHH360 0x82ba8000
+void TWeaponComponentSHVInfo::Tick(const TGTickParams& params) // FUNCTION: SHH 0x10ee70c0 // FUNCTION: SHH360 0x82ba8000
 {
 	if (m_bAddedToCharacterLookAt)
 		return;
@@ -240,7 +240,7 @@ void TWeaponComponentAmmoSource::XML_Serialize(TXMLPropertyFormatter& f) // FUNC
 	f.XML_ChildValueList("ReloadWeaponName", m_dReloadWeaponNames);
 }
 
-void TWeaponComponentAmmoSource::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x10ee76b0 // STUB: SHH360 0x82ba8790
+void TWeaponComponentAmmoSource::Event_Bump(const TEventParams_Bump& params, TEventOutput_Bump& output) // FUNCTION: SHH 0x10ee76b0 // FUNCTION: SHH360 0x82ba8790
 {
 	Parent::Event_Bump(params, output);
 
@@ -278,7 +278,7 @@ void TWeaponComponentAmmoSource::Event_Bump(const TEventParams_Bump& params, TEv
 	}
 }
 
-bool TWeaponComponentAmmoSource::ShouldReloadWeapon(IWeapon* pWeapon) // FUNCTION: SHH 0x10ee7850 // STUB: SHH360 0x82ba7bf0
+bool TWeaponComponentAmmoSource::ShouldReloadWeapon(IWeapon* pWeapon) // FUNCTION: SHH 0x10ee7850 // FUNCTION: SHH360 0x82ba7bf0
 {
 
 

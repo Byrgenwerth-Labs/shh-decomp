@@ -22,7 +22,7 @@
 // FUNCTION: SHH 0x10e5c850 ?Add@?$TArray@PAUIInvestigationFocusPoint@@@@QAEHABQAUIInvestigationFocusPoint@@@Z // FUNCTION: SHH360 0x82b4ae68
 // FUNCTION: SHH 0x10e5c9f0 ??_E?$TArray@PAUIInvestigationFocusPoint@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b4a0e8
 // FUNCTION: SHH 0x10e5d220 ?At@?$TArray@PAUIInvestigationFocusPoint@@@@QAEAAPAUIInvestigationFocusPoint@@H@Z // FUNCTION: SHH360 0x82b477f0
-// FUNCTION: SHH 0x10e5d310 ?Expand@?$TArray@PAUIInvestigationFocusPoint@@@@AAEXH@Z // STUB: SHH360 0x82b4a9f0
+// FUNCTION: SHH 0x10e5d310 ?Expand@?$TArray@PAUIInvestigationFocusPoint@@@@AAEXH@Z // FUNCTION: SHH360 0x82b4a9f0
 // FUNCTION: SHH 0x10e5d3b0 ?MoveToNewBuffer@?$TArray@PAUIInvestigationFocusPoint@@@@AAEXXZ // FUNCTION: SHH360 0x82b4a138
 // FUNCTION: SHH 0x10e5e6c0 ?SetAllocLength@?$TArray@PAUIInvestigationFocusPoint@@@@QAEXH@Z // FUNCTION: SHH360 0x82b4a260
 // FUNCTION: SHH 0x10e5e870 ?Allocate@?$TArray@PAUIInvestigationFocusPoint@@@@CAPAPAUIInvestigationFocusPoint@@H@Z // FUNCTION: SHH360 0x82b479a8
@@ -51,7 +51,7 @@ template IInstancePtr<IInvestigation>::~IInstancePtr();
 template IInstancePtr<IInvestigationPuzzleController>::~IInstancePtr();
 // FUNCTION: SHH 0x10e5ca30 ?At@?$TArray@U?$IInstancePtr@UIInvestigationFocusPoint@@@@@@QAEAAU?$IInstancePtr@UIInvestigationFocusPoint@@@@H@Z // FUNCTION: SHH360 0x82b47608
 template IInstancePtr<IInvestigationFocusPoint>& TArray<IInstancePtr<IInvestigationFocusPoint> >::At(int);
-// FUNCTION: SHH 0x10e5cb20 ?Expand@?$TArray@U?$IInstancePtr@UIInvestigationFocusPoint@@@@@@AAEXH@Z // STUB: SHH360 0x82b4af98
+// FUNCTION: SHH 0x10e5cb20 ?Expand@?$TArray@U?$IInstancePtr@UIInvestigationFocusPoint@@@@@@AAEXH@Z // FUNCTION: SHH360 0x82b4af98
 template void TArray<IInstancePtr<IInvestigationFocusPoint> >::Expand(int);
 // FUNCTION: SHH 0x10e5e210 ?Allocate@?$TArray@U?$IInstancePtr@UIInvestigationFocusPoint@@@@@@CAPAU?$IInstancePtr@UIInvestigationFocusPoint@@@@H@Z // FUNCTION: SHH360 0x82b478b8
 template IInstancePtr<IInvestigationFocusPoint>* TArray<IInstancePtr<IInvestigationFocusPoint> >::Allocate(int);
@@ -138,7 +138,7 @@ template bool TArray<TInvestigationAnimationEvent>::Remove(int);
 template TProperty_GroupList<TInvestigationAnimationEvent>* rtti_cast<TProperty_GroupList<TInvestigationAnimationEvent> >(TRTTI*);
 // FUNCTION: SHH 0x10e5eaf0 ?Erase@?$TArray@UTInvestigationAnimationEvent@@@@QAEXPAUTInvestigationAnimationEvent@@0@Z // FUNCTION: SHH360 0x82b4abd0
 template void TArray<TInvestigationAnimationEvent>::Erase(TInvestigationAnimationEvent*, TInvestigationAnimationEvent*);
-// FUNCTION: SHH 0x10e5ec00 ?Expand@?$TArray@UTInvestigationAnimationEvent@@@@AAEXH@Z // STUB: SHH360 0x82b4cbd0
+// FUNCTION: SHH 0x10e5ec00 ?Expand@?$TArray@UTInvestigationAnimationEvent@@@@AAEXH@Z // FUNCTION: SHH360 0x82b4cbd0
 template void TArray<TInvestigationAnimationEvent>::Expand(int);
 // FUNCTION: SHH 0x10e5eca0 ?MoveToNewBuffer@?$TArray@UTInvestigationAnimationEvent@@@@AAEXXZ // FUNCTION: SHH360 0x82b4b578
 template void TArray<TInvestigationAnimationEvent>::MoveToNewBuffer();
@@ -164,7 +164,7 @@ void TInvestigationAnimationEvent::Prop_Serialize(TScriptDef* pScriptDef) // FUN
 #include "../../SrcCore/GCore/GObjects/CharacterInventory.h"
 bool IInvestigation::m_bShowRig = false; // GLOBAL: SHH 0x11deebe8
 #undef GetObject
-INSTANCE_IMPLEMENT(IInvestigation, ITriggerBound) // FUNCTION: SHH 0x10e51ce0 // FUNCTION: SHH 0x10e51cf0 // FUNCTION: SHH 0x10e51d00 // FUNCTION: SHH 0x10e51d10 // FUNCTION: SHH 0x10e51d20 // FUNCTION: SHH360 0x82b46570 // FUNCTION: SHH360 0x82b46580 // FUNCTION: SHH360 0x82b46590 // FUNCTION: SHH360 0x82b46598 // STUB: SHH360 0x82b465a8
+INSTANCE_IMPLEMENT(IInvestigation, ITriggerBound) // FUNCTION: SHH 0x10e51ce0 // FUNCTION: SHH 0x10e51cf0 // FUNCTION: SHH 0x10e51d00 // FUNCTION: SHH 0x10e51d10 // FUNCTION: SHH 0x10e51d20 // FUNCTION: SHH360 0x82b46570 // FUNCTION: SHH360 0x82b46580 // FUNCTION: SHH360 0x82b46590 // FUNCTION: SHH360 0x82b46598 // FUNCTION: SHH360 0x82b465a8
 TIDString IInvestigation::m_idsScriptFn_Start = TIDStringLiteral("InvestigationActivate"); /* GLOBAL: SHH 0x11deebec */ TSList<IInvestigation*> IInvestigation::s_m_dActiveInvestigations;
 IInvestigation* IInvestigation::GetActiveInvestigation() // FUNCTION: SHH 0x10e51d60 // FUNCTION: SHH360 0x82b47ba0
 {
@@ -875,7 +875,7 @@ void IInvestigation::SetExitDelay(float exitDelay) // FUNCTION: SHH 0x10e593e0 /
 // FUNCTION: SHH 0x10e5f170 ?CreateInstance@?$TScriptDefTemplate@UIInvestigation@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82b471b8
 // FUNCTION: SHH 0x10e5f2f0 ?GetTypeInfo@?$TScriptDefTemplate@UIInvestigation@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82b47f18
 // FUNCTION: SHH 0x10e5f320 ?CreateDefaultInstance@?$TScriptDefTemplate@UIInvestigation@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82b4c390
-// FUNCTION: SHH 0x10e5f4c0 ??_G?$TScriptDefTemplate@UIInvestigation@@@@UAEPAXI@Z // STUB: SHH360 0x82b47290
+// FUNCTION: SHH 0x10e5f4c0 ??_G?$TScriptDefTemplate@UIInvestigation@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82b47290
 
 // FUNCTION: SHH 0x10e5c0b0 ?Remove@?$TSList@PAUIInvestigation@@@@QAE?AUiterator@1@ABQAUIInvestigation@@@Z // FUNCTION: SHH360 0x82b49fa0
 template TSList<IInvestigation*>::iterator TSList<IInvestigation*>::Remove(IInvestigation* const&);
@@ -1360,7 +1360,7 @@ void IInvestigation::Character_StartHeadTracking() // FUNCTION: SHH 0x10e555d0 /
 
 
 
-void IInvestigation::Character_BeginTween() // FUNCTION: SHH 0x10e55650 // STUB: SHH360 0x82b47c60
+void IInvestigation::Character_BeginTween() // FUNCTION: SHH 0x10e55650 // FUNCTION: SHH360 0x82b47c60
 {
 	ICharacter* pChar = static_cast<ICharacter*>(TGO::GetPlayer());
 
@@ -1379,7 +1379,7 @@ void IInvestigation::Character_BeginTween() // FUNCTION: SHH 0x10e55650 // STUB:
 
 
 
-void IInvestigation::Character_EndTween() // FUNCTION: SHH 0x10e556e0 // STUB: SHH360 0x82b46968
+void IInvestigation::Character_EndTween() // FUNCTION: SHH 0x10e556e0 // FUNCTION: SHH360 0x82b46968
 {
 	if (!m_bPlayerPositioned)
 

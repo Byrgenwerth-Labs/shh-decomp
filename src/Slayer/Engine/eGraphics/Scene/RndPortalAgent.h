@@ -46,14 +46,14 @@ public:
 	void Init(TRndSector** ppSector, unsigned int numSectors, unsigned int numPlanes, unsigned int numPositions, unsigned int sectorVisibilityFlags);
 	void Init(TRndSector** ppSector, unsigned int numSectors, TRndConvexHull& hull, unsigned int sectorVisibilityFlags);
 	static void Init();
-	TRndPortalHull() // FUNCTION: SHH 0x1111ea40 // STUB: SHH360 0x82934408
+	TRndPortalHull() // FUNCTION: SHH 0x1111ea40 // FUNCTION: SHH360 0x82934408
 	{
 		m_ppSector = 0;
 		m_numSectors = 0;
 		m_bEnabled = true;
 		m_pName = "";
 	}
-	~TRndPortalHull() {} // FUNCTION: SHH 0x1111ea90 // STUB: SHH360 0x82934498
+	~TRndPortalHull() {} // FUNCTION: SHH 0x1111ea90 // FUNCTION: SHH360 0x82934498
 	static void Destroy();
 	static void Reset()
 	{

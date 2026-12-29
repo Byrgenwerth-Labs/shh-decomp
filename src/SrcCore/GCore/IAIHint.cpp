@@ -50,7 +50,7 @@ static const char* s_playModeValues[] = {
 
 
 
-INSTANCE_IMPLEMENT(IAIHint, IEntity) // FUNCTION: SHH 0x106add00 // FUNCTION: SHH 0x106add10 // FUNCTION: SHH 0x106add20 // FUNCTION: SHH 0x106add30 // FUNCTION: SHH 0x106add40 // FUNCTION: SHH360 0x8264bfa0 // FUNCTION: SHH360 0x8264bfb0 // FUNCTION: SHH360 0x8264bfc0 // FUNCTION: SHH360 0x8264bfc8 // STUB: SHH360 0x8264bfd8
+INSTANCE_IMPLEMENT(IAIHint, IEntity) // FUNCTION: SHH 0x106add00 // FUNCTION: SHH 0x106add10 // FUNCTION: SHH 0x106add20 // FUNCTION: SHH 0x106add30 // FUNCTION: SHH 0x106add40 // FUNCTION: SHH360 0x8264bfa0 // FUNCTION: SHH360 0x8264bfb0 // FUNCTION: SHH360 0x8264bfc0 // FUNCTION: SHH360 0x8264bfc8 // FUNCTION: SHH360 0x8264bfd8
 
 
 
@@ -1519,7 +1519,7 @@ template void TControllerItemInterface<TAIHintDependency::TAIHintDependencyInfo_
 // FUNCTION: SHH 0x106b4780 ?Destructor@?$TControllerItemInterface@UTAIHintDependencyInfo_Interact@TAIHintDependency@@@@SAXPAX@Z // The explicit controller destructor instance needs original-path comparison. // FUNCTION: SHH360 0x826507d8
 template void TControllerItemInterface<TAIHintDependency::TAIHintDependencyInfo_Interact>::Destructor(void*);
 // FUNCTION: SHH 0x106b47c0 ??_GTAIHintDependencyInfo_Interact@TAIHintDependency@@QAEPAXI@Z // FUNCTION: SHH360 0x8264fac0
-// FUNCTION: SHH 0x106b89b0 ??_E?$TScriptDefTemplate@UIAIHint@@@@UAEPAXI@Z // STUB: SHH360 0x8264ccb8
+// FUNCTION: SHH 0x106b89b0 ??_E?$TScriptDefTemplate@UIAIHint@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8264ccb8
 
 // FUNCTION: SHH 0x106b48d0 ?Contains@?$TArray@U?$IInstancePtr@UICharacter@@@@@@QBE_NABU?$IInstancePtr@UICharacter@@@@@Z // FUNCTION: SHH360 0x8264dd38
 template bool TArray<IInstancePtr<ICharacter> >::Contains(IInstancePtr<ICharacter> const&)const ;
@@ -1647,7 +1647,7 @@ template TProperty_GroupList<TAIHintDependency>* rtti_cast<TProperty_GroupList<T
 template TProperty_GroupList<IAIHint::TLiveObjectData>* rtti_cast<TProperty_GroupList<IAIHint::TLiveObjectData> >(TRTTI*);
 // FUNCTION: SHH 0x106b7a20 ?Erase@?$TArray@UTAIHintDependency@@@@QAEXPAUTAIHintDependency@@0@Z // FUNCTION: SHH360 0x82652000
 template void TArray<TAIHintDependency>::Erase(TAIHintDependency*, TAIHintDependency*);
-// FUNCTION: SHH 0x106b7b80 ?Expand@?$TArray@UTAIHintDependency@@@@AAEXH@Z // STUB: SHH360 0x82652558
+// FUNCTION: SHH 0x106b7b80 ?Expand@?$TArray@UTAIHintDependency@@@@AAEXH@Z // FUNCTION: SHH360 0x82652558
 template void TArray<TAIHintDependency>::Expand(int);
 // FUNCTION: SHH 0x106b7c20 ?MoveToNewBuffer@?$TArray@UTAIHintDependency@@@@AAEXXZ // FUNCTION: SHH360 0x826523b0
 template void TArray<TAIHintDependency>::MoveToNewBuffer();
@@ -1655,7 +1655,7 @@ template void TArray<TAIHintDependency>::MoveToNewBuffer();
 template IAIHint::TLiveObjectData& TArray<IAIHint::TLiveObjectData>::At(int);
 // FUNCTION: SHH 0x106b7dd0 ?Erase@?$TArray@UTLiveObjectData@IAIHint@@@@QAEXPAUTLiveObjectData@IAIHint@@0@Z // FUNCTION: SHH360 0x8264ecb0
 template void TArray<IAIHint::TLiveObjectData>::Erase(IAIHint::TLiveObjectData*, IAIHint::TLiveObjectData*);
-// FUNCTION: SHH 0x106b7f00 ?Expand@?$TArray@UTLiveObjectData@IAIHint@@@@AAEXH@Z // STUB: SHH360 0x82651130
+// FUNCTION: SHH 0x106b7f00 ?Expand@?$TArray@UTLiveObjectData@IAIHint@@@@AAEXH@Z // FUNCTION: SHH360 0x82651130
 template void TArray<IAIHint::TLiveObjectData>::Expand(int);
 // FUNCTION: SHH 0x106b7fa0 ?MoveToNewBuffer@?$TArray@UTLiveObjectData@IAIHint@@@@AAEXXZ // FUNCTION: SHH360 0x826505a0
 template void TArray<IAIHint::TLiveObjectData>::MoveToNewBuffer();

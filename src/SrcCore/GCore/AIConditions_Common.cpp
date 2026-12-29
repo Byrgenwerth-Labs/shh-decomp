@@ -49,7 +49,7 @@ float TAICondition_Util_RandPercent::Evaluate(TAI* pAI, TAIConditionControllerBa
 
 
 
-bool TAICondition_Inv_ItemInInventory::Evaluate(TAI* pAI, TAIConditionControllerBase* pCondition) // FUNCTION: SHH 0x10628c30 // STUB: SHH360 0x825ee098
+bool TAICondition_Inv_ItemInInventory::Evaluate(TAI* pAI, TAIConditionControllerBase* pCondition) // FUNCTION: SHH 0x10628c30 // FUNCTION: SHH360 0x825ee098
 { ASSERT(pAI);
 
 	if (pCondition->m_dArguments.Length() > 0 && 0 >= 0)

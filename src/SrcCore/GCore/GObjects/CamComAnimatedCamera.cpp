@@ -325,7 +325,7 @@ void TCamComAnimatedCamera::GotoState(eCamComAnimatedCameraState newState) // FU
 
 
 
-void TCamComAnimatedCamera::DoGetCameraModMatrix(float elapsed, TMatrix4& newMat, float& fov, float& p_time, ICharacter* pCharacter, int p_camAnim, int forcePath, float timeOverride) // FUNCTION: SHH 0x10470ac0 // STUB: SHH360 0x824c3e60
+void TCamComAnimatedCamera::DoGetCameraModMatrix(float elapsed, TMatrix4& newMat, float& fov, float& p_time, ICharacter* pCharacter, int p_camAnim, int forcePath, float timeOverride) // FUNCTION: SHH 0x10470ac0 // FUNCTION: SHH360 0x824c3e60
 {
 	if (timeOverride != -1.0)
 	{

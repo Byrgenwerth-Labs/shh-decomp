@@ -174,7 +174,7 @@ TRndImmGeometryBatch::~TRndImmGeometryBatch() // FUNCTION: SHH 0x11044f70 // STU
 
 
 
-void TRndImmBank::Create(const int allocatedBytes, eIMMBankType bankType) // FUNCTION: SHH 0x11045020 // STUB: SHH360 0x82862178
+void TRndImmBank::Create(const int allocatedBytes, eIMMBankType bankType) // FUNCTION: SHH 0x11045020 // FUNCTION: SHH360 0x82862178
 {
 	m_totalSpace = allocatedBytes;
 	m_allocatedSpace = 0;
@@ -182,7 +182,7 @@ void TRndImmBank::Create(const int allocatedBytes, eIMMBankType bankType) // FUN
 }
 
 
-void TRndImmBank::Destroy(eIMMBankType bankType) // FUNCTION: SHH 0x11045050 // STUB: SHH360 0x82862190
+void TRndImmBank::Destroy(eIMMBankType bankType) // FUNCTION: SHH 0x11045050 // FUNCTION: SHH360 0x82862190
 {
 	if (bankType == IMMBANKTYPE_VERTEX)
 	{
@@ -762,13 +762,13 @@ inline void TRndImmGeometry::FreeMaterial() // FUNCTION: SHH 0x11048d90 // STUB:
 }
 
 
-void TRndImmGeometry::MarkForDeletion() // FUNCTION: SHH 0x110463a0 // STUB: SHH360 0x82862730
+void TRndImmGeometry::MarkForDeletion() // FUNCTION: SHH 0x110463a0 // FUNCTION: SHH360 0x82862730
 {
 	TRndDeviceManager::AddDeadRenderable(this);
 }
 
 
-void TRndImmStreamFormat::Clean() // FUNCTION: SHH 0x110463c0 // STUB: SHH360 0x82862738
+void TRndImmStreamFormat::Clean() // FUNCTION: SHH 0x110463c0 // FUNCTION: SHH360 0x82862738
 {
 	for (int i = 0; i < static_cast<int>(sizeof(m_element) / sizeof(m_element[0])); ++i)
 	{
@@ -1229,7 +1229,7 @@ void TRndInstancedImmGeometry::AddToRenderList(const int renderPipeID) // FUNCTI
 
 
 
-void TRndInstancedImmGeometry::Render() // FUNCTION: SHH 0x11047660 // STUB: SHH360 0x82862c88
+void TRndInstancedImmGeometry::Render() // FUNCTION: SHH 0x11047660 // FUNCTION: SHH360 0x82862c88
 {
 	m_pTemplateGeometry->Render();
 }
@@ -1327,7 +1327,7 @@ TRndImmMaterialBatch::TRndImmMaterialBatch(unsigned int numMaterials) // FUNCTIO
 }
 
 
-TRndImmMaterialBatch::~TRndImmMaterialBatch() // FUNCTION: SHH 0x11047a00 // STUB: SHH360 0x82866068
+TRndImmMaterialBatch::~TRndImmMaterialBatch() // FUNCTION: SHH 0x11047a00 // FUNCTION: SHH360 0x82866068
 {
 	for (unsigned int i = 0; i < m_numMaterials; ++i)
 	{
@@ -1426,9 +1426,9 @@ void TRndImmGeometry::AddSquare(const TVector& p0, const TVector& p1, const TVec
 
 
 // Compiler-generated in this object:
-// FUNCTION: SHH 0x11048d70 ??_GTRndImmGeometry@@UAEPAXI@Z // STUB: SHH360 0x82865bf8
+// FUNCTION: SHH 0x11048d70 ??_GTRndImmGeometry@@UAEPAXI@Z // FUNCTION: SHH360 0x82865bf8
 
-TRndImm::TRndImmHelperData::TRndImmHelperData() // FUNCTION: SHH 0x11049510 // STUB: SHH360 0x828642c0
+TRndImm::TRndImmHelperData::TRndImmHelperData() // FUNCTION: SHH 0x11049510 // FUNCTION: SHH360 0x828642c0
 	: m_pIMMTexture(0), m_IMMMaterialType(-1), m_pIMMGeom(0), m_IMMRenderPipe(0), m_pIMMStream(0),
 	  m_FinalBlendType(RND_FINALBLEND_INVALID), m_alphaTestType(RND_ALPHATEST_NONE), m_alphaTestThreshold(0.0f)
 {

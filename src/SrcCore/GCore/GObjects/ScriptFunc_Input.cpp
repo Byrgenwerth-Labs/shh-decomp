@@ -332,7 +332,7 @@ bool scripting::TScriptCharacter::gbCommand_WasTapped(int cmd, int backTicks) //
 	}
 	return false;
 }
-void scripting::TScriptCharacter::PressButton(int cmd) // FUNCTION: SHH 0x105bdbb0 // STUB: SHH360 0x825a28b8
+void scripting::TScriptCharacter::PressButton(int cmd) // FUNCTION: SHH 0x105bdbb0 // FUNCTION: SHH360 0x825a28b8
 {
 	ICharacter* pOwner = m_owner;
 	if (pOwner->IsInputDebugMode())
@@ -563,7 +563,7 @@ bool scripting::TScriptCharacter::IsUsingCharacterRelativeControls() // FUNCTION
 
 
 
-void scripting::TScriptCharacter::UpdateInput(int backticks) // FUNCTION: SHH 0x105be290 // STUB: SHH360 0x825a4fc0
+void scripting::TScriptCharacter::UpdateInput(int backticks) // FUNCTION: SHH 0x105be290 // FUNCTION: SHH360 0x825a4fc0
 {
 	ICharacter* pOwner = m_owner;
 	CalculateInput(backticks);

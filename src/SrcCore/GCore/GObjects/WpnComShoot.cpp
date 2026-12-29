@@ -237,7 +237,7 @@ bool TWeaponComponentShoot::BeginAction(const int actionToFulfill, void* actionD
 
 
 
-bool TWeaponComponentShoot::EndAction(const int actionFinished) // FUNCTION: SHH 0x10467f00 // STUB: SHH360 0x824bd478
+bool TWeaponComponentShoot::EndAction(const int actionFinished) // FUNCTION: SHH 0x10467f00 // FUNCTION: SHH360 0x824bd478
 {
 	switch (actionFinished)
 	{
@@ -679,13 +679,13 @@ template void TArray<TShootRangeInformation>::SetLength(int, TShootRangeInformat
 template void TXMLPropertyTextStreamReader::XML_ElementList<TShootRangeInformation>(TXMLPropertyFormatter&, char const*, TArray<TShootRangeInformation>&, int);
 // FUNCTION: SHH 0x10469be0 ??$XML_ElementList@UTShootRangeInformation@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTShootRangeInformation@@@@H@Z // FUNCTION: SHH360 0x824bed48
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TShootRangeInformation>(TXMLPropertyFormatter&, char const*, TArray<TShootRangeInformation>&, int);
-// FUNCTION: SHH 0x10469cb0 ??$XML_ElementList@UTShootRangeInformation@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTShootRangeInformation@@@@H@Z // STUB: SHH360 0x824beea0
+// FUNCTION: SHH 0x10469cb0 ??$XML_ElementList@UTShootRangeInformation@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTShootRangeInformation@@@@H@Z // FUNCTION: SHH360 0x824beea0
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TShootRangeInformation>(TXMLPropertyFormatter&, char const*, TArray<TShootRangeInformation>&, int);
 
 #include "StdRTTI.h"
 
 // FUNCTION: SHH 0x10469650 ??$rtti_cast@UTWeaponComponentShoot@@@@YAPAUTWeaponComponentShoot@@PAUTRTTI@@@Z // FUNCTION: SHH360 0x824bdb38
 template TWeaponComponentShoot* rtti_cast<TWeaponComponentShoot>(TRTTI*);
-// FUNCTION: SHH 0x104696c0 ??$XML_ElementList@UTShootRangeInformation@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTShootRangeInformation@@@@H@Z // STUB: SHH360 0x824bf178
+// FUNCTION: SHH 0x104696c0 ??$XML_ElementList@UTShootRangeInformation@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTShootRangeInformation@@@@H@Z // FUNCTION: SHH360 0x824bf178
 #include "XMLDataLoader.hpp"
 template void TXMLPropertyFormatter::XML_ElementList<TShootRangeInformation>(char const*, TArray<TShootRangeInformation>&, int);

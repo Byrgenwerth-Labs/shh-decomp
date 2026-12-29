@@ -896,7 +896,7 @@ void TNavMesh::SaveToArchiveLatestVersion(TArchive& archive) // FUNCTION: SHH 0x
 // FUNCTION: SHH 0x108ade40 ??$WriteArrayHeader@UTNMFaceAtr@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTNMFaceAtr@@@@@Z // FUNCTION: SHH360 0x827a6d88
 // FUNCTION: SHH 0x108adf00 ??$WriteArrayHeader@UTNMEdgeAtr@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTNMEdgeAtr@@@@@Z // FUNCTION: SHH360 0x827a6e50
 // FUNCTION: SHH 0x108adfc0 ?SetLength@?$TArray@UTNMArea@@@@QAEXHABUTNMArea@@@Z // FUNCTION: SHH360 0x827b1a50
-// FUNCTION: SHH 0x108ae110 ?Expand@?$TArray@UTNMArea@@@@AAEXH@Z // STUB: SHH360 0x827b18c8
+// FUNCTION: SHH 0x108ae110 ?Expand@?$TArray@UTNMArea@@@@AAEXH@Z // FUNCTION: SHH360 0x827b18c8
 // FUNCTION: SHH 0x108ae1b0 ?MoveToNewBuffer@?$TArray@UTNMArea@@@@AAEXXZ // FUNCTION: SHH360 0x827b16e8
 // FUNCTION: SHH 0x108ae230 ??$Destroy@PAUTNMArea@@@opt@@YAXPAUTNMArea@@0@Z // FUNCTION: SHH360 0x827aef88
 // FUNCTION: SHH 0x108ae2b0 ??$WriteArrayHeader@UTNMArea@@@detail@@YAXAAUTArchive@@ABU?$TArray@UTNMArea@@@@@Z // FUNCTION: SHH360 0x827a6fe0

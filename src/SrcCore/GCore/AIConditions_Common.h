@@ -15,7 +15,7 @@ struct TAICondition_Util_VarTest : public TAIConditionBase /* +0x0 */ {
 }; // sizeof 0x14
 
 struct TAIConditionController_Util_VarTest : public TAIConditionController_Var /* +0x0 */, public TControllerItemInterface<TAIConditionController_Util_VarTest> /* +0x44 */ {
-	TAIConditionController_Util_VarTest() { m_conditionHash = (int)TIDString("Util_VarTest").ToUlong(); m_szConditionDesc = "Test against an LD variable. (Specify variable name as string)"; } // FUNCTION: SHH 0x10622da0 // STUB: SHH360 0x825eac00
+	TAIConditionController_Util_VarTest() { m_conditionHash = (int)TIDString("Util_VarTest").ToUlong(); m_szConditionDesc = "Test against an LD variable. (Specify variable name as string)"; } // FUNCTION: SHH 0x10622da0 // FUNCTION: SHH360 0x825eac00
 }; // sizeof 0x44
 
 struct TAICondition_Util_RandPercent : public TAIConditionBase /* +0x0 */ {
@@ -27,7 +27,7 @@ struct TAICondition_Util_RandPercent : public TAIConditionBase /* +0x0 */ {
 }; // sizeof 0x14
 
 struct TAIConditionController_Util_RandPercent : public TAIConditionController_Float /* +0x0 */, public TControllerItemInterface<TAIConditionController_Util_RandPercent> /* +0x38 */ {
-	TAIConditionController_Util_RandPercent() { m_conditionHash = (int)TIDString("Util_RandPercent").ToUlong(); m_szConditionDesc = "Generates a real number between 0 and 100.0."; } // FUNCTION: SHH 0x10622fa0 // STUB: SHH360 0x825eac70
+	TAIConditionController_Util_RandPercent() { m_conditionHash = (int)TIDString("Util_RandPercent").ToUlong(); m_szConditionDesc = "Generates a real number between 0 and 100.0."; } // FUNCTION: SHH 0x10622fa0 // FUNCTION: SHH360 0x825eac70
 }; // sizeof 0x38
 
 struct TAICondition_Inv_ItemInInventory : public TAIConditionBase /* +0x0 */ {
@@ -39,7 +39,7 @@ struct TAICondition_Inv_ItemInInventory : public TAIConditionBase /* +0x0 */ {
 }; // sizeof 0x14
 
 struct TAIConditionController_Inv_ItemInInventory : public TAIConditionController_Bool /* +0x0 */, public TControllerItemInterface<TAIConditionController_Inv_ItemInInventory> /* +0x34 */ {
-	TAIConditionController_Inv_ItemInInventory() { m_conditionHash = (int)TIDString("Inv_ItemInInventory").ToUlong(); m_szConditionDesc = "Returns TRUE if specified item is in inventory. (Specify item name as string)"; } // FUNCTION: SHH 0x10623110 // STUB: SHH360 0x825eace0
+	TAIConditionController_Inv_ItemInInventory() { m_conditionHash = (int)TIDString("Inv_ItemInInventory").ToUlong(); m_szConditionDesc = "Returns TRUE if specified item is in inventory. (Specify item name as string)"; } // FUNCTION: SHH 0x10623110 // FUNCTION: SHH360 0x825eace0
 }; // sizeof 0x34
 
 struct TAICondition_Obj_CheckProximityToObject : public TAIConditionBase /* +0x0 */ {
@@ -51,7 +51,7 @@ struct TAICondition_Obj_CheckProximityToObject : public TAIConditionBase /* +0x0
 }; // sizeof 0x14
 
 struct TAIConditionController_Obj_CheckProximityToObject : public TAIConditionController_Bool /* +0x0 */, public TControllerItemInterface<TAIConditionController_Obj_CheckProximityToObject> /* +0x34 */ {
-	TAIConditionController_Obj_CheckProximityToObject() { m_conditionHash = (int)TIDString("Obj_CheckProximityToObject").ToUlong(); m_szConditionDesc = "Returns TRUE if the specified object is in the specified range. (Specify Object, then range as float.)"; } // FUNCTION: SHH 0x10623270 // STUB: SHH360 0x825ead50
+	TAIConditionController_Obj_CheckProximityToObject() { m_conditionHash = (int)TIDString("Obj_CheckProximityToObject").ToUlong(); m_szConditionDesc = "Returns TRUE if the specified object is in the specified range. (Specify Object, then range as float.)"; } // FUNCTION: SHH 0x10623270 // FUNCTION: SHH360 0x825ead50
 }; // sizeof 0x34
 
 struct TAICondition_Obj_GetProximityToObject : public TAIConditionBase /* +0x0 */ {
@@ -63,7 +63,7 @@ struct TAICondition_Obj_GetProximityToObject : public TAIConditionBase /* +0x0 *
 }; // sizeof 0x14
 
 struct TAIConditionController_Obj_GetProximityToObject : public TAIConditionController_Float /* +0x0 */, public TControllerItemInterface<TAIConditionController_Obj_GetProximityToObject> /* +0x38 */ {
-	TAIConditionController_Obj_GetProximityToObject() { m_conditionHash = (int)TIDString("Obj_GetProximityToObject").ToUlong(); m_szConditionDesc = "Returns the distance between the AI and the specified object.)"; } // FUNCTION: SHH 0x10623340 // STUB: SHH360 0x825ea418
+	TAIConditionController_Obj_GetProximityToObject() { m_conditionHash = (int)TIDString("Obj_GetProximityToObject").ToUlong(); m_szConditionDesc = "Returns the distance between the AI and the specified object.)"; } // FUNCTION: SHH 0x10623340 // FUNCTION: SHH360 0x825ea418
 }; // sizeof 0x38
 
 #endif

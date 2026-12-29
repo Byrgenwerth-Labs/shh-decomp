@@ -161,7 +161,7 @@ void scripting::TScriptCharacter::Phys_EnableDeathCollision(bool enabled) // FUN
 
 
 // Remove the selected controller, or any controller when the ID is -1.
-void scripting::TScriptCharacter::Phys_RemoveController(int PhysicsControllerID) // FUNCTION: SHH 0x105ca3e0 // STUB: SHH360 0x825ab2b0
+void scripting::TScriptCharacter::Phys_RemoveController(int PhysicsControllerID) // FUNCTION: SHH 0x105ca3e0 // FUNCTION: SHH360 0x825ab2b0
 {
 
 
@@ -202,7 +202,7 @@ void scripting::TScriptCharacter::Phys_DisableMomentum() // FUNCTION: SHH 0x105c
 	m_owner->Momentum_Clear();
 }
 
-float scripting::TScriptCharacter::Phys_ScaleMyGravity(float scale) // FUNCTION: SHH 0x105ca550 // Requires the inline IObject::SetVelocityZero body. // STUB: SHH360 0x825abb28
+float scripting::TScriptCharacter::Phys_ScaleMyGravity(float scale) // FUNCTION: SHH 0x105ca550 // Requires the inline IObject::SetVelocityZero body. // FUNCTION: SHH360 0x825abb28
 {
 
 
@@ -452,26 +452,26 @@ int scripting::TScriptCharacter::Coll_GetCollisionsThisSequence(int characterID)
 }
 
 
-void scripting::TScriptCharacter::SetFriction(float friction) // FUNCTION: SHH 0x105cb240 // Pending comparison with the retail body. // STUB: SHH360 0x825ab518
+void scripting::TScriptCharacter::SetFriction(float friction) // FUNCTION: SHH 0x105cb240 // Pending comparison with the retail body. // FUNCTION: SHH360 0x825ab518
 {
 	m_owner->SetFriction(friction);
 
 }
 
 
-void scripting::TScriptCharacter::SnapFriction() // FUNCTION: SHH 0x105cb270 // Pending comparison with the retail body. // STUB: SHH360 0x825ab530
+void scripting::TScriptCharacter::SnapFriction() // FUNCTION: SHH 0x105cb270 // Pending comparison with the retail body. // FUNCTION: SHH360 0x825ab530
 {
 	m_owner->SnapFriction();
 
 }
 
 
-void scripting::TScriptCharacter::SetLinearDamping(float damping) // FUNCTION: SHH 0x105cb2a0 // Pending comparison with the retail body. // STUB: SHH360 0x825ab548
+void scripting::TScriptCharacter::SetLinearDamping(float damping) // FUNCTION: SHH 0x105cb2a0 // Pending comparison with the retail body. // FUNCTION: SHH360 0x825ab548
 {
 	m_owner->SetLinearDamping(damping);
 }
 
-float scripting::TScriptCharacter::GetLinearDamping() const // FUNCTION: SHH 0x105cb2d0 // Awaiting comparison of the virtual dispatch. // STUB: SHH360 0x825ab560
+float scripting::TScriptCharacter::GetLinearDamping() const // FUNCTION: SHH 0x105cb2d0 // Awaiting comparison of the virtual dispatch. // FUNCTION: SHH360 0x825ab560
 {
 	return m_owner->GetLinearDamping();
 }
@@ -493,7 +493,7 @@ void scripting::TScriptCharacter::Projectile_Delete(int ProjectileId) // FUNCTIO
 		projectile->m_bDeleteMe = true;
 }
 
-int scripting::TScriptCharacter::Projectile(unsigned int ulTemplate, const TProjectileInfo& origin, const TProjectileInfo& target, int lFXType) // FUNCTION: SHH 0x105cb380 // STUB: SHH360 0x825ab610
+int scripting::TScriptCharacter::Projectile(unsigned int ulTemplate, const TProjectileInfo& origin, const TProjectileInfo& target, int lFXType) // FUNCTION: SHH 0x105cb380 // FUNCTION: SHH360 0x825ab610
 {
 	if (ScriptFunc_GetStreamMode())
 		return 0;
@@ -777,7 +777,7 @@ void scripting::TScriptCharacter::AddCombatBoundToWorld() // FUNCTION: SHH 0x105
 	ASSERT(m_owner->IsTypeOf(ICharacter::GetRTTI()));
 	m_owner->AddCombatBoundToWorld();
 }
-void scripting::TScriptCharacter::CharacterBound_Scale(float scaleRadius, float scaleHeight) // FUNCTION: SHH 0x105cc900 // Pending comparison with the retail body. // STUB: SHH360 0x825ad638
+void scripting::TScriptCharacter::CharacterBound_Scale(float scaleRadius, float scaleHeight) // FUNCTION: SHH 0x105cc900 // Pending comparison with the retail body. // FUNCTION: SHH360 0x825ad638
 {
 
 	ASSERT(m_owner->IsTypeOf(ICharacter::GetRTTI()));
@@ -862,14 +862,14 @@ float scripting::TScriptCharacter::CharacterBound_GetHeight() // FUNCTION: SHH 0
 	return m_owner->GetPrimaryBoundHeight();
 }
 
-float scripting::TScriptCharacter::CharacterBound_GetRadius() // FUNCTION: SHH 0x105ccec0 // Pending comparison with the retail body. // STUB: SHH360 0x825ada78
+float scripting::TScriptCharacter::CharacterBound_GetRadius() // FUNCTION: SHH 0x105ccec0 // Pending comparison with the retail body. // FUNCTION: SHH360 0x825ada78
 {
 
 	ASSERT(m_owner->IsTypeOf(ICharacter::GetRTTI()));
 	return m_owner->GetPrimaryBoundRadius();
 }
 
-void scripting::TScriptCharacter::CombatBound_Scale(float scaleRadius, float scaleHeight) // FUNCTION: SHH 0x105ccf50 // Pending comparison with the retail body. // STUB: SHH360 0x825adb00
+void scripting::TScriptCharacter::CombatBound_Scale(float scaleRadius, float scaleHeight) // FUNCTION: SHH 0x105ccf50 // Pending comparison with the retail body. // FUNCTION: SHH360 0x825adb00
 {
 
 	ASSERT(m_owner->IsTypeOf(ICharacter::GetRTTI()));

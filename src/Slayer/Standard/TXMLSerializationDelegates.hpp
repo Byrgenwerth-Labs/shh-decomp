@@ -494,7 +494,7 @@ inline void XML_SerializationDelegate<TMatrix4>(TMatrix4& matrix, TXMLPropertyFo
 
 
 
-inline void TBounds::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x103e0c70 // STUB: SHH360 0x8244ce30
+inline void TBounds::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: SHH 0x103e0c70 // FUNCTION: SHH360 0x8244ce30
 {
 	f.XML_Attr("Type", m_idsType);
 	if (m_idsType == TIDStringLiteral("Cylinder"))

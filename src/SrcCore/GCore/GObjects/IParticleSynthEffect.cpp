@@ -105,7 +105,7 @@ void TFXDataController::CopyTrait(unsigned int trait, TFXDataTrait* pTrait) // F
 }
 
 
-INSTANCE_IMPLEMENT(IParticleSynthEffect, IFXGroup) // FUNCTION: SHH 0x1073d5c0 // FUNCTION: SHH 0x1073d5d0 // FUNCTION: SHH 0x1073d5e0 // FUNCTION: SHH 0x1073d5f0 // FUNCTION: SHH 0x1073d600 // FUNCTION: SHH360 0x826b0728 // FUNCTION: SHH360 0x826b0738 // FUNCTION: SHH360 0x826b0748 // FUNCTION: SHH360 0x826b0750 // STUB: SHH360 0x826b0760
+INSTANCE_IMPLEMENT(IParticleSynthEffect, IFXGroup) // FUNCTION: SHH 0x1073d5c0 // FUNCTION: SHH 0x1073d5d0 // FUNCTION: SHH 0x1073d5e0 // FUNCTION: SHH 0x1073d5f0 // FUNCTION: SHH 0x1073d600 // FUNCTION: SHH360 0x826b0728 // FUNCTION: SHH360 0x826b0738 // FUNCTION: SHH360 0x826b0748 // FUNCTION: SHH360 0x826b0750 // FUNCTION: SHH360 0x826b0760
 
 IParticleSynthEffect::IParticleSynthEffect() // FUNCTION: SHH 0x1073d640 // FUNCTION: SHH360 0x826b1d90
 	: m_ghostWhenInactive(true),
@@ -251,7 +251,7 @@ void IParticleSynthEffect::InitInLevel() // FUNCTION: SHH 0x1073e4a0 // The pare
 	IObject::InitInLevel();
 }
 
-bool IParticleSynthEffect::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x1073e6a0 // Watch labels and their temporary lifetimes await byte verification. // STUB: SHH360 0x826b2b98
+bool IParticleSynthEffect::GetDebugWatchInfo(TArray<TWatchText>& dList, unsigned int mode, TVector& worldOrigin) // FUNCTION: SHH 0x1073e6a0 // Watch labels and their temporary lifetimes await byte verification. // FUNCTION: SHH360 0x826b2b98
 {
 	IFXGroup::GetDebugWatchInfo(dList, mode, worldOrigin);
 
@@ -471,6 +471,6 @@ void IParticleSynthEffect::Mtx_SetWorld(const TMatrix4& input, bool bUpdateRigid
 // FUNCTION: SHH 0x10740b50 ?CreateInstance@?$TScriptDefTemplate@UIParticleSynthEffect@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x826b0ae0
 // FUNCTION: SHH 0x10740cd0 ?GetTypeInfo@?$TScriptDefTemplate@UIParticleSynthEffect@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x826b1350
 // FUNCTION: SHH 0x10740d00 ?CreateDefaultInstance@?$TScriptDefTemplate@UIParticleSynthEffect@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x826b2458
-// FUNCTION: SHH 0x10740ea0 ??_G?$TScriptDefTemplate@UIParticleSynthEffect@@@@UAEPAXI@Z // STUB: SHH360 0x826b0bb8
+// FUNCTION: SHH 0x10740ea0 ??_G?$TScriptDefTemplate@UIParticleSynthEffect@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826b0bb8
 
 template TFXGroupTemplate* TResource<TFXGroupTemplate>::operator->();

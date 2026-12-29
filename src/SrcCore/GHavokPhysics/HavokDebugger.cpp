@@ -618,7 +618,7 @@ void TVisualDebugger::Render(int flags) // FUNCTION: SHH 0x10f88d00 // STUB: SHH
 
 
 
-void PrintMonitors(hkMonitorStreamAnalyzer::Node* node, int depth, hkMonitorStreamAnalyzer::Node* activeNode, TVector2& offset, const TRectangle& rect, const TVector2& textExtent, void* hDbgWnd) // FUNCTION: SHH 0x10f89d20 // STUB: SHH360 0x829b8980
+void PrintMonitors(hkMonitorStreamAnalyzer::Node* node, int depth, hkMonitorStreamAnalyzer::Node* activeNode, TVector2& offset, const TRectangle& rect, const TVector2& textExtent, void* hDbgWnd) // FUNCTION: SHH 0x10f89d20 // FUNCTION: SHH360 0x829b8980
 {
 	if (depth != 0)
 	{
@@ -854,7 +854,7 @@ template void TArray<physics::TRenderPrim>::OnHeapReset();
 template int TArray<physics::TRenderPrim>::Add(physics::TRenderPrim const&);
 // FUNCTION: SHH 0x10f8c8e0 ?At@?$TArray@UTRenderPrim@physics@@@@QAEAAUTRenderPrim@physics@@H@Z // FUNCTION: SHH360 0x829b8440
 template physics::TRenderPrim& TArray<physics::TRenderPrim>::At(int);
-// FUNCTION: SHH 0x10f8c9d0 ?Expand@?$TArray@UTRenderPrim@physics@@@@AAEXH@Z // STUB: SHH360 0x829b9eb8
+// FUNCTION: SHH 0x10f8c9d0 ?Expand@?$TArray@UTRenderPrim@physics@@@@AAEXH@Z // FUNCTION: SHH360 0x829b9eb8
 template void TArray<physics::TRenderPrim>::Expand(int);
 // FUNCTION: SHH 0x10f8ca70 ?MoveToNewBuffer@?$TArray@UTRenderPrim@physics@@@@AAEXXZ // FUNCTION: SHH360 0x829b9908
 template void TArray<physics::TRenderPrim>::MoveToNewBuffer();

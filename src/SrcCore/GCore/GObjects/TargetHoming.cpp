@@ -170,7 +170,7 @@ void TTargetHomer::Initialize(float rotationOffset) // FUNCTION: SHH 0x106ecbc0 
 
 }
 
-void TTargetHomer::ApplyMovement(const TVector& movement, const TVector& facing, const TRotation& rotation) // FUNCTION: SHH 0x106ed1b0 // STUB: SHH360 0x82674ea8
+void TTargetHomer::ApplyMovement(const TVector& movement, const TVector& facing, const TRotation& rotation) // FUNCTION: SHH 0x106ed1b0 // FUNCTION: SHH360 0x82674ea8
 {
 	const TRotation* pRot = NULL;
 	if (rotation.angle != 0.0)

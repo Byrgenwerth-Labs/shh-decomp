@@ -66,7 +66,7 @@ TAIMovementControllerFormationBase::~TAIMovementControllerFormationBase() // FUN
 
 
 
-bool TAIMovementControllerFormationBase::Initialize(TAI* pAI, const TMovementControllerEntry& xmlData, TAIMovement* pMovement) // FUNCTION: SHH 0x10e07190 // STUB: SHH360 0x82b154a0
+bool TAIMovementControllerFormationBase::Initialize(TAI* pAI, const TMovementControllerEntry& xmlData, TAIMovement* pMovement) // FUNCTION: SHH 0x10e07190 // FUNCTION: SHH360 0x82b154a0
 {
 	if (!Parent::Initialize(pAI, xmlData, pMovement))
 		return false;
@@ -211,7 +211,7 @@ bool TAIMovementControllerFormationBase::GetOccupiedSector(unsigned int hAI, sho
 	return false;
 }
 
-unsigned int TAIMovementControllerFormationBase::Evaluate(bool bControllersBypassed) // FUNCTION: SHH 0x10e07610 // STUB: SHH360 0x82b165b0
+unsigned int TAIMovementControllerFormationBase::Evaluate(bool bControllersBypassed) // FUNCTION: SHH 0x10e07610 // FUNCTION: SHH360 0x82b165b0
 {
 	TAISquad* pCurrentSquad = m_pAI->GetCurrentSquad();
 	if (!pCurrentSquad || pCurrentSquad->GetNumSquadMembers() <= 1)

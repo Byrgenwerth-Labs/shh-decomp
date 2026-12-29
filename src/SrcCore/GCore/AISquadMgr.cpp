@@ -539,7 +539,7 @@ template int TArray<TAISquad*>::Add(TAISquad* const&);
 template TAISquad*& TArray<TAISquad*>::At(int);
 // FUNCTION: SHH 0x106e5260 ?At@?$TArray@PAUTAISquad@@@@QBEABQAUTAISquad@@H@Z // FUNCTION: SHH360 0x8266f908
 template TAISquad* const& TArray<TAISquad*>::At(int)const ;
-// FUNCTION: SHH 0x106e5350 ?Expand@?$TArray@PAUTAISquad@@@@AAEXH@Z // STUB: SHH360 0x82670198
+// FUNCTION: SHH 0x106e5350 ?Expand@?$TArray@PAUTAISquad@@@@AAEXH@Z // FUNCTION: SHH360 0x82670198
 template void TArray<TAISquad*>::Expand(int);
 // FUNCTION: SHH 0x106e53f0 ?MoveToNewBuffer@?$TArray@PAUTAISquad@@@@AAEXXZ // FUNCTION: SHH360 0x8266fe98
 template void TArray<TAISquad*>::MoveToNewBuffer();

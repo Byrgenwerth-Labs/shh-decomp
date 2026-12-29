@@ -6,7 +6,7 @@
 #include "RndVisualHint_AddLight.h"
 #include "RndVisualHint_RainSplash.h"
 #define RndThreadBufferIndex() 0
-void TRndVisualHintManager::Init() // FUNCTION: SHH 0x11159f70 // STUB: SHH360 0x82973d30
+void TRndVisualHintManager::Init() // FUNCTION: SHH 0x11159f70 // FUNCTION: SHH360 0x82973d30
 {
 	for (int i = 0; i < RND_VISUALHINT_THREAD_BUFFER_COUNT; ++i)
 	{

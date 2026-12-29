@@ -2,7 +2,7 @@
 #include "StdArchive.h"
 
 
-TColorModel::TColorModel() // FUNCTION: SHH 0x100be030 // STUB: SHH360 0x82c185e8
+TColorModel::TColorModel() // FUNCTION: SHH 0x100be030 // FUNCTION: SHH360 0x82c185e8
 {
 	Clear(TColor::White());
 }
@@ -53,7 +53,7 @@ void TColorModel::Set(const TRGBA& aColor) // FUNCTION: SHH 0x100be280 // FUNCTI
 	Clear(TColor(aColor));
 }
 
-void TColorModel::Clear(const TColor& aColor) // FUNCTION: SHH 0x100be2b0 // STUB: SHH360 0x82c18128
+void TColorModel::Clear(const TColor& aColor) // FUNCTION: SHH 0x100be2b0 // FUNCTION: SHH360 0x82c18128
 {
 	m_nCount = 1;
 	m_aColorList[0] = aColor;
@@ -64,7 +64,7 @@ void TColorModel::Clear(const TColor& aColor) // FUNCTION: SHH 0x100be2b0 // STU
 
 }
 
-bool TColorModel::Add(const TColor& rgbColor, const unsigned char aPos) // FUNCTION: SHH 0x100be310 // STUB: SHH360 0x82c181d8
+bool TColorModel::Add(const TColor& rgbColor, const unsigned char aPos) // FUNCTION: SHH 0x100be310 // FUNCTION: SHH360 0x82c181d8
 {
 	// The original reports failure even after inserting the color.
 	bool bSuccess = false;
@@ -99,7 +99,7 @@ bool TColorModel::Add(const TColor& rgbColor, const unsigned char aPos) // FUNCT
 
 }
 
-bool TColorModel::Delete(int nIndex) // FUNCTION: SHH 0x100be3e0 // STUB: SHH360 0x82c182d0
+bool TColorModel::Delete(int nIndex) // FUNCTION: SHH 0x100be3e0 // FUNCTION: SHH360 0x82c182d0
 {
 	// The original leaves m_nCount unchanged after shifting the colors.
 	bool bSuccess = false;
@@ -125,7 +125,7 @@ bool TColorModel::Get(int nIndex, TColor& aColor) const // FUNCTION: SHH 0x100be
 	return bSuccess;
 }
 
-bool TColorModel::GetAt(unsigned char aPos, TColor& aColor) const // FUNCTION: SHH 0x100be490 // STUB: SHH360 0x82c183a0
+bool TColorModel::GetAt(unsigned char aPos, TColor& aColor) const // FUNCTION: SHH 0x100be490 // FUNCTION: SHH360 0x82c183a0
 {
 	bool bSuccess = false;
 	for (int i = 0; i < m_nCount; ++i)
@@ -140,7 +140,7 @@ bool TColorModel::GetAt(unsigned char aPos, TColor& aColor) const // FUNCTION: S
 	return bSuccess;
 }
 
-bool TColorModel::CanAdd(unsigned char nIndex) // FUNCTION: SHH 0x100be4f0 // STUB: SHH360 0x82c18410
+bool TColorModel::CanAdd(unsigned char nIndex) // FUNCTION: SHH 0x100be4f0 // FUNCTION: SHH360 0x82c18410
 {
 	bool bSuccess = true;
 	for (int i = 0; i < m_nCount; ++i)
@@ -154,7 +154,7 @@ bool TColorModel::CanAdd(unsigned char nIndex) // FUNCTION: SHH 0x100be4f0 // ST
 }
 
 
-bool TColorModel::GetColorAt(float fPosition, TRGBA& rgbColor) // FUNCTION: SHH 0x100be540 // STUB: SHH360 0x82c18700
+bool TColorModel::GetColorAt(float fPosition, TRGBA& rgbColor) // FUNCTION: SHH 0x100be540 // FUNCTION: SHH360 0x82c18700
 {
 	struct TInline
 	{

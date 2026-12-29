@@ -149,7 +149,7 @@ void TAIEvents::HandleEvent(int eEvent, void* pScriptData) // FUNCTION: SHH 0x10
 
 
 
-void TAIEvents::ApplyConfidenceEffects(const TAIEventDef& eventDef) // FUNCTION: SHH 0x105f6ec0 // STUB: SHH360 0x825ca2c0
+void TAIEvents::ApplyConfidenceEffects(const TAIEventDef& eventDef) // FUNCTION: SHH 0x105f6ec0 // FUNCTION: SHH360 0x825ca2c0
 {
 
 
@@ -659,7 +659,7 @@ template TProperty_GroupList<TAIConditionProps>* rtti_cast<TProperty_GroupList<T
 template TProperty_GroupList<TAITriggerBase>* rtti_cast<TProperty_GroupList<TAITriggerBase> >(TRTTI*);
 // FUNCTION: SHH 0x105fc9d0 ?Erase@?$TArray@UTAIEventHandler@@@@QAEXPAUTAIEventHandler@@0@Z // FUNCTION: SHH360 0x825ce810
 template void TArray<TAIEventHandler>::Erase(TAIEventHandler*, TAIEventHandler*);
-// FUNCTION: SHH 0x105fcac0 ?Expand@?$TArray@UTAIEventHandler@@@@AAEXH@Z // STUB: SHH360 0x825cedb0
+// FUNCTION: SHH 0x105fcac0 ?Expand@?$TArray@UTAIEventHandler@@@@AAEXH@Z // FUNCTION: SHH360 0x825cedb0
 template void TArray<TAIEventHandler>::Expand(int);
 // FUNCTION: SHH 0x105fcb60 ?MoveToNewBuffer@?$TArray@UTAIEventHandler@@@@AAEXXZ // FUNCTION: SHH360 0x825cebd0
 template void TArray<TAIEventHandler>::MoveToNewBuffer();
@@ -671,7 +671,7 @@ template void TArray<TAITriggerBase>::Reset();
 template void TArray<TAITriggerBase>::Add(TArray<TAITriggerBase> const&);
 // FUNCTION: SHH 0x105fce30 ?Erase@?$TArray@UTAITriggerBase@@@@QAEXPAUTAITriggerBase@@0@Z // FUNCTION: SHH360 0x825c9df0
 template void TArray<TAITriggerBase>::Erase(TAITriggerBase*, TAITriggerBase*);
-// FUNCTION: SHH 0x105fcfa0 ?Expand@?$TArray@UTAITriggerBase@@@@AAEXH@Z // STUB: SHH360 0x825cc378
+// FUNCTION: SHH 0x105fcfa0 ?Expand@?$TArray@UTAITriggerBase@@@@AAEXH@Z // FUNCTION: SHH360 0x825cc378
 template void TArray<TAITriggerBase>::Expand(int);
 // FUNCTION: SHH 0x105fd040 ?MoveToNewBuffer@?$TArray@UTAITriggerBase@@@@AAEXXZ // FUNCTION: SHH360 0x825cb070
 template void TArray<TAITriggerBase>::MoveToNewBuffer();
@@ -683,7 +683,7 @@ template void TArray<TAIConditionProps>::Reset();
 template void TArray<TAIConditionProps>::Add(TArray<TAIConditionProps> const&);
 // FUNCTION: SHH 0x105fd350 ?Erase@?$TArray@UTAIConditionProps@@@@QAEXPAUTAIConditionProps@@0@Z // FUNCTION: SHH360 0x825c9fb0
 template void TArray<TAIConditionProps>::Erase(TAIConditionProps*, TAIConditionProps*);
-// FUNCTION: SHH 0x105fd490 ?Expand@?$TArray@UTAIConditionProps@@@@AAEXH@Z // STUB: SHH360 0x825cc420
+// FUNCTION: SHH 0x105fd490 ?Expand@?$TArray@UTAIConditionProps@@@@AAEXH@Z // FUNCTION: SHH360 0x825cc420
 template void TArray<TAIConditionProps>::Expand(int);
 // FUNCTION: SHH 0x105fd530 ?MoveToNewBuffer@?$TArray@UTAIConditionProps@@@@AAEXXZ // FUNCTION: SHH360 0x825cb110
 template void TArray<TAIConditionProps>::MoveToNewBuffer();

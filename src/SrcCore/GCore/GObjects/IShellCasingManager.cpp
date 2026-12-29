@@ -14,7 +14,7 @@
 // include: c:\slayer\pc\slayer\stdglobal
 
 
-void TShellCasing::Init(int ndxInCasingsArray, TResource<TRndModel>& pModelTemplate, const TMatrix4& startMtx, const TVector& startLinVel, const TVector& startAngVel, float cylRadius, float cylHeight, float stopTime, float deathTime, float mass, float friction, float angularDamping, float linearDamping, const TString& sfxName, float minVelForSfx, float restitution) // FUNCTION: SHH 0x1023af60 // STUB: SHH360 0x823358a0
+void TShellCasing::Init(int ndxInCasingsArray, TResource<TRndModel>& pModelTemplate, const TMatrix4& startMtx, const TVector& startLinVel, const TVector& startAngVel, float cylRadius, float cylHeight, float stopTime, float deathTime, float mass, float friction, float angularDamping, float linearDamping, const TString& sfxName, float minVelForSfx, float restitution) // FUNCTION: SHH 0x1023af60 // FUNCTION: SHH360 0x823358a0
 {
 
 	m_ndxInCasingsArray = ndxInCasingsArray;
@@ -120,7 +120,7 @@ void TShellCasing::OnBump(const TEventParams_Bump& params, int ndxInCasingsArray
 	}
 }
 
-INSTANCE_IMPLEMENT(IShellCasingManager, IEntity) // FUNCTION: SHH 0x1023b530 // FUNCTION: SHH 0x1023b540 // FUNCTION: SHH 0x1023b550 // FUNCTION: SHH 0x1023b560 // FUNCTION: SHH 0x1023b570 // FUNCTION: SHH360 0x82334e00 // FUNCTION: SHH360 0x82334e10 // FUNCTION: SHH360 0x82334e20 // FUNCTION: SHH360 0x82334e28 // STUB: SHH360 0x82334e38
+INSTANCE_IMPLEMENT(IShellCasingManager, IEntity) // FUNCTION: SHH 0x1023b530 // FUNCTION: SHH 0x1023b540 // FUNCTION: SHH 0x1023b550 // FUNCTION: SHH 0x1023b560 // FUNCTION: SHH 0x1023b570 // FUNCTION: SHH360 0x82334e00 // FUNCTION: SHH360 0x82334e10 // FUNCTION: SHH360 0x82334e20 // FUNCTION: SHH360 0x82334e28 // FUNCTION: SHH360 0x82334e38
 
 
 IShellCasingManager::IShellCasingManager() // FUNCTION: SHH 0x1023b5b0 // FUNCTION: SHH360 0x82335618
@@ -240,7 +240,7 @@ void IShellCasingManager::CreateShellCasing(TResource<TRndModel>& pModelTemplate
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1023bd70 ??1TRigidBodyProps@physics@@QAE@XZ // FUNCTION: SHH360 0x82334d58
 // FUNCTION: SHH 0x1023c300 ??_EIShellCasingManager@@UAEPAXI@Z // FUNCTION: SHH360 0x823356b8
-// FUNCTION: SHH 0x1023c930 ??_E?$TScriptDefTemplate@UIShellCasingManager@@@@UAEPAXI@Z // STUB: SHH360 0x82335080
+// FUNCTION: SHH 0x1023c930 ??_E?$TScriptDefTemplate@UIShellCasingManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82335080
 
 
 void TMatrix3::RetrieveScale(TVector* pDst) const { pDst->x = rx.Length(); pDst->y = ry.Length(); pDst->z = rz.Length(); } // FUNCTION: SHH 0x1023c100 // FUNCTION: SHH360 0x82334b88

@@ -383,10 +383,10 @@ void xml::DestroySaxParser(TSaxParserInterface* pParser) // FUNCTION: SHH 0x10ca
 // FUNCTION: SHH 0x10cb0d90 ?OnHeapReset@?$TArray@UTNameValue@xml@@@@UAEXXZ // FUNCTION: SHH360 0x82c41470
 // FUNCTION: SHH 0x10cb0e60 ?Add@?$TArray@UTNameValue@xml@@@@QAEHABUTNameValue@xml@@@Z // FUNCTION: SHH360 0x82c41dc0
 // FUNCTION: SHH 0x10cb1120 ?SetAllocLength@?$TArray@UTXMLAttribute@@@@QAEXH@Z // FUNCTION: SHH360 0x82c41550
-// FUNCTION: SHH 0x10cb1370 ?Expand@?$TArray@UTXMLAttribute@@@@AAEXH@Z // STUB: SHH360 0x82c416b8
+// FUNCTION: SHH 0x10cb1370 ?Expand@?$TArray@UTXMLAttribute@@@@AAEXH@Z // FUNCTION: SHH360 0x82c416b8
 // FUNCTION: SHH 0x10cb1410 ?MoveToNewBuffer@?$TArray@UTXMLAttribute@@@@AAEXXZ // FUNCTION: SHH360 0x82c41760
 // FUNCTION: SHH 0x10cb1500 ?At@?$TArray@UTNameValue@xml@@@@QBEABUTNameValue@xml@@H@Z // FUNCTION: SHH360 0x82c406d0
-// FUNCTION: SHH 0x10cb15f0 ?Expand@?$TArray@UTNameValue@xml@@@@AAEXH@Z // STUB: SHH360 0x82c41cb8
+// FUNCTION: SHH 0x10cb15f0 ?Expand@?$TArray@UTNameValue@xml@@@@AAEXH@Z // FUNCTION: SHH360 0x82c41cb8
 // FUNCTION: SHH 0x10cb1690 ?MoveToNewBuffer@?$TArray@UTNameValue@xml@@@@AAEXXZ // FUNCTION: SHH360 0x82c41810
 // FUNCTION: SHH 0x10cb1710 ??$Destroy@PAUTNameValue@xml@@@opt@@YAXPAUTNameValue@xml@@0@Z // FUNCTION: SHH360 0x82c41140
 // FUNCTION: SHH 0x10cb17c0 ?Erase@?$TArray@UTXMLAttribute@@@@QAEXPAUTXMLAttribute@@0@Z // FUNCTION: SHH360 0x82c40d58

@@ -17,11 +17,11 @@ TArray<const char*> g_FontNameMessages;
 #include "../../GMesh/GMAttachment.h"
 #include "StdTimer.h"
 #include "XMLDataLoader.hpp"
-INSTANCE_IMPLEMENT(ICustomTextManager, IEntity) // FUNCTION: SHH 0x10284970 // FUNCTION: SHH 0x10284980 // FUNCTION: SHH 0x10284990 // FUNCTION: SHH 0x102849a0 // FUNCTION: SHH 0x102849b0 // FUNCTION: SHH360 0x8236d630 // FUNCTION: SHH360 0x8236d640 // FUNCTION: SHH360 0x8236d650 // FUNCTION: SHH360 0x8236d658 // STUB: SHH360 0x8236d668
+INSTANCE_IMPLEMENT(ICustomTextManager, IEntity) // FUNCTION: SHH 0x10284970 // FUNCTION: SHH 0x10284980 // FUNCTION: SHH 0x10284990 // FUNCTION: SHH 0x102849a0 // FUNCTION: SHH 0x102849b0 // FUNCTION: SHH360 0x8236d630 // FUNCTION: SHH360 0x8236d640 // FUNCTION: SHH360 0x8236d650 // FUNCTION: SHH360 0x8236d658 // FUNCTION: SHH360 0x8236d668
 #include "../../../Slayer/Engine/eGraphics/Geometry/RndIMM.h"
 
 
-INSTANCE_IMPLEMENT(ICustomTextPoint, IPoint) // FUNCTION: SHH 0x102849f0 // FUNCTION: SHH 0x10284a00 // FUNCTION: SHH 0x10284a10 // FUNCTION: SHH 0x10284a20 // FUNCTION: SHH 0x10284a30 // FUNCTION: SHH360 0x8236d6a0 // FUNCTION: SHH360 0x8236d6b0 // FUNCTION: SHH360 0x8236d6c0 // FUNCTION: SHH360 0x8236d6c8 // STUB: SHH360 0x8236d6d8
+INSTANCE_IMPLEMENT(ICustomTextPoint, IPoint) // FUNCTION: SHH 0x102849f0 // FUNCTION: SHH 0x10284a00 // FUNCTION: SHH 0x10284a10 // FUNCTION: SHH 0x10284a20 // FUNCTION: SHH 0x10284a30 // FUNCTION: SHH360 0x8236d6a0 // FUNCTION: SHH360 0x8236d6b0 // FUNCTION: SHH360 0x8236d6c0 // FUNCTION: SHH360 0x8236d6c8 // FUNCTION: SHH360 0x8236d6d8
 
 #include "../../../Slayer/Engine/eGraphics/particles/RndParticleInterface.h"
 
@@ -427,7 +427,7 @@ ICustomTextPoint::ICustomTextPoint() // FUNCTION: SHH 0x10285b50 // FUNCTION: SH
 	m_bManaged = true;
 }
 
-void ICustomTextPoint::PreCache() // FUNCTION: SHH 0x10285cc0 // STUB: SHH360 0x8236d708
+void ICustomTextPoint::PreCache() // FUNCTION: SHH 0x10285cc0 // FUNCTION: SHH360 0x8236d708
 {
 
 	ICustomTextManager::GetSingleton()->PreCache();
@@ -964,8 +964,8 @@ void ICustomTextManager::LoadFontData() // FUNCTION: SHH 0x10287540 // FUNCTION:
 // FUNCTION: SHH 0x10292800 ??0TXMLCharacter@@QAE@ABU0@@Z // FUNCTION: SHH360 0x8236e7b8
 // FUNCTION: SHH 0x10293430 ??4TFontData@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x82374fb0
 // FUNCTION: SHH 0x102934e0 ??4TXMLCharacter@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x8236e930
-// FUNCTION: SHH 0x10294d70 ??_E?$TScriptDefTemplate@UICustomTextManager@@@@UAEPAXI@Z // STUB: SHH360 0x8236da30
-// FUNCTION: SHH 0x10295110 ??_G?$TScriptDefTemplate@UICustomTextPoint@@@@UAEPAXI@Z // STUB: SHH360 0x8236da80
+// FUNCTION: SHH 0x10294d70 ??_E?$TScriptDefTemplate@UICustomTextManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8236da30
+// FUNCTION: SHH 0x10295110 ??_G?$TScriptDefTemplate@UICustomTextPoint@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8236da80
 
 // FUNCTION: SHH 0x10288df0 ??0?$TArray@UTFontTextureData@@@@QAE@XZ // FUNCTION: SHH360 0x8236db58
 template TArray<TFontTextureData>::TArray();
@@ -1021,7 +1021,7 @@ template void TArray<TXMLFontGroup>::OnHeapReset();
 template TArray<TFontTextureData>::TArray(TArray<TFontTextureData> const&);
 // FUNCTION: SHH 0x1028b840 ?At@?$TArray@UTFontTextureData@@@@QAEAAUTFontTextureData@@H@Z // FUNCTION: SHH360 0x8236df08
 template TFontTextureData& TArray<TFontTextureData>::At(int);
-// FUNCTION: SHH 0x1028b930 ?Expand@?$TArray@UTFontTextureData@@@@AAEXH@Z // STUB: SHH360 0x82372568
+// FUNCTION: SHH 0x1028b930 ?Expand@?$TArray@UTFontTextureData@@@@AAEXH@Z // FUNCTION: SHH360 0x82372568
 template void TArray<TFontTextureData>::Expand(int);
 // FUNCTION: SHH 0x1028b9d0 ?MoveToNewBuffer@?$TArray@UTFontTextureData@@@@AAEXXZ // FUNCTION: SHH360 0x82371eb0
 template void TArray<TFontTextureData>::MoveToNewBuffer();
@@ -1031,13 +1031,13 @@ template void opt::Destroy<TFontTextureData*>(TFontTextureData*, TFontTextureDat
 template TArray<TCharacterTextureData>::TArray(TArray<TCharacterTextureData> const&);
 // FUNCTION: SHH 0x1028bbc0 ?At@?$TArray@UTCharacterTextureData@@@@QAEAAUTCharacterTextureData@@H@Z // FUNCTION: SHH360 0x8236dfb0
 template TCharacterTextureData& TArray<TCharacterTextureData>::At(int);
-// FUNCTION: SHH 0x1028bcb0 ?Expand@?$TArray@UTCharacterTextureData@@@@AAEXH@Z // STUB: SHH360 0x82373408
+// FUNCTION: SHH 0x1028bcb0 ?Expand@?$TArray@UTCharacterTextureData@@@@AAEXH@Z // FUNCTION: SHH360 0x82373408
 template void TArray<TCharacterTextureData>::Expand(int);
 // FUNCTION: SHH 0x1028bd50 ?MoveToNewBuffer@?$TArray@UTCharacterTextureData@@@@AAEXXZ // FUNCTION: SHH360 0x82372610
 template void TArray<TCharacterTextureData>::MoveToNewBuffer();
 // FUNCTION: SHH 0x1028bdd0 ?At@?$TArray@UTCustomText@@@@QAEAAUTCustomText@@H@Z // FUNCTION: SHH360 0x8236e058
 template TCustomText& TArray<TCustomText>::At(int);
-// FUNCTION: SHH 0x1028bed0 ?Expand@?$TArray@UTCustomText@@@@AAEXH@Z // STUB: SHH360 0x823777b0
+// FUNCTION: SHH 0x1028bed0 ?Expand@?$TArray@UTCustomText@@@@AAEXH@Z // FUNCTION: SHH360 0x823777b0
 template void TArray<TCustomText>::Expand(int);
 // FUNCTION: SHH 0x1028bf70 ?MoveToNewBuffer@?$TArray@UTCustomText@@@@AAEXXZ // FUNCTION: SHH360 0x82377258
 template void TArray<TCustomText>::MoveToNewBuffer();
@@ -1045,7 +1045,7 @@ template void TArray<TCustomText>::MoveToNewBuffer();
 template void opt::Destroy<TCustomText*>(TCustomText*, TCustomText*);
 // FUNCTION: SHH 0x1028c050 ?At@?$TArray@UTFontData@@@@QAEAAUTFontData@@H@Z // FUNCTION: SHH360 0x8236e100
 template TFontData& TArray<TFontData>::At(int);
-// FUNCTION: SHH 0x1028c150 ?Expand@?$TArray@UTFontData@@@@AAEXH@Z // STUB: SHH360 0x823772e8
+// FUNCTION: SHH 0x1028c150 ?Expand@?$TArray@UTFontData@@@@AAEXH@Z // FUNCTION: SHH360 0x823772e8
 template void TArray<TFontData>::Expand(int);
 // FUNCTION: SHH 0x1028c1f0 ?MoveToNewBuffer@?$TArray@UTFontData@@@@AAEXXZ // FUNCTION: SHH360 0x82376ad0
 template void TArray<TFontData>::MoveToNewBuffer();
@@ -1167,7 +1167,7 @@ template TArray<TXMLFontTexture>::TArray(TArray<TXMLFontTexture> const&);
 template void TArray<TXMLFontGroup>::Erase(TXMLFontGroup*, TXMLFontGroup*);
 // FUNCTION: SHH 0x10290800 ?SetAllocLength@?$TArray@UTXMLFontGroup@@@@QAEXH@Z // FUNCTION: SHH360 0x82378b00
 template void TArray<TXMLFontGroup>::SetAllocLength(int);
-// FUNCTION: SHH 0x10290970 ?Expand@?$TArray@UTXMLFontGroup@@@@AAEXH@Z // STUB: SHH360 0x82378c20
+// FUNCTION: SHH 0x10290970 ?Expand@?$TArray@UTXMLFontGroup@@@@AAEXH@Z // FUNCTION: SHH360 0x82378c20
 template void TArray<TXMLFontGroup>::Expand(int);
 // FUNCTION: SHH 0x10290ce0 ??$XML_ElementList@UTXMLFontGroup@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLFontGroup@@@@H@Z // FUNCTION: SHH360 0x82379130
 template void TXMLPropertyTextStreamReader::XML_ElementList<TXMLFontGroup>(TXMLPropertyFormatter&, char const*, TArray<TXMLFontGroup>&, int);
@@ -1177,17 +1177,17 @@ template void TXMLPropertyTextStreamReader::XML_ElementList<TXMLFontTexture>(TXM
 template void TXMLPropertyTextStreamReader::XML_ElementList<TXMLCharacter>(TXMLPropertyFormatter&, char const*, TArray<TXMLCharacter>&, int);
 // FUNCTION: SHH 0x10291670 ??$XML_ElementList@UTXMLCharacter@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLCharacter@@@@H@Z // FUNCTION: SHH360 0x823755f8
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TXMLCharacter>(TXMLPropertyFormatter&, char const*, TArray<TXMLCharacter>&, int);
-// FUNCTION: SHH 0x10291790 ??$XML_ElementList@UTXMLCharacter@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLCharacter@@@@H@Z // STUB: SHH360 0x82375718
+// FUNCTION: SHH 0x10291790 ??$XML_ElementList@UTXMLCharacter@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLCharacter@@@@H@Z // FUNCTION: SHH360 0x82375718
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TXMLCharacter>(TXMLPropertyFormatter&, char const*, TArray<TXMLCharacter>&, int);
 // FUNCTION: SHH 0x10291960 ??$XML_ElementList@UTXMLFontTexture@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLFontTexture@@@@H@Z // FUNCTION: SHH360 0x82377390
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TXMLFontTexture>(TXMLPropertyFormatter&, char const*, TArray<TXMLFontTexture>&, int);
-// FUNCTION: SHH 0x10291af0 ??$XML_ElementList@UTXMLFontTexture@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLFontTexture@@@@H@Z // STUB: SHH360 0x82376b60
+// FUNCTION: SHH 0x10291af0 ??$XML_ElementList@UTXMLFontTexture@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLFontTexture@@@@H@Z // FUNCTION: SHH360 0x82376b60
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TXMLFontTexture>(TXMLPropertyFormatter&, char const*, TArray<TXMLFontTexture>&, int);
 // FUNCTION: SHH 0x10291d10 ??$XML_ElementList@UTXMLFontTexture@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLFontTexture@@@@H@Z // FUNCTION: SHH360 0x82376d10
 template void TXMLPropertyBinaryStreamWriter::XML_ElementList<TXMLFontTexture>(TXMLPropertyFormatter&, char const*, TArray<TXMLFontTexture>&, int);
 // FUNCTION: SHH 0x10291de0 ??$XML_ElementList@UTXMLFontGroup@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLFontGroup@@@@H@Z // FUNCTION: SHH360 0x82378f70
 template void TXMLPropertyBinaryStreamReader::XML_ElementList<TXMLFontGroup>(TXMLPropertyFormatter&, char const*, TArray<TXMLFontGroup>&, int);
-// FUNCTION: SHH 0x10291f70 ??$XML_ElementList@UTXMLFontGroup@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLFontGroup@@@@H@Z // STUB: SHH360 0x823787e8
+// FUNCTION: SHH 0x10291f70 ??$XML_ElementList@UTXMLFontGroup@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLFontGroup@@@@H@Z // FUNCTION: SHH360 0x823787e8
 template void TXMLPropertyTextStreamWriter::XML_ElementList<TXMLFontGroup>(TXMLPropertyFormatter&, char const*, TArray<TXMLFontGroup>&, int);
 // FUNCTION: SHH 0x10292190 ??$XML_ElementList@UTXMLFontGroup@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTXMLFontGroup@@@@H@Z // FUNCTION: SHH360 0x82378998
 template void TXMLPropertyBinaryStreamWriter::XML_ElementList<TXMLFontGroup>(TXMLPropertyFormatter&, char const*, TArray<TXMLFontGroup>&, int);
@@ -1209,7 +1209,7 @@ template int TArray<TXMLCharacter>::Add(TXMLCharacter const&);
 template void TArray<TXMLCharacter>::Erase(TXMLCharacter*, TXMLCharacter*);
 // FUNCTION: SHH 0x10292be0 ?SetAllocLength@?$TArray@UTXMLCharacter@@@@QAEXH@Z // FUNCTION: SHH360 0x82372248
 template void TArray<TXMLCharacter>::SetAllocLength(int);
-// FUNCTION: SHH 0x10292d50 ?Expand@?$TArray@UTXMLCharacter@@@@AAEXH@Z // STUB: SHH360 0x82372368
+// FUNCTION: SHH 0x10292d50 ?Expand@?$TArray@UTXMLCharacter@@@@AAEXH@Z // FUNCTION: SHH360 0x82372368
 template void TArray<TXMLCharacter>::Expand(int);
 // FUNCTION: SHH 0x10292df0 ?Add@?$TArray@UTXMLFontTexture@@@@QAEHABUTXMLFontTexture@@@Z // FUNCTION: SHH360 0x82377130
 template int TArray<TXMLFontTexture>::Add(TXMLFontTexture const&);
@@ -1217,7 +1217,7 @@ template int TArray<TXMLFontTexture>::Add(TXMLFontTexture const&);
 template void TArray<TXMLFontTexture>::Erase(TXMLFontTexture*, TXMLFontTexture*);
 // FUNCTION: SHH 0x10293130 ?SetAllocLength@?$TArray@UTXMLFontTexture@@@@QAEXH@Z // FUNCTION: SHH360 0x823767a8
 template void TArray<TXMLFontTexture>::SetAllocLength(int);
-// FUNCTION: SHH 0x102932a0 ?Expand@?$TArray@UTXMLFontTexture@@@@AAEXH@Z // STUB: SHH360 0x823768c8
+// FUNCTION: SHH 0x102932a0 ?Expand@?$TArray@UTXMLFontTexture@@@@AAEXH@Z // FUNCTION: SHH360 0x823768c8
 template void TArray<TXMLFontTexture>::Expand(int);
 // FUNCTION: SHH 0x10293540 ??4?$TArray@UTFontTextureData@@@@QAEAAU0@ABU0@@Z // FUNCTION: SHH360 0x823743a8
 template TArray<TFontTextureData>& TArray<TFontTextureData>::operator=(TArray<TFontTextureData> const&);
@@ -1289,23 +1289,23 @@ template void TXMLPropertyTextStreamWriter::Serialize<TXMLFont>(TXMLPropertyForm
 template void* TXMLDataLoader::Res_DeserializeBinary<TXMLFont>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x1028d170 ??$Res_DeserializeText@UTXMLFont@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // STUB: SHH360 0x82379e20
 template void* TXMLDataLoader::Res_DeserializeText<TXMLFont>(TArchive&, int, TFileName const&, void*);
-// FUNCTION: SHH 0x1028f670 ??$XML_DeserializeBinary@UTXMLFont@@@TXMLPropertyArchiveHandler@@QAE_NAAUTXMLFont@@AAUTArchive@@@Z // STUB: SHH360 0x82379720
+// FUNCTION: SHH 0x1028f670 ??$XML_DeserializeBinary@UTXMLFont@@@TXMLPropertyArchiveHandler@@QAE_NAAUTXMLFont@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82379720
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TXMLFont>(TXMLFont&, TArchive&);
 // FUNCTION: SHH 0x1028f8d0 ??$XML_DeserializeText@UTXMLFont@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTXMLFont@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x82379d58
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TXMLFont>(char const*, TXMLFont&, TArchive&, int, TSaxParserInterface*);
 // FUNCTION: SHH 0x1028fa00 ??$XML_SerializeBinary@UTXMLFont@@@TXMLPropertyArchiveHandler@@QAE_NAAUTXMLFont@@AAUTArchive@@@Z // FUNCTION: SHH360 0x823798a8
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TXMLFont>(TXMLFont&, TArchive&);
-// FUNCTION: SHH 0x10290a10 ??$Serialize@UTXMLFont@@@TXMLPropertyFormatter@@AAEXPBDAAUTXMLFont@@AAUTArchive@@@Z // STUB: SHH360 0x82379548
+// FUNCTION: SHH 0x10290a10 ??$Serialize@UTXMLFont@@@TXMLPropertyFormatter@@AAEXPBDAAUTXMLFont@@AAUTArchive@@@Z // FUNCTION: SHH360 0x82379548
 template void TXMLPropertyFormatter::Serialize<TXMLFont>(char const*, TXMLFont&, TArchive&);
-// FUNCTION: SHH 0x10290b70 ??$XML_ElementList@UTXMLFontGroup@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTXMLFontGroup@@@@H@Z // STUB: SHH360 0x823792e8
+// FUNCTION: SHH 0x10290b70 ??$XML_ElementList@UTXMLFontGroup@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTXMLFontGroup@@@@H@Z // FUNCTION: SHH360 0x823792e8
 template void TXMLPropertyFormatter::XML_ElementList<TXMLFontGroup>(char const*, TArray<TXMLFontGroup>&, int);
-// FUNCTION: SHH 0x10290ee0 ??$XML_ElementList@UTXMLFontTexture@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTXMLFontTexture@@@@H@Z // STUB: SHH360 0x82377cb0
+// FUNCTION: SHH 0x10290ee0 ??$XML_ElementList@UTXMLFontTexture@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTXMLFontTexture@@@@H@Z // FUNCTION: SHH360 0x82377cb0
 template void TXMLPropertyFormatter::XML_ElementList<TXMLFontTexture>(char const*, TArray<TXMLFontTexture>&, int);
-// FUNCTION: SHH 0x10291250 ??$XML_ElementList@UTXMLCharacter@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTXMLCharacter@@@@H@Z // STUB: SHH360 0x82375e50
+// FUNCTION: SHH 0x10291250 ??$XML_ElementList@UTXMLCharacter@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTXMLCharacter@@@@H@Z // FUNCTION: SHH360 0x82375e50
 template void TXMLPropertyFormatter::XML_ElementList<TXMLCharacter>(char const*, TArray<TXMLCharacter>&, int);
-// FUNCTION: SHH 0x10293340 ??$XML_DeserializeText@UTXMLFont@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTXMLFont@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // STUB: SHH360 0x82379988
+// FUNCTION: SHH 0x10293340 ??$XML_DeserializeText@UTXMLFont@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTXMLFont@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // FUNCTION: SHH360 0x82379988
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TXMLFont>(char const*, TXMLFont&, TTextReader&, TSaxParserInterface*);
-// FUNCTION: SHH 0x102942a0 ??$Deserialize@UTXMLFont@@@TXMLPropertyFormatter@@AAEXPBDAAUTXMLFont@@PBUTXMLPropNodeLink@@@Z // STUB: SHH360 0x823795f0
+// FUNCTION: SHH 0x102942a0 ??$Deserialize@UTXMLFont@@@TXMLPropertyFormatter@@AAEXPBDAAUTXMLFont@@PBUTXMLPropNodeLink@@@Z // FUNCTION: SHH360 0x823795f0
 template void TXMLPropertyFormatter::Deserialize<TXMLFont>(char const*, TXMLFont&, TXMLPropNodeLink const*);
 // FUNCTION: SHH 0x1028a4f0 ??$XML_Deserialize@UTXMLFont@@@TXMLDataLoader@@SA_NPBDAAUTXMLFont@@ABUTFileName@@_N@Z // STUB: SHH360 0x82379f40
 template bool TXMLDataLoader::XML_Deserialize<TXMLFont>(const char*, TXMLFont&, const TFileName&, bool);

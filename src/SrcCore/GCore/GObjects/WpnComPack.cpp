@@ -36,7 +36,7 @@ TWeaponComponentPack::~TWeaponComponentPack() // FUNCTION: SHH 0x10466970 // FUN
 
 
 
-bool TWeaponComponentPack::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10466990 // STUB: SHH360 0x824bcec0
+bool TWeaponComponentPack::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x10466990 // FUNCTION: SHH360 0x824bcec0
 {
 	if (actionToFulfill == WEAPON_ACTION_PACK)
 	{

@@ -41,7 +41,7 @@ TWeaponComponentAttach::~TWeaponComponentAttach() // FUNCTION: SHH 0x1045ad30 //
 
 
 
-bool TWeaponComponentAttach::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x1045ad90 // STUB: SHH360 0x824b6858
+bool TWeaponComponentAttach::BeginAction(const int actionToFulfill, void* actionData) // FUNCTION: SHH 0x1045ad90 // FUNCTION: SHH360 0x824b6858
 {
 	if (actionToFulfill == WEAPON_ACTION_ATTACH)
 	{
@@ -144,7 +144,7 @@ void TWeaponComponentAttach::Tick(const TGTickParams& params) // FUNCTION: SHH 0
 
 }
 
-TMatrix4 TWeaponComponentAttach::UpdateHeldPosition() // FUNCTION: SHH 0x1045b050 // STUB: SHH360 0x824b6628
+TMatrix4 TWeaponComponentAttach::UpdateHeldPosition() // FUNCTION: SHH 0x1045b050 // FUNCTION: SHH360 0x824b6628
 {
 	TMatrix4 tmAdjustedForAttachment(GetOwner()->Mtx_GetWorld());
 	IObject* pOwner = GetOwner()->Owner();

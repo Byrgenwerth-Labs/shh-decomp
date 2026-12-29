@@ -14,7 +14,7 @@
 #include "../../Slayer/Standard/PC/StdMathMatrix_pc.hpp"
 
 
-INSTANCE_IMPLEMENT(IDeathCamAnimManager, IObject) // FUNCTION: SHH 0x10d32c90 // FUNCTION: SHH 0x10d32ca0 // FUNCTION: SHH 0x10d32cb0 // FUNCTION: SHH 0x10d32cc0 // FUNCTION: SHH 0x10d32cd0 // FUNCTION: SHH360 0x82a7f428 // FUNCTION: SHH360 0x82a7f438 // FUNCTION: SHH360 0x82a7f448 // FUNCTION: SHH360 0x82a7f450 // STUB: SHH360 0x82a7f460
+INSTANCE_IMPLEMENT(IDeathCamAnimManager, IObject) // FUNCTION: SHH 0x10d32c90 // FUNCTION: SHH 0x10d32ca0 // FUNCTION: SHH 0x10d32cb0 // FUNCTION: SHH 0x10d32cc0 // FUNCTION: SHH 0x10d32cd0 // FUNCTION: SHH360 0x82a7f428 // FUNCTION: SHH360 0x82a7f438 // FUNCTION: SHH360 0x82a7f448 // FUNCTION: SHH360 0x82a7f450 // FUNCTION: SHH360 0x82a7f460
 
 
 
@@ -196,7 +196,7 @@ TIDString L_GetAnimNameFromCharacter(ICharacter* lpCharacter) // FUNCTION: SHH 0
 {
 	return TIDStringLiteral(lpCharacter->m_script->GetPrimarySequence()->GetAnimName());
 }
-bool IDeathCamAnimManager::PlayAppropriateCam(ICharacter* pCharacter) // FUNCTION: SHH 0x10d33b40 // STUB: SHH360 0x82a802d8
+bool IDeathCamAnimManager::PlayAppropriateCam(ICharacter* pCharacter) // FUNCTION: SHH 0x10d33b40 // FUNCTION: SHH360 0x82a802d8
 {
 	TIDString idsAnim = L_GetAnimNameFromCharacter(pCharacter);
 	for (TDeathCamSpecification** ppSpec = m_dDeathCams.Begin(); ppSpec != m_dDeathCams.End(); ++ppSpec)
@@ -217,7 +217,7 @@ bool IDeathCamAnimManager::PlayAppropriateCam(ICharacter* pCharacter) // FUNCTIO
 // FUNCTION: SHH 0x10d34260 ?IsEditorType@IDeathCamAnimManager@@UBE_NXZ // FUNCTION: SHH360 0x82a806e8
 // FUNCTION: SHH 0x10d34270 ??_EIDeathCamAnimManager@@UAEPAXI@Z // FUNCTION: SHH360 0x82a80bd0
 // FUNCTION: SHH 0x10d342b0 ?Add@?$TArray@UTAvailableCamera@TDeathCamSpecification@@@@QAEHABUTAvailableCamera@TDeathCamSpecification@@@Z // FUNCTION: SHH360 0x82a80cc8
-// FUNCTION: SHH 0x10d34740 ?Expand@?$TArray@UTAvailableCamera@TDeathCamSpecification@@@@AAEXH@Z // STUB: SHH360 0x82a80c20
+// FUNCTION: SHH 0x10d34740 ?Expand@?$TArray@UTAvailableCamera@TDeathCamSpecification@@@@AAEXH@Z // FUNCTION: SHH360 0x82a80c20
 // FUNCTION: SHH 0x10d347e0 ?MoveToNewBuffer@?$TArray@UTAvailableCamera@TDeathCamSpecification@@@@AAEXXZ // FUNCTION: SHH360 0x82a809e8
 // FUNCTION: SHH 0x10d348c0 ?SetAllocLength@?$TArray@UTAvailableCamera@TDeathCamSpecification@@@@QAEXH@Z // FUNCTION: SHH360 0x82a80a88
 // FUNCTION: SHH 0x10d34af0 ?Allocate@?$TArray@UTAvailableCamera@TDeathCamSpecification@@@@CAPAUTAvailableCamera@TDeathCamSpecification@@H@Z // FUNCTION: SHH360 0x82a7f710
@@ -225,7 +225,7 @@ bool IDeathCamAnimManager::PlayAppropriateCam(ICharacter* pCharacter) // FUNCTIO
 // FUNCTION: SHH 0x10d34c40 ?CreateInstance@?$TScriptDefTemplate@UIDeathCamAnimManager@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82a7f528
 // FUNCTION: SHH 0x10d34dc0 ?GetTypeInfo@?$TScriptDefTemplate@UIDeathCamAnimManager@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82a7f870
 // FUNCTION: SHH 0x10d34df0 ?CreateDefaultInstance@?$TScriptDefTemplate@UIDeathCamAnimManager@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82a808f0
-// FUNCTION: SHH 0x10d34f90 ??_E?$TScriptDefTemplate@UIDeathCamAnimManager@@@@UAEPAXI@Z // STUB: SHH360 0x82a7f600
+// FUNCTION: SHH 0x10d34f90 ??_E?$TScriptDefTemplate@UIDeathCamAnimManager@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82a7f600
 
 template int TArray<TDeathCamSpecification::TAvailableCamera>::Add(const TDeathCamSpecification::TAvailableCamera&);
 template void TArray<TDeathCamSpecification::TAvailableCamera>::Expand(int);

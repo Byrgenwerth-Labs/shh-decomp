@@ -3,7 +3,7 @@
 #include "IWeapon.h"
 #include "TInstRenderData.h"
 #include "StdDynArray.hpp"
-INSTANCE_IMPLEMENT(IWeaponGlowControl, IEntity) // FUNCTION: SHH 0x1044da00 // FUNCTION: SHH 0x1044da10 // FUNCTION: SHH 0x1044da20 // FUNCTION: SHH 0x1044da30 // FUNCTION: SHH 0x1044da40 // FUNCTION: SHH360 0x824ad8c8 // FUNCTION: SHH360 0x824ad8d8 // FUNCTION: SHH360 0x824ad8e8 // FUNCTION: SHH360 0x824ad8f0 // STUB: SHH360 0x824ad900
+INSTANCE_IMPLEMENT(IWeaponGlowControl, IEntity) // FUNCTION: SHH 0x1044da00 // FUNCTION: SHH 0x1044da10 // FUNCTION: SHH 0x1044da20 // FUNCTION: SHH 0x1044da30 // FUNCTION: SHH 0x1044da40 // FUNCTION: SHH360 0x824ad8c8 // FUNCTION: SHH360 0x824ad8d8 // FUNCTION: SHH360 0x824ad8e8 // FUNCTION: SHH360 0x824ad8f0 // FUNCTION: SHH360 0x824ad900
 
 IWeaponGlowControl::IWeaponGlowControl() // FUNCTION: SHH 0x1044da80 // FUNCTION: SHH360 0x824adf58
 {
@@ -35,7 +35,7 @@ void IWeaponGlowControl::Prop_Serialize() // FUNCTION: SHH 0x1044dd80 // FUNCTIO
 }
 
 
-void IWeaponGlowControl::Trigger() // FUNCTION: SHH 0x1044ddd0 // STUB: SHH360 0x824ae300
+void IWeaponGlowControl::Trigger() // FUNCTION: SHH 0x1044ddd0 // FUNCTION: SHH360 0x824ae300
 {
 	if (m_dPickups.Length())
 	{
@@ -53,7 +53,7 @@ void IWeaponGlowControl::Trigger() // FUNCTION: SHH 0x1044ddd0 // STUB: SHH360 0
 }
 
 
-void IWeaponGlowControl::UnTrigger() // FUNCTION: SHH 0x1044df30 // STUB: SHH360 0x824add08
+void IWeaponGlowControl::UnTrigger() // FUNCTION: SHH 0x1044df30 // FUNCTION: SHH360 0x824add08
 {
 	if (m_dPickups.Length())
 	{
@@ -75,7 +75,7 @@ void IWeaponGlowControl::UnTrigger() // FUNCTION: SHH 0x1044df30 // STUB: SHH360
 // Compiler-generated in this object:
 // FUNCTION: SHH 0x1044e320 ??_GIWeaponGlowControl@@UAEPAXI@Z // FUNCTION: SHH360 0x824ae668
 // FUNCTION: SHH 0x1044e8b0 ??_G?$TArray@U?$IInstancePtr@UIWeapon@@@@@@UAEPAXI@Z
-// FUNCTION: SHH 0x1044ed30 ??_E?$TScriptDefTemplate@UIWeaponGlowControl@@@@UAEPAXI@Z // STUB: SHH360 0x824ada60
+// FUNCTION: SHH 0x1044ed30 ??_E?$TScriptDefTemplate@UIWeaponGlowControl@@@@UAEPAXI@Z // FUNCTION: SHH360 0x824ada60
 
 // FUNCTION: SHH 0x1044e3c0 ?Clear@?$TArray@_N@@QAEXXZ // FUNCTION: SHH360 0x824adc38
 // FUNCTION: SHH 0x1044e440 ??0?$TArray@U?$IInstancePtr@UIWeapon@@@@@@QAE@XZ // FUNCTION: SHH360 0x824adab0

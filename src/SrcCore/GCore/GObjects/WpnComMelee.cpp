@@ -115,7 +115,7 @@ bool TWeaponComponentMelee::BeginAction(const int actionToFulfill, void* actionD
 
 
 
-bool TWeaponComponentMelee::EndAction(const int actionToFinish) // FUNCTION: SHH 0x10460af0 // STUB: SHH360 0x824b9ca0
+bool TWeaponComponentMelee::EndAction(const int actionToFinish) // FUNCTION: SHH 0x10460af0 // FUNCTION: SHH360 0x824b9ca0
 {
 	if (actionToFinish == WEAPON_ACTION_MELEE)
 	{
@@ -749,9 +749,9 @@ void TWeaponAttackCapsule::XML_Serialize(TXMLPropertyFormatter& f) // FUNCTION: 
 	f.XML_Attr("ScaleRadiusOverride", m_scaleRadiusOverride);
 }
 
-// FUNCTION: SHH 0x10465480 ??$XML_EnumAttr@H@TXMLPropertyFormatter@@QAE_NPBDAAHPBQBD@Z // STUB: SHH360 0x824bbd58
+// FUNCTION: SHH 0x10465480 ??$XML_EnumAttr@H@TXMLPropertyFormatter@@QAE_NPBDAAHPBQBD@Z // FUNCTION: SHH360 0x824bbd58
 template bool TXMLPropertyFormatter::XML_EnumAttr<int>(char const*, int&, char const* const*);
-// FUNCTION: SHH 0x104655c0 ??$XML_Element@UTWeaponAttackCapsule@@@TXMLPropertyFormatter@@QAEXPBDAAUTWeaponAttackCapsule@@00@Z // STUB: SHH360 0x824bc180
+// FUNCTION: SHH 0x104655c0 ??$XML_Element@UTWeaponAttackCapsule@@@TXMLPropertyFormatter@@QAEXPBDAAUTWeaponAttackCapsule@@00@Z // FUNCTION: SHH360 0x824bc180
 template void TXMLPropertyFormatter::XML_Element<TWeaponAttackCapsule>(char const*, TWeaponAttackCapsule&, char const*, char const*);
 // FUNCTION: SHH 0x104657f0 ??$XML_EnumAttr@H@TXMLPropertyTextStreamReader@@QAE_NAAUTXMLPropertyFormatter@@PBDAAHPBQBD@Z // FUNCTION: SHH360 0x824ba150
 template bool TXMLPropertyTextStreamReader::XML_EnumAttr<int>(TXMLPropertyFormatter&, char const*, int&, char const* const*);

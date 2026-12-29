@@ -1097,7 +1097,7 @@ bool TGO::Object_DestroyAllOwned(IObject* pObject) // FUNCTION: SHH 0x102139a0 /
 }
 
 
-inline void TypeQuery_GetClassNames_Recursive(TArray<TString>& dOutput, TScriptDef* pRoot) // FUNCTION: SHH 0x1021bd40 // STUB: SHH360 0x8231e028
+inline void TypeQuery_GetClassNames_Recursive(TArray<TString>& dOutput, TScriptDef* pRoot) // FUNCTION: SHH 0x1021bd40 // FUNCTION: SHH360 0x8231e028
 {
 	if (!pRoot)
 		return;
@@ -1108,7 +1108,7 @@ inline void TypeQuery_GetClassNames_Recursive(TArray<TString>& dOutput, TScriptD
 	}
 }
 
-bool TGO::TypeQuery_GetClassNames(TArray<TString>& dList, TTypeInfoPrim idRoot, bool sortOutput) // FUNCTION: SHH 0x102139e0 // STUB: SHH360 0x8231e0a0
+bool TGO::TypeQuery_GetClassNames(TArray<TString>& dList, TTypeInfoPrim idRoot, bool sortOutput) // FUNCTION: SHH 0x102139e0 // FUNCTION: SHH360 0x8231e0a0
 {
 	TScriptDef* pDef = TInstanceManager::FindScriptDef(idRoot);
 	if (!pDef)
@@ -1914,14 +1914,14 @@ bool TGO::TestCollision_CylinderTrace(TCollision& coll, const TVector& p1, const
 
 
 
-IObject* TGO::GetObjectByName(const TIDString& name) // FUNCTION: SHH 0x10216290 // STUB: SHH360 0x8231a870
+IObject* TGO::GetObjectByName(const TIDString& name) // FUNCTION: SHH 0x10216290 // FUNCTION: SHH360 0x8231a870
 {
 	TArray<IObject*>& dObjects = gGame->m_pManagerObject->QueryObjects();
 	for (int i = 0, n = dObjects.Length(); i != n; ++i)
 		if (dObjects[i]->m_instanceName == name)
 			return dObjects.At(i);
 	return 0;
-}void TGO::GetObjectsByName(TArray<IObject *> dpObjects, const TArray<TIDString>& names) // FUNCTION: SHH 0x10216310 // STUB: SHH360 0x8231edd0
+}void TGO::GetObjectsByName(TArray<IObject *> dpObjects, const TArray<TIDString>& names) // FUNCTION: SHH 0x10216310 // FUNCTION: SHH360 0x8231edd0
 {
 	TArray<IObject *> dpAll;
 	List_GetAllObjects(dpAll);
@@ -2466,7 +2466,7 @@ void TGO::List_GetNearObject(TArray<IObject*>& dList, const TProximity& proximit
 
 
 
-void TGO::List_GetTypeNames(TArray<TString>& dName, TTypeInfoPrim runTimeId, bool includeSlayerOnlyInstances) // FUNCTION: SHH 0x10218630 // STUB: SHH360 0x8231ebd0
+void TGO::List_GetTypeNames(TArray<TString>& dName, TTypeInfoPrim runTimeId, bool includeSlayerOnlyInstances) // FUNCTION: SHH 0x10218630 // FUNCTION: SHH360 0x8231ebd0
 {
 	TScriptDef* pDef = TInstanceManager::FindScriptDef(runTimeId);
 	if (!pDef)
@@ -2488,7 +2488,7 @@ void TGO::List_GetTypeNames(TArray<TString>& dName, TTypeInfoPrim runTimeId, boo
 }
 
 
-void TGO::List_GetTypeNames(TArray<const char*>& dName, TTypeInfoPrim runTimeId, bool includeSlayerOnlyInstances) // FUNCTION: SHH 0x10218760 // STUB: SHH360 0x8231d8b8
+void TGO::List_GetTypeNames(TArray<const char*>& dName, TTypeInfoPrim runTimeId, bool includeSlayerOnlyInstances) // FUNCTION: SHH 0x10218760 // FUNCTION: SHH360 0x8231d8b8
 {
 	TScriptDef* pDef = TInstanceManager::FindScriptDef(runTimeId);
 	if (!pDef)
@@ -2756,7 +2756,7 @@ void TGO::SceneShutdown() // FUNCTION: SHH 0x10218c70 // FUNCTION: SHH360 0x8231
 
 
 
-void TGO::PostRender() // FUNCTION: SHH 0x10218c80 // STUB: SHH360 0x8231f158
+void TGO::PostRender() // FUNCTION: SHH 0x10218c80 // FUNCTION: SHH360 0x8231f158
 {
 	bool bDebugRender = false;
 	int countLine = (reinterpret_cast<unsigned char*>(&IStandard->base.pIF->pDynamicParams->drawDebug.dummyAlwaysLast) - reinterpret_cast<unsigned char*>(&IStandard->base.pIF->pDynamicParams->drawDebug)) + 1;
@@ -2913,13 +2913,13 @@ bool TGO::ParseXMLFile(const TFileName& xmlFileName, TSaxXMLHandlerInterface* pP
 // FUNCTION: SHH 0x1021cee0 ?Pop@?$TArray@PAUTScriptDef@@@@QAEPAUTScriptDef@@XZ // FUNCTION: SHH360 0x8231b478
 // FUNCTION: SHH 0x1021cf40 ?Remove@?$TArray@PAUTString@@@@QAE_NH@Z // FUNCTION: SHH360 0x8231ac60
 // FUNCTION: SHH 0x1021cfb0 ?Idx@?$TArray@PAUTString@@@@QBEHABQAUTString@@@Z // FUNCTION: SHH360 0x823181a0
-// FUNCTION: SHH 0x1021d010 ?Expand@?$TArray@PAUTString@@@@AAEXH@Z // STUB: SHH360 0x8231b4c0
+// FUNCTION: SHH 0x1021d010 ?Expand@?$TArray@PAUTString@@@@AAEXH@Z // FUNCTION: SHH360 0x8231b4c0
 // FUNCTION: SHH 0x1021d0b0 ?MoveToNewBuffer@?$TArray@PAUTString@@@@AAEXXZ // FUNCTION: SHH360 0x8231acc0
 // FUNCTION: SHH 0x1021d160 ?At@?$TArray@PAUIObject@@@@QBEABQAUIObject@@H@Z // FUNCTION: SHH360 0x823181e8
 // FUNCTION: SHH 0x1021d250 ?Remove@?$TArray@U?$IInstancePtr@UIObject@@@@@@QAE_NH@Z // FUNCTION: SHH360 0x8231b568
 // FUNCTION: SHH 0x1021d350 ?At@?$TArray@USaveState@@@@QAEAAUSaveState@@H@Z // FUNCTION: SHH360 0x823182d8
 // FUNCTION: SHH 0x1021d440 ?Erase@?$TArray@USaveState@@@@QAEXPAUSaveState@@0@Z // FUNCTION: SHH360 0x8231ad50
-// FUNCTION: SHH 0x1021d540 ?Expand@?$TArray@USaveState@@@@AAEXH@Z // STUB: SHH360 0x8231bf28
+// FUNCTION: SHH 0x1021d540 ?Expand@?$TArray@USaveState@@@@AAEXH@Z // FUNCTION: SHH360 0x8231bf28
 // FUNCTION: SHH 0x1021d5e0 ?MoveToNewBuffer@?$TArray@USaveState@@@@AAEXXZ // FUNCTION: SHH360 0x8231b660
 // FUNCTION: SHH 0x1021d6b0 ?At@?$TArray@UTWorldTraceOutput@tests@physics@@@@QAEAAUTWorldTraceOutput@tests@physics@@H@Z // FUNCTION: SHH360 0x82318360
 // FUNCTION: SHH 0x1021d7a0 ?Erase@?$TArray@PAUTString@@@@QAEXPAPAUTString@@0@Z // FUNCTION: SHH360 0x823199e8

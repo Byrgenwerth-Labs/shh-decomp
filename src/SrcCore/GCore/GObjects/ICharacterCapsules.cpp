@@ -56,7 +56,7 @@ TRegisterCapsule::TRegisterCapsule() // FUNCTION: SHH 0x1055eca0 // FUNCTION: SH
 {
 }
 
-INSTANCE_IMPLEMENT(ICharacterCapsules, IObject) // FUNCTION: SHH 0x1055ecf0 // FUNCTION: SHH 0x1055ed00 // FUNCTION: SHH 0x1055ed10 // FUNCTION: SHH 0x1055ed20 // FUNCTION: SHH 0x1055ed30 // FUNCTION: SHH360 0x82563640 // FUNCTION: SHH360 0x82563650 // FUNCTION: SHH360 0x82563660 // FUNCTION: SHH360 0x82563668 // STUB: SHH360 0x82563678
+INSTANCE_IMPLEMENT(ICharacterCapsules, IObject) // FUNCTION: SHH 0x1055ecf0 // FUNCTION: SHH 0x1055ed00 // FUNCTION: SHH 0x1055ed10 // FUNCTION: SHH 0x1055ed20 // FUNCTION: SHH 0x1055ed30 // FUNCTION: SHH360 0x82563640 // FUNCTION: SHH360 0x82563650 // FUNCTION: SHH360 0x82563660 // FUNCTION: SHH360 0x82563668 // FUNCTION: SHH360 0x82563678
 ICharacterCapsules::ICharacterCapsules() : m_offensiveEnabled(0), m_defensiveEnabled(0), m_homingEnabled(0) // FUNCTION: SHH 0x1055ed70 // FUNCTION: SHH360 0x82566298
 {
 	managerFlags |= MANAGERFLAG_UNK8 | MANAGERFLAG_UNK40;
@@ -779,23 +779,23 @@ TVector ICharacterCapsules::GetCapsuleCenter(int index) const // FUNCTION: SHH 0
 // FUNCTION: SHH 0x10564770 ??_G?$TArray@PBUTCapsule@TMeshCapsuleInfo@@@@UAEPAXI@Z // FUNCTION: SHH360 0x825659a0
 // FUNCTION: SHH 0x105647b0 ?At@?$TArray@UTCollisionDef@scripting@@@@QBEABUTCollisionDef@scripting@@H@Z // FUNCTION: SHH360 0x82563b90
 // FUNCTION: SHH 0x105648a0 ?Erase@?$TArray@UTRegisterCapsule@@@@QAEXPAUTRegisterCapsule@@0@Z // FUNCTION: SHH360 0x825659f0
-// FUNCTION: SHH 0x105649a0 ?Expand@?$TArray@UTRegisterCapsule@@@@AAEXH@Z // STUB: SHH360 0x82566e28
+// FUNCTION: SHH 0x105649a0 ?Expand@?$TArray@UTRegisterCapsule@@@@AAEXH@Z // FUNCTION: SHH360 0x82566e28
 // FUNCTION: SHH 0x10564a40 ?At@?$TArray@UTCapsuleDef@@@@QAEAAUTCapsuleDef@@H@Z // FUNCTION: SHH360 0x82563c60
 // FUNCTION: SHH 0x10564b40 ?Erase@?$TArray@UTCapsuleDef@@@@QAEXPAUTCapsuleDef@@0@Z // FUNCTION: SHH360 0x82565ab0
-// FUNCTION: SHH 0x10564c60 ?Expand@?$TArray@UTCapsuleDef@@@@AAEXH@Z // STUB: SHH360 0x82568090
+// FUNCTION: SHH 0x10564c60 ?Expand@?$TArray@UTCapsuleDef@@@@AAEXH@Z // FUNCTION: SHH360 0x82568090
 // FUNCTION: SHH 0x10564d00 ?At@?$TArray@UTOffensiveCapsuleState@ICharacterCapsules@@@@QAEAAUTOffensiveCapsuleState@ICharacterCapsules@@H@Z // FUNCTION: SHH360 0x82563d18
 // FUNCTION: SHH 0x10564df0 ?SetAllocLength@?$TArray@UTOffensiveCapsuleState@ICharacterCapsules@@@@QAEXH@Z // FUNCTION: SHH360 0x82566ed0
-// FUNCTION: SHH 0x10564f50 ?Expand@?$TArray@UTOffensiveCapsuleState@ICharacterCapsules@@@@AAEXH@Z // STUB: SHH360 0x82566ff0
+// FUNCTION: SHH 0x10564f50 ?Expand@?$TArray@UTOffensiveCapsuleState@ICharacterCapsules@@@@AAEXH@Z // FUNCTION: SHH360 0x82566ff0
 // FUNCTION: SHH 0x10564ff0 ?MoveToNewBuffer@?$TArray@UTOffensiveCapsuleState@ICharacterCapsules@@@@AAEXXZ // FUNCTION: SHH360 0x82567098
 // FUNCTION: SHH 0x10565070 ?At@?$TArray@PAUTRegisterCapsule@@@@QAEAAPAUTRegisterCapsule@@H@Z // FUNCTION: SHH360 0x82563dc8
 // FUNCTION: SHH 0x10565160 ?At@?$TArray@PAUTRegisterCapsule@@@@QBEABQAUTRegisterCapsule@@H@Z // FUNCTION: SHH360 0x82563e50
 // FUNCTION: SHH 0x10565250 ?Erase@?$TArray@PAUTRegisterCapsule@@@@QAEXPAPAUTRegisterCapsule@@0@Z // FUNCTION: SHH360 0x82565b60
-// FUNCTION: SHH 0x10565330 ?Expand@?$TArray@PAUTRegisterCapsule@@@@AAEXH@Z // STUB: SHH360 0x825669a0
+// FUNCTION: SHH 0x10565330 ?Expand@?$TArray@PAUTRegisterCapsule@@@@AAEXH@Z // FUNCTION: SHH360 0x825669a0
 // FUNCTION: SHH 0x105653d0 ?MoveToNewBuffer@?$TArray@PAUTRegisterCapsule@@@@AAEXXZ // FUNCTION: SHH360 0x82565c08
 // FUNCTION: SHH 0x10565480 ?At@?$TArray@PBUTCapsule@TMeshCapsuleInfo@@@@QAEAAPBUTCapsule@TMeshCapsuleInfo@@H@Z // FUNCTION: SHH360 0x82563ef8
 // FUNCTION: SHH 0x10565570 ?At@?$TArray@PBUTCapsule@TMeshCapsuleInfo@@@@QBEABQBUTCapsule@TMeshCapsuleInfo@@H@Z // FUNCTION: SHH360 0x82563f80
 // FUNCTION: SHH 0x10565660 ?SetAllocLength@?$TArray@PBUTCapsule@TMeshCapsuleInfo@@@@QAEXH@Z // FUNCTION: SHH360 0x82565c98
-// FUNCTION: SHH 0x10565810 ?Expand@?$TArray@PBUTCapsule@TMeshCapsuleInfo@@@@AAEXH@Z // STUB: SHH360 0x82565db0
+// FUNCTION: SHH 0x10565810 ?Expand@?$TArray@PBUTCapsule@TMeshCapsuleInfo@@@@AAEXH@Z // FUNCTION: SHH360 0x82565db0
 // FUNCTION: SHH 0x105658b0 ?MoveToNewBuffer@?$TArray@PBUTCapsule@TMeshCapsuleInfo@@@@AAEXXZ // FUNCTION: SHH360 0x82565e58
 // FUNCTION: SHH 0x10565960 ?SetAllocLength@?$TArray@UTRegisterCapsule@@@@QAEXH@Z // FUNCTION: SHH360 0x82566a48
 // FUNCTION: SHH 0x10565b90 ?SetAllocLength@?$TArray@UTCapsuleDef@@@@QAEXH@Z // FUNCTION: SHH360 0x82567138
@@ -814,7 +814,7 @@ TVector ICharacterCapsules::GetCapsuleCenter(int index) const // FUNCTION: SHH 0
 // FUNCTION: SHH 0x105665f0 ?CreateInstance@?$TScriptDefTemplate@UICharacterCapsules@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82563760
 // FUNCTION: SHH 0x10566770 ?GetTypeInfo@?$TScriptDefTemplate@UICharacterCapsules@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82564300
 // FUNCTION: SHH 0x105667a0 ?CreateDefaultInstance@?$TScriptDefTemplate@UICharacterCapsules@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82566750
-// FUNCTION: SHH 0x10566940 ??_G?$TScriptDefTemplate@UICharacterCapsules@@@@UAEPAXI@Z // STUB: SHH360 0x82563838
+// FUNCTION: SHH 0x10566940 ??_G?$TScriptDefTemplate@UICharacterCapsules@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82563838
 
 template void TArray<TRegisterCapsule>::SetLength(int, TRegisterCapsule const&);
 template void TArray<TCapsuleDef>::SetLength(int, TCapsuleDef const&);

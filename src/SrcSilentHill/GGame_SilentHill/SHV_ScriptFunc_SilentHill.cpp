@@ -275,7 +275,7 @@ void char_script_BaseCharacter::SetOldMeleeWeaponCollisionFlag(bool flag) // FUN
 {
 	TWeaponComponentMelee::s_bUseOldCollisionMethod = flag;
 }
-bool char_script_BaseCharacter::Inventory_CanPickup(int entityID) // FUNCTION: SHH 0x10dda240 // STUB: SHH360 0x82af6f60
+bool char_script_BaseCharacter::Inventory_CanPickup(int entityID) // FUNCTION: SHH 0x10dda240 // FUNCTION: SHH360 0x82af6f60
 {
 	IWeapon* pWeapon = rtti_cast<IWeapon>(TGO::GetObject(entityID, false));
 
@@ -332,7 +332,7 @@ bool char_script_BaseCharacter::Inventory_IsViewingPickup() // FUNCTION: SHH 0x1
 }
 
 
-void char_script_BaseCharacter::Inventory_Load(const char* itemName) // FUNCTION: SHH 0x10dda620 // STUB: SHH360 0x82af40f8
+void char_script_BaseCharacter::Inventory_Load(const char* itemName) // FUNCTION: SHH 0x10dda620 // FUNCTION: SHH360 0x82af40f8
 {
 	int itemID = TWeaponManager::GetInstance()->GetWeaponID(itemName);
 	ICharacterSilentHill* pCharacter = rtti_cast<ICharacterSilentHill>(m_owner);
@@ -394,7 +394,7 @@ bool char_script_BaseCharacter::Item_IsMeleeInHand(int target) // FUNCTION: SHH 
 
 
 
-bool char_script_BaseCharacter::Item_IsWeaponInHand(int weaponType, int target) // FUNCTION: SHH 0x10dda840 // STUB: SHH360 0x82af0b80
+bool char_script_BaseCharacter::Item_IsWeaponInHand(int weaponType, int target) // FUNCTION: SHH 0x10dda840 // FUNCTION: SHH360 0x82af0b80
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_BaseCharacter);
 
@@ -609,7 +609,7 @@ bool char_script_BaseCharacter::Needler_TargetIsAimingAtMyFleshSack() // FUNCTIO
 	return false;
 }
 
-bool char_script_BaseCharacter::Needler_SnapToCeiling(float castDistance) // FUNCTION: SHH 0x10ddb710 // STUB: SHH360 0x82af3068
+bool char_script_BaseCharacter::Needler_SnapToCeiling(float castDistance) // FUNCTION: SHH 0x10ddb710 // FUNCTION: SHH360 0x82af3068
 {
 
 	TCollision collision;
@@ -914,7 +914,7 @@ void char_script_BaseCharacter::SetTint(int target, const float opacity, const T
 		pCharacter->m_pMesh->m_pModel->VisualHint_Tint(opacity, tintCol, addCol, bApplyAsAmbient);
 }
 
-const char* char_script_BaseCharacter::Inventory_GetWeaponAimAnim() // FUNCTION: SHH 0x10ddc4c0 // STUB: SHH360 0x82af4d88
+const char* char_script_BaseCharacter::Inventory_GetWeaponAimAnim() // FUNCTION: SHH 0x10ddc4c0 // FUNCTION: SHH360 0x82af4d88
 {
 	ICharacter* pChar = m_owner;
 	IPickup* pItem = pChar->Inventory()->HeldItem();
@@ -933,7 +933,7 @@ const char* char_script_BaseCharacter::Inventory_GetWeaponAimAnim() // FUNCTION:
 	return 0;
 }
 
-scripting::TSequence* char_script_BaseCharacter::Inventory_GetPrimaryWeaponCarrySequence() // FUNCTION: SHH 0x10ddc6b0 // STUB: SHH360 0x82af4fb0
+scripting::TSequence* char_script_BaseCharacter::Inventory_GetPrimaryWeaponCarrySequence() // FUNCTION: SHH 0x10ddc6b0 // FUNCTION: SHH360 0x82af4fb0
 {
 	ICharacter* pChar = m_owner;
 	IPickup* pItem = pChar->Inventory()->HeldItem();
@@ -1042,7 +1042,7 @@ void char_script_BaseCharacter::Target_StalkState_FindCharacterProspects() // FU
 
 
 
-bool char_script_BaseCharacter::Weapon_FireReady(int group, int mode) // FUNCTION: SHH 0x10ddcab0 // STUB: SHH360 0x82af5148
+bool char_script_BaseCharacter::Weapon_FireReady(int group, int mode) // FUNCTION: SHH 0x10ddcab0 // FUNCTION: SHH360 0x82af5148
 {
 	if (m_owner->Inventory()->HeldItem())
 	{
@@ -1056,7 +1056,7 @@ bool char_script_BaseCharacter::Weapon_FireReady(int group, int mode) // FUNCTIO
 }
 
 
-bool char_script_BaseCharacter::Weapon_HasAmmo() // FUNCTION: SHH 0x10ddcb80 // STUB: SHH360 0x82af13c8
+bool char_script_BaseCharacter::Weapon_HasAmmo() // FUNCTION: SHH 0x10ddcb80 // FUNCTION: SHH360 0x82af13c8
 {
 
 
@@ -1108,7 +1108,7 @@ int char_script_BaseCharacter::Weapon_GetFirstHitType(const TVector& vFrom, cons
 
 
 
-int char_script_BaseCharacter::Weapon_GetFirstHitTypeAccurate(const TVector& vFrom, const TVector& vTo, float fRadius) // FUNCTION: SHH 0x10ddd0b0 // STUB: SHH360 0x82af9050
+int char_script_BaseCharacter::Weapon_GetFirstHitTypeAccurate(const TVector& vFrom, const TVector& vTo, float fRadius) // FUNCTION: SHH 0x10ddd0b0 // FUNCTION: SHH360 0x82af9050
 {
 	IObject* pHitObject = 0;
 	TCollision coll;
@@ -1151,7 +1151,7 @@ int char_script_BaseCharacter::Weapon_GetFirstHitCharacter(const TVector& vFrom,
 
 
 
-int char_script_BaseCharacter::Weapon_RangedGetTargetType(bool accurate) // FUNCTION: SHH 0x10ddd4c0 // STUB: SHH360 0x82af7c28
+int char_script_BaseCharacter::Weapon_RangedGetTargetType(bool accurate) // FUNCTION: SHH 0x10ddd4c0 // FUNCTION: SHH360 0x82af7c28
 {
 	IWeapon* pWeapon;
 	if (!m_owner->Inventory()->HeldItem() || !(pWeapon = rtti_cast<IWeapon>(m_owner->Inventory()->HeldItem())))
@@ -1193,7 +1193,7 @@ int char_script_BaseCharacter::Weapon_RangedGetTargetType(bool accurate) // FUNC
 
 
 
-int char_script_BaseCharacter::Weapon_GetCharacterUnderCursor(int stance) // FUNCTION: SHH 0x10ddd9d0 // STUB: SHH360 0x82af7ea0
+int char_script_BaseCharacter::Weapon_GetCharacterUnderCursor(int stance) // FUNCTION: SHH 0x10ddd9d0 // FUNCTION: SHH360 0x82af7ea0
 {
 	IWeapon* pWeapon;
 	if (!m_owner->Inventory()->HeldItem() || !(pWeapon = rtti_cast<IWeapon>(m_owner->Inventory()->HeldItem())))
@@ -1334,7 +1334,7 @@ bool char_script_BaseCharacter::GetTargetLocUnderFlashlight(TVector* vec) // FUN
 
 
 
-void char_script_BaseCharacter::SetAccuracy(float accuracy) // FUNCTION: SHH 0x10dddfa0 // STUB: SHH360 0x82af5278
+void char_script_BaseCharacter::SetAccuracy(float accuracy) // FUNCTION: SHH 0x10dddfa0 // FUNCTION: SHH360 0x82af5278
 {
 	ICharacter* pCharacter = rtti_cast<ICharacter>(m_owner);
 	if (pCharacter && pCharacter->Inventory() && pCharacter->Inventory()->HeldItem())

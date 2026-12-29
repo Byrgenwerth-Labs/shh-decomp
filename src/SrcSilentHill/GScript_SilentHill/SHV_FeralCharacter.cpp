@@ -180,7 +180,7 @@ bool char_script_Feral::CheckActionPreconditions(EAIActionType action, TAIBrain&
 
 
 }
-bool char_script_Feral::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10960760 // STUB: SHH360 0x82cd8088
+bool char_script_Feral::Script_ExecuteScript(const TIDString& ScriptName, void* __pOptionalData) // FUNCTION: SHH 0x10960760 // FUNCTION: SHH360 0x82cd8088
 {
 	SCRIPT_CHARACTER_CONTEXT(char_script_Feral);
 	if (ScriptName == TIDStringLiteral("IsFeral"))

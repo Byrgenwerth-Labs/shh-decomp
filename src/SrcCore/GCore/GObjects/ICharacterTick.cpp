@@ -111,7 +111,7 @@ bool ICharacter::GetAnimTickMovement(float dt, TVector& translation, TRotation& 
 
 
 
-void ICharacter::TickPhysicsController(float elapsed) // FUNCTION: SHH 0x1057f110 // STUB: SHH360 0x82576420
+void ICharacter::TickPhysicsController(float elapsed) // FUNCTION: SHH 0x1057f110 // FUNCTION: SHH360 0x82576420
 {
 
 
@@ -359,7 +359,7 @@ void ICharacter::HackTickInitCalls(const TGTickParams& params) // FUNCTION: SHH 
 
 
 
-bool ICharacter::TickCheckForEarlyExit(const TGTickParams& params) // FUNCTION: SHH 0x1057fa10 // STUB: SHH360 0x82576598
+bool ICharacter::TickCheckForEarlyExit(const TGTickParams& params) // FUNCTION: SHH 0x1057fa10 // FUNCTION: SHH360 0x82576598
 {
 
 	if (PlayingCinematic())
@@ -435,7 +435,7 @@ int ICharacter::CreateGrowingBoundSet(float innerRadius, float outerRadius, floa
 
 
 
-int ICharacter::CreateGrowingBoundSet(float extraRadius, float extraHeight, int numBounds, float YOffset) // FUNCTION: SHH 0x1057ff70 // STUB: SHH360 0x82579130
+int ICharacter::CreateGrowingBoundSet(float extraRadius, float extraHeight, int numBounds, float YOffset) // FUNCTION: SHH 0x1057ff70 // FUNCTION: SHH360 0x82579130
 {
 	return CreateGrowingBoundSet(GetPrimaryBoundRadius(), GetPrimaryBoundRadius() + extraRadius,
 		GetPrimaryBoundHeight(), GetPrimaryBoundHeight() + extraHeight, numBounds, YOffset);
@@ -907,7 +907,7 @@ void ICharacter::HandleCharacterBumping(float deltaTime) // FUNCTION: SHH 0x1058
 		m_dBumpList.Clear();
 }
 
-void ICharacter::TickDeath(float deltaTime) // FUNCTION: SHH 0x10582970 // STUB: SHH360 0x82576718
+void ICharacter::TickDeath(float deltaTime) // FUNCTION: SHH 0x10582970 // FUNCTION: SHH360 0x82576718
 {
 	if (m_isDeathInitiated)
 	{
@@ -931,7 +931,7 @@ void ICharacter::TickDelayedScripts(float deltaTime) // FUNCTION: SHH 0x10582a20
 	}
 }
 
-void ICharacter::TickDialog() // FUNCTION: SHH 0x10582b00 // STUB: SHH360 0x82576f18
+void ICharacter::TickDialog() // FUNCTION: SHH 0x10582b00 // FUNCTION: SHH360 0x82576f18
 {
 	if (DLG.m_bufferTicks > 0 && !DLG.m_bufferDialog.IsEmpty())
 	{
@@ -957,7 +957,7 @@ void ICharacter::TickDialog() // FUNCTION: SHH 0x10582b00 // STUB: SHH360 0x8257
 
 // FUNCTION: SHH 0x10583d80 ?At@?$TArray@U?$TArray@H@@@@QAEAAU?$TArray@H@@H@Z // FUNCTION: SHH360 0x825767f8
 // FUNCTION: SHH 0x10583e70 ?Add@?$TArray@U?$TArray@H@@@@QAEHABU?$TArray@H@@@Z // FUNCTION: SHH360 0x82578e38
-// FUNCTION: SHH 0x10584030 ?Expand@?$TArray@U?$TArray@H@@@@AAEXH@Z // STUB: SHH360 0x82578d90
+// FUNCTION: SHH 0x10584030 ?Expand@?$TArray@U?$TArray@H@@@@AAEXH@Z // FUNCTION: SHH360 0x82578d90
 // FUNCTION: SHH 0x105840d0 ?MoveToNewBuffer@?$TArray@U?$TArray@H@@@@AAEXXZ // FUNCTION: SHH360 0x82578c08
 // FUNCTION: SHH 0x10584150 ?SetAllocLength@?$TArray@U?$TArray@H@@@@QAEXH@Z // FUNCTION: SHH360 0x82578c98
 // FUNCTION: SHH 0x105842b0 ?Allocate@?$TArray@U?$TArray@H@@@@CAPAU?$TArray@H@@H@Z // FUNCTION: SHH360 0x82576890

@@ -73,7 +73,7 @@ bool _UI::TUIPopupMessageScript::IsActive() const // FUNCTION: SHH 0x10db5960 //
 	return m_dPopupMessageDataList.Length() > 0;
 }
 
-bool _UI::TUIPopupMessageScript::IsCurrent(TIDString textTag) const // FUNCTION: SHH 0x10db59a0 // STUB: SHH360 0x82adb7b8
+bool _UI::TUIPopupMessageScript::IsCurrent(TIDString textTag) const // FUNCTION: SHH 0x10db59a0 // FUNCTION: SHH360 0x82adb7b8
 {
 	if (!GetCurrentPopupMessage())
 		return false;
@@ -81,7 +81,7 @@ bool _UI::TUIPopupMessageScript::IsCurrent(TIDString textTag) const // FUNCTION:
 	return GetCurrentPopupMessage()->textTag == textTag;
 }
 
-bool _UI::TUIPopupMessageScript::IsInQueue(TIDString textTag) const // FUNCTION: SHH 0x10db5a90 // STUB: SHH360 0x82adc020
+bool _UI::TUIPopupMessageScript::IsInQueue(TIDString textTag) const // FUNCTION: SHH 0x10db5a90 // FUNCTION: SHH360 0x82adc020
 {
 	for (int i = 0; i < m_dPopupMessageDataList.Length(); ++i)
 	{
@@ -92,7 +92,7 @@ bool _UI::TUIPopupMessageScript::IsInQueue(TIDString textTag) const // FUNCTION:
 	return false;
 }
 
-TPopupMessageData* _UI::TUIPopupMessageScript::GetPopupMessage(TIDString textTag) const // FUNCTION: SHH 0x10db5bb0 // STUB: SHH360 0x82adc130
+TPopupMessageData* _UI::TUIPopupMessageScript::GetPopupMessage(TIDString textTag) const // FUNCTION: SHH 0x10db5bb0 // FUNCTION: SHH360 0x82adc130
 {
 	if (GetCurrentPopupMessage())
 	{
@@ -240,7 +240,7 @@ void _UI::TUIPopupMessageScript::StartPopupMessage() // FUNCTION: SHH 0x10db65b0
 			m_pCurrentMessageData->bPauseGame = false;
 }
 
-void _UI::TUIPopupMessageScript::RemoveMessage(TIDString textTag) // FUNCTION: SHH 0x10db6660 // STUB: SHH360 0x82addd48
+void _UI::TUIPopupMessageScript::RemoveMessage(TIDString textTag) // FUNCTION: SHH 0x10db6660 // FUNCTION: SHH360 0x82addd48
 {
 	if (GetCurrentPopupMessage())
 	{
@@ -544,7 +544,7 @@ void _UI::TUIControllerPopupMessageTrigger::Trigger(_UI::TUIElement* pCaller) //
 // FUNCTION: SHH 0x10db8ed0 ?At@?$TArray@PAUTPopupMessageData@@@@QAEAAPAUTPopupMessageData@@H@Z // FUNCTION: SHH360 0x82adbaf0
 // FUNCTION: SHH 0x10db8fc0 ?At@?$TArray@PAUTPopupMessageData@@@@QBEABQAUTPopupMessageData@@H@Z // FUNCTION: SHH360 0x82adbb78
 // FUNCTION: SHH 0x10db9370 ?Erase@?$TArray@PAUTPopupMessageData@@@@QAEXPAPAUTPopupMessageData@@0@Z // FUNCTION: SHH360 0x82add018
-// FUNCTION: SHH 0x10db9450 ?Expand@?$TArray@PAUTPopupMessageData@@@@AAEXH@Z // STUB: SHH360 0x82add978
+// FUNCTION: SHH 0x10db9450 ?Expand@?$TArray@PAUTPopupMessageData@@@@AAEXH@Z // FUNCTION: SHH360 0x82add978
 // FUNCTION: SHH 0x10db94f0 ?MoveToNewBuffer@?$TArray@PAUTPopupMessageData@@@@AAEXXZ // FUNCTION: SHH360 0x82add0c0
 // FUNCTION: SHH 0x10db95a0 ?SetAllocLength@?$TArray@PAUTPopupMessageData@@@@QAEXH@Z // FUNCTION: SHH360 0x82add150
 // FUNCTION: SHH 0x10db9750 ?Allocate@?$TArray@PAUTPopupMessageData@@@@CAPAPAUTPopupMessageData@@H@Z // FUNCTION: SHH360 0x82adbc08

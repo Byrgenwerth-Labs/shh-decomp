@@ -16,8 +16,8 @@
 #include "../../GHavokPhysics/HavokRigidBody.h"
 #include "StdMemory.h"
 
-INSTANCE_IMPLEMENT(IDynamicMesh, IMesh) // FUNCTION: SHH 0x10298970 // FUNCTION: SHH 0x10298980 // FUNCTION: SHH 0x10298990 // FUNCTION: SHH 0x102989a0 // FUNCTION: SHH 0x102989b0 // FUNCTION: SHH360 0x8237da08 // FUNCTION: SHH360 0x8237da18 // FUNCTION: SHH360 0x8237da28 // FUNCTION: SHH360 0x8237da30 // STUB: SHH360 0x8237da40
-INSTANCE_IMPLEMENT(IRagdollAttachment, IEntity) // FUNCTION: SHH 0x10299610 // FUNCTION: SHH 0x10299620 // FUNCTION: SHH 0x10299630 // FUNCTION: SHH 0x10299640 // FUNCTION: SHH 0x10299650 // FUNCTION: SHH360 0x8237dd78 // FUNCTION: SHH360 0x8237dd88 // STUB: SHH360 0x8237dd98 // FUNCTION: SHH360 0x8237dda0 // STUB: SHH360 0x8237ddb0
+INSTANCE_IMPLEMENT(IDynamicMesh, IMesh) // FUNCTION: SHH 0x10298970 // FUNCTION: SHH 0x10298980 // FUNCTION: SHH 0x10298990 // FUNCTION: SHH 0x102989a0 // FUNCTION: SHH 0x102989b0 // FUNCTION: SHH360 0x8237da08 // FUNCTION: SHH360 0x8237da18 // FUNCTION: SHH360 0x8237da28 // FUNCTION: SHH360 0x8237da30 // FUNCTION: SHH360 0x8237da40
+INSTANCE_IMPLEMENT(IRagdollAttachment, IEntity) // FUNCTION: SHH 0x10299610 // FUNCTION: SHH 0x10299620 // FUNCTION: SHH 0x10299630 // FUNCTION: SHH 0x10299640 // FUNCTION: SHH 0x10299650 // FUNCTION: SHH360 0x8237dd78 // FUNCTION: SHH360 0x8237dd88 // STUB: SHH360 0x8237dd98 // FUNCTION: SHH360 0x8237dda0 // FUNCTION: SHH360 0x8237ddb0
 
 IDynamicMesh::IDynamicMesh() // FUNCTION: SHH 0x102989f0 // STUB: SHH360 0x8237fc30
 	: m_fLastImpactStimulus(0.0f)
@@ -336,7 +336,7 @@ namespace physics { struct TRigidBody; }
 // FUNCTION: SHH 0x1029b560 ?Add@?$TArray@PAUTRigidBody@physics@@@@QAEHABQAUTRigidBody@physics@@@Z // FUNCTION: SHH360 0x8237fb50
 // FUNCTION: SHH 0x1029b6c0 ?SetAllocLength@?$TArray@PAUTRigidBody@physics@@@@QAEXH@Z // FUNCTION: SHH360 0x8237f490
 // FUNCTION: SHH 0x1029b870 ?Erase@?$TArray@PAUTRigidBody@physics@@@@QAEXPAPAUTRigidBody@physics@@0@Z // FUNCTION: SHH360 0x8237e900
-// FUNCTION: SHH 0x1029b950 ?Expand@?$TArray@PAUTRigidBody@physics@@@@AAEXH@Z // STUB: SHH360 0x8237f5a8
+// FUNCTION: SHH 0x1029b950 ?Expand@?$TArray@PAUTRigidBody@physics@@@@AAEXH@Z // FUNCTION: SHH360 0x8237f5a8
 // FUNCTION: SHH 0x1029b9f0 ?Allocate@?$TArray@PAUTRigidBody@physics@@@@CAPAPAUTRigidBody@physics@@H@Z // FUNCTION: SHH360 0x8237e378
 // FUNCTION: SHH 0x1029ba40 ?MoveToNewBuffer@?$TArray@PAUTRigidBody@physics@@@@AAEXXZ // FUNCTION: SHH360 0x8237f650
 
@@ -366,7 +366,7 @@ template IInstancePtr<IRagdollAttachment>::~IInstancePtr();
 template IInstancePtr<IRagdollAttachment>& TArray<IInstancePtr<IRagdollAttachment> >::At(int);
 // FUNCTION: SHH 0x1029ae30 ?Remove@?$TArray@U?$IInstancePtr@UIRagdollAttachment@@@@@@QAE_NH@Z // FUNCTION: SHH360 0x8237f908
 template bool TArray<IInstancePtr<IRagdollAttachment> >::Remove(int);
-// FUNCTION: SHH 0x1029af30 ?Expand@?$TArray@U?$IInstancePtr@UIRagdollAttachment@@@@@@AAEXH@Z // STUB: SHH360 0x82380090
+// FUNCTION: SHH 0x1029af30 ?Expand@?$TArray@U?$IInstancePtr@UIRagdollAttachment@@@@@@AAEXH@Z // FUNCTION: SHH360 0x82380090
 template void TArray<IInstancePtr<IRagdollAttachment> >::Expand(int);
 // FUNCTION: SHH 0x1029b140 ?Erase@?$TArray@U?$IInstancePtr@UIRagdollAttachment@@@@@@QAEXPAU?$IInstancePtr@UIRagdollAttachment@@@@0@Z // FUNCTION: SHH360 0x8237f388
 template void TArray<IInstancePtr<IRagdollAttachment> >::Erase(IInstancePtr<IRagdollAttachment>*, IInstancePtr<IRagdollAttachment>*);
@@ -408,6 +408,6 @@ template TTypeInfoPrim TScriptDefTemplate<IRagdollAttachment>::GetTypeInfo();
 // FUNCTION: SHH 0x1029c040 ?CreateDefaultInstance@?$TScriptDefTemplate@UIRagdollAttachment@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x8237e638
 template IInstance* TScriptDefTemplate<IRagdollAttachment>::CreateDefaultInstance();
 
-// FUNCTION: SHH 0x1029be40 ??_G?$TScriptDefTemplate@UIDynamicMesh@@@@UAEPAXI@Z // STUB: SHH360 0x8237e028
-// FUNCTION: SHH 0x1029c470 ??_G?$TScriptDefTemplate@UIRagdollAttachment@@@@UAEPAXI@Z // STUB: SHH360 0x8237e078
+// FUNCTION: SHH 0x1029be40 ??_G?$TScriptDefTemplate@UIDynamicMesh@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8237e028
+// FUNCTION: SHH 0x1029c470 ??_G?$TScriptDefTemplate@UIRagdollAttachment@@@@UAEPAXI@Z // FUNCTION: SHH360 0x8237e078
 // FUNCTION: SHH 0x1029a330 ??1TScopeMemTracker@memory@@QAE@XZ // FUNCTION: SHH360 0x8237d9b0

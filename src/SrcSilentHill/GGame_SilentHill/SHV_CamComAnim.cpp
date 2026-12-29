@@ -20,7 +20,7 @@
 #include "../../Slayer/Standard/PC/StdMathMatrix_pc.hpp"
 
 TArray<TString> TCamComAnim::TCameraAnim::s_dAnimationNames;// Register the camera animation trigger with the instance manager.
-INSTANCE_IMPLEMENT(ITriggerCamComAnim, IEntity) // FUNCTION: SHH 0x10cfbb30 // FUNCTION: SHH 0x10cfbb40 // FUNCTION: SHH 0x10cfbb50 // FUNCTION: SHH 0x10cfbb60 // FUNCTION: SHH 0x10cfbb70 // FUNCTION: SHH360 0x82a591b0 // FUNCTION: SHH360 0x82a591c0 // STUB: SHH360 0x82a591d0 // FUNCTION: SHH360 0x82a591d8 // STUB: SHH360 0x82a591e8
+INSTANCE_IMPLEMENT(ITriggerCamComAnim, IEntity) // FUNCTION: SHH 0x10cfbb30 // FUNCTION: SHH 0x10cfbb40 // FUNCTION: SHH 0x10cfbb50 // FUNCTION: SHH 0x10cfbb60 // FUNCTION: SHH 0x10cfbb70 // FUNCTION: SHH360 0x82a591b0 // FUNCTION: SHH360 0x82a591c0 // STUB: SHH360 0x82a591d0 // FUNCTION: SHH360 0x82a591d8 // FUNCTION: SHH360 0x82a591e8
 
 
 
@@ -512,7 +512,7 @@ void ITriggerCamComAnim::Trigger() // FUNCTION: SHH 0x10cfd970 // FUNCTION: SHH3
 // FUNCTION: SHH 0x10d00be0 ?CreateInstance@?$TScriptDefTemplate@UITriggerCamComAnim@@@@UAEPAUIInstance@@XZ // STUB: SHH360 0x82a59298
 // FUNCTION: SHH 0x10d00d60 ?GetTypeInfo@?$TScriptDefTemplate@UITriggerCamComAnim@@@@UAE?AUTTypeInfoPrim@@XZ // FUNCTION: SHH360 0x82a598f0
 // FUNCTION: SHH 0x10d00d90 ?CreateDefaultInstance@?$TScriptDefTemplate@UITriggerCamComAnim@@@@MAEPAUIInstance@@XZ // STUB: SHH360 0x82a59928
-// FUNCTION: SHH 0x10d00f30 ??_G?$TScriptDefTemplate@UITriggerCamComAnim@@@@UAEPAXI@Z // STUB: SHH360 0x82a59370
+// FUNCTION: SHH 0x10d00f30 ??_G?$TScriptDefTemplate@UITriggerCamComAnim@@@@UAEPAXI@Z // FUNCTION: SHH360 0x82a59370
 
 // FUNCTION: SHH 0x10cfe4b0 ??_ETCamComAnim@@UAEPAXI@Z // Body requires reconstruction. // FUNCTION: SHH360 0x82a5b3f8
 
@@ -553,7 +553,7 @@ template int TArray<TCamComAnim::TCameraAnim>::Add(TCamComAnim::TCameraAnim cons
 template void TArray<TCamComAnim::TCameraAnim>::Erase(TCamComAnim::TCameraAnim*, TCamComAnim::TCameraAnim*);
 // FUNCTION: SHH 0x10d00740 ?SetAllocLength@?$TArray@UTCameraAnim@TCamComAnim@@@@QAEXH@Z // FUNCTION: SHH360 0x82a5b1c8
 template void TArray<TCamComAnim::TCameraAnim>::SetAllocLength(int);
-// FUNCTION: SHH 0x10d008e0 ?Expand@?$TArray@UTCameraAnim@TCamComAnim@@@@AAEXH@Z // STUB: SHH360 0x82a5b2c0
+// FUNCTION: SHH 0x10d008e0 ?Expand@?$TArray@UTCameraAnim@TCamComAnim@@@@AAEXH@Z // FUNCTION: SHH360 0x82a5b2c0
 template void TArray<TCamComAnim::TCameraAnim>::Expand(int);
 // FUNCTION: SHH 0x10d00980 ?MoveToNewBuffer@?$TArray@UTCameraAnim@TCamComAnim@@@@AAEXXZ // FUNCTION: SHH360 0x82a5b368
 template void TArray<TCamComAnim::TCameraAnim>::MoveToNewBuffer();
@@ -583,11 +583,11 @@ template TCamComAnim::TCameraAnim* TArray<TCamComAnim::TCameraAnim>::Allocate(in
 
 
 
-// FUNCTION: SHH 0x10cfe940 ??$XML_ElementList@UTCameraAnim@TCamComAnim@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCameraAnim@TCamComAnim@@@@H@Z // STUB: SHH360 0x82a5c9b0
+// FUNCTION: SHH 0x10cfe940 ??$XML_ElementList@UTCameraAnim@TCamComAnim@@@TXMLPropertyFormatter@@QAEXPBDAAU?$TArray@UTCameraAnim@TCamComAnim@@@@H@Z // FUNCTION: SHH360 0x82a5c9b0
 // FUNCTION: SHH 0x10cfedd0 ??$Destroy@PAUTCameraAnim@TCamComAnim@@@opt@@YAXPAUTCameraAnim@TCamComAnim@@0@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a5a158
 // FUNCTION: SHH 0x10cfee30 ??$XML_ElementList@UTCameraAnim@TCamComAnim@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCameraAnim@TCamComAnim@@@@H@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a5c3c0
 // FUNCTION: SHH 0x10cfefc0 ??$XML_ElementList@UTCameraAnim@TCamComAnim@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCameraAnim@TCamComAnim@@@@H@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a5c550
-// FUNCTION: SHH 0x10cff0e0 ??$XML_ElementList@UTCameraAnim@TCamComAnim@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCameraAnim@TCamComAnim@@@@H@Z // Awaiting the owning inline or template body. // STUB: SHH360 0x82a5c6a0
+// FUNCTION: SHH 0x10cff0e0 ??$XML_ElementList@UTCameraAnim@TCamComAnim@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAU?$TArray@UTCameraAnim@TCamComAnim@@@@H@Z // Awaiting the owning inline or template body. // FUNCTION: SHH360 0x82a5c6a0
 // FUNCTION: SHH 0x10cff2b0 ??$Prop_AddGrpList__@UTCameraAnim@TCamComAnim@@UTScriptDef@@@TPropertySystem@@IAEPAUTProperty@@PBDAAU?$TArray@UTCameraAnim@TCamComAnim@@@@FG0H@Z // STUB: SHH360 0x82a5be98
 // FUNCTION: SHH 0x10cff610 ?GetTypeInfo@?$TProperty_GroupList@UTCameraAnim@TCamComAnim@@@@UBE?AUTTypeInfoPrim@@XZ // Not emitted by the reconstructed callers. // FUNCTION: SHH360 0x82a5b6a0
 // FUNCTION: SHH 0x10cff640 ?IsTypeOf@?$TProperty_GroupList@UTCameraAnim@TCamComAnim@@@@UBE_NUTTypeInfoPrim@@@Z // Not emitted by the reconstructed callers. // FUNCTION: SHH360 0x82a5b6d8

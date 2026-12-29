@@ -384,7 +384,7 @@ void TCinEventNode::XML_Serialize(TXMLPropertyFormatter& formatter) // FUNCTION:
 // FUNCTION: SHH 0x107489e0 ?Add@?$TArray@PAUTCinEventNode@@@@QAEHABQAUTCinEventNode@@@Z // FUNCTION: SHH360 0x826b6200
 // FUNCTION: SHH 0x10748fc0 ?Reset@?$TArray@PAUTCinEventNode@@@@QAEXXZ
 // FUNCTION: SHH 0x10749100 ?Erase@?$TArray@PAUTCinEventNode@@@@QAEXPAPAUTCinEventNode@@0@Z // FUNCTION: SHH360 0x826b4cb8
-// FUNCTION: SHH 0x107491e0 ?Expand@?$TArray@PAUTCinEventNode@@@@AAEXH@Z // STUB: SHH360 0x826b5f88
+// FUNCTION: SHH 0x107491e0 ?Expand@?$TArray@PAUTCinEventNode@@@@AAEXH@Z // FUNCTION: SHH360 0x826b5f88
 // FUNCTION: SHH 0x10749280 ?MoveToNewBuffer@?$TArray@PAUTCinEventNode@@@@AAEXXZ // FUNCTION: SHH360 0x826b5768
 // FUNCTION: SHH 0x10749530 ?SetAllocLength@?$TArray@PAUTCinEventNode@@@@QAEXH@Z // FUNCTION: SHH360 0x826b57f8
 // FUNCTION: SHH 0x107496e0 ?Allocate@?$TArray@PAUTCinEventNode@@@@CAPAPAUTCinEventNode@@H@Z // FUNCTION: SHH360 0x826b33a0
@@ -431,10 +431,10 @@ template void opt::Destroy<TCinMeshRenderLink*>(TCinMeshRenderLink*, TCinMeshRen
 // FUNCTION: SHH 0x107478a0 ??_E?$TArray@UTFootstepFrame@TCinEvent_PlayFootStep@@@@UAEPAXI@Z // FUNCTION: SHH360 0x826b56c8
 
 
-// FUNCTION: SHH 0x107439d0 ??$XML_ElementInstanceList@UTCinEventNode@@UTCinEventController@@@TXMLPropertyFormatter@@QAEXABUTCinEventController@@AAU?$TArray@PAUTCinEventNode@@@@H@Z // STUB: SHH360 0x826b6dd8
+// FUNCTION: SHH 0x107439d0 ??$XML_ElementInstanceList@UTCinEventNode@@UTCinEventController@@@TXMLPropertyFormatter@@QAEXABUTCinEventController@@AAU?$TArray@PAUTCinEventNode@@@@H@Z // FUNCTION: SHH360 0x826b6dd8
 // FUNCTION: SHH 0x10744a20 ??$XML_ElementInstanceList@UTCinEventNode@@UTCinEventController@@@TXMLPropertyTextStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTCinEventController@@AAU?$TArray@PAUTCinEventNode@@@@H@Z // FUNCTION: SHH360 0x826b6be0
 // FUNCTION: SHH 0x10747a50 ??$XML_ElementInstanceList@UTCinEventNode@@UTCinEventController@@@TXMLPropertyBinaryStreamReader@@QAEXAAUTXMLPropertyFormatter@@ABUTCinEventController@@AAU?$TArray@PAUTCinEventNode@@@@H@Z // Needs the original template body or its instantiating caller. // FUNCTION: SHH360 0x826b6c90
-// FUNCTION: SHH 0x10747b70 ??$XML_ElementInstanceList@UTCinEventNode@@UTCinEventController@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTCinEventController@@AAU?$TArray@PAUTCinEventNode@@@@H@Z // STUB: SHH360 0x826b5d78
+// FUNCTION: SHH 0x10747b70 ??$XML_ElementInstanceList@UTCinEventNode@@UTCinEventController@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTCinEventController@@AAU?$TArray@PAUTCinEventNode@@@@H@Z // FUNCTION: SHH360 0x826b5d78
 // FUNCTION: SHH 0x10747d70 ??$XML_ElementInstanceList@UTCinEventNode@@UTCinEventController@@@TXMLPropertyBinaryStreamWriter@@QAEXAAUTXMLPropertyFormatter@@ABUTCinEventController@@AAU?$TArray@PAUTCinEventNode@@@@H@Z // FUNCTION: SHH360 0x826b4ad0
 
 
@@ -461,17 +461,17 @@ template void* TXMLDataLoader::Res_DeserializeBinary<TCinEventTree>(TArchive&, i
 // FUNCTION: SHH 0x107483d0 ??$Res_DeserializeText@UTCinEventTree@@@TXMLDataLoader@@SAPAXAAUTArchive@@HABUTFileName@@PAX@Z // Needs the original template body or its instantiating caller. // STUB: SHH360 0x826b7a20
 template void* TXMLDataLoader::Res_DeserializeText<TCinEventTree>(TArchive&, int, TFileName const&, void*);
 // FUNCTION: SHH 0x10748590 ??$XML_SerializeBinaryOnlyIfNeeded@UTCinEventTree@@@TXMLDataLoader@@SAXAAUTCinEventTree@@ABUTFileName@@I@Z // Needs the original template body or its instantiating caller. // STUB: SHH360 0x826b7748
-// FUNCTION: SHH 0x10748b40 ??$XML_DeserializeBinary@UTCinEventTree@@@TXMLPropertyArchiveHandler@@QAE_NAAUTCinEventTree@@AAUTArchive@@@Z // STUB: SHH360 0x826b7320
+// FUNCTION: SHH 0x10748b40 ??$XML_DeserializeBinary@UTCinEventTree@@@TXMLPropertyArchiveHandler@@QAE_NAAUTCinEventTree@@AAUTArchive@@@Z // FUNCTION: SHH360 0x826b7320
 template bool TXMLPropertyArchiveHandler::XML_DeserializeBinary<TCinEventTree>(TCinEventTree&, TArchive&);
 // FUNCTION: SHH 0x10748d90 ??$XML_DeserializeText@UTCinEventTree@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTCinEventTree@@AAUTArchive@@HPAUTSaxParserInterface@@@Z // Needs the original template body or its instantiating caller. // FUNCTION: SHH360 0x826b7958
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TCinEventTree>(char const*, TCinEventTree&, TArchive&, int, TSaxParserInterface*);
 // FUNCTION: SHH 0x10748ec0 ??$XML_SerializeBinary@UTCinEventTree@@@TXMLPropertyArchiveHandler@@QAE_NAAUTCinEventTree@@AAUTArchive@@@Z // FUNCTION: SHH360 0x826b74a8
 template bool TXMLPropertyArchiveHandler::XML_SerializeBinary<TCinEventTree>(TCinEventTree&, TArchive&);
-// FUNCTION: SHH 0x10749330 ??$Serialize@UTCinEventTree@@@TXMLPropertyFormatter@@AAEXPBDAAUTCinEventTree@@AAUTArchive@@@Z // Needs the original template body or its instantiating caller. // STUB: SHH360 0x826b70d8
+// FUNCTION: SHH 0x10749330 ??$Serialize@UTCinEventTree@@@TXMLPropertyFormatter@@AAEXPBDAAUTCinEventTree@@AAUTArchive@@@Z // Needs the original template body or its instantiating caller. // FUNCTION: SHH360 0x826b70d8
 template void TXMLPropertyFormatter::Serialize<TCinEventTree>(char const*, TCinEventTree&, TArchive&);
-// FUNCTION: SHH 0x10749440 ??$XML_DeserializeText@UTCinEventTree@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTCinEventTree@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // Needs the original template body or its instantiating caller. // STUB: SHH360 0x826b7588
+// FUNCTION: SHH 0x10749440 ??$XML_DeserializeText@UTCinEventTree@@@TXMLPropertyArchiveHandler@@QAE_NPBDAAUTCinEventTree@@AAUTTextReader@@PAUTSaxParserInterface@@@Z // Needs the original template body or its instantiating caller. // FUNCTION: SHH360 0x826b7588
 template bool TXMLPropertyArchiveHandler::XML_DeserializeText<TCinEventTree>(char const*, TCinEventTree&, TTextReader&, TSaxParserInterface*);
 // FUNCTION: SHH 0x10749770 ??$Serialize@UTCinEventTree@@@TXMLPropertyTextStreamWriter@@QAEXAAUTXMLPropertyFormatter@@PBDAAUTCinEventTree@@AAUTArchive@@@Z // Needs the original template body or its instantiating caller. // FUNCTION: SHH360 0x826b6f20
 template void TXMLPropertyTextStreamWriter::Serialize<TCinEventTree>(TXMLPropertyFormatter&, char const*, TCinEventTree&, TArchive&);
-// FUNCTION: SHH 0x107498d0 ??$Deserialize@UTCinEventTree@@@TXMLPropertyFormatter@@AAEXPBDAAUTCinEventTree@@PBUTXMLPropNodeLink@@@Z // Needs the original template body or its instantiating caller. // STUB: SHH360 0x826b71f0
+// FUNCTION: SHH 0x107498d0 ??$Deserialize@UTCinEventTree@@@TXMLPropertyFormatter@@AAEXPBDAAUTCinEventTree@@PBUTXMLPropNodeLink@@@Z // Needs the original template body or its instantiating caller. // FUNCTION: SHH360 0x826b71f0
 template void TXMLPropertyFormatter::Deserialize<TCinEventTree>(char const*, TCinEventTree&, TXMLPropNodeLink const*);

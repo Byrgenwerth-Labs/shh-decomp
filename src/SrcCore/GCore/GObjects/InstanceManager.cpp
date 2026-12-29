@@ -40,7 +40,7 @@ TScriptDef* TInstanceManager::GetScriptDefRoot() { // FUNCTION: SHH 0x10310ae0 /
 }
 
 
-void TInstanceManager::AddScriptDef(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10310af0 // STUB: SHH360 0x823d7d00
+void TInstanceManager::AddScriptDef(TScriptDef* pScriptDef) // FUNCTION: SHH 0x10310af0 // FUNCTION: SHH360 0x823d7d00
 {
 	if (sm_pScriptDefRoot)
 	{
@@ -242,7 +242,7 @@ TScriptDef* TInstanceManager::FindEstimatedScriptDef(const char* pszScript, cons
 }
 
 
-void TInstanceManager::BuildScriptDefLookup() // FUNCTION: SHH 0x103113c0 // Awaiting comparison of allocation and unwind code. // STUB: SHH360 0x823e0de0
+void TInstanceManager::BuildScriptDefLookup() // FUNCTION: SHH 0x103113c0 // Awaiting comparison of allocation and unwind code. // FUNCTION: SHH360 0x823e0de0
 {
 	if (!sm_scriptDefLookup)
 	{
@@ -257,7 +257,7 @@ void TInstanceManager::BuildScriptDefLookup() // FUNCTION: SHH 0x103113c0 // Awa
 	}
 }
 
-void TInstanceManager::FillScriptDefLookup(TScriptDef* pDef) // FUNCTION: SHH 0x10311480 // STUB: SHH360 0x823dda88
+void TInstanceManager::FillScriptDefLookup(TScriptDef* pDef) // FUNCTION: SHH 0x10311480 // FUNCTION: SHH360 0x823dda88
 {
 	sm_scriptDefLookup->Insert(reinterpret_cast<unsigned int>(pDef->GetTypeInfo().m_nID), pDef);
 	if (pDef->m_pScriptDefChild)
@@ -289,7 +289,7 @@ TScriptDef* TInstanceManager::FindScriptDef(TTypeInfoPrim nRuntimeID) // FUNCTIO
 	return 0;
 }
 
-void TInstanceManager::ReassembleScriptDefTree() // FUNCTION: SHH 0x103115e0 // STUB: SHH360 0x823e83d8
+void TInstanceManager::ReassembleScriptDefTree() // FUNCTION: SHH 0x103115e0 // FUNCTION: SHH360 0x823e83d8
 {
 	for (TScriptDef* pScriptDef = sm_pScriptDefRoot; pScriptDef; pScriptDef = pScriptDef->m_pScriptDefNextSibling)
 	{
@@ -330,7 +330,7 @@ void TInstanceManager::ReassembleScriptDefTree() // FUNCTION: SHH 0x103115e0 // 
 
 
 
-void TInstanceManager::InsertScriptDef(TScriptDef*& pScriptDefFirst, TScriptDef* pScriptDef) // FUNCTION: SHH 0x10311800 // STUB: SHH360 0x823d8120
+void TInstanceManager::InsertScriptDef(TScriptDef*& pScriptDefFirst, TScriptDef* pScriptDef) // FUNCTION: SHH 0x10311800 // FUNCTION: SHH360 0x823d8120
 {
 	pScriptDef->m_pScriptDefNextSibling = 0;
 
@@ -654,7 +654,7 @@ void TScriptDef::EndTime_InitInLevel() // FUNCTION: SHH 0x10312250 // STUB: SHH3
 }
 static bool AccumInitTimers(TScriptDef* pDef, int depth, void* pData);
 static int SortInitTimers(TScriptDef* const* a, TScriptDef* const* b);
-void TScriptDef::LogInitTimers() // FUNCTION: SHH 0x10312320 // STUB: SHH360 0x823e8770
+void TScriptDef::LogInitTimers() // FUNCTION: SHH 0x10312320 // FUNCTION: SHH360 0x823e8770
 {
 	TArray<TScriptDef*> dTimerInfo;
 	ForEachScriptDef(AccumInitTimers, &dTimerInfo, 0, 0);
@@ -748,7 +748,7 @@ int TScriptDef::NameMatchScore(const char* pszScript) // FUNCTION: SHH 0x10312f2
 	return score;
 }
 
-void TScriptDef::FindEstimatedScriptDef(const char* pszScript, int* pBestScore, TScriptDef** pBestDef, const TArray<TTypeInfoPrim>& dTypes) // FUNCTION: SHH 0x10313090 // STUB: SHH360 0x823ddd00
+void TScriptDef::FindEstimatedScriptDef(const char* pszScript, int* pBestScore, TScriptDef** pBestDef, const TArray<TTypeInfoPrim>& dTypes) // FUNCTION: SHH 0x10313090 // FUNCTION: SHH360 0x823ddd00
 {
 	bool bMatchType = false;
 
@@ -777,7 +777,7 @@ void TScriptDef::FindEstimatedScriptDef(const char* pszScript, int* pBestScore, 
 	if (m_pScriptDefNextSibling)
 		m_pScriptDefNextSibling->FindEstimatedScriptDef(pszScript, pBestScore, pBestDef, dTypes);
 }
-void TScriptDef::RemoveNonPersistentData() // FUNCTION: SHH 0x103131d0 // STUB: SHH360 0x823d8650
+void TScriptDef::RemoveNonPersistentData() // FUNCTION: SHH 0x103131d0 // FUNCTION: SHH360 0x823d8650
 {
 	if (!m_bIsPersistent)
 
@@ -797,7 +797,7 @@ void TScriptDef::RemoveNonPersistentData() // FUNCTION: SHH 0x103131d0 // STUB: 
 	delete sm_property;
 	sm_property = 0;
 }
-bool TScriptDef::ForEachScriptDef(bool (*callback)(TScriptDef*, int, void*), void* pAppData, TScriptDef* pRoot, int depth) // FUNCTION: SHH 0x10313290 // STUB: SHH360 0x823e7998
+bool TScriptDef::ForEachScriptDef(bool (*callback)(TScriptDef*, int, void*), void* pAppData, TScriptDef* pRoot, int depth) // FUNCTION: SHH 0x10313290 // FUNCTION: SHH360 0x823e7998
 {
 	if (sm_dAllScriptDef)
 	{
@@ -842,7 +842,7 @@ bool TScriptDef::ForEachScriptDef(bool (*callback)(TScriptDef*, int, void*), voi
 }
 
 
-TScriptDef* TScriptDef::Find(const char* pszScript) // FUNCTION: SHH 0x10313500 // STUB: SHH360 0x823d8708
+TScriptDef* TScriptDef::Find(const char* pszScript) // FUNCTION: SHH 0x10313500 // FUNCTION: SHH360 0x823d8708
 {
 
 	for (TScriptDef* pDef = this; pDef; pDef = pDef->m_pScriptDefNextSibling)
@@ -882,7 +882,7 @@ TScriptDef* TScriptDef::Find(const char* pszScript) // FUNCTION: SHH 0x10313500 
 
 }
 
-TScriptDef* TScriptDef::Find(TTypeInfoPrim nRuntimeID) // FUNCTION: SHH 0x10313590 // STUB: SHH360 0x823d87a0
+TScriptDef* TScriptDef::Find(TTypeInfoPrim nRuntimeID) // FUNCTION: SHH 0x10313590 // FUNCTION: SHH360 0x823d87a0
 {
 
 	for (TScriptDef* pDef = this; pDef; pDef = pDef->m_pScriptDefNextSibling)
@@ -925,7 +925,7 @@ int TScriptDef::GetPropertyCount() { // FUNCTION: SHH 0x10313640 // FUNCTION: SH
 	return sm_nPropertyCount;
 }
 
-void TScriptDef::UpdateScriptDefProperties(bool dynamicsOnly) // FUNCTION: SHH 0x10313650 // STUB: SHH360 0x823ddea0
+void TScriptDef::UpdateScriptDefProperties(bool dynamicsOnly) // FUNCTION: SHH 0x10313650 // FUNCTION: SHH360 0x823ddea0
 {
 	bool create = false;
 	if (!m_disabledByGameMode)
@@ -1025,7 +1025,7 @@ void TScriptDef::OnMapUnload(bool bRecursive) // FUNCTION: SHH 0x103138a0 // STU
 
 }
 
-void TScriptDef::ClearProperties(bool bRecursive) // FUNCTION: SHH 0x10313950 // STUB: SHH360 0x823e1060
+void TScriptDef::ClearProperties(bool bRecursive) // FUNCTION: SHH 0x10313950 // FUNCTION: SHH360 0x823e1060
 {
 	m_aPropertyStack.Reset();
 	TProperty::UnregisterPropertyArray(m_aPropertyArray);
@@ -1045,7 +1045,7 @@ void TScriptDef::ClearProperties(bool bRecursive) // FUNCTION: SHH 0x10313950 //
 	}
 
 }
-void TScriptDef::ClearDefaultInstances(bool forceDelete) // FUNCTION: SHH 0x103139f0 // STUB: SHH360 0x823d8908
+void TScriptDef::ClearDefaultInstances(bool forceDelete) // FUNCTION: SHH 0x103139f0 // FUNCTION: SHH360 0x823d8908
 {
 	if (forceDelete || (!m_bIsPersistent && m_pInstanceDefault && !(m_pInstanceDefault->managerFlags & MANAGERFLAG_SINGLETON)))
 	{
@@ -1066,7 +1066,7 @@ void TScriptDef::ClearDefaultInstances(bool forceDelete) // FUNCTION: SHH 0x1031
 }
 
 
-IInstance* TScriptDef::GetDefaultInstance() { // FUNCTION: SHH 0x10313ad0 // STUB: SHH360 0x823d89d8
+IInstance* TScriptDef::GetDefaultInstance() { // FUNCTION: SHH 0x10313ad0 // FUNCTION: SHH360 0x823d89d8
 	return m_pInstanceDefault;
 }
 
@@ -1103,7 +1103,7 @@ void TScriptDef::Object_Add(IObject* pObject) // FUNCTION: SHH 0x10313b40 // STU
 	m_pObjectLast = pObject;
 }
 
-void TScriptDef::Object_Remove(IObject* pObject) // FUNCTION: SHH 0x10313c10 // STUB: SHH360 0x823d8a70
+void TScriptDef::Object_Remove(IObject* pObject) // FUNCTION: SHH 0x10313c10 // FUNCTION: SHH360 0x823d8a70
 {
 
 	if (m_pObjectFirst == pObject)
@@ -1238,7 +1238,7 @@ TProperty* TScriptDef::DuplicateProperty(TProperty* pProperty) { // FUNCTION: SH
 	return ShareProperty(pProperty);
 }
 
-bool TScriptDef::Prop_StandardPropertyAddData(TProperty*& pProperty, void* pItemData) // FUNCTION: SHH 0x103140b0 // STUB: SHH360 0x823d8b18
+bool TScriptDef::Prop_StandardPropertyAddData(TProperty*& pProperty, void* pItemData) // FUNCTION: SHH 0x103140b0 // FUNCTION: SHH360 0x823d8b18
 {
 	switch (pProperty->GetPropType())
 	{
@@ -1260,17 +1260,17 @@ TScriptDef* TScriptDef::GetWorkingScriptDef() { // FUNCTION: SHH 0x10314120 // F
 }
 
 
-TArray<TPropertyInstanceInfo>& TScriptDef::GetPropertyStack() { // FUNCTION: SHH 0x10314150 // STUB: SHH360 0x823d8ba8
+TArray<TPropertyInstanceInfo>& TScriptDef::GetPropertyStack() { // FUNCTION: SHH 0x10314150 // FUNCTION: SHH360 0x823d8ba8
 	return GetWorkingScriptDef()->m_aPropertyStack;
 }
 
 
-TPropertySystem* TScriptDef::GetParentPropertySystem() { // FUNCTION: SHH 0x10314170 // STUB: SHH360 0x823d8bd8
+TPropertySystem* TScriptDef::GetParentPropertySystem() { // FUNCTION: SHH 0x10314170 // FUNCTION: SHH360 0x823d8bd8
 	return m_pScriptDefParent;
 }
 
 
-TArray<TProperty *>& TScriptDef::GetPropertyArray() { // FUNCTION: SHH 0x10314190 // STUB: SHH360 0x823d8be0
+TArray<TProperty *>& TScriptDef::GetPropertyArray() { // FUNCTION: SHH 0x10314190 // FUNCTION: SHH360 0x823d8be0
 	return GetWorkingScriptDef()->m_aPropertyArray;
 }
 
@@ -1596,7 +1596,7 @@ TProperty* TScriptDef::Prop_AddFlgList_Begin_(const char* pFieldName, TArray<uns
 
 
 
-void TScriptDef::Prop_AddFlg_End() // FUNCTION: SHH 0x10316320 // STUB: SHH360 0x823d8c60
+void TScriptDef::Prop_AddFlg_End() // FUNCTION: SHH 0x10316320 // FUNCTION: SHH360 0x823d8c60
 {
 	if (!m_ignoreFlagAdds)
 	{
@@ -1903,12 +1903,12 @@ extern "C" void Inst_Term() // FUNCTION: SHH 0x10316390 // FUNCTION: SHH360 0x82
 // FUNCTION: SHH 0x1031f790 ?SetDivisor@?$THash@PAUTScriptDef@@@@QAEXI@Z // STUB: SHH360 0x823daa70
 // FUNCTION: SHH 0x1031fab0 ?SetLength@?$TArray@UTGMMeshSpec@@@@QAEXHABUTGMMeshSpec@@@Z // FUNCTION: SHH360 0x823e76c8
 // FUNCTION: SHH 0x1031fbf0 ?At@?$TArray@UTGMMeshSpec@@@@QAEAAUTGMMeshSpec@@H@Z // FUNCTION: SHH360 0x823dac00
-// FUNCTION: SHH 0x1031fdd0 ?Expand@?$TArray@UTGMMeshSpec@@@@AAEXH@Z // STUB: SHH360 0x823e5938
+// FUNCTION: SHH 0x1031fdd0 ?Expand@?$TArray@UTGMMeshSpec@@@@AAEXH@Z // FUNCTION: SHH360 0x823e5938
 // FUNCTION: SHH 0x1031fe70 ?MoveToNewBuffer@?$TArray@UTGMMeshSpec@@@@AAEXXZ // FUNCTION: SHH360 0x823e2eb8
 // FUNCTION: SHH 0x1031fef0 ??$Destroy@PAUTGMMeshSpec@@@opt@@YAXPAUTGMMeshSpec@@0@Z // FUNCTION: SHH360 0x823dfaf8
 // FUNCTION: SHH 0x1031ff90 ?At@?$TArray@U?$IInstancePtr@UIInstance@@@@@@QAEAAU?$IInstancePtr@UIInstance@@@@H@Z // FUNCTION: SHH360 0x823daca8
 // FUNCTION: SHH 0x10320080 ?Erase@?$TArray@U?$IInstancePtr@UIInstance@@@@@@QAEXPAU?$IInstancePtr@UIInstance@@@@0@Z // FUNCTION: SHH360 0x823e1df0
-// FUNCTION: SHH 0x103201a0 ?Expand@?$TArray@U?$IInstancePtr@UIInstance@@@@@@AAEXH@Z // STUB: SHH360 0x823e2f48
+// FUNCTION: SHH 0x103201a0 ?Expand@?$TArray@U?$IInstancePtr@UIInstance@@@@@@AAEXH@Z // FUNCTION: SHH360 0x823e2f48
 // FUNCTION: SHH 0x103204a0 ??$Add@PBQAUTScriptDef@@@?$TArray@PAUTScriptDef@@@@QAEXPBQAUTScriptDef@@0@Z // FUNCTION: SHH360 0x823e3098
 // FUNCTION: SHH 0x103204e0 ?Clear@?$THash@PAUTScriptDef@@@@QAEXXZ // FUNCTION: SHH360 0x823dd2c0
 // FUNCTION: SHH 0x10320730 ?Allocate@?$TArray@UTGMMeshSpec@@@@CAPAUTGMMeshSpec@@H@Z // FUNCTION: SHH360 0x823dad70
