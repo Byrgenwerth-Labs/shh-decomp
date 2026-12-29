@@ -280,8 +280,6 @@ void TRndShaderLib::LoadPixelShaderIntoSlot(int slot, const char* pFilename, con
 		unsigned int fileSize = TRndShaderPak::GetEntrySize(pFilenameAndFunctionEntryName);
 
 
-
-
 		ASSERTMSG(fileSize, TString("Could not open pixel shader file from pak: %s", pFilenameAndFunctionEntryName));
 		pShaderData = new char[fileSize];
 		TRndShaderPak::ReadEntry(pFilenameAndFunctionEntryName, pShaderData);
@@ -366,8 +364,6 @@ void TRndShaderLib::LoadVertexShaderIntoSlot(int slot, const char* pFilename, co
 		StrCat(pFilenameAndFunctionEntryName, pFunctionName);
 
 		unsigned int fileSize = TRndShaderPak::GetEntrySize(pFilenameAndFunctionEntryName);
-
-
 
 
 

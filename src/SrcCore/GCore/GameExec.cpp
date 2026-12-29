@@ -4829,8 +4829,6 @@ bool TGame::DoMapLoad(const char* szMapName, TString* pOutputMessage, bool bLog)
 
 
 
-
-
 	TTimerManager::PopTimer(__FILE__, __LINE__);
 
 	TTimerManager::PushTimer(__FILE__, __LINE__, "MapInit6");
@@ -5120,8 +5118,6 @@ bool TGame::DoMapLoad(const char* szMapName, TString* pOutputMessage, bool bLog)
 #endif
 	float fElapsed = 0.017f; // never read: the X360 _d build also stores it and passes the literal (R36)
 	Render(false, false, 0.017f);
-
-
 
 
 

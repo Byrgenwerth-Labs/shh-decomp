@@ -345,12 +345,6 @@ void TCommandManager::UpdateBufferedCommands(float elapsed) // FUNCTION: SHH 0x1
 
 
 
-
-
-
-
-
-
 void TCommandManager::UpdateStickAngle(TInputStream* pStream) // FUNCTION: SHH 0x10109aa0 // STUB: SHH360 0x82259250
 {
 	if (!pStream->m_pConsumer)
